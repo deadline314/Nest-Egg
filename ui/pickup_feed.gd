@@ -32,12 +32,8 @@ func _init() -> void:
 		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		# 每行只和文字一樣寬，靠右對齊信用點。
 		row.size_flags_horizontal = Control.SIZE_SHRINK_END
-		# 儀表框（NE-511）：新取得的東西是「價值」，左緣重點邊用金色；字維持一般文字色（整行金字在泛光下偏橘，像警告，NE-433）。
-		var style := UiTheme.surface(UiStyle.color(&"objective"), Color(UiStyle.color(&"panel"), UiStyle.value("frame", "panel_alpha")), 4)
-		style.rail_drop = 12.0
-		style.margins(7, 1, 7, 1)
-		row.add_theme_stylebox_override(&"panel", style)
-		row.label = UiKit.label("", UiKit.FS_BODY, Palette.UI_TEXT)
+		row.add_theme_stylebox_override(&"panel", UiStyle.shade_box(-1.0, Vector4(6, 0, 0, 0)))
+		row.label = UiKit.label("", UiKit.FS_BODY, UiStyle.color(&"ink"))
 		row.add_child(row.label)
 		row.hide()
 		add_child(row)

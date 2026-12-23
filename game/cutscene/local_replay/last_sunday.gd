@@ -90,7 +90,7 @@ func _build_display() -> void:
 	title.add_theme_color_override(&"font_outline_color", Color("15111b"))
 	title.add_theme_constant_override(&"outline_size", 3)
 	banner.add_child(title)
-	_chapter = UiKit.caption("", Palette.UI_TEXT)
+	_chapter = UiKit.caption("", UiStyle.color(&"ink"))
 	_chapter.add_theme_color_override(&"font_outline_color", Color("15111b"))
 	_chapter.add_theme_constant_override(&"outline_size", 3)
 	banner.add_child(_chapter)
@@ -114,13 +114,13 @@ func _build_display() -> void:
 	prompts.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	prompts.add_theme_constant_override(&"separation", 5)
 	bottom.add_child(prompts)
-	_description = UiKit.heading("", Palette.UI_TEXT)
+	_description = UiKit.heading("", UiStyle.color(&"ink"))
 	_description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	prompts.add_child(_description)
 	_action = UiKit.caption("", Color("ffdc9d"))
 	_action.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	prompts.add_child(_action)
-	_control = UiKit.caption("", Palette.UI_MUTED)
+	_control = UiKit.caption("", UiStyle.color(&"muted"))
 	_control.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	prompts.add_child(_control)
 	_description.text = _copy("loading")

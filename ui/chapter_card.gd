@@ -1,6 +1,6 @@
 class_name ChapterCard
 extends CanvasLayer
-## 章末畫面（全片少數保留章節卡的時刻，NE-421／NE-422）：全黑底上依序出現章節序號、大字章名、朱色「完」印、下一步的提示。
+## 章末畫面（全片少數保留章節卡的時刻，NE-421／NE-422）：全黑底上依序出現章節序號、大字章名、「完」印、下一步的提示。
 ## 暫停遊戲；開始一小段時間後可按確認或取消提早收尾。內容淡出後黑底留著，交給結算畫面接手（關卡釋放時一起釋放）。
 ## 進場不再顯示章節卡；地名改由 LocationMarker 標示。
 
@@ -26,10 +26,8 @@ const GAP_NUMBER := 6
 const GAP_RULE := 12
 const GAP_TEASER := 6
 const TEASER_WIDTH := 460.0
-## 印：所有語言都蓋同一個「完」（當票上的朱印，是這個世界的東西）；大小是章名字級的比例。
+## 印：所有語言都蓋同一個「完」（反白的一塊，和選單選到的那一列同一種）；大小是章名字級的比例。
 const SEAL_TEXT := "完"
-const SEAL_COLOR := Color("c73a2e")
-const SEAL_TILT := -7.0
 const SEAL_PRESS := 1.25
 const SEAL_SCALE := 0.4
 ## 收尾後黑底最多留多久等下一個畫面接手（正常流程是結算或下一章的轉場立刻蓋上）；沒人接手就淡掉並釋放，不會停在黑畫面。
@@ -99,7 +97,7 @@ func _build() -> void:
 	column.add_theme_constant_override(&"separation", 0)
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_content.add_child(column)
-	var number := UiKit.styled(chapter_number, &"kicker", Palette.CYAN, HORIZONTAL_ALIGNMENT_CENTER)
+	var number := UiKit.styled(chapter_number, &"kicker", UiStyle.color(&"accent"), HORIZONTAL_ALIGNMENT_CENTER)
 	number.visible = not chapter_number.is_empty()
 	column.add_child(number)
 	column.add_child(_spacer(GAP_NUMBER))
@@ -107,7 +105,7 @@ func _build() -> void:
 	var name_row := CenterContainer.new()
 	name_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	column.add_child(name_row)
-	_name_label = UiKit.styled(chapter_name if not chapter_name.is_empty() else title, &"hero", Palette.WHITE, HORIZONTAL_ALIGNMENT_CENTER)
+	_name_label = UiKit.styled(chapter_name if not chapter_name.is_empty() else title, &"hero", UiStyle.color(&"ink"), HORIZONTAL_ALIGNMENT_CENTER)
 	name_row.add_child(_name_label)
 	_fit_name()
 	var seal := _Seal.new()
@@ -121,7 +119,7 @@ func _build() -> void:
 	rule.modulate.a = 0.0
 	column.add_child(rule)
 	column.add_child(_spacer(GAP_TEASER))
-	var teaser := UiKit.styled(subtitle, &"heading", Palette.UI_MUTED, HORIZONTAL_ALIGNMENT_CENTER)
+	var teaser := UiKit.styled(subtitle, &"heading", UiStyle.color(&"muted"), HORIZONTAL_ALIGNMENT_CENTER)
 	teaser.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	teaser.custom_minimum_size.x = TEASER_WIDTH
 	teaser.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -158,15 +156,13 @@ static func _spacer(height: float) -> Control:
 	return gap
 
 
-## 章名太寬時縮小字級到放得下（不小於時刻標題的字級）。
+## 章名太寬時一級一級縮小到放得下（像素字只能是整數倍，不小於時刻標題的字級）。
 func _fit_name() -> void:
-	var font := _name_label.get_theme_font(&"font")
-	var size := UiKit.role_size(&"hero")
 	var limit := get_viewport().get_visible_rect().size.x * NAME_MAX_WIDTH
-	var width := font.get_string_size(_name_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
-	if width > limit:
-		size = maxi(UiKit.role_size(&"display"), floori(size * limit / width))
-		_name_label.add_theme_font_size_override(&"font_size", size)
+	var design := Typography.base_size(&"hero")
+	while design > Typography.base_size(&"display") and PixelText.width(_name_label.text, design) > limit:
+		design -= PixelText.CELL
+	PixelText.bind(_name_label, design)
 
 
 ## 章名目前的字級（工具與測試用）。
@@ -223,7 +219,7 @@ func _done() -> void:
 	release.tween_callback(queue_free)
 
 
-## 朱色方印：圓角方塊、內縮一圈細框、字反白；蓋下去時從稍大壓到原大小。
+## 「完」印：反白的方塊與深色像素字；蓋下去時從稍大壓到原大小。
 class _Seal extends Control:
 	var text := ""
 
@@ -242,23 +238,15 @@ class _Seal extends Control:
 		size = Vector2(side, side)
 		pivot_offset = size * 0.5
 		position = Vector2(parent.size.x - side * 0.2, parent.size.y - side * 1.15)
-		rotation = deg_to_rad(ChapterCard.SEAL_TILT)
 		queue_redraw()
 
 	func _draw() -> void:
-		var rect := Rect2(Vector2.ZERO, size)
-		var body := ChamferBox.make(ChapterCard.SEAL_COLOR, ChapterCard.SEAL_COLOR, 3)
-		body.bevel = false
-		draw_style_box(body, rect)
-		draw_rect(rect.grow(-2.5), Color(1, 0.93, 0.88, 0.75), false, 1.0)
-		var font := Typography.font(&"title")
-		var font_size := int(size.y * 0.62)
-		var text_size := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size)
-		var baseline := Vector2((size.x - text_size.x) * 0.5, (size.y - font.get_height(font_size)) * 0.5 + font.get_ascent(font_size))
-		draw_string(font, baseline, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, Color(1, 0.95, 0.9))
+		draw_rect(Rect2(Vector2.ZERO, size), UiStyle.color(&"accent"))
+		var design := size.y * 0.7 / Settings.get_ui_text_scale()
+		PixelText.draw(self, Vector2((size.x - PixelText.width(text, design)) * 0.5, (size.y + PixelText.cap_height(design)) * 0.5), text, design, UiStyle.color(&"panel"))
 
 
-## 章名與提示之間的細線：中段亮、往兩端淡掉，中央一顆小菱形。
+## 章名與提示之間的細線：中段亮、往兩端淡掉。
 class _Rule extends Control:
 	const HALF := 110.0
 
@@ -273,7 +261,5 @@ class _Rule extends Control:
 			var t0 := float(i) / steps
 			var t1 := float(i + 1) / steps
 			var alpha := 0.55 * (1.0 - t0)
-			draw_line(Vector2(mid.x + HALF * t0, mid.y), Vector2(mid.x + HALF * t1, mid.y), Color(Palette.CYAN_DIM, alpha), 1.0)
-			draw_line(Vector2(mid.x - HALF * t0, mid.y), Vector2(mid.x - HALF * t1, mid.y), Color(Palette.CYAN_DIM, alpha), 1.0)
-		var d := 2.5
-		draw_colored_polygon(PackedVector2Array([mid + Vector2(0, -d), mid + Vector2(d, 0), mid + Vector2(0, d), mid + Vector2(-d, 0)]), Palette.CYAN_DIM)
+			draw_line(Vector2(mid.x + HALF * t0, mid.y), Vector2(mid.x + HALF * t1, mid.y), Color(UiStyle.color(&"line"), alpha), 1.0)
+			draw_line(Vector2(mid.x - HALF * t0, mid.y), Vector2(mid.x - HALF * t1, mid.y), Color(UiStyle.color(&"line"), alpha), 1.0)

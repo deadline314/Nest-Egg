@@ -64,7 +64,7 @@ func _ready() -> void:
 	scroll.add_child(_rows)
 	_problems = Label.new()
 	_problems.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_problems.add_theme_color_override(&"font_color", UiStyle.color(&"objective"))
+	_problems.add_theme_color_override(&"font_color", UiStyle.color(&"accent"))
 	_problems.tooltip_text = "工具發現的問題（看不懂的編號、素材目錄沒有的編號…）；這些位置不會套用"
 	box.add_child(_problems)
 	_apply_button = SoundLabTheme.button("套用", request_apply, "先確認一次再套用", SoundLabTheme.PRIMARY)
@@ -139,7 +139,7 @@ func _show_changes() -> void:
 			var label := Label.new()
 			label.text = "　　⚠ %s" % warning
 			label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			label.add_theme_color_override(&"font_color", UiStyle.color(&"objective"))
+			label.add_theme_color_override(&"font_color", UiStyle.color(&"accent"))
 			label.tooltip_text = "這個位置的警告"
 			_rows.add_child(label)
 	if _changes.is_empty():

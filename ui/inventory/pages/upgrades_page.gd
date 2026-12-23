@@ -50,15 +50,9 @@ func _arm_entry_for(part: ArmShieldPartData) -> InventoryEntry:
 	var entry := InventoryEntry.new()
 	entry.id = StringName("arm_shield:%s" % part.id)
 	entry.title = part.display_name_for(Story.language)
-	entry.accent = Palette.CYAN
 	entry.icon = ItemIcons.item(ARM_SHIELD_ICON)
 	entry.detail_icon = ItemIcons.item_hd(ARM_SHIELD_ICON)
-	entry.card_icon_scale = 1
-	entry.detail_icon_scale = 2
 	entry.subtitle = Labels.get_text(&"mods_arm_owned") if owned else "¥%d" % part.cost
-	if owned:
-		entry.badge = Labels.get_text(&"mods_arm_owned")
-		entry.badge_color = Palette.NEON_GREEN
 	entry.dimmed = owned
 	entry.detail_tag = Labels.get_text(&"mods_shield")
 	entry.detail_stats = _arm_preview(part, owned)
@@ -106,15 +100,9 @@ func _entry_for(weapon: WeaponData, upgrade: WeaponUpgradeData) -> InventoryEntr
 	var entry := InventoryEntry.new()
 	entry.id = StringName("%s:%s" % [base.id, upgrade.id])
 	entry.title = Labels.get_text(&"mods_name") % [base.short_name_for(Story.language), upgrade.display_name_for(Story.language)]
-	entry.accent = base.color
 	entry.icon = ItemIcons.for_weapon(base)
 	entry.detail_icon = ItemIcons.for_weapon_hd(base)
-	entry.card_icon_scale = 1
-	entry.detail_icon_scale = 2
 	entry.subtitle = Labels.get_text(&"mods_owned") if owned else "¥%d" % upgrade.cost
-	if owned:
-		entry.badge = Labels.get_text(&"mods_owned")
-		entry.badge_color = Palette.NEON_GREEN
 	entry.dimmed = owned
 	entry.detail_tag = Labels.get_text(&"mods_weapon_tag") % base.display_name_for(Story.language)
 	entry.detail_stats = _preview(weapon, upgrade, owned)

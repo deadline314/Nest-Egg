@@ -1,30 +1,27 @@
 class_name Keycap
 extends RefCounted
-## 按鍵帽（NE-511）：所有「按哪個鍵」共用一個畫法——深底、1 像素框、右下切角、按鍵名稱。
+## 按鍵（NE-592）：所有「按哪個鍵」共用一個畫法——反白的小塊、深色的像素字，沒有框也沒有角。
 ## 鍵鼠顯示目前綁定的按鍵名，手把顯示按鈕名，名稱由 InputBindings.primary_label 決定，切換裝置時跟著換。
-## 世界提示、HUD 情境提示、對話與選單的按鍵提示都用它，外觀才會一致。
+## 自繪用 size_of／draw；控制項用 node；一行字開頭的按鍵（「Enter 繼續」）見 KeyLegend.attach_key。
 
 
-## 按鍵帽的大小（不含外距）。
-static func size_of(label: String, font: Font, font_size: int) -> Vector2:
-	var text := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size)
+static func size_of(label: String, design := 12.0) -> Vector2:
 	var pad := Vector2(UiStyle.value("keycap", "pad_x"), UiStyle.value("keycap", "pad_y"))
-	return Vector2(maxf(text.x + pad.x * 2.0, font.get_height(font_size) + pad.y * 2.0), font.get_height(font_size) + pad.y * 2.0)
+	var height := PixelText.cap_height(design) + 6.0 + pad.y * 2.0  # 上下各三格，p、g 的尾巴才不會掉出去
+	return Vector2(maxf(PixelText.width(label, design) + pad.x * 2.0, height), height)
 
 
-## 在 rect 畫一個按鍵帽，字置中。alpha 是整體透明度。
-static func draw(canvas: CanvasItem, rect: Rect2, label: String, font: Font, font_size: int, alpha := 1.0, tint := Color.TRANSPARENT) -> void:
-	var cut := minf(UiStyle.value("keycap", "cut"), rect.size.y * 0.4)
-	var points := PackedVector2Array([
-		rect.position, Vector2(rect.end.x, rect.position.y), Vector2(rect.end.x, rect.end.y - cut),
-		Vector2(rect.end.x - cut, rect.end.y), Vector2(rect.position.x, rect.end.y),
-	])
-	canvas.draw_colored_polygon(points, Color(UiStyle.keycap_color("fill"), alpha))
-	var edge := UiStyle.keycap_color("edge") if tint.a <= 0.0 else tint
-	var closed := points.duplicate()
-	closed.append(points[0])
-	canvas.draw_polyline(closed, Color(edge, alpha), 1.0)
-	var text_w := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
-	var baseline := rect.position.y + (rect.size.y - font.get_height(font_size)) * 0.5 + font.get_ascent(font_size)
-	canvas.draw_string(font, Vector2(rect.position.x + (rect.size.x - text_w) * 0.5, baseline), label,
-		HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, Color(UiStyle.color(&"ink"), alpha))
+## 在 rect 畫一個按鍵，字置中。
+static func draw(canvas: CanvasItem, rect: Rect2, label: String, alpha := 1.0, design := 12.0, fill := UiStyle.color(&"accent")) -> void:
+	canvas.draw_rect(rect, Color(fill, alpha))
+	var at := Vector2(rect.get_center().x - PixelText.width(label, design) * 0.5, rect.get_center().y + PixelText.cap_height(design) * 0.5)
+	PixelText.draw(canvas, at, label, design, Color(UiStyle.color(&"panel"), alpha))
+
+
+static func node(label: String) -> PanelContainer:
+	var cap := PanelContainer.new()
+	cap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cap.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	cap.add_theme_stylebox_override(&"panel", UiStyle.block(UiStyle.color(&"accent"), Vector4(UiStyle.value("keycap", "pad_x"), 0, UiStyle.value("keycap", "pad_x"), 0)))
+	cap.add_child(UiKit.pixel(label, 12, UiStyle.color(&"panel")))
+	return cap

@@ -1,6 +1,6 @@
 class_name CreditsTag
 extends Control
-## 信用點讀數（NE-511）：外文小標「CREDITS」、金色晶片圖示與等寬數字餘額；增加時數字滾動、閃白，減少時閃危險色。
+## 信用點讀數：像素字的「¥ 餘額」，靠右；增加時數字滾動，減少時短暫轉紅。
 
 const SIZE := Vector2(110, 16)
 const COUNT_TIME := 0.45
@@ -47,7 +47,7 @@ func set_credits(value: int, delta: int) -> void:
 		_shown = float(value)
 	if delta != 0:
 		_flash = 1.0
-		_flash_color = Color.WHITE if delta > 0 else Palette.DANGER
+		_flash_color = UiStyle.color(&"ink") if delta > 0 else UiStyle.color(&"danger")
 	_sync_display()
 
 
@@ -74,16 +74,6 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	var font := UiKit.special_font(&"readout")
-	var text := "%d" % roundi(_shown)
-	var text_width := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_BODY).x
-	var gold := UiStyle.color(&"objective")
-	var color := UiStyle.color(&"ink").lerp(_flash_color, _flash)
-	draw_string(font, Vector2(SIZE.x - text_width, 12), text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_BODY, color)
-	# 晶片圖示：右下切角的小方塊，中間一個點（金色＝價值）。
-	var origin := Vector2(SIZE.x - text_width - 15.0, 2.0)
-	var chip := PackedVector2Array([origin, origin + Vector2(10, 0), origin + Vector2(10, 7), origin + Vector2(7, 10), origin + Vector2(0, 10)])
-	draw_colored_polygon(chip, Color(gold, 0.22))
-	chip.append(origin)
-	draw_polyline(chip, gold, 1.0)
-	draw_rect(Rect2(origin + Vector2(4, 4), Vector2(2, 2)), gold)
+	var text := "¥ %d" % roundi(_shown)
+	UiStyle.shade(self, Rect2(SIZE.x - PixelText.width(text, 12), 2, PixelText.width(text, 12), 12))
+	PixelText.draw(self, Vector2(SIZE.x, 12), text, 12, UiStyle.color(&"accent").lerp(_flash_color, _flash), true)

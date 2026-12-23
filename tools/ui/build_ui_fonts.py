@@ -1,11 +1,11 @@
-"""NE-555：把下載回來的開放授權原始字型做成遊戲用的六個字檔。
+"""NE-555：把下載回來的開放授權原始字型做成遊戲用的兩個內文字檔（像素字 Cubic 11 直接用原檔）。
 
 用法（專案根目錄）：
     python tools/ui/build_ui_fonts.py <原始字型資料夾> [--out <輸出資料夾>]
 原始字型資料夾要有 SOURCES 列出的檔案；下載網址與 SHA-256 記在 design/20-campaign-experience/FONT_REFRESH.md。
 
 做的事：只留遊戲用到的字與常用字、改成自己的字族名稱、統一行高（換字不動版面）、
-補上原檔缺的常用字與任務符號、標題字改成斜切角並放寬字距、把畫成橫線的點改回點、讀數的數字等寬。
+補上原檔缺的常用字與任務符號。
 常用字已收錄，平常新增台詞不必重跑；tools/ui/font_coverage.py 列出缺字時才重跑。
 """
 
@@ -14,14 +14,10 @@ import subprocess
 from pathlib import Path
 
 from fontTools import subset
-from fontTools.misc.bezierTools import cubicPointAtT
 from fontTools.misc.transform import Offset
-from fontTools.pens.filterPen import FilterPen
 from fontTools.pens.t2CharStringPen import T2CharStringPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
-
-from sign_dots import draw_with_dots
 
 ROOT = Path(__file__).resolve().parents[2]
 FONT_DIR = ROOT / "art/fonts"
@@ -30,13 +26,8 @@ TEXT_SUFFIXES = {".gd", ".json", ".tres", ".tscn"}
 # 章號、分隔與數字：標題一定會用到，不管目前的文字裡有沒有。
 BASE_TEXT = "第章完序終一二三四五六七八九十百零〇・（）()　：:-—0123456789"
 
-# 行高（em）：漢字字型與換字前的內文相同，拉丁字型與換字前的讀數相同，版面不會因為換字移動。
+# 行高（em）：與換字前的內文相同，版面不會因為換字移動。
 CJK_METRICS = (0.88, 0.12)
-LATIN_METRICS = (1.025, 0.275)
-TITLE_TRACKING = 0.04  # 標題字原本貼得很緊，小字級會黏在一起
-DIGITS = "0123456789"
-# 標題字的圓角改成斜切（和介面的斜切角、讀數字型一致）：短弧拉成一條斜邊，長弧分成幾段。
-CHAMFER_MAX = 130  # 一條斜邊最長（字型單位，字高 1000）
 # 任務與地圖用到、原檔沒有的符號：每個符號是幾個多邊形，畫在 1000 高的字框裡。
 SYMBOLS = {
     "✓": (800, [[(110, 380), (185, 455), (320, 320), (615, 670), (690, 605), (325, 175)]]),
@@ -44,28 +35,14 @@ SYMBOLS = {
     "┉": (900, [[(x, 335), (x, 425), (x + 130, 425), (x + 130, 335)] for x in (60, 277, 493, 710)]),
 }
 
-# 標題字的句號：原字型的圈太小，又放在字框正中，看起來像「・」；改成左下角的切角小環。
-FULL_STOP = (70, -60, 200, 48, 56)  # 左、下、邊長、筆畫寬、切角
-
-# 標題字畫得認不出來的字：不收，交給內文字型顯示。
-SIGN_UNREADABLE = frozenset(map(ord, "夕"))
-
 SOURCES = {
     "text_tc": "GlowSansTC-Condensed-Book.otf",
     "text_jp": "GlowSansJ-Condensed-Book.otf",
-    "sign_tc": "WD-XLLubrifontTC-Regular.otf",
-    "sign_jp": "WD-XLLubrifontJPN-Regular.otf",
-    "tech_bold": "ChakraPetch-SemiBold.ttf",
-    "tech_medium": "ChakraPetch-Medium.ttf",
 }
 # (來源, 字族, 樣式, 行高, 檔名)
 OUTPUTS = (
     ("text_tc", "Nest Egg Text TC", "Regular", CJK_METRICS, "NestEggTextTC-Regular.otf"),
     ("text_jp", "Nest Egg Text JP", "Regular", CJK_METRICS, "NestEggTextJP-Regular.otf"),
-    ("sign_tc", "Nest Egg Sign TC", "Regular", CJK_METRICS, "NestEggSignTC-Regular.otf"),
-    ("sign_jp", "Nest Egg Sign JP", "Regular", CJK_METRICS, "NestEggSignJP-Regular.otf"),
-    ("tech_bold", "Nest Egg Tech", "SemiBold", LATIN_METRICS, "NestEggTech-SemiBold.ttf"),
-    ("tech_medium", "Nest Egg Tech", "Medium", LATIN_METRICS, "NestEggTech-Medium.ttf"),
 )
 
 
@@ -85,7 +62,7 @@ def corpus() -> set[int]:
 
 
 def common_han(language: str) -> set[int]:
-    """標準常用字：繁中是 Big5 第一級 5401 字，日文是 JIS 第一水準 2965 字，日文內文再加第二水準 3390 字。
+    """標準常用字：繁中是 Big5 第一級 5401 字，日文是 JIS 第一水準 2965 字（jp，繁中補字用），日文內文再加第二水準 3390 字。
 
     新寫的台詞才不會缺字；日文台詞常用到第二水準的字（嗅、茹），所以內文收全。
     """
@@ -124,25 +101,6 @@ def rename(font: TTFont, family: str, style: str) -> None:
         cff.fontNames[0] = postscript
         cff.topDictIndex[0].FullName = f"{family} {style}"
         cff.topDictIndex[0].FamilyName = family
-
-
-class ChamferPen(FilterPen):
-    """把曲線換成直線段；直線原樣保留。"""
-
-    def moveTo(self, point):
-        self.current = point
-        self._outPen.moveTo(point)
-
-    def lineTo(self, point):
-        self.current = point
-        self._outPen.lineTo(point)
-
-    def curveTo(self, *points):
-        start, (first, second, end) = self.current, points
-        length = ((end[0] - start[0]) ** 2 + (end[1] - start[1]) ** 2) ** 0.5
-        steps = min(4, 1 + int(length // CHAMFER_MAX))
-        for step in range(1, steps + 1):
-            self.lineTo(end if step == steps else cubicPointAtT(start, first, second, end, step / steps))
 
 
 def redraw(font: TTFont, glyph: str, draw, shift: float, advance: int) -> None:
@@ -214,63 +172,6 @@ def alias(font: TTFont, code: int, like: int) -> None:
             table.cmap[code] = table.cmap[like]
 
 
-def cut_sign_glyphs(font: TTFont, source: Path, tracking: float) -> int:
-    """標題字：圓角改斜切，左右各放寬一半的字距，畫成橫線的點改回點；回傳改了幾個字。"""
-    extra = round(tracking * font["head"].unitsPerEm)
-    with TTFont(source) as original:
-        outlines = original.getGlyphSet()
-        chars = {glyph: chr(code) for code, glyph in sorted(font.getBestCmap().items(), reverse=True)}
-        dotted = []
-        for glyph, char in sorted(chars.items()):
-            advance = font["hmtx"][glyph][0]
-            if not advance:
-                continue
-
-            def draw(pen, name=glyph, letter=char) -> None:
-                if not is_han(ord(letter)):
-                    outlines[name].draw(ChamferPen(pen))
-                elif draw_with_dots(letter, outlines[name], ChamferPen(pen)):
-                    dotted.append(letter)
-
-            redraw(font, glyph, draw, extra / 2, advance + extra)
-    return len(dotted)
-
-
-def cut_ring(pen, left: float, bottom: float, side: float, stroke: float, cut: float) -> None:
-    """切角方環：外框一圈，孔反向畫一圈。"""
-    for inset, corner, step in ((0, cut, 1), (stroke, cut * 0.45, -1)):
-        low_x, low_y, high_x, high_y = left + inset, bottom + inset, left + side - inset, bottom + side - inset
-        points = [(low_x, low_y + corner), (low_x, high_y - corner), (low_x + corner, high_y), (high_x - corner, high_y),
-                  (high_x, high_y - corner), (high_x, low_y + corner), (high_x - corner, low_y), (low_x + corner, low_y)][::step]
-        pen.moveTo(points[0])
-        for point in points[1:]:
-            pen.lineTo(point)
-        pen.closePath()
-
-
-def seat_punctuation(font: TTFont, corner_font: TTFont) -> None:
-    """標題字的句號、逗號、頓號都放左下；corner_font 是標點本來就在左下的日文版。"""
-    cmap, corner_cmap, outlines = font.getBestCmap(), corner_font.getBestCmap(), corner_font.getGlyphSet()
-    for mark in "，、":
-        glyph = cmap[ord(mark)]
-        redraw(font, glyph, outlines[corner_cmap[ord(mark)]].draw, 0, font["hmtx"][glyph][0])
-    stop = cmap[ord("。")]
-    redraw(font, stop, lambda pen: cut_ring(pen, *FULL_STOP), 0, font["hmtx"][stop][0])
-
-
-def fix_digit_width(font: TTFont) -> None:
-    """數字置中在同一個字寬裡，讀數跳動時不會左右晃（glyf）。"""
-    cmap, hmtx, glyf = font.getBestCmap(), font["hmtx"], font["glyf"]
-    width = max(hmtx[cmap[ord(digit)]][0] for digit in DIGITS)
-    for digit in DIGITS:
-        glyph = cmap[ord(digit)]
-        advance, bearing = hmtx[glyph]
-        shift = (width - advance) // 2
-        glyf[glyph].coordinates.translate((shift, 0))
-        glyf[glyph].recalcBounds(glyf)
-        hmtx[glyph] = (width, bearing + shift)
-
-
 def export(font: TTFont, destination: Path, codepoints: set[int]) -> None:
     options = subset.Options()
     options.name_IDs = ["*"]
@@ -301,23 +202,15 @@ def main() -> None:
     wanted = {language: game_text | common_han(language) for language in ("tc", "jp")}
 
     print("繁中內文從日文版補字：" + fill_missing(fonts["text_tc"], fonts["text_jp"], wanted["tc"]))
-    for key in ("sign_tc", "sign_jp"):
-        print("%s 補回點的字：%d" % (key, cut_sign_glyphs(fonts[key], paths[key], TITLE_TRACKING)))
-        alias(fonts[key], 0x301C, 0xFF5E)  # 〜 與 ～ 同形
-    for key in ("sign_jp", "sign_tc"):
-        seat_punctuation(fonts[key], fonts["sign_jp"])
     for key in ("text_tc", "text_jp"):
         draw_symbols(fonts[key], wanted[key[-2:]])
-    for key in ("text_tc", "text_jp", "sign_tc", "sign_jp"):
+    for key in ("text_tc", "text_jp"):
         alias(fonts[key], 0xFF0F, 0x2F)  # 「12／∞」的全形斜線用半形的，數字才不會被撐開
-    for key in ("tech_bold", "tech_medium"):
-        fix_digit_width(fonts[key])
     wanted["text_jp"] = game_text | common_han("text_jp")
     for key, family, style, metrics, name in OUTPUTS:
         set_metrics(fonts[key], metrics)
         rename(fonts[key], family, style)
-        codepoints = wanted.get(key, wanted.get(key[-2:], game_text))
-        export(fonts[key], config.out / name, codepoints - SIGN_UNREADABLE if key.startswith("sign") else codepoints)
+        export(fonts[key], config.out / name, wanted.get(key, wanted[key[-2:]]))
 
 
 if __name__ == "__main__":

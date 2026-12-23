@@ -96,7 +96,7 @@ func _build_screen() -> void:
 	header.offset_left = 17
 	header.offset_top = 14
 	header.add_child(UiKit.heading(_copy("title"), Color("ffdc9d")))
-	header.add_child(UiKit.caption(_copy("location"), Palette.UI_MUTED))
+	header.add_child(UiKit.caption(_copy("location"), UiStyle.color(&"muted")))
 	_time = UiKit.heading("", Color("ffdc9d"))
 	header.add_child(_time)
 
@@ -116,9 +116,9 @@ func _build_screen() -> void:
 	var rows := VBoxContainer.new()
 	rows.add_theme_constant_override(&"separation", 4)
 	panel.add_child(rows)
-	_objective = UiKit.heading(_copy("loading"), Palette.UI_TEXT)
+	_objective = UiKit.heading(_copy("loading"), UiStyle.color(&"ink"))
 	_prompt = UiKit.caption("", Color("ffdc9d"))
-	_guidance = UiKit.caption("", Palette.UI_MUTED)
+	_guidance = UiKit.caption("", UiStyle.color(&"muted"))
 	for line: Label in [_objective, _prompt, _guidance]:
 		line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		rows.add_child(line)

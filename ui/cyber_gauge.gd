@@ -36,7 +36,7 @@ func update_state(charge: float, ready_now: bool, ability_name: String, progress
 	_ready_to_use = ready_now
 	_name = ability_name
 	_progress = progress
-	_bar.color = LightKit.glow(Palette.CYAN, 1.5) if ready_now else Palette.UI_MUTED
+	_bar.color = LightKit.glow(UiStyle.color(&"accent"), 1.5) if ready_now else UiStyle.color(&"muted")
 	_bar.set_ratio(clampf(charge / 100.0, 0.0, 1.0))
 	_sync_pulse()
 
@@ -53,10 +53,10 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	var font := UiKit.font()
-	var color := Palette.CYAN if _ready_to_use else Palette.UI_MUTED
+	var color := UiStyle.color(&"accent") if _ready_to_use else UiStyle.color(&"muted")
 	var label := "%s%s" % [_name, "　就緒" if _ready_to_use else ""]
 	var pulse := 0.8 + 0.2 * sin(_time * 6.0) if is_processing() else 1.0
 	draw_string(font, Vector2(size.x - font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_BODY).x, 10), label,
 			HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_BODY, Color(color, pulse))
 	if _progress < 1.0:
-		draw_line(Vector2(0, 22.0), Vector2(size.x * _progress, 22.0), Palette.MAGENTA, 1.0)
+		draw_line(Vector2(0, 22.0), Vector2(size.x * _progress, 22.0), UiStyle.color(&"accent"), 1.0)

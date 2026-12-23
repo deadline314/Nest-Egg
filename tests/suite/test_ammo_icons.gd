@@ -130,10 +130,6 @@ func _test_inventory_entry() -> void:
 	var page := WeaponsPage.new()
 	page.context = InventoryContext.new(level.player)
 	var entries := page._build_entries()
-	var with_icon := 0
-	for entry in entries:
-		if entry.ammo_icon != null:
-			with_icon += 1
-	check(with_icon >= 1, "背包武器頁的卡片帶彈種圖示")
+	check(entries.any(func(entry: InventoryEntry) -> bool: return not entry.amount.is_empty()), "背包武器頁的每一列寫出彈匣裡有幾發")
 	page.free()
 	await end_level(level)

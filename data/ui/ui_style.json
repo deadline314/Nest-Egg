@@ -1,36 +1,30 @@
 {
-	"_doc": "介面的設計語言（NE-511，design/22-living-scenes/UI_SYSTEM.md）：色彩角色、框線、按鍵帽、版面與動態。數值是 640×360 畫面像素。欄位缺或錯時記錄錯誤並用程式內建預設。",
+	"_doc": "介面的設計語言（NE-592，design/22-living-scenes/UI_SYSTEM.md）：舊螢幕綠、無框、大字。色彩角色、暗暈、按鍵、字與動態。數值是 640×360 畫面像素。欄位缺或錯時記錄錯誤並用程式內建預設。",
 	"colors": {
-		"ink": "e8f4f8",
-		"muted": "8aa0ad",
-		"accent": "35e0ff",
-		"objective": "f5c84b",
-		"danger": "ff2e88",
-		"panel": "070b10",
-		"line": "3c4c59"
+		"ink": "eafff2",
+		"muted": "94b8a4",
+		"accent": "a8ffc8",
+		"danger": "ff3a2f",
+		"panel": "04140b",
+		"line": "5f9477"
 	},
-	"frame": {
-		"cut": 6.0,
-		"panel_alpha": 0.86,
-		"panel_depth": 0.45,
-		"line_fade": 0.85,
-		"tick": 4.0
+	"shade": {
+		"alpha": 0.78,
+		"feather": 14.0,
+		"menu": 0.92
 	},
 	"keycap": {
-		"fill": "16222b",
-		"edge": "6c8997",
-		"cut": 3.0,
 		"pad_x": 3.0,
-		"pad_y": 1.0
+		"pad_y": 0.0
 	},
 	"layout": {
 		"margin": 12.0
 	},
 	"type": {
-		"strong_embolden": 0.4,
-		"heavy_embolden": 0.0,
-		"heavy_embolden_latin": 0.0,
-		"heavy_condense": 1.0
+		"strong_embolden": 0.4
+	},
+	"scan": {
+		"dark": 0.16
 	},
 	"motion": {
 		"snap": 0.08,
@@ -38,8 +32,6 @@
 		"move": 0.18,
 		"emphasis": 0.3,
 		"exit": 0.16,
-		"stagger": 0.04,
-		"overshoot": 1.2,
-		"glitch_px": 2.0
+		"stagger": 0.04
 	}
 }

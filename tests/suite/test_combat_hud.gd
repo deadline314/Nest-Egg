@@ -16,7 +16,7 @@ func run() -> void:
 	await _test_cyber_motion()
 	await _test_reload_prompt_clearance()
 	await _test_corner_instrument_obstacles()
-	_test_number_block_fits()
+	await _test_ammo_and_pulse()
 	await _test_aim_feedback_accessibility()
 	await _test_localized_hud_help()
 	await preload("res://tests/helpers/hud_background_hover_checks.gd").run(self)
@@ -237,7 +237,7 @@ func _test_credits_tag() -> void:
 	Progression.credits = 50
 	Progression.credits_changed.emit(20, -30)
 	await frames(1)
-	check(tag.value() == 20 and tag._flash_color == Palette.DANGER, "花費時閃紅")
+	check(tag.value() == 20 and tag._flash_color == UiStyle.color(&"danger"), "花費時閃紅")
 	await end_level(level)
 
 
@@ -272,7 +272,7 @@ func _test_credit_counter_accessibility() -> void:
 	check(tag._shown == 44.0 and tag._flash == 0.0 and not tag.is_processing(),
 			"enabling reduced motion immediately finishes the active count-up")
 	Settings.set_reduce_ui_motion(false)
-	check(Progression.spend(6) and tag._flash > 0.0 and tag._flash_color == Palette.DANGER,
+	check(Progression.spend(6) and tag._flash > 0.0 and tag._flash_color == UiStyle.color(&"danger"),
 			"ordinary expenses still use the red feedback")
 	Settings.set_reduce_flashes(true)
 	check(tag.value() == 38 and tag._shown == 38.0 and tag._flash == 0.0 and not tag.is_processing(),
@@ -374,14 +374,6 @@ func _test_tooltips() -> void:
 	await frames(3)
 	check(hud.credits_tag.tooltip_text != "", "信用點有說明")
 	check(hud.boss_bar.tooltip_text != "", "頭目血條有說明")
-	hud.boss_bar.set_ratio(55.0 / 100.0)
-	check(hud.boss_bar._displayed_percent() == 55, "a mathematically whole percentage does not round up a second time")
-	hud.boss_bar.set_ratio(0.551)
-	check(hud.boss_bar._displayed_percent() == 56, "a genuine fractional percentage still rounds up")
-	hud.boss_bar.set_ratio(0.001)
-	check(hud.boss_bar._displayed_percent() == 1, "a living boss shows at least one percent")
-	hud.boss_bar.set_ratio(0.0)
-	check(hud.boss_bar._displayed_percent() == 0, "an empty bar shows zero")
 	var original := Story.language
 	var help := {
 		"zh": ["改裝武器", "頭目轉階"],
@@ -594,8 +586,7 @@ func _test_radio_panel() -> void:
 	check(layer._radio_root.visible and layer._radio_root.modulate.a < 1.0, "通訊面板從側邊滑入（剛出現時還沒完全不透明）")
 	for i in 40:
 		await runner.get_tree().physics_frame
-	check(layer._radio_root.modulate.a > 0.95 and layer._radio_root.position.is_equal_approx(DialogueLayer.RADIO_HOME), "滑入後停在定位")
-	check(layer._radio_bar.color != Color.BLACK, "講者名字旁有顏色條")
+	check(layer._radio_root.modulate.a > 0.95 and layer._radio_root.position.is_equal_approx(layer._radio_home), "滑入後停在定位")
 	Story._scenes.erase("test_radio_panel")
 	for i in 400:
 		await runner.get_tree().physics_frame
@@ -637,8 +628,7 @@ func _test_banner_below_radio() -> void:
 	await end_level(level)
 
 
-## 通訊對話框的外觀（NE-274）：名牌只有名字；講者的顏色用在頭像框與名牌；頭像格是固定的方格、沒有頭像也不留空框；
-## 長句之後接短句會縮回去；看得出這一句還會停多久；字不超出面板。
+## 通訊的外觀（NE-592）：一塊反白的名字和一句話，沒有框；一出現就是整句的高度，之後接短句會縮回去；水平置中、不出畫面。
 func _test_radio_card() -> void:
 	var level := await start_level(PropsSuite.level_data())
 	var layer: DialogueLayer = Story._layer
@@ -647,52 +637,30 @@ func _test_radio_card() -> void:
 	layer.cancel_radio()
 	await frames(2)
 	var card := layer._radio_root as RadioCard
-	check(card != null, "通訊對話框是通訊卡片")
-	if card == null:
-		Story.auto_skip = old_skip
-		await end_level(level)
-		return
-	var long_line: Array[Dictionary] = [{"name": "老K", "color": Color("ffd23f"), "portrait": "res://art/portraits/old_k.png",
-		"text": "倉庫的電是從隔壁偷接的，燈會閃。看到快壞的燈就繞過去，別站在下面。"}]
+	var long_line: Array[Dictionary] = [{"name": "老K", "text": "倉庫的電是從隔壁偷接的，燈會閃。看到快壞的燈就繞過去，別站在下面。"}]
 	layer.enqueue_radio(&"test_card_long", long_line)
-	# 卡片在自己的畫面更新裡跟上講者的顏色：等到它更新過（機器忙的時候幾個物理影格可能擠在同一個畫面影格）。
-	for i in 60:
-		await frames(1)
-		if card.name_label.get_theme_color(&"font_color").is_equal_approx(Color("ffd23f")):
-			break
-	check(layer._radio_name.text == "老K", "名牌只寫講者的名字（%s）" % layer._radio_name.text)
-	check(card.name_label.get_theme_color(&"font_color").is_equal_approx(Color("ffd23f")) and card.accent.color.is_equal_approx(Color("ffd23f")) and card._box.bracket.a == 0.0,
-			"講者的名字與細直條同色，外框維持低對比")
-	check(card.radio_speaking(), "字還在出現時訊號格是「講話中」")
+	await frames(6)
+	check(layer._radio_name.text == "老K" and (card.name_label.get_theme_stylebox(&"normal") as StyleBoxFlat).bg_color == UiStyle.color(&"accent"),
+			"名字是反白的一塊（%s）" % layer._radio_name.text)
 	var early := card.size.y
-	check(layer.radio_hold_ratio() < 0.0, "字還在出現時不顯示停留線")
 	for i in 600:
 		if layer._radio_text.visible_ratio >= 1.0:
 			break
 		await frames(1)
 	await frames(3)
 	var tall := card.size.y
-	var cell := card._cell.size
-	check(layer._radio_text.get_line_count() >= 2, "長句排成兩行")
-	check(is_equal_approx(early, tall), "面板一出現就是兩行的高度，逐字顯示時不會中途長高（%.0f → %.0f）" % [early, tall])
-	check(is_equal_approx(cell.x, RadioCard.PORTRAIT_SIZE) and is_equal_approx(cell.y, RadioCard.PORTRAIT_SIZE), "頭像格是固定的方格，不跟著句子拉長（%s）" % cell)
-	check(card.get_global_rect().grow(1.0).encloses(layer._radio_text.get_global_rect()), "字在面板裡面")
-	var first := layer.radio_hold_ratio()
-	await frames(30)
-	var later := layer.radio_hold_ratio()
-	check(first > 0.0 and first <= 1.0 and later < first and not card.radio_speaking(), "整句出現後停留線開始倒數（%.2f → %.2f）" % [first, later])
-	# 接一句沒有頭像的短句：縮回一行、頭像格還在。
+	var view := card.get_viewport_rect()
+	check(layer._radio_text.get_line_count() >= 2 and is_equal_approx(early, tall), "一出現就是整句的高度，逐字顯示時不會中途長高（%.0f → %.0f）" % [early, tall])
+	check(card.get_global_rect().grow(1.0).encloses(layer._radio_text.get_global_rect()) and view.encloses(card.get_global_rect())
+			and absf(card.get_global_rect().get_center().x - view.get_center().x) <= 2.0, "整句在畫面下方置中（%s）" % card.get_global_rect())
 	layer.cancel_radio()
-	var short_line: Array[Dictionary] = [{"name": "不明訊號", "color": Color("9aa7b4"), "portrait": "", "text": "有人嗎。"}]
+	var short_line: Array[Dictionary] = [{"name": "不明訊號", "text": "有人嗎。"}]
 	layer.enqueue_radio(&"test_card_short", short_line)
 	for i in 60:
 		await frames(1)
-		if card.name_label.get_theme_color(&"font_color").is_equal_approx(Color("9aa7b4")) and card.size.y < tall - 2.0:
+		if card.size.y < tall - 2.0:
 			break
-	check(card.size.y < tall - 2.0, "長句之後接短句，面板縮回去（%.0f → %.0f）" % [tall, card.size.y])
-	check(not card.portrait.visible and card._cell.visible and is_equal_approx(card._cell.size.x, RadioCard.PORTRAIT_SIZE),
-			"沒有頭像的講者：頭像格還在（畫只有聲音的波形），不留空框")
-	check(card.name_label.get_theme_color(&"font_color").is_equal_approx(Color("9aa7b4")), "換講者時顏色跟著換")
+	check(card.size.y < tall - 2.0, "長句之後接短句會縮回去（%.0f → %.0f）" % [tall, card.size.y])
 	layer.cancel_radio()
 	Story.auto_skip = old_skip
 	await end_level(level)
@@ -706,7 +674,7 @@ func _test_radio_clearance() -> void:
 	Story.reset_active_presentation(&"test_setup")
 	var obstacle := Node.new()
 	runner.get_tree().root.add_child(obstacle)
-	var screen_rect := Rect2(DialogueLayer.RADIO_HOME + Vector2(90, 25), Vector2(36, 36))
+	var screen_rect := Rect2(Vector2(302, 312), Vector2(36, 36))
 	var world_rect := layer.get_viewport().get_canvas_transform().affine_inverse() * screen_rect
 	PromptLayout.add_obstacle(obstacle, func() -> Rect2: return world_rect)
 	Story._scenes["test_radio_clearance"] = {"mode": "radio", "freeze": true, "lines": [{"speaker": "mei", "text": "通訊閱讀期間保留完整的角色空間。"}]}
@@ -799,29 +767,25 @@ func _test_radio_crowded_gutter() -> void:
 	Story.auto_skip = old_skip
 
 
-## 生命數字的筆畫要完整落在底板裡，左右空隙相同：量實際畫出來的筆畫，換字型時才抓得到（NE-555）。
-func _test_number_block_fits() -> void:
-	for number: String in ["06", "88", "100", "996", "888", "9998", "8888"]:
-		var ink := _ink_range(UiStyle.heavy_font(true), number, HudInstruments.NUMBER_SIZE)
-		var block := HudInstruments.number_block_size(number)
-		var left := HudInstruments.NUMBER_PAD + ink.x
-		var right := block.x - HudInstruments.slant_at_baseline() - HudInstruments.NUMBER_PAD - ink.y
-		check(left >= 1.0 and right >= 1.0 and absf(left - right) <= 2.0, "health %s stays inside its plate with even gaps (left %.1f, right %.1f)" % [number, left, right])
-
-
-## 一串字實際筆畫的左右邊界（不是排版寬度）。
-func _ink_range(font: Font, text: String, size: int) -> Vector2:
-	var line := TextLine.new()
-	line.add_string(text, font, size)
-	var server := TextServerManager.get_primary_interface()
-	var ink := Vector2(INF, -INF)
-	var pen := 0.0
-	for glyph: Dictionary in server.shaped_text_get_glyphs(line.get_rid()):
-		var at := Vector2i(glyph["font_size"], 0)
-		var start := pen + server.font_get_glyph_offset(glyph["font_rid"], at, glyph["index"]).x
-		ink = Vector2(minf(ink.x, start), maxf(ink.y, start + server.font_get_glyph_size(glyph["font_rid"], at, glyph["index"]).x))
-		pen += glyph["advance"]
-	return ink
+## 子彈（NE-592）：剩四分之一以下算快沒了；三位數的彈匣也不撐出右下角。心電圖一下心跳一格血，剩一格算快死。
+func _test_ammo_and_pulse() -> void:
+	var level := await start_level(PropsSuite.level_data())
+	await frames(2)
+	var board := level.hud.instruments
+	board.mag_size = 12
+	board.mag = 4
+	check(not board.is_ammo_low(), "a third of the magazine is not low")
+	board.mag = 3
+	check(board.is_ammo_low(), "a quarter of the magazine turns the number red")
+	board.mag_size = 200
+	board.mag = 200
+	var view := Rect2(Vector2.ZERO, Vector2(640, 360))
+	check(view.encloses(board._weapon_rect()), "a three-digit magazine stays on screen (%s)" % board._weapon_rect())
+	EventBus.player_health_changed.emit(1, 6)
+	check(board.is_low() and board._pulse._beats == 1, "one heart left is one beat and counts as low")
+	EventBus.player_health_changed.emit(6, 6)
+	check(not board.is_low() and board._pulse._beats == 6, "full health shows a beat for every heart")
+	await end_level(level)
 
 
 ## 角落儀表（NE-512）：左上生命與右下武器各登記一塊避讓範圍，都留在自己的角落，畫面中央留給世界提示。

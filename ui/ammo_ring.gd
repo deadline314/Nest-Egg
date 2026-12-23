@@ -22,7 +22,7 @@ var max_ammo := 0
 ## -1 代表無限。
 var reserve := 0
 var ammo_per_shot := 1
-var weapon_color := Palette.CYAN
+var weapon_color := UiStyle.color(&"accent")
 var is_energy := false
 
 var _player_ref := PlayerRef.new()
@@ -168,18 +168,18 @@ func _draw() -> void:
 		return
 	var p := _point
 	if _has_mag and _reloading:
-		_draw_reload_arc(p, _reload_progress, LightKit.glow(Palette.WHITE, 1.6), alpha)
+		_draw_reload_arc(p, _reload_progress, LightKit.glow(UiStyle.color(&"ink"), 1.6), alpha)
 		if not _corner_instruments():
 			var label_alpha := 1.0 if _reduce_pulses else 0.7 + 0.3 * sin(_time * 12.0)
 			_shadowed(p + RELOAD_TEXT_OFFSET, _reload_label(), RELOAD_TEXT_SIZE,
-					Color(LightKit.glow(Palette.WHITE, 1.5), label_alpha * alpha))
+					Color(LightKit.glow(UiStyle.color(&"ink"), 1.5), label_alpha * alpha))
 	elif _has_mag and _done_left > 0.0:
 		# Keep the filled arc in place while changing its colour and fading it away.
 		var intensity := lerpf(1.0, 2.2, _flash_scale)
-		_draw_reload_arc(p, 1.0, LightKit.glow(weapon_color, intensity), _done_left / DONE_TIME * alpha)
+		_draw_reload_arc(p, 1.0, LightKit.glow(UiStyle.color(&"accent"), intensity), _done_left / DONE_TIME * alpha)
 	elif _show_low_hint():
 		_shadowed(p + RELOAD_TEXT_OFFSET, _low_reload_hint, RELOAD_TEXT_SIZE,
-				Color(LightKit.glow(Palette.WARNING, 1.6), 0.8 * alpha))
+				Color(LightKit.glow(UiStyle.color(&"accent"), 1.6), 0.8 * alpha))
 	if _name_left > 0.0 and not _corner_instruments():
 		var k := minf(1.0, _name_left / 0.3)
 		var offset := -10.0 if _reduce_motion else -10.0 + 3.0 * (1.0 - k)
@@ -198,6 +198,6 @@ func _shadowed(pos: Vector2, text: String, size: int, color: Color) -> void:
 ## 換彈進度弧：由下往上填滿。
 func _draw_reload_arc(p: Vector2, progress: float, fill: Color, alpha: float) -> void:
 	draw_arc(p, RADIUS, ARC_FROM, ARC_TO, 24, Color(0, 0, 0, 0.5 * alpha), ARC_WIDTH + 2.0)
-	draw_arc(p, RADIUS, ARC_FROM, ARC_TO, 24, Color(0.05, 0.08, 0.12, 0.7 * alpha), ARC_WIDTH)
+	draw_arc(p, RADIUS, ARC_FROM, ARC_TO, 24, Color(UiStyle.color(&"panel"), 0.7 * alpha), ARC_WIDTH)
 	if progress > 0.0:
 		draw_arc(p, RADIUS, lerpf(ARC_TO, ARC_FROM, progress), ARC_TO, 24, Color(fill, alpha), ARC_WIDTH)

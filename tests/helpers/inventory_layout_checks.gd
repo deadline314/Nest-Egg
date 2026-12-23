@@ -26,8 +26,8 @@ static func run(suite: TestSuite) -> void:
 	var page := shop._pages[shop._current] as PawnPage
 	var detail := page._detail
 	var bounds := shop._page_host.get_global_rect()
-	suite.check(bounds.encloses(detail.get_global_rect().grow(-0.5)) and not detail._action.get_global_rect().intersects(shop._legend_label.get_global_rect()), "large real pawn detail and action stay above the inventory footer")
-	suite.check(detail._body.text == UiKit.keep_tail(page._entries[page._selected].detail_body) and detail._action.text == page._entries[page._selected].action_label, "bounded pawn details retain original full text, price and action")
+	suite.check(bounds.encloses(detail.get_global_rect().grow(-0.5)) and not detail.get_global_rect().intersects(shop._legend_label.get_global_rect()), "large real pawn detail stays above the inventory footer")
+	suite.check(detail._body.text == UiKit.keep_tail(page._entries[page._selected].detail_body), "bounded pawn details retain the original full text")
 	var scrolls := detail.find_children("*", "ScrollContainer", true, false)
 	suite.check(scrolls.size() == 1, "long pawn details expose one bounded reading region")
 	# 真實的典當說明在 120% 字級也放得下（NE-556 改短後），不顯示捲動提示；捲動改用加長的同一筆說明驗證。
@@ -65,7 +65,7 @@ static func run(suite: TestSuite) -> void:
 		var reader := preload("res://ui/inventory/document_reader.gd").new()
 		page.add_child(reader)
 		var document := StoryItems.find(&"ch3_report_p17")
-		reader.show_document(document.title_text(), document.body_text(), document.color)
+		reader.show_document(document.title_text(), document.body_text())
 		await suite.frames(3)
 		var behind := scroll.scroll_vertical
 		await _key(suite, KEY_PAGEDOWN)
@@ -86,15 +86,15 @@ static func _check_backpack_language(suite: TestSuite, bag: InventoryScreen) -> 
 	var language := Story.language
 	var gamepad := InputBindings.using_gamepad
 	var device := InputBindings.active_device
-	for option: Array in [["en", "Inventory", "Weapons", "Credits", "Tabs"], ["ja", "所持品", "武器", "クレジット", "切替"]]:
+	for option: Array in [["en", "Weapons", "Credits", "Tabs"], ["ja", "武器", "クレジット", "切替"]]:
 		Story.set_language(option[0])
 		InputBindings._set_device(true, 999)
 		bag.open()
 		await suite.frames(3)
 		var tab := bag._tab_buttons[bag.page_index(WeaponsPage)]
-		suite.check(bag._title.text == option[1] and tab.text == option[2] and not tab.tooltip_text.is_empty(),
-				"reopening the backpack refreshes its title, tabs and hover help in " + str(option[0]))
-		suite.check(bag._credits.text.begins_with(option[3]) and bag._legend_label.text.contains(option[4])
+		suite.check(tab.text == option[1] and not tab.tooltip_text.is_empty(),
+				"reopening the backpack refreshes its tabs and hover help in " + str(option[0]))
+		suite.check(bag._credits_name.text == option[2] and bag._legend_label.text.contains(option[3])
 				and bag._legend_label.get_combined_minimum_size().x <= bag._legend_label.size.x + 1.0,
 				"localized credits and controller directions fit at 120% text size in " + str(option[0]))
 		suite.check(bag._frame.get_global_rect().grow(0.5).encloses(bag._tab_buttons.back().get_global_rect()),

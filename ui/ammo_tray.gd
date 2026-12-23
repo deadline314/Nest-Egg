@@ -33,7 +33,7 @@ var presence := HudPresence.new()
 var ammo := 0
 var max_ammo := 0
 var reserve := 0
-var weapon_color := Palette.CYAN
+var weapon_color := UiStyle.color(&"accent")
 var is_energy := false
 
 var _player_ref := PlayerRef.new()
@@ -359,7 +359,7 @@ func _draw() -> void:
 		_draw_icons(alpha, pulse, state_low, flip)
 	if ammo == 0 and not _reloading:
 		var hint_alpha := 1.0 if _reduce_effects else 0.6 + 0.4 * sin(_time * 6.0)
-		_text(_pos + Vector2(-16 if _draw_side < 0.0 else 0.0, 7.0), _hint, LightKit.glow(Palette.NEON_YELLOW, 1.3), alpha * hint_alpha, 9)
+		_text(_pos + Vector2(-16 if _draw_side < 0.0 else 0.0, 7.0), _hint, LightKit.glow(UiStyle.color(&"accent"), 1.3), alpha * hint_alpha, 9)
 	_draw_ejects(alpha)
 	_draw_reserve(alpha)
 
@@ -377,7 +377,7 @@ func _draw_icons(alpha: float, pulse: float, state_low: bool, flip: float) -> vo
 		else:
 			draw_texture_rect(empty_tex, rect, false, Color(1, 1, 1, alpha * 0.8))
 	if _per_icon >= 2.0:
-		_text(_slot_position(count - 1) + Vector2(0, -3), "×%d" % roundi(_per_icon), Palette.UI_MUTED, alpha, 9)
+		_text(_slot_position(count - 1) + Vector2(0, -3), "×%d" % roundi(_per_icon), UiStyle.color(&"muted"), alpha, 9)
 
 
 ## Pure geometry shared by drawing and prompt obstruction; preserves current slide/pop/flip animation.
@@ -405,7 +405,7 @@ func _draw_battery(alpha: float, pulse: float, state_low: bool, flip: float) -> 
 		if i < shown:
 			draw_rect(rect, color)
 		else:
-			draw_rect(rect, Color(0.5, 0.62, 0.75, alpha * 0.3), false, 1.0)
+			draw_rect(rect, Color(UiStyle.color(&"line"), alpha * 0.5), false, 1.0)
 
 
 ## 電池圖示與第 i 格電池的位置：和子彈一樣以中心沿連續方向排列，轉身時平滑收攏再展開。
@@ -500,7 +500,7 @@ func _draw_ejects(alpha: float) -> void:
 ## 備彈：小數字，無限備彈顯示符號。
 func _draw_reserve(alpha: float) -> void:
 	var text := "∞" if reserve < 0 else str(reserve)
-	_text(_reserve_anchor(), text, Palette.UI_MUTED, alpha, 9, _reserve_right_aligned())
+	_text(_reserve_anchor(), text, UiStyle.color(&"muted"), alpha, 9, _reserve_right_aligned())
 
 
 ## 備彈數字：在背後時寫在彈帶下方靠主角；移到頭頂時改寫在整排靠畫面內側的那一端（外側可能就是畫面邊緣），不壓到頭髮。

@@ -2,7 +2,7 @@ class_name InventoryScreen
 extends CanvasLayer
 ## 背包畫面：Tab／I 開關，開啟時遊戲暫停。分頁（武器與彈藥、改裝、消耗品、義體、劇情道具、角色狀態）
 ## Q／E 或滑鼠切換，方向鍵或滑鼠選擇，Enter／左鍵確認；每個操作都有一句提示顯示在底部。
-## 版面（NE-244）：左側清單與詳情，右側一欄是信用點與凜的立繪（陪伴閱讀，不放操作）；自帶角色圖的分頁不顯示這一欄。
+## 版面（NE-592）：左邊一排分類，選到的那個是大字；右邊上面是一列一列的項目，下面是選到的那一項。沒有框。
 ## 版面與輸入在這裡，分頁內容各自獨立（見 InventoryPage）；新增分頁只要在 _create_pages() 加一行。
 
 signal opened
@@ -10,28 +10,19 @@ signal closed
 
 const PAGE_SLIDE := 10.0
 const MESSAGE_TIME := 2.4
-const MARGIN := Vector2(24, 10)
-const HEADER_HEIGHT := 34.0
-const FOOTER_HEIGHT := 24.0
-const TABS_LEFT := 96.0
-const TAB_GAP := 4
-const TAB_MAX_WIDTH := 104.0
-const LEGEND_WIDTH := 292.0
-## 右側立繪欄：寬度依立繪比例（約 1:3.2）與可用高度決定；欄與內容之間的間距。
-## 拼貼版面（NE-403）：標題字級、標題底板比標題多出來的留白、分頁吊牌的傾斜（度，交錯）、信用點滾動的時間。
-## NE-412：標題底板約是 NE-403 的兩倍；分頁吊牌從一條橫桿垂下來，繩長不同（往下多垂幾像素），開啟時輕輕晃一下再停。
-const TITLE_SIZE := 34
-const TITLE_PLATE_PAD := Vector2(34, 10)
-const TAB_TILTS: Array[float] = [0.0]
-const TAB_DROPS: Array[float] = [0.0]
-const TAB_HEIGHT := 26.0
-## 橫桿在分頁上方幾像素。
-const ROD_RISE := 7.0
 const CREDITS_ROLL := 0.28
-## 開啟時分頁吊牌依序彈入：第一張的延遲與間隔（最後一張也在 300 毫秒內停好）。
-const PORTRAIT_WIDTH := 104.0
-const PORTRAIT_GAP := 8.0
-const CREDITS_HEIGHT := 16.0
+const CREDITS_FORMAT := "¥%d"
+## 左邊的分類：選到的那個從大到小挑第一個放得下的字級，其他一樣大。
+const CATEGORY_AREA := Rect2(32, 26, 176, 230)
+const CATEGORY_SIZES: Array[int] = [60, 48, 36]
+const CATEGORY_SIZE := 24
+const IDLE_ALPHA := 0.55
+const TITLE_AT := Vector2(33, 8)
+const CREDITS_AT := Vector2(33, 268)
+const PAGE_AREA := Rect2(213, 36, 400, 272)
+const HINT_AT := Vector2(221, 311)
+const LEGEND_AT := Vector2(221, 330)
+const FOOTER_WIDTH := 392.0
 const Labels := preload("res://ui/inventory/inventory_labels.gd")
 
 ## 死亡或過關時由關卡關閉，避免和結算畫面同時出現。
@@ -44,14 +35,14 @@ var _current := 0
 var _root: Control
 var _frame: Control
 var _title: Label
-var _title_plate: CollagePlate
-var _scan: ColorRect
-var _tabs: HBoxContainer
-var _rod: Control
-var _tab_buttons: Array[TagButton] = []
+var _tabs: VBoxContainer
+var _tab_buttons: Array[Button] = []
+## 選到的分類自己一份掃描線材質：切換時一格一格刷出來。
+var _sweep: ShaderMaterial
+var _sweep_tween: Tween
 var _page_host: Control
-var _portrait: SidePortrait
 var _credits: Label
+var _credits_name: Label
 var _hint_label: Label
 var _legend_label: KeyLegend
 var _message_left := 0.0
@@ -141,9 +132,9 @@ func open() -> void:
 	UiKit.set_cursor_visible(true)
 	_set_open_state(true)
 	_title.text = _screen_title()
+	_title.visible = _pages.size() > 1  # 只有一頁時大字已經是同一句
 	for page in _pages:
 		page.visible = false
-	_portrait.acquire()
 	_show_page(_current, false)
 	_refresh_tab_labels()
 	_refresh_legend()
@@ -183,6 +174,7 @@ func select_tab(index: int) -> void:
 	UiCue.fire(&"ui_tab", self)
 	_show_page(index, true)
 	_refresh_tab_labels()
+	_sweep_in()
 
 
 # ---------------------------------------------------------------------------
@@ -192,94 +184,69 @@ func select_tab(index: int) -> void:
 func _build_layout() -> void:
 	_root = UiKit.full_rect_root(self)
 	_root.mouse_filter = Control.MOUSE_FILTER_STOP
-	_root.add_child(InventoryBackdrop.new())
-
+	_root.add_child(SceneBackdrop.new())
 	_frame = Control.new()
 	_frame.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(_frame)
-	_frame.resized.connect(func() -> void: _frame.pivot_offset = _frame.size * 0.5)
 
-	# 標題（NE-512）：粗的窄體大字，左邊一條重點色粗邊、下面一條細線（CollagePlate）。
-	_title_plate = CollagePlate.new()
-	_frame.add_child(_title_plate)
-	_title = UiKit.label(_screen_title(), TITLE_SIZE - 8, UiStyle.color(&"ink"))
-	_title.add_theme_font_override(&"font", UiStyle.heavy_font())
-	_title.position = Vector2(MARGIN.x + 8.0, MARGIN.y - 1.0)
+	# 背包自己就是分類大字；只有補給點要寫這是哪一家。
+	_title = UiKit.pixel("", 12, UiStyle.color(&"muted"))
+	_title.position = TITLE_AT
 	_frame.add_child(_title)
-
-	# 分頁一排斜切的項目，所在的那一頁色塊反白。
-	_rod = Control.new()
-	_rod.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_rod.draw.connect(_draw_rod)
-	_frame.add_child(_rod)
-	_tabs = HBoxContainer.new()
-	_tabs.position = Vector2(TABS_LEFT, MARGIN.y)
-	_tabs.add_theme_constant_override(&"separation", TAB_GAP)
+	_sweep = UiStyle.scan_material().duplicate()
+	_tabs = VBoxContainer.new()
+	_tabs.position = CATEGORY_AREA.position
+	_tabs.size = CATEGORY_AREA.size
+	_tabs.add_theme_constant_override(&"separation", 0)
 	_frame.add_child(_tabs)
-	_title.minimum_size_changed.connect(_layout_header)
 
 	_page_host = Control.new()
-	_page_host.position = Vector2(MARGIN.x, MARGIN.y + HEADER_HEIGHT + 8)
-	_page_host.size = Vector2(640 - MARGIN.x * 2, 360 - MARGIN.y * 2 - HEADER_HEIGHT - FOOTER_HEIGHT - 14)
+	_page_host.position = PAGE_AREA.position
+	_page_host.size = PAGE_AREA.size
 	_page_host.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_frame.add_child(_page_host)
 
-	# 右側一欄：上面是信用點，下面是立繪；立繪停在說明列上方，不壓到底部的操作提示。
-	var column_x := 640 - MARGIN.x - PORTRAIT_WIDTH
-	_credits = UiKit.label("", 11, Palette.NEON_YELLOW, HORIZONTAL_ALIGNMENT_RIGHT)
-	_credits.position = Vector2(column_x, _page_host.position.y)
-	_credits.size = Vector2(PORTRAIT_WIDTH, CREDITS_HEIGHT)
-	_credits.clip_text = true
+	_credits_name = UiKit.caption("")
+	_credits_name.position = CREDITS_AT
+	_frame.add_child(_credits_name)
+	_credits = UiKit.pixel("", 24)
+	_credits.position = CREDITS_AT + Vector2(0, 11)
 	_credits.mouse_filter = Control.MOUSE_FILTER_PASS
 	_frame.add_child(_credits)
-	_portrait = SidePortrait.new()
-	_frame.add_child(_portrait)
-	_layout_side_column()
 
-	_hint_label = UiKit.label("", 11, Palette.UI_TEXT)
-	_hint_label.position = Vector2(MARGIN.x, 360 - MARGIN.y - FOOTER_HEIGHT + 2)
-	_hint_label.size = Vector2(320, 18)
+	_hint_label = UiKit.label("")
+	_hint_label.position = HINT_AT
+	_hint_label.size = Vector2(FOOTER_WIDTH, 16)
 	_hint_label.clip_text = true
-	# 放大文字時說明比狀態列長：用省略號收尾，不從字的中間切開（完整說明在右側細節）。
+	# 放大文字時說明比這一行長：用省略號收尾，不從字的中間切開。
 	_hint_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_frame.add_child(_hint_label)
 	_legend_label = KeyLegend.new()
-	_legend_label.alignment = BoxContainer.ALIGNMENT_END
-	_legend_label.position = Vector2(640 - MARGIN.x - LEGEND_WIDTH, 360 - MARGIN.y - FOOTER_HEIGHT + 4)
-	_legend_label.size = Vector2(LEGEND_WIDTH, 16)
+	_legend_label.position = LEGEND_AT
+	_legend_label.size = Vector2(FOOTER_WIDTH, 16)
 	_frame.add_child(_legend_label)
 
-	# 開啟時掃過畫面中央的亮線（CRT 開機）。
-	_scan = ColorRect.new()
-	_scan.color = Color(0.8, 1.0, 1.0, 0.9)
-	_scan.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_scan.position = Vector2(0, 179)
-	_scan.size = Vector2(640, 2)
-	_scan.visible = false
-	_root.add_child(_scan)
 
-
-## 分頁是一排斜切的項目：目前所在的那一頁色塊反白（不取得焦點，和修前一樣只用 Q/E 與滑鼠切換）。
-func _make_tab_button(index: int, width: float) -> TagButton:
-	var button := TagButton.new()
-	button.toggle_mode = false
-	button.text_only = true
+## 一個分類：只有字，不取得焦點（用 Q/E 與滑鼠切換）。
+func _make_tab_button(index: int) -> Button:
+	var button := Button.new()
 	button.focus_mode = Control.FOCUS_NONE
-	button.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	button.text_margin = 4.0
-	button.text_margin_right = 4.0
-	button.hang_drop = TAB_DROPS[index % TAB_DROPS.size()]
-	button.custom_minimum_size = Vector2(width, TAB_HEIGHT + button.hang_drop)
-	button.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	for state: StringName in [&"normal", &"hover", &"pressed", &"hover_pressed"]:
+		button.add_theme_stylebox_override(state, UiStyle.empty_box())
+	for state: StringName in [&"font_hover_color", &"font_pressed_color", &"font_hover_pressed_color"]:
+		button.add_theme_color_override(state, UiStyle.color(&"accent"))
+	PixelText.bind(button, CATEGORY_SIZE)
 	button.pressed.connect(func() -> void: select_tab(index))
 	button.mouse_entered.connect(func() -> void: _show_hint(_pages[index].tab_tooltip()))
 	return button
 
 
-## 畫面標題（子類別可覆寫，例如補給點）。
+## 左上角的店名（子類別可覆寫，例如補給點）；背包沒有。
 func _screen_title() -> String:
-	return Labels.get_text(&"pack_title")
+	return ""
 
 
 ## 底部右側的操作提示（可用 {動作} 佔位符）。
@@ -313,11 +280,8 @@ func _build_pages() -> Array[InventoryPage]:
 
 func _create_pages() -> void:
 	var pages := _build_pages()
-	# 分頁標籤的寬度依分頁數量自動縮放，塞得進畫面。
-	var available := 640.0 - TABS_LEFT - MARGIN.x
-	var tab_width := minf(TAB_MAX_WIDTH, (available - TAB_GAP * (pages.size() - 1)) / pages.size())
 	for i in pages.size():
-		var button := _make_tab_button(i, tab_width)
+		var button := _make_tab_button(i)
 		_tabs.add_child(button)
 		_tab_buttons.append(button)
 		var page := pages[i]
@@ -328,55 +292,40 @@ func _create_pages() -> void:
 		page.visible = false
 		_page_host.add_child(page)
 		_pages.append(page)
-	# 只有一個分頁（補給點）時不需要分頁標籤。
-	_tabs.visible = pages.size() > 1
-	_rod.visible = _tabs.visible
 	_refresh_tab_labels()
-
-
-## Counter names can be wider than the bag title, including after text-size changes.
-func _layout_header() -> void:
-	var title_size := _title.get_combined_minimum_size()
-	_title_plate.position = _title.position - Vector2(8.0, 0.0)
-	_title_plate.size = title_size + Vector2(8.0, 2.0)
-	if _tab_buttons.is_empty():
-		return
-	_tabs.position.x = maxf(TABS_LEFT, _title.position.x + _title.get_combined_minimum_size().x + 12.0)
-	var available := maxf(0.0, 640.0 - _tabs.position.x - MARGIN.x - TAB_GAP * (_tab_buttons.size() - 1))
-	var preferred := minf(TAB_MAX_WIDTH, available / _tab_buttons.size())
-	var needed := 0.0
-	var padding := 0.0
-	for button in _tab_buttons:
-		var natural := button.get_minimum_size().x
-		needed += natural
-		padding += maxf(0.0, preferred - natural)
-	# Wide captions use their intrinsic width. Use the remaining space for shorter tabs.
-	var share := clampf((available - needed) / padding, 0.0, 1.0) if padding > 0.0 else 0.0
-	for button in _tab_buttons:
-		var natural := button.get_minimum_size().x
-		button.custom_minimum_size.x = natural + maxf(0.0, preferred - natural) * share
-	_rod.position = _tabs.position - Vector2(6.0, ROD_RISE + 2.0)
-	_rod.size = Vector2(640.0 - MARGIN.x - _rod.position.x + 4.0, 6.0)
-	_rod.queue_redraw()
-
-
-## 分頁下方一條細線（舊版的橫桿位置；NE-512 起只是一條分隔線）。
-func _draw_rod() -> void:
-	_rod.draw_line(Vector2(0, _rod.size.y - 1.0), Vector2(_rod.size.x, _rod.size.y - 1.0), Color(UiStyle.color(&"line"), 0.0), 1.0)
 
 
 func _refresh_tab_labels() -> void:
 	for i in _pages.size():
 		var button := _tab_buttons[i]
 		var selected := i == _current
-		button.text = _pages[i].tab_title() + (" ●" if _pages[i].tab_has_alert() and not selected else "")
-		button.tooltip_text = _pages[i].tab_tooltip()
-		button.pinned = selected
 		var alert := _pages[i].tab_has_alert() and not selected
-		button.accent = Palette.MAGENTA if alert else Palette.CYAN
-		# 目前的分頁色塊鋪滿、字反白（TagButton 自己設）；其他分頁平常是灰字，有新東西是洋紅字。
-		button.idle_text_color = Palette.MAGENTA if alert else Palette.UI_MUTED
-	_layout_header()
+		button.text = _pages[i].tab_title() + (" *" if alert else "")
+		button.tooltip_text = _pages[i].tab_tooltip()
+		button.material = _sweep if selected else UiStyle.scan_material()
+		button.add_theme_color_override(&"font_color", UiStyle.color(&"accent") if selected or alert else Color(UiStyle.color(&"ink"), IDLE_ALPHA))
+		button.set_meta(PixelText.META, _category_size(button.text) if selected else CATEGORY_SIZE)
+		PixelText.refit(button)
+
+
+static func _category_size(text: String) -> int:
+	for size in CATEGORY_SIZES:
+		if PixelText.width(text, size) <= CATEGORY_AREA.size.x:
+			return size
+	return CATEGORY_SIZE
+
+
+## 選到的分類像舊螢幕那樣一格一格刷出來；操作不等它。
+func _sweep_in() -> void:
+	if _sweep_tween != null and _sweep_tween.is_valid():
+		_sweep_tween.kill()
+	_sweep.set_shader_parameter(&"reveal", 1.0)
+	if Settings.get_reduce_ui_motion():
+		return
+	_sweep.set_shader_parameter(&"extent", _tab_buttons[_current].get_combined_minimum_size())
+	_sweep.set_shader_parameter(&"reveal", 0.0)
+	_sweep_tween = create_tween()
+	_sweep_tween.tween_method(func(done: float) -> void: _sweep.set_shader_parameter(&"reveal", done), 0.0, 1.0, UiStyle.duration("enter"))
 
 
 func _show_page(index: int, animate: bool) -> void:
@@ -384,13 +333,6 @@ func _show_page(index: int, animate: bool) -> void:
 	_refresh_legend.call_deferred()  # 換頁後這一頁的額外按鍵項目跟著換
 	for other in _pages:
 		other.visible = other == page
-	# 自帶角色圖的分頁（角色狀態）用整個寬度，右側欄收起，避免同時出現兩個凜。
-	var side := page.shows_side_portrait()
-	_portrait.visible = side
-	_credits.visible = side
-	_page_host.size.x = 640 - MARGIN.x * 2 - (PORTRAIT_WIDTH + PORTRAIT_GAP if side else 0.0)
-	if side:
-		_layout_side_column()
 	page.page_shown(animate)
 	if _page_tween != null and _page_tween.is_valid():
 		_page_tween.kill()
@@ -417,12 +359,12 @@ func _on_page_hint(text: String, page_index: int) -> void:
 
 func _show_hint(text: String) -> void:
 	_hint_label.text = text
-	_hint_label.add_theme_color_override(&"font_color", Palette.UI_TEXT)
+	_hint_label.add_theme_color_override(&"font_color", UiStyle.color(&"ink"))
 
 
 func _show_message(text: String, is_warning: bool) -> void:
 	_hint_label.text = text
-	_hint_label.add_theme_color_override(&"font_color", Palette.WARNING if is_warning else Palette.CYAN)
+	_hint_label.add_theme_color_override(&"font_color", UiStyle.color(&"danger" if is_warning else &"accent"))
 	_message_left = MESSAGE_TIME
 	_refresh_tab_labels()
 
@@ -431,35 +373,24 @@ func _show_message(text: String, is_warning: bool) -> void:
 # 開關動畫
 # ---------------------------------------------------------------------------
 
-## 立繪從信用點那一行的下面開始（放大文字時那一行會變高），停在說明列上方。
-func _layout_side_column() -> void:
-	var column_x := 640 - MARGIN.x - PORTRAIT_WIDTH
-	var credits_height := maxf(CREDITS_HEIGHT, _credits.get_combined_minimum_size().y)
-	_credits.size = Vector2(PORTRAIT_WIDTH, credits_height)
-	var top := _page_host.position.y + credits_height + 4.0
-	_portrait.position = Vector2(column_x, top)
-	_portrait.size = Vector2(PORTRAIT_WIDTH, _page_host.position.y + _page_host.size.y - top)
-
-
 ## 信用點改變時數字滾動到新的值（「減少動態」時直接顯示）。
 func _on_credits_changed(credits_now: int, delta: int) -> void:
 	if not _is_open:
 		return
 	_refresh_credits()
 	if delta != 0:
-		UiMotion.count_up(_credits, credits_now - delta, credits_now, CREDITS_ROLL, Labels.get_text(&"credits"))
+		UiMotion.count_up(_credits, credits_now - delta, credits_now, CREDITS_ROLL, CREDITS_FORMAT)
 
 
 func _refresh_credits() -> void:
 	if _is_open:
-		_credits.text = Labels.get_text(&"credits") % Progression.credits
+		_credits_name.text = Labels.get_text(&"credits")
+		_credits.text = CREDITS_FORMAT % Progression.credits
 		_credits.tooltip_text = Labels.get_text(&"credits_help")
 
 
-## 關閉時停用所有子節點的處理，背包不佔 CPU；立繪貼圖也一併放掉。
+## 關閉時停用所有子節點的處理，背包不佔 CPU。
 func _set_open_state(open_state: bool) -> void:
-	if not open_state and _portrait != null:
-		_portrait.release()
 	_root.visible = open_state
 	_root.process_mode = Node.PROCESS_MODE_ALWAYS if open_state else Node.PROCESS_MODE_DISABLED
 	set_process(open_state)
@@ -467,19 +398,10 @@ func _set_open_state(open_state: bool) -> void:
 
 func _play_open_animation() -> void:
 	_kill_open_tween()
+	_root.modulate.a = 1.0
+	_sweep_in()
 	if Settings.get_reduce_ui_motion():
-		_frame.scale = Vector2.ONE
-		_frame.modulate = Color.WHITE
-		_root.modulate.a = 1.0
-		_scan.visible = false
 		return
-	# NE-512：整頁淡入，標題與分頁依序淡入並往右滑一小段；不再壓扁展開、不閃掃描線（動態克制、不過曝）。
-	_frame.scale = Vector2.ONE
-	_frame.modulate = Color.WHITE
-	_scan.visible = false
-	_title_plate.intro(0.0)
-	for i in _tab_buttons.size():
-		_tab_buttons[i].intro(UiStyle.stagger_step(_tab_buttons.size()) * i)
 	_root.modulate.a = 0.0
 	_open_tween = create_tween()
 	UiStyle.ease_tween(_open_tween.tween_property(_root, "modulate:a", 1.0, UiStyle.duration("enter")), &"out")

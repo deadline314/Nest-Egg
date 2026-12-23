@@ -9,7 +9,7 @@ const CHARACTER := "rin"
 ## 角色站立時的寬 ÷ 高（含頭髮與外套的擺動範圍）：決定角色在欄位裡佔的範圍。
 const ASPECT := 0.42
 ## 背光與接觸影（HDR 2D 在線性色彩混色，透明度要比感覺低）。背光是放射漸層，中心最亮、往外淡到透明。
-const GLOW := Color(0.25, 0.85, 0.95, 0.22)
+static var GLOW := Color(UiStyle.color(&"accent"), 0.16)
 const SHADOW := Color(0.0, 0.0, 0.0, 0.45)
 ## 背光相對角色的大小（寬、高倍率）與中心高度（從頭頂算起的比例）。
 const GLOW_SCALE := Vector2(1.5, 0.9)

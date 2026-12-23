@@ -405,7 +405,7 @@ func _build_ui() -> void:
 	_initial_cover_pending = not _overlay_mode
 	_fade = _overlay(Color(0, 0, 0, 1.0 if _initial_cover_pending else 0.0))
 	# 置中旁白（時間跳躍、地點）用時刻標題的字體（NE-422）；字級照原本的設定。
-	_center_text = UiKit.with_role_font(UiKit.label("", UiKit.FS_DISPLAY, Palette.UI_TEXT, HORIZONTAL_ALIGNMENT_CENTER), &"display") as Label
+	_center_text = UiKit.with_role_font(UiKit.label("", UiKit.FS_DISPLAY, UiStyle.color(&"ink"), HORIZONTAL_ALIGNMENT_CENTER), &"display") as Label
 	_center_text.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_center_text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_center_text.offset_top = -12
@@ -414,7 +414,7 @@ func _build_ui() -> void:
 	_center_text.modulate.a = 0.0
 	_root.add_child(_center_text)
 	# 副標用亮字加一圈淡淡的暗邊：夜景與霧裡都讀得出來，不加黑底（BG-116）
-	_center_sub = UiKit.heavy(UiKit.label("", UiKit.FS_BODY, Palette.UI_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
+	_center_sub = UiKit.heavy(UiKit.label("", UiKit.FS_BODY, UiStyle.color(&"ink"), HORIZONTAL_ALIGNMENT_CENTER))
 	_center_sub.add_theme_color_override(&"font_outline_color", Color(0.02, 0.02, 0.06, 0.65))
 	_center_sub.add_theme_constant_override(&"outline_size", 4)
 	_center_sub.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -424,7 +424,7 @@ func _build_ui() -> void:
 	_root.add_child(_center_sub)
 	_dialogue = CutsceneDialogue.new()
 	_root.add_child(_dialogue)
-	_skip_hint = UiKit.label("", UiKit.FS_BODY, Palette.UI_MUTED, HORIZONTAL_ALIGNMENT_RIGHT)
+	_skip_hint = UiKit.label("", UiKit.FS_BODY, UiStyle.color(&"muted"), HORIZONTAL_ALIGNMENT_RIGHT)
 	KeyLegend.attach_key(_skip_hint, &"ui_cancel", true)  # 和「繼續」同樣的按鍵帽，暗一階
 	_refresh_skip_hint()
 	_skip_hint.set_anchors_preset(Control.PRESET_TOP_RIGHT)
@@ -473,7 +473,7 @@ func _make_noise_rect() -> ColorRect:
 		var material := ShaderMaterial.new()
 		material.shader = shader
 		material.set_shader_parameter(&"kind", int(Transition.Kind.GLITCH))
-		material.set_shader_parameter(&"accent", Palette.MAGENTA)
+		material.set_shader_parameter(&"accent", UiStyle.color(&"accent"))
 		material.set_shader_parameter(&"aspect", SCREEN.x / SCREEN.y)
 		rect.material = material
 	_root.add_child(rect)
@@ -1401,7 +1401,7 @@ func _retry_skipped_choices() -> void:
 func _option_note(option: Dictionary) -> String:
 	var note := str(option.get("explanation", ""))
 	if Story.price_of(StringName(str(option.get("target", "")))) > 0:
-		note += ("" if note.is_empty() else "\n") + InventoryLabels.get_text(&"credits") % Progression.credits
+		note += ("" if note.is_empty() else "\n") + "%s　%d" % [InventoryLabels.get_text(&"credits"), Progression.credits]
 	return note
 
 
@@ -1507,7 +1507,7 @@ func _open_choice_reference(item: StoryItemData, anchor: Button) -> void:
 				anchor.grab_focus())
 	_isolate_ui_lighting(reader)
 	_layout_safe_rect(Story.framing.safe_rect())
-	reader.show_document(item.title_text(), item.body_text(), item.color)
+	reader.show_document(item.title_text(), item.body_text())
 	_offer_reference_map(reader, item)
 
 

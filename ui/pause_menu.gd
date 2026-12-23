@@ -72,8 +72,6 @@ var _place_label: Label
 var _status_grid: GridContainer
 ## 操作說明排成按鍵帽＋動詞的格子；_controls_label 保留純文字（測試與朗讀用），不顯示。
 var _controls_grid: GridContainer
-var _wipe: UiWipe
-var _chrome: _PageChrome
 var _navigation: QuestMapScreen
 var _settings: SettingsScreen
 var _codex: CodexScreen
@@ -99,11 +97,9 @@ func _ready() -> void:
 	shade.mouse_filter = Control.MOUSE_FILTER_STOP
 	_root.add_child(shade)
 
-	# 整頁版面（NE-512，UI_SYSTEM.md）：左邊導覽欄（外文小標＋粗的大標題＋編號列），右邊內容頁（實色標題帶）、上方刻字、下方按鍵列。
-	_chrome = _PageChrome.new()
-	_root.add_child(_chrome)
-	var menu := UiPanel.new(_text("title"), UiStyle.color(&"accent"), "", UiPanel.LOOK_NAV)
-	menu.position = Vector2(28, 36)
+	# 整頁版面（NE-592）：左邊大標題與選項，右邊進度與操作，下方按鍵列。沒有框。
+	var menu := UiPanel.new(_text("title"), Color.TRANSPARENT, UiPanel.LOOK_OPEN, UiKit.SCREEN_TITLE_SIZE)
+	menu.position = Vector2(28, 28)
 	menu.custom_minimum_size = Vector2(196, 0)
 	_root.add_child(menu)
 	_menu_panel = menu
@@ -116,7 +112,6 @@ func _ready() -> void:
 	menu.body.add_child(_add_action("settings", _open_settings))
 	menu.body.add_child(_add_action("codex", _open_codex))
 	if not skip_label.is_empty():
-		menu.body.add_theme_constant_override(&"separation", 5)
 		_skip_button = UiKit.button(_skip_text(), _on_skip_pressed, _text("skip_hint"))
 		_skip_button.button_down.connect(_on_skip_down)
 		_skip_button.button_up.connect(_reset_skip_hold)
@@ -124,16 +119,16 @@ func _ready() -> void:
 		menu.body.add_child(_skip_button)
 	menu.body.add_child(_add_action("retry", _on_retry))
 	menu.body.add_child(_add_action("menu", _on_menu))
-	var index := 0
-	for child in menu.body.get_children():
-		if child is UiButton:
-			index += 1
-			(child as UiButton).make_nav(index)
+	menu.body.add_theme_constant_override(&"separation", 0 if _skip_button == null else -5)
+	for child: UiButton in menu.body.get_children():
+		child.make_nav(16 if _skip_button != null else 24)  # 過場中多一項「略過」，小一級才排得下
 
-	var info := UiPanel.new(_text("progress"), UiStyle.color(&"objective"), "", UiPanel.LOOK_PAGE)
+	var info := UiPanel.new(_text("progress"), Color.TRANSPARENT, UiPanel.LOOK_OPEN)
 	info.position = Vector2(248, 44)
-	info.custom_minimum_size = Vector2(364, 0)
+	info.custom_minimum_size = Vector2(290, 0)
 	_root.add_child(info)
+	# 日文與英文的選項比較長：右欄讓開左欄實際的寬度。
+	menu.resized.connect(func() -> void: info.position.x = maxf(248.0, menu.position.x + menu.size.x + 16.0))
 	_info_panel = info
 	_place_label = UiKit.label("", UiKit.FS_BODY, UiStyle.color(&"ink"))
 	info.body.add_child(_place_label)
@@ -150,7 +145,7 @@ func _ready() -> void:
 	_controls_grid.add_theme_constant_override(&"h_separation", 18)
 	_controls_grid.add_theme_constant_override(&"v_separation", 3)
 	info.body.add_child(_controls_grid)
-	_controls_label = UiKit.label("", UiKit.FS_BODY, Palette.UI_MUTED)
+	_controls_label = UiKit.label("", UiKit.FS_BODY, UiStyle.color(&"muted"))
 	_controls_label.visible = false
 	info.body.add_child(_controls_label)
 	var keys := KeyLegend.new("{ui_accept} %s　{ui_cancel} %s" % [_text("select"), _text("back")])
@@ -162,8 +157,6 @@ func _ready() -> void:
 	keys.offset_right = -28
 	keys.offset_bottom = -6
 	keys.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	_wipe = UiWipe.new()
-	_root.add_child(_wipe)
 	# 鍵盤與手把移動焦點時，在底部顯示同一句說明。
 	_menu_hints = FocusHintBar.attach(_root, FocusHintBar.Placement.BELOW, menu)
 	_root.visible = false
@@ -308,8 +301,6 @@ func open() -> void:
 	_refresh_info()
 	_resume_button.grab_focus()
 	UiMotion.stagger_in([_menu_panel, _info_panel])
-	_wipe.play([_menu_panel, _info_panel] as Array[Control], 0.06)
-	_chrome.replay()
 
 
 func close() -> void:
@@ -377,7 +368,6 @@ func _rebuild_status(lines: Array[String]) -> void:
 		_status_grid.add_child(name)
 		# 用版面角色的字級（UiKit.label 會把任意字級吸附到 11／標題級，文字放大時會忽大忽小）。
 		var value := UiKit.styled(found.get_string(2) if found != null else "", &"title", UiStyle.color(&"ink"))
-		value.add_theme_font_override(&"font", UiStyle.heavy_font(true))
 		value.custom_minimum_size.x = 0
 		values.append(value)
 	for value in values:
@@ -392,7 +382,7 @@ func _rebuild_controls_grid() -> void:
 	for item in Hud.controls_items():
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override(&"separation", 6)
-		row.add_child(KeyLegend.keycap(item[1]))
+		row.add_child(Keycap.node(item[1]))
 		row.add_child(UiKit.label(item[0], UiKit.FS_CAPTION, UiStyle.color(&"muted")))
 		_controls_grid.add_child(row)
 
@@ -432,10 +422,10 @@ func _open_codex() -> void:
 func _ask_skip() -> void:
 	if is_instance_valid(_skip_confirm):
 		return
-	var panel := UiPanel.new(_skip_text(), Palette.NEON_YELLOW)
+	var panel := UiPanel.new(_skip_text(), UiStyle.color(&"accent"))
 	panel.position = Vector2(250, 48)
 	panel.custom_minimum_size = Vector2(354, 0)
-	_skip_note_label = UiKit.label("", UiKit.FS_BODY, Palette.UI_TEXT)
+	_skip_note_label = UiKit.label("", UiKit.FS_BODY, UiStyle.color(&"ink"))
 	_skip_note_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_skip_note_label.custom_minimum_size = Vector2(330, 0)
 	panel.body.add_child(_skip_note_label)
@@ -539,29 +529,3 @@ func _open_navigation(page: String) -> void:
 	_navigation.start_page = page
 	_navigation.closed.connect(func() -> void: _navigation = null)
 	UiOverlay.open(_root, _navigation)
-
-
-## 整頁的外框（NE-512）：上方一條細線（進場時由左往右畫出），不放沒有資訊的刻字。
-class _PageChrome extends Control:
-	## 上方刻字列的線由左往右畫出來（進場的第一步，snap 長度）。
-	var _line := 1.0
-
-	func _ready() -> void:
-		mouse_filter = Control.MOUSE_FILTER_IGNORE
-		set_anchors_preset(Control.PRESET_FULL_RECT)
-		process_mode = Node.PROCESS_MODE_ALWAYS
-
-	func replay() -> void:
-		if Settings.get_reduce_ui_motion():
-			_line = 1.0
-			queue_redraw()
-			return
-		_line = 0.0
-		var tween := create_tween()
-		tween.tween_method(func(v: float) -> void:
-			_line = v
-			queue_redraw(), 0.0, 1.0, UiStyle.duration("move")).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-
-	func _draw() -> void:
-		draw_line(Vector2(28, 28), Vector2(28 + 584 * _line, 28), Color(UiStyle.color(&"line"), 0.8), 1.0)
-		draw_rect(Rect2(28, 27, 36, 2), UiStyle.color(&"accent"))

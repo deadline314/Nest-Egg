@@ -32,7 +32,7 @@ static func attach(scope: Control, where := Placement.BOTTOM_CENTER, anchor: Con
 		# 放在按鈕旁或選單下方時不加框，避免看起來像另一顆按鈕。
 		bar.add_theme_stylebox_override(&"panel", StyleBoxEmpty.new())
 		bar._label.theme_type_variation = &""
-		bar._label.add_theme_color_override(&"font_color", Palette.UI_MUTED)
+		bar._label.add_theme_color_override(&"font_color", UiStyle.color(&"muted"))
 	if bar.placement == Placement.INLINE:
 		anchor.add_child(bar)
 	else:
@@ -44,7 +44,7 @@ func _init() -> void:
 	name = &"FocusHintBar"
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	theme_type_variation = &"TooltipPanel"
-	_label = UiKit.label("", UiKit.FS_BODY, Palette.UI_TEXT, HORIZONTAL_ALIGNMENT_CENTER)
+	_label = UiKit.label("", UiKit.FS_BODY, UiStyle.color(&"ink"), HORIZONTAL_ALIGNMENT_CENTER)
 	_label.theme_type_variation = &"TooltipLabel"
 	add_child(_label)
 	hide()

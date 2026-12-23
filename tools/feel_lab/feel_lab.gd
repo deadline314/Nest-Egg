@@ -197,7 +197,7 @@ func _build_panel() -> void:
 	box.add_child(_row([_button("錄", _start_record, "開始錄：之後的回饋、聲音、材質事件都會記下來"), _button("停", _stop_record, "停止並匯出錄檔到使用者資料夾"), _button("重播", _replay_record, "用目前的參數重播剛錄的")]))
 	_param_box = VBoxContainer.new()
 	box.add_child(_param_box)
-	_usage_label = UiKit.label("", 6, Palette.UI_MUTED)
+	_usage_label = UiKit.label("", 6, UiStyle.color(&"muted"))
 	box.add_child(_usage_label)
 	rebuild_params()
 	box.add_child(_button("播放回饋", func() -> void: Feel.play(StringName(_event_option.get_item_text(_event_option.selected)), {"targets": [player]}), "不用打到東西，直接播放"))

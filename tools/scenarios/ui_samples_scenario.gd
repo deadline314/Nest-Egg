@@ -1,6 +1,7 @@
 extends ScenarioBase
 ## 介面樣張（NE-511）：第一章街道的實機畫面，保留 HUD，拍四張：
 ##   sample_combat：戰鬥中的 HUD（受傷後的生命、開槍中的彈帶、換武器後的武器欄、準星與敵人頭上的記號）
+##   sample_low：剩一格血、彈匣快空
 ##   sample_prompt：站在人物旁邊的互動提示
 ##   sample_dialogue：和人物交談的對話框
 ##   sample_choice：對話選項（樣張用的暫定文字，不進遊戲）
@@ -8,6 +9,7 @@ extends ScenarioBase
 ##   sample_pause：暫停選單；sample_pause_enter_0..3：打開暫停選單的進場連拍（放慢 10 倍）
 ## 檔名加上 --tag 的字（修前修後各拍一次）。用法（原生 Forward+）：
 ## godot --path . res://tools/screenshot.tscn -- --out=<絕對資料夾> --scenario=ui_samples [--tag=before]
+## 加 --clip 改錄短片用的一段：開槍、受傷到剩一格、換彈、背包切分類、暫停（搭配引擎的 --write-movie 與 --fixed-fps 60）。
 
 const LEVEL := "res://data/levels/ch1_street.tres"
 
@@ -27,9 +29,14 @@ func run() -> void:
 	player = level.player
 	player.health.setup(6, 0.0)
 	level._next_story_trigger = level._layout.story_triggers.size()
+	if "--clip" in OS.get_cmdline_user_args():
+		await _clip()
+		await finish()
+		Settings.use_storage(original)
+		return
+	await _combat(tag)
 	await _prompt_and_dialogue(tag)
 	await _choice(tag)
-	await _combat(tag)
 	await _pause(tag)
 	await _inventory(tag)
 	await finish()
@@ -88,37 +95,77 @@ func _choice(tag: String) -> void:
 
 
 func _combat(tag: String) -> void:
-	var target: Node2D = null
-	for node in get_tree().get_nodes_in_group(&"enemies"):
-		var enemy := node as Node2D
-		if enemy != null and enemy.global_position.x > player.global_position.x and (target == null or enemy.global_position.x < target.global_position.x):
-			target = enemy
-	if target == null:
-		failures += 1
-		push_error("[UiSamplesScenario] %s 主角右邊沒有敵人" % LEVEL)
+	if not await _face_enemy():
 		return
-	# 開場的「開啟操作說明」卡只在一開始出現 5 秒：先在安全處待一會兒，拍的是平常的戰鬥畫面。
-	await wait(5.5)
-	player.health.setup(6, 0.0)
-	player.global_position = Vector2(target.global_position.x - 150.0, target.global_position.y)
-	player.velocity = Vector2.ZERO
-	snap_camera()
-	for path in ["res://data/weapons/spread.tres"]:
-		player.loadout.equip(load(path))
-	player.loadout.select(0)
-	await wait(1.2)
-	var info := DamageInfo.create(2, Combat.Team.ENEMY, &"ui_samples")
-	info.ignore_invulnerability = true
-	player.health.take_damage(info)
-	player.health.grant_invulnerability(100000.0)
-	var screen := get_viewport().get_canvas_transform() * (target.global_position + Vector2(0, -20))
-	Input.warp_mouse(screen * (Vector2(get_window().size) / get_viewport().get_visible_rect().size))
+	_hurt(2)
 	Input.action_press(&"shoot")
 	await wait(0.5)
 	player.loadout.select(1)
 	await wait(0.35)
 	capture("sample_combat_%s" % tag)
 	Input.action_release(&"shoot")
+	_hurt(3)
+	player.loadout.select(0)
+	player.loadout.set_ammo(0, 3, 0)
+	await wait(0.9)
+	capture("sample_low_%s" % tag)
+	Input.action_release(&"aim_right")
+	AimInput.set_virtual_gamepad(player, false)
+
+
+## 在街上放一隻清掃兵，朝右瞄準；主角不會死也不會被打。
+func _face_enemy() -> bool:
+	await clear_enemies()
+	# 開場的「開啟操作說明」卡只在一開始出現 5 秒：先在安全處待一會兒，拍的是平常的戰鬥畫面。
+	player.global_position.x += 110.0  # 離開門口，提示不入鏡
+	snap_camera()
+	await wait(5.5)
+	player.health.setup(6, 0.0)
+	player.health.grant_invulnerability(100000.0)
+	var enemy := spawn_enemy("res://data/enemies/grunt.tres", (player.global_position.x + 180.0) / 16.0, player.global_position.y)
+	enemy.health.setup(200, 0.0)
+	player.loadout.equip(load("res://data/weapons/spread.tres"))
+	player.loadout.select(0)
+	AimInput.set_virtual_gamepad(player, true)
+	AimInput._last_stick_dir = Vector2.RIGHT
+	Input.action_press(&"aim_right")
+	await wait(1.2)
+	return true
+
+
+func _hurt(amount: int) -> void:
+	var info := DamageInfo.create(amount, Combat.Team.ENEMY, &"ui_samples")
+	info.ignore_invulnerability = true
+	player.health.take_damage(info)
+
+
+func _clip() -> void:
+	if not await _face_enemy():
+		return
+	Input.action_press(&"shoot")
+	await wait(0.9)
+	_hurt(2)
+	await wait(0.8)
+	Input.action_release(&"shoot")
+	await _tap(&"reload")
+	await wait(1.6)
+	player.loadout.select(1)
+	await wait(0.5)
+	_hurt(3)
+	await wait(1.6)
+	Input.action_release(&"aim_right")
+	AimInput.set_virtual_gamepad(player, false)
+	level._inventory.open()
+	await wait(1.0)
+	for tab in [1, 2, 4, 0]:
+		level._inventory.select_tab(tab)
+		await wait(0.7)
+	level._inventory.close()
+	await wait(0.6)
+	level._pause_menu.open()
+	await wait(1.2)
+	level._pause_menu.close()
+	await wait(0.4)
 
 
 func _pause(tag: String) -> void:

@@ -10,9 +10,9 @@ const HEADING := 26
 const PRIMARY := &"LabPrimary"
 const SEGMENT := &"LabSegment"
 const QUIET := &"LabQuiet"
-const ROW_HOVER := Color("16232d")
-const ROW_SELECTED := Color("1d4350")
-const FIELD := Color("0d151c")
+const ROW_HOVER := Color("0c2417")
+const ROW_SELECTED := Color("1c4a32")
+const FIELD := Color("030d08")
 ## 分隔線的粗細：夠寬才看得出、抓得到。
 const SPLIT_SEPARATION := 14
 const MARK_SIZE := 14
@@ -32,7 +32,7 @@ static func build() -> Theme:
 	for type: StringName in [&"HBoxContainer", &"VBoxContainer"]:
 		theme.set_constant(&"separation", type, 8)
 	theme.set_constant(&"check_v_offset", &"CheckBox", 3)
-	theme.set_stylebox(&"panel", &"PanelContainer", _box(Color("0b1117"), Color("445866"), Vector2(20, 16), 10))
+	theme.set_stylebox(&"panel", &"PanelContainer", _box(UiStyle.color(&"panel").darkened(0.4), UiStyle.color(&"line"), Vector2(20, 16)))
 	_buttons(theme)
 	_fields(theme)
 	_lists(theme)
@@ -75,7 +75,7 @@ static func paragraph(text: String, color := Color.TRANSPARENT, size := SMALL) -
 
 static func heading(text: String, size := HEADING) -> Label:
 	var out := label(text, ink(), size)
-	out.add_theme_font_override(&"font", UiStyle.heavy_font_at(size))
+	out.add_theme_font_override(&"font", UiStyle.strong_font())
 	return out
 
 
@@ -122,7 +122,7 @@ static func legend(items: Array) -> HBoxContainer:
 	for item: Array in items:
 		var pair := HBoxContainer.new()
 		pair.add_theme_constant_override(&"separation", 6)
-		var cap := KeyLegend.keycap(item[0])
+		var cap := Keycap.node(item[0])
 		(cap.get_child(0) as Label).add_theme_font_size_override(&"font_size", SMALL)
 		cap.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		pair.add_child(cap)
@@ -173,7 +173,7 @@ static func _draw_mark(kind: Mark) -> ImageTexture:
 						color = UiStyle.color(&"danger")
 				Mark.PENDING:
 					if absf(p.x) + absf(p.y) < 5.0:
-						color = UiStyle.color(&"objective")
+						color = UiStyle.color(&"accent")
 			if color.a > 0.0:
 				image.set_pixel(x, y, color)
 	image.resize(MARK_SIZE, MARK_SIZE, Image.INTERPOLATE_LANCZOS)
@@ -188,23 +188,27 @@ static func _near(p: Vector2, a: Vector2, b: Vector2) -> bool:
 # 主題
 # ---------------------------------------------------------------------------
 
-static func _box(fill: Color, line: Color, margin := Vector2(12, 5), cut := 5) -> ChamferBox:
-	var box := ChamferBox.make(fill, line, cut, 1)
-	box.corners = ChamferBox.Corner.TR | ChamferBox.Corner.BL
-	box.margins(margin.x, margin.y, margin.x, margin.y)
+## 工具的按鈕與輸入框需要看得出範圍，留一條細框。
+static func _box(fill: Color, line: Color, margin := Vector2(12, 5)) -> StyleBoxFlat:
+	var box := UiStyle.block(fill, Vector4(margin.x, margin.y, margin.x, margin.y))
+	box.set_border_width_all(1)
+	box.border_color = line
 	return box
 
 
 static func _buttons(theme: Theme) -> void:
 	var dark := UiStyle.color(&"panel")
 	var ring := _box(Color.TRANSPARENT, accent())
-	theme.set_stylebox(&"normal", &"Button", _box(Color("16212a"), Color("445866")))
-	theme.set_stylebox(&"hover", &"Button", _box(Color("22343f"), accent()))
+	theme.set_stylebox(&"normal", &"Button", _box(ROW_HOVER, UiStyle.color(&"line")))
+	theme.set_stylebox(&"hover", &"Button", _box(ROW_SELECTED, accent()))
 	theme.set_stylebox(&"pressed", &"Button", _box(ROW_SELECTED, accent()))
 	theme.set_stylebox(&"focus", &"Button", ring)
-	theme.set_stylebox(&"disabled", &"Button", _box(Color("0b1116"), Color("25313a")))
+	theme.set_stylebox(&"disabled", &"Button", _box(FIELD, Color(UiStyle.color(&"line"), 0.4)))
 	for state: StringName in [&"normal", &"hover", &"pressed", &"focus", &"disabled"]:
 		theme.set_stylebox(state, &"OptionButton", theme.get_stylebox(state, &"Button"))
+	for type: StringName in [&"Button", &"OptionButton"]:
+		for color: StringName in [&"font_color", &"font_hover_color", &"font_focus_color", &"font_pressed_color", &"font_hover_pressed_color"]:
+			theme.set_color(color, type, ink())
 	theme.set_color(&"font_disabled_color", &"Button", Color(muted(), 0.6))
 	theme.set_color(&"font_disabled_color", &"OptionButton", Color(muted(), 0.6))
 
@@ -213,39 +217,39 @@ static func _buttons(theme: Theme) -> void:
 	theme.set_stylebox(&"hover", PRIMARY, _box(accent().lightened(0.35), accent(), Vector2(16, 6)))
 	theme.set_stylebox(&"pressed", PRIMARY, _box(accent().darkened(0.2), accent(), Vector2(16, 6)))
 	theme.set_stylebox(&"focus", PRIMARY, _box(Color.TRANSPARENT, ink(), Vector2(16, 6)))
-	theme.set_stylebox(&"disabled", PRIMARY, _box(Color("1a2a33"), Color("25313a"), Vector2(16, 6)))
+	theme.set_stylebox(&"disabled", PRIMARY, _box(ROW_HOVER, Color(UiStyle.color(&"line"), 0.4), Vector2(16, 6)))
 	for color: StringName in [&"font_color", &"font_hover_color", &"font_pressed_color", &"font_focus_color", &"font_hover_pressed_color"]:
 		theme.set_color(color, PRIMARY, dark)
-	theme.set_font(&"font", PRIMARY, UiStyle.heavy_font_at(BODY))
+	theme.set_font(&"font", PRIMARY, UiStyle.strong_font())
 
 	theme.set_type_variation(SEGMENT, &"Button")
-	theme.set_stylebox(&"normal", SEGMENT, _box(Color.TRANSPARENT, Color("33434f"), Vector2(9, 4), 4))
-	theme.set_stylebox(&"hover", SEGMENT, _box(ROW_HOVER, muted(), Vector2(9, 4), 4))
-	theme.set_stylebox(&"pressed", SEGMENT, _box(ROW_SELECTED, accent(), Vector2(9, 4), 4))
-	theme.set_stylebox(&"hover_pressed", SEGMENT, _box(ROW_SELECTED, accent(), Vector2(9, 4), 4))
-	theme.set_stylebox(&"focus", SEGMENT, _box(Color.TRANSPARENT, accent(), Vector2(9, 4), 4))
-	theme.set_stylebox(&"disabled", SEGMENT, _box(Color.TRANSPARENT, Color("25313a"), Vector2(9, 4), 4))
+	theme.set_stylebox(&"normal", SEGMENT, _box(Color.TRANSPARENT, Color(UiStyle.color(&"line"), 0.6), Vector2(9, 4)))
+	theme.set_stylebox(&"hover", SEGMENT, _box(ROW_HOVER, muted(), Vector2(9, 4)))
+	theme.set_stylebox(&"pressed", SEGMENT, _box(ROW_SELECTED, accent(), Vector2(9, 4)))
+	theme.set_stylebox(&"hover_pressed", SEGMENT, _box(ROW_SELECTED, accent(), Vector2(9, 4)))
+	theme.set_stylebox(&"focus", SEGMENT, _box(Color.TRANSPARENT, accent(), Vector2(9, 4)))
+	theme.set_stylebox(&"disabled", SEGMENT, _box(Color.TRANSPARENT, Color(UiStyle.color(&"line"), 0.4), Vector2(9, 4)))
 	theme.set_color(&"font_color", SEGMENT, muted())
 	theme.set_color(&"font_pressed_color", SEGMENT, ink())
 	theme.set_color(&"font_hover_pressed_color", SEGMENT, ink())
 
 	theme.set_type_variation(QUIET, &"Button")
-	theme.set_stylebox(&"normal", QUIET, _box(Color.TRANSPARENT, Color.TRANSPARENT, Vector2(8, 4), 4))
-	theme.set_stylebox(&"hover", QUIET, _box(ROW_HOVER, Color.TRANSPARENT, Vector2(8, 4), 4))
-	theme.set_stylebox(&"pressed", QUIET, _box(ROW_SELECTED, Color.TRANSPARENT, Vector2(8, 4), 4))
-	theme.set_stylebox(&"focus", QUIET, _box(Color.TRANSPARENT, accent(), Vector2(8, 4), 4))
-	theme.set_stylebox(&"disabled", QUIET, _box(Color.TRANSPARENT, Color.TRANSPARENT, Vector2(8, 4), 4))
+	theme.set_stylebox(&"normal", QUIET, _box(Color.TRANSPARENT, Color.TRANSPARENT, Vector2(8, 4)))
+	theme.set_stylebox(&"hover", QUIET, _box(ROW_HOVER, Color.TRANSPARENT, Vector2(8, 4)))
+	theme.set_stylebox(&"pressed", QUIET, _box(ROW_SELECTED, Color.TRANSPARENT, Vector2(8, 4)))
+	theme.set_stylebox(&"focus", QUIET, _box(Color.TRANSPARENT, accent(), Vector2(8, 4)))
+	theme.set_stylebox(&"disabled", QUIET, _box(Color.TRANSPARENT, Color.TRANSPARENT, Vector2(8, 4)))
 	theme.set_color(&"font_color", QUIET, muted())
 
 
 static func _fields(theme: Theme) -> void:
-	theme.set_stylebox(&"normal", &"LineEdit", _box(FIELD, Color("33434f"), Vector2(10, 5)))
+	theme.set_stylebox(&"normal", &"LineEdit", _box(FIELD, Color(UiStyle.color(&"line"), 0.6), Vector2(10, 5)))
 	theme.set_stylebox(&"focus", &"LineEdit", _box(Color.TRANSPARENT, accent(), Vector2(10, 5)))
-	theme.set_stylebox(&"read_only", &"LineEdit", _box(Color("0b1116"), Color("25313a"), Vector2(10, 5)))
+	theme.set_stylebox(&"read_only", &"LineEdit", _box(FIELD, Color(UiStyle.color(&"line"), 0.4), Vector2(10, 5)))
 	theme.set_color(&"font_color", &"LineEdit", ink())
 	theme.set_color(&"font_placeholder_color", &"LineEdit", muted())
 	theme.set_color(&"caret_color", &"LineEdit", accent())
-	theme.set_stylebox(&"background", &"ProgressBar", _flat(Color("16212a"), 0))
+	theme.set_stylebox(&"background", &"ProgressBar", _flat(ROW_HOVER, 0))
 	theme.set_stylebox(&"fill", &"ProgressBar", _flat(accent(), 0))
 
 

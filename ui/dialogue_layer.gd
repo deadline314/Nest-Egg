@@ -2,7 +2,7 @@ class_name DialogueLayer
 extends CanvasLayer
 ## 對話介面（由 Story 服務持有）：
 ##   過場：暫停遊戲、上下黑邊、頭像＋講者名＋逐字淡入與說話聲（LineSpeech、RevealLabel）；點擊／Enter／射擊／互動鍵推進（第一下先顯示完整句子），Esc 跳過整段。
-##   通訊：畫面左上角的小面板，不暫停，逐字顯示後依字數停留再自動換下一句；台詞帶 delay 時先收起面板沉默那麼久。
+##   通訊：畫面下方置中的一句話，不暫停，逐字顯示後依字數停留再自動換下一句；台詞帶 delay 時先收起面板沉默那麼久。
 ##   重要通訊（場景資料 freeze: true，NE-246）：顯示時凍結世界（敵人、子彈、計時都停），不自動消失；
 ##   確認鍵先補齊句子、再前進一句。凍結期間可開暫停選單，關閉選單不會提前解凍；取消、換區、回選單時一併解除。
 
@@ -13,8 +13,10 @@ const RADIO_HOLD_BASE := 1.6
 const RADIO_HOLD_PER_CHAR := 0.055
 const PORTRAIT_SIZE := 56.0
 const CONTINUE_LABELS := {"zh": "繼續", "ja": "続ける", "en": "Continue"}
-const RADIO_HOME := Vector2(170, 82)
-const RADIO_SLIDE := 28.0
+## 通訊的位置：水平置中、底緣貼著這個高度；最寬到左右兩個角落儀表之間。
+const RADIO_BOTTOM := 340.0
+const RADIO_WIDTH := 320.0
+const RADIO_SLIDE := 8.0
 
 ## Weak observers only; neither the query nor this table owns a removed layer.
 static var _radio_layers: Dictionary[int, WeakRef] = {}
@@ -37,9 +39,7 @@ var _cinematic_index := 0
 var _lock_token := 0
 
 var _radio_root: PanelContainer
-var _radio_portrait: TextureRect
 var _radio_name: Label
-var _radio_bar: ColorRect
 var _radio_slide: Tween
 var _radio_fade: Tween
 var _radio_text: RevealLabel
@@ -52,12 +52,11 @@ var _radio_hold := 0.0
 var _radio_wait := 0.0
 var _radio_active := false
 var _time := 0.0
-var _portrait_plate: Panel
 var _dialogue_kind := "dialogue"
 var _reading_title := ""
 var _dim: ColorRect
 var _safe_rect := Rect2(Vector2.ZERO, Vector2(640, 360))
-var _radio_home := RADIO_HOME
+var _radio_home := Vector2(170, 300)
 var _radio_slide_offset := 0.0
 var _radio_slide_distance := RADIO_SLIDE
 var _radio_obstacles: Array[Rect2] = []
@@ -135,7 +134,6 @@ func start_cinematic(id: StringName, lines: Array[Dictionary]) -> void:
 			if is_instance_valid(actor) and not actor.is_queued_for_deletion() and actor.data != null and actor.data.kind == NpcData.Kind.OBJECT and actor.state_key() == str(context.get("source_id", "")):
 				_reading_title = actor.data.display_name
 				break
-	_dialogue_panel.add_theme_stylebox_override(&"panel", DialogueMaterial.panel(_dialogue_kind))
 	_dim.color.a = 0.12 if _dialogue_kind == "object" else 0.18
 	# Cancelling this presentation must not clear the caller's reusable line array.
 	_cinematic_lines = lines.duplicate()
@@ -206,10 +204,9 @@ func cancel_radio() -> void:
 
 func _show_line() -> void:
 	var line := _cinematic_lines[_cinematic_index]
-	_name.text = DialogueMaterial.header(_dialogue_kind, _reading_title if not _reading_title.is_empty() else str(line["name"]))
-	# 名牌（NE-512）：講者顏色的實色底、深色粗字；寬度只包住名字。
-	_name.add_theme_stylebox_override(&"normal", DialogueMaterial.nameplate(_dialogue_kind, line["color"]))
-	_name.add_theme_color_override(&"font_color", UiStyle.color(&"panel"))
+	_name.text = _reading_title if not _reading_title.is_empty() else str(line["name"])
+	# 讀物件時名字的底色不同，免得像有人在說話（NE-228）。
+	(_name.get_theme_stylebox(&"normal") as StyleBoxFlat).bg_color = UiStyle.color(&"muted" if _dialogue_kind == "object" else &"accent")
 	_text.show_line(str(line["text"]))
 	_speech.say(line, &"dialogue")
 	_portrait.texture = _portrait_texture(line["portrait"])
@@ -271,15 +268,11 @@ func _next_radio() -> void:
 	_radio_active = true
 	var entry: Dictionary = _radio_queue.front()
 	var line: Dictionary = entry["line"]
-	_radio_name.text = DialogueMaterial.header("radio", str(line["name"]))
-	_radio_name.add_theme_color_override(&"font_color", line["color"])
-	_radio_bar.color = line["color"]
+	_radio_name.text = str(line["name"])
 	_radio_text.show_line(str(line["text"]))
 	_radio_speech.stop()
 	_radio_continue.text = _radio_hint()
 	_radio_continue.visible = _front_dismissible()
-	_radio_portrait.texture = _portrait_texture(line["portrait"])
-	_radio_portrait.visible = _radio_portrait.texture != null
 	_layout_radio()
 	_radio_hold = RADIO_HOLD_BASE + str(line["text"]).length() * RADIO_HOLD_PER_CHAR
 	_radio_wait = float(line.get("delay", 0.0))
@@ -447,16 +440,12 @@ func _build_cinematic() -> void:
 	_dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_cinematic_root.add_child(_dim)
 	_dialogue_panel = Panel.new()
-	_dialogue_panel.add_theme_stylebox_override(&"panel", DialogueMaterial.panel("dialogue"))
+	_dialogue_panel.add_theme_stylebox_override(&"panel", UiStyle.shade_box(0.9))
 	_dialogue_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_cinematic_root.add_child(_dialogue_panel)
-	_skip = UiKit.label(UiKit.cinematic_skip_hint(Story.language), UiKit.FS_BODY, Palette.UI_MUTED, HORIZONTAL_ALIGNMENT_RIGHT)
-	KeyLegend.attach_key(_skip, &"ui_cancel", true)  # 次要動作：框暗一階
+	_skip = UiKit.label(UiKit.cinematic_skip_hint(Story.language), UiKit.FS_BODY, UiStyle.color(&"muted"), HORIZONTAL_ALIGNMENT_RIGHT)
+	KeyLegend.attach_key(_skip, &"ui_cancel", true)  # 次要動作：暗一階
 	_cinematic_root.add_child(_skip)
-	_portrait_plate = Panel.new()
-	_portrait_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_portrait_plate.add_theme_stylebox_override(&"panel", DialogueMaterial.portrait_backing())
-	_cinematic_root.add_child(_portrait_plate)
 	_portrait = TextureRect.new()
 	_portrait.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -464,17 +453,15 @@ func _build_cinematic() -> void:
 	_portrait.custom_minimum_size = Vector2(PORTRAIT_SIZE, PORTRAIT_SIZE)
 	_place(_portrait, Control.PRESET_BOTTOM_LEFT, Rect2(24, -PORTRAIT_SIZE - 26.0, PORTRAIT_SIZE, PORTRAIT_SIZE))
 	_cinematic_root.add_child(_portrait)
-	_name = UiKit.label("", 12, Palette.CYAN)
-	UiKit.heavy(_name)
+	_name = RadioCard.name_block()
 	_place(_name, Control.PRESET_BOTTOM_LEFT, Rect2(92, -88, 300, 16))
 	_cinematic_root.add_child(_name)
-	_text = RevealLabel.make(12, Palette.UI_TEXT)
+	_text = RevealLabel.make(13, UiStyle.color(&"ink"))
 	_text.custom_minimum_size = Vector2(500, 0)
 	_place(_text, Control.PRESET_BOTTOM_LEFT, Rect2(92, -70, 500, 50))
 	_cinematic_root.add_child(_text)
 	_text.minimum_size_changed.connect(func() -> void: _layout_cinematic(_safe_rect))
-	_continue = UiKit.label(_continue_hint(), UiKit.FS_BODY, Palette.UI_MUTED, HORIZONTAL_ALIGNMENT_RIGHT)
-	# 按鍵畫成和世界提示一樣的按鍵帽（框在字上，只描邊不蓋字）。
+	_continue = UiKit.label(_continue_hint(), UiKit.FS_BODY, UiStyle.color(&"muted"), HORIZONTAL_ALIGNMENT_RIGHT)
 	KeyLegend.attach_key(_continue, &"ui_accept")
 	_place(_continue, Control.PRESET_BOTTOM_RIGHT, Rect2(-40, -26, 20, 14))
 	_cinematic_root.add_child(_continue)
@@ -501,13 +488,7 @@ func _layout_cinematic(rect: Rect2) -> void:
 	var left := rect.position.x + (92.0 if _portrait.visible else 32.0)
 	var width := maxf(0, rect.end.x - left - 32)
 	_name.position = Vector2(left, top + 5)
-	var plate_w := _name.get_theme_font(&"font").get_string_size(_name.text, HORIZONTAL_ALIGNMENT_LEFT, -1, _name.get_theme_font_size(&"font_size")).x + 22.0
-	_name.size = Vector2(minf(maxf(0, width - 128), plate_w), 20)
-	_name.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_name.clip_text = true
-	_portrait_plate.visible = _portrait.visible
-	_portrait_plate.position = _portrait.position - Vector2(2, 2)
-	_portrait_plate.size = _portrait.size + Vector2(4, 4)
+	_name.size = Vector2.ZERO
 	# Scaled labels have a real minimum height; leave a gap beneath the shared
 	# name/continue row rather than trusting the unscaled 16px requested size.
 	var body_top := maxf(5.0 + _name.size.y + 3.0, 6.0 + _continue.get_combined_minimum_size().y + 4.0)
@@ -524,15 +505,21 @@ func _layout_cinematic(rect: Rect2) -> void:
 func _layout_radio() -> void:
 	if _radio_root == null:
 		return
-	# 正式任務列位於 y52；通訊不蓋該列，亦不進入21:9遮幅。
-	_radio_home = Vector2(maxf(_safe_rect.position.x + 8, RADIO_HOME.x), maxf(RADIO_HOME.y, _safe_rect.position.y + 8))
-	if _radio_slide == null or not _radio_slide.is_valid():
-		_radio_root.position = _radio_home
-	var width := minf(300.0, maxf(160.0, _safe_rect.end.x - _radio_home.x - 8))
-	_radio_root.custom_minimum_size.x = width
-	_radio_root.size.x = width
-	_radio_text.custom_minimum_size.x = maxf(64, width - (_radio_root as RadioCard).side_width())
+	# 一行放得下就剛好包住那一行，放不下才用滿寬度換行。
+	var side := (_radio_root as RadioCard).side_width()
+	var font := _radio_text.get_theme_font(&"normal_font")
+	var line := font.get_string_size(_radio_text.text, HORIZONTAL_ALIGNMENT_LEFT, -1, _radio_text.get_theme_font_size(&"normal_font_size")).x + 6.0
+	var room := maxf(64.0, minf(RADIO_WIDTH, _safe_rect.size.x - 16.0) - side)
+	_radio_text.custom_minimum_size.x = minf(room, maxf(line, _radio_continue.get_combined_minimum_size().x + 8.0 if _radio_continue.visible or _front_freezes() else 0.0))
+	_radio_text.size.x = _radio_text.custom_minimum_size.x  # 先給寬度，這一格量到的高度才是換行後的高度
+	_radio_text.update_minimum_size()
+	_radio_root.reset_size()
 	_position_radio()
+
+
+## 沒有東西要避開時的位置：安全範圍的下方置中。
+func _radio_origin(extent: Vector2) -> Vector2:
+	return Vector2(roundf(_safe_rect.get_center().x - extent.x * 0.5), minf(RADIO_BOTTOM, _safe_rect.end.y - 8.0) - extent.y)
 
 
 ## Share the actual world/HUD reservations, including the complete entrance path.
@@ -541,10 +528,10 @@ func _position_radio() -> void:
 	var viewport := get_viewport()
 	if viewport == null or _radio_root == null:
 		return
-	var origin := Vector2(maxf(_safe_rect.position.x + 8, RADIO_HOME.x), maxf(RADIO_HOME.y, _safe_rect.position.y + 8))
 	var extent := _radio_root.size.max(_radio_root.get_combined_minimum_size())
 	if _front_freezes() and not _radio_continue.visible:
 		extent.y += _radio_continue.get_combined_minimum_size().y + 2.0
+	var origin := _radio_origin(extent)
 	var slide := 0.0 if Settings.get_reduce_ui_motion() else _radio_slide_distance
 	var to_world := viewport.get_canvas_transform().affine_inverse() * get_final_transform()
 	var best_cost := INF
@@ -611,22 +598,17 @@ func _refresh_skip_hint() -> void:
 
 func _build_radio() -> void:
 	var card := RadioCard.new()
-	card.hold_source = radio_hold_ratio
 	_radio_root = card
 	_radio_root.theme = UiKit.theme()
-	_radio_root.position = RADIO_HOME
-	_radio_root.custom_minimum_size = Vector2(300, 0)
+	_radio_root.position = _radio_home
 	_radio_root.visible = false
 	add_child(_radio_root)
-	# 外觀（講者顏色、頭像格、名牌、訊號格、停留線）都在 RadioCard，這裡只管排隊、計時與擺放；設顏色條的顏色就是設講者的顏色。
-	_radio_bar = card.accent
-	_radio_portrait = card.portrait
+	# 外觀都在 RadioCard，這裡只管排隊、計時與擺放。
 	_radio_name = card.name_label
 	var column := card.column
-	_radio_text = RevealLabel.make(UiKit.FS_BODY, Palette.UI_TEXT)
-	_radio_text.custom_minimum_size = Vector2(240, 0)
+	_radio_text = RevealLabel.make(13, UiStyle.color(&"ink"))
 	column.add_child(_radio_text)
-	_radio_continue = UiKit.label("", UiKit.FS_BODY, Palette.UI_MUTED)
+	_radio_continue = UiKit.label("", UiKit.FS_BODY, UiStyle.color(&"muted"))
 	_radio_continue.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_radio_continue.visible = false
 	_radio_continue.text = _continue_hint()
@@ -679,18 +661,7 @@ func _portrait_texture(path: String) -> Texture2D:
 	return RigLibrary.optional_texture(path) if not path.is_empty() else null
 
 
-## 這一句通訊還剩多少停留時間（0～1，給面板畫停留線）；字還在出現、沉默中、或這一句要等玩家確認時回傳 -1（不畫）。
-func radio_hold_ratio() -> float:
-	if not _radio_active or _radio_wait > 0.0 or _radio_text.visible_ratio < 1.0:
-		return -1.0
-	# 重要通訊（凍結世界、等確認）沒有倒數。
-	if has_method(&"is_radio_frozen") and bool(call(&"is_radio_frozen")):
-		return -1.0
-	var total := RADIO_HOLD_BASE + _radio_text.text.length() * RADIO_HOLD_PER_CHAR
-	return clampf(_radio_hold / maxf(0.01, total), 0.0, 1.0)
-
-
-## 「Enter 繼續」的 Enter 畫成按鍵帽（標籤右對齊：量出按鍵與動詞的寬度，在按鍵那段描出切角框）。
+## 「Enter 繼續」的 Enter 畫成反白的按鍵。
 func _draw_radio_key(label: Label) -> void:
-	KeyLegend.outline_key(label, &"pause" if _front_dismissible() else &"ui_accept", _front_dismissible())
+	KeyLegend.draw_key(label, &"pause" if _front_dismissible() else &"ui_accept", _front_dismissible())
 

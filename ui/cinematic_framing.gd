@@ -214,7 +214,7 @@ func _physics_process(delta: float) -> void:
 	if not is_instance_valid(_player):
 		_player = get_tree().get_first_node_in_group(&"player") as Player
 	if not is_instance_valid(_player) or _player.is_dead() or _player.state == Player.State.MOUNTED \
-			or get_tree().paused or GameplayLock.is_locked() or Music.engaged_enemies() > 0:
+			or get_tree().paused or GameplayLock.is_locked() or HudRules.hud_combat():
 		_select(null)
 		_set_goal(0.0, true)
 		return

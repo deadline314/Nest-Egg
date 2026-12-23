@@ -6,8 +6,6 @@ extends TestSuite
 const PAWNSHOP := "res://data/levels/ch1_pawnshop.tres"
 const STREET := "res://data/levels/ch1_street.tres"
 const WAREHOUSE := "res://data/levels/ch1_warehouse.tres"
-const TITLE_FONT := "res://art/fonts/NestEggSignTC-Regular.otf"
-const TITLE_FONT_JA := "res://art/fonts/NestEggSignJP-Regular.otf"
 
 
 func run() -> void:
@@ -78,13 +76,14 @@ func _test_progress_line_languages() -> void:
 	Story.set_language(before)
 
 
-## 標題字體只收錄用得到的字：每個地名與章名都要涵蓋（中文用繁中字型、日文用日文字型），
-## 缺字時指出是哪一份資料的哪一段文字（重跑 tools/ui/build_ui_fonts.py）。
+## 每個地名與章名都畫得出來：像素字缺字時整串退回該語言的內文字，內文字也要有。
 func _test_title_font_coverage() -> void:
-	var faces := {"zh": load(TITLE_FONT) as FontFile, "ja": load(TITLE_FONT_JA) as FontFile}
-	check(faces["zh"] != null and faces["ja"] != null, "兩份標題字體都載入")
-	if faces["zh"] == null or faces["ja"] == null:
-		return
+	var previous := UiKit._font_language
+	var faces := {}
+	for language: String in ["zh", "ja"]:
+		UiKit.set_font_language(language)
+		faces[language] = (UiKit.font() as FontVariation).base_font
+	UiKit.set_font_language(previous)
 	var missing: Array[String] = []
 	for path in DirAccess.get_files_at("res://data/levels"):
 		if not path.ends_with(".tres"):
@@ -106,16 +105,11 @@ func _test_title_font_coverage() -> void:
 			if not _covered(faces["ja" if key.ends_with("_ja") else "zh"], text):
 				missing.append("%s.%s：%s" % [path, key, text])
 	check(missing.is_empty(), "標題字體涵蓋所有地名與章名（缺：%s）" % ", ".join(missing))
-	var previous := UiKit._font_language
-	UiKit.set_font_language("ja")
-	var japanese := ((UiKit.special_font(&"title") as FontVariation).base_font as FontVariation).base_font
-	UiKit.set_font_language("zh")
-	var chinese := ((UiKit.special_font(&"title") as FontVariation).base_font as FontVariation).base_font
-	UiKit.set_font_language(previous)
-	check(japanese.resource_path == TITLE_FONT_JA and chinese.resource_path == TITLE_FONT, "日文用日文標題字型、中文用繁中標題字型")
 
 
-func _covered(font: FontFile, text: String) -> bool:
+func _covered(font: Font, text: String) -> bool:
+	if PixelText.covers(text):
+		return true
 	for i in text.length():
 		var code := text.unicode_at(i)
 		if code > 0x20 and not font.has_char(code):
@@ -137,30 +131,28 @@ func _test_typography() -> void:
 	var bad := Typography.parse('{"roles": {"title": {"face": "comic", "size": 999}, "body": "x"}}', "res://test.json")
 	var bad_issues := ", ".join(bad["issues"])
 	check(bad_issues.contains("roles.title.face") and bad_issues.contains("roles.title.size") and bad_issues.contains("roles.body")
-		and (bad["roles"] as Dictionary)[&"title"]["face"] == &"title" and (bad["roles"] as Dictionary)[&"title"]["size"] == 22,
+		and (bad["roles"] as Dictionary)[&"title"] == Typography.DEFAULTS[&"title"],
 		"錯的欄位指出角色與欄位，該欄退回預設：%s" % bad_issues)
 	var title := UiKit.styled("測試", &"title")
-	check(title.get_theme_font(&"font") == UiKit.special_font(&"title") and title.get_theme_font_size(&"font_size") == UiKit.role_size(&"title"),
-		"畫面標題角色套用標題字體與字級")
-	var label := UiKit.styled("TAG", &"label")
-	check((label.get_theme_font(&"font") as FontVariation).spacing_glyph == Typography.spacing(&"label"), "外文標籤角色帶字距")
+	check(title.get_theme_font(&"font") == PixelText.font_at(Typography.base_size(&"title")), "畫面標題角色套用像素字")
+	var kicker := UiKit.styled("第一章", &"kicker")
+	check((kicker.get_theme_font(&"font") as FontVariation).spacing_glyph == Typography.spacing(&"kicker"), "章次角色帶字距")
 	var body := UiKit.styled("內文", &"body")
 	check(not body.has_theme_font_override(&"font"), "內文角色跟著主題換語言，不另外覆寫字體")
 	title.free()
-	label.free()
+	kicker.free()
 	body.free()
 	var previous := UiKit.style_override
 	UiKit.style_override = "pixel"
-	check(UiKit.role_size(&"title") == UiKit.scaled_size(22) and UiKit.role_size(&"caption") == UiKit.scaled_size(11)
-		and UiKit.role_size(&"hero") % 11 == 0, "像素字體的角色字級取 11 的整數倍")
+	check(UiKit.role_size(&"caption") == UiKit.scaled_size(11), "像素內文的說明小字不小於內文字級")
 	UiKit.style_override = previous
 
 
-## 地點標示的文字對比（標準見 TYPOGRAPHY.md）：襯底壓在中灰背景上時，外文行至少 4.5:1，地名更高一階。
+## 地點標示的文字對比（標準見 TYPOGRAPHY.md）：暗暈壓在中灰背景上時，外文行至少 4.5:1，地名更高一階。
 func _test_contrast() -> void:
-	var under := Typography.blend(LocationMarker.WASH_COLOR, LocationMarker.WASH_ALPHA * 0.8, Color(0.5, 0.5, 0.5))
-	var sub := Typography.contrast_ratio(LocationMarker.SUB_COLOR, under)
-	var name_ratio := Typography.contrast_ratio(LocationMarker.NAME_COLOR, under)
+	var under := Typography.blend(UiStyle.color(&"panel").darkened(0.5), UiStyle.value("shade", "alpha"), Color(0.5, 0.5, 0.5))
+	var sub := Typography.contrast_ratio(UiStyle.color(&"muted"), under)
+	var name_ratio := Typography.contrast_ratio(UiStyle.color(&"ink"), under)
 	check(sub >= Typography.MIN_CONTRAST, "外文行對比 %.1f:1 至少 %.1f:1" % [sub, Typography.MIN_CONTRAST])
 	check(name_ratio >= sub * 1.3, "地名對比 %.1f:1 比外文行高一階" % name_ratio)
 	check(is_equal_approx(Typography.contrast_ratio(Color.WHITE, Color.BLACK), 21.0), "對比公式：白對黑是 21:1")
@@ -174,12 +166,12 @@ func _test_marker() -> void:
 	await frames(2)
 	var view := runner.get_viewport().get_visible_rect().size
 	var rect := marker.screen_rect()
+	var first_size := marker._name_label.get_theme_font_size(&"font_size")
 	check(rect.has_area() and rect.end.x < view.x * 0.5 and rect.position.y > view.y * 0.6, "地點標示在左下角：%s" % rect)
 	check(not rect.intersects(HudInstruments.WEAPON_AREA), "地點標示不壓到右下角的武器儀表：%s" % rect)
 	check(is_equal_approx(rect.position.x, LocationMarker.MARGIN_SIDE) and rect.end.y <= view.y - LocationMarker.CONTROLS_TOP - 6.0,
 		"左緣和操作說明對齊、下緣在操作說明上方留出間距：%s" % rect)
-	check(marker._sub_label.visible and marker._name_label.get_theme_font(&"font") == Typography.font(&"title")
-		and marker._sub_label.get_theme_font(&"font") == Typography.font(&"label"), "第一次到訪有第二行；地名用畫面標題、第二行用外文標籤的字體")
+	check(marker._sub_label.visible and marker._name_label.has_meta(PixelText.META) and marker._sub_label.has_meta(PixelText.META), "第一次到訪有第二行；兩行都用像素字")
 	check(marker._slider.position.x < 0.0, "地名從左邊滑入")
 	await runner.get_tree().create_timer(marker.appear_seconds() + 0.2).timeout
 	check(marker.presentation_alpha() > 0.99 and is_zero_approx(marker._slider.position.x), "淡入後停在原位")
@@ -205,7 +197,7 @@ func _test_marker() -> void:
 	short.finished.connect(func() -> void: ended[0] = true)
 	runner.add_child(short)
 	await frames(2)
-	check(not short._sub_label.visible and short._name_label.get_theme_font_size(&"font_size") < UiKit.scaled_size(UiKit.FS_TITLE), "回訪只顯示較小的地名")
+	check(not short._sub_label.visible and short._name_label.get_theme_font_size(&"font_size") < first_size, "回訪只顯示較小的地名")
 	var lifetime := short.lifetime()
 	await runner.get_tree().create_timer(lifetime + 0.5).timeout
 	check(ended[0] and not is_instance_valid(short), "回訪版播完自行釋放（%.1f 秒內）" % (lifetime + 0.5))
@@ -218,7 +210,7 @@ func _test_marker_still_and_suspended() -> void:
 	var marker := LocationMarker.for_level(load(STREET), "zh", false)
 	runner.add_child(marker)
 	await frames(2)
-	check(is_equal_approx(marker._rail, 1.0) and is_zero_approx(marker._slider.position.x), "減少動態：細軌直接到位、不滑動，只淡入")
+	check(is_zero_approx(marker._slider.position.x), "減少動態：不滑動，只淡入")
 	runner.get_tree().paused = true
 	marker._process(0.0)
 	check(not marker._root.visible and not marker._tween.is_running(), "暫停時藏起來並凍結")
@@ -251,7 +243,7 @@ func _test_end_card() -> void:
 	check(texts.has("第一章") and texts.has("傘") and texts.has("下一步：明早核對交盤回執。"), "章末畫面分開排序號、章名、提示：%s" % [texts])
 	var name_label: Label = labels[texts.find("傘")]
 	check(name_label.get_theme_font(&"font") == Typography.font(&"hero") and card.name_font_size() == UiKit.role_size(&"hero")
-		and card.name_font_size() >= 100, "章名用時刻大標（約為 NE-421 的兩倍）：%d" % card.name_font_size())
+		and card.name_font_size() >= 90, "章名用時刻大標（約為 NE-421 的兩倍）：%d" % card.name_font_size())
 	var number_label: Label = labels[texts.find("第一章")]
 	var teaser_label: Label = labels[texts.find("下一步：明早核對交盤回執。")]
 	check(number_label.get_theme_font_size(&"font_size") < card.name_font_size() / 4 and teaser_label.get_theme_font_size(&"font_size") < card.name_font_size() / 4,

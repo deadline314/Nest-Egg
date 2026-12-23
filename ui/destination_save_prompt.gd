@@ -19,14 +19,14 @@ func _ready() -> void:
 	theme = UiKit.theme()
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var shade := ColorRect.new()
-	shade.color = Color(Palette.BG_FAR, 0.9)
+	shade.color = Color(UiStyle.color(&"panel"), 0.9)
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(shade)
 	var center := CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
-	var panel := UiPanel.new(_copy("進度尚未保存", "進行状況を保存できませんでした", "Progress could not be saved"), Palette.WARNING)
+	var panel := UiPanel.new(_copy("進度尚未保存", "進行状況を保存できませんでした", "Progress could not be saved"), UiStyle.color(&"accent"))
 	panel.custom_minimum_size.x = 420
 	center.add_child(panel)
 	message = UiKit.label(_body(), UiKit.FS_BODY)

@@ -398,7 +398,7 @@ func _player_x() -> float:
 func _show_hint() -> void:
 	_hint = CanvasLayer.new()
 	_hint.layer = UiLayers.HUD
-	var label := UiKit.label(UiKit.cinematic_skip_hint(Story.language), UiKit.FS_BODY, Palette.UI_MUTED, HORIZONTAL_ALIGNMENT_RIGHT)
+	var label := UiKit.label(UiKit.cinematic_skip_hint(Story.language), UiKit.FS_BODY, UiStyle.color(&"muted"), HORIZONTAL_ALIGNMENT_RIGHT)
 	KeyLegend.attach_key(label, &"ui_cancel", true)
 	label.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	label.offset_left = -110

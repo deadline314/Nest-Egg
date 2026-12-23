@@ -18,7 +18,7 @@
 | 場景與電影舞台比例、支撐、裝飾、人物接地、無占位素材 | `scene_report`、`humanoid_scope_audit`、`world_item_inventory` | `scenery_capture`、`scenery_stage_capture`、`ne251_wake_probe --mode=sweep`（頭部純白 < 2%） | 本機 GPU 看過曝與泛光（軟體渲染只看形狀與接縫） |
 | 敵人種類、重複、密度、預兆、難度；素材、骨架、動作、音效已整合 | `rig_joint_audit`、`rig_pose_report`、`rig_locomotion_report`；`free_encounter_native_probe` | `rig_preview --chars --closeup`、`creature_preview` | 人工打過每種敵人一次；音效試聽 |
 | 武器、子彈、盾、近戰的動作與打擊感，升級不破壞平衡，特效不遮危險 | `weapon_balance_probe`、`weapon_guard_probe`、`economy_report`（必要準備與選購合計） | `weapon_combo_capture`、`weapon_growth_capture`、`projectile_visual_capture`、`vfx_exposure_probe` | 人工手感（NE-241 的總驗收）；實體手把震動 |
-| 正式任務、HUD、介面、手把與 21:9 過渡 | `quest_map_probe`、`controller_flow_probe`（合成手把事件，只算邏輯） | `hud_guidance_capture`、`pixel_ui_capture`、`cinematic_framing_probe`、`run_save_ui_probe` | 實體手把全流程（開始／繼續、戰鬥、對話、商店、地圖、死亡、章末）；原生 21:9 視窗 |
+| 正式任務、HUD、介面、手把與 21:9 過渡 | `quest_map_probe`、`controller_flow_probe`（合成手把事件，只算邏輯） | `hud_guidance_capture`、`ui_samples`、`ui_textscale_sweep`、`cinematic_framing_probe`、`run_save_ui_probe` | 實體手把全流程（開始／繼續、戰鬥、對話、商店、地圖、死亡、章末）；原生 21:9 視窗 |
 | 累積單檔在 Windows 乾淨目錄可啟動可玩，記錄版本、體積、校驗碼與章末 | `campaign_build.py prepare／import-stage／verify-stage／export [--candidate]`，`pack_integrity` 逐項校驗、包內每項都來自驗證過的來源；Linux 單檔在空資料夾以 `--edition-info` 啟動，遊戲自己回報收錄章節、章末與版本號 | — | Windows 真機：只放單一 EXE 的乾淨目錄啟動、玩到章末看到「本版本收錄到這裡」、確認存檔在 `runs/through-<章>/` |
 | 自動、軟渲染、人工、實體手把、本機 Forward+ 分開記錄 | 本表每欄各自留證據 | | 未驗的欄位不勾、不寫成通過 |
 | 從正式新遊戲入口自然完成，不跳區、不手授旗標 | `run_continuity_probe` 的版本鏈模式會用 fixture，**不能**當作這一條的證據 | | 人工全路線紀錄，同一提交的受影響測試與自然退出紀錄留存 |

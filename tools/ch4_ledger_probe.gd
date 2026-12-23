@@ -81,7 +81,7 @@ func _capture_ledger() -> void:
 	page.size = Vector2(544, 270)
 	var reader := preload("res://ui/inventory/document_reader.gd").new()
 	page.add_child(reader)
-	reader.show_document(document.title_text(), document.body_text(), document.color)
+	reader.show_document(document.title_text(), document.body_text())
 	await get_tree().process_frame
 	await RenderingServer.frame_post_draw
 	_check(capture.image(get_viewport()).save_jpg(_out_dir.path_join("ledger-open.jpg"), 0.90) == OK,

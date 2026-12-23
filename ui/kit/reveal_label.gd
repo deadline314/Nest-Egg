@@ -15,7 +15,7 @@ var _size_meta := 0
 
 
 ## 和 UiKit.label 一樣的建法（字級跟著文字大小設定）。
-static func make(size := UiKit.BASE_FONT_SIZE, color := Palette.UI_TEXT) -> RevealLabel:
+static func make(size := UiKit.BASE_FONT_SIZE, color := UiStyle.color(&"ink")) -> RevealLabel:
 	var l := RevealLabel.new()
 	l._size_meta = UiKit.snap_size(size)
 	l.add_theme_font_size_override(&"normal_font_size", UiKit.scaled_size(l._size_meta))

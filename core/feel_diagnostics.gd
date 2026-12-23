@@ -17,7 +17,7 @@ var _lines := PackedStringArray()
 
 func _ready() -> void:
 	add_theme_font_size_override(&"font_size", 6)
-	add_theme_color_override(&"font_color", Palette.UI_MUTED)
+	add_theme_color_override(&"font_color", UiStyle.color(&"muted"))
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 

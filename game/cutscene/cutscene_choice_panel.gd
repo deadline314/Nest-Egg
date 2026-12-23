@@ -10,13 +10,12 @@ const MIN_WIDTH := 256.0
 const MAX_WIDTH := 300.0
 const PANEL_PADDING := Vector2(24, 20)
 
-static var _row_styles: Dictionary[StringName, StyleBox] = {}
 
 var rows := VBoxContainer.new()
 var _scroll := ScrollContainer.new()
 var _footer := VBoxContainer.new()
-var _note := UiKit.label("", UiKit.FS_BODY, Palette.UI_MUTED)
-var _back_hint := UiKit.caption("", Palette.UI_MUTED, HORIZONTAL_ALIGNMENT_RIGHT)
+var _note := UiKit.label("", UiKit.FS_BODY, UiStyle.color(&"muted"))
+var _back_hint := UiKit.caption("", UiStyle.color(&"muted"), HORIZONTAL_ALIGNMENT_RIGHT)
 var _notes: Dictionary[Button, String] = {}
 var _safe_rect := Rect2()
 ## 用哪一個候選（每 4 個一組：右上、左上、右下、左下；第一組原本寬度，之後是較窄的寬度，NE-492）：由播放器挑不蓋住演員的那個。
@@ -36,11 +35,8 @@ func _init(prompt: String, language: String) -> void:
 	# 選項開著時準星藏起來；關掉時（離開樹之後）再讓準星重新判斷。
 	tree_entered.connect(_refresh_crosshair)
 	tree_exited.connect(_refresh_crosshair)
-	# 選擇框（NE-512）：大的斜切角、左緣金色重點邊（要做決定＝目標色）、四角角標。
-	var plate := UiTheme.surface(UiStyle.color(&"objective"), Color(UiStyle.color(&"panel"), 1.0), 10)
-	plate.margins(PANEL_PADDING.x * 0.5, PANEL_PADDING.y * 0.5, PANEL_PADDING.x * 0.5, PANEL_PADDING.y * 0.5)
-	plate.bracket = Color(UiStyle.color(&"objective"), 0.8)
-	add_theme_stylebox_override(&"panel", plate)
+	# 要做決定：後面一片比較實的暗暈，沒有框。
+	add_theme_stylebox_override(&"panel", UiStyle.shade_box(UiPanel.SHADE, Vector4(PANEL_PADDING.x, PANEL_PADDING.y, PANEL_PADDING.x, PANEL_PADDING.y) * 0.5))
 
 	var body := VBoxContainer.new()
 	body.add_theme_constant_override(&"separation", GAP)
@@ -54,7 +50,7 @@ func _init(prompt: String, language: String) -> void:
 	title.language = language
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	content.add_child(title)
-	content.add_child(FlatStyle.rule(Color(Palette.CYAN_DIM, 0.78)))
+	content.add_child(FlatStyle.rule())
 
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_MAXIMIZE_FIRST
@@ -80,13 +76,7 @@ func add_row(label: String, note: String, action: Callable) -> Button:
 	var button := UiKit.button(label, action)
 	button.custom_minimum_size = Vector2(0, 22)
 	button.language = _note.language
-	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	# 共用的選項列（NE-512）：編號、色條、選到時整列反白。
-	var index := 1
-	for child in rows.get_children():
-		if child is UiButton and not (child as UiButton).choice_index.is_empty():
-			index += 1
-	(button as UiButton).make_choice(index)
+	(button as UiButton).make_choice()
 	button.focus_entered.connect(_show_note.bind(note))
 	button.mouse_entered.connect(_show_note.bind(note))
 	button.mouse_exited.connect(_restore_focused_note)
@@ -181,19 +171,6 @@ func _show_note(note: String) -> void:
 
 func _restore_focused_note() -> void:
 	_show_note(_notes.get(get_viewport().gui_get_focus_owner() as Button, ""))
-
-
-static func _row_style(fill: Color, line: Color, focused := false) -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = fill
-	style.border_color = line
-	style.set_border_width(SIDE_BOTTOM, 1 if not focused else 0)
-	style.set_border_width(SIDE_LEFT, 2 if focused else 0)
-	style.content_margin_left = 16
-	style.content_margin_right = 6
-	style.content_margin_top = 4
-	style.content_margin_bottom = 4
-	return style
 
 
 func _refresh_crosshair() -> void:

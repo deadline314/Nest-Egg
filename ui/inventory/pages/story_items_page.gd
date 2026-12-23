@@ -11,11 +11,12 @@ var _reader_focus: WeakRef
 
 func _ready() -> void:
 	super._ready()
-	# Story-item icons remain in the list; keep this column for readable text.
-	_detail._plate.hide()
+	# 文件要讀字：不放大圖，空間都給內文。
+	_detail.show_picture = false
 	_reader = Reader.new()
 	add_child(_reader)
 	_reader.dismissed.connect(_close_reader)
+	_reader.visibility_changed.connect(func() -> void: _columns.visible = not _reader.visible)
 
 
 func tab_title() -> String:
@@ -48,17 +49,13 @@ func _entry_for(item: StoryItemData) -> InventoryEntry:
 	var entry := InventoryEntry.new()
 	entry.id = item.id
 	entry.title = item.title_text()
-	entry.accent = item.color
 	entry.icon = ItemIcons.item(item.icon)
 	entry.detail_icon = ItemIcons.item_hd(item.icon)
-	entry.card_icon_scale = 1
-	entry.detail_icon_scale = 3
 	# 這一頁就是劇情道具：一般道具不再寫「劇情道具」，只有文件、錄音標出種類。
 	var kind := _kind_name(item)
 	entry.subtitle = kind
 	if StoryItems.is_new(item.id):
 		entry.badge = "NEW"
-		entry.badge_color = Palette.MAGENTA
 	entry.detail_tag = kind
 	var text := item.body_text()
 	entry.detail_body = item.description_text()
@@ -92,7 +89,7 @@ func _on_selection_changed(previous: int, _current: int) -> void:
 	if previous < 0 or previous >= _entries.size():
 		return
 	StoryItems.mark_seen(_entries[previous].id)
-	# 看過了：立刻拿掉卡片上的 NEW。
+	# 看過了：立刻拿掉那一列的 NEW。
 	_entries[previous].badge = ""
 	if previous < _cards.size():
 		_cards[previous].setup(_entries[previous], previous)
@@ -109,7 +106,7 @@ func _activate_entry(index: int) -> bool:
 		return false
 	var focus := get_viewport().gui_get_focus_owner()
 	_reader_focus = weakref(focus) if focus != null else null
-	_reader.show_document(item.title_text(), text, item.color)
+	_reader.show_document(item.title_text(), text)
 	return false # Reading never refreshes or mutates the item transaction.
 
 

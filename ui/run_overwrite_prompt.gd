@@ -27,7 +27,7 @@ func _ready() -> void:
 	UiKit.fill_parent(self)
 	theme = UiKit.theme()
 	var shade := ColorRect.new()
-	shade.color = Color(0.02, 0.03, 0.06, 0.96)
+	shade.color = Color(UiStyle.color(&"panel").darkened(0.5), 0.96)
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(shade)
 	var panel := PanelContainer.new()
@@ -38,7 +38,7 @@ func _ready() -> void:
 	var content := VBoxContainer.new()
 	content.add_theme_constant_override(&"separation", 12)
 	panel.add_child(content)
-	content.add_child(UiKit.heavy(UiKit.label(_text("title"), UiKit.FS_TITLE, Palette.CYAN)))
+	content.add_child(UiKit.heavy(UiKit.label(_text("title"), UiKit.FS_TITLE, UiStyle.color(&"accent"))))
 	var message := UiKit.label(_text("warning"), UiKit.FS_BODY)
 	message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	content.add_child(message)

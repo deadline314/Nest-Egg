@@ -7,7 +7,7 @@ extends Control
 	set(v):
 		segments = maxi(1, v)
 		queue_redraw()
-@export var color: Color = Palette.CYAN:
+@export var color: Color = UiStyle.color(&"accent"):
 	set(v):
 		color = v
 		queue_redraw()

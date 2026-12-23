@@ -32,9 +32,9 @@ var voice: int = TextTraffic.Voice.ANNOUNCE
 
 func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_label = UiKit.styled("", &"body", Palette.UI_TEXT, HORIZONTAL_ALIGNMENT_CENTER)
-	_label.custom_minimum_size = Vector2(120, 0)
+	_label = UiKit.styled("", &"body", UiStyle.color(&"ink"), HORIZONTAL_ALIGNMENT_CENTER)
 	add_child(_label)
+	add_theme_stylebox_override(&"panel", UiStyle.shade_box(-1.0, Vector4(14, 4, 14, 4)))
 	modulate.a = 0.0
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
@@ -59,10 +59,6 @@ func prompt_obstacle_rect() -> Rect2:
 
 func show_text(text: String, kind: Kind = Kind.INFO, hold: float = 2.0, p_voice: int = TextTraffic.Voice.ANNOUNCE) -> void:
 	UiCue.fire(&"ui_notify", self)
-	var accent := _accent(kind)
-	var box := UiTheme.surface(accent, UiTheme.PANEL_BODY, 4)
-	box.margins(14, 4, 14, 4)
-	add_theme_stylebox_override(&"panel", box)
 	_text_template = text
 	_kind = kind
 	voice = p_voice
@@ -71,7 +67,7 @@ func show_text(text: String, kind: Kind = Kind.INFO, hold: float = 2.0, p_voice:
 		TextTraffic.claim(self, voice)
 	set_process(_speaking)
 	_label.text = _display_text()
-	_label.add_theme_color_override(&"font_color", Palette.UI_TEXT if kind == Kind.INFO else accent)
+	_label.add_theme_color_override(&"font_color", UiStyle.color(&"danger" if kind == Kind.WARNING else &"ink"))
 	if _tween != null and _tween.is_valid():
 		_tween.kill()
 	if not is_inside_tree():
@@ -187,13 +183,3 @@ func dismiss_text(expected_text: String) -> bool:
 
 func is_showing() -> bool:
 	return modulate.a > 0.01
-
-
-## 色彩角色（UI_SYSTEM.md）：取得＝金（價值）、警告＝危險、其餘＝青（資訊）。
-static func _accent(kind: Kind) -> Color:
-	match kind:
-		Kind.ITEM:
-			return UiStyle.color(&"objective")
-		Kind.WARNING:
-			return UiStyle.color(&"danger")
-	return UiStyle.color(&"accent")

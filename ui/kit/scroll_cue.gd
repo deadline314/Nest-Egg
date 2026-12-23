@@ -95,10 +95,10 @@ func _ready() -> void:
 
 
 func _cue_label(text: String) -> Label:
-	var label := UiKit.label(text, UiKit.FS_BODY, Palette.CYAN)
+	var label := UiKit.label(text, UiKit.FS_BODY, UiStyle.color(&"accent"))
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label.add_theme_constant_override(&"outline_size", 3)
-	label.add_theme_color_override(&"font_outline_color", Palette.UI_PANEL_DEEP)
+	label.add_theme_color_override(&"font_outline_color", UiStyle.color(&"panel"))
 	add_child(label)
 	label.hide()
 	return label
@@ -138,4 +138,4 @@ func _draw() -> void:
 	var band := FADE_HEIGHT / FADE_BANDS
 	for i in FADE_BANDS:
 		var alpha := float(i + 1) / FADE_BANDS * 0.85
-		draw_rect(Rect2(0, size.y - FADE_HEIGHT + band * i, size.x - _inset, band + 0.5), Color(Palette.UI_PANEL_DEEP, alpha))
+		draw_rect(Rect2(0, size.y - FADE_HEIGHT + band * i, size.x - _inset, band + 0.5), Color(UiStyle.color(&"panel"), alpha))

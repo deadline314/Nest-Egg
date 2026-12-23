@@ -37,7 +37,7 @@ func configure(spec: Data, layout: LevelLayout, player: Player, sources: Diction
 			if not line is String or line.is_empty() or line.length() > 140 or (key == "running" and line.count("{seconds}") != 1):
 				return false
 	_copy = raw
-	_label = UiKit.label("", UiKit.FS_BODY, Palette.UI_TEXT)
+	_label = UiKit.label("", UiKit.FS_BODY, UiStyle.color(&"ink"))
 	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud.add_child(_label)

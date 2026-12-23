@@ -21,13 +21,13 @@ var _count: Label
 func _init(kind: String, total: int) -> void:
 	alignment = BoxContainer.ALIGNMENT_CENTER
 	add_theme_constant_override(&"separation", 8)
-	add_child(UiKit.label(_text("total"), UiKit.FS_BODY, Palette.UI_MUTED))
-	_count = UiKit.heavy(UiKit.label(_text("times") % total, UiKit.FS_TITLE, Palette.UI_TEXT)) as Label
+	add_child(UiKit.label(_text("total"), UiKit.FS_BODY, UiStyle.color(&"muted")))
+	_count = UiKit.heavy(UiKit.label(_text("times") % total, UiKit.FS_TITLE, UiStyle.color(&"ink"))) as Label
 	add_child(_count)
 	var gap := Control.new()
 	gap.custom_minimum_size.x = 12.0
 	add_child(gap)
-	add_child(UiKit.label(_text("anchor"), UiKit.FS_BODY, Palette.UI_MUTED))
+	add_child(UiKit.label(_text("anchor"), UiKit.FS_BODY, UiStyle.color(&"muted")))
 	add_child(Slip.new(kind == NAMED))
 	for child: Control in get_children():
 		child.size_flags_vertical = Control.SIZE_SHRINK_CENTER

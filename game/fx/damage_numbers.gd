@@ -2,14 +2,15 @@ class_name DamageNumbers
 extends Node2D
 ## 傷害數字（NE-148）：預設關閉（設定頁可開）；只顯示弱點、重擊與被擋，一般命中不顯示（準星的命中標記已經夠了）。
 ## 固定容量的池（陣列重複使用，不為每個數字建立節點）；同一個目標在合併時間內的數字累加成一個，不會刷屏。
-## 自己用 draw_string 畫在關卡特效層，所以沒有每影格配置。
+## 自己畫在關卡特效層，所以沒有每影格配置。
 
 const CAPACITY := 24
 const LIFETIME := 0.7
 const MERGE_TIME := 0.25
 const RISE_SPEED := 38.0
 const SHOWN_KINDS: PackedStringArray = ["weak", "crit", "blocked"]
-const COLORS := {&"weak": Color(1.0, 0.82, 0.3), &"crit": Color(1.0, 0.45, 0.35), &"blocked": Color(0.7, 0.78, 0.9)}
+## 介面色彩角色：弱點最亮，被擋最淡（紅色只給危險）。
+const ROLES := {&"weak": &"accent", &"crit": &"ink", &"blocked": &"muted"}
 
 var _pos := PackedVector2Array()
 var _age := PackedFloat32Array()
@@ -82,15 +83,16 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	var font := UiKit.font()
+	var unit := WorldText.unit(self) * Vector2.ONE
 	for i in CAPACITY:
 		if _age[i] >= LIFETIME:
 			continue
 		var t := _age[i] / LIFETIME
-		var color: Color = COLORS.get(_kind[i], Color.WHITE)
+		var color: Color = UiStyle.color(ROLES.get(_kind[i], &"ink"))
 		color.a = 1.0 - t * t
 		var text := "擋" if _kind[i] == &"blocked" else str(_value[i])
-		var size := 11 if _kind[i] != &"blocked" else 9
 		var p := _pos[i] + Vector2(-4.0, -RISE_SPEED * t)
-		draw_string(font, p + Vector2(1, 1), text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, Color(0, 0, 0, color.a * 0.7))
-		draw_string(font, p, text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, color)
+		draw_set_transform(p, 0.0, unit)
+		PixelText.draw(self, Vector2.ONE, text, PixelText.CELL, Color(0, 0, 0, color.a * 0.7))
+		PixelText.draw(self, Vector2.ZERO, text, PixelText.CELL, color)
+	draw_set_transform(Vector2.ZERO)

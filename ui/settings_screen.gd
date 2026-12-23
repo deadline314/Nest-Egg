@@ -162,7 +162,13 @@ var _hold_rule_labels: Array[Label] = []
 var _cancel_hold: Timer
 var _cancel_hold_pressed := false
 
-var _capturing := false
+var _capturing := false:
+	set(value):
+		_capturing = value
+		if value:
+			add_to_group(UiButton.HOLD_FOCUS_GROUP)
+		elif is_in_group(UiButton.HOLD_FOCUS_GROUP):
+			remove_from_group(UiButton.HOLD_FOCUS_GROUP)
 var _capture_action: StringName = &""
 var _capture_slot := 0
 var _capture_error := ""
@@ -185,7 +191,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 
 	var shade := ColorRect.new()
-	shade.color = Color(0.025, 0.04, 0.065, 1.0)
+	shade.color = UiStyle.color(&"panel").darkened(0.5)
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(shade)
 
@@ -221,7 +227,7 @@ func _ready() -> void:
 		_tabs.set_tab_title(index, _text(key))
 		_tabs.set_tab_tooltip(index, _text(key + "_tab_hint"))
 
-	_status = UiKit.label("", 10, Palette.UI_MUTED)
+	_status = UiKit.label("", 10, UiStyle.color(&"muted"))
 	layout.add_child(_status)
 
 	var buttons := HBoxContainer.new()
@@ -300,7 +306,7 @@ func _build_audio_tab() -> Control:
 		slider.value = roundf(Settings.get_volume(bus) * 100.0)
 		slider.value_changed.connect(_on_volume_changed.bind(bus))
 		row.add_child(slider)
-		var value_label := UiKit.label("", 12, Palette.CYAN)
+		var value_label := UiKit.label("", 12, UiStyle.color(&"accent"))
 		value_label.custom_minimum_size = Vector2(48, 0)
 		row.add_child(value_label)
 		box.add_child(row)
@@ -528,7 +534,7 @@ func _build_feel_row(key: String, label: String, tooltip: String) -> Control:
 		Settings.set_feel_scale(key, value / 100.0)
 		_update_feel_label(key))
 	row.add_child(slider)
-	var value_label := UiKit.label("", 12, Palette.CYAN)
+	var value_label := UiKit.label("", 12, UiStyle.color(&"accent"))
 	value_label.custom_minimum_size = Vector2(48, 0)
 	row.add_child(value_label)
 	_feel_sliders[key] = slider
@@ -576,7 +582,7 @@ func _on_quality_selected(index: int) -> void:
 	var tier := _quality_option.get_item_id(index)
 	Settings.set_light_quality(tier)
 	_quality_option.tooltip_text = _quality_hint(tier)
-	_set_status(_quality_option.tooltip_text, Palette.CYAN)
+	_set_status(_quality_option.tooltip_text, UiStyle.color(&"accent"))
 
 
 func _build_story_language_row() -> Control:
@@ -593,7 +599,7 @@ func _build_story_language_row() -> Control:
 	_sync_story_language_selection()
 	_story_language_option.item_selected.connect(func(index: int) -> void:
 		if Settings.set_story_language(StoryLocale.LANGUAGES[index]):
-			_set_status(_text("language_saved"), Palette.CYAN))
+			_set_status(_text("language_saved"), UiStyle.color(&"accent")))
 	row.add_child(_story_language_option)
 	return row
 
@@ -622,7 +628,7 @@ func _build_brightness_row() -> Control:
 	_brightness_slider.value = roundf(Settings.get_brightness() * 100.0)
 	_brightness_slider.value_changed.connect(_on_brightness_changed)
 	row.add_child(_brightness_slider)
-	_brightness_value = UiKit.label("", 12, Palette.CYAN)
+	_brightness_value = UiKit.label("", 12, UiStyle.color(&"accent"))
 	_brightness_value.custom_minimum_size = Vector2(48, 0)
 	row.add_child(_brightness_value)
 	_update_brightness_label()
@@ -662,7 +668,7 @@ func _build_bindings_tab() -> Control:
 		headers.append(_text("binding_key") % (slot + 1))
 	headers.append(_text("controller"))
 	for i in headers.size():
-		var head := UiKit.label(headers[i], 10, Palette.UI_MUTED)
+		var head := UiKit.label(headers[i], 10, UiStyle.color(&"muted"))
 		if i == 0:
 			_indent(head)
 		grid.add_child(head)
@@ -685,10 +691,10 @@ func _build_bindings_tab() -> Control:
 func _hold_rules_block() -> Control:
 	var block := VBoxContainer.new()
 	block.add_theme_constant_override(&"separation", 2)
-	var title := UiKit.label(_text("hold"), 11, Palette.CYAN)
+	var title := UiKit.label(_text("hold"), 11, UiStyle.color(&"accent"))
 	_indent(title)
 	block.add_child(title)
-	var rules := UiKit.label("", 11, Palette.UI_MUTED)
+	var rules := UiKit.label("", 11, UiStyle.color(&"muted"))
 	rules.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_indent(rules)
 	block.add_child(rules)
@@ -714,7 +720,7 @@ func _build_controller_tab() -> Control:
 	_controller_invert.toggled.connect(InputBindings.set_invert_aim_y)
 	box.add_child(_controller_invert)
 	box.add_child(_controller_row("vibration_strength", _text("vibration"), _text("vibration_hint"), 0, 100))
-	_controller_note = UiKit.label("", 11, Palette.UI_MUTED)
+	_controller_note = UiKit.label("", 11, UiStyle.color(&"muted"))
 	_controller_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	box.add_child(_controller_note)
 	box.add_child(_hold_rules_block())
@@ -744,7 +750,7 @@ func _controller_row(key: String, title: String, hint: String, minimum: float, m
 		else:
 			InputBindings.set_vibration_strength(value / 100.0))
 	row.add_child(slider)
-	var value_label := UiKit.label("%d%%" % roundi(slider.value), 12, Palette.CYAN)
+	var value_label := UiKit.label("%d%%" % roundi(slider.value), 12, UiStyle.color(&"accent"))
 	value_label.custom_minimum_size.x = 48
 	row.add_child(value_label)
 	_controller_sliders[key] = slider
@@ -795,13 +801,13 @@ func _refresh_capture_prompt() -> void:
 		return
 	_binding_buttons[_binding_key(_capture_action, _capture_slot)].text = _text("waiting")
 	if not _capture_error.is_empty():
-		_set_status(_capture_error, Palette.DANGER)
+		_set_status(_capture_error, UiStyle.color(&"danger"))
 		return
 	var cancel_button := InputBindings.joy_label(&"ui_cancel")
 	if _capture_slot == JOY_SLOT:
-		_set_status(_text("capture_pad") % cancel_button, Palette.WARNING)
+		_set_status(_text("capture_pad") % cancel_button, UiStyle.color(&"accent"))
 	else:
-		_set_status(_text("capture_key") % cancel_button, Palette.WARNING)
+		_set_status(_text("capture_key") % cancel_button, UiStyle.color(&"accent"))
 
 
 func _begin_capture(action: StringName, slot: int) -> void:
@@ -906,7 +912,7 @@ func _finish_capture(swapped: StringName) -> void:
 	var message := _text("binding_updated") % InputBindings.action_label(action)
 	if swapped != &"":
 		message += _text("binding_swapped") % InputBindings.action_label(swapped)
-	_set_status(message, Palette.CYAN)
+	_set_status(message, UiStyle.color(&"accent"))
 	UiCue.fire(&"ui_confirm")
 
 
@@ -916,8 +922,8 @@ func _on_reset_pressed() -> void:
 	if not _reset_armed:
 		_reset_armed = true
 		_reset_button.text = _text("reset_confirm")
-		_reset_button.add_theme_color_override(&"font_color", Palette.WARNING)
-		_set_status(_text("reset_ask"), Palette.WARNING)
+		_reset_button.add_theme_color_override(&"font_color", UiStyle.color(&"accent"))
+		_set_status(_text("reset_ask"), UiStyle.color(&"accent"))
 		return
 	_disarm_reset()
 	_reset_current_tab()
@@ -938,15 +944,15 @@ func _reset_current_tab() -> void:
 		for bus: StringName in _sliders.keys():
 			_sliders[bus].set_value_no_signal(roundf(Settings.get_volume(bus) * 100.0))
 			_update_volume_label(bus)
-		_set_status(_text("reset_audio"), Palette.CYAN)
+		_set_status(_text("reset_audio"), UiStyle.color(&"accent"))
 	elif _tabs.current_tab == 1:
 		InputBindings.reset_to_defaults()
-		_set_status(_text("reset_bindings"), Palette.CYAN)
+		_set_status(_text("reset_bindings"), UiStyle.color(&"accent"))
 	elif _tabs.current_tab == 3:
 		InputBindings.set_aim_deadzone(InputBindings.AIM_DEADZONE_DEFAULT)
 		InputBindings.set_invert_aim_y(false)
 		InputBindings.set_vibration_strength(1.0)
-		_set_status(_text("reset_controller"), Palette.CYAN)
+		_set_status(_text("reset_controller"), UiStyle.color(&"accent"))
 	else:
 		Settings.reset_display()
 		_sync_story_language_selection()
@@ -971,10 +977,10 @@ func _reset_current_tab() -> void:
 			_feel_sliders[key].set_value_no_signal(roundf(Settings.get_feel_scale(key) * 100.0))
 			_update_feel_label(key)
 		_quality_option.tooltip_text = _quality_hint(Settings.get_light_quality())
-		_set_status(_text("reset_display"), Palette.CYAN)
+		_set_status(_text("reset_display"), UiStyle.color(&"accent"))
 
 
-func _set_status(text: String, color := Palette.UI_MUTED) -> void:
+func _set_status(text: String, color := UiStyle.color(&"muted")) -> void:
 	_status.text = text
 	_status.add_theme_color_override(&"font_color", color)
 

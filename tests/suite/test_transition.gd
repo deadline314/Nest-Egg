@@ -25,7 +25,7 @@ func _test_purposes() -> void:
 	var source := FileAccess.get_file_as_string("res://game/main.gd")
 	var stray := RegEx.create_from_string("Transition\\.Kind\\.\\w+").search_all(source).map(func(m: RegExMatch) -> String: return m.get_string())
 	check(stray.is_empty(), "遊戲流程不直接指定轉場種類，只用三種用途：%s" % [stray])
-	check(Transition._caption.get_theme_font(&"font") == Typography.font(&"title"), "轉場上的一行字用畫面標題的字體")
+	check(Transition._caption.has_meta(PixelText.META), "轉場上的一行字用像素字")
 
 
 func _enable() -> void:

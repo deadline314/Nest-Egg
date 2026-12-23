@@ -118,7 +118,6 @@ static func _dialogue(suite: TestSuite) -> void:
 	Story._presentation_context = {"framing_source":"object", "source_id":"fixture-reader"}
 	layer.start_cinematic(&"ui_object_fixture", lines)
 	suite.check(layer._dialogue_kind == "object" and not layer._name.text.contains("/") and not layer._portrait.visible, "real presentation context switches to the reading panel without a kind label and removes empty portrait slot")
-	suite.check((layer._name.get_theme_stylebox(&"normal") as ChamferBox).fill == DialogueMaterial.READING, "the name tag of a read object uses the paper colour, not a person's colour")
 	suite.check(layer._text.position.y >= layer._name.position.y + layer._name.size.y + 2.0, "dialogue text keeps a gap below the name tag")
 	layer.cancel_cinematic()
 	Story._presentation_context = context_before
@@ -189,8 +188,6 @@ static func _radio_identity_after_authored_reading(suite: TestSuite) -> void:
 		layer.enqueue_radio(&"radio_market_mei", lines)
 		suite.check(layer._radio_name.text == str(first.name) and not layer._radio_name.text.contains(reading_title), "radio identifies its own authored speaker, never the preceding object")
 		suite.check(layer._portrait == cinematic_portrait and layer._dialogue_panel.get_theme_stylebox(&"panel") == reading_style, "radio cannot replace the cinematic portrait or reading panel")
-		var texture := RigLibrary.optional_texture(str(first.portrait)) if not str(first.portrait).is_empty() else null
-		suite.check(layer._radio_portrait.texture == texture and layer._radio_portrait.visible == (texture != null), "radio updates its own portrait visibility from its own actual texture")
 		suite.check(layer._radio_queue.size() == lines.size() and finished.is_empty(), "enqueue preserves all authored lines and does not finish early")
 		var hold := layer._radio_hold
 		suite.check(is_equal_approx(hold, 1.6 + str(first.text).length() * 0.055) and is_equal_approx(layer._radio_wait, float(first.get("delay", 0.0))), "unchanged authored hold and silence timing")

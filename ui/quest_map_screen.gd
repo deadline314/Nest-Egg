@@ -32,7 +32,7 @@ const LEGEND := [
 	["pickup", ["拾取點", "アイテム", "Pickup"], ["走過附近，會標出撿得到的東西。", "探索すると入手場所を確認できます。", "Explore nearby to reveal pickups."]],
 	["gate", ["閘門", "ゲート", "Gate"], ["選一道閘門，看怎麼打開。", "アイコンを選ぶと通行条件を確認できます。", "Select a gate to see its requirement."]],
 ]
-const WORLD_LEGEND := [
+static var WORLD_LEGEND := [
 	["player", "▲", QuestMapCanvas.COLORS["player"], ["你的位置", "現在地", "You are here"]],
 	["goal", "◎", QuestMapCanvas.COLORS["goal"], ["追蹤目標", "追跡中の目標", "Tracked goal"]],
 	["open", "━", QuestMapCanvas.WORLD_OPEN, ["過得去", "通行可能", "Open"]],
@@ -124,7 +124,7 @@ func _ready() -> void:
 	layout.add_theme_constant_override(&"separation", 5)
 	add_child(layout)
 	layout.add_child(_build_header())
-	layout.add_child(FlatStyle.rule(Color(Palette.CYAN_DIM, 0.6)))
+	layout.add_child(FlatStyle.rule())
 	_body = Control.new()
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_body.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -162,7 +162,7 @@ func _exit_tree() -> void:
 func _build_header() -> Control:
 	var header := HBoxContainer.new()
 	header.custom_minimum_size.y = 20
-	_title = UiKit.caption("", Palette.CYAN)
+	_title = UiKit.caption("", UiStyle.color(&"accent"))
 	_title.custom_minimum_size.x = 150
 	_title.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	header.add_child(_title)
@@ -171,7 +171,7 @@ func _build_header() -> Control:
 	_tabs.alignment = BoxContainer.ALIGNMENT_CENTER
 	_tabs.add_theme_constant_override(&"separation", 8)
 	header.add_child(_tabs)
-	_area_caption = UiKit.caption(_area_name(player_path), Palette.UI_MUTED, HORIZONTAL_ALIGNMENT_RIGHT)
+	_area_caption = UiKit.caption(_area_name(player_path), UiStyle.color(&"muted"), HORIZONTAL_ALIGNMENT_RIGHT)
 	_area_caption.custom_minimum_size.x = 150
 	_area_caption.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	header.add_child(_area_caption)
@@ -298,7 +298,7 @@ func _build_tabs() -> void:
 		_tabs.remove_child(child)
 		child.queue_free()
 	if not reference_location.is_empty():
-		var label := UiKit.caption(reference_label, Palette.UI_TEXT, HORIZONTAL_ALIGNMENT_CENTER)
+		var label := UiKit.caption(reference_label, UiStyle.color(&"ink"), HORIZONTAL_ALIGNMENT_CENTER)
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		_tabs.add_child(label)
@@ -327,7 +327,7 @@ func _build_quests() -> void:
 	_body.add_child(columns)
 	columns.add_child(_build_list_column())
 	var divider := ColorRect.new()
-	divider.color = FlatStyle.LINE
+	divider.color = Color(UiStyle.color(&"line"), 0.6)
 	divider.custom_minimum_size.x = 1
 	divider.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	columns.add_child(divider)
@@ -336,7 +336,7 @@ func _build_quests() -> void:
 	if quests.is_empty():
 		var empty_text := _text(["還沒有完成的任務。", "完了したクエストはありません。", "You have no completed quests."]) if _completed \
 			else _text(["現在沒有任務。", "追跡できるクエストはありません。", "You have no quests to track."])
-		_wrapped(_list, empty_text, Palette.UI_MUTED)
+		_wrapped(_list, empty_text, UiStyle.color(&"muted"))
 		_wrapped(_details, _text(["開啟區域地圖，查看你走過的路與出入口。", "エリアマップで通った道や出入口を確認できます。", "Open the area map to see explored paths and exits."]))
 		_status.text = ""
 		return
@@ -437,10 +437,8 @@ func _quest_row(quest: Dictionary) -> Button:
 	var place_meta := func() -> void: meta.position = Vector2(14, button.size.y - meta.get_minimum_size().y - 2)
 	button.resized.connect(place_meta)
 	meta.resized.connect(place_meta)
-	var labels: Array[Label] = [meta]
-	var colors: Array[Color] = [Palette.UI_MUTED]
 	if state.pinned_id == quest["id"] and status != "completed":
-		var pinned := UiKit.caption(_text(["追蹤中", "追跡中", "Tracking"]), UiStyle.color(&"objective"), HORIZONTAL_ALIGNMENT_RIGHT)
+		var pinned := UiKit.caption(_text(["追蹤中", "追跡中", "Tracking"]), UiStyle.color(&"accent"), HORIZONTAL_ALIGNMENT_RIGHT)
 		button.add_child(pinned)
 		pinned.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_MINSIZE)
 		pinned.grow_horizontal = Control.GROW_DIRECTION_BEGIN
@@ -450,9 +448,7 @@ func _quest_row(quest: Dictionary) -> Button:
 		pinned.offset_right -= 6
 		pinned.offset_top -= 2
 		pinned.offset_bottom -= 2
-		labels.append(pinned)
-		colors.append(UiStyle.color(&"objective"))
-	FlatStyle.follow_row_focus(button, labels, colors)
+	FlatStyle.follow_row_focus(button)
 	_buttons.append(button)
 	return button
 
@@ -507,10 +503,10 @@ func _select(id: String, focus_details := false) -> void:
 	var location: Dictionary = step["location"]
 	_detail_head.add_child(UiKit.caption(_text(["◎ 目的地：%s", "◎ 目的地：%s", "◎ Destination: %s"]) % _area_name(location["level"])))
 	if status == "blocked":
-		_details.add_child(SlantBanner.new(QuestCatalog.display_text(quest, "blocked_reason"), Palette.WARNING))
+		_wrapped(_details, QuestCatalog.display_text(quest, "blocked_reason")).add_theme_color_override(&"font_color", UiStyle.color(&"accent"))
 		_wrapped(_details, QuestCatalog.display_text(quest, "suggestion"))
 	_details.add_child(FlatStyle.section(_text(["背景", "背景", "Background"])))
-	_wrapped(_details, QuestCatalog.display_text(quest, "background"), Color(Palette.UI_TEXT, 0.85))
+	_wrapped(_details, QuestCatalog.display_text(quest, "background"), Color(UiStyle.color(&"ink"), 0.85))
 	var steps: Array = quest["steps"]
 	var done := 0
 	for entry: Dictionary in steps:
@@ -527,13 +523,13 @@ func _select(id: String, focus_details := false) -> void:
 			hidden += 1
 			continue
 		var prefix := "✓ " if complete else "▶ " if current else "○ "
-		var color := Color(Palette.UI_MUTED, 0.7) if complete else Palette.CYAN if current else Palette.UI_MUTED
+		var color := Color(UiStyle.color(&"muted"), 0.7) if complete else UiStyle.color(&"accent") if current else UiStyle.color(&"muted")
 		_wrapped(_details, prefix + QuestCatalog.display_text(entry, "title"), color)
 	if hidden > 0:
-		_wrapped(_details, _text(["還有 %d 步", "残り %d ステップ", "%d more steps"]) % hidden if hidden > 1 else _text(["還有 1 步", "残り 1 ステップ", "1 more step"]), Color(Palette.UI_MUTED, 0.7))
+		_wrapped(_details, _text(["還有 %d 步", "残り %d ステップ", "%d more steps"]) % hidden if hidden > 1 else _text(["還有 1 步", "残り 1 ステップ", "1 more step"]), Color(UiStyle.color(&"muted"), 0.7))
 	if not QuestCatalog.display_text(quest, "reward").is_empty():
 		_details.add_child(FlatStyle.section(_text(["獎勵", "報酬", "Reward"])))
-		_reward = _wrapped(_details, QuestCatalog.display_text(quest, "reward"), Palette.NEON_YELLOW)
+		_reward = _wrapped(_details, QuestCatalog.display_text(quest, "reward"), UiStyle.color(&"accent"))
 	_detail_scroll.scroll_vertical = 0
 	if status != "completed":
 		var pin_text := _text(["取消釘選", "追跡を解除", "Stop tracking"]) if pinned else _text(["釘選這項任務", "追跡する", "Track quest"])
@@ -639,7 +635,7 @@ func _build_map(map_zoom: float, pan_center: Vector2) -> void:
 	if world_mode:
 		heading_text = area_caption  # 分頁已寫「世界地圖」，標題改寫這一章的名字
 	else:
-		info.add_child(UiKit.caption(area_caption, Palette.CYAN))
+		info.add_child(UiKit.caption(area_caption, UiStyle.color(&"accent")))
 	var heading := UiKit.heavy(UiKit.heading(heading_text))
 	heading.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	# 自動換行的標題先知道欄寬；否則第一次排版以零寬逐字換行，地圖會在同一格多重建一次。
@@ -697,11 +693,7 @@ func _build_map(map_zoom: float, pan_center: Vector2) -> void:
 			_add_map_legend(info, kind, QuestMapCanvas.SYMBOLS[kind], QuestMapCanvas.COLORS[kind], text, tip, can_hide)
 	var frame := PanelContainer.new()
 	frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var frame_box := StyleBoxFlat.new()
-	frame_box.bg_color = Color(0.01, 0.02, 0.035, 0.96)
-	frame_box.set_border_width_all(1)
-	frame_box.border_color = Color(Palette.CYAN_DIM, 0.45)
-	frame.add_theme_stylebox_override(&"panel", frame_box)
+	frame.add_theme_stylebox_override(&"panel", UiStyle.empty_box())
 	columns.add_child(frame)
 	_canvas = QuestMapCanvas.new()
 	_canvas.maps = maps
@@ -754,7 +746,7 @@ func _add_map_legend(info: Container, id: String, symbol: String, color: Color, 
 	FlatStyle.chip(button)
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	var glyph := UiKit.caption(symbol, color)
-	glyph.position = Vector2(5, 1)
+	glyph.position = Vector2(2, 1)
 	button.add_child(glyph)
 	info.add_child(button)
 	if _page == "region":
@@ -769,13 +761,13 @@ func _add_map_legend(info: Container, id: String, symbol: String, color: Color, 
 		plain.content_margin_bottom = 1.0
 		for state_name in [&"normal", &"hover", &"pressed", &"disabled", &"focus"]:
 			button.add_theme_stylebox_override(state_name, plain)
-		button.add_theme_color_override(&"font_color", Palette.UI_MUTED)
+		button.add_theme_color_override(&"font_color", UiStyle.color(&"muted"))
 		return
 	_buttons.append(button)
 	button.toggle_mode = true
 	button.set_pressed_no_signal(not _hidden_marker_kinds.has(id))
 	var update_display := func(shown: bool) -> void:
-		glyph.add_theme_color_override(&"font_color", color if shown else Palette.UI_LINE_OFF)
+		glyph.add_theme_color_override(&"font_color", color if shown else Color(UiStyle.color(&"line"), 0.5))
 		var copy := ["隱藏%s標記。", "%sのマーカーを隠します。", "Hide %s markers."] if shown else ["顯示%s標記。", "%sのマーカーを表示します。", "Show %s markers."]
 		button.tooltip_text = _text(copy) % title
 	update_display.call(button.button_pressed)
@@ -863,7 +855,7 @@ func _area_name(path: String) -> String:
 	return data.display_name_for(_display_language) if data != null else ""
 
 
-static func _wrapped(parent: Control, text: String, color := Palette.UI_TEXT) -> Label:
+static func _wrapped(parent: Control, text: String, color := UiStyle.color(&"ink")) -> Label:
 	var label := UiKit.label(UiKit.keep_tail(text), UiKit.FS_BODY, color)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -920,7 +912,7 @@ func _show_area_info(level_path: String) -> void:
 		if is_instance_valid(marker) and marker.get_meta(&"nav_key", "") == "area:" + level_path:
 			marker_text = marker.text.trim_prefix("▲ ").trim_prefix("◎ ").trim_suffix(" ◆")
 	var name_text := marker_text if not marker_text.is_empty() else data.display_name_for(_display_language) if data != null else ""
-	_area_info.add_child(UiKit.label(name_text, UiKit.FS_BODY, Palette.UI_TEXT))
+	_area_info.add_child(UiKit.label(name_text, UiKit.FS_BODY, UiStyle.color(&"ink")))
 	var lines: Array[String] = []
 	if level_path == player_path:
 		lines.append(_text(["▲ 你在這裡", "▲ 現在地", "▲ You are here"]))
@@ -931,7 +923,7 @@ func _show_area_info(level_path: String) -> void:
 	if not step.is_empty() and str(step.get("location", {}).get("level", "")) == level_path:
 		lines.append("◎ " + QuestCatalog.display_text(quest, "title"))
 	for line in lines:
-		var label := UiKit.caption(line, UiStyle.color(&"objective") if line.begins_with("◎") else Palette.UI_MUTED)
+		var label := UiKit.caption(line, UiStyle.color(&"accent") if line.begins_with("◎") else UiStyle.color(&"muted"))
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		label.custom_minimum_size.x = INFO_WIDTH
 		_area_info.add_child(label)

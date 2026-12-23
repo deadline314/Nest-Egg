@@ -19,22 +19,11 @@ const PADDING := Vector2(5, 3)
 const LEADER_DOT := 1.5
 ## 指向線的終點在文字框原位下緣再往下幾像素（人物頭頂與文字之間）。
 const LEADER_STEM := 5.0
-## 按鍵帽的內距與和文字的間隔；顏色與 HUD 的情境提示按鍵帽一致。
+## 按鍵塊的內距與和文字的間隔。
 const CAP_PADDING := Vector2(3, 1)
-const CAP_GAP := 3.0
-const CAP_FILL := Color("20333f")
-const CAP_EDGE := Color("6c8997")
-## 全像字幕的外觀：文字後面底色的不透明度（HDR 2D 以線性色彩混色，數值要接近 1 看起來才夠深）、兩端淡出的寬度（像素）、角標長度、掃描線間距與深淺。
-const PLATE_COLOR := Color("0a141c")
-const PLATE_ALPHA := 0.95
-const PLATE_WING := 12.0
-const PLATE_TICK := 3.0
-const SCAN_STEP := 3.0
-const SCAN_ALPHA := 0.16
-## 展開：整體淡入的前這一段用來把字幕由一條線拉開，文字在後半段才淡入。
-const OPEN_PORTION := 0.55
-const TEXT_START := 0.4
-const MIN_OPEN := 0.12
+const CAP_GAP := 4.0
+## 暗暈往外淡出的寬度：靠畫面邊時連它一起留在畫面內，看起來才不像被切掉。
+const SHADE_REACH := 8.0
 const TOKEN_PATTERN := "\\{([a-z_0-9]+)\\}"
 ## 被拒絕的回饋（NE-432）：按了互動鍵但現在不能做時，文字框左右輕晃、邊線短暫轉成警示色。「減少動態」時只變色。
 const REJECT_TIME := 0.4
@@ -97,8 +86,6 @@ var _segments: Array[Dictionary] = []
 var _reject_left := 0.0
 var _rest_left := 0.0
 static var _token_regex: RegEx
-## 兩端淡出用的橫向漸層（左透明、右不透明）；所有提示共用一張。
-static var _wing_texture: GradientTexture2D
 
 
 func _ready() -> void:
@@ -207,9 +194,7 @@ func _add_segment(part: String, cap: bool) -> void:
 			return
 	var tight := _segments.is_empty() or (not cap and "，。；：！？、）".contains(part.left(1)))
 	var gap := 0.0 if tight or _cursor.x == 0.0 else CAP_GAP
-	var width := _font.get_string_size(part, HORIZONTAL_ALIGNMENT_LEFT, -1, _font_size).x
-	if cap:
-		width += CAP_PADDING.x * 2.0
+	var width := _font.get_string_size(part, HORIZONTAL_ALIGNMENT_LEFT, -1, _font_size).x if not cap else Keycap.size_of(part).x
 	# 句尾只剩一個標點（「。」「！」）時跟著前一段留在同一行，不單獨掉到下一行。
 	var trailing_mark := not cap and tight and part.length() <= 1
 	if _cursor.x > 0.0 and _cursor.x + gap + width > _layout_width and not trailing_mark:
@@ -256,9 +241,9 @@ func base_rect() -> Rect2:
 	return get_global_transform() * _box
 
 
-## 底板左右淡出的翼在世界座標有多寬：靠畫面邊時連翼一起留在畫面內，看起來才不像被切掉。
+## 暗暈在世界座標往外多寬。
 func edge_reach() -> float:
-	return PLATE_WING * absf(get_global_transform().get_scale().x)
+	return SHADE_REACH * absf(get_global_transform().get_scale().x)
 
 
 ## 世界座標的錯開位移換成本地（畫面像素）。
@@ -403,77 +388,20 @@ func _draw() -> void:
 		return
 	var nudge := _local_nudge() + Vector2(_reject_offset(), 0.0)
 	var rect := Rect2(_box.position + nudge, _box.size)
-	var open := plate_open(_alpha)
-	var ink := text_alpha(_alpha)
-	_draw_plate(rect, open, _alpha)
-	if ink <= 0.0:
-		return
+	UiStyle.shade(self, rect, _alpha)
 	if _paragraph != null:
-		_paragraph.draw(get_canvas_item(), rect.position + PADDING, Color(Palette.UI_TEXT, ink))
+		_paragraph.draw(get_canvas_item(), rect.position + PADDING, Color(UiStyle.color(&"ink"), _alpha))
 		return
 	for segment in _segments:
 		var origin := _text_baseline + nudge + Vector2(segment["x"], segment["y"] + CAP_PADDING.y)
 		if segment["cap"]:
-			var cap := Rect2(rect.position + PADDING + Vector2(segment["x"], segment["y"]), Vector2(segment["w"], _line_height))
-			Keycap.draw(self, cap, segment["text"], _font, _font_size, ink)
+			var extent := Vector2(segment["w"], Keycap.size_of(segment["text"]).y)
+			var cap := Rect2(rect.position + PADDING + Vector2(segment["x"], segment["y"] + (_line_height - extent.y) * 0.5), extent)
+			# 按了沒用時，按鍵短暫轉紅。
+			var fill := UiStyle.color(&"accent").lerp(UiStyle.color(&"danger"), clampf(_reject_left / (REJECT_TIME * (1.0 - REJECT_HOLD)), 0.0, 1.0))
+			Keycap.draw(self, cap, segment["text"], _alpha, 12.0, fill)
 			continue
-		draw_string(_font, origin, segment["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, _font_size, Color(Palette.UI_TEXT, ink))
-
-
-## 字幕展開的程度（0～1）：淡入的前段由一條線拉開。「減少動態」時不展開，直接是整片。
-static func plate_open(alpha: float) -> float:
-	if Settings.get_reduce_ui_motion():
-		return 1.0
-	return clampf(MIN_OPEN + (1.0 - MIN_OPEN) * smoothstep(0.0, OPEN_PORTION, alpha), 0.0, 1.0)
-
-
-## 文字的不透明度：字幕拉開之後才淡入；完全顯示時是 1。「減少動態」時跟著整體淡入。
-static func text_alpha(alpha: float) -> float:
-	if Settings.get_reduce_ui_motion():
-		return clampf(alpha, 0.0, 1.0)
-	return smoothstep(TEXT_START, 1.0, alpha)
-
-
-## 全像字幕的底：中間（文字後面）夠深，兩端淡出；上下細亮線、四個角標與掃描線。open 是垂直展開的程度。
-func _draw_plate(rect: Rect2, open: float, alpha: float) -> void:
-	var height := maxf(1.0, rect.size.y * open)
-	var body := Rect2(rect.position.x, rect.get_center().y - height * 0.5, rect.size.x, height)
-	var wing := _wing()
-	# 底色比文字早到位：淡入到一半時字後面就已經夠深，文字不會直接壓在亮的場景上。
-	var fill := Color(PLATE_COLOR, PLATE_ALPHA * smoothstep(0.0, TEXT_START + 0.1, alpha))
-	draw_rect(body, fill)
-	draw_texture_rect(wing, Rect2(body.position.x - PLATE_WING, body.position.y, PLATE_WING, height), false, fill)
-	draw_texture_rect(wing, Rect2(body.end.x, body.position.y, -PLATE_WING, height), false, fill)
-	var y := body.position.y + SCAN_STEP
-	var scan := Color(0.0, 0.0, 0.0, SCAN_ALPHA * alpha)
-	while y < body.end.y - 1.0:
-		draw_line(Vector2(body.position.x, y), Vector2(body.end.x, y), scan, 1.0)
-		y += SCAN_STEP
-	# 負的寬度＝左右鏡像（右端由不透明淡到透明）。
-	# 剛展開的那一瞬間亮線最亮，像投影機剛打亮。
-	var edge := Palette.CYAN.lerp(Palette.DANGER, clampf(_reject_left / (REJECT_TIME * (1.0 - REJECT_HOLD)), 0.0, 1.0))
-	var line := Color(edge, alpha * lerpf(1.0, 0.6, open))
-	for edge_y: float in [body.position.y, body.end.y]:
-		draw_line(Vector2(body.position.x, edge_y), Vector2(body.end.x, edge_y), line, 1.0)
-		draw_texture_rect(wing, Rect2(body.position.x - PLATE_WING, edge_y - 0.5, PLATE_WING, 1.0), false, line)
-		draw_texture_rect(wing, Rect2(body.end.x, edge_y - 0.5, -PLATE_WING, 1.0), false, line)
-	var tick := minf(PLATE_TICK, height * 0.5)
-	var bright := Color(edge.lightened(0.35), alpha)
-	for corner_x: float in [body.position.x, body.end.x]:
-		draw_line(Vector2(corner_x, body.position.y), Vector2(corner_x, body.position.y + tick), bright, 1.0)
-		draw_line(Vector2(corner_x, body.end.y), Vector2(corner_x, body.end.y - tick), bright, 1.0)
-
-
-static func _wing() -> GradientTexture2D:
-	if _wing_texture == null:
-		var gradient := Gradient.new()
-		gradient.set_color(0, Color(1, 1, 1, 0))
-		gradient.set_color(1, Color(1, 1, 1, 1))
-		_wing_texture = GradientTexture2D.new()
-		_wing_texture.gradient = gradient
-		_wing_texture.width = 16
-		_wing_texture.height = 1
-	return _wing_texture
+		draw_string(_font, origin, segment["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, _font_size, Color(UiStyle.color(&"ink"), _alpha))
 
 
 ## 被推開的提示：從文字框下緣拉一條細線到自己原本位置下方的小圓點（物件上方），一眼看出它屬於誰。
@@ -483,7 +411,7 @@ func _draw_leader() -> void:
 	var nudge := _local_nudge()
 	var from := Vector2(nudge.x, _box.end.y + nudge.y)
 	var to := Vector2(0.0, _box.end.y + LEADER_STEM)
-	var color := Color(Palette.CYAN, 0.7 * _alpha)
+	var color := Color(UiStyle.color(&"accent"), 0.7 * _alpha)
 	# Clip in the real leader Node's world frame. Frobenius norm bounds a
 	# transformed half-pixel stroke, including nonuniform scale/skew.
 	var transform := _leader.global_transform

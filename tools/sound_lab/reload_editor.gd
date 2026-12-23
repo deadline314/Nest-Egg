@@ -323,7 +323,7 @@ func _refresh(errors := PackedStringArray()) -> void:
 	lines.append_array(errors)
 	lines.append_array(notes)
 	_warning.text = "\n".join(lines)
-	_warning.add_theme_color_override(&"font_color", UiStyle.color(&"danger") if not errors.is_empty() else UiStyle.color(&"objective"))
+	_warning.add_theme_color_override(&"font_color", UiStyle.color(&"danger") if not errors.is_empty() else UiStyle.color(&"accent"))
 
 
 func _button(text: String, action: Callable, tip: String) -> Button:

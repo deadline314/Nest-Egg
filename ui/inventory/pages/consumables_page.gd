@@ -52,14 +52,10 @@ func _entry_for(item: ConsumableData) -> InventoryEntry:
 	var entry := InventoryEntry.new()
 	entry.id = item.id
 	entry.title = item.display_name_for(Story.language)
-	entry.accent = item.color
 	entry.icon = ItemIcons.item(item.icon)
 	entry.detail_icon = ItemIcons.item_hd(item.icon)
-	entry.card_icon_scale = 1
-	entry.detail_icon_scale = 3
 	entry.subtitle = _text("count") % [count, item.max_carry]
 	entry.dimmed = count <= 0
-	entry.badge_color = Palette.WARNING
 	_set_quick_use_hint(entry, InputBindings.primary_label(&"use_item") if item.quick_use else "")
 	entry.detail_stats = PackedStringArray([_text("count_detail") % [count, item.max_carry]])
 	entry.detail_body = item.description_for(Story.language)

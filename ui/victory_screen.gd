@@ -5,6 +5,7 @@ extends Control
 signal replay_requested
 signal menu_requested
 
+const TITLE_MAX_WIDTH := 420.0
 const REVEAL_INTERVAL := 0.22
 const VALUE_X := 210.0
 const COPY := {
@@ -48,7 +49,7 @@ func _ready() -> void:
 	UiKit.set_cursor_visible(true)
 	Music.show_victory()
 	var shade := ColorRect.new()
-	shade.color = Color(0.02, 0.03, 0.06, 0.95)
+	shade.color = Color(UiStyle.color(&"panel").darkened(0.5), 0.95)
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(shade)
 
@@ -63,8 +64,11 @@ func _ready() -> void:
 	# 標題與難度同一列，留出空間給章末的下一步與收錄說明（720p 也放得下按鈕）。
 	var heading := HBoxContainer.new()
 	heading.add_theme_constant_override(&"separation", 16)
-	heading.add_child(UiKit.screen_title(str(info.get("end_title", _text("completed")))))
-	var difficulty := UiKit.label(_text("difficulty") % GameState.difficulty.display_name_for(Story.language), UiKit.FS_BODY, Palette.UI_MUTED)
+	var title := UiKit.screen_title(str(info.get("end_title", _text("completed"))))
+	if PixelText.width(title.text, UiKit.SCREEN_TITLE_SIZE) > TITLE_MAX_WIDTH:
+		PixelText.bind(title, 24)  # 英文章名長，小一級才放得進一列
+	heading.add_child(title)
+	var difficulty := UiKit.label(_text("difficulty") % GameState.difficulty.display_name_for(Story.language), UiKit.FS_BODY, UiStyle.color(&"muted"))
 	difficulty.size_flags_vertical = Control.SIZE_SHRINK_END
 	heading.add_child(difficulty)
 	panel.body.add_child(heading)
@@ -76,7 +80,7 @@ func _ready() -> void:
 	stats.add_theme_constant_override(&"h_separation", 16)
 	panel.body.add_child(stats)
 	for entry in _stat_entries():
-		var row := _stat_row(entry["label"], str(entry["value"]), entry.get("color", Palette.UI_TEXT))
+		var row := _stat_row(entry["label"], str(entry["value"]), entry.get("color", UiStyle.color(&"ink")))
 		stats.add_child(row)
 		_rows.append(row)
 	var teaser := str(info.get("teaser", ""))
@@ -86,7 +90,7 @@ func _ready() -> void:
 		teaser = (teaser + separator if not teaser.is_empty() else "") + _text("edition_end")
 	if teaser != "":
 		panel.body.add_child(UiDivider.new())
-		var teaser_label := UiKit.label(teaser, UiKit.FS_BODY, Palette.NEON_YELLOW)
+		var teaser_label := UiKit.label(teaser, UiKit.FS_BODY, UiStyle.color(&"accent"))
 		teaser_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		panel.body.add_child(teaser_label)
 		_rows.append(teaser_label)
@@ -112,10 +116,10 @@ func _ready() -> void:
 func _stat_entries() -> Array[Dictionary]:
 	var entries: Array[Dictionary] = [
 		{"label": _text("time"), "value": UiKit.format_time(GameState.run_time)},
-		{"label": _text("returns"), "value": GameState.deaths, "color": Palette.DANGER if GameState.deaths > 0 else Palette.UI_TEXT},
+		{"label": _text("returns"), "value": GameState.deaths, "color": UiStyle.color(&"danger") if GameState.deaths > 0 else UiStyle.color(&"ink")},
 		{"label": _text("kills"), "value": GameState.kills},
 		{"label": _text("finishers"), "value": GameState.finishers},
-		{"label": _text("credits"), "value": "¥ %d" % Progression.credits, "color": Palette.NEON_YELLOW},
+		{"label": _text("credits"), "value": "¥ %d" % Progression.credits, "color": UiStyle.color(&"accent")},
 		{"label": _text("codex"), "value": "%d / %d" % [DefeatCodex.unlocked_count(), DefeatCodex.total_count()]},
 	]
 	var collection := StoryItems.overall_collection()
@@ -126,7 +130,7 @@ func _stat_entries() -> Array[Dictionary]:
 
 func _stat_row(label_text: String, value_text: String, color: Color) -> Control:
 	var row := HBoxContainer.new()
-	var name_label := UiKit.label(label_text, UiKit.FS_BODY, Palette.UI_MUTED)
+	var name_label := UiKit.label(label_text, UiKit.FS_BODY, UiStyle.color(&"muted"))
 	name_label.custom_minimum_size = Vector2(90, 0)
 	row.add_child(name_label)
 	row.add_child(UiKit.label(value_text, UiKit.FS_BODY, color))

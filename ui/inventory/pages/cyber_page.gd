@@ -40,15 +40,11 @@ func _entry_for(ability: CyberAbilityData) -> InventoryEntry:
 	var entry := InventoryEntry.new()
 	entry.id = ability.id
 	entry.title = ability.display_name_for(Story.language)
-	entry.accent = ability.color
 	entry.icon = ItemIcons.item(ability.icon)
-	entry.card_icon_scale = 1
-	entry.detail_icon_scale = 3
+	entry.detail_icon = ItemIcons.item_hd(ability.icon)
 	entry.subtitle = Labels.get_text(&"cyber_unlocked") if unlocked else Labels.get_text(&"cyber_locked") % ability.unlock_cost
 	if equipped:
-		entry.badge = Labels.get_text(&"cyber_equipped")
-		entry.subtitle = entry.badge
-		entry.badge_color = Palette.CYAN
+		entry.subtitle = Labels.get_text(&"cyber_equipped")
 	entry.dimmed = not unlocked
 	entry.detail_tag = Labels.get_text(&"cyber_ability")
 	entry.detail_stats = PackedStringArray([
@@ -58,9 +54,9 @@ func _entry_for(ability: CyberAbilityData) -> InventoryEntry:
 	entry.detail_body = ability.description_for(Story.language)
 	entry.hint = entry.detail_body
 	if equipped:
-		entry.action_label = entry.badge
+		entry.action_label = entry.subtitle
 		entry.action_enabled = false
-		entry.action_hint = entry.badge
+		entry.action_hint = entry.subtitle
 	elif unlocked:
 		entry.action_label = Labels.get_text(&"cyber_equip")
 		entry.action_hint = Labels.get_text(&"cyber_equip_help")

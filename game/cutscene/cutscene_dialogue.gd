@@ -1,7 +1,7 @@
 class_name CutsceneDialogue
 extends Control
-## 過場的對話框：底部切角面板 + 側邊滑入的頭像框 + 逐字淡入與說話聲（design/23-dialogue-voice）。
-## 說話風格：normal、whisper（低語：字偏暗、慢、氣聲）、shout（喊：字出得快、偏暖，不抖）、noise（雜訊：前緣的字閃一下）。
+## 過場的對話：底部一片暗暈、側邊淡入的頭像、反白的名字、逐字淡入與說話聲（design/23-dialogue-voice）。
+## 說話風格：normal、whisper（低語：字偏暗、慢、氣聲）、shout（喊：字出得快，不抖）、noise（雜訊：前緣的字閃一下）。
 ## 文字與說話聲共用 LineSpeech 的時鐘，標點處一起停。
 
 const BOX_RECT := Rect2(28, 268, 584, 76)
@@ -51,16 +51,14 @@ func _build() -> void:
 	_panel.position = BOX_RECT.position
 	_panel.size = BOX_RECT.size
 	_panel.custom_minimum_size = BOX_RECT.size
-	var box := DialogueMaterial.panel("dialogue")
-	box.margins(PORTRAIT_SIZE + 22.0, 8, 14, 18)
-	_panel.add_theme_stylebox_override(&"panel", box)
+	_panel.add_theme_stylebox_override(&"panel", UiStyle.shade_box(0.9, Vector4(PORTRAIT_SIZE + 22.0, 8, 14, 18)))
 	add_child(_panel)
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override(&"separation", 2)
 	_panel.add_child(column)
-	_name = UiKit.label("", UiKit.FS_BODY, Palette.CYAN)
+	_name = RadioCard.name_block()
 	column.add_child(_name)
-	_text = RevealLabel.make(UiKit.FS_BODY, Palette.UI_TEXT)
+	_text = RevealLabel.make(UiKit.FS_BODY, UiStyle.color(&"ink"))
 	_text.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	column.add_child(_text)
 	_speech = LineSpeech.new()
@@ -71,11 +69,6 @@ func _build() -> void:
 	_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_frame)
 	_layout_portrait()
-	var frame_back := Panel.new()
-	frame_back.size = _frame.size
-	frame_back.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	frame_back.add_theme_stylebox_override(&"panel", DialogueMaterial.portrait_backing())
-	_frame.add_child(frame_back)
 	_portrait = TextureRect.new()
 	_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -85,7 +78,7 @@ func _build() -> void:
 	_portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_frame.add_child(_portrait)
 
-	_continue = UiKit.label("▼", UiKit.FS_BODY, Palette.CYAN, HORIZONTAL_ALIGNMENT_RIGHT)
+	_continue = UiKit.label("▼", UiKit.FS_BODY, UiStyle.color(&"accent"), HORIZONTAL_ALIGNMENT_RIGHT)
 	_continue.position = Vector2(BOX_RECT.end.x - 28.0, BOX_RECT.end.y - 18.0)
 	_continue.size = Vector2(20, 14)
 	add_child(_continue)
@@ -101,11 +94,10 @@ func show_line(speaker: Dictionary, text: String, style := "normal", voice := {}
 	_speaker_key = key
 	visible = true
 	_name.text = str(speaker.get("name", ""))
-	_name.add_theme_color_override(&"font_color", Color(str(speaker.get("color", "#35e0ff"))))
 	_portrait.texture = RigLibrary.optional_texture(str(speaker.get("portrait", "")))
 	_frame.visible = _portrait.texture != null
 	_text.language = Story.language
-	_text.set_color(_text_color())
+	_text.set_color(UiStyle.color(&"muted" if _style == "whisper" else &"ink"))
 	_text.show_line(text, LOOKS[_style])
 	# 沒有講者資訊時照樣依節奏出現，只是不出聲。
 	var line := voice.duplicate()
@@ -144,15 +136,6 @@ func _slide_frame() -> void:
 	_slide_tween = create_tween().set_parallel(true)
 	_slide_tween.tween_property(self, "_frame_slide", 0.0, 0.18).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	_slide_tween.tween_property(_frame, "modulate:a", 1.0, 0.14)
-
-
-func _text_color() -> Color:
-	match _style:
-		"whisper":
-			return Palette.UI_MUTED
-		"shout":
-			return Color("ffb0a8")
-	return Palette.UI_TEXT
 
 
 func _process(delta: float) -> void:

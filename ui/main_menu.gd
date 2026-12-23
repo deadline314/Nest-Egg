@@ -2,9 +2,8 @@ class_name MainMenu
 extends Control
 ## 主選單的城市慢鏡、固定導覽列和難度選擇。
 ## 每個選項都有一句重點說明（游標或焦點移上去時顯示在選單下方，同時是 tooltip）。
-## 版面（NE-512，UI_SYSTEM.md）：左上是粗體遊戲名與中文副標，底下一條重點色底線；選項由上往下排成一列，
-## 主要動作（開始或繼續）最大、字大一級，其他選項一樣寬；離開用危險色。選到時色塊由左鋪滿、字反白（TagButton）。
-## 右邊是主角的骨架立繪站在城市前面；版本號是右下角一行小字。全部水平，開啟時依序淡入並往右滑一小段；「減少動態」時直接到位。
+## 版面（NE-592）：左上是遊戲名與中文副標；選項由上往下排成一列，第一項（開始或繼續）字最大，選到時整列反白。
+## 右邊是主角的骨架立繪站在城市前面；版本號是右下角一行小字。
 
 signal start_requested(difficulty: DifficultyData)
 signal quit_requested
@@ -20,17 +19,15 @@ var _continue_button: Button
 const VERSION_TEXT := "DEMO 0.1"
 const CAMERA_SWAY := 56.0
 const CAMERA_PERIOD := 48.0
-## 主要動作的位置大小；其他選項從 LIST_TOP 開始往下排，每列 ROW 大小、間隔 ROW_STEP（遊戲像素）。
-const HERO := Rect2(22, 116, 214, 54)
-const LIST_TOP := 178.0
-const ROW := Vector2(150, 24)
-const ROW_STEP := 28.0
+## 選項的左上角、寬度，以及第一項與其他項的字級。
+const LIST_AT := Vector2(20, 106)
+const LIST_WIDTH := 230.0
+const HERO_SIZE := 32
+const ROW_SIZE := 24
 ## 右邊的主角立繪佔畫面的範圍（錨點：左、上、右、下）。
 const PORTRAIT_ANCHORS := [0.56, 0.15, 0.96, 0.98]
-## 標題：字級（遊戲像素）與底線的位置大小。
-const TITLE_SIZE := 44
-const TITLE_PLATE := Rect2(22, 26, 214, 76)
-## 開場吊牌依序彈入：第一張的延遲與每張之間的間隔（最後一張也要在 300 毫秒內停好）。
+const TITLE_SIZE := 60
+const TITLE_AT := Vector2(30, 18)
 const CARD_SIZE := Vector2(184, 194)
 const COPY := {
 	"subtitle": ["巢中之卵", "巣の卵", ""],
@@ -73,12 +70,10 @@ var _main_page: Control
 var _difficulty_page: Control
 var _hint: Label
 var _start_button: Button
-var _menu_list: Control
+var _menu_list: VBoxContainer
 var _portrait: SidePortrait
 var _menu_focus: Button
-var _menu_hover: Button
-var _title_plate: CollagePlate
-var _tags: Array[TagButton] = []
+var _tags: Array[UiButton] = []
 var _confirm_button: Button
 var _dev_button: Button
 var _cards: Array[UiCard] = []
@@ -112,7 +107,6 @@ func _ready() -> void:
 	_build_main_page()
 	_build_difficulty_page()
 	InputBindings.bindings_changed.connect(_refresh_legends)
-	Settings.display_changed.connect(_sync_menu_motion)
 	_refresh_legends()
 	_show_page(_main_page)
 	(_continue_button if _continue_button != null else _start_button).grab_focus.call_deferred()
@@ -124,18 +118,6 @@ func _process(delta: float) -> void:
 	# 緩慢左右搖鏡：視差層錯開移動，城市看起來有深度。
 	_time += delta
 	_camera.position.x = 320.0 + sin(_time * TAU / CAMERA_PERIOD) * CAMERA_SWAY
-
-
-func _input(event: InputEvent) -> void:
-	if _main_page == null or not _main_page.is_visible_in_tree() or _menu_hover == null:
-		return
-	if event is InputEventMouse:
-		return
-	if event.is_action_pressed(&"ui_accept") or event.is_action_pressed(&"ui_up") or event.is_action_pressed(&"ui_down") \
-			or event.is_action_pressed(&"ui_left") or event.is_action_pressed(&"ui_right") \
-			or event.is_action_pressed(&"ui_focus_next") or event.is_action_pressed(&"ui_focus_prev"):
-		_menu_hover = null
-		_update_hint()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -151,8 +133,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _make_shade() -> Control:
 	# 左側暗色漸層：讓文字在亮的背景上也讀得清楚。
+	var dark := UiStyle.color(&"panel").darkened(0.5)
 	var gradient := Gradient.new()
-	gradient.colors = PackedColorArray([Color("0b1016fa"), Color("121b24df"), Color("10162400")])
+	gradient.colors = PackedColorArray([Color(dark, 0.96), Color(dark, 0.84), Color(dark, 0.0)])
 	gradient.offsets = PackedFloat32Array([0.0, 0.44, 1.0])
 	var tex := GradientTexture2D.new()
 	tex.gradient = gradient
@@ -175,48 +158,33 @@ func _build_main_page() -> void:
 	_main_page.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_ui.add_child(_main_page)
 
-	# 底線 → 遊戲名（粗窄體）→ 中文副標（重點色）。
-	_title_plate = CollagePlate.new()
-	_title_plate.position = TITLE_PLATE.position
-	_title_plate.size = TITLE_PLATE.size
-	_main_page.add_child(_title_plate)
-	var title := UiKit.label("NEST EGG", TITLE_SIZE, UiStyle.color(&"ink"))
-	title.add_theme_font_override(&"font", UiStyle.heavy_font_at(UiKit.scaled_size(TITLE_SIZE), true))
-	title.position = Vector2(30, 26)
+	var title := UiKit.pixel("NEST EGG", TITLE_SIZE, UiStyle.color(&"accent"))
+	title.position = TITLE_AT
 	_main_page.add_child(title)
-	var subtitle := UiKit.label(_text("subtitle"), UiKit.FS_BODY, UiStyle.color(&"accent"))
-	subtitle.position = Vector2(32, 80)
+	var subtitle := UiKit.pixel(_text("subtitle"), 12)
+	subtitle.position = Vector2(TITLE_AT.x + 2.0, 88)
 	_main_page.add_child(subtitle)
 
-	# 選項自己擺位置（開場會滑入，不放在容器裡）；焦點順序照清單順序明確指定。
-	_menu_list = Control.new()
-	_menu_list.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_menu_list.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_menu_list = VBoxContainer.new()
+	_menu_list.position = LIST_AT
+	_menu_list.custom_minimum_size.x = LIST_WIDTH
+	_menu_list.add_theme_constant_override(&"separation", 0)
 	_main_page.add_child(_menu_list)
-	var entries: Array[TagButton] = []
 	if continue_available:
 		# 接續存檔的說明講出會回到哪一章、哪個地點（章節名只在這類地方出現）。
-		_continue_button = _menu_button(_text("resume"), continue_requested.emit, PlaceNames.resume_line(continue_level, Story.language), &"ticket")
-		entries.append(_continue_button)
-	_start_button = _menu_button(_text("start"), _open_difficulty, _text("start_hint"), &"tag" if continue_available else &"ticket")
-	entries.append(_start_button)
-	entries.append(_menu_button(_text("codex"), _open_codex, _text("codex_hint"), &"folder"))
-	entries.append(_menu_button(_text("settings"), _open_settings, _text("settings_hint"), &"sticker"))
-	entries.append(_menu_button(_text("quit"), quit_requested.emit, _text("quit_hint"), &"seal"))
-	for i in entries.size():
-		var tag := entries[i]
-		var slot := HERO if i == 0 else Rect2(Vector2(HERO.position.x, LIST_TOP + ROW_STEP * (i - 1)), ROW)
-		tag.custom_minimum_size = slot.size
-		_menu_list.add_child(tag)
-		tag.reset_size()
-		tag.place(slot.position)
-	_link_focus(entries)
+		_continue_button = _menu_button(_text("resume"), continue_requested.emit, PlaceNames.resume_line(continue_level, Story.language))
+	_start_button = _menu_button(_text("start"), _open_difficulty, _text("start_hint"))
+	_menu_button(_text("codex"), _open_codex, _text("codex_hint"))
+	_menu_button(_text("settings"), _open_settings, _text("settings_hint"))
+	_menu_button(_text("quit"), quit_requested.emit, _text("quit_hint"))
+	_link_focus(_tags)
 
-	_hint = UiKit.label("", UiKit.FS_BODY, Palette.UI_MUTED)
-	_hint.position = Vector2(HERO.position.x + 4.0, LIST_TOP + ROW_STEP * (entries.size() - 1) + 6.0)
-	_hint.size = Vector2(260, 16)
-	_main_page.add_child(_hint)
-	_layout_menu_list.call_deferred()
+	_hint = UiKit.label("", UiKit.FS_BODY, UiStyle.color(&"muted"))
+	var hint_box := MarginContainer.new()
+	hint_box.add_theme_constant_override(&"margin_left", int(UiTheme.ROW_PADDING.x))
+	hint_box.add_theme_constant_override(&"margin_top", 6)
+	hint_box.add_child(_hint)
+	_menu_list.add_child(hint_box)
 	if not save_notice.is_empty():
 		var notice_panel := PanelContainer.new()
 		notice_panel.theme_type_variation = &"TooltipPanel"
@@ -229,7 +197,7 @@ func _build_main_page() -> void:
 		notice_panel.add_child(notice)
 
 	_menu_legend = _add_legend(_main_page)
-	_menu_legend.position = Vector2(HERO.position.x + 4.0, 334)
+	_menu_legend.position = Vector2(TITLE_AT.x + 2.0, 336)
 	# 發行版標出收錄範圍，玩家一眼知道這份程式玩到哪一章；存檔也依此分開保存。
 	var edition := CampaignEdition.current()
 	var version_text := VERSION_TEXT if edition.development else "%s　%s" % [edition.version if not edition.version.is_empty() else VERSION_TEXT, edition.title(Story.language)]
@@ -239,28 +207,7 @@ func _build_main_page() -> void:
 	version.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_MINSIZE, 10)
 	_build_dev_entry()
 
-	# 開場：底線畫出來，標題與副標淡入，選項依序淡入（全部 300 毫秒內）。
-	UiMotion.stagger_in([title, subtitle])
-	_play_intro()
-
-
-## 開場動畫：先把底板與吊牌藏起來，等兩個影格（第一個影格常因為載入背景而很長，tween 會被那一格一次吃掉）再開始。
-func _play_intro() -> void:
-	if Settings.get_reduce_ui_motion():
-		_title_plate.intro()
-		for tag in _tags:
-			tag.intro(0.0)
-		return
-	_title_plate._set_intro(0.0)
-	for tag in _tags:
-		tag._set_intro(0.0)
-	await get_tree().process_frame
-	await get_tree().process_frame
-	if not is_inside_tree():
-		return
-	_title_plate.intro()
-	for i in _tags.size():
-		_tags[i].intro(UiStyle.stagger_step(_tags.size()) * i)
+	UiMotion.stagger_in([title, subtitle] + _tags)
 
 
 ## 編輯器與除錯版才有的開發工具入口：不依賴 F5 能不能送到遊戲視窗（編輯器可能先攔走 F5）。
@@ -278,20 +225,11 @@ func _build_dev_entry() -> void:
 	_main_page.add_child(_dev_button)
 
 
-## 一個選項：style 決定色彩角色；ticket 是主要動作（字大一級）、seal 是離開（危險色）。
-func _menu_button(text: String, on_pressed: Callable, tooltip: String, style: StringName) -> TagButton:
-	var b := TagButton.new()
-	b.text = text
-	b.tooltip_text = tooltip
-	if on_pressed.is_valid():
-		b.pressed.connect(on_pressed)
-	b.theme_type_variation = &"MenuAction"
-	b.tilt_text = true
-	b.style = style
-	if style == &"ticket":
-		b.text_margin = 22.0
-		b.add_theme_font_override(&"font", UiStyle.heavy_font_at(UiKit.scaled_size(UiKit.FS_TITLE)))
-		b.add_theme_font_size_override(&"font_size", UiKit.scaled_size(UiKit.FS_TITLE))
+## 加一個選項；第一個是主要動作，字大一級。
+func _menu_button(text: String, on_pressed: Callable, tooltip: String) -> UiButton:
+	var b := UiKit.button(text, on_pressed, tooltip) as UiButton
+	b.make_nav(HERO_SIZE if _tags.is_empty() else ROW_SIZE)
+	_menu_list.add_child(b)
 	_tags.append(b)
 	_bind_menu_highlight(b)
 	return b
@@ -299,35 +237,22 @@ func _menu_button(text: String, on_pressed: Callable, tooltip: String, style: St
 
 func _bind_menu_highlight(button: Button) -> void:
 	button.focus_entered.connect(_focus_action.bind(button))
-	button.mouse_entered.connect(_hover_action.bind(button))
-	button.mouse_exited.connect(_leave_action.bind(button))
-	button.gui_input.connect(_restore_pointer_highlight.bind(button))
+	button.gui_input.connect(_follow_pointer.bind(button))
 
 
-func _restore_pointer_highlight(event: InputEvent, button: Button) -> void:
-	if event is InputEventMouseMotion and _menu_hover != button:
-		_hover_action(button)
+## 用鍵盤移走之後，滑鼠在同一列裡再動一下也算選它。
+func _follow_pointer(event: InputEvent, button: Button) -> void:
+	if event is InputEventMouseMotion and not button.has_focus():
+		button.grab_focus()
 
 
 func _focus_action(button: Button) -> void:
 	_menu_focus = button
-	_menu_hover = null
 	_update_hint()
-
-
-func _hover_action(button: Button) -> void:
-	_menu_hover = button
-	_update_hint()
-
-
-func _leave_action(button: Button) -> void:
-	if _menu_hover == button:
-		_menu_hover = null
-		_update_hint()
 
 
 ## 焦點順序照清單：上下鍵與 Tab 依序移動，左右不跳到別的選項。
-func _link_focus(entries: Array[TagButton]) -> void:
+func _link_focus(entries: Array[UiButton]) -> void:
 	for i in entries.size():
 		var tag := entries[i]
 		var previous := entries[maxi(i - 1, 0)]
@@ -338,16 +263,6 @@ func _link_focus(entries: Array[TagButton]) -> void:
 		tag.focus_neighbor_right = NodePath(".")
 		tag.focus_previous = tag.get_path_to(previous)
 		tag.focus_next = tag.get_path_to(next)
-
-
-## 選單排好後，說明放在最下面那一項的下面（水平，不跟著斜）。
-func _layout_menu_list() -> void:
-	if _hint != null:
-		var bottom := 0.0
-		for tag in _tags:
-			bottom = maxf(bottom, tag.position.y + tag.size.y)
-		_hint.position.y = bottom + 10.0
-	_update_hint()
 
 
 ## 右邊的主角立繪（和背包同一個元件）：站在城市前面、朝左看著選單。
@@ -362,18 +277,10 @@ func _build_portrait() -> void:
 	_portrait.acquire()
 
 
-## 「減少動態」切換時，吊牌直接回到該有的樣子。
-func _sync_menu_motion() -> void:
-	for tag in _tags:
-		tag._refresh_active()
-
-
-## 選單下方的說明：滑鼠指著的那一項優先，否則是焦點所在的那一項（吊牌自己處理轉正與往前）。
+## 選單下方的說明：滑鼠指著的那一項優先，否則是焦點所在的那一項。
 func _update_hint() -> void:
-	var button := _menu_hover if is_instance_valid(_menu_hover) else _menu_focus
-	if not is_instance_valid(button) or _hint == null:
-		return
-	_hint.text = button.tooltip_text
+	if is_instance_valid(_menu_focus) and _hint != null:
+		_hint.text = _menu_focus.tooltip_text
 
 
 func _build_difficulty_page() -> void:
@@ -382,7 +289,7 @@ func _build_difficulty_page() -> void:
 	_ui.add_child(_difficulty_page)
 
 	var shade := ColorRect.new()
-	shade.color = Color(0.02, 0.03, 0.06, 0.78)
+	shade.color = Color(UiStyle.color(&"panel").darkened(0.5), 0.86)
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_difficulty_page.add_child(shade)
@@ -390,7 +297,7 @@ func _build_difficulty_page() -> void:
 	var heading := UiKit.screen_title(_text("difficulty"))
 	heading.position = Vector2(36, 28)
 	_difficulty_page.add_child(heading)
-	var sub := UiKit.label(_text("difficulty_hint"), UiKit.FS_BODY, Palette.UI_MUTED)
+	var sub := UiKit.label(_text("difficulty_hint"), UiKit.FS_BODY, UiStyle.color(&"muted"))
 	sub.position = Vector2(38, 62)
 	_difficulty_page.add_child(sub)
 
@@ -446,8 +353,8 @@ func _make_difficulty_card(difficulty: DifficultyData, group: ButtonGroup) -> Ui
 	card.button_pressed = difficulty == _selected
 	var description := difficulty.description_for(Story.language)
 	card.tooltip_text = description
-	UiKit.heavy(card.add_text(difficulty.display_name_for(Story.language), UiKit.FS_TITLE, Palette.CYAN if difficulty == _selected else Palette.UI_TEXT))
-	card.add_text(description, UiKit.FS_BODY, Palette.UI_MUTED, true)
+	UiKit.heavy(card.add_text(difficulty.display_name_for(Story.language), UiKit.FS_TITLE))
+	card.add_text(description, UiKit.FS_BODY, UiStyle.color(&"muted"), true)
 	var spacer := Control.new()
 	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -472,9 +379,6 @@ static func _pace_text(cooldown_multiplier: float) -> String:
 
 func _select_difficulty(difficulty: DifficultyData) -> void:
 	_selected = difficulty
-	for i in _cards.size():
-		var title: Label = _cards[i].content.get_child(0)
-		title.add_theme_color_override(&"font_color", Palette.CYAN if GameState.difficulties[i] == difficulty else Palette.UI_TEXT)
 
 
 func _show_page(page: Control) -> void:

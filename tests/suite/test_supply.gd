@@ -208,7 +208,7 @@ func _test_shop() -> void:
 	check(is_instance_valid(station._screen) and station._screen.is_open(), "interact opens the shop screen")
 	check(runner.get_tree().paused, "the game pauses while shopping")
 	var page: ShopPage = station._screen._pages[0]
-	check(station._screen._pages.size() == 1 and not station._screen._tabs.visible, "the shop shows a single page without tabs")
+	check(station._screen._pages.size() == 1 and station._screen._tab_buttons.size() == 1 and not station._screen._title.visible, "the shop shows its name once, as the only large word")
 	var keyboard := InputEventKey.new()
 	keyboard.pressed = true
 	InputBindings.observe_device(keyboard)
@@ -309,7 +309,7 @@ func _test_shop_invalid_stock() -> void:
 	empty.configure_shop(level.player, empty_data)
 	level.add_child(empty)
 	empty.open()
-	check(empty.is_open() and empty._pages.size() == 1 and not empty._tabs.visible,
+	check(empty.is_open() and empty._pages.size() == 1 and not empty._title.visible,
 		"a shop without configured functions still opens an empty shelf")
 	if empty._pages.size() == 1:
 		var empty_shelf := empty._pages[0] as ShopPage
@@ -341,7 +341,7 @@ func _test_cyber_page_and_checkpoint() -> void:
 	check(not page._activate_entry(0) and warnings[0] == 1, "unlocking without credits is refused with a warning")
 	Progression.add_credits(1000)
 	check(page._activate_entry(0), "unlocking from the page succeeds")
-	check(Progression.equipped_ability() == emp and page._build_entries()[0].badge == "裝備中", "the unlocked ability is equipped and marked")
+	check(Progression.equipped_ability() == emp and page._build_entries()[0].subtitle == "裝備中", "the unlocked ability is equipped and marked")
 	check(page._activate_entry(1) and Progression.is_ability_unlocked(overclock.id), "the second ability unlocks")
 	check(page._activate_entry(1) == false or Progression.equipped_ability() == overclock, "an unlocked ability can be equipped")
 	check(page.tab_tooltip().contains("¥"), "tab tooltip shows the credits")

@@ -69,7 +69,7 @@ func _ready() -> void:
 	UiKit.set_cursor_visible(true)
 	var root := UiKit.full_rect_root(self)
 	var shade := ColorRect.new()
-	shade.color = Color(0.02, 0.0, 0.03, 0.62)
+	shade.color = Color(UiStyle.color(&"panel").darkened(0.5), 0.72)
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.add_child(shade)
 
@@ -79,7 +79,7 @@ func _ready() -> void:
 	center.offset_bottom = -VERTICAL_INSET
 	root.add_child(center)
 	# Recovery text needs its own surface above transient gameplay notices.
-	var recovery := UiPanel.new("", Palette.DANGER)
+	var recovery := UiPanel.new("", UiStyle.color(&"danger"))
 	center.add_child(recovery)
 	var column := recovery.body
 	column.add_theme_constant_override(&"separation", 8)
@@ -87,14 +87,14 @@ func _ready() -> void:
 
 	var record := str(sequence.get("record", ""))
 	if record in RestorationRecord.KINDS:
-		column.add_child(UiKit.screen_title(_text("record_plain"), Palette.DANGER, HORIZONTAL_ALIGNMENT_CENTER))
+		column.add_child(UiKit.screen_title(_text("record_plain"), UiStyle.color(&"danger"), HORIZONTAL_ALIGNMENT_CENTER))
 		column.add_child(RestorationRecord.new(record, Story.restoration_total()))
 	else:
-		column.add_child(UiKit.screen_title(record_title(GameState.deaths), Palette.DANGER, HORIZONTAL_ALIGNMENT_CENTER))
-		column.add_child(UiKit.label(_text("failed"), UiKit.FS_BODY, Palette.UI_MUTED, HORIZONTAL_ALIGNMENT_CENTER))
+		column.add_child(UiKit.screen_title(record_title(GameState.deaths), UiStyle.color(&"danger"), HORIZONTAL_ALIGNMENT_CENTER))
+		column.add_child(UiKit.label(_text("failed"), UiKit.FS_BODY, UiStyle.color(&"muted"), HORIZONTAL_ALIGNMENT_CENTER))
 	var note := Story.death_note() if record.is_empty() else ""
 	if not note.is_empty():
-		var note_label := UiKit.label(note, UiKit.FS_BODY, Palette.UI_MUTED, HORIZONTAL_ALIGNMENT_CENTER)
+		var note_label := UiKit.label(note, UiKit.FS_BODY, UiStyle.color(&"muted"), HORIZONTAL_ALIGNMENT_CENTER)
 		note_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		column.add_child(note_label)
 
@@ -137,14 +137,14 @@ func _ready() -> void:
 	var steps: Array = sequence.get("steps") if sequence.get("steps") is Array else []
 	if bool(sequence.get("instant", false)):
 		if not steps.is_empty() and steps[0] is Dictionary:
-			var line := UiKit.label(_step_text(steps[0]), UiKit.FS_BODY, Palette.CYAN, HORIZONTAL_ALIGNMENT_CENTER)
+			var line := UiKit.label(_step_text(steps[0]), UiKit.FS_BODY, UiStyle.color(&"accent"), HORIZONTAL_ALIGNMENT_CENTER)
 			line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			column.add_child(line)
 			column.move_child(line, 2)
 		_open_card(file)
 		retry.grab_focus.call_deferred()
 	elif not steps.is_empty():
-		_sequence_label = UiKit.label("", UiKit.FS_BODY, Palette.CYAN, HORIZONTAL_ALIGNMENT_CENTER)
+		_sequence_label = UiKit.label("", UiKit.FS_BODY, UiStyle.color(&"accent"), HORIZONTAL_ALIGNMENT_CENTER)
 		_sequence_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		column.add_child(_sequence_label)
 		column.move_child(_sequence_label, 2)
@@ -172,23 +172,23 @@ func _fit_file_height(frame: Control, recovery: Control, file: Control) -> void:
 
 
 func _make_file_card() -> Control:
-	var panel := UiPanel.new(_text("codex") % int(_card.get("number", 0)), Palette.WARNING, "", UiPanel.LOOK_OPEN)
+	var panel := UiPanel.new(_text("codex") % int(_card.get("number", 0)), UiStyle.color(&"accent"), UiPanel.LOOK_OPEN)
 	if bool(_card.get("is_new", false)):
-		panel.body.add_child(UiKit.label(_text("new"), UiKit.FS_BODY, Palette.NEON_YELLOW))
-	var title := UiKit.heavy(UiKit.label(str(_card.get("title", "???")), UiKit.FS_TITLE, Palette.UI_TEXT)) as Label
+		panel.body.add_child(UiKit.label(_text("new"), UiKit.FS_BODY, UiStyle.color(&"accent")))
+	var title := UiKit.heavy(UiKit.label(str(_card.get("title", "???")), UiKit.FS_TITLE, UiStyle.color(&"ink"))) as Label
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	panel.body.add_child(title)
-	var text := UiKit.label(str(_card.get("text", "")), UiKit.FS_BODY, Palette.UI_MUTED)
+	var text := UiKit.label(str(_card.get("text", "")), UiKit.FS_BODY, UiStyle.color(&"muted"))
 	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	panel.body.add_child(text)
 	var hint_text := str(_card.get("hint", ""))
 	if not hint_text.is_empty():
 		panel.body.add_child(UiDivider.new())
-		var hint := UiKit.label(_text("tip") % hint_text, UiKit.FS_BODY, Palette.CYAN)
+		var hint := UiKit.label(_text("tip") % hint_text, UiKit.FS_BODY, UiStyle.color(&"accent"))
 		hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		panel.body.add_child(hint)
 	if not _can_continue:
-		panel.body.add_child(UiKit.label(_text("out_of_lives"), UiKit.FS_BODY, Palette.DANGER))
+		panel.body.add_child(UiKit.label(_text("out_of_lives"), UiKit.FS_BODY, UiStyle.color(&"danger")))
 	return panel
 
 
@@ -214,7 +214,7 @@ func _play_noise_in(root: Control) -> void:
 	var material := ShaderMaterial.new()
 	material.shader = shader
 	material.set_shader_parameter(&"kind", int(Transition.RETRY))
-	material.set_shader_parameter(&"accent", Palette.CYAN)
+	material.set_shader_parameter(&"accent", UiStyle.color(&"accent"))
 	material.set_shader_parameter(&"flip", 1.0)
 	material.set_shader_parameter(&"seed", randf() * 10.0)
 	material.set_shader_parameter(&"aspect", 640.0 / 360.0)

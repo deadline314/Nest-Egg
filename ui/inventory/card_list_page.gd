@@ -1,49 +1,39 @@
 @abstract
 class_name CardListPage
 extends InventoryPage
-## 「左邊卡片清單＋右邊詳情面板」的分頁基底（武器、消耗品、劇情道具共用）。
+## 「上面一列一列、下面是選到的那一項」的分頁基底（武器、消耗品、劇情道具共用）。
 ## 子類別只需提供項目資料（_build_entries）與確認時的動作（_activate_entry）。
-## 方向鍵上下選擇、Enter／左鍵執行；滑鼠移到卡片上即選取；項目多時清單自動捲動。
+## 方向鍵上下選擇、Enter／左鍵執行；滑鼠移到那一列即選取；項目多時清單自動捲動。
 
-const LIST_WIDTH := 236.0
-const GAP := 12.0
-const CARD_GAP := 6
+## 清單最多佔幾列高；更多時捲動，留出下面的圖與說明。
+const VISIBLE_ROWS := 3
 
 var _entries: Array[InventoryEntry] = []
 var _selected := 0
 var _cards: Array[ItemCard] = []
+var _columns: VBoxContainer
 var _list: VBoxContainer
 var _scroll: ScrollContainer
 var _detail: DetailPanel
 
 
 func _ready() -> void:
-	var row := HBoxContainer.new()
-	row.set_anchors_preset(Control.PRESET_FULL_RECT)
-	row.add_theme_constant_override(&"separation", int(GAP))
-	add_child(row)
+	_columns = VBoxContainer.new()
+	_columns.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(_columns)
 	_scroll = ScrollContainer.new()
-	_scroll.custom_minimum_size = Vector2(LIST_WIDTH, 0)
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
-	row.add_child(_scroll)
+	_columns.add_child(_scroll)
 	_list = VBoxContainer.new()
-	_list.add_theme_constant_override(&"separation", CARD_GAP)
-	# 上方留 2 像素，讓選取時浮起的卡片不會被裁掉。
-	var margin := MarginContainer.new()
-	margin.add_theme_constant_override(&"margin_top", 2)
-	margin.add_theme_constant_override(&"margin_left", 2)
-	_scroll.add_child(margin)
-	margin.add_child(_list)
-	# 清單可捲動時上下緣漸隱，最後一張卡片的字不會被硬切一半。
+	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_list.add_theme_constant_override(&"separation", 0)
+	_scroll.add_child(_list)
+	# 清單可捲動時上下緣漸隱，最後一列的字不會被硬切一半。
 	ScrollFade.wrap(_scroll)
 	_detail = DetailPanel.new()
-	_detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_detail.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_detail.action_pressed.connect(activate)
-	_detail.action_hovered.connect(func(hint: String) -> void: hint_changed.emit(hint))
 	_detail.scroll_needed_changed.connect(func() -> void: legend_changed.emit())
-	row.add_child(_detail)
+	_columns.add_child(_detail)
 
 
 ## 這一頁沒有任何項目時顯示的文字。
@@ -101,7 +91,7 @@ func activate() -> void:
 	_run_action(_selected)
 
 
-## 按鍵列的確認動詞和詳情面板的動作按鈕一致（「改裝（¥120）」→「改裝」）；不能做時變暗，沒有動作時不顯示。
+## 按鍵列的確認動詞（「改裝（¥120）」→「改裝」，價格已在那一列）；不能做時變暗，沒有動作時不顯示。
 func confirm_item() -> Variant:
 	var entry: InventoryEntry = _entries[_selected] if _selected >= 0 and _selected < _entries.size() else null
 	if entry == null or entry.action_label.is_empty():
@@ -123,7 +113,7 @@ func current_hint() -> String:
 		return ""
 	var entry := _entries[_selected]
 	var text := entry.action_hint if not entry.action_enabled and not entry.action_hint.is_empty() else entry.hint
-	# 右欄已經寫了的句子，底部不再寫一次（同一件資訊只出現一次）。
+	# 上面已經寫了的句子，底部不再寫一次（同一件資訊只出現一次）。
 	return "" if _shown_in_detail(entry, text) else text
 
 
@@ -176,6 +166,7 @@ func _rebuild_cards() -> void:
 			_cards.append(card)
 	for i in _entries.size():
 		_cards[i].setup(_entries[i], i)
+	_scroll.custom_minimum_size.y = ItemCard.ROW_HEIGHT * mini(_entries.size(), VISIBLE_ROWS)
 
 
 func _apply_selection(previous: int, animate: bool) -> void:

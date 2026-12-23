@@ -63,6 +63,7 @@ const LEDGER_BOX := Rect2(104, 54, 432, 240)
 const LOUPE_SEGMENTS := 48
 ## 帳本與票上的手寫字用哪一個字型角色；介面線定案手寫字型後改這裡。
 const HAND_FONT_ROLE := &"body"
+const PAPER_LABEL_SIZE := 8
 ## 動作時間（秒）。
 const ARRIVE_SECONDS := 0.55
 const ZOOM_SECONDS := 0.32
@@ -78,7 +79,6 @@ const LEDGER_LINE_SECONDS := 0.55
 ## 顏色。
 const INK := Color("1d2333")
 const STAMP_RED := Color("b3262b")
-const RIN_TINT := Color("7fd6e6")
 const LEATHER := Color("3b2218")
 const RIBBON := Color("8c1f24")
 const MORNING := Color(1.0, 0.86, 0.62)
@@ -868,8 +868,7 @@ class _Stage:
 			alpha = clampf(s.phase_time() / ARRIVE_SECONDS, 0.0, 1.0)
 		elif s.phase == Phase.LEAVE:
 			alpha = 1.0 - clampf(s.phase_time() / LEAVE_SECONDS, 0.0, 1.0)
-		var label := Typography.font(&"label")
-		_shadowed_line(label, NAME_AT + Vector2(0, 8), s.t(s.round_data().get("name")), UiKit.role_size(&"label"), Color(UiStyle.color(&"accent"), alpha))
+		_shadowed_pixels(NAME_AT + Vector2(0, 8), s.t(s.round_data().get("name")), Color(UiStyle.color(&"accent"), alpha))
 		var line: String = s.current_line()
 		if line.is_empty():
 			return
@@ -879,6 +878,10 @@ class _Stage:
 		for row in s.wrap(body, line, px, LINE_BOX.size.x):
 			_shadowed_line(body, Vector2(LINE_BOX.position.x, y), row, px, Color(UiStyle.color(&"ink"), alpha))
 			y += px + 5.0
+
+	func _shadowed_pixels(at: Vector2, line: String, color: Color) -> void:
+		PixelText.draw(self, at + Vector2.ONE, line, PixelText.CELL, Color(0, 0, 0, 0.75 * color.a))
+		PixelText.draw(self, at, line, PixelText.CELL, color)
 
 	func _shadowed_line(font: Font, at: Vector2, line: String, size: int, color: Color) -> void:
 		draw_string(font, at + Vector2(1, 1), line, HORIZONTAL_ALIGNMENT_LEFT, -1, size, Color(0, 0, 0, 0.75 * color.a))
@@ -992,7 +995,7 @@ class _Stage:
 				if px < MIN_READABLE_PX:
 					_mark_hint(line, at, deg_to_rad(float(m.get("angle", 0.0))), px, color)
 					continue
-				var font := Typography.font(&"title") if kind != "hand" else Typography.font(HAND_FONT_ROLE)
+				var font := Typography.font(HAND_FONT_ROLE)
 				if m.has("arc"):
 					var center: Vector2 = to_screen.call(Vector2(float(m["center"][0]), float(m["center"][1])))
 					_arc_text(font, line, center, float(m["arc"]) * scale.y, deg_to_rad(float(m.get("angle", -90.0))), int(px), color, kind)
@@ -1088,8 +1091,8 @@ class _Stage:
 		draw_colored_polygon(shade, Color(0, 0, 0, 0.4 * alpha))
 		_paper(paper, Color(1.0, 0.97, 0.9, alpha))
 		draw_colored_polygon(PackedVector2Array([Vector2(half.x - 9.0, -half.y), Vector2(half.x - 9.0, -half.y + 9.0), Vector2(half.x, -half.y + 9.0)]), Color(0.72, 0.66, 0.55, alpha))
-		var label_font := Typography.font(&"label")
-		var label_size := maxi(7, UiKit.role_size(&"label") - 1)
+		var label_font := Typography.font(HAND_FONT_ROLE)
+		var label_size := PAPER_LABEL_SIZE
 		var hand := Typography.font(HAND_FONT_ROLE)
 		var header := s.t((ticket as Dictionary).get("header")) if ticket is Dictionary else s.text("new_ticket")
 		var header_size := label_size
@@ -1136,7 +1139,7 @@ class _Stage:
 		var p := _stamp_progress()
 		if p < STAMP_PRESS:
 			return
-		var face := Typography.font(&"title")
+		var face := Typography.font(HAND_FONT_ROLE)
 		var s := screen
 		var k := clampf((p - STAMP_PRESS) / 0.06, 0.0, 1.0)
 		var alpha := k * (1.0 - clampf(s.phase_time() / LEAVE_SECONDS, 0.0, 1.0) if s.phase == Phase.LEAVE else 1.0)
@@ -1221,11 +1224,9 @@ class _Stage:
 				label = s.t((s.parts()[int(pick["part"])] as Dictionary).get("name"))
 				if s.has_looked(int(pick["part"])):
 					label += " ✓"
-		var font := Typography.font(&"label")
-		var size := UiKit.role_size(&"label")
-		var w := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+		var w := PixelText.width(label, PixelText.CELL)
 		var at := Vector2(clampf(rect.get_center().x - w * 0.5, 8.0, 632.0 - w), rect.position.y - 5.0)
-		_shadowed_line(font, at, label, size, accent)
+		_shadowed_pixels(at, label, accent)
 		_draw_loupe_count()
 
 	## 細看次數：放大鏡加數字，放在墊子左上。
@@ -1235,8 +1236,7 @@ class _Stage:
 		var tint := UiStyle.color(&"ink") if s.looks_left > 0 else UiStyle.color(&"muted")
 		draw_arc(c, 6.0, 0.0, TAU, 20, tint, 1.5)
 		draw_line(c + Vector2(4.2, 4.2), c + Vector2(9, 9), tint, 2.0)
-		var font := Typography.font(&"numeral")
-		draw_string(font, c + Vector2(13, 5), "×%d" % s.looks_left, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.role_size(&"numeral"), tint)
+		PixelText.draw(self, c + Vector2(13, 5), "×%d" % s.looks_left, PixelText.CELL, tint)
 
 	func _draw_zoom(k: float) -> void:
 		var s := screen
@@ -1269,10 +1269,8 @@ class _Stage:
 		draw_arc(center, radius + 4.5, PI * 1.1, PI * 1.5, 12, Color(1.0, 0.9, 0.65, 0.6 * k), 1.0, true)
 		draw_arc(center, radius - 6.0, PI * 1.05, PI * 1.45, 12, Color(1, 1, 1, 0.22 * k), 2.0, true)
 		# 部位名稱在鏡框下緣，凜看到的一句在名稱下面。
-		var label := Typography.font(&"label")
 		var part_name := s.t((s.parts()[part] as Dictionary).get("name"))
-		var name_width := label.get_string_size(part_name, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.role_size(&"label")).x
-		_shadowed_line(label, Vector2(center.x - name_width * 0.5, center.y + radius + 16.0), part_name, UiKit.role_size(&"label"), Color(UiStyle.color(&"accent"), k))
+		_shadowed_pixels(Vector2(center.x - PixelText.width(part_name, PixelText.CELL) * 0.5, center.y + radius + 16.0), part_name, Color(UiStyle.color(&"accent"), k))
 		var note: String = s.current_note()
 		if note.is_empty():
 			return
@@ -1288,7 +1286,7 @@ class _Stage:
 		var y := block.position.y + px
 		for row in rows:
 			var w := body.get_string_size(row, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
-			_shadowed_line(body, Vector2(block.get_center().x - w * 0.5, y), row, px, Color(RIN_TINT, shown))
+			_shadowed_line(body, Vector2(block.get_center().x - w * 0.5, y), row, px, Color(UiStyle.color(&"accent"), shown))
 			y += line_height
 
 	# --- 帳本 ---
@@ -1330,8 +1328,7 @@ class _Stage:
 				var x := -half.x + 18.0 + float(j) * 7.0
 				draw_line(Vector2(x, y - 1.0 + _hash(i * 31 + j, 3.0) * 2.0), Vector2(x + 4.0, y - 3.0 + _hash(i * 17 + j, 4.0) * 3.0), Color(INK, 0.2 * k), 1.0)
 		# 右頁：今早的三行，一行一行寫上去。
-		var label := Typography.font(&"label")
-		draw_string(label, Vector2(18, -half.y + 22), s.text("ledger"), HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.role_size(&"label"), Color(INK, 0.7 * k))
+		draw_string(hand, Vector2(18, -half.y + 22), s.text("ledger"), HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_BODY, Color(INK, 0.7 * k))
 		for i in s.ledger_lines.size():
 			var y := -half.y + 52.0 + float(i) * 34.0
 			draw_line(Vector2(14, y + 6), Vector2(half.x - 14, y + 6), Color(INK, 0.18 * k), 1.0)

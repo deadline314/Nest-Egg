@@ -202,7 +202,7 @@ func _paint(slot_id: String) -> void:
 	var note := lab.review.note(slot_id)
 	item.set_tooltip_text(0, "%s　%s\n%s%s" % [slot_id, word, slot["where"], "\n備註：" + note if not note.is_empty() else ""])
 	item.set_text(1, "沒套用" if pending else ("有舊音" if lab.old_sounds.has(str(slot["target"])) else ""))
-	item.set_custom_color(1, UiStyle.color(&"objective") if pending else SoundLabTheme.muted())
+	item.set_custom_color(1, UiStyle.color(&"accent") if pending else SoundLabTheme.muted())
 	item.set_tooltip_text(1, "挑好的素材還沒套用到遊戲" if pending else ("可以和換掉之前的聲音比" if not item.get_text(1).is_empty() else ""))
 
 

@@ -6,7 +6,7 @@ extends TestSuite
 const MAP_PATH := "res://tests/fixtures/secret_map.json"
 const WALL_PATH := "res://data/props/cracked_wall.tres"
 ## 詳情面板內文的高度上限：ST-82 之前最長的中文內文就是這個高度。
-const DETAIL_MAX_HEIGHT := 290.0
+const DETAIL_MAX_HEIGHT := 120.0
 const OPEN_ITEM := &"doc_shaft_memo"
 const HIDDEN_ITEM := &"doc_nest_log"
 
@@ -504,7 +504,7 @@ func _test_live_restoration_text() -> void:
 	page.free()
 	var reader := preload("res://ui/inventory/document_reader.gd").new()
 	runner.add_child(reader)
-	reader.show_document(ledger.title_text(), ledger.body_text(), ledger.color)
+	reader.show_document(ledger.title_text(), ledger.body_text())
 	check(reader._text.text.contains("復元回数は 12 回"), "the shared full reader receives the same live count")
 	reader.queue_free()
 	check(GameState.story_progress_snapshot() == saved_state and ledger.body == original,
@@ -551,6 +551,7 @@ func _test_item_translations() -> void:
 	var holder := Control.new()
 	runner.get_tree().root.add_child(holder)
 	var panel := DetailPanel.new()
+	panel.size = InventoryScreen.PAGE_AREA.size
 	holder.add_child(panel)
 	await frames(1)
 	var height_of := func(entry_item: StoryItemData) -> float:
@@ -560,12 +561,13 @@ func _test_item_translations() -> void:
 		entry.detail_stats = PackedStringArray()  # 數值列每次換項目會建新節點、下一格才釋放；這裡只比內文高度
 		entry.detail_body = entry_item.body_text() if entry_item.is_collectible() or not entry_item.body.is_empty() else entry_item.description_text()
 		panel.show_entry(entry, "", false)
-		return panel._content.get_combined_minimum_size().y
+		await frames(1)  # 寬度排好才量得到換行後的高度
+		return panel._body.get_combined_minimum_size().y
 	var too_tall: Array[String] = []
 	for language in ["zh", "ja", "en"]:
 		Story.language = language
 		for each in catalog:
-			var height: float = height_of.call(each)
+			var height: float = await height_of.call(each)
 			if height > DETAIL_MAX_HEIGHT:
 				too_tall.append("%s/%s %.0f" % [each.id, language, height])
 	Story.language = original

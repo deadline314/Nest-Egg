@@ -459,7 +459,7 @@ func _draw_door_state(shake: float) -> void:
 		var bob := 0.0 if Settings.get_reduce_ui_motion() else 0.8 * sin(_time * 2.2)
 		var y := lamp.y + r * 1.6 + bob
 		draw_polyline(PackedVector2Array([Vector2(lamp.x - r * 1.3, y), Vector2(lamp.x, y + r * 1.2), Vector2(lamp.x + r * 1.3, y)]),
-			Color(LightKit.glow(Palette.NEON_YELLOW, 1.2), 0.8), 0.8)
+			Color(LightKit.glow(UiStyle.color(&"accent"), 1.2), 0.8), 0.8)
 
 
 func _accent() -> Color:
@@ -501,7 +501,7 @@ func _draw() -> void:
 		"road":
 			# 街口：地面上兩個淡淡的箭頭，沒有門框。
 			var pulse := 0.5 + 0.5 * sin(_time * 3.0)
-			var color := Color(accent, 0.25 + 0.2 * pulse)
+			var color := Color(UiStyle.color(&"accent"), 0.25 + 0.2 * pulse)
 			for i in 2:
 				var x := -4.0 + float(i) * 8.0
 				draw_polyline(PackedVector2Array([Vector2(x, -10.0), Vector2(x + 4.0, -6.0), Vector2(x, -2.0)]), color, 1.2)

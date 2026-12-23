@@ -71,6 +71,8 @@ func _ready() -> void:
 		z_index = WorldLayers.FRONT_PROPS
 	if data.has_glow:
 		_add_glow()
+	if data.keep_clear:
+		PromptLayout.add_obstacle(self, func() -> Rect2: return Rect2(global_position, size))
 	if not data.caption.is_empty():
 		_caption = PropCaption.attach(self, data, flip)
 	if data.light_radius > 0.0:

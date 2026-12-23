@@ -332,14 +332,14 @@ func _test_choice_panel_layout() -> void:
 		var height := panel.size.y
 		check(safe.encloses(panel.get_rect()) and panel.size.x < safe.size.x * 0.6,
 				"the whole compact plate fits an inset safe rect")
-		check((panel.get_theme_stylebox(&"panel") as ChamferBox).fill.a == 1.0 and not movie._skip_hint.visible,
-				"the plate is opaque and contains the only skip hint")
+		check((panel.get_theme_stylebox(&"panel") as StyleBoxTexture).modulate_color.a >= 0.9 and not movie._skip_hint.visible,
+				"the choice sits on a nearly solid shade and contains the only skip hint")
 		check(first.has_focus() and first.size.y > 22.0 and first.tooltip_text.is_empty(),
 				"long options wrap while the first row remains keyboard-focused without a duplicate tooltip")
 		second.mouse_entered.emit()
-		check(panel._note.text == detail and not second.has_focus(), "pointer hover uses the shared note without moving focus")
-		second.mouse_exited.emit()
-		check(panel._note.text == "Review the previous entry.", "moving the pointer away restores the focused row note")
+		check(panel._note.text == detail and second.has_focus(), "the pointer moves the one inverted row and its note together")
+		first.grab_focus()
+		check(panel._note.text == "Review the previous entry.", "returning to the first row restores its note")
 		var key := InputEventKey.new()
 		key.keycode = KEY_DOWN
 		key.pressed = true

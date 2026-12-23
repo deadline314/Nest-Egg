@@ -1,186 +1,159 @@
 class_name DetailPanel
-extends MarginContainer
-## 詳情面板：名稱與類型在最上面一整行，下面是圖示與數值、說明與動作按鈕。換項目時圖示彈出、內容淡入。
-## 寬度約為畫面三分之一（右側留給立繪，NE-244），所以圖示底板較小、數值與說明都會折行。
+extends VBoxContainer
+## 選到的項目：大圖、一排數值（名稱小、數字大、單位小）、說明。沒有框（NE-592）。名稱已經在反白的那一列，這裡不重複。
 ## 只認 InventoryEntry，所有分頁共用。
-## NE-512：深色斜切面板（右上、左下 45 度）、細邊；名稱壓在項目顏色的實色標題帶上（粗字、深色字、右端斜切）。
-## 版面用容器排列（不用錨點）：錨點全滿的子控制項在父層尚未排版時若最小尺寸較大，會把多出的尺寸記成偏移而撐破面板。
 
-signal action_pressed
-signal action_hovered(hint: String)
-## 說明是否超出面板（要不要提示可以捲動）改變了。
+## 說明是否超出（要不要提示可以捲動）改變了。
 signal scroll_needed_changed
 
 const FADE_FROM := 0.35
-const BODY_MIN_WIDTH := 180.0
-const PLATE := Vector2(92, 76)
-## 數值欄折行的最小寬度（避免容器先把它擠成一字寬）。
-const STATS_MIN_WIDTH := 72.0
+const PADDING := 8.0
+const VALUE_SIZE := 24
+const STAT_WIDTH := 90.0
+## 說明最少留幾像素高；有圖時多的空間給圖，沒有圖時全部給說明。
+const BODY_HEIGHT := 46.0
 
-var _plate: IconPlate
-var _title: Label
-var _title_bar := StyleBoxFlat.new()
+var show_picture := true
+var _picture: TextureRect
 var _tag: Label
-var _ammo_icon: TextureRect
-var _stats: VBoxContainer
+var _stats: HFlowContainer
 var _body: Label
 var _empty: Label
-var _content: VBoxContainer
-var _layout: VBoxContainer
 var _scroll: ScrollContainer
 var _scroll_needed := false
-var _action: Button
 var _tween: Tween
-var _action_hint := ""
+static var _number: RegEx
 
 
-func _ready() -> void:
+func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	for side in ["left", "right", "top", "bottom"]:
-		add_theme_constant_override("margin_" + side, 12)
-	_layout = VBoxContainer.new()
-	_layout.add_theme_constant_override(&"separation", 8)
-	add_child(_layout)
+	add_theme_constant_override(&"separation", 4)
+	_picture = TextureRect.new()
+	_picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_picture.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_picture)
+	_stats = HFlowContainer.new()
+	_stats.add_theme_constant_override(&"v_separation", 0)
+	add_child(_indent(_stats))
+	_tag = UiKit.caption("")
+	add_child(_indent(_tag))
 	_scroll = ScrollContainer.new()
-	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_scroll.custom_minimum_size.y = BODY_HEIGHT
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
-	_layout.add_child(_scroll)
-	_content = VBoxContainer.new()
-	_content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_content.add_theme_constant_override(&"separation", 8)
-	_scroll.add_child(_content)
-	var column := _content
-
-	var header := VBoxContainer.new()
-	header.add_theme_constant_override(&"separation", 1)
-	column.add_child(header)
-	_title = UiKit.label("", 16, UiStyle.color(&"panel"))
-	UiKit.heavy(_title)
-	# 實色標題帶：右上角斜切（corner_detail 1 = 45 度切角），字往內縮一點。
-	_title_bar.corner_radius_top_right = 6
-	_title_bar.corner_radius_bottom_left = 6
-	_title_bar.corner_detail = 1
-	_title_bar.content_margin_left = 8.0
-	_title_bar.content_margin_right = 10.0
-	# 上下留內距、字置中：粗體字頂不貼到標題帶上緣。
-	_title_bar.content_margin_top = 2.0
-	_title_bar.content_margin_bottom = 2.0
-	_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_title.add_theme_stylebox_override(&"normal", _title_bar)
-	# 粗體的日文字形比中文高一點；標題帶固定高度，各語言版面一樣高、換語言不跳動。
-	_title.custom_minimum_size.y = TITLE_HEIGHT
-	_title.clip_text = true
-	_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	_title.mouse_filter = Control.MOUSE_FILTER_PASS
-	header.add_child(_title)
-	var tag_row := HBoxContainer.new()
-	tag_row.add_theme_constant_override(&"separation", 6)
-	header.add_child(tag_row)
-	_tag = UiKit.label("", 10, Palette.UI_MUTED)
-	tag_row.add_child(_tag)
-	_ammo_icon = TextureRect.new()
-	_ammo_icon.custom_minimum_size = AmmoIcons.CELL * 1.5
-	_ammo_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_ammo_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_ammo_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	tag_row.add_child(_ammo_icon)
-
-	var top := HBoxContainer.new()
-	top.add_theme_constant_override(&"separation", 10)
-	column.add_child(top)
-	_plate = IconPlate.new()
-	_plate.plate_size = PLATE
-	top.add_child(_plate)
-	_stats = VBoxContainer.new()
-	_stats.add_theme_constant_override(&"separation", 1)
-	_stats.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	top.add_child(_stats)
-
-	column.add_child(HSeparator.new())
-	_body = UiKit.label("", 11, Palette.UI_TEXT)
+	add_child(_indent(_scroll))
+	_body = UiKit.label("")
 	_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	# 折行的標籤必須有最小寬度，否則容器排版時會先把它擠成一字寬、算出超高的最小高度。
-	_body.custom_minimum_size = Vector2(BODY_MIN_WIDTH, 0)
-	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	column.add_child(_body)
-
-	_action = UiKit.button("", _on_action, "")
-	_action.custom_minimum_size = Vector2(150, 0)
-	_action.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	_action.focus_mode = Control.FOCUS_NONE
-	_action.mouse_entered.connect(func() -> void: action_hovered.emit(_action_hint))
-	_layout.add_child(_action)
-	# 說明超出面板時，「捲動說明」加進畫面底部的按鍵列（不在面板裡另占一列）。
+	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_scroll.add_child(_body)
+	# 說明超出時，「捲動說明」加進畫面底部的按鍵列（不在這裡另占一列）。
 	ScrollCue.attach(_scroll).overflow_changed.connect(_on_overflow_changed)
-
-	_empty = UiKit.label("", 11, Palette.UI_MUTED, HORIZONTAL_ALIGNMENT_CENTER)
-	_empty.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_empty = UiKit.label("", UiKit.FS_BODY, UiStyle.color(&"muted"))
 	_empty.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_empty.custom_minimum_size = Vector2(BODY_MIN_WIDTH, 0)
 	add_child(_empty)
-	_content.visible = false
-	_layout.visible = false
+	show_entry(null)
 
 
-## 標題帶的高度（各語言一致）。
-const TITLE_HEIGHT := 19.0
-
-
-func _draw() -> void:
-	# 詳情不加框：左緣一條往下淡出的細線和清單分開。
-	var line := UiStyle.color(&"line")
-	draw_polyline_colors(PackedVector2Array([Vector2(0.5, 0), Vector2(0.5, size.y)]), PackedColorArray([line, Color(line, 0.0)]), 1.0)
+## 和清單列裡的名稱對齊。
+static func _indent(control: Control) -> MarginContainer:
+	var margin := MarginContainer.new()
+	margin.add_theme_constant_override(&"margin_left", int(PADDING))
+	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	margin.add_child(control)
+	return margin
 
 
 ## 顯示一個項目；animate = true 時內容淡入。entry 為 null 時顯示 empty_text。
 func show_entry(entry: InventoryEntry, empty_text := "", animate := true) -> void:
 	_empty.text = empty_text
-	_empty.visible = entry == null
-	_content.visible = entry != null
-	_layout.visible = entry != null
+	for child: Control in get_children():
+		child.visible = (child == _empty) == (entry == null)
 	if entry == null:
 		return
-	_scroll.scroll_vertical = 0
-	_plate.show_icon(entry.detail_icon if entry.detail_icon != null else entry.icon, 1 if entry.detail_icon != null else entry.detail_icon_scale, entry.accent, entry.dimmed, entry.detail_icon != null)
-	_title.text = entry.title
-	_title.tooltip_text = entry.title
-	_title_bar.bg_color = entry.accent
+	_show_picture(entry)
 	set_tag(entry.detail_tag)
-	_ammo_icon.texture = entry.ammo_icon
-	_ammo_icon.visible = entry.ammo_icon != null
 	for child in _stats.get_children():
+		_stats.remove_child(child)
 		child.queue_free()
 	for line in entry.detail_stats:
-		var stat := UiKit.label(line, 11, Palette.UI_TEXT)
-		stat.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		stat.custom_minimum_size = Vector2(STATS_MIN_WIDTH, 0)
-		_stats.add_child(stat)
+		_stats.add_child(_stat(line))
+	_stats.get_parent().visible = _stats.get_child_count() > 0
+	_scroll.scroll_vertical = 0
+	_scroll.get_parent().size_flags_vertical = Control.SIZE_FILL if _picture.visible else Control.SIZE_EXPAND_FILL
 	_body.text = UiKit.keep_tail(entry.detail_body)
-	_action.visible = not entry.action_label.is_empty()
-	_action.text = entry.action_label
-	_action.disabled = not entry.action_enabled
-	_action_hint = entry.action_hint
-	_action.tooltip_text = entry.action_hint
 	if animate:
-		_pop_in()
+		_fade_in()
 
 
-## 更新標籤，同時保留選取項目的詳情、捲動位置及焦點。
+## 更新標籤，同時保留選取項目的詳情與捲動位置。
 func set_tag(text: String) -> void:
 	_tag.text = text
-	_tag.visible = not text.is_empty()  # 沒有種類（例如劇情道具頁的一般道具）就不留空白列
+	_tag.get_parent().visible = not text.is_empty()
 
 
-func _pop_in() -> void:
+## 高清圖等比縮放填滿；像素圖示只放大整數倍，邊緣不糊。
+func _show_picture(entry: InventoryEntry) -> void:
+	var sharp := entry.detail_icon == null
+	_picture.texture = entry.icon if sharp else entry.detail_icon
+	_picture.visible = show_picture and _picture.texture != null
+	_picture.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST if sharp else CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	_picture.modulate.a = 0.4 if entry.dimmed else 1.0
+
+
+## 「名稱　數值單位」拆成三段：名稱小字在上，數字用像素大字，單位小字跟在後面。
+static func _stat(line: String) -> Control:
+	var parts := split_stat(line)
+	var cell := VBoxContainer.new()
+	cell.add_theme_constant_override(&"separation", -2)
+	cell.custom_minimum_size.x = STAT_WIDTH
+	cell.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cell.add_child(UiKit.caption(parts[0]))
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 3)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cell.add_child(row)
+	if parts[1].is_empty():
+		row.add_child(UiKit.label(parts[2]))
+		return cell
+	row.add_child(UiKit.pixel(parts[1], VALUE_SIZE))
+	var unit := UiKit.caption(parts[2])
+	unit.size_flags_vertical = Control.SIZE_SHRINK_END
+	row.add_child(unit)
+	return cell
+
+
+## [名稱, 數值, 單位]。沒有數字時數值是空的，整句留在單位。
+static func split_stat(line: String) -> PackedStringArray:
+	if _number == null:
+		_number = RegEx.create_from_string("^(.*?)[\\s　]*([¥+−-]*[\\d∞][\\d.,]*°?(?:\\s*[/／]\\s*[\\d∞]+)?)[\\s　\\x{2060}]*(.*)$")
+	var cut := line.find("　")
+	var label := line.left(cut) if cut > 0 else ""
+	var rest := line.substr(cut + 1).strip_edges() if cut > 0 else line
+	# 「0.45 秒 → 0.30 秒」：單位寫一次就好。
+	var sides := rest.split(" → ")
+	if sides.size() == 2:
+		var before := split_stat(sides[0])
+		var after := split_stat(sides[1])
+		if not before[1].is_empty() and before[2] == after[2]:
+			return PackedStringArray([label + before[0], "%s→%s" % [before[1], after[1]], after[2]])
+		return PackedStringArray([label, "", rest])
+	var found := _number.search(rest)
+	if found == null:
+		return PackedStringArray([label, "", rest])
+	return PackedStringArray([(label + " " + found.get_string(1)).strip_edges(),
+			found.get_string(2).replace(" ", "").replace("／", "/"), found.get_string(3).strip_edges()])
+
+
+func _fade_in() -> void:
 	if _tween != null and _tween.is_valid():
 		_tween.kill()
-	if Settings.get_reduce_ui_motion():
-		_layout.modulate.a = 1.0
+	modulate.a = 1.0
+	if Settings.get_reduce_ui_motion() or not is_inside_tree():
 		return
-	_layout.modulate.a = FADE_FROM
+	modulate.a = FADE_FROM
 	_tween = create_tween()
-	UiStyle.ease_tween(_tween.tween_property(_layout, "modulate:a", 1.0, UiStyle.duration("enter")), &"out")
+	UiStyle.ease_tween(_tween.tween_property(self, "modulate:a", 1.0, UiStyle.duration("enter")), &"out")
 
 
 func _on_overflow_changed(below: bool, above: bool) -> void:
@@ -190,7 +163,7 @@ func _on_overflow_changed(below: bool, above: bool) -> void:
 	scroll_needed_changed.emit()
 
 
-## 說明超出面板時底部按鍵列要加的一項；放得下時是空字串。
+## 說明超出時底部按鍵列要加的一項；放得下時是空字串。
 func scroll_legend() -> String:
 	if not _scroll_needed:
 		return ""
@@ -199,7 +172,7 @@ func scroll_legend() -> String:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not _content.is_visible_in_tree() or GameplayLock.is_locked():
+	if not _scroll.is_visible_in_tree() or GameplayLock.is_locked():
 		return
 	# A focused sibling reader/modal owns its input; never scroll behind it.
 	var focus := get_viewport().gui_get_focus_owner()
@@ -208,7 +181,3 @@ func _unhandled_input(event: InputEvent) -> void:
 	var direction := 1 if event.is_action_pressed(&"ui_page_down") or event.is_action_pressed(&"aim_down") else -1 if event.is_action_pressed(&"ui_page_up") or event.is_action_pressed(&"aim_up") else 0
 	if direction != 0 and ScrollCue.step(_scroll, direction):
 		get_viewport().set_input_as_handled()
-
-
-func _on_action() -> void:
-	action_pressed.emit()

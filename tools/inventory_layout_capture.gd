@@ -71,15 +71,7 @@ func _run() -> void:
 		await _capture("tab%d" % tab, inventory)
 	inventory.close()
 	await _wait(0.5)
-	# 開關幾次：立繪只能有一份，關閉後不留貼圖。
-	for i in 3:
-		inventory.open()
-		await _frames(3)
-		inventory.close()
-		await _wait(0.3)
-	var portraits := inventory.find_children("*", "SidePortrait", true, false).size()
-	if portraits != 1 or inventory._portrait.has_texture():
-		_issues.append("開關背包後有 %d 份立繪，關閉後%s貼圖" % [portraits, "仍持有" if inventory._portrait.has_texture() else "沒有"])
+	await _wait(0.3)
 	var station := ShopStation.new()
 	station.configure(load("res://data/shops/supply.tres"), Vector2i(14, 19))
 	station.position = level.player.global_position + Vector2(24, 0)
@@ -104,15 +96,8 @@ func _capture(name: String, screen: InventoryScreen) -> void:
 
 func _audit(page: String, screen: InventoryScreen) -> void:
 	var view := Rect2(Vector2.ZERO, get_viewport().get_visible_rect().size)
-	var portrait: SidePortrait = screen._portrait
-	var area := Rect2()
-	if portrait.is_visible_in_tree():
-		var drawn := portrait.drawn_rect()
-		if not drawn.has_area():
-			_issues.append("%s：右側欄開著但沒有立繪" % page)
-		area = Rect2(portrait.get_global_rect().position + drawn.position, drawn.size).grow(-1)
 	for node: Control in screen.find_children("*", "Control", true, false):
-		if node == portrait or not node.is_visible_in_tree():
+		if not node.is_visible_in_tree():
 			continue
 		var rect := node.get_global_rect()
 		if node is Label:
@@ -126,8 +111,6 @@ func _audit(page: String, screen: InventoryScreen) -> void:
 				var need := label.get_theme_font(&"font").get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, label.get_theme_font_size(&"font_size")).x
 				if need > rect.size.x + 1.0:
 					_issues.append("%s：「%s」被裁切（需要 %.0f，只有 %.0f）" % [page, label.text.left(16), need, rect.size.x])
-		if area.has_area() and (node is Label or node is Button or node is ItemCard) and area.intersects(rect):
-			_issues.append("%s：立繪壓到「%s」" % [page, (node as Label).text.left(16) if node is Label else node.name])
 
 
 func _frames(n: int) -> void:

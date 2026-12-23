@@ -1,13 +1,13 @@
 class_name BossBar
 extends Control
-## 頭目血條：名牌 + 分段血條 + 階段刻度。登場時淡入，跨過階段刻度時閃一下。
+## 頭目血條（NE-592）：名字＋一條紅線＋階段刻度。登場時淡入，跨過階段刻度時閃一下。
 ## 接收比例、名稱與階段刻度，無須持有頭目物件。
 
-const SIZE := Vector2(320, 30)
-const SEGMENTS := 24
+const SIZE := Vector2(240, 34)
 const FLASH_TIME := 0.35
-const BAR_TOP := 16.0
-const BAR_HEIGHT := 7.0
+const NAME_SIZE := 12.0
+const BAR_TOP := 17.0
+const BAR_HEIGHT := 3.0
 const DEFAULT_PHASE_MARKS: PackedFloat64Array = [0.5]
 const DEFAULT_HELP := "刻度標示頭目轉階的血量。"
 const HELP: Dictionary[String, String] = {
@@ -28,8 +28,6 @@ var _bar: SegmentBar
 ## 血條下面的短格與名稱；頭目送出 boss_cells_changed 才出現。
 var _cells: SegmentBar
 var _cells_label := ""
-## 短格與名稱後面往外淡掉的暗底，疊到燈桿或亮光時仍讀得到。
-static var _shade: GradientTexture2D
 var _name := ""
 var _ratio := 1.0
 var _flash := 0.0
@@ -46,18 +44,20 @@ func _init() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	pivot_offset = SIZE * 0.5
 	_bar = SegmentBar.new()
-	_bar.segments = SEGMENTS
-	_bar.color = LightKit.glow(Palette.DANGER, 1.6)
-	_bar.position = Vector2(2, BAR_TOP)
-	_bar.size = Vector2(SIZE.x - 4.0, BAR_HEIGHT)
+	_bar.segments = 1
+	_bar.slant = 0
+	_bar.color = UiStyle.color(&"danger")
+	_bar.position = Vector2(0, BAR_TOP)
+	_bar.size = Vector2(SIZE.x, BAR_HEIGHT)
 	_bar.custom_minimum_size = _bar.size
 	add_child(_bar)
 	_cells = SegmentBar.new()
 	_cells.color = UiStyle.color(&"ink")
 	_cells.segment_gap = 3
+	_cells.slant = 0
 	_cells.trail_hold = 1.0
 	_cells.trail_fade = 0.9
-	_cells.position = Vector2(2, BAR_TOP + BAR_HEIGHT + 5.0)
+	_cells.position = Vector2(0, BAR_TOP + BAR_HEIGHT + 6.0)
 	_cells.visible = false
 	add_child(_cells)
 	set_process(false)
@@ -83,14 +83,7 @@ func ratio() -> float:
 	return _ratio
 
 
-func _displayed_percent() -> int:
-	if _ratio <= 0.0:
-		return 0
-	# A whole percent can land a few bits above its integer boundary.
-	return maxi(1, ceili(_ratio * 100.0 - 1.0e-9))
-
-
-## 頭目登場：從中間往兩側展開。
+## 頭目登場：淡入。
 func open(display_name: String, start_ratio := 1.0) -> void:
 	_name = display_name
 	_ratio = clampf(start_ratio, 0.0, 1.0)
@@ -188,44 +181,13 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	var font := UiKit.font()
-	# 名牌（NE-511）：危險色三角記號＋名稱；右側是血量百分比。三角形讓色盲也分得出是敵方。
-	var danger := UiStyle.color(&"danger")
-	draw_colored_polygon(PackedVector2Array([Vector2(2, 11), Vector2(7, 2), Vector2(12, 11)]), danger)
-	draw_string(font, Vector2(18, 12), _name, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_BODY, UiStyle.color(&"ink"))
-	var percent := "%d%%" % _displayed_percent()
-	draw_string(font, Vector2(SIZE.x - 4.0 - font.get_string_size(percent, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_BODY).x, 12), percent,
-			HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_BODY, Palette.UI_MUTED)
-	# 外框與階段刻度。
-	var frame := Rect2(0, BAR_TOP - 2.0, SIZE.x, BAR_HEIGHT + 4.0)
-	var cut := 3.0
-	var outline := PackedVector2Array([frame.position, Vector2(frame.end.x - cut, frame.position.y), Vector2(frame.end.x, frame.position.y + cut),
-		frame.end, Vector2(frame.position.x + cut, frame.end.y), Vector2(frame.position.x, frame.end.y - cut), frame.position])
-	draw_polyline(outline, Color(danger, 0.55), 1.0)
+	UiStyle.shade(self, Rect2(Vector2.ZERO, Vector2(SIZE.x, SIZE.y if _cells.visible else BAR_TOP + BAR_HEIGHT)))
+	PixelText.draw(self, Vector2((SIZE.x - PixelText.width(_name, NAME_SIZE)) * 0.5, BAR_TOP - 5.0), _name, NAME_SIZE, UiStyle.color(&"ink"))
+	# 滿血的長度只留一條細線。
+	draw_rect(Rect2(0, BAR_TOP + 1.0, SIZE.x, 1.0), Color(UiStyle.color(&"danger"), 0.6))
 	for mark in phase_marks:
-		var x := 2.0 + (SIZE.x - 4.0) * mark
-		var crossed := _ratio <= mark
-		var color := Color(Palette.WHITE, 0.4) if crossed else Palette.UI_TEXT
-		draw_line(Vector2(x, BAR_TOP - 5.0), Vector2(x, BAR_TOP + BAR_HEIGHT + 5.0), color, 1.0)
+		draw_rect(Rect2(roundf(SIZE.x * mark), BAR_TOP - 2.0, 1.0, BAR_HEIGHT + 4.0), Color(UiStyle.color(&"ink"), 0.4 if _ratio <= mark else 1.0))
 	if _cells.visible:
-		var words := font.get_string_size(_cells_label, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_CAPTION).x
-		draw_texture_rect(_shade_texture(), Rect2(_cells.position + Vector2(-24.0, -9.0), Vector2(_cells.size.x + words + 54.0, 24.0)), false)
-		draw_string(font, Vector2(_cells.position.x + _cells.size.x + 6.0, _cells.position.y + 6.0), _cells_label, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_CAPTION, UiStyle.color(&"ink"))
+		PixelText.draw(self, Vector2(_cells.size.x + 7.0, _cells.position.y + 7.0), _cells_label, NAME_SIZE, UiStyle.color(&"ink"))
 	if _flash > 0.0:
-		draw_rect(Rect2(0, BAR_TOP - 3.0, SIZE.x, BAR_HEIGHT + 6.0), Color(1, 1, 1, 0.55 * _flash))
-
-
-static func _shade_texture() -> GradientTexture2D:
-	if _shade == null:
-		var gradient := Gradient.new()
-		gradient.set_color(0, Color(0.01, 0.015, 0.03, 0.72))
-		gradient.set_color(1, Color(0.01, 0.015, 0.03, 0.0))
-		gradient.add_point(0.6, Color(0.01, 0.015, 0.03, 0.55))
-		_shade = GradientTexture2D.new()
-		_shade.gradient = gradient
-		_shade.fill = GradientTexture2D.FILL_RADIAL
-		_shade.fill_from = Vector2(0.5, 0.5)
-		_shade.fill_to = Vector2(1.0, 0.5)
-		_shade.width = 64
-		_shade.height = 64
-	return _shade
+		draw_rect(Rect2(0, BAR_TOP - 1.0, SIZE.x, BAR_HEIGHT + 2.0), Color(UiStyle.color(&"ink"), 0.55 * _flash))

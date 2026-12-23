@@ -13,12 +13,8 @@ var _legend: KeyLegend
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	# HDR text beneath a reading pane must not bleed through its body.
-	var panel := get_theme_stylebox(&"panel").duplicate() as ChamferBox
-	panel.fill = Color(panel.fill, 1.0)
-	add_theme_stylebox_override(&"panel", panel)
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_heading = UiKit.heading("")
+	_heading = UiKit.heading("", UiStyle.color(&"accent"))
 	_heading.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	body.add_child(_heading)
 	body.add_child(HSeparator.new())
@@ -41,9 +37,8 @@ func _ready() -> void:
 	hide()
 
 
-func show_document(title: String, text: String, accent: Color) -> void:
+func show_document(title: String, text: String) -> void:
 	_heading.text = title
-	_heading.add_theme_color_override(&"font_color", accent)
 	_text.text = text
 	_scroll.scroll_vertical = 0
 	_refresh_copy()

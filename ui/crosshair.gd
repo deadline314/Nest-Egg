@@ -158,9 +158,9 @@ func _tick_gap() -> float:
 func _draw() -> void:
 	var p := _draw_center()
 	var gap := _tick_gap()
-	var color := LightKit.glow(Palette.CYAN, 1.6)
+	var color := LightKit.glow(UiStyle.color(&"accent"), 1.6)
 	if _kill_left > 0.0:
-		color = LightKit.glow(Palette.DANGER, lerpf(1.0, 2.2, _flash_scale))
+		color = LightKit.glow(UiStyle.color(&"danger"), lerpf(1.0, 2.2, _flash_scale))
 	for dir: Vector2 in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
 		draw_line(p + dir * gap, p + dir * (gap + TICK_LENGTH), Color(0, 0, 0, 0.6), 3.0)
 		draw_line(p + dir * gap, p + dir * (gap + TICK_LENGTH), color, 1.5)
@@ -171,13 +171,13 @@ func _draw() -> void:
 		# 白色在高光影下仍可能飽和，減閃光時也降低覆蓋強度。
 		var mark_intensity := lerpf(1.0, 2.0, _flash_scale)
 		var mark_alpha := t * lerpf(0.55, 1.0, _flash_scale)
-		var mark_color := Color(LightKit.glow(Palette.WHITE, mark_intensity), mark_alpha)
+		var mark_color := Color(LightKit.glow(UiStyle.color(&"ink"), mark_intensity), mark_alpha)
 		for dir: Vector2 in [Vector2(1, 1), Vector2(-1, 1), Vector2(1, -1), Vector2(-1, -1)]:
 			var n := dir.normalized()
 			draw_line(p + n * (gap + 2.0), p + n * (gap + 7.0), mark_color, 1.5)
 	if _weak_left > 0.0:
 		var tw := _weak_left / (HIT_TIME * 1.6)
-		var weak_color := Color(LightKit.glow(Palette.WARNING, lerpf(1.0, 2.4, _flash_scale)), tw)
+		var weak_color := Color(LightKit.glow(UiStyle.color(&"accent"), lerpf(1.0, 2.4, _flash_scale)), tw)
 		for dir: Vector2 in [Vector2(1, 1), Vector2(-1, 1), Vector2(1, -1), Vector2(-1, -1)]:
 			var n := dir.normalized()
 			draw_line(p + n * (gap + 1.0), p + n * (gap + WEAK_MARK_END), weak_color, 2.0)

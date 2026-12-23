@@ -38,11 +38,8 @@ func _entry_for(item: ConsumableData) -> InventoryEntry:
 	var entry := InventoryEntry.new()
 	entry.id = item.id
 	entry.title = item.display_name_for(Story.language)
-	entry.accent = item.color
 	entry.icon = ItemIcons.item(item.icon)
 	entry.detail_icon = ItemIcons.item_hd(item.icon)
-	entry.card_icon_scale = 1
-	entry.detail_icon_scale = 3
 	entry.subtitle = Labels.get_text(&"shop_offer") % [item.price, bag.count(item.id), item.max_carry]
 	entry.dimmed = not reason.is_empty()
 	entry.detail_tag = Labels.get_text(&"stock")

@@ -72,17 +72,9 @@ func _ready() -> void:
 	add_child(_row)
 	PromptLayout.add_obstacle(_row, row_world_rect)
 	_label = _row.label
-	_arrow = UiKit.label("", UiKit.FS_CAPTION, Palette.UI_TEXT)
+	_arrow = UiKit.label("", UiKit.FS_CAPTION, UiStyle.color(&"ink"))
 	_arrow.mouse_filter = Control.MOUSE_FILTER_PASS
-	var route_plate := StyleBoxFlat.new()
-	route_plate.bg_color = Color(UiTheme.PANEL_BODY, 0.95)
-	route_plate.border_color = Color(UiStyle.color(&"objective"), 0.65)
-	route_plate.border_width_left = 1
-	route_plate.content_margin_left = 5
-	route_plate.content_margin_right = 5
-	route_plate.content_margin_top = 2
-	route_plate.content_margin_bottom = 2
-	_arrow.add_theme_stylebox_override(&"normal", route_plate)
+	_arrow.add_theme_stylebox_override(&"normal", UiStyle.shade_box(-1.0, Vector4(5, 2, 5, 2)))
 	add_child(_arrow)
 	Story.framing.safe_rect_changed.connect(_layout_framing)
 	_layout_framing(Story.framing.safe_rect())
@@ -97,7 +89,7 @@ func _ready() -> void:
 
 ## 角落版面（NE-512）：任務列貼右上角，右對齊。
 func place_top_right() -> void:
-	_tracker_origin = Vector2(640.0 - FRAMING_MARGIN - 4.0 - TRACKER_WIDTH, 12.0)
+	_tracker_origin = Vector2(640.0 - HudInstruments.MARGIN - TRACKER_WIDTH, 13.0)
 	_row.position = _tracker_origin
 	_layout_framing(Story.framing.safe_rect())
 
@@ -142,7 +134,6 @@ func _process(delta: float) -> void:
 	var target_alpha := 0.0 if yielding else (1.0 if _idle < 5 or not Settings.get_hud_auto_hide() else 0.4)
 	if HudRules.value("objective") == "contextual":
 		target_alpha = 0.0 if yielding or not _contextual_wanted(delta) else 1.0
-		# 從收起到出現：掃描線由左往右拉開（UI_SYSTEM.md 的進場）。
 		if target_alpha > 0.0 and _row.modulate.a <= 0.01:
 			_pulse_row()
 	_row.modulate.a = target_alpha if yielding or Settings.get_reduce_ui_motion() else move_toward(_row.modulate.a, target_alpha, delta / YIELD_FADE)
@@ -261,8 +252,7 @@ func _refresh_target() -> void:
 		if _row.tooltip_text != hover:
 			_row.tooltip_text = hover
 		var category := "pinned" if pinned else str(_target.get("kind", "main"))
-		# 目標與價值用金色，支線用青色（UI_SYSTEM.md 的色彩角色）。
-		_row.set_category(_text(category), UiStyle.color(&"accent") if category == "side" else UiStyle.color(&"objective"))
+		_row.set_category(_text(category))
 
 
 ## Only the contents and accent animate, inside a fixed reading rectangle.
@@ -397,62 +387,37 @@ func _enabled(key: String) -> bool:
 	return raw if raw is bool else true
 
 
-## 任務列（NE-511）：全像儀表框（UiStyle.panel），兩層字——分類、目標一句（NE-512 拿掉沒有資訊的外文小標）；
-## 金色菱形是目標記號。出現時由左往右掃描拉開。
-class ObjectiveRow extends MarginContainer:
+## 任務列（NE-592）：靠右的兩行字，沒有框——目標一句，下面一行小字是分類。目標改變時由暗到亮。
+class ObjectiveRow extends VBoxContainer:
 	var label: Label
 	var _category: Label
-	var _copy: VBoxContainer
-	var _accent := UiStyle.color(&"objective")
 	var reveal := 1.0:
 		set(value):
 			reveal = value
-			if _copy != null:
-				_copy.modulate.a = lerpf(0.65, 1.0, reveal)
-			queue_redraw()
+			label.modulate.a = lerpf(0.4, 1.0, reveal)
 
 	func _init() -> void:
 		mouse_filter = Control.MOUSE_FILTER_PASS
-		add_theme_constant_override(&"margin_left", 19)
-		add_theme_constant_override(&"margin_right", 12)
-		add_theme_constant_override(&"margin_top", 5)
-		add_theme_constant_override(&"margin_bottom", 6)
-		_copy = VBoxContainer.new()
-		_copy.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_copy.add_theme_constant_override(&"separation", 2)
-		add_child(_copy)
-		var header := HBoxContainer.new()
-		header.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		header.add_theme_constant_override(&"separation", 6)
-		_copy.add_child(header)
-		_category = UiKit.label("", UiKit.FS_CAPTION, _accent)
-		_category.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_category.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		header.add_child(_category)
-		label = UiKit.label("", UiKit.FS_BODY, Palette.WHITE)
-		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_theme_constant_override(&"separation", 1)
+		label = UiKit.label("", 12, UiStyle.color(&"ink"), HORIZONTAL_ALIGNMENT_RIGHT)
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		label.max_lines_visible = 3
 		label.add_theme_constant_override(&"line_spacing", -2)  # 兩行是同一個目標，靠近一點
 		label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		_copy.add_child(label)
+		add_child(label)
+		_category = UiKit.caption("", UiStyle.color(&"muted"), HORIZONTAL_ALIGNMENT_RIGHT)
+		add_child(_category)
 
 	func _ready() -> void:
 		resized.connect(queue_redraw)
 		minimum_size_changed.connect(reset_size)
+		label.minimum_size_changed.connect(queue_redraw)
 		reset_size()
 
-
-	func set_category(title: String, accent: Color) -> void:
-		if _category.text != title:
-			_category.text = title
-		if _accent != accent:
-			_accent = accent
-			_category.add_theme_color_override(&"font_color", _accent)
-			queue_redraw()
+	func set_category(title: String) -> void:
+		_category.text = title
 
 	func _draw() -> void:
-		UiStyle.panel(self, Rect2(Vector2.ZERO, size), &"objective" if _accent == UiStyle.color(&"objective") else &"accent", 1.0, false, lerpf(0.0, 1.0, reveal) if reveal < 1.0 else 1.0)
-		var center := Vector2(9.5, _category.get_parent().position.y + _copy.position.y + _category.size.y * 0.5)
-		var mark := PackedVector2Array([center + Vector2(0, -3), center + Vector2(3, 0), center + Vector2(0, 3), center + Vector2(-3, 0)])
-		draw_colored_polygon(mark, Color(_accent, reveal))
+		# 暗暈只襯在有字的那一段。
+		var width := minf(size.x, label.get_theme_font(&"font").get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, label.get_theme_font_size(&"font_size")).x)
+		UiStyle.shade(self, Rect2(size.x - width, 0, width, size.y))

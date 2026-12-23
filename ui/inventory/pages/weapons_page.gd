@@ -1,6 +1,6 @@
 class_name WeaponsPage
 extends CardListPage
-## 武器與彈藥：每個武器欄一張卡片（像素圖示、彈匣／備彈、類型），可直接設為手上武器。
+## 武器與彈藥：每個武器欄一列（名稱、彈匣、備彈），可直接設為手上武器。
 
 
 func tab_title() -> String:
@@ -33,33 +33,29 @@ func _entry_for_slot(loadout: Loadout, slot: int) -> InventoryEntry:
 	var entry := InventoryEntry.new()
 	var weapon := loadout.weapon_in(slot)
 	entry.id = StringName("slot_%d" % slot)
-	entry.card_icon_scale = 1
-	entry.detail_icon_scale = 2
 	if weapon == null:
-		# 空欄位只留編號（卡片左邊）；說明放在 Hover 一句話。
-		entry.accent = Palette.UI_MUTED
+		entry.title = Labels.get_text(&"weapon_slot_number") % (slot + 1)
 		entry.dimmed = true
 		entry.hint = Labels.get_text(&"weapon_slot_help") % Loadout.slot_limit()
-		entry.detail_tag = Labels.get_text(&"weapon_slot_number") % (slot + 1)
 		entry.detail_body = entry.hint
 		return entry
 	var is_active := slot == loadout.active_slot
 	entry.title = weapon.display_name_for(Story.language)
-	entry.accent = weapon.color
 	entry.icon = ItemIcons.for_weapon(weapon)
 	entry.detail_icon = ItemIcons.for_weapon_hd(weapon)
-	entry.ammo_icon = AmmoIcons.for_weapon(weapon)
-	var kind := _kind_text(weapon)
-	var ammo := _ammo_text(loadout, slot, weapon)
-	entry.subtitle = kind if ammo.is_empty() else "%s　%s" % [ammo, kind]
+	if weapon.has_magazine():
+		var reserve := loadout.reserve_in(slot)
+		entry.amount = str(loadout.mag_in(slot))
+		entry.amount_side = "∞" if reserve < 0 else str(reserve)
+	elif not weapon.is_melee():
+		entry.amount = "∞"
 	if is_active:
 		entry.badge = Labels.get_text(&"weapon_active_badge")
-		entry.badge_color = Palette.CYAN
-	entry.detail_tag = Labels.get_text(&"weapon_slot_kind") % [kind, slot + 1]
+	entry.detail_tag = _kind_text(weapon)
 	entry.detail_stats = _stats(loadout, slot, weapon)
 	entry.detail_body = weapon.description_for(Story.language)
 	entry.hint = entry.detail_body
-	# 拿在手上的武器只由清單上的「手上」標籤表示；沒有可做的動作就不顯示按鈕。
+	# 拿在手上的武器只由清單上的「手上」表示，沒有可做的動作。
 	if is_active:
 		return entry
 	entry.action_label = Labels.get_text(&"weapon_equip")
@@ -97,15 +93,6 @@ func _melee_stats(loadout: Loadout, slot: int, weapon: WeaponData) -> PackedStri
 	else:
 		lines.append(Labels.get_text(&"weapon_no_charge"))
 	return lines
-
-
-func _ammo_text(loadout: Loadout, slot: int, weapon: WeaponData) -> String:
-	if weapon.is_melee() and not weapon.has_magazine():
-		return ""
-	if not weapon.has_magazine():
-		return Labels.get_text(&"weapon_ammo_infinite")
-	var reserve := loadout.reserve_in(slot)
-	return "%d／%s" % [loadout.mag_in(slot), "∞" if reserve < 0 else str(reserve)]
 
 
 func _kind_text(weapon: WeaponData) -> String:

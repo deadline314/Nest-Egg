@@ -18,17 +18,17 @@ func _ready() -> void:
 	theme = UiKit.theme()
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var shade := ColorRect.new()
-	shade.color = Color(Palette.BG_FAR, 0.82)
+	shade.color = Color(UiStyle.color(&"panel"), 0.82)
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(shade)
 	var center := CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
-	var panel := UiPanel.new(copy("遊戲已暫停", "ゲームは一時停止中です", "Game paused"), Palette.WARNING)
+	var panel := UiPanel.new(copy("遊戲已暫停", "ゲームは一時停止中です", "Game paused"), UiStyle.color(&"accent"))
 	panel.custom_minimum_size.x = 380
 	center.add_child(panel)
-	_title = UiKit.heavy(UiKit.label(copy("手把已斷線", "接続が切れました", "Controller disconnected"), UiKit.FS_TITLE, Palette.UI_TEXT)) as Label
+	_title = UiKit.heavy(UiKit.label(copy("手把已斷線", "接続が切れました", "Controller disconnected"), UiKit.FS_TITLE, UiStyle.color(&"ink"))) as Label
 	_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	panel.body.add_child(_title)
 	_message = UiKit.label(copy("重新接上手把，或改用鍵盤與滑鼠。", "コントローラーを再接続するか、キーボードとマウスを使ってください。", "Reconnect your controller, or use keyboard and mouse."), UiKit.FS_BODY)
@@ -42,7 +42,7 @@ func _ready() -> void:
 	panel.body.add_child(resume_button)
 	for direction in [&"focus_neighbor_left", &"focus_neighbor_right", &"focus_neighbor_top", &"focus_neighbor_bottom", &"focus_next", &"focus_previous"]:
 		resume_button.set(direction, resume_button.get_path())
-	_legend = UiKit.label("", UiKit.FS_BODY, Palette.UI_MUTED, HORIZONTAL_ALIGNMENT_CENTER)
+	_legend = UiKit.label("", UiKit.FS_BODY, UiStyle.color(&"muted"), HORIZONTAL_ALIGNMENT_CENTER)
 	_legend.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	panel.body.add_child(_legend)
 	InputBindings.bindings_changed.connect(_refresh_legend)

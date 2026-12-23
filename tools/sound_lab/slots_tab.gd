@@ -173,7 +173,7 @@ func _build_replace_pane(parent: Control) -> void:
 	_build_details()
 	_planned_row = HBoxContainer.new()
 	parent.add_child(_planned_row)
-	_planned_label = SoundLabTheme.paragraph("", UiStyle.color(&"objective"))
+	_planned_label = SoundLabTheme.paragraph("", UiStyle.color(&"accent"))
 	_planned_row.add_child(_planned_label)
 	_planned_row.add_child(SoundLabTheme.button("取消挑選", func() -> void: _write_planned(PackedStringArray()), "清掉這個位置挑好的素材", SoundLabTheme.QUIET))
 	_picks = HBoxContainer.new()
@@ -410,7 +410,7 @@ func _show_versions(preferred := NOW) -> void:
 	versions.append({"id": NOW, "title": "現在", "role": &"accent", "note": _assets_note(current) if not current.is_empty() else "程式合成的退路音", "tip": _assets_tip(current),
 		"streams": lab.slot_streams(slot), "volume_db": level, "bus": bus})
 	var tried := PackedStringArray([_trying]) if not _trying.is_empty() else (lab.doc.planned(_selected_slot) if list.is_pending(_selected_slot) else PackedStringArray())
-	versions.append({"id": TRY, "title": "備選", "role": &"objective", "note": _assets_note(tried), "tip": _assets_tip(tried),
+	versions.append({"id": TRY, "title": "備選", "role": &"accent", "note": _assets_note(tried), "tip": _assets_tip(tried),
 		"streams": _previews(tried), "volume_db": level, "bus": bus})
 	deck.set_versions(versions, preferred)
 

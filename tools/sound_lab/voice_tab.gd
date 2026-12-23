@@ -59,7 +59,7 @@ func _ready() -> void:
 	_speaker = _heading("")
 	column.add_child(_speaker)
 	_tone = Label.new()
-	_tone.add_theme_color_override(&"font_color", Palette.UI_MUTED)
+	_tone.add_theme_color_override(&"font_color", UiStyle.color(&"muted"))
 	column.add_child(_tone)
 	_text = RevealLabel.make(14)
 	# 實驗室不縮放畫面，字級直接用像素。

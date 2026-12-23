@@ -150,13 +150,8 @@ static func _test_stage_ui(suite: TestSuite) -> void:
 	movie._isolate_ui_lighting(movie._root)
 	var dialogue := movie._dialogue
 	dialogue.layout_safe_rect(Rect2(0, 0, 640, 360))
-	var card := dialogue._panel.get_theme_stylebox(&"panel") as ChamferBox
-	var portrait_card := (dialogue._frame.get_child(0) as Panel).get_theme_stylebox(&"panel") as ChamferBox
-	suite.check(card != null and card.fill == UiTheme.PANEL_BODY and card.corners == (ChamferBox.Corner.TR | ChamferBox.Corner.BL)
-			and card.bracket.a == 0.0 and card.scanlines == 0.0,
-			"cinematic dialogue shares the solid world conversation surface")
-	suite.check(portrait_card != null and portrait_card.rail.a == 0.0 and dialogue._panel.get_rect().encloses(dialogue._frame.get_rect()),
-			"the portrait backing stays contained inside the cinematic dialogue card")
+	suite.check(dialogue._panel.get_theme_stylebox(&"panel") is StyleBoxTexture and dialogue._panel.get_rect().encloses(dialogue._frame.get_rect()),
+			"cinematic dialogue is text on a soft shade with the portrait inside it")
 	var old_scale := Settings.get_ui_text_scale()
 	var old_motion := Settings.get_reduce_ui_motion()
 	Settings.set_ui_text_scale(1.2)

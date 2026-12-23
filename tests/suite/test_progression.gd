@@ -683,7 +683,7 @@ func _test_upgrades_page() -> void:
 	check(Progression.has_upgrade(rifle, MAG_ID) and Progression.credits == 500 - _upgrade(MAG_ID).cost, "the page charged the price")
 	check(player.loadout.weapon_in(player.loadout.find_slot(rifle.id)).magazine_size > 30, "the player's weapon is upgraded immediately")
 	entries = page._build_entries()
-	check(entries[mag_index].subtitle == "已改裝" and not entries[mag_index].action_enabled and entries[mag_index].badge == "已改裝", "an owned upgrade is marked and locked")
+	check(entries[mag_index].subtitle == "已改裝" and not entries[mag_index].action_enabled, "an owned upgrade is marked and locked")
 	check(page.tab_tooltip().contains("¥"), "tab tooltip shows the credits")
 	var cushion := Progression.find_arm_shield_part(&"cushion_pad")
 	var before := page._arm_preview(cushion, false)

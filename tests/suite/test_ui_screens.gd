@@ -25,7 +25,7 @@ func run() -> void:
 	await _test_pause_retry_copy()
 	await _test_pause_settings_overlay()
 	await _test_main_menu_overlays()
-	await _test_collage_motion()
+	await _test_menu_rows()
 	await _test_difficulty_cards_never_overlap()
 	await _test_chapter_card_under_pause()
 	await _test_fullscreen_setting()
@@ -108,8 +108,8 @@ func _test_title_mixed_input() -> void:
 	pointer.relative = Vector2(10, 2)
 	runner.get_viewport().push_input(pointer, true)
 	await frames(2)
-	check(menu._hint.text == hovered.tooltip_text and menu._start_button.has_focus(),
-		"the pointer reads an option without stealing keyboard focus")
+	check(menu._hint.text == hovered.tooltip_text and hovered.has_focus(),
+		"the pointer selects the option it is on, so only one row is inverted")
 	var keyboard := InputEventKey.new()
 	keyboard.keycode = KEY_UP
 	keyboard.physical_keycode = KEY_UP
@@ -117,7 +117,7 @@ func _test_title_mixed_input() -> void:
 	runner.get_viewport().push_input(keyboard, true)
 	await frames(2)
 	check(menu._start_button.has_focus() and menu._hint.text == menu._start_button.tooltip_text,
-		"keyboard input clears stale hover even when focus is already at the top")
+		"the keyboard moves on from the row the pointer selected")
 	keyboard = keyboard.duplicate()
 	keyboard.pressed = false
 	runner.get_viewport().push_input(keyboard, true)
@@ -126,14 +126,15 @@ func _test_title_mixed_input() -> void:
 	pointer.global_position = pointer.position
 	runner.get_viewport().push_input(pointer, true)
 	await frames(2)
-	check(menu._hint.text == hovered.tooltip_text, "moving within the same row restores the pointer preview")
+	check(menu._hint.text == hovered.tooltip_text, "moving within the same row selects it again")
+	menu._start_button.grab_focus()
+	check(menu._hint.text == menu._start_button.tooltip_text, "the description follows the selected row")
 	var confirm := InputEventJoypadButton.new()
 	confirm.device = 999
 	confirm.button_index = JOY_BUTTON_A
 	confirm.pressed = true
 	runner.get_viewport().push_input(confirm, true)
 	await frames(2)
-	check(menu._hint.text == menu._start_button.tooltip_text, "controller press restores the actual focus description")
 	confirm = confirm.duplicate()
 	confirm.pressed = false
 	runner.get_viewport().push_input(confirm, true)
@@ -163,9 +164,6 @@ func _test_title_language() -> void:
 		runner.add_child(menu)
 		await frames(4)
 		menu._start_button.grab_focus()
-		var start_tag := menu._start_button as TagButton
-		check(start_tag != null and is_equal_approx(start_tag.active_amount(), 1.0) and is_zero_approx(start_tag.current_tilt()),
-				"reduced motion straightens the focused tag at once")
 		check(menu._hint.get_global_rect().end.y <= menu._menu_legend.get_global_rect().position.y,
 				"at 120 percent with Continue, focus help has its own row " + entry[0])
 		var dev := menu._dev_button
@@ -916,73 +914,42 @@ func _test_overwrite_prompt_language() -> void:
 	Story.language = previous_language
 
 
-## 選單項目（NE-403 → NE-512 新語言）：所有動畫 300 毫秒內完成；連續快速操作以最後一次為準、不殘留半透明；
-## 不傾斜、不晃、不呼吸；「減少動態」直接到位；點擊範圍跟著畫面上的斜切形狀；待機時沒有任何項目在動。
-func _test_collage_motion() -> void:
+## 選單（NE-592）：第一項字最大；選到的那一列整列反白，滑鼠指到就移過去，畫面上只有一列反白；進場在 300 毫秒內完成。
+func _test_menu_rows() -> void:
 	var limit := 0.3
 	for count in [1, 2, 5, 6, 9]:
-		check(UiStyle.stagger_step(count) * (count - 1) + TagButton.intro_time() <= limit + 0.0001, "a row of %d items finishes coming in within 300 ms" % count)
-	check(UiStyle.duration("move") + 0.04 <= limit and UiStyle.duration("snap") <= limit and TagButton.PRESS_DOWN + TagButton.PRESS_UP <= limit and InventoryScreen.CREDITS_ROLL <= limit and TagButton.SWING_TIME <= limit, "title plates, selection, press, tab swings and number rolls each finish within 300 ms")
+		check(UiStyle.stagger_step(count) * (count - 1) + UiStyle.duration("move") <= limit + 0.0001, "a row of %d items finishes coming in within 300 ms" % count)
+	check(UiStyle.duration("enter") <= 0.12 and InventoryScreen.CREDITS_ROLL <= limit, "a category name draws itself within 120 ms and number rolls within 300 ms")
 	var previous_motion := Settings.get_reduce_ui_motion()
 	Settings.set_reduce_ui_motion(false)
 	var menu := MainMenu.new()
 	runner.add_child(menu)
 	await runner.get_tree().create_timer(0.5).timeout
-	var tags := menu._tags
-	check(tags.size() >= 4, "the main menu builds its options as tags (%d)" % tags.size())
-	for tag in tags:
-		check(is_zero_approx(tag.rotation) and is_zero_approx(tag.current_tilt()) and is_equal_approx(tag.modulate.a, 1.0),
-				"%s: the option stays level and is fully shown after the intro" % tag.text)
-	# 主要動作的項目最大，其他選項各有自己的色彩角色；焦點順序照清單。
-	var hero_area := tags[0].size.x * tags[0].size.y
-	var styles := {}
-	for i in tags.size():
-		styles[tags[i].style] = true
-		if i > 0:
-			check(hero_area >= 2.5 * tags[i].size.x * tags[i].size.y, "the main action is at least 2.5 times the area of %s" % tags[i].text)
-		var below := tags[mini(i + 1, tags.size() - 1)]
-		check(tags[i].get_node(tags[i].focus_neighbor_bottom) == below and tags[i].get_node(tags[i].focus_next) == below, "focus moves down the list in order (%d)" % i)
-	check(tags[0].style == &"ticket" and styles.size() == tags.size(), "each option has its own role, the main action is the ticket (%s)" % [styles.keys()])
-	check(tags[tags.size() - 1].style == &"seal" and tags[tags.size() - 1].role_color() == UiStyle.color(&"danger"), "only Quit uses the danger colour")
-	# 連按：同一格裡焦點連跳三次，最後停在第四張。
-	tags[1].grab_focus()
-	tags[2].grab_focus()
-	tags[3].grab_focus()
-	await runner.get_tree().create_timer(0.35).timeout
-	for i in tags.size():
-		var expected := 1.0 if i == 3 else 0.0
-		check(is_equal_approx(tags[i].active_amount(), expected), "after rapid moves only the last focused tag is filled (%d: %.2f)" % [i, tags[i].active_amount()])
-	check(tags[3].z_index > tags[0].z_index and is_equal_approx(tags[3].scale.x, 1.0), "the focused option comes to the front without growing")
-	check(tags[3].get_theme_color(&"font_focus_color") == UiStyle.color(&"panel"), "the focused option's text turns dark over the filled block")
-	# 待機：沒有任何項目在跑動畫（不呼吸）。
-	var idle_quiet := true
-	for i in tags.size():
-		idle_quiet = idle_quiet and (tags[i]._active_tween == null or not tags[i]._active_tween.is_running()) and tags[i]._breath_tween == null
-	check(idle_quiet, "no option animates while the menu idles")
-	# 點擊範圍跟著斜切的形狀：切掉的角不算，正中間算。
-	var shape := tags[0].shape_points()
-	check(tags[0]._has_point(tags[0].size * 0.5) and not tags[0]._has_point(Vector2(tags[0].size.x - 2.5, 2.5)), "a tag only takes clicks inside its drawn shape")
-	check(shape.size() >= 6, "the tag outline is chamfered, not a plain rectangle (%d points)" % shape.size())
+	var rows := menu._tags
+	check(rows.size() >= 4 and rows.all(func(row: UiButton) -> bool: return is_equal_approx(row.modulate.a, 1.0)), "every option is fully shown after the intro (%d)" % rows.size())
+	for i in rows.size():
+		var below := rows[mini(i + 1, rows.size() - 1)]
+		check(rows[i].get_node(rows[i].focus_neighbor_bottom) == below and rows[i].get_node(rows[i].focus_next) == below, "focus moves down the list in order (%d)" % i)
+		check(i == 0 or rows[0].size.y > rows[i].size.y, "the main action is larger than %s" % rows[i].text)
+	rows[1].grab_focus()
+	rows[3].mouse_entered.emit()
+	check(rows[3].has_focus() and not rows[1].has_focus(), "the pointer moves the one inverted row")
 	menu.queue_free()
 	await frames(2)
-	# 減少動態：焦點一到就轉正，開場直接顯示。
 	Settings.set_reduce_ui_motion(true)
 	menu = MainMenu.new()
 	runner.add_child(menu)
 	await frames(3)
-	menu._tags[2].grab_focus()
-	check(is_equal_approx(menu._tags[2].active_amount(), 1.0) and is_equal_approx(menu._tags[0].modulate.a, 1.0) and menu._tags[2]._breath_tween == null, "reduced motion straightens at once, shows everything and does not breathe")
+	check(is_equal_approx(menu._tags[0].modulate.a, 1.0), "reduced motion shows everything at once")
 	menu.queue_free()
 	await frames(2)
-	# 背包卡片：點擊範圍跟著當票的形狀（右邊撕線的凹處不算），沒選到的卡片不逐格重畫。
 	var card := ItemCard.new()
 	runner.add_child(card)
 	var entry := InventoryEntry.new()
 	entry.title = "test"
 	card.setup(entry, 0)
 	await frames(2)
-	check(card._has_point(ItemCard.CARD_SIZE * 0.5) and not card._has_point(Vector2(ItemCard.CARD_SIZE.x - 3.0, 3.0)), "an item card only takes clicks inside its chamfered shape")
-	check(not card.is_processing(), "an unselected item card does not redraw every frame")
+	check(not card.is_processing(), "an item row does not redraw every frame")
 	card.queue_free()
 	Settings.set_reduce_ui_motion(previous_motion)
 	await frames(2)

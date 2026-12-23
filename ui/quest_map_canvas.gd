@@ -13,16 +13,16 @@ signal connection_selected(path: String, landing: StringName)
 ## 每次重建標記之後發出（畫面用來更新探索百分比等統計）。
 signal refreshed
 const SYMBOLS := {"player": "▲", "exit": "↔", "checkpoint": "◆", "shop": "＄", "pickup": "＋", "goal": "◎", "gate": "▣"}
-const COLORS := {"player": Palette.CYAN, "exit": Palette.UI_TEXT, "checkpoint": Palette.UI_TEXT, "shop": Palette.UI_TEXT, "pickup": Palette.CYAN, "goal": Palette.WARNING, "gate": Palette.DANGER}
-const WORLD_OPEN := Color(Palette.CYAN_DIM, 0.95)
-const WORLD_BLOCKED := Color(Palette.DANGER, 0.9)
-const WORLD_UNKNOWN := Color(Palette.UI_LINE_OFF, 0.9)
-const WORLD_BREAK_BG := Color(0.01, 0.03, 0.05)
+static var COLORS := {"player": UiStyle.color(&"accent"), "exit": UiStyle.color(&"ink"), "checkpoint": UiStyle.color(&"ink"), "shop": UiStyle.color(&"ink"), "pickup": UiStyle.color(&"accent"), "goal": UiStyle.color(&"accent"), "gate": UiStyle.color(&"danger")}
+static var WORLD_OPEN := Color(UiStyle.color(&"line"), 0.95)
+static var WORLD_BLOCKED := Color(UiStyle.color(&"danger"), 0.9)
+static var WORLD_UNKNOWN := Color(Color(UiStyle.color(&"line"), 0.5), 0.9)
+static var WORLD_BREAK_BG := UiStyle.color(&"panel").darkened(0.5)
 ## 區域地形由亮到暗：能站的面、牆與天花板的邊、牆和平台的本體、走過的空處；沒去過的地方不畫。
-const STAND := Color(0.62, 0.95, 1.0)
-const EDGE := Color(0.24, 0.6, 0.68)
-const ROCK := Color(0.09, 0.27, 0.33)
-const SEEN := Color(0.37, 0.84, 0.93, 0.012)
+static var STAND := UiStyle.color(&"ink")
+static var EDGE := UiStyle.color(&"line")
+static var ROCK := UiStyle.color(&"line").darkened(0.62)
+static var SEEN := Color(UiStyle.color(&"accent"), 0.012)
 ## 地形貼圖每格的像素數：邊線佔一像素，本體才看得出是一整塊。
 const CELL_PX := 4
 const PAD := 10.0
@@ -211,17 +211,17 @@ func _region_map() -> void:
 		var point: Vector2 = _map_rect.position + marker["position"] / layout.tile_size * factor
 		var text := maps.marker_text(marker, flags, language)
 		var symbol := str(SYMBOLS.get(kind, "·"))
-		var color: Color = COLORS.get(kind, Palette.CYAN)
+		var color: Color = COLORS.get(kind, UiStyle.color(&"accent"))
 		if kind == "checkpoint":
 			var position: Vector2 = marker["position"]
 			if latest_checkpoint_position.distance_squared_to(position) < 1.0:
 				text = _text(["最後一次備份在這裡。", "最後にここでバックアップしました。", "Your latest backup is here."])
-				color = Palette.CYAN
+				color = UiStyle.color(&"accent")
 			elif state.used_checkpoint(path, position, layout.tile_size):
 				text = _text(["你曾在這裡備份。", "ここでバックアップしたことがあります。", "You backed up here before."])
 			else:
 				symbol = "◇"
-				color = Palette.UI_MUTED
+				color = UiStyle.color(&"muted")
 		elif kind == "gate":
 			var resource := marker["resource"] as MechanismData
 			var open: bool = world.get("gate@%d,%d" % [cell.x, cell.y], resource.arena_gate) == true
@@ -261,17 +261,17 @@ func _region_map() -> void:
 	if path == player_path:
 		var point := _map_rect.position + player_position / layout.tile_size * factor
 		if _view.grow(1).has_point(point):
-			_button("marker:player", "▲", _text(["你在這裡。", "ここが現在地です。", "Your current position."]), _player_marker_point(point), MARKER, Palette.CYAN)
+			_button("marker:player", "▲", _text(["你在這裡。", "ここが現在地です。", "Your current position."]), _player_marker_point(point), MARKER, UiStyle.color(&"accent"))
 	if goal.get("level", "") == path:
 		var cell: Array = goal.get("cell", [0, 0])
 		var point := _map_rect.position + Vector2(cell[0] + 0.5, cell[1] + 1.0) * factor
 		if _view.grow(1).has_point(point):
 			var text := _text(["現在要去這裡。", "追跡中の目標はここです。", "Go here for the tracked step."]) if goal_name.is_empty() else goal_name
-			var marker := _button("marker:goal", "◎", text, point, MARKER, UiStyle.color(&"objective"))
+			var marker := _button("marker:goal", "◎", text, point, MARKER, UiStyle.color(&"accent"))
 			if not goal_name.is_empty():
 				marker.pressed.connect(marker_selected.emit.bind(text))
 		else:
-			_edge_label(point, _text(["◎ 目標", "◎ 目標", "◎ Goal"]), UiStyle.color(&"objective"))
+			_edge_label(point, _text(["◎ 目標", "◎ 目標", "◎ Goal"]), UiStyle.color(&"accent"))
 
 
 ## Keep the player marker next to the entrance when both occupy the same cells.
@@ -487,7 +487,7 @@ func _world_map() -> void:
 			else _text(["還沒去過的區域。", "まだ行っていないエリアです。", "An area you haven't reached."])
 		if activated_here:
 			tooltip += _text([" 復原點已啟用，不能傳送。", " 復帰地点は有効です。転送はできません。", " Checkpoint active. No fast travel."])
-		var accent := UiStyle.color(&"objective") if target else Palette.CYAN if current or known else Palette.UI_MUTED
+		var accent := UiStyle.color(&"accent") if target or current or known else UiStyle.color(&"muted")
 		if _wrap_names and UiKit.font().get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.caption_size()).x + 26.0 > node.x:
 			label = label.replace("（", "\n（")  # 要折行時折在括號前，不把括號裡的字拆開
 		var button := _button("area:" + level_path, label, tooltip, centers[level_path], node, accent)
@@ -733,27 +733,18 @@ func _clear_direction(level_path: String, edge: Dictionary) -> Vector2i:
 
 
 func _world_node_style(button: Button, current: bool, target: bool, known: bool) -> void:
-	# 和其他面板同一種切角框。所在區域用亮框與 ▲ 標出，不整格塗亮（避免成為全畫面最亮的一塊）。
-	var edge := UiStyle.color(&"objective") if target else Palette.CYAN if current else Color(Palette.CYAN_DIM, 0.8) if known else Palette.UI_LINE_OFF
-	# 底色不透明：連線畫在節點底下，半透明會讓虛線隱約穿過區域名稱。
-	var fill := Color(0.05, 0.13, 0.16) if current else Color(0.04, 0.07, 0.1)
-	var normal := ChamferBox.make(fill, edge, 5, 2 if current or target else 1).margins(18, 2, 6, 2)
-	normal.corners = ChamferBox.Corner.TR | ChamferBox.Corner.BL
-	var focus := ChamferBox.make(Color(0.07, 0.15, 0.19), Palette.WHITE, 5, 2).margins(18, 2, 6, 2)
-	focus.corners = normal.corners
-	for state_name in [&"normal", &"pressed", &"disabled"]:
-		button.add_theme_stylebox_override(state_name, normal)
-	for state_name in [&"hover", &"focus", &"hover_pressed"]:
-		button.add_theme_stylebox_override(state_name, focus)
-	var text := Palette.CYAN if current else UiStyle.color(&"objective") if target else Palette.UI_TEXT if known else Palette.UI_MUTED
-	for color_name in [&"font_color", &"font_pressed_color"]:
-		button.add_theme_color_override(color_name, text)
-	for color_name in [&"font_hover_color", &"font_focus_color", &"font_hover_pressed_color"]:
-		button.add_theme_color_override(color_name, Palette.WHITE)
+	# 沒有框：深底讓連線不會穿過名稱，下緣一條線的亮度表示去過沒有；目標與所在區域是亮綠字。焦點由主題反白。
+	var rest := UiStyle.block(UiStyle.color(&"panel").darkened(0.4), Vector4(18, 2, 6, 2))
+	rest.set_border_width(SIDE_BOTTOM, 2 if current or target else 1)
+	rest.border_color = UiStyle.color(&"accent") if current or target else Color(UiStyle.color(&"line"), 0.9 if known else 0.45)
+	var active := UiStyle.block(UiStyle.color(&"accent"), Vector4(18, 2, 6, 2))
+	for state_name in [&"normal", &"disabled"]:
+		button.add_theme_stylebox_override(state_name, rest)
+	for state_name in [&"hover", &"focus", &"pressed", &"hover_pressed"]:
+		button.add_theme_stylebox_override(state_name, active)
+	button.add_theme_color_override(&"font_color", UiStyle.color(&"accent") if current or target else UiStyle.color(&"ink") if known else UiStyle.color(&"muted"))
 	button.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	UiKit.set_text_role(button, &"caption")
-	if button is UiButton:
-		(button as UiButton).show_marker = false  # 左邊是區域圖示；焦點用白框表示
 
 
 # ---------------------------------------------------------------------------
@@ -763,7 +754,7 @@ func _world_node_style(button: Button, current: bool, target: bool, known: bool)
 func _label(text: String, center: Vector2, color: Color) -> Label:
 	var label := UiKit.caption(text, color)
 	label.add_theme_constant_override(&"outline_size", 3)
-	label.add_theme_color_override(&"font_outline_color", Color(0.01, 0.02, 0.035))
+	label.add_theme_color_override(&"font_outline_color", UiStyle.color(&"panel").darkened(0.5))
 	add_child(label)
 	var dimensions := label.get_minimum_size()
 	label.position = center - Vector2(dimensions.x * 0.5, dimensions.y)
@@ -782,7 +773,7 @@ func _button(key: String, label: String, tip: String, center: Vector2, dimension
 	if dimensions.x < 20:
 		for state_name in ["normal", "hover", "pressed", "focus"]:
 			var style := StyleBoxFlat.new()
-			style.bg_color = Color(0.02, 0.05, 0.08, 0.92)
+			style.bg_color = Color(UiStyle.color(&"panel"), 0.92)
 			style.set_content_margin_all(0)
 			style.set_border_width_all(1 if state_name == "focus" or state_name == "hover" else 0)
 			style.border_color = accent
@@ -833,14 +824,12 @@ func _draw() -> void:
 		draw_line(mid + Vector2(-3.5, 3.5), mid + Vector2(3.5, -3.5), WORLD_BLOCKED, 2.0)
 	if _texture == null:
 		return
-	# 區域外框：未探索的地方只看得到範圍，不洩漏地形與秘密。
-	draw_rect(_map_rect, Color(Palette.CYAN_DIM, 0.35), false, 1)
 	draw_texture_rect(_texture, _map_rect, false)
 	if _overview.has_area():
 		# 整區縮圖與目前視窗框：寬區域一眼看到全貌、主角與目標的相對位置。
-		draw_rect(_overview, Color(0.0, 0.015, 0.03, 0.95))
+		draw_rect(_overview, Color(UiStyle.color(&"panel").darkened(0.5), 0.95))
 		draw_texture_rect(_overview_texture, _overview, false, Color(1, 1, 1, 0.8))
 		var scale_factor := _overview.size / _map_rect.size
 		var visible_map := _view.intersection(_map_rect)
 		var window := Rect2(_overview.position + (visible_map.position - _map_rect.position) * scale_factor, visible_map.size * scale_factor)
-		draw_rect(window, Color(Palette.UI_TEXT, 0.7), false, 1)
+		draw_rect(window, Color(UiStyle.color(&"ink"), 0.7), false, 1)

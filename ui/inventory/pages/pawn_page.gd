@@ -65,7 +65,6 @@ func _redeem_entry(item: ConsumableData) -> InventoryEntry:
 	entry.title = Labels.get_text(&"redeem_title") % item.display_name_for(Story.language)
 	entry.subtitle = Labels.get_text(&"redeem_offer") % [cost, Progression.pawned_count(item.id)]
 	entry.badge = Labels.get_text(&"redeem_ticket")
-	entry.badge_color = Palette.NEON_YELLOW
 	entry.detail_tag = Labels.get_text(&"redeem")
 	entry.detail_stats = PackedStringArray([
 		Labels.get_text(&"redeem_cost") % [cost, Progression.pawn_value(item)],
@@ -82,11 +81,8 @@ func _redeem_entry(item: ConsumableData) -> InventoryEntry:
 func _base_entry(item: ConsumableData) -> InventoryEntry:
 	var entry := InventoryEntry.new()
 	entry.id = item.id
-	entry.accent = item.color
 	entry.icon = ItemIcons.item(item.icon)
 	entry.detail_icon = ItemIcons.item_hd(item.icon)
-	entry.card_icon_scale = 1
-	entry.detail_icon_scale = 3
 	return entry
 
 

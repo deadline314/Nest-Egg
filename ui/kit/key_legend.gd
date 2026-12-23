@@ -1,6 +1,6 @@
 class_name KeyLegend
 extends HBoxContainer
-## 畫面底部的按鍵說明列：每一項是「按鍵帽＋動詞」，按鍵名稱跟著目前的裝置與改鍵（NE-512 一致的按鍵提示）。
+## 畫面底部的按鍵說明列：每一項是「按鍵＋動詞」，按鍵名稱跟著目前的裝置與改鍵（NE-512 一致的按鍵提示）。
 ## 範本沿用 InputBindings.format 的寫法，項目之間用全形空白或兩個以上半形空白分開，例如
 ## "{ui_up}/{ui_down} 選擇　{ui_accept} 確認"；每項第一個空白前是按鍵，後面是動詞。
 ## 按鍵只有一個動作（例如 {ui_cancel} 返回）的項目可以用滑鼠點，等同按下那個鍵；畫面因此不必再放重複的「返回」按鈕。
@@ -91,7 +91,7 @@ func _rebuild() -> void:
 		item.add_theme_constant_override(&"separation", get_theme_constant(&"separation"))
 		item.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var dimmed := raw[0].begins_with(DIM_MARK)
-		item.add_child(keycap(InputBindings.format(raw[0].trim_prefix(DIM_MARK))))
+		item.add_child(Keycap.node(InputBindings.format(raw[0].trim_prefix(DIM_MARK))))
 		if not raw[1].is_empty():
 			var verb := UiKit.label(raw[1], UiKit.FS_CAPTION, UiStyle.color(&"muted"))
 			verb.custom_minimum_size.x = 0
@@ -125,27 +125,15 @@ static func press(action: StringName) -> void:
 		Input.parse_input_event(event)
 
 
-## 和世界提示同樣的按鍵帽（Keycap 的色彩與切角）。
-static func keycap(label: String) -> PanelContainer:
-	var cap := PanelContainer.new()
-	var box := ChamferBox.make(UiStyle.keycap_color("fill"), UiStyle.keycap_color("edge"), int(UiStyle.value("keycap", "cut")))
-	box.corners = ChamferBox.Corner.BR
-	box.margins(4, 0, 4, 0)
-	cap.add_theme_stylebox_override(&"panel", box)
-	cap.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	cap.add_child(UiKit.label(label, UiKit.FS_CAPTION, UiStyle.color(&"ink")))
-	return cap
-
-
-## 單行提示（例如「Enter 繼續」「Escape 跳過」）改成按鍵帽寫法：Label 開頭的按鍵外描切角框（框在字上、不蓋字），
-## 按鍵與動詞之間的空白加寬，框和動詞不相黏。secondary＝次要動作（跳過、離開），框暗一階。
+## 單行提示（例如「Enter 繼續」「Escape 跳過」）：Label 開頭的按鍵畫成反白塊，按鍵與動詞之間的空白加寬，兩者不相黏。
+## secondary＝次要動作（跳過、離開），反白塊暗一階。
 static func attach_key(label: Label, action: StringName, secondary := false) -> void:
 	label.add_theme_font_override(&"font", spaced_font())
-	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER  # 框以 Label 中線置中，字也要置中
-	label.draw.connect(outline_key.bind(label, action, secondary))
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER  # 反白塊以 Label 中線置中，字也要置中
+	label.draw.connect(draw_key.bind(label, action, secondary))
 
 
-## 本文字型加寬空白（按鍵帽和動詞之間留出間隙）；按鍵會變動的提示自己接 draw 時用這個字型。
+## 本文字型加寬空白（按鍵和動詞之間留出間隙）；按鍵會變動的提示自己接 draw 時用這個字型。
 static func spaced_font() -> Font:
 	if _spaced_font == null:
 		_spaced_font = FontVariation.new()
@@ -154,33 +142,26 @@ static func spaced_font() -> Font:
 	return _spaced_font
 
 
-const KEY_GAP := 5
+const KEY_GAP := 6
 static var _spaced_font: FontVariation
 
 
-## 畫按鍵帽外框（接在 Label.draw 上；label 文字要以按鍵名稱開頭）。
-static func outline_key(label: Label, action: StringName, secondary := false) -> void:
+## 把開頭的按鍵蓋成反白塊（接在 Label.draw 上；label 文字要以按鍵名稱開頭）。
+static func draw_key(label: Label, action: StringName, secondary := false) -> void:
 	var key := InputBindings.primary_label(action)
 	if key.is_empty() or not label.text.begins_with(key):
 		return
 	var font := label.get_theme_font(&"font")
-	var size := label.get_theme_font_size(&"font_size")
-	var total := font.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
-	var key_w := font.get_string_size(key, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+	var font_size := label.get_theme_font_size(&"font_size")
 	var x := 0.0
+	var total := font.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
 	match label.horizontal_alignment:
 		HORIZONTAL_ALIGNMENT_RIGHT:
 			x = label.size.x - total
 		HORIZONTAL_ALIGNMENT_CENTER:
 			x = (label.size.x - total) * 0.5
-	var pad := 3.0
-	var h := font.get_height(size) + 2.0
-	var y := (label.size.y - h) * 0.5
-	var left := x - pad
-	var right := x + key_w + pad
-	var cut := 3.0
-	var edge := UiStyle.keycap_color("edge")
-	if secondary:
-		edge.a *= 0.55
-	label.draw_polyline(PackedVector2Array([Vector2(left, y), Vector2(right, y), Vector2(right, y + h - cut),
-			Vector2(right - cut, y + h), Vector2(left, y + h), Vector2(left, y)]), edge, 1.0)
+	var right := x + font.get_string_size(key, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x + 2.0
+	var extent := Keycap.size_of(key)
+	extent.x = maxf(extent.x, right - x + 2.0)
+	extent.y = maxf(extent.y, font.get_height(font_size))
+	Keycap.draw(label, Rect2(Vector2(right - extent.x, (label.size.y - extent.y) * 0.5), extent), key, 1.0, 12.0, UiStyle.color(&"muted") if secondary else UiStyle.color(&"accent"))

@@ -61,7 +61,7 @@ func _ready() -> void:
 		_rect.color = Color.BLACK
 	_layer.add_child(_rect)
 	# 蓋住時的一行字（回溯編號、讀取說明）用畫面標題的字體（NE-422 的字體階層）。
-	_caption = UiKit.styled("", &"title", Palette.UI_TEXT, HORIZONTAL_ALIGNMENT_CENTER)
+	_caption = UiKit.styled("", &"title", UiStyle.color(&"ink"), HORIZONTAL_ALIGNMENT_CENTER)
 	_caption.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_caption.modulate.a = 0.0
@@ -243,7 +243,7 @@ func _configure(kind: Kind, center: Vector2, closing: bool) -> void:
 	_material.set_shader_parameter(&"seed", randf() * 10.0)
 	var tint := Color.WHITE if kind == Kind.FADE_WHITE else Color.BLACK
 	_material.set_shader_parameter(&"tint", tint)
-	_material.set_shader_parameter(&"accent", Palette.MAGENTA if kind == Kind.GLITCH else Palette.CYAN)
+	_material.set_shader_parameter(&"accent", UiStyle.color(&"accent"))
 	var size := _rect.get_viewport_rect().size
 	_material.set_shader_parameter(&"aspect", size.x / maxf(size.y, 1.0))
 

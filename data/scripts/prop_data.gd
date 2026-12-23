@@ -19,6 +19,8 @@ const TEXTURE_SCALE := 4
 @export var layer: Layer = Layer.BACK
 ## 有同名 `_glow.png` 時自動疊上自發光層。
 @export var has_glow: bool = false
+## 圖上有要讀的字（招牌）：按鍵提示讓開，不疊在字上。
+@export var keep_clear: bool = false
 @export var glow_intensity: float = 1.6
 ## 閃爍強度（0 不閃）。
 @export_range(0.0, 1.0) var flicker: float = 0.0

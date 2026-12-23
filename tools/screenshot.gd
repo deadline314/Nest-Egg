@@ -80,6 +80,10 @@ func _ready() -> void:
 			_without_node = arg.trim_prefix("--without=")
 		elif arg == "--gamepad":
 			_gamepad = true
+			# 情境裡模擬的按鍵會把裝置切回鍵盤；每一格都換回手把。
+			get_tree().process_frame.connect(func() -> void:
+				if not InputBindings.using_gamepad:
+					InputBindings._set_device(true, 0))
 		elif arg == "--hurtboxes":
 			Enemy.debug_hurtboxes = true  # 開發檢查：畫出敵人的部位受擊框（黃＝弱點、青＝一般部位）
 		elif arg.begins_with("--text-scale="):
@@ -1357,11 +1361,13 @@ func _run_item_icons() -> void:
 		for cell in 6:
 			var index := page * 6 + cell
 			if index >= keys.size(): break
-			var plate := IconPlate.new()
+			var plate := TextureRect.new()
 			root.add_child(plate)
+			plate.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			plate.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 			plate.position = Vector2(96 + (cell % 3) * 166, 40 + (cell / 3) * 152)
-			plate.size = IconPlate.PLATE_SIZE
-			plate.show_icon(ItemIcons.item_hd(keys[index]), 1, Palette.CYAN, false, true)
+			plate.size = Vector2(96, 96)
+			plate.texture = ItemIcons.item_hd(keys[index])
 			var label := UiKit.label(labels[index], 11)
 			label.position = plate.position + Vector2(0, 108)
 			root.add_child(label)
@@ -2900,7 +2906,7 @@ func _run_fonts() -> void:
 		row.custom_minimum_size = Vector2(QuestGuidance.TRACKER_WIDTH, 0)
 		row.position = Vector2(424, row_top)
 		row.label.text = UiKit.keep_tail(id)
-		row.set_category("主線任務", UiStyle.color(&"objective"))
+		row.set_category("主線任務")
 		level.hud.add_child(row)
 		row_top += 84.0
 	await _wait(0.3)
@@ -3076,10 +3082,6 @@ func _run_ui() -> void:
 		tabs.add_child(tab_page)
 	root.add_child(tabs)
 	tabs.position = Vector2(330, 12)
-	var hint := UiHint.new()
-	root.add_child(hint)
-	hint.set_text("按 E 檢查")
-	hint.position = Vector2(340, 130)
 	var banner := UiBanner.new()
 	root.add_child(banner)
 	banner.position = Vector2(330, 160)

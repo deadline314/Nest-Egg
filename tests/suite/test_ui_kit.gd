@@ -1,6 +1,6 @@
 class_name UiKitSuite
 extends TestSuite
-## 介面共用元件（NE-35）：字體與備援、字級、切角外框、分段條、按鈕、橫幅、主題覆蓋。
+## 介面共用元件（NE-35）：字體與備援、字級、分段條、按鈕、橫幅、主題覆蓋。
 
 
 func run() -> void:
@@ -10,9 +10,8 @@ func run() -> void:
 	_test_small_heavy_text()
 	await _test_kept_tail()
 	await _test_widgets()
-	await _test_item_icon_density()
+	_test_item_icon_density()
 	_test_theme()
-	_test_pixel_geometry()
 	await _test_accessibility()
 
 
@@ -61,7 +60,7 @@ func _test_accessibility() -> void:
 	root.add_child(button)
 	button.grab_focus()
 	await frames(2)
-	check(button._marker == 1.0 and button._marker_tween == null, "減少動態保留靜態焦點提示")
+	check(button.has_focus(), "減少動態時焦點照樣立刻到位")
 	Settings.set_value(Settings.DISPLAY_SECTION, "reduce_ui_motion", "broken")
 	check(not Settings.get_reduce_ui_motion(), "損毀的介面動態設定退回預設")
 	Settings.set_ui_text_scale(previous_scale)
@@ -71,23 +70,14 @@ func _test_accessibility() -> void:
 
 
 func _test_item_icon_density() -> void:
-	var plate := IconPlate.new()
-	runner.add_child(plate)
-	await frames(2)
 	for key in ["med_injector", "shield_cell", "ch1_data_disk", "ch1_grey_cloth", "doc_flyer", "doc_notice", "doc_log", "doc_news", "doc_stub", "credits_small", "credits_large", "boat_coin", "pistol", "mono_dagger"]:
 		var texture := ItemIcons.item_hd(key)
 		check(texture != null and texture.get_size() == Vector2(384,384), "native detail density: " + key)
-		plate.show_icon(texture, 1, Palette.CYAN, false, true)
-		check(plate.display_size() == Vector2(96,96), "HD artwork fits the existing detail plate: " + key)
-	plate.show_icon(ItemIcons.item("med_injector"), 3, Palette.CYAN, false)
-	check(plate.display_size() == Vector2(96,96) and plate.texture_filter == CanvasItem.TEXTURE_FILTER_NEAREST, "legacy fallback keeps its original size and filtering")
 	var rifle := load("res://data/weapons/rifle.tres") as WeaponData
 	check(ItemIcons.for_weapon_hd(null) == null and ItemIcons.for_weapon_hd(rifle) == null, "unsupported details safely use the existing card fallback")
 	for path in ["res://data/weapons/pistol.tres", "res://data/weapons/melee/melee_dagger.tres"]:
 		var weapon := load(path) as WeaponData
 		check(ItemIcons.for_weapon_hd(weapon) != null and ItemIcons.for_weapon(weapon).get_size() == Vector2(32,32), "weapon artwork is connected through weapon data: " + path)
-	plate.queue_free()
-	await frames(2)
 
 
 func _test_font() -> void:
@@ -108,30 +98,17 @@ func _test_font() -> void:
 	check(smooth_base.get_font_name() == "Nest Egg Text TC", "繁中平滑樣式使用 Nest Egg Text TC")
 	for letter in "鷺凜聽擊倉護頭，×":
 		check(smooth_base.has_char(letter.unicode_at(0)), "主要繁中文字形可直接讀取：" + letter)
-	var display := UiKit.special_font(&"display") as FontVariation
-	var numbers := UiKit.special_font(&"readout") as FontVariation
-	check(display.base_font.get_font_name() == "Nest Egg Tech" and numbers.base_font.get_font_name() == "Nest Egg Tech",
-		"外文標題與讀數使用同一家族的方角字型")
-	var sign_face := UiKit.special_font(&"title") as FontVariation
-	check(sign_face.base_font.get_font_name() == "Nest Egg Sign TC", "標題使用招牌字型")
 	for letter in "鷺凜告清值真教":
-		check(smooth_base.has_char(letter.unicode_at(0)) and sign_face.has_char(letter.unicode_at(0)),
-			"原始字型漏掉的常用字已補齊：" + letter)
-	var digits := numbers.get_string_size("0011", HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
-	check(is_equal_approx(digits, numbers.get_string_size("8877", HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x), "數值變動時讀數寬度固定")
+		check(smooth_base.has_char(letter.unicode_at(0)), "原始字型漏掉的常用字已補齊：" + letter)
 	UiKit.set_font_language("ja")
 	var japanese := (font as FontVariation).base_font
 	check(japanese.get_font_name() == "Nest Egg Text JP" and japanese.has_char("撃".unicode_at(0)), "日文使用有在地字形的同一家族")
-	check(UiKit.special_font(&"display") == display and display.base_font.get_fallbacks()[0] == japanese,
-		"切換語言保留已顯示的標題字型物件並同步備援")
 	UiKit.set_font_language("zh")
 	var label := Label.new()
 	label.add_theme_font_override(&"font", UiKit.font())
 	var smooth_width := label.get_theme_font(&"font").get_string_size("水位又上來了", HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_BODY).x
 	Settings.set_ui_font("pixel")
 	check(UiKit.font_style() == "pixel" and (UiKit.font() as FontVariation).base_font != smooth_base, "切到像素字之後底層字型換掉")
-	check(numbers.base_font == display.base_font and display.base_font == (font as FontVariation).base_font,
-		"像素模式保留統一樣式，標題與讀數一同切換")
 	var pixel_width := label.get_theme_font(&"font").get_string_size("水位又上來了", HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_BODY).x
 	check(smooth_width <= pixel_width + 0.01, "平滑字型的中文不比像素字寬（原本排得下的版面不會爆：%.0f vs %.0f）" % [smooth_width, pixel_width])
 	Settings.set_value(Settings.DISPLAY_SECTION, "ui_font", "no_such_style")
@@ -141,8 +118,7 @@ func _test_font() -> void:
 	Settings.reset_display()
 	check(Settings.get_ui_font() == UiKit.DEFAULT_FONT_STYLE, "恢復顯示預設也會把字型改回預設")
 	UiKit.set_font_language(Story.language)
-	check(FileAccess.file_exists("res://art/fonts/OFL-GlowSans.txt") and FileAccess.file_exists("res://art/fonts/OFL-WD-XL-Lubrifont.txt")
-		and FileAccess.file_exists("res://art/fonts/OFL-ChakraPetch.txt"), "字型套件附上開放授權")
+	check(FileAccess.file_exists("res://art/fonts/OFL-GlowSans.txt"), "字型套件附上開放授權")
 
 
 func _test_font_switch_keeps_shaped_glyphs_alive() -> void:
@@ -151,7 +127,6 @@ func _test_font_switch_keeps_shaped_glyphs_alive() -> void:
 	UiKit.set_font_language("ja")
 	var server := TextServerManager.get_primary_interface()
 	var japanese_rid: RID = UiKit.font().get_rids()[0]
-	var display_rid: RID = UiKit.special_font(&"display").get_rids()[0]
 	var shaped := server.create_shaped_text()
 	check(server.shaped_text_add_string(shaped, "任務", [japanese_rid], UiKit.FS_BODY),
 		"以日文字型排版後可保留已在繪製佇列中的字形")
@@ -159,29 +134,27 @@ func _test_font_switch_keeps_shaped_glyphs_alive() -> void:
 
 	UiKit.set_font_language("zh")
 	Settings.set_ui_font("pixel")
-	check(server.has(japanese_rid) and server.has(display_rid),
+	check(server.has(japanese_rid),
 		"切換語言與樣式時保留前一幀仍會使用的字形 RID")
 	check(server.shaped_text_is_ready(shaped), "既有排版在字型切換後仍可繪製")
 
 	Settings.set_ui_font("smooth")
 	UiKit.set_font_language("ja")
-	check(UiKit.font().get_rids()[0] == japanese_rid and UiKit.special_font(&"display").get_rids()[0] == display_rid,
+	check(UiKit.font().get_rids()[0] == japanese_rid,
 		"切回已用過的字型時重用字形快取")
 	server.free_rid(shaped)
 	UiKit.set_font_language(Story.language)
 	Settings.set_ui_font(previous)
 
 
-## 招牌字筆畫密：16 px 以下的標籤改用加粗的內文字，大標題才用招牌字。
+## 短標題用像素字；整句當標題時用加粗的內文字。
 func _test_small_heavy_text() -> void:
-	var small := UiKit.heavy(UiKit.label("圖鑑", UiKit.FS_BODY))
+	var title := UiKit.screen_title("暫停")
 	var heading := UiKit.heavy(UiKit.heading("重新開始區域"))
-	var big := UiKit.heavy(UiKit.label("暫停", UiKit.FS_TITLE))
-	check(small.get_theme_font(&"font") == UiStyle.strong_font() and heading.get_theme_font(&"font") == UiStyle.strong_font()
-		and big.get_theme_font(&"font") != UiStyle.strong_font(), "small labels use the bold body face, titles keep the sign face")
 	var sentence := UiKit.heavy(UiKit.label("轉床費用是 600 信用點。", UiKit.FS_TITLE))
-	check(sentence.get_theme_font(&"font") == UiStyle.strong_font(), "a full sentence used as a title takes the bold body face")
-	for l: Label in [small, heading, big, sentence]:
+	check(title.get_theme_font(&"font") != UiStyle.strong_font() and heading.get_theme_font(&"font") != UiStyle.strong_font()
+		and sentence.get_theme_font(&"font") == UiStyle.strong_font(), "screen titles use the pixel face, sentences the bold body face")
+	for l: Label in [title, heading, sentence]:
 		l.free()
 
 
@@ -222,21 +195,6 @@ func _test_sizes() -> void:
 
 func _test_widgets() -> void:
 	var root := UiKit.full_rect_root(runner)
-	# 切角外框的所有變化都能畫出來（不報錯、尺寸極小時安全略過）。
-	for variant in 5:
-		var box := ChamferBox.make(Palette.UI_PANEL, Palette.CYAN, 4)
-		box.bracket = Palette.CYAN
-		box.scanlines = 0.1
-		box.glow = Color(Palette.CYAN, 0.1)
-		box.dashed = variant == 1
-		box.open_bottom = variant == 2
-		box.corners = ChamferBox.Corner.TOP if variant == 3 else ChamferBox.Corner.ALL
-		var panel := Panel.new()
-		panel.add_theme_stylebox_override(&"panel", box)
-		panel.size = Vector2(2, 2) if variant == 4 else Vector2(80, 30)
-		root.add_child(panel)
-	await frames(2)
-
 	var bar := SegmentBar.new()
 	bar.segments = 10
 	bar.size = Vector2(100, 6)
@@ -299,40 +257,15 @@ func _test_widgets() -> void:
 	InputBindings.set_code(&"interact", 0, original)
 	InputBindings._set_device(old_gamepad, old_device)
 
-	var hint := UiHint.new()
-	root.add_child(hint)
-	hint.set_text("按 E 檢查")
-	hint.pop()
-	await frames(2)
-	check(hint.size.x > 40.0, "提示框依文字決定寬度")
 	root.queue_free()
 	await frames(2)
 
 
 func _test_theme() -> void:
 	var t := UiKit.theme()
-	for state: StringName in [&"normal", &"hover", &"pressed", &"focus", &"disabled"]:
-		check(t.get_stylebox(state, &"Button") is ChamferBox, "按鈕狀態 %s 使用切角外框" % state)
-	check(t.get_stylebox(&"panel", &"TooltipPanel") is ChamferBox, "提示框使用切角外框")
-	check(t.get_stylebox(&"tab_selected", &"TabContainer") is ChamferBox, "頁籤使用切角外框")
+	var row := t.get_stylebox(&"focus", &"Button") as StyleBoxFlat
+	check(row != null and row.bg_color == UiStyle.color(&"accent") and row.get_border_width_min() == 0
+		and t.get_color(&"font_focus_color", &"Button") == UiStyle.color(&"panel"), "選到的一列整列反白：綠底黑字、沒有框")
+	check(t.get_stylebox(&"normal", &"Button") is StyleBoxEmpty, "平常的按鈕只有字")
 	check(t.has_icon(&"checked", &"CheckButton"), "勾選框有圖示")
 	check(t.default_font_size == UiKit.FS_BODY, "預設字級為內文字級")
-	var focus := t.get_stylebox(&"focus", &"Button") as ChamferBox
-	check(is_zero_approx(focus.fill.a), "焦點框不以底色蓋住按鈕的目前狀態")
-
-
-func _test_pixel_geometry() -> void:
-	# 小圖示、窄頁籤及大面板都必須能填色；階梯轉角不能產生退化多邊形。
-	for mask in [ChamferBox.Corner.ALL, ChamferBox.Corner.TOP, ChamferBox.Corner.TL, 0]:
-		for dimensions: Vector2 in [Vector2(4, 4), Vector2(7, 17), Vector2(80, 30)]:
-			var box := ChamferBox.make(Palette.UI_PANEL, Palette.CYAN, 6)
-			box.pixel_corners = true  # 預設改成 45 度斜切（NE-511）；點陣字樣式與像素工具仍可選階梯角
-			box.corners = mask
-			var points := box._outline(Rect2(Vector2(9, 13), dimensions))
-			var axis_aligned := true
-			for i in points.size() - 1:
-				var step := points[i + 1] - points[i]
-				axis_aligned = axis_aligned and (is_zero_approx(step.x) or is_zero_approx(step.y))
-			points.remove_at(points.size() - 1)
-			check(axis_aligned and not Geometry2D.triangulate_polygon(points).is_empty(),
-					"像素面板可填色且保持階梯邊緣：%s／%s" % [mask, dimensions])

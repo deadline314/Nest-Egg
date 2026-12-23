@@ -20,14 +20,14 @@ func _ready() -> void:
 	var shade := ColorRect.new()
 	# An automatic stage may finish before the underlying world has rendered.
 	# Its recovery stays visually stable instead of exposing that stale frame.
-	shade.color = Color(Palette.BG_FAR, 1.0 if presentation in ["event", "pickup"] else 0.88)
+	shade.color = Color(UiStyle.color(&"panel"), 1.0 if presentation in ["event", "pickup"] else 0.88)
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(shade)
 	var center := CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
-	var panel := UiPanel.new(copy("進度保存", "進行状況の保存", "Saving progress"), Palette.WARNING)
+	var panel := UiPanel.new(copy("進度保存", "進行状況の保存", "Saving progress"), UiStyle.color(&"accent"))
 	panel.custom_minimum_size.x = 420
 	center.add_child(panel)
 	_message = UiKit.label("", UiKit.FS_BODY)

@@ -1,6 +1,6 @@
 class_name UiStyleSuite
 extends TestSuite
-## 介面設計語言（NE-511，design/22-living-scenes/UI_SYSTEM.md）：樣式資料與容錯、字對儀表框的對比、最小字級、共用框與按鍵帽。
+## 介面設計語言（NE-592，design/22-living-scenes/UI_SYSTEM.md）：樣式資料與容錯、字的對比、最小字級、像素字的字級與缺字、按鍵、沒有寫死的顏色。
 
 
 func run() -> void:
@@ -8,6 +8,8 @@ func run() -> void:
 	_test_contrast()
 	_test_min_size()
 	_test_cues()
+	_test_pixel_text()
+	_test_no_stray_colors()
 	await _test_drawing()
 
 
@@ -28,22 +30,57 @@ func _test_cues() -> void:
 
 func _test_data() -> void:
 	UiStyle.override({})
-	check(UiStyle.color(&"accent") == Color("35e0ff") and UiStyle.color(&"objective") == Color("f5c84b"), "the style file provides the accent and objective roles")
-	check(UiStyle.value("frame", "cut") > 0.0 and UiStyle.value("frame", "panel_alpha") >= 0.86, "instrument frames are cut and dark enough behind text")
-	UiStyle.override({"colors": {"accent": "not-a-colour", "ink": 7}, "frame": {"cut": -2, "tick": 5}, "_origin": "test_ui_style_bad"})
-	check(UiStyle.color(&"accent") == Color("35e0ff") and UiStyle.color(&"ink") == Color("e8f4f8"), "broken colours fall back to the built-in roles")
-	check(is_equal_approx(UiStyle.value("frame", "cut"), 6.0) and is_equal_approx(UiStyle.value("frame", "tick"), 5.0), "a negative size falls back while valid fields still apply")
+	check(UiStyle.color(&"accent") == Color("a8ffc8") and UiStyle.color(&"danger") == Color("ff3a2f"), "the style file provides the green and the danger red")
+	UiStyle.override({"colors": {"accent": "not-a-colour", "ink": 7}, "shade": {"feather": -2, "alpha": 0.5}, "_origin": "test_ui_style_bad"})
+	check(UiStyle.color(&"accent") == Color("a8ffc8") and UiStyle.color(&"ink") == Color("eafff2"), "broken colours fall back to the built-in roles")
+	check(is_equal_approx(UiStyle.value("shade", "feather"), 14.0) and is_equal_approx(UiStyle.value("shade", "alpha"), 0.5), "a negative size falls back while valid fields still apply")
 	UiStyle.override({})
 
 
-## 文字角色疊在儀表框上、框後面是最亮的場景（純白）時，對比仍至少 4.5:1；危險色只用在記號，不當內文。
+## 字壓在暗暈上、後面是最亮的場景（純白）時，要讀的字對比仍至少 4.5:1；選單的底比較實，次要文字也要過；反白塊上的深色字同樣。
 func _test_contrast() -> void:
-	var under := Typography.blend(UiStyle.color(&"panel"), UiStyle.value("frame", "panel_alpha"), Color.WHITE)
-	for role: StringName in [&"ink", &"muted", &"accent", &"objective"]:
-		var ratio := Typography.contrast_ratio(UiStyle.color(role), under)
-		check(ratio >= 4.5, "%s text on an instrument frame over a white scene has contrast %.2f (at least 4.5)" % [role, ratio])
-	var cap_under := UiStyle.keycap_color("fill")
-	check(Typography.contrast_ratio(UiStyle.color(&"ink"), cap_under) >= 7.0, "keycap labels read clearly on the keycap")
+	var dark := UiStyle.color(&"panel").darkened(0.5)
+	var hud := Typography.blend(dark, UiStyle.value("shade", "alpha"), Color.WHITE)
+	var menu := Typography.blend(dark, UiStyle.value("shade", "menu"), Color.WHITE)
+	for entry: Array in [[&"ink", hud], [&"accent", hud], [&"ink", menu], [&"accent", menu], [&"muted", menu]]:
+		var ratio := Typography.contrast_ratio(UiStyle.color(entry[0]), entry[1])
+		check(ratio >= Typography.MIN_CONTRAST, "%s text over a white scene has contrast %.2f (at least 4.5)" % [entry[0], ratio])
+	check(Typography.contrast_ratio(UiStyle.color(&"panel"), UiStyle.color(&"accent")) >= 7.0, "dark text reads clearly on an inverted row or key")
+
+
+## 像素字：換算成實際畫面像素後一定是 12 的整數倍；有缺字就整串改用內文粗體，不會一串兩種字。
+func _test_pixel_text() -> void:
+	var scale := PixelText._screen_scale()
+	for design in [12, 16, 24, 36, 60, 84]:
+		var face := PixelText.font_at(design) as FontVariation
+		var real := PixelText.size_at(design) * face.variation_transform.x.x * scale
+		check(is_equal_approx(snappedf(real, 12.0), snappedf(real, 0.05)), "pixel text %d lands on whole dots (%.2f real pixels)" % [design, real])
+	check(PixelText.covers("武器 12／60") and PixelText.font_for("武器", 24) == PixelText.font_at(24), "ordinary words use the pixel face")
+	var missing := "武器" + char(0x2A6D6)
+	check(not PixelText.covers(missing) and PixelText.font_for(missing, 24) == UiStyle.strong_font(), "one missing glyph moves the whole string to the body face")
+	var label := UiKit.pixel("武器", 24)
+	runner.add_child(label)
+	label.text = missing
+	PixelText.refit(label)
+	check(label.get_theme_font(&"font") == UiStyle.strong_font(), "a label picks its face again when its text changes")
+	label.queue_free()
+
+
+## 介面的顏色只從樣式檔來。例外：紙張文件、準星、遊戲物件的示意圖本來就不是介面色。
+func _test_no_stray_colors() -> void:
+	var allowed := ["res://ui/kit/ui_style.gd", "res://ui/restoration_record.gd", "res://ui/crosshair.gd"]
+	var literal := RegEx.create_from_string("Color\\(\"#?[0-9a-fA-F]{6,8}\"\\)|Palette\\.")
+	var stray: Array[String] = []
+	var folders: Array[String] = ["res://ui"]
+	while not folders.is_empty():
+		var folder: String = folders.pop_back()
+		for child in DirAccess.get_directories_at(folder):
+			folders.append(folder.path_join(child))
+		for file in DirAccess.get_files_at(folder):
+			var path := folder.path_join(file)
+			if file.ends_with(".gd") and not allowed.has(path) and literal.search(FileAccess.get_file_as_string(path)) != null:
+				stray.append(path)
+	check(stray.is_empty(), "interface colours come from the style file, not from literals: %s" % [stray])
 
 
 ## 最小字級：外文小標與說明小字不小於 9（720p 18 像素）。
@@ -55,8 +92,8 @@ func _test_drawing() -> void:
 	var canvas := _Probe.new()
 	runner.add_child(canvas)
 	await frames(2)
-	check(canvas.drawn, "the shared instrument frame and keycap draw without errors")
-	var size := Keycap.size_of("E", UiKit.font(), UiKit.FS_BODY)
+	check(canvas.drawn, "the shared shade and keycap draw without errors")
+	var size := Keycap.size_of("E")
 	check(size.x >= size.y - 0.01 and size.y > 0.0, "a single-letter keycap is at least square")
 	canvas.queue_free()
 	await frames(1)
@@ -66,6 +103,6 @@ class _Probe extends Control:
 	var drawn := false
 
 	func _draw() -> void:
-		UiStyle.panel(self, Rect2(4, 4, 120, 24), &"objective", 1.0, true, 0.5)
-		Keycap.draw(self, Rect2(4, 40, 16, 14), "E", UiKit.font(), UiKit.FS_BODY)
+		UiStyle.shade(self, Rect2(4, 4, 120, 24))
+		Keycap.draw(self, Rect2(4, 40, 16, 14), "E")
 		drawn = true

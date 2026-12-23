@@ -15,7 +15,7 @@ const KINDS := [
 ]
 
 var kind: StringName = &""
-var color := Palette.UI_TEXT
+var color := UiStyle.color(&"ink")
 
 
 static func kind_for(data: LevelData) -> StringName:

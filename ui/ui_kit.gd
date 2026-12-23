@@ -11,31 +11,19 @@ const FONT_STYLES := {
 const DEFAULT_FONT_STYLE := "smooth"
 const JAPANESE_BODY_PATH := "res://art/fonts/NestEggTextJP-Regular.otf"
 const BODY_FALLBACK_PATH := "res://art/fonts/NotoSansTC-Regular-subset.ttf"
-const SPECIAL_FONT_PATHS := {
-	&"display": "res://art/fonts/NestEggTech-SemiBold.ttf",
-	&"readout": "res://art/fonts/NestEggTech-Medium.ttf",
-	## 標題、選單項目與地名（窄身斜切的招牌字；缺字退回內文字型）。
-	&"title": "res://art/fonts/NestEggSignTC-Regular.otf",
-}
-## 遊戲語言是日文時改用的字型（繁中字型沒有日文字形，例如「横」「麺」）。
-const SPECIAL_FONT_PATHS_JA := {
-	&"title": "res://art/fonts/NestEggSignJP-Regular.otf",
-}
-## 舊名稱：像素字檔（測試與工具引用）。
+## 像素字檔（PixelText 與「像素」內文樣式共用）。
 const FONT_PATH := "res://art/fonts/Cubic_11.ttf"
 ## 系統備援字型（專案字體載入失敗，或遇到字體沒有的字時使用）。
 const FONT_NAMES: Array[String] = [
 	"Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC",
 	"Source Han Sans TC", "Noto Sans CJK JP", "sans-serif",
 ]
-## 字級只用整數倍（像素字體只有整數倍才銳利）。新增畫面只從這三個挑。
+## 內文與標題的設計字級；像素字實際用的字級由 PixelText 換算。新增畫面只從這三個挑。
 const FS_BODY := 11
 const FS_TITLE := 22
 ## 整頁畫面標題的字級（screen_title）。
-const SCREEN_TITLE_SIZE := 24
+const SCREEN_TITLE_SIZE := 36
 const FS_DISPLAY := 33
-## 招牌字的最小設計字級；更小的字用加粗的內文字（UiStyle.strong_font）。
-const SIGN_MIN_SIZE := 17
 const SENTENCE_ENDS := "。！？.!?"
 ## 句尾要黏在一起的字數（含句號）、零寬的不可斷行字元、中日文字與全形標點的起點。
 const TAIL_CHARS := 5
@@ -43,7 +31,7 @@ const WORD_JOINER := "\u2060"
 const CJK_START := 0x2E80
 const BASE_FONT_SIZE := FS_BODY
 ## 版面角色（NE-422）：字體、字級與字距來自共用的字體階層 Typography（data/ui/typography.json）。
-## 說明小字（地點、計數、按鍵提示）用 9、段落標題用 14；像素字體只有 11 的整數倍才銳利，角色字級會取最近的倍數。
+## 說明小字（地點、計數）用 9、段落標題用 14。
 const FS_CAPTION := 9
 const FS_HEADING := 14
 const ROLE_META := &"ui_text_role"
@@ -54,18 +42,15 @@ static var _theme: Theme
 ## 工具與測試用：不為空時強制用這個樣式（不讀也不寫設定檔，截圖比較字型時不會把使用者的設定改掉）。
 static var style_override := ""
 ## 工具用（NE-555 換字型比較）：有填的字型改用這個字檔，可以是專案外的絕對路徑。
-## 鍵是 "zh"（繁中與英文內文）、"ja"（日文內文），或 SPECIAL_FONT_PATHS 的角色名稱（"title"、"display"、"readout"）。
+## 鍵是 "zh"（繁中與英文內文）或 "ja"（日文內文）。
 static var face_override: Dictionary[String, String] = {}
 ## 公開的字型是一層 FontVariation：切換樣式時只換它的 base_font，所有已經拿著它的控制項、繪圖節點立刻跟著換。
 static var _font: FontVariation
-static var _special_fonts: Dictionary[StringName, FontVariation] = {}
 static var _font_language := "zh"
 static var _system_fallback: SystemFont
 # TextServer can still draw glyphs from the previous face after a live switch.
 # Retain the configured faces and fallback chains for the finite set of styles and roles.
 static var _body_fonts: Dictionary[String, Font] = {}
-static var _special_faces: Dictionary[String, FontFile] = {}
-static var _special_variants: Dictionary[Font, Dictionary] = {}
 static var _bundled_fallback: FontFile
 
 
@@ -76,15 +61,9 @@ static func font() -> Font:
 	return _font
 
 
-## 標題與數字沿用同一個可切換的字型物件，既有標籤不必重建。
-static func special_font(role: StringName) -> Font:
-	if not SPECIAL_FONT_PATHS.has(role):
-		return font()
-	if not _special_fonts.has(role):
-		var variant := FontVariation.new()
-		variant.base_font = _special_base(role)
-		_special_fonts[role] = variant
-	return _special_fonts[role]
+## 像素字的字檔（PixelText 用）；載入失敗時退回內文字型。
+static func pixel_face() -> Font:
+	return _load_font("pixel")
 
 
 static func set_font_language(language: String) -> void:
@@ -108,10 +87,8 @@ static func font_style() -> String:
 static func apply_font_style() -> void:
 	font()
 	_font.base_font = _load_font(font_style())
-	for role in _special_fonts:
-		_special_fonts[role].base_font = _special_base(role)
 	UiStyle.strong_font()  # 像素字不加粗
-	# 說明小字依字體樣式換字級（像素字體改用內文字級才銳利）。
+	# 像素樣式的字級要取銳利的倍數。
 	apply_text_scale()
 
 
@@ -152,29 +129,6 @@ static func _smooth_fallback() -> Font:
 	return _bundled_fallback
 
 
-static func _special_base(role: StringName) -> Font:
-	var body := (font() as FontVariation).base_font
-	if font_style() == "pixel":
-		return body
-	var path: String = SPECIAL_FONT_PATHS_JA.get(role, SPECIAL_FONT_PATHS[role]) if _font_language == "ja" else SPECIAL_FONT_PATHS[role]
-	path = face_override.get(String(role), path)
-	var variants: Dictionary = _special_variants.get_or_add(body, {})
-	if variants.has(path):
-		return variants[path]
-	var face := _special_faces.get(path) as FontFile
-	if face == null:
-		face = _load_project_font(path, false)
-		if face == null:
-			push_warning("UiKit: 字型載入失敗（%s），使用內文字型。" % path)
-			return body
-		_special_faces[path] = face
-	var variant := FontVariation.new()
-	variant.base_font = face
-	variant.fallbacks = [body]
-	variants[path] = variant
-	return variant
-
-
 static func _load_project_font(path: String, pixel: bool) -> FontFile:
 	var loaded: Variant = load(path) if ResourceLoader.exists(path) else null
 	var font_file := loaded as FontFile
@@ -209,15 +163,15 @@ static func theme() -> Theme:
 
 
 static func scaled_size(base: int) -> int:
+	if FONT_STYLES[font_style()]["pixel"]:
+		return PixelText.size_at(base)
 	return maxi(1, roundi(float(base) * Settings.get_ui_text_scale()))
 
 
 ## 版面角色目前的實際字級（依字體樣式與文字大小設定）；未知角色用內文字級。
 static func role_size(role: StringName) -> int:
 	var base := Typography.base_size(role)
-	if FONT_STYLES.get(font_style(), {}).get("pixel", false):
-		base = maxi(FS_BODY, roundi(float(base) / FS_BODY) * FS_BODY)
-	return scaled_size(base)
+	return PixelText.size_at(base) if Typography.face(role) == &"pixel" else scaled_size(base)
 
 
 static func caption_size() -> int:
@@ -233,12 +187,19 @@ static func apply_text_scale() -> void:
 	if tree == null:
 		return
 	for node in tree.get_nodes_in_group(TEXT_GROUP):
-		if node is Control and node.has_meta(ROLE_META):
-			(node as Control).add_theme_font_size_override(&"font_size", role_size(node.get_meta(ROLE_META)))
-		elif node is Label and node.has_meta(TEXT_SIZE_META):
-			(node as Label).add_theme_font_size_override(&"font_size", scaled_size(int(node.get_meta(TEXT_SIZE_META))))
-		elif node is CanvasItem:
-			(node as CanvasItem).queue_redraw()
+		_refit_text(node)
+
+
+## 依這個節點登記的方式（像素字、版面角色、一般字級）重設字級；自繪的節點只要重畫。
+static func _refit_text(node: Node) -> void:
+	if node.has_meta(PixelText.META):
+		PixelText.refit(node)
+	elif node is Control and node.has_meta(ROLE_META):
+		(node as Control).add_theme_font_size_override(&"font_size", role_size(node.get_meta(ROLE_META)))
+	elif node is Label and node.has_meta(TEXT_SIZE_META):
+		(node as Label).add_theme_font_size_override(&"font_size", scaled_size(int(node.get_meta(TEXT_SIZE_META))))
+	elif node is CanvasItem:
+		(node as CanvasItem).queue_redraw()
 
 
 static func cinematic_skip_hint(language: String, action: StringName = &"ui_cancel", exits := false) -> String:
@@ -246,7 +207,7 @@ static func cinematic_skip_hint(language: String, action: StringName = &"ui_canc
 	return InputBindings.format("{%s} %s" % [action, copy.get(language, copy["zh"])])
 
 
-static func label(text: String, size := BASE_FONT_SIZE, color := Palette.UI_TEXT,
+static func label(text: String, size := BASE_FONT_SIZE, color := UiStyle.color(&"ink"),
 		align := HORIZONTAL_ALIGNMENT_LEFT) -> Label:
 	var l := Label.new()
 	l.text = text
@@ -255,29 +216,40 @@ static func label(text: String, size := BASE_FONT_SIZE, color := Palette.UI_TEXT
 	l.add_theme_font_size_override(&"font_size", scaled_size(snap_size(size)))
 	l.tree_entered.connect(func() -> void:
 		l.add_to_group(TEXT_GROUP)
-		l.add_theme_font_size_override(&"font_size", scaled_size(int(l.get_meta(TEXT_SIZE_META)))))
+		_refit_text(l))
 	l.add_theme_color_override(&"font_color", color)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return l
 
 
 ## 說明小字標籤：地點、計數、分類標題與按鍵提示這類次要資訊，讓內文與標題拉開層級。
-static func caption(text: String, color := Palette.UI_MUTED, align := HORIZONTAL_ALIGNMENT_LEFT) -> Label:
+static func caption(text: String, color := UiStyle.color(&"muted"), align := HORIZONTAL_ALIGNMENT_LEFT) -> Label:
 	return _role_label(text, &"caption", color, align)
 
 
-## 整頁畫面的標題（NE-512）：粗窄體、比內文大兩級；一頁只有一個。危險或警示畫面才換顏色。
-static func screen_title(text: String, color := Color.TRANSPARENT, align := HORIZONTAL_ALIGNMENT_LEFT) -> Label:
-	var l := label(text, SCREEN_TITLE_SIZE, UiStyle.color(&"ink") if color.a <= 0.0 else color, align)
-	l.add_theme_font_override(&"font", UiStyle.heavy_font_at(scaled_size(SCREEN_TITLE_SIZE)))
+## 整頁畫面的標題：像素大字，一頁只有一個。危險畫面才換顏色。
+static func screen_title(text: String, tint := Color.TRANSPARENT, align := HORIZONTAL_ALIGNMENT_LEFT) -> Label:
+	return pixel(text, SCREEN_TITLE_SIZE, UiStyle.color(&"accent") if tint.a <= 0.0 else tint, align)
+
+
+## 像素字的標籤：大數字、分類名稱、按鍵、人名、武器代號。缺字時整串改用內文粗體。
+static func pixel(text: String, size := BASE_FONT_SIZE, tint := Color.TRANSPARENT, align := HORIZONTAL_ALIGNMENT_LEFT) -> Label:
+	var l := Label.new()
+	l.text = text
+	l.horizontal_alignment = align
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	l.material = UiStyle.scan_material()
+	l.add_theme_color_override(&"font_color", UiStyle.color(&"ink") if tint.a <= 0.0 else tint)
+	PixelText.bind(l, size)
 	return l
 
 
-## 把標籤換成粗窄體（依它現在的字級收字距）：卡片與對話框的標題用，取代舊的標題明體。
-## 小字與完整的句子用內文粗體，招牌字只給短標題。
+## 卡片與對話框的標題：短名稱用像素字，完整的句子用內文粗體。
 static func heavy(l: Label) -> Label:
-	var base: int = Typography.base_size(l.get_meta(ROLE_META)) if l.has_meta(ROLE_META) else l.get_meta(TEXT_SIZE_META, BASE_FONT_SIZE)
-	l.add_theme_font_override(&"font", UiStyle.heavy_font_at(l.get_theme_font_size(&"font_size")) if base >= SIGN_MIN_SIZE and not is_sentence(l.text) else UiStyle.strong_font())
+	if is_sentence(l.text):
+		l.add_theme_font_override(&"font", UiStyle.strong_font())
+	else:
+		PixelText.bind(l, Typography.base_size(l.get_meta(ROLE_META)) if l.has_meta(ROLE_META) else l.get_meta(TEXT_SIZE_META, BASE_FONT_SIZE))
 	return l
 
 
@@ -307,7 +279,7 @@ static func _join_tail(paragraph: String) -> String:
 
 
 ## 段落標題標籤：一頁只給主角（例如選中任務的名稱、目前區域）。
-static func heading(text: String, color := Palette.WHITE, align := HORIZONTAL_ALIGNMENT_LEFT) -> Label:
+static func heading(text: String, color := UiStyle.color(&"ink"), align := HORIZONTAL_ALIGNMENT_LEFT) -> Label:
 	return _role_label(text, &"heading", color, align)
 
 
@@ -322,7 +294,7 @@ static func _role_label(text: String, role: StringName, color: Color, align: Hor
 
 
 ## 依字體階層的角色建立標籤（字體、字級、字距都來自 Typography）。
-static func styled(text: String, role: StringName, color := Palette.UI_TEXT, align := HORIZONTAL_ALIGNMENT_LEFT) -> Label:
+static func styled(text: String, role: StringName, color := UiStyle.color(&"ink"), align := HORIZONTAL_ALIGNMENT_LEFT) -> Label:
 	var l := _role_label(text, role, color, align)
 	apply_role_font(l, role)
 	return l
@@ -342,17 +314,19 @@ static func with_role_font(control: Control, role: StringName) -> Control:
 
 ## 只換字體（不是內文字體的角色才需要覆寫；內文跟著主題換語言）。
 static func apply_role_font(control: Control, role: StringName) -> void:
-	if Typography.face(role) != &"body" or Typography.spacing(role) != 0:
+	if Typography.face(role) == &"pixel":
+		PixelText.bind(control, Typography.base_size(role))
+	elif Typography.face(role) != &"body" or Typography.spacing(role) != 0:
 		control.add_theme_font_override(&"font", Typography.font(role))
 
 
 ## 讓既有控制項（例如小按鈕）使用版面角色字級，並跟著文字大小與字體樣式更新。
 static func set_text_role(control: Control, role: StringName) -> void:
 	control.set_meta(ROLE_META, role)
-	control.add_theme_font_size_override(&"font_size", role_size(role))
+	_refit_text(control)
 	control.tree_entered.connect(func() -> void:
 		control.add_to_group(TEXT_GROUP)
-		control.add_theme_font_size_override(&"font_size", role_size(role)))
+		_refit_text(control))
 
 
 ## 建立按鈕；tooltip 請寫一句重點。選取與確認的音效、動畫由 UiButton 負責。

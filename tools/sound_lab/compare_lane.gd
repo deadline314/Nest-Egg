@@ -7,7 +7,6 @@ signal clicked
 
 const HEIGHT := 58.0
 const TAG_WIDTH := 92.0
-const CUT := 6.0
 const BINS := 180
 
 var title := ""
@@ -51,13 +50,11 @@ func _draw() -> void:
 	var ink := UiStyle.color(&"ink")
 	var muted := UiStyle.color(&"muted")
 	var dark := UiStyle.color(&"panel")
-	var body := PackedVector2Array([Vector2.ZERO, Vector2(size.x - CUT, 0), Vector2(size.x, CUT), size, Vector2(CUT, size.y), Vector2(0, size.y - CUT)])
-	draw_colored_polygon(body, Color("15222b") if active else (Color("111b23") if _hovered else Color("0c141a")))
-	var tag := PackedVector2Array([Vector2.ZERO, Vector2(TAG_WIDTH, 0), Vector2(TAG_WIDTH, size.y), Vector2(CUT, size.y), Vector2(0, size.y - CUT)])
+	draw_rect(Rect2(Vector2.ZERO, size), SoundLabTheme.ROW_SELECTED if active else (SoundLabTheme.ROW_HOVER if _hovered else SoundLabTheme.FIELD))
 	if playing:
-		draw_colored_polygon(tag, tint)
-	draw_rect(Rect2(0, 0, 3, size.y - CUT), tint if active else Color(tint, 0.45))
-	var name_font := UiStyle.heavy_font_at(20)
+		draw_rect(Rect2(0, 0, TAG_WIDTH, size.y), tint)
+	draw_rect(Rect2(0, 0, 3, size.y), tint if active else Color(tint, 0.45))
+	var name_font := UiStyle.strong_font()
 	var small := UiKit.font()
 	draw_string(name_font, Vector2(14, 27), title, HORIZONTAL_ALIGNMENT_LEFT, TAG_WIDTH - 16.0, 20, dark if playing else ink)
 	draw_string(small, Vector2(14, 47), "%.2f 秒" % length_seconds, HORIZONTAL_ALIGNMENT_LEFT, -1, SoundLabTheme.SMALL, dark if playing else muted)
@@ -69,9 +66,7 @@ func _draw() -> void:
 	draw_string(small, Vector2(area.position.x, line_y), _fit(note, small, area.size.x - counter_width - 12.0), HORIZONTAL_ALIGNMENT_LEFT, -1, SoundLabTheme.SMALL, muted)
 	draw_string(small, Vector2(area.end.x - counter_width, line_y), counter, HORIZONTAL_ALIGNMENT_LEFT, -1, SoundLabTheme.SMALL, ink if playing else muted)
 	if active:
-		var edge := body.duplicate()
-		edge.append(body[0])
-		draw_polyline(edge, Color(tint, 0.8), 1.0)
+		draw_rect(Rect2(Vector2.ZERO, size), Color(tint, 0.8), false, 1.0)
 
 
 func _draw_wave(area: Rect2, tint: Color, muted: Color) -> void:

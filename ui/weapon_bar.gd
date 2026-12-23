@@ -36,7 +36,6 @@ var _select_y := 0.0
 var _select_target := 0.0
 var _name_flash := 0.0
 var _select_tween: Tween
-static var _select_box: ChamferBox
 var _announce_slot := -1
 ## 新武器那一列亮起的程度（1 → 0）與提示剩下的秒數。
 var _announce := 0.0
@@ -242,8 +241,8 @@ func is_selection_moving() -> bool:
 
 func _draw() -> void:
 	if _active_slot >= 0:
-		# 手上的武器（NE-511）：儀表框＋四角角標，左緣青色重點邊；選取框在列與列之間滑動。
-		UiStyle.panel(self, Rect2(0.0, _select_y, size.x, ROW_SIZE.y), &"accent", 1.0, true)
+		# 手上的武器：整列反白，在列與列之間滑動。
+		draw_rect(Rect2(0.0, _select_y, size.x, ROW_SIZE.y), UiStyle.color(&"accent"))
 	_draw_announce()
 
 
@@ -256,7 +255,7 @@ func _draw_announce() -> void:
 	if _announce > 0.0:
 		# 「減少動態」時不漸變：整段維持亮起，時間到才收掉。
 		var glow := 1.0 if Settings.get_reduce_ui_motion() else _announce
-		draw_rect(Rect2(0.0, top, size.x, ROW_SIZE.y), Color(Palette.CYAN.lightened(0.4), 0.9 * glow), false, 1.0)
+		draw_rect(Rect2(0.0, top, size.x, ROW_SIZE.y), Color(UiStyle.color(&"accent").lightened(0.4), 0.9 * glow), false, 1.0)
 	if _hint_text.is_empty() or _hint_left <= 0.0:
 		return
 	if _hint_lead > 0.0:
@@ -269,8 +268,7 @@ func _draw_announce() -> void:
 	var box := _hint_rect
 	if not box.has_area():
 		return
-	# 底與外框跟著文字一起淡出（不用共用樣式盒，才能逐格調透明度）。
-	UiStyle.panel(self, box, &"accent", alpha)
+	UiStyle.shade(self, box, alpha)
 	draw_string(font, box.position + Vector2(6.0, 13.0), _hint_text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_BODY, Color(UiStyle.color(&"ink"), alpha))
 
 
@@ -309,10 +307,9 @@ class _Row:
 
 	func _draw() -> void:
 		var font := UiKit.font()
-		var muted := Color(Palette.UI_MUTED, 0.5)
-		# 選取框由武器欄本身畫（會在列與列之間滑動），這裡只畫內容。
-		# 欄號用等寬數字（儀表的刻字）。
-		draw_string(UiKit.special_font(&"readout"), Vector2(6, 13), "%02d" % (slot + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_CAPTION, UiStyle.color(&"accent") if active else muted)
+		var muted := Color(UiStyle.color(&"muted"), 0.5)
+		# 反白由武器欄本身畫（會在列與列之間滑動），這裡只畫內容。
+		PixelText.draw(self, Vector2(6, 13), str(slot + 1), 12, UiStyle.color(&"panel") if active else muted)
 		if weapon == null:
 			draw_string(font, Vector2(24, 13), "—", HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_BODY, muted)
 			return
@@ -323,13 +320,5 @@ class _Row:
 			draw_texture_rect(gun, Rect2(Vector2(20, 2) + fitted.position, fitted.size), false, tint)
 		else:
 			draw_texture_rect(AmmoIcons.for_weapon(weapon, state), Rect2(Vector2(28, 2), AmmoIcons.CELL), false, tint)
-		var color := weapon.color if active else Palette.UI_MUTED
-		if active:
-			var bar := get_parent() as WeaponBar
-			if bar != null and bar._name_flash > 0.0:
-				color = color.lerp(Palette.WHITE, bar._name_flash)
-		var owner_bar := get_parent() as WeaponBar
-		if owner_bar != null and owner_bar._announce_slot == slot and owner_bar._announce > 0.0:
-			color = color.lerp(Palette.WHITE, owner_bar._announce)
 		draw_string(font, Vector2(54, 13), weapon.short_name_for(Story.language),
-				HORIZONTAL_ALIGNMENT_LEFT, 70, UiKit.FS_BODY, color)
+				HORIZONTAL_ALIGNMENT_LEFT, 70, UiKit.FS_BODY, UiStyle.color(&"panel") if active else muted)

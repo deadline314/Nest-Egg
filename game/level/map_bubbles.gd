@@ -23,18 +23,15 @@ const HOLD_PER_CHAR := 0.1
 const HOLD_MAX := 4.2
 const FADE_IN := 0.12
 const FADE_OUT := 0.3
-## 內距、尾巴與圓角是畫面像素。
+## 內距與指向線是畫面像素。
 const PADDING := Vector2(6, 3)
 ## 氣泡底邊離講者腳底的高度（站立的人頭頂上方）。
 const HEAD_HEIGHT := 52.0
 const STACK_GAP := 3.0
 const TAIL := 4.0
 const NAME_GAP := 4.0
-## 樣子（NE-491）：不是黑色方框，是圓角的淡色底；路人閒聊比對主角說的話更小、更窄、更淡（可以不讀；寬度與字級見 WorldText）。
+## 樣子（NE-592）：字後面一片暗暈，一條細線指向講者；路人閒聊比對主角說的話更小、更窄、更淡（可以不讀；寬度與字級見 WorldText）。
 const AMBIENT_ALPHA := 0.72
-const PLATE_COLOR := Color("0a1219")
-const PLATE_ALPHA := 0.82
-const CORNER := 3.0
 ## 氣泡被擠開後離講者頭頂太遠（水平超過這麼多，或掉到頭頂以下）就先不顯示、等有位置再出來，不飛到別的地方。
 const MAX_DRIFT := 56.0
 ## 等位置最多等多久（秒）：路人閒聊超過就安靜結束；對凜說的話等兩倍久後退回避讓後的位置照常顯示。場景不會因為一直沒有位置而卡住。
@@ -527,30 +524,19 @@ func _draw() -> void:
 			continue
 		var ambient := int(bubble.get("voice", 0)) == TextTraffic.Voice.AMBIENT
 		var alpha := _alpha_of(bubble) * (AMBIENT_ALPHA if ambient else 1.0)
-		var color: Color = bubble["color"]
-		var plate := Color(PLATE_COLOR, PLATE_ALPHA * alpha)
 		var unit := float(bubble.get("unit", 1.0))
-		# 尾巴（世界座標，尺寸換成畫面像素）：從最靠近講者的那一邊指向講者頭頂。
-		var head: Vector2 = bubble["pos"] + Vector2(0.0, -HEAD_HEIGHT + 2.0)
-		var tip := Vector2(clampf(head.x, box.position.x + (CORNER + 3.0) * unit, box.end.x - (CORNER + 3.0) * unit), box.end.y)
-		var reach := minf((TAIL + 2.0) * unit, maxf(2.0 * unit, head.y - box.end.y))
-		var point := tip + (head - tip).normalized() * reach if head.distance_to(tip) > 0.5 * unit else tip + Vector2(0, reach)
-		draw_colored_polygon(PackedVector2Array([tip + Vector2(-3.0, -0.5) * unit, tip + Vector2(3.0, -0.5) * unit, point]), plate)
-		# 被擠高或擠到旁邊時，尾巴到講者頭頂之間補一條淡淡的點線，看得出是誰在講。
-		if head.distance_to(point) > 6.0 * unit:
-			var steps := int(head.distance_to(point) / (4.0 * unit))
-			for s in range(1, steps):
-				draw_circle(point.lerp(head, float(s) / float(steps)), 0.8 * unit, Color(color.r, color.g, color.b, 0.55 * alpha))
-		# 底、細軌與文字在畫面像素的座標裡畫（字在螢幕上的大小固定）。
+		# 字與暗暈在畫面像素的座標裡畫（字在螢幕上的大小固定）。
 		draw_set_transform(box.position, 0.0, Vector2.ONE * unit)
-		var local := Rect2(Vector2.ZERO, box.size / unit)
-		_draw_rounded(local, plate)
-		if not ambient:
-			# 對主角說的話：左邊一小段講者顏色的細軌（和地點標示同一種語言），標出是誰在講。
-			draw_rect(Rect2(Vector2(1.5, CORNER), Vector2(1.5, local.size.y - CORNER * 2.0)), Color(color.r, color.g, color.b, 0.9 * alpha))
+		UiStyle.shade(self, Rect2(Vector2.ZERO, box.size / unit), alpha)
+		draw_set_transform_matrix(Transform2D.IDENTITY)
+		# 指向線：從最靠近講者的那一邊到講者頭頂，看得出是誰在講。
+		var head: Vector2 = bubble["pos"] + Vector2(0.0, -HEAD_HEIGHT + 2.0)
+		var tip := Vector2(clampf(head.x, box.position.x + 6.0 * unit, box.end.x - 6.0 * unit), box.end.y)
+		draw_line(tip, head if head.y > tip.y + 2.0 * unit else tip + Vector2(0.0, TAIL * unit), Color(UiStyle.color(&"accent"), 0.7 * alpha), unit)
+		draw_set_transform(box.position, 0.0, Vector2.ONE * unit)
 		var paragraph: TextParagraph = bubble["paragraph"]
-		var origin := PADDING + Vector2(1.5 if not ambient else 0.0, 0.0)
-		var ink := Color(0.94, 0.97, 1.0, alpha)
+		var origin := PADDING
+		var ink := Color(UiStyle.color(&"ink"), alpha)
 		var speech: LineSpeech = bubble.get("speech")
 		if speech != null and speech.delivery != null and not speech.is_text_complete() and bubble.has("glyphs"):
 			_draw_revealing(bubble["glyphs"], speech, origin, ink)
@@ -610,16 +596,6 @@ static func glyph_layout(paragraph: TextParagraph) -> Dictionary:
 	return {"pos": positions, "index": indices, "char": chars, "size": sizes, "font": fonts}
 
 
-## 圓角的底（四個角各用一段弧），不是方框。
-func _draw_rounded(box: Rect2, color: Color) -> void:
-	var r := minf(CORNER, minf(box.size.x, box.size.y) * 0.5)
-	var points := PackedVector2Array()
-	var centers := [Vector2(box.end.x - r, box.position.y + r), Vector2(box.end.x - r, box.end.y - r), Vector2(box.position.x + r, box.end.y - r), Vector2(box.position.x + r, box.position.y + r)]
-	for i in 4:
-		for k in 4:
-			var angle := -PI * 0.5 + PI * 0.5 * (float(i) + float(k) / 3.0)
-			points.append((centers[i] as Vector2) + Vector2(cos(angle), sin(angle)) * r)
-	draw_colored_polygon(points, color)
 
 ## 氣泡是哪一類世界文字：有凜參與的是對她說的話，其餘是路人閒聊。
 static func kind_of(bubble: Dictionary) -> StringName:

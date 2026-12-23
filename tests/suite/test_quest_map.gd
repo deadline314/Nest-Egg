@@ -1870,7 +1870,7 @@ func _test_radio_objective_handoff() -> void:
 func _test_objective_row_fits_text() -> void:
 	var row := QuestGuidance.ObjectiveRow.new()
 	row.custom_minimum_size.x = QuestGuidance.TRACKER_WIDTH
-	row.set_category("主線任務", Palette.CYAN)
+	row.set_category("主線任務")
 	row.label.text = "Follow the marker through the station and look for the maintenance ladder near the loading platform."
 	runner.add_child(row)
 	for frame in 6:

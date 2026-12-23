@@ -8,6 +8,8 @@ extends CanvasLayer
 const WEAPON_BAR_BOTTOM := 348.0
 const ITEMS_ABOVE_BAR := 16.0
 const TOAST_TIME := 2.2
+## 整頁選單打開時由 SceneBackdrop 收起。
+const GROUP := &"hud"
 ## 公告橫幅（區域挑戰、檢查點、警告）平常的位置；通訊框同時在畫面上而且會疊到時，橫幅排到通訊框下方（NE-505）。
 const TOAST_HOME := Vector2(220, 112)
 const TOAST_BELOW_RADIO_GAP := 4.0
@@ -116,6 +118,7 @@ const HINT_ACTIONS := ["move_left", "move_right", "move_down", "jump", "shoot", 
 
 
 func _ready() -> void:
+	add_to_group(GROUP)
 	layer = UiLayers.HUD
 	var root := UiKit.full_rect_root(self)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -130,7 +133,7 @@ func _ready() -> void:
 	_gauges.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(_gauges)
 
-	_lives_label = UiKit.label("", 10, Palette.UI_MUTED)
+	_lives_label = UiKit.label("", 10, UiStyle.color(&"muted"))
 	_lives_label.position = Vector2(12, 6)
 	_lives_label.mouse_filter = Control.MOUSE_FILTER_PASS
 	root.add_child(_lives_label)
@@ -143,7 +146,7 @@ func _ready() -> void:
 
 	vitals_tag = VitalsTag.new()
 	root.add_child(vitals_tag)
-	_items_label = UiKit.label("", 10, Palette.UI_MUTED)
+	_items_label = UiKit.label("", 10, UiStyle.color(&"muted"))
 	_items_label.position = Vector2(12, weapon_bar.position.y - ITEMS_ABOVE_BAR)
 	_items_label.mouse_filter = Control.MOUSE_FILTER_PASS
 	root.add_child(_items_label)
@@ -160,8 +163,7 @@ func _ready() -> void:
 	ammo_tray = AmmoTray.new()
 	add_child(ammo_tray)
 
-	_timer_label = UiKit.label("00:00.00", 11, Palette.UI_MUTED, HORIZONTAL_ALIGNMENT_RIGHT)
-	_timer_label.add_theme_font_override(&"font", UiKit.special_font(&"readout"))
+	_timer_label = UiKit.pixel("00:00.00", 12, UiStyle.color(&"muted"), HORIZONTAL_ALIGNMENT_RIGHT)
 	_timer_label.position = Vector2(528, 8)
 	_timer_label.size = Vector2(100, 16)
 	root.add_child(_timer_label)
@@ -195,11 +197,9 @@ func _ready() -> void:
 	_controls_card.offset_top = -34
 	_controls_card.offset_bottom = -12
 	_controls_card.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	var hint_box := ChamferBox.make(UiTheme.PANEL_BODY, UiTheme.PANEL_EDGE, 3)
-	hint_box.margins(8, 4, 8, 4)
-	_controls_card.add_theme_stylebox_override(&"panel", hint_box)
+	_controls_card.add_theme_stylebox_override(&"panel", UiStyle.shade_box(-1.0, Vector4(8, 4, 8, 4)))
 	_hint_template = _hud_text("quick_controls")
-	_controls = UiKit.label(quick_controls_hint(), UiKit.FS_BODY, Palette.UI_TEXT)
+	_controls = UiKit.label(quick_controls_hint(), UiKit.FS_BODY, UiStyle.color(&"ink"))
 	_controls.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_controls.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_hint_row = HBoxContainer.new()
@@ -296,15 +296,15 @@ func _apply_layout() -> void:
 		PromptLayout.add_obstacle(owner, _instrument_rect.bind(corner))
 	for legacy: CanvasItem in [vitals_tag, ammo_tray]:
 		legacy.visible = false  # 藏起來不畫（透明度 0 仍會每格繪製）；事件與數值照常更新
-	_lives_label.position = Vector2(12, 52)
+	_lives_label.position = Vector2(HudInstruments.MARGIN, 50)
 	_layout_controls()
 	EventBus.weapon_acquired.connect(func(_slot: int, hint: String) -> void:
 		if not hint.is_empty():
 			_show_pickup_notice(InputBindings.format(hint)))
 	# 任務列與通知搬到右上：任務列貼右緣，信用點與拾取紀錄排在它下面。
 	quest_guidance.place_top_right()
-	credits_tag.position = Vector2(640.0 - 12.0 - CreditsTag.SIZE.x, 62)
-	pickup_feed.position = Vector2(640.0 - 12.0 - pickup_feed.size.x, 80)
+	credits_tag.position = Vector2(640.0 - HudInstruments.MARGIN - CreditsTag.SIZE.x, 62)
+	pickup_feed.position = Vector2(640.0 - HudInstruments.MARGIN - pickup_feed.size.x, 82)
 	_timer_label.position = Vector2(270, 8)
 
 
@@ -528,7 +528,7 @@ func _detach_hint_owner() -> void:
 
 
 func _render_hint() -> void:
-	# 只在 cue／綁定變更時建立至多兩個按鍵帽，沒有每影格字串掃描／節點配置。
+	# 只在 cue／綁定變更時建立至多兩個按鍵，沒有每影格字串掃描／節點配置。
 	for cap in _hint_caps:
 		_hint_row.remove_child(cap)
 		cap.queue_free()
@@ -541,14 +541,7 @@ func _render_hint() -> void:
 		if shown.has(action):
 			continue
 		shown[action] = true
-		var cap := PanelContainer.new()
-		cap.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		# 與世界提示同一個按鍵帽（Keycap 的色彩與切角，NE-511）。
-		var box := ChamferBox.make(UiStyle.keycap_color("fill"), UiStyle.keycap_color("edge"), int(UiStyle.value("keycap", "cut")))
-		box.corners = ChamferBox.Corner.BR
-		box.margins(4, 1, 4, 1)
-		cap.add_theme_stylebox_override(&"panel", box)
-		cap.add_child(UiKit.label(InputBindings.primary_label(action), UiKit.FS_BODY, Palette.UI_TEXT))
+		var cap := Keycap.node(InputBindings.primary_label(action))
 		_hint_row.add_child(cap)
 		_hint_row.move_child(cap, _hint_caps.size())
 		_hint_caps.append(cap)
@@ -795,7 +788,8 @@ class _Gauges:
 
 	func _draw_vehicle_and_boss() -> void:
 		if vehicle_visible:
-			draw_rect(Rect2(12, 22, 90, 5), Color(Palette.UI_PANEL, 0.9))
-			draw_rect(Rect2(12, 22, 90 * vehicle_ratio, 5), LightKit.glow(Palette.WARNING, 1.4))
-			draw_rect(Rect2(12, 22, 90, 5), Palette.TERRAIN_TOP, false, 1.0)
-			draw_string(UiKit.font(), Vector2(106, 28), vehicle_label, HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Palette.WARNING)
+			var at := Vector2(HudInstruments.MARGIN, 66)
+			UiStyle.shade(self, Rect2(at, Vector2(140, 10)))
+			draw_rect(Rect2(at + Vector2(0, 4), Vector2(90, 1)), UiStyle.color(&"line"))
+			draw_rect(Rect2(at + Vector2(0, 3), Vector2(90 * vehicle_ratio, 3)), UiStyle.color(&"accent"))
+			draw_string(UiKit.font(), at + Vector2(96, 9), vehicle_label, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_BODY, UiStyle.color(&"ink"))

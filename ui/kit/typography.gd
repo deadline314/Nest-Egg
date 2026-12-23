@@ -1,27 +1,27 @@
 class_name Typography
 extends RefCounted
-## 全遊戲共用的字體階層（NE-422）：每個角色（時刻標題、畫面標題、段落標題、內文、說明小字、外文標籤、數字）的字體、字級與字距。
+## 全遊戲共用的字體階層（NE-422）：每個角色（時刻標題、畫面標題、段落標題、內文、說明小字、短標籤、數字）的字體、字級與字距。
 ## 內容在 data/ui/typography.json；檔案遺失或欄位錯誤時記錄是哪個檔案、哪個角色、哪個欄位，並用內建預設。
 ## 用法：UiKit.styled(text, &"title") 建立標籤，或 UiKit.apply_role(control, &"title") 套到既有控制項；字級會跟著文字大小設定與字體樣式更新。
 ## 規則與每個角色用在哪裡見 design/22-living-scenes/TYPOGRAPHY.md。
 
 const PATH := "res://data/ui/typography.json"
-## 字體來源：title＝招牌字、body＝內文（依語言）、strong＝加粗的內文、label＝外文標籤、numeral＝數字。
-const FACES: Array[StringName] = [&"title", &"body", &"strong", &"label", &"numeral"]
+## 字體來源：pixel＝像素字（PixelText，標題、短標籤與數字）、body＝內文（依語言）、strong＝加粗的內文。
+const FACES: Array[StringName] = [&"pixel", &"body", &"strong"]
 ## 文字對比標準（WCAG AA 小字）：說明小字、外文標籤這類次要文字至少 4.5:1；主要文字要更高一階。
 const MIN_CONTRAST := 4.5
 const MIN_SIZE := 8
 const MAX_SIZE := 160
 const DEFAULTS := {
-	&"hero": {"face": &"title", "size": 104, "spacing": 0},
-	&"display": {"face": &"title", "size": 33, "spacing": 0},
-	&"title": {"face": &"title", "size": 22, "spacing": 0},
+	&"hero": {"face": &"pixel", "size": 96, "spacing": 0},
+	&"display": {"face": &"pixel", "size": 36, "spacing": 0},
+	&"title": {"face": &"pixel", "size": 24, "spacing": 0},
 	&"kicker": {"face": &"strong", "size": 14, "spacing": 8},
 	&"heading": {"face": &"body", "size": 14, "spacing": 0},
 	&"body": {"face": &"body", "size": 11, "spacing": 0},
 	&"caption": {"face": &"body", "size": 9, "spacing": 0},
-	&"label": {"face": &"label", "size": 9, "spacing": 2},
-	&"numeral": {"face": &"numeral", "size": 11, "spacing": 0},
+	&"label": {"face": &"pixel", "size": 12, "spacing": 0},
+	&"numeral": {"face": &"pixel", "size": 12, "spacing": 0},
 }
 
 static var _roles: Dictionary = {}
@@ -54,8 +54,9 @@ static func spacing(role: StringName) -> int:
 
 
 ## 角色的字型：字體樣式或語言切換時，UiKit 換掉底層字型，這裡回傳的物件不用重建。
+## 像素字依視窗大小挑字級，標籤請用 UiKit.styled／apply_role（會跟著更新），自繪請用 PixelText.draw。
 static func font(role: StringName) -> Font:
-	var base := _face_font(face(role))
+	var base := _face_font(role)
 	var gap := spacing(role)
 	if gap == 0:
 		return base
@@ -68,16 +69,12 @@ static func font(role: StringName) -> Font:
 	return variant
 
 
-static func _face_font(name: StringName) -> Font:
-	match name:
-		&"title":
-			return UiKit.special_font(&"title")
+static func _face_font(role: StringName) -> Font:
+	match face(role):
+		&"pixel":
+			return PixelText.font_at(base_size(role))
 		&"strong":
 			return UiStyle.strong_font()
-		&"label":
-			return UiKit.special_font(&"display")
-		&"numeral":
-			return UiKit.special_font(&"readout")
 	return UiKit.font()
 
 

@@ -283,18 +283,18 @@ func _draw() -> void:
 func _draw_plate(width: float, height: float, alpha: float) -> void:
 	var plate := PackedVector2Array([Vector2(3, 0), Vector2(width, 0), Vector2(width - 3, height), Vector2(0, height)])
 	var damage_k := _shake_left / SHAKE_TIME
-	var fill := Color(0.03, 0.05, 0.09, 0.62 * alpha).lerp(Color(0.35, 0.02, 0.06, 0.7 * alpha), damage_k * 0.7)
+	var fill := Color(UiStyle.color(&"panel"), 0.62 * alpha).lerp(Color(UiStyle.color(&"danger").darkened(0.7), 0.7 * alpha), damage_k * 0.7)
 	draw_colored_polygon(plate, fill)
-	var edge := Color(Palette.CYAN_DIM, 0.9 * alpha)
+	var edge := Color(UiStyle.color(&"line"), 0.9 * alpha)
 	if is_low_health():
-		edge = Color(Palette.DANGER, (0.5 + 0.5 * _heartbeat()) * alpha)
+		edge = Color(UiStyle.color(&"danger"), (0.5 + 0.5 * _heartbeat()) * alpha)
 	# 斷開的角框：只畫左上與右下兩個角，像全像投影的取景框。
 	draw_polyline(PackedVector2Array([Vector2(1, 5), Vector2(3, 0), Vector2(10, 0)]), edge, 1.0)
 	draw_polyline(PackedVector2Array([Vector2(width - 10, height), Vector2(width - 3, height), Vector2(width - 1, height - 5)]), edge, 1.0)
 	# 連到頭部的細線（從靠近角色的那一側拉出）。
 	var near_x := width if _side < 0.0 else 0.0
 	# 指向頭部的引線只在背後時畫；移到頭頂時淡出。
-	draw_line(Vector2(near_x, height * 0.5), Vector2(near_x - _side * SIDE_GAP * 0.8, height * 0.5 + 6.0), Color(Palette.CYAN_DIM, 0.6 * alpha * (1.0 - _above)), 1.0)
+	draw_line(Vector2(near_x, height * 0.5), Vector2(near_x - _side * SIDE_GAP * 0.8, height * 0.5 + 6.0), Color(UiStyle.color(&"line"), 0.6 * alpha * (1.0 - _above)), 1.0)
 
 
 func _pip_points(i: int) -> PackedVector2Array:
@@ -305,8 +305,8 @@ func _pip_points(i: int) -> PackedVector2Array:
 
 func _health_color(alpha: float) -> Color:
 	if is_low_health():
-		return Color(LightKit.glow(Palette.DANGER, 1.2 + 0.9 * _heartbeat()), alpha)
-	return Color(LightKit.glow(Palette.CYAN, 1.5), alpha)
+		return Color(LightKit.glow(UiStyle.color(&"danger"), 1.2 + 0.9 * _heartbeat()), alpha)
+	return Color(LightKit.glow(UiStyle.color(&"accent"), 1.5), alpha)
 
 
 func _draw_pip(i: int, alpha: float) -> void:
@@ -321,22 +321,22 @@ func _draw_pip(i: int, alpha: float) -> void:
 			var center := (points[0] + points[2]) * 0.5
 			for j in points.size():
 				points[j] = center + (points[j] - center) * ease(t, 0.4)
-			color = color.lerp(Color(LightKit.glow(Palette.WHITE, 2.2), alpha), 1.0 - t)
+			color = color.lerp(Color(LightKit.glow(UiStyle.color(&"ink"), 2.2), alpha), 1.0 - t)
 		draw_colored_polygon(points, color)
 		return
-	draw_colored_polygon(points, Color(0.1, 0.16, 0.22, 0.75 * alpha))
-	draw_polyline(outline, Color(Palette.CYAN_DIM.lightened(0.25), 0.9 * alpha), 1.0)
+	draw_colored_polygon(points, Color(UiStyle.color(&"panel"), 0.75 * alpha))
+	draw_polyline(outline, Color(UiStyle.color(&"line").lightened(0.25), 0.9 * alpha), 1.0)
 	var lost := _lost_time[i]
 	if lost < 0.0:
 		return
 	if lost < LOST_FLASH:
 		# 殘影：剛損失的格子先亮白。
-		draw_colored_polygon(points, Color(LightKit.glow(Palette.WHITE, 2.4), alpha))
+		draw_colored_polygon(points, Color(LightKit.glow(UiStyle.color(&"ink"), 2.4), alpha))
 		return
 	# 碎裂：三塊碎片往外下方飛散並淡出。
 	var t := (lost - LOST_FLASH) / (LOST_TIME - LOST_FLASH)
 	var center := (points[0] + points[2]) * 0.5
-	var shard_color := Color(LightKit.glow(Palette.DANGER, 1.8), (1.0 - t) * alpha)
+	var shard_color := Color(LightKit.glow(UiStyle.color(&"danger"), 1.8), (1.0 - t) * alpha)
 	for k in 3:
 		var dir := Vector2(-1.0 + k, -1.2 + 0.4 * k).normalized()
 		var p := center + dir * 9.0 * t + Vector2(0, 14.0 * t * t)
@@ -345,33 +345,33 @@ func _draw_pip(i: int, alpha: float) -> void:
 
 func _draw_health_bar(alpha: float) -> void:
 	var rect := Rect2(PAD, PAD, BAR_WIDTH, PIP_H)
-	draw_rect(rect, Color(0.02, 0.03, 0.05, 0.6 * alpha))
+	draw_rect(rect, Color(UiStyle.color(&"panel"), 0.6 * alpha))
 	var ratio := float(health) / float(maxi(1, max_health))
 	draw_rect(Rect2(rect.position, Vector2(rect.size.x * ratio, rect.size.y)), _health_color(alpha))
-	draw_rect(rect, Color(Palette.CYAN_DIM, 0.8 * alpha), false, 1.0)
+	draw_rect(rect, Color(UiStyle.color(&"line"), 0.8 * alpha), false, 1.0)
 
 
 func _draw_guard(alpha: float) -> void:
 	var width := _content_width() - PIP_SKEW
 	var rect := Rect2(PAD, PAD + PIP_H + 3.0, width, GUARD_H)
-	draw_rect(rect, Color(0.02, 0.03, 0.05, 0.75 * alpha))
+	draw_rect(rect, Color(UiStyle.color(&"panel"), 0.75 * alpha))
 	if guard_broken:
 		var flicker := 1.0 if _reduce_effects else 0.55 + 0.45 * signf(sin(_time * 28.0))
-		draw_rect(Rect2(rect.position, Vector2(width * maxf(_guard_shown, 0.04), GUARD_H)), Color(LightKit.glow(Palette.DANGER, 1.6), flicker * alpha))
+		draw_rect(Rect2(rect.position, Vector2(width * maxf(_guard_shown, 0.04), GUARD_H)), Color(LightKit.glow(UiStyle.color(&"danger"), 1.6), flicker * alpha))
 		draw_string(UiKit.font(), Vector2(rect.end.x - 26.0, rect.end.y + 9.0), "BREAK", HORIZONTAL_ALIGNMENT_LEFT, -1, 8,
-				Color(LightKit.glow(Palette.DANGER, 1.4), flicker * alpha))
+				Color(LightKit.glow(UiStyle.color(&"danger"), 1.4), flicker * alpha))
 		return
 	if _guard_ghost > _guard_shown:
-		draw_rect(Rect2(rect.position, Vector2(width * _guard_ghost, GUARD_H)), Color(Palette.WHITE, 0.55 * alpha))
-	var fill := Color(LightKit.glow(Palette.ARMOR, 1.3), alpha)
+		draw_rect(Rect2(rect.position, Vector2(width * _guard_ghost, GUARD_H)), Color(UiStyle.color(&"ink"), 0.55 * alpha))
+	var fill := Color(LightKit.glow(UiStyle.color(&"accent"), 1.3), alpha)
 	draw_rect(Rect2(rect.position, Vector2(width * _guard_shown, GUARD_H)), fill)
 	if _guard_rising:
 		# 回復中：一道亮光沿著能量條掃過。
 		var x := fmod(_time * 50.0, maxf(1.0, width * _guard_shown))
-		draw_rect(Rect2(rect.position + Vector2(x, -0.5), Vector2(3, GUARD_H + 1.0)), Color(LightKit.glow(Palette.WHITE, 2.0), alpha))
+		draw_rect(Rect2(rect.position + Vector2(x, -0.5), Vector2(3, GUARD_H + 1.0)), Color(LightKit.glow(UiStyle.color(&"ink"), 2.0), alpha))
 	if _parry_left > 0.0:
 		var k := _parry_left / PARRY_TIME
-		draw_rect(rect.grow(1.5 * k), Color(LightKit.glow(Palette.CYAN, 2.5), k * alpha))
+		draw_rect(rect.grow(1.5 * k), Color(LightKit.glow(UiStyle.color(&"accent"), 2.5), k * alpha))
 
 
 ## 低血量的心跳節奏（0~1，一下強一下弱）。

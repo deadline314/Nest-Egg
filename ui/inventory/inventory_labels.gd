@@ -2,9 +2,8 @@ extends RefCounted
 ## Backpack and counter navigation labels in the selected game language.
 
 const TEXT := {
-	&"pack_title": ["背包", "所持品", "Inventory"],
 	&"counter_title": ["補給點", "補給所", "Supply counter"],
-	&"credits": ["信用點　¥%d", "クレジット ¥%d", "Credits ¥%d"],
+	&"credits": ["信用點", "クレジット", "Credits"],
 	&"credits_help": ["商店、改裝、義體與典當使用的信用點", "購入、改造、義体、質入れに使うクレジット", "Credits for purchases, upgrades, cyberware and pawning"],
 	# 按鍵列的順序和其他畫面一致：分頁 → 選擇 → 確認 → 返回／關閉（返回固定在最右）。
 	# {confirm} 由目前分頁換成選中項目的動詞（例如「改裝」），沒有動作時整項拿掉。
@@ -14,12 +13,11 @@ const TEXT := {
 	&"shop_pad": ["%s{confirm}　{ui_cancel} 返回", "%s{confirm}　{ui_cancel} 戻る", "%s{confirm}  {ui_cancel} Back"],
 	&"confirm": ["{ui_accept} 確認", "{ui_accept} 決定", "{ui_accept} OK"],
 	&"tabs": ["{inventory_prev_tab}/{inventory_next_tab} 分頁", "{inventory_prev_tab}/{inventory_next_tab} 切替", "{inventory_prev_tab}/{inventory_next_tab} Tabs"],
-	&"weapons": ["武器與彈藥", "武器", "Weapons"],
+	&"weapons": ["武器", "武器", "Weapons"],
 	&"weapons_help": ["查看彈藥並切換攜帶中的武器", "弾薬を確認して所持武器を切り替える", "Check ammo and switch equipped weapons"],
 	&"weapon_empty": ["沒有武器。", "武器がありません。", "No weapons."],
 	&"weapon_slot_help": ["空欄位，最多帶 %d 把武器", "空き枠。武器は%d個まで", "Empty. Carry up to %d weapons"],
 	&"weapon_slot_number": ["欄位 %d", "スロット %d", "Slot %d"],
-	&"weapon_slot_kind": ["%s・欄位 %d", "%s・スロット %d", "%s · Slot %d"],
 	&"weapon_active_badge": ["手上", "装備", "Held"],
 	&"weapon_equip": ["設為手上武器", "装備する", "Equip weapon"],
 	&"weapon_ammo_missing_help": ["彈藥用完了，無法換上", "弾薬がなく、装備できない", "Out of ammo"],
@@ -36,7 +34,6 @@ const TEXT := {
 	&"weapon_charge": ["電量　%d ／ %d（每揮 %d）", "電力 %d/%d（1回%d）", "Charge %d/%d (%d per strike)"],
 	&"weapon_recharge": ["充電　%.1f 秒", "充電 %.1f秒", "Recharge %.1f s"],
 	&"weapon_no_charge": ["電量　不消耗", "電力消費なし", "No charge cost"],
-	&"weapon_ammo_infinite": ["彈藥 ∞", "弾薬 ∞", "Ammo ∞"],
 	&"weapon_melee": ["近戰", "近接", "Melee"],
 	&"weapon_energy": ["能量", "エネルギー", "Energy"],
 	&"weapon_ballistic": ["實彈", "実弾", "Ballistic"],
@@ -110,7 +107,7 @@ const TEXT := {
 	&"story_read_help": ["閱讀完整內容，保留物品", "全文を読む。アイテムは残ります", "Read the full text and keep the item"],
 	&"story_transcript_help": ["查看這段錄音的逐字稿", "録音の文字起こしを読む", "Read the transcript of this recording"],
 	&"story_readonly": ["劇情道具只能查看，不會被消耗", "閲覧のみ。アイテムは残ります", "View this key item without using it"],
-	&"status": ["角色狀態", "状態", "Status"],
+	&"status": ["狀態", "状態", "Status"],
 	&"status_help": ["查看凜的狀態與本輪紀錄", "リンの状態と今回の記録を確認する", "View Rin’s status and run statistics"],
 	&"pawn": ["典當", "質入れ", "Pawn"],
 	&"pawn_help": ["典當補給並加息贖回（目前 ¥%d，當票 %d／%d）", "補給品を質に入れ、利息を払って買い戻す（残高 ¥%d、質札 %d／%d）", "Pawn or redeem supplies with interest (¥%d, %d/%d tickets)"],

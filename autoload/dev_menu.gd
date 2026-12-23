@@ -157,13 +157,13 @@ func _build() -> void:
 		return
 	_root = UiKit.full_rect_root(self)
 	var box := UiKit.centered_panel(_root, 360.0, 0.6)
-	box.add_child(UiKit.label("開發工具", 14, Palette.CYAN))
-	box.add_child(UiKit.label("按 F5 或 Esc 關閉；只有編輯器與除錯版有這個選單", 9, Palette.UI_MUTED))
+	box.add_child(UiKit.label("開發工具", 14, UiStyle.color(&"accent")))
+	box.add_child(UiKit.label("按 F5 或 Esc 關閉；只有編輯器與除錯版有這個選單", 9, UiStyle.color(&"muted")))
 	_list = VBoxContainer.new()
 	_list.add_theme_constant_override(&"separation", 6)
 	box.add_child(_list)
 	for entry in entries:
 		_list.add_child(UiKit.button(str(entry["name"]), choose.bind(entry), str(entry.get("tip", ""))))
 	_list.add_child(UiKit.button(str(BACK_TO_MENU_ENTRY["name"]), choose.bind(BACK_TO_MENU_ENTRY), str(BACK_TO_MENU_ENTRY["tip"])))
-	_status = UiKit.label("", 9, Palette.UI_MUTED)
+	_status = UiKit.label("", 9, UiStyle.color(&"muted"))
 	box.add_child(_status)
