@@ -741,8 +741,8 @@
 		},
 		"res://data/levels/ch1_rooftop.tres": {
 			"layout": "res://data/levels/ch1_rooftop_map.json",
-			"level_sha256": "f2e1aa5c981888782355132f3ee9d3318bbf17aa57437883c5deeeab7d0b7a51",
-			"layout_sha256": "8ae5e6167d62eef80f97f0579e823c5e96acf4a9d3c445293e28e4094dd0b011",
+			"level_sha256": "c04194f967aebc51b94d0013445b4bfb81e509159b4d450be1093751a1c21cf6",
+			"layout_sha256": "fc7258fd38f48cc853a094914a197952bb919961b29ebe986422171ac791cd17",
 			"paths": {
 				"res://art/environment/scene_props/rooftop/rooftop__stairwell_hut.png": true,
 				"res://art/environment/scene_props/rooftop/rooftop__stairwell_hut_n.png": false,
@@ -941,8 +941,8 @@
 		},
 		"res://data/levels/ch1_street.tres": {
 			"layout": "res://data/levels/ch1_street_map.json",
-			"level_sha256": "6e45826e19da874eb00663bfa6e48ddbc19ce4719048b3ce1ebfd9d7b5f70c1f",
-			"layout_sha256": "c5d478b91bb2eeddf9579347ef311db61dc8465d5b62b06a2a80afbfd2e648ac",
+			"level_sha256": "e6876aae247dd5f748c19f55cbeee6dcd0b363f1a71e53cd28e955e67ec24f28",
+			"layout_sha256": "297344133d8f31a6a019118f713ad37e71d71eef92a3dea0017053eec197530b",
 			"paths": {
 				"res://art/environment/scene_props/harbor_street/harbor_street__chained_stall.png": true,
 				"res://art/environment/scene_props/harbor_street/harbor_street__chained_stall_n.png": false,

@@ -60,7 +60,7 @@
 			"height": 56.0,
 			"id": "ch1_rooftop",
 			"layout_path": "res://data/levels/ch1_rooftop_map.json",
-			"sha256": "f2e1aa5c981888782355132f3ee9d3318bbf17aa57437883c5deeeab7d0b7a51",
+			"sha256": "c04194f967aebc51b94d0013445b4bfb81e509159b4d450be1093751a1c21cf6",
 			"tile_size": 16.0
 		},
 		{
@@ -78,7 +78,7 @@
 			"height": 56.0,
 			"id": "ch1_street",
 			"layout_path": "res://data/levels/ch1_street_map.json",
-			"sha256": "6e45826e19da874eb00663bfa6e48ddbc19ce4719048b3ce1ebfd9d7b5f70c1f",
+			"sha256": "e6876aae247dd5f748c19f55cbeee6dcd0b363f1a71e53cd28e955e67ec24f28",
 			"tile_size": 16.0
 		},
 		{

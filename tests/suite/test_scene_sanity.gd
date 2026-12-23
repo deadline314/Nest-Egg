@@ -258,6 +258,12 @@ func _test_ladders() -> void:
 	var hidden := _layout(["....", "....", "####"], Vector2i(0, 1))
 	_spawn(hidden, _portal("hidden", 44, "hut"), Vector2i(2, 1))
 	check(SceneAudit.audit(_data(), hidden).filter(func(i: Dictionary) -> bool: return i["severity"] == SceneAudit.ERROR).is_empty(), "a hidden portal on the ground is fine")
+	# 門要開在牆上（BG-143）：拿掉市集替門排的樓，雨棚上的門後面沒有牆、地面的門站在遠處的樓前。
+	var bare := (load("res://data/levels/ch2_market.tres") as LevelData).duplicate() as LevelData
+	bare.environment = bare.environment.duplicate() as EnvironmentTheme
+	bare.environment.buildings = [] as Array[FacadeBuilding]
+	var bare_codes := _codes(SceneAudit.audit(bare, LevelBuilder.parse(bare)))
+	check(bare_codes.has("door_no_wall") and bare_codes.has("door_far_wall"), "doors without a wall or in front of a far building are reported (%s)" % [bare_codes])
 
 
 # ---------------------------------------------------------------------------

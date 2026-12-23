@@ -459,6 +459,8 @@ def build_glass_edge():
         # 中景（BG-69、BG-71）：靠牆的回收桶、行道樹花台、咖啡棚、販賣機、貨箱、管線、油桶（深色為主），由 Midground 依規則排位置。
         'midground': {'pieces': ['sunlit_district__sorting_bins', 'sunlit_district__street_tree_planter', 'sunlit_district__cafe_awning_set', 'vending_machine', 'crates_stack', 'pipe_vertical', 'barrels'], 'spacing': [50, 120], 'from': 2, 'to': 70},
         'near_foreground': [{'anchor': 'bottom', 'base': ['planter_edge'], 'pieces': ['rose_bush', 'planters'], 'rise': 14, 'spacing': [30, 120], 'scale': [0.6, 1.15], 'from': 0, 'to': 72}, {'anchor': 'top', 'pieces': ['foliage'], 'above': 175, 'spacing': [40, 120], 'from': 4, 'to': 22}, {'anchor': 'top', 'pieces': ['lanterns'], 'above': 175, 'spacing': [110, 260], 'from': 24, 'to': 72}]}
+    # 四扇玻璃門開在正常大小的玻璃帷幕樓上（BG-143）：邊緣電梯、住宅內區、展示接待與候梯迴廊各在自己的樓裡，中間照舊露出遠處的樓。
+    a.buildings = [(0, 'street_glass', '01', [], '01'), (40, 'street_glass', '101', [], '010'), (56, 'street_glass', '1010', [], '0100')]
     a.features = {'landmark': '地上的光斑（x=20）與觀景框（x=30）', 'secret': '觀景框的塔頂花園遠景（可選）'}
     return a
 
@@ -563,6 +565,8 @@ def build_plaza():
     a.lamp(30, 28)
     # 路線檢查不會模擬升降梯：把升降台整段行程宣告成「升降梯在動時站得上去」的支撐。
     a.route_platform('maintenance_lift', (69, 71, 29, 35), mechanism='plaza_maintenance_lift')
+    # 回當舖的貨梯門開在一棟正常大小的水泥機房上（BG-143）：原本門框立在遠處的樓前面，後面沒有牆。
+    a.buildings = [(0, 'street_dock', '32', ['01'], '01')]
     a.features.update(vertical='廣場地面、纜輪維修道與高處三層', reward='纜輪上方第 15 列信用點：空中再躍',
                       loop='纜輪維修道從左側踏台上去、越過貨梯後落到高架維修盒')
     return a

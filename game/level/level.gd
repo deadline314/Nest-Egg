@@ -1149,7 +1149,7 @@ func _spawn_key_light() -> void:
 	_world.add_child(key)
 	_lighting.key_light = key
 	# 立面的窗光往主光色靠，只留少數原色當點綴（BG-69）。一棟一棟排好的區域（BG-114）窗光的顏色已經成組，不再改。
-	if is_instance_valid(_back_wall) and (data.environment == null or data.environment.buildings.is_empty()):
+	if is_instance_valid(_back_wall) and (data.environment == null or not data.environment.is_arranged(_layout.width)):
 		_back_wall.tint_windows(key_data.color, WINDOW_KEY_MIX)
 
 

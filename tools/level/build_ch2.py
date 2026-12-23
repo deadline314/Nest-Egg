@@ -570,6 +570,8 @@ def build_market_gate():
     # 不被記名（NE-583）：看到第一個聯絡員之前先說他在做什麼；第二個聯絡員前面有一只丟得出去的木箱。
     a.trigger(27, 'ch2_b_caller_seen')
     a.put(63, 35, '%')
+    # 家屬出口開在帳房那棟紅磚樓的後牆上（BG-143）：帳房裡面也是暗紅磚；原本門框立在遠處的店屋前面。
+    a.buildings = [(104, 'street_brick', '133', ['010'], '011')]
     a.features.update(loop='上層攤道往左接回港區街道的雨棚', reward='上層攤道上方第 21 列信用點：空中再躍',
                       vertical='地面、上層攤道與高處三層')
     return a
@@ -580,6 +582,10 @@ def build_market():
     a.backdrop = MARKET_BACKDROP
     a.daytime = True
     a.prop('rooftop__stairwell_hut', 126, y=23)
+    # 三扇門都開在正常大小的樓上（BG-143）：阿梨家那棟窄樓從地面蓋過雨棚，後樓外梯的門在一樓、後窗的門在雨棚那一層；
+    # 旁邊矮一截的老公寓頂著雨棚，橋梯的門開在它的一樓。其他攤子後面照舊是隔著霧的店屋。
+    a.buildings = [(112, 'street_slate', '13', ['01', '12', '02'], '01'),
+                   (120, 'street_flat', '356', ['045'], '011')]
     # 跟著收帳人走一圈（NE-587）：每一攤旁邊都能爬回雨棚上。
     for x in (62, 80, 106):
         a.platform(x, x + 3, 32)

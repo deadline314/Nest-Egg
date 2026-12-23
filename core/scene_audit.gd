@@ -60,6 +60,7 @@ static func audit(data: LevelData, layout: LevelLayout) -> Array[Dictionary]:
 		_check_standing(data, layout, "hint", hint["position"], Vector2(12.0, 16.0), true, issues)
 	for point in layout.health_pickups:
 		_check_standing(data, layout, "health", point, Vector2(12.0, 12.0), false, issues)
+	_check_doors(data, layout, issues)
 	_check_props(data, layout, issues)
 	_check_decor(data, layout, issues)
 	_check_reachability(data, layout, issues)
@@ -411,6 +412,31 @@ static func _check_props(data: LevelData, layout: LevelLayout, issues: Array[Dic
 		# allow_overlap：看過畫面確認是景深（物件在牆後、吊掛在天花板上、貼著高牆）的擺設，不再警告。
 		if buried > PROP_OVERLAP_TOLERANCE and not bool(entry.get("allow_overlap", false)):
 			_add(issues, WARN, "prop_buried", where, "擺設 %s 有 %.0f 像素陷進實心地形" % [entry["id"], buried])
+
+
+## 畫出來的門要開在牆上（BG-143）：門後整塊都要有牆，室外的還要是門放得進一樓的樓；不能獨自立在天空或遠處的小樓前面。
+static func _check_doors(data: LevelData, layout: LevelLayout, issues: Array[Dictionary]) -> void:
+	if data.environment == null:
+		return
+	var walls: BackWallGeometry = null
+	for spawn in layout.spawns:
+		var portal := spawn["resource"] as PortalData
+		if portal == null or portal.style != "door":
+			continue
+		if walls == null:
+			walls = BackWallGeometry.new()
+			walls.setup(layout, hash(data.id), data.environment)
+		var feet: Vector2 = spawn["position"]
+		var where := "%s %s" % [data.id, _cell_text(spawn["cell"])]
+		if not walls.covers(Rect2(feet.x - portal.width * 0.5, feet.y - portal.height, portal.width, portal.height)):
+			_add(issues, ERROR, "door_no_wall", where, "門 %s 後面沒有牆，看起來獨自立著：接到樓上，或改用畫了門的小屋（style hidden）" % portal.id)
+			continue
+		for x: float in [feet.x - portal.width * 0.5, feet.x + portal.width * 0.5 - 1.0]:
+			var column := clampi(int(x / (BackWallGeometry.PANEL_TILES * layout.tile_size)), 0, walls.columns - 1)
+			var parts: Array = walls.modules[column] if walls.outdoor[column] == 1 and walls.modules[column] != null else []
+			if not parts.is_empty() and (parts[0]["rect"] as Rect2).size.y < portal.height:
+				_add(issues, ERROR, "door_far_wall", where, "門 %s 後面的樓一樓只有 %d 像素高，是遠處的樓：在區域的 buildings 排一棟正常大小的樓" % [portal.id, (parts[0]["rect"] as Rect2).size.y])
+				break
 
 
 static func _check_decor(data: LevelData, layout: LevelLayout, issues: Array[Dictionary]) -> void:

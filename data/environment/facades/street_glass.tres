@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FacadeData" format=3]
+
+[ext_resource type="Script" path="res://data/scripts/facade_data.gd" id="1_h6sku"]
+
+[resource]
+script = ExtResource("1_h6sku")
+id = &"street_glass"
+display_name = "晴岸的玻璃帷幕樓（正常大小，門開在上面）"
+ground = PackedStringArray("res://art/environment/facades/street_glass_g0.png", "res://art/environment/facades/street_glass_g1.png")
+body = PackedStringArray("res://art/environment/facades/street_glass_b0.png", "res://art/environment/facades/street_glass_b1.png")
+cap = PackedStringArray("res://art/environment/facades/street_glass_cap0.png", "res://art/environment/facades/street_glass_cap1.png")
+light_color = Color(1, 0.72, 0.35, 1)
+ground_height = 88.0
+body_height = 72.0
+cap_height = 24.0

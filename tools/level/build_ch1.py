@@ -2035,6 +2035,8 @@ def build_rooftop():
     # 現在凜站的這一層後緣是一道到腰的紅磚女兒牆；原本那些縮小的樓退到牆後，讀成隔一條街的樓：一樓的小店與門沉在女兒牆下面看不到，
     # 只露出上面幾層（原本的老公寓與磚造舊樓的窗），樓與樓之間露出天空。屋頂上只有盡頭一間凜用得到大小的紅磚水箱房，門上一盞燈。
     # 對街的公寓最下面一層是素面磚（被女兒牆擋住的樓層），窗從凜的頭頂以上才開始，不會像貼地的兩層小樓。
+    # 維修出口的門開在樓梯間小屋上，架子接到右邊的牆（BG-143）：原本只有一扇門框立在半空，後面是天空。
+    area.prop('rooftop__stairwell_hut', 64, y=31, dx=3)
     area.buildings = list(ROOFTOP_BUILDINGS)   # 第二章的屋頂茶座是同一個屋頂，共用這一排
     return area
 
@@ -2102,6 +2104,7 @@ def build_street():
     area.prop('cables_hang', 189, y=49, dy=-6, support='wall')                       # 倉庫門燈的電線
     # 高處往倉庫維修道的門開在樓梯間上（BG-140）：原本只有一扇門框立在半空，後面是天空。門畫在擺設裡，出入口不另外畫門。
     area.prop('rooftop__stairwell_hut', 120, y=15, dx=3)
+    area.prop('rooftop__stairwell_hut', 44, y=15, dx=3)    # 往屋頂維修道的門也一樣（BG-143）
     # 近前景（BG-68）：走道外緣的鐵網欄杆（只露出小腿高，戰鬥範圍更矮），上緣的吊纜與燈籠串（戰鬥範圍不放）。
     # 夜裡霧色比天空亮，立面霧只加一點（BG-69）。
     area.map_extra = {'facade_haze': 0.1, 'midground': {'pieces': ['vending_machine', 'trash_can', 'crates_stack', 'barrels'], 'from': 36, 'to': 206,

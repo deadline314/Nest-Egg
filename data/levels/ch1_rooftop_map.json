@@ -91,7 +91,7 @@
       ".....................#",
       ".....................#",
       "................↧....#",
-      "..........========...#",
+      "..........===========#",
       ".....................#",
       ".....................#",
       "....======...........#",
@@ -126,7 +126,8 @@
     {"id": "rooftop__torn_umbrella_tea", "x": 38, "ground": false, "y": 49, "dy": 0.0},
     {"id": "rooftop__folding_chairs_boxes", "x": 42, "ground": false, "y": 49, "dy": 0.0},
     {"id": "rooftop__clothesline", "x": 48, "ground": false, "y": 49, "dy": 0.0},
-    {"id": "rooftop__rope_coil_hook", "x": 22, "ground": false, "y": 49, "dy": 0.0}
+    {"id": "rooftop__rope_coil_hook", "x": 22, "ground": false, "y": 49, "dy": 0.0},
+    {"id": "rooftop__stairwell_hut", "x": 64, "y": 31, "dx": 3}
   ],
   "layout_revision": 2,
   "legacy_layout": {"revision": 1, "cell_offset": [0, 32], "cells": {"20,17": [31, 43]}},

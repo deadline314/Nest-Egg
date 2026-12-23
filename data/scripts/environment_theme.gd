@@ -36,6 +36,14 @@ func zone_at(tile: int) -> EnvZone:
 	return result
 
 
+## 這一區寬 width 格，是不是整區都照設計一棟一棟排好（只替幾扇門蓋樓的不算）。
+func is_arranged(width: int) -> bool:
+	var arranged := 0
+	for building in buildings:
+		arranged += building.ground.size() * BackWallGeometry.PANEL_TILES if building != null else 0
+	return arranged >= width
+
+
 ## 蓋在指定欄的樓；沒有排到回傳 null（照原本的規則）。
 func building_at(tile: int) -> FacadeBuilding:
 	for building in buildings:

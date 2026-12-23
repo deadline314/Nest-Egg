@@ -249,6 +249,7 @@
         {
           "level": "ch1_street",
           "id": "street_roof",
+          "style": "hidden",
           "cell": [
             46,
             15
@@ -619,7 +620,7 @@
           ],
           [
             60,
-            67,
+            70,
             32
           ]
         ]
@@ -629,6 +630,7 @@
         {
           "level": "ch1_rooftop",
           "id": "roof_maintenance",
+          "style": "hidden",
           "cell": [
             66,
             31

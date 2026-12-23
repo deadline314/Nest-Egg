@@ -3804,6 +3804,95 @@
    ],
    "texture_scale": 4,
    "map_scale": 1
+  },
+  {
+   "id": "street_glass",
+   "light_chance": 0,
+   "light_colors": [
+    [
+     1.0,
+     0.8,
+     0.52
+    ]
+   ],
+   "heights": {
+    "ground": 88,
+    "body": 72,
+    "cap": 24
+   },
+   "pal": {
+    "base": "#1c222e",
+    "light": "#4a586e",
+    "dark": "#10141c",
+    "mortar": "#0c1017",
+    "tones": [
+     "#1c222e",
+     "#202735",
+     "#181d28"
+    ],
+    "frame": "#343c49",
+    "frame_light": "#76849a",
+    "glass": "#0d111a",
+    "glass_light": "#34415a",
+    "metal": "#465060",
+    "metal_dark": "#2a303b",
+    "accent": "#a6742e",
+    "accent2": "#2c6e86"
+   },
+   "wall": {
+    "kind": "curtain",
+    "cols": 2,
+    "rows": 2
+   },
+   "ground": [
+    {
+     "items": []
+    },
+    {
+     "items": [
+      {
+       "t": "window",
+       "cx": 32,
+       "w": 40,
+       "h": 54,
+       "y": 14,
+       "lit": 1,
+       "gain": 0.55
+      }
+     ]
+    }
+   ],
+   "body": [
+    {
+     "items": []
+    },
+    {
+     "items": [
+      {
+       "t": "window",
+       "cx": 32,
+       "w": 40,
+       "h": 40,
+       "y": 16
+      }
+     ]
+    }
+   ],
+   "cap": [
+    {
+     "clutter": []
+    },
+    {
+     "clutter": [
+      {
+       "t": "pipe",
+       "x": 18
+      }
+     ]
+    }
+   ],
+   "texture_scale": 4,
+   "map_scale": 1
   }
  ]
 }
