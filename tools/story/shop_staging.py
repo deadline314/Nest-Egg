@@ -177,19 +177,19 @@ def prologue_shop(say, wait, fade):
         _move("k", K_PEEK_X, 0.6),  # 櫃台後探頭看本子
         {"do": "face", "id": "k", "dir": 1},
         {"do": "pose", "id": "k", "pose": "idle", "loop": "wipe_hands"},
-        say("old_k", "妳又在算晴岸那間房子喔。去那裡光是電梯就要換兩趟。"),
+        say("old_k", "妳又在算晴岸那間房子的錢喔。那麼遠，電梯就要換兩次。"),
         *write_in_notebook(RIN_COUNTER_X, PEN_STROKES[::-1]),
-        say("rin", "四十八萬，我有兩萬七千四了。那裡下午有太陽，你衣服才會乾。"),
-        say("old_k", "我在這裡住得好好的。衣服晾久一點，也是會乾啊。"),
+        say("rin", "要四十八萬，我已經存了兩萬七千四。那裡下午有太陽，你衣服才會乾。"),
+        say("old_k", "我在這裡住得很好啊，衣服多晾幾天就乾了。"),
         *write_in_notebook(RIN_COUNTER_X),
-        say("rin", "你上次曬到太陽是什麼時候？……一成我會照給，你不要把我的保單停掉。"),
+        say("rin", "你有多久沒曬到太陽了？……那一成我會照樣給你，你不要把我的保單停掉。"),
         # 擦手停住：全作第一個伏筆。兩手停在櫃台上方擦到一半的位置約 0.9 秒，不加特寫與音效，再接著擦。
         dict(_reach("k", (K_PEEK_X + 8.2, SHOP_FLOOR - 89.4), time=0.12), wait=False),
         _reach("k", (K_PEEK_X + 4.1, SHOP_FLOOR - 87.6), hand="back", time=0.12),
         wait(0.9),
         dict(_release("k", time=0.3), wait=False),
         _release("k", hand="back", time=0.3),
-        say("old_k", "後面那批靶妳去試一試，試完再來吃飯。"),
+        say("old_k", "後面剛收了一批靶，妳去試試看，試完再來吃飯。"),
         *put_away_notebook(RIN_COUNTER_X),
         fade(1.0, 0.8),
     ]
@@ -214,7 +214,7 @@ def umbrella_at_the_door(say, wait, fade):
         wait(0.5),
         say("old_k", "帶傘了嗎？"),
         say("rin", "下面本來就是水。"),
-        say("old_k", "桶裡那些是禾留下的，借了不用還喔。"),
+        say("old_k", "桶子裡那些傘都是禾留下來的，妳拿一把去，不用還喔。"),
         {"do": "face", "id": "rin", "dir": -1},  # 在門口停下、回頭
         wait(0.6),
         say("rin", "我又不是不回來。"),

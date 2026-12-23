@@ -270,7 +270,7 @@ func _test_runtime_names_match_vo_list() -> void:
 		and (radio[0].get("tone") as Dictionary).get("emotion") == "warm", "radio lines carry their audio name and tagged tone")
 	var player := CutscenePlayer.new()
 	player.scene_id = &"ch1_t_egret_1"
-	var voice := player._voice_of({"speaker": "egret", "text": "小鬼，碼頭倉庫的保險箱裡有一片資料盤。今晚拿出來，八百是妳的。"}, Story.speaker("egret"))
+	var voice := player._voice_of({"speaker": "egret", "text": "小鬼，碼頭倉庫的保險箱裡有一片資料盤。妳今晚幫我拿出來，我給妳八百。"}, Story.speaker("egret"))
 	check(voice.get("vo") == "ch1_t_egret_1_01" and voice.get("speaker") == "egret", "cutscene lines carry their audio name")
 	player.free()
 
@@ -356,7 +356,7 @@ func _test_reveal_cost() -> void:
 	runner.add_child(label)
 	var speech := LineSpeech.new()
 	runner.add_child(speech)
-	var text := "拿到之後從樓上的出口走，會通到復原館後面。外面有個交接櫃，妳把盤放進去就好，不要抱著盤到處跑。"
+	var text := "拿到之後走樓上的出口，出去就會看到一個交接櫃。妳把盤放進去就好，不要帶著它到處跑。"
 	label.show_line(text)
 	speech.begin(text, "egret", VoiceTone.new(), &"dialogue", {"setting_speed": 0, "language": "zh"})
 	var frames := 0

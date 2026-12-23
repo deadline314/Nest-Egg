@@ -470,7 +470,7 @@ func _test_text_traffic_scene() -> void:
 	var bubbles := MapBubbles.new()
 	bubbles.anchor_resolver = func(_speaker: String) -> Node2D: return speaker
 	holder.add_child(bubbles)
-	var lines: Array[Dictionary] = [{"speaker": "street_vendor", "text": "市集那頭被收帳的封了，菜車只好繞去碼頭。", "color": Palette.UI_TEXT}]
+	var lines: Array[Dictionary] = [{"speaker": "street_vendor", "text": "收帳的把市集封起來了，菜車今天只能從碼頭那邊繞。", "color": Palette.UI_TEXT}]
 	bubbles.show_lines(&"traffic_fixture", lines)
 	for i in 20:
 		await frames(1)
@@ -606,7 +606,7 @@ func _measure_world_text(zoom: float) -> Dictionary:
 		check(item._box.size.x <= WorldText.max_width(item.text_kind) + (WorldPrompt.PADDING.x + 1.0) * 2.0,
 			"%s 的寬度 %.0f 不超過上限（倍率 %.2f）" % [item.text_kind, item._box.size.x, zoom])
 	for voice: int in [TextTraffic.Voice.AMBIENT, TextTraffic.Voice.ADDRESSED]:
-		var bubble := {"voice": voice, "text": "市集那頭被收帳的封了，菜車只好繞去碼頭。"}
+		var bubble := {"voice": voice, "text": "收帳的把市集封起來了，菜車今天只能從碼頭那邊繞。"}
 		var kind := MapBubbles.kind_of(bubble)
 		var unit := WorldText.unit(bubbles)
 		result[kind] = WorldText.font_size(kind) * bubbles.get_global_transform_with_canvas().get_scale().y * unit
@@ -729,7 +729,7 @@ func _test_pickup_yields_to_bubble() -> void:
 	var bubbles := MapBubbles.new()
 	bubbles.anchor_resolver = func(_speaker: String) -> Node2D: return speaker
 	holder.add_child(bubbles)
-	var lines: Array[Dictionary] = [{"speaker": "street_vendor", "text": "市集那頭被收帳的封了，菜車只好繞去碼頭。", "color": Palette.UI_TEXT}]
+	var lines: Array[Dictionary] = [{"speaker": "street_vendor", "text": "收帳的把市集封起來了，菜車今天只能從碼頭那邊繞。", "color": Palette.UI_TEXT}]
 	bubbles.show_lines(&"pickup_fixture", lines)
 	# 等氣泡排好位置（機器忙時可能晚幾格）。
 	for i in 90:

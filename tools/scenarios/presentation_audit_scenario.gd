@@ -343,7 +343,7 @@ func _bubble_styles() -> void:
 		if node is MapBubbles:
 			host = node
 	host.anchor_resolver = func(id: String) -> Node2D: return player if id == "rin" else vendor
-	var chatter: Array[Dictionary] = [{"speaker": "street_vendor", "text": "市集那頭被收帳的封了，菜車只好繞去碼頭。", "color": Palette.UI_TEXT}]
+	var chatter: Array[Dictionary] = [{"speaker": "street_vendor", "text": "收帳的把市集封起來了，菜車今天只能從碼頭那邊繞。", "color": Palette.UI_TEXT}]
 	host.show_lines(&"style_ambient", chatter)
 	await wait(1.0)
 	capture("bubble-ambient")

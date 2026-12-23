@@ -37,7 +37,7 @@
   "note": "回得快，不想聊"
  },
  "ch1_t_oldk_1_05": {
-  "text": "別人家裡有人幫他們留飯嗎？坐下來吃啦。",
+  "text": "他們接得再多，家裡有人煮好飯在等嗎？坐下來吃啦。",
   "emotion": "warm",
   "intensity": 2,
   "volume": "normal",
@@ -235,7 +235,7 @@
   "note": "頭也不回，邊走邊頂"
  },
  "ch1_b_street_in_03": {
-  "text": "桶裡那些是禾留下的，借了不用還喔。",
+  "text": "桶子裡那些傘都是禾留下來的，妳拿一把去，不用還喔。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -271,7 +271,7 @@
   "note": "推門前丟下一句"
  },
  "ch1_b_street_chatter_01": {
-  "text": "市集那頭被收帳的封了，菜車只好繞去碼頭。",
+  "text": "收帳的把市集封起來了，菜車今天只能從碼頭那邊繞。",
   "emotion": "tired",
   "intensity": 1,
   "volume": "normal",
@@ -280,7 +280,7 @@
   "note": "背景閒聊，抱怨"
  },
  "ch1_b_street_chatter_02": {
-  "text": "十四號又被貼單了。這已經是這個月第三張了欸。",
+  "text": "十四號的門口又被貼催繳單了，這個月都第三張了欸。",
   "emotion": "tired",
   "intensity": 1,
   "volume": "normal",
@@ -298,7 +298,7 @@
   "note": "背景閒聊，提醒對方"
  },
  "ch1_t_street_flyer_01": {
-  "text": "禮拜天傍晚，回音派在港口廣場講道。拿一張啦。",
+  "text": "這張給妳啦。禮拜天傍晚，回音派會在港口廣場講道。",
   "emotion": "tired",
   "intensity": 1,
   "volume": "normal",
@@ -307,7 +307,7 @@
   "note": "招呼路人，已經講了很多遍"
  },
  "ch1_t_street_flyer_02": {
-  "text": "醒來的都只是回音，妳信這個？",
+  "text": "上面說醒過來的人都只是回音，妳真的相信嗎？",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -316,7 +316,7 @@
   "note": "直接問，不客套"
  },
  "ch1_t_street_flyer_03": {
-  "text": "背面那行是我兒子偷寫的。他爸復原過兩次，他說爸爸還是爸爸。",
+  "text": "妳翻到背面看，那行是我兒子偷偷寫的。他爸復原過兩次，他說爸爸還是爸爸。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "soft",
@@ -325,7 +325,7 @@
   "note": "想到兒子，聲音放軟"
  },
  "ch1_t_street_flyer_04": {
-  "text": "我是發一疊換一碗湯啦。湯是真的。",
+  "text": "我哪管那麼多，發完這一疊就有一碗湯可以喝，那碗湯是真的。",
   "emotion": "tired",
   "intensity": 1,
   "volume": "normal",
@@ -334,7 +334,7 @@
   "note": "自嘲，最後一句帶點笑"
  },
  "ch1_t_street_flyer_revisit_01": {
-  "text": "拿了傳單就快走啦，站在這裡陪我淋雨喔？",
+  "text": "傳單妳都拿了，怎麼還站在這裡陪我淋雨？快走啦。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -343,7 +343,7 @@
   "note": "好心，有點累"
  },
  "ch1_t_street_flyer_died_01": {
-  "text": "哎，妳臉怎麼那麼白。妳才剛醒嗎？來屋簷下面站一下。",
+  "text": "妳臉怎麼這麼白，是不是才剛醒？來，先到屋簷下躲一下雨。",
   "emotion": "afraid",
   "intensity": 1,
   "volume": "soft",
@@ -352,7 +352,7 @@
   "note": "擔心，把人往簷下推"
  },
  "ch1_t_street_flyer_open_01": {
-  "text": "路口那幾個都躺平了？那十四號今晚可以關燈睡覺了。",
+  "text": "路口那幾個都被打倒了？那十四號他們家今晚可以好好睡了。",
   "emotion": "surprised",
   "intensity": 2,
   "volume": "normal",
@@ -361,7 +361,7 @@
   "note": "鬆一口氣，帶笑"
  },
  "ch1_t_street_worker_01": {
-  "text": "還要等多久啊。菜車過不去，我今晚等於白站。",
+  "text": "菜車過不來，我今晚沒東西可以搬，錢也不用領了。",
   "emotion": "angry",
   "intensity": 1,
   "volume": "normal",
@@ -379,7 +379,7 @@
   "note": "直接問"
  },
  "ch1_t_street_worker_03": {
-  "text": "有人付錢就開啊。這條街每個人都在等別人先付。",
+  "text": "有人肯付錢，他們就會開了啊。可是大家都在等別人先付。",
   "emotion": "angry",
   "intensity": 1,
   "volume": "normal",
@@ -388,7 +388,7 @@
   "note": "苦笑，罵整條街"
  },
  "ch1_t_street_worker_revisit_01": {
-  "text": "妳要去碼頭喔？倉庫的燈亮了一整晚，感覺怪怪的。",
+  "text": "妳要去碼頭嗎？那間倉庫的燈一整晚都沒關，妳自己小心一點。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -397,7 +397,7 @@
   "note": "隨口提醒"
  },
  "ch1_t_street_worker_died_01": {
-  "text": "妳身上有消毒水的味道……妳才剛醒喔。坐一下啦，又沒有人要趕妳。",
+  "text": "妳身上都是消毒水的味道，是不是才剛醒？先坐一下，這裡沒有人會趕妳。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "soft",
@@ -406,7 +406,7 @@
   "note": "認出來了，語氣放軟"
  },
  "ch1_t_street_worker_open_01": {
-  "text": "路口沒人了？欸，菜車，菜車可以過了！",
+  "text": "欸，路口沒有人了，快點叫菜車過來！",
   "emotion": "warm",
   "intensity": 2,
   "volume": "normal",
@@ -433,7 +433,7 @@
   "note": "簡短回應"
  },
  "ch1_g06_tip_slide_01": {
-  "text": "用滑的！滑出去那一下他們打不中。",
+  "text": "快用滑的！妳在滑的時候，他們打不到妳。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -451,7 +451,7 @@
   "note": "半開玩笑"
  },
  "ch1_g06_tip_collector_01": {
-  "text": "黃衣服的是收帳人，替人討債的。他們打人比保全痛。",
+  "text": "穿黃衣服的是收帳人，專門幫人討債。小心，他們打人很痛。",
   "emotion": "tense",
   "intensity": 1,
   "volume": "normal",
@@ -460,7 +460,7 @@
   "note": "提醒，認真一點"
  },
  "ch1_g06_clear_01": {
-  "text": "倉庫在最裡面。路上無聊的話，我可以講笑話給妳聽。",
+  "text": "倉庫在最裡面，還要走一段。妳無聊的話，我講笑話給妳聽。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "soft",
@@ -550,7 +550,7 @@
   "note": "不買帳"
  },
  "ch1_g10_pit_01": {
-  "text": "踏板在坑底。我踩住它的話，水會淹過我的頭。",
+  "text": "踏板在坑的最底下。我站上去的話，水會淹過我的頭。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -577,7 +577,7 @@
   "note": "確認，平淡"
  },
  "ch1_g10_pit2_02": {
-  "text": "不會，水也不會退。妳醒來之後，從浮橋走過去就好。",
+  "text": "不會啦，水也不會退掉。妳醒來之後，從浮橋走過來就好。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -595,7 +595,7 @@
   "note": "反諷"
  },
  "ch1_g10_cross_02": {
-  "text": "方便個頭。我剛剛盯著水面盯了好久。",
+  "text": "方便個頭啦。我剛剛一直在等妳出聲，等了好久。",
   "emotion": "tired",
   "intensity": 1,
   "volume": "soft",
@@ -631,7 +631,7 @@
   "note": "停了一下才說，越來越不想說"
  },
  "ch1_b_dinner_01": {
-  "text": "吃飯了喔。今天不收妳那四十。",
+  "text": "來吃飯了喔。妳今天那四十不用給我啦。",
   "emotion": "warm",
   "intensity": 2,
   "volume": "normal",
@@ -640,7 +640,7 @@
   "note": "請客還得意"
  },
  "ch1_b_dinner_02": {
-  "text": "先記在我的帳上。",
+  "text": "不行，你先幫我記著。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -667,7 +667,7 @@
   "note": "挑出來給他看"
  },
  "ch1_b_dinner_food_01": {
-  "text": "我已經切得很細了啊。",
+  "text": "我都已經切那麼小塊了。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -685,7 +685,7 @@
   "note": "挑剔"
  },
  "ch1_t_egret_1_01": {
-  "text": "小鬼，碼頭倉庫的保險箱裡有一片資料盤。今晚拿出來，八百是妳的。",
+  "text": "小鬼，碼頭倉庫的保險箱裡有一片資料盤。妳今晚幫我拿出來，我給妳八百。",
   "emotion": "tease",
   "intensity": 1,
   "volume": "normal",
@@ -694,7 +694,7 @@
   "note": "先叫小鬼，講得輕快，重點不漏"
  },
  "ch1_t_egret_1_02": {
-  "text": "那我拿七百二，一成是老K的。",
+  "text": "那我自己拿七百二，有一成要給老K。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -703,7 +703,7 @@
   "note": "馬上就算好了"
  },
  "ch1_t_egret_1_03": {
-  "text": "大廳養了一隻看門狗，保全機甲，脾氣比我還差。",
+  "text": "大廳裡有一隻看門狗，是保全用的機甲。牠脾氣比我還差，妳小心一點。",
   "emotion": "tease",
   "intensity": 1,
   "volume": "normal",
@@ -712,7 +712,7 @@
   "note": "輕描淡寫說危險"
  },
  "ch1_t_egret_1_04": {
-  "text": "拿到之後從樓上的出口走，會通到復原館後面。外面有個交接櫃，妳把盤放進去就好，不要抱著盤到處跑。",
+  "text": "拿到之後走樓上的出口，出去就會看到一個交接櫃。妳把盤放進去就好，不要帶著它到處跑。",
   "emotion": "neutral",
   "intensity": 2,
   "volume": "normal",
@@ -730,7 +730,7 @@
   "note": "隨口問"
  },
  "ch1_t_egret_1_06": {
-  "text": "天穹要的。櫃子會吐一張回執給妳，妳要收好，明天早上拿那張來跟我換錢。",
+  "text": "這是天穹要的。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -739,6 +739,15 @@
   "note": "交代清楚"
  },
  "ch1_t_egret_1_07": {
+  "text": "櫃子會給妳一張回執，妳先收好，明天早上拿那張來跟我換錢。",
+  "emotion": "neutral",
+  "intensity": 1,
+  "volume": "normal",
+  "pace": "fast",
+  "contour": "statement",
+  "note": "交代清楚"
+ },
+ "ch1_t_egret_1_08": {
   "text": "天穹怎麼不自己去拿？",
   "emotion": "cold",
   "intensity": 1,
@@ -748,7 +757,7 @@
   "note": "嘀咕"
  },
  "ch1_t_egret_brief_revisit_01": {
-  "text": "妳剛剛在看風景喔？拿到盤之後走樓上的出口，把盤放進交接櫃，回執記得要拿。",
+  "text": "妳剛剛是不是都沒在聽？拿到盤就從樓上出去，放進交接櫃，記得要拿回執。",
   "emotion": "tease",
   "intensity": 2,
   "volume": "normal",
@@ -775,7 +784,7 @@
   "note": "看著徽章，自言自語"
  },
  "ch1_g10_disk_02": {
-  "text": "收帳人的帳？天穹要這個幹嘛……",
+  "text": "這是收帳人的東西吧？天穹要這個幹嘛……",
   "emotion": "surprised",
   "intensity": 1,
   "volume": "normal",
@@ -820,7 +829,7 @@
   "note": "指位置"
  },
  "ch1_b_handoff_02": {
-  "text": "裡面有沒有毛巾？",
+  "text": "復原館裡面有沒有毛巾可以借？",
   "emotion": "tired",
   "intensity": 1,
   "volume": "normal",
@@ -847,7 +856,7 @@
   "note": "馬上頂回去"
  },
  "ch1_t_handoff_summary_prompt_01": {
-  "text": "對了，盤裡有一筆帳怪怪的，少了一張單子。我們要不要留個底？",
+  "text": "等一下，盤裡有一筆帳怪怪的，少了一張單子。我們要不要先抄一份？",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -856,7 +865,7 @@
   "note": "順口一問"
  },
  "ch1_t_handoff_summary_01": {
-  "text": "燈跟我說了。市場修繕那筆，付錢的單子不見了？明天到屋頂再講。",
+  "text": "燈跟我說了，市場修繕那筆錢找不到付款的單子。妳明天到屋頂來，我們再講。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -865,7 +874,7 @@
   "note": "接了通訊進來，聲音裡有風"
  },
  "ch1_t_handoff_summary_02": {
-  "text": "是沒付，還是有人收了錢不認帳？",
+  "text": "那是根本沒有付，還是有人收了錢不承認？",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -874,7 +883,7 @@
   "note": "直接問"
  },
  "ch1_t_handoff_summary_03": {
-  "text": "我哪知道，就是少了一張紙。小鬼，別人的帳不要亂猜。",
+  "text": "我哪知道啊，我只知道少了一張紙。小鬼，別人的帳妳不要亂猜。",
   "emotion": "cold",
   "intensity": 1,
   "volume": "normal",
@@ -883,7 +892,7 @@
   "note": "把話收住，不亂猜"
  },
  "ch1_t_handoff_summary_04": {
-  "text": "旁邊那間有熱湯。去喝一碗啦，妳牙齒在打架我這邊都聽得到。",
+  "text": "妳冷到牙齒在抖，我這邊都聽得到。旁邊那間有賣熱湯，先去喝一碗啦。",
   "emotion": "tease",
   "intensity": 1,
   "volume": "normal",
@@ -910,7 +919,7 @@
   "note": "趕她走"
  },
  "ch1_b_lounge_01": {
-  "text": "外面那個，進來擦一擦啦。地板我等一下自己拖。",
+  "text": "外面那個，先進來擦乾啦。地板濕了沒關係，我等一下再拖。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -919,7 +928,7 @@
   "note": "朝門外喊，手上還在忙"
  },
  "ch1_t_ali_meet_booth_01": {
-  "text": "妳剛從亭子過來的喔。布在桌上，先把頭髮擦一擦。",
+  "text": "妳是從電話亭那邊過來的吧？桌上有乾的布，先把頭髮擦一擦。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -937,7 +946,7 @@
   "note": "防備"
  },
  "ch1_t_ali_meet_booth_03": {
-  "text": "從那裡出來的人都會一直摸自己的手。妳摸三次了。",
+  "text": "剛醒來的人都會一直摸自己的手，妳進來到現在已經摸三次了。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -955,7 +964,7 @@
   "note": "停一下，把手放下才問"
  },
  "ch1_t_ali_meet_clinic_01": {
-  "text": "妳手上那條是診間的紙帶吧。妳剛登記完嗎？",
+  "text": "妳手上還綁著診間的紙帶，是剛登記完嗎？",
   "emotion": "surprised",
   "intensity": 1,
   "volume": "normal",
@@ -991,7 +1000,7 @@
   "note": "停一下才問"
  },
  "ch1_t_ali_meet_no_death_01": {
-  "text": "妳是來等人醒的，還是路過？",
+  "text": "妳是在等人醒過來，還是剛好路過？",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -1000,7 +1009,7 @@
   "note": "對誰都這樣問"
  },
  "ch1_t_ali_meet_no_death_02": {
-  "text": "我是來交東西的。我今天還沒有死過。",
+  "text": "我來交東西而已，今天還沒有死過。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -1045,7 +1054,7 @@
   "note": "只想坐一下"
  },
  "ch1_t_ali_1_01": {
-  "text": "復原餐一百二，有湯有肉有麵包，酒八十。走的時候再一起算。",
+  "text": "復原餐一百二，裡面有湯、有肉還有麵包，酒一杯八十。錢等妳要走再給我就好。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -1063,7 +1072,7 @@
   "note": "點餐，實際"
  },
  "ch1_t_ali_order_02": {
-  "text": "那一共是兩百。先喝湯，空肚子不要喝酒。",
+  "text": "那一共是兩百。先喝點湯，空肚子不要喝酒。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -1090,7 +1099,7 @@
   "note": "只想坐"
  },
  "ch1_t_ali_sit_02": {
-  "text": "坐啊。要睡覺也可以，不要倒在門口就好。",
+  "text": "坐啊，想睡一下也可以，不要睡在門口擋路就好。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -1117,7 +1126,7 @@
   "note": "簡短"
  },
  "ch1_t_ali_name_03": {
-  "text": "我叫阿梨，梨子的梨。梨子不要跟別人分著吃喔，老人家說這樣會分開。",
+  "text": "我叫阿梨，水果那個梨。老人家說梨子不能兩個人分著吃，不然會分開。",
   "emotion": "tease",
   "intensity": 1,
   "volume": "normal",
@@ -1126,7 +1135,7 @@
   "note": "介紹時帶一點玩笑"
  },
  "ch1_t_ali_name_04": {
-  "text": "那我一個人吃掉。",
+  "text": "那我自己吃一整顆。",
   "emotion": "tease",
   "intensity": 1,
   "volume": "normal",
@@ -1144,7 +1153,7 @@
   "note": "好奇"
  },
  "ch1_t_ali_2_ordered_02": {
-  "text": "我放了梨。以前有人都是這樣煮給我喝的。",
+  "text": "因為我放了梨子。以前有個人都這樣煮給我喝。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -1153,7 +1162,7 @@
   "note": "講到「以前」時慢一點"
  },
  "ch1_t_ali_2_ordered_03": {
-  "text": "這麼晚了還開著，會有客人嗎？",
+  "text": "都這麼晚了，還會有客人來嗎？",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -1180,7 +1189,7 @@
   "note": "抓到她了"
  },
  "ch1_t_ali_2_sit_01": {
-  "text": "鍋裡怎麼有梨的味道？",
+  "text": "怎麼聞起來有梨子的味道？",
   "emotion": "surprised",
   "intensity": 1,
   "volume": "normal",
@@ -1189,7 +1198,7 @@
   "note": "好奇"
  },
  "ch1_t_ali_2_sit_02": {
-  "text": "我放了梨。以前有人都是這樣煮給我喝的。",
+  "text": "因為我放了梨子。以前有個人都這樣煮給我喝。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -1198,7 +1207,7 @@
   "note": "講到「以前」時慢一點"
  },
  "ch1_t_ali_2_sit_03": {
-  "text": "這麼晚了還開著，會有客人嗎？",
+  "text": "都這麼晚了，還會有客人來嗎？",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -1225,7 +1234,7 @@
   "note": "抓到她了"
  },
  "ch1_t_ali_evening_close_01": {
-  "text": "我在等麵啊。外面那攤每天都會留一碗給我。妳要不要一起吃？",
+  "text": "我在等我的麵啊，外面那攤每天都會幫我留一碗。妳要不要一起吃？",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -1288,7 +1297,7 @@
   "note": "看穿她"
  },
  "ch1_t_ali_evening_revisit_01": {
-  "text": "鍋子洗好了，麵攤就在外面。",
+  "text": "我鍋子洗好了。走吧，麵攤就在外面而已。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -1324,7 +1333,7 @@
   "note": "先問清楚才肯坐"
  },
  "ch1_t_supper_choice_ordered_03": {
-  "text": "妳留下來，那兩百也算我的。我一個人吃麵很無聊。",
+  "text": "妳留下來陪我吃，那兩百就不用給了。一個人吃麵很無聊欸。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -1333,7 +1342,7 @@
   "note": "講得像在拜託她"
  },
  "ch1_t_supper_choice_ordered_04": {
-  "text": "要走的話就現在付，錢沒帶夠也可以先欠著。",
+  "text": "如果妳要先走，就現在付給我。錢不夠的話，先欠著也可以。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -1396,7 +1405,7 @@
   "note": "乾脆"
  },
  "ch1_t_supper_paid_goodbye_01": {
-  "text": "剛剛好。妳口袋裡那張紙不要放在爐子上烤，字會不見。",
+  "text": "剛剛好。對了，妳口袋裡那張紙濕了也不要拿去爐子上烤，字會不見。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -1414,7 +1423,7 @@
   "note": "忍不住問"
  },
  "ch1_t_supper_paid_goodbye_03": {
-  "text": "我烤掉過一個月的薪水。",
+  "text": "有啊，我烤過一次，整個月的薪水都不見了。",
   "emotion": "tired",
   "intensity": 1,
   "volume": "soft",
@@ -1432,7 +1441,7 @@
   "note": "走了兩步才丟下這句"
  },
  "ch1_t_supper_insufficient_01": {
-  "text": "……錢不夠。我明天才拿得到錢。",
+  "text": "……我錢不夠，明天才會拿到錢。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "soft",
@@ -1441,7 +1450,7 @@
   "note": "有點難開口，但講得直"
  },
  "ch1_t_supper_insufficient_02": {
-  "text": "那就先欠著。不然妳坐下來吃麵，今晚都算我的。",
+  "text": "那就先欠著啊。還是妳要坐下來吃麵？這樣今天就都算我請的。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -1450,7 +1459,7 @@
   "note": "馬上接住，不讓她難堪"
  },
  "ch1_t_supper_tab_confirm_01": {
-  "text": "那兩百就先欠著，不算妳利息。",
+  "text": "那兩百妳下次再拿來就好，不用算利息。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -1477,7 +1486,7 @@
   "note": "湊過去看"
  },
  "ch1_t_supper_tab_goodbye_01": {
-  "text": "我收好了。走啦，已經很晚了。",
+  "text": "欠條我收好了。妳快點回去啦，已經很晚了。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -1504,7 +1513,7 @@
   "note": "實際"
  },
  "ch1_t_supper_leave_none_02": {
-  "text": "嗯。門口很滑，妳要踩那塊木板。",
+  "text": "嗯，門口那邊很滑，妳踩著木板走。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -1513,7 +1522,7 @@
   "note": "叮嚀小事"
  },
  "ch1_t_supper_leave_none_03": {
-  "text": "肚子餓了就過來，不用等到下雨。",
+  "text": "肚子餓了就過來啊，不用等到下雨才來。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "soft",
@@ -1531,7 +1540,7 @@
   "note": "頂回去，其實答應了"
  },
  "ch1_t_supper_return_01": {
-  "text": "等一下，我想想。",
+  "text": "等一下，我再想想。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -1540,7 +1549,7 @@
   "note": "猶豫"
  },
  "ch1_t_supper_return_02": {
-  "text": "妳慢慢想，只是麵糊掉了而已。",
+  "text": "好啊，妳慢慢想，麵會糊掉而已。",
   "emotion": "tease",
   "intensity": 1,
   "volume": "soft",
@@ -1558,7 +1567,7 @@
   "note": "趕她"
  },
  "ch1_t_supper_leave_revisit_owed200_01": {
-  "text": "我收好了。走啦，已經很晚了。",
+  "text": "欠條我收好了。妳快點回去啦，已經很晚了。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -1585,7 +1594,7 @@
   "note": "不習慣被請"
  },
  "ch1_t_supper_host_prompt_02": {
-  "text": "我很少請別人吃東西，妳不要一直問。",
+  "text": "不用啦。我很少請客，妳再問我就要反悔了。",
   "emotion": "tease",
   "intensity": 1,
   "volume": "normal",
@@ -1603,7 +1612,7 @@
   "note": "一定要講清楚"
  },
  "ch1_t_supper_stay_host_02": {
-  "text": "那就先欠著。我會幫妳留一張椅子。",
+  "text": "好啊，那妳下次要記得來還，我會幫妳留位子。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -1621,7 +1630,7 @@
   "note": "確認"
  },
  "ch1_t_supper_host_none_prompt_02": {
-  "text": "我們一人一半，筷子妳自己拿。",
+  "text": "我們一人一半啊。筷子在那邊，妳自己拿。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -1639,7 +1648,7 @@
   "note": "一定要講清楚"
  },
  "ch1_t_supper_stay_host_none_02": {
-  "text": "那就先欠著。我會幫妳留一張椅子。",
+  "text": "好啊，那妳下次要記得來還，我會幫妳留位子。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -1648,7 +1657,7 @@
   "note": "笑著答應"
  },
  "ch1_t_supper_stay_meal_01": {
-  "text": "麵裡面也有梨。妳是有多喜歡梨啊。",
+  "text": "怎麼連麵裡面都有梨子？妳到底是有多喜歡梨子啊。",
   "emotion": "tease",
   "intensity": 1,
   "volume": "normal",
@@ -1657,7 +1666,7 @@
   "note": "半開玩笑"
  },
  "ch1_t_supper_stay_meal_02": {
-  "text": "我以後的攤子就要賣這個。不好吃妳要跟我講喔。",
+  "text": "我以後想自己擺攤賣這個，不好吃的話妳要老實跟我講。",
   "emotion": "warm",
   "intensity": 2,
   "volume": "normal",
@@ -1675,7 +1684,7 @@
   "note": "先嫌，再把碗推過去"
  },
  "ch1_t_supper_stay_address_01": {
-  "text": "妳路上有遇到穿黃衣服的人吧。他們也在找我。",
+  "text": "妳來的路上應該有遇到穿黃衣服的人吧？他們也在找我。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "soft",
@@ -1693,7 +1702,7 @@
   "note": "直接問"
  },
  "ch1_t_supper_stay_address_03": {
-  "text": "我借的錢我會還。可是我已經付過的，他們又再算一次。",
+  "text": "我有借就一定會還。可是我明明付過的錢，他們又跟我算了一次。",
   "emotion": "cold",
   "intensity": 1,
   "volume": "normal",
@@ -1711,7 +1720,7 @@
   "note": "直接"
  },
  "ch1_t_supper_stay_address_05": {
-  "text": "不要。妳看了就會想幫我付錢，妳就是一臉會這樣做的樣子。",
+  "text": "不要，妳看了一定會想幫我付。妳臉上就寫著妳會這樣做。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -1729,7 +1738,7 @@
   "note": "安靜了一下，換個問法"
  },
  "ch1_t_supper_stay_address_07": {
-  "text": "市集後面那棟三樓，代收處旁邊有外梯。敲兩下，停一下，再敲一下，我就知道是妳。",
+  "text": "我住市集後面那棟的三樓，從代收處旁邊的外梯走上來就到了。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "soft",
@@ -1738,6 +1747,15 @@
   "note": "告訴她住處，平靜"
  },
  "ch1_t_supper_stay_address_08": {
+  "text": "妳先敲兩下，停一下，再敲一下，我就知道是妳。",
+  "emotion": "warm",
+  "intensity": 1,
+  "volume": "soft",
+  "pace": "normal",
+  "contour": "statement",
+  "note": "告訴她住處，平靜"
+ },
+ "ch1_t_supper_stay_address_09": {
   "text": "兩下，再一下。",
   "emotion": "neutral",
   "intensity": 1,
@@ -1746,7 +1764,7 @@
   "contour": "statement",
   "note": "用手指在桌上敲"
  },
- "ch1_t_supper_stay_address_09": {
+ "ch1_t_supper_stay_address_10": {
   "text": "沒事也可以來。",
   "emotion": "warm",
   "intensity": 1,
@@ -1755,7 +1773,7 @@
   "contour": "statement",
   "note": "不勉強"
  },
- "ch1_t_supper_stay_address_10": {
+ "ch1_t_supper_stay_address_11": {
   "text": "我哪有沒事的時候。",
   "emotion": "neutral",
   "intensity": 1,
@@ -1764,7 +1782,7 @@
   "contour": "statement",
   "note": "嘴硬"
  },
- "ch1_t_supper_stay_address_11": {
+ "ch1_t_supper_stay_address_12": {
   "text": "那就有事的時候順便來。",
   "emotion": "tease",
   "intensity": 1,
@@ -1783,7 +1801,7 @@
   "note": "送她回家"
  },
  "ch1_t_supper_stay_revisit_01": {
-  "text": "我家在三樓，先敲兩下，再敲一下。走啦，回家睡覺。",
+  "text": "記得喔，我住三樓，先敲兩下，再敲一下。好啦，快回去睡覺。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -1792,7 +1810,7 @@
   "note": "再說一次地址"
  },
  "ch1_c09_wake_01": {
-  "text": "幹，嘴裡全是金屬味。",
+  "text": "幹，我嘴巴裡都是金屬的味道。",
   "emotion": "angry",
   "intensity": 2,
   "volume": "normal",
@@ -1819,7 +1837,7 @@
   "note": "醒過很多次的人，在認地方"
  },
  "ch1_c09_wake_04": {
-  "text": "這裡是公共診間。有個穿灰衣服的人開貨車載妳來的。這邊沒有妳的資料，妳要先建檔。",
+  "text": "這裡是公共診間，有個穿灰衣服的人開貨車載妳過來的。他們沒有妳的資料，要先幫妳建檔。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -1828,7 +1846,7 @@
   "note": "冷靜說明"
  },
  "ch1_c09_wake_05": {
-  "text": "建好之後，妳就會在妳按過的電話亭醒來，不用再讓人家載了。",
+  "text": "建好之後，妳下次會在按過的那個電話亭醒來，不用再麻煩別人載妳了。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -1846,7 +1864,7 @@
   "note": "起疑"
  },
  "ch1_c09_wake_07": {
-  "text": "港區的男生聲音都長這樣啦。",
+  "text": "港區的男生聲音聽起來都差不多啦。",
   "emotion": "tease",
   "intensity": 1,
   "volume": "normal",
@@ -1855,7 +1873,7 @@
   "note": "開玩笑躲開"
  },
  "ch1_c09_wake_08": {
-  "text": "這次建檔免費，下次開始就要扣錢了。還有……妳多少會忘掉一點東西。",
+  "text": "第一次建檔不用錢，下次就要扣錢了。還有……妳可能會忘掉一些事情。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -1864,7 +1882,7 @@
   "note": "前面照念，後面變小聲"
  },
  "ch1_c09_wake_09": {
-  "text": "我有保單，是老K幫我弄的。",
+  "text": "我有保單啊，老K幫我買的。",
   "emotion": "cold",
   "intensity": 1,
   "volume": "normal",
@@ -1873,7 +1891,7 @@
   "note": "理所當然"
  },
  "ch1_c09_wake_10": {
-  "text": "保單？這邊只有寫妳可以過，沒有寫是誰付的錢。",
+  "text": "保單？這邊只寫妳可以過，沒有寫錢是誰付的欸。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -1891,7 +1909,7 @@
   "note": "嫌他，已經下床找東西"
  },
  "ch1_t_clinic_backup_registered_01": {
-  "text": "我在街角那個亭子按過了，怎麼沒有在那裡醒？",
+  "text": "我明明在街角那個電話亭按過了，怎麼不是在那裡醒來？",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -1900,7 +1918,7 @@
   "note": "直接問"
  },
  "ch1_t_clinic_backup_registered_02": {
-  "text": "那只是備份啦，還要再建檔。現在都弄好了，妳下次就會在那邊醒。",
+  "text": "妳那時候還沒建檔，按了也沒有用。現在都弄好了，妳下次就會在那邊醒來。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -1918,7 +1936,7 @@
   "note": "不耐煩"
  },
  "ch1_t_clinic_backup_missing_02": {
-  "text": "街上有電話亭，妳進去按一下就好。拜託妳去按一下。",
+  "text": "街上有電話亭，妳經過的時候進去按一下就好。拜託妳真的要去按。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -1954,7 +1972,7 @@
   "note": "先關火，再抓他的手看"
  },
  "ch1_c14_home_04": {
-  "text": "沒燙到啦。妳看妳，全身都濕的。",
+  "text": "沒有燙到啦。妳先顧好妳自己，全身都濕了。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -2008,7 +2026,7 @@
   "note": "已經轉身，找藉口離開"
  },
  "ch1_c14_home_10": {
-  "text": "以後水都給我來燒。",
+  "text": "以後你要燒水就叫我，我來燒。",
   "emotion": "tired",
   "intensity": 1,
   "volume": "normal",
@@ -2017,7 +2035,7 @@
   "note": "對著他的背說，口氣像嫌他，其實在照顧他"
  },
  "ch1_t_home_revisit_01": {
-  "text": "飯在鍋裡，吃了再睡喔。",
+  "text": "飯還在鍋子裡，妳吃一點再去睡喔。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -2062,7 +2080,7 @@
   "note": "沒聽她說過"
  },
  "ch1_t_egret_sunday_04": {
-  "text": "每個。人家肯讓我坐在旁邊，我總不能坐到一半去接妳的電話吧。",
+  "text": "對，每個禮拜天。人家願意讓我坐在旁邊，我總不能坐到一半跑去接妳的電話吧。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "soft",
@@ -2098,7 +2116,7 @@
   "note": "叫她喝茶"
  },
  "ch1_t_egret_sunday_revisit_01": {
-  "text": "禮拜天就是禮拜天，妳還問。快去工作啦。",
+  "text": "就跟妳說禮拜天不行了，妳還問。快去工作啦。",
   "emotion": "tease",
   "intensity": 1,
   "volume": "normal",
@@ -2143,7 +2161,7 @@
   "note": "挑剔"
  },
  "ch1_t_label_guitar_02": {
-  "text": "彈的那個人很大聲，吵死了。……收著啦，又不佔位子。",
+  "text": "那個人每次都彈得很大聲，吵死了。……留著啦，又不佔位子。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -2152,7 +2170,7 @@
   "note": "回想以前"
  },
  "ch1_t_label_guitar_revisit_01": {
-  "text": "別靠牆放，木頭會潮喔。",
+  "text": "不要靠著牆放，木頭會受潮喔。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -2161,7 +2179,7 @@
   "note": "叮嚀"
  },
  "ch1_t_label_raincoat_01": {
-  "text": "袖子破了，擋不了什麼水吧。",
+  "text": "袖子都破成這樣了，穿了還是會濕吧。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -2179,7 +2197,7 @@
   "note": "摸著袖子說"
  },
  "ch1_t_label_raincoat_revisit_01": {
-  "text": "袖子我補了兩次，又破了喔。",
+  "text": "袖子我都已經補兩次了，又破掉了喔。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -2197,7 +2215,7 @@
   "note": "隨口問"
  },
  "ch1_t_label_fare_02": {
-  "text": "這個不賣。……妳別往裡面丟錢喔，那不是存錢筒。",
+  "text": "這個不賣的。……妳也不要往裡面丟錢喔，那不是存錢筒。",
   "emotion": "sad",
   "intensity": 1,
   "volume": "soft",
@@ -2215,7 +2233,7 @@
   "note": "輕聲叮嚀"
  },
  "ch1_t_umbrella_stand_01": {
-  "text": "禾留下來的。她都叫它 kasa，老港話。",
+  "text": "這些傘都是禾留下來的。她都叫它 kasa，是老港話。",
   "emotion": "sad",
   "intensity": 1,
   "volume": "soft",
@@ -2260,7 +2278,7 @@
   "note": "試探"
  },
  "ch1_t_lamp_voice_first_02": {
-  "text": "那個喇叭爛成那樣，誰講話都像我啦。",
+  "text": "那個喇叭那麼爛，誰的聲音放出來都像我啦。",
   "emotion": "tease",
   "intensity": 1,
   "volume": "normal",
@@ -2278,7 +2296,7 @@
   "note": "回嘴"
  },
  "ch1_t_lamp_voice_first_04": {
-  "text": "欸，很傷人。",
+  "text": "欸，妳這樣講很傷人。",
   "emotion": "tease",
   "intensity": 1,
   "volume": "normal",
@@ -2305,7 +2323,7 @@
   "note": "認真追問"
  },
  "ch1_t_lamp_voice_second_02": {
-  "text": "……以前的聲音，又不一定跟現在一樣。",
+  "text": "……人的聲音會變啊，以前跟現在又不一定一樣。",
   "emotion": "sad",
   "intensity": 2,
   "volume": "soft",
@@ -2350,7 +2368,7 @@
   "note": "愣了一下"
  },
  "ch1_t_lamp_voice_revisit_01": {
-  "text": "不要再問喇叭了啦。",
+  "text": "妳不要再問喇叭的事了啦。",
   "emotion": "sad",
   "intensity": 1,
   "volume": "soft",
@@ -2377,7 +2395,7 @@
   "note": "注意到布"
  },
  "ch1_t_clinic_cloth_look_02": {
-  "text": "載妳來的那個人吧。他們說他放下就走了。",
+  "text": "應該是載妳來的那個人的吧。他們說他把妳放下就走了。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -2395,7 +2413,7 @@
   "note": "自問"
  },
  "ch1_t_clinic_cloth_take_01": {
-  "text": "那就當作沒人要的。",
+  "text": "沒有人的話，那我就拿走了。",
   "emotion": "tease",
   "intensity": 1,
   "volume": "soft",
@@ -2422,7 +2440,7 @@
   "note": "不拿"
  },
  "ch1_t_clinic_cloth_leave_02": {
-  "text": "嗯。電話亭在哪，門口的人會跟妳說。",
+  "text": "嗯。妳要找電話亭的話，問門口的人就好。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -2494,7 +2512,7 @@
   "note": "邊甩雨邊回，沒當一回事"
  },
  "ch1_p01_door_03": {
-  "text": "妳又在算晴岸那間房子喔。去那裡光是電梯就要換兩趟。",
+  "text": "妳又在算晴岸那間房子的錢喔。那麼遠，電梯就要換兩次。",
   "emotion": "tease",
   "intensity": 1,
   "volume": "normal",
@@ -2503,7 +2521,7 @@
   "note": "探頭看她的本子，半調侃"
  },
  "ch1_p01_door_04": {
-  "text": "四十八萬，我有兩萬七千四了。那裡下午有太陽，你衣服才會乾。",
+  "text": "要四十八萬，我已經存了兩萬七千四。那裡下午有太陽，你衣服才會乾。",
   "emotion": "warm",
   "intensity": 2,
   "volume": "normal",
@@ -2512,7 +2530,7 @@
   "note": "數字唸得很認真，說到搬過去時抬頭看他"
  },
  "ch1_p01_door_05": {
-  "text": "我在這裡住得好好的。衣服晾久一點，也是會乾啊。",
+  "text": "我在這裡住得很好啊，衣服多晾幾天就乾了。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -2521,7 +2539,7 @@
   "note": "打哈哈岔開"
  },
  "ch1_p01_door_06": {
-  "text": "你上次曬到太陽是什麼時候？……一成我會照給，你不要把我的保單停掉。",
+  "text": "你有多久沒曬到太陽了？……那一成我會照樣給你，你不要把我的保單停掉。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -2530,7 +2548,7 @@
   "note": "前半是真的在問；他沒答，後半才轉去講保單"
  },
  "ch1_p01_door_07": {
-  "text": "後面那批靶妳去試一試，試完再來吃飯。",
+  "text": "後面剛收了一批靶，妳去試試看，試完再來吃飯。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "soft",
@@ -2548,7 +2566,7 @@
   "note": "公共廣播，溫柔、平板、沒有情緒"
  },
  "ch1_p02_talk_01": {
-  "text": "今天收的都在後面，單子在桌上。",
+  "text": "今天收來的東西都放在後面，單子在桌上。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -2557,7 +2575,7 @@
   "note": "交代今天的貨"
  },
  "ch1_p02_talk_02": {
-  "text": "又買一整批？上次那箱訓練彈都還沒賣完。",
+  "text": "你怎麼又買一整批？上次那箱訓練彈都還沒賣完欸。",
   "emotion": "tease",
   "intensity": 1,
   "volume": "normal",
@@ -2566,7 +2584,7 @@
   "note": "嫌他又進貨"
  },
  "ch1_p02_talk_03": {
-  "text": "便宜嘛。工具在搬貨台上，妳跳上去拿，我這個腰上不去喔。",
+  "text": "因為很便宜嘛。工具放在搬貨台上，妳跳上去拿一下，我的腰上不去了喔。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -2593,7 +2611,7 @@
   "note": "掂了掂"
  },
  "ch1_p03_range_01": {
-  "text": "用妳自己的槍打打看，看這個靶準不準。",
+  "text": "妳用自己的槍打打看，看這個靶準不準。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -2602,7 +2620,7 @@
   "note": "像一起幹活"
  },
  "ch1_p03_range_02": {
-  "text": "你站後面一點，站到白線外面。",
+  "text": "你先退後一點，站到白線外面去。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -2620,7 +2638,7 @@
   "note": "嘴上答應，腳沒動多少"
  },
  "ch1_p03_range_04": {
-  "text": "鉸鏈是新換的，你又被騙了。",
+  "text": "這個鉸鏈是後來才換上去的，你又被騙了。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -2638,7 +2656,7 @@
   "note": "得意"
  },
  "ch1_p03_hit_02": {
-  "text": "是我準。它的框在晃。",
+  "text": "那是我打得準。你看，它的框一直在晃。",
   "emotion": "tease",
   "intensity": 1,
   "volume": "normal",
@@ -2647,7 +2665,7 @@
   "note": "頂回去"
  },
  "ch1_p03_hit_03": {
-  "text": "上面還有一個，妳想打就跳上去，不想打就往後面走。",
+  "text": "上面還有一個，妳想打就跳上去打，不想打的話就往後面走。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -2665,7 +2683,7 @@
   "note": "確認"
  },
  "ch1_p04_intro_01": {
-  "text": "刀也試試看。巷子很窄，槍會轉不過來。",
+  "text": "刀也順便試一下。巷子那麼窄，妳拿槍會轉不過來。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -2683,7 +2701,7 @@
   "note": "挑毛病"
  },
  "ch1_p04_intro_03": {
-  "text": "貼一貼就好啦。旁邊那台會打人，打之前燈會亮，看到燈亮再擋喔。",
+  "text": "貼一貼就好啦。旁邊那台會打人，妳看到燈亮就趕快把盾舉起來喔。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -2701,7 +2719,7 @@
   "note": "半開玩笑"
  },
  "ch1_p04_melee_01": {
-  "text": "這把握得住，可以賣。",
+  "text": "這把還滿好握的，可以賣。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "soft",
@@ -2719,7 +2737,7 @@
   "note": "先急，說完才碎念"
  },
  "ch1_p04_fall_02": {
-  "text": "是墊子捲起來了，這次不算。",
+  "text": "是墊子捲起來害我絆到，這次不算。",
   "emotion": "cold",
   "intensity": 1,
   "volume": "normal",
@@ -2728,7 +2746,7 @@
   "note": "不認輸"
  },
  "ch1_p04_fall_03": {
-  "text": "好，這次不算。燈亮了再舉盾喔。",
+  "text": "好好好，這次不算。下次妳看到燈亮，就要舉盾喔。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -2746,7 +2764,7 @@
   "note": "有點得意，不讓他聽到"
  },
  "ch1_p04_dash_01": {
-  "text": "靶框鬆了，那根桿子太長，其他可以賣。",
+  "text": "靶框鬆掉了，那根桿子也太長，其他的都可以賣。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "loud",
@@ -2764,7 +2782,7 @@
   "note": "從櫃台喊回來"
  },
  "ch1_p05_service_fall_01": {
-  "text": "上面寫復原會忘東西。這個我的保單有包嗎？",
+  "text": "上面寫說復原之後會忘記事情。我的保單有包含這個嗎？",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -2791,7 +2809,7 @@
   "note": "抓到他講話不通"
  },
  "ch1_p05_service_fall_04": {
-  "text": "看最下面那行。電話亭要進去按一下，從旁邊走過去的不算。妳每次都忘記。",
+  "text": "看最下面那行。電話亭要走進去按才算數，路過的不算，妳每次都忘記。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -2800,7 +2818,7 @@
   "note": "交代流程"
  },
  "ch1_p05_service_fall_05": {
-  "text": "剛才那一跤不用寫上去喔，摔在墊子上又不算死。",
+  "text": "妳剛才跌倒那次不用寫上去喔，摔在墊子上又不會死。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -2809,7 +2827,7 @@
   "note": "安撫"
  },
  "ch1_p05_service_clean_01": {
-  "text": "上面寫復原會忘東西。這個我的保單有包嗎？",
+  "text": "上面寫說復原之後會忘記事情。我的保單有包含這個嗎？",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -2836,7 +2854,7 @@
   "note": "抓到他講話不通"
  },
  "ch1_p05_service_clean_04": {
-  "text": "看最下面那行。電話亭要進去按一下，從旁邊走過去的不算。妳每次都忘記。",
+  "text": "看最下面那行。電話亭要走進去按才算數，路過的不算，妳每次都忘記。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -2872,7 +2890,7 @@
   "note": "回嘴"
  },
  "ch1_p06_call_03": {
-  "text": "叫她也下來吃啦，我飯煮太多了喔。",
+  "text": "妳叫她也下來一起吃啦，我飯煮太多了喔。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "loud",
@@ -2890,7 +2908,7 @@
   "note": "像吩咐家裡人"
  },
  "ch1_p_k_backyard_01": {
-  "text": "我在這裡看，妳試妳的。",
+  "text": "我站在這邊看就好，妳慢慢來。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -2899,7 +2917,7 @@
   "note": "像吩咐家裡人"
  },
  "ch1_p_k_after_01": {
-  "text": "飯在廚房，旁邊那扇門進去。吃完再上屋頂喔。",
+  "text": "飯在廚房，從旁邊那扇門進去就是了。妳吃完再上屋頂喔。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -2908,7 +2926,7 @@
   "note": "像吩咐家裡人"
  },
  "ch1_hub_brief_01": {
-  "text": "禮拜天就是禮拜天，妳還問。快去工作啦。",
+  "text": "就跟妳說禮拜天不行了，妳還問。快去工作啦。",
   "emotion": "tease",
   "intensity": 1,
   "volume": "normal",
