@@ -63,7 +63,7 @@ static func _hud(hud: Hud, out: Array[Dictionary]) -> void:
 		if hud.ammo_tray != null and _shown(hud.ammo_tray) and hud.ammo_tray.presence.alpha >= VISIBLE_ALPHA:
 			_add(out, "ammo", "readout")
 	if hud.toast_banner != null and hud.toast_banner.is_showing():
-		_add(out, "banner", "text")
+		_add(out, "banner", "text", hud.toast_banner.shown_text())
 	if hud.pickup_feed != null and hud.pickup_feed.is_visible_in_tree():
 		for line in hud.pickup_feed.lines():
 			_add(out, "pickup_feed", "text", line)

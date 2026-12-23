@@ -29,6 +29,11 @@ const DEFAULTS := {
 	},
 	"timing": {"on_change_seconds": 3.0, "objective_seconds": 6.0, "idle_reveal_seconds": 3.0, "board_taught_seconds": 2.5},
 	"limits": {"max_text_elements": 3, "max_boards_per_chapter": 3},
+	"text_priority": {
+		"order": ["speech", "key_move", "notice", "interaction", "challenge", "ambient", "object_hint", "board"],
+		"beside": {"speech": ["key_move", "notice", "interaction"], "ambient": ["key_move", "interaction"]},
+		"notice_wait_seconds": 6.0, "challenge_settle_seconds": 0.8, "banner_rows": [112, 48, 72, 96, 136],
+	},
 }
 ## 只能是這幾個值的欄位。
 const CHOICES := {
@@ -74,6 +79,26 @@ static func timing(key: String) -> float:
 
 static func limit(key: String) -> int:
 	return int(_rules()["limits"][key])
+
+
+## 文字種類的先後（0 最先）；種類見 TextTraffic.NAMES。
+static func text_rank(kind: String) -> int:
+	return (_rules()["text_priority"]["order"] as Array).find(kind)
+
+
+## 兩種文字可不可以同時在畫面上（登記在任一邊都算）。
+static func text_beside(first: String, second: String) -> bool:
+	var beside: Dictionary = _rules()["text_priority"]["beside"]
+	return (beside.get(first, []) as Array).has(second) or (beside.get(second, []) as Array).has(first)
+
+
+## text_priority 的其餘欄位（橫幅的等待秒數與可以放的高度）。
+static func text_timing(key: String) -> float:
+	return float(_rules()["text_priority"][key])
+
+
+static func banner_rows() -> Array:
+	return _rules()["text_priority"]["banner_rows"]
 
 
 ## 某個元素是不是只在數值改變後短暫出現。
@@ -178,6 +203,7 @@ static func _validated(source: Dictionary, origin: String) -> Dictionary:
 		out["hud_layout"] = layout
 	else:
 		push_error("[HudRules] %s hud_layout：必須是 corners 或 character。" % origin)
+	_validate_priority(source.get("text_priority", {}), out["text_priority"], origin)
 	var densities: Variant = source.get("densities", {})
 	if not densities is Dictionary:
 		push_error("[HudRules] %s densities：必須是物件。" % origin)
@@ -200,3 +226,33 @@ static func _validated(source: Dictionary, origin: String) -> Dictionary:
 			else:
 				push_error("[HudRules] %s densities.%s.%s：值 %s 不合法，使用預設 %s。" % [origin, mode, key, str(v), str(fallback)])
 	return out
+
+
+## 文字的先後：每一種都要列到、不能重複；寫錯的欄位記錄位置並保留預設。
+static func _validate_priority(given: Variant, out: Dictionary, origin: String) -> void:
+	if not given is Dictionary:
+		push_error("[HudRules] %s text_priority：必須是物件。" % origin)
+		return
+	var kinds: Array = DEFAULTS["text_priority"]["order"]
+	var known := func(kind: Variant) -> bool: return kinds.has(kind)
+	var number := func(v: Variant) -> bool: return (v is int or v is float) and float(v) >= 0.0
+	var order: Variant = given.get("order", out["order"])
+	if order is Array and order.size() == kinds.size() and kinds.all(func(kind: String) -> bool: return order.has(kind)):
+		out["order"] = order
+	else:
+		push_error("[HudRules] %s text_priority.order：要剛好列出 %s 各一次。" % [origin, ", ".join(kinds)])
+	var beside: Variant = given.get("beside", out["beside"])
+	if beside is Dictionary and beside.keys().all(known) and beside.values().all(func(list: Variant) -> bool: return list is Array and list.all(known)):
+		out["beside"] = beside
+	else:
+		push_error("[HudRules] %s text_priority.beside：必須是「種類：[種類]」。" % origin)
+	for key: String in ["notice_wait_seconds", "challenge_settle_seconds"]:
+		if number.call(given.get(key, out[key])):
+			out[key] = given.get(key, out[key])
+		else:
+			push_error("[HudRules] %s text_priority.%s：必須是不小於 0 的數字。" % [origin, key])
+	var rows: Variant = given.get("banner_rows", out["banner_rows"])
+	if rows is Array and not rows.is_empty() and rows.all(number):
+		out["banner_rows"] = rows
+	else:
+		push_error("[HudRules] %s text_priority.banner_rows：必須是高度的清單。" % origin)

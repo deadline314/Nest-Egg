@@ -124,7 +124,10 @@ func _test_boss() -> void:
 		check(await _wait_playing(boss, true, 90), "the watchdog makes an entrance")
 		check(level.camera._presentation_owner != null, "the camera goes to it")
 		check(not level.hud.boss_bar.is_open(), "no health bar yet")
+		level.hud._hint_expired = false
+		level.hud._controls_card.modulate.a = 1.0
 		await physics_frames(40)
+		check(not level.hud._controls_card.visible and not level.hud.crosshair.visible, "the skip key means one thing: no controls card and no crosshair while she watches")
 		check(level.player.is_on_floor(), "the player lands instead of hanging in the air")
 		if not again:
 			var stood := level.player.global_position.x

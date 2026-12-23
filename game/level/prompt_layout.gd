@@ -61,9 +61,14 @@ static func release_interaction(prompt: WorldPrompt) -> void:
 ## 有沒有互動提示（不是講話的世界提示）正展開著。
 static func any_showing() -> bool:
 	for prompt in _prompts:
-		if is_instance_valid(prompt) and prompt.voice == TextTraffic.Voice.NONE and prompt.is_showing() and prompt.display_alpha() > 0.2:
+		if is_instance_valid(prompt) and prompt.voice != TextTraffic.Voice.BOARD and prompt.is_showing() and prompt.display_alpha() > 0.2:
 			return true
 	return false
+
+
+## 有沒有提示正在讓位給對話、還沒淡完。
+static func clearing_for_speech() -> bool:
+	return _prompts.any(func(prompt: WorldPrompt) -> bool: return is_instance_valid(prompt) and prompt.is_clearing_for_speech())
 
 
 static func invalidate() -> void:
@@ -251,11 +256,11 @@ static func _collect_obstacles() -> void:
 	collect_obstacles_except(null, _obstacle_rects)
 
 
-## Bubble layout excludes its own child owners, avoiding feedback from last frame's boxes.
+## A layout excludes itself and its own child owners, avoiding feedback from last frame's boxes.
 static func collect_obstacles_except(excluded_owner: Node, output: Array[Rect2], excluded_item: Node = null) -> void:
 	output.clear()
 	for owner in _obstacles:
-		if owner == excluded_item or (excluded_owner != null and is_instance_valid(owner) and excluded_owner.is_ancestor_of(owner)):
+		if owner == excluded_item or (excluded_owner != null and is_instance_valid(owner) and (owner == excluded_owner or excluded_owner.is_ancestor_of(owner))):
 			continue
 		if is_instance_valid(owner) and not owner.is_queued_for_deletion() and _obstacles[owner].is_valid():
 			var rect: Rect2 = _obstacles[owner].call()

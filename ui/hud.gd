@@ -11,6 +11,8 @@ const TOAST_TIME := 2.2
 ## 公告橫幅（區域挑戰、檢查點、警告）平常的位置；通訊框同時在畫面上而且會疊到時，橫幅排到通訊框下方（NE-505）。
 const TOAST_HOME := Vector2(220, 112)
 const TOAST_BELOW_RADIO_GAP := 4.0
+## 橫幅要讓開走過來的人時，上下移動的速度（像素／秒）。
+const TOAST_DODGE_SPEED := 240.0
 const CONTROLS_HINT_TIME := 5.0
 const HUD_TEXT := {
 	"zh": {
@@ -100,6 +102,10 @@ var _hint_caps: Array[PanelContainer] = []
 ## 資訊減法（NE-510）：數值類元素各自一層淡出容器與一份顯示規則；精簡模式下只在改變後出現（HudRules）。
 ## [規則欄位, 淡出容器, HudPresence]
 var _fades: Array[Array] = []
+## 還在等的橫幅文字，與橫幅目前該在的高度（NE-591）。
+var _notices := NoticeQueue.new()
+var _toast_y := TOAST_HOME.y
+var _toast_obstacles: Array[Rect2] = []
 var _loadout_signature := ""
 var _item_total := -1
 ## 操作說明卡「每個存檔只出現一次」的記號。
@@ -177,6 +183,7 @@ func _ready() -> void:
 	toast_banner = UiBanner.new()
 	toast_banner.position = TOAST_HOME
 	toast_banner.center_x = 320.0
+	toast_banner.gave_way.connect(_on_banner_gave_way)
 	root.add_child(toast_banner)
 
 	_controls_card = PanelContainer.new()
@@ -234,9 +241,10 @@ func _ready() -> void:
 	EventBus.boss_bar_closed.connect(boss_bar.close)
 	EventBus.boss_cells_changed.connect(boss_bar.set_cells)
 	EventBus.toast_requested.connect(show_toast)
+	EventBus.challenge_notice_requested.connect(show_toast.bind(TextTraffic.Voice.CHALLENGE))
 	EventBus.pickup_notice_requested.connect(_show_pickup_notice)
 	EventBus.weapon_acquired.connect(weapon_bar.announce)
-	EventBus.toast_dismiss_requested.connect(toast_banner.dismiss_text)
+	EventBus.toast_dismiss_requested.connect(_dismiss_toast)
 	EventBus.lives_changed.connect(_on_lives_changed)
 	# 剛打中敵人、剛受傷也算交戰（HudRules.hud_combat），非戰鬥資訊先讓位。
 	EventBus.hit_confirmed.connect(func(_at: Vector2, _killed: bool) -> void: HudRules.note_combat())
@@ -567,6 +575,7 @@ func _notification(what: int) -> void:
 func _process(delta: float) -> void:
 	_timer_label.text = UiKit.format_time(GameState.run_time)
 	_update_fades(delta)
+	_update_toast(delta)
 	# Object reading has no black bars, but still owns a modal's header and skip key.
 	_framing_edge_root.visible = not _controls_framed and not Story.is_cinematic_active()
 	if _hint_owner != null:
@@ -577,7 +586,7 @@ func _process(delta: float) -> void:
 	var dead := level != null and (level.died or (is_instance_valid(level.player) and level.player.is_dead()))
 	if _controls_card.modulate.a > 0.0:
 		var notice_uses_pause := _hint_template.contains("{pause}") and DialogueLayer.radio_visible(true)
-		_controls_card.visible = not _hint_expired and not dead and not get_tree().paused and not Story.is_cinematic_active() and not GameplayLock.is_locked() and not _controls_framed and not HudRules.hud_combat() and not toast_banner.is_showing() and not notice_uses_pause
+		_controls_card.visible = not _hint_expired and not dead and not get_tree().paused and not Story.is_cinematic_active() and not GameplayLock.is_locked() and not _controls_framed and not HudRules.hud_combat() and not toast_banner.is_showing() and not notice_uses_pause and not _is_watching(level) and TextTraffic.speaker() == 0 and not PromptLayout.any_showing()
 		if _controls_card.visible:
 			HudRules.mark_taught(_teach_id(_hint_template))
 		if _controls_card.visible and not _controls_dismissing:
@@ -587,23 +596,83 @@ func _process(delta: float) -> void:
 
 
 ## 取得類放進左上角的拾取紀錄（不擋戰鬥畫面）；檢查點、警告與其他提示用畫面中央的橫幅。
-func show_toast(text: String) -> void:
+## 公告馬上出；區域挑戰排隊等畫面靜下來（NoticeQueue，NE-591）。
+func show_toast(text: String, voice: int = TextTraffic.Voice.ANNOUNCE) -> void:
 	var kind := _toast_kind(text)
 	if kind == UiBanner.Kind.ITEM:
 		_show_pickup_notice(text)
 		return
-	_place_toast()
-	toast_banner.show_text(text, kind, TOAST_TIME)
+	if voice != TextTraffic.Voice.ANNOUNCE:
+		_notices.add(text, voice)
+		return
+	if toast_banner.is_speaking():
+		_on_banner_gave_way(toast_banner.shown_text(), toast_banner.voice)
+	if TextTraffic.claim(toast_banner, voice):
+		_display_toast(text, voice)
+	else:
+		TextTraffic.release(toast_banner)
+		_notices.add(text, voice)
 
 
-## 通訊框在畫面中上方時，公告橫幅不疊上去：排到通訊框下方，兩段字都讀得到（通訊框也會避開已經亮著的橫幅）。
-func _place_toast() -> void:
+func _display_toast(text: String, voice: int) -> void:
+	toast_banner.show_text(text, _toast_kind(text), TOAST_TIME, voice)
+	_toast_y = _free_toast_row()
+	toast_banner.position.y = _toast_y
+
+
+## 還沒讀完就被蓋掉的區域挑戰，等一下再出一次；公告過了就過了。
+func _on_banner_gave_way(text: String, voice: int) -> void:
+	if voice == TextTraffic.Voice.CHALLENGE:
+		_notices.add(text, voice)
+
+
+func _dismiss_toast(text: String) -> void:
+	_notices.remove(text)
+	toast_banner.dismiss_text(text)
+
+
+func _update_toast(delta: float) -> void:
+	if not _notices.is_empty():
+		var entry := _notices.next(delta)
+		if not entry.is_empty():
+			_display_toast(entry["text"], entry["voice"])
+	if not toast_banner.is_speaking():
+		return
+	if _toast_overlap(_toast_y) > 0.0:
+		_toast_y = _free_toast_row()
+	if toast_banner.position.y != _toast_y:
+		toast_banner.position.y = _toast_y if Settings.get_reduce_ui_motion() else move_toward(toast_banner.position.y, _toast_y, TOAST_DODGE_SPEED * delta)
+
+
+## 第一個不蓋住人物、氣泡、通訊框與角落儀表的高度；全都擠滿時挑蓋住最少的。
+func _free_toast_row() -> float:
+	var rows := HudRules.banner_rows().duplicate()
 	var radio := DialogueLayer.radio_rect()
-	var height := maxf(toast_banner.size.y, toast_banner.get_combined_minimum_size().y)
-	var y := TOAST_HOME.y
-	if radio.has_area() and radio.position.y < TOAST_HOME.y + height and radio.end.y + TOAST_BELOW_RADIO_GAP > TOAST_HOME.y:
-		y = radio.end.y + TOAST_BELOW_RADIO_GAP
-	toast_banner.position.y = y
+	if radio.has_area():
+		rows.insert(1, radio.end.y + TOAST_BELOW_RADIO_GAP)
+	var best: float = rows[0]
+	var least := INF
+	for y: float in rows:
+		var covered := _toast_overlap(y)
+		if covered < least:
+			least = covered
+			best = y
+	return best
+
+
+## 橫幅放在高度 y 時會蓋住多少東西（畫面像素的面積）。準星跟著滑鼠跑，不算。
+func _toast_overlap(y: float) -> float:
+	var rect := toast_banner.rect_at(y)
+	var covered := rect.intersection(DialogueLayer.radio_rect()).get_area()
+	PromptLayout.collect_obstacles_except(toast_banner, _toast_obstacles, crosshair)
+	var to_screen := get_viewport().get_canvas_transform()
+	for obstacle in _toast_obstacles:
+		covered += rect.intersection(to_screen * obstacle).get_area()
+	return covered
+
+
+func _is_watching(level: Level) -> bool:
+	return level != null and is_instance_valid(level.player) and level.player.is_watching()
 
 
 func _show_pickup_notice(text: String) -> void:

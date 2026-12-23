@@ -11,6 +11,8 @@ extends Node2D
 const TEXT_LAYOUT = preload("res://game/level/world_text_layout.gd")
 
 const FADE_SPEED := 6.0
+## 不同種類的提示搶名額時，種類比距離重要：每一級差這麼遠（世界像素）。
+const LANE_GAP := 10000.0
 ## 被推開時移動的速度（像素／秒）：提示是滑到新位置，不是跳過去。
 const NUDGE_SPEED := 240.0
 const PADDING := Vector2(5, 3)
@@ -60,8 +62,8 @@ const REJECT_SWINGS := 3.0
 
 var enabled := true
 ## 這個提示是不是「在講話」的文字（教學看板）：是的話要和氣泡輪流，只在拿到發言時展開（TextTraffic，NE-491）。
-## 按鍵邀請（互動提示）維持 NONE，永遠可以顯示。
-var voice: int = TextTraffic.Voice.NONE
+## 平常是按鍵提示；沒有寫按鍵、也不屬於互動對象的，就是物件的小提示（kind），有更重要的字時先不出。
+var voice: int = TextTraffic.Voice.INTERACTION
 ## 提示出現的條件。物件有自己的「按互動鍵有效」判斷時指定它（看到提示就一定按得動）；
 ## 沒指定就用「玩家在 radius 內」。
 var reach_check: Callable
@@ -339,22 +341,38 @@ func _player_near() -> bool:
 	# 倒下之後死亡畫面接手；不要再對倒地的主角邀請移動、跳躍或互動。
 	if player != null and player.has_method(&"is_dead") and player.call(&"is_dead"):
 		return false
+	# 站著看頭目登場時不能操作，也不提示操作。
+	if player != null and player.has_method(&"is_watching") and player.call(&"is_watching"):
+		return false
 	var in_reach: bool = reach_check.call() if reach_check.is_valid() \
 			else player != null and player.global_position.distance_to(global_position - offset) <= radius
 	var wants := in_reach and (not is_instance_valid(interaction_owner) or Story.framing.is_interaction_prompt_target(interaction_owner))
-	if voice == TextTraffic.Voice.NONE:
-		if not wants:
-			PromptLayout.release_interaction(self)
-			return false
+	var lane := kind()
+	if not wants:
+		PromptLayout.release_interaction(self)
+		TextTraffic.release(self)
+		return false
+	if TextTraffic.PROMPTS.has(lane):
 		# 選到的互動對象永遠優先；其餘依距離排隊，只有最近的幾個展開（NE-510）。
 		var selected := is_instance_valid(interaction_owner) and Story.framing.interaction_prompt_target() == interaction_owner
 		var anchor := global_position - offset
 		var distance := -1.0 if selected else (player.global_position.distance_to(anchor) if player != null else radius)
-		return PromptLayout.claim_interaction(self, distance)
-	if not wants:
-		TextTraffic.release(self)
-		return false
-	return TextTraffic.claim(self, voice)
+		if not PromptLayout.claim_interaction(self, distance + float(HudRules.text_rank(TextTraffic.NAMES[lane])) * LANE_GAP):
+			TextTraffic.release(self)
+			return false
+	return TextTraffic.claim(self, lane)
+
+
+## 這個提示是哪一種文字（TextTraffic.Voice）。
+func kind() -> int:
+	if voice == TextTraffic.Voice.INTERACTION and interaction_owner == null and not text.contains("{"):
+		return TextTraffic.Voice.OBJECT_HINT
+	return voice
+
+
+## 正在讓位給對話、還沒淡完：對話等它收掉才開口，兩段字不會疊著出現。
+func is_clearing_for_speech() -> bool:
+	return _alpha > 0.05 and visible and not TextTraffic.beside_speech(kind())
 
 
 func _interaction_superseded() -> bool:

@@ -61,7 +61,7 @@ func _process(delta: float) -> void:
 	if _intro_in <= 0.0:
 		set_process(false)
 		if not done and not failed:
-			EventBus.toast_requested.emit(_text(INTRO_TEXT) % data.goal_for(Story.language))
+			EventBus.challenge_notice_requested.emit(_text(INTRO_TEXT) % data.goal_for(Story.language))
 
 
 ## 這一種挑戰要不要每一格看玩家或敵人。
@@ -126,6 +126,7 @@ func _show_clock() -> void:
 	add_child(_clock_anchor)
 	_clock = WorldPrompt.new()
 	_clock.offset = CLOCK_OFFSET
+	_clock.voice = TextTraffic.Voice.NONE  # 倒數是讀數，不跟提示排隊
 	_clock.reach_check = func() -> bool: return time_left >= 0.0 and not done and not failed
 	_clock_anchor.add_child(_clock)
 	_clock_shown = -1
@@ -144,7 +145,7 @@ func fail(text: Dictionary = FAIL_TEXT) -> void:
 		return
 	failed = true
 	_hide_clock()
-	EventBus.toast_requested.emit(_text(text))
+	_report(_text(text))
 
 
 func _on_environment_kill(_enemy_id: StringName, _source_id: StringName) -> void:
@@ -161,14 +162,20 @@ func add_progress(amount: int) -> bool:
 	done = true
 	var gained := Progression.add_credits(data.reward_credits)
 	if data.kind == AreaChallengeData.Kind.TIMED_REACH and time_left >= 0.0:
-		EventBus.toast_requested.emit(_text(DONE_TIMED_TEXT) % [data.time_limit - time_left, gained])
+		_report(_text(DONE_TIMED_TEXT) % [data.time_limit - time_left, gained])
 	else:
-		EventBus.toast_requested.emit(_text(DONE_TEXT) % [data.goal_for(Story.language), gained])
+		_report(_text(DONE_TEXT) % [data.goal_for(Story.language), gained])
 	Sfx.play(&"pickup", -4.0)
 	completed.emit(self)
 	if data.done_scene != &"":
 		Story.play(data.done_scene)   # 一句反應：氣泡或通訊，不鎖操作
 	return true
+
+
+## 有結果了：還在等著出的說明就不用再出。
+func _report(text: String) -> void:
+	EventBus.toast_dismiss_requested.emit(_text(INTRO_TEXT) % data.goal_for(Story.language))
+	EventBus.challenge_notice_requested.emit(text)
 
 
 func _text(table: Dictionary) -> String:

@@ -1,56 +1,84 @@
 class_name TextTraffic
 extends RefCounted
-## 文字的交通管制（NE-491）：畫面上一次只有一個「在講話」的文字塊。
-## 互動提示（按鍵邀請）不是講話，永遠可以顯示；過場對話與通訊本來就會暫停或蓋住其他文字。
-## 其餘想講話的來源（對主角說的話、路人閒聊、教學看板）每一格提出要求，只有優先順序最高的拿到發言；
-## 同樣高時先來的保留發言，不會兩邊搶著閃動。沒拿到的延後（氣泡等著、看板只亮著螢幕不展開文字）。
-## 加上互動提示，同一格畫面上展開的文字塊最多兩塊；位置不重疊由 PromptLayout 負責。
+## 文字的交通管制（NE-491、NE-591）：同一時間最多一則對話加一則提示，而且重要的先出。
+## 每一種文字屬於一個種類；種類的先後（order）與哪些可以和對話並存（beside）寫在 data/ui/hud_rules.json 的 text_priority。
+## 想出現的來源每一格提出一次要求；有更重要、又不能並存的文字在場時就先不出（還沒出的延後，已經出來的淡掉）。
+## 同一種類先來的先出，不會兩邊搶著閃動。位置不重疊由 PromptLayout 負責。
 
-## 講話的優先順序：數字大的先講。ANNOUNCE 是畫面上方的公告橫幅（區域挑戰、警告）：公告亮著時其他講話的文字等它收掉。
-enum Voice { NONE = 0, BOARD = 1, AMBIENT = 2, ADDRESSED = 3, ANNOUNCE = 4 }
-## 一個來源連續幾格沒有提出要求就視為不講了（容許一格的處理順序差）。
+## NONE 是讀數（例如倒數），不排隊；其餘的名稱對應資料檔裡的種類（NAMES）。
+enum Voice { NONE = 0, BOARD = 1, AMBIENT = 2, ADDRESSED = 3, ANNOUNCE = 4, KEY_MOVE = 5, INTERACTION = 6, CHALLENGE = 7, OBJECT_HINT = 8 }
+const NAMES := {
+	Voice.ADDRESSED: "speech", Voice.KEY_MOVE: "key_move", Voice.ANNOUNCE: "notice", Voice.INTERACTION: "interaction",
+	Voice.CHALLENGE: "challenge", Voice.AMBIENT: "ambient", Voice.OBJECT_HINT: "object_hint", Voice.BOARD: "board",
+}
+## 跟著物件的提示：同種類之間由 PromptLayout 的名額決定誰展開，這裡不排先後，也不算「有人在講話」。
+const PROMPTS: Array[int] = [Voice.KEY_MOVE, Voice.INTERACTION, Voice.OBJECT_HINT]
+## 一個來源連續幾格沒有提出要求就視為不要了（容許一格的處理順序差）。
 const STALE_FRAMES := 2
 
-## 來源的 instance id -> [優先順序, 最後一次要求的影格, 第一次要求的影格]
+## 來源的 instance id -> [種類, 最後一次要求的影格, 第一次要求的影格]
 static var _claims: Dictionary[int, PackedInt64Array] = {}
 
 
-## 這一格想講話；回傳現在是不是輪到它。每一格想講就要呼叫一次。
+## 這一格想出現；回傳現在可不可以。每一格想出現就要呼叫一次。
 static func claim(owner: Object, voice: int) -> bool:
 	if owner == null or voice <= Voice.NONE:
 		return true
 	var id := owner.get_instance_id()
 	var frame := Engine.get_process_frames()
-	var since := _claims[id][2] if _claims.has(id) else frame
+	var since := _claims[id][2] if _claims.has(id) and _claims[id][0] == voice else frame
 	_claims[id] = PackedInt64Array([voice, frame, since])
-	return speaker() == id
+	# 通訊不在這裡排隊，但它就是有人在講話。
+	if voice != Voice.ADDRESSED and DialogueLayer.radio_visible() and not _together(Voice.ADDRESSED, voice):
+		return false
+	_drop_stale()
+	for other: int in _claims:
+		if other != id and _ahead(other, id) and not _together(_claims[other][0], voice):
+			return false
+	return true
 
 
-## 不講了（離開範圍、講完、節點離開場景樹）。
+## 不出現了（離開範圍、講完、節點離開場景樹）。
 static func release(owner: Object) -> void:
 	if owner != null:
 		_claims.erase(owner.get_instance_id())
 
 
-## 目前拿到發言的來源（instance id）；沒有人要講時是 0。
+## 目前在講話的來源（instance id；跟著物件的提示不算講話）；沒有人要講時是 0。
 static func speaker() -> int:
-	var frame := Engine.get_process_frames()
+	_drop_stale()
 	var best := 0
-	var best_voice := -1
-	var best_since := 0
-	for id: int in _claims.keys():
-		var claim_data: PackedInt64Array = _claims[id]
-		if frame - claim_data[1] > STALE_FRAMES or not is_instance_id_valid(id):
-			_claims.erase(id)
-			continue
-		var voice := int(claim_data[0])
-		if voice > best_voice or (voice == best_voice and claim_data[2] < best_since):
+	for id: int in _claims:
+		if not PROMPTS.has(_claims[id][0]) and (best == 0 or _ahead(id, best)):
 			best = id
-			best_voice = voice
-			best_since = claim_data[2]
 	return best
+
+
+## 這一種能不能和對話同時在畫面上。
+static func beside_speech(voice: int) -> bool:
+	return voice == Voice.NONE or _together(Voice.ADDRESSED, voice)
 
 
 ## 測試用：清掉所有要求。
 static func reset() -> void:
 	_claims.clear()
+
+
+static func _drop_stale() -> void:
+	var frame := Engine.get_process_frames()
+	for id: int in _claims.keys():
+		if frame - _claims[id][1] > STALE_FRAMES or not is_instance_id_valid(id):
+			_claims.erase(id)
+
+
+## first 是不是排在 second 前面：先比種類，再比誰先來。
+static func _ahead(first: int, second: int) -> bool:
+	var a := _claims[first]
+	var b := _claims[second]
+	if a[0] == b[0]:
+		return not PROMPTS.has(int(a[0])) and (a[2] < b[2] or (a[2] == b[2] and first < second))
+	return HudRules.text_rank(NAMES[int(a[0])]) < HudRules.text_rank(NAMES[int(b[0])])
+
+
+static func _together(first: int, second: int) -> bool:
+	return HudRules.text_beside(NAMES[first], NAMES[second])

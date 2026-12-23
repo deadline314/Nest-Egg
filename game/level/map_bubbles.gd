@@ -171,10 +171,16 @@ func _process(delta: float) -> void:
 	# 交通管制：要講話就提出要求；沒輪到（理論上氣泡優先於看板，不會發生）就先不出下一句。
 	var granted := true
 	if is_busy():
-		granted = TextTraffic.claim(self, _current_voice())
-		# 戰鬥中不出現非戰鬥資訊（NE-510）：路人閒聊的下一句等交戰結束再說；對凜說的話照常。
-		if granted and _current_voice() == TextTraffic.Voice.AMBIENT and HudRules.in_combat():
+		var voice := _current_voice()
+		# 戰鬥中不出現非戰鬥資訊（NE-510）：路人閒聊的下一句等交戰結束再說，等的時候也不佔發言；對凜說的話照常。
+		if voice == TextTraffic.Voice.AMBIENT and HudRules.in_combat():
+			TextTraffic.release(self)
 			granted = false
+		else:
+			granted = TextTraffic.claim(self, voice)
+			# 要讓位的提示淡完才開口，兩段字不疊著出現（NE-591）。
+			if granted and _active.is_empty() and voice == TextTraffic.Voice.ADDRESSED and PromptLayout.clearing_for_speech():
+				granted = false
 	else:
 		TextTraffic.release(self)
 	_layout_boxes()

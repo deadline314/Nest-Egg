@@ -51,7 +51,7 @@ func _test_pickup_prompt_target() -> void:
 	await _wait_for_prompt_frame()
 	check(other._prompt._player_near() and not near._prompt._player_near(), "moving to the other object transfers the prompt to the actual pickup target")
 	await _press(&"interact")
-	await _wait_for_prompt_frame()
+	await _clear_notice()
 	check(level.player.carry.held == other and not near._prompt._player_near(), "the real interact key picks the advertised object and suppresses other pickup invitations")
 	check(other._prompt._player_near() and other._prompt.text == "{interact} 放下", "the held object offers the drop action")
 	await end_level(level)
@@ -62,6 +62,13 @@ func _wait_for_prompt_frame() -> void:
 	var prompt_frame := Engine.get_process_frames()
 	while Engine.get_process_frames() == prompt_frame:
 		await runner.get_tree().process_frame
+
+
+## 公告亮著時按鍵提示讓位（NE-591）；要檢查提示屬於誰之前先收掉公告。
+func _clear_notice() -> void:
+	level.hud._dismiss_toast(level.hud.toast_banner.shown_text())
+	await _wait_for_prompt_frame()
+	await _wait_for_prompt_frame()
 
 
 func _test_drop_near_switch() -> void:
@@ -90,12 +97,14 @@ func _test_drop_near_switch() -> void:
 	check(lever.active and not level.player.carry.is_holding(), "the next press can still toggle the switch from outside pickup reach")
 	place_player(14.7)
 	await physics_frames(25)
+	await _clear_notice()
 	check(lever.interaction_available() and level.player.carry.nearest_pickable() == crate, "the lever-side position is within reach of both interactions")
 	check(lever._prompt._player_near() and not crate._prompt._player_near(), "only the nearer switch offers its prompt")
 	await _press(&"interact")
 	check(not lever.active and not level.player.carry.is_holding(), "a press near the switch only toggles it")
 	place_player(15.15)
 	await physics_frames(25)
+	await _clear_notice()
 	check(lever.interaction_available() and level.player.carry.nearest_pickable() == crate, "the crate-side position is also within reach of both interactions")
 	check(crate._prompt._player_near() and not lever._prompt._player_near(), "only the nearer crate offers a pickup prompt")
 	await _press(&"interact")
@@ -117,7 +126,7 @@ func _test_drop_near_vehicle() -> void:
 	place_player(14.0 - 20.0 / 16.0)
 	await _aim(Vector2.LEFT)
 	await physics_frames(6)
-	await runner.get_tree().process_frame
+	await _clear_notice()
 	check(crate._prompt._player_near() and not vehicle._prompt._player_near(), "the drop affordance supersedes boarding")
 	await _press(&"interact")
 	check(crate.state == Throwable.State.REST and vehicle.driver == null, "dropping the crate never boards the vehicle")
@@ -159,6 +168,7 @@ func _test_drop_near_phone() -> void:
 	place_player(14.0 - 6.0 / 16.0)
 	await _aim(Vector2.RIGHT)
 	await physics_frames(6)
+	await _clear_notice()
 	check(booth.interaction_available() and crate._prompt._player_near() and not booth._prompt._player_near(),
 		"the held crate owns the prompt beside the reachable phone")
 	await _press(&"interact")

@@ -90,13 +90,14 @@ func _bind_player(player: Player) -> void:
 	_refresh_visibility()
 
 
-## 對話開始會同步暫停世界，因此可見性由事件同步更新；選項面板開著時也藏起來（準星不壓在選項上）。
-func _refresh_visibility() -> void:
+## 對話開始會同步暫停世界，因此可見性由事件同步更新；選項面板開著時也藏起來。
+## 站著看頭目登場與播過場只在每一格更新時看（polled）：取消對話的事件發出時，過場的旗標還沒清掉。
+func _refresh_visibility(polled := false) -> void:
 	if not is_inside_tree():
 		hide()
 		return
 	var player := _player()
-	visible = player != null and player.is_inside_tree() and not player.is_dead() and not player.is_noncombat_room() and (player.interaction == null or not player.interaction.active) \
+	visible = player != null and player.is_inside_tree() and not player.is_dead() and not (polled and (player.is_watching() or Story.is_cinematic_active())) and not player.is_noncombat_room() and (player.interaction == null or not player.interaction.active) \
 		and get_tree().get_first_node_in_group(CutsceneChoicePanel.GROUP) == null
 
 
@@ -107,7 +108,7 @@ func _process(delta: float) -> void:
 	_dry_left = maxf(0.0, _dry_left - delta)
 	_blocked_left = maxf(0.0, _blocked_left - delta)
 	var player := _player()
-	_refresh_visibility()
+	_refresh_visibility(true)
 	if not visible:
 		return
 	_bloom = player.aim_bloom

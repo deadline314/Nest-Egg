@@ -567,6 +567,7 @@ func _halt(perform: bool) -> void:
 		fsm.transition(&"halted")
 	_refresh_parts()
 	_pin_prompt = WorldPrompt.new()
+	_pin_prompt.voice = TextTraffic.Voice.KEY_MOVE
 	_pin_prompt.text = JanusConfig.hint_for(config, "pull_pin", Story.language)
 	_pin_prompt.radius = PIN_REACH.x + 8.0
 	_pin_prompt.interaction_owner = self

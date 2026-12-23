@@ -141,8 +141,23 @@ func _test_interest_mark() -> void:
 	var mark := yong.mark
 	var player := level.player
 	check(mark != null and mark.active and mark.pad_count() == 3, "yong's interest mark is active with three pads")
+	var toasts: Array[String] = []
+	var record := func(text: String) -> void: toasts.append(text)
+	EventBus.toast_requested.connect(record)
+	check(mark.marks_rect() == Rect2(), "nothing is drawn over her head before the first mark")
 	for i in 3:
 		_enemy_hit(player, 1)
+	EventBus.toast_requested.disconnect(record)
+	check(not toasts.has(mark.first_hint), "Lamp explains the pads, a banner does not repeat it (%s)" % [toasts])
+	var standing := player.global_position
+	player.global_position.y -= 90.0  # 跳到最高也不碰到上緣的血條
+	await frames(2)
+	var marks := player.get_viewport().get_canvas_transform() * mark.marks_rect()
+	var vitals: Rect2 = level.hud.instruments.get_global_transform_with_canvas() * level.hud.instruments.occupied_rects()["vitals"]
+	check(marks.has_area() and not marks.intersects(vitals) and marks.position.y > level.hud.boss_bar.position.y + 24.0, "the interest mark stays clear of the bars at the top (%s, %s)" % [marks, vitals])
+	player.global_position = standing
+	player.velocity = Vector2.ZERO
+	await physics_frames(20)
 	check(mark.stacks == 3 and is_equal_approx(player.hurtbox.damage_scale, 1.3), "each hit adds one interest stack, +10%% each (%d, %.2f)" % [mark.stacks, player.hurtbox.damage_scale])
 	var before := player.health.current
 	_enemy_hit(player, 2)

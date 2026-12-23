@@ -15,6 +15,8 @@ func run() -> void:
 	await _test_interaction_budget()
 	await _test_board_taught_once()
 	await _test_street_budget()
+	_test_text_priority()
+	await _test_text_priority_in_play()
 	Settings.set_hud_density(previous)
 	HudRules.combat_override = -1
 
@@ -161,3 +163,112 @@ func _test_street_budget() -> void:
 	Settings.set_hud_density(HudRules.MINIMAL)
 	HudRules.combat_override = -1
 	await end_level(level)
+
+
+## 文字的先後（NE-591）：資料寫的順序就是出現的順序；講話時只留能並存的；寫錯時退回預設。
+func _test_text_priority() -> void:
+	HudRules.override({})
+	var order: Array = HudRules._rules()["text_priority"]["order"]
+	var voice_of := {}
+	for voice: int in TextTraffic.NAMES:
+		voice_of[TextTraffic.NAMES[voice]] = voice
+	check(order.size() == TextTraffic.NAMES.size() and order.all(func(kind: String) -> bool: return voice_of.has(kind)), "every kind of text has its place in the order (%s)" % [order])
+	check(HudRules.text_rank("speech") < HudRules.text_rank("interaction") and HudRules.text_rank("interaction") < HudRules.text_rank("challenge") \
+			and HudRules.text_rank("challenge") < HudRules.text_rank("object_hint"), "speech, then operation prompts, then challenges, then object hints")
+	for upper in order.size():
+		for lower in range(upper + 1, order.size()):
+			TextTraffic.reset()
+			var late := RefCounted.new()
+			var early := RefCounted.new()
+			TextTraffic.claim(early, voice_of[order[lower]])
+			var first := TextTraffic.claim(late, voice_of[order[upper]])
+			var second := TextTraffic.claim(early, voice_of[order[lower]])
+			check(first and second == HudRules.text_beside(order[upper], order[lower]), "%s comes before %s, even when it arrives later" % [order[upper], order[lower]])
+	for kind: String in ["challenge", "object_hint", "board", "ambient"]:
+		check(not HudRules.text_beside("speech", kind), "%s waits while somebody speaks" % kind)
+	TextTraffic.reset()
+	HudRules.override({"text_priority": {"order": ["speech", "speech"], "beside": {"speech": ["nobody"]}, "banner_rows": [], "challenge_settle_seconds": 2.0}, "_origin": "test_hud_rules_bad"})
+	check(HudRules.text_rank("board") == order.size() - 1 and HudRules.text_beside("speech", "notice") and not HudRules.banner_rows().is_empty(), "a broken order falls back to the built-in one")
+	check(is_equal_approx(HudRules.text_timing("challenge_settle_seconds"), 2.0), "the valid part of it still applies")
+	HudRules.override({})
+
+
+## 市場口：聯絡員講電話時，旁邊有貨箱、電纜與區域挑戰。每一格最多一則對話加一則提示，橫幅不蓋住人。
+func _test_text_priority_in_play() -> void:
+	var skipping := Story.auto_skip
+	Story.auto_skip = false
+	var level := await start_level(load("res://data/levels/ch2_market_gate.tres") as LevelData)
+	level.player.health.setup(999, 0.0)
+	level.player.health.grant_invulnerability(100000.0)
+	level._next_story_trigger = level._layout.story_triggers.size()
+	var caller: Enemy
+	for node in runner.get_tree().get_nodes_in_group(&"enemies"):
+		if node.has_signal(&"calling") and (caller == null or (node as Enemy).global_position.x < caller.global_position.x):
+			caller = node
+	for node in runner.get_tree().get_nodes_in_group(&"enemies"):
+		if node != caller:
+			node.queue_free()
+	var cable := runner.get_tree().get_nodes_in_group(LiveCable.GROUP).reduce(func(near: LiveCable, other: LiveCable) -> LiveCable:
+		return other if absf(other.global_position.x - caller.global_position.x) < absf(near.global_position.x - caller.global_position.x) else near) as LiveCable
+	caller.set_physics_process(false)
+	caller.global_position.x = cable.global_position.x + 60.0
+	level.player.teleport_to(Vector2(cable.global_position.x - 20.0, caller.global_position.y))
+	level.camera.snap_to_target()
+	var hinted := false
+	for i in 40:
+		await runner.get_tree().process_frame
+		hinted = hinted or _hints(level).any(func(hint: Array) -> bool: return hint[0] == TextTraffic.Voice.OBJECT_HINT)
+	check(hinted, "the cable explains itself while nobody speaks")
+	const CHALLENGE := "區域挑戰：測試"
+	EventBus.challenge_notice_requested.emit(CHALLENGE)
+	caller.emit_signal(&"calling")
+	var spoken := 0.0
+	var beside := {}
+	var most := 0
+	var covering := 0.0
+	var reported := false
+	var waited := 0.0
+	while waited < 14.0 and not (reported and not level.hud.toast_banner.is_showing()):
+		await runner.get_tree().process_frame
+		waited += runner.get_process_delta_time()
+		var hints := _hints(level)
+		most = maxi(most, hints.size())
+		if level.bubbles().visible_count() > 0:
+			spoken += runner.get_process_delta_time()
+			for hint: Array in hints:
+				if not TextTraffic.beside_speech(hint[0]):
+					beside[hint[1]] = true
+		var banner := level.hud.toast_banner
+		if banner.is_speaking() and banner.modulate.a > 0.5:
+			reported = reported or banner.shown_text() == CHALLENGE
+			var world := banner.get_viewport().get_canvas_transform().affine_inverse() * Rect2(banner.position, banner.size)
+			for body: Node in [level.player, caller]:
+				covering = maxf(covering, world.intersection(body.prompt_obstacle_rect()).get_area())
+	check(spoken > 1.0, "he says his line (%.1f s)" % spoken)
+	check(beside.is_empty(), "no object hint and no challenge while he speaks (%s)" % [beside.keys()])
+	check(most <= 1, "never more than one hint at a time (%d)" % most)
+	check(reported, "the challenge is announced once it is quiet")
+	check(covering <= 0.0, "the banner covers nobody (%.0f)" % covering)
+	# 有人走到橫幅底下：橫幅讓開。
+	level.hud.show_toast("測試公告")
+	await runner.get_tree().process_frame
+	var banner := level.hud.toast_banner
+	var under := banner.get_viewport().get_canvas_transform().affine_inverse() * (banner.position + banner.size * 0.5)
+	caller.global_position = under + Vector2(0.0, caller.data.body_size.y - 6.0)
+	await runner.get_tree().create_timer(0.8).timeout
+	var world := banner.get_viewport().get_canvas_transform().affine_inverse() * Rect2(banner.position, banner.size)
+	check(banner.is_speaking() and not world.intersects(caller.prompt_obstacle_rect()), "a banner moves off somebody's head (%s, %s)" % [world, caller.prompt_obstacle_rect()])
+	Story.auto_skip = skipping
+	await end_level(level)
+
+
+## 這一格看得到的提示：[種類, 字]。
+func _hints(level: Level) -> Array:
+	var out := []
+	for prompt in PromptLayout.prompts():
+		if prompt.voice != TextTraffic.Voice.NONE and prompt.is_showing() and prompt.display_alpha() >= ScreenCensus.VISIBLE_ALPHA:
+			out.append([prompt.kind(), prompt.shown_text()])
+	var banner := level.hud.toast_banner
+	if banner.modulate.a >= ScreenCensus.VISIBLE_ALPHA:
+		out.append([banner.voice, banner.shown_text()])
+	return out

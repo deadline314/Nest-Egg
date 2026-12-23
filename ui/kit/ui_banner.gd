@@ -4,6 +4,8 @@ extends PanelContainer
 ## 再次呼叫 show_text 會直接接手目前的橫幅，不會堆疊。
 
 signal expired
+## 還沒停留完就讓給更重要的字（voice 是這一則的種類）；要不要之後再出由 HUD 決定。
+signal gave_way(text: String, voice: int)
 
 enum Kind { INFO, ITEM, WARNING }
 
@@ -24,6 +26,8 @@ var _text_template := ""
 var _kind := Kind.INFO
 ## 停留結束前（滑入與停留）佔著發言；開始滑出就讓出來，等著的文字可以邊淡入邊接上。
 var _speaking := false
+## 這一則是公告還是區域挑戰（TextTraffic.Voice）。
+var voice: int = TextTraffic.Voice.ANNOUNCE
 
 
 func _init() -> void:
@@ -53,7 +57,7 @@ func prompt_obstacle_rect() -> Rect2:
 	return (get_viewport().get_canvas_transform().affine_inverse() * get_global_transform_with_canvas()) * rect
 
 
-func show_text(text: String, kind: Kind = Kind.INFO, hold: float = 2.0) -> void:
+func show_text(text: String, kind: Kind = Kind.INFO, hold: float = 2.0, p_voice: int = TextTraffic.Voice.ANNOUNCE) -> void:
 	UiCue.fire(&"ui_notify", self)
 	var accent := _accent(kind)
 	var box := UiTheme.surface(accent, UiTheme.PANEL_BODY, 4)
@@ -61,7 +65,10 @@ func show_text(text: String, kind: Kind = Kind.INFO, hold: float = 2.0) -> void:
 	add_theme_stylebox_override(&"panel", box)
 	_text_template = text
 	_kind = kind
+	voice = p_voice
 	_speaking = _announces()
+	if _speaking:
+		TextTraffic.claim(self, voice)
 	set_process(_speaking)
 	_label.text = _display_text()
 	_label.add_theme_color_override(&"font_color", Palette.UI_TEXT if kind == Kind.INFO else accent)
@@ -93,9 +100,34 @@ func _announces() -> bool:
 
 func _process(_delta: float) -> void:
 	if _speaking and (_tween != null and _tween.is_valid() and _tween.is_running()):
-		TextTraffic.claim(self, TextTraffic.Voice.ANNOUNCE)
+		if not TextTraffic.claim(self, voice):
+			_give_way()
 	else:
 		_stop_speaking()
+
+
+## 更重要的字來了：原地淡掉。
+func _give_way() -> void:
+	_stop_speaking()
+	_tween.kill()
+	_tween = create_tween()
+	_tween.tween_property(self, "modulate:a", 0.0, UiStyle.duration("exit"))
+	_tween.finished.connect(expired.emit)
+	gave_way.emit(_text_template, voice)
+
+
+## 還在停留（還沒開始滑出）。
+func is_speaking() -> bool:
+	return _speaking
+
+
+func shown_text() -> String:
+	return _text_template
+
+
+## 放在高度 y 時，連同左右滑動會用到的整塊畫面範圍。
+func rect_at(y: float) -> Rect2:
+	return Rect2(_home_x - _travel, y, size.x + _travel * 2.0, size.y)
 
 
 func _stop_speaking() -> void:

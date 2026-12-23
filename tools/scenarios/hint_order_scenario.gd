@@ -1,0 +1,115 @@
+class_name HintOrderScenario
+extends ScenarioBase
+## 提示的先後（NE-591）：市場口有人講電話、頭目登場、阿勇的利息標記、第一章街道的公告。每一段拍下字最多的那幾格。
+## 用法：godot --path . res://tools/screenshot.tscn -- --out=<絕對資料夾> --scenario=hint_order --lang=zh
+
+
+func run() -> void:
+	# 操作說明卡只在新玩家身上出現；不動玩家的設定檔，只在這裡當作沒教過。
+	HudRules.override({"densities": {"minimal": {"board_repeat": true}}, "_origin": "hint_order_scenario"})
+	Story.auto_skip = false
+	await _office()
+	await _market()
+	await _street()
+	HudRules.override({})
+	await finish()
+
+
+func _open(id: String) -> void:
+	if level != null:
+		level.queue_free()
+		await settle(3)
+	GameState.start_new_run(GameState.difficulties[1])
+	level = Level.new()
+	level.configure(load("res://data/levels/%s.tres" % id) as LevelData)
+	add_child(level)
+	await settle(20)
+	player = level.player
+	level._next_story_trigger = level._layout.story_triggers.size()
+
+
+func _enemies() -> Array[Node]:
+	return get_tree().get_nodes_in_group(&"enemies")
+
+
+## 用虛擬手把固定瞄準方向：背景桌面的游標位置每次不同，鏡頭會跟著偏。
+func _aim_right() -> void:
+	AimInput.set_virtual_gamepad(player, true)
+	Input.action_press(&"aim_right", 1.0)
+	await settle(6)
+	snap_camera()
+
+
+## 每 0.6 秒拍一格，並印出這一格畫面上要讀的字。
+func _strip(name: String, count: int) -> void:
+	for i in count:
+		var texts := ScreenCensus.take(level).filter(func(entry: Dictionary) -> bool: return entry["kind"] == "text")
+		print("HINT_ORDER %s_%02d %s radio=%s crosshair=%s" % [name, i, texts.map(func(entry: Dictionary) -> String: return "%s:%s" % [entry["id"], entry["label"]]), DialogueLayer.radio_visible(), level.hud.crosshair.visible])
+		capture("%s_%02d" % [name, i])
+		await wait(0.6)
+
+
+func _market() -> void:
+	await _open("ch2_market_gate")
+	var callers := _enemies().filter(func(enemy: Node) -> bool: return enemy.has_signal(&"calling"))
+	callers.sort_custom(func(a: Enemy, b: Enemy) -> bool: return a.global_position.x < b.global_position.x)
+	var caller: Enemy = callers[0]
+	for enemy: Node in _enemies():
+		enemy.set_physics_process(false)
+	player.teleport_to(caller.global_position + Vector2(-56.0, 0.0))
+	await _aim_right()
+	await wait(3.0)
+	caller.emit_signal(&"calling")
+	await wait(0.5)
+	await _strip("market", 12)
+
+
+func _office() -> void:
+	await _open("ch2_ledger_office")
+	var yong: PatternBoss
+	for enemy: Node in _enemies():
+		if enemy is PatternBoss:
+			yong = enemy
+		else:
+			enemy.queue_free()
+	yong.global_position.x = maxf(yong.global_position.x, 0.0)
+	player.teleport_to(yong.global_position + Vector2(-150.0, 0.0))
+	snap_camera()
+	await wait(1.0)
+	yong._meet()
+	await wait(1.0)
+	await _strip("entrance", 3)
+	while yong.entrance != null and yong.entrance.playing:
+		await settle(1)
+	await wait(0.8)
+	yong.set_physics_process(false)
+	player.teleport_to(yong.global_position + Vector2(-70.0, 0.0))
+	await _aim_right()
+	player.hurtbox.receive(DamageInfo.create(1, Combat.Team.ENEMY, &"hint_order_scenario"))
+	player.velocity.y = -330.0
+	await wait(0.25)
+	await _strip("yong", 5)
+
+
+func _street() -> void:
+	await _open("ch1_street")
+	var zone: EncounterZone
+	for node in level.find_children("*", "EncounterZone", true, false):
+		if (node as EncounterZone).data.id == &"ch1_enc_street_blockade":
+			zone = node
+	if zone == null:
+		failures += 1
+		push_error("[HintOrderScenario] ch1_street 沒有 ch1_enc_street_blockade")
+		return
+	var area := zone._zone_world_rect()
+	var column := int((area.position.x + 24.0) / level._layout.tile_size)
+	player.teleport_to(Vector2(area.position.x + 24.0, level._layout.floor_below(column, 0) - 2.0))
+	snap_camera()
+	await _aim_right()
+	# 擺位：把檢查員停在公告正下方的半空，頭剛好碰到公告平常的高度。
+	for enemy: Enemy in _enemies():
+		if enemy.data.id == &"ch1_inspector" and area.has_point(enemy.global_position - Vector2(0.0, 8.0)):
+			enemy.set_physics_process(false)
+			enemy.global_position = Vector2((get_viewport().get_canvas_transform().affine_inverse() * Vector2(320.0, 0.0)).x, enemy.global_position.y - 22.0)
+	await wait(0.4)
+	await _strip("street", 4)

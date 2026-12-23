@@ -11,8 +11,9 @@ signal pad_used(index: int, by_player: bool)
 
 const PAD_WIDTH := 26.0
 const PAD_REACH := 14.0
-## 玩家頭上的層數格高度：在彈帶與護盾標籤（NE-264）上面，不和它們重疊。
-const HEAD_OFFSET := 104.0
+## 層數格離腳底多高：就在頭頂上方。鏡頭拉近、又跳起來時會往下讓，不壓到畫面上緣的血條（TOP_BAND，畫面像素；NE-591）。
+const HEAD_OFFSET := 68.0
+const TOP_BAND := 70.0
 const PIP := 4.0
 const PIP_GAP := 2.0
 
@@ -25,7 +26,7 @@ var per_stack := 0.1
 var decay := 6.0
 var lit_time := 6.0
 var dark_time := 2.0
-## 第一次疊層時的提示（一句講重點）與劇情的短通訊（可空白）。
+## 第一次疊層時的說明：有短通訊（first_scene）就由人說，沒有才用 first_hint 的橫幅，同一件事不講兩次。
 var first_hint := ""
 var first_scene: StringName = &""
 var stacks := 0
@@ -70,6 +71,7 @@ func configure(boss: Enemy, config: Dictionary, where: String) -> void:
 
 func _ready() -> void:
 	_font = UiKit.font()
+	PromptLayout.add_obstacle(self, marks_rect)
 
 
 ## 頭目醒來：找出地墊在地上的位置、亮第一塊、開始聽玩家受擊。
@@ -237,10 +239,10 @@ func _on_player_damaged(_info: DamageInfo) -> void:
 	_since_hit = 0.0
 	if stacks == 0 and not _hinted:
 		_hinted = true
-		if not first_hint.is_empty():
-			EventBus.toast_requested.emit(first_hint)
-		if first_scene != &"":
+		if Story.has_scene(first_scene):
 			Story.play(first_scene)
+		elif not first_hint.is_empty():
+			EventBus.toast_requested.emit(first_hint)
 	_set_stacks(mini(max_stacks, stacks + 1))
 
 
@@ -291,7 +293,7 @@ func _draw() -> void:
 	for i in _pads.size():
 		_draw_pad(_pads[i])
 	if stacks > 0 and is_instance_valid(_player):
-		_draw_pips(_player.global_position + Vector2(0, -HEAD_OFFSET))
+		_draw_pips(marks_at())
 
 
 ## 亮著的地墊上方寫著怎麼用。
@@ -320,9 +322,24 @@ func _show_marks() -> void:
 			_fx.charge(left + Vector2(PAD_WIDTH * (s + 0.5) / float(max_stacks), -2.0), 0.9 if on else 0.2, Palette.WHITE, 5.0 if lit else 3.5)
 	if stacks > 0 and is_instance_valid(_player):
 		var width := max_stacks * PIP + (max_stacks - 1) * PIP_GAP
+		var middle := marks_at()
 		for s in max_stacks:
-			var at := _player.global_position + Vector2(-width * 0.5 + s * (PIP + PIP_GAP) + PIP * 0.5, -HEAD_OFFSET - PIP * 0.5)
+			var at := middle + Vector2(-width * 0.5 + s * (PIP + PIP_GAP) + PIP * 0.5, -PIP * 0.5)
 			_fx.charge(at, 0.95 if s < stacks else 0.15, Palette.DANGER if s < stacks else Palette.WHITE, PIP * (1.3 if s < stacks else 0.9))
+
+
+## 層數格的位置（世界座標）。
+func marks_at() -> Vector2:
+	var at := _player.global_position + Vector2(0.0, -HEAD_OFFSET)
+	var top := (get_viewport().get_canvas_transform().affine_inverse() * Vector2(0.0, TOP_BAND)).y
+	return Vector2(at.x, maxf(at.y, top))
+
+
+## 名稱與層數格佔的範圍（世界座標）；沒有標記時是空的。提示與對話框會避開它。
+func marks_rect() -> Rect2:
+	if stacks <= 0 or not is_instance_valid(_player) or not is_inside_tree():
+		return Rect2()
+	return Rect2(marks_at() + Vector2(-20.0, -16.0), Vector2(40.0, 18.0))
 
 
 ## 玩家頭上的標記名稱與層數；一層一盞燈（_show_marks）。

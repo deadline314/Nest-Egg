@@ -59,6 +59,8 @@ signal camera_zoom_pulse(amount: float, duration: float)
 signal screen_pulse(kind: StringName)
 signal camera_kick(offset: Vector2)
 signal toast_requested(text: String)
+## 區域挑戰的說明與結果：和 toast 同一條橫幅，但比劇情的話與操作提示不急，會等畫面靜下來（NE-591）。
+signal challenge_notice_requested(text: String)
 ## 獲得物品使用拾取紀錄，分類與顯示語言無關。
 signal pickup_notice_requested(text: String)
 ## 拿到一把新武器（NE-433）：HUD 武器欄讓那一格亮起，hint 是那一格旁邊的一句操作提示（可空白）。

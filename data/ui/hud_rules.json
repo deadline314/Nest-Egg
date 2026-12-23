@@ -39,5 +39,16 @@
 	"limits": {
 		"max_text_elements": 3,
 		"max_boards_per_chapter": 3
+	},
+	"text_priority": {
+		"_doc": "同一時間最多一則對話加一則提示（NE-591）。order 由重要到不重要：speech 對主角說的話與敵人的喊話、key_move 頭目戰的關鍵操作、notice 公告與警告、interaction 按鍵提示、challenge 區域挑戰、ambient 路人閒聊、object_hint 物件的小提示、board 教學看板。beside 是可以和它同時在畫面上的種類，沒列的就等它結束。notice_wait_seconds 公告最多等幾秒；challenge_settle_seconds 畫面靜下來多久才報區域挑戰；banner_rows 橫幅可以放的高度，由左到右挑第一個不蓋住人的。",
+		"order": ["speech", "key_move", "notice", "interaction", "challenge", "ambient", "object_hint", "board"],
+		"beside": {
+			"speech": ["key_move", "notice", "interaction"],
+			"ambient": ["key_move", "interaction"]
+		},
+		"notice_wait_seconds": 6.0,
+		"challenge_settle_seconds": 0.8,
+		"banner_rows": [112, 48, 72, 96, 136]
 	}
 }

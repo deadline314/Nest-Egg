@@ -50,6 +50,7 @@ func _ready() -> void:
 	if not prompt_text.is_empty():
 		_prompt = WorldPrompt.new()
 		_prompt.text = prompt_text
+		_prompt.voice = TextTraffic.Voice.KEY_MOVE
 		_prompt.radius = 64.0
 		_prompt.reach_check = _in_reach
 		_prompt.offset = Vector2(0, -reach.y - 10.0)

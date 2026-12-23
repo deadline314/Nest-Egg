@@ -413,7 +413,7 @@ func _test_text_traffic_order() -> void:
 	TextTraffic.claim(other_board, TextTraffic.Voice.BOARD)
 	check(TextTraffic.speaker() == board.get_instance_id(), "同樣優先時先來的保留發言，不會互搶")
 	TextTraffic.reset()
-	check(TextTraffic.claim(null, TextTraffic.Voice.NONE), "不是講話的文字（互動提示）永遠可以顯示")
+	check(TextTraffic.claim(null, TextTraffic.Voice.NONE), "讀數（倒數）不排隊")
 	await _test_banner_takes_the_floor()
 
 
@@ -426,19 +426,21 @@ func _test_banner_takes_the_floor() -> void:
 	banner.show_text("區域挑戰：用環境機關擊倒 3 名敵人", UiBanner.Kind.INFO, 0.4)
 	# 公告每個畫面影格要一次發言；物理影格可能在第一個畫面影格前就跑完，所以等畫面影格。
 	await _process_frames(2)
-	check(not TextTraffic.claim(hint, TextTraffic.Voice.ADDRESSED), "公告亮著時，對主角說的說明先等")
+	check(not TextTraffic.claim(hint, TextTraffic.Voice.INTERACTION), "公告亮著時，按鍵提示與「戰鬥中不能交談」先等")
+	check(TextTraffic.claim(self, TextTraffic.Voice.ADDRESSED), "對主角說的話不用等公告")
+	TextTraffic.release(self)
 	# 停留 0.4 秒結束、開始滑出時就讓出發言（等著的說明邊淡入邊接上）。
 	var released := false
 	for i in 240:
 		await _process_frames(1)
-		if TextTraffic.claim(hint, TextTraffic.Voice.ADDRESSED):
+		if TextTraffic.claim(hint, TextTraffic.Voice.INTERACTION):
 			released = true
 			break
 	check(released and banner.is_showing(), "公告開始滑出時說明就拿到發言（公告還在淡出：%s）" % banner.is_showing())
 	TextTraffic.release(hint)
 	banner.show_text("取得 繃帶", UiBanner.Kind.ITEM, 0.4)
 	await _process_frames(2)
-	check(TextTraffic.claim(hint, TextTraffic.Voice.ADDRESSED), "取得物品的橫幅不佔發言")
+	check(TextTraffic.claim(hint, TextTraffic.Voice.INTERACTION), "取得物品的橫幅不佔發言")
 	banner.queue_free()
 	TextTraffic.reset()
 	await frames(1)
@@ -495,7 +497,10 @@ func _test_text_traffic_scene() -> void:
 	await runner.get_tree().create_timer(deadline).timeout
 	for i in 20:
 		await frames(1)
-	check(board.is_showing() and board._alpha > 0.0, "氣泡講完後看板展開")
+	check(interaction.display_alpha() > 0.5 and board.display_alpha() < 0.2, "氣泡講完後，旁邊有按鍵提示時看板還是先不展開（一次一則提示，NE-591）")
+	interaction.enabled = false
+	await runner.get_tree().create_timer(0.6).timeout
+	check(board.is_showing() and board.display_alpha() > 0.5, "按鍵提示收掉後看板展開")
 	holder.queue_free()
 	await frames(2)
 	TextTraffic.reset()
@@ -710,7 +715,7 @@ func _test_world_text_real_areas() -> void:
 	Settings.set_ui_text_scale(original_scale)
 
 
-## NE-493：拾取說明不排隊（一直可以顯示），但不能蓋住正在講話的氣泡，也不能把氣泡擠走。
+## NE-591：拾取說明是物件的小提示，有人對凜講話時先不出，也不把氣泡擠走；講完才出來。
 func _test_pickup_yields_to_bubble() -> void:
 	TextTraffic.reset()
 	var holder := Node2D.new()
@@ -748,7 +753,13 @@ func _test_pickup_yields_to_bubble() -> void:
 	var shown := pickup.is_showing() and pickup._alpha > 0.0
 	var pickup_rect := Rect2(pickup.base_rect().position + pickup._nudge, pickup.base_rect().size)
 	check(natural.has_area() and bubble_rect.is_equal_approx(natural), "拾取說明出現後氣泡留在原位（%s → %s）" % [natural, bubble_rect])
-	check(shown, "拾取說明不排隊：有人講話時仍然顯示")
 	check(not shown or not pickup_rect.intersects(bubble_rect), "拾取說明不蓋住正在講話的氣泡")
+	TextTraffic.claim(self, TextTraffic.Voice.ADDRESSED)
+	await _process_frames(1)
+	check(not TextTraffic.claim(pickup, pickup.kind()), "有人對凜講話時拾取說明先等")
+	TextTraffic.release(self)
+	bubbles.drop(["pickup_fixture"])
+	await runner.get_tree().create_timer(0.6).timeout
+	check(pickup.display_alpha() > 0.5, "沒有人講話時拾取說明展開")
 	holder.queue_free()
 	await frames(1)
