@@ -161,7 +161,7 @@ func _ready() -> void:
 		var offset := _offset(_swap.get("offset"))
 		# 鏡像時另一件也從右邊對齊，位移跟著反過來。
 		var left := (_size.x - _swap_data.size.x - offset.x) if _swap_flip else offset.x
-		_swap_node.setup(_swap_data, Vector2(left, top + offset.y), _swap_flip)
+		_swap_node.setup(_swap_data, Vector2(left, top + offset.y), _swap_flip, get_parent() is PropNode and (get_parent() as PropNode).standing)
 		_swap_node.visible = false
 		# 換上的那一件畫在狀態燈與指針後面，燈號換了樣子之後還看得到。
 		_swap_node.show_behind_parent = true

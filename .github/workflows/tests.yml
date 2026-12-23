@@ -146,6 +146,7 @@ jobs:
           "$icon_python" tools/art/test_item_icon_ownership.py
           "$icon_python" -B tools/test_bg49_evidence.py
           "$icon_python" -B tools/assets/test_prop_line_endings.py
+          "$icon_python" -B tools/assets/prop_sizes.py --check
           "$icon_python" -B tools/assets/test_stage_extension.py
           "$icon_python" -B tools/assets/test_story_staging_art.py
           "$icon_python" -B tools/assets/test_texture_import.py

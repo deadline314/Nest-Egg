@@ -170,6 +170,7 @@ func _move_swept(delta: float) -> void:
 func _leave_traces(from: Vector2, delta: float) -> void:
 	var at := global_position
 	_flown += from.distance_to(at)
+	SwayKick.graze(get_world_2d().direct_space_state, from, at)
 	if not WaterSurfaces.is_empty():
 		var splash := WaterSurfaces.crossing(from, at)
 		if splash.is_finite():

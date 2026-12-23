@@ -639,6 +639,31 @@ func _test_prop_grounding() -> void:
 	await end_level(level)
 
 
+## 擺設融入場景的共用處理（BG-124）：會動不會動的都有；最低畫質不處理外框；站在地上的才有底部的髒污；自己有火的燈不跟供電。
+func _check_prop_blend(moving: Sprite2D, still: Sprite2D) -> void:
+	var tier := Settings.get_light_quality()
+	Settings.set_light_quality(LightQuality.Tier.HIGH)
+	Settings.display_changed.emit()
+	for sprite: Sprite2D in [moving, still]:
+		var material := sprite.material as ShaderMaterial
+		check(material != null and "PROP_BLEND(" in material.shader.code and float(material.get_shader_parameter(&"rim")) > 0.0, "every prop is drawn with the shared blend")
+	Settings.set_light_quality(LightQuality.Tier.LOW)
+	Settings.display_changed.emit()
+	check(is_zero_approx(float((still.material as ShaderMaterial).get_shader_parameter(&"rim"))), "the lowest quality skips the outline work")
+	Settings.set_light_quality(tier)
+	Settings.display_changed.emit()
+	var crate := PropLibrary.find(&"crates_stack")
+	var grime: Array[float] = []
+	for standing in [true, false]:
+		var node := PropNode.new()
+		node.setup(crate, Vector2(-6000.0, -5000.0), false, standing)
+		runner.add_child(node)
+		var amount: Variant = (node.get_child(0) as Sprite2D).get_instance_shader_parameter(&"stand_px")
+		grime.append(float(amount) if amount != null else 0.0)
+		node.queue_free()
+	check(grime[0] > 0.0 and is_zero_approx(grime[1]), "only a prop standing on the ground gets a dirty foot (%s)" % [grime])
+
+
 ## 會搖的擺設被帶動（BG-64）：穿過與爆炸會多擺一下再回彈停下，幅度有上限，靜止時不處理，「減少動態」時不加。
 func _test_sway_kick() -> void:
 	var previous_motion := Settings.get_reduce_ui_motion()
@@ -666,10 +691,11 @@ func _test_sway_kick() -> void:
 		return
 	check(kick.is_resting() and is_zero_approx(kick.offset()), "an untouched prop does no per-frame work")
 	check(kick.process_mode == Node.PROCESS_MODE_INHERIT, "a pushed prop pauses with the game")
-	check(kick.collision_layer == 0 and not kick.monitorable and (kick.collision_mask & Layers.WORLD) == 0,
+	check(kick.collision_layer == Layers.SWAYING and not kick.monitorable and (kick.collision_mask & Layers.WORLD) == 0,
 			"the push sensor is not a collider: it blocks nothing and ignores terrain")
 	var sprite := prop.get_child(0) as Sprite2D
-	check(sprite.material == PropNode.sway_material(1.5, true), "a pushable prop still shares the sway material")
+	check(sprite.material == PropNode.body_material(swing, sprite.texture), "a pushable prop still shares one material per kind")
+	_check_prop_blend(sprite, rigid.get_child(0) as Sprite2D)
 
 	kick.push(0.3)
 	var light_peak := await _sway_peak(kick)
@@ -704,6 +730,15 @@ func _test_sway_kick() -> void:
 	await frames(2)
 	check(not kick.is_resting() or Fx._container == null, "a real explosion reaches the props around it")
 	await _sway_peak(kick)
+
+	var space := prop.get_world_2d().direct_space_state
+	SwayKick.graze(space, center - Vector2(200.0, 0.0), center)
+	check(await _sway_first_move(kick) > 0.0, "a bullet flying past pushes the prop the way it flies")
+	await _sway_peak(kick)
+	SwayKick.graze(space, center, center + Vector2(200.0, 0.0))
+	check(kick.is_resting(), "the same bullet does not push it again on its way out")
+	SwayKick.graze(space, center - Vector2(200.0, 200.0), center - Vector2(0.0, 200.0))
+	check(kick.is_resting(), "a bullet that misses moves nothing")
 
 	Settings.set_reduce_ui_motion(true)
 	kick.push(1.0)

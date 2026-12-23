@@ -13,12 +13,12 @@
       "#.................................................",
       "#.................................................",
       "#.................................................",
-      "#...........*...........................*.........",
+      "#...........*............................*........",
       "#.................................................",
       "#.................................................",
       "#.................................................",
       "#.............###.................................",
-      "#..T.P......⑨.###.......................ⓔ.........",
+      "#...TP......⑨.###.......................ⓔ.........",
       "#############################...##################",
       "#############################...##################",
       "#############################...##################",
@@ -58,13 +58,14 @@
     {"id": "rooftop__rusty_water_tank", "x": 44, "ground": true},
     {"id": "rooftop__antenna_forest", "x": 64, "ground": true},
     {"id": "rooftop__dish_pair", "x": 9, "ground": true},
-    {"id": "rooftop__rain_collecting_barrel", "x": 34, "ground": true},
-    {"id": "rooftop__torn_umbrella_tea", "x": 38, "ground": true},
-    {"id": "rooftop__folding_chairs_boxes", "x": 42, "ground": true},
+    {"id": "rooftop__rain_collecting_barrel", "x": 6, "dx": 5, "ground": true},
+    {"id": "rooftop__torn_umbrella_tea", "x": 37, "dx": 6, "ground": true},
+    {"id": "rooftop__folding_chairs_boxes", "x": 34, "ground": true},
     {"id": "rooftop__clothesline", "x": 48, "ground": true},
     {"id": "rooftop__rope_coil_hook", "x": 22, "ground": true},
     {"id": "rooftop__cut_cable_box", "x": 17, "dx": 4, "ground": true},
     {"id": "rooftop__skylight_hatch", "x": 19, "ground": true}
   ],
-  "ground_section": {"style": "steel", "start": 14, "min_level": 0.16, "fade_depth": 260, "under_deck": 1.0, "fade": 0.6, "piles": [56, 104], "pipes": 0.5, "lip_shadow": 0.7}
+  "ground_section": {"style": "steel", "start": 14, "min_level": 0.16, "fade_depth": 260, "under_deck": 1.0, "fade": 0.6, "piles": [56, 104], "pipes": 0.5, "lip_shadow": 0.7},
+  "lamp_fixtures": {"41,12": "tripod_flood", "66,12": "bulkhead_wall"}
 }

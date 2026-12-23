@@ -29,6 +29,8 @@ const TEXTURE_SCALE := 4
 @export var light_radius: float = 0.0
 @export var light_energy: float = 0.8
 @export var light_offset: Vector2 = Vector2.ZERO
+## 自己有火或電池的光（燈籠、蠟燭、收音機）：街上供電不足或停電時照樣亮，不跟著隨機熄掉。
+@export var own_power: bool = false
 ## 單向平台（逃生梯平台、雨棚）：x、y、寬、高，相對道具左上角；寬度為 0 代表沒有。
 @export var platform: Rect2 = Rect2()
 ## 被重彈轟飛的人會撞上的範圍（成疊的貨、貨櫃；NE-593），平常照樣走得過去；寬度為 0 代表沒有。

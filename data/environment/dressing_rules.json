@@ -24,6 +24,7 @@
    ],
    "note": "店面鐵捲門 1.8–2.9 公尺"
   },
+  "storefront": {"h": [2.0, 2.8], "note": "一整間店面：捲門加上面的招牌與雨棚，3.4–4.8 公尺"},
   "tall_storage": {
    "h": [
     0.75,
@@ -618,7 +619,7 @@
   "dawn_noodle_stall__dawn_string_lights": "hanging",
   "dawn_noodle_stall__hanging_lantern": "hanging",
   "dawn_noodle_stall__noodle_bowls_table": "table",
-  "dawn_noodle_stall__shop_shutter_dawn": "shutter",
+  "dawn_noodle_stall__shop_shutter_dawn": "storefront",
   "dawn_noodle_stall__stool_stack": "seat",
   "dock_warehouse__bridge_ladder_up": "structure",
   "dock_warehouse__bridge_lever": "machine",
@@ -806,7 +807,7 @@
   "rooftop__rope_coil_hook": "floor_item",
   "rooftop__rusty_water_tank": "structure",
   "rooftop__stairwell_hut": "structure",
-  "rooftop__torn_umbrella_tea": "floor_item",
+  "rooftop__torn_umbrella_tea": "structure",
   "sluice_hall__branch_panel_closed": "tall_storage",
   "sluice_hall__catwalk_section": "structure",
   "sluice_hall__catwalk_span": "structure",

@@ -1,0 +1,1945 @@
+{
+ "pipe_horizontal": {
+  "m": 0.2,
+  "kind": "still",
+  "why": "沿牆走的給水管，兩端接進牆或直管"
+ },
+ "dock_warehouse__wrapped_pallets": {
+  "m": 1.23,
+  "kind": "reacts",
+  "why": "貨主還沒來領的貨，倉庫與碼頭堆貨處"
+ },
+ "pawnshop_front__tag_wall": {
+  "m": 2.95,
+  "kind": "still",
+  "why": "當舖的押品櫃，老K每天在用"
+ },
+ "harbor_street__umbrella_stand": {
+  "m": 0.88,
+  "kind": "reacts",
+  "why": "進門放濕傘的地方，門邊"
+ },
+ "pipe_vertical": {
+  "m": 1.88,
+  "kind": "still",
+  "why": "樓板之間的直管，上下接橫管"
+ },
+ "pawnshop_front__crate_pile": {
+  "m": 0.97,
+  "kind": "still",
+  "why": "客人寄放的箱子，靠牆堆"
+ },
+ "pawnshop_front__tire_stack": {
+  "m": 0.84,
+  "kind": "still",
+  "why": "試貨場的緩衝墊"
+ },
+ "floor_marking": {
+  "m": 0.12,
+  "kind": "still",
+  "why": "貨車與機具的停止線"
+ },
+ "rooftop__stairwell_hut": {
+  "m": 3.1,
+  "kind": "moves",
+  "why": "上屋頂的門就在這裡"
+ },
+ "dock_warehouse__rotating_beacon": {
+  "m": 0.97,
+  "kind": "moves",
+  "why": "貨門開關時的警示燈"
+ },
+ "pawnshop_front__arms_workbench": {
+  "m": 0.92,
+  "kind": "still",
+  "why": "改槍的工作檯，凜在用",
+  "note": "只有燈光"
+ },
+ "pawnshop_front__leak_bucket": {
+  "m": 0.66,
+  "kind": "moves",
+  "why": "接屋頂漏水"
+ },
+ "pawnshop_front__range_backstop": {
+  "m": 1.27,
+  "kind": "reacts",
+  "why": "試槍的擋彈牆",
+  "todo": "子彈打到會噴沙"
+ },
+ "abandoned_factory__power_panel": {
+  "m": 1.49,
+  "kind": "used",
+  "why": "這一區的配電盤，管線接到牆上"
+ },
+ "anchor_phone_booth__phone_booth": {
+  "m": 2.2,
+  "kind": "moves",
+  "why": "錨點電話，玩家在這裡復活"
+ },
+ "pawnshop_front__fare_jar": {
+  "m": 0.29,
+  "kind": "still",
+  "why": "裝船錢的罐子，放在櫃台上"
+ },
+ "basement_door__locked_iron_door": {
+  "m": 1.99,
+  "kind": "moves",
+  "why": "封住的地下室入口"
+ },
+ "pawnshop_front__wall_instruments": {
+  "m": 1.05,
+  "kind": "reacts",
+  "why": "押來的樂器，掛在牆釘上",
+  "later": true
+ },
+ "pawnshop_front__counter_register": {
+  "m": 1.45,
+  "kind": "moves",
+  "why": "老K收錢的櫃台",
+  "later": true
+ },
+ "pawnshop_front__locked_ledger_box": {
+  "m": 0.4,
+  "kind": "still",
+  "why": "第五章要打開的帳本匣"
+ },
+ "pawnshop_front__pawn_sign": {
+  "m": 0.79,
+  "kind": "moves",
+  "why": "當舖招牌，掛鍊固定在天花板"
+ },
+ "radio_workbench__pegboard_tools": {
+  "m": 0.72,
+  "kind": "still",
+  "why": "工作檯後面的工具牆"
+ },
+ "pawnshop_kitchen__dish_cabinet": {
+  "m": 1.49,
+  "kind": "still",
+  "why": "廚房放碗的櫃子"
+ },
+ "pawnshop_kitchen__water_urn": {
+  "m": 0.79,
+  "kind": "still",
+  "why": "停水時的存水"
+ },
+ "pawnshop_kitchen__dining_table": {
+  "m": 0.97,
+  "kind": "reacts",
+  "why": "老K和凜吃飯的桌子"
+ },
+ "pawnshop_kitchen__lunch_left_for_today": {
+  "m": 0.18,
+  "kind": "moves",
+  "why": "老K留給凜的飯"
+ },
+ "pawnshop_kitchen__hanging_pans": {
+  "m": 0.88,
+  "kind": "reacts",
+  "why": "爐子上方掛鍋"
+ },
+ "pawnshop_kitchen__paper_shade_lamp": {
+  "m": 0.7,
+  "kind": "moves",
+  "why": "餐桌上方的燈"
+ },
+ "common__soot": {
+  "m": 1.82,
+  "kind": "still",
+  "why": "爐子長年燻出來的"
+ },
+ "pawnshop_kitchen__kettle_stove": {
+  "m": 0.84,
+  "kind": "moves",
+  "why": "燒水煮茶"
+ },
+ "pawnshop_kitchen__old_fridge": {
+  "m": 1.41,
+  "kind": "reacts",
+  "why": "家裡的冰箱"
+ },
+ "pawnshop_kitchen__tear_off_calendar": {
+  "m": 0.38,
+  "kind": "still",
+  "why": "老K每天撕一張"
+ },
+ "pawnshop_kitchen__bowl_shelf": {
+  "m": 0.7,
+  "kind": "still",
+  "why": "兩個人的碗"
+ },
+ "pawnshop_kitchen__scallion_window": {
+  "m": 1.1,
+  "kind": "moves",
+  "why": "廚房的窗，養著蔥",
+  "note": "玻璃上的雨"
+ },
+ "pawnshop_front__hanging_bulb": {
+  "m": 0.79,
+  "kind": "moves",
+  "why": "照走道的燈泡"
+ },
+ "dock_warehouse__hoist_chain": {
+  "m": 2.81,
+  "kind": "moves",
+  "why": "倉庫吊貨的吊鏈，掛在天花板"
+ },
+ "anchor_phone_booth__trash_bags": {
+  "m": 0.79,
+  "kind": "reacts",
+  "why": "巷子等清運的垃圾"
+ },
+ "anchor_phone_booth__gutter_downpipe": {
+  "m": 2.46,
+  "kind": "moves",
+  "why": "屋頂排水，沿牆下來"
+ },
+ "revival_lounge__round_table_stools": {
+  "m": 0.88,
+  "kind": "moves",
+  "why": "客人坐的位子"
+ },
+ "revival_lounge__hat_coat_rack": {
+  "m": 1.58,
+  "kind": "used",
+  "why": "客人掛外套"
+ },
+ "harbor_street__steam_manhole": {
+  "m": 0.79,
+  "kind": "moves",
+  "why": "地下熱水管的排氣孔"
+ },
+ "abandoned_factory__sash_window_bank": {
+  "m": 2.02,
+  "kind": "still",
+  "why": "廠房原本的採光窗，玻璃被打破"
+ },
+ "sluice_hall__catwalk_span": {
+  "m": 1.41,
+  "kind": "still",
+  "why": "閘門上方的檢修走道"
+ },
+ "anchor_phone_booth__leaning_bicycle": {
+  "m": 0.97,
+  "kind": "reacts",
+  "why": "住戶的腳踏車，靠牆停"
+ },
+ "clinic__waiting_chairs": {
+  "m": 0.86,
+  "kind": "still",
+  "why": "等叫號的人坐"
+ },
+ "harbor_street__restore_queue_sign": {
+  "m": 1.58,
+  "kind": "moves",
+  "why": "排隊的人看的牌子"
+ },
+ "revival_lounge__booth_sofa": {
+  "m": 1.06,
+  "kind": "moves",
+  "why": "客人的卡座"
+ },
+ "mezzanine__hanging_cables": {
+  "m": 1.93,
+  "kind": "moves",
+  "why": "沒收好的線，掛在線槽下"
+ },
+ "facility_pipes": {
+  "m": 0.45,
+  "kind": "still",
+  "why": "設施的主管線，兩端接進牆"
+ },
+ "common__mark_screen": {
+  "m": 1.23,
+  "kind": "still",
+  "why": "螢幕被拆走，只剩印子"
+ },
+ "common__conduit_cut": {
+  "m": 1.7,
+  "kind": "still",
+  "why": "機器被拆走，只剩管線"
+ },
+ "anchor_phone_booth__news_rack": {
+  "m": 1.32,
+  "kind": "reacts",
+  "why": "賣報紙的架子",
+  "todo": "報紙邊會被帶起來"
+ },
+ "anchor_phone_booth__flicker_lamp_post": {
+  "m": 2.99,
+  "kind": "moves",
+  "why": "路燈，快壞了"
+ },
+ "revival_lounge__jukebox": {
+  "m": 1.41,
+  "kind": "moves",
+  "why": "酒吧的點唱機"
+ },
+ "revival_lounge__bar_counter": {
+  "m": 1.67,
+  "kind": "still",
+  "why": "酒吧的吧台"
+ },
+ "revival_lounge__bottle_wall_shelf": {
+  "m": 1.32,
+  "kind": "moves",
+  "why": "酒架燈管"
+ },
+ "revival_lounge__menu_board": {
+  "m": 1.06,
+  "kind": "moves",
+  "why": "菜單燈箱"
+ },
+ "rooftop__antenna_forest": {
+  "m": 3.17,
+  "kind": "moves",
+  "why": "整棟樓的天線"
+ },
+ "rooftop__dish_pair": {
+  "m": 1.41,
+  "kind": "moves",
+  "why": "頂樓的衛星碟"
+ },
+ "rooftop__rain_collecting_barrel": {
+  "m": 0.88,
+  "kind": "moves",
+  "why": "住戶接雨水用"
+ },
+ "harbor_street__pole_wire_knot": {
+  "m": 3.96,
+  "kind": "reacts",
+  "why": "附近幾棟樓的電線"
+ },
+ "pawnshop_front__pawn_sign_street": {
+  "m": 0.79,
+  "kind": "moves",
+  "why": "當舖門口的招牌"
+ },
+ "abandoned_factory__broken_conveyor": {
+  "m": 1.23,
+  "kind": "still",
+  "why": "停產後沒拆的輸送帶",
+  "todo": "斷掉的皮帶垂著會晃"
+ },
+ "window_rain": {
+  "m": 1.32,
+  "kind": "moves",
+  "why": "房間的窗",
+  "note": "玻璃上的雨"
+ },
+ "common__mark_lockers": {
+  "m": 1.64,
+  "kind": "still",
+  "why": "置物櫃搬走的印子"
+ },
+ "common__vent_loose": {
+  "m": 1.06,
+  "kind": "reacts",
+  "why": "通風口的蓋子只剩一顆螺絲",
+  "todo": "碰到或槍響會晃"
+ },
+ "clinic__fern_pot": {
+  "m": 0.97,
+  "kind": "reacts",
+  "why": "候診室的植物"
+ },
+ "clinic__reception_window": {
+  "m": 2.77,
+  "kind": "still",
+  "why": "掛號的地方"
+ },
+ "clinic__queue_number_display": {
+  "m": 0.44,
+  "kind": "moves",
+  "why": "叫號"
+ },
+ "clinic__reading_desk": {
+  "m": 1.32,
+  "kind": "still",
+  "why": "給民眾看報表的位子",
+  "note": "只有燈光"
+ },
+ "nursing_ward__rain_window_wide": {
+  "m": 1.93,
+  "kind": "moves",
+  "why": "病房的窗"
+ },
+ "nursing_ward__bedside_locker": {
+  "m": 0.97,
+  "kind": "still",
+  "why": "棠的東西"
+ },
+ "harbor_plaza__notice_board_plaza": {
+  "m": 1.7,
+  "kind": "reacts",
+  "why": "廣場的公告欄",
+  "todo": "紙角被風掀",
+  "later": true
+ },
+ "harbor_plaza__freight_lift": {
+  "m": 2.37,
+  "kind": "used",
+  "why": "廣場到下面的貨梯"
+ },
+ "factory_office__bulletin_board": {
+  "m": 0.97,
+  "kind": "still",
+  "why": "辦公室公告"
+ },
+ "abandoned_factory__press_machine": {
+  "m": 2.99,
+  "kind": "still",
+  "why": "停產的沖壓機",
+  "todo": "吊著的鏈條會晃"
+ },
+ "broadcast_roof__roof_railing": {
+  "m": 0.97,
+  "kind": "still",
+  "why": "屋頂邊緣的護欄",
+  "todo": "鏈條會晃"
+ },
+ "nursing_ward__bed_curtain": {
+  "m": 2.0,
+  "kind": "used",
+  "why": "病床的隔簾",
+  "later": true
+ },
+ "nursing_ward__ward_bed": {
+  "m": 0.84,
+  "kind": "used",
+  "why": "空出來的病床"
+ },
+ "basement_door__caged_bulb": {
+  "m": 0.35,
+  "kind": "moves",
+  "why": "地下室樓梯口的燈",
+  "later": true
+ },
+ "basement__notebook_desk": {
+  "m": 1.35,
+  "kind": "moves",
+  "why": "老K在地下室寫字的桌子",
+  "later": true
+ },
+ "sluice_hall__catwalk_section": {
+  "m": 1.41,
+  "kind": "still",
+  "why": "走道的一段，接樓梯"
+ },
+ "anchor_phone_booth__restore_arrow_sign": {
+  "m": 2.1,
+  "kind": "moves",
+  "why": "指路到復原室",
+  "later": true
+ },
+ "pawnshop_front__range_bench": {
+  "m": 1.21,
+  "kind": "reacts",
+  "why": "試槍時放彈匣"
+ },
+ "pawnshop_front__range_target_rack": {
+  "m": 0.97,
+  "kind": "reacts",
+  "why": "換下來的靶紙"
+ },
+ "rooftop__rusty_water_tank": {
+  "m": 2.99,
+  "kind": "moves",
+  "why": "整棟樓的水塔"
+ },
+ "rooftop__torn_umbrella_tea": {
+  "m": 1.9,
+  "kind": "moves",
+  "why": "頂樓喝茶的地方，傘撐在桌邊"
+ },
+ "rooftop__folding_chairs_boxes": {
+  "m": 0.97,
+  "kind": "reacts",
+  "why": "頂樓聚會用完收在牆邊"
+ },
+ "rooftop__clothesline": {
+  "m": 1.49,
+  "kind": "moves",
+  "why": "住戶曬衣"
+ },
+ "rooftop__rope_coil_hook": {
+  "m": 0.4,
+  "kind": "still",
+  "why": "吊東西上頂樓用的繩子"
+ },
+ "harbor_street__fish_cart_street": {
+  "m": 2.1,
+  "kind": "moves",
+  "why": "魚販的攤車"
+ },
+ "harbor_street__tide_gauge": {
+  "m": 1.93,
+  "kind": "still",
+  "why": "看淹水多深",
+  "todo": "水線以下反光"
+ },
+ "neon_market__debt_desk": {
+  "m": 1.2,
+  "kind": "moves",
+  "why": "收帳人在街上擺的桌子",
+  "later": true
+ },
+ "dock_warehouse__open_container": {
+  "m": 2.37,
+  "kind": "still",
+  "why": "正在卸貨的貨櫃"
+ },
+ "dock_warehouse__searchlight_post": {
+  "m": 2.11,
+  "kind": "moves",
+  "why": "巡邏用的探照燈"
+ },
+ "pallet_stack": {
+  "m": 1.32,
+  "kind": "still",
+  "why": "空棧板疊在牆邊"
+ },
+ "sluice_hall__maintenance_locker": {
+  "m": 1.67,
+  "kind": "still",
+  "why": "維修工的櫃子"
+ },
+ "abandoned_factory__hook_chain": {
+  "m": 2.64,
+  "kind": "moves",
+  "why": "吊貨的吊鉤"
+ },
+ "mezzanine__abandoned_cart": {
+  "m": 0.88,
+  "kind": "still",
+  "why": "維修做到一半丟下的推車"
+ },
+ "common__taped_duty_roster": {
+  "m": 0.41,
+  "kind": "still",
+  "why": "值班表"
+ },
+ "dock_warehouse__float_drum_crate": {
+  "m": 0.88,
+  "kind": "reacts",
+  "why": "碼頭備用的浮筒",
+  "todo": "碰到會晃一下"
+ },
+ "sluice_hall__pillar_stencil": {
+  "m": 2.99,
+  "kind": "still",
+  "why": "看水位的鋼柱"
+ },
+ "forklift": {
+  "m": 1.93,
+  "kind": "moves",
+  "why": "倉庫搬貨用，停在走道邊"
+ },
+ "mezzanine__exhaust_fan": {
+  "m": 2.11,
+  "kind": "moves",
+  "why": "廠房排風"
+ },
+ "gate_hall__waiting_bench": {
+  "m": 0.79,
+  "kind": "still",
+  "why": "等車等叫號"
+ },
+ "common__notice_frame": {
+  "m": 0.79,
+  "kind": "still",
+  "why": "公告被撕走"
+ },
+ "dock_warehouse__bridge_lever": {
+  "m": 1.06,
+  "kind": "used",
+  "why": "放下橋梯"
+ },
+ "rain_chase_alley__pallet_pile": {
+  "m": 1.06,
+  "kind": "reacts",
+  "why": "沒人收的棧板",
+  "todo": "踩到吱聲、碰到晃"
+ },
+ "neon_market__produce_stall": {
+  "m": 2.15,
+  "kind": "moves",
+  "why": "蔬果攤"
+ },
+ "clinic__water_dispenser": {
+  "m": 1.34,
+  "kind": "moves",
+  "why": "候診室飲水",
+  "todo": "水桶偶爾冒泡"
+ },
+ "sunlit_district__flower_planters": {
+  "m": 0.7,
+  "kind": "reacts",
+  "why": "向陽區的花"
+ },
+ "basement_door__fuse_box": {
+  "m": 0.97,
+  "kind": "moves",
+  "why": "舊電表",
+  "todo": "電表轉盤在轉"
+ },
+ "harbor_plaza__loudspeaker_pole": {
+  "m": 3.17,
+  "kind": "moves",
+  "why": "廣場廣播"
+ },
+ "harbor_plaza__plaza_benches": {
+  "m": 0.7,
+  "kind": "still",
+  "why": "廣場的長椅"
+ },
+ "sluice_hall__water_level_gauge_tower": {
+  "m": 2.99,
+  "kind": "used",
+  "why": "看閘門水位"
+ },
+ "harbor_plaza__lift_control_box": {
+  "m": 1.14,
+  "kind": "used",
+  "why": "叫貨梯"
+ },
+ "harbor_plaza__queue_barriers": {
+  "m": 0.88,
+  "kind": "reacts",
+  "why": "排隊動線",
+  "todo": "碰到會晃"
+ },
+ "sluice_hall__release_console": {
+  "m": 1.23,
+  "kind": "used",
+  "why": "控制放水"
+ },
+ "sluice_hall__orange_flood_lamp": {
+  "m": 0.6,
+  "kind": "used",
+  "why": "放水時的警示燈",
+  "later": true
+ },
+ "abandoned_factory__rust_tank": {
+  "m": 2.29,
+  "kind": "still",
+  "why": "停用的儲槽"
+ },
+ "abandoned_factory__scrap_pile": {
+  "m": 0.97,
+  "kind": "still",
+  "why": "拆下來等賣的廢鐵"
+ },
+ "factory_office__stopped_clock": {
+  "m": 0.48,
+  "kind": "still",
+  "why": "停在停產那天，不走"
+ },
+ "abandoned_factory__fallen_beam_rubble": {
+  "m": 1.49,
+  "kind": "still",
+  "why": "塌下來的樑"
+ },
+ "basement_door__wet_floor_sign": {
+  "m": 0.95,
+  "kind": "still",
+  "why": "剛拖過地",
+  "later": true
+ },
+ "abandoned_factory__cleaner_gear_case": {
+  "m": 0.97,
+  "kind": "moves",
+  "why": "清理隊帶來的箱子"
+ },
+ "factory_office__desk_with_ledger": {
+  "m": 1.2,
+  "kind": "moves",
+  "why": "廠長的桌子"
+ },
+ "factory_office__filing_cabinet": {
+  "m": 1.23,
+  "kind": "still",
+  "why": "放員工資料"
+ },
+ "recording_booth__reel_recorder": {
+  "m": 0.53,
+  "kind": "moves",
+  "why": "錄音用"
+ },
+ "abandoned_factory__spalled_concrete": {
+  "m": 2.99,
+  "kind": "still",
+  "why": "牆面剝落"
+ },
+ "broadcast_roof__generator_unit": {
+  "m": 1.32,
+  "kind": "moves",
+  "why": "廣播站備用發電機"
+ },
+ "abandoned_factory__danger_plate": {
+  "m": 0.44,
+  "kind": "still",
+  "why": "警告標示"
+ },
+ "abandoned_factory__torn_sheet_wall": {
+  "m": 4.04,
+  "kind": "still",
+  "why": "被撞開的浪板牆",
+  "todo": "風大時鐵皮輕晃"
+ },
+ "nursing_ward__bedside_radio": {
+  "m": 0.25,
+  "kind": "moves",
+  "why": "病人聽的收音機",
+  "later": true
+ },
+ "basement__kerosene_heater": {
+  "m": 0.66,
+  "kind": "moves",
+  "why": "地下室取暖"
+ },
+ "basement_door__storage_rack": {
+  "m": 1.8,
+  "kind": "still",
+  "why": "放雜物",
+  "later": true
+ },
+ "recording_booth__script_sheets": {
+  "m": 0.2,
+  "kind": "still",
+  "why": "播音員的稿子",
+  "later": true
+ },
+ "mezzanine__grating_stairs": {
+  "m": 2.46,
+  "kind": "still",
+  "why": "上夾層的樓梯"
+ },
+ "broadcast_outside__cable_reel": {
+  "m": 0.88,
+  "kind": "still",
+  "why": "拉到廣播站的臨時電纜"
+ },
+ "broadcast_roof__stairwell_hut": {
+  "m": 3.1,
+  "kind": "moves",
+  "why": "廣播站上屋頂的門",
+  "later": true
+ },
+ "broadcast_roof__flood_mast": {
+  "m": 3.52,
+  "kind": "moves",
+  "why": "照整片屋面"
+ },
+ "anchor_phone_booth__shutter_graffiti": {
+  "m": 1.93,
+  "kind": "moves",
+  "why": "停業的店"
+ },
+ "anchor_phone_booth__backup_kiosk": {
+  "m": 1.23,
+  "kind": "moves",
+  "why": "查備份狀態"
+ },
+ "anchor_phone_booth__poster_wall": {
+  "m": 1.93,
+  "kind": "reacts",
+  "why": "被貼了很多層的牆"
+ },
+ "rain_chase_alley__ac_stack": {
+  "m": 2.11,
+  "kind": "moves",
+  "why": "整棟樓的冷氣外機",
+  "todo": "風扇轉動、滴水"
+ },
+ "handoff__commission_cabinet": {
+  "m": 1.67,
+  "kind": "used",
+  "why": "接委託"
+ },
+ "clinic__quote_plaque": {
+  "m": 0.97,
+  "kind": "still",
+  "why": "診所的標語"
+ },
+ "revival_lounge__corner_plant_string_lights": {
+  "m": 1.49,
+  "kind": "moves",
+  "why": "酒吧角落的植物"
+ },
+ "revival_lounge__meal_cart": {
+  "m": 1.06,
+  "kind": "moves",
+  "why": "復原餐"
+ },
+ "revival_lounge__neon_glass_sign": {
+  "m": 0.79,
+  "kind": "moves",
+  "why": "酒吧招牌"
+ },
+ "pawnshop_front__tag_shelf": {
+  "m": 2.11,
+  "kind": "still",
+  "why": "押品架"
+ },
+ "pawnshop_front__range_tally_board": {
+  "m": 0.79,
+  "kind": "still",
+  "why": "記試槍成績"
+ },
+ "pawnshop_front__trainer_power_cart": {
+  "m": 0.75,
+  "kind": "moves",
+  "why": "供電給訓練器",
+  "todo": "指示燈"
+ },
+ "radio_workbench__cassette_deck": {
+  "m": 0.62,
+  "kind": "moves",
+  "why": "老K聽的卡帶"
+ },
+ "weapon_racks__guard_rack": {
+  "m": 1.35,
+  "kind": "still",
+  "why": "守衛站放槍"
+ },
+ "weapon_racks__collector_cabinet": {
+  "m": 1.7,
+  "kind": "still",
+  "why": "收帳人放槍"
+ },
+ "pawnshop_front__casing_bucket": {
+  "m": 0.44,
+  "kind": "still",
+  "why": "裝彈殼"
+ },
+ "pawnshop_front__range_exhaust_fan": {
+  "m": 1.17,
+  "kind": "moves",
+  "why": "排掉火藥味"
+ },
+ "common__chipped_bowl": {
+  "m": 0.14,
+  "kind": "still",
+  "why": "阿梨的碗"
+ },
+ "dawn_noodle_stall__ali_noodle_cart": {
+  "m": 1.93,
+  "kind": "moves",
+  "why": "阿梨的麵攤"
+ },
+ "dawn_noodle_stall__noodle_bowls_table": {
+  "m": 0.98,
+  "kind": "used",
+  "why": "客人的麵"
+ },
+ "dawn_noodle_stall__stool_stack": {
+  "m": 1.06,
+  "kind": "reacts",
+  "why": "收起來的椅子"
+ },
+ "dawn_noodle_stall__hanging_lantern": {
+  "m": 0.7,
+  "kind": "moves",
+  "why": "麵攤的燈籠"
+ },
+ "dawn_noodle_stall__dawn_string_lights": {
+  "m": 1.06,
+  "kind": "moves",
+  "why": "麵攤的燈"
+ },
+ "dawn_noodle_stall__cat_box_bed": {
+  "m": 0.42,
+  "kind": "reacts",
+  "why": "貓在睡"
+ },
+ "dawn_noodle_stall__shop_shutter_dawn": {
+  "m": 4.2,
+  "kind": "reacts",
+  "why": "還沒開門的店"
+ },
+ "harbor_street__chained_stall": {
+  "m": 1.9,
+  "kind": "reacts",
+  "why": "被收帳人鎖住"
+ },
+ "harbor_street__rebirth_billboard": {
+  "m": 2.64,
+  "kind": "moves",
+  "why": "復原公司的看板"
+ },
+ "night_harbor__buoy_lamp": {
+  "m": 1.14,
+  "kind": "moves",
+  "why": "碼頭邊界"
+ },
+ "clothesline": {
+  "m": 1.58,
+  "kind": "moves",
+  "why": "住戶曬衣"
+ },
+ "harbor_street__leaning_pole": {
+  "m": 3.78,
+  "kind": "still",
+  "why": "地基泡壞歪掉"
+ },
+ "harbor_street__fallen_awning": {
+  "m": 2.02,
+  "kind": "reacts",
+  "why": "垮掉的雨棚"
+ },
+ "harbor_street__broken_sign_frame": {
+  "m": 2.29,
+  "kind": "still",
+  "why": "招牌拆了一半",
+  "todo": "鬆脫的鐵片會晃"
+ },
+ "cables_hang": {
+  "m": 1.41,
+  "kind": "reacts",
+  "why": "沒收好的線"
+ },
+ "container_back": {
+  "m": 5.2,
+  "kind": "still",
+  "why": "碼頭疊櫃",
+  "later": true
+ },
+ "crates_stack": {
+  "m": 0.84,
+  "kind": "reacts",
+  "why": "倉庫的周轉箱",
+  "todo": "碰到會晃"
+ },
+ "barrels": {
+  "m": 0.84,
+  "kind": "reacts",
+  "why": "柴油桶",
+  "todo": "子彈打到有悶響與火花"
+ },
+ "gantry_crane": {
+  "m": 6.0,
+  "kind": "moves",
+  "why": "碼頭吊貨櫃",
+  "later": true
+ },
+ "dock_warehouse__watchdog_dock": {
+  "m": 1.76,
+  "kind": "moves",
+  "why": "看門狗充電"
+ },
+ "dock_warehouse__floor_switch_plate": {
+  "m": 0.48,
+  "kind": "moves",
+  "why": "水底的開關"
+ },
+ "dock_warehouse__water_pump": {
+  "m": 1.06,
+  "kind": "used",
+  "why": "抽走倉庫的水"
+ },
+ "ali_kitchen__patched_umbrella": {
+  "m": 0.92,
+  "kind": "reacts",
+  "why": "阿梨家的傘",
+  "todo": "碰到會晃"
+ },
+ "ali_kitchen__small_table": {
+  "m": 0.7,
+  "kind": "still",
+  "why": "阿梨吃飯的桌子"
+ },
+ "ali_kitchen__window_apron": {
+  "m": 1.06,
+  "kind": "moves",
+  "why": "晾圍裙",
+  "todo": "圍裙輕擺"
+ },
+ "ali_kitchen__sink_drying_rack": {
+  "m": 1.19,
+  "kind": "moves",
+  "why": "洗碗",
+  "todo": "水龍頭滴水"
+ },
+ "ali_kitchen__spice_shelf": {
+  "m": 0.62,
+  "kind": "reacts",
+  "why": "煮麵用的調味料",
+  "todo": "勺子會晃"
+ },
+ "ali_kitchen__soup_stove": {
+  "m": 1.06,
+  "kind": "moves",
+  "why": "煮湯"
+ },
+ "ali_kitchen__small_fridge": {
+  "m": 1.14,
+  "kind": "moves",
+  "why": "家裡的冰箱"
+ },
+ "ali_kitchen__recipe_notes": {
+  "m": 0.53,
+  "kind": "still",
+  "why": "食譜"
+ },
+ "harbor_street__umbrella_vending": {
+  "m": 1.67,
+  "kind": "moves",
+  "why": "賣傘"
+ },
+ "harbor_street__parked_scooter": {
+  "m": 1.06,
+  "kind": "moves",
+  "why": "外送員的車"
+ },
+ "flood_street__sandbag_wall": {
+  "m": 0.79,
+  "kind": "still",
+  "why": "擋淹水"
+ },
+ "yong_hideout__isolation_diagram": {
+  "m": 0.88,
+  "kind": "still",
+  "why": "阿勇的隔離箱圖"
+ },
+ "yong_hideout__isolation_box": {
+  "m": 2.1,
+  "kind": "still",
+  "why": "小薇在裡面",
+  "note": "劇情物件",
+  "later": true
+ },
+ "yong_hideout__money_sacks": {
+  "m": 0.7,
+  "kind": "still",
+  "why": "收來的錢"
+ },
+ "common__unsent_dunning_letters": {
+  "m": 0.18,
+  "kind": "still",
+  "why": "沒寄出去的單子"
+ },
+ "yong_hideout__xiaowei_bed": {
+  "m": 0.75,
+  "kind": "moves",
+  "why": "小薇的床"
+ },
+ "yong_hideout__toy_corner": {
+  "m": 0.4,
+  "kind": "still",
+  "why": "小薇的玩具",
+  "later": true
+ },
+ "yong_hideout__xiaowei_chair_umbrella": {
+  "m": 0.82,
+  "kind": "used",
+  "why": "小薇坐的位子"
+ },
+ "yong_hideout__banker_desk": {
+  "m": 1.2,
+  "kind": "moves",
+  "why": "阿勇算帳"
+ },
+ "yong_hideout__ledger_wall": {
+  "m": 2.02,
+  "kind": "still",
+  "why": "所有人的債"
+ },
+ "yong_hideout__teller_cage": {
+  "m": 2.2,
+  "kind": "still",
+  "why": "繳錢的窗口",
+  "note": "只有燈光",
+  "later": true
+ },
+ "yong_hideout__ledger_cabinet": {
+  "m": 1.85,
+  "kind": "still",
+  "why": "帳本"
+ },
+ "yong_hideout__pendant_bulbs": {
+  "m": 0.88,
+  "kind": "moves",
+  "why": "帳房的燈"
+ },
+ "ch2_medic_transport__loader_body": {
+  "m": 1.41,
+  "kind": "moves",
+  "why": "裝卸機本體",
+  "todo": "警示燈"
+ },
+ "ch2_medic_transport__vent_window": {
+  "m": 0.55,
+  "kind": "still",
+  "why": "通風"
+ },
+ "dock_warehouse__bridge_ladder_up": {
+  "m": 1.41,
+  "kind": "used",
+  "why": "收起的橋梯"
+ },
+ "dock_warehouse__collection_book_stand": {
+  "m": 1.01,
+  "kind": "still",
+  "why": "簽收貨物"
+ },
+ "dock_warehouse__drying_desk": {
+  "m": 1.32,
+  "kind": "moves",
+  "why": "烘乾泡水文件",
+  "todo": "桌邊風扇轉動"
+ },
+ "night_harbor__fishing_nets_pile": {
+  "m": 1.14,
+  "kind": "moves",
+  "why": "漁民晾網"
+ },
+ "revival_lounge__commission_terminal": {
+  "m": 1.41,
+  "kind": "moves",
+  "why": "看委託",
+  "todo": "螢幕掃描"
+ },
+ "guest_book_room__guest_book_table": {
+  "m": 0.66,
+  "kind": "moves",
+  "why": "客人留言"
+ },
+ "guest_book_room__paper_floor_lamp": {
+  "m": 1.32,
+  "kind": "moves",
+  "why": "客房的燈"
+ },
+ "common__name_cubby_shelf": {
+  "m": 0.79,
+  "kind": "still",
+  "why": "醒來的人寄放東西"
+ },
+ "common__soup_flask_note": {
+  "m": 0.18,
+  "kind": "used",
+  "why": "留給人的湯"
+ },
+ "neon_market__cut_lock_gate": {
+  "m": 2.2,
+  "kind": "reacts",
+  "why": "鎖被剪斷的門",
+  "todo": "鏈條會晃",
+  "later": true
+ },
+ "neon_market__tv_stack_stall": {
+  "m": 1.58,
+  "kind": "moves",
+  "why": "賣舊電視"
+ },
+ "night_harbor__harbor_bench_wet": {
+  "m": 0.79,
+  "kind": "still",
+  "why": "碼頭等船"
+ },
+ "neon_market__permit_board": {
+  "m": 1.7,
+  "kind": "still",
+  "why": "攤位許可",
+  "later": true
+ },
+ "neon_market__rent_window": {
+  "m": 2.1,
+  "kind": "still",
+  "why": "租攤位",
+  "note": "只有燈光"
+ },
+ "accounting_lobby__contract_stand": {
+  "m": 1.01,
+  "kind": "still",
+  "why": "簽合約"
+ },
+ "neon_market__tea_urn": {
+  "m": 1.23,
+  "kind": "moves",
+  "why": "市場的公用茶水"
+ },
+ "neon_market__speech_screen": {
+  "m": 2.29,
+  "kind": "moves",
+  "why": "廣場的演說"
+ },
+ "neon_market__ad_pillar": {
+  "m": 2.64,
+  "kind": "moves",
+  "why": "廣告"
+ },
+ "radio_workbench__worn_stool": {
+  "m": 0.62,
+  "kind": "still",
+  "why": "修收音機坐的"
+ },
+ "radio_workbench__radio_open_bench": {
+  "m": 0.88,
+  "kind": "moves",
+  "why": "拆開修的收音機"
+ },
+ "rooftop__cut_cable_box": {
+  "m": 1.32,
+  "kind": "reacts",
+  "why": "被剪斷的線路"
+ },
+ "rooftop__skylight_hatch": {
+  "m": 0.62,
+  "kind": "moves",
+  "why": "頂樓天窗"
+ },
+ "clinic__report_cabinet": {
+  "m": 1.67,
+  "kind": "still",
+  "why": "診所報表"
+ },
+ "revival_room__vitals_monitor": {
+  "m": 1.14,
+  "kind": "moves",
+  "why": "看生命徵象"
+ },
+ "control_room__whiteboard_notes": {
+  "m": 1.14,
+  "kind": "still",
+  "why": "值班室討論"
+ },
+ "revival_room__restore_control_panel": {
+  "m": 1.06,
+  "kind": "moves",
+  "why": "控制復原"
+ },
+ "common__numbered_thermos_cups": {
+  "m": 0.24,
+  "kind": "still",
+  "why": "值班的人各一個"
+ },
+ "gate_hall__queue_stanchions": {
+  "m": 0.88,
+  "kind": "reacts",
+  "why": "排隊動線",
+  "todo": "繩子會晃"
+ },
+ "gate_hall__scanner_gate": {
+  "m": 1.19,
+  "kind": "moves",
+  "why": "進塔的門禁",
+  "todo": "刷卡燈"
+ },
+ "gate_hall__pass_kiosk": {
+  "m": 1.5,
+  "kind": "moves",
+  "why": "換證",
+  "todo": "螢幕掃描"
+ },
+ "gate_hall__inspection_table": {
+  "m": 0.79,
+  "kind": "still",
+  "why": "檢查隨身物品"
+ },
+ "gate_hall__notice_board": {
+  "m": 0.88,
+  "kind": "still",
+  "why": "門禁公告"
+ },
+ "clinic__gatekeeper_desk": {
+  "m": 1.06,
+  "kind": "still",
+  "why": "守門人的櫃台"
+ },
+ "gate_hall__desk_stool": {
+  "m": 0.39,
+  "kind": "reacts",
+  "why": "守門人坐的凳子",
+  "todo": "碰到會晃"
+ },
+ "gate_hall__guard_booth": {
+  "m": 2.4,
+  "kind": "still",
+  "why": "守門人值班",
+  "note": "只有燈光",
+  "later": true
+ },
+ "gate_hall__camera_mast": {
+  "m": 0.35,
+  "kind": "moves",
+  "why": "拍進出的人",
+  "todo": "慢慢左右轉",
+  "later": true
+ },
+ "common__seep": {
+  "m": 1.7,
+  "kind": "moves",
+  "why": "樓板接縫滲水",
+  "todo": "水滴"
+ },
+ "sun_patch": {
+  "m": 2.58,
+  "kind": "still",
+  "why": "天窗的光",
+  "note": "只有光"
+ },
+ "sunlit_district__viewing_frame": {
+  "m": 1.49,
+  "kind": "still",
+  "why": "看風景的框"
+ },
+ "sunlit_district__white_bench": {
+  "m": 0.75,
+  "kind": "still",
+  "why": "向陽區休息"
+ },
+ "sunlit_district__street_clock": {
+  "m": 2.64,
+  "kind": "moves",
+  "why": "街上看時間",
+  "todo": "指針"
+ },
+ "mezzanine__pipe_manifold": {
+  "m": 2.64,
+  "kind": "moves",
+  "why": "閥門與壓力表",
+  "todo": "接頭漏氣"
+ },
+ "mezzanine__notice_terminal": {
+  "m": 1.41,
+  "kind": "moves",
+  "why": "看公共通知",
+  "todo": "螢幕掃描"
+ },
+ "clinic__public_rate_poster": {
+  "m": 1.14,
+  "kind": "still",
+  "why": "宣導海報"
+ },
+ "tianqiong_corridor__petition_box": {
+  "m": 1.32,
+  "kind": "still",
+  "why": "投公文"
+ },
+ "tianqiong_corridor__portrait_frame": {
+  "m": 1.76,
+  "kind": "still",
+  "why": "畫像"
+ },
+ "tianqiong_corridor__sleek_bench": {
+  "m": 0.48,
+  "kind": "still",
+  "why": "走廊等人"
+ },
+ "tianqiong_corridor__frosted_partition": {
+  "m": 2.29,
+  "kind": "still",
+  "why": "隔開辦公室"
+ },
+ "tianqiong_corridor__cloud_sculpture": {
+  "m": 1.32,
+  "kind": "still",
+  "why": "擺設品"
+ },
+ "tianqiong_corridor__modern_planter": {
+  "m": 1.32,
+  "kind": "reacts",
+  "why": "走廊的植物"
+ },
+ "tianqiong_corridor__water_cooler": {
+  "m": 1.3,
+  "kind": "moves",
+  "why": "辦公室飲水",
+  "todo": "水桶偶爾冒泡",
+  "later": true
+ },
+ "common__ac_service_hatch": {
+  "m": 0.41,
+  "kind": "still",
+  "why": "空調維修口"
+ },
+ "harbor_plaza__outer_ladder_up": {
+  "m": 1.32,
+  "kind": "used",
+  "why": "收起的梯子"
+ },
+ "sluice_hall__drain_wheel": {
+  "m": 1.23,
+  "kind": "used",
+  "why": "排水的手輪"
+ },
+ "sluice_hall__hydraulic_piston": {
+  "m": 2.99,
+  "kind": "still",
+  "why": "推閘門的油壓桿"
+ },
+ "sluice_hall__branch_panel_closed": {
+  "m": 1.32,
+  "kind": "used",
+  "why": "泵室配電"
+ },
+ "control_room__cable_bundle_floor": {
+  "m": 0.48,
+  "kind": "still",
+  "why": "臨時拉的線"
+ },
+ "mezzanine__drip_basin": {
+  "m": 0.53,
+  "kind": "moves",
+  "why": "接冷凝水"
+ },
+ "sluice_hall__main_switchboard": {
+  "m": 1.85,
+  "kind": "moves",
+  "why": "泵室總電源"
+ },
+ "common__staff_badge": {
+  "m": 0.18,
+  "kind": "used",
+  "why": "有人掉的識別證",
+  "later": true
+ },
+ "clearwater__brochure_rack": {
+  "m": 1.14,
+  "kind": "still",
+  "why": "宣傳冊"
+ },
+ "clearwater__reception_desk": {
+  "m": 1.01,
+  "kind": "still",
+  "why": "接待"
+ },
+ "clearwater__tall_floor_plant": {
+  "m": 1.67,
+  "kind": "reacts",
+  "why": "接待室的植物"
+ },
+ "clearwater__window_chair": {
+  "m": 0.88,
+  "kind": "still",
+  "why": "等人的椅子"
+ },
+ "clearwater__sun_chart_notes": {
+  "m": 0.4,
+  "kind": "still",
+  "why": "凜算的"
+ },
+ "clearwater__white_curtains": {
+  "m": 2.11,
+  "kind": "moves",
+  "why": "窗簾"
+ },
+ "clearwater__rain_sound_machine": {
+  "m": 0.66,
+  "kind": "moves",
+  "why": "放雨聲助眠"
+ },
+ "clearwater__sill_with_coin": {
+  "m": 0.44,
+  "kind": "used",
+  "why": "舊硬幣"
+ },
+ "clearwater__plain_wall_clock": {
+  "m": 0.35,
+  "kind": "moves",
+  "why": "安靜的鐘",
+  "todo": "秒針",
+  "later": true
+ },
+ "abandoned_factory__oil_drum_spill": {
+  "m": 0.79,
+  "kind": "still",
+  "why": "打翻的油"
+ },
+ "abandoned_factory__collapsed_roof": {
+  "m": 4.04,
+  "kind": "moves",
+  "why": "屋頂塌了"
+ },
+ "abandoned_factory__ruin_view_gray": {
+  "m": 2.64,
+  "kind": "still",
+  "why": "牆破了，看得到外面"
+ },
+ "rain_chase_alley__wall_pipe_run": {
+  "m": 2.64,
+  "kind": "moves",
+  "why": "牆上的水管與電線",
+  "todo": "水龍頭滴水"
+ },
+ "basement_door__junk_pile": {
+  "m": 0.7,
+  "kind": "still",
+  "why": "雨天用具"
+ },
+ "abandoned_factory__ruin_view_brick": {
+  "m": 3.25,
+  "kind": "still",
+  "why": "牆破了，看得到外面"
+ },
+ "abandoned_factory__dock_shutter_bent": {
+  "m": 2.2,
+  "kind": "still",
+  "why": "被車撞壞"
+ },
+ "factory_office__toppled_chair": {
+  "m": 0.95,
+  "kind": "still",
+  "why": "辦公室搬走時留下",
+  "todo": "碰到會轉",
+  "later": true
+ },
+ "abandoned_factory__burst_main_pipe": {
+  "m": 2.29,
+  "kind": "moves",
+  "why": "爆管"
+ },
+ "abandoned_factory__fallen_cable_tray": {
+  "m": 1.76,
+  "kind": "reacts",
+  "why": "線槽掉下來",
+  "todo": "電線會晃"
+ },
+ "abandoned_factory__patched_plates": {
+  "m": 2.02,
+  "kind": "still",
+  "why": "有人補過牆"
+ },
+ "nursing_ward__linden_seated": {
+  "m": 1.38,
+  "kind": "still",
+  "why": "棠坐著等",
+  "note": "劇情人物"
+ },
+ "nursing_ward__scarf": {
+  "m": 1.06,
+  "kind": "reacts",
+  "why": "棠的圍巾",
+  "todo": "碰到會晃"
+ },
+ "nursing_ward__nurse_cart": {
+  "m": 0.88,
+  "kind": "still",
+  "why": "護理師的推車"
+ },
+ "ch4_note__counter": {
+  "m": 0.21,
+  "kind": "still",
+  "why": "老K的便條"
+ },
+ "ch4_note__coat_hooks": {
+  "m": 0.87,
+  "kind": "reacts",
+  "why": "掛衣服",
+  "todo": "衣服會晃"
+ },
+ "common__lost_and_found_box": {
+  "m": 0.47,
+  "kind": "still",
+  "why": "失物招領"
+ },
+ "nursing_ward__lamp_bedside_cabinet": {
+  "m": 0.97,
+  "kind": "still",
+  "why": "床頭"
+ },
+ "nursing_ward__visitor_chair": {
+  "m": 1.06,
+  "kind": "still",
+  "why": "探病"
+ },
+ "nursing_ward__folded_wheelchair": {
+  "m": 0.88,
+  "kind": "still",
+  "why": "輪椅收在牆邊"
+ },
+ "basement_door__leaking_pipe": {
+  "m": 1.14,
+  "kind": "moves",
+  "why": "地下室漏水"
+ },
+ "basement_door__voice_lock": {
+  "m": 0.3,
+  "kind": "used",
+  "why": "聲音鎖",
+  "later": true
+ },
+ "basement__army_cot": {
+  "m": 0.53,
+  "kind": "still",
+  "why": "老K睡的"
+ },
+ "basement__cash_envelopes": {
+  "m": 0.25,
+  "kind": "still",
+  "why": "給凜的錢"
+ },
+ "basement__name_list_board": {
+  "m": 1.14,
+  "kind": "still",
+  "why": "收屍人名單"
+ },
+ "basement__anchor_chair": {
+  "m": 1.14,
+  "kind": "moves",
+  "why": "錨椅"
+ },
+ "basement__anchor_helmet": {
+  "m": 0.88,
+  "kind": "moves",
+  "why": "讀取頭盔"
+ },
+ "basement__chip_reader": {
+  "m": 0.4,
+  "kind": "moves",
+  "why": "讀記憶晶片",
+  "later": true
+ },
+ "basement__fee_ledger": {
+  "m": 0.22,
+  "kind": "still",
+  "why": "帳本",
+  "later": true
+ },
+ "basement_door__concrete_steps": {
+  "m": 0.62,
+  "kind": "still",
+  "why": "下地下室"
+ },
+ "ch2_medic_transport__stretcher": {
+  "m": 0.97,
+  "kind": "still",
+  "why": "送傷患"
+ },
+ "basement_door__grey_coat_on_steps": {
+  "m": 0.88,
+  "kind": "still",
+  "why": "灰外套鋪在樓梯上"
+ },
+ "revival_room__steel_locker": {
+  "m": 1.58,
+  "kind": "still",
+  "why": "放私人物品"
+ },
+ "basement_door__coat_rail": {
+  "m": 1.67,
+  "kind": "moves",
+  "why": "剛從雨裡回來的外套"
+ },
+ "harbor_street__fish_cart": {
+  "m": 2.1,
+  "kind": "moves",
+  "why": "魚販的攤車",
+  "later": true
+ },
+ "pawnshop_front__fee_ledger_flat": {
+  "m": 0.13,
+  "kind": "still",
+  "why": "帳本"
+ },
+ "pawnshop_front__door_notice": {
+  "m": 0.21,
+  "kind": "used",
+  "why": "查驗通知"
+ },
+ "anchor_phone_booth__phone_booth_warm": {
+  "m": 2.2,
+  "kind": "used",
+  "why": "錨點電話"
+ },
+ "rain_chase_alley__ali_window": {
+  "m": 1.14,
+  "kind": "moves",
+  "why": "阿梨在家"
+ },
+ "harbor_plaza__fallen_umbrellas": {
+  "m": 0.53,
+  "kind": "reacts",
+  "why": "人群散掉時掉的傘",
+  "todo": "風吹會晃"
+ },
+ "broadcast_outside__antenna_tower": {
+  "m": 6.16,
+  "kind": "moves",
+  "why": "廣播站天線"
+ },
+ "broadcast_outside__pond_gauge_pole": {
+  "m": 2.11,
+  "kind": "used",
+  "why": "看水位"
+ },
+ "broadcast_outside__pump_hut": {
+  "m": 3.5,
+  "kind": "moves",
+  "why": "抽水小屋",
+  "later": true
+ },
+ "broadcast_outside__studio_door": {
+  "m": 2.65,
+  "kind": "used",
+  "why": "進錄音室的門",
+  "later": true
+ },
+ "broadcast_outside__cooling_valve": {
+  "m": 1.58,
+  "kind": "used",
+  "why": "冷卻閥"
+ },
+ "broadcast_outside__sandbag_barrier": {
+  "m": 0.79,
+  "kind": "still",
+  "why": "擋水"
+ },
+ "broadcast_roof__storm_shelter": {
+  "m": 2.2,
+  "kind": "moves",
+  "why": "屋頂值班的人避雨"
+ },
+ "broadcast_roof__puddle_warm": {
+  "m": 0.08,
+  "kind": "moves",
+  "why": "積水"
+ },
+ "broadcast_roof__guy_mast": {
+  "m": 3.69,
+  "kind": "moves",
+  "why": "天線桿"
+ },
+ "broadcast_roof__lightning_mast": {
+  "m": 3.96,
+  "kind": "moves",
+  "why": "避雷"
+ },
+ "broadcast_roof__magnet_coil": {
+  "m": 2.46,
+  "kind": "moves",
+  "why": "磁吸線圈"
+ },
+ "broadcast_roof__puddle_red": {
+  "m": 0.08,
+  "kind": "moves",
+  "why": "積水"
+ },
+ "broadcast_roof__exhaust_vent": {
+  "m": 1.32,
+  "kind": "moves",
+  "why": "排氣"
+ },
+ "broadcast_roof__roof_dish": {
+  "m": 2.64,
+  "kind": "still",
+  "why": "廢棄的大碟",
+  "todo": "裂片會晃"
+ },
+ "broadcast_roof__reinforcement_stairs": {
+  "m": 2.46,
+  "kind": "still",
+  "why": "上屋頂的樓梯"
+ },
+ "broadcast_roof__ladder_head": {
+  "m": 1.32,
+  "kind": "used",
+  "why": "收起的檢修梯"
+ },
+ "broadcast_roof__puddle_door": {
+  "m": 0.08,
+  "kind": "moves",
+  "why": "積水"
+ },
+ "broadcast_roof__glass_dome_chair": {
+  "m": 1.49,
+  "kind": "moves",
+  "why": "錨椅"
+ },
+ "broadcast_roof__sparking_box": {
+  "m": 1.06,
+  "kind": "moves",
+  "why": "淋雨短路"
+ },
+ "harbor_plaza__apply_kiosk": {
+  "m": 1.93,
+  "kind": "moves",
+  "why": "申請復原"
+ },
+ "harbor_plaza__hot_drink_kiosk": {
+  "m": 2.4,
+  "kind": "moves",
+  "why": "收攤的熱飲亭",
+  "later": true
+ },
+ "harbor_plaza__notice_sheet": {
+  "m": 0.56,
+  "kind": "still",
+  "why": "公告"
+ },
+ "harbor_plaza__notice_page_1": {
+  "m": 0.56,
+  "kind": "used",
+  "why": "公告"
+ },
+ "harbor_plaza__notice_pages_2_3": {
+  "m": 0.56,
+  "kind": "used",
+  "why": "公告"
+ },
+ "harbor_plaza__plaza_screen": {
+  "m": 2.46,
+  "kind": "moves",
+  "why": "廣播"
+ },
+ "harbor_plaza__screen_panes": {
+  "m": 1.64,
+  "kind": "still",
+  "why": "大螢幕的面板"
+ },
+ "harbor_plaza__screen_page_1": {
+  "m": 1.64,
+  "kind": "used",
+  "why": "大螢幕的內容"
+ },
+ "harbor_plaza__screen_pages_2_3": {
+  "m": 1.64,
+  "kind": "used",
+  "why": "大螢幕的內容"
+ },
+ "pawnshop_bathroom__slippers_mat": {
+  "m": 0.25,
+  "kind": "still",
+  "why": "老K和凜的拖鞋",
+  "later": true
+ },
+ "pawnshop_bathroom__laundry_basket": {
+  "m": 0.57,
+  "kind": "still",
+  "why": "洗衣籃"
+ },
+ "guest_book_room__folding_screen": {
+  "m": 1.58,
+  "kind": "still",
+  "why": "隔開客房"
+ },
+ "pawnshop_bathroom__sink_mirror": {
+  "m": 1.49,
+  "kind": "still",
+  "why": "洗手台"
+ },
+ "pawnshop_bathroom__shaving_shelf": {
+  "m": 0.35,
+  "kind": "still",
+  "why": "刮鬍用品",
+  "later": true
+ },
+ "pawnshop_bathroom__heat_lamp_rack": {
+  "m": 1.49,
+  "kind": "used",
+  "why": "烘毛巾"
+ },
+ "pawnshop_bathroom__grab_bar": {
+  "m": 0.15,
+  "kind": "still",
+  "why": "老K站起來時扶的"
+ },
+ "pawnshop_bathroom__bath_stool_basin": {
+  "m": 0.53,
+  "kind": "used",
+  "why": "洗澡坐的"
+ },
+ "pawnshop_bathroom__clawfoot_tub": {
+  "m": 0.75,
+  "kind": "moves",
+  "why": "放熱水"
+ },
+ "pawnshop_bathroom__frosted_bath_window": {
+  "m": 0.79,
+  "kind": "moves",
+  "why": "浴室的窗"
+ },
+ "pawnshop_bathroom__gas_heater": {
+  "m": 0.88,
+  "kind": "moves",
+  "why": "燒熱水"
+ },
+ "radio_workbench__worn_stool_alone": {
+  "m": 0.62,
+  "kind": "used",
+  "why": "老K的凳子"
+ },
+ "pawnshop_front__open_notebook": {
+  "m": 0.16,
+  "kind": "still",
+  "why": "筆記本"
+ },
+ "basement_door__seal_strips": {
+  "m": 0.51,
+  "kind": "still",
+  "why": "封條"
+ },
+ "pawnshop_kitchen__carrot_board": {
+  "m": 0.31,
+  "kind": "still",
+  "why": "切菜"
+ },
+ "rain_chase_alley__alley_neon_noodle": {
+  "m": 1.06,
+  "kind": "moves",
+  "why": "麵店招牌"
+ },
+ "rain_chase_alley__chalk_arrow_wall": {
+  "m": 0.88,
+  "kind": "still",
+  "why": "指近路"
+ },
+ "rain_chase_alley__hanging_fire_ladder": {
+  "m": 2.64,
+  "kind": "reacts",
+  "why": "放到一半的逃生梯"
+ },
+ "rain_chase_alley__alley_dumpster": {
+  "m": 1.14,
+  "kind": "still",
+  "why": "巷子的垃圾箱"
+ },
+ "rain_chase_alley__shortcut_gate": {
+  "m": 2.1,
+  "kind": "still",
+  "why": "近路的門",
+  "todo": "門會輕晃",
+  "later": true
+ },
+ "recording_booth__mixing_console": {
+  "m": 0.88,
+  "kind": "moves",
+  "why": "調音"
+ },
+ "recording_booth__booth_stool": {
+  "m": 0.7,
+  "kind": "still",
+  "why": "播音員坐的"
+ },
+ "recording_booth__glass_window": {
+  "m": 1.06,
+  "kind": "moves",
+  "why": "看錄音室"
+ },
+ "recording_booth__foam_panels": {
+  "m": 1.58,
+  "kind": "still",
+  "why": "吸音"
+ },
+ "recording_booth__recording_desk_lamp": {
+  "m": 0.66,
+  "kind": "moves",
+  "why": "看稿子的燈"
+ },
+ "recording_booth__desk_microphone": {
+  "m": 0.94,
+  "kind": "still",
+  "why": "播音用"
+ },
+ "control_room__sos_panel": {
+  "m": 0.44,
+  "kind": "moves",
+  "why": "求救通話"
+ },
+ "nursing_ward__heart_monitor_stand": {
+  "m": 1.67,
+  "kind": "used",
+  "why": "點滴"
+ }
+}

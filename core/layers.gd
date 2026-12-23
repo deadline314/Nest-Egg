@@ -15,6 +15,8 @@ const VEHICLE := 1 << 7
 const SCREEN := 1 << 8
 ## 場景裡一疊疊的貨：平常走得過去，只有被轟飛的人會撞上（NE-593，PropData.backstop）。
 const BACKSTOP := 1 << 9
+## 會晃的擺設（SwayKick）：只給子彈飛過時查詢用，不擋任何東西（BG-124）。
+const SWAYING := 1 << 10
 
 ## 角色站立用的地形（實心牆 + 單向平台）。
 const SOLID := WORLD | PLATFORM

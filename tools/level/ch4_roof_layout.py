@@ -67,17 +67,17 @@ def install_safety_stairs(area):
 def build_roof(kit, ground):
     area = kit.Area("factory_roof", "廠房回程梯與屋頂", 60, ground, indoor=False)
     area.zone(0, "rooftop")
-    area.stand(3, "⟱")
+    area.stand(4, "⟱")
     area.stand(10, "P")
     area.stand(53, "⇣")
     area.prop("rooftop__stairwell_hut", 1)
-    area.prop("rooftop__rain_collecting_barrel", 11)
+    area.prop("rooftop__rain_collecting_barrel", 6, dx=5)   # 接梯塔的落水管（BG-124）
     area.prop("broadcast_roof__roof_railing", 15)
     area.prop("rooftop__antenna_forest", 22)
     area.prop("rooftop__dish_pair", 30)
     area.prop("broadcast_roof__generator_unit", 28)
     area.prop("broadcast_roof__roof_railing", 39, y=ground - 1)   # 頭上有維修平台：寫明站在屋頂地面
-    area.prop("rooftop__stairwell_hut", 51)
+    area.prop("rooftop__stairwell_hut", 50, dx=-1)
     # 天線的航空警示燈與東梯塔旁的三腳投光燈：原本兩盞都擲成壞燈，屋頂只剩遠處的窗光。燈具寫明、不會壞；投光燈壓低，只照梯塔前一片。
     area.fixed_lamps({(27, ground - 6): "obstruction_beacon"})
     area.fixed_lamps({(49, ground - 5): "tripod_flood"}, glow=0.3, energy=0.6)

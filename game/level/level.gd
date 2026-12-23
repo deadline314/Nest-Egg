@@ -283,6 +283,7 @@ func _build_entry() -> void:
 	await _entry_checkpoint()
 
 	_prop_grounding = PropGrounding.new()
+	PropNode.set_air(_profile_at_tile(0).fog_color if _profile_at_tile(0) != null else data.fog_color)
 	var scenery_start := _world.get_child_count()
 	await _spawn_decor()
 	_lower_scenery(scenery_start, WorldLayers.DECOR)
@@ -967,9 +968,10 @@ func _spawn_decor() -> void:
 					push_warning("[Level] 未知的裝飾種類：%s" % entry["kind"])
 				else:
 					var top_left := position + Vector2(0.0, _layout.tile_size - prop.size.y)
-					_place_prop(prop, top_left, false)
 					var footing := Rect2(top_left, prop.size)
-					if ScenerySupport.has_ground(_layout, footing, prop.id):
+					var standing := ScenerySupport.has_ground(_layout, footing, prop.id)
+					_place_prop(prop, top_left, false, standing)
+					if standing:
 						_prop_grounding.add_prop(prop, footing)
 
 
@@ -995,12 +997,13 @@ func _spawn_props() -> void:
 		if not issue.is_empty():
 			push_warning("[Level] %s 道具 %s 第 %d 欄支撐無效（%s），已略過" % [data.id, prop.id, int(entry["x"]), issue])
 			continue
-		var node := _place_prop(prop, rect.position, bool(placed["flip"]))
+		var standing := str(entry.get("support", "ground")) == "ground"
+		var node := _place_prop(prop, rect.position, bool(placed["flip"]), standing)
 		# BG-74：手擺的非互動、不發光擺設也吃區段色調；有主光時白色石材壓到角色以下。
 		if Midground.tones_hand_prop(prop):
 			node.modulate = Midground.hand_tint_for(prop, area_main, key_color)
 		taken.append(rect)
-		if str(entry.get("support", "ground")) == "ground":
+		if standing:
 			# 會依劇情搬走、換掉或消失的擺設自己帶著陰影：東西不在了，地上也不留影子。
 			if entry.has("react"):
 				node.add_child(PropGrounding.Carried.new(prop, bool(placed["flip"])))
@@ -1039,7 +1042,7 @@ func _spawn_midground(dirs: PackedStringArray, entries: Array[Dictionary], taken
 		if not issue.is_empty():
 			push_warning("[Level] %s 中景 %s 第 %d 欄支撐無效（%s），已略過" % [data.id, prop.id, int(entry["x"]), issue])
 			continue
-		var node := _place_prop(prop, rect.position, bool(placed["flip"]))
+		var node := _place_prop(prop, rect.position, bool(placed["flip"]), true)
 		node.modulate = Midground.tint_for(prop, key_color)
 		node.set_meta(Midground.META, true)
 		_prop_grounding.add_prop(prop, rect, bool(placed["flip"]))
@@ -1052,9 +1055,10 @@ func _map_key_color() -> Color:
 	return Color(key_data.color, 1.0) if key_data != null else Color(1, 1, 1, 0)
 
 
-func _place_prop(prop: PropData, top_left: Vector2, flip: bool) -> PropNode:
+## standing：站在地上（底部有髒污）；掛在牆上、天花板的不是。
+func _place_prop(prop: PropData, top_left: Vector2, flip: bool, standing: bool) -> PropNode:
 	var node := PropNode.new()
-	node.setup(prop, top_left, flip)
+	node.setup(prop, top_left, flip, standing)
 	_world.add_child(node)
 	return node
 

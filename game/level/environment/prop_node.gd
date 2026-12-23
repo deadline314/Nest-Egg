@@ -9,6 +9,11 @@ const SWAY_EMISSIVE_SHADER := preload("res://game/level/environment/sway_emissiv
 const SWAY_ADD_SHADER := preload("res://game/level/environment/sway_add.gdshader")
 const GLOW_SCAN_SHADER := preload("res://game/level/environment/glow_scan.gdshader")
 const RIPPLE_SHADER := preload("res://game/level/environment/puddle_ripple.gdshader")
+const BLEND_SHADER := preload("res://game/level/environment/prop_blend.gdshader")
+## 外框寬（世界像素）：角色的描線在遊戲裡約一個像素。
+const RIM := 1.1
+## 鮮豔的顏色往這一區的空氣色收多少。
+const SETTLE := 0.3
 const STEAM_INTERVAL := 0.3
 const GROUP := &"world_props"
 const LOCAL_FLOW := preload("res://game/level/environment/local_water_flow.gd")
@@ -22,9 +27,13 @@ static var _ripple_material: ShaderMaterial
 static var _motion_materials: Dictionary[String, ShaderMaterial] = {}
 ## 水窪漣漪跟著雨勢（BG-104，RainLayer 每影格設定；0＝不下雨，水面靜止）。
 static var _puddle_rain := 0.0
+## 這一區空氣的顏色（關卡進場時給，見 set_air）。
+static var _air := Color(0.5, 0.55, 0.62)
 
 var data: PropData
 var flip := false
+## 站在地上（不是掛著）：底部有髒污。關卡擺放時給。
+var standing := false
 
 var _glow_sprite: Sprite2D
 var _caption: PropCaption
@@ -38,8 +47,9 @@ var _on_screen := false
 var _power_threshold := randf_range(0.1, 0.95)
 
 
-func setup(p_data: PropData, top_left: Vector2, p_flip := false) -> void:
+func setup(p_data: PropData, top_left: Vector2, p_flip := false, p_standing := false) -> void:
 	data = p_data
+	standing = p_standing
 	flip = p_flip
 	position = top_left
 	name = String(data.id)
@@ -56,16 +66,9 @@ func _ready() -> void:
 	sprite.centered = false
 	sprite.scale = _scale_for(tex)
 	_apply_flip(sprite)
-	if data.sway > 0.0:
-		sprite.material = sway_material(data.sway, data.sway_hang)
-	elif not data.sway_parts.is_empty():
-		sprite.material = part_sway_material(data)
-	elif data.nudge > 0.0:
-		sprite.material = sway_material(0.0, data.sway_hang)  # 沒有風，只有被擦過的位移
-	elif data.breathe_region.size.x > 0.0:
-		sprite.material = breathe_material(data)
-	elif data.spin_region.size.x > 0.0:
-		sprite.material = spin_material(data)
+	sprite.material = body_material(data, tex)
+	if standing and not _in_atlas(tex) and PropGrounding.wants_shadow(data, Rect2(Vector2.ZERO, size)):
+		sprite.set_instance_shader_parameter(&"stand_px", size.y)
 	add_child(sprite)
 	if data.layer == PropData.Layer.FRONT:
 		z_index = WorldLayers.FRONT_PROPS
@@ -114,7 +117,7 @@ func _ready() -> void:
 		PropCritter.attach(self, sprite, data)
 	_register_loop()
 	var kicked := 0.0
-	if sprite.material != null:  # 資料寫錯時沒有材質，維持靜止
+	if (sprite.material as ShaderMaterial).shader != BLEND_SHADER:  # 資料寫錯時沒有動態，維持靜止
 		kicked = data.sway if data.sway > 0.0 else data.nudge if data.nudge > 0.0 else data.part_sway if not data.sway_parts.is_empty() else 0.0
 	if kicked > 0.0:
 		# 被角色穿過或被爆炸震到時多擺一下（BG-64）；自發光層跟著本體一起。
@@ -173,6 +176,42 @@ static func _scan_material(strength: float) -> ShaderMaterial:
 	return _scan_materials[strength]
 
 
+## 本體的材質（BG-124）：每種擺設一份，會動的用自己的著色器，不會動的用 prop_blend；全部都有同一套融入場景的處理
+## （外框、底部髒污、鮮豔度，見 prop_blend.gdshaderinc），所以新的擺設放進來就有，不用另外設定。
+static func body_material(prop: PropData, tex: Texture2D) -> ShaderMaterial:
+	var material: ShaderMaterial = null
+	if prop.sway > 0.0 or (prop.nudge > 0.0 and prop.sway_parts.is_empty()):  # 只有 nudge：沒有風，只有被擦過的位移
+		material = motion_material("%s:sway:%s:%s" % [prop.id, prop.sway, prop.sway_hang], SWAY_SHADER, {&"amplitude": prop.sway, &"hang": prop.sway_hang})
+	elif not prop.sway_parts.is_empty():
+		material = part_sway_material(prop)
+	elif prop.breathe_region.size.x > 0.0:
+		material = breathe_material(prop)
+	elif prop.spin_region.size.x > 0.0:
+		material = spin_material(prop)
+	if material == null:
+		material = motion_material("%s:still" % prop.id, BLEND_SHADER, {})
+	material.set_shader_parameter(&"density", tex.get_width() / maxf(prop.size.x, 1.0))
+	material.set_shader_parameter(&"foot", 1.0 - ScenerySupport.ground_offset(prop.id, prop.size.y) / maxf(prop.size.y, 1.0))
+	material.set_shader_parameter(&"settle", SETTLE)
+	material.set_shader_parameter(&"air", _air)
+	# 圖集裡的一格（告示的單頁）往外讀會讀到隔壁那一格：只收顏色，不處理外框與底部。
+	material.set_meta(&"rim", 0.0 if _in_atlas(tex) else RIM)
+	_sync_material(material)
+	return material
+
+
+static func _in_atlas(tex: Texture2D) -> bool:
+	return tex is AtlasTexture or (tex is CanvasTexture and (tex as CanvasTexture).diffuse_texture is AtlasTexture)
+
+
+## 這一區空氣的顏色：擺設特別鮮豔的顏色往它收。只取色相，亮度固定，暗的區域不會因此更暗。
+static func set_air(color: Color) -> void:
+	var peak := maxf(maxf(color.r, color.g), color.b)
+	_air = Color(color.r / peak, color.g / peak, color.b / peak).lerp(Color.WHITE, 0.35) if peak > 0.001 else Color(0.8, 0.85, 0.9)
+	for material: ShaderMaterial in _motion_materials.values():
+		material.set_shader_parameter(&"air", _air)
+
+
 ## 呼吸的材質（NE-462）：每種擺設一份。資料不對就記錄並保持靜止。
 static func breathe_material(prop: PropData) -> ShaderMaterial:
 	var problem := prop.breathe_problem()
@@ -220,13 +259,19 @@ static func motion_material(key: String, shader: Shader, parameters: Dictionary)
 	material.shader = shader
 	for name: StringName in parameters:
 		material.set_shader_parameter(name, parameters[name])
-	material.set_shader_parameter(&"motion", 0.0 if Settings.get_reduce_ui_motion() else 1.0)
+	_sync_material(material)
 	return material
 
 
 static func _sync_motion() -> void:
 	for material: ShaderMaterial in _motion_materials.values():
-		material.set_shader_parameter(&"motion", 0.0 if Settings.get_reduce_ui_motion() else 1.0)
+		_sync_material(material)
+
+
+## 跟著設定走的參數：減少動態，與最低光影品質不處理外框（省下多讀的五次貼圖）。
+static func _sync_material(material: ShaderMaterial) -> void:
+	material.set_shader_parameter(&"motion", 0.0 if Settings.get_reduce_ui_motion() else 1.0)
+	material.set_shader_parameter(&"rim", float(material.get_meta(&"rim", 0.0)) if LightQuality.tier() > LightQuality.Tier.LOW else 0.0)
 
 
 ## 會動的部件（落水管、蒸氣、冷氣外機、通風扇、霓虹、滴水）登記定點迴圈；哪個部件用哪一種見 data/audio/prop_loops.json（BG-131）。
@@ -319,7 +364,9 @@ func _process(delta: float) -> void:
 		if _steam_timer <= 0.0:
 			_steam_timer = STEAM_INTERVAL * randf_range(0.7, 1.4)
 			Fx.steam(steam_world_position(Vector2(randf_range(-_steam_spread, _steam_spread), 0.0)))
-	var gate := LightKit.power_gate(LightKit.lamp_power, _power_threshold) * LightKit.emissive_scale if data.light_radius > 0.0 else 1.0
+	var gate := 1.0
+	if data.light_radius > 0.0:
+		gate = LightKit.emissive_scale * (1.0 if data.own_power else LightKit.power_gate(LightKit.lamp_power, _power_threshold))
 	var flick := supply
 	if data.flicker > 0.0:
 		flick *= 1.0 - data.flicker * (0.5 + 0.5 * sin(_time * 29.0) * sin(_time * 6.7))

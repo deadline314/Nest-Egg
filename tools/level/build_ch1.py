@@ -782,15 +782,16 @@ def rooftop_shell(a):
     a.prop('rooftop__rusty_water_tank', 44)
     a.prop('rooftop__antenna_forest', 64)
     a.prop('rooftop__dish_pair', 9)
-    a.prop('rooftop__rain_collecting_barrel', 34)
-    a.prop('rooftop__torn_umbrella_tea', 38)
+    # 雨水桶接樓梯間屋頂的落水管（BG-124）：原本單獨站在屋頂中段，桶子上面那截管子沒有接到任何東西。
+    a.prop('rooftop__rain_collecting_barrel', 6, dx=5)
+    a.prop('rooftop__torn_umbrella_tea', 37, dx=6)
     # 擺設總檢（NE-462，對齊過場舞台 ch1_rooftop）：舞台中間有一條曬衣繩，關卡補上（本機生成，深色工作衫與白毛巾）；
-    # 折疊椅從暗處搬到工作燈旁，和破傘、兩杯茶湊成有人常在這裡坐的一角。
-    a.prop('rooftop__folding_chairs_boxes', 42)
+    # 折疊椅放在茶座左邊、不被柱子擋住，和破傘、兩杯茶湊成有人常在這裡坐的一角。
+    a.prop('rooftop__folding_chairs_boxes', 34)
     a.prop('rooftop__clothesline', 48)
     a.prop('rooftop__rope_coil_hook', 22, y=10)
     a.lamp(12, 12)
-    a.lamp(40, 12)
+    a.lamp(41, 12)
     a.lamp(66, 12)
     a.zone(0, 'rooftop')
 
@@ -1310,12 +1311,12 @@ def build_stall():
     a.prop('dawn_noodle_stall__noodle_bowls_table', 26, react='noodle_meal')
     a.prop('dawn_noodle_stall__stool_stack', 32, y=19)   # 頭上有雨棚：寫明站在地上
     # 燈籠掛在攤車屋簷的左端底下（NE-462）：原本在第 22 欄、懸空擋住鍋子與鍋上的熱氣；過場舞台的燈籠也在鍋子左邊。
-    a.prop('dawn_noodle_stall__hanging_lantern', 18, y=17, dy=9, support='hang_prop', support_id='dawn_noodle_stall__ali_noodle_cart', support_x=18, support_dy=10)
+    a.prop('dawn_noodle_stall__hanging_lantern', 18, y=17, dx=2, dy=-8, support='hang_prop', support_id='dawn_noodle_stall__ali_noodle_cart', support_x=18, support_dy=0)
     # 小燈串釘在攤車與雨棚之間的牆上（BG-113）：矮桌這一段原本只有一片暗牆，燈串在風裡晃、跳起來碰到會盪，也照亮兩碗麵。
     a.prop('dawn_noodle_stall__dawn_string_lights', 20, y=14, dx=-4, dy=14, support='wall')
     # 貓窩挪到攤車左邊（BG-113，原本在右端暗處看不見貓）：挨著爐火與燈籠取暖，走進來先看到牠抬頭。
     a.prop('dawn_noodle_stall__cat_box_bed', 15)
-    a.prop('dawn_noodle_stall__shop_shutter_dawn', 6)
+    a.prop('dawn_noodle_stall__shop_shutter_dawn', 4)
     # 麵攤背後的樓一棟一棟排（BG-114/BG-124，和街道同一套牆）：打烊的店側門亮著門燈、樓上兩扇暗窗；貓窩上面一段矮牆露出天空；
     # 攤車與矮桌背後是一棟只有樓上一戶亮燈的公寓（燈串釘在它的牆上）；雨棚背後是窄樓與一層的平房，上面看得到天空。
     a.buildings = [(0, 'street_flat', '04', ['00'], '01'),   # 打烊的店側門的門燈照在巷口地上
@@ -2026,6 +2027,8 @@ def build_rooftop():
     area.put(43, 41, 'c')
     # 維修架上一盞小小的紅色警示燈（高處的維修點本來就會有；也讓玩家注意到這截架子）。燈具寫明、壓低，不閃。
     area.fixed_lamps({(42, 41): "obstruction_beacon"}, glow=0.5, energy=0.5)
+    # 茶座旁的工作燈寫明款式：這一格照區域的供電會擲成壞燈，茶座整個看不見（BG-124）。
+    area.fixed_lamps({(41, 44): "tripod_flood", (66, 44): "bulkhead_wall"}, existing=True)
     # 場景檢查：這包信用點要空中衝刺才到得了（一般跳躍到不了、加上衝刺的水平距離到得了），不是放錯位置。
     area.capability_targets = dict(getattr(area, 'capability_targets', {}) or {}, **{'43,41': {'ability': 'dash'}})
     # 信用點的新位置寫在 ch1_layout_v2.json 的 legacy_layout（"20,17" → [31, 43]），存檔裡撿過的記錄才對得上。
@@ -2036,7 +2039,7 @@ def build_rooftop():
     # 只露出上面幾層（原本的老公寓與磚造舊樓的窗），樓與樓之間露出天空。屋頂上只有盡頭一間凜用得到大小的紅磚水箱房，門上一盞燈。
     # 對街的公寓最下面一層是素面磚（被女兒牆擋住的樓層），窗從凜的頭頂以上才開始，不會像貼地的兩層小樓。
     # 維修出口的門開在樓梯間小屋上，架子接到右邊的牆（BG-143）：原本只有一扇門框立在半空，後面是天空。
-    area.prop('rooftop__stairwell_hut', 64, y=31, dx=3)
+    area.prop('rooftop__stairwell_hut', 63, y=31, dx=2)
     area.buildings = list(ROOFTOP_BUILDINGS)   # 第二章的屋頂茶座是同一個屋頂，共用這一排
     return area
 
@@ -2103,8 +2106,8 @@ def build_street():
     area.prop('harbor_street__broken_sign_frame', 46, y=45, dy=2, support='roof')    # 食堂屋頂的招牌鋼架，風災後只剩兩片板
     area.prop('cables_hang', 189, y=49, dy=-6, support='wall')                       # 倉庫門燈的電線
     # 高處往倉庫維修道的門開在樓梯間上（BG-140）：原本只有一扇門框立在半空，後面是天空。門畫在擺設裡，出入口不另外畫門。
-    area.prop('rooftop__stairwell_hut', 120, y=15, dx=3)
-    area.prop('rooftop__stairwell_hut', 44, y=15, dx=3)    # 往屋頂維修道的門也一樣（BG-143）
+    area.prop('rooftop__stairwell_hut', 118, y=15)
+    area.prop('rooftop__stairwell_hut', 43, y=15, dx=2)    # 往屋頂維修道的門也一樣（BG-143）
     # 近前景（BG-68）：走道外緣的鐵網欄杆（只露出小腿高，戰鬥範圍更矮），上緣的吊纜與燈籠串（戰鬥範圍不放）。
     # 夜裡霧色比天空亮，立面霧只加一點（BG-69）。
     area.map_extra = {'facade_haze': 0.1, 'midground': {'pieces': ['vending_machine', 'trash_can', 'crates_stack', 'barrels'], 'from': 36, 'to': 206,
@@ -2272,7 +2275,7 @@ def _v2_route_checks(area):
     scenarios = {
         'street': [('before_disk', RouteState('before_disk'), [('warehouse',(204,51))], []),
                    ('after_disk_grid_bound', RouteState('after_disk_grid_bound', flags={'ledger_disk_obtained':True}, jump_tiles=10),
-                    [('vault_loop',(122,15)),('roof_loop',(46,15)),('reward',(100,23))], [])],
+                    [('vault_loop',(121,15)),('roof_loop',(46,15)),('reward',(100,23))], [])],
         'rooftop': [('brief', RouteState('brief'), [('egret',(54,49)),('maintenance',(66,31))], [])],
         'warehouse': [
             ('watchdog', RouteState('watchdog', mechanisms={'watchdog_gate':False,'flood_a':False,'flood_b':False,'flood_c':False}), [('watchdog',(58,48))], [('exit',(162,16))]),

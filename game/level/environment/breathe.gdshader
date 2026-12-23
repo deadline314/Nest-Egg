@@ -1,4 +1,5 @@
 shader_type canvas_item;
+#include "res://game/level/environment/prop_blend.gdshaderinc"
 // 呼吸（NE-462「場景部件要活」）：貼圖裡一塊範圍（例如睡著的貓的背）以底邊為基準緩慢上下起伏。
 // 只在範圍裡縮放取樣位置、四周柔和過渡，不動範圍外的像素；「減少動態」時 motion = 0 停住。
 uniform vec4 region = vec4(0.0, 0.0, 1.0, 1.0); // UV：x, y, 寬, 高
@@ -9,9 +10,11 @@ uniform float phase = 0.0;
 
 // 片段的 COLOR 已經乘過原位置的貼圖：換了取樣位置要用頂點帶過來的顏色，否則貼圖會乘兩次、整件變暗。
 varying vec4 sprite_tint;
+varying float across; // 世界像素的水平位置（prop_blend）
 
 void vertex() {
 	sprite_tint = COLOR;
+	across = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).x;
 }
 
 void fragment() {
@@ -26,4 +29,5 @@ void fragment() {
 	float s = amount * b * inside_x * inside_y;
 	uv.y = bottom - (bottom - uv.y) / (1.0 + s);
 	COLOR = texture(TEXTURE, uv) * sprite_tint;
+	PROP_BLEND(uv, sprite_tint.rgb, across)
 }

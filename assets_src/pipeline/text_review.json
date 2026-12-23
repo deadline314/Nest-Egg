@@ -1647,7 +1647,7 @@
   "art/environment/scene_props/rooftop/rooftop__folding_chairs_boxes.png": {"sha": "c41a87836ef7511c", "verdict": "none", "read": "marks"},
   "art/environment/scene_props/rooftop/rooftop__rain_collecting_barrel.png": {"sha": "966a14ac8aa142af", "verdict": "lines", "read": "marks"},
   "art/environment/scene_props/rooftop/rooftop__rope_coil_hook.png": {"sha": "2dea8b6bf580255b", "verdict": "none", "read": "whole"},
-  "art/environment/scene_props/rooftop/rooftop__rusty_water_tank.png": {"sha": "e829366d3a9d3fcc", "verdict": "none", "read": "marks"},
+  "art/environment/scene_props/rooftop/rooftop__rusty_water_tank.png": {"sha": "915a4578b12fcc40", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/rooftop/rooftop__skylight_hatch.png": {"sha": "cc4c66353812858e", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/rooftop/rooftop__stairwell_hut.png": {"sha": "4de9e5562d622091", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/rooftop/rooftop__torn_umbrella_tea.png": {"sha": "7bd6bd3bc9a91a67", "verdict": "none", "read": "whole"},

@@ -209,7 +209,8 @@ def build_rooftop():
     """H7 屋頂茶座：鷺坐在破傘下（S03、S04、S22）。"""
     a = Area('rooftop', '屋頂茶座', 72, 18)
     kit.rooftop_shell(a)
-    a.stand(3, 'T')
+    a.fixed_lamps({(41, 12): 'tripod_flood', (66, 12): 'bulkhead_wall'}, existing=True)   # 茶座旁的工作燈，不會是壞燈（BG-124）
+    a.stand(4, 'T')
     a.stand(5, 'P')
     a.stand(12, ROOF_PRACTICE)
     a.stand(40, 'ⓔ')
@@ -581,7 +582,7 @@ def build_market():
     a = kit._v2_area(_build_market_v1())
     a.backdrop = MARKET_BACKDROP
     a.daytime = True
-    a.prop('rooftop__stairwell_hut', 126, y=23)
+    a.prop('rooftop__stairwell_hut', 125, y=23, dx=-1)
     # 三扇門都開在正常大小的樓上（BG-143）：阿梨家那棟窄樓從地面蓋過雨棚，後樓外梯的門在一樓、後窗的門在雨棚那一層；
     # 旁邊矮一截的老公寓頂著雨棚，橋梯的門開在它的一樓。其他攤子後面照舊是隔著霧的店屋。
     a.buildings = [(112, 'street_slate', '13', ['01', '22', '01'], '01'),

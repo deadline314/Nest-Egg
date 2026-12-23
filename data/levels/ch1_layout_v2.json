@@ -239,7 +239,7 @@
           "id": "street_vault",
           "style": "hidden",
           "cell": [
-            122,
+            121,
             15
           ],
           "target_level": "ch1_vault",
@@ -268,7 +268,7 @@
           "ability": "air_jump",
           "flag": "ledger_disk_obtained"
         },
-        "122,15": {
+        "121,15": {
           "ability": "air_jump",
           "flag": "ledger_disk_obtained"
         }
@@ -598,6 +598,10 @@
           "20,17": [
             31,
             43
+          ],
+          "3,17": [
+            4,
+            49
           ]
         }
       },

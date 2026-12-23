@@ -4,6 +4,7 @@ extends Area2D
 ## 掛在 PropNode 底下（只有資料裡 sway > 0 的擺設才有）。原本的風吹由搖動著色器負責，這裡只多加一段位移
 ## （著色器的每實體參數 kick），所以同設定的擺設仍共用同一份材質。
 ## 用有阻尼的彈簧回彈；靜止時不跑每影格更新。擺設沒有碰撞形狀以外的作用：不擋子彈、不影響任何判定。
+## 子彈從前面飛過也會帶動它（BG-124，graze），子彈本身不受影響。
 ## 「減少動態」開啟時不加這段位移。
 ## 玩家穿過時依擺設的材質響一聲碰觸聲（BG-125，PropBrushSounds）；敵人與爆炸不出聲。
 
@@ -23,9 +24,13 @@ const MAX_OFFSET := 12.0
 ## 爆炸的影響範圍是爆炸半徑的幾倍，以及滿強度時是幾倍的滿推力。
 const BLAST_REACH := 3.0
 const BLAST_SCALE := 1.6
+## 一發子彈飛過給幾倍的滿推力。
+const SHOT_PUSH := 0.45
 ## 位移與速度都小於這個值就算停下。
 const REST_OFFSET := 0.05
 const REST_SPEED := 1.0
+
+static var _shot_ray: PhysicsRayQueryParameters2D
 
 var _targets: Array[CanvasItem] = []
 var _push := MIN_PUSH
@@ -60,7 +65,7 @@ static func attach(prop: Node2D, targets: Array[CanvasItem], area: Rect2, amplit
 
 
 func _init() -> void:
-	collision_layer = 0
+	collision_layer = Layers.SWAYING
 	collision_mask = Layers.PLAYER | Layers.ENEMY
 	monitorable = false
 	input_pickable = false
@@ -119,6 +124,25 @@ func push(strength: float) -> void:
 	# 推力換成初速：無阻尼時位移的峰值會剛好是 strength × _push。
 	_velocity = clampf(_velocity + strength * _push * FREQUENCY, -MAX_OFFSET * FREQUENCY, MAX_OFFSET * FREQUENCY)
 	set_process(true)
+
+
+## 子彈這一格從 from 飛到 to：碰到會晃的擺設就推它一下。射線從擺設裡面出發時不算，所以一發子彈穿過一件只推一次。
+static func graze(space: PhysicsDirectSpaceState2D, from: Vector2, to: Vector2) -> void:
+	if Settings.get_reduce_ui_motion() or from.is_equal_approx(to):
+		return
+	if _shot_ray == null:
+		_shot_ray = PhysicsRayQueryParameters2D.new()
+		_shot_ray.collision_mask = Layers.SWAYING
+		_shot_ray.collide_with_areas = true
+		_shot_ray.collide_with_bodies = false
+	_shot_ray.from = from
+	_shot_ray.to = to
+	var kick := space.intersect_ray(_shot_ray).get("collider") as SwayKick
+	if kick == null:
+		return
+	var strength := SHOT_PUSH * (1.0 if to.x >= from.x else -1.0)
+	kick.brush(strength)
+	kick.push(strength)
 
 
 ## 爆炸（Fx.explosion 對整個群組呼叫）：範圍內的擺設往遠離爆炸的方向擺，越近越大。

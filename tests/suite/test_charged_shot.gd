@@ -177,7 +177,7 @@ func _test_corpse_by_wall() -> void:
 ## 成疊的貨平常走得過去，被轟飛的人會撞上去。
 func _test_pallets() -> void:
 	await _reset(700.0)
-	var goods := _level._place_prop(load(PALLETS) as PropData, Vector2(832.0, FLOOR - 42.0), false)
+	var goods := _level._place_prop(load(PALLETS) as PropData, Vector2(832.0, FLOOR - 42.0), false, true)
 	var enemy := _spawn("grunt", 760.0, TOUGH)
 	await physics_frames(2)
 	enemy.velocity = Vector2.ZERO
