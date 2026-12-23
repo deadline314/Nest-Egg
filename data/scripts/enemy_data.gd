@@ -3,6 +3,9 @@ extends Resource
 ## 敵人定義：數值與行為腳本分離。
 ## 新增敵人 = 新的行為腳本（繼承 Enemy）+ 新的 .tres + 在關卡 legend 指定字元。
 
+## 人形敵人瞄準時，從鎖定到開火至少這麼久（秒）：人看到變化再按下按鍵約要這麼久。任何難度都不能更短。
+const MIN_LOCK_TIME := 0.25
+
 @export var id: StringName = &"enemy"
 @export var display_name: String = "敵人"
 @export var localized_names: Dictionary[String, String] = {}
@@ -158,6 +161,8 @@ func validate() -> PackedStringArray:
 		problems.append("%s: hit_size 不能是負值，hit_size／hit_offset 必須是有限數" % id)
 	if light_radius < 0.0 or light_energy < 0.0 or light_mark.x < 0.0 or light_mark.y < 0.0:
 		problems.append("%s: 自帶的光的半徑、亮度與發光標記不能是負的" % id)
+	if projectile != null and not rig_skin.is_empty() and minf(telegraph_time, float(behavior_params.get("lock", MIN_LOCK_TIME))) < MIN_LOCK_TIME:
+		problems.append("%s: 會開火的人形敵人，telegraph_time 與 behavior_params 的 lock 不能低於 %.2f 秒（鎖定到開火要留給玩家反應）" % [id, MIN_LOCK_TIME])
 	if not strike.is_empty():
 		problems.append_array(StrikeSpec.validate(self))
 	return problems

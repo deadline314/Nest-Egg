@@ -3,7 +3,8 @@ extends ScenarioBase
 ## 截圖情境（NE-579、NE-580）：主角在正式關卡裡用真的射擊鍵開槍，連續影格裁出槍口到目標那一段，拼成一張接觸表；
 ## 接著讓一隻敵人瞄準、鎖定、開火，同樣拼成一張。影格要固定間隔，所以一定要加 --fixed-fps 60：
 ##   godot --path . --fixed-fps 60 res://tools/screenshot.tscn -- --out=<資料夾> --scenario=gunfire --size=1920x1080
-##     [--place=關卡檔:欄[:列]] [--weapons=rifle,spread] [--enemies=grunt] [--frames=8] [--every=1] [--target=<敵人檔>|none] [--reach=9] [--low] [--reduce-flashes] [--compare-beam] [--blasts=64,40]
+##     [--place=關卡檔:欄[:列]] [--weapons=rifle,spread] [--enemies=grunt] [--frames=8] [--every=1] [--target=<敵人檔>|none] [--reach=9] [--low] [--reduce-flashes] [--compare-beam] [--blasts=64,40] [--dodge=0.27]
+## --dodge：看到鎖定之後過幾秒往後衝刺，確認來得及躲。
 ## --blasts：在前方引爆這些半徑的爆炸，拍起爆後第 1、4、9、16…格。--compare-beam：每種敵人再拍一次關掉瞄準光束的，確認只靠姿勢、紅點與槍口也分得出三個階段。
 ## 錄短片時改用引擎的 --write-movie，並加 --no-sheets。
 
@@ -24,6 +25,7 @@ var _reach := 9.0
 var _sheets := true
 var _compare_beam := false
 var _blasts: PackedStringArray = []
+var _dodge := -1.0
 var _seconds := 1.0
 var _floor := FLOOR_Y
 var _x := 0.0
@@ -70,6 +72,7 @@ func _read_arguments() -> void:
 			"seconds": _seconds = float(value)
 			"blasts": _blasts = value.split(",", false)
 			"compare-beam": _compare_beam = true
+			"dodge": _dodge = float(value)
 			"no-sheets": _sheets = false
 			"low": Settings.set_light_quality(LightQuality.Tier.LOW)
 			"reduce-flashes": Settings.set_reduce_flashes(true)
@@ -142,6 +145,8 @@ func _watch_enemy(id: String) -> void:
 		failures += 1
 		push_error("[GunfireScenario] %s 沒有在時間內開始預警" % id)
 		return
+	if _dodge >= 0.0:
+		_dash_after_lock(enemy)
 	if _sheets:
 		await _sheet("warn_%s%s" % [id.get_file(), "_no_beam" if TelegraphFx.beams_hidden else ""], player.global_position + Vector2(_reach * TILE * 0.5, -28.0), maxi(_every, roundi(60.0 * maxf(0.4, enemy.data.telegraph_time) / _frames)))
 	else:
@@ -149,6 +154,17 @@ func _watch_enemy(id: String) -> void:
 	if is_instance_valid(enemy):
 		enemy.queue_free()
 	await wait(1.6)  # 飛在半空的子彈打完，下一次才是乾淨的開頭
+
+
+func _dash_after_lock(enemy: Enemy) -> void:
+	while is_instance_valid(enemy) and not enemy._aim_locked:
+		await get_tree().physics_frame
+	for i in roundi(_dodge * 60.0):
+		await get_tree().physics_frame
+	var before := player.health.current
+	player._try_dash(-1.0)
+	await wait(0.4)
+	print("dodge %.2f s after the lock: %s" % [_dodge, "safe" if player.health.current == before else "hit"])
 
 
 func _is_warning(enemy: Enemy) -> bool:

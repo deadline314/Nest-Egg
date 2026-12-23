@@ -51,7 +51,7 @@ func _windup_enter() -> void:
 
 func _windup_tick(delta: float) -> void:
 	super._windup_tick(delta)
-	if fsm.time_in_state < data.telegraph_time * FACE_LOCK_RATIO:
+	if not _aim_has_locked(FACE_LOCK_RATIO):
 		_throw_dir = _aim_at_target()
 
 
@@ -243,7 +243,7 @@ func _show_telegraph() -> void:
 	# 鐵鉤要甩過去的方向：斷續的雷射，快出手時變實。
 	if fsm.is_in(&"windup"):
 		var from := to_global(_hand_point())
-		_aim_beam(from, _throw_dir, _lock_from(0.6), Palette.DANGER, float(spec["throw_range"]))
+		_aim_beam(from, _throw_dir, _lock_from(FACE_LOCK_RATIO), Palette.DANGER, float(spec["throw_range"]))
 
 
 func _draw_weapon() -> void:

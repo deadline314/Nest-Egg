@@ -10,6 +10,8 @@ const SNIPER_PATH := "res://data/enemies/sniper.tres"
 func run() -> void:
 	_test_data()
 	_test_level_placement()
+	await _test_lock_time()
+	await _test_dodge_after_lock()
 	await _test_alert_rules()
 	await _test_drone_detection()
 	await _test_drone_alarm()
@@ -32,6 +34,64 @@ func _test_level_placement() -> void:
 	check_level_placement({
 		"res://data/levels/level_02.tres": [[&"searchlight_drone", 140, 215], [&"sniper", 140, 215]],
 	})
+
+
+## 鎖定到開火（NE-580）：每一種用雷射瞄準的人形敵人都實際量，從紅點停住到子彈出去至少 EnemyData.MIN_LOCK_TIME；瞄準全長不變。
+## 新敵人只要用 _aim_beam 就會被量到，不必登記。
+func _test_lock_time() -> void:
+	var measured := {}
+	for file in DirAccess.get_files_at("res://data/enemies"):
+		var data := load("res://data/enemies/" + file) as EnemyData if file.ends_with(".tres") else null
+		if data == null or data.is_boss or data.rig_skin.is_empty() or data.projectile == null:
+			continue
+		for index in ([0, 2] if data.id == &"elite_grunt" else [1]):
+			await open_level(10.0, index)
+			var enemy := spawn("res://data/enemies/" + file, 16.0)
+			if enemy is PatternBoss:  # 頭目每一招有自己的時間（BossPattern）
+				await end_level(level)
+				continue
+			var aim := 0
+			var lock := 0
+			for i in 60 * 8:
+				await physics_frames(1)
+				if enemy.is_telegraphing():
+					aim += 1
+					lock += int(enemy._aim_locked)
+				elif aim > 0:
+					break
+			if lock > 0:
+				measured[data.id] = lock
+				check(lock >= roundi(EnemyData.MIN_LOCK_TIME * 60.0), "%s leaves %.0f ms between locking on and firing (%s)" % [data.id, lock / 0.06, GameState.difficulties[index].id])
+				check(absi(aim - roundi(data.telegraph_time * 60.0)) <= 1, "%s still aims for %.0f ms in all (%d frames)" % [data.id, data.telegraph_time * 1000.0, aim])
+			await end_level(level)
+	check(measured.has_all([&"grunt", &"elite_grunt", &"stalker", &"collector_gunner", &"sweeper"]), "every trooper with a laser was measured (%s)" % measured)
+	var rushed := (load(GRUNT_PATH) as EnemyData).duplicate() as EnemyData
+	rushed.telegraph_time = EnemyData.MIN_LOCK_TIME - 0.05
+	check(not rushed.validate().is_empty(), "a trooper too quick to answer is rejected")
+
+
+## 最緊的情形：精銳保全貼到兩格，槍口幾乎頂到人。站著不動一定中（槍不會對著地面亂晃）；
+## 看到鎖定、過了 0.25 秒的反應時間才按衝刺，再慢一格也還躲得掉。
+func _test_dodge_after_lock() -> void:
+	var react := roundi(EnemyData.MIN_LOCK_TIME * 60.0) + 1
+	for reaction: int in [-1, react]:
+		for gap: float in [1.5, 2.0]:
+			await open_level(10.0)
+			level.player.health.setup(99, 0.0)
+			var elite := spawn("res://data/enemies/elite_grunt.tres", 10.0 + gap)
+			var since := -1
+			for i in 60 * 5:
+				await physics_frames(1)
+				if since >= 0 or elite._aim_locked:
+					since += 1
+				if since == reaction and reaction > 0:
+					level.player._try_dash(-1.0)
+				if since > react + 20:
+					break
+			var hurt := level.player.health.current < 99
+			check(since > react and hurt == (reaction < 0), "an elite %.1f tiles away %s (aim %s)" % [gap,
+					"hits a player who stands still" if reaction < 0 else "misses a player who dashes %d frames after the lock" % reaction, elite._aim])
+			await end_level(level)
 
 
 ## 警報（Enemy.raise_alert）：偵測範圍變大、巡邏改往警報地點聚集、時間到恢復、死亡的敵人不受影響。

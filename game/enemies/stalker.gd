@@ -93,7 +93,7 @@ func _aim_enter() -> void:
 
 func _aim_tick(_delta: float) -> void:
 	velocity.x = 0.0
-	if fsm.time_in_state < data.telegraph_time * TRACK_RATIO:
+	if not _aim_has_locked(TRACK_RATIO):
 		_face_target()
 		_aim = _direction_to_target()
 	if not is_telegraphing():

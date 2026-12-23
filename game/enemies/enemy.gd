@@ -91,6 +91,10 @@ const MAX_FALL_SPEED := 520.0
 const ACTIVATION_MARGIN := 120.0
 ## 瞄準玩家身體中心的高度偏移。
 const TARGET_HEIGHT := 24.0
+## 離目標多近（像素）就改從肩膀瞄準：最長的槍伸出去約 30。
+const CLOSE_AIM := 48.0
+## 貼得這麼近時槍口已經頂到人，沒有子彈飛行的時間，鎖定多留這麼久（秒）。
+const CLOSE_LOCK_EXTRA := 0.05
 const RIG_DEATH_TIME := 0.9
 const CORPSE_REST := 0.3  # 躺平後再留這麼久才淡出
 const CORPSE_FADE := 0.4
@@ -1190,8 +1194,14 @@ func _face_target() -> void:
 		facing = 1 if target.global_position.x > global_position.x else -1
 
 
+## 瞄準的方向。貼得很近時槍口已經頂到目標：從槍口算，槍一轉槍口就換位置，方向每格亂跳、最後對著地面開槍，
+## 所以改從肩膀算；子彈還是從槍口出去。
 func _direction_to_target() -> Vector2:
-	return (_target_point() - _muzzle()).normalized()
+	var target := _target_point()
+	var from := _muzzle()
+	if rig != null and not data.rig_weapon.is_empty() and _is_target_close():
+		from = global_position - Vector2(0.0, rig.anchor_height())
+	return (target - from).normalized()
 
 
 ## 與目標之間是否沒有牆壁阻擋。
@@ -1281,6 +1291,7 @@ func _token_free() -> bool:
 func _start_telegraph(seconds: float) -> void:
 	if not data.is_boss:
 		AttackTokens.enemy_claim(self, data.attack_category, seconds)
+	_aim_locked = false
 	_telegraph_left = seconds
 	_telegraph_total = maxf(0.01, seconds)
 	_ensure_telegraph_light()
@@ -1322,10 +1333,27 @@ func telegraph_progress() -> float:
 	return 1.0 - _telegraph_left / _telegraph_total if _telegraph_left > 0.0 else 1.0
 
 
-## 雷射的鎖定程度：走到 ratio 之前是 0（追著瞄），之後一鎖定就明顯變亮，到出手前全亮。
+## 瞄準走到哪裡就鎖定：照 ratio，但鎖定到開火至少留 EnemyData.MIN_LOCK_TIME（貼身再多一點），不夠的從追瞄那段扣，全長不變。
+func _lock_ratio(ratio: float) -> float:
+	var keep := EnemyData.MIN_LOCK_TIME + (CLOSE_LOCK_EXTRA if _is_target_close() else 0.0)
+	return minf(ratio, 1.0 - keep / maxf(keep, _telegraph_total))
+
+
+## 鎖定以後就不再放開：玩家衝遠了也不會重新追著瞄。
+func _aim_has_locked(ratio: float) -> bool:
+	return _aim_locked or telegraph_progress() >= _lock_ratio(ratio)
+
+
+func _is_target_close() -> bool:
+	return absf(_target_point().x - global_position.x) < CLOSE_AIM
+
+
+## 雷射的鎖定程度：鎖定之前是 0（追著瞄），之後一鎖定就明顯變亮，到出手前全亮。
 func _lock_from(ratio: float) -> float:
-	var t := telegraph_progress()
-	return 0.0 if t < ratio else lerpf(0.5, 1.0, (t - ratio) / maxf(0.01, 1.0 - ratio))
+	if not _aim_has_locked(ratio):
+		return 0.0
+	ratio = _lock_ratio(ratio)
+	return lerpf(0.5, 1.0, clampf((telegraph_progress() - ratio) / maxf(0.01, 1.0 - ratio), 0.0, 1.0))
 
 
 ## 雷射瞄準：從 origin 沿 direction 打到第一個牆或玩家為止。lock 0＝追著瞄、大於 0＝鎖定（越接近 1 越快開火）。

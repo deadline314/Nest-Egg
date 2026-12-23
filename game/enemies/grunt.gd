@@ -1,6 +1,6 @@
 extends Enemy
 ## 清掃兵（基礎遠程）
-## 行為：巡邏 → 發現玩家 → 雷射瞄準（前 70% 追著瞄、斷續；後 30% 鎖定、整條亮起）→ 單發射擊。
+## 行為：巡邏 → 發現玩家 → 雷射瞄準（前 70% 追著瞄，之後鎖定；鎖定到開火至少 EnemyData.MIN_LOCK_TIME）→ 單發射擊。
 ## 附近有落地的貨箱隔在自己和玩家之間時（NE-415），先跑到貨箱後面蹲下，冷卻好了才站起來越過箱頂瞄準。
 ## 應對：雷射變粗變亮＝已鎖定，此時蹲下、跳躍或衝刺即可閃開；殘血時近身終結。躲在貨箱後的趁它探頭時打，或繞到同一側。
 
@@ -286,15 +286,20 @@ func _aim_enter() -> void:
 	velocity.x = 0.0
 	_set_ducked(false)
 	_face_target()
-	_aim = (_target_point() - _peek_origin()).normalized()
+	_aim = _aim_at_target()
 	_start_telegraph(data.telegraph_time)
+
+
+## 躲在掩體後時從箱頂上方的探頭點瞄準。
+func _aim_at_target() -> Vector2:
+	return _direction_to_target() if _cover.is_empty() else (_target_point() - _peek_origin()).normalized()
 
 
 func _aim_tick(_delta: float) -> void:
 	velocity.x = 0.0
 	if not _is_locked():
 		_face_target()
-		_aim = (_target_point() - _peek_origin()).normalized()
+		_aim = _aim_at_target()
 	if not is_telegraphing():
 		_shoot(data.projectile, _aim, _peek_origin())
 		fsm.transition(&"recover")
@@ -314,7 +319,7 @@ func _rig_aim() -> Vector2:
 
 
 func _is_locked() -> bool:
-	return fsm.time_in_state >= data.telegraph_time * TRACK_RATIO
+	return _aim_has_locked(TRACK_RATIO)
 
 
 func _show_telegraph() -> void:
