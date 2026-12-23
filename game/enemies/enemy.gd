@@ -509,7 +509,7 @@ func _present_turn(delta: float) -> void:
 	_turn_delta = 0.0
 
 
-## 同時轉身的人太多時輪流畫：平常每格都畫，一格最多約 SMOOTH_TURNS 個，其他人停在上一格的樣子等下一輪。
+## 同時轉身的人滿 SMOOTH_TURNS 個就輪流畫，每格最多約這麼多人，其他人停在上一格的樣子等下一輪；人少時每格都畫。
 func _turn_can_wait() -> bool:
 	var tick := Engine.get_physics_frames()
 	if tick != _turn_tick:
@@ -519,12 +519,12 @@ func _turn_can_wait() -> bool:
 	_turning += 1
 	if _dying or data.is_boss or is_telegraphing() or _rig_input.action != &"" or _stun_left > 0.0:
 		return false
-	if _turned_before <= SMOOTH_TURNS:
-		return _turning > SMOOTH_TURNS
-	return (tick + _pose_turn) % ceili(float(_turned_before) / SMOOTH_TURNS) != 0
+	if _turned_before < SMOOTH_TURNS:
+		return _turning >= SMOOTH_TURNS
+	return (tick + _pose_turn) % maxi(2, ceili(float(_turned_before) / SMOOTH_TURNS)) != 0
 
 
-const SMOOTH_TURNS := 4
+const SMOOTH_TURNS := 3
 static var _turn_tick := -1
 static var _turning := 0  ## 這一格有幾個人在轉
 static var _turned_before := 0  ## 上一格有幾個人在轉

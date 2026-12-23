@@ -80,6 +80,9 @@ var _shown: Array[Transform2D] = []
 var _cos := PackedFloat32Array([1.0, 1.0, 1.0, 1.0])
 var _sin := PackedFloat32Array([0.0, 0.0, 0.0, 0.0])
 var _shift := PackedFloat32Array()
+## 每根骨頭離上一根多遠（長度不會變）；垂著的手比握槍的手多往外多少。
+var _spans := PackedFloat32Array()
+var _hang := 0.0
 var _saved_weapon := Transform2D.IDENTITY
 var _applied := false
 
@@ -150,6 +153,7 @@ func _init(rig: CharacterRig) -> void:
 		_glides.append(0)
 		_depths.append(0.0)
 		_shift.append(0.0)
+		_spans.append(rig.rest(name).length())
 		_saved.append(Transform2D.IDENTITY)
 		_flat.append(Transform2D.IDENTITY)
 		_shown.append(Transform2D.IDENTITY)
@@ -170,6 +174,7 @@ func _init(rig: CharacterRig) -> void:
 		if not leg.has(-1):
 			_legs.append(leg)
 			_depths[leg[0]] = sign * float(depth["hip"])
+	_hang = float(depth["hang"]) - float(depth["hand"])
 	_hip = _names.find(&"hip")
 	_chest = _names.find(&"chest")
 	_hand_back = _names.find(&"hand_back")
@@ -376,8 +381,9 @@ func _project(input: RigInput) -> void:
 	var hip_width := _cos[Group.HIP]
 	var origin := Vector2(_flat[_hip].origin.x * hip_width, _flat[_hip].origin.y)
 	var u := clampf(_time / _length[Group.HIP], 0.0, 1.0)
-	origin.y += _drop * sin(PI * u) + _brake("drop") * absf(_leaned())
-	origin.x += _brake("shift") * _leaned()
+	origin.y += _drop * sin(PI * u)
+	if _lean != 0.0:
+		origin += Vector2(_brake("shift") * _leaned(), _brake("drop") * absf(_leaned()))
 	_place_ankles()
 	origin.y = _reachable(origin)
 	for i in _bones.size():
@@ -445,6 +451,7 @@ static func _turned(flat: Transform2D, width: float, at: Vector2) -> Transform2D
 func _stretch_arms(input: RigInput) -> void:
 	if _angle[Group.CHEST] <= 0.0 and _tuck <= 0.0:
 		return
+	var across := _sin[Group.CHEST]
 	for arm in _arms:
 		var upper := arm[0]
 		var lower := arm[1]
@@ -452,17 +459,16 @@ func _stretch_arms(input: RigInput) -> void:
 		var far := hand == _hand_back
 		if far and not _holds_with_far_hand(input):
 			# 垂在身邊的手留在肩膀下面，不靠到中間來。
-			var hang := float((_spec["depth"] as Dictionary)["hang"]) - float((_spec["depth"] as Dictionary)["hand"])
-			var move := hang * sin(_angle[Group.CHEST]) * clampf(cos(_angle[Group.CHEST]) * 3.0, -1.0, 1.0)
+			var move := _hang * across * clampf(_cos[Group.CHEST] * 3.0, -1.0, 1.0)
 			_shown[hand].origin.x += move
-			var behind := _shown[_hip].origin + TUCK_SIDE.lerp(TUCK_FRONT, sin(_angle[Group.CHEST]))
+			var behind := _shown[_hip].origin + TUCK_SIDE.lerp(TUCK_FRONT, across)
 			_shown[hand].origin = _shown[hand].origin.lerp(behind, smoothstep(0.0, 1.0, _tuck))
 		if far:
 			# 側面時藏在身體後面的手肘可能抬得比肩膀高；轉過來看得到，就垂到肩與手之間。
 			var low := maxf(_shown[lower].origin.y, (_shown[upper].origin.y + _shown[hand].origin.y) * 0.5)
-			_shown[lower].origin.y = lerpf(_shown[lower].origin.y, low, sqrt(maxf(0.0, sin(_angle[Group.CHEST]))))
-		_aim_bone(upper, _shown[lower].origin, _rig.rest(_names[lower]).length())
-		_aim_bone(lower, _shown[hand].origin, _rig.rest(_names[hand]).length())
+			_shown[lower].origin.y = lerpf(_shown[lower].origin.y, low, sqrt(maxf(0.0, across)))
+		_aim_bone(upper, _shown[lower].origin, _spans[lower])
+		_aim_bone(lower, _shown[hand].origin, _spans[hand])
 
 
 func _aim_bone(i: int, to: Vector2, length: float) -> void:
@@ -493,7 +499,7 @@ func _leaned() -> float:
 
 
 func _tilt() -> float:
-	return _leaned() * _brake("lean")
+	return _leaned() * _brake("lean") if _lean != 0.0 else 0.0
 
 
 func _brake(key: String) -> float:
@@ -508,14 +514,16 @@ func _project_weapon(pivot: Vector2) -> void:
 	var weapon := _rig.weapon_root()
 	if (_angle[Group.CHEST] <= 0.0 and _lean == 0.0) or not weapon.visible:
 		return
-	var width := cos(_angle[Group.CHEST])
+	var width := _cos[Group.CHEST]
 	var from_chest := _saved_weapon.origin - _flat[_chest].origin
 	var least := float(_spec["weapon_min_length"])
 	var length := maxf(absf(width), least) * (1.0 if width >= 0.0 else -1.0)
 	# 胸口已經跟著上身倒過去了：先退回直立的位置擺好，再整把一起倒。
-	var upright := _around(pivot, -_tilt()) * _shown[_chest].origin
-	weapon.transform = _around(pivot, _tilt()) * Transform2D(Vector2(_saved_weapon.x.x * length, _saved_weapon.x.y),
+	var tilt := _tilt()
+	var upright := _shown[_chest].origin if tilt == 0.0 else _around(pivot, -tilt) * _shown[_chest].origin
+	var turned := Transform2D(Vector2(_saved_weapon.x.x * length, _saved_weapon.x.y),
 			Vector2(_saved_weapon.y.x * length, _saved_weapon.y.y), upright + Vector2(from_chest.x * width, from_chest.y))
+	weapon.transform = turned if tilt == 0.0 else _around(pivot, tilt) * turned
 
 
 # ---------------------------------------------------------------------------
@@ -601,17 +609,17 @@ func _reachable(origin: Vector2) -> float:
 
 
 func _leg_span(i: int) -> float:
-	return _rig.rest(_names[_legs[i][1]]).length() + _rig.rest(_names[_legs[i][2]]).length()
+	return _spans[_legs[i][1]] + _spans[_legs[i][2]]
 
 
 func _bend_legs() -> void:
 	if _legs.size() != 2 or (_leg_time >= _leg_length and _angle[Group.HIP] <= 0.0 and _lean == 0.0):
 		return
-	var width := cos(_angle[Group.HIP])
+	var width := _cos[Group.HIP]
 	for i in 2:
 		var leg := _legs[i]
-		var thigh := _rig.rest(_names[leg[1]]).length()
-		var shin := _rig.rest(_names[leg[2]]).length()
+		var thigh := _spans[leg[1]]
+		var shin := _spans[leg[2]]
 		var hip := _shown[leg[0]].origin
 		var to := _leg_now[i] - hip
 		var distance := clampf(to.length(), 0.01, thigh + shin - 0.01)

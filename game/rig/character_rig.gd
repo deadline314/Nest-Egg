@@ -533,7 +533,7 @@ func present_turn(delta: float, input: RigInput, kind: StringName, lag := 0.0) -
 	turn.present(delta, input, kind, lag)
 	if turn.is_active():
 		refresh_limbs(true)
-	elif _limbs_wait:
+	elif _limbs_wait or turn.unblended:  # 剛轉完的那一格就算沒重算姿勢，網格也要接回來
 		refresh_limbs()
 	_limbs_wait = false
 
