@@ -8,6 +8,8 @@ extends Node2D
 const THREAT_RANGE := 230.0
 const ENGAGED_RANGE := 340.0
 const THREAT_HEIGHT := 72.0
+## 往反方向還有這麼快（跑速的比例）才算急轉。
+const TURN_BRAKE_SPEED := 0.35
 const COMBAT_HOLD := 3.0
 const THREAT_INTERVAL := 0.15
 ## 舉起、放低武器的聲音：和自己的腳步差不多大。
@@ -205,6 +207,7 @@ func _ready() -> void:
 	if not rig.setup(SKIN_ID):
 		push_error("[PlayerVisual] 主角骨架載入失敗，請確認 art/characters/%s。" % SKIN_ID)
 	rig.animator.readiness.cue.connect(func(sound: StringName) -> void: Sfx.play(sound, READY_VOLUME))
+	rig.enable_turn()
 	if rig.weapon_root() != null:
 		_weapon_mechanism = FirearmMechanism.new()
 		_weapon_mechanism.setup(rig.weapon_root(), rig._weapon_sprite.material)
@@ -698,6 +701,8 @@ func _physics_process(delta: float) -> void:
 	if player == null or rig == null:
 		return
 	if _interacting:
+		if rig.turn != null:
+			rig.turn.finish()  # 手要碰到東西的動作不演轉身
 		if interaction_action != null:
 			interaction_action.before_frame(_interaction_input, delta)
 		rig.animate(delta, _interaction_input)
@@ -758,6 +763,7 @@ func _physics_process(delta: float) -> void:
 			_melee_held.remember_second_grip(grip)
 			_hold_second_pose()
 	_release_second_hand(delta)
+	_present_turn(delta)
 	_input.clear_recoil()
 	_input.hurt = false
 	_input.jumped = false
@@ -765,6 +771,26 @@ func _physics_process(delta: float) -> void:
 	_input.dash_started = false
 	# Real collision and synchronous hitstop must observe this published weapon pose.
 	player.melee.after_visible_pose()
+
+
+## 轉身的樣子（NE-590）最後才畫：判定、瞄準與武器都已經在新的方向。
+func _present_turn(delta: float) -> void:
+	if rig.turn == null:
+		return
+	if player.melee.is_active():
+		rig.turn.snap_upper()  # 出招立刻接上，刀不會從轉到一半的手裡揮出去
+	rig.present_turn(delta, _input, _turn_kind(), drawn_offset().x)
+	_melee_held.follow_turn(delta)
+	if rig.turn.unblended:
+		_melee_held.reset_physics_interpolation()
+
+
+## run＝跑步中往反方向折返、flick＝舉著槍把準星甩到背後、stand＝其他。
+func _turn_kind() -> StringName:
+	var wanted := Input.get_axis(&"move_left", &"move_right")
+	if _input.on_floor and wanted * player.facing > 0.1 and player.velocity.x * player.facing < -player.tuning.run_speed * TURN_BRAKE_SPEED:
+		return &"run"
+	return &"flick" if not rig.weapon_def().is_empty() and rig.animator.readiness.lowered() < 0.5 else &"stand"
 
 
 ## 進戰與收戰（NE-584）：附近看得到敵人、正在交手或剛出手就待戰，其他時候武器放低。只影響姿勢；開火與出招當格就接管。
@@ -969,6 +995,8 @@ func _draw_edge() -> void:
 ## 這個畫面走到兩格之間的哪裡，以及世界座標要補多少才會落在畫面上的對應位置。
 ## 命中頓幀時角色不再更新、也不會重畫，節點則會停在這一格的終點，所以直接畫在終點。
 func drawn_fraction() -> float:
+	if rig.turn != null and rig.turn.unblended:
+		return 1.0  # 轉身途中骨架直接畫在終點
 	return Engine.get_physics_interpolation_fraction() if can_process() and is_physics_interpolated_and_enabled() else 1.0
 
 

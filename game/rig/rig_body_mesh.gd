@@ -83,7 +83,7 @@ func uses(bone_name: StringName) -> bool:
 
 
 ## 蒙皮由引擎做，每格沒有要重算的東西。
-func refresh() -> void:
+func refresh(_root_moves := false) -> void:
 	pass
 
 

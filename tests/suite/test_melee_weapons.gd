@@ -264,7 +264,7 @@ func _test_reflective_held_materials() -> void:
 			check(held.material == LightKit.emissive_material() and base.show_behind_parent,
 				"lighting: %s/%d glow stays separate and above the reflective base" % [id, facing])
 			check(base.global_position.distance_to(held._origin) < 0.001
-				and (base.global_transform.basis_xform(Vector2(base.texture.get_width(), 0)) - held._direction * (art["size"] as Vector2).x).length() < 0.001,
+				and (base.global_transform.basis_xform(Vector2(base.texture.get_width(), 0)) - held._direction * (art["size"] as Vector2).x * held._shortened).length() < 0.001,
 				"lighting: %s/%d splitting passes preserves true grip and blade direction/length" % [id, facing])
 			var material := base.material
 			await physics_frames(2)

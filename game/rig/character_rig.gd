@@ -44,6 +44,8 @@ var _glow_bases: Array[Color] = []
 ## 用敵人的補光倍率（LightKit.enemy_fill）而不是主角的；敵人的骨架設成 true。
 var use_enemy_fill := false
 var animator: HumanoidAnimator  # 或它的子類別（NpcAnimator）
+## 轉身的演出（NE-590）；null＝翻面就翻面。用 enable_turn() 打開，並在每格最後呼叫 present_turn()。
+var turn: RigTurn
 ## 腳步聲（BG-132）：NAN＝不播（玩家自己領落腳事件播）；敵人、NPC、過場演員設成相對音量，每次腳掌著地依腳下地面播一聲，
 ## 離鏡頭中心越遠越小、FOOTSTEP_RANGE 外不播；全場其他角色的腳步每 FOOTSTEP_WINDOW 秒最多 FOOTSTEP_MAX 聲。
 var footstep_db := NAN
@@ -384,6 +386,8 @@ func skeleton_to_global(point: Vector2) -> Vector2:
 func animate(delta: float, input: RigInput) -> void:
 	if not _valid:
 		return
+	if turn != null:
+		turn.before_pose(input.facing)
 	facing = input.facing
 	_apply_fill((LightKit.enemy_fill if use_enemy_fill else LightKit.character_fill) if use_level_lighting else 1.0)
 	_apply_light_cap((LightKit.enemy_light_cap if use_enemy_fill else LightKit.character_light_cap) if use_level_lighting else LightKit.character_light_cap_for(_local_ambient_luma, 1.0))
@@ -438,9 +442,77 @@ func _ground_surface() -> StringName:
 
 
 func refresh_weapon_aim(input: RigInput) -> void:
+	if turn != null:  # 開火：上半身與槍立刻到位，子彈從畫面上的槍口出去
+		turn.before_pose(input.facing)
+		turn.snap_upper()
 	facing = input.facing
 	_update_hand_grips(input)
 	animator.refresh_weapon_aim(input)
+
+
+## 打開轉身的演出：讀這個角色的 turn.json（沒有就用預設，只做厚度位移）。
+func enable_turn() -> void:
+	if _valid and turn == null:
+		turn = RigTurn.new(self)
+
+
+## 骨架、兩隻手與武器都就位之後呼叫：把這一格畫成轉到一半的樣子。
+func present_turn(delta: float, input: RigInput, kind: StringName, lag := 0.0) -> void:
+	if turn == null:
+		return
+	turn.present(delta, input, kind, lag)
+	if turn.is_active():
+		refresh_limbs(true)
+
+
+## 衣服與裝甲都還在身上（轉身的正面圖畫的是穿好的樣子）。
+func wears_everything() -> bool:
+	return _armor_visible == _armor.size()
+
+
+## 轉身用的替換圖：{"bone", "hides": [零件名], "needs_armor", "fixed", "quarter": 圖, "front": 圖}，圖＝{"file", "size", "pivot", "texture_scale", "glow", "flip"}。
+## quarter、front 可以只給一種，沒給的角度沿用側面圖；圖層與亮度跟著 hides 的第一個零件。
+## 資料有問題時指出位置並回傳空字典，那一塊就沿用側面圖。
+func make_turn_art(definition: Variant, where: String) -> Dictionary:
+	var item: Dictionary = definition if definition is Dictionary else {}
+	var host := _bones.get(StringName(str(item.get("bone", "")))) as Bone2D
+	var hides: Array[CanvasItem] = []
+	for part_name: Variant in item.get("hides", []):
+		for part in _parts:
+			if part.name == str(part_name):
+				hides.append(part)
+	if host == null or hides.is_empty():
+		push_warning("[CharacterRig] %s 的 art 需要存在的 bone 與 hides：%s" % [where, item])
+		return {}
+	var sprites: Array[Sprite2D] = []
+	var scales := PackedFloat32Array()
+	for view: String in ["quarter", "front"]:
+		if not item.has(view):
+			sprites.append(null)
+			scales.append(0.0)
+			continue
+		var art: Dictionary = item[view] if item[view] is Dictionary else {}
+		var file := where.get_base_dir().path_join(str(art.get("file", "")))
+		var art_scale := float(art.get("texture_scale", _texture_scale))
+		if not ResourceLoader.exists(file) or not is_finite(art_scale) or art_scale <= 0.0:
+			push_warning("[CharacterRig] %s 的 art/%s/%s 缺少可用的圖：%s" % [where, item["bone"], view, file])
+			for made in sprites:
+				if made != null:
+					made.free()
+			return {}
+		var glow := RigLibrary.optional_texture(where.get_base_dir().path_join(str(art["glow"]))) if art.has("glow") else null
+		var sprite := _make_sprite(LitTextures.load_texture(file, Vector2i(RigLibrary.vec2(art.get("size")))), glow,
+				RigLibrary.vec2(art.get("pivot")), RigLibrary.vec2(item.get("offset")), 0.0, 1.0)
+		sprite.name = "turn_%s_%s" % [item["bone"], view]
+		scales.append(-art_scale if art.get("flip", false) else art_scale)
+		sprite.scale = Vector2(scales[-1], art_scale)
+		sprite.material = _light_material
+		sprite.visible = false
+		sprites.append(sprite)
+	for sprite in sprites:
+		if sprite != null:
+			host.add_child(sprite)
+	return {"hides": hides, "sprites": sprites, "scales": scales, "needs_armor": bool(item.get("needs_armor", false)), "fixed": bool(item.get("fixed", false))}
 
 
 ## 世界座標的手部接觸（ST-10）：包含鏡像、縮放與父節點旋轉；沒有握持變體時接觸點是手腕。
@@ -564,9 +636,9 @@ func place_second_hand(world_target: Vector2, hand_angle: float) -> bool:
 
 
 ## 依骨頭現在的姿勢重算肢體網格（動畫器改過骨頭之後呼叫；animate() 已經會做）。
-func refresh_limbs() -> void:
+func refresh_limbs(root_moves := false) -> void:
 	for mesh in _meshes:
-		mesh.refresh()
+		mesh.refresh(root_moves)
 
 
 ## 這一格的姿勢：面向、每根骨頭的本地變換 [轉角, x, y, 縮放x, 縮放y]、每隻手是不是握拳。
@@ -897,6 +969,8 @@ func muzzle_global() -> Vector2:
 ## 依剩餘生命比例顯示裝甲；減少時脫落的裝甲會噴飛。
 ## _armor 依 armor_order 由小到大排列：order 越小越先脫落，顯示中的是最後 _armor_visible 步。
 func set_armor_ratio(ratio: float, burst := true) -> void:
+	if turn != null:
+		turn.restore()
 	_armor_ratio = clampf(ratio, 0.0, 1.0)
 	var target := ceili(_armor_ratio * _armor.size())
 	if _outer_layer != OuterLayer.FOLLOWS:
@@ -948,6 +1022,8 @@ func set_pose_parts(pose_key: StringName) -> bool:
 		return false
 	if pose_key == _active_pose_set:
 		return true
+	if turn != null:
+		turn.restore()
 	var previous_pose: Dictionary = _pose_sets.get(_active_pose_set, {})
 	var pose_def: Dictionary = _pose_sets.get(pose_key, {})
 	if not _restore_pose_rests():

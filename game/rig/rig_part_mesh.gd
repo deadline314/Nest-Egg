@@ -185,12 +185,13 @@ func set_glow(glow_texture: Texture2D, glow_material: Material, intensity: Color
 
 
 ## 依兩根骨頭現在的相對姿勢重算關節附近的頂點。骨頭沒動就不做事；零件看不到時也不做（顯示時自然補算）。
-func refresh() -> void:
+## root_moves：轉身途中肩、髖有前後厚度，根部跟著接點走，不留在側面時的位置。
+func refresh(root_moves := false) -> void:
 	if not visible or _self_bone == null:
 		return
 	var follow := _follow_transform()
 	var has_root := _root_partner != null
-	var root_follow := _self_bone.transform.affine_inverse() * Transform2D(0.0, _root_origin) if has_root else Transform2D.IDENTITY
+	var root_follow := _self_bone.transform.affine_inverse() * Transform2D(0.0, _self_bone.position if root_moves else _root_origin) if has_root else Transform2D.IDENTITY
 	if _same(follow, _last) and (not has_root or _same(root_follow, _last_root)):
 		return
 	_last = follow

@@ -1,0 +1,165 @@
+{
+  "art": [
+    {
+      "bone": "head",
+      "hides": [
+        "head"
+      ],
+      "needs_armor": false,
+      "fixed": true,
+      "quarter": {
+        "file": "parts/turn_head_quarter.png",
+        "size": [
+          165,
+          192
+        ],
+        "pivot": [
+          74.0,
+          192.0
+        ]
+      },
+      "front": {
+        "file": "parts/turn_head_front.png",
+        "size": [
+          157,
+          223
+        ],
+        "pivot": [
+          70.0,
+          232.0
+        ]
+      }
+    },
+    {
+      "bone": "chest",
+      "hides": [
+        "armor_jacket",
+        "armor_jacket_far",
+        "armor_torso"
+      ],
+      "needs_armor": true,
+      "fixed": true,
+      "quarter": {
+        "file": "parts/turn_torso_quarter.png",
+        "size": [
+          307,
+          378
+        ],
+        "pivot": [
+          150.98,
+          354.14
+        ],
+        "glow": "parts/turn_torso_quarter_glow.png"
+      },
+      "front": {
+        "file": "parts/turn_torso_front.png",
+        "size": [
+          289,
+          376
+        ],
+        "pivot": [
+          144.0,
+          352.5
+        ],
+        "glow": "parts/turn_torso_front_glow.png"
+      }
+    },
+    {
+      "bone": "hip",
+      "hides": [
+        "armor_pelvis"
+      ],
+      "needs_armor": true,
+      "fixed": true,
+      "quarter": {
+        "file": "parts/turn_pelvis_quarter.png",
+        "size": [
+          229,
+          167
+        ],
+        "pivot": [
+          116.0,
+          137.0
+        ],
+        "glow": "parts/turn_pelvis_quarter_glow.png"
+      },
+      "front": {
+        "file": "parts/turn_pelvis_front.png",
+        "size": [
+          255,
+          194
+        ],
+        "pivot": [
+          128.0,
+          155.0
+        ],
+        "glow": "parts/turn_pelvis_front_glow.png"
+      }
+    },
+    {
+      "bone": "foot_front",
+      "hides": [
+        "foot_front"
+      ],
+      "needs_armor": false,
+      "fixed": false,
+      "quarter": {
+        "file": "parts/turn_foot_quarter.png",
+        "size": [
+          155,
+          287
+        ],
+        "pivot": [
+          55.0,
+          130.0
+        ],
+        "glow": "parts/turn_foot_quarter_glow.png"
+      },
+      "front": {
+        "file": "parts/turn_foot_front.png",
+        "size": [
+          122,
+          288
+        ],
+        "pivot": [
+          60.0,
+          131.0
+        ],
+        "glow": "parts/turn_foot_front_glow.png"
+      }
+    },
+    {
+      "bone": "foot_back",
+      "hides": [
+        "foot_back"
+      ],
+      "needs_armor": false,
+      "fixed": false,
+      "quarter": {
+        "file": "parts/turn_foot_quarter.png",
+        "size": [
+          155,
+          287
+        ],
+        "pivot": [
+          55.0,
+          130.0
+        ],
+        "glow": "parts/turn_foot_quarter_glow.png"
+      },
+      "front": {
+        "file": "parts/turn_foot_front.png",
+        "size": [
+          122,
+          288
+        ],
+        "pivot": [
+          60.0,
+          131.0
+        ],
+        "flip": true,
+        "glow": "parts/turn_foot_front_glow.png"
+      }
+    }
+  ]
+}

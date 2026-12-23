@@ -57,6 +57,9 @@ const OUT_OF_REACH := 1000.0
 var _contact_sweep = preload("res://core/melee_contact_sweep.gd").new()
 
 var _visual: PlayerVisual
+## 轉身到正面時武器在畫面上至少還有這麼長（比例）。
+const TURN_MIN_LENGTH := 0.3
+
 var _weapon: WeaponData
 var _spec: Dictionary = DEFAULT
 var _tip := 0.0
@@ -73,6 +76,9 @@ var _second_along := NAN
 var _origin := Vector2.ZERO
 var _direction := Vector2.RIGHT
 var _reach := -1.0
+## 轉身途中武器朝鏡頭，畫面上變短的比例。
+var _shortened := 1.0
+var _whip_waits := false
 var _shown := false
 var _whip: SoftWhip
 var _base_sprite: ReflectiveBase
@@ -159,12 +165,15 @@ func update(delta: float, path: PackedFloat32Array, path_weight := 1.0, ready_an
 	else:
 		_follow(target, delta)
 	_reach = -1.0
+	_shortened = 1.0
 	if _swing_blend < 1.0:
 		_keep_above_floor(player.global_position.y - FLOOR_MARGIN)
 	_direction = Vector2(cos(_angle) * facing, sin(_angle))
 	_update_base()
 	if weapon.melee_shape == "whip":
-		_step_whip(delta, player, facing)
+		_whip_waits = rig.turn != null and rig.turn.upper_turning() and not player.melee.is_active()
+		if not _whip_waits:
+			_step_whip(delta, player, facing)
 	elif _whip != null:
 		_whip.clear()
 	if player.melee.is_active():
@@ -172,6 +181,21 @@ func update(delta: float, path: PackedFloat32Array, path_weight := 1.0, ready_an
 	else:
 		_contact_sweep.clear()
 	queue_redraw()
+
+
+## 轉身途中（NE-590）武器跟著畫面上的手：指向依上半身的轉角收短、換邊。角度的紀錄不變，下一格照常算。
+func follow_turn(delta: float) -> void:
+	var rig := _visual.rig
+	if _shown and rig.turn != null and (rig.turn.upper_width() < 1.0 or rig.turn.upper_tilt() != 0.0):
+		_origin = rig.bone(&"hand_front").global_transform * rig.hand_grip_offset(&"hand_front")
+		var seen := Vector2(_direction.x * rig.turn.upper_width(), _direction.y)
+		_shortened = maxf(seen.length(), TURN_MIN_LENGTH)
+		_direction = (seen.normalized() if seen.length() > 0.05 else Vector2.DOWN).rotated(rig.turn.upper_tilt() * rig.facing)
+		_update_base()
+		queue_redraw()
+	if _whip_waits:
+		_whip_waits = false
+		_step_whip(delta, _visual.player, _facing)
 
 
 ## 這把武器的軟鞭身（不是鞭類或還沒拿出來時是 null 或還沒垂好）。
@@ -336,13 +360,13 @@ func _adopt(weapon: WeaponData) -> void:
 
 func _update_base() -> void:
 	var down := Vector2(-_direction.y, _direction.x) * (-1.0 if _direction.x < 0.0 else 1.0)
-	_emission.transform = global_transform.affine_inverse() * Transform2D(_direction, down, _origin)
+	_emission.transform = global_transform.affine_inverse() * Transform2D(_direction * _shortened, down, _origin)
 	_emission.queue_redraw()
 	if _base_sprite.texture == null:
 		_base_sprite.transform = Transform2D.IDENTITY
 		_base_sprite.queue_redraw()
 		return
-	_base_sprite.transform = global_transform.affine_inverse() * Transform2D(_direction * _base_scale.x, down * _base_scale.y, _origin)
+	_base_sprite.transform = global_transform.affine_inverse() * Transform2D(_direction * _base_scale.x * _shortened, down * _base_scale.y, _origin)
 
 
 ## 軟鞭是直接畫的，不會被插補：畫面更新比物理快時，每個畫面都要照插補的位置重畫。
