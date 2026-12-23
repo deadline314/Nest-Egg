@@ -58,8 +58,8 @@ static func rig_attachments(s: TestSuite) -> void:
 		rig._apply_fill(2.5)
 	s.check(item.material == material and rig._attachments.size() == 1, "lighting: repeated updates reuse one binding and material")
 	rig.flash()
-	s.check(is_equal_approx(item.self_modulate.r, 1.4) and is_equal_approx(item.self_modulate.a, tint.a), "lighting: held objects share real flash without changing alpha")
-	rig.animate(0.1, RigInput.new())
+	s.check(is_equal_approx(item.self_modulate.r, CharacterRig.FLASH_BRIGHTNESS) and is_equal_approx(item.self_modulate.a, tint.a), "lighting: held objects share real flash without changing alpha")
+	rig._end_flash()
 	var foreign := CanvasItemMaterial.new()
 	foreign.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
 	item.material = foreign

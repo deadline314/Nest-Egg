@@ -227,6 +227,16 @@ func _test_reduced_rig_flashes() -> void:
 		check(is_equal_approx(heavy.rig._skeleton.modulate.r, 1.0 + boost), "heavy enemy rig flash respects the setting (%s)" % reduced)
 		check(is_equal_approx(player._visual.rig._skeleton.modulate.r, 1.0 + boost), "player rig flash respects the setting (%s)" % reduced)
 		check(heavy.is_stunned() and player.health.current == 5, "reducing rig flashes preserves the actual hit reactions (%s)" % reduced)
+		# 命中停頓時身體不動，閃白照樣兩格就熄，不會停在最亮的那一格。
+		await physics_frames(3)
+		check(heavy.rig._skeleton.modulate.is_equal_approx(Color.WHITE), "the flash is over after two frames even while the hit is held (%s)" % reduced)
+		# 命中的火花退到子彈來的那一側、不高過肩膀，不蓋住臉；打中頭時留在頭的高度。
+		var face := heavy.global_position - Vector2(0.0, heavy.data.body_size.y * 0.9)
+		var shot := heavy.spark_point(face, Vector2.RIGHT, false)
+		check(shot.x < face.x and shot.y > face.y + 5.0, "body hit sparks stay on the shooter's side and below the face (%s)" % reduced)
+		check(absf(heavy.spark_point(face - Vector2(40.0, 0.0), Vector2.RIGHT, false).x - face.x) < heavy.data.body_size.x, "sparks of a fast bullet stay on the body (%s)" % reduced)
+		var head_shot := heavy.spark_point(face, Vector2.LEFT, true)
+		check(head_shot.x > face.x and head_shot.y == face.y, "head hit sparks only move away from the face (%s)" % reduced)
 		# Queued hitstop expires on wall time, while the rig only ticks on active physics frames.
 		var tree := runner.get_tree()
 		await tree.process_frame

@@ -9,9 +9,10 @@ extends Node2D
 signal armor_broken(part_name: StringName)
 
 const GLOW_INTENSITY := 2.4
-const FLASH_TIME := 0.06
-## 受擊閃白亮度（> 1 會帶泛光；太高在連續命中時會整隻變白）。
-const FLASH_BRIGHTNESS := 1.4
+## 受擊閃白只亮兩格，照真實的格數算：命中停頓時身體不動，閃白照樣熄掉，不會停在最亮的那一格。
+const FLASH_TIME := 2.0 / 60.0
+## 受擊閃白亮度：一眼看得出挨打，臉和衣服的紋路還在。
+const FLASH_BRIGHTNESS := 1.15
 const BREAK_IMPULSE := Vector2(80, -170)
 const DROP_LIFT := -60.0  # 手上的東西鬆手掉下來時先往上一點
 const DISSOLVE_SHADER := preload("res://art/shaders/dissolve.gdshader")
@@ -136,7 +137,7 @@ var _weapon_scale := 0.25
 var _anchor_bone: StringName = &"chest"
 var _anchor_pos := Vector2.ZERO
 var _anchor_reach := 8.0
-var _flash_left := 0.0
+var _flash_timer: SceneTreeTimer
 var _valid := false
 
 
@@ -419,15 +420,12 @@ func animate(delta: float, input: RigInput) -> void:
 	_limbs_wait = turn != null and turn.will_show()
 	if not _limbs_wait:
 		refresh_limbs()
-	_fade_flash(delta)
 
 
 ## 姿勢停在上一格，只跟著場景的光與受擊閃白（NE-581：躺著不動的身體用）。
-func hold(delta: float) -> void:
-	if not _valid:
-		return
-	_follow_lighting()
-	_fade_flash(delta)
+func hold() -> void:
+	if _valid:
+		_follow_lighting()
 
 
 const VIEW_HEIGHT := 90.0  ## 人的身高（骨架單位）抓寬一點
@@ -448,12 +446,11 @@ func _follow_lighting() -> void:
 	_apply_light_cap((LightKit.enemy_light_cap if use_enemy_fill else LightKit.character_light_cap) if use_level_lighting else LightKit.character_light_cap_for(_local_ambient_luma, 1.0))
 
 
-func _fade_flash(delta: float) -> void:
-	if _flash_left > 0.0:
-		_flash_left -= delta
-		if _flash_left <= 0.0:
-			_skeleton.modulate = Color.WHITE
-			_sync_attachments(_fill)
+func _end_flash() -> void:
+	_flash_timer = null
+	if _skeleton != null:
+		_skeleton.modulate = Color.WHITE
+		_sync_attachments(_fill)
 
 
 var _pose_before := PackedFloat32Array()
@@ -1010,10 +1007,15 @@ func body_point(height01: float, spread := 6.0) -> Vector2:
 func flash(strength := 1.0, tint := Color.WHITE) -> void:
 	if _skeleton == null:
 		return
-	_flash_left = FLASH_TIME
+	if _flash_timer != null:
+		_flash_timer.timeout.disconnect(_end_flash)
+		_flash_timer = null
 	var level := lerpf(1.0, FLASH_BRIGHTNESS, clampf(strength, 0.0, 1.0) * Settings.flash_scale())
 	_skeleton.modulate = Color(level * tint.r, level * tint.g, level * tint.b, 1)
 	_sync_attachments(_fill)
+	if is_inside_tree():
+		_flash_timer = get_tree().create_timer(FLASH_TIME, false, true)
+		_flash_timer.timeout.connect(_end_flash)
 
 
 ## 受傷無敵的提亮（0＝不提亮）：身體從頭到尾不透明，只把暗的地方抬亮。

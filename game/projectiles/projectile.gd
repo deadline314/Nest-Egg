@@ -223,7 +223,8 @@ func _strike(hurtbox: Hurtbox) -> void:
 			# 玩家的子彈多疊一層「什麼打中」（子彈、雷射、磁軌…依外觀），敵人的子彈打到玩家由玩家自己的受傷聲負責。
 			var flags := {"weak": info.weak_hit, "impact": StringName(spec.visual_style)} if team == Combat.Team.PLAYER else {"weak": info.weak_hit}
 			flags["incoming"] = velocity
-			HitFeedback.play(hurtbox.material_id(), impact, -velocity.normalized(), spec.color, flags)
+			var struck := hurtbox.root().get_parent() as Enemy
+			HitFeedback.play(hurtbox.material_id(), struck.spark_point(impact, velocity, info.weak_hit) if struck != null else impact, -velocity.normalized(), spec.color, flags)
 			if team == Combat.Team.PLAYER:
 				EventBus.hit_confirmed.emit(impact, hurtbox.health.is_dead)
 				EventBus.hit_marker.emit(&"kill" if hurtbox.health.is_dead else (&"weak" if info.weak_hit else &"hit"))

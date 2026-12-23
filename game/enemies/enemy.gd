@@ -44,6 +44,10 @@ const BARE_FACED := &"thug"
 ## 被引來時眼睛反光一閃的時間。
 const ALERT_FLASH_TIME := 0.4
 const FLASH_TIME := 0.08
+## 命中火花離身體前緣幾像素（打中身體／打中頭），以及最高到身高的幾成。
+const SPARK_CLEAR := 1.0
+const SPARK_CLEAR_HEAD := 6.0
+const SPARK_TOP := 0.66
 ## 同一隻敵人兩次受擊叫聲之間至少隔幾秒。
 const HURT_VOICE_INTERVAL := 0.45
 ## 受擊分層：累積的衝擊力每秒回復多少；單次衝擊達韌性的 STAGGER_RATIO 倍就硬直（出招中要 BREAK_RATIO 倍）；反應完有 REACTION_GRACE 秒不會再被畏縮或硬直（避免被連續射擊鎖死）。
@@ -748,7 +752,7 @@ func _physics_process(delta: float) -> void:
 			if _flight.active:
 				_flight.after_move()
 			if _corpse_rest.resting(self):
-				rig.hold(delta)
+				rig.hold()
 			else:
 				_drive_rig(delta)
 				_corpse_rest.watch(rig)
@@ -1070,7 +1074,7 @@ func _on_damaged(info: DamageInfo) -> void:
 	_update_damage_stage()
 	_flash_left = FLASH_TIME
 	if vfx != null:
-		vfx.play_hit(info.contact_point if info.contact_point.is_finite() else _center(), -info.knockback.normalized() if info.knockback != Vector2.ZERO else Vector2.UP)
+		vfx.play_hit(spark_point(info.contact_point, info.knockback, info.weak_hit) if info.contact_point.is_finite() else _center(), -info.knockback.normalized() if info.knockback != Vector2.ZERO else Vector2.UP)
 	if rig != null:
 		rig.flash(0.5 if tier == HitTier.LIGHT else 1.0)
 		rig.set_armor_ratio(health.ratio())
@@ -1093,6 +1097,19 @@ func _on_damaged(info: DamageInfo) -> void:
 	if info.launch != null:
 		_take_launch(info)
 	_on_hit(info)
+
+
+## 命中的火花放在哪裡：往子彈來的那一側退一點、不高過肩膀，不蓋住臉。打中頭（弱點）時留在頭的高度，只退開。
+func spark_point(contact: Vector2, travel: Vector2, weak: bool) -> Vector2:
+	if rig == null or creature != null:
+		return contact
+	# 高速的子彈會停在離身體還有一段的地方：火花最遠只到身體前緣，不飄在空中。
+	var side := -signf(travel.x)
+	var clear := SPARK_CLEAR_HEAD if weak else SPARK_CLEAR
+	var at := Vector2(global_position.x + side * minf((contact.x - global_position.x) * side + clear, data.body_size.x * 0.5 + clear), contact.y)
+	if not weak:
+		at.y = maxf(at.y, global_position.y - data.body_size.y * SPARK_TOP)
+	return at
 
 
 ## 重彈打中（NE-593）：輕的整個人飛出去，重的後退一步。
