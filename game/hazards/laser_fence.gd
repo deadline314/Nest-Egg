@@ -1,6 +1,6 @@
 class_name LaserFence
 extends Node2D
-## 雷射柵欄：週期性開關，開啟前會閃爍警示。
+## 雷射柵欄：週期性開關，開啟前兩端的發射口先跳火。
 ## 應對：抓準關閉的時機通過；同一關卡的柵欄可用 phase 錯開節奏。
 
 const ON_TIME := 1.6
@@ -57,10 +57,19 @@ func _physics_process(delta: float) -> void:
 	_light.energy = 1.2 if on else (0.3 if _is_warning() else 0.0)
 	if _fx == null:
 		_fx = TelegraphFx.attach(self)
-	# 開啟前：光束斷斷續續地試著點燃；開啟後整條變實。
+	# 開啟前：兩端的發射口先跳火、越聚越亮；開啟後整條燒起來。
 	var x := rect.size.x * 0.5
-	if on or (_is_warning() and fmod(_time * 8.0, 1.0) < 0.6):
-		_fx.hot_beam(to_global(Vector2(x, 4.0)), to_global(Vector2(x, rect.size.y - 4.0)), 0.8 if on else 0.0)
+	var top := to_global(Vector2(x, 4.0))
+	var bottom := to_global(Vector2(x, rect.size.y - 4.0))
+	if on:
+		_fx.hot_beam(top, bottom, 0.95)
+		_fx.charge(bottom, 0.8, Palette.DANGER, 8.0)
+	elif _is_warning():
+		var t := 1.0 - (ON_TIME + OFF_TIME - fmod(_time, ON_TIME + OFF_TIME)) / WARN_TIME
+		for end: Vector2 in [top, bottom]:
+			var toward := signf(rect.get_center().y - end.y)
+			_fx.charge(end, t, Palette.DANGER, 5.0 + 5.0 * t)
+			_fx.arc(end + Vector2(-4.0, 0.0), end + Vector2(3.0, toward * (8.0 + rect.size.y * 0.3 * t)), 0.3 + 0.6 * t, Palette.DANGER, 5.0)
 
 
 func _draw() -> void:

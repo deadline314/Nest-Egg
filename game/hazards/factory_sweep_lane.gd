@@ -1,7 +1,7 @@
 class_name FactorySweepLane
 extends Area2D
 ## A proximity-activated sweep in a fixed, authored sector.
-## The warning outline and live hitbox cover the same local rectangle.
+## The warning and the live hitbox cover the same local rectangle.
 
 const SweepPresentation = preload("res://game/hazards/sweep_presentation.gd")
 const WAKE_MARGIN := 80.0
@@ -13,7 +13,7 @@ var _profile: MechanismData
 var _sector := Rect2()
 var _state := State.DORMANT
 var _time_left := 0.0
-var _warning_step := 0
+var _fx: TelegraphFx
 var _contact: ContactHitbox
 ## 掃到敵人的那一半（資料 sweep_enemy_damage > 0 才有）；這一輪已經挨過的敵人記在 _swept。
 var _enemy_contact: ContactHitbox
@@ -84,7 +84,6 @@ func _stop() -> void:
 	_state = State.DORMANT
 	_set_hazard_live(false)
 	set_physics_process(false)
-	queue_redraw()
 
 
 func _set_hazard_live(live: bool) -> void:
@@ -107,20 +106,13 @@ func _already_swept(hurtbox: Hurtbox) -> bool:
 func _warn() -> void:
 	_state = State.WARNING
 	_time_left = _profile.sweep_warning_seconds
-	_warning_step = SweepPresentation.scan_step(0.0, Settings.get_reduce_ui_motion())
 	Sfx.play(&"telegraph", -14.0)
-	queue_redraw()
 
 
 func _physics_process(delta: float) -> void:
 	_time_left -= delta
 	if _time_left > 0.0:
-		if _state == State.WARNING:
-			var progress := 1.0 - _time_left / _profile.sweep_warning_seconds
-			var step := SweepPresentation.scan_step(progress, Settings.get_reduce_ui_motion())
-			if step != _warning_step:
-				_warning_step = step
-				queue_redraw()
+		_show()
 		return
 	match _state:
 		State.WARNING:
@@ -137,15 +129,20 @@ func _physics_process(delta: float) -> void:
 			_set_hazard_live(false)
 		State.RECOVERING:
 			_warn()
-	queue_redraw()
+	_show()
 
 
-func _draw() -> void:
-	match _state:
-		State.WARNING:
-			SweepPresentation.draw_warning(self, _sector, _warning_step, false)
-		State.LIVE:
-			SweepPresentation.draw_live(self, _sector, Settings.get_reduce_flashes())
+func _show() -> void:
+	if _state != State.WARNING and _state != State.LIVE:
+		return
+	if _fx == null:
+		_fx = TelegraphFx.attach(self)
+	var area := Rect2(to_global(_sector.position), _sector.size)
+	if _state == State.LIVE:
+		SweepPresentation.show_live(_fx, area)
+	else:
+		var progress := 1.0 - maxf(0.0, _time_left) / _profile.sweep_warning_seconds
+		SweepPresentation.show_warning(_fx, area, 0.5 if Settings.get_reduce_ui_motion() else progress)
 
 
 func _emit_switch_sparks() -> void:

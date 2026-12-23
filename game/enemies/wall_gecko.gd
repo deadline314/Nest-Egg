@@ -5,6 +5,8 @@ extends Enemy
 ## 移動不走物理引擎的碰撞，而是 SurfaceWalker 的貼附幾何；身體整個隨表面旋轉。
 
 const RADIUS := 5.0
+## 撲出去之前身體往後縮多少像素。
+const WINDUP_PULL := 4.0
 const LEAP_TIME := 0.38
 const LAND_TIME := 0.5
 const RETURN_PATROL := 3.5
@@ -142,6 +144,8 @@ func _drive_creature(delta: float) -> void:
 	creature.extra_position = params[0]
 	creature.extra_rotation = angle * float(facing) + float(params[1])
 	creature.extra_scale = params[2]
+	if fsm.is_in(&"windup"):
+		creature.extra_position -= Vector2.RIGHT.rotated(angle) * float(facing) * WINDUP_PULL * telegraph_progress()
 	creature.set_wear(data.color.lerp(Color.WHITE, 1.0))
 	creature.animate(delta, _creature_state(), Vector2(float(_moving) * data.move_speed, 0.0), facing, 0.0)
 	# 判定框的長邊跟著表面：在牆上時寬高對調。
@@ -150,12 +154,19 @@ func _drive_creature(delta: float) -> void:
 	hurtbox.resize(size, Vector2.ZERO)
 
 
-func _draw_overlay() -> void:
-	if fsm.is_in(&"windup"):
-		var color := LightKit.glow(Palette.DANGER, 1.4)
-		color.a = 0.3 + 0.5 * (1.0 - _telegraph_left / maxf(0.01, data.telegraph_time))
-		var to := to_local(_target_point())
-		draw_dashed_line(Vector2.ZERO, to, color, 1.0, 3.0)
+## 撲之前：眼睛亮起來，爪子摳緊表面，灰一直被刨起來，越接近撲出越多；身體往後縮（_drive_creature）。
+func _show_telegraph() -> void:
+	if not fsm.is_in(&"windup"):
+		return
+	var t := telegraph_progress()
+	telegraph_fx().glint(_eye_point(), 0.35 + 0.65 * t, _eye_color(), 5.0 + 2.5 * t)
+	if _surface.normal.y < -0.5:
+		var feet := global_position - _surface.normal * RADIUS
+		telegraph_fx().ground(feet + Vector2(-11.0, 0.0), feet + Vector2(11.0, 0.0), 0.3 + 0.6 * t, _eye_color())
+	if Engine.get_physics_frames() % (9 if t < 0.5 else 5) == 0:
+		var along := _surface.normal.orthogonal()
+		var claw := global_position - _surface.normal * RADIUS + along * (7.0 if randf() < 0.5 else -7.0)
+		Fx.dust(claw, 2 + roundi(t), 9.0)
 
 
 func _draw_body(color: Color) -> void:

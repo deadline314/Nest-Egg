@@ -1,18 +1,19 @@
 extends GunfireScenario
-## 戰鬥短片（NE-579、NE-580）：手槍、步槍、霰彈、近戰、液壓錘、頭目跳壓、打撈臂、纏絲各打一段，敵人照常行動，主角只用玩家的按鍵。
+## 戰鬥短片（NE-579、NE-580）：手槍、步槍、霰彈、近戰、液壓錘、頭目跳壓、打撈臂、纏絲、火焰兵各打一段，敵人照常行動，主角只用玩家的按鍵。
 ## 給人看的連續畫面，用引擎的 --write-movie 錄（聲音會一起寫進影片）：
 ##   godot --path . --audio-driver Dummy --fixed-fps 60 --resolution 1920x1080 --write-movie <檔案>.avi res://tools/screenshot.tscn -- --out=<資料夾> --scenario=combat_reel [--place=關卡檔:欄] [--only=0,3]
 
 ## 武器、敵人與站的距離（格）、主角想保持的距離（像素）、最長幾秒、打不打得死；calm 是先不開火幾秒，看得清楚敵人怎麼出招。
 const ROUNDS: Array[Dictionary] = [
-	{"weapon": "pistol", "enemies": {"grunt": 11.0}, "keep": 130.0, "seconds": 5.0},
-	{"weapon": "rifle", "enemies": {"grunt": 10.0, "elite_grunt": 14.0}, "keep": 140.0, "seconds": 5.5},
-	{"weapon": "spread", "enemies": {"collector_heavy": 8.0}, "keep": 62.0, "seconds": 5.0},
-	{"weapon": "melee_blade", "enemies": {"grunt": 6.0, "slasher": 10.0}, "keep": 30.0, "seconds": 5.5},
-	{"weapon": "melee_maul", "enemies": {"grunt": 5.0, "collector_heavy": 8.5}, "keep": 34.0, "seconds": 7.0},
+	{"weapon": "pistol", "enemies": {"grunt": 11.0}, "keep": 130.0, "seconds": 4.0},
+	{"weapon": "rifle", "enemies": {"grunt": 10.0, "elite_grunt": 14.0}, "keep": 140.0, "seconds": 4.5},
+	{"weapon": "spread", "enemies": {"collector_heavy": 8.0}, "keep": 62.0, "seconds": 4.0},
+	{"weapon": "melee_blade", "enemies": {"grunt": 6.0, "slasher": 10.0}, "keep": 30.0, "seconds": 4.5},
+	{"weapon": "melee_maul", "enemies": {"grunt": 5.0, "collector_heavy": 8.5}, "keep": 34.0, "seconds": 5.5},
 	{"weapon": "rifle", "enemies": {"warden": 9.0}, "keep": 150.0, "seconds": 5.5, "tough": true, "move": "leap_windup"},
 	{"weapon": "spread", "enemies": {"salvage_arm": 7.0}, "keep": 80.0, "seconds": 6.0, "tough": true, "calm": 2.6},
 	{"weapon": "smg", "enemies": {"tangle_wire": 10.6}, "keep": 66.0, "seconds": 5.0, "tough": true, "height": 34.0, "calm": 2.4},
+	{"weapon": "rifle", "enemies": {"flamer": 6.5}, "keep": 70.0, "seconds": 5.5, "calm": 3.0},
 ]
 const BURST := 0.55
 const REST := 0.35

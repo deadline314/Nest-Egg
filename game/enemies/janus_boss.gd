@@ -786,12 +786,14 @@ func _show_telegraph() -> void:
 			_show_rewind(start, t, f, windup)
 
 
-## 一道水平的掃描雷射。預兆時斷續、昏暗（鎖定前），出招時整條變實。
+## 一道水平的掃描光。預兆時只有發射口漏光、那個高度的灰被點亮；出招時整條燒起來往外推。
 func _show_scan(start: float, y: float, f: float, reach: float, t: float, windup: bool) -> void:
-	telegraph_fx().hot_beam(Vector2(start, y), Vector2(start + f * reach, y), (0.0 if t < 0.5 else t * 0.8) if windup else 1.0)
+	telegraph_fx().hot_beam(Vector2(start, y), Vector2(start + f * reach, y), 0.42 * t if windup else 0.99, Palette.DANGER, false)
+	if windup:
+		telegraph_fx().charge(Vector2(start, y), t, Palette.DANGER, 6.0 + 6.0 * t)
 
 
-## 倒帶掃描：預兆前半亮低線，後半亮高線並在線上畫往回指的小箭頭；出招時低線往外長、高線從最遠端往回長。
+## 倒帶掃描：預兆前半亮低線，後半最遠端的發射器亮起來、高線的灰被點亮；出招時低線往外長、高線從最遠端往回長。
 func _show_rewind(start: float, t: float, f: float, windup: bool) -> void:
 	var reach := _param("reach", 250.0)
 	var low := global_position.y - _param("height", 8.0)
@@ -802,14 +804,14 @@ func _show_rewind(start: float, t: float, f: float, windup: bool) -> void:
 		var second := clampf(t * 2.0 - 1.0, 0.0, 1.0)
 		if second > 0.0:
 			telegraph_fx().charge(far, second, Palette.DANGER, 10.0)
-			telegraph_fx().hot_beam(far, Vector2(start, high), 0.0 if second < 0.5 else second * 0.8)
+			telegraph_fx().hot_beam(far, Vector2(start, high), 0.42 * second, Palette.DANGER, false)
 	elif not _scan_back:
 		_show_scan(start, low, f, _scan_extent, 1.0, false)
 	elif _scan_extent <= 0.0:
 		# 換高度的那一拍：最遠端的發射器先亮起來，回程從那裡開始。
 		telegraph_fx().charge(far, 1.0, Palette.DANGER, 12.0)
 	else:
-		telegraph_fx().hot_beam(far, far + Vector2(-f * _scan_extent, 0), 1.0)
+		telegraph_fx().hot_beam(far, far + Vector2(-f * _scan_extent, 0), 0.99, Palette.DANGER, false)
 
 
 ## 遺忘迴圈的提示：頭上一個問號，工作架的小螢幕顯示「程式重播」。

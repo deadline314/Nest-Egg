@@ -10,7 +10,9 @@ signal finished
 
 enum Phase { ARMED, RUNNING, DONE }
 
-const WIDTH := 46.0
+const WIDTH := 122.0
+## 前緣的光會往前捲出去這麼多（畫面），受傷的界線在 front_x。
+const CURL := 13.0
 const START_WINDOW_TILES := 5
 const RUMBLE_INTERVAL := 0.5
 const RUMBLE_RANGE := 220.0
@@ -82,7 +84,6 @@ func _physics_process(delta: float) -> void:
 				return
 			_light.energy = 1.4 * _fade
 	_show_front()
-	queue_redraw()
 
 
 func _tick_armed(player: Player) -> void:
@@ -124,23 +125,10 @@ func gap_to_player() -> float:
 	return player.global_position.x - front_x if phase == Phase.RUNNING and player != null else INF
 
 
-func _draw() -> void:
-	if phase == Phase.ARMED or data == null:
-		return
-	# 前緣最亮，往身後逐漸變淡的一片光；前緣與掃描線是真的雷射（_show_front）。
-	var top := -global_position.y
-	var near := Color(LightKit.glow(data.color, 1.5), 0.5 * _fade)
-	var far := Color(near, 0.0)
-	draw_polygon(PackedVector2Array([Vector2(-WIDTH, top), Vector2(0.0, top), Vector2(0.0, top + _height), Vector2(-WIDTH, top + _height)]), PackedColorArray([far, near, near, far]))
-
-
-## 前緣是一整條從天到地的雷射，後面拖著一道由上往下慢慢掃的光，看起來像「回收作業」。
+## 一整面往前推的光：前緣參差、後面拖著往下流的光塵；腳邊的灰先被推起來。
 func _show_front() -> void:
 	if phase == Phase.ARMED or _fade <= 0.05:
 		return
 	if _fx == null:
 		_fx = TelegraphFx.attach(self)
-	var top := Vector2(global_position.x, 0.0)
-	_fx.hot_beam(top, top + Vector2(0.0, _height), 0.8 * _fade, data.color, false)
-	var scan := top + Vector2(0.0, fposmod(_time * 60.0, _height))
-	_fx.hot_beam(scan, scan + Vector2(-WIDTH, 0.0), 0.0, data.color, false)
+	_fx.curtain(global_position.x + CURL, 0.0, _height, WIDTH + CURL, 0.95 * _fade, data.color)

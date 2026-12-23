@@ -13,12 +13,16 @@ const float GLINT = 20000.0;
 const float ARC = 30000.0;
 const float GROUND = 40000.0;
 const float FLAME = 50000.0;
+const float HOT = 52000.0;
+const float CURTAIN = 55000.0;
 const float SLASH = 60000.0;
 const float SHELL = 80000.0;
 const float CONE = 90000.0;
 const float POOL = 95000.0;
 // 光束那一塊的半高（像素），和 TelegraphFx.BEAM_HALF 一致。
 const float BEAM_HALF = 6.0;
+// 高能光流的半高（像素），和 TelegraphFx.HOT_HALF 一致。
+const float HOT_HALF = 9.0;
 
 uniform float detail : hint_range(0.0, 1.0) = 1.0;  // 低畫質 0：不算灰塵，只留光束本身
 uniform float flash : hint_range(0.0, 1.0) = 1.0;  // 減少閃爍時調低最亮的部分
@@ -53,36 +57,25 @@ void fragment() {
 	if (UV.x < 9000.0) {
 		float y = abs(UV.y) * BEAM_HALF;
 		float away = 1.0 - 0.45 * smoothstep(0.0, 420.0, UV.x);
-		if (lock > 1.5) {
-			// 機關的高能光束：碰到就受傷，整條都要看得見。lock 減掉 2 才是強度。
-			lock -= 2.0;
-			float dust = detail > 0.5 ? noise(vec2((UV.x - TIME * 9.0) * 0.045, UV.y * 0.7)) : 0.6;
-			float width = mix(0.5, 0.72, lock);
-			float core = exp(-pow(y / width, 2.0)) * mix(smoothstep(0.34, 0.66, dust), 1.0, smoothstep(0.0, 0.5, lock));
-			float haze = exp(-y * y * 0.32) * mix(0.1, 0.2, lock) * mix(0.4, 1.0, dust);
-			light = (color * (core * mix(0.62, 1.15, lock) + haze) + vec3(1.0, 0.92, 0.86) * core * lock * lock * 0.45 * flash) * away;
-			cover = clamp((core * mix(0.35, 0.8, lock) + haze * 0.3) * away, 0.0, 1.0);
-		} else {
-			// 瞄準雷射在乾淨的空氣裡看不見：只有飄過的灰塵、煙和雨滴穿過它的那一刻亮一下，鎖定以後也不會連成一條線。
-			float signed_y = UV.y * BEAM_HALF;
-			float id = floor(UV.x / 5.0);
-			float t = TIME * 1.4 + hash(vec2(id, 3.0)) * 10.0;
-			float seed = hash(vec2(id, floor(t)));
-			vec2 at = vec2((fract(UV.x / 5.0) - 0.3 - 0.4 * hash(vec2(id, 5.0))) * 5.0, signed_y - (hash(vec2(id, floor(t) + 7.0)) - 0.5) * 1.4);
-			float lit = step(1.0 - mix(0.05, 0.1, lock), seed) * sin(PI * fract(t)) * exp(-dot(at, at) * 3.4) * mix(0.6, 0.95, lock);
-			if (detail > 0.5) {
-				// 一小團煙飄過光路。
-				float smoke = noise(vec2((UV.x - TIME * 8.0) * 0.024, 2.0)) * 0.65 + noise(vec2((UV.x + TIME * 5.0) * 0.1, 9.0)) * 0.35;
-				lit += exp(-y * y * 3.2) * smoothstep(0.64, 0.9, smoke) * mix(0.16, 0.24, lock);
-				// 雨滴由上往下穿過去。
-				float lane = floor(UV.x / 13.0);
-				float fall = TIME * 4.0 + hash(vec2(lane, 11.0)) * 20.0;
-				vec2 drop = vec2((fract(UV.x / 13.0) - 0.2 - 0.6 * hash(vec2(lane, floor(fall)))) * 13.0, signed_y - mix(-5.0, 5.0, fract(fall)));
-				lit += step(0.8, hash(vec2(lane, floor(fall) + 2.0))) * exp(-drop.x * drop.x * 5.0 - drop.y * drop.y * 0.6 - y * y * 0.3) * 0.9;
-			}
-			light = color * (lit + exp(-y * y * 0.8) * 0.025) * away;
-			cover = clamp(lit * 0.4 * away, 0.0, 1.0);
+		// 瞄準雷射在乾淨的空氣裡看不見：只有飄過的灰塵、煙和雨滴穿過它的那一刻亮一下，鎖定以後也不會連成一條線。
+		float signed_y = UV.y * BEAM_HALF;
+		float id = floor(UV.x / 5.0);
+		float t = TIME * 1.4 + hash(vec2(id, 3.0)) * 10.0;
+		float seed = hash(vec2(id, floor(t)));
+		vec2 at = vec2((fract(UV.x / 5.0) - 0.3 - 0.4 * hash(vec2(id, 5.0))) * 5.0, signed_y - (hash(vec2(id, floor(t) + 7.0)) - 0.5) * 1.4);
+		float lit = step(1.0 - mix(0.05, 0.1, lock), seed) * sin(PI * fract(t)) * exp(-dot(at, at) * 3.4) * mix(0.6, 0.95, lock);
+		if (detail > 0.5) {
+			// 一小團煙飄過光路。
+			float smoke = noise(vec2((UV.x - TIME * 8.0) * 0.024, 2.0)) * 0.65 + noise(vec2((UV.x + TIME * 5.0) * 0.1, 9.0)) * 0.35;
+			lit += exp(-y * y * 3.2) * smoothstep(0.64, 0.9, smoke) * mix(0.16, 0.24, lock);
+			// 雨滴由上往下穿過去。
+			float lane = floor(UV.x / 13.0);
+			float fall = TIME * 4.0 + hash(vec2(lane, 11.0)) * 20.0;
+			vec2 drop = vec2((fract(UV.x / 13.0) - 0.2 - 0.6 * hash(vec2(lane, floor(fall)))) * 13.0, signed_y - mix(-5.0, 5.0, fract(fall)));
+			lit += step(0.8, hash(vec2(lane, floor(fall) + 2.0))) * exp(-drop.x * drop.x * 5.0 - drop.y * drop.y * 0.6 - y * y * 0.3) * 0.9;
 		}
+		light = color * (lit + exp(-y * y * 0.8) * 0.025) * away;
+		cover = clamp(lit * 0.4 * away, 0.0, 1.0);
 	} else if (UV.x < 15000.0) {
 		// 槍口充能：光往裡面聚，越接近開火中間越白；周圍的亮點被吸進去。
 		vec2 p = vec2(UV.x - DOT, UV.y);
@@ -226,6 +219,57 @@ void fragment() {
 			light = mix(light, mix(vec3(0.16, 0.14, 0.13), vec3(0.72, 0.62, 0.5), step(0.0, at.y)) * shade, stone * 0.9);
 			light += color * lit * (0.25 + 0.75 * puff) * mix(0.12, 0.55, amount * amount);
 			cover = clamp(max(haze, stone * 0.9), 0.0, 1.0);
+		} else if (UV.x > 54500.0) {
+			// 光幕：一整面往前推的光。前緣最亮、被亂流撕得不整齊，往後拖成一絲一絲往下流的光塵，沒有直邊。
+			float y = UV.x - CURTAIN;
+			float torn = (noise(vec2(y * 0.03 - TIME * 1.4, 3.0)) - 0.5) * 0.05 + (noise(vec2(y * 0.2 - TIME * 6.0, 8.0)) - 0.5) * 0.016;
+			float back = UV.y * 0.5 + 0.5 - 0.1 - torn;
+			float behind = smoothstep(-0.015, 0.02, back);
+			// 往下掛的光：一道一道粗細不同，慢慢往下流。
+			float hang = noise(vec2(back * 22.0, y * 0.012 - TIME * 0.9)) * 0.55 + noise(vec2(back * 70.0, y * 0.03 - TIME * 2.2)) * 0.45 * mix(0.6, 1.0, detail);
+			float fade = pow(clamp(1.0 - back * 1.12, 0.0, 1.0), 1.7);
+			float veil = behind * fade * (0.3 + 0.9 * smoothstep(0.3, 0.75, hang));
+			float front = (behind * exp(-back * 16.0) + (1.0 - behind) * exp(back * 60.0) * 0.5) * (0.65 + 0.5 * noise(vec2(y * 0.12 - TIME * 9.0, 1.0)));
+			// 被捲進來的灰，亮亮地往下掉。
+			vec2 at = vec2((back + torn) * 24.0, y * 0.17 - TIME * 5.0);
+			vec2 id = floor(at);
+			vec2 mote = (fract(at) - 0.3 - 0.4 * vec2(hash(id), hash(id + 7.0))) * 6.0;
+			float dust = exp(-dot(mote, mote) * 1.6) * step(hash(id + 3.0), 0.22) * smoothstep(-0.12, 0.0, back) * fade;
+			light = (color * (front * 0.8 + veil * 0.5 + dust * 0.8) + vec3(1.0, 0.85, 0.75) * front * front * 0.4 * mix(0.6, 1.0, flash)) * amount;
+			cover = clamp((front * 0.6 + veil * 0.45 + dust * 0.3) * amount, 0.0, 1.0);
+		} else if (UV.x > 51000.0) {
+			// 會傷人的高能光流（雷射柵欄、掃描光）：燒著空氣裡的灰，粗細一直在變、往外竄，外面裹著被照亮的煙。
+			// 還沒出招（amount 小）只有發射口附近漏出一截光，加上一路上被點亮的灰。
+			float x = UV.x - HOT;
+			float y = UV.y * HOT_HALF;
+			float live = smoothstep(0.45, 0.75, amount);
+			float rough = noise(vec2(x * 0.045 - TIME * 7.0, 1.0)) * 0.6 + noise(vec2(x * 0.17 - TIME * 15.0, y * 0.35 + 4.0)) * 0.4;
+			float mouth = smoothstep(0.0, 10.0, x);
+			float tail = smoothstep(0.0, min(26.0, total * 0.4), total - x);
+			float leak = exp(-x / (12.0 + 90.0 * amount));
+			float width = mix(1.1, 0.6 + 1.3 * rough * mouth, live);
+			float core = exp(-pow(y / width, 2.0)) * mix(0.22 * leak * smoothstep(0.35, 0.75, rough), 0.55 + 0.75 * smoothstep(0.25, 0.7, rough), live);
+			// 兩縷甩在外面的光絲，斷斷續續。
+			float wisp = 0.0;
+			if (detail > 0.5) {
+				for (int i = 0; i < 2; i++) {
+					float fi = float(i);
+					float path = (noise(vec2(x * 0.05 - TIME * (5.0 + 2.0 * fi), 11.0 + fi * 7.0)) - 0.5) * 11.0 * mouth;
+					wisp += exp(-pow((y - path) * 1.5, 2.0)) * smoothstep(0.5, 0.8, noise(vec2(x * 0.07 - TIME * 6.0, 23.0 + fi * 5.0)));
+				}
+			}
+			float smoke = noise(vec2(x * 0.035 + TIME * 0.5, y * 0.13 + TIME * 0.3)) * 0.6 + noise(vec2(x * 0.1 - TIME * 0.8, y * 0.3)) * 0.4;
+			float haze = exp(-y * y * 0.045) * smoothstep(0.35, 0.75, smoke) * mix(0.05 + 0.3 * leak, 0.34, live);
+			// 灰：一粒一粒被照亮，越接近出招越密。
+			vec2 cell = vec2(floor(x / 6.0), floor(TIME * 5.0 + hash(vec2(floor(x / 6.0), 3.0)) * 5.0));
+			vec2 mote = vec2((fract(x / 6.0) - 0.25 - 0.5 * hash(cell)) * 6.0, y - (hash(cell + 4.0) - 0.5) * mix(3.0, 9.0, live));
+			float dust = exp(-dot(mote, mote) * 1.7) * step(hash(cell + 9.0), 0.16 + 0.45 * amount) * sin(PI * fract(TIME * 5.0 + hash(vec2(cell.x, 3.0)) * 5.0));
+			float power = mix(0.7, 1.0, live) * tail;
+			// 外圈是深紅的熱氣，只有中間擠過去的地方燒到發白。
+			float hot = exp(-pow(y / (width * 0.45), 2.0)) * smoothstep(0.4, 0.75, rough) * live;
+			vec3 deep = color * mix(vec3(1.0), color, 0.6);
+			light = (deep * (core * 0.8 + wisp * 0.4 * live + haze) + color * dust * 0.75 + vec3(1.0, 0.8, 0.62) * hot * 0.75 * mix(0.6, 1.0, flash)) * power;
+			cover = clamp((core * 0.7 + wisp * 0.25 * live + haze * 0.5 + dust * 0.4) * power, 0.0, 1.0);
 		} else {
 			// 火焰：噴口窄、越遠越散，亂流把火捲成一條條火舌，中間有燒不透的黑，尾端碎成幾片帶煙。短的時候是一小簇往前舔的火苗。
 			float x = UV.x - FLAME;
@@ -247,13 +291,15 @@ void fragment() {
 			float body = smoothstep(0.0, 0.14, torn);
 			float heat = clamp(torn + (n - 0.5) * 1.7 - u * 0.4 + 0.2, 0.0, 1.0);
 			vec3 fire = mix(vec3(0.16, 0.018, 0.006), vec3(0.95, 0.2, 0.02), smoothstep(0.0, 0.42, heat));
-			fire = mix(fire, vec3(1.2, 0.5, 0.08), smoothstep(0.34, 0.8, heat));
-			fire = mix(fire, vec3(1.3, 0.95, 0.42), smoothstep(0.7, 1.1, heat));
+			fire = mix(fire, vec3(1.0, 0.36, 0.05), smoothstep(0.34, 0.8, heat));
+			fire = mix(fire, mix(vec3(1.25, 0.82, 0.32), vec3(1.0, 0.5, 0.13), smoothstep(0.35, 0.65, u)), smoothstep(0.72, 1.1, heat));
 			// 剛離開噴口的一小段燒得最乾淨，帶一點藍。
 			fire = mix(fire, vec3(0.35, 0.5, 1.1), smoothstep(0.1, 0.0, u) * 0.5);
 			float smoke = smoothstep(0.45, 1.0, u) * smoothstep(-0.45, 0.05, torn) * (1.0 - body) * (1.0 - small) * smoothstep(0.3, 0.7, n);
-			light = fire * body * mix(0.55, 1.0, amount) * mix(0.75, 1.0, flash) + vec3(0.05, 0.045, 0.04) * smoke;
-			cover = clamp(body * mix(0.75, 0.35, heat) + smoke * 0.55, 0.0, 1.0);
+			// 燒到人的那一段薄一點：火蓋在身上還看得出她的輪廓；底下的亮衣服不會和火加在一起變成白的。
+			float thin = mix(1.0, 0.62, smoothstep(0.3, 0.6, u) * (1.0 - small));
+			light = fire * body * thin * mix(0.55, 0.95, amount) * mix(0.75, 1.0, flash) + vec3(0.05, 0.045, 0.04) * smoke;
+			cover = clamp(body * mix(0.8, 0.62, heat) * mix(1.0, 0.85, 1.0 - thin) + smoke * 0.55, 0.0, 1.0);
 		}
 	}
 	COLOR = vec4(light, cover);

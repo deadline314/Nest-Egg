@@ -6,6 +6,7 @@ extends RefCounted
 
 const FOLDER := "res://art/weapons/enemy_gear/"
 const CHAIN_STEPS := 24
+const RAIL := preload("res://art/environment/props/pipe_horizontal.png")
 
 static var _texture: Texture2D
 static var _pieces: Dictionary = {}
@@ -29,6 +30,17 @@ static func fit(canvas: CanvasItem, id: StringName, rect: Rect2, tint := Color.W
 	var piece := _piece(id)
 	if not piece.is_empty():
 		canvas.draw_texture_rect_region(_texture, rect, piece["region"], tint)
+
+
+## 吊軌與滑軌：一段鋼管沿著 x 從 left 接到 right，軌道中心在 y。貼圖是場景用的水管。
+static func draw_rail(canvas: CanvasItem, left: float, right: float, y: float, thickness := 5.0) -> void:
+	if RAIL == null or right <= left:
+		return
+	var segment := thickness * RAIL.get_width() / RAIL.get_height()
+	var count := maxi(1, roundi((right - left) / segment))
+	var width := (right - left) / count
+	for i in count:
+		canvas.draw_texture_rect(RAIL, Rect2(left + i * width, y - thickness * 0.5, width, thickness), false)
 
 
 ## 當成一個節點用：握點在原點，高 height（像素）。要自己轉動、要排在別人後面的零件用這個。

@@ -190,10 +190,7 @@ func _find_floor() -> float:
 ## 吊軌（一直畫）與充電預兆：水平的預兆線從探頭往前，碰到牆就截斷；鎖定時變亮變實。
 func _draw_overlay() -> void:
 	var top := -data.body_size.y - RAIL_HEIGHT
-	var rail_color := Color(0.42, 0.45, 0.52, 0.95)
-	draw_line(Vector2(_rail_min - global_position.x - 10.0, top), Vector2(_rail_max - global_position.x + 10.0, top), rail_color, 2.0)
-	for x: float in [_rail_min - global_position.x - 10.0, _rail_max - global_position.x + 10.0]:
-		draw_line(Vector2(x, top), Vector2(x, top - 10.0), rail_color, 1.0)
+	GearArt.draw_rail(self, _rail_min - global_position.x - 10.0, _rail_max - global_position.x + 10.0, top)
 
 
 ## 脈衝的高度先亮起一道雷射；探頭上的電弧越充越密，不用文字也看得出快打了。
@@ -221,7 +218,7 @@ func _act_out(pose: StringName, t: float, delta: float) -> void:
 
 func _draw_creature_extras() -> void:
 	var probe := _probe_local()
-	draw_line(to_local(_carriage_art.global_position), probe - Vector2(0, PROBE_ART_TOP), Color(0.2, 0.22, 0.26), 1.0)
+	GearArt.draw_chain(self, to_local(_carriage_art.global_position), probe - Vector2(0, PROBE_ART_TOP))
 	_draw_probe_light(probe)
 
 

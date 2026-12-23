@@ -13,6 +13,8 @@ const GLINT_BASE := 20000.0
 const ARC_BASE := 30000.0
 const GROUND_BASE := 40000.0
 const FLAME_BASE := 50000.0
+const HOT_BASE := 52000.0
+const CURTAIN_BASE := 55000.0
 const SLASH_BASE := 60000.0
 const SHELL_BASE := 80000.0
 const CONE_BASE := 90000.0
@@ -20,8 +22,7 @@ const POOL_BASE := 95000.0
 ## 雷射落點的半徑（像素）；落在牆面、地面時沿著法線壓扁，像一片光貼在上面。
 const SPOT_SIZE := 5.0
 const SPOT_FLAT := 0.42
-## 光束的 COLOR.a 加上這個：會傷人的高能光束，整條都亮。
-const SOLID := 2.0
+const HOT_HALF := 9.0
 const ARC_HALF := 9.0
 ## 震起的灰最高到小腿一半，站在裡面不會被蓋住。
 const GROUND_HEIGHT := 10.0
@@ -93,13 +94,19 @@ func beam(from: Vector2, to: Vector2, lock: float, color := Palette.DANGER) -> v
 		charge(from, lock, color)
 
 
-## 會傷人的高能光束（雷射柵欄、光幕、掃描光）：整條看得見，兩端各有光點。amount 0～1。
+## 會傷人的高能光流（雷射柵欄、掃描光）：燒著灰往外竄，粗細一直在變。amount 0～1；0.5 以下是還沒出招，只有發射口漏光、一路上的灰被點亮。
 func hot_beam(from: Vector2, to: Vector2, amount: float, color := Palette.DANGER, landed := true) -> void:
-	_ray(from, to, Color(color, SOLID + clampf(amount, 0.0, 1.0)))
+	_strip(from, to, HOT_HALF, HOT_BASE, amount, color)
 	if landed:
 		spot(to, from.direction_to(to) * -1.0, amount, color)
 	if amount > 0.0:
-		charge(from, amount, color)
+		charge(from, amount, color, 6.0 + 4.0 * amount)
+
+
+## 一整面往前推的光幕（回收燈幕）：front 是前緣的 x，從 top 到 bottom，往後（左）拖 width。
+func curtain(front: float, top: float, bottom: float, width: float, amount: float, color: Color) -> void:
+	var middle := front - width * 0.5
+	_strip(Vector2(middle, top), Vector2(middle, bottom), width * 0.5, CURTAIN_BASE, amount, color)
 
 
 ## 雷射落點。normal 是表面朝外的方向（貼著牆面、地面壓扁）；落在人身上給 ZERO（一小點圓的）。

@@ -83,11 +83,10 @@ func _on_stunned() -> void:
 	fsm.transition(&"idle")
 
 
-## 軌道本身：滑座上方的一條橫線，滑動時亮起火花。
+## 軌道本身：滑座上方的一段鋼軌，滑動時亮起火花。
 func _draw_overlay() -> void:
 	var y := -RAIL_HEIGHT
 	var left := to_local(Vector2(_rail_min, global_position.y)).x - 8.0
 	var right := to_local(Vector2(_rail_max, global_position.y)).x + 8.0
-	draw_line(Vector2(left, y), Vector2(right, y), Color("5c6578"), 2.0)
-	draw_line(Vector2(left, y - 1.5), Vector2(right, y - 1.5), Color("98a3ba", 0.6), 1.0)
+	GearArt.draw_rail(self, left, right, y)
 	super()

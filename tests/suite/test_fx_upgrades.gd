@@ -16,6 +16,7 @@ func run() -> void:
 	_test_source_literals()
 	await _test_gunfire()
 	await _test_telegraph()
+	await _test_hazard_warnings()
 	await _test_projectile_trails()
 	await _test_projectile_sweeps()
 	await _test_player_fx()
@@ -207,6 +208,31 @@ func _test_telegraph() -> void:
 	enemy._telegraph_fx.beam(enemy.global_position, enemy.global_position + Vector2(80, 0), 1.0)
 	TelegraphFx.beams_hidden = false
 	check(enemy._telegraph_fx._count == 3, "without the beam the light at the muzzle still warns")
+	await end_level(level)
+
+
+## 清掃線與雷射柵欄：預警與通電都看得到，休息時什麼都不留；預警和會受傷的是同一段地。
+func _test_hazard_warnings() -> void:
+	await open_level(10.0)
+	var lane := FactorySweepLane.new()
+	lane.configure(load("res://data/props/ch4_lower_sweep.tres"), 16)
+	lane.position = level.player.global_position
+	level.add_child(lane)
+	await physics_frames(3)
+	check(lane._state == FactorySweepLane.State.WARNING and lane._fx != null and lane._fx.is_showing(), "the sweep raises dust and light before it bites")
+	lane._time_left = 0.0
+	await physics_frames(2)
+	check(lane._state == FactorySweepLane.State.LIVE and lane._fx.is_showing(), "the current is visible while it hurts")
+	lane._time_left = 0.0
+	await physics_frames(4)
+	check(lane._state == FactorySweepLane.State.RECOVERING and not lane._fx.is_showing(), "nothing glows while the sweep rests")
+	lane.queue_free()
+	var fence := LaserFence.new()
+	fence.setup(Rect2(level.player.global_position + Vector2(60, -72), Vector2(16, 72)), LaserFence.ON_TIME + LaserFence.OFF_TIME - LaserFence.WARN_TIME * 0.5)
+	level.add_child(fence)
+	await physics_frames(2)
+	check(not fence.is_on() and fence._fx.is_showing(), "the fence spits sparks at both ends before it turns on")
+	fence.queue_free()
 	await end_level(level)
 
 
