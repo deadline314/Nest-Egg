@@ -75,16 +75,10 @@ func _climb_tick(delta: float) -> void:
 func _show_telegraph() -> void:
 	if fsm.is_in(&"lock"):
 		_aim_beam(_eye_point(), _dive_dir, telegraph_progress(), Palette.DANGER, 140.0)
-
-
-## 零件式外觀補畫的眼睛：紅色單眼隨預兆與俯衝變亮，鎖定時閃白；機尾兩盞導航燈。
-func _draw_creature_extras() -> void:
-	var blink := fsm.is_in(&"lock") and int(_anim_time * 18.0) % 2 == 0
-	var strong := is_telegraphing() or fsm.is_in(&"dive")
-	var eye := LightKit.glow(Palette.DANGER, 3.2 if strong else 1.6)
-	if blink:
-		eye = LightKit.glow(Palette.WHITE, 2.2)
-	draw_circle(to_local(creature.muzzle_global("body")), 1.9, eye)
+	# 鏡頭亮起來：平常只有一點微光，鎖定時一閃一閃、俯衝時最亮。
+	if creature != null:
+		var glow := 0.95 if fsm.is_in(&"dive") else (0.55 + 0.4 * absf(sin(_anim_time * 28.0)) if is_telegraphing() else 0.3)
+		telegraph_fx().glint(creature.muzzle_global("body"), glow, Palette.DANGER, 10.0)
 
 
 func _draw_body(color: Color) -> void:

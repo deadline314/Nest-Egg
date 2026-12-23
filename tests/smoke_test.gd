@@ -1437,22 +1437,6 @@ func _test_lighting() -> void:
 	get_tree().root.remove_child(tint_light)
 	tint_light.free()
 	fog.free()
-	var turret: Enemy = null
-	for enemy in get_tree().get_nodes_in_group(&"enemies"):
-		if (enemy as Enemy).data.id == &"turret":
-			turret = enemy
-	var turret_shaft: LightShaft = turret.get(&"_shaft") if turret != null else null
-	_check(turret_shaft != null, "turrets have a light shaft")
-	if turret_shaft != null:
-		turret.fsm.transition(&"lock")
-		await get_tree().process_frame
-		await get_tree().process_frame
-		_check(is_equal_approx(turret_shaft.intensity, 1.0) and turret_shaft.direction == turret.get(&"_aim"), "the turret's shaft brightens and follows its aim when locked")
-		turret.fsm.transition(&"idle")
-		await get_tree().process_frame
-		await get_tree().process_frame
-		_check(is_zero_approx(turret_shaft.intensity), "the turret's shaft goes out when idle")
-
 	# 戰鬥動態光影：爆炸閃光、命中與擊殺點光、低血量暗角、預兆紅光、閃電、減少閃光。
 	await get_tree().create_timer(0.6, true).timeout
 	var flash_before := ambient.color

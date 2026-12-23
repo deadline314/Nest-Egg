@@ -204,16 +204,55 @@ func _particles(callable: Callable) -> int:
 	return Fx.particle_count() - before
 
 
+## 重擊落地（NE-580）：地面裂開、塵土與碎塊有上限；離地太高就不裂。往前跑的地裂一段一段留下來。
+func _test_slam() -> void:
+	var feet := level.player.global_position
+	Fx.marks().clear()
+	Fx.sprites().clear()
+	SlamFx.land(feet + Vector2(20.0, -2.0), 26.0)
+	check(Fx.marks().alive_count() == 1, "a slam breaks the floor once (%d)" % Fx.marks().alive_count())
+	check(Fx.sprites().alive_count() >= 4 and Fx.sprites().alive_count() <= 14, "a slam throws a few pieces, not a cloud (%d)" % Fx.sprites().alive_count())
+	SlamFx.land(feet + Vector2(20.0, -90.0), 26.0)
+	check(Fx.marks().alive_count() == 1, "a slam high above the floor breaks nothing")
+	Fx.marks().clear()
+	for i in 60:
+		SlamFx.travel(feet + Vector2(i * 4.0, -6.0), feet + Vector2(i * 4.0 + 4.0, -6.0), i * 4.0 + 4.0, true)
+	check(absi(Fx.marks().alive_count() - floori(240.0 / SlamFx.TRAVEL_STEP)) <= 1, "a running crack leaves one piece per step (%d)" % Fx.marks().alive_count())
+	Fx.marks().clear()
+	SlamFx.travel(feet, feet + Vector2(60.0, 0.0), 60.0, false)
+	check(Fx.marks().alive_count() == 0, "a wave that only pushes dust leaves the floor whole")
+
+
+## 液壓錘的錘頭碰到地面的那一格才裂，一招一次。
+func _test_maul_breaks_floor() -> void:
+	var player := level.player
+	AimInput.using_gamepad = true
+	AimInput._last_stick_dir = Vector2.RIGHT
+	player.loadout.equip(_weapon("melee_maul"))
+	player.facing = 1
+	player.aim_dir = Vector2.RIGHT
+	await physics_frames(50)
+	Fx.marks().clear()
+	check(player._try_melee(), "the maul swings")
+	check(Fx.marks().alive_count() == 0, "nothing breaks before the head comes down")
+	for i in 120:
+		if player._melee_phase == Player.MeleePhase.NONE:
+			break
+		await physics_frames(1)
+	check(Fx.marks().alive_count() == 1, "the maul head breaks the floor once (%d)" % Fx.marks().alive_count())
+	await physics_frames(30)
+
+
 func _test_melee_fx() -> void:
 	await open_level(10.0)
 	var at := level.player.global_position + Vector2(30, -24)
 	for kind in MeleeFx.KINDS:
 		var added := await _particles(func() -> void: MeleeFx.hit(at, Vector2.RIGHT, Palette.CYAN, StringName(kind), true))
 		check(added >= 3 and added <= 40, "%s impact emits a bounded number of particles (%d)" % [kind, added])
-	var crack := await _particles(func() -> void: MeleeFx.swing(at, level.player.global_position, Vector2.RIGHT, 100.0, Palette.MAGENTA, &"slash", true))
+	var crack := await _particles(func() -> void: MeleeFx.swing(at, Vector2.RIGHT, 100.0, Palette.MAGENTA, true))
 	check(crack >= 1, "a whip lash cracks at its tip (%d)" % crack)
-	var slam := await _particles(func() -> void: MeleeFx.swing(at, level.player.global_position, Vector2.RIGHT, 40.0, Palette.WARNING, &"crush", false))
-	check(slam >= 1, "a heavy swing kicks up dust (%d)" % slam)
+	_test_slam()
+	await _test_maul_breaks_floor()
 	var finish := await _particles(func() -> void: MeleeFx.finisher(at, Palette.CYAN))
 	check(finish >= 4 and finish <= 40, "the finisher adds a bounded burst (%d)" % finish)
 	# 實際揮擊：鞭子甩出去（沒有目標）也會有爆響。

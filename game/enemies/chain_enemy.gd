@@ -95,9 +95,14 @@ func _drive_creature(delta: float) -> void:
 	chain.position = params[0]
 	chain.rotation = params[1]
 	chain.facing = facing
-	chain.set_aim_point(_target_point())
+	chain.set_aim_point(_chain_target())
 	chain.animate(delta, _creature_state(), velocity)
 	_drive_strike()
+
+
+## 觸手指向哪裡（世界座標）。
+func _chain_target() -> Vector2:
+	return _target_point()
 
 
 func _move_speed() -> float:

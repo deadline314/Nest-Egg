@@ -2,7 +2,7 @@ class_name VfxAtlas
 extends RefCounted
 ## 特效用的柔邊貼圖圖集（程式生成，不需要美術檔）：一張圖裡 8 格，所有粒子共用同一張貼圖，所以整個粒子場是一次批次繪製。
 ## 格子：GLOW 光暈（柔邊圓）、PUFF_A／PUFF_B 煙團（雜訊邊緣，兩種形狀）、STREAK 火花拖尾（橫向膠囊，頭亮尾淡）、
-##       RING 衝擊環（細環加柔邊）、SHARD 碎片（不規則多邊形加亮邊）、FLARE 星芒（十字光芒）、EMBER 餘燼（小亮點加光暈）。
+##       RING 衝擊環（細環加柔邊）、SHARD 碎片（不規則多邊形加亮邊）、FLARE 迸開的尖芒（長短不一）、EMBER 餘燼（小亮點加光暈）。
 ## 每格 64×64，圖集 256×128。貼圖是白色加透明度，顏色由粒子的調色決定。
 
 enum Cell { GLOW, PUFF_A, PUFF_B, STREAK, RING, SHARD, FLARE, EMBER, BLOB_A, BLOB_B }
@@ -11,6 +11,9 @@ const CELL := 64
 const COLUMNS := 4
 ## 一朵雲團外圈有幾個圓。
 const BLOB_LOBES := 6
+## 迸開的尖芒：角度（弧度）與長度（格子半徑的倍數）。
+const FLARE_SPIKES: PackedVector2Array = [Vector2(0.15, 0.96), Vector2(0.72, 0.46), Vector2(1.5, 0.66), Vector2(2.05, 0.36), Vector2(2.95, 0.8),
+		Vector2(3.5, 0.42), Vector2(4.25, 0.58), Vector2(4.95, 0.9), Vector2(5.6, 0.5)]
 
 static var _texture: ImageTexture
 static var _noise: ImageTexture
@@ -150,15 +153,21 @@ static func _paint_shard(image: Image, cell: int) -> void:
 
 
 static func _paint_flare(image: Image, cell: int) -> void:
+	# 金屬碰撞迸開的一下：長短不一、角度不齊的尖芒從一個小亮點噴出去（NE-580，原本是正十字）。
 	var c := (CELL - 1) * 0.5
 	for y in CELL:
 		for x in CELL:
-			var dx := absf(x - c) / c
-			var dy := absf(y - c) / c
-			var d := Vector2(dx, dy).length()
-			var cross := maxf(exp(-pow(dy / 0.07, 2.0)) * (1.0 - dx), exp(-pow(dx / 0.07, 2.0)) * (1.0 - dy))
-			var core := pow(clampf(1.0 - d, 0.0, 1.0), 3.0)
-			_put(image, cell, x, y, clampf(cross * 0.9 + core, 0.0, 1.0))
+			var from_centre := Vector2(x - c, y - c) / c
+			var d := from_centre.length()
+			var a := pow(clampf(1.0 - d * 2.4, 0.0, 1.0), 1.5)
+			for spike: Vector2 in FLARE_SPIKES:
+				var way := Vector2.from_angle(spike.x)
+				var along := from_centre.dot(way)
+				if along <= 0.0 or along >= spike.y:
+					continue
+				var taper := 1.0 - along / spike.y
+				a = maxf(a, exp(-pow(way.cross(from_centre) / (0.075 * taper + 0.008), 2.0)) * pow(taper, 0.7))
+			_put(image, cell, x, y, a)
 
 
 static func _paint_ember(image: Image, cell: int) -> void:

@@ -7,6 +7,7 @@ extends Node2D
 ##   收縮波  寬度（pulse）與長度（stretch）沿鏈起伏，像蠕蟲一伸一縮；extend 整條伸縮（縮回、伸出）；
 ##   鞭擊    state＝lash 時，波的包絡由根部傳到尖端（先捲起蓄力、再甩出去）；aim_weight 讓自由觸手朝 set_aim 的方向指；
 ##   落腳    role＝leg 的觸手尖端是腳：離落腳點太遠就抬起、前伸、落地釘住，兩組交替；身體隨腳高起伏、落地震一下；
+##   餘勢    follow（hz 根部、tip_hz 尖端、damp）：每一節用彈簧追目標角度，越靠近尖端越重，甩完會多晃一下；沒寫就直接到位；
 ##   斷肢    每條觸手有自己的生命（damage_tentacle），打斷後整條飛出，步態變慢、身體變低；全部斷光露出核心（core_exposed）。
 ## 狀態之間的參數會平滑過渡。用法：setup("<id>")，每影格 animate(delta, 狀態名稱, 速度)。
 ## 資料有錯（缺貼圖、骨頭數不對、狀態不存在）時記錄具體位置並用安全的預設值，不會崩潰。
@@ -24,14 +25,19 @@ const IMPULSE_LIFE := 0.7
 const IMPULSE_WIDTH := 1.6
 ## 斷肢飛出的速度。
 const SEVER_SPEED := Vector2(110.0, -140.0)
+## 斷掉的觸手分成幾截落下。
+const SEVER_PIECES := 3
 const FLASH_TIME := 0.07
 const FLASH_GAIN := 0.9
 const DEFAULT_LIFE := 3
-const DEFAULT_STATE := {"amp": 0.15, "wavelength": 7.0, "speed": 1.6, "pulse": 0.05, "stretch": 0.02, "pulse_speed": 2.0, "curl": 0.0, "bob": 0.5, "duration": 0.8, "extend": 1.0, "aim_weight": 0.0, "swell": 0.0, "whip": 0.0, "swell_amp": 0.0, "swell_freq": 1.0}
+const DEFAULT_STATE := {"amp": 0.15, "wavelength": 7.0, "speed": 1.6, "pulse": 0.05, "stretch": 0.02, "pulse_speed": 2.0, "curl": 0.0, "bob": 0.5, "duration": 0.8, "extend": 1.0, "aim_weight": 0.0, "swell": 0.0, "whip": 0.0, "swell_amp": 0.0, "swell_freq": 1.0, "blend": BLEND_SPEED, "reach": 0.0}
 const DEFAULT_GAIT := {"stance": 0.0, "step_time": 0.3, "lift": 6.0, "trigger": 7.0, "lead": 0.5, "full_speed": 80.0, "dip": 1.2, "groups": 2, "wave": 0.0}
 ## 腿的姿勢：根部到腳的弦長上限比例（超過就必須換步）、碰不到時的最小腳步距離。
 const REACH_LIMIT := 0.96
 const DIP_RECOVER := 9.0
+## 放開的腿收回步態時，從現在的彎法接回落腳姿勢的時間（秒）；軟管最多能拉長成幾倍去搆落點。
+const HANDOFF_TIME := 0.24
+const MAX_REACH := 2.0
 
 var creature_id := ""
 var state: StringName = &"idle"
@@ -56,6 +62,7 @@ var _body_rest := Vector2.ZERO
 var _eye := Vector2.INF  # 眼睛在身體貼圖上的像素位置（資料 body.eye，可省略）
 var _body_scale_rest := Vector2.ONE
 var _body_size := Vector2.ZERO
+var _just_freed := false
 var _chains: Array[Dictionary] = []
 var _states: Dictionary = {}
 var _params: Dictionary = DEFAULT_STATE.duplicate()
@@ -66,6 +73,9 @@ var _pulse := 0.0
 var _time := 0.0
 var _segments := 8
 var _aim := 0.0
+var _aim_at := Vector2.DOWN
+var _follow := Vector3.ZERO  # 根部與尖端的頻率（弧度／秒）、阻尼比；x 是 0＝沒有餘勢
+var _delta := 0.0
 var _mean_angle := 0.0
 var _stance_now := 0.0
 var _dip := 0.0
@@ -93,6 +103,9 @@ func setup(id: String) -> bool:
 		RigLibrary.report_once("creature_idle:" + id, "[ChainCreature] %s 沒有 idle 狀態，使用預設參數" % (PATH % id))
 	_gait.merge(data.get("gait", {}), true)
 	_combat = data.get("combat", {})
+	var follow: Dictionary = data.get("follow", {})
+	if not follow.is_empty():
+		_follow = Vector3(clampf(float(follow.get("hz", 7.0)), 0.5, 12.0) * TAU, clampf(float(follow.get("tip_hz", 3.5)), 0.5, 12.0) * TAU, clampf(float(follow.get("damp", 0.35)), 0.1, 1.5))
 	_rig = Node2D.new()
 	_rig.name = "Rig"
 	add_child(_rig)
@@ -170,6 +183,13 @@ func _add_tentacle(entry: Dictionary, tex: Texture2D, defaults: Dictionary) -> v
 		parent.add_child(bone)
 		bones.append(bone)
 		parent = bone
+	var bend: Array[float] = []  # 一般陣列才是同一份，Packed 從字典拿出來再寫會每格複製
+	bend.resize(segments)
+	bend.fill(0.0)
+	bend[0] = angle
+	var bend_speed: Array[float] = []
+	bend_speed.resize(segments)
+	bend_speed.fill(0.0)
 	var geometry := ChainMesh.build_geometry(tex.get_size(), segments, width * s, seg_len, anchor, angle, bool(entry.get("mirror", false)))
 	var topology := ChainMesh.topology(segments)
 	var polygon := Polygon2D.new()
@@ -193,7 +213,7 @@ func _add_tentacle(entry: Dictionary, tex: Texture2D, defaults: Dictionary) -> v
 		"polygon": polygon, "tint": tint, "width": width * s, "anchor": anchor,
 		"life": life, "max_life": life, "flash": 0.0,
 		"leg": is_leg, "free": false, "foot_x": float(entry.get("foot", anchor.x)), "foot_planted": false,
-		"foot": FootGait.new(),
+		"foot": FootGait.new(), "bend": bend, "bend_speed": bend_speed, "handoff": 0.0,
 	})
 	(_chains[index]["foot"] as FootGait).group = int(entry.get("group", index % maxi(1, int(_gait["groups"]))))
 
@@ -213,6 +233,7 @@ func set_state(new_state: StringName) -> void:
 ## 自由觸手（含暫時放開步態的腿）指向的方向，世界座標的一個點。
 func set_aim_point(world_point: Vector2) -> void:
 	var local := _rig.to_local(world_point) if _rig != null else to_local(world_point)
+	_aim_at = local
 	_aim = ChainPose.heading_of(local.normalized()) if local.length() > 0.001 else 0.0
 
 
@@ -224,6 +245,7 @@ func animate(delta: float, new_state: StringName = &"", velocity := Vector2.ZERO
 	if new_state != &"":
 		set_state(new_state)
 	_time += delta
+	_delta = delta
 	state_time += delta
 	var target: Dictionary = DEFAULT_STATE.duplicate()
 	var found: Variant = _states.get(String(state), null)
@@ -231,9 +253,12 @@ func animate(delta: float, new_state: StringName = &"", velocity := Vector2.ZERO
 		target.merge(found as Dictionary, true)
 	elif not _states.is_empty():
 		RigLibrary.report_once("creature_state:%s:%s" % [creature_id, state], "[ChainCreature] %s 沒有狀態「%s」，改用預設參數" % [PATH % creature_id, state])
-	var blend := 1.0 - exp(-BLEND_SPEED * delta)
+	var blend := 1.0 - exp(-float(target["blend"]) * delta)
+	# 腿剛放開的那一格直接用這一招的參數：慢慢混進來的話會先往下伸直、插進地裡。連續靠每一節自己的彈簧。
+	var mix := 1.0 if _just_freed and _follow.x > 0.0 else blend
+	_just_freed = false
 	for key: String in target.keys():
-		_params[key] = lerpf(float(_params.get(key, target[key])), float(target[key]), blend)
+		_params[key] = lerpf(float(_params.get(key, target[key])), float(target[key]), mix)
 	_wave += delta * float(_params["speed"])
 	_pulse += delta * float(_params["pulse_speed"])
 	var lashing := state == &"lash" or float(target["whip"]) > 0.5
@@ -356,13 +381,20 @@ func _pose_leg(chain: Dictionary) -> void:
 	var pulse := float(_params["pulse"])
 	var wobble := float(_gait["wave"])
 	var previous_pulse := 1.0
+	var bend: Array[float] = chain["bend"]
+	var handoff := maxf(0.0, float(chain["handoff"]) - _delta / HANDOFF_TIME)
+	chain["handoff"] = handoff
 	for i in n:
 		var a := rotations[i]
 		if wobble > 0.0:
 			a += wobble * sin(TAU * float(i) / maxf(1.0, float(_params["wavelength"])) - _wave + float(chain["phase"])) * float(i) / float(n)
 		a += _impulse_bend(chain, i)
 		var bone := bones[i]
-		bone.rotation = a
+		if handoff > 0.0:
+			bone.rotation = lerp_angle(a, bend[i], smoothstep(0.0, 1.0, handoff))
+		else:
+			bone.rotation = a
+			bend[i] = a
 		var absolute := 1.0 + pulse * 0.5 * sin(TAU * float(i) / (float(_params["wavelength"]) * 0.7) - _pulse + float(chain["phase"]))
 		bone.scale = Vector2(absolute / previous_pulse, 1.0)
 		previous_pulse = absolute
@@ -381,7 +413,16 @@ func _pose_chain(chain: Dictionary, lashing: bool, progress: float) -> void:
 	var curl := float(_params["curl"])
 	var extend := float(_params["extend"])
 	var seg_len: float = chain["seg_len"]
-	var aim_offset := float(_params["aim_weight"]) * (_aim - _mean_angle)
+	var root := float(chain["angle"]) + float(_params["aim_weight"]) * (_aim - _mean_angle)
+	if bool(chain["leg"]):
+		# 放開的腿各自從自己的掛點指過去，搆不到就把軟管拉長。
+		var way := _aim_at - (chain["anchor"] as Vector2)
+		root = lerpf(float(chain["angle"]), ChainPose.heading_of(way), float(_params["aim_weight"]))
+		extend = lerpf(extend, clampf(way.length() / (seg_len * float(n)), 0.9, MAX_REACH), float(_params["reach"]))
+	var bend: Array[float] = chain["bend"]
+	var bend_speed: Array[float] = chain["bend_speed"]
+	var steps := maxi(1, ceili(_follow.x * _delta / 0.5))
+	var step := _delta / float(steps)
 	var previous_pulse := 1.0
 	for i in n:
 		var reach := float(i) / float(maxi(1, n - 1))
@@ -394,8 +435,17 @@ func _pose_chain(chain: Dictionary, lashing: bool, progress: float) -> void:
 			var bump := exp(-pow((float(i) - front) / 2.0, 2.0))
 			a += 0.5 * windup * (0.5 + reach) - 1.1 * bump * (0.4 + reach)
 		a += _impulse_bend(chain, i)
+		if i == 0:
+			a += root
+		if _follow.x > 0.0:
+			var stiff := lerpf(_follow.x, _follow.y, reach)
+			for _s in steps:
+				bend_speed[i] += (stiff * stiff * (a - bend[i]) - 2.0 * _follow.z * stiff * bend_speed[i]) * step
+				bend[i] += bend_speed[i] * step
+		else:
+			bend[i] = a
 		var bone := bones[i]
-		bone.rotation = (float(chain["angle"]) + aim_offset if i == 0 else 0.0) + a
+		bone.rotation = bend[i]
 		var absolute := 1.0 + pulse * sin(TAU * float(i) / (wavelength * 0.7) - _pulse + phase)
 		bone.scale = Vector2(absolute / previous_pulse, 1.0)  # 寬度起伏：子骨頭補償父骨頭的縮放，不會逐節累積
 		previous_pulse = absolute
@@ -473,6 +523,28 @@ func damage_tentacle(index: int, amount: int, impulse := Vector2.ZERO) -> bool:
 	return false
 
 
+## 斷掉的觸手照當下彎著的樣子斷成幾截掉下去，躺在地上，不沉進地板。skin 是靜止時貼圖到骨架的換算。
+func _drop_pieces(bones: Array[Bone2D], polygon: Polygon2D, skin: Transform2D, speed: Vector2) -> void:
+	var size := polygon.texture.get_size()
+	var piece := Vector2(size.x, size.y / SEVER_PIECES)
+	var rest := Transform2D.IDENTITY
+	var rests: Array[Transform2D] = []
+	for bone in bones:
+		rest *= bone.rest
+		rests.append(rest)
+	for i in SEVER_PIECES:
+		var at := mini(floori((i + 0.5) / SEVER_PIECES * bones.size()), bones.size() - 1)
+		var middle := Transform2D(0.0, Vector2(size.x * 0.5, piece.y * (i + 0.5)))
+		var debris := RigDebris.spawn(polygon.texture, bones[at].global_transform * rests[at].affine_inverse() * skin * middle, piece * -0.5,
+				speed * randf_range(0.7, 1.3), polygon.self_modulate, 1.0, -1.0, polygon.light_mask, Rect2(Vector2(0.0, piece.y * i), piece))
+		if debris == null:
+			return
+		if Fx.add_world_node(debris):
+			debris.lie_flat(true)
+		else:
+			debris.cancel()
+
+
 ## 打斷第 index 條觸手：整條離開身體飛出去（用脫落零件的物件池，場上已滿就只消失），之後不再擺動。
 ## impulse 是飛出的方向（世界座標，會被正規化）。回傳 false 代表這條已經斷了或編號不存在。
 func sever(index: int, impulse := Vector2.ZERO) -> bool:
@@ -492,12 +564,9 @@ func sever(index: int, impulse := Vector2.ZERO) -> bool:
 		var last := (rows - 1) * ChainMesh.COLUMNS
 		var y_axis := (verts[last] - verts[0]) / (uvs[last].y - uvs[0].y)
 		var origin: Vector2 = verts[0] - x_axis * uvs[0].x - y_axis * uvs[0].y
-		var root: Bone2D = (chain["bones"] as Array[Bone2D])[0]
-		var source := root.global_transform * root.rest.affine_inverse() * Transform2D(x_axis, y_axis, origin)
+		var skin := Transform2D(x_axis, y_axis, origin)
 		var dir := impulse.normalized() if impulse != Vector2.ZERO else Vector2.RIGHT
-		var debris := RigDebris.spawn(tex, source, Vector2.ZERO, Vector2(dir.x * SEVER_SPEED.x, SEVER_SPEED.y) * randf_range(0.8, 1.2), polygon.self_modulate, 1.0, -1.0, polygon.light_mask)
-		if debris != null and not Fx.add_world_node(debris):
-			debris.cancel()
+		_drop_pieces(chain["bones"], polygon, skin, Vector2(dir.x * SEVER_SPEED.x, SEVER_SPEED.y))
 	tentacle_severed.emit(index)
 	if alive_tentacles() == 0 and not _exposed:
 		_exposed = true
@@ -513,6 +582,9 @@ func set_free(index: int, free: bool) -> void:
 	if bool(chain["free"]) != free:
 		chain["free"] = free
 		chain["foot_planted"] = false
+		_just_freed = _just_freed or free
+		(chain["bend_speed"] as Array[float]).fill(0.0)
+		chain["handoff"] = 0.0 if free else 1.0
 
 
 ## 全部的腿都放開步態（死亡：觸手失去張力軟下去）。

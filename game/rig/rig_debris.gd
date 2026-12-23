@@ -21,11 +21,12 @@ var _floor_y := INF
 var _sprite: Sprite2D
 var _live := false
 var _lies_flat := false
+var _tumbling := false
 var _light_material: ShaderMaterial
 
 
-## 取得一片脫落零件（從池子拿，沒有才新建）；場上已滿時回傳 null。
-static func spawn(texture: Texture2D, source: Transform2D, offset: Vector2, velocity: Vector2, tint := Color.WHITE, fill := 1.0, cap := -1.0, source_light_mask := 1) -> RigDebris:
+## 取得一片脫落零件（從池子拿，沒有才新建）；場上已滿時回傳 null。region 是只用貼圖的哪一塊，不給就是整張。
+static func spawn(texture: Texture2D, source: Transform2D, offset: Vector2, velocity: Vector2, tint := Color.WHITE, fill := 1.0, cap := -1.0, source_light_mask := 1, region := Rect2()) -> RigDebris:
 	if _active >= MAX_ACTIVE:
 		return null
 	var debris: RigDebris = null
@@ -35,11 +36,11 @@ static func spawn(texture: Texture2D, source: Transform2D, offset: Vector2, velo
 			debris = candidate
 	if debris == null:
 		debris = RigDebris.new()
-	debris.setup(texture, source, offset, velocity, tint, fill, cap, source_light_mask)
+	debris.setup(texture, source, offset, velocity, tint, fill, cap, source_light_mask, region)
 	return debris
 
 
-func setup(texture: Texture2D, source: Transform2D, offset: Vector2, velocity: Vector2, tint := Color.WHITE, fill := 1.0, cap := -1.0, source_light_mask := 1) -> void:
+func setup(texture: Texture2D, source: Transform2D, offset: Vector2, velocity: Vector2, tint := Color.WHITE, fill := 1.0, cap := -1.0, source_light_mask := 1, region := Rect2()) -> void:
 	transform = source
 	_velocity = velocity
 	_spin = randf_range(-12.0, 12.0)
@@ -52,6 +53,8 @@ func setup(texture: Texture2D, source: Transform2D, offset: Vector2, velocity: V
 		add_child(_sprite)
 	_sprite.texture = texture
 	_sprite.offset = offset
+	_sprite.region_enabled = region.has_area()
+	_sprite.region_rect = region
 	_sprite.self_modulate = tint
 	_sprite.light_mask = source_light_mask
 	# Keep a stable base-light response, not the source's transient flash/dissolve.
@@ -67,6 +70,7 @@ func setup(texture: Texture2D, source: Transform2D, offset: Vector2, velocity: V
 		_sprite.material = null
 	set_physics_process(true)
 	_lies_flat = false
+	_tumbling = false
 	_live = true
 	_active += 1
 
@@ -90,10 +94,11 @@ func _physics_process(delta: float) -> void:
 	_age += delta
 	_velocity.y += GRAVITY * delta
 	global_position += _velocity * delta
-	rotation = rotate_toward(rotation, _flat_angle(), FLAT_TURN * delta) if _lies_flat else rotation + _spin * delta
+	rotation = rotate_toward(rotation, _flat_angle(), FLAT_TURN * delta) if _lies_flat and not _tumbling else rotation + _spin * delta
 	var floor_y := _floor_y - (_reach_down() if _lies_flat else 0.0)
 	if global_position.y > floor_y and _velocity.y > 0.0:
 		global_position.y = floor_y
+		_tumbling = false
 		_velocity = Vector2(_velocity.x * 0.6, -_velocity.y * FLOOR_BOUNCE)
 		_spin *= 0.5
 	modulate.a = clampf((LIFETIME - _age) / 0.4, 0.0, 1.0)
@@ -101,13 +106,14 @@ func _physics_process(delta: float) -> void:
 		_recycle()
 
 
-## 大片的東西（盾牌）不亂轉：邊掉邊轉到長邊貼地，並且用最低的一角碰地，不沉進地板。
-func lie_flat() -> void:
+## 大片的東西（盾牌）不亂轉：邊掉邊轉到長邊貼地，並且用最低的一角碰地，不沉進地板。tumble_first 是在空中照樣翻滾，碰到地才躺平。
+func lie_flat(tumble_first := false) -> void:
 	_lies_flat = true
+	_tumbling = tumble_first
 
 
 func _flat_angle() -> float:
-	var size := _sprite.texture.get_size() * scale.abs()
+	var size := _sprite.get_rect().size * scale.abs()
 	var quarter := PI * 0.5 if size.y > size.x else 0.0
 	return quarter + PI * roundf((rotation - quarter) / PI)
 

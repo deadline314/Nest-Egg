@@ -23,6 +23,9 @@ const DASH_LINK_LEAD := 0.08
 const DASH_LINK_WINDOW := 0.12
 ## 下墜招式（plunge）最多舉著武器落多久；掉進深處時到了就直接出手。
 const PLUNGE_MAX_SECONDS := 1.2
+## 錘頭離地多近算砸到地面（像素），以及裂開的範圍（半寬）。
+const GROUND_CONTACT := 7.0
+const GROUND_RADIUS := 26.0
 
 var host: Player
 var commands: MeleeCommandInput
@@ -65,6 +68,7 @@ var _contact_previous := 0.0
 var _contact_current := 0.0
 var _sustain_contact_pending := false
 var _manual_contact_pending := false
+var _ground_struck := false
 var _in_contact_window := false
 var _recovery_pending := false
 var _recovery_pose_from := POSE_RECOVERY_FROM
@@ -490,8 +494,8 @@ func _strike() -> void:
 		host.velocity.y = minf(host.velocity.y, -float(def["lift"]))
 	if host._visual != null:
 		host._visual.notify_melee_swing(def.get("trail", {}), host.facing, direction(def))
-	MeleeFx.swing(_chest(), host.global_position, direction(def), float(def["range"]), color_of(def),
-			StringName(str(def["impact_fx"])), str((def["trail"] as Dictionary).get("style", "arc")) == "lash")
+	_ground_struck = false
+	MeleeFx.swing(_chest(), direction(def), float(def["range"]), color_of(def), str((def["trail"] as Dictionary).get("style", "arc")) == "lash")
 	_advance_hit_windows(-1.0)
 	_swing_sound_pending = true
 	if not _uses_visible_contact():
@@ -595,10 +599,20 @@ func after_visible_pose() -> void:
 		hit_pass()
 	if phase == Phase.ACTIVE and time >= float(attack["active"]):
 		_finish_swing_sound()
+	if phase == Phase.ACTIVE and not _ground_struck and str(attack["impact_fx"]) == "crush" and _uses_visible_contact():
+		_strike_ground()
 
 	if _recovery_pending and phase == Phase.ACTIVE:
 		_recovery_pending = false
 		_enter_recovery()
+
+
+## 重武器的頭真的碰到地面的那一格，地面才裂開；掄過半空的招式不會。一招一次。
+func _strike_ground() -> void:
+	var head := host._visual.melee_held().tip_point()
+	if host.is_on_floor() and head.y >= host.global_position.y - GROUND_CONTACT:
+		_ground_struck = true
+		SlamFx.land(Vector2(head.x, host.global_position.y), GROUND_RADIUS)
 
 
 ## A sustained loop can be released at any point in its stroke. Continue from

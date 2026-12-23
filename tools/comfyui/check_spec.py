@@ -39,6 +39,9 @@ def check(recipe: dict, spec: dict, need_joints: bool) -> tuple[list[str], list[
         err("spec.id", f"is '{spec['id']}' but the recipe id is '{recipe['id']}'")
     if "armor_debris" in spec and type(spec["armor_debris"]) is not bool:
         err("spec.armor_debris", "must be a boolean")
+    cap_scale = spec.get("light_cap_scale", 1.0)
+    if type(cap_scale) not in (int, float) or not 0.2 <= cap_scale <= 1.0:
+        err("spec.light_cap_scale", "must be a number from 0.2 to 1.0")
     if "preserve_source_alpha" in spec and type(spec["preserve_source_alpha"]) is not bool:
         err("spec.preserve_source_alpha", "must be a boolean")
     joints = spec["joints"]

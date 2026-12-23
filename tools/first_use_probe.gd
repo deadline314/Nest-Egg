@@ -56,7 +56,7 @@ func _run() -> void:
 		["rifle shot and hit", func() -> void: _fire("rifle")],
 		["spread shot", func() -> void: _fire("spread")],
 		["explosion", func() -> void: Fx.explosion(at.call(130.0, -10.0), 48.0, 0, Combat.Team.PLAYER, &"first_use_probe")],
-		["shock ring", func() -> void: Fx.shock(at.call(60.0, -30.0))],
+		["pushed air", func() -> void: Fx.shock(at.call(60.0, -30.0))],
 		["lightning", func() -> void: Fx.lightning(at.call(60.0, -30.0))],
 		["smoke and fire", func() -> void:
 			Fx.smoke(at.call(60.0, -20.0))

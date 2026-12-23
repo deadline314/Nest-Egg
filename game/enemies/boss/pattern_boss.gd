@@ -741,7 +741,7 @@ func _plan_pounce() -> void:
 func _pounce_land() -> void:
 	velocity.x = 0.0
 	Feel.play(&"boss_land")
-	Fx.dust(global_position, 12, 120.0)
+	SlamFx.land(global_position, data.body_size.x)
 	Sfx.play(&"explosion", -6.0)
 	var spec := _projectile(str(_params().get("projectile", "boss_shockwave")))
 	for side: float in [-1.0, 1.0]:
@@ -769,7 +769,7 @@ func _slam_tick() -> void:
 				int(_param("damage", 2)) + int(current_phase().get("damage_bonus", 0)),
 				StringName(str(_params().get("source", "%s_slam" % data.id))), _param("knockback", 160.0))
 		Feel.shake_strength(_param("shake", 4.0), 0.2)
-		Fx.dust(global_position + Vector2(facing * (data.body_size.x * 0.5 + _param("reach", 40.0) * 0.6), 0), 10, 110.0)
+		SlamFx.land(global_position + Vector2(facing * (data.body_size.x * 0.5 + _param("reach", 40.0) * 0.6), 0), _param("reach", 40.0) * 0.6)
 		Sfx.play(&"explosion_small", -8.0)
 	# 往前踏只到貼近玩家為止：不踩進玩家身上（身體接觸不是這一招的判定，沒有預兆的傷害不算數）。
 	var target := _target()

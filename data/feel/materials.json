@@ -18,7 +18,7 @@
  "impacts": {
   "default": "impact_bullet",
   "styles": {"round": "impact_bullet", "rifle": "impact_bullet", "compact": "impact_bullet", "shell": "impact_bullet", "pellet": "impact_pellet",
-             "energy": "impact_laser", "wave": "impact_laser", "rail": "impact_rail", "grenade": "", "organic": "", "paper": ""}
+             "energy": "impact_laser", "wave": "impact_laser", "quake": "", "rail": "impact_rail", "grenade": "", "organic": "", "paper": ""}
  },
  "ricochet": {"sparks": {"count": 9, "speed": 400, "life": 0.24, "color": "#ffe0ac"}, "flare": 12, "sound": "ricochet"},
  "weak": {"sparks": {"count": 6, "speed": 300, "life": 0.3, "color": "#ffffff"}, "flare": 20, "sound": "hit_weak"},

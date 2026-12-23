@@ -199,7 +199,7 @@ func _show_telegraph() -> void:
 	# 點火時只有噴口一小段火苗；噴射時火焰的長度與高度就是會燒到的範圍。
 	var burning := fsm.is_in(&"burn")
 	var origin := _muzzle()
-	telegraph_fx().flame(origin, origin + Vector2(facing * flame_length, 0.0), 0.99 if burning else 0.6, FLAME_HEIGHT * (0.62 if burning else 0.3))
+	telegraph_fx().flame(origin, origin + Vector2(facing * flame_length, 0.0), 0.99 if burning else 0.6, FLAME_HEIGHT * (0.66 if burning else 0.3))
 
 
 func _draw_body(color: Color) -> void:

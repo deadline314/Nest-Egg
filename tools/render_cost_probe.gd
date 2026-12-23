@@ -17,7 +17,7 @@ const KINDS := {
 	"light_shafts": ["LightShaft"], "key_light": ["KeyLight"], "fog": ["FogLayer"], "rain": ["RainLayer"], "wet_ground": ["WetGround"],
 	"window_rain": ["WindowRain"], "near_foreground": ["NearForeground"], "foreground": ["ForegroundLayer"], "ground_section": ["GroundSection"],
 	"contact_shadows": ["ContactShadow", "PropGrounding"], "characters": ["Player", "Enemy", "NpcActor", "Npc"], "hud": ["Hud"],
-	"gunfire": ["SpriteField", "ParticleField", "ArcField", "ShockRing", "Projectile"], "telegraphs": ["TelegraphFx"],
+	"gunfire": ["SpriteField", "ParticleField", "ArcField", "Projectile"], "telegraphs": ["TelegraphFx"],
 }
 const SPECIAL: Array[String] = ["glow", "post", "lights", "light_shadows", "normal_maps", "wall_shadows"]
 ## 切換之後先丟掉幾格（GPU 時間晚兩三格才回報）、每一段量幾格。

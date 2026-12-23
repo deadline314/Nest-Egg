@@ -112,7 +112,14 @@ func _draw_blade() -> void:
 	var forearm := rig.bone(&"arm_front_lower")
 	if hand == null or forearm == null:
 		return
-	GearArt.draw(self, _gear(), to_local(hand.global_position), (hand.global_position - forearm.global_position).angle(), facing < 0)
+	var at := to_local(hand.global_position)
+	var angle := (hand.global_position - forearm.global_position).angle()
+	if _dying:
+		# 倒下時刀尖碰到地就順著地面躺，不插進地板。
+		var lowest := asin(clampf(-at.y / maxf(1.0, GearArt.length(_gear())), 0.0, 1.0))
+		if sin(angle) > sin(lowest):
+			angle = lowest if cos(angle) >= 0.0 else PI - lowest
+	GearArt.draw(self, _gear(), at, angle, facing < 0)
 
 
 ## 手上拿的武器：資料的 hand_gear，沒寫就是刀。

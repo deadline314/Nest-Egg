@@ -15,7 +15,6 @@ const THREAT_INTERVAL := 0.15
 ## 舉起、放低武器的聲音：和自己的腳步差不多大。
 const READY_VOLUME := -18.0
 const SKIN_ID := "rin"
-const FINISHER_FLASH_TIME := 0.2
 ## 擠壓伸展回彈速度（越大回彈越快）。
 const SQUASH_RECOVERY := 14.0
 ## 整個節點的擠壓伸展只留下原本幅度的這個比例：起跳的伸展、落地的緩衝改由骨架動作（蹬地、膝蓋與骨盆吸收）負責，貼圖不再明顯變形。
@@ -123,7 +122,6 @@ var _blade_light: BladeLight
 var _melee_hum: MeleeHum
 ## 槍管的熱度：停火後槍口飄煙。
 var _heat := MuzzleHeat.new()
-var _finisher_flash := 0.0
 var _fx: TelegraphFx
 var _parry_flash := 0.0
 var _guard_break_pose_left := 0.0
@@ -482,10 +480,6 @@ func begin_materialize() -> void:
 	_parry_pose_left = 0.0
 	_absorption_pose_left = 0.0
 	_materialize_left = MATERIALIZE_TIME
-
-
-func notify_finisher() -> void:
-	_finisher_flash = FINISHER_FLASH_TIME
 
 
 ## 開始撥號：先收起手上的武器（空手），動作進行到拿起話筒時換成話筒。
@@ -871,7 +865,6 @@ func _process(delta: float) -> void:
 		_trails[i]["age"] = float(_trails[i]["age"]) + delta
 		if float(_trails[i]["age"]) >= float((_trails[i]["trail"] as Dictionary).get("life", 0.1)):
 			_trails.remove_at(i)
-	_finisher_flash = maxf(0.0, _finisher_flash - delta)
 	_parry_flash = maxf(0.0, _parry_flash - delta)
 	_block_flash = maxf(0.0, _block_flash - delta)
 	_shield.parts = player.guard_stats.parts
@@ -1060,9 +1053,6 @@ func _show_effects() -> void:
 		# 擋下來的那一點反光；完美格擋更大、偏青。
 		var perfect := _parry_flash > 0.0
 		_combat_fx().glint(to_global(_shield.impact_position), struck * Settings.flash_scale(), Palette.CYAN if perfect else Palette.WHITE, 24.0 if perfect else 15.0)
-	if _finisher_flash > 0.0:
-		var t := _finisher_flash / FINISHER_FLASH_TIME
-		_combat_fx().ring(center, 30.0 * (1.5 - t), t)
 	if _materialize_left > 0.0:
 		_show_materialize(_materialize_left / MATERIALIZE_TIME)
 

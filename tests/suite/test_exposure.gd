@@ -93,6 +93,13 @@ func _test_budget_model() -> void:
 		previous = energy
 	check(LightKit.player_light_for(0.3, 3.0) <= LightKit.player_light_for(0.3, 1.0), "a stronger character fill also dims the player light")
 	check(LightKit.capped_flash_energy(3.0, true) == LightKit.NEAR_CHARACTER_FLASH_CAP, "a flash on top of the player is capped")
+	var player := Node2D.new()
+	player.add_to_group(&"player")
+	runner.add_child(player)
+	Fx.flash_light(player.global_position, Color.RED, 70.0, 3.0, 0.5)
+	Fx.flash_light(player.global_position, Color.ORANGE, 80.0, 3.0, 0.5)
+	check(Fx._lit_around(player.global_position, 80.0, -1) <= LightKit.NEAR_CHARACTER_FLASH_CAP + 0.21, "flashes that overlap on the player share one cap (%.2f)" % Fx._lit_around(player.global_position, 80.0, -1))
+	player.free()
 	check(LightKit.capped_flash_energy(3.0, false) == 3.0 and LightKit.capped_flash_energy(0.8, true) == 0.8, "far flashes and gentle flashes are untouched")
 
 

@@ -6,7 +6,7 @@ extends RefCounted
 const FRAMES := 4
 ## 關卡一開始看不到、戰鬥中才出現的著色器。場景自己的著色器進關卡時就會畫到，不用列。
 const COMBAT_SHADERS: Array[String] = [
-	"res://art/shaders/character_light.gdshader", "res://art/shaders/dissolve.gdshader", "res://art/shaders/shock_ring.gdshader",
+	"res://art/shaders/character_light.gdshader", "res://art/shaders/dissolve.gdshader",
 	"res://game/player/dash_silhouette.gdshader", "res://game/creature/worm_belly.gdshader",
 ]
 

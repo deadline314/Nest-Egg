@@ -124,6 +124,8 @@ var _armor_ratio := 1.0
 enum OuterLayer { FOLLOWS, WORN, OFF }
 var _outer_layer := OuterLayer.FOLLOWS
 var _armor_debris := true
+## 外觀資料 light_cap_scale：單盞光的亮度上限再乘這個倍率。白色裝甲用，免得槍光與燈疊起來整片發白。
+var _light_cap_scale := 1.0
 var _weapon_root: Node2D
 var _weapon_sprite: Sprite2D
 var _weapon_glow: Sprite2D
@@ -154,6 +156,12 @@ func setup(p_skin_id: String, animator_kind := "") -> bool:
 		_armor_debris = debris_setting
 	else:
 		push_warning("[CharacterRig] %s/armor_debris must be a boolean; using true" % skin_id)
+	var cap_scale: Variant = skin.get("light_cap_scale", 1.0)
+	_light_cap_scale = 1.0
+	if (cap_scale is float or cap_scale is int) and is_finite(float(cap_scale)) and float(cap_scale) >= 0.2 and float(cap_scale) <= 1.0:
+		_light_cap_scale = float(cap_scale)
+	else:
+		push_warning("[CharacterRig] %s/light_cap_scale must be 0.2 to 1.0; using 1.0" % skin_id)
 	var skeleton_def := RigLibrary.load_json(str(skin.get("rig", "")))
 	if skeleton_def.is_empty():
 		return false
@@ -934,6 +942,7 @@ func _attachment_color(item: CanvasItem, tint: Color, fill: float) -> Color:
 
 ## 套用單盞光的亮度上限（亮場景小、暗場景大，見 LightKit.character_light_cap_for）。
 func _apply_light_cap(cap: float) -> void:
+	cap *= _light_cap_scale
 	if is_equal_approx(cap, _light_cap):
 		return
 	_light_cap = cap
@@ -2290,8 +2299,10 @@ func _spawn_debris(part: CanvasItem) -> void:
 		var offset: Vector2 = (part as RigPartMesh).pivot_offset if part is RigPartMesh else (part as Sprite2D).offset
 		var texture: Texture2D = (part as RigPartMesh).texture if part is RigPartMesh else (part as Sprite2D).texture
 		var debris := RigDebris.spawn(texture, _part_transform(part), offset, Vector2(BREAK_IMPULSE.x * -facing * randf_range(0.6, 1.2), BREAK_IMPULSE.y * randf_range(0.8, 1.2)), part.self_modulate, _fill, _light_cap, part.light_mask)
-		if debris != null and not Fx.add_world_node(debris):
-			debris.cancel()
+		if debris != null:
+			debris.lie_flat(true)  # 落地後平躺，不繞著關節轉進地板
+			if not Fx.add_world_node(debris):
+				debris.cancel()
 		Fx.burst(_part_transform(part).origin, Palette.ARMOR, 6, 120.0, 0.3)
 	else:
 		Fx.cloth_tear(_cloth_debris_origin(part), facing)

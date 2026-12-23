@@ -82,6 +82,79 @@ def cut_scar(image: Image.Image, cut: dict) -> Image.Image:
     return premultiplied(a * alpha[..., None], alpha)
 
 
+def rupture(seed: int) -> Image.Image:
+    """Floor heaved up from below a blow, seen from the side: thick blocks leaning away from the middle, the worn floor pale on
+    top and rough broken stone in front, crumbs between them. The bottom edge is the floor line."""
+    rng = np.random.default_rng(900 + seed)
+    s, w, h = 8, 140, 34
+    big = (h * s, w * s)
+
+    def octave(cell: int) -> np.ndarray:
+        coarse = rng.random((max(2, big[0] // cell), max(2, big[1] // cell))).astype(np.float32)
+        return np.asarray(Image.fromarray(coarse).resize((big[1], big[0]), Image.BICUBIC))
+
+    height = octave(40) + octave(18) * 0.55 + octave(8) * 0.35 + octave(4) * 0.16
+    lit = np.clip(0.5 + (np.roll(height, -3, 0) - height) * 1.3, 0, 1)
+    stones = ndimage.gaussian_filter((octave(10) > 0.78).astype(np.float32), 1.5)
+    worn = 0.85 + 0.3 * octave(6)
+    down = (np.arange(big[0]) / big[0])[:, None]
+    rgb = np.zeros(big + (3,), np.float32)
+    alpha = np.zeros(big, np.float32)
+
+    def mask(points: np.ndarray, blur: float) -> np.ndarray:
+        im = Image.new("L", (big[1], big[0]))
+        ImageDraw.Draw(im).polygon([(float(x) * s, float(y) * s) for x, y in points], fill=255)
+        return np.asarray(im.filter(ImageFilter.GaussianBlur(blur))).astype(np.float32) / 255
+
+    def rim(m: np.ndarray, size: int) -> np.ndarray:
+        return np.clip(m - ndimage.minimum_filter(m, size), 0, 1)
+
+    def paint(m: np.ndarray, value: np.ndarray) -> None:
+        rgb[:] = rgb * (1 - m[..., None]) + np.clip(value, 0, 1)[..., None] * np.array([1, 0.975, 0.94], np.float32) * m[..., None]
+        alpha[:] = np.maximum(alpha, m)
+
+    def rough(points: np.ndarray, amount: float) -> np.ndarray:
+        out = []
+        for a, b in zip(points, np.roll(points, -1, 0)):
+            d = b - a
+            length = max(float(np.hypot(*d)), 1e-3)
+            steps = max(1, int(length / 2.2))
+            out += [a + d * t / steps + np.array([-d[1], d[0]]) / length * (rng.uniform(-amount, amount) if t else 0) for t in range(steps)]
+        return np.array(out)
+
+    def block(x: float, size: float, lean: float, tone: float) -> None:
+        half, top = size * rng.uniform(0.75, 1.05), size * rng.uniform(0.62, 0.85)
+        c, k = np.cos(lean), np.sin(lean)
+        at = lambda u, v: np.array([x + u * c + v * k, h + 1.5 + u * k - v * c])
+        crown = [at(-half * rng.uniform(0.84, 1.0), top * rng.uniform(0.8, 1.0)), at(-half * 0.3, top), at(half * 0.6, top * rng.uniform(0.95, 1.05)),
+                 at(half * rng.uniform(0.84, 1.04), top * rng.uniform(0.7, 0.95))]
+        body = mask(rough(np.array([at(-half, -top * 0.9), *crown, at(half * rng.uniform(0.76, 1.0), top * 0.1), at(half * 0.6, -top * 0.9)]), size * 0.05), 1.6)
+        paint(body, (tone * (0.45 + 0.85 * lit) + stones * 0.1) * (1.12 - 0.55 * down) * (1 - rim(body, 9) * 0.75))
+        under = np.array([-k, c]) * top * 0.2
+        face = mask(rough(np.array(crown + [p + under for p in crown[::-1]]), size * 0.03), 1.2) * body
+        paint(face * 0.96, (0.6 + 0.12 * c) * worn * (1 - rim(face, 5) * 0.45))
+
+    mid = w * rng.uniform(0.46, 0.54)
+    blocks = []
+    for side in (-1, 1):
+        x = rng.uniform(9, 13)
+        for low, high, lean_from, lean_to in ((17, 22, 34, 52), (12, 16, 20, 36), (8, 12, 8, 24), (5, 8, -10, 14)):
+            size = rng.uniform(low, high)
+            blocks.append((mid + side * x, size, -side * np.deg2rad(rng.uniform(lean_from, lean_to))))
+            x += size * rng.uniform(0.7, 0.95) + 2.5
+    for x, size, lean in sorted(blocks, key=lambda b: -b[1] * rng.uniform(0.8, 1.2)):
+        block(x, size, lean, rng.uniform(0.4, 0.52))
+    for _ in range(16):
+        far = rng.normal(0, 34)
+        size = rng.uniform(1.4, 4.4) * (1 - min(0.6, abs(far) / 110))
+        angles = np.sort(rng.uniform(0, 2 * np.pi, 7))
+        r = size * rng.uniform(0.7, 1, 7)
+        crumb = mask(np.stack([np.clip(mid + far, 7, w - 7) + r * np.cos(angles) * 1.3, h - size * 0.4 + r * np.sin(angles) * 0.85], 1), 1.2)
+        paint(crumb, rng.uniform(0.34, 0.5) * (0.6 + 0.8 * lit) * (1 - rim(crumb, 7) * 0.6) + np.clip(crumb - np.roll(crumb, 7, 0), 0, 1) * 0.35)
+    alpha *= np.clip(np.minimum(np.arange(big[1]), np.arange(big[1])[::-1]) / (4 * s), 0, 1)[None, :]
+    return shrink(premultiplied(rgb * alpha[..., None], alpha), (w, h))
+
+
 def casing(kind: str) -> Image.Image:
     """A spent case lying along +x, mouth on the right."""
     scale = 4
@@ -330,9 +403,9 @@ def solid_rounds() -> Image.Image:
 
 
 def soft_rounds() -> Image.Image:
-    """The projectiles that are not metal: a gob of spit, a sheet of paper and a wall of pushed air. White or pale, tinted by the game."""
+    """The projectiles that are not metal: a gob of spit and a sheet of paper. White or pale, tinted by the game."""
     s, w, h = 4, 96, 64
-    sheet = Image.new("RGBA", (w, h * 3))
+    sheet = Image.new("RGBA", (w, h * 2))
     y, x = np.mgrid[0:h * s, 0:w * s] / s
     # spit: a few blobs melting together, with a wet highlight
     field = np.zeros_like(x)
@@ -357,15 +430,6 @@ def soft_rounds() -> Image.Image:
     a = np.asarray(im).astype(np.float32) / 255
     a[..., :3] *= (0.86 + 0.2 * noise(w * s, h * s, 26, 16, 71))[..., None]
     sheet.paste(Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8), "RGBA").resize((w, h), Image.LANCZOS), (0, h))
-    # pushed air: a thin bright front with dust torn off behind it
-    r = np.hypot((x - 30) / 1.0, (y - 32) / 0.78)
-    angle = np.arctan2(y - 32, x - 30)
-    front = np.exp(-((r - 36) / 1.6) ** 2)
-    dust = noise(w * s, h * s, 16, 5, 72) ** 2.2 * 1.8
-    behind = np.clip((r - 8) / 28, 0, 1) ** 2.4 * (r < 36) * dust
-    alpha = np.clip(front * (0.55 + dust * 0.6) + behind, 0, 1) * np.clip((1.12 - np.abs(angle)) * 3, 0, 1)
-    pale = np.clip(0.72 + front * 0.4, 0, 1)
-    sheet.paste(Image.fromarray((np.dstack([pale, pale, pale, alpha]) * 255).astype(np.uint8), "RGBA").resize((w, h), Image.LANCZOS), (0, h * 2))
     return sheet
 
 
@@ -400,6 +464,7 @@ def main() -> None:
     cells += [(name + "_cold", cold(image), anchor) for name, image, anchor in cells if name == "blast_fire"]
     cells += [("wake", ion_wake(), (0.5, 0.5))]
     cells += [("chip", chip(i), (0.5, 0.5)) for i in range(4)]
+    cells += [("rupture", rupture(i), (0.5, 0.5)) for i in range(4)]
     atlas, table = pack(cells)
     target = ROOT / "art/vfx/gunfire"
     target.mkdir(parents=True, exist_ok=True)

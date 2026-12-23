@@ -2,6 +2,16 @@
 extends RefCounted
 
 
+## 白色裝甲的單盞光上限比別人低，槍光打在上面不會整片發白。
+static func pale_armor(s: TestSuite) -> void:
+	var rig := CharacterRig.new()
+	s.runner.add_child(rig)
+	rig.setup("warden")
+	rig._apply_light_cap(0.8)
+	s.check(rig._light_cap_scale < 1.0 and is_equal_approx(rig._light_cap, 0.8 * rig._light_cap_scale), "lighting: pale armor takes less from each light (%.2f)" % rig._light_cap)
+	rig.queue_free()
+
+
 static func rig_attachments(s: TestSuite) -> void:
 	var rig := CharacterRig.new()
 	s.runner.add_child(rig)

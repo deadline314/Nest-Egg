@@ -170,7 +170,7 @@ func _leap_tick(_delta: float) -> void:
 func _land() -> void:
 	velocity.x = 0.0
 	Feel.play(&"boss_land")
-	Fx.dust(global_position, 12, 120.0)
+	SlamFx.land(global_position, data.body_size.x)
 	Sfx.play(&"explosion", -6.0)
 	var shockwave := data.find_projectile(&"boss_shockwave")
 	var origin := global_position + Vector2(0, -6)

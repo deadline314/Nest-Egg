@@ -33,9 +33,14 @@ const STRINGER_COLOR := Color("4a3b33")
 const TRUSS_COLOR := Color("262b33")
 const RUST_COLOR := Color(0.55, 0.3, 0.16, 0.6)
 const HOLE_COLOR := Color("161a20")
-const CRACK_COLOR := Color(1.0, 0.62, 0.25)
-## 預警中那一片走道面的底色：往鏽橘偏，遠看也分得出是哪一片。
-const WARN_DECK := Color("4a3324")
+## 裂開的缺口露出底下的黑，斷口是剛撕開、還沒生鏽的亮鐵。
+const GAP_COLOR := Color("07080b")
+const TORN_COLOR := Color("b9a48c")
+## 要掉的那一片：中間裂開、兩半往斷口沉下去（像素與弧度），鐵屑一路從裂縫往下掉（每幾秒一把）。
+const SAG_PIXELS := 5.0
+const SAG_ANGLE := 0.16
+const CRUMB_EVERY := 0.09
+const FLAKES := {"color": "#c08a5e", "speed": 40.0, "size": 2.2}
 
 var data: CrumblingWalkwayData
 var cell := Vector2i.ZERO
@@ -192,6 +197,8 @@ func _physics_process(delta: float) -> void:
 					_warn(i)
 					any_moving = true
 			Piece.WARNING:
+				if floorf(_timer[i] / CRUMB_EVERY) != floorf((_timer[i] - delta) / CRUMB_EVERY):
+					_crumble(i)
 				_timer[i] -= delta
 				if _timer[i] <= 0.0:
 					_fall(i)
@@ -259,6 +266,7 @@ func _warn(index: int) -> void:
 	_timer[index] = data.warn_seconds
 	var rect := segment_rect(index)
 	Fx.dust(Vector2(rect.get_center().x, rect.end.y), 3, rect.size.x * 0.8)
+	Fx.sparks(Vector2(global_position.x + _starts[index] + _split(index), rect.position.y + 3.0), Palette.WARNING, 5, 110.0, 0.3, Vector2.DOWN, 1.8, 500.0)
 	Sfx.play(&"rattle", -9.0, 0.12)
 	Sfx.play(&"mat_metal", -7.0, 0.08, 0, 1.35)  # 一聲短而高的金屬聲：腳下這片要掉了
 	segment_warned.emit(index)
@@ -298,22 +306,53 @@ func _draw() -> void:
 				angle = (0.35 if i % 2 == 0 else -0.3) * _timer[i] / FALL_SECONDS
 			Piece.RETURNING:
 				alpha = clampf(_timer[i], 0.0, 1.0)
+		if _state[i] == Piece.WARNING:
+			_draw_breaking(i, offset)
+			continue
 		var pivot := Vector2(_starts[i] + _widths[i] * 0.5, _top)
 		draw_set_transform(pivot + offset, angle)
 		_draw_segment(i, -_widths[i] * 0.5, _widths[i], alpha)
 	draw_set_transform(Vector2.ZERO)
 
 
-## 預警中那一片左右抖動的距離（像素）；「減少介面動態」時不抖，只靠裂痕與變色。
+## 預警中那一片左右抖動的距離（像素）；「減少介面動態」時不抖，只靠斷開下沉與掉下來的鐵屑。
 func shake_offset(index: int) -> float:
 	if segment_state(index) != Piece.WARNING or Settings.get_reduce_ui_motion():
 		return 0.0
 	return sin(_time * SHAKE_RATE + float(index) * 1.7) * SHAKE_PIXELS
 
 
+## 這一片從哪裡裂開（離左緣多遠）：跟著片號固定，每片不一樣。
+func _split(index: int) -> float:
+	return _widths[index] * (0.38 + float((index * 37 + cell.x * 11) % 5) * 0.06)
+
+
+## 要掉的那一片：從裂口斷成兩半，外側還掛著、裡側越沉越低，中間露出撕開的鐵。
+func _draw_breaking(index: int, offset: Vector2) -> void:
+	var grow := 1.0 - clampf(_timer[index] / maxf(data.warn_seconds, 0.01), 0.0, 1.0)
+	var split := _split(index)
+	var sag := lerpf(0.35, 1.0, grow)
+	for side in 2:
+		var w := split if side == 0 else _widths[index] - split
+		var hinge := Vector2(_starts[index] + (0.0 if side == 0 else _widths[index]), _top)
+		draw_set_transform(hinge + offset, minf(SAG_ANGLE, SAG_PIXELS / maxf(w, 1.0)) * sag * (1.0 if side == 0 else -1.0))
+		_draw_segment(index, 0.0 if side == 0 else -w, w, 1.0)
+		# 斷口：參差的缺角，邊上一點亮鐵。
+		var x := w if side == 0 else -w
+		var into := -1.0 if side == 0 else 1.0
+		var bite := into * lerpf(1.5, 4.0, grow)
+		draw_colored_polygon(PackedVector2Array([Vector2(x - into, -0.5), Vector2(x + bite, -0.5), Vector2(x + bite * 0.35, 2.2), Vector2(x + bite * 0.8, 3.6), Vector2(x, 5.6), Vector2(x - into, 5.6)]), GAP_COLOR)
+		draw_line(Vector2(x + bite, 0.0), Vector2(x + bite * 0.35, 2.2), TORN_COLOR, 0.8)
+
+
+## 裂縫裡掉下來的鐵鏽與灰。
+func _crumble(index: int) -> void:
+	var at := global_position + Vector2(_starts[index] + _split(index) + randf_range(-3.0, 3.0), _top + 6.0)
+	GunFx.chips(FLAKES, Fx.particles(2), at, Vector2.DOWN, Color.WHITE)
+
+
 ## 一片走道，以走道面中點為原點：x0 是左緣，w 是寬度。
 func _draw_segment(index: int, x0: float, w: float, alpha: float) -> void:
-	var warned := _state[index] == Piece.WARNING
 	var x1 := x0 + w - 1.0  # 片與片之間留 1 像素的縫
 	# 桁架：上下弦加 V 字腹桿。
 	draw_line(Vector2(x0 + 1.0, 11.0), Vector2(x1 - 1.0, 11.0), Color(TRUSS_COLOR, alpha), 1.0)
@@ -325,9 +364,8 @@ func _draw_segment(index: int, x0: float, w: float, alpha: float) -> void:
 		x = nx
 		up = not up
 	# 側樑（生鏽的槽鋼）與走道面。
-	# 側樑：預警時整條泛琥珀光，腳踩著擋住走道面時也看得出是這一片。
-	draw_rect(Rect2(x0, 3.0, x1 - x0, 2.0), LightKit.glow(CRACK_COLOR, 0.75 * alpha) if warned else Color(STRINGER_COLOR, alpha))
-	draw_rect(Rect2(x0, 0.0, x1 - x0, 3.0), Color(WARN_DECK if warned else DECK_COLOR, alpha))
+	draw_rect(Rect2(x0, 3.0, x1 - x0, 2.0), Color(STRINGER_COLOR, alpha))
+	draw_rect(Rect2(x0, 0.0, x1 - x0, 3.0), Color(DECK_COLOR, alpha))
 	var hole := x0 + 2.0
 	while hole < x1 - 1.0:
 		draw_rect(Rect2(hole, 1.0, 1.0, 1.0), Color(HOLE_COLOR, alpha))
@@ -335,20 +373,9 @@ func _draw_segment(index: int, x0: float, w: float, alpha: float) -> void:
 	# 鏽斑位置跟著片號固定，每片不一樣。
 	var seed := (index * 37 + cell.x * 11) % 17
 	draw_rect(Rect2(x0 + 2.0 + float(seed % 7) * w / 9.0, 2.0, 4.0, 3.0), Color(RUST_COLOR, RUST_COLOR.a * alpha))
-	draw_line(Vector2(x0, 0.5), Vector2(x1, 0.5), LightKit.glow(CRACK_COLOR, 0.9 * alpha) if warned else Color(DECK_EDGE, alpha), 1.0)
+	draw_line(Vector2(x0, 0.5), Vector2(x1, 0.5), Color(DECK_EDGE, alpha), 1.0)
 	# 接縫處的連接板。
 	draw_rect(Rect2(x1 - 2.0, 1.0, 2.0, 4.0), Color(TRUSS_COLOR, alpha))
-	if warned:
-		# 裂痕：從片的中段往兩側裂開，越接近掉落越長。
-		var grow := 1.0 - clampf(_timer[index] / maxf(data.warn_seconds, 0.01), 0.0, 1.0)
-		var mid := x0 + w * (0.35 + float(seed % 5) * 0.06)
-		var reach := w * 0.45 * (0.4 + 0.6 * grow)
-		var crack := PackedVector2Array([
-			Vector2(mid - reach, 2.0), Vector2(mid - reach * 0.5, 0.6), Vector2(mid - reach * 0.15, 2.4),
-			Vector2(mid + reach * 0.2, 0.8), Vector2(mid + reach * 0.6, 2.2), Vector2(mid + reach, 1.0)])
-		draw_polyline(crack, LightKit.glow(CRACK_COLOR, 1.35 * alpha), 2.0)
-		# 側樑也裂開一道往下的縫，從底下看也看得出這一片要掉了。
-		draw_line(Vector2(mid, 3.0), Vector2(mid + 1.5, 5.0), LightKit.glow(CRACK_COLOR, 0.8 * alpha), 1.0)
 
 
 ## 走道端點的斜撐：從走道底下斜斜插進兩側的牆或平台。

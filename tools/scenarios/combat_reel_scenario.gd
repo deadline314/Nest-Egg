@@ -1,0 +1,128 @@
+extends GunfireScenario
+## 戰鬥短片（NE-579、NE-580）：手槍、步槍、霰彈、近戰、液壓錘、頭目跳壓、打撈臂、纏絲各打一段，敵人照常行動，主角只用玩家的按鍵。
+## 給人看的連續畫面，用引擎的 --write-movie 錄（聲音會一起寫進影片）：
+##   godot --path . --audio-driver Dummy --fixed-fps 60 --resolution 1920x1080 --write-movie <檔案>.avi res://tools/screenshot.tscn -- --out=<資料夾> --scenario=combat_reel [--place=關卡檔:欄] [--only=0,3]
+
+## 武器、敵人與站的距離（格）、主角想保持的距離（像素）、最長幾秒、打不打得死；calm 是先不開火幾秒，看得清楚敵人怎麼出招。
+const ROUNDS: Array[Dictionary] = [
+	{"weapon": "pistol", "enemies": {"grunt": 11.0}, "keep": 130.0, "seconds": 5.0},
+	{"weapon": "rifle", "enemies": {"grunt": 10.0, "elite_grunt": 14.0}, "keep": 140.0, "seconds": 5.5},
+	{"weapon": "spread", "enemies": {"collector_heavy": 8.0}, "keep": 62.0, "seconds": 5.0},
+	{"weapon": "melee_blade", "enemies": {"grunt": 6.0, "slasher": 10.0}, "keep": 30.0, "seconds": 5.5},
+	{"weapon": "melee_maul", "enemies": {"grunt": 5.0, "collector_heavy": 8.5}, "keep": 34.0, "seconds": 7.0},
+	{"weapon": "rifle", "enemies": {"warden": 9.0}, "keep": 150.0, "seconds": 5.5, "tough": true, "move": "leap_windup"},
+	{"weapon": "spread", "enemies": {"salvage_arm": 7.0}, "keep": 80.0, "seconds": 6.0, "tough": true, "calm": 2.6},
+	{"weapon": "smg", "enemies": {"tangle_wire": 10.6}, "keep": 66.0, "seconds": 5.0, "tough": true, "height": 34.0, "calm": 2.4},
+]
+const BURST := 0.55
+const REST := 0.35
+const JUMP_AHEAD := 0.2
+
+var _only: PackedStringArray = []
+
+
+func run() -> void:
+	_read_arguments()
+	for argument in OS.get_cmdline_user_args():
+		if argument.begins_with("--only="):
+			_only = argument.trim_prefix("--only=").split(",", false)
+	seed(580)
+	await _open()
+	for actor in get_tree().get_nodes_in_group(NpcActor.GROUP):
+		actor.queue_free()  # 路人與對話提示會擋住戰鬥
+	level.child_entered_tree.connect(_hide_prompt)
+	for prompt: Node in find_children("*", "WorldPrompt", true, false):
+		_hide_prompt(prompt)
+	for i in ROUNDS.size():
+		if _only.is_empty() or str(i) in _only:
+			await _fight(ROUNDS[i])
+	await wait(0.5)
+	await finish()
+
+
+func _hide_prompt(node: Node) -> void:
+	if node is WorldPrompt:
+		(node as WorldPrompt).modulate.a = 0.0
+
+
+func _fight(entry: Dictionary) -> void:
+	await clear_enemies()
+	Fx.marks().clear()
+	var id := str(entry["weapon"])
+	var folder := "melee/" if id.begins_with("melee_") else ""
+	player.loadout.select(player.loadout.equip(load("res://data/weapons/%s%s.tres" % [folder, id]) as WeaponData))
+	player.loadout.refill_all()
+	player.health.setup(999, player.tuning.hurt_invulnerability)
+	await _stand()
+	var foes: Array[Enemy] = []
+	var wanted: Dictionary = entry["enemies"]
+	for enemy_id: String in wanted:
+		var enemy := spawn_enemy("res://data/enemies/%s.tres" % enemy_id, _x / TILE + float(wanted[enemy_id]), _floor - float(entry.get("height", 0.0)))
+		enemy.facing = -1
+		if bool(entry.get("tough", false)):
+			enemy.health.setup(999, 0.0)
+		foes.append(enemy)
+	await wait(0.5)
+	var move := StringName(str(entry.get("move", "")))
+	if move != &"":
+		foes[0].fsm.transition(move)  # 指定牠用哪一招
+	var left := float(entry["seconds"])
+	var clock := 0.0
+	var after := 0.9
+	while left > 0.0 and after > 0.0:
+		await get_tree().physics_frame
+		var delta := get_physics_process_delta_time()
+		left -= delta
+		clock += delta
+		get_tree().call_group(SupplyDrops.GROUP, &"queue_free")  # 補給的說明文字會蓋住戰鬥
+		var foe := _nearest(foes)
+		if foe == null:
+			after -= delta
+			_release()
+			continue
+		_act(foe, float(entry["keep"]), folder != "", clock, clock >= float(entry.get("calm", 0.0)))
+	_release()
+	await wait(0.35)
+
+
+## 自動操作：瞄準最近的敵人、保持距離、開一段停一段；貼地的震波快到腳邊就跳過去。
+func _act(foe: Enemy, keep: float, melee: bool, clock: float, fire: bool) -> void:
+	var to := foe._center() - player.aim_origin()
+	AimInput._last_stick_dir = to.normalized() if not melee else Vector2(signf(to.x), 0.0)
+	var gap := absf(to.x)
+	_hold(&"move_right" if to.x > 0.0 else &"move_left", gap > keep + 12.0)
+	_hold(&"move_left" if to.x > 0.0 else &"move_right", gap < keep - 24.0 and not melee)
+	var on := fmod(clock, BURST + REST) < BURST
+	if melee:
+		on = gap < keep + 26.0 and fmod(clock, 0.24) < 0.08
+	_hold(&"melee" if melee else &"shoot", on and fire)
+	_hold(&"jump", _wave_near())
+
+
+func _wave_near() -> bool:
+	for shot: Projectile in find_children("*", "Projectile", true, false):
+		if shot.active and shot.spec.visual_style == "quake":
+			var gap := player.global_position.x - shot.global_position.x
+			if gap * shot.velocity.x > 0.0 and absf(gap) < absf(shot.velocity.x) * JUMP_AHEAD:
+				return true
+	return false
+
+
+func _nearest(foes: Array[Enemy]) -> Enemy:
+	var best: Enemy
+	for foe in foes:
+		if is_instance_valid(foe) and not foe.is_dying() and (best == null or absf(foe.global_position.x - player.global_position.x) < absf(best.global_position.x - player.global_position.x)):
+			best = foe
+	return best
+
+
+func _hold(action: StringName, on: bool) -> void:
+	if on and not Input.is_action_pressed(action):
+		Input.action_press(action)
+	elif not on and Input.is_action_pressed(action):
+		Input.action_release(action)
+
+
+func _release() -> void:
+	for action: StringName in [&"move_left", &"move_right", &"shoot", &"melee", &"jump"]:
+		_hold(action, false)

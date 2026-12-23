@@ -51,19 +51,6 @@
   ]
  },
  "states": {
-  "slam": {
-   "at": "feet",
-   "bursts": [
-    {
-     "color": "#cfd6e6",
-     "amount": 10,
-     "speed": 170,
-     "life": 0.35
-    }
-   ],
-   "shake": 2.0,
-   "dust": 4
-  },
   "sweep": {
    "at": "feet",
    "bursts": [

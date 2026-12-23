@@ -9,7 +9,7 @@ const OPEN_ANGLE := 0.85
 
 func _strike_enter() -> void:
 	super._strike_enter()
-	Fx.dust(global_position + Vector2(facing * float(spec["reach"]) * 0.5, 0.0), 6, 70.0)
+	SlamFx.land(global_position + Vector2(facing * float(spec["reach"]) * 0.6, 0.0), 18.0)
 
 
 func _rig_state(input: RigInput) -> void:

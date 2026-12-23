@@ -14,7 +14,6 @@ const ARC_BASE := 30000.0
 const GROUND_BASE := 40000.0
 const FLAME_BASE := 50000.0
 const SLASH_BASE := 60000.0
-const RING_BASE := 70000.0
 const SHELL_BASE := 80000.0
 const CONE_BASE := 90000.0
 const POOL_BASE := 95000.0
@@ -163,11 +162,6 @@ func slash(center: Vector2, edge: float, sweep: float, radius: float, left: floa
 	var side := along.orthogonal() * (1.0 if sweep >= 0.0 else -1.0)  # 殘影在刀鋒後面
 	var tint := Color(color, floorf(clampf(rad_to_deg(absf(sweep)), 1.0, 340.0)) + clampf(left, 0.0, 0.99))
 	_oriented(center, along, side, SLASH_BASE, tint)
-
-
-## 震波：以 at 為中心、半徑 radius 的一圈。left 是還剩多少 0～1。
-func ring(at: Vector2, radius: float, left: float, color := Palette.WHITE) -> void:
-	_oriented(at, Vector2(radius, 0.0), Vector2(0.0, radius), RING_BASE, Color(color, clampf(left, 0.0, 1.0)))
 
 
 ## 能量護罩：包住身體的一層薄膜，half 是橫向與直向的半徑。

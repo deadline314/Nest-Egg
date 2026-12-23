@@ -177,6 +177,8 @@ func _leave_traces(from: Vector2, delta: float) -> void:
 	if _wake_from.is_finite() and (not active or _wake_from.distance_to(at) >= GunFx.WAKE_STEP):
 		GunFx.wake(_look, _wake_from, at, _color)
 		_wake_from = at
+	if spec.visual_style in ProjectileArt.GROUND_WAVES:
+		SlamFx.travel(from, at, _flown, spec.visual_style == "quake")
 	if not active:
 		return
 	if spec.smoke_trail and LightQuality.tier() != LightQuality.Tier.LOW:

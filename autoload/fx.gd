@@ -19,14 +19,15 @@ const FREEZE_JITTER := 0.6
 const SLOWMO_WHITELIST: PackedStringArray = ["boss_death", "finisher", "clear_out"]
 const SLOWMO_COOLDOWN := 6.0
 const LIGHT_POOL_SIZE := 10
-const RING_POOL_SIZE := 5
 ## 有貼圖的特效（槍口火焰、煙、彈殼、碎塊）與牆上彈痕的容量；滿了蓋掉最舊的。
 const SPRITE_CAPACITY := 256
-const MARK_CAPACITY := 48
+const MARK_CAPACITY := 96
 ## 特效克制係數：粒子數量、閃光與衝擊波的整體強度。想整體加強或減弱特效，只動這幾個數字（1.0＝原本設計的量）。
 const PARTICLE_SCALE := 0.5
 const FLARE_SCALE := 0.7
-const SHOCK_SCALE := 0.55
+## 同一瞬間、這個距離內的命中閃光只畫一個（像素）。
+const FLARE_MERGE := 40.0
+const SHOCK_PUFFS := 12
 ## 爆炸的時間（秒）：白熱核心一瞬、火球撐住再退場、濃煙留到最後；照亮四周的光跟火球一樣久。
 const BLAST_CORE_TIME := 0.05
 const BLAST_FIRE_TIME := 0.46
@@ -59,11 +60,11 @@ var _arcs: ArcField
 var _sprites: SpriteField
 var _marks: SpriteField
 var _numbers: DamageNumbers
-var _rings: Array[ShockRing] = []
-var _next_ring := 0
 var _last_blast_msec := -1000
 var _last_blast_position := Vector2.INF
 var _lights: Array[PointLight2D] = []
+var _flare_at := Vector2.INF
+var _flare_frame := -10
 var _light_tweens: Array[Tween] = []
 var _next_light := 0
 var _floor_query := PhysicsRayQueryParameters2D.new()
@@ -112,12 +113,6 @@ func bind_container(container: Node2D) -> void:
 	_arcs = ArcField.new()
 	_arcs.z_index = 6
 	container.add_child(_arcs)
-	_rings.clear()
-	_next_ring = 0
-	for i in RING_POOL_SIZE:
-		var ring := ShockRing.new()
-		container.add_child(ring)
-		_rings.append(ring)
 	_lights.clear()
 	_light_tweens.clear()
 	for i in LIGHT_POOL_SIZE:
@@ -143,7 +138,6 @@ func _on_container_exiting(container: Node2D) -> void:
 	_marks = null
 	_numbers = null
 	_arcs = null
-	_rings.clear()
 	_lights.clear()
 	_light_tweens.clear()
 	reset_time()
@@ -339,19 +333,19 @@ func kick(direction: Vector2, amount: float) -> void:
 
 
 # ---------------------------------------------------------------------------
-# 粒子（VFX 2.0）：兩層粒子場（疊加發光層、一般混合層）、衝擊波環池、電弧；全部固定容量，零節點生成。
+# 粒子（VFX 2.0）：兩層粒子場（疊加發光層、一般混合層）、電弧；全部固定容量，零節點生成。
 # 高階特效（sparks / embers / smoke / fire / shards / flare / shock / arc / lightning）可以單獨呼叫，也由 burst、impact、explosion 與敵人專屬特效組合使用。
 # ---------------------------------------------------------------------------
 
 ## 粒子數量：基準倍率乘上設定的粒子強度；設定為 0 時完全不產生，其他情況至少 1 顆。
-func _particle_count(amount: int) -> int:
+func particles(amount: int) -> int:
 	var scale := Settings.get_feel_scale("particles")
 	return 0 if scale <= 0.0 else maxi(1, roundi(float(amount) * PARTICLE_SCALE * scale))
 
 
 ## 火花：沿速度拉長的亮線，頭是近乎白熱的亮色、尾巴漸成顏色再淡出；有阻力與重力。dir＝主要方向（ZERO＝四面八方），spread＝散開角度（弧度）。
 func sparks(position: Vector2, color: Color, amount := 10, speed := 220.0, life := 0.4, dir := Vector2.ZERO, spread := TAU, gravity := 520.0) -> void:
-	amount = _particle_count(amount)
+	amount = particles(amount)
 	if amount <= 0:
 		return
 	if _glow == null:
@@ -369,7 +363,7 @@ func sparks(position: Vector2, color: Color, amount := 10, speed := 220.0, life 
 
 ## 餘燼：小亮點，慢慢往上飄並閃爍，顏色由亮橘漸成暗紅。
 func embers(position: Vector2, color: Color, amount := 8, speed := 70.0, life := 1.0, spread := 18.0) -> void:
-	amount = _particle_count(amount)
+	amount = particles(amount)
 	if amount <= 0:
 		return
 	if _glow == null:
@@ -425,7 +419,7 @@ func shards(position: Vector2, color: Color, amount := 6, speed := 200.0, life :
 func cloth_tear(position: Vector2, facing: int) -> void:
 	if _soft == null or _container == null or not position.is_finite():
 		return
-	var amount := _particle_count(6)
+	var amount := particles(6)
 	if amount <= 0:
 		return
 	var direction := -1.0 if facing < 0 else 1.0
@@ -438,28 +432,34 @@ func cloth_tear(position: Vector2, facing: int) -> void:
 				randf() * TAU, randf_range(-4.5, 4.5))
 
 
-## 星芒與光暈的閃光：一瞬間的十字星芒加一圈光暈（槍口、擊殺、鎖定）。
+## 碰撞的閃光：一瞬間迸開的尖芒加一圈光暈（槍口、擊殺、鎖定）。
 func flare(position: Vector2, color: Color, size := 40.0, life := 0.14) -> void:
 	size *= FLARE_SCALE
 	if _glow == null:
 		return
+	# 霰彈五顆同時打在一個人身上只亮一個，疊起來會整片白。
+	var now := Engine.get_physics_frames()
+	if now - _flare_frame <= 2 and position.distance_to(_flare_at) < FLARE_MERGE:
+		return
+	_flare_frame = now
+	_flare_at = position
 	var flash := Settings.flash_scale()
-	_glow.emit_ex(position, Vector2.ZERO, life, VfxAtlas.Cell.FLARE, size * 0.6, size, Color(minf(1.9, color.r * 1.3 + 0.4), minf(1.9, color.g * 1.3 + 0.35), minf(1.9, color.b * 1.3 + 0.3), 0.85 * flash),
-			Color(color.r, color.g, color.b, 0.0), 0.0, 0.0, randf() * 0.4)
-	_glow.emit_ex(position, Vector2.ZERO, life * 1.4, VfxAtlas.Cell.GLOW, size * 0.7, size * 1.6, Color(color.r * 1.3, color.g * 1.3, color.b * 1.3, 0.45 * flash),
+	_glow.emit_ex(position, Vector2.ZERO, life, VfxAtlas.Cell.FLARE, size * 0.6, size, Color(minf(1.5, color.r * 1.2 + 0.25), minf(1.5, color.g * 1.2 + 0.22), minf(1.5, color.b * 1.2 + 0.18), 0.85 * flash),
+			Color(color.r, color.g, color.b, 0.0), 0.0, 0.0, randf() * TAU)
+	_glow.emit_ex(position, Vector2.ZERO, life * 1.4, VfxAtlas.Cell.GLOW, size * 0.6, size * 1.3, Color(color.r, color.g, color.b, 0.45 * flash),
 			Color(color.r, color.g, color.b, 0.0), 0.0, 0.0)
 
 
-## 衝擊波：環形折射加亮邊（需要畫面可渲染；沒有綁定關卡時不做事）。
+## 被推開的空氣：幾縷淡淡的水氣往四周散，沒有圓圈（NE-580）。strength 是濃淡（0.02～0.04）。
 func shock(position: Vector2, radius := 60.0, strength := 0.04, color := Palette.WARNING, time := 0.5) -> void:
-	strength *= SHOCK_SCALE
-	radius *= 0.85
-	if _rings.is_empty():
+	if _sprites == null:
 		return
-	var ring := _rings[_next_ring]
-	_next_ring = (_next_ring + 1) % _rings.size()
-	if is_instance_valid(ring):
-		ring.play(position, radius, strength, color, time)
+	var tint := SpriteField.premultiplied(DUST_COLOR.lerp(color, 0.35), clampf(strength * 9.0, 0.1, 0.32))
+	var turn := randf() * TAU
+	for i in particles(SHOCK_PUFFS):
+		var out := Vector2.from_angle(turn + TAU * i / SHOCK_PUFFS * 2.0 + randf_range(-0.3, 0.3))
+		_sprites.emit(&"smoke", position + out * radius * 0.25, out * radius / maxf(0.1, time) * 1.3, time * randf_range(0.8, 1.2), radius * 0.2, radius * 0.55, tint, Color(0.0, 0.0, 0.0, 0.0),
+				out.angle(), randf_range(-1.0, 1.0), 0.0, 3.0, 0.0, INF, randf() < 0.5, 0.6)
 
 
 ## 電弧：從一點到另一點的閃電（可帶分支）。
@@ -512,7 +512,7 @@ func dust(position: Vector2, amount := 5, spread_x := 50.0) -> void:
 	# 貼著地面往兩側滑開的薄塵：扁、淡、很快散掉，不會在腳邊浮成一顆球，也不會垂到地板正面（BG-141）。
 	var shade := GunFx.ambient_shade()
 	var first := SpriteField.premultiplied(DUST_COLOR * shade, 0.2)
-	for i in _particle_count(mini(amount, 6)):
+	for i in particles(mini(amount, 6)):
 		var side := 1.0 if i % 2 == 0 else -1.0
 		var velocity := Vector2(side * spread_x * randf_range(0.5, 1.5), randf_range(-5.0, 0.0))
 		var size := randf_range(9.0, 14.0)
@@ -582,6 +582,8 @@ func flash_light(position: Vector2, color: Color, radius: float, energy: float, 
 	var player := get_tree().get_first_node_in_group(&"player") as Node2D
 	var near := player != null and player.global_position.distance_to(position) < radius * 0.6
 	energy = LightKit.capped_flash_energy(energy, near)
+	if near:
+		energy = clampf(LightKit.NEAR_CHARACTER_FLASH_CAP - _lit_around(position, radius, index), minf(energy, 0.2), energy)
 	light.energy = energy
 	light.enabled = true
 	var tween := light.create_tween()
@@ -601,6 +603,16 @@ func _lit_near(position: Vector2, color: Color, radius: float, scale: float) -> 
 				and light.global_position.distance_to(position) < radius * 0.5:
 			return i
 	return -1
+
+
+## 附近其他還亮著的閃光加起來多亮：命中、擊倒、倒下三盞同時亮在主角身上時，總和不超過一盞的上限。
+func _lit_around(position: Vector2, radius: float, except: int) -> float:
+	var sum := 0.0
+	for i in _lights.size():
+		var light := _lights[i]
+		if i != except and is_instance_valid(light) and light.enabled and light.global_position.distance_to(position) < radius:
+			sum += light.energy
+	return sum
 
 
 ## 命中與擊殺的短暫點光：命中是小而冷的白青光，擊殺更大更暖。
@@ -655,9 +667,7 @@ func _explosion_visual(position: Vector2, radius: float, color: Color, burning :
 	var floor_y := _floor_below(position, r * BLAST_GROUND_REACH)
 	var grounded := not is_nan(floor_y)
 	if not burning:
-		if grounded:
-			_blast_ground(Vector2(position.x, floor_y), r)
-		GunFx.chips(BLAST_DEBRIS, _particle_count(8), position, Vector2.UP, color)
+		SlamFx.land(position, r)
 		return true
 	fireball(position, r, color, floor_y if grounded else INF)
 	if grounded:
@@ -668,7 +678,7 @@ func _explosion_visual(position: Vector2, radius: float, color: Color, burning :
 		_blast_ground(Vector2(position.x, floor_y), r)
 	sparks(position, color, 9, r * 7.0, 0.35, Vector2.UP if grounded else Vector2.ZERO, PI * 0.9)
 	embers(position, color, 5, r * 1.0, 0.9, r * 0.4)
-	GunFx.chips(BLAST_DEBRIS, _particle_count(6), position, Vector2.UP, color)
+	GunFx.chips(BLAST_DEBRIS, particles(6), position, Vector2.UP, color)
 	if not grounded and LightQuality.tier() != LightQuality.Tier.LOW:  # 貼地的爆炸由推開的塵土交代
 		shock(position, r * 1.9, 0.022, DUST_COLOR, 0.16)
 	return true
@@ -720,7 +730,7 @@ func fireball(position: Vector2, radius: float, color: Color, floor_y := INF) ->
 func _blast_ground(at: Vector2, radius: float) -> void:
 	var shade := GunFx.ambient_shade()
 	var first := SpriteField.premultiplied(DUST_COLOR * maxf(BLAST_DUST_SHADE, shade), 0.62)  # 被火光照亮，再暗的地方也看得到
-	for i in _particle_count(12):
+	for i in particles(12):
 		var side := 1.0 if i % 2 == 0 else -1.0
 		var size := radius * randf_range(0.35, 0.55)
 		_sprites.emit(&"smoke", at + Vector2(side * radius * randf_range(0.1, 0.5), 0.0), Vector2(side * radius * randf_range(3.0, 7.0), randf_range(-8.0, 0.0)),

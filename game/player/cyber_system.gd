@@ -194,12 +194,12 @@ func _show_overclock() -> void:
 		_fx.arc(global_position + Vector2(8.0 * side, high), global_position + Vector2(-7.0 * side, high + 15.0), 0.75, _ability.color, 7.0)
 
 
-## 電磁脈衝的視覺：一圈被推開的空氣往外衝，裡面拖著幾道放電。
+## 電磁脈衝的視覺：幾道放電從身上往外竄到有效範圍的邊。
 class EmpPulse:
 	extends Node2D
 
 	const DURATION := 0.45
-	const BOLTS := 5
+	const BOLTS := 8
 
 	var radius := 150.0
 	var color := Color(0.35, 0.88, 1.0)
@@ -218,7 +218,6 @@ class EmpPulse:
 		var t := _age / DURATION
 		var reach := radius * (0.2 + 0.8 * sqrt(t))
 		var left := 1.0 - t
-		_fx.ring(global_position, reach / 0.86, left, color)
 		for i in BOLTS:
 			var out := Vector2.from_angle(TAU * i / BOLTS + 0.5)
 			_fx.arc(global_position + out * reach * 0.35, global_position + out.rotated(0.35) * reach * 0.88, left * 0.8, color, 9.0)

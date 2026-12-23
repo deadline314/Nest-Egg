@@ -14,7 +14,6 @@ const float ARC = 30000.0;
 const float GROUND = 40000.0;
 const float FLAME = 50000.0;
 const float SLASH = 60000.0;
-const float RING = 70000.0;
 const float SHELL = 80000.0;
 const float CONE = 90000.0;
 const float POOL = 95000.0;
@@ -136,17 +135,6 @@ void fragment() {
 			float smear = band * tail * tail * strand;
 			light = (mix(vec3(0.8, 0.86, 0.92), color, 0.55) * smear * 0.6 + mix(vec3(1.0), color, 0.35) * edge * 1.1 * mix(0.6, 1.0, flash)) * left;
 			cover = clamp((smear * 0.25 + edge * 0.4) * left, 0.0, 1.0);
-		} else if (UV.x < 75000.0) {
-			// 震波：空氣被推開的一圈，厚薄不一、斷斷續續，外緣帶一點灰塵；COLOR.a 是還剩多少。
-			p.x = (p.x - RING) / 1000.0;
-			float r = length(p);
-			vec2 around = p / max(r, 0.001);
-			float ragged = noise(around * 4.0 + 7.0);
-			float line = 0.86 + (ragged - 0.5) * 0.06;
-			float front = smoothstep(line + 0.05, line, r) * smoothstep(line - 0.16 - 0.12 * ragged, line, r);
-			float grit = detail > 0.5 ? noise(p * 16.0 + around * TIME * 2.0) : 0.6;
-			light = (color * front * front * 0.75 * (0.3 + 0.9 * ragged) + vec3(0.5, 0.48, 0.46) * front * grit * 0.3) * lock;
-			cover = clamp(front * (0.1 + 0.3 * grit) * lock, 0.0, 1.0);
 		} else if (UV.x > 94000.0) {
 			// 燈光照到的那一塊：貼著表面的亮塊，中間亮、往外淡掉。
 			p.x = (p.x - POOL) / 1000.0;
@@ -170,11 +158,11 @@ void fragment() {
 			p.x = (p.x - SHELL) / 1000.0;
 			float r = length(p);
 			float crawl = noise(vec2(p.x * 5.0 + TIME * 0.7, p.y * 7.0 - TIME * 1.3));
-			// 邊緣厚薄不一、會波動，有些地方幾乎斷開，不是一顆完整的蛋。
-			float lit = smoothstep(0.25, 0.75, noise(vec2(p.x * 2.2 - TIME * 0.5, p.y * 2.6 + TIME * 0.9)));
+			// 只有電流經過的幾片看得到，其他地方完全透明；看得出有護盾，但不是一圈蛋形的線。
+			float lit = smoothstep(0.52, 0.8, noise(vec2(p.x * 2.2 - TIME * 0.5, p.y * 2.6 + TIME * 0.9)));
 			float rim = 0.9 + (crawl - 0.5) * 0.12;
-			float film = smoothstep(rim - 0.3, rim, r) * smoothstep(rim + 0.08, rim, r) * (0.12 + 0.88 * lit);
-			float vein = smoothstep(0.09, 0.0, abs(crawl - 0.5)) * smoothstep(1.0, 0.8, r) * (0.1 + 0.9 * r * r) * (0.3 + 0.7 * lit);
+			float film = smoothstep(rim - 0.3, rim, r) * smoothstep(rim + 0.08, rim, r) * lit;
+			float vein = smoothstep(0.09, 0.0, abs(crawl - 0.5)) * smoothstep(1.0, 0.8, r) * (0.15 + 0.85 * r * r) * (0.12 + 0.88 * lit);
 			light = color * (film * film * (0.45 + 0.5 * crawl) + vein * 0.4 * detail) * lock;
 			cover = clamp((film * 0.12 + vein * 0.1) * lock, 0.0, 1.0);
 		}
@@ -229,42 +217,43 @@ void fragment() {
 			vec2 at = vec2(fract(world.x / 6.0) - 0.3 - 0.4 * hash(cell + 2.0), (y - stone_y - 0.04) * 1.67);
 			float size = 0.07 + 0.09 * hash(cell + 7.0);
 			float stone = smoothstep(size + 0.04, size - 0.02, abs(at.x) * 0.8 + abs(at.y + at.x * 0.4)) * step(hash(cell + 4.0), mix(0.3, 0.75, amount) + rim * 0.4) * inside;
-			// 裂縫透出來的光：斷斷續續貼著地面，兩端最亮；不是一條連續的線。
-			float crack = pow(noise(vec2(world.x * 0.23, 1.0)) * 0.75 + rim * 0.3, 2.2) * (0.6 + 0.8 * noise(vec2(world.x * 1.1, 5.0 + TIME * 3.0)));
-			float skin = exp(-pow((y - 0.02) * mix(26.0, 15.0, crack), 2.0)) * inside * crack;
+			// 警示的暖光打在揚起的塵土上：一團一團、往上淡掉，沒有貼地的亮線；越接近落下越亮。
+			float lit = exp(-y * 3.4) * smoothstep(0.0, 14.0, edge_near) * (0.25 + 0.75 * smoothstep(0.3, 0.7, noise(vec2(world.x * 0.075, 1.0 + TIME * 0.6))));
 			vec3 dust = mix(vec3(0.16, 0.15, 0.145), vec3(0.46, 0.42, 0.38), smoothstep(0.35, 0.75, puff)) * shade * 0.85;
 			dust += color * 0.5 * exp(-y * 6.0) * amount * (0.4 + 0.6 * rim);
 			float haze = cloud * mix(0.3, 0.55, amount) * (1.0 - 0.5 * y);
 			light = dust * haze;
 			light = mix(light, mix(vec3(0.16, 0.14, 0.13), vec3(0.72, 0.62, 0.5), step(0.0, at.y)) * shade, stone * 0.9);
-			light += color * skin * mix(1.0, 2.6, amount);
-			cover = clamp(max(haze, stone * 0.9) + skin * 0.2, 0.0, 1.0);
+			light += color * lit * (0.25 + 0.75 * puff) * mix(0.12, 0.55, amount * amount);
+			cover = clamp(max(haze, stone * 0.9), 0.0, 1.0);
 		} else {
-			// 火焰：噴口窄、中段最寬，邊緣被亂流撕成一條條火舌；裡面黃白、外面橘紅、末端帶煙。短的時候是一小簇往前舔的火苗。
+			// 火焰：噴口窄、越遠越散，亂流把火捲成一條條火舌，中間有燒不透的黑，尾端碎成幾片帶煙。短的時候是一小簇往前舔的火苗。
 			float x = UV.x - FLAME;
 			float u = clamp(x / total, 0.0, 1.0);
-			float y = abs(UV.y);
 			float small = smoothstep(60.0, 22.0, total);
-			float flow = TIME * mix(210.0, 70.0, small);
-			float sway = (noise(vec2((x - flow) * 0.06, 2.0)) - 0.5) * u * mix(0.35, 0.8, small);
-			y = abs(UV.y + sway);
-			float n = noise(vec2((x - flow) * mix(0.075, 0.2, small), UV.y * 2.4));
+			float flow = TIME * mix(230.0, 80.0, small);
+			vec2 at = vec2(x, UV.y);
+			at.x += (noise(vec2((x - flow * 0.8) * 0.05, UV.y * 1.6 + 7.0)) - 0.5) * mix(26.0, 9.0, small) * u;
+			at.y += (noise(vec2((x - flow * 0.9) * 0.07, UV.y * 1.3 + 19.0)) - 0.5) * 0.76 * (0.12 + u);
+			float n = noise(vec2((at.x - flow) * mix(0.09, 0.2, small), at.y * 3.0));
 			if (detail > 0.5) {
-				n = n * 0.55 + noise(vec2((x - flow * 1.35) * mix(0.2, 0.42, small), UV.y * 5.0 + 3.0)) * 0.45;
+				n = n * 0.5 + noise(vec2((at.x - flow * 1.2) * mix(0.2, 0.42, small), at.y * 6.5 + 3.0)) * 0.3
+						+ noise(vec2((at.x - flow * 1.45) * mix(0.42, 0.8, small), at.y * 13.0 + 9.0)) * 0.2;
 			}
-			float jet = mix(0.1, 0.74, smoothstep(0.0, 0.55, u)) * (1.0 - smoothstep(0.62, 1.0, u));
-			float lick = 0.62 * smoothstep(0.0, 0.16, u) * pow(1.0 - u, 0.9);
-			float shape = mix(jet, lick, small);
-			float torn = shape + (n - 0.5) * mix(0.2, 1.15, u) - y;
-			float body = smoothstep(0.0, 0.2, torn);
-			float heat = clamp(torn * 1.9 + (n - 0.45) * 0.9 - u * 0.35 + 0.12, 0.0, 1.0);
-			vec3 fire = mix(vec3(0.42, 0.045, 0.01), vec3(1.1, 0.33, 0.04), smoothstep(0.05, 0.42, heat));
-			fire = mix(fire, vec3(1.5, 1.05, 0.5), smoothstep(0.5, 0.9, heat));
+			float jet = mix(0.12, 0.8, smoothstep(0.0, 0.6, u)) * (1.0 - smoothstep(0.7, 1.0, u));
+			float lick = 0.62 * smoothstep(-0.12, 0.16, u) * pow(1.0 - u, 0.9);
+			float torn = mix(jet, lick, small) + (n - 0.5) * mix(0.25, 1.6, u) - abs(at.y);
+			torn -= 0.5 * smoothstep(0.75, 1.0, abs(UV.y)) + 0.8 * smoothstep(0.88, 1.0, u);
+			float body = smoothstep(0.0, 0.14, torn);
+			float heat = clamp(torn + (n - 0.5) * 1.7 - u * 0.4 + 0.2, 0.0, 1.0);
+			vec3 fire = mix(vec3(0.16, 0.018, 0.006), vec3(0.95, 0.2, 0.02), smoothstep(0.0, 0.42, heat));
+			fire = mix(fire, vec3(1.2, 0.5, 0.08), smoothstep(0.34, 0.8, heat));
+			fire = mix(fire, vec3(1.3, 0.95, 0.42), smoothstep(0.7, 1.1, heat));
 			// 剛離開噴口的一小段燒得最乾淨，帶一點藍。
-			fire = mix(fire, vec3(0.35, 0.5, 1.1), smoothstep(0.12, 0.0, u) * 0.55);
-			float smoke = smoothstep(0.55, 1.0, u) * smoothstep(-0.3, 0.1, torn) * (1.0 - body) * (1.0 - small);
-			light = fire * body * mix(0.55, 1.0, amount) * mix(0.75, 1.0, flash) + vec3(0.07, 0.06, 0.055) * smoke * 0.5;
-			cover = clamp(body * mix(0.8, 0.4, heat) + smoke * 0.4, 0.0, 1.0);
+			fire = mix(fire, vec3(0.35, 0.5, 1.1), smoothstep(0.1, 0.0, u) * 0.5);
+			float smoke = smoothstep(0.45, 1.0, u) * smoothstep(-0.45, 0.05, torn) * (1.0 - body) * (1.0 - small) * smoothstep(0.3, 0.7, n);
+			light = fire * body * mix(0.55, 1.0, amount) * mix(0.75, 1.0, flash) + vec3(0.05, 0.045, 0.04) * smoke;
+			cover = clamp(body * mix(0.75, 0.35, heat) + smoke * 0.55, 0.0, 1.0);
 		}
 	}
 	COLOR = vec4(light, cover);

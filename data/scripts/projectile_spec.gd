@@ -36,7 +36,7 @@ const INTEGER_LIMITS := {"damage": 10000, "stagger": 1000, "pierce": 512, "guard
 
 @export_group("Visual")
 ## Shape is decorative; radius remains the shared physical head radius.
-@export_enum("round", "rifle", "compact", "pellet", "energy", "rail", "grenade", "shell", "organic", "wave", "paper") var visual_style: String = "round"
+@export_enum("round", "rifle", "compact", "pellet", "energy", "rail", "grenade", "shell", "organic", "wave", "quake", "paper") var visual_style: String = "round"
 ## 開槍的樣子（data/feel/gunfire.json 的 looks）；留空就依 visual_style 挑。
 @export var gunfire: StringName = &""
 ## 曳光最長幾個世界像素。實際長度是「一次曝光飛過的距離」，所以慢的子彈短、慢動作時縮成一顆彈頭（見 Projectile.EXPOSURE）。
@@ -53,7 +53,7 @@ func validate() -> PackedStringArray:
 	if source_id == &"":
 		errors.append("source_id missing")
 	errors.append_array(numeric_problems())
-	if visual_style not in ["round", "rifle", "compact", "pellet", "energy", "rail", "grenade", "shell", "organic", "wave", "paper"]:
+	if visual_style not in ["round", "rifle", "compact", "pellet", "energy", "rail", "grenade", "shell", "organic", "wave", "quake", "paper"]:
 		errors.append("visual_style unknown style: " + visual_style)
 	if gunfire != &"" and not GunFx.look_ids().has(String(gunfire)):
 		errors.append("gunfire unknown look: " + String(gunfire))

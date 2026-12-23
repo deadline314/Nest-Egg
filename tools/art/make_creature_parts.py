@@ -26,7 +26,7 @@ PARTS = {
     "mimic": [("closed_s4.png", "closed", "w", 36), ("open_s1.png", "open", "w", 36)],
     # 觸手與蠕行類（ChainCreature、WormCreature）
     "salvage_arm": [("body_s1.png", "body", "w", 44), ("cable.png", "tentacle", "h", 34)],
-    "tangle_wire": [("body_s3.png", "body", "w", 30), ("tentacle_s1.png", "tentacle", "h", 30)],
+    "tangle_wire": [("body_s3.png", "body", "w", 30), ("cable.png", "tentacle", "h", 44)],
     "buoy_worm": [("body_s4.png", "body", "w", 24), ("leg_s1.png", "leg", "h", 7)],
     # 飛行、攀附、懸浮、軌道與群體類（NE-99）
     "shaft_bat": [("body_s5.png", "body", "w", 30), ("wing_s1.png", "wing", "h", 22)],

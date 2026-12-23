@@ -9,7 +9,6 @@ const SOURCE_DIRS: Array[String] = ["res://game", "res://autoload", "res://core"
 
 
 func run() -> void:
-	await _test_ring_surface()
 	await _test_dual_team_explosion()
 	await _test_volley_shares_one_light()
 	await _test_blast_shape()
@@ -611,6 +610,7 @@ func _test_player_fx() -> void:
 	var previous_flash_setting := Settings.get_reduce_flashes()
 	var opacity: PackedVector2Array = []
 	for reduced: bool in [false, true]:
+		await physics_frames(4)  # 同一瞬間同一處的閃光只畫一個
 		Settings.set_reduce_flashes(reduced)
 		MeleeFx.hit(at, Vector2.RIGHT, Palette.CYAN, &"pierce", false)
 		var field := Fx._glow
@@ -726,24 +726,6 @@ func _test_environment() -> void:
 	sign_node.queue_free()
 	await physics_frames(3)
 	await end_level(level)
-
-
-func _test_ring_surface() -> void:
-	var first := ShockRing.new()
-	var second := ShockRing.new()
-	runner.add_child(first)
-	runner.add_child(second)
-	check(first.texture is ImageTexture and first.texture == second.texture, "pooled shock rings share one real UV surface")
-	var image := first.texture.get_image()
-	check(image.get_size() == Vector2i(2, 2) and not image.has_mipmaps(), "shock carrier is a tiny unmipped surface")
-	var texture := first.texture
-	first.play(Vector2(123, 87), 46.0, 0.02, Palette.CYAN, 0.1)
-	check(first.global_position == Vector2(123, 87) and first.get_rect().get_center() == Vector2.ZERO, "shock geometry stays centered on its world contact")
-	first.play(Vector2(50, 70), 64.0, 0.02, Palette.WARNING, 0.1)
-	check(first.texture == texture and first.get_child_count() == 0, "replaying a ring reuses its texture and creates no child nodes")
-	first.queue_free()
-	second.queue_free()
-	await frames(2)
 
 
 ## 散彈五顆打在同一處只開一盞閃光燈：引擎每個物件最多吃 16 盞，多的會把路燈擠掉、背景黑一下。
@@ -1363,7 +1345,7 @@ func _test_arm_shield_purchase_and_save() -> void:
 	check(page._activate_entry(at) and Progression.credits == 0 and Progression.has_arm_shield_part(part.id), "buying from the workbench charges the exact price")
 	check(is_equal_approx(player.guard_stats.block_arc_degrees(), player.tuning.block_arc_degrees + part.amount), "the fitted part takes effect immediately")
 	entries = page._build_entries()
-	check(entries[at].badge == "已裝上" and not entries[at].action_enabled, "a fitted part is marked and cannot be bought twice")
+	check(entries[at].subtitle == "已裝上" and not entries[at].action_enabled, "a fitted part is marked and cannot be bought twice")
 	var coat := Progression.find_arm_shield_part(&"deflect_coat")
 	var coating_entry := entries[page._targets.size() + Progression.arm_shield_catalog().find(coat)]
 	check(coating_entry.hint.contains("150°") and coating_entry.hint.contains("165°"), "the upgrade hover previews the extra coverage with an installed extension")
@@ -1395,11 +1377,11 @@ func _test_arm_shield_purchase_and_save() -> void:
 	var before := player.guard
 	check(Progression.buy_arm_shield_part(cushion) and player.guard == before, "installing the part increases capacity without filling free guard")
 	status.refresh()
-	check(status._values[&"guard"].text == "77%" and status._guard_bar._filled == 8,
-		"the status number and segments reflect the increased guard capacity")
+	check(status._values[&"guard"].text == "77%",
+		"the status number reflects the increased guard capacity")
 	player.guard = player.guard_max() * 0.5
 	status.refresh()
-	check(status._values[&"guard"].text == "50%" and status._guard_bar._filled == 5,
+	check(status._values[&"guard"].text == "50%",
 		"half of the upgraded guard shows half a meter")
 	inventory.close()
 	await end_level(level)

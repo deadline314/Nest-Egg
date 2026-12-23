@@ -1054,7 +1054,6 @@ func _start_finisher(target: Enemy) -> void:
 	if not test_move(global_transform, destination - global_position):
 		teleport_to(destination)
 	target.execute_finisher()
-	_visual.notify_finisher()
 	Feel.play(&"player_finisher", {"targets": [self, target], "freeze": tuning.finisher_hitstop})
 	Fx.flash_light(target.global_position + Vector2(0, -10), Palette.CYAN, 120.0, 2.5, 0.3)
 	MeleeFx.finisher(target.global_position + Vector2(0, -20), Palette.CYAN)

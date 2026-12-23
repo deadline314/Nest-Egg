@@ -7,11 +7,14 @@ extends ChainEnemy
 ## 打斷觸手時優先打前面兩條，可以先拆掉牠的攻擊。
 
 const SWEEP_RANGE := 58.0
-const SLAM_RANGE := 140.0
+## 軟管拉到最長、加上震開的範圍，剛好搆得到這麼遠。
+const SLAM_RANGE := 112.0
 const SWEEP_TIME := 0.6
 const SLAM_TIME := 0.5
 const SLAM_IMPACT_AT := 0.28
 const SLAM_RADIUS := 32.0
+## 砸之前兩條前腿舉到身體前上方的哪裡（面向右時，相對腳下）。
+const RAISE := Vector2(46.0, -118.0)
 const RECOVER_TIME := 0.7
 const ARM_COUNT := 2
 
@@ -103,13 +106,18 @@ func _sweep_tick(_delta: float) -> void:
 
 
 func _slam_enter() -> void:
-	chain.set_aim_point(_slam_point)
 	_strike_begin(_arms)
+
+
+## 舉起時指向前上方，砸下時指向落點；其他時候照共用的規則看著玩家。
+func _chain_target() -> Vector2:
+	if fsm.is_in(&"slam_windup"):
+		return global_position + Vector2(RAISE.x * float(facing), RAISE.y)
+	return _slam_point if fsm.is_in(&"slam") else super()
 
 
 func _slam_tick(_delta: float) -> void:
 	velocity.x = 0.0
-	chain.set_aim_point(_slam_point)
 	if not _slam_done and fsm.time_in_state >= SLAM_IMPACT_AT:
 		_slam_done = true
 		Fx.explosion(_slam_point + Vector2(0, -4), SLAM_RADIUS, maxi(1, data.ability_damage), Combat.Team.ENEMY, &"salvage_slam", data.color, false)

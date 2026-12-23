@@ -3,12 +3,10 @@ extends RefCounted
 ## 玩家身上的特效配方（格擋、完美反彈、衝刺、義體能力、重生）：全部只呼叫 Fx 的共用特效，數量與亮度吃 Fx 的三個克制係數，
 ## 不配置新節點。HDR 亮度一律走 Fx.hdr（有上限，不過曝）。
 
-## 完美反彈：星芒、折射衝擊波、沿反彈方向的火花扇。
+## 完美反彈：沿反彈方向的火花扇。接觸點的閃光由呼叫端的 Fx.impact 播，不再疊一團白的蓋住主角（NE-580）。
 static func parry(at: Vector2, direction: Vector2) -> void:
 	var dir := direction.normalized() if direction.length_squared() > 0.0001 else Vector2.RIGHT
-	Fx.flare(at, Palette.WHITE, 34.0, 0.12)
-	Fx.shock(at, 46.0, 0.03, Palette.CYAN, 0.3)
-	Fx.sparks(at, Palette.CYAN, 10, 280.0, 0.3, dir, 1.3, 180.0)
+	Fx.sparks(at, Palette.CYAN, 12, 280.0, 0.3, dir, 1.3, 180.0)
 
 
 ## 一般格擋：盾面被打到的火花（朝來襲方向的反向噴出），比反彈小很多。

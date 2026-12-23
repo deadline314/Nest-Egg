@@ -276,7 +276,12 @@ func _test_severing() -> void:
 	check(creature.damage_tentacle(2, 1, Vector2.RIGHT) and not creature.is_alive(2), "the killing blow severs it")
 	check(not creature.damage_tentacle(2, 5) and severed == [2], "a severed tentacle cannot be hurt again and is announced once")
 	await physics_frames(3)
-	check(level.find_children("*", "RigDebris", true, false).size() >= 1, "the severed tentacle flies off as a pooled piece")
+	var pieces := level.find_children("*", "RigDebris", true, false)
+	var regions := {}
+	for piece: RigDebris in pieces:
+		regions[piece._sprite.region_rect] = piece._sprite.region_enabled
+	check(pieces.size() == ChainCreature.SEVER_PIECES and regions.size() == pieces.size() and not regions.values().has(false),
+			"the severed tentacle falls in pieces that each show their own stretch of it (%d)" % pieces.size())
 	for i in creature.tentacle_count():
 		creature.sever(i)
 	check(creature.alive_tentacles() == 0 and creature.is_exposed() and exposed.size() == 1, "all tentacles gone exposes the core exactly once")
@@ -349,6 +354,16 @@ func _test_salvage_arm() -> void:
 			break
 		await physics_frames(1)
 	check(arm.fsm.is_in(&"slam") or arm.fsm.is_in(&"recover"), "the slam follows its windup")
+	for i in 60:
+		if arm._slam_done:
+			break
+		await physics_frames(1)
+	var nearest := INF
+	for index in arm._arms:
+		var tip := arm.chain.tip_of(index)
+		if tip.is_finite():
+			nearest = minf(nearest, tip.distance_to(arm._slam_point))
+	check(nearest < arm.SLAM_RADIUS, "a hose really reaches the floor when the slam lands (%.0f px away)" % nearest)
 	check(locked.distance_to(arm._slam_point) < 1.0, "the slam target is locked in before the hit and stays put when the player moves")
 	await physics_frames(60)
 	# 打斷觸手：打中觸手的受擊框扣那條的生命

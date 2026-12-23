@@ -155,7 +155,8 @@ func update(delta: float, path: PackedFloat32Array, path_weight := 1.0, ready_an
 	if is_finite(ready_angle):
 		carry = ready_angle
 	var target := lerp_angle(carry, swing_direction + float(_spec["swing"]), smoothstep(0.0, 1.0, _swing_blend))
-	if not _settled or facing != _facing:
+	var fresh := not _settled  # 剛拿出來或換了一把
+	if fresh or facing != _facing:
 		_second_along = NAN
 		# 剛拿出來、或轉身：直接到位，不要掃過半圈。
 		_angle = target
@@ -170,6 +171,9 @@ func update(delta: float, path: PackedFloat32Array, path_weight := 1.0, ready_an
 		_keep_above_floor(player.global_position.y - FLOOR_MARGIN)
 	_direction = Vector2(cos(_angle) * facing, sin(_angle))
 	_update_base()
+	if fresh:
+		_base_sprite.reset_physics_interpolation()  # 不從原圖大小內插過來，不然會閃一格巨大的武器
+		_emission.reset_physics_interpolation()
 	if weapon.melee_shape == "whip":
 		_whip_waits = rig.turn != null and rig.turn.upper_turning() and not player.melee.is_active()
 		if not _whip_waits:
