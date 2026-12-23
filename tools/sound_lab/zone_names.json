@@ -12,6 +12,8 @@
   "clinic_ward": "診所與安養病房",
   "facility": "門禁大廳與設施",
   "factory_rust": "舊廠外廊",
+  "flood_blackout": "淹水夜（停電）",
+  "flood_lightning": "淹水夜（閃電）",
   "flood_night": "淹水夜",
   "freight": "貨運站",
   "garden_day": "白天的花園",

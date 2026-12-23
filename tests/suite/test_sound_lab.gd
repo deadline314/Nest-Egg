@@ -501,6 +501,9 @@ func _test_lab() -> void:
 	music.select_cue("calm_rooftop")
 	check(music.play_selected() == (Music.cue_def(&"calm_rooftop").size() > 0), "a cue can be played from the lab")
 	check(music.seek_to_seam(), "jumping near the end of the loop works while a cue plays")
+	# 直接寫出光影資料夾，新增一份光影時挑選工具（tools/select_tests.py）才會挑到這個套件。
+	var lighting := Array(DirAccess.get_files_at("res://data/lighting")).filter(func(file: String) -> bool: return file.ends_with(".tres"))
+	check(music._zone.item_count == lighting.size(), "every lighting setup is in the area menu (%d of %d)" % [music._zone.item_count, lighting.size()])
 	for i in music._zone.item_count:
 		check(music._zone.get_item_text(i) != str(music._zone.get_item_metadata(i)), "every area in the menu has a readable name (%s)" % music._zone.get_item_text(i))
 	music._zone.select(music._zone_ids().find("hangar"))
