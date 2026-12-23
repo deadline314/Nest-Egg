@@ -23,16 +23,16 @@ DOCUMENTS = {JIA_BOWL: {
     "name": "老賈的午飯", "icon": "doc_stub", "description": "芷姐蓋好的一碗粥，要拿給門禁大廳的老賈。",
     "body": "碗上蓋了一個盤子，盤子上放著湯匙。芷姐說老賈在門禁大廳站門口，他自己不會過來拿。"}}
 ASK = (
-    ("zhi", "報表在桌上，妳自己看。不過妳先幫我一個忙，早班的人還沒到，午飯沒有人送。"),
-    ("zhi", "粥已經放在裡面的推車上了。哪一扇窗的燈亮了，妳就盛一碗放上去。"),
+    ("zhi", "報表就在桌上，妳等一下自己看。可以先幫我一個忙嗎？早班的人還沒來，沒有人幫我送午飯。"),
+    ("zhi", "粥我已經放在裡面的推車上了。妳看哪一扇窗的燈亮了，就盛一碗放在那裡。"),
     ("rin", "裡面有幾個人？"),
-    ("zhi", "廚房照報表給我三份，妳去看就知道了。"),
+    ("zhi", "報表寫三個人，廚房就只給我三人份。妳自己進去看就知道了。"),
 )
 # 碗倒得最滿的那個人（手的樣子）-> 芷姐事後說的話
 TOO_FULL = {
-    "old": "有個婆婆的碗妳倒得太滿了，她拿不動，我等一下要進去幫她端。",
-    "iv": "手上貼膠布的那個，他一次只吃得下半碗，剩下的都會藏到枕頭底下。",
-    "young": "戴手環的小姐妳給多少她都吃，等一下肚子又要痛了。",
+    "old": "妳有一碗裝太滿了，婆婆端不動，我等一下去餵她。",
+    "iv": "手上貼膠布的那個先生，一次只吃得下半碗，吃不完的他都會藏在枕頭底下。",
+    "young": "戴手環的小姐一吃就停不下來，等一下又要喊肚子痛。",
 }
 
 
@@ -41,42 +41,42 @@ def install(source, dispatch):
     waiting = all_of(access, negate(reconciled))
     dispatch["zhi"][2:2] = ["ch3_t_c05_lunch_ask", "ch3_t_c08_result", "ch3_t_c05_lunch_wait"]
     # 換版以前就拿到核閱號的存檔：芷姐在櫃檯再請凜幫忙一次。
-    source.add("ch3_t_c05_lunch_ask", "C05", (("zhi", "妳還在啊，正好。"), *ASK), when=all_of(waiting, negate(started)),
+    source.add("ch3_t_c05_lunch_ask", "C05", (("zhi", "妳還在啊？來得正好。"), *ASK), when=all_of(waiting, negate(started)),
                mode="animated", completion=(set_flag(STARTED),))
-    source.add("ch3_t_c05_lunch_wait", "C05", (("zhi", "燈還亮著，就是還有人在等吃飯。"),), when=all_of(waiting, started, negate(served)))
-    source.add("ch3_b_meal_start", "C05", (("zhi", "一碗要盛多少妳自己決定，粥就只有這一鍋。"),), mode="bubbles")
-    source.add("ch3_b_meal_fourth", "C05", (("rin", "這是第四個人了。"), ("zhi", "三個人是報表寫的。")), mode="bubbles")
-    source.add("ch3_b_meal_empty", "C05", (("rin", "粥沒有了，後面還有人在等。"),), mode="bubbles")
-    source.add("ch3_b_meal_lunch", "C05", (("zhi", "把我的便當分給他們，我晚一點再吃。"),), mode="bubbles")
-    source.add("ch3_b_meal_gives", "C05", (("rin", "她自己把碗推出來，說她吃不完。"),), mode="bubbles")
-    source.add("ch3_b_meal_keeps", "C05", (("rin", "他把碗收回去了，他不想給。"),), mode="bubbles")
-    source.add("ch3_b_meal_nobody", "C05", (("rin", "這一扇沒有人出來拿。"), ("zhi", "那碗是老賈的，他在外面站門口，妳先幫他盛。")), mode="bubbles")
+    source.add("ch3_t_c05_lunch_wait", "C05", (("zhi", "妳看燈還亮著，還有人在等飯吃。"),), when=all_of(waiting, started, negate(served)))
+    source.add("ch3_b_meal_start", "C05", (("zhi", "粥就只有這一鍋，一碗要盛多少，妳自己看著辦。"),), mode="bubbles")
+    source.add("ch3_b_meal_fourth", "C05", (("rin", "這是第四個人了。"), ("zhi", "只有三個人，那是報表寫的。")), mode="bubbles")
+    source.add("ch3_b_meal_empty", "C05", (("rin", "粥已經沒有了，可是還有人沒吃到。"),), mode="bubbles")
+    source.add("ch3_b_meal_lunch", "C05", (("zhi", "我的便當拿去分給他們，我晚一點再吃就好。"),), mode="bubbles")
+    source.add("ch3_b_meal_gives", "C05", (("rin", "她把碗推回來給我，說她吃不完。"),), mode="bubbles")
+    source.add("ch3_b_meal_keeps", "C05", (("rin", "他把碗抱得緊緊的，不想分給別人。"),), mode="bubbles")
+    source.add("ch3_b_meal_nobody", "C05", (("rin", "這扇窗沒有人來拿。"), ("zhi", "那是老賈的，他在外面顧門口。妳先幫他盛一碗。")), mode="bubbles")
 
     pause = {"do": "wait", "time": 0.35}
     said = [{"do": "branch", "when": {"flag": FULLEST, "equals": who}, "steps": [say("zhi", text)]} for who, text in TOO_FULL.items()]
     source.add("ch3_t_c08_result", "C08", steps=[
-        say("rin", "我送完了，一共十一個人。"),
+        say("rin", "飯都送完了，裡面一共有十一個人。"),
         {"do": "branch", "when": {"flag": SHARED, "equals": True}, "steps": [
-            say("rin", "妳的便當被我分完了，對不起。"), say("zhi", "沒關係，我本來就吃不下。")]},
+            say("rin", "對不起，妳的便當也被我分完了。"), say("zhi", "沒關係啦，我本來就沒什麼胃口。")]},
         pause,
         *said,
         pause,
-        say("zhi", "報表上寫三個人，另外八個寫成已經轉走了。他們明明都還在這裡，我早上才幫其中一個剪指甲。"),
-        say("rin", "一百個人裡面有十一個，他們只寫三個。"),
+        say("zhi", "報表說另外那八個都轉走了，可是他們明明都還在這裡。我早上才幫其中一個人剪指甲。"),
+        say("rin", "一百個人裡面明明有十一個，他們只寫三個。"),
         pause,
-        say("zhi", "輪班表跟名冊都是我寫的，妳拿去。外面那張不是。"),
-        say("lamp", "凜，這樣就可以申請異議了，三張都有了。"),
-        say("rin", "那要交給誰？"),
+        say("zhi", "輪班表跟名冊都是我自己寫的，妳拿去。外面那張報表不是我寫的。"),
+        say("lamp", "凜，三張都有了，這樣我們就可以去申請異議了。"),
+        say("rin", "那我要拿去給誰？"),
         pause,
         say("label", "異議回執：公開報表寫3%，名冊追蹤的是11%，已要求發布單位回覆。"),
-        say("zhi", "妳拿這張證走側門，搭邊緣電梯，去上面的接待廊投。"),
-        say("zhi", "老賈那碗我蓋好了，妳經過門口的時候幫我拿給他。"),
+        say("zhi", "這張證給妳，妳從側門出去搭邊緣電梯，拿到上面的接待廊去交。"),
+        say("zhi", "這碗是老賈的，我已經蓋好了。妳等一下經過門口，幫我拿給他。"),
         ], when=all_of(waiting, served), mode="animated", completion=(
             set_flag("ch3_public_report_taken"), set_flag("ch3_nursing_roster_taken"), set_flag("ch3_followup_register_taken"),
             set_flag("ch3_report_reconciled"), transaction("ch3.report_reconciled"),
             grant("ch3_report_p17"), grant("ch3_roster_n17"), grant("ch3_register_t17"),
             grant("ch3_petition_receipt"), grant("ch3_mezz_pass"), grant(JIA_BOWL)))
-    source.add("ch3_t_c08_eleven", "C08", (("zhi", "我打電話叫廚房明天送十一份過來，他們問我怎麼多了八個人。"),),
+    source.add("ch3_t_c08_eleven", "C08", (("zhi", "我叫廚房明天送十一份過來，他們居然問我，怎麼突然多了八個人。"),),
                when=all_of(reconciled, served))
     dispatch["zhi"].insert(dispatch["zhi"].index("ch3_t_c08_zhi_revisit"), "ch3_t_c08_eleven")
 
@@ -85,10 +85,10 @@ def install_gatekeeper(source, dispatch, item):
     """停下工作架、老賈坐好之後，凜可以把那一碗放到他手上（可以不做）。"""
     dispatch["gatekeeper"].insert(1, "ch3_t_c12_meal")
     source.add("ch3_t_c12_meal", "C12", (
-        ("rin", "這是你的午飯，芷姐叫我拿給你的，還是熱的。"),
-        ("janus", "不好意思，我在值班，不能吃東西。"),
-        ("zhi", "老賈，你今天休息，先吃飯。"),
-        ("janus", "……謝謝。湯匙幫我放右邊就好。"),
+        ("rin", "這是你的午飯，芷姐叫我拿來的。還熱熱的，你快吃。"),
+        ("janus", "不好意思，我現在在值班，不能吃東西。"),
+        ("zhi", "老賈，你今天不用上班，先吃飯。"),
+        ("janus", "……謝謝妳們。湯匙放在我右邊就好。"),
         ), when=all_of(flag("ch3_janus_aftercare_done"), item(JIA_BOWL), negate(flag(JIA_FED))), mode="animated",
         completion=(transfer(JIA_BOWL, "gatekeeper"), set_flag(JIA_FED)))
 
