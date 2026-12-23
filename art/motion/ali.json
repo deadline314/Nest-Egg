@@ -116,7 +116,8 @@
   ]
  },
  "npc": {
-  "body": {"skeleton": {"far_shoulder": 0.15}},
+    "sit": {"chest": 0.03, "head": 0.03},
+  "body": {"skeleton": {"far_shoulder": 0.15}, "hands": {"sit": {"front": {"at": 0.62, "up": 0.25}, "back": {"at": 0.66, "up": 0.26}}}, "feet": {"sit": [0.94, 0.8]}},
   "stand": {
    "head": 0.03
   },

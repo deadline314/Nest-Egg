@@ -141,6 +141,7 @@ var _balance_gain := 0.85
 var _leg_turn := 0.0  ## 現在兩腿根部前後錯開多少
 var _balance_x := 0.0
 var _hands: Dictionary = {}
+var _own_feet: Dictionary = {}  ## 這個人坐著時兩隻腳習慣放哪裡（npc.body.feet，格式同姿勢資料的 feet.x）
 var _wrist_limit := PI  ## 手腕最多彎多少（弧度）
 var _fist_limit := PI  ## 握著東西時手腕最多彎多少：握拳時手腕是直的
 var _fist := [0.0, 0.0]  ## 兩隻手握起來了多少（0～1）
@@ -199,6 +200,7 @@ func _init(rig: CharacterRig) -> void:
 		var balanced: Variant = _balance.get("poses", [])
 		_balance_poses = balanced if balanced is Array else []
 		_hands = SoftBody.tuning("hands", rig.skin_id)
+		_own_feet = SoftBody.tuning("feet", rig.skin_id)
 		_knee_radius = SoftBody.number(SoftBody.tuning("kneel", rig.skin_id), "knee_radius", KNEE_RADIUS, "kneel", rig.skin_id)
 		_toe_lift = SoftBody.number(SoftBody.tuning("kneel", rig.skin_id), "toe_lift", 0.0, "kneel", rig.skin_id)
 		_balance_speed = SoftBody.number(_balance, "speed", 5.0, "balance", rig.skin_id)
@@ -690,6 +692,8 @@ func _step_posture(data: Dictionary, mine: Dictionary, posture: StringName, delt
 	var target_def := _entry(data, "poses", str(posture), "stand")
 	var target := _base_of(target_def, mine, posture)
 	var target_feet := _feet_of(target_def)
+	if not target_feet.is_empty() and _own_feet.has(String(posture)):
+		target_feet = _with_own_feet(posture, target_feet)
 	if posture == &"sit" and seated_sag >= 0.0:
 		if _seated_feet_cache.is_empty():
 			_seated_feet_cache = target_feet.duplicate(true)
@@ -886,6 +890,15 @@ func _feet_handoff(data: Dictionary) -> Dictionary:
 func _feet_of(def: Dictionary) -> Dictionary:
 	var feet: Variant = def.get("feet", {})
 	return feet if typeof(feet) == TYPE_DICTIONARY else {}
+
+
+## 坐姿的高度照共用資料，兩腳前後的位置照這個人自己的習慣。
+func _with_own_feet(posture: StringName, shared: Dictionary) -> Dictionary:
+	if not _leg_feet.has(posture):
+		var own := shared.duplicate(true)
+		own["x"] = SoftBody.numbers(_own_feet, String(posture), shared.get("x", [0.0, 0.0]), "feet", _rig.skin_id)
+		_leg_feet[posture] = own
+	return _leg_feet[posture]
 
 
 ## 兩組腳參數內插；u_x ≥ 0 時腳的前後位置用自己的進度（起身時腳先收回）。
@@ -1196,10 +1209,10 @@ static func _shoulder_back(to_shoulder: Vector2, to_wrist: Vector2, upper: float
 func _note_busy_arms(gesture: Dictionary) -> void:
 	for i in 2:
 		var chain: Array = ARM_CHAINS[i]
-		_arm_busy[i] = clampf(maxf(absf(float(gesture.get(chain[0], 0.0))), absf(float(gesture.get(chain[1], 0.0)))) * 3.0, 0.0, 1.0)
+		_arm_busy[i] = clampf(maxf(absf(float(gesture.get(chain[0], 0.0))), absf(float(gesture.get(chain[1], 0.0)))) * 1.5, 0.0, 1.0)
 
 
-## 坐著、蹲著、跪著時手真的放在大腿或膝蓋上（body_model.json 的 hands）；做手勢、工作、揮手時那隻手離開，做完放回來。
+## 坐著、蹲著、跪著時手真的放在大腿或膝蓋上，有些人站著時手也有自己的放法（body_model.json 的 hands，角色在 npc.body.hands 蓋過）；做手勢、工作、揮手時那隻手離開，做完放回來。
 func _rest_hands() -> void:
 	var into := posture_progress()
 	var now: Variant = _hands.get(String(_pose_now), {})
@@ -1208,24 +1221,45 @@ func _rest_hands() -> void:
 	for i in 2:
 		var side := "front" if i == 0 else "back"
 		var spot: Variant = (now as Dictionary).get(side) if now is Dictionary else null
+		var left: Variant = (old as Dictionary).get(side) if old is Dictionary else null
 		var weight := into
 		if not spot is Dictionary:
-			spot = (old as Dictionary).get(side) if old is Dictionary else null
+			spot = left
 			weight = 1.0 - into
-		elif old is Dictionary and (old as Dictionary).has(side):
+		elif left is Dictionary:
 			weight = 1.0
 		weight *= free * (1.0 - _arm_busy[i])
 		var chain: Array = ARM_CHAINS[i]
 		if not spot is Dictionary or weight <= 0.001:
 			_ease_hand(i, Vector2.ZERO, 0.0, 0.0)
 			continue
-		var hip: Vector2 = _global_pos[LEG_CHAINS[i][0]]
-		var knee: Vector2 = _global_pos[LEG_CHAINS[i][1]]
-		var along := (knee - hip).normalized()
-		var at := hip.lerp(knee, _num(spot, "at", 0.7)) + along.rotated(-PI * 0.5) * _num(spot, "up", 0.28) * hip.distance_to(knee)
+		var place := _hand_place(spot, i)
+		if left is Dictionary and into < 1.0:
+			# 兩個姿勢都有放手的地方：跟著換姿勢的進度移過去，不在第一格就跳到新的位置
+			var from := _hand_place(left, i)
+			place = Vector3(lerpf(from.x, place.x, into), lerpf(from.y, place.y, into), lerp_angle(from.z, place.z, into))
+		var at := Vector2(place.x, place.y)
 		var span := (_global_pos[chain[0]] as Vector2).distance_to(at) / (_rig.rest(chain[1]).length() + _rig.rest(chain[2]).length())
 		weight *= smoothstep(REST_HAND_NEAR, REST_HAND_FAR, span)
-		_ease_hand(i, at, along.angle() + _num(spot, "tilt", 0.2), smoothstep(0.0, 1.0, weight))
+		_ease_hand(i, at, place.z, smoothstep(0.0, 1.0, weight))
+
+
+## 手放的地方（x、y）與手掌的角度（z）。站著時放在自己身上：height 從骨盆往脖子量、out 往前量（負的是背後），單位是上身的長度；
+## 其他姿勢放在大腿上：at 從髖往膝量、up 是離大腿中線多高，單位是大腿的長度。
+func _hand_place(spot: Dictionary, side: int) -> Vector3:
+	var along: Vector2
+	var at: Vector2
+	if spot.has("height"):
+		var hip: Vector2 = _global_pos[&"hip"]
+		var trunk: Vector2 = _global_pos[&"neck"] - hip
+		along = trunk.rotated(PI * 0.5).normalized()
+		at = hip + trunk * _num(spot, "height", 0.0) + along * _num(spot, "out", 0.0) * trunk.length()
+	else:
+		var hip: Vector2 = _global_pos[LEG_CHAINS[side][0]]
+		var knee: Vector2 = _global_pos[LEG_CHAINS[side][1]]
+		along = (knee - hip).normalized()
+		at = hip.lerp(knee, _num(spot, "at", 0.7)) + along.rotated(-PI * 0.5) * _num(spot, "up", 0.28) * hip.distance_to(knee)
+	return Vector3(at.x, at.y, along.angle() + _num(spot, "tilt", 0.2))
 
 
 ## 手腕依權重移到 at；搆不到就伸到最接近的地方。和原本手臂角度的差距慢慢趨近，目標忽然變遠變近時手肘不會跳。

@@ -115,6 +115,7 @@
   ]
  },
  "npc": {
+    "body": {"hands": {"stand": {"front": {"height": -0.04, "out": -0.36, "tilt": 1.5}, "back": {"height": 0, "out": -0.4, "tilt": 1.5}}}},
   "stand": {
    "chest": 0.05,
    "head": 0.05

@@ -251,5 +251,14 @@
     "outputs": [
       ".godot"
     ]
+  },
+  {
+    "step": "textures",
+    "seconds": 2.8,
+    "outputs": [
+      "art\\characters\\stalker\\character.json",
+      "art\\rigs\\stalker.json",
+      "art\\characters\\stalker\\parts"
+    ]
   }
 ]

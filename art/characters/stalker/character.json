@@ -58,8 +58,8 @@
     "leg_lower": {
       "file": "parts/leg_lower.png",
       "size": [
-        112,
-        301
+        99,
+        285
       ],
       "pivot": [
         59.61,
@@ -71,11 +71,11 @@
       "file": "parts/foot.png",
       "size": [
         158,
-        161
+        103
       ],
       "pivot": [
         38.63,
-        82.13
+        24.13
       ],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
@@ -94,11 +94,11 @@
     "arm_lower": {
       "file": "parts/arm_lower.png",
       "size": [
-        110,
-        267
+        62,
+        204
       ],
       "pivot": [
-        76.96,
+        31.03,
         10.49
       ],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"

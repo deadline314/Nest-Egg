@@ -126,7 +126,8 @@
     ]
   },
   "npc": {
-    "body": {"arms": {"wrist": 22}},
+    "sit": {"chest": 0.2, "neck": -0.05, "head": -0.06},
+    "body": {"arms": {"wrist": 22}, "hands": {"sit": {"front": {"at": 0.8, "up": 0.4}, "back": {"at": 0.95, "up": 0.4}}}, "feet": {"sit": [0.82, 1.08]}},
     "stand": {
       "chest": 0.0,
       "head": 0.0

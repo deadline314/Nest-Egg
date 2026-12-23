@@ -422,7 +422,7 @@
   }
  },
  "npc": {
-  "body": {"kneel": {"knee_radius": 0.06, "toe_lift": 0.0}, "hands": {"kneel": {"front": {"at": 0.75, "up": 0.13}}}},
+  "body": {"kneel": {"knee_radius": 0.06, "toe_lift": 0.0}, "hands": {"kneel": {"front": {"at": 0.75, "up": 0.13}}, "sit": {"front": {"at": 0.42, "up": 0.27}, "back": {"at": 0.8, "up": 0.22}}}, "feet": {"sit": [1.03, 0.76]}},
   "stand": {},
   "low_kneel": {"chest": 0.3, "neck": -0.15, "head": -0.05, "hip_y": 4.0},
   "kneel_both": {"neck": -0.15, "head": -0.05},

@@ -119,6 +119,8 @@
   "rest_height": 4
  },
  "npc": {
+    "body": {"hands": {"sit": {"front": {"at": 0.75, "up": 0.33}, "back": {"at": 0.9, "up": 0.32}}, "stand": {"front": {"height": 0.1, "out": 0.28, "tilt": 0.6}, "back": {"height": 0.13, "out": 0.32, "tilt": 0.6}}}, "feet": {"sit": [1.1, 0.7]}},
+    "sit": {"chest": 0.1},
   "stand": {},
   "talk_speed": 1.0,
   "talk_amp": 1.0

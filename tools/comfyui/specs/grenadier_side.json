@@ -232,11 +232,7 @@
           "tint": 1.24
         }
       ],
-      "y": [
-        864,
-        4000
-      ],
-      "not_within": "boot"
+      "y": [864, 1104]
     },
     "foot": {
       "group": "near_leg",
@@ -258,7 +254,7 @@
         }
       ],
       "pivot": "ankle",
-      "within": "boot"
+      "y": [1104, 4000]
     },
     "arm_upper": {
       "group": "arm",
@@ -487,6 +483,9 @@
     "reach": 9.63
   },
   "refine": {
+  "tone": [
+   {"part": "leg_lower", "note": "boot-shaft-as-bright-as-the-boot", "gain": 1.61, "poly": [[300, 1012], [323, 1016], [350, 1020], [393, 1020], [416, 1010], [440, 1200], [300, 1200]]}
+  ],
     "defringe": {
       "width": 2
     },

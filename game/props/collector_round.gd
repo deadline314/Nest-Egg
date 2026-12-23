@@ -329,7 +329,7 @@ func _let_her_pass(delta: float) -> void:
 		_settle()
 		return
 	_npc.act(&"")
-	_npc.stroll_to(_leg_start(), float(_spec["speed"]) * 1.7)
+	_npc.stroll_to(_leg_start(), float(_spec["speed"]) * 1.3)  # 大步走；再快就變成小跑
 
 
 # ---------------------------------------------------------------------------

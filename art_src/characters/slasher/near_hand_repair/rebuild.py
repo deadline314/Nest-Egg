@@ -19,6 +19,8 @@ MASKS = {
     "foot": ("near_foot", "foot-mask-source.json", "f72640cc2736ce50335a8c719e4362e3bac6e0eecd9513c30e12e5e6ef709a85"),
 }
 
+BOOT_CUT, BOOT_OVERLAP = 1098, 10  # rows of the source, a little above the ankle
+
 
 def checked_image(path, digest, mode):
     if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
@@ -46,6 +48,14 @@ def rebuild(work):
         assert owned.sum() > 150 and np.array_equal(pixels[owned], source[owned])
         assert not owned[:20].any() and not owned[-20:].any()
         outputs[part] = pixels
+    # The boot shaft turns with the shin; only what is below the ankle turns with the foot. Both keep the rows around the cut.
+    boot = outputs["foot"]
+    rows = np.mgrid[0 : boot.shape[0], 0 : boot.shape[1]][0]
+    shaft = (boot[:, :, 3] > 0) & (rows < BOOT_CUT + BOOT_OVERLAP)
+    shin = np.array(Image.open(work / "07_refined/leg_lower.png").convert("RGBA"))
+    shin[shaft] = boot[shaft]
+    outputs["leg_lower"] = shin
+    boot[rows < BOOT_CUT - BOOT_OVERLAP] = 0
     # The completed thigh has moved pixels; a mask from base_rgba cuts a hole here.
     leg = checked_image(work / "07_refined/leg_upper.png", "f3bff90fa46785af4ff94a820b92826d6bf9bd0d434e8493ebfb61c4e75767fb", "RGBA")
     mask = checked_image(HERE / "far_hand_current.png", "718b09533a53441f2143cd9133d4714fdebcd6b1c923fe90f087c817c245f610", "RGB")[:, :, 0]

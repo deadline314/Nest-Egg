@@ -229,11 +229,7 @@
           "z": 3
         }
       ],
-      "y": [
-        840,
-        4000
-      ],
-      "not_within": "boot"
+      "y": [840, 1113]
     },
     "foot": {
       "group": "near_leg",
@@ -245,7 +241,7 @@
           "name": "foot_back",
           "bone": "foot_back",
           "z": -5,
-          "tint": 1.34
+          "tint": 1.2
         },
         {
           "name": "foot_front",
@@ -255,7 +251,7 @@
         }
       ],
       "pivot": "ankle",
-      "within": "boot"
+      "y": [1113, 4000]
     },
     "arm_upper": {
       "group": "arm",
@@ -481,6 +477,9 @@
     "reach": 9.12
   },
   "refine": {
+  "tone": [
+   {"part": "leg_lower", "note": "boot-shaft-as-bright-as-the-boot", "gain": 1.78, "poly": [[280, 1011], [350, 1011], [360, 1000], [382, 998], [396, 1007], [416, 1002], [430, 1200], [280, 1200]]}
+  ],
     "defringe": {
       "width": 2
     },

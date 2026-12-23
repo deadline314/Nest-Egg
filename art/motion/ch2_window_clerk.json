@@ -122,6 +122,8 @@
     ]
   },
   "npc": {
+    "body": {"hands": {"sit": {"front": {"at": 0.7, "up": 0.22}, "back": {"at": 0.74, "up": 0.22}}}, "feet": {"sit": [0.93, 0.87]}},
+    "sit": {"chest": -0.03},
     "stand": {
       "chest": 0.0,
       "head": 0.0

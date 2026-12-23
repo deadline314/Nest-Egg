@@ -13,6 +13,7 @@ func run() -> void:
 	_test_breathing()
 	_test_styles()
 	_test_feet_and_hands()
+	_test_own_manners()
 	_test_bending()
 	_test_near_hands()
 	_test_close_talk()
@@ -143,6 +144,31 @@ func _test_feet_and_hands() -> void:
 		var away := hand.distance_to(Geometry2D.get_closest_point_to_segment(hand, hip, knee)) / hip.distance_to(knee)
 		check(away < 0.45, "%s rests a hand on the thigh when seated (%.2f thigh)" % [skin, away])
 		rig.free()
+
+
+## 每個人站著時手有自己的放法、坐著時腳有自己的位置：背著手的人手真的在背後，說話做手勢時才離開；寫壞的腳用共用的位置。
+func _test_own_manners() -> void:
+	var rig := _rig("banyan")
+	var input := _input()
+	input.npc_still = true
+	_run(rig, input, 2.0)
+	check(_at(rig, &"hand_front").x < _at(rig, &"hip").x and _at(rig, &"hand_back").x < _at(rig, &"hip").x, "the old man holds both hands behind his back")
+	input.velocity.x = 40.0
+	var ahead := -INF
+	for i in 120:
+		rig.animate(DT, input)
+		ahead = maxf(ahead, _at(rig, &"hand_front").x - _at(rig, &"hip").x)
+	check(ahead > 2.0, "his arms swing again when he walks (%.1f px)" % ahead)
+	rig.free()
+	var gaps: Array[float] = []
+	for skin: String in ["ali", "guest_chen"]:
+		rig = _rig(skin)
+		input = _input(&"sit")
+		input.npc_still = true
+		_run(rig, input, 2.0)
+		gaps.append(absf(_at(rig, &"foot_front").x - _at(rig, &"foot_back").x) / rig.rest(&"leg_front_lower").length())
+		rig.free()
+	check(gaps[1] - gaps[0] > 0.15, "two people at one table do not sit alike (feet %.2f and %.2f thigh apart)" % [gaps[0], gaps[1]])
 
 
 func _test_bending() -> void:

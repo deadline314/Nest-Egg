@@ -351,5 +351,14 @@
     "outputs": [
       ".godot"
     ]
+  },
+  {
+    "step": "textures",
+    "seconds": 3.3,
+    "outputs": [
+      "art\\characters\\sniper\\character.json",
+      "art\\rigs\\sniper.json",
+      "art\\characters\\sniper\\parts"
+    ]
   }
 ]
