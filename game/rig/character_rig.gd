@@ -409,6 +409,19 @@ func hold(delta: float) -> void:
 	_fade_flash(delta)
 
 
+const VIEW_HEIGHT := 90.0  ## 人的身高（骨架單位）抓寬一點
+
+
+## 整個人都在畫面外；margin 是離畫面邊緣多遠才算（畫面寬高的比例）。
+func out_of_view(margin: float) -> bool:
+	if not is_inside_tree():
+		return false
+	var screen := get_viewport_rect()
+	var here := get_global_transform_with_canvas()
+	var reach := screen.size * margin + Vector2.ONE * absf(here.get_scale().y) * VIEW_HEIGHT
+	return not screen.grow_individual(reach.x, reach.y, reach.x, reach.y).has_point(here.origin)
+
+
 func _follow_lighting() -> void:
 	_apply_fill((LightKit.enemy_fill if use_enemy_fill else LightKit.character_fill) if use_level_lighting else 1.0)
 	_apply_light_cap((LightKit.enemy_light_cap if use_enemy_fill else LightKit.character_light_cap) if use_level_lighting else LightKit.character_light_cap_for(_local_ambient_luma, 1.0))

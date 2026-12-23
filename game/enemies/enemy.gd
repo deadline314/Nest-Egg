@@ -474,9 +474,24 @@ func _drive_rig(delta: float) -> void:
 	_rig_input.dead = _dying
 	_update_rig_action()
 	_rig_state(_rig_input)
-	rig.animate(delta, _rig_input)
+	_rig_wait += delta
+	if _rig_wait < UNSEEN_STEP and _pose_can_wait():
+		return
+	rig.animate(_rig_wait, _rig_input)
+	_rig_wait = 0.0
 	_rig_input.clear_recoil()
 	_rig_input.hurt = false
+
+
+const UNSEEN_STEP := 0.9 / 15.0
+const UNSEEN_MARGIN := 0.2
+var _rig_wait := 0.0
+
+
+## 站在畫面外、什麼都沒在做的敵人，姿勢隔幾格才算一次（NE-581）；要瞄準、挨打、轉身或走動就回到每格。
+func _pose_can_wait() -> bool:
+	return not _dying and velocity.is_zero_approx() and _rig_input.on_floor and _rig_input.action == &"" and not is_telegraphing() \
+			and not (_rig_input.hurt or _rig_input.staggered or _rig_input.recoil > 0.0) and rig.facing == facing and rig.out_of_view(UNSEEN_MARGIN)
 
 
 # ---------------------------------------------------------------------------

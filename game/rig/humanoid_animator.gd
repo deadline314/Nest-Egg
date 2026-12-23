@@ -275,6 +275,14 @@ var _spring_velocity: Dictionary[StringName, float] = {}
 # FK 快取（骨架空間）
 var _global_angle: Dictionary[StringName, float] = {}
 var _global_pos: Dictionary[StringName, Vector2] = {}
+## 正向運動學的快取：照父在前的順序排好的骨頭、父骨頭的序號、名稱。一格要重算好幾次，不要每次都查字典。
+var _chain_bones: Array[Bone2D] = []
+var _chain_names: Array[StringName] = []
+var _chain_parents := PackedInt32Array()
+var _chain_angles := PackedFloat32Array()
+var _chain_points := PackedVector2Array()
+var _all_links := PackedInt32Array()
+var _leg_links := PackedInt32Array()  ## 腿和掛在腿上的骨頭
 
 
 func _init(rig: CharacterRig) -> void:
@@ -285,6 +293,7 @@ func _init(rig: CharacterRig) -> void:
 	_crouch_feet = ((_motion["crouch"] as Dictionary)["feet"] as Array).duplicate()
 	for bone_name in rig.bone_order():
 		_angles[bone_name] = HAND_FOLLOWS_FOREARM if bone_name in [&"hand_front", &"hand_back"] else 0.0
+	_cache_chain()
 	_forward_kinematics()
 	_ground_y = _lowest_foot_y()
 	_guard_firearm_stow = _motion["block"]["firearm_stow"]
@@ -543,9 +552,7 @@ func update(delta: float, input: RigInput) -> void:
 		if _gait_w > 0.01:
 			_step_legs(input.stage_grounded or input.staggered or _hurt_left > 0.0)  # 被打退時步態正在淡入，身體壓低也不能把腳踩進地面
 		elif ground_idle and not _feet_placed:  # 姿勢已經把腳放在地上（NPC 坐、蹲）時，不再用補償推翻它
-			_plant_feet(delta)
-			if _idle_pin_w > 0.01:
-				_pin_feet()
+			_plant_feet()
 	# 跪姿在步態與固定腳之後套用（NE-534）：從這一格腳的實際位置與身體高度依權重內插到跪姿，
 	# 蹲著起步、停下時不會一格跳回步態算出的身體高度。
 	_kneel(delta, input)
@@ -1132,7 +1139,7 @@ func _place_feet(offsets: Array[Vector2], angles: Array[float], weight: float, f
 
 ## 只有腿轉過之後重算位置。
 func _leg_kinematics() -> void:
-	_forward_kinematics()
+	_chain_kinematics(_leg_links)
 
 
 func _remember_feet_base() -> void:
@@ -1597,9 +1604,12 @@ func _lowest_foot_y() -> float:
 
 ## 腳踩實地：量出最低的腳底離站立時的地面差多少，把整個身體上下補償回去，腳就不會懸空或陷進地裡；
 ## 跑步時身體高度因此自然隨腿張開而起伏（腿張最開最低、腿併攏最高）。
-func _plant_feet(delta: float) -> void:
+func _plant_feet() -> void:
 	var needed := clampf(_ground_y - _lowest_foot_y(), -GROUND_MAX_SHIFT, GROUND_MAX_SHIFT)
 	_ground_shift = needed
+	if _idle_pin_w > 0.01:
+		_pin_feet()  # 它會用新的身體高度重擺一次，這裡不必先擺
+		return
 	_apply_body()
 	_forward_kinematics()
 
@@ -1622,23 +1632,59 @@ func _apply_body() -> void:
 
 ## 把姿勢角度（加上疊上去的動作）寫到骨頭。
 func _write_angles() -> void:
-	for bone_name: StringName in _angles:
-		var b := _rig.bone(bone_name)
-		if b != null:
-			b.rotation = _angles[bone_name] + _overlay.get(bone_name, 0.0)
+	for i in _chain_bones.size():
+		_chain_bones[i].rotation = _angles[_chain_names[i]]
+	for bone_name: StringName in _overlay:
+		var bone := _rig.bone(bone_name)
+		if bone != null:
+			bone.rotation += _overlay[bone_name]
+
+
+## 骨架建好之後不會再增減骨頭，所以只整理一次。without_surfaces：只推動網格的骨頭（腹、胸廓、下襬）沒有姿勢角度，不必寫也不算位置；
+## 初始化時算過的舊值也拿掉，躺下找最低點才不會讀到它。
+func _cache_chain(without_surfaces := false) -> void:
+	_chain_bones.clear()
+	_chain_names.clear()
+	_chain_parents.clear()
+	_all_links.clear()
+	_leg_links.clear()
+	var index := {}
+	for bone_name in _rig.bone_order():
+		if without_surfaces and SoftBody.is_surface(bone_name):
+			_global_pos.erase(bone_name)
+			_global_angle.erase(bone_name)
+			continue
+		var at := _chain_bones.size()
+		var parent := int(index.get(_rig.parent_of(bone_name), -1))
+		index[bone_name] = at
+		_all_links.append(at)
+		if bone_name in LEG_CHAINS[0] or bone_name in LEG_CHAINS[1] or parent in _leg_links:
+			_leg_links.append(at)
+		_chain_bones.append(_rig.bone(bone_name))
+		_chain_names.append(bone_name)
+		_chain_parents.append(parent)
+	_chain_angles.resize(_chain_bones.size())
+	_chain_points.resize(_chain_bones.size())
 
 
 func _forward_kinematics() -> void:
-	for bone_name in _rig.bone_order():
-		var parent := _rig.parent_of(bone_name)
-		var b := _rig.bone(bone_name)
-		if parent == &"":
-			_global_angle[bone_name] = b.rotation
-			_global_pos[bone_name] = b.position
-		else:
-			var parent_angle: float = _global_angle.get(parent, 0.0)
-			_global_angle[bone_name] = parent_angle + b.rotation
-			_global_pos[bone_name] = _global_pos.get(parent, Vector2.ZERO) + b.position.rotated(parent_angle)
+	_chain_kinematics(_all_links)
+
+
+func _chain_kinematics(links: PackedInt32Array) -> void:
+	for i in links:
+		var bone := _chain_bones[i]
+		var parent := _chain_parents[i]
+		var angle := bone.rotation
+		var point := bone.position
+		if parent >= 0:
+			var above := _chain_angles[parent]
+			angle += above
+			point = _chain_points[parent] + point.rotated(above)
+		_chain_angles[i] = angle
+		_chain_points[i] = point
+		_global_angle[_chain_names[i]] = angle
+		_global_pos[_chain_names[i]] = point
 
 
 # ---------------------------------------------------------------------------

@@ -138,15 +138,7 @@ var _leg_lock := 1.0  ## 站定的程度：1 腿站直
 var _balance_speed := 5.0
 var _balance_limit := 0.0
 var _balance_gain := 0.85
-## 正向運動學的快取：照父在前的順序排好的骨頭、父骨頭的序號、名稱。一格要重算好幾次，不要每次都查字典。
-var _chain_bones: Array[Bone2D] = []
-var _chain_names: Array[StringName] = []
 var _leg_turn := 0.0  ## 現在兩腿根部前後錯開多少
-var _all_links := PackedInt32Array()
-var _leg_links := PackedInt32Array()
-var _chain_parents := PackedInt32Array()
-var _chain_angles := PackedFloat32Array()
-var _chain_points := PackedVector2Array()
 var _balance_x := 0.0
 var _hands: Dictionary = {}
 var _wrist_limit := PI  ## 手腕最多彎多少（弧度）
@@ -212,7 +204,7 @@ func _init(rig: CharacterRig) -> void:
 		_balance_speed = SoftBody.number(_balance, "speed", 5.0, "balance", rig.skin_id)
 		_balance_limit = SoftBody.number(_balance, "limit", 0.55, "balance", rig.skin_id) * rig.rest(&"leg_front_lower").length()
 		_balance_gain = SoftBody.number(_balance, "gain", 0.85, "balance", rig.skin_id)
-		_cache_chain()
+		_cache_chain(true)
 	var mine: Variant = RigLibrary.load_json(MOTION_PATH % rig.skin_id).get("npc", {})
 	if typeof(mine) != TYPE_DICTIONARY:
 		return
@@ -548,68 +540,11 @@ func _step_balance(delta: float) -> void:
 	_balance_x = lerpf(_balance_x, want, 1.0 - exp(-_balance_speed * delta))
 
 
-func _cache_chain() -> void:
-	var index := {}
-	for bone_name in _rig.bone_order():
-		if SoftBody.is_surface(bone_name):
-			# 只推動網格的骨頭（腹、胸廓、下襬）不算位置；初始化時算過的舊值也拿掉，躺下找最低點才不會讀到它
-			_global_pos.erase(bone_name)
-			_global_angle.erase(bone_name)
-			continue
-		index[bone_name] = _chain_bones.size()
-		_all_links.append(_chain_bones.size())
-		if bone_name in LEG_CHAINS[0] or bone_name in LEG_CHAINS[1]:
-			_leg_links.append(_chain_bones.size())
-		_chain_bones.append(_rig.bone(bone_name))
-		_chain_names.append(bone_name)
-		_chain_parents.append(int(index.get(_rig.parent_of(bone_name), -1)))
-	_chain_angles.resize(_chain_bones.size())
-	_chain_points.resize(_chain_bones.size())
-
-
 func _forward_kinematics() -> void:
 	if _skip_chain:
 		_skip_chain = false
 		return
-	if _chain_bones.is_empty():
-		super._forward_kinematics()
-		return
-	_chain_kinematics(_all_links)
-
-
-## 腿以外的骨頭沒動，只重算腿。
-func _leg_kinematics() -> void:
-	if _chain_bones.is_empty():
-		super._leg_kinematics()
-	else:
-		_chain_kinematics(_leg_links)
-
-
-func _chain_kinematics(links: PackedInt32Array) -> void:
-	for i in links:
-		var bone := _chain_bones[i]
-		var parent := _chain_parents[i]
-		var angle := bone.rotation
-		var point := bone.position
-		if parent >= 0:
-			var above := _chain_angles[parent]
-			angle += above
-			point = _chain_points[parent] + point.rotated(above)
-		_chain_angles[i] = angle
-		_chain_points[i] = point
-		_global_angle[_chain_names[i]] = angle
-		_global_pos[_chain_names[i]] = point
-
-
-## 只推動網格的骨頭（腹、胸廓、裙襬）沒有姿勢角度，不必寫。
-func _write_angles() -> void:
-	if _chain_bones.is_empty():
-		super._write_angles()
-		return
-	for i in _chain_bones.size():
-		_chain_bones[i].rotation = _angles[_chain_names[i]]
-	for bone_name: StringName in _overlay:
-		_rig.bone(bone_name).rotation += _overlay[bone_name]
+	super._forward_kinematics()
 
 
 ## 骨頭角度套上去之後，再把呼吸、肩胛與骨盆左右擺寫到骨頭的位置上（同一格會重套好幾次，都從靜止值算起）。

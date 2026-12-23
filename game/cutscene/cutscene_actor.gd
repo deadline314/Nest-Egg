@@ -449,7 +449,7 @@ func _level_step() -> float:
 	for reach: CutsceneReach in _reaches:
 		if reach.active() and not reach.complete():
 			return LEVEL_STEP
-	if _out_of_view(LEVEL_MARGIN):
+	if rig.out_of_view(LEVEL_MARGIN):
 		return HIDDEN_STEP
 	return CALM_STEP if _calm else LEVEL_STEP
 
@@ -463,22 +463,13 @@ func warm_up(seconds: float) -> void:
 
 
 const UNSEEN_STEP := 1.0 / 15.0  ## 畫面外站著的人多久動一次就好
-const UNSEEN_HEIGHT := 90.0  ## 人的身高（骨架單位）抓寬一點
 const UNSEEN_MARGIN := 0.35  ## 離畫面邊緣多遠才算看不到（畫面寬高的比例）
 var _unseen_time := 0.0
 
 
 ## 站在畫面外、沒有在走也沒有拿東西的人，不必每格算呼吸與小動作。
 func _can_rest_unseen(velocity: Vector2) -> bool:
-	return velocity.is_zero_approx() and not (_settling or turning() or hand_targets_active()) and _out_of_view(UNSEEN_MARGIN)
-
-
-func _out_of_view(margin: float) -> bool:
-	if not is_inside_tree():
-		return false
-	var screen := get_viewport_rect()
-	var reach := screen.size * margin + Vector2.ONE * absf(get_global_transform_with_canvas().get_scale().y) * rig.body_scale() * UNSEEN_HEIGHT
-	return not screen.grow_individual(reach.x, reach.y, reach.x, reach.y).has_point(get_global_transform_with_canvas().origin)
+	return velocity.is_zero_approx() and not (_settling or turning() or hand_targets_active()) and rig.out_of_view(UNSEEN_MARGIN)
 
 
 func _advance_stage_actor(delta: float) -> void:
