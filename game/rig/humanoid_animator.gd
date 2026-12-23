@@ -1288,6 +1288,11 @@ const TELEPORT_DISTANCE := 48.0
 var _last_position := Vector2.INF
 
 
+## 所有次級擺動現在的角度（弧度）。
+func spring_angles() -> Array[float]:
+	return _spring_angle.values()
+
+
 ## 所有次級擺動（頭髮、衣襬、區域擺動）回到靜止位置、速度歸零。重生、進出過場、換場景後呼叫；翻面與瞬移時動畫器自己會呼叫。
 func reset_springs() -> void:
 	_stop_peak = 0.0

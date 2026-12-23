@@ -25,6 +25,7 @@ func run() -> void:
 	await _test_riot_shield_is_shown()
 	await _test_riot_shield_drops_flat()
 	await _test_corpse_at_a_ledge()
+	await _test_still_corpse_stops_updating()
 	check_enemy_data([CALLER], [&"collector_caller_contact"])
 	await _test_caller_brings_backup()
 	await _test_caller_call_breaks_out_of_sight()
@@ -229,6 +230,58 @@ func _test_corpse_at_a_ledge() -> void:
 		await physics_frames(2)
 	plank.queue_free()
 	await end_level(level)
+
+
+## 躺平不動的敵人不再算姿勢（NE-581）：停下的那一格就是最後的姿勢，腳下的地面不見時馬上醒來往下掉。
+func _test_still_corpse_stops_updating() -> void:
+	await open_level(10.0)
+	for id: String in ["grunt", "elite_grunt", "sniper", "slasher", "flamer", "shield_rusher", "heavy_gunner"]:
+		var enemy := spawn("res://data/enemies/%s.tres" % id, 30.0)
+		await physics_frames(3)
+		await _knock_down(enemy)
+		var waited := 0
+		while is_instance_valid(enemy) and enemy._corpse_rest._still < CorpseRest.TICKS and waited < 110:
+			await physics_frames(1)
+			waited += 1
+		check(is_instance_valid(enemy) and waited < 110, "a beaten %s stops updating once it lies still (after %d frames)" % [id, waited])
+		if not is_instance_valid(enemy):
+			continue
+		enemy.rig.pose_change()
+		for i in 40:
+			enemy._drive_rig(1.0 / 60.0)
+		var missed := enemy.rig.pose_change()
+		check(missed < 0.01, "the %s was already in its final pose (%.4f left)" % [id, missed])
+		enemy.queue_free()
+		await physics_frames(2)
+	var plank := StaticBody2D.new()
+	plank.collision_layer = Layers.WORLD
+	var shape := CollisionShape2D.new()
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(160.0, 8.0)
+	shape.shape = rect
+	plank.add_child(shape)
+	plank.position = Vector2(30.0 * 16.0, level.player.global_position.y - 64.0)
+	level.add_child(plank)
+	var enemy := spawn("res://data/enemies/grunt.tres", 30.0)
+	enemy.global_position = plank.position + Vector2(0.0, -4.0)
+	await physics_frames(3)
+	await _knock_down(enemy)
+	while enemy._corpse_rest._still < CorpseRest.TICKS:
+		await physics_frames(1)
+	var lay_at := enemy.global_position.y
+	plank.free()
+	await physics_frames(4)
+	check(enemy._corpse_rest._still < CorpseRest.TICKS and enemy.global_position.y > lay_at, "a still body wakes and falls when the floor under it is gone")
+	enemy.queue_free()
+	await end_level(level)
+
+
+func _knock_down(enemy: Enemy) -> void:
+	var info := DamageInfo.create(99999, Combat.Team.PLAYER, &"rest_test")
+	info.ignore_invulnerability = true
+	info.origin = enemy.global_position + Vector2(40.0, -20.0)
+	enemy.health.take_damage(info)
+	await physics_frames(30)
 
 
 ## 倒下的鎮暴員：盾牌脫手，躺平停在地上，不留在手上也不沉進地板（NE-589）。

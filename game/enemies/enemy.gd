@@ -160,6 +160,7 @@ var _give_way := 0
 var _flinch_left := 0.0
 var _death_tween: Tween
 var _corpse_ledge := CorpseLedge.new()
+var _corpse_rest := CorpseRest.new()
 ## 機械類敵人（沒有骨架）的受擊身體反應：0~1 隨時間衰減，方向是被推的方向；損傷階段與冒煙計時。
 var _body_kick := 0.0
 var _body_kick_dir := 1.0
@@ -628,7 +629,11 @@ func _physics_process(delta: float) -> void:
 			if data.uses_gravity:
 				_corpse_ledge.tick(delta, self, rig, _rig_input)
 			move_and_slide()
-			_drive_rig(delta)
+			if _corpse_rest.resting(self):
+				rig.hold(delta)
+			else:
+				_drive_rig(delta)
+				_corpse_rest.watch(rig)
 		elif creature != null and creature.motion() != null:
 			_drive_creature(delta)  # 四足動作層有倒地的動作（NE-532）；其他零件式生物照舊停在原姿勢
 		return

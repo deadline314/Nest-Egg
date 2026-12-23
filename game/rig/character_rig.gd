@@ -389,8 +389,7 @@ func animate(delta: float, input: RigInput) -> void:
 	if turn != null:
 		turn.before_pose(input.facing)
 	facing = input.facing
-	_apply_fill((LightKit.enemy_fill if use_enemy_fill else LightKit.character_fill) if use_level_lighting else 1.0)
-	_apply_light_cap((LightKit.enemy_light_cap if use_enemy_fill else LightKit.character_light_cap) if use_level_lighting else LightKit.character_light_cap_for(_local_ambient_luma, 1.0))
+	_follow_lighting()
 	_update_hand_grips(input)
 	animator.update(delta, input)
 	if not is_nan(footstep_db):
@@ -399,11 +398,49 @@ func animate(delta: float, input: RigInput) -> void:
 	if scene_tree == null or not scene_tree.paused:
 		_update_eye_states(delta, input)
 	refresh_limbs()
+	_fade_flash(delta)
+
+
+## 姿勢停在上一格，只跟著場景的光與受擊閃白（NE-581：躺著不動的身體用）。
+func hold(delta: float) -> void:
+	if not _valid:
+		return
+	_follow_lighting()
+	_fade_flash(delta)
+
+
+func _follow_lighting() -> void:
+	_apply_fill((LightKit.enemy_fill if use_enemy_fill else LightKit.character_fill) if use_level_lighting else 1.0)
+	_apply_light_cap((LightKit.enemy_light_cap if use_enemy_fill else LightKit.character_light_cap) if use_level_lighting else LightKit.character_light_cap_for(_local_ambient_luma, 1.0))
+
+
+func _fade_flash(delta: float) -> void:
 	if _flash_left > 0.0:
 		_flash_left -= delta
 		if _flash_left <= 0.0:
 			_skeleton.modulate = Color.WHITE
 			_sync_attachments(_fill)
+
+
+var _pose_before := PackedFloat32Array()
+
+
+## 和上一次呼叫相比，變得最多的一根骨頭（或頭髮、衣襬）動了多少：轉角是弧度，位移以 100 像素當 1。第一次呼叫回傳 INF。
+func pose_change() -> float:
+	var now := PackedFloat32Array()
+	for bone_name: StringName in _bones:
+		var b := _bones[bone_name]
+		now.append(b.rotation)
+		now.append(b.position.x * 0.01)
+		now.append(b.position.y * 0.01)
+	for angle: float in animator.spring_angles():
+		now.append(angle)
+	var most := INF if now.size() != _pose_before.size() else 0.0
+	if most == 0.0:
+		for i in now.size():
+			most = maxf(most, absf(now[i] - _pose_before[i]))
+	_pose_before = now
+	return most
 
 
 func _play_footfalls() -> void:
