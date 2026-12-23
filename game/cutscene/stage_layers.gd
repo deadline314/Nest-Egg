@@ -785,10 +785,11 @@ class _Text:
 
 ## 紙上的字（ST-78、ST-79）：由遊戲寫，跟著玩家選的語言換；紙本身的圖不帶字。
 ## size 是最大字高，width 放不下就縮小；line 是行距。shake 0＝印刷字，越大越像手抖的人寫的；drift 是每個字往下偏多少；
-## 同一個 seed 每次寫出來都一樣。angle 是紙擺歪的角度（度）。
+## 同一個 seed 每次寫出來都一樣。angle 是紙擺歪的角度（度）。align "center"＝pos 是每一行的中間（欄名、標籤）。
 class _Writing:
 	extends Node2D
 	const RASTER := 3.0   # 用三倍大的字縮回來畫，鏡頭推近也清楚
+	const MIN_PIXELS := 24   # 機器小螢幕上的字只有幾個單位高，至少用這麼大的字縮
 	var _lines: PackedStringArray
 	var _color: Color
 	var _size: float
@@ -796,6 +797,7 @@ class _Writing:
 	var _shake: float
 	var _drift: float
 	var _seed: int
+	var _centred: bool
 
 	func _init(def: Dictionary) -> void:
 		var text := str(def["text"]) if Story.language == StoryLocale.SOURCE_LANGUAGE else str(def.get(Story.language, def["text"]))
@@ -808,6 +810,7 @@ class _Writing:
 		_shake = maxf(float(def.get("shake", 0.0)), 0.0)
 		_drift = float(def.get("drift", 0.0))
 		_seed = int(def.get("seed", 1))
+		_centred = str(def.get("align", "left")) == "center"
 		var widest := 0.0
 		for line: String in _lines:
 			widest = maxf(widest, UiKit.font().get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, int(_size * RASTER)).x / RASTER)
@@ -817,12 +820,14 @@ class _Writing:
 
 	func _draw() -> void:
 		var font := UiKit.font()
-		var pixels := int(_size * RASTER)
+		var pixels := maxi(int(_size * RASTER), MIN_PIXELS)
 		var shrink := _size / float(pixels)
 		var rng := RandomNumberGenerator.new()
 		rng.seed = _seed
 		for row in _lines.size():
 			var pen := Vector2(0.0, _line * row)
+			if _centred:
+				pen.x -= font.get_string_size(_lines[row], HORIZONTAL_ALIGNMENT_LEFT, -1, pixels).x * shrink * 0.5
 			if _shake <= 0.0:
 				draw_set_transform(pen, 0.0, Vector2.ONE * shrink)
 				draw_string(font, Vector2.ZERO, _lines[row], HORIZONTAL_ALIGNMENT_LEFT, -1, pixels, _color)

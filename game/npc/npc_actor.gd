@@ -379,6 +379,8 @@ func _build_visual() -> void:
 	_actor.set_pose(data.current_pose(GameState.has_flag))
 	_actor.set_loop(data.current_loop(GameState.has_flag), data.loop_scale)
 	_actor.face(data.facing)
+	if data.expression != &"" and not _actor.set_expression(data.expression):
+		push_warning("[NpcActor] %s 的外觀 %s 沒有表情 %s，維持平常的臉。" % [data.id, data.rig_id, data.expression])
 	_rest_hands()
 	_actor.warm_up(data.start_phase)
 	if data.kind == NpcData.Kind.PERSON and not rig_id.is_empty():

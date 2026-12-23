@@ -4,6 +4,18 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[3]
 S=Path(__file__).with_name('plaza_queue_strip.png')
 a=Image.open(S).convert('RGBA'); foot=516
+# 截圖之後隊伍改成全部面向機器：小販和隊尾的人原地左右翻（截圖裡他們還面向右）
+for box,knee_x in (((972,300,1030,512),1025),((1216,290,1292,512),None)):   # knee_x：從這裡往右、不是圍裙的黃色就是前面蹲著的人的膝蓋，不跟著翻
+    person=a.crop(box); a.paste((0,0,0,0),box); stay=Image.new('RGBA',person.size)
+    for x in range((knee_x or box[2])-box[0],person.width):
+        for y in range(380-box[1],person.height):
+            r,g,b,_=px=person.getpixel((x,y))
+            if r<b+60: stay.putpixel((x,y),px); person.putpixel((x,y),(0,0,0,0))
+    a.alpha_composite(stay,box[:2]); a.alpha_composite(person.transpose(Image.FLIP_LEFT_RIGHT),box[:2])
+for x in range(1030,1040):   # 圍裙下襬翻走以後留在膝蓋旁的一小角
+    for y in range(440,512):
+        r,g,b,_=a.getpixel((x,y))
+        if r>=b+60: a.putpixel((x,y),(0,0,0,0))
 # 地上的黑影在遠處看不到，切掉腳底以下
 fig=a.crop((590,110,1350,foot+4))
 W,H=fig.width+260,fig.height+150

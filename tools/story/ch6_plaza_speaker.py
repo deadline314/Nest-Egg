@@ -32,19 +32,19 @@ UMBRELLA_SCALE = 0.235                # 傘面寬 0.73H
 UMBRELLA_HAND = [-24.0, -88.0]        # 傘柄舉在臉前面一點、下巴高：傘緣在頭頂上，手不擋臉
 COAT_GRIP = [41.0, 34.0]
 COAT_SCALE = 0.28
-COAT_HAND = [10.0, -64.0]             # 抱在胸腹前，另一隻手在底下托著
-COAT_FAR_HAND = [3.0, -62.0]
+COAT_HAND = [-10.0, -64.0]            # 抱在胸腹前，另一隻手在底下托著
+COAT_FAR_HAND = [-3.0, -62.0]
 PALM = [75.5, 40.0]
 KNEES = dict(front=[-13.0, -33.0], back=[-16.0, -34.0])     # 蹲著的人兩隻手擱在自己膝上，不碰到前面的人
 QUEUE = (
     dict(ident="queue_worker", kind="night_worker", x=49, loop="yawn", phase=1.0),        # 下工直接來排，輪到申請亭前了
-    dict(ident="queue_hawker", kind="ch2_hawker", x=92, facing=1, phase=5.6),   # 回頭陪後面蹲著的人說話
+    dict(ident="queue_hawker", kind="ch2_hawker", x=92, phase=5.6, expression="somber"),   # 等家人的隊伍裡沒有人笑
     dict(ident="queue_nurse", kind="nurse", x=151, pose="squat", phase=2.9, hands=KNEES,
          pose_reason="值完夜班來排，隊伍半天沒動，蹲下來歇腳。", pose_support="兩腳踩在廣場地磚上，後面的人把傘撐在她頭上。"),
     dict(ident="queue_umbrella", kind="resident", x=206, phase=4.2, holds=(UMBRELLA, UMBRELLA_GRIP, UMBRELLA_HAND)),
-    # 隊尾：聽見開始念名字，轉過來看喇叭；手上抱著要給裡面那個人換的外套。
+    # 隊尾：手上抱著要給裡面那個人換的外套。
     # 外觀不能用當過有名字或有台詞角色的人（玩家會認成同一個人）
-    dict(ident="queue_last", kind="harbor_lamplighter_demo", x=254, facing=1, phase=3.5, holds=(COAT, COAT_GRIP, COAT_HAND),
+    dict(ident="queue_last", kind="harbor_lamplighter_demo", x=254, phase=3.5, holds=(COAT, COAT_GRIP, COAT_HAND),
          hands=dict(back=COAT_FAR_HAND)),
 )
 PAUSES = (2.0, 1.4, 1.2, 1.0)  # 開頭只有雨聲的廣場、念完名字、認出聲音、燈說完
@@ -71,10 +71,10 @@ SHOT_RIN = dict(x=372, y=228, zoom=2.2, feet=235)              # 凜在聽，喇
 
 
 def _person(index: int, person: dict) -> list[dict]:
-    spec = {key: value for key, value in person.items() if key not in ("ident", "kind", "x", "phase", "holds", "hands", "facing")}
+    spec = {key: value for key, value in person.items() if key not in ("ident", "kind", "x", "phase", "holds", "hands", "expression")}
     who = person["ident"]
-    steps = [{**actor(who, person["kind"], person["x"], FLOOR, facing=person.get("facing", -1), scale=SCALE, **spec),
-              "phase": person["phase"], "layer": index % 3}]
+    steps = [{**actor(who, person["kind"], person["x"], FLOOR, facing=-1, scale=SCALE, **spec),
+              "phase": person["phase"], "layer": index % 3, **({"expression": person["expression"]} if "expression" in person else {})}]
     if "holds" in person:
         prop, grip, hand = person["holds"]
         reach = dict(do="reach", id=who, hand="front", contact=PALM, time=0.0, wait=True)
@@ -94,7 +94,7 @@ def _shot(shot: dict, fade: float) -> list[dict]:
     if held:
         scene["props"] = held
     # 凜先登場：排隊的人要先把手擺好（好幾格），她排在後面的話切鏡時會慢半拍才出現
-    return ([scene, {**actor("rin", "rin", RIN_X, FLOOR, facing=1, scale=SCALE), "hands_still": True, "layer": 3}]
+    return ([scene, {**actor("rin", "rin", RIN_X, FLOOR, facing=1, scale=SCALE, loop="look_up" if shot is SHOT_WIDE else None), "hands_still": True, "layer": 3}]
             + [step for index, person in enumerate(QUEUE) if person in seen for step in _person(index, person)])
 
 

@@ -2,7 +2,8 @@
 
 控制室留了線：三頁都播完。電話轉給了凜：只播出第一頁，喇叭重播那一段，然後停在「播出中斷，待續」。
 公告整段聽完才一次寫入兩個旗標（SETTLED＝有結果了、COMPLETE＝三頁都播完）；中途離開什麼都不寫，回來可以重聽。
-廣播牌與公共稿只畫播出去的頁（tools/assets/build_ch6_broadcast_insert.py）；圖上只有編號與格子，文字都在字幕裡。
+廣播牌與公共稿只畫播出去的頁（tools/assets/build_ch6_broadcast_insert.py）；圖上只有編號與格子；
+牌子的標題、欄名和總數由遊戲照語言寫在圖上（總數照 ch6_broadcast_pages.py 的格子算），其他文字都在字幕裡。
 舞台、隊伍和鏡頭沿用 CH6-1（ch6_plaza_speaker.py）。
 """
 from __future__ import annotations
@@ -10,6 +11,7 @@ from __future__ import annotations
 from build_ch1_story import cam, fade, letterbox, sfx, stage, wait
 from ch1_closure import Quest, QuestStep, all_of, flag, negate, say, set_flag
 from ch2_stages import Stage
+import ch6_broadcast_pages as pages_of
 import ch6_plaza_speaker as plaza
 from ch6_control_station_story import DECIDED, RELAYED
 
@@ -22,32 +24,85 @@ WOMAN = "queue_woman"                  # 名牌只寫「排隊的女人」；人
 
 ART = "res://art/environment/scene_props/ch6_broadcast/ch6_broadcast__%s_%d.png"
 INSERT_POS, INSERT_SCALE = (0.0, 0.0), 0.5     # 1280×720 鋪滿 640×360 的舞台
-INSERT_VIEW = (320.0, 187.0, 0.87)             # 欄號到最後一列都落在上黑邊和對話框之間
+INSERT_VIEW = (320.0, 183.0, 0.87)             # 標題到最後一列都落在上黑邊和對話框之間
 
 
-def _insert(ident: str, name: str, states: tuple[int, ...]) -> Stage:
+LED = "#d6f0ff"
+TITLE = ("第十七批復原名單", "第十七便　復元名簿", "Batch Seventeen: restoration list")
+HEADS = (("姓名", "名前", "Name"), ("復原費", "復元費", "Fee"), ("付款人", "支払人", "Payer"))
+EMPTY_BOX = ("空格是本人還沒同意公開", "空欄は本人がまだ同意していない", "Empty box: not agreed to yet")
+WAITING = ("還沒播出", "放送待ち", "Not on air yet")
+DIGITS = "零一二三四五六七八九"
+
+
+def _number(value: int) -> str:
+    """兩位數以內的中文數字（十五、九）。"""
+    tens, ones = divmod(value, 10)
+    return ("" if tens < 2 else DIGITS[tens]) + ("十" if tens else "") + (DIGITS[ones] if ones or not tens else "")
+
+
+def _total(pages: int) -> tuple[str, str, str]:
+    if not pages:
+        return WAITING
+    rows, full = pages_of.totals(pages)
+    return (f"{_number(rows)}筆，{_number(full)}筆三格都公開", f"{_number(rows)}件のうち{_number(full)}件は三欄とも公開",
+            f"{rows} entries, {full} with all three boxes public")
+
+
+def _writing(ident: str, words: tuple[str, str, str], x: float, y: float, size: float, width: float, **extra) -> dict:
+    """圖上的位置（1280×720 的像素，y 是字的底線）換成舞台座標。"""
+    zh, ja, en = words
+    return {"kind": "writing", "id": ident, "text": zh, "ja": ja, "en": en, "pos": [round(x * INSERT_SCALE, 1), round(y * INSERT_SCALE, 1)],
+            "size": size, "width": width, "color": LED, **extra}
+
+
+def _board_writing() -> tuple[tuple[dict, ...], tuple]:
+    """（文字圖層, 亮幾頁時哪些字看得到）。"""
+    left, top, right, bottom = pages_of.BOARD
+    layers = [_writing("title", TITLE, (left + right) / 2, pages_of.TITLE_BOTTOM - 17, 16, 400, align="center"),
+              _writing("empty_box", EMPTY_BOX, right - 26 - 440, bottom - 24, 11, 220)]
+    shown = {}
+    for page in range(len(pages_of.PAGES)):
+        for column, words in enumerate(HEADS):
+            ident = f"head_{page + 1}_{column + 1}"
+            layers.append(_writing(ident, words, pages_of.column_centre(page, column), pages_of.TITLE_BOTTOM + 48, 12, 39, align="center"))
+            shown[ident] = lambda count, page=page: count > page
+    for total in range(len(pages_of.PAGES) + 1):
+        layers.append(_writing(f"total_{total}", _total(total), left + 26, bottom - 22, 15, 330))
+        shown[f"total_{total}"] = lambda count, total=total: count == total
+    return tuple(layers), tuple((f"pages_{count}", {"layers": {ident: float(rule(count)) for ident, rule in shown.items()}})
+                                for count in range(len(pages_of.PAGES) + 1))
+
+
+def _insert(ident: str, name: str, states: tuple[int, ...], writing: tuple[dict, ...] = (), light_states: tuple = ()) -> Stage:
     first, *others = states
-    return Stage(ident=ident, floor=330.0, scale=1.0, shot=INSERT_VIEW, layers=(
+    return Stage(ident=ident, floor=330.0, scale=1.0, shot=INSERT_VIEW, light_states=light_states, layers=(
         {"kind": "gradient", "top": "#04050c", "bottom": "#04050c", "parallax": 0.0},
         {"kind": "sprite", "id": name, "path": ART % (name, first), "pos": list(INSERT_POS), "scale": INSERT_SCALE,
          "source_width": 1280, "filter": "linear", "lighting": "baked",
          "states": {f"pages_{count}": {"path": ART % (name, count)} for count in others}},
+        *writing,
     ))
 
 
-BOARD_STAGE = _insert("ch6_broadcast_board", "board", (0, 1, 2, 3))
+BOARD_STAGE = _insert("ch6_broadcast_board", "board", (0, 1, 2, 3), *_board_writing())
 SHEET_STAGE = _insert("ch6_public_sheet", "sheet", (0, 1, 3))
 
 
-def _close(insert: Stage, name: str, pages: int, fade_in: float = 0.4) -> dict:
+def _close(insert: Stage, name: str, pages: int, fade_in: float = 0.4) -> tuple[dict, ...]:
     scene = stage(insert.ident, *INSERT_VIEW, fade_in=fade_in)
     if pages:
         scene["props"] = {name: {"state": f"pages_{pages}"}}
-    return scene
+    return (scene, _board_words(pages)) if insert is BOARD_STAGE else (scene,)
+
+
+def _board_words(count: int) -> dict:
+    """牌子上的欄名與總數換成亮 count 頁時的樣子。"""
+    return {"do": "fx", "kind": "lights", "state": f"pages_{count}", "time": 0.0}
 
 
 def _light_page(count: int) -> tuple[dict, ...]:
-    return ({"do": "prop", "id": "board", "state": f"pages_{count}"}, sfx("switch", -20.0))
+    return ({"do": "prop", "id": "board", "state": f"pages_{count}"}, _board_words(count), sfx("switch", -20.0))
 
 
 def _speaker() -> list[dict]:
@@ -59,8 +114,8 @@ def _complete_steps() -> tuple[dict, ...]:
     return (
         *_speaker(), letterbox(), wait(1.0),
         say("su", "三頁我都念完了。如果想知道自己的那一筆，可以到廣場來問我。"),
-        _close(BOARD_STAGE, "board", 0), wait(0.6),
-        *_light_page(1), wait(0.7), *_light_page(2), wait(0.7), *_light_page(3), wait(1.4),
+        *_close(BOARD_STAGE, "board", 0), wait(0.6),
+        *_light_page(1), wait(0.7), *_light_page(2), wait(0.7), *_light_page(3), wait(3.2),
         *plaza._shot(plaza.SHOT_WIDE, 0.8), wait(2.2),
         fade(1.0, 0.8),
     )
@@ -71,7 +126,7 @@ def _interrupted_steps() -> tuple[dict, ...]:
     return (
         *_speaker(), letterbox(), wait(1.0),
         say("su", "剛才訊號斷掉了，後面兩頁沒有播出去。我會再找時間重新播一次。"),
-        _close(BOARD_STAGE, "board", 0), wait(0.6),
+        *_close(BOARD_STAGE, "board", 0), wait(0.6),
         *_light_page(1), wait(0.5),
         say("su", "第一頁我再念一次，有名字、復原費，還有是誰幫他付的。"),
         sfx("ch2_radio_static", -6.0), wait(1.6),
@@ -103,7 +158,7 @@ def _queue_steps() -> tuple[dict, ...]:
 
 
 def _reading(insert: Stage, name: str, pages: int, *lines: str) -> tuple[dict, ...]:
-    return (_close(insert, name, pages), wait(0.4), *(say("label", line) for line in lines))
+    return (*_close(insert, name, pages), wait(0.4), *(say("label", line) for line in lines))
 
 
 COLUMNS = ("第一格是姓名，本人同意才念。", "第二格是復原費。", "第三格是誰替他付。", "空著的格子，本人還沒同意公開。")
@@ -112,7 +167,7 @@ GUIDE_HEAD, GUIDE_ROWS, PAGES_SPOT = (190.0, 120.0), (190.0, 162.0), (384.0, 150
 
 def _sheet_steps(pages: int, beside: str = "") -> tuple[dict, ...]:
     """公共稿：先看欄位對照的三格，再看空格是什麼；有播出去的頁就把鏡頭帶過去。"""
-    steps = [_close(SHEET_STAGE, "sheet", pages), wait(0.4), cam(*GUIDE_HEAD, zoom=1.7, t=1.0, wait_for=True),
+    steps = [*_close(SHEET_STAGE, "sheet", pages), wait(0.4), cam(*GUIDE_HEAD, zoom=1.7, t=1.0, wait_for=True),
              *(say("label", line) for line in COLUMNS[:3]), cam(*GUIDE_ROWS, zoom=1.7, t=0.8, wait_for=True), say("label", COLUMNS[3])]
     if beside:
         steps += [cam(*PAGES_SPOT, zoom=1.25, t=1.2, wait_for=True), say("label", beside)]

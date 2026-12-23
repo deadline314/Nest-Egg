@@ -4,6 +4,15 @@
   "rig": "res://art/rigs/ch2_hawker.json",
   "texture_scale": 0.05,
   "scale": 1.0,
+  "eye_states": {
+    "part": "head",
+    "half_texture": "head_half",
+    "closed_texture": "head_closed",
+    "timing": {},
+    "expressions": {
+      "somber": "head_somber"
+    }
+  },
   "description": "外觀（skin）定義：textures 是零件圖片的尺寸與支點；parts 是把圖片掛到骨頭上的方式。由 tools/comfyui/cut_layers.py 依分件圖層切出。",
   "textures": {
     "pelvis": {
@@ -124,6 +133,42 @@
         69.8,
         13.0
       ]
+    },
+    "head_half": {
+      "file": "parts/head_half.png",
+      "size": [
+        193,
+        157
+      ],
+      "pivot": [
+        105.93,
+        173.37
+      ],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "head_closed": {
+      "file": "parts/head_closed.png",
+      "size": [
+        193,
+        157
+      ],
+      "pivot": [
+        105.93,
+        173.37
+      ],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "head_somber": {
+      "file": "parts/head_somber.png",
+      "size": [
+        193,
+        157
+      ],
+      "pivot": [
+        105.93,
+        173.37
+      ],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     }
   },
   "parts": [

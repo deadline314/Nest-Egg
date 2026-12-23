@@ -872,6 +872,7 @@
      "facing": 1,
      "scale": 2.0,
      "weapon": "",
+     "loop": "look_up",
      "hands_still": true,
      "layer": 3
     },
@@ -898,11 +899,12 @@
       92,
       296
      ],
-     "facing": 1,
+     "facing": -1,
      "scale": 2.0,
      "weapon": "",
      "phase": 5.6,
-     "layer": 1
+     "layer": 1,
+     "expression": "somber"
     },
     {
      "do": "actor",
@@ -1013,7 +1015,7 @@
       254,
       296
      ],
-     "facing": 1,
+     "facing": -1,
      "scale": 2.0,
      "weapon": "",
      "phase": 3.5,
@@ -1060,7 +1062,7 @@
      "wait": true,
      "space": "actor",
      "to": [
-      10.0,
+      -10.0,
       -64.0
      ],
      "angle": 1.5707963267948966
@@ -1071,7 +1073,7 @@
      "hand": "back",
      "space": "actor",
      "to": [
-      3.0,
+      -3.0,
       -62.0
      ],
      "time": 0.0,
@@ -1160,7 +1162,7 @@
       254,
       296
      ],
-     "facing": 1,
+     "facing": -1,
      "scale": 2.0,
      "weapon": "",
      "phase": 3.5,
@@ -1207,7 +1209,7 @@
      "wait": true,
      "space": "actor",
      "to": [
-      10.0,
+      -10.0,
       -64.0
      ],
      "angle": 1.5707963267948966
@@ -1218,7 +1220,7 @@
      "hand": "back",
      "space": "actor",
      "to": [
-      3.0,
+      -3.0,
       -62.0
      ],
      "time": 0.0,
@@ -1321,7 +1323,7 @@
       254,
       296
      ],
-     "facing": 1,
+     "facing": -1,
      "scale": 2.0,
      "weapon": "",
      "phase": 3.5,
@@ -1368,7 +1370,7 @@
      "wait": true,
      "space": "actor",
      "to": [
-      10.0,
+      -10.0,
       -64.0
      ],
      "angle": 1.5707963267948966
@@ -1379,7 +1381,7 @@
      "hand": "back",
      "space": "actor",
      "to": [
-      3.0,
+      -3.0,
       -62.0
      ],
      "time": 0.0,
@@ -3828,10 +3830,16 @@
      "id": "ch6_broadcast_board",
      "pos": [
       320.0,
-      187.0
+      183.0
      ],
      "zoom": 0.87,
      "fade": 0.4
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "pages_0",
+     "time": 0.0
     },
     {
      "do": "wait",
@@ -3841,6 +3849,12 @@
      "do": "prop",
      "id": "board",
      "state": "pages_1"
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "pages_1",
+     "time": 0.0
     },
     {
      "do": "sfx",
@@ -3857,6 +3871,12 @@
      "state": "pages_2"
     },
     {
+     "do": "fx",
+     "kind": "lights",
+     "state": "pages_2",
+     "time": 0.0
+    },
+    {
      "do": "sfx",
      "id": "switch",
      "volume": -20.0
@@ -3871,13 +3891,19 @@
      "state": "pages_3"
     },
     {
+     "do": "fx",
+     "kind": "lights",
+     "state": "pages_3",
+     "time": 0.0
+    },
+    {
      "do": "sfx",
      "id": "switch",
      "volume": -20.0
     },
     {
      "do": "wait",
-     "time": 1.4
+     "time": 3.2
     },
     {
      "do": "scene",
@@ -3908,6 +3934,7 @@
      "facing": 1,
      "scale": 2.0,
      "weapon": "",
+     "loop": "look_up",
      "hands_still": true,
      "layer": 3
     },
@@ -3934,11 +3961,12 @@
       92,
       296
      ],
-     "facing": 1,
+     "facing": -1,
      "scale": 2.0,
      "weapon": "",
      "phase": 5.6,
-     "layer": 1
+     "layer": 1,
+     "expression": "somber"
     },
     {
      "do": "actor",
@@ -4049,7 +4077,7 @@
       254,
       296
      ],
-     "facing": 1,
+     "facing": -1,
      "scale": 2.0,
      "weapon": "",
      "phase": 3.5,
@@ -4096,7 +4124,7 @@
      "wait": true,
      "space": "actor",
      "to": [
-      10.0,
+      -10.0,
       -64.0
      ],
      "angle": 1.5707963267948966
@@ -4107,7 +4135,7 @@
      "hand": "back",
      "space": "actor",
      "to": [
-      3.0,
+      -3.0,
       -62.0
      ],
      "time": 0.0,
@@ -4211,10 +4239,16 @@
      "id": "ch6_broadcast_board",
      "pos": [
       320.0,
-      187.0
+      183.0
      ],
      "zoom": 0.87,
      "fade": 0.4
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "pages_0",
+     "time": 0.0
     },
     {
      "do": "wait",
@@ -4224,6 +4258,12 @@
      "do": "prop",
      "id": "board",
      "state": "pages_1"
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "pages_1",
+     "time": 0.0
     },
     {
      "do": "sfx",
@@ -4286,6 +4326,7 @@
      "facing": 1,
      "scale": 2.0,
      "weapon": "",
+     "loop": "look_up",
      "hands_still": true,
      "layer": 3
     },
@@ -4312,11 +4353,12 @@
       92,
       296
      ],
-     "facing": 1,
+     "facing": -1,
      "scale": 2.0,
      "weapon": "",
      "phase": 5.6,
-     "layer": 1
+     "layer": 1,
+     "expression": "somber"
     },
     {
      "do": "actor",
@@ -4427,7 +4469,7 @@
       254,
       296
      ],
-     "facing": 1,
+     "facing": -1,
      "scale": 2.0,
      "weapon": "",
      "phase": 3.5,
@@ -4474,7 +4516,7 @@
      "wait": true,
      "space": "actor",
      "to": [
-      10.0,
+      -10.0,
       -64.0
      ],
      "angle": 1.5707963267948966
@@ -4485,7 +4527,7 @@
      "hand": "back",
      "space": "actor",
      "to": [
-      3.0,
+      -3.0,
       -62.0
      ],
      "time": 0.0,
@@ -4587,10 +4629,16 @@
      "id": "ch6_broadcast_board",
      "pos": [
       320.0,
-      187.0
+      183.0
      ],
      "zoom": 0.87,
      "fade": 0.4
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "pages_0",
+     "time": 0.0
     },
     {
      "do": "wait",
@@ -4600,6 +4648,12 @@
      "do": "prop",
      "id": "board",
      "state": "pages_1"
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "pages_1",
+     "time": 0.0
     },
     {
      "do": "sfx",
@@ -4616,6 +4670,12 @@
      "state": "pages_2"
     },
     {
+     "do": "fx",
+     "kind": "lights",
+     "state": "pages_2",
+     "time": 0.0
+    },
+    {
      "do": "sfx",
      "id": "switch",
      "volume": -20.0
@@ -4630,13 +4690,19 @@
      "state": "pages_3"
     },
     {
+     "do": "fx",
+     "kind": "lights",
+     "state": "pages_3",
+     "time": 0.0
+    },
+    {
      "do": "sfx",
      "id": "switch",
      "volume": -20.0
     },
     {
      "do": "wait",
-     "time": 1.4
+     "time": 3.2
     },
     {
      "do": "scene",
@@ -4667,6 +4733,7 @@
      "facing": 1,
      "scale": 2.0,
      "weapon": "",
+     "loop": "look_up",
      "hands_still": true,
      "layer": 3
     },
@@ -4693,11 +4760,12 @@
       92,
       296
      ],
-     "facing": 1,
+     "facing": -1,
      "scale": 2.0,
      "weapon": "",
      "phase": 5.6,
-     "layer": 1
+     "layer": 1,
+     "expression": "somber"
     },
     {
      "do": "actor",
@@ -4808,7 +4876,7 @@
       254,
       296
      ],
-     "facing": 1,
+     "facing": -1,
      "scale": 2.0,
      "weapon": "",
      "phase": 3.5,
@@ -4855,7 +4923,7 @@
      "wait": true,
      "space": "actor",
      "to": [
-      10.0,
+      -10.0,
       -64.0
      ],
      "angle": 1.5707963267948966
@@ -4866,7 +4934,7 @@
      "hand": "back",
      "space": "actor",
      "to": [
-      3.0,
+      -3.0,
       -62.0
      ],
      "time": 0.0,
@@ -4944,10 +5012,16 @@
      "id": "ch6_broadcast_board",
      "pos": [
       320.0,
-      187.0
+      183.0
      ],
      "zoom": 0.87,
      "fade": 0.4
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "pages_0",
+     "time": 0.0
     },
     {
      "do": "wait",
@@ -4957,6 +5031,12 @@
      "do": "prop",
      "id": "board",
      "state": "pages_1"
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "pages_1",
+     "time": 0.0
     },
     {
      "do": "sfx",
@@ -5019,6 +5099,7 @@
      "facing": 1,
      "scale": 2.0,
      "weapon": "",
+     "loop": "look_up",
      "hands_still": true,
      "layer": 3
     },
@@ -5045,11 +5126,12 @@
       92,
       296
      ],
-     "facing": 1,
+     "facing": -1,
      "scale": 2.0,
      "weapon": "",
      "phase": 5.6,
-     "layer": 1
+     "layer": 1,
+     "expression": "somber"
     },
     {
      "do": "actor",
@@ -5160,7 +5242,7 @@
       254,
       296
      ],
-     "facing": 1,
+     "facing": -1,
      "scale": 2.0,
      "weapon": "",
      "phase": 3.5,
@@ -5207,7 +5289,7 @@
      "wait": true,
      "space": "actor",
      "to": [
-      10.0,
+      -10.0,
       -64.0
      ],
      "angle": 1.5707963267948966
@@ -5218,7 +5300,7 @@
      "hand": "back",
      "space": "actor",
      "to": [
-      3.0,
+      -3.0,
       -62.0
      ],
      "time": 0.0,
@@ -5285,7 +5367,7 @@
      "id": "ch6_broadcast_board",
      "pos": [
       320.0,
-      187.0
+      183.0
      ],
      "zoom": 0.87,
      "fade": 0.4,
@@ -5294,6 +5376,12 @@
        "state": "pages_3"
       }
      }
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "pages_3",
+     "time": 0.0
     },
     {
      "do": "wait",
@@ -5329,7 +5417,7 @@
      "id": "ch6_broadcast_board",
      "pos": [
       320.0,
-      187.0
+      183.0
      ],
      "zoom": 0.87,
      "fade": 0.4,
@@ -5338,6 +5426,12 @@
        "state": "pages_1"
       }
      }
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "pages_1",
+     "time": 0.0
     },
     {
      "do": "wait",
@@ -5382,10 +5476,16 @@
      "id": "ch6_broadcast_board",
      "pos": [
       320.0,
-      187.0
+      183.0
      ],
      "zoom": 0.87,
      "fade": 0.4
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "pages_0",
+     "time": 0.0
     },
     {
      "do": "wait",
@@ -5415,7 +5515,7 @@
      "id": "ch6_public_sheet",
      "pos": [
       320.0,
-      187.0
+      183.0
      ],
      "zoom": 0.87,
      "fade": 0.4,
@@ -5517,7 +5617,7 @@
      "id": "ch6_public_sheet",
      "pos": [
       320.0,
-      187.0
+      183.0
      ],
      "zoom": 0.87,
      "fade": 0.4,
@@ -5621,7 +5721,7 @@
      "id": "ch6_public_sheet",
      "pos": [
       320.0,
-      187.0
+      183.0
      ],
      "zoom": 0.87,
      "fade": 0.4
@@ -5772,11 +5872,12 @@
       92,
       296
      ],
-     "facing": 1,
+     "facing": -1,
      "scale": 2.0,
      "weapon": "",
      "phase": 5.6,
-     "layer": 1
+     "layer": 1,
+     "expression": "somber"
     },
     {
      "do": "actor",
@@ -5888,7 +5989,7 @@
       254,
       296
      ],
-     "facing": 1,
+     "facing": -1,
      "scale": 2.0,
      "weapon": "",
      "phase": 3.5,
@@ -5935,7 +6036,7 @@
      "wait": true,
      "space": "actor",
      "to": [
-      10.0,
+      -10.0,
       -64.0
      ],
      "angle": 1.5707963267948966
@@ -5946,7 +6047,7 @@
      "hand": "back",
      "space": "actor",
      "to": [
-      3.0,
+      -3.0,
       -62.0
      ],
      "time": 0.0,

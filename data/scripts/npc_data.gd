@@ -52,6 +52,8 @@ const MAX_OFFSET := 8.0
 @export var hand_rests_flag: StringName = &""
 ## 手上有東西時改做的循環（例如低頭看碗）；空白＝照 loop。
 @export var hand_rests_loop: StringName = &""
+## 一直維持的表情（角色外觀 eye_states.expressions 的名稱）；空白＝平常的臉。
+@export var expression: StringName = &""
 ## 登場前先讓待機動作走幾秒：站在一起的人才不會同一個拍子。
 @export var start_phase := 0.0
 ## 站位微調（像素，半格以內）：人與人的間距不必是整格。

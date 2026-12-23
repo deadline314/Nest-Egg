@@ -74,6 +74,8 @@ static func _check_same_as_scene(s: TestSuite, people: Array[NpcActor], pole_x: 
 			wrong.append("%s is %s" % [step["id"], npc.data.id])
 		if npc.data.facing != int(step["facing"]) or String(npc.data.pose) != str(step.get("pose", "idle")) or String(npc.data.loop) != str(step.get("loop", "")):
 			wrong.append("%s stands differently" % step["id"])
+		if npc.data.facing != -1 or String(npc.data.expression) != str(step.get("expression", "")) or String(npc._actor.rig.expression()) != String(npc.data.expression):
+			wrong.append("%s does not face the booth or has another face" % step["id"])
 		if absf(npc.global_position.x - pole_x - (float(step["pos"][0]) - SCENE_POLE_X) / scale) > NEAR:
 			wrong.append("%s is %.1f from the pole" % [step["id"], npc.global_position.x - pole_x])
 		for rest in npc.data.hand_rests:

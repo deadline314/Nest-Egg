@@ -43,6 +43,8 @@ func _ready() -> void:
 			Ambience.set_zone(StringName(arg.trim_prefix("--zone=")))
 		elif arg.begins_with("--music="):
 			Music.enter_level(StringName(arg.trim_prefix("--music=")))
+		elif arg.begins_with("--lang="):
+			Story.set_language(arg.trim_prefix("--lang="))   # 只改這次執行的語言，不寫設定檔
 		elif arg.begins_with("--seconds="):
 			seconds = float(arg.trim_prefix("--seconds="))
 	for id in stages:

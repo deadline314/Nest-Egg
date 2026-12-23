@@ -1,6 +1,7 @@
 """Draw the plaza broadcast board and the public sheet of scene 6.07 (NE-568).
 
-Codes, numbers and marks only, so nothing needs translating. The three pages are the ledger's batch 17
+Codes, numbers and marks only; every word on the board (title, column names, totals) is written by the game in the
+player's language (tools/story/ch6_broadcast_result.py). The three pages are the ledger's batch 17
 (build_ch4_ledger_insert.py), five rows each: a ticked box is a field that was read out, an empty one is a field
 its owner has not agreed to make public. A page that did not go on air is never drawn.
 
@@ -22,23 +23,18 @@ import insert_paper
 import texture_import
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.append(str(ROOT / "tools/story"))
+import ch6_broadcast_pages as layout  # noqa: E402
+from ch6_broadcast_pages import ALL, FEE, PAGES, PAID, ROWS  # noqa: E402
+
 OUT = ROOT / "art/environment/scene_props/ch6_broadcast"
 PACK = ROOT / "art/environment/scene_props/harbor_plaza"
 FONT = ROOT / "assets_src/fonts/IBMPlexMono-Medium.ttf"
 W, H = insert_paper.W, insert_paper.H
 
-# 每一頁五筆：(姓名, 復原費, 代付)；False＝本人沒有同意公開。17-13 是凜那一筆，付錢的人在原帳上就塗黑了。
-ALL, FEE, PAID = (True, True, True), (False, True, False), (False, True, True)
-PAGES = (
-    (ALL, ALL, PAID, ALL, FEE),
-    (ALL, FEE, ALL, ALL, PAID),
-    (PAID, ALL, FEE, ALL, ALL),
-)
-ROWS = 5
-
 PANE = (3, 8, 20)
 EDGE = (46, 66, 92)
-BAR = (20, 92, 214)
+BAR = (8, 40, 92)
 LIT = (190, 232, 255)
 # 現有廣場大螢幕的面板（harbor_plaza__plaza_screen.png 698×504 裡的位置）；面板整面蓋住原圖，三頁等寬
 SCREEN_PANEL = (85, 43, 608, 380)
@@ -62,20 +58,22 @@ def _marks(draw: ImageDraw.ImageDraw, x: float, y: float, step: float, size: flo
         _mark(draw, x + column * step, y, size, public, ink, line)
 
 
-def draw_page(draw: ImageDraw.ImageDraw, box, page: int, ink=LIT, heads: bool = True) -> None:
-    """一頁：（近景才有）①②③ 欄頭，下面五筆編號和三格。"""
+def draw_page(draw: ImageDraw.ImageDraw, box, page: int, ink=LIT, heads: str = "numbers") -> None:
+    """一頁五筆：編號和三格。heads：numbers＝①②③ 欄頭（公共稿，對照表就在旁邊）、names＝留給遊戲寫欄名（廣播牌近景）、none＝沒有欄頭。"""
     left, top, right, bottom = box
     width = right - left
     size = max(9, round(width * 0.105))
-    rows_top = top + (bottom - top) * (0.2 if heads else 0.08)
+    rows_top = top + (bottom - top) * {"numbers": 0.2, "names": 0.15, "none": 0.08}[heads]
     row_step = (bottom - rows_top) / ROWS
-    marks_x, step, mark = left + width * 0.46, width * 0.18, width * 0.085
-    if heads:
+    at, step = (layout.MARK_X, layout.MARK_STEP) if heads == "names" else (0.46, 0.18)
+    marks_x, step, mark = left + width * at, width * step, width * layout.MARK_SIZE
+    if heads == "numbers":
         for column in range(3):
             cx, cy, r = marks_x + column * step + mark / 2, top + (rows_top - top) * 0.52, width * 0.055
             draw.ellipse((cx - r, cy - r, cx + r, cy + r), outline=ink, width=2)
             draw.text((cx, cy), str(column + 1), font=_font(round(r * 1.35)), fill=ink, anchor="mm")
-        draw.line((left + width * 0.07, rows_top, right - width * 0.07, rows_top), fill=tuple(c // 2 for c in ink), width=2)
+    if heads != "none":
+        draw.line((left + width * 0.07, rows_top, right - width * (0.02 if heads == "names" else 0.07), rows_top), fill=tuple(c // 2 for c in ink), width=2)
     for row, fields in enumerate(PAGES[page]):
         y = rows_top + row_step * (row + 0.5)
         draw.text((left + width * 0.08, y), f"17-{page * ROWS + row + 1:02d}", font=_font(size), fill=ink, anchor="lm")
@@ -83,30 +81,28 @@ def draw_page(draw: ImageDraw.ImageDraw, box, page: int, ink=LIT, heads: bool = 
 
 
 def board(lit: int) -> Image.Image:
-    """廣播牌近景：三格面板，只亮播出去的前 lit 頁。"""
+    """廣播牌近景：標題列、三格面板（只亮播出去的前 lit 頁）、底下寫總數的一條。"""
     image = Image.new("RGB", (W, H), (9, 11, 18))
     draw = ImageDraw.Draw(image)
     for y, tone in ((0, 30), (4, 17), (24, 12), (H - 40, 20), (H - 36, 12)):   # 牌框的鋼樑
         draw.rectangle((0, y, W, y + 40), fill=(tone, tone + 3, tone + 10))
-    frame = (34, 46, W - 34, 640)
+    frame = layout.BOARD
     draw.rectangle((frame[0] - 8, frame[1] - 8, frame[2] + 8, frame[3] + 8), fill=(24, 30, 44))
     draw.rectangle(frame, fill=PANE)
-    gap = (frame[2] - frame[0]) / 3
-    panes = [(frame[0] + gap * i, frame[1], frame[0] + gap * (i + 1), 570) for i in range(3)]
     glow = Image.new("RGB", (W, H), (0, 0, 0))
     glow_draw = ImageDraw.Draw(glow)
     for i in range(lit):
-        left, top, right, bottom = panes[i]
-        inner = (left + 14, top + 12, right - 14, bottom - 64)
-        glow_draw.rectangle((left + 3, top + 2, right - 3, bottom - 2), fill=(7, 22, 40))
-        draw_page(glow_draw, inner, i)
-    glow_draw.rectangle((frame[0], 572, frame[2], frame[3]), fill=BAR)
+        left, right = layout.pane(i)
+        glow_draw.rectangle((left + 3, layout.TITLE_BOTTOM + 2, right - 3, layout.BAR_TOP - 4), fill=(7, 22, 40))
+        draw_page(glow_draw, layout.page_box(i), i, heads="names")
+    glow_draw.rectangle((frame[0], layout.BAR_TOP, frame[2], frame[3]), fill=BAR)
     image = ImageChops.add(image, glow)
     image = ImageChops.add(image, glow.filter(ImageFilter.GaussianBlur(9)).point(lambda v: v * 2 // 5))
     draw = ImageDraw.Draw(image)
     for i in (1, 2):
-        x = frame[0] + gap * i
-        draw.line((x, frame[1], x, 570), fill=EDGE, width=4)
+        x = layout.pane(i)[0]
+        draw.line((x, layout.TITLE_BOTTOM, x, layout.BAR_TOP - 2), fill=EDGE, width=4)
+    draw.line((frame[0], layout.TITLE_BOTTOM, frame[2], layout.TITLE_BOTTOM), fill=EDGE, width=4)
     lines = Image.new("L", (W, H), 255)   # LED 的橫向網格，很淡
     line_draw = ImageDraw.Draw(lines)
     for y in range(frame[1], frame[3], 4):
@@ -232,7 +228,7 @@ def level_overlays() -> dict[str, Image.Image]:
         image = Image.new("RGB", (box[1] - box[0], size[1]), (7, 22, 40))
         draw = ImageDraw.Draw(image)
         for page in pages:
-            draw_page(draw, (edges[page] - box[0] + 6, 6, edges[page + 1] - box[0] - 6, size[1] - 6), page, heads=False)
+            draw_page(draw, (edges[page] - box[0] + 6, 6, edges[page + 1] - box[0] - 6, size[1] - 6), page, heads="none")
             if page:
                 draw.line((edges[page] - box[0], 0, edges[page] - box[0], size[1]), fill=EDGE, width=3)
         out[name] = image

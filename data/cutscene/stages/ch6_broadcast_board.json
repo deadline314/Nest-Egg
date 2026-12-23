@@ -2,7 +2,7 @@
  "camera": {
   "pos": [
    320.0,
-   187.0
+   183.0
   ],
   "zoom": 0.87
  },
@@ -37,6 +37,296 @@
      "path": "res://art/environment/scene_props/ch6_broadcast/ch6_broadcast__board_3.png"
     }
    }
+  },
+  {
+   "kind": "writing",
+   "id": "title",
+   "text": "第十七批復原名單",
+   "ja": "第十七便　復元名簿",
+   "en": "Batch Seventeen: restoration list",
+   "pos": [
+    320.0,
+    49.5
+   ],
+   "size": 16,
+   "width": 400,
+   "color": "#d6f0ff",
+   "align": "center"
+  },
+  {
+   "kind": "writing",
+   "id": "empty_box",
+   "text": "空格是本人還沒同意公開",
+   "ja": "空欄は本人がまだ同意していない",
+   "en": "Empty box: not agreed to yet",
+   "pos": [
+    390.0,
+    308.0
+   ],
+   "size": 11,
+   "width": 220,
+   "color": "#d6f0ff"
+  },
+  {
+   "kind": "writing",
+   "id": "head_1_1",
+   "text": "姓名",
+   "ja": "名前",
+   "en": "Name",
+   "pos": [
+    114.7,
+    82.0
+   ],
+   "size": 12,
+   "width": 39,
+   "color": "#d6f0ff",
+   "align": "center"
+  },
+  {
+   "kind": "writing",
+   "id": "head_1_2",
+   "text": "復原費",
+   "ja": "復元費",
+   "en": "Fee",
+   "pos": [
+    155.1,
+    82.0
+   ],
+   "size": 12,
+   "width": 39,
+   "color": "#d6f0ff",
+   "align": "center"
+  },
+  {
+   "kind": "writing",
+   "id": "head_1_3",
+   "text": "付款人",
+   "ja": "支払人",
+   "en": "Payer",
+   "pos": [
+    195.5,
+    82.0
+   ],
+   "size": 12,
+   "width": 39,
+   "color": "#d6f0ff",
+   "align": "center"
+  },
+  {
+   "kind": "writing",
+   "id": "head_2_1",
+   "text": "姓名",
+   "ja": "名前",
+   "en": "Name",
+   "pos": [
+    316.7,
+    82.0
+   ],
+   "size": 12,
+   "width": 39,
+   "color": "#d6f0ff",
+   "align": "center"
+  },
+  {
+   "kind": "writing",
+   "id": "head_2_2",
+   "text": "復原費",
+   "ja": "復元費",
+   "en": "Fee",
+   "pos": [
+    357.1,
+    82.0
+   ],
+   "size": 12,
+   "width": 39,
+   "color": "#d6f0ff",
+   "align": "center"
+  },
+  {
+   "kind": "writing",
+   "id": "head_2_3",
+   "text": "付款人",
+   "ja": "支払人",
+   "en": "Payer",
+   "pos": [
+    397.5,
+    82.0
+   ],
+   "size": 12,
+   "width": 39,
+   "color": "#d6f0ff",
+   "align": "center"
+  },
+  {
+   "kind": "writing",
+   "id": "head_3_1",
+   "text": "姓名",
+   "ja": "名前",
+   "en": "Name",
+   "pos": [
+    518.7,
+    82.0
+   ],
+   "size": 12,
+   "width": 39,
+   "color": "#d6f0ff",
+   "align": "center"
+  },
+  {
+   "kind": "writing",
+   "id": "head_3_2",
+   "text": "復原費",
+   "ja": "復元費",
+   "en": "Fee",
+   "pos": [
+    559.1,
+    82.0
+   ],
+   "size": 12,
+   "width": 39,
+   "color": "#d6f0ff",
+   "align": "center"
+  },
+  {
+   "kind": "writing",
+   "id": "head_3_3",
+   "text": "付款人",
+   "ja": "支払人",
+   "en": "Payer",
+   "pos": [
+    599.5,
+    82.0
+   ],
+   "size": 12,
+   "width": 39,
+   "color": "#d6f0ff",
+   "align": "center"
+  },
+  {
+   "kind": "writing",
+   "id": "total_0",
+   "text": "還沒播出",
+   "ja": "放送待ち",
+   "en": "Not on air yet",
+   "pos": [
+    30.0,
+    309.0
+   ],
+   "size": 15,
+   "width": 330,
+   "color": "#d6f0ff"
+  },
+  {
+   "kind": "writing",
+   "id": "total_1",
+   "text": "五筆，三筆三格都公開",
+   "ja": "五件のうち三件は三欄とも公開",
+   "en": "5 entries, 3 with all three boxes public",
+   "pos": [
+    30.0,
+    309.0
+   ],
+   "size": 15,
+   "width": 330,
+   "color": "#d6f0ff"
+  },
+  {
+   "kind": "writing",
+   "id": "total_2",
+   "text": "十筆，六筆三格都公開",
+   "ja": "十件のうち六件は三欄とも公開",
+   "en": "10 entries, 6 with all three boxes public",
+   "pos": [
+    30.0,
+    309.0
+   ],
+   "size": 15,
+   "width": 330,
+   "color": "#d6f0ff"
+  },
+  {
+   "kind": "writing",
+   "id": "total_3",
+   "text": "十五筆，九筆三格都公開",
+   "ja": "十五件のうち九件は三欄とも公開",
+   "en": "15 entries, 9 with all three boxes public",
+   "pos": [
+    30.0,
+    309.0
+   ],
+   "size": 15,
+   "width": 330,
+   "color": "#d6f0ff"
   }
- ]
+ ],
+ "light_states": {
+  "pages_0": {
+   "layers": {
+    "head_1_1": 0.0,
+    "head_1_2": 0.0,
+    "head_1_3": 0.0,
+    "head_2_1": 0.0,
+    "head_2_2": 0.0,
+    "head_2_3": 0.0,
+    "head_3_1": 0.0,
+    "head_3_2": 0.0,
+    "head_3_3": 0.0,
+    "total_0": 1.0,
+    "total_1": 0.0,
+    "total_2": 0.0,
+    "total_3": 0.0
+   }
+  },
+  "pages_1": {
+   "layers": {
+    "head_1_1": 1.0,
+    "head_1_2": 1.0,
+    "head_1_3": 1.0,
+    "head_2_1": 0.0,
+    "head_2_2": 0.0,
+    "head_2_3": 0.0,
+    "head_3_1": 0.0,
+    "head_3_2": 0.0,
+    "head_3_3": 0.0,
+    "total_0": 0.0,
+    "total_1": 1.0,
+    "total_2": 0.0,
+    "total_3": 0.0
+   }
+  },
+  "pages_2": {
+   "layers": {
+    "head_1_1": 1.0,
+    "head_1_2": 1.0,
+    "head_1_3": 1.0,
+    "head_2_1": 1.0,
+    "head_2_2": 1.0,
+    "head_2_3": 1.0,
+    "head_3_1": 0.0,
+    "head_3_2": 0.0,
+    "head_3_3": 0.0,
+    "total_0": 0.0,
+    "total_1": 0.0,
+    "total_2": 1.0,
+    "total_3": 0.0
+   }
+  },
+  "pages_3": {
+   "layers": {
+    "head_1_1": 1.0,
+    "head_1_2": 1.0,
+    "head_1_3": 1.0,
+    "head_2_1": 1.0,
+    "head_2_2": 1.0,
+    "head_2_3": 1.0,
+    "head_3_1": 1.0,
+    "head_3_2": 1.0,
+    "head_3_3": 1.0,
+    "total_0": 0.0,
+    "total_1": 0.0,
+    "total_2": 0.0,
+    "total_3": 1.0
+   }
+  }
+ }
 }

@@ -56,6 +56,9 @@ def write_stage(root: Path):
         sprite("comm_console", [87, 188], .83, lighting="physical", modulate="#a9b0bc"),
         # 面板一直鎖在牆上，來電時只有燈亮起來（紅燈一閃一閃、綠燈常亮）
         sprite("sos_panel_stage", panel, .35, id="call_alarm"),
+        # 小螢幕上聽筒下面那行字
+        dict(kind="writing", id="call_label", text="求救來電", ja="救助の電話", en="HELP CALL", align="center", size=3.4, width=11.6,
+             color="#201e26", pos=[round(panel[0] + 60 * .35, 2), round(panel[1] + 118.6 * .35, 2)]),
         lamp,
         dict(lamp, id="call_alarm_ready", pos=[panel[0] + 61 * .35, panel[1] + 140 * .35], radius=10,
              color="#3ddc84", intensity=.7, pulse=0.0),

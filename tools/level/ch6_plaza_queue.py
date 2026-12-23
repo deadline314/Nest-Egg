@@ -21,8 +21,8 @@ NAMES = {"queue_worker": "排隊的工人", "queue_hawker": "排隊的攤販", "
 REACTIONS = {"queue_worker": "chin_up", "queue_hawker": "nod", "queue_nurse": "chin_up",
              "queue_umbrella": "nod", "queue_last": "chin_up"}
 
-# 蹲下抱頭時往旁邊讓的關卡像素：小販面向蹲著的護理師，原地蹲下膝蓋會疊到她身上。
-DUCK_ASIDE = {"queue_hawker": -8.0}
+# 蹲下抱頭時往旁邊讓的關卡像素：小販離前面的工人近，原地蹲下膝蓋會疊到他身上。
+DUCK_ASIDE = {"queue_hawker": 4.0}
 
 
 # 公告播完以前，隊伍裡沒有人能搭話；播完以後只有排隊的女人回答凜（劇本 6.07）。
@@ -51,7 +51,7 @@ def register(kit, prefix):
         x = (POLE_COL + 0.5) * TILE + (person["x"] - SCENE_POLE) / scene.SCALE
         col = int(x // TILE)
         kit.NPCS[key] = dict(name=NAMES[person["ident"]], speaker="resident", rig=person["kind"], prompt="", talks=[],
-                             facing=person.get("facing", -1), pose=person.get("pose"), loop=person.get("loop", ""),
+                             facing=-1, expression=person.get("expression"), pose=person.get("pose"), loop=person.get("loop", ""),
                              bystander=True, start_phase=person["phase"], offset_x=x - (col + 0.5) * TILE, duck_offset_x=DUCK_ASIDE.get(person["ident"], 0.0),
                              hand_rests=_hand_rests(person))
         kit.NPCS[key].update(TALKS.get(person["ident"], {}))

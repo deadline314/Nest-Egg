@@ -34,8 +34,13 @@ EXPRESSIONS = {
                "Make the expression gentle and tender: the upper eyelid lowered halfway, a soft look downward, the eye still open. "
                "Close the mouth into a small, soft, closed-lip smile, one corner raised slightly, no teeth showing. "
                "Same skin tone, same line weight and shading. Keep the hair, ear, scar, neck and outline exactly unchanged."),
+    "somber": (451, "head_somber",
+               "Close the mouth: the lips are pressed together in a flat, tired line, no teeth showing, no smile, the corner of the mouth "
+               "level or slightly down, the cheek relaxed without a smile line. The eye stays open, looking straight ahead, worried and tired. "
+               "Same skin tone, same line weight and shading. Keep the hair, hair stick, ear, neck and outline exactly unchanged."),
 }
 RGBA = ("This is an RGBA image with transparency. ", " The image has alpha channel and the background is transparent.")
+OUTLINE = (38, 24, 20)
 MIN_BLOB = 80   # eye and mouth are hundreds of pixels; stray hair-tip changes are a few dozen and stay untouched
 
 
@@ -100,6 +105,9 @@ def main() -> None:
     mask = (np.asarray(canvas) > 0) & interior
     out = head.copy()
     out[y0:y1, x0:x1, :3] = np.where(mask[y0:y1, x0:x1, None], edit, head[y0:y1, x0:x1, :3])
+    # teeth that reached the profile leave white dots in that band: continue the dark outline over them
+    teeth = (np.asarray(canvas) > 0) & ~interior & (head[:, :, 3] > 0) & (head[:, :, :3].min(2) > 150)
+    out[teeth, :3] = OUTLINE
     target = eyes / f"{args.name}.png"
     Image.fromarray(out).save(target)
     print(f"  eyes/{args.name}.png: {int((out != head).any(2).sum())} px differ from the open head")

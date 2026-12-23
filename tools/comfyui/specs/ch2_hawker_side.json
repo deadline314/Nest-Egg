@@ -1054,5 +1054,95 @@
       "min": -0.12,
       "max": 0.2
     }
+  },
+  "eye_states": {
+    "part": "head",
+    "half_texture": "head_half",
+    "closed_texture": "head_closed",
+    "timing": {},
+    "head_box": [
+      337,
+      18,
+      617,
+      298
+    ],
+    "sources": {
+      "original_head": {
+        "path": "art_src/characters/ch2_hawker/07_refined/head.png",
+        "sha256": "f245f9419a0d52878380a38e6c40df368fcfcc293f527d382e7281fc98f3d514"
+      },
+      "half": {
+        "path": "art_src/characters/ch2_hawker/eyes/half.png",
+        "sha256": "5396f0b5c7f589189753264057423619bff8c6ff1271f9e2b37698c40385f348"
+      },
+      "closed": {
+        "path": "art_src/characters/ch2_hawker/eyes/closed.png",
+        "sha256": "709bbfd5e23439bbac1cce3d74a5e1d6e1802d9cb378411daf954730c9f324c5"
+      }
+    },
+    "eye_mask": [
+      [
+        555,
+        136
+      ],
+      [
+        580,
+        136
+      ],
+      [
+        580,
+        157
+      ],
+      [
+        555,
+        157
+      ]
+    ],
+    "expressions": {
+      "somber": {
+        "texture": "head_somber",
+        "path": "art_src/characters/ch2_hawker/eyes/somber.png",
+        "sha256": "fd164915e2fe1294ec67a82496125475f98cdc957f412a049254028e00bae1a7",
+        "mask": [
+          [
+            [
+              553,
+              123
+            ],
+            [
+              589,
+              123
+            ],
+            [
+              589,
+              147
+            ],
+            [
+              553,
+              147
+            ]
+          ],
+          [
+            [
+              556,
+              169
+            ],
+            [
+              608,
+              169
+            ],
+            [
+              608,
+              242
+            ],
+            [
+              556,
+              242
+            ]
+          ]
+        ],
+        "seed": 451
+      }
+    }
   }
 }
