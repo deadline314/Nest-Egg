@@ -63,21 +63,21 @@
    "color": "#e0a050",
    "portrait": "res://art/portraits/vig.png",
    "name_ja": "利息",
-   "name_en": "Vig"
+   "name_en": "Interest"
   },
   "yong": {
    "name": "阿勇",
    "color": "#d46a4a",
    "portrait": "res://art/portraits/yong.png",
    "name_ja": "勇",
-   "name_en": "Rash"
+   "name_en": "Yong"
   },
   "xiaowei": {
    "name": "小薇",
    "color": "#f4e07a",
    "portrait": "res://art/portraits/xiaowei.png",
    "name_ja": "小薇",
-   "name_en": "Vee"
+   "name_en": "Wei"
   },
   "banyan": {
    "name": "榕伯",
@@ -92,7 +92,7 @@
    "portrait": "res://art/portraits/ye.png",
    "formal": true,
    "name_ja": "葉",
-   "name_en": "Folio"
+   "name_en": "Ye"
   },
   "patroller": {
    "name": "巡帳員",
@@ -414,7 +414,7 @@
       ]
      },
      "title_ja": "市場のひさしに上って、集金に回る利息のあとをつける。",
-     "title_en": "Climb onto the market awnings and follow Vig on his rounds."
+     "title_en": "Climb onto the market awnings and follow Interest on his rounds."
     },
     {
      "title": "到雨棚後面的裝卸間拿今天的代收簿。",
@@ -457,7 +457,7 @@
       ]
      },
      "title_ja": "帳房に入り、勇の帳簿の扱いを確かめる。",
-     "title_en": "See Rash's decision in the ledger room."
+     "title_en": "See Yong's decision in the ledger room."
     },
     {
      "title": "制伏阿勇，打開帳櫃。",
@@ -470,7 +470,7 @@
       ]
      },
      "title_ja": "勇を制圧し、帳簿の戸棚を開ける。",
-     "title_en": "Subdue Rash and open the ledger cabinet."
+     "title_en": "Subdue Yong and open the ledger cabinet."
     },
     {
      "title": "到市集電話亭等鷺。",
@@ -492,9 +492,9 @@
    "title_ja": "北棟2階で原本の帳簿を照合する。",
    "title_en": "Check the original ledger on the second floor of the north block.",
    "background_ja": "領収書は勇が管理する帳場を指している。",
-   "background_en": "The receipt points to the ledger room Rash runs.",
+   "background_en": "The receipt points to the ledger room Yong runs.",
    "reward_ja": "勇を制圧した報酬は120クレジット。",
-   "reward_en": "Reward for subduing Rash: 120 credits."
+   "reward_en": "Reward for subduing Yong: 120 credits."
   },
   {
    "id": "ch2_audit",
@@ -7384,7 +7384,7 @@
      "speaker": "label",
      "text": "攤開的這一本是昨天的。今天的那一本還在利息手上。",
      "ja": "開いてあるのは昨日の帳簿。今日の分は、まだ利息が持っている。",
-     "en": "The one lying open is yesterday's. Vig still has today's."
+     "en": "The one lying open is yesterday's. Interest still has today's."
     }
    ],
    "overlay": true,
@@ -8570,7 +8570,7 @@
      "speaker": "label",
      "text": "永久切斷以後，機器會停。阿勇不能再靠小薇復原，小薇也不會再替他忘掉事情。",
      "ja": "永久解除は動力と読み取りを切る。勇は小薇を通じて復元する資格を失い、小薇はこのリンクの消耗を負わなくなる。",
-     "en": "Permanent severing cuts power and reading. Rash loses eligibility to restore through Vee, and Vee no longer bears the wear of this link."
+     "en": "Permanent severing cuts power and reading. Yong loses eligibility to restore through Wei, and Wei no longer bears the wear of this link."
     },
     {
      "do": "say",
@@ -8584,7 +8584,7 @@
      "speaker": "label",
      "text": "不切斷連結，直接打。儲能匣還有電，打到它的話阿勇可能會死。他每復原一次，小薇就會忘掉一些事。",
      "ja": "資格を保つなら戦闘を続ける。蓄電カセットはまだ通電しており、攻撃すると過負荷で勇が死ぬおそれがある。復元すると小薇は記憶を失う。",
-     "en": "Keeping eligibility means continuing the fight. The power cell is still live, and attacking it may overload and kill Rash. Restoring will make Vee lose her memories."
+     "en": "Keeping eligibility means continuing the fight. The power cell is still live, and attacking it may overload and kill Yong. Restoring will make Wei lose her memories."
     },
     {
      "do": "wait",
@@ -8768,7 +8768,7 @@
      "speaker": "label",
      "text": "帳櫃鎖著，鑰匙掛在阿勇身上。",
      "ja": "帳櫃は施錠されている。鍵は勇が持っている。",
-     "en": "The ledger cabinet is locked. The key is on Rash."
+     "en": "The ledger cabinet is locked. The key is on Yong."
     }
    ],
    "when": {

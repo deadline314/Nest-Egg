@@ -177,7 +177,7 @@ func _play_chapter() -> void:
 		_check(Story.resolve_dispatch(&"ch3_dispatch_bench") == &"ch3_t_c20_middle", "the waiting bench resumes at the middle of the conversation")
 		await _talk(&"ch3_waiting_bench", ["stay", "record"])
 	_check(GameState.has_flag(&"ch3_trade_overheard") and StoryItems.holds(&"ch3_trade_note"), "the trade is recorded only after Rin confirms the note")
-	_check(GameState.has_flag(&"sq7_ye_name_seen") == _full(), "reading the name on Folio's hand is optional")
+	_check(GameState.has_flag(&"sq7_ye_name_seen") == _full(), "reading the name on Ye's hand is optional")
 	_check(await _wait_flag(&"ch3_l2_route_announced"), "Wick announces the walking route home")
 	# C22／C23 回家。
 	await _enter("pawnshop")

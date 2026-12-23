@@ -254,7 +254,7 @@ func _check_localized_recovery_card(card: Dictionary) -> void:
 			"the longer localized card leaves the focused retry and its help on screen")
 	var scroll := screen._file_scroll
 	var bar := scroll.get_v_scroll_bar()
-	check(bar.max_value > bar.page, "the full Rash tactic can be scrolled at 120%")
+	check(bar.max_value > bar.page, "the full Yong tactic can be scrolled at 120%")
 	var first := scroll.scroll_vertical
 	var down := InputEventAction.new()
 	down.action = &"ui_page_down"

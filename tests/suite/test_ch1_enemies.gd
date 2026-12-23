@@ -204,7 +204,7 @@ func _test_boss_combat_notices() -> void:
 
 func _test_boss_display_language() -> void:
 	var expected := {
-		"watchdog": ["Watchdog", "番犬"], "yong": ["Rash", "勇"], "janus": ["Gatekeeper", "門番"],
+		"watchdog": ["Watchdog", "番犬"], "yong": ["Yong", "勇"], "janus": ["Gatekeeper", "門番"],
 		"warden": ["Warden", "監督官 WARDEN"], "reclaimer": ["Reclaimer", "回収員 RECLAIMER"],
 		"custodian": ["Custodian", "看守長"],
 	}

@@ -142,7 +142,7 @@ LOCKS = {
     "先去藍燈的櫃子交盤，把回執跟摘要拿好。": ("Drop the disk at the blue locker and take the receipt and summary.", "青いロッカーにディスクを預け、受領証と要約を受け取る。"),
     "先拿到倉庫的資料盤。": ("Get the warehouse data disk first.", "先に倉庫のデータディスクを手に入れる。"),
     "先撐開家屬出口，讓人把鷺抬出去。": ("Prop open the family exit so Egret can be carried out.", "鷺を運び出せるよう、家族用出口を開けておく。"),
-    "先敲門，看阿勇要怎麼對這筆帳。": ("Knock and see how Rash wants to settle the account.", "まず扉を叩き、勇にこの勘定の扱いを聞く。"),
+    "先敲門，看阿勇要怎麼對這筆帳。": ("Knock and see how Yong wants to settle the account.", "まず扉を叩き、勇にこの勘定の扱いを聞く。"),
     "器材還沒試完，試完再找老K。": ("You haven't finished testing the gear. Find Old K when you're done.", "道具の試しがまだ終わっていない。終わったら老Kのところへ。"),
     "公眾攤道要查核證，鷺在當舖屋頂等你。": ("The market walk needs an inspection pass. Egret is on the pawnshop rooftop.", "公設市場通りには査察証が必要。鷺は質屋の屋上にいる。"),
     "地下室正在漏水，請別開門。": ("The basement is leaking. Keep the door shut.", "地下室が水漏れ中です。扉は開けないでください。"),

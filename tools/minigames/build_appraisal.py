@@ -86,7 +86,7 @@ CAMERA = {
 }
 
 RING = {
-    "name": L("利息", "利息", "Vig"),
+    "name": L("利息", "利息", "Interest"),
     "portrait": "res://art/portraits/vig.png",
     "opening": L("我自己的戒指，成色你自己看。", "私自身の指輪です。品位はご自分で見てください。", "My own ring. Judge the gold yourself."),
     "item": {"name": L("金戒指", "金の指輪", "Gold ring"), "image": "res://art/minigames/appraisal/ring.png", "width_cm": 2.4},
@@ -105,7 +105,7 @@ RING = {
     "flag": "appraisal_ring",
     "outcomes": {
         "taken": {"line": L("老K的店還是好說話。", "Kの店はやっぱり話が早い。", "Old K's place is still easy to deal with."),
-                  "ledger": L("金戒指一枚　利息當", "金の指輪一つ　利息が質入れ", "One gold ring — pawned by Vig")},
+                  "ledger": L("金戒指一枚　利息當", "金の指輪一つ　利息が質入れ", "One gold ring — pawned by Interest")},
         "returned": {"line": L("老K的店越來越挑了。", "Kの店もずいぶん選り好みするようになった。", "Old K's place is getting picky."),
                      "ledger": L("金戒指一枚　退回", "金の指輪一つ　返却", "One gold ring — handed back")},
     },

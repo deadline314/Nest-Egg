@@ -77,7 +77,7 @@
    "color": "#c8d8f0",
    "portrait": "res://art/portraits/ye.png",
    "name_ja": "葉",
-   "name_en": "Folio"
+   "name_en": "Ye"
   },
   "ahan": {
    "name": "阿翰的錄音",
@@ -455,7 +455,7 @@
       ]
      },
      "title_ja": "待機台で、葉が手の甲に書く癖を見る。",
-     "title_en": "Watch Folio's hand at the waiting bench."
+     "title_en": "Watch Ye's hand at the waiting bench."
     },
     {
      "title": "聽完門裡的人講話，記進筆記。",
@@ -477,7 +477,7 @@
    "title_ja": "老Kが事務廊下で何をしているか確かめる。",
    "title_en": "Find out what Old K is doing in the office corridor.",
    "background_ja": "受領票を取りに行く途中、老Kが葉の事務室に入るのを見かける。",
-   "background_en": "On your way to get the receipt, you see Old K walk into Folio's office."
+   "background_en": "On your way to get the receipt, you see Old K walk into Ye's office."
   },
   {
    "id": "ch3_home",
@@ -650,16 +650,16 @@
       ]
      },
      "title_ja": "待機台で、手の甲のその一行をはっきり見る。",
-     "title_en": "Read the line on Folio's hand at the bench."
+     "title_en": "Read the line on Ye's hand at the bench."
     }
    ],
    "visible_flags": [
     "ye_handwriting_seen"
    ],
    "title_ja": "葉の書いた名前をはっきり見る。",
-   "title_en": "Make out the name Folio wrote.",
+   "title_en": "Make out the name Ye wrote.",
    "background_ja": "葉は話す前に、手の甲に一行書き足していた。",
-   "background_en": "Before the talk, Folio added a line on the back of her hand.",
+   "background_en": "Before the talk, Ye added a line on the back of her hand.",
    "reward_ja": "20クレジット。",
    "reward_en": "20 credits."
   }
@@ -2341,7 +2341,7 @@
      "speaker": "rin",
      "text": "……阿勇跟小薇也有來過這裡。",
      "ja": "……阿勇と小薇も、ここに来てたんだ。",
-     "en": "...So Yong and Xiaowei were here too."
+     "en": "...So Yong and Wei were here too."
     }
    ],
    "overlay": true,
@@ -2365,7 +2365,7 @@
      "speaker": "rin",
      "text": "……阿勇跟小薇也有來過這裡。",
      "ja": "……阿勇と小薇も、ここに来てたんだ。",
-     "en": "...So Yong and Xiaowei were here too."
+     "en": "...So Yong and Wei were here too."
     }
    ],
    "overlay": true,
@@ -5642,7 +5642,7 @@
      "speaker": "label",
      "text": "側門開了一道縫，老K把來客卡收起來，走到葉的桌前。",
      "ja": "側扉が少し開き、老Kは来客カードをしまって葉の机へ向かった。",
-     "en": "The side door opened a crack. Old K pocketed his visitor card and walked to Folio's desk."
+     "en": "The side door opened a crack. Old K pocketed his visitor card and walked to Ye's desk."
     },
     {
      "do": "camera",
@@ -5807,7 +5807,7 @@
      "speaker": "label",
      "text": "葉把透明傘掛在桌邊，看了一下自己的手背，補上一行字，才翻開檔案。",
      "ja": "葉は透明な傘を机脇に掛け、ペンを止めて手の甲を自分へ向け、一行書き足してからファイルを開いた。",
-     "en": "Folio hung a clear umbrella by the desk, stopped writing, turned the back of her hand toward herself, and wrote one more line before opening the file."
+     "en": "Ye hung a clear umbrella by the desk, stopped writing, turned the back of her hand toward herself, and wrote one more line before opening the file."
     },
     {
      "do": "pose",
@@ -5992,7 +5992,7 @@
        },
        "target": "ch3_dispatch_c19_read",
        "ja": "葉の手の甲の一行をよく見る。",
-       "en": "Read the line on Folio's hand clearly.",
+       "en": "Read the line on Ye's hand clearly.",
        "explanation_ja": "任意。はっきり見えたら、この名前を記録する。",
        "explanation_en": "Optional. If you read it clearly, note this name."
       },
@@ -6054,7 +6054,7 @@
      "speaker": "label",
      "text": "葉的手背上寫著一行字：「他叫阿翰。你愛他。」",
      "ja": "葉の手の甲に一行：「彼は阿翰（アハン）。あなたは彼を愛している。」",
-     "en": "Folio's hand bore one line: 'His name is Ahan. You love him.'"
+     "en": "Ye's hand bore one line: 'His name is Ahan. You love him.'"
     },
     {
      "do": "scene",
@@ -6170,7 +6170,7 @@
      "speaker": "label",
      "text": "葉的手背上寫著一行字：「他叫阿翰。你愛他。」",
      "ja": "葉の手の甲に一行：「彼は阿翰（アハン）。あなたは彼を愛している。」",
-     "en": "Folio's hand bore one line: 'His name is Ahan. You love him.'"
+     "en": "Ye's hand bore one line: 'His name is Ahan. You love him.'"
     },
     {
      "do": "scene",
@@ -7415,7 +7415,7 @@
        },
        "target": "ch3_dispatch_c19_read",
        "ja": "葉が手の甲に残した一行をよく見る。",
-       "en": "Read the line Folio left on her hand.",
+       "en": "Read the line Ye left on her hand.",
        "explanation_ja": "任意。さっきよく見えなかった場合。",
        "explanation_en": "Optional. If you didn't read it clearly earlier."
       },

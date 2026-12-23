@@ -65,7 +65,7 @@ func _test_listening() -> void:
 	_quiet(level, round)
 	await frames(50)
 	var shown := level.get_viewport().get_canvas_transform().affine_inverse() * level.get_viewport_rect()
-	check(shown.encloses(Rect2(level.player.global_position + Vector2(-12, -70), Vector2(24, 70))) and shown.encloses(Rect2(round._npc.global_position + Vector2(-12, -58), Vector2(24, 64))), "Rin and Vig are both in the picture from head to foot")
+	check(shown.encloses(Rect2(level.player.global_position + Vector2(-12, -70), Vector2(24, 70))) and shown.encloses(Rect2(round._npc.global_position + Vector2(-12, -58), Vector2(24, 64))), "Rin and Interest are both in the picture from head to foot")
 	check(level.get_viewport_rect().size.y / shown.size.y > 1.45, "and the picture is close enough to follow him")
 	check(level.player.is_noncombat_room() and not level.hud.crosshair.visible and not level.hud.instruments.occupied_rects().has("weapon"), "no gun, no crosshair and no ammunition on this street")
 	check(round._npc.has_meta(MapBubbles.LISTENED), "what he says is written as large as what is said to Rin")
@@ -191,7 +191,7 @@ func _test_resume_and_old_saves() -> void:
 	check(round.find_children("*", "Sprite2D", false, false).size() == 4, "after the audit the stamped receipts hang outside")
 	level.player.global_position = Vector2(round._at() - 60.0, 575.0)
 	await frames(30)
-	check(round._npc.is_strolling(), "and Vig walks off when Rin comes near")
+	check(round._npc.is_strolling(), "and Interest walks off when Rin comes near")
 	await end_level(level)
 
 

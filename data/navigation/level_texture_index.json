@@ -1733,7 +1733,7 @@
 		},
 		"res://data/levels/ch2_ledger_front.tres": {
 			"layout": "res://data/levels/ch2_ledger_front_map.json",
-			"level_sha256": "32764c90285129d9afab3cd2a55397f211f0374f47069184fd21fbb2c6e6e8fa",
+			"level_sha256": "467c41321ed0a3b42376d3b1bd4972d9de3fb856b4e882f48ee08ad8692eb0ea",
 			"layout_sha256": "d2598d2d5725c4e593b5c4870b9ef3f6be60ad6b64f6041cf3d0ea4267dd42b7",
 			"paths": {
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth.png": true,

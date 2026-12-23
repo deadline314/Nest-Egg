@@ -90,10 +90,10 @@
    ["ch3_c03_arrive_02","可能他們沒想過會有港區的人來吧。櫃檯在右邊。","港のほうから来る人は、客だと思ってないんじゃない。受付は右だよ。","Guess they weren't expecting anyone from the docks. The desk's on the right.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c03_notice_cut": [
-   ["ch3_t_c03_notice_cut_01","……阿勇跟小薇也有來過這裡。","……阿勇と小薇も、ここに来てたんだ。","...So Yong and Xiaowei were here too.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c03_notice_cut_01","……阿勇跟小薇也有來過這裡。","……阿勇と小薇も、ここに来てたんだ。","...So Yong and Wei were here too.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c03_notice_keep": [
-   ["ch3_t_c03_notice_keep_01","……阿勇跟小薇也有來過這裡。","……阿勇と小薇も、ここに来てたんだ。","...So Yong and Xiaowei were here too.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c03_notice_keep_01","……阿勇跟小薇也有來過這裡。","……阿勇と小薇も、ここに来てたんだ。","...So Yong and Wei were here too.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c04_counter": [
    ["ch3_t_c04_counter_01","市集說他們是照妳們的月報十七在收錢，我想看一下那份月報。","市場の取り立ては、ここの月報十七号どおりなんだろ。見せて。","The market collects by your Report Seventeen. I want to see it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],

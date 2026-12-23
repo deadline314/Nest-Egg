@@ -114,7 +114,7 @@ func _play_chapter() -> void:
 	await _talk(&"ch2_sc1_lever")
 	await _talk(&"ch2_drying_desk")
 	await _talk(&"ch2_collection_book")
-	_check(not GameState.has_flag(&"ch2_market_reconciled"), "today's book is still with Vig")
+	_check(not GameState.has_flag(&"ch2_market_reconciled"), "today's book is still with Interest")
 	# 跟著收帳人走的那一圈由 CollectorRoundSuite 驗，這裡直接給走完的結果。
 	GameState.set_flag(&"ch2_round_done")
 	await _talk(&"ch2_collection_book")
@@ -142,7 +142,7 @@ func _play_chapter() -> void:
 				finished[0] = await Story.play_and_wait(scene, false)
 			run.call()
 			await _drive([], func() -> bool: return finished[0])
-		_check(int(GameState.get_flag(&"xiaowei_read_count")) == 1 and not GameState.has_flag(&"xiaowei_yellow_umbrella_recognized"), "the keep route reads Vee exactly once")
+		_check(int(GameState.get_flag(&"xiaowei_read_count")) == 1 and not GameState.has_flag(&"xiaowei_yellow_umbrella_recognized"), "the keep route reads Wei exactly once")
 	else:
 		GameState.set_flag(&"yong_link_isolated")
 		GameState.set_flag(&"yong_link_revoked")

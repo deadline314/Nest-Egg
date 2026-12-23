@@ -1292,7 +1292,7 @@ localized_prompts = Dictionary[String, String]({
 requires_flag = &"ch2_yong_intro_seen"
 locked_text = "先敲門，看阿勇要怎麼對這筆帳。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Knock and see how Rash wants to settle the account.",
+"en": "Knock and see how Yong wants to settle the account.",
 "ja": "まず扉を叩き、勇にこの勘定の扱いを聞く。"
 })
 width = 32
@@ -6034,7 +6034,7 @@ digests = Dictionary[String, String]({
 "res://data/enemies/wall_gecko.tres": "cf1dbd41e2a771189f5606f0916e77acb91388bcf807ead69bd7b50440ca2914",
 "res://data/enemies/warden.tres": "f948897bc6c2619bdeeacf3a99590167c92706bb058110ade6d8ecd3933e46e7",
 "res://data/enemies/watchdog.tres": "aa162e26032a2045a09e450352e9aff08bf0080916f90979fc2a8fc82de40314",
-"res://data/enemies/yong.tres": "dd9702fc12653fc4f3044150d90444fe3f9529310d7df1a3cd90ce5fd76e935e",
+"res://data/enemies/yong.tres": "75a45e43f728688983ef04d641dbc8768dce89a83ee8d29b8247c7b1232158cd",
 "res://data/levels/ch1_booth_alley.tres": "1c2033dd7f71eea8e40214de179087fd1423929c166126c000fb02296d1784f2",
 "res://data/levels/ch1_handoff.tres": "6d314254536308a22ddcabdecc56ed1f3539fa944f8b17f9487a2ef123c42a5d",
 "res://data/levels/ch1_lounge.tres": "ff6a66a5663f4267f7e50f61f8809ba151b6edf3c5692b5ee3107c4c13948d08",
@@ -6048,7 +6048,7 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch1_warehouse.tres": "6a865c3c55598053f74a2c24df3c6db4df1b47548d92be25e53a4ea2064f2cd9",
 "res://data/levels/ch2_ali_home.tres": "2d678bbfc000dbf88a06f290046a34cb8abd83d40d79db7ceb50ba83963c3fab",
 "res://data/levels/ch2_harbor_street.tres": "1534c21541f06a8b37ff8529322f80f0aaf28430c5c3285c6b0e8445a1c1e53c",
-"res://data/levels/ch2_ledger_front.tres": "32764c90285129d9afab3cd2a55397f211f0374f47069184fd21fbb2c6e6e8fa",
+"res://data/levels/ch2_ledger_front.tres": "467c41321ed0a3b42376d3b1bd4972d9de3fb856b4e882f48ee08ad8692eb0ea",
 "res://data/levels/ch2_ledger_office.tres": "3b95f81a76dbd79aeeddae574d4eec6633a9c768cec6e2fcc9c1ac9ca9a9f473",
 "res://data/levels/ch2_loading.tres": "44d52c54520b6c99a287c07bfa27fbda44e11a90732ef79b225f152d478417a2",
 "res://data/levels/ch2_lounge_front.tres": "c1360ab4e8f9c5791fbae09f21dd7168172ae7a269f9db0531c750290f584343",
@@ -6098,7 +6098,7 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch6_ward_reception.tres": "79240be0c68009eae588d6ea677395740a3c7a59468936d850a5b8b1e8128b2b",
 "res://data/levels/level_01.tres": "595485d19ebb7abc73d15b360f59d4be2c09628b3f45652dfbe85243f78bcd49",
 "res://data/levels/level_02.tres": "2da0dc7eda51fc00c6ea11ca9da6af34fddb8c330759c960ce3ae1f6c55c132a",
-"res://data/minigames/ch2_pawnshop_appraisal.tres": "8e8df5a5a38b08191f216d4b49317cb678b0aadff85272cab5fcd8e4763fdff8",
+"res://data/minigames/ch2_pawnshop_appraisal.tres": "7f874fd4e66c218d7cc19ef8c5936fd5bafe95e024537481a388261e6926e01e",
 "res://data/npcs/ah_po.tres": "3cd6782fbfc78e4c50f5ebfb8a38fcad6f5abe0f59c5f99d30123fe69811a282",
 "res://data/npcs/ch1_ali_lounge.tres": "1e22efdd50ea25d1bf741f8054d669c0686233c57547f443c26a4e70709db973",
 "res://data/npcs/ch1_ali_stall.tres": "eb9610a14f0b7e06ad2b92bc001dac4bdb438995cb2d44fb5a4e9160bb211002",
@@ -6134,7 +6134,7 @@ digests = Dictionary[String, String]({
 "res://data/npcs/ch2_hawker.tres": "d5c817c0fcfae906b6b1e1d8a19b9e021030f4d647fcff52bf6984e98d1ec713",
 "res://data/npcs/ch2_isolation_diagram.tres": "327e044549f83e5226f7fde454dfe9045fe99dabac74ea5548c48d78dcbb1f91",
 "res://data/npcs/ch2_ledger_cabinet.tres": "03bf811c8a11b69a582e9fcd03510687ff2aa5da628d838906be0d22ff8f69dd",
-"res://data/npcs/ch2_ledger_door.tres": "aac29835db3a9219f960ad2531b0c08816cd3061455f800e7bd6a2769aed0440",
+"res://data/npcs/ch2_ledger_door.tres": "3ee6a2b7a170b5c753ff2d24edcfd80005fcc714a9a8c6e75ecd5fa67da2a465",
 "res://data/npcs/ch2_notice_screen.tres": "04376169867e7874648b62d5ebdfd1c12f2b14ea27f9850db6148be5d2d9b8cc",
 "res://data/npcs/ch2_old_k.tres": "57df0ae02ad4ca3a8f211b48fb1870905938e2730415757880c7af6f75f4a1d3",
 "res://data/npcs/ch2_patroller.tres": "de4dc960375ae5c9ae6604d60b3b93ef19e365cd9b8121ff4a490656b493fea3",
@@ -6147,8 +6147,8 @@ digests = Dictionary[String, String]({
 "res://data/npcs/ch2_street_worker.tres": "e761e3e9395ec4cb3cf5120d79348c389a3ac88c78fa7e5aba75abe1c57d855d",
 "res://data/npcs/ch2_terminal.tres": "e2145077edac89cc85ebc109a92548360f9a0a91c5b9dbb065d80ab780e1bbf6",
 "res://data/npcs/ch2_unsent_notices.tres": "ceb4a40a5409002185b1fa9b8afa7a383314a5ad2faf77dcbaef8321e976690e",
-"res://data/npcs/ch2_vig.tres": "004db57ff2c5cc590a0c6895d860467cb6d4bfb5a1763f52bec6e737ceb580af",
-"res://data/npcs/ch2_xiaowei.tres": "b66296d5e5285c108ed1bc8a7756cdadd3b31b1f262e4ebac95c9dc970486468",
+"res://data/npcs/ch2_vig.tres": "a37c215d40053125a57be471955b6a829c6cd9b3b248457c8774e22b9c3aaaff",
+"res://data/npcs/ch2_xiaowei.tres": "2a354863cf3ccc99eb080f8565346dffd3647867cc52e284728f197be1595480",
 "res://data/npcs/ch3_branch_panel.tres": "048fdb427c6acfb415f16021c2206274926cffbeb661b6777cc1abc9b7731c63",
 "res://data/npcs/ch3_clinic_cups.tres": "01e25946d923241303b1e82dc75ebc9c8031889daeeeab9fba0ad66abc2b8870",
 "res://data/npcs/ch3_control_box.tres": "084fd9de2230227f81f641326eeef02a7b1ba669c3d48858235165e44540f724",

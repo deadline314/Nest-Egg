@@ -1534,7 +1534,7 @@
      "speaker": "label",
      "text": "金戒指一枚　利息當",
      "ja": "金の指輪一つ　利息が質入れ",
-     "en": "One gold ring — pawned by Vig"
+     "en": "One gold ring — pawned by Interest"
     }
    ],
    "overlay": true,
@@ -1657,7 +1657,7 @@
        "speaker": "label",
        "text": "金戒指一枚　利息當",
        "ja": "金の指輪一つ　利息が質入れ",
-       "en": "One gold ring — pawned by Vig"
+       "en": "One gold ring — pawned by Interest"
       }
      ]
     },
@@ -3956,7 +3956,7 @@
        "ja": "交換の条件だけを聞く。",
        "en": "Ask about the terms of the exchange.",
        "explanation_ja": "葉と取り決めた条件を先に確かめる。",
-       "explanation_en": "Go straight to the terms he agreed with Folio."
+       "explanation_en": "Go straight to the terms he agreed with Ye."
       },
       {
        "id": "leave",

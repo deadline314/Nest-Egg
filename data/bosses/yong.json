@@ -87,10 +87,10 @@
     "box_prompt_en": "Hold {interact} to disconnect the link",
     "box_done_toast": "父女的連結切斷了，小薇的記憶還在。",
     "box_done_toast_ja": "父娘のリンクを永久に解除した。小薇の記憶は読み取られていない。",
-    "box_done_toast_en": "Link permanently disconnected. Vee's memories were not read.",
+    "box_done_toast_en": "Link permanently disconnected. Wei's memories were not read.",
     "box_hint": "{interact} 按住操作小薇高臺下的主隔離箱",
     "box_hint_ja": "{interact} 長押しで小薇の高台下の隔離箱を操作",
-    "box_hint_en": "{interact} Hold at the isolation box below Vee's platform",
+    "box_hint_en": "{interact} Hold at the isolation box below Wei's platform",
     "pull_hold": 0.6,
     "pull_prompt": "{interact} 按住：拔出儲能匣",
     "pull_prompt_ja": "{interact} 長押し：電源セルを抜く",
@@ -106,7 +106,7 @@
     "latch_ratio": 0.35,
     "subdue_name": "阿勇｜制伏進度",
     "subdue_name_ja": "勇｜制圧進行",
-    "subdue_name_en": "Rash · Subdue progress",
+    "subdue_name_en": "Yong · Subdue progress",
     "pull_window": 1.6
   }
 }
