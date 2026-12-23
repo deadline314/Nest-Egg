@@ -39,6 +39,11 @@ spec["refine"] (every key is optional):
                                                       extend and cap_from, so the hidden round ends match too. Choose y where both pictures agree
              {..., "like": "pelvis", "fade": [y0, y1]}  for a part drawn with another brightness (uses[].tint) than the part it hangs
                                                       from: as bright as that one down to row y0, its own brightness from row y1 (y1 <= until)
+             {..., "stage": "base", "poly": [[x, y], ...]}  only inside the polygon, here from the design itself (base_rgba.png): the
+                                                      stage without the arm shows a dark armhole, the sleeve of the design is the same cloth
+  tone       [{"part": p, "poly": [[x, y], ...], "gain": g}]  multiply the colours inside the polygon: skin on a sleeve part that is drawn
+                                                      brighter (uses[].tint) would burn out to white with it
+             {..., "hue": [lo, hi], "min_sat": S}     only that colour family (degrees): fluorescent cloth without its grey stripes
   close_fill {"parts": [...], "radius": N}           close holes cut into a part by something in front of it (the holster behind the hand);
                                                       a list of such entries gives some parts a wider radius (a watch that bit into the hip)
   fill_holes {"parts": [...], "max_area": N}         paint enclosed transparent holes smaller than N px (default 200) from the colours around them:
@@ -387,10 +392,18 @@ def main() -> None:
         L[take] = limb[take]
         print(f"  cap_from {e['part']} <- {e['from']} at {e['joint']}: +{int(take.sum())} px")
 
+    def soft_poly(poly: list) -> np.ndarray:
+        area = np.zeros((H, W), np.uint8)
+        cv2.fillPoly(area, [np.round(np.array(poly)).astype(np.int32)], 255)
+        return cv2.GaussianBlur(area, (0, 0), 1.0).astype(np.float32) / 255.0
+
     for e in cfg.get("restage", []):
-        stage = np.array(Image.open(work / "04_stages" / f"{e['stage']}.png").convert("RGBA").resize((W, H)))
+        picture = work / "base_rgba.png" if e["stage"] == "base" else work / "04_stages" / f"{e['stage']}.png"
+        stage = np.array(Image.open(picture).convert("RGBA").resize((W, H)))
         inner = cv2.erode((stage[:, :, 3] >= 250).astype(np.uint8), ell(3)) > 0  # Qwen's edit leaves a pale rim on the outline
-        weight = np.clip((e["until"] - yy) / 8.0, 0.0, 1.0) * inner
+        weight = np.clip((e.get("until", H + 8) - yy) / 8.0, 0.0, 1.0) * inner
+        if "poly" in e:
+            weight = weight * soft_poly(e["poly"])
         for n in e["parts"]:
             L = layers[n]
             colour = stage[:, :, :3].astype(np.float32)
@@ -399,6 +412,16 @@ def main() -> None:
                 colour *= np.interp(yy, [f0, f1], [front_tint(e["like"]) / front_tint(n), 1.0])[:, :, None]
             L[:, :, :3] = np.clip(np.round(L[:, :, :3] * (1.0 - weight[:, :, None]) + colour * weight[:, :, None]), 0, 255).astype(np.uint8)
             print(f"  restage {n} from {e['stage']}: {int(((weight > 0) & (L[:, :, 3] > 127)).sum())} px")
+
+    for e in cfg.get("tone", []):
+        L = layers[e["part"]]
+        weight = soft_poly(e["poly"])
+        if "hue" in e:
+            hsv = cv2.cvtColor(L[:, :, :3], cv2.COLOR_RGB2HSV_FULL)
+            hue = hsv[:, :, 0].astype(np.float32) * 360.0 / 255.0
+            weight = weight * ((hue >= e["hue"][0]) & (hue <= e["hue"][1]) & (hsv[:, :, 1] >= e.get("min_sat", 60)))
+        L[:, :, :3] = np.clip(np.round(L[:, :, :3] * (1.0 + (e["gain"] - 1.0) * weight[:, :, None])), 0, 255).astype(np.uint8)
+        print(f"  tone {e['part']} x{e['gain']}: {int(((weight > 0) & (L[:, :, 3] > 127)).sum())} px")
 
     sm = cfg.get("smooth_alpha")
     for n, L in layers.items():

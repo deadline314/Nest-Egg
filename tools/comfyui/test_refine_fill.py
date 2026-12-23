@@ -122,6 +122,31 @@ class RefineFillTests(unittest.TestCase):
         np.testing.assert_array_equal(result[12, 20, :3], (10, 20, 30))
         np.testing.assert_array_equal(result[22, 20, :3], (80, 100, 120))
 
+    def test_base_restage_and_tone_stay_inside_their_polygon(self):
+        layer = np.zeros((60, 40, 4), np.uint8)
+        layer[5:55, 5:35] = (180, 220, 20, 255)
+        layer[5:55, 20:35, :3] = (120, 120, 120)  # a grey stripe next to the fluorescent cloth
+        base = layer.copy()
+        base[5:55, 5:35, :3] = (10, 20, 30)
+        config = {"restage": [{"parts": ["torso"], "stage": "base", "poly": [[8, 8], [30, 8], [30, 24], [8, 24]]}],
+                  "tone": [{"part": "torso", "poly": [[0, 36], [39, 36], [39, 59], [0, 59]], "hue": [50, 95], "min_sat": 120, "gain": 0.5}]}
+        with tempfile.TemporaryDirectory(prefix="tone-") as directory:
+            work = Path(directory)
+            (work / "06_parts").mkdir()
+            Image.fromarray(base).save(work / "base_rgba.png")
+            Image.fromarray(layer).save(work / "06_parts/torso.png")
+            spec_path = work / "spec.json"
+            spec_path.write_text(json.dumps({"parts": {"torso": {}}, "refine": config}), encoding="utf-8")
+            with patch.object(sys, "argv", ["refine", "--spec", str(spec_path), "--work", str(work)]), contextlib.redirect_stdout(io.StringIO()):
+                refine_parts.main()
+            with Image.open(work / "07_refined/torso.png") as image:
+                result = np.array(image)
+        np.testing.assert_array_equal(result[:, :, 3], layer[:, :, 3])
+        np.testing.assert_array_equal(result[16, 14, :3], (10, 20, 30))
+        np.testing.assert_array_equal(result[45, 12, :3], (90, 110, 10))
+        np.testing.assert_array_equal(result[45, 28, :3], (120, 120, 120))
+        np.testing.assert_array_equal(result[29:31, 5:35], layer[29:31, 5:35])
+
 
 if __name__ == "__main__":
     unittest.main()

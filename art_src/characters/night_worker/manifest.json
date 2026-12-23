@@ -433,5 +433,113 @@
     "outputs": [
       ".godot"
     ]
+  },
+  {
+    "step": "refine",
+    "seconds": 4.0,
+    "outputs": [
+      "art_src\\characters\\night_worker\\07_refined"
+    ]
+  },
+  {
+    "step": "damage",
+    "seconds": 0.0,
+    "outputs": []
+  },
+  {
+    "step": "textures",
+    "seconds": 2.7,
+    "outputs": [
+      "art\\characters\\night_worker\\character.json",
+      "art\\rigs\\night_worker.json",
+      "art\\characters\\night_worker\\parts",
+      "art\\portraits\\night_worker.png"
+    ]
+  },
+  {
+    "step": "normals",
+    "seconds": 11.5,
+    "outputs": [
+      "art\\characters\\night_worker\\parts"
+    ]
+  },
+  {
+    "step": "import",
+    "seconds": 15.0,
+    "outputs": [
+      ".godot"
+    ]
+  },
+  {
+    "step": "refine",
+    "seconds": 3.9,
+    "outputs": [
+      "art_src\\characters\\night_worker\\07_refined"
+    ]
+  },
+  {
+    "step": "damage",
+    "seconds": 0.0,
+    "outputs": []
+  },
+  {
+    "step": "textures",
+    "seconds": 2.7,
+    "outputs": [
+      "art\\characters\\night_worker\\character.json",
+      "art\\rigs\\night_worker.json",
+      "art\\characters\\night_worker\\parts",
+      "art\\portraits\\night_worker.png"
+    ]
+  },
+  {
+    "step": "normals",
+    "seconds": 10.9,
+    "outputs": [
+      "art\\characters\\night_worker\\parts"
+    ]
+  },
+  {
+    "step": "import",
+    "seconds": 13.8,
+    "outputs": [
+      ".godot"
+    ]
+  },
+  {
+    "step": "refine",
+    "seconds": 4.7,
+    "outputs": [
+      "art_src\\characters\\night_worker\\07_refined"
+    ]
+  },
+  {
+    "step": "damage",
+    "seconds": 0.0,
+    "outputs": []
+  },
+  {
+    "step": "textures",
+    "seconds": 2.9,
+    "outputs": [
+      "art\\characters\\night_worker\\character.json",
+      "art\\rigs\\night_worker.json",
+      "art\\characters\\night_worker\\parts",
+      "art\\portraits\\night_worker.png"
+    ]
+  },
+  {
+    "step": "normals",
+    "seconds": 11.2,
+    "outputs": [
+      "art\\characters\\night_worker\\parts"
+    ]
+  },
+  {
+    "step": "import",
+    "seconds": 14.1,
+    "outputs": [
+      ".godot"
+    ]
   }
 ]

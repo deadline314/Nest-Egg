@@ -282,7 +282,11 @@ func _test_talking_and_listening() -> void:
 	input.listening = false
 	input.waving = true
 	var wave := await _rig_with(input)
-	check(_angle(wave, &"arm_front_upper") < -1.8, "waving raises the arm")
+	var chin := wave.bone(&"head").global_position
+	var waving_hand := wave.bone(&"hand_front").global_position
+	var waving_elbow := wave.bone(&"arm_front_lower").global_position
+	check(waving_hand.y < chin.y and waving_hand.x > chin.x, "waving raises the hand in front of the head")
+	check(waving_elbow.y > chin.y, "the elbow stays below the chin, so the waving arm does not cover the face")
 
 
 ## 坐著、靠著說話時，手勢不能把手掌蓋到自己臉上（手勢的角度是照站姿寫的，疊在本來就彎著的手臂上會彎兩次）。
