@@ -12,6 +12,7 @@ func run() -> void:
 	_test_data()
 	await _test_foe()
 	await _test_interrupted()
+	await _test_joins_a_fight()
 	await _test_one_after_another()
 	await _test_boss()
 	await _test_boss_poses()
@@ -40,6 +41,7 @@ func _test_data() -> void:
 
 
 func _meet(path: String, tile: float) -> Enemy:
+	EnemyEntrance._fight_until = 0  # 上一段測試打過的那一下不算
 	var enemy := spawn(path, tile)
 	EnemyEntrance.attach(enemy)
 	return enemy
@@ -88,6 +90,21 @@ func _test_interrupted() -> void:
 	foe.hurtbox.receive(hit(1, true, level.player.global_position))
 	check(foe.health.current < before, "the first shot counts")
 	check(foe.entrance == null and EnemyEntrance.seen(&"sweeper"), "and the fight starts at once")
+	await end_level(level)
+
+
+## 同伴正在挨打時不站在旁邊等登場（NE-595）；登場沒演過，下次遇見還會演。
+func _test_joins_a_fight() -> void:
+	await open_level(10.0)
+	level.camera.snap_to_target()
+	var first := _meet(SWEEPER, 15.0)
+	var second := _meet(DRONE, 16.5)
+	await _wait_playing(first, true, 60)
+	check(second.entrance != null and not second.entrance.playing, "the second new enemy waits for its turn")
+	first.hurtbox.receive(hit(1, true, level.player.global_position))
+	await physics_frames(3)
+	check(second.entrance == null, "it joins as soon as the first one is hit")
+	check(not EnemyEntrance.seen(&"drone"), "its entrance is kept for the next meeting")
 	await end_level(level)
 
 

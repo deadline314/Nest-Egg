@@ -87,7 +87,7 @@ func _fight(entry: Dictionary) -> void:
 
 
 ## 自動操作：瞄準最近的敵人、保持距離、開一段停一段；貼地的震波快到腳邊就跳過去。
-func _act(foe: Enemy, keep: float, melee: bool, clock: float, fire: bool) -> void:
+func _act(foe: Enemy, keep: float, melee: bool, clock: float, fire: bool, climbing := false) -> void:
 	var to := foe._center() - player.aim_origin()
 	AimInput._last_stick_dir = to.normalized() if not melee else Vector2(signf(to.x), 0.0)
 	var gap := absf(to.x)
@@ -97,7 +97,7 @@ func _act(foe: Enemy, keep: float, melee: bool, clock: float, fire: bool) -> voi
 	if melee:
 		on = gap < keep + 26.0 and fmod(clock, 0.24) < 0.08
 	_hold(&"melee" if melee else &"shoot", on and fire)
-	_hold(&"jump", _wave_near())
+	_hold(&"jump", climbing or _wave_near())
 
 
 func _wave_near() -> bool:

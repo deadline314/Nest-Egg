@@ -808,6 +808,9 @@ func _test_live_cable() -> void:
 	check(cable.is_live(), "after the warning the water is live")
 	check(not is_instance_valid(enemy) or enemy.health.current < enemy_before, "the enemy standing in the water is shocked")
 	check(player.health.current < 20, "the player standing in the water is shocked too")
+	enemy.health.setup(20, 0.0)
+	await physics_frames(20)
+	check(enemy.health.current >= 20 - cable_data.damage, "the current hurts an enemy in beats, not on every frame (%d left)" % enemy.health.current)
 	# 跳起來（腳離開水面）就不會觸電。
 	# 每一格都把主角留在水面上方、速度歸零：負載高時等重疊消失要好幾格，主角會趁這段時間掉回水裡被電到（測試本身不穩）。
 	var air := cable.global_position + Vector2(-20.0, -LiveCable.SHOCK_HEIGHT - 10.0)
@@ -2012,6 +2015,8 @@ func _test_decoy_radio() -> void:
 	enemy.health.damaged.emit(DamageInfo.create(1, Combat.Team.PLAYER, &"test_poke"))
 	check(not enemy.is_lured(), "getting hit snaps the enemy out of it")
 	player.global_position = enemy.global_position + Vector2(0.0, -400.0)
+	check(not enemy.lure_to(radio.global_position, 2.0), "an enemy that was just hit is not fooled by the radio")
+	enemy._alert_left = 0.0  # 找了一陣子沒找到人
 	check(enemy.lure_to(radio.global_position, 2.0), "a relaxed enemy can be lured again while the radio plays")
 	player.global_position = enemy.global_position + Vector2(front * 300.0, 0.0)
 	check(not enemy._can_see_target(400.0) and enemy.is_lured(), "a distracted enemy only sees half as far in front")

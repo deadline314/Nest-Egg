@@ -12,9 +12,14 @@ enum State { HANGING, WARNING, LIVE, SPENT }
 const GROUP := &"live_cables"
 ## 電纜最長畫多長（世界像素）；吊點更高時上面接一段固定的導管。
 const CABLE_MAX := 72.0
-const CABLE_COLOR := Color("2b323d")
-const CABLE_EDGE := Color("7d8a9c")
-const COPPER := Color("c07a45")
+## 吊著的下端至少離地這麼高：在人的頭頂上，朝人平射不會誤打到（NE-595）。
+const CLEAR_HEIGHT := 50.0
+## 露出來的銅線長度與粗細、吊點的絕緣子高度。
+const BARE_LENGTH := 9.0
+const BARE_THICKNESS := 2.2
+const MOUNT_LENGTH := 11.0
+const CABLE_COLOR := Color("1b2028")
+const CABLE_EDGE := Color("48525f")
 ## 吊著時偶爾冒火花的間隔（秒）。
 const SPARK_EVERY := Vector2(0.6, 1.6)
 const ARC_EVERY := LiveWater.ARC_EVERY
@@ -25,6 +30,7 @@ const PROMPT_REACH := 150.0
 
 var _curve := PackedVector2Array()
 var _curve_edge := PackedVector2Array()
+var _bare := PackedVector2Array([Vector2.ZERO, Vector2.ZERO])
 var data: LiveCableData
 var cell := Vector2i.ZERO
 var state: State = State.HANGING
@@ -93,7 +99,7 @@ func _prompt_in_reach() -> bool:
 
 ## 電纜下端離水面多高（吊著時）。
 func _cable_bottom() -> float:
-	return maxf(_anchor_height - CABLE_MAX, 18.0)
+	return maxf(_anchor_height - CABLE_MAX, minf(CLEAR_HEIGHT, _anchor_height - 24.0))
 
 
 func is_live() -> bool:
@@ -157,24 +163,21 @@ func _draw() -> void:
 		return
 	# 電纜：吊點固定，下端在吊著時輕輕晃，斷了之後落到水面並蜷在水裡。
 	var top := Vector2(0.0, -_anchor_height)
-	var conduit := _anchor_height - CABLE_MAX
-	if conduit > 0.0:
-		draw_line(top, top + Vector2(0.0, conduit), CABLE_EDGE, 2.0)
-	var start := top + Vector2(0.0, maxf(conduit, 0.0))
+	var start := top + Vector2(0.0, MOUNT_LENGTH)
 	var sway := 0.0 if Settings.get_reduce_ui_motion() else sin(_time * 1.7) * 2.0
 	var hanging_end := Vector2(sway, -_cable_bottom())
 	var fallen_end := Vector2(10.0, -1.0)
 	var end := hanging_end.lerp(fallen_end, _drop) if state != State.HANGING else hanging_end
 	# 垂著是重力拉直的一條，斷了之後中段鬆垂、尾端在水裡彎起來。
-	var belly := start.lerp(end, 0.62) + Vector2(9.0 * _drop, 0.0)
+	var belly := start.lerp(end, 0.62) + Vector2(3.5 + 6.0 * _drop, 0.0)
 	for i in _curve.size():
 		var t := float(i) / (_curve.size() - 1)
 		_curve[i] = start.lerp(belly, t).lerp(belly.lerp(end, t), t)
 		_curve_edge[i] = _curve[i] + Vector2(-0.7, 0.0)
 	draw_polyline(_curve, CABLE_COLOR, 2.4, true)
 	draw_polyline(_curve_edge, CABLE_EDGE, 0.7, true)  # 受光的一側
-	# 斷口：剝開的外皮裡露出幾根銅線，有電的時候才亮。
-	var out := _curve[-2].direction_to(end)
-	var copper := COPPER if state == State.SPENT else LightKit.glow(COPPER.lerp(LIVE_COLOR, 0.4), 1.2)
-	for spread: float in [-0.35, 0.05, 0.4]:
-		draw_line(end, end + out.rotated(spread) * 3.4, copper, 0.5, true)
+	# 斷口：外皮剝開，露出一截銅線；吊點是一顆絕緣子。
+	_bare[0] = end
+	_bare[1] = end + _curve[-2].direction_to(end) * BARE_LENGTH
+	GearArt.draw_cable(self, &"copper_cable", _bare, BARE_THICKNESS)
+	GearArt.draw(self, &"insulator", start, PI * 0.5)

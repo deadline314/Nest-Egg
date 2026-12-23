@@ -61,7 +61,10 @@ func _aim_tick(delta: float) -> void:
 		return
 	var too_close := gap < _param("keep_away")
 	var blocked := is_on_floor() and (is_on_wall() or _is_ledge_behind())
-	velocity.x = -facing * BACKSTEP_SPEED if too_close and not blocked else 0.0
+	if too_close:
+		velocity.x = 0.0 if blocked else -facing * BACKSTEP_SPEED
+	else:
+		_stand_guard(data.move_speed)
 	if _cooldown <= 0.0 and gap <= data.attack_range and _token_free():
 		fsm.transition(&"windup")
 

@@ -13,6 +13,7 @@ func run() -> void:
 	await _test_lock_time()
 	await _test_dodge_after_lock()
 	await _test_alert_rules()
+	await _test_guard_rules()
 	await _test_drone_detection()
 	await _test_drone_alarm()
 	await _test_drone_cover_and_power()
@@ -122,6 +123,43 @@ func _test_alert_rules() -> void:
 	grunt.raise_alert(Vector2.ZERO, 5.0)
 	check(not grunt.is_alerted(), "a dying enemy cannot be alerted")
 	await physics_frames(90)
+	await end_level(level)
+
+
+## 被打到會往玩家那邊找；交過手後看得到玩家就面向她守著、不擠在一起，看不到就回去巡邏（NE-595）。
+func _test_guard_rules() -> void:
+	await open_level(10.0)
+	var far := spawn(GRUNT_PATH, 70.0)
+	place_player(70.0 - 28.0)
+	await physics_frames(5)
+	var hit := DamageInfo.create(1, Combat.Team.PLAYER, &"test")
+	far.facing = 1
+	far.hurtbox.receive(hit)
+	check(far.is_alerted(), "an enemy hit from beyond its sight looks for the shooter")
+	far._alert_left = 0.0
+	var shock := DamageInfo.create(1, Combat.Team.PLAYER, &"test")
+	shock.environmental = true
+	far.hurtbox.receive(shock)
+	check(not far.is_alerted(), "a trap alone does not give the player away")
+	far.queue_free()
+	var pair: Array[Enemy] = [spawn(GRUNT_PATH, 40.0), spawn(GRUNT_PATH, 40.4)]
+	place_player(33.0)
+	level.player.health.setup(99, 0.0)
+	await physics_frames(5)
+	for enemy in pair:
+		enemy._notice_left = Enemy.NOTICE_SECONDS
+	var turned := 0
+	for i in 180:
+		await physics_frames(1)
+		for enemy in pair:
+			turned += int(enemy._guarding and signf(level.player.global_position.x - enemy.global_position.x) != enemy.facing)
+	check(turned == 0, "enemies waiting for their next shot keep facing the player (%d frames turned away)" % turned)
+	check(absf(pair[0].global_position.x - pair[1].global_position.x) >= Enemy.GUARD_SPACING * 0.7, "two waiting enemies do not stand inside each other (%.0f px apart)" % absf(pair[0].global_position.x - pair[1].global_position.x))
+	place_player(5.0)
+	pair[0]._notice_left = 0.0
+	pair[0].fsm.transition(&"patrol")
+	await physics_frames(5)
+	check(not pair[0].is_engaged(), "an enemy that lost the player goes back to its patrol")
 	await end_level(level)
 
 

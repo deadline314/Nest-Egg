@@ -111,6 +111,20 @@ const LURE_ARRIVE_DISTANCE := 20.0
 const LURE_SIGHT_SCALE := 0.5
 ## 視線被蒸汽擋住時往玩家那一頭推進多久（秒，NE-409）；還擋著就一直延長。
 const STEAM_PUSH_SECONDS := 1.5
+## 交過手之後幾秒內還看得到玩家就守著她（NE-595）：面向她、離這麼遠、一步一步挪；等下一次出手時不會轉身走開。
+const NOTICE_SECONDS := 4.0
+const GUARD_RANGE_SCALE := 0.7
+const GUARD_GAP_MELEE := 72.0
+const GUARD_SLACK := 18.0
+const GUARD_CLOSE_SCALE := 0.3
+const GUARD_STEP_SCALE := 0.7
+const GUARD_BEAT := 2.6
+const GUARD_STEP_TIME := 0.8
+## 守著的時候和旁邊的人至少隔這麼遠；每隔幾個物理影格看一次。
+const GUARD_SPACING := 26.0
+const GUARD_LOOK_FRAMES := 10
+## 被打到卻還沒發現玩家：往她那邊找幾秒。
+const HIT_ALERT_SECONDS := 3.0
 
 ## 場上的屍體（由舊到新）。
 static var _corpses: Array[Enemy] = []
@@ -196,6 +210,9 @@ var _relaxed_for := 0.0
 ## 受擊叫聲的冷卻：連發子彈打中同一隻敵人時，叫聲不會每發都響。
 var _hurt_voice_left := 0.0
 var _alert_point := Vector2.ZERO
+var _notice_left := 0.0
+var _guarding := false
+var _guard_way := 0
 var _lure_left := 0.0
 var _home := Vector2.ZERO
 var _target_ref: WeakRef
@@ -913,7 +930,9 @@ func is_lured() -> bool:
 
 ## 進入戰鬥（看到玩家或被警報引來）時出一聲「發現」；放鬆 ALERT_VOICE_REARM 秒後再被發現才會再響（BG-130）。
 func _tick_alert_voice(delta: float) -> void:
+	_notice_left = maxf(0.0, _notice_left - delta)
 	if is_engaged():
+		_notice_left = NOTICE_SECONDS
 		_relaxed_for = 0.0
 		if not _alert_voiced:
 			_alert_voiced = true
@@ -923,9 +942,9 @@ func _tick_alert_voice(delta: float) -> void:
 		_alert_voiced = _relaxed_for < ALERT_VOICE_REARM
 
 
-## 是否進入戰鬥：還活著，而且被警報引來或不在放鬆的狀態（巡邏、待機、潛行以外）。背景音樂依此切換戰鬥曲。
+## 是否進入戰鬥：還活著，而且被警報引來、守著玩家，或不在放鬆的狀態（巡邏、待機、潛行以外）。背景音樂依此切換戰鬥曲。
 func is_engaged() -> bool:
-	return not _dying and health.current > 0 and (_alert_left > 0.0 or not data.relaxed_states.has(String(fsm.current)))
+	return not _dying and health.current > 0 and (_alert_left > 0.0 or _guarding or not data.relaxed_states.has(String(fsm.current)))
 
 
 ## 支援型敵人替這個敵人加護盾（上限 MAX_SHIELD 層）。
@@ -997,6 +1016,7 @@ func stun(seconds: float) -> void:
 
 func _on_damaged(info: DamageInfo) -> void:
 	_lure_left = 0.0
+	EnemyEntrance.note_fight()
 	if entrance != null:
 		entrance.interrupt()
 	if _hurt_voice_left <= 0.0:
@@ -1036,6 +1056,8 @@ func _on_damaged(info: DamageInfo) -> void:
 		Fx.burst(_center(), Palette.CYAN, 8, 90.0)
 	elif health.current > 0:
 		_apply_hit_tier(tier, info)
+	if health.current > 0 and not data.is_boss and not info.environmental and not is_engaged() and _target() != null:
+		raise_alert(_target().global_position, HIT_ALERT_SECONDS)
 	_on_hit(info)
 
 
@@ -1533,6 +1555,10 @@ func _shoot(spec: ProjectileSpec, direction: Vector2, origin := Vector2.INF, fla
 
 ## 巡邏移動：碰牆或遇到懸崖就回頭。戒備中改為往警報地點聚集（遇到懸崖或牆就停下）。
 func _patrol(speed: float) -> void:
+	_guarding = _notice_left > 0.0 and _can_see_target(data.detect_range)
+	if _guarding:
+		_stand_guard(speed)
+		return
 	if _lure_left > 0.0 and _alert_left <= 0.0:
 		var to_lure := _alert_point.x - global_position.x
 		facing = 1 if to_lure > 0.0 else -1
@@ -1547,3 +1573,41 @@ func _patrol(speed: float) -> void:
 	if is_on_floor() and (is_on_wall() or _is_ledge_ahead() or _is_hazard_ahead()):
 		facing = -facing
 	velocity.x = facing * speed
+
+
+## 守著玩家等下一次出手：太遠就靠近、太近就退開，距離剛好時每隔一會兒挪一步，旁邊有人就讓開。
+func _stand_guard(speed: float) -> void:
+	_face_target()
+	var gap := absf(_target().global_position.x - global_position.x)
+	var hold := data.attack_range * GUARD_RANGE_SCALE if data.attack_category in [&"ranged", &"beam"] else GUARD_GAP_MELEE
+	var beat := _anim_time / GUARD_BEAT + float(get_instance_id() % 7) / 7.0
+	if (Engine.get_physics_frames() + get_instance_id()) % GUARD_LOOK_FRAMES == 0:
+		_guard_way = _way_off_neighbours()
+	var way := _guard_way
+	if way == 0:
+		if gap > hold + GUARD_SLACK:
+			way = facing
+		elif gap < hold * GUARD_CLOSE_SCALE:
+			way = -facing
+		elif fposmod(beat, 1.0) < GUARD_STEP_TIME / GUARD_BEAT:
+			way = facing if int(beat) % 2 == 0 else -facing
+	velocity.x = way * speed * GUARD_STEP_SCALE if way != 0 and _can_step(way) else 0.0
+
+
+## 同一層有人站得太近時該往哪邊讓；站在同一點就用編號分兩邊。
+func _way_off_neighbours() -> int:
+	for node in get_tree().get_nodes_in_group(&"enemies"):
+		var other := node as Enemy
+		if other == null or other == self or other._dying or not other.data.uses_gravity:
+			continue
+		var offset := global_position - other.global_position
+		if absf(offset.x) < GUARD_SPACING and absf(offset.y) < 24.0:
+			return (1 if offset.x > 0.0 else -1) if absf(offset.x) > 0.5 else (1 if get_instance_id() > other.get_instance_id() else -1)
+	return 0
+
+
+func _can_step(way: int) -> bool:
+	if not is_on_floor():
+		return true
+	var against_wall := is_on_wall() and get_wall_normal().x * way < 0.0
+	return not against_wall and _ground_under(way * (data.body_size.x * 0.5 + 2.0)) and not _is_hazard_ahead(way)

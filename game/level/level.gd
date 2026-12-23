@@ -1379,7 +1379,10 @@ func _create_prop(spawn: Dictionary) -> Node2D:
 		for problem in cable_data.validate():
 			push_error("[Level] %s（格 %s）" % [problem, cell])
 		var cable := LiveCable.new()
-		cable.configure(cable_data, cell, _ceiling_height_above(cell, 2, true) - float(_layout.tile_size))
+		var ceiling := _ceiling_height_above(cell, 2, true)
+		if _layout.cell(cell.x, cell.y - int(ceiling / _layout.tile_size)) == "=":
+			ceiling += _layout.tile_size * 0.5  # 走道的板子只有上半格厚
+		cable.configure(cable_data, cell, ceiling)
 		return cable
 	if resource is DecoyRadioData:
 		var radio_data := resource as DecoyRadioData

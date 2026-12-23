@@ -23,6 +23,8 @@ const SEEN := "met_enemy_%s"
 const SCREEN_MARGIN := 22.0
 const BREATHER := 1.0
 const TOO_CLOSE := 44.0
+## 場上有敵人挨打後的這麼多物理影格算正在交手：還在等登場的直接上，登場留到下次遇見（NE-595）。
+const FIGHT_FRAMES := 90
 const SAFE_TAIL := 0.8
 ## 頭目登場時，這個距離內的其他敵人停手；結束後再等這麼久。
 const HUSH_RANGE := 640.0
@@ -33,6 +35,7 @@ const TRACKS := {"path": 3, "poses": 2, "face": 2, "sounds": 3, "shakes": 3}
 static var enabled := true
 static var _on_stage: WeakRef
 static var _quiet_until := 0
+static var _fight_until := 0
 
 var enemy: Enemy
 var spec: Dictionary
@@ -118,6 +121,11 @@ static func problem_in(raw: Variant) -> String:
 	return ""
 
 
+## 有敵人被打到時由敵人呼叫。
+static func note_fight() -> void:
+	_fight_until = Engine.get_physics_frames() + FIGHT_FRAMES
+
+
 func _ready() -> void:
 	EventBus.cinematic_started.connect(_yield_to_story)
 
@@ -193,7 +201,7 @@ func _wait() -> bool:
 	if target == null:
 		return false
 	var gap := target.global_position - _post
-	if not boss and absf(gap.x) < TOO_CLOSE and absf(gap.y) < 60.0:
+	if not boss and (absf(gap.x) < TOO_CLOSE and absf(gap.y) < 60.0 or Engine.get_physics_frames() < _fight_until and _in_view()):
 		_leave()
 		return false
 	if _in_view():

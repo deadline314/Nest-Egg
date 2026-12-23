@@ -10,6 +10,8 @@ enum State { CALM, WARNING, LIVE }
 const ARC_EVERY := 0.07
 const WATER_HEIGHT := 3.0
 const SHOCK_HEIGHT := 7.0
+## 站在通電的水裡，每隔幾秒被電一下。
+const SHOCK_EVERY := 0.5
 const WATER_COLOR := Color(0.32, 0.5, 0.62, 0.7)
 const LIVE_COLOR := Color(0.55, 0.9, 1.0)
 ## 大片的水面看得進去多深。
@@ -48,6 +50,7 @@ func _make_shock(team: Combat.Team, damage: int, source: StringName, spares: Cal
 	box.knockback_override = Vector2(40.0, -160.0)
 	box.bypass_guard = true  # 水裡的電流擋不住
 	box.environmental = true
+	box.repeat_every = SHOCK_EVERY
 	box.active = false
 	box.spares = spares
 	return box

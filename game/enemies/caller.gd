@@ -242,7 +242,7 @@ func _keep_away_tick(delta: float) -> void:
 	if distance < _param("keep_away") and not _blocked(back):
 		velocity.x = back * data.move_speed * 1.2
 	else:
-		velocity.x = 0.0
+		_stand_guard(data.move_speed)
 	if calls_made < int(_param("max_calls")) and _cooldown <= 0.0:
 		fsm.transition(&"call")
 

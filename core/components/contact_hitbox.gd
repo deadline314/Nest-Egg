@@ -16,9 +16,13 @@ var bypass_guard := false
 var environmental := false
 ## 選用：回傳 true 的受擊框這一格不受傷（例如敵人還沒發現、蹲在門簾後的玩家，NE-426）。
 var spares: Callable
+## 同一個目標隔幾秒才再受傷一次；0＝只靠目標自己的無敵時間。敵人沒有無敵時間，留在範圍裡會每一格都扣血（NE-595）。
+var repeat_every := 0.0
 
 var _shape: RectangleShape2D
 var _shape_node: CollisionShape2D
+var _clock := 0.0
+var _next_hit := {}
 
 
 func setup(p_team: Combat.Team, p_damage: int, p_source: StringName, size: Vector2, offset := Vector2.ZERO) -> void:
@@ -45,7 +49,8 @@ func resize(size: Vector2, offset := Vector2.ZERO) -> void:
 	_shape_node.position = offset
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
+	_clock += delta
 	if not active or damage <= 0:
 		return
 	for area in get_overlapping_areas():
@@ -54,6 +59,11 @@ func _physics_process(_delta: float) -> void:
 			continue
 		if spares.is_valid() and spares.call(hurtbox):
 			continue
+		if repeat_every > 0.0:
+			var target := hurtbox.health.get_instance_id()
+			if _clock < float(_next_hit.get(target, 0.0)):
+				continue
+			_next_hit[target] = _clock + repeat_every
 		var info := DamageInfo.create(damage, team, source_id)
 		info.bypass_guard = bypass_guard
 		info.environmental = environmental
