@@ -183,6 +183,13 @@
     "time": 0.08
    }
   },
+  "wall_slam": {
+   "hitstop": 0.1,
+   "shake": {
+    "px": 4.2,
+    "time": 0.18
+   }
+  },
   "clear_out": {
    "shake": {
     "px": 2.0,

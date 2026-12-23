@@ -13,6 +13,8 @@ const PICKUP := 1 << 6
 const VEHICLE := 1 << 7
 ## 只擋子彈、不擋角色的屏障（蒸汽閥噴出的蒸汽牆，NE-398）。子彈的碰撞會加上這一層。
 const SCREEN := 1 << 8
+## 場景裡一疊疊的貨：平常走得過去，只有被轟飛的人會撞上（NE-593，PropData.backstop）。
+const BACKSTOP := 1 << 9
 
 ## 角色站立用的地形（實心牆 + 單向平台）。
 const SOLID := WORLD | PLATFORM

@@ -112,6 +112,9 @@ var npc_still := false
 ## 面前就站著人（一臂之內）：說話不挑手會伸到對方身上的手勢。
 var npc_close := false
 
+## 後手離開槍的前握把多遠（沿著槍的方向，像素）：換上重彈時伸去槍機再回來（NE-593）。
+var support_hand := Vector2.ZERO
+
 ## 一次性事件（擁有者在那一影格設定，動畫器讀完由擁有者清掉）：起跳、落地（衝擊 0~1；0＝沒有落地）、衝刺開始。
 var jumped := false
 var landed := 0.0

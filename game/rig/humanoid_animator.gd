@@ -1885,7 +1885,7 @@ func _solve_arms(input: RigInput, aim_angle: float) -> void:
 	if guard_pose < 1.0:
 		if input.two_handed and not weapon.is_empty():
 			var offset := (RigLibrary.vec2(weapon.get("foregrip")) - RigLibrary.vec2(weapon.get("grip"))) * _rig.weapon_scale()
-			_reach_arm(&"arm_back_upper", &"arm_back_lower", &"hand_back", gun_grip + (offset - _rig.hand_grip_offset(&"hand_back")).rotated(gun_angle), gun_angle)
+			_reach_arm(&"arm_back_upper", &"arm_back_lower", &"hand_back", gun_grip + (offset + input.support_hand - _rig.hand_grip_offset(&"hand_back")).rotated(gun_angle), gun_angle)
 		elif _second_hand_reaches(input, weapon):
 			# 雙手的近戰武器：後手握在桿子上（搆得到才握，不拉長手臂）。
 			_reach_arm(&"arm_back_upper", &"arm_back_lower", &"hand_back",

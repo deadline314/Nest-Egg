@@ -16,6 +16,7 @@
 | 遮擋檢查工具 | `godot --path . res://tools/occlusion_probe.tscn -- …`、`tools/run_occlusion.py` | 在 `tools/`，匯出版沒有 | NE-550～552 |
 | 頭目戰直達（選頭目與難度直接開打，不寫存檔） | 除錯版 F5 →「頭目戰直達」；`godot --path . res://tools/dev_jump/boss_jump.tscn -- --jump=<id>`（清單 `tools/dev_jump/boss_fights.json`） | 在 `tools/`，匯出版沒有；F5 選單只在除錯版 | NE-253 |
 | 小遊戲直達（選小遊戲直接打開，不寫存檔） | 除錯版 F5 →「小遊戲直達」；`godot --path . res://tools/dev_jump/minigame_jump.tscn -- --jump=<id>`（清單 `tools/dev_jump/minigames.json`） | 在 `tools/`，匯出版沒有；F5 選單只在除錯版 | NE-562 |
+| 霰彈槍重彈試玩（直接拿著學會重彈的霰彈槍站到試玩場地，不寫存檔） | 除錯版 F5 →「霰彈槍重彈試玩」；`godot --path . res://tools/dev_jump/heavy_shot_trial.tscn`（場地 `tools/dev_jump/heavy_shot_level.tres`） | 在 `tools/`，匯出版沒有；F5 選單只在除錯版 | NE-593 |
 | 舊示範關卡 | `data/levels/level_01.tres`、`level_02.tres`（開發用的關卡入口） | **上線前要確認**：正式選單與章節流程進不去，或從匯出排除 | 舊資料 |
 
 ## 上線前逐項確認

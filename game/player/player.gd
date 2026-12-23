@@ -140,6 +140,8 @@ var _fire_cooldown_left := 0.0
 enum MeleePhase { NONE, WINDUP, ACTIVE, RECOVERY }
 ## 近戰模組（NE-277）。下面的 _melee_* 是舊名稱的轉接（測試與工具沿用），資料都在模組裡。
 var melee := MeleeModule.new(self)
+## 按住再放開的重彈（NE-593）。
+var charged := ChargedShot.new(self)
 var _melee_cooldown_left: float:
 	get: return melee.cooldown_left
 	set(value): melee.cooldown_left = value
@@ -601,7 +603,7 @@ func _process_normal(delta: float) -> void:
 	if was_crouching != is_crouching:
 		_update_hurtbox_shape()
 
-	var target_speed := input_x * tuning.run_speed * cyber.move_speed_scale() * melee_move_scale() * carry.speed_scale() * load_scale
+	var target_speed := input_x * tuning.run_speed * cyber.move_speed_scale() * melee_move_scale() * carry.speed_scale() * load_scale * charged.move_scale()
 	# 背對準星移動（倒退）時稍慢，維持射擊時的控制感。
 	if signf(input_x) != 0.0 and signf(input_x) != float(facing):
 		target_speed *= tuning.backpedal_multiplier
@@ -662,9 +664,8 @@ func _process_normal(delta: float) -> void:
 	var shoot_held := Input.is_action_pressed(&"shoot") and not carry.holds_back_shoot()
 	if holds_melee_weapon() and not is_blocking:
 		melee.handle_held()
-	elif shoot_held and not is_blocking:
-		if not is_melee_locked():
-			_try_fire()
+	elif not is_blocking and not is_melee_locked():
+		charged.tick(delta, shoot_held)
 
 
 func _after_move(delta: float) -> void:
@@ -824,27 +825,29 @@ func _is_low_ammo(weapon: WeaponData) -> bool:
 	return mag > 0 and float(mag) / float(weapon.magazine_size) <= LOW_AMMO_RATIO
 
 
-func _try_fire() -> void:
+## shot 是蓄力那一發（ChargedShotData.shot）；沒給就是手上武器的一般射擊。回傳有沒有真的打出去。
+func _try_fire(shot: WeaponData = null) -> bool:
 	if state not in [State.NORMAL, State.DASH] or is_blocking or is_melee_locked() or GameplayLock.is_locked() or get_tree().paused:
-		return
+		return false
 	if _fire_cooldown_left > 0.0 or melee.cooldown_left > 0.0:
-		return
-	var weapon := loadout.active_weapon()
-	if weapon == null or weapon.is_melee():
-		return
+		return false
+	var held := loadout.active_weapon()
+	if held == null or held.is_melee():
+		return false
+	var weapon := shot if shot != null else held
 	var rate := cyber.fire_rate_scale()
 	if not is_finite(aim_bloom) or aim_bloom < 0.0 or aim_bloom > 1.0:
 		push_error("[WeaponSystem] %s/Player/aim_bloom outside finite 0–1; refusing before shot costs/feedback" % weapon.id)
-		return
+		return false
 	var direction := aim_dir
 	var muzzle := _visual.firing_muzzle() if _visual != null else muzzle_position()
 	if not WeaponSystem.can_fire(weapon, muzzle, direction, Combat.Team.PLAYER, 1.0, aim_bloom * AIM_BLOOM_MAX_DEGREES, rate):
-		return
+		return false
 	var dry := loadout.is_dry() and loadout.reserve_in(loadout.active_slot) == 0
-	if not loadout.consume_ammo():
+	if not loadout.consume_ammo(shot.ammo_per_shot if shot != null else 0):
 		if dry:
 			_dry_fire()
-		return
+		return false
 	if melee.is_active():
 		melee.end(false)
 	_fire_cooldown_left = weapon.fire_interval / rate
@@ -858,11 +861,12 @@ func _try_fire() -> void:
 	if weapon.ejects_casing:
 		Fx.casing(muzzle - direction * CASING_PORT, facing, look)
 	# 射速加快（超頻等）時射擊音效跟著加快、音高不變（NE-182）；射速升級只要改 fire_rate_scale，不必另外處理音效。
-	Sfx.play(weapon.fire_sound, -6.0, 0.06, 0, LOW_AMMO_PITCH if _is_low_ammo(weapon) else 1.0, rate)
+	Sfx.play(weapon.fire_sound, -6.0, 0.06, 0, LOW_AMMO_PITCH if _is_low_ammo(held) else 1.0, rate)
 	if weapon.recoil > 0.0:
 		velocity -= direction * weapon.recoil * (1.0 if not is_on_floor() else 0.3)
 	_visual.notify_fired(look)
 	InputBindings.vibrate(0.18, 0.08, 0.05)
+	return true
 
 
 func _try_dash(input_x: float) -> void:
@@ -897,8 +901,7 @@ func _try_dash(input_x: float) -> void:
 func _process_dash(delta: float) -> void:
 	_dash_left -= delta
 	velocity.y = 0.0
-	if Input.is_action_pressed(&"shoot"):
-		_try_fire()
+	charged.tick(delta, Input.is_action_pressed(&"shoot"))
 	var linked := melee.wants_dash_link(_dash_left)
 	if linked or _dash_left <= 0.0 or is_on_wall():
 		state = State.NORMAL
@@ -1406,6 +1409,7 @@ func _emit_guard() -> void:
 
 func _on_damaged(info: DamageInfo) -> void:
 	_interrupt_melee()
+	charged.cancel()
 	carry.drop()
 	if state == State.DASH:
 		state = State.NORMAL

@@ -37,6 +37,8 @@ const RELOAD_RAISE_START := 0.72
 ## 拿到新武器時的檢查動作（NE-433）：槍往身前放低、槍機拉一次再舉起，和換彈同一套曲線但短很多。
 ## 不鎖操作：開槍或開始換彈就中止。
 const CHECK_TIME := 0.45
+## 換上重彈時槍口下壓的角度（弧度）；裝好的那一刻一口氣抬回來。
+const CHARGE_DIP := 0.5
 const LASH_SEGMENTS := 10
 ## 軌跡一開始就已經掃過的比例（0~1，掃出弧度的段落在前 40%）。
 const TRAIL_HEAD_START := 0.3
@@ -283,7 +285,7 @@ func set_weapon_visual(visual_id: String) -> void:
 	rig.set_weapon(display_id)
 	if _weapon_mechanism != null:
 		var grip := RigLibrary.vec2(rig.weapon_def().get("grip"))
-		var mechanism := _weapon_mechanism.present(display_id, grip, rig.weapon_scale(), mods)
+		var mechanism := _weapon_mechanism.present(display_id, grip, rig.weapon_scale(), mods, RigLibrary.vec2(rig.weapon_def().get("foregrip")))
 		if not mechanism.is_empty():
 			rig._weapon_sprite.texture = mechanism["body"]
 			rig._weapon_glow.texture = mechanism["glow"]
@@ -711,6 +713,7 @@ func _physics_process(delta: float) -> void:
 	_input.velocity = player.velocity
 	var aim := player.aim_dir
 	var progress := player.loadout.reload_progress()
+	var charging := 0.0
 	if player.is_reloading() or Input.is_action_pressed(&"shoot"):
 		_check_left = 0.0
 	if player.is_reloading():
@@ -721,6 +724,12 @@ func _physics_process(delta: float) -> void:
 		progress = 1.0 - _check_left / CHECK_TIME
 		var lower := smoothstep(0.0, RELOAD_LOWER_END, progress) * (1.0 - smoothstep(RELOAD_RAISE_START, 1.0, progress))
 		aim = aim.slerp(Vector2(player.facing * 0.6, 0.8), lower)
+	else:
+		# 換上重彈：槍機動一輪，槍口壓低再抬回來，瞄準照舊。
+		progress = player.charged.progress()
+		charging = progress
+		aim = aim.rotated(player.facing * CHARGE_DIP * smoothstep(0.02, 0.2, progress) * (1.0 - smoothstep(0.82, 0.99, progress)))
+	_input.support_hand = _weapon_mechanism.support_hand(charging) if charging > 0.0 and _weapon_mechanism != null else Vector2.ZERO
 	_sync_aim_pose(aim)
 	_input.run_speed = player.tuning.run_speed
 	_update_guard_pose(delta)
@@ -750,6 +759,7 @@ func _physics_process(delta: float) -> void:
 				part.reset_physics_interpolation()
 	if _weapon_mechanism != null:
 		_weapon_mechanism.update_reload(0.0 if _input.dead else progress)
+		_weapon_mechanism.show_round(0.0 if _input.dead else charging)
 	_melee_held.update(delta, melee_path, _input.melee_path_w, _input.melee_ready.z)
 	_record_edge()
 	if _input.melee_second and not _input.shield_forward and (player.melee.two_handed_now() or not player.melee.is_active()):

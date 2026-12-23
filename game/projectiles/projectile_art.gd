@@ -25,11 +25,16 @@ const HOSTILE_RIM := Color(0.05, 0.02, 0.03, 0.62)
 const HOSTILE_RIM_SCALE := 1.5
 ## 曳光最粗畫到多大（半徑，像素）：判定圓比較大的子彈也只畫細長的一道，頭的中心仍然是判定的圓心。
 const SLIM := 1.9
+## 重彈（NE-593）：看得出是一整塊鈍頭的金屬，後面拖一小段熱氣，不是一條光。
+const SLUG_PATH := "res://art/projectiles/heavy_slug.png"
+const SLUG_SIZE := Vector2(12.0, 8.0)
+const SLUG_TAIL := 11.0
 ## 會推進的砲彈，尾焰的顏色。
 const EXHAUST := Color(1.0, 0.55, 0.2)
 const CORE := Color(1.0, 0.97, 0.9)
 
 static var _texture: Texture2D = _load_texture()
+static var _slug: Texture2D = load(SLUG_PATH) as Texture2D if ResourceLoader.exists(SLUG_PATH) else null
 
 
 ## streak 是曳光拖多長（世界像素，見 Projectile.EXPOSURE）。座標以子彈為原點、+X 是飛行方向。
@@ -43,6 +48,10 @@ static func paint(canvas: CanvasItem, spec: ProjectileSpec, color: Color, team: 
 	var object: Variant = OBJECTS.get(spec.visual_style)
 	if object != null:
 		_paint_object(canvas, object, spec, color, r, streak)
+		return
+	if spec.visual_style == "slug" and _slug != null:
+		_paint_tracer(canvas, float(TRACERS["shell"]) * ROW, 0.0, SLUG_SIZE.y * 0.42, minf(streak, SLUG_TAIL), LightKit.glow(EXHAUST, 1.1))
+		canvas.draw_texture_rect(_slug, Rect2(-SLUG_SIZE * 0.5, SLUG_SIZE), false)
 		return
 	r = minf(r, SLIM)
 	var row := float(TRACERS.get(spec.visual_style, TRACERS["round"])) * ROW

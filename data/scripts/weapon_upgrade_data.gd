@@ -12,6 +12,8 @@ enum Effect {
 	RELOAD,
 	## 解鎖專屬近戰接續，不被動調整伤害／射速。
 	MELEE_TECHNIQUE,
+	## 解鎖槍的「按住再放開」那一發（WeaponData.charged），平常的射擊不變。
+	GUN_TECHNIQUE,
 }
 
 @export var id: StringName = &"upgrade"
@@ -37,6 +39,8 @@ func applies_to(weapon: WeaponData) -> bool:
 	match effect:
 		Effect.MELEE_TECHNIQUE:
 			return weapon.is_melee() and weapon.id == melee_weapon_id and melee_weapon_id != &""
+		Effect.GUN_TECHNIQUE:
+			return weapon.charged != null and weapon.charged.upgrade == id
 		Effect.MAGAZINE, Effect.RELOAD:
 			return weapon.has_magazine()
 		Effect.SPREAD:
@@ -58,13 +62,13 @@ func validate() -> PackedStringArray:
 		problems.append("改裝缺少 id")
 	if display_name.strip_edges().is_empty():
 		problems.append("display_name must name an upgrade")
-	if effect < Effect.MAGAZINE or effect > Effect.MELEE_TECHNIQUE:
+	if effect < Effect.MAGAZINE or effect > Effect.GUN_TECHNIQUE:
 		problems.append("effect unknown upgrade effect")
 	if cost < 1 or cost > 1000000:
 		problems.append("%s/cost must be in 1–1000000" % id)
 	if effect == Effect.MELEE_TECHNIQUE and melee_weapon_id == &"":
 		problems.append("%s 缺少近戰適用武器" % id)
-	if not is_finite(amount) or amount < 0.0 or amount > 0.9 or (effect != Effect.MELEE_TECHNIQUE and amount <= 0.0):
+	if not is_finite(amount) or amount < 0.0 or amount > 0.9 or (effect < Effect.MELEE_TECHNIQUE and amount <= 0.0):
 		problems.append("%s 的幅度必須在 0～0.9 之間" % id)
 	if description.is_empty():
 		problems.append("%s 缺少說明" % id)

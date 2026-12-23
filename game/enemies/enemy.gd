@@ -179,6 +179,11 @@ var _flinch_left := 0.0
 var _death_tween: Tween
 var _corpse_ledge := CorpseLedge.new()
 var _corpse_rest := CorpseRest.new()
+## 被重彈轟飛的那段時間（NE-593）；轟不飛的人隔 _shove_left 秒才會再被打斷一次。
+var _flight := LaunchedBody.new(self)
+var _shove_left := 0.0
+var _enabler: VisibleOnScreenEnabler2D
+var _loot_at := Vector2.INF
 ## 機械類敵人（沒有骨架）的受擊身體反應：0~1 隨時間衰減，方向是被推的方向；損傷階段與冒煙計時。
 var _body_kick := 0.0
 var _body_kick_dir := 1.0
@@ -237,11 +242,11 @@ func _ready() -> void:
 	_cache_prompt_bounds()
 	PromptLayout.add_obstacle(self, prompt_obstacle_rect)
 	if activation_culling_enabled and _uses_activation_culling():
-		var enabler := VisibleOnScreenEnabler2D.new()
+		_enabler = VisibleOnScreenEnabler2D.new()
 		var size := data.body_size
-		enabler.rect = Rect2(-size.x * 0.5 - ACTIVATION_MARGIN, -size.y - ACTIVATION_MARGIN,
+		_enabler.rect = Rect2(-size.x * 0.5 - ACTIVATION_MARGIN, -size.y - ACTIVATION_MARGIN,
 				size.x + ACTIVATION_MARGIN * 2.0, size.y + ACTIVATION_MARGIN * 2.0)
-		add_child(enabler)
+		add_child(_enabler)
 	_setup_states()
 	vfx = EnemyVfx.load_for(String(data.id))
 	# BG-135：飛行無人機的懸停聲（哪種敵人用哪一種迴圈寫在 data/audio/prop_loops.json 的 enemies）。
@@ -597,6 +602,10 @@ func _tick_vfx() -> void:
 func _update_rig_action() -> void:
 	var staged := entrance != null and entrance.playing
 	var action := entrance.pose() if staged else StringName(str(data.rig_actions.get(String(fsm.current), "")))
+	if _flight.pose() != &"":
+		_rig_input.action = _flight.pose()
+		_rig_input.action_t = _flight.pose_progress()
+		return
 	_rig_input.action = action
 	if action == &"":
 		_rig_input.action_t = 0.0
@@ -615,12 +624,23 @@ func _rig_state(_input: RigInput) -> void:
 
 ## 先扣護盾，再交給子類別的格擋判定。
 func _guard_with_shield(info: DamageInfo) -> Hurtbox.Guard:
+	if info.launch != null and LaunchedBody.can_throw(data):
+		return _burst_guard(info)
 	if shield > 0:
 		shield -= 1
 		Fx.impact(_center(), Vector2(-signf(info.knockback.x) if info.knockback.x != 0.0 else -facing, -0.3), Palette.CYAN, 6)
 		Sfx.play(&"enemy_shield_break" if shield == 0 else &"enemy_shield_absorb", -6.0 if shield == 0 else -4.0)
 		return Hurtbox.Guard.BLOCK
 	return _guard(info)
+
+
+## 重彈打在盾上：盾與護盾都擋不住，連人一起飛（NE-593）。
+func _burst_guard(info: DamageInfo) -> Hurtbox.Guard:
+	if shield > 0 or _guard(info) != Hurtbox.Guard.NONE:
+		shield = 0
+		Fx.impact(_center(), Vector2(-signf(info.knockback.x), -0.3), Palette.WARNING, 8)
+		Sfx.play(&"enemy_shield_break", -5.0)
+	return Hurtbox.Guard.NONE
 
 
 @abstract func _draw_body(color: Color) -> void
@@ -716,12 +736,17 @@ func _physics_process(delta: float) -> void:
 			rig.turn.restore()  # 判定、瞄準與出招照擺好的姿勢算，不看轉到一半的樣子
 	if _dying:
 		if rig != null:
-			velocity.x = move_toward(velocity.x, 0.0, 400.0 * delta)
+			if not _flight.active:
+				velocity.x = move_toward(velocity.x, 0.0, 400.0 * delta)
 			if data.uses_gravity and not is_on_floor():
 				velocity.y = minf(velocity.y + _gravity * delta, MAX_FALL_SPEED)
-			if data.uses_gravity:
+			if _flight.active:
+				_flight.before_move(delta)
+			elif data.uses_gravity:
 				_corpse_ledge.tick(delta, self, rig, _rig_input)
 			move_and_slide()
+			if _flight.active:
+				_flight.after_move()
 			if _corpse_rest.resting(self):
 				rig.hold(delta)
 			else:
@@ -741,9 +766,13 @@ func _physics_process(delta: float) -> void:
 	_tick_damage_fx(delta)
 	_poise_load = maxf(0.0, _poise_load - POISE_RECOVER * delta)
 	_reaction_grace_left = maxf(0.0, _reaction_grace_left - delta)
+	_shove_left = maxf(0.0, _shove_left - delta)
+	_flight.tick(delta)
 	if data.uses_gravity and not is_on_floor():
 		velocity.y = minf(velocity.y + _gravity * delta, MAX_FALL_SPEED)
-	if _stun_left > 0.0:
+	if _flight.active:
+		_flight.before_move(delta)
+	elif _stun_left > 0.0:
 		_stun_left -= delta
 		velocity.x = move_toward(velocity.x, _giving_way(), 600.0 * delta)
 		if not data.uses_gravity:
@@ -765,6 +794,8 @@ func _physics_process(delta: float) -> void:
 	_tick_vfx()
 	_update_telegraph_light(delta)
 	move_and_slide()
+	if _flight.active:
+		_flight.after_move()
 	_drive_rig(delta)
 	_drive_creature(delta)
 	if _telegraph_left > 0.0:
@@ -1058,7 +1089,67 @@ func _on_damaged(info: DamageInfo) -> void:
 		_apply_hit_tier(tier, info)
 	if health.current > 0 and not data.is_boss and not info.environmental and not is_engaged() and _target() != null:
 		raise_alert(_target().global_position, HIT_ALERT_SECONDS)
+	if info.launch != null:
+		_take_launch(info)
 	_on_hit(info)
+
+
+## 重彈打中（NE-593）：輕的整個人飛出去，重的後退一步。
+func _take_launch(info: DamageInfo) -> void:
+	if not LaunchedBody.can_throw(data):
+		_shove_back(info)
+	elif rig != null or health.current > 0:  # 沒有骨架的機械被打爆就照原本的樣子解體
+		if health.current > 0:
+			stun(info.launch.down_time)
+		_flight.begin(info.launch, info.knockback, info.launch_power)
+		_set_flying(true)
+
+
+## 轟不飛的人後退一步，正在準備的動作被打斷；間隔內再中只有傷害。
+func _shove_back(info: DamageInfo) -> void:
+	if _shove_left > 0.0 or _dying or health.current <= 0:
+		return
+	_shove_left = info.launch.shove_interval
+	var way := signf(info.knockback.x)
+	_interrupt(info.launch.shove_time)
+	if data.uses_gravity and data.move_speed > 0.0 and _ground_under(way * (data.body_size.x * 0.5 + EDGE_ROOM * 2.0)):
+		velocity.x = way * info.launch.shove_speed
+		Fx.dust(global_position, 3, 40.0)
+
+
+## 打斷正在準備的動作，停頓這麼久。頭目有自己的硬直，會覆寫它。
+func _interrupt(seconds: float) -> void:
+	stun(seconds)
+
+
+## 飛的時候會撞上成疊的貨（平常走得過去），而且離開畫面也不暫停，不會停在半空。
+func _set_flying(flying: bool) -> void:
+	collision_mask |= Layers.BACKSTOP
+	if not flying or test_move(global_transform, Vector2.ZERO):  # 本來就站在貨前面的不算
+		collision_mask &= ~Layers.BACKSTOP
+	if _enabler != null:
+		_enabler.enable_node_path = ^"." if flying else ^".."
+
+
+## 飛完停下來了（LaunchedBody）：還活著就站不起來一會兒。
+func launch_ended(down_time: float) -> void:
+	_set_flying(false)
+	if not _dying:
+		stun(down_time)
+
+
+## 掉出地圖：算打倒，身上的東西留在起飛的地方。
+func fall_out(from: Vector2) -> void:
+	_loot_at = from
+	var info := DamageInfo.create(maxi(1, health.current), Combat.Team.PLAYER, LaunchedBody.FALL_SOURCE)
+	info.origin = global_position
+	health.kill(info)
+	queue_free()
+
+
+## 身上的東西掉在哪裡（父節點座標）。
+func _loot_point() -> Vector2:
+	return position if not _loot_at.is_finite() else _loot_at - global_position + position
 
 
 ## 打中弱點的回饋：金色火花，克制（少量粒子，不另外震動）；弱點的叮聲由命中回饋（HitFeedback 的 weak）播，這裡不重複。
@@ -1110,8 +1201,10 @@ func _apply_hit_tier(tier: HitTier, info: DamageInfo) -> void:
 	Feel.play(&"enemy_stagger", {"targets": [self, info.attacker_feedback_target()]})
 
 
-func _on_blocked(_info: DamageInfo) -> void:
+func _on_blocked(info: DamageInfo) -> void:
 	_flash_left = FLASH_TIME * 0.5
+	if info.launch != null:
+		_shove_back(info)
 
 
 ## 清場標點：幾秒內連殺數隻、場上沒有活著的敵人時播清場回饋（慢動作走白名單，有冷卻）。
@@ -1156,8 +1249,11 @@ func _on_died(info: DamageInfo) -> void:
 	_rig_input.set_death_hit(info, global_position.x, facing)
 	var force := _rig_input.death_force
 	# 倒下時順著最後一擊的方向被推走，越重推得越遠（頭目不被推）。
-	velocity = Vector2.ZERO
-	if rig != null and info != null and data.knockback_scale > 0.0:
+	if _flight.active:
+		pass  # 被轟飛的照原來的方向繼續飛
+	elif rig == null or info == null or data.knockback_scale <= 0.0:
+		velocity = Vector2.ZERO
+	else:
 		# 向上的擊退（爆炸把人炸飛）也算進去；終結技沒有擊退，原地倒下。
 		velocity = Vector2(info.knockback.x * data.knockback_scale * lerpf(0.6, 1.4, force),
 				-DEATH_HOP * force + minf(0.0, info.knockback.y) * data.knockback_scale)
@@ -1201,7 +1297,7 @@ func _drop_supply(by_finisher: bool) -> void:
 		return
 	pickup.set_meta(SupplyDrops.GROUP, kind)
 	pickup.add_to_group(SupplyDrops.GROUP)
-	Pickup.toss(get_parent(), pickup, position + Vector2(0, -data.body_size.y * 0.5), 10.0 * -facing)
+	Pickup.toss(get_parent(), pickup, _loot_point() + Vector2(0, -data.body_size.y * 0.5), 10.0 * -facing)
 
 
 func _drop_credits() -> void:
@@ -1229,7 +1325,7 @@ func _scatter_credits(total: int, paid_by := &"") -> void:
 		credits.value = total * (i + 1) / piles - total * i / piles
 		credits.paid_by = paid_by
 		var aside := randf_range(-6.0, 6.0) if piles == 1 else lerpf(-7.0 * piles, 7.0 * piles, float(i) / (piles - 1)) + randf_range(-6.0, 6.0)
-		Pickup.toss(get_parent(), credits, position + Vector2(0, -data.body_size.y * 0.5), aside)
+		Pickup.toss(get_parent(), credits, _loot_point() + Vector2(0, -data.body_size.y * 0.5), aside)
 
 
 # ---------------------------------------------------------------------------

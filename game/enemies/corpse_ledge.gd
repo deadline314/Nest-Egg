@@ -9,6 +9,9 @@ const STEP := 4
 const NO_EDGE := 1000.0
 const PROBE := 6.0  # 腳底上下各多少像素內有地面就算踩得到
 const NUDGE_SPEED := 40.0
+const WALL_SPEED := 110.0  # 倒在牆邊時，身體從牆裡滑出來最多多快
+const WALL_HEIGHT := 8.0  # 腳底上方多高有東西擋著就算牆
+const WALL_ROOM := 5.0  # 骨頭的關節離牆至少這麼遠（頭的半徑）
 const TIP_ROOM := 40.0  # 離地剩這麼多像素時開始把身體轉回水平
 
 var _age := 0.0
@@ -17,6 +20,8 @@ var _slide := 0.0  # 往哪一側滑出去（-1、1）；0＝沒有
 var _falling := false
 var _nudge := 0.0  # 還要往平台內挪幾像素（有正負）
 var _nudged := false
+var _walls := Vector2(-INF, INF)  # 兩側的牆（世界 x）
+var _walls_seen := false
 var _edges := Vector2(-INF, INF)  # 撐得住的範圍（世界 x）；INF＝還沒看或看不到邊緣
 
 
@@ -35,6 +40,7 @@ func tick(delta: float, body: CharacterBody2D, rig: CharacterRig, input: RigInpu
 	if not body.is_on_floor():
 		_checks = 0
 		_edges = Vector2(-INF, INF)
+		_walls_seen = false
 		_falling = _slide != 0.0
 		if _falling:
 			tip = tuning("tip", 0.9) * _room_below(body) / TIP_ROOM
@@ -52,9 +58,41 @@ func tick(delta: float, body: CharacterBody2D, rig: CharacterRig, input: RigInpu
 			var step := clampf(_nudge, -NUDGE_SPEED * delta, NUDGE_SPEED * delta)
 			body.velocity.x = step / delta
 			_nudge -= step
+		if _slide == 0.0:
+			_clear_walls(delta, body, rig)
 	var side := _slide if tip > 0.0 else signf(input.death_tip) * input.facing
 	input.death_tip = move_toward(input.death_tip, tip * side * input.facing, 6.0 * delta)
 	_write_edges(rig, input)
+
+
+## 倒在牆邊（NE-593）：頭或腳快要伸進牆裡時，身體往外滑開，像順著牆滑下來。
+func _clear_walls(delta: float, body: CharacterBody2D, rig: CharacterRig) -> void:
+	if not _walls_seen:
+		_walls_seen = true
+		_walls = Vector2(_wall(body, -1), _wall(body, 1))
+	if is_inf(_walls.x) and is_inf(_walls.y):
+		return
+	var span := _span(rig)
+	var out := maxf(0.0, _walls.x + WALL_ROOM - span.x) - maxf(0.0, span.y - _walls.y + WALL_ROOM)
+	if out != 0.0:
+		body.velocity.x = clampf(out / delta, -WALL_SPEED, WALL_SPEED)
+
+
+## 往一側看身體長度內的牆，回傳牆面的世界 x；沒有就是無限遠。
+func _wall(body: CharacterBody2D, side: int) -> float:
+	var from := body.global_position - Vector2(0.0, WALL_HEIGHT)
+	var hit := _ray(body, from, from + Vector2(side * REACH, 0.0), false)
+	return side * INF if hit.is_empty() else (hit["position"] as Vector2).x
+
+
+## 頭和兩腳最左與最右的世界 x。
+func _span(rig: CharacterRig) -> Vector2:
+	var span := Vector2(INF, -INF)
+	for bone: StringName in [&"head", &"foot_front", &"foot_back"]:
+		if rig.has_bone(bone):
+			var x := rig.bone(bone).global_position.x
+			span = Vector2(minf(span.x, x), maxf(span.y, x))
+	return span
 
 
 ## 世界座標的邊緣換成骨架座標（面向左時左右互換）。
@@ -86,15 +124,10 @@ func _look(body: CharacterBody2D, rig: CharacterRig) -> void:
 	if _nudged:
 		return
 	_nudged = true
-	var low := INF
-	var high := -INF
-	for bone: StringName in [&"head", &"foot_front", &"foot_back"]:
-		if rig.has_bone(bone):
-			low = minf(low, rig.bone(bone).global_position.x)
-			high = maxf(high, rig.bone(bone).global_position.x)
+	var span := _span(rig)
 	# 兩頭都懸空的窄平台不挪：挪了只會讓另一頭更出去。
-	if (low < _edges.x) != (high > _edges.y):
-		_nudge = tuning("nudge", 5.0) * (1.0 if low < _edges.x else -1.0)
+	if (span.x < _edges.x) != (span.y > _edges.y):
+		_nudge = tuning("nudge", 5.0) * (1.0 if span.x < _edges.x else -1.0)
 
 
 ## 往一側走到沒有地面為止，回傳邊緣的世界 x（精確到 1 像素）；看得到的範圍內都有地面就回傳無限遠。
@@ -109,6 +142,7 @@ func _edge(body: CharacterBody2D, from: float, side: int) -> float:
 	return from + side * reached
 
 
+## 牆裡面也算有東西撐著，頭手才不會在牆邊往下垂。
 func _supported(body: CharacterBody2D, x: float) -> bool:
 	var at := Vector2(x, body.global_position.y)
 	return not _ray(body, at + Vector2(0.0, -PROBE), at + Vector2(0.0, PROBE)).is_empty()
@@ -119,5 +153,7 @@ func _room_below(body: CharacterBody2D) -> float:
 	return TIP_ROOM if hit.is_empty() else (hit["position"] as Vector2).y - body.global_position.y
 
 
-func _ray(body: CharacterBody2D, from: Vector2, to: Vector2) -> Dictionary:
-	return body.get_world_2d().direct_space_state.intersect_ray(PhysicsRayQueryParameters2D.create(from, to, Layers.SOLID))
+func _ray(body: CharacterBody2D, from: Vector2, to: Vector2, from_inside := true) -> Dictionary:
+	var query := PhysicsRayQueryParameters2D.create(from, to, Layers.SOLID)
+	query.hit_from_inside = from_inside
+	return body.get_world_2d().direct_space_state.intersect_ray(query)

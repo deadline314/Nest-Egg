@@ -31,6 +31,8 @@ const TEXTURE_SCALE := 4
 @export var light_offset: Vector2 = Vector2.ZERO
 ## 單向平台（逃生梯平台、雨棚）：x、y、寬、高，相對道具左上角；寬度為 0 代表沒有。
 @export var platform: Rect2 = Rect2()
+## 被重彈轟飛的人會撞上的範圍（成疊的貨、貨櫃；NE-593），平常照樣走得過去；寬度為 0 代表沒有。
+@export var backstop: Rect2 = Rect2()
 ## 被風吹的搖動幅度（頂端的位移，邏輯像素；0 = 不搖）。植物用，由共用的著色器處理，不增加每影格的腳本。
 @export_range(0.0, 8.0) var sway: float = 0.0
 ## 懸掛物（衣繩、燈籠串、纜線）：搖動改成頂端固定、底部擺動。

@@ -78,7 +78,9 @@ func _ready() -> void:
 	if data.light_radius > 0.0:
 		_add_light()
 	if data.platform.size.x > 0.0:
-		_add_platform()
+		_add_body(data.platform, Layers.PLATFORM, true)
+	if data.backstop.size.x > 0.0:
+		_add_body(data.backstop, Layers.BACKSTOP, false)
 	# 自己會發光的擺設不投影：光就在它身上，會把自己投成一大片影子。
 	if data.wall_shadow and data.light_radius <= 0.0:
 		add_to_group(WallShadows.CASTER_GROUP)
@@ -285,11 +287,10 @@ func _add_light() -> void:
 	add_child(_light)
 
 
-func _add_platform() -> void:
+func _add_body(rect: Rect2, layer: int, one_way: bool) -> void:
 	var body := StaticBody2D.new()
-	body.collision_layer = Layers.PLATFORM
+	body.collision_layer = layer
 	body.collision_mask = 0
-	var rect := data.platform
 	if flip:
 		rect.position.x = data.size.x - rect.position.x - rect.size.x
 	var shape := RectangleShape2D.new()
@@ -297,7 +298,7 @@ func _add_platform() -> void:
 	var collision := CollisionShape2D.new()
 	collision.shape = shape
 	collision.position = rect.position + rect.size * 0.5
-	collision.one_way_collision = true
+	collision.one_way_collision = one_way
 	body.add_child(collision)
 	add_child(body)
 

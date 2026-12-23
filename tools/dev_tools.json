@@ -24,6 +24,12 @@
    "name": "小遊戲直達",
    "scene": "res://tools/dev_jump/minigame_jump.tscn",
    "tip": "選一個小遊戲，直接站到它前面打開；只在記憶體開一輪，不寫存檔"
+  },
+  {
+   "id": "heavy_shot_trial",
+   "name": "霰彈槍重彈試玩",
+   "scene": "res://tools/dev_jump/heavy_shot_trial.tscn",
+   "tip": "拿著學會重彈的霰彈槍站到一塊有貨櫃、平台邊緣和六個敵人的場地；全部打倒後自動重來，不寫存檔"
   }
  ],
  "overlays": [

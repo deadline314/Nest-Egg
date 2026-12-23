@@ -12,9 +12,12 @@ var _cooldown := 0.0
 var _plate := ShieldSurface.new()
 const SHIELD_DROP_FRONT := 45.0
 const SHIELD_DROP_BEHIND := 130.0
+const SHIELD_BLOWN := 200.0
 ## 外觀自帶的手持盾（例如鎮暴員的 riot_shield 零件）：有的話就顯示它，不畫前臂偏折板的伸縮滑軌
 ## （滑軌在遊戲倍率下讀起來像舉著一根長棍，NE-474）。沒有手持盾的外觀才退回偏折板。
 var _carried: Node2D
+## 盾被重彈轟掉了（NE-593）：撿不回來，正面從此擋不住。
+var _shield_lost := false
 
 
 func _physics_process(delta: float) -> void:
@@ -46,13 +49,21 @@ func _on_defeated(info: DamageInfo) -> void:
 		_carried = null
 
 
+## 重彈把盾從手上轟掉，盾往身後飛，人也跟著飛出去。
+func _take_launch(info: DamageInfo) -> void:
+	super(info)
+	_shield_lost = true
+	if _carried != null and rig.drop_part(&"riot_shield", signf(info.knockback.x) * SHIELD_BLOWN):
+		_carried = null
+
+
 func _rig_state(input: RigInput) -> void:
 	input.shield_pose_weight = _plate.extension
 	input.hand_grip_back = _plate.extension > 0.0
 
 
 func _guard_active() -> bool:
-	return not is_dying() and not is_stunned() and not fsm.is_in(&"dazed")
+	return not _shield_lost and not is_dying() and not is_stunned() and not fsm.is_in(&"dazed")
 
 
 func _setup_states() -> void:

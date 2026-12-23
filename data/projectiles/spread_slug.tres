@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ProjectileSpec" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/projectile_spec.gd" id="1_script"]
+[ext_resource type="Script" path="res://data/scripts/launch_data.gd" id="2_launch"]
+
+[sub_resource type="Resource" id="launch"]
+script = ExtResource("2_launch")
+
+[resource]
+script = ExtResource("1_script")
+source_id = &"player_spread"
+speed = 620.0
+lifetime = 0.3
+damage = 3
+stagger = 3
+knockback = 100.0
+launch = SubResource("launch")
+radius = 5.0
+length = 9.0
+color = Color(0.95, 0.8, 0.62, 1.0)
+visual_style = "slug"
+gunfire = &"slug"
+trail_distance = 13.0

@@ -30,13 +30,15 @@ const INTEGER_LIMITS := {"damage": 10000, "stagger": 1000, "pierce": 512, "guard
 ## 破甲等級（DamageInfo.guard_pierce）：0 打不穿任何格擋，雷射 1 穿巡檢器格柵，軌道砲 2 穿盾與重裝甲（NE-433）。
 @export_range(0, 9) var guard_pierce: int = 0
 @export var passes_walls: bool = false
+## 打中的人整個飛出去（NE-593）；空的＝一般擊退。
+@export var launch: LaunchData
 @export var explosion_radius: float = 0.0
 @export var explosion_damage: int = 0
 @export var explode_on_expire: bool = false
 
 @export_group("Visual")
 ## Shape is decorative; radius remains the shared physical head radius.
-@export_enum("round", "rifle", "compact", "pellet", "energy", "rail", "grenade", "shell", "organic", "wave", "quake", "paper") var visual_style: String = "round"
+@export_enum("round", "rifle", "compact", "pellet", "slug", "energy", "rail", "grenade", "shell", "organic", "wave", "quake", "paper") var visual_style: String = "round"
 ## 開槍的樣子（data/feel/gunfire.json 的 looks）；留空就依 visual_style 挑。
 @export var gunfire: StringName = &""
 ## 曳光最長幾個世界像素。實際長度是「一次曝光飛過的距離」，所以慢的子彈短、慢動作時縮成一顆彈頭（見 Projectile.EXPOSURE）。
@@ -53,8 +55,10 @@ func validate() -> PackedStringArray:
 	if source_id == &"":
 		errors.append("source_id missing")
 	errors.append_array(numeric_problems())
-	if visual_style not in ["round", "rifle", "compact", "pellet", "energy", "rail", "grenade", "shell", "organic", "wave", "quake", "paper"]:
+	if visual_style not in ["round", "rifle", "compact", "pellet", "slug", "energy", "rail", "grenade", "shell", "organic", "wave", "quake", "paper"]:
 		errors.append("visual_style unknown style: " + visual_style)
+	if launch != null:
+		errors.append_array(launch.validate())
 	if gunfire != &"" and not GunFx.look_ids().has(String(gunfire)):
 		errors.append("gunfire unknown look: " + String(gunfire))
 	return errors

@@ -27,6 +27,9 @@ var attacker: WeakRef = null
 var freeze_attacker := true
 ## 衝擊力（決定被打的敵人畏縮、硬直或只閃白）。負值＝由傷害與擊退推算；近戰、爆炸、反彈等重擊直接指定。
 var impact := -1.0
+## 把人轟飛的力道（NE-593，霰彈槍重彈）；null＝一般攻擊。power 是相對力道，被飛過來的人撞到時小於 1。
+var launch: LaunchData = null
+var launch_power := 1.0
 ## 揮砍的方向：1＝由上往下劈、-1＝由下往上撩、0＝直刺、子彈、爆炸。只給被打的人做姿勢。
 var swing := 0.0
 ## 打中的部位（受擊框的部位 id，空字串＝整體）；打中傷害倍率大於 1 的部位（弱點）時 weak_hit 為 true。

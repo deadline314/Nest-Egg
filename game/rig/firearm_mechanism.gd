@@ -7,6 +7,14 @@ const GLOW := "res://art/weapons/modular/firearm_mechanisms_glow.png"
 const SLOTS: Array[String] = ["cell", "barrel", "rail"] # WeaponUpgradeData.Effect order.
 const FEEDS: Array[String] = ["drop", "rack", "split", "hinge"]
 
+const ROUND := "res://art/weapons/modular/heavy_round.png"
+const ROUND_LENGTH := 7.5  # 像素
+const ROUND_OFFSET := Vector2(-2.0, 10.0)  # 手從腰側拿出來的位置（相對槍機）
+const HAND_UNDER := Vector2(-2.0, 1.0)  # 推彈時手掌在彈的下面
+const PUMP := 8.0  # 護木往後拉多遠（像素）
+const ROUND_FROM := 0.3
+const ROUND_TO := 0.72
+
 static var _recipes: Dictionary = {}
 static var _ready_to_resolve := false
 
@@ -18,6 +26,8 @@ var _tier := 0
 var _quick := false
 var _scale := 1.0
 var _progress := -1.0
+var _round: Sprite2D
+var _foregrip := Vector2.ZERO
 
 
 func setup(weapon_root: Node2D, material: Material) -> void:
@@ -40,7 +50,7 @@ func setup(weapon_root: Node2D, material: Material) -> void:
 
 
 ## Returns the stock shell with art for all three sockets, or null for the assembled fallback.
-func present(visual_id: String, grip: Vector2, scale_per_texel: float, flags: int) -> Dictionary:
+func present(visual_id: String, grip: Vector2, scale_per_texel: float, flags: int, foregrip := Vector2.ZERO) -> Dictionary:
 	visible = false
 	_progress = -1.0
 	if visual_id.is_empty():
@@ -51,6 +61,7 @@ func present(visual_id: String, grip: Vector2, scale_per_texel: float, flags: in
 	if recipe.is_empty():
 		return {}
 	_scale = scale_per_texel
+	_foregrip = (foregrip - grip) * _scale
 	_tier = int((flags & 1) != 0) + int((flags & 2) != 0) + int((flags & 4) != 0)
 	_quick = (flags & 4) != 0
 	_feed = recipe["feed"]
@@ -115,6 +126,40 @@ func update_reload(fraction: float) -> void:
 	var seal := smoothstep(0.77, 0.86, fraction) * (1.0 - smoothstep(0.86, 0.98, fraction))
 	var gain := 1.0 + seal * _tier * 0.08 * Settings.flash_scale()
 	_emitters[2].self_modulate = Color(gain, gain, gain)
+
+
+## 換上重彈（NE-593）：後手把護木往後拉、退殼，從腰側拿一顆粗彈推進槍機，再抓回護木往前推上。fraction 是蓄到哪裡（0～1）。
+## 回傳後手離開前握把多遠（沿著槍的方向）。
+func support_hand(fraction: float) -> Vector2:
+	if not visible:
+		return Vector2.ZERO
+	var away := smoothstep(0.17, ROUND_FROM, fraction) * (1.0 - smoothstep(ROUND_TO, 0.88, fraction))
+	var pulled := smoothstep(0.0, 0.14, fraction) * (1.0 - smoothstep(0.88, 0.98, fraction))
+	var held := _foregrip - Vector2(PUMP * pulled, 0.0)
+	return held.lerp((_port() + ROUND_OFFSET).lerp(_port() + HAND_UNDER, _push(fraction)), away) - _foregrip
+
+
+## 手上那顆彈：只在從腰側到推進槍機這一段看得到。
+func show_round(fraction: float) -> void:
+	var shown := visible and fraction > ROUND_FROM and fraction < ROUND_TO
+	if _round == null:
+		if not shown:
+			return
+		_round = Sprite2D.new()
+		_round.texture = load(ROUND) as Texture2D
+		_round.scale = Vector2.ONE * (ROUND_LENGTH / _round.texture.get_width())
+		add_child(_round)
+	_round.visible = shown
+	if shown:
+		_round.position = (_port() + ROUND_OFFSET - HAND_UNDER).lerp(_port(), _push(fraction))
+
+
+func _push(fraction: float) -> float:
+	return smoothstep(ROUND_FROM, ROUND_TO, fraction)
+
+
+func _port() -> Vector2:
+	return _sockets[0] + _parts[0].texture.get_size() * _parts[0].scale * 0.5
 
 
 static func _resolve() -> void:

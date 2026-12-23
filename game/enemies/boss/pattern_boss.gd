@@ -684,6 +684,13 @@ func _queue_stagger(seconds: float, pose: StringName) -> void:
 	fsm.transition(&"yanked")
 
 
+## 重彈（NE-593）：預兆中的那一招取消；已經出手的照打完，只後退。
+func _interrupt(seconds: float) -> void:
+	if fsm.is_in(&"windup"):
+		_telegraph_left = 0.0
+		_queue_stagger(seconds, &"")
+
+
 func _burst_tick() -> void:
 	velocity.x = 0.0
 	if fsm.time_in_state < _param("interval", 0.12):

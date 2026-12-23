@@ -1,7 +1,35 @@
-[gd_resource type="Resource" script_class="WeaponData" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="WeaponData" load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/weapon_data.gd" id="1_script"]
 [ext_resource type="Resource" path="res://data/projectiles/spread_pellet.tres" id="2_proj"]
+[ext_resource type="Script" path="res://data/scripts/charged_shot_data.gd" id="3_charged"]
+[ext_resource type="Resource" path="res://data/projectiles/spread_slug.tres" id="4_slug"]
+
+[sub_resource type="Resource" id="heavy"]
+script = ExtResource("1_script")
+id = &"spread_heavy"
+projectile = ExtResource("4_slug")
+display_name = "重彈"
+color = Color(1.0, 0.7, 0.3, 1.0)
+fire_interval = 0.8
+ammo_per_shot = 2
+fire_sound = &"shot_spread"
+screen_shake = 3.0
+screen_shake_time = 0.16
+camera_kick = 11.0
+recoil = 230.0
+muzzle_flare_size = 40.0
+muzzle_spark_count = 8
+muzzle_light_radius = 130.0
+muzzle_light_energy = 1.9
+bloom_per_shot = 0.3
+visual_id = "shotgun"
+ammo_icon = &"shell"
+
+[sub_resource type="Resource" id="charged"]
+script = ExtResource("3_charged")
+upgrade = &"technique_spread"
+shot = SubResource("heavy")
 
 [resource]
 script = ExtResource("1_script")
@@ -38,3 +66,4 @@ bloom_per_shot = 0.15
 short_name = "SG"
 visual_id = "shotgun"
 ammo_icon = &"shell"
+charged = SubResource("charged")

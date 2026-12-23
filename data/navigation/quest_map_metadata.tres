@@ -6359,5 +6359,5 @@ digests = Dictionary[String, String]({
 "res://data/weapons/railgun.tres": "841848490f0e7df7deb76ed8a42525929908f5fe8f39a8371c34dc00409485e8",
 "res://data/weapons/rifle.tres": "959a6d010ffca2061a52a47ddc68d94126fbee2a04501de82e07dfb29b0038f5",
 "res://data/weapons/smg.tres": "87d488f080d2f06df25eeedca0e1cf7e7cf07eadc102b28ff89635a6d608bde9",
-"res://data/weapons/spread.tres": "c9fbed368b23a40d3aab9c55cf95127404267d528cbd1e991f6af66ab78938b0"
+"res://data/weapons/spread.tres": "335ea7b79306cd63e263ff898e444f569ca7b6d684e8d6898a10fae6eecf8412"
 })

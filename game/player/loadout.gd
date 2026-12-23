@@ -151,19 +151,20 @@ func retune() -> void:
 # ---------------------------------------------------------------------------
 
 ## 射擊前呼叫。換彈中或彈匣不足回傳 false；彈匣空了會自動開始換彈。
-func consume_ammo() -> bool:
+## rounds 大於 0 時改用這個發數（重彈），平常用武器自己的。
+func consume_ammo(rounds := 0) -> bool:
 	var weapon := active_weapon()
 	if weapon == null or is_reloading():
 		return false
 	if not weapon.has_magazine():
 		return true
-	var cost := maxi(1, weapon.ammo_per_shot)
+	var cost := rounds if rounds > 0 else maxi(1, weapon.ammo_per_shot)
 	if _mag[active_slot] < cost:
 		if not start_reload() and _reserve[active_slot] == 0:
 			select(PRIMARY)
 		return false
 	_mag[active_slot] -= cost
-	if _mag[active_slot] < cost:
+	if _mag[active_slot] < maxi(1, weapon.ammo_per_shot):
 		if _reserve[active_slot] == 0:
 			# 彈匣與備彈都打光：切回主武器。
 			if active_slot != PRIMARY:

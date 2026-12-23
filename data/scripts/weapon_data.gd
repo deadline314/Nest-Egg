@@ -45,6 +45,9 @@ const NUMERIC_LIMITS := {
 @export_enum("blade", "heavy", "polearm", "whip") var melee_shape: String = "blade"
 @export var melee_length: float = 18.0
 
+## 按住再放開的那一發（NE-593）；空的＝這把槍沒有，按住就是連發。
+@export var charged: ChargedShotData
+
 @export_group("Light")
 ## 槍燈：掛在槍上的常亮照明，從槍口朝瞄準方向照出去。light_range 是照射距離（像素，0＝這把武器沒有槍燈）。
 @export_range(0.0, 480.0, 5.0) var light_range: float = 0.0
@@ -138,6 +141,8 @@ func validate() -> PackedStringArray:
 	else:
 		for problem in projectile.validate():
 			errors.append("projectile " + problem)
+	if charged != null:
+		errors.append_array(charged.validate())
 	return errors
 
 

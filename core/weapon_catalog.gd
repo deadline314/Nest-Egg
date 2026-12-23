@@ -65,6 +65,8 @@ static func from_resources(weapon_resources: Array[Resource], upgrade_resources:
 			var profile: MeleeSet = result.profiles.get(upgrade.melee_weapon_id)
 			if weapon == null or profile == null or not upgrade.applies_to(weapon) or profile.extension_upgrade() != upgrade.id:
 				problems.append("melee_weapon_id/extension upgrade mismatch: %s" % upgrade.melee_weapon_id)
+		elif upgrade.effect == WeaponUpgradeData.Effect.GUN_TECHNIQUE and not result.weapons.any(upgrade.applies_to):
+			problems.append("no weapon has a charged shot for %s" % upgrade.id)
 		if not problems.is_empty():
 			for problem in problems:
 				result.issues.append(_source(upgrade) + ": " + problem)

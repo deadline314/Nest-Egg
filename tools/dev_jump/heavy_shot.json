@@ -1,0 +1,11 @@
+{
+ "_說明": "霰彈槍重彈試玩（NE-593）：一塊只給開發用的場地，左邊有貨櫃、中間有平台邊緣、右邊有牆。",
+ "fights": [
+  {
+   "id": "heavy_shot",
+   "name": "霰彈槍重彈試玩",
+   "level": "res://tools/dev_jump/heavy_shot_level.tres",
+   "place": "場地"
+  }
+ ]
+}
