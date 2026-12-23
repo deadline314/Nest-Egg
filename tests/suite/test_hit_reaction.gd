@@ -29,6 +29,7 @@ func run() -> void:
 	await _test_player_hurt_direction()
 	await _test_death_direction_and_force()
 	_test_every_body_lies_down()
+	_test_body_outlines_match_the_art()
 	_test_shared_fall_bounces_once_and_varies()
 	await _test_player_death_direction_and_force()
 	await _test_player_death_on_ledge()
@@ -410,6 +411,7 @@ func _test_every_body_lies_down() -> void:
 			input.aim_dir = Vector2.RIGHT
 			if rig.setup(skin):
 				rig.animate(1.0 / 60.0, input)
+				rig.set_armor_ratio(0.0, false)  # 被打倒時護甲已經碎了
 				input.dead = true
 				input.death_dir = case.x
 				input.death_force = case.y
@@ -424,12 +426,42 @@ func _test_every_body_lies_down() -> void:
 				check(-previous < 13.0 and -rig.bone(&"head").global_position.y < 13.0, "%s lies flat after a hit from the %s (hip %.0f, head %.0f px up)" % [skin, side, -previous, -rig.bone(&"head").global_position.y])
 				var animator := rig.animator as HumanoidAnimator
 				if animator._death_is_shared():
+					_check_body_touches_ground(animator, "%s hit from the %s" % [skin, side])
 					animator._death_seed = PI * 0.5  # 個體差異裡倒得最慢的一具
 					var fall := animator.fall_time()
 					var fade_from := Enemy.corpse_time(fall)
 					check(fade_from >= fall and fade_from + Enemy.CORPSE_FADE <= Enemy.CORPSE_GONE + 0.001, "%s fades only after it lies flat and is gone in time (falls %.2f s, fades from %.2f s)" % [skin, fall, fade_from])
 				check(jump < 6.0, "%s falls without a jump after a hit from the %s (%.1f px in one frame)" % [skin, side, jump])
 			rig.free()
+
+
+## 躺定後頭、胸、骨盆、腳都碰到地面（NE-589）：陷下去或懸著都不超過 1 像素，骨盆被肚子或背上的箱子墊著時最多離地 3。
+func _check_body_touches_ground(animator: HumanoidAnimator, who: String) -> void:
+	var drape := animator._drape
+	check(drape != null, "%s has body outlines" % who)
+	if drape == null:
+		return
+	check(drape.lowest(animator._global_pos, animator._global_angle) <= 1.0, "%s does not sink into the ground (%.1f px)" % [who, drape.lowest(animator._global_pos, animator._global_angle)])
+	var regions := {"head": [&"head", 1.0], "chest": [&"chest", 1.0], "hip": [&"hip", 3.0]}
+	for region: String in regions:
+		var gap := -drape._low(regions[region][0], animator._global_pos, animator._global_angle)
+		check(gap <= float(regions[region][1]), "%s rests the %s on the ground (%.1f px up)" % [who, region, gap])
+	for leg: String in ["leg_front_lower", "leg_back_lower"]:
+		var foot := StringName(leg.replace("leg_", "foot_").trim_suffix("_lower"))
+		var gap := -maxf(drape._low(StringName(leg), animator._global_pos, animator._global_angle), drape._low(foot, animator._global_pos, animator._global_angle))
+		check(gap <= 1.0, "%s rests the %s on the ground (%.1f px up)" % [who, leg, gap])
+
+
+## 輪廓資料要跟零件圖對得上：重切過零件圖卻沒重算輪廓時，這裡會說是哪一張。
+func _test_body_outlines_match_the_art() -> void:
+	var outlines := RigLibrary.load_json(CorpseDrape.OUTLINES)
+	for skin: String in outlines:
+		if skin == "description":
+			continue
+		var textures: Dictionary = RigLibrary.character(skin).get("textures", {})
+		for part: String in outlines[skin]:
+			var now := RigLibrary.vec2((textures.get(part, {}) as Dictionary).get("size"))
+			check(now == RigLibrary.vec2((outlines[skin][part] as Dictionary)["size"]), "%s/%s has a current outline (run tools/art/build_body_outlines.py)" % [skin, part])
 
 
 ## 共用倒法：落地後只彈一次、彈完停住；兩個人不會倒得一模一樣；重擊換成被打飛的那一套。
@@ -463,7 +495,7 @@ func _test_shared_fall_bounces_once_and_varies() -> void:
 				if i == 10:
 					knees.append(rig.bone(&"leg_front_lower").rotation)
 			check(rises == 1, "the body bounces once after it lands, force %.0f (%d)" % [seed_force.y, rises])
-			arms.append(rig.bone(&"arm_front_upper").rotation)
+			arms.append(rig.bone(&"arm_front_lower").rotation)  # 上臂都落在地上，差異看前臂
 		rig.free()
 	check(arms.size() == 3, "all three falls played")
 	if arms.size() == 3:

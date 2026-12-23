@@ -1074,6 +1074,19 @@ func armor_count() -> int:
 	return _armor.size()
 
 
+## 還穿在身上的有幾步（armor_count 是全部幾步）。
+func armor_worn() -> int:
+	return _armor_visible
+
+
+## 這個基本零件現在穿在身上（碎掉的盔甲、還沒露出來的底層不算）。
+func wears_part(part_name: String) -> bool:
+	for part in _parts:
+		if part.name == part_name:
+			return _base_part_is_visible(part)
+	return false
+
+
 ## Select one prevalidated attachment set. Empty clears alternatives and restores the current armor/damage visibility.
 ## Selection is explicit; animate() performs no pose-set dictionary work per frame.
 func set_pose_parts(pose_key: StringName) -> bool:

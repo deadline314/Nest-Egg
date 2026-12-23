@@ -180,6 +180,7 @@ var _death_force := 0.0
 const DEATH_HANG_TIME := 0.28  # 懸空的頭與手腳多久垂到底
 const HALF_HEAD := 3.5  ## 頸到頭中央（骨架像素）
 var _ledge_hang := 0.0
+var _drape: CorpseDrape
 var _death_seed := 0.0  # 每具身體自己的一個數，倒法的個體差異由它算出
 var _death_time := 0.0
 var _death_air_limit := INF
@@ -884,6 +885,7 @@ func _death_pose(pose: Dictionary, d: Dictionary) -> void:
 func _advance_death(delta: float, input: RigInput) -> void:
 	if not input.dead:
 		_death_time = 0.0
+		_drape = null
 		return
 	if _death_time == 0.0:
 		_death_dir = input.death_dir
@@ -1476,7 +1478,24 @@ func _reach_leg(upper: StringName, lower: StringName, foot: StringName, target: 
 
 
 ## 倒下的身體不陷進地裡：陷進去的部分隨時往上推；還懸著的部分在倒下後段逐漸降到地面，倒完時整個貼地躺平。
+## 共用倒法的角色有身體輪廓（CorpseDrape）：頭、胸、腿、腳也各自放到剛好碰地；其他角色只看最低的那根骨頭。
 func _rest_corpse() -> void:
+	var progress := _death_time / maxf(0.05, _death_duration())
+	var landing := smoothstep(DEATH_SETTLE_FROM, 1.0, progress)
+	if _death_is_shared() and CorpseDrape.covers(_rig.skin_id):
+		if _drape == null:
+			_drape = CorpseDrape.new(_rig)
+		if landing > 0.0:
+			if _drape.turns.is_empty():
+				_solve_lying()
+			_drape.apply(landing)
+			_forward_kinematics()
+		_lower_corpse(CorpseDrape.SETTLE_DEPTH - _drape.lowest(_global_pos, _global_angle), landing)
+		_rig.bone(&"hip").position.y += _ground_shift
+		for i in _chain_points.size():  # 只是整個往下移，角度沒變，不必重算
+			_chain_points[i].y += _ground_shift
+			_global_pos[_chain_names[i]] = _chain_points[i]
+		return
 	var low := -INF
 	for bone_name in _rig.bone_order():
 		if _spring_angle.has(bone_name) or not _global_pos.has(bone_name):
@@ -1485,14 +1504,35 @@ func _rest_corpse() -> void:
 	# rest_height（動作資料）：躺定時最低的骨頭離腳底地面多高，也就是身體厚度的一半；負值＝沒設定，用舊的固定值（相對腳踝高度）。
 	var rest_height := _death_rest_height()
 	var target := -rest_height if rest_height >= 0.0 else _ground_y - CORPSE_THICKNESS
-	var shift := target - low
-	# 還懸著的距離在倒下後段逐漸補上：腿長的角色骨盆降得不夠，等躺定才補會一格掉下一大截。
-	_ground_shift = shift if shift < 0.0 else shift * smoothstep(DEATH_SETTLE_FROM, 1.0, _death_time / maxf(0.05, _death_duration()))
+	_lower_corpse(target - low, landing)
+	_apply_body()
+	_forward_kinematics()
+
+
+## 先把骨架擺成倒完的姿勢，讓 CorpseDrape 算出各部位貼地要多轉多少，再擺回這一格。
+func _solve_lying() -> void:
+	var lying := {}
+	var now := _death_time
+	_death_time = _death_duration()
+	_death_keyed_pose(lying, _death_keys())
+	_death_time = now
+	var before := {}
+	for bone_name in _rig.bone_order():
+		if lying.has(bone_name):
+			before[bone_name] = _rig.bone(bone_name).rotation
+			_rig.bone(bone_name).rotation = lying[bone_name]
+	_forward_kinematics()
+	_drape.solve(_global_pos, _global_angle, _forward_kinematics)
+	for bone_name: StringName in before:
+		_rig.bone(bone_name).rotation = before[bone_name]
+
+
+## 整個身體離貼地還差 shift（正＝懸著）。懸著的距離在倒下後段逐漸補上：腿長的角色骨盆降得不夠，等躺定才補會一格掉下一大截。
+func _lower_corpse(shift: float, landing: float) -> void:
+	_ground_shift = shift if shift < 0.0 else shift * landing
 	if _death_is_shared():
 		var landed := clampf((_death_time - _death_duration()) / DEATH_BOUNCE_TIME, 0.0, 1.0)
 		_ground_shift -= lerpf(DEATH_BOUNCE.x, DEATH_BOUNCE.y, _death_force) * sin(PI * landed)
-	_apply_body()
-	_forward_kinematics()
 
 
 ## 倒在平台邊緣（CorpseLedge）：關節超出邊緣的頭、手臂、腿往下垂；整個人滑出去時身體以骨盆為軸往外側傾。
@@ -1529,7 +1569,7 @@ func _death_rest_height() -> float:
 
 ## 倒地的身體貼著哪個高度（骨架空間）：有設定 rest_height 的角色躺在腳底的地面上（骨架原點），其他角色沿用舊規則（站立時腳踝的高度）。稽核用。
 func corpse_floor() -> float:
-	return 0.0 if _death_rest_height() >= 0.0 else _ground_y
+	return 0.0 if _drape != null or _death_rest_height() >= 0.0 else _ground_y
 
 
 ## 目前身體整個往下沉了多少（骨架空間，往下為正）：蹲下時槍口與準星的高度由它算出。

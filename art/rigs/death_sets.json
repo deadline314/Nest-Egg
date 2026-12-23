@@ -241,7 +241,7 @@
        "foot_back": 0,
        "arm_front_upper": -1.9,
        "arm_front_lower": -0.35,
-       "arm_back_upper": -1.6,
+       "arm_back_upper": -0.5,
        "arm_back_lower": -0.5
       }
      },
@@ -262,8 +262,8 @@
        "foot_back": 0.6,
        "arm_front_upper": -2.5,
        "arm_front_lower": -0.4,
-       "arm_back_upper": -0.9,
-       "arm_back_lower": -0.6
+       "arm_back_upper": 0.0,
+       "arm_back_lower": -0.2
       }
      },
      {
@@ -461,7 +461,7 @@
        "foot_back": 0,
        "arm_front_upper": -1.9,
        "arm_front_lower": -0.35,
-       "arm_back_upper": -1.6,
+       "arm_back_upper": -0.5,
        "arm_back_lower": -0.5
       }
      },
@@ -482,8 +482,8 @@
        "foot_back": 0.6,
        "arm_front_upper": -2.5,
        "arm_front_lower": -0.4,
-       "arm_back_upper": -0.9,
-       "arm_back_lower": -0.6
+       "arm_back_upper": 0.0,
+       "arm_back_lower": -0.2
       }
      },
      {
@@ -612,10 +612,10 @@
        "leg_back_lower": 0.35,
        "foot_front": 0.8,
        "foot_back": 0.8,
-       "arm_front_upper": -0.9,
-       "arm_front_lower": -0.5,
-       "arm_back_upper": -0.4,
-       "arm_back_lower": -0.4
+       "arm_front_upper": 0.0,
+       "arm_front_lower": -0.2,
+       "arm_back_upper": 0.05,
+       "arm_back_lower": -0.15
       }
      },
      {
@@ -702,7 +702,7 @@
        "foot_back": 0,
        "arm_front_upper": -1.9,
        "arm_front_lower": -0.35,
-       "arm_back_upper": -1.6,
+       "arm_back_upper": -0.5,
        "arm_back_lower": -0.5
       }
      },
@@ -723,8 +723,8 @@
        "foot_back": 0.6,
        "arm_front_upper": -2.5,
        "arm_front_lower": -0.4,
-       "arm_back_upper": -0.9,
-       "arm_back_lower": -0.6
+       "arm_back_upper": 0.0,
+       "arm_back_lower": -0.2
       }
      },
      {
