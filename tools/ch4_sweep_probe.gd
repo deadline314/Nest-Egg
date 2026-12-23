@@ -45,18 +45,29 @@ func _cancel_preview(cover: Breakable) -> void:
 	await _settle(12)
 	_level.camera.snap_to_target()
 	await _settle(12)
-	var warning := cover.get_node_or_null(^"SweepWarning") as Node2D
+	var light := cover.get_node_or_null(^"SweepWarning/TelegraphFx") as TelegraphFx
+	if light == null:
+		_check(false, "the cover owns its sweep warning")
+		return
+	_check(not light.is_showing(), "no warning is drawn before the demonstration")
 	var motion_before := Settings.get_reduce_ui_motion()
 	Settings.set_reduce_ui_motion(true)
 	_check(Story.play(DEMO, false), "the warning can be started from the safe floor")
 	await get_tree().create_timer(0.45, true, false, true).timeout
-	_check(warning != null and warning.get("_progress") == 0.5 and not warning.is_processing() and not cover.hurtbox.enabled, "reduced motion keeps a readable stationary warning")
+	var drawn := _drawn(light)
+	await _settle(12)
+	_check(light.is_showing() and not drawn.is_empty() and _drawn(light) == drawn and not cover.hurtbox.enabled, "reduced motion keeps a readable stationary warning")
 	_check(not GameState.has_flag(CLEARED) and not cover.is_broken, "the warning never clears the cover before completion")
 	_capture("sweep-warning")
 	Story.reset_active_presentation(&"leave")
 	await _settle(8)
 	Settings.set_reduce_ui_motion(motion_before)
-	_check(warning != null and warning.get("_progress") < 0.0 and not GameState.has_flag(CLEARED) and not cover.is_broken, "cancelling removes the warning without clearing the cover")
+	_check(not light.is_showing() and not GameState.has_flag(CLEARED) and not cover.is_broken, "cancelling removes the warning without clearing the cover")
+
+
+## 這一格真的畫出來的每一塊光（世界座標的角點）。
+func _drawn(light: TelegraphFx) -> PackedVector2Array:
+	return light._corners.slice(0, light._shown * 4)
 
 
 func _cover() -> Breakable:

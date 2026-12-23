@@ -2,7 +2,7 @@ extends "res://tests/probes/channel_completion.gd"
 ## Original authored object interactions; arranged position, not a chapter playthrough.
 const PRODUCERS := {
 	"contract": {"scene":&"ch2_t_s08_contract","actor":&"ch2_rent_window","level":"res://data/levels/ch2_market.tres","item":&"ch2_evidence_contract"},
-	"collection": {"scene":&"ch2_t_s08_collection","actor":&"ch2_collection_book","level":"res://data/levels/ch2_loading.tres","item":&"ch2_evidence_collection"},
+	"collection": {"scene":&"ch2_t_s08_collection","actor":&"ch2_collection_book","level":"res://data/levels/ch2_loading.tres","item":&"ch2_evidence_collection","then":&"ch2_t_s10_upstairs"},
 }
 var _producer := "contract"
 var _definition: Dictionary
@@ -139,7 +139,13 @@ func _run() -> void:
 	_check(_item_notices==1 and _flag_notices==1 and StoryItems.holds(_definition.item) and GameState.has_flag(_definition.item) and Story._completed.has(_definition.scene),"one accepted result publishes exactly one item and flag notification")
 	var saved:=_store.read()
 	_check(not StoryItems.is_new(_definition.item) and saved.get("story",{}).get("items",{}).has("unseen") and JSON.parse_string(JSON.stringify(saved.get("story",{}).get("items",{})))==JSON.parse_string(JSON.stringify(StoryItems.snapshot())),"fresh save preserves ordinary observer acknowledgement without reinstalling an old proposal")
-	_check(_prompt()==null and not get_tree().paused,"accepted evidence releases its prompt and pause")
+	# 代收簿一到手，通訊裡馬上接著說下一段（NE-587）：那一段自己會暫停，說完要放開。
+	var then: StringName=_definition.get("then",&"")
+	_check(_prompt()==null and get_tree().paused==(then!=&""),"accepted evidence releases its prompt and pause")
+	if then!=&"":
+		_check(starts.count(then)==1 and Story.is_cinematic_active(),"the conversation that follows the evidence starts by itself exactly once")
+		await _wait_control()
+		_check(Story._completed.has(then) and starts.count(then)==1 and not get_tree().paused,"the following conversation ends once and gives control back")
 	await _shot(_producer+"-accepted")
 	await _done()
 func _evidence_actor() -> NpcActor:
