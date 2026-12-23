@@ -348,13 +348,13 @@
   },
   "times": {
     "day": {
-      "ambient": 0.5,
+      "ambient": 0.46,
       "sky": 1.5,
-      "fog": 0.55,
+      "fog": 0.4,
       "tint": "#c8d2d8",
       "tint_mix": 0.3,
       "saturation": 1.0,
-      "contrast": 0.98,
+      "contrast": 1.2,
       "lamp_power": 0.25,
       "neon": 0.35,
       "vignette": 0.5,

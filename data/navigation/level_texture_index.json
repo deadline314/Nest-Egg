@@ -1606,7 +1606,7 @@
 		"res://data/levels/ch2_harbor_street.tres": {
 			"layout": "res://data/levels/ch2_harbor_street_map.json",
 			"level_sha256": "1534c21541f06a8b37ff8529322f80f0aaf28430c5c3285c6b0e8445a1c1e53c",
-			"layout_sha256": "703ee80af3dfc1ef4ee6a21f818dc7bcdc57b35704f77f511cb807a5dc5a918f",
+			"layout_sha256": "3e79ac548708e2e0ea128890605d6c7a9423946e401be52ca3af2ee1b0c9a23e",
 			"paths": {
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth.png": true,
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth_n.png": false,
@@ -2172,7 +2172,7 @@
 		"res://data/levels/ch2_market.tres": {
 			"layout": "res://data/levels/ch2_market_map.json",
 			"level_sha256": "ef47c2a8b7fe245bf3a5c355b2d3973069d3233c9d881e0cd7f7e37f58648869",
-			"layout_sha256": "3850eff48e2767d6c7d936b3aaa3065df9db1d5cc825947bfd77a1945a0eee8d",
+			"layout_sha256": "ad0d67556cc7f307527be6a9f73e467a22ac9d8c2bb18e0dcf58e25a9334b35d",
 			"paths": {
 				"res://art/environment/scene_props/neon_market/neon_market__debt_desk.png": true,
 				"res://art/environment/scene_props/neon_market/neon_market__debt_desk_n.png": false,
@@ -2242,7 +2242,7 @@
 		"res://data/levels/ch2_market_gate.tres": {
 			"layout": "res://data/levels/ch2_market_gate_map.json",
 			"level_sha256": "626845e59fda4b4f66815d895b57023dea77f22a3826624dcd954323c4cbfa95",
-			"layout_sha256": "f85f058dde5ecfece3d4d6da8c050c5d04e41e28006853d4d84c6cd1deba47b6",
+			"layout_sha256": "7a8ff4c0a2c61b8b2b06e55d9e3fb470e0ec817b4fd35b4237f48a14a5b9ca3c",
 			"paths": {
 				"res://art/environment/scene_props/neon_market/neon_market__cut_lock_gate.png": true,
 				"res://art/environment/scene_props/neon_market/neon_market__cut_lock_gate_n.png": false,
@@ -4721,7 +4721,7 @@
 		},
 		"res://data/levels/ch4_ward_reception.tres": {
 			"layout": "res://data/levels/ch4_ward_reception_map.json",
-			"level_sha256": "d2f11793d78ea818824c8ccb58ef70d531ece4deda13ccd63c2b2d82a3c9c4df",
+			"level_sha256": "4884288bd676c01133d28189a3b5a0dedeb3903c80498a89da9998ef943e4f06",
 			"layout_sha256": "4d27793cf5c2871724483a256c2acfcfcafc684a2ded730ca0bf81ee86820d61",
 			"paths": {
 				"res://art/environment/scene_props/clinic/clinic__waiting_chairs.png": true,

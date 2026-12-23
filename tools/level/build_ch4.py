@@ -248,7 +248,7 @@ def _pawnshop():
 def _reception():
     area = kit.Area("ward_reception", "病房外櫃檯", 53, GROUND, indoor=True)
     area.ceiling(1, 51, 7)
-    area.zone(0, "reception_white")
+    area.zone(0, "ward_reception")
     for x in (8, 20, 38):
         area.lamp(x, 8)
     area.stand(3, "Ⅱ")

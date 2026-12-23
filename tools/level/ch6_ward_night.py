@@ -43,7 +43,7 @@ def register_alley(kit, prompts):
 def reception(kit, ground):
     room = kit.Area(ROOM, "病房外櫃檯（夜）", 53, ground, indoor=True)
     room.ceiling(1, 51, 7)
-    room.zone(0, "clinic_ward")   # 夜裡：和病房同一組燈光，環境光比第四章的白天暗一半
+    room.zone(0, "clinic_ward")   # 夜裡：和病房同一組燈光，環境光比第四章的白天暗三成
     for x in (8, 20, 38):
         room.lamp(x, 8)
     # 天花板第 38 欄那盞會抽到壞燈，兩扇病房門與閱覽桌之間一片黑（BG-140）：寫明燈管，桌子上方再一盞；夜裡，光量壓低。

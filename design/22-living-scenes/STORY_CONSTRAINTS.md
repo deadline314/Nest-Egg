@@ -96,7 +96,7 @@
 | ch3_showroom 晴岸樣品房 | 白天 | 室內 | 否（下雨關） | A 晨窗上午 8～10 點最亮、C 晚窗下午 2～4 點最亮、B 靜窗少有直射 | S3:320,335,337；J3 | showroom_day＋showroom_quiet | 未定 |
 | ch3_office_hall 天穹辦公接待廊 | 白天 | 室內 | 否（下雨關） | 未定 | OL:191；S3:358 | reception_white | 未定 |
 | ch4_pawnshop 當舖（赴約） | 早上（星期日）；回程未定 | 室內 | 是（屋漏、從屋外帶雨回店） | 暖光 | S4:51,245；CH4_PAWNSHOP_RETURN.md:13 | rooftop＋pawnshop_warm | 未定 |
-| ch4_ward_reception 病房外櫃檯 | 未定（週日） | 室內 | 未定 | 黃色病房牌當路標 | S4:38,63 | reception_white | 未定 |
+| ch4_ward_reception 病房外櫃檯 | 未定（週日） | 室內 | 未定 | 黃色病房牌當路標 | S4:38,63 | ward_reception | 未定 |
 | ch4_nursing_ward 安養病房 | 未定（週日） | 室內 | 未定 | 暖色床頭燈標出可訪床位 | S4:39 | clinic_ward | 未定 |
 | ch4_ward_lamp_bay 病房側窗床位 | 未定（週日） | 室內 | 是（雨窗） | 暖色床頭燈 | S4:39；CH4_ARCHIVE_RECORDING.md:5 | clinic_ward | 未定 |
 | ch4_revival_lounge 復原館的換班口 | 未定 | 室內 | 未定 | 背光的舊排班牌 | S4:40 | lounge_safe | 未定 |

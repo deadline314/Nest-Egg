@@ -384,7 +384,7 @@
 			"height": 24.0,
 			"id": "ch4_ward_reception",
 			"layout_path": "res://data/levels/ch4_ward_reception_map.json",
-			"sha256": "d2f11793d78ea818824c8ccb58ef70d531ece4deda13ccd63c2b2d82a3c9c4df",
+			"sha256": "4884288bd676c01133d28189a3b5a0dedeb3903c80498a89da9998ef943e4f06",
 			"tile_size": 16.0
 		},
 		{

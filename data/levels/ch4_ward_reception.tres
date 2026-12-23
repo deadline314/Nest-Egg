@@ -5,7 +5,7 @@
 [ext_resource type="Resource" path="res://data/npcs/ch4_egret.tres" id="3_ch4_egret"]
 [ext_resource type="Resource" path="res://data/npcs/ch4_shift_nurse.tres" id="4_ch4_shift_nurse"]
 [ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="5_lighting_zone"]
-[ext_resource type="Resource" path="res://data/lighting/reception_white.tres" id="6_reception_white"]
+[ext_resource type="Resource" path="res://data/lighting/ward_reception.tres" id="6_ward_reception"]
 [ext_resource type="Resource" path="res://data/environment/themes/ch4_ward_reception.tres" id="7_ch4_ward_reception"]
 
 [sub_resource type="Resource" id="Resource_0"]
@@ -65,7 +65,7 @@ style = "door"
 script = ExtResource("5_lighting_zone")
 start_tile = 0
 blend_tiles = 12
-profile = ExtResource("6_reception_white")
+profile = ExtResource("6_ward_reception")
 
 [resource]
 script = ExtResource("1_level_data")

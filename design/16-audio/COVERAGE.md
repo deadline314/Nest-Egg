@@ -198,6 +198,7 @@
 | sunny_day | 有（amb_wind） |
 | tower_white | 有（amb_ventilation、amb_machine_room） |
 | transfer | 有（amb_city_night、amb_machine_room） |
+| ward_reception | 有（amb_ventilation、amb_machine_room） |
 | warehouse_interior | 有（amb_rain_light、amb_generator） |
 | warehouse_quay | 有（amb_rain_light、amb_wind） |
 
