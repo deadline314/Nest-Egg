@@ -52,3 +52,9 @@ jobs:
           python tools/comfyui/test_pose_keypoints.py
           python tools/comfyui/test_normal_rebuilds.py
           python tools/comfyui/test_limb_zone.py
+          python tools/comfyui/test_character_source.py
+          python tools/comfyui/test_stage_resolution.py
+          python tools/comfyui/test_check_parts.py
+          python tools/comfyui/test_underlap_material.py
+          python tools/comfyui/test_pose_reference.py
+          python tools/comfyui/test_guest_material_registration.py

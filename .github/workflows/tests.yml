@@ -76,6 +76,20 @@ jobs:
           python3 -B tools/assets/test_text_review.py
           python3 -B tools/assets/text_review.py
 
+      # 不用引擎、也不用另外裝套件的小檢查，每支都在幾秒內。新的加在這裡。
+      - name: Quick checks of the story, release and asset tools
+        if: steps.gate.outputs.skip != 'true'
+        run: |
+          python3 -B tools/audio/test_apply_placements.py
+          python3 -B tools/assets/test_fetch_kenney.py
+          python3 -B tools/comfyui/test_runtime_probe.py
+          python3 -B tools/release/test_campaign_release.py
+          python3 -B tools/release/test_chapter_gate.py
+          python3 -B tools/story/test_ch2_guest_cast.py
+          python3 -B tools/story/test_dialogue_scan.py
+          python3 -B tools/story/test_stage_weather.py
+          python3 -B tools/story/test_story_i18n.py
+
       # NE-280: retain audio, Wayland, accessibility and both renderers.
       # Save a verified engine before game tests so cancellation does not lose a build.
       - name: Restore the repaired Godot editor
@@ -126,8 +140,13 @@ jobs:
         run: |
           "$ICON_PYTHON" -m venv "$RUNNER_TEMP/item-icon-check"
           icon_python="$RUNNER_TEMP/item-icon-check/bin/python"
-          "$icon_python" -m pip install --only-binary=:all: "Pillow==12.2.0"
+          "$icon_python" -m pip install --only-binary=:all: "Pillow==12.2.0" numpy scipy opencv-python-headless
           "$icon_python" tools/art/test_item_icon_ownership.py
+          "$icon_python" -B tools/assets/test_prop_line_endings.py
+          "$icon_python" -B tools/assets/test_stage_extension.py
+          "$icon_python" -B tools/assets/test_story_staging_art.py
+          "$icon_python" -B tools/assets/test_texture_import.py
+          "$icon_python" -B tools/audio/test_music_metadata.py
 
       # 匯入快取（貼圖、音訊）：內容沒變就沿用，省下幾分鐘。
       - name: Cache the import folder
