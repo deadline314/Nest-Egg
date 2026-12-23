@@ -322,6 +322,11 @@ jobs:
         timeout-minutes: 5
         run: python3 tools/run_audio_shutdown.py --godot "$GODOT" --output "${{ runner.temp }}/audio-shutdown"
 
+      - name: Check that a stuck suite stops itself and names itself
+        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
+        timeout-minutes: 5
+        run: python3 tools/test_suite_watchdog.py --godot "$GODOT"
+
       - name: Run all tests (parallel)
         timeout-minutes: 45
         if: ${{ !cancelled() && steps.import.outcome == 'success' }}

@@ -11,6 +11,7 @@ const HAZARD_SOURCES: Array[StringName] = [&"spikes", &"laser_fence", &"pit", &"
 
 var _failures: PackedStringArray = []
 var _checks := 0
+var _watchdog := SuiteWatchdog.new()
 
 
 func _ready() -> void:
@@ -33,6 +34,8 @@ func _run() -> void:
 		print("SUITES: %s" % ",".join(PackedStringArray(_suites().map(func(suite: TestSuite) -> String: return str(suite.get_script().get_global_name())))))
 		get_tree().quit(0)
 		return
+	if only in [SuiteWatchdog.STUCK_LOOP, SuiteWatchdog.STUCK_WAIT]:  # 檢查卡住的套件會被停下來（tools/test_suite_watchdog.py）
+		await _watchdog.get_stuck(only)
 	if only == "block":  # 只跑格擋與反彈的檢查（-- --only=block）
 		await _test_block_and_parry()
 		await _finish()
@@ -52,6 +55,7 @@ func _run() -> void:
 ## 不屬於任何套件的流程測試（資料、關卡、狀態機、武器欄、角色、設定、劇情、核心玩法、機關、死亡流程…）。
 func _run_main() -> void:
 	var started := Time.get_ticks_msec()
+	_watchdog.begin("main")
 	_test_data()
 	_test_level_layout()
 	_test_state_machine()
@@ -74,6 +78,7 @@ func _run_main() -> void:
 
 
 func _finish() -> void:
+	_watchdog.stop()
 	print("checks: %d, failures: %d" % [_checks, _failures.size()])
 	for failure in _failures:
 		printerr("FAIL: " + failure)
@@ -113,6 +118,7 @@ func _run_suites(only: String) -> void:
 		var suite_name := str(suite.get_script().get_global_name())
 		if only == "" or wanted.has(suite_name):
 			var started := Time.get_ticks_msec()
+			_watchdog.begin(suite_name)
 			# 「教過一次」的紀錄（NE-510）不跨套件：每個套件都從沒看過任何提示的玩家開始。
 			Settings.erase_section(HudRules.TAUGHT_SECTION)
 			await suite.run()

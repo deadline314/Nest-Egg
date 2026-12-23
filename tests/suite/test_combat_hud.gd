@@ -8,6 +8,7 @@ func run() -> void:
 	await _test_boss_bar()
 	await _test_boss_bar_accessibility()
 	await _test_player_vitals_accessibility()
+	await _test_huge_health()
 	await _test_credits_tag()
 	await _test_credit_counter_accessibility()
 	await _test_banner_kinds()
@@ -223,6 +224,29 @@ func _test_player_vitals_accessibility() -> void:
 	Settings.set_reduce_ui_motion(previous_motion)
 	Settings.set_reduce_flashes(previous_flashes)
 	await end_level(level)
+
+
+## 生命設得很高（聲音實驗室的主角打不死）時，HUD 每格要做的事不會跟著變多。曾經一格血畫一下心跳，整輪測試跑滿 45 分鐘。
+func _test_huge_health() -> void:
+	var level := await start_level(PropsSuite.level_data())
+	EventBus.player_health_changed.emit(5, 6)
+	var usual := await _fastest_frame()
+	EventBus.player_health_changed.emit(999998, 999999)
+	var huge := await _fastest_frame()
+	check(huge < usual * 3.0 + 10.0, "the HUD costs the same however high the maximum health is (%.1f ms, usually %.1f ms)" % [huge, usual])
+	check(level.hud.vitals_tag._lost_time.size() <= VitalsTag.MAX_PIPS, "the tag beside her head only times the pips it can draw (%d)" % level.hud.vitals_tag._lost_time.size())
+	await end_level(level)
+
+
+## 連續幾格裡最快的一格（毫秒）：機器忙的時候只會讓別格變慢，不會讓最快的那格變慢很多。
+func _fastest_frame() -> float:
+	await frames(2)
+	var fastest := INF
+	for i in 10:
+		var from := Time.get_ticks_usec()
+		await runner.get_tree().process_frame
+		fastest = minf(fastest, (Time.get_ticks_usec() - from) / 1000.0)
+	return fastest
 
 
 func _test_credits_tag() -> void:

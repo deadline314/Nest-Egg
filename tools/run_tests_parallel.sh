@@ -108,6 +108,9 @@ for ((i = 0; i < SHARDS; i++)); do
 	fi
 	if [ -z "$line" ]; then
 		echo "Process $i did not finish (no result line): $LOG" >&2
+		# 單一套件卡住時測試自己會停（tests/helpers/suite_watchdog.gd）；名稱與還沒跑到的套件都印出來。
+		grep -a -m 1 '^SUITE_STUCK: ' "$LOG" >&2
+		echo "  finished before that: $(sed -n 's/^SUITE_TIME \([^ ]*\).*/\1/p' "$LOG" | paste -sd, -)" >&2
 		STATUS=1
 		continue
 	fi

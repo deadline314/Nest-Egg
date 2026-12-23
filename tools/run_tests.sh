@@ -18,7 +18,7 @@ fi
 # 輸出寫進檔案（有大小與時間上限），結束時只印失敗與結果（NE-431）。完整輸出留在 KEEP_LOG 指定的檔案裡。
 run_bounded "$LOG" "$GODOT" --headless res://tests/smoke_test.tscn
 STATUS=$?
-grep -m 200 -E '^FAIL: |^BOUNDED_RUN: ' "$LOG"
+grep -m 200 -E '^FAIL: |^BOUNDED_RUN: |^SUITE_STUCK: ' "$LOG"
 grep -E '^checks: [0-9]+, failures: [0-9]+' "$LOG" | tail -n 1
 if has_unexpected_errors "$LOG"; then
 	echo "Detected script errors in output:" >&2

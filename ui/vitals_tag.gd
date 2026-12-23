@@ -213,8 +213,10 @@ func _on_health_changed(current: int, maximum: int) -> void:
 	var first := health < 0
 	if maximum != max_health:
 		max_health = maxi(0, maximum)
-		_lost_time.resize(max_health)
-		_gain_time.resize(max_health)
+		# 長條沒有一格一格的動畫；生命設得再高，每格要走過的也不會變多。
+		var pips := max_health if max_health <= MAX_PIPS else 0
+		_lost_time.resize(pips)
+		_gain_time.resize(pips)
 		_lost_time.fill(-1.0)
 		_gain_time.fill(-1.0)
 	var previous := health
@@ -223,11 +225,11 @@ func _on_health_changed(current: int, maximum: int) -> void:
 		return
 	if not _reduce_effects:
 		if health < previous:
-			for i in range(health, mini(previous, max_health)):
+			for i in range(health, mini(previous, _lost_time.size())):
 				_lost_time[i] = 0.0
 				_gain_time[i] = -1.0
 		else:
-			for i in range(maxi(previous, 0), health):
+			for i in range(maxi(previous, 0), mini(health, _gain_time.size())):
 				_gain_time[i] = 0.0
 				_lost_time[i] = -1.0
 	if health < previous and not _reduce_motion:
