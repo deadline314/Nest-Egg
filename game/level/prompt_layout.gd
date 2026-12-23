@@ -26,6 +26,7 @@ static var _placed: Array[Rect2] = []
 static var _nudges := PackedVector2Array()
 static var _fits := PackedByteArray()
 static var _shifts := PackedFloat32Array()
+static var _floors := PackedFloat32Array()
 static var _edge_shifts := PackedVector2Array()
 
 
@@ -69,6 +70,14 @@ static func any_showing() -> bool:
 ## 有沒有提示正在讓位給對話、還沒淡完。
 static func clearing_for_speech() -> bool:
 	return _prompts.any(func(prompt: WorldPrompt) -> bool: return is_instance_valid(prompt) and prompt.is_clearing_for_speech())
+
+
+## 有沒有提示正在淡出：下一句等它收完才出來。
+static func any_leaving() -> bool:
+	for prompt in _prompts:
+		if is_instance_valid(prompt) and prompt.is_leaving():
+			return true
+	return false
 
 
 static func invalidate() -> void:
@@ -125,7 +134,7 @@ static func update() -> void:
 	_frame = frame
 	_active.clear()
 	for prompt in _prompts:
-		if is_instance_valid(prompt) and prompt.layout_requested():
+		if is_instance_valid(prompt) and not prompt.is_leaving() and prompt.layout_requested():
 			_insert_sorted(prompt)
 	if _active.is_empty():
 		return
@@ -137,7 +146,10 @@ static func update() -> void:
 	_keep_on_screen(_active[0].get_viewport())
 	var viewport := _active[0].get_viewport()
 	var bounds := TEXT_LAYOUT.world_rect(viewport)
-	solve(_rects, _obstacle_rects, GAP, bounds.grow(-SCREEN_MARGIN))
+	_floors.resize(_rects.size())
+	for i in _active.size():
+		_floors[i] = maxf(_active[i].floor_y(), _rects[i].end.y)
+	solve(_rects, _obstacle_rects, GAP, bounds.grow(-SCREEN_MARGIN), false, _floors)
 	for i in _active.size():
 		_active[i].set_nudge_target(_nudges[i] + _edge_shifts[i], _fits[i] != 0)
 
@@ -175,8 +187,9 @@ static func _insert_sorted(prompt: WorldPrompt) -> void:
 
 ## 純運算：rects 是各提示在原位置的矩形（已由左到右排好），obstacles 是不能蓋住的矩形。
 ## 每個提示從「原位」開始，找移動代價最小的空位：往上疊一格的代價與橫向移動同單位，
-## 所以一般是上下錯開，遇到人物擋在上方時改成往旁邊讓開。結果是每個提示的位移（x 橫向、y 往上為負），放在 _nudges 並回傳。
-static func solve(rects: Array[Rect2], obstacles: Array[Rect2], gap := GAP, bounds := Rect2(), stay_on_row := false) -> PackedVector2Array:
+## 所以一般是上下錯開，遇到人物擋在上方時改成往旁邊讓開。floors 是每個提示的下緣最低能到哪裡（空的就不限）。
+## 結果是每個提示的位移（x 橫向、y 往上為負），放在 _nudges 並回傳。
+static func solve(rects: Array[Rect2], obstacles: Array[Rect2], gap := GAP, bounds := Rect2(), stay_on_row := false, floors := PackedFloat32Array()) -> PackedVector2Array:
 	var bounded := bounds.has_area()
 	var rows := 1 if stay_on_row else (MAX_STACK * 2 + 1 if bounded else MAX_STACK + 1)
 	var edge_rows := 2 if bounded and not stay_on_row else 0
@@ -203,7 +216,7 @@ static func solve(rects: Array[Rect2], obstacles: Array[Rect2], gap := GAP, boun
 			for dx in _shifts:
 				var cost := absf(dx) + absf(dy)
 				var candidate := Rect2(rect.position + Vector2(dx, dy), rect.size)
-				if bounded and not bounds.encloses(candidate):
+				if (bounded and not bounds.encloses(candidate)) or (not floors.is_empty() and candidate.end.y > floors[i]):
 					continue
 				if cost < best_cost and not _is_blocked(candidate, obstacles, gap):
 					best = Vector2(dx, dy)

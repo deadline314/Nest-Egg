@@ -14,10 +14,9 @@ const DONE_TEXT := {"zh": "挑戰完成：%s（+%d 信用點）", "ja": "チャ�
 const FAIL_TEXT := {"zh": "挑戰失敗：被發現了。回到檢查點可以再試一次。", "ja": "チャレンジ失敗：見つかった。チェックポイントから再挑戦できます。", "en": "Challenge failed: you were spotted. Retry from the checkpoint."}
 const DONE_TIMED_TEXT := {"zh": "挑戰完成：用了 %.1f 秒（+%d 信用點）", "ja": "チャレンジ達成：%.1f 秒（+%d クレジット）", "en": "Challenge complete in %.1f s (+%d credits)"}
 const TIMEOUT_TEXT := {"zh": "挑戰失敗：時間到。回到檢查點可以再試一次。", "ja": "チャレンジ失敗：時間切れ。チェックポイントから再挑戦できます。", "en": "Challenge failed: out of time. Retry from the checkpoint."}
-const START_TEXT := {"zh": "計時開始：%d 秒", "ja": "計測開始：%d 秒", "en": "Timer started: %d s"}
-## 限時中跟著主角的倒數（世界裡的全像字幕，不是 HUD 方框）：位置在頭頂上方。
-const CLOCK_TEXT := {"zh": "剩 %d 秒", "ja": "残り %d 秒", "en": "%d s left"}
-const CLOCK_OFFSET := Vector2(0, -100)  # 在主角頭頂的生命與彈藥列上面，不互相推擠
+## 限時中跟著主角的倒數：貼在頭頂上，並寫出要去哪裡（只有「剩 14 秒」看不出是什麼在倒數）。
+const CLOCK_TEXT := {"zh": "挑戰：%d 秒內跑到出口", "ja": "チャレンジ：あと%d秒で出口へ", "en": "Challenge: %d s to reach the exit"}
+const CLOCK_OFFSET := Vector2(0, -66)
 ## 「不被發現」只看終點右邊這麼遠以內的敵人（像素）；多久檢查一次（秒）。
 const WATCH_MARGIN := 160.0
 const WATCH_EVERY := 0.2
@@ -103,7 +102,9 @@ func _tick_timer(delta: float) -> void:
 		if waiting:
 			return
 		time_left = data.time_limit
-		EventBus.toast_requested.emit(_text(START_TEXT) % roundi(data.time_limit))
+		# 頭上的倒數已經寫了要做什麼，還沒出的說明不用再出。
+		set_process(false)
+		EventBus.toast_dismiss_requested.emit(_text(INTRO_TEXT) % data.goal_for(Story.language))
 		_show_clock()
 	if x >= (float(data.finish_cell_x) + 0.5) * _tile:
 		add_progress(data.target)

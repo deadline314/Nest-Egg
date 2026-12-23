@@ -1,7 +1,7 @@
 class_name HintOrderScenario
 extends ScenarioBase
 ## 提示的先後（NE-591）：市場口有人講電話、頭目登場、阿勇的利息標記、第一章街道的公告、開完閘門走到抽水機、背包滿了踩到補給品。每一段拍下字最多的那幾格。
-## 只拍其中一段：環境變數 HINT_ORDER_PART=office、market、street、pump 或 full_bag。
+## 只拍其中一段：環境變數 HINT_ORDER_PART=office、market、street、pump、full_bag、loading（卸貨區兩句提示）、porch（亮窗前的提示）、stair（灰衣人）或 relay（限時挑戰）。
 ## 用法：godot --path . res://tools/screenshot.tscn -- --out=<絕對資料夾> --scenario=hint_order --lang=zh
 
 
@@ -9,7 +9,8 @@ func run() -> void:
 	# 操作說明卡只在新玩家身上出現；不動玩家的設定檔，只在這裡當作沒教過。
 	HudRules.override({"densities": {"minimal": {"board_repeat": true}}, "_origin": "hint_order_scenario"})
 	Story.auto_skip = false
-	var parts: Dictionary[String, Callable] = {"office": _office, "market": _market, "street": _street, "pump": _pump, "full_bag": _full_bag}
+	var parts: Dictionary[String, Callable] = {"office": _office, "market": _market, "street": _street, "pump": _pump, "full_bag": _full_bag,
+		"loading": _loading, "porch": _porch, "stair": _stair, "relay": _relay}
 	var only := OS.get_environment("HINT_ORDER_PART")
 	for part in parts:
 		if only.is_empty() or only == part:
@@ -171,3 +172,64 @@ func _full_bag() -> void:
 	level._entities.add_child(supply)
 	await wait(0.5)
 	await _strip("full_bag", 5)
+
+
+## 卸貨區開頭：燈與門簾各有一句，只能輪流出現，而且不能跑到地面下。
+func _loading() -> void:
+	await _open("ch2_loading")
+	for i in 12:
+		await settle(2)
+		_check_hints("loading")
+	for column in [20, 23, 26]:
+		_stand(column, 36)
+		for i in 40:
+			await settle(1)
+			_check_hints("loading_%d" % column)
+		capture("loading_%d" % column)
+
+
+## 阿離家門口：提示後面是亮著的窗戶。
+func _porch() -> void:
+	await _open("ch6_ali_homefront")
+	_stand(17, 20)
+	await wait(1.0)
+	capture("porch")
+
+
+## 樓梯間的灰衣人：體力條與說明；抓住時的按鍵。
+func _stair() -> void:
+	await _open("ch5_basement_stair")
+	var ambush := level.get_node("AvoidanceEncounter")
+	_stand(18, 20)
+	ambush.exerted = 1
+	ambush.begin_tell()
+	await wait(0.6)
+	capture("stair_tell")
+	ambush.begin_hold()
+	await wait(0.5)
+	capture("stair_held")
+
+
+## 工廠中繼：限時挑戰的倒數。
+func _relay() -> void:
+	await _open("ch4_factory_relay")
+	for column in [20, 54]:
+		_stand(column, 20)
+		await wait(5.0 if column == 20 else 1.0)
+		capture("relay_%d" % column)
+
+
+func _stand(column: int, row: int) -> void:
+	player.health.setup(999, 0.0)
+	for enemy: Node in _enemies():
+		enemy.queue_free()
+	player.global_position = Vector2(column * 16.0 + 8.0, row * 16.0 - 2.0)
+	player.velocity = Vector2.ZERO
+	snap_camera()
+
+
+func _check_hints(where: String) -> void:
+	var shown := PromptLayout.prompts().filter(func(prompt: WorldPrompt) -> bool: return prompt.display_alpha() > 0.0)
+	if shown.size() > 1:
+		failures += 1
+		push_error("[HintOrderScenario] %s 同時有 %d 句：%s" % [where, shown.size(), shown.map(func(prompt: WorldPrompt) -> String: return prompt.shown_text())])

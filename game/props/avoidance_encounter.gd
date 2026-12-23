@@ -27,7 +27,7 @@ var _coat_prop: PropNode
 var _coat_sprite: Sprite2D
 var _hud: CanvasLayer
 var _copy: Label
-var _meter: Label
+var _bar: BossBar
 var _home := Vector2.ZERO
 var _retry := Vector2.ZERO
 var _first_home_x := 0.0
@@ -105,22 +105,31 @@ func _setup_hud() -> void:
 	_hud = CanvasLayer.new()
 	_hud.layer = 5
 	add_child(_hud)
-	var dock := VBoxContainer.new()
+	# 和頭目同一條紅線：每擋下他一次少一段。
+	_bar = BossBar.new()
+	_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_bar.position = Vector2((640.0 - BossBar.SIZE.x) * 0.5, 8.0)
+	_hud.add_child(_bar)
+	var marks := PackedFloat64Array()
+	for i in range(1, _spec.actions.size()):
+		marks.append(float(i) / _spec.actions.size())
+	_bar.set_phase_marks(marks)
+	var dock := CenterContainer.new()
 	dock.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
-	dock.offset_left = -150.0
-	dock.offset_right = 150.0
-	dock.offset_top = 34.0
+	dock.offset_left = -240.0
+	dock.offset_right = 240.0
+	dock.offset_top = 42.0
 	dock.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_hud.add_child(dock)
-	_meter = UiKit.label("", 11, Color(0.99, 0.82, 0.60))
-	_copy = UiKit.label("", 11)
-	for label: Label in [_meter, _copy]:
-		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		label.add_theme_color_override("font_outline_color", Color(0.05, 0.06, 0.08))
-		label.add_theme_constant_override("outline_size", 4)
-		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		dock.add_child(label)
+	var shade := PanelContainer.new()
+	shade.add_theme_stylebox_override(&"panel", UiStyle.shade_box(-1.0, Vector4(14, 4, 14, 4)))
+	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	dock.add_child(shade)
+	_copy = UiKit.label("", UiKit.FS_HEADING, UiStyle.color(&"ink"), HORIZONTAL_ALIGNMENT_CENTER)
+	shade.add_child(_copy)
+	_copy.draw.connect(func() -> void:
+		if phase == Phase.HELD:
+			KeyLegend.draw_key(_copy, &"interact"))
 	_hud.hide()
 
 
@@ -314,8 +323,11 @@ func set_phase(next: Phase, key: String) -> void:
 	phase = next
 	_elapsed = 0.0
 	_hud.show()
-	_meter.text = "%s  %s" % [_spec.copy_for("meter", Story.language),
-		"■".repeat(_spec.actions.size() - exerted) + "□".repeat(exerted)]
+	if not _bar.is_open():
+		_bar.open(_spec.copy_for("meter", Story.language))
+	_bar.set_ratio(1.0 - float(exerted) / _spec.actions.size())
+	# 抓住時那一句以按鍵開頭，按鍵畫成反白塊；其餘是純文字。
+	_copy.add_theme_font_override(&"font", KeyLegend.spaced_font() if phase == Phase.HELD else UiKit.font())
 	_copy.text = _spec.copy_for(key, Story.language).replace("{interact}", InputBindings.primary_label(&"interact"))
 	queue_redraw()
 

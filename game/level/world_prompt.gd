@@ -76,6 +76,8 @@ var _unit := 1.0
 var _cursor := Vector2.ZERO
 var _line_height := 0.0
 var _layout_allowed := true
+## 上一格還想出現；不想出現卻還沒淡完的，就是正在讓給下一句（is_leaving）。
+var _wanted := false
 ## 被自動錯開時的位移（世界座標；目前、目標；x 橫向，y 往上為負）。
 var _nudge := Vector2.ZERO
 var _nudge_target := Vector2.ZERO
@@ -221,6 +223,18 @@ func is_showing() -> bool:
 	return _layout_allowed and layout_requested()
 
 
+## 不再需要、正在淡出（下一句等它收完才出來，排位置時也不必讓它）。
+func is_leaving() -> bool:
+	return not _wanted and _alpha > 0.0 and visible and can_process()
+
+
+## 這一句最低可以放到哪裡（世界座標）：物件與主角之中比較低的那一個，再往下就離開可走的地方了。
+func floor_y() -> float:
+	var player := _player_ref.get_ref() as Node2D if _player_ref != null else null
+	var own := (global_position - offset).y
+	return maxf(own, player.global_position.y) if player != null else own
+
+
 ## 目前的淡入程度與畫面上的字（畫面普查用）。
 func display_alpha() -> float:
 	return _alpha
@@ -299,13 +313,15 @@ func _process(delta: float) -> void:
 		_nudge_target = Vector2.ZERO
 		return
 	var near := enabled and _player_near()
+	_wanted = near
 	if near or _alpha > 0.0:
 		PromptLayout.update()
 	else:
 		_nudge_target = Vector2.ZERO
 		if _far_away():
 			_rest_left = randf_range(REST_TIME.x, REST_TIME.y)
-	var target := 1.0 if near and _layout_allowed else 0.0
+	# 前一句還沒淡完，這一句先等：畫面上不會同時有兩句半透明的提示。
+	var target := 1.0 if near and _layout_allowed and (_alpha > 0.0 or not PromptLayout.any_leaving()) else 0.0
 	var previous := _alpha
 	var previous_nudge := _nudge
 	_alpha = 0.0 if not near and previous > 0.0 and _interaction_superseded() else move_toward(_alpha, target, FADE_SPEED * delta)
@@ -406,6 +422,8 @@ func _draw() -> void:
 
 ## 被推開的提示：從文字框下緣拉一條細線到自己原本位置下方的小圓點（物件上方），一眼看出它屬於誰。
 func _draw_leader() -> void:
+	if voice == TextTraffic.Voice.NONE:
+		return  # 跟著主角的讀數（挑戰倒數）不用指回去
 	if not _layout_allowed or _alpha <= 0.0 or _nudge.length() < 1.0 or _presentation_blocked():
 		return
 	var nudge := _local_nudge()

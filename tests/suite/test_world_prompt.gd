@@ -15,6 +15,7 @@ func _run_all() -> void:
 	_test_solver()
 	_test_bounded_solver()
 	_test_edge_row_fallback()
+	_test_floor_limit()
 	_test_leader_geometry()
 	_test_chapter_one_hint_language()
 	await _test_hint_sign()
@@ -22,6 +23,7 @@ func _run_all() -> void:
 	await _test_toast_reading_space()
 	await _test_motion_safety()
 	await _test_nodes()
+	await _test_one_leaves_before_next()
 	await _test_npc_obstacle()
 	await _test_aim_obstacle()
 	await _test_modal_suppression()
@@ -121,6 +123,17 @@ func _test_bounded_solver() -> void:
 		var shown := Rect2(rects[i].position + nudges[i], rects[i].size)
 		valid = valid and bounds.encloses(shown) and not shown.intersects(obstacles[0].grow(PromptLayout.OBSTACLE_MARGIN))
 	check(valid, "crowded top-edge prompts find free positions inside both screen edges")
+
+
+## 上面沒有空位時寧可不顯示，也不放到地面下（下緣最低只能到 floors）。
+func _test_floor_limit() -> void:
+	var bounds := Rect2(0, 0, 100, 200)
+	var rects: Array[Rect2] = [Rect2(0, 60, 100, 20)]
+	var obstacles: Array[Rect2] = [Rect2(0, 0, 100, 84)]
+	var free := PromptLayout.solve(rects, obstacles, PromptLayout.GAP, bounds)[0]
+	check(free.y > 0.0, "without a floor a blocked prompt moves below its object")
+	PromptLayout.solve(rects, obstacles, PromptLayout.GAP, bounds, false, PackedFloat32Array([84.0]))
+	check(PromptLayout._fits[0] == 0, "a prompt never moves below the walkable floor")
 
 
 func _test_edge_row_fallback() -> void:
@@ -373,6 +386,33 @@ func _test_nodes() -> void:
 	stage.queue_free()
 	await frames(2)
 	check(PromptLayout._prompts.is_empty(), "提示離開場景時取消登記")
+
+
+## 換一句的時候，前一句收完下一句才出來。
+func _test_one_leaves_before_next() -> void:
+	var stage := Node2D.new()
+	runner.add_child(stage)
+	var first := _spawn_prompt(stage, 0.0, "第一句")
+	var second := _spawn_prompt(stage, 14.0, "第二句")
+	second.reach_check = func() -> bool: return false
+	await frames(30)
+	var shown := first.display_alpha() >= 1.0
+	first.reach_check = func() -> bool: return false
+	second.reach_check = func() -> bool: return true
+	var together := false
+	for i in 40:
+		await frames(1)
+		together = together or (first.display_alpha() > 0.0 and second.display_alpha() > 0.0)
+	check(shown and not together and second.display_alpha() >= 1.0, "the next prompt waits until the previous one has faded out")
+	# 停在淡出途中的提示不能一直擋著下一句。
+	second.reach_check = func() -> bool: return false
+	await frames(3)
+	second.process_mode = Node.PROCESS_MODE_DISABLED
+	first.reach_check = func() -> bool: return true
+	await frames(30)
+	check(first.display_alpha() >= 1.0, "a prompt that stopped processing does not hold back the next one")
+	stage.queue_free()
+	await frames(2)
 
 
 ## 人物登記為障礙：旁邊物件的提示不蓋住人物，自己的提示用「按互動鍵有效」的範圍顯示。
