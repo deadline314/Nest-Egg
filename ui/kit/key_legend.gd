@@ -160,7 +160,7 @@ static func draw_key(label: Label, action: StringName, secondary := false) -> vo
 			x = label.size.x - total
 		HORIZONTAL_ALIGNMENT_CENTER:
 			x = (label.size.x - total) * 0.5
-	var right := x + font.get_string_size(key, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x + 2.0
+	var right := x + font.get_string_size(key, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
 	var extent := Keycap.size_of(key)
 	extent.x = maxf(extent.x, right - x + 2.0)
 	extent.y = maxf(extent.y, font.get_height(font_size))

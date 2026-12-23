@@ -298,11 +298,11 @@ func _build_difficulty_page() -> void:
 	heading.position = Vector2(36, 28)
 	_difficulty_page.add_child(heading)
 	var sub := UiKit.label(_text("difficulty_hint"), UiKit.FS_BODY, UiStyle.color(&"muted"))
-	sub.position = Vector2(38, 62)
+	sub.position = Vector2(38, 73)
 	_difficulty_page.add_child(sub)
 
 	var body := VBoxContainer.new()
-	body.position = Vector2(36, 86)
+	body.position = Vector2(36, 94)
 	body.add_theme_constant_override(&"separation", 6)
 	_difficulty_page.add_child(body)
 

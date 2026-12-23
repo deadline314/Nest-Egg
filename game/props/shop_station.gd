@@ -96,10 +96,8 @@ func _on_body_exited(body: Node2D) -> void:
 
 func _draw() -> void:
 	if data.style == &"counter":
-		# 櫃台／工作檯：場景裡已經有擺設，只畫一個發光的價目牌。
-		var tag := LightKit.glow(Palette.CYAN, 1.4 + 0.4 * sin(_time * 3.0))
-		draw_rect(Rect2(-6, -4, 12, 4), Color(0.03, 0.08, 0.1))
-		draw_rect(Rect2(-6, -4, 12, 4), tag, false, 1.0)
+		# 櫃台／工作檯：場景裡已經有擺設，只畫和其他可用物件一樣的記號。
+		NpcActor.draw_marker(self, _time)
 		return
 	# 補給櫃：金屬櫃身、發光的螢幕與十字標誌。
 	draw_rect(Rect2(-12, -30, 24, 30), Palette.TERRAIN_FILL)

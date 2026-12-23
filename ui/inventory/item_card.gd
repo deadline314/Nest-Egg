@@ -15,8 +15,6 @@ const AMOUNT_SIDE_SIZE := 12
 const AMOUNT_RIGHT := 58.0
 const IDLE_ALPHA := 0.78
 const DIM_ALPHA := 0.45
-## 反白列上不能用的項目：深字落在亮底上，太淡就讀不到。
-const SELECTED_DIM_ALPHA := 0.7
 const FLASH_TIME := 0.3
 
 var entry: InventoryEntry
@@ -75,7 +73,7 @@ func _draw() -> void:
 	if entry == null:
 		return
 	var tint := UiStyle.color(&"panel") if selected else UiStyle.color(&"ink")
-	var alpha := (1.0 if selected else IDLE_ALPHA) if not entry.dimmed else SELECTED_DIM_ALPHA if selected else DIM_ALPHA
+	var alpha := 1.0 if selected else DIM_ALPHA if entry.dimmed else IDLE_ALPHA
 	if selected:
 		draw_rect(Rect2(Vector2.ZERO, size), UiStyle.color(&"accent").lerp(UiStyle.color(&"ink"), _flash))
 	else:

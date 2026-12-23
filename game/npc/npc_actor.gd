@@ -732,11 +732,15 @@ func _draw_bubble() -> void:
 		_bubble.draw_circle(Vector2(4.0 + i * 4.0, 4.5), 0.78, UiStyle.color(&"accent"))
 
 
-## 可調查物：一個緩緩呼吸的青色菱形記號。
 func _draw_object_marker() -> void:
-	var glow := LightKit.glow(Palette.CYAN, 1.4 + 0.5 * sin(_time * 3.0))
-	draw_polyline(_object_marker_shape, glow, 1.0)
-	draw_circle(Vector2(0, -17), 1.2, glow)
+	draw_marker(self, _time)
+
+
+## 可以調查或使用的東西：一個緩緩呼吸的菱形記號（櫃台也用同一個）。
+static func draw_marker(canvas: CanvasItem, time: float) -> void:
+	var glow := Color(UiStyle.color(&"accent"), 0.8 + 0.2 * sin(time * 3.0))
+	canvas.draw_polyline(_object_marker_shape, glow, 1.0)
+	canvas.draw_circle(Vector2(0, -17), 1.2, glow)
 
 
 # ---------------------------------------------------------------------------

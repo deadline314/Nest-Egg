@@ -28,8 +28,6 @@ func _ready() -> void:
 	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_list.add_theme_constant_override(&"separation", 0)
 	_scroll.add_child(_list)
-	# 清單可捲動時上下緣漸隱，最後一列的字不會被硬切一半。
-	ScrollFade.wrap(_scroll)
 	_detail = DetailPanel.new()
 	_detail.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_detail.scroll_needed_changed.connect(func() -> void: legend_changed.emit())

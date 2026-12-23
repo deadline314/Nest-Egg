@@ -44,6 +44,7 @@ func _ready() -> void:
 		resume_button.set(direction, resume_button.get_path())
 	_legend = UiKit.label("", UiKit.FS_BODY, UiStyle.color(&"muted"), HORIZONTAL_ALIGNMENT_CENTER)
 	_legend.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_legend.draw.connect(KeyLegend.draw_key.bind(_legend, &"ui_accept"))
 	panel.body.add_child(_legend)
 	InputBindings.bindings_changed.connect(_refresh_legend)
 	InputBindings.device_changed.connect(_on_device_changed)
