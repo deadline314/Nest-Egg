@@ -1,6 +1,6 @@
 shader_type canvas_item;
 render_mode unshaded, blend_disabled;
-// 全螢幕後製：邊緣色差 → 調色（去飽和、對比、陰影／亮部色調）→ 暗角 → 玩家亮度設定 → 顆粒。
+// 全螢幕後製：受擊瞬間的邊緣色差 → 調色（去飽和、對比、陰影／亮部色調）→ 暗角 → 玩家亮度設定 → 顆粒。
 // 一個 pass 完成，讀取已繪製好的場景畫面；HUD 與選單畫在它上面，不受影響。
 // 輸出是不透明的整張畫面，直接蓋過去、不混合（少讀一次整張畫面）；不夾在 0~1，保留 HDR 亮度讓泛光正常運作。
 
@@ -12,7 +12,6 @@ uniform vec3 highlight_tint = vec3(1.0);
 uniform float vignette = 0.0;
 uniform vec3 vignette_color = vec3(0.0);
 uniform float grain = 0.0;
-uniform float aberration = 0.0;
 uniform float brightness = 1.0;
 uniform float danger = 0.0;
 uniform float grain_seed = 0.0;
@@ -86,9 +85,9 @@ void fragment() {
 	float edge = dot(centered, centered) * 4.0;
 
 	vec3 color;
-	vec2 shift = centered * (aberration + pulse_aberration) * edge;
+	vec2 shift = centered * pulse_aberration * edge;
 	color = texture(screen_tex, uv).rgb;
-	if (aberration + pulse_aberration > 0.0) {
+	if (pulse_aberration > 0.0) {
 		color.r = texture(screen_tex, uv + shift).r;
 		color.b = texture(screen_tex, uv - shift).b;
 	}

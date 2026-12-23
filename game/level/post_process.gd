@@ -1,6 +1,6 @@
 class_name PostProcess
 extends CanvasLayer
-## 全螢幕後製：調色、暗角、顆粒、邊緣色差。畫在場景之上、HUD 之下（layer 低於 HUD），
+## 全螢幕後製：調色、暗角、顆粒；邊緣色差只在受擊等全螢幕效果的那一瞬間出現，平常沒有（常駐會讓人物外框變成紅藍彩邊）。畫在場景之上、HUD 之下（layer 低於 HUD），
 ## 所以介面維持清晰。參數由 LightingProfile 決定（見 LightingController），只在數值改變時才更新 shader。
 
 const LAYER := UiLayers.POST_PROCESS
@@ -63,11 +63,8 @@ func apply(profile: LightingProfile) -> void:
 	_write_param(&"shadow_tint", Vector3(profile.shadow_tint.r, profile.shadow_tint.g, profile.shadow_tint.b))
 	_write_param(&"highlight_tint", Vector3(profile.highlight_tint.r, profile.highlight_tint.g, profile.highlight_tint.b))
 	_write_param(&"vignette", profile.vignette)
-	# 顆粒與色差依光影品質縮放（中、低檔關閉）。
-	var effects := LightQuality.post_effects()
-	# 顆粒會跳動：減少閃光時關閉。
-	_write_param(&"grain", 0.0 if Settings.get_reduce_flashes() else profile.grain * effects)
-	_write_param(&"aberration", profile.aberration * effects)
+	# 顆粒依光影品質縮放（中、低檔關閉）；顆粒會跳動：減少閃光時關閉。
+	_write_param(&"grain", 0.0 if Settings.get_reduce_flashes() else profile.grain * LightQuality.post_effects())
 
 
 func _apply_display_options() -> void:

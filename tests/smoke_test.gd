@@ -1253,15 +1253,14 @@ func _test_lighting() -> void:
 	_check(is_equal_approx(level._fog.density, zones[follow].profile.fog_density) and level._fog.color.is_equal_approx(zones[follow].profile.fog_color), "fog follows the zone")
 	_check(is_equal_approx(LightKit.environment().glow_hdr_threshold, zones[follow].profile.glow_threshold), "glow follows the zone")
 
-	# 後製：調色、暗角、顆粒與色差跟著區段；畫在場景之上、介面之下。
+	# 後製：調色、暗角、顆粒跟著區段；畫在場景之上、介面之下。
 	var post: PostProcess = level._post
 	_check(post != null and post.is_active(), "post-processing is active")
 	var grade: LightingProfile = zones[follow].profile
-	# 顆粒與色差依光影品質縮放（中、低檔關閉），預期值要乘上目前品質的倍率，不能假設這台機器的設定是高檔。
+	# 顆粒依光影品質縮放（中、低檔關閉），預期值要乘上目前品質的倍率，不能假設這台機器的設定是高檔。
 	var effects := LightQuality.post_effects()
 	_check(is_equal_approx(post.parameter(&"vignette"), grade.vignette) and is_equal_approx(post.parameter(&"saturation"), grade.saturation)
-			and is_equal_approx(post.parameter(&"contrast"), grade.contrast) and is_equal_approx(post.parameter(&"grain"), grade.grain * effects)
-			and is_equal_approx(post.parameter(&"aberration"), grade.aberration * effects), "grade, vignette, grain and aberration follow the zone")
+			and is_equal_approx(post.parameter(&"contrast"), grade.contrast) and is_equal_approx(post.parameter(&"grain"), grade.grain * effects), "grade, vignette and grain follow the zone")
 	var shadow: Vector3 = post.parameter(&"shadow_tint")
 	_check(is_equal_approx(shadow.x, grade.shadow_tint.r) and is_equal_approx(shadow.z, grade.shadow_tint.b), "shadow tint follows the zone")
 	_check(post.layer < level.hud.layer and level.hud.layer < level._inventory.layer and level._inventory.layer < level._pause_menu.layer, "post-processing sits under the HUD and menus")
@@ -1355,13 +1354,13 @@ func _test_lighting() -> void:
 		elif dist < 150.0 and light.enabled:
 			near_on += 1 if light.visible else 0
 	_check(far_off > 0 and near_on > 0, "lights far from the camera are off and lights in view are on (%d off, %d on)" % [far_off, near_on])
-	# 品質降到低：上限立刻變小，後製顆粒與色差關閉；回到高後恢復。
+	# 品質降到低：上限立刻變小，後製顆粒關閉；回到高後恢復。
 	Settings.set_light_quality(LightQuality.Tier.LOW)
 	var low_counts := _count_scene_lights()
 	_check(low_counts[0] <= 8 and low_counts[1] <= 1, "low quality shrinks the light budget (%d lights, %d shadows)" % [low_counts[0], low_counts[1]])
 	await get_tree().process_frame
 	await get_tree().process_frame
-	_check(is_zero_approx(post.parameter(&"grain")) and is_zero_approx(post.parameter(&"aberration")), "low quality turns off grain and aberration")
+	_check(is_zero_approx(post.parameter(&"grain")), "low quality turns off grain")
 	Settings.set_light_quality(LightQuality.Tier.HIGH)
 	await get_tree().process_frame
 	await get_tree().process_frame

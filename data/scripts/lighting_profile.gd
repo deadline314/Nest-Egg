@@ -6,7 +6,7 @@ extends Resource
 ## 所有可插值的欄位。新增欄位時加在這裡，插值與驗證會自動涵蓋。
 const BLENDED: Array[StringName] = [
 	&"ambient_color", &"background_tint", &"fog_color", &"fog_density", &"glow_threshold", &"glow_intensity",
-	&"saturation", &"contrast", &"shadow_tint", &"highlight_tint", &"vignette", &"grain", &"aberration", &"character_floor", &"enemy_fill_scale", &"creature_floor", &"lamp_power", &"emissive_scale", &"lightning_rate", &"rim_color", &"rim_energy",
+	&"saturation", &"contrast", &"shadow_tint", &"highlight_tint", &"vignette", &"grain", &"character_floor", &"enemy_fill_scale", &"creature_floor", &"lamp_power", &"emissive_scale", &"lightning_rate", &"rim_color", &"rim_energy",
 ]
 
 ## 角色最低可讀亮度（0~1）：環境光再暗，角色補光後至少要有這個亮度。
@@ -75,8 +75,6 @@ const MAX_SPECIAL_GRAIN := 0.05
 @export_range(0.0, 0.3, 0.005) var grain: float = 0.0
 ## 這份設定為什麼需要顆粒（玩家當下處在什麼特殊情境）。grain 大於 0 時必填。
 @export var grain_reason: String = ""
-## 邊緣色差（螢幕寬度的比例，0 = 沒有）：只在畫面邊緣偏移紅藍通道。
-@export_range(0.0, 0.01, 0.0005) var aberration: float = 0.0
 
 
 ## 角色在這份設定下實際的亮度：環境光與補光底線取大者。
@@ -126,8 +124,8 @@ func validate() -> PackedStringArray:
 		problems.append("%s 的霓虹亮度不能是負的" % id)
 	if saturation < 0.0 or contrast <= 0.0:
 		problems.append("%s 的飽和度不能是負的、對比必須大於 0" % id)
-	if vignette < 0.0 or grain < 0.0 or aberration < 0.0:
-		problems.append("%s 的暗角、顆粒、色差不能是負的" % id)
+	if vignette < 0.0 or grain < 0.0:
+		problems.append("%s 的暗角、顆粒不能是負的" % id)
 	if grain > MAX_SPECIAL_GRAIN:
 		problems.append("%s 的顆粒 %.3f 超過特殊情境的上限 %.3f" % [id, grain, MAX_SPECIAL_GRAIN])
 	if grain > 0.0 and grain_reason.strip_edges().is_empty():

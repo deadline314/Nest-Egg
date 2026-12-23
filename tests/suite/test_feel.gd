@@ -877,6 +877,10 @@ func _test_screen_fx() -> void:
 	var level := await start_level(PropsSuite.level_data())
 	var post: PostProcess = level._post
 	if post != null and post.is_active():
+		var idle_split: Variant = post.parameter(&"pulse_aberration")  # 還沒有效果出現過時沒有值
+		check(idle_split == null or is_zero_approx(float(idle_split)), "no red and blue fringes around people while nothing happens")
+		for id: String in PostProcess.effects():
+			check(float(PostProcess.effects()[id].get("aberration", 0.0)) <= 0.005, "%s splits the colours only a little" % id)
 		EventBus.screen_pulse.emit(&"hurt")
 		check(post._pulse_amount > 0.0, "a screen effect is accepted")
 		post._update_pulse(0.016)

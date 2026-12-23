@@ -1,6 +1,6 @@
 class_name LightQuality
 extends RefCounted
-## 光影品質三檔（高／中／低）：光源預算、陰影、後製顆粒與色差、體積光、法線貼圖。
+## 光影品質三檔（高／中／低）：光源預算、陰影、後製顆粒、體積光、法線貼圖。
 ## 玩家在設定選單選擇，存在設定檔；各系統用這裡的查詢函式，不直接判斷檔位。
 
 enum Tier { LOW, MEDIUM, HIGH }
@@ -41,7 +41,7 @@ static func shadow_filter() -> Light2D.ShadowFilter:
 	return SETTINGS[tier()]["shadow_filter"]
 
 
-## 後製顆粒與色差的倍率（0 = 關閉）。
+## 後製顆粒的倍率（0 = 關閉）。
 static func post_effects() -> float:
 	return SETTINGS[tier()]["post_effects"]
 

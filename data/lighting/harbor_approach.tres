@@ -28,7 +28,6 @@ shadow_tint = Color(1.0,0.92,0.85,1)
 highlight_tint = Color(1.1,1.0,0.88,1)
 vignette = 0.35
 grain = 0.0
-aberration = 0.0025
 lamp_style = SubResource("LampStyle_1")
 neon_colors = PackedColorArray(1.0,0.70,0.30,1, 1.0,0.45,0.20,1)
 neon_energy = 0.55

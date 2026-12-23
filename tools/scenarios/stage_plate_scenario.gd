@@ -62,8 +62,8 @@ func _shoot(id: String, entry: Dictionary) -> void:
 	level.add_child(camera)
 	level.camera.position_smoothing_enabled = false
 	camera.make_current()
-	# 邊角壓暗與色差是整個畫面的效果，不能印在背景上。
-	for effect: StringName in [&"vignette", &"aberration", &"grain"]:
+	# 邊角壓暗與顆粒是整個畫面的效果，不能印在背景上。
+	for effect: StringName in [&"vignette", &"grain"]:
 		level._post._material.set_shader_parameter(effect, 0.0)
 	await wait(1.0)
 	var image := preload("res://tools/viewport_capture.gd").image(get_viewport())
