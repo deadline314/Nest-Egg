@@ -1064,6 +1064,13 @@ func _test_hiding_spot() -> void:
 	check(heard.count(HidingSpot.CURTAIN_SOUND) == 1, "slipping behind the curtain rustles the strips once (%s)" % [heard])
 	check(player.is_concealed() and player._visual.modulate.r < 0.7, "the hidden player's neon and light are dimmed")
 
+	# 蹲在凹室邊上：慢慢挪進來，腳不會露在簾子外（NE-594）。
+	player.global_position.x = spot.global_position.x + HidingSpot.EDGE_MARGIN + 1.0
+	await physics_frames(30)
+	check(player.global_position.x >= spot.global_position.x + HidingSpot.FRONT_REACH - 0.5, "crouching at the edge tucks the whole body behind the curtain (%.1f px in)" % (player.global_position.x - spot.global_position.x))
+	player.global_position.x = inside_x
+	await physics_frames(2)
+
 	# 還沒發現玩家的敵人從面前走過去：看不到、不進入戰鬥。
 	var enemy := level._spawn_reinforcement(load(GRUNT_PATH) as EnemyData, Vector2(inside_x + 90.0, floor_y))
 	if enemy == null:
@@ -2226,6 +2233,7 @@ func _test_unseen_challenge() -> void:
 		challenge_data.target = 1
 		challenge_data.reward_credits = 30
 		challenge_data.finish_cell_x = 20
+		challenge_data.start_cell_x = 1
 		challenge_data.goal = "測試"
 		challenge_data.localized_goals = {"en": "test", "ja": "テスト"}
 		var data := LevelData.new()
@@ -2243,13 +2251,26 @@ func _test_unseen_challenge() -> void:
 		var credits_before := Progression.credits
 		player.global_position += Vector2(0.0, -200.0)
 		if spotted:
-			enemy.raise_alert(player.global_position, 3.0)
+			var entry := player.global_position
+			enemy.raise_alert(entry, 60.0)
+			player.global_position = Vector2(8.0, entry.y)
+			await runner.get_tree().create_timer(AreaChallenge.WATCH_EVERY * 2.0).timeout
+			check(not challenge.failed, "being seen before leaving the entrance does not count")
+			player.global_position = entry
 		await runner.get_tree().create_timer(AreaChallenge.WATCH_EVERY * 2.0).timeout
 		# 終點在敵人頭上：玩家從上方越過，地面的敵人看不到（高度差超過視野）。
 		player.global_position = Vector2(21.0 * 16.0, player.global_position.y - 200.0)
 		await runner.get_tree().create_timer(AreaChallenge.WATCH_EVERY * 2.0).timeout
 		if spotted:
 			check(challenge.failed and not challenge.done and Progression.credits == credits_before, "being spotted fails the challenge and pays nothing")
+			player.global_position = Vector2(8.0, player.global_position.y)
+			await physics_frames(3)
+			check(challenge.failed, "going back while someone is still after her does not restart it")
+			enemy._alert_left = 0.0
+			enemy.fsm.transition(StringName(enemy.data.relaxed_states[0]))
+			await physics_frames(2)
+			check(not challenge.failed and not challenge.done, "shaking them off and going back to the entrance restarts it")
+			challenge.fail()
 			challenge.restore_state({"progress": 0, "done": false, "failed": false})
 			check(not challenge.failed and challenge.is_physics_processing(), "an earlier checkpoint resets a failed challenge")
 		else:
@@ -2384,6 +2405,12 @@ func _test_timed_challenge() -> void:
 			await physics_frames(3)
 			check(challenge.failed and not challenge.done and Progression.credits == credits_before and challenge._clock == null,
 					"running out of time fails the challenge, pays nothing and removes the clock")
+			player.global_position = Vector2(3.0 * 16.0, y)
+			await physics_frames(3)
+			player.global_position = Vector2(8.0 * 16.0, y)
+			await physics_frames(3)
+			check(not challenge.failed and challenge.time_left > 4.5, "walking back behind the start line starts a new run")
+			challenge.fail()
 			challenge.restore_state({"progress": 0, "done": false, "failed": false})
 			check(not challenge.failed and challenge.time_left < 0.0 and challenge.is_physics_processing(), "an earlier checkpoint resets the timer to not started")
 		await end_level(level)

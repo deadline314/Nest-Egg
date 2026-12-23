@@ -611,13 +611,13 @@ def write_data_files():
             'id = &"ch1_street_secret_wall"', 'display_name = "裂縫牆"', 'look = 3', 'hint = "牆上有裂縫，打破看看。"', 'max_health = 5',
             'size_tiles = Vector2i(1, 3)', 'color = Color(0.25, 0.27, 0.3, 1.0)', 'own_color = true']),
         'ch1_switch_a.tres': ('MechanismData', 'res://data/scripts/mechanism_data.gd', [
-            'id = &"ch1_switch_a"', 'kind = 2', 'display_name = "水閘開關 A"', 'hint = "{interact} 切換開關：閘 A"',
+            'id = &"ch1_switch_a"', 'kind = 2', 'display_name = "閘 A 的拉桿"', 'hint = "{interact} 拉動鐵門旁的拉桿"',
             'color = Color(0.35, 0.88, 1, 1)', 'channel = &"flood_a"']),
         'ch1_gate_a.tres': ('MechanismData', 'res://data/scripts/mechanism_data.gd', [
             'id = &"ch1_gate_a"', 'kind = 1', 'display_name = "閘 A"', 'hint = "開關就在閘門旁邊。"',
             'color = Color(0.35, 0.88, 1, 1)', 'channel = &"flood_a"', 'size_tiles = Vector2i(1, 13)']),
         'ch1_switch_b.tres': ('MechanismData', 'res://data/scripts/mechanism_data.gd', [
-            'id = &"ch1_switch_b"', 'kind = 2', 'display_name = "水閘開關 B"', 'hint = "{interact} 切換開關：閘 B"',
+            'id = &"ch1_switch_b"', 'kind = 2', 'display_name = "閘 B 的拉桿"', 'hint = "{interact} 拉動平台上的拉桿"',
             'color = Color(1, 0.76, 0.29, 1)', 'channel = &"flood_b"']),
         'ch1_gate_b.tres': ('MechanismData', 'res://data/scripts/mechanism_data.gd', [
             'id = &"ch1_gate_b"', 'kind = 1', 'display_name = "閘 B"', 'hint = "開關在高處的平台上。"',

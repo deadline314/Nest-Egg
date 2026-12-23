@@ -20,12 +20,13 @@ const BARE_THICKNESS := 2.2
 const MOUNT_LENGTH := 11.0
 const CABLE_COLOR := Color("1b2028")
 const CABLE_EDGE := Color("48525f")
+const CONDUIT_COLOR := Color("4a5361")
 ## 吊著時偶爾冒火花的間隔（秒）。
 const SPARK_EVERY := Vector2(0.6, 1.6)
 const ARC_EVERY := LiveWater.ARC_EVERY
 const SHOCK_HEIGHT := LiveWater.SHOCK_HEIGHT
 const LIVE_COLOR := LiveWater.LIVE_COLOR
-const HURTBOX_SIZE := Vector2(10.0, 22.0)
+const HURTBOX_WIDTH := 10.0
 const PROMPT_REACH := 150.0
 
 var _curve := PackedVector2Array()
@@ -74,10 +75,14 @@ func _ready() -> void:
 	health.died.connect(func(_info: DamageInfo) -> void: cut())
 	hurtbox = Hurtbox.new()
 	add_child(hurtbox)
-	hurtbox.setup(Combat.Team.ENEMY, health, HURTBOX_SIZE, Vector2(0.0, -_cable_bottom() - HURTBOX_SIZE.y * 0.5 + 6.0))
+	# 整條垂下來的電纜都打得斷，不用剛好打中斷口。
+	var low := _cable_bottom()
+	var high := maxf(low + 22.0, _mount_height() - MOUNT_LENGTH)
+	hurtbox.setup(Combat.Team.ENEMY, health, Vector2(HURTBOX_WIDTH, high - low), Vector2(0.0, -(high + low) * 0.5))
 	hurtbox.hit_material = &"metal"
 	water = LiveWater.new()
 	water.show_behind_parent = true
+	water.open_surface = true
 	add_child(water)
 	water.setup(data.water_width, data.damage, data.source_id)
 	var hint := data.hint_for(Story.language)
@@ -99,7 +104,12 @@ func _prompt_in_reach() -> bool:
 
 ## 電纜下端離水面多高（吊著時）。
 func _cable_bottom() -> float:
-	return maxf(_anchor_height - CABLE_MAX, minf(CLEAR_HEIGHT, _anchor_height - 24.0))
+	return minf(CLEAR_HEIGHT, _anchor_height - 24.0)
+
+
+## 吊點離地多高：天花板更高時，中間接一段固定的導管，電纜才不會縮在高處打不到。
+func _mount_height() -> float:
+	return minf(_anchor_height, _cable_bottom() + CABLE_MAX)
 
 
 func is_live() -> bool:
@@ -162,7 +172,10 @@ func _draw() -> void:
 	if data == null:
 		return
 	# 電纜：吊點固定，下端在吊著時輕輕晃，斷了之後落到水面並蜷在水裡。
-	var top := Vector2(0.0, -_anchor_height)
+	var top := Vector2(0.0, -_mount_height())
+	if _mount_height() < _anchor_height:
+		draw_line(Vector2(0.0, -_anchor_height), top, CONDUIT_COLOR, 2.0)
+		draw_line(Vector2(-0.8, -_anchor_height), top + Vector2(-0.8, 0.0), CABLE_EDGE, 0.5)
 	var start := top + Vector2(0.0, MOUNT_LENGTH)
 	var sway := 0.0 if Settings.get_reduce_ui_motion() else sin(_time * 1.7) * 2.0
 	var hanging_end := Vector2(sway, -_cable_bottom())
@@ -180,4 +193,8 @@ func _draw() -> void:
 	_bare[0] = end
 	_bare[1] = end + _curve[-2].direction_to(end) * BARE_LENGTH
 	GearArt.draw_cable(self, &"copper_cable", _bare, BARE_THICKNESS)
+	if state == State.HANGING:
+		# 斷口還帶電：一小團忽明忽暗的光，遠遠就看得出來。
+		var flicker := 0.5 if Settings.get_reduce_flashes() else 0.5 + 0.3 * sin(_time * 11.0) * sin(_time * 4.3)
+		draw_texture_rect(LightKit.soft_texture(), Rect2(end - Vector2(7.0, 5.0), Vector2(14.0, 14.0)), false, Color(LIVE_COLOR, flicker))
 	GearArt.draw(self, &"insulator", start, PI * 0.5)

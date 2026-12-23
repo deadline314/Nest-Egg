@@ -30,6 +30,7 @@ func run() -> void:
 	await _test_rooftop_combo_station()
 	await _test_loading_guard()
 	_test_ali_kitchen_revisit()
+	await _test_prop_actions_start_anywhere()
 	_test_ali_soup_healing()
 	_test_ledger_install()
 	_test_street_line()
@@ -353,6 +354,41 @@ func _test_guest_book_closing() -> void:
 	await end_level(level)
 	Story.auto_skip = auto
 	GameState.start_new_run(GameState.difficulties[1])
+
+
+## 看得到互動提示的每一個位置，都走得到演出要站的地方（NE-594：站在阿梨旁邊會出現「前方受阻」）。
+func _test_prop_actions_start_anywhere() -> void:
+	for id: String in ["ali_bowl_rack", "ch6_turn_diverter"]:
+		var spec := WorldPropAction.definition(id)
+		var level := await start_level(load(spec["level"]) as LevelData)
+		var npc: NpcActor
+		for node in runner.get_tree().get_nodes_in_group(NpcActor.GROUP):
+			if (node as NpcActor).data.resource_path == spec["source"]:
+				npc = node
+		var prop: PropNode
+		for node in runner.get_tree().get_nodes_in_group(PropNode.GROUP):
+			if String((node as PropNode).data.id) == spec["prop"]:
+				prop = node
+		check(npc != null and prop != null, "%s has its person or lever and its prop" % id)
+		if npc != null and prop != null:
+			var player := level.player
+			player.set_physics_process(false)
+			var station := prop.to_global(Vector2(spec["station"][0], spec["station"][1]))
+			var stood := 0
+			var blocked: Array[int] = []
+			for dx in range(-48, 49, 8):
+				var at := npc.global_position + Vector2(dx, -2.0)
+				if player.test_move(Transform2D(0.0, at), Vector2.ZERO) or not player.test_move(Transform2D(0.0, at), Vector2(0.0, 6.0)):
+					continue
+				player.global_position = at
+				player.move_and_collide(Vector2(0.0, 6.0))
+				stood += 1
+				if not WorldPropAction.route_clear(player, station):
+					blocked.append(dx)
+			check(stood >= 5 and blocked.is_empty(), "%s starts from every spot that shows the prompt (%d spots, blocked at %s)" % [id, stood, blocked])
+			player.global_position = npc.global_position + Vector2(0.0, 48.0)
+			check(not npc._prompt_available(), "%s gives no prompt from the floor below" % id)
+		await end_level(level)
 
 
 func _test_ali_kitchen_revisit() -> void:

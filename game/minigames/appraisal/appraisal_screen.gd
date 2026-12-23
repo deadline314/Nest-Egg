@@ -1226,6 +1226,8 @@ class _Stage:
 					label += " ✓"
 		var w := PixelText.width(label, PixelText.CELL)
 		var at := Vector2(clampf(rect.get_center().x - w * 0.5, 8.0, 632.0 - w), rect.position.y - 5.0)
+		if int(pick["kind"]) == Pick.PART:
+			at.y = minf(at.y, s.item_rect().position.y - 8.0)  # 疊在物品上看不清楚，放到物品上方
 		_shadowed_pixels(at, label, accent)
 		_draw_loupe_count()
 

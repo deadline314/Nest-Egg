@@ -946,7 +946,7 @@ requires_flag = &"watchdog_defeated"
 script = ExtResource("16_fvipl")
 id = &"puzzle_vault_lever"
 display_name = "儲物間開關"
-hint = "{interact} 打開下方儲物間閘門"
+hint = "{interact} 拉下這支拉桿"
 
 [sub_resource type="Resource" id="Resource_tqrmu"]
 script = ExtResource("16_fvipl")
@@ -998,8 +998,8 @@ layout_path = "res://data/levels/ch1_vault_map.json"
 [sub_resource type="Resource" id="Resource_h55ix"]
 script = ExtResource("16_fvipl")
 id = &"ch1_switch_a"
-display_name = "水閘開關 A"
-hint = "{interact} 切換開關：閘 A"
+display_name = "閘 A 的拉桿"
+hint = "{interact} 拉動鐵門旁的拉桿"
 
 [sub_resource type="Resource" id="Resource_ah6st"]
 script = ExtResource("3_sfgi7")
@@ -1017,8 +1017,8 @@ height = 68
 [sub_resource type="Resource" id="Resource_bmv26"]
 script = ExtResource("16_fvipl")
 id = &"ch1_switch_b"
-display_name = "水閘開關 B"
-hint = "{interact} 切換開關：閘 B"
+display_name = "閘 B 的拉桿"
+hint = "{interact} 拉動平台上的拉桿"
 
 [sub_resource type="Resource" id="Resource_6h5sk"]
 script = ExtResource("3_sfgi7")
@@ -6266,8 +6266,8 @@ digests = Dictionary[String, String]({
 "res://data/props/ch1_gate_watchdog.tres": "9bc0cf0025db0c16a54d24dce72b1cedc1d7280ad8a83b3d1f8bd6583673e05a",
 "res://data/props/ch1_secret_wall.tres": "3b3e843247318bbd1b03e2d32f9aa2bd382e56068c2cb1eb5347a5997c61875e",
 "res://data/props/ch1_street_secret_wall.tres": "0ff70dd7fec638ffe15979081cdb7342ed86575617f60ce28f9aa34837f4b59d",
-"res://data/props/ch1_switch_a.tres": "dbd31470329a6631056063082506c19cc6653f81844fcbbc5d3384d6a97a2ded",
-"res://data/props/ch1_switch_b.tres": "84d80c4e216d8e976e80d76e211f70e47eecca7ef7c87579dfe2930edf76e4ab",
+"res://data/props/ch1_switch_a.tres": "60e0ebbc9a3ae63ff77753f22b2e0d7d3b6438fc41caa5f5767d1e176d1d2dc0",
+"res://data/props/ch1_switch_b.tres": "05596b8443c900451b73cb0e2468d7ff27bbcce36d8a2672f5265c88ff1a4259",
 "res://data/props/ch1_training_area.tres": "f7003d5d715e181ef939c18f31fda4d2689f8bb18bc99a0c2c905b2c1e8519f5",
 "res://data/props/ch1_training_dash.tres": "224fa251611e31452fbc831132610eceb7086a057875058f862af6de0ffa1fd1",
 "res://data/props/ch1_training_dummy.tres": "45ce84b1f08fc53607481cb607a89609dffd8259a92a1f9a2e69d17504923519",
@@ -6299,7 +6299,7 @@ digests = Dictionary[String, String]({
 "res://data/props/gate_b.tres": "a395484433aef0d6355437da96a76329ec8e02f834b7a244a283d6593e489309",
 "res://data/props/gate_custodian.tres": "f323ba6437eefca4f09d8cdbbbef17776752d90c85d39a1c10acc6eaeb4c8a98",
 "res://data/props/glass_wall.tres": "79719bd8844dfaabca37fa85970c3c72e24bfd1b41b6ab999ff8e84980a6247b",
-"res://data/props/hiding_spot.tres": "0064f3f4566d04615cbca984f6c51797b9b856531e70e2cceb8e5ecbcde85c7c",
+"res://data/props/hiding_spot.tres": "eecc338535cc7cd5fccb13ed165c910649846f59757aeff9d4ef6e4fcfdd33e3",
 "res://data/props/latch_door.tres": "c3d9ade59bdcb217786e417454cb48d16a75db8f121d665f8dc8db9552367520",
 "res://data/props/lift.tres": "507685cf61aa02e6391a4a33f501448429ece90bd6aa3974ac970525575576e3",
 "res://data/props/lift_plaza.tres": "d069b907feeb7df99cf55e04a7e72cd61ac5b280f9e95f46a3423de9d7d15178",
@@ -6313,7 +6313,7 @@ digests = Dictionary[String, String]({
 "res://data/props/mezz_storeroom_lift.tres": "d43176586e84323b1e67c4fcf7159c46250314a106032f8a94aca07fbbc9eb5f",
 "res://data/props/power_switch.tres": "9fd1a552ffb107ac0a98dcd233977bae0224c461b775cd7f9670512ec76a4cd8",
 "res://data/props/puzzle_vault_gate.tres": "c0e4cf3527bd33a19168f705dfcf3582ebff8742ad5356d97fcdd9dad14dec59",
-"res://data/props/puzzle_vault_lever.tres": "0d8efa397b4424cad8c0c195da2e4be561dfd45ce8c6b7e98e6ec52cf4ad79c4",
+"res://data/props/puzzle_vault_lever.tres": "c7fa57badfa36945d0d056ce7f5afa0ab9c8c8bc54b52cd07bc214bbeb474e65",
 "res://data/props/recycle_curtain.tres": "0536626f4f6f0fb254244a9da9150755a5d2dac5e8dfa4705f91472e19415fa4",
 "res://data/props/steam_valve.tres": "f19a06fc3514643aa5c792c26e1a81d87fac74b6118e9699070031b53aa0ee5a",
 "res://data/props/suspended_crate.tres": "fe1269e2bd150339942105d4319b3055cb46569fd766f36aff24256c5d69589f",

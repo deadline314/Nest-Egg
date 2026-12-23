@@ -655,9 +655,9 @@
   "ja": "どの床が動くか、先に見ておこう。作業台のところだ。",
   "en": "Better see which part of the floor moves first. Over by the workbench."
  },
- "妳看，框框裡面的箱子等一下會被清掉。妳站在牌子外面就沒事。": {
-  "ja": "枠の中の箱は消される。凛は札の外にいれば平気。",
-  "en": "It'll wipe out the crate in the frame. You're fine if you stay outside the signs."
+ "妳看，燈照到的箱子等一下會被清掉。妳站在牌子外面就沒事。": {
+  "ja": "明かりが当たってる箱は消される。凛は札の外にいれば平気。",
+  "en": "It'll wipe out the crate in the light. You're fine if you stay outside the signs."
  },
  "箱子不見了。……地板還在。": {
   "ja": "箱が消えた。……床は残ってる。",

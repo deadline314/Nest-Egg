@@ -122,7 +122,7 @@
    ["ch4_t_sweep_unready_01","我還不知道哪一塊地板會動，先去工作臺那邊看清楚。","どの床が動くか、先に見ておこう。作業台のところだ。","Better see which part of the floor moves first. Over by the workbench.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch4_t_demo_sweep": [
-   ["ch4_t_demo_sweep_01","妳看，框框裡面的箱子等一下會被清掉。妳站在牌子外面就沒事。","枠の中の箱は消される。凛は札の外にいれば平気。","It'll wipe out the crate in the frame. You're fine if you stay outside the signs.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch4_t_demo_sweep_01","妳看，燈照到的箱子等一下會被清掉。妳站在牌子外面就沒事。","明かりが当たってる箱は消される。凛は札の外にいれば平気。","It'll wipe out the crate in the light. You're fine if you stay outside the signs.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch4_t_sweep_return": [
    ["ch4_t_sweep_return_01","箱子不見了。……地板還在。","箱が消えた。……床は残ってる。","The crate's gone. ...The floor's still here.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]

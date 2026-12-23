@@ -65,6 +65,13 @@ static func build(station: Node2D, kind_name: String) -> TrainingArt:
 	return art
 
 
+## 被打歪以後停在的角度（弧度）。
+var lean := 0.0:
+	set(value):
+		lean = value
+		rotation = lean + _sway
+
+
 ## 被打中：往受力方向晃一下再彈回來（direction＝-1 往左、1 往右）。
 func hit(direction: float) -> void:
 	if _sway_max <= 0.0:
@@ -106,7 +113,7 @@ func _process(delta: float) -> void:
 			_sway_speed = 0.0
 		else:
 			busy = true
-		rotation = _sway
+		rotation = lean + _sway
 	for i in _arms.size():
 		# 左手臂是鏡像的，角度反過來才是同一個動作。
 		var mirror := -1.0 if i == 0 else 1.0

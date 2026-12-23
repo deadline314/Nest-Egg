@@ -66,6 +66,8 @@ var awareness: NpcAwareness
 var _looking := false
 ## 依 NpcData 的出現條件目前是否在地圖上。
 var _present := true
+## 演出要走到旁邊動手的人物與機關：站在另一層樓不能開始（走不過去）。
+var _needs_same_floor := false
 var _local_available := true
 var _fade: Tween
 ## 正在走進來（NpcData.enter_from_x）：人物離站位還有多遠（像素）；0＝已經站定。
@@ -93,6 +95,7 @@ func _ready() -> void:
 		push_error("[NpcActor] 格 %s 的人物沒有指定 NpcData，已移除。" % [cell])
 		queue_free()
 		return
+	_needs_same_floor = WorldPropAction.acts_beside(data.resource_path)
 	for problem in data.validate():
 		push_error("[NpcActor] 格 %s：%s" % [cell, problem])
 	if data.talks.is_empty() and not data.bystander:
@@ -507,7 +510,8 @@ func preview_available() -> bool:
 
 func _prompt_available() -> bool:
 	return _present and _player_in_range and not _talking and not is_silent() and is_instance_valid(_prompt_player) and not _prompt_player.is_dead() \
-			and _prompt_player.state != Player.State.MOUNTED and not _prompt_player.is_on_phone() and not _prompt_player.pushing_cart
+			and _prompt_player.state != Player.State.MOUNTED and not _prompt_player.is_on_phone() and not _prompt_player.pushing_cart \
+			and (not _needs_same_floor or absf(_prompt_player.global_position.y - global_position.y) <= WorldPropAction.ROUTE_STEP + 1.0)
 
 
 ## 玩家主動按互動鍵能不能開始對話。戰鬥中不行，而且不佔用互動鍵：旁邊的拾取物與門照常可用。

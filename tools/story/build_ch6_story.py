@@ -83,7 +83,7 @@ def build_spec():
     source.add(GAUGE_READ, "6.01", (
         ("rin", "水都淹到第一格上面了。……泵房根本沒有在抽水。"),
     ), when=all_of(flag(WITNESS), negate(flag(GAUGE))), mode="animated",
-        completion=(set_flag(GAUGE),), cancel_on_skip=True)
+        completion=(set_flag(GAUGE),))
     source.add("ch6_t_yard_gauge_revisit", "6.01", (
         ("label", "水還在白線上面。要回去的話，出口在高架坡道下面。"),
     ), when=flag(GAUGE), mode="animated")

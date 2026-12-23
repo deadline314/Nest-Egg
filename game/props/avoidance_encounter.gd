@@ -11,6 +11,8 @@ const CARRY_SECONDS := 0.95
 const RETURN_SPEED := 86.0
 const GRAB_DISTANCE := 18.0
 const RECOVER_SECONDS := 0.55
+## 每撲空一次，回到位子上就多喘這麼久：彎著腰的時候可以從他旁邊過去。
+const BREATH_SECONDS := 0.45
 const ROPE_COLOR := Color("8f7452")
 const ROPE_SHADE := Color("2e241b")
 const ROPE_POINTS := 81
@@ -28,6 +30,7 @@ var _coat_sprite: Sprite2D
 var _hud: CanvasLayer
 var _copy: Label
 var _bar: BossBar
+var _shade: PanelContainer
 var _home := Vector2.ZERO
 var _retry := Vector2.ZERO
 var _first_home_x := 0.0
@@ -121,15 +124,15 @@ func _setup_hud() -> void:
 	dock.offset_top = 42.0
 	dock.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_hud.add_child(dock)
-	var shade := PanelContainer.new()
-	shade.add_theme_stylebox_override(&"panel", UiStyle.shade_box(-1.0, Vector4(14, 4, 14, 4)))
-	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	dock.add_child(shade)
+	_shade = PanelContainer.new()
+	_shade.add_theme_stylebox_override(&"panel", UiStyle.shade_box(-1.0, Vector4(14, 4, 14, 4)))
+	_shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	dock.add_child(_shade)
 	_copy = UiKit.label("", UiKit.FS_HEADING, UiStyle.color(&"ink"), HORIZONTAL_ALIGNMENT_CENTER)
-	shade.add_child(_copy)
-	_copy.draw.connect(func() -> void:
-		if phase == Phase.HELD:
-			KeyLegend.draw_key(_copy, &"interact"))
+	_shade.add_child(_copy)
+	# 那一句以按鍵開頭，按鍵畫成反白塊。
+	_copy.add_theme_font_override(&"font", KeyLegend.spaced_font())
+	_copy.draw.connect(func() -> void: KeyLegend.draw_key(_copy, &"interact"))
 	_hud.hide()
 
 
@@ -139,8 +142,12 @@ func _physics_process(delta: float) -> void:
 	_elapsed += delta
 	match phase:
 		Phase.WAITING:
+			if _elapsed < BREATH_SECONDS * exerted:
+				return
 			if _rider.global_position.x >= _active_x:
 				begin_tell()
+			elif _performer.pose != &"idle":
+				_performer.set_pose(&"idle")
 		Phase.TELL:
 			_warn_block()
 			if _elapsed >= float(_attempt["tell"]):
@@ -176,7 +183,7 @@ func begin_tell() -> void:
 	_performer.face(_incoming)
 	_performer.set_pose(&"idle")
 	_performer.play_gesture(StringName(_attempt["gesture"]), true)
-	set_phase(Phase.TELL, str(_attempt["kind"]))
+	set_phase(Phase.TELL)
 	Sfx.play(&"step_wet", -14.0)
 
 
@@ -188,7 +195,7 @@ func begin_commit() -> void:
 		_performer.set_pose(&"run")
 	else:
 		_performer.set_pose(&"idle")
-	set_phase(Phase.COMMIT, str(_attempt["kind"]))
+	set_phase(Phase.COMMIT)
 	Sfx.play(&"step_wet", -9.0)
 
 
@@ -227,7 +234,7 @@ func begin_hold() -> void:
 	_performer.release_gesture()
 	_performer.set_pose(&"idle")
 	_performer.play_gesture(&"both_hands", true)
-	set_phase(Phase.HELD, "held")
+	set_phase(Phase.HELD)
 
 
 func step_escape(delta: float) -> void:
@@ -248,7 +255,7 @@ func step_escape(delta: float) -> void:
 		_origin_x = _performer.position.x
 		_performer.face(-1)
 		_performer.set_pose(&"walk")
-		set_phase(Phase.CARRIED, "carried")
+		set_phase(Phase.CARRIED)
 
 
 func step_carry() -> void:
@@ -259,7 +266,7 @@ func step_carry() -> void:
 		_rider.set_avoidance_held(false)
 		_performer.release_gesture()
 		_performer.face(1)
-		set_phase(Phase.REST, "rest")
+		set_phase(Phase.REST)
 
 
 func spend() -> void:
@@ -267,23 +274,22 @@ func spend() -> void:
 	if exerted >= _spec.actions.size():
 		_performer.face(1)
 		_performer.set_pose(&"walk")
-		set_phase(Phase.LEAVING, "leaving")
+		set_phase(Phase.LEAVING)
 		return
 	if exerted == 2:
 		_home.x = _first_home_x + _phase_shift
-	begin_recovery("second" if exerted == 2 else "evaded")
+	begin_recovery()
 
 
-func begin_recovery(key := "evaded") -> void:
+func begin_recovery() -> void:
 	_performer.face(1 if _performer.position.x < _home.x else -1)
 	_performer.set_pose(&"walk")
-	set_phase(Phase.RECOVER, key)
+	set_phase(Phase.RECOVER)
 
 
 func reset_wait() -> void:
-	_performer.set_pose(&"idle")
-	set_phase(Phase.WAITING, "start")
-	_hud.visible = exerted > 0
+	_performer.set_pose(&"stoop" if exerted > 0 else &"idle")
+	set_phase(Phase.WAITING)
 
 
 func retire() -> void:
@@ -319,16 +325,17 @@ func _sync_coat_fold() -> void:
 		_coat_sprite.position.y = fold * _coat_sprite.scale.y
 
 
-func set_phase(next: Phase, key: String) -> void:
+## 他要做什麼、累不累都從動作看得出來；只有被抓住時才寫字，說怎麼掙脫。
+func set_phase(next: Phase) -> void:
 	phase = next
 	_elapsed = 0.0
 	_hud.show()
 	if not _bar.is_open():
 		_bar.open(_spec.copy_for("meter", Story.language))
 	_bar.set_ratio(1.0 - float(exerted) / _spec.actions.size())
-	# 抓住時那一句以按鍵開頭，按鍵畫成反白塊；其餘是純文字。
-	_copy.add_theme_font_override(&"font", KeyLegend.spaced_font() if phase == Phase.HELD else UiKit.font())
-	_copy.text = _spec.copy_for(key, Story.language).replace("{interact}", InputBindings.primary_label(&"interact"))
+	_shade.visible = phase == Phase.HELD
+	if _shade.visible:
+		_copy.text = _spec.copy_for("held", Story.language).replace("{interact}", InputBindings.primary_label(&"interact"))
 	queue_redraw()
 
 

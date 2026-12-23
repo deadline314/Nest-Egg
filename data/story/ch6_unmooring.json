@@ -1475,7 +1475,6 @@
      "value": true
     }
    ],
-   "cancel_on_skip": true,
    "completion_policy": "main_terminal_results_v1"
   },
   "ch6_t_yard_gauge_revisit": {

@@ -9,6 +9,7 @@ kind = 1
 target = 1
 reward_credits = 50
 finish_cell_x = 73
+start_cell_x = 13
 goal = "不被發現，從上方走道走到吊著的貨箱上方"
 localized_goals = Dictionary[String, String]({
 "en": "Reach the hanging crate along the upper walkway without being spotted",

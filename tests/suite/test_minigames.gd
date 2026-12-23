@@ -9,7 +9,7 @@ const DATA := "res://data/minigames/ch2_pawnshop_appraisal.tres"
 func run() -> void:
 	_test_shipped_data()
 	_test_validation_names_the_field()
-	_test_offered()
+	await _test_offered()
 	await _test_full_round()
 	await _test_leave_writes_nothing()
 	await _test_missing_texture()
@@ -54,6 +54,21 @@ func _test_offered() -> void:
 	check(not station.is_offered(), "the counter is closed before the morning settlement")
 	GameState.set_flag(&"ch2_morning_settled", true, false)
 	check(station.is_offered(), "the counter opens after the settlement")
+	runner.add_child(station)
+	var bubbles := _OpenBubbles.new()
+	var skipping := Story.auto_skip
+	Story.auto_skip = false
+	runner.add_child(bubbles)
+	Story.set_bubble_host(bubbles)
+	station.start()
+	await runner.get_tree().process_frame
+	check(bubbles.is_busy() and station._starting, "Old K's hand-over plays before the counter opens")
+	station.start()
+	await runner.get_tree().process_frame
+	check(not bubbles.is_busy() and not station._starting, "pressing again cuts the hand-over short")
+	check(not is_instance_valid(station._screen), "the counter does not open by itself when nobody stands at it")
+	bubbles.free()
+	Story.auto_skip = skipping
 	GameState.set_flag(&"ch2_gate_checked", true, false)
 	check(not station.is_offered(), "the counter closes once the story moves on to the gate")
 	GameState.set_flag(&"ch2_gate_checked", false, false)
@@ -153,3 +168,11 @@ func _test_dev_jump_list() -> void:
 			var pattern := BossPattern.load_for(&"watchdog")
 			check(float(fight["approach_tiles"]) * BossJump.TILE > pattern.leash_length + pattern.leash_front,
 					"the watchdog shortcut starts outside the chain's reach")
+
+
+## 這裡沒有地圖上的人物：氣泡照樣排進來，不改走通訊。
+class _OpenBubbles:
+	extends MapBubbles
+
+	func can_show_all(_lines: Array[Dictionary]) -> bool:
+		return true

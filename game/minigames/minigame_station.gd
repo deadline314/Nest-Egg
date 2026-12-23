@@ -71,7 +71,7 @@ func preview_available() -> bool:
 
 
 func interaction_available() -> bool:
-	if not is_offered() or is_instance_valid(_screen) or _starting:
+	if not is_offered() or is_instance_valid(_screen):
 		return false
 	var player := _player_ref.get_player(get_tree())
 	if player == null or player.is_dead() or player.state == Player.State.MOUNTED or player.is_on_phone():
@@ -87,15 +87,17 @@ func _physics_process(_delta: float) -> void:
 		start()
 
 
-## 玩家按下互動：先播開始前的劇情（只播一次），播完還開放才打開畫面。
+## 玩家按下互動：先播開始前的劇情（只播一次），播完人還在旁邊才打開畫面；播的時候再按一次就直接開始。
 func start() -> void:
 	if _starting:
+		Story.drop_bubbles([String(data.intro_scene)])
 		return
 	_starting = true
 	if data.intro_scene != &"":
 		await Story.play_and_wait(data.intro_scene)
 	_starting = false
-	if is_instance_valid(self) and is_offered():
+	# 聽到一半走開了就不打開，回來再按一次。
+	if is_instance_valid(self) and interaction_available():
 		open()
 
 

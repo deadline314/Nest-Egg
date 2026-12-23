@@ -1090,6 +1090,12 @@ func set_bubble_host(host: MapBubbles) -> void:
 				reset_active_presentation(), CONNECT_ONE_SHOT)
 
 
+## 玩家不想聽完：收掉這幾個場景的氣泡，等它們的人立刻往下走。
+func drop_bubbles(ids: Array) -> void:
+	if is_instance_valid(_bubble_host):
+		_bubble_host.drop(ids)
+
+
 ## Story precedes item/progression autoload readiness. Bind once on the first
 ## real host, after all owners exist, rather than querying during silent install.
 func _bind_bubble_facts() -> void:

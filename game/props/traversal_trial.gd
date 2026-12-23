@@ -3,6 +3,8 @@ extends Node
 ## conversation still goes through the existing authenticated Main result owner.
 
 const Data := preload("res://data/scripts/traversal_trial_data.gd")
+## 超時那句話顯示多久。
+const EXPIRED_SECONDS := 4.0
 enum Phase { IDLE, ARMED, RUNNING, ARRIVED, EXPIRED }
 
 var _phase := Phase.IDLE
@@ -32,7 +34,7 @@ func configure(spec: Data, layout: LevelLayout, player: Player, sources: Diction
 		var strings: Variant = raw.get(language)
 		if not strings is Dictionary:
 			return false
-		for key in ["armed", "running", "arrived", "expired"]:
+		for key in ["running", "expired"]:
 			var line: Variant = strings.get(key)
 			if not line is String or line.is_empty() or line.length() > 140 or (key == "running" and line.count("{seconds}") != 1):
 				return false
@@ -62,7 +64,7 @@ func _arm(scene: StringName) -> void:
 	_time_left = _data.guided_seconds if scene == _data.guided_scene else _data.normal_seconds
 	_visible_seconds = -1
 	_arrival.set_local_available(false)
-	_show("armed")
+	_label.hide()
 	set_physics_process(true)
 
 
@@ -83,13 +85,16 @@ func _physics_process(delta: float) -> void:
 	if _player.is_on_floor() and absf(feet.x - target.x) <= _tile * 1.25 and absf(feet.y - target.y) <= 4.0:
 		_phase = Phase.ARRIVED
 		_arrival.set_local_available(true)
-		_show("arrived")
+		_label.hide()
 		set_physics_process(false)
 		return
 	_time_left = maxf(0.0, _time_left - delta)
 	if _time_left <= 0.0:
 		_phase = Phase.EXPIRED
 		_show("expired")
+		get_tree().create_timer(EXPIRED_SECONDS).timeout.connect(func() -> void:
+			if _phase == Phase.EXPIRED:
+				_label.hide())
 		set_physics_process(false)
 		return
 	var seconds := ceili(_time_left)

@@ -117,7 +117,7 @@ func _on_sweep_committed(id: StringName, value: Variant) -> void:
 	if _body_art != null:
 		_body_art.hide()
 	_rim.hide()
-	# Keep a faint mark where a solid object used to stand.
+	# 箱子站過的地方留下壓痕和碎屑。
 	show()
 	queue_redraw()
 
@@ -244,7 +244,7 @@ func _draw() -> void:
 		return
 	var rect := Rect2(Vector2(-size_px.x * 0.5, -size_px.y), size_px)
 	if _sweep_finished:
-		draw_rect(rect, Color(0.68, 0.72, 0.77, 0.24), false, 1.0)
+		_draw_swept_floor(rect)
 		return
 	if is_broken:
 		_draw_stub()
@@ -478,6 +478,16 @@ func _draw_blocks() -> void:
 
 
 ## 打破後的牆：參差的斷面（地上一截，接天花板的牆上面也垂下一截），用牆的材質畫，斷開的那一緣一條較亮的線（新斷面）。
+## 箱子被清走以後的地面：擋住灰塵的那一塊顏色比較深，兩側有拖過的刮痕和幾片碎木。
+func _draw_swept_floor(rect: Rect2) -> void:
+	draw_texture_rect(LightKit.soft_texture(), Rect2(rect.position.x - 3.0, rect.end.y - 1.6, rect.size.x + 6.0, 3.4), false, Color(0.02, 0.02, 0.03, 0.6))
+	for i in 6:
+		var x := rect.position.x + rect.size.x * fposmod(0.13 + i * 0.618, 1.0)
+		var size := 1.2 + float(i % 3) * 0.7
+		var tilt := 0.35 * (1.0 if i % 2 == 0 else -1.0)
+		draw_line(Vector2(x, rect.end.y - 0.7), Vector2(x + size * 1.6, rect.end.y - 0.7 - tilt), data.color.darkened(0.15 + 0.1 * float(i % 3)), 1.0)
+
+
 func _draw_stub() -> void:
 	if _look == null:
 		return

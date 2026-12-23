@@ -241,7 +241,7 @@ def _sweep_demo(source, dispatch):
     source.add("ch4_t_demo_sweep", "08", steps=(
         sfx("telegraph", -12),
         wait(1.2),
-        say("lamp", "妳看，框框裡面的箱子等一下會被清掉。妳站在牌子外面就沒事。"),
+        say("lamp", "妳看，燈照到的箱子等一下會被清掉。妳站在牌子外面就沒事。"),
     ), when=all_of(flag(FLOOR), negate(flag(SWEEP))), mode="animated", completion=(set_flag(SWEEP),))
     source.add("ch4_t_sweep_return", "08", (
         ("rin", "箱子不見了。……地板還在。"),

@@ -8,6 +8,10 @@ extends Node2D
 const GROUP := &"hiding_spots"
 ## 腳要在凹室裡面多深才算藏好（像素，左右各留這麼多）。
 const EDGE_MARGIN := 4.0
+## 蹲著的人身後的腳和身前的腳各伸出多遠；蹲在凹室邊上時慢慢挪進來，腳才不會露在簾子外。
+const BACK_REACH := 26.0
+const FRONT_REACH := 15.0
+const TUCK_SPEED := 45.0
 ## 腳底離地面多近才算蹲在地上。
 const FLOOR_BAND := 4.0
 const STRIP_WIDTH := 5.0
@@ -128,6 +132,11 @@ func _physics_process(delta: float) -> void:
 		# BG-134：鑽進、鑽出條簾各一聲塑膠條摩擦，進去比出來大一點。
 		Sfx.play(CURTAIN_SOUND, ENTER_DB if hidden else EXIT_DB, 0.08)
 	_hidden = hidden
+	if hidden and is_zero_approx(player.velocity.x):
+		var left := BACK_REACH if player.facing > 0 else FRONT_REACH
+		var right := FRONT_REACH if player.facing > 0 else BACK_REACH
+		var inside := clampf(player.global_position.x, global_position.x + left, global_position.x + width - right)
+		player.global_position.x = move_toward(player.global_position.x, inside, TUCK_SPEED * delta)
 	# 人穿過簾子時條簾跟著晃；「減少介面動態」時不晃。
 	if player != null and not Settings.get_reduce_ui_motion():
 		var at := player.global_position - global_position

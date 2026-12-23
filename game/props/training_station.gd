@@ -8,8 +8,12 @@ const TRAINER_COOLDOWN := 1.6
 const TRAINER_DAMAGE := 1
 const TRAINER_KNOCKBACK := Vector2(150, -60)
 const POLL_INTERVAL := 0.25
+## 按住跳時腳底最高離站點多少像素（跳躍高度約 54）。
+const JUMP_OVER := 60.0
 const ACTIVE_COLOR := Color(1.0, 0.62, 0.2)
 const IDLE_COLOR := Color(0.45, 0.5, 0.58)
+## 重擊把木樁打歪多少（弧度）。
+const COMBO_LEAN := 0.1
 const DONE_COLOR := Color(0.35, 0.85, 0.55)
 ## TrainingData.Kind → data/environment/training_art.json 的鍵（REACH 是地上的站位標記，沒有器材圖）。
 const ART_KEYS := {
@@ -85,6 +89,11 @@ func is_active() -> bool:
 	return _active
 
 
+## 練連擊的木樁：被重擊打歪就停在那個角度，練完還可以繼續打。
+func _is_combo_dummy() -> bool:
+	return data.minimum_combo_stagger > 0
+
+
 func is_done() -> bool:
 	return _done
 
@@ -98,7 +107,9 @@ func _refresh() -> void:
 			_prompt.text = prompt
 	_prompt.enabled = _active
 	if _hurtbox != null:
-		_hurtbox.enabled = _active
+		_hurtbox.enabled = _active or (_done and _is_combo_dummy())
+	if _done and _is_combo_dummy() and _art != null and _art.lean == 0.0:
+		_art.lean = COMBO_LEAN
 	queue_redraw()
 
 
@@ -120,7 +131,8 @@ func _physics_process(delta: float) -> void:
 	var offset := player.global_position - global_position
 	match data.kind:
 		TrainingData.Kind.REACH:
-			if absf(offset.x) <= data.reach.x and absf(offset.y) <= data.reach.y:
+			# 從上面跳過去也算到了：按住跳會整個飛過搬貨台，不能要人回頭再站一次。
+			if absf(offset.x) <= data.reach.x and offset.y <= data.reach.y and offset.y >= -maxf(data.reach.y, JUMP_OVER):
 				_complete()
 		TrainingData.Kind.DASH_LINE:
 			var side := signi(int(offset.x))
@@ -201,12 +213,15 @@ func publish_failure() -> void:
 
 func _on_hit(info: DamageInfo) -> void:
 	_health.heal(_health.max_health)
-	if not _active:
-		return
 	_flash = 0.2
 	if _art != null:
-		_art.hit(info.knockback.x if info.knockback.x != 0.0 else global_position.x - info.origin.x)
+		var push := info.knockback.x if info.knockback.x != 0.0 else global_position.x - info.origin.x
+		_art.hit(push)
+		if _is_combo_dummy() and info.stagger >= data.minimum_combo_stagger:
+			_art.lean = COMBO_LEAN * signf(push)
 	queue_redraw()
+	if not _active:
+		return
 	var wanted_projectile := data.kind == TrainingData.Kind.TARGET
 	if info.is_projectile != wanted_projectile:
 		return
@@ -237,7 +252,7 @@ func publish_completion() -> void:
 	Sfx.play(&"ui_confirm", -8.0)
 	_prompt.enabled = false
 	if _hurtbox != null:
-		_hurtbox.enabled = false
+		_hurtbox.enabled = _is_combo_dummy()
 	if data.done_scene != &"":
 		Story.play(data.done_scene)
 	completed.emit(self)

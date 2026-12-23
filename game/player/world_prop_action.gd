@@ -21,7 +21,13 @@ extends RefCounted
 const TABLE := "res://data/cutscene/world_prop_actions.json"
 const CONTACT_TOLERANCE := 0.25
 const MAX_APPROACH := 64.0
+## 從提示範圍的任何一點都要走得到站位：交談範圍兩側各 48，站位最多離人物 86（在阿梨家洗碗）。
+const ROUTE_REACH := 144.0
+## 站位和玩家差一階（矮平台、箱子）時，走過去的路上順便上下這一階。
+const ROUTE_STEP := 16.0
+const EDGE_STAND := 8.0
 const APPROACH_SPEED := 28.0
+const APPROACH_MAX_SECONDS := 2.4
 const HAUL_SPEED := 40.0
 const MAX_HAUL := 192.0
 const MAX_LEAN := 1.1
@@ -76,6 +82,15 @@ static func definition(id: String) -> Dictionary:
 			_table = parsed
 	var value: Variant = _table.get(id, {})
 	return value if value is Dictionary else {}
+
+
+## 這個人物（或擺設）的演出要不要走到他旁邊動手：要的話，站在另一層樓就不能開始。
+static func acts_beside(source_path: String) -> bool:
+	definition("")
+	for id: String in _table:
+		if _table[id] is Dictionary and _table[id].get("source") == source_path:
+			return true
+	return false
 
 
 static func is_presentation_only(id: String) -> bool:
@@ -288,13 +303,18 @@ func _frame_camera(player: Player, subject_x: float) -> void:
 
 ## Static preflight, once per action. Never move the paused body through a wall or gap.
 ## from：從哪裡走過去，沒給就是玩家現在的位置；reach：最遠多少。
-static func route_clear(player: Player, station: Vector2, from := Vector2.INF, reach := MAX_APPROACH) -> bool:
+## 只有牆會擋路：單向平台平常就能從底下和前面走過去。每一步腳下要有地（起點或站位的高度）。
+static func route_clear(player: Player, station: Vector2, from := Vector2.INF, reach := ROUTE_REACH) -> bool:
 	if from == Vector2.INF:
 		from = player.global_position
-	if not station.is_finite() or absf(station.y - from.y) > 1.0 or absf(station.x - from.x) > reach:
+	if not station.is_finite() or absf(station.y - from.y) > ROUTE_STEP + 1.0 or absf(station.x - from.x) > reach:
 		return false
 	var motion := Vector2(station.x - from.x, 0.0)
-	if player.test_move(Transform2D(player.global_rotation, from), motion, null, 0.001, false):
+	var mask := player.collision_mask
+	player.collision_mask = mask & ~Layers.PLATFORM
+	var walled := player.test_move(Transform2D(player.global_rotation, Vector2(from.x, minf(from.y, station.y))), motion, null, 0.001, false)
+	player.collision_mask = mask
+	if walled:
 		return false
 	var space := player.get_world_2d().direct_space_state
 	var samples := maxi(1, ceili(absf(motion.x) / 4.0))
@@ -302,13 +322,22 @@ static func route_clear(player: Player, station: Vector2, from := Vector2.INF, r
 	query.collision_mask = Layers.SOLID
 	query.exclude = [player.get_rid()]
 	for i in samples + 1:
-		var foot := from + motion * (float(i) / samples)
-		query.from = foot + Vector2(0, -0.5)
-		query.to = foot + Vector2(0, 1.0)
-		var hit := space.intersect_ray(query)
-		if hit.is_empty() or (hit["normal"] as Vector2).y > -0.9 or absf((hit["position"] as Vector2).y - station.y) > 1.0:
+		var x := from.x + motion.x * (float(i) / samples)
+		if i < samples and absf(x - from.x) < EDGE_STAND:
+			continue  # 站在平台邊緣時腳的中心可以懸空；起點有沒有站穩由呼叫的人檢查
+		var supported := _floor_at(space, query, Vector2(x, station.y))
+		if not supported and i < samples:
+			supported = _floor_at(space, query, Vector2(x, from.y))
+		if not supported:
 			return false
 	return true
+
+
+static func _floor_at(space: PhysicsDirectSpaceState2D, query: PhysicsRayQueryParameters2D, foot: Vector2) -> bool:
+	query.from = foot + Vector2(0, -0.5)
+	query.to = foot + Vector2(0, 1.0)
+	var hit := space.intersect_ray(query)
+	return not hit.is_empty() and (hit["normal"] as Vector2).y <= -0.9 and absf((hit["position"] as Vector2).y - foot.y) <= 1.0
 
 
 func before_frame(input: RigInput, delta: float) -> void:
@@ -471,7 +500,7 @@ func _enter_phase() -> void:
 			source.present_pose(StringName(_spec["pose"]))
 	_elapsed = 0.0
 	_phase_started = false
-	_duration = maxf(0.1, absf(_station.x - _start_position.x) / APPROACH_SPEED * 1.5) if phase == "approach" else float(_sequence[_index]["time"])
+	_duration = clampf(absf(_station.x - _start_position.x) / APPROACH_SPEED * 1.5, 0.1, APPROACH_MAX_SECONDS) if phase == "approach" else float(_sequence[_index]["time"])
 
 
 func _play_place_cue(key: String, fallback: StringName = &"", fallback_db := 0.0) -> void:

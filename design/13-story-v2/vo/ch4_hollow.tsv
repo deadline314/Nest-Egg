@@ -51,7 +51,7 @@ CH4-0049	ch4_t_survey_floor_02	lamp	對話	ch4_t_survey_floor	舊廠裝卸帶，
 CH4-0050	ch4_t_survey_floor_03	rin	對話	ch4_t_survey_floor	舊廠裝卸帶，凜在認地面；燈在耳機裡提醒前面有機器。	平靜	2	一般	一般	陳述		推定	這張桌子旁邊掃不到，可以躲。
 CH4-0051	ch4_t_workbench_return_01	rin	過場	ch4_t_workbench_return	舊廠裝卸帶，凜自言自語。	平靜	2	一般	一般	陳述		推定	從維修道可以走回外面。
 CH4-0052	ch4_t_sweep_unready_01	rin	過場	ch4_t_sweep_unready	舊廠裝卸帶，凜試清掃裝置；燈在耳機裡說明。	平靜	2	一般	一般	陳述		推定	我還不知道哪一塊地板會動，先去工作臺那邊看清楚。
-CH4-0053	ch4_t_demo_sweep_01	lamp	過場	ch4_t_demo_sweep	燈在耳機裡說明清掃線，認真。	平靜	2	一般	一般	陳述		推定	妳看，框框裡面的箱子等一下會被清掉。妳站在牌子外面就沒事。
+CH4-0053	ch4_t_demo_sweep_01	lamp	過場	ch4_t_demo_sweep	燈在耳機裡說明清掃線，認真。	平靜	2	一般	一般	陳述		推定	妳看，燈照到的箱子等一下會被清掉。妳站在牌子外面就沒事。
 CH4-0054	ch4_t_sweep_return_01	rin	過場	ch4_t_sweep_return	舊廠裝卸帶，凜試清掃裝置；燈在耳機裡說明。	平靜	2	一般	一般	陳述		推定	箱子不見了。……地板還在。
 CH4-0055	ch4_railgun_pickup_01	rin	氣泡	ch4_railgun_pickup	清理線安全臺，凜看到清理隊的磁軌槍，自言自語，語氣冷。	平靜	2	一般	一般	陳述		推定	這把連牆都打得穿。
 CH4-0056	ch4_t_safety_instruction_01	廠內廣播	過場	ch4_t_safety_instruction	清理線安全臺。廠內廣播是清理隊長裁的聲音：簡短、不帶情緒的程序用語。鷺說她從高處看；凜等著。	冷淡	2	一般	一般	陳述		推定	這一班的原帳要留在辦公室。所有人退到黃線外，清理程序已經開始。

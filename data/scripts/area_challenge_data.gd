@@ -6,9 +6,9 @@ extends Resource
 enum Kind {
 	## 用玩家觸發的環境機關（落下的貨箱、通電的積水……）擊倒 target 名敵人。
 	ENVIRONMENT_KILLS,
-	## 走到 finish_cell_x 那一格之前，finish 線附近的敵人沒有一個發現玩家（NE-411）。被發現就算失敗，回檢查點可以重來。
+	## 走到 finish_cell_x 那一格之前，finish 線附近的敵人沒有一個發現玩家（NE-411）。從 start_cell_x 開始算；被發現就算失敗，甩開他們退回起點外面可以重來。
 	UNSEEN_PASS,
-	## 越過 start_cell_x 開始計時，time_limit 秒內走到 finish_cell_x（NE-418）。時間到就算失敗，回檢查點可以重來。
+	## 越過 start_cell_x 開始計時，time_limit 秒內走到 finish_cell_x（NE-418）。時間到就算失敗，退回起點外面可以重來。
 	TIMED_REACH,
 }
 
@@ -18,7 +18,7 @@ enum Kind {
 @export_range(1, 500) var reward_credits: int = 30
 ## UNSEEN_PASS、TIMED_REACH 的終點格（整個區域的 x）；UNSEEN_PASS 只看終點右邊 WATCH_MARGIN 以內的敵人。
 @export var finish_cell_x: int = -1
-## TIMED_REACH：越過這一格開始計時（-1＝提示出現時就開始），以及限時幾秒。
+## 越過這一格才開始算（-1＝限時的在提示出現時開始，不被發現的一進區域就開始）；限時幾秒只用在 TIMED_REACH。
 @export var start_cell_x: int = -1
 @export_range(5.0, 600.0, 0.5) var time_limit: float = 30.0
 ## 一句講清楚要做什麼（中文）；其他語言寫在 localized_goals（"ja"、"en"）。
