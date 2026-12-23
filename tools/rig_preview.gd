@@ -242,7 +242,7 @@ func _ready() -> void:
 	elif _npc:
 		var npc_poses: Array = NPC_POSES.slice(_npc_page * 4, _npc_page * 4 + 4) if _npc_page >= 0 else NPC_POSES
 		for i in npc_poses.size():
-			var x := 80 + i * 160 if _npc_page >= 0 else 50 + i * 80
+			var x := 80 + i * 160 if _npc_page >= 0 else 32 + i * 78  # 最後一格的手會往前伸
 			_spawn(_chars[0], "", Vector2(x, 330), npc_poses[i], _zoom if _zoom != 6.5 else 2.2)
 	elif _cloth:
 		for i in CLOTH_POSES.size():
@@ -261,7 +261,7 @@ func _ready() -> void:
 	else:
 		for row in mini(_chars.size(), 2):
 			for i in SHEET_POSES.size():
-				var pos := Vector2(70 + (i % 4) * 140, 160 + (i / 4) * 175) if _chars.size() == 1 else Vector2(40 + i * 80, 160 + row * 180)
+				var pos := Vector2(70 + (i % 4) * 140, 160 + (i / 4) * 175) if _chars.size() == 1 else Vector2(26 + i * 66 if i < 7 else 540, 160 + row * 180)  # 躺平的那格比較寬
 				_spawn(_chars[row], str(SHEET_WEAPONS.get(_chars[row], "")), pos, SHEET_POSES[i], _zoom if _zoom != 6.5 else 2.0)
 	for spot: Array in [[Vector2(160, 40), Palette.CYAN], [Vector2(480, 40), Color("ff2e88")], [Vector2(320, 220), Palette.WARM_LIGHT]]:
 		var light := LightKit.create_point_light(Color("f0f4ff") if _bright else spot[1], 900.0 if _bright else 340.0, 0.75 if _bright else 0.7)
