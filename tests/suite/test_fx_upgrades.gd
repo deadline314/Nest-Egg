@@ -227,8 +227,7 @@ func _test_projectile_trails() -> void:
 	check(bullet != null and bullet._streak == 0.0, "a fresh bullet starts without a streak")
 	await physics_frames(1)
 	check(bullet._streak <= bullet.global_position.distance_to(from) + 0.01, "the streak never reaches behind the muzzle (%.1f)" % bullet._streak)
-	await physics_frames(4)
-	var full := bullet._streak
+	var full := await _grown_streak(bullet)
 	check(full > 8.0 and full <= rifle.trail_distance, "a fast bullet is a streak within its limit (%.1f)" % full)
 	Engine.time_scale = 0.2
 	await physics_frames(2)
@@ -236,14 +235,27 @@ func _test_projectile_trails() -> void:
 	Engine.time_scale = 1.0
 	bullet.deactivate()
 	var slow := ProjectilePool.spawn(load("res://data/projectiles/grunt_shot.tres") as ProjectileSpec, from, Vector2.RIGHT, Combat.Team.ENEMY)
-	await physics_frames(5)
-	check(slow._streak < full * 0.5, "a slow enemy round is shorter than the player's bullet (%.1f)" % slow._streak)
+	var slow_full := await _grown_streak(slow)
+	check(slow_full >= slow.spec.trail_distance - Projectile.STREAK_STEP and slow_full <= slow.spec.trail_distance,
+			"an enemy round draws its whole streak (%.1f of %.1f)" % [slow_full, slow.spec.trail_distance])
+	check(slow_full < full, "a slow enemy round is shorter than the player's bullet (%.1f, the player's is %.1f)" % [slow_full, full])
 	slow.deactivate()
 	var again := ProjectilePool.spawn(rifle, from, Vector2.RIGHT, Combat.Team.PLAYER)
 	check(again != null and again._streak == 0.0, "a pooled bullet starts clean (no old streak)")
 	again.deactivate()
 	await physics_frames(2)
 	await end_level(level)
+
+
+## 等拖影長滿再量：慢的機器一格補跑好幾步，剛結束的慢動作也會讓第一步變短，固定等幾格量到的長度不一樣。
+func _grown_streak(bullet: Projectile) -> float:
+	var last := -1.0
+	for i in 60:
+		if bullet._streak > 0.0 and bullet._streak == last:
+			break
+		last = bullet._streak
+		await physics_frames(1)
+	return bullet._streak
 
 
 # ---------------------------------------------------------------------------
