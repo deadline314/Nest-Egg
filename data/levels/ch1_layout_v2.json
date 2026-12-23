@@ -237,6 +237,7 @@
         {
           "level": "ch1_street",
           "id": "street_vault",
+          "style": "hidden",
           "cell": [
             122,
             15

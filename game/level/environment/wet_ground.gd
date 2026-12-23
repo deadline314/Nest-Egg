@@ -13,7 +13,8 @@ const SHADER := preload("res://game/level/environment/wet_ground.gdshader")
 const REFLECT := 0.16
 const STREAK := 0.38
 const SHEEN := 0.06
-const BAND := 24.0
+## 倒影往下畫多深：地板一格厚，再下去就是底下的結構，畫過去會像水紋印在牆上（BG-140）。
+const BAND := 16.0
 ## 倒映的比例：1＝等比（像鏡子），角色腳下的倒影看得出是腳；大於 1 會把上方更多的畫面壓進這一條。
 const SQUASH := 1.0
 

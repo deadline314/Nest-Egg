@@ -83,6 +83,9 @@ def extend(kit, prior):
     gray.stand(51, "Ⅹ")
     gray.prop("basement_door__storage_rack", 14)
     gray.prop("revival_room__steel_locker", 22)   # 換班的人放灰衣的鐵櫃，有一扇沒關（BG-140）
+    # 換班的牆（BG-140）：外勤回來的灰衣掛在這裡滴水，底下一個接水盤，走過會碰到衣擺；空著的那個鉤子是還沒回來的人。
+    gray.prop("basement_door__coat_rail", 25, dx=3)
+    gray.fixed_lamps({(28, 11): "cage_worklight"}, glow=0.5, energy=0.8, color="#e6dccb", radius=0.55)
     gray.prop("basement_door__fuse_box", 40, y=17, support="wall")
     gray.prop("basement__notebook_desk", 32)
     gray.prop("basement__kerosene_heater", 34)   # 靠在桌邊、暖燈底下（NE-462：離燈三格時在暗磚前看不見）
@@ -125,7 +128,8 @@ def extend(kit, prior):
                        (48, "across_shopfront", "00", ["10", "02"], "00"),
                        (56, "across_shutter_block", "0", ["3", "1"], "0")]
     # 捲門上方一盞鵝頸燈，只照亮捲門前那一片（和第一章同一條巷子的燈一樣，巷子的夜色留著）。
-    phone.fixed_lamps({(13, 14): "gooseneck_sign"}, glow=0.5, energy=0.25)
+    phone.fixed_lamps({(15, 16): "gooseneck_sign"}, glow=0.5, energy=0.25)   # 釘在捲門旁的牆上，不立桿子（BG-140）
+    phone.fixed_lamps({(35, 16): "gooseneck_sign"}, glow=0.5, energy=0.45, radius=0.6)   # 報架上方：頭版才讀得到（BG-140）
     # 灰道的門口和往廣場的維修階各一盞，門板與踏階才看得到（BG-140）。
     phone.fixed_lamps({(45, 15): "bulkhead_wall", (50, 12): "street_head"}, glow=0.6, energy=0.8)
     phone.features = {"landmark": "亭門玻璃後的一盞暖燈。", "loop": "地面返回港區街道，開通後也可走灰道。打完電話可從東側維修階到廣場。"}

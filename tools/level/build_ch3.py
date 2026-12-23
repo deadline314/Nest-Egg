@@ -247,7 +247,7 @@ def _build_plaza_v1():
     a = Area('plaza', '廣場貨梯', 96, 20)
     a.stand(3, 'h')
     a.stand(6, 'P')
-    a.prop('harbor_plaza__loudspeaker_pole', 14)
+    a.prop('harbor_plaza__loudspeaker_pole', 18, dx=4)   # 立在站台柱子與長椅之間，桿子和四個喇叭都看得到（BG-140）
     a.prop('harbor_plaza__plaza_benches', 20)
     a.stand(21, 'Ⓝ')   # 等貨梯的早班護理員（ST-61）
     a.prop('harbor_plaza__notice_board_plaza', 26)
@@ -356,9 +356,9 @@ def build_clinic():
     a.stand(34, 'ⓟ')
     a.prop('clinic__reading_desk', 36, dx=2)   # 閱覽桌：桌上攤著公開報表（BG-45）
     # 復原設備是全診所最新的東西（BG-140）：控制台與監視器都還開著，旁邊沒有給人坐的地方。工作廊的牆留給遞餐窗，移到這一側。
-    a.prop('revival_room__vitals_monitor', 31)
+    a.prop('revival_room__vitals_monitor', 39, dx=11)   # 和控制台併成一組，不擋在掛號窗口前面（BG-140）
     a.prop('control_room__whiteboard_notes', 40, y=14, support='wall')
-    a.prop('revival_room__restore_control_panel', 40, dx=6)
+    a.prop('revival_room__restore_control_panel', 41, dx=6)
     # 核閱工作廊：內側回門（x=47）是一道門閂門（NE-456），從工作廊那一側閂著。第一次過去要踩矮台上到
     # 天花板下的窗前維修道、從門頂越過；到了工作廊拉開門閂，之後在櫃檯和工作廊之間來回就是平地近路。
     # 維修道正對著雨窗：診所裡只有這裡看得到外面的雨。
@@ -558,6 +558,9 @@ def build_plaza():
     # 台面底下若是實心，腳下踩的是那塊實心，升降台會自己升上去。台在上面時槽是空的，掉進去跳得出來。
     a.clear(69, 71, 36, 37)
     a.put(70, 35, MAINTENANCE_LIFT)
+    # 公告欄旁的路燈往右移兩格，桿子不壓在公告上（BG-140）。
+    a.grid.put(28, 28, '.')
+    a.lamp(30, 28)
     # 路線檢查不會模擬升降梯：把升降台整段行程宣告成「升降梯在動時站得上去」的支撐。
     a.route_platform('maintenance_lift', (69, 71, 29, 35), mechanism='plaza_maintenance_lift')
     a.features.update(vertical='廣場地面、纜輪維修道與高處三層', reward='纜輪上方第 15 列信用點：空中再躍',
@@ -572,6 +575,9 @@ def build_pump():
     # 第三章的維修切割光束（玩法線 NE-433）：上橋的維修推車，乾的那一層，排水前就拿得到。字元只在這裡用（MAP_GLYPHS.md）。
     kit.RES['⥤'] = 'res://data/weapon_grants/ch3_laser.tres'
     a.put(40, 28, '⥤')
+    # 管線廊後半段原本一整面空牆（BG-140）：排水輪與油壓柱的電從這裡出來——泵室的總配電盤，指示燈還亮著，
+    # 有一扇門被拆走、線是後來補接的；旁邊地上那束電纜就是從它底下拉出去的。錶燈自己照亮盤面，不另外裝燈。
+    a.prop('sluice_hall__main_switchboard', 52, y=15)
     # 故事小擺設（畫面線 BG-80，scene_props/common；位置照 tools/scenarios/story_props_scenario.gd 的 PLACEMENTS）
     a.prop('common__taped_duty_roster', 74, y=35, dx=2, dy=-40, support='prop',
            support_id='sluice_hall__maintenance_locker', support_x=74, support_dy=17)

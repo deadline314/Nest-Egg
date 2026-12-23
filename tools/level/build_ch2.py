@@ -481,6 +481,7 @@ def build_ledger_office():
     a.stand(68, 'ⅳ')
     for x in (14, 34, 50):
         a.lamp(x, 7)
+    a.fixed_lamps({(54, 12): 'bulkhead_wall'}, glow=0.6, energy=0.8, radius=0.75)   # 帳櫃上方的壁燈（BG-140）：上層平台擋住天花板的燈
     a.zone(0, 'ledger_office_interior')
     a.features = {'arena': '阿勇戰區（x=8～58），兩層平台繞鐵棍', 'landmark': '帳櫃（x=54）', 'vertical': '地面與中段平台兩層',
                   'loop': '家屬出口（x=68）搬送後通到市集電話亭', 'reward': '帳櫃裡的原帳與索引'}
@@ -602,6 +603,7 @@ def build_loading():
     a.prop('night_harbor__fishing_nets_pile', 23, y=35)
     a.prop('dock_warehouse__hoist_chain', 117, y=26)
     a.prop('forklift', 137, y=35)
+    a.fixed_lamps({(110, 27): 'tube_batten'}, existing=True)   # 簽收檯頭上這一盞要亮著（BG-140）：代收簿攤在這裡
     a.fixed_lamps({(60, 31): 'led_lantern'}, existing=True)   # 輪到霓虹管的那一盞：貨道上沒有店，用工作燈
     a.put(7, 35, MECH_HIDING_SPOT)
     a.put(73, 35, MECH_SUSPENDED_CRATE)

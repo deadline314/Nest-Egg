@@ -21,7 +21,7 @@
     288
    ],
    "path": "res://art/environment/stages/ch5_phone_alley.webp",
-   "source": "cd231e73c8aa9b5d"
+   "source": "ea1f09c8660d083d"
   },
   "ch5_basement_archive": {
    "level": "ch5_basement_archive",
@@ -32,7 +32,7 @@
     216
    ],
    "path": "res://art/environment/stages/ch5_basement_archive.webp",
-   "source": "bdbc686d12a644f7"
+   "source": "ebb220011fedf4bc"
   },
   "ch6_pawnshop_bath": {
    "level": "ch6_pawnshop_bath",
@@ -229,7 +229,7 @@
     288
    ],
    "path": "res://art/environment/stages/ch5_basement_reader.webp",
-   "source": "bdbc686d12a644f7"
+   "source": "ebb220011fedf4bc"
   },
   "ch5_flood_blackout": {
    "level": "ch5_harbor_street",

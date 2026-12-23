@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="PropData" format=3]
+
+[ext_resource type="Script" path="res://data/scripts/prop_data.gd" id="1_prop"]
+
+[resource]
+script = ExtResource("1_prop")
+id = &"sluice_hall__main_switchboard"
+display_name = "泵室總配電盤"
+texture = "res://art/environment/scene_props/sluice_hall/sluice_hall__main_switchboard.png"
+light_offset = Vector2(62, 22)
+light_energy = 0.9
+light_radius = 100.0
+light_color = Color(1, 0.8, 0.5, 1)
+glow_life = true
+has_glow = true
+size = Vector2(118.9, 63)
+category = &"scene"

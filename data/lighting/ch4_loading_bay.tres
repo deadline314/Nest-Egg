@@ -32,5 +32,6 @@ lamp_style = SubResource("WorkLamps")
 neon_colors = PackedColorArray(1.0, 0.72, 0.4, 1)
 neon_energy = 0.3
 character_floor = 0.38
+enemy_fill_scale = 1.35
 rim_color = Color(1.0, 0.74, 0.48, 1)
 rim_energy = 0.25

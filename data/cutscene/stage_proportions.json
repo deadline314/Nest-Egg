@@ -418,7 +418,15 @@
   },
   "basement__cash_envelopes": {
    "kind": "notebook",
-   "exempt": "照關卡同一個大小：一疊鈔票和信封，比一般筆記本高"
+   "exempt": "一疊信封，不是筆記本；照關卡同一個大小（約 0.15H），收在典當品的箱子上"
+  },
+  "factory_office__desk_with_ledger": {
+   "kind": "table",
+   "exempt": "照關卡同一張辦公桌的大小，貼圖高度含桌上的檯燈"
+  },
+  "factory_office__filing_cabinet": {
+   "kind": "shelf",
+   "exempt": "照關卡同一個三抽檔案櫃的大小，約 1.2 公尺，比一般層架矮"
   },
   "basement__chip_reader": {
    "kind": "low_table",

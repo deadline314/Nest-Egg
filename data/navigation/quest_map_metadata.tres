@@ -795,8 +795,8 @@ localized_locked_text = Dictionary[String, String]({
 "en": "Get the warehouse data disk first.",
 "ja": "先に倉庫のデータディスクを手に入れる。"
 })
-width = 32
-height = 68
+height = 56
+style = "hidden"
 
 [sub_resource type="Resource" id="Resource_7dra4"]
 script = ExtResource("7_04qia")
@@ -6033,7 +6033,7 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch1_prologue.tres": "a8e801ce4d6241520d8f25cc625f23e376927f8754ec835d717b63578129137f",
 "res://data/levels/ch1_rooftop.tres": "f2e1aa5c981888782355132f3ee9d3318bbf17aa57437883c5deeeab7d0b7a51",
 "res://data/levels/ch1_stall.tres": "2d921c7d3ab671b92a587a42bf66392f03835fa220e7b2bc1f9dce985d962638",
-"res://data/levels/ch1_street.tres": "aa7f34dd86c5d20147fa71e97fd4838740c7222c9585c5d58218b68800517df1",
+"res://data/levels/ch1_street.tres": "6e45826e19da874eb00663bfa6e48ddbc19ce4719048b3ce1ebfd9d7b5f70c1f",
 "res://data/levels/ch1_vault.tres": "cfd329e91d7dd027ace1ef4a95dfc5f8678b55a50574cd471255a7908f3014b3",
 "res://data/levels/ch1_warehouse.tres": "6a865c3c55598053f74a2c24df3c6db4df1b47548d92be25e53a4ea2064f2cd9",
 "res://data/levels/ch2_ali_home.tres": "2d678bbfc000dbf88a06f290046a34cb8abd83d40d79db7ceb50ba83963c3fab",

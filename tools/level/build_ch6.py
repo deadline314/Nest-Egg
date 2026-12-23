@@ -255,8 +255,7 @@ def roof():
     room.prop("broadcast_roof__puddle_door", 77)      # 照護出口門燈前的積水
     room.prop("broadcast_roof__glass_dome_chair", 68, y=18, support="ground")
     room.prop("broadcast_roof__stairwell_hut", 73, flip=True)
-    # 護欄外的安全站點：斷開復原連線（NE-560），不在戰區裡。
-    room.prop("broadcast_roof__roof_railing", 78)
+    # 安全站點：斷開復原連線（NE-560），不在戰區裡；和前面那段一模一樣的護欄與雨衣拿掉（BG-140）。
     room.prop("broadcast_roof__sparking_box", 83)
     room.zone(0, "alley_calm")
     room.map_extra = getattr(room, "map_extra", {})

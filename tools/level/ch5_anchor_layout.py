@@ -33,18 +33,22 @@ def furnish(areas):
         room.stand(x, glyph, row=POINTS[name][2])
     room.zone(14, "basement_amber", 5)
     room.prop("basement__army_cot", 12)
-    # The notebook desk sprite includes a raised lamp. Its usable top is
-    # 16 units above the floor, below the resource's full sprite bounds.
-    for x, paper in ((20, "fee_ledger"), (27, "cash_envelopes")):
-        room.prop("basement__notebook_desk", x)
-        room.prop(f"basement__{paper}", x, dy=-16, support="prop",
-                  support_id="basement__notebook_desk", support_x=x, support_dy=9.5)
+    # 四張一樣的小桌各換成說得通的家具（BG-140）：搬運回單在小桌上（桌面本來就畫著攤開的本子），
+    # 給凜的那疊錢藏在典當品的箱子上，生活筆記攤在一般大小的辦公桌上，晶片讀取機架在檔案櫃上。第 44 欄放附頁的小桌是過場的站位，不動。
+    room.prop("basement__notebook_desk", 20)
+    room.prop("pawnshop_front__crate_pile", 17)
+    room.prop("basement__cash_envelopes", 17, dx=5, dy=-32, support="prop",
+              support_id="pawnshop_front__crate_pile", support_x=17, support_dy=1)
     room.prop("basement__name_list_board", 24, y=14, support="wall")
     room.prop("basement__anchor_chair", 34)
     room.prop("basement__anchor_helmet", 37)
     room.prop("basement__kerosene_heater", 41)
-    room.prop("basement__notebook_desk", 48)
-    room.prop("basement__chip_reader", 57)
+    room.prop("factory_office__desk_with_ledger", 47, dx=8)
+    room.prop("factory_office__filing_cabinet", 57, dx=1)
+    room.prop("basement__chip_reader", 57, dy=-39, support="prop",
+              support_id="factory_office__filing_cabinet", support_x=57, support_dy=3)
+    # 行軍床與讀取機這兩頭原本全黑（BG-140）。
+    room.fixed_lamps({(13, 12): "tin_shade_bulb", (57, 12): "tin_shade_bulb"}, glow=0.5, energy=0.7, radius=0.8)
     # 錨椅上方的暖燈（NE-462，CH05_ANCHOR_CHAIR：「暖燈下的錨椅」）：原本第 34 欄是離地九格的壁燈，光照不到椅子。
     # 改成從天花板長長垂下來的燈泡；第 48 欄照原款寫明，不會換款。
     for x in (20, 48):

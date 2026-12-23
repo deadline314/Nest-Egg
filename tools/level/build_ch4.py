@@ -338,8 +338,8 @@ def _factory_approach():
     area.prop("abandoned_factory__oil_drum_spill", 30)
     area.ceiling(52, 68, 4)
     area.prop("factory_office__stopped_clock", 58, y=11, support="wall")
-    area.prop("factory_office__bulletin_board", 58, y=15, support="wall")
-    area.prop("abandoned_factory__broken_conveyor", 48)
+    area.prop("factory_office__bulletin_board", 59, y=17, support="wall")   # 平台底下的牆上，不被平台切掉（BG-140）
+    area.prop("abandoned_factory__broken_conveyor", 48, y=GROUND - 1)   # 停在平台底下的地面：放在平台上左邊兩支腳是懸空的（BG-140）
     # 外門守衛（地圖線 NE-451）：重裝機槍手站在維修架底下守貨門。地面路有兩個掩護箱，槍管轉起來就躲；
     # 或從左邊的階梯上維修架，走到他頭頂再落到背後。
     area.stand(36, "▧")
@@ -511,12 +511,13 @@ def _factory_cleaning():
     # 平台底下的牆管一直在滴，桶子和拖把就放在底下，沒有人來修（BG-140）
     area.prop("rain_chase_alley__wall_pipe_run", 49, y=GROUND - 1, support="wall")
     area.prop("basement_door__junk_pile", 47, y=GROUND - 1)
-    area.prop("abandoned_factory__power_panel", 76, y=16, support="wall")
-    area.prop("hazard_sign", 85, y=14, support="wall")
+    area.prop("abandoned_factory__power_panel", 76, y=18, support="wall")   # 手搆得到的高度（BG-140）
+    area.prop("basement_door__wet_floor_sign", 72, y=GROUND - 1)   # 清掃隊立的地面濕滑牌，取代比人還高的警告牌（BG-140）
     for x in (10, 26, 47, 64, 86):
         area.lamp(x, 5)
     # 清理隊長核對名單的地方立著一盞工地燈（NE-577）：沒有它，深色工作服和後面的牆一樣暗
     area.fixed_lamps({(68, GROUND - 5): "tripod_flood"}, glow=0.4, energy=0.7)
+    area.fixed_lamps({(50, GROUND - 5): "cage_worklight"}, glow=0.6, energy=0.8, radius=0.6)   # 平台底下漏水的牆管與桶子（BG-140）
     area.features = {"landmark": "鷺所在的固定上層欄杆。", "vertical": "工作帶上層保有可到達的支撐。",
                      "loop": "可退回清掃工作帶。"}
     return area

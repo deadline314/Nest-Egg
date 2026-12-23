@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="PropData" format=3]
+
+[ext_resource type="Script" path="res://data/scripts/prop_data.gd" id="1_prop"]
+
+[resource]
+script = ExtResource("1_prop")
+id = &"basement_door__coat_rail"
+display_name = "灰衣掛桿"
+texture = "res://art/environment/scene_props/basement_door/basement_door__coat_rail.png"
+drip_period = 1.9
+drip_to = Vector2(0.335, 0.95)
+drip_from = Vector2(0.335, 0.77)
+nudge = 3.0
+part_sway = 0.7
+sway_parts = Array[Rect2]([Rect2(0, 0.06, 0.18, 0.74), Rect2(0.182, 0.06, 0.21, 0.74), Rect2(0.39, 0.06, 0.205, 0.74), Rect2(0.6, 0.06, 0.4, 0.74)])
+size = Vector2(94.9, 57)
+category = &"scene"

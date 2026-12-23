@@ -27,31 +27,6 @@
   },
   {
    "kind": "sprite",
-   "path": "res://art/environment/scene_props/basement/basement__notebook_desk.png",
-   "pos": [
-    38.8,
-    253.7
-   ],
-   "scale": 0.26,
-   "filter": "linear",
-   "source_width": 206,
-   "glow": true,
-   "support": "放在地面上，和關卡同一個位置"
-  },
-  {
-   "kind": "sprite",
-   "path": "res://art/environment/scene_props/basement/basement__cash_envelopes.png",
-   "pos": [
-    38.8,
-    247.2
-   ],
-   "scale": 0.1628,
-   "filter": "linear",
-   "source_width": 369,
-   "support": "放在那張桌子上，和關卡同一個位置"
-  },
-  {
-   "kind": "sprite",
    "path": "res://art/environment/scene_props/basement/basement__anchor_chair.png",
    "pos": [
     330.0,
@@ -92,15 +67,27 @@
   },
   {
    "kind": "sprite",
-   "path": "res://art/environment/scene_props/basement/basement__notebook_desk.png",
+   "path": "res://art/environment/scene_props/factory_office/factory_office__desk_with_ledger.png",
    "pos": [
-    912.4,
-    253.7
+    891.6,
+    226.4
    ],
-   "scale": 0.26,
+   "scale": 0.3248,
    "filter": "linear",
-   "source_width": 206,
+   "source_width": 329,
    "glow": true,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/factory_office/factory_office__filing_cabinet.png",
+   "pos": [
+    1289.4,
+    210.8
+   ],
+   "scale": 0.325,
+   "filter": "linear",
+   "source_width": 156,
    "support": "放在地面上，和關卡同一個位置"
   },
   {
@@ -108,13 +95,13 @@
    "path": "res://art/environment/scene_props/basement/basement__chip_reader.png",
    "pos": [
     1286.8,
-    265.4
+    164.0
    ],
    "scale": 0.1621,
    "filter": "linear",
    "source_width": 332,
    "glow": true,
-   "support": "放在地面上，和關卡同一個位置"
+   "support": "放在那張桌子上，和關卡同一個位置"
   },
   {
    "kind": "sprite",

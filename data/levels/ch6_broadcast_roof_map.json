@@ -72,7 +72,6 @@
     {"id": "broadcast_roof__puddle_door", "x": 77, "ground": true},
     {"id": "broadcast_roof__glass_dome_chair", "x": 68, "y": 18, "support": "ground"},
     {"id": "broadcast_roof__stairwell_hut", "x": 73, "flip": true, "ground": true},
-    {"id": "broadcast_roof__roof_railing", "x": 78, "ground": true},
     {"id": "broadcast_roof__sparking_box", "x": 83, "ground": true}
   ],
   "regions": [

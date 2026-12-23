@@ -87,15 +87,15 @@
     {"id": "clinic__reception_window", "x": 26, "ground": true},
     {"id": "clinic__queue_number_display", "x": 22, "y": 12, "support": "wall"},
     {"id": "clinic__reading_desk", "x": 36, "dx": 2, "ground": true},
-    {"id": "revival_room__vitals_monitor", "x": 31, "ground": true},
+    {"id": "revival_room__vitals_monitor", "x": 39, "dx": 11, "ground": true},
     {"id": "control_room__whiteboard_notes", "x": 40, "y": 14, "support": "wall"},
-    {"id": "revival_room__restore_control_panel", "x": 40, "dx": 6, "ground": true},
+    {"id": "revival_room__restore_control_panel", "x": 41, "dx": 6, "ground": true},
     {"id": "nursing_ward__rain_window_wide", "x": 49, "y": 13, "dy": 2, "support": "wall"},
     {"id": "nursing_ward__bedside_locker", "x": 75, "ground": true},
     {"id": "nursing_ward__bedside_locker", "x": 99, "ground": true},
     {"id": "common__numbered_thermos_cups", "x": 99, "dx": 5.5, "dy": -23, "ground": true, "support": "prop", "support_id": "nursing_ward__bedside_locker", "support_x": 99, "support_dy": 10},
     {"id": "common__mark_screen", "x": 69, "y": 15, "support": "wall"},
-    {"id": "common__conduit_cut", "x": 88, "y": 16, "support": "wall"}
+    {"id": "common__conduit_cut", "x": 88, "y": 14, "support": "wall"}
   ],
   "ground_section": {"style": "interior", "start": 14, "min_level": 0.15, "fade_depth": 260, "fade": 0.5, "lip_shadow": 0.7}
 }

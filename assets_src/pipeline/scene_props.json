@@ -6966,11 +6966,11 @@
    "prompt": "A thick bundle of worn banknotes tied with rubber bands lying on top of another thick bundle, next to them a plain brown paper envelope with the two Chinese characters 給凜 written on it in black marker, a few loose coins, a small string-tied paper tag, proportions about five wide to four tall.",
    "anchor": {
     "size": [
-     15.0,
-     12.0
+     10.5,
+     8.4
     ]
    },
-   "height_m": 0.4,
+   "height_m": 0.28,
    "new": {
     "display_name": "一疊給她的錢",
     "category": "scene"
@@ -9494,20 +9494,25 @@
   {
    "id": "night_harbor__fishing_nets_pile",
    "scene": "night_harbor",
-   "seed": 3450,
+   "seed": 61403,
    "fit": "meters",
    "texture_scale": 8,
-   "prompt": "A big heap of wet green fishing nets draped over a stack of crates seen from the front, round orange and white plastic floats tangled in the mesh, a rope coil, a few small silver fish scales shining, water dripping, proportions about six wide to four tall.",
+   "prompt": "A fishing net hung up to dry over a simple wooden rack of two trestles and one long horizontal pole, seen straight from the front: the pale tan rope net hangs down from the pole in loose swags, the open square mesh is clearly visible and see-through, a row of faded orange and white cork floats strung along its lower edge, one coil of rope and one wooden crate standing under it, all plates and labels are blank, no text, no letters, no numbers, proportions about four wide to three tall.",
    "anchor": {
     "size": [
      40.5,
      27.0
     ]
    },
-   "height_m": 0.9,
+   "height_m": 1.3,
    "new": {
     "display_name": "漁網堆",
     "category": "scene"
+   },
+   "data": {
+    "sway_parts": "Array[Rect2]([Rect2(0.12, 0.1, 0.76, 0.66)])",
+    "part_sway": 0.8,
+    "nudge": 2.0
    }
   },
   {
@@ -12906,6 +12911,72 @@
    "new": {
     "display_name": "歪掉的電線桿",
     "category": "scene"
+   }
+  },
+  {
+   "id": "sluice_hall__main_switchboard",
+   "scene": "sluice_hall",
+   "seed": 61401,
+   "fit": "meters",
+   "texture_scale": 6,
+   "height_m": 2.1,
+   "prompt": "The main electrical switchboard of an old pump station as a perfectly flat front elevation, orthographic: one long bank of four heavy grey green steel cabinets standing side by side on a dark plinth, dented and rusty along the bottom, the third cabinet has its door missing and shows rows of black circuit breakers, copper bus bars and a tangle of patched cables, the other doors have big rotary handles, three round analogue dials with plain white faces and one needle each, a row of small round amber and green pilot lamps that are lit, two thick conduits leaving through the top edge, a rag tied around one handle, all plates and labels are blank, no text, no letters, no numbers, proportions about two wide to one tall.",
+   "glow": [
+    {
+     "smin": 0.35,
+     "vmin": 0.75,
+     "soft": 2.0
+    }
+   ],
+   "anchor": {
+    "size": [
+     126.0,
+     63.0
+    ]
+   },
+   "new": {
+    "display_name": "泵室總配電盤",
+    "category": "scene"
+   },
+   "normal": {
+    "profile": "flat"
+   },
+   "data": {
+    "glow_life": true,
+    "light_color": "Color(1, 0.8, 0.5, 1)",
+    "light_radius": 100.0,
+    "light_energy": 0.9,
+    "light_offset": "Vector2(62, 22)"
+   }
+  },
+  {
+   "id": "basement_door__coat_rail",
+   "scene": "basement_door",
+   "seed": 61402,
+   "fit": "meters",
+   "texture_scale": 6,
+   "height_m": 1.9,
+   "prompt": "A long wall-mounted steel pipe coat rail seen straight from the front as a flat elevation, with five identical long pale grey work raincoats hanging from iron hooks side by side with small gaps between them, the coats are empty, limp and soaking wet with dark wet hems and heavy vertical folds, one hook in the middle is empty, below them on the same base line a long shallow dented steel drip tray with a little water and three pairs of black rubber boots standing in it, all plates and labels are blank, no text, no letters, no numbers, proportions about five wide to three tall.",
+   "anchor": {
+    "size": [
+     95.0,
+     57.0
+    ]
+   },
+   "new": {
+    "display_name": "灰衣掛桿",
+    "category": "scene"
+   },
+   "normal": {
+    "profile": "pillow"
+   },
+   "data": {
+    "sway_parts": "Array[Rect2]([Rect2(0, 0.06, 0.18, 0.74), Rect2(0.182, 0.06, 0.21, 0.74), Rect2(0.39, 0.06, 0.205, 0.74), Rect2(0.6, 0.06, 0.4, 0.74)])",
+    "part_sway": 0.7,
+    "nudge": 3.0,
+    "drip_from": "Vector2(0.335, 0.77)",
+    "drip_to": "Vector2(0.335, 0.95)",
+    "drip_period": 1.9
    }
   }
  ]

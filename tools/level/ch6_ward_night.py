@@ -46,6 +46,9 @@ def reception(kit, ground):
     room.zone(0, "clinic_ward")   # 夜裡：和病房同一組燈光，環境光比第四章的白天暗一半
     for x in (8, 20, 38):
         room.lamp(x, 8)
+    # 天花板第 38 欄那盞會抽到壞燈，兩扇病房門與閱覽桌之間一片黑（BG-140）：寫明燈管，桌子上方再一盞；夜裡，光量壓低。
+    room.fixed_lamps({(38, 8): "tube_batten"}, glow=0.6, energy=0.8, existing=True, radius=0.65)
+    room.fixed_lamps({(47, 8): "tube_batten"}, glow=0.5, energy=0.7, radius=0.65)
     for glyph, _, col in DOORS:
         room.stand(col, glyph)
     room.stand(10, "P")

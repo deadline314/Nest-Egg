@@ -78,7 +78,7 @@
 			"height": 56.0,
 			"id": "ch1_street",
 			"layout_path": "res://data/levels/ch1_street_map.json",
-			"sha256": "aa7f34dd86c5d20147fa71e97fd4838740c7222c9585c5d58218b68800517df1",
+			"sha256": "6e45826e19da874eb00663bfa6e48ddbc19ce4719048b3ce1ebfd9d7b5f70c1f",
 			"tile_size": 16.0
 		},
 		{

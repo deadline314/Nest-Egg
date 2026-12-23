@@ -305,10 +305,11 @@ class Area:
     def lamp(self, x, y):
         self.grid.put(x, y, '*')
 
-    def fixed_lamps(self, lamps, glow=1.0, energy=1.0, existing=False, color=None, flag=None, wall_shadow=True, emergency=False):
+    def fixed_lamps(self, lamps, glow=1.0, energy=1.0, existing=False, color=None, flag=None, wall_shadow=True, emergency=False, radius=1.0):
         """補光用的燈（NE-462）：{(欄, 列): 燈具 id}。燈具寫進地圖（lamp_fixtures），遊戲裡不會是壞燈、不佔輪流換款的序號；
         glow／energy 小於 1 時壓低燈具的發光與光量（燈離鏡頭近、會過曝的時候）。existing＝那一格已經有燈，只指定款式。
         wall_shadow=False：這盞燈不投牆上的影子（裝在牆上、緊貼走道的燈，影子離人很遠又放得很大）。
+        radius 小於 1：只照一小塊。燈的成本照面積算，補光只要照到那件東西（BG-140）。
         emergency=True：電池式緊急照明，所在位置有電時不亮、斷電才亮（NE-563）。"""
         for (x, y), fixture in lamps.items():
             if not existing:
@@ -319,6 +320,8 @@ class Area:
             self.map_extra = getattr(self, 'map_extra', {})
             spec = fixture if glow >= 1.0 and energy >= 1.0 and color is None and flag is None and wall_shadow and not emergency \
                 else {'fixture': fixture, 'glow': glow, 'energy': energy}
+            if radius < 1.0:
+                spec = {'fixture': fixture, 'glow': glow, 'energy': energy, 'radius': radius} if isinstance(spec, str) else {**spec, 'radius': radius}
             if emergency:
                 spec['emergency'] = True
             if not wall_shadow:
@@ -1622,7 +1625,7 @@ THEMES = {
     # 區域 -> (地形材質, 立面清單, 室內牆面貼圖, 鏤空機率, 天空, 道具資料夾)
     'pawnshop': ('concrete', ['shopfront', 'brick_block'], 'brick', 0.0, 'sky_storm_steel', ['pawnshop_front', 'pawnshop_kitchen', 'basement_door', 'harbor_street', 'radio_workbench']),
     'rooftop': ('rooftop', ['apartment', 'brick_block'], None, 0.22, 'sky_storm_steel', ['rooftop']),
-    'street': ('asphalt', ['shopfront', 'apartment', 'shutter_block'], None, 0.22, 'sky_storm_steel', ['harbor_street', 'neon_market', 'night_harbor', 'pawnshop_front']),
+    'street': ('asphalt', ['shopfront', 'apartment', 'shutter_block'], None, 0.22, 'sky_storm_steel', ['harbor_street', 'neon_market', 'night_harbor', 'pawnshop_front', 'rooftop']),
     'booth_alley': ('asphalt', ['shutter_block', 'apartment'], None, 0.22, 'sky_storm_steel', ['anchor_phone_booth', 'rain_chase_alley']),
     'warehouse': ('concrete', ['warehouse'], 'hangar_wall', 0.0, 'sky_storm_steel', ['dock_warehouse', 'abandoned_factory', 'mezzanine', 'sluice_hall']),
     'vault': ('concrete', ['warehouse'], 'hangar_wall', 0.0, 'sky_storm_steel', ['dock_warehouse', 'abandoned_factory', 'mezzanine', 'sluice_hall']),
@@ -2094,6 +2097,8 @@ def build_street():
     area.prop('harbor_street__fallen_awning', 65, y=31, dx=-8)                       # 倒掉的攤子留下的雨棚，一邊的架子斷了
     area.prop('harbor_street__broken_sign_frame', 46, y=45, dy=2, support='roof')    # 食堂屋頂的招牌鋼架，風災後只剩兩片板
     area.prop('cables_hang', 189, y=49, dy=-6, support='wall')                       # 倉庫門燈的電線
+    # 高處往倉庫維修道的門開在樓梯間上（BG-140）：原本只有一扇門框立在半空，後面是天空。門畫在擺設裡，出入口不另外畫門。
+    area.prop('rooftop__stairwell_hut', 120, y=15, dx=3)
     # 近前景（BG-68）：走道外緣的鐵網欄杆（只露出小腿高，戰鬥範圍更矮），上緣的吊纜與燈籠串（戰鬥範圍不放）。
     # 夜裡霧色比天空亮，立面霧只加一點（BG-69）。
     area.map_extra = {'facade_haze': 0.1, 'midground': {'pieces': ['vending_machine', 'trash_can', 'crates_stack', 'barrels'], 'from': 36, 'to': 206,
@@ -2103,6 +2108,8 @@ def build_street():
                                          + [{'anchor': 'top', 'pieces': ['cables', 'lanterns'], 'above': 175, 'spacing': [360, 520], 'from': 64, 'to': 122}]}
     # 路障高台裡的秘密房（NE-458）：挖空的實心地形畫室內牆，不透出街景（畫面線 BG-85 的 interior_backs）。
     area.map_extra['interior_backs'] = [[176, 181, 49, 51]]
+    # 裂縫牆後的小房間有人躲過，留下一盞燈（BG-140）：牆還沒破，燈光先從裂縫旁邊看得到。
+    area.fixed_lamps({(178, 49): 'cage_worklight'}, glow=0.5, energy=0.55)
     # 一段路一種燈（BG-114）：住家這段是牆上的鵝頸燈，低街是招牌的粉紅燈管，收帳人的路障掛紅燈籠；電線桿上維持原本的路燈。燈色照區段的，不動。
     # 重生看板的燈裝在看板上方的牆上，看板前面不立桿子。
     area.fixed_lamps({(11, 44): 'gooseneck_sign', (31, 44): 'gooseneck_sign', (54, 44): 'street_head', (78, 27): 'gooseneck_sign',
@@ -2144,11 +2151,12 @@ def build_warehouse_pair():
     back.put(10, 48, '⇶')
     # 六項第 3 項（BG-124）：每個畫面寬一件自己會動、一件碰到會動。貨與搬運：地上一落一落包膜的棧板（走過膜會被帶動），
     # 閘門邊與大廳裡的旋轉警示燈，平台底下垂著吊鏈。第 52～56 欄（看門狗的吊掛貨箱）照舊不放。
-    for i, x in enumerate((29, 40, 60, 80, 94, 108, 130, 150)):
+    # 一個區域只留四落、位置各有理由（BG-140）：進貨口、水泵旁、輸送道、堆高機旁。
+    for i, x in enumerate((29, 80, 108, 150)):
         front.prop('dock_warehouse__wrapped_pallets', x, flip=i % 2 == 1)
     front.prop('dock_warehouse__hoist_chain', 28, y=36)
     front.prop('dock_warehouse__hoist_chain', 44, y=36)   # 「吊車下」：貨櫃上方垂著的吊鏈
-    for x in (72, 88, 104, 140, 158):
+    for x in (88, 140):   # 警示燈只立在會動的東西旁邊（BG-140）：水泵與第一道閘門、第三道閘門；看門狗的狗屋旁另有一盞
         front.prop('dock_warehouse__rotating_beacon', x)
     for i, x in enumerate((14, 54, 74, 94, 114)):
         back.prop('dock_warehouse__wrapped_pallets', x, flip=i % 2 == 0)
@@ -2306,8 +2314,8 @@ GROUND_STYLES = {
 
 # 室內牆上留下的東西（BG-140）：這間房用過什麼、壞過什麼。x 是左邊那一欄，y 是底邊那一列；同一間房不放兩個一樣的。
 WALL_PARTS = {
-    'ch2_ledger_office': (('mark_lockers', 22, 19), ('notice_frame', 8, 14), ('vent_loose', 50, 11)),   # 帳冊櫃搬走了
-    'ch3_clinic': (('mark_screen', 69, 15), ('conduit_cut', 88, 16)),   # 夾層診所的監看螢幕與儀器被收走
+    'ch2_ledger_office': (('mark_lockers', 21, 19), ('notice_frame', 8, 14), ('vent_loose', 50, 11)),   # 帳冊櫃搬走了
+    'ch3_clinic': (('mark_screen', 69, 15), ('conduit_cut', 88, 14)),   # 夾層診所的監看螢幕與儀器被收走
     'ch3_gate_hall': (('seep', 48, 19),),
     'ch4_factory_cleaning': (('conduit_cut', 70, 15), ('vent_loose', 27, 12)),   # 清掃機停用後拆走
     'ch4_factory_loading': (('mark_lockers', 40, 19), ('notice_frame', 21, 13)),   # 裝卸工的置物櫃

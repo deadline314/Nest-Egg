@@ -27,31 +27,6 @@
   },
   {
    "kind": "sprite",
-   "path": "res://art/environment/scene_props/basement/basement__notebook_desk.png",
-   "pos": [
-    -81.2,
-    253.7
-   ],
-   "scale": 0.26,
-   "filter": "linear",
-   "source_width": 206,
-   "glow": true,
-   "support": "放在地面上，和關卡同一個位置"
-  },
-  {
-   "kind": "sprite",
-   "path": "res://art/environment/scene_props/basement/basement__cash_envelopes.png",
-   "pos": [
-    -81.2,
-    247.2
-   ],
-   "scale": 0.1628,
-   "filter": "linear",
-   "source_width": 369,
-   "support": "放在那張桌子上，和關卡同一個位置"
-  },
-  {
-   "kind": "sprite",
    "path": "res://art/environment/scene_props/basement/basement__anchor_chair.png",
    "pos": [
     210.0,
@@ -91,14 +66,14 @@
   },
   {
    "kind": "sprite",
-   "path": "res://art/environment/scene_props/basement/basement__notebook_desk.png",
+   "path": "res://art/environment/scene_props/factory_office/factory_office__desk_with_ledger.png",
    "pos": [
-    792.4,
-    253.7
+    771.6,
+    226.4
    ],
-   "scale": 0.26,
+   "scale": 0.3248,
    "filter": "linear",
-   "source_width": 206,
+   "source_width": 329,
    "glow": true,
    "support": "放在地面上，和關卡同一個位置"
   },

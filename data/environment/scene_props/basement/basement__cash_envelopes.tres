@@ -7,5 +7,5 @@ script = ExtResource("1_prop")
 id = &"basement__cash_envelopes"
 display_name = "一疊給她的錢"
 texture = "res://art/environment/scene_props/basement/basement__cash_envelopes.png"
-size = Vector2(23.1, 12)
+size = Vector2(16.2, 8.4)
 category = &"scene"

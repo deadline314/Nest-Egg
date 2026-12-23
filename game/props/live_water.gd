@@ -161,6 +161,6 @@ func _draw_open_surface(half: float, water: Color) -> void:
 		var reach := half * (0.82 - row * 0.2)
 		var drift := sin(_time * 0.8 + row * 1.9) * 5.0
 		for i in 9:
-			_ripple[i] = Vector2(drift + lerpf(-reach, reach, i / 8.0), y + sin(_time * 1.6 + i * 1.3 + row * 2.0) * 0.7)
+			_ripple[i] = Vector2(drift + lerpf(-reach, reach, i / 8.0), y + sin(_time * 1.6 + i * 1.3 + row * 2.0) * 0.25)   # 幾乎是平的一線：起伏大了會像畫在地面側邊的波浪符號
 		draw_polyline(_ripple, Color(0.7, 0.88, 1.0, (0.42 if live else 0.26) - row * 0.07), 0.8)
 	draw_polyline(_edge, Color(0.74, 0.92, 1.0, 0.75 if state == State.CALM and unrest <= 0.0 else 0.95), 1.0)

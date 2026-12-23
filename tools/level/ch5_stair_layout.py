@@ -33,7 +33,7 @@ def configure(kit, npc_prompts, portal_prompts, lock_text):
         "basement_stair": ("concrete", ["facility_wall"], "basement_brick", 0.0, "sky_storm_steel",
                            ["basement_door", "ch2_medic_transport"]),
         "basement_archive": ("concrete", ["facility_wall"], "facility_panel", 0.0, "sky_storm_steel",
-                             ["basement_door", "basement"]),
+                             ["basement_door", "basement", "factory_office", "pawnshop_front"]),
     })
 
 
