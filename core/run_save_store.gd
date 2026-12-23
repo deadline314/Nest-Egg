@@ -629,7 +629,9 @@ class _DurableProof:
 			layout = live._layout
 
 
-func _durable_prepare_snapshot(raw: Variant, proof: _DurableProof) -> Dictionary:
+## on_disk：檔案裡原本那一份。看過的場景後來可能從故事拿掉，讀檔會略過它們，所以不能因此擋住下一次寫入；
+## 要新寫進去的內容仍然只能有現在的場景。
+func _durable_prepare_snapshot(raw: Variant, proof: _DurableProof, on_disk := false) -> Dictionary:
 	if not raw is Dictionary:
 		var errors := RunSaveCodec.validate_tree(raw)
 		return {"error": "durable/run must be an object" if errors.is_empty() else errors[0]}
@@ -665,7 +667,7 @@ func _durable_prepare_snapshot(raw: Variant, proof: _DurableProof) -> Dictionary
 	# Validate completion identities without any live request/reset operation.
 	var seen: Dictionary = {}
 	for id: Variant in story["seen"]:
-		if not Story.has_scene(StringName(id)) or seen.has(StringName(id)):
+		if (not on_disk and not Story.has_scene(StringName(id))) or seen.has(StringName(id)):
 			return {"error": "durable/story/seen unknown or repeated scene"}
 		seen[StringName(id)] = true
 	return {"data": data}
@@ -726,7 +728,7 @@ func _durable_profile(absolute: String, proof: _DurableProof = null) -> Dictiona
 			var decoded := RunSaveCodec.decode(found["text"])
 			if decoded.has("error"):
 				return {"error": "durable/source " + suffix + ": " + decoded["error"], "unknown_version": decoded.get("unknown_version", false)}
-			var prepared := _durable_prepare_snapshot(decoded["data"], proof)
+			var prepared := _durable_prepare_snapshot(decoded["data"], proof, true)
 			if prepared.has("error"):
 				return {"error": "durable/source " + suffix + ": " + prepared["error"], "unknown_version": prepared.get("unknown_version", false)}
 		found.erase("text")

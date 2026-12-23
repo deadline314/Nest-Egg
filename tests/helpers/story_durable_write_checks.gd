@@ -216,6 +216,22 @@ static func check_external_alias(path: String, kind: String, candidate: Dictiona
 	return {"valid": true, "committed": true, "kind": kind}
 
 
+## 舊存檔看過後來拿掉的場景：讀得進來、下一次結果寫得進去；新寫的內容仍然不能有不認識的場景。
+static func _retired_scene(s: TestSuite, path: String, old: Dictionary, next: Dictionary) -> void:
+	_cleanup(path)
+	var store := RunSaveStore.new(path)
+	store.validator = RunSnapshot.prepare
+	var played := old.duplicate(true)
+	played["story"]["seen"] = ["ch2_t_s10_done"]
+	s.check(store.write(played, true) and not store.read().is_empty(), "a save that saw a removed scene still loads")
+	_reject(s, store, played, "a removed scene in the new content")
+	var ready := store.prepare_existing_write(next)
+	s.check(ready.has("data"), "a removed scene in the old file does not block the next result: %s" % ready.get("error", ""))
+	if ready.has("data"):
+		s.check(store.commit_existing_write(ready["data"]).committed and store.read()["story"]["seen"] == next["story"]["seen"], "the next result is written")
+	_cleanup(path)
+
+
 static func run(s: TestSuite) -> void:
 	GameState.story_autosave = false
 	GameState.start_new_run(GameState.difficulties[1])
@@ -232,6 +248,7 @@ static func run(s: TestSuite) -> void:
 	var store := RunSaveStore.new(path)
 	store.validator = RunSnapshot.prepare
 	s.check(store.write(old, true), "durable base uses real established supported primary and backup")
+	_retired_scene(s, directory.path_join("retired.json"), old, next)
 	var before := _live()
 	var calls := {"count": 0}
 	store.validator = func(_raw: Dictionary) -> Dictionary:

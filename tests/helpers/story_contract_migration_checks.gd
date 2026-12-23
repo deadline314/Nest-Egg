@@ -2,6 +2,9 @@ extends RefCounted
 const Catalog := preload("res://core/story_result_catalog.gd")
 const Original := preload("res://tests/fixtures/story_result_legacy_originals.json")
 
+## 已經從故事拿掉的場景：封存的索引照舊留著它（雜湊鎖住），但不能再有結果。
+const RETIRED: Array[String] = ["ch2_t_s10_done"]  # 作業桌的三題對帳（NE-587）
+
 static func _talk(talk: NpcTalk) -> Dictionary:
 	return {"scene":String(talk.scene),"min_talks":talk.min_talks,"min_deaths":talk.min_deaths,"after_scene":String(talk.after_scene),"requires_flag":String(talk.requires_flag),"unless_flag":String(talk.unless_flag),"requires_item":String(talk.requires_item),"requires_held_item":String(talk.requires_held_item),"unless_held_item":String(talk.unless_held_item),"requires_transferred_item":String(talk.requires_transferred_item),"once":talk.once,"credits":talk.credits,"consumable":talk.consumable.resource_path if talk.consumable else "","story_item":talk.story_item.resource_path if talk.story_item else ""}
 
@@ -27,6 +30,9 @@ static func run(s) -> void:
 			var index := int(binding["index"])
 			var actual := {"npc":data.resource_path,"index":index,"entry":String(data.talks[index].scene),"talk":_talk(data.talks[index])}
 			s.check(catalog._projection_equal(actual,binding), "original independent NPC/talk data retained: " + id)
+			if RETIRED.has(id):
+				s.check(not scenes.has(id) and not catalog._legacy_match(id,actual,scenes,sources), "a retired scene is gone and grants nothing: " + id)
+				continue
 			s.check(catalog._legacy_match(id,actual,scenes,sources), "original legacy effect stays on its existing writer: " + id)
 			if first.is_empty(): first = id; origin = actual
 	s.check(count == 30, "only the thirty independently inventoried prior NPC effects are compatibility candidates")
