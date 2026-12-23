@@ -165,7 +165,7 @@ func _test_pickup_prompt_lifecycle() -> void:
 	supply.position = player.position + Vector2(30, 0)
 	level._entities.add_child(supply)
 	var supply_prompt := supply.get_child(1) as WorldPrompt
-	var reason := Pickup._pickup_text("full") % [med.display_name_for(Story.language), med.max_carry]
+	var reason := Pickup._pickup_text("full") % [med.display_name_for(Story.language), med.limit_text(Story.language)]
 	supply._on_body_entered(player)
 	TextTraffic.claim(self, TextTraffic.Voice.ADDRESSED)
 	check(supply_prompt._player_near(), "the reason shows even while somebody speaks")

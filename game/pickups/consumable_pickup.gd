@@ -36,7 +36,7 @@ func _apply(player: Player) -> bool:
 		return true
 	if not _full_notified:
 		_full_notified = true
-		_refuse(_pickup_text("full") % [item.display_name_for(Story.language), item.max_carry])
+		_refuse(_pickup_text("full") % [item.display_name_for(Story.language), item.limit_text(Story.language)])
 	return false
 
 

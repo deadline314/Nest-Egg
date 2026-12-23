@@ -154,7 +154,7 @@ func _health(tag: String, clip: bool) -> void:
 	if clip:
 		for i in 5:
 			_hurt(1)
-			await wait(2.0)
+			await wait(2.7)
 		await wait(2.0)
 		player.health.heal(5)
 		await wait(2.5)

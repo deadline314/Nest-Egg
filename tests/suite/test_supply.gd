@@ -241,7 +241,8 @@ func _test_shop() -> void:
 	var credits := Progression.credits
 	check(not page._activate_entry(0) and Progression.credits == credits, "the carry limit blocks buying without charging")
 	entries = page._build_entries()
-	check(not entries[0].action_enabled and entries[0].action_hint.contains("帶滿了"), "a full item shows the limit as the reason")
+	check(not entries[0].action_enabled and entries[0].action_hint.contains("最多 %d 支" % med.max_carry), "a full item shows the limit, counted the way that item is counted (%s)" % entries[0].action_hint)
+	check(ConsumableBag.find(&"shield_cell").limit_text("zh") == "2 個" and med.limit_text("ja") == "3個" and med.limit_text("en") == "3", "an item without its own counter uses the common one, other languages keep theirs")
 	page.refresh()
 	check(page.current_hint() == entries[0].action_hint, "a full item announces the carry limit when selected")
 	page.navigate(Vector2i.DOWN)

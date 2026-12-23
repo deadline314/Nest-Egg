@@ -117,7 +117,7 @@ const TEXT := {
 	&"shop_owned": ["持有　%d／%d", "所持 %d/%d", "Held %d/%d"],
 	&"shop_buy": ["購買（¥%d）", "購入（¥%d）", "Buy (¥%d)"],
 	&"shop_cost": ["花費 ¥%d", "¥%dを支払う", "Costs ¥%d"],
-	&"shop_limit": ["帶滿了，最多 %d 個", "もう持てない（最大%d個）", "Can't carry more (max %d)"],
+	&"shop_limit": ["帶滿了，最多 %s", "もう持てない（最大%s）", "Can't carry more (max %s)"],
 	&"shop_short": ["信用點不夠，還差 %d", "クレジットがあと%d足りない", "You need %d more credits"],
 	&"shop_no_room": ["%s 放不進背包", "%sを持てない", "No room for %s"],
 	&"shop_buy_notice": ["購買 %s（-¥%d）", "%sを購入（−¥%d）", "Bought %s (−¥%d)"],

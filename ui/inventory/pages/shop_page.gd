@@ -55,7 +55,7 @@ func _entry_for(item: ConsumableData) -> InventoryEntry:
 ## 不能買的原因（空字串代表可以買）。
 func _block_reason(item: ConsumableData) -> String:
 	if context.player.consumables.count(item.id) >= item.max_carry:
-		return Labels.get_text(&"shop_limit") % item.max_carry
+		return Labels.get_text(&"shop_limit") % item.limit_text(Story.language)
 	if not Progression.can_afford(item.price):
 		return Labels.get_text(&"shop_short") % (item.price - Progression.credits)
 	return ""

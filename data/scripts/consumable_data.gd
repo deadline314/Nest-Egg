@@ -30,6 +30,8 @@ const USE_TEXT := {
 @export var order: int = 0
 ## 攜帶上限。
 @export var max_carry: int = 3
+## 中文的量詞（醫療針是「支」）；沒寫就用「個」。
+@export var counter: String = "個"
 ## 補給點的售價（信用點）；0 代表不販售。
 @export var price: int = 0
 @export_group("Effect")
@@ -50,6 +52,16 @@ func display_name_for(language: String) -> String:
 
 func description_for(language: String) -> String:
 	return StoryLocale.optional_text(localized_descriptions, language, description)
+
+
+## 攜帶上限連同量詞：「3 支」、「3個」、「3」。
+func limit_text(language: String) -> String:
+	match language:
+		"ja":
+			return "%d個" % max_carry
+		"en":
+			return str(max_carry)
+	return "%d %s" % [max_carry, counter if not counter.is_empty() else "個"]
 
 
 func unavailable_text(language: String, has_stock: bool) -> String:

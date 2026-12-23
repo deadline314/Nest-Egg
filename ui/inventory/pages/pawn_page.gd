@@ -90,7 +90,7 @@ func _base_entry(item: ConsumableData) -> InventoryEntry:
 func _redeem_reason(item: ConsumableData) -> String:
 	var reason := _block_text(Progression.redeem_block(item), item)
 	if reason.is_empty() and context.player.consumables.count(item.id) >= item.max_carry:
-		return Labels.get_text(&"shop_limit") % item.max_carry
+		return Labels.get_text(&"shop_limit") % item.limit_text(Story.language)
 	return reason
 
 
