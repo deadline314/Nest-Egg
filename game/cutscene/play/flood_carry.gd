@@ -40,6 +40,8 @@ const LINE_HOLD := 1.5       ## 一句話出完之後留多久
 const RESET_FADE := 0.7
 const SCREEN_CENTER := 320.0
 const HUD_LEAVES := 470.0     ## 離家門剩這麼遠時目標和倒數收起來，讓出招牌（最後一段才收）
+const DAYLIGHT := {"lit": 1.0, "dark": 0.4, "glimmer": 0.6, "flash": 0.95}   ## 水面的白沫跟著四周的光
+const GLIMMER_EVERY := Vector2(4.0, 7.0)
 const DANGER_SECONDS := 45.0
 const AFLOAT_DEPTH := 30.0   ## 舞台檔裡漂著的東西是照這個水深擺的（骨架像素）
 const SPLASH_EVERY := 0.62
@@ -70,6 +72,8 @@ var _pushed_for := 0.0
 var _hitched := 0.0
 var _slip := 0.0
 var _dark := false
+var _light_shift: Tween
+var _glimmer_in := GLIMMER_EVERY.x     ## 停電後離下一次遠處的閃電還有幾秒
 var _line := 0
 var _line_left := -1.0
 var _splash_in := 0.0
@@ -162,6 +166,7 @@ func advance(step_time: float) -> void:
 		Phase.HITCH:
 			_hitch(step_time)
 	_roll_wave(step_time)
+	_flicker_far_sky(step_time)
 	_talk(step_time)
 	_follow(step_time)
 	_flow(step_time)
@@ -215,7 +220,7 @@ func _walk(delta: float) -> void:
 		_water.crest_x = x + _heading * CREST_AHEAD
 		_water.crest_power = 1.0
 		_struck = false
-		if _dark and not Settings.get_reduce_flashes():
+		if _dark:
 			_lightning()
 		Sfx.play(&"thunder_far", -10.0)
 		Sfx.play(&"mat_water", -8.0, 0.1, 0, 0.6)
@@ -240,7 +245,7 @@ func _roll_wave(delta: float) -> void:
 	if not _struck and gap <= HIT_REACH:
 		_struck = true
 		var at := Vector2(_actor.position.x + _heading * 8.0 * _unit, _water.surface_at(_actor.position.x))
-		_water.splash(at, -_heading * 120.0, 16)
+		_water.strike(at, -_heading * 120.0)
 		Sfx.play(&"land_wet", -2.0 if not gripping else -6.0, 0.06, 0, 0.75)
 		host.shake(2.0 if gripping else 4.0, 0.35)
 		if not gripping and phase == Phase.WALK:
@@ -375,6 +380,7 @@ func _flow(delta: float) -> void:
 	_seat_passenger()
 	var half := get_viewport().get_visible_rect().size.x * 0.5 / host.cam_zoom + 24.0
 	_water.view = Vector2(host.cam_pos.x - half, host.cam_pos.x + half)
+	_water.body_x = _actor.position.x
 	_water.line_y = _actor.ground_y - depth() * _unit
 	_water.advance(delta, host.cam_zoom / get_viewport().get_visible_rect().size.y)
 	for prop in _drift:
@@ -402,17 +408,36 @@ func _follow(delta: float) -> void:
 
 func _go_dark(time: float) -> void:
 	_dark = true
-	host.stage().set_light_state("dark", time)
+	_shift_light("dark", time)
 	if time > 0.0:
 		Sfx.play(&"power_down", -6.0)
 
 
-## 停電以後，浪來之前天上亮一下，看得到整條街和前面的浪。
-func _lightning() -> void:
-	host.stage().set_light_state("flash", 0.06)
+func _shift_light(state: String, time: float) -> void:
+	host.stage().set_light_state(state, time)
+	if _light_shift != null:
+		_light_shift.kill()
+	_light_shift = create_tween()
+	_light_shift.tween_property(_water, "daylight", float(DAYLIGHT[state]), maxf(time, 0.001))
+
+
+## 停電以後天上偶爾亮一下，看得到對岸還在；浪來之前那一下最亮。關掉閃光的人不會看到。
+func _lightning(state := "flash") -> void:
+	if Settings.get_reduce_flashes():
+		return
+	_glimmer_in = randf_range(GLIMMER_EVERY.x, GLIMMER_EVERY.y)
+	_shift_light(state, 0.06)
 	await get_tree().create_timer(0.16).timeout
-	if _dark and is_instance_valid(host) and host.stage() != null:
-		host.stage().set_light_state("dark", 0.7)
+	if _dark and is_instance_valid(host) and host.stage() != null and is_instance_valid(_water):
+		_shift_light("dark", 0.7)
+
+
+func _flicker_far_sky(delta: float) -> void:
+	if not _dark or phase == Phase.LEAVE:
+		return
+	_glimmer_in -= delta
+	if _glimmer_in <= 0.0:
+		_lightning("glimmer")
 
 
 # --- 說話與畫面上的字 ---------------------------------------------------------

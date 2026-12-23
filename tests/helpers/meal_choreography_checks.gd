@@ -49,10 +49,14 @@ static func run(s: TestSuite) -> void:
 	monitor.player = player
 	s.runner.add_child(player)
 	s.runner.add_child(monitor)
+	# A busy computer runs physics late: hand and utensil must share one clock, or the tips miss the lips.
+	var ticks := Engine.physics_ticks_per_second
+	Engine.physics_ticks_per_second = 1
 	player.play(&"meal_choreography_fixture", {"steps": steps})
 	var deadline := Time.get_ticks_msec() + 60000
 	while player.steps_run < steps.size() - 1 and Time.get_ticks_msec() < deadline:
 		await s.frames(1)
+	Engine.physics_ticks_per_second = ticks
 	s.check(player.steps_run == steps.size() - 1, "formal eating beat completes through the real dispatcher")
 	s.check(monitor.samples > 12 and monitor.contact_error < .08, "actual full-weight palm stays reachable throughout the eating path (%.5f)" % monitor.contact_error)
 	s.check(monitor.hold_error < .08, "same rotating utensil remains joined to the actual palm (%.5f)" % monitor.hold_error)

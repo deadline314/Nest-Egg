@@ -38,52 +38,17 @@
    "source_width": 1536
   },
   {
-   "id": "outage",
-   "kind": "poly",
-   "color": "#111a27",
-   "alpha": 0.0,
-   "points": [
-    [
-     228.8,
-     -122.4
-    ],
-    [
-     1953.6,
-     -122.4
-    ],
-    [
-     1953.6,
-     300.0
-    ],
-    [
-     228.8,
-     300.0
-    ]
-   ]
-  },
-  {
    "id": "lightning",
-   "kind": "poly",
-   "color": "#48668c",
-   "alpha": 0.0,
-   "points": [
-    [
-     228.8,
-     -122.4
-    ],
-    [
-     1953.6,
-     -122.4
-    ],
-    [
-     1953.6,
-     300.0
-    ],
-    [
-     228.8,
-     300.0
-    ]
-   ]
+   "kind": "sprite",
+   "path": "res://art/environment/stages/ch5_flood_lightning.webp",
+   "pos": [
+    52.8,
+    -122.4
+   ],
+   "scale": 1.2375,
+   "filter": "linear",
+   "source_width": 1536,
+   "alpha": 0.0
   },
   {
    "kind": "sprite",
@@ -248,8 +213,20 @@
    ],
    "layers": {
     "street_lit": 0.0,
-    "outage": 0.94,
-    "lightning": 0.0
+    "lightning": 0.1
+   }
+  },
+  "glimmer": {
+   "ambient": "#6e7d9c",
+   "lights": [
+    0.0,
+    0.0,
+    0.0,
+    1.6
+   ],
+   "layers": {
+    "street_lit": 0.0,
+    "lightning": 0.42
    }
   },
   "flash": {
@@ -262,8 +239,7 @@
    ],
    "layers": {
     "street_lit": 0.0,
-    "outage": 0.94,
-    "lightning": 0.55
+    "lightning": 0.9
    }
   },
   "lit": {
@@ -276,7 +252,6 @@
    ],
    "layers": {
     "street_lit": 1.0,
-    "outage": 0.0,
     "lightning": 0.0
    }
   }

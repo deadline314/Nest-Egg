@@ -35,6 +35,7 @@ FLOOR = 300.0
 GROUND = 320                       # 關卡的地面線（像素）
 STREET_SET = LevelSet("ch5_flood_street", floor=FLOOR, scale=S, anchor="harbor_street__restore_queue_sign", anchor_x=772 * S)
 DARK_SET = LevelSet("ch5_flood_blackout", floor=FLOOR, scale=S, anchor="harbor_street__restore_queue_sign", anchor_x=772 * S)
+FLASH_SET = LevelSet("ch5_flood_lightning", floor=FLOOR, scale=S, anchor="harbor_street__restore_queue_sign", anchor_x=772 * S)
 PLATE_TOP = round(FLOOR - (GROUND - STREET_SET.plate["rect"][1]) * S, 1)
 ROPES = (628, 383)                 # 救生繩的中心，一條長 195 個關卡像素
 SURGES = ((640,), (440, 325))      # 前半、後半走到哪裡會來浪
@@ -51,9 +52,6 @@ def _afloat(prop: str, level_x: float, up: float, ident: str | None = None, supp
     return {**({"id": ident} if ident else {}), **layer, "support": support}
 
 
-ACROSS = [[_at(104), PLATE_TOP], [_at(888), PLATE_TOP], [_at(888), FLOOR], [_at(104), FLOOR]]   # 當舖以外的整條街
-
-
 def _street_layers() -> tuple[dict, ...]:
     lit, *props = STREET_SET.layers(PLATE_TOP, walls=True)   # 當舖的招牌在牆上；店裡有發電機，停電也亮著
     dark = DARK_SET.layers(PLATE_TOP)[0]
@@ -61,11 +59,8 @@ def _street_layers() -> tuple[dict, ...]:
     return (
         {"kind": "gradient", "top": "#05080d", "bottom": "#05080d", "parallax": 0.0},
         dark, {"id": "street_lit", **lit},
-        # 停電以後對岸的窗也暗下來；當舖那一棟（關卡 x 104 以前）不蓋
-        {"id": "outage", "kind": "poly", "color": "#111a27", "alpha": 0.0,
-         "points": ACROSS},
-        # 停電後的閃電：背後一片冷光，人和繩子是剪影；窗和路燈沒電，不跟著亮
-        {"id": "lightning", "kind": "poly", "color": "#48668c", "alpha": 0.0, "points": ACROSS},
+        # 閃電照亮的同一條街（窗和路燈照樣沒電）；平常留一點點，看得出對岸還在
+        {"id": "lightning", **FLASH_SET.layers(PLATE_TOP)[0], "alpha": 0.0},
         *props,
         _afloat("half_sunk_sign", 660, 0, support="立在地上，下半截泡在水裡"),
         _afloat("drowned_van", 392, 14, "van"),
@@ -80,11 +75,14 @@ def _street_layers() -> tuple[dict, ...]:
     )
 
 
+def _light(ambient: str, street: float, lightning: float, lit: bool) -> dict:
+    return {"ambient": ambient, "lights": [1.0] * 4 if lit else [0.0, 0.0, 0.0, 1.6], "layers": {"street_lit": street, "lightning": lightning}}
+
+
 STREET = Stage(
     STREET_ID, floor=FLOOR, scale=S, shot=(_at(752) - 70, CAMERA_Y, 1.0), layers=_street_layers(),
-    light_states=(("dark", {"ambient": "#5a6680", "lights": [0.0, 0.0, 0.0, 1.6], "layers": {"street_lit": 0.0, "outage": 0.94, "lightning": 0.0}}),
-                  ("flash", {"ambient": "#8ea2c4", "lights": [0.0, 0.0, 0.0, 1.6], "layers": {"street_lit": 0.0, "outage": 0.94, "lightning": 0.55}}),
-                  ("lit", {"ambient": "#6a7690", "lights": [1.0, 1.0, 1.0, 1.0], "layers": {"street_lit": 1.0, "outage": 0.0, "lightning": 0.0}})),
+    light_states=(("dark", _light("#5a6680", 0.0, 0.1, lit=False)), ("glimmer", _light("#6e7d9c", 0.0, 0.42, lit=False)),
+                  ("flash", _light("#8ea2c4", 0.0, 0.9, lit=False)), ("lit", _light("#6a7690", 1.0, 0.0, lit=True))),
 )
 
 START, HALFWAY, DOOR = _at(752), _at(500), _at(94)

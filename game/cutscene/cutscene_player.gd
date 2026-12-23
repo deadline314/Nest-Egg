@@ -604,7 +604,7 @@ func _wait_time(seconds: float) -> void:
 
 
 func _wait_tween(tween: Tween) -> void:
-	while tween.is_valid() and tween.is_running() and not skipping and _running:
+	while tween.is_valid() and not skipping and _running:
 		await get_tree().process_frame
 
 
@@ -716,6 +716,9 @@ func _do_prop_move(step: Dictionary) -> void:
 		var angle := float(step["angle"])
 		var turning := tween.tween_property(node, "rotation", angle, duration) if hold == null else tween.tween_property(hold, "turn", hold.turn_for(angle), duration)
 		turning.set_trans(trans).set_ease(Tween.EASE_IN_OUT)
+	var carried := hold if hold != null else _stage.prop_hold(str(node.get_meta(&"parent_prop", "")))
+	if carried != null:
+		carried.drive(tween)
 	if step.get("wait", true):
 		await _wait_tween(tween)
 		if _running and not skipping:

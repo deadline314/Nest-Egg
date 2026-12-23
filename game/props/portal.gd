@@ -40,6 +40,9 @@ const RATTLE_TIME := 0.35
 const RATTLE_PX := 1.2
 const RATTLE_NOISE := 0.35
 
+## 門可以進的時候狀態燈的顏色與亮度；照成過場底圖時會換（底圖存不下超過 1 的亮度，太亮會變成白的）。
+var open_color := Palette.NEON_YELLOW
+var mark_glow := 1.6
 var data: PortalData
 var cell := Vector2i.ZERO
 ## 所在區域的 id（關卡在加進場景樹之前設定），決定門的材質。
@@ -450,8 +453,8 @@ func _draw_door_state(shake: float) -> void:
 	var marks := state_marks()
 	var r := maxf(1.4, data.width * 0.055)
 	if marks["lamp_lit"]:
-		var color := Palette.DANGER.darkened(0.1) if marks["lamp_red"] else Palette.NEON_YELLOW
-		draw_rect(Rect2(lamp - Vector2(r * 1.4, r * 0.7), Vector2(r * 2.8, r * 1.4)), LightKit.glow(color, 1.6))
+		var color := Palette.DANGER.darkened(0.1) if marks["lamp_red"] else open_color
+		draw_rect(Rect2(lamp - Vector2(r * 1.4, r * 0.7), Vector2(r * 2.8, r * 1.4)), LightKit.glow(color, mark_glow))
 	else:
 		draw_rect(Rect2(lamp - Vector2(r * 1.4, r * 0.7), Vector2(r * 2.8, r * 1.4)), Color(0.16, 0.16, 0.18, 0.9))
 	if marks["arrow"]:
@@ -459,7 +462,7 @@ func _draw_door_state(shake: float) -> void:
 		var bob := 0.0 if Settings.get_reduce_ui_motion() else 0.8 * sin(_time * 2.2)
 		var y := lamp.y + r * 1.6 + bob
 		draw_polyline(PackedVector2Array([Vector2(lamp.x - r * 1.3, y), Vector2(lamp.x, y + r * 1.2), Vector2(lamp.x + r * 1.3, y)]),
-			Color(LightKit.glow(UiStyle.color(&"accent"), 1.2), 0.8), 0.8)
+			Color(LightKit.glow(UiStyle.color(&"accent"), minf(1.2, mark_glow)), 0.8), 0.8)
 
 
 func _accent() -> Color:

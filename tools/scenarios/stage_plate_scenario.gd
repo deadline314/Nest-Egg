@@ -7,6 +7,8 @@ extends ScenarioBase
 const WEBP_QUALITY := 0.93
 ## 屋頂信標照格子明滅，照相時會剛好只亮一半：照的時候讓它一直亮。
 const BEACON_BLINK := "step(0.0, sin(TIME * beacon_rate * 6.2831 + h * 20.0))"
+## 停電的街：entry 的 dark_from（關卡 x）以右，窗和信標都不亮。
+const WINDOW_OUT := "	COLOR.a *= mix(1.0, blink, beacon);\n"
 
 
 func run() -> void:
@@ -15,8 +17,9 @@ func run() -> void:
 	var quality := Settings.get_light_quality()
 	Settings.set_light_quality(LightQuality.Tier.HIGH)   # 中、低檔的關卡畫在另一層小畫面上，照下來會是空白
 	var windows := LightKit.window_life_material().shader
-	_expect_blink(windows.code.contains(BEACON_BLINK))
-	windows.code = windows.code.replace(BEACON_BLINK, "1.0")
+	_expect_blink(windows.code.contains(BEACON_BLINK) and windows.code.contains(WINDOW_OUT))
+	windows.code = windows.code.replace(BEACON_BLINK, "1.0").replace(WINDOW_OUT, WINDOW_OUT + "	COLOR.a *= step(world_pos.x, dark_from);\n") \
+			.replace("varying vec2 world_pos;", "uniform float dark_from = 1e9;\nvarying vec2 world_pos;")
 	var file: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(StagePlates.DATA_PATH))
 	var only := PackedStringArray()
 	for arg in OS.get_cmdline_user_args():
@@ -46,6 +49,12 @@ func _shoot(id: String, entry: Dictionary) -> void:
 	level._lighting._lightning_gap = 1.0e9
 	await wait(TITLE_CARD_TIME)
 	_hide_entities(entry.get("doors", []))
+	if entry.has("dark_from"):
+		for walls in level.find_children("*", "BackWall", true, false):
+			if (walls as BackWall).window_material() != null:
+				(walls as BackWall).window_material().set_shader_parameter(&"dark_from", float(entry["dark_from"]))
+			for light in walls.find_children("StreetLight*", "", false, false):
+				(light as Node2D).visible = light.position.x < float(entry["dark_from"])
 	for lamp in level.find_children("*", "LampSearch", true, false):
 		(lamp as LampSearch).hide()   # 掛在哪裡由玩家決定，照下來就會永遠掛在那裡
 	for node: CanvasItem in [level._rain, level._wet_ground]:
@@ -54,6 +63,9 @@ func _shoot(id: String, entry: Dictionary) -> void:
 	for node in level.find_children("*", "CanvasLayer", true, false):
 		if not node is PostProcess:
 			(node as CanvasLayer).hide()
+	for node in level.find_children("*", "Node2D", true, false):
+		if node is LevelBackground._Traffic:
+			(node as Node2D).hide()   # 飛行車照下來會停在半空中
 	for field: CanvasItem in [Fx._soft, Fx._glow]:
 		field.hide()   # 已經冒出來的蒸氣與火花也一樣，照下來就不會動了
 	for prop in get_tree().get_nodes_in_group(PropNode.GROUP):
@@ -95,6 +107,11 @@ func _hide_entities(doors: Array) -> void:
 		var door := entity as Portal
 		if door != null and door.data != null and doors.has(String(door.data.id)):
 			door._prompt.hide()
+			door.open_color = UiStyle.color(&"accent")
+			door.mark_glow = 0.9
+			for light in door.find_children("*", "PointLight2D", false, false):
+				(light as PointLight2D).color = door.open_color
+			door.queue_redraw()
 			door.set_process(false)
 		elif entity is CanvasItem:
 			(entity as CanvasItem).hide()
@@ -136,4 +153,4 @@ static func _is_blank(image: Image) -> bool:
 func _expect_blink(found: bool) -> void:
 	if not found:
 		failures += 1
-		push_error("[StagePlate] window_life.gdshader 的信標明滅改寫過，照片裡的信標可能只亮一半")
+		push_error("[StagePlate] window_life.gdshader 的信標明滅改寫過，照片裡的信標可能只亮一半、停電的窗可能還亮著")

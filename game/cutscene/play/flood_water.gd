@@ -1,17 +1,20 @@
 extends Node2D
 ## 淹水街道的水（ST-83）：一條會起伏的水線，前面一片蓋住腿的水身，後面一段看得到的水面。座標是舞台座標。
-## 湧浪是一個往右推的浪頭；水身倒映岸上的燈（flood_water.gdshader 取水線上面的畫面）。
+## 湧浪是一個往右推的浪頭。形狀在這裡算（人和漂著的東西要跟著它），厚薄、白沫、水花與倒影在 flood_water.gdshader，
+## 後面那段水面在 flood_surface.gdshader；飛起來的水珠是少少幾顆、同一張貼圖，一次送出去。
 
-const SHADER := preload("res://game/cutscene/play/flood_water.gdshader")
-const STEP := 10.0
+const BODY_SHADER := preload("res://game/cutscene/play/flood_water.gdshader")
+const SURFACE_SHADER := preload("res://game/cutscene/play/flood_surface.gdshader")
+const STEP := 6.0
 const BODY := 170.0          ## 水身往下畫多深（到畫面外）
+const ABOVE := 52.0          ## 水線上面留多高給白沫和水花
 const SURFACE := 13.0        ## 看得到的水面有多寬：從牆腳到水線
 const CREST_WIDTH := 46.0
 const CREST_HEIGHT := 32.0
-const FOAM := Color(0.78, 0.88, 0.92)
-const LINE := Color(0.62, 0.78, 0.84, 0.45)
-const FAR := Color(0.13, 0.2, 0.26, 0.96)
-const DROPS := 36
+const FOAM := Color(0.84, 0.93, 0.96)
+const DROPS := 32
+const SPRAY_EVERY := 0.07    ## 浪頭每隔多久甩出一顆水珠
+const BURST_TIME := 0.55     ## 打在人身上的水花多久落完
 
 ## 水線的高度（舞台 y）與畫的範圍。
 var line_y := 0.0
@@ -19,17 +22,25 @@ var view := Vector2(0.0, 640.0)
 ## 浪頭的位置；INF＝沒有浪。
 var crest_x := INF
 var crest_power := 1.0
+## 站在水裡的人；四周有多亮（停電後白沫也暗）。
+var body_x := 0.0
+var daylight := 1.0
 
 var _time := 0.0
-var _edge := PackedVector2Array()
+var _burst := 0.0
+var _spray_in := 0.0
 var _body := PackedVector2Array()
 var _uvs := PackedVector2Array()
 var _far := PackedVector2Array()
+var _far_uvs := PackedVector2Array()
+var _strip := PackedInt32Array()   ## 上緣、下緣一格一格接成的三角形
 var _back: Node2D
 var _front: Node2D
+var _air: Node2D
 var _material: ShaderMaterial
+var _surface: ShaderMaterial
 var _calm := false
-## 水花：位置、速度、剩幾秒，用完的留著下次再用。
+## 水珠：位置、速度、剩幾秒，用完的留著下次再用。
 var _drops := PackedVector2Array()
 var _speeds := PackedVector2Array()
 var _lives := PackedFloat32Array()
@@ -43,17 +54,20 @@ func setup(behind: Node2D, before: Node2D) -> void:
 	_speeds.resize(DROPS)
 	_lives.resize(DROPS)
 	_material = ShaderMaterial.new()
-	_material.shader = SHADER
+	_material.shader = BODY_SHADER
+	_surface = ShaderMaterial.new()
+	_surface.shader = SURFACE_SHADER
 	_back = Node2D.new()
-	_back.draw.connect(_draw_far)
+	_back.material = _surface
+	_back.draw.connect(func() -> void: _draw_strip(_back, _far, _far_uvs))
 	behind.add_child(_back)
 	_front = Node2D.new()
 	_front.material = _material
-	_front.draw.connect(_draw_body)
+	_front.draw.connect(func() -> void: _draw_strip(_front, _body, _uvs))
 	before.add_child(_front)
-	var line := Node2D.new()
-	line.draw.connect(_draw_line.bind(line))
-	_front.add_child(line)
+	_air = Node2D.new()
+	_air.draw.connect(_draw_drops)
+	_front.add_child(_air)
 
 
 func close() -> void:
@@ -81,75 +95,82 @@ func splash(at: Vector2, push: float, count: int) -> void:
 	if _calm:
 		count = ceili(count * 0.4)
 	for i in count:
-		_drops[_next_drop] = at + Vector2(randf_range(-8.0, 8.0), randf_range(-4.0, 2.0))
-		_speeds[_next_drop] = Vector2(push * randf_range(0.2, 1.0), randf_range(-150.0, -60.0))
-		_lives[_next_drop] = randf_range(0.35, 0.7)
-		_next_drop = (_next_drop + 1) % DROPS
+		_throw(at + Vector2(randf_range(-8.0, 8.0), randf_range(-4.0, 2.0)), Vector2(push * randf_range(0.2, 1.0), randf_range(-150.0, -60.0)))
+
+
+## 浪打在人身上：身前噴起一片水，再加幾顆水珠。
+func strike(at: Vector2, push: float) -> void:
+	_burst = 0.45 if _calm else 1.0
+	splash(at, push, 10)
+
+
+func _throw(at: Vector2, speed: Vector2) -> void:
+	_drops[_next_drop] = at
+	_speeds[_next_drop] = speed
+	_lives[_next_drop] = randf_range(0.35, 0.7)
+	_next_drop = (_next_drop + 1) % DROPS
 
 
 func advance(delta: float, pixels_to_uv: float) -> void:
 	_time += delta
+	_burst = maxf(0.0, _burst - delta / BURST_TIME)
 	for i in DROPS:
 		if _lives[i] > 0.0:
 			_lives[i] -= delta
 			_speeds[i] += Vector2(0.0, 420.0 * delta)
 			_drops[i] += _speeds[i] * delta
+	_spray_in -= delta
+	if crest_x != INF and _spray_in <= 0.0 and not _calm:
+		_spray_in = SPRAY_EVERY
+		var x := crest_x + randf_range(-6.0, 10.0)
+		_throw(Vector2(x, surface_at(x) - 1.0), Vector2(randf_range(20.0, 75.0), randf_range(-70.0, -20.0)) * crest_power)
 	_material.set_shader_parameter(&"pixels_to_uv", pixels_to_uv)
-	_material.set_shader_parameter(&"clock", _time)
+	_material.set_shader_parameter(&"crest_x", crest_x if crest_x != INF else 0.0)
+	_material.set_shader_parameter(&"crest", crest_power if crest_x != INF else 0.0)
+	_material.set_shader_parameter(&"body_x", body_x)
+	_material.set_shader_parameter(&"burst", _burst)
+	for material: ShaderMaterial in [_material, _surface]:
+		material.set_shader_parameter(&"clock", _time)
+		material.set_shader_parameter(&"daylight", daylight)
 	_shape()
 	_back.queue_redraw()
 	_front.queue_redraw()
-	(_front.get_child(0) as Node2D).queue_redraw()
+	_air.queue_redraw()
 
 
 func _shape() -> void:
 	var count := ceili((view.y - view.x) / STEP) + 1
-	if _edge.size() != count:
-		_edge.resize(count)
-		_body.resize(count * 2)
-		_uvs.resize(count * 2)
-		_far.resize(count * 2)
+	if _body.size() != count * 2:
+		for points: PackedVector2Array in [_body, _uvs, _far, _far_uvs]:
+			points.resize(count * 2)
+		_strip.clear()
+		for i in count - 1:
+			var at := i * 2
+			_strip.append_array([at, at + 1, at + 2, at + 2, at + 1, at + 3])
 	for i in count:
 		var x := view.x + i * STEP
 		var y := surface_at(x)
-		var last := count * 2 - 1 - i
-		_edge[i] = Vector2(x, y)
-		_body[i] = _edge[i]
-		_uvs[i] = Vector2(x, 0.0)
-		_body[last] = Vector2(x, y + BODY)
-		_uvs[last] = Vector2(x, BODY)
+		_body[i * 2] = Vector2(x, y - ABOVE)
+		_uvs[i * 2] = Vector2(x, -ABOVE)
+		_body[i * 2 + 1] = Vector2(x, y + BODY)
+		_uvs[i * 2 + 1] = Vector2(x, BODY)
 		# 牆腳那一側起伏小一點，浪頭在遠處也矮一點
-		_far[i] = Vector2(x, minf(lerpf(line_y, y, 0.55) - SURFACE, y - 3.0))
-		_far[last] = Vector2(x, y + 1.0)
+		_far[i * 2] = Vector2(x, minf(lerpf(line_y, y, 0.55) - SURFACE, y - 3.0))
+		_far_uvs[i * 2] = Vector2(x, 0.0)
+		_far[i * 2 + 1] = Vector2(x, y + 1.0)
+		_far_uvs[i * 2 + 1] = Vector2(x, 1.0)
 
 
-func _draw_far() -> void:
-	_back.draw_colored_polygon(_far, FAR)
-	# 水面上一道一道的反光，順著水流往右漂
-	for i in 14:
-		var span := view.y - view.x
-		var x := view.x + fposmod(i * 97.0 + _time * (9.0 + i % 4 * 3.0), span)
-		var depth := 0.2 + 0.7 * fposmod(i * 0.37, 1.0)
-		var y := surface_at(x) - SURFACE * depth
-		_back.draw_line(Vector2(x, y), Vector2(x + 14.0 + i % 5 * 6.0, y + 0.4), Color(0.45, 0.6, 0.68, 0.32), 1.0)
+## 自己給三角形：交給引擎切的話會切出很長的三角形，浪頭附近的深度就算歪了。
+func _draw_strip(node: Node2D, points: PackedVector2Array, uvs: PackedVector2Array) -> void:
+	if not _strip.is_empty():
+		RenderingServer.canvas_item_add_triangle_array(node.get_canvas_item(), _strip, points, PackedColorArray([Color.WHITE]), uvs)
 
 
-func _draw_body() -> void:
-	_front.draw_polygon(_body, PackedColorArray([Color.WHITE]), _uvs)
-
-
-func _draw_line(node: Node2D) -> void:
-	node.draw_polyline(_edge, LINE, 1.2)
-	if crest_x != INF:
-		# 浪頭上緣的白沫：碎的短線，跟著浪走
-		for i in 14:
-			var x := crest_x + (i - 9.0) * 6.5 + sin(_time * 7.0 + i) * 2.0
-			var y := surface_at(x)
-			var drop := 1.0 + absf(sin(i * 2.7 + _time * 3.0)) * 5.0   # 白沫沿著浪頭往下掛
-			var width := 2.0 + absf(sin(i * 5.3)) * 4.0
-			var strength := 0.2 + 0.35 * absf(sin(i * 3.9 + _time * 2.0))
-			node.draw_line(Vector2(x, y + drop), Vector2(x + width, surface_at(x + width) + drop + 0.5), Color(FOAM, strength * crest_power), 1.2)
+func _draw_drops() -> void:
+	var dot := LightKit.soft_texture()
 	for i in DROPS:
 		if _lives[i] > 0.0:
-			var tail := _speeds[i].normalized() * 3.0
-			node.draw_line(_drops[i], _drops[i] - tail, Color(FOAM, minf(0.7, _lives[i] * 2.0)), 1.2)
+			var size := 2.6 + fposmod(i * 0.618, 1.0) * 3.0   # 柔邊的圓點，看起來大約一半大
+			var shade := FOAM * daylight
+			_air.draw_texture_rect(dot, Rect2(_drops[i] - Vector2.ONE * size * 0.5, Vector2.ONE * size), false, Color(shade, minf(1.0, _lives[i] * 3.0)))

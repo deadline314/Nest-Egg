@@ -14,6 +14,7 @@ var _texture_width := 1.0
 var _original_z := 0
 var _original_relative := true
 var _follow_rotation := false
+var _turning: Array[Tween] = []  ## 拿著的東西正在轉的動畫，和手同一個時鐘往前走
 var turn := 0.0  ## 在手指間轉了多少（弧度，舞台方向）；只給不跟手腕轉的握法
 var _hand_bone: WeakRef
 var _hand_start_angle := 0.0
@@ -110,7 +111,23 @@ func _sway(pivot: float, delta: float) -> float:
 	return SWAY_LIMIT * tanh((pivot - _bob) / _sway_length / SWAY_LIMIT)
 
 
+## 轉動由手推進：手用畫面的時間、動畫預設用物理的時間，電腦忙的時候手到了、東西還差一點沒轉完。
+func drive(tween: Tween) -> void:
+	tween.pause()
+	_turning.append(tween)
+
+
+func _advance_turning(delta: float) -> void:
+	for index in range(_turning.size() - 1, -1, -1):
+		var tween := _turning[index]
+		if tween.is_valid() and tween.custom_step(delta):
+			continue
+		tween.kill()
+		_turning.remove_at(index)
+
+
 func update(stage: Node2D, delta := 0.0) -> bool:
+	_advance_turning(delta)
 	var sprite := _sprite.get_ref() as StageLayers._Sprite if _sprite != null else null
 	var actor := _actor.get_ref() as CutsceneActor if _actor != null else null
 	if not is_instance_valid(sprite) or not is_instance_valid(actor) or actor.rig == null or sprite.texture == null or sprite.texture.get_width() <= 0 or not is_instance_valid(stage):
@@ -178,6 +195,10 @@ func owns_hand(actor: CutsceneActor, hand: StringName) -> bool:
 
 
 func release() -> void:
+	for tween in _turning:
+		if tween.is_valid():
+			tween.play()  # 放下以後沒有手帶著，自己轉完
+	_turning.clear()
 	var sprite := _sprite.get_ref() as StageLayers._Sprite if _sprite != null else null
 	if is_instance_valid(sprite):
 		if _bound_rig != null:
