@@ -19,6 +19,8 @@ spec["whole_limbs"] = {"body": "Q",                          the stage picture w
                                                              "dim": {"area": [[x, y], ...], "by": 1.7} for skin on a part whose "tint"
                                                              brightens the cloth
                        "hem": 662,                           y of the hem of a coat that covers the hip: it stays on the pelvis
+                       "skirt": [[x, y], ...],               outline below the hip of a long coat or an apron: with "hem", only this stays
+                                                             on the pelvis and the near leg is drawn behind it
                        "neck": [[x, y], ...],                outline of the neck on the body picture, when the old torso has none
                        "rim": 9,                             px of pale rim to take off the stage picture (less for cloth without an outline)
                        "plates": {"from": "base", "seed": 1, "parts": {"armor_knee": {}}},
@@ -149,8 +151,8 @@ def draw(kind: str, cfg: dict, work: Path, character: str, again: bool) -> np.nd
         asked = source
         if cfg.get("erase"):  # what the model must not take for the near limb is simply not in the picture it gets
             shown = load(source)
-            gone = cv2.fillPoly(np.zeros(shown.shape[:2], np.uint8), [np.int32(shape) for shape in cfg["erase"]], 1)
-            shown[gone > 0] = 0
+            for shape in cfg["erase"]:  # one at a time: fillPoly leaves the overlap of two outlines in one call untouched
+                shown[cv2.fillPoly(np.zeros(shown.shape[:2], np.uint8), [np.int32(shape)], 1) > 0] = 0
             asked = target.with_name(f"{kind}_source.png")
             Image.fromarray(shown).save(asked)
         made = qwen(HEAD + cfg.get("prompt", PROMPTS[kind]) + TAIL, images=[str(asked)], seed=cfg.get("seed", 602),
@@ -192,7 +194,8 @@ def take(kind: str, cfg: dict, picture: np.ndarray, work: Path, near: dict, reac
         found |= cv2.fillPoly(np.zeros(found.shape, np.uint8), [np.int32(near["lower_outline"])], 1) > 0
     solid = limb[:, :, 3] > 127
     if cfg.get("drop"):  # and what it took of the neighbour
-        solid &= cv2.fillPoly(np.zeros(found.shape, np.uint8), [np.int32(shape) for shape in cfg["drop"]], 1) == 0
+        for shape in cfg["drop"]:
+            solid &= cv2.fillPoly(np.zeros(found.shape, np.uint8), [np.int32(shape)], 1) == 0
     ring = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15))
     mask = main_piece(cv2.morphologyEx((found & solid).astype(np.uint8), cv2.MORPH_CLOSE, ring) > 0) & solid
     outlines, _ = cv2.findContours(mask.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
@@ -392,7 +395,7 @@ def cut(spec: dict, cfg: dict, limbs: dict[str, np.ndarray], body: np.ndarray | 
     if "leg" in limbs:
         leg, hip, knee, ankle = limbs["leg"], J["hip"], J["knee"], J["ankle"]
         shape, hem = leg.shape[:2], cfg.get("hem")
-        if hem:
+        if hem and "from" not in cfg["leg"]:  # a leg that was drawn has its thigh
             leg = under_skirt(leg, hem, hip[1] - 120)
         zone = fraction * float(np.linalg.norm(knee - hip))
         parts["foot"] = cover(leg, end_split(leg, knee, ankle)[0])
@@ -429,6 +432,8 @@ def cut(spec: dict, cfg: dict, limbs: dict[str, np.ndarray], body: np.ndarray | 
             parts["torso"] = cover(torso, belly)
             centre, half = across(body[:, :, 3], waist, hip, hip)
             below = np.where(rows > hem, 1.0, 0.0) if hem else beyond(shape, waist, hip, hip, 0.0)
+            if cfg.get("skirt"):
+                below = ((rows > hip[1]) & (cv2.fillPoly(np.zeros(shape, np.uint8), [np.int32(cfg["skirt"])], 1) == 0)).astype(float)
             parts["pelvis"] = cover(body, beyond(shape, waist, hip, waist, -bend) * np.maximum(1.0 - below, disc(shape, centre, half * 0.96)))
     if "arm" in limbs:
         arm, shoulder, elbow, palm = limbs["arm"], J["shoulder"], J["elbow"], J["palm"]
@@ -483,6 +488,10 @@ def write(spec: dict, parts: dict[str, np.ndarray], moved: dict, work: Path, cha
         order = {"hand_front": 9, "arm_front_lower": 10, "hand_back": -7, "arm_back_lower": -6}
         for part in skin["parts"]:
             part["z"] = order.get(part["name"], part["z"])
+    if "skirt" in spec["whole_limbs"]:  # it hangs over both legs down to the knee
+        for part in skin["parts"]:
+            if part["name"] in ("leg_front_upper", "leg_front_lower", "foot_front"):
+                part["z"] = -1
     (out / "character.json").write_text(json.dumps(skin, ensure_ascii=False, indent=2) + "\n", encoding="utf8", newline="\n")
 
 

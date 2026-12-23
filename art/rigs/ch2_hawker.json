@@ -129,6 +129,44 @@
         0.0,
         11.41
       ]
+    },
+    {
+      "name": "coat_1",
+      "parent": "hip",
+      "pos": [
+        0.0,
+        -5.25
+      ]
+    },
+    {
+      "name": "coat_2",
+      "parent": "coat_1",
+      "pos": [
+        0.0,
+        17.09
+      ]
+    }
+  ],
+  "springs": [
+    {
+      "bone": "coat_1",
+      "rest": 0.0,
+      "gain": 0.3,
+      "stiffness": 110,
+      "damping": 14,
+      "min": -0.12,
+      "max": 0.2,
+      "drape": "leg_front_upper",
+      "drape_tip": "coat_2"
+    },
+    {
+      "bone": "coat_2",
+      "rest": 0.0,
+      "gain": 0.3,
+      "stiffness": 110,
+      "damping": 14,
+      "min": -0.12,
+      "max": 0.2
     }
   ],
   "weapon_anchor": {

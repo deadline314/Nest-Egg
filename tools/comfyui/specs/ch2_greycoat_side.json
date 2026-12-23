@@ -823,5 +823,159 @@
     "out": "art/portraits/ch2_greycoat.png",
     "size": 256
   },
-  "whole_limbs": {"line": 2, "arm": {"cut": "base", "over": "sleeve"}}
+  "whole_limbs": {
+    "line": 2,
+    "arm": {
+      "cut": "base",
+      "over": "sleeve"
+    },
+    "body": "P",
+    "rim": 2,
+    "hem": 1104,
+    "skirt": [
+      [
+        320,
+        660
+      ],
+      [
+        645,
+        660
+      ],
+      [
+        660,
+        860
+      ],
+      [
+        664,
+        1075
+      ],
+      [
+        652,
+        1084
+      ],
+      [
+        618,
+        1086
+      ],
+      [
+        618,
+        1101
+      ],
+      [
+        530,
+        1108
+      ],
+      [
+        418,
+        1101
+      ],
+      [
+        336,
+        1088
+      ]
+    ],
+    "leg": {
+      "from": "P",
+      "seed": 1,
+      "prompt": "<image1> shows the lower part of one leg of a standing man seen from the side: a black rubber boot and the lower end of dark charcoal trousers. Continue the trousers straight upwards to the hip: paint the knee and the whole thigh above it, long and slim, slightly wider towards the top, the same cloth, the same colour, a few long soft folds, the upper end closes in a smooth round shape. Keep everything that is already in the picture at exactly the same position, size, drawing style, colours and outlines. One clean continuous black outline on the front and on the back, nothing else in the picture.",
+      "erase": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1024,
+            0
+          ],
+          [
+            1024,
+            1107
+          ],
+          [
+            0,
+            1107
+          ]
+        ],
+        [
+          [
+            512,
+            1100
+          ],
+          [
+            506,
+            1152
+          ],
+          [
+            492,
+            1182
+          ],
+          [
+            494,
+            1215
+          ],
+          [
+            487,
+            1228
+          ],
+          [
+            487,
+            1310
+          ],
+          [
+            478,
+            1390
+          ],
+          [
+            498,
+            1422
+          ],
+          [
+            550,
+            1440
+          ],
+          [
+            580,
+            1465
+          ],
+          [
+            580,
+            1520
+          ],
+          [
+            1000,
+            1520
+          ],
+          [
+            1000,
+            1100
+          ]
+        ]
+      ]
+    },
+    "keep": [
+      "torso"
+    ]
+  },
+  "sway": [
+    {
+      "id": "coat_hem",
+      "part": "pelvis",
+      "from": [
+        482,
+        755
+      ],
+      "to": [
+        489,
+        1103
+      ],
+      "width": 325,
+      "pad": 72,
+      "gain": 0.35,
+      "stiffness": 90,
+      "damping": 11,
+      "min": -0.14,
+      "max": 0.2
+    }
+  ]
 }

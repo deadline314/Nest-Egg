@@ -9,26 +9,26 @@
     "pelvis": {
       "file": "parts/pelvis.png",
       "size": [
-        220,
-        189
+        231,
+        243
       ],
       "pivot": [
         108.8,
-        110.92
+        149.92
       ],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "torso": {
       "file": "parts/torso.png",
       "size": [
-        217,
-        313
+        203,
+        321
       ],
       "pivot": [
-        106.69,
+        92.69,
         288.78
       ],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "head": {
       "file": "parts/head.png",
@@ -45,38 +45,38 @@
     "leg_upper": {
       "file": "parts/leg_upper.png",
       "size": [
-        266,
-        334
+        149,
+        373
       ],
       "pivot": [
-        107.72,
-        86.78
+        102.78,
+        58.8
       ],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "leg_lower": {
       "file": "parts/leg_lower.png",
       "size": [
-        233,
-        269
+        133,
+        336
       ],
       "pivot": [
-        71.59,
-        9.59
+        81.21,
+        77.06
       ],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "foot": {
       "file": "parts/foot.png",
       "size": [
-        144,
-        114
+        146,
+        105
       ],
       "pivot": [
-        40.02,
-        39.57
+        41.02,
+        29.57
       ],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "arm_upper": {
       "file": "parts/arm_upper.png",
@@ -113,6 +113,17 @@
         36.34
       ],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "apron": {
+      "file": "parts/apron.png",
+      "size": [
+        192,
+        438
+      ],
+      "pivot": [
+        69.8,
+        13.0
+      ]
     }
   },
   "parts": [
@@ -166,6 +177,14 @@
       "z": 0
     },
     {
+      "name": "apron",
+      "texture": "apron",
+      "bone": "coat_1",
+      "z": 2,
+      "root_attach": true,
+      "bend_partner": "coat_2"
+    },
+    {
       "name": "torso",
       "texture": "torso",
       "bone": "chest",
@@ -175,19 +194,19 @@
       "name": "leg_front_upper",
       "texture": "leg_upper",
       "bone": "leg_front_upper",
-      "z": 3
+      "z": -1
     },
     {
       "name": "leg_front_lower",
       "texture": "leg_lower",
       "bone": "leg_front_lower",
-      "z": 3
+      "z": -1
     },
     {
       "name": "foot_front",
       "texture": "foot",
       "bone": "foot_front",
-      "z": 3
+      "z": -1
     },
     {
       "name": "head",

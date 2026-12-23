@@ -163,6 +163,28 @@
         65.51
       ],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "leg_stump": {
+      "file": "parts/leg_stump.png",
+      "size": [
+        142,
+        275
+      ],
+      "pivot": [
+        77.74,
+        46.55
+      ]
+    },
+    "leg_dropped": {
+      "file": "parts/leg_dropped.png",
+      "size": [
+        255,
+        555
+      ],
+      "pivot": [
+        91.0,
+        124.0
+      ]
     }
   },
   "parts": [

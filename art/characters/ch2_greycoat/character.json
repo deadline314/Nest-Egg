@@ -9,26 +9,26 @@
     "pelvis": {
       "file": "parts/pelvis.png",
       "size": [
-        236,
-        220
+        267,
+        486
       ],
       "pivot": [
-        108.57,
-        130.92
+        122.57,
+        172.92
       ],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "torso": {
       "file": "parts/torso.png",
       "size": [
-        232,
-        372
+        231,
+        380
       ],
       "pivot": [
         117.11,
         344.86
       ],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "head": {
       "file": "parts/head.png",
@@ -45,38 +45,38 @@
     "leg_upper": {
       "file": "parts/leg_upper.png",
       "size": [
-        271,
-        390
+        144,
+        435
       ],
       "pivot": [
-        109.03,
-        98.19
+        90.7,
+        64.59
       ],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "leg_lower": {
       "file": "parts/leg_lower.png",
       "size": [
-        267,
-        323
+        126,
+        406
       ],
       "pivot": [
-        106.51,
-        10.64
+        72.39,
+        90.2
       ],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "foot": {
       "file": "parts/foot.png",
       "size": [
-        163,
-        133
+        165,
+        123
       ],
       "pivot": [
-        41.53,
-        52.59
+        42.53,
+        41.59
       ],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "arm_upper": {
       "file": "parts/arm_upper.png",
@@ -175,19 +175,19 @@
       "name": "leg_front_upper",
       "texture": "leg_upper",
       "bone": "leg_front_upper",
-      "z": 3
+      "z": -1
     },
     {
       "name": "leg_front_lower",
       "texture": "leg_lower",
       "bone": "leg_front_lower",
-      "z": 3
+      "z": -1
     },
     {
       "name": "foot_front",
       "texture": "foot",
       "bone": "foot_front",
-      "z": 3
+      "z": -1
     },
     {
       "name": "head",

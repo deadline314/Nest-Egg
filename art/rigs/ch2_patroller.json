@@ -131,6 +131,29 @@
       ]
     }
   ],
+  "springs": [
+    {
+      "id": "coat_hem",
+      "warp": {
+        "part": "pelvis",
+        "from": [
+          138.9,
+          194.1
+        ],
+        "to": [
+          144.9,
+          364.0
+        ],
+        "width": 282.0,
+        "pad": 72
+      },
+      "gain": 0.35,
+      "stiffness": 90,
+      "damping": 11,
+      "min": -0.14,
+      "max": 0.2
+    }
+  ],
   "weapon_anchor": {
     "bone": "chest",
     "pos": [

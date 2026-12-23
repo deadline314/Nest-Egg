@@ -823,5 +823,207 @@
     "out": "art/portraits/ch2_patroller.png",
     "size": 256
   },
-  "whole_limbs": {"mend": {"torso": {"drop": [[380, 0], [700, 0], [700, 150], [380, 150]]}, "head": {"from": "base", "inside": false, "area": [[380, 0], [700, 0], [700, 140], [380, 140]]}}, "line": 2, "arm": {"cut": "base", "over": "sleeve"}}
+  "whole_limbs": {
+    "mend": {
+      "torso": {
+        "drop": [
+          [
+            380,
+            0
+          ],
+          [
+            700,
+            0
+          ],
+          [
+            700,
+            150
+          ],
+          [
+            380,
+            150
+          ]
+        ]
+      },
+      "head": {
+        "from": "base",
+        "inside": false,
+        "area": [
+          [
+            380,
+            0
+          ],
+          [
+            700,
+            0
+          ],
+          [
+            700,
+            140
+          ],
+          [
+            380,
+            140
+          ]
+        ]
+      }
+    },
+    "line": 2,
+    "arm": {
+      "cut": "base",
+      "over": "sleeve"
+    },
+    "body": "P",
+    "rim": 2,
+    "hem": 1000,
+    "skirt": [
+      [
+        330,
+        620
+      ],
+      [
+        685,
+        620
+      ],
+      [
+        690,
+        860
+      ],
+      [
+        687,
+        994
+      ],
+      [
+        664,
+        994
+      ],
+      [
+        658,
+        994
+      ],
+      [
+        540,
+        1000
+      ],
+      [
+        344,
+        990
+      ],
+      [
+        344,
+        840
+      ],
+      [
+        336,
+        828
+      ]
+    ],
+    "leg": {
+      "from": "P",
+      "seed": 1,
+      "prompt": "<image1> shows the lower part of one leg of a standing man seen from the side: a black boot and the lower end of dark charcoal trousers. Continue the trousers straight upwards to the hip: paint the knee and the whole thigh above it, long and slim, slightly wider towards the top, the same cloth, the same colour, a few long soft folds, the upper end closes in a smooth round shape. Keep everything that is already in the picture at exactly the same position, size, drawing style, colours and outlines. One clean continuous black outline on the front and on the back, nothing else in the picture.",
+      "erase": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1024,
+            0
+          ],
+          [
+            1024,
+            1004
+          ],
+          [
+            0,
+            1004
+          ]
+        ],
+        [
+          [
+            570,
+            997
+          ],
+          [
+            562,
+            1080
+          ],
+          [
+            540,
+            1160
+          ],
+          [
+            528,
+            1200
+          ],
+          [
+            514,
+            1250
+          ],
+          [
+            520,
+            1265
+          ],
+          [
+            513,
+            1300
+          ],
+          [
+            509,
+            1360
+          ],
+          [
+            516,
+            1390
+          ],
+          [
+            550,
+            1425
+          ],
+          [
+            602,
+            1445
+          ],
+          [
+            606,
+            1520
+          ],
+          [
+            1000,
+            1520
+          ],
+          [
+            1000,
+            997
+          ]
+        ]
+      ]
+    },
+    "keep": [
+      "torso"
+    ]
+  },
+  "sway": [
+    {
+      "id": "coat_hem",
+      "part": "pelvis",
+      "from": [
+        509,
+        782
+      ],
+      "to": [
+        517,
+        995
+      ],
+      "width": 353,
+      "pad": 72,
+      "gain": 0.35,
+      "stiffness": 90,
+      "damping": 11,
+      "min": -0.14,
+      "max": 0.2
+    }
+  ]
 }

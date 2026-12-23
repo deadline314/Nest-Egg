@@ -594,7 +594,8 @@ def main() -> None:
         ex, ey = frame(part["mode"], J[part["from"]], J[part["to"]])
         pivot_pt = J[part.get("pivot", part["from"])]
         local = [[round(float((np.array(pt, float) * k - pivot_pt) @ axis + piv[i]), 1) for i, axis in enumerate((ex, ey))] for pt in (entry["from"], entry["to"])]
-        springs.append({"id": entry["id"], "warp": {"part": entry["part"], "from": local[0], "to": local[1], "width": round(float(entry["width"]) * k, 1)},
+        springs.append({"id": entry["id"], "warp": {"part": entry["part"], "from": local[0], "to": local[1], "width": round(float(entry["width"]) * k, 1),
+                                                      **({"pad": entry["pad"]} if "pad" in entry else {})},
                         **{key: entry[key] for key in ("rest", "gain", "stiffness", "damping", "min", "max", "trail", "lift", "wind", "events") if key in entry}})
     ac = spec["weapon_anchor"]
     anchor = (J[ac["to"]] - J[ac["from"]]) / px_wp

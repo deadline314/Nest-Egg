@@ -263,6 +263,7 @@ func springs() -> Array[Dictionary]:
 
 ## 區域擺動的彈簧（springs 裡有 warp 的項目）：零件圖上的一個區域繞根部彎，不需要自己的骨頭。資料不完整就不收。
 ## warp.part 是一張貼圖；warp.parts 是好幾張疊在一起、要一起彎的貼圖（例如軀幹的裝甲層與底層，NE-257 胸口）。
+## warp.pad 是圖片四邊多留幾個像素（預設 24）：長大衣的下襬擺得遠，不留就會被圖片邊界切掉（NE-603）。
 ## warp.bounded＝true 時只彎根部到末端這一段，超過末端逐漸回到不動（胸口下方的腰不能跟著轉）。
 func _valid_sway(entry: Dictionary) -> bool:
 	var warp: Variant = entry.get("warp")
@@ -317,7 +318,7 @@ func _bind_sway(skin: Dictionary) -> void:
 			var to := RigLibrary.vec2(warp["to"])
 			var names: Array = ["sway_a", "sway_a_shape"] if slot == 0 else ["sway_b", "sway_b_shape"]
 			# Mesh UVs already follow weighted vertices; expanding every vertex as a sprite corner tears the mesh.
-			part.set_instance_shader_parameter("sway_padding", 0.0 if part is RigPartMesh else 24.0)
+			part.set_instance_shader_parameter("sway_padding", 0.0 if part is RigPartMesh else maxf(24.0, float(warp.get("pad", 24.0))))
 			part.set_instance_shader_parameter(names[0], Vector4(from.x, from.y, to.x, to.y))
 			part.set_instance_shader_parameter(names[1], Vector2(float(warp["width"]), 0.0))
 			if bounded:
