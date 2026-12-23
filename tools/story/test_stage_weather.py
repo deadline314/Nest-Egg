@@ -30,6 +30,7 @@ WEATHER_STAGES = OUTDOOR_RAIN_STAGES | {
     "ch4_rail_handoff",  # ST-70：工作廊天窗下的雨，只落在欄杆那一段
     "ch4_bedside_tap",  # ST-70：雨只在病房的雨窗裡
     "ch5_booth_call",  # ST-71：第二章同一條電話亭巷的雨
+    "ch5_flood_street",  # ST-83：洪水那一夜的港區街道，整段露天
     "ch6_b10_booth",  # ST-72：廣播站外的電話亭，露天
     "ch6_plaza_speaker",  # ST-72：港區廣場夜裡的雨，整片露天
 }
