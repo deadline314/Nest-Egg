@@ -10,8 +10,13 @@ and re-queueing the job, up to MAX_RETRIES times, then ComfyFailure is raised an
   - the machine stays nearly out of RAM (under MIN_FREE_RAM_GB for LOW_RAM_S seconds in a row): restart before Windows swaps
     the whole desktop to death. Loading the 20 GB model briefly drops free RAM to ~0.1 GB, so a dip alone is not a hang
 
+Before a server is started and before each job, generation waits while another program that keeps a model on the same graphics
+card is running (llama-server.exe): two models at once made the driver reset. It looks every 30 s, holds no lock meanwhile, and
+gives up with ComfyFailure after an hour.
+
 Settings come from environment variables so a batch can be tuned without editing code:
   COMFY_MAX_RETRIES (3)  COMFY_STALL_S (300)  COMFY_COLD_STALL_S (900)  COMFY_MIN_FREE_RAM_GB (0.4)  COMFY_LOW_RAM_S (90)
+  COMFY_WAIT_FOR_PROCESS (llama-server.exe; empty = never wait)
   COMFY_HOST (http://127.0.0.1:8188)  COMFY_LOG (server log path)  COMFY_FAIL_LOG (assets_src/work/comfy_failures.log)
 """
 from __future__ import annotations
@@ -42,6 +47,8 @@ STALL_S = float(os.environ.get("COMFY_STALL_S", "300"))
 COLD_STALL_S = float(os.environ.get("COMFY_COLD_STALL_S", "900"))
 MIN_FREE_RAM_GB = float(os.environ.get("COMFY_MIN_FREE_RAM_GB", "0.4"))
 LOW_RAM_S = float(os.environ.get("COMFY_LOW_RAM_S", "90"))
+WAIT_FOR_PROCESS = os.environ.get("COMFY_WAIT_FOR_PROCESS", "llama-server.exe")
+NEIGHBOUR_POLL_S, NEIGHBOUR_LIMIT_S = 30.0, 3600.0
 DEAD_POLLS = 3  # consecutive failed polls (about 2 s apart) before the server counts as down
 
 # Fatal device errors only. ComfyUI also prints "Ran out of memory when regular VAE decoding, retrying with tiled VAE
@@ -94,10 +101,14 @@ def _owner() -> str:
     return f"held by PID {pid} for {held / 60:.0f} min: {info.get('cmd', '')}"
 
 
+_lock_held = False  # by this process: while it is true nothing may sit and wait for the neighbour
+
+
 @contextlib.contextmanager
 def server_lock():
     """One generation client at a time. Two clients on one server restart it under each other (seen in the first selftest)
     and double the memory pressure. The OS releases the lock when the process dies."""
+    global _lock_held
     LOCK_PATH.parent.mkdir(parents=True, exist_ok=True)
     f = open(LOCK_PATH, "a+b")
     announced = 0.0
@@ -118,9 +129,11 @@ def server_lock():
         OWNER_PATH.write_text(json.dumps({"pid": os.getpid(), "since": time.time(), "cmd": " ".join(os.sys.argv)[:300]}), encoding="utf-8")
     except OSError:
         pass
+    _lock_held = True
     try:
         yield
     finally:
+        _lock_held = False
         try:
             OWNER_PATH.unlink()  # 釋放時清掉，舊版的工作拿到鎖時才不會顯示上一個持有者
         except OSError:
@@ -139,6 +152,34 @@ class ComfyStalled(RuntimeError):
 
 class ComfyFailure(RuntimeError):
     """The job still failed after every retry. The message names the job and each attempt's reason."""
+
+
+class GpuBusy(RuntimeError):
+    """Another model started on the card while this process holds the lock: release the lock, wait, then come back."""
+
+
+def neighbour_running() -> bool:
+    if os.name != "nt" or not WAIT_FOR_PROCESS:
+        return False
+    r = subprocess.run(["tasklist", "/FI", f"IMAGENAME eq {WAIT_FOR_PROCESS}", "/FO", "CSV", "/NH"],
+                       capture_output=True, text=True, errors="replace", creationflags=subprocess.CREATE_NO_WINDOW)
+    return WAIT_FOR_PROCESS.lower() in r.stdout.lower()
+
+
+def wait_for_neighbour() -> None:
+    """Return once the other model is gone. Inside the lock it raises GpuBusy instead of waiting."""
+    if not neighbour_running():
+        return
+    if _lock_held:
+        raise GpuBusy(f"{WAIT_FOR_PROCESS} is using the graphics card")
+    print(f"  [comfy] {WAIT_FOR_PROCESS} is using the graphics card; waiting up to {NEIGHBOUR_LIMIT_S / 60:.0f} min for it to end", flush=True)
+    end = time.monotonic() + NEIGHBOUR_LIMIT_S
+    while time.monotonic() < end:
+        time.sleep(NEIGHBOUR_POLL_S)
+        if not neighbour_running():
+            return
+    raise ComfyFailure(f"{WAIT_FOR_PROCESS} still uses the graphics card after {NEIGHBOUR_LIMIT_S / 60:.0f} min; "
+                       "nothing was generated. Close it and run the same command again (finished pictures are kept)")
 
 
 def is_oom_text(text: str) -> bool:
@@ -175,6 +216,7 @@ def _start(*flags: str) -> None:
 
 def ensure_server() -> None:
     """Make sure a server answers; starts one when it is down."""
+    wait_for_neighbour()
     if not server_up():
         _start()
 
@@ -185,6 +227,7 @@ _safe_mode = False  # set after an out-of-memory failure: every later restart in
 def restart_server(reason: str) -> None:
     """Kill and start ComfyUI. After a memory failure it comes back in -Safe mode (models unloaded after each job)."""
     global _safe_mode
+    wait_for_neighbour()
     if is_oom_text(reason) or "RAM" in reason:
         _safe_mode = True
     print(f"  [comfy] restarting ComfyUI{' (safe mode)' if _safe_mode else ''}: {reason}", flush=True)

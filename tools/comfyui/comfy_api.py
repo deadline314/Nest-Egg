@@ -107,15 +107,23 @@ def run(graph, name, retries=None):
     """
     retries = comfy_guard.MAX_RETRIES if retries is None else retries
     reasons = []
-    with comfy_guard.server_lock():
-        for attempt in range(retries + 1):
-            try:
-                return _run_once(graph, name)
-            except ComfyStalled as ex:
-                reasons.append(str(ex))
-                print(f"  [comfy] {name}: {ex} (attempt {attempt + 1}/{retries + 1})", flush=True)
-                if attempt < retries:
-                    comfy_guard.restart_server(f"{name}: {ex}")
+    restart = ""
+    while len(reasons) <= retries:
+        comfy_guard.wait_for_neighbour()
+        try:
+            with comfy_guard.server_lock():
+                while len(reasons) <= retries:
+                    if restart:
+                        comfy_guard.restart_server(restart)
+                        restart = ""
+                    try:
+                        return _run_once(graph, name)
+                    except ComfyStalled as ex:
+                        reasons.append(str(ex))
+                        print(f"  [comfy] {name}: {ex} (attempt {len(reasons)}/{retries + 1})", flush=True)
+                        restart = f"{name}: {ex}"
+        except comfy_guard.GpuBusy as ex:  # it started while we waited for the lock or were generating: give the lock back
+            print(f"  [comfy] {name}: {ex}; lock released", flush=True)
     raise ComfyFailure(comfy_guard.record_failure(name, reasons))
 
 
