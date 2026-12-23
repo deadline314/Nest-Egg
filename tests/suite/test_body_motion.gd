@@ -24,6 +24,7 @@ func run() -> void:
 	_test_hems()
 	_test_carrying()
 	_test_opening_step()
+	_test_turn_ends_as_it_is_let_go()
 	_test_swinging_load()
 	await _test_masked_turn()
 	_test_kneeling()
@@ -441,6 +442,26 @@ func _test_swinging_load() -> void:
 	check(lag > 0.03 and lag <= StagePropHold.SWAY_LIMIT, "a carried kettle lags behind the hand (%.3f)" % lag)
 	check(after > 0.02 and crossings >= 1, "it swings on after the hand stops (%.3f, %d)" % [after, crossings])
 	check(absf(last) < 0.005, "and comes to rest (%.4f)" % last)
+
+
+## 手上的東西剛轉完就放下：轉完的動畫要馬上離手，不能再叫它播。
+func _test_turn_ends_as_it_is_let_go() -> void:
+	var hold := StagePropHold.new()
+	for _i in 2:
+		var tween := runner.get_tree().create_tween()
+		tween.tween_property(hold, "turn", 1.0, 0.1)
+		hold.drive(tween)
+	hold._advance_turning(0.05)
+	check(hold._turning.size() == 2, "a turn stays with the hand until it is done")
+	hold._advance_turning(0.2)
+	check(hold._turning.is_empty() and is_equal_approx(hold.turn, 1.0), "a finished turn leaves the hand in the same frame")
+	hold.release()
+	var early := runner.get_tree().create_tween()
+	early.tween_property(hold, "turn", 0.0, 0.1)
+	hold.drive(early)
+	early.finished.connect(hold.release)
+	hold._advance_turning(0.2)
+	check(hold._turning.is_empty(), "letting go from inside the last step is safe")
 
 
 ## 過場裡轉身：先收窄再翻面，翻面那一格身體不是全寬。

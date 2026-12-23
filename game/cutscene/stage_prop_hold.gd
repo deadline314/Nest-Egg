@@ -115,10 +115,20 @@ func _sway(pivot: float, delta: float) -> float:
 func drive(tween: Tween) -> void:
 	tween.pause()
 	_turning.append(tween)
+	# 轉完的那一格 custom_step 還是回傳 true，要靠訊號馬上拿掉；綁編號而不是 tween 本身，免得它抓著自己不放
+	tween.finished.connect(_turned.bind(tween.get_instance_id()), CONNECT_ONE_SHOT)
+
+
+func _turned(id: int) -> void:
+	for index in range(_turning.size() - 1, -1, -1):
+		if _turning[index].get_instance_id() == id:
+			_turning.remove_at(index)
 
 
 func _advance_turning(delta: float) -> void:
 	for index in range(_turning.size() - 1, -1, -1):
+		if index >= _turning.size():
+			continue  # 轉完的訊號可能讓別人在這一格就放下東西
 		var tween := _turning[index]
 		if tween.is_valid() and tween.custom_step(delta):
 			continue
