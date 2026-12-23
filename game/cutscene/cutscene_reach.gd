@@ -29,6 +29,7 @@ var _contact_offset: Variant = null
 var _follow_rotation := false
 var _grip := false
 var _via := false  ## 只是經過這一點，到了也不合手
+var _over_face := false
 var _shut := false  ## 手指已經合起來：碰到東西那一刻才合，收手那一刻張開
 var _published := false
 ## 提著東西（space: carry）：手垂在身側、跟著肩膀走，不是舞台上的定點（NE-585）。
@@ -121,6 +122,7 @@ func configure(step: Dictionary, actor_position := Vector2.ZERO) -> void:
 	if _wanted > 0.0:
 		_grip = bool(step.get("grip", _grip if weight > 0.0 else false))
 		_via = bool(step.get("via", false))
+		_over_face = step.get("part", "") == "head"  # 擦頭髮、摸臉：手本來就要到頭上
 		_shut = _shut and _grip and weight > 0.0  # 已經握著的，拿去別的地方途中不鬆手
 		var previous_stage_point := target + actor_position if _actor_space else target
 		_actor_space = _carry or step.get("space", "stage") == "actor"
@@ -191,7 +193,7 @@ func apply(actor: CutsceneActor, delta: float) -> void:
 		return
 	var direction := parent.global_transform.basis_xform(Vector2.from_angle(angle))
 	var stage_point := actor.position + target if _actor_space else target
-	var placed := actor.rig.place_hand(hand, parent.to_global(stage_point), direction.angle(), smoothstep(0.0, 1.0, weight), _contact_offset, actor.reach_lean_limit() * _lean_share)
+	var placed := actor.rig.place_hand(hand, parent.to_global(stage_point), direction.angle(), smoothstep(0.0, 1.0, weight), _contact_offset, actor.reach_lean_limit() * _lean_share, _over_face)
 	# 手伸出去時身體可能還在彎下去：到位了還搆不到才算擺錯
 	if not placed and settled() and not _reported:
 		push_warning("[CutsceneReach] %s/%s cannot reach stage point %s; keeping original arm pose" % [actor.actor_id, hand, stage_point])

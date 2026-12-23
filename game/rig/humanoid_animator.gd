@@ -287,6 +287,9 @@ var _feet_base: Array[float] = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 ## 放鬆程度 0（舉槍）～1（槍垂下）。
 ## 進戰、待戰、收戰的動作（NE-584）與武器放低的程度。
 var readiness := CombatReadiness.new()
+var reaction := HitReaction.new()
+var _ankles: Array[Vector2] = [Vector2.ZERO, Vector2.ZERO]
+const WALK_AWAY := 0.12  # 跑速的幾成以上算是自己走起來了
 ## 專屬動作：目前（或剛結束、正在淡出）的動作、各骨頭的目標角度與權重。
 var _action_pose: Dictionary = {}
 var _action_w := 0.0
@@ -529,6 +532,7 @@ func update(delta: float, input: RigInput) -> void:
 		_hurt_scale = input.hurt_scale
 		_hurt_dir = input.hurt_dir
 		_kick_springs("hurt", input.hurt_dir)
+	_react(delta, input)
 	_take_events(delta, input)
 	_hurt_left = maxf(0.0, _hurt_left - delta)
 	_advance_death(delta, input)
@@ -548,7 +552,8 @@ func update(delta: float, input: RigInput) -> void:
 	elif jumped:
 		reset_springs()
 	_detect_stop(input, local_velocity)
-	_lean = _inertia.update(delta, local_velocity.x, _motion["inertia"]) if not input.dead else 0.0
+	if delta > 0.0:
+		_lean = _inertia.update(delta, local_velocity.x, _motion["inertia"]) if not input.dead else 0.0
 	var aim_angle := _local_aim_angle(input)
 	var relax: Dictionary = _motion["relax"]
 	readiness.use_profile(input.ready_profile, input.ready_seed)
@@ -566,7 +571,9 @@ func update(delta: float, input: RigInput) -> void:
 	_close_t = move_toward(_close_t, 1.0 if input.stand_close else 0.0, delta / CLOSE_TIME)
 	_heel_up = input.melee_flow and not input.dead
 	if not input.dead:
-		_input_melee_feet += readiness.feet()
+		_input_melee_feet += reaction.feet()
+		if not reaction.planted():
+			_input_melee_feet += readiness.feet()
 	_gait_on = false
 	_gait_floor = NAN
 	_gait_level = false
@@ -595,7 +602,7 @@ func update(delta: float, input: RigInput) -> void:
 	var floor_pose := input.on_floor and not input.dead and not input.dashing and not is_lying()
 	var ground_idle := bool(_motion["grounding"])
 	# A braced guard uses the same planted targets when still and the normal stance/swing cycle when moving.
-	var can_pin := floor_pose and ground_idle and not input.crouching and (_idle_on or _action_plants and not _gait_on) and not input.staggered \
+	var can_pin := floor_pose and ground_idle and not input.crouching and (_idle_on or _action_plants and not _gait_on) and (not input.staggered or reaction.planted()) \
 			and (not input.blocking or bool(_motion["block"]["plant_feet"]))
 	var gait_goal := 1.0 if _gait_on and floor_pose else 0.0
 	var pin_goal := 1.0 if can_pin else 0.0
@@ -628,6 +635,7 @@ func update(delta: float, input: RigInput) -> void:
 	_drape_hems()
 	if not input.dead:
 		_solve_arms(input, aim_angle)
+		reaction.write_arms(self)
 		_solve_melee_path(input)
 		# 手臂 IK 與下襬之後重算一次，位置快取才是最終的姿勢
 		if _posed_once:
@@ -636,6 +644,34 @@ func update(delta: float, input: RigInput) -> void:
 			_forward_kinematics()
 	else:
 		_rig.weapon_root().visible = false
+
+
+## 中招反應（NE-598）：身體、槍與腳步的內容都在 HitReaction，這裡只告訴它人在哪裡、讓它接手腳。
+func _react(delta: float, input: RigInput) -> void:
+	reaction.use_profile(input.hit_profile)
+	if not reaction.has_profile():
+		return
+	if input.recoil > 0.0:
+		reaction.free_hands()
+	var here := _rig.global_position
+	var travel := (here.x - _last_position.x) * input.facing / _rig.body_scale() if _last_position.is_finite() else 0.0
+	if input.dead or absf(travel) > TELEPORT_DISTANCE:
+		reaction.clear()
+		return
+	if _last_facing != 0 and input.facing != _last_facing:
+		reaction.turn_around()
+	if input.hurt:
+		var was := reaction.planted()
+		for i in LEG_CHAINS.size():
+			var ankle: Vector2 = _global_pos.get(LEG_CHAINS[i][2], Vector2.ZERO)
+			_ankles[i] = Vector2(ankle.x - _idle_foot_x[i], _ground_y - ankle.y)
+		reaction.begin(input, _ankles, _ground_shift)
+		if reaction.planted() and not was:  # 從現在的腳位接手，不經過步態的淡出
+			_idle_pin_w = 1.0
+			_gait_w = 0.0
+	reaction.advance(delta + input.frozen, input, travel, input.frozen > 0.0)
+	if not input.staggered and absf(input.velocity.x) > input.run_speed * WALK_AWAY:
+		reaction.walk_away(input)
 
 
 ## 這一格姿勢有沒有已經把腳放到地上（子類別的 _post_pose 設定）；為真時跳過「腳踩實地」的補償。
@@ -785,7 +821,7 @@ func _body_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -> 
 		_set_legs_from(pose, dash["legs"])
 	elif not input.on_floor:
 		_air_pose(pose, m["air"], v.y)
-	elif speed_ratio > _walk_threshold(float(move["threshold"])) and not input.melee_stance:  # 出招時被前衝帶著走不算走路（NE-488：腳由踏步決定）
+	elif speed_ratio > _walk_threshold(float(move["threshold"])) and not input.melee_stance and not reaction.planted():  # 出招時被前衝帶著走不算走路（NE-488：腳由踏步決定）
 		var swing := float(move["swing"]) * minf(speed_ratio, 1.0)
 		var grounded := _has_grounded_gait()
 		var stride := maxf(8.0, float(move["stride"]))
@@ -848,7 +884,7 @@ func _body_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -> 
 		pose[&"chest"] = float(pose[&"chest"]) + sin(_time * float(idle["sway_speed"]) + 0.6) * float(idle["counter"])  # 重心移動時胸反向補償
 		_set_legs_from(pose, idle["legs"])
 		_blend_land_legs(pose)
-		_idle_on = bool(idle["pin_feet"])
+		_idle_on = bool(idle["pin_feet"]) or reaction.planted()
 
 	pose[&"chest"] = float(pose.get(&"chest", 0.0)) + _lean  # 慣性：加速前傾、煞車後仰
 	if input.on_floor:
@@ -868,10 +904,12 @@ func _body_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -> 
 			pose[&"chest"] += float(block["chest"])
 		if input.on_floor and not input.crouching and not bool(block["plant_feet"]):
 			_set_legs_from(pose, block["legs"])
-	if input.staggered:
+	if reaction.has_profile():
+		pass  # 疊在骨頭上（_apply_body），不經過姿勢的平滑
+	elif input.staggered:
 		# 由上往下劈中的人往前折下去，其他的往後仰。
 		pose[&"chest"] = float(hurt["stagger_chest"]) * (1.0 - 2.0 * maxf(0.0, _hurt_swing))
-	if _hurt_left > 0.0:
+	if _hurt_left > 0.0 and not reaction.has_profile():
 		var amount := _hurt_amount()
 		var kick := float(hurt["kick"]) * _hurt_scale * _hurt_dir * amount
 		var down := maxf(0.0, _hurt_swing)
@@ -1160,7 +1198,7 @@ func _step_legs(stage_grounded: bool) -> void:
 	if _idle_pin_w > 0.0:
 		for i in LEG_CHAINS.size():
 			var idle := _idle_foot(i)
-			offsets[i] = Vector2(lerpf(idle.x, offsets[i].x, gait), lerpf(idle.y, offsets[i].y, gait))
+			offsets[i] = Vector2(lerpf(idle.x + reaction.foot_x(i), offsets[i].x, gait), lerpf(idle.y, offsets[i].y, gait))
 			angles[i] *= gait
 		reach = lerpf(float((_motion["idle"] as Dictionary)["pin_reach"]), reach, gait)
 		floor_sag *= gait
@@ -1234,7 +1272,7 @@ func _pin_feet() -> void:
 				var toe := _slow.on_toe(offsets[i].x, HEEL_UP * behind, _leg_length, -_ground_y)
 				offsets[i] = Vector2(toe.x, offsets[i].y + toe.y)
 				angles[i] = toe.z
-	_place_feet(offsets, angles, _idle_pin_w, 0.0, float((_motion["idle"] as Dictionary)["pin_reach"]), true, _land_sag())
+	_place_feet(offsets, angles, _idle_pin_w, reaction.sag() if reaction.planted() else 0.0, float((_motion["idle"] as Dictionary)["pin_reach"]), true, _land_sag())
 
 
 ## 兩隻腳用 IK 放到指定位置：offsets 是相對各自髖關節的目標（x＝前後，y＝抬離地面的高度），angles 是腳掌的絕對角度；
@@ -1260,9 +1298,11 @@ func _place_feet(offsets: Array[Vector2], angles: Array[float], weight: float, f
 			continue
 		var hip: Vector2 = _global_pos[upper]
 		_reach_leg(upper, lower, foot, Vector2(hip.x + offsets[i].x, _ground_y - offsets[i].y), angles[i])
-		_rig.bone(upper).rotation = lerp_angle(_feet_base[i * 3], _rig.bone(upper).rotation, weight)
-		_rig.bone(lower).rotation = lerp_angle(_feet_base[i * 3 + 1], _rig.bone(lower).rotation, weight)
-		_rig.bone(foot).rotation = lerp_angle(_feet_base[i * 3 + 2], _rig.bone(foot).rotation, weight)
+		if weight >= 1.0:
+			continue
+		for j in 3:
+			var bone := _rig.bone(chain[j])
+			bone.rotation = lerp_angle(_feet_base[i * 3 + j], bone.rotation, weight)
 	_leg_kinematics()
 
 
@@ -1829,11 +1869,12 @@ func _apply_body() -> void:
 		_turn_more(&"neck", _head_follow)
 	for bone_name: StringName in _spring_angle:
 		_turn_more(bone_name, _spring_angle[bone_name])
+	reaction.write_body(self)
 	for i in _chain_bones.size():
 		_chain_bones[i].rotation = _turns[i]
 	var hip := _rig.bone(&"hip")
 	if hip != null:
-		hip.position = _rig.rest(&"hip") + _hip_offset + Vector2(0.0, _ground_shift)
+		hip.position = _rig.rest(&"hip") + _hip_offset + Vector2(0.0, _ground_shift) + reaction.hip_shift()
 
 
 func _turn_more(bone_name: StringName, by: float) -> void:
@@ -1887,14 +1928,14 @@ func _preview_legs() -> void:
 	for i in _lower_links:
 		var bone_name := _chain_names[i]
 		var parent := _chain_parents[i]
-		var angle: float = _angles[bone_name] + _overlay.get(bone_name, 0.0)
+		var angle: float = _angles[bone_name] + _overlay.get(bone_name, 0.0) + reaction.turn(bone_name)
 		var point := _chain_bones[i].position
 		if parent >= 0:
 			var above := _chain_angles[parent]
 			angle += above
 			point = _chain_points[parent] + point.rotated(above)
 		else:
-			point = _rig.rest(bone_name) + _hip_offset + Vector2(0.0, _ground_shift)
+			point = _rig.rest(bone_name) + _hip_offset + Vector2(0.0, _ground_shift) + reaction.hip_shift()
 		_chain_angles[i] = angle
 		_chain_points[i] = point
 		_global_angle[bone_name] = angle
@@ -1959,11 +2000,15 @@ func _hurt_amount() -> float:
 
 ## 槍正被打開、還沒拉回來。
 func is_gun_knocked() -> bool:
+	if reaction.has_profile():
+		return reaction.gun_off()
 	return _gun_knocked and _hurt_left > 0.0
 
 
 ## 槍口被打開多少：跟著刀走（往下劈就往下、往上撩就往上，其他的往上彈），比身體晚一點回來。
 func _hurt_gun() -> float:
+	if reaction.has_profile():
+		return reaction.gun()
 	if not is_gun_knocked():
 		return 0.0
 	var back := 1.0 - minf(1.0, _hurt_left / HURT_TIME)
@@ -2269,7 +2314,8 @@ func _solve_melee_path(input: RigInput) -> void:
 
 ## 指定一隻手接觸骨架空間的目標；固定骨長，搆不到便保留整條手臂。
 ## lean_limit > 0 時，差一點搆不到就讓上身往目標傾（最多這個角度），和人伸手去拿桌上東西一樣；還是不夠才回報搆不到。
-func place_hand(which: StringName, target: Vector2, hand_angle: float, weight := 1.0, contact_offset: Variant = null, lean_limit := 0.0) -> bool:
+## 手肘會高過下巴、前臂會橫過臉時，手停在最近的合理位置並回報沒碰到（ArmLimits）；本來就要碰頭的動作傳 over_face。
+func place_hand(which: StringName, target: Vector2, hand_angle: float, weight := 1.0, contact_offset: Variant = null, lean_limit := 0.0, over_face := false) -> bool:
 	if (which != &"front" and which != &"back") or not target.is_finite() or not is_finite(hand_angle) or not is_finite(weight):
 		return false
 	if contact_offset != null and (typeof(contact_offset) != TYPE_VECTOR2 or not (contact_offset as Vector2).is_finite()):
@@ -2315,6 +2361,13 @@ func place_hand(which: StringName, target: Vector2, hand_angle: float, weight :=
 	# 拒絕 IK 自動夾住而假裝接觸；保持兩段骨長，也避免完全打直的奇異點。
 	if distance > upper + lower - 0.01 or distance < absf(upper - lower) + 0.01:
 		return false
+	var touched := true
+	if not over_face and _global_pos.has(&"head"):
+		var head: Vector2 = _global_pos[&"head"]
+		var up := (head - (_global_pos[&"hip"] as Vector2)).normalized()
+		var cleared := ArmLimits.clear_wrist(_global_pos[chain[0]], wrist, upper, lower, head, float(_global_angle.get(&"head", 0.0)), up)
+		touched = cleared.distance_to(wrist) <= ArmLimits.MOVED
+		wrist = cleared
 	var before_upper := _rig.bone(chain[0]).rotation
 	var before_lower := _rig.bone(chain[1]).rotation
 	var before_hand := _rig.bone(chain[2]).rotation
@@ -2323,7 +2376,7 @@ func place_hand(which: StringName, target: Vector2, hand_angle: float, weight :=
 	_rig.bone(chain[1]).rotation = wrapf(lerp_angle(before_lower, _rig.bone(chain[1]).rotation, blend), -PI, PI)
 	_rig.bone(chain[2]).rotation = wrapf(lerp_angle(before_hand, _rig.bone(chain[2]).rotation, blend), -PI, PI)
 	_forward_chain(chain)
-	return true
+	return touched
 
 
 func bow(chest: float, head: float) -> void:

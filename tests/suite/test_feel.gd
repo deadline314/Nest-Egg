@@ -162,7 +162,7 @@ func _test_global_hitstop() -> void:
 	check(Fx.hitstop_budget_left() <= Fx.HITSTOP_WINDOW_BUDGET - Fx.HITSTOP_MAX + 0.001, "a single hitstop is capped (budget left %.2f)" % Fx.hitstop_budget_left())
 	await runner.get_tree().process_frame
 	await frames(3)
-	check(enemy.position != Vector2(100, 50) and enemy.position.distance_to(Vector2(100, 50)) <= Fx.FREEZE_JITTER + 0.01, "frozen nodes jitter slightly")
+	check(enemy.position == Vector2(100, 50) and (Fx._frozen[enemy] as Array).size() > 2, "a frozen node shakes on screen while its position, and so its hitbox, stays put")
 	var waited := 0
 	while enemy.process_mode == Node.PROCESS_MODE_DISABLED and waited < 60:
 		await runner.get_tree().create_timer(0.05, true, false, true).timeout

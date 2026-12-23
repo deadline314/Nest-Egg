@@ -48,7 +48,7 @@ NOTE_LOW = [-20.0, -70.0]               # 彎腰前先放低，紙不擋臉
 SLEEVE_POS = [SLEEVE_X, COUNTER_TOP]
 NOTE_INTO_SLEEVE = [SLEEVE_X + 7.0, COUNTER_TOP - 8.0]
 SLEEVE_RIN_X = SLEEVE_X + 19.0
-EARPIECE = [SLEEVE_RIN_X + 0.0, FLOOR - 107.0]     # 手心貼著耳朵下緣，不蓋住臉
+EARPIECE = [SLEEVE_RIN_X + 0.0, FLOOR - 103.0]     # 手心貼著耳朵下緣，不蓋住臉
 
 STAGE = shop_stage(STAGE_ID, (
     *_SHOP,

@@ -9,6 +9,7 @@ const SURVEY := "res://tools/scene_motion/reach_survey.tscn"
 
 
 func run() -> void:
+	_test_arm_limits()
 	var all := _survey([])
 	check(all["reaches"] > 300, "survey plays every cutscene that reaches (%d reaches)" % all["reaches"])
 	for line: String in all["over"]:
@@ -35,3 +36,40 @@ func _survey(extra: Array) -> Dictionary:
 			check(false, line.strip_edges())
 	check(code == 0 and done, "reach survey finishes (exit %d)" % code)
 	return found
+
+
+## 手的目標掃過身體前後與頭附近：擺出來的手臂，手肘不高過下巴、前臂不橫過臉；夠得到又合理的地方照樣碰得到。
+func _test_arm_limits() -> void:
+	var rig := CharacterRig.new()
+	rig.setup("rin", "npc")
+	runner.add_child(rig)
+	var input := RigInput.new()
+	input.on_floor = true
+	input.facing = 1
+	for i in 30:
+		rig.animate(1.0 / 60.0, input)
+	var space: Node2D = rig._skeleton
+	var worst_elbow := -INF
+	var worst_face := 0.0
+	var reached := 0
+	var low := 0
+	for x in range(-14, 24, 2):
+		for y in range(-22, 26, 2):
+			rig.animate(0.0, input)
+			var shoulder := space.to_local(rig.bone(&"arm_front_upper").global_position)
+			var at := shoulder + Vector2(x, y)
+			var touched := rig.place_hand(&"front", space.to_global(at), 0.0)
+			var elbow := space.to_local(rig.bone(&"arm_front_lower").global_position)
+			var wrist := space.to_local(rig.bone(&"hand_front").global_position)
+			var chin := space.to_local(rig.bone(&"head").global_position)
+			worst_elbow = maxf(worst_elbow, ArmLimits.elbow_over(elbow, chin, Vector2.UP))
+			worst_face = maxf(worst_face, ArmLimits.face_overlap(elbow, wrist, chin, space.get_global_transform().affine_inverse().basis_xform(rig.bone(&"head").global_transform.x).angle()))
+			if y >= 4 and x >= 6 and Vector2(x, y).length() < 16.0:
+				rig.animate(0.0, input)
+				if rig.place_hand(&"front", space.to_global(at), 0.0, 1.0, null, 0.0, true):  # 沒有限制時夠得到
+					low += 1
+					reached += 1 if touched else 0
+	check(worst_elbow < 0.6, "no target lifts the elbow over the chin (%.2f px)" % worst_elbow)
+	check(worst_face < 0.6, "no target lays the forearm across the face (%.2f px)" % worst_face)
+	check(low > 8 and reached == low, "targets in front of the chest are still reached (%d of %d)" % [reached, low])
+	rig.queue_free()

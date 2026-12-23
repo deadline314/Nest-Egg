@@ -433,3 +433,18 @@ runtime原有limb_zone範圍0.05至0.6，可由來源spec經cut_layers登記到r
 - 站姿的腳步加在「待機固定腳」的位移上，要有抬腳量，不然看起來是滑開；走動時由步態決定，站姿的下沉乘上「沒有在跑」的比例。
 - 近戰武器的平靜拿法是 `calm.melee`（[x, y, 角度]，相對肩膀），刀尖朝前下方要離地；地面限制由 `MeleeHeld` 處理。
 - 量：`ReadinessSuite` 逐格看手腕最大位移（3.2 骨架單位以內）與槍離手的距離；畫面用 `--scenario=readiness`。
+
+## 敵人中招的身體反應（NE-598，2026-12-24）
+
+- 內容在 `art/rigs/hit_reactions.json`，程式在 `game/rig/hit_reaction.gd`（`HitReaction`）。新的人形敵人在 `skins` 登記用哪一套（普通人 `person`、重裝與頭目 `heavy`、機械頭目 `machine`）；沒登記就退回原本的胸口後仰。`BodyReactionSuite` 會擋下沒登記的敵人。
+- 反應疊在姿勢平滑之後（`_apply_body`），不要寫進 `_body_pose`：那裡每格只追七成，4 格內到不了位。
+- 停頓中 `Fx` 每格呼叫敵人的 `present_frozen()`，只有反應的時間往前走。節點位置、判定、出招時間都不動；抖動一律只挪畫面（`Fx._draw_at`）。
+- 近戰擊退帶一點向上的速度，人會離地兩三像素：`hopping()` 期間腳仍當成踩著，不然腿會切成跳躍姿勢往後伸。
+- 腳步寫在 `steps`，單位是「站姿往受力方向幾像素」。踩著的腳每格扣掉身體移動的距離，交還給待機時剩下的位移要慢慢淡掉，不能一格歸零。
+- 被轟飛的姿勢是 `action_poses.json` 的 `thrown.*`：受力的地方帶頭，頭與手腳拖在後面；撞牆用 `thrown.wall_back`／`thrown.wall_front`，停頓中就要到位。
+- 看畫面：`--scenario=hit_reaction_film`（`--legacy` 拍舊反應、`--clip` 錄正常速度），再用 `tools/scenarios/hit_reaction_sheet.py` 拼圖。成本：`rig_perf_probe.tscn -- --hit --count=10 --skin=trooper`。
+
+## 伸手的限制（NE-598，2026-12-24）
+
+- `place_hand` 會把不合理的手腕位置移到最近的合理位置：手肘不高過下巴、前臂不橫過臉（`ArmLimits`）。移開超過 0.75 像素就回傳假，手會停在旁邊，看起來像「沒碰到」；這時要改道具或站位，不要放寬限制。
+- 真的要碰臉、碰頭髮、抱頭的動作才傳 `over_face`；過場劇本寫 `part: "head"` 就會自動帶上。

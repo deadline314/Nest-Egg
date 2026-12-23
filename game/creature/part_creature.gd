@@ -365,6 +365,7 @@ func animate(delta: float, new_state: StringName, velocity := Vector2.ZERO, face
 		var rot := float(part["rot"]) + float(part["aim"]) * _aim
 		joint.position = (part["rest_pos"] as Vector2) + (part["pos"] as Vector2) + (part["recoil"] as Vector2) * _recoil
 		joint.rotation = float(part["rest_rot"]) + rot
+		part["jolt"] = 0.0
 		joint.scale = part["scale"]
 		joint.visible = (_shown.is_empty() or _shown.has(str(part["name"]))) and not _hidden.has(str(part["name"]))
 	var hop := 0.0 if _motion != null else float(_gait.get("hop", 0.0)) * absf(sin(_gait_phase)) * _speed_ratio
@@ -373,6 +374,7 @@ func animate(delta: float, new_state: StringName, velocity := Vector2.ZERO, face
 	_root.position = Vector2(0.0, bob) + extra_position
 	_root.rotation = _tilt + extra_rotation
 	_root.scale = extra_scale
+	advance_jolt(delta)
 	if _motion != null:
 		var def: Variant = _states.get(String(state), {})
 		_motion.apply(delta, velocity.x * float(face), def if def is Dictionary else {})
@@ -394,6 +396,35 @@ static func sample_keys(keys: PackedVector2Array, t: float) -> float:
 func hit_impulse(dir: float, strength := 1.0) -> void:
 	if _motion != null:
 		_motion.impulse(dir, strength)
+
+
+var _jolt_t := INF  # 受擊後第幾格；INF＝沒有在晃
+var _jolt_size := 0.0
+var _jolt_living := false
+
+
+## 受擊時關節錯開（NE-598，內容在 HitReaction）；四足動作層有自己的彈簧，不用這個。
+func jolt(living: bool, strength: float) -> void:
+	if _motion != null:
+		return
+	_jolt_t = 0.0
+	_jolt_size = strength
+	_jolt_living = living
+
+
+## 停頓中只叫這個：其他動作停著，關節繼續晃。
+func advance_jolt(delta: float) -> void:
+	if is_inf(_jolt_t):
+		return
+	_jolt_t += delta * HitReaction.FPS
+	var done := _jolt_t > 40.0
+	for i in range(1, _parts.size()):  # 第一個是身體，跟著 extra_position 動
+		var part := _parts[i]
+		var offset := 0.0 if done else HitReaction.joint_offset(_jolt_living, i, _jolt_t) * _jolt_size
+		(part["joint"] as Node2D).rotation += offset - float(part.get("jolt", 0.0))
+		part["jolt"] = offset
+	if done:
+		_jolt_t = INF
 
 
 ## 四足動作層（沒有 motion 段時是 null；測試與量測用）。

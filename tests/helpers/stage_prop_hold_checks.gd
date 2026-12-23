@@ -86,6 +86,7 @@ static func run(s: TestSuite) -> void:
 				actor._process(1.0 / 60.0)
 				stage._process(1.0 / 60.0)
 				s.check(sprite.position.distance_to(released_position) < 0.01, label + " released object stays on stage when actor walks away")
+				actor.position.x -= 30  # 走回來再拿：停在原地的話東西會貼在下巴旁邊，手臂限制會擋（NE-598）
 				actor.set_hand_target(command, StagePropBinding.new(sprite, source))
 				actor._process(0.1)
 				s.check(stage.hold_prop("held_fixture", actor, hand, source).is_empty(), label + " same object can be picked up again after a real new contact")

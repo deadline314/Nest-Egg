@@ -1409,7 +1409,7 @@ func _place_cover_hands() -> void:
 		if direction.is_zero_approx():
 			direction = Vector2(1.0, -1.0)
 		wrist = shoulder + direction.normalized() * distance
-		if place_hand(&"front" if side == 0 else &"back", wrist, COVER_PALM_ANGLES[side], _head_cover, Vector2.ZERO):
+		if place_hand(&"front" if side == 0 else &"back", wrist, COVER_PALM_ANGLES[side], _head_cover, Vector2.ZERO, 0.0, true):
 			var hand := _rig.bone(chain[2])
 			var flex := angle_difference(HAND_FOLLOWS_FOREARM, hand.rotation)
 			hand.rotation = HAND_FOLLOWS_FOREARM + clampf(flex, -COVER_WRIST_FLEX, COVER_WRIST_FLEX)

@@ -720,7 +720,8 @@ func _test_core_hit_along_path() -> void:
 	await physics_frames(2)
 	shield_body.set_physics_process(false)
 	var core := core_part.center()
-	var front_hits := await _shot(shield_body, core + Vector2(-200, 0), core)
+	# 核心跟著中招的身體動幾像素（NE-598），起點離左邊的牆（x 512）留一段，子彈才不會一出來就擦到牆。
+	var front_hits := await _shot(shield_body, core + Vector2(-180, 0), core)
 	check(front_hits.size() == 1, "the enemy in front takes the shot: %s" % [front_hits])
 	shield_body.queue_free()
 	await physics_frames(2)
@@ -736,7 +737,10 @@ func _test_core_hit_along_path() -> void:
 func _test_hit_feedback_at_contact() -> void:
 	await open_level(10.0)
 	var flashes: Array[Vector2] = []
-	var on_confirm := func(at: Vector2, _killed: bool) -> void: flashes.append(at)
+	var bodies := {}  # 命中當格火花碰到誰（中招之後身體會動，不能等動完才比，NE-598）
+	var on_confirm := func(at: Vector2, _killed: bool) -> void:
+		flashes.append(at)
+		bodies[at] = _bodies_at(at)
 	EventBus.hit_confirmed.connect(on_confirm)
 	var player := level.player
 	var standing_y := INF
@@ -751,7 +755,7 @@ func _test_hit_feedback_at_contact() -> void:
 		await physics_frames(30)
 		var feet := grunt.global_position
 		var box := grunt.hurtbox
-		check(flashes.size() == 1 and box.contains_point(flashes[0], 1.0) and flashes[0].y < feet.y - grunt.data.body_size.y * 0.4,
+		check(flashes.size() == 1 and bodies[flashes[0]].has(box) and flashes[0].y < feet.y - grunt.data.body_size.y * 0.4,
 				"a melee hit flashes on the body at swing height, not at the feet (side %d, feet %s): %s" % [side, feet, flashes])
 		standing_y = flashes[0].y if flashes.size() == 1 else standing_y
 		Input.action_release(&"aim_right" if side > 0 else &"aim_left")
@@ -770,7 +774,7 @@ func _test_hit_feedback_at_contact() -> void:
 	player._try_melee()
 	await physics_frames(20)
 	Input.action_release(&"jump")
-	check(flashes.size() == 1 and tall.hurtbox.contains_point(flashes[0], 1.0) and flashes[0].y < standing_y - 4.0,
+	check(flashes.size() == 1 and bodies[flashes[0]].has(tall.hurtbox) and flashes[0].y < standing_y - 4.0,
 			"a jumping slash flashes higher on the body than a standing one (%.1f vs %.1f): %s" % [flashes[0].y if flashes.size() == 1 else INF, standing_y, flashes])
 	tall.queue_free()
 	await physics_frames(30)
@@ -782,8 +786,8 @@ func _test_hit_feedback_at_contact() -> void:
 	flashes.clear()
 	player._try_melee()
 	await physics_frames(30)
-	var own := flashes.size() == 2 and ((near.hurtbox.contains_point(flashes[0], 1.0) and far.hurtbox.contains_point(flashes[1], 1.0))
-			or (near.hurtbox.contains_point(flashes[1], 1.0) and far.hurtbox.contains_point(flashes[0], 1.0)))
+	var own: bool = flashes.size() == 2 and ((bodies[flashes[0]].has(near.hurtbox) and bodies[flashes[1]].has(far.hurtbox))
+			or (bodies[flashes[1]].has(near.hurtbox) and bodies[flashes[0]].has(far.hurtbox)))
 	check(own, "one slash through two targets flashes inside each target's own hurt box: %s" % [flashes])
 	Input.action_release(&"aim_right")
 	AimInput.set_virtual_gamepad(player, false)
@@ -809,13 +813,25 @@ func _test_hit_feedback_at_contact() -> void:
 	await end_level(level)
 
 
+## 這個位置現在碰得到誰的身體。
+func _bodies_at(at: Vector2) -> Array[Hurtbox]:
+	var found: Array[Hurtbox] = []
+	for enemy: Enemy in level._entities.find_children("*", "Enemy", false, false):
+		if enemy.hurtbox.contains_point(at, 1.0):
+			found.append(enemy.hurtbox)
+	return found
+
+
 ## 一個不動、不還手的保全（量命中位置用）。
 ## 從平台上往下打（NE-268）：站在比敵人高四格的平台上，用跟著準星的長柄往右下刺；回饋在敵人的受擊範圍裡、靠上半身
 ## （最靠近武器揮到的那一點），不在腳底。左右兩個面向都一樣。
 func _test_platform_strike_contact() -> void:
 	await open_level(10.0)
 	var flashes: Array[Vector2] = []
-	var on_confirm := func(at: Vector2, _killed: bool) -> void: flashes.append(at)
+	var bodies := {}  # 命中當格火花碰到誰（中招之後身體會動，不能等動完才比，NE-598）
+	var on_confirm := func(at: Vector2, _killed: bool) -> void:
+		flashes.append(at)
+		bodies[at] = _bodies_at(at)
 	EventBus.hit_confirmed.connect(on_confirm)
 	var player := level.player
 	player.loadout.equip(load("res://data/weapons/melee/melee_glaive.tres") as WeaponData)
@@ -848,7 +864,7 @@ func _test_platform_strike_contact() -> void:
 		player._try_melee()
 		await physics_frames(30)
 		var feet := grunt.global_position
-		check(standing < feet.y - 32.0 and flashes.size() == 1 and grunt.hurtbox.contains_point(flashes[0], 1.0) and flashes[0].y < feet.y - grunt.data.body_size.y * 0.4,
+		check(standing < feet.y - 32.0 and flashes.size() == 1 and bodies[flashes[0]].has(grunt.hurtbox) and flashes[0].y < feet.y - grunt.data.body_size.y * 0.4,
 				"a downward strike from a platform flashes on the upper body below, not at the feet (side %d, player feet %.0f, enemy feet %s): %s" % [side, standing, feet, flashes])
 		Input.action_release(horizontal)
 		Input.action_release(&"aim_down")

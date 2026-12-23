@@ -61,6 +61,7 @@ const DEATH_HOP := 90.0
 const MAX_CORPSES := 8
 ## 機械類身體反應：各層的力道、每秒衰減量與晃動頻率；損傷狀態的冒煙間隔（越嚴重越密）與外觀變舊的程度。
 const BODY_KICK_BY_TIER := [0.35, 0.8, 1.0]
+const JOLT_LEAST := 0.6  # 零件式敵人的關節至少錯開這麼多，輕擊也看得到
 const BODY_KICK_DECAY := 4.0
 const BODY_WOBBLE_HZ := 55.0
 const STALL_DROP := 70.0
@@ -561,6 +562,7 @@ func _build_rig() -> void:
 	_rig_input.shield_forward = data.rig_shield
 	_rig_input.run_speed = maxf(40.0, data.move_speed * 2.0)
 	_rig_input.ready_profile = CombatReadiness.profile_for(rig.skin_id)
+	_rig_input.hit_profile = HitReaction.profile_for(rig.skin_id)
 	_rig_input.ready_seed = absi(int(global_position.x) / 7 + int(global_position.y) / 16)  # 同一個人每次一樣，站在旁邊的不一樣
 
 
@@ -575,10 +577,13 @@ func _drive_rig(delta: float) -> void:
 	if rig == null:
 		return
 	_rig_input.velocity = velocity
-	_rig_input.on_floor = is_on_floor() or not data.uses_gravity
+	_rig_input.grounded = is_on_floor() or not data.uses_gravity
+	_rig_input.on_floor = _rig_input.grounded or (rig.animator.reaction.hopping() and not _flight.active)
+	_rig_input.thrown = _flight.pose() != &""
 	_rig_input.facing = facing
 	_rig_input.aim_dir = _rig_aim()
 	_rig_input.staggered = _stun_left > 0.0 and not _hushed
+	_rig_input.stagger_left = maxf(0.0, _stun_left) if _rig_input.staggered else 0.0
 	_rig_input.relaxed = _alert_left <= 0.0 and data.relaxed_states.has(String(fsm.current))
 	_rig_input.ready_yields = is_telegraphing()  # 開始瞄準就把手讓出來，預警的雷射不會跟著晃
 	_rig_input.ready_brace = telegraph_progress() if is_telegraphing() else 0.0
@@ -596,6 +601,34 @@ func _drive_rig(delta: float) -> void:
 	_posed = true
 	_rig_input.clear_recoil()
 	_rig_input.hurt = false
+
+
+## 停頓中（Fx 每個畫面影格呼叫）：剛挨打的人已經開始變姿勢、身體小抖（NE-598）；位置、判定與動作的時間都停著。
+## 沒有中招反應資料的回傳假，由 Fx 抖整個人的畫面。
+func present_frozen(delta: float) -> bool:
+	if creature != null:
+		creature.advance_jolt(delta)
+	if rig == null or _rig_input.hit_profile == &"":
+		return false
+	var flying := _flight.pose() != &""
+	if not (_rig_input.hurt or rig.animator.reaction.active() or flying):
+		return true
+	if rig.turn != null:
+		rig.turn.restore()
+	if flying:
+		_flight.tick_pose(delta)
+		_update_rig_action()
+		_rig_input.on_floor = false
+		_rig_input.thrown = true
+	_rig_input.stagger_left = maxf(0.0, _stun_left) if not _hushed else 0.0
+	_rig_input.staggered = _rig_input.stagger_left > 0.0
+	_rig_input.frozen = delta
+	rig.animate(delta if flying else 0.0, _rig_input)
+	_rig_input.frozen = 0.0
+	_rig_input.hurt = false
+	_present_turn(0.0)
+	queue_redraw()
+	return true
 
 
 ## 轉身的樣子（NE-590）最後才畫。出手的那一刻上半身立刻到位；畫面外的不演。
@@ -1166,6 +1199,7 @@ func _on_damaged(info: DamageInfo) -> void:
 		creature.flash(_struck_from(info))
 		# 四足動作層（NE-532）：頭與尾往受力方向晃一下（受力方向換成面向座標）。
 		creature.hit_impulse(signf(info.knockback.x) * float(facing) if info.knockback.x != 0.0 else -1.0, 1.0 if tier == HitTier.LIGHT else 2.0)
+		creature.jolt(HitReaction.is_living(data.creature_skin), maxf(JOLT_LEAST, BODY_KICK_BY_TIER[tier]))
 	if rig == null:
 		_body_kick = maxf(_body_kick, BODY_KICK_BY_TIER[tier])
 		_body_kick_dir = -1.0 if info.knockback.x < 0.0 else 1.0
@@ -1184,6 +1218,8 @@ func _on_damaged(info: DamageInfo) -> void:
 		_rig_input.hurt_hold = HURT_HOLD[tier]
 		_rig_input.hurt_swing = info.swing
 		_rig_input.hurt_dir = 1.0 if _hit_from_front(info) else -1.0
+		_rig_input.hit_tier = tier
+		_rig_input.hit_zone = HitReaction.zone_of(info, global_position.y, data.body_size.y)
 	if info.knockback != Vector2.ZERO and data.knockback_scale > 0.0:
 		velocity += info.knockback * data.knockback_scale
 	if not _is_finishable and data.finish_health_ratio > 0.0 and health.current > 0 \

@@ -78,6 +78,17 @@ var guard_firearm_weight := 0.0
 var hurt := false
 ## 受擊退縮的幅度倍率（輕擊小、畏縮大）。
 var hurt_scale := 1.0
+## 中招反應（HitReaction）：用哪一套（空的＝只有原本的胸口後仰）、打到哪裡（head／body／leg）、輕重（0 輕擊、1 頓一下、2 硬直）、硬直還剩幾秒。
+var hit_profile := &""
+var hit_zone := &"body"
+var hit_tier := 0
+var stagger_left := 0.0
+## 整個人被轟飛（LaunchedBody）：姿勢是專屬動作，中招反應只留下停頓中的小抖。
+var thrown := false
+## 腳真的碰著地面；on_floor 在中招被頂起一點點時仍當成踩著。
+var grounded := true
+## 停頓中過了幾秒：只有中招反應往前走，其他動作都停著；0＝沒有停頓。
+var frozen := 0.0
 ## 放鬆（沒發現玩家）：武器自然垂下（低持槍），發現後才舉起；動畫器自己平滑過渡。
 var relaxed := false
 ## 進戰與收戰用哪一套動作（CombatReadiness，空的＝只放低武器）、這個人的編號（決定用哪一個變化與快慢）、手是不是正被別的事佔用。

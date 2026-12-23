@@ -271,9 +271,15 @@ func _test_hurt_direction() -> void:
 	front.hurtbox.receive(_push(hit(1), true))
 	back.hurtbox.receive(_push(hit(1), false))
 	check(front._rig_input.hurt_dir > 0.0 and back._rig_input.hurt_dir < 0.0, "a hit from the front and a hit from behind give opposite hurt directions")
-	await physics_frames(3)
-	var chest_front := front.rig.bone(&"chest").rotation
-	var chest_back := back.rig.bone(&"chest").rotation
+	# 停頓中的姿勢跟著畫面影格走（NE-598）；電腦忙的時候幾個物理格會擠在同一個畫面影格裡，所以等到分得出前後為止。
+	var chest_front := 0.0
+	var chest_back := 0.0
+	for i in 12:
+		await frames(1)
+		chest_front = front.rig.bone(&"chest").rotation
+		chest_back = back.rig.bone(&"chest").rotation
+		if chest_front < chest_back - 0.03:
+			break
 	check(chest_front < chest_back - 0.03, "hit from the front leans the chest back, from behind leans it forward (%.2f vs %.2f)" % [chest_front, chest_back])
 	await end_level(level)
 

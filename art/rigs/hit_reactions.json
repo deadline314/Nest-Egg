@@ -1,0 +1,57 @@
+{
+	"_說明": "敵人中招的身體反應（NE-598）。欄位說明在 game/rig/hit_reaction.gd，做法在 design/15-combat-feel/HIT_REACTION.md。時間單位是格（一秒 60 格），骨頭是弧度（正＝往面前彎）。",
+	"timing": {"rise": 4, "late_hip": 1, "late_limb": 2, "limb_rise": 5, "shake": 1.5, "shake_time": 7},
+	"tiers": {
+		"light": {"amount": 0.42, "hold": 0, "recover": 12, "over": 0.08, "arms": 0.0, "steps": ""},
+		"flinch": {"amount": 0.8, "hold": 3, "recover": 13, "over": 0.12, "arms": 0.45, "steps": "half"},
+		"stagger": {"amount": 1.0, "hold": 5, "recover": 16, "over": 0.14, "arms": 1.0, "steps": "two"}
+	},
+	"steps": {
+		"half": [[0, 2, 8, 6], [0, 17, 10, 0]],
+		"two": [[0, 2, 7, 6], [1, 9, 8, 6], [0, 20, 8, 1], [1, 27, 8, 0]],
+		"knee": [[0, 1, 4, 2], [1, 5, 8, 8], [1, 20, 9, 1], [0, 26, 6, 0]]
+	},
+	"poses": {
+		"head.front": [
+			{"head": -0.5, "neck": -0.22, "chest": -0.24, "hip": 0.05, "hip_x": 2.0, "hip_y": 1.0, "gun": -0.45, "arm_front": [-0.95, -0.7], "arm_back": [-1.15, -0.85], "gun_down": 0.35},
+			{"head": -0.34, "neck": -0.3, "chest": 0.16, "hip": -0.1, "hip_x": 2.8, "hip_y": 3.0, "gun": 0.4, "arm_front": [-0.25, -0.5], "arm_back": [-0.75, -1.7], "gun_down": 1.0}
+		],
+		"head.back": [
+			{"head": 0.5, "neck": 0.24, "chest": 0.28, "hip": 0.06, "hip_x": 2.2, "hip_y": 1.6, "gun": 0.4, "arm_front": [-0.35, -0.45], "arm_back": [0.35, -0.5], "gun_down": 1.0},
+			{"head": 0.36, "neck": 0.34, "chest": 0.1, "hip": 0.14, "hip_x": 3.0, "hip_y": 2.4, "gun": -0.35, "arm_front": [-0.8, -0.6], "arm_back": [-0.55, -1.9], "gun_down": 0.5}
+		],
+		"body.front": [
+			{"head": 0.22, "neck": 0.1, "chest": -0.34, "hip": -0.06, "hip_x": 2.6, "hip_y": 1.6, "gun": -0.45, "arm_front": [-0.85, -0.45], "arm_back": [-1.5, -0.2], "gun_down": 0.45},
+			{"straight": true, "head": 0.26, "neck": 0.12, "chest": 0.42, "hip": 0.1, "hip_x": 4.0, "hip_y": 3.4, "gun": 0.45, "arm_front": [-0.35, -0.5], "arm_back": [-0.45, -1.75], "gun_down": 1.05}
+		],
+		"body.back": [
+			{"head": -0.3, "neck": -0.12, "chest": 0.4, "hip": 0.2, "hip_x": 4.0, "hip_y": 3.2, "gun": 0.45, "arm_front": [-0.75, -0.35], "arm_back": [-1.2, -0.45], "gun_down": 0.95},
+			{"head": -0.46, "neck": -0.2, "chest": -0.44, "hip": 0.06, "hip_x": 5.5, "hip_y": 2.4, "gun": -0.5, "arm_front": [-0.75, -0.7], "arm_back": [0.95, -0.75], "gun_down": 0.1}
+		],
+		"leg.front": [
+			{"head": 0.16, "neck": 0.06, "chest": 0.36, "hip": 0.1, "hip_x": 1.6, "hip_y": 8.5, "gun": 0.4, "arm_front": [-0.5, -0.4], "arm_back": [-0.7, -0.6], "gun_down": 0.95, "step": "knee"},
+			{"head": -0.12, "neck": -0.04, "chest": 0.22, "hip": 0.04, "hip_x": 2.6, "hip_y": 7.5, "gun": -0.3, "arm_front": [-0.7, -0.5], "arm_back": [0.45, -0.7], "gun_down": 0.6, "step": "knee"}
+		],
+		"leg.back": [
+			{"head": 0.2, "neck": 0.08, "chest": -0.2, "hip": -0.04, "hip_x": 2.4, "hip_y": 8.5, "gun": -0.4, "arm_front": [-0.9, -0.6], "arm_back": [-0.8, -0.7], "gun_down": 0.45, "step": "knee"},
+			{"head": 0.1, "neck": 0.04, "chest": 0.26, "hip": 0.08, "hip_x": 3.2, "hip_y": 7.5, "gun": 0.35, "arm_front": [-0.45, -0.4], "arm_back": [0.4, -0.8], "gun_down": 0.95, "step": "knee"}
+		]
+	},
+	"parts": {
+		"machine": {"angle": 0.28, "time": 16},
+		"living": {"angle": 0.32, "time": 22}
+	},
+	"living": ["buoy_worm", "cloud_jelly", "cloud_serpent", "mimic", "tangle_wire"],
+	"profiles": {
+		"person": {},
+		"heavy": {"upper_only": true, "amount": 1.1, "gun": 0.4, "arms": 0.0},
+		"machine": {"upper_only": true, "amount": 0.35, "arms": 0.0, "joints": 0.2}
+	},
+	"skins": {
+		"trooper": "person", "trooper_elite": "person", "sweeper": "person", "grenadier": "person", "enforcer": "person",
+		"collector_gunner": "person", "collector_brute": "person", "ch2_escort": "person", "ch2_bill_thrower": "person",
+		"sniper": "person", "slasher": "person", "stalker": "person", "flamer": "person",
+		"heavy_gunner": "heavy", "thorn": "heavy", "yong": "heavy", "atropos": "heavy",
+		"warden": "machine", "janus": "machine", "reclaimer": "machine"
+	}
+}

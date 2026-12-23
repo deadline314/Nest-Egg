@@ -14,7 +14,8 @@ const HITSTOP_WINDOW_BUDGET := 0.4
 ## 半徑小於這個值的爆炸用小爆炸音效（頭目死亡時連環的小爆、油桶以外的小型爆炸）。
 const SMALL_EXPLOSION_RADIUS := 40.0
 ## 凍結中參與者的微抖幅度（像素），避免看起來像當機。
-const FREEZE_JITTER := 0.6
+const FREEZE_JITTER := 1.0
+const FREEZE_JITTER_TIME := 0.14  # 幾秒抖完
 ## 慢動作只允許這些情境；同一種慢動作之間有冷卻（秒）。
 const SLOWMO_WHITELIST: PackedStringArray = ["boss_death", "finisher", "clear_out"]
 const SLOWMO_COOLDOWN := 6.0
@@ -145,13 +146,13 @@ func _on_container_exiting(container: Node2D) -> void:
 	_clear_frozen()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	var now := GameClock.msec()
 	if _slowmo_until_msec > 0 and now >= _slowmo_until_msec:
 		reset_time()
 	if not _frozen.is_empty():
 		_release_frozen(now)
-		_jitter_frozen()
+		_present_frozen(delta)
 
 
 # ---------------------------------------------------------------------------
@@ -266,7 +267,7 @@ func _release_frozen(now: int) -> void:
 				continue
 			(key as Node).process_mode = entry[1]
 			if entry.size() > 2 and key is Node2D:
-				(key as Node2D).position = entry[2]
+				_draw_at(key as Node2D, Vector2.ZERO)
 		_release_collision_space(key)
 		_frozen.erase(key)
 
@@ -301,8 +302,13 @@ func _release_collision_space(owner: Variant) -> void:
 	_freeze_collision_owners.erase(owner)
 
 
-## 凍結中的 2D 節點每影格在原位附近微抖（只在有畫面的情況下；放開時回到原位）。
-func _jitter_frozen() -> void:
+## 只挪動畫出來的位置，節點與判定留在原地；下一次節點自己移動時引擎會蓋回來。
+func _draw_at(node: Node2D, offset: Vector2) -> void:
+	RenderingServer.canvas_item_set_transform(node.get_canvas_item(), Transform2D(node.transform.x, node.transform.y, node.transform.origin + offset))
+
+
+## 凍結中的節點每影格在原位附近微抖、越來越小（地上左右、空中上下）；會自己演的（present_frozen 回傳真）交給它，判定位置就不會動。
+func _present_frozen(delta: float) -> void:
 	var side := 1.0 if Engine.get_process_frames() % 2 == 0 else -1.0
 	for key: Variant in _frozen.keys():
 		if not is_instance_valid(key):
@@ -310,10 +316,16 @@ func _jitter_frozen() -> void:
 		var node := key as Node2D
 		if node == null or node is Camera2D:
 			continue
+		if node.has_method(&"present_frozen") and node.call(&"present_frozen", delta):
+			continue
 		var entry: Array = _frozen[key]
 		if entry.size() < 3:
-			entry.append(node.position)
-		node.position = (entry[2] as Vector2) + Vector2(side * FREEZE_JITTER, 0.0)
+			entry.append(0.0)
+		entry[2] += delta
+		var size := side * FREEZE_JITTER * maxf(0.0, 1.0 - float(entry[2]) / FREEZE_JITTER_TIME)
+		var body := node as CharacterBody2D
+		var airborne := body != null and body.motion_mode == CharacterBody2D.MOTION_MODE_GROUNDED and not body.is_on_floor()
+		_draw_at(node, Vector2(0.0, size) if airborne else Vector2(size, 0.0))
 
 
 func _clear_frozen() -> void:
