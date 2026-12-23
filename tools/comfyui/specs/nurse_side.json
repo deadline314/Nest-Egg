@@ -394,7 +394,7 @@
     ],
     "out": "art/portraits/nurse.png"
   },
-  "neck_trim": true,
+  "neck_trim": "nape",
   "refine": {
     "defringe": {
       "width": 2

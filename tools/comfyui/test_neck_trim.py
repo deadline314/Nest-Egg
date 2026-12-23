@@ -31,6 +31,15 @@ def main() -> None:
     assert (out[62:100, 86:114, 3] == 255).all(), "the neck itself must stay under the head"
     assert not out[60:100, 132:, 3].any(), "the disc in front of the throat must go"
     assert not out[60:100, :80, 3].any(), "the disc behind the nape must go"
+
+    # "nape": the hair ends at y 80 and leaves the neck open below it; nothing of the disc is painted between y 70 and 80
+    head = layer((60, 20, 150, 80), (100, 80, 150, 100))
+    disc = (75, 55, 115, 70)
+    base, torso = layer((60, 20, 150, 80), (85, 80, 115, 130), collar), layer(disc, (85, 80, 115, 130), collar)
+    out = np.array(trim_neck(Image.fromarray(torso), Image.fromarray(head), Image.fromarray(base), joints, True))
+    assert (out[80:, :100] == torso[80:, :100]).all(), "pixels that show at rest must not change"
+    assert not out[:80, :85, 3].any() and not out[74, 85, 3], "no corner behind the nape"
+    assert (out[78, 88:114, 3] == 255).all(), "a nod must open onto neck"
     print("neck trim OK")
 
 

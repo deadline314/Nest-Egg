@@ -309,11 +309,17 @@ def limb_zone(spec: dict) -> float | None:
     return value
 
 
-def trim_neck(torso: Image.Image, head: Image.Image, base: Image.Image, joints: dict) -> Image.Image:
+NAPE_RISE = 0.45  # how high the neck domes above the point where the hair meets it, in half neck widths
+
+
+def trim_neck(torso: Image.Image, head: Image.Image, base: Image.Image, joints: dict, dome_nape: bool = False) -> Image.Image:
     """spec.neck_trim: the neck painted under the head (refine.underlap) is a disc and reaches past the throat and the nape; it hangs out
     below the chin when the head tips back and behind the neck when it nods. Throat: the most hollow point of the drawing's outline between
     the mouth and the collar; nape: the highest point of the collar that shows behind the neck. Drop what lies outside the two lines that
-    rise from them, leaning outwards a little, and is covered by the head at rest."""
+    rise from them, leaning outwards a little, and is covered by the head at rest.
+    "neck_trim": "nape" is for people whose bare neck shows below the hair at the back (not for a hood or a high collar): the neck ends in
+    a low dome that starts where the hair meets the back outline, and gaps inside it get the colour next to them, so a nod opens onto a
+    round neck and not onto a square corner or the background."""
     neck_x, neck_y = (int(round(v)) for v in joints["neck"])
     mouth_y = int(neck_y - 0.42 * (neck_y - joints["head_top"][1]))
     solid = np.asarray(base.convert("RGBA"))[:, :, 3] > 127
@@ -327,11 +333,28 @@ def trim_neck(torso: Image.Image, head: Image.Image, base: Image.Image, joints: 
     ys, xs = np.mgrid[0:out.shape[0], 0:out.shape[1]]
     covered = np.asarray(head.convert("RGBA"))[:, :, 3]
     outside = (ys < throat_y) & (xs > throat_x + 0.25 * (throat_y - ys))
-    collar_y, collar_x = np.nonzero((out[:neck_y + 60, :neck_x, 3] > 127) & (covered[:neck_y + 60, :neck_x] < 128))
-    if collar_y.size:
-        nape_y = collar_y.min()
-        nape_x = collar_x[collar_y <= nape_y + 3].min()
-        outside |= (ys < nape_y) & (xs < nape_x - 0.1 * (nape_y - ys))
+    dome = np.zeros(covered.shape, bool)
+    if dome_nape:
+        shown = (out[:, :, 3] > 127) & (covered < 128)
+        back = [(y, neck_x - (len(run) if run.all() else int(np.argmin(run))) + 1)
+                for y in range(max(0, mouth_y), min(solid.shape[0], neck_y + 60)) if (run := solid[y, neck_x::-1]).size and run[0]]
+        nape = next(((y, x) for y, x in back if shown[y, x:x + 4].any()), None)
+        if nape is None:
+            raise ValueError('neck_trim: "nape" needs a neck that shows behind the head')
+        nape_y, nape_x = nape
+        half = max(neck_x - nape_x, 1)
+        top = int(np.nonzero((out[:, :, 3] > 127).any(axis=1))[0].min())
+        height = max(min(NAPE_RISE * half, nape_y - top), 1.0)  # the part keeps its canvas
+        rise = np.clip((nape_y - ys) / height, 0.0, 1.0)
+        arc = nape_x + half * (1.0 - np.sqrt(1.0 - rise * rise))
+        outside |= (ys < nape_y) & (xs < arc)
+        dome = (ys > nape_y - height) & (ys < neck_y) & (xs >= arc) & (xs <= throat_x)
+    else:
+        collar_y, collar_x = np.nonzero((out[:neck_y + 60, :neck_x, 3] > 127) & (covered[:neck_y + 60, :neck_x] < 128))
+        if collar_y.size:
+            nape_y = collar_y.min()
+            nape_x = collar_x[collar_y <= nape_y + 3].min()
+            outside |= (ys < nape_y) & (xs < nape_x - 0.1 * (nape_y - ys))
     outside &= out[:, :, 3] > 0
     drop = outside & (covered >= 250)
     count, labels, stats, _ = cv2.connectedComponentsWithStats((outside & ~drop).astype(np.uint8), connectivity=8)
@@ -339,6 +362,16 @@ def trim_neck(torso: Image.Image, head: Image.Image, base: Image.Image, joints: 
         if stats[i, cv2.CC_STAT_AREA] <= 60:
             drop |= labels == i
     out[drop] = 0
+    gap = dome & (out[:, :, 3] < 250) & (covered >= 128) & solid
+    if gap.any():
+        x0, x1, y0, y1 = max(0, nape_x - 4), throat_x + 5, max(0, nape_y - half), neck_y + 4
+        patch = out[y0:y1, x0:x1]
+        paint = cv2.inpaint(patch[:, :, :3].copy(), (patch[:, :, 3] < 250).astype(np.uint8), 3, cv2.INPAINT_TELEA)
+        spot = gap[y0:y1, x0:x1]
+        patch[spot] = np.dstack([paint, np.full(spot.shape, 255, np.uint8)])[spot]
+    if dome.any():  # the outline of the drawing goes on over the dome
+        line = dome & (ys < nape_y) & (xs < nape_x + 0.75 * half) & (covered >= 250) & ~cv2.erode(dome.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
+        out[line, :3] = out[line, :3] // 4
     return Image.fromarray(out)
 
 
@@ -400,7 +433,7 @@ def main() -> None:
         A, cw, ch, piv = transform
         if name == "torso" and spec.get("neck_trim"):  # after part_transform: size and pivot stay what they were
             with Image.open(overrides.get("head", src_dir / "head.png")) as head, Image.open(work / "base_rgba.png") as base:
-                src = trim_neck(src, head, base, spec["joints"])
+                src = trim_neck(src, head, base, spec["joints"], spec["neck_trim"] == "nape")
         rgba = render_part(src, transform, k, crop_phase=p.get("crop_phase"))
         Image.fromarray(rgba).save(out_parts / f"{name}.png")
         entry = {"file": f"parts/{name}.png", "size": [cw, ch], "pivot": [round(float(piv[0]), 2), round(float(piv[1]), 2)], "note": NOTE}

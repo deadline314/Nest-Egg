@@ -384,7 +384,7 @@
     "dy": 0.6,
     "reach": 9.01
   },
-  "neck_trim": true,
+  "neck_trim": "nape",
   "refine": {
     "defringe": {
       "width": 2
