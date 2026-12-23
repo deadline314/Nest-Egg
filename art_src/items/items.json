@@ -102,6 +102,61 @@
      ]
     }
    ]
+  },
+  "med_injector": {
+   "seed": 1,
+   "prompt": "One field medical auto-injector the size of a thick marker pen, lying diagonally: a scratched dark steel body with a rubber grip ring, a glass window showing deep red fluid, a short steel needle guard at one end and a big worn push button at the other, a strip of plain white medical tape around it."
+  },
+  "shield_cell": {
+   "seed": 1,
+   "prompt": "One fist-sized power cell for body armour: a squat dark steel cylinder with rubber end caps and brass contact rings, a long narrow window in its side glowing cold pale blue, a bent carrying ring on top, scorched paint.",
+   "glow": [
+    110,
+    200,
+    235
+   ]
+  },
+  "ammo_box": {
+   "seed": 1,
+   "prompt": "One small dented olive steel ammunition box with the lid open: a tight row of brass rifle cartridges with copper tips standing inside, a worn latch in front, one plain faded orange paint stripe, rust on the edges."
+  },
+  "ch1_data_disk": {
+   "seed": 1,
+   "prompt": "One thick square data disk cartridge: dark grey plastic with a sliding metal shutter, a blank dirty paper label with one round orange sticker, a row of gold contacts along the bottom edge, one cracked corner."
+  },
+  "ch1_grey_cloth": {
+   "seed": 1,
+   "prompt": "One small torn corner of heavy grey woven cloth, crumpled, two neat hemmed edges and two ripped edges with loose hanging threads, a faint brown ring stain from a tea cup on it."
+  },
+  "doc_flyer": {
+   "seed": 2,
+   "prompt": "One cheap printed handbill of thin pale blue-grey paper, folded twice and wet at one corner. Printed on it in dark blue ink: a plain silhouette of a person's head in profile with its eyes closed, and the same outline repeated three times behind it, each one fainter, like an echo. Below the picture three plain thin grey ruled lines. One corner folded over."
+  },
+  "doc_flyer_world": {
+   "seed": 1,
+   "prompt": "One small handbill of thin pale blue-grey paper folded once down the middle and standing upright by itself like an open greeting card, seen straight from the front at eye level: the vertical fold is in the middle and comes towards the viewer, both halves stand on the same level bottom edge. On the left half a dark blue printed silhouette of a person's head in profile repeated twice, fainter each time, like an echo; on the right half three plain thin grey ruled lines. Crumpled, damp at the bottom, one corner bent.",
+   "fill": 0.58
+  },
+  "doc_notice": {
+   "seed": 1,
+   "prompt": "One official debt notice torn off a metal shutter: a sheet of heavy cream paper with a wide dark red bar across the top, five plain grey ruled lines, a round red rubber stamp mark that is only two rings with a cross inside, a torn strip of old packing tape still stuck at the top."
+  },
+  "doc_log": {
+   "seed": 1,
+   "prompt": "One thick closed work logbook with a dark blue-green oilcloth cover, warped by water, a blank dirty label on the front, black tape along the spine, the last pages ripped out so torn paper edges stick out at the side, a loop of string.",
+   "cleaned": "the violet haze beside the loop of string was erased by hand"
+  },
+  "doc_news": {
+   "seed": 1,
+   "prompt": "One folded old newspaper, yellowed and damp: on the front page a big grey photo of heavy rain falling over dark rooftops, above it one solid black bar where the headline would be, beside the photo columns of plain thin grey lines. No letters at all."
+  },
+  "doc_stub": {
+   "seed": 1,
+   "prompt": "One old pawn ticket stub: a narrow strip of thick yellowed card with a perforated torn edge at one side, a small ink drawing of a round pocket watch in the middle whose blank dial has no numerals at all, only twelve short straight tick lines and two hands, three plain ruled lines below it, a dark red bar at the top, a punched hole, greasy thumb marks."
+  },
+  "boat_coin": {
+   "seed": 1,
+   "prompt": "One old ferry fare coin made of dull bronze, thick and worn, lying tilted: a simple relief of a small sailing boat over two waves inside a plain raised ring, dents on the rim, green tarnish in the grooves."
   }
  }
 }

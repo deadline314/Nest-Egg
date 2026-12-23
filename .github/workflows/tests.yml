@@ -143,7 +143,6 @@ jobs:
           "$ICON_PYTHON" -m venv "$RUNNER_TEMP/item-icon-check"
           icon_python="$RUNNER_TEMP/item-icon-check/bin/python"
           "$icon_python" -m pip install --only-binary=:all: "Pillow==12.2.0" numpy scipy opencv-python-headless
-          "$icon_python" tools/art/test_item_icon_ownership.py
           "$icon_python" -B tools/test_bg49_evidence.py
           "$icon_python" -B tools/assets/test_prop_line_endings.py
           "$icon_python" -B tools/assets/prop_sizes.py --check

@@ -7,6 +7,8 @@
 Recipes: art_src/items/items.json (prompt, seed, glow, marks). `marks` are the few things that must be exact and are therefore not
 left to the model: {"text", "at", "size", "angle", "colour"} or {"line": [[x, y], [x, y]], "width", "colour"}, in source pixels. Sources: art_src/items/<name>.png.
 Exports: art/items/icons/<name>.png (32) and _hd.png (384); art/items/world/<name>.png (96) and _glow.png for what lies on the street.
+A recipe called <name>_world draws the street picture of an item that stands there in another shape than in the bag. "fill" is how much of the square it takes up
+(0.926 when left out): on the street that is its size. An item with a normal map (_n.png) is lit by the lamps, stands on its bottom edge and gets a new normal map with every export.
 """
 import json
 import os
@@ -57,17 +59,17 @@ def marked(name: str) -> Image.Image:
     return picture
 
 
-def cut_out(name: str) -> Image.Image:
-    """The picture without its empty border, square, with a little air around it."""
+def cut_out(name: str, standing: bool = False) -> Image.Image:
+    """The picture without its empty border, square, with a little air around it; what is standing touches the bottom edge."""
     pixels = np.array(marked(name))
     pixels[pixels[..., 3] <= FAINT] = 0
     ys, xs = np.nonzero(pixels[..., 3] > 40)
     if len(xs) == 0:
         sys.exit(f"art_src/items/{name}.png is empty")
     picture = Image.fromarray(pixels[ys.min():ys.max() + 1, xs.min():xs.max() + 1])
-    side = round(max(picture.size) * 1.08)
+    side = round(max(picture.size) / recipes()["items"][name].get("fill", 0.926))
     square = Image.new("RGBA", (side, side))
-    square.paste(picture, ((side - picture.width) // 2, (side - picture.height) // 2))
+    square.paste(picture, ((side - picture.width) // 2, (side - picture.height) // (1 if standing else 2)))
     return square
 
 
@@ -90,15 +92,24 @@ def glow_of(picture: Image.Image, colour: list[int]) -> Image.Image:
 
 
 def export(name: str) -> None:
-    item = recipes()["items"][name]
+    items = recipes()["items"]
+    if name.endswith("_world"):
+        return  # exported together with the item it belongs to
     picture = cut_out(name)
     shrink(picture, 32).save(ICONS / f"{name}.png", optimize=True)
     shrink(picture, 384).save(ICONS / f"{name}_hd.png", optimize=True)
     if (WORLD / f"{name}.png").exists():
-        small = shrink(picture, 96)
+        source = f"{name}_world" if f"{name}_world" in items else name
+        normal = WORLD / f"{name}_n.png"
+        small = shrink(cut_out(source, normal.exists()), 96)
         small.save(WORLD / f"{name}.png", optimize=True)
-        glow = glow_of(small, item["glow"]) if "glow" in item else Image.new("RGBA", (96, 96))
+        glow = glow_of(small, items[source]["glow"]) if "glow" in items[source] else Image.new("RGBA", (96, 96))
         glow.save(WORLD / f"{name}_glow.png", optimize=True)
+        if normal.exists():
+            sys.path.insert(0, str(ROOT / "tools/assets"))
+            from depth_normals import depth_normal_map
+            lit = depth_normal_map(np.asarray(shrink(cut_out(source, True), 384), np.float32) / 255)
+            Image.fromarray((lit[..., :3] * 255 + .5).astype(np.uint8)).resize((96, 96), Image.BOX).save(normal, optimize=True)
     print("exported", name)
 
 

@@ -10639,49 +10639,6 @@
     "arm_upper.png": "91e686710e27cb5850b86e012382848dacec5ee584f1e1bd1759e6465006d8c4"
    }
   },
-  "world_doc_flyer": {
-   "texture": "art/items/world/doc_flyer.png",
-   "source_sha256": "6670be75214a579ce45873599c2099f8bcf98964ac5c76539ace2edfb7fac34d",
-   "source_commit": "1c3cde55c",
-   "normal_drift": true,
-   "steps": [
-    {
-     "name": "text_1",
-     "polys": [
-      [
-       [
-        97,
-        126
-       ],
-       [
-        119,
-        128
-       ],
-       [
-        119,
-        135
-       ],
-       [
-        108,
-        133.5
-       ],
-       [
-        97,
-        131.5
-       ]
-      ]
-     ],
-     "smooth": true,
-     "record": {
-      "pixels_sha256": "bd1fd9f51a5def9f85e3e1b5239c4cb8701e6edd7ec506eda73cd6f983ba0654"
-     }
-    }
-   ],
-   "result_sha256": {
-    "doc_flyer.png": "8e9f05f1e59d9f1e6994c1789e997b0351770adf3dca7f817e47709a304300d7",
-    "doc_flyer_n.png": "74b67c1aa761b8c9112bdbe31888fdf7052acd560b6d6cd0fa28031ba2a092be"
-   }
-  },
   "props_vending_machine": {
    "texture": "art/environment/props/vending_machine.png",
    "source_sha256": "384cb64f44c85470d918f04e34a7f4b5f01b268d1379fb1b4e466fa91354f8dc",
