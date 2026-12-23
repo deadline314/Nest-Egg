@@ -26,7 +26,7 @@ MATERIAL = {
 }
 WORLD_SIZE = 24
 WORLD_HD = 96  # 敵人掉落的東西在街上最常看到，和手繪的武器、修復包同一個解析度
-DROPS = ('med_injector', 'shield_cell', 'ammo_box', 'credits_small', 'credits_large')
+DROPS = ('med_injector', 'shield_cell', 'ammo_box')
 
 
 # ---------------------------------------------------------------------------
@@ -174,33 +174,6 @@ def doc_stub(c):
         c.line(23, ln, 23 + w, ln, 1.3, hexc('8a7650'))
 
 
-def grey_coin_stack(c, coins, big):
-    """金幣堆（信用點）：每枚是一個橢圓頂面加側面。"""
-    gold_top = hexc('ffe27a')
-    gold_side = hexc('c78d1d')
-    gold_dark = hexc('8a5a0e')
-    positions = []
-    if big:
-        positions = [(20, 46), (40, 46), (30, 40), (20, 34), (40, 34), (30, 28)][:coins]
-    else:
-        positions = [(32, 46), (32, 38), (32, 30)][:coins]
-    rx, ry, th = (11, 5.5, 5) if big else (13, 6.5, 6)
-    for cx, cy in positions:
-        c.rrect(cx - rx, cy, cx + rx, cy + th, 1.5, gold_side)
-        c.ellipse(cx - rx, cy + th - ry, cx + rx, cy + th + ry, gold_dark)
-        c.ellipse(cx - rx, cy - ry, cx + rx, cy + ry, c.vgrad(cy - ry, cy + ry, shade(gold_top, 0.25), gold_top), emit=True)
-        c.ellipse(cx - rx * 0.62, cy - ry * 0.6, cx + rx * 0.62, cy + ry * 0.6, hexc('e3b542'))
-        c.line(cx - rx * 0.3, cy, cx + rx * 0.3, cy, 1.0, hexc('9c6b12'))
-
-
-def credits_small(c):
-    grey_coin_stack(c, 3, False)
-
-
-def credits_large(c):
-    grey_coin_stack(c, 6, True)
-
-
 def boat_coin(c):
     """磨舊的船錢硬幣；素材不會自行新增故事道具或取得配置。"""
     c.ellipse(10, 11, 55, 56, hexc('775332'))
@@ -251,8 +224,6 @@ ICONS = {
     'doc_log': (doc_log, 0.0, True),
     'doc_news': (doc_news, 0.0, True),
     'doc_stub': (doc_stub, 0.0, True),
-    'credits_small': (credits_small, 0.0, True),
-    'credits_large': (credits_large, 0.0, True),
     'boat_coin': (boat_coin, 0.0, False),
     'pistol': (pistol, 0.0, False),
     'mono_dagger': (mono_dagger, 38.0, False),

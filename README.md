@@ -141,7 +141,7 @@ pm/            票券（需求、驗收、交付紀錄）
 **新增收集品與隱藏房間**：文件與錄音就是 `category` 為文件／錄音的劇情道具（`chapter`、`body` 全文不超過 220 字、可選 `play_scene` 撿到時播通訊，取得時機固定 MANUAL），在關卡 legend 把字元對應到它就會變成可撿的收集品；已收集的不再出現，每章的總數由資料決定，背包與結算畫面會顯示進度。隱藏房間就是用裂縫牆（`data/props/cracked_wall.tres`）或開關閘門封起來的一間小室。
 
 **新增劇情道具**：複製 `data/story_items/*.tres` 修改名稱、說明與取得時機（開局、某個劇情場景播完、擊敗頭目，或由程式取得），圖示放在 `art/items/icons/<icon>.png`。道具跟著本輪進度：重開關卡與從檢查點重生都保留，開始新遊戲才重置。
-產生暫代圖示（消耗品、劇情道具、武器；不需要 GPU）：`godot --headless --path . res://tools/art/paint_icons.tscn`
+產生能力與武器的暫代圖示（不需要 GPU；物品圖見 `tools/art/draw_items.py`）：`godot --headless --path . res://tools/art/paint_icons.tscn`
 產生背包立繪（需要可渲染的環境）：`godot --path . res://tools/art/paint_portraits.tscn`
 之後用同名 PNG 覆蓋即可換成手繪像素圖（尺寸見 `core/item_icons.gd`）。
 

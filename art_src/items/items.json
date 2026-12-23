@@ -1,0 +1,107 @@
+{
+ "style": "Realistic painted game item icon, gritty hard cyberpunk, heavily used and dirty, scratched metal and grime, muted cold colours, hard light from the upper left, crisp dark edges, fine texture, high detail. One single object, centred, fills the picture, seen slightly from above. No text, no letters, no numbers, no watermark, no floor, no shadow on the ground.",
+ "items": {
+  "credits_small": {
+   "seed": 1,
+   "glow": [
+    60,
+    230,
+    215
+   ],
+   "prompt": "A small untidy stack of three payment chips: thick rectangular gunmetal plates the size of a domino with rounded corners, worn brass contact strips along one short edge and one wide glowing teal light bar across the middle of each plate. The top one lies crooked on the others."
+  },
+  "credits_large": {
+   "seed": 1,
+   "glow": [
+    60,
+    230,
+    215
+   ],
+   "prompt": "A loose heap of about nine payment chips: thick rectangular gunmetal plates the size of a domino with rounded corners, worn brass contact strips along one short edge and one wide glowing teal light bar across the middle of each plate, some held together by a torn paper band."
+  },
+  "document": {
+   "seed": 1,
+   "prompt": "One sheet of thin yellowed shipping paper, folded twice and flattened again, a rusty staple and a punched hole at the top, faint grey ruled lines, one wide row covered by a thick black marker bar, a brown water stain in a lower corner. The ruled rows are plain empty lines."
+  },
+  "maintenance_pass": {
+   "seed": 1,
+   "prompt": "One old plastic access card on a frayed grey lanyard loop with a steel clip: scuffed off-white plastic, a faded orange stripe across the top, a small empty grey portrait silhouette, a dark magnetic strip along the bottom edge that is rubbed almost white. The rest of the card is blank."
+  },
+  "nest07_shard": {
+   "seed": 2,
+   "glow": [
+    70,
+    190,
+    255
+   ],
+   "prompt": "One broken piece of a glass data storage crystal: a smooth clear blue-grey glass prism as long as a finger with polished flat facets, one end snapped off in a clean sharp conchoidal glass break, fine golden circuit layers etched inside the glass, a cold blue light deep in the middle, the other end held in a small bent steel holder with gold contact pins. Glass, not stone and not wood."
+  },
+  "nest_egg_chip": {
+   "seed": 1,
+   "prompt": "One thick square savings chip as big as a matchbox: dark scratched metal case, rows of worn gold contacts on two sides, a small amber window in the middle shaped like an egg and glowing weakly, a strip of old masking tape on one corner."
+  },
+  "nest_roster": {
+   "seed": 1,
+   "prompt": "One torn half page of printed list paper, the lower edge ripped and burnt, rows of plain grey ruled lines, one row circled by hand with a thick red pencil, a rusty paper clip at the top. The rows are plain empty lines."
+  },
+  "old_k_order": {
+   "seed": 1,
+   "prompt": "One small order slip of rough brown paper, one corner soaked and soft with a curled wet edge, three plain ruled lines, a round teal rubber stamp mark at the lower right that is just a ring with a simple tower shape inside, a pin hole at the top."
+  },
+  "recording": {
+   "seed": 1,
+   "glow": [
+    255,
+    60,
+    50
+   ],
+   "prompt": "One small worn tape recorder cassette unit: a dark grey metal and plastic audio cartridge with two small reels visible behind a scratched window, a strip of old masking tape as a blank label, one tiny red light at the corner."
+  },
+  "wataru_photo": {
+   "seed": 2,
+   "prompt": "One old instant photo with a white border, corners worn round and creased, the border blank. The photo shows a cheerful boy about twelve years old with short messy black hair, wearing plain mint green hospital pyjamas under an open light grey cardigan, seen from the waist up, laughing with his whole face, one arm stretched up and one finger pointing at the sky. Behind him only a very blue flat sky with one small cloud. The boy is drawn as an anime character with clean dark outlines and flat two-tone cel shading.",
+   "marks": [
+    {
+     "line": [
+      [
+       236,
+       116
+      ],
+      [
+       232,
+       818
+      ]
+     ],
+     "colour": [
+      16,
+      48,
+      92,
+      130
+     ],
+     "width": 2
+    }
+   ]
+  },
+  "wataru_wristband": {
+   "seed": 1,
+   "prompt": "One plastic hospital wristband lying as a closed oval loop: pale green soft plastic, slightly yellowed, a white snap button, a blank white label strip, and a tiny round metal contact on the inner side.",
+   "marks": [
+    {
+     "text": "12",
+     "at": [
+      508,
+      664
+     ],
+     "size": 58,
+     "angle": -8,
+     "colour": [
+      60,
+      66,
+      64,
+      225
+     ]
+    }
+   ]
+  }
+ }
+}
