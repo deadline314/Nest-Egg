@@ -24,6 +24,7 @@ const SETTLE_DEPTH := 0.7  # 衣服與身體被壓扁一點：最低的地方貼
 const MIN_LEVER := 0.35  # 離關節不到這一段長度的這個比例，靠轉動抬不起來：硬轉會把胸口整個翹起，改由整個身體墊高
 const PRONE_LEGS: Array[StringName] = [&"leg_front_upper", &"leg_front_lower", &"foot_front", &"leg_back_upper", &"leg_back_lower", &"foot_back"]
 const PRONE_LEAN := 0.4  # 臉朝下時整個人最多傾斜幾弧度（肚子墊高上身，腳尖在下）
+const LEAN_STEPS := 14  # 傾斜的角度對半找幾次：找 8 次的間距是 0.006 弧度，兩具一樣的身體會因為浮點誤差各選一格，躺得不一樣
 const FACE_UP_LEAN := 0.15  # 仰躺時最多傾斜幾弧度（背上的氣瓶墊高肩膀，骨盆還是落地）
 const CHEST_OPEN := 0.45  # 駝背的人上身最多打直幾弧度
 const PRONE_BEND := 0.17  # 臉朝下時大腿與骨盆最多彎幾弧度（10 度），胸口最多再往下放這麼多
@@ -120,7 +121,7 @@ func _lean(front: Array, back: Array, limit: float, at: Dictionary, angle: Dicti
 	var side := signf((at[&"chest"] as Vector2).x - (at[&"hip"] as Vector2).x)  # 身體往哪邊躺：往正轉是頭往下還是往上
 	var from := -limit
 	var to := limit
-	for i in 8:
+	for i in LEAN_STEPS:
 		var middle := (from + to) * 0.5
 		hip.rotation = start + middle * side
 		forward.call()

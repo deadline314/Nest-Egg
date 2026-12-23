@@ -31,6 +31,7 @@ const WIND_AMOUNT := 0.05
 const WIND_GUST_RATIO := 0.37
 ## 胸跟著骨盆起伏前後點頭的上限（弧度，NE-535）。
 const FOLLOW_MAX := 0.12
+const FOLLOW_STEP := 1.0 / 50.0  # 胸口彈簧一步最長幾秒
 ## 擺動腳跟踢到最高時腳尖朝下的角度（弧度，NE-535）：小腿接近水平時腳掌跟小腿約成一直線。
 const SWING_TOE_DOWN := 1.25
 const DEFAULT_SPRINGS: Array[Dictionary] = [
@@ -1428,10 +1429,15 @@ func _update_torso_follow(delta: float) -> void:
 	var target := _gait_bob * _run_w
 	if is_nan(_follow_y):
 		_follow_y = target
+		_follow_v = 0.0
 	var w := TAU * hz
 	var zeta := float(torso["follow_damp"]) if float(torso["follow_damp"]) > 0.0 else 0.5
-	_follow_v += delta * (w * w * (target - _follow_y) - 2.0 * zeta * w * _follow_v)
-	_follow_y += delta * _follow_v
+	# 一格太長時拆成小步：低於每秒約 16 張時一步算完會越彈越大，變成無效數字後上半身就不見了。每秒 60 張仍是一步。
+	var steps := maxi(1, ceili(delta / FOLLOW_STEP))
+	var dt := delta / steps
+	for i in steps:
+		_follow_v += dt * (w * w * (target - _follow_y) - 2.0 * zeta * w * _follow_v)
+		_follow_y += dt * _follow_v
 	_chest_follow = clampf((_follow_y - target) * float(torso["follow_gain"]) * _run_w, -FOLLOW_MAX, FOLLOW_MAX)
 	# 頭把胸的點頭轉回來，只留 head_follow 的比例：跑步時頭比胸穩（槍與肩跟著胸起伏）。
 	_head_follow = -_chest_follow * (1.0 - float(torso["head_follow"]))

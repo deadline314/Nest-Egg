@@ -20,6 +20,7 @@ func run() -> void:
 	_test_turning()
 	_test_walk_curve()
 	_test_walking()
+	_test_running_on_a_slow_machine()
 	_test_start_and_stop()
 	_test_hems()
 	_test_carrying()
@@ -292,6 +293,23 @@ func _test_walking() -> void:
 
 
 ## 起步、慢走、停下：踩著地的腳不跟著滑，手不會一格跳開；走得再慢也有踏步。
+## 畫面很慢時跑步，身體每根骨頭都還在：每秒 5～15 張時胸口的彈簧曾經越彈越大變成無效數字，上半身就此消失。
+func _test_running_on_a_slow_machine() -> void:
+	for fps: int in [5, 8, 10, 15]:
+		var rig := _rig("rin")
+		var input := _input()
+		input.velocity.x = 300.0
+		input.run_speed = 300.0
+		var lost := ""
+		for i in fps * 60:
+			rig.animate(1.0 / fps, input)
+			if not rig.bone(&"head").global_transform.is_finite():
+				lost = "after %.1f s" % (float(i) / fps)
+				break
+		check(lost.is_empty(), "rin keeps her upper body when running at %d frames per second %s" % [fps, lost])
+		rig.free()
+
+
 func _test_start_and_stop() -> void:
 	for skin in SKINS:
 		for speed: float in [6.0, 40.0]:
