@@ -118,6 +118,11 @@
   "ch3_janus_shield_misses": 0,
   "ch3_janus_comm_broken": false,
   "ch3_janus_lost_once": false,
+  "ch3_meal_cart": false,
+  "ch3_meal_served": false,
+  "ch3_lunch_shared": false,
+  "ch3_meal_bowls": "unset",
+  "ch3_meal_fullest": "unset",
   "ch3_breakfast_heard": false,
   "ch3_departure_done": false,
   "sq9_badge_asked": false,
@@ -131,6 +136,7 @@
   "ch3_lift_powered": false,
   "ch3_mezzanine_reached": false,
   "ch3_clinic_access": false,
+  "ch3_meal_started": false,
   "ch3_public_report_taken": false,
   "ch3_nursing_roster_taken": false,
   "ch3_followup_register_taken": false,
@@ -141,6 +147,7 @@
   "ch3_janus_aftercare_done": false,
   "ch3_care_passage_open": false,
   "m3_available": false,
+  "ch3_jia_fed": false,
   "m3_seen": false,
   "ch3_sunlight_reached": false,
   "ch3_sunlight_pause_seen": false,
@@ -285,73 +292,48 @@
   {
    "id": "ch3_reconcile",
    "kind": "main",
-   "title": "核對三份公開資料",
-   "background": "公開報表把轉存的人排除了，要確認同一批人和他們的護理狀態。",
-   "reward": "提出異議的報酬180信用點。",
+   "title": "幫芷姐送午飯",
+   "background": "早班的護理員還沒到，芷姐一個人走不開。廚房照報表只給了三份粥。",
+   "reward": "異議回執與180信用點。",
    "complete_flag": "ch3_report_reconciled",
    "steps": [
     {
-     "title": "在閱覽桌儲存公開報表。",
-     "complete_flag": "ch3_public_report_taken",
+     "title": "到裡面的走廊推餐車，燈亮的窗口都要送。",
+     "complete_flag": "ch3_meal_served",
      "location": {
       "level": "res://data/levels/ch3_clinic.tres",
       "cell": [
-       34,
+       49,
        19
       ]
      },
-     "title_ja": "閲覧机で公開報告表を保存する。",
-     "title_en": "Save the public report at the reading desk."
+     "title_ja": "奥の廊下で配膳車を押し、明かりのついた窓に全部配る。",
+     "title_en": "Push the meal cart and serve every lit window."
     },
     {
-     "title": "在工作廊核對護理輪班表。",
-     "complete_flag": "ch3_nursing_roster_taken",
-     "location": {
-      "level": "res://data/levels/ch3_clinic.tres",
-      "cell": [
-       60,
-       19
-      ]
-     },
-     "title_ja": "作業廊下で看護の交代表を照合する。",
-     "title_en": "Check the nurses' shift roster in the corridor."
-    },
-    {
-     "title": "在門邊閱覽櫃查追蹤名冊。",
-     "complete_flag": "ch3_followup_register_taken",
-     "location": {
-      "level": "res://data/levels/ch3_clinic.tres",
-      "cell": [
-       12,
-       19
-      ]
-     },
-     "title_ja": "入口脇の閲覧棚で追跡名簿を調べる。",
-     "title_en": "Check the roster in the reading cabinet."
-    },
-    {
-     "title": "在閱覽桌確認三處核對，提出異議。",
+     "title": "跟芷姐說午飯送完了。",
      "complete_flag": "ch3_report_reconciled",
      "location": {
       "level": "res://data/levels/ch3_clinic.tres",
       "cell": [
-       38,
+       49,
        19
       ]
      },
-     "title_ja": "閲覧机で3件を照合し、異議を申し立てる。",
-     "title_en": "Check all three records and file an objection."
+     "title_ja": "昼食を配り終えたと芷さんに伝える。",
+     "title_en": "Tell Sister Zhi the lunches are done."
     }
    ],
    "visible_flags": [
-    "ch3_clinic_access"
+    "ch3_meal_started"
    ],
-   "title_ja": "公開資料3件を照合する。",
-   "title_en": "Cross-check the three public documents.",
-   "background_ja": "公開報告は転送された人を除外している。同じ組の人たちと、その看護の状態を確かめる。",
-   "background_en": "The public report left out the people who were transferred. Confirm the same batch and their nursing status.",
-   "reward_ja": "異議を出した報酬は180クレジット。",
-   "reward_en": "180 credits for filing the objection."
+   "completion_requires_steps": true,
+   "title_ja": "芷さんの昼食配り",
+   "title_en": "Lunch Round for Sister Zhi",
+   "background_ja": "早番の職員がまだ来ず、芷さんは一人で手が離せない。厨房は報告書のとおり、お粥を三人分しか寄こさなかった。",
+   "background_en": "The morning aide hasn't shown up and Sister Zhi can't leave the desk. The kitchen went by the report and sent three portions of porridge.",
+   "reward_ja": "異議の受領書と180クレジット。",
+   "reward_en": "The objection receipt and 180 credits."
   },
   {
    "id": "ch3_gate",
@@ -592,7 +574,7 @@
      "location": {
       "level": "res://data/levels/ch3_clinic.tres",
       "cell": [
-       76,
+       75,
        19
       ]
      },
@@ -2620,16 +2602,34 @@
     {
      "do": "say",
      "speaker": "zhi",
-     "text": "報表在桌上，輪班表在工作廊，名冊在門邊的櫃子裡。看完之後要放回去。",
-     "ja": "報告書は机の上、当番表は作業廊下、名簿は扉の横の棚。見たら戻して。",
-     "en": "The report's on the table, the shift roster's in the work corridor, the register's in the cabinet by the door. Put them back when you're done."
+     "text": "報表在桌上，妳自己看。不過妳先幫我一個忙，早班的人還沒到，午飯沒有人送。",
+     "ja": "報告書は机の上、自分で見て。でもその前に一つ手伝って。早番がまだ来なくて、お昼を配る人がいないの。",
+     "en": "The report's on the desk, have a look. But do me a favor first. The morning shift isn't here and nobody's taken lunch round."
     },
     {
      "do": "say",
-     "speaker": "label",
-     "text": "診所委託：對出報表哪裡不一樣，三份資料對完，付180信用點。",
-     "ja": "異議審査の報酬は180クレジット。診療所の公開監査口座から支払われ、三つの証拠が確認されてから精算されます。",
-     "en": "Objection review pays 180 credits from the clinic audit fund once all three records are confirmed."
+     "speaker": "zhi",
+     "text": "粥已經放在裡面的推車上了。哪一扇窗的燈亮了，妳就盛一碗放上去。",
+     "ja": "お粥は奥の台車にのせてある。窓の明かりがついたら、一杯よそって置いてあげて。",
+     "en": "The porridge is on the cart inside. When a window's lamp comes on, fill a bowl and set it there."
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "裡面有幾個人？",
+     "ja": "中に何人いるの？",
+     "en": "How many people are in there?"
+    },
+    {
+     "do": "wait",
+     "time": 0.35
+    },
+    {
+     "do": "say",
+     "speaker": "zhi",
+     "text": "廚房照報表給我三份，妳去看就知道了。",
+     "ja": "厨房は報告書どおり三人分くれた。行けばわかるよ。",
+     "en": "The kitchen went by the report and gave me three portions. Go and see for yourself."
     }
    ],
    "pose_policy": "supported",
@@ -2650,6 +2650,11 @@
     {
      "kind": "flag",
      "id": "ch3_clinic_access",
+     "value": true
+    },
+    {
+     "kind": "flag",
+     "id": "ch3_meal_started",
      "value": true
     },
     {
@@ -2724,12 +2729,12 @@
       },
       {
        "id": "go",
-       "text": "先去看三份資料。",
-       "explanation": "三份先看哪一份都可以。",
-       "ja": "まず三つの資料を見る。",
-       "en": "Review the three documents first.",
-       "explanation_ja": "三つは順不同で見られます。",
-       "explanation_en": "The three can be read in any order."
+       "text": "先去送飯。",
+       "explanation": "推車在裡面的走廊。",
+       "ja": "先にお昼を配る。",
+       "en": "Take the lunches first.",
+       "explanation_ja": "台車は奥の廊下にある。",
+       "explanation_en": "The cart is in the inner corridor."
       }
      ],
      "ja": "分からなければ聞いて。奥の扉は今日は開かないから、叩かないで。",
@@ -2943,41 +2948,6 @@
      "text": "那這八個去哪了？",
      "ja": "じゃあ、この八人はどこ行った？",
      "en": "So where'd those eight go?"
-    },
-    {
-     "do": "say",
-     "speaker": "lamp",
-     "text": "護理的人應該有另外一張表。我們去問芷姐？",
-     "ja": "看護の人なら別の表を持ってるはず。芷さんに聞いてみる？",
-     "en": "The nurses must keep a sheet of their own. Ask Zhi?"
-    },
-    {
-     "do": "choice",
-     "text": "護理的人應該有另外一張表。我們去問芷姐？",
-     "default": "leave",
-     "options": [
-      {
-       "id": "save",
-       "text": "把公開頁印一份。",
-       "explanation": "副本可以在筆記裡重看。",
-       "target": "ch3_t_c05_saved",
-       "ja": "公開頁の写しを保存する。",
-       "en": "Save a copy of the public page.",
-       "explanation_ja": "写しはメモで読み返せます。",
-       "explanation_en": "The copy can be reviewed in your notes."
-      },
-      {
-       "id": "leave",
-       "text": "先放回桌上。",
-       "explanation": "之後可以再來。",
-       "ja": "まず机に戻す。",
-       "en": "Put it back on the desk first.",
-       "explanation_ja": "後でまた来ればいい。",
-       "explanation_en": "You can come back later."
-      }
-     ],
-     "ja": "看護の人なら別の表を持ってるはず。芷さんに聞いてみる？",
-     "en": "The nurses must keep a sheet of their own. Ask Zhi?"
     }
    ],
    "overlay": true,
@@ -2994,20 +2964,7 @@
       }
      }
     ]
-   }
-  },
-  "ch3_t_c05_saved": {
-   "mode": "animated",
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "rin",
-     "text": "三個人。……誰信。",
-     "ja": "三人ね。……誰が信じるか。",
-     "en": "Three people. ...Yeah, right."
-    }
-   ],
-   "overlay": true,
+   },
    "results": [
     {
      "kind": "flag",
@@ -3037,29 +2994,29 @@
     "equals": true
    }
   },
-  "ch3_t_c06_board": {
+  "ch3_t_c05_lunch_ask": {
    "mode": "animated",
    "steps": [
     {
      "do": "say",
-     "speaker": "label",
-     "text": "護理表N17：跟月報十七同一批人，記的是三十日的白班跟晚班。",
-     "ja": "看護表N17：月報17と同一バッチ。30日の日勤と夜勤の追跡で、集計単位は番号の異なる人。",
-     "en": "Nursing table N17: Monthly Report 17 batch, tracking for the 30th's day and night shifts. Counts are people with distinct numbers."
+     "speaker": "zhi",
+     "text": "妳還在啊，正好。",
+     "ja": "まだいたの、ちょうどよかった。",
+     "en": "Oh good, you're still here."
     },
     {
      "do": "say",
-     "speaker": "label",
-     "text": "白班有11個編號：R17-001、004、009，加上轉存的那8個。",
-     "ja": "日勤には11の番号があります：R17-001、004、009、そして転送された8つ。",
-     "en": "Day shift has 11 numbers: R17-001, 004, 009, plus the 8 transferred."
+     "speaker": "zhi",
+     "text": "報表在桌上，妳自己看。不過妳先幫我一個忙，早班的人還沒到，午飯沒有人送。",
+     "ja": "報告書は机の上、自分で見て。でもその前に一つ手伝って。早番がまだ来なくて、お昼を配る人がいないの。",
+     "en": "The report's on the desk, have a look. But do me a favor first. The morning shift isn't here and nobody's taken lunch round."
     },
     {
      "do": "say",
-     "speaker": "rin",
-     "text": "那八個人都在這裡，每天都有人餵他們吃飯。",
-     "ja": "あの八人、全員ここにいる。毎日誰かに食べさせてもらってる。",
-     "en": "All eight of them are on here. Somebody's feeding them every day."
+     "speaker": "zhi",
+     "text": "粥已經放在裡面的推車上了。哪一扇窗的燈亮了，妳就盛一碗放上去。",
+     "ja": "お粥は奥の台車にのせてある。窓の明かりがついたら、一杯よそって置いてあげて。",
+     "en": "The porridge is on the cart inside. When a window's lamp comes on, fill a bowl and set it there."
     },
     {
      "do": "wait",
@@ -3067,591 +3024,181 @@
     },
     {
      "do": "say",
-     "speaker": "label",
-     "text": "晚班也是同樣11個編號。兩班一共看了22次，這11個人月底都還需要護理。",
-     "ja": "夜勤も同じ11の番号。引き継ぎ確認は計22回、11名は30日も継続看護が必要。",
-     "en": "The night shift has the same 11 numbers. Handover checks total 22, and 11 still need continuing care on the 30th."
-    },
-    {
-     "do": "say",
-     "speaker": "lamp",
-     "text": "白天跟晚上的會重複。同一個編號算一個人就好。",
-     "ja": "昼と夜で重なってるよ。同じ番号は一人だけ数えて。",
-     "en": "Days and nights overlap. Same number, same person. Just count them once."
-    },
-    {
-     "do": "choice",
-     "text": "白天跟晚上的會重複。同一個編號算一個人就好。",
-     "default": "leave",
-     "options": [
-      {
-       "id": "eleven",
-       "text": "照編號算：11名。",
-       "explanation": "兩班重複的編號只算一次。",
-       "target": "ch3_t_c06_saved",
-       "ja": "異なる番号で数えると：11名。",
-       "en": "By distinct number: 11.",
-       "explanation_ja": "両班で重複する番号は一度だけ数える。",
-       "explanation_en": "Numbers on both shifts count once."
-      },
-      {
-       "id": "twentytwo",
-       "text": "兩班加起來：22名。",
-       "explanation": "把每一次交班都算成一個人。",
-       "target": "ch3_t_c06_wrong",
-       "ja": "両班を合計すると：22名。",
-       "en": "Adding both shifts: 22 people.",
-       "explanation_ja": "引き継ぎの一回ごとに一人と数える。",
-       "explanation_en": "Count each handover as one person."
-      },
-      {
-       "id": "leave",
-       "text": "先不看輪班表。",
-       "explanation": "之後可以再來。",
-       "ja": "まずシフト表を閉じる。",
-       "en": "Close the shift roster first.",
-       "explanation_ja": "後でまた来ればいい。",
-       "explanation_en": "You can come back later."
-      }
-     ],
-     "ja": "昼と夜で重なってるよ。同じ番号は一人だけ数えて。",
-     "en": "Days and nights overlap. Same number, same person. Just count them once."
-    }
-   ],
-   "overlay": true,
-   "when": {
-    "all": [
-     {
-      "flag": "ch3_clinic_access",
-      "equals": true
-     },
-     {
-      "not": {
-       "flag": "ch3_nursing_roster_taken",
-       "equals": true
-      }
-     }
-    ]
-   }
-  },
-  "ch3_t_c06_wrong": {
-   "mode": "animated",
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "兩班寫的是同樣的編號，一個編號算一個人就好。",
-     "ja": "二つの勤務に同じ番号が並んでいる。番号ひとつで一人と数えればいい。",
-     "en": "Both shifts list the same numbers. One number is one person."
-    }
-   ],
-   "overlay": true,
-   "then": "ch3_dispatch_back_c06_board"
-  },
-  "ch3_t_c06_saved": {
-   "mode": "animated",
-   "steps": [
-    {
-     "do": "say",
      "speaker": "rin",
-     "text": "一共是十一個。",
-     "ja": "十一人。",
-     "en": "Eleven."
-    }
-   ],
-   "overlay": true,
-   "results": [
-    {
-     "kind": "flag",
-     "id": "ch3_nursing_roster_taken",
-     "value": true
-    },
-    {
-     "kind": "item_acquire",
-     "id": "ch3_roster_n17"
-    }
-   ]
-  },
-  "ch3_t_c06_revisit": {
-   "mode": "animated",
-   "overlay": true,
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "輪班表N17：兩班都是同樣的11個人。副本在筆記裡。",
-     "ja": "シフト表N17：異なる番号11、両班合計22回。写し保存済み。",
-     "en": "Shift roster N17: 11 distinct numbers, 22 entries across both shifts. Copy saved."
-    }
-   ],
-   "when": {
-    "flag": "ch3_nursing_roster_taken",
-    "equals": true
-   }
-  },
-  "ch3_t_c07_register": {
-   "mode": "animated",
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "名冊T17：一日建檔的同一批100名，換了院區也還算在這一批。",
-     "ja": "名簿T17：母集団は1日に登録された同一バッチの100名。院の移動では今月の母集団から外さない。",
-     "en": "Roster T17: base group is the 100 registered on the 1st. Facility transfers stay in the base."
-    },
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "留在本站護理的三名，轉出去還在追蹤的八名，月底都還需要護理。",
-     "ja": "本院の持続看護は三名。紹介後も八名を追跡し、月末時点でも持続看護基準を満たしています。",
-     "en": "This clinic: three in continuing care. Eight referrals are still tracked and meet the standard at month's end."
-    },
-    {
-     "do": "say",
-     "speaker": "rin",
-     "text": "桌上那張說這八個人不算。可是你們這本還在記。",
-     "ja": "机のやつは、この八人は数えないって。ここの名簿にはまだ載ってる。",
-     "en": "The one on the table says these eight don't count. You're still writing them down."
-    },
-    {
-     "do": "wait",
-     "time": 0.35
-    },
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "「轉介完成」只代表換了院區。病沒有好，記憶也還在掉。",
-     "ja": "紹介完了は院区間の転院にすぎず、治癒でも記憶消耗の停止でもない。",
-     "en": "Completed referral only means transfer between campuses, not a cure or an end to memory attrition."
+     "text": "裡面有幾個人？",
+     "ja": "中に何人いるの？",
+     "en": "How many people are in there?"
     },
     {
      "do": "say",
      "speaker": "zhi",
-     "text": "我早上才幫其中一個剪指甲。……外面那張不是我寫的。",
-     "ja": "今朝、その中の一人の爪を切ったところよ。……外のあれは、私が書いたんじゃない。",
-     "en": "I clipped one of their nails this morning. ...I didn't write that thing out there."
-    },
-    {
-     "do": "choice",
-     "text": "我早上才幫其中一個剪指甲。……外面那張不是我寫的。",
-     "default": "leave",
-     "options": [
-      {
-       "id": "save",
-       "text": "把名冊印一份。",
-       "explanation": "副本可以在筆記裡重看。",
-       "target": "ch3_t_c07_saved",
-       "ja": "名簿の写しを保存する。",
-       "en": "Save a copy of the roster.",
-       "explanation_ja": "写しはメモで読み返せます。",
-       "explanation_en": "The copy can be reviewed in your notes."
-      },
-      {
-       "id": "ask",
-       "text": "問「轉存」是什麼意思。",
-       "explanation": "不問也沒關係，主線照樣走。",
-       "target": "ch3_t_c07_ask",
-       "ja": "帳房への転送とは何か尋ねる。",
-       "en": "Ask what the ledger office is.",
-       "explanation_ja": "任意の追加質問。",
-       "explanation_en": "Optional follow-up."
-      },
-      {
-       "id": "leave",
-       "text": "先不看名冊。",
-       "explanation": "之後可以再來。",
-       "ja": "まず閲覧棚を離れる。",
-       "en": "Leave the cabinet first.",
-       "explanation_ja": "後でまた来ればいい。",
-       "explanation_en": "You can come back later."
-      }
-     ],
-     "ja": "今朝、その中の一人の爪を切ったところよ。……外のあれは、私が書いたんじゃない。",
-     "en": "I clipped one of their nails this morning. ...I didn't write that thing out there."
+     "text": "廚房照報表給我三份，妳去看就知道了。",
+     "ja": "厨房は報告書どおり三人分くれた。行けばわかるよ。",
+     "en": "The kitchen went by the report and gave me three portions. Go and see for yourself."
     }
    ],
    "overlay": true,
    "when": {
     "all": [
      {
-      "flag": "ch3_clinic_access",
-      "equals": true
+      "all": [
+       {
+        "flag": "ch3_clinic_access",
+        "equals": true
+       },
+       {
+        "not": {
+         "flag": "ch3_report_reconciled",
+         "equals": true
+        }
+       }
+      ]
      },
      {
       "not": {
-       "flag": "ch3_followup_register_taken",
+       "flag": "ch3_meal_started",
        "equals": true
       }
      }
     ]
-   }
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch3_meal_started",
+     "value": true
+    }
+   ]
   },
-  "ch3_t_c07_ask": {
+  "ch3_t_c05_lunch_wait": {
    "mode": "animated",
+   "overlay": true,
    "steps": [
     {
      "do": "say",
      "speaker": "zhi",
-     "text": "意思就是把人換到別的病房，數字搬到別人的帳上。帳在中央，我也沒有看過。",
-     "ja": "人は別の病棟に移して、数字は別の帳簿に移すってこと。帳簿は中央にあって、私も見たことない。",
-     "en": "It means they move the person to another ward and the number to another book. The book's at Central. I've never seen it."
+     "text": "燈還亮著，就是還有人在等吃飯。",
+     "ja": "明かりがついてるなら、まだお昼を待ってる人がいるってこと。",
+     "en": "If a lamp's still on, somebody's still waiting for lunch."
     }
    ],
-   "overlay": true,
-   "then": "ch3_dispatch_back_c07_register"
+   "when": {
+    "all": [
+     {
+      "all": [
+       {
+        "flag": "ch3_clinic_access",
+        "equals": true
+       },
+       {
+        "not": {
+         "flag": "ch3_report_reconciled",
+         "equals": true
+        }
+       }
+      ]
+     },
+     {
+      "flag": "ch3_meal_started",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch3_meal_served",
+       "equals": true
+      }
+     }
+    ]
+   }
   },
-  "ch3_t_c07_saved": {
-   "mode": "animated",
-   "steps": [
+  "ch3_b_meal_start": {
+   "mode": "bubbles",
+   "lines": [
     {
-     "do": "say",
-     "speaker": "rin",
-     "text": "這本我印走了。",
-     "ja": "これ、写しもらうよ。",
-     "en": "I'm taking a copy of this."
-    }
-   ],
-   "overlay": true,
-   "results": [
-    {
-     "kind": "flag",
-     "id": "ch3_followup_register_taken",
-     "value": true
-    },
-    {
-     "kind": "item_acquire",
-     "id": "ch3_register_t17"
+     "speaker": "zhi",
+     "text": "一碗要盛多少妳自己決定，粥就只有這一鍋。",
+     "ja": "一杯にどれだけよそうかは任せる。お粥はこの鍋だけだからね。",
+     "en": "How much goes in a bowl is up to you. This pot is all there is."
     }
    ]
   },
-  "ch3_t_c07_revisit": {
-   "mode": "animated",
-   "overlay": true,
-   "steps": [
+  "ch3_b_meal_fourth": {
+   "mode": "bubbles",
+   "lines": [
     {
-     "do": "say",
-     "speaker": "label",
-     "text": "名冊T17：一批100名，轉出去的8名還在追蹤。副本在筆記裡。",
-     "ja": "名簿T17：母集団100名、紹介後も追跡8名。写し保存済み。",
-     "en": "Roster T17: base group of 100, 8 referrals still tracked. Copy saved."
-    }
-   ],
-   "when": {
-    "flag": "ch3_followup_register_taken",
-    "equals": true
-   }
-  },
-  "ch3_t_c08_missing_report": {
-   "mode": "animated",
-   "overlay": true,
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "還缺公開報表，在閱覽桌上。",
-     "ja": "公開報告書がまだない。閲覧机の上にある。",
-     "en": "The public report is still missing. It's on the reading table."
-    }
-   ],
-   "when": {
-    "all": [
-     {
-      "flag": "ch3_clinic_access",
-      "equals": true
-     },
-     {
-      "not": {
-       "flag": "ch3_report_reconciled",
-       "equals": true
-      }
-     },
-     {
-      "not": {
-       "flag": "ch3_public_report_taken",
-       "equals": true
-      }
-     }
-    ]
-   }
-  },
-  "ch3_t_c08_missing_roster": {
-   "mode": "animated",
-   "overlay": true,
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "還缺輪班表，在工作廊。",
-     "ja": "勤務表がまだない。作業廊下にある。",
-     "en": "The shift roster is still missing. It's in the work corridor."
-    }
-   ],
-   "when": {
-    "all": [
-     {
-      "flag": "ch3_clinic_access",
-      "equals": true
-     },
-     {
-      "not": {
-       "flag": "ch3_report_reconciled",
-       "equals": true
-      }
-     },
-     {
-      "not": {
-       "flag": "ch3_nursing_roster_taken",
-       "equals": true
-      }
-     }
-    ]
-   }
-  },
-  "ch3_t_c08_missing_register": {
-   "mode": "animated",
-   "overlay": true,
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "還缺名冊，在門邊的閱覽櫃。",
-     "ja": "名簿がまだない。扉のそばの閲覧棚にある。",
-     "en": "The register is still missing. It's in the cabinet by the door."
-    }
-   ],
-   "when": {
-    "all": [
-     {
-      "flag": "ch3_clinic_access",
-      "equals": true
-     },
-     {
-      "not": {
-       "flag": "ch3_report_reconciled",
-       "equals": true
-      }
-     },
-     {
-      "not": {
-       "flag": "ch3_followup_register_taken",
-       "equals": true
-      }
-     }
-    ]
-   }
-  },
-  "ch3_t_c08_population": {
-   "mode": "animated",
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "第一處：這一批到底有幾個人？",
-     "ja": "一点目：同じ一群で、母集団に残っているのは何名？",
-     "en": "First: how many from the same batch are still in the base group?"
+     "speaker": "rin",
+     "text": "這是第四個人了。",
+     "ja": "これで四人目だよ。",
+     "en": "That's the fourth person."
     },
     {
-     "do": "choice",
-     "text": "第一處：這一批到底有幾個人？",
-     "default": "leave",
-     "options": [
-      {
-       "id": "hundred",
-       "text": "照名冊：換了地方也算，還是100名。",
-       "explanation": "報表頁尾寫了轉存的那八個。",
-       "target": "ch3_t_c08_nursing",
-       "ja": "名簿どおり：病棟が変わっても外れない。同じ組はまだ100人。",
-       "en": "By the register: changing wards doesn't remove anyone. The batch is still 100.",
-       "explanation_ja": "末尾の除外注記と照合する。",
-       "explanation_en": "Check the exclusion note in the footer."
-      },
-      {
-       "id": "ninetytwo",
-       "text": "扣掉轉存的8名：92名。",
-       "explanation": "照公開頁的算法。",
-       "target": "ch3_t_c08_population_wrong",
-       "ja": "転送された8人を同じ組から引く：92人。",
-       "en": "Take the 8 transfers out of the batch: 92.",
-       "explanation_ja": "公開頁の計算方法による。",
-       "explanation_en": "Per the public page's method."
-      },
-      {
-       "id": "leave",
-       "text": "先收起資料。",
-       "explanation": "之後可以再來對。",
-       "ja": "まず資料をしまう。",
-       "en": "Put the records away.",
-       "explanation_ja": "後でまた照合できます。",
-       "explanation_en": "You can check again later."
-      }
-     ],
-     "ja": "一点目：同じ一群で、母集団に残っているのは何名？",
-     "en": "First: how many from the same batch are still in the base group?"
+     "speaker": "zhi",
+     "text": "三個人是報表寫的。",
+     "ja": "三人っていうのは報告書の話。",
+     "en": "Three is what the report says."
     }
-   ],
-   "overlay": true,
-   "when": {
-    "all": [
-     {
-      "flag": "ch3_clinic_access",
-      "equals": true
-     },
-     {
-      "flag": "ch3_public_report_taken",
-      "equals": true
-     },
-     {
-      "flag": "ch3_nursing_roster_taken",
-      "equals": true
-     },
-     {
-      "flag": "ch3_followup_register_taken",
-      "equals": true
-     },
-     {
-      "not": {
-       "flag": "ch3_report_reconciled",
-       "equals": true
-      }
-     }
-    ]
-   }
+   ]
   },
-  "ch3_t_c08_population_wrong": {
-   "mode": "animated",
-   "steps": [
+  "ch3_b_meal_empty": {
+   "mode": "bubbles",
+   "lines": [
     {
-     "do": "say",
-     "speaker": "label",
-     "text": "名冊上寫，換了院區也還算這一批。再選一次。",
-     "ja": "名簿は元の100名で観察しており、紹介は母集団を92名に変えない。もう一度選んで。",
-     "en": "The roster still tracks the original 100. Referral does not change the base to 92. Choose again."
+     "speaker": "rin",
+     "text": "粥沒有了，後面還有人在等。",
+     "ja": "お粥がなくなった。まだ待ってる人がいるのに。",
+     "en": "The porridge is gone, and there are still people waiting."
     }
-   ],
-   "overlay": true,
-   "then": "ch3_dispatch_back_c08_population"
+   ]
   },
-  "ch3_t_c08_nursing": {
-   "mode": "animated",
-   "steps": [
+  "ch3_b_meal_lunch": {
+   "mode": "bubbles",
+   "lines": [
     {
-     "do": "say",
-     "speaker": "label",
-     "text": "第二處：這一批裡還需要護理的有幾個人？",
-     "ja": "二点目：この一群で、まだ持続看護が必要なのは何名？",
-     "en": "Second: how many in this batch still need continuing care?"
+     "speaker": "zhi",
+     "text": "把我的便當分給他們，我晚一點再吃。",
+     "ja": "私のお弁当を分けてあげて。私はあとで食べるから。",
+     "en": "Share my lunch out to them. I'll eat later."
+    }
+   ]
+  },
+  "ch3_b_meal_gives": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "rin",
+     "text": "她自己把碗推出來，說她吃不完。",
+     "ja": "自分でお椀を押し戻してきた。食べきれないって。",
+     "en": "She pushed the bowl back out. She says she can't finish it."
+    }
+   ]
+  },
+  "ch3_b_meal_keeps": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "rin",
+     "text": "他把碗收回去了，他不想給。",
+     "ja": "お椀を引っこめちゃった。分けたくないんだ。",
+     "en": "He pulled his bowl back. He doesn't want to share."
+    }
+   ]
+  },
+  "ch3_b_meal_nobody": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "rin",
+     "text": "這一扇沒有人出來拿。",
+     "ja": "この窓、誰も取りに来ない。",
+     "en": "Nobody's coming to take this one."
     },
     {
-     "do": "choice",
-     "text": "第二處：這一批裡還需要護理的有幾個人？",
-     "default": "eleven",
-     "options": [
-      {
-       "id": "eleven",
-       "text": "照輪班表的編號：11名。",
-       "explanation": "公開頁只列三名。",
-       "target": "ch3_t_c08_excluded",
-       "ja": "シフト表の異なる番号で数えると：11名。",
-       "en": "By distinct shift roster numbers: 11.",
-       "explanation_ja": "公開頁は三名のみ。",
-       "explanation_en": "The public page lists three."
-      },
-      {
-       "id": "twentytwo",
-       "text": "照交班次數：22名。",
-       "explanation": "把次數當人數。",
-       "target": "ch3_t_c08_nursing_wrong",
-       "ja": "引き継ぎの回数で数えると：22名。",
-       "en": "By handover count: 22 people.",
-       "explanation_ja": "回数を人数扱いする。",
-       "explanation_en": "Count visits as people."
-      },
-      {
-       "id": "three",
-       "text": "照公開頁：三名。",
-       "explanation": "只看大字那一格。",
-       "target": "ch3_t_c08_nursing_wrong",
-       "ja": "公開頁によると：三名。",
-       "en": "By the public page: three.",
-       "explanation_ja": "大きな字の欄だけを見る。",
-       "explanation_en": "Look only at the big figure."
-      }
-     ],
-     "ja": "二点目：この一群で、まだ持続看護が必要なのは何名？",
-     "en": "Second: how many in this batch still need continuing care?"
+     "speaker": "zhi",
+     "text": "那碗是老賈的，他在外面站門口，妳先幫他盛。",
+     "ja": "それは老賈の分。外で入口に立ってるから、先によそっておいてあげて。",
+     "en": "That's Old Jia's. He's outside standing at the door. Fill it for him anyway."
     }
-   ],
-   "overlay": true
-  },
-  "ch3_t_c08_nursing_wrong": {
-   "mode": "animated",
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "兩班寫的是同一批人，一個編號只算一次。再選一次。",
-     "ja": "シフト表は異なる番号で人を数え、両班の重複は一度だけ。もう一度選んで。",
-     "en": "The roster counts distinct numbers, and duplicates across shifts count once. Choose again."
-    }
-   ],
-   "overlay": true,
-   "then": "ch3_dispatch_back_c08_nursing"
-  },
-  "ch3_t_c08_excluded": {
-   "mode": "animated",
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "第三處：公開頁少算的八名去了哪裡？",
-     "ja": "三点目：公開頁で数えられていない八名はどこへ行ったか？",
-     "en": "Third: where did the eight the public page left out go?"
-    },
-    {
-     "do": "choice",
-     "text": "第三處：公開頁少算的八名去了哪裡？",
-     "default": "cured",
-     "options": [
-      {
-       "id": "tracked",
-       "text": "名冊寫還在追蹤這8名：3加8是11，100個裡面有11個。",
-       "explanation": "三處都對好了，送出去。",
-       "target": "ch3_t_c08_result",
-       "ja": "名簿では紹介後も追跡中の8名。3＋8は11、11÷100。",
-       "en": "The roster lists 8 referrals still tracked: 3 plus 8 is 11, and 11 over 100.",
-       "explanation_ja": "三点の照合を提出する。",
-       "explanation_en": "Submit the three checks."
-      },
-      {
-       "id": "cured",
-       "text": "轉存的八名已經不需要護理。",
-       "explanation": "照報表的寫法。",
-       "target": "ch3_t_c08_excluded_wrong",
-       "ja": "転送の八名はもう看護が不要です。",
-       "en": "The eight transfers no longer need nursing care.",
-       "explanation_ja": "報告の書き方どおり。",
-       "explanation_en": "As the report puts it."
-      }
-     ],
-     "ja": "三点目：公開頁で数えられていない八名はどこへ行ったか？",
-     "en": "Third: where did the eight the public page left out go?"
-    }
-   ],
-   "overlay": true
-  },
-  "ch3_t_c08_excluded_wrong": {
-   "mode": "animated",
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "名冊上寫，他們只是換了院區，月底都還需要護理。再選一次。",
-     "ja": "名簿では、紹介完了は院区の移動だけ、月末も基準を満たす。もう一度選んで。",
-     "en": "The roster says a completed referral is only a campus change. They still meet the standard. Choose again."
-    }
-   ],
-   "overlay": true,
-   "then": "ch3_dispatch_back_c08_excluded"
+   ]
   },
   "ch3_t_c08_result": {
    "mode": "animated",
@@ -3659,23 +3206,84 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "一百個人裡面，十一個。",
-     "ja": "百人のうち、十一人。",
-     "en": "Eleven, out of a hundred."
+     "text": "我送完了，一共十一個人。",
+     "ja": "配り終わったよ。全部で十一人いた。",
+     "en": "I'm done. There were eleven people."
     },
     {
-     "do": "say",
-     "speaker": "rin",
-     "text": "他們只寫了三個。",
-     "ja": "あいつらは三人って書いた。",
-     "en": "They wrote three."
+     "do": "branch",
+     "when": {
+      "flag": "ch3_lunch_shared",
+      "equals": true
+     },
+     "steps": [
+      {
+       "do": "say",
+       "speaker": "rin",
+       "text": "妳的便當被我分完了，對不起。",
+       "ja": "芷さんのお弁当、全部配っちゃった。ごめん。",
+       "en": "I gave away your whole lunch. Sorry."
+      },
+      {
+       "do": "say",
+       "speaker": "zhi",
+       "text": "沒關係，我本來就吃不下。",
+       "ja": "いいの、どうせ食べられなかったから。",
+       "en": "Don't worry, I couldn't have eaten anyway."
+      }
+     ]
     },
     {
-     "do": "say",
-     "speaker": "zhi",
-     "text": "這是一個月的量。妳不要拿去算妳自己的。",
-     "ja": "これは一か月ぶんよ。自分に当てはめて計算しないこと。",
-     "en": "That's one month's worth. Don't go doing the math on yourself."
+     "do": "wait",
+     "time": 0.35
+    },
+    {
+     "do": "branch",
+     "when": {
+      "flag": "ch3_meal_fullest",
+      "equals": "old"
+     },
+     "steps": [
+      {
+       "do": "say",
+       "speaker": "zhi",
+       "text": "有個婆婆的碗妳倒得太滿了，她拿不動，我等一下要進去幫她端。",
+       "ja": "おばあさんのお椀、いっぱいに入れすぎ。重くて持てないから、あとで私が持ってあげないと。",
+       "en": "You filled one old lady's bowl too full. She can't lift it, so I'll have to go in and hold it for her."
+      }
+     ]
+    },
+    {
+     "do": "branch",
+     "when": {
+      "flag": "ch3_meal_fullest",
+      "equals": "iv"
+     },
+     "steps": [
+      {
+       "do": "say",
+       "speaker": "zhi",
+       "text": "手上貼膠布的那個，他一次只吃得下半碗，剩下的都會藏到枕頭底下。",
+       "ja": "手にテープを貼ってる人、一度に半分しか食べられないの。残りは枕の下に隠しちゃう。",
+       "en": "The one with the tape on his hand can only eat half a bowl at a time. He'll hide the rest under his pillow."
+      }
+     ]
+    },
+    {
+     "do": "branch",
+     "when": {
+      "flag": "ch3_meal_fullest",
+      "equals": "young"
+     },
+     "steps": [
+      {
+       "do": "say",
+       "speaker": "zhi",
+       "text": "戴手環的小姐妳給多少她都吃，等一下肚子又要痛了。",
+       "ja": "ブレスレットの子、もらった分だけ全部食べちゃうの。あとでまたお腹が痛くなるわ。",
+       "en": "The girl with the bracelet eats whatever you give her. She'll have a stomachache again later."
+      }
+     ]
     },
     {
      "do": "wait",
@@ -3683,17 +3291,35 @@
     },
     {
      "do": "say",
+     "speaker": "zhi",
+     "text": "報表上寫三個人，另外八個寫成已經轉走了。他們明明都還在這裡，我早上才幫其中一個剪指甲。",
+     "ja": "報告書には三人って書いてあって、あとの八人は移ったことになってる。みんなまだここにいるのにね。今朝もその一人の爪を切ってあげたのよ。",
+     "en": "The report says three people and lists the other eight as moved out. They're all still here. I cut one of their nails this morning."
+    },
+    {
+     "do": "say",
      "speaker": "rin",
-     "text": "我沒有在算我自己。",
-     "ja": "自分のことなんか計算してない。",
-     "en": "I wasn't thinking about me."
+     "text": "一百個人裡面有十一個，他們只寫三個。",
+     "ja": "百人のうち十一人なのに、三人としか書いてない。",
+     "en": "Eleven out of a hundred, and they only wrote three."
+    },
+    {
+     "do": "wait",
+     "time": 0.35
+    },
+    {
+     "do": "say",
+     "speaker": "zhi",
+     "text": "輪班表跟名冊都是我寫的，妳拿去。外面那張不是。",
+     "ja": "勤務表と名簿は私が書いたもの。持っていって。外のあの報告書は私が書いたんじゃない。",
+     "en": "I wrote the shift schedule and the register. Take them. That report out there isn't mine."
     },
     {
      "do": "say",
      "speaker": "lamp",
-     "text": "……凜，這個可以申請異議。三張都有了。",
-     "ja": "……凛、これ、異議申し立てできるよ。三枚揃ってる。",
-     "en": "...Rin, you can file a dispute on this. You've got all three pages."
+     "text": "凜，這樣就可以申請異議了，三張都有了。",
+     "ja": "凛、これで異議を申し立てられるよ。三枚そろった。",
+     "en": "Rin, that's enough to file an objection. We have all three papers."
     },
     {
      "do": "say",
@@ -3716,31 +3342,57 @@
     {
      "do": "say",
      "speaker": "zhi",
-     "text": "這張妳拿著，可以走側門去搭邊緣電梯，到上面的接待廊投進去。",
-     "ja": "これを持って、横の扉から端のエレベーターに。上の受付廊下で出せるわ。",
-     "en": "Take this. It gets you through the side door and onto the edge elevator. Hand it in at the reception gallery upstairs."
-    },
-    {
-     "do": "say",
-     "speaker": "rin",
-     "text": "裡面那扇門也可以開嗎？",
-     "ja": "奥の扉も開く？",
-     "en": "Does it open that inner door?"
-    },
-    {
-     "do": "wait",
-     "time": 0.35
+     "text": "妳拿這張證走側門，搭邊緣電梯，去上面的接待廊投。",
+     "ja": "この証を持って横の扉から端のエレベーターで上がって、受付の廊下に出して。",
+     "en": "Take this pass through the side door, ride the edge elevator up, and hand it in at the reception corridor."
     },
     {
      "do": "say",
      "speaker": "zhi",
-     "text": "不能，妳不要去試。……上面就是晴岸了，妳把鞋子擦一擦。",
-     "ja": "開かない。試さないで。……上は晴岸だから、靴くらい拭いていきなさい。",
-     "en": "No. Don't try. ...That's Clearwater up there. Wipe your shoes."
+     "text": "老賈那碗我蓋好了，妳經過門口的時候幫我拿給他。",
+     "ja": "老賈の分は蓋をしておいたから、入口を通るときに渡してあげて。",
+     "en": "I've covered Old Jia's bowl. Give it to him for me when you pass the door."
     }
    ],
    "overlay": true,
+   "when": {
+    "all": [
+     {
+      "all": [
+       {
+        "flag": "ch3_clinic_access",
+        "equals": true
+       },
+       {
+        "not": {
+         "flag": "ch3_report_reconciled",
+         "equals": true
+        }
+       }
+      ]
+     },
+     {
+      "flag": "ch3_meal_served",
+      "equals": true
+     }
+    ]
+   },
    "results": [
+    {
+     "kind": "flag",
+     "id": "ch3_public_report_taken",
+     "value": true
+    },
+    {
+     "kind": "flag",
+     "id": "ch3_nursing_roster_taken",
+     "value": true
+    },
+    {
+     "kind": "flag",
+     "id": "ch3_followup_register_taken",
+     "value": true
+    },
     {
      "kind": "flag",
      "id": "ch3_report_reconciled",
@@ -3752,29 +3404,53 @@
     },
     {
      "kind": "item_acquire",
+     "id": "ch3_report_p17"
+    },
+    {
+     "kind": "item_acquire",
+     "id": "ch3_roster_n17"
+    },
+    {
+     "kind": "item_acquire",
+     "id": "ch3_register_t17"
+    },
+    {
+     "kind": "item_acquire",
      "id": "ch3_petition_receipt"
     },
     {
      "kind": "item_acquire",
      "id": "ch3_mezz_pass"
+    },
+    {
+     "kind": "item_acquire",
+     "id": "ch3_jia_bowl"
     }
    ]
   },
-  "ch3_t_c08_revisit": {
+  "ch3_t_c08_eleven": {
    "mode": "animated",
    "overlay": true,
    "steps": [
     {
      "do": "say",
-     "speaker": "label",
-     "text": "三處都送出去了，異議回執在筆記裡。接著去門禁大廳。",
-     "ja": "三点の照合は提出済み。異議受領票はメモにある。次は入場管理ロビー。",
-     "en": "Three checks submitted. The objection receipt is in your notes. Next: the access control lobby."
+     "speaker": "zhi",
+     "text": "我打電話叫廚房明天送十一份過來，他們問我怎麼多了八個人。",
+     "ja": "明日は十一人分って厨房に電話したら、どうして八人増えたんだって聞かれた。",
+     "en": "I called the kitchen to send eleven portions tomorrow. They asked me where the other eight came from."
     }
    ],
    "when": {
-    "flag": "ch3_report_reconciled",
-    "equals": true
+    "all": [
+     {
+      "flag": "ch3_report_reconciled",
+      "equals": true
+     },
+     {
+      "flag": "ch3_meal_served",
+      "equals": true
+     }
+    ]
    }
   },
   "ch3_t_c09_drawer": {
@@ -4338,6 +4014,72 @@
     {
      "kind": "item_acquire",
      "id": "ch3_gate_receipt"
+    }
+   ]
+  },
+  "ch3_t_c12_meal": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "這是你的午飯，芷姐叫我拿給你的，還是熱的。",
+     "ja": "これ、お昼ごはん。芷さんに頼まれて持ってきたの。まだ温かいよ。",
+     "en": "This is your lunch. Sister Zhi asked me to bring it. It's still hot."
+    },
+    {
+     "do": "say",
+     "speaker": "janus",
+     "text": "不好意思，我在值班，不能吃東西。",
+     "ja": "申し訳ございません、勤務中ですので、食事はできません。",
+     "en": "I'm sorry, I'm on duty. I'm not allowed to eat."
+    },
+    {
+     "do": "say",
+     "speaker": "zhi",
+     "text": "老賈，你今天休息，先吃飯。",
+     "ja": "老賈、今日はお休みよ。先にごはんを食べて。",
+     "en": "Old Jia, you're off today. Eat first."
+    },
+    {
+     "do": "wait",
+     "time": 0.35
+    },
+    {
+     "do": "say",
+     "speaker": "janus",
+     "text": "……謝謝。湯匙幫我放右邊就好。",
+     "ja": "……ありがとう。スプーンは右側に置いてください。",
+     "en": "...Thank you. Just put the spoon on the right for me."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch3_janus_aftercare_done",
+      "equals": true
+     },
+     {
+      "item": "ch3_jia_bowl"
+     },
+     {
+      "not": {
+       "flag": "ch3_jia_fed",
+       "equals": true
+      }
+     }
+    ]
+   },
+   "results": [
+    {
+     "kind": "item_transfer",
+     "id": "ch3_jia_bowl"
+    },
+    {
+     "kind": "flag",
+     "id": "ch3_jia_fed",
+     "value": true
     }
    ]
   },
@@ -9715,6 +9457,12 @@
          "flag": "ch3_clinic_access",
          "equals": true
         }
+       },
+       {
+        "not": {
+         "flag": "ch3_meal_started",
+         "equals": true
+        }
        }
       ]
      },
@@ -9737,6 +9485,142 @@
       ]
      },
      "target": "ch3_t_c04_no_index"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "all": [
+           {
+            "flag": "ch3_clinic_access",
+            "equals": true
+           },
+           {
+            "not": {
+             "flag": "ch3_report_reconciled",
+             "equals": true
+            }
+           }
+          ]
+         },
+         {
+          "not": {
+           "flag": "ch3_meal_started",
+           "equals": true
+          }
+         }
+        ]
+       },
+       {
+        "not": {
+         "flag": "ch3_meal_started",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch3_t_c05_lunch_ask"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "all": [
+           {
+            "flag": "ch3_clinic_access",
+            "equals": true
+           },
+           {
+            "not": {
+             "flag": "ch3_report_reconciled",
+             "equals": true
+            }
+           }
+          ]
+         },
+         {
+          "flag": "ch3_meal_served",
+          "equals": true
+         }
+        ]
+       },
+       {
+        "not": {
+         "flag": "ch3_public_report_taken",
+         "equals": true
+        }
+       },
+       {
+        "not": {
+         "flag": "ch3_nursing_roster_taken",
+         "equals": true
+        }
+       },
+       {
+        "not": {
+         "flag": "ch3_followup_register_taken",
+         "equals": true
+        }
+       },
+       {
+        "not": {
+         "flag": "ch3_report_reconciled",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch3_t_c08_result"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "flag": "ch3_clinic_access",
+          "equals": true
+         },
+         {
+          "not": {
+           "flag": "ch3_report_reconciled",
+           "equals": true
+          }
+         }
+        ]
+       },
+       {
+        "flag": "ch3_meal_started",
+        "equals": true
+       },
+       {
+        "not": {
+         "flag": "ch3_meal_served",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch3_t_c05_lunch_wait"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "ch3_report_reconciled",
+        "equals": true
+       },
+       {
+        "flag": "ch3_meal_served",
+        "equals": true
+       }
+      ]
+     },
+     "target": "ch3_t_c08_eleven"
     },
     {
      "when": {
@@ -9770,8 +9654,18 @@
      "when": {
       "all": [
        {
-        "flag": "ch3_clinic_access",
-        "equals": true
+        "all": [
+         {
+          "flag": "ch3_clinic_access",
+          "equals": true
+         },
+         {
+          "not": {
+           "flag": "ch3_public_report_taken",
+           "equals": true
+          }
+         }
+        ]
        },
        {
         "not": {
@@ -9789,201 +9683,6 @@
       "equals": true
      },
      "target": "ch3_t_c05_revisit"
-    }
-   ]
-  },
-  "ch3_dispatch_roster": {
-   "mode": "dispatch",
-   "routes": [
-    {
-     "when": {
-      "not": {
-       "flag": "ch3_clinic_access",
-       "equals": true
-      }
-     },
-     "target": "ch3_t_c05_locked"
-    },
-    {
-     "when": {
-      "all": [
-       {
-        "flag": "ch3_clinic_access",
-        "equals": true
-       },
-       {
-        "not": {
-         "flag": "ch3_nursing_roster_taken",
-         "equals": true
-        }
-       }
-      ]
-     },
-     "target": "ch3_t_c06_board"
-    },
-    {
-     "when": {
-      "flag": "ch3_nursing_roster_taken",
-      "equals": true
-     },
-     "target": "ch3_t_c06_revisit"
-    }
-   ]
-  },
-  "ch3_dispatch_register": {
-   "mode": "dispatch",
-   "routes": [
-    {
-     "when": {
-      "not": {
-       "flag": "ch3_clinic_access",
-       "equals": true
-      }
-     },
-     "target": "ch3_t_c05_locked"
-    },
-    {
-     "when": {
-      "all": [
-       {
-        "flag": "ch3_clinic_access",
-        "equals": true
-       },
-       {
-        "not": {
-         "flag": "ch3_followup_register_taken",
-         "equals": true
-        }
-       }
-      ]
-     },
-     "target": "ch3_t_c07_register"
-    },
-    {
-     "when": {
-      "flag": "ch3_followup_register_taken",
-      "equals": true
-     },
-     "target": "ch3_t_c07_revisit"
-    }
-   ]
-  },
-  "ch3_dispatch_reconcile": {
-   "mode": "dispatch",
-   "routes": [
-    {
-     "when": {
-      "not": {
-       "flag": "ch3_clinic_access",
-       "equals": true
-      }
-     },
-     "target": "ch3_t_c05_locked"
-    },
-    {
-     "when": {
-      "all": [
-       {
-        "flag": "ch3_clinic_access",
-        "equals": true
-       },
-       {
-        "not": {
-         "flag": "ch3_report_reconciled",
-         "equals": true
-        }
-       },
-       {
-        "not": {
-         "flag": "ch3_public_report_taken",
-         "equals": true
-        }
-       }
-      ]
-     },
-     "target": "ch3_t_c08_missing_report"
-    },
-    {
-     "when": {
-      "all": [
-       {
-        "flag": "ch3_clinic_access",
-        "equals": true
-       },
-       {
-        "not": {
-         "flag": "ch3_report_reconciled",
-         "equals": true
-        }
-       },
-       {
-        "not": {
-         "flag": "ch3_nursing_roster_taken",
-         "equals": true
-        }
-       }
-      ]
-     },
-     "target": "ch3_t_c08_missing_roster"
-    },
-    {
-     "when": {
-      "all": [
-       {
-        "flag": "ch3_clinic_access",
-        "equals": true
-       },
-       {
-        "not": {
-         "flag": "ch3_report_reconciled",
-         "equals": true
-        }
-       },
-       {
-        "not": {
-         "flag": "ch3_followup_register_taken",
-         "equals": true
-        }
-       }
-      ]
-     },
-     "target": "ch3_t_c08_missing_register"
-    },
-    {
-     "when": {
-      "all": [
-       {
-        "flag": "ch3_clinic_access",
-        "equals": true
-       },
-       {
-        "flag": "ch3_public_report_taken",
-        "equals": true
-       },
-       {
-        "flag": "ch3_nursing_roster_taken",
-        "equals": true
-       },
-       {
-        "flag": "ch3_followup_register_taken",
-        "equals": true
-       },
-       {
-        "not": {
-         "flag": "ch3_report_reconciled",
-         "equals": true
-        }
-       }
-      ]
-     },
-     "target": "ch3_t_c08_population"
-    },
-    {
-     "when": {
-      "flag": "ch3_report_reconciled",
-      "equals": true
-     },
-     "target": "ch3_t_c08_revisit"
     }
    ]
   },
@@ -10131,6 +9830,36 @@
       ]
      },
      "target": "ch3_t_c12_aftercare"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "flag": "ch3_janus_aftercare_done",
+          "equals": true
+         },
+         {
+          "item": "ch3_jia_bowl"
+         },
+         {
+          "not": {
+           "flag": "ch3_jia_fed",
+           "equals": true
+          }
+         }
+        ]
+       },
+       {
+        "not": {
+         "flag": "ch3_jia_fed",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch3_t_c12_meal"
     },
     {
      "when": {
@@ -10659,102 +10388,6 @@
     {
      "when": {},
      "target": "ch3_t_c04_after"
-    }
-   ]
-  },
-  "ch3_dispatch_back_c06_board": {
-   "mode": "dispatch",
-   "routes": [
-    {
-     "when": {
-      "all": [
-       {
-        "flag": "ch3_clinic_access",
-        "equals": true
-       },
-       {
-        "not": {
-         "flag": "ch3_nursing_roster_taken",
-         "equals": true
-        }
-       }
-      ]
-     },
-     "target": "ch3_t_c06_board"
-    }
-   ]
-  },
-  "ch3_dispatch_back_c07_register": {
-   "mode": "dispatch",
-   "routes": [
-    {
-     "when": {
-      "all": [
-       {
-        "flag": "ch3_clinic_access",
-        "equals": true
-       },
-       {
-        "not": {
-         "flag": "ch3_followup_register_taken",
-         "equals": true
-        }
-       }
-      ]
-     },
-     "target": "ch3_t_c07_register"
-    }
-   ]
-  },
-  "ch3_dispatch_back_c08_population": {
-   "mode": "dispatch",
-   "routes": [
-    {
-     "when": {
-      "all": [
-       {
-        "flag": "ch3_clinic_access",
-        "equals": true
-       },
-       {
-        "flag": "ch3_public_report_taken",
-        "equals": true
-       },
-       {
-        "flag": "ch3_nursing_roster_taken",
-        "equals": true
-       },
-       {
-        "flag": "ch3_followup_register_taken",
-        "equals": true
-       },
-       {
-        "not": {
-         "flag": "ch3_report_reconciled",
-         "equals": true
-        }
-       }
-      ]
-     },
-     "target": "ch3_t_c08_population"
-    }
-   ]
-  },
-  "ch3_dispatch_back_c08_nursing": {
-   "mode": "dispatch",
-   "routes": [
-    {
-     "when": {},
-     "target": "ch3_t_c08_nursing"
-    }
-   ]
-  },
-  "ch3_dispatch_back_c08_excluded": {
-   "mode": "dispatch",
-   "routes": [
-    {
-     "when": {},
-     "target": "ch3_t_c08_excluded"
     }
    ]
   },

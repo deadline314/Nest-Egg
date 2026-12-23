@@ -1416,6 +1416,8 @@ def _bystander_lines(w, n):
                 body.append('region = Rect2(%g, %g, %g, %g)' % tuple(rest['region']))
             rests.append(w.sub(body))
         lines.append(f'hand_rests = Array[ExtResource("{script}")]([' + ', '.join(f'SubResource("{x}")' for x in rests) + '])')
+    if n.get('hand_rests_flag'):
+        lines.append(f'hand_rests_flag = &"{n["hand_rests_flag"]}"')
     for field in ('start_phase', 'offset_x', 'enter_from_x', 'duck_offset_x'):
         if n.get(field):
             lines.append(f'{field} = {n[field]:g}')
@@ -1793,6 +1795,7 @@ def write_level(area, theme_key=None, level_id=None, map_name=None, persist=True
     activity = opts.pop('avoidance_resource', '')
     traversal = opts.pop('traversal_resource', '')
     lamp_search = opts.pop('lamp_search', '')
+    meal_round = opts.pop('meal_round', '')
     display_name = opts.pop("display_name", area.name)
     res = [f'script = ExtResource("{w.script_id}")', f'id = &"{PREFIX}_{level_id}"', f'display_name = {json.dumps(display_name, ensure_ascii=False)}',
            'tile_size = 16', f'height = {area.h}',
@@ -1810,6 +1813,8 @@ def write_level(area, theme_key=None, level_id=None, map_name=None, persist=True
         res.append(f'traversal_trial = ExtResource("{w.ext(traversal)}")')
     if lamp_search:
         res.append(f'lamp_search = "{lamp_search}"')
+    if meal_round:
+        res.append(f'meal_round = "{meal_round}"')
     if lighting_events:
         event_script = w.ext('res://data/scripts/lighting_event.gd', 'Script')
         events = []

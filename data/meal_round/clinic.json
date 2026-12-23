@@ -1,0 +1,39 @@
+{
+ "slots": {"first": 816, "step": 48, "count": 14},
+ "empty": [4, 11],
+ "gap": [8],
+ "ledge_y": 281,
+ "cart": {"start": 808, "from": 776, "to": 1450, "ahead": 22, "wake": 566},
+ "nurse": {"npc": "ch3_zhi_round", "behind": 46, "leash": 96},
+ "bowl": 8,
+ "portions": 3,
+ "too_full": 5,
+ "people": [
+  {"hands": "old", "back": 2},
+  {"hands": "iv", "back": 0},
+  {"hands": "young", "back": 1},
+  {"hands": "old", "flip": true, "back": 1},
+  {"hands": "young", "flip": true, "back": 1},
+  {"hands": "iv", "flip": true, "back": 1},
+  {"hands": "old", "back": 1},
+  {"hands": "iv", "back": 0},
+  {"hands": "young", "back": 2},
+  {"hands": "old", "flip": true, "back": 1},
+  {"hands": "", "back": 0}
+ ],
+ "lines": {
+  "taken": "ch3_b_meal_start",
+  "fourth": "ch3_b_meal_fourth",
+  "empty": "ch3_b_meal_empty",
+  "lunch": "ch3_b_meal_lunch",
+  "gives": "ch3_b_meal_gives",
+  "keeps": "ch3_b_meal_keeps",
+  "nobody": "ch3_b_meal_nobody"
+ },
+ "prompts": {
+  "push": {"zh": "{interact} 推車", "en": "{interact} Push the cart", "ja": "{interact} 台車を押す"},
+  "give": {"zh": "{interact} 舀一勺", "en": "{interact} Give a ladle", "ja": "{interact} 一杯よそう"},
+  "back": {"zh": "{interact} 勻一勺回來", "en": "{interact} Take a ladle back", "ja": "{interact} 一杯戻してもらう"},
+  "scrape": {"zh": "{interact} 刮鍋底", "en": "{interact} Scrape the pot", "ja": "{interact} 鍋の底をさらう"}
+ }
+}

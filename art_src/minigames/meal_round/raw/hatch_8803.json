@@ -1,0 +1,7 @@
+{
+ "prompt": "This is an RGBA image with transparency. Anime cel-shaded illustration in the style of Studio Trigger's Cyberpunk Edgerunners: flat muted colors, bold clean black outlines, hard-edged two-tone shading. A small rectangular meal pass-through window set in a hospital wall, seen straight from the front: thick rounded brushed steel frame with four screws, a deep steel ledge sticking out along the bottom, a small round unlit indicator lamp on the top edge of the frame, the opening is closed by a grey roll-down shutter of narrow horizontal slats, slightly worn. A single object on its own, centred, filling about four fifths of the frame, no text, no letters, no numbers, no logo. The image has alpha channel and the background is transparent.",
+ "w": 1216,
+ "h": 1024,
+ "steps": 30,
+ "seed": 8803
+}

@@ -87,6 +87,10 @@ var aim_bloom := 0.0
 var is_crouching := false
 var is_blocking := false
 var _noncombat_room := false
+## 手上推著重物時走路與起步都變慢（NE-588 的推車）；1 是平常。
+var load_scale := 1.0
+## 兩手推著推車（NE-588）：旁邊的人和櫃子不跳互動提示。
+var pushing_cart := false
 var _avoidance_held := false
 ## 看頭目登場（NE-577）：不收輸入，但照常落地、站好，不會停在半空。
 var _watching := false
@@ -597,7 +601,7 @@ func _process_normal(delta: float) -> void:
 	if was_crouching != is_crouching:
 		_update_hurtbox_shape()
 
-	var target_speed := input_x * tuning.run_speed * cyber.move_speed_scale() * melee_move_scale() * carry.speed_scale()
+	var target_speed := input_x * tuning.run_speed * cyber.move_speed_scale() * melee_move_scale() * carry.speed_scale() * load_scale
 	# 背對準星移動（倒退）時稍慢，維持射擊時的控制感。
 	if signf(input_x) != 0.0 and signf(input_x) != float(facing):
 		target_speed *= tuning.backpedal_multiplier
@@ -610,7 +614,7 @@ func _process_normal(delta: float) -> void:
 		accel = tuning.ground_acceleration if on_floor else tuning.air_acceleration
 	else:
 		accel = tuning.ground_deceleration if on_floor else tuning.air_deceleration
-	velocity.x = move_toward(velocity.x, target_speed, accel * delta)
+	velocity.x = move_toward(velocity.x, target_speed, accel * load_scale * load_scale * delta)
 	var pulled_x := _pull_velocity_x()
 	if not is_nan(pulled_x):
 		velocity.x = pulled_x

@@ -48,6 +48,8 @@ const MAX_OFFSET := 8.0
 @export var bystander := false
 ## 一直擱著或拿著東西的手（見 NpcHandRest）。
 @export var hand_rests: Array[NpcHandRest] = []
+## 拿到之後手上才有東西（例如老賈的午飯，NE-588）；空白＝一直都有。拿著的時候不轉身。
+@export var hand_rests_flag: StringName = &""
 ## 登場前先讓待機動作走幾秒：站在一起的人才不會同一個拍子。
 @export var start_phase := 0.0
 ## 站位微調（像素，半格以內）：人與人的間距不必是整格。
@@ -61,6 +63,11 @@ const MAX_OFFSET := 8.0
 @export var talks: Array[NpcTalk] = []
 ## 走近時的短反應（見 NpcReaction，NE-240）：不開口、不鎖操作，初見、回訪、凜死過之後、劇情前後可以不同。
 @export var reactions: Array[NpcReaction] = []
+
+
+## 現在手上該有什麼（還沒拿到就是空的）。
+func current_rests(has_flag: Callable) -> Array[NpcHandRest]:
+	return hand_rests if hand_rests_flag == &"" or has_flag.call(hand_rests_flag) else ([] as Array[NpcHandRest])
 
 
 ## 依劇情旗標決定現在是否在地圖上；flag_reader 預設讀本輪旗標。
@@ -150,7 +157,7 @@ func validate() -> PackedStringArray:
 		if used.has(rest.hand):
 			problems.append("人物 %s 的 %s 手登記了兩次" % [id, rest.hand])
 		used.append(rest.hand)
-		if not bystander:
+		if not bystander and hand_rests_flag == &"":   # 有旗標的拿到之後才不轉身
 			problems.append("人物 %s 的手固定在 %s，但他會轉身面向玩家；要一起設定 bystander" % [id, rest.at])
 	var gestures: Variant = RigLibrary.load_json(NpcAnimator.DATA_PATH).get("gestures", {})
 	for reaction in reactions:

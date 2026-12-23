@@ -117,7 +117,7 @@ func hear(origin: Vector2, source: Vector2, loudness: float, talking: bool) -> b
 	while not _noise_times.is_empty() and _time - _noise_times[0] > COWER_WINDOW:
 		_noise_times.pop_front()
 	# 手上有東西的人蹲不下去抱頭（傘和外套會留在半空中），只縮一下。
-	if _noise_times.size() >= COWER_COUNT and (_data == null or _data.hand_rests.is_empty()):
+	if _noise_times.size() >= COWER_COUNT and (_data == null or _data.current_rests(GameState.has_flag).is_empty()):
 		_cower()
 		return true
 	if _startle_cooldown > 0.0:

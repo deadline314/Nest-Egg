@@ -53,8 +53,7 @@ NPC_CHARS = {
     'Ⓗ': 'ch3_control_box', 'Ⓘ': 'ch3_water_gauge', 'ⓢ': 'ch3_outer_ladder',
     'Ⓙ': 'ch3_drain_wheel', 'Ⓚ': 'ch3_branch_panel',
     'ⓝ': 'ch3_notice_terminal',
-    'ⓩ': 'ch3_zhi', 'ⓟ': 'ch3_public_report', 'Ⓞ': 'ch3_register_cabinet', 'ⓣ': 'ch3_nursing_board', 'ⓓ': 'ch3_deposit_drawer',
-    'ⓔ': 'ch3_reading_desk',
+    'ⓩ': 'ch3_zhi', 'ⓟ': 'ch3_public_report', 'ⓔ': 'ch3_zhi_round', 'ⓓ': 'ch3_deposit_drawer',
     'ⓖ​': None,  # 佔位（不使用）：避免日後誤用同形字元
     'Ⓖ': 'ch3_scanner_gate', 'ⓙ': 'ch3_gatekeeper',
     'Ⓟ': 'ch3_light_spot', 'Ⓠ': 'ch3_telescope',
@@ -82,17 +81,21 @@ NPCS = {
     'ch3_branch_panel': dict(name='泵室配電盤', speaker='label', kind=O, prompt='{interact} 打開泵室配電盤', talks=[('ch3_dispatch_panel', 0)]),
     'ch3_notice_terminal': dict(name='公共通知終端', speaker='label', kind=O, prompt='{interact} 查看公共通知', talks=[('ch3_dispatch_notice', 0)]),
     'ch3_zhi': dict(name='芷姐', speaker='zhi', rig='zhi', loop='read_note', facing=-1, prompt='{interact} 和芷姐說話',
-                    talks=[('ch3_dispatch_zhi', 0)]),
+                    talks=[('ch3_dispatch_zhi', 0)], spawn_unless_flag='ch3_meal_cart'),
+    # 送午飯時陪凜走工作廊（NE-588）：凜走近門邊、看不到櫃檯時才換過來，送完也留在走廊。
+    'ch3_zhi_round': dict(name='芷姐', speaker='zhi', rig='zhi', loop='read_note', facing=1, prompt='{interact} 和芷姐說話',
+                          talks=[('ch3_dispatch_zhi', 0)], spawn_requires_flag='ch3_meal_cart'),
     'ch3_public_report': dict(name='公開報表', speaker='label', kind=O, prompt='{interact} 翻閱桌上的公開報表', talks=[('ch3_dispatch_report', 0)]),
-    'ch3_register_cabinet': dict(name='門邊閱覽櫃', speaker='label', kind=O, prompt='{interact} 查追蹤名冊', talks=[('ch3_dispatch_register', 0)]),
     'ch3_lunch_plate': dict(name='桌上的飯菜', speaker='label', kind=O, prompt='{interact} 看桌上的飯菜', talks=[('ch3_dispatch_lunch_plate', 0)]),
-    'ch3_nursing_board': dict(name='護理輪班表', speaker='label', kind=O, prompt='{interact} 看玻璃板上的輪班表', talks=[('ch3_dispatch_roster', 0)]),
     'ch3_deposit_drawer': dict(name='寄存櫃', speaker='label', kind=O, prompt='{interact} 打開寄存櫃', talks=[('ch3_dispatch_drawer', 0)]),
-    'ch3_reading_desk': dict(name='閱覽桌', speaker='label', kind=O, prompt='{interact} 在閱覽桌核對三份資料', talks=[('ch3_dispatch_reconcile', 0)]),
     'ch3_scanner_gate': dict(name='門禁閘', speaker='label', kind=O, prompt='{interact} 掃夾層證', talks=[('ch3_dispatch_gate', 0)]),
     'ch3_gatekeeper': dict(name='守門人', speaker='janus', rig='janus', pose='sit', loop='glance', facing=1, prompt='{interact} 看看守門人',
                            pose_before_flag='ch3_janus_aftercare_done', pose_before='idle',  # 停機後先站在櫃檯旁，凜扶他坐下才坐到凳子上
-                           talks=[('ch3_dispatch_gatekeeper', 0)], spawn_requires_flag='ch3_janus_disabled'),
+                           talks=[('ch3_dispatch_gatekeeper', 0)], spawn_requires_flag='ch3_janus_disabled',
+                           # 凜把芷姐留的那碗粥放到他手上之後，他一直捧著（NE-588）。
+                           hand_rests_flag='ch3_jia_fed', hand_rests=[
+                               dict(hand='front', at=[13, -23.5], angle=0.5, texture='res://art/minigames/meal_round/bowl.png', grip=[34, 60], texture_scale=0.09),
+                               dict(hand='back', at=[8, -18], angle=0.4)]),
     'ch3_light_spot': dict(name='地上的光斑', speaker='label', kind=O, prompt='{interact} 停在光裡', talks=[('ch3_dispatch_light', 0)]),
     'ch3_telescope': dict(name='觀景框', speaker='label', kind=O, prompt='{interact} 從觀景框看遠處', talks=[('ch3_dispatch_telescope', 0)]),
     'ch3_lin': dict(name='林小姐', speaker='lin', rig='lin', loop='read_note', facing=-1, prompt='{interact} 和林小姐說話',
@@ -139,7 +142,7 @@ PORTALS = {
     # 夾層診所
     'm': dict(id='clinic_mezz', to=AREA('mezzanine'), target='mezz_clinic', mode=0, prompt='{interact} 回夾層通道', style='door'),
     'ⅰ': dict(id='clinic_gate', to=AREA('gate_hall'), target='gate_clinic', mode=0, prompt='{interact} 往門禁大廳', style='door',
-              requires='ch3_report_reconciled', locked='先在閱覽桌核對三份公開資料。'),
+              requires='ch3_report_reconciled', locked='先幫芷姐把午飯送完。'),
     # 門禁大廳
     'ⅱ': dict(id='gate_clinic', to=AREA('clinic'), target='clinic_gate', mode=0, prompt='{interact} 回診所櫃檯', style='door'),
     'Ⅷ': dict(id='gate_care', to=AREA('mezzanine'), target='mezz_care', mode=0, prompt='{interact} 走護理通道外段回夾層', style='door',
@@ -338,38 +341,36 @@ def _build_mezzanine_v1():
 
 
 def build_clinic():
-    """M5a 公開櫃檯與閱覽桌、M5b 核閱工作廊：芷姐（C04）、三份公開資料（C05～C07）、閱覽桌核對（C08）、寄存櫃（C09）。"""
+    """M5a 公開櫃檯與閱覽桌、M5b 核閱工作廊：芷姐（C04）、公開報表（C05）、送午飯（C05～C08，NE-588）、寄存櫃（C09）。"""
     a = Area('clinic', '夾層診所', 104, 20, indoor=True)
     a.ceiling(1, 102, 10)
     a.stand(3, 'm')
     a.stand(6, 'P')
-    a.stand(12, 'Ⓞ')
+    a.prop('clinic__fern_pot', 9)
     a.prop('clinic__report_cabinet', 12)
+    a.prop('clinic__water_dispenser', 14, dx=5)
     a.prop('clinic__waiting_chairs', 18)
     a.stand(24, 'ⓩ')
     a.prop('clinic__reception_window', 26)
     a.prop('clinic__queue_number_display', 22, y=12, support='wall')
     a.stand(34, 'ⓟ')
-    a.prop('clinic__reading_desk', 36, dx=2)   # 閱覽桌：桌上攤著公開報表（BG-45），兩個互動點都在桌邊
-    a.stand(38, 'ⓔ')
-    a.prop('clinic__fern_pot', 42)
+    a.prop('clinic__reading_desk', 36, dx=2)   # 閱覽桌：桌上攤著公開報表（BG-45）
+    # 復原設備是全診所最新的東西（BG-140）：控制台與監視器都還開著，旁邊沒有給人坐的地方。工作廊的牆留給遞餐窗，移到這一側。
+    a.prop('revival_room__vitals_monitor', 31)
+    a.prop('control_room__whiteboard_notes', 40, y=14, support='wall')
+    a.prop('revival_room__restore_control_panel', 40, dx=6)
     # 核閱工作廊：內側回門（x=47）是一道門閂門（NE-456），從工作廊那一側閂著。第一次過去要踩矮台上到
-    # 天花板下的窗前維修道、從門頂越過；到了工作廊拉開門閂，之後在閱覽桌和工作廊的資料之間來回就是平地近路。
+    # 天花板下的窗前維修道、從門頂越過；到了工作廊拉開門閂，之後在櫃檯和工作廊之間來回就是平地近路。
     # 維修道正對著雨窗：診所裡只有這裡看得到外面的雨。
     a.platform(43, 45, 17)
     a.platform(46, 52, 14)
     a.grid.put(47, 14, '.')
     a.put(47, 19, LATCH_DOOR)
     a.prop('nursing_ward__rain_window_wide', 49, y=13, dy=2, support='wall')   # 窗頂貼著天花板、窗台在維修道後面
-    a.prop('nursing_ward__nurse_cart', 54)
-    a.stand(60, 'ⓣ')
-    a.prop('control_room__whiteboard_notes', 59, y=14, support='wall')
-    a.stand(76, 'ⓓ')
-    # 復原設備是全診所最新的東西（BG-140）：控制台與監視器都還開著，旁邊沒有給人坐的地方。
-    a.prop('revival_room__restore_control_panel', 63)
-    a.prop('nursing_ward__bedside_locker', 76)
-    a.prop('revival_room__vitals_monitor', 79)
-    a.prop('clinic__water_dispenser', 84)
+    # 遞餐窗、推車與燈由 data/meal_round/clinic.json 擺（NE-588）；寄存櫃佔掉其中一扇窗的位置。
+    a.stand(49, 'ⓔ')
+    a.stand(75, 'ⓓ')
+    a.prop('nursing_ward__bedside_locker', 75)
     a.stand(92, 'ⅰ')
     # 往門禁大廳的門右邊：一面有裂縫的隔牆，後面是舊的備品間（NE-419）。不擋主線，打破才看得到。
     # 隔牆整面從地板接到天花板、3 格寬（第 95～97 欄，NE-458），讀起來是封住備品間的牆；備品間在第 98～102 欄。
@@ -385,7 +386,7 @@ def build_clinic():
     a.zone(0, 'clinic_ward')
     a.features = {'loop': '公開櫃檯與核閱工作廊之間的內側回門（x=47，門閂門）：先從窗前維修道越過，拉開門閂後是平地近路',
                   'vertical': '地面與窗前維修道（第 14 列）兩層', 'landmark': '芷姐的公開櫃檯（x=24）',
-                  'secret': '往門禁大廳的門右邊，裂縫隔牆後的備品間（x=97～102）；寄存櫃第三個抽屜的錄音（x=76，可選）'}
+                  'secret': '往門禁大廳的門右邊，裂縫隔牆後的備品間（x=97～102）；寄存櫃第三個抽屜的錄音（x=75，可選）'}
     return a
 
 
@@ -745,7 +746,7 @@ def main():
     sunlit = {'glass_edge', 'showroom', 'office_hall'}
     for a in areas[1:]:
         lighting_events = [('pump_drained', 12, a.w - 2, 'pump_drained', 'ch3_pump_low')] if a.id == 'pump' else ()
-        kit.write_level(a, lighting_events=lighting_events, **({'rain': 'false'} if a.id in sunlit else {}))
+        kit.write_level(a, lighting_events=lighting_events, meal_round='res://data/meal_round/clinic.json' if a.id == 'clinic' else '', **({'rain': 'false'} if a.id in sunlit else {}))
 
 
 if __name__ == '__main__':

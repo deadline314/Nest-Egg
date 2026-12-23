@@ -1,0 +1,7 @@
+{
+ "prompt": "This is an RGBA image with transparency. Anime cel-shaded illustration in the style of Studio Trigger's Cyberpunk Edgerunners: flat muted colors, bold clean black outlines, hard-edged two-tone shading. One empty round white ceramic rice bowl, seen from the front and a little from above, so the inside is visible as a wide empty oval, a thin chipped blue line around the rim. A single object on its own, centred, filling about four fifths of the frame, no text, no letters, no numbers, no logo. The image has alpha channel and the background is transparent.",
+ "w": 1024,
+ "h": 768,
+ "steps": 30,
+ "seed": 8805
+}

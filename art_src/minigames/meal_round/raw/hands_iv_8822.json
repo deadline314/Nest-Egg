@@ -1,0 +1,7 @@
+{
+ "prompt": "This is an RGBA image with transparency. Anime cel-shaded illustration in the style of Studio Trigger's Cyberpunk Edgerunners: flat muted colors, bold clean black outlines, hard-edged two-tone shading. First-person view looking down at one's own two hands holding one empty round white ceramic bowl: a hand on each side of the bowl, the fingers around the outside, the thumbs resting on the rim, the inside of the bowl visible as a wide empty oval. Exactly two hands with five fingers each, the forearms come in from the bottom edge inside loose pale blue hospital gown sleeves. Tired hands of a middle-aged man, one of them has a white medical tape patch and a thin clear tube on its back. The hands, the sleeves and the bowl float on an empty transparent background: no table, no counter, no wall, no body, no shadow, no other hands. Centred, filling about four fifths of the frame, no text, no letters, no numbers, no logo. The image has alpha channel and the background is transparent.",
+ "w": 1216,
+ "h": 896,
+ "steps": 30,
+ "seed": 8822
+}

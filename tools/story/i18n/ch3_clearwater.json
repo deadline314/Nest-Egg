@@ -1958,5 +1958,181 @@
  "……以前沒寫過這個。": {
   "ja": "……前はこんなの書いてなかった。",
   "en": "...He never used to label it."
+ },
+ "幫芷姐送午飯": {
+  "ja": "芷さんの昼食配り",
+  "en": "Lunch Round for Sister Zhi"
+ },
+ "早班的護理員還沒到，芷姐一個人走不開。廚房照報表只給了三份粥。": {
+  "ja": "早番の職員がまだ来ず、芷さんは一人で手が離せない。厨房は報告書のとおり、お粥を三人分しか寄こさなかった。",
+  "en": "The morning aide hasn't shown up and Sister Zhi can't leave the desk. The kitchen went by the report and sent three portions of porridge."
+ },
+ "異議回執與180信用點。": {
+  "ja": "異議の受領書と180クレジット。",
+  "en": "The objection receipt and 180 credits."
+ },
+ "到裡面的走廊推餐車，燈亮的窗口都要送。": {
+  "ja": "奥の廊下で配膳車を押し、明かりのついた窓に全部配る。",
+  "en": "Push the meal cart and serve every lit window."
+ },
+ "跟芷姐說午飯送完了。": {
+  "ja": "昼食を配り終えたと芷さんに伝える。",
+  "en": "Tell Sister Zhi the lunches are done."
+ },
+ "老賈的午飯": {
+  "ja": "老賈の昼食",
+  "en": "Old Jia's Lunch"
+ },
+ "芷姐蓋好的一碗粥，要拿給門禁大廳的老賈。": {
+  "ja": "芷さんが蓋をしてくれたお粥。ゲートホールの老賈に渡す。",
+  "en": "A bowl of porridge Sister Zhi covered up, for Old Jia in the gate hall."
+ },
+ "碗上蓋了一個盤子，盤子上放著湯匙。芷姐說老賈在門禁大廳站門口，他自己不會過來拿。": {
+  "ja": "お椀に皿がかぶせてあり、皿の上にスプーンがのっている。芷さんによると、老賈はゲートホールの入口に立っていて、自分では取りに来ない。",
+  "en": "There's a plate over the bowl and a spoon on the plate. Sister Zhi says Old Jia is standing at the door in the gate hall and won't come for it himself."
+ },
+ "報表在桌上，妳自己看。不過妳先幫我一個忙，早班的人還沒到，午飯沒有人送。": {
+  "ja": "報告書は机の上、自分で見て。でもその前に一つ手伝って。早番がまだ来なくて、お昼を配る人がいないの。",
+  "en": "The report's on the desk, have a look. But do me a favor first. The morning shift isn't here and nobody's taken lunch round."
+ },
+ "粥已經放在裡面的推車上了。哪一扇窗的燈亮了，妳就盛一碗放上去。": {
+  "ja": "お粥は奥の台車にのせてある。窓の明かりがついたら、一杯よそって置いてあげて。",
+  "en": "The porridge is on the cart inside. When a window's lamp comes on, fill a bowl and set it there."
+ },
+ "裡面有幾個人？": {
+  "ja": "中に何人いるの？",
+  "en": "How many people are in there?"
+ },
+ "廚房照報表給我三份，妳去看就知道了。": {
+  "ja": "厨房は報告書どおり三人分くれた。行けばわかるよ。",
+  "en": "The kitchen went by the report and gave me three portions. Go and see for yourself."
+ },
+ "妳還在啊，正好。": {
+  "ja": "まだいたの、ちょうどよかった。",
+  "en": "Oh good, you're still here."
+ },
+ "燈還亮著，就是還有人在等吃飯。": {
+  "ja": "明かりがついてるなら、まだお昼を待ってる人がいるってこと。",
+  "en": "If a lamp's still on, somebody's still waiting for lunch."
+ },
+ "一碗要盛多少妳自己決定，粥就只有這一鍋。": {
+  "ja": "一杯にどれだけよそうかは任せる。お粥はこの鍋だけだからね。",
+  "en": "How much goes in a bowl is up to you. This pot is all there is."
+ },
+ "這是第四個人了。": {
+  "ja": "これで四人目だよ。",
+  "en": "That's the fourth person."
+ },
+ "三個人是報表寫的。": {
+  "ja": "三人っていうのは報告書の話。",
+  "en": "Three is what the report says."
+ },
+ "粥沒有了，後面還有人在等。": {
+  "ja": "お粥がなくなった。まだ待ってる人がいるのに。",
+  "en": "The porridge is gone, and there are still people waiting."
+ },
+ "把我的便當分給他們，我晚一點再吃。": {
+  "ja": "私のお弁当を分けてあげて。私はあとで食べるから。",
+  "en": "Share my lunch out to them. I'll eat later."
+ },
+ "她自己把碗推出來，說她吃不完。": {
+  "ja": "自分でお椀を押し戻してきた。食べきれないって。",
+  "en": "She pushed the bowl back out. She says she can't finish it."
+ },
+ "他把碗收回去了，他不想給。": {
+  "ja": "お椀を引っこめちゃった。分けたくないんだ。",
+  "en": "He pulled his bowl back. He doesn't want to share."
+ },
+ "這一扇沒有人出來拿。": {
+  "ja": "この窓、誰も取りに来ない。",
+  "en": "Nobody's coming to take this one."
+ },
+ "那碗是老賈的，他在外面站門口，妳先幫他盛。": {
+  "ja": "それは老賈の分。外で入口に立ってるから、先によそっておいてあげて。",
+  "en": "That's Old Jia's. He's outside standing at the door. Fill it for him anyway."
+ },
+ "我送完了，一共十一個人。": {
+  "ja": "配り終わったよ。全部で十一人いた。",
+  "en": "I'm done. There were eleven people."
+ },
+ "妳的便當被我分完了，對不起。": {
+  "ja": "芷さんのお弁当、全部配っちゃった。ごめん。",
+  "en": "I gave away your whole lunch. Sorry."
+ },
+ "沒關係，我本來就吃不下。": {
+  "ja": "いいの、どうせ食べられなかったから。",
+  "en": "Don't worry, I couldn't have eaten anyway."
+ },
+ "有個婆婆的碗妳倒得太滿了，她拿不動，我等一下要進去幫她端。": {
+  "ja": "おばあさんのお椀、いっぱいに入れすぎ。重くて持てないから、あとで私が持ってあげないと。",
+  "en": "You filled one old lady's bowl too full. She can't lift it, so I'll have to go in and hold it for her."
+ },
+ "手上貼膠布的那個，他一次只吃得下半碗，剩下的都會藏到枕頭底下。": {
+  "ja": "手にテープを貼ってる人、一度に半分しか食べられないの。残りは枕の下に隠しちゃう。",
+  "en": "The one with the tape on his hand can only eat half a bowl at a time. He'll hide the rest under his pillow."
+ },
+ "戴手環的小姐妳給多少她都吃，等一下肚子又要痛了。": {
+  "ja": "ブレスレットの子、もらった分だけ全部食べちゃうの。あとでまたお腹が痛くなるわ。",
+  "en": "The girl with the bracelet eats whatever you give her. She'll have a stomachache again later."
+ },
+ "報表上寫三個人，另外八個寫成已經轉走了。他們明明都還在這裡，我早上才幫其中一個剪指甲。": {
+  "ja": "報告書には三人って書いてあって、あとの八人は移ったことになってる。みんなまだここにいるのにね。今朝もその一人の爪を切ってあげたのよ。",
+  "en": "The report says three people and lists the other eight as moved out. They're all still here. I cut one of their nails this morning."
+ },
+ "一百個人裡面有十一個，他們只寫三個。": {
+  "ja": "百人のうち十一人なのに、三人としか書いてない。",
+  "en": "Eleven out of a hundred, and they only wrote three."
+ },
+ "輪班表跟名冊都是我寫的，妳拿去。外面那張不是。": {
+  "ja": "勤務表と名簿は私が書いたもの。持っていって。外のあの報告書は私が書いたんじゃない。",
+  "en": "I wrote the shift schedule and the register. Take them. That report out there isn't mine."
+ },
+ "凜，這樣就可以申請異議了，三張都有了。": {
+  "ja": "凛、これで異議を申し立てられるよ。三枚そろった。",
+  "en": "Rin, that's enough to file an objection. We have all three papers."
+ },
+ "異議回執：公開報表寫3%，同一批人的追蹤是11%，兩邊不一致，已要求原發布端回覆。": {
+  "ja": "異議受領書：公開報告は3%、同じ対象者の経過確認は11%。両者は一致しない。発行元に回答を求めた。",
+  "en": "Objection receipt: the public report says 3%, follow-up on the same group says 11%. The figures do not match. The original publisher has been asked to reply."
+ },
+ "妳拿這張證走側門，搭邊緣電梯，去上面的接待廊投。": {
+  "ja": "この証を持って横の扉から端のエレベーターで上がって、受付の廊下に出して。",
+  "en": "Take this pass through the side door, ride the edge elevator up, and hand it in at the reception corridor."
+ },
+ "老賈那碗我蓋好了，妳經過門口的時候幫我拿給他。": {
+  "ja": "老賈の分は蓋をしておいたから、入口を通るときに渡してあげて。",
+  "en": "I've covered Old Jia's bowl. Give it to him for me when you pass the door."
+ },
+ "我打電話叫廚房明天送十一份過來，他們問我怎麼多了八個人。": {
+  "ja": "明日は十一人分って厨房に電話したら、どうして八人増えたんだって聞かれた。",
+  "en": "I called the kitchen to send eleven portions tomorrow. They asked me where the other eight came from."
+ },
+ "這是你的午飯，芷姐叫我拿給你的，還是熱的。": {
+  "ja": "これ、お昼ごはん。芷さんに頼まれて持ってきたの。まだ温かいよ。",
+  "en": "This is your lunch. Sister Zhi asked me to bring it. It's still hot."
+ },
+ "不好意思，我在值班，不能吃東西。": {
+  "ja": "申し訳ございません、勤務中ですので、食事はできません。",
+  "en": "I'm sorry, I'm on duty. I'm not allowed to eat."
+ },
+ "老賈，你今天休息，先吃飯。": {
+  "ja": "老賈、今日はお休みよ。先にごはんを食べて。",
+  "en": "Old Jia, you're off today. Eat first."
+ },
+ "……謝謝。湯匙幫我放右邊就好。": {
+  "ja": "……ありがとう。スプーンは右側に置いてください。",
+  "en": "...Thank you. Just put the spoon on the right for me."
+ },
+ "先去送飯。": {
+  "ja": "先にお昼を配る。",
+  "en": "Take the lunches first."
+ },
+ "推車在裡面的走廊。": {
+  "ja": "台車は奥の廊下にある。",
+  "en": "The cart is in the inner corridor."
+ },
+ "芷姐給的只讀核閱號。可以看公開資料，不是通行證。": {
+  "ja": "芷さんがくれた閲覧専用の番号。公開資料を見られるが、通行証ではない。",
+  "en": "A read-only review number from Sister Zhi. It opens public records; it is not a pass."
  }
 }

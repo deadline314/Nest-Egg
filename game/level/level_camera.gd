@@ -40,6 +40,7 @@ const RESTRAINED_THREAT_RANGE := 300.0
 ## 目前用的構圖數值；換一組（例如依情境）直接指定即可，下一個物理影格生效。
 ## 演出拉遠視野：最多拉到平常的幾倍，與平滑速度。
 const MIN_VIEW_SCALE := 0.4
+const MAX_VIEW_SCALE := 1.5
 const VIEW_SCALE_SPEED := 4.0
 
 var tuning: CameraTuning = CameraTuning.profile()
@@ -240,14 +241,14 @@ func _physics_process(delta: float) -> void:
 
 ## A temporary presentation owns only camera framing; gameplay, zoom and tuning
 ## stay with their existing owners. Another caller cannot release this scope.
-## view_scale < 1 pulls the view out for the presentation (e.g. a switch showing what it opened far away);
+## view_scale < 1 pulls the view out for the presentation (e.g. a switch showing what it opened far away), > 1 moves in;
 ## it eases in and, after release, eases back to the normal zoom.
 func acquire_presentation_focus(owner: Object, point: Vector2, view_scale := 1.0) -> bool:
 	if not is_instance_valid(owner) or not point.is_finite() or (_presentation_owner != null and is_instance_valid(_presentation_owner.get_ref())):
 		return false
 	_presentation_owner = weakref(owner)
 	_presentation_point = point
-	_presentation_scale = clampf(view_scale, MIN_VIEW_SCALE, 1.0) if is_finite(view_scale) else 1.0
+	_presentation_scale = clampf(view_scale, MIN_VIEW_SCALE, MAX_VIEW_SCALE) if is_finite(view_scale) else 1.0
 	_presentation_mode = process_mode
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	return true
@@ -256,7 +257,7 @@ func acquire_presentation_focus(owner: Object, point: Vector2, view_scale := 1.0
 func move_presentation_focus(owner: Object, point: Vector2, view_scale := 1.0) -> void:
 	if _presentation_owner != null and _presentation_owner.get_ref() == owner and point.is_finite():
 		_presentation_point = point
-		_presentation_scale = clampf(view_scale, MIN_VIEW_SCALE, 1.0)
+		_presentation_scale = clampf(view_scale, MIN_VIEW_SCALE, MAX_VIEW_SCALE)
 
 
 func lean_toward(offset_x: float) -> void:

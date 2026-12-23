@@ -18,6 +18,7 @@ from ch1_closure import (Option, ProductionSource, Quest, QuestStep, all_of, any
 import showroom_stamp_staging
 import showroom_late_window
 import ch3_kitchen
+import ch3_meal_round
 
 from build_ch1_story import (actor as stage_actor, cam as stage_cam, face as stage_face, move as stage_move,  # noqa: E402
                              pose as stage_pose, say as stage_say, sfx as stage_sfx, stage as stage_scene, wait as stage_wait)
@@ -97,8 +98,8 @@ DOCUMENTS = {
 QUEST_LOCATIONS = {
     "old_k": ("pawnshop", 50, 19), "old_k_kitchen": ("pawnshop", 93, 19), "shop_radio": ("pawnshop", 66, 19),
     "control_box": ("plaza", 40, 35), "drain_wheel": ("pump", 30, 28), "branch_panel": ("pump", 64, 35),
-    "zhi": ("clinic", 24, 19), "report": ("clinic", 34, 19), "register": ("clinic", 12, 19), "roster": ("clinic", 60, 19),
-    "reading_desk": ("clinic", 38, 19), "drawer": ("clinic", 76, 19), "scanner_gate": ("gate_hall", 18, 19),
+    "zhi": ("clinic", 24, 19), "report": ("clinic", 34, 19), "zhi_round": ("clinic", 49, 19),
+    "drawer": ("clinic", 75, 19), "scanner_gate": ("gate_hall", 18, 19),
     "gatekeeper": ("gate_hall", 32, 19), "lin": ("showroom", 16, 19), "petition_box": ("office_hall", 14, 19),
     "bench": ("office_hall", 28, 19),
     "plaza_nurse": ("plaza", 21, 35), "lost_badge": ("pump", 50, 28),
@@ -128,10 +129,6 @@ DISPATCH = {
     "notice": ["ch3_t_c03_notice_cut", "ch3_t_c03_notice_keep"],
     "zhi": ["ch3_t_c04_counter", "ch3_t_c04_no_index", "ch3_t_c08_zhi_revisit", "ch3_t_c04_revisit"],
     "report": ["ch3_t_c05_locked", "ch3_t_c05_report", "ch3_t_c05_revisit"],
-    "roster": ["ch3_t_c05_locked", "ch3_t_c06_board", "ch3_t_c06_revisit"],
-    "register": ["ch3_t_c05_locked", "ch3_t_c07_register", "ch3_t_c07_revisit"],
-    "reconcile": ["ch3_t_c05_locked", "ch3_t_c08_missing_report", "ch3_t_c08_missing_roster", "ch3_t_c08_missing_register",
-                  "ch3_t_c08_population", "ch3_t_c08_revisit"],
     "drawer": ["ch3_t_c05_locked", "ch3_t_c09_drawer", "ch3_t_c09_lend_again", "ch3_t_c09_revisit"],
     "gate": ["ch3_t_c10_scan", "ch3_t_c10_hint", "ch3_t_c10_revisit"],
     "gatekeeper": ["ch3_t_c12_aftercare", "ch3_t_c12_revisit"],
@@ -218,7 +215,7 @@ def _clinic_review_handoff() -> list[dict]:
 
 
 def _documents_and_transactions(source: ProductionSource):
-    source.documents = dict(DOCUMENTS)
+    source.documents = {**DOCUMENTS, **ch3_meal_round.DOCUMENTS}
     for canonical, (filename, _amount) in TRANSACTIONS.items():
         source.transactions[canonical] = {"resource": f"res://data/story_transactions/{filename}.tres", "caller": "chapter3"}
 
@@ -388,14 +385,12 @@ def _mezzanine(source: ProductionSource):
 
 
 # ---------------------------------------------------------------------------
-# M5a／M5b 夾層診所：C04 公開櫃檯、C05～C07 三份資料、C08 核對、C09 寄存櫃
+# M5a／M5b 夾層診所：C04 公開櫃檯、C05 公開報表、C05～C08 送午飯、C09 寄存櫃
 # ---------------------------------------------------------------------------
 
 def _clinic(source: ProductionSource):
     access = flag("ch3_clinic_access")
     report = flag("ch3_public_report_taken")
-    roster = flag("ch3_nursing_roster_taken")
-    register = flag("ch3_followup_register_taken")
     reconciled = flag("ch3_report_reconciled")
     # 第一次見芷姐是正式過場（ST-21）：診所公開櫃檯的舞台，凜在櫃檯前、芷姐在櫃檯後；接著的追問留在同一個畫面上。
     source.add("ch3_t_c04_counter", "C04", steps=[*_clinic_staged((
@@ -404,14 +399,13 @@ def _clinic(source: ProductionSource):
         ("zhi", "妳可以看的是統計，上面只有編號。病歷不能看，跟我吵也沒有用。"),
         ("rin", "我只要看數字就好。")), opening=True),
         *_clinic_review_handoff(),
-        *beats(("zhi", "報表在桌上，輪班表在工作廊，名冊在門邊的櫃子裡。看完之後要放回去。"),
-               ("label", "診所委託：對出報表哪裡不一樣，三份資料對完，付180信用點。"))],
+        *beats(*ch3_meal_round.ASK)],
         when=all_of(negate(access), item("ch2_clinic_index")), mode="animated",
-        completion=(set_flag("ch3_clinic_access"), grant("ch3_review_slip")), next_scene="ch3_t_c04_after")
+        completion=(set_flag("ch3_clinic_access"), set_flag(ch3_meal_round.STARTED), grant("ch3_review_slip")), next_scene="ch3_t_c04_after")
     source.add("ch3_t_c04_after", "C04", steps=_clinic_staged((("zhi", "看不懂再來問我。裡面那扇門今天不會開，不要去敲。"),)),
                options=(
                    _opt("disease", "問她「錨人耗損症」是什麼。", "ch3_t_c04_disease", "不問也沒關係，主線照樣走。"),
-                   _opt("go", "先去看三份資料。", None, "三份先看哪一份都可以。")))
+                   _opt("go", "先去送飯。", None, "推車在裡面的走廊。")))
     source.add("ch3_t_c04_disease", "C04", steps=_clinic_staged((
         ("rin", "「錨人耗損症」？生病的是醒來的那個？"),
         ("zhi", "是等他醒來的那個。會先忘記鑰匙放在哪裡，再來是忘記家裡有誰。"),
@@ -430,90 +424,14 @@ def _clinic(source: ProductionSource):
         ("label", "頁尾註記：另有八個編號列為轉存，不計入護理人數。"),
         ("label", "這八個轉去了帳房，後續要看護理表。上面沒寫他們治好了。"),
         ("rin", "上面寫三個人，下面藏了八個。"),
-        ("rin", "那這八個去哪了？"),
-        ("lamp", "護理的人應該有另外一張表。我們去問芷姐？")),
-        when=all_of(access, negate(report)), options=(
-            _opt("save", "把公開頁印一份。", "ch3_t_c05_saved", "副本可以在筆記裡重看。"),
-            _opt("leave", "先放回桌上。", None, "之後可以再來。")))
-    source.add("ch3_t_c05_saved", "C05", (("rin", "三個人。……誰信。"),),
-               mode="animated", completion=(set_flag("ch3_public_report_taken"), grant("ch3_report_p17")))
+        ("rin", "那這八個去哪了？")),
+        when=all_of(access, negate(report)), mode="animated", completion=(set_flag("ch3_public_report_taken"), grant("ch3_report_p17")))
     source.add("ch3_t_c05_revisit", "C05", (("label", "公開報表P17：100個人只寫了3個，另外8個寫成轉存。副本在筆記裡。"),), when=report)
 
-    source.add("ch3_t_c06_board", "C06", (
-        ("label", "護理表N17：跟月報十七同一批人，記的是三十日的白班跟晚班。"),
-        ("label", "白班有11個編號：R17-001、004、009，加上轉存的那8個。"),
-        ("rin", "那八個人都在這裡，每天都有人餵他們吃飯。"),
-        ("label", "晚班也是同樣11個編號。兩班一共看了22次，這11個人月底都還需要護理。"),
-        ("lamp", "白天跟晚上的會重複。同一個編號算一個人就好。")),
-        when=all_of(access, negate(roster)), options=(
-            _opt("eleven", "照編號算：11名。", "ch3_t_c06_saved", "兩班重複的編號只算一次。"),
-            _opt("twentytwo", "兩班加起來：22名。", "ch3_t_c06_wrong", "把每一次交班都算成一個人。"),
-            _opt("leave", "先不看輪班表。", None, "之後可以再來。")))
-    source.add("ch3_t_c06_wrong", "C06", (("label", "兩班寫的是同樣的編號，一個編號算一個人就好。"),),
-               mode="animated", next_scene="ch3_t_c06_board")
-    source.add("ch3_t_c06_saved", "C06", (("rin", "一共是十一個。"),),
-               mode="animated", completion=(set_flag("ch3_nursing_roster_taken"), grant("ch3_roster_n17")))
-    source.add("ch3_t_c06_revisit", "C06", (("label", "輪班表N17：兩班都是同樣的11個人。副本在筆記裡。"),), when=roster)
+    # C06～C08：不再核對三份表，改成送一趟午飯（NE-588）。
+    ch3_meal_round.install(source, DISPATCH)
 
-    source.add("ch3_t_c07_register", "C07", (
-        ("label", "名冊T17：一日建檔的同一批100名，換了院區也還算在這一批。"),
-        ("label", "留在本站護理的三名，轉出去還在追蹤的八名，月底都還需要護理。"),
-        ("rin", "桌上那張說這八個人不算。可是你們這本還在記。"),
-        ("label", "「轉介完成」只代表換了院區。病沒有好，記憶也還在掉。"),
-        ("zhi", "我早上才幫其中一個剪指甲。……外面那張不是我寫的。")),
-        when=all_of(access, negate(register)), options=(
-            _opt("save", "把名冊印一份。", "ch3_t_c07_saved", "副本可以在筆記裡重看。"),
-            _opt("ask", "問「轉存」是什麼意思。", "ch3_t_c07_ask", "不問也沒關係，主線照樣走。"),
-            _opt("leave", "先不看名冊。", None, "之後可以再來。")))
-    source.add("ch3_t_c07_ask", "C07", (("zhi", "意思就是把人換到別的病房，數字搬到別人的帳上。帳在中央，我也沒有看過。"),),
-               mode="animated", next_scene="ch3_t_c07_register")
-    source.add("ch3_t_c07_saved", "C07", (("rin", "這本我印走了。"),),
-               mode="animated", completion=(set_flag("ch3_followup_register_taken"), grant("ch3_register_t17")))
-    source.add("ch3_t_c07_revisit", "C07", (("label", "名冊T17：一批100名，轉出去的8名還在追蹤。副本在筆記裡。"),), when=register)
-
-    # C08：三份都在手上才能核對；缺哪一份就說去哪裡補。
-    pending = negate(reconciled)
-    source.add("ch3_t_c08_missing_report", "C08", (("label", "還缺公開報表，在閱覽桌上。"),),
-               when=all_of(access, pending, negate(report)))
-    source.add("ch3_t_c08_missing_roster", "C08", (("label", "還缺輪班表，在工作廊。"),),
-               when=all_of(access, pending, negate(roster)))
-    source.add("ch3_t_c08_missing_register", "C08", (("label", "還缺名冊，在門邊的閱覽櫃。"),),
-               when=all_of(access, pending, negate(register)))
-    have_all = all_of(access, report, roster, register, pending)
-    source.add("ch3_t_c08_population", "C08", (("label", "第一處：這一批到底有幾個人？"),),
-               when=have_all, options=(
-                   _opt("hundred", "照名冊：換了地方也算，還是100名。", "ch3_t_c08_nursing", "報表頁尾寫了轉存的那八個。"),
-                   _opt("ninetytwo", "扣掉轉存的8名：92名。", "ch3_t_c08_population_wrong", "照公開頁的算法。"),
-                   _opt("leave", "先收起資料。", None, "之後可以再來對。")))
-    source.add("ch3_t_c08_population_wrong", "C08", (("label", "名冊上寫，換了院區也還算這一批。再選一次。"),),
-               mode="animated", next_scene="ch3_t_c08_population")
-    source.add("ch3_t_c08_nursing", "C08", (("label", "第二處：這一批裡還需要護理的有幾個人？"),), options=(
-        _opt("eleven", "照輪班表的編號：11名。", "ch3_t_c08_excluded", "公開頁只列三名。"),
-        _opt("twentytwo", "照交班次數：22名。", "ch3_t_c08_nursing_wrong", "把次數當人數。"),
-        _opt("three", "照公開頁：三名。", "ch3_t_c08_nursing_wrong", "只看大字那一格。")))
-    source.add("ch3_t_c08_nursing_wrong", "C08", (("label", "兩班寫的是同一批人，一個編號只算一次。再選一次。"),),
-               mode="animated", next_scene="ch3_t_c08_nursing")
-    source.add("ch3_t_c08_excluded", "C08", (("label", "第三處：公開頁少算的八名去了哪裡？"),), options=(
-        _opt("tracked", "名冊寫還在追蹤這8名：3加8是11，100個裡面有11個。", "ch3_t_c08_result", "三處都對好了，送出去。"),
-        _opt("cured", "轉存的八名已經不需要護理。", "ch3_t_c08_excluded_wrong", "照報表的寫法。")))
-    source.add("ch3_t_c08_excluded_wrong", "C08", (("label", "名冊上寫，他們只是換了院區，月底都還需要護理。再選一次。"),),
-               mode="animated", next_scene="ch3_t_c08_excluded")
-    source.add("ch3_t_c08_result", "C08", (
-        ("rin", "一百個人裡面，十一個。"),
-        ("rin", "他們只寫了三個。"),
-        ("zhi", "這是一個月的量。妳不要拿去算妳自己的。"),
-        ("rin", "我沒有在算我自己。"),
-        ("lamp", "……凜，這個可以申請異議。三張都有了。"),
-        ("rin", "那要交給誰？"),
-        ("label", "異議回執：公開報表寫3%，名冊追蹤的是11%，已要求發布單位回覆。"),
-        ("zhi", "這張妳拿著，可以走側門去搭邊緣電梯，到上面的接待廊投進去。"),
-        ("rin", "裡面那扇門也可以開嗎？"),
-        ("zhi", "不能，妳不要去試。……上面就是晴岸了，妳把鞋子擦一擦。")),
-        mode="animated", completion=(set_flag("ch3_report_reconciled"), transaction("ch3.report_reconciled"),
-                                     grant("ch3_petition_receipt"), grant("ch3_mezz_pass")))
-    source.add("ch3_t_c08_revisit", "C08", (("label", "三處都送出去了，異議回執在筆記裡。接著去門禁大廳。"),), when=reconciled)
-
-    # C09 寄存櫃：完全可選，三份資料不放在這裡。
+    # C09 寄存櫃：完全可選。
     heard = flag("sq7_ahan_clip_heard")
     held = flag("sq7_ahan_recording_held")
     source.add("ch3_t_c09_drawer", "C09", (
@@ -589,6 +507,7 @@ def _gate_hall(source: ProductionSource):
         when=all_of(disabled, negate(aftercare)), mode="animated",
         completion=(set_flag("ch3_janus_aftercare_done"), set_flag("ch3_care_passage_open"), set_flag("m3_available"),
                     transaction("ch3.gate_disabled"), grant("ch3_gate_receipt")))
+    ch3_meal_round.install_gatekeeper(source, DISPATCH, item)
     source.add("ch3_t_c12_revisit", "C12", (("janus", "您好，請問您有預約嗎？"), ("zhi", "有啦，她有預約。你先喝口水。")),
                when=aftercare, mode="animated")
 
@@ -1161,13 +1080,7 @@ def _quests(source: ProductionSource):
         QuestStep("在泵室配電盤關掉浸水支路，接通主路。", "ch3_lift_powered", "branch_panel"),
         QuestStep("回控制箱叫下貨梯車廂。", "ch3_freight_ready", "control_box"),
         QuestStep("在診所櫃檯出示月報十七的索引。", "ch3_clinic_access", "zhi"))))
-    q.append(Quest("ch3_reconcile", "main", "核對三份公開資料", "公開報表把轉存的人排除了，要確認同一批人和他們的護理狀態。", "提出異議的報酬180信用點。",
-                   "ch3_report_reconciled", (
-                       QuestStep("在閱覽桌儲存公開報表。", "ch3_public_report_taken", "report"),
-                       QuestStep("在工作廊核對護理輪班表。", "ch3_nursing_roster_taken", "roster"),
-                       QuestStep("在門邊閱覽櫃查追蹤名冊。", "ch3_followup_register_taken", "register"),
-                       QuestStep("在閱覽桌確認三處核對，提出異議。", "ch3_report_reconciled", "reading_desk")),
-                   visible_flags=("ch3_clinic_access",)))
+    q.append(ch3_meal_round.quest())
     q.append(Quest("ch3_gate", "main", "解除診所門禁裝置", "證件是有效的，舊的門禁工作架還是不放行。", "停機處理報酬100信用點。", "ch3_janus_aftercare_done", (
         QuestStep("在門禁大廳掃夾層證。", "ch3_janus_intro_seen", "scanner_gate"),
         QuestStep("停下門禁工作架，扶守門人坐回櫃檯。", "ch3_janus_aftercare_done", "gatekeeper")),
@@ -1209,7 +1122,7 @@ def build_source() -> ProductionSource:
     # 前章的結果只讀不重置；本章的初值只對新輪。room_choice 是可逆的提案值，unset 代表沒有提案。
     source.flag_defaults = {"room_choice": "unset", "ch3_janus_disabled": False,
                             "ch3_janus_device_stability": 100, "ch3_janus_shield_misses": 0,
-                            "ch3_janus_comm_broken": False, "ch3_janus_lost_once": False}
+                            "ch3_janus_comm_broken": False, "ch3_janus_lost_once": False, **ch3_meal_round.DEFAULTS}
     _documents_and_transactions(source)
     _morning(source)
     _freight(source)

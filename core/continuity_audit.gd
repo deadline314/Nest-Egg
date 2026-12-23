@@ -89,6 +89,9 @@ static func flag_table(scenes: Dictionary, death_tables: Dictionary, text_files:
 		if path.contains("/lamp_search/"):
 			for flag in LampSearch.flags(path):
 				_add(table, flag, "writes", "%s 照出來的痕跡" % path)
+		if path.contains("/meal_round/"):
+			for flag in MealRound.flags():
+				_add(table, flag, "writes", "%s 送完的飯" % path)
 		if path.ends_with(".json"):
 			_add_chapter_rules(table, path, text)
 		if path.ends_with(".gd"):
@@ -420,6 +423,10 @@ static func level_model(datas: Dictionary, layouts: Dictionary, scenes: Dictiona
 			for id in LampSearch.scene_ids(data.lamp_search):
 				scene_entries.append({"id": id, "after": ""})
 			level_flags.append_array(LampSearch.flags(data.lamp_search))
+		if not data.meal_round.is_empty() and data.chapter == MealRound.CHAPTER:
+			for id in MealRound.scene_ids(data.meal_round):
+				scene_entries.append({"id": id, "after": ""})
+			level_flags.append_array(MealRound.flags())
 		levels[path] = {"scenes": scene_entries, "portals": portals, "flags": level_flags}
 	return {"levels": levels, "scenes": scenes, "always": always, "code_flags": code_flags, "derived": Story.outcomes.derived_flags}
 

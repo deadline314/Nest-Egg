@@ -103,6 +103,8 @@ const MAX_CHANNEL_RESULT_FLAGS := 64
 @export var traversal_trial: Resource
 ## 移燈找痕跡的資料檔（LampSearch，NE-586）；空字串代表這一區沒有。
 @export_file("*.json") var lamp_search := ""
+## 送午飯的資料檔（MealRound，NE-588）；空字串代表這一區沒有。
+@export_file("*.json") var meal_round := ""
 @export_group("Environment")
 ## 環境主題（地形材質、建築立面、道具、背景層）。留空時沿用單一金屬面板與程式繪製立面。
 @export var environment: EnvironmentTheme

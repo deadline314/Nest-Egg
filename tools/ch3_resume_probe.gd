@@ -46,10 +46,9 @@ func _write() -> void:
 	await _enter("mezzanine")
 	await _enter("clinic")
 	await _talk(&"ch3_zhi", ["go"])
-	await _talk(&"ch3_public_report", ["save"])
-	await _talk(&"ch3_nursing_board", ["eleven"])
-	await _talk(&"ch3_register_cabinet", ["save"])
-	await _talk(&"ch3_reading_desk", ["hundred", "eleven", "tracked"])
+	GameState.set_flag(MealRound.AWAKE)
+	GameState.set_flag(MealRound.SERVED)  # 送飯那一趟由 MealRoundSuite 走
+	await _talk(&"ch3_zhi_round")
 	_check(_receipts() == CH3_RECEIPTS.map(func(id: StringName) -> String: return String(id)), "before dying the ledger holds the reconciliation payment (%s)" % [_receipts()])
 	_check(_holds_all() and _flags_all(), "the documents and the water and power switches are all set before dying")
 	var before := {"receipts": _receipts(), "deaths": GameState.deaths}
@@ -75,7 +74,7 @@ func _write() -> void:
 	_check(GameState.deaths == int(before["deaths"]) + 1, "the death is counted once")
 	_check(_receipts() == before["receipts"], "dying neither repeats nor drops the reconciliation payment (%s)" % [_receipts()])
 	_check(_holds_all() and _flags_all(), "documents and world switches survive the death")
-	_check(Story.resolve_dispatch(&"ch3_dispatch_reconcile") == &"ch3_t_c08_revisit", "the reading desk does not reopen the checks after the retry")
+	_check(Story.resolve_dispatch(&"ch3_dispatch_zhi") == &"ch3_t_c08_eleven", "Sister Zhi does not ask for another round after the retry")
 	print("CH3_RESUME_WRITE level=%s deaths=%d receipts=%s" % [_level.data.resource_path, GameState.deaths, _receipts()])
 
 
@@ -91,7 +90,7 @@ func _continue() -> void:
 	_check(not _played.any(func(id: String) -> bool: return CH3_DONE_SCENES.has(StringName(id))), "no finished scene replays on continue (played %s)" % [_played])
 	await _enter("clinic")
 	var credits := Progression.credits
-	await _talk(&"ch3_zhi")
+	await _talk(&"ch3_zhi_round")
 	_check(Progression.credits == credits and _receipts().size() == 1, "Sister Zhi does not pay again after continue")
 	await _enter("gate_hall")
 	await _talk(&"ch3_scanner_gate")

@@ -1,20 +1,18 @@
-[gd_resource type="Resource" script_class="LevelData" load_steps=19 format=3]
+[gd_resource type="Resource" script_class="LevelData" load_steps=17 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/level_data.gd" id="1_level_data"]
 [ext_resource type="Script" path="res://data/scripts/portal_data.gd" id="2_portal_data"]
 [ext_resource type="Resource" path="res://data/props/credits_large.tres" id="3_credits_large"]
 [ext_resource type="Resource" path="res://data/props/latch_door.tres" id="4_latch_door"]
-[ext_resource type="Resource" path="res://data/npcs/ch3_register_cabinet.tres" id="5_ch3_register_cabinet"]
-[ext_resource type="Resource" path="res://data/npcs/ch3_clinic_cups.tres" id="6_ch3_clinic_cups"]
-[ext_resource type="Resource" path="res://data/npcs/ch3_deposit_drawer.tres" id="7_ch3_deposit_drawer"]
-[ext_resource type="Resource" path="res://data/npcs/ch3_reading_desk.tres" id="8_ch3_reading_desk"]
-[ext_resource type="Resource" path="res://data/npcs/ch3_public_report.tres" id="9_ch3_public_report"]
-[ext_resource type="Resource" path="res://data/npcs/ch3_nursing_board.tres" id="10_ch3_nursing_board"]
-[ext_resource type="Resource" path="res://data/npcs/ch3_zhi.tres" id="11_ch3_zhi"]
-[ext_resource type="Resource" path="res://data/props/ch3_clinic_cracked_partition.tres" id="12_ch3_clinic_cracked_partition"]
-[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="13_lighting_zone"]
-[ext_resource type="Resource" path="res://data/lighting/clinic_ward.tres" id="14_clinic_ward"]
-[ext_resource type="Resource" path="res://data/environment/themes/ch3_clinic.tres" id="15_ch3_clinic"]
+[ext_resource type="Resource" path="res://data/npcs/ch3_clinic_cups.tres" id="5_ch3_clinic_cups"]
+[ext_resource type="Resource" path="res://data/npcs/ch3_deposit_drawer.tres" id="6_ch3_deposit_drawer"]
+[ext_resource type="Resource" path="res://data/npcs/ch3_zhi_round.tres" id="7_ch3_zhi_round"]
+[ext_resource type="Resource" path="res://data/npcs/ch3_public_report.tres" id="8_ch3_public_report"]
+[ext_resource type="Resource" path="res://data/npcs/ch3_zhi.tres" id="9_ch3_zhi"]
+[ext_resource type="Resource" path="res://data/props/ch3_clinic_cracked_partition.tres" id="10_ch3_clinic_cracked_partition"]
+[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="11_lighting_zone"]
+[ext_resource type="Resource" path="res://data/lighting/clinic_ward.tres" id="12_clinic_ward"]
+[ext_resource type="Resource" path="res://data/environment/themes/ch3_clinic.tres" id="13_ch3_clinic"]
 
 [sub_resource type="Resource" id="Resource_0"]
 script = ExtResource("2_portal_data")
@@ -33,8 +31,8 @@ id = &"clinic_gate"
 target_level = "res://data/levels/ch3_gate_hall.tres"
 target_portal = &"gate_clinic"
 requires_flag = &"ch3_report_reconciled"
-locked_text = "先在閱覽桌核對三份公開資料。"
-localized_locked_text = Dictionary[String, String]({"en": "Check the three public records at the reading desk.", "ja": "閲覧机で三つの公開資料を照合しよう。"})
+locked_text = "先幫芷姐把午飯送完。"
+localized_locked_text = Dictionary[String, String]({"en": "Finish the lunch round for Sister Zhi first.", "ja": "先に芷さんの昼食配りを終わらせる。"})
 prompt = "{interact} 往門禁大廳"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Go to the Access Hall", "ja": "{interact} 入退館ホールへ"})
 width = 32
@@ -42,10 +40,10 @@ height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_2"]
-script = ExtResource("13_lighting_zone")
+script = ExtResource("11_lighting_zone")
 start_tile = 0
 blend_tiles = 12
-profile = ExtResource("14_clinic_ward")
+profile = ExtResource("12_clinic_ward")
 
 [resource]
 script = ExtResource("1_level_data")
@@ -59,21 +57,20 @@ legend = Dictionary[String, Resource]({
 "q": ExtResource("3_credits_large"),
 "ⅰ": SubResource("Resource_1"),
 "⊓": ExtResource("4_latch_door"),
-"Ⓞ": ExtResource("5_ch3_register_cabinet"),
-"Ⓩ": ExtResource("6_ch3_clinic_cups"),
-"ⓓ": ExtResource("7_ch3_deposit_drawer"),
-"ⓔ": ExtResource("8_ch3_reading_desk"),
-"ⓟ": ExtResource("9_ch3_public_report"),
-"ⓣ": ExtResource("10_ch3_nursing_board"),
-"ⓩ": ExtResource("11_ch3_zhi"),
-"▦": ExtResource("12_ch3_clinic_cracked_partition")
+"Ⓩ": ExtResource("5_ch3_clinic_cups"),
+"ⓓ": ExtResource("6_ch3_deposit_drawer"),
+"ⓔ": ExtResource("7_ch3_zhi_round"),
+"ⓟ": ExtResource("8_ch3_public_report"),
+"ⓩ": ExtResource("9_ch3_zhi"),
+"▦": ExtResource("10_ch3_clinic_cracked_partition")
 })
 hints = PackedStringArray()
 chapter = &"ch3_clearwater"
 persistent_world = true
 show_chapter_card = false
-environment = ExtResource("15_ch3_clinic")
+environment = ExtResource("13_ch3_clinic")
 layout_path = "res://data/levels/ch3_clinic_map.json"
-lighting_zones = Array[ExtResource("13_lighting_zone")]([SubResource("Resource_2")])
+lighting_zones = Array[ExtResource("11_lighting_zone")]([SubResource("Resource_2")])
+meal_round = "res://data/meal_round/clinic.json"
 story_triggers = PackedStringArray()
 death_credit_cap = 250

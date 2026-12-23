@@ -69,6 +69,7 @@ var _local_available := true
 var _fade: Tween
 ## 正在走進來（NpcData.enter_from_x）：人物離站位還有多遠（像素）；0＝已經站定。
 var _entering := 0.0
+var _stroll_x := NAN
 var _shadow: ContactShadow
 ## 提示目前是否換成「戰鬥中不能交談」（NE-432）；只用來在切換時改一次提示，互動本身每次都即時判斷。
 var _combat_prompt_shown := false
@@ -134,12 +135,14 @@ func _ready() -> void:
 	Story.scene_finished.connect(_on_story_scene_finished)
 	if data.kind == NpcData.Kind.PERSON:
 		Settings.display_changed.connect(_refresh_talk_cue)
-	if data.spawn_requires_flag != &"" or data.spawn_unless_flag != &"":
+	if data.spawn_requires_flag != &"" or data.spawn_unless_flag != &"" or data.hand_rests_flag != &"":
 		GameState.flag_changed.connect(_on_flag_changed)
 
 
 ## 出現條件的旗標由世界事件直接寫入時（例如序章訓練站）當場換位，不等劇情播完。
 func _on_flag_changed(flag: StringName, _value: Variant) -> void:
+	if flag == data.hand_rests_flag:
+		_rest_hands()
 	if flag == data.spawn_requires_flag or flag == data.spawn_unless_flag:
 		_refresh_presence()
 
@@ -201,7 +204,7 @@ func _set_reachable(reachable: bool) -> void:
 func _start_entering() -> void:
 	_set_reachable(false)
 	_entering = data.enter_from_x
-	for rest in data.hand_rests:
+	for rest in _rests():
 		_actor.set_hand_target({"hand": rest.hand, "release": true, "time": 0.2})
 	_actor.set_loop(&"")
 	_actor.set_pose(&"walk")
@@ -234,6 +237,26 @@ func _place_figure(x: float) -> void:
 	_actor.position.x = x
 	if _shadow != null:
 		_shadow.position.x = x
+
+
+## 走到另一個位置再停下來（陪玩家走一段路的人）；走路時不能搭話。
+func stroll_to(x: float) -> void:
+	if _actor == null or _actor.rig == null or not _present or is_entering() or absf(x - global_position.x) < 2.0:
+		return
+	if is_nan(_stroll_x):
+		_set_reachable(false)
+		_actor.set_loop(&"")
+		_actor.set_pose(&"walk")
+	_stroll_x = x
+	_actor.face(1 if x > global_position.x else -1)
+
+
+func _step_stroll(delta: float) -> void:
+	global_position.x = move_toward(global_position.x, _stroll_x, ENTER_SPEED * 1.5 * delta)
+	if is_equal_approx(global_position.x, _stroll_x):
+		_stroll_x = NAN
+		_finish_entering()
+		_set_reachable(true)
 
 
 func is_entering() -> bool:
@@ -295,12 +318,17 @@ func _build_visual() -> void:
 		EventBus.world_noise.connect(_on_world_noise)
 
 
+## 現在手上該有什麼（還沒拿到就是空的）。
+func _rests() -> Array[NpcHandRest]:
+	return data.current_rests(GameState.has_flag)
+
+
 ## 把手放到資料指定的位置，手上的東西掛在同一點、畫在手的正後面（NpcHandRest）。
 func _rest_hands() -> void:
-	if data.hand_rests.is_empty() or _actor.rig == null:
+	if _rests().is_empty() or _actor.rig == null:
 		return
 	_actor.set_idle_actions(false, true)  # 手有事的人不做撥頭髮、揉脖子這類小動作
-	for rest in data.hand_rests:
+	for rest in _rests():
 		if not _actor.set_hand_target(rest.reach_step()):
 			push_error("[NpcActor] %s 格 %s 的 %s 手放不到 %s，改用原本的站姿。" % [data.id, cell, rest.hand, rest.at])
 			continue
@@ -332,6 +360,9 @@ func _physics_process(delta: float) -> void:
 	_refresh_combat_prompt()
 	if _entering != 0.0:
 		_step_entering(delta)
+		return
+	if not is_nan(_stroll_x):
+		_step_stroll(delta)
 		return
 	if _actor != null and data.kind == NpcData.Kind.PERSON:
 		_actor.set_listening(_player_in_range and not _talking and not is_silent() and (awareness == null or not awareness.is_cowering()))
@@ -377,7 +408,7 @@ func _on_world_noise(world_position: Vector2, loudness: float) -> void:
 
 
 func _face_player() -> void:
-	if _actor == null or data.kind != NpcData.Kind.PERSON or not data.hand_rests.is_empty():
+	if _actor == null or data.kind != NpcData.Kind.PERSON or not _rests().is_empty():
 		return  # 手扶著扶手、撐著傘的人不轉身：手的位置不跟著翻，轉過去手臂會反折到背後（NE-570）
 	var player := get_tree().get_first_node_in_group(&"player") as Node2D
 	if player != null and absf(player.global_position.x - global_position.x) > 4.0:
@@ -398,7 +429,7 @@ func preview_available() -> bool:
 
 func _prompt_available() -> bool:
 	return _present and _player_in_range and not _talking and not is_silent() and is_instance_valid(_prompt_player) and not _prompt_player.is_dead() \
-			and _prompt_player.state != Player.State.MOUNTED and not _prompt_player.is_on_phone()
+			and _prompt_player.state != Player.State.MOUNTED and not _prompt_player.is_on_phone() and not _prompt_player.pushing_cart
 
 
 ## 玩家主動按互動鍵能不能開始對話。戰鬥中不行，而且不佔用互動鍵：旁邊的拾取物與門照常可用。

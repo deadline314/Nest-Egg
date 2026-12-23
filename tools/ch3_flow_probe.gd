@@ -45,7 +45,7 @@ func _run() -> void:
 	action_shot_prefix = "ST-21"
 	_shots = {
 		"ch3_t_c00_choice:choice": "ST-21-c00-breakfast", "ch3_t_c02_wheel:choice": "ST-21-c02-wheel",
-		"ch3_t_c04_counter": "ST-21-c04-zhi", "ch3_t_c08_population:choice": "ST-21-c08-reconcile",
+		"ch3_t_c04_counter": "ST-21-c04-zhi",
 		"ch3_t_c10_scan": "ST-21-c10-gatekeeper", "ch3_t_c12_aftercare": "ST-21-c12-aftercare",
 		"ch3_t_c15_welcome:choice": "ST-21-c15-lin", "ch3_t_c16_propose:choice": "ST-21-c16-proposal",
 		"ch3_t_c18_box": "ST-21-c18-wide", "ch3_t_c19_watch": "ST-21-c19-glass", "ch3_t_c20_trade": "ST-21-c20-trade",
@@ -113,22 +113,18 @@ func _play_chapter() -> void:
 	await _talk(&"ch3_zhi", ["disease"] if _full() else ["go"])
 	_check(GameState.has_flag(&"ch3_clinic_access") and StoryItems.holds(&"ch3_review_slip") and StoryItems.holds(&"ch2_clinic_index"),
 			"showing the index gives the review number and keeps the index")
-	await _talk(&"ch3_reading_desk")
-	_check(not GameState.has_flag(&"ch3_report_reconciled"), "the desk names the missing paper first")
-	await _talk(&"ch3_public_report", ["save"])
-	await _talk(&"ch3_nursing_board", ["twentytwo", "eleven"] if _full() else ["eleven"])
-	await _talk(&"ch3_register_cabinet", ["ask", "save"] if _full() else ["save"])
-	_check(GameState.has_flag(&"ch3_public_report_taken") and GameState.has_flag(&"ch3_nursing_roster_taken") and GameState.has_flag(&"ch3_followup_register_taken"),
-			"the three public papers are saved in any order, a wrong count only costs a retry")
+	await _talk(&"ch3_public_report")
+	_check(GameState.has_flag(&"ch3_public_report_taken") and not GameState.has_flag(&"ch3_report_reconciled"), "the public report is only something to read")
 	if _full():
 		await _talk(&"ch3_deposit_drawer", ["play", "lend"])
 		_check(GameState.has_flag(&"sq7_ahan_recording_held") and StoryItems.holds(&"ch3_ahan_tape"), "Ahan's tape is lent with its slip")
 	var before := Progression.credits
-	var answers := ["ninetytwo", "hundred", "three", "eleven", "cured", "tracked"] if _full() else ["hundred", "eleven", "tracked"]
-	await _talk(&"ch3_reading_desk", answers)
+	GameState.set_flag(MealRound.AWAKE)
+	GameState.set_flag(MealRound.SERVED)  # 送飯那一趟由 MealRoundSuite 走
+	await _talk(&"ch3_zhi_round")
 	_check(GameState.has_flag(&"ch3_report_reconciled") and Progression.credits == before + 180 and StoryItems.holds(&"ch3_mezz_pass"),
-			"three confirmed facts file the objection, pay 180 once and give the mezzanine pass")
-	await _talk(&"ch3_zhi")
+			"the finished lunch round files the objection, pays 180 once and gives the mezzanine pass")
+	await _talk(&"ch3_zhi_round")
 	_check(Progression.credits == before + 180, "talking to Sister Zhi again pays nothing more")
 	# C10～C12 門禁大廳：登場、停機（戰鬥組的機關頻道）、扶守門人坐回櫃檯。
 	await _enter("gate_hall")

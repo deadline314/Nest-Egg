@@ -1,0 +1,7 @@
+{
+ "prompt": "This is an RGBA image with transparency. Anime cel-shaded illustration in the style of Studio Trigger's Cyberpunk Edgerunners: flat muted colors, bold clean black outlines, hard-edged two-tone shading. A big round stainless steel kitchen stockpot without a lid, seen from the side and a little from above so the open mouth shows as a wide oval, two side handles, dented and scrubbed steel, the inside empty and dark grey. A single object on its own, centred, filling about four fifths of the frame, no text, no letters, no numbers, no logo. The image has alpha channel and the background is transparent.",
+ "w": 1024,
+ "h": 1024,
+ "steps": 30,
+ "seed": 8802
+}

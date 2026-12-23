@@ -404,6 +404,7 @@ func _build_entry() -> void:
 		return
 	_spawn_traversal_trial()
 	_spawn_lamp_search()
+	_spawn_meal_round()
 	NamedWatch.attach(self)
 	await _entry_checkpoint()
 
@@ -1583,6 +1584,17 @@ func _spawn_lamp_search() -> void:
 		search.free()
 		return
 	add_child(search)
+
+
+func _spawn_meal_round() -> void:
+	if data.meal_round.is_empty():
+		return
+	var round := MealRound.new()
+	round.name = "MealRound"
+	if not round.configure(data.meal_round, player, data.chapter == MealRound.CHAPTER):
+		round.free()
+		return
+	add_child(round)
 
 
 func _spawn_traversal_trial() -> void:

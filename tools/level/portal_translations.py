@@ -160,7 +160,7 @@ LOCKS = {
     "先在作業桌對完三張卸貨單。": ("Match the three unloading slips at the work table first.", "先に作業台で3枚の荷下ろし票を照合する。"),
     "盤還在保險箱裡，拿了再走上層通道。": ("The disk is still in the safe. Take it, then use the upper passage.", "ディスクはまだ金庫の中。取ってから上の通路へ。"),
     "辦公內門需要職員證，迴廊只到等候臺。": ("The inner office needs a staff pass. The corridor only reaches the waiting desk.", "オフィスの内扉には職員証が必要。回廊は待合台まで。"),
-    "先在閱覽桌核對三份公開資料。": ("Check the three public records at the reading desk.", "閲覧机で三つの公開資料を照合しよう。"),
+    "先幫芷姐把午飯送完。": ("Finish the lunch round for Sister Zhi first.", "先に芷さんの昼食配りを終わらせる。"),
     "門禁工作架還擋著邊緣電梯，先讓守門人停下來。": ("Stop the Gatekeeper to open the edge lift.", "門番を止めると縁のエレベーターが開く。"),
 }
 
