@@ -1110,6 +1110,11 @@ func _bubble_request_available(id: StringName, request: int) -> bool:
 	return scene_available(id)
 
 
+## 地圖上還有字幕在顯示或排隊。
+func bubbles_showing() -> bool:
+	return is_instance_valid(_bubble_host) and _bubble_host.is_busy()
+
+
 func _refresh_bubble_admission() -> void:
 	if is_instance_valid(_bubble_host) and not _bubble_host.is_queued_for_deletion() and _bubble_host.is_busy():
 		_bubble_host.cancel_unavailable(_bubble_request_available)

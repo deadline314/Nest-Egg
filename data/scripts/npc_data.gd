@@ -50,6 +50,8 @@ const MAX_OFFSET := 8.0
 @export var hand_rests: Array[NpcHandRest] = []
 ## 拿到之後手上才有東西（例如老賈的午飯，NE-588）；空白＝一直都有。拿著的時候不轉身。
 @export var hand_rests_flag: StringName = &""
+## 手上有東西時改做的循環（例如低頭看碗）；空白＝照 loop。
+@export var hand_rests_loop: StringName = &""
 ## 登場前先讓待機動作走幾秒：站在一起的人才不會同一個拍子。
 @export var start_phase := 0.0
 ## 站位微調（像素，半格以內）：人與人的間距不必是整格。
@@ -68,6 +70,10 @@ const MAX_OFFSET := 8.0
 ## 現在手上該有什麼（還沒拿到就是空的）。
 func current_rests(has_flag: Callable) -> Array[NpcHandRest]:
 	return hand_rests if hand_rests_flag == &"" or has_flag.call(hand_rests_flag) else ([] as Array[NpcHandRest])
+
+
+func current_loop(has_flag: Callable) -> StringName:
+	return hand_rests_loop if hand_rests_loop != &"" and not current_rests(has_flag).is_empty() else loop
 
 
 ## 依劇情旗標決定現在是否在地圖上；flag_reader 預設讀本輪旗標。
@@ -138,8 +144,9 @@ func validate() -> PackedStringArray:
 		problems.append("人物 %s 的面向必須是 -1 或 1" % id)
 	if not CutsceneActor.POSES.has(String(pose)):
 		problems.append("人物 %s 的站姿「%s」不存在" % [id, pose])
-	if loop != &"" and not NpcAnimator.loop_names().has(String(loop)):
-		problems.append("人物 %s 的工作循環「%s」不存在（art/rigs/npc_animations.json 的 loops）" % [id, loop])
+	for named: StringName in [loop, hand_rests_loop]:
+		if named != &"" and not NpcAnimator.loop_names().has(String(named)):
+			problems.append("人物 %s 的工作循環「%s」不存在（art/rigs/npc_animations.json 的 loops）" % [id, named])
 	if loop_scale <= 0.0 or loop_scale > 3.0:
 		problems.append("人物 %s 的 loop_scale 必須在 0~3 之間" % id)
 	if start_phase < 0.0 or start_phase > CutsceneActor.MAX_PHASE:

@@ -1925,6 +1925,7 @@
   "art/minigames/appraisal/stamp.png": {"sha": "52204b050c97294c", "verdict": "none", "read": "whole"},
   "art/minigames/appraisal/watch.png": {"sha": "5fc34476176eaf48", "verdict": "none", "read": "whole"},
   "art/minigames/meal_round/bowl.png": {"sha": "c5e6a8573c8c8ad1", "verdict": "none", "read": "whole"},
+  "art/minigames/meal_round/bowl_full.png": {"sha": "944ec3a4981547ed", "verdict": "none", "read": "whole"},
   "art/minigames/meal_round/hands_iv.png": {"sha": "4b8421e24dbc1729", "verdict": "none", "read": "whole"},
   "art/minigames/meal_round/hands_old.png": {"sha": "244e39b2fdfb753f", "verdict": "none", "read": "whole"},
   "art/minigames/meal_round/hands_young.png": {"sha": "17b00802d3008b67", "verdict": "none", "read": "whole"},

@@ -11,6 +11,7 @@ func run() -> void:
 	await _test_greedy_round()
 	await _test_careful_round()
 	await _test_old_saves()
+	await _test_gatekeeper_takes_the_bowl()
 
 
 func _test_data() -> void:
@@ -100,6 +101,24 @@ func _test_greedy_round() -> void:
 	_stand_at(level, meal, 3)
 	await frames(120)
 	check(_lit(meal) == 4 and meal._window_prompt(3) == meal._text("scrape"), "a fourth lamp is on and the pot is empty")
+	# 芷姐跟在後面：不能搭話時頭上沒有泡泡，停在送過的窗旁輪流做三件事，伸手的都真的碰到。
+	var chores := {}
+	var bubble := false
+	var worst := 0.0
+	for i in 1500:
+		await frames(1)
+		bubble = bubble or meal._nurse._marks_visible()
+		if meal._chore == &"" or meal._chore_time < 1.0:
+			continue
+		chores[meal._chore] = true
+		if meal._chore != &"pot":
+			var want: Vector2 = meal._chore_window.bowl_mouth() + MealRound.HANDED_AT if meal._chore == &"hand" else meal._chore_window.global_position
+			worst = maxf(worst, meal._nurse._actor.hand_contact_global(&"front").distance_to(want))
+		if chores.size() == MealRound.CHORES.size():
+			break
+	check(chores.size() == MealRound.CHORES.size(), "Sister Zhi hands the bowl, leans on the sill and looks at the pot %s" % [chores.keys()])
+	check(worst < 8.0, "her hand is on what she works at (%.1f)" % worst)
+	check(not bubble, "no talk bubble hangs over her while Rin's hands are on the cart")
 	# 回頭勻：婆婆自己推出來兩勺，貼膠布的人不給。
 	_stand_at(level, meal, 0)
 	await frames(10)
@@ -147,6 +166,30 @@ func _test_careful_round() -> void:
 	await frames(60)
 	check(GameState.has_flag(MealRound.SERVED) and not GameState.has_flag(MealRound.SHARED), "small bowls reach everyone from one pot")
 	check(GameState.get_flag(MealRound.FULLEST) == "none", "nobody's bowl was too full")
+	await end_level(level)
+
+
+## 老賈先轉頭跟左邊的凜說話，拿到碗以後轉回桌前捧起來：上身不折到桌上，兩手都在碗邊。
+func _test_gatekeeper_takes_the_bowl() -> void:
+	_begin()
+	for name in [&"ch3_janus_disabled", &"ch3_janus_aftercare_done"]:
+		GameState.set_flag(name)
+	var data := (load("res://data/levels/ch3_gate_hall.tres") as LevelData).duplicate() as LevelData
+	data.intro_scene = &""
+	var level := await spawn_level(data)
+	var found := runner.get_tree().get_nodes_in_group(NpcActor.GROUP).filter(func(node: Node) -> bool: return node is NpcActor and (node as NpcActor).data != null and (node as NpcActor).data.id == &"ch3_gatekeeper")
+	var jia := found[0] as NpcActor
+	level.player.global_position = jia.global_position + Vector2(-24.0, 0.0)
+	await frames(60)
+	check(jia._actor.facing == -1, "he turns to Rin while his hands are empty")
+	GameState.set_flag(&"ch3_jia_fed")
+	await frames(130)
+	var bowl := jia._actor.get_node("Held_front") as Node2D
+	check(jia._actor.facing == jia.data.facing, "with the bowl he faces the desk again")
+	for hand: StringName in [&"front", &"back"]:
+		check(jia._actor.rig.bone(&"hand_" + hand).global_position.distance_to(bowl.global_position) < 4.0, "his %s hand is on the bowl" % hand)
+	var head := jia._actor.rig.bone(&"head").global_position - jia.global_position
+	check(head.y < -33.0 and absf(head.x) < 5.0, "he sits upright over the bowl %s" % head)
 	await end_level(level)
 
 

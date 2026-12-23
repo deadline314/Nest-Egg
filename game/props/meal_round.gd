@@ -28,8 +28,15 @@ const CART_TOP := 10.29
 ## 扶把手與伸手到窗裡時，上身最多往前傾多少（弧度）。
 const LEAN := 0.25
 const LEAN_FAR := 0.45
+## 芷姐輪流做的事（每件幾秒，中間停一下）與她站在窗的左邊多遠。
+const CHORES: Array[StringName] = [&"hand", &"sill", &"pot"]
+const CHORE_SECONDS := 3.2
+const CHORE_REST := 0.7
+const NURSE_AT := 15.0
+## 遞碗時手扶在碗的哪裡（從碗口算）。
+const HANDED_AT := Vector2(-6.5, 3.0)
 const POT_SIZE := Vector2(17.0, 13.0)
-const PORRIDGE := Color("e9ddc2")
+const PORRIDGE := Color("c4b48c")
 const STEEL := Color("9aa3ad")
 
 var player: Player
@@ -50,6 +57,10 @@ var _back := false
 var _wait := 0.0
 var _camera: LevelCamera
 var _nurse: NpcActor
+var _chore := &""
+var _chore_next := 0
+var _chore_time := 0.0
+var _chore_window: MealWindow
 var _grip: LampSearch.Spot
 var _pot_layer: Node2D
 var _ladle: Node2D
@@ -245,7 +256,7 @@ func let_go() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	_wake()
+	_wake(delta)
 	if held:
 		if not _can_act() or not player.is_on_floor() or player.global_position.x < float(_spec["cart"]["from"]) - 12.0 or player.state == Player.State.DASH:
 			let_go()
@@ -257,7 +268,7 @@ func _physics_process(delta: float) -> void:
 	_place_cart()
 
 
-func _wake() -> void:
+func _wake(delta: float) -> void:
 	if not _playable or GameState.has_flag(DONE) or not GameState.has_flag(STARTED):
 		return
 	if not GameState.has_flag(AWAKE):
@@ -270,9 +281,79 @@ func _wake() -> void:
 				_nurse = node as NpcActor
 				_open_corridor()
 		return
-	# 芷姐跟在後面走，停下來時站在凜背後兩步，不擋推車。
-	if held and absf(player.global_position.x - _nurse.global_position.x) > float(_spec["nurse"]["leash"]):
-		_nurse.stroll_to(player.global_position.x - float(_spec["nurse"]["behind"]))
+	_help(delta)
+
+
+# ---------------------------------------------------------------------------
+# 芷姐
+# ---------------------------------------------------------------------------
+
+## 凜背後最近一扇有人的窗；沒有就是 null。
+func _nurse_window() -> MealWindow:
+	var found: MealWindow = null
+	for window in windows:
+		var behind := player.global_position.x - window.position.x
+		if window.taken and window.is_ready() and not window.is_empty_room() and behind >= 30.0 and behind <= 130.0:
+			found = window
+	return found
+
+
+## 芷姐跟在後面，停在凜剛送過的那一扇：把碗遞進去、撐著窗台看裡面的人、抬頭看鍋還剩多少，三件輪流做。
+func _help(delta: float) -> void:
+	var window := _nurse_window() if held else null
+	var spot := window.position.x - NURSE_AT if window != null else player.global_position.x - float(_spec["nurse"]["behind"])
+	var apart := absf(player.global_position.x - _nurse.global_position.x)
+	var away := apart > float(_spec["nurse"]["leash"]) or apart < 20.0 or (window != null and absf(spot - _nurse.global_position.x) > 2.0 and _chore == &"")
+	if held and away and not _nurse.is_strolling():
+		_end_chore()
+		_nurse.stroll_to(spot)
+	if not held or _nurse.is_strolling():
+		_end_chore()
+		return
+	_chore_time += delta
+	if _chore == &"":
+		if _chore_time >= CHORE_REST:
+			_begin_chore(window)
+	elif _chore_time >= CHORE_SECONDS:
+		_end_chore()
+	elif _chore == &"hand":
+		# 先捧出來一點，再推進去；手一直扶著碗邊
+		_chore_window.handed = 1.4 * smoothstep(0.4, 1.0, _chore_time) - 3.0 * smoothstep(1.3, 2.2, _chore_time)
+		if _chore_time > 0.4:
+			_nurse_hand(&"front", _chore_window.bowl_mouth() + HANDED_AT, -0.2, 0.0)
+
+
+func _begin_chore(window: MealWindow) -> void:
+	_chore = CHORES[_chore_next] if window != null else &"pot"
+	if window != null:
+		_chore_next = (_chore_next + 1) % CHORES.size()
+	_chore_time = 0.0
+	_chore_window = window
+	match _chore:
+		&"hand":
+			_nurse.act(&"", &"look_down")
+			_nurse_hand(&"front", window.bowl_mouth() + HANDED_AT, -0.2, 0.4)
+		&"sill":
+			_nurse.act(&"", &"look_down")
+			_nurse_hand(&"front", window.global_position + Vector2(-6.5, 0.6), 0.1, 0.45)
+			_nurse_hand(&"back", window.global_position + Vector2(-3.0, -0.4), 0.1, 0.45)
+		&"pot":
+			_nurse.act(&"chin_up")
+
+
+func _nurse_hand(hand: StringName, at: Vector2, angle: float, time: float) -> void:
+	var to := at - _nurse.global_position
+	_nurse.reach({"hand": String(hand), "space": "actor", "to": [to.x, to.y], "angle": angle, "time": time})
+
+
+func _end_chore() -> void:
+	if _chore == &"":
+		return
+	_nurse.act(&"")
+	for hand in ["front", "back"]:
+		_nurse.reach({"hand": hand, "release": true, "time": 0.35})
+	_chore = &""
+	_chore_time = 0.0
 
 
 ## 芷姐先進了走廊，門閂是她拉開的：凜不必再從上面翻過去。

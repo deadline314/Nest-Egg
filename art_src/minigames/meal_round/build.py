@@ -72,6 +72,23 @@ def part(name: str, width: int) -> Image.Image:
     return Image.fromarray((np.dstack([(small[..., :3] / alpha).clip(0, 1), small[..., 3]]) * 255).round().astype(np.uint8))
 
 
+def bowl_full(bowl: Image.Image) -> Image.Image:
+    """捧在手上的那一碗：碗口盛滿粥，再把碗口壓扁成平視的角度（窗台上的碗是從上往下看）。"""
+    k = 4
+    full = Image.new("RGBA", (bowl.width * k, bowl.height * k), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(full)
+    cx, cy, rx, ry = 47.7 * k, 27.8 * k, 39.5 * k, 21.0 * k
+    draw.ellipse((cx - rx, cy - ry, cx + rx, cy + ry), fill=(112, 100, 80, 255))      # 碗壁在粥面上的影子
+    draw.ellipse((cx - rx + 5 * k, cy - ry + 6 * k, cx + rx - 5 * k, cy + ry - k), fill=(186, 170, 134, 255))
+    draw.arc((cx - rx * 0.6, cy - ry * 0.2, cx + rx * 0.6, cy + ry * 0.8), 200, 290, fill=(214, 203, 174, 255), width=2 * k)
+    image = Image.alpha_composite(bowl, full.resize(bowl.size, Image.LANCZOS))
+    rim = 53
+    out = Image.new("RGBA", (bowl.width, 24 + bowl.height - rim), (0, 0, 0, 0))
+    out.paste(image.crop((0, 0, bowl.width, rim)).resize((bowl.width, 24), Image.LANCZOS), (0, 0))
+    out.paste(image.crop((0, rim, bowl.width, bowl.height)), (0, 24))
+    return out
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     images = {"trolley": trolley()}
@@ -82,6 +99,7 @@ def main() -> None:
                 images[name] = Image.merge("RGBA", [band.point(lambda v: int(v * 0.82)) if k < 3 else band for k, band in enumerate(images[name].split())])
         else:
             print("missing", name)
+    images["bowl_full"] = bowl_full(images["bowl"])
     for name, image in images.items():
         image.save(OUT / f"{name}.png")
         print(name, image.size)

@@ -83,7 +83,7 @@ NPCS = {
     'ch3_zhi': dict(name='芷姐', speaker='zhi', rig='zhi', loop='read_note', facing=-1, prompt='{interact} 和芷姐說話',
                     talks=[('ch3_dispatch_zhi', 0)], spawn_unless_flag='ch3_meal_cart'),
     # 送午飯時陪凜走工作廊（NE-588）：凜走近門邊、看不到櫃檯時才換過來，送完也留在走廊。
-    'ch3_zhi_round': dict(name='芷姐', speaker='zhi', rig='zhi', loop='read_note', facing=1, prompt='{interact} 和芷姐說話',
+    'ch3_zhi_round': dict(name='芷姐', speaker='zhi', rig='zhi', loop='glance', facing=1, prompt='{interact} 和芷姐說話',
                           talks=[('ch3_dispatch_zhi', 0)], spawn_requires_flag='ch3_meal_cart'),
     'ch3_public_report': dict(name='公開報表', speaker='label', kind=O, prompt='{interact} 翻閱桌上的公開報表', talks=[('ch3_dispatch_report', 0)]),
     'ch3_lunch_plate': dict(name='桌上的飯菜', speaker='label', kind=O, prompt='{interact} 看桌上的飯菜', talks=[('ch3_dispatch_lunch_plate', 0)]),
@@ -94,8 +94,8 @@ NPCS = {
                            talks=[('ch3_dispatch_gatekeeper', 0)], spawn_requires_flag='ch3_janus_disabled',
                            # 凜把芷姐留的那碗粥放到他手上之後，他一直捧著（NE-588）。
                            hand_rests_flag='ch3_jia_fed', hand_rests=[
-                               dict(hand='front', at=[13, -23.5], angle=0.5, texture='res://art/minigames/meal_round/bowl.png', grip=[34, 60], texture_scale=0.09),
-                               dict(hand='back', at=[8, -18], angle=0.4)]),
+                               dict(hand='front', at=[8.2, -27.5], angle=-0.25, texture='res://art/minigames/meal_round/bowl_full.png', grip=[34, 36], texture_scale=0.074),
+                               dict(hand='back', at=[10.2, -28], angle=-0.5)], hand_rests_loop='look_down'),
     'ch3_light_spot': dict(name='地上的光斑', speaker='label', kind=O, prompt='{interact} 停在光裡', talks=[('ch3_dispatch_light', 0)]),
     'ch3_telescope': dict(name='觀景框', speaker='label', kind=O, prompt='{interact} 從觀景框看遠處', talks=[('ch3_dispatch_telescope', 0)]),
     'ch3_lin': dict(name='林小姐', speaker='lin', rig='lin', loop='read_note', facing=-1, prompt='{interact} 和林小姐說話',

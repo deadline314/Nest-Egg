@@ -31,6 +31,8 @@ var taken := false
 ## 不肯勻的人把碗往回收過一次，之後不再問。
 var keeps := false
 var amount := 0.0
+## 芷姐把這一碗往裡推：正的是她捧出來一點，負的是推進去。
+var handed := 0.0
 
 var _goal := 0
 var _open := 0.0
@@ -170,7 +172,7 @@ func _show() -> void:
 	var ease_out := smoothstep(0.0, 1.0, _out)
 	var pulled := (1.6 if taken else 0.0) + _shake * 2.2
 	var sway := sin(_time * 1.3 + position.x) * 0.25
-	_hands.position = Vector2(sin(_shake * 18.0) * _shake * 0.9, -_hands_size().y * 0.5 + 1.2 + sway - (1.0 - ease_out) * 7.0 - pulled + _reach * 0.7)
+	_hands.position = Vector2(sin(_shake * 18.0) * _shake * 0.9, -_hands_size().y * 0.5 + 1.2 + sway - (1.0 - ease_out) * 7.0 - pulled + _reach * 0.7 + handed)
 	_hands.modulate = Color(0.12, 0.13, 0.17).lerp(Color.WHITE, ease_out * (0.86 if taken else 1.0))
 	queue_redraw()
 	_front.queue_redraw()

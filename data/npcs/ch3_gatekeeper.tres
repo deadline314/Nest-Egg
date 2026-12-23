@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://data/scripts/npc_data.gd" id="1_npc_data"]
 [ext_resource type="Script" path="res://data/scripts/npc_talk.gd" id="2_npc_talk"]
 [ext_resource type="Script" path="res://data/scripts/npc_hand_rest.gd" id="3_npc_hand_rest"]
-[ext_resource type="Texture2D" path="res://art/minigames/meal_round/bowl.png" id="4_bowl"]
+[ext_resource type="Texture2D" path="res://art/minigames/meal_round/bowl_full.png" id="4_bowl_full"]
 
 [sub_resource type="Resource" id="Resource_0"]
 script = ExtResource("2_npc_talk")
@@ -12,17 +12,17 @@ scene = &"ch3_dispatch_gatekeeper"
 [sub_resource type="Resource" id="Resource_1"]
 script = ExtResource("3_npc_hand_rest")
 hand = &"front"
-at = Vector2(13, -23.5)
-angle = 0.5
-texture = ExtResource("4_bowl")
-grip = Vector2(34, 60)
-texture_scale = 0.09
+at = Vector2(8.2, -27.5)
+angle = -0.25
+texture = ExtResource("4_bowl_full")
+grip = Vector2(34, 36)
+texture_scale = 0.074
 
 [sub_resource type="Resource" id="Resource_2"]
 script = ExtResource("3_npc_hand_rest")
 hand = &"back"
-at = Vector2(8, -18)
-angle = 0.4
+at = Vector2(10.2, -28)
+angle = -0.5
 
 [resource]
 script = ExtResource("1_npc_data")
@@ -41,3 +41,4 @@ localized_prompts = Dictionary[String, String]({"en": "{interact} Check the Gate
 talks = Array[ExtResource("2_npc_talk")]([SubResource("Resource_0")])
 hand_rests = Array[ExtResource("3_npc_hand_rest")]([SubResource("Resource_1"), SubResource("Resource_2")])
 hand_rests_flag = &"ch3_jia_fed"
+hand_rests_loop = &"look_down"

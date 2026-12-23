@@ -18,6 +18,8 @@ const BUBBLE_POS := Vector2(0, -48)
 const PRESENCE_FADE := 0.6
 ## 走進來的速度（像素／秒）：上了年紀的人慢慢走。
 const ENTER_SPEED := 44.0
+## 捧起來以前，東西擺在桌上的哪裡（從捧著的位置算）。
+const ON_TABLE := Vector2(4.0, 2.4)
 ## 泡泡底邊離頭頂、提示文字底邊離泡泡頂的距離。
 const BUBBLE_GAP := 4.0
 const LABEL_GAP := 4.0
@@ -142,7 +144,7 @@ func _ready() -> void:
 ## 出現條件的旗標由世界事件直接寫入時（例如序章訓練站）當場換位，不等劇情播完。
 func _on_flag_changed(flag: StringName, _value: Variant) -> void:
 	if flag == data.hand_rests_flag:
-		_rest_hands()
+		_take_up()
 	if flag == data.spawn_requires_flag or flag == data.spawn_unless_flag:
 		_refresh_presence()
 
@@ -228,7 +230,7 @@ func _finish_entering() -> void:
 		return
 	_place_figure(0.0)
 	_actor.set_pose(data.current_pose(GameState.has_flag))
-	_actor.set_loop(data.loop, data.loop_scale)
+	_actor.set_loop(data.current_loop(GameState.has_flag), data.loop_scale)
 	_actor.face(data.facing)
 	_rest_hands()
 
@@ -248,6 +250,7 @@ func stroll_to(x: float) -> void:
 		_actor.set_loop(&"")
 		_actor.set_pose(&"walk")
 	_stroll_x = x
+	queue_redraw()
 	_actor.face(1 if x > global_position.x else -1)
 
 
@@ -257,6 +260,26 @@ func _step_stroll(delta: float) -> void:
 		_stroll_x = NAN
 		_finish_entering()
 		_set_reachable(true)
+		queue_redraw()
+
+
+## 手邊的事（NE-588 芷姐幫忙送飯）：伸手扶住東西，或換一個循環、做一個手勢；都空白＝回到平常。
+func reach(step: Dictionary) -> bool:
+	return _actor != null and _actor.set_hand_target(step)
+
+
+func act(gesture: StringName, loop: StringName = &"") -> void:
+	if _actor == null:
+		return
+	_actor.set_loop(loop if loop != &"" or gesture != &"" else data.current_loop(GameState.has_flag), data.loop_scale)
+	if gesture == &"":
+		_actor.release_gesture()
+	else:
+		_actor.play_gesture(gesture, true)
+
+
+func is_strolling() -> bool:
+	return not is_nan(_stroll_x)
 
 
 func is_entering() -> bool:
@@ -309,7 +332,7 @@ func _build_visual() -> void:
 	if _actor.rig != null:
 		_actor.rig.use_level_lighting = true
 	_actor.set_pose(data.current_pose(GameState.has_flag))
-	_actor.set_loop(data.loop, data.loop_scale)
+	_actor.set_loop(data.current_loop(GameState.has_flag), data.loop_scale)
 	_actor.face(data.facing)
 	_rest_hands()
 	_actor.warm_up(data.start_phase)
@@ -323,16 +346,35 @@ func _rests() -> Array[NpcHandRest]:
 	return data.current_rests(GameState.has_flag)
 
 
-## 把手放到資料指定的位置，手上的東西掛在同一點、畫在手的正後面（NpcHandRest）。
-func _rest_hands() -> void:
+## 在玩家眼前拿到東西：東西先擺在面前的桌上，轉回自己的方向、伸手捧起來。
+func _take_up() -> void:
+	if _actor == null or _actor.rig == null or _entering != 0.0 or is_strolling() or _rests().is_empty():
+		return
+	_actor.face(data.facing)  # 剛才可能正轉頭跟主角說話；手的位置不跟著面向翻
+	_actor.set_loop(data.current_loop(GameState.has_flag), data.loop_scale)
+	_rest_hands(0.0, 0.45)
+	var lift := create_tween()
+	lift.tween_interval(0.9)
+	lift.tween_method(_rest_hands, 0.0, 1.0, 0.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+
+## 把手放到資料指定的位置，手上的東西掛在同一點、畫在手的正後面（NpcHandRest）。lifted 是從桌上捧起來多少。
+func _rest_hands(lifted := 1.0, time := 0.0) -> void:
 	if _rests().is_empty() or _actor.rig == null:
 		return
 	_actor.set_idle_actions(false, true)  # 手有事的人不做撥頭髮、揉脖子這類小動作
 	for rest in _rests():
-		if not _actor.set_hand_target(rest.reach_step()):
+		var at := rest.at + ON_TABLE * (1.0 - lifted)
+		var step := rest.reach_step()
+		step["to"] = [at.x, at.y]
+		step["time"] = time
+		if not _actor.set_hand_target(step):
 			push_error("[NpcActor] %s 格 %s 的 %s 手放不到 %s，改用原本的站姿。" % [data.id, cell, rest.hand, rest.at])
 			continue
-		if rest.texture == null or _actor.has_node("Held_%s" % rest.hand):
+		if rest.texture == null:
+			continue
+		if _actor.has_node("Held_%s" % rest.hand):
+			(_actor.get_node("Held_%s" % rest.hand) as Node2D).position = at
 			continue
 		var held := Sprite2D.new()
 		held.name = "Held_%s" % rest.hand
@@ -342,7 +384,7 @@ func _rest_hands() -> void:
 		held.centered = false
 		held.offset = -rest.grip
 		held.scale = Vector2.ONE * rest.texture_scale
-		held.position = rest.at
+		held.position = at
 		held.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 		held.z_index = _actor.rig.hand_draw_z(rest.hand) - 1
 		_actor.add_child(held)
@@ -373,7 +415,7 @@ func _physics_process(delta: float) -> void:
 		var look := awareness.look_direction()
 		if data.pause_work_near_player:
 			var working := not _player_in_range and not _talking and look == 0 and not awareness.is_cowering()
-			_actor.set_loop(data.loop if working else &"", data.loop_scale)
+			_actor.set_loop(data.current_loop(GameState.has_flag) if working else &"", data.loop_scale)
 			if working and _actor.facing != data.facing:
 				_actor.face(data.facing)
 		if data.bystander:
@@ -646,15 +688,18 @@ var _marks_shown := true
 
 
 ## 頭上的記號只在主角走近時畫、戰鬥中不畫（精簡模式，NE-510）：遠處的泡泡與菱形只是雜訊，走近才需要知道能互動。
+## 人正在走、主角推著車騰不出手、或地圖上的字幕還在說話時也不畫。
 func _marks_visible() -> bool:
-	if _entering != 0.0:
+	if _entering != 0.0 or is_strolling() or (data.kind == NpcData.Kind.PERSON and Story.bubbles_showing()):
+		return false
+	var player := get_tree().get_first_node_in_group(&"player") as Node2D
+	if player is Player and (player as Player).pushing_cart:
 		return false
 	var radius := float(HudRules.value("world_marks_radius"))
 	if radius <= 0.0:
 		return true
 	if HudRules.in_combat():
 		return false
-	var player := get_tree().get_first_node_in_group(&"player") as Node2D
 	return player != null and player.global_position.distance_squared_to(global_position) <= radius * radius
 
 
