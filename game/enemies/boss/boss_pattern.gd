@@ -51,6 +51,8 @@ var phase_gate := false
 var leash_front := 0.0
 ## 被鍊子扯回後往錨點退幾秒再出招（喘口氣；也拉開與玩家的距離，不會貼著線一直吠）。
 var leash_retreat := 0.0
+## 待機時離鍊子盡頭至少留多少助跑距離（像素）：貼到盡頭就撲不出去了；0＝不留。
+var leash_runup := 0.0
 ## 部位 id → 何時打開：逗號分隔的條件，任一成立就打開——always、stagger（硬直時）、phase:N（第 N 階段）、move:<招式 id>（該招預兆與出招時）、
 ## tag:<名稱>（頭目腳本目前掛著這個標籤，例如制伏中）。
 var parts_open: Dictionary = {}
@@ -158,6 +160,7 @@ func _apply(source: Dictionary, where: String) -> void:
 	leash_length = maxf(0.0, float((leash as Dictionary).get("length", 0.0))) if leash is Dictionary else 0.0
 	leash_retreat = clampf(float((leash as Dictionary).get("retreat", 0.0)), 0.0, 3.0) if leash is Dictionary else 0.0
 	leash_front = clampf(float((leash as Dictionary).get("front", 0.0)), 0.0, 200.0) if leash is Dictionary else 0.0
+	leash_runup = clampf(float((leash as Dictionary).get("runup", 0.0)), 0.0, 200.0) if leash is Dictionary else 0.0
 	var parts: Variant = source.get("parts", {})
 	if parts is Dictionary:
 		for id: Variant in parts:

@@ -144,6 +144,7 @@
 - 提示由角色開口（NE-485）：階段的 `enter_scene`、`environment.scene`（第一次被環境機關打倒）、`environment.crash_scene`（第一次撞暈）填故事場景 id，有填就播那段場景（說話者在地圖上用氣泡、不在用通訊框，不鎖操作，整輪只講一次），沒填用對應的 `enter_toast`／`toast`／`crash_toast` 提示條。
 - `phase_gate`：門檻卡血（見第 4 節）。用 `HealthComponent.floor_health` 自己管劇情門檻的頭目（阿勇、裁）不要開。
 - `leash.front`：身體中心到最前端（口鼻）的距離，撲咬停下時最前端剛好在黃黑線上；沒寫用身體寬度的一半。
+- `leash.runup`：待機時離鍊子盡頭至少留多少助跑距離。沒留的話牠會慢慢走到盡頭，撲不出去，玩家就等不到「撲咬、扯回、露出背部」。
 - `environment`：`stagger`（被吊掛貨箱、通電纜線這類環境機關打中時倒地幾秒，0＝只受傷）、`toast`（第一次倒地的提示）、`crash_toast`（第一次衝撞撞暈的提示），提示可加 `_ja`／`_en`。`poses` 可另設 `crash`、`environment` 兩種硬直的姿勢。
 - 部位的大小、骨頭與倍率仍寫在 EnemyData 的 `hurt_parts`（換四足立繪時改骨頭名稱即可，NE-218）；本檔只寫「何時打開」。
 - 讀檔失敗、欄位缺漏或招式指向不存在：記錄檔案與欄位位置，退回安全預設（只用點射、不拴鍊），遊戲不崩潰。

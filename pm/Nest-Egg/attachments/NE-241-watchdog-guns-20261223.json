@@ -1,0 +1,342 @@
+{
+ "date": "2026-12-23",
+ "setup": "第一章倉庫看門狗，普通難度，60 Hz 無畫面，手把瞄準的規則型機器人，備彈補滿，拿掉吊掛貨箱與前廳的敵人，每組三場",
+ "rows": [
+  {
+   "weapon": "pistol",
+   "upgraded": false,
+   "result": "win",
+   "seconds": 106.0,
+   "yanks": 8,
+   "back_hits": 16
+  },
+  {
+   "weapon": "pistol",
+   "upgraded": false,
+   "result": "win",
+   "seconds": 135.1,
+   "yanks": 11,
+   "back_hits": 16
+  },
+  {
+   "weapon": "pistol",
+   "upgraded": false,
+   "result": "win",
+   "seconds": 114.0,
+   "yanks": 9,
+   "back_hits": 14
+  },
+  {
+   "weapon": "pistol",
+   "upgraded": true,
+   "result": "win",
+   "seconds": 111.6,
+   "yanks": 8,
+   "back_hits": 13
+  },
+  {
+   "weapon": "pistol",
+   "upgraded": true,
+   "result": "win",
+   "seconds": 99.0,
+   "yanks": 8,
+   "back_hits": 17
+  },
+  {
+   "weapon": "pistol",
+   "upgraded": true,
+   "result": "win",
+   "seconds": 111.5,
+   "yanks": 10,
+   "back_hits": 18
+  },
+  {
+   "weapon": "smg",
+   "upgraded": false,
+   "result": "win",
+   "seconds": 71.8,
+   "yanks": 6,
+   "back_hits": 24
+  },
+  {
+   "weapon": "smg",
+   "upgraded": false,
+   "result": "win",
+   "seconds": 59.7,
+   "yanks": 5,
+   "back_hits": 19
+  },
+  {
+   "weapon": "smg",
+   "upgraded": false,
+   "result": "win",
+   "seconds": 71.2,
+   "yanks": 6,
+   "back_hits": 25
+  },
+  {
+   "weapon": "smg",
+   "upgraded": true,
+   "result": "win",
+   "seconds": 67.0,
+   "yanks": 6,
+   "back_hits": 22
+  },
+  {
+   "weapon": "smg",
+   "upgraded": true,
+   "result": "win",
+   "seconds": 57.8,
+   "yanks": 4,
+   "back_hits": 17
+  },
+  {
+   "weapon": "smg",
+   "upgraded": true,
+   "result": "win",
+   "seconds": 57.5,
+   "yanks": 4,
+   "back_hits": 20
+  },
+  {
+   "weapon": "spread",
+   "upgraded": false,
+   "result": "win",
+   "seconds": 99.7,
+   "yanks": 9,
+   "back_hits": 19
+  },
+  {
+   "weapon": "spread",
+   "upgraded": false,
+   "result": "win",
+   "seconds": 79.9,
+   "yanks": 8,
+   "back_hits": 12
+  },
+  {
+   "weapon": "spread",
+   "upgraded": false,
+   "result": "win",
+   "seconds": 131.0,
+   "yanks": 12,
+   "back_hits": 17
+  },
+  {
+   "weapon": "spread",
+   "upgraded": true,
+   "result": "win",
+   "seconds": 100.5,
+   "yanks": 9,
+   "back_hits": 17
+  },
+  {
+   "weapon": "spread",
+   "upgraded": true,
+   "result": "win",
+   "seconds": 78.6,
+   "yanks": 6,
+   "back_hits": 14
+  },
+  {
+   "weapon": "spread",
+   "upgraded": true,
+   "result": "win",
+   "seconds": 106.2,
+   "yanks": 11,
+   "back_hits": 13
+  },
+  {
+   "weapon": "laser",
+   "upgraded": false,
+   "result": "win",
+   "seconds": 97.7,
+   "yanks": 8,
+   "back_hits": 9
+  },
+  {
+   "weapon": "laser",
+   "upgraded": false,
+   "result": "win",
+   "seconds": 102.5,
+   "yanks": 8,
+   "back_hits": 9
+  },
+  {
+   "weapon": "laser",
+   "upgraded": false,
+   "result": "win",
+   "seconds": 106.5,
+   "yanks": 8,
+   "back_hits": 9
+  },
+  {
+   "weapon": "laser",
+   "upgraded": true,
+   "result": "win",
+   "seconds": 120.4,
+   "yanks": 11,
+   "back_hits": 9
+  },
+  {
+   "weapon": "laser",
+   "upgraded": true,
+   "result": "win",
+   "seconds": 96.5,
+   "yanks": 9,
+   "back_hits": 9
+  },
+  {
+   "weapon": "laser",
+   "upgraded": true,
+   "result": "win",
+   "seconds": 102.8,
+   "yanks": 10,
+   "back_hits": 10
+  },
+  {
+   "weapon": "railgun",
+   "upgraded": false,
+   "result": "timeout",
+   "seconds": 300.0,
+   "yanks": 35,
+   "back_hits": 1
+  },
+  {
+   "weapon": "railgun",
+   "upgraded": false,
+   "result": "timeout",
+   "seconds": 300.0,
+   "yanks": 36,
+   "back_hits": 0
+  },
+  {
+   "weapon": "railgun",
+   "upgraded": false,
+   "result": "timeout",
+   "seconds": 300.0,
+   "yanks": 36,
+   "back_hits": 0
+  },
+  {
+   "weapon": "railgun",
+   "upgraded": true,
+   "result": "win",
+   "seconds": 152.0,
+   "yanks": 16,
+   "back_hits": 5
+  },
+  {
+   "weapon": "railgun",
+   "upgraded": true,
+   "result": "win",
+   "seconds": 203.4,
+   "yanks": 20,
+   "back_hits": 2
+  },
+  {
+   "weapon": "railgun",
+   "upgraded": true,
+   "result": "win",
+   "seconds": 186.2,
+   "yanks": 18,
+   "back_hits": 3
+  },
+  {
+   "weapon": "launcher",
+   "upgraded": false,
+   "result": "win",
+   "seconds": 62.7,
+   "yanks": 5,
+   "back_hits": 1
+  },
+  {
+   "weapon": "launcher",
+   "upgraded": false,
+   "result": "win",
+   "seconds": 64.1,
+   "yanks": 4,
+   "back_hits": 0
+  },
+  {
+   "weapon": "launcher",
+   "upgraded": false,
+   "result": "win",
+   "seconds": 78.3,
+   "yanks": 5,
+   "back_hits": 2
+  },
+  {
+   "weapon": "launcher",
+   "upgraded": true,
+   "result": "win",
+   "seconds": 62.1,
+   "yanks": 4,
+   "back_hits": 2
+  },
+  {
+   "weapon": "launcher",
+   "upgraded": true,
+   "result": "win",
+   "seconds": 61.5,
+   "yanks": 4,
+   "back_hits": 2
+  },
+  {
+   "weapon": "launcher",
+   "upgraded": true,
+   "result": "win",
+   "seconds": 60.2,
+   "yanks": 5,
+   "back_hits": 0
+  },
+  {
+   "weapon": "rifle",
+   "upgraded": true,
+   "result": "win",
+   "seconds": 162.5,
+   "yanks": 15,
+   "back_hits": 26
+  },
+  {
+   "weapon": "rifle",
+   "upgraded": true,
+   "result": "win",
+   "seconds": 172.7,
+   "yanks": 15,
+   "back_hits": 23
+  },
+  {
+   "weapon": "rifle",
+   "upgraded": true,
+   "result": "win",
+   "seconds": 130.5,
+   "yanks": 13,
+   "back_hits": 25
+  },
+  {
+   "weapon": "rifle",
+   "upgraded": false,
+   "result": "win",
+   "seconds": 138.9,
+   "yanks": 14,
+   "back_hits": 23
+  },
+  {
+   "weapon": "rifle",
+   "upgraded": false,
+   "result": "win",
+   "seconds": 159.2,
+   "yanks": 15,
+   "back_hits": 23
+  },
+  {
+   "weapon": "rifle",
+   "upgraded": false,
+   "result": "win",
+   "seconds": 139.8,
+   "yanks": 12,
+   "back_hits": 24
+  }
+ ]
+}

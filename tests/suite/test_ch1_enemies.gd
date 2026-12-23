@@ -22,6 +22,7 @@ func run() -> void:
 	_test_framework_extensions()
 	await _test_watchdog_habits()
 	await _test_watchdog_leash_yank()
+	await _test_watchdog_keeps_run_up()
 	await _test_watchdog_phases()
 	await _test_watchdog_missiles_dodgeable()
 	await _test_watchdog_melee_windows()
@@ -330,6 +331,34 @@ func _test_watchdog_habits() -> void:
 			for id: StringName in dog.pattern.moves:
 				check(dog.telegraph_seconds(id) >= 0.5, "%s telegraph on %s phase %d is readable (%.2f s)" % [id, GameState.difficulty.id, phase + 1, dog.telegraph_seconds(id)])
 	GameState.difficulty = GameState.difficulties[1]
+	await end_level(level)
+
+
+## 玩家站在黃黑線邊等牠撲咬、背後就是貨櫃：牠要從鍊子盡頭退回來留助跑距離，而且不把那面牆當成擋路（NE-241）。
+func _test_watchdog_keeps_run_up() -> void:
+	await open_level(DOG_TILE - 20.0)
+	var dog := await _spawn_dog()
+	await wait_state(dog, &"idle", 120)
+	level.player.set_physics_process(false)
+	level.player.health.setup(9999, 0.0)
+	var line := dog.anchor().x - dog.pattern.leash_length
+	place_player((line + 6.0) / 16.0)
+	var wall := StaticBody2D.new()
+	wall.collision_layer = Layers.WORLD
+	var box := CollisionShape2D.new()
+	box.shape = RectangleShape2D.new()
+	(box.shape as RectangleShape2D).size = Vector2(32.0, 96.0)
+	wall.add_child(box)
+	wall.position = Vector2(line - 32.0, dog.global_position.y - 48.0)
+	level.add_child(wall)
+	dog.global_position.x = dog._leash_limit(-1)
+	await physics_frames(2)
+	check(not dog._move_usable(&"lunge"), "at the chain's end there is no room left to lunge")
+	for i in 420:
+		dog.fsm.time_in_state = 0.0  # 只看待機時站哪裡，不讓牠出招
+		await physics_frames(1)
+	check(dog._leash_room(-1) > 24.0 and dog._move_usable(&"lunge"),
+			"while it waits the watchdog backs off the chain's end and can lunge again (room %.0f)" % dog._leash_room(-1))
 	await end_level(level)
 
 

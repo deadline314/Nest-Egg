@@ -325,6 +325,10 @@ func _idle_speed(target: Node2D) -> float:
 	if target != null and is_leashed() and not _within_leash(target.global_position.x):
 		var home := _anchor.x - global_position.x
 		return signf(home) * speed if absf(home) > HOME_TOLERANCE else 0.0
+	if is_leashed() and pattern.leash_runup > 0.0:
+		var spare := _leash_room(facing) - pattern.leash_runup  # 太靠近鍊子盡頭就往回退，留著撲咬的助跑距離（NE-241）
+		if spare < HOME_TOLERANCE:
+			return -facing * speed if spare < -HOME_TOLERANCE else 0.0
 	if target != null and absf(target.global_position.x - global_position.x) > pattern.close_range:
 		return facing * speed
 	return 0.0
@@ -397,6 +401,7 @@ func _move_usable(id: StringName) -> bool:
 			if bool(params.get("until_wall", false)):
 				return true
 			var reach := minf(absf(target.global_position.x - global_position.x), float(params.get("max_distance", 176.0)))
+			reach = minf(reach, _leash_room(dir))  # 鍊子拉住、到不了的牆不算擋路（玩家背後就是貨櫃時照樣撲，NE-241）
 			return not is_finite(_wall_ahead(dir, reach))
 		&"rush":
 			if str(pattern.moves[id]["params"].get("target", "pad")) == "pad":

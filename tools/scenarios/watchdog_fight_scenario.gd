@@ -6,11 +6,13 @@ extends ScenarioBase
 ## 吠叫跳過震波、點射時蹲下、飛彈離開紅圈、跳壓離開陰影、第三階段拉開距離並用衝刺穿過撲咬。
 ## 這不是實體手把或真人驗收；用法：
 ##   godot --headless --fixed-fps 60 res://tools/screenshot.tscn -- --out=<資料夾> --scenario=watchdog_fight --difficulty=1
-##   加 --capture=2 每 2 秒截一張；--pad 用手把的瞄準搖桿代替滑鼠方向。
+##   加 --capture=2 每 2 秒截一張；--pad 用手把的瞄準搖桿代替滑鼠方向；--weapon=rifle 換一把槍，--upgraded 買滿那把槍的升級，
+##   --seed=2 換一場（NE-241）。指定武器時備彈一直補滿，彈匣與換彈照舊，量的是同一把槍從頭打到尾。
 
 const LEVEL := "res://data/levels/ch1_warehouse.tres"
 const TIME_LIMIT := 300.0
-const START_TILE := 40.0
+## 從貨櫃右邊、鍊子線內側開打：貨櫃現在頂到線邊，機器人不會爬過去。
+const START_TILE := 50.6
 ## 站在鍊子盡頭內側幾像素引牠撲咬；撲咬預兆時退到線外多遠。
 const BAIT_INSIDE := 6.0
 const BAIT_OUTSIDE := 34.0
@@ -23,6 +25,9 @@ var _dog: PatternBoss
 var _difficulty := 1
 var _capture_every := 0.0
 var _use_pad := false
+var _weapon_id := ""
+var _upgraded := false
+var _seed := 1
 var _elapsed := 0.0
 var _next_capture := 0.0
 var _damage_taken := 0
@@ -37,6 +42,7 @@ var _dash_cooldown := 0.0
 
 func run() -> void:
 	_read_args()
+	seed(_seed)
 	Enemy.activation_culling_enabled = false
 	GameState.start_new_run(GameState.difficulties[_difficulty])
 	level = Level.new()
@@ -47,6 +53,7 @@ func run() -> void:
 	var max_hp := player.health.max_health
 	player.health.setup(9999, 0.0)
 	player.health.damaged.connect(_on_player_damaged)
+	_arm()
 	player.global_position.x = START_TILE * 16.0
 	snap_camera()
 	for node in level._entities.get_children():
@@ -60,6 +67,9 @@ func run() -> void:
 	for node in get_tree().get_nodes_in_group(&"enemies"):
 		if node != _dog:
 			node.queue_free()
+	# 吊掛貨箱也拿掉：流彈射下來會擋在中間，機器人不會跳上去或換邊，量到的是貨箱不是槍。
+	for node in get_tree().get_nodes_in_group(SuspendedLoad.GROUP):
+		node.queue_free()
 	AimInput.set_virtual_gamepad(player, _use_pad)
 	_dog.health.damaged.connect(_on_dog_damaged)
 	_dog.hurtbox.hit_blocked.connect(func(_info: DamageInfo) -> void: _shots_blocked += 1)
@@ -69,6 +79,8 @@ func run() -> void:
 		await get_tree().physics_frame
 		_elapsed += get_physics_process_delta_time()
 		_drive()
+		if not _weapon_id.is_empty():
+			player.loadout.refill_slot(player.loadout.active_slot, 1.0)
 		if _dog.phase != last_phase:
 			last_phase = _dog.phase
 			_log("phase %d" % (last_phase + 1))
@@ -86,7 +98,8 @@ func run() -> void:
 	_release_all()
 	AimInput.set_virtual_gamepad(player, false)
 	var won := not is_instance_valid(_dog) or _dog.is_dying()
-	print("WATCHDOG_FIGHT difficulty=%s result=%s time=%.1fs damage_taken=%d hits=%d deaths_equiv=%d yanks=%d back_hits=%d blocked_shots=%d" % [
+	print("WATCHDOG_FIGHT weapon=%s%s difficulty=%s result=%s time=%.1fs damage_taken=%d hits=%d deaths_equiv=%d yanks=%d back_hits=%d blocked_shots=%d" % [
+			player.loadout.active_weapon().id, "+" if _upgraded else "",
 			GameState.difficulty.id, "win" if won else "timeout", _elapsed, _damage_taken, _hits_taken, _damage_taken / maxi(1, max_hp),
 			_yanks, _back_hits, _shots_blocked])
 	print("WATCHDOG_FIGHT events: %s" % " | ".join(_events))
@@ -102,6 +115,26 @@ func _read_args() -> void:
 			_capture_every = maxf(0.0, float(arg.trim_prefix("--capture=")))
 		elif arg == "--pad":
 			_use_pad = true
+		elif arg.begins_with("--weapon="):
+			_weapon_id = arg.trim_prefix("--weapon=")
+		elif arg.begins_with("--seed="):
+			_seed = int(arg.trim_prefix("--seed="))
+		elif arg == "--upgraded":
+			_upgraded = true
+
+
+func _arm() -> void:
+	if not _weapon_id.is_empty():
+		var weapon := load("res://data/weapons/%s.tres" % _weapon_id) as WeaponData
+		if weapon == null:
+			push_error("[WatchdogFight] 沒有這把槍：%s" % _weapon_id)
+			return
+		player.loadout.select(player.loadout.equip(weapon))
+	if _upgraded:
+		Progression.credits = 1000000
+		for upgrade in Progression.upgrades_for(player.loadout.active_weapon()):
+			Progression.buy_upgrade(player.loadout.active_weapon(), upgrade)
+	player.loadout.refill_all()
 
 
 # ---------------------------------------------------------------------------

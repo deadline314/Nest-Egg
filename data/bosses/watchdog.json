@@ -2,7 +2,7 @@
   "_doc": "看門狗 CERBERUS 的打法（NE-253，NE-483 改節奏、轉換與環境）。格式見 design/15-combat-feel/BOSS_FIGHTS.md 第 5 節；部位大小與骨頭在 data/enemies/watchdog.tres 的 hurt_parts。",
   "wake_range": 260,
   "phase_gate": true,
-  "leash": {"length": 120, "retreat": 1.0, "front": 58},
+  "leash": {"length": 120, "retreat": 1.0, "front": 58, "runup": 36},
   "poses": {"yanked": "yanked", "crash": "crash", "environment": "knocked", "landing": "landing", "dying": "dying", "phase_shift": "phase_shift", "intro": "intro"},
   "environment": {"stagger": 2.4, "_doc": "倒地與撞暈的提示文字（ST-66 依故事線定案）：貨箱砸倒不加字，背部的橙色標記已經交代；鍊子斷後第一次撞牆撞暈接一句，和鍊子斷時那句拆成兩個時機。", "crash_toast": "撞到了，就是現在。", "crash_toast_ja": "ぶつかった。今だ。", "crash_toast_en": "It hit the wall. Now!"},
   "defeat": {"gate_channel": "watchdog_gate", "unlock_text": "隔牆升起了", "unlock_text_ja": "仕切りが上がった。", "unlock_text_en": "The partition lifted."},

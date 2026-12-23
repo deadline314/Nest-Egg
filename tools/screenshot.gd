@@ -67,6 +67,11 @@ func _ready() -> void:
 			UiKit.apply_font_style()
 		elif arg.begins_with("--lang="):
 			Story.set_language(arg.trim_prefix("--lang="))  # 只改這次執行的語言，不寫設定檔
+		elif arg == "--reduced-effects":  # 減少閃光、關掉震動、光影最低檔：看戰鬥還讀不讀得懂（NE-241；不碰玩家的設定檔）
+			Settings.use_storage("user://screenshot-reduced-effects.cfg")
+			Settings.set_reduce_flashes(true)
+			Settings.set_feel_scale("shake", 0.0)
+			Settings.set_light_quality(LightQuality.Tier.LOW)
 		elif arg == "--legacy-exposure":
 			_legacy_exposure = true  # 修正前的曝光設定：玩家的光固定 0.75、泛光不限亮度（NE-213 修前畫面）
 		elif arg == "--rigid":
