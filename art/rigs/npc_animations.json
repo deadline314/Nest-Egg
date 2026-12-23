@@ -120,6 +120,13 @@
       {"bone": "arm_front_upper", "mean": -0.2, "amp": 0.05, "period": 2.1},
       {"bone": "arm_front_lower", "mean": -0.6, "amp": 0.08, "period": 2.1, "phase": 1.0}
     ]},
+    "hand_out": {"bones": {"arm_back_upper": -0.42, "arm_back_lower": -1.2, "hand_back": -0.1, "chest": 0.03}, "period": 5.6, "vary": 0.18, "tracks": [
+      {"bone": "arm_front_upper", "keys": [[0.0, -0.3], [0.3, -0.3], [0.36, -0.22], [0.5, -0.95], [0.72, -1.0, "lin"], [0.88, -0.3]]},
+      {"bone": "arm_front_lower", "offset": -0.02, "keys": [[0.0, -1.3], [0.3, -1.35], [0.36, -1.45], [0.5, -0.5], [0.72, -0.46, "lin"], [0.88, -1.3]]},
+      {"bone": "hand_front", "offset": -0.04, "keys": [[0.0, 0.1], [0.36, 0.15], [0.5, -0.25], [0.6, -0.15], [0.72, -0.2, "lin"], [0.88, 0.1]]},
+      {"bone": "chest", "offset": -0.02, "keys": [[0.0, 0.0], [0.34, 0.0], [0.52, 0.08], [0.72, 0.07, "lin"], [0.9, 0.0]]},
+      {"bone": "head", "keys": [[0.0, 0.16], [0.28, 0.18], [0.44, -0.04], [0.74, -0.02, "lin"], [0.86, 0.12]]}
+    ]},
     "hold_child": {"bones": {"arm_front_upper": -0.9, "arm_front_lower": -1.2, "arm_back_upper": -0.8, "arm_back_lower": -1.1, "head": 0.1}, "tracks": [
       {"bone": "_hip_x", "amp": 0.3, "period": 3.0},
       {"bone": "head", "amp": 0.1, "period": 4.0},

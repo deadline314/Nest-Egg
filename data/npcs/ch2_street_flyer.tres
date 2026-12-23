@@ -1,8 +1,11 @@
-[gd_resource type="Resource" script_class="NpcData" load_steps=8 format=3]
+[gd_resource type="Resource" script_class="NpcData" load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/npc_data.gd" id="1_npc_data"]
 [ext_resource type="Script" path="res://data/scripts/npc_talk.gd" id="2_npc_talk"]
 [ext_resource type="Script" path="res://data/scripts/npc_reaction.gd" id="3_npc_reaction"]
+[ext_resource type="Script" path="res://data/scripts/npc_hand_rest.gd" id="9_npc_hand_rest"]
+[ext_resource type="Texture2D" path="res://art/items/held/flyer_sheet.png" id="9_sheet"]
+[ext_resource type="Texture2D" path="res://art/items/held/flyer_stack.png" id="9_stack"]
 
 [sub_resource type="Resource" id="Resource_0"]
 script = ExtResource("2_npc_talk")
@@ -23,15 +26,34 @@ script = ExtResource("3_npc_reaction")
 gesture = &"greet"
 requires_flag = &"sq8_soup_delivered"
 
+[sub_resource type="Resource" id="Resource_sheet"]
+script = ExtResource("9_npc_hand_rest")
+hand = &"front"
+follows_hand = true
+angle = 1.75
+texture = ExtResource("9_sheet")
+grip = Vector2(13, 53)
+texture_scale = 0.17
+
+[sub_resource type="Resource" id="Resource_stack"]
+script = ExtResource("9_npc_hand_rest")
+hand = &"back"
+follows_hand = true
+angle = 1.45
+texture = ExtResource("9_stack")
+grip = Vector2(14, 50)
+texture_scale = 0.17
+
 [resource]
 script = ExtResource("1_npc_data")
 id = &"ch2_street_flyer"
 display_name = "發傳單的人"
 speaker = "flyer"
-rig_id = "resident"
-loop = &"hold_child"
+rig_id = "flyer_mother"
+loop = &"hand_out"
 facing = -1
 prompt = "{interact} 和發傳單的人說話"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Talk to the flyer distributor", "ja": "{interact} ビラ配りと話す"})
 talks = Array[ExtResource("2_npc_talk")]([SubResource("Resource_0")])
 reactions = Array[ExtResource("3_npc_reaction")]([SubResource("Resource_1"), SubResource("Resource_2"), SubResource("Resource_3")])
+hand_rests = Array[ExtResource("9_npc_hand_rest")]([SubResource("Resource_sheet"), SubResource("Resource_stack")])

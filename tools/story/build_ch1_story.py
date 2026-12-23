@@ -42,7 +42,7 @@ SPEAKERS = {
     "ali": {"name": "阿梨", "color": "#ff8fc0", "portrait": "res://art/portraits/ali.png"},
     "voice": {"name": "錄音", "color": "#9ad7ff", "portrait": "res://art/portraits/system.png", "formal": True},
     # 港區街道的場景人物（ST-59）：市集口的安全段，提示牌說「有人發傳單、有人聊天」的那兩個人。
-    "flyer": {"name": "發傳單的人", "color": "#c9b8e0", "portrait": "res://art/portraits/resident.png"},
+    "flyer": {"name": "發傳單的人", "color": "#c9b8e0", "portrait": "res://art/portraits/flyer_mother.png"},
     "dock_worker": {"name": "夜班工人", "color": "#c8b090", "portrait": "res://art/portraits/night_worker.png"},
 }
 

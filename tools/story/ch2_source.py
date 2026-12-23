@@ -92,7 +92,7 @@ SPEAKERS = {
     "hong": {"name": "洪先生", "color": "#b0c8b8", "portrait": "res://art/portraits/guest_hong.png"},
     # 第一章市集口的兩位街坊，第二章早上又在港區街道遇到（ST-60）。
     "dock_worker": {"name": "夜班工人", "color": "#c8b090", "portrait": "res://art/portraits/night_worker.png"},
-    "flyer": {"name": "發傳單的人", "color": "#c9b8e0", "portrait": "res://art/portraits/resident.png"},
+    "flyer": {"name": "發傳單的人", "color": "#c9b8e0", "portrait": "res://art/portraits/flyer_mother.png"},
 }
 
 # 劇本第 5 節的金額（NE-231 可以調整資源檔的數字；這裡只引用交易）。

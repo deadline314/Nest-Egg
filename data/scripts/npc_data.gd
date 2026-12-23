@@ -74,6 +74,11 @@ func current_rests(has_flag: Callable) -> Array[NpcHandRest]:
 	return hand_rests if hand_rests_flag == &"" or has_flag.call(hand_rests_flag) else ([] as Array[NpcHandRest])
 
 
+## 手固定在一個位置的人不能轉身；東西跟著掌心走的可以。
+func hands_are_fixed(has_flag: Callable) -> bool:
+	return current_rests(has_flag).any(func(rest: NpcHandRest) -> bool: return not rest.follows_hand)
+
+
 func current_loop(has_flag: Callable) -> StringName:
 	return hand_rests_loop if hand_rests_loop != &"" and not current_rests(has_flag).is_empty() else loop
 
@@ -166,7 +171,7 @@ func validate() -> PackedStringArray:
 		if used.has(rest.hand):
 			problems.append("人物 %s 的 %s 手登記了兩次" % [id, rest.hand])
 		used.append(rest.hand)
-		if not bystander and hand_rests_flag == &"":   # 有旗標的拿到之後才不轉身
+		if not bystander and not rest.follows_hand and hand_rests_flag == &"":   # 有旗標的拿到之後才不轉身
 			problems.append("人物 %s 的手固定在 %s，但他會轉身面向玩家；要一起設定 bystander" % [id, rest.at])
 	var gestures: Variant = RigLibrary.load_json(NpcAnimator.DATA_PATH).get("gestures", {})
 	for reaction in reactions:

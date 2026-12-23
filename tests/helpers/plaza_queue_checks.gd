@@ -43,6 +43,12 @@ static func _check_data(s: TestSuite) -> void:
 	npc.hand_rests = [rest]
 	npc.bystander = false
 	s.check(npc.validate().size() == 2, "fixed hands on someone who turns to the player are reported")
+	rest.follows_hand = true
+	s.check(npc.validate().size() == 2, "a thing that should follow the hand but was not named is reported: %s" % npc.validate())
+	rest.texture = PlaceholderTexture2D.new()
+	s.check(npc.validate().size() == 1 and not npc.hands_are_fixed(func(_flag: StringName) -> bool: return true),
+		"someone whose hands move freely with a thing in them may turn to the player: %s" % npc.validate())
+	rest.follows_hand = false
 	npc.bystander = true
 	npc.offset_x = NpcData.MAX_OFFSET + 1.0
 	npc.start_phase = -1.0

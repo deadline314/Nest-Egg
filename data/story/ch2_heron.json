@@ -209,7 +209,7 @@
   "flyer": {
    "name": "發傳單的人",
    "color": "#c9b8e0",
-   "portrait": "res://art/portraits/resident.png",
+   "portrait": "res://art/portraits/flyer_mother.png",
    "name_ja": "ビラ配り",
    "name_en": "Flyer Distributor"
   },

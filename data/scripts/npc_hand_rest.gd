@@ -8,6 +8,8 @@ const HANDS: Array[StringName] = [&"front", &"back"]
 const NO_CONTACT := Vector2(-1, -1)
 
 @export var hand: StringName = &"front"
+## 手照動作自由活動、東西跟著掌心走（發出去的傳單，NE-619）；這時 at 與 contact 不用，angle 是東西相對手的方向，人可以轉身。
+@export var follows_hand := false
 ## 手要在的位置。
 @export var at := Vector2.ZERO
 ## 手的方向（弧度）。
@@ -35,6 +37,8 @@ func validate(owner_id: StringName) -> PackedStringArray:
 		problems.append("人物 %s 的手只能是 front 或 back（現在是「%s」）" % [owner_id, hand])
 	if not at.is_finite() or not is_finite(angle):
 		problems.append("人物 %s 的 %s 手位置不是有效數字" % [owner_id, hand])
+	if follows_hand and texture == null:
+		problems.append("人物 %s 的 %s 手設了 follows_hand，但沒有指定手上的東西" % [owner_id, hand])
 	if texture != null and texture_scale <= 0.0:
 		problems.append("人物 %s 的 %s 手上的東西縮放必須大於 0" % [owner_id, hand])
 	return problems

@@ -1,0 +1,214 @@
+{
+  "description": "發傳單的媽媽（38）的個別動作：一整天站在雨裡發傳單，頭微低、重心換得勤、手勢小而快；不設定敵人行為、武器或戰鬥事件。",
+  "skin": "flyer_mother",
+  "idle": {
+    "breath_speed": 1.95,
+    "breath_amp": 0.023,
+    "hip_bob": 0.17,
+    "chest": 0.0,
+    "legs": [
+      -0.19,
+      0.17,
+      0.26,
+      0.1
+    ]
+  },
+  "move": {
+    "grounding": true,
+    "stride": 39.0,
+    "swing": 0.42,
+    "knee_bend": 0.83,
+    "knee_base": 0.15,
+    "hip_bounce": 0.83,
+    "chest_lean": 0.08,
+    "threshold": 0.07,
+    "stride_exp": 1.0,
+    "stride_floor": 0.6,
+    "level": 1.0,
+    "bounce": 0.7,
+    "rise": 0.4,
+    "bob_slow": 0.65,
+    "duty": 0.62,
+    "lift": 2.1,
+    "reach": 0.99,
+    "level_from": 0.6
+  },
+  "crouch": {
+    "hip_drop": 8.0,
+    "chest": 0.18,
+    "legs": [
+      -1.25,
+      2.05,
+      -0.55,
+      1.85
+    ]
+  },
+  "air": {
+    "rise": {
+      "chest": 0.05,
+      "legs": [
+        -0.95,
+        1.4,
+        0.35,
+        0.7
+      ]
+    },
+    "fall": {
+      "chest": -0.05,
+      "legs": [
+        -0.35,
+        0.45,
+        0.45,
+        0.25
+      ]
+    }
+  },
+  "dash": {
+    "forward": {
+      "chest": 0.38,
+      "legs": [
+        -1.0,
+        0.6,
+        0.85,
+        1.0
+      ]
+    },
+    "back": {
+      "chest": -0.22,
+      "legs": [
+        0.5,
+        0.9,
+        -0.7,
+        0.4
+      ]
+    }
+  },
+  "block": {
+    "chest": 0.1,
+    "legs": [
+      -0.4,
+      0.5,
+      0.5,
+      0.2
+    ]
+  },
+  "hurt": {
+    "stagger_chest": -0.35,
+    "kick": 0.21
+  },
+  "look": {
+    "chest": 0.12,
+    "neck": 0.12,
+    "head": 0.24,
+    "head_min": -0.35,
+    "head_max": 0.3
+  },
+  "death": {
+    "duration": 0.71,
+    "rotation": -1.51,
+    "drop": 21.0,
+    "hip_x": -6.0,
+    "chest": 0.15,
+    "head": 0.35,
+    "fold": 0.18,
+    "ease": "out_cubic",
+    "legs": [
+      0.3,
+      0.1,
+      0.45,
+      0.05
+    ],
+    "fold_legs": [
+      -1.4,
+      2.0,
+      -1.2,
+      1.9
+    ]
+  },
+  "npc": {
+    "body": {
+      "hands": {
+        "sit": {
+          "front": {
+            "at": 0.45,
+            "up": 0.34
+          },
+          "back": {
+            "at": 0.9,
+            "up": 0.28
+          }
+        }
+      },
+      "feet": {
+        "sit": [
+          1.12,
+          0.72
+        ]
+      }
+    },
+    "sit": {
+      "chest": -0.02
+    },
+    "stand": {
+      "chest": 0.03,
+      "head": 0.06,
+      "foot_back": -0.12
+    },
+    "talk_speed": 1.02,
+    "talk_amp": 0.64,
+    "life": {
+      "tempo": 1.08,
+      "amount": 0.86,
+      "shift": {
+        "hip_x": 0.7,
+        "every": [
+          5.0,
+          9.5
+        ]
+      },
+      "glance": {
+        "head": 0.17
+      },
+      "breath": {
+        "sigh_every": [
+          9.0,
+          17.0
+        ],
+        "sigh_amp": 1.9
+      },
+      "beat": {
+        "rest": 0.5,
+        "every": [
+          1.4,
+          2.6
+        ],
+        "speed": 1.0,
+        "expanse": 0.6,
+        "vocab": {
+          "open_palm": 2,
+          "beat": 3
+        }
+      },
+      "fidget": {
+        "every": [
+          13.0,
+          21.0
+        ],
+        "vocab": {
+          "adjust_collar": 1
+        }
+      },
+      "listen": {
+        "nod_every": [
+          2.6,
+          5.0
+        ],
+        "nod": 0.8
+      },
+      "posture": {
+        "speed": 0.95,
+        "lead": 0.8
+      }
+    }
+  }
+}

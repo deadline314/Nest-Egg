@@ -411,6 +411,9 @@ func _rest_hands(lifted := 1.0, time := 0.0) -> void:
 		return
 	_actor.set_idle_actions(false, true)  # 手有事的人不做撥頭髮、揉脖子這類小動作
 	for rest in _rests():
+		if rest.follows_hand:
+			_put_in_hand(rest)
+			continue
 		var at := rest.at + ON_TABLE * (1.0 - lifted)
 		var step := rest.reach_step()
 		step["to"] = [at.x, at.y]
@@ -423,19 +426,41 @@ func _rest_hands(lifted := 1.0, time := 0.0) -> void:
 		if _actor.has_node("Held_%s" % rest.hand):
 			(_actor.get_node("Held_%s" % rest.hand) as Node2D).position = at
 			continue
-		var held := Sprite2D.new()
-		held.name = "Held_%s" % rest.hand
-		held.texture = rest.texture
-		held.region_enabled = rest.region.has_area()
-		held.region_rect = rest.region
-		held.centered = false
-		held.offset = -rest.grip
-		held.scale = Vector2.ONE * rest.texture_scale
+		var held := _held_sprite(rest)
 		held.position = at
-		held.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 		held.z_index = _actor.rig.hand_draw_z(rest.hand) - 1
 		_actor.add_child(held)
 		_actor.rig.bind_attachment(held)
+
+
+## 東西掛在手的骨頭上：手怎麼動、人往哪邊轉都跟著。
+func _put_in_hand(rest: NpcHandRest) -> void:
+	var bone_name := StringName("hand_%s" % rest.hand)
+	var bone := _actor.rig.bone(bone_name)
+	if bone == null:
+		push_error("[NpcActor] %s 格 %s 的骨架沒有 %s，%s 不顯示。" % [data.id, cell, bone_name, rest.texture.resource_path])
+		return
+	if bone.has_node("Held_%s" % rest.hand):
+		return
+	var held := _held_sprite(rest)
+	held.position = _actor.rig.hand_grip_offset(bone_name)
+	held.rotation = rest.angle
+	held.z_index = _actor.rig.hand_draw_z(rest.hand) - 1
+	bone.add_child(held)
+	_actor.rig.bind_attachment(held)
+
+
+func _held_sprite(rest: NpcHandRest) -> Sprite2D:
+	var held := Sprite2D.new()
+	held.name = "Held_%s" % rest.hand
+	held.texture = rest.texture
+	held.region_enabled = rest.region.has_area()
+	held.region_rect = rest.region
+	held.centered = false
+	held.offset = -rest.grip
+	held.scale = Vector2.ONE * rest.texture_scale
+	held.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	return held
 
 
 ## 路人現在沒有話可說：不顯示提示與泡泡，也不轉身。
@@ -503,7 +528,7 @@ func _on_world_noise(world_position: Vector2, loudness: float) -> void:
 
 
 func _face_player() -> void:
-	if _actor == null or data.kind != NpcData.Kind.PERSON or not _rests().is_empty():
+	if _actor == null or data.kind != NpcData.Kind.PERSON or data.hands_are_fixed(GameState.has_flag):
 		return  # 手扶著扶手、撐著傘的人不轉身：手的位置不跟著翻，轉過去手臂會反折到背後（NE-570）
 	var player := get_tree().get_first_node_in_group(&"player") as Node2D
 	if player != null and absf(player.global_position.x - global_position.x) > 4.0:

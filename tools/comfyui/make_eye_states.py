@@ -98,7 +98,9 @@ def main() -> None:
 
     x0, y0, x1, y1 = box
     # against the picture that was edited, not the cut head: a collar cut off as its own part would be the largest difference
-    polygon = state.get("eye_mask") or eye_polygon(np.asarray(base.crop(box).convert("RGB")), edits["closed"], head[y0:y1, x0:x1, 3] > 127, box)
+    # and only well inside the picture: along see-through strands the stored colours are leftovers, a fringe can differ more than an eye (NE-619)
+    inside = cv2.erode((np.asarray(base.crop(box))[:, :, 3] >= 250).astype(np.uint8), np.ones((9, 9), np.uint8)) > 0
+    polygon = state.get("eye_mask") or eye_polygon(np.asarray(base.crop(box).convert("RGB")), edits["closed"], inside & (head[y0:y1, x0:x1, 3] > 127), box)
     canvas = Image.new("L", (head.shape[1], head.shape[0]), 0)  # rasterised exactly like cut_layers.validate_eye_state_sources
     ImageDraw.Draw(canvas).polygon([(round(x), round(y)) for x, y in polygon], fill=255)
     mask = (np.asarray(canvas) > 0) & (head[:, :, 3] > 0)

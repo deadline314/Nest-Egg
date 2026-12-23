@@ -1,0 +1,173 @@
+[
+  {
+    "step": "parts",
+    "seconds": 293.7,
+    "outputs": [
+      "art_src\\characters\\flyer_mother\\06_parts",
+      "art_src\\characters\\flyer_mother\\06_parts\\ownership.png"
+    ]
+  },
+  {
+    "step": "refine",
+    "seconds": 3.5,
+    "outputs": [
+      "art_src\\characters\\flyer_mother\\07_refined"
+    ]
+  },
+  {
+    "step": "parts",
+    "seconds": 15.4,
+    "outputs": [
+      "art_src\\characters\\flyer_mother\\06_parts",
+      "art_src\\characters\\flyer_mother\\06_parts\\ownership.png"
+    ]
+  },
+  {
+    "step": "refine",
+    "seconds": 2.9,
+    "outputs": [
+      "art_src\\characters\\flyer_mother\\07_refined"
+    ]
+  },
+  {
+    "step": "textures",
+    "seconds": 4.9,
+    "outputs": [
+      "art\\characters\\flyer_mother\\character.json",
+      "art\\rigs\\flyer_mother.json",
+      "art\\characters\\flyer_mother\\parts",
+      "art\\portraits\\flyer_mother.png"
+    ]
+  },
+  {
+    "step": "normals",
+    "seconds": 118.4,
+    "outputs": [
+      "art\\characters\\flyer_mother\\parts"
+    ]
+  },
+  {
+    "step": "import",
+    "seconds": 19.6,
+    "outputs": [
+      ".godot"
+    ]
+  },
+  {
+    "step": "refine",
+    "seconds": 3.1,
+    "outputs": [
+      "art_src\\characters\\flyer_mother\\07_refined"
+    ]
+  },
+  {
+    "step": "textures",
+    "seconds": 2.9,
+    "outputs": [
+      "art\\characters\\flyer_mother\\character.json",
+      "art\\rigs\\flyer_mother.json",
+      "art\\characters\\flyer_mother\\parts",
+      "art\\portraits\\flyer_mother.png"
+    ]
+  },
+  {
+    "step": "normals",
+    "seconds": 44.3,
+    "outputs": [
+      "art\\characters\\flyer_mother\\parts"
+    ]
+  },
+  {
+    "step": "import",
+    "seconds": 18.2,
+    "outputs": [
+      ".godot"
+    ]
+  },
+  {
+    "step": "refine",
+    "seconds": 3.6,
+    "outputs": [
+      "art_src\\characters\\flyer_mother\\07_refined"
+    ]
+  },
+  {
+    "step": "textures",
+    "seconds": 3.3,
+    "outputs": [
+      "art\\characters\\flyer_mother\\character.json",
+      "art\\rigs\\flyer_mother.json",
+      "art\\characters\\flyer_mother\\parts",
+      "art\\portraits\\flyer_mother.png"
+    ]
+  },
+  {
+    "step": "normals",
+    "seconds": 28.7,
+    "outputs": [
+      "art\\characters\\flyer_mother\\parts"
+    ]
+  },
+  {
+    "step": "import",
+    "seconds": 13.3,
+    "outputs": [
+      ".godot"
+    ]
+  },
+  {
+    "step": "refine",
+    "seconds": 3.2,
+    "outputs": [
+      "art_src\\characters\\flyer_mother\\07_refined"
+    ]
+  },
+  {
+    "step": "textures",
+    "seconds": 3.0,
+    "outputs": [
+      "art\\characters\\flyer_mother\\character.json",
+      "art\\rigs\\flyer_mother.json",
+      "art\\characters\\flyer_mother\\parts",
+      "art\\portraits\\flyer_mother.png"
+    ]
+  },
+  {
+    "step": "normals",
+    "seconds": 56.5,
+    "outputs": [
+      "art\\characters\\flyer_mother\\parts"
+    ]
+  },
+  {
+    "step": "import",
+    "seconds": 15.8,
+    "outputs": [
+      ".godot"
+    ]
+  },
+  {
+    "step": "textures",
+    "seconds": 3.9,
+    "outputs": [
+      "art\\characters\\flyer_mother\\character.json",
+      "art\\rigs\\flyer_mother.json",
+      "art\\characters\\flyer_mother\\parts",
+      "art\\portraits\\flyer_mother.png"
+    ]
+  },
+  {
+    "step": "normals",
+    "seconds": 80.1,
+    "outputs": [
+      "art\\characters\\flyer_mother\\parts"
+    ]
+  },
+  {
+    "step": "import",
+    "seconds": 14.8,
+    "outputs": [
+      ".godot"
+    ]
+  }
+]
