@@ -143,7 +143,7 @@ func _paint_props() -> void:
 		data.layer = PropData.Layer.FRONT if str(spec.get("layer", "back")) == "front" else PropData.Layer.BACK
 		data.has_glow = glow != null
 		data.flicker = float(spec.get("flicker", 0.0))
-		data.casts_shadow = bool(spec.get("shadow", false))
+		data.wall_shadow = bool(spec.get("shadow", false))
 		if spec.has("light"):
 			var light: Array = spec["light"]
 			var rgb: Array = light[0]

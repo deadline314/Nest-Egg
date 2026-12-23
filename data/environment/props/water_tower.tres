@@ -8,5 +8,4 @@ id = &"water_tower"
 display_name = "水塔"
 texture = "res://art/environment/props/water_tower.png"
 size = Vector2(52.1, 114)
-casts_shadow = true
 category = &"rooftop"

@@ -14,5 +14,4 @@ light_color = Color(1, 0.8, 0.5, 1)
 light_radius = 90.0
 light_energy = 0.9
 light_offset = Vector2(31, 46.8)
-casts_shadow = true
 category = &"cargo"

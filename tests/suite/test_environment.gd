@@ -1862,12 +1862,16 @@ func _test_wall_shadows() -> void:
 	# 離牆站著的擺設會投影，其他擺設不會。
 	var casting_props := 0
 	var wrong_props := 0
+	var self_shaded := PackedStringArray()
 	for node: Node in level.find_children("*", "Node2D", true, false):
 		var prop := node as PropNode
 		if prop != null and prop.data != null:
 			casting_props += int(prop.is_in_group(WallShadows.CASTER_GROUP))
 			wrong_props += int(prop.is_in_group(WallShadows.CASTER_GROUP) != (prop.data.wall_shadow and prop.data.light_radius <= 0.0))
+			if not prop.find_children("*", "LightOccluder2D", true, false).is_empty():
+				self_shaded.append(String(prop.data.id))
 	check(casting_props > 0 and wrong_props == 0, "標了會投影的擺設在牆上有影子（%d 件），其他擺設與自己會發光的擺設沒有" % casting_props)
+	check(self_shaded.is_empty(), "擺設不掛遮光體，不會把自己和背後的牆蓋黑（%s）" % ", ".join(self_shaded))
 	# 暫停：不畫影子，輪廓圖也不更新。
 	shadows.suspended = true
 	await frames(WallShadows.REDRAW_EVERY + 1)

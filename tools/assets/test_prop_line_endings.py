@@ -13,7 +13,7 @@ class PropLineEndingsTest(unittest.TestCase):
     def test_new_tres_is_lf(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "prop.tres"
-            build_props.write_new_tres(path, "p", {"layer": 1, "casts_shadow": True}, "res://p.png", (10, 20))
+            build_props.write_new_tres(path, "p", {"layer": 1, "wall_shadow": True}, "res://p.png", (10, 20))
             self.assertNotIn(b"\r", path.read_bytes())
 
     def test_every_text_write_names_lf(self):

@@ -8,4 +8,3 @@ id = &"crates_stack"
 display_name = "貨箱堆"
 texture = "res://art/environment/props/crates_stack.png"
 size = Vector2(41.4, 28.5)
-casts_shadow = true

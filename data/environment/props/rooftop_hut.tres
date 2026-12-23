@@ -13,5 +13,4 @@ has_glow = true
 light_radius = 56.0
 light_energy = 0.6
 light_offset = Vector2(53.8, 51.6)
-casts_shadow = true
 category = &"rooftop"

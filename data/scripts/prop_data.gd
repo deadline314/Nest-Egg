@@ -1,6 +1,6 @@
 class_name PropData
 extends Resource
-## 場景道具：一張貼圖（4 倍解析度）+ 可選的自發光層、法線、光源、單向平台與遮光。
+## 場景道具：一張貼圖（4 倍解析度）+ 可選的自發光層、法線、光源、單向平台與牆上的影子。
 ## 地圖 JSON 的 props 清單以 id 擺放；新增道具只需要這份資料與圖片。
 ##
 ## 貼圖的左上角對齊 size 的左上角，logical size 是遊戲裡的大小（貼圖會縮成 size）。
@@ -85,9 +85,8 @@ const DRIP_HEIGHT_MAX := 8.0
 ## 裡面有動物（BG-113 PropCritter）：主角進到這個距離（世界像素）會抬頭、附近大聲響會縮起來；0＝沒有。
 ## 需要 <貼圖>_awake 與 <貼圖>_hide 兩張同畫布的圖。
 @export var critter_range: float = 0.0
-## 是否遮擋光線（產生影子）。
-@export var casts_shadow: bool = false
-## 是否依光源在背後的牆上投影（WallShadows）。給離牆站著的擺設（推車、桌椅、木箱、機車）；貼在牆上的東西
+## 是否依光源在背後的牆上投影（WallShadows）。擺設不掛遮光體：側視畫面裡會把自己和背後的牆蓋成一團黑（BG-141）。
+## 給離牆站著的擺設（推車、桌椅、木箱、機車）；貼在牆上的東西
 ## （鐵捲門、招牌、水管、告示）不要開，不然會像浮在牆前面。
 @export var wall_shadow: bool = false
 ## 站在地面上時腳下有沒有接地陰影（PropGrounding）。本身就是地面的一部分（地墊、排水溝蓋）或會自己發光照亮地面的可以關掉。

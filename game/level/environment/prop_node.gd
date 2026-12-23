@@ -1,6 +1,6 @@
 class_name PropNode
 extends Node2D
-## 場景道具實體：貼圖（受光、有法線）、自發光層、光源、單向平台與遮光。
+## 場景道具實體：貼圖（受光、有法線）、自發光層、光源、單向平台與牆上的影子。
 ## 位置是道具左上角（世界座標）。貼圖缺失時顯示替代圖並記錄具體路徑（由 LitTextures 負責）。
 ## 有光源的道具跟招牌一樣受電力影響：停電時熄滅。
 
@@ -79,8 +79,6 @@ func _ready() -> void:
 		_add_light()
 	if data.platform.size.x > 0.0:
 		_add_platform()
-	if data.casts_shadow:
-		_add_occluder()
 	# 自己會發光的擺設不投影：光就在它身上，會把自己投成一大片影子。
 	if data.wall_shadow and data.light_radius <= 0.0:
 		add_to_group(WallShadows.CASTER_GROUP)
@@ -311,17 +309,6 @@ func _add_steam_gate() -> void:
 	notifier.screen_entered.connect(func() -> void: _on_screen = true)
 	notifier.screen_exited.connect(func() -> void: _on_screen = false)
 	add_child(notifier)
-
-
-func _add_occluder() -> void:
-	var inset := data.size * 0.12
-	var rect := Rect2(inset, data.size - inset * 2.0)
-	var polygon := OccluderPolygon2D.new()
-	polygon.polygon = PackedVector2Array([rect.position, Vector2(rect.end.x, rect.position.y), rect.end, Vector2(rect.position.x, rect.end.y)])
-	var occluder := LightOccluder2D.new()
-	occluder.occluder = polygon
-	LightKit.mark_shadow_occluder(occluder)
-	add_child(occluder)
 
 
 func _process(delta: float) -> void:
