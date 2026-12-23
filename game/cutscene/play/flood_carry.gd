@@ -7,14 +7,12 @@ extends CutscenePlayable
 ##       text 目標、title 倒數的名稱、prompt 抓繩子的提示、sub 托起來的提示（有寫才有這一下）、steps 路上說的話（say，at＝走到哪個 x 說）。
 
 const FloodWater := preload("res://game/level/environment/flood_water.gd")
-const PASSENGER := "res://art/environment/stages/flood_memory_child.png"
-## 她在骨架上的寬度與左上角（骨架像素，面向右時）。
-const PASSENGER_WIDTH := 18.0
-const PASSENGER_AT := Vector2(-21.0, -59.0)
-const PASSENGER_Z := 6         ## 在他的外套與頭前面、近側手臂後面：腿跨在他身側，手從外面托住
-const BACK_LEAN := 0.15        ## 揹著人，上身往前傾（弧度）；頭抬回來看路
-const HEAD_BACK := 0.11
-const SLIP := 5.0            ## 她最多往下滑幾個骨架像素
+const Piggyback := preload("res://game/cutscene/play/piggyback.gd")
+const STEP_DRAG := 0.45       ## 每踏一步，水把他拖慢多少（0～1）
+const SLIP_RATE := 0.07      ## 走著走著她每秒往下滑多少
+const SHRUG_AT := 0.5        ## 滑到這麼低，他邊走邊往上托一下
+const HOISTED := -0.4        ## 這一下把她托到平常的位置再上面一點，之後慢慢滑回來
+const SHRUG_TIME := 0.35
 
 const DRY_SPEED := 25.0      ## 每秒幾個骨架像素；水到腰（DEEP）時剩 DEEP_SPEED
 const DEEP_SPEED := 11.0
@@ -26,9 +24,8 @@ const CREST_AHEAD := 330.0   ## 浪從前方多遠的地方過來
 const HIT_REACH := 20.0
 const PUSH := 74.0           ## 沒抓繩子被推回去多遠
 const PUSH_TIME := 0.7
-const ROPE_AT := Vector2(15.0, -41.0)   ## 抓繩子的手：身前多遠、離地多高（骨架像素；高度是舞台上救生繩的高度）
+const ROPE_AT := Vector2(17.0, -36.0)   ## 抓繩子的手：身前多遠、離地多高（骨架像素；高度是舞台上救生繩的高度）
 const BRACE_LEAN := 0.14     ## 抓著繩子頂浪時身體再往前壓多少（弧度）
-const HOLD_LEGS := {"back": Vector2(-9.0, -34.0), "front": Vector2(-10.0, -32.0)}   ## 兩手從後面托著她的腿
 
 const HITCH_TIME := 0.9
 const CAMERA_LEAD := 70.0
@@ -60,8 +57,8 @@ var _rain: Node2D
 var _camera_y := 0.0
 var _hud_leaves := false
 var _water: FloodWater
-var _passenger: Sprite2D
-var _chest_at := Vector2.ZERO   ## 胸口骨頭站著時在骨架座標的位置
+var _carried := Piggyback.new()
+var _shrugging := false      ## 正在把她往上托
 var _unit := 1.0             ## 一個骨架像素是幾個舞台像素
 var _start := Vector2.ZERO
 var _goal_x := 0.0
@@ -104,7 +101,7 @@ static func step_problem(raw: Dictionary) -> String:
 
 func begin() -> bool:
 	_actor = host.actor_named(StringName(str(step["id"])))
-	if _actor == null or _actor.rig == null or not _mount_passenger():
+	if _actor == null or _actor.rig == null or not _carried.mount(_actor.rig):
 		return false
 	var stage := host.stage()
 	_unit = absf(_actor.scale.y)
@@ -113,7 +110,7 @@ func begin() -> bool:
 	_heading = 1 if _goal_x > _start.x else -1
 	left = float(step["clock"])
 	_actor.face(_heading)
-	_carry_her()
+	process_priority = _actor.process_priority + 1   # 他的動作算完才擺她和他的手
 	_water = FloodWater.new()
 	_water.setup(stage.back, stage.front)
 	host.add_child(_water)
@@ -141,7 +138,8 @@ func close() -> void:
 	Ambience.set_zone(_ambience)
 	Ambience.release_layers(host)
 	host.hush()
-	for node: Node in [_water, _hud, _passenger]:
+	_carried.unmount()
+	for node: Node in [_water, _hud]:
 		if is_instance_valid(node):
 			if node == _water:
 				_water.close()
@@ -195,13 +193,16 @@ func _walk(delta: float) -> void:
 	var can_grip := _wave > 0 and wave_near()
 	if gripping != (hold and can_grip):
 		gripping = hold and can_grip
-		_reach_for_rope() if gripping else _carry_her()
+		if gripping:
+			_reach_for_rope()
 	var axis := float(_heading) if plays_itself() else Input.get_axis(&"move_left", &"move_right")
 	if gripping or not is_finite(axis):
 		axis = 0.0
 	var top := lerpf(DRY_SPEED, DEEP_SPEED, clampf(depth() / DEEP, 0.0, 1.0)) * _unit
 	# 她滑下來的時候更難走
 	top *= 1.0 - 0.18 * _slip
+	# 腳往前推水的時候慢，踩穩了身體才跟上
+	top *= 1.0 - STEP_DRAG * pow(sin(PI * _splash_in / SPLASH_EVERY), 2.0)
 	_speed = move_toward(_speed, axis * top, top * delta / START_TIME)
 	var x := _actor.position.x + _speed * delta
 	x = clampf(x, minf(_start.x, _goal_x), maxf(_start.x, _goal_x))
@@ -211,7 +212,7 @@ func _walk(delta: float) -> void:
 	var walking := absf(_speed) > 6.0
 	_stand(&"walk" if walking else &"idle")
 	if walking:
-		_slip = minf(1.0, _slip + delta * 0.02)
+		_slide(delta)
 		_splash_in -= delta
 		if _splash_in <= 0.0:
 			_splash_in = SPLASH_EVERY
@@ -237,6 +238,18 @@ func _walk(delta: float) -> void:
 			_stand(&"idle")
 		elif _line_left < 0.0:
 			_leave()
+
+
+## 她慢慢往下滑；滑低了他就邊走邊往上托一下，再繼續走。
+func _slide(delta: float) -> void:
+	if _shrugging:
+		_slip = move_toward(_slip, HOISTED, delta * (SHRUG_AT - HOISTED) / SHRUG_TIME)
+		_shrugging = _slip > HOISTED
+		return
+	_slip = minf(1.0, _slip + delta * SLIP_RATE)
+	if _slip >= SHRUG_AT and not wave_near():
+		_shrugging = true
+		Sfx.play(&"brush_cloth", -16.0)
 
 
 ## 浪從前方推過來：抓著繩子就站得住，沒抓就被帶回去。
@@ -315,7 +328,6 @@ func _start_over() -> void:
 	_slip = 0.0
 	gripping = false
 	_turn(_heading)
-	_carry_her()
 	_follow(1.0)
 	_flow(0.0)
 	phase = Phase.WALK
@@ -332,55 +344,19 @@ func _stand(pose: StringName) -> void:
 func _turn(direction: int) -> void:
 	if _actor.facing != direction:
 		_actor.face(direction)
-		if not gripping:
-			_carry_her()
-
-
-func _carry_her() -> void:
-	for hand: String in HOLD_LEGS:
-		var at: Vector2 = HOLD_LEGS[hand]
-		_actor.set_hand_target({"hand": hand, "space": "actor", "to": [at.x * _actor.facing * _unit, at.y * _unit], "time": 0.25})
 
 
 func _reach_for_rope() -> void:
 	_turn(_heading)
 	_stand(&"idle")
-	if not _actor.set_hand_target({"hand": "front", "space": "actor", "to": [ROPE_AT.x * _heading * _unit, ROPE_AT.y * _unit], "time": 0.16}):
-		push_warning("[FloodCarry] %s 的手伸不到繩子" % step["id"])
 	Sfx.play(&"brush_cloth", -12.0)
-
-
-## 她畫在上身後面，掛在胸口的骨頭上，跟著他走路起伏。
-func _mount_passenger() -> bool:
-	var texture := load(PASSENGER) as Texture2D if ResourceLoader.exists(PASSENGER) else null
-	var chest := _actor.rig.bone(&"chest")
-	if texture == null or chest == null:
-		push_error("[FloodCarry] 揹著的凜放不上去（%s）" % PASSENGER)
-		return false
-	_passenger = Sprite2D.new()
-	_passenger.texture = texture
-	_passenger.centered = false
-	_passenger.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	_passenger.z_index = PASSENGER_Z
-	_passenger.scale = Vector2.ONE * PASSENGER_WIDTH / texture.get_width()
-	chest.add_child(_passenger)
-	_chest_at = _actor.rig.global_transform.affine_inverse() * chest.global_position
-	return true
-
-
-## _slip 讓她慢慢往下滑；位置是骨架座標，換成胸口骨頭底下的位置。
-func _seat_passenger() -> void:
-	var chest := _actor.rig.bone(&"chest")
-	chest.rotation += BACK_LEAN + BRACE_LEAN * _brace
-	_actor.rig.bone(&"head").rotation -= HEAD_BACK + BRACE_LEAN * _brace
-	_passenger.position = PASSENGER_AT + Vector2(-0.6, SLIP) * _slip - _chest_at
 
 
 # --- 水與畫面 ---------------------------------------------------------------
 
 func _flow(delta: float) -> void:
 	_brace = move_toward(_brace, 1.0 if gripping else 0.0, delta / 0.2)
-	_seat_passenger()
+	_carried.pose(delta, _slip, BRACE_LEAN * _brace, _brace, ROPE_AT)
 	var half := get_viewport().get_visible_rect().size.x * 0.5 / host.cam_zoom + 24.0
 	_water.view = Vector2(host.cam_pos.x - half, host.cam_pos.x + half)
 	_water.body_x = _actor.position.x
@@ -472,15 +448,20 @@ func _build_hud() -> void:
 	_hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var safe := Story.framing.safe_rect()
 	_objective = UiKit.heading(str(step["text"]))
-	_objective.position = safe.position + Vector2(16.0, 10.0)
-	_hud.add_child(_objective)
+	var backing := PanelContainer.new()   # 字會壓在亮窗上，墊和生命線一樣的暗底
+	backing.add_theme_stylebox_override(&"panel", UiStyle.shade_box())
+	backing.position = safe.position + Vector2(10.0, 7.0)
+	_hud.add_child(backing)
+	var lines := VBoxContainer.new()
+	lines.add_theme_constant_override(&"separation", 1)
+	backing.add_child(lines)
+	lines.add_child(_objective)
 	var limit := HBoxContainer.new()
 	limit.add_theme_constant_override(&"separation", 6)
-	limit.position = _objective.position + Vector2(0.0, 19.0)
 	limit.add_child(UiKit.label(str(step["title"]), UiKit.FS_BODY, UiStyle.color(&"muted")))
 	_digits = UiKit.styled("", &"numeral", UiStyle.color(&"accent"))
 	limit.add_child(_digits)
-	_hud.add_child(limit)
+	lines.add_child(limit)
 	_prompt = UiKit.heading("")
 	KeyLegend.attach_key(_prompt, &"interact")
 	_hud.add_child(_prompt)
