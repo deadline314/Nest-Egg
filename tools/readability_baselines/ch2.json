@@ -8,7 +8,7 @@
   "edge": 1.66
  },
  "ch2_pawnshop/廚房": {
-  "player": 3.24,
+  "player": 1.8,
   "edge": 2.57
  },
  "ch2_rooftop/茶座": {
@@ -41,7 +41,7 @@
  "ch2_market_gate/B3 電話亭": {
   "player": 2.36,
   "edge": 1.82,
-  "enemy": 2.73
+  "enemy": 1.95
  },
  "ch2_market/代收處": {
   "player": 2.43,
@@ -64,14 +64,14 @@
   "edge": 2.02
  },
  "ch2_loading/下層貨道": {
-  "player": 3.76,
+  "player": 2.23,
   "edge": 4.93,
   "enemy": 4.55
  },
  "ch2_loading/電線橋": {
-  "player": 4.07,
+  "player": 2.84,
   "edge": 2.49,
-  "enemy": 7.71
+  "enemy": 4.85
  },
  "ch2_loading/裝卸間": {
   "player": 6.7,
@@ -93,7 +93,7 @@
   "enemy": 4.06
  },
  "ch2_lounge_front/委託終端": {
-  "player": 12.21,
+  "player": 7.79,
   "edge": 4.01
  }
 }

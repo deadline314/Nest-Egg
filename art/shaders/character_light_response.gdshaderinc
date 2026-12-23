@@ -6,7 +6,10 @@ vec4 character_light_response(vec3 albedo, vec3 normal, vec3 direction, vec4 col
 	float n_dot_l = max(0.0, dot(normal, direction));
 	vec3 lit = color.rgb * energy * albedo * n_dot_l / max(fill, 0.0001);
 	float peak = max(lit.r, max(lit.g, lit.b));
-	float keep = peak > 0.0001 ? light_cap * tanh(peak / light_cap) / peak : 1.0;
+	// 上限跟著布料本身的深淺走（BG-141）：白的停在 light_cap，深的停得更低。全部壓到同一個亮度的話，燈一疊臉、槍和夾克就變成一片白。
+	float own = max(albedo.r, max(albedo.g, albedo.b)) / max(fill, 0.0001);
+	float cap = light_cap * mix(0.6, 1.0, clamp(own, 0.0, 1.0));
+	float keep = peak > 0.0001 ? cap * tanh(peak / cap) / peak : 1.0;
 	return vec4(lit * keep, color.a);
 }
 

@@ -22,6 +22,10 @@ const NEARBY_LIGHT_ALLOWANCE := 0.2
 const CHARACTER_LIGHT_CAP_MAX := 0.5
 const CHARACTER_LIGHT_CAP_MIN := 0.2
 const ENEMY_LIGHT_GAIN := 1.6
+## 關卡裡單盞光只能用掉上限的一部分（BG-141）：交戰時身上通常同時有場景燈、主角的槍燈與槍口的光，各用滿就疊成一片白。
+## 敵人站在槍燈正前方，打得更低。過場的燈是逐盞擺的，不打折。
+const LEVEL_LIGHT_SHARE := 0.75
+const ENEMY_LEVEL_LIGHT_SHARE := 0.5
 const PLAYER_LIGHT_BASE_ENERGY := 0.75
 const PLAYER_LIGHT_MIN_ENERGY := 0.15
 ## 離玩家很近的閃光（受傷、格擋反彈、補給…）能量上限：閃光是回饋，不是要把角色照成白色。

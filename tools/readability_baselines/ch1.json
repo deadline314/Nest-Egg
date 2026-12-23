@@ -8,11 +8,11 @@
   "edge": 2.66
  },
  "ch1_prologue/訓練器": {
-  "player": 1.95,
+  "player": 1.54,
   "edge": 2.52
  },
  "ch1_pawnshop/後空地": {
-  "player": 3.68,
+  "player": 2.58,
   "edge": 2.24
  },
  "ch1_pawnshop/店面": {
@@ -20,7 +20,7 @@
   "edge": 1.08
  },
  "ch1_pawnshop/廚房": {
-  "player": 1.76,
+  "player": 0.99,
   "edge": 2.49
  },
  "ch1_rooftop/屋頂水塔": {
@@ -35,38 +35,38 @@
  "ch1_street/碼頭入口": {
   "player": 4.13,
   "edge": 3.23,
-  "enemy": 2.23
+  "enemy": 0.98
  },
  "ch1_booth_alley/電話亭": {
-  "player": 4.5,
+  "player": 2.95,
   "edge": 7.26
  },
  "ch1_warehouse/看門狗前廳": {
-  "player": 5.25,
+  "player": 4.18,
   "edge": 1.59,
-  "enemy": 6.25
+  "enemy": 4.48
  },
  "ch1_warehouse/閘門廳": {
-  "player": 4.02,
+  "player": 2.77,
   "edge": 1.7,
-  "enemy": 5.48
+  "enemy": 3.92
  },
  "ch1_vault/倉庫深處": {
   "player": 4.4,
   "edge": 1.94,
-  "enemy": 5.12
+  "enemy": 3.7
  },
  "ch1_vault/上層走道": {
-  "player": 5.28,
+  "player": 4.0,
   "edge": 1.61,
-  "enemy": 7.22
+  "enemy": 4.65
  },
  "ch1_handoff/交接櫃": {
   "player": 10.65,
   "edge": 5.66
  },
  "ch1_lounge/復原館": {
-  "player": 2.01,
+  "player": 1.39,
   "edge": 2.9
  },
  "ch1_stall/宵夜麵攤": {

@@ -251,8 +251,9 @@ func _test_enemy_fill_is_separate() -> void:
 	await physics_frames(2)
 	check(is_equal_approx(LightKit.character_fill, baseline_fill) and is_equal_approx(LightKit.enemy_fill, baseline_fill * LightingProfile.MAX_ENEMY_FILL_SCALE),
 			"dark armor can get extra fill without changing the player's exposure")
-	check(enemy.rig != null and is_equal_approx(enemy.rig._fill, LightKit.enemy_fill) and is_equal_approx(LightKit.enemy_light_cap, cap_before),
-			"extra enemy fill reaches the real rig while preserving its light cap")
+	check(enemy.rig != null and is_equal_approx(enemy.rig._fill, LightKit.enemy_fill) and LightKit.enemy_light_cap < cap_before
+			and LightKit.enemy_light_cap >= LightKit.CHARACTER_LIGHT_CAP_MIN * LightKit.ENEMY_LEVEL_LIGHT_SHARE * LightKit.ENEMY_LIGHT_GAIN - 0.001,
+			"extra enemy fill reaches the real rig and leaves less room for the lamps, so a pale face or gun does not wash out (%.2f to %.2f)" % [cap_before, LightKit.enemy_light_cap])
 	var plain := LightingProfile.new()
 	plain.id = &"enemy_fill_boundary"
 	plain.ambient_color = Color(0.1, 0.1, 0.1)

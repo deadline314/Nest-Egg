@@ -353,8 +353,9 @@ func _apply() -> void:
 	LightKit.character_fill = clampf(current.character_floor / ambient_luma, 1.0, MAX_CHARACTER_FILL)
 	LightKit.enemy_fill = maxf(1.0, LightKit.character_fill * current.enemy_fill_scale)
 	LightKit.player_light_energy = LightKit.player_light_for(ambient_luma, LightKit.character_fill)
-	LightKit.character_light_cap = LightKit.character_light_cap_for(ambient_luma, LightKit.character_fill)
-	LightKit.enemy_light_cap = LightKit.character_light_cap * LightKit.ENEMY_LIGHT_GAIN
+	LightKit.character_light_cap = LightKit.character_light_cap_for(ambient_luma, LightKit.character_fill) * LightKit.LEVEL_LIGHT_SHARE
+	# 敵人的底光比主角亮多少，燈能再加的就少多少。
+	LightKit.enemy_light_cap = LightKit.character_light_cap_for(ambient_luma, LightKit.enemy_fill) * LightKit.ENEMY_LEVEL_LIGHT_SHARE * LightKit.ENEMY_LIGHT_GAIN
 	var creature_floor := clampf(current.creature_floor, 0.0, 1.0) if is_finite(current.creature_floor) else 0.0
 	LightKit.creature_fill = clampf(creature_floor / ambient_luma, 1.0, MAX_CHARACTER_FILL) if creature_floor > 0.0 else 0.0
 	LightKit.creature_light_cap = LightKit.character_light_cap_for(ambient_luma, maxf(1.0, LightKit.creature_fill)) * LightKit.ENEMY_LIGHT_GAIN
