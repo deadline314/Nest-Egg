@@ -2171,8 +2171,8 @@
 		},
 		"res://data/levels/ch2_market.tres": {
 			"layout": "res://data/levels/ch2_market_map.json",
-			"level_sha256": "fc71163341173cd3468e25257e311e984abdcb473c2ab38fb2998b41f4c77b27",
-			"layout_sha256": "fbe49126339ef9556d636e8f95d69dd6bb73c6bda238ad50b479c8c973253f17",
+			"level_sha256": "ef47c2a8b7fe245bf3a5c355b2d3973069d3233c9d881e0cd7f7e37f58648869",
+			"layout_sha256": "3850eff48e2767d6c7d936b3aaa3065df9db1d5cc825947bfd77a1945a0eee8d",
 			"paths": {
 				"res://art/environment/scene_props/neon_market/neon_market__debt_desk.png": true,
 				"res://art/environment/scene_props/neon_market/neon_market__debt_desk_n.png": false,
@@ -2643,7 +2643,7 @@
 		},
 		"res://data/levels/ch3_clinic.tres": {
 			"layout": "res://data/levels/ch3_clinic_map.json",
-			"level_sha256": "6f0ceb5ef8c635505633613475c60a1e2bbf0c741ab6ea9bfe4c980ae713a62c",
+			"level_sha256": "1cbe65e5a57d98dc04140ecd72cb557d0a6257f5560423bb234afe05aa7cbf02",
 			"layout_sha256": "acbed4c636f555a3995b7918eb5496276662574976ee6b76676fad8bcd357dbd",
 			"paths": {
 				"res://art/environment/scene_props/clinic/clinic__fern_pot.png": true,
@@ -2740,7 +2740,7 @@
 		},
 		"res://data/levels/ch3_gate_hall.tres": {
 			"layout": "res://data/levels/ch3_gate_hall_map.json",
-			"level_sha256": "3ece24c57e0226424d2308a8c1e1f06f56e12e078daf8f6c80f4aa1d5bdfb5ff",
+			"level_sha256": "615ab465f6101962939b4c6651331979846e8d5f3a4985ddfa9e4f7f20a25cf9",
 			"layout_sha256": "33369b1de8b2b613bb64cce60da6f6b2c63f1c214eb319b699d0cc345d5f67ca",
 			"paths": {
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth.png": true,

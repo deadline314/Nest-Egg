@@ -73,4 +73,6 @@ layout_path = "res://data/levels/ch3_clinic_map.json"
 lighting_zones = Array[ExtResource("11_lighting_zone")]([SubResource("Resource_2")])
 meal_round = "res://data/meal_round/clinic.json"
 story_triggers = PackedStringArray()
+unarmed = true
+unarmed_to = 1500.0
 death_credit_cap = 250

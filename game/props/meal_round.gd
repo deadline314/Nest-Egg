@@ -232,7 +232,6 @@ func _grip_ready() -> bool:
 func take() -> void:
 	held = true
 	player.pushing_cart = true
-	player.set_noncombat_room(true)
 	player.load_scale = LOAD
 	player.global_position.x = clampf(_cart_x - float(_spec["cart"]["ahead"]), player.global_position.x - 6.0, player.global_position.x + 6.0)
 	_last_x = player.global_position.x
@@ -248,7 +247,6 @@ func let_go() -> void:
 	_scooping = null
 	if is_instance_valid(player):
 		player.pushing_cart = false
-		player.set_noncombat_room(false)
 		player.load_scale = 1.0
 	if _camera != null:
 		_camera.release_presentation_focus(self)

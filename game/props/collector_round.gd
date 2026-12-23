@@ -29,8 +29,11 @@ const SEEN_TOUCHING := 34.0
 const PACK_UP := 0.9
 const CAUGHT_SECONDS := 2.6
 const CLIMB_HINT := 7.0
-## 拉遠到雨棚上的凜和棚下的利息都看得到全身。
-const VIEW := 0.7
+## 鏡頭拉遠到剛好裝得下雨棚上的凜和棚下的利息（全身），上下各留一點。
+const HEAD := 58.0
+const FRAME_TOP := 20.0
+const FRAME_BOTTOM := 18.0
+const FAR := 0.68
 const AVOID := 118.0
 const ROPE := Color("8a7450")
 ## 吊到頂的時候，籃口離雨棚多遠。
@@ -52,6 +55,7 @@ var _npc: NpcActor
 var _home := 0.0
 var _other: NpcActor
 var _camera: LevelCamera
+var _stand := 0.0
 var _time := 0.0
 var _sky_time := 0.0
 var _spell := 0
@@ -140,6 +144,8 @@ func _physics_process(delta: float) -> void:
 		return
 	if _npc == null:
 		_npc = _find(str(_spec["npc"]))
+		if _npc != null:
+			_npc.set_meta(MapBubbles.LISTENED, true)
 		_home = _at()
 		return
 	if state == State.OFF:
@@ -580,14 +586,22 @@ func _watch(on: bool) -> void:
 		_camera = null
 		return
 	# 上下兩層都要看得到：雨棚上的凜和底下的利息。
+	var camera := _camera if is_instance_valid(_camera) else get_viewport().get_camera_2d() as LevelCamera
+	if camera == null:
+		return
 	var toward := clampf((_at() - player.global_position.x) * 0.5, -110.0, 110.0)
-	var point := Vector2(player.global_position.x + toward, (float(_spec["roof_y"]) + float(_spec["floor_y"])) * 0.5 - 24.0)
+	if _stand == 0.0 or player.is_on_floor():
+		_stand = player.global_position.y   # 跳起來時鏡頭不跟著晃
+	var floor_y := float(_spec["floor_y"])
+	var top := minf(_stand, floor_y - 60.0) - HEAD - FRAME_TOP
+	var bottom := floor_y + FRAME_BOTTOM
+	var view := clampf(player.get_viewport_rect().size.y / camera.tuning.zoom / (bottom - top), FAR, 1.0)
+	var point := Vector2(player.global_position.x + toward, (top + bottom) * 0.5)
 	if not is_instance_valid(_camera):
-		var camera := get_viewport().get_camera_2d() as LevelCamera
-		if camera != null and camera.acquire_presentation_focus(self, point, VIEW):
+		if camera.acquire_presentation_focus(self, point, view):
 			_camera = camera
 	else:
-		_camera.move_presentation_focus(self, point, VIEW)
+		_camera.move_presentation_focus(self, point, view)
 
 
 func _sprite(id: String, parent: Node) -> Sprite2D:

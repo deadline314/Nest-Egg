@@ -340,6 +340,10 @@ def _build_mezzanine_v1():
     return a
 
 
+# 沒有要打的東西，槍收著：診所只有最後那面裂開的牆要打，門禁大廳等工作架停下來以後。
+UNARMED = {'clinic': {'unarmed': 'true', 'unarmed_to': '1500.0'}, 'gate_hall': {'unarmed': 'true', 'unarmed_after': '&"ch3_janus_disabled"'}}
+
+
 def build_clinic():
     """M5a 公開櫃檯與閱覽桌、M5b 核閱工作廊：芷姐（C04）、公開報表（C05）、送午飯（C05～C08，NE-588）、寄存櫃（C09）。"""
     a = Area('clinic', '夾層診所', 104, 20, indoor=True)
@@ -756,7 +760,7 @@ def main():
     sunlit = {'glass_edge', 'showroom', 'office_hall'}
     for a in areas[1:]:
         lighting_events = [('pump_drained', 12, a.w - 2, 'pump_drained', 'ch3_pump_low')] if a.id == 'pump' else ()
-        kit.write_level(a, lighting_events=lighting_events, meal_round='res://data/meal_round/clinic.json' if a.id == 'clinic' else '', **({'rain': 'false'} if a.id in sunlit else {}))
+        kit.write_level(a, lighting_events=lighting_events, meal_round='res://data/meal_round/clinic.json' if a.id == 'clinic' else '', **({'rain': 'false'} if a.id in sunlit else {}), **UNARMED.get(a.id, {}))
 
 
 if __name__ == '__main__':

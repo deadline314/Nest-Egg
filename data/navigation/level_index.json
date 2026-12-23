@@ -159,7 +159,7 @@
 			"height": 40.0,
 			"id": "ch2_market",
 			"layout_path": "res://data/levels/ch2_market_map.json",
-			"sha256": "fc71163341173cd3468e25257e311e984abdcb473c2ab38fb2998b41f4c77b27",
+			"sha256": "ef47c2a8b7fe245bf3a5c355b2d3973069d3233c9d881e0cd7f7e37f58648869",
 			"tile_size": 16.0
 		},
 		{
@@ -195,7 +195,7 @@
 			"height": 24.0,
 			"id": "ch3_clinic",
 			"layout_path": "res://data/levels/ch3_clinic_map.json",
-			"sha256": "6f0ceb5ef8c635505633613475c60a1e2bbf0c741ab6ea9bfe4c980ae713a62c",
+			"sha256": "1cbe65e5a57d98dc04140ecd72cb557d0a6257f5560423bb234afe05aa7cbf02",
 			"tile_size": 16.0
 		},
 		{
@@ -204,7 +204,7 @@
 			"height": 24.0,
 			"id": "ch3_gate_hall",
 			"layout_path": "res://data/levels/ch3_gate_hall_map.json",
-			"sha256": "3ece24c57e0226424d2308a8c1e1f06f56e12e078daf8f6c80f4aa1d5bdfb5ff",
+			"sha256": "615ab465f6101962939b4c6651331979846e8d5f3a4985ddfa9e4f7f20a25cf9",
 			"tile_size": 16.0
 		},
 		{

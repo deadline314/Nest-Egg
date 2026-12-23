@@ -495,6 +495,7 @@ func _physics_process(delta: float) -> void:
 	if not _initialization_complete or _layout == null or not is_instance_valid(player):
 		return
 	_check_story_triggers()
+	_put_gun_away()
 	_update_lighting_events()
 	if _arena_triggered or _layout.arena_x < 0.0:
 		return
@@ -536,6 +537,14 @@ func _begin_intro() -> void:
 			push_error("[Level] %s 的 after_intro_portal「%s」在地圖上找不到" % [data.id, data.after_intro_portal])
 		else:
 			portal.try_use()
+
+
+func _put_gun_away() -> void:
+	if not data.unarmed:
+		return
+	var away := (data.unarmed_after.is_empty() or GameState.has_flag(data.unarmed_after)) and (data.unarmed_to <= 0.0 or player.global_position.x < data.unarmed_to)
+	if player.is_noncombat_room() != away:
+		player.set_noncombat_room(away)
 
 
 ## 氣泡的講者在地圖上的位置：凜是玩家，其餘是 speaker 對得上、目前在場的場景人物（物件與耳機裡的聲音不算）；

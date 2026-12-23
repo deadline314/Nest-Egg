@@ -107,6 +107,12 @@ const MAX_CHANNEL_RESULT_FLAGS := 64
 @export_file("*.json") var meal_round := ""
 ## 跟著收帳人走一圈的資料檔（CollectorRound，NE-587）；空字串代表這一區沒有。
 @export_file("*.json") var collector_round := ""
+## 這一區沒有要打的東西：凜把槍收著，準星與彈藥也不顯示。
+@export var unarmed := false
+## 有寫的話，這個旗標成立以後才收（例如頭目停下來以後）。
+@export var unarmed_after := &""
+## 大於 0 時只收到這個 x（像素）為止：再過去有要打破的東西。
+@export var unarmed_to := 0.0
 @export_group("Environment")
 ## 環境主題（地形材質、建築立面、道具、背景層）。留空時沿用單一金屬面板與程式繪製立面。
 @export var environment: EnvironmentTheme

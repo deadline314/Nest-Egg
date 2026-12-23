@@ -587,10 +587,11 @@ def build_market():
     a.buildings = [(112, 'street_slate', '13', ['01', '12', '02'], '01'),
                    (120, 'street_flat', '356', ['045'], '011')]
     # 跟著收帳人走一圈（NE-587）：每一攤旁邊都能爬回雨棚上。
-    for x in (62, 80, 106):
-        a.platform(x, x + 3, 32)
-        a.platform(x + 4, x + 7, 28)
-    a.level_options = {'collector_round': 'res://data/collector_round/market.json'}
+    # 攤子上面的西半段雨棚離地九格，跟的人和被跟的人才能一起放進近一點的畫面。
+    for x, low, high in ((62, 33, 30), (80, 33, 30), (106, 32, 28)):
+        a.platform(x, x + 3, low)
+        a.platform(x + 4, x + 7, high)
+    a.level_options = {'collector_round': 'res://data/collector_round/market.json', 'unarmed': 'true'}
     # 市集的街燈照過場舞台換成紅燈籠（NE-462：舞台是一串串紅燈籠下的攤子）；燈在第二版版面裡的新位置照格子找。
     a.map_extra = getattr(a, 'map_extra', {})
     for y, row in enumerate(a.grid.rows()):

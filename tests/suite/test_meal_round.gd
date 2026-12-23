@@ -151,7 +151,10 @@ func _test_greedy_round() -> void:
 	check(GameState.has_flag(MealRound.SERVED) and not meal.held, "after the bowl nobody takes, the round is done")
 	check(GameState.get_flag(MealRound.FULLEST) == "iv", "she remembers whose bowl was too full")
 	check(_lit(meal) == 11, "eleven lamps are on")
-	check(not level.player.is_noncombat_room() and is_equal_approx(level.player.load_scale, 1.0), "her hands are free again")
+	check(level.player.is_noncombat_room() and is_equal_approx(level.player.load_scale, 1.0), "her hands are free again and the gun stays put away")
+	level.player.global_position.x = 1520.0
+	await frames(4)
+	check(not level.player.is_noncombat_room(), "beside the cracked wall she can use it")
 	check(Story.resolve_dispatch(&"ch3_dispatch_zhi") == &"ch3_t_c08_result", "Sister Zhi has the papers ready")
 	await end_level(level)
 
@@ -182,6 +185,7 @@ func _test_gatekeeper_takes_the_bowl() -> void:
 	level.player.global_position = jia.global_position + Vector2(-24.0, 0.0)
 	await frames(60)
 	check(jia._actor.facing == -1, "he turns to Rin while his hands are empty")
+	check(level.player.is_noncombat_room() and not level.hud.crosshair.visible, "with the rack stopped there is nothing left to shoot, so the gun is away beside his desk")
 	GameState.set_flag(&"ch3_jia_fed")
 	await frames(130)
 	var bowl := jia._actor.get_node("Held_front") as Node2D

@@ -4,7 +4,7 @@ extends TestSuite
 
 const MARKET := "res://data/levels/ch2_market.tres"
 const LOADING := "res://data/levels/ch2_loading.tres"
-const ROOF := 383.0
+const ROOF := 431.0
 
 
 func run() -> void:
@@ -62,6 +62,11 @@ func _test_listening() -> void:
 		return
 	_quiet(level, round)
 	await frames(50)
+	var shown := level.get_viewport().get_canvas_transform().affine_inverse() * level.get_viewport_rect()
+	check(shown.encloses(Rect2(level.player.global_position + Vector2(-12, -70), Vector2(24, 70))) and shown.encloses(Rect2(round._npc.global_position + Vector2(-12, -58), Vector2(24, 64))), "Rin and Vig are both in the picture from head to foot")
+	check(level.get_viewport_rect().size.y / shown.size.y > 1.45, "and the picture is close enough to follow him")
+	check(level.player.is_noncombat_room() and not level.hud.crosshair.visible and not level.hud.instruments.occupied_rects().has("weapon"), "no gun, no crosshair and no ammunition on this street")
+	check(round._npc.has_meta(MapBubbles.LISTENED), "what he says is written as large as what is said to Rin")
 	check(round.caught == 0, "standing still in the quiet is safe")
 	Input.action_press(&"move_down")
 	await frames(20)
@@ -110,6 +115,7 @@ func _test_whole_round() -> void:
 		check(GameState.has_flag(StringName(str(round._stops[i]["flag"]))), "stop %d is finished and kept" % i)
 	check(round.state == CollectorRound.State.OFF and is_equal_approx(round._rain.rain, rain), "afterwards the rain is as before")
 	check(not round._npc.occupied, "and he can be spoken to again")
+	check(level.player.is_noncombat_room(), "the gun does not jump into her hand when the round ends")
 	await end_level(level)
 
 

@@ -57,6 +57,8 @@ var _layout_obstacles: Array[Rect2] = []
 const SPEAKERS := 2
 ## 路人閒聊的說話聲比對主角說的話小。
 const AMBIENT_VOICE_DB := -6.0
+## 凜正在跟蹤、偷聽的人帶著這個記號：他的話是這一段的重點，字照對凜說的話那樣大。
+const LISTENED := &"listened_to"
 const READ_TAIL := 0.9
 var _speeches: Array[LineSpeech] = []
 
@@ -83,8 +85,8 @@ func show_lines(scene_id: StringName, lines: Array[Dictionary], request := 0) ->
 		scene_finished.emit(scene_id)
 		return
 	_batch_serial += 1
-	# 有凜參與的、敵人說的（是當下要應付的事，NE-583）是對她說的話；其餘是路人自己的閒聊（優先順序較低、樣子更小更淡）。
-	var addressed := lines.any(func(l: Dictionary) -> bool: return str(l.get("speaker", "")) == "rin" or _anchor_of(str(l.get("speaker", ""))) is Enemy)
+	# 有凜參與的、敵人說的（是當下要應付的事，NE-583）、她正在偷聽的人說的，是對她說的話；其餘是路人自己的閒聊（優先順序較低、樣子更小更淡）。
+	var addressed := lines.any(_matters_to_rin)
 	var voice: int = TextTraffic.Voice.ADDRESSED if addressed else TextTraffic.Voice.AMBIENT
 	for i in lines.size():
 		var target := _anchor_of(str(lines[i].get("speaker", "")))
@@ -93,6 +95,12 @@ func show_lines(scene_id: StringName, lines: Array[Dictionary], request := 0) ->
 		var presence := Callable(target, &"is_present") if target != null and target.has_method(&"is_present") else Callable()
 		_queue.append({"id": scene_id, "line": lines[i], "last": i == lines.size() - 1, "batch": _batch_serial, "request": request, "presence": presence, "voice": voice})
 	set_process(true)
+
+
+func _matters_to_rin(line: Dictionary) -> bool:
+	var speaker := str(line.get("speaker", ""))
+	var who := _anchor_of(speaker)
+	return speaker == "rin" or who is Enemy or (who != null and who.has_meta(LISTENED))
 
 
 ## 這些句子的講者是不是全都在地圖上（是才用氣泡，否則整段改用通訊面板）。

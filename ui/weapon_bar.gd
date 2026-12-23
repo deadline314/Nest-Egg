@@ -140,6 +140,8 @@ func _process(delta: float) -> void:
 		var box := Rect2(feet, PLAYER_BOX.size * to_screen.get_scale())
 		if box.intersects(get_global_rect()):
 			target = MAKE_WAY_ALPHA
+	if player != null and player.is_noncombat_room():
+		target = 0.0
 	modulate.a = move_toward(modulate.a, target, delta * MAKE_WAY_SPEED)
 
 

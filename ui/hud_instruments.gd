@@ -25,6 +25,8 @@ const KICK_TIME := 0.09
 const KICK := 3.0
 
 var presence := HudPresence.new()
+## 手上能不能用槍（1 → 0 淡出）。
+var _armed := 1.0
 var health := -1
 var max_health := 0
 var guard_ratio := 1.0
@@ -139,6 +141,10 @@ func _process(delta: float) -> void:
 	var before := presence.alpha
 	presence.update(delta, hold, not always, hidden)
 	animating = animating or presence.alpha != before
+	# 用不到槍的時候彈藥整塊收起來；準星與身旁的彈匣看的也是主角的這個狀態。
+	var armed := 0.0 if is_instance_valid(player) and player.is_noncombat_room() else 1.0
+	animating = animating or _armed != armed
+	_armed = move_toward(_armed, armed, delta * (presence.fade_out_speed if armed == 0.0 else presence.fade_in_speed))
 	_rest = move_toward(_rest, HealthPulse.rest_alpha() if health < max_health and not hidden else 0.0, delta * (presence.fade_in_speed if hidden else presence.fade_out_speed))
 	if _kick < KICK_TIME:
 		animating = true
@@ -152,7 +158,7 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	var alpha := presence.alpha
+	var alpha := _weapon_alpha()
 	_fill.visible = false
 	if max_health > 0 and _vitals_alpha() > 0.01:
 		_draw_vitals(_vitals_alpha())
@@ -163,6 +169,10 @@ func _draw() -> void:
 # ---------------------------------------------------------------------------
 # 左上：生命
 # ---------------------------------------------------------------------------
+
+func _weapon_alpha() -> float:
+	return presence.alpha * _armed
+
 
 ## 戰鬥外淡掉；沒滿血時不會完全消失。
 func _vitals_alpha() -> float:
@@ -232,7 +242,7 @@ func occupied_rects() -> Dictionary:
 	var out := {}
 	if max_health > 0 and _vitals_alpha() > 0.01:
 		out["vitals"] = _vitals_rect()
-	if weapon != null and presence.alpha > 0.01:
+	if weapon != null and _weapon_alpha() > 0.01:
 		out["weapon"] = _weapon_rect()
 	return out
 
