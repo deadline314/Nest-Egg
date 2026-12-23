@@ -41,10 +41,10 @@ def _old_k(source, dispatch):
     source.add(SUMMARY, "5.08", steps=ch5_backup_trade.summary_steps(say), when=ready, mode="animated",
                completion=(set_flag(EXPLAINED),), cancel_on_skip=True)
     source.add("ch5_t_backup_clause_hint", "5.08", (
-        ("old_k", "要贖的話，條件寫在桌上那張。妳自己看。"),
+        ("old_k", "要怎麼拿回來，桌上那張紙有寫。妳自己拿去看。"),
     ), when=all_of(flag(EXPLAINED), negate(flag(CLAUSE_READ))), mode="animated")
     source.add("ch5_t_backup_revisit", "5.08", (
-        ("rin", "上面寫可以拿回來。……你想要嗎？"), DECISION,
+        ("rin", "上面說你忘掉的可以拿回來。……你想拿回來嗎？"), DECISION,
     ), when=flag(CLAUSE_READ), mode="animated")
 
 
@@ -55,10 +55,10 @@ def _appendix(source, dispatch):
                completion=(set_flag(CLAUSE_READ), set_flag(CONSENT_STATUS, AWAITING)))
     source.add("ch5_t_redemption_revisit", "5.08", CLAUSE, when=flag(CLAUSE_READ), mode="animated")
     source.add("ch5_t_redemption_ask_first", "5.08", (
-        ("rin", "我要先問他。我不想又偷看。"),
+        ("rin", "我要先問過他，我不想再偷看他的東西了。"),
     ), when=all_of(flag(CONFIRMED), negate(flag(EXPLAINED))), mode="animated")
     source.add("ch5_t_redemption_chair_first", "5.08", (
-        ("rin", "椅子我還沒看完。"),
+        ("rin", "那張椅子我還沒有看完。"),
     ), when=negate(flag(CONFIRMED)), mode="animated")
 
 

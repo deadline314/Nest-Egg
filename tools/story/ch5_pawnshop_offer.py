@@ -13,16 +13,16 @@ REFUSE = "ch5_t_ye_decline"
 ASK = "ch5_t_ye_ahan"
 
 OFFER_LINES = (
-    ("ye", "四十八萬信用點。妳照常工作，帳本的事就到這裡。"),
-    ("rin", "剛好可以買一間晴岸的房子。……妳們連這個都查。"),
-    ("ye", "妳是我們最好的樣本。文件在桌上，簽了，今天就能領。"),
+    ("ye", "我們願意付妳四十八萬信用點。妳之後照常工作，帳本的事就不要再查了。"),
+    ("rin", "剛好可以買一間晴岸的房子。……妳們連我想買房子都去查了。"),
+    ("ye", "妳是我們最好的樣本，我們當然會查。文件就在桌上，妳簽好名，今天就可以領到錢。"),
 )
 REFUSAL = Option("refuse", "不簽這份保密要約", REFUSE, "帳本跟紀錄都留在自己手上。")
 QUESTION = Option("ask_ahan", "問她手背上的名字", ASK, "問她阿翰是誰。")
 LEAVE = Option("leave", "先離開", None, "可以再到工作桌找葉談。")
 DECLINE_LINES = (
-    ("rin", "拿回去。有人叫我不要亂簽名。"),
-    ("ye", "明白了。我會照實回報。"),
+    ("rin", "妳拿回去吧。我家的人叫我不要亂簽名。"),
+    ("ye", "我知道了，我會照實跟上面報告。"),
 )
 # CH5-3 同一個數字（ST-71）：要約與拒簽在當舖櫃台的舞台上演（tools/story/ch5_offer_counter.py），台詞與選項不變
 OFFER_STEPS = ch5_offer_counter.offer_steps(say, OFFER_LINES)
@@ -44,15 +44,15 @@ def _negotiation(source, dispatch):
                when=pending, options=(REFUSAL, LEAVE), cancel_choice_on_back=True)
     source.add(REFUSE, "5.09", steps=ch5_offer_counter.decline_steps(say, DECLINE_LINES), when=pending, mode="animated", cancel_on_skip=True, completion=(set_flag(DECLINED),))
     source.add("ch5_t_ye_revisit_with_ahan", "5.09", (
-        ("ye", "要約我已經收回了。還有別的事嗎？"),
+        ("ye", "文件我已經收回來了。妳還有別的事嗎？"),
     ), when=all_of(closed, can_ask), options=(QUESTION, LEAVE), cancel_choice_on_back=True)
     source.add("ch5_t_ye_revisit", "5.09", (
-        ("ye", "要約已經收回了。桌上是影本，妳可以留著。"),
+        ("ye", "正本我已經收回來了。桌上那份是影本，妳可以留著。"),
     ), when=all_of(entered, closed), mode="animated")
     source.add(ASK, "5.09", steps=(
-        say("rin", "妳手上寫的阿翰，是妳哥吧。"),
+        say("rin", "妳手上寫的那個阿翰，是妳哥哥吧。"),
         wait(0.45),
-        say("ye", "……每天早上都要再寫一次。洗手的時候就會洗掉。"),
+        say("ye", "……對。我每天早上都要重寫一次，因為洗手就會洗掉。"),
     ), when=can_ask, mode="animated", cancel_on_skip=True, completion=(set_flag(ASKED),))
 
 
@@ -61,9 +61,9 @@ def _read_papers(source, dispatch):
     quote = ("label", "保密要約上寫著 480,000 信用點，還沒簽名。")
     selection = flag("sq3_room_proposal_done")
     proposals = (
-        ("morning", "是早上有太陽的那間。……我都還沒問過他要不要。"),
-        ("quiet", "是很安靜的那間。……我都還沒問過他要不要。"),
-        ("late", "是下午有太陽的那間。……我都還沒問過他要不要。"),
+        ("morning", "剛好是早上有太陽那間的價錢。……我都還沒有問過他喜不喜歡。"),
+        ("quiet", "剛好是很安靜那間的價錢。……我都還沒有問過他喜不喜歡。"),
+        ("late", "剛好是下午有太陽那間的價錢。……我都還沒有問過他喜不喜歡。"),
     )
     entries = []
     for room, line in proposals:

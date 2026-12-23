@@ -34,20 +34,20 @@ def install(source, dispatch, chapter):
     notice = "ch5_t_gray_wage_menu"
     dispatch[COUNTER] = ["ch5_t_gray_wage_paid", notice, "ch5_t_gray_wage_wait"]
     source.add("ch5_t_gray_wage_wait", "5.10",
-               (("rin", "葉還在店裡。我先回去。"),), when=negate(eligible))
+               (("rin", "葉還在店裡等，我要先回去一趟。"),), when=negate(eligible))
     source.add(notice, "5.10", (
         ("label", f"這一期工錢是 {AMOUNT} 信用點。付清以後，可以從小桌旁邊走到電話亭巷。"),
-        ("rin", "八百。……每次把我抬回家，都是他在付這個？"),
+        ("rin", "八百。……每次人家把我載回來，這個錢都是老K在付嗎？"),
     ), when=unpaid, options=(
         Option("pay", f"支付 {AMOUNT} 信用點。", PAY, "付清這一期，灰道的第一段會打開。"),
         Option("street", "先走上面的街。", None, "從港區街道走到電話亭巷。"),
     ), cancel_choice_on_back=True)
     source.add(PAY, "5.10", (
-        ("rin", "這一期我來付。收據要寫我的名字。"),
+        ("rin", "這一期的錢我自己付，收據要寫我的名字。"),
     ), when=unpaid, mode="animated", cancel_on_skip=True,
         completion=(transaction(TRANSACTION), grant(RECEIPT), set_flag(PAID)))
     source.add(INSUFFICIENT, "5.10", (
-        ("rin", "錢不夠。……我走上面好了。"),
+        ("rin", "我錢不夠。……那我走上面那條路好了。"),
     ), when=unpaid, mode="animated")
     source.add("ch5_t_gray_wage_paid", "5.10", (
         ("label", "這一期付清了。裡面的回口要從小桌那邊拉開。"),
@@ -56,11 +56,11 @@ def install(source, dispatch, chapter):
     dispatch[LATCH] = ["ch5_t_gray_latch_open", "ch5_t_gray_latch_release"]
     source.add("ch5_t_gray_latch_release", "5.10", steps=(
         dict(do="world_action", id="ch5_gray_latch_press"),
-        say("rin", "把它扳下去，以後就可以從電話亭走回來。"),
+        say("rin", "把這個扳下去，之後就可以從電話亭這邊走回來了。"),
     ), when=all_of(flag(PAID), negate(flag(UNLATCHED))), mode="animated", cancel_on_skip=True,
         completion=(set_flag(UNLATCHED),))
     source.add("ch5_t_gray_latch_open", "5.10", (
-        ("rin", "回家走這裡比較快。"),
+        ("rin", "從這裡回家比較快。"),
     ), when=flag(UNLATCHED), mode="animated")
 
     source.quests.append(Quest(

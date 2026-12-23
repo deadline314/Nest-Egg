@@ -103,6 +103,6 @@ def add_seal(source, dispatch) -> None:
 def add_notice(source, dispatch, chapter) -> None:
     source.bindings[NOTICE] = Binding("object", chapter, f"res://data/npcs/ch5_{NOTICE}.tres")
     source.add("ch5_t_inspection_notice", "5.09", steps=(
-        *_open(NOTICE_STAGE.ident), wait(5.0), say("rin", "……他們說好不會來查的。"), wait(0.6), fade(1.0, 0.8),
+        *_open(NOTICE_STAGE.ident), wait(5.0), say("rin", "……他們不是答應老K不會來查嗎？"), wait(0.6), fade(1.0, 0.8),
     ), when=flag(DECLINED), mode="animated", completion=(set_flag(NOTICE_READ),))
     dispatch[NOTICE] = ["ch5_t_inspection_notice"]

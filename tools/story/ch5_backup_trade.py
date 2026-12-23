@@ -92,8 +92,8 @@ INSERT = Stage(
     ),
 )
 
-FACT = "我把妳賣給了讓妳活著的人。葉要樣本，我給她備份，她就不來查這張椅子。"
-DECISION = "忘掉的可以贖。可是妳死的那四十次，我也要再記一遍。……讓我想想。"
+FACT = "葉說她要樣本，我就把妳的備份賣給她。她答應我不來查這張椅子，這樣妳死了，我還可以叫妳回來。"
+DECISION = "我忘掉的那些可以拿回來。可是拿回來，妳死掉的那四十次，我也全部都要再想起來。……妳讓我想一想。"
 
 
 def _reach(who, to, time=0.5, wait_for=True, angle=0.0):
@@ -141,13 +141,13 @@ def explain_steps(say):
     return (
         *_open(False),
         cam(**SHOT_RIN, t=0.0), wait(0.4),
-        say("rin", "筆記最後一頁是空的。你每天問我的那句，怎麼沒寫？"),
+        say("rin", "你筆記的最後一頁是空的。你每天都在問我的那句，怎麼沒有寫上去？"),
         cam(**SHOT_K, t=0.0), wait(0.3),
-        say("old_k", "那句不用寫。"),
+        say("old_k", "那句我不會忘記，不用寫。"),
         wait(0.6),
         cam(**CLOSE_RIN, t=0.0, feet=RIN_FEET), wait(2.2),
         cam(**SHOT_RIN, t=0.0, feet=FLOOR), wait(0.3),
-        say("rin", "椅子上寫你的名字。……你拿我去換了什麼？"),
+        say("rin", "那我的備份呢？……你拿去跟他們換了什麼？"),
         # 他走到錨椅後面，手擱在椅背上
         cam(**SHOT_TWO, t=2.0),
         move("old_k", K_CHAIR_X, FLOOR, t=2.0), face("old_k", 1),
@@ -157,19 +157,19 @@ def explain_steps(say):
         cam(**CLOSE_RIN, t=0.0, feet=RIN_FEET), wait(2.6),
         cam(**CLOSE_K, t=0.0, feet=K_FEET), wait(1.8),
         cam(**SHOT_K, t=0.0, feet=FLOOR), wait(0.3),
-        say("old_k", "椅子那些，不是替妳付的。是我自己要付。"),
+        say("old_k", "坐那張椅子是我自己願意的，妳不要覺得是妳害的喔。"),
         cam(**SHOT_RIN, t=0.0), wait(0.3),
-        say("rin", "我沒叫你付。"),
+        say("rin", "我又沒有叫你這樣做。"),
         cam(**SHOT_K, t=0.0), wait(0.3),
-        say("old_k", "妳也沒問過是誰付的。"),
+        say("old_k", "妳也從來沒有問過我，是誰幫妳付的啊。"),
         # 沒有人說話；他的手離開椅背，她轉向放附頁的桌子
         cam(**SHOT_WIDE, t=0.0, feet=WIDE_FEET),
         _let_go("old_k", time=0.6, wait_for=False),
         wait(1.4), face("rin", 1), wait(1.8),
         cam(**SHOT_RIN, t=0.0), wait(0.3),
-        say("rin", "那現在怎麼辦？"),
+        say("rin", "那現在要怎麼辦？"),
         cam(**SHOT_K, t=0.0), wait(0.3),
-        say("old_k", "妳去賺妳的錢啊。不是要買房子？"),
+        say("old_k", "妳就繼續去賺妳的錢啊。妳不是說要買房子嗎？"),
         wait(0.8),
         *_appendix_ending(say),
     )

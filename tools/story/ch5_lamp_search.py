@@ -22,23 +22,23 @@ DEFAULTS = {**{name: False for name in (*SPEC["writes"]["labels"], *SPEC["writes
             HOOK: "unset"}
 # 標籤 -> (第一章老K說過的話, 凜這次說的)
 PRESSED = {
-    "watch": ("他說明天來，那就留到明天喔。", "字不見了。……底下壓了好幾層，一次寫得比一次短。"),
-    "raincoat": ("擋過一次就夠啦。", "這張也是，寫到最後只剩兩個字。"),
+    "watch": ("他說明天來，那就留到明天喔。", "這張寫了又擦掉，重寫了好幾次。……他每次寫的，都比上次更短。"),
+    "raincoat": ("擋過一次就夠啦。", "這張也是，寫到最後就只剩兩個字了。"),
 }
 
 
 def install(source):
     source.add("ch5_b_power_out", "5.01", (
-        ("rin", "跳電了。"), ("rin", "工作檯上那盞燈是裝電池的，還亮著。"),
+        ("rin", "跳電了。"), ("rin", "工作檯上那盞燈是裝電池的，還可以用。"),
     ), mode="bubbles")
-    source.add("ch5_b_lamp_sways", "5.01", (("rin", "燈拿在手上一直晃，要找個地方掛起來。"),), mode="bubbles")
-    source.add("ch5_b_worn_floor", "5.01", (("rin", "地板都磨白了，一路到地下室門口。"),), mode="bubbles")
+    source.add("ch5_b_lamp_sways", "5.01", (("rin", "燈拿在手上一直晃，我看不清楚，要找個地方掛起來。"),), mode="bubbles")
+    source.add("ch5_b_worn_floor", "5.01", (("rin", "從這裡到地下室門口，地板都被踩到磨白了。"),), mode="bubbles")
     for name, (then, now) in PRESSED.items():
         source.add(f"ch5_t_{name}_pressed", "5.01", steps=(
             {"do": "branch", "when": {"flag": f"ch1_label_{name}_seen", "equals": True}, "steps": [say("old_k", then)]},
             say("rin", now),
         ), mode="animated")
-    source.add("ch5_t_lift_catch", "5.01", (("rin", "懷錶跟雨衣。……他不會忘記寫的。"),), mode="animated")
+    source.add("ch5_t_lift_catch", "5.01", (("rin", "懷錶跟雨衣，連這兩件他都會忘。……他以前從來不會忘的。"),), mode="animated")
     source.quests.extend((
         Quest("ch5_blank_labels", "main", "用電池燈照貨架上的標籤",
               "老K到樓下看漏水，店裡跳電了，只剩工作檯上那盞電池燈。",
