@@ -49,7 +49,8 @@
           150.98,
           354.14
         ],
-        "glow": "parts/turn_torso_quarter_glow.png"
+        "glow": "parts/turn_torso_quarter_glow.png",
+        "glow_gain": 0.69
       },
       "front": {
         "file": "parts/turn_torso_front.png",
@@ -61,7 +62,8 @@
           144.0,
           352.5
         ],
-        "glow": "parts/turn_torso_front_glow.png"
+        "glow": "parts/turn_torso_front_glow.png",
+        "glow_gain": 0.69
       }
     },
     {
@@ -81,7 +83,8 @@
           116.0,
           137.0
         ],
-        "glow": "parts/turn_pelvis_quarter_glow.png"
+        "glow": "parts/turn_pelvis_quarter_glow.png",
+        "glow_gain": 0.89
       },
       "front": {
         "file": "parts/turn_pelvis_front.png",
@@ -93,7 +96,8 @@
           128.0,
           155.0
         ],
-        "glow": "parts/turn_pelvis_front_glow.png"
+        "glow": "parts/turn_pelvis_front_glow.png",
+        "glow_gain": 0.89
       }
     },
     {

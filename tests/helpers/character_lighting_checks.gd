@@ -73,7 +73,7 @@ static func rig_attachments(s: TestSuite) -> void:
 
 
 static func _rin_emitters(s: TestSuite, rig: CharacterRig) -> void:
-	var gains := {&"foot_back": 1.04, &"foot_front": 1.04, &"armor_torso": 1.15, &"armor_pelvis": 1.48}
+	var gains := {&"foot_back": 1.04, &"foot_front": 1.04, &"armor_torso": 0.69, &"armor_pelvis": 0.89}
 	var found := 0
 	for index in rig._parts.size():
 		var part: CanvasItem = rig._parts[index]
@@ -86,6 +86,16 @@ static func _rin_emitters(s: TestSuite, rig: CharacterRig) -> void:
 				s.check(child.self_modulate.is_equal_approx(Color(expected, expected, expected, 1.0)), "lighting: %s applies the authored gain to its emitter" % part.name)
 		s.check(is_equal_approx(part.self_modulate.r, rig._part_tints[index]), "lighting: %s retains its diffuse tint" % part.name)
 	s.check(found == gains.size(), "lighting: the original four Rin emitter nodes are reused")
+	# 轉身用的圖和側面一樣亮，轉身時燈條不會閃一下。
+	var turned := 0
+	rig.enable_turn()
+	for node: Node in rig.find_children("turn_*", "Sprite2D", true, false):
+		for part: String in ["torso", "pelvis"]:
+			var glow := node.get_child(0) as Sprite2D if node.get_child_count() > 0 else null
+			if glow != null and glow.texture.resource_path.contains("turn_%s_" % part):
+				turned += 1
+				s.check(is_equal_approx(glow.self_modulate.r, CharacterRig.GLOW_INTENSITY * float(gains[StringName("armor_" + part)])), "lighting: %s keeps the side view's glow while turning" % node.name)
+	s.check(turned == 4, "lighting: all four turned pictures of the torso and the hips are checked (%d)" % turned)
 	for invalid: Variant in ["1.2", INF, NAN, -1, 1.51]:
 		s.check(rig._texture_glow_gain(invalid, "test") == 1.0, "lighting: invalid glow gain retains the legacy default")
 

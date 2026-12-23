@@ -561,7 +561,8 @@ func make_turn_art(definition: Variant, where: String) -> Dictionary:
 			return {}
 		var glow := RigLibrary.optional_texture(where.get_base_dir().path_join(str(art["glow"]))) if art.has("glow") else null
 		var sprite := _make_sprite(LitTextures.load_texture(file, Vector2i(RigLibrary.vec2(art.get("size")))), glow,
-				RigLibrary.vec2(art.get("pivot")), RigLibrary.vec2(item.get("offset")), 0.0, 1.0)
+				RigLibrary.vec2(art.get("pivot")), RigLibrary.vec2(item.get("offset")), 0.0,
+				_texture_glow_gain(art.get("glow_gain", 1.0), "turn_%s_%s" % [item["bone"], view]))
 		sprite.name = "turn_%s_%s" % [item["bone"], view]
 		scales.append(-art_scale if art.get("flip", false) else art_scale)
 		sprite.scale = Vector2(scales[-1], art_scale)

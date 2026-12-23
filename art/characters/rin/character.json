@@ -49,7 +49,7 @@
       ],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出",
       "glow": "parts/pelvis_glow.png",
-      "glow_gain": 1.48
+      "glow_gain": 0.89
     },
     "torso": {
       "file": "parts/torso.png",
@@ -63,7 +63,7 @@
       ],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出",
       "glow": "parts/torso_glow.png",
-      "glow_gain": 1.15
+      "glow_gain": 0.69
     },
     "head": {
       "file": "parts/head.png",
