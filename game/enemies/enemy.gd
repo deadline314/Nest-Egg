@@ -456,6 +456,8 @@ func _build_rig() -> void:
 	rig.footstep_db = ENEMY_FOOTSTEP_DB
 	# 骨架畫在敵人自身的疊加圖層（預兆線、標記）之下。
 	rig.show_behind_parent = true
+	_pose_turns += 1
+	_pose_turn = _pose_turns
 	_rig_input.two_handed = data.rig_two_handed
 	_rig_input.shield_forward = data.rig_shield
 	_rig_input.run_speed = maxf(40.0, data.move_speed * 2.0)
@@ -479,23 +481,32 @@ func _drive_rig(delta: float) -> void:
 	_update_rig_action()
 	_rig_state(_rig_input)
 	_rig_wait += delta
-	if _rig_wait < UNSEEN_STEP and _pose_can_wait():
+	if _pose_can_wait():
 		return
 	rig.animate(_rig_wait, _rig_input)
 	_rig_wait = 0.0
+	_posed = true
 	_rig_input.clear_recoil()
 	_rig_input.hurt = false
 
 
-const UNSEEN_STEP := 0.9 / 15.0
-const UNSEEN_MARGIN := 0.2
+static var _pose_turns := 0
+var _pose_turn := 0  ## 每個敵人錯開，不會全擠在同一格算
 var _rig_wait := 0.0
+var _posed := false  ## 剛出現的第一格一定要算，不能露出還沒擺姿勢的樣子
 
 
-## 站在畫面外、什麼都沒在做的敵人，姿勢隔幾格才算一次（NE-581）；要瞄準、挨打、轉身或走動就回到每格。
+## 沒在攻擊、挨打或轉身的敵人不必每格算姿勢（NE-581）：畫面外的四格一次，站著的兩格一次。
+## 沒算的時間留給下一次一起算，動作快慢不變。走路的每格都算：少算一格，踩著地的腳就會來回滑。
 func _pose_can_wait() -> bool:
-	return not _dying and velocity.is_zero_approx() and _rig_input.on_floor and _rig_input.action == &"" and not is_telegraphing() \
-			and not (_rig_input.hurt or _rig_input.staggered or _rig_input.recoil > 0.0) and rig.facing == facing and rig.out_of_view(UNSEEN_MARGIN)
+	var turn := Engine.get_physics_frames() + _pose_turn
+	if not _posed or turn % 4 == 0 or _dying or data.is_boss or rig.facing != facing or is_telegraphing():
+		return false
+	if _rig_input.action != &"" or _rig_input.hurt or _rig_input.staggered or _rig_input.recoil > 0.0 or _rig_input.landed > 0.0:
+		return false
+	if rig.out_of_view(0.0):
+		return true
+	return turn % 2 != 0 and _rig_input.on_floor and velocity.is_zero_approx()
 
 
 # ---------------------------------------------------------------------------

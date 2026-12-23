@@ -26,6 +26,7 @@ func run() -> void:
 	await _test_riot_shield_drops_flat()
 	await _test_corpse_at_a_ledge()
 	await _test_still_corpse_stops_updating()
+	await _test_idle_enemy_skips_poses()
 	check_enemy_data([CALLER], [&"collector_caller_contact"])
 	await _test_caller_brings_backup()
 	await _test_caller_call_breaks_out_of_sight()
@@ -274,6 +275,44 @@ func _test_still_corpse_stops_updating() -> void:
 	check(enemy._corpse_rest._still < CorpseRest.TICKS and enemy.global_position.y > lay_at, "a still body wakes and falls when the floor under it is gone")
 	enemy.queue_free()
 	await end_level(level)
+
+
+## 沒在做事的敵人少算幾次姿勢，動作的時間一格都不少；挨打時每格都算（NE-581）。
+func _test_idle_enemy_skips_poses() -> void:
+	await open_level(10.0)
+	for i in 4:
+		var fresh := spawn("res://data/enemies/grunt.tres", 14.0)
+		fresh.set_physics_process(false)
+		fresh._drive_rig(1.0 / 60.0)
+		check(fresh._rig_wait == 0.0, "a new enemy is posed on its first tick, whatever its turn is")
+		fresh.free()
+	var enemy := spawn("res://data/enemies/grunt.tres", 14.0)
+	await physics_frames(20)
+	enemy.set_physics_process(false)  # 自己一格一格推，敵人不會走動或開槍
+	enemy._telegraph_left = 0.0
+	enemy.velocity = Vector2.ZERO
+	enemy.rig.animate(1.0 / 60.0, enemy._rig_input)
+	var seen := await _count_waits(enemy)
+	check(enemy._rig_input.action == &"" and seen.x == 4.0, "a standing enemy works out its pose every other tick (%d of 8 skipped)" % seen.x)
+	check(absf(seen.y - 8.0) < 1.5, "and its movement keeps the same speed (%.1f ticks shown in 8)" % seen.y)
+	enemy._stun_left = 1.0
+	check((await _count_waits(enemy)).x == 0.0, "a stunned enemy is updated on every tick")
+	enemy._stun_left = 0.0
+	enemy.global_position.x += 3000.0
+	check((await _count_waits(enemy)).x == 6.0, "an enemy outside the picture is updated on one tick in four")
+	enemy.queue_free()
+	await end_level(level)
+
+
+## 推 8 格：x＝沒算姿勢的格數，y＝動作實際走了幾格的時間。
+func _count_waits(enemy: Enemy) -> Vector2:
+	var from := enemy.rig.animator._time
+	var skipped := 0.0
+	for i in 8:
+		await physics_frames(1)
+		enemy._drive_rig(1.0 / 60.0)
+		skipped += 1.0 if enemy._rig_wait > 0.0 else 0.0
+	return Vector2(skipped, (enemy.rig.animator._time - from) * 60.0)
 
 
 func _knock_down(enemy: Enemy) -> void:
