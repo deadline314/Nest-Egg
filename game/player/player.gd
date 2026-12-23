@@ -594,6 +594,10 @@ func _tick_timers(delta: float) -> void:
 			collision_mask |= Layers.PLATFORM
 
 
+## 跟著人走時的速度上限（像素／秒），帶路的場景每格重設；鍵盤只有跑和停，不這樣就只能一直點按。
+var pace_limit := INF
+
+
 func _process_normal(delta: float) -> void:
 	var input_x := Input.get_axis(&"move_left", &"move_right") if is_nan(cart_drive) else cart_drive
 	var down := Input.is_action_pressed(&"move_down")
@@ -606,6 +610,9 @@ func _process_normal(delta: float) -> void:
 		_update_hurtbox_shape()
 
 	var target_speed := input_x * tuning.run_speed * cyber.move_speed_scale() * melee_move_scale() * carry.speed_scale() * load_scale * charged.move_scale()
+	if on_floor and absf(target_speed) > pace_limit:
+		target_speed = signf(target_speed) * pace_limit
+	pace_limit = INF
 	# 背對準星移動（倒退）時稍慢，維持射擊時的控制感。
 	if signf(input_x) != 0.0 and signf(input_x) != float(facing):
 		target_speed *= tuning.backpedal_multiplier

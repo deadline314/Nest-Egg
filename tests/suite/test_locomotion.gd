@@ -98,14 +98,15 @@ func _test_gait_is_smooth() -> void:
 	await frames(1)
 
 
-## 慢走的步頻不比全速跑快；速度夠快（走到跑）之後步頻維持在同一個範圍、不隨速度亂跳。
+## 慢走的步頻不比全速跑快；從走換到跑步頻只會變快，跑起來之後維持在同一個範圍、不隨速度亂跳。
 func _test_stride_scales_with_speed() -> void:
 	var rig := _make()
 	var rates: Array[float] = []
 	for speed in [30.0, 60.0, 90.0, 120.0, 150.0]:
 		rates.append(float(LocomotionAudit.measure(rig, speed, RUN_SPEED)["f_main"]))
 	check(rates[0] < rates[4], "a slow walk steps slower than a full run (%.2f vs %.2f Hz)" % [rates[0], rates[4]])
-	for i in range(2, rates.size()):
+	check(rates[0] <= rates[1] and rates[1] <= rates[2], "going from a walk to a run only quickens the step (%.2f → %.2f → %.2f Hz)" % [rates[0], rates[1], rates[2]])
+	for i in range(3, rates.size()):
 		check(absf(rates[i] - rates[i - 1]) <= 0.5, "the step rate stays steady once the stride has grown (%.2f → %.2f Hz)" % [rates[i - 1], rates[i]])
 	_free(rig)
 	await frames(1)

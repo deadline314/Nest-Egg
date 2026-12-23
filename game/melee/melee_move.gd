@@ -22,12 +22,12 @@ extends RefCounted
 const FIELDS: PackedStringArray = ["follow", "hits", "body", "path", "grip", "feedback"]
 const REACTIONS: PackedStringArray = ["light", "heavy"]
 const MAX_HITS := 6
-const PATH_KEYS := Vector2i(4, 8)
+const PATH_KEYS := Vector2i(4, 10)
 const BODY_LIMITS := {"step": Vector2(-16.0, 24.0), "drop": Vector2(-4.0, 14.0), "twist": Vector2(-0.8, 0.8)}
 const REACH_LIMITS := Vector2(2.0, 14.0)
 const TILT_LIMIT := PI
-## 姿勢的關鍵點數量（art/rigs/action_poses.json 的 rin.melee_<pose>）：每一招 4～6 個。
-const POSE_KEYS := Vector2i(4, 6)
+## 姿勢的關鍵點數量（art/rigs/action_poses.json 的 rin.melee_<pose>）：每一招 4～10 個（骨盆、胸口、手的時間各自錯開）。
+const POSE_KEYS := Vector2i(4, 10)
 const POSE_PREFIX := "rin.melee_"
 const POSES_PATH := "res://art/rigs/action_poses.json"
 const EPSILON := 0.0001
@@ -113,6 +113,16 @@ static func path_at(def: Dictionary, progress: float) -> PackedFloat32Array:
 		def["_path_curve"] = curve
 	return PackedFloat32Array([KeyCurve.sample(curve[1], curve[2], curve[5], progress), KeyCurve.sample(curve[1], curve[3], curve[5], progress),
 			KeyCurve.sample(curve[1], curve[4], curve[5], progress)])
+
+
+## 預備姿勢在動作進度的哪裡（起點之後第一個停住的關鍵點）；連段接過來時從這裡開始演。
+static func windup_at(def: Dictionary) -> float:
+	var path: Variant = def.get("path")
+	if path is Array:
+		for key: Dictionary in path:
+			if float(key["t"]) > 0.0 and bool(key.get("stop", false)):
+				return minf(float(key["t"]), 0.4)
+	return 0.0
 
 
 static func _path_curve(keys: Array) -> Array:

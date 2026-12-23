@@ -1,0 +1,69 @@
+class_name MeleeFlow
+extends RefCounted
+## 連段的銜接（NE-597）：下一刀從上一刀停下來的地方直接接過去，中間不回持刀姿勢。
+## 只決定畫面上現在演哪一招、演到哪裡、刀在哪；出手時間、判定與傷害都照 MeleeModule。
+##  - 收招時已經按了下一下：後半段直接演下一刀的預備，真的出手時也從預備開始演。
+##  - 換招的那一格記下刀的位置與速度，用沒有回彈的彈簧收掉差距，刀走的是連續的弧線。
+## 招式組的 flow 寫 true 才啟用（MeleeSet.flows）。
+
+## 換招的差距每秒收掉多快：照離出手還有多久來定，出手前剛好收完，刀不會先到位再停著等。
+const CATCH_UP := Vector2(14.0, 60.0)
+const CATCH_SPAN := 4.5
+## 上一招的姿勢還占這麼多以上才算接得上，否則照舊從持刀姿勢開始。
+const LINK_FROM := 0.5
+
+var move: Dictionary = {}
+var progress := -1.0
+## 正在演還沒出手的下一刀。
+var early := false
+
+## 骨架這一格多快追上姿勢（每秒）；0＝照動作資料。
+var pull := 0.0
+
+var _linked := false
+var _catch := CATCH_UP.y
+var _shown := Vector3.ZERO  # 握把方向、距離、武器角度
+var _rate := Vector3.ZERO
+var _offset := Vector3.ZERO
+var _offset_rate := Vector3.ZERO
+
+
+## 這一格演哪一招；weight 是上一格招式姿勢占多少。
+func pick(melee: MeleeModule, weight: float) -> void:
+	early = false
+	if not melee.is_active():
+		move = {}
+		progress = -1.0
+		return
+	var next := melee.coming_attack()
+	early = not next.is_empty()
+	var wanted := next if early else melee.attack
+	if not is_same(wanted, move):
+		_linked = weight > LINK_FROM
+		move = wanted
+		_offset = Vector3.INF
+		_catch = clampf(CATCH_SPAN / maxf(0.001, melee.until_strike(move, early)), CATCH_UP.x, CATCH_UP.y)
+	var ready := MeleeMove.windup_at(move)
+	progress = ready if early else melee.pose_progress()
+	if _linked:
+		progress = maxf(progress, ready)
+	pull = _catch if _linked and progress <= ready else 0.0
+
+
+## 刀現在的 (握把方向, 握把離肩膀的距離, 武器相對這個方向的傾角)。
+func path(melee: MeleeModule, delta: float) -> PackedFloat32Array:
+	var sample := melee.path_of(move, progress)
+	if sample.is_empty():
+		return sample
+	var target := Vector3(sample[0], sample[1], sample[0] + sample[2])
+	if not _offset.is_finite():
+		_offset = _shown - target if _linked else Vector3.ZERO
+		_offset_rate = _rate if _linked else Vector3.ZERO
+	var step := (_offset_rate + _offset * _catch) * delta
+	var decay := exp(-_catch * delta)
+	_offset = (_offset + step) * decay
+	_offset_rate = (_offset_rate - step * _catch) * decay
+	var now := target + _offset
+	_rate = (now - _shown) / maxf(delta, 0.0001)
+	_shown = now
+	return PackedFloat32Array([now.x, now.y, now.z - now.x])

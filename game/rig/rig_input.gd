@@ -57,6 +57,10 @@ var melee_body := Vector3.ZERO
 ## melee_stance 為真時出招期間不播走路循環，腳由待機的固定腳加上這個位移放到地上。
 var melee_feet := Vector4.ZERO
 var melee_stance := false
+## 連段一刀接一刀的武器正在出招（NE-597）：頭髮跟著身體甩、後腳跟踮起來。
+var melee_flow := false
+## 出手前骨架多快追上姿勢（每秒）；0＝照動作資料。
+var melee_pull := 0.0
 ## 後手向前舉盾（鎮暴員）。
 var shield_forward := false
 ## Presentation-only blend for the rear guard arm.

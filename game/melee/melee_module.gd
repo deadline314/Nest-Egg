@@ -162,12 +162,28 @@ func body_now() -> Vector3:
 
 ## 這一招現在的武器路徑 (握把方向, 握把離肩膀的距離, 武器傾角)；沒有路徑或不在近戰中回傳空陣列。方向是朝右空間，已經加上這一揮的瞄準偏轉。
 func path_now() -> PackedFloat32Array:
-	if phase == Phase.NONE:
-		return PackedFloat32Array()
-	var sample := MeleeMove.path_at(attack, pose_progress())
-	if not sample.is_empty() and bool(attack["aim_follow"]):
+	return path_of(attack, pose_progress()) if phase != Phase.NONE else PackedFloat32Array()
+
+
+func path_of(def: Dictionary, progress: float) -> PackedFloat32Array:
+	var sample := MeleeMove.path_at(def, progress)
+	if not sample.is_empty() and bool(def["aim_follow"]):
 		sample[0] += Vector2(swing_direction.x * swing_facing, swing_direction.y).angle()
 	return sample
+
+
+## 已經按了下一下、收完就會接的那一招（跟隨段走完才算）；還沒按、連段到底或在空中是空的。只給畫面用。
+func coming_attack() -> Dictionary:
+	if phase != Phase.RECOVERY or commands.remaining() <= 0.0 or index >= chain.size() - 1 or time < MeleeMove.follow(attack) or _is_airborne():
+		return {}
+	return set_in_use.live_attack(str(chain[index + 1]))
+
+
+## 離 def 出手還有幾秒；waiting＝這一招的收招還沒走完，def 是下一招。只給畫面用。
+func until_strike(def: Dictionary, waiting: bool) -> float:
+	if waiting:
+		return maxf(0.0, float(attack["recovery"]) - time) + float(def["windup"])
+	return maxf(0.0, float(def["windup"]) - time)
 
 
 ## 這一招要不要雙手握。

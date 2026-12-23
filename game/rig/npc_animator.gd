@@ -1420,6 +1420,10 @@ func _walk_threshold(from_data: float) -> float:
 
 
 ## 有連續身體的人一律用踩地的步伐，不看戰鬥動作資料有沒有開 grounding（多數 NPC 沒寫，走路會滑步）。
+func _has_own_walk() -> bool:
+	return true
+
+
 func _has_grounded_gait() -> bool:
 	return _body != null or super._has_grounded_gait()
 

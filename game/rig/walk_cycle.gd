@@ -10,7 +10,13 @@ const DEFAULTS := {"stride": 1.6, "speed_at": 1.55, "stride_exp": 0.5, "stride_r
 	"flat_from": 0.1, "rise_from": 0.42, "ball": 0.22, "pelvis": 0.035, "shoulder": 0.05, "lean": 0.03, "arm": 0.3, "elbow": 0.22,
 	"nod": 0.03, "head_keep": 0.6, "twist": 1.0, "open": 0.6, "carry_stride": 0.2, "carry_swing": 0.07, "carry_elbow": 0.27, "carry_forward": 0.1}
 
+const BOB := 0.5
+const SAG_SAMPLES := 24
+const SAG_SPARE := 1.03  # 取樣之間漏掉的一點點
+
 var tune: Dictionary = {}
+var _sag_stride := -1.0
+var _sag_deepest := 0.0
 
 
 func setup(skin_id: String) -> void:
@@ -54,6 +60,31 @@ func foot(p: float, stride_length: float, leg: float, ankle: float) -> Vector3:
 	var x := _hermite(from.x, to.x, slope, t)
 	var clear := float(tune["lift"]) * size * leg * sin(PI * t)
 	return Vector3(x, lerpf(from.y, to.y, smoothstep(0.0, 1.0, t)) + clear, toe_off * (1.0 - smoothstep(0.1, 0.8, t)) + heel * smoothstep(0.6, 1.0, t))
+
+
+## 身體在這個相位要下沉多少（p 是前腳的相位）：像鐘擺一樣平順地起伏，任何時候兩隻腳都搆得到地；
+## 膝蓋一直留一點彎，身體才不會一高一低。
+func sag(p: float, stride_length: float, leg: float, ankle: float) -> float:
+	if absf(stride_length - _sag_stride) > 0.01 * leg:
+		_sag_stride = stride_length
+		_sag_deepest = 0.0
+		var reach := leg * float(tune["reach"])
+		for i in SAG_SAMPLES:  # 左右腳相同，看半個週期就夠
+			var at := 0.5 * i / SAG_SAMPLES
+			for foot_at: float in [at, at + 0.5]:
+				var step := foot(foot_at, stride_length, leg, ankle)
+				_sag_deepest = maxf(_sag_deepest, (leg - step.y - sqrt(maxf(0.0, reach * reach - step.x * step.x))) / _dip(at))
+	return _sag_deepest * SAG_SPARE * _dip(p)
+
+
+## 腳前後張開時最低（1）、一隻腳撐在身體下面時最高（1 - BOB）。
+func _dip(p: float) -> float:
+	return 1.0 - BOB * (0.5 - 0.5 * cos(TAU * 2.0 * (p - (float(tune["duty"]) - 0.5) * 0.5)))
+
+
+## 腳尖踩在原地、腳跟抬起 angle（正＝腳尖下壓）時腳踝的位置：x、離地高度、腳掌角度。
+func on_toe(flat_x: float, angle: float, leg: float, ankle: float) -> Vector3:
+	return _rolled(flat_x, angle, leg, ankle)
 
 
 ## 踩著的腳放平時在髖關節前方多遠（p 在踩地段）。

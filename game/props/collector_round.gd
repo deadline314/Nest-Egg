@@ -19,6 +19,10 @@ const ART := "res://art/minigames/collector_round/%s.png"
 const HEIGHTS := {"book": 11.0, "receipt": 9.0, "list": 11.0, "token": 5.0, "basket": 17.0}
 ## 快過這個速度的腳步在雨小的時候聽得到（蹲著走是 60）。
 const NOISY := 72.0
+## 站著走多快就聽得到；跟著他的步子走也算。
+const NOISY_STANDING := 40.0
+## 離他這麼近就用他的步子走，再遠一點就跑著跟上。
+const PACE := Vector2(24.0, 96.0)
 ## 雨變小以後，出聲多久才會被聽到。
 const NOTICE := 0.14
 const EARSHOT := 235.0
@@ -243,6 +247,7 @@ func _wait(delta: float) -> void:
 func _walk(delta: float) -> void:
 	var leg: Dictionary = _stops[stop]
 	_sky_time += delta
+	_keep_pace(signf(float(leg["x"]) - _at()))
 	match sky:
 		Downpour.LOUD:
 			_pour(float(_spec["rain"]["loud"]), delta)
@@ -281,10 +286,19 @@ func _walk(delta: float) -> void:
 		_notice()
 
 
+## 往他走的方向按住，凜就走在他後面；落後太多才用跑的跟上。
+func _keep_pace(way: float) -> void:
+	var behind := (_at() - player.global_position.x) * way
+	if absf(behind) >= PACE.y or Input.get_axis(&"move_left", &"move_right") * way <= 0.0:
+		return
+	var speed := float(_spec["speed"])
+	player.pace_limit = lerpf(speed, player.tuning.run_speed, smoothstep(PACE.x, PACE.y, behind))
+
+
 ## 雨小的時候聽雨棚上的動靜：跑、跳、落地都算；停住或蹲著慢慢走就沒事。
 func _listen(delta: float) -> void:
 	var airborne := not player.is_on_floor()
-	var moving := absf(player.velocity.x) > NOISY or airborne or _was_airborne
+	var moving := absf(player.velocity.x) > (NOISY if player.is_crouching else NOISY_STANDING) or airborne or _was_airborne
 	_was_airborne = airborne
 	if _on_roof() and moving and absf(player.global_position.x - _at()) < EARSHOT:
 		_noise += delta

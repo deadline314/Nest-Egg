@@ -11,6 +11,7 @@ func run() -> void:
 	_test_data()
 	await _test_listening()
 	await _test_feet()
+	await _test_keeping_pace()
 	await _test_whole_round()
 	await _test_resume_and_old_saves()
 	await _test_hand_over()
@@ -118,6 +119,38 @@ func _test_feet() -> void:
 	await runner.get_tree().create_timer(1.6).timeout
 	check(round.caught == 0 and round._at() > first + 30.0, "he sets off again after listening (%.0f -> %.0f)" % [first, round._at()])
 	check(watch.slides.is_empty(), "his feet take turns both times: %s" % "；".join(watch.slides))
+	await end_level(level)
+
+
+## 按住方向鍵就用他的步子走在後面（NE-597）：身體每一格走得一樣遠，不是跑兩步停一下。
+func _test_keeping_pace() -> void:
+	var level := await _start()
+	var round := _round(level)
+	_quiet(level, round)
+	round.sky = CollectorRound.Downpour.LOUD
+	level.player.global_position.x = round._at() - 20.0
+	Input.action_press(&"move_right")
+	await frames(40)
+	var hip := level.player._visual.rig.bone(&"hip")
+	await runner.get_tree().physics_frame
+	var last := hip.global_position.x
+	var pace := float(round._spec["speed"]) / Engine.physics_ticks_per_second
+	var worst := 0.0
+	for i in 60:
+		await runner.get_tree().physics_frame
+		worst = maxf(worst, absf(hip.global_position.x - last - pace) / pace)
+		last = hip.global_position.x
+	check(worst <= 0.1, "holding the key follows him at his own even pace (each frame within %.0f%%)" % (worst * 100.0))
+	level.player.global_position.x = round._at() - CollectorRound.PACE.y - 60.0
+	await frames(16)
+	check(level.player.velocity.x > pace * Engine.physics_ticks_per_second * 1.8, "when he is far ahead she runs to catch up (%.0f)" % level.player.velocity.x)
+	Input.action_release(&"move_right")
+	_quiet(level, round)
+	level.player.global_position.x = round._at() - 20.0
+	Input.action_press(&"move_right")
+	await frames(40)
+	Input.action_release(&"move_right")
+	check(round.caught == 1, "walking upright in the quiet is heard as well")
 	await end_level(level)
 
 

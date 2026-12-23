@@ -9,6 +9,8 @@ const BONES: Array[StringName] = [&"hip", &"chest", &"head", &"arm_front_upper",
 		&"leg_back_upper", &"leg_back_lower", &"foot_back"]
 ## 交接檢查只看上半身（腿由腳的 IK 決定，落腳本來就是一下停住）。
 const HANDOFF_BONES: Array[String] = ["hip", "chest", "head", "arm_front_upper", "arm_front_lower", "hand_front", "arm_back_upper", "arm_back_lower", "hand_back"]
+## 腳踝到腳掌前端多遠（像素）。
+const BALL := 5.6
 const LIMITS := {
 	"hip_rom": 3.0,        # 骨盆至少轉幾度（身體有參與）
 	"head_over_chest": 2.0, # 頭的轉動最多比胸多幾度（頭要穩）
@@ -98,13 +100,16 @@ static func summarize(frames: Array) -> Dictionary:
 	var grip_gap := 0.0
 	var second_gap := -1.0
 	var reach := 0.0
-	# 踩地：這隻腳的踝離它在整段裡最低的高度 1 像素以內（踝本來就在鞋底上方幾像素）。
+	# 踩地：腳掌前端離地 1 像素以內。量前端不量腳踝：腳跟抬起時腳踝會繞著踩住的前端轉，那不是滑（NE-597）。
 	var sink := 0.0
 	var zigzags := 0
 	var ankle_low: Array[float] = [INF, INF]
 	for f: Dictionary in frames:
 		for k in mini(2, f["feet"].size()):
 			ankle_low[k] = minf(ankle_low[k], float(f["feet"][k][1]))
+	var balls: Array = []
+	for f: Dictionary in frames:
+		balls.append(_balls(f, ankle_low))
 	for i in frames.size():
 		var f: Dictionary = frames[i]
 		counts[f["phase"]] = int(counts.get(f["phase"], 0)) + 1
@@ -129,8 +134,10 @@ static func summarize(frames: Array) -> Dictionary:
 			if f["phase"] == "windup" and tip.x < last.x - 0.2:
 				anticip += 1
 			for k in mini(f["feet"].size(), g["feet"].size()):
-				if f["phase"] != "idle" and float(f["feet"][k][1]) < ankle_low[k] + 1.0 and float(g["feet"][k][1]) < ankle_low[k] + 1.0:
-					slide += absf(float(f["feet"][k][0]) - float(g["feet"][k][0]))
+				var here: Vector2 = balls[i][k]
+				var before: Vector2 = balls[i - 1][k]
+				if f["phase"] != "idle" and here.y < 1.0 and before.y < 1.0:
+					slide += absf(here.x - before.x)
 	var rom := {}
 	for bone: String in lo:
 		rom[bone] = snappedf(rad_to_deg(absf(angle_difference(deg_to_rad(float(lo[bone])), deg_to_rad(float(hi[bone]))))), 0.1)
@@ -163,6 +170,16 @@ static func summarize(frames: Array) -> Dictionary:
 			"sink": snappedf(sink, 0.1), "zigzags": zigzags, "tip_peak": peak_phase, "tip_peak_px": snappedf(top, 0.1), "tip_stalls": stalls,
 			"anticip": anticip, "slide": snappedf(slide, 0.1), "handoff": handoff_jerk(frames),
 			"grip_gap": snappedf(grip_gap, 0.01), "second_gap": snappedf(second_gap, 0.01), "reach": snappedf(reach, 0.1)}
+
+
+## 兩隻腳掌前端的位置：x、離地高度。
+static func _balls(frame: Dictionary, ankle_low: Array[float]) -> Array[Vector2]:
+	var out: Array[Vector2] = []
+	for k in mini(2, frame["feet"].size()):
+		var turn := deg_to_rad(float(frame["bones"][["foot_front", "foot_back"][k]]))
+		var sole := Vector2(BALL, ankle_low[k]).rotated(turn)
+		out.append(Vector2(float(frame["feet"][k][0]) + sole.x, float(frame["feet"][k][1]) - sole.y))
+	return out
 
 
 ## 收招接回待機：最後 4 格收招加上之後的待機，上半身每根骨頭角度的二階差分（度／格²）最大值與骨頭。

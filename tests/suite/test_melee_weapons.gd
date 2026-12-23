@@ -54,6 +54,7 @@ func run() -> void:
 	await _test_held_input()
 	await _test_sustain_release_pose()
 	await _test_late_target_hitstop()
+	await _test_combo_flow()
 	await _test_optional_tails()
 	await _test_frozen_paid_tail_refusal()
 	await _test_command_paths()
@@ -788,6 +789,42 @@ func _finish_swing(player: Player) -> void:
 		await physics_frames(1)
 		ticks -= 1
 	check(ticks > 0, "the actual melee action finishes within four seconds")
+
+
+## 熱刃連段（NE-597）：收招時按了下一下，畫面從餘勢直接接下一刀的預備，不回持刀姿勢；沒按才走完收招回到持刀。
+func _test_combo_flow() -> void:
+	await open_level(10.0)
+	var trace := []
+	for chained: bool in [true, false]:
+		var player := _arm("melee_blade")
+		await physics_frames(12)
+		var visual := player._visual
+		player._try_melee()
+		var last := visual._melee_held.angle()
+		var biggest := 0.0
+		var returned := false
+		var links := 0
+		for i in 160:
+			if chained and player.melee.phase == MeleeModule.Phase.RECOVERY and player.melee.index < 2:
+				player._try_melee()
+			var before := player.melee.index
+			await physics_frames(1)
+			if not player.melee.is_active():
+				break
+			if player.melee.index > before:
+				links += 1
+			var turned := absf(angle_difference(last, visual._melee_held.angle()))
+			last = visual._melee_held.angle()
+			if player.melee.phase != MeleeModule.Phase.ACTIVE and (links > 0 or player.melee.phase == MeleeModule.Phase.RECOVERY):
+				biggest = maxf(biggest, turned)
+				returned = returned or (player.melee.index < 2 and visual._input.action_t > 0.95)
+		trace.append([links, returned, biggest])
+		player._end_melee()
+		await physics_frames(20)
+	check(trace[0][0] == 2 and not trace[0][1], "熱刃連按三下，刀不回持刀姿勢就接下一刀：%s" % [trace[0]])
+	check(trace[1][0] == 0 and trace[1][1], "熱刃只按一下，收招會走完回到持刀姿勢：%s" % [trace[1]])
+	check(trace[0][2] < 0.9, "熱刃接刀的時候刀不跳格（一格最多轉 %.2f 弧度）" % trace[0][2])
+	await end_level(level)
 
 
 func _test_optional_tails() -> void:

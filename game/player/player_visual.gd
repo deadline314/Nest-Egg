@@ -75,9 +75,14 @@ const MELEE_PATH_IN := 0.12
 ## 招式被打斷時路徑與姿勢片段一起淡出的速度（每秒）。
 const MELEE_RELEASE_BLEND := 8.0
 const MELEE_PATH_OUT := 0.9
+## 連段接不成時（按了但過期），招式姿勢每秒最多放掉幾成。
+const MELEE_FLOW_RELEASE := 12.0
 ## 近戰踏步（NE-488）：招式被打斷時兩隻腳回到待機站位的速度（骨架單位／秒），以及腳離待機站位最多多遠。
 const MELEE_FEET_RETURN := 60.0
 const MELEE_FEET_LIMIT := 20.0
+## 連段打完收腳：前腳先收、後腳再跟上，各走幾秒、後腳晚幾秒、抬多高（骨架像素）。
+const FEET_HOME := Vector2(0.13, 0.1)
+const FEET_HOME_LIFT := 2.6
 ## 雙手招式時後手握在離後肩「手臂全長的這個比例」的桿上（手肘自然彎著）。
 const SECOND_HAND_BEND := 0.72
 ## 後手的握點離後肩至少「手臂全長的這個比例」：再近手肘就折到底，關節的網格會變得太窄。
@@ -149,6 +154,9 @@ var _second_held_now := false
 var _feet_lift := Vector2.ZERO
 var _feet_attack: Dictionary = {}
 var _feet_start_x := 0.0
+var _feet_home := -1.0  # 收腳走了幾秒；負的＝沒有在收
+var _feet_home_from := Vector2.ZERO
+var _flow := MeleeFlow.new()
 var _feet_carry := Vector2.ZERO
 var _feet_now := Vector2.ZERO
 var _phone_t := -1.0  # 撥號動作已經過的秒數；負值＝不在撥號
@@ -530,6 +538,16 @@ func _update_melee_pose() -> void:
 	var pose := player.melee_pose() if player.holds_melee_weapon() else ""
 	if pose.is_empty():
 		_input.action = &""
+		_input.melee_flow = false
+		_input.melee_pull = 0.0
+		_flow.pick(player.melee, 0.0)
+		return
+	_input.melee_flow = player.melee.set_in_use.flows()
+	if _input.melee_flow:
+		_flow.pick(player.melee, _input.melee_path_w)
+		_input.action = StringName(MELEE_ACTION_PREFIX + str(_flow.move["pose"]))
+		_input.action_t = _flow.progress
+		_input.melee_pull = _flow.pull
 		return
 	_input.action = StringName(MELEE_ACTION_PREFIX + pose)
 	_input.action_t = player.melee_pose_progress()
@@ -564,7 +582,9 @@ func second_hand_reach() -> float:
 
 ## 近戰招式的武器路徑與身體動作（NE-277）：路徑的權重在進出招式時漸變（約 0.05 秒），收招後放回原本的拿法。
 func _update_melee_path(delta: float) -> PackedFloat32Array:
-	var path := player.melee.path_now() if player.holds_melee_weapon() and _phone_t < 0.0 and _input.action != &"" else PackedFloat32Array()
+	var path := PackedFloat32Array()
+	if player.holds_melee_weapon() and _phone_t < 0.0 and _input.action != &"":
+		path = _flow.path(player.melee, delta) if _input.melee_flow else player.melee.path_now()
 	_input.melee_clip_weight = -1.0
 	if path.is_empty():
 		if _input.melee_ready.is_finite() and _input.melee_path_w > 0.0:
@@ -575,11 +595,14 @@ func _update_melee_path(delta: float) -> PackedFloat32Array:
 		else:
 			_input.melee_path_w = move_toward(_input.melee_path_w, 0.0, delta * MELEE_PATH_BLEND)
 	else:
+		var held := _input.melee_path_w
 		_input.melee_path_w = 1.0
 		if _input.melee_ready.is_finite():
-			var progress := player.melee_pose_progress()
+			var progress := _input.action_t if _input.melee_flow else player.melee_pose_progress()
 			# 招式路徑的起點與終點就是持武姿勢（NE-488），只在最前與最後一小段淡入淡出：前搖的預備要看得到，不能被淡入吃掉。
 			_input.melee_path_w = smoothstep(0.0, MELEE_PATH_IN, progress) * (1.0 - smoothstep(MELEE_PATH_OUT, 1.0, progress))
+			if _input.melee_flow:
+				_input.melee_path_w = maxf(_input.melee_path_w, held - delta * MELEE_FLOW_RELEASE)
 			_input.melee_clip_weight = _input.melee_path_w
 	if not path.is_empty():
 		_input.melee_path_angle = path[0]
@@ -594,6 +617,11 @@ func _update_melee_path(delta: float) -> PackedFloat32Array:
 func _update_melee_feet(delta: float) -> void:
 	var active := player.holds_melee_weapon() and player.melee.is_active() and _phone_t < 0.0 and player.is_on_floor() and _input.action != &""
 	_input.melee_stance = active
+	if _input.melee_flow and active and (_flow.early or MeleeMove.feet_settle(player.melee.attack, player.melee_pose_progress()) <= 0.0):
+		_feet_home = 0.0
+	elif _feet_home >= 0.0 and player.is_on_floor():
+		_walk_feet_home(delta)
+		return
 	if not active:
 		# 被打斷（受傷、跳、換武器）：腳的位移與抬起都慢慢回到站位，不讓抬著的腳一格砸回地面。
 		_feet_attack = {}
@@ -622,6 +650,21 @@ func _update_melee_feet(delta: float) -> void:
 	_feet_now = Vector2(clampf(front * (1.0 - settle), -MELEE_FEET_LIMIT, MELEE_FEET_LIMIT), clampf(back * (1.0 - settle), -MELEE_FEET_LIMIT, MELEE_FEET_LIMIT))
 	_feet_lift = Vector2(lift_front, lift_back)
 	_input.melee_feet = Vector4(_feet_now.x, lift_front, _feet_now.y, lift_back)
+
+
+## 一隻腳踩著、另一隻腳走回站位，不是兩腳一起離地；身體往前滑的時候踩著的腳照樣留在原地。
+func _walk_feet_home(delta: float) -> void:
+	_feet_attack = {}
+	if _feet_home == 0.0:
+		_feet_home_from = _feet_now
+	_feet_home += delta
+	var front := clampf(_feet_home / FEET_HOME.x, 0.0, 1.0)
+	var back := clampf((_feet_home - FEET_HOME.y) / FEET_HOME.x, 0.0, 1.0)
+	_feet_now = Vector2(lerpf(_feet_home_from.x, 0.0, smoothstep(0.0, 1.0, front)), lerpf(_feet_home_from.y, 0.0, smoothstep(0.0, 1.0, back)))
+	_feet_lift = Vector2(MeleeMove.step_arc(front) * minf(1.0, absf(_feet_home_from.x) * 0.25), MeleeMove.step_arc(back) * minf(1.0, absf(_feet_home_from.y) * 0.25)) * FEET_HOME_LIFT
+	_input.melee_feet = Vector4(_feet_now.x, _feet_lift.x, _feet_now.y, _feet_lift.y)
+	if back >= 1.0:
+		_feet_home = -1.0
 
 
 ## 後手握在桿上的姿勢（三根骨頭的角度）；後手放開桿子時（被打斷、搆不到）從這個姿勢過渡到骨架原本的垂手，不單格跳（NE-489）。

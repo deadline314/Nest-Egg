@@ -74,7 +74,7 @@ const DEFAULT_MOTION := {
 	"idle": {"breath_speed": 2.4, "breath_amp": 0.02, "hip_bob": 0.3, "chest": 0.0, "legs": [-0.12, 0.12, 0.2, 0.08], "sway": 0.0, "sway_speed": 1.3, "pin_feet": false, "pin_reach": 0.95, "counter": 0.0, "feet_x": []},
 	"move": {"grounding": false, "stride": 50.0, "swing": 0.8, "knee_bend": 1.2, "knee_base": 0.15, "hip_bounce": 1.4, "chest_lean": 0.12, "threshold": 0.08,
 			"duty": 0.55, "lift": 5.0, "reach": 0.985, "bounce": 0.0, "rise": 0.0, "stride_exp": 0.0, "stride_floor": 0.45, "level": 0.0, "bob_slow": 0.5, "level_from": 0.0, "flight_from": 0.7, "flight_full": 1.0,
-			"swing_keys": {}, "hip_tilt": 0.0},
+			"swing_keys": {}, "hip_tilt": 0.0, "walk_blend": []},
 	"foot": {"droop": 0.25, "heel": 0.0, "toe_off": 0.0},
 	"torso": {"hip_swing": 0.0, "chest_counter": 0.0, "chest_wobble": 0.0, "wobble_phase": 0.0, "head_hold": 0.0,
 			"follow_hz": 0.0, "follow_damp": 0.0, "follow_gain": 0.0, "head_follow": 0.0},
@@ -155,6 +155,22 @@ const RUN_OVERLAY_BLEND := 8.0
 const FLIGHT_FROM := 0.7
 const FLIGHT_FULL := 1.0
 const WALK_DUTY := 0.55
+const SLOW_DUTY := 0.62
+const SLOW_STRIDE := 0.92  # 步子比過場的人小一點，身體起伏才小
+const SLOW_BLEND_SPEED := 8.0  # 走路與小跑每秒換過幾成
+## 揮刀時骨盆與肩膀的轉動（動作資料的 yaw_hip、yaw_chest，弧度，正＝近的一側往前）：側面看就是兩邊的髖與肩前後錯開這麼多（像素）。
+const YAW_DEPTH := Vector2(2.2, 4.1)
+const YAW_JOINTS: Array[Array] = [[&"leg_front_upper", &"leg_back_upper"], [&"arm_front_upper", &"arm_back_upper"]]
+## 動作資料裡不是骨頭角度的欄位，與它們在姿勢裡的名字。
+const BODY_FIELDS: Array[String] = ["hip_x", "hip_y", "yaw_hip", "yaw_chest"]
+const BODY_KEYS: Array[StringName] = [&"_hip_x", &"_hip_y", &"_yaw_hip", &"_yaw_chest"]
+## 揮刀時頭往前衝多快，頭髮與衣襬就往後甩多少；後腳離髖多遠（腿長比例）腳跟開始踮、踮滿，與踮多高（弧度）。
+const WHIP_HAIR := 0.55
+const HEEL_FROM := 0.35
+const HEEL_FULL := 0.85
+const HEEL_UP := 0.6
+## 走路時垂著的槍隨步伐前後晃：角度（弧度）與距離（像素）
+const CARRY_SWAY := Vector2(0.05, 0.9)
 
 var _rig: CharacterRig
 var _angles: Dictionary[StringName, float] = {}
@@ -209,6 +225,13 @@ var _gait_level_w := 1.0
 var _gait_bob := 0.0
 var _run_w := 0.0
 var _overlay: Dictionary[StringName, float] = {}
+var _slow: WalkCycle  ## 慢速用的走路步態（move.walk_blend 有寫才有）；快起來連續混回小跑
+var _slow_w := 0.0  ## 走路步態占多少（0＝跑）
+var _slow_stride := 1.0
+var _carry_sway := 0.0
+var _yaw := Vector2.ZERO
+var _head_x := NAN
+var _heel_up := false
 ## 慣性前傾與面向（翻轉時重置加速度）。
 var _inertia := InertiaLean.new()
 var _lean := 0.0
@@ -292,6 +315,9 @@ func _init(rig: CharacterRig) -> void:
 	_death_seed = float(rig.get_instance_id() % 6283) * 0.001
 	_motion = _shared_motion(rig.skin_id)
 	_load_swing_keys(rig.skin_id)
+	if ((_motion["move"] as Dictionary)["walk_blend"] as Array).size() == 2 and not _has_own_walk():
+		_slow = WalkCycle.new()
+		_slow.setup(rig.skin_id)
 	_crouch_feet = ((_motion["crouch"] as Dictionary)["feet"] as Array).duplicate()
 	for bone_name in rig.bone_order():
 		_angles[bone_name] = HAND_FOLLOWS_FOREARM if bone_name in [&"hand_front", &"hand_back"] else 0.0
@@ -511,8 +537,11 @@ func update(delta: float, input: RigInput) -> void:
 	var lowered := readiness.lowered()
 	var look_angle := aim_angle * (1.0 - lowered)  # 頭與上身看前方，不跟著垂下的槍口低頭
 	aim_angle = lerpf(aim_angle, readiness.calm_value("aim", float(relax["aim"])), lowered) + readiness.offset(&"aim")
+	_carry_sway = cos(_phase) * _slow_w * _gait_w * lowered  # 只有垂著槍才晃，瞄準時槍口不動
+	aim_angle += _carry_sway * CARRY_SWAY.x
 
 	_input_melee_feet = input.melee_feet if not input.dead else Vector4.ZERO
+	_heel_up = input.melee_flow and not input.dead
 	if not input.dead:
 		_input_melee_feet += readiness.feet()
 	_gait_on = false
@@ -520,6 +549,8 @@ func update(delta: float, input: RigInput) -> void:
 	_gait_level = false
 	_idle_on = false
 	var target := _body_pose(delta, input, local_velocity, look_angle)
+	if not _gait_on or input.crouching:
+		_slow_w = move_toward(_slow_w, 0.0, SLOW_BLEND_SPEED * delta)
 	if not _gait_on:
 		_stance_known = false  # 重新起跑時第一次著地不算「剛著地」，避免用舊狀態誤判
 	_run_w = lerpf(_run_w, 1.0 if _gait_on and not input.crouching else 0.0, 1.0 - exp(-RUN_OVERLAY_BLEND * delta))
@@ -530,12 +561,13 @@ func update(delta: float, input: RigInput) -> void:
 	# 專屬動作可以要求更快追上關鍵姿勢（sharpness，NE-488：3 格的出招段才到得了出手姿勢）；依動作權重淡入淡出。
 	var blend := 1.0 - exp(-lerpf(POSE_SHARPNESS, _action_sharpness, _action_w) * delta)
 	for bone_name: StringName in target:
-		if bone_name == &"_hip_y" or bone_name == &"_hip_x":
+		if BODY_KEYS.has(bone_name):
 			continue
 		_angles[bone_name] = lerp_angle(_angles.get(bone_name, 0.0), target[bone_name], blend)
 	_hip_offset = _hip_offset.lerp(Vector2(target.get(&"_hip_x", 0.0), target.get(&"_hip_y", 0.0)), blend)
+	_turn_body(Vector2(target.get(&"_yaw_hip", 0.0), target.get(&"_yaw_chest", 0.0)), blend)
 
-	_update_springs(delta, local_velocity, input)
+	_update_springs(delta, local_velocity + Vector2(_head_rush(delta, input), 0.0), input)
 	_update_torso_follow(delta)
 	_ground_shift = 0.0
 	_apply_body()
@@ -725,6 +757,11 @@ func _body_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -> 
 		var stride_exp := float(move["stride_exp"])
 		if stride_exp > 0.0:
 			stride *= clampf(pow(minf(speed_ratio, 1.0), stride_exp), float(move["stride_floor"]), 1.0)
+		if _slow != null:
+			var span: Array = move["walk_blend"]
+			_slow_w = move_toward(_slow_w, 1.0 - smoothstep(float(span[0]), float(span[1]), speed_ratio), SLOW_BLEND_SPEED * delta)
+			stride = lerpf(stride, _slow.stride(v.x, _leg_length) * SLOW_STRIDE, _slow_w)
+			_slow_stride = stride
 		_phase += v.x * TAU / stride * delta
 		if grounded:
 			# 落腳：腳踩在地上時隨身體往後移（不滑），再抬起前擺；步伐幅度由資料的 stride 與踩地比例算出。
@@ -733,6 +770,9 @@ func _body_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -> 
 			var flight_full := clampf(float(move["flight_full"]), 0.1, FLIGHT_FULL)
 			var flight := smoothstep(minf(float(move["flight_from"]), flight_full - 0.05), flight_full, speed_ratio)
 			_gait_duty = clampf(lerpf(maxf(WALK_DUTY, float(move["duty"])), float(move["duty"]), flight), 0.3, 0.8)
+			if _slow_w > 0.0:
+				_gait_duty = lerpf(_gait_duty, SLOW_DUTY, _slow_w)
+				_slow.tune["duty"] = _gait_duty  # 兩種步態同一格著地、同一格離地，混在一起腳才不滑
 			_gait_amp = minf(stride * _gait_duty * 0.5, _leg_length * 0.75)
 			_gait_lift = float(move["lift"]) * (0.5 + 0.5 * minf(speed_ratio, 1.0))
 			_gait_reach = clampf(float(move["reach"]), 0.7, 1.0)
@@ -1056,6 +1096,11 @@ func _step_legs(stage_grounded: bool) -> void:
 			var kick_toe := SWING_TOE_DOWN * clampf(lift / maxf(0.1, _leg_length * 0.45), 0.0, 1.0) * smoothstep(0.7, 0.95, _gait_speed_ratio) * smoothstep(0.0, 1.0, _gait_w)
 			foot_abs = maxf(foot_abs, kick_toe)
 		angles.append(foot_abs)
+		if _slow_w > 0.0:
+			var step := _slow.foot(p, _slow_stride, _leg_length, -_ground_y)
+			low[i] = (low[i] if low[i].is_finite() else offsets[i]).lerp(Vector2(step.x, step.y), _slow_w)
+			offsets[i] = offsets[i].lerp(Vector2(step.x, step.y), _slow_w)
+			angles[i] = lerpf(foot_abs, step.z, _slow_w)
 	_stance_known = _gait_on
 	var floor_sag := GAIT_MIN_SAG if is_nan(_gait_floor) else _gait_floor
 	if _gait_level:
@@ -1063,12 +1108,14 @@ func _step_legs(stage_grounded: bool) -> void:
 		var reach := _leg_length * _gait_reach
 		var level_sag := maxf(GAIT_MIN_SAG, _leg_length - sqrt(maxf(0.0, reach * reach - _gait_amp_now * _gait_amp_now))) + _gait_bob
 		floor_sag = lerpf(floor_sag, level_sag, _gait_level_w)
+	if _slow_w > 0.0:
+		floor_sag = lerpf(floor_sag, _slow.sag(_cycle, _slow_stride, _leg_length, -_ground_y), _slow_w)
 	# Idle pinning and gait are two grounded targets, not a fade through unplanted rest legs.
 	# Blend their foot positions before solving IK, so the floor stays the same throughout.
 	# Without idle pinning (air/blocked/authored poses), preserve the original gait fade.
 	var planted := minf(1.0, _gait_w + _idle_pin_w)
 	var gait := smoothstep(0.0, 1.0, _gait_w / maxf(0.001, _gait_w + _idle_pin_w))
-	var reach := _gait_reach
+	var reach := lerpf(_gait_reach, float(_slow.tune["reach"]), _slow_w) if _slow_w > 0.0 else _gait_reach
 	if _idle_pin_w > 0.0:
 		for i in LEG_CHAINS.size():
 			var idle_x: float = _idle_foot_x[i] - _global_pos[LEG_CHAINS[i][0]].x
@@ -1109,6 +1156,13 @@ func _pin_feet() -> void:
 		# 近戰踏步（NE-488）：前腳／後腳相對待機站位的位移與抬起高度。
 		offsets[0] += Vector2(_input_melee_feet.x, _input_melee_feet.y)
 		offsets[1] += Vector2(_input_melee_feet.z, _input_melee_feet.w)
+	if _heel_up and _slow != null:
+		for i in offsets.size():
+			var behind := smoothstep(HEEL_FROM, HEEL_FULL, -offsets[i].x / _leg_length)
+			if behind > 0.0:
+				var toe := _slow.on_toe(offsets[i].x, HEEL_UP * behind, _leg_length, -_ground_y)
+				offsets[i] = Vector2(toe.x, offsets[i].y + toe.y)
+				angles[i] = toe.z
 	_place_feet(offsets, angles, _idle_pin_w, 0.0, float((_motion["idle"] as Dictionary)["pin_reach"]), true, _land_sag())
 
 
@@ -1393,6 +1447,13 @@ func _update_run_overlay() -> void:
 	var k := _run_w * clampf(_gait_speed_ratio, 0.0, 1.0)
 	var hip_swing := float(torso["hip_swing"]) * sin(TAU * _cycle) * k
 	var chest := -hip_swing * float(torso["chest_counter"]) + float(torso["chest_wobble"]) * sin(TAU * 2.0 * _cycle + float(torso["wobble_phase"])) * k
+	if _slow_w > 0.0:
+		# 走路：骨盆跟著前腳轉、肩膀往反方向帶，腳一著地上身往前點一下；頭補回來，眼睛才穩
+		var swing := cos(_phase)
+		var pelvis := float(_slow.tune["pelvis"]) * swing
+		var nod := float(_slow.tune["nod"]) * cos(_phase * 2.0 - 0.5)
+		hip_swing = lerpf(hip_swing, pelvis * _run_w, _slow_w)
+		chest = lerpf(chest, (-pelvis - float(_slow.tune["shoulder"]) * swing + nod) * _run_w, _slow_w)
 	_overlay[&"hip"] = hip_swing
 	_overlay[&"chest"] = chest
 	_overlay[&"head"] = -(hip_swing + chest) * float(torso["head_hold"])
@@ -1618,6 +1679,16 @@ func _kneel_speed() -> float:
 ## 移動多快才算走路（最高速度的比例）。
 func _walk_threshold(from_data: float) -> float:
 	return from_data
+
+
+## 子類別自己有走路步態（過場的人）就不用這裡的。
+func _has_own_walk() -> bool:
+	return false
+
+
+## 手臂擺動的相位：走路時和同側的腳正好反方向，跑步照舊晚一點。
+func _arm_phase() -> float:
+	return _phase + PI * 0.42 * _slow_w
 
 
 ## 移動可單獨啟用落腳 IK，讓待機保有原來的站姿。
@@ -1850,7 +1921,7 @@ func _solve_arms(input: RigInput, aim_angle: float) -> void:
 				lift = (reach - cleared_max) * aim.y
 		else:
 			RigLibrary.report_once("grip-reach:%s:%s" % [_rig.skin_id, weapon.get("file", "")], "[HumanoidAnimator] %s weapon %s has no reachable two-hand grip at %.2f radians" % [_rig.skin_id, weapon.get("file", ""), aim_angle])
-	var grip := anchor_point + aim * reach
+	var grip := anchor_point + aim * reach - Vector2(_carry_sway * CARRY_SWAY.y, 0.0)
 	if lift > 0.001:
 		grip = _lift_crouched_grip(input, weapon, grip, aim_angle, lift)
 
@@ -1861,13 +1932,13 @@ func _solve_arms(input: RigInput, aim_angle: float) -> void:
 		weapon_root.visible = false
 		if input.melee_grip and input.melee_ready.is_finite() and _global_pos.has(&"arm_front_upper"):
 			var shoulder: Vector2 = _global_pos[&"arm_front_upper"]
-			var sway := sin(_phase) * _arm_swing(input)
+			var sway := sin(_arm_phase()) * _arm_swing(input)
 			var offset := Vector2(input.melee_ready.x + sway, input.melee_ready.y).rotated(_global_angle.get(&"chest", 0.0))
 			var wrist := shoulder + offset - _rig.hand_grip_offset(&"hand_front").rotated(input.melee_ready.z)
 			_reach_arm(&"arm_front_upper", &"arm_front_lower", &"hand_front", wrist, input.melee_ready.z)
 		else:
 			var hang := _arm_hang()
-			_set_rotation(&"arm_front_upper", hang[0] + sin(_phase) * _arm_swing(input))
+			_set_rotation(&"arm_front_upper", hang[0] + sin(_arm_phase()) * _arm_swing(input))
 			_set_rotation(&"arm_front_lower", hang[1] - _arm_run_bend(input))
 			_set_rotation(&"hand_front", HAND_FOLLOWS_FOREARM)
 	else:
@@ -1893,7 +1964,7 @@ func _solve_arms(input: RigInput, aim_angle: float) -> void:
 		else:
 			# 空著的後手自然下垂、隨步伐輕擺。
 			var far_hang := _far_arm_hang()
-			var far_swing := sin(_phase + PI) * _arm_swing(input)
+			var far_swing := sin(_arm_phase() + PI) * _arm_swing(input)
 			if far_hang == _far_arm_tuck:  # 藏在身體後面的手，擺動也不探出去（只露出一隻沒有前臂的手，比不擺更糟）
 				far_swing = clampf(far_swing, -_far_arm_swing_limit, _far_arm_swing_limit)
 				# 跑步時上身前傾、肩膀跟著往前：依現在的肩與髖重算，手才留在髖的正後方
@@ -1987,6 +2058,28 @@ func _lift_crouched_grip(input: RigInput, weapon: Dictionary, grip: Vector2, ang
 			else:
 				max_x = minf(max_x, -separation - wrist.x)
 	return grip + Vector2(clampf(0.0, min_x, max_x), -lift) if min_x <= max_x else grip
+
+
+## 骨盆與肩膀各轉多少（NE-597）：只挪兩側關節的前後位置，手腳的 IK 會接上。
+func _turn_body(wanted: Vector2, blend: float) -> void:
+	if wanted == Vector2.ZERO and _yaw == Vector2.ZERO:
+		return
+	_yaw = _yaw.lerp(wanted, blend)
+	if _yaw.length_squared() < 0.000001:
+		_yaw = Vector2.ZERO
+	for level in 2:
+		for side in 2:
+			var bone := _rig.bone(YAW_JOINTS[level][side])
+			if bone != null:
+				bone.position = _rig.rest(YAW_JOINTS[level][side]) + Vector2(sin(_yaw[level]) * YAW_DEPTH[level] * (1.0 if side == 0 else -1.0), 0.0)
+
+
+## 揮刀時頭相對腳下往前衝的速度（上一格的）：頭髮與衣襬靠它甩出去，停下來才盪回來。
+func _head_rush(delta: float, input: RigInput) -> float:
+	var x: float = (_global_pos.get(&"head", Vector2.ZERO) as Vector2).x
+	var rush := (x - _head_x) / maxf(delta, 0.001) * WHIP_HAIR if input.melee_flow and not is_nan(_head_x) else 0.0
+	_head_x = x
+	return rush
 
 
 ## 近戰招式的身體動作（NE-277）：踏步、壓低、轉身疊加在姿勢上，不是只有手臂在動。
@@ -2342,6 +2435,8 @@ func _apply_action(delta: float, input: RigInput, target: Dictionary) -> void:
 		_action_land_kick = float(def.get("land_kick", 0.0))
 		_action_sharpness = clampf(float(def.get("sharpness", POSE_SHARPNESS)), POSE_SHARPNESS, 120.0)
 		_action_weapon_angle = float(def["weapon_angle"]) if def.has("weapon_angle") else NAN
+		if input.melee_pull > 0.0:
+			_action_sharpness = input.melee_pull
 		if input.melee_clip_weight >= 0.0:
 			_action_w = input.melee_clip_weight
 		else:
@@ -2359,7 +2454,7 @@ func _apply_action(delta: float, input: RigInput, target: Dictionary) -> void:
 		if _action_air_legs and str(key).begins_with("leg_"):
 			target[bone_name] = lerp_angle(float(target.get(bone_name, _angles.get(bone_name, 0.0))), goal, _action_w * _air_legs_w)
 			continue
-		if bone_name == &"_hip_x" or bone_name == &"_hip_y":
+		if BODY_KEYS.has(bone_name):
 			target[bone_name] = lerpf(float(target.get(bone_name, 0.0)), goal, _action_w)
 		else:
 			target[bone_name] = lerp_angle(float(target.get(bone_name, _angles.get(bone_name, 0.0))), goal, _action_w)
@@ -2407,10 +2502,9 @@ func _tracks_of(def: Dictionary, name: StringName) -> Array:
 		var k := key_entry as Dictionary
 		var kt := float(k.get("t", 0.0))
 		var values: Dictionary = (k.get("bones", {}) as Dictionary).duplicate() if typeof(k.get("bones", {})) == TYPE_DICTIONARY else {}
-		if k.has("hip_x"):
-			values["_hip_x"] = k["hip_x"]
-		if k.has("hip_y"):
-			values["_hip_y"] = k["hip_y"]
+		for i in BODY_FIELDS.size():
+			if k.has(BODY_FIELDS[i]):
+				values[BODY_KEYS[i]] = k[BODY_FIELDS[i]]
 		for bone: Variant in values.keys():
 			if not points.has(bone):
 				points[bone] = []
@@ -2422,7 +2516,7 @@ func _tracks_of(def: Dictionary, name: StringName) -> Array:
 	var stops: Array = []
 	for bone: Variant in order:
 		var bone_name := StringName(str(bone))
-		if bone_name != &"_hip_x" and bone_name != &"_hip_y" and not _rig.has_bone(bone_name):
+		if not BODY_KEYS.has(bone_name) and not _rig.has_bone(bone_name):
 			RigLibrary.report_once("action_bone:" + str(bone), "[HumanoidAnimator] %s 的動作用到不存在的骨頭：%s" % [ACTIONS_PATH, bone])
 			continue
 		var track_t := PackedFloat64Array()

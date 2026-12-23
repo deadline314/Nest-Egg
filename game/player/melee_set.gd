@@ -130,6 +130,12 @@ func combo_window() -> float:
 	return float(value)
 
 
+## 連段一刀接一刀，不回持刀姿勢（MeleeFlow）。
+func flows() -> bool:
+	_ensure_loaded()
+	return bool(_data.get("flow", false))
+
+
 ## 某一招的即時資料（實驗室直接改這份就會影響下一次出招）；不存在回傳空字典。
 func live_attack(id: String) -> Dictionary:
 	_ensure_loaded()
@@ -191,8 +197,10 @@ static func definition_problems(raw: Variant, source: String) -> PackedStringArr
 	if not raw is Dictionary or not raw.get("attacks") is Dictionary:
 		return PackedStringArray([source + "/attacks must be an object"])
 	for key: Variant in raw:
-		if not key is String or (key not in ["combo", "combo_window", "attacks", "extension", "idle_sound", "hold", "contact_span", "ready", "links"] and not key.begins_with("_")):
+		if not key is String or (key not in ["combo", "combo_window", "attacks", "extension", "idle_sound", "hold", "contact_span", "ready", "links", "flow"] and not key.begins_with("_")):
 			errors.append("%s/%s unknown field" % [source, key])
+	if raw.has("flow") and not raw["flow"] is bool:
+		errors.append(source + "/flow must be true or false")
 	if raw.has("contact_span"):
 		var span: Variant = raw["contact_span"]
 		if not span is Array or span.size() != 2 or not _number(span[0]) or not _number(span[1]):
