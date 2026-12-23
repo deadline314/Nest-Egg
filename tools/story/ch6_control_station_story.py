@@ -112,7 +112,7 @@ def add_control_station(source, dispatch, request):
     ), when=all_of(decided, negate(routed)), mode="animated")
 
     source.quests.append(Quest(
-        "ch6_control_call", "main", "看控制室接到的電話",
+        "ch6_control_call", "main", "看是誰打到控制室",
         "從錄音室接上控制室，看是誰打來的，再決定電話給誰接。",
         "", DECIDED,
         (QuestStep("接上控制室，看線路通不通。", DECIDED, OBJECT),),

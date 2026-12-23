@@ -115,7 +115,7 @@
   "ja": "中継器の自己診断に合格。録音室は開き、マイクは待機中。",
   "en": "The relay passed its self-test. The booth is unlocked and its microphone is on standby."
  },
- "讓廣播站恢復供電": {
+ "把廣播站的電接回來": {
   "ja": "放送局の中継電源を復旧する",
   "en": "Restore power to the broadcast relay"
  },
@@ -295,7 +295,7 @@
   "en": "The monitor line stayed connected. The call was held.",
   "ja": "監聴回線は維持され、来電は転送されなかった。"
  },
- "看控制室接到的電話": {
+ "看是誰打到控制室": {
   "en": "Check the control-room call",
   "ja": "制御室の来電を確認する"
  },

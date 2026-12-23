@@ -427,7 +427,7 @@
      "title_en": "Check today's test gear on the workbench"
     },
     {
-     "title": "拿搬貨台上的試貨工具",
+     "title": "跳上搬貨台，拿試貨的工具",
      "complete_flag": "ch1_prologue_jump_done",
      "location": {
       "level": "res://data/levels/ch1_prologue.tres",
@@ -453,7 +453,7 @@
      "title_en": "Test the training rifle's point of impact"
     },
     {
-     "title": "用近戰打橡膠靶",
+     "title": "拿刀砍橡膠靶",
      "complete_flag": "ch1_prologue_melee_done",
      "location": {
       "level": "res://data/levels/ch1_prologue.tres",
@@ -466,7 +466,7 @@
      "title_en": "Test melee feel on the rubber target"
     },
     {
-     "title": "擋下訓練器的攻擊",
+     "title": "舉盾擋住訓練器",
      "complete_flag": "ch1_prologue_guard_done",
      "location": {
       "level": "res://data/levels/ch1_prologue.tres",
@@ -479,7 +479,7 @@
      "title_en": "Test front-on defense on the trainer"
     },
     {
-     "title": "衝刺穿過地上的訓練線",
+     "title": "衝刺一次，衝過地上那條線",
      "complete_flag": "ch1_prologue_dash_done",
      "location": {
       "level": "res://data/levels/ch1_prologue.tres",
@@ -641,7 +641,7 @@
    "complete_flag": "ch1_handoff_done",
    "steps": [
     {
-     "title": "走上層回去，把盤交給館外的交接櫃",
+     "title": "從樓上的出口走，把盤放進館外的交接櫃",
      "complete_flag": "ch1_disk_delivered",
      "location": {
       "level": "res://data/levels/ch1_handoff.tres",
@@ -667,7 +667,7 @@
      "title_en": "Take the receipt from the handover locker."
     },
     {
-     "title": "把批號 M17 那筆帳留一份摘要",
+     "title": "把 M17 那筆帳抄一份帶走",
      "complete_flag": "ch1_handoff_done",
      "location": {
       "level": "res://data/levels/ch1_handoff.tres",
@@ -931,7 +931,7 @@
    "complete_flag": "sq5_lamp_voice_noticed",
    "steps": [
     {
-     "title": "聽過電話亭的錄音，去問燈",
+     "title": "去問燈，電話亭的錄音是不是他",
      "complete_flag": "ch1_lamp_voice_asked",
      "location": {
       "level": "res://data/levels/ch1_booth_alley.tres",
@@ -940,8 +940,8 @@
        19
       ]
      },
-     "title_ja": "電話ボックスの録音を聞いてから灯に聞く",
-     "title_en": "Listen to the phone booth recording, then ask Wick"
+     "title_ja": "電話ボックスの声は彼なのか、灯に聞く",
+     "title_en": "Ask Wick if that's him on the phone booth recording"
     },
     {
      "title": "決定要不要再問一次錄音是不是他",

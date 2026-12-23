@@ -29,7 +29,7 @@ const LEGEND := [
 	["exit", ["出入口", "出入口", "Exit"], ["從出入口前往其他區域。", "別のエリアに移動します。", "Leads to another area."]],
 	["checkpoint", ["復原點", "復帰地点", "Checkpoint"], ["實心的是你備份過的地方。", "塗りつぶしはバックアップ済み。", "A filled marker means you backed up here."]],
 	["shop", ["商店", "店", "Shop"], ["在商店查看補給與服務。", "物資やサービスを確認できます。", "Browse supplies and services."]],
-	["pickup", ["拾取點", "アイテム", "Pickup"], ["走過附近，會標出撿得到的東西。", "探索すると入手場所を確認できます。", "Explore nearby to reveal pickups."]],
+	["pickup", ["拾取點", "アイテム", "Pickup"], ["走到附近，地圖會標出可以撿的東西。", "探索すると入手場所を確認できます。", "Explore nearby to reveal pickups."]],
 	["gate", ["閘門", "ゲート", "Gate"], ["選一道閘門，看怎麼打開。", "アイコンを選ぶと通行条件を確認できます。", "Select a gate to see its requirement."]],
 ]
 static var WORLD_LEGEND := [

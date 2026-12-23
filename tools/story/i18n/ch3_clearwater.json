@@ -223,7 +223,7 @@
   "ja": "公開の月報だけでは、帳簿の全体は見つからない。",
   "en": "The public report alone isn't enough to find the full accounts."
  },
- "拿到可以看公開資料的號碼Q17。": {
+ "拿到號碼Q17，可以看公開資料了。": {
   "ja": "公開閲覧番号Q17。",
   "en": "Public review number Q17."
  },
@@ -363,7 +363,7 @@
   "ja": "帳房への転送とは何か尋ねる。",
   "en": "Ask what the ledger office is."
  },
- "回家收好副本，問下個禮拜天的事": {
+ "回家收好副本，跟鷺約下個禮拜天": {
   "ja": "家に戻って写しをしまい、次の日曜を確認する。",
   "en": "Go home, put away the copy, and confirm next Sunday."
  },
@@ -475,9 +475,9 @@
   "ja": "見つかることはない。聞き終えたら自分で記録を残す。",
   "en": "They won't spot you. Once you've heard it, you have to save the record yourself."
  },
- "寄存櫃裡有一卷錄音，是家屬在找人，開頭說可以公開。": {
-  "ja": "保管ロッカーに家族の尋ね人の録音があり、冒頭で公開に同意している。",
-  "en": "The storage locker holds a family's missing-person Recording whose intro consents to release."
+ "寄存櫃裡有一卷錄音，是一個哥哥留給妹妹的。開頭那段誰都可以聽。": {
+  "ja": "預かり棚に、兄が妹に残した録音がある。はじめの部分は誰が聞いてもいい。",
+  "en": "There's a recording in the deposit drawer, left by a brother for his sister. Anyone may listen to the opening."
  },
  "報表頁尾寫了轉存的那八個。": {
   "ja": "末尾の除外注記と照合する。",

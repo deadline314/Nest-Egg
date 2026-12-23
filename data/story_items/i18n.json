@@ -167,13 +167,13 @@
  "ch3_ahan_tape": {
   "ja": {
    "display_name": "阿翰の録音",
-   "description": "預かりロッカーから借りた、家族を探す録音。受取人を見つけること。売るのも質入れもだめ。",
-   "body": "この録音を録ったのは阿翰。冒頭で彼は自分の名前を名乗り、受取人に名前を最後まで聞いてほしいと頼んでいる。貸出票は芷さんが預かっていて、受取人が見つかったら預かりロッカーに返す。"
+   "description": "預かりロッカーから借りた、兄が妹に残した録音。売るのも質入れもだめ。",
+   "body": "録音したのは阿翰。妹に聞かせるために録ったもの。貸出票は芷さんが預かっている。妹さんが見つかったら、録音は預かりロッカーに返す。"
   },
   "en": {
    "display_name": "Ahan's Recording",
-   "description": "A family's missing-person recording, borrowed from the storage lockers. Find who it's for; don't sell or pawn it.",
-   "body": "Ahan made this recording. He says his own name first and asks the listener to hear it through. Sister Zhi keeps the loan slip; once the recipient is found, it goes back to the storage lockers."
+   "description": "A recording a brother left for his sister, borrowed from the storage lockers. Not for sale, not for pawn.",
+   "body": "Ahan made this recording for his sister. Sister Zhi has the loan slip. Once his sister is found, the recording goes back to the storage lockers."
   }
  },
  "ch3_gate_receipt": {
@@ -466,12 +466,12 @@
   "ja": {
    "display_name": "エコー派のビラ",
    "description": "港区広場で誰かが配っているビラ。",
-   "body": "エコー派は言う。復元されたものはこだまにすぎず、元の人はもういない。聞こえる言葉はすべて誰かの言い残しだ、と。日曜の夕方、港の広場で無料の講話。裏に鉛筆で「父さんの言うことは違う」。"
+   "body": "エコー派は言う。復元して目を覚ますのはただのこだまで、元の人はもういない、と。日曜の夕方、港の広場で講話。聴講無料。裏に鉛筆で「父さんの言うことは違う」。"
   },
   "en": {
    "display_name": "Echo Sect Flyer",
    "description": "A flyer someone is handing out in the harbour plaza.",
-   "body": "The Echo Sect says a restored person is only an echo; the original is long gone, and every word you hear is someone's leftovers. Free talk, Sunday evening, harbour plaza. On the back, in pencil: \"Dad says it's not like that.\""
+   "body": "The Echo Sect says whoever wakes up after a restoration is only an echo, and the real person is long gone. Sermon at the harbour plaza, Sunday evening. Free to attend. On the back, in pencil: \"Dad says it's not like that.\""
   }
  },
  "doc_nest_log": {

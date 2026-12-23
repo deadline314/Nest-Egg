@@ -6,11 +6,11 @@
 script = ExtResource("1_script")
 id = &"ch3_ahan_tape"
 display_name = "阿翰的錄音"
-description = "跟寄存櫃借的錄音，是家屬在找人。不能賣，也不能當。"
+description = "跟寄存櫃借的錄音，是一個哥哥留給妹妹的。不能賣，也不能當。"
 color = Color(0.78, 0.86, 0.92, 1.0)
 category = 0
 order = 308
 chapter = &"ch3_clearwater"
-body = "錄音的人叫阿翰，一開頭先說了自己的名字，請聽的人聽他把名字說完。借出單在芷姐那裡，找到要聽的人以後，錄音要還回寄存櫃。"
+body = "錄音的人叫阿翰，這一卷是錄給他妹妹聽的。借出單在芷姐那裡，找到他妹妹之後，錄音要還回寄存櫃。"
 trigger = 3
 icon = "recording"

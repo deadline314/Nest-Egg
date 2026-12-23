@@ -87,7 +87,7 @@
   "ja": "40クレジットを立て替える。今日の取り立てのみ解除し、梨の借金は清算しない。",
   "en": "Advance 40 credits. Only today's collection is lifted; Pear's debt is not settled."
  },
- "那筆帳少了付款附件，要去市集找單據。": {
+ "那筆帳沒有付款的單子，要去市集找出來。": {
   "ja": "代理徴収の記録に支払いの添付がない。元の証拠を探す。",
   "en": "The collection entry has no payment attachment. You need the original evidence."
  },
@@ -195,7 +195,7 @@
   "ja": "先に作業台から離れる。",
   "en": "Step away from the workbench first."
  },
- "原帳看得出來真的多收了。診所那條線索之後再查。": {
+ "原帳上寫得很清楚，他們真的多收了錢。診所那條線索之後再查。": {
   "ja": "原簿で取りすぎが証明された。診療所の索引は別に調べる。",
   "en": "The original ledger proves the overcharge. The clinic index still needs its own look."
  },
@@ -607,7 +607,7 @@
   "ja": "領収書には元本200とあり、支払い済みの120のうち100が元本だった。",
   "en": "The receipt lists principal of 200, and 100 of the 120 paid was principal."
  },
- "照收據看，錢送到阿勇管的帳房去了。": {
+ "收據上寫，錢都送到阿勇的帳房去了。": {
   "ja": "領収書は勇が管理する帳場を指している。",
   "en": "The receipt points to the ledger room Rash runs."
  },
@@ -971,9 +971,9 @@
   "ja": "今夜、梨には客が3人いる。彼女の仕事ぶりを見ていてもいい。",
   "en": "Pear has three guests tonight. You can watch how she works."
  },
- "阿梨在代收處被催帳，付錢以前可以先問她。": {
-  "ja": "梨は取り立て窓口で催促を受けている。支払う前に、まず本人に話を聞こう。",
-  "en": "Pear is being pressed for payment at the collection desk. Ask her before you pay."
+ "代收處的人在跟阿梨要錢。要不要幫她付，先問過她。": {
+  "ja": "取り立て所でアリが金を催促されている。代わりに払うかどうかは、本人に聞いてから。",
+  "en": "The collectors are after Ali for money. Ask her before you pay it for her."
  },
  "阿梨把一顆梨放進鍋裡。": {
   "ja": "梨は、梨を一つ鍋に入れる。",
@@ -1063,9 +1063,9 @@
   "ja": "並んでいる人のスープを復元館へ届ける",
   "en": "Take the queuing woman's soup to the restoration house"
  },
- "港區街道有人在排早班號碼，走不開，請你把熱湯送給剛醒來的家人。": {
-  "ja": "港の通りで朝の番号札を待つ人は列を離れられない。目覚める家族にスープを届けてほしいと頼まれた。",
-  "en": "The woman waiting for a morning number on the harbor street can't leave the line, so she asked you to take soup to her family member when he wakes."
+ "有人在港區街道排隊走不開，想請你幫她送一壺熱湯給她先生。": {
+  "ja": "港区の通りで順番待ちをしている人が、列を離れられない。夫に熱いスープを届けてほしいそうだ。",
+  "en": "Someone queueing on the harbour street can't leave the line. She'd like you to take a flask of hot soup to her husband."
  },
  "回港區街道告訴排隊的人。": {
   "ja": "港の通りに戻って、並んでいる人に伝える。",

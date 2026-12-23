@@ -138,11 +138,11 @@ def build():
              "reward": "",
              "complete_flag": "ch1_prologue_exit",
              "steps": [step("看看工作桌上今天要試的器材", "ch1_prologue_bench_done", 24),
-                       step("拿搬貨台上的試貨工具", "ch1_prologue_jump_done", 30, 17),
+                       step("跳上搬貨台，拿試貨的工具", "ch1_prologue_jump_done", 30, 17),
                        step("試試看訓練槍打得準不準", "ch1_prologue_shot_done", 60),
-                       step("用近戰打橡膠靶", "ch1_prologue_melee_done", 79),
-                       step("擋下訓練器的攻擊", "ch1_prologue_guard_done", 90),
-                       step("衝刺穿過地上的訓練線", "ch1_prologue_dash_done", 103),
+                       step("拿刀砍橡膠靶", "ch1_prologue_melee_done", 79),
+                       step("舉盾擋住訓練器", "ch1_prologue_guard_done", 90),
+                       step("衝刺一次，衝過地上那條線", "ch1_prologue_dash_done", 103),
                        step("回櫃台，聽老K講復原的事", "ch1_prologue_service_heard", 38),
                        step("跟老K說一聲，從旁邊的門回店裡", "ch1_prologue_exit", 40)]}
     defaults = {name: False for name in (

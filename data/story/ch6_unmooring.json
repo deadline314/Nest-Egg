@@ -281,7 +281,7 @@
   {
    "id": "ch6_relay_water",
    "kind": "main",
-   "title": "讓廣播站恢復供電",
+   "title": "把廣播站的電接回來",
    "background": "雨水一直往泵房流。要先把雨水引開，等水退到白線下面，才能接備援電源。",
    "reward": "",
    "complete_flag": "ch6_relay_powered",
@@ -382,7 +382,7 @@
   {
    "id": "ch6_control_call",
    "kind": "main",
-   "title": "看控制室接到的電話",
+   "title": "看是誰打到控制室",
    "background": "從錄音室接上控制室，看是誰打來的，再決定電話給誰接。",
    "reward": "",
    "complete_flag": "ch6_control_call_decided",

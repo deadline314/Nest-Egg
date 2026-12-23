@@ -59,7 +59,7 @@
   "ja": "閲覧用の要約を保存する。",
   "en": "Keep the readable summary."
  },
- "把批號 M17 那筆帳留一份摘要": {
+ "把 M17 那筆帳抄一份帶走": {
   "ja": "バッチM17の市場の記録の要約を残す",
   "en": "Save a summary of the market entry, batch M17"
  },
@@ -143,7 +143,7 @@
   "ja": "原盤を受領しました。検収受領書をお取りください。",
   "en": "Original disk received. Please collect your acceptance receipt."
  },
- "拿搬貨台上的試貨工具": {
+ "跳上搬貨台，拿試貨的工具": {
   "ja": "搬入台の試用道具を取る",
   "en": "Take the test gear off the loading platform"
  },
@@ -487,9 +487,9 @@
   "ja": "話を最後まで聞いて、住所を書き留める",
   "en": "Hear her out and write down her address"
  },
- "聽過電話亭的錄音，去問燈": {
-  "ja": "電話ボックスの録音を聞いてから灯に聞く",
-  "en": "Listen to the phone booth recording, then ask Wick"
+ "去問燈，電話亭的錄音是不是他": {
+  "ja": "電話ボックスの声は彼なのか、灯に聞く",
+  "en": "Ask Wick if that's him on the phone booth recording"
  },
  "船錢，留給回不來的人渡河用的。": {
   "ja": "渡し賃。戻ってこられなかった人が川を渡るために残しておくもの。",
@@ -499,7 +499,7 @@
   "ja": "戻って飯を食うのを忘れるなよ。",
   "en": "Don't forget to come back and eat."
  },
- "衝刺穿過地上的訓練線": {
+ "衝刺一次，衝過地上那條線": {
   "ja": "地面のダッシュ訓練ラインを試す",
   "en": "Test the dash training line on the ground"
  },
@@ -507,11 +507,11 @@
   "ja": "器材を試して、店に戻って夕飯",
   "en": "Finish testing the gear, go back for dinner"
  },
- "用近戰打橡膠靶": {
+ "拿刀砍橡膠靶": {
   "ja": "ゴムの的で近接の手応えを試す",
   "en": "Test melee feel on the rubber target"
  },
- "擋下訓練器的攻擊": {
+ "舉盾擋住訓練器": {
   "ja": "訓練器で正面からの防御を試す",
   "en": "Test front-on defense on the trainer"
  },
@@ -559,7 +559,7 @@
   "ja": "資料ディスクを受領しました。バッジと委託番号が一致しています。検収受領書を作成しました。",
   "en": "Data disk received. Badge and commission number match. Acceptance receipt issued."
  },
- "走上層回去，把盤交給館外的交接櫃": {
+ "從樓上的出口走，把盤放進館外的交接櫃": {
   "ja": "上層を戻り、館外のロッカーで引き渡す。",
   "en": "Use the high route. Hand off at the hall locker."
  },

@@ -84,8 +84,8 @@ DOCUMENTS = {
         "name": "晴岸看房卡", "icon": "doc_flyer", "description": "林小姐給的看房卡。三間都是四十八萬，差在朝哪邊、幾點有太陽、吵不吵。",
         "body": "晴岸的三間樣品房，總價都是480,000。A晨窗朝東，上午八點到十點最亮。B靜窗朝北，太陽很少直接照進來，也比較安靜。C晚窗朝西，下午兩點到四點最亮。寫在提案欄的只是想法，不會幫你留房子。"},
     "ch3_ahan_tape": {
-        "name": "阿翰的錄音", "icon": "recording", "description": "跟寄存櫃借的錄音，是家屬在找人。不能賣，也不能當。",
-        "body": "錄音的人叫阿翰，一開頭先說了自己的名字，請聽的人聽他把名字說完。借出單在芷姐那裡，找到要聽的人以後，錄音要還回寄存櫃。"},
+        "name": "阿翰的錄音", "icon": "recording", "description": "跟寄存櫃借的錄音，是一個哥哥留給妹妹的。不能賣，也不能當。",
+        "body": "錄音的人叫阿翰，這一卷是錄給他妹妹聽的。借出單在芷姐那裡，找到他妹妹之後，錄音要還回寄存櫃。"},
     "ch3_intake_receipt": {
         "name": "接待收件回執", "icon": "doc_stub", "description": "風控接待收了月報17的回執。只是收下，還沒有答覆。",
         "body": "風控接待已收到月報17的查核件。這張回執只代表收到，答覆會由當初公布報表的單位寄出。"},
@@ -1073,7 +1073,7 @@ def _evening(source: ProductionSource):
 
 def _quests(source: ProductionSource):
     q = source.quests
-    q.append(Quest("ch3_clinic", "main", "到夾層診所查月報十七", "帳房的原帳只寫了編號，月報十七的原表在夾層診所。", "拿到可以看公開資料的號碼Q17。", "ch3_clinic_access", (
+    q.append(Quest("ch3_clinic", "main", "到夾層診所查月報十七", "帳房的原帳只寫了編號，月報十七的原表在夾層診所。", "拿到號碼Q17，可以看公開資料了。", "ch3_clinic_access", (
         QuestStep("跟老K吃完早飯再出門。", "ch3_departure_done", "old_k"),
         QuestStep("看廣場的貨梯控制箱。", "ch3_interlock_seen", "control_box"),
         QuestStep("到泵室上橋轉排水輪，把水排到低線。", "ch3_pump_low", "drain_wheel"),
@@ -1094,7 +1094,7 @@ def _quests(source: ProductionSource):
         QuestStep("在等候臺看葉在手背上寫什麼。", "ye_handwriting_seen", "bench"),
         QuestStep("聽完門裡的人講話，記進筆記。", "ch3_trade_overheard", "bench")),
         visible_flags=("ch3_k_at_office_seen",)))
-    q.append(Quest("ch3_home", "main", "回家收好副本，問下個禮拜天的事", "光看公開的月報，看不到整本帳。", "", "ch3_shore_closed", (
+    q.append(Quest("ch3_home", "main", "回家收好副本，跟鷺約下個禮拜天", "光看公開的月報，看不到整本帳。", "", "ch3_shore_closed", (
         QuestStep("回當舖廚房吃老K留的飯。", "ch3_home_supper_done", "old_k_kitchen"),
         QuestStep("在店裡接鷺的電話，約下個禮拜天。", "ch3_shore_closed", "shop_radio")),
         visible_flags=("ch3_trade_overheard",)))
@@ -1102,7 +1102,7 @@ def _quests(source: ProductionSource):
                    "sq3_room_proposal_done", (
                        QuestStep("量一扇窗，再跟林小姐說你想要哪一間。", "sq3_room_proposal_done", "lin"),),
                    visible_flags=("ch3_clearwater_tour_started",)))
-    q.append(Quest("sq7_ahan_tape", "side", "借第三個抽屜的錄音", "寄存櫃裡有一卷錄音，是家屬在找人，開頭說可以公開。", "20信用點。",
+    q.append(Quest("sq7_ahan_tape", "side", "借第三個抽屜的錄音", "寄存櫃裡有一卷錄音，是一個哥哥留給妹妹的。開頭那段誰都可以聽。", "20信用點。",
                    "sq7_ahan_recording_held", (
                        QuestStep("到寄存櫃聽開頭，登記借出。", "sq7_ahan_recording_held", "drawer"),),
                    visible_flags=("ch3_clinic_access",)))

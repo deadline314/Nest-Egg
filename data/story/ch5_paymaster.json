@@ -340,7 +340,7 @@
    "id": "ch5_ye_pawnshop_offer",
    "kind": "main",
    "title": "回當舖聽葉開什麼條件",
-   "background": "贖回的條件看過了。葉在當舖，帶了一份保密要約，金額一模一樣。",
+   "background": "贖回的條件看過了。葉在當舖等，要你簽保密，給的錢剛好一樣多。",
    "reward": "",
    "complete_flag": "ch5_ye_offer_declined",
    "steps": [

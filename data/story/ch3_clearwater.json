@@ -200,7 +200,7 @@
    "kind": "main",
    "title": "到夾層診所查月報十七",
    "background": "帳房的原帳只寫了編號，月報十七的原表在夾層診所。",
-   "reward": "拿到可以看公開資料的號碼Q17。",
+   "reward": "拿到號碼Q17，可以看公開資料了。",
    "complete_flag": "ch3_clinic_access",
    "steps": [
     {
@@ -482,7 +482,7 @@
   {
    "id": "ch3_home",
    "kind": "main",
-   "title": "回家收好副本，問下個禮拜天的事",
+   "title": "回家收好副本，跟鷺約下個禮拜天",
    "background": "光看公開的月報，看不到整本帳。",
    "reward": "",
    "complete_flag": "ch3_shore_closed",
@@ -558,7 +558,7 @@
    "id": "sq7_ahan_tape",
    "kind": "side",
    "title": "借第三個抽屜的錄音",
-   "background": "寄存櫃裡有一卷錄音，是家屬在找人，開頭說可以公開。",
+   "background": "寄存櫃裡有一卷錄音，是一個哥哥留給妹妹的。開頭那段誰都可以聽。",
    "reward": "20信用點。",
    "complete_flag": "sq7_ahan_recording_held",
    "steps": [
@@ -581,8 +581,8 @@
    ],
    "title_ja": "三段目の引き出しから録音を借りる",
    "title_en": "Borrow the third drawer's recording.",
-   "background_ja": "保管ロッカーに家族の尋ね人の録音があり、冒頭で公開に同意している。",
-   "background_en": "The storage locker holds a family's missing-person Recording whose intro consents to release.",
+   "background_ja": "預かり棚に、兄が妹に残した録音がある。はじめの部分は誰が聞いてもいい。",
+   "background_en": "There's a recording in the deposit drawer, left by a brother for his sister. Anyone may listen to the opening.",
    "reward_ja": "20クレジット。",
    "reward_en": "20 credits."
   },
