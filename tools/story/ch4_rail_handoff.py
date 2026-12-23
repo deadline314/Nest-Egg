@@ -210,7 +210,7 @@ def handoff_steps():
         _prop_to(TERMINAL, TERM_LOWERED, 0.6),
         _look_up(), wait(1.0),
         cam(**SHOT_HANDS, t=2.2),
-        say("rin", "手給我。我幫妳接，很快就好。"),
+        say("rin", "鷺姐，手給我。我幫妳接線，很快就好了。"),
         wait(0.5),
         # 終端捧到鷺的手邊；鷺慢慢抬手按上掌墊
         _prop_to(TERMINAL_RED, TERM_AT_HAND, 0.0, wait_for=False),
@@ -254,7 +254,7 @@ def handoff_steps():
         _prop_to(BADGE, BADGE_HANDOFF, 1.4),
         wait(0.4),
         _face("egret", ""),   # 交掛牌這一拍才笑一下
-        say("egret", "原帳在樓上。妳自己看。"),
+        say("egret", "原帳就在樓上。……小鬼，妳自己去看。"),
         wait(1.0),
         _grab("rin", BADGE, BADGE_GRIP_RIN, time=0.9), wait(0.3),
         _let_go("egret", time=1.6, wait_for=False),

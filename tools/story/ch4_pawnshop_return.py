@@ -139,7 +139,7 @@ def homecoming(say):
         let_go("old_k", hand="back", wait_for=False), pose("old_k", "idle"), wait(0.35),
         move("old_k", K_ASIDE_X, FLOOR, t=0.9), face("old_k", -1),
         wait(0.5),
-        say("old_k", "帶傘了嗎？外套脫下來，我拿乾的給妳。"),
+        say("old_k", "帶傘了嗎？妳外套都濕了，先脫下來，我去拿乾的給妳。"),
         # 她沒有回答，也沒有坐下：她的近景，只聽得到外套滴水；再看他在等
         cam(**SHOT_RIN, t=0.0, feet=RIN_FEET), sfx("amb_drip", -20),
         wait(2.8),
@@ -156,7 +156,7 @@ def homecoming(say):
         # 兩隻手跟著起身才離開桌面，先放手的話會垂到桌子前面
         pose("rin", "idle"), wait(0.25), dict(do="prop_release", id=PAPERS), let_go("rin", hand="back", time=0.4, wait_for=False), let_go("rin", time=0.35, wait_for=False),
         wait(0.7),
-        say("rin", "……鷺沒回來。"),
+        say("rin", "……鷺姐她沒有醒過來。"),
         wait(1.6),
         # 他去拿外套：經過她身後，停在掛鉤前，手碰到空著的那支（原本該掛第二件濕外套），放下
         cam(**SHOT_HOOK, t=2.6, feet=FLOOR),
@@ -165,7 +165,7 @@ def homecoming(say):
         reach("old_k", EMPTY_HOOK, time=0.7, angle=-1.63), wait(1.6), let_go("old_k", time=0.8), wait(0.8),
         # 外套沒拿，他就往爐子走
         face("old_k", 1), wait(0.3),
-        say("old_k", "……坐下。先吃飯。她那碗，我蓋起來。"),
+        say("old_k", "……妳先坐下來吃飯。她那一碗，我先幫她蓋起來。"),
         move("old_k", K_STOVE_X, FLOOR, t=4.6, wait_for=False),
         # 他還在往爐子走，她就把帳本從標籤底下抽回來，抱在懷裡，沒有坐下
         wait(2.4),
@@ -190,7 +190,7 @@ def add_pawnshop_return(source, dispatch):
     dispatch["old_k"][0:0] = ["ch4_t_homecoming_reminder", "ch4_t_homecoming_choice"]
     source.add(
         "ch4_t_homecoming_choice", "17",
-        (("old_k", "回來啦？怎麼這麼晚，湯都熱三次了。鷺呢？"),),
+        (("old_k", "妳回來啦？今天怎麼這麼晚，湯我都熱三次了。鷺怎麼沒有跟妳一起回來？"),),
         when=all_of(may_return, negate(flag(HEARD))),
         options=(
             Option("sit", "跟老K講原帳的事。", "ch4_t_homecoming",
@@ -206,7 +206,7 @@ def add_pawnshop_return(source, dispatch):
     )
     source.add(
         "ch4_t_homecoming_reminder", "17",
-        (("rin", "帳還在我這裡。……明天，店裡的帳冊也要拿出來對。"),),
+        (("rin", "帳在我這裡。……明天我要把店裡的帳本也拿出來對。"),),
         when=all_of(may_return, flag(HEARD)),
     )
     source.quests.append(Quest(

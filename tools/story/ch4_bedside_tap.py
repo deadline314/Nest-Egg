@@ -63,7 +63,7 @@ EGRET_SAG = 0.515   # seat_contact_scan --solve：臀部落在椅面 y277.2
 
 LINDEN_HAND = "linden_hand"
 EGRET_HELLO = "妳好，我是鷺。"   # 她的口頭禪（劇本原句、這場的標題）；文字檢查的短子句數在 data/story_lint/exemptions.json 逐句豁免
-EGRET_JOKE = "我們每個禮拜都是第一次見面。好處是，同一個笑話她每次都會笑。"
+EGRET_JOKE = "我們每個禮拜都是第一次見面。這樣也不錯，同一個笑話我講給她聽，她每次都會笑。"
 
 
 def _linden() -> tuple[dict, dict]:
@@ -154,7 +154,7 @@ def bedside_steps():
         cam(**SHOT_MEET, t=1.2), wait(0.5),
         say("egret", EGRET_HELLO),
         wait(0.5),
-        say("linden", "妳好。東西放在桌上就好，我右手拿東西比較穩。"),
+        say("linden", "妳好，東西幫我放桌上就好。我右手比較拿得穩。"),
         # 鷺沒有東西要放；她坐到椅子上，跟棠一樣高
         move("egret", EGRET_SEAT_X, FLOOR, t=0.9, then="sit", pose_reason=SIT_REASON, pose_support=SIT_SUPPORT),
         wait(0.3),
@@ -179,8 +179,8 @@ def bedside_steps():
         face("egret", 1), _egret_face("gentle"),
         cam(**SHOT_TALK, t=1.6),
         move("rin", RIN_TALK_X, FLOOR, t=2.2),
-        say("rin", "我是凜。……護士說，有張取件聯收在妳床頭櫃裡。能借我嗎？"),
-        say("linden", "凜。……應該在下層吧？可是我忘記要怎麼開了。護士有在走廊跟窗邊留教學。"),
+        say("rin", "我是凜。……護士說妳的床頭櫃裡有一張取件聯，可以借我看嗎？"),
+        say("linden", "凜。……好像是放在下層吧，可是我忘記要怎麼開了。護士怕我忘記，在走廊跟窗邊都有放教學。"),
         wait(0.8),
         fade(1.0, 1.6),
     )

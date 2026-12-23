@@ -56,12 +56,12 @@ SHORTCUT = "ch4_safety_shortcut_open"
 def _opening(source, dispatch):
     dispatch["old_k"] = ["ch4_t_wrap", "ch4_t_wrapped"]
     source.add("ch4_t_wrap", "01", (
-        ("old_k", "袋口要折兩次。來，妳自己折。"),
-        ("rin", "只是影本而已，又不是錢。"),
-        ("old_k", "紙濕掉就變廢紙了。中午要回來吃飯喔，把鷺也叫來。"),
+        ("old_k", "袋口要折兩次才不會進水。來，妳自己折折看。"),
+        ("rin", "裡面裝的只是影本，又不是錢。"),
+        ("old_k", "影本濕掉也是沒辦法看啊。中午記得回來吃飯喔，叫鷺也一起來。"),
     ), when=negate(flag(WRAPPED)), completion=(set_flag(WRAPPED),))
     source.add("ch4_t_wrapped", "01", (
-        ("old_k", "包好了就趕快去，沿著病房的牌子走。"),
+        ("old_k", "包好了就快去吧。病房那邊都有牌子，妳跟著走就會到喔。"),
     ), when=flag(WRAPPED), mode="animated")
 
     dispatch["egret"] = ["ch4_t_ward_intro", "ch4_t_reception_return"]
@@ -70,25 +70,25 @@ def _opening(source, dispatch):
     source.add("ch4_t_ward_intro", "02", (
         ("egret", "棠在裡面，窗邊那床。她是我太太。"),
         ("rin", "……妳沒有跟我講過妳結婚了。"),
-        ("egret", "妳又沒有問我。……她會問妳是誰，妳就跟她說。她問幾次，妳就說幾次。"),
+        ("egret", "妳又沒有問我。……她等一下會問妳是誰，妳就告訴她。她很快就會忘記，再問妳的話，妳就再說一次。"),
     ), when=negate(flag(SIGNED)), mode="animated", next_scene="ch4_dispatch_ward_history")
     source.add("ch4_t_traded_before", "02", (
-        ("egret", "妳上禮拜講的那件事，我沒跟別人說。今天弄完，我陪妳回去問那老頭。"),
+        ("egret", "老頭子的那件事，我沒有跟別人說。等今天忙完，我陪妳回去問他。"),
     ), when=flag("ch3_told_egret_trade"), mode="animated", next_scene="ch4_dispatch_ward_sunday")
     source.add("ch4_t_sunday_before", "02", (
         ("egret", "妳不是問我禮拜天都去哪裡嗎？就是這裡。"),
     ), when=flag("sq2_sunday_heard"), mode="animated", next_scene="ch4_t_reception_sign")
     source.add("ch4_t_reception_sign", "02", (
-        ("egret", "簽完名就可以進去了。寫漂亮一點，她會看。"),
+        ("egret", "妳在這邊簽個名，我們就可以進去了。寫漂亮一點，她都會拿來看。"),
     ), options=(
         Option("sign", "簽訪客簿，準備進病房。", "ch4_t_signed", "簽好後，病房的內門會打開。"),
         Option("leave", "我想先在外面等一下。", None, "之後可以再來簽名。"),
     ), cancel_choice_on_back=True)
     source.add("ch4_t_signed", "02", (
-        ("rin", "我簽好了。……我的字就長這樣。"),
+        ("rin", "我簽好了。……我寫字就是這樣，沒辦法再漂亮了。"),
     ), when=negate(flag(SIGNED)), mode="animated", completion=(set_flag(SIGNED),))
     source.add("ch4_t_reception_return", "02", (
-        ("egret", "進去啊，窗邊摺毛巾的那個就是她。"),
+        ("egret", "進去吧，坐在窗邊摺毛巾的那個就是她。"),
     ), when=flag(SIGNED), mode="animated")
 
 
@@ -102,16 +102,16 @@ def _living(source, dispatch):
     source.add("ch4_t_note_open", "01", steps=ch4_counter_note.note_steps(), mode="animated", silence_music=True)
     dispatch["shift_nurse"] = ["ch4_t_nurse_first", "ch4_t_nurse_signed"]
     source.add("ch4_t_nurse_first", "02", (
-        ("shift_nurse", "我今天早到二十分鐘！電梯沒泡水，好感動。"),
-        ("shift_nurse", "床頭燈黃黃的那幾床可以探訪，白的先不要過去喔。"),
-        ("rin", "她要是不想理我呢？"),
-        ("shift_nurse", "那就在門邊站一下。她想理妳的時候，就會看妳。"),
+        ("shift_nurse", "我今天早到了二十分鐘！電梯沒有泡水，我真的好感動。"),
+        ("shift_nurse", "妳看床頭的燈，黃色的就可以過去探病，白色的先不要去吵他們。"),
+        ("rin", "如果她不想理我怎麼辦？"),
+        ("shift_nurse", "那妳就先在門邊站一下。等她想跟妳講話，她就會看妳了。"),
     ), when=negate(flag(SIGNED)), mode="animated")
     source.add("ch4_t_nurse_signed", "02", (
-        ("shift_nurse", "進去吧。她要是沒回答，妳就再等一下。"),
+        ("shift_nurse", "妳可以進去了。她如果沒有馬上回答，妳就再等她一下。"),
     ), when=flag(SIGNED), mode="animated")
     # 接線廊限時挑戰完成時燈的一句（ST-64）。
-    source.add("ch4_c_timed_done", "08", (("lamp", "差幾秒而已欸！拜託妳下次不要這樣。"),), mode="radio")
+    source.add("ch4_c_timed_done", "08", (("lamp", "只差幾秒就來不及了欸！妳下次不要這樣嚇我，拜託。"),), mode="radio")
     dispatch["lost_box"] = ["ch4_t_lost_box"]
     source.add("ch4_t_lost_box", "07", (
         ("label", "失物招領箱裡有一隻左手手套、一副耳機，還有一張寫著「明天見」的電影票根。"),
@@ -124,10 +124,10 @@ def _ward(source, dispatch):
     # CH4-2 你好，我是鷺（ST-70）：病房舞台演出，原本三句台詞與完成旗標不變
     ch4_bedside_tap.add_bedside(source, when=negate(flag(CONSENT)), completion=(set_flag(CONSENT),))
     source.add("ch4_t_linden_revisit", "03", (
-        ("linden", "妳拿下層的就好。上層有一封信，不知道是誰放的。"),
+        ("linden", "妳要的在下層，妳直接拿就好。上層那封信，我不知道是誰放的。"),
     ), when=flag(CONSENT), mode="animated")
     source.add("ch4_t_visit_first", "03", (
-        ("rin", "我先問她一聲。她在窗邊。"),
+        ("rin", "她在窗邊，我先去問她一下。"),
     ), when=negate(flag(CONSENT)), mode="animated")
 
     taps = (sfx("step_wood", -15), wait(0.18), sfx("step_wood", -15), wait(0.18), sfx("step_wood", -15))
@@ -145,14 +145,14 @@ def _ward(source, dispatch):
 
     dispatch["cabinet"] = ["ch4_t_visit_first", "ch4_t_read_slip_again", "ch4_t_missing_desk", "ch4_t_missing_voice", "ch4_t_open_cabinet"]
     source.add("ch4_t_missing_desk", "06", (
-        ("rin", "走廊那個螢幕我還沒有看。"),
+        ("rin", "走廊那邊的教學我還沒有看。"),
     ), when=negate(flag(DESK)), mode="animated")
     source.add("ch4_t_missing_voice", "06", (
-        ("rin", "窗邊上面那一段我還沒有看。"),
+        ("rin", "窗邊那邊的教學我還沒有看。"),
     ), when=negate(flag(VOICE)), mode="animated")
     available = all_of(flag(CONSENT), flag(DESK), flag(VOICE), negate(flag(COLLECTED)))
     source.add("ch4_t_open_cabinet", "06", (
-        ("rin", "要敲桌子，還要出聲音。哪一個要先做？"),
+        ("rin", "要敲桌子，還要哼歌。是哪一個要先？"),
     ), when=available, options=(
         Option("sequence", "先敲三下，燈亮後再按收音鍵。", "ch4_t_take_slip", "照兩段示範的順序。"),
         Option("voice_first", "先按收音鍵，再敲桌緣。", "ch4_t_wrong_order", "先出聲音，再敲。"),
@@ -160,15 +160,15 @@ def _ward(source, dispatch):
         Option("leave", "先不動櫃子。", None, "兩段示範都能重看。"),
     ), cancel_choice_on_back=True)
     source.add("ch4_t_wrong_order", "06", (
-        ("rin", "燈滅掉了。我再來一次。"),
+        ("rin", "燈又暗掉了，我再試一次。"),
     ), mode="animated", next_scene="ch4_t_open_cabinet")
     source.add("ch4_t_take_slip", "06", (
         ("rin", "先敲三下，等燈亮了再哼。嗯嗯嗯。"),
-        ("linden", "開了！妳哼得好難聽喔。……那張妳拿去吧。"),
-        ("rin", "舊廠代收。……連名字都沒有寫。"),
+        ("linden", "打開了！可是妳唱得好難聽喔。……那張妳就拿去吧。"),
+        ("rin", "是舊廠代收的。……上面連是誰收的都沒有寫。"),
     ), when=available, mode="animated", completion=(grant(DOCUMENT), set_flag(COLLECTED)))
     source.add("ch4_t_read_slip_again", "06", (
-        ("rin", "拿到了。……上面還有一封信。"),
+        ("rin", "取件聯拿到了。……上層那封信，她好像還沒看。"),
     ), when=flag(COLLECTED), options=(
         Option("ask_letter", "問棠能不能讀上層的信。", "ch4_t_ask_linden_letter", "先問過她。", when=flag(CONSENT)),
         Option("leave", "先把床頭櫃關上。", None, "回病房時可以再看。"),
@@ -186,31 +186,31 @@ def _ward(source, dispatch):
 def _factory_approach(source, dispatch):
     dispatch["ali"] = ["ch4_t_tip_known", "ch4_t_shift_tip"]
     source.add("ch4_t_shift_tip", "07", (
-        ("ali", "我剛剛聽客人講，天穹換班才會去舊廠點箱子。停掉的那個鐘，旁邊的側門沒鎖。"),
-        ("rin", "這上面沒寫是誰收的。"),
-        ("ali", "側門牆上有班表，對號碼就知道了。……鷺姐呢？妳們吃飯沒？"),
+        ("ali", "我剛剛聽客人說，天穹的人換班的時候才會去舊廠點箱子。那邊有一個時鐘不會動，旁邊的側門沒有鎖。"),
+        ("rin", "可是這張沒有寫是誰收的。"),
+        ("ali", "側門的牆上有貼班表，妳去對一下號碼就知道了。……鷺姐呢？妳們兩個有沒有吃飯？"),
     ), when=all_of(flag(COLLECTED), negate(flag(TIP))), completion=(set_flag(TIP),))
     source.add("ch4_t_tip_known", "07", (
-        ("ali", "停掉的那個鐘旁邊，牆上有班表。妳小心一點。"),
+        ("ali", "班表就貼在牆上，旁邊有一個不會動的時鐘。妳自己要小心一點。"),
     ), when=flag(TIP), mode="animated")
 
     dispatch["shift_board"] = ["ch4_t_manifest_revisit", "ch4_t_match_manifest"]
     ready = all_of(flag(TIP), flag(COLLECTED), negate(flag(MATCHED)))
     source.add("ch4_t_match_manifest", "07", (
-        ("rin", "這裡有兩批。哪一批是病房的？"),
+        ("rin", "班表上有兩批，哪一批才是病房的？"),
     ), when=ready, options=(
         Option("nineteen", "十九批次，倉庫例行送件。", "ch4_t_wrong_manifest", "班表上寫的是一般倉庫。"),
         Option("seventeen", "月報十七，轉介批次。", "ch4_t_manifest_matched", "取件聯上寫的是這一批。"),
         Option("leave", "先收起手上的紙。", None, "之後可以再回來對。"),
     ), reference_items=(DOCUMENT,), cancel_choice_on_back=True)
     source.add("ch4_t_wrong_manifest", "07", (
-        ("rin", "不對，那批是一般倉庫的。"),
+        ("rin", "不對，這批是送去一般倉庫的。"),
     ), mode="animated", next_scene="ch4_t_match_manifest")
     source.add("ch4_t_manifest_matched", "07", (
-        ("rin", "第十七批。就是這個門。"),
+        ("rin", "是第十七批，就是從這個門送進去的。"),
     ), when=ready, mode="animated", completion=(set_flag(MATCHED),))
     source.add("ch4_t_manifest_revisit", "07", (
-        ("rin", "已經對過了，從貨門走。"),
+        ("rin", "我已經對過了，從貨門進去就好。"),
     ), when=flag(MATCHED), mode="animated")
 
     dispatch["rail_release"] = ["ch4_t_release_rail", "ch4_t_rail_open"]
@@ -224,24 +224,24 @@ def _factory_approach(source, dispatch):
 
     dispatch["workbench"] = ["ch4_t_workbench_return", "ch4_t_survey_floor"]
     source.add("ch4_t_survey_floor", "08", (
-        ("rin", "牌子外面的地板不會動。"),
-        ("lamp", "前面就是清掃線了。它掃過去之後，東西真的會不見。"),
-        ("rin", "這張桌子旁邊可以躲。"),
+        ("rin", "牌子外面這邊的地板不會動。"),
+        ("lamp", "前面就是清掃線了。被它掃過去的東西，就真的不見了，妳小心一點。"),
+        ("rin", "這張桌子旁邊掃不到，可以躲。"),
     ), when=negate(flag(FLOOR)), completion=(set_flag(FLOOR),))
     source.add("ch4_t_workbench_return", "08", (
-        ("rin", "維修道可以走回外面。"),
+        ("rin", "從維修道可以走回外面。"),
     ), when=flag(FLOOR), mode="animated")
 
 
 def _sweep_demo(source, dispatch):
     dispatch["sweep_console"] = ["ch4_t_sweep_return", "ch4_t_demo_sweep", "ch4_t_sweep_unready"]
     source.add("ch4_t_sweep_unready", "08", (
-        ("rin", "要先看清楚哪一塊地板會動。去工作臺那邊看。"),
+        ("rin", "我還不知道哪一塊地板會動，先去工作臺那邊看清楚。"),
     ), when=negate(flag(FLOOR)), mode="animated")
     source.add("ch4_t_demo_sweep", "08", steps=(
         sfx("telegraph", -12),
         wait(1.2),
-        say("lamp", "框框裡的箱子會被清掉。妳站在牌子外面就沒事。"),
+        say("lamp", "妳看，框框裡面的箱子等一下會被清掉。妳站在牌子外面就沒事。"),
     ), when=all_of(flag(FLOOR), negate(flag(SWEEP))), mode="animated", completion=(set_flag(SWEEP),))
     source.add("ch4_t_sweep_return", "08", (
         ("rin", "箱子不見了。……地板還在。"),
@@ -250,36 +250,36 @@ def _sweep_demo(source, dispatch):
 
 def _factory_safety(source, dispatch):
     # 第一次撿到磁軌槍時播一次（清理線安全臺；玩法線的武器取得資料指到這個場景）
-    source.add("ch4_railgun_pickup", "09", (("rin", "這個打得穿牆。"),), mode="bubbles")
+    source.add("ch4_railgun_pickup", "09", (("rin", "這把連牆都打得穿。"),), mode="bubbles")
     dispatch["safety_instruction"] = ["ch4_t_safety_instruction", "ch4_t_safety_replay"]
     source.add("ch4_t_safety_instruction", "09", (
         ("factory_pa", "這一班的原帳要留在辦公室。所有人退到黃線外，清理程序已經開始。"),
-        ("egret", "那本有寫日期吧。我想知道棠是哪一天忘了我的。"),
-        ("rin", "……知道了又怎樣？"),
-        ("egret", "我想看看我那天在幹嘛。"),
-        ("egret", "我上去幫妳看。小鬼，我說跑，妳就要趕快跑。"),
-        ("rin", "上面又沒有地方可以躲。……等那個隊長走開再說。"),
+        ("egret", "那本帳應該有寫日期吧？我想知道棠是哪一天忘記我的。"),
+        ("rin", "……就算知道是哪一天，又能怎麼樣？"),
+        ("egret", "我想知道，那天我在做什麼。"),
+        ("egret", "我先上去幫妳看。小鬼，我叫妳跑，妳就要趕快跑。"),
+        ("rin", "可是上面沒有地方可以躲。……我們等那個隊長走開再上去吧。"),
     ), when=negate(flag(BRIEFED)), mode="animated", completion=(set_flag(BRIEFED),))
     source.add("ch4_t_safety_replay", "09", (
-        ("lamp", "黃線裡面就是工作帶了。想回頭的話，可以走員工門回裝卸帶。"),
+        ("lamp", "過了黃線就是工作帶了。妳要是想先回去，可以從員工門走回裝卸帶。"),
     ), when=flag(BRIEFED), mode="animated")
     dispatch["safety_catch"] = ["ch4_t_safety_catch", "ch4_t_safety_open"]
     source.add("ch4_t_safety_catch", "09", (
-        ("rin", "門開了。回去的時候不用再繞了。"),
+        ("rin", "門打開了，回去的時候就不用再繞路了。"),
     ), when=negate(flag(SHORTCUT)), mode="animated", completion=(set_flag(SHORTCUT),))
     source.add("ch4_t_safety_open", "09", (
-        ("rin", "從這邊可以回裝卸帶。"),
+        ("rin", "從這邊可以走回裝卸帶。"),
     ), when=flag(SHORTCUT), mode="animated")
 
 
 def _work_lane(source, dispatch):
     dispatch["work_observation"] = ["ch4_t_work_observation", "ch4_t_work_crossed"]
     source.add("ch4_t_work_observation", "09", (
-        ("lamp", "它先掃下面，再掃上面。看到白框就換一層！"),
-        ("rin", "原帳在樓上的辦公室。前面那條走廊。"),
+        ("lamp", "它會先掃下面，再掃上面。妳看到白框，就趕快換一層！"),
+        ("rin", "原帳在樓上的辦公室，要從前面那條走廊過去。"),
     ), when=negate(flag(WORK_CROSSED)), mode="animated", completion=(set_flag(WORK_CROSSED),))
     source.add("ch4_t_work_crossed", "09", (
-        ("rin", "我過來了。……還好腳還在。"),
+        ("rin", "我過來了。……還好腳沒有被它掃掉。"),
     ), when=flag(WORK_CROSSED), mode="animated")
 
 
@@ -289,8 +289,8 @@ def _cleanup_battle(source, dispatch):
                                       completion=(set_flag(TERMINAL_DENIED), set_flag(EGRET_GONE)))
     dispatch["office_release"] = ["ch4_t_work_retreat"]
     source.add("ch4_t_work_retreat", "11", (
-        ("lamp", "……他們退了。門開著。"),
-        ("rin", "……在樓上。她說在樓上。"),
+        ("lamp", "……他們都走了。門是開著的。"),
+        ("rin", "……她說在樓上。我要去樓上。"),
     ), when=all_of(flag(ATROPOS_RETREAT), flag(EGRET_GONE), negate(flag(OFFICE))), mode="animated",
         completion=(set_flag(OFFICE),))
 

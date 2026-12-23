@@ -235,7 +235,7 @@
   "en": "Revival cannot be performed.",
   "ja": "復元は実行できません。"
  },
- "原帳在樓上。妳自己看。": {
+ "原帳就在樓上。……小鬼，妳自己去看。": {
   "en": "The original ledger is upstairs. Look for yourself.",
   "ja": "原簿は上にある。自分の目で見て。"
  },
@@ -511,27 +511,27 @@
   "ja": "これで二百十……",
   "en": "That makes two hundred and…"
  },
- "袋口要折兩次。來，妳自己折。": {
+ "袋口要折兩次才不會進水。來，妳自己折折看。": {
   "ja": "袋の口は二回折る。ほら、自分でやってみろ。",
   "en": "You fold the top over twice. Here, you do it."
  },
- "只是影本而已，又不是錢。": {
+ "裡面裝的只是影本，又不是錢。": {
   "ja": "ただの写しだよ、金じゃあるまいし。",
   "en": "It's only copies. It's not money."
  },
- "紙濕掉就變廢紙了。中午要回來吃飯喔，把鷺也叫來。": {
+ "影本濕掉也是沒辦法看啊。中午記得回來吃飯喔，叫鷺也一起來。": {
   "ja": "濡れたら紙くずだ。昼は帰って食えよ、鷺も呼んでこい。",
   "en": "Wet paper's just trash. Be home for lunch. Bring Egret, too."
  },
- "包好了就趕快去，沿著病房的牌子走。": {
+ "包好了就快去吧。病房那邊都有牌子，妳跟著走就會到喔。": {
   "ja": "包めたら行ってこい。病棟の札をたどればいい。",
   "en": "All wrapped up? Get going, then. Follow the signs to the ward."
  },
- "她寫了兩次。": {
+ "這張寫了兩次一樣的話。": {
   "ja": "二回書いてる。",
   "en": "He wrote it twice."
  },
- "妳起床了沒？我在病房外面的櫃檯。……妳慢慢來就好。": {
+ "妳起床了嗎？我已經在病房外面的櫃檯了。……沒關係，妳慢慢過來就好。": {
   "ja": "起きてるかい？　病棟の前の受付にいるよ。……ゆっくりでいい。",
   "en": "You up? I'm at the desk outside the ward. ...Take your time."
  },
@@ -543,11 +543,11 @@
   "ja": "……結婚してるなんて、聞いてない。",
   "en": "...You never said you were married."
  },
- "妳又沒有問我。……她會問妳是誰，妳就跟她說。她問幾次，妳就說幾次。": {
-  "ja": "聞かれなかったからね。……誰って聞かれたら、名前を言ってやって。何回でも。",
-  "en": "You never asked. ...She'll ask who you are, so tell her. Every time she asks."
+ "妳又沒有問我。……她等一下會問妳是誰，妳就告訴她。她很快就會忘記，再問妳的話，妳就再說一次。": {
+  "ja": "聞かなかったじゃないか。……あの人、あんたが誰か聞くから、教えてやって。すぐ忘れるから、また聞かれたら、もう一回言えばいい。",
+  "en": "You never asked. ...She'll ask who you are, so tell her. She'll forget soon enough. If she asks again, just tell her again."
  },
- "妳上禮拜講的那件事，我沒跟別人說。今天弄完，我陪妳回去問那老頭。": {
+ "老頭子的那件事，我沒有跟別人說。等今天忙完，我陪妳回去問他。": {
   "ja": "先週の話は、誰にも言ってないよ。今日が済んだら、一緒に帰って爺さんに聞こう。",
   "en": "What you told me last week, I haven't told a soul. When we're done today, I'll go home with you and we'll ask the old man."
  },
@@ -555,39 +555,39 @@
   "ja": "日曜にどこ行ってるのか聞いたろ？　ここだよ。",
   "en": "You wanted to know where I go on Sundays? Here."
  },
- "簽完名就可以進去了。寫漂亮一點，她會看。": {
+ "妳在這邊簽個名，我們就可以進去了。寫漂亮一點，她都會拿來看。": {
   "ja": "名前を書けば入れるよ。きれいに書きな、あの人、見るから。",
   "en": "Sign in and we can go. Write nicely. She looks at these."
  },
- "我簽好了。……我的字就長這樣。": {
+ "我簽好了。……我寫字就是這樣，沒辦法再漂亮了。": {
   "ja": "書いた。……字は、これが精一杯。",
   "en": "Signed. ...That's just how I write."
  },
- "進去啊，窗邊摺毛巾的那個就是她。": {
+ "進去吧，坐在窗邊摺毛巾的那個就是她。": {
   "ja": "入りな。窓際でタオルを畳んでるのがあの人だよ。",
   "en": "Go on in. She's the one folding towels by the window."
  },
- "我今天早到二十分鐘！電梯沒泡水，好感動。": {
+ "我今天早到了二十分鐘！電梯沒有泡水，我真的好感動。": {
   "ja": "今日は二十分も早く着いたの！　エレベーターが浸かってなくて、感動しちゃった。",
   "en": "I'm twenty minutes early today! The elevator wasn't flooded. I almost cried."
  },
- "床頭燈黃黃的那幾床可以探訪，白的先不要過去喔。": {
+ "妳看床頭的燈，黃色的就可以過去探病，白色的先不要去吵他們。": {
   "ja": "枕元の明かりが黄色いベッドは面会できます。白いのは、今はご遠慮くださいね。",
   "en": "Beds with the yellow light on can have visitors. If it's white, please don't go over just now."
  },
- "她要是不想理我呢？": {
+ "如果她不想理我怎麼辦？": {
   "ja": "相手にしてもらえなかったら？",
   "en": "What if she doesn't want to talk to me?"
  },
- "那就在門邊站一下。她想理妳的時候，就會看妳。": {
+ "那妳就先在門邊站一下。等她想跟妳講話，她就會看妳了。": {
   "ja": "入口のところで少し待ってて。その気になったら、こっちを見てくれるから。",
   "en": "Then stand by the door a bit. She'll look at you when she's ready."
  },
- "進去吧。她要是沒回答，妳就再等一下。": {
+ "妳可以進去了。她如果沒有馬上回答，妳就再等她一下。": {
   "ja": "どうぞ中へ。返事がなくても、少し待ってあげて。",
   "en": "Go on in. If she doesn't answer, just give her a minute."
  },
- "差幾秒而已欸！拜託妳下次不要這樣。": {
+ "只差幾秒就來不及了欸！妳下次不要這樣嚇我，拜託。": {
   "ja": "あと何秒かだったよ！　お願いだから、もうああいうのやめて。",
   "en": "That was a few seconds! Please, please don't do that again."
  },
@@ -595,107 +595,107 @@
   "ja": "初めまして、鷺です。",
   "en": "Hello. I'm Egret."
  },
- "妳好。東西放在桌上就好，我右手拿東西比較穩。": {
+ "妳好，東西幫我放桌上就好。我右手比較拿得穩。": {
   "ja": "初めまして。荷物は机にどうぞ、私、右手のほうがしっかり持てるの。",
   "en": "Hello. You can set that on the table. My right hand's the steady one."
  },
- "我們每個禮拜都是第一次見面。好處是，同一個笑話她每次都會笑。": {
+ "我們每個禮拜都是第一次見面。這樣也不錯，同一個笑話我講給她聽，她每次都會笑。": {
   "ja": "毎週、初対面なのさ。いいこともあるよ、同じ冗談で毎回笑ってくれる。",
   "en": "We meet for the first time every week. The good part is, she laughs at the same joke every time."
  },
- "凜。……應該在下層吧？可是我忘記要怎麼開了。護士有在走廊跟窗邊留教學。": {
+ "凜。……好像是放在下層吧，可是我忘記要怎麼開了。護士怕我忘記，在走廊跟窗邊都有放教學。": {
   "ja": "凛さん。……下の段かしら。でも開け方を忘れちゃって。看護師さんが廊下と窓際に、お手本を残してくれてるの。",
   "en": "Rin. ...It's in the bottom, I think? But I forget how to open it. The nurses left instructions in the corridor and by the window."
  },
- "妳拿下層的就好。上層有一封信，不知道是誰放的。": {
+ "妳要的在下層，妳直接拿就好。上層那封信，我不知道是誰放的。": {
   "ja": "下の段のを持っていって。上の段に手紙があるの、誰が置いたのかしら。",
   "en": "Take what's in the bottom. There's a letter in the top one. I don't know who put it there."
  },
- "我先問她一聲。她在窗邊。": {
+ "她在窗邊，我先去問她一下。": {
   "ja": "先に一言聞こう。窓際にいる。",
   "en": "I should ask her first. She's by the window."
  },
- "走廊那個螢幕我還沒有看。": {
+ "走廊那邊的教學我還沒有看。": {
   "ja": "廊下の画面、まだ見てない。",
   "en": "I haven't seen the screen in the corridor yet."
  },
- "窗邊上面那一段我還沒有看。": {
+ "窗邊那邊的教學我還沒有看。": {
   "ja": "窓際の上にも、もう一つある。",
   "en": "There's another one up by the window."
  },
- "要敲桌子，還要出聲音。哪一個要先做？": {
+ "要敲桌子，還要哼歌。是哪一個要先？": {
   "ja": "叩くのと、声と。どっちが先だ？",
   "en": "You knock, and you make a sound. Which one's first?"
  },
- "燈滅掉了。我再來一次。": {
+ "燈又暗掉了，我再試一次。": {
   "ja": "明かりが消えた。もう一回。",
   "en": "Light went out. Try again."
  },
- "開了！妳哼得好難聽喔。……那張妳拿去吧。": {
+ "打開了！可是妳唱得好難聽喔。……那張妳就拿去吧。": {
   "ja": "開いた！　ひどい鼻歌ね。……その紙、持っていって。",
   "en": "It opened! You can't carry a tune at all. ...Go ahead, take it."
  },
- "舊廠代收。……連名字都沒有寫。": {
+ "是舊廠代收的。……上面連是誰收的都沒有寫。": {
   "ja": "旧工場で受け取り。……名前も書いてない。",
   "en": "Collected by the old factory. ...They didn't even write a name."
  },
- "拿到了。……上面還有一封信。": {
+ "取件聯拿到了。……上層那封信，她好像還沒看。": {
   "ja": "あった。……上に手紙もある。",
   "en": "Got it. ...There's a letter up top, too."
  },
- "我剛剛聽客人講，天穹換班才會去舊廠點箱子。停掉的那個鐘，旁邊的側門沒鎖。": {
+ "我剛剛聽客人說，天穹的人換班的時候才會去舊廠點箱子。那邊有一個時鐘不會動，旁邊的側門沒有鎖。": {
   "ja": "さっきお客さんが言ってた。天穹は交代のときしか旧工場の箱を数えに行かないって。止まった時計の横の扉、鍵が開いてるよ。",
   "en": "A client was just saying Skydome only counts the crates at the old factory when shifts change. That stopped clock, the side door next to it isn't locked."
  },
- "這上面沒寫是誰收的。": {
+ "可是這張沒有寫是誰收的。": {
   "ja": "誰が受け取ったか、書いてないんだ。",
   "en": "It doesn't say who picked it up."
  },
- "側門牆上有班表，對號碼就知道了。……鷺姐呢？妳們吃飯沒？": {
+ "側門的牆上有貼班表，妳去對一下號碼就知道了。……鷺姐呢？妳們兩個有沒有吃飯？": {
   "ja": "扉の横に当番表があるから、番号を見比べれば分かるよ。……鷺さんは？　二人とも、ご飯食べた？",
   "en": "There's a roster on the wall by the door. Match the number. ...Where's Egret? Have you two eaten?"
  },
- "停掉的那個鐘旁邊，牆上有班表。妳小心一點。": {
+ "班表就貼在牆上，旁邊有一個不會動的時鐘。妳自己要小心一點。": {
   "ja": "止まった時計の横、壁に当番表。気をつけてね。",
   "en": "Next to the stopped clock, on the wall. Be careful."
  },
- "這裡有兩批。哪一批是病房的？": {
+ "班表上有兩批，哪一批才是病房的？": {
   "ja": "二組ある。病棟のはどっちだ？",
   "en": "Two batches. Which one's from the ward?"
  },
- "不對，那批是一般倉庫的。": {
+ "不對，這批是送去一般倉庫的。": {
   "ja": "違う、それは普通の倉庫のだ。",
   "en": "No, that's just regular storage."
  },
- "第十七批。就是這個門。": {
+ "是第十七批，就是從這個門送進去的。": {
   "ja": "十七。この扉だ。",
   "en": "Seventeen. This is the door."
  },
- "已經對過了，從貨門走。": {
+ "我已經對過了，從貨門進去就好。": {
   "ja": "確かめた。荷物の扉から入る。",
   "en": "It matches. I can use the cargo door."
  },
- "牌子外面的地板不會動。": {
+ "牌子外面這邊的地板不會動。": {
   "ja": "札の外の床は動かない。",
   "en": "The floor outside the signs doesn't move."
  },
- "前面就是清掃線了。它掃過去之後，東西真的會不見。": {
+ "前面就是清掃線了。被它掃過去的東西，就真的不見了，妳小心一點。": {
   "ja": "この先が清掃ラインだよ。通ったあとは、ほんとに物が消えるから。",
   "en": "That's the sweep line up ahead. Anything it goes over is really gone."
  },
- "這張桌子旁邊可以躲。": {
+ "這張桌子旁邊掃不到，可以躲。": {
   "ja": "この机の横なら隠れられる。",
   "en": "I can hide next to this table."
  },
- "維修道可以走回外面。": {
+ "從維修道可以走回外面。": {
   "ja": "点検通路から外に戻れる。",
   "en": "The service passage goes back outside."
  },
- "要先看清楚哪一塊地板會動。去工作臺那邊看。": {
+ "我還不知道哪一塊地板會動，先去工作臺那邊看清楚。": {
   "ja": "どの床が動くか、先に見ておこう。作業台のところだ。",
   "en": "Better see which part of the floor moves first. Over by the workbench."
  },
- "框框裡的箱子會被清掉。妳站在牌子外面就沒事。": {
+ "妳看，框框裡面的箱子等一下會被清掉。妳站在牌子外面就沒事。": {
   "ja": "枠の中の箱は消される。凛は札の外にいれば平気。",
   "en": "It'll wipe out the crate in the frame. You're fine if you stay outside the signs."
  },
@@ -703,87 +703,87 @@
   "ja": "箱が消えた。……床は残ってる。",
   "en": "The crate's gone. ...The floor's still here."
  },
- "這個打得穿牆。": {
+ "這把連牆都打得穿。": {
   "ja": "これ、壁も抜けるやつだ。",
   "en": "This thing goes through walls."
  },
- "我上去幫妳看。小鬼，我說跑，妳就要趕快跑。": {
+ "我先上去幫妳看。小鬼，我叫妳跑，妳就要趕快跑。": {
   "ja": "あたしは上から見てる。お嬢、走れって言ったら走るんだよ。",
   "en": "I'll watch from up top. Kid, when I say run, you run."
  },
- "黃線裡面就是工作帶了。想回頭的話，可以走員工門回裝卸帶。": {
+ "過了黃線就是工作帶了。妳要是想先回去，可以從員工門走回裝卸帶。": {
   "ja": "黄色い線の中が作業帯。戻りたくなったら、従業員用の扉が荷捌きにつながってるよ。",
   "en": "Inside the yellow line's the work zone. If you want to turn back, the staff door goes to loading."
  },
- "門開了。回去的時候不用再繞了。": {
+ "門打開了，回去的時候就不用再繞路了。": {
   "ja": "開いた。帰りは回らなくていい。",
   "en": "It's open. No going around on the way back."
  },
- "從這邊可以回裝卸帶。": {
+ "從這邊可以走回裝卸帶。": {
   "ja": "ここから荷捌きに戻れる。",
   "en": "This goes back to loading."
  },
- "它先掃下面，再掃上面。看到白框就換一層！": {
+ "它會先掃下面，再掃上面。妳看到白框，就趕快換一層！": {
   "ja": "先に下、次に上が来る。白い枠が出たら別の段へ！",
   "en": "It sweeps the bottom first, then the top. See a white frame, switch levels!"
  },
- "原帳在樓上的辦公室。前面那條走廊。": {
+ "原帳在樓上的辦公室，要從前面那條走廊過去。": {
   "ja": "原簿は上の事務所だ。この先の廊下から。",
   "en": "The ledger's in the office upstairs. Down that corridor."
  },
- "我過來了。……還好腳還在。": {
+ "我過來了。……還好腳沒有被它掃掉。": {
   "ja": "抜けた。……足、ついてる。",
   "en": "Made it. ...Still got my feet."
  },
- "手給我。我幫妳接，很快就好。": {
+ "鷺姐，手給我。我幫妳接線，很快就好了。": {
   "ja": "手、貸して。つなぐから、すぐ済む。",
   "en": "Give me your hand. I'll hook you up. It'll be quick."
  },
- "……他們退了。門開著。": {
+ "……他們都走了。門是開著的。": {
   "ja": "……引き上げたよ。扉、開いてる。",
   "en": "...They're gone. The door's open."
  },
- "……在樓上。她說在樓上。": {
+ "……她說在樓上。我要去樓上。": {
   "ja": "……上だ。上だって、言ってた。",
   "en": "...Upstairs. She said it's upstairs."
  },
- "第十七批。……就是這一本。": {
+ "第十七批。……就是這一本了。": {
   "ja": "十七。……これだ。",
   "en": "Seventeen. ...This is it."
  },
- "取件聯上有頁碼。……慢慢來。": {
+ "取件聯上面有寫頁碼。……沒關係，妳慢慢找。": {
   "ja": "受け取り票にページ番号がある。……ゆっくりでいいよ。",
   "en": "There's a page number on the slip. ...Take your time."
  },
- "要有取件聯，才知道是哪一頁。": {
+ "沒有取件聯，我不知道要看哪一頁。": {
   "ja": "受け取り票がないと、どのページか分からない。",
   "en": "I can't tell which page without the slip."
  },
- "我一直以為是保單付的。": {
+ "我一直以為那是保單付的。": {
   "ja": "保険が払ってるんだと思ってた。",
   "en": "I thought the policy paid for it."
  },
- "塗黑的地方也要印。我全部都要。": {
+ "塗黑的地方也要一起印。這一頁我全部都要。": {
   "ja": "黒いところも写す。全部。",
   "en": "The black part, too. I want all of it."
  },
- "對著燈看，也看不出名字。": {
+ "我拿去燈下面看，還是看不出來是誰的名字。": {
   "ja": "明かりに透かしても、名前は見えない。",
   "en": "I can't read the name, not even held up to the light."
  },
- "這是電話亭那句標語的試錄帶。第三十一次了，他們好龜毛。": {
+ "這是電話亭那句標語的試錄帶。他們居然錄到第三十一次，也太龜毛了吧。": {
   "ja": "電話ボックスのあの決まり文句、その試し録りだって。三十一回目。こだわりすぎ。",
   "en": "It's a test recording of that line they play in the phone booths. Take thirty-one. Talk about picky."
  },
- "這台也能放，就是妳記下來的那卷。": {
+ "妳記下來的那卷，用這台也可以放。": {
   "ja": "これでも聴けるよ、凛がメモしたあのテープ。",
   "en": "You can play it on this one, too. That tape you wrote down."
  },
- "第三十一次。病房窗邊那台應該也可以放。": {
+ "第三十一次。這卷拿去病房窗邊那台，應該也可以放。": {
   "ja": "三十一。病棟の窓際のやつでも聴けそうだ。",
   "en": "Thirty-one. That set by the ward window could probably play it."
  },
- "後面那句我從來沒聽過。……他們剪掉了。": {
+ "後面那句我從來都沒有聽過。……他們把它剪掉了。": {
   "ja": "最後のとこ、聴いたことない。……切ったんだ。",
   "en": "I've never heard that last part. ...They cut it."
  },
@@ -791,103 +791,103 @@
   "ja": "汐って誰？",
   "en": "Who's Xi?"
  },
- "這封是給妳的。妳要自己看，還是我念？": {
+ "這封信是寫給妳的。妳要自己看，還是我念給妳聽？": {
   "ja": "これ、あんた宛てだ。自分で読む？　それとも私が読む？",
   "en": "This one's for you. You want to read it, or should I?"
  },
- "妳念吧。太長的我會累，念人名就好。": {
+ "妳念給我聽好了。不過太長我會累，妳念裡面的人名就好。": {
   "ja": "読んで。長いと疲れちゃうから、人の名前だけでいいわ。",
   "en": "You read it. Long ones tire me out. Just the names."
  },
- "想聽我的事，去找市集的榕伯，他一定會講我打翻他攤子。復原館有個阿梨，湯好喝。": {
+ "妳想知道我的事，就去市集找榕伯，他一定會說我翻過他的攤子。復原館有一個阿梨，她煮的湯很好喝。": {
   "ja": "あたしのことが聞きたくなったら、市場の榕じいのところへ。屋台をひっくり返した話を必ずする。復元館には梨って子がいる。スープがうまい。",
   "en": "If you ever want to hear about me, go see Old Banyan at the market. He'll tell you how I knocked over his stall. There's a girl named Pear at the Restoration Hall. Good soup."
  },
- "當舖的老K嘴很硬，妳要多問兩次。還有一個，是那天幫妳辦住院的護理員。": {
+ "當舖的老K嘴巴很硬，妳要多問他幾次。還有一個，是那天幫妳辦住院的護理員。": {
   "ja": "質屋の老Kは口が堅いから、二、三回聞くこと。あと一人は、入院の手続きをしてくれた看護師さん。",
   "en": "Old K at the pawnshop won't talk, so ask him more than once. And there's the nurse who checked you in that day."
  },
- "他們講的一定都不一樣。妳挑喜歡的信。": {
+ "他們講的一定都不一樣，妳喜歡哪一個就信哪一個。": {
   "ja": "みんな、言うことがばらばらのはず。好きなのを信じな。",
   "en": "They'll all tell it differently. Believe the one you like."
  },
- "放這裡，妳手伸過來就拿得到。": {
+ "我把信放在這裡，妳手伸過來就拿得到。": {
   "ja": "ここに置く。手を伸ばせば届くから。",
   "en": "I'll leave it here. You can reach it."
  },
- "圍巾上只寫了床號。": {
+ "圍巾上面沒有名字，只有寫床號。": {
   "ja": "マフラーに書いてあるの、ベッドの番号だけだ。",
   "en": "All it says on the scarf is a bed number."
  },
- "……還是溫的。剛剛有人摸過。": {
+ "……摸起來還溫溫的，剛剛應該有人拿過。": {
   "ja": "……まだ温かい。さっきまで誰か触ってた。",
   "en": "...It's still warm. Somebody was just holding it."
  },
- "欸，妳知道電話亭那句「歡迎回來」，是我錄的嗎？十二歲的時候。": {
+ "欸，妳知道嗎？電話亭那句「歡迎回來」是我錄的，那時候我十二歲。": {
   "ja": "ねえ、電話ボックスの「おかえり」って、僕の声だって知ってた？　十二歳のとき録ったんだ。",
   "en": "Hey, did you know that's me in the phone booths? \"Welcome back.\" I was twelve."
  },
- "……每次都是你啊。": {
+ "……所以每次跟我說歡迎回來的，都是你啊。": {
   "ja": "……毎回、君だったのか。",
   "en": "...So it was you every time."
  },
- "他們說新的明天就換。講了好幾年了，都是明天。……今天鷺姐那台，連播都沒播。": {
+ "他們每次都說明天就會換新的，講了好幾年都沒有換。……今天鷺姐那台，連那句都沒有播出來。": {
   "ja": "新しいのに明日替えるって言うんだ。もう何年も、ずっと明日。……今日の鷺さんのやつ、流れもしなかった。",
   "en": "They say the new one goes in tomorrow. It's been tomorrow for years. ...Today, with Egret, it didn't even play."
  },
- "你要我做什麼，講啊。": {
+ "你想要我做什麼，你就說啊。": {
   "ja": "何してほしいの、言いなよ。",
   "en": "What do you want me to do? Say it."
  },
- "妳要是還會去病房……可以幫我放個話筒在我媽旁邊嗎？她聽到的一直是十二歲那個。": {
+ "如果妳還會去病房……可以幫我放一支話筒在我媽旁邊嗎？她每天聽到的，都還是我十二歲的聲音。": {
   "ja": "また病棟に行くことがあったら……母さんのそばに、マイクを置いてくれない？　ずっと十二歳の声しか聴いてないんだ。",
   "en": "If you go back to the ward... could you leave a microphone next to my mom? The only me she ever hears is twelve."
  },
- "交給我。是側窗那床，對吧？": {
+ "好，交給我。她是側窗那床對不對？": {
   "ja": "貸して。脇の窓のベッドだよね？",
   "en": "Give it here. The bed by the side window, right?"
  },
- "今天先把帳帶回家，話筒我下次再帶去。": {
+ "我今天要先把帳帶回家，下次再幫你拿話筒去。": {
   "ja": "今日は帳簿を持って帰る。次に行く。忘れない。",
   "en": "I'm taking the ledger home today. Next time. I won't forget."
  },
- "我媽在走廊最東邊，側窗那床。到了叫我，我先想一下要講什麼。": {
+ "我媽在走廊最東邊，靠側窗的那一床。妳到了再叫我，我先想一下要跟她講什麼。": {
   "ja": "母さんは廊下の一番東、脇の窓のベッド。着いたら呼んで、何言うか考えとくから。",
   "en": "Mom's at the east end of the corridor, by the side window. Call me when you're there. I've got to think of what to say."
  },
- "放在那裡就好。謝謝妳。": {
+ "放在那邊就好了。謝謝妳，真的。": {
   "ja": "置いといてくれればいい。ありがとう。",
   "en": "Just leave it there. Thanks."
  },
- "好了，你可以講了。我先去走廊。": {
+ "弄好了，你可以跟她講話了。我先去走廊等。": {
   "ja": "できた、話しなよ。私は廊下にいる。",
   "en": "It's set. Go ahead. I'll be in the corridor."
  },
- "媽，是我。……我今天有吃飯。明天再跟妳講別的。": {
+ "媽，是我啦。……我今天有吃飯，妳不用擔心。明天我再跟妳講別的事。": {
   "ja": "母さん、僕だよ。……今日はちゃんとご飯食べた。続きはまた明日ね。",
   "en": "Mom, it's me. ...I ate today. I'll tell you the rest tomorrow."
  },
- "她剛剛手動了一下。……是我看錯吧。": {
+ "我剛剛好像看到她的手動了一下。……應該是我看錯了吧。": {
   "ja": "今、母さんの手が動いた気がした。……見間違いかな。",
   "en": "I thought I saw her hand move. ...Probably not."
  },
- "回來啦？怎麼這麼晚，湯都熱三次了。鷺呢？": {
+ "妳回來啦？今天怎麼這麼晚，湯我都熱三次了。鷺怎麼沒有跟妳一起回來？": {
   "ja": "帰ったか。遅かったな、汁物を三度も温めたぞ。鷺は？",
   "en": "You're back? It's late. I've reheated the soup three times. Where's Egret?"
  },
- "帶傘了嗎？外套脫下來，我拿乾的給妳。": {
+ "帶傘了嗎？妳外套都濕了，先脫下來，我去拿乾的給妳。": {
   "ja": "傘は持ってったか？　上着を脱げ、乾いたのを取ってくる。",
   "en": "Did you take an umbrella? Get that coat off. I'll find you a dry one."
  },
- "……鷺沒回來。": {
-  "ja": "……鷺は、帰ってこない。",
-  "en": "...Egret's not coming back."
+ "……鷺姐她沒有醒過來。": {
+  "ja": "……鷺姐、目を覚まさなかった。",
+  "en": "...Egret didn't wake up."
  },
- "……坐下。先吃飯。她那碗，我蓋起來。": {
+ "……妳先坐下來吃飯。她那一碗，我先幫她蓋起來。": {
   "ja": "……座れ。先に食え。あいつの分は、蓋をしとく。",
   "en": "...Sit down. Eat first. I'll put a lid on hers."
  },
- "帳還在我這裡。……明天，店裡的帳冊也要拿出來對。": {
+ "帳在我這裡。……明天我要把店裡的帳本也拿出來對。": {
   "ja": "帳簿はまだ私が持ってる。……明日、店の帳面も出して突き合わせよう。",
   "en": "I've still got the ledger. ...Tomorrow I'll get out the shop's books, too, and compare."
  },
@@ -899,39 +899,39 @@
   "ja": "三回叩いて、灯がつくのを待つ。んんん。",
   "en": "Three knocks, wait for the light. Hm-hm-hm."
  },
- "我是凜。……護士說，有張取件聯收在妳床頭櫃裡。能借我嗎？": {
+ "我是凜。……護士說妳的床頭櫃裡有一張取件聯，可以借我看嗎？": {
   "ja": "凛です。……看護師さんが、引き取り票がベッドの棚に入ってるって。借りてもいい？",
   "en": "I'm Rin. ...The nurse said there's a pickup slip in your bedside cabinet. Can I borrow it?"
  },
- "上面又沒有地方可以躲。……等那個隊長走開再說。": {
+ "可是上面沒有地方可以躲。……我們等那個隊長走開再上去吧。": {
   "ja": "上なんて隠れるとこないよ。……あの隊長が離れてからにして。",
   "en": "There's nowhere to hide up there. ...Wait till that captain moves off."
  },
- "醒來的人，寫的是我的名字。付的人，被塗掉了。": {
+ "醒來的人寫的是我。可是付的人是誰，被塗掉了。": {
   "ja": "目を覚ます人の欄に、私の名前。払う人は、塗り潰されてる。",
   "en": "Under \"revived,\" it's my name. The one who pays is blacked out."
  },
- "付的不是錢，凜。妳每醒一次，那個人就忘掉一點。": {
+ "凜，那個人付的不是錢。妳每醒來一次，他就會忘掉一些事情。": {
   "ja": "払ってるのはお金じゃないよ、凛。君が目を覚ますたびに、その人は何かを忘れてく。",
   "en": "It isn't money they pay with, Rin. Every time you wake up, that person forgets a little more."
  },
- "……所以棠才不記得她。": {
+ "……所以棠才會不記得鷺姐。": {
   "ja": "……だから棠は、鷺のことを覚えてないのか。",
   "en": "...So that's why Linden doesn't remember her."
  },
- "嗯。……棠那邊，已經沒有東西可以付了。": {
-  "ja": "うん。……棠さんにはもう、払えるものが残ってない。",
-  "en": "Yeah. ...Linden doesn't have anything left to pay with."
+ "嗯。……棠那邊能忘的，都已經忘光了。": {
+  "ja": "うん。……棠さんは、忘れられるものをもう全部忘れちゃったんだ。",
+  "en": "Yeah. ...Everything Linden had left to forget, she's already forgotten."
  },
- "那本有寫日期吧。我想知道棠是哪一天忘了我的。": {
+ "那本帳應該有寫日期吧？我想知道棠是哪一天忘記我的。": {
   "ja": "あれ、日付が書いてあるでしょ。棠がいつあたしを忘れたのか、知りたいの。",
   "en": "That book has dates in it, right? I want to know what day Linden forgot me."
  },
- "……知道了又怎樣？": {
+ "……就算知道是哪一天，又能怎麼樣？": {
   "ja": "……知って、どうするの。",
   "en": "...What good would that do?"
  },
- "我想看看我那天在幹嘛。": {
+ "我想知道，那天我在做什麼。": {
   "ja": "その日、あたしが何してたか見るだけ。",
   "en": "See what I was doing that day."
  },

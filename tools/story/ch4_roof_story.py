@@ -16,42 +16,42 @@ def install(source, dispatch):
         "ch4_t_roof_transmission", "ch4_t_lamp_offer", "ch4_t_lamp_delivered_revisit", "ch4_t_lamp_route_reminder",
     ]
     source.add("ch4_t_roof_transmission", "16", (
-        ("lamp", "欸，妳知道電話亭那句「歡迎回來」，是我錄的嗎？十二歲的時候。"),
-        ("rin", "……每次都是你啊。"),
-        ("lamp", "他們說新的明天就換。講了好幾年了，都是明天。……今天鷺姐那台，連播都沒播。"),
+        ("lamp", "欸，妳知道嗎？電話亭那句「歡迎回來」是我錄的，那時候我十二歲。"),
+        ("rin", "……所以每次跟我說歡迎回來的，都是你啊。"),
+        ("lamp", "他們每次都說明天就會換新的，講了好幾年都沒有換。……今天鷺姐那台，連那句都沒有播出來。"),
     ), when=all_of(ledger_saved, negate(heard)), mode="animated", cancel_on_skip=True,
         completion=(set_flag(ROOF_HEARD),))
     source.add("ch4_t_lamp_offer", "16", (
-        ("rin", "你要我做什麼，講啊。"),
-        ("lamp", "妳要是還會去病房……可以幫我放個話筒在我媽旁邊嗎？她聽到的一直是十二歲那個。"),
+        ("rin", "你想要我做什麼，你就說啊。"),
+        ("lamp", "如果妳還會去病房……可以幫我放一支話筒在我媽旁邊嗎？她每天聽到的，都還是我十二歲的聲音。"),
     ), when=all_of(heard, negate(requested)), mode="animated",
         cancel_choice_on_back=True, options=(
             Option("take", "帶話筒去病房。", "ch4_t_lamp_accept", "側窗床位在病房走廊的東邊。"),
             Option("later", "等下次回病房再帶去。", "ch4_t_lamp_later", "話筒可以先留在屋頂的收訊箱。"),
         ))
     source.add("ch4_t_lamp_accept", "16", (
-        ("rin", "交給我。是側窗那床，對吧？"),
+        ("rin", "好，交給我。她是側窗那床對不對？"),
     ), when=all_of(heard, negate(requested)), mode="animated", cancel_on_skip=True,
         completion=(grant(MICROPHONE), set_flag(MIC_REQUESTED)))
     source.add("ch4_t_lamp_later", "16", (
-        ("rin", "今天先把帳帶回家，話筒我下次再帶去。"),
+        ("rin", "我今天要先把帳帶回家，下次再幫你拿話筒去。"),
     ), when=all_of(heard, negate(requested)))
     source.add("ch4_t_lamp_route_reminder", "16", (
-        ("lamp", "我媽在走廊最東邊，側窗那床。到了叫我，我先想一下要講什麼。"),
+        ("lamp", "我媽在走廊最東邊，靠側窗的那一床。妳到了再叫我，我先想一下要跟她講什麼。"),
     ), when=all_of(requested, negate(recorded)))
     source.add("ch4_t_lamp_delivered_revisit", "16", (
-        ("lamp", "放在那裡就好。謝謝妳。"),
+        ("lamp", "放在那邊就好了。謝謝妳，真的。"),
     ), when=recorded)
 
     dispatch["lamp_bedside"] = ["ch4_t_lamp_bedside_record", "ch4_t_lamp_bedside_revisit"]
     source.add("ch4_t_lamp_bedside_record", "16", steps=(
         dict(do="world_action", id="ch4_lamp_recorder_press"),
-        say("rin", "好了，你可以講了。我先去走廊。"),
-        say("lamp", "媽，是我。……我今天有吃飯。明天再跟妳講別的。"),
+        say("rin", "弄好了，你可以跟她講話了。我先去走廊等。"),
+        say("lamp", "媽，是我啦。……我今天有吃飯，妳不用擔心。明天我再跟妳講別的事。"),
     ), when=all_of(requested, item(MICROPHONE), negate(recorded)), mode="animated", silence_music=True,
         cancel_on_skip=True, completion=(transfer(MICROPHONE, DESTINATION), set_flag(MESSAGE_RECORDED)))
     source.add("ch4_t_lamp_bedside_revisit", "16", (
-        ("lamp", "她剛剛手動了一下。……是我看錯吧。"),
+        ("lamp", "我剛剛好像看到她的手動了一下。……應該是我看錯了吧。"),
     ), when=recorded)
 
     source.quests.append(Quest(
