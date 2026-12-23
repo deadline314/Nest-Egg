@@ -19,9 +19,9 @@ class RentWindowStagingTests(unittest.TestCase):
     def test_original_three_lines_and_revisit_line_are_retained(self):
         lines = [(s["speaker"], s["text"]) for s in self.first.steps if s.get("do") == "say"]
         self.assertEqual(lines, [
-            ("window_clerk", "攤位押金二百，本期利息二十。申請核准以前，本窗口不收款。"),
-            ("rin", "那外面那個人在收什麼？"),
-            ("window_clerk", "本窗口不清楚。副本給您。"),
+            ("window_clerk", "攤位押金是兩百，這一期的利息是二十。申請還沒過之前，我們窗口不會收錢。"),
+            ("rin", "那外面那個人是在收什麼錢？"),
+            ("window_clerk", "這個我們窗口不清楚。這份副本給您。"),
         ])
         self.assertEqual([s["text"] for s in self.revisit.steps if s.get("do") == "say"],
                          ["副本已經給過您了。下一位。"])
