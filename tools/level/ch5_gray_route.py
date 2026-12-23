@@ -10,19 +10,19 @@ LATCH = "ch5_gray_return_unlatched"
 BROADCAST_REQUEST = "ch5_ledger_broadcast_requested"
 PLAZA_PORTAL = "Ⅻ"
 PLAZA_PROMPT = "上港區廣場"
-PLAZA_LOCK = "先在電話亭聯絡燈，確認公開帳本的請託。"
+PLAZA_LOCK = "先去電話亭打給燈，請他幫忙公開帳本。"
 ROUTE_LOCKS = {
-    "先回當舖談清楚那份要約。": ("Settle the offer at the pawnshop first.", "先に質屋で申し出について話をつける。"),
-    "可付本期工錢，或從港區街道前往電話亭。": ("Pay this wage or use Harbor Street to reach the booth.", "今回の賃金を払うか、港の通りから電話ボックスへ行く。"),
+    "先回當舖，跟葉把話講完。": ("Settle the offer at the pawnshop first.", "先に質屋で申し出について話をつける。"),
+    "付這一期的工錢，或是從港區街道走去電話亭。": ("Pay this wage or use Harbor Street to reach the booth.", "今回の賃金を払うか、港の通りから電話ボックスへ行く。"),
     "先從灰道小桌那一側打開回口。": ("Release the latch from the service table side first.", "先に灰道の小机側から留め金を外す。"),
 }
 
 PORTALS = (
     ("Ⅵ", "archive_gray", "gray_path", "gray_archive", "進灰道", "Enter the service passage", "灰道へ入る",
-     PAID, "可付本期工錢，或從港區街道前往電話亭。"),
+     PAID, "付這一期的工錢，或是從港區街道走去電話亭。"),
     ("Ⅶ", "gray_archive", "basement_archive", "archive_gray", "回當舖地下室", "Return to the pawnshop basement", "質屋の地下室に戻る", "", ""),
-    ("Ⅷ", "street_phone", "phone_alley", "phone_street", "前往電話亭巷", "Go to Phone Booth Alley", "電話ボックス横丁へ",
-     DECLINED, "先回當舖談清楚那份要約。"),
+    ("Ⅷ", "street_phone", "phone_alley", "phone_street", "去電話亭巷", "Go to Phone Booth Alley", "電話ボックス横丁へ",
+     DECLINED, "先回當舖，跟葉把話講完。"),
     ("Ⅸ", "phone_street", "harbor_street", "street_phone", "回港區街道", "Return to Harbor Street", "港の通りへ戻る", "", ""),
     ("Ⅹ", "gray_phone", "phone_alley", "phone_gray", "從灰道走到電話亭", "Take the passage to the phone booth", "灰道から電話ボックスへ",
      LATCH, "先從灰道小桌那一側打開回口。"),

@@ -326,13 +326,13 @@
   {
    "id": "ch2_settle",
    "kind": "main",
-   "title": "核對昨晚的委託報酬",
-   "background": "盤驗收過了，報酬還要對一下。",
-   "reward": "淨額720信用點。",
+   "title": "跟老K算昨晚的報酬",
+   "background": "盤已經交了，錢還沒算。",
+   "reward": "實拿720信用點。",
    "complete_flag": "ch2_brief_done",
    "steps": [
     {
-     "title": "在櫃台和老K核對報酬。",
+     "title": "到櫃台跟老K算報酬。",
      "complete_flag": "ch2_morning_settled",
      "location": {
       "level": "res://data/levels/ch2_pawnshop.tres",
@@ -345,7 +345,7 @@
      "title_en": "Check the payout with Old K at the counter."
     },
     {
-     "title": "上屋頂向鷺拿查核證。",
+     "title": "上屋頂跟鷺拿查核證。",
      "complete_flag": "ch2_brief_done",
      "location": {
       "level": "res://data/levels/ch2_rooftop.tres",
@@ -368,13 +368,13 @@
   {
    "id": "ch2_reconcile",
    "kind": "main",
-   "title": "查清市集重複的利息",
-   "background": "代收帳少了付款附件，要找原始的證據。",
-   "reward": "找到原帳的位置。",
+   "title": "查市集為什麼多收一次利息",
+   "background": "那筆帳少了付款附件，要去市集找單據。",
+   "reward": "知道原帳在哪裡。",
    "complete_flag": "ch2_market_reconciled",
    "steps": [
     {
-     "title": "出示查核證，進市集的公眾攤道。",
+     "title": "拿查核證給巡帳員看，進市集。",
      "complete_flag": "ch2_gate_checked",
      "location": {
       "level": "res://data/levels/ch2_market_gate.tres",
@@ -387,7 +387,7 @@
      "title_en": "Show your inspection pass at the market gate."
     },
     {
-     "title": "到代收處問清楚這筆代收款。",
+     "title": "到代收處問這筆錢是怎麼算的。",
      "complete_flag": "ch2_market_contact_done",
      "location": {
       "level": "res://data/levels/ch2_market.tres",
@@ -413,7 +413,7 @@
      "title_en": "Get the contract at the stall rental window."
     },
     {
-     "title": "到雨棚背面的裝卸間翻代收簿。",
+     "title": "到雨棚後面的裝卸間翻代收簿。",
      "complete_flag": "ch2_evidence_collection",
      "location": {
       "level": "res://data/levels/ch2_loading.tres",
@@ -426,7 +426,7 @@
      "title_en": "Check the collection ledger in the loading room."
     },
     {
-     "title": "在乾燥作業桌比對三張紙。",
+     "title": "到作業桌把三張單子對一遍。",
      "complete_flag": "ch2_market_reconciled",
      "location": {
       "level": "res://data/levels/ch2_loading.tres",
@@ -452,13 +452,13 @@
   {
    "id": "ch2_ledger",
    "kind": "main",
-   "title": "到北棟二樓核對原帳",
-   "background": "收據指向阿勇管的帳房。",
+   "title": "到北棟二樓找原帳",
+   "background": "照收據看，錢送到阿勇管的帳房去了。",
    "reward": "制伏阿勇的報酬120信用點。",
    "complete_flag": "ch2_egret_returned",
    "steps": [
     {
-     "title": "進帳房，看阿勇怎麼對這筆帳。",
+     "title": "進帳房，問阿勇這筆帳。",
      "complete_flag": "ch2_yong_intro_seen",
      "location": {
       "level": "res://data/levels/ch2_ledger_front.tres",
@@ -510,13 +510,13 @@
   {
    "id": "ch2_audit",
    "kind": "main",
-   "title": "交回查帳結果",
-   "background": "原帳證明了多收，診所的索引還要另外查。",
+   "title": "把查到的帳交出去",
+   "background": "原帳看得出來真的多收了。診所那條線索之後再查。",
    "reward": "查核報酬250信用點。",
    "complete_flag": "ch2_heron_closed",
    "steps": [
     {
-     "title": "在復原館外的委託終端上傳證據。",
+     "title": "到復原館外的委託終端上傳證據。",
      "complete_flag": "ch2_audit_submitted",
      "location": {
       "level": "res://data/levels/ch2_lounge_front.tres",
@@ -529,7 +529,7 @@
      "title_en": "Send evidence at the hall's commission terminal."
     },
     {
-     "title": "回當舖屋頂和鷺碰面。",
+     "title": "回當舖屋頂找鷺。",
      "complete_flag": "ch2_heron_closed",
      "location": {
       "level": "res://data/levels/ch2_rooftop.tres",
@@ -555,13 +555,13 @@
   {
    "id": "sq1_ali_need",
    "kind": "side",
-   "title": "問出阿梨的需要",
-   "background": "阿梨在代收處被催帳，付錢之前可以先問她。",
+   "title": "問阿梨需要什麼",
+   "background": "阿梨在代收處被催帳，付錢以前可以先問她。",
    "reward": "20信用點。",
    "complete_flag": "ch2_ali_need_asked",
    "steps": [
     {
-     "title": "問阿梨現在需要什麼。",
+     "title": "問阿梨現在最需要什麼。",
      "complete_flag": "ch2_ali_need_asked",
      "location": {
       "level": "res://data/levels/ch2_market.tres",
@@ -588,12 +588,12 @@
    "id": "sq1_ali_soup",
    "kind": "side",
    "title": "到阿梨家試湯",
-   "background": "阿梨邀你去後樓三樓的小廚房。",
-   "reward": "40信用點與一碗熱湯。",
+   "background": "阿梨找你去她家的小廚房，在後樓三樓。",
+   "reward": "40信用點，還有一碗熱湯。",
    "complete_flag": "sq1_soup_practice_done",
    "steps": [
     {
-     "title": "到阿梨家洗碗、試湯。",
+     "title": "到阿梨家洗碗，幫她試湯。",
      "complete_flag": "sq1_soup_practice_done",
      "location": {
       "level": "res://data/levels/ch2_ali_home.tres",
@@ -683,13 +683,13 @@
   {
    "id": "sq2_egret_sunday",
    "kind": "side",
-   "title": "問鷺週日的安排",
-   "background": "鷺的週日從不接案。",
+   "title": "問鷺禮拜天去哪裡",
+   "background": "鷺禮拜天從來不工作。",
    "reward": "20信用點。",
    "complete_flag": "sq2_sunday_heard",
    "steps": [
     {
-     "title": "在屋頂問鷺週日的安排。",
+     "title": "在屋頂問鷺禮拜天去哪裡。",
      "complete_flag": "sq2_sunday_heard",
      "location": {
       "level": "res://data/levels/ch2_rooftop.tres",
@@ -716,7 +716,7 @@
    "id": "sq8_soup",
    "kind": "side",
    "title": "替排隊的人把熱湯送到復原館",
-   "background": "港區街道排早班號碼的人走不開，託你把熱湯送給醒來的家人。",
+   "background": "港區街道有人在排早班號碼，走不開，請你把熱湯送給剛醒來的家人。",
    "reward": "40信用點。",
    "complete_flag": "sq8_soup_paid",
    "steps": [
@@ -760,8 +760,8 @@
   {
    "id": "sq4_radio",
    "kind": "side",
-   "title": "修好並聽清廣播",
-   "background": "工作檯上的收音機接線鬆了。",
+   "title": "修好收音機，聽聽看是什麼廣播",
+   "background": "工作檯上的收音機線鬆掉了。",
    "reward": "20信用點。",
    "complete_flag": "sq4_broadcast_heard",
    "steps": [
@@ -15517,7 +15517,7 @@
      "options": [
       {
        "id": "heard",
-       "text": "回答：「那就把這件事寫進去，寫您那天沒問他。」",
+       "text": "回答：「那就把這件事寫進去，寫您那天沒有問他。」",
        "explanation": "不替朋友回答，把筆交給他。",
        "target": "ch2_t_s20_done",
        "ja": "「じゃあ、それを書きましょう」と答える",

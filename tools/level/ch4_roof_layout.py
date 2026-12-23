@@ -15,13 +15,13 @@ PROMPTS = {"roof_lantern": "聽燈的通訊", "lamp_bedside": "在床邊架好�
 
 PORTALS = {
     "⟰": ("office_roof", "factory_roof", "roof_office", "從維修樓梯上屋頂", LEDGER_SAVED,
-          "先在辦公桌核對原帳。"),
+          "先看辦公桌上的原帳。"),
     "⟱": ("roof_office", "factory_office", "office_roof", "沿樓梯回原帳辦公室", "", ""),
     "⇣": ("roof_safety", "factory_safety", "safety_roof", "下樓回清理線安全臺", "", ""),
     "⇡": ("safety_roof", "factory_roof", "roof_safety", "從安全臺上屋頂", LEDGER_SAVED,
-          "先在舊廠辦公室核對原帳。"),
+          "先去舊廠辦公室看原帳。"),
     "⇢": ("ward_lamp_bay", "ward_lamp_bay", "lamp_bay_ward", "去病房東側床位", MIC_REQUESTED,
-          "先上屋頂聽燈的通訊。"),
+          "先上屋頂聽燈怎麼說。"),
     "⇠": ("lamp_bay_ward", "nursing_ward", "ward_lamp_bay", "回安養病房走廊", "", ""),
 }
 THEMES = {

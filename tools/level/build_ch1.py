@@ -120,15 +120,15 @@ PORTALS = {
     'U': dict(id='wh_vault', to=AREA('vault'), target='vault_prev', mode=1, prompt='', style='road', w=20, h=44),
     # 倉庫深處（保險庫與上層走道）
     'M': dict(id='vault_prev', to=AREA('warehouse'), target='wh_vault', mode=1, prompt='', style='road', w=20, h=44),
-    'L': dict(id='wh_upper', to=AREA('handoff'), target='handoff_arrival', mode=0, prompt='{interact} 上層通道：前往館外交接櫃', style='door',
+    'L': dict(id='wh_upper', to=AREA('handoff'), target='handoff_arrival', mode=0, prompt='{interact} 走上層通道去館外交接櫃', style='door',
               requires='ledger_disk_obtained', locked='盤還在保險箱裡，拿了再走上層通道。'),
     # 序章：試完器材後從工作桌旁的門回店裡吃晚飯（略過序章也從這裡走）
     '⇥': dict(id='prologue_exit', to=AREA('pawnshop'), target='pawn_front', mode=0, prompt='{interact} 回店裡吃晚飯', style='door', w=28, h=56,
               requires='ch1_prologue_exit', locked='器材還沒試完，試完再找老K。'),
     # 復原館外的交接櫃
-    '↳': dict(id='handoff_arrival', to=AREA('vault'), target='wh_upper', mode=0, prompt='{interact} 返回倉庫上層', style='road', w=24, h=44),
+    '↳': dict(id='handoff_arrival', to=AREA('vault'), target='wh_upper', mode=0, prompt='{interact} 回倉庫上層', style='road', w=24, h=44),
     '↦': dict(id='handoff_lounge', to=AREA('lounge'), target='lounge_handoff', mode=0, prompt='{interact} 進復原館', style='door', w=28, h=72,
-              requires='ch1_handoff_done', locked='先到藍燈櫃交盤，拿好回執跟摘要。'),
+              requires='ch1_handoff_done', locked='先去藍燈的櫃子交盤，把回執跟摘要拿好。'),
     # 復原館
     '↩': dict(id='lounge_handoff', to=AREA('handoff'), target='handoff_lounge', mode=0, prompt='{interact} 回館外交接櫃', style='door', w=24, h=72),
     'G': dict(id='lounge_exit', to=AREA('stall'), target='', mode=1, prompt='', style='road', w=20, h=44,

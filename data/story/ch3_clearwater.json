@@ -199,12 +199,12 @@
    "id": "ch3_clinic",
    "kind": "main",
    "title": "到夾層診所查月報十七",
-   "background": "北棟帳房的原帳裡只有索引，月報十七的原表在夾層診所。",
-   "reward": "公開核閱號Q17。",
+   "background": "帳房的原帳只寫了編號，月報十七的原表在夾層診所。",
+   "reward": "拿到可以看公開資料的號碼Q17。",
    "complete_flag": "ch3_clinic_access",
    "steps": [
     {
-     "title": "和老K吃完早飯，確認出門。",
+     "title": "跟老K吃完早飯再出門。",
      "complete_flag": "ch3_departure_done",
      "location": {
       "level": "res://data/levels/ch3_pawnshop.tres",
@@ -217,7 +217,7 @@
      "title_en": "Finish breakfast and tell Old K you're leaving."
     },
     {
-     "title": "查看廣場的貨梯控制箱。",
+     "title": "看廣場的貨梯控制箱。",
      "complete_flag": "ch3_interlock_seen",
      "location": {
       "level": "res://data/levels/ch3_plaza.tres",
@@ -230,7 +230,7 @@
      "title_en": "Inspect the plaza freight lift's Control Box."
     },
     {
-     "title": "在泵室上橋轉排水輪，把水排到低線。",
+     "title": "到泵室上橋轉排水輪，把水排到低線。",
      "complete_flag": "ch3_pump_low",
      "location": {
       "level": "res://data/levels/ch3_pump.tres",
@@ -243,7 +243,7 @@
      "title_en": "Drain to the low mark at the upper bridge wheel."
     },
     {
-     "title": "在泵室配電盤關掉浸水支路，接通主路。",
+     "title": "到泵室配電盤關掉泡水的線路，接通主線路。",
      "complete_flag": "ch3_lift_powered",
      "location": {
       "level": "res://data/levels/ch3_pump.tres",
@@ -256,7 +256,7 @@
      "title_en": "Cut the flooded line. Restore the main circuit."
     },
     {
-     "title": "回控制箱叫下貨梯車廂。",
+     "title": "回控制箱把貨梯叫下來。",
      "complete_flag": "ch3_freight_ready",
      "location": {
       "level": "res://data/levels/ch3_plaza.tres",
@@ -269,7 +269,7 @@
      "title_en": "Call the freight lift down at the Control Box."
     },
     {
-     "title": "在診所櫃檯出示月報十七的索引。",
+     "title": "到診所櫃檯，給芷姐看月報十七的編號。",
      "complete_flag": "ch3_clinic_access",
      "location": {
       "level": "res://data/levels/ch3_clinic.tres",
@@ -294,7 +294,7 @@
    "kind": "main",
    "title": "幫芷姐送午飯",
    "background": "早班的護理員還沒到，芷姐一個人走不開。廚房照報表只給了三份粥。",
-   "reward": "異議回執與180信用點。",
+   "reward": "異議回執和180信用點。",
    "complete_flag": "ch3_report_reconciled",
    "steps": [
     {
@@ -338,13 +338,13 @@
   {
    "id": "ch3_gate",
    "kind": "main",
-   "title": "解除診所門禁裝置",
-   "background": "證件是有效的，舊的門禁工作架還是不放行。",
-   "reward": "停機處理報酬100信用點。",
+   "title": "讓診所的門禁停下來",
+   "background": "證件沒有問題，可是舊的門禁工作架就是不放人過去。",
+   "reward": "100信用點。",
    "complete_flag": "ch3_janus_aftercare_done",
    "steps": [
     {
-     "title": "在門禁大廳掃夾層證。",
+     "title": "到門禁大廳掃夾層證。",
      "complete_flag": "ch3_janus_intro_seen",
      "location": {
       "level": "res://data/levels/ch3_gate_hall.tres",
@@ -357,7 +357,7 @@
      "title_en": "Scan your mezzanine pass in the access hall."
     },
     {
-     "title": "停下門禁工作架，扶守門人坐回櫃檯。",
+     "title": "讓門禁工作架停下來，扶守門人回櫃檯坐。",
      "complete_flag": "ch3_janus_aftercare_done",
      "location": {
       "level": "res://data/levels/ch3_gate_hall.tres",
@@ -383,13 +383,13 @@
   {
    "id": "ch3_petition",
    "kind": "main",
-   "title": "到晴岸展示層投遞異議",
-   "background": "風控接待在玻璃邊緣的展示層旁邊。",
-   "reward": "異議送達風控接待。",
+   "title": "到晴岸展示層送異議",
+   "background": "風控接待在玻璃邊緣，展示層旁邊。",
+   "reward": "風控接待收下異議。",
    "complete_flag": "ch3_petition_receipt_taken",
    "steps": [
     {
-     "title": "在晴岸接待桌投遞異議回執。",
+     "title": "到晴岸接待桌，把異議交出去。",
      "complete_flag": "ch3_clearwater_tour_started",
      "location": {
       "level": "res://data/levels/ch3_showroom.tres",
@@ -402,7 +402,7 @@
      "title_en": "Take the objection receipt to Far Shore's desk."
     },
     {
-     "title": "看過至少一扇展示窗，向林小姐確認看完。",
+     "title": "看一扇樣品房的窗，再跟林小姐說看完了。",
      "complete_flag": "ch3_clearwater_tour_done",
      "location": {
       "level": "res://data/levels/ch3_showroom.tres",
@@ -415,7 +415,7 @@
      "title_en": "See an exhibit. Tell Ms. Lin you're done."
     },
     {
-     "title": "在候梯迴廊的取件格拿回執。",
+     "title": "到候梯迴廊的取件格拿回執。",
      "complete_flag": "ch3_petition_receipt_taken",
      "location": {
       "level": "res://data/levels/ch3_office_hall.tres",
@@ -442,12 +442,12 @@
    "id": "ch3_k_office",
    "kind": "main",
    "title": "查清老K在辦公廊做什麼",
-   "background": "取回執的路上看見老K走進葉的辦公室。",
-   "reward": "知道他今天上來的原因。",
+   "background": "去拿回執的路上，看到老K走進葉的辦公室。",
+   "reward": "知道他今天上來做什麼。",
    "complete_flag": "ch3_trade_overheard",
    "steps": [
     {
-     "title": "在等候臺看葉手背上的習慣。",
+     "title": "在等候臺看葉在手背上寫什麼。",
      "complete_flag": "ye_handwriting_seen",
      "location": {
       "level": "res://data/levels/ch3_office_hall.tres",
@@ -460,7 +460,7 @@
      "title_en": "Watch Folio's hand at the waiting bench."
     },
     {
-     "title": "聽完門縫裡的談話，記進筆記。",
+     "title": "聽完門裡的人講話，記進筆記。",
      "complete_flag": "ch3_trade_overheard",
      "location": {
       "level": "res://data/levels/ch3_office_hall.tres",
@@ -486,13 +486,13 @@
   {
    "id": "ch3_home",
    "kind": "main",
-   "title": "回家收好副本，確認下一個週日",
-   "background": "光靠公開月報，找不到完整的帳。",
-   "reward": "知道下一個週日要去哪裡。",
+   "title": "回家收好副本，問下個禮拜天的事",
+   "background": "光看公開的月報，看不到整本帳。",
+   "reward": "知道下個禮拜天要去哪裡。",
    "complete_flag": "ch3_shore_closed",
    "steps": [
     {
-     "title": "回當舖的廚房吃留飯。",
+     "title": "回當舖廚房吃老K留的飯。",
      "complete_flag": "ch3_home_supper_done",
      "location": {
       "level": "res://data/levels/ch3_pawnshop.tres",
@@ -505,7 +505,7 @@
      "title_en": "Eat the saved meal in the pawnshop kitchen."
     },
     {
-     "title": "在店內接鷺的通訊，確認下一個週日。",
+     "title": "在店裡接鷺的電話，約下個禮拜天。",
      "complete_flag": "ch3_shore_closed",
      "location": {
       "level": "res://data/levels/ch3_pawnshop.tres",
@@ -531,13 +531,13 @@
   {
    "id": "sq3_room_proposal",
    "kind": "side",
-   "title": "比較樣品房的窗",
-   "background": "三間都是480,000，差在朝向、光照時間和安靜程度。",
+   "title": "看樣品房的窗戶",
+   "background": "三間都是480,000，差在朝哪邊、幾點有太陽、吵不吵。",
    "reward": "20信用點。",
    "complete_flag": "sq3_room_proposal_done",
    "steps": [
     {
-     "title": "量過一扇窗後，向林小姐記下房間提案。",
+     "title": "量一扇窗，再跟林小姐說你想要哪一間。",
      "complete_flag": "sq3_room_proposal_done",
      "location": {
       "level": "res://data/levels/ch3_showroom.tres",
@@ -563,13 +563,13 @@
   {
    "id": "sq7_ahan_tape",
    "kind": "side",
-   "title": "借閱第三個抽屜的錄音",
-   "background": "寄存櫃裡有一卷家屬尋人錄音，片頭同意公開。",
+   "title": "借第三個抽屜的錄音",
+   "background": "寄存櫃裡有一卷錄音，是家屬在找人，開頭說可以公開。",
    "reward": "20信用點。",
    "complete_flag": "sq7_ahan_recording_held",
    "steps": [
     {
-     "title": "在寄存櫃聽片頭，登記借出。",
+     "title": "到寄存櫃聽開頭，登記借出。",
      "complete_flag": "sq7_ahan_recording_held",
      "location": {
       "level": "res://data/levels/ch3_clinic.tres",
@@ -601,7 +601,7 @@
    "complete_flag": "sq9_badge_returned",
    "steps": [
     {
-     "title": "在泵室的上橋找到識別證。",
+     "title": "到泵室上橋找識別證。",
      "complete_flag": "sq9_badge_found",
      "location": {
       "level": "res://data/levels/ch3_pump.tres",
@@ -641,12 +641,12 @@
    "id": "sq7_ye_name",
    "kind": "side",
    "title": "看清葉寫的名字",
-   "background": "葉在談話前先在手背補了一行字。",
+   "background": "葉講話以前，先在手背上寫了一行字。",
    "reward": "20信用點。",
    "complete_flag": "sq7_ye_name_seen",
    "steps": [
     {
-     "title": "在等候臺看清手背上那一行。",
+     "title": "在等候臺看清楚手背上那一行。",
      "complete_flag": "sq7_ye_name_seen",
      "location": {
       "level": "res://data/levels/ch3_office_hall.tres",

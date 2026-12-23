@@ -14,7 +14,7 @@ LOCKED = "還不能走，店裡還有地方沒照到。"
 
 def configure():
     for glyph, ident, target, arrival, text, gate in (
-        ("Ⅰ", "pawn_street", "harbor_street", "street_pawn", "前往港區街道", SHOP_SEARCHED),
+        ("Ⅰ", "pawn_street", "harbor_street", "street_pawn", "去港區街道", SHOP_SEARCHED),
         ("Ⅱ", "street_pawn", "pawnshop", "pawn_street", "回當舖", ""),
         ("Ⅲ", "street_hall", "revival_lounge", "hall_street", "進復原館", ""),
         ("Ⅳ", "hall_street", "harbor_street", "street_hall", "回港區街道", ""),

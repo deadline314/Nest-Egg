@@ -15,7 +15,7 @@
 			"height": 24.0,
 			"id": "ch1_handoff",
 			"layout_path": "res://data/levels/ch1_handoff_map.json",
-			"sha256": "361cdc6efc85399c93a60dfc620c38d40ea5a552e22674c9fe1342237af6f002",
+			"sha256": "6d314254536308a22ddcabdecc56ed1f3539fa944f8b17f9487a2ef123c42a5d",
 			"tile_size": 16.0
 		},
 		{
@@ -87,7 +87,7 @@
 			"height": 56.0,
 			"id": "ch1_vault",
 			"layout_path": "res://data/levels/ch1_vault_map.json",
-			"sha256": "557a38cd0720366a9531b0259433bc0fef6ddd57785b82ae787d09049d0ba73a",
+			"sha256": "cfd329e91d7dd027ace1ef4a95dfc5f8678b55a50574cd471255a7908f3014b3",
 			"tile_size": 16.0
 		},
 		{
@@ -114,7 +114,7 @@
 			"height": 40.0,
 			"id": "ch2_harbor_street",
 			"layout_path": "res://data/levels/ch2_harbor_street_map.json",
-			"sha256": "ea2a531a1126fbd9b0a32942a32b47656c1dc8e5946de25d4154dc145c846b4b",
+			"sha256": "1534c21541f06a8b37ff8529322f80f0aaf28430c5c3285c6b0e8445a1c1e53c",
 			"tile_size": 16.0
 		},
 		{
@@ -141,7 +141,7 @@
 			"height": 40.0,
 			"id": "ch2_loading",
 			"layout_path": "res://data/levels/ch2_loading_map.json",
-			"sha256": "50816d5b7a0a5fe88de02577ed46f078299e3b4999bacb56518f62b76581513b",
+			"sha256": "b5679092477f49bbaedfcc724fa349083f922c020b1f93ab8bb189029bc660f7",
 			"tile_size": 16.0
 		},
 		{
@@ -150,7 +150,7 @@
 			"height": 24.0,
 			"id": "ch2_lounge_front",
 			"layout_path": "res://data/levels/ch2_lounge_front_map.json",
-			"sha256": "46200d599158278d8312c1f951b867f4c345756ffd07da24337f8e8551b1af7c",
+			"sha256": "c1360ab4e8f9c5791fbae09f21dd7168172ae7a269f9db0531c750290f584343",
 			"tile_size": 16.0
 		},
 		{
@@ -159,7 +159,7 @@
 			"height": 40.0,
 			"id": "ch2_market",
 			"layout_path": "res://data/levels/ch2_market_map.json",
-			"sha256": "18d8e4d5e1f310a0b811e80d27a6360641ae43caf6e769bf182de14ea9529aa6",
+			"sha256": "66032d823934ae9081917b4a4d02ead08059d9ec3f02a17c26130b21bd17a27e",
 			"tile_size": 16.0
 		},
 		{
@@ -168,7 +168,7 @@
 			"height": 40.0,
 			"id": "ch2_market_gate",
 			"layout_path": "res://data/levels/ch2_market_gate_map.json",
-			"sha256": "192f1238e34c13c0669d969f55affaa8a5283fdea40e4102b87f86418b018b94",
+			"sha256": "626845e59fda4b4f66815d895b57023dea77f22a3826624dcd954323c4cbfa95",
 			"tile_size": 16.0
 		},
 		{
@@ -195,7 +195,7 @@
 			"height": 24.0,
 			"id": "ch3_clinic",
 			"layout_path": "res://data/levels/ch3_clinic_map.json",
-			"sha256": "468ba811a652f3c932a53d72136be7ab9e3ad910d5c8001e6715c3b9d07bdbb1",
+			"sha256": "6f0ceb5ef8c635505633613475c60a1e2bbf0c741ab6ea9bfe4c980ae713a62c",
 			"tile_size": 16.0
 		},
 		{
@@ -213,7 +213,7 @@
 			"height": 24.0,
 			"id": "ch3_glass_edge",
 			"layout_path": "res://data/levels/ch3_glass_edge_map.json",
-			"sha256": "949cecd146ec85ff28fa4bc8e6e1c23b8042cf4389276cbb2652d2e40660a4b2",
+			"sha256": "5272e84709e3b2caaf3dd138bfacbd295cc9582e75ae8f8785dff58ec9b2d622",
 			"tile_size": 16.0
 		},
 		{
@@ -231,7 +231,7 @@
 			"height": 24.0,
 			"id": "ch3_office_hall",
 			"layout_path": "res://data/levels/ch3_office_hall_map.json",
-			"sha256": "c0b39dc7b26ad8f57100ed6ac294790d5cae49740d3b2086f2da83d485736617",
+			"sha256": "df4717cae1cfdf23cdc67407a8f0bafc99283e618752076b3ef66ade8dd5d95c",
 			"tile_size": 16.0
 		},
 		{
@@ -267,7 +267,7 @@
 			"height": 24.0,
 			"id": "ch3_showroom",
 			"layout_path": "res://data/levels/ch3_showroom_map.json",
-			"sha256": "d4e6e208ec4830a6b373a415f46615d4adf747c7b5f47372246277f03540b318",
+			"sha256": "064f54a50e23e64742ca8646cabfc131a8dc9fdd20c3e9628b9b75d0434371c7",
 			"tile_size": 16.0
 		},
 		{
@@ -276,7 +276,7 @@
 			"height": 24.0,
 			"id": "ch4_factory_approach",
 			"layout_path": "res://data/levels/ch4_factory_approach_map.json",
-			"sha256": "3f35e2c587aaf5893531842c815bb08442876546af257b0a79f6465ef4cd782c",
+			"sha256": "330fece46323a81d2d436d53dc3df7905c09d5322cb58b1f3d1fa56c1872da64",
 			"tile_size": 16.0
 		},
 		{
@@ -294,7 +294,7 @@
 			"height": 24.0,
 			"id": "ch4_factory_loading",
 			"layout_path": "res://data/levels/ch4_factory_loading_map.json",
-			"sha256": "5d5559d682244dcf3a2e8220eaff05e119b4cb92564c32cd5d95b8d280900cbb",
+			"sha256": "d274151f9129bd8e3b9bec345ef822f5812eabf5eb762593cb46a47b9005f7b0",
 			"tile_size": 16.0
 		},
 		{
@@ -303,7 +303,7 @@
 			"height": 24.0,
 			"id": "ch4_factory_office",
 			"layout_path": "res://data/levels/ch4_factory_office_map.json",
-			"sha256": "88bb177395bfc996cea445ee0105ceaae419a8ef6410b653a4850348d95ba860",
+			"sha256": "1012ef1b1bf58065702faf86cdf4c1e2fc9bb25f6070cd696b536ea3c6be2d18",
 			"tile_size": 16.0
 		},
 		{
@@ -330,7 +330,7 @@
 			"height": 24.0,
 			"id": "ch4_factory_safety",
 			"layout_path": "res://data/levels/ch4_factory_safety_map.json",
-			"sha256": "907f732bcf170ce04dc2876b744d8eedfa950cd193c17b8c5277bb37639d7f51",
+			"sha256": "aac6b7660a4a7e3679468d23ea78f50d3d6cb4d8b71aa8e5803efa645cb361a3",
 			"tile_size": 16.0
 		},
 		{
@@ -339,7 +339,7 @@
 			"height": 24.0,
 			"id": "ch4_factory_work",
 			"layout_path": "res://data/levels/ch4_factory_work_map.json",
-			"sha256": "11ac1dceea1b83966675f077ed13a9686bff03a8a2754d780179a86678aaa6b0",
+			"sha256": "297851d3cf7e0e793117c8bda0ce627697ac71bcbe97928bc9dfa9a53cdbc538",
 			"tile_size": 16.0
 		},
 		{
@@ -348,7 +348,7 @@
 			"height": 24.0,
 			"id": "ch4_nursing_ward",
 			"layout_path": "res://data/levels/ch4_nursing_ward_map.json",
-			"sha256": "b68cd600f6f53ef0d6a3d2f764291069c1a3de4c91e88836e5ef6db4c7cfa8e9",
+			"sha256": "90f677843854946e44f1bc202a9d91230b24cfee7bc5f85695709380f2d82cab",
 			"tile_size": 16.0
 		},
 		{
@@ -357,7 +357,7 @@
 			"height": 24.0,
 			"id": "ch4_pawnshop",
 			"layout_path": "res://data/levels/ch4_pawnshop_map.json",
-			"sha256": "38bc21fca9c11d5c73af921cbb3f74ee9d3fae6dd348806366d3b766e1ca9836",
+			"sha256": "800ff55b2f6d752b9aab64a6dc3bd48b2e5d161fd7b35d0ff1be3bcdce313ba8",
 			"tile_size": 16.0
 		},
 		{
@@ -366,7 +366,7 @@
 			"height": 24.0,
 			"id": "ch4_revival_lounge",
 			"layout_path": "res://data/levels/ch4_revival_lounge_map.json",
-			"sha256": "925367361f2f22ef11738b83b4df97c05eab309794727730af421d79ac3dc616",
+			"sha256": "53f905249c3b945bbdac88d586586a8f88aedb5aed9ccf389cfe9ce0cdc165b7",
 			"tile_size": 16.0
 		},
 		{
@@ -384,7 +384,7 @@
 			"height": 24.0,
 			"id": "ch4_ward_reception",
 			"layout_path": "res://data/levels/ch4_ward_reception_map.json",
-			"sha256": "011b915c3a28306c8f7703a7ea010c3064aeca2226b9ca67078a479c5848ac75",
+			"sha256": "d2f11793d78ea818824c8ccb58ef70d531ece4deda13ccd63c2b2d82a3c9c4df",
 			"tile_size": 16.0
 		},
 		{
@@ -402,7 +402,7 @@
 			"height": 24.0,
 			"id": "ch5_basement_archive",
 			"layout_path": "res://data/levels/ch5_basement_archive_map.json",
-			"sha256": "4a24e4c0d428020c06ee459409b9d83bdf26f9de178bace17d82e1110226f47e",
+			"sha256": "456518fade1a9fefbe28d257aafb835da6ee11cc03de3301f69ba95d16da1370",
 			"tile_size": 16.0
 		},
 		{
@@ -411,7 +411,7 @@
 			"height": 24.0,
 			"id": "ch5_basement_stair",
 			"layout_path": "res://data/levels/ch5_basement_stair_map.json",
-			"sha256": "f76992b8dec68aa12aa48c8ae0c7a0ee86c6ef1a689dc5e3f8abab02c8fd2140",
+			"sha256": "3d51ffd9e93d2b2a073700ffa00dddc8003befd4e8dad44b258e990f1bc70e7d",
 			"tile_size": 16.0
 		},
 		{
@@ -429,7 +429,7 @@
 			"height": 24.0,
 			"id": "ch5_harbor_street",
 			"layout_path": "res://data/levels/ch5_harbor_street_map.json",
-			"sha256": "a324c34b9f8db91890a714e8fc8e7869d643f32cfab545544f2eff45d69316cc",
+			"sha256": "f14a18b9ef9e05755f162f6273d8e86180ed4aa887e131e746365467170b44c3",
 			"tile_size": 16.0
 		},
 		{
@@ -438,7 +438,7 @@
 			"height": 24.0,
 			"id": "ch5_pawnshop",
 			"layout_path": "res://data/levels/ch5_pawnshop_map.json",
-			"sha256": "3dc0174ab6663a9e6fceac495bf5b464a4a8e6b66f8afa2edce125dde72eac7b",
+			"sha256": "5a097075657b55ae650a7623fb2054124661c9fb549d2a55fb862df1e50142eb",
 			"tile_size": 16.0
 		},
 		{
@@ -447,7 +447,7 @@
 			"height": 24.0,
 			"id": "ch5_phone_alley",
 			"layout_path": "res://data/levels/ch5_phone_alley_map.json",
-			"sha256": "723d43c923486ab26c486c778ce195cac21c6bddc95a226fd087cdc0c66e50e1",
+			"sha256": "e3941a4427aa2fe7bb3848dbfb1facfd2428832bd44c4bde6ca5f72b5cf8d276",
 			"tile_size": 16.0
 		},
 		{
@@ -465,7 +465,7 @@
 			"height": 24.0,
 			"id": "ch6_ali_homefront",
 			"layout_path": "res://data/levels/ch6_ali_homefront_map.json",
-			"sha256": "13437ac8da84d9779eb68d382936557c790d51df54a27f215c8105d02f93dead",
+			"sha256": "e4f4a28aec4950da251f51277e2ecf798bf59fea71ad5e38b9835ab3f47c86ff",
 			"tile_size": 16.0
 		},
 		{
@@ -474,7 +474,7 @@
 			"height": 24.0,
 			"id": "ch6_broadcast_outside",
 			"layout_path": "res://data/levels/ch6_broadcast_outside_map.json",
-			"sha256": "3c109f672095fe23a7419fc06be3fe8f51deada588f1df6f5cf1fe9aeef48e58",
+			"sha256": "a92720cb41868d04cf85e8a523b2232a404875e5a1bd4ce3a2c22a5b58df3e29",
 			"tile_size": 16.0
 		},
 		{
@@ -501,7 +501,7 @@
 			"height": 24.0,
 			"id": "ch6_harbor_plaza",
 			"layout_path": "res://data/levels/ch6_harbor_plaza_map.json",
-			"sha256": "69488199423a4aee833218f499008be92ea573b8f09fdea977e233e0ababae2f",
+			"sha256": "bccfa40b08c39dfd448a936bd5129b522b0796ed9540fd27ea2635e5348f61e1",
 			"tile_size": 16.0
 		},
 		{
@@ -510,7 +510,7 @@
 			"height": 24.0,
 			"id": "ch6_pawnshop",
 			"layout_path": "res://data/levels/ch6_pawnshop_map.json",
-			"sha256": "2b52ffdfaa5b9df3f666e5834427e1478c2116da8febac9c3495a6f185fe11c9",
+			"sha256": "40171e8b255b5efca8f8cccca1f37d16aaa04911642554eef0e88ecf7da010f8",
 			"tile_size": 16.0
 		},
 		{
@@ -528,7 +528,7 @@
 			"height": 24.0,
 			"id": "ch6_rain_chase_alley",
 			"layout_path": "res://data/levels/ch6_rain_chase_alley_map.json",
-			"sha256": "c2f57f762e9e4694f0d6d571ad626f39c921e131dda32aec3d64739a0a6f3a28",
+			"sha256": "27dba4ed7cd7d66125de9c5153511a3a5b8c02b55e0985b5db314e3334ebd0d3",
 			"tile_size": 16.0
 		},
 		{
@@ -546,7 +546,7 @@
 			"height": 24.0,
 			"id": "ch6_ward_reception",
 			"layout_path": "res://data/levels/ch6_ward_reception_map.json",
-			"sha256": "64d184cd05f7ef5425954f5b6abbd5e019133674d1caa623ef0f01d960eb8fb8",
+			"sha256": "29233d3dd8c40632f63053f0f5d44d62859aa02453df586bfb4b06dff1cea9ef",
 			"tile_size": 16.0
 		},
 		{

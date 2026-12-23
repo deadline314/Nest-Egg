@@ -22,7 +22,7 @@ STATES = {
 
 def register(kit, prompts):
     """登記以後才出現的出入口：廣播站前庭這一頭。"""
-    zh = "前往電話亭巷"
+    zh = "去電話亭巷"
     prompts[zh] = ("Go to Phone Booth Alley", "電話ボックス横丁へ")
     kit.PORTALS["⌖"] = dict(id="b10_alley", to="res://data/levels/ch5_phone_alley.tres", target="alley_b10", mode=0, style="hidden",
                             w=30, h=63, prompt=f"{{interact}} {zh}", requires=REGISTERED, locked="", hidden_until_open=True)
@@ -30,7 +30,7 @@ def register(kit, prompts):
 
 def register_alley(kit, prompts):
     """電話亭巷那一頭（第五章的關卡，tools/level/ch5_gray_route.py 呼叫）。"""
-    zh = "前往廣播站前庭"
+    zh = "去廣播站前庭"
     prompts[zh] = ("Go to the relay yard", "中継所前庭へ")
     kit.PORTALS[ALLEY_GLYPH] = dict(id="alley_b10", to="res://data/levels/ch6_broadcast_outside.tres", target="b10_alley", mode=0, style="hidden",
                                     w=30, h=63, prompt=f"{{interact}} {zh}", requires=REGISTERED, locked="", hidden_until_open=True)

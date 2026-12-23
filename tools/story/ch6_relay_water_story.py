@@ -69,11 +69,11 @@ def add_relay_water(source, dispatch, gauge):
     ), when=ready, mode="animated", completion=(set_flag(POWERED),), cancel_on_skip=True)
 
     source.quests.append(Quest(
-        "ch6_relay_water", "main", "恢復廣播站的中繼電力",
-        "先把屋簷雨槽分流，等刻針落到白線下，再接上備援電源。",
-        "可以從前庭進錄音室。", POWERED,
-        (QuestStep("在水位尺旁轉動分流手輪。", DIVERTED, "relay_diverter"),
-         QuestStep("到泵房第一階退水。", DRAINED, "relay_drain"),
-         QuestStep("到上層乾台接通備援。", POWERED, "relay_backup")),
+        "ch6_relay_water", "main", "讓廣播站恢復供電",
+        "雨水一直往泵房流。要先把雨水引開，等水退到白線下面，才能接備援電源。",
+        "可以進錄音室了。", POWERED,
+        (QuestStep("轉水位尺旁邊的分流手輪。", DIVERTED, "relay_diverter"),
+         QuestStep("到泵房第一階把水排掉。", DRAINED, "relay_drain"),
+         QuestStep("到上層乾台接備援電源。", POWERED, "relay_backup")),
         visible_flags=(gauge,), completion_requires_steps=True,
     ))

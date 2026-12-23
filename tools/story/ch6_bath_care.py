@@ -238,7 +238,7 @@ def home_quests(source) -> None:
     source.quests.append(Quest(
         "ch6_counter_care", "main", "陪老K坐一會兒",
         "老K換好衣服，先回店裡了。", "老K坐穩了，凜陪他坐了一會兒。", COUNTER_DONE,
-        (QuestStep("回櫃台確認老K安全，陪他坐一會兒。", COUNTER_DONE, "old_k_after"),),
+        (QuestStep("回櫃台看老K坐好了沒，陪他坐一會兒。", COUNTER_DONE, "old_k_after"),),
         visible_flags=(CARED,), completion_requires_steps=True))
 
 

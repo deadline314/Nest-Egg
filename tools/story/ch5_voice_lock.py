@@ -92,8 +92,8 @@ def install(source, dispatch, chapter):
     )
     source.quests.append(Quest(
         "ch5_voice_lock", "main", "打開後巷的聲音鎖",
-        "阿梨的交班紀錄指向當舖後巷，門鎖裡存著一段門廊錄音。",
-        "後巷通往地下室樓梯。", OPEN,
-        (QuestStep("在後巷用原本的話回答門鎖。", OPEN, SOURCE),),
+        "阿梨的日期查到當舖後巷。那裡的門鎖要聽聲音，裡面存著一段錄音。",
+        "後巷的門打開，可以下地下室。", OPEN,
+        (QuestStep("到後巷，用當年的那句話回答門鎖。", OPEN, SOURCE),),
         visible_flags=(DATES_CONFIRMED,),
     ))

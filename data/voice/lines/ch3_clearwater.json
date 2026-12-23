@@ -100,7 +100,10 @@
    ["ch3_t_c04_counter_02","小聲一點，有人在睡覺。我姓芷，叫我芷姐就好。妳有查核證嗎？","声を落として、寝てる人がいるの。芷よ、芷さんでいい。照合証は？","Keep it down, people are sleeping. I'm Zhi. Audit pass?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
    ["ch3_t_c04_counter_03","妳可以看的是統計，上面只有編號。病歷不能看，跟我吵也沒有用。","見せられるのは統計、番号だけのもの。カルテはだめ。揉めてもだめ。","You can see the statistics. Numbers only. No charts, and arguing with me won't change that.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch3_t_c04_counter_04","我只要看數字就好。","数字だけでいい。","I just need the numbers.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c04_counter_05","報表在桌上，輪班表在工作廊，名冊在門邊的櫃子裡。看完之後要放回去。","報告書は机の上、当番表は作業廊下、名簿は扉の横の棚。見たら戻して。","The report's on the table, the shift roster's in the work corridor, the register's in the cabinet by the door. Put them back when you're done.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c04_counter_05","報表在桌上，妳自己看。不過妳先幫我一個忙，早班的人還沒到，午飯沒有人送。","報告書は机の上、自分で見て。でもその前に一つ手伝って。早番がまだ来なくて、お昼を配る人がいないの。","The report's on the desk, have a look. But do me a favor first. The morning shift isn't here and nobody's taken lunch round.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c04_counter_06","粥已經放在裡面的推車上了。哪一扇窗的燈亮了，妳就盛一碗放上去。","お粥は奥の台車にのせてある。窓の明かりがついたら、一杯よそって置いてあげて。","The porridge is on the cart inside. When a window's lamp comes on, fill a bowl and set it there.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c04_counter_07","裡面有幾個人？","中に何人いるの？","How many people are in there?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c04_counter_08","廚房照報表給我三份，妳去看就知道了。","厨房は報告書どおり三人分くれた。行けばわかるよ。","The kitchen went by the report and gave me three portions. Go and see for yourself.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c04_after": [
    ["ch3_t_c04_after_01","看不懂再來問我。裡面那扇門今天不會開，不要去敲。","分からなければ聞いて。奥の扉は今日は開かないから、叩かないで。","Ask me if you can't make sense of it. That inner door stays shut today. Don't knock.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
@@ -122,39 +125,58 @@
   "ch3_t_c05_report": [
    ["ch3_t_c05_report_01","欸，看最下面。字好小。","ねえ、一番下見て。字ちっちゃ。","Hey, look at the very bottom. That's tiny.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch3_t_c05_report_02","上面寫三個人，下面藏了八個。","上には三人、下に八人隠してある。","Three people up top. Eight more tucked away down here.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c05_report_03","那這八個去哪了？","じゃあ、この八人はどこ行った？","So where'd those eight go?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch3_t_c05_report_04","護理的人應該有另外一張表。我們去問芷姐？","看護の人なら別の表を持ってるはず。芷さんに聞いてみる？","The nurses must keep a sheet of their own. Ask Zhi?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+   ["ch3_t_c05_report_03","那這八個去哪了？","じゃあ、この八人はどこ行った？","So where'd those eight go?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
   ],
-  "ch3_t_c05_saved": [
-   ["ch3_t_c05_saved_01","三個人。……誰信。","三人ね。……誰が信じるか。","Three people. ...Yeah, right.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  "ch3_t_c05_lunch_ask": [
+   ["ch3_t_c05_lunch_ask_01","妳還在啊，正好。","まだいたの、ちょうどよかった。","Oh good, you're still here.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c05_lunch_ask_02","報表在桌上，妳自己看。不過妳先幫我一個忙，早班的人還沒到，午飯沒有人送。","報告書は机の上、自分で見て。でもその前に一つ手伝って。早番がまだ来なくて、お昼を配る人がいないの。","The report's on the desk, have a look. But do me a favor first. The morning shift isn't here and nobody's taken lunch round.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c05_lunch_ask_03","粥已經放在裡面的推車上了。哪一扇窗的燈亮了，妳就盛一碗放上去。","お粥は奥の台車にのせてある。窓の明かりがついたら、一杯よそって置いてあげて。","The porridge is on the cart inside. When a window's lamp comes on, fill a bowl and set it there.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c05_lunch_ask_04","裡面有幾個人？","中に何人いるの？","How many people are in there?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c05_lunch_ask_05","廚房照報表給我三份，妳去看就知道了。","厨房は報告書どおり三人分くれた。行けばわかるよ。","The kitchen went by the report and gave me three portions. Go and see for yourself.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
-  "ch3_t_c06_board": [
-   ["ch3_t_c06_board_01","那八個人都在這裡，每天都有人餵他們吃飯。","あの八人、全員ここにいる。毎日誰かに食べさせてもらってる。","All eight of them are on here. Somebody's feeding them every day.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c06_board_02","白天跟晚上的會重複。同一個編號算一個人就好。","昼と夜で重なってるよ。同じ番号は一人だけ数えて。","Days and nights overlap. Same number, same person. Just count them once.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  "ch3_t_c05_lunch_wait": [
+   ["ch3_t_c05_lunch_wait_01","燈還亮著，就是還有人在等吃飯。","明かりがついてるなら、まだお昼を待ってる人がいるってこと。","If a lamp's still on, somebody's still waiting for lunch.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
-  "ch3_t_c06_saved": [
-   ["ch3_t_c06_saved_01","一共是十一個。","十一人。","Eleven.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  "ch3_b_meal_start": [
+   ["ch3_b_meal_start_01","一碗要盛多少妳自己決定，粥就只有這一鍋。","一杯にどれだけよそうかは任せる。お粥はこの鍋だけだからね。","How much goes in a bowl is up to you. This pot is all there is.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
-  "ch3_t_c07_register": [
-   ["ch3_t_c07_register_01","桌上那張說這八個人不算。可是你們這本還在記。","机のやつは、この八人は数えないって。ここの名簿にはまだ載ってる。","The one on the table says these eight don't count. You're still writing them down.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c07_register_02","我早上才幫其中一個剪指甲。……外面那張不是我寫的。","今朝、その中の一人の爪を切ったところよ。……外のあれは、私が書いたんじゃない。","I clipped one of their nails this morning. ...I didn't write that thing out there.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  "ch3_b_meal_fourth": [
+   ["ch3_b_meal_fourth_01","這是第四個人了。","これで四人目だよ。","That's the fourth person.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_b_meal_fourth_02","三個人是報表寫的。","三人っていうのは報告書の話。","Three is what the report says.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
-  "ch3_t_c07_ask": [
-   ["ch3_t_c07_ask_01","意思就是把人換到別的病房，數字搬到別人的帳上。帳在中央，我也沒有看過。","人は別の病棟に移して、数字は別の帳簿に移すってこと。帳簿は中央にあって、私も見たことない。","It means they move the person to another ward and the number to another book. The book's at Central. I've never seen it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  "ch3_b_meal_empty": [
+   ["ch3_b_meal_empty_01","粥沒有了，後面還有人在等。","お粥がなくなった。まだ待ってる人がいるのに。","The porridge is gone, and there are still people waiting.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
-  "ch3_t_c07_saved": [
-   ["ch3_t_c07_saved_01","這本我印走了。","これ、写しもらうよ。","I'm taking a copy of this.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  "ch3_b_meal_lunch": [
+   ["ch3_b_meal_lunch_01","把我的便當分給他們，我晚一點再吃。","私のお弁当を分けてあげて。私はあとで食べるから。","Share my lunch out to them. I'll eat later.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_b_meal_gives": [
+   ["ch3_b_meal_gives_01","她自己把碗推出來，說她吃不完。","自分でお椀を押し戻してきた。食べきれないって。","She pushed the bowl back out. She says she can't finish it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_b_meal_keeps": [
+   ["ch3_b_meal_keeps_01","他把碗收回去了，他不想給。","お椀を引っこめちゃった。分けたくないんだ。","He pulled his bowl back. He doesn't want to share.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_b_meal_nobody": [
+   ["ch3_b_meal_nobody_01","這一扇沒有人出來拿。","この窓、誰も取りに来ない。","Nobody's coming to take this one.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_b_meal_nobody_02","那碗是老賈的，他在外面站門口，妳先幫他盛。","それは老賈の分。外で入口に立ってるから、先によそっておいてあげて。","That's Old Jia's. He's outside standing at the door. Fill it for him anyway.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c08_result": [
-   ["ch3_t_c08_result_01","一百個人裡面，十一個。","百人のうち、十一人。","Eleven, out of a hundred.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c08_result_02","他們只寫了三個。","あいつらは三人って書いた。","They wrote three.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c08_result_03","這是一個月的量。妳不要拿去算妳自己的。","これは一か月ぶんよ。自分に当てはめて計算しないこと。","That's one month's worth. Don't go doing the math on yourself.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c08_result_04","我沒有在算我自己。","自分のことなんか計算してない。","I wasn't thinking about me.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c08_result_05","……凜，這個可以申請異議。三張都有了。","……凛、これ、異議申し立てできるよ。三枚揃ってる。","...Rin, you can file a dispute on this. You've got all three pages.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c08_result_06","那要交給誰？","誰に出せばいい？","Who do I give it to?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch3_t_c08_result_07","這張妳拿著，可以走側門去搭邊緣電梯，到上面的接待廊投進去。","これを持って、横の扉から端のエレベーターに。上の受付廊下で出せるわ。","Take this. It gets you through the side door and onto the edge elevator. Hand it in at the reception gallery upstairs.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c08_result_08","裡面那扇門也可以開嗎？","奥の扉も開く？","Does it open that inner door?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch3_t_c08_result_09","不能，妳不要去試。……上面就是晴岸了，妳把鞋子擦一擦。","開かない。試さないで。……上は晴岸だから、靴くらい拭いていきなさい。","No. Don't try. ...That's Clearwater up there. Wipe your shoes.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c08_result_01","我送完了，一共十一個人。","配り終わったよ。全部で十一人いた。","I'm done. There were eleven people.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c08_result_02","妳的便當被我分完了，對不起。","芷さんのお弁当、全部配っちゃった。ごめん。","I gave away your whole lunch. Sorry.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c08_result_03","沒關係，我本來就吃不下。","いいの、どうせ食べられなかったから。","Don't worry, I couldn't have eaten anyway.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c08_result_04","有個婆婆的碗妳倒得太滿了，她拿不動，我等一下要進去幫她端。","おばあさんのお椀、いっぱいに入れすぎ。重くて持てないから、あとで私が持ってあげないと。","You filled one old lady's bowl too full. She can't lift it, so I'll have to go in and hold it for her.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c08_result_05","手上貼膠布的那個，他一次只吃得下半碗，剩下的都會藏到枕頭底下。","手にテープを貼ってる人、一度に半分しか食べられないの。残りは枕の下に隠しちゃう。","The one with the tape on his hand can only eat half a bowl at a time. He'll hide the rest under his pillow.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c08_result_06","戴手環的小姐妳給多少她都吃，等一下肚子又要痛了。","ブレスレットの子、もらった分だけ全部食べちゃうの。あとでまたお腹が痛くなるわ。","The girl with the bracelet eats whatever you give her. She'll have a stomachache again later.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c08_result_07","報表上寫三個人，另外八個寫成已經轉走了。他們明明都還在這裡，我早上才幫其中一個剪指甲。","報告書には三人って書いてあって、あとの八人は移ったことになってる。みんなまだここにいるのにね。今朝もその一人の爪を切ってあげたのよ。","The report says three people and lists the other eight as moved out. They're all still here. I cut one of their nails this morning.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c08_result_08","一百個人裡面有十一個，他們只寫三個。","百人のうち十一人なのに、三人としか書いてない。","Eleven out of a hundred, and they only wrote three.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c08_result_09","輪班表跟名冊都是我寫的，妳拿去。外面那張不是。","勤務表と名簿は私が書いたもの。持っていって。外のあの報告書は私が書いたんじゃない。","I wrote the shift schedule and the register. Take them. That report out there isn't mine.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c08_result_10","凜，這樣就可以申請異議了，三張都有了。","凛、これで異議を申し立てられるよ。三枚そろった。","Rin, that's enough to file an objection. We have all three papers.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c08_result_11","那要交給誰？","誰に出せばいい？","Who do I give it to?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c08_result_12","妳拿這張證走側門，搭邊緣電梯，去上面的接待廊投。","この証を持って横の扉から端のエレベーターで上がって、受付の廊下に出して。","Take this pass through the side door, ride the edge elevator up, and hand it in at the reception corridor.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c08_result_13","老賈那碗我蓋好了，妳經過門口的時候幫我拿給他。","老賈の分は蓋をしておいたから、入口を通るときに渡してあげて。","I've covered Old Jia's bowl. Give it to him for me when you pass the door.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c08_eleven": [
+   ["ch3_t_c08_eleven_01","我打電話叫廚房明天送十一份過來，他們問我怎麼多了八個人。","明日は十一人分って厨房に電話したら、どうして八人増えたんだって聞かれた。","I called the kitchen to send eleven portions tomorrow. They asked me where the other eight came from.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c09_drawer": [
    ["ch3_t_c09_drawer_01","這卷阿翰的，都沒有人來拿嗎？","この翰って人の、誰も取りに来ないの？","This Ahan. Nobody ever came for it?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
@@ -211,6 +233,12 @@
    ["ch3_t_c12_aftercare_04","請問您有預約嗎？","ご予約はございますか？","Do you have an appointment?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
    ["ch3_t_c12_aftercare_05","有，她有預約。你坐著就好。","ええ、予約のお客様。座ってて。","Yes. She has an appointment. You sit.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch3_t_c12_aftercare_06","去吧，電梯在那邊。……他以前記得每一個客人的名字。","行って、エレベーターはあっち。……前はね、お客さん全員の名前を覚えてたのよ。","Go on, the elevator's over there. ...He used to know every visitor's name.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c12_meal": [
+   ["ch3_t_c12_meal_01","這是你的午飯，芷姐叫我拿給你的，還是熱的。","これ、お昼ごはん。芷さんに頼まれて持ってきたの。まだ温かいよ。","This is your lunch. Sister Zhi asked me to bring it. It's still hot.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c12_meal_02","不好意思，我在值班，不能吃東西。","申し訳ございません、勤務中ですので、食事はできません。","I'm sorry, I'm on duty. I'm not allowed to eat.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c12_meal_03","老賈，你今天休息，先吃飯。","老賈、今日はお休みよ。先にごはんを食べて。","Old Jia, you're off today. Eat first.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c12_meal_04","……謝謝。湯匙幫我放右邊就好。","……ありがとう。スプーンは右側に置いてください。","...Thank you. Just put the spoon on the right for me.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c12_revisit": [
    ["ch3_t_c12_revisit_01","您好，請問您有預約嗎？","いらっしゃいませ。ご予約はございますか？","Welcome. Do you have an appointment?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],

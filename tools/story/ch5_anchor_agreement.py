@@ -64,10 +64,10 @@ def install(source, dispatch, chapter):
     _old_k(source, dispatch)
     _appendix(source, dispatch)
     source.quests.append(Quest(
-        "ch5_anchor_agreement", "main", "問清交易，讀完贖回附頁",
-        "錨椅的登記已核對。老K回到樓梯旁，桌上有一份贖回附頁。",
-        "記下備份交換與贖回條件，等待本人同意。", CLAUSE_READ,
-        (QuestStep("到地下室樓梯旁向老K問備份交易。", EXPLAINED, OLD_K),
-         QuestStep("在檯燈下的桌上讀記憶贖回附頁。", CLAUSE_READ, APPENDIX)),
+        "ch5_anchor_agreement", "main", "問清楚那筆交易，看完贖回附頁",
+        "錨椅的登記看過了。老K在樓梯旁邊，桌上有一份贖回附頁。",
+        "知道備份換了什麼，還有怎麼贖回來。", CLAUSE_READ,
+        (QuestStep("到地下室樓梯旁邊，問老K備份的事。", EXPLAINED, OLD_K),
+         QuestStep("看檯燈下那份記憶贖回附頁。", CLAUSE_READ, APPENDIX)),
         visible_flags=(CONFIRMED,), completion_requires_steps=True,
     ))

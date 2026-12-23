@@ -141,7 +141,7 @@ PORTALS = {
               requires='ch3_care_passage_open', locked='護理通道的外門從門禁大廳那一側鎖著。'),
     # 夾層診所
     'm': dict(id='clinic_mezz', to=AREA('mezzanine'), target='mezz_clinic', mode=0, prompt='{interact} 回夾層通道', style='door'),
-    'ⅰ': dict(id='clinic_gate', to=AREA('gate_hall'), target='gate_clinic', mode=0, prompt='{interact} 往門禁大廳', style='door',
+    'ⅰ': dict(id='clinic_gate', to=AREA('gate_hall'), target='gate_clinic', mode=0, prompt='{interact} 去門禁大廳', style='door',
               requires='ch3_report_reconciled', locked='先幫芷姐把午飯送完。'),
     # 門禁大廳
     'ⅱ': dict(id='gate_clinic', to=AREA('clinic'), target='clinic_gate', mode=0, prompt='{interact} 回診所櫃檯', style='door'),
@@ -152,18 +152,18 @@ PORTALS = {
     # 玻璃邊緣
     'Ⅸ': dict(id='edge_lift', to=AREA('gate_hall'), target='gate_lift', mode=0, prompt='{interact} 搭邊緣電梯下去', style='door', w=32, h=56),
     'ⅳ': dict(id='edge_homes', to='', target='', mode=0, prompt='{interact} 住宅內區', style='door',
-              locked='住宅內區需要正式參觀證，今天只開展示接待。'),
+              locked='進住宅內區要正式參觀證，今天只能看展示接待。'),
     'ⅴ': dict(id='edge_show', to=AREA('showroom'), target='show_edge', mode=0, prompt='{interact} 進晴岸展示接待', style='door'),
     'ⅵ': dict(id='edge_hall', to=AREA('office_hall'), target='hall_edge', mode=0, prompt='{interact} 走候梯迴廊', style='door'),
     # 晴岸樣品房
     'Ⅹ': dict(id='show_edge', to=AREA('glass_edge'), target='edge_show', mode=0, prompt='{interact} 回玻璃邊緣', style='door'),
-    'ⅶ': dict(id='show_hall', to=AREA('office_hall'), target='hall_show', mode=0, prompt='{interact} 往候梯迴廊取回執', style='door',
+    'ⅶ': dict(id='show_hall', to=AREA('office_hall'), target='hall_show', mode=0, prompt='{interact} 去候梯迴廊拿回執', style='door',
               requires='ch3_clearwater_tour_done', locked='先到接待桌登記看房。'),
     # 天穹辦公接待廊
     'Ⅺ': dict(id='hall_show', to=AREA('showroom'), target='show_hall', mode=0, prompt='{interact} 回樣品房', style='door'),
     'Ⅻ': dict(id='hall_edge', to=AREA('glass_edge'), target='edge_hall', mode=0, prompt='{interact} 沿候梯迴廊回玻璃邊緣', style='door'),
     'ⅷ': dict(id='hall_office', to='', target='', mode=0, prompt='{interact} 辦公內門', style='door',
-              locked='辦公內門需要職員證，迴廊只到等候臺。'),
+              locked='進辦公區要有職員證，你只能走到等候臺。'),
 }
 
 THEMES = {

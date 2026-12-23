@@ -44,7 +44,7 @@
          "locked": "先去代收處問這筆代收款。", "style": "road", "w": 28, "h": 44},
         {"id": "market_service_lounge", "glyph": "↱", "cell": [128, 23], "target_level": "ch2_lounge_front", "target_portal": "lounge_service_market",
          "requires_flag": "ch2_audit_submitted", "prompt": "{interact} 走員工通道到復原館",
-         "locked": "先從委託終端送出查核資料。", "style": "hidden", "w": 32, "h": 68}
+         "locked": "先去委託終端把證據傳出去。", "style": "hidden", "w": 32, "h": 68}
       ],
       "capability_targets": {"89,15": {"ability": "air_jump", "flag": "ledger_disk_obtained"}}
     },

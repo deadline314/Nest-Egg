@@ -410,7 +410,7 @@
    "kind": "main",
    "title": "試完器材，回店吃飯",
    "background": "老K今天收了一批靶和訓練器，要你幫忙試。試完去廚房吃晚飯，鷺說有工作要給你。",
-   "reward": "練過基本動作，這趟沒有報酬。",
+   "reward": "把基本動作練過一遍，這次沒有報酬。",
    "complete_flag": "ch1_prologue_exit",
    "steps": [
     {
@@ -427,7 +427,7 @@
      "title_en": "Check today's test gear on the workbench"
     },
     {
-     "title": "取下搬貨台上的試貨工具",
+     "title": "拿搬貨台上的試貨工具",
      "complete_flag": "ch1_prologue_jump_done",
      "location": {
       "level": "res://data/levels/ch1_prologue.tres",
@@ -440,7 +440,7 @@
      "title_en": "Take the test gear off the loading platform"
     },
     {
-     "title": "試訓練槍的落點",
+     "title": "試試看訓練槍打得準不準",
      "complete_flag": "ch1_prologue_shot_done",
      "location": {
       "level": "res://data/levels/ch1_prologue.tres",
@@ -453,7 +453,7 @@
      "title_en": "Test the training rifle's point of impact"
     },
     {
-     "title": "試橡膠靶的近戰手感",
+     "title": "用近戰打橡膠靶",
      "complete_flag": "ch1_prologue_melee_done",
      "location": {
       "level": "res://data/levels/ch1_prologue.tres",
@@ -466,7 +466,7 @@
      "title_en": "Test melee feel on the rubber target"
     },
     {
-     "title": "試訓練器的正面防禦",
+     "title": "擋下訓練器的攻擊",
      "complete_flag": "ch1_prologue_guard_done",
      "location": {
       "level": "res://data/levels/ch1_prologue.tres",
@@ -479,7 +479,7 @@
      "title_en": "Test front-on defense on the trainer"
     },
     {
-     "title": "試地上的衝刺訓練線",
+     "title": "衝刺穿過地上的訓練線",
      "complete_flag": "ch1_prologue_dash_done",
      "location": {
       "level": "res://data/levels/ch1_prologue.tres",
@@ -492,7 +492,7 @@
      "title_en": "Test the dash training line on the ground"
     },
     {
-     "title": "回櫃台，聽老K說明復原服務",
+     "title": "回櫃台，聽老K講復原的事",
      "complete_flag": "ch1_prologue_service_heard",
      "location": {
       "level": "res://data/levels/ch1_prologue.tres",
@@ -505,7 +505,7 @@
      "title_en": "Ask Old K about restoration at the counter."
     },
     {
-     "title": "跟老K收尾，從旁邊的門回店裡",
+     "title": "跟老K說一聲，從旁邊的門回店裡",
      "complete_flag": "ch1_prologue_exit",
      "location": {
       "level": "res://data/levels/ch1_prologue.tres",
@@ -530,11 +530,11 @@
    "kind": "main",
    "title": "吃完飯，上屋頂找鷺",
    "background": "鷺有個碼頭的工作要給你。老K留了晚飯，吃完再上屋頂找她。",
-   "reward": "報酬等驗收後再對。",
+   "reward": "交了貨才有報酬。",
    "complete_flag": "ch1_heard_brief",
    "steps": [
     {
-     "title": "回廚房吃老K這次免收的晚飯",
+     "title": "回廚房吃老K留的晚飯",
      "complete_flag": "ch1_dinner_done",
      "location": {
       "level": "res://data/levels/ch1_pawnshop.tres",
@@ -547,7 +547,7 @@
      "title_en": "Have dinner in the kitchen. Old K's treat."
     },
     {
-     "title": "上屋頂聽鷺的完整簡報",
+     "title": "上屋頂聽鷺講工作的事",
      "complete_flag": "ch1_heard_brief",
      "location": {
       "level": "res://data/levels/ch1_rooftop.tres",
@@ -574,8 +574,8 @@
    "id": "ch1_take_disk",
    "kind": "main",
    "title": "到碼頭倉庫取回資料盤",
-   "background": "這趟的報酬能讓晴岸那頁再多記一筆。資料盤在倉庫保險箱裡，市集今晚封路，燈會帶你走碼頭。",
-   "reward": "拿到後送去復原館外的交接櫃驗收。",
+   "background": "賺到這筆，離晴岸的房子又近一點。資料盤在倉庫的保險箱裡。市集今晚封路，燈會帶你走碼頭。",
+   "reward": "拿到以後，送去復原館外的交接櫃。",
    "complete_flag": "ledger_disk_obtained",
    "steps": [
     {
@@ -592,7 +592,7 @@
      "title_en": "Beat the Watchdog to open the partition."
     },
     {
-     "title": "打開水閘，確認浮橋還在",
+     "title": "打開水閘，看浮橋還在不在",
      "complete_flag": "ch1_flood_gate_open",
      "location": {
       "level": "res://data/levels/ch1_warehouse.tres",
@@ -626,7 +626,7 @@
     "ch1_heard_brief"
    ],
    "blocked_reason": "還沒聽鷺講完。",
-   "suggestion": "上屋頂找鷺，聽完回程安排。",
+   "suggestion": "上屋頂找鷺，聽她講完怎麼回來。",
    "title_ja": "埠頭の倉庫で資料ディスクを回収する",
    "title_en": "Retrieve the data disc from the dock warehouse",
    "background_ja": "この仕事の報酬で、晴岸のページにまた一行書き足せる。データディスクは倉庫の金庫の中。今夜はマーケットが封鎖されているので、灯が波止場の道を案内する。",
@@ -642,12 +642,12 @@
    "id": "ch1_handoff_disk",
    "kind": "main",
    "title": "把資料盤交到館外交接櫃",
-   "background": "從倉庫上層出口走，就會到復原館外。櫃子收了盤會吐回執，明早拿它對錢。",
-   "reward": "收好回執，800 報酬明早再算。",
+   "background": "從倉庫上層的出口走，就會到復原館外。櫃子收了盤會給你回執，明天早上拿它領錢。",
+   "reward": "回執要收好，800 的報酬明天早上再算。",
    "complete_flag": "ch1_handoff_done",
    "steps": [
     {
-     "title": "走上層回程，到館外櫃確認交盤",
+     "title": "走上層回去，把盤交給館外的交接櫃",
      "complete_flag": "ch1_disk_delivered",
      "location": {
       "level": "res://data/levels/ch1_handoff.tres",
@@ -660,7 +660,7 @@
      "title_en": "Use the high route. Hand off at the hall locker."
     },
     {
-     "title": "從交接櫃取出驗收回執",
+     "title": "從交接櫃拿驗收回執",
      "complete_flag": "ch1_disk_receipt_taken",
      "location": {
       "level": "res://data/levels/ch1_handoff.tres",
@@ -673,7 +673,7 @@
      "title_en": "Take the receipt from the handover locker."
     },
     {
-     "title": "存下批號 M17 那筆市場帳的摘要",
+     "title": "把批號 M17 那筆帳留一份摘要",
      "complete_flag": "ch1_handoff_done",
      "location": {
       "level": "res://data/levels/ch1_handoff.tres",
@@ -692,8 +692,8 @@
    "requires_flags": [
     "ledger_disk_obtained"
    ],
-   "blocked_reason": "還沒有取到實體資料盤。",
-   "suggestion": "回保險箱取盤；已交盤可在櫃子補印回執。",
+   "blocked_reason": "還沒拿到資料盤。",
+   "suggestion": "回保險箱拿盤。盤已經交了，可以到櫃子補印回執。",
    "title_ja": "資料ディスクを館外の引き渡しロッカーに預ける",
    "title_en": "Hand the data disc over at the outside handover locker",
    "background_ja": "倉庫の上の出口から出れば復元館の外に出る。ロッカーはディスクを受け取ると受領証を出す。明日の朝、それで精算する。",
@@ -710,11 +710,11 @@
    "kind": "main",
    "title": "去麵攤找阿梨",
    "background": "盤交出去了。阿梨下班了，找你一起吃麵。",
-   "reward": "留不留下，都可以回家。",
+   "reward": "要留下來還是先回家都可以。",
    "complete_flag": "ch1_supper_done",
    "steps": [
     {
-     "title": "進復原館，和吧臺的阿梨說話",
+     "title": "進復原館，到吧台找阿梨",
      "complete_flag": "ch1_met_ali",
      "location": {
       "level": "res://data/levels/ch1_lounge.tres",
@@ -740,7 +740,7 @@
      "title_en": "Ask Pear why she hasn't gone home"
     },
     {
-     "title": "到麵攤決定要不要留下",
+     "title": "到麵攤，決定要不要留下來",
      "complete_flag": "ch1_supper_done",
      "location": {
       "level": "res://data/levels/ch1_stall.tres",
@@ -759,7 +759,7 @@
    "requires_flags": [
     "ch1_handoff_done"
    ],
-   "blocked_reason": "還沒決定要不要留下。",
+   "blocked_reason": "還沒決定要不要留下來。",
    "suggestion": "到麵攤找阿梨。錢不夠可以先欠著。",
    "title_ja": "屋台で梨に会う",
    "title_en": "Meet Pear at the Noodle Stall",
@@ -777,7 +777,7 @@
    "kind": "main",
    "title": "回當舖，把回執收好",
    "background": "很晚了，當舖的燈還亮著。",
-   "reward": "第一章結束，明早對回執。",
+   "reward": "第一章結束，明天早上拿回執領錢。",
    "complete_flag": "ch1_complete",
    "steps": [
     {
@@ -830,8 +830,8 @@
    "id": "sq8_ch1_labels",
    "kind": "side",
    "title": "讀老K留下的四張標籤",
-   "background": "貨架上有沒賣出的舊物，老K還記得它們在等誰。",
-   "reward": "四張標籤都記下了，東西仍留在當舖。",
+   "background": "貨架上有些東西一直沒賣，老K還記得是誰的。",
+   "reward": "四張標籤都記下來了，東西還留在當舖。",
    "complete_flag": "sq8_first_labels_done",
    "steps": [
     {
@@ -900,13 +900,13 @@
   {
    "id": "sq2_ch1_sunday",
    "kind": "side",
-   "title": "問鷺為什麼留著週日",
+   "title": "問鷺禮拜天要做什麼",
    "background": "鷺今晚不一起去，也沒說要去哪裡。",
-   "reward": "記下她週日不接案。",
+   "reward": "知道她禮拜天不工作。",
    "complete_flag": "asked_egret_sunday",
    "steps": [
     {
-     "title": "在屋頂問鷺今晚與週日的事",
+     "title": "在屋頂問鷺今晚跟禮拜天的事",
      "complete_flag": "asked_egret_sunday",
      "location": {
       "level": "res://data/levels/ch1_rooftop.tres",
@@ -926,7 +926,7 @@
     "ch1_heard_brief"
    ],
    "blocked_reason": "還沒聽鷺講工作的事。",
-   "suggestion": "先聽簡報，之後可選擇追問。",
+   "suggestion": "先聽鷺講完工作的事，之後再問。",
    "title_ja": "鷺に、なぜ日曜を空けているのか聞く",
    "title_en": "Ask Egret why she keeps Sundays open",
    "background_ja": "鷺は今夜は同行しない。どこへ行くのかも言わなかった。",
@@ -943,11 +943,11 @@
    "kind": "side",
    "title": "問燈為什麼像電話亭錄音",
    "background": "電話亭的錄音，聽起來跟耳機裡的燈很像。",
-   "reward": "燈的反應，記在本子裡。",
+   "reward": "把燈的反應記在本子裡。",
    "complete_flag": "sq5_lamp_voice_noticed",
    "steps": [
     {
-     "title": "聽完電話亭的錄音再問燈",
+     "title": "聽過電話亭的錄音，去問燈",
      "complete_flag": "ch1_lamp_voice_asked",
      "location": {
       "level": "res://data/levels/ch1_booth_alley.tres",
@@ -960,7 +960,7 @@
      "title_en": "Listen to the phone booth recording, then ask Wick"
     },
     {
-     "title": "再問一次錄音是不是他，或先不問",
+     "title": "決定要不要再問一次錄音是不是他",
      "complete_flag": "sq5_lamp_voice_noticed",
      "location": {
       "level": "res://data/levels/ch1_booth_alley.tres",
@@ -979,8 +979,8 @@
    "requires_flags": [
     "ch1_recording_heard"
    ],
-   "blocked_reason": "還沒有實際聽過亭子錄音。",
-   "suggestion": "在安全電話亭聽錄音，不需要再死一次。",
+   "blocked_reason": "還沒聽過電話亭的錄音。",
+   "suggestion": "到電話亭聽錄音，不用再死一次。",
    "title_ja": "灯に、なぜ電話ボックスの録音に似ているのか聞く",
    "title_en": "Ask Wick why he sounds like the phone booth recording",
    "background_ja": "電話ボックスの録音は、イヤホンの灯の声によく似ている。",
@@ -996,8 +996,8 @@
    "id": "sq1_ch1_supper",
    "kind": "side",
    "title": "留下吃麵，聽阿梨說自己的事",
-   "background": "阿梨下班了，外面那攤留了一碗麵給她。",
-   "reward": "阿梨告訴你之後，把住處和敲門暗號記進本子。",
+   "background": "阿梨下班了，麵攤留了一碗麵給她。",
+   "reward": "知道阿梨住哪裡，還有怎麼敲門。",
    "complete_flag": "sq1_first_supper_done",
    "steps": [
     {
@@ -1014,7 +1014,7 @@
      "title_en": "Say yes to Pear and stay for noodles"
     },
     {
-     "title": "聽她把話說完，記下她的住址",
+     "title": "聽她把話說完，記下她住哪裡",
      "complete_flag": "sq1_first_supper_done",
      "location": {
       "level": "res://data/levels/ch1_stall.tres",

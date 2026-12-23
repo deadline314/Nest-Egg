@@ -41,10 +41,10 @@ def install(source):
     source.add("ch5_t_lift_catch", "5.01", (("rin", "懷錶跟雨衣。……他不會忘記寫的。"),), mode="animated")
     source.quests.extend((
         Quest("ch5_blank_labels", "main", "用電池燈照貨架上的標籤",
-              "老K到樓下查漏水，店裡跳電了，只剩工作檯上那盞裝電池的燈。",
+              "老K到樓下看漏水，店裡跳電了，只剩工作檯上那盞電池燈。",
               "看出哪兩張標籤的字不見了。", MATCHED,
-              (QuestStep("拿起工作檯旁那盞電池燈。", TAKEN, "lamp_bench"),
-               QuestStep("把燈掛在貨架四周，照出字不見的標籤。", MATCHED, "lamp_shelf")),
+              (QuestStep("拿工作檯旁邊那盞電池燈。", TAKEN, "lamp_bench"),
+               QuestStep("把燈掛在貨架旁邊，找出字不見的標籤。", MATCHED, "lamp_shelf")),
               completion_requires_steps=True),
         Quest("ch5_fee_ledger", "main", "用電池燈照櫃台",
               "老K每晚都在櫃台後面記帳，卻從來不讓凜看那一本。",

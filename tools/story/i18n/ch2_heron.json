@@ -1,5 +1,5 @@
 {
- "到阿梨家洗碗、試湯。": {
+ "到阿梨家洗碗，幫她試湯。": {
   "ja": "梨の家で皿を洗い、スープを味見する。",
   "en": "Wash the bowls at Pear's place and taste the soup."
  },
@@ -27,7 +27,7 @@
   "ja": "アップロードには証拠三点と原本の帳簿が必要です。原本は北棟二階の帳簿棚にあります。",
   "en": "Uploading requires three pieces of evidence and the original ledger. The original ledger is in the ledger cabinet on the second floor of the north building."
  },
- "上屋頂向鷺拿查核證。": {
+ "上屋頂跟鷺拿查核證。": {
   "ja": "屋上で鷺から査察証を受け取る。",
   "en": "Get the inspection pass from Egret on the roof."
  },
@@ -55,7 +55,7 @@
   "ja": "20クレジット。",
   "en": "20 credits."
  },
- "交回查帳結果": {
+ "把查到的帳交出去": {
   "ja": "監査結果を提出する。",
   "en": "Hand in the audit results."
  },
@@ -87,7 +87,7 @@
   "ja": "40クレジットを立て替える。今日の取り立てのみ解除し、梨の借金は清算しない。",
   "en": "Advance 40 credits. Only today's collection is lifted; Pear's debt is not settled."
  },
- "代收帳少了付款附件，要找原始的證據。": {
+ "那筆帳少了付款附件，要去市集找單據。": {
   "ja": "代理徴収の記録に支払いの添付がない。元の証拠を探す。",
   "en": "The collection entry has no payment attachment. You need the original evidence."
  },
@@ -107,7 +107,7 @@
   "ja": "クレジットが足りない。先に梨に、何がほしいのか聞こう。",
   "en": "Not enough credits. Ask Pear what she wants first."
  },
- "修好並聽清廣播": {
+ "修好收音機，聽聽看是什麼廣播": {
   "ja": "ラジオを直して、放送をはっきり聞く。",
   "en": "Fix the radio and hear the broadcast clearly."
  },
@@ -195,7 +195,7 @@
   "ja": "先に作業台から離れる。",
   "en": "Step away from the workbench first."
  },
- "原帳證明了多收，診所的索引還要另外查。": {
+ "原帳看得出來真的多收了。診所那條線索之後再查。": {
   "ja": "原簿で取りすぎが証明された。診療所の索引は別に調べる。",
   "en": "The original ledger proves the overcharge. The clinic index still needs its own look."
  },
@@ -219,7 +219,7 @@
   "ja": "凛",
   "en": "Rin"
  },
- "出示查核證，進市集的公眾攤道。": {
+ "拿查核證給巡帳員看，進市集。": {
   "ja": "市場で査察証を見せ、屋台通路へ入る。",
   "en": "Show your inspection pass at the market gate."
  },
@@ -227,11 +227,11 @@
   "ja": "利息",
   "en": "Vig"
  },
- "到代收處問清楚這筆代收款。": {
+ "到代收處問這筆錢是怎麼算的。": {
   "ja": "代行徴収の窓口で、徴収金を確認する。",
   "en": "Ask the collection desk about this charge."
  },
- "到北棟二樓核對原帳": {
+ "到北棟二樓找原帳": {
   "ja": "北棟2階で原本の帳簿を照合する。",
   "en": "Check the original ledger on the second floor of the north block."
  },
@@ -247,7 +247,7 @@
   "ja": "梨の家でスープの味見をする。",
   "en": "Taste-test the soup at Pear's place."
  },
- "到雨棚背面的裝卸間翻代收簿。": {
+ "到雨棚後面的裝卸間翻代收簿。": {
   "ja": "積み下ろし室で取り立て台帳を調べる。",
   "en": "Check the collection ledger in the loading room."
  },
@@ -315,7 +315,7 @@
   "ja": "どう呼べばいいか尋ねる。『どうお呼びすればよろしいですか？』",
   "en": "Ask him, “How would you like me to address you?”"
  },
- "問出阿梨的需要": {
+ "問阿梨需要什麼": {
   "ja": "梨が必要としているものを聞き出す。",
   "en": "Find out what Pear needs."
  },
@@ -339,11 +339,11 @@
   "ja": "重い一撃のつなぎ方を聞く。",
   "en": "Ask how to chain a heavy strike."
  },
- "問阿梨現在需要什麼。": {
+ "問阿梨現在最需要什麼。": {
   "ja": "梨に今、何が必要か聞く。",
   "en": "Ask Pear what she needs right now."
  },
- "問鷺週日的安排": {
+ "問鷺禮拜天去哪裡": {
   "ja": "鷺に日曜の予定を聞く。",
   "en": "Ask Egret about her Sunday plans."
  },
@@ -367,7 +367,7 @@
   "ja": "40クレジット。",
   "en": "40 credits."
  },
- "40信用點與一碗熱湯。": {
+ "40信用點，還有一碗熱湯。": {
   "ja": "40クレジットと温かいスープ一杯。",
   "en": "40 credits and a bowl of hot soup."
  },
@@ -379,19 +379,19 @@
   "ja": "屋根に戻り、後で確認しに来る。",
   "en": "Go back to the rooftop and confirm later."
  },
- "回當舖屋頂和鷺碰面。": {
+ "回當舖屋頂找鷺。": {
   "ja": "質屋の屋上に戻って鷺と会う。",
   "en": "Return to the pawnshop roof and meet Egret."
  },
- "在乾燥作業桌比對三張紙。": {
+ "到作業桌把三張單子對一遍。": {
   "ja": "乾燥作業台で書類3枚を照らし合わせる。",
   "en": "Compare the three papers at the drying bench."
  },
- "在屋頂問鷺週日的安排。": {
+ "在屋頂問鷺禮拜天去哪裡。": {
   "ja": "屋上で鷺に日曜の予定を聞く。",
   "en": "Ask Egret about her Sunday plans on the roof."
  },
- "在復原館外的委託終端上傳證據。": {
+ "到復原館外的委託終端上傳證據。": {
   "ja": "復元館前の委託端末で証拠を送る。",
   "en": "Send evidence at the hall's commission terminal."
  },
@@ -399,7 +399,7 @@
   "ja": "復元館の外で梨の客の記録を見る。",
   "en": "Read Pear's guest log outside the hall."
  },
- "在櫃台和老K核對報酬。": {
+ "到櫃台跟老K算報酬。": {
   "ja": "窓口で老Kと報酬を照合する。",
   "en": "Check the payout with Old K at the counter."
  },
@@ -463,7 +463,7 @@
   "ja": "帳場の見回り",
   "en": "Ledger Patroller"
  },
- "工作檯上的收音機接線鬆了。": {
+ "工作檯上的收音機線鬆掉了。": {
   "ja": "作業台のラジオは配線が緩んでいる。",
   "en": "The radio on the workbench has loose wiring."
  },
@@ -527,7 +527,7 @@
   "ja": "ロット番号M17。回収額120、うち元本100、利息20。北棟2階へ転送。未収欄には120と記載されている。",
   "en": "Batch M17. Collection amount 120: principal 100, interest 20. Forwarded to North Building, 2nd floor. The receivable column reads 120."
  },
- "找到原帳的位置。": {
+ "知道原帳在哪裡。": {
   "ja": "原本の帳簿の所在を突き止める。",
   "en": "Find where the original ledger is kept."
  },
@@ -611,7 +611,7 @@
   "ja": "領収書には元本200とあり、支払い済みの120のうち100が元本だった。",
   "en": "The receipt lists principal of 200, and 100 of the 120 paid was principal."
  },
- "收據指向阿勇管的帳房。": {
+ "照收據看，錢送到阿勇管的帳房去了。": {
   "ja": "領収書は勇が管理する帳場を指している。",
   "en": "The receipt points to the ledger room Rash runs."
  },
@@ -683,7 +683,7 @@
   "ja": "査察は終了しました。索引はあなたのメモに保存されています。",
   "en": "The inspection is closed. The index is saved in your notes."
  },
- "查清市集重複的利息": {
+ "查市集為什麼多收一次利息": {
   "ja": "マーケットで二重に計上された利息を調べる。",
   "en": "Track down the duplicate interest at the market."
  },
@@ -691,7 +691,7 @@
   "ja": "3つの欄を照合して、精算を確定する。",
   "en": "Check all three columns and confirm the settlement."
  },
- "核對昨晚的委託報酬": {
+ "跟老K算昨晚的報酬": {
   "ja": "昨夜の依頼の報酬を照合する",
   "en": "Verify last night's commission payout"
  },
@@ -743,7 +743,7 @@
   "ja": "洪さん",
   "en": "Mr. Hong"
  },
- "淨額720信用點。": {
+ "實拿720信用點。": {
   "ja": "手取り720クレジット。",
   "en": "Net 720 credits."
  },
@@ -783,7 +783,7 @@
   "ja": "さっき彼が話した三つのことを使う。",
   "en": "Use the three things he just mentioned."
  },
- "盤驗收過了，報酬還要對一下。": {
+ "盤已經交了，錢還沒算。": {
   "ja": "ディスクの検収は済んだ。報酬はまだ照合が要る。",
   "en": "The disk passed inspection. The pay still needs checking."
  },
@@ -911,7 +911,7 @@
   "ja": "今回は放送を保存する。",
   "en": "Save the broadcast this time."
  },
- "進帳房，看阿勇怎麼對這筆帳。": {
+ "進帳房，問阿勇這筆帳。": {
   "ja": "帳房に入り、勇の帳簿の扱いを確かめる。",
   "en": "See Rash's decision in the ledger room."
  },
@@ -975,7 +975,7 @@
   "ja": "今夜、梨には客が3人いる。彼女の仕事ぶりを見ていてもいい。",
   "en": "Pear has three guests tonight. You can watch how she works."
  },
- "阿梨在代收處被催帳，付錢之前可以先問她。": {
+ "阿梨在代收處被催帳，付錢以前可以先問她。": {
   "ja": "梨は取り立て窓口で催促を受けている。支払う前に、まず本人に話を聞こう。",
   "en": "Pear is being pressed for payment at the collection desk. Ask her before you pay."
  },
@@ -987,7 +987,7 @@
   "ja": "梨は客の帳簿を開き、次の予約の客を確認する。",
   "en": "Pear opens the guest book and checks the next booked guest."
  },
- "阿梨邀你去後樓三樓的小廚房。": {
+ "阿梨找你去她家的小廚房，在後樓三樓。": {
   "ja": "梨が後棟3階の小さな台所に来ないかと誘ってくれた。",
   "en": "Pear invites you to the small kitchen on the third floor of the back building."
  },
@@ -1015,7 +1015,7 @@
   "ja": "鷺が強打を試せる場所を教えてくれます。",
   "en": "Egret points you to a place to practice heavy hits."
  },
- "鷺的週日從不接案。": {
+ "鷺禮拜天從來不工作。": {
   "ja": "鷺は日曜に仕事を受けない。",
   "en": "Egret never takes jobs on Sundays."
  },
@@ -1067,7 +1067,7 @@
   "ja": "並んでいる人のスープを復元館へ届ける",
   "en": "Take the queuing woman's soup to the restoration house"
  },
- "港區街道排早班號碼的人走不開，託你把熱湯送給醒來的家人。": {
+ "港區街道有人在排早班號碼，走不開，請你把熱湯送給剛醒來的家人。": {
   "ja": "港の通りで朝の番号札を待つ人は列を離れられない。目覚める家族にスープを届けてほしいと頼まれた。",
   "en": "The woman waiting for a morning number on the harbor street can't leave the line, so she asked you to take soup to her family member when he wakes."
  },
@@ -2151,7 +2151,7 @@
   "ja": "鷺さん？　動くな、どこやられたか見せて。",
   "en": "Egret? Don't move, let me see where you're hit."
  },
- "回答：「那就把這件事寫進去，寫您那天沒問他。」": {
+ "回答：「那就把這件事寫進去，寫您那天沒有問他。」": {
   "ja": "「じゃあ、それを書きましょう」と答える",
   "en": "Say, \"Then put that in. Write that you didn't ask him.\""
  },

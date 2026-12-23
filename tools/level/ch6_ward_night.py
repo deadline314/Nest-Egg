@@ -24,7 +24,7 @@ DOORS = (("⎚", "night_ward", 32), ("⎛", "night_staff", 43), ("⎜", "night_l
 
 
 def register(kit, prompts):
-    zh = "前往電話亭巷"
+    zh = "去電話亭巷"
     prompts[zh] = ("Go to Phone Booth Alley", "電話ボックス横丁へ")
     kit.PORTALS["⎗"] = dict(id="ward_alley", to="res://data/levels/ch5_phone_alley.tres", target="alley_ward", mode=0, style="hidden",
                             w=30, h=63, prompt=f"{{interact}} {zh}", requires="", locked="")
@@ -34,7 +34,7 @@ def register(kit, prompts):
 
 def register_alley(kit, prompts):
     """電話亭巷那一頭（第五章的關卡，tools/level/ch5_gray_route.py 呼叫）。"""
-    zh = "前往病房外櫃檯"
+    zh = "去病房外櫃檯"
     prompts[zh] = ("Go to the ward reception", "病棟の受付へ")
     kit.PORTALS[ALLEY_GLYPH] = dict(id="alley_ward", to="res://data/levels/ch6_ward_reception.tres", target="ward_alley", mode=0, style="hidden",
                                     w=30, h=63, prompt=f"{{interact}} {zh}", requires=COUNTER_DONE, locked="", hidden_until_open=True)

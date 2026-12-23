@@ -27,8 +27,8 @@ def install(source, dispatch, chapter):
     ), when=flag(COAT_KNOWN), mode="animated")
     source.quests.append(Quest(
         "ch5_basement_avoidance", "main", "繞過灰衣人，查看梯口的外套",
-        "下層可直接閃避，上層維修架可以跨過繩圈與圍堵。",
-        "從衣領辨認灰衣人，打開地下室的入口。", COAT_KNOWN,
-        (QuestStep("躲過搬運，等灰衣人走開再查看外套。", COAT_KNOWN, COAT),),
+        "走下面要閃開他，走上面的維修架可以從他頭上過去。",
+        "知道灰衣人是誰，打開地下室的門。", COAT_KNOWN,
+        (QuestStep("躲開灰衣人，等他走了再看外套。", COAT_KNOWN, COAT),),
         visible_flags=(LOCK,),
     ))

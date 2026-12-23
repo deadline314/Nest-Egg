@@ -22,7 +22,7 @@ CHAPTER = "ch6_unmooring"
 GROUND = 20
 WITNESS = "ch6_su_approach_confirmed"
 REQUEST = "ch5_ledger_broadcast_requested"
-LOCK_TEXT = "先到廣場喇叭和蘇確認維修路線。"
+LOCK_TEXT = "先用廣場的喇叭問蘇怎麼走。"
 # H19 屋頂（NE-567）：留線時控制室決定完就能上，轉接時要等雨巷的安全尾聲（tools/story/ch6_roof_story.py 推得）；檢修梯打完才從屋頂這一側打開。
 ROOF_GATE = "ch6_roof_ready"
 ROOF_LOCK = "控制室那通來電的事還沒處理完。"

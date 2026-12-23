@@ -158,9 +158,9 @@ def add_broadcast_result(source, dispatch):
     source.add(TALK, "6.07", steps=_queue_steps(), mode="animated", when=settled)
 
     source.quests.append(Quest(
-        "ch6_broadcast_result", "main", "核對播出結果",
-        "屋頂的事結束了。蘇在廣場的喇叭裡報這次播出的結果。",
-        "播出結果已確認。", SETTLED,
-        (QuestStep("回廣場聽蘇的公告。", SETTLED, INTERCOM),),
+        "ch6_broadcast_result", "main", "聽播出的結果",
+        "屋頂的事結束了。蘇會在廣場的喇叭報這次播出的結果。",
+        "知道播出去之後怎麼樣了。", SETTLED,
+        (QuestStep("回廣場聽蘇報結果。", SETTLED, INTERCOM),),
         visible_flags=(ROOF,), completion_requires_steps=True,
     ))

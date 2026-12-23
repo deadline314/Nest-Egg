@@ -21,26 +21,26 @@ const PAGE_NAMES := {"quests": ["任務", "クエスト", "Quests"], "region": [
 const PAGE_TIPS := {
 	"quests": ["查看任務步驟與釘選目標。", "手順を確認して目的を追跡できます。", "Review steps and track a quest."],
 	"region": ["查看目前區域及已探索的地點。", "現在地と探索済みの場所を確認します。", "View this area and explored locations."],
-	"world": ["查看區域之間的真實出入口連接。", "各エリアを結ぶ出入口を確認します。", "See how areas connect."],
+	"world": ["看每個區域怎麼相通。", "各エリアを結ぶ出入口を確認します。", "See how areas connect."],
 }
 const LEGEND := [
-	["player", ["你的位置", "現在地", "You are here"], ["主角目前在這裡。", "ここが現在地です。", "Your current position."]],
-	["goal", ["追蹤目標", "追跡中の目標", "Tracked goal"], ["前往這裡完成追蹤中的步驟。", "追跡中の目標はここです。", "Go here for the tracked step."]],
+	["player", ["你的位置", "現在地", "You are here"], ["你在這裡。", "ここが現在地です。", "Your current position."]],
+	["goal", ["追蹤目標", "追跡中の目標", "Tracked goal"], ["現在要去這裡。", "追跡中の目標はここです。", "Go here for the tracked step."]],
 	["exit", ["出入口", "出入口", "Exit"], ["從出入口前往其他區域。", "別のエリアに移動します。", "Leads to another area."]],
-	["checkpoint", ["復原點", "復帰地点", "Checkpoint"], ["實心表示在這裡備份過。", "塗りつぶしはバックアップ済み。", "A filled marker means you backed up here."]],
+	["checkpoint", ["復原點", "復帰地点", "Checkpoint"], ["實心的是你備份過的地方。", "塗りつぶしはバックアップ済み。", "A filled marker means you backed up here."]],
 	["shop", ["商店", "店", "Shop"], ["在商店查看補給與服務。", "物資やサービスを確認できます。", "Browse supplies and services."]],
-	["pickup", ["拾取點", "アイテム", "Pickup"], ["探索附近後可查看拾取地點。", "探索すると入手場所を確認できます。", "Explore nearby to reveal pickups."]],
-	["gate", ["閘門", "ゲート", "Gate"], ["選擇閘門圖示查看通行條件。", "アイコンを選ぶと通行条件を確認できます。", "Select a gate to see its requirement."]],
+	["pickup", ["拾取點", "アイテム", "Pickup"], ["走過附近，會標出撿得到的東西。", "探索すると入手場所を確認できます。", "Explore nearby to reveal pickups."]],
+	["gate", ["閘門", "ゲート", "Gate"], ["選一道閘門，看怎麼打開。", "アイコンを選ぶと通行条件を確認できます。", "Select a gate to see its requirement."]],
 ]
 const WORLD_LEGEND := [
 	["player", "▲", QuestMapCanvas.COLORS["player"], ["你的位置", "現在地", "You are here"]],
 	["goal", "◎", QuestMapCanvas.COLORS["goal"], ["追蹤目標", "追跡中の目標", "Tracked goal"]],
-	["open", "━", QuestMapCanvas.WORLD_OPEN, ["可通行", "通行可能", "Open"]],
-	["blocked", "┉", QuestMapCanvas.WORLD_BLOCKED, ["受阻", "通行不可", "Blocked"]],
-	["unknown", "…", QuestMapCanvas.WORLD_UNKNOWN, ["尚未確認", "未確認", "Unconfirmed"]],
+	["open", "━", QuestMapCanvas.WORLD_OPEN, ["過得去", "通行可能", "Open"]],
+	["blocked", "┉", QuestMapCanvas.WORLD_BLOCKED, ["過不去", "通行不可", "Blocked"]],
+	["unknown", "…", QuestMapCanvas.WORLD_UNKNOWN, ["還不知道", "未確認", "Unconfirmed"]],
 ]
 const SOURCE_MAP_COPY := {
-	"zh": {"center": "回到來源", "marker": "文件來源", "hint": "取得這份文件的地點。", "zoom": "放大來源周圍的地圖。"},
+	"zh": {"center": "回到來源", "marker": "文件來源", "hint": "你在這裡拿到這份文件。", "zoom": "放大那附近的地圖。"},
 	"ja": {"center": "入手先に戻る", "marker": "入手先", "hint": "この書類を入手した場所。", "zoom": "入手先の周辺を拡大。"},
 	"en": {"center": "Center source", "marker": "Document source", "hint": "Where this document was obtained.", "zoom": "Zoom in around the source."},
 }
@@ -334,8 +334,8 @@ func _build_quests() -> void:
 	columns.add_child(_build_detail_column())
 	var quests := catalog.list_for(chapter, _kind, _completed, GameState.world_flags)
 	if quests.is_empty():
-		var empty_text := _text(["目前沒有已完成的任務。", "完了したクエストはありません。", "You have no completed quests."]) if _completed \
-			else _text(["目前尚無可追蹤的任務。", "追跡できるクエストはありません。", "You have no quests to track."])
+		var empty_text := _text(["還沒有完成的任務。", "完了したクエストはありません。", "You have no completed quests."]) if _completed \
+			else _text(["現在沒有任務。", "追跡できるクエストはありません。", "You have no quests to track."])
 		_wrapped(_list, empty_text, Palette.UI_MUTED)
 		_wrapped(_details, _text(["開啟區域地圖，查看你走過的路與出入口。", "エリアマップで通った道や出入口を確認できます。", "Open the area map to see explored paths and exits."]))
 		_status.text = ""
@@ -537,7 +537,7 @@ func _select(id: String, focus_details := false) -> void:
 	_detail_scroll.scroll_vertical = 0
 	if status != "completed":
 		var pin_text := _text(["取消釘選", "追跡を解除", "Stop tracking"]) if pinned else _text(["釘選這項任務", "追跡する", "Track quest"])
-		var pin_tip := _text(["恢復自動追蹤任務。", "クエストの自動追跡に戻します。", "Use automatic quest tracking again."]) if pinned \
+		var pin_tip := _text(["改回自動追蹤任務。", "クエストの自動追跡に戻します。", "Use automatic quest tracking again."]) if pinned \
 			else _text(["讓目標列與方向箭頭追蹤這項任務。", "このクエストを目標表示に設定します。", "Show this quest and its direction in the HUD."])
 		var pin := UiKit.button(pin_text, _pin.bind(id), pin_tip)
 		pin.set_meta(&"nav_key", "action:pin")
@@ -660,13 +660,13 @@ func _build_map(map_zoom: float, pan_center: Vector2) -> void:
 		info.add_child(tools)
 		var zoom_hint: String = source_copy["zoom"] if showing_source else _text(["放大地圖中心。", "地図の中心を拡大します。", "Zoom in around the map center."])
 		var center_label: String = source_copy["center"] if showing_source else _text(["回到所在區域", "現在地に戻る", "Center on player"])
-		var center_hint: String = source_copy["hint"] if showing_source else _text(["顯示主角目前所在的區域。", "現在いるエリアを表示します。", "Show your current area."])
+		var center_hint: String = source_copy["hint"] if showing_source else _text(["回到你現在的區域。", "現在いるエリアを表示します。", "Show your current area."])
 		var controls := [
 			["zoom_in", _text(["放大", "拡大", "Zoom in"]), _zoom.bind(2.0), zoom_hint],
-			["zoom_out", _text(["縮小", "縮小", "Zoom out"]), _zoom.bind(0.5), _text(["縮小地圖以查看周圍。", "地図を縮小して周辺を表示します。", "Zoom out to see farther."])],
+			["zoom_out", _text(["縮小", "縮小", "Zoom out"]), _zoom.bind(0.5), _text(["縮小地圖，多看一點周圍。", "地図を縮小して周辺を表示します。", "Zoom out to see farther."])],
 			["center", center_label, _here, center_hint],
 			["pan", _text(["平移", "移動", "Pan"]), Callable(),
-				_text(["開啟後可平移地圖。", "オンにして地図を移動。", "Turn on to pan the map."])],
+				_text(["移動地圖，看別的地方。", "オンにして地図を移動。", "Turn on to pan the map."])],
 		]
 		for entry: Array in controls:
 			var tool := UiKit.button(entry[1], entry[2], entry[3])
@@ -743,7 +743,7 @@ func _build_map(map_zoom: float, pan_center: Vector2) -> void:
 		stats.text = _map_stats(world_mode)
 		_dim_unfound_legend())
 	frame.add_child(_canvas)
-	_status.text = "" if world_mode else _text(["未探索處只顯示外框。", "未探索の場所は輪郭だけ表示されます。", "Unexplored places show an outline."])
+	_status.text = "" if world_mode else _text(["還沒走過的地方只會畫外框。", "未探索の場所は輪郭だけ表示されます。", "Unexplored places show an outline."])
 	_canvas.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_canvas.queue_refresh()
 

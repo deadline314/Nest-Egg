@@ -27,11 +27,11 @@
   "ja": "三部屋の違いだけ先に記録して、今日は部屋を埋めません。",
   "en": "I will note the differences among the three for now and leave the room blank today."
  },
- "三間都是480,000，差在朝向、光照時間和安靜程度。": {
+ "三間都是480,000，差在朝哪邊、幾點有太陽、吵不吵。": {
   "ja": "三室とも480,000。違いは向き、日照時間、静けさだ。",
   "en": "All three cost 480,000. They differ in orientation, sunlight hours, and quietness."
  },
- "知道下一個週日要去哪裡。": {
+ "知道下個禮拜天要去哪裡。": {
   "ja": "次の日曜にどこへ行くかが分かる。",
   "en": "Where you're going next Sunday."
  },
@@ -111,11 +111,11 @@
   "ja": "待機廊下の待合台。書類の受け取り棚は左側です。",
   "en": "The waiting platform in the lift corridor. The document pickup slot is on the left."
  },
- "停下門禁工作架，扶守門人坐回櫃檯。": {
+ "讓門禁工作架停下來，扶守門人回櫃檯坐。": {
   "ja": "装置を止め、門番が受付に座るのを助ける。",
   "en": "Stop the rack. Seat the Gatekeeper at reception."
  },
- "停機處理報酬100信用點。": {
+ "100信用點。": {
   "ja": "ラックを停止する（報酬100クレジット）。",
   "en": "Shut down the rack for 100 credits."
  },
@@ -219,15 +219,15 @@
   "ja": "公開報表P17：同一バッチ100名、公開3名、8つの番号が転送扱い。写し保存済み。",
   "en": "Public report P17: 100 in the same batch, 3 public, 8 numbers marked transferred. Copy saved."
  },
- "公開報表把轉存的人排除了，要確認同一批人和他們的護理狀態。": {
+ "報表沒把轉走的人算進去。要查清楚是哪些人，現在怎麼樣了。": {
   "ja": "公開報告は転送された人を除外している。同じ組の人たちと、その看護の状態を確かめる。",
   "en": "The public report left out the people who were transferred. Confirm the same batch and their nursing status."
  },
- "光靠公開月報，找不到完整的帳。": {
+ "光看公開的月報，看不到整本帳。": {
   "ja": "公開の月報だけでは、帳簿の全体は見つからない。",
   "en": "The public report alone isn't enough to find the full accounts."
  },
- "公開核閱號Q17。": {
+ "拿到可以看公開資料的號碼Q17。": {
   "ja": "公開閲覧番号Q17。",
   "en": "Public review number Q17."
  },
@@ -251,11 +251,11 @@
   "ja": "中層診療所で月報17を調べる。",
   "en": "Audit Monthly Report 17 at the mezzanine clinic."
  },
- "到晴岸展示層投遞異議": {
+ "到晴岸展示層送異議": {
   "ja": "晴岸の展示フロアで異議を提出する。",
   "en": "Submit the objection on the Far Shore show floor."
  },
- "北棟帳房的原帳裡只有索引，月報十七的原表在夾層診所。": {
+ "帳房的原帳只寫了編號，月報十七的原表在夾層診所。": {
   "ja": "北棟の帳場の原簿には索引しかない。月報十七の元の表は中二階の診療所にある。",
   "en": "The original ledger in the north building only had an index. The original Report Seventeen is at the mezzanine clinic."
  },
@@ -271,7 +271,7 @@
   "ja": "受け取り棚は空になり、受付票はもうノートにしまってあります。",
   "en": "The pickup slot is empty. The receipt is already in my notes."
  },
- "取回執的路上看見老K走進葉的辦公室。": {
+ "去拿回執的路上，看到老K走進葉的辦公室。": {
   "ja": "受領票を取りに行く途中、老Kが葉の事務室に入るのを見かける。",
   "en": "On your way to get the receipt, you see Old K walk into Folio's office."
  },
@@ -347,7 +347,7 @@
   "ja": "鷺に、老Kがバックアップを渡していたと伝える。",
   "en": "Tell Egret that Old K handed over a backup."
  },
- "和老K吃完早飯，確認出門。": {
+ "跟老K吃完早飯再出門。": {
   "ja": "老Kと朝食を済ませ、出発を確認する。",
   "en": "Finish breakfast and tell Old K you're leaving."
  },
@@ -367,11 +367,11 @@
   "ja": "帳房への転送とは何か尋ねる。",
   "en": "Ask what the ledger office is."
  },
- "回家收好副本，確認下一個週日": {
+ "回家收好副本，問下個禮拜天的事": {
   "ja": "家に戻って写しをしまい、次の日曜を確認する。",
   "en": "Go home, put away the copy, and confirm next Sunday."
  },
- "回控制箱叫下貨梯車廂。": {
+ "回控制箱把貨梯叫下來。": {
   "ja": "制御盤で貨物エレベーターを呼び下ろす。",
   "en": "Call the freight lift down at the Control Box."
  },
@@ -379,7 +379,7 @@
   "ja": "質屋に戻って夕食にする。",
   "en": "Go back to the pawnshop for dinner."
  },
- "回當舖的廚房吃留飯。": {
+ "回當舖廚房吃老K留的飯。": {
   "ja": "質屋の台所で取っておいた食事を食べる。",
   "en": "Eat the saved meal in the pawnshop kitchen."
  },
@@ -387,59 +387,59 @@
   "ja": "名簿がまだない。扉のそばの閲覧棚にある。",
   "en": "The register is still missing. It's in the cabinet by the door."
  },
- "在候梯迴廊的取件格拿回執。": {
+ "到候梯迴廊的取件格拿回執。": {
   "ja": "リフト通路のロッカーで受領票を取る。",
   "en": "Get the receipt from the lift hall locker."
  },
- "在寄存櫃聽片頭，登記借出。": {
+ "到寄存櫃聽開頭，登記借出。": {
   "ja": "保管ロッカーで冒頭を聞き、貸出を登録する。",
   "en": "Hear the locker intro and register the loan."
  },
- "在工作廊核對護理輪班表。": {
+ "到工作廊看護理輪班表。": {
   "ja": "作業廊下で看護の交代表を照合する。",
   "en": "Check the nurses' shift roster in the corridor."
  },
- "在店內接鷺的通訊，確認下一個週日。": {
+ "在店裡接鷺的電話，約下個禮拜天。": {
   "ja": "店で鷺の連絡を受け、次の日曜を確認する。",
   "en": "Take Egret's call. Confirm next Sunday."
  },
- "在晴岸接待桌投遞異議回執。": {
+ "到晴岸接待桌，把異議交出去。": {
   "ja": "晴岸の受付台で異議受領票を提出する。",
   "en": "Take the objection receipt to Far Shore's desk."
  },
- "在泵室上橋轉排水輪，把水排到低線。": {
+ "到泵室上橋轉排水輪，把水排到低線。": {
   "ja": "上橋の排水輪で水位を下限線まで下げる。",
   "en": "Drain to the low mark at the upper bridge wheel."
  },
- "在泵室配電盤關掉浸水支路，接通主路。": {
+ "到泵室配電盤關掉泡水的線路，接通主線路。": {
   "ja": "ポンプ室で浸水回路を切り、主回路をつなぐ。",
   "en": "Cut the flooded line. Restore the main circuit."
  },
- "在等候臺看清手背上那一行。": {
+ "在等候臺看清楚手背上那一行。": {
   "ja": "待機台で、手の甲のその一行をはっきり見る。",
   "en": "Read the line on Folio's hand at the bench."
  },
- "在等候臺看葉手背上的習慣。": {
+ "在等候臺看葉在手背上寫什麼。": {
   "ja": "待機台で、葉が手の甲に書く癖を見る。",
   "en": "Watch Folio's hand at the waiting bench."
  },
- "在診所櫃檯出示月報十七的索引。": {
+ "到診所櫃檯，給芷姐看月報十七的編號。": {
   "ja": "診療所の受付で月報17の索引を提示する。",
   "en": "Show the Monthly Report 17 index at intake."
  },
- "在門禁大廳掃夾層證。": {
+ "到門禁大廳掃夾層證。": {
   "ja": "入室ホールで中層証をスキャンする。",
   "en": "Scan your mezzanine pass in the access hall."
  },
- "在門邊閱覽櫃查追蹤名冊。": {
+ "到門邊的閱覽櫃查追蹤名冊。": {
   "ja": "入口脇の閲覧棚で追跡名簿を調べる。",
   "en": "Check the roster in the reading cabinet."
  },
- "在閱覽桌儲存公開報表。": {
+ "到閱覽桌存下公開報表。": {
   "ja": "閲覧机で公開報告表を保存する。",
   "en": "Save the public report at the reading desk."
  },
- "在閱覽桌確認三處核對，提出異議。": {
+ "回閱覽桌對完三份資料，提出異議。": {
   "ja": "閲覧机で3件を照合し、異議を申し立てる。",
   "en": "Check all three records and file an objection."
  },
@@ -479,7 +479,7 @@
   "ja": "見つかることはない。聞き終えたら自分で記録を残す。",
   "en": "They won't spot you. Once you've heard it, you have to save the record yourself."
  },
- "寄存櫃裡有一卷家屬尋人錄音，片頭同意公開。": {
+ "寄存櫃裡有一卷錄音，是家屬在找人，開頭說可以公開。": {
   "ja": "保管ロッカーに家族の尋ね人の録音があり、冒頭で公開に同意している。",
   "en": "The storage locker holds a family's missing-person Recording whose intro consents to release."
  },
@@ -659,15 +659,15 @@
   "ja": "老Kが事務廊下で何をしているか確かめる。",
   "en": "Find out what Old K is doing in the office corridor."
  },
- "查看廣場的貨梯控制箱。": {
+ "看廣場的貨梯控制箱。": {
   "ja": "広場の貨物エレベーターの制御盤を確認する。",
   "en": "Inspect the plaza freight lift's Control Box."
  },
- "核對三份公開資料": {
+ "把三份公開資料對一遍": {
   "ja": "公開資料3件を照合する。",
   "en": "Cross-check the three public documents."
  },
- "提出異議的報酬180信用點。": {
+ "180信用點。": {
   "ja": "異議を出した報酬は180クレジット。",
   "en": "180 credits for filing the objection."
  },
@@ -675,7 +675,7 @@
   "ja": "異議審査の報酬は180クレジット。診療所の公開監査口座から支払われ、三つの証拠が確認されてから精算されます。",
   "en": "Objection review pays 180 credits from the clinic audit fund once all three records are confirmed."
  },
- "比較樣品房的窗": {
+ "看樣品房的窗戶": {
   "ja": "モデルルームの窓を比べる。",
   "en": "Compare the windows in the show flat."
  },
@@ -747,7 +747,7 @@
   "ja": "異議受領票：三点の照合は一致。公開の3%と追跡の11%が一致せず、原発行元に回答を求めました。",
   "en": "Objection receipt: all three checks agree. The public 3% and tracked 11% don't match, and the original publisher has been asked to reply."
  },
- "異議送達風控接待。": {
+ "風控接待收下異議。": {
   "ja": "異議をリスク管理の受付に届ける。",
   "en": "Deliver the objection to Risk Control reception."
  },
@@ -779,11 +779,11 @@
   "ja": "葉が手の甲に残した一行をよく見る。",
   "en": "Read the line Folio left on her hand."
  },
- "看過至少一扇展示窗，向林小姐確認看完。": {
+ "看一扇樣品房的窗，再跟林小姐說看完了。": {
   "ja": "展示を1つ見て、林さんに終了を伝える。",
   "en": "See an exhibit. Tell Ms. Lin you're done."
  },
- "知道他今天上來的原因。": {
+ "知道他今天上來做什麼。": {
   "ja": "彼が今日上に来た理由を知る。",
   "en": "Learn why he came up here today."
  },
@@ -807,7 +807,7 @@
   "ja": "三段目の引き出しの録音テープの箱にはこうあります：阿翰（アハン）の録音、寄託。家族の人探し用録音。冒頭は再生可、持ち出しには登録が必要。",
   "en": "The tape box in the third drawer reads: Ahan's Recording, deposited. Family search. The intro can be played. Taking it out requires registration."
  },
- "借閱第三個抽屜的錄音": {
+ "借第三個抽屜的錄音": {
   "ja": "三段目の引き出しから録音を借りる",
   "en": "Borrow the third drawer's recording."
  },
@@ -847,7 +847,7 @@
   "ja": "聴き終えたら、借りるかどうか決められます。",
   "en": "After listening, you can decide whether to borrow it."
  },
- "聽完門縫裡的談話，記進筆記。": {
+ "聽完門裡的人講話，記進筆記。": {
   "ja": "扉越しの話を最後まで聞いて記録する。",
   "en": "Hear the talk through the door and note it."
  },
@@ -859,7 +859,7 @@
   "ja": "葉",
   "en": "Folio"
  },
- "葉在談話前先在手背補了一行字。": {
+ "葉講話以前，先在手背上寫了一行字。": {
   "ja": "葉は話す前に、手の甲に一行書き足していた。",
   "en": "Before the talk, Folio added a line on the back of her hand."
  },
@@ -871,7 +871,7 @@
   "ja": "葉の手の甲に一行：「彼は阿翰（アハン）。あなたは彼を愛している。」",
   "en": "Folio's hand bore one line: 'His name is Ahan. You love him.'"
  },
- "解除診所門禁裝置": {
+ "讓診所的門禁停下來": {
   "ja": "診療所の入室制御装置を解除する。",
   "en": "Disable the clinic's access control unit."
  },
@@ -895,7 +895,7 @@
   "ja": "ご来店ありがとうございました、またお越しください。",
   "en": "Thank you for visiting, and please come again."
  },
- "證件是有效的，舊的門禁工作架還是不放行。": {
+ "證件沒有問題，可是舊的門禁工作架就是不放人過去。": {
   "ja": "証明書は有効なのに、古い門の作業架はまだ通してくれない。",
   "en": "The pass is valid, but the old gate frame still won't let you through."
  },
@@ -955,7 +955,7 @@
   "ja": "配電盤の前はまだ水の中だ。先に上橋で排水してから来て。",
   "en": "Water still covers the area in front of the switchboard. Drain it from the upper bridge first, then come back."
  },
- "量過一扇窗後，向林小姐記下房間提案。": {
+ "量一扇窗，再跟林小姐說你想要哪一間。": {
   "ja": "窓を1枚測り、林さんに間取り案を出す。",
   "en": "File your measured room plan with Ms. Lin."
  },
@@ -999,7 +999,7 @@
   "ja": "末尾の注記：ほかに八つの番号が転送扱いで、看護人数には数えられていません。",
   "en": "Footer note: eight more numbers are marked transferred, not counted in nursing headcount."
  },
- "風控接待在玻璃邊緣的展示層旁邊。": {
+ "風控接待在玻璃邊緣，展示層旁邊。": {
   "ja": "リスク管理の受付は、ガラスの縁の展示フロアの脇にいる。",
   "en": "Risk Control reception is beside the show floor at the glass edge."
  },
@@ -1087,7 +1087,7 @@
   "ja": "40クレジット。",
   "en": "40 credits."
  },
- "在泵室的上橋找到識別證。": {
+ "到泵室上橋找識別證。": {
   "ja": "ポンプ室の上の橋で身分証を見つける。",
   "en": "Find the ID badge on the pump room's upper bridge."
  },
@@ -1967,7 +1967,7 @@
   "ja": "早番の職員がまだ来ず、芷さんは一人で手が離せない。厨房は報告書のとおり、お粥を三人分しか寄こさなかった。",
   "en": "The morning aide hasn't shown up and Sister Zhi can't leave the desk. The kitchen went by the report and sent three portions of porridge."
  },
- "異議回執與180信用點。": {
+ "異議回執和180信用點。": {
   "ja": "異議の受領書と180クレジット。",
   "en": "The objection receipt and 180 credits."
  },

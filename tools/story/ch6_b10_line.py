@@ -97,6 +97,6 @@ def add_b10_line(source, dispatch) -> None:
 
     source.quests.append(Quest(
         "ch6_b10_register", "side", "廣播站外的電話亭",
-        "廣播站外的電話亭接上了港區線路。", "廣播站外的電話亭登記好了。", REGISTERED,
-        (QuestStep("經過廣播站時，到 B10 試話並登記。", REGISTERED, PHONE),),
+        "廣播站外的電話亭有訊號了。", "死了以後，會在廣播站外的電話亭醒來。", REGISTERED,
+        (QuestStep("到廣播站外的 B10 電話亭試話、登記。", REGISTERED, PHONE),),
         visible_flags=(CONNECTED,), completion_requires_steps=True))

@@ -209,8 +209,8 @@ def add_pawnshop_return(source, dispatch):
     )
     source.quests.append(Quest(
         "ch4_homecoming", "main", "把原帳帶回當舖",
-        "工廠原帳留下了一筆遮住簽名的紀錄。",
-        "老K已知道凜把原帳帶了回來。", HEARD,
-        (QuestStep("在當舖把原帳交代給老K。", HEARD, "old_k"),),
+        "工廠的原帳上，有一個簽名被遮住了。",
+        "老K知道凜把原帳帶回來了。", HEARD,
+        (QuestStep("回當舖，把原帳的事跟老K說。", HEARD, "old_k"),),
         visible_flags=(ROOF_HEARD,),
     ))

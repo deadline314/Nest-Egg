@@ -45,7 +45,7 @@ func _write() -> void:
 	_check_goals("completed", "completed")
 	_check_home_quests("active", "hidden")
 	await _check_exit(&"pawnshop_plaza", PLAZA, "出門回港區廣場")
-	await _check_exit(&"pawnshop_back", ALLEY, "前往當舖後巷")
+	await _check_exit(&"pawnshop_back", ALLEY, "去當舖後巷")
 	if not await _portal(&"pawnshop_back", ALLEY):
 		return
 	await _check_door(&"alley_pawnshop", true)

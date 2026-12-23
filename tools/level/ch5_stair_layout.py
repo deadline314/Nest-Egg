@@ -15,7 +15,7 @@ def configure(kit, npc_prompts, portal_prompts, lock_text):
         TO_ARCHIVE: dict(id="stair_basement", to="res://data/levels/ch5_basement_archive.tres",
                          target="basement_stair", mode=0, style="door", w=28, h=64,
                          prompt="{interact} 下樓進地下室", requires=COAT_KNOWN,
-                         locked="先查看灰衣人留下的外套。"),
+                         locked="先看灰衣人留下的外套。"),
         TO_STAIR: dict(id="basement_stair", to="res://data/levels/ch5_basement_stair.tres",
                        target="stair_basement", mode=0, style="door", w=28, h=64,
                        prompt="{interact} 上樓回梯口"),
@@ -25,7 +25,7 @@ def configure(kit, npc_prompts, portal_prompts, lock_text):
         "下樓進地下室": ("Descend into the basement", "地下室へ下りる"),
         "上樓回梯口": ("Go back up to the stairwell", "階段口へ戻る"),
     })
-    lock_text["先查看灰衣人留下的外套。"] = ("Examine the coat left by the person in gray.", "灰色のコートの人物が残した服を調べよう。")
+    lock_text["先看灰衣人留下的外套。"] = ("Examine the coat left by the person in gray.", "灰色のコートの人物が残した服を調べよう。")
     kit.NPCS[f"ch5_{COAT}"] = dict(name="灰外套", speaker="label", rig="", loop="", facing=1, kind=1,
                                     prompt="{interact} 翻看外套衣領", talks=[("ch5_dispatch_bian_coat", 0)])
     kit.RES[COAT_GLYPH] = f"res://data/npcs/ch5_{COAT}.tres"

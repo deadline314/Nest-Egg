@@ -22,7 +22,7 @@ style = "door"
 [sub_resource type="Resource" id="Resource_1"]
 script = ExtResource("2_portal_data")
 id = &"edge_homes"
-locked_text = "住宅內區需要正式參觀證，今天只開展示接待。"
+locked_text = "進住宅內區要正式參觀證，今天只能看展示接待。"
 localized_locked_text = Dictionary[String, String]({"en": "You need a visitor pass for the residential wing. Only reception is open today.", "ja": "住宅区画には見学証が必要です。今日は展示受付のみ開いています。"})
 prompt = "{interact} 住宅內區"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Residential wing", "ja": "{interact} 住宅の内部区画"})

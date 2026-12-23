@@ -7,11 +7,11 @@
   "ja": "……おかえり。",
   "en": "...Welcome back."
  },
- "上屋頂找鷺，聽完回程安排。": {
+ "上屋頂找鷺，聽她講完怎麼回來。": {
   "ja": "屋上で鷺を探し、帰りの段取りを聞こう。",
   "en": "Go up to the roof, find Egret, and hear the return plan."
  },
- "上屋頂聽鷺的完整簡報": {
+ "上屋頂聽鷺講工作的事": {
   "ja": "屋上へ行き、鷺の説明を最後まで聞く",
   "en": "Go up to the roof and hear Egret's full briefing"
  },
@@ -59,11 +59,11 @@
   "ja": "閲覧用の要約を保存する。",
   "en": "Keep the readable summary."
  },
- "收好回執，800 報酬明早再算。": {
+ "回執要收好，800 的報酬明天早上再算。": {
   "ja": "受領証を持っておく。報酬800は明朝精算。",
   "en": "Keep the receipt. The 800 is settled tomorrow morning."
  },
- "存下批號 M17 那筆市場帳的摘要": {
+ "把批號 M17 那筆帳留一份摘要": {
   "ja": "バッチM17の市場の記録の要約を残す",
   "en": "Save a summary of the market entry, batch M17"
  },
@@ -91,7 +91,7 @@
   "ja": "今日はここまでにする。やることがあるんだ。",
   "en": "That's enough for now. I have things to do."
  },
- "先聽簡報，之後可選擇追問。": {
+ "先聽鷺講完工作的事，之後再問。": {
   "ja": "まず説明を聞こう。あとから追加で質問することもできる。",
   "en": "Hear the briefing first. You can ask follow-up questions later."
  },
@@ -123,7 +123,7 @@
   "ja": "録音の声は本人なのかと、もう一度聞く。",
   "en": "Ask again whether the voice on the recording is him."
  },
- "再問一次錄音是不是他，或先不問": {
+ "決定要不要再問一次錄音是不是他": {
   "ja": "録音が彼なのかもう一度聞く。あるいは今は聞かない",
   "en": "Ask again whether the recording is him, or leave it for now"
  },
@@ -147,7 +147,7 @@
   "ja": "原盤を受領しました。検収受領書をお取りください。",
   "en": "Original disk received. Please collect your acceptance receipt."
  },
- "取下搬貨台上的試貨工具": {
+ "拿搬貨台上的試貨工具": {
   "ja": "搬入台の試用道具を取る",
   "en": "Take the test gear off the loading platform"
  },
@@ -159,7 +159,7 @@
   "ja": "受領証と電子の控えを受け取る。お金は明日。",
   "en": "Take the receipt and the electronic copy. The money comes tomorrow."
  },
- "拿到後送去復原館外的交接櫃驗收。": {
+ "拿到以後，送去復原館外的交接櫃。": {
   "ja": "手に入れたら、復元館の外の受け渡しロッカーで検収を受ける。",
   "en": "Once you have it, take it to the drop locker outside the Restoration Hall for inspection."
  },
@@ -195,11 +195,11 @@
   "ja": "灯に、なぜ電話ボックスの録音に似ているのか聞く",
   "en": "Ask Wick why he sounds like the phone booth recording"
  },
- "問鷺為什麼留著週日": {
+ "問鷺禮拜天要做什麼": {
   "ja": "鷺に、なぜ日曜を空けているのか聞く",
   "en": "Ask Egret why she keeps Sundays open"
  },
- "回保險箱取盤；已交盤可在櫃子補印回執。": {
+ "回保險箱拿盤。盤已經交了，可以到櫃子補印回執。": {
   "ja": "金庫に戻ってディスクを取る。すでに引き渡し済みなら、ロッカーで受領証を再発行できる。",
   "en": "Go back to the safe and get the disc. If it's already handed over, you can reprint the receipt at the locker."
  },
@@ -219,11 +219,11 @@
   "ja": "受領証は手元にある。要約はあとで戻って残せる。",
   "en": "You keep the receipt. You can come back to save the summary."
  },
- "回廚房吃老K這次免收的晚飯": {
+ "回廚房吃老K留的晚飯": {
   "ja": "台所に戻り、老Kのおごりの夕飯を食べる。",
   "en": "Have dinner in the kitchen. Old K's treat."
  },
- "回櫃台，聽老K說明復原服務": {
+ "回櫃台，聽老K講復原的事": {
   "ja": "カウンターで老Kに復元の説明を聞く。",
   "en": "Ask Old K about restoration at the counter."
  },
@@ -231,11 +231,11 @@
   "ja": "質屋に戻り、受領証をしまっておく",
   "en": "Return to the pawnshop and put the receipt away safely"
  },
- "在安全電話亭聽錄音，不需要再死一次。": {
+ "到電話亭聽錄音，不用再死一次。": {
   "ja": "安全な電話ボックスで録音を聞こう。もう一度死ぬ必要はない。",
   "en": "Listen to the recording at a safe phone booth. You don't need to die again."
  },
- "在屋頂問鷺今晚與週日的事": {
+ "在屋頂問鷺今晚跟禮拜天的事": {
   "ja": "屋上で鷺に今夜と日曜のことを聞く",
   "en": "On the roof, ask Egret about tonight and Sunday"
  },
@@ -251,11 +251,11 @@
   "ja": "今日どうやって死んだか、聞かないの？",
   "en": "Aren't you going to ask how I died today?"
  },
- "第一章結束，明早對回執。": {
+ "第一章結束，明天早上拿回執領錢。": {
   "ja": "第一章終了。明朝、受領証を確認する。",
   "en": "End of chapter one. Check the receipt tomorrow morning."
  },
- "阿梨告訴你之後，把住處和敲門暗號記進本子。": {
+ "知道阿梨住哪裡，還有怎麼敲門。": {
   "ja": "梨に教えてもらったら、住まいとノックの合図を手帳に書く。",
   "en": "Once Pear tells you, write her address and knock code in your notebook."
  },
@@ -263,7 +263,7 @@
   "ja": "湯呑みをどけて布の切れ端をしまう。お茶はそのまま。",
   "en": "Move the cup aside and take the corner of cloth. The tea stays where it is."
  },
- "打開水閘，確認浮橋還在": {
+ "打開水閘，看浮橋還在不在": {
   "ja": "水門を開けて、浮き橋が残っているか確かめる",
   "en": "Open the floodgate and check the floating bridge stays put"
  },
@@ -279,7 +279,7 @@
   "ja": "序章　雨の中の灯",
   "en": "Prologue: The Lamp in the Rain"
  },
- "從交接櫃取出驗收回執": {
+ "從交接櫃拿驗收回執": {
   "ja": "引き渡しロッカーから検収の受領証を取り出す",
   "en": "Take the receipt from the handover locker."
  },
@@ -347,7 +347,7 @@
   "ja": "布の端をしまう。",
   "en": "Put the cloth corner away."
  },
- "四張標籤都記下了，東西仍留在當舖。": {
+ "四張標籤都記下來了，東西還留在當舖。": {
   "ja": "四枚の札を書き留めた。品物は質屋に残る。",
   "en": "All four tags are noted. The items stay in the pawnshop."
  },
@@ -403,7 +403,7 @@
   "ja": "スープと酒、両方もらう。合計200。",
   "en": "I'll take the soup and the wine. 200 total."
  },
- "練過基本動作，這趟沒有報酬。": {
+ "把基本動作練過一遍，這次沒有報酬。": {
   "ja": "基本動作を練習した。今回は報酬なし。",
   "en": "Basic moves practiced. No pay this time."
  },
@@ -507,15 +507,15 @@
   "ja": "梨との会話が終わると、梨は仕事を上がる準備をする。",
   "en": "After talking with Pear, she gets ready to end her shift."
  },
- "聽她把話說完，記下她的住址": {
+ "聽她把話說完，記下她住哪裡": {
   "ja": "話を最後まで聞いて、住所を書き留める",
   "en": "Hear her out and write down her address"
  },
- "報酬等驗收後再對。": {
+ "交了貨才有報酬。": {
   "ja": "報酬は検収後に精算する。",
   "en": "Pay is settled after the delivery is checked."
  },
- "聽完電話亭的錄音再問燈": {
+ "聽過電話亭的錄音，去問燈": {
   "ja": "電話ボックスの録音を聞いてから灯に聞く",
   "en": "Listen to the phone booth recording, then ask Wick"
  },
@@ -523,7 +523,7 @@
   "ja": "渡し賃。戻ってこられなかった人が川を渡るために残しておくもの。",
   "en": "The Fare. Kept for those who never came back, to pay their way across the river."
  },
- "記下她週日不接案。": {
+ "知道她禮拜天不工作。": {
   "ja": "日曜は依頼を受けないと記録する。",
   "en": "Note that she takes no jobs on Sundays."
  },
@@ -531,7 +531,7 @@
   "ja": "戻って飯を食うのを忘れるなよ。",
   "en": "Don't forget to come back and eat."
  },
- "試地上的衝刺訓練線": {
+ "衝刺穿過地上的訓練線": {
   "ja": "地面のダッシュ訓練ラインを試す",
   "en": "Test the dash training line on the ground"
  },
@@ -539,15 +539,15 @@
   "ja": "器材を試して、店に戻って夕飯",
   "en": "Finish testing the gear, go back for dinner"
  },
- "試橡膠靶的近戰手感": {
+ "用近戰打橡膠靶": {
   "ja": "ゴムの的で近接の手応えを試す",
   "en": "Test melee feel on the rubber target"
  },
- "試訓練器的正面防禦": {
+ "擋下訓練器的攻擊": {
   "ja": "訓練器で正面からの防御を試す",
   "en": "Test front-on defense on the trainer"
  },
- "試訓練槍的落點": {
+ "試試看訓練槍打得準不準": {
   "ja": "訓練銃の着弾点を試す",
   "en": "Test the training rifle's point of impact"
  },
@@ -583,7 +583,7 @@
   "ja": "レインコートの札を読む",
   "en": "Read the raincoat's tag"
  },
- "貨架上有沒賣出的舊物，老K還記得它們在等誰。": {
+ "貨架上有些東西一直沒賣，老K還記得是誰的。": {
   "ja": "棚には売れずに残った古物がある。老Kは、それぞれが誰を待っているのかまだ覚えている。",
   "en": "Unsold old goods sit on the shelves. Old K still remembers who each one is waiting for."
  },
@@ -591,11 +591,11 @@
   "ja": "資料ディスクを受領しました。バッジと委託番号が一致しています。検収受領書を作成しました。",
   "en": "Data disk received. Badge and commission number match. Acceptance receipt issued."
  },
- "走上層回程，到館外櫃確認交盤": {
+ "走上層回去，把盤交給館外的交接櫃": {
   "ja": "上層を戻り、館外のロッカーで引き渡す。",
   "en": "Use the high route. Hand off at the hall locker."
  },
- "跟老K收尾，從旁邊的門回店裡": {
+ "跟老K說一聲，從旁邊的門回店裡": {
   "ja": "老Kと話をまとめ、脇のドアから店内へ戻る",
   "en": "Finish with Old K. Return by the side door."
  },
@@ -623,7 +623,7 @@
   "ja": "進行状況を保存しました。このバージョンは第一章の終わりまでを収録しており、第二章はまだ含まれていません。",
   "en": "Progress saved. This build covers through the end of Chapter 1. Chapter 2 is not included yet."
  },
- "進復原館，和吧臺的阿梨說話": {
+ "進復原館，到吧台找阿梨": {
   "ja": "復元館に入り、カウンターの梨と話す",
   "en": "Talk to Pear at the restoration hall bar."
  },
@@ -639,11 +639,11 @@
   "ja": "まだ払っても、借用書を書いても、おごりを受けてもいない。選び直せる。",
   "en": "You haven't paid, signed an IOU, or accepted the treat yet. You can choose again."
  },
- "還沒有取到實體資料盤。": {
+ "還沒拿到資料盤。": {
   "ja": "まだ実物の資料ディスクを受け取っていない。",
   "en": "You haven't retrieved the physical data disc yet."
  },
- "還沒有實際聽過亭子錄音。": {
+ "還沒聽過電話亭的錄音。": {
   "ja": "電話ボックスの録音をまだ実際に聞いていない。",
   "en": "You haven't actually listened to the phone booth recording yet."
  },
@@ -687,7 +687,7 @@
   "ja": "鷺",
   "en": "Egret"
  },
- "從倉庫上層出口走，就會到復原館外。櫃子收了盤會吐回執，明早拿它對錢。": {
+ "從倉庫上層的出口走，就會到復原館外。櫃子收了盤會給你回執，明天早上拿它領錢。": {
   "ja": "倉庫の上の出口から出れば復元館の外に出る。ロッカーはディスクを受け取ると受領証を出す。明日の朝、それで精算する。",
   "en": "The warehouse's upper exit leads out by the Restoration Hall. The locker gives a receipt for the disk, and you settle the money with it tomorrow morning."
  },
@@ -775,7 +775,7 @@
   "ja": "横の鉄板にチョークで書いてある。「灰色の猫が夜明けに一度来る。追い払わないこと。スープにネギは入れない」",
   "en": "Chalked on the tin beside it: The grey cat comes once at dawn. Don't chase it off, and no scallions in the broth."
  },
- "這趟的報酬能讓晴岸那頁再多記一筆。資料盤在倉庫保險箱裡，市集今晚封路，燈會帶你走碼頭。": {
+ "賺到這筆，離晴岸的房子又近一點。資料盤在倉庫的保險箱裡。市集今晚封路，燈會帶你走碼頭。": {
   "ja": "この仕事の報酬で、晴岸のページにまた一行書き足せる。データディスクは倉庫の金庫の中。今夜はマーケットが封鎖されているので、灯が波止場の道を案内する。",
   "en": "This job's pay means one more line on the Far Shore page. The data disk is in the warehouse safe. The market is closed off tonight, so Wick will guide you along the docks."
  },
@@ -1959,11 +1959,11 @@
   "ja": "ディスクは渡した。仕事を終えた梨が、一緒に麺を食べようと誘っている。",
   "en": "The disk is delivered. Pear is off work and wants to share her noodles."
  },
- "留不留下，都可以回家。": {
+ "要留下來還是先回家都可以。": {
   "ja": "残っても残らなくても、家に帰れる。",
   "en": "Stay or not, you can go home afterward."
  },
- "還沒決定要不要留下。": {
+ "還沒決定要不要留下來。": {
   "ja": "残るかどうか、まだ決めていない。",
   "en": "You haven't decided whether to stay."
  },
@@ -1971,7 +1971,7 @@
   "ja": "屋台で梨に話しかける。お金が足りなければつけにできる。",
   "en": "Talk to Pear at the noodle stall. If you're short on money, you can owe her."
  },
- "到麵攤決定要不要留下": {
+ "到麵攤，決定要不要留下來": {
   "ja": "屋台で残るかどうかを決める",
   "en": "Decide at the noodle stall whether to stay"
  },
@@ -1995,11 +1995,11 @@
   "ja": "電話ボックスの録音は、イヤホンの灯の声によく似ている。",
   "en": "The recording in the phone booth sounds a lot like Wick."
  },
- "燈的反應，記在本子裡。": {
+ "把燈的反應記在本子裡。": {
   "ja": "灯の反応を手帳に書き留める。",
   "en": "Wick's reaction, noted in the notebook."
  },
- "阿梨下班了，外面那攤留了一碗麵給她。": {
+ "阿梨下班了，麵攤留了一碗麵給她。": {
   "ja": "梨は仕事上がり。外の屋台が麺を一杯取っておいてくれている。",
   "en": "Pear is off work. The stall outside saved her a bowl of noodles."
  },

@@ -83,9 +83,9 @@ def add_lamp_bed(source, dispatch) -> None:
     dispatch[CAREGIVER] = ["ch6_t_bed_caregiver_moved", "ch6_t_bed_caregiver", "ch6_t_bed_caregiver_waiting", "ch6_t_bed_caregiver_kept"]
 
     source.quests.append(Quest(
-        "ch6_lamp_bed_ask", "side", "燈母親的病床", "廣播之後，燈還沒說他母親今晚睡在哪裡。", "知道燈的母親今晚睡在哪裡。", ASKED,
-        (QuestStep("先問燈母親今晚住哪裡。", ASKED, PHONE),), visible_flags=(COUNTER_DONE,), completion_requires_steps=True))
+        "ch6_lamp_bed_ask", "side", "燈的媽媽今晚睡哪裡", "播完以後，燈一直沒說媽媽今晚睡哪裡。", "知道燈的媽媽今晚睡哪裡。", ASKED,
+        (QuestStep("問燈，他媽媽今晚睡哪裡。", ASKED, PHONE),), visible_flags=(COUNTER_DONE,), completion_requires_steps=True))
     source.quests.append(Quest(
-        "ch6_lamp_bed_find", "side", "找一處能過夜的床", "天穹把燈母親的床位收回去了。", "知道哪裡有床，也知道要多少錢。", FOUND,
-        (QuestStep("問當班照護者怎麼照顧燈的母親。", AGREED, CAREGIVER), QuestStep("用病房門口的電話問灰道安養處。", FOUND, PHONE)),
+        "ch6_lamp_bed_find", "side", "找一張今晚能睡的床", "天穹把燈的媽媽的床位收回去了。", "知道哪裡有床，也知道要多少錢。", FOUND,
+        (QuestStep("問當班照護者，燈的媽媽要怎麼照顧。", AGREED, CAREGIVER), QuestStep("用病房門口的電話，打去問灰道安養處。", FOUND, PHONE)),
         visible_flags=(ASKED, RELAYED), completion_requires_steps=True))

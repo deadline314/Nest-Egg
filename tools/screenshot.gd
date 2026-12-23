@@ -2894,7 +2894,7 @@ func _run_fonts() -> void:
 	await _wait(1.0)
 	# 任務列：最容易剩一兩個字換行的兩句目標。
 	var row_top := 110.0
-	for id: String in ["聽老K說需要什麼，再到浴室幫他。", "回櫃台確認老K安全，陪他坐一會兒。"]:
+	for id: String in ["聽老K說需要什麼，再到浴室幫他。", "回櫃台看老K坐好了沒，陪他坐一會兒。"]:
 		var row := QuestGuidance.ObjectiveRow.new()
 		row.theme = UiKit.theme()
 		row.custom_minimum_size = Vector2(QuestGuidance.TRACKER_WIDTH, 0)

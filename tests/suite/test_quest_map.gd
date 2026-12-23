@@ -1296,7 +1296,7 @@ func _test_map_recenter(screen: QuestMapScreen) -> void:
 		var owner := screen.get_viewport().gui_get_focus_owner() as Button
 		check(screen._map_path == PAWN and is_equal_approx(screen._canvas.zoom, fitted), "recenter restores the player area and its fitted zoom from %s" % area)
 		check(owner != null and owner.text == "回到所在區域", "recenter preserves the activated control's focus from %s" % area)
-		check(owner != null and screen._status.text == "顯示主角目前所在的區域。", "recenter preserves the activated control's hint from %s" % area)
+		check(owner != null and screen._status.text == "回到你現在的區域。", "recenter preserves the activated control's hint from %s" % area)
 		screen.go_back()
 		await frames(3)
 
@@ -1391,7 +1391,7 @@ func _test_remote_gates(screen: QuestMapScreen) -> void:
 	screen._build()
 	await _ui_frames(4)
 	button = _find_map_marker(screen._canvas, marker_key)
-	check(button != null and button.text == QuestMapCanvas.SYMBOLS["exit"] and button.tooltip_text == "這道閘門目前可以通行。",
+	check(button != null and button.text == QuestMapCanvas.SYMBOLS["exit"] and button.tooltip_text == "這道閘門現在過得去。",
 		"an opened flood gate stays open on the remote warehouse map")
 	GameState.area_states["ch1_warehouse"]["world"] = "invalid-world-snapshot"
 	screen._build()

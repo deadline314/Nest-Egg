@@ -33,7 +33,7 @@
  "prompts": {
   "push": {"zh": "{interact} 推車", "en": "{interact} Push the cart", "ja": "{interact} 台車を押す"},
   "give": {"zh": "{interact} 舀一勺", "en": "{interact} Give a ladle", "ja": "{interact} 一杯よそう"},
-  "back": {"zh": "{interact} 勻一勺回來", "en": "{interact} Take a ladle back", "ja": "{interact} 一杯戻してもらう"},
+  "back": {"zh": "{interact} 拿一勺回來", "en": "{interact} Take a ladle back", "ja": "{interact} 一杯戻してもらう"},
   "scrape": {"zh": "{interact} 刮鍋底", "en": "{interact} Scrape the pot", "ja": "{interact} 鍋の底をさらう"}
  }
 }

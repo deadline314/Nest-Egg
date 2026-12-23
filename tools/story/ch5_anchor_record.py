@@ -106,9 +106,9 @@ def install(source, dispatch, chapter):
     _chair(source, dispatch)
     _notebook(source, dispatch)
     source.quests.append(Quest(
-        "ch5_anchor_chair_record", "main", "到地下室核對錨椅登記",
-        "必安的衣領留著收件章。地下室有搬運回單和同批次的座椅記錄。",
-        "把第十七批次的座椅登記抄進帳冊。", ANCHOR_CONFIRMED,
-        (QuestStep("到地下室的錨椅旁核對第十七批次。", ANCHOR_CONFIRMED, "anchor_chair"),),
+        "ch5_anchor_chair_record", "main", "到地下室看錨椅的登記",
+        "必安的衣領上有收件章。地下室有搬運單，還有同一批椅子的紀錄。",
+        "把第十七批的登記抄進帳冊。", ANCHOR_CONFIRMED,
+        (QuestStep("到地下室看錨椅上的第十七批登記。", ANCHOR_CONFIRMED, "anchor_chair"),),
         visible_flags=(COAT_KNOWN,), completion_requires_steps=True,
     ))

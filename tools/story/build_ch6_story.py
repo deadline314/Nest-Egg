@@ -89,11 +89,11 @@ def build_spec():
     ), when=flag(GAUGE), mode="animated")
     source.quests.append(Quest(
         "ch6_approach_relay", "main", "從港區廣場到中繼站",
-        "燈已轉告公開帳本的請託。蘇在廣場的喇叭等凜。",
-        "已到中繼站前庭，確認水位。",
+        "公開帳本的事，燈已經跟蘇說了。蘇在廣場的喇叭那頭等你。",
+        "到了中繼站前庭，看過水位。",
         GAUGE,
-        (QuestStep("用廣場的喇叭向蘇確認維修路線。", WITNESS, "plaza_intercom"),
-         QuestStep("從高架進前庭，查看水位尺。", GAUGE, "yard_gauge")),
+        (QuestStep("用廣場的喇叭問蘇怎麼走。", WITNESS, "plaza_intercom"),
+         QuestStep("從高架進前庭，看水位尺。", GAUGE, "yard_gauge")),
         visible_flags=(REQUEST,), completion_requires_steps=True,
     ))
     add_relay_water(source, dispatch, GAUGE)

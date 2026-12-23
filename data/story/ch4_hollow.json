@@ -112,13 +112,13 @@
   {
    "id": "ch4_read_original_ledger",
    "kind": "main",
-   "title": "到辦公室保存原帳",
-   "background": "舊廠房裡留著月報十七批次的原始帳頁，可以拿病房的取件聯來核對。",
-   "reward": "把原帳副本帶在身上。",
+   "title": "到辦公室抄一份原帳",
+   "background": "月報十七那一批的原帳還在舊廠房裡，可以拿病房的取件聯去對。",
+   "reward": "拿到原帳的副本。",
    "complete_flag": "ch4_original_ledger_saved",
    "steps": [
     {
-     "title": "在工作臺核對取件聯，讀取原帳。",
+     "title": "到工作臺對取件聯，看原帳。",
      "complete_flag": "ch4_original_ledger_read",
      "location": {
       "level": "res://data/levels/ch4_factory_office.tres",
@@ -131,7 +131,7 @@
      "title_en": "Match the collection slip at the desk and read the original ledger."
     },
     {
-     "title": "在帳本旁保存這一頁的副本。",
+     "title": "把這一頁抄下來。",
      "complete_flag": "ch4_original_ledger_saved",
      "location": {
       "level": "res://data/levels/ch4_factory_office.tres",
@@ -159,8 +159,8 @@
    "id": "ch4_roof_transmission",
    "kind": "main",
    "title": "上屋頂聽燈現在的聲音",
-   "background": "原帳辦公室的維修樓梯通到舊廠屋頂，那裡的天線收得到燈的通訊。",
-   "reward": "聽到電話亭那段舊錄音的來歷。",
+   "background": "辦公室的維修樓梯通到屋頂。那邊有天線，收得到燈的聲音。",
+   "reward": "知道電話亭那段錄音是怎麼來的。",
    "complete_flag": "ch4_roof_radio_heard",
    "steps": [
     {
@@ -191,12 +191,12 @@
    "id": "ch4_lamp_bedside",
    "kind": "side",
    "title": "替燈把話筒帶到母親床邊",
-   "background": "燈想留下一段現在的聲音。公用病房最東邊的那張床，是他母親的床位。",
-   "reward": "在側窗那張床邊留下燈的錄音。",
+   "background": "燈想錄一段現在的聲音給媽媽。她睡在公用病房最東邊那張床。",
+   "reward": "把燈的錄音留在床邊。",
    "complete_flag": "ch4_lamp_message_recorded",
    "steps": [
     {
-     "title": "把話筒放到病房的側窗床邊，讓燈錄下留言。",
+     "title": "把話筒放到側窗的床邊，讓燈錄音。",
      "complete_flag": "ch4_lamp_message_recorded",
      "location": {
       "level": "res://data/levels/ch4_ward_lamp_bay.tres",
@@ -223,12 +223,12 @@
    "id": "ch4_homecoming",
    "kind": "main",
    "title": "把原帳帶回當舖",
-   "background": "工廠原帳留下了一筆遮住簽名的紀錄。",
-   "reward": "老K已知道凜把原帳帶了回來。",
+   "background": "工廠的原帳上，有一個簽名被遮住了。",
+   "reward": "老K知道凜把原帳帶回來了。",
    "complete_flag": "ch4_pawnshop_homecoming_seen",
    "steps": [
     {
-     "title": "在當舖把原帳交代給老K。",
+     "title": "回當舖，把原帳的事跟老K說。",
      "complete_flag": "ch4_pawnshop_homecoming_seen",
      "location": {
       "level": "res://data/levels/ch4_pawnshop.tres",
@@ -254,9 +254,9 @@
   {
    "id": "ch4_ward_visit",
    "kind": "main",
-   "title": "帶回執去安養病房探訪棠",
-   "background": "鷺在夾層病房外等凜，兩人約好先核對回執。",
-   "reward": "訪客可以進入安養病房。",
+   "title": "帶回執去病房看棠",
+   "background": "鷺在夾層病房外面等，約好先看回執。",
+   "reward": "可以進病房看棠。",
    "complete_flag": "ch4_linden_visit_confirmed",
    "steps": [
     {
@@ -309,13 +309,13 @@
   {
    "id": "ch4_ward_investigation",
    "kind": "main",
-   "title": "解開床頭櫃並取得公用取件聯",
-   "background": "棠同意借出公用的取件聯，護士留下了兩段開櫃示範。",
-   "reward": "取件聯會指向月報十七批次的轉介去向。",
+   "title": "打開床頭櫃，拿公用取件聯",
+   "background": "棠答應借取件聯。櫃子怎麼開，護士留了兩段示範。",
+   "reward": "從取件聯知道月報十七那一批轉到哪裡去了。",
    "complete_flag": "ch4_collection_slip_saved",
    "steps": [
     {
-     "title": "看走廊的桌緣示範。",
+     "title": "看走廊桌邊的示範。",
      "complete_flag": "ch4_desk_demo_read",
      "location": {
       "level": "res://data/levels/ch4_nursing_ward.tres",
@@ -328,7 +328,7 @@
      "title_en": "Watch the tapping demonstration in the hall."
     },
     {
-     "title": "到窗邊上層看收音示範。",
+     "title": "到窗邊上層看收音機的示範。",
      "complete_flag": "ch4_voice_demo_read",
      "location": {
       "level": "res://data/levels/ch4_nursing_ward.tres",
@@ -341,7 +341,7 @@
      "title_en": "Watch the voice demonstration by the upper window."
     },
     {
-     "title": "回床頭櫃輸入兩個訊號。",
+     "title": "回床頭櫃，照著示範做兩次。",
      "complete_flag": "ch4_collection_slip_saved",
      "location": {
       "level": "res://data/levels/ch4_nursing_ward.tres",
@@ -368,13 +368,13 @@
   {
    "id": "ch4_factory_entry",
    "kind": "main",
-   "title": "帶取件聯找舊廠的貨門",
-   "background": "取件聯寫著舊廠代收，阿梨知道換班時用哪個入口。",
-   "reward": "找到廠房內可以安全停留的工作臺。",
+   "title": "帶取件聯去找舊廠的貨門",
+   "background": "取件聯上寫著舊廠代收。阿梨知道換班的人從哪裡進去。",
+   "reward": "找到廠房裡可以休息的工作臺。",
    "complete_flag": "ch4_fixed_ground_marked",
    "steps": [
     {
-     "title": "到復原館找阿梨問換班紀錄。",
+     "title": "到復原館問阿梨換班的事。",
      "complete_flag": "ch4_shift_tip_known",
      "location": {
       "level": "res://data/levels/ch4_revival_lounge.tres",
@@ -387,7 +387,7 @@
      "title_en": "Ask Pear at Restoration Hall about the shift records."
     },
     {
-     "title": "在舊廠外門核對公用取件聯。",
+     "title": "到舊廠外門，拿取件聯對班表。",
      "complete_flag": "ch4_factory_batch_matched",
      "location": {
       "level": "res://data/levels/ch4_factory_approach.tres",
@@ -400,7 +400,7 @@
      "title_en": "Match the collection slip to the shift record at the outer door."
     },
     {
-     "title": "到裝卸帶確認清掃範圍的邊界。",
+     "title": "到裝卸帶看清掃會掃到哪裡。",
      "complete_flag": "ch4_fixed_ground_marked",
      "location": {
       "level": "res://data/levels/ch4_factory_loading.tres",
@@ -428,8 +428,8 @@
    "id": "ch4_sweep_demonstration",
    "kind": "main",
    "title": "在固定地面試一次清掃線",
-   "background": "舊廠的清掃裝置會讓標記的掩體消失。",
-   "reward": "知道警示框和固定地面的位置。",
+   "background": "舊廠的清掃裝置掃過去，有標記的掩體會不見。",
+   "reward": "知道哪裡會被掃到，哪裡站得住。",
    "complete_flag": "ch4_demo_cover_cleared",
    "steps": [
     {
@@ -459,9 +459,9 @@
   {
    "id": "ch4_safety_approach",
    "kind": "main",
-   "title": "穿過接線廊抵達安全臺",
-   "background": "工作帶前有一道黃線，可以在外側停下做準備。",
-   "reward": "確認黃色邊界，聽清楚隊長的廣播。",
+   "title": "穿過接線廊，到安全臺",
+   "background": "工作帶前面有一條黃線，在黃線外面可以先準備。",
+   "reward": "聽到隊長的廣播。",
    "complete_flag": "ch4_cleaning_briefing_read",
    "steps": [
     {
@@ -492,12 +492,12 @@
    "id": "ch4_factory_work",
    "kind": "main",
    "title": "通過清理工作帶",
-   "background": "白線會掃過測試箱和高架。可以在固定的工作臺旁等待，也可以換到另一層。",
-   "reward": "在工作帶另一端查到通往原帳的路徑。",
+   "background": "白線會掃過測試箱和高架。可以在工作臺旁邊等，也可以換一層走。",
+   "reward": "知道怎麼走到原帳那裡。",
    "complete_flag": "ch4_factory_work_crossed",
    "steps": [
     {
-     "title": "避開白框，去工作帶另一端核對讀數。",
+     "title": "避開白框，到工作帶另一頭看讀數。",
      "complete_flag": "ch4_factory_work_crossed",
      "location": {
       "level": "res://data/levels/ch4_factory_work.tres",
@@ -524,8 +524,8 @@
    "id": "ch4_cleanup_battle",
    "kind": "main",
    "title": "打開原帳辦公室",
-   "background": "清理隊長守在前方的工作廊。鷺會在高處看著固定欄杆和清掃線。",
-   "reward": "清理隊長撤離後，辦公室的門會打開。",
+   "background": "清理隊長守在前面的工作廊。鷺會在高處幫你看清掃線。",
+   "reward": "清理隊長離開後，辦公室的門會打開。",
    "complete_flag": "ch4_office_access",
    "steps": [
     {

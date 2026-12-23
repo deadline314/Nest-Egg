@@ -1073,46 +1073,46 @@ def _evening(source: ProductionSource):
 
 def _quests(source: ProductionSource):
     q = source.quests
-    q.append(Quest("ch3_clinic", "main", "到夾層診所查月報十七", "北棟帳房的原帳裡只有索引，月報十七的原表在夾層診所。", "公開核閱號Q17。", "ch3_clinic_access", (
-        QuestStep("和老K吃完早飯，確認出門。", "ch3_departure_done", "old_k"),
-        QuestStep("查看廣場的貨梯控制箱。", "ch3_interlock_seen", "control_box"),
-        QuestStep("在泵室上橋轉排水輪，把水排到低線。", "ch3_pump_low", "drain_wheel"),
-        QuestStep("在泵室配電盤關掉浸水支路，接通主路。", "ch3_lift_powered", "branch_panel"),
-        QuestStep("回控制箱叫下貨梯車廂。", "ch3_freight_ready", "control_box"),
-        QuestStep("在診所櫃檯出示月報十七的索引。", "ch3_clinic_access", "zhi"))))
+    q.append(Quest("ch3_clinic", "main", "到夾層診所查月報十七", "帳房的原帳只寫了編號，月報十七的原表在夾層診所。", "拿到可以看公開資料的號碼Q17。", "ch3_clinic_access", (
+        QuestStep("跟老K吃完早飯再出門。", "ch3_departure_done", "old_k"),
+        QuestStep("看廣場的貨梯控制箱。", "ch3_interlock_seen", "control_box"),
+        QuestStep("到泵室上橋轉排水輪，把水排到低線。", "ch3_pump_low", "drain_wheel"),
+        QuestStep("到泵室配電盤關掉泡水的線路，接通主線路。", "ch3_lift_powered", "branch_panel"),
+        QuestStep("回控制箱把貨梯叫下來。", "ch3_freight_ready", "control_box"),
+        QuestStep("到診所櫃檯，給芷姐看月報十七的編號。", "ch3_clinic_access", "zhi"))))
     q.append(ch3_meal_round.quest())
-    q.append(Quest("ch3_gate", "main", "解除診所門禁裝置", "證件是有效的，舊的門禁工作架還是不放行。", "停機處理報酬100信用點。", "ch3_janus_aftercare_done", (
-        QuestStep("在門禁大廳掃夾層證。", "ch3_janus_intro_seen", "scanner_gate"),
-        QuestStep("停下門禁工作架，扶守門人坐回櫃檯。", "ch3_janus_aftercare_done", "gatekeeper")),
+    q.append(Quest("ch3_gate", "main", "讓診所的門禁停下來", "證件沒有問題，可是舊的門禁工作架就是不放人過去。", "100信用點。", "ch3_janus_aftercare_done", (
+        QuestStep("到門禁大廳掃夾層證。", "ch3_janus_intro_seen", "scanner_gate"),
+        QuestStep("讓門禁工作架停下來，扶守門人回櫃檯坐。", "ch3_janus_aftercare_done", "gatekeeper")),
         visible_flags=("ch3_report_reconciled",)))
-    q.append(Quest("ch3_petition", "main", "到晴岸展示層投遞異議", "風控接待在玻璃邊緣的展示層旁邊。", "異議送達風控接待。", "ch3_petition_receipt_taken", (
-        QuestStep("在晴岸接待桌投遞異議回執。", "ch3_clearwater_tour_started", "lin"),
-        QuestStep("看過至少一扇展示窗，向林小姐確認看完。", "ch3_clearwater_tour_done", "lin"),
-        QuestStep("在候梯迴廊的取件格拿回執。", "ch3_petition_receipt_taken", "petition_box")),
+    q.append(Quest("ch3_petition", "main", "到晴岸展示層送異議", "風控接待在玻璃邊緣，展示層旁邊。", "風控接待收下異議。", "ch3_petition_receipt_taken", (
+        QuestStep("到晴岸接待桌，把異議交出去。", "ch3_clearwater_tour_started", "lin"),
+        QuestStep("看一扇樣品房的窗，再跟林小姐說看完了。", "ch3_clearwater_tour_done", "lin"),
+        QuestStep("到候梯迴廊的取件格拿回執。", "ch3_petition_receipt_taken", "petition_box")),
         visible_flags=("ch3_janus_aftercare_done",)))
-    q.append(Quest("ch3_k_office", "main", "查清老K在辦公廊做什麼", "取回執的路上看見老K走進葉的辦公室。", "知道他今天上來的原因。", "ch3_trade_overheard", (
-        QuestStep("在等候臺看葉手背上的習慣。", "ye_handwriting_seen", "bench"),
-        QuestStep("聽完門縫裡的談話，記進筆記。", "ch3_trade_overheard", "bench")),
+    q.append(Quest("ch3_k_office", "main", "查清老K在辦公廊做什麼", "去拿回執的路上，看到老K走進葉的辦公室。", "知道他今天上來做什麼。", "ch3_trade_overheard", (
+        QuestStep("在等候臺看葉在手背上寫什麼。", "ye_handwriting_seen", "bench"),
+        QuestStep("聽完門裡的人講話，記進筆記。", "ch3_trade_overheard", "bench")),
         visible_flags=("ch3_k_at_office_seen",)))
-    q.append(Quest("ch3_home", "main", "回家收好副本，確認下一個週日", "光靠公開月報，找不到完整的帳。", "知道下一個週日要去哪裡。", "ch3_shore_closed", (
-        QuestStep("回當舖的廚房吃留飯。", "ch3_home_supper_done", "old_k_kitchen"),
-        QuestStep("在店內接鷺的通訊，確認下一個週日。", "ch3_shore_closed", "shop_radio")),
+    q.append(Quest("ch3_home", "main", "回家收好副本，問下個禮拜天的事", "光看公開的月報，看不到整本帳。", "知道下個禮拜天要去哪裡。", "ch3_shore_closed", (
+        QuestStep("回當舖廚房吃老K留的飯。", "ch3_home_supper_done", "old_k_kitchen"),
+        QuestStep("在店裡接鷺的電話，約下個禮拜天。", "ch3_shore_closed", "shop_radio")),
         visible_flags=("ch3_trade_overheard",)))
-    q.append(Quest("sq3_room_proposal", "side", "比較樣品房的窗", "三間都是480,000，差在朝向、光照時間和安靜程度。", "20信用點。",
+    q.append(Quest("sq3_room_proposal", "side", "看樣品房的窗戶", "三間都是480,000，差在朝哪邊、幾點有太陽、吵不吵。", "20信用點。",
                    "sq3_room_proposal_done", (
-                       QuestStep("量過一扇窗後，向林小姐記下房間提案。", "sq3_room_proposal_done", "lin"),),
+                       QuestStep("量一扇窗，再跟林小姐說你想要哪一間。", "sq3_room_proposal_done", "lin"),),
                    visible_flags=("ch3_clearwater_tour_started",)))
-    q.append(Quest("sq7_ahan_tape", "side", "借閱第三個抽屜的錄音", "寄存櫃裡有一卷家屬尋人錄音，片頭同意公開。", "20信用點。",
+    q.append(Quest("sq7_ahan_tape", "side", "借第三個抽屜的錄音", "寄存櫃裡有一卷錄音，是家屬在找人，開頭說可以公開。", "20信用點。",
                    "sq7_ahan_recording_held", (
-                       QuestStep("在寄存櫃聽片頭，登記借出。", "sq7_ahan_recording_held", "drawer"),),
+                       QuestStep("到寄存櫃聽開頭，登記借出。", "sq7_ahan_recording_held", "drawer"),),
                    visible_flags=("ch3_clinic_access",)))
     q.append(Quest("sq9_badge", "side", "找回護理員的識別證", "廣場等貨梯的早班護理員把識別證掉在泵室，沒有它進不了護理內門。", "40信用點。",
                    "sq9_badge_returned", (
-                       QuestStep("在泵室的上橋找到識別證。", "sq9_badge_found", "lost_badge"),
+                       QuestStep("到泵室上橋找識別證。", "sq9_badge_found", "lost_badge"),
                        QuestStep("把識別證還給廣場的護理員。", "sq9_badge_returned", "plaza_nurse")),
                    visible_flags=("sq9_badge_asked",)))
-    q.append(Quest("sq7_ye_name", "side", "看清葉寫的名字", "葉在談話前先在手背補了一行字。", "20信用點。", "sq7_ye_name_seen", (
-        QuestStep("在等候臺看清手背上那一行。", "sq7_ye_name_seen", "bench"),),
+    q.append(Quest("sq7_ye_name", "side", "看清葉寫的名字", "葉講話以前，先在手背上寫了一行字。", "20信用點。", "sq7_ye_name_seen", (
+        QuestStep("在等候臺看清楚手背上那一行。", "sq7_ye_name_seen", "bench"),),
         visible_flags=("ye_handwriting_seen",)))
 
 

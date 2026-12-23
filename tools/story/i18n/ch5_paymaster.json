@@ -71,19 +71,19 @@
   "ja": "あとで照合できる。",
   "en": "Review the records later."
  },
- "到復原館找阿梨核對日期": {
+ "到復原館跟阿梨對日期": {
   "ja": "復元館で梨に日付を確かめる",
   "en": "Ask Pear about the dates at Restoration Hall"
  },
- "當舖的帳已核對。要追查原帳的搬運費，去復原館問阿梨。": {
+ "當舖的帳看過了。原帳上的搬運費是誰付的，去復原館問阿梨。": {
   "ja": "質屋の帳簿は照合できた。原簿の運搬料を追うため、復元館で梨に聞く。",
   "en": "The pawnshop accounts match. Ask Pear at Restoration Hall about the hauling fees in the original ledger."
  },
- "把阿梨留下的交班日期抄進帳冊。": {
+ "把阿梨留的日期抄進帳冊。": {
   "ja": "梨の控えにある交代日を帳面に写す。",
   "en": "Record Pear's shift dates in the notebook."
  },
- "到復原館吧台問阿梨灰衣人領款的日期。": {
+ "到復原館吧台，問阿梨灰衣人是哪幾天來的。": {
   "ja": "復元館のカウンターで、灰色のコートの人が金を受け取った日を梨に聞く。",
   "en": "Ask Pear at the bar when the gray coat collected the fee."
  },
@@ -163,15 +163,15 @@
   "ja": "裏路地の声紋錠を開ける",
   "en": "Open the back-alley voice lock"
  },
- "阿梨的交班紀錄指向當舖後巷，門鎖裡存著一段門廊錄音。": {
+ "阿梨的日期查到當舖後巷。那裡的門鎖要聽聲音，裡面存著一段錄音。": {
   "ja": "梨の引き継ぎ記録は質屋の裏路地を指している。声紋錠には玄関先の録音が残っている。",
   "en": "Pear's shift record points to the pawnshop's back alley. The lock holds a porch recording."
  },
- "後巷通往地下室樓梯。": {
+ "後巷的門打開，可以下地下室。": {
   "ja": "裏路地から地下室の階段へ続いている。",
   "en": "The back alley opens onto the basement stairs."
  },
- "在後巷用原本的話回答門鎖。": {
+ "到後巷，用當年的那句話回答門鎖。": {
   "ja": "裏路地でいつもの言葉を声紋錠に返す。",
   "en": "Give the familiar reply at the back-alley lock."
  },
@@ -187,15 +187,15 @@
   "en": "Get around the man in gray and examine the coat",
   "ja": "灰色のコートの男をかわして階段口の服を調べる"
  },
- "下層可直接閃避，上層維修架可以跨過繩圈與圍堵。": {
+ "走下面要閃開他，走上面的維修架可以從他頭上過去。": {
   "en": "Dodge on the lower lane, or use the catwalk to get over the rope and the blockade.",
   "ja": "下では回避、上の足場なら縄や通せんぼを飛び越えられる。"
  },
- "從衣領辨認灰衣人，打開地下室的入口。": {
+ "知道灰衣人是誰，打開地下室的門。": {
   "en": "Identify the man from his collar and open the basement entrance.",
   "ja": "襟から灰色のコートの男の身元を確かめ、地下への入口を開ける。"
  },
- "躲過搬運，等灰衣人走開再查看外套。": {
+ "躲開灰衣人，等他走了再看外套。": {
   "en": "Evade his attempts to move you. Examine the coat after he leaves.",
   "ja": "連れ戻されないようにかわす。彼が去ってからコートを調べる。"
  },
@@ -267,19 +267,19 @@
   "ja": "あとで読みに戻れる。",
   "en": "You can read it later."
  },
- "到地下室核對錨椅登記": {
+ "到地下室看錨椅的登記": {
   "ja": "地下室で錨の椅子を照合する",
   "en": "Check the anchor chair in the basement"
  },
- "必安的衣領留著收件章。地下室有搬運回單和同批次的座椅記錄。": {
+ "必安的衣領上有收件章。地下室有搬運單，還有同一批椅子的紀錄。": {
   "ja": "必安の襟元には受領印がある。地下室には同じ便の運搬控えと椅子の記録がある。",
   "en": "Bian's collar bears a receiving stamp. The basement holds a hauling slip and chair record from the same batch."
  },
- "把第十七批次的座椅登記抄進帳冊。": {
+ "把第十七批的登記抄進帳冊。": {
   "ja": "第十七便の座椅子登録を帳面に写す。",
   "en": "Copy the Batch Seventeen registration into the notebook."
  },
- "到地下室的錨椅旁核對第十七批次。": {
+ "到地下室看錨椅上的第十七批登記。": {
   "ja": "地下室の椅子で第十七便を照合する。",
   "en": "Compare Batch Seventeen at the basement chair."
  },
@@ -319,23 +319,23 @@
   "en": "That one doesn’t need writing down.",
   "ja": "あれは書いておかなくていい。"
  },
- "問清交易，讀完贖回附頁": {
+ "問清楚那筆交易，看完贖回附頁": {
   "en": "Ask about the deal and read the redemption appendix",
   "ja": "取引の事情を聞き、買い戻しの付則を読む"
  },
- "錨椅的登記已核對。老K回到樓梯旁，桌上有一份贖回附頁。": {
+ "錨椅的登記看過了。老K在樓梯旁邊，桌上有一份贖回附頁。": {
   "en": "The chair’s registration is verified. Old K is back by the stairs and a redemption appendix lies on the desk.",
   "ja": "椅子の登録は照合済み。老Kは階段のそばに戻り、机には買い戻しの付則が置いてある。"
  },
- "記下備份交換與贖回條件，等待本人同意。": {
+ "知道備份換了什麼，還有怎麼贖回來。": {
   "en": "Record the backup deal and redemption terms, then wait for personal consent.",
   "ja": "バックアップの取引と買い戻しの条件を記録し、本人の同意を待つ。"
  },
- "到地下室樓梯旁向老K問備份交易。": {
+ "到地下室樓梯旁邊，問老K備份的事。": {
   "en": "Ask Old K about the backup deal by the basement stairs.",
   "ja": "地下の階段そばで、バックアップの取引について老Kに聞く。"
  },
- "在檯燈下的桌上讀記憶贖回附頁。": {
+ "看檯燈下那份記憶贖回附頁。": {
   "en": "Read the memory redemption appendix on the desk under the lamp.",
   "ja": "明かりの下にある机で、記憶買い戻しの付則を読む。"
  },
@@ -363,19 +363,19 @@
   "ja": "守秘の提示額は48万クレジット。机の書類はどちらも未署名だ。",
   "en": "The offer lists 480,000 credits. Neither form on the desk has been signed."
  },
- "回當舖聽葉的條件": {
+ "回當舖聽葉開什麼條件": {
   "ja": "質屋に戻って葉の条件を聞く",
   "en": "Hear Ye's terms at the pawnshop"
  },
- "凜已看過贖回條文。葉正在當舖，桌上有一份同樣金額的保密要約。": {
+ "贖回的條件看過了。葉在當舖，帶了一份保密要約，金額一模一樣。": {
   "ja": "凛は買い戻し条項を読んだ。質屋にいる葉が、同じ額で守秘を求めている。",
   "en": "Rin has read the redemption clause. Ye is at the pawnshop, offering the same sum for silence."
  },
- "確認拒簽，保留凜處置帳本的決定。": {
+ "不簽的話，帳本要怎麼辦由凜自己決定。": {
   "ja": "署名を断り、帳簿をどうするかは凛が決める。",
   "en": "Refuse the offer and keep the decision about the ledger with Rin."
  },
- "回當舖櫃台與葉談完，明確拒絕保密要約。": {
+ "回當舖櫃台跟葉談完，不簽保密要約。": {
   "ja": "質屋のカウンターで葉と話し、守秘の提案をはっきり断る。",
   "en": "Return to Ye at the pawnshop counter and turn down the agreement."
  },
@@ -415,23 +415,23 @@
   "en": "This shift is paid. Release the return door from the service table side.",
   "ja": "今回分は清算済み。帰り口は小机側から開ける。"
  },
- "接下第一期灰道工錢": {
+ "付灰道第一期的工錢": {
   "en": "Cover the first service passage shift",
   "ja": "灰道の初回賃金を引き受ける"
  },
- "地下室的交班單可以自願接下。也可以走地面前往電話亭。": {
+ "地下室有一張交班單，要不要付都可以。不付就走上面的街去電話亭。": {
   "en": "You can choose to cover the basement handover, or take the street to the phone booth.",
   "ja": "地下室の引き継ぎ賃金は任意で引き受けられる。電話ボックスへは地上からも行ける。"
  },
- "打開當舖地下室和電話亭之間的灰道。": {
+ "從當舖地下室可以走灰道到電話亭。": {
   "en": "Open the service passage between the basement and the booth.",
   "ja": "質屋の地下室と電話ボックスを結ぶ灰道を開く。"
  },
- "查看地下室的交班單，選擇是否付款。": {
+ "看地下室的交班單，決定要不要付。": {
   "en": "Read the basement handover slip and decide whether to pay.",
   "ja": "地下室の引継ぎ票を読み、支払うか決める。"
  },
- "在灰道的小桌旁，從裡面打開回口。": {
+ "到灰道的小桌旁邊，從裡面把回口打開。": {
   "en": "Open the return latch from inside, by the service table.",
   "ja": "灰道の小机のそばで、内側から帰り口を開ける。"
  },
@@ -455,15 +455,15 @@
   "en": "Ask Wick to prepare the broadcast",
   "ja": "帳簿の公開準備を灯に頼む"
  },
- "燈開始準備讓其他人看到帳本。": {
+ "燈開始想辦法讓大家看到帳本。": {
   "en": "Wick starts preparing to share the ledger.",
   "ja": "灯が帳簿を公開する準備を始める。"
  },
- "到電話亭巷，撥電話把帳的事告訴燈。": {
+ "到電話亭巷打電話，把帳的事告訴燈。": {
   "en": "Call Wick from Phone Booth Alley and tell him about the ledger.",
   "ja": "電話ボックス横丁から灯に電話し、帳簿のことを伝える。"
  },
- "凜拒絕了買斷的要約。電話亭巷的話筒還能接通燈。": {
+ "保密要約沒有簽。電話亭巷的電話還打得到燈那裡。": {
   "en": "Rin turned down the buyout offer. The phone in the alley can still reach Wick.",
   "ja": "凛は買収の申し出を断った。横丁の電話から、まだ灯につながる。"
  },
@@ -775,7 +775,7 @@
   "ja": "放送できる場所、探してるよ。帳簿は肌身離さず持ってて。",
   "en": "I'm looking for somewhere we can air it. Don't let that ledger out of your sight."
  },
- "五萬二。……上面全部都是寫我的名字。": {
+ "五萬二。……上面寫的全都是我的名字。": {
   "ja": "五万二千。……全部、私の名前だ。",
   "en": "Fifty-two thousand. ...All of it under my name."
  },
@@ -811,7 +811,7 @@
   "ja": "電池ランプで棚の札を照らす",
   "en": "Light the shelf tags with the battery lamp"
  },
- "老K到樓下查漏水，店裡跳電了，只剩工作檯上那盞裝電池的燈。": {
+ "老K到樓下看漏水，店裡跳電了，只剩工作檯上那盞電池燈。": {
   "ja": "老Kは下の階へ水漏れを見に行った。店は停電で、残っている明かりは作業台の電池ランプだけだ。",
   "en": "Old K went downstairs to check a leak. The shop has lost power, and only the battery lamp at the workbench is still on."
  },
@@ -819,11 +819,11 @@
   "ja": "どの二枚の札から字が消えたのか分かる。",
   "en": "You see which two tags have lost their writing."
  },
- "拿起工作檯旁那盞電池燈。": {
+ "拿工作檯旁邊那盞電池燈。": {
   "ja": "作業台のそばの電池ランプを取る。",
   "en": "Pick up the battery lamp by the workbench."
  },
- "把燈掛在貨架四周，照出字不見的標籤。": {
+ "把燈掛在貨架旁邊，找出字不見的標籤。": {
   "ja": "棚のまわりにランプを掛け、字の消えた札を照らし出す。",
   "en": "Hang the lamp around the shelf and find the tags with no writing."
  },

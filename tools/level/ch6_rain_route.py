@@ -12,7 +12,7 @@ PORCH = "ali_porch_note"
 
 PORTALS = (
     ("ⅷ", "relay_rain", "ch6_rain_chase_alley", "rain_relay", "door", RELAYED,
-     "先從錄音室接到燈轉來的電話。", ("往市集外街", "Enter the market side street", "市場の外通りへ")),
+     "先從錄音室接到燈轉來的電話。", ("去市集外街", "Enter the market side street", "市場の外通りへ")),
     ("ⅸ", "rain_relay", "ch6_broadcast_outside", "relay_rain", "door", "", "",
      ("回廣播站前庭", "Return to the relay yard", "中継所前庭に戻る")),
     ("ⅹ", "rain_public_porch", "ch6_ali_homefront", "porch_public_rain", "door", "", "",
@@ -20,20 +20,20 @@ PORTALS = (
     ("ⅺ", "porch_public_rain", "ch6_rain_chase_alley", "rain_public_porch", "door", "", "",
      ("回市集外街", "Return to the side street", "市場の外通りへ戻る")),
     ("ⅻ", "rain_eaves_porch", "ch6_ali_homefront", "porch_eaves_rain", "hidden", ON_TIME,
-     "沿乾台到便門應聲，先和阿梨確認去哪裡。", ("從便門到門廊", "Take the eaves gate to the porch", "軒下の勝手口から玄関先へ")),
+     "先走到便門應聲，問阿梨要去哪裡。", ("從便門到門廊", "Take the eaves gate to the porch", "軒下の勝手口から玄関先へ")),
     ("◈", "porch_eaves_rain", "ch6_rain_chase_alley", "rain_eaves_porch", "hidden", ON_TIME,
-     "便門依阿梨的回覆開放。", ("回屋簷便門", "Return to the eaves gate", "軒下の勝手口へ戻る")),
+     "便門還沒開，阿梨還沒回話。", ("回屋簷便門", "Return to the eaves gate", "軒下の勝手口へ戻る")),
     ("◇", "porch_market", "ch6_rain_chase_alley", "rain_market", "door", ARRIVED,
-     "先在亮處確認阿梨的回覆。", ("從後門回市集路口", "Take the rear door to the market corner", "裏口から市場の角へ")),
+     "先到亮燈的地方，看阿梨留了什麼話。", ("從後門回市集路口", "Take the rear door to the market corner", "裏口から市場の角へ")),
     ("◆", "rain_market", "ch6_ali_homefront", "porch_market", "door", ARRIVED,
-     "後門在阿梨回覆後才開放。", ("從市集路口回門廊", "Return to the porch from the market corner", "市場の角から玄関先へ")),
+     "後門還沒開，先問阿梨。", ("從市集路口回門廊", "Return to the porch from the market corner", "市場の角から玄関先へ")),
 )
 LOCKS = {
     "先從錄音室接到燈轉來的電話。": ("Receive the forwarded call from Wick in the booth first.", "まず録音室で灯からの転送電話を受ける。"),
-    "沿乾台到便門應聲，先和阿梨確認去哪裡。": ("Reach the eaves gate and ask Pear where she wants to go.", "乾いた足場から勝手口に行き、どこへ向かうか梨に尋ねる。"),
-    "便門依阿梨的回覆開放。": ("The eaves gate opens after Pear responds.", "梨の返事のあとで勝手口が開く。"),
-    "先在亮處確認阿梨的回覆。": ("Confirm Pear's reply at the lit porch first.", "まず明るい玄関先で梨の返事を確認する。"),
-    "後門在阿梨回覆後才開放。": ("The rear door opens after Pear responds.", "梨の返事のあとで裏口が開く。"),
+    "先走到便門應聲，問阿梨要去哪裡。": ("Reach the eaves gate and ask Pear where she wants to go.", "乾いた足場から勝手口に行き、どこへ向かうか梨に尋ねる。"),
+    "便門還沒開，阿梨還沒回話。": ("The eaves gate opens after Pear responds.", "梨の返事のあとで勝手口が開く。"),
+    "先到亮燈的地方，看阿梨留了什麼話。": ("Confirm Pear's reply at the lit porch first.", "まず明るい玄関先で梨の返事を確認する。"),
+    "後門還沒開，先問阿梨。": ("The rear door opens after Pear responds.", "梨の返事のあとで裏口が開く。"),
 }
 OBJECTS = (
     ("ⓥ", START, "雨棚下的路標", "rain_chase_alley", 12, 19,

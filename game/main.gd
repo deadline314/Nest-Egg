@@ -254,7 +254,7 @@ static func _edition_save_notice(edition: CampaignEdition, can_resume: bool) -> 
 		"en":
 			return ("Continue from %s. Your original save stays intact." if can_resume else
 					"Open %s to continue. That save stays intact.") % title
-	return ("可接續「%s」的進度，原存檔不會被修改。" if can_resume else
+	return ("可以接著「%s」玩，原本的存檔不會變。" if can_resume else
 			"找到「%s」的存檔，請用該版本繼續；那份存檔不受影響。") % title
 
 

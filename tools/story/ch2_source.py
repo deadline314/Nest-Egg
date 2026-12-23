@@ -882,7 +882,7 @@ def _guest_book(source: ProductionSource):
         ("hong", "先讓我說完，不要跟我說沒關係。"),
         ("hong", "那天我替他簽了下一趟。船位很難搶，我以為是在幫他。他說不想去，我沒問為什麼。"),
         ("hong", "他的名字我圈掉了。信還沒有寄。")), options=(
-            _opt("heard", "回答：「那就把這件事寫進去，寫您那天沒問他。」", "ch2_t_s20_done", "不替朋友回答，把筆交給他。"),
+            _opt("heard", "回答：「那就把這件事寫進去，寫您那天沒有問他。」", "ch2_t_s20_done", "不替朋友回答，把筆交給他。"),
             _opt("fine", "告訴他沒關係，朋友一定會懂。", "ch2_t_s20_wrong_fine", "他剛說過不要這句。")))
     source.add("ch2_t_s20_wrong_fine", "S20", (("hong", "……他沒有說過，妳不要替他說。"),), mode="animated", next_scene="ch2_t_s20_story")
     source.add("ch2_t_s20_done", "S20", (
@@ -1145,41 +1145,41 @@ DISPATCH = {
 
 def _quests(source: ProductionSource):
     q = source.quests
-    q.append(Quest("ch2_settle", "main", "核對昨晚的委託報酬", "盤驗收過了，報酬還要對一下。", "淨額720信用點。", "ch2_brief_done", (
-        QuestStep("在櫃台和老K核對報酬。", "ch2_morning_settled", "old_k"),
-        QuestStep("上屋頂向鷺拿查核證。", "ch2_brief_done", "egret"))))
-    q.append(Quest("ch2_reconcile", "main", "查清市集重複的利息", "代收帳少了付款附件，要找原始的證據。", "找到原帳的位置。", "ch2_market_reconciled", (
-        QuestStep("出示查核證，進市集的公眾攤道。", "ch2_gate_checked", "patroller"),
-        QuestStep("到代收處問清楚這筆代收款。", "ch2_market_contact_done", "vig"),
+    q.append(Quest("ch2_settle", "main", "跟老K算昨晚的報酬", "盤已經交了，錢還沒算。", "實拿720信用點。", "ch2_brief_done", (
+        QuestStep("到櫃台跟老K算報酬。", "ch2_morning_settled", "old_k"),
+        QuestStep("上屋頂跟鷺拿查核證。", "ch2_brief_done", "egret"))))
+    q.append(Quest("ch2_reconcile", "main", "查市集為什麼多收一次利息", "那筆帳少了付款附件，要去市集找單據。", "知道原帳在哪裡。", "ch2_market_reconciled", (
+        QuestStep("拿查核證給巡帳員看，進市集。", "ch2_gate_checked", "patroller"),
+        QuestStep("到代收處問這筆錢是怎麼算的。", "ch2_market_contact_done", "vig"),
         QuestStep("到租攤窗口拿合約副本。", "ch2_evidence_contract", "rent_window"),
-        QuestStep("到雨棚背面的裝卸間翻代收簿。", "ch2_evidence_collection", "collection_book"),
-        QuestStep("在乾燥作業桌比對三張紙。", "ch2_market_reconciled", "reconcile")),
+        QuestStep("到雨棚後面的裝卸間翻代收簿。", "ch2_evidence_collection", "collection_book"),
+        QuestStep("到作業桌把三張單子對一遍。", "ch2_market_reconciled", "reconcile")),
         visible_flags=("ch2_brief_done",)))
-    q.append(Quest("ch2_ledger", "main", "到北棟二樓核對原帳", "收據指向阿勇管的帳房。", "制伏阿勇的報酬120信用點。", "ch2_egret_returned", (
-        QuestStep("進帳房，看阿勇怎麼對這筆帳。", "ch2_yong_intro_seen", "ledger_door"),
+    q.append(Quest("ch2_ledger", "main", "到北棟二樓找原帳", "照收據看，錢送到阿勇管的帳房去了。", "制伏阿勇的報酬120信用點。", "ch2_egret_returned", (
+        QuestStep("進帳房，問阿勇這筆帳。", "ch2_yong_intro_seen", "ledger_door"),
         QuestStep("制伏阿勇，打開帳櫃。", "ch2_original_ledger_taken", "cabinet"),
         QuestStep("到市集電話亭等鷺。", "ch2_egret_returned", "egret_booth")),
         visible_flags=("ch2_market_reconciled",)))
-    q.append(Quest("ch2_audit", "main", "交回查帳結果", "原帳證明了多收，診所的索引還要另外查。", "查核報酬250信用點。", "ch2_heron_closed", (
-        QuestStep("在復原館外的委託終端上傳證據。", "ch2_audit_submitted", "terminal"),
-        QuestStep("回當舖屋頂和鷺碰面。", "ch2_heron_closed", "egret")),
+    q.append(Quest("ch2_audit", "main", "把查到的帳交出去", "原帳看得出來真的多收了。診所那條線索之後再查。", "查核報酬250信用點。", "ch2_heron_closed", (
+        QuestStep("到復原館外的委託終端上傳證據。", "ch2_audit_submitted", "terminal"),
+        QuestStep("回當舖屋頂找鷺。", "ch2_heron_closed", "egret")),
         visible_flags=("ch2_egret_returned",)))
-    q.append(Quest("sq1_ali_need", "side", "問出阿梨的需要", "阿梨在代收處被催帳，付錢之前可以先問她。", "20信用點。", "ch2_ali_need_asked", (
-        QuestStep("問阿梨現在需要什麼。", "ch2_ali_need_asked", "ali_market"),), visible_flags=("ch2_market_contact_done",)))
-    q.append(Quest("sq1_ali_soup", "side", "到阿梨家試湯", "阿梨邀你去後樓三樓的小廚房。", "40信用點與一碗熱湯。", "sq1_soup_practice_done", (
-        QuestStep("到阿梨家洗碗、試湯。", "sq1_soup_practice_done", "ali_home"),), visible_flags=("ch2_market_contact_done",)))
+    q.append(Quest("sq1_ali_need", "side", "問阿梨需要什麼", "阿梨在代收處被催帳，付錢以前可以先問她。", "20信用點。", "ch2_ali_need_asked", (
+        QuestStep("問阿梨現在最需要什麼。", "ch2_ali_need_asked", "ali_market"),), visible_flags=("ch2_market_contact_done",)))
+    q.append(Quest("sq1_ali_soup", "side", "到阿梨家試湯", "阿梨找你去她家的小廚房，在後樓三樓。", "40信用點，還有一碗熱湯。", "sq1_soup_practice_done", (
+        QuestStep("到阿梨家洗碗，幫她試湯。", "sq1_soup_practice_done", "ali_home"),), visible_flags=("ch2_market_contact_done",)))
     q.append(Quest("sq1_ali_ledger", "side", "把帳頁交給阿梨", "帳櫃裡有阿梨的那一頁，上面多算了60。", "40信用點。", "sq1_ledger_delivered", (
         QuestStep("把阿梨的帳頁交給她。", "sq1_ledger_delivered", "ali_lounge"),), visible_flags=("ch2_audit_submitted",)))
     q.append(Quest("sq1_guest_book", "side", "看阿梨的客人簿", "阿梨今晚有三位客人，你可以看她怎麼工作。", "每陪一位客人20信用點，收好客人簿再40。", "guest_book_completed", (
         QuestStep("在復原館外看阿梨的客人簿。", "guest_book_completed", "guest_entry"),), visible_flags=("ch2_audit_submitted",)))
-    q.append(Quest("sq2_egret_sunday", "side", "問鷺週日的安排", "鷺的週日從不接案。", "20信用點。", "sq2_sunday_heard", (
-        QuestStep("在屋頂問鷺週日的安排。", "sq2_sunday_heard", "egret"),), visible_flags=("ch2_brief_done",)))
-    q.append(Quest("sq8_soup", "side", "替排隊的人把熱湯送到復原館", "港區街道排早班號碼的人走不開，託你把熱湯送給醒來的家人。", "40信用點。",
+    q.append(Quest("sq2_egret_sunday", "side", "問鷺禮拜天去哪裡", "鷺禮拜天從來不工作。", "20信用點。", "sq2_sunday_heard", (
+        QuestStep("在屋頂問鷺禮拜天去哪裡。", "sq2_sunday_heard", "egret"),), visible_flags=("ch2_brief_done",)))
+    q.append(Quest("sq8_soup", "side", "替排隊的人把熱湯送到復原館", "港區街道有人在排早班號碼，走不開，請你把熱湯送給剛醒來的家人。", "40信用點。",
                    "sq8_soup_paid", (
                        QuestStep("把熱湯放進復原館外的寄放架。", "sq8_soup_delivered", "soup_cubby"),
                        QuestStep("回港區街道告訴排隊的人。", "sq8_soup_paid", "street_flyer")),
                    visible_flags=("sq8_soup_taken",)))
-    q.append(Quest("sq4_radio", "side", "修好並聽清廣播", "工作檯上的收音機接線鬆了。", "20信用點。", "sq4_broadcast_heard", (
+    q.append(Quest("sq4_radio", "side", "修好收音機，聽聽看是什麼廣播", "工作檯上的收音機線鬆掉了。", "20信用點。", "sq4_broadcast_heard", (
         QuestStep("修好工作檯的收音機。", "sq4_broadcast_heard", "radio"),)))
 
 

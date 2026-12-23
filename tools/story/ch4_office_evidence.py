@@ -56,10 +56,10 @@ def add_office_evidence(source, dispatch):
     ), when=all_of(flag(OFFICE_OPEN), flag(LEDGER_SAVED)))
 
     source.quests.append(Quest(
-        "ch4_read_original_ledger", "main", "到辦公室保存原帳",
-        "舊廠房裡留著月報十七批次的原始帳頁，可以拿病房的取件聯來核對。",
-        "把原帳副本帶在身上。", LEDGER_SAVED,
-        (QuestStep("在工作臺核對取件聯，讀取原帳。", LEDGER_READ, "original_ledger"),
-         QuestStep("在帳本旁保存這一頁的副本。", LEDGER_SAVED, "original_ledger")),
+        "ch4_read_original_ledger", "main", "到辦公室抄一份原帳",
+        "月報十七那一批的原帳還在舊廠房裡，可以拿病房的取件聯去對。",
+        "拿到原帳的副本。", LEDGER_SAVED,
+        (QuestStep("到工作臺對取件聯，看原帳。", LEDGER_READ, "original_ledger"),
+         QuestStep("把這一頁抄下來。", LEDGER_SAVED, "original_ledger")),
         visible_flags=(OFFICE_OPEN,), completion_requires_steps=True,
     ))

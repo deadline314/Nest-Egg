@@ -335,59 +335,59 @@ def build_spec():
         for binding in POINTS
     })
     source.quests.append(Quest(
-        "ch4_ward_visit", "main", "帶回執去安養病房探訪棠",
-        "鷺在夾層病房外等凜，兩人約好先核對回執。",
-        "訪客可以進入安養病房。", CONSENT,
+        "ch4_ward_visit", "main", "帶回執去病房看棠",
+        "鷺在夾層病房外面等，約好先看回執。",
+        "可以進病房看棠。", CONSENT,
         (QuestStep("請老K把回執裝進防水袋。", WRAPPED, "old_k"),
          QuestStep("去外櫃檯找鷺簽訪客簿。", SIGNED, "egret"),
          QuestStep("到雨窗旁問棠能不能借取件聯。", CONSENT, "linden")),
     ))
     source.quests.append(Quest(
-        "ch4_ward_investigation", "main", "解開床頭櫃並取得公用取件聯",
-        "棠同意借出公用的取件聯，護士留下了兩段開櫃示範。",
-        "取件聯會指向月報十七批次的轉介去向。", COLLECTED,
-        (QuestStep("看走廊的桌緣示範。", DESK, "desk_demo"),
-         QuestStep("到窗邊上層看收音示範。", VOICE, "voice_demo"),
-         QuestStep("回床頭櫃輸入兩個訊號。", COLLECTED, "cabinet")),
+        "ch4_ward_investigation", "main", "打開床頭櫃，拿公用取件聯",
+        "棠答應借取件聯。櫃子怎麼開，護士留了兩段示範。",
+        "從取件聯知道月報十七那一批轉到哪裡去了。", COLLECTED,
+        (QuestStep("看走廊桌邊的示範。", DESK, "desk_demo"),
+         QuestStep("到窗邊上層看收音機的示範。", VOICE, "voice_demo"),
+         QuestStep("回床頭櫃，照著示範做兩次。", COLLECTED, "cabinet")),
         visible_flags=(CONSENT,), completion_requires_steps=True,
     ))
     source.quests.append(Quest(
-        "ch4_factory_entry", "main", "帶取件聯找舊廠的貨門",
-        "取件聯寫著舊廠代收，阿梨知道換班時用哪個入口。",
-        "找到廠房內可以安全停留的工作臺。", FLOOR,
-        (QuestStep("到復原館找阿梨問換班紀錄。", TIP, "ali"),
-         QuestStep("在舊廠外門核對公用取件聯。", MATCHED, "shift_board"),
-         QuestStep("到裝卸帶確認清掃範圍的邊界。", FLOOR, "workbench")),
+        "ch4_factory_entry", "main", "帶取件聯去找舊廠的貨門",
+        "取件聯上寫著舊廠代收。阿梨知道換班的人從哪裡進去。",
+        "找到廠房裡可以休息的工作臺。", FLOOR,
+        (QuestStep("到復原館問阿梨換班的事。", TIP, "ali"),
+         QuestStep("到舊廠外門，拿取件聯對班表。", MATCHED, "shift_board"),
+         QuestStep("到裝卸帶看清掃會掃到哪裡。", FLOOR, "workbench")),
         visible_flags=(COLLECTED,), completion_requires_steps=True,
     ))
     source.quests.append(Quest(
         "ch4_sweep_demonstration", "main", "在固定地面試一次清掃線",
-        "舊廠的清掃裝置會讓標記的掩體消失。",
-        "知道警示框和固定地面的位置。", SWEEP,
+        "舊廠的清掃裝置掃過去，有標記的掩體會不見。",
+        "知道哪裡會被掃到，哪裡站得住。", SWEEP,
         (QuestStep("在裝卸帶試一次清掃線。", SWEEP, "sweep_console"),),
         visible_flags=(FLOOR,),
     ))
 
     source.quests.append(Quest(
-        "ch4_safety_approach", "main", "穿過接線廊抵達安全臺",
-        "工作帶前有一道黃線，可以在外側停下做準備。",
-        "確認黃色邊界，聽清楚隊長的廣播。", BRIEFED,
+        "ch4_safety_approach", "main", "穿過接線廊，到安全臺",
+        "工作帶前面有一條黃線，在黃線外面可以先準備。",
+        "聽到隊長的廣播。", BRIEFED,
         (QuestStep("穿過接線廊，在安全臺聽廣播。", BRIEFED, "safety_instruction"),),
         visible_flags=(SWEEP,),
     ))
 
     source.quests.append(Quest(
         "ch4_factory_work", "main", "通過清理工作帶",
-        "白線會掃過測試箱和高架。可以在固定的工作臺旁等待，也可以換到另一層。",
-        "在工作帶另一端查到通往原帳的路徑。", WORK_CROSSED,
-        (QuestStep("避開白框，去工作帶另一端核對讀數。", WORK_CROSSED, "work_observation"),),
+        "白線會掃過測試箱和高架。可以在工作臺旁邊等，也可以換一層走。",
+        "知道怎麼走到原帳那裡。", WORK_CROSSED,
+        (QuestStep("避開白框，到工作帶另一頭看讀數。", WORK_CROSSED, "work_observation"),),
         visible_flags=(BRIEFED,),
     ))
 
     source.quests.append(Quest(
         "ch4_cleanup_battle", "main", "打開原帳辦公室",
-        "清理隊長守在前方的工作廊。鷺會在高處看著固定欄杆和清掃線。",
-        "清理隊長撤離後，辦公室的門會打開。", OFFICE,
+        "清理隊長守在前面的工作廊。鷺會在高處幫你看清掃線。",
+        "清理隊長離開後，辦公室的門會打開。", OFFICE,
         (QuestStep("通過清掃工作廊，打開辦公室。", OFFICE, "office_release"),),
         visible_flags=(WORK_CROSSED,),
     ))

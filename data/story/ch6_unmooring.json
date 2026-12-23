@@ -238,12 +238,12 @@
    "id": "ch6_approach_relay",
    "kind": "main",
    "title": "從港區廣場到中繼站",
-   "background": "燈已轉告公開帳本的請託。蘇在廣場的喇叭等凜。",
-   "reward": "已到中繼站前庭，確認水位。",
+   "background": "公開帳本的事，燈已經跟蘇說了。蘇在廣場的喇叭那頭等你。",
+   "reward": "到了中繼站前庭，看過水位。",
    "complete_flag": "ch6_yard_gauge_read",
    "steps": [
     {
-     "title": "用廣場的喇叭向蘇確認維修路線。",
+     "title": "用廣場的喇叭問蘇怎麼走。",
      "complete_flag": "ch6_su_approach_confirmed",
      "location": {
       "level": "res://data/levels/ch6_harbor_plaza.tres",
@@ -256,7 +256,7 @@
      "title_en": "Speak to Wake on the plaza speaker about the service passage."
     },
     {
-     "title": "從高架進前庭，查看水位尺。",
+     "title": "從高架進前庭，看水位尺。",
      "complete_flag": "ch6_yard_gauge_read",
      "location": {
       "level": "res://data/levels/ch6_broadcast_outside.tres",
@@ -283,13 +283,13 @@
   {
    "id": "ch6_relay_water",
    "kind": "main",
-   "title": "恢復廣播站的中繼電力",
-   "background": "先把屋簷雨槽分流，等刻針落到白線下，再接上備援電源。",
-   "reward": "可以從前庭進錄音室。",
+   "title": "讓廣播站恢復供電",
+   "background": "雨水一直往泵房流。要先把雨水引開，等水退到白線下面，才能接備援電源。",
+   "reward": "可以進錄音室了。",
    "complete_flag": "ch6_relay_powered",
    "steps": [
     {
-     "title": "在水位尺旁轉動分流手輪。",
+     "title": "轉水位尺旁邊的分流手輪。",
      "complete_flag": "ch6_relay_water_diverted",
      "location": {
       "level": "res://data/levels/ch6_broadcast_outside.tres",
@@ -302,7 +302,7 @@
      "title_en": "Turn the diversion valve by the gauge."
     },
     {
-     "title": "到泵房第一階退水。",
+     "title": "到泵房第一階把水排掉。",
      "complete_flag": "ch6_relay_water_drained",
      "location": {
       "level": "res://data/levels/ch6_broadcast_outside.tres",
@@ -315,7 +315,7 @@
      "title_en": "Use the drain on the first pump-house step."
     },
     {
-     "title": "到上層乾台接通備援。",
+     "title": "到上層乾台接備援電源。",
      "complete_flag": "ch6_relay_powered",
      "location": {
       "level": "res://data/levels/ch6_broadcast_outside.tres",
@@ -342,9 +342,9 @@
   {
    "id": "ch6_studio_trial",
    "kind": "main",
-   "title": "核對廣播站試音",
-   "background": "在門邊找蘇。到錄音室確認室內麥克風與字幕。",
-   "reward": "試音已確認，可以聯絡控制室。",
+   "title": "在廣播站試音",
+   "background": "蘇在錄音室門口。先試音，確定麥克風跟字幕都沒問題。",
+   "reward": "試音沒問題，可以聯絡控制室。",
    "complete_flag": "ch6_trial_broadcast_confirmed",
    "steps": [
     {
@@ -361,7 +361,7 @@
      "title_en": "Meet Wake outside the booth door."
     },
     {
-     "title": "在錄音室確認室內試音。",
+     "title": "進錄音室試音。",
      "complete_flag": "ch6_trial_broadcast_confirmed",
      "location": {
       "level": "res://data/levels/ch6_recording_booth.tres",
@@ -388,13 +388,13 @@
   {
    "id": "ch6_control_call",
    "kind": "main",
-   "title": "查看控制室的來電",
-   "background": "從錄音室接上燈的監聽畫面，再決定要怎麼處理來電。",
-   "reward": "已保存來電的去向。",
+   "title": "看控制室接到的電話",
+   "background": "從錄音室接上控制室，看是誰打來的，再決定電話給誰接。",
+   "reward": "決定了電話給誰接。",
    "complete_flag": "ch6_control_call_decided",
    "steps": [
     {
-     "title": "接上控制室，檢查中繼與通訊。",
+     "title": "接上控制室，看線路通不通。",
      "complete_flag": "ch6_control_call_decided",
      "location": {
       "level": "res://data/levels/ch6_recording_booth.tres",
@@ -422,12 +422,12 @@
    "id": "ch6_ali_rain_route",
    "kind": "main",
    "title": "沿雨巷找阿梨",
-   "background": "燈把電話接給凜。從前庭去市集外街，沿路找熟悉的屋號。",
-   "reward": "收到門廊的回覆，可以沿市集路口返回。",
+   "background": "阿梨的電話接過來了。從前庭去市集外街，沿路找她家的門牌。",
+   "reward": "知道阿梨去哪裡了，可以從市集路口回來。",
    "complete_flag": "ch6_ali_rain_arrival_resolved",
    "steps": [
     {
-     "title": "到市集外街照路標前進。",
+     "title": "到市集外街，跟著路標走。",
      "complete_flag": "ch6_ali_rain_arrival_resolved",
      "location": {
       "level": "res://data/levels/ch6_rain_chase_alley.tres",
@@ -447,7 +447,7 @@
    "requires_flags": [
     "ch6_control_call_decided"
    ],
-   "blocked_reason": "尚未在控制室確認轉接。",
+   "blocked_reason": "控制室的電話還沒轉過來。",
    "suggestion": "回控制台，決定電話要不要轉過去。",
    "title_ja": "雨の路地で梨を探す",
    "title_en": "Find Pear through the rain",
@@ -465,7 +465,7 @@
    "kind": "main",
    "title": "上廣播站的屋頂",
    "background": "通往屋頂的檢修梯從上面鎖著，站裡的人上不去。",
-   "reward": "檢修梯打開了，可以回廣場聽公告。",
+   "reward": "檢修梯打開了，可以回廣場聽結果。",
    "complete_flag": "ch6_roof_resolved",
    "steps": [
     {
@@ -505,13 +505,13 @@
   {
    "id": "ch6_broadcast_result",
    "kind": "main",
-   "title": "核對播出結果",
-   "background": "屋頂的事結束了。蘇在廣場的喇叭裡報這次播出的結果。",
-   "reward": "播出結果已確認。",
+   "title": "聽播出的結果",
+   "background": "屋頂的事結束了。蘇會在廣場的喇叭報這次播出的結果。",
+   "reward": "知道播出去之後怎麼樣了。",
    "complete_flag": "ch6_broadcast_settled",
    "steps": [
     {
-     "title": "回廣場聽蘇的公告。",
+     "title": "回廣場聽蘇報結果。",
      "complete_flag": "ch6_broadcast_settled",
      "location": {
       "level": "res://data/levels/ch6_harbor_plaza.tres",
@@ -538,13 +538,13 @@
   {
    "id": "ch6_booth_call",
    "kind": "main",
-   "title": "接聽電話亭的來電",
-   "background": "播出的結果出來後，電話亭巷的電話響了。",
-   "reward": "沈望的來電已接聽。",
+   "title": "接電話亭的電話",
+   "background": "播完以後，電話亭巷的電話響了。",
+   "reward": "接了沈望的電話。",
    "complete_flag": "ch6_shen_call_answered",
    "steps": [
     {
-     "title": "在電話亭接聽沈望的來電，再回當舖。",
+     "title": "到電話亭接沈望的電話，再回當舖。",
      "complete_flag": "ch6_shen_call_answered",
      "location": {
       "level": "res://data/levels/ch6_harbor_plaza.tres",
@@ -572,8 +572,8 @@
    "id": "ch6_go_home",
    "kind": "main",
    "title": "回當舖",
-   "background": "沈望的電話接完了，凜要先回當舖。",
-   "reward": "凜已回到當舖。",
+   "background": "沈望的電話講完了，先回當舖。",
+   "reward": "回到當舖了。",
    "complete_flag": "ch6_home_visited",
    "steps": [
     {
@@ -643,7 +643,7 @@
    "complete_flag": "ch6_counter_care_done",
    "steps": [
     {
-     "title": "回櫃台確認老K安全，陪他坐一會兒。",
+     "title": "回櫃台看老K坐好了沒，陪他坐一會兒。",
      "complete_flag": "ch6_counter_care_done",
      "location": {
       "level": "res://data/levels/ch6_pawnshop.tres",
@@ -671,12 +671,12 @@
    "id": "ch6_b10_register",
    "kind": "side",
    "title": "廣播站外的電話亭",
-   "background": "廣播站外的電話亭接上了港區線路。",
-   "reward": "廣播站外的電話亭登記好了。",
+   "background": "廣播站外的電話亭有訊號了。",
+   "reward": "死了以後，會在廣播站外的電話亭醒來。",
    "complete_flag": "ch6_b10_registered",
    "steps": [
     {
-     "title": "經過廣播站時，到 B10 試話並登記。",
+     "title": "到廣播站外的 B10 電話亭試話、登記。",
      "complete_flag": "ch6_b10_registered",
      "location": {
       "level": "res://data/levels/ch6_broadcast_outside.tres",
@@ -703,13 +703,13 @@
   {
    "id": "ch6_lamp_bed_ask",
    "kind": "side",
-   "title": "燈母親的病床",
-   "background": "廣播之後，燈還沒說他母親今晚睡在哪裡。",
-   "reward": "知道燈的母親今晚睡在哪裡。",
+   "title": "燈的媽媽今晚睡哪裡",
+   "background": "播完以後，燈一直沒說媽媽今晚睡哪裡。",
+   "reward": "知道燈的媽媽今晚睡哪裡。",
    "complete_flag": "ch6_lamp_bed_asked",
    "steps": [
     {
-     "title": "先問燈母親今晚住哪裡。",
+     "title": "問燈，他媽媽今晚睡哪裡。",
      "complete_flag": "ch6_lamp_bed_asked",
      "location": {
       "level": "res://data/levels/ch6_ward_reception.tres",
@@ -736,13 +736,13 @@
   {
    "id": "ch6_lamp_bed_find",
    "kind": "side",
-   "title": "找一處能過夜的床",
-   "background": "天穹把燈母親的床位收回去了。",
+   "title": "找一張今晚能睡的床",
+   "background": "天穹把燈的媽媽的床位收回去了。",
    "reward": "知道哪裡有床，也知道要多少錢。",
    "complete_flag": "ch6_lamp_bed_found",
    "steps": [
     {
-     "title": "問當班照護者怎麼照顧燈的母親。",
+     "title": "問當班照護者，燈的媽媽要怎麼照顧。",
      "complete_flag": "ch6_lamp_bed_care_agreed",
      "location": {
       "level": "res://data/levels/ch6_ward_reception.tres",
@@ -755,7 +755,7 @@
      "title_en": "Ask the caregiver on duty how to look after Wick's mother."
     },
     {
-     "title": "用病房門口的電話問灰道安養處。",
+     "title": "用病房門口的電話，打去問灰道安養處。",
      "complete_flag": "ch6_lamp_bed_found",
      "location": {
       "level": "res://data/levels/ch6_ward_reception.tres",

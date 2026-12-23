@@ -11,7 +11,7 @@ STREET_EXIT_X = 40
 PORCH_GATE = "⟲"
 STREET_GATE = "⇲"
 PORTALS = {
-    PORCH_GATE: ("pawnshop_back", "back_alley", "alley_pawnshop", "前往當舖後巷", "", ""),
+    PORCH_GATE: ("pawnshop_back", "back_alley", "alley_pawnshop", "去當舖後巷", "", ""),
     STREET_GATE: ("street_back", "back_alley", "alley_street", "轉進當舖後巷", "", ""),
     "⇵": ("alley_pawnshop", "pawnshop", "pawnshop_back", "回當舖", "", ""),
     "⇄": ("alley_street", "harbor_street", "street_back", "回港區街道", "", ""),

@@ -73,12 +73,12 @@
    "id": "ch5_blank_labels",
    "kind": "main",
    "title": "用電池燈照貨架上的標籤",
-   "background": "老K到樓下查漏水，店裡跳電了，只剩工作檯上那盞裝電池的燈。",
+   "background": "老K到樓下看漏水，店裡跳電了，只剩工作檯上那盞電池燈。",
    "reward": "看出哪兩張標籤的字不見了。",
    "complete_flag": "ch5_pawnshop_labels_matched",
    "steps": [
     {
-     "title": "拿起工作檯旁那盞電池燈。",
+     "title": "拿工作檯旁邊那盞電池燈。",
      "complete_flag": "ch5_lamp_taken",
      "location": {
       "level": "res://data/levels/ch5_pawnshop.tres",
@@ -91,7 +91,7 @@
      "title_en": "Pick up the battery lamp by the workbench."
     },
     {
-     "title": "把燈掛在貨架四周，照出字不見的標籤。",
+     "title": "把燈掛在貨架旁邊，找出字不見的標籤。",
      "complete_flag": "ch5_pawnshop_labels_matched",
      "location": {
       "level": "res://data/levels/ch5_pawnshop.tres",
@@ -148,13 +148,13 @@
   {
    "id": "ch5_pear_testimony",
    "kind": "main",
-   "title": "到復原館找阿梨核對日期",
-   "background": "當舖的帳已核對。要追查原帳的搬運費，去復原館問阿梨。",
-   "reward": "把阿梨留下的交班日期抄進帳冊。",
+   "title": "到復原館跟阿梨對日期",
+   "background": "當舖的帳看過了。原帳上的搬運費是誰付的，去復原館問阿梨。",
+   "reward": "把阿梨留的日期抄進帳冊。",
    "complete_flag": "ch5_pear_dates_confirmed",
    "steps": [
     {
-     "title": "到復原館吧台問阿梨灰衣人領款的日期。",
+     "title": "到復原館吧台，問阿梨灰衣人是哪幾天來的。",
      "complete_flag": "ch5_pear_dates_confirmed",
      "location": {
       "level": "res://data/levels/ch5_revival_lounge.tres",
@@ -182,12 +182,12 @@
    "id": "ch5_voice_lock",
    "kind": "main",
    "title": "打開後巷的聲音鎖",
-   "background": "阿梨的交班紀錄指向當舖後巷，門鎖裡存著一段門廊錄音。",
-   "reward": "後巷通往地下室樓梯。",
+   "background": "阿梨的日期查到當舖後巷。那裡的門鎖要聽聲音，裡面存著一段錄音。",
+   "reward": "後巷的門打開，可以下地下室。",
    "complete_flag": "ch5_basement_voice_unlocked",
    "steps": [
     {
-     "title": "在後巷用原本的話回答門鎖。",
+     "title": "到後巷，用當年的那句話回答門鎖。",
      "complete_flag": "ch5_basement_voice_unlocked",
      "location": {
       "level": "res://data/levels/ch5_back_alley.tres",
@@ -214,12 +214,12 @@
    "id": "ch5_basement_avoidance",
    "kind": "main",
    "title": "繞過灰衣人，查看梯口的外套",
-   "background": "下層可直接閃避，上層維修架可以跨過繩圈與圍堵。",
-   "reward": "從衣領辨認灰衣人，打開地下室的入口。",
+   "background": "走下面要閃開他，走上面的維修架可以從他頭上過去。",
+   "reward": "知道灰衣人是誰，打開地下室的門。",
    "complete_flag": "ch5_bian_coat_identified",
    "steps": [
     {
-     "title": "躲過搬運，等灰衣人走開再查看外套。",
+     "title": "躲開灰衣人，等他走了再看外套。",
      "complete_flag": "ch5_bian_coat_identified",
      "location": {
       "level": "res://data/levels/ch5_basement_stair.tres",
@@ -245,13 +245,13 @@
   {
    "id": "ch5_anchor_chair_record",
    "kind": "main",
-   "title": "到地下室核對錨椅登記",
-   "background": "必安的衣領留著收件章。地下室有搬運回單和同批次的座椅記錄。",
-   "reward": "把第十七批次的座椅登記抄進帳冊。",
+   "title": "到地下室看錨椅的登記",
+   "background": "必安的衣領上有收件章。地下室有搬運單，還有同一批椅子的紀錄。",
+   "reward": "把第十七批的登記抄進帳冊。",
    "complete_flag": "ch5_anchor_identity_confirmed",
    "steps": [
     {
-     "title": "到地下室的錨椅旁核對第十七批次。",
+     "title": "到地下室看錨椅上的第十七批登記。",
      "complete_flag": "ch5_anchor_identity_confirmed",
      "location": {
       "level": "res://data/levels/ch5_basement_archive.tres",
@@ -278,13 +278,13 @@
   {
    "id": "ch5_anchor_agreement",
    "kind": "main",
-   "title": "問清交易，讀完贖回附頁",
-   "background": "錨椅的登記已核對。老K回到樓梯旁，桌上有一份贖回附頁。",
-   "reward": "記下備份交換與贖回條件，等待本人同意。",
+   "title": "問清楚那筆交易，看完贖回附頁",
+   "background": "錨椅的登記看過了。老K在樓梯旁邊，桌上有一份贖回附頁。",
+   "reward": "知道備份換了什麼，還有怎麼贖回來。",
    "complete_flag": "ch5_redemption_clause_read",
    "steps": [
     {
-     "title": "到地下室樓梯旁向老K問備份交易。",
+     "title": "到地下室樓梯旁邊，問老K備份的事。",
      "complete_flag": "ch5_backup_trade_explained",
      "location": {
       "level": "res://data/levels/ch5_basement_archive.tres",
@@ -297,7 +297,7 @@
      "title_en": "Ask Old K about the backup deal by the basement stairs."
     },
     {
-     "title": "在檯燈下的桌上讀記憶贖回附頁。",
+     "title": "看檯燈下那份記憶贖回附頁。",
      "complete_flag": "ch5_redemption_clause_read",
      "location": {
       "level": "res://data/levels/ch5_basement_archive.tres",
@@ -324,13 +324,13 @@
   {
    "id": "ch5_ye_pawnshop_offer",
    "kind": "main",
-   "title": "回當舖聽葉的條件",
-   "background": "凜已看過贖回條文。葉正在當舖，桌上有一份同樣金額的保密要約。",
-   "reward": "確認拒簽，保留凜處置帳本的決定。",
+   "title": "回當舖聽葉開什麼條件",
+   "background": "贖回的條件看過了。葉在當舖，帶了一份保密要約，金額一模一樣。",
+   "reward": "不簽的話，帳本要怎麼辦由凜自己決定。",
    "complete_flag": "ch5_ye_offer_declined",
    "steps": [
     {
-     "title": "回當舖櫃台與葉談完，明確拒絕保密要約。",
+     "title": "回當舖櫃台跟葉談完，不簽保密要約。",
      "complete_flag": "ch5_ye_offer_declined",
      "location": {
       "level": "res://data/levels/ch5_pawnshop.tres",
@@ -357,13 +357,13 @@
   {
    "id": "ch5_gray_first_wage",
    "kind": "side",
-   "title": "接下第一期灰道工錢",
-   "background": "地下室的交班單可以自願接下。也可以走地面前往電話亭。",
-   "reward": "打開當舖地下室和電話亭之間的灰道。",
+   "title": "付灰道第一期的工錢",
+   "background": "地下室有一張交班單，要不要付都可以。不付就走上面的街去電話亭。",
+   "reward": "從當舖地下室可以走灰道到電話亭。",
    "complete_flag": "ch5_gray_return_unlatched",
    "steps": [
     {
-     "title": "查看地下室的交班單，選擇是否付款。",
+     "title": "看地下室的交班單，決定要不要付。",
      "complete_flag": "ch5_gray_first_wage_paid",
      "location": {
       "level": "res://data/levels/ch5_basement_archive.tres",
@@ -376,7 +376,7 @@
      "title_en": "Read the basement handover slip and decide whether to pay."
     },
     {
-     "title": "在灰道的小桌旁，從裡面打開回口。",
+     "title": "到灰道的小桌旁邊，從裡面把回口打開。",
      "complete_flag": "ch5_gray_return_unlatched",
      "location": {
       "level": "res://data/levels/ch5_gray_path.tres",
@@ -404,12 +404,12 @@
    "id": "ch5_ledger_call",
    "kind": "main",
    "title": "請燈準備公開帳本",
-   "background": "凜拒絕了買斷的要約。電話亭巷的話筒還能接通燈。",
-   "reward": "燈開始準備讓其他人看到帳本。",
+   "background": "保密要約沒有簽。電話亭巷的電話還打得到燈那裡。",
+   "reward": "燈開始想辦法讓大家看到帳本。",
    "complete_flag": "ch5_ledger_broadcast_requested",
    "steps": [
     {
-     "title": "到電話亭巷，撥電話把帳的事告訴燈。",
+     "title": "到電話亭巷打電話，把帳的事告訴燈。",
      "complete_flag": "ch5_ledger_broadcast_requested",
      "location": {
       "level": "res://data/levels/ch5_phone_alley.tres",
@@ -435,13 +435,13 @@
   {
    "id": "ch5_booth_call",
    "kind": "main",
-   "title": "接聽電話亭的來電",
-   "background": "播出的結果出來後，電話亭巷的電話響了。",
-   "reward": "沈望的來電已接聽。",
+   "title": "接電話亭的電話",
+   "background": "播完以後，電話亭巷的電話響了。",
+   "reward": "接了沈望的電話。",
    "complete_flag": "ch6_shen_call_answered",
    "steps": [
     {
-     "title": "在電話亭接聽沈望的來電，再回當舖。",
+     "title": "到電話亭接沈望的電話，再回當舖。",
      "complete_flag": "ch6_shen_call_answered",
      "location": {
       "level": "res://data/levels/ch5_phone_alley.tres",
@@ -469,8 +469,8 @@
    "id": "ch5_go_home",
    "kind": "main",
    "title": "回當舖",
-   "background": "沈望的電話接完了，凜要先回當舖。",
-   "reward": "凜已回到當舖。",
+   "background": "沈望的電話講完了，先回當舖。",
+   "reward": "回到當舖了。",
    "complete_flag": "ch6_home_visited",
    "steps": [
     {
@@ -1695,7 +1695,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "五萬二。……上面全部都是寫我的名字。",
+     "text": "五萬二。……上面寫的全都是我的名字。",
      "ja": "五万二千。……全部、私の名前だ。",
      "en": "Fifty-two thousand. ...All of it under my name."
     },

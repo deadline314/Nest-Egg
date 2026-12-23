@@ -67,10 +67,10 @@ def add_studio_trial(source, dispatch, request):
     ), when=ready, mode="animated", completion=(set_flag(TRIAL),), cancel_on_skip=True)
 
     source.quests.append(Quest(
-        "ch6_studio_trial", "main", "核對廣播站試音",
-        "在門邊找蘇。到錄音室確認室內麥克風與字幕。",
-        "試音已確認，可以聯絡控制室。", TRIAL,
+        "ch6_studio_trial", "main", "在廣播站試音",
+        "蘇在錄音室門口。先試音，確定麥克風跟字幕都沒問題。",
+        "試音沒問題，可以聯絡控制室。", TRIAL,
         (QuestStep("到錄音室門外找蘇。", MET, YARD_SU),
-         QuestStep("在錄音室確認室內試音。", TRIAL, BOOTH_SU)),
+         QuestStep("進錄音室試音。", TRIAL, BOOTH_SU)),
         visible_flags=(POWERED,), completion_requires_steps=True,
     ))

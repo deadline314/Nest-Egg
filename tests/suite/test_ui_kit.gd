@@ -187,7 +187,7 @@ func _test_small_heavy_text() -> void:
 
 ## 句尾一兩個字不單獨掉到下一行：各種寬度下，最後一行至少有 TAIL_CHARS 個字。
 func _test_kept_tail() -> void:
-	for text: String in ["回櫃台確認老K安全，陪他坐一會兒。", "聽老K說需要什麼，再到浴室幫他。", "扉を破るための散弾銃。近いほど痛い。"]:
+	for text: String in ["回櫃台看老K坐好了沒，陪他坐一會兒。", "聽老K說需要什麼，再到浴室幫他。", "扉を破るための散弾銃。近いほど痛い。"]:
 		var label := UiKit.label(UiKit.keep_tail(text), UiKit.FS_BODY)
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		runner.add_child(label)

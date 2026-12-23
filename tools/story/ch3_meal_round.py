@@ -95,7 +95,7 @@ def install_gatekeeper(source, dispatch, item):
 
 def quest():
     return Quest("ch3_reconcile", "main", "幫芷姐送午飯", "早班的護理員還沒到，芷姐一個人走不開。廚房照報表只給了三份粥。",
-                 "異議回執與180信用點。", "ch3_report_reconciled", (
+                 "異議回執和180信用點。", "ch3_report_reconciled", (
                      QuestStep("到裡面的走廊推餐車，燈亮的窗口都要送。", SERVED, "zhi_round"),
                      QuestStep("跟芷姐說午飯送完了。", "ch3_report_reconciled", "zhi_round")),
                  visible_flags=(STARTED,), completion_requires_steps=True)

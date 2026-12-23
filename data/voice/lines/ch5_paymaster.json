@@ -28,7 +28,7 @@
    ["ch5_t_lift_catch_01","懷錶跟雨衣。……他不會忘記寫的。","懐中時計と、レインコート。……書き忘れるような人じゃない。","The watch and the raincoat. ...He'd never forget to write one.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch5_t_confirm_fee": [
-   ["ch5_t_confirm_fee_01","五萬二。……上面全部都是寫我的名字。","五万二千。……全部、私の名前だ。","Fifty-two thousand. ...All of it under my name.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch5_t_confirm_fee_01","五萬二。……上面寫的全都是我的名字。","五万二千。……全部、私の名前だ。","Fifty-two thousand. ...All of it under my name.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch5_t_confirm_fee_02","那就沒有保費了。……阿梨的吧台誰都坐過，去問她。","じゃあ保険料なんてなかった。……梨のカウンターには誰でも座る。聞いてみよう。","So there was never any premium. ...Everybody sits at Pear's counter sooner or later. I'll ask her.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch5_t_pear_wait": [

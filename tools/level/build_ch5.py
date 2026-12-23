@@ -60,8 +60,8 @@ def _configure():
         raise ValueError("Chapter Five flood memory glyph already in use")
     kit.PORTALS[memory_key] = dict(
         id="flood_memory_chip", to="", mode=0, style="hidden", w=28, h=44,
-        prompt="{interact} 播放洪水回放", requires="ch5_anchor_identity_confirmed",
-        locked="先核對錨椅旁的登記記錄。",
+        prompt="{interact} 看洪水那一夜", requires="ch5_anchor_identity_confirmed",
+        locked="先看錨椅旁邊的登記。",
         local_replay="res://game/cutscene/local_replay/flood_memory.tscn",
     )
     TRANSLATIONS.update(anchor_layout.PROMPTS)

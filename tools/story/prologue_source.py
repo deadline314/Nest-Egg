@@ -135,16 +135,16 @@ def build():
         return {"title": title, "complete_flag": done_flag, "location": {"level": LEVEL, "cell": [x, y]}}
     quest = {"id": "ch1_prologue", "kind": "main", "title": "試完器材，回店吃飯",
              "background": "老K今天收了一批靶和訓練器，要你幫忙試。試完去廚房吃晚飯，鷺說有工作要給你。",
-             "reward": "練過基本動作，這趟沒有報酬。",
+             "reward": "把基本動作練過一遍，這次沒有報酬。",
              "complete_flag": "ch1_prologue_exit",
              "steps": [step("看看工作桌上今天要試的器材", "ch1_prologue_bench_done", 24),
-                       step("取下搬貨台上的試貨工具", "ch1_prologue_jump_done", 30, 17),
-                       step("試訓練槍的落點", "ch1_prologue_shot_done", 60),
-                       step("試橡膠靶的近戰手感", "ch1_prologue_melee_done", 79),
-                       step("試訓練器的正面防禦", "ch1_prologue_guard_done", 90),
-                       step("試地上的衝刺訓練線", "ch1_prologue_dash_done", 103),
-                       step("回櫃台，聽老K說明復原服務", "ch1_prologue_service_heard", 38),
-                       step("跟老K收尾，從旁邊的門回店裡", "ch1_prologue_exit", 40)]}
+                       step("拿搬貨台上的試貨工具", "ch1_prologue_jump_done", 30, 17),
+                       step("試試看訓練槍打得準不準", "ch1_prologue_shot_done", 60),
+                       step("用近戰打橡膠靶", "ch1_prologue_melee_done", 79),
+                       step("擋下訓練器的攻擊", "ch1_prologue_guard_done", 90),
+                       step("衝刺穿過地上的訓練線", "ch1_prologue_dash_done", 103),
+                       step("回櫃台，聽老K講復原的事", "ch1_prologue_service_heard", 38),
+                       step("跟老K說一聲，從旁邊的門回店裡", "ch1_prologue_exit", 40)]}
     defaults = {name: False for name in (
         "ch1_prologue_bench_done", "ch1_prologue_jump_done", "ch1_prologue_range_reached", "ch1_prologue_shot_done", "ch1_prologue_high_shot_done",
         "ch1_prologue_trainer_reached", "ch1_prologue_melee_done", "ch1_prologue_guard_done", "ch1_prologue_dash_done", "ch1_prologue_fall_shown",

@@ -82,9 +82,9 @@ def install(source, dispatch, chapter):
     _negotiation(source, dispatch)
     _read_papers(source, dispatch)
     source.quests.append(Quest(
-        "ch5_ye_pawnshop_offer", "main", "回當舖聽葉的條件",
-        "凜已看過贖回條文。葉正在當舖，桌上有一份同樣金額的保密要約。",
-        "確認拒簽，保留凜處置帳本的決定。", DECLINED,
-        (QuestStep("回當舖櫃台與葉談完，明確拒絕保密要約。", DECLINED, YE),),
+        "ch5_ye_pawnshop_offer", "main", "回當舖聽葉開什麼條件",
+        "贖回的條件看過了。葉在當舖，帶了一份保密要約，金額一模一樣。",
+        "不簽的話，帳本要怎麼辦由凜自己決定。", DECLINED,
+        (QuestStep("回當舖櫃台跟葉談完，不簽保密要約。", DECLINED, YE),),
         visible_flags=(CLAUSE_READ,), completion_requires_steps=True,
     ))

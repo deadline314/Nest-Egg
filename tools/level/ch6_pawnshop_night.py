@@ -25,7 +25,7 @@ PORTALS = (
     ("⍇", "bath_pawnshop", "ch6_pawnshop", "pawnshop_bath", "door", "", "",
      ("回廚房", "Back to the kitchen", "台所に戻る")),
     ("⟲", "pawnshop_back", "ch5_back_alley", "alley_pawnshop", "door", "", "",
-     ("前往當舖後巷", "Go to the pawnshop back alley", "質屋の裏路地へ")),
+     ("去當舖後巷", "Go to the pawnshop back alley", "質屋の裏路地へ")),
 )
 # 街道與後巷是第五章的區域，那兩扇當舖門平常通往第五章的店。第五章最後決定播出帳本以後，同一扇門改通夜裡的這一間，
 # 和廣場那扇門一起鎖到接過沈望的來電。

@@ -13,7 +13,7 @@ OBJECTS = (
 )
 PORTALS = (
     ("ⅵ", "relay_recording", "ch6_recording_booth", "recording_relay", "hidden", POWERED,
-     "先接通上層備援電源。",
+     "先接上層的備援電源。",
      ("進錄音室", "Enter the recording booth", "録音室に入る")),
     ("ⅶ", "recording_relay", "ch6_broadcast_outside", "relay_recording", "door", "", "",
      ("回廣播站前庭", "Return to the relay yard", "中継所前庭に戻る")),

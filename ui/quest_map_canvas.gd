@@ -226,7 +226,7 @@ func _region_map() -> void:
 			var resource := marker["resource"] as MechanismData
 			var open: bool = world.get("gate@%d,%d" % [cell.x, cell.y], resource.arena_gate) == true
 			if open:
-				text = _text(["這道閘門目前可以通行。", "このゲートは通れます。", "This gate is open."])
+				text = _text(["這道閘門現在過得去。", "このゲートは通れます。", "This gate is open."])
 				kind = "exit"
 				symbol = SYMBOLS[kind]
 				color = COLORS[kind]
@@ -261,12 +261,12 @@ func _region_map() -> void:
 	if path == player_path:
 		var point := _map_rect.position + player_position / layout.tile_size * factor
 		if _view.grow(1).has_point(point):
-			_button("marker:player", "▲", _text(["主角目前在這裡。", "ここが現在地です。", "Your current position."]), _player_marker_point(point), MARKER, Palette.CYAN)
+			_button("marker:player", "▲", _text(["你在這裡。", "ここが現在地です。", "Your current position."]), _player_marker_point(point), MARKER, Palette.CYAN)
 	if goal.get("level", "") == path:
 		var cell: Array = goal.get("cell", [0, 0])
 		var point := _map_rect.position + Vector2(cell[0] + 0.5, cell[1] + 1.0) * factor
 		if _view.grow(1).has_point(point):
-			var text := _text(["前往這裡完成追蹤中的步驟。", "追跡中の目標はここです。", "Go here for the tracked step."]) if goal_name.is_empty() else goal_name
+			var text := _text(["現在要去這裡。", "追跡中の目標はここです。", "Go here for the tracked step."]) if goal_name.is_empty() else goal_name
 			var marker := _button("marker:goal", "◎", text, point, MARKER, UiStyle.color(&"objective"))
 			if not goal_name.is_empty():
 				marker.pressed.connect(marker_selected.emit.bind(text))
@@ -312,7 +312,7 @@ func _pan_to(point: Vector2) -> bool:
 
 
 func _get_tooltip(at_position: Vector2) -> String:
-	return _text(["點選縮圖以跳到該處。", "縮図を選んでその場所へ移動します。", "Select the overview to inspect that location."]) if _overview.has_point(at_position) else ""
+	return _text(["點縮圖，跳到那個地方。", "縮図を選んでその場所へ移動します。", "Select the overview to inspect that location."]) if _overview.has_point(at_position) else ""
 
 
 func _gui_input(event: InputEvent) -> void:
@@ -486,7 +486,7 @@ func _world_map() -> void:
 		var tooltip := _text(["開啟%s的地圖。", "%sの地図を開きます。", "Open the map for %s."]) % area_name if shown \
 			else _text(["還沒去過的區域。", "まだ行っていないエリアです。", "An area you haven't reached."])
 		if activated_here:
-			tooltip += _text([" 復原點已啟用，無傳送功能。", " 復帰地点は有効です。転送はできません。", " Checkpoint active. No fast travel."])
+			tooltip += _text([" 復原點已啟用，不能傳送。", " 復帰地点は有効です。転送はできません。", " Checkpoint active. No fast travel."])
 		var accent := UiStyle.color(&"objective") if target else Palette.CYAN if current or known else Palette.UI_MUTED
 		if _wrap_names and UiKit.font().get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.caption_size()).x + 26.0 > node.x:
 			label = label.replace("（", "\n（")  # 要折行時折在括號前，不把括號裡的字拆開
