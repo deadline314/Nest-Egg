@@ -133,6 +133,9 @@
   "ch6_lamp_bed_found": false,
   "ch6_lamp_bed_moved": false,
   "ch6_lamp_bed_care_agreed": false,
+  "ch6_su_hat_asked": false,
+  "ch6_su_hat_told": false,
+  "ch6_su_hat_found": false,
   "ch6_roof_ready": false,
   "ch6_bath_ready": false,
   "ch6_bath_waiting": false,
@@ -758,6 +761,63 @@
    "title_en": "Find a Bed for the Night",
    "background_ja": "天穹が灯の母親のベッドを取り上げた。",
    "background_en": "Skydome has taken back Wick's mother's bed."
+  },
+  {
+   "id": "ch6_su_hat",
+   "kind": "side",
+   "title": "蘇的帽子是誰的",
+   "background": "蘇在錄音室整理稿子，手上一直拿著一頂舊帽子。",
+   "reward": "",
+   "complete_flag": "ch6_su_hat_told",
+   "steps": [
+    {
+     "title": "到錄音室問蘇那頂帽子的事。",
+     "complete_flag": "ch6_su_hat_asked",
+     "location": {
+      "level": "res://data/levels/ch6_recording_booth.tres",
+      "cell": [
+       21,
+       19
+      ]
+     },
+     "title_ja": "録音室で蘇に帽子のことを聞く。",
+     "title_en": "Ask Wake about the cap in the recording booth."
+    },
+    {
+     "title": "到病房外的櫃檯查名冊。",
+     "complete_flag": "ch6_su_hat_found",
+     "location": {
+      "level": "res://data/levels/ch6_ward_reception.tres",
+      "cell": [
+       23,
+       19
+      ]
+     },
+     "title_ja": "病棟の受付で名簿を調べる。",
+     "title_en": "Check the register at the ward reception."
+    },
+    {
+     "title": "回錄音室告訴蘇。",
+     "complete_flag": "ch6_su_hat_told",
+     "location": {
+      "level": "res://data/levels/ch6_recording_booth.tres",
+      "cell": [
+       21,
+       19
+      ]
+     },
+     "title_ja": "録音室に戻って蘇に伝える。",
+     "title_en": "Go back to the booth and tell Wake."
+    }
+   ],
+   "visible_flags": [
+    "ch6_counter_care_done"
+   ],
+   "completion_requires_steps": true,
+   "title_ja": "蘇の帽子の持ち主",
+   "title_en": "Whose Cap Is It",
+   "background_ja": "録音室で原稿を片づけている蘇が、ずっと古い帽子を手にしている。",
+   "background_en": "Wake is tidying her scripts in the booth, and she hasn't put that old cap down."
   }
  ],
  "scenes": {
@@ -5634,7 +5694,7 @@
      "do": "scene",
      "id": "ch6_plaza_speaker",
      "pos": [
-      165,
+      147,
       237
      ],
      "zoom": 2.0,
@@ -5653,7 +5713,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      104.0,
+      84.0,
       296
      ],
      "facing": 1,
@@ -7703,7 +7763,7 @@
      "do": "move",
      "id": "rin",
      "to": [
-      397.0,
+      373.0,
       292
      ],
      "time": 2.0,
@@ -7717,8 +7777,8 @@
     {
      "do": "pose",
      "id": "rin",
-     "pose": "half_squat",
-     "pose_reason": "彎下來提凳子。",
+     "pose": "squat",
+     "pose_reason": "蹲下來提凳子。",
      "pose_support": "兩腳踩著店裡的地板。"
     },
     {
@@ -7773,7 +7833,7 @@
      "do": "move",
      "id": "rin",
      "to": [
-      485.0,
+      461.0,
       292
      ],
      "time": 1.7,
@@ -7782,13 +7842,9 @@
     {
      "do": "pose",
      "id": "rin",
-     "pose": "half_squat",
-     "pose_reason": "彎下來提凳子。",
+     "pose": "squat",
+     "pose_reason": "蹲下來提凳子。",
      "pose_support": "兩腳踩著店裡的地板。"
-    },
-    {
-     "do": "wait",
-     "time": 1.0
     },
     {
      "do": "reach",
@@ -7798,7 +7854,7 @@
       494.0,
       251.3
      ],
-     "time": 0.3,
+     "time": 0.9,
      "wait": true,
      "angle": 1.2,
      "grip": true
@@ -8051,10 +8107,10 @@
     {
      "do": "camera",
      "pos": [
-      340.0,
-      246.0
+      316.0,
+      275.0
      ],
-     "zoom": 2.8,
+     "zoom": 6.5,
      "time": 2.0
     },
     {
@@ -8066,8 +8122,8 @@
      "id": "k",
      "hand": "front",
      "to": [
-      305.0,
-      279.0
+      299.0,
+      284.0
      ],
      "time": 0.8,
      "wait": true,
@@ -8082,8 +8138,8 @@
      "id": "k",
      "hand": "front",
      "to": [
-      313.0,
-      279.0
+      307.0,
+      284.0
      ],
      "time": 0.5,
      "wait": true,
@@ -8098,8 +8154,8 @@
      "id": "k",
      "hand": "front",
      "to": [
-      306.0,
-      279.0
+      300.0,
+      284.0
      ],
      "time": 0.6,
      "wait": true,
@@ -9651,6 +9707,728 @@
    "when": {
     "not": {
      "flag": "ali_call_relayed",
+     "equals": true
+    }
+   }
+  },
+  "ch6_t_hat_ask_heard_consent": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "scene",
+     "id": "ch6_su_hat_brim",
+     "pos": [
+      320.0,
+      187.0
+     ],
+     "zoom": 0.87,
+     "fade": 0.5
+    },
+    {
+     "do": "wait",
+     "time": 0.6
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "妳在廣播裡說的帽子，就是這一頂嗎？",
+     "ja": "放送で話してた帽子って、これのこと？",
+     "en": "Is this the cap you talked about on the radio?"
+    },
+    {
+     "do": "say",
+     "speaker": "su",
+     "text": "對，到現在還沒有人來領。妳看帽沿裡面，有縫一個字。",
+     "ja": "そう。まだ誰も取りに来ていない。つばの内側に字が一つ縫ってある。見て。",
+     "en": "Yes. Nobody has come for it yet. There's a word sewn inside the brim. Look."
+    },
+    {
+     "do": "wait",
+     "time": 1.0
+    },
+    {
+     "do": "say",
+     "speaker": "su",
+     "text": "這個字是桐。我以前結過婚，這應該是我先生的名字。",
+     "ja": "桐と読む。私は昔、結婚していた。たぶん夫の名前だと思う。",
+     "en": "It says Paulownia. I was married once. I think this was my husband's name."
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "妳不是說，名字要問過本人才可以念嗎？",
+     "ja": "名前は本人に聞いてからじゃないと読まないって、言ってなかった？",
+     "en": "Didn't you say you only read a name after asking the person?"
+    },
+    {
+     "do": "say",
+     "speaker": "su",
+     "text": "所以我沒有在廣播裡念。我只是想知道他現在睡在哪一床。",
+     "ja": "だから放送では読んでいない。今どのベッドで寝ているのか、知りたいだけ。",
+     "en": "That's why I never read it on air. I only want to know which bed he's sleeping in now."
+    },
+    {
+     "do": "wait",
+     "time": 0.35
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "病房的櫃檯有名冊，我去幫妳查。帽子妳先留著。",
+     "ja": "病棟の受付に名簿があるから、見てくるよ。帽子は持ってて。",
+     "en": "The ward desk keeps a register. I'll go look for you. You hold on to the cap."
+    }
+   ],
+   "pose_policy": "supported",
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_counter_care_done",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch6_su_hat_asked",
+       "equals": true
+      }
+     },
+     {
+      "flag": "sq4_broadcast_heard",
+      "equals": true
+     },
+     {
+      "flag": "ch4_voice_demo_read",
+      "equals": true
+     }
+    ]
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch6_su_hat_asked",
+     "value": true
+    }
+   ],
+   "completion_policy": "main_terminal_results_v1"
+  },
+  "ch6_t_hat_ask_heard_plain": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "scene",
+     "id": "ch6_su_hat_brim",
+     "pos": [
+      320.0,
+      187.0
+     ],
+     "zoom": 0.87,
+     "fade": 0.5
+    },
+    {
+     "do": "wait",
+     "time": 0.6
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "妳在廣播裡說的帽子，就是這一頂嗎？",
+     "ja": "放送で話してた帽子って、これのこと？",
+     "en": "Is this the cap you talked about on the radio?"
+    },
+    {
+     "do": "say",
+     "speaker": "su",
+     "text": "對，到現在還沒有人來領。妳看帽沿裡面，有縫一個字。",
+     "ja": "そう。まだ誰も取りに来ていない。つばの内側に字が一つ縫ってある。見て。",
+     "en": "Yes. Nobody has come for it yet. There's a word sewn inside the brim. Look."
+    },
+    {
+     "do": "wait",
+     "time": 1.0
+    },
+    {
+     "do": "say",
+     "speaker": "su",
+     "text": "這個字是桐。我以前結過婚，這應該是我先生的名字。",
+     "ja": "桐と読む。私は昔、結婚していた。たぶん夫の名前だと思う。",
+     "en": "It says Paulownia. I was married once. I think this was my husband's name."
+    },
+    {
+     "do": "say",
+     "speaker": "su",
+     "text": "我想知道他現在睡在哪一床。",
+     "ja": "今どのベッドで寝ているのか、知りたい。",
+     "en": "I'd like to know which bed he's sleeping in now."
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "病房的櫃檯有名冊，我去幫妳查。帽子妳先留著。",
+     "ja": "病棟の受付に名簿があるから、見てくるよ。帽子は持ってて。",
+     "en": "The ward desk keeps a register. I'll go look for you. You hold on to the cap."
+    }
+   ],
+   "pose_policy": "supported",
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_counter_care_done",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch6_su_hat_asked",
+       "equals": true
+      }
+     },
+     {
+      "flag": "sq4_broadcast_heard",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch4_voice_demo_read",
+       "equals": true
+      }
+     }
+    ]
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch6_su_hat_asked",
+     "value": true
+    }
+   ],
+   "completion_policy": "main_terminal_results_v1"
+  },
+  "ch6_t_hat_ask_new_consent": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "scene",
+     "id": "ch6_su_hat_brim",
+     "pos": [
+      320.0,
+      187.0
+     ],
+     "zoom": 0.87,
+     "fade": 0.5
+    },
+    {
+     "do": "wait",
+     "time": 0.6
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "妳手上那頂帽子是誰的？",
+     "ja": "その手に持ってる帽子、誰の？",
+     "en": "Whose cap is that you're holding?"
+    },
+    {
+     "do": "say",
+     "speaker": "su",
+     "text": "我也不知道，到現在還沒有人來領。妳看帽沿裡面，有縫一個字。",
+     "ja": "私も知らない。まだ誰も取りに来ていない。つばの内側に字が一つ縫ってある。見て。",
+     "en": "I don't know either. Nobody has come for it yet. There's a word sewn inside the brim. Look."
+    },
+    {
+     "do": "wait",
+     "time": 1.0
+    },
+    {
+     "do": "say",
+     "speaker": "su",
+     "text": "這個字是桐。我以前結過婚，這應該是我先生的名字。",
+     "ja": "桐と読む。私は昔、結婚していた。たぶん夫の名前だと思う。",
+     "en": "It says Paulownia. I was married once. I think this was my husband's name."
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "妳不是說，名字要問過本人才可以念嗎？",
+     "ja": "名前は本人に聞いてからじゃないと読まないって、言ってなかった？",
+     "en": "Didn't you say you only read a name after asking the person?"
+    },
+    {
+     "do": "say",
+     "speaker": "su",
+     "text": "所以我沒有在廣播裡念。我只是想知道他現在睡在哪一床。",
+     "ja": "だから放送では読んでいない。今どのベッドで寝ているのか、知りたいだけ。",
+     "en": "That's why I never read it on air. I only want to know which bed he's sleeping in now."
+    },
+    {
+     "do": "wait",
+     "time": 0.35
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "病房的櫃檯有名冊，我去幫妳查。帽子妳先留著。",
+     "ja": "病棟の受付に名簿があるから、見てくるよ。帽子は持ってて。",
+     "en": "The ward desk keeps a register. I'll go look for you. You hold on to the cap."
+    }
+   ],
+   "pose_policy": "supported",
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_counter_care_done",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch6_su_hat_asked",
+       "equals": true
+      }
+     },
+     {
+      "not": {
+       "flag": "sq4_broadcast_heard",
+       "equals": true
+      }
+     },
+     {
+      "flag": "ch4_voice_demo_read",
+      "equals": true
+     }
+    ]
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch6_su_hat_asked",
+     "value": true
+    }
+   ],
+   "completion_policy": "main_terminal_results_v1"
+  },
+  "ch6_t_hat_ask_new_plain": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "scene",
+     "id": "ch6_su_hat_brim",
+     "pos": [
+      320.0,
+      187.0
+     ],
+     "zoom": 0.87,
+     "fade": 0.5
+    },
+    {
+     "do": "wait",
+     "time": 0.6
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "妳手上那頂帽子是誰的？",
+     "ja": "その手に持ってる帽子、誰の？",
+     "en": "Whose cap is that you're holding?"
+    },
+    {
+     "do": "say",
+     "speaker": "su",
+     "text": "我也不知道，到現在還沒有人來領。妳看帽沿裡面，有縫一個字。",
+     "ja": "私も知らない。まだ誰も取りに来ていない。つばの内側に字が一つ縫ってある。見て。",
+     "en": "I don't know either. Nobody has come for it yet. There's a word sewn inside the brim. Look."
+    },
+    {
+     "do": "wait",
+     "time": 1.0
+    },
+    {
+     "do": "say",
+     "speaker": "su",
+     "text": "這個字是桐。我以前結過婚，這應該是我先生的名字。",
+     "ja": "桐と読む。私は昔、結婚していた。たぶん夫の名前だと思う。",
+     "en": "It says Paulownia. I was married once. I think this was my husband's name."
+    },
+    {
+     "do": "say",
+     "speaker": "su",
+     "text": "我想知道他現在睡在哪一床。",
+     "ja": "今どのベッドで寝ているのか、知りたい。",
+     "en": "I'd like to know which bed he's sleeping in now."
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "病房的櫃檯有名冊，我去幫妳查。帽子妳先留著。",
+     "ja": "病棟の受付に名簿があるから、見てくるよ。帽子は持ってて。",
+     "en": "The ward desk keeps a register. I'll go look for you. You hold on to the cap."
+    }
+   ],
+   "pose_policy": "supported",
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_counter_care_done",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch6_su_hat_asked",
+       "equals": true
+      }
+     },
+     {
+      "not": {
+       "flag": "sq4_broadcast_heard",
+       "equals": true
+      }
+     },
+     {
+      "not": {
+       "flag": "ch4_voice_demo_read",
+       "equals": true
+      }
+     }
+    ]
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch6_su_hat_asked",
+     "value": true
+    }
+   ],
+   "completion_policy": "main_terminal_results_v1"
+  },
+  "ch6_t_hat_wait": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "su",
+     "text": "名冊晚上也可以看。外面還在下雨，妳路上小心。",
+     "ja": "名簿は夜でも見られる。外はまだ雨だから、気をつけて。",
+     "en": "You can see the register at night too. It's still raining out there, so be careful."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_su_hat_asked",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch6_su_hat_found",
+       "equals": true
+      }
+     }
+    ]
+   }
+  },
+  "ch6_t_hat_tell_scarf": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "找到了，他就住在裡面那間病房。……妳要去看他嗎？",
+     "ja": "見つけたよ。奥の病室にいる。……会いに行く？",
+     "en": "I found him. He's in the ward at the back. ...Do you want to go see him?"
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "他床邊掛著一條女人的圍巾。",
+     "ja": "ベッドの横に、女物のマフラーが掛かってた。",
+     "en": "There's a woman's scarf hanging by his bed."
+    },
+    {
+     "do": "say",
+     "speaker": "su",
+     "text": "我以前也有一條圍巾，不知道丟在哪裡了。",
+     "ja": "私も昔、マフラーを持っていた。どこでなくしたのか覚えていない。",
+     "en": "I used to have a scarf too. I don't know where I lost it."
+    },
+    {
+     "do": "wait",
+     "time": 0.35
+    },
+    {
+     "do": "say",
+     "speaker": "su",
+     "text": "……帽沿有一段線鬆掉了，我先把它補好。",
+     "ja": "……つばの糸が少しほつれている。先に直しておく。",
+     "en": "...Some of the stitching on the brim has come loose. I'll mend that first."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_su_hat_found",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch6_su_hat_told",
+       "equals": true
+      }
+     },
+     {
+      "flag": "ch4_ward_scarf_seen",
+      "equals": true
+     }
+    ]
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch6_su_hat_told",
+     "value": true
+    }
+   ],
+   "completion_policy": "main_terminal_results_v1"
+  },
+  "ch6_t_register_search_scarf": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "caregiver",
+     "text": "名冊放在這裡看就好，不要拿走喔。",
+     "ja": "名簿はここで見てくださいね。持っていかないで。",
+     "en": "You can read the register right here. Just don't take it with you."
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "……有了，桐。以前是開碼頭吊車的，住在裡面那間病房。",
+     "ja": "……あった、桐。昔は港でクレーンを動かしてた人で、奥の病室にいる。",
+     "en": "...Here he is, Paulownia. He used to run a crane at the docks. He's in the ward at the back."
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "這個床號我看過，就寫在那條圍巾上面。",
+     "ja": "このベッドの番号、見たことある。あのマフラーに書いてあった。",
+     "en": "I've seen this bed number. It was written on that scarf."
+    },
+    {
+     "do": "wait",
+     "time": 0.35
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "訪客那一欄是空的，都沒有人來看過他。",
+     "ja": "面会の欄が空っぽ。誰も会いに来てないんだ。",
+     "en": "The visitor column is empty. Nobody has ever come to see him."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_su_hat_asked",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch6_su_hat_found",
+       "equals": true
+      }
+     },
+     {
+      "flag": "ch4_ward_scarf_seen",
+      "equals": true
+     }
+    ]
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch6_su_hat_found",
+     "value": true
+    }
+   ],
+   "completion_policy": "main_terminal_results_v1"
+  },
+  "ch6_t_hat_tell_plain": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "找到了，他就住在裡面那間病房。……妳要去看他嗎？",
+     "ja": "見つけたよ。奥の病室にいる。……会いに行く？",
+     "en": "I found him. He's in the ward at the back. ...Do you want to go see him?"
+    },
+    {
+     "do": "say",
+     "speaker": "su",
+     "text": "他有沒有說帽子不見了？",
+     "ja": "帽子がなくなったって、言っていなかった？",
+     "en": "Did he say anything about losing a cap?"
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "晚上不能進去，我沒有看到他。",
+     "ja": "夜は中に入れないから、会ってはいないんだ。",
+     "en": "They don't let anyone in at night. I didn't get to see him."
+    },
+    {
+     "do": "wait",
+     "time": 0.35
+    },
+    {
+     "do": "say",
+     "speaker": "su",
+     "text": "……帽沿有一段線鬆掉了，我先把它補好。",
+     "ja": "……つばの糸が少しほつれている。先に直しておく。",
+     "en": "...Some of the stitching on the brim has come loose. I'll mend that first."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_su_hat_found",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch6_su_hat_told",
+       "equals": true
+      }
+     },
+     {
+      "not": {
+       "flag": "ch4_ward_scarf_seen",
+       "equals": true
+      }
+     }
+    ]
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch6_su_hat_told",
+     "value": true
+    }
+   ],
+   "completion_policy": "main_terminal_results_v1"
+  },
+  "ch6_t_register_search_plain": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "caregiver",
+     "text": "名冊放在這裡看就好，不要拿走喔。",
+     "ja": "名簿はここで見てくださいね。持っていかないで。",
+     "en": "You can read the register right here. Just don't take it with you."
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "……有了，桐。以前是開碼頭吊車的，住在裡面那間病房。",
+     "ja": "……あった、桐。昔は港でクレーンを動かしてた人で、奥の病室にいる。",
+     "en": "...Here he is, Paulownia. He used to run a crane at the docks. He's in the ward at the back."
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "訪客那一欄是空的，都沒有人來看過他。",
+     "ja": "面会の欄が空っぽ。誰も会いに来てないんだ。",
+     "en": "The visitor column is empty. Nobody has ever come to see him."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_su_hat_asked",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch6_su_hat_found",
+       "equals": true
+      }
+     },
+     {
+      "not": {
+       "flag": "ch4_ward_scarf_seen",
+       "equals": true
+      }
+     }
+    ]
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch6_su_hat_found",
+     "value": true
+    }
+   ],
+   "completion_policy": "main_terminal_results_v1"
+  },
+  "ch6_t_hat_told": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "su",
+     "text": "帽子還沒有補好。妳要是先看到他，不要跟他說我是誰。",
+     "ja": "帽子はまだ直っていない。先に会うことがあっても、私が誰かは言わないで。",
+     "en": "The cap isn't mended yet. If you see him before I do, don't tell him who I am."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "flag": "ch6_su_hat_told",
+    "equals": true
+   }
+  },
+  "ch6_t_register_found": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "桐的名字還在名冊上，訪客那一欄還是空的。",
+     "ja": "桐の名前は名簿に残っている。面会の欄は空っぽのままだ。",
+     "en": "Paulownia's name is still in the register. The visitor column is still empty."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "flag": "ch6_su_hat_found",
+    "equals": true
+   }
+  },
+  "ch6_t_register_closed": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "病人的名冊，上面寫著名字跟床號。",
+     "ja": "患者の名簿。名前とベッドの番号が書いてある。",
+     "en": "The patient register. It lists names and bed numbers."
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "我現在沒有要找誰。",
+     "ja": "今は誰も探してない。",
+     "en": "I'm not looking for anyone right now."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "not": {
+     "flag": "ch6_su_hat_asked",
      "equals": true
     }
    }
@@ -11608,6 +12386,332 @@
       }
      },
      "target": "ch6_t_bed_caregiver_kept"
+    }
+   ]
+  },
+  "ch6_dispatch_su_hat": {
+   "mode": "dispatch",
+   "routes": [
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "flag": "ch6_counter_care_done",
+          "equals": true
+         },
+         {
+          "not": {
+           "flag": "ch6_su_hat_asked",
+           "equals": true
+          }
+         },
+         {
+          "flag": "sq4_broadcast_heard",
+          "equals": true
+         },
+         {
+          "flag": "ch4_voice_demo_read",
+          "equals": true
+         }
+        ]
+       },
+       {
+        "not": {
+         "flag": "ch6_su_hat_asked",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_hat_ask_heard_consent"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "flag": "ch6_counter_care_done",
+          "equals": true
+         },
+         {
+          "not": {
+           "flag": "ch6_su_hat_asked",
+           "equals": true
+          }
+         },
+         {
+          "flag": "sq4_broadcast_heard",
+          "equals": true
+         },
+         {
+          "not": {
+           "flag": "ch4_voice_demo_read",
+           "equals": true
+          }
+         }
+        ]
+       },
+       {
+        "not": {
+         "flag": "ch6_su_hat_asked",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_hat_ask_heard_plain"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "flag": "ch6_counter_care_done",
+          "equals": true
+         },
+         {
+          "not": {
+           "flag": "ch6_su_hat_asked",
+           "equals": true
+          }
+         },
+         {
+          "not": {
+           "flag": "sq4_broadcast_heard",
+           "equals": true
+          }
+         },
+         {
+          "flag": "ch4_voice_demo_read",
+          "equals": true
+         }
+        ]
+       },
+       {
+        "not": {
+         "flag": "ch6_su_hat_asked",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_hat_ask_new_consent"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "flag": "ch6_counter_care_done",
+          "equals": true
+         },
+         {
+          "not": {
+           "flag": "ch6_su_hat_asked",
+           "equals": true
+          }
+         },
+         {
+          "not": {
+           "flag": "sq4_broadcast_heard",
+           "equals": true
+          }
+         },
+         {
+          "not": {
+           "flag": "ch4_voice_demo_read",
+           "equals": true
+          }
+         }
+        ]
+       },
+       {
+        "not": {
+         "flag": "ch6_su_hat_asked",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_hat_ask_new_plain"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "ch6_su_hat_asked",
+        "equals": true
+       },
+       {
+        "not": {
+         "flag": "ch6_su_hat_found",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_hat_wait"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "flag": "ch6_su_hat_found",
+          "equals": true
+         },
+         {
+          "not": {
+           "flag": "ch6_su_hat_told",
+           "equals": true
+          }
+         },
+         {
+          "flag": "ch4_ward_scarf_seen",
+          "equals": true
+         }
+        ]
+       },
+       {
+        "not": {
+         "flag": "ch6_su_hat_told",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_hat_tell_scarf"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "flag": "ch6_su_hat_found",
+          "equals": true
+         },
+         {
+          "not": {
+           "flag": "ch6_su_hat_told",
+           "equals": true
+          }
+         },
+         {
+          "not": {
+           "flag": "ch4_ward_scarf_seen",
+           "equals": true
+          }
+         }
+        ]
+       },
+       {
+        "not": {
+         "flag": "ch6_su_hat_told",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_hat_tell_plain"
+    },
+    {
+     "when": {
+      "flag": "ch6_su_hat_told",
+      "equals": true
+     },
+     "target": "ch6_t_hat_told"
+    }
+   ]
+  },
+  "ch6_dispatch_ward_register": {
+   "mode": "dispatch",
+   "routes": [
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "flag": "ch6_su_hat_asked",
+          "equals": true
+         },
+         {
+          "not": {
+           "flag": "ch6_su_hat_found",
+           "equals": true
+          }
+         },
+         {
+          "flag": "ch4_ward_scarf_seen",
+          "equals": true
+         }
+        ]
+       },
+       {
+        "not": {
+         "flag": "ch6_su_hat_found",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_register_search_scarf"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "flag": "ch6_su_hat_asked",
+          "equals": true
+         },
+         {
+          "not": {
+           "flag": "ch6_su_hat_found",
+           "equals": true
+          }
+         },
+         {
+          "not": {
+           "flag": "ch4_ward_scarf_seen",
+           "equals": true
+          }
+         }
+        ]
+       },
+       {
+        "not": {
+         "flag": "ch6_su_hat_found",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_register_search_plain"
+    },
+    {
+     "when": {
+      "flag": "ch6_su_hat_found",
+      "equals": true
+     },
+     "target": "ch6_t_register_found"
+    },
+    {
+     "when": {
+      "not": {
+       "flag": "ch6_su_hat_asked",
+       "equals": true
+      }
+     },
+     "target": "ch6_t_register_closed"
     }
    ]
   }

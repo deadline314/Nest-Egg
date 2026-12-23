@@ -248,6 +248,68 @@
   ],
   "ch6_t_bed_caregiver_kept": [
    ["ch6_t_bed_caregiver_kept_01","妳要找側窗那床嗎？她已經睡了，這個時間不能探病喔。","窓際のベッドの方？　もう眠ってます。この時間、面会はできません。","The bed by the side window? She's asleep. No visitors at this hour.",{"emotion":"tired","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_hat_ask_heard_consent": [
+   ["ch6_t_hat_ask_heard_consent_01","妳在廣播裡說的帽子，就是這一頂嗎？","放送で話してた帽子って、これのこと？","Is this the cap you talked about on the radio?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch6_t_hat_ask_heard_consent_02","對，到現在還沒有人來領。妳看帽沿裡面，有縫一個字。","そう。まだ誰も取りに来ていない。つばの内側に字が一つ縫ってある。見て。","Yes. Nobody has come for it yet. There's a word sewn inside the brim. Look.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_hat_ask_heard_consent_03","這個字是桐。我以前結過婚，這應該是我先生的名字。","桐と読む。私は昔、結婚していた。たぶん夫の名前だと思う。","It says Paulownia. I was married once. I think this was my husband's name.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_hat_ask_heard_consent_04","妳不是說，名字要問過本人才可以念嗎？","名前は本人に聞いてからじゃないと読まないって、言ってなかった？","Didn't you say you only read a name after asking the person?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"rhetorical"}],
+   ["ch6_t_hat_ask_heard_consent_05","所以我沒有在廣播裡念。我只是想知道他現在睡在哪一床。","だから放送では読んでいない。今どのベッドで寝ているのか、知りたいだけ。","That's why I never read it on air. I only want to know which bed he's sleeping in now.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_hat_ask_heard_consent_06","病房的櫃檯有名冊，我去幫妳查。帽子妳先留著。","病棟の受付に名簿があるから、見てくるよ。帽子は持ってて。","The ward desk keeps a register. I'll go look for you. You hold on to the cap.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_hat_ask_heard_plain": [
+   ["ch6_t_hat_ask_heard_plain_01","妳在廣播裡說的帽子，就是這一頂嗎？","放送で話してた帽子って、これのこと？","Is this the cap you talked about on the radio?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch6_t_hat_ask_heard_plain_02","對，到現在還沒有人來領。妳看帽沿裡面，有縫一個字。","そう。まだ誰も取りに来ていない。つばの内側に字が一つ縫ってある。見て。","Yes. Nobody has come for it yet. There's a word sewn inside the brim. Look.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_hat_ask_heard_plain_03","這個字是桐。我以前結過婚，這應該是我先生的名字。","桐と読む。私は昔、結婚していた。たぶん夫の名前だと思う。","It says Paulownia. I was married once. I think this was my husband's name.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_hat_ask_heard_plain_04","我想知道他現在睡在哪一床。","今どのベッドで寝ているのか、知りたい。","I'd like to know which bed he's sleeping in now.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_hat_ask_heard_plain_05","病房的櫃檯有名冊，我去幫妳查。帽子妳先留著。","病棟の受付に名簿があるから、見てくるよ。帽子は持ってて。","The ward desk keeps a register. I'll go look for you. You hold on to the cap.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_hat_ask_new_consent": [
+   ["ch6_t_hat_ask_new_consent_01","妳手上那頂帽子是誰的？","その手に持ってる帽子、誰の？","Whose cap is that you're holding?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch6_t_hat_ask_new_consent_02","我也不知道，到現在還沒有人來領。妳看帽沿裡面，有縫一個字。","私も知らない。まだ誰も取りに来ていない。つばの内側に字が一つ縫ってある。見て。","I don't know either. Nobody has come for it yet. There's a word sewn inside the brim. Look.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_hat_ask_new_consent_03","這個字是桐。我以前結過婚，這應該是我先生的名字。","桐と読む。私は昔、結婚していた。たぶん夫の名前だと思う。","It says Paulownia. I was married once. I think this was my husband's name.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_hat_ask_new_consent_04","妳不是說，名字要問過本人才可以念嗎？","名前は本人に聞いてからじゃないと読まないって、言ってなかった？","Didn't you say you only read a name after asking the person?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"rhetorical"}],
+   ["ch6_t_hat_ask_new_consent_05","所以我沒有在廣播裡念。我只是想知道他現在睡在哪一床。","だから放送では読んでいない。今どのベッドで寝ているのか、知りたいだけ。","That's why I never read it on air. I only want to know which bed he's sleeping in now.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_hat_ask_new_consent_06","病房的櫃檯有名冊，我去幫妳查。帽子妳先留著。","病棟の受付に名簿があるから、見てくるよ。帽子は持ってて。","The ward desk keeps a register. I'll go look for you. You hold on to the cap.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_hat_ask_new_plain": [
+   ["ch6_t_hat_ask_new_plain_01","妳手上那頂帽子是誰的？","その手に持ってる帽子、誰の？","Whose cap is that you're holding?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch6_t_hat_ask_new_plain_02","我也不知道，到現在還沒有人來領。妳看帽沿裡面，有縫一個字。","私も知らない。まだ誰も取りに来ていない。つばの内側に字が一つ縫ってある。見て。","I don't know either. Nobody has come for it yet. There's a word sewn inside the brim. Look.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_hat_ask_new_plain_03","這個字是桐。我以前結過婚，這應該是我先生的名字。","桐と読む。私は昔、結婚していた。たぶん夫の名前だと思う。","It says Paulownia. I was married once. I think this was my husband's name.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_hat_ask_new_plain_04","我想知道他現在睡在哪一床。","今どのベッドで寝ているのか、知りたい。","I'd like to know which bed he's sleeping in now.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_hat_ask_new_plain_05","病房的櫃檯有名冊，我去幫妳查。帽子妳先留著。","病棟の受付に名簿があるから、見てくるよ。帽子は持ってて。","The ward desk keeps a register. I'll go look for you. You hold on to the cap.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_hat_wait": [
+   ["ch6_t_hat_wait_01","名冊晚上也可以看。外面還在下雨，妳路上小心。","名簿は夜でも見られる。外はまだ雨だから、気をつけて。","You can see the register at night too. It's still raining out there, so be careful.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_hat_tell_scarf": [
+   ["ch6_t_hat_tell_scarf_01","找到了，他就住在裡面那間病房。……妳要去看他嗎？","見つけたよ。奥の病室にいる。……会いに行く？","I found him. He's in the ward at the back. ...Do you want to go see him?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch6_t_hat_tell_scarf_02","他床邊掛著一條女人的圍巾。","ベッドの横に、女物のマフラーが掛かってた。","There's a woman's scarf hanging by his bed.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_hat_tell_scarf_03","我以前也有一條圍巾，不知道丟在哪裡了。","私も昔、マフラーを持っていた。どこでなくしたのか覚えていない。","I used to have a scarf too. I don't know where I lost it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_hat_tell_scarf_04","……帽沿有一段線鬆掉了，我先把它補好。","……つばの糸が少しほつれている。先に直しておく。","...Some of the stitching on the brim has come loose. I'll mend that first.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_register_search_scarf": [
+   ["ch6_t_register_search_scarf_01","名冊放在這裡看就好，不要拿走喔。","名簿はここで見てくださいね。持っていかないで。","You can read the register right here. Just don't take it with you.",{"emotion":"tired","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
+   ["ch6_t_register_search_scarf_02","……有了，桐。以前是開碼頭吊車的，住在裡面那間病房。","……あった、桐。昔は港でクレーンを動かしてた人で、奥の病室にいる。","...Here he is, Paulownia. He used to run a crane at the docks. He's in the ward at the back.",{"emotion":"tired","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
+   ["ch6_t_register_search_scarf_03","這個床號我看過，就寫在那條圍巾上面。","このベッドの番号、見たことある。あのマフラーに書いてあった。","I've seen this bed number. It was written on that scarf.",{"emotion":"tired","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
+   ["ch6_t_register_search_scarf_04","訪客那一欄是空的，都沒有人來看過他。","面会の欄が空っぽ。誰も会いに来てないんだ。","The visitor column is empty. Nobody has ever come to see him.",{"emotion":"tired","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_hat_tell_plain": [
+   ["ch6_t_hat_tell_plain_01","找到了，他就住在裡面那間病房。……妳要去看他嗎？","見つけたよ。奥の病室にいる。……会いに行く？","I found him. He's in the ward at the back. ...Do you want to go see him?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch6_t_hat_tell_plain_02","他有沒有說帽子不見了？","帽子がなくなったって、言っていなかった？","Did he say anything about losing a cap?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch6_t_hat_tell_plain_03","晚上不能進去，我沒有看到他。","夜は中に入れないから、会ってはいないんだ。","They don't let anyone in at night. I didn't get to see him.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_hat_tell_plain_04","……帽沿有一段線鬆掉了，我先把它補好。","……つばの糸が少しほつれている。先に直しておく。","...Some of the stitching on the brim has come loose. I'll mend that first.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_register_search_plain": [
+   ["ch6_t_register_search_plain_01","名冊放在這裡看就好，不要拿走喔。","名簿はここで見てくださいね。持っていかないで。","You can read the register right here. Just don't take it with you.",{"emotion":"tired","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
+   ["ch6_t_register_search_plain_02","……有了，桐。以前是開碼頭吊車的，住在裡面那間病房。","……あった、桐。昔は港でクレーンを動かしてた人で、奥の病室にいる。","...Here he is, Paulownia. He used to run a crane at the docks. He's in the ward at the back.",{"emotion":"tired","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
+   ["ch6_t_register_search_plain_03","訪客那一欄是空的，都沒有人來看過他。","面会の欄が空っぽ。誰も会いに来てないんだ。","The visitor column is empty. Nobody has ever come to see him.",{"emotion":"tired","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_hat_told": [
+   ["ch6_t_hat_told_01","帽子還沒有補好。妳要是先看到他，不要跟他說我是誰。","帽子はまだ直っていない。先に会うことがあっても、私が誰かは言わないで。","The cap isn't mended yet. If you see him before I do, don't tell him who I am.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_register_closed": [
+   ["ch6_t_register_closed_01","我現在沒有要找誰。","今は誰も探してない。","I'm not looking for anyone right now.",{"emotion":"tired","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
   ]
  }
 }

@@ -36,7 +36,7 @@ STOOL_TOP = FLOOR - 21 * SCALE
 STOOL_GRIP = [48, 8]                     # 提凳子的地方：坐墊左邊（凳子圖的像素）
 STOOL_MASS = [82, 120]                   # 凳子的重心
 K_START, K_EDGE, K_DOWN = 470.0, 319.0, 337.0      # 坐下時背剛好貼著櫃台右端
-RIN_START, RIN_STOOL, RIN_KNEEL = 556.0, STOOL_X - 1.0, 374.0
+RIN_START, RIN_STOOL, RIN_KNEEL = 556.0, STOOL_X - 25.0, 374.0      # 凳子在她身前，不是在她身下
 KNEE = [344.0, 263.0]                    # 他的膝蓋
 RAG_SCALE = round(SCALE * 9.0 / rag_art.SOURCE[0], 4)
 RAG_GRIP = rag_art.RIN_GRIP
@@ -48,7 +48,7 @@ RIN_PALM = [73, 40]
 SHOT_SHOP = dict(x=400.0, y=214.0, zoom=1.5)
 SHOT_DOWN = dict(x=380.0, y=226.0, zoom=1.8)
 SHOT_TALK = dict(x=366.0, y=226.0, zoom=2.0)
-SHOT_HAND = dict(x=340.0, y=246.0, zoom=2.8)
+SHOT_HAND = dict(x=316.0, y=275.0, zoom=6.5)       # 只有他的手、袖口和地上的抹布
 FEET = 236.0
 SIT_REASON = "站不住，扶著桌沿滑坐下來。"
 SIT_SUPPORT = "坐在店裡的地板上，背靠櫃台右端。"
@@ -126,8 +126,8 @@ def fall_steps() -> tuple[dict, ...]:
         dict(do="prop_hold", id=STOOL, actor="rin", hand="front", point=STOOL_GRIP, hang=STOOL_MASS),
         pose("rin", "idle"),
         dict(do="reach", id="rin", hand="front", space="carry", load=0.55, contact=RIN_PALM, time=0.6, wait=True),
-        move("rin", RIN_STOOL + STOOL_MOVE, FLOOR, t=1.7), *_bend(),
-        _reach("rin", [STOOL_X + STOOL_MOVE + STOOL_GRIP[0] * STOOL_SCALE, STOOL_TOP + STOOL_GRIP[1] * STOOL_SCALE], 0.3, angle=1.2),
+        move("rin", RIN_STOOL + STOOL_MOVE, FLOOR, t=1.7), _bend()[0],      # 邊蹲邊往前放，凳子才不會停在她身下
+        _reach("rin", [STOOL_X + STOOL_MOVE + STOOL_GRIP[0] * STOOL_SCALE, STOOL_TOP + STOOL_GRIP[1] * STOOL_SCALE], 0.9, angle=1.2),
         dict(do="prop_release", id=STOOL), _stool(), sfx("felt_slide", -22), _let_go("rin"),
         pose("rin", "idle"), move("rin", RIN_KNEEL, FLOOR, t=1.6),
         *_kneel(), wait(0.4),
@@ -135,7 +135,7 @@ def fall_steps() -> tuple[dict, ...]:
 
 
 def _bend() -> tuple:
-    return pose("rin", "half_squat", pose_reason="彎下來提凳子。", pose_support="兩腳踩著店裡的地板。"), wait(1.0)
+    return pose("rin", "squat", pose_reason="蹲下來提凳子。", pose_support="兩腳踩著店裡的地板。"), wait(1.0)
 
 
 def _kneel() -> tuple:
@@ -152,7 +152,7 @@ def _look_up(who: str = "k") -> dict:
 
 def talk_steps() -> tuple[dict, ...]:
     """三句對答，最後停在他摸索抹布的手。略過前一段的人從這裡開始看，所以每個人都先擺好。"""
-    grope = [K_DOWN - 32.0, FLOOR - 13.0]
+    grope = [K_DOWN - 38.0, FLOOR - 8.0]      # 指尖碰到地板；抹布就在右邊，他沒有摸到
     return (
         stage(STAGE_ID, SHOT_TALK["x"], SHOT_TALK["y"], zoom=SHOT_TALK["zoom"], fade_in=0.0, feet=FEET),
         _stool(), *_rag(rag_art.USED, RAG_FLOOR),

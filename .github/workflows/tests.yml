@@ -83,6 +83,7 @@ jobs:
           python3 -B tools/audio/test_apply_placements.py
           python3 -B tools/assets/test_fetch_kenney.py
           python3 -B tools/comfyui/test_runtime_probe.py
+          python3 -B tools/level/test_ch2_layout.py
           python3 -B tools/release/test_campaign_release.py
           python3 -B tools/level/test_ch3_layout.py
           python3 -B tools/release/test_chapter_gate.py
@@ -143,6 +144,7 @@ jobs:
           icon_python="$RUNNER_TEMP/item-icon-check/bin/python"
           "$icon_python" -m pip install --only-binary=:all: "Pillow==12.2.0" numpy scipy opencv-python-headless
           "$icon_python" tools/art/test_item_icon_ownership.py
+          "$icon_python" -B tools/test_bg49_evidence.py
           "$icon_python" -B tools/assets/test_prop_line_endings.py
           "$icon_python" -B tools/assets/test_stage_extension.py
           "$icon_python" -B tools/assets/test_story_staging_art.py

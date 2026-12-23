@@ -1,0 +1,31 @@
+{
+ "camera": {
+  "pos": [
+   320.0,
+   187.0
+  ],
+  "zoom": 0.87
+ },
+ "floor": 330.0,
+ "layers": [
+  {
+   "kind": "gradient",
+   "top": "#04050c",
+   "bottom": "#04050c",
+   "parallax": 0.0
+  },
+  {
+   "kind": "sprite",
+   "id": "hat",
+   "path": "res://art/environment/scene_props/ch6_su_hat/ch6_su_hat__brim.png",
+   "pos": [
+    0.0,
+    0.0
+   ],
+   "scale": 0.5,
+   "source_width": 1280,
+   "filter": "linear",
+   "lighting": "baked"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/npc_data.gd" id="1_npc_data"]
+[ext_resource type="Script" path="res://data/scripts/npc_talk.gd" id="2_npc_talk"]
+[ext_resource type="Script" path="res://data/scripts/npc_hand_rest.gd" id="3_npc_hand_rest"]
+[ext_resource type="Texture2D" path="res://art/environment/scene_props/ch6_su_hat/ch6_su_hat__cap.png" id="4_ch6_su_hat__cap"]
+
+[sub_resource type="Resource" id="Resource_0"]
+script = ExtResource("2_npc_talk")
+scene = &"ch6_dispatch_su_hat"
+
+[sub_resource type="Resource" id="Resource_1"]
+script = ExtResource("3_npc_hand_rest")
+hand = &"front"
+at = Vector2(-8, -31)
+angle = 1.5708
+contact = Vector2(75.5, 40)
+texture = ExtResource("4_ch6_su_hat__cap")
+grip = Vector2(41, 16)
+texture_scale = 0.17
+
+[resource]
+script = ExtResource("1_npc_data")
+id = &"ch6_su_hat"
+display_name = "蘇"
+speaker = "su"
+rig_id = "su"
+spawn_requires_flag = &"ch6_counter_care_done"
+loop = &""
+facing = -1
+prompt = "{interact} 和蘇說話"
+localized_prompts = Dictionary[String, String]({"en": "{interact} Talk to Wake", "ja": "{interact} 蘇と話す"})
+talks = Array[ExtResource("2_npc_talk")]([SubResource("Resource_0")])
+bystander = true
+hand_rests = Array[ExtResource("3_npc_hand_rest")]([SubResource("Resource_1")])
+offset_x = 8

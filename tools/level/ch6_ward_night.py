@@ -15,6 +15,7 @@ ALLEY_COL, ALLEY_GLYPH = 27, "⎘"
 OBJECTS = (
     ("⎔", "bed_phone", "病房門口的電話亭", ROOM, 8, 19, ("拿起電話", "Pick up the phone", "受話器を取る")),
     ("⎕", "bed_caregiver", "當班照護者", ROOM, 27, 19, ("和當班照護者說話", "Talk to the caregiver on duty", "当番の介護員と話す")),
+    ("⎖", "ward_register", "病人名冊", ROOM, 23, 19, ("看病人名冊", "Read the patient register", "患者名簿を見る")),
 )
 STATES = {"bed_caregiver": dict(speaker="caregiver", rig="nurse", loop="glance", facing=-1, kind=0)}
 THEME = ("facility_floor", ["facility_wall"], "ward_wall", 0.0, "sky_storm_steel", ["clinic", "mezzanine", "nursing_ward", "anchor_phone_booth"])

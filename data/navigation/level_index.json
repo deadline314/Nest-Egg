@@ -537,7 +537,7 @@
 			"height": 24.0,
 			"id": "ch6_recording_booth",
 			"layout_path": "res://data/levels/ch6_recording_booth_map.json",
-			"sha256": "502ef3f7686f21ad05075f5774edbd3fcb46b9c95f0a7c5ab0124a738929e8b6",
+			"sha256": "f9438f37552d6b2a1ebb0ea27be06e2daebfe9303dded2319cc04f31299dee22",
 			"tile_size": 16.0
 		},
 		{
@@ -546,7 +546,7 @@
 			"height": 24.0,
 			"id": "ch6_ward_reception",
 			"layout_path": "res://data/levels/ch6_ward_reception_map.json",
-			"sha256": "29233d3dd8c40632f63053f0f5d44d62859aa02453df586bfb4b06dff1cea9ef",
+			"sha256": "79240be0c68009eae588d6ea677395740a3c7a59468936d850a5b8b1e8128b2b",
 			"tile_size": 16.0
 		},
 		{

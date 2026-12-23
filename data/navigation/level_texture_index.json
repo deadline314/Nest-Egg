@@ -6461,8 +6461,8 @@
 		},
 		"res://data/levels/ch6_recording_booth.tres": {
 			"layout": "res://data/levels/ch6_recording_booth_map.json",
-			"level_sha256": "502ef3f7686f21ad05075f5774edbd3fcb46b9c95f0a7c5ab0124a738929e8b6",
-			"layout_sha256": "a195cfeec37eb271a9abb55cd07fdfcb5240adf96eeb67e103d1d9533cdb1816",
+			"level_sha256": "f9438f37552d6b2a1ebb0ea27be06e2daebfe9303dded2319cc04f31299dee22",
+			"layout_sha256": "d29cebfaeb8366d14505f13fad3d0650bf2dcfabfbfbd80d3611333b54724141",
 			"paths": {
 				"res://art/environment/scene_props/recording_booth/recording_booth__mixing_console.png": true,
 				"res://art/environment/scene_props/recording_booth/recording_booth__mixing_console_n.png": false,
@@ -6540,8 +6540,8 @@
 		},
 		"res://data/levels/ch6_ward_reception.tres": {
 			"layout": "res://data/levels/ch6_ward_reception_map.json",
-			"level_sha256": "29233d3dd8c40632f63053f0f5d44d62859aa02453df586bfb4b06dff1cea9ef",
-			"layout_sha256": "eb9b0510973bc5683bc9efb8cd48c33df313457ea98c5b3c22a3f66bdfdadea5",
+			"level_sha256": "79240be0c68009eae588d6ea677395740a3c7a59468936d850a5b8b1e8128b2b",
+			"layout_sha256": "8707b3aae314ee7e3cbd69db8e0909874d06c0e7931582cf4099f0f4ccecc3de",
 			"paths": {
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth.png": true,
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth_n.png": false,

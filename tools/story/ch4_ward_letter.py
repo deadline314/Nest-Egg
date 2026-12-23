@@ -4,6 +4,7 @@ from ch1_closure import Option, all_of, flag, grant, negate, set_flag
 WITNESS_NOTE = "ch4_linden_witness_note"
 WITNESS_NOTED = "ch4_linden_witnesses_noted"
 WARD_SCARF = "ch4_b_ward_scarf"
+SCARF_SEEN = "ch4_ward_scarf_seen"     # 第六章查名冊時認得出這個床號（NE-574）
 
 
 def add_ward_letter(source, dispatch, consent: str, collected: str):
@@ -41,4 +42,4 @@ def add_ward_letter(source, dispatch, consent: str, collected: str):
     source.add(WARD_SCARF, "15", (
         ("rin", "圍巾上面沒有名字，只有寫床號。"),
         ("rin", "……摸起來還溫溫的，剛剛應該有人拿過。"),
-    ), mode="radio")
+    ), mode="animated", completion=(set_flag(SCARF_SEEN),))

@@ -1,25 +1,34 @@
 """Scene 6.03 staging under the relay canopy and on the isolated booth feed."""
 
+from ch6_pawnshop_night import COUNTER_DONE
 from ch6_relay_water import POWERED
 
 MET = "ch6_su_studio_met"
 TRIAL = "ch6_trial_broadcast_confirmed"
 YARD_SU = "su_canopy"
 BOOTH_SU = "su_booth"
+HAT_SU = "su_hat"          # 同一個位置，陪老K坐過以後的蘇：手上拿著帽子（NE-574）
 MONITOR = "trial_monitor"
 BOOTH_SU_X = 22
+# 她面向調音台與門口，手上捏著帽身、帽舌朝外；手固定的人不轉身。
+HAT_HELD = dict(facing=-1, bystander=True, offset_x=8.0, hand_rests=[dict(
+    hand="front", at=[-8.0, -31.0], angle=1.5708, contact=[75.5, 40.0], grip=[41, 16], texture_scale=0.17,   # 圖匯入時縮成一半（64 像素寬），這裡用縮過的像素
+    texture="res://art/environment/scene_props/ch6_su_hat/ch6_su_hat__cap.png")])
 
 OBJECTS = (
     ("ⓢ", YARD_SU, "蘇", "broadcast_outside", 53, 19,
      ("問蘇錄音室的事", "Check the booth with Wake", "蘇と録音室を確認する")),
     ("ⓣ", BOOTH_SU, "蘇", "recording_booth", BOOTH_SU_X, 19,
      ("和蘇試音", "Check the microphone with Wake", "蘇とマイクを確認する")),
+    ("ⓗ", HAT_SU, "蘇", "recording_booth", BOOTH_SU_X - 1, 19,
+     ("和蘇說話", "Talk to Wake", "蘇と話す")),
     ("ⓜ", MONITOR, "試音稿", "recording_booth", 18, 19,
      ("看試音稿", "Read the rehearsal script", "音声テストの原稿を読む")),
 )
 PEOPLE = {
     YARD_SU: dict(spawn_requires_flag=POWERED, spawn_unless_flag=MET),
-    BOOTH_SU: dict(spawn_requires_flag=MET),
+    BOOTH_SU: dict(spawn_requires_flag=MET, spawn_unless_flag=COUNTER_DONE),
+    HAT_SU: dict(spawn_requires_flag=COUNTER_DONE, **HAT_HELD),
 }
 
 

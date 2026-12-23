@@ -1778,6 +1778,346 @@
           }
         ]
       }
+    },
+    {
+      "id": "ch6_t_hat_ask_heard_consent",
+      "source": "res://data/story/ch6_unmooring.json",
+      "npc": "res://data/npcs/ch6_su_hat.tres",
+      "levels": [
+        "res://data/levels/ch6_recording_booth.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "mode": "animated",
+        "then": "",
+        "when": {
+          "all": [
+            {
+              "flag": "ch6_counter_care_done",
+              "equals": true
+            },
+            {
+              "not": {
+                "flag": "ch6_su_hat_asked",
+                "equals": true
+              }
+            },
+            {
+              "flag": "sq4_broadcast_heard",
+              "equals": true
+            },
+            {
+              "flag": "ch4_voice_demo_read",
+              "equals": true
+            }
+          ]
+        },
+        "operations": [
+          {
+            "kind": "flag",
+            "id": "ch6_su_hat_asked",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ch6_t_hat_ask_heard_plain",
+      "source": "res://data/story/ch6_unmooring.json",
+      "npc": "res://data/npcs/ch6_su_hat.tres",
+      "levels": [
+        "res://data/levels/ch6_recording_booth.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "mode": "animated",
+        "then": "",
+        "when": {
+          "all": [
+            {
+              "flag": "ch6_counter_care_done",
+              "equals": true
+            },
+            {
+              "not": {
+                "flag": "ch6_su_hat_asked",
+                "equals": true
+              }
+            },
+            {
+              "flag": "sq4_broadcast_heard",
+              "equals": true
+            },
+            {
+              "not": {
+                "flag": "ch4_voice_demo_read",
+                "equals": true
+              }
+            }
+          ]
+        },
+        "operations": [
+          {
+            "kind": "flag",
+            "id": "ch6_su_hat_asked",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ch6_t_hat_ask_new_consent",
+      "source": "res://data/story/ch6_unmooring.json",
+      "npc": "res://data/npcs/ch6_su_hat.tres",
+      "levels": [
+        "res://data/levels/ch6_recording_booth.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "mode": "animated",
+        "then": "",
+        "when": {
+          "all": [
+            {
+              "flag": "ch6_counter_care_done",
+              "equals": true
+            },
+            {
+              "not": {
+                "flag": "ch6_su_hat_asked",
+                "equals": true
+              }
+            },
+            {
+              "not": {
+                "flag": "sq4_broadcast_heard",
+                "equals": true
+              }
+            },
+            {
+              "flag": "ch4_voice_demo_read",
+              "equals": true
+            }
+          ]
+        },
+        "operations": [
+          {
+            "kind": "flag",
+            "id": "ch6_su_hat_asked",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ch6_t_hat_ask_new_plain",
+      "source": "res://data/story/ch6_unmooring.json",
+      "npc": "res://data/npcs/ch6_su_hat.tres",
+      "levels": [
+        "res://data/levels/ch6_recording_booth.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "mode": "animated",
+        "then": "",
+        "when": {
+          "all": [
+            {
+              "flag": "ch6_counter_care_done",
+              "equals": true
+            },
+            {
+              "not": {
+                "flag": "ch6_su_hat_asked",
+                "equals": true
+              }
+            },
+            {
+              "not": {
+                "flag": "sq4_broadcast_heard",
+                "equals": true
+              }
+            },
+            {
+              "not": {
+                "flag": "ch4_voice_demo_read",
+                "equals": true
+              }
+            }
+          ]
+        },
+        "operations": [
+          {
+            "kind": "flag",
+            "id": "ch6_su_hat_asked",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ch6_t_hat_tell_scarf",
+      "source": "res://data/story/ch6_unmooring.json",
+      "npc": "res://data/npcs/ch6_su_hat.tres",
+      "levels": [
+        "res://data/levels/ch6_recording_booth.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "mode": "animated",
+        "then": "",
+        "when": {
+          "all": [
+            {
+              "flag": "ch6_su_hat_found",
+              "equals": true
+            },
+            {
+              "not": {
+                "flag": "ch6_su_hat_told",
+                "equals": true
+              }
+            },
+            {
+              "flag": "ch4_ward_scarf_seen",
+              "equals": true
+            }
+          ]
+        },
+        "operations": [
+          {
+            "kind": "flag",
+            "id": "ch6_su_hat_told",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ch6_t_register_search_scarf",
+      "source": "res://data/story/ch6_unmooring.json",
+      "npc": "res://data/npcs/ch6_ward_register.tres",
+      "levels": [
+        "res://data/levels/ch6_ward_reception.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "mode": "animated",
+        "then": "",
+        "when": {
+          "all": [
+            {
+              "flag": "ch6_su_hat_asked",
+              "equals": true
+            },
+            {
+              "not": {
+                "flag": "ch6_su_hat_found",
+                "equals": true
+              }
+            },
+            {
+              "flag": "ch4_ward_scarf_seen",
+              "equals": true
+            }
+          ]
+        },
+        "operations": [
+          {
+            "kind": "flag",
+            "id": "ch6_su_hat_found",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ch6_t_hat_tell_plain",
+      "source": "res://data/story/ch6_unmooring.json",
+      "npc": "res://data/npcs/ch6_su_hat.tres",
+      "levels": [
+        "res://data/levels/ch6_recording_booth.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "mode": "animated",
+        "then": "",
+        "when": {
+          "all": [
+            {
+              "flag": "ch6_su_hat_found",
+              "equals": true
+            },
+            {
+              "not": {
+                "flag": "ch6_su_hat_told",
+                "equals": true
+              }
+            },
+            {
+              "not": {
+                "flag": "ch4_ward_scarf_seen",
+                "equals": true
+              }
+            }
+          ]
+        },
+        "operations": [
+          {
+            "kind": "flag",
+            "id": "ch6_su_hat_told",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ch6_t_register_search_plain",
+      "source": "res://data/story/ch6_unmooring.json",
+      "npc": "res://data/npcs/ch6_ward_register.tres",
+      "levels": [
+        "res://data/levels/ch6_ward_reception.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "mode": "animated",
+        "then": "",
+        "when": {
+          "all": [
+            {
+              "flag": "ch6_su_hat_asked",
+              "equals": true
+            },
+            {
+              "not": {
+                "flag": "ch6_su_hat_found",
+                "equals": true
+              }
+            },
+            {
+              "not": {
+                "flag": "ch4_ward_scarf_seen",
+                "equals": true
+              }
+            }
+          ]
+        },
+        "operations": [
+          {
+            "kind": "flag",
+            "id": "ch6_su_hat_found",
+            "value": true
+          }
+        ]
+      }
     }
   ]
 }

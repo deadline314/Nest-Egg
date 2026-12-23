@@ -1,0 +1,19 @@
+{
+ "styles": {
+  "insert": "Anime cel-shaded close-up illustration in the style of a hard cyberpunk anime: flat colour areas, bold clean dark outlines, hard-edged two-tone cel shading."
+ },
+ "images": [
+  {
+   "id": "ch6_hat_brim",
+   "kind": "scene",
+   "px": [
+    1280,
+    720
+   ],
+   "out": "assets_src/generated/ch6_hat_brim.webp",
+   "seed": 6110,
+   "style": "insert",
+   "prompt": "Close-up seen from above of the two hands of a middle-aged woman holding an old worn dark brown dock worker's flat cap upside down above a dark metal desk. Her sleeves are dark navy blue work jacket cuffs. Her thumbs fold back the inner cloth sweatband of the cap, showing a wide plain empty strip of faded cream lining cloth facing the viewer in the centre of the picture, the strip is blank with nothing on it. A small sewn patch of different brown cloth mends the peak of the cap. Loose blank grey paper sheets lie blurred on the dark desk behind. A single small warm desk lamp lights the cap from the upper left, the rest is dark cold grey-blue. Anatomically correct hands with five fingers each. No text, no letters, no logo."
+  }
+ ]
+}

@@ -5382,17 +5382,21 @@ height = 68
 
 [sub_resource type="Resource" id="Resource_accio"]
 script = ExtResource("7_04qia")
-id = &"ch6_control_link"
+id = &"ch6_su_hat"
 
 [sub_resource type="Resource" id="Resource_fcdsn"]
 script = ExtResource("7_04qia")
-id = &"ch6_trial_monitor"
+id = &"ch6_control_link"
 
 [sub_resource type="Resource" id="Resource_h72pu"]
 script = ExtResource("7_04qia")
-id = &"ch6_su_booth"
+id = &"ch6_trial_monitor"
 
 [sub_resource type="Resource" id="Resource_jfbek"]
+script = ExtResource("7_04qia")
+id = &"ch6_su_booth"
+
+[sub_resource type="Resource" id="Resource_o35bd"]
 script = ExtResource("1_fuu4v")
 id = &"ch6_recording_booth"
 display_name = "廣播站錄音室"
@@ -5403,9 +5407,10 @@ localized_names = Dictionary[String, String]({
 height = 24
 legend = Dictionary[String, Resource]({
 "ⅶ": SubResource("Resource_6huxo"),
-"ⓛ": SubResource("Resource_accio"),
-"ⓜ": SubResource("Resource_fcdsn"),
-"ⓣ": SubResource("Resource_h72pu")
+"ⓗ": SubResource("Resource_accio"),
+"ⓛ": SubResource("Resource_fcdsn"),
+"ⓜ": SubResource("Resource_h72pu"),
+"ⓣ": SubResource("Resource_jfbek")
 })
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
@@ -5415,15 +5420,19 @@ story_triggers = PackedStringArray()
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch6_recording_booth_map.json"
 
-[sub_resource type="Resource" id="Resource_o35bd"]
+[sub_resource type="Resource" id="Resource_va1ku"]
 script = ExtResource("7_04qia")
 id = &"ch6_bed_phone"
 
-[sub_resource type="Resource" id="Resource_va1ku"]
+[sub_resource type="Resource" id="Resource_bf5x5"]
 script = ExtResource("7_04qia")
 id = &"ch6_bed_caregiver"
 
-[sub_resource type="Resource" id="Resource_bf5x5"]
+[sub_resource type="Resource" id="Resource_y3hb5"]
+script = ExtResource("7_04qia")
+id = &"ch6_ward_register"
+
+[sub_resource type="Resource" id="Resource_kay1b"]
 script = ExtResource("3_sfgi7")
 id = &"ward_alley"
 target_level = "res://data/levels/ch5_phone_alley.tres"
@@ -5437,7 +5446,7 @@ width = 30
 height = 63
 style = "hidden"
 
-[sub_resource type="Resource" id="Resource_y3hb5"]
+[sub_resource type="Resource" id="Resource_bt2rx"]
 script = ExtResource("3_sfgi7")
 id = &"night_entry"
 locked_text = "夜裡不開放探訪。"
@@ -5448,7 +5457,7 @@ localized_locked_text = Dictionary[String, String]({
 width = 32
 height = 68
 
-[sub_resource type="Resource" id="Resource_kay1b"]
+[sub_resource type="Resource" id="Resource_viktt"]
 script = ExtResource("3_sfgi7")
 id = &"night_ward"
 locked_text = "夜裡不開放探訪。"
@@ -5459,7 +5468,7 @@ localized_locked_text = Dictionary[String, String]({
 width = 32
 height = 68
 
-[sub_resource type="Resource" id="Resource_bt2rx"]
+[sub_resource type="Resource" id="Resource_0me72"]
 script = ExtResource("3_sfgi7")
 id = &"night_staff"
 locked_text = "夜裡不開放探訪。"
@@ -5470,7 +5479,7 @@ localized_locked_text = Dictionary[String, String]({
 width = 32
 height = 68
 
-[sub_resource type="Resource" id="Resource_viktt"]
+[sub_resource type="Resource" id="Resource_fkl7s"]
 script = ExtResource("3_sfgi7")
 id = &"night_lounge"
 locked_text = "夜裡不開放探訪。"
@@ -5481,7 +5490,7 @@ localized_locked_text = Dictionary[String, String]({
 width = 32
 height = 68
 
-[sub_resource type="Resource" id="Resource_0me72"]
+[sub_resource type="Resource" id="Resource_iqn0j"]
 script = ExtResource("1_fuu4v")
 id = &"ch6_ward_reception"
 display_name = "病房外櫃檯（夜）"
@@ -5491,13 +5500,14 @@ localized_names = Dictionary[String, String]({
 })
 height = 24
 legend = Dictionary[String, Resource]({
-"⎔": SubResource("Resource_o35bd"),
-"⎕": SubResource("Resource_va1ku"),
-"⎗": SubResource("Resource_bf5x5"),
-"⎙": SubResource("Resource_y3hb5"),
-"⎚": SubResource("Resource_kay1b"),
-"⎛": SubResource("Resource_bt2rx"),
-"⎜": SubResource("Resource_viktt")
+"⎔": SubResource("Resource_va1ku"),
+"⎕": SubResource("Resource_bf5x5"),
+"⎖": SubResource("Resource_y3hb5"),
+"⎗": SubResource("Resource_kay1b"),
+"⎙": SubResource("Resource_bt2rx"),
+"⎚": SubResource("Resource_viktt"),
+"⎛": SubResource("Resource_0me72"),
+"⎜": SubResource("Resource_fkl7s")
 })
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
@@ -5507,114 +5517,114 @@ story_triggers = PackedStringArray()
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch6_ward_reception_map.json"
 
-[sub_resource type="Resource" id="Resource_fkl7s"]
+[sub_resource type="Resource" id="Resource_rwvi4"]
 script = ExtResource("7_04qia")
 id = &"night_worker"
 
-[sub_resource type="Resource" id="Resource_iqn0j"]
+[sub_resource type="Resource" id="Resource_xx5my"]
 script = ExtResource("7_04qia")
 id = &"ah_po"
 
-[sub_resource type="Resource" id="Resource_rwvi4"]
+[sub_resource type="Resource" id="Resource_yffmn"]
 
-[sub_resource type="Resource" id="Resource_xx5my"]
+[sub_resource type="Resource" id="Resource_8vq37"]
 script = ExtResource("13_rr1u8")
 id = &"melee_dagger"
 display_name = "單分子匕首"
 
-[sub_resource type="Resource" id="Resource_yffmn"]
+[sub_resource type="Resource" id="Resource_sa2ek"]
 script = ExtResource("13_rr1u8")
 id = &"melee_blade"
 display_name = "熱能長刀"
 
-[sub_resource type="Resource" id="Resource_8vq37"]
+[sub_resource type="Resource" id="Resource_c1k65"]
 script = ExtResource("13_rr1u8")
 id = &"melee_maul"
 display_name = "液壓錘"
 
-[sub_resource type="Resource" id="Resource_sa2ek"]
+[sub_resource type="Resource" id="Resource_r8frf"]
 script = ExtResource("13_rr1u8")
 id = &"melee_glaive"
 display_name = "離子戰戟"
 
-[sub_resource type="Resource" id="Resource_c1k65"]
+[sub_resource type="Resource" id="Resource_oakbs"]
 script = ExtResource("13_rr1u8")
 id = &"melee_whip"
 display_name = "單分子鞭"
 
-[sub_resource type="Resource" id="Resource_r8frf"]
+[sub_resource type="Resource" id="Resource_wc0eg"]
 script = ExtResource("13_rr1u8")
 id = &"launcher"
 display_name = "震爆榴彈發射器"
 
-[sub_resource type="Resource" id="Resource_oakbs"]
+[sub_resource type="Resource" id="Resource_87grn"]
 script = ExtResource("13_rr1u8")
 id = &"laser"
 display_name = "維修切割光束"
 
-[sub_resource type="Resource" id="Resource_wc0eg"]
+[sub_resource type="Resource" id="Resource_l6pdj"]
 script = ExtResource("13_rr1u8")
 id = &"rifle"
 display_name = "K-7 守衛步槍"
 
-[sub_resource type="Resource" id="Resource_87grn"]
+[sub_resource type="Resource" id="Resource_0s7ac"]
 script = ExtResource("13_rr1u8")
 id = &"spread"
 display_name = "碎骨霰彈槍"
 
-[sub_resource type="Resource" id="Resource_l6pdj"]
+[sub_resource type="Resource" id="Resource_mwsdn"]
 script = ExtResource("13_rr1u8")
 id = &"smg"
 display_name = "蜂鳴衝鋒槍"
 
-[sub_resource type="Resource" id="Resource_0s7ac"]
+[sub_resource type="Resource" id="Resource_rqr41"]
 script = ExtResource("13_rr1u8")
 id = &"railgun"
 display_name = "清理隊磁軌槍"
 
-[sub_resource type="Resource" id="Resource_mwsdn"]
+[sub_resource type="Resource" id="Resource_yatp1"]
 script = ExtResource("4_kb2ry")
 
-[sub_resource type="Resource" id="Resource_rqr41"]
+[sub_resource type="Resource" id="Resource_skem6"]
 script = ExtResource("12_tnruj")
 id = &"shield_cell"
 display_name = "護盾電池"
 
-[sub_resource type="Resource" id="Resource_yatp1"]
+[sub_resource type="Resource" id="Resource_nnm6s"]
 script = ExtResource("5_4mrjh")
 id = &"doc_sky_flyer"
 display_name = "天穹宣傳單"
 
-[sub_resource type="Resource" id="Resource_skem6"]
+[sub_resource type="Resource" id="Resource_tvaet"]
 script = ExtResource("12_tnruj")
 id = &"med_injector"
 display_name = "醫療針"
 
-[sub_resource type="Resource" id="Resource_nnm6s"]
+[sub_resource type="Resource" id="Resource_c6edy"]
 script = ExtResource("4_kb2ry")
 id = &"credits_large"
 
-[sub_resource type="Resource" id="Resource_tvaet"]
+[sub_resource type="Resource" id="Resource_4gbp0"]
 script = ExtResource("5_4mrjh")
 id = &"rec_old_k_voicemail"
 display_name = "老K的語音留言"
 
-[sub_resource type="Resource" id="Resource_c6edy"]
+[sub_resource type="Resource" id="Resource_x5qgr"]
 script = ExtResource("14_xqojo")
 id = &"cracked_wall"
 look = 3
 hint = "牆上有裂縫，打破看看。"
 size_tiles = Vector2i(1, 4)
 
-[sub_resource type="Resource" id="Resource_4gbp0"]
+[sub_resource type="Resource" id="Resource_2ufyx"]
 script = ExtResource("5_4mrjh")
 id = &"doc_cargo_manifest"
 display_name = "貨運清單"
 
-[sub_resource type="Resource" id="Resource_x5qgr"]
+[sub_resource type="Resource" id="Resource_t4snk"]
 script = ExtResource("11_fqxrv")
 
-[sub_resource type="Resource" id="Resource_2ufyx"]
+[sub_resource type="Resource" id="Resource_w73gu"]
 script = ExtResource("1_fuu4v")
 id = &"level_01"
 display_name = "下層港區"
@@ -5624,38 +5634,38 @@ localized_names = Dictionary[String, String]({
 })
 height = 24
 legend = Dictionary[String, Resource]({
-"A": SubResource("Resource_iqn0j"),
-"D": SubResource("Resource_xx5my"),
-"E": SubResource("Resource_yffmn"),
-"F": SubResource("Resource_8vq37"),
-"G": SubResource("Resource_r8frf"),
-"I": SubResource("Resource_sa2ek"),
-"J": SubResource("Resource_c1k65"),
-"L": SubResource("Resource_oakbs"),
-"M": SubResource("Resource_rwvi4"),
-"R": SubResource("Resource_wc0eg"),
-"S": SubResource("Resource_87grn"),
-"T": SubResource("Resource_rwvi4"),
-"U": SubResource("Resource_l6pdj"),
-"V": SubResource("Resource_0s7ac"),
-"W": SubResource("Resource_fkl7s"),
-"X": SubResource("Resource_rwvi4"),
-"[": SubResource("Resource_rwvi4"),
-"b": SubResource("Resource_rwvi4"),
-"c": SubResource("Resource_mwsdn"),
-"d": SubResource("Resource_rwvi4"),
-"e": SubResource("Resource_rqr41"),
-"f": SubResource("Resource_yatp1"),
-"g": SubResource("Resource_rwvi4"),
-"i": SubResource("Resource_skem6"),
-"m": SubResource("Resource_rwvi4"),
-"q": SubResource("Resource_nnm6s"),
-"r": SubResource("Resource_rwvi4"),
-"t": SubResource("Resource_rwvi4"),
-"v": SubResource("Resource_tvaet"),
-"x": SubResource("Resource_c6edy"),
-"y": SubResource("Resource_4gbp0"),
-"z": SubResource("Resource_x5qgr")
+"A": SubResource("Resource_xx5my"),
+"D": SubResource("Resource_8vq37"),
+"E": SubResource("Resource_sa2ek"),
+"F": SubResource("Resource_c1k65"),
+"G": SubResource("Resource_wc0eg"),
+"I": SubResource("Resource_r8frf"),
+"J": SubResource("Resource_oakbs"),
+"L": SubResource("Resource_87grn"),
+"M": SubResource("Resource_yffmn"),
+"R": SubResource("Resource_l6pdj"),
+"S": SubResource("Resource_0s7ac"),
+"T": SubResource("Resource_yffmn"),
+"U": SubResource("Resource_mwsdn"),
+"V": SubResource("Resource_rqr41"),
+"W": SubResource("Resource_rwvi4"),
+"X": SubResource("Resource_yffmn"),
+"[": SubResource("Resource_yffmn"),
+"b": SubResource("Resource_yffmn"),
+"c": SubResource("Resource_yatp1"),
+"d": SubResource("Resource_yffmn"),
+"e": SubResource("Resource_skem6"),
+"f": SubResource("Resource_nnm6s"),
+"g": SubResource("Resource_yffmn"),
+"i": SubResource("Resource_tvaet"),
+"m": SubResource("Resource_yffmn"),
+"q": SubResource("Resource_c6edy"),
+"r": SubResource("Resource_yffmn"),
+"t": SubResource("Resource_yffmn"),
+"v": SubResource("Resource_4gbp0"),
+"x": SubResource("Resource_x5qgr"),
+"y": SubResource("Resource_2ufyx"),
+"z": SubResource("Resource_t4snk")
 })
 decor = Dictionary[String, String]({
 "$": "neon_sign",
@@ -5671,175 +5681,175 @@ story_triggers = PackedStringArray("radio_start", "radio_roof", "radio_market", 
 hints = PackedStringArray("移動 {move_left}/{move_right}，跳躍 {jump}（按久跳更高）", "滑鼠瞄準，{shoot} 射擊；{weapon_next} 或 1～4 換武器", "按住 {block} 舉盾；子彈到的瞬間舉盾＝完美反彈", "{move_down}＋{jump} 從平台落下；{dash} 衝刺時無敵", "監視蜂在頭頂：往斜上方瞄準射擊", "敵人頭上出現青色菱形：按 {melee} 終結，回補彈藥", "鎮暴員正面擋子彈：跳過或衝刺穿越，打背後", "按 {interact} 搭乘機甲：爆炸彈頭無視盾牌", "打爆自爆蟲，爆炸會波及牠的同伴")
 layout_path = "res://data/levels/level_01_map.json"
 
-[sub_resource type="Resource" id="Resource_t4snk"]
-
-[sub_resource type="Resource" id="Resource_w73gu"]
-script = ExtResource("7_04qia")
-id = &"height_marks"
-
 [sub_resource type="Resource" id="Resource_0udro"]
-script = ExtResource("7_04qia")
-id = &"nurse"
 
 [sub_resource type="Resource" id="Resource_cy31d"]
 script = ExtResource("7_04qia")
-id = &"resident"
+id = &"height_marks"
 
 [sub_resource type="Resource" id="Resource_k1vd4"]
 script = ExtResource("7_04qia")
-id = &"repairman_chen"
+id = &"nurse"
 
 [sub_resource type="Resource" id="Resource_kmbda"]
+script = ExtResource("7_04qia")
+id = &"resident"
+
+[sub_resource type="Resource" id="Resource_bj40u"]
+script = ExtResource("7_04qia")
+id = &"repairman_chen"
+
+[sub_resource type="Resource" id="Resource_i8hcx"]
 script = ExtResource("16_fvipl")
 id = &"gate_custodian"
 kind = 1
 display_name = "轉運站閘門"
 hint = "閘門由看守長守著，打倒他。"
 
-[sub_resource type="Resource" id="Resource_bj40u"]
+[sub_resource type="Resource" id="Resource_jusix"]
 script = ExtResource("5_4mrjh")
 id = &"doc_shaft_memo"
 display_name = "升降井維護備忘"
 
-[sub_resource type="Resource" id="Resource_i8hcx"]
+[sub_resource type="Resource" id="Resource_5de20"]
 script = ExtResource("13_rr1u8")
 id = &"laser"
 display_name = "維修切割光束"
 
-[sub_resource type="Resource" id="Resource_jusix"]
+[sub_resource type="Resource" id="Resource_aa08h"]
 script = ExtResource("5_4mrjh")
 id = &"doc_power_log"
 display_name = "電力室值班記錄"
 
-[sub_resource type="Resource" id="Resource_5de20"]
+[sub_resource type="Resource" id="Resource_82a65"]
 script = ExtResource("5_4mrjh")
 id = &"doc_nest_log"
 display_name = "NEST 實驗日誌"
 
-[sub_resource type="Resource" id="Resource_aa08h"]
+[sub_resource type="Resource" id="Resource_s7m6b"]
 script = ExtResource("5_4mrjh")
 id = &"doc_resident_notice"
 display_name = "夾層區居民通知"
 
-[sub_resource type="Resource" id="Resource_82a65"]
+[sub_resource type="Resource" id="Resource_lkvnh"]
 script = ExtResource("13_rr1u8")
 id = &"spread"
 display_name = "碎骨霰彈槍"
 
-[sub_resource type="Resource" id="Resource_s7m6b"]
+[sub_resource type="Resource" id="Resource_q1wy0"]
 script = ExtResource("13_rr1u8")
 id = &"rifle"
 display_name = "K-7 守衛步槍"
 
-[sub_resource type="Resource" id="Resource_lkvnh"]
+[sub_resource type="Resource" id="Resource_i0fb2"]
 script = ExtResource("13_rr1u8")
 id = &"smg"
 display_name = "蜂鳴衝鋒槍"
 
-[sub_resource type="Resource" id="Resource_q1wy0"]
+[sub_resource type="Resource" id="Resource_evude"]
 script = ExtResource("5_4mrjh")
 id = &"rec_wataru_2"
 display_name = "航的語音留言・二"
 
-[sub_resource type="Resource" id="Resource_i0fb2"]
+[sub_resource type="Resource" id="Resource_6jmf0"]
 script = ExtResource("5_4mrjh")
 id = &"rec_wataru_1"
 display_name = "航的語音留言・一"
 
-[sub_resource type="Resource" id="Resource_evude"]
+[sub_resource type="Resource" id="Resource_u320c"]
 script = ExtResource("14_xqojo")
 id = &"crate"
 hint = "打破貨箱，裡面可能有補給。"
 
-[sub_resource type="Resource" id="Resource_6jmf0"]
+[sub_resource type="Resource" id="Resource_4cb0t"]
 script = ExtResource("4_kb2ry")
 
-[sub_resource type="Resource" id="Resource_u320c"]
+[sub_resource type="Resource" id="Resource_hji2n"]
 script = ExtResource("12_tnruj")
 id = &"shield_cell"
 display_name = "護盾電池"
 
-[sub_resource type="Resource" id="Resource_4cb0t"]
+[sub_resource type="Resource" id="Resource_7m6yn"]
 script = ExtResource("16_fvipl")
 id = &"lift_tall"
 kind = 0
 display_name = "升降梯"
 hint = "搭升降梯上樓，走維修走道。"
 
-[sub_resource type="Resource" id="Resource_hji2n"]
+[sub_resource type="Resource" id="Resource_mslhe"]
 script = ExtResource("16_fvipl")
 id = &"gate_a"
 kind = 1
 display_name = "閘門"
 hint = "找同色的開關。"
 
-[sub_resource type="Resource" id="Resource_7m6yn"]
+[sub_resource type="Resource" id="Resource_nyirt"]
 script = ExtResource("12_tnruj")
 id = &"med_injector"
 display_name = "醫療針"
 
-[sub_resource type="Resource" id="Resource_mslhe"]
+[sub_resource type="Resource" id="Resource_kcu67"]
 script = ExtResource("16_fvipl")
 id = &"gate_b"
 kind = 1
 display_name = "閘門"
 hint = "找藍色的開關。"
 
-[sub_resource type="Resource" id="Resource_nyirt"]
+[sub_resource type="Resource" id="Resource_k5fqm"]
 script = ExtResource("16_fvipl")
 id = &"switch_b"
 display_name = "藍色閘門開關"
 hint = "{interact} 切換開關：打開藍色的閘門"
 
-[sub_resource type="Resource" id="Resource_kcu67"]
+[sub_resource type="Resource" id="Resource_6q23a"]
 script = ExtResource("14_xqojo")
 id = &"barrel"
 look = 1
 hint = "拉開距離再打爆油桶。"
 size_tiles = Vector2i(1, 2)
 
-[sub_resource type="Resource" id="Resource_k5fqm"]
+[sub_resource type="Resource" id="Resource_sbeew"]
 script = ExtResource("16_fvipl")
 id = &"power_switch"
 kind = 3
 display_name = "電力開關"
 hint = "{interact} 切斷這一區的電源"
 
-[sub_resource type="Resource" id="Resource_6q23a"]
+[sub_resource type="Resource" id="Resource_7wet7"]
 script = ExtResource("4_kb2ry")
 id = &"credits_large"
 
-[sub_resource type="Resource" id="Resource_sbeew"]
+[sub_resource type="Resource" id="Resource_nfyhc"]
 script = ExtResource("16_fvipl")
 id = &"lift"
 kind = 0
 display_name = "升降梯"
 hint = "站上去，升降梯會自己上下。"
 
-[sub_resource type="Resource" id="Resource_7wet7"]
+[sub_resource type="Resource" id="Resource_qnkrv"]
 script = ExtResource("14_xqojo")
 id = &"glass_wall"
 look = 2
 hint = "強化玻璃，多打幾發。"
 size_tiles = Vector2i(1, 4)
 
-[sub_resource type="Resource" id="Resource_nfyhc"]
+[sub_resource type="Resource" id="Resource_gh5ew"]
 script = ExtResource("14_xqojo")
 id = &"cracked_wall"
 look = 3
 hint = "牆上有裂縫，打破看看。"
 size_tiles = Vector2i(1, 4)
 
-[sub_resource type="Resource" id="Resource_qnkrv"]
+[sub_resource type="Resource" id="Resource_cbwt2"]
 script = ExtResource("16_fvipl")
 id = &"switch_a"
 display_name = "閘門開關"
 hint = "{interact} 切換開關：打開同色的閘門"
 
-[sub_resource type="Resource" id="Resource_gh5ew"]
+[sub_resource type="Resource" id="Resource_pi210"]
 script = ExtResource("11_fqxrv")
 
-[sub_resource type="Resource" id="Resource_cbwt2"]
+[sub_resource type="Resource" id="Resource_hp0tc"]
 script = ExtResource("1_fuu4v")
 id = &"level_02"
 display_name = "升降井與夾層區"
@@ -5849,56 +5859,56 @@ localized_names = Dictionary[String, String]({
 })
 height = 24
 legend = Dictionary[String, Resource]({
-"+": SubResource("Resource_t4snk"),
-"<": SubResource("Resource_t4snk"),
-">": SubResource("Resource_t4snk"),
-"A": SubResource("Resource_k1vd4"),
-"D": SubResource("Resource_bj40u"),
-"E": SubResource("Resource_t4snk"),
-"F": SubResource("Resource_i8hcx"),
-"G": SubResource("Resource_cy31d"),
-"I": SubResource("Resource_0udro"),
-"J": SubResource("Resource_jusix"),
-"K": SubResource("Resource_5de20"),
-"L": SubResource("Resource_w73gu"),
-"M": SubResource("Resource_t4snk"),
-"N": SubResource("Resource_aa08h"),
-"O": SubResource("Resource_t4snk"),
-"Q": SubResource("Resource_82a65"),
-"R": SubResource("Resource_s7m6b"),
-"S": SubResource("Resource_t4snk"),
-"U": SubResource("Resource_lkvnh"),
-"V": SubResource("Resource_q1wy0"),
-"W": SubResource("Resource_i0fb2"),
-"X": SubResource("Resource_t4snk"),
-"Y": SubResource("Resource_t4snk"),
-"Z": SubResource("Resource_t4snk"),
-"a": SubResource("Resource_evude"),
-"b": SubResource("Resource_t4snk"),
-"c": SubResource("Resource_6jmf0"),
-"e": SubResource("Resource_u320c"),
-"f": SubResource("Resource_4cb0t"),
-"h": SubResource("Resource_hji2n"),
-"i": SubResource("Resource_7m6yn"),
-"j": SubResource("Resource_mslhe"),
-"k": SubResource("Resource_t4snk"),
-"l": SubResource("Resource_nyirt"),
-"m": SubResource("Resource_kmbda"),
-"n": SubResource("Resource_t4snk"),
-"o": SubResource("Resource_kcu67"),
-"p": SubResource("Resource_k5fqm"),
-"q": SubResource("Resource_6q23a"),
-"s": SubResource("Resource_t4snk"),
-"u": SubResource("Resource_sbeew"),
-"v": SubResource("Resource_t4snk"),
-"w": SubResource("Resource_7wet7"),
-"x": SubResource("Resource_nfyhc"),
-"y": SubResource("Resource_qnkrv"),
-"z": SubResource("Resource_gh5ew"),
-"λ": SubResource("Resource_t4snk"),
-"μ": SubResource("Resource_t4snk"),
-"ν": SubResource("Resource_t4snk"),
-"ξ": SubResource("Resource_t4snk")
+"+": SubResource("Resource_0udro"),
+"<": SubResource("Resource_0udro"),
+">": SubResource("Resource_0udro"),
+"A": SubResource("Resource_bj40u"),
+"D": SubResource("Resource_jusix"),
+"E": SubResource("Resource_0udro"),
+"F": SubResource("Resource_5de20"),
+"G": SubResource("Resource_kmbda"),
+"I": SubResource("Resource_k1vd4"),
+"J": SubResource("Resource_aa08h"),
+"K": SubResource("Resource_82a65"),
+"L": SubResource("Resource_cy31d"),
+"M": SubResource("Resource_0udro"),
+"N": SubResource("Resource_s7m6b"),
+"O": SubResource("Resource_0udro"),
+"Q": SubResource("Resource_lkvnh"),
+"R": SubResource("Resource_q1wy0"),
+"S": SubResource("Resource_0udro"),
+"U": SubResource("Resource_i0fb2"),
+"V": SubResource("Resource_evude"),
+"W": SubResource("Resource_6jmf0"),
+"X": SubResource("Resource_0udro"),
+"Y": SubResource("Resource_0udro"),
+"Z": SubResource("Resource_0udro"),
+"a": SubResource("Resource_u320c"),
+"b": SubResource("Resource_0udro"),
+"c": SubResource("Resource_4cb0t"),
+"e": SubResource("Resource_hji2n"),
+"f": SubResource("Resource_7m6yn"),
+"h": SubResource("Resource_mslhe"),
+"i": SubResource("Resource_nyirt"),
+"j": SubResource("Resource_kcu67"),
+"k": SubResource("Resource_0udro"),
+"l": SubResource("Resource_k5fqm"),
+"m": SubResource("Resource_i8hcx"),
+"n": SubResource("Resource_0udro"),
+"o": SubResource("Resource_6q23a"),
+"p": SubResource("Resource_sbeew"),
+"q": SubResource("Resource_7wet7"),
+"s": SubResource("Resource_0udro"),
+"u": SubResource("Resource_nfyhc"),
+"v": SubResource("Resource_0udro"),
+"w": SubResource("Resource_qnkrv"),
+"x": SubResource("Resource_gh5ew"),
+"y": SubResource("Resource_cbwt2"),
+"z": SubResource("Resource_pi210"),
+"λ": SubResource("Resource_0udro"),
+"μ": SubResource("Resource_0udro"),
+"ν": SubResource("Resource_0udro"),
+"ξ": SubResource("Resource_0udro")
 })
 decor = Dictionary[String, String]({
 "$": "neon_sign",
@@ -5976,10 +5986,10 @@ levels = Dictionary[String, ExtResource("1_fuu4v")]({
 "res://data/levels/ch6_pawnshop.tres": SubResource("Resource_10drd"),
 "res://data/levels/ch6_pawnshop_bath.tres": SubResource("Resource_r6ali"),
 "res://data/levels/ch6_rain_chase_alley.tres": SubResource("Resource_ymq2w"),
-"res://data/levels/ch6_recording_booth.tres": SubResource("Resource_jfbek"),
-"res://data/levels/ch6_ward_reception.tres": SubResource("Resource_0me72"),
-"res://data/levels/level_01.tres": SubResource("Resource_2ufyx"),
-"res://data/levels/level_02.tres": SubResource("Resource_cbwt2")
+"res://data/levels/ch6_recording_booth.tres": SubResource("Resource_o35bd"),
+"res://data/levels/ch6_ward_reception.tres": SubResource("Resource_iqn0j"),
+"res://data/levels/level_01.tres": SubResource("Resource_w73gu"),
+"res://data/levels/level_02.tres": SubResource("Resource_hp0tc")
 })
 digests = Dictionary[String, String]({
 "res://data/consumables/med_injector.tres": "9f73ad97cbcd3ef8ddbaa9f4083d9e9878de3378c386762839023f7bac9bab8f",
@@ -6084,8 +6094,8 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch6_pawnshop.tres": "40171e8b255b5efca8f8cccca1f37d16aaa04911642554eef0e88ecf7da010f8",
 "res://data/levels/ch6_pawnshop_bath.tres": "2704f24c8dae4780f37301774b7e32eae5c5523527692c0d2d1d8bebbf0f56d0",
 "res://data/levels/ch6_rain_chase_alley.tres": "27dba4ed7cd7d66125de9c5153511a3a5b8c02b55e0985b5db314e3334ebd0d3",
-"res://data/levels/ch6_recording_booth.tres": "502ef3f7686f21ad05075f5774edbd3fcb46b9c95f0a7c5ab0124a738929e8b6",
-"res://data/levels/ch6_ward_reception.tres": "29233d3dd8c40632f63053f0f5d44d62859aa02453df586bfb4b06dff1cea9ef",
+"res://data/levels/ch6_recording_booth.tres": "f9438f37552d6b2a1ebb0ea27be06e2daebfe9303dded2319cc04f31299dee22",
+"res://data/levels/ch6_ward_reception.tres": "79240be0c68009eae588d6ea677395740a3c7a59468936d850a5b8b1e8128b2b",
 "res://data/levels/level_01.tres": "595485d19ebb7abc73d15b360f59d4be2c09628b3f45652dfbe85243f78bcd49",
 "res://data/levels/level_02.tres": "2da0dc7eda51fc00c6ea11ca9da6af34fddb8c330759c960ce3ae1f6c55c132a",
 "res://data/minigames/ch2_pawnshop_appraisal.tres": "8e8df5a5a38b08191f216d4b49317cb678b0aadff85272cab5fcd8e4763fdff8",
@@ -6244,9 +6254,11 @@ digests = Dictionary[String, String]({
 "res://data/npcs/ch6_relay_drain.tres": "b0542870b68c805b9fe6ad6fb886b68b4513c9aeacfa55517cc4ac3f2407b238",
 "res://data/npcs/ch6_relay_signal.tres": "7bf354a104496c64d4434813d504baebbed3a8ca19d6c752ae52cc32563de043",
 "res://data/npcs/ch6_roof_latch.tres": "cb418f12db36798a7551526a99c667459cb2ce0b141391c229ac764ade5c7e22",
-"res://data/npcs/ch6_su_booth.tres": "a21cbe4bd493b54a632aabe91061d5f3bb9d0f5e612c32adc360e64a1cdc11ca",
+"res://data/npcs/ch6_su_booth.tres": "bd78f09e2767876beef4a9822eb50524817d380f80414b856f7b966eb05e60d9",
 "res://data/npcs/ch6_su_canopy.tres": "604fcb3ef64e2eef05280ff486e45867f04e7cc4dd41b9ee040faa53e4290c51",
+"res://data/npcs/ch6_su_hat.tres": "ffb990df0d36553a9daaffc3fee0574ca09265a0caae52754963d68ebade5764",
 "res://data/npcs/ch6_trial_monitor.tres": "51c6cbd69bfa43e7c48924e8f1d5c17cbeab81cdee3b43a2c9f70165d5154175",
+"res://data/npcs/ch6_ward_register.tres": "83ed73bf7fb958113442f33ebf14ccd24809ba4a3e2c12d044a8776474c1e23e",
 "res://data/npcs/ch6_yard_gauge.tres": "bef838cb4d51743088fec82f45427c82430fda8382da64b8355046a351f513cc",
 "res://data/npcs/height_marks.tres": "d27e662a987eea97addd25019c7f4aa5047496a2c370620ee9981793325577b2",
 "res://data/npcs/night_worker.tres": "907be02d75012b5f450e1a5233c560bcba3bd00712c2c76c0e4370582d7c111e",

@@ -100,8 +100,8 @@ CH4-0098	ch4_t_read_linden_letter_01	凜讀信	過場	ch4_t_read_linden_letter	�
 CH4-0099	ch4_t_read_linden_letter_02	凜讀信	過場	ch4_t_read_linden_letter	凜念鷺留給棠的信，念得很慢、很平，不加感情。	平靜	2	一般	一般	陳述		推定	當舖的老K嘴巴很硬，妳要多問他幾次。還有一個，是那天幫妳辦住院的護理員。
 CH4-0100	ch4_t_read_linden_letter_03	凜讀信	過場	ch4_t_read_linden_letter	凜念鷺留給棠的信，念得很慢、很平，不加感情。	平靜	2	一般	一般	陳述		推定	他們講的一定都不一樣，妳喜歡哪一個就信哪一個。
 CH4-0101	ch4_t_note_linden_witnesses_01	rin	過場	ch4_t_note_linden_witnesses	凜念完信，輕聲對棠說。	平靜	2	一般	一般	陳述		推定	我把信放在這裡，妳手伸過來就拿得到。
-CH4-0102	ch4_b_ward_scarf_01	rin	通訊	ch4_b_ward_scarf	病房掛勾上的舊圍巾，凜自言自語。	平靜	2	一般	一般	陳述		推定	圍巾上面沒有名字，只有寫床號。
-CH4-0103	ch4_b_ward_scarf_02	rin	通訊	ch4_b_ward_scarf	病房掛勾上的舊圍巾，凜自言自語。	平靜	2	一般	一般	陳述		推定	……摸起來還溫溫的，剛剛應該有人拿過。
+CH4-0102	ch4_b_ward_scarf_01	rin	過場	ch4_b_ward_scarf	病房掛勾上的舊圍巾，凜自言自語。	平靜	2	一般	一般	陳述		推定	圍巾上面沒有名字，只有寫床號。
+CH4-0103	ch4_b_ward_scarf_02	rin	過場	ch4_b_ward_scarf	病房掛勾上的舊圍巾，凜自言自語。	平靜	2	一般	一般	陳述		推定	……摸起來還溫溫的，剛剛應該有人拿過。
 CH4-0104	ch4_t_roof_transmission_01	lamp	過場	ch4_t_roof_transmission	舊廠屋頂，小雨。燈在通訊裡講十二歲錄的那句，起初還輕鬆，越講越短；凜直接問他要什麼。	平靜	2	一般	一般	陳述		推定	欸，妳知道嗎？電話亭那句「歡迎回來」是我錄的，那時候我十二歲。
 CH4-0105	ch4_t_roof_transmission_02	rin	過場	ch4_t_roof_transmission	舊廠屋頂，小雨。燈在通訊裡講十二歲錄的那句，起初還輕鬆，越講越短；凜直接問他要什麼。	平靜	2	一般	一般	陳述		推定	……所以每次跟我說歡迎回來的，都是你啊。
 CH4-0106	ch4_t_roof_transmission_03	lamp	過場	ch4_t_roof_transmission	舊廠屋頂，小雨。燈在通訊裡講十二歲錄的那句，起初還輕鬆，越講越短；凜直接問他要什麼。	平靜	2	一般	一般	陳述		推定	他們每次都說明天就會換新的，講了好幾年都沒有換。……今天鷺姐那台，連那句都沒有播出來。

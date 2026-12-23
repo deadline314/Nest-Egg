@@ -20,8 +20,9 @@ func _write() -> void:
 	var flags_before := GameState.world_flags.duplicate(true)
 	await _talk(SCARF)
 	_check(_played.has("ch4_b_ward_scarf"), "the scarf has its own investigation")
+	flags_before[&"ch4_ward_scarf_seen"] = true
 	_check(StoryItems.snapshot() == items_before and GameState.world_flags == flags_before,
-		"inspecting the scarf identifies the bed without publishing a result")
+		"inspecting the scarf only remembers that she saw it")
 	await _talk(&"ch4_cabinet", ["leave"])
 	await _talk(&"ch4_cabinet", ["ask_letter", "leave"])
 	_check(not _played.has(String(LETTER)), "declining after asking leaves the letter unread")

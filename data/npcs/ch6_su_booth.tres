@@ -14,6 +14,7 @@ display_name = "蘇"
 speaker = "su"
 rig_id = "su"
 spawn_requires_flag = &"ch6_su_studio_met"
+spawn_unless_flag = &"ch6_counter_care_done"
 loop = &""
 facing = 1
 prompt = "{interact} 和蘇試音"

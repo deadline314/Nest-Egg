@@ -5,6 +5,7 @@ extends Node
 ##   --draft=<json>：播一份還沒進劇本的草稿（{"steps": [...]}），用來只看一小段、把鏡頭拉近。
 ##   --frames=<資料夾>：不用 --write-movie，每格存一張 JPG 再用 ffmpeg 接起來。--write-movie 先壓成 8 位元才轉亮度，暗的畫面會多出一圈圈色階。
 ##   --zone=basement_amber：放這個光影區段的環境音（玩的時候由關卡放，單獨錄過場時沒有）。
+##   --music=ch6_pawnshop：放這個關卡的配樂，理由同上。
 ##   --flags=a,b：先設好這些旗標（分段的過場從後面的段落開始錄）。可以操作的段落由程式自己走。
 ## 只有開發工具用，不進遊戲。
 
@@ -40,6 +41,8 @@ func _ready() -> void:
 			_save_frames(arg.trim_prefix("--frames="))
 		elif arg.begins_with("--zone="):
 			Ambience.set_zone(StringName(arg.trim_prefix("--zone=")))
+		elif arg.begins_with("--music="):
+			Music.enter_level(StringName(arg.trim_prefix("--music=")))
 		elif arg.begins_with("--seconds="):
 			seconds = float(arg.trim_prefix("--seconds="))
 	for id in stages:

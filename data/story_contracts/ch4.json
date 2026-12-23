@@ -976,6 +976,27 @@
           }
         ]
       }
+    },
+    {
+      "id": "ch4_b_ward_scarf",
+      "source": "res://data/story/ch4_hollow.json",
+      "npc": "res://data/npcs/ch4_ward_scarf.tres",
+      "levels": [
+        "res://data/levels/ch4_nursing_ward.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "mode": "animated",
+        "then": "",
+        "operations": [
+          {
+            "kind": "flag",
+            "id": "ch4_ward_scarf_seen",
+            "value": true
+          }
+        ]
+      }
     }
   ]
 }

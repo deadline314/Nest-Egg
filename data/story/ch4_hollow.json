@@ -101,6 +101,7 @@
   "ch4_archive_31_indexed": false,
   "ch4_archive_31_heard": false,
   "ch4_linden_witnesses_noted": false,
+  "ch4_ward_scarf_seen": false,
   "ch4_roof_radio_heard": false,
   "ch4_lamp_mic_requested": false,
   "ch4_lamp_message_recorded": false,
@@ -4543,22 +4544,32 @@
    "completion_policy": "main_terminal_results_v1"
   },
   "ch4_b_ward_scarf": {
-   "mode": "radio",
-   "lines": [
+   "mode": "animated",
+   "steps": [
     {
+     "do": "say",
      "speaker": "rin",
      "text": "圍巾上面沒有名字，只有寫床號。",
      "ja": "マフラーに書いてあるの、ベッドの番号だけだ。",
      "en": "All it says on the scarf is a bed number."
     },
     {
+     "do": "say",
      "speaker": "rin",
      "text": "……摸起來還溫溫的，剛剛應該有人拿過。",
      "ja": "……まだ温かい。さっきまで誰か触ってた。",
      "en": "...It's still warm. Somebody was just holding it."
     }
    ],
-   "dismissible": true
+   "overlay": true,
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch4_ward_scarf_seen",
+     "value": true
+    }
+   ],
+   "completion_policy": "main_terminal_results_v1"
   },
   "ch4_t_roof_transmission": {
    "mode": "animated",
@@ -6765,7 +6776,12 @@
    "mode": "dispatch",
    "routes": [
     {
-     "when": {},
+     "when": {
+      "not": {
+       "flag": "ch4_ward_scarf_seen",
+       "equals": true
+      }
+     },
      "target": "ch4_b_ward_scarf"
     }
    ]
