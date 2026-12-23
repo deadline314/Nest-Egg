@@ -8,7 +8,7 @@ OBJECT = "control_link"
 STAGE = "ch6_lamp_control_room"
 OBJECTS = (
     ("ⓛ", OBJECT, "控制室連線", "recording_booth", 29, 19,
-     ("查看控制室連線", "Open the control-room feed", "制御室の回線を確認する")),
+     ("看控制室的線路", "Open the control-room feed", "制御室の回線を確認する")),
 )
 ART = "art/environment/scene_props/control_room"
 ALERT = (233, 143, 175, 122)  # 螢幕牆原圖上的紅色警示螢幕 [x, y, 寬, 高]

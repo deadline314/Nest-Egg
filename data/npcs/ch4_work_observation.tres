@@ -16,6 +16,6 @@ rig_id = ""
 kind = 1
 loop = &""
 facing = -1
-prompt = "{interact} 核對白線的讀數"
+prompt = "{interact} 看白線的讀數"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Check the sweep readings", "ja": "{interact} 白線の測定値を確認する"})
 talks = Array[ExtResource("2_npc_talk")]([SubResource("Resource_0")])

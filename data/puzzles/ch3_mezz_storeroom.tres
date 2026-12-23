@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_script")
 id = &"ch3_mezz_storeroom"
-hint = "留意斷電時什麼會停。"
+hint = "看斷電的時候什麼會停。"
 localized_hints = Dictionary[String, String]({"en": "Watch what stops when the power goes.", "ja": "電源が落ちたら、何が止まるか見てみよう。"})
 cue_group = &"mechanism_switches"
 recovery = 2

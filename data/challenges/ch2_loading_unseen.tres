@@ -10,7 +10,7 @@ target = 1
 reward_credits = 50
 finish_cell_x = 73
 start_cell_x = 13
-goal = "不被發現，從上方走道走到吊著的貨箱上方"
+goal = "從上面的走道走到吊著的貨箱上面，不能被發現"
 localized_goals = Dictionary[String, String]({
 "en": "Reach the hanging crate along the upper walkway without being spotted",
 "ja": "見つからずに、上の通路から吊られた荷箱の上まで進む"

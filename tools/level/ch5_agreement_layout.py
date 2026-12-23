@@ -6,13 +6,13 @@ APPENDIX = "redemption_appendix"
 CONFIRMED = "ch5_anchor_identity_confirmed"
 FLOOD_KNOWN = "ch5_flood_known"   # 看過洪水那一夜，或舊存檔已經跟老K談過（tools/story/ch5_flood_memory.py）
 OBJECTS = {
-    OLD_K: ("♜", 16, "老K", "向老K問備份交易"),
-    APPENDIX: ("◫", 44, "記憶贖回附頁", "翻讀記憶贖回附頁"),
+    OLD_K: ("♜", 16, "老K", "問老K備份的事"),
+    APPENDIX: ("◫", 44, "記憶贖回附頁", "看記憶贖回附頁"),
 }
 POINTS = {name: (AREA, x, 19) for name, (_, x, _, _) in OBJECTS.items()}
 PROMPTS = {
-    "向老K問備份交易": ("Ask Old K about the backup deal", "バックアップの取引を老Kに聞く"),
-    "翻讀記憶贖回附頁": ("Read the memory redemption appendix", "記憶買い戻しの付則を読む"),
+    "問老K備份的事": ("Ask Old K about the backup deal", "バックアップの取引を老Kに聞く"),
+    "看記憶贖回附頁": ("Read the memory redemption appendix", "記憶買い戻しの付則を読む"),
 }
 
 

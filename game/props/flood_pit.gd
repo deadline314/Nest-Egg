@@ -83,7 +83,7 @@ func _build_plate() -> void:
 	_prompt = WorldPrompt.new()
 	var hint := data.hint_for(Story.language)
 	_prompt.text = hint if not hint.is_empty() else StoryLocale.optional_text(
-		PLATE_HINT, Story.language, "踩下踏板會開啟水閘，水位也會上升。")
+		PLATE_HINT, Story.language, "踩下踏板會打開水閘，水也會漲上來。")
 	_prompt.radius = 44.0
 	_prompt.offset = Vector2(0, -PLATE_HEIGHT - 52.0)
 	add_child(_prompt)

@@ -277,7 +277,7 @@ func _phase_shift_enter() -> void:
 
 func _announce_overdrive() -> void:
 	var language := Story.language
-	EventBus.toast_requested.emit(StoryLocale.optional_text(OVERDRIVE_TEXT, language, "%s進入暴走狀態。") % data.display_name_for(language))
+	EventBus.toast_requested.emit(StoryLocale.optional_text(OVERDRIVE_TEXT, language, "%s暴走了。") % data.display_name_for(language))
 
 
 func _phase_shift_tick(_delta: float) -> void:

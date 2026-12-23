@@ -332,7 +332,7 @@ func _phase_shift_enter() -> void:
 	Feel.play(&"boss_phase_shift")
 	Fx.flash_light(_center(), Palette.WARNING, 200.0, 2.5, 0.8)
 	var language := Story.language
-	EventBus.toast_requested.emit(StoryLocale.optional_text(OVERLOAD_TEXT, language, "%s進入過載狀態。") % data.display_name_for(language))
+	EventBus.toast_requested.emit(StoryLocale.optional_text(OVERLOAD_TEXT, language, "%s過載了。") % data.display_name_for(language))
 	for rail in _rails:
 		rail.disarm()
 

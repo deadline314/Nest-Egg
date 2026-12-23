@@ -340,7 +340,7 @@ func _on_air_jump_unlocked(flag: StringName, _value: Variant) -> void:
 	while ancestor != null and not ancestor is Level:
 		ancestor = ancestor.get_parent()
 	if ancestor is Level and is_instance_valid(ancestor.hud):
-		ancestor.hud.show_context_hint(self, "空中再躍已解鎖，離地後再按一次跳躍 {jump}", 12.0)
+		ancestor.hud.show_context_hint(self, "可以跳兩次了，在空中再按一次 {jump}", 12.0)
 
 
 ## Actual standing presentation bounds, mirrored for both facings. The head
@@ -1366,7 +1366,7 @@ func _on_parry(info: DamageInfo, at: Vector2, approach := Vector2.ZERO) -> void:
 func _on_block(info: DamageInfo, at: Vector2, approach := Vector2.ZERO) -> void:
 	if not _block_hint_shown:
 		_block_hint_shown = true
-		EventBus.toast_requested.emit(StoryLocale.optional_text(GUARD_TIMING_TEXT, Story.language, "命中前一刻按 {block}，可反彈子彈。"))
+		EventBus.toast_requested.emit(StoryLocale.optional_text(GUARD_TIMING_TEXT, Story.language, "快被打中時按 {block}，子彈會彈回去。"))
 	guard -= maxf(1.0, float(info.amount)) * tuning.guard_cost_per_damage
 	_guard_regen_delay_left = guard_stats.guard_regen_delay()
 	velocity.x -= aim_dir.x * 90.0

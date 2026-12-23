@@ -715,11 +715,11 @@
   "ja": "ポンプのケース",
   "en": "Pump casing"
  },
- "{interact} 查看帳冊箱的鎖": {
+ "{interact} 看帳冊箱的鎖": {
   "ja": "{interact} 帳簿箱の錠を見る",
   "en": "{interact} Inspect the ledger lock"
  },
- "{interact} 查看抽水機外殼": {
+ "{interact} 看抽水機的外殼": {
   "ja": "{interact} ポンプのケースを見る",
   "en": "{interact} Inspect the pump casing"
  },

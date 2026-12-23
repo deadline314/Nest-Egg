@@ -229,7 +229,7 @@ func _test_janus_data() -> void:
 	var frame_art := RigLibrary.optional_texture(str(pattern.hooks.get("work_frame_art", "")))
 	check(frame_art != null and frame_art.get_size() == JanusBoss.FRAME_ATLAS_SIZE,
 		"the gatekeeper's work frame art matches the authored atlas")
-	check(pattern.bar_name == "門禁裝置穩定度", "the boss bar is the device's stability, not the man's life")
+	check(pattern.bar_name == "門禁工作架", "the boss bar is the device's stability, not the man's life")
 	check(pattern.gate_channel == &"ch3_janus_down", "shutting him down opens the ch3_janus_down channel")
 	check(float(pattern.moves[&"shield_bash"]["telegraph"]) >= 1.0, "the shield bash is raised for about a second")
 	for id: StringName in [&"scan_low", &"scan_high", &"call_backup"]:
@@ -287,7 +287,7 @@ func _test_janus_wakes_after_intro() -> void:
 	GameState.set_flag(&"ch3_janus_intro_seen", true, false)
 	await physics_frames(10)
 	EventBus.boss_started.disconnect(on_start)
-	check(janus.is_awake() and names.has("門禁裝置穩定度"), "after the intro he wakes and the bar reads 門禁裝置穩定度 (%s)" % [names])
+	check(janus.is_awake() and names.has("門禁工作架"), "after the intro he wakes and the bar reads 門禁裝置穩定度 (%s)" % [names])
 	check(not Story.was_seen(&"ch3_c11_defeat_hint"), "no defeat hint before the player has lost to him")
 	level.player.health.take_damage(lethal_to_player())
 	await physics_frames(5)

@@ -10,7 +10,7 @@ const COPY := {
 	"title": ["最後一個週日", "The Last Sunday", "最後の日曜日"],
 	"ward": ["安養病房・鷺", "Care ward · Egret", "療養病棟・鷺"],
 	"safety": ["清理線安全臺・鷺", "Sweep line safe platform · Egret", "清掃線の安全台・鷺"],
-	"loading": ["正在載入回放。", "Loading the memory.", "回想を読み込んでいます。"],
+	"loading": ["正在讀取回憶。", "Loading the memory.", "回想を読み込んでいます。"],
 	"place": ["走到棠床邊，把短箋放進櫃子的上層。", "Walk to Linden’s bedside and leave the note in the upper drawer.", "棠のベッド脇へ行き、短い手紙を棚の上段に入れる。"],
 	"place_prompt": ["{interact} 放入短箋", "{interact} Leave the note", "{interact} 手紙を入れる"],
 	"egret_ward": ["鷺　下層是妳要給訪客看的紙。我把我的信放上面，只要妳想看再拿。", "Egret  The papers for your visitors are in the lower drawer. I’ll leave my letter in the upper one. Take it when you feel like reading.", "鷺　下の段はお見舞いの人に見せる書類ね。私の手紙は上に入れておく。読みたくなったら出して。"],
@@ -18,14 +18,14 @@ const COPY := {
 	"next": ["{interact} 繼續", "{interact} Continue", "{interact} 続ける"],
 	"ward_exit": ["沿病房走廊走到盡頭。", "Follow the ward corridor to the far door.", "病棟の廊下を奥の扉まで進む。"],
 	"ward_exit_prompt": ["{interact} 從內廊離開", "{interact} Leave by the inner passage", "{interact} 内廊下から出る"],
-	"lever": ["走到門栓前，從安全臺打開員工捷徑。", "At the catch, open the staff shortcut from the safe platform.", "安全台の側から留め金を引き、職員用の近道を開ける。"],
+	"lever": ["走到門栓前面，打開員工捷徑。", "At the catch, open the staff shortcut from the safe platform.", "安全台の側から留め金を引き、職員用の近道を開ける。"],
 	"lever_prompt": ["{interact} 拉開 SC7 門栓", "{interact} Pull the SC7 catch", "{interact} SC7 の留め金を引く"],
 	"egret_factory": ["鷺　我先把回去的門開給凜看。", "Egret  I’ll open the way back so Rin can see it.", "鷺　凜に分かるように、帰り道の扉を先に開けておく。"],
 	"factory_exit": ["穿過員工門回辦公室。", "Go through the staff door to the office.", "職員用の扉を抜けて事務室へ戻る。"],
 	"factory_exit_prompt": ["{interact} 穿過員工門", "{interact} Go through the staff door", "{interact} 職員用の扉を通る"],
 	"move": ["{move_left}／{move_right} 移動", "{move_left} / {move_right} Move", "{move_left}／{move_right} 移動"],
-	"skip": ["{ui_cancel} 略過並返回", "{ui_cancel} Skip and return", "{ui_cancel} スキップして戻る"],
-	"unavailable": ["回放讀取失敗，請從側門再試一次。", "The memory could not load. Try the side door again.", "回想を読み込めませんでした。側扉からやり直してください。"],
+	"skip": ["{ui_cancel} 跳過", "{ui_cancel} Skip and return", "{ui_cancel} スキップして戻る"],
+	"unavailable": ["回憶讀不到，請從側門再試一次。", "The memory could not load. Try the side door again.", "回想を読み込めませんでした。側扉からやり直してください。"],
 }
 
 enum Beat { LOADING, PLACE_NOTE, EGRET_WARD, LINDEN, WARD_EXIT, RELEASE_LEVER, EGRET_FACTORY, FACTORY_EXIT }

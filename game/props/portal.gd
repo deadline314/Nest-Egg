@@ -15,12 +15,12 @@ const LOCAL_REPLAY_GROUP := &"local_replay_active"
 const PROMPT_LOCKED_RADIUS := 56.0
 const LOCKED_TOAST_COOLDOWN := 1.2
 const REPLAY_UNAVAILABLE_TEXT := {
-	"zh": "回放無法載入，請稍後再試。",
+	"zh": "回憶讀不到，等一下再試。",
 	"en": "The memory could not load. Please try again.",
 	"ja": "回想を読み込めませんでした。もう一度お試しください。",
 }
 const CINEMATIC_PREVIEW_COPY := {
-	"zh": "前方將播放劇情。",
+	"zh": "前面會有一段劇情。",
 	"en": "A story scene plays ahead.",
 	"ja": "この先でイベントが始まります。",
 }

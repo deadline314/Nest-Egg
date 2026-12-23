@@ -261,7 +261,7 @@ display_name = "單分子匕首"
 [sub_resource type="Resource" id="Resource_6y4v0"]
 script = ExtResource("14_xqojo")
 id = &"ch1_crate"
-hint = "打破貨箱，取得裡面的零錢。"
+hint = "打破貨箱，裡面有零錢。"
 
 [sub_resource type="Resource" id="Resource_s30u0"]
 script = ExtResource("7_04qia")
@@ -402,7 +402,7 @@ display_name = "單分子匕首"
 [sub_resource type="Resource" id="Resource_3drkq"]
 script = ExtResource("14_xqojo")
 id = &"ch1_crate"
-hint = "打破貨箱，取得裡面的零錢。"
+hint = "打破貨箱，裡面有零錢。"
 
 [sub_resource type="Resource" id="Resource_w0hku"]
 script = ExtResource("7_04qia")
@@ -1789,7 +1789,7 @@ script = ExtResource("4_kb2ry")
 [sub_resource type="Resource" id="Resource_nwg5v"]
 script = ExtResource("14_xqojo")
 id = &"ch1_crate"
-hint = "打破貨箱，取得裡面的零錢。"
+hint = "打破貨箱，裡面有零錢。"
 
 [sub_resource type="Resource" id="Resource_4trti"]
 script = ExtResource("3_sfgi7")
@@ -2714,7 +2714,7 @@ script = ExtResource("16_fvipl")
 id = &"lift_plaza"
 kind = 0
 display_name = "升降梯"
-hint = "站上升降梯，它會自動上下往返。"
+hint = "站上去，升降梯會自己上下。"
 
 [sub_resource type="Resource" id="Resource_7k3pb"]
 script = ExtResource("7_04qia")
@@ -5749,7 +5749,7 @@ display_name = "航的語音留言・一"
 [sub_resource type="Resource" id="Resource_evude"]
 script = ExtResource("14_xqojo")
 id = &"crate"
-hint = "打破貨箱，尋找裡面的補給。"
+hint = "打破貨箱，裡面可能有補給。"
 
 [sub_resource type="Resource" id="Resource_6jmf0"]
 script = ExtResource("4_kb2ry")
@@ -5764,7 +5764,7 @@ script = ExtResource("16_fvipl")
 id = &"lift_tall"
 kind = 0
 display_name = "升降梯"
-hint = "搭乘升降梯上樓，前往維修走道。"
+hint = "搭升降梯上樓，走維修走道。"
 
 [sub_resource type="Resource" id="Resource_hji2n"]
 script = ExtResource("16_fvipl")
@@ -5814,7 +5814,7 @@ script = ExtResource("16_fvipl")
 id = &"lift"
 kind = 0
 display_name = "升降梯"
-hint = "站上升降梯，它會自動上下往返。"
+hint = "站上去，升降梯會自己上下。"
 
 [sub_resource type="Resource" id="Resource_7wet7"]
 script = ExtResource("14_xqojo")
@@ -5982,8 +5982,8 @@ levels = Dictionary[String, ExtResource("1_fuu4v")]({
 "res://data/levels/level_02.tres": SubResource("Resource_cbwt2")
 })
 digests = Dictionary[String, String]({
-"res://data/consumables/med_injector.tres": "f746e3901072489d487871e7ca1454ee7811d12a2b0cf1d9f29f3795209812ed",
-"res://data/consumables/shield_cell.tres": "deb22cb97db469eb406aeff6abb0751c9727bce6697ddaa4ec4e3d37d862d83b",
+"res://data/consumables/med_injector.tres": "9f73ad97cbcd3ef8ddbaa9f4083d9e9878de3378c386762839023f7bac9bab8f",
+"res://data/consumables/shield_cell.tres": "2618ff93f8f4e9434abd28ae0b175e3d29ae8e9319213f3f38232ac3c0664d37",
 "res://data/enemies/atropos.tres": "3e079f3425b2cb23b4a451609f4793432cc9153824c1fc4c88f874fd18cf2d60",
 "res://data/enemies/bomber.tres": "024c4b083d3b3ac43086a77ababf353c201e2044a60a32c8d611a7595785e560",
 "res://data/enemies/ch1_inspector.tres": "c7a7608bd68be3dcf78a69bc07a8c929fa5522c8d1daecab1f1d1382151e106f",
@@ -6093,20 +6093,20 @@ digests = Dictionary[String, String]({
 "res://data/npcs/ch1_ali_lounge.tres": "1e22efdd50ea25d1bf741f8054d669c0686233c57547f443c26a4e70709db973",
 "res://data/npcs/ch1_ali_stall.tres": "eb9610a14f0b7e06ad2b92bc001dac4bdb438995cb2d44fb5a4e9160bb211002",
 "res://data/npcs/ch1_egret.tres": "8e78c3119e83fc2cb5e8a346d7142c23f26d35837463ecb7da055931e1334b2c",
-"res://data/npcs/ch1_handoff_cabinet.tres": "e9385d8bf73e9805cb504640a8b6b8a0b87e5a403076456be85c6b4076872287",
+"res://data/npcs/ch1_handoff_cabinet.tres": "8cfde15875fd27f2a6b6217fdc7a06cb52788e89ee4b818fe2f30f36d475fa26",
 "res://data/npcs/ch1_label_fare.tres": "09a9984b03c2d687dcdfa67e7e69a2053fc3886cf9e20cfcf0f5c13ba5444ebe",
 "res://data/npcs/ch1_label_guitar.tres": "80a962a00a952796a2f19508249a7ce44e7ac69760a28ebdf2db662c02b803b4",
 "res://data/npcs/ch1_label_raincoat.tres": "485151c0fc91bf0419718ee9756cfdf509d721dac676dbc6288909d733b5e7de",
 "res://data/npcs/ch1_label_watch.tres": "5857388e84e5e527230264937d0e63dca5785f68adb9de687f10e11065ed1fbc",
-"res://data/npcs/ch1_lamp_voice.tres": "8890cef3891437162cf94c8b1be128b6cfd14454e4611c496ef93a1f0baa5284",
-"res://data/npcs/ch1_ledger_box.tres": "42dd57e3f5378013d1b5131ef2a587fd1b67e818f009544b965427276f159f7a",
+"res://data/npcs/ch1_lamp_voice.tres": "25ee5feffd7bea057cbcca8de2d51b278d822d9db250bc945fe57137cdf3c2ae",
+"res://data/npcs/ch1_ledger_box.tres": "2f8417b85dbb10f8ac389189a2c68ce6c8b6487a316a966b11b6dde61f270719",
 "res://data/npcs/ch1_old_k.tres": "1787be4a576030304049d777bf5ae6b32e50fb7e3d27d7c5b50fb967797c6a1f",
 "res://data/npcs/ch1_old_k_backyard.tres": "62a3b6be15e18dedf728f7be14e6ca54e9d621fc5244f5a2945b0bd0e85947a2",
 "res://data/npcs/ch1_old_k_counter.tres": "c6bbd85472f53a1ed478cc294d84107f8aadcc99d36514ced5c8e7af9455b631",
 "res://data/npcs/ch1_old_k_prologue.tres": "3b1c6f56cdfef75dbdc0ea5ceb1abe092185687319c1577deef416df172d2e0b",
 "res://data/npcs/ch1_prologue_catalog.tres": "079f84da18eebcee85a7240eadf4db6cb16fedf178d18af3b32f4ab61c49879a",
 "res://data/npcs/ch1_prologue_service_sheet.tres": "7532d90e02f7c5650af0f2fad1ee74f4d619c238a368f5e853c630677acb55a3",
-"res://data/npcs/ch1_pump_service.tres": "01956d8ae9937177c0b3ab6671b2aedc036ac5b37a67e88c6270c68f6e229a24",
+"res://data/npcs/ch1_pump_service.tres": "cfba0e1e783d7c456dfe1f011bee31cabfc8097756d5b817ebdb0bc11ce2759e",
 "res://data/npcs/ch1_stall_cat_bowl.tres": "863b7d9f385ce34fd9b100f01dfe02b71c8caa091d0f2898636bac2448473a4e",
 "res://data/npcs/ch1_street_flyer.tres": "5b292f0aae9a6843850773fe49d91b3be4803f1a60908e674bd771229835da21",
 "res://data/npcs/ch1_street_worker.tres": "febc64e310245129c8eacce74896d693df0a3e832e2312f02c07a958361a88be",
@@ -6119,15 +6119,15 @@ digests = Dictionary[String, String]({
 "res://data/npcs/ch2_drying_desk.tres": "d619b28315d03db23e48ea2a7fb885aff77df596715d2770b6a1423604bc5806",
 "res://data/npcs/ch2_egret.tres": "51a82f568b7df6970505c433e9abc509e3018b895eb09badfee2caae2eef93ed",
 "res://data/npcs/ch2_egret_booth.tres": "d8c48c5a06bfbde9003bf1e83fd51ee2620115ebed34ff906bcd419ccc6fbafc",
-"res://data/npcs/ch2_guard.tres": "53b5aaca1390fad4f4fbe0c08b999e43cd6d7f8da0b58a4ae411d096770bcc08",
+"res://data/npcs/ch2_guard.tres": "40b2991ea84ad8f0b3e5b173889d32f149dfab4c92a92e11e0bfd7945d8536ae",
 "res://data/npcs/ch2_guest_entry.tres": "baa6cbd6162cbb3973af8e7d3342e617ddc85c0eebc057122b9a1f53b955e80c",
 "res://data/npcs/ch2_hawker.tres": "d5c817c0fcfae906b6b1e1d8a19b9e021030f4d647fcff52bf6984e98d1ec713",
 "res://data/npcs/ch2_isolation_diagram.tres": "327e044549f83e5226f7fde454dfe9045fe99dabac74ea5548c48d78dcbb1f91",
-"res://data/npcs/ch2_ledger_cabinet.tres": "d8e34aec6a50c3e0f94de32f7b7d5de3278865224e393c0607151d9b37a39e93",
+"res://data/npcs/ch2_ledger_cabinet.tres": "03bf811c8a11b69a582e9fcd03510687ff2aa5da628d838906be0d22ff8f69dd",
 "res://data/npcs/ch2_ledger_door.tres": "aac29835db3a9219f960ad2531b0c08816cd3061455f800e7bd6a2769aed0440",
 "res://data/npcs/ch2_notice_screen.tres": "04376169867e7874648b62d5ebdfd1c12f2b14ea27f9850db6148be5d2d9b8cc",
 "res://data/npcs/ch2_old_k.tres": "57df0ae02ad4ca3a8f211b48fb1870905938e2730415757880c7af6f75f4a1d3",
-"res://data/npcs/ch2_patroller.tres": "555df47f3a4faf5bade12d853b8258231a207821cc9085c90d0e09eddcbf79bc",
+"res://data/npcs/ch2_patroller.tres": "de4dc960375ae5c9ae6604d60b3b93ef19e365cd9b8121ff4a490656b493fea3",
 "res://data/npcs/ch2_radio.tres": "c057d7156b4488e26767760e8b1dd638aa1eb1cbb035ba73d5ed25bcfc927b60",
 "res://data/npcs/ch2_rent_window.tres": "26bb14fdbe3b83745ebc24c28de987ca99f041998cd5e40fcf6597620a639573",
 "res://data/npcs/ch2_sc1_lever.tres": "71b07b442849550015291fc7f749d9ff2dedc0d36f351ef19f9abaf19b63c515",
@@ -6141,7 +6141,7 @@ digests = Dictionary[String, String]({
 "res://data/npcs/ch2_xiaowei.tres": "b66296d5e5285c108ed1bc8a7756cdadd3b31b1f262e4ebac95c9dc970486468",
 "res://data/npcs/ch3_branch_panel.tres": "048fdb427c6acfb415f16021c2206274926cffbeb661b6777cc1abc9b7731c63",
 "res://data/npcs/ch3_clinic_cups.tres": "01e25946d923241303b1e82dc75ebc9c8031889daeeeab9fba0ad66abc2b8870",
-"res://data/npcs/ch3_control_box.tres": "9dd08455c2d91c39e46b4b5398ae8bcb1f8364585b3d79f541f17088a7df8f32",
+"res://data/npcs/ch3_control_box.tres": "084fd9de2230227f81f641326eeef02a7b1ba669c3d48858235165e44540f724",
 "res://data/npcs/ch3_deposit_drawer.tres": "b20f562b9ba71b81b0dcd603e6a8e64248ec9c2d5d89b23c59abd821ab067669",
 "res://data/npcs/ch3_drain_wheel.tres": "a4f85c1e5fef47ba820cb6af8afb5b2eb9516666d02828c26d88b5f7ca683b5d",
 "res://data/npcs/ch3_gatekeeper.tres": "7f3f49af2d6eed653eb400b925864f8e5f5796b1ada2e844477ed2579f9491ef",
@@ -6149,15 +6149,15 @@ digests = Dictionary[String, String]({
 "res://data/npcs/ch3_lin.tres": "a1e05c7923d1948802e87da1553c23d2f19a8c7e358bf37bb962f2a1e0276620",
 "res://data/npcs/ch3_lost_badge.tres": "823d40f599b6d34cb3d017e3247ef26cab4c9d4b8a4a2b4abf2fa92fff002e56",
 "res://data/npcs/ch3_lunch_plate.tres": "b0ed46cd2b1b5c23242737247a1fb775822b3d96ddaa1697275dd75c48b64661",
-"res://data/npcs/ch3_notice_terminal.tres": "cdd652c528197852e1d700c3984e24b032fee972b26e4277e0f18ad8d765c0fa",
+"res://data/npcs/ch3_notice_terminal.tres": "0c03c3716d583368c203978c7ba427c9124f107b9a0200b25c12b860c27ec2ba",
 "res://data/npcs/ch3_office_vent.tres": "90b97d41d809ad14eb771f88a8e9c3a47424f03829c6141108dc804f557f50b2",
 "res://data/npcs/ch3_old_k.tres": "b0f8cb7b34e7ac07f4c0cff99339fad7e7afd0c15e56b4577da2ae065b58fba4",
 "res://data/npcs/ch3_old_k_kitchen.tres": "c2e3cd629d88e8302489369e1f4602f549e4e75b068c23fdec626cb747e5d791",
 "res://data/npcs/ch3_outer_ladder.tres": "846838ca8f0128c6734f71388f873d5fef2628d55fedda2a970deb489b4a3104",
-"res://data/npcs/ch3_petition_box.tres": "473c5ad2e8dcdef37f0ce95a61d3f1d542a34367aa502d5477f43de7e99b7059",
+"res://data/npcs/ch3_petition_box.tres": "b6a253b9f89ad7c661bdd372ff2b826acc1665452b47c4672a5c845b1ae8fb85",
 "res://data/npcs/ch3_plaza_notice.tres": "4ad2fb7101e8087c162d145262d9adc6de569031f91fdfd61e0553506da14371",
 "res://data/npcs/ch3_plaza_nurse.tres": "baaac21c498583e53862eb77990e43d6fbe34469e34e44936b2dedfe2b2eb979",
-"res://data/npcs/ch3_public_report.tres": "93092f46a06bed4ae8ecb41d66571374effb5393bf26360335c6210d0d8c2760",
+"res://data/npcs/ch3_public_report.tres": "8392439919f2c8ead09aaa28aac1f82f4aed8ad13997b5c5e132ee89cf8cad3c",
 "res://data/npcs/ch3_pump_locker.tres": "d9a55012b7d12cc3811cb69fdbc9f70f56c079e5cb689d19117c46e0e8011e4e",
 "res://data/npcs/ch3_scanner_gate.tres": "208b5a620446e4bf585054d7435061242bba545c9e0c5f5a1f9e290dbffd25fc",
 "res://data/npcs/ch3_shop_radio.tres": "4fe167791fe378e758429d62748eb1bf4eb9b179b912d034d3366e6ddb19c8d1",
@@ -6171,48 +6171,48 @@ digests = Dictionary[String, String]({
 "res://data/npcs/ch3_zhi.tres": "df9d8dce548c63d244e90f446c455931b9c3029840ae9d89e3835ddb069d2b98",
 "res://data/npcs/ch3_zhi_round.tres": "94cda81bc6500369d52a37b7a8c3f55d3387a1b72d16b78400820dd6912108cb",
 "res://data/npcs/ch4_ali.tres": "f0383688510072a0f4903208dbf636dbdda2c9bd715143cdbddce811b0a27d49",
-"res://data/npcs/ch4_archive_recorder.tres": "8b7eb64355be82a932fe29f584000ab7ff7c9035e76310e70ce0edb7ed03a25d",
-"res://data/npcs/ch4_cabinet.tres": "1aee1764fcbccca7b05eaaa746de54df7e166981c347a21b658b8f7dceab6a15",
+"res://data/npcs/ch4_archive_recorder.tres": "f6bdcf57d3d5a4333fe09f57ff93f57a5775db360dab1c77601a58220bcbb195",
+"res://data/npcs/ch4_cabinet.tres": "25cfc5ed964b4af71f9c2dd964432f575e9e7ec11e3315fa479608e94064c5ac",
 "res://data/npcs/ch4_counter_note.tres": "71284b7bd8d7d21105f8cbcd6a81aedc22715047bd30fee1eb6b12293177ae6f",
 "res://data/npcs/ch4_desk_demo.tres": "4c90ba350b471cdbb941434878b3cd9d789b1b5ceb65add32116710dce45b4a0",
 "res://data/npcs/ch4_egret.tres": "49f2c5215951ccfcf3dcde363ee0c17b0759de188d25b6bbc29186f0441b8acf",
-"res://data/npcs/ch4_egret_at_rail.tres": "7eb4e1694591f68835b47d41ef2c8278fc7b6fddf63a201a7c381ca31277a19d",
+"res://data/npcs/ch4_egret_at_rail.tres": "2d082e31234725643d589d071c58345ba203a45db884ac857d727d455342db84",
 "res://data/npcs/ch4_lamp_bedside.tres": "693719b0aeeab11efcb5fd3c05ec0ffc1adc82975eea1d33763e87ddf876b651",
 "res://data/npcs/ch4_linden.tres": "7519a1ce232e3620839d191d898ed4496f09d67c8e7525af18eaca7db8c23139",
 "res://data/npcs/ch4_lost_box.tres": "14823d43d9464f294599ce1180443cf496b088eaadf6f43d0d951f8d2b4ae680",
-"res://data/npcs/ch4_office_release.tres": "723bac582799b0f5cf3141c1d1e44dd8e5e136d330f6077f34e378e7195eb302",
+"res://data/npcs/ch4_office_release.tres": "f7bc22a0826ee360eb6519e4ca5e69ac9fb71e603b3c7c3ece20d21a2d660f43",
 "res://data/npcs/ch4_old_k.tres": "a6bb76bb288e6e907af6e36fb850ce3ae762aafd282ddb1051134b91b38a8f5d",
-"res://data/npcs/ch4_original_ledger.tres": "967529943e833ed787b336be06ad7f0be4fd5ae72126fbf25d4d5179f9097406",
+"res://data/npcs/ch4_original_ledger.tres": "0d18bd85f1141c7cda79e6d1d750f707e0ac143336ae27cbaa7236fd5a27abeb",
 "res://data/npcs/ch4_rail_release.tres": "31954cc5582e918f0f1a4b6dcdde90c516234afcf39fd19428528854c920bbf9",
 "res://data/npcs/ch4_roof_lantern.tres": "f07ee832fa82ac427e51e6c362f6fbf0050d3a432abeeccf5ab72f21186a2505",
 "res://data/npcs/ch4_safety_catch.tres": "52b80334157469b5c24bc5fe7c5bbabcaa137555f1e93201e41912ae8dc411e7",
 "res://data/npcs/ch4_safety_instruction.tres": "982210e20e0647a70619a1ef755635707d3bdbe5b4949e5bfdea08763f61812a",
-"res://data/npcs/ch4_shift_board.tres": "0b635fb6ee1e4997d2b692b02c7f47b57b0ad5751274aed8a7d6e9fa42a06ab1",
+"res://data/npcs/ch4_shift_board.tres": "b7f6129fdd14951e60182027bf2ca854e74fcc6821adc84c11d8cc8344d53252",
 "res://data/npcs/ch4_shift_nurse.tres": "896ba949ca22e0a153569de18acbd4c820ca842f724ede1d547f3d3f591a6a2f",
-"res://data/npcs/ch4_staff_switch.tres": "405dbae279d5d34e7ed888eab252d7a841fe2b136bb91f919f4ffaf0afde585f",
+"res://data/npcs/ch4_staff_switch.tres": "5c9ada4d461c28d0e38abf99b485fa8d3f2e5d84ff1d6a6492449fa3759a4c23",
 "res://data/npcs/ch4_sweep_console.tres": "e25a308bd2ea72c41efe3b59933b530c41b0e08ef26f64eb823deacb40c156d0",
-"res://data/npcs/ch4_voice_demo.tres": "f082815dadd644e939ee27d229383b8ee7529075acd2fd3f0ca4b22a63c2fd6a",
-"res://data/npcs/ch4_ward_scarf.tres": "0d0ea33ba73cd4efef22f003e5f18a8b51af8ccc409094b47410740c4bf07ba2",
-"res://data/npcs/ch4_work_observation.tres": "d7355bfcd1ce7251b98cf2b7493ed1f6555aee8870a6f7db969e6272d643b4a8",
-"res://data/npcs/ch4_workbench.tres": "046b51568c3414f99e0c167ffe325d0da293d2088c7cc66c4c2be8af86a65152",
-"res://data/npcs/ch5_anchor_chair.tres": "25f64ed2d5b966bf1bacfb12d1136de7d98c9f63ce6e4644df28e4efa0ad302e",
-"res://data/npcs/ch5_anchor_counterfoil.tres": "1540e1dfc8b7d7ccd8b5f2a17cdba58fa3bfb1173e161d7260e49735abe6d5f1",
-"res://data/npcs/ch5_archive_old_k.tres": "c79e31939b1226459f2a581c6dc730861b7f42bff3a370cfa07c2ab3ebc21ad8",
+"res://data/npcs/ch4_voice_demo.tres": "99635f0720ecbb4deeb13b15bda515cb721fe8996b95fe23688df17a63b9de8b",
+"res://data/npcs/ch4_ward_scarf.tres": "d5ce070f351191b5f76825e8d7d3891066806042d4c896ad67010299ea87b0a5",
+"res://data/npcs/ch4_work_observation.tres": "9ed25a88f4839d0700db1dc49850d6ac7a184f7c61911ac5477557e140800508",
+"res://data/npcs/ch4_workbench.tres": "29d3d83460f72ec9b15239711ad27b85437916a749cfae3f8f0c4ca6fa04d2ad",
+"res://data/npcs/ch5_anchor_chair.tres": "8ad0e663a8bfd057c14ca13a8f692f1602b1311f0058eafc099f97dbec9cfd15",
+"res://data/npcs/ch5_anchor_counterfoil.tres": "64ff9842f725683d122213b1ef57360ef01205ccdc0c117d8a7d05e4c72549f8",
+"res://data/npcs/ch5_archive_old_k.tres": "881fe54657528e6b92c49e1eaa6a92cfd01aa5958bad1f6aaf5f3fb0aa4ca989",
 "res://data/npcs/ch5_bian_coat.tres": "279aa7a5f69d7b88fd17d63eef9cccedabd664d5f826ca9599dd69199075fb86",
 "res://data/npcs/ch5_door_notice.tres": "e636fd19a118938fed46f7eb998754069539231553d3037b53826c976f9549ba",
 "res://data/npcs/ch5_fee_ledger.tres": "06a43efc3359fa1688a42b3504c689b0ffd3e4ec4edbea6f0b91049eca851025",
 "res://data/npcs/ch5_flood_chip.tres": "462748e7ff460a845398d0860d289682b8d2d91978cf5f48d986f116aad40ecc",
 "res://data/npcs/ch5_gray_return_latch.tres": "bdb784103eb747bd333b16fe6ab3928eb080ccb3cb0ef7a4fa80decb2b99b214",
-"res://data/npcs/ch5_gray_wage_notice.tres": "15717a8c4a53c753d0f45d1c0d9b4e0f59ef0972a278f05ef443bc46ae80e9da",
+"res://data/npcs/ch5_gray_wage_notice.tres": "8fe9fa661f27fd31a34bfb7a973b2180a93e547a1d2db8eebe9ee8df153e4a27",
 "res://data/npcs/ch5_life_notebook.tres": "68de3ab19c8a3a959a33156277a31ce36ed9968eadddb41dddca093bd0401ca6",
 "res://data/npcs/ch5_paymaster_phone.tres": "a3e23b5e4d1c04d2efd02c436d8e4f884beb17006e43d283b914e253f4250253",
 "res://data/npcs/ch5_pear.tres": "3c7e2a42019e10fa0e23e05261948b257c42e88151c1ab387ca6f4b4fac105d5",
-"res://data/npcs/ch5_redemption_appendix.tres": "db50578278d17e77d67a765450e9e37ab05bc301edaf901602ad622841a83790",
-"res://data/npcs/ch5_voice_lock.tres": "eadded9e9421f5ae13fa5210168fdce37999c72a820342754c1752ee34b2a324",
+"res://data/npcs/ch5_redemption_appendix.tres": "276dbc9647e179bec61caeddf362875efb0862f4713855143d2409a3ffd20149",
+"res://data/npcs/ch5_voice_lock.tres": "10a1323a25890cdabb3d733c102b74b7f60fa236b36f0fb1f01cb734dbb841b8",
 "res://data/npcs/ch5_ye_offer.tres": "e09e937b65eb032eec6c68ea870b412e68e9787e1196737d9c2ca6dc47c8ee39",
-"res://data/npcs/ch5_ye_offer_papers.tres": "dd94f743354847dc5c7a2b889e221cb5d15a7da9a4846a6bcb11ea8288912c6d",
+"res://data/npcs/ch5_ye_offer_papers.tres": "ed7559c33616139c33e22c8e0934355e735de7ebaa243e3333b182ce3dd78622",
 "res://data/npcs/ch6_ali_eaves_door.tres": "6a814905c3578298419c5fef47bb210496bd66b2f19a217b3613b4ee8285d27c",
-"res://data/npcs/ch6_ali_porch_note.tres": "251c486b0a47c299cd034b48d36bd0302b19715af764caa37b5909688782a8d7",
+"res://data/npcs/ch6_ali_porch_note.tres": "48eff12b73c88a5301bdb28f71859188e76489ce71b9518ba3b2fde2dbd84ee4",
 "res://data/npcs/ch6_b10_notice.tres": "8c32ed87a64e93215f4bf44e16cc6590526d2dee2c7433aee14a23b11a71242b",
 "res://data/npcs/ch6_b10_phone.tres": "849d371c77a868834e13d35c16f920ecf5255fd6757b4d727b7ecfd0be195e22",
 "res://data/npcs/ch6_basement_seal.tres": "4ea3d7093ec9d34705eb9abd61894811b48617db71c4ae55727a692d946e17a8",
@@ -6222,7 +6222,7 @@ digests = Dictionary[String, String]({
 "res://data/npcs/ch6_bed_caregiver.tres": "b86e67876141c59b1017a21214ff66bcab4ff14753422e3c7462a4ef4cb6b243",
 "res://data/npcs/ch6_bed_phone.tres": "3096ae888d7519023bd581181205dd0eb9b50fba42f7c82f78a1d1985449d019",
 "res://data/npcs/ch6_carrot_board.tres": "598a7dcd6b3a0866bc4220a4b19fa28507bdbbb0a4c673bb99d288b07c03a0e6",
-"res://data/npcs/ch6_control_link.tres": "8c312d18224f57b79a11a35a292bef19bdb42bd67880a15331ed6953f6e0be6a",
+"res://data/npcs/ch6_control_link.tres": "03bf34ea896b9c385213aafa1e6c1242f1ba0fbdec4d25a4ad7321bd9dca6702",
 "res://data/npcs/ch6_jacket_rack.tres": "50094a56613eac12767684e299c96394da37eae6f1bc01e388cee25fa3cff7b0",
 "res://data/npcs/ch6_old_k_after.tres": "4d8d8b66416539b9b66102e870fa514b2acc17030d5d6899c2b17a8e2e9af0f3",
 "res://data/npcs/ch6_old_k_bath.tres": "97a6849b09ec5abfc18e5c28d2a67d1b54a0ff552129a91083119a2eae99139d",
@@ -6238,27 +6238,27 @@ digests = Dictionary[String, String]({
 "res://data/npcs/ch6_queue_nurse.tres": "ddd342359727f4935caa019bc0add0d01ca704eb7651f119b8b7063ca9af9a82",
 "res://data/npcs/ch6_queue_umbrella.tres": "253b8eec1bf2592bcc9d4de24665e5f40b3f5e70856115403c1ace7fb759e3d6",
 "res://data/npcs/ch6_queue_worker.tres": "f1d87b48b6d2db1908b5dafaa8d66ff1c31d37879acec8be5851413727160a35",
-"res://data/npcs/ch6_rain_route_board.tres": "efbdd400f9f6a5e31ba026544845e70391fccbb4d4b4502fb26be9a876452337",
-"res://data/npcs/ch6_relay_backup.tres": "e86618ee1c2a3addf2b3f5655b0f7336885bf803400cd3d551ee09e556437b8a",
-"res://data/npcs/ch6_relay_diverter.tres": "1a0a3973c6744146d49c62925b6396fb23471247e645f13188a026b4afaeab9b",
-"res://data/npcs/ch6_relay_drain.tres": "d234fc4ddc74397418592419abc484ca0155c096e409181e67d74d7608c7d0d5",
-"res://data/npcs/ch6_relay_signal.tres": "4f9d9bfb69efa3e604230e92860ac3c5dfc6029b55c3e929cef0b180aca2e236",
+"res://data/npcs/ch6_rain_route_board.tres": "cad323ce38c1cb6adf8b739fbd94668ce965899ae607ff233ecf3fbdb260a98a",
+"res://data/npcs/ch6_relay_backup.tres": "8f767a467ea636dafdc1144835807efbe0cd794d0e835cc9c9f2540418c6a1a1",
+"res://data/npcs/ch6_relay_diverter.tres": "f6fed96b633c7a417e62cf861095175a7931ca18e7309b076dfa5e8d9f4420a8",
+"res://data/npcs/ch6_relay_drain.tres": "b0542870b68c805b9fe6ad6fb886b68b4513c9aeacfa55517cc4ac3f2407b238",
+"res://data/npcs/ch6_relay_signal.tres": "7bf354a104496c64d4434813d504baebbed3a8ca19d6c752ae52cc32563de043",
 "res://data/npcs/ch6_roof_latch.tres": "cb418f12db36798a7551526a99c667459cb2ce0b141391c229ac764ade5c7e22",
 "res://data/npcs/ch6_su_booth.tres": "a21cbe4bd493b54a632aabe91061d5f3bb9d0f5e612c32adc360e64a1cdc11ca",
-"res://data/npcs/ch6_su_canopy.tres": "b22032070070eece5d2a11dfcd22f759b4b7d993759288e38ad1f6b46328addc",
-"res://data/npcs/ch6_trial_monitor.tres": "37a9f6a5db26c09e64e833cb164d334d048a1c3c1d5d14091070422af4265caa",
-"res://data/npcs/ch6_yard_gauge.tres": "cd5c2b140e2296000abde43f5871b86e9ddc48f3427f96e757c0b17620bc0029",
+"res://data/npcs/ch6_su_canopy.tres": "604fcb3ef64e2eef05280ff486e45867f04e7cc4dd41b9ee040faa53e4290c51",
+"res://data/npcs/ch6_trial_monitor.tres": "51c6cbd69bfa43e7c48924e8f1d5c17cbeab81cdee3b43a2c9f70165d5154175",
+"res://data/npcs/ch6_yard_gauge.tres": "bef838cb4d51743088fec82f45427c82430fda8382da64b8355046a351f513cc",
 "res://data/npcs/height_marks.tres": "d27e662a987eea97addd25019c7f4aa5047496a2c370620ee9981793325577b2",
 "res://data/npcs/night_worker.tres": "907be02d75012b5f450e1a5233c560bcba3bd00712c2c76c0e4370582d7c111e",
 "res://data/npcs/nurse.tres": "e9848a827dce068c7d53ed27859fb026fd4f320a1749dc919103b51ec95ce562",
 "res://data/npcs/repairman_chen.tres": "14a981cb9b6d75ca8abcb09921e6135c2f65d0cfa94226175e7fcbc1e92e3d45",
 "res://data/npcs/resident.tres": "c8f2b16c66771daffd3532cda401d0fa9dd989a607012652f4cfe71a23c8cd94",
 "res://data/props/barrel.tres": "f55a492a007bfc4b31e855beeadd343cef42c77384ab5d391602bf12d1118b63",
-"res://data/props/ch1_crate.tres": "a3a531b6ff155b875c462c669642ff20484d057f430450d6d02027d9788ee1bb",
-"res://data/props/ch1_enc_street_blockade.tres": "1da4786edc5a025eb2d36a7806f76b01643b5218d4627d7bae47d27e0c2580c7",
-"res://data/props/ch1_enc_street_plaza.tres": "bcb1fb2c0be0c713f4086270e81330bfd3471135df0b018f16e7484cbb990d67",
-"res://data/props/ch1_enc_warehouse_vault.tres": "8237b32dc4eba3a7e43302e5068c177c1c8d02e060e24523a4d5df29c49ad630",
-"res://data/props/ch1_enc_warehouse_walkway.tres": "8aa595df34beea32f0b5b6222db68317abae263efe281091053282e905a03a07",
+"res://data/props/ch1_crate.tres": "a768f986c2770ad7cbb1f921204991fa73eed844baa3ded4e6135e855131be43",
+"res://data/props/ch1_enc_street_blockade.tres": "d3fb2d321b743006164ca483eb7e6ae1fea0aec9c4ee4543866461a6bedeed1e",
+"res://data/props/ch1_enc_street_plaza.tres": "21633d469da50aceca810588f30593b16d73ca5373e08acde51c4d497e4d7873",
+"res://data/props/ch1_enc_warehouse_vault.tres": "d3f26102e604ff9e872d3ac09fc98af6dbe705f0066007f3a129bfe30d77a187",
+"res://data/props/ch1_enc_warehouse_walkway.tres": "d67ae885264654354e1eaf7dd33d5c57fa4f07b43682709eea4c8543f1b5829c",
 "res://data/props/ch1_flood_pit.tres": "4af6ea42a7d84d48b7f367814d8bead324fa13f13a57b7a8603954bf9553874e",
 "res://data/props/ch1_gate_a.tres": "fa4d52df33a06b391167d02d920686b1ad03bd9380e3e6daf5c665724d36572c",
 "res://data/props/ch1_gate_b.tres": "5b235032949fffde8ebab72137cb40f16191dae9b9ad81034efda6ce868c724e",
@@ -6288,12 +6288,12 @@ digests = Dictionary[String, String]({
 "res://data/props/ch4_work_test_cover.tres": "30b2f6cf8ed0fcd3132e5d61def38f1de0333299d7fa08f201d052797619d5b0",
 "res://data/props/conveyor.tres": "2a146638fb96a3aaab8cec03cf75f3cd27cfa0f0eb163fbc33727942a9c5c1af",
 "res://data/props/cracked_wall.tres": "558bdcd14f8553435b87d2a066a306a2d05f881c8da4bac52352dce15cbf56a9",
-"res://data/props/crate.tres": "5286ff437abc89ee6a56dc52e26cd446d71150413d314814696c3082c14eef33",
+"res://data/props/crate.tres": "059a58627a5e176f9b4421e3099c6ab94f258b2c639022a5da2760ea25dff47f",
 "res://data/props/credits_large.tres": "3219f488733a09b8e1e8d6ebe21e41e72decc2dbef5d0c34162b8b32983beee7",
 "res://data/props/credits_maintenance.tres": "8b33daa0acd1cf168bde59d1e3eaeebc310e8bebe3024efb6b48f36dbadab84f",
 "res://data/props/credits_small.tres": "4b43badb1a8793817bb0513783b9740c0d1eae51a5737f10f552e459046661c7",
 "res://data/props/crumbling_walkway.tres": "de1d14e4ca0fca804522a0ef04c4438b478e32157884072cdb594a3b6bbc1f1f",
-"res://data/props/decoy_radio.tres": "9d26791a8293f233cf1503caf14d071c6e03525c59df47887e0d634821c7738f",
+"res://data/props/decoy_radio.tres": "4f3ce4e9543fc884c1d4c9aeb44930a0b249e5805a675e5df5c27a745b38f101",
 "res://data/props/decoy_radio_quiet.tres": "23729300c971c43ce408a237c3c135fef63a84b5da9ada8a10680759775e3015",
 "res://data/props/gate_a.tres": "284a35c86a9948692b2ff5ffbe888f0ba2896f2c2cb064f9b90f79f375d5023d",
 "res://data/props/gate_b.tres": "a395484433aef0d6355437da96a76329ec8e02f834b7a244a283d6593e489309",
@@ -6301,9 +6301,9 @@ digests = Dictionary[String, String]({
 "res://data/props/glass_wall.tres": "79719bd8844dfaabca37fa85970c3c72e24bfd1b41b6ab999ff8e84980a6247b",
 "res://data/props/hiding_spot.tres": "eecc338535cc7cd5fccb13ed165c910649846f59757aeff9d4ef6e4fcfdd33e3",
 "res://data/props/latch_door.tres": "c3d9ade59bdcb217786e417454cb48d16a75db8f121d665f8dc8db9552367520",
-"res://data/props/lift.tres": "507685cf61aa02e6391a4a33f501448429ece90bd6aa3974ac970525575576e3",
-"res://data/props/lift_plaza.tres": "d069b907feeb7df99cf55e04a7e72cd61ac5b280f9e95f46a3423de9d7d15178",
-"res://data/props/lift_tall.tres": "b6c19c44dd24c43a91fdc6a4c789fc7f1ad91db7ac2b3df5c60ae0e568882113",
+"res://data/props/lift.tres": "be6172573c3d1301442c1852bdfad92fd6c1365c2fcf16e8deb56e009882eb81",
+"res://data/props/lift_plaza.tres": "224b62f0f0b84b4085f92189c4fbeb4c5bb89d27ff278e64ffd1b8b691cd6bc8",
+"res://data/props/lift_tall.tres": "55fb4682995af93a433de07639a8eb7d60db0fbbaf067a338265ae378e1c3376",
 "res://data/props/live_cable.tres": "4a0f4cc04ff02027654d755633f653a6488a9cbc8e6d8fd38517916b419877fb",
 "res://data/props/live_cable_quiet.tres": "5472e364c7358521ef019aeddacc6df5d89dc9bf3f860434af5b2fde38e79d56",
 "res://data/props/mezz_storeroom_breaker.tres": "50acd0c23e17b9f6207641d03ead88c1b8588b892b0c46c14c905cd0128b3c6c",
@@ -6314,8 +6314,8 @@ digests = Dictionary[String, String]({
 "res://data/props/power_switch.tres": "9fd1a552ffb107ac0a98dcd233977bae0224c461b775cd7f9670512ec76a4cd8",
 "res://data/props/puzzle_vault_gate.tres": "c0e4cf3527bd33a19168f705dfcf3582ebff8742ad5356d97fcdd9dad14dec59",
 "res://data/props/puzzle_vault_lever.tres": "c7fa57badfa36945d0d056ce7f5afa0ab9c8c8bc54b52cd07bc214bbeb474e65",
-"res://data/props/recycle_curtain.tres": "0536626f4f6f0fb254244a9da9150755a5d2dac5e8dfa4705f91472e19415fa4",
-"res://data/props/steam_valve.tres": "f19a06fc3514643aa5c792c26e1a81d87fac74b6118e9699070031b53aa0ee5a",
+"res://data/props/recycle_curtain.tres": "05d6c2a6d672b19ea4ef7509c757d0c7de5c8def8ed9b7039bb7fafa649953f7",
+"res://data/props/steam_valve.tres": "b03deba2bd24397778aedd3daaa0bee54c990ec7705364879f8e6219821fcee4",
 "res://data/props/suspended_crate.tres": "fe1269e2bd150339942105d4319b3055cb46569fd766f36aff24256c5d69589f",
 "res://data/props/suspended_crate_low.tres": "8c8129f488b32da5a87eea9f6e8705952094f17cf7182b206c2e35ac80703828",
 "res://data/props/suspended_crate_quiet.tres": "2431afc50ba341923aaa08e7aaed4a3a91553078609ae16a378be2c524c46f91",
@@ -6349,15 +6349,15 @@ digests = Dictionary[String, String]({
 "res://data/weapon_grants/ch2_shotgun.tres": "b7c87fa698f5396ff5c66b907e53f661e84cd3f3f0006e89ae05c955a2d37e69",
 "res://data/weapon_grants/ch3_laser.tres": "37d6dd717cc15db7d037be5837aa810c6f200d3d965810be87171cea4f1f8a51",
 "res://data/weapon_grants/ch4_railgun.tres": "a4a60e5a470395c40c114336b6252e9e2fe23711edbf70b7742d092ce1c879b5",
-"res://data/weapons/laser.tres": "51bce76480659a9a13635ffe73f213883c9bcb619c881c63ae976011c553b7d1",
-"res://data/weapons/launcher.tres": "4b878e982b13bc92288dfb58d2dab17dba2a2e8b6becac3e166d60bf32312b30",
-"res://data/weapons/melee/melee_blade.tres": "5234b71636140f5b49e61b4e1a5a472bb81aa4fdb632445bf9abeb795c85e123",
-"res://data/weapons/melee/melee_dagger.tres": "d54efc9a49675c353493472a218f8cad9d64410642dabf85a8cb0fb8c348678a",
-"res://data/weapons/melee/melee_glaive.tres": "351c28842a61ea8031e69ecc84cc8416e67fd9077428cc410d3a3a9f21018873",
-"res://data/weapons/melee/melee_maul.tres": "eed4cc53919e4daa15b79e942c83595146372821b1d7d5b114d5dd0c4879564e",
-"res://data/weapons/melee/melee_whip.tres": "e74eefdc3f3cf51f334d00f10fa0461d14f8941d1c2b17e8c52e176ce5a1f586",
-"res://data/weapons/railgun.tres": "f6ee7331069c87add7c64e0389a729946c8ca5bd998f72ad59c966ed4c60c2db",
-"res://data/weapons/rifle.tres": "071daa68c64d6103af2aea1d3af1bf5c10e61ba415ac825beb735660a9017221",
-"res://data/weapons/smg.tres": "39d6ac7b17ac42c930498d1b1be8c1f1fbbbf4c7ddfc263edf86879161084e04",
-"res://data/weapons/spread.tres": "e805a1c2d176052987b20c4580bf3d0cebc559c44b0e4719b42a94d7d6fb4d3f"
+"res://data/weapons/laser.tres": "b1aaff26aa1d800a288227f192d6cb6e4ef69d9e7b316ef2b660d4f6e1165292",
+"res://data/weapons/launcher.tres": "6d43ff95828caed2e2402204930fe4d8655a691e3fd7d28a9f0b52522c5d8066",
+"res://data/weapons/melee/melee_blade.tres": "f7d6a9371875b7a8567adb066adc450043567710526acf982b85d8537eba1280",
+"res://data/weapons/melee/melee_dagger.tres": "eef4b2209e6db14aec80f14fd0c496294e2b8a76563b7a7bd85adba5b3bb349f",
+"res://data/weapons/melee/melee_glaive.tres": "d0df50c4925c9d259381fde001652b2524e0de9321e310bb8a6b33de955ed123",
+"res://data/weapons/melee/melee_maul.tres": "8ac30f0643120987b31eabcea78ed951fec721b039c385ad8ee6eac1a04e84ad",
+"res://data/weapons/melee/melee_whip.tres": "bca7e56c80aed5014510c39854d8642140b38f55ad36e70b27ea3ac625fe043a",
+"res://data/weapons/railgun.tres": "841848490f0e7df7deb76ed8a42525929908f5fe8f39a8371c34dc00409485e8",
+"res://data/weapons/rifle.tres": "959a6d010ffca2061a52a47ddc68d94126fbee2a04501de82e07dfb29b0038f5",
+"res://data/weapons/smg.tres": "87d488f080d2f06df25eeedca0e1cf7e7cf07eadc102b28ff89635a6d608bde9",
+"res://data/weapons/spread.tres": "c9fbed368b23a40d3aab9c55cf95127404267d528cbd1e991f6af66ab78938b0"
 })

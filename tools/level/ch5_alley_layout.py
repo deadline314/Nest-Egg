@@ -38,7 +38,7 @@ def configure(kit):
     kit.PORTALS["⇵"]["later"] = night_door("pawnshop_back")
     kit.NPCS["ch5_voice_lock"] = dict(
         name="聲音鎖", speaker="label", rig="", loop="", facing=-1, kind=1,
-        prompt="{interact} 操作聲音鎖", talks=[("ch5_dispatch_voice_lock", 0)],
+        prompt="{interact} 對聲音鎖說話", talks=[("ch5_dispatch_voice_lock", 0)],
     )
     kit.RES[OBJECT] = "res://data/npcs/ch5_voice_lock.tres"
     kit.THEMES.update(THEMES)

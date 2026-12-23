@@ -1154,7 +1154,7 @@ func _on_blocked(info: DamageInfo) -> void:
 	super._on_blocked(info)
 	if not _armor_hinted:
 		_armor_hinted = true
-		EventBus.toast_requested.emit(StoryLocale.optional_text(ARMOR_TEXT, Story.language, "打不進裝甲，打發橙光的地方。"))
+		EventBus.toast_requested.emit(StoryLocale.optional_text(ARMOR_TEXT, Story.language, "裝甲打不穿，打發橙光的地方。"))
 
 
 

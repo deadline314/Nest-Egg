@@ -10,6 +10,6 @@ localized_names = Dictionary[String, String]({"en": "Extension Plate", "ja": "�
 effect = 1
 amount = 30.0
 cost = 140
-description = "內軌伸長，格擋角度增加 30°"
+description = "盾會變寬，可以多擋 30°"
 localized_descriptions = Dictionary[String, String]({"en": "Extends the slide and adds 30° of guard coverage.", "ja": "内側のレールが伸び、ガード範囲が30°広がる。"})
 order = 2

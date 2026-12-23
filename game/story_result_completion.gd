@@ -53,7 +53,7 @@ func choose(option: Dictionary, retry: Callable) -> Dictionary:
 	if gate.get("unavailable_host",false): return {"handled":true,"accepted":false}
 	if main.get("_active_run") and gate.get("state") == Sources.Catalog.REFUSED:
 		Story.reset_active_presentation(&"leave")
-		EventBus.toast_requested.emit(Prompt.copy("這段對話暫時無法繼續，原進度保留。", "この会話は未対応です。元の進行状況は保持されています。", "This conversation is unavailable. Your previous progress is preserved."))
+		EventBus.toast_requested.emit(Prompt.copy("這段對話現在不能繼續，之前的進度還在。", "この会話は未対応です。元の進行状況は保持されています。", "This conversation is unavailable. Your previous progress is preserved."))
 		return {"handled":true,"accepted":false}
 	if not Sources.owns_choice(String(Story._current_cinematic)):
 		if choice_pending(): return {"handled": true, "accepted": false}
@@ -61,7 +61,7 @@ func choose(option: Dictionary, retry: Callable) -> Dictionary:
 		if Sources.owns_boundary(String(Story._current_cinematic)) or scene.get("completion_policy", "") in COMPLETION_POLICIES:
 			push_warning("[StoryResultCompletion] marked segment contains an unregistered choice")
 			Story.reset_active_presentation(&"leave")
-			EventBus.toast_requested.emit(Prompt.copy("這段對話暫時無法繼續，原進度保留。", "この会話は未対応です。元の進行状況は保持されています。", "This conversation is unavailable. Your previous progress is preserved."))
+			EventBus.toast_requested.emit(Prompt.copy("這段對話現在不能繼續，之前的進度還在。", "この会話は未対応です。元の進行状況は保持されています。", "This conversation is unavailable. Your previous progress is preserved."))
 			return {"handled": true, "accepted": false}
 		return {}
 	if not main.get("_active_run") or _publishing:
@@ -76,7 +76,7 @@ func choose(option: Dictionary, retry: Callable) -> Dictionary:
 		# An unavailable authored option must not strand a skipped player waiting
 		# for a save retry that was never created. Restore its actual entry safely.
 		Story.reset_active_presentation(&"leave")
-		EventBus.toast_requested.emit(Prompt.copy("這段對話暫時無法繼續，原進度保留。", "この会話は今は続けられません。元の進行状況は保持されています。", "This conversation is unavailable. Your previous progress is preserved."))
+		EventBus.toast_requested.emit(Prompt.copy("這段對話現在不能繼續，之前的進度還在。", "この会話は今は続けられません。元の進行状況は保持されています。", "This conversation is unavailable. Your previous progress is preserved."))
 		return {"handled": true, "accepted": false}
 	if not StoryRules.eligible(contract["option"], GameState.has_flag, StoryItems.owns):
 		return {"handled": true, "accepted": false}
@@ -604,7 +604,7 @@ func finish() -> void:
 	if _continuation_target != &"":
 		main.call("_accept_story_choice", _continuation_target, _request, _continuation_context)
 	if is_instance_valid(_prompt):
-		EventBus.toast_requested.emit(Prompt.copy("進度已保存，可以繼續。", "進行状況を保存しました。続けられます。", "Progress saved. You can continue."))
+		EventBus.toast_requested.emit(Prompt.copy("進度存好了，可以繼續。", "進行状況を保存しました。続けられます。", "Progress saved. You can continue."))
 	_publishing = false
 	_clear()
 	main.call("_queue_save") # Fresh capture includes ordinary spending/NEW changes.

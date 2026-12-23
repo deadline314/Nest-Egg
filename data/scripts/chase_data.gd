@@ -15,7 +15,7 @@ extends Resource
 ## 光幕主色。
 @export var color: Color = Color(1.0, 0.18, 0.12, 1.0)
 ## 觸發時顯示的一句提示。
-@export var hint: String = "回收燈幕逼近，持續前進。"
+@export var hint: String = "燈幕追上來了，一直往前走。"
 
 
 func validate() -> PackedStringArray:

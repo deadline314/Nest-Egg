@@ -329,7 +329,7 @@ func restore(data: Dictionary, default_primary: WeaponData) -> void:
 				_reserve[slot] = -1 if weapon.has_infinite_reserve() else clampi(int(reserves[i]), 0, weapon.max_reserve)
 	if _weapons.is_empty() and default_primary == null:
 		default_primary = load(FALLBACK_PRIMARY) as WeaponData if ResourceLoader.exists(FALLBACK_PRIMARY) else null
-		var recovery := "暫時空手（無法載入 %s）" % FALLBACK_PRIMARY if default_primary == null else "改用 %s" % FALLBACK_PRIMARY
+		var recovery := "先空著手（讀不到 %s）" % FALLBACK_PRIMARY if default_primary == null else "改用 %s" % FALLBACK_PRIMARY
 		push_warning("[Loadout] player_tuning.default_weapon 缺漏，loadout.weapons 無有效武器；%s" % recovery)
 	if default_primary != null and find_slot(default_primary.id) < 0:
 		var primary := _effective(default_primary)

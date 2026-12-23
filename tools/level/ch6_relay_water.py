@@ -5,11 +5,11 @@ DRAINED = "ch6_relay_water_drained"
 POWERED = "ch6_relay_powered"
 OBJECTS = (
     ("ⓓ", "relay_diverter", "分流手輪", "broadcast_outside", 29, 17,
-     ("操作分流手輪", "Operate the diversion valve", "分流弁を操作する")),
+     ("轉分流手輪", "Operate the diversion valve", "分流弁を操作する")),
     ("ⓡ", "relay_drain", "退水控制盒", "broadcast_outside", 35, 18,
-     ("操作退水控制盒", "Operate the drain control", "排水盤を操作する")),
+     ("開退水控制盒", "Operate the drain control", "排水盤を操作する")),
     ("ⓟ", "relay_backup", "備援電源箱", "broadcast_outside", 45, 16,
-     ("查看備援電源", "Check the backup power", "予備電源を確認する")),
+     ("看備援電源", "Check the backup power", "予備電源を確認する")),
 )
 PORTALS = (
     ("ⅵ", "relay_recording", "ch6_recording_booth", "recording_relay", "hidden", POWERED,

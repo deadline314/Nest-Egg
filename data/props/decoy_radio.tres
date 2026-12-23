@@ -6,7 +6,7 @@
 script = ExtResource("1_radio")
 id = &"decoy_radio"
 display_name = "收音機"
-hint = "射中收音機，引開附近的敵人。"
+hint = "射中收音機，附近的敵人會過去看。"
 localized_hints = Dictionary[String, String]({"en": "Shoot the radio to draw nearby enemies.", "ja": "ラジオを撃って近くの敵を引きつけよう。"})
 lure_radius = 240.0
 lure_height = 64.0

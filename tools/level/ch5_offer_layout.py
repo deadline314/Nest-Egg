@@ -7,13 +7,13 @@ NOTICE = "door_notice"               # 拒絕以後塞在前門底下的查驗�
 DECLINED = "ch5_ye_offer_declined"
 OBJECTS = {
     YE: ("♢", 66, "葉", "聽葉的條件", "ye", 0),
-    PAPERS: ("▥", 62, "保密要約", "查看桌上的報價", "", 1),
+    PAPERS: ("▥", 62, "保密要約", "看桌上的報價", "", 1),
     NOTICE: ("⊟", 75, "門縫下的紙", "撿起門縫下的紙", "", 1),
 }
 POINTS = {name: ("pawnshop", x, 19) for name, (_, x, _, _, _, _) in OBJECTS.items()}
 PROMPTS = {
     "聽葉的條件": ("Hear Ye's terms", "葉の条件を聞く"),
-    "查看桌上的報價": ("Read the offer on the desk", "机の提示額を確認する"),
+    "看桌上的報價": ("Read the offer on the desk", "机の提示額を確認する"),
     "撿起門縫下的紙": ("Pick up the paper under the door", "ドアの下の紙を拾う"),
 }
 

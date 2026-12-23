@@ -1785,7 +1785,7 @@ func _start_boss_fight() -> void:
 	_lock_boss_arena()
 	if data.lock_boss_arena:
 		Feel.play(&"boss_arena_lock")
-	EventBus.toast_requested.emit("警告：偵測到大型反應")
+	EventBus.toast_requested.emit("警告：偵測到大型目標")
 	if _layout.boss_spawn.is_empty():
 		push_warning("[Level] 有戰場標記 B 但沒有頭目")
 		return

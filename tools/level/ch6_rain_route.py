@@ -37,11 +37,11 @@ LOCKS = {
 }
 OBJECTS = (
     ("ⓥ", START, "雨棚下的路標", "rain_chase_alley", 12, 19,
-     ("查看兩條路線", "Check both routes", "二つの経路を確認する")),
+     ("看兩條路怎麼走", "Check both routes", "二つの経路を確認する")),
     ("ⓤ", DOOR, "屋簷便門", "rain_chase_alley", 64, 14,
      ("在便門應聲", "Call from the eaves gate", "勝手口から声をかける")),
     ("ⓝ", PORCH, "亮著燈的門廊", "ali_homefront", 17, 19,
-     ("查看門口留下的話", "Read the message at the porch", "玄関先の伝言を読む")),
+     ("看門口留的話", "Read the message at the porch", "玄関先の伝言を読む")),
 )
 # 屋簷底下是市集那排樓的背面（NE-462）：原本沒有室內牆，引擎畫成深藍平面加細格線；補上灰磚牆。
 THEME = ("asphalt", ["shopfront", "shutter_block"], "gray_brick", 0.0, "sky_storm_steel",

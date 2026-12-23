@@ -17,6 +17,6 @@ spawn_requires_flag = &"ch4_atropos_midpoint_ready"
 spawn_unless_flag = &"ch4_egret_departed"
 loop = &""
 facing = -1
-prompt = "{interact} 查看鷺的狀況"
+prompt = "{interact} 看鷺怎麼樣了"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Check on Egret", "ja": "{interact} 鷺の様子を見る"})
 talks = Array[ExtResource("2_npc_talk")]([SubResource("Resource_0")])

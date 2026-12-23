@@ -10,6 +10,6 @@ localized_names = Dictionary[String, String]({"en": "Cushion Pad", "ja": "緩衝
 effect = 2
 amount = 0.3
 cost = 160
-description = "防禦量上限多 30%，被打穿後的硬直縮短 30%"
+description = "可以多擋 30%，被打穿時也會快 30% 站穩"
 localized_descriptions = Dictionary[String, String]({"en": "Raises guard capacity by 30% and shortens guard-break stun by 30%.", "ja": "ガード上限が30%増え、ガード崩れの硬直を30%短縮。"})
 order = 3

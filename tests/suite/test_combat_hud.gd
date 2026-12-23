@@ -501,7 +501,7 @@ func _test_localized_hud_help() -> void:
 	var item_names := {"zh": ["醫療針", "護盾電池"],
 		"ja": ["回復注射", "シールドセル"], "en": ["Med injector", "Shield cell"]}
 	var guard_messages := {
-		"zh": ["可反彈子彈。", "破防！"],
+		"zh": ["子彈會彈回去。", "破防！"],
 		"ja": ["弾を跳ね返せます。", "ガードが崩れた。"],
 		"en": ["reflect bullets.", "Guard broken."],
 	}

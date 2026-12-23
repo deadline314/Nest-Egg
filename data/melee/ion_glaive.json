@@ -686,7 +686,7 @@
   "max": 2.0,
   "interval": 0.25,
   "hold_at": 0.55,
-  "hint": "按住把戟頭頂在前面電擊"
+  "hint": "按住，戟頭會一直放電"
  },
  "links": {
   "dash": "slide_thrust",

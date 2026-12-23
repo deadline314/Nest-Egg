@@ -11,6 +11,6 @@ effect = 5
 amount = 0.0
 coated_extension_bonus = 15.0
 cost = 180
-description = "一般格擋可反彈子彈，搭配延伸片再增加 15°"
+description = "普通格擋也能彈回子彈，加延伸片再寬 15°"
 localized_descriptions = Dictionary[String, String]({"en": "Standard blocks reflect bullets. With Extension Plate, adds another 15°.", "ja": "通常ガードで弾を反射。拡張プレートと併用すると範囲がさらに15°広がる。"})
 order = 6

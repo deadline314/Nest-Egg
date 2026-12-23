@@ -6,7 +6,7 @@ extends Node
 ## 舊的雨夜關卡在 data/levels/level_01.tres 保留給既有測試與開發用，只有開發版可進入。
 const FIRST_LEVEL := CampaignEdition.DEFAULT_FIRST_LEVEL
 const RETRY_HOLD := 0.15
-const SAVE_FAILURE_TOAST := "存檔未成功，原進度仍保留。"
+const SAVE_FAILURE_TOAST := "沒有存成功，之前的進度還在。"
 const SAVE_FAILURE_TRANSLATIONS: Dictionary[String, String] = {
 	"ja": "保存できませんでした。前回のセーブは残っています。",
 	"en": "Save failed. Your last save is intact.",
@@ -18,27 +18,27 @@ const AREA_SAVE_FAILURE_TRANSLATIONS: Dictionary[String, String] = {
 
 const SAVE_MENU_NOTICES := {
 	"unsupported": [
-		"此版本無法讀取存檔。原檔已保留，請使用相容的遊戲版本。",
+		"這個版本讀不了這個存檔，換新一點的版本試試。存檔沒有變。",
 		"このセーブは読み込めません。元のデータは残っています。対応するバージョンを使ってください。",
 		"This version cannot read your save. It was kept. Use a compatible game version.",
 	],
 	"unreadable": [
-		"存檔讀取失敗，原檔已保留。可開始新遊戲。",
+		"存檔讀不到，檔案還留著。可以開新遊戲。",
 		"セーブを読み込めませんでした。元のデータは残っています。新しく始めることもできます。",
 		"Could not read your save. It was kept. You can start a new game.",
 	],
 	"backup": [
-		"已從備份恢復進度，可以繼續遊戲。",
+		"從備份找回進度了，可以繼續玩。",
 		"バックアップから復元しました。ゲームを再開できます。",
 		"Your backup was recovered. You can continue.",
 	],
 	"new_run": [
-		"已恢復先前確認的新遊戲，可以繼續遊戲。",
+		"剛剛的新遊戲找回來了，可以繼續玩。",
 		"開始した新しいゲームを復元しました。続きから再開できます。",
 		"Your new game was recovered. You can continue.",
 	],
 	"legacy": [
-		"舊版只保存故事，無法繼續整輪。可開始新遊戲，原故事檔會保留。",
+		"舊版只存了故事，不能接著玩。可以開新遊戲，舊檔案會留著。",
 		"旧版はストーリーのみを保存します。元のデータを残したまま、新しく始められます。",
 		"The old save contains story progress only. You can start a new game and keep it.",
 	],
@@ -255,7 +255,7 @@ static func _edition_save_notice(edition: CampaignEdition, can_resume: bool) -> 
 			return ("Continue from %s. Your original save stays intact." if can_resume else
 					"Open %s to continue. That save stays intact.") % title
 	return ("可以接著「%s」玩，原本的存檔不會變。" if can_resume else
-			"找到「%s」的存檔，請用該版本繼續；那份存檔不受影響。") % title
+			"這是「%s」的存檔，要用那個版本才能玩。存檔沒有變。") % title
 
 
 func _on_start_requested(difficulty: DifficultyData) -> void:
@@ -276,7 +276,7 @@ func _start_run(difficulty: DifficultyData) -> void:
 	_bind_navigation()
 	# 選單已明確確認覆寫；新輪先落起點，載入失敗不復活舊輪。
 	if not _run_store.write(RunSnapshot.capture(_level_path, {"loadout": {}, "world": {}, "position": [-1, -1], "health": difficulty.player_max_health}), true):
-		EventBus.toast_requested.emit("新遊戲尚未保存，原檔已保留；會再嘗試保存。")
+		EventBus.toast_requested.emit("新遊戲還沒存到，等一下會再存。原本的存檔還在。")
 	if await _route_frame():
 		await _load_level(Transition.SYSTEM)
 
@@ -503,7 +503,7 @@ func _commit_area_route(level_path: String) -> void:
 		if source != null:
 			source.cancel_area_route()
 		GameState.pending_portal = &""
-		EventBus.toast_requested.emit("這條路通往本版本未收錄的%s。" % CampaignEdition.current().chapter_title(target.chapter))
+		EventBus.toast_requested.emit("這條路通往%s，目前還沒做到。" % CampaignEdition.current().chapter_title(target.chapter))
 		return
 	# 撤回未完成演出的暫定效果，再保存新區入口；入口Portal由實際路由保留。
 	var portal := GameState.pending_portal
@@ -824,7 +824,7 @@ func _save_destination(runtime: Dictionary, destination_path := "", state_change
 		return false
 	if not _run_store.write(prepared["data"]):
 		EventBus.toast_requested.emit(StoryLocale.optional_text(AREA_SAVE_FAILURE_TRANSLATIONS, Story.language,
-			"區域進度尚未保存，請稍後再試；原存檔仍保留。"))
+			"這一區還沒存到，等一下再試。原本的存檔還在。"))
 		return false
 	# Only an accepted destination can replace routing metadata or its caller's
 	# runtime. Queued saves must now keep the old screen from overwriting it.

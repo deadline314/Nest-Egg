@@ -16,6 +16,6 @@ rig_id = ""
 kind = 1
 loop = &""
 facing = -1
-prompt = "{interact} 核對舊廠班表"
+prompt = "{interact} 看舊廠的班表"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Compare the shift list", "ja": "{interact} 当番表を照合する"})
 talks = Array[ExtResource("2_npc_talk")]([SubResource("Resource_0")])

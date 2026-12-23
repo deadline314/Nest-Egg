@@ -6,7 +6,7 @@ extends CharacterBody2D
 const COPY := {
 	"board": ["{interact} 搭乘 %s", "{interact} %s に乗る", "{interact} Board %s"],
 	"mounted": ["搭乘 %s（{interact} 離開）", "%s に搭乗。{interact} で降りる。", "Aboard %s. {interact} to exit."],
-	"destroyed": ["%s 已損毀", "%s は大破しました。", "%s destroyed."],
+	"destroyed": ["%s 壞掉了", "%s は大破しました。", "%s destroyed."],
 }
 
 const MAX_FALL_SPEED := 520.0

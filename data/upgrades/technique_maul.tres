@@ -11,6 +11,6 @@ effect = 3
 optional_purchase = true
 cost = 140
 melee_weapon_id = &"melee_maul"
-description = "收招後再按一次接蓄力砸擊，耗護盾 30 與電量。"
+description = "打完再按一次接蓄力砸擊，用掉護盾 30 和電。"
 localized_descriptions = Dictionary[String, String]({"en": "Tap again after recovery for a smash. Costs 30 guard and charge.", "ja": "硬直後にもう一度押して溜め叩き。ガード30と電力を消費。"})
 order = 10

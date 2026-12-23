@@ -845,7 +845,7 @@ def _build_street_v1():
     a.platform(106, 111, 13)
     a.block(113, 114, 18, 19)
     a.encounter('街心', 92, 118, [(98, 'g'), (111, 'g'), (104, 'd', 9)], reinforcements=['k'], lock=True, slug='plaza', gate_h=9,
-                start_text='廣場有收帳人巡邏，留意增援。', clear_text='廣場暫時安全了。', start_scene='ch1_k_plaza')
+                start_text='廣場有收帳人，小心還有人會來。', clear_text='廣場暫時安全了。', start_scene='ch1_k_plaza')
     a.stand(121, 'i')
     # 近戰與高路（x=122～147）
     a.trigger(120, 'ch1_g06_tip_blade')
@@ -866,7 +866,7 @@ def _build_street_v1():
     a.block(171, 172, 18, 19)
     a.platform(175, 179, 15)
     a.encounter('路障', 152, 182, [(168, 'z'), (166, 'k', 14), (177, 'k', 14)], reinforcements=['g', 'g'], lock=True, slug='blockade', gate_h=9,
-                start_text='收帳人正在前方搜查，小心。', clear_text='前方的追兵清掉了。', start_scene='ch1_k_blockade')
+                start_text='前面有收帳人在搜人，要小心。', clear_text='前面的追兵都倒了。', start_scene='ch1_k_blockade')
     a.stand(185, 'o')
     a.stand(184, 'c')
     a.stand(186, 'm')
@@ -1047,7 +1047,7 @@ def build_warehouse_full():
     a.block(150, 151, 14, 16)
     a.platform(158, 163, 13)
     a.encounter('保險箱守衛', 142, 166, [(157, 'z'), (148, 'k')], reinforcements=['b'], lock=True, slug='vault', gate_h=13,
-                start_text='有人看守保險箱，小心。', clear_text='保險箱安全了', start_scene='ch1_k_vault')
+                start_text='有人守著保險箱，要小心。', clear_text='保險箱安全了', start_scene='ch1_k_vault')
     a.stand(160, 'y')
     a.stand(146, 'c')
     a.stand(167, 'i')
@@ -1067,7 +1067,7 @@ def build_warehouse_full():
     a.put(240, 8, 'L')
     a.stand(190, 'c', row=8)
     a.encounter('上層走道', 185, 235, [(192, 'g', 8), (204, 'g', 8), (216, 'k', 8), (210, 'd', 6)], reinforcements=['k'], lock=True, slug='walkway',
-                gate_h=5, floor_row=8, start_text='走道有守衛，留意增援。', clear_text='走道暫時安全了。', start_scene='ch1_k_walkway')
+                gate_h=5, floor_row=8, start_text='走道有守衛，小心還有人會來。', clear_text='走道暫時安全了。', start_scene='ch1_k_walkway')
     # 下層走道（走道下面）：秘密房
     a.stand(210, 'c', row=16)
     a.stand(200, 'i', row=16)
@@ -1355,9 +1355,9 @@ REACTIONS = {
 }
 NPCS = {
     'ch1_ledger_box': dict(name='帳冊箱', speaker='label', rig='', loop='', facing=1, kind=1,
-                         prompt='{interact} 查看帳冊箱的鎖', talks=[('ch1_dispatch_ledger_box', 0)], spawn_unless_flag='ch1_supper_done'),
+                         prompt='{interact} 看帳冊箱的鎖', talks=[('ch1_dispatch_ledger_box', 0)], spawn_unless_flag='ch1_supper_done'),
     'ch1_pump_service': dict(name='抽水機外殼', speaker='label', rig='', loop='', facing=1, kind=1,
-                           prompt='{interact} 查看抽水機外殼', talks=[('ch1_dispatch_pump_service', 0)], spawn_requires_flag='watchdog_defeated', spawn_unless_flag='ch1_pump_case_reset'),
+                           prompt='{interact} 看抽水機的外殼', talks=[('ch1_dispatch_pump_service', 0)], spawn_requires_flag='watchdog_defeated', spawn_unless_flag='ch1_pump_case_reset'),
     'ch1_old_k': dict(name='老K', speaker='old_k', rig='old_k', loop='wipe_hands', facing=-1, prompt='{interact} 和老K說話',
                       talks=[('ch1_t_oldk_1', 0), ('ch1_t_oldk_2', 1), ('ch1_t_oldk_d1', 1, 1), ('ch1_t_oldk_d4', 1, 4)]),
     'ch1_egret': dict(name='鷺', speaker='egret', rig='egret', pose='lean', loop='yawn', facing=-1, prompt='{interact} 問鷺今晚的工作',
@@ -1369,7 +1369,7 @@ NPCS = {
                           talks=[('ch1_dispatch_ali_stall', 0)], spawn_requires_flag='ch1_lounge_evening_done'),
     # 物件（kind=1）：玩家按互動鍵讀或使用，台詞由分派場景依進度挑選。
     'ch1_handoff_cabinet': dict(name='委託交接櫃', speaker='terminal', rig='', loop='', facing=1, kind=1,
-                                prompt='{interact} 查看委託交接櫃', talks=[('ch1_dispatch_cabinet', 0)]),
+                                prompt='{interact} 打開委託交接櫃', talks=[('ch1_dispatch_cabinet', 0)]),
     'ch1_label_watch': dict(name='懷錶的標籤', speaker='label', rig='', loop='', facing=1, kind=1, prompt='{interact} 讀懷錶的標籤',
                             talks=[('ch1_dispatch_label_watch', 0)]),
     'ch1_label_guitar': dict(name='吉他的標籤', speaker='label', rig='', loop='', facing=1, kind=1, prompt='{interact} 讀吉他的標籤',
@@ -1394,7 +1394,7 @@ NPCS = {
     'ch1_prologue_service_sheet': dict(name='復原服務單', speaker='note', rig='', loop='', facing=1, kind=1, prompt='{interact} 讀公共復原服務單',
                                        talks=[('ch1_p05_sheet', 0)]),
     # 聽過電話亭的錄音後，才能在亭邊用耳機問燈那個聲音的事（可選支線）。
-    'ch1_lamp_voice': dict(name='耳機通訊', speaker='lamp', rig='', loop='', facing=1, kind=1, prompt='{interact} 用耳機問燈錄音的事',
+    'ch1_lamp_voice': dict(name='耳機通訊', speaker='lamp', rig='', loop='', facing=1, kind=1, prompt='{interact} 用耳機問燈那段錄音',
                            talks=[('ch1_dispatch_voice', 0)], spawn_requires_flag='ch1_recording_heard'),
 }
 

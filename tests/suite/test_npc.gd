@@ -270,7 +270,7 @@ func _test_formal_portal_preview() -> void:
 	Story.framing._physics_process(1.0)
 	check(portal.preview_available() and Story.framing.selected_target() == portal, "unlocked formal portal previews before its actual interaction area")
 	check(not portal._player_in_range and not portal.interaction_available(), "80px preview does not falsely advertise being within the real portal interaction area")
-	check(portal._cinematic_notice != null and portal._cinematic_notice.text == "前方將播放劇情。", "formal movie approach explicitly announces the unavoidable story")
+	check(portal._cinematic_notice != null and portal._cinematic_notice.text == "前面會有一段劇情。", "formal movie approach explicitly announces the unavoidable story")
 	check(not Story.was_seen(&"ch1_c14_home") and not Story.is_cinematic_active(), "formal entrance preview has not started or marked the movie seen")
 	portal.disarm()
 	Story.framing._physics_process(1.0)

@@ -18,6 +18,6 @@ spawn_requires_flag = &"ch4_atropos_retreat_ready"
 spawn_unless_flag = &"ch4_office_access"
 loop = &""
 facing = -1
-prompt = "{interact} 核對工作廊終端"
+prompt = "{interact} 看工作廊的終端"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Check the gallery terminal", "ja": "{interact} 作業廊の端末を確認する"})
 talks = Array[ExtResource("2_npc_talk")]([SubResource("Resource_0")])

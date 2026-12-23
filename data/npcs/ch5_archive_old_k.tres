@@ -17,6 +17,6 @@ spawn_requires_flag = &"ch5_flood_known"
 pause_work_near_player = true
 loop = &"wipe_hands"
 facing = 1
-prompt = "{interact} 向老K問備份交易"
+prompt = "{interact} 問老K備份的事"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Ask Old K about the backup deal", "ja": "{interact} バックアップの取引を老Kに聞く"})
 talks = Array[ExtResource("2_npc_talk")]([SubResource("Resource_0")])

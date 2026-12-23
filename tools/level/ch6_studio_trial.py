@@ -11,11 +11,11 @@ BOOTH_SU_X = 22
 
 OBJECTS = (
     ("ⓢ", YARD_SU, "蘇", "broadcast_outside", 53, 19,
-     ("和蘇確認錄音室", "Check the booth with Wake", "蘇と録音室を確認する")),
+     ("問蘇錄音室的事", "Check the booth with Wake", "蘇と録音室を確認する")),
     ("ⓣ", BOOTH_SU, "蘇", "recording_booth", BOOTH_SU_X, 19,
      ("和蘇試音", "Check the microphone with Wake", "蘇とマイクを確認する")),
     ("ⓜ", MONITOR, "試音稿", "recording_booth", 18, 19,
-     ("查看試音稿", "Read the rehearsal script", "音声テストの原稿を読む")),
+     ("看試音稿", "Read the rehearsal script", "音声テストの原稿を読む")),
 )
 PEOPLE = {
     YARD_SU: dict(spawn_requires_flag=POWERED, spawn_unless_flag=MET),

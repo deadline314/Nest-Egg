@@ -9,7 +9,7 @@ signal completed(challenge: AreaChallenge)
 const GROUP := &"area_challenges"
 ## 進區域後等章節標題卡淡出再提示（秒）。
 const INTRO_DELAY := 4.2
-const INTRO_TEXT := {"zh": "區域挑戰：%s", "ja": "エリアチャレンジ：%s", "en": "Area challenge: %s"}
+const INTRO_TEXT := {"zh": "挑戰：%s", "ja": "エリアチャレンジ：%s", "en": "Area challenge: %s"}
 const DONE_TEXT := {"zh": "挑戰完成：%s（+%d 信用點）", "ja": "チャレンジ達成：%s（+%d クレジット）", "en": "Challenge complete: %s (+%d credits)"}
 const FAIL_TEXT := {"zh": "挑戰失敗：被發現了。甩開他們走回入口，就能再試一次。", "ja": "チャレンジ失敗：見つかった。振り切って入口に戻れば、もう一度挑戦できます。", "en": "Challenge failed: you were spotted. Lose them and walk back to the entrance to try again."}
 const DONE_TIMED_TEXT := {"zh": "挑戰完成：用了 %.1f 秒（+%d 信用點）", "ja": "チャレンジ達成：%.1f 秒（+%d クレジット）", "en": "Challenge complete in %.1f s (+%d credits)"}
