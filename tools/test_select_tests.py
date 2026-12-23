@@ -268,6 +268,23 @@ class SelectionPrecisionTest(unittest.TestCase):
         self.assertNotIn("BorrowSuite", picked)
         self.assertIn("BorrowSuite", self.selected("tests/suite/base_suite.gd"), "editing the shared suite itself still reaches its borrowers")
 
+    def test_generated_picture_listing_does_not_pull_in_the_whole_game(self):
+        listing = "data/navigation/level_texture_index.json"
+        write(self.root, "art/arm.png", "x")
+        write(self.root, listing, '{"room": ["res://art/arm.png"]}')
+        write(self.root, "tests/suite/list_suite.gd", f'class_name ListSuite\nextends Node\nconst LIST := "res://{listing}"\n')
+        self.assertNotIn("ListSuite", self.selected("art/arm.png"), "the listing only says which pictures to load early")
+        self.assertIn("ListSuite", self.selected(listing), "the listing itself still counts")
+
+    def test_untracked_import_leftovers_are_not_changes(self):
+        write(self.root, "game/stray.gd.uid", "uid://x\n")
+        write(self.root, "art/stray.png.import", "[remap]\n")
+        write(self.root, "game/fresh.gd", "extends Node\n")
+        with mock.patch.object(st, "ROOT", self.root):
+            found = st.changed_files("HEAD")
+        self.assertIn("game/fresh.gd", found)
+        self.assertFalse([name for name in found if "stray" in name], found)
+
     def test_level_portal_targets_do_not_chain(self):
         write(self.root, "data/levels/a.tres", '[ext_resource type="Resource" path="res://data/levels/b.tres" id="1"]\n')
         write(self.root, "data/levels/b.tres", "[gd_resource]\n")

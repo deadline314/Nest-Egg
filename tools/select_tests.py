@@ -40,6 +40,8 @@ SCAN_EXT = {".gd", ".tres", ".tscn", ".json", ".gdshader", ".cfg"}
 # 往外找幾層；核心檔（被這麼多檔案用到）只有「自己被更動」時才展開。
 MAX_DEPTH = 8
 HUB_DEPENDENTS = 30
+# 工具自動產生、只列出「每一關要先載入哪些圖」的清單：圖變了不代表讀這份清單的程式受影響，清單本身變了才算（NE-616）。
+GENERATED_LISTINGS = {"data/navigation/level_texture_index.json"}
 RUN_ALL = {"project.godot", "tests/smoke_test.gd", "tools/run_tests.sh", "tools/run_tests_parallel.sh", "tools/test_filters.sh", "tools/bounded_run.sh", "tools/select_tests.py", "tools/godot_audio/build.py", "tools/godot_audio/manifest.json"}
 CLASS_RE = re.compile(r"^class_name\s+(\w+)", re.M)
 PATH_RE = re.compile(r"res://[\w./\-]+")
@@ -97,8 +99,10 @@ def godot_ignored_directory(directory, cache):
 
 def changed_files(base):
     names = set()
-    for args in (("diff", "--name-only", f"{base}...HEAD"), ("diff", "--name-only", "HEAD"), ("ls-files", "-o", "--exclude-standard")):
+    for args in (("diff", "--name-only", f"{base}...HEAD"), ("diff", "--name-only", "HEAD")):
         names.update(git_paths(*args))
+    # Godot 匯入時在旁邊產生、還沒進版控的 .uid／.import 不是有人改了東西（NE-616）。
+    names.update(name for name in git_paths("ls-files", "-o", "--exclude-standard") if not name.endswith((".uid", ".import")))
     return sorted(names)
 
 
@@ -162,7 +166,7 @@ def build_graph(files, changed):
                 # Include deleted inputs and avoid expanding patterns over the whole repository.
                 used.update(path for path in changed if path != f
                             and any(fnmatchcase(path, pattern) for pattern in patterns))
-        for path in set(PATH_RE.findall(scan_text)):
+        for path in set(PATH_RE.findall(scan_text)) if f not in GENERATED_LISTINGS else ():
             stripped = path.rstrip("/")
             rel = stripped[len("res://"):]
             if rel in known_files and rel != f:
