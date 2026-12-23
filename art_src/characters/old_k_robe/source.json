@@ -27,17 +27,31 @@
       "note": "架子上的濕外套；只取外套，架子用原圖",
       "seed": 7,
       "prompt": "Edit image 1 inside the masked area only. A free-standing wooden and metal towel rack seen straight from the front, completely EMPTY: no towels, no robe, no clothes, nothing hanging on it. Two upright posts, a wooden top beam, a thin metal rail just below it, a second thin metal towel rail lower down, and a plain wooden stretcher bar near the feet; between them only empty transparent background. The round red heat lamp on top is unchanged. Anime cel-shaded prop, clean dark outlines, hard-edged shading like image 1. No lettering. Transparent background."
+    },
+    {
+      "step": "seat_a",
+      "note": "坐在地上的下襬（ST-72）：底圖是遊戲裡坐著的老 K 照貼圖原密度畫成一張，拿掉舊下襬、畫上草圖（兩個膝蓋、垂到地的布），只改遮罩裡",
+      "seed": 6101,
+      "prompt": "Edit image 1 inside the masked cloth only. An old man sits on the floor with both knees drawn up under a plain pale straw-yellow cotton bathrobe. The robe skirt is draped over his two bent knees exactly along the outline already in the picture: the far knee is the darker rounded peak behind, the near knee is the lighter rounded peak in front. From the near knee the cloth hangs down to the floor in several long folds that start at the kneecap and spread toward the hem; soft folds pull from the knee back to the hip under the belt; the lower edge of the robe lies on the floor in small crumpled folds with one stitched hem line. Crisp fold lines of uneven length and thickness, hard-edged two-tone shading, darker cloth between the folds and under the thigh. Same pale yellow colour, same clean dark brown outline and same anime cel-shaded style as the upper part of the robe. Keep the belt, chest, sleeve, head, trousers and boots unchanged. No hands, no feet, no extra legs, no lettering, no pattern. Transparent background."
+    },
+    {
+      "step": "seat_b",
+      "note": "以 seat_a 為底，補後面那個膝蓋上的布、腰帶下的接痕、布的前緣；採用",
+      "seed": 6201,
+      "prompt": "Edit image 1 inside the masked areas only. An old man sits on the floor with both knees drawn up under a plain pale straw-yellow cotton bathrobe. Behind the near knee a second rounded peak of the same robe cloth covers his far knee, a step darker, exactly along the outline already in the picture, with two or three soft folds pulling from its top down toward the lap. Just under the belt the cloth is one continuous piece: soft folds run from the belt down into the folds below, with no seam and no patch. The front edge of the near side is one clean dark brown outline against the trousers. Same pale yellow colour, hard-edged two-tone shading, same line weight and same anime cel-shaded style as the rest of the robe. Everything else unchanged. No hands, no feet, no trousers on the far knee, no lettering, no pattern. Transparent background."
     }
   ],
-  "cleaned": "下襬缺口、雜點與脖子底下的空隙在輸出後用原圖鄰近顏色補上；脖子底層由 build.py 補",
+  "cleaned": "下襬缺口、雜點與脖子底下的空隙在輸出後用原圖鄰近顏色補上；脖子底層由 build.py 補；seated.png 只取腰帶以下的布，接痕、後面膝蓋的明暗由 build.py 處理",
   "outputs": {
     "body.png": "1ae3277b815747b8367495b9e9bab03fa28dd558f852fa35aa50ea3931e5d444",
     "sleeve.png": "38170618faa4acd3f4fa2566657e2037cd50e5c954481a6cc3494eb15cdf279f",
-    "wet_coat.png": "814717f4edd61e924886dedaa33f694cf46ef1a94251006dc9f40e996a4f01d9"
+    "wet_coat.png": "814717f4edd61e924886dedaa33f694cf46ef1a94251006dc9f40e996a4f01d9",
+    "seated.png": "12b42ffaab48837f5bda298f7434e0501dfaf3830d8c7a679cde66951c343512"
   },
   "rebuild": [
     "art_src/characters/old_k_robe/build.py",
     "res://tools/art/paint_normals.tscn -- --only=old_k_robe",
+    "D:/ComfyUI/.venv/Scripts/python.exe art_src/characters/old_k_robe/build.py --normals",
     "tools/assets/compose_care_props.py"
   ]
 }

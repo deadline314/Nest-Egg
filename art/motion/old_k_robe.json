@@ -130,8 +130,12 @@
    "hip_y": -2.6,
    "neck": -0.12,
    "head": -0.4,
-   "leg_front_upper": 0.1,
-   "leg_back_upper": 0.08
+   "leg_front_upper": -0.06,
+   "leg_front_lower": 0.36,
+   "foot_front": -0.2,
+   "leg_back_upper": -0.775,
+   "leg_back_lower": 1.825,
+   "foot_back": -0.045
   },
   "talk_speed": 0.85,
   "talk_amp": 1.1,

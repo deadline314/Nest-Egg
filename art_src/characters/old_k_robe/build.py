@@ -3,7 +3,9 @@
     D:/ComfyUI/.venv/Scripts/python.exe art_src/characters/old_k_robe/build.py
 
 輸入：body.png（老 K 去掉手臂的立繪改穿睡袍）、sleeve.png（只有袖子），都和 old_k 的立繪同一張畫布、同一組關節。
-輸出：art/characters/old_k_robe/parts/*.png 與 character.json。法線另外用 paint_normals 產生；來源與提示詞在 source.json。
+seated.png 是坐在地上（slump）的樣子，只取腰帶以下的布：站姿的下襬是一片直筒，彎起來會變成一顆蛋（ST-72）。
+輸出：art/characters/old_k_robe/parts/*.png 與 character.json。來源與提示詞在 source.json。
+法線先用 paint_normals 產生，再用 --normals 跑一次這支：切口不是布的邊緣，不能照著反光。
 """
 import json
 import sys
@@ -25,8 +27,22 @@ CHIN, NECK_UNDERLAP = 200, 14
 HEM = 896                       # 睡袍下襬
 ELBOW, CUFF_STRETCH = 425, 1.17  # 袖口拉長一點，蓋住手腕的切口
 OVERLAP = 12
+ELBOW_BLEND = 70                # 手肘上下各這麼長的一段，由上臂的方向慢慢轉到前臂的方向
+CUT_BAND = 16                   # 切口旁這麼寬的法線改用旁邊同一片布的
 BACK_ARM_TINT = 0.62            # 遠側手臂較暗
-HAND_Z = 7                      # 手在袖口裡面：排在袖子（8）後面
+HAND_Z = 7                      # 手在袖口裡面：排在袖子後面
+SLEEVE_Z = 8                    # 兩段袖子同一層；老 K 本體的前臂排在上臂前面，袖子照搬會在手肘露出一條反光的切口
+# 坐在地上的下襬。座標都是 seated.png 的像素，密度和其他零件一樣（1 像素 = 0.05 世界像素）。
+LAP_TOP = [(101, 801), (148, 784), (210, 762), (256, 745), (268, 740)]   # 貼著腰帶下緣那條深色線
+LAP = LAP_TOP + [(269, 718), (273, 702), (281, 677), (287, 658), (296, 638), (315, 604), (350, 571), (388, 564), (421, 581), (440, 606), (480, 604),
+                 (511, 638), (529, 689), (541, 740), (541, 800), (532, 862), (530, 975), (100, 975)]
+LAP_SEAM = [(108, 790), (148, 774), (210, 752), (250, 736), (266, 744), (276, 741), (292, 733), (296, 748), (286, 764), (262, 776), (180, 802), (108, 817)]   # 腰帶和下襬之間的編輯殘渣，用布的底色補
+LAP_CLOTH = (155, 795, 185, 812)     # 沒有折線的一小塊布，取底色
+LAP_LINE = (74, 48, 18)             # 腰帶下緣和大腿折線的墨線
+LAP_FAR = [(255, 744), (268, 740), (300, 716), (340, 680), (380, 648), (412, 620), (446, 606), (446, 540), (240, 540)]   # 後面那個膝蓋
+LAP_FAR_TINT = 0.86
+LAP_PIVOT, LAP_ANGLE = (240.00, 840.27), 2.0600                      # 坐好時近側大腿骨的位置與角度（反過來轉正）
+LAP_SWITCH = 0.85                                                    # 快坐到地上才換，還在往下滑時用原本的下襬
 
 
 def stretch_cuff(sleeve: Image.Image) -> Image.Image:
@@ -35,6 +51,25 @@ def stretch_cuff(sleeve: Image.Image) -> Image.Image:
     out = sleeve.copy()
     out.paste(tall, (0, ELBOW))
     return out
+
+
+def straight_sleeve(sleeve: Image.Image, joints: dict) -> tuple[Image.Image, dict]:
+    """把整條袖子沿手肘轉直再切：兩段在重疊的地方就是同一片布，彎起來外緣也對得上。"""
+    elbow = np.array(joints["elbow"], float)
+    upper, lower = elbow - np.array(joints["shoulder"], float), np.array(joints["palm"], float) - elbow
+    axis = upper / np.hypot(*upper)
+    turn = np.arctan2(lower[1], lower[0]) - np.arctan2(upper[1], upper[0])
+    y, x = np.mgrid[0:sleeve.height, 0:sleeve.width].astype("float64")
+    dx, dy = x - elbow[0], y - elbow[1]
+    t = np.clip((dx * axis[0] + dy * axis[1] + ELBOW_BLEND) / (2 * ELBOW_BLEND), 0, 1)
+    angle = turn * t * t * (3 - 2 * t)
+    data = np.array(sleeve).astype("float32")
+    data[..., :3] *= data[..., 3:] / 255
+    out = cv2.remap(data, (elbow[0] + np.cos(angle) * dx - np.sin(angle) * dy).astype("float32"),
+                    (elbow[1] + np.sin(angle) * dx + np.cos(angle) * dy).astype("float32"), cv2.INTER_CUBIC)
+    out[..., :3] /= np.maximum(out[..., 3:] / 255, 1e-3)
+    palm = elbow + axis * np.hypot(*lower)
+    return Image.fromarray(np.clip(np.round(out), 0, 255).astype("uint8")), dict(joints, palm=palm.tolist())
 
 
 def keep(image: Image.Image, mask: np.ndarray) -> Image.Image:
@@ -66,14 +101,58 @@ def neck_under_head(torso: Image.Image, head: np.ndarray) -> Image.Image:
     return Image.fromarray(data)
 
 
+def seated_lap() -> tuple[Image.Image, list[float]]:
+    """腰帶以下、垂在兩個膝蓋上的布；切掉褲子、靴子和上身。"""
+    picture = np.array(Image.open(HERE / "seated.png").convert("RGBA"))
+    size = picture.shape[:2]
+
+    def area(points: list[tuple[int, int]]) -> np.ndarray:
+        return cv2.fillPoly(np.zeros(size, "uint8"), [np.array(points)], 255, cv2.LINE_AA)
+
+    seam = cv2.GaussianBlur(area(LAP_SEAM), (0, 0), 1.0)[..., None] / 255.0
+    cloth = np.median(picture[LAP_CLOTH[1]:LAP_CLOTH[3], LAP_CLOTH[0]:LAP_CLOTH[2], :3].reshape(-1, 3), axis=0)      # 平塗的布，補一個顏色就好
+    picture[..., :3] = np.round(picture[..., :3] * (1 - seam) + cloth * seam)
+    ink = cv2.polylines(np.zeros(size, "uint8"), [np.array([(271, 714), (269, 739), (276, 735), (292, 723)])], False, 255, 2, cv2.LINE_AA)[..., None] / 255.0
+    picture[..., :3] = np.round(picture[..., :3] * (1 - ink) + np.array(LAP_LINE) * ink)
+    far = cv2.GaussianBlur(area(LAP_FAR), (0, 0), 1.2)[..., None] / 255.0
+    picture[..., :3] = np.round(picture[..., :3] * (1 - far * (1 - LAP_FAR_TINT)))
+    picture[..., 3] = np.minimum(picture[..., 3], area(LAP))
+    picture[picture[..., 3] < 24] = 0
+    y, x = np.nonzero(picture[..., 3])
+    left, top, right, bottom = x.min() - 2, y.min() - 2, x.max() + 3, y.max() + 3
+    return Image.fromarray(picture[top:bottom, left:right]), [round(LAP_PIVOT[0] - float(left), 2), round(LAP_PIVOT[1] - float(top), 2)]
+
+
+def calm_cut(name: str, cut: np.ndarray) -> None:
+    """切口旁的法線照同一片布裡面的補過來；cut 是切口的位置（和零件同樣大小的遮罩）。"""
+    path = OUT / "parts" / f"{name}_n.png"
+    normal = np.array(Image.open(path).convert("RGBA"))
+    solid = np.array(Image.open(OUT / "parts" / f"{name}.png").convert("RGBA"))[..., 3] > 0
+    band = cv2.dilate(cut.astype("uint8"), np.ones((CUT_BAND * 2 + 1,) * 2, "uint8")) > 0
+    filled = cv2.inpaint(normal[..., :3].copy(), (band | ~solid).astype("uint8"), 5, cv2.INPAINT_TELEA)
+    normal[..., :3] = np.where((band & solid)[..., None], filled, normal[..., :3])
+    Image.fromarray(normal).save(path)
+
+
+def calm_normals() -> None:
+    for name, last in (("arm_upper", True), ("arm_lower", False), ("coat_tail", False)):
+        solid = np.array(Image.open(OUT / "parts" / f"{name}.png").convert("RGBA"))[..., 3] > 128
+        rows = np.nonzero(solid.any(axis=1))[0]
+        cut = np.zeros_like(solid)
+        cut[rows[-1] if last else rows[0]] = True
+        calm_cut(name, cut)
+    lap, pivot = seated_lap()
+    corner = np.array(LAP_PIVOT) - pivot
+    calm_cut("coat_tail_slump", cv2.polylines(np.zeros(lap.size[::-1], "uint8"), [np.round(np.array(LAP_TOP) - corner).astype("int32")], False, 1, 1) > 0)
+
+
 def main() -> None:
     spec = json.loads((ROOT / "tools/comfyui/specs/old_k_side.json").read_text(encoding="utf8"))
     old = json.loads((ROOT / "art/characters/old_k/character.json").read_text(encoding="utf8"))
     k = spec["tex_px_per_wp"] / spec["illustration_px_per_wp"]
-    joints = {name: np.array(point, float) * k for name, point in spec["joints"].items()}
     refined = ROOT / "art_src/characters/old_k/07_refined"
     body = Image.open(HERE / "body.png").convert("RGBA")
-    sleeve = stretch_cuff(Image.open(HERE / "sleeve.png").convert("RGBA"))
+    sleeve, sleeve_joints = straight_sleeve(stretch_cuff(Image.open(HERE / "sleeve.png").convert("RGBA")), spec["joints"])
     y = np.mgrid[0:body.height, 0:body.width][0]
     head = np.array(Image.open(refined / "head.png").convert("RGBA"))[..., 3] > 40
     pelvis = np.array(Image.open(refined / "pelvis.png").convert("RGBA"))[..., 3] > 40
@@ -90,12 +169,22 @@ def main() -> None:
     textures = {name: dict(entry, file=SHARED + entry["file"]) for name, entry in old["textures"].items()}
     for name, image in layers.items():
         part = {key: value for key, value in spec["parts"][name].items() if key != "y"}
+        joints = {joint: np.array(point, float) * k for joint, point in (sleeve_joints if name.startswith("arm") else spec["joints"]).items()}
         transform = part_transform(image, part, joints, k)
         _, width, height, pivot = transform
         Image.fromarray(render_part(image, transform, k)).save(OUT / "parts" / f"{name}.png")
         textures[name] = {"file": f"parts/{name}.png", "size": [width, height],
                           "pivot": [round(float(pivot[0]), 2), round(float(pivot[1]), 2)], "note": NOTE}
         print(name, width, height, textures[name]["pivot"])
+    lap, pivot = seated_lap()
+    lap.save(OUT / "parts/coat_tail_slump.png")
+    textures["coat_tail_slump"] = {"file": "parts/coat_tail_slump.png", "size": list(lap.size), "pivot": pivot, "note": "seated.png 的下襬"}
+    # 掛在下襬骨頭上的零件會照站姿的規則再彎一次，所以整塊布換在近側大腿那一格（剛體，反正被布蓋住），原本的下襬換成空的。
+    Image.new("RGBA", (4, 4)).save(OUT / "parts/none.png")
+    textures["none"] = {"file": "parts/none.png", "size": [4, 4], "pivot": [2, 2], "note": "全透明：這個姿勢不畫原本的下襬"}
+    pose_parts = {"slump": {"switch": LAP_SWITCH, "parts": [
+        {"slot": "coat_tail", "texture": "none", "bone": "coat_1"},
+        {"slot": "leg_front_upper", "texture": "coat_tail_slump", "bone": "leg_front_upper", "z": 4, "tint": 1.0, "offset": [0, 0], "rotation": LAP_ANGLE}]}}
     parts = []
     for entry in old["parts"]:
         entry = dict(entry)
@@ -105,12 +194,14 @@ def main() -> None:
                 entry["tint"] = BACK_ARM_TINT
         if entry["name"] == "hand_front":
             entry["z"] = HAND_Z
+        if entry["name"] == "arm_front_lower":
+            entry["z"] = SLEEVE_Z
         parts.append(entry)
     parts.sort(key=lambda entry: entry["z"])
-    skin = dict(old, id="old_k_robe", display_name="老K（乾衣）", textures=textures, parts=parts,
+    skin = dict(old, id="old_k_robe", display_name="老K（乾衣）", textures=textures, parts=parts, pose_parts=pose_parts,
                 description="老 K 洗完澡換上的乾衣（NE-570）。骨架、頭、腿、靴子和手都是老 K 原本的；由 art_src/characters/old_k_robe/build.py 產生。")
     (OUT / "character.json").write_text(json.dumps(skin, ensure_ascii=False, indent=2) + "\n", encoding="utf8", newline="\n")
 
 
 if __name__ == "__main__":
-    main()
+    calm_normals() if "--normals" in sys.argv else main()
