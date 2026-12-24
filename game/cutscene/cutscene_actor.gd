@@ -17,7 +17,7 @@ const STAGE_LEAN_LENGTH := 0.5
 const STAGE_SHADOW_REACH := Vector2(3.0, 3.5)
 ## 身體貼著地面的姿勢：影子是整個身體一片，不分兩隻腳。
 const LYING_POSES: Array[StringName] = [&"dead", &"lie", &"lie_pillow", &"lie_hurt", &"carried"]
-const POSES: PackedStringArray = ["idle", "walk", "run", "crouch", "aim_up", "block", "dead", "jump", "sit", "lean", "squat", "stoop", "wave", "listen", "rest", "kneel", "low_kneel", "kneel_both", "lie", "lie_pillow", "lie_hurt", "slump", "carried", "half_squat"]
+const POSES: PackedStringArray = ["idle", "walk", "run", "crouch", "aim_up", "block", "dead", "jump", "sit", "lean", "squat", "stoop", "read", "wave", "listen", "rest", "kneel", "low_kneel", "kneel_both", "lie", "lie_pillow", "lie_hurt", "slump", "carried", "half_squat"]
 const BREATH_PERIOD := 3.2
 const ENTER_SETTLE := 1.0  ## 登場前先走這麼久，姿勢、裙襬與頭髮都擺定
 const MAX_PHASE := 10.0
@@ -658,7 +658,7 @@ func _apply_pose(velocity: Vector2) -> void:
 	match pose:
 		# 臥、被托抱、半蹲、單膝跪（kneel 上身直立、low_kneel 前傾去碰地上的人，NE-507）、雙膝跪坐（臀部落在腳跟，NE-585）、
 		# 坐在地上背靠著東西（slump，ST-70）：NPC 動畫器的姿勢，跟坐、靠同一套切換。
-		&"sit", &"lean", &"rest", &"lie", &"lie_pillow", &"lie_hurt", &"slump", &"carried", &"half_squat", &"kneel", &"low_kneel", &"kneel_both":
+		&"sit", &"lean", &"rest", &"read", &"lie", &"lie_pillow", &"lie_hurt", &"slump", &"carried", &"half_squat", &"kneel", &"low_kneel", &"kneel_both":
 			_input.npc_pose = pose
 		&"squat":
 			_input.npc_pose = &"crouch"

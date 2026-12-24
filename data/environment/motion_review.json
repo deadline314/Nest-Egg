@@ -29,6 +29,7 @@
   "ali_kitchen__patched_umbrella": {"should": false, "react": false, "why": "掛在門口收著的傘"},
   "ch2_medic_transport__broken_umbrella": {"should": false, "react": false, "why": "折骨的傘躺在地上，舞台演出另外處理"},
   "ch2_medic_transport__tarp_draped": {"should": false, "react": false, "why": "蓋著人的油布：劇情上要靜，不能讓布動"},
+  "ch2_medic_transport__open_ledger": {"should": false, "react": false, "why": "攤在桌上的帳冊"},
   "ch2_medic_transport__tarp_folded": {"should": false, "react": false, "why": "摺好的油布"},
   "ali_kitchen__window_apron": {"should": false, "react": false, "why": "室內晾著的圍裙，窗關著"},
   "tree_stump": {"should": false, "react": false, "why": "樹墩"},

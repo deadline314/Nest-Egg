@@ -522,6 +522,16 @@ func _test_swinging_load() -> void:
 	for i in 240:
 		last = hold._sway(at, DT)
 	check(lag > 0.03 and lag <= StagePropHold.SWAY_LIMIT, "a carried kettle lags behind the hand (%.3f)" % lag)
+	for above: bool in [false, true]:
+		var held := StagePropHold.new()
+		held._sway_length = 14.0
+		held._upright = above
+		var mass := Vector2(0.0, -1.0 if above else 1.0)
+		held._lean(0.0, DT, 1.0)
+		for i in 10:
+			held._lean(2.0 * i, DT, 1.0)
+		var trail := mass.rotated(held._lean(20.0, DT, 1.0)).x
+		check(trail < -0.01, "what is %s the hand trails behind it while walking (%.3f)" % ["above" if above else "below", trail])
 	check(after > 0.02 and crossings >= 1, "it swings on after the hand stops (%.3f, %d)" % [after, crossings])
 	check(absf(last) < 0.005, "and comes to rest (%.4f)" % last)
 

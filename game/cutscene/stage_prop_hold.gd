@@ -56,7 +56,9 @@ func setup(id: String, sprite: StageLayers._Sprite, actor: CutsceneActor, hand: 
 		_hand_start_angle = direction.angle()
 	_follow_rotation = follow_rotation
 	if hang.is_finite():
-		_sway_length = maxf(1.0, _basis.basis_xform(sprite.source_point(hang) - local).length())
+		var mass := _basis.basis_xform(sprite.source_point(hang) - local)
+		_sway_length = maxf(1.0, mass.length())
+		_upright = mass.y < 0.0
 	prop_id = id
 	_sprite = weakref(sprite)
 	_actor = weakref(actor)
@@ -82,12 +84,15 @@ func setup(id: String, sprite: StageLayers._Sprite, actor: CutsceneActor, hand: 
 
 
 ## 提在手上的東西（hang＝重心在來源圖的哪裡）是一個掛在手上的擺：手先走，它晚一點跟上，人停了再晃一兩下。
+## 重心在手上方的（撐開的傘）一樣慢半拍，往反方向歪，歪得少一點。
 const SWAY_FREQUENCY := 1.25  ## 每秒晃幾下（約 15 公分長的擺）
 const SWAY_DAMPING := 0.2
 const SWAY_AIR := 0.3  ## 走動時一直落後手一點點
 const SWAY_LIMIT := 0.2
 const SWAY_STEP := 1.0 / 120.0
 var _sway_length := 0.0  ## 握點到重心多遠（舞台單位），0＝不晃
+var _upright := false  ## 重心在握點上方
+const UPRIGHT_SWAY := 0.5
 var _bob := NAN  ## 重心現在的水平位置
 var _bob_speed := 0.0
 var _pivot := 0.0
@@ -109,6 +114,11 @@ func _sway(pivot: float, delta: float) -> float:
 		left -= h
 	_pivot = pivot
 	return SWAY_LIMIT * tanh((pivot - _bob) / _sway_length / SWAY_LIMIT)
+
+
+## 這一格要歪多少（弧度）：重心永遠落在手走過來的那一側，所以在手上方的要往反方向轉。
+func _lean(pivot: float, delta: float, carried: float) -> float:
+	return _sway(pivot, delta) * (-UPRIGHT_SWAY if _upright else carried)
 
 
 ## 轉動由手推進：手用畫面的時間、動畫預設用物理的時間，電腦忙的時候手到了、東西還差一點沒轉完。
@@ -174,7 +184,7 @@ func update(stage: Node2D, delta := 0.0) -> bool:
 		basis_x = basis_x.rotated(turn)
 		basis_y = basis_y.rotated(turn)
 	if _sway_length > 0.0:
-		var swing := _sway((stage_inverse * palm).x, delta) * actor.carrying(_hand)
+		var swing := _lean((stage_inverse * palm).x, delta, actor.carrying(_hand))
 		basis_x = basis_x.rotated(swing)
 		basis_y = basis_y.rotated(swing)
 	var transform := Transform2D(basis_x, basis_y, Vector2.ZERO)

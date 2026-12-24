@@ -156,7 +156,7 @@ LOUNGE_SHADOWS = [
 LOUNGE_UMBRELLA = {
     "kind": "sprite", "id": "ali_lounge_paper_umbrella",
     "path": "res://art/environment/scene_props/ali_kitchen/ali_kitchen__patched_umbrella.png",
-    "pos": [44, 248], "region": [18, 0, 108, 276], "pivot": [38, 274], "angle": 0.2,
+    "pos": [48, 248], "region": [18, 0, 108, 276], "pivot": [38, 274], "angle": 0.2,
     "scale": 0.195, "source_width": 152, "filter": "linear", "modulate": "#93706a",
     "support": "斜靠在吧台左端",
 }

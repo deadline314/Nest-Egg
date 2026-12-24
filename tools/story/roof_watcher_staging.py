@@ -15,6 +15,7 @@ DOOR_X = 569.0
 FOLD_X = 550.0
 SHOT = (526, 152, 1.8)
 GRIP = [158.5, 184.0]
+MASS = [162.0, 60.0]      # 撐開的傘重心在傘面：走動時傘面慢半拍，停下再輕輕定住
 HAND = [75.5, 48.5]
 CANOPY_SCALE = 0.095   # 傘面寬約 0.88H（150 公分）；原本 0.14 有 222 公分，比人還寬（NE-503）
 LOCAL_HAND = [-6.0, -29.0]   # 握在傘柄下端、舉到下巴高：傘緣（傘骨尖）要在頭頂之上，頭的剪影才看得到；改傘的大小時這兩個數字要一起重量（NE-551）
@@ -75,7 +76,7 @@ def reveal_and_retreat() -> list[dict]:
         # NE-501：灰衣人一進畫面就撐著黑傘（原本傘在他出現後才憑空冒出來）。
         dict(do="reach", id=WATCHER, hand="front", space="prop", prop=UMBRELLA, to=GRIP,
              contact=HAND, angle=pi / 2, time=0.0, wait=True),
-        dict(do="prop_hold", id=UMBRELLA, actor=WATCHER, hand="front", point=GRIP, follow_rotation=False),
+        dict(do="prop_hold", id=UMBRELLA, actor=WATCHER, hand="front", point=GRIP, hang=MASS),
         dict(do="reach", id=WATCHER, hand="front", space="actor", to=LOCAL_HAND,
              contact=HAND, angle=pi / 2, time=0.2, wait=True),
         dict(do="wait", time=0.6),

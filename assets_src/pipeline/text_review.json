@@ -1263,6 +1263,7 @@
   "art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__loader_arm.png": {"sha": "29d21bef0c229ccb", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__loader_body.png": {"sha": "c8dae82f1fffbff9", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__maintenance_key.png": {"sha": "46a00166b3b0ccfb", "verdict": "none", "read": "whole"},
+  "art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__open_ledger.png": {"sha": "078766a184245bb3", "verdict": "lines", "read": "marks", "text": "帳頁的格線，沒有字"},
   "art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__pause_box.png": {"sha": "973c359e889034f6", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__pause_lock.png": {"sha": "51db123ac9672cea", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__restraint.png": {"sha": "35261905735d6046", "verdict": "none", "read": "whole"},

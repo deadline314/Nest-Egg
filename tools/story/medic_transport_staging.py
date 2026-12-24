@@ -54,6 +54,7 @@ YELLOW_SCALE = .2
 YELLOW_TIP = [27.0, 250.0]
 YELLOW_HANDLE = [26.0, 45.0]
 YELLOW_CROOK = [22.0, 12.0]    # 阿勇從上面接過去的地方
+YELLOW_MASS = [27.0, 150.0]    # 收起的傘布中段：提著走時傘身晚半拍，停下再晃一下
 DECK = 'transport_cot'
 LEGS = 'transport_cot_legs'
 LEGS_FOLDED = 'transport_cot_legs_folded'
@@ -119,6 +120,14 @@ TARP_F_SCALE = 0.62 * M / png_size('tarp_folded')[0]
 TARP_F_POS = [236.0, DESK_TOP - png_size('tarp_folded')[1] * TARP_F_SCALE]
 TARP_F_GRIP = src('tarp_folded', (129, 39), [64.0, 6.0])
 TARP_F_MASS = src('tarp_folded', (129, 39), [64.0, 30.0])
+# --- 攤在桌上的原帳：和油布並排，朝著站在右邊的凜 ---------------------------------------------------------
+BOOK = 'open_ledger'
+BOOK_SCALE = 0.5 * M / png_size('open_ledger')[0]
+BOOK_POS = [277.0, DESK_TOP - png_size('open_ledger')[1] * BOOK_SCALE]
+BOOK_HOLD = [48.0, 34.0]                       # 遠側的手按在左頁靠書背處（貼圖像素）
+BOOK_LINE = ([106.0, 28.0], [76.0, 28.0])      # 近側的手指沿著右頁這一行，由外往書背讀
+RIN_READ_X = 317.0                             # 兩隻手都搆得到帳頁、身體不擋住書（s13_contact_probe 量：可站 269～319）
+
 TARP_D_SCALE = 74.0 / 352.0   # 從肩蓋到膝（約 1.15 公尺）
 
 # --- 擔架：床面＋腳架。腳架收起時是最低的位置（約 0.24 公尺，輪子著地），架高時腳架張開鎖住 -----------------
@@ -220,12 +229,12 @@ DOWN_LEFT = 1.7
 WIDTHS = {'closed_umbrella': 109, 'yellow_umbrella': 56, 'stretcher': 545, 'restraint': 14, 'strap_over': 144, 'equipment_bag': 76, 'broken_umbrella': 364,
           'pause_box': 243, 'pause_lock': 56, 'maintenance_key': 36, 'exit_frame': 271, 'exit_panel': 206, 'exit_sill': 300,
           'loader_body': 450, 'loader_arm': png_size('loader_arm')[0], 'breaker_lever': png_size('breaker_lever')[0],
-          'tarp_folded': png_size('tarp_folded')[0], 'tarp_draped': 352,
+          'tarp_folded': png_size('tarp_folded')[0], 'open_ledger': png_size('open_ledger')[0], 'tarp_draped': 352,
           'cot_deck': 680, 'cot_legs': png_size('cot_legs')[0], 'cot_legs_folded': 553, 'vent_window': 172, 'chain_hook': 17, 'restraint_chair': 148}
 SUPPORT = {'pause_box': '帳房右側實牆支架', 'pause_lock': '牆上隔離箱暫停閂', 'maintenance_key': '醫護掌心/制服腰袋',
            'restraint': '擔架床框的固定束帶', 'strap_over': '擔架側欄上的固定扣', 'equipment_bag': '擔架側框的掛鉤', 'exit_panel': '固定門框內滑門導軌',
            'loader_body': '四個實心輪落在帳房地板 y296', 'loader_arm': '機身左上角的軸座', 'breaker_lever': '機身左側板的斷電桿槽',
-           'tarp_folded': '帳桌桌面 y237', 'cot_legs': '四個腳輪落在地板 y296', 'cot_legs_folded': '四個腳輪落在地板 y296', 'chain_hook': '牆柱上的掛鉤',
+           'tarp_folded': '帳桌桌面 y237', 'open_ledger': '帳桌桌面 y237', 'cot_legs': '四個腳輪落在地板 y296', 'cot_legs_folded': '四個腳輪落在地板 y296', 'chain_hook': '牆柱上的掛鉤',
            'vent_window': '右牆高處的窗框', 'restraint_chair': '四隻椅腳落在地板 y296'}
 
 
@@ -275,6 +284,7 @@ def layers():
         sprite('breaker_lever', LEVER, LEVER_PIVOT, LEVER_SCALE, pivot=LEVER_PIVOT_SRC, angle=LEVER_UP),
         # 桌上的防水油布；蓋在鷺身上的那一塊（從肩到膝，臉露在外）
         sprite('tarp_folded', TARP_FOLDED, TARP_F_POS, TARP_F_SCALE),
+        sprite('open_ledger', BOOK, BOOK_POS, BOOK_SCALE, modulate='#c9b795'),
         sprite('tarp_draped', TARP_DRAPED, [HEAD_X + 6.0, FLOOR - 90.0 * TARP_D_SCALE], TARP_D_SCALE, visible=False,
                front=True, support='蓋在仰躺的鷺身上，布角落在地板 y296'),
         # cut 路綁阿勇的木椅（在演員後面）
@@ -415,7 +425,6 @@ def prop_to(prop_id, to=None, angle=None, time=0.0, wait_for=False, ease=None):
 
 
 # --- 前置：阿勇的結果與取帳 ----------------------------------------------------------------------------
-RIN_START_X = 300.0   # 開場凜在帳桌前（ch2_source 的 Cast）
 FALL_POSE = 'lie_hurt'   # 一膝微彎、頭偏一側（stand>lie_hurt，ST-69 複審）
 # lie_hurt 的骨盆比 lie 往後 4.6（骨架單位）：坐倒時骨盆落到腳跟後面、再往後躺，不往前滑；倒地的落點補回來，身體仍躺在 EGRET_LIE_X
 FALL_ROOT_X = EGRET_LIE_X + (12.6 - 8.0) * SCALE
@@ -439,7 +448,7 @@ def xiaowei_gives_umbrella():
         move('yong', [452.0, FLOOR], .5), dict(do='face', id='yong', dir=1),
         reach('yong', 'yong', prop=YELLOW, to=YELLOW_CROOK, time=.45, angle=.6),
         dict(do='prop_release', id=YELLOW), reach('xiaowei', 'xiaowei', release=True, time=.35, wait=False),
-        dict(do='prop_hold', id=YELLOW, actor='yong', hand='front', point=YELLOW_CROOK, follow_rotation=False),
+        dict(do='prop_hold', id=YELLOW, actor='yong', hand='front', point=YELLOW_CROOK, hang=YELLOW_MASS),
         carry('yong', 'yong', .05, time=.5),
     )
 
@@ -534,6 +543,13 @@ def _staging_branch(when, steps):
         {k: v for k, v in step.items() if not (k == 'then' and v == 'idle')} for step in steps])
 
 
+def rin_reads(hand_at, time=0.0):
+    """凜站在帳桌前低頭看原帳：遠側的手按著頁角，近側的手指停在讀到的那一行。"""
+    return (pose('rin', 'read'),
+            reach('rin', 'rin', hand='back', prop=BOOK, to=BOOK_HOLD, time=time, angle=0.9),
+            reach('rin', 'rin', prop=BOOK, to=hand_at, time=time, angle=0.9))
+
+
 def cabinet_opening():
     """取帳：凜在帳桌前背對房間翻帳；鷺拿著傘走向裝卸機，觀眾看得到、凜看不到。
     cut 路的阿勇綁在畫面左緣外的椅子上，取帳那句從畫面外說。keep 路的阿勇還站在門邊（ST-69：不先走開再回來講話），
@@ -545,10 +561,11 @@ def cabinet_opening():
             move('yong', [YONG_GATE_X, FLOOR], .05, pose='idle', wait=False),
             prop_to(YELLOW, [YONG_GATE_X - 1.0, FLOOR - 10.0], angle=0.0), show(YELLOW), wait(.3),
             reach('yong', 'yong', prop=YELLOW, to=YELLOW_CROOK, time=0, angle=DOWN),
-            dict(do='prop_hold', id=YELLOW, actor='yong', hand='front', point=YELLOW_CROOK, follow_rotation=False),
+            dict(do='prop_hold', id=YELLOW, actor='yong', hand='front', point=YELLOW_CROOK, hang=YELLOW_MASS),
             carry('yong', 'yong', .05, time=0)]),
-        pose('rin', 'stoop'),
+        *rin_reads(BOOK_LINE[0]),
         *egret_holds_umbrella(420.0),
+        reach('rin', 'rin', prop=BOOK, to=BOOK_LINE[1], time=1.6, angle=0.9, wait=False),
     )
 
 
@@ -574,7 +591,7 @@ def fall_opening():
     return (
         lights('on'),
         *egret_holds_umbrella(EGRET_X),
-        pose('rin', 'stoop'),
+        *rin_reads(BOOK_LINE[1]),
         camera(455 + FALL_DX * .5, 262, 1.36),
         wait(.9),
         # 拍 1：近側的手提著傘、遠側的手往前拉下紅色斷電桿；嗡聲停半拍，長臂的煞車放開往回彈，掃中她的胸口
@@ -593,7 +610,8 @@ def fall_opening():
         # 長臂回彈到直立，晃兩下停住；吊燈和機器的燈先閃一下再熄
         move('egret', [FALL_ROOT_X, FLOOR], .44, pose=FALL_POSE, then=FALL_POSE, wait=False, facing=1,
              reason='被長臂打中胸口往後倒，落在裝卸機左邊的空地上。', support='背、臀、腳跟落在帳房地板 y296，在通風窗的光裡。'),
-        # 凜聽到撞擊聲：先直起身、再轉過來（彎著腰就轉，臀部會從一邊跳到另一邊）
+        # 凜聽到撞擊聲：手離開帳頁、抬頭，再轉過來
+        reach('rin', '', release=True, time=.25, wait=False), reach('rin', '', hand='back', release=True, time=.25, wait=False),
         pose('rin', 'idle'),
         prop_to(ARM, angle=-1.25, time=.32, wait_for=True), dict(do='face', id='rin', dir=1),
         prop_to(ARM, angle=-1.72, time=.3, wait_for=True),
@@ -604,7 +622,7 @@ def fall_opening():
         wait(1.4),
         # 拍 3：凜轉身，跑三步，在鷺的頭頂外側雙膝跪下，身體朝右；鏡頭慢推到兩人的低角度近景
         # 往前一步看清楚，再跑過去
-        move('rin', [RIN_START_X + 18.0, FLOOR], .55, pose='walk'), wait(.3),
+        move('rin', [RIN_READ_X + 14.0, FLOOR], .55, pose='walk'), wait(.3),
         camera(436 + FALL_DX, 271, 2.05, time=2.8),
         move('rin', [RIN_KNEEL_X, FLOOR], 1.05, pose='run', then='kneel_both',
              reason='跪坐在倒地的鷺頭側照看她，不跨過她。', support='雙膝與腳背都在帳房地板 y296，臀部坐在腳跟上。'),

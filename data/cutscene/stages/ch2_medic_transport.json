@@ -383,6 +383,24 @@
   },
   {
    "kind": "sprite",
+   "id": "open_ledger",
+   "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__open_ledger.png",
+   "pos": [
+    277.0,
+    223.18110236220474
+   ],
+   "scale": 0.2559055118110236,
+   "source_width": 127,
+   "filter": "linear",
+   "glow": false,
+   "visible": true,
+   "depth": "back",
+   "lighting": "physical",
+   "modulate": "#c9b795",
+   "support": "帳桌桌面 y237"
+  },
+  {
+   "kind": "sprite",
    "id": "tarp_draped",
    "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__tarp_draped.png",
    "pos": [
