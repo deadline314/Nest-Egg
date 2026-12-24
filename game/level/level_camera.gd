@@ -29,6 +29,8 @@ const LEDGE_MIN_DROP := 24.0
 const LEDGE_MARGIN := 12.0
 ## 背後的敵人和主角高度差超過這個值就不算（在別層樓）。
 const REAR_SCAN_HEIGHT := 160.0
+## 看不看得到對手，從腳底往上這麼高的地方量。
+const CHEST_HEIGHT := 28.0
 ## 已經在打的對手多退這麼遠才不算，站在距離邊緣時鏡頭不會來回切。
 const FIGHT_LEAVE_EXTRA := 40.0
 ## 和對手站在同一層時，準星打在身上本來就會稍微朝下；瞄得比這還斜才算要看下面（aim_dir.y，開始算、完全算）。
@@ -74,6 +76,8 @@ var _engaged_nearby := false
 ## 打鬥的構圖：剩幾秒（0＝不在打）、鏡頭該離主角多遠（往對手那邊）、上抬量的目標與目前值。
 var _fight_left := 0.0
 var _fight_look := 0.0
+## 最近的對手在主角的左邊或右邊多遠。
+var _fight_nearest := 0.0
 var _fight_rise_goal := 0.0
 var _fight_rise := 0.0
 ## 畫面裡有敵人站在較高處時鏡頭要上抬的量（世界像素）：目標與目前值。
@@ -398,6 +402,11 @@ func _in_fight() -> bool:
 	return _fight_left > 0.0
 
 
+## 朝下的準星是不是還落在最近的對手身上：對手貼得很近時角度很陡，那不是要看下面。
+func _aims_at_nearest(aim: Vector2) -> bool:
+	return aim.x * _fight_nearest > 0.0 and aim.y * absf(_fight_nearest) <= absf(aim.x) * CHEST_HEIGHT
+
+
 ## 主角與對手的中間（NE-669）：offsets 是交戰中的對手離主角多遠（右邊為正），drop 是最低的那個比主角低多少。
 ## 從近的開始收，收到兩端放不進畫面為止；對手太遠時偏移有上限，主角不會被推出去。
 func _frame_fight(offsets: Array[float], drop: float) -> void:
@@ -405,6 +414,7 @@ func _frame_fight(offsets: Array[float], drop: float) -> void:
 	if offsets.is_empty() or not HudRules.in_combat() or (player != null and is_instance_valid(player.mounted_vehicle)):
 		return
 	offsets.sort_custom(func(a: float, b: float) -> bool: return absf(a) < absf(b))
+	_fight_nearest = offsets[0]
 	var span := get_viewport_rect().size.x / tuning.zoom - tuning.fight_margin * 2.0
 	var left := 0.0
 	var right := 0.0
@@ -463,7 +473,7 @@ func _scan_threats() -> void:
 			var behind := -delta.x * facing
 			if behind > 0.0 and behind <= tuning.rear_watch_range:
 				_rear_room = maxf(_rear_room, behind + tuning.rear_margin)
-		if absf(delta.x) <= fight_range and absf(delta.y) <= REAR_SCAN_HEIGHT and enemy.is_engaged():
+		if absf(delta.x) <= fight_range and absf(delta.y) <= REAR_SCAN_HEIGHT and enemy.is_engaged() and not _behind_floor(enemy, delta.y):
 			opponents.append(delta.x)
 			opponent_drop = maxf(opponent_drop, enemy.global_position.y - _anchor_y)
 		var rise := -delta.y
@@ -482,6 +492,15 @@ func _scan_threats() -> void:
 	_lift_goal = clampf(_lift_goal, 0.0, tuning.above_max_lift)
 	_floor_goal = floor_goal
 	_frame_fight(opponents, opponent_drop)
+
+
+## 不在同一層、中間又隔著地板或天花板的對手（例如地下道裡聽到聲音的人）看不到，不算這場打鬥。
+func _behind_floor(enemy: Enemy, height: float) -> bool:
+	if absf(height) < LEDGE_MIN_DROP or enemy is PatternBoss:
+		return false
+	var chest := Vector2(0.0, -CHEST_HEIGHT)
+	var query := PhysicsRayQueryParameters2D.create(enemy.global_position + chest, target.global_position + chest, Layers.WORLD)
+	return not get_world_2d().direct_space_state.intersect_ray(query).is_empty()
 
 
 func _target_velocity_x() -> float:
@@ -561,7 +580,8 @@ func _update_aim_look(delta: float) -> void:
 		var vertical := player.aim_dir.y * tuning.aim_look_down if player.aim_dir.y > 0.0 else player.aim_dir.y * 0.5 * tuning.aim_look
 		if vertical > 0.0 and _in_fight() and tuning.fight_rise > 0.0:
 			var same_floor := _fight_rise_goal / tuning.fight_rise
-			vertical *= lerpf(1.0, smoothstep(FIGHT_AIM_DOWN.x, FIGHT_AIM_DOWN.y, player.aim_dir.y), same_floor)
+			var down := 0.0 if _aims_at_nearest(player.aim_dir) else smoothstep(FIGHT_AIM_DOWN.x, FIGHT_AIM_DOWN.y, player.aim_dir.y)
+			vertical *= lerpf(1.0, down, same_floor)
 		goal = Vector2(0.0 if _in_fight() else player.aim_dir.x * tuning.aim_look, vertical)
 		if _rear_room > 0.0:
 			var facing := float(player.facing)

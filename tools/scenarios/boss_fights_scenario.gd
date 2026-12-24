@@ -67,11 +67,11 @@ func run() -> void:
 	player.teleport_to(Vector2(_foe.global_position.x - float(fight["back"]) * TILE, _foe.global_position.y))
 	snap_camera()
 	await wait(0.6)
-	await _duel(fight)
+	await _fight_boss(fight)
 	await finish()
 
 
-func _duel(fight: Dictionary) -> void:
+func _fight_boss(fight: Dictionary) -> void:
 	var melee := str(fight["weapon"]).begins_with("melee_")
 	var clock := 0.0
 	var after := 4.0

@@ -21,7 +21,7 @@ func run() -> void:
 	_test_camera_retreat()
 	await _test_restrained_warehouse_view()
 	await _test_camera_rear_threat()
-	_test_camera_fight()
+	await _test_camera_fight()
 	await _test_camera_ledge_peek()
 	await _test_sound_events()
 	_test_duck_uses_real_time()
@@ -483,6 +483,13 @@ func _test_camera_fight() -> void:
 	for i in 120:
 		camera._update_aim_look(1.0 / 60.0)
 	check(absf(camera._aim_look.y - camera.tuning.aim_look_down) < 1.0, "aiming straight down still looks down (%.1f)" % camera._aim_look.y)
+	foes[0].position.x = player.position.x + 20.0
+	camera._scan_threats()
+	player.aim_dir = Vector2(20.0, 24.0).normalized()
+	for i in 120:
+		camera._update_aim_look(1.0 / 60.0)
+	check(absf(camera._aim_look.y) < 1.0, "shooting someone right next to her does not pull the view to the floor (%.1f)" % camera._aim_look.y)
+	foes[0].position.x = player.position.x + 120.0
 	player.aim_dir = Vector2.LEFT
 	for i in 120:
 		camera._update_aim_look(1.0 / 60.0)
@@ -508,6 +515,22 @@ func _test_camera_fight() -> void:
 	foes[0].position = player.position + Vector2(100.0, 48.0)
 	camera._scan_threats()
 	check(is_zero_approx(camera._fight_rise_goal), "an opponent lower down keeps the usual view of the ground")
+	var ground := StaticBody2D.new()
+	ground.collision_layer = Layers.WORLD
+	var slab := CollisionShape2D.new()
+	slab.shape = RectangleShape2D.new()
+	(slab.shape as RectangleShape2D).size = Vector2(600.0, 8.0)
+	ground.add_child(slab)
+	ground.position = player.position + Vector2(0.0, 5.0)
+	runner.get_tree().root.add_child(ground)
+	foes[0].position = player.position + Vector2(100.0, 100.0)
+	await runner.get_tree().physics_frame
+	await runner.get_tree().physics_frame
+	foes[0].position = player.position + Vector2(100.0, 100.0)
+	camera._fight_look = 0.0
+	camera._scan_threats()
+	check(is_zero_approx(camera._fight_look), "someone under the floor is not part of the fight (%.1f)" % camera._fight_look)
+	ground.free()
 	foes[0].position = player.position + Vector2(100.0, 0.0)
 	camera.snap_to_target()
 	var level_y := camera._desired_position().y
