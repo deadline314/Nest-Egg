@@ -23,7 +23,7 @@ const SCRAPE_TAIL := 0.14
 const SLIP_SPIN := 13.0
 const CEILING := 170.0
 const GRIT := Color(0.55, 0.54, 0.5)
-const DUST_CLOUD := Color(0.62, 0.59, 0.54, 0.34)
+const DUST_CLOUD := Color(0.6, 0.58, 0.55, 0.45)
 ## 後柱底下那塊散熱柵：柴油煙從這裡往後冒。
 const EXHAUST_AT := Vector2(-33.0, -28.0)
 const EXHAUST_EVERY := 1.9
@@ -184,7 +184,7 @@ func _roll(delta: float) -> void:
 		_scrape_side = signf(_speed)
 	if absf(speed) <= MOVING and absf(_speed) > MOVING:
 		for along in JanusGantry.WHEELS:
-			_kick_up(along, 60.0)
+			_kick_up(along, 60.0, 10.0)
 		_gantry.shake = maxf(_gantry.shake, 0.8)
 		Feel.shake(1.6, 0.2, Vector2.ZERO, _boss.global_position)
 	if _scrape > 0.0:
@@ -205,9 +205,9 @@ func _wheel_sparks() -> void:
 
 
 ## 重的東西落到地上或急停：貼地滑開的薄塵，加一團慢慢捲起來的灰。
-func _kick_up(along: float, speed: float) -> void:
+func _kick_up(along: float, speed: float, size: float) -> void:
 	Fx.dust(_ground(along), 6, speed)
-	Fx.smoke(_ground(along) + Vector2(0.0, -3.0), 4, 7.0, 0.8, 9.0, DUST_CLOUD)
+	Fx.smoke(_ground(along) + Vector2(0.0, -3.0), 4, size, 1.0, size, DUST_CLOUD)
 
 
 func _ground(along: float) -> Vector2:
@@ -225,8 +225,8 @@ func _hydraulics() -> void:
 		Feel.shake(1.8, 0.2, Vector2.ZERO, _boss.global_position)
 		_gantry.shake = maxf(_gantry.shake, 1.2)
 		if not _gantry.shield_down:
-			for along: float in [34.0, 41.0, 48.0]:
-				_kick_up(along, 80.0)
+			for along: float in [28.0, 41.0, 56.0]:
+				_kick_up(along, 90.0, 15.0)
 	_was_lift = lift
 
 

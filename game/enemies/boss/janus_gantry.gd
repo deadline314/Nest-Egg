@@ -21,7 +21,7 @@ const ARM_X := 29.0
 const ARM_LENGTH := 35.0
 ## 平常不用時停在這麼高。
 const ARM_HOME := 44.0
-const SHIELD_AT := Vector2(41.0, -4.0)
+const SHIELD_AT := Vector2(41.0, 0.0)
 const HATCH_AT := Vector2(-29.0, -63.0)
 const LUNCH_AT := Vector2(-10.5, -42.5)
 const COMM_AT := Vector2(-6.0, -TOP)
