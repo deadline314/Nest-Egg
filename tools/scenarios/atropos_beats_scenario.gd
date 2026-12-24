@@ -8,6 +8,7 @@ func run() -> void:
 	seed(650)
 	Story.auto_skip = true
 	Enemy.activation_culling_enabled = false
+	EnemyEntrance.enabled = false
 	GameState.start_new_run(GameState.difficulties[1])
 	level = Level.new()
 	level.configure(load("res://data/levels/ch4_factory_cleaning.tres") as LevelData)
@@ -28,7 +29,6 @@ func run() -> void:
 		return
 	if _again:
 		GameState.set_flag(StringName(BossBeat.SAW % ["atropos", BossPattern.DEFAULT_SET, 1]))
-	EnemyEntrance.enabled = false
 	boss.global_position.x = 1130.0
 	player.teleport_to(Vector2(960.0, 320.0))
 	boss.call(&"_wake")
