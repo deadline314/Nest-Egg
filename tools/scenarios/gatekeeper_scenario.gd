@@ -3,6 +3,7 @@ extends WatchdogFightScenario
 ## 守門人整場（NE-608）：玩家用真的輸入，照他現在的那一步應對。
 ## --play= 第二段讓他卡在哪一步（scan、pass、call），rude（第一段站在線內不動，看他把人推回去）、lunch（先打大鐘）、body（只對身體開槍）；
 ## --phase=1、2 直接從那一段開始；--seconds= 最長秒數；--until= 打到第幾段開始就停。扣血與每一步寫到 events.csv。
+## --sound：把聲音另存成 sound.wav（遠端錄的影片沒有聲音），紀錄裡印出它從影片的第幾格開始，剪的時候用 ffmpeg 合起來。
 
 const HALL := "res://data/levels/ch3_gate_hall.tres"
 const STEP_PART: Dictionary[String, StringName] = {"scan": &"scanner", "pass": &"bar", "call": &"comm"}
@@ -13,9 +14,15 @@ var _until := 3
 var _from := 0
 var _rows: PackedStringArray = ["time,what,value,state,move,player_x,boss_x,player_y,lift"]
 var _boss: JanusBoss
+var _recorder: AudioEffectRecord
 
 
 func run() -> void:
+	if OS.get_cmdline_user_args().has("--sound"):
+		_recorder = AudioEffectRecord.new()
+		AudioServer.add_bus_effect(0, _recorder)
+		_recorder.set_recording_active(true)
+		print("[Gatekeeper] 聲音從第 %d 格開始" % Engine.get_process_frames())
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--play="):
 			_style = arg.trim_prefix("--play=")
@@ -83,6 +90,16 @@ func run() -> void:
 		file.store_string("\n".join(_rows))
 	print("[Gatekeeper] %s：%.1f 秒，走到第 %d 段，扣血 %d" % [_style, _elapsed, phase + 1, 200 - player.health.current])
 	await finish()
+
+
+## 錄影到秒數就直接結束程式，收尾只能放在這裡。
+func _exit_tree() -> void:
+	if _recorder == null:
+		return
+	_recorder.set_recording_active(false)
+	var sound := _recorder.get_recording()
+	if sound == null or sound.save_to_wav(out_dir.path_join("sound.wav")) != OK:
+		push_error("[Gatekeeper] 聲音沒有存成 %s" % out_dir.path_join("sound.wav"))
 
 
 func _mark(what: String, value: int) -> void:

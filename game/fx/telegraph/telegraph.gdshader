@@ -15,12 +15,16 @@ const float GROUND = 40000.0;
 const float FLAME = 50000.0;
 const float HOT = 52000.0;
 const float CURTAIN = 55000.0;
+const float SWEEP = 57000.0;
 const float SLASH = 60000.0;
 const float SHELL = 80000.0;
 const float CONE = 90000.0;
 const float POOL = 95000.0;
 // 光束那一塊的半高（像素），和 TelegraphFx.BEAM_HALF 一致。
 const float BEAM_HALF = 6.0;
+// 掃過去的那一片光：半高、前緣前面多畫幾像素放被照亮的灰，和 TelegraphFx.SWEEP_HALF／SWEEP_AHEAD 一致。
+const float SWEEP_HALF = 11.0;
+const float SWEEP_AHEAD = 14.0;
 // 高能光流的半高（像素），和 TelegraphFx.HOT_HALF 一致。
 const float HOT_HALF = 9.0;
 
@@ -221,6 +225,27 @@ void fragment() {
 			light = mix(light, mix(vec3(0.16, 0.14, 0.13), vec3(0.72, 0.62, 0.5), step(0.0, at.y)) * shade, stone * 0.9);
 			light += color * lit * (0.25 + 0.75 * puff) * mix(0.12, 0.55, amount * amount);
 			cover = clamp(max(haze, stone * 0.9), 0.0, 1.0);
+		} else if (UV.x > 56500.0) {
+			// 掃過去的一小片光：圓的前緣最亮，被亂流撕得不整齊；前面的灰先被照亮，後面拖成一團一團淡掉的光塵，上下都沒有直邊。
+			float ahead = total - SWEEP_AHEAD - (UV.x - SWEEP);  // 離前緣多遠，正的是後面
+			float y = UV.y * SWEEP_HALF;
+			float torn = (noise(vec2(y * 0.22 - TIME * 6.0, 3.0)) - 0.5) * 7.0;
+			float back = ahead - torn - UV.y * UV.y * 9.0;
+			float behind = smoothstep(-2.0, 3.0, back);
+			float length_back = max(total - SWEEP_AHEAD, 8.0);
+			float fade = pow(clamp(1.0 - ahead / length_back, 0.0, 1.0), 1.5);
+			float soft = 1.0 - smoothstep(0.35, 1.0, abs(UV.y) + (noise(world * 0.11 + vec2(0.0, TIME * 1.3)) - 0.5) * 0.5);
+			float puff = noise(world * 0.07 + vec2(TIME * 0.9, -TIME * 0.5)) * 0.65 + noise(world * 0.21 - vec2(TIME * 1.7, 0.0)) * 0.35;
+			float veil = behind * fade * soft * mix(0.45, 0.25 + 0.9 * smoothstep(0.3, 0.7, puff), detail);
+			float front = behind * exp(-max(back, 0.0) * 0.16) * soft;
+			// 空氣裡本來就有的灰：位置不動，光掃到才亮，前緣前面幾像素先微微亮起來。
+			vec2 at = world / 4.5;
+			vec2 id = floor(at);
+			vec2 mote = (fract(at) - 0.25 - 0.5 * vec2(hash(id), hash(id + 7.0))) * 4.5;
+			float reach = back > 0.0 ? fade : exp(back * 0.22);
+			float dust = exp(-dot(mote, mote) * 1.5) * step(0.62, hash(id + 3.0)) * reach * (1.0 - smoothstep(0.7, 1.0, abs(UV.y))) * detail;
+			light = (color * (front * 0.75 + veil * 0.55 + dust * 0.9) + vec3(1.0, 0.82, 0.72) * (front * front * 0.3 * mix(0.6, 1.0, flash) + dust * 0.35)) * amount;
+			cover = clamp((front * 0.45 + veil * 0.35 + dust * 0.3) * amount, 0.0, 1.0);
 		} else if (UV.x > 54500.0) {
 			// 光幕：一整面往前推的光。前緣最亮、被亂流撕得不整齊，往後拖成一絲一絲往下流的光塵，沒有直邊。
 			float y = UV.x - CURTAIN;

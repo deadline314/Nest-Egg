@@ -2,7 +2,7 @@ class_name JanusWorks
 extends Node
 ## 守門人那台門架的重量（NE-640）：起步煞車的前後晃、輪子空轉、排煙、油壓洩氣、天花板落灰，還有打壞的地方接著漏油冒火花。
 ## 只管看起來怎麼動，不碰出招的時間與判定。登場時照 data/entrances/janus.json 的 machine 段：
-##   dark [暗下來的秒數, 燈光回來的秒數]、lamps [前燈, 後燈]、bar 橫桿砸下來、thuds [[秒, 多重], …]
+##   dark [暗下來的秒數, 燈光回來的秒數]、engine [引擎開始聽得到, 最大聲]、lamps [前燈, 後燈]、bar 橫桿砸下來、thuds [[秒, 多重], …]
 
 const DARK := &"janus_wake"
 const DARK_PROFILE := preload("res://data/lighting/blackout.tres")
@@ -21,6 +21,8 @@ const BRAKING := 170.0
 const SLIP_TIME := 0.34
 const SCRAPE_TAIL := 0.14
 const SLIP_SPIN := 13.0
+## 打起來之後底盤的燈退到後面：貼著地面太亮會和掃描光混在一起。
+const FIGHT_LAMPS := 0.45
 const CEILING := 170.0
 const GRIT := Color(0.55, 0.54, 0.5)
 const DUST_CLOUD := Color(0.6, 0.58, 0.55, 0.45)
@@ -39,6 +41,8 @@ const RAM_LEAK_EVERY := 6.0
 ## 漏油與火花：一次只有一處，輪流。
 const LEAK_EVERY := 0.45
 const SPARK := Color("ffb45a")
+
+var engine := JanusEngine.new()
 
 var _boss: JanusBoss
 var _gantry: JanusGantry
@@ -63,6 +67,7 @@ func setup(boss: JanusBoss) -> void:
 	_gantry = boss.gantry
 	name = "Works"
 	_last_x = boss.global_position.x
+	add_child(engine)
 
 
 func _exit_tree() -> void:
@@ -92,10 +97,11 @@ func tick(delta: float) -> void:
 	elif _boss.is_awake():
 		_lights_back(0.8)
 		for i in 2:
-			_gantry.lamps[i] = move_toward(_gantry.lamps[i], 1.0, delta * 4.0)
+			_gantry.lamps[i] = move_toward(_gantry.lamps[i], FIGHT_LAMPS, delta * 1.5)
 	elif _boss.entrance != null and _boss.entrance.time <= 0.0:  # 還沒登場：熄著燈
 		_gantry.lamps.fill(0.0)
 	_roll(delta)
+	engine.tick(delta, _gantry.powered and (at >= 0.0 or _boss.is_awake()), _loudness(at), _speed, PropLoops.nearness_to_camera(_boss, JanusEngine.RANGE))
 	_hydraulics()
 	if _gantry.powered and (_boss.is_awake() or at >= 0.0):
 		_breathe(delta)
@@ -103,6 +109,13 @@ func tick(delta: float) -> void:
 	if _was_powered and not _gantry.powered:
 		Fx.steam_jet(_at(RAM_AT))
 	_was_powered = _gantry.powered
+
+
+func _loudness(at: float) -> float:
+	var script := _script()
+	if at < 0.0 or script.is_empty():
+		return JanusEngine.IDLE
+	return smoothstep(float(script["engine"][0]), float(script["engine"][1]), at)
 
 
 ## 登場：先暗、先震、先落灰，燈一盞一盞亮，開過來煞住，燈光才回來。
@@ -140,7 +153,7 @@ func _lights_back(fade: float) -> void:
 func _quake(amount: float) -> void:
 	Feel.shake(1.4 * amount, 0.28, Vector2.ZERO, _boss.global_position)
 	_gantry.shake = maxf(_gantry.shake, 0.7 * amount)
-	Sfx.play(&"load_land", -7.0 + 3.0 * amount)
+	Sfx.play(&"load_land", -13.0 + 3.0 * amount)
 	var target := _boss._target()
 	var spots: Array[float] = [_boss.global_position.x - _boss.facing * 6.0]
 	if target != null:

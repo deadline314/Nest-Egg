@@ -15,6 +15,7 @@ const GROUND_BASE := 40000.0
 const FLAME_BASE := 50000.0
 const HOT_BASE := 52000.0
 const CURTAIN_BASE := 55000.0
+const SWEEP_BASE := 57000.0
 const SLASH_BASE := 60000.0
 const SHELL_BASE := 80000.0
 const CONE_BASE := 90000.0
@@ -23,6 +24,8 @@ const POOL_BASE := 95000.0
 const SPOT_SIZE := 5.0
 const SPOT_FLAT := 0.42
 const HOT_HALF := 9.0
+const SWEEP_HALF := 11.0
+const SWEEP_AHEAD := 14.0
 const ARC_HALF := 9.0
 ## 震起的灰最高到小腿一半，站在裡面不會被蓋住。
 const GROUND_HEIGHT := 10.0
@@ -107,6 +110,11 @@ func hot_beam(from: Vector2, to: Vector2, amount: float, color := Palette.DANGER
 func curtain(front: float, top: float, bottom: float, width: float, amount: float, color: Color) -> void:
 	var middle := front - width * 0.5
 	_strip(Vector2(middle, top), Vector2(middle, bottom), width * 0.5, CURTAIN_BASE, amount, color)
+
+
+## 掃過去的一小片光（守門人的掃描臂）：tail 到 front 是現在亮著的那一段，前緣前面的灰先被照亮，後面淡掉。
+func sweep(tail: Vector2, front: Vector2, amount: float, color := Palette.DANGER) -> void:
+	_strip(tail, front + tail.direction_to(front) * SWEEP_AHEAD, SWEEP_HALF, SWEEP_BASE, amount, color)
 
 
 ## 雷射落點。normal 是表面朝外的方向（貼著牆面、地面壓扁）；落在人身上給 ZERO（一小點圓的）。

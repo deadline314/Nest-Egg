@@ -30,6 +30,8 @@ const BAR_STEPS := 300
 const CLICK := 0.12
 const REST_HEIGHT := 26.0
 const SCAN_HINT := 0.58
+## 掃出去的光是一小片：前緣往後亮這麼長，傷人的也只有這一片。
+const SCAN_TRAIL := 48.0
 const FADE_TIME := 0.5
 ## 爬下來、走回凳子旁（離他原位多遠）。
 const CLIMB_SPEED := 26.0
@@ -428,7 +430,8 @@ func _arm_scan(source: StringName) -> void:
 	_scan_extent = 0.0
 	_strike.source_id = source
 	_strike.knockback_force = 180.0
-	_strike.arm(int(_param("damage", 1)), Vector2(1, 6), _scan_center())
+	var box := scan_box(0.0)
+	_strike.arm(int(_param("damage", 1)), box.size, box.get_center())
 	Sfx.play(&"gate_scan")
 
 
@@ -440,7 +443,8 @@ func _scan_tick() -> void:
 		reach = float(config["line"]) - 6.0
 	var since := fsm.time_in_state - (sweep + _param("gap", 0.4) if _scan_back else 0.0)
 	_scan_extent = maxf(0.0, reach - absf(gantry.scan_point().x - global_position.x)) * clampf(since / sweep, 0.0, 1.0)
-	_strike.reshape(Vector2(maxf(1.0, _scan_extent), 6.0), _scan_center())
+	var box := scan_box(_scan_extent)
+	_strike.reshape(box.size, box.get_center())
 	if since < sweep:
 		return
 	if phase == FORGET and not _scan_back:
@@ -455,9 +459,12 @@ func _scan_tick() -> void:
 		fsm.transition(&"recover")
 
 
-func _scan_center() -> Vector2:
-	var lens := to_local(gantry.scan_point())
-	return Vector2(lens.x + facing * _scan_extent * 0.5, -gantry.scan_height)
+## 光掃到離鏡頭 extent 遠的時候，會傷人的那一片（自己的座標）。
+func scan_box(extent: float) -> Rect2:
+	var lens := to_local(gantry.scan_point()).x
+	var from := lens + facing * maxf(0.0, extent - SCAN_TRAIL)
+	var to := lens + facing * maxf(1.0, extent)
+	return Rect2(minf(from, to), -gantry.scan_height - 3.0, absf(to - from), 6.0)
 
 
 ## 橫桿抬著的時候底下過得去、背後的螺栓露出來；時間到就放下來。
@@ -914,16 +921,22 @@ func _show_telegraph() -> void:
 	match _kind_of(_move_id):
 		&"scan":
 			var amount := _windup_amount() if windup else 1.0
-			var reach := _scan_extent if not windup else maxf(0.0, _param("reach", 200.0) - 60.0)
-			show_beam(reach, amount, windup)
+			if not windup and not _strike.is_armed():  # 兩道之間：第二道的高度先亮
+				amount = clampf(fsm.time_in_state * _speed() / maxf(0.05, _param("sweep_time", 0.4) + _param("gap", 0.4)), 0.0, 1.0)
+				windup = true
+			show_beam(maxf(0.0, _param("reach", 200.0) - 60.0) if windup else _scan_extent, amount, windup)
 		&"shove":
 			if windup:
 				telegraph_fx().ground(global_position + Vector2(facing * 44.0, 0), global_position + Vector2(facing * (50.0 + _param("distance", 104.0)), 0), 0.3 + 0.7 * _windup_amount(), Palette.WARNING)
 
 
-## 一道水平的掃描光：預兆時只有那個高度的灰被點亮，掃出去才燒起來。
+## 掃描光：預兆時只有那個高度的灰被點亮，掃出去的是一小片往前推的光。
 func show_beam(reach: float, amount: float, hint: bool) -> void:
 	var lens := Vector2(gantry.scan_point().x, global_position.y - gantry.scan_height)
-	telegraph_fx().hot_beam(lens, lens + Vector2(facing * reach, 0.0), SCAN_HINT * amount if hint else 0.99, Palette.DANGER, false)
 	if hint:
+		telegraph_fx().hot_beam(lens, lens + Vector2(facing * reach, 0.0), SCAN_HINT * amount, Palette.DANGER, false)
 		telegraph_fx().charge(lens, amount, Palette.DANGER, 6.0 + 6.0 * amount)
+		return
+	telegraph_fx().charge(lens, 0.6, Palette.DANGER, 8.0)
+	var y := minf(lens.y, global_position.y - TelegraphFx.SWEEP_HALF)  # 低的那一道貼著地面，不切進地板
+	telegraph_fx().sweep(Vector2(lens.x + facing * maxf(0.0, reach - SCAN_TRAIL), y), Vector2(lens.x + facing * reach, y), 0.99)

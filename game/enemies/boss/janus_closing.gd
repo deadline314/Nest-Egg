@@ -206,11 +206,11 @@ func _scan(delta: float) -> void:
 		_boss.show_beam(SCAN_REACH, t / SCAN_WARN, true)
 		return
 	var extent := SCAN_REACH * (t - SCAN_WARN) / SCAN_SWEEP
-	var center := Vector2(_boss.to_local(gantry.scan_point()).x + _boss.facing * extent * 0.5, -gantry.scan_height)
+	var box := _boss.scan_box(extent)
 	if _strike.is_armed():
-		_strike.reshape(Vector2(maxf(1.0, extent), 6.0), center)
+		_strike.reshape(box.size, box.get_center())
 	else:
-		_strike.arm(1, Vector2(1.0, 6.0), center)
+		_strike.arm(1, box.size, box.get_center())
 		Sfx.play(&"gate_scan")
 	_boss.show_beam(extent, 1.0, false)
 
