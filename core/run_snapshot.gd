@@ -479,6 +479,8 @@ static func _dynamic(runtime: Dictionary, level: LevelData = null, layout: Level
 			var entry: Dictionary = raw.duplicate(true)
 			entry["position"] = _vector_array(RunSaveCodec.vector(entry.get("position")))
 			if key == "enemies":
+				if membership["data"].get("gone", {}).has(entry.get("snapshot_id")):
+					continue
 				if RunSaveCodec.resource(entry.get("resource"), "enemy", "res://data/enemies/") == null or not entry.get("key", "") is String:
 					push_warning("[RunSave] run/runtime/enemies無效敵人資源，略過")
 					continue

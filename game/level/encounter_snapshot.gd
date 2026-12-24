@@ -21,6 +21,7 @@ class LayoutReuse:
 
 
 ## Validate before any live state is applied. New-format errors never use spatial fallback.
+## 地圖改版後拿掉的敵人不算壞檔：寫進 gone（snapshot_id → true），也從遭遇成員移除，由呼叫端略過。
 static func prepare(runtime: Dictionary, level: LevelData, layout: LevelLayout = null,
 		reuse: LayoutReuse = null) -> Dictionary:
 	var enemies: Variant = runtime.get("enemies", [])
@@ -57,6 +58,7 @@ static func prepare(runtime: Dictionary, level: LevelData, layout: LevelLayout =
 			zones["encounter@%d,%d" % [cell.x, cell.y]] = true
 	var identities: Dictionary = {}
 	var authored_seen: Dictionary = {}
+	var gone: Dictionary[String, bool] = {}
 	var area: Variant = runtime.get("area", {})
 	var consumed: Dictionary = area.get("consumed", {}) if area is Dictionary and area.get("consumed", {}) is Dictionary else {}
 	for i in enemies.size():
@@ -76,6 +78,10 @@ static func prepare(runtime: Dictionary, level: LevelData, layout: LevelLayout =
 		if not key is String:
 			return {"error": "%s/key必須是文字" % where}
 		if not key.is_empty():
+			if not authored.has(key) and _was_on_map(key, raw["resource"], layout):
+				push_warning("[RunSave] %s/key：%s 的地圖已經沒有 %s，略過這個敵人" % [where, level.resource_path, key])
+				gone[snapshot_id] = true
+				continue
 			if not authored.has(key) or authored[key] != raw["resource"]:
 				return {"error": "%s/key沒有對應關卡敵人：%s" % [where, key]}
 			if authored_seen.has(key) or consumed.has(key):
@@ -104,8 +110,18 @@ static func prepare(runtime: Dictionary, level: LevelData, layout: LevelLayout =
 			reference_count += 1
 			if reference_count > MAX_MEMBER_REFERENCES:
 				return {"error": "%s/members超過整份快照參照上限" % where}
-		membership[key] = members.duplicate()
-	return {"data": {"encounter_members_version": MEMBERS_VERSION, "members": membership}}
+		membership[key] = members.filter(func(id: String) -> bool: return not gone.has(id))
+	return {"data": {"encounter_members_version": MEMBERS_VERSION, "members": membership, "gone": gone}}
+
+
+## 這個識別寫得正確、位置在地圖範圍內，只是現在的地圖沒有放這個敵人。
+static func _was_on_map(key: String, resource_path: String, layout: LevelLayout) -> bool:
+	var enemy := load(resource_path) as EnemyData
+	var at := key.get_slice("@", 1).split(",")
+	if enemy == null or at.size() != 2 or not at[0].is_valid_int() or not at[1].is_valid_int():
+		return false
+	var cell := Vector2i(int(at[0]), int(at[1]))
+	return key == "%s@%d,%d" % [enemy.id, cell.x, cell.y] and Rect2i(0, 0, layout.width, layout.height).has_point(cell)
 
 
 static func _valid_id(value: Variant) -> bool:

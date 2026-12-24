@@ -129,6 +129,7 @@ static func _roundtrip(s: TestSuite, dynamic_member: bool) -> void:
 		await s.end_level(arena)
 		return
 	_corruption_checks(s, prepared["data"], zone.state_key())
+	_removed_enemy_checks(s, prepared["data"], zone.state_key())
 	var scenario := "reinforcement" if dynamic_member else "authored_edges"
 	var store := RunSaveStore.new("user://ne245-encounter-resume/%s.json" % scenario)
 	store.validator = RunSnapshot.prepare
@@ -186,6 +187,20 @@ static func _roundtrip(s: TestSuite, dynamic_member: bool) -> void:
 		var legacy_zone := _zone(legacy_level)
 		s.check(_living(legacy_zone).has(legacy_level._tracked.get(unrelated_key)), "legacy-only restoration deliberately uses its documented spatial fallback")
 		await s.end_level(legacy_level)
+
+
+## 存檔之後地圖拿掉了一個敵人：存檔照樣讀得進來，只少那一個。
+static func _removed_enemy_checks(s: TestSuite, valid: Dictionary, zone_key: String) -> void:
+	var old := valid.duplicate(true)
+	var removed: Dictionary = old["runtime"]["enemies"][0].duplicate(true)
+	removed.merge({"snapshot_id": "enemy:1000", "key": "sweeper@1,1", "resource": "res://data/enemies/sweeper.tres"}, true)
+	old["runtime"]["enemies"].append(removed)
+	old["runtime"]["encounters"][zone_key]["members"].append("enemy:1000")
+	var read: Dictionary = RunSnapshot.prepare(old)
+	s.check(read.has("data"), "a save from before an enemy was taken off the map still loads (%s)" % read.get("error", ""))
+	if read.has("data"):
+		s.check(read["data"]["runtime"]["enemies"] == valid["runtime"]["enemies"]
+				and read["data"]["runtime"]["encounters"] == valid["runtime"]["encounters"], "and only the removed enemy is left out")
 
 
 static func _corruption_checks(s: TestSuite, valid: Dictionary, zone_key: String) -> void:

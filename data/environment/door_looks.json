@@ -60,11 +60,36 @@
     [
       "recording",
       "office"
+    ],
+    [
+      "factory",
+      "factory"
     ]
   ],
   "looks": {
     "steel": {
       "frame": "res://art/environment/scene_props/door_parts/door_parts__steel_frame.png",
+      "leaf": "res://art/environment/scene_props/door_parts/door_parts__steel_leaf.png",
+      "opening": [
+        0.1187,
+        0.0574,
+        0.8406,
+        0.9471
+      ],
+      "lamp": [
+        0.5,
+        0.06
+      ],
+      "motion": "swing",
+      "hinge": "left",
+      "sounds": {
+        "open": "door_steel_open",
+        "close": "door_steel_close",
+        "locked": "door_locked"
+      }
+    },
+    "factory": {
+      "frame": "res://art/environment/scene_props/door_parts/door_parts__factory_frame.png",
       "leaf": "res://art/environment/scene_props/door_parts/door_parts__steel_leaf.png",
       "opening": [
         0.1187,

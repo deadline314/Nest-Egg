@@ -67,6 +67,8 @@ var _noise := 0.0
 var _loud_noise := false
 var _was_airborne := false
 var _said := {}
+## 已經貼出來的收據（資料裡第幾張）。
+var _pasted: Dictionary[int, bool] = {}
 ## 還沒說完的句子：說完才走下一步。
 var _speaking := {}
 var _heard_here := false
@@ -128,8 +130,8 @@ func _ready() -> void:
 		GameState.set_flag(StringName(str(_stops.back()["flag"])))
 	while stop < _stops.size() and GameState.has_flag(StringName(str(_stops[stop]["flag"]))):
 		stop += 1
-	if GameState.has_flag(AFTER):
-		_paste_receipts()
+	_paste_receipts()
+	GameState.flag_changed.connect(_paste_receipts.unbind(2))
 
 
 func _exit_tree() -> void:
@@ -547,8 +549,13 @@ func _release(who: NpcActor, hand: StringName) -> void:
 # 收據貼出來以後
 # ---------------------------------------------------------------------------
 
+## 貼出來的收據：[x, y, 傾斜, 旗標]，沒寫旗標的等查帳結束。旗標一成立就貼上，讀檔回來還在。
 func _paste_receipts() -> void:
-	for paper: Array in _spec["receipts"]:
+	for i in (_spec["receipts"] as Array).size():
+		var paper: Array = _spec["receipts"][i]
+		if _pasted.has(i) or not GameState.has_flag(StringName(paper[3]) if paper.size() > 3 else AFTER):
+			continue
+		_pasted[i] = true
 		var sprite := _sprite("receipt", self)
 		sprite.z_as_relative = false
 		sprite.z_index = WorldLayers.PROPS + 1

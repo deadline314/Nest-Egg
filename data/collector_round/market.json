@@ -13,7 +13,7 @@
   {"flag": "ch2_round_hawker", "kind": "collect", "npc": "ch2_hawker", "x": 1599, "facing": 1, "line": "hawker", "loud": [3.0, 4.0, 2.4], "quiet": 2.6},
   {"flag": "ch2_round_done", "kind": "basket", "npc": "", "x": 1930, "facing": 1, "at": [1945, 541], "line": "basket", "loud": [3.4, 2.4, 3.8], "quiet": 2.8}
  ],
- "receipts": [[1171.5, 545, -0.05], [1174, 552, 0.06], [1674.5, 526, 0.04], [1675.2, 537, -0.05]],
+ "receipts": [[463, 560, 0.05, "ch2_evidence_receipt"], [1171.5, 545, -0.05], [1174, 552, 0.06], [1674.5, 526, 0.04], [1675.2, 537, -0.05]],
  "lines": {
   "start": "ch2_b_round_start",
   "climb": "ch2_b_round_climb",

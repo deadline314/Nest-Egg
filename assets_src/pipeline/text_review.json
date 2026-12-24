@@ -1401,6 +1401,7 @@
   "art/environment/scene_props/dock_warehouse/dock_warehouse__wrapped_pallets.png": {"sha": "d2aeab181109d538", "verdict": "none", "read": "marks"},
   "art/environment/scene_props/door_parts/door_parts__bolt.png": {"sha": "dc3f49086edf9a56", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/door_parts/door_parts__bulkhead.png": {"sha": "fa0ecdb077a1fb52", "verdict": "none", "read": "whole"},
+  "art/environment/scene_props/door_parts/door_parts__factory_frame.png": {"sha": "8c994690e049aa9c", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/door_parts/door_parts__housing.png": {"sha": "a8a39ebb67e98c78", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/door_parts/door_parts__office_frame.png": {"sha": "2d9e61b7ffb002ce", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/door_parts/door_parts__office_leaf.png": {"sha": "3c1e1648613e0f01", "verdict": "none", "read": "whole"},
