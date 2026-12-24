@@ -311,7 +311,7 @@ func _draw() -> void:
 	# 清掃帶抹掉的掩體玩家打不破：不帶「可以破壞」的記號（BG-87）。
 	if is_player_breakable():
 		_draw_marks()
-	if _flash > 0.0:
+	if _flash > 0.0 and _body_art == null:  # 有圖的已經有裂痕和碎屑，不整塊閃白
 		draw_rect(rect, Color(1, 1, 1, 0.55 * _flash / FLASH_TIME))
 
 

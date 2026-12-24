@@ -13,3 +13,9 @@ nudge = 0.8
 category = &"scene"
 wall_shadow = true
 impacts = PackedStringArray("box", "wood")
+scar_regions = Dictionary[Rect2, StringName]({
+Rect2(0, 0.455, 1, 0.12): &"wood",
+Rect2(0, 0.885, 1, 0.115): &"wood",
+Rect2(0.47, 0, 0.105, 0.455): &"",
+Rect2(0.455, 0.575, 0.1, 0.31): &""
+})

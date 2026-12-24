@@ -123,14 +123,17 @@ def measure(texture: str, size: list[float]) -> dict:
 
 
 def shape(texture: str) -> str:
-    """切成 24×24 格，每一列一個 6 位的十六進位數（最左邊是最高位）；一格裡八成五以上不透明才算實心。"""
-    alpha = np.asarray(picture(texture).getchannel("A")).astype(np.float32) / 255
-    rows, cols = (np.linspace(0, n, SHAPE_CELLS + 1).round().astype(int) for n in alpha.shape)
-    bits = ""
-    for y in range(SHAPE_CELLS):
-        cells = (alpha[rows[y]:max(rows[y + 1], rows[y] + 1), cols[x]:max(cols[x + 1], cols[x] + 1)] for x in range(SHAPE_CELLS))
-        bits += f"{int(''.join('1' if (cell > 0.5).mean() >= 0.85 else '0' for cell in cells), 2):06x}"
-    return bits
+    """切成 24×24 格，每一列一個 6 位的十六進位數（最左邊是最高位）。前一半：一格裡八成五以上不透明才算實心；
+    後一半：實心、而且不是畫成黑色的縫或空隙（比整件暗很多的像素不到一成八），彈孔只留在這上面。"""
+    img = np.asarray(picture(texture)).astype(np.float32) / 255
+    solid = img[..., 3] > 0.5
+    lum = img[..., :3] @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+    gap = solid & (lum < min(0.075, 0.3 * float(np.median(lum[solid])) if solid.any() else 0.0))
+    rows, cols = (np.linspace(0, n, SHAPE_CELLS + 1).round().astype(int) for n in solid.shape)
+    cell = [[np.s_[rows[y]:max(rows[y + 1], rows[y] + 1), cols[x]:max(cols[x + 1], cols[x] + 1)] for x in range(SHAPE_CELLS)] for y in range(SHAPE_CELLS)]
+    whole = [[solid[c].mean() >= 0.85 for c in row] for row in cell]
+    bare = [[ok and gap[c].mean() < 0.18 for ok, c in zip(oks, row)] for oks, row in zip(whole, cell)]
+    return "".join(f"{int(''.join('1' if ok else '0' for ok in row), 2):06x}" for row in whole + bare)
 
 
 def sheets(rows: list[dict], folder: Path, scale: int = 3, page: int = 1860) -> None:

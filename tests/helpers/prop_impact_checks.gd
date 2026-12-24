@@ -159,12 +159,17 @@ static func _check_chips(suite: TestSuite, level: Level, enemy: Enemy) -> void:
 	suite.check(kinds.size() == 6, "every material is marked in its own way")
 	# 攤車的棚子和檯面之間是空的：從那裡飛過的子彈不會在空中留下洞。
 	var cart := _place(level, load("res://data/environment/scene_props/harbor_street/harbor_street__fish_cart.tres"), enemy.global_position + Vector2(-60.0, -80.0))
-	for y in range(5, 100, 5):
-		for x in [20, 45, 70]:
-			cart._marks.clear()
-			cart.struck(cart._prop.to_global(Vector2(x, y) * 0.01 * cart.data.size), ALONG, false)
-			for mark in cart._marks:
-				suite.check(PropImpact.is_solid(cart.data.id, Vector2(mark.x, mark.y)), "a mark at %.2f, %.2f sits on the cart itself" % [mark.x, mark.y])
+	var stack := _place(level, load("res://data/environment/scene_props/dock_warehouse/dock_warehouse__wrapped_pallets.tres"), enemy.global_position + Vector2(-60.0, -80.0))
+	for thing: PropImpact in [cart, stack]:
+		for y in range(5, 100, 5):
+			for x in [20, 45, 52, 70]:
+				thing._marks.clear()
+				thing.struck(thing._prop.to_global(Vector2(x, y) * 0.01 * thing.data.size), ALONG, false)
+				for mark in thing._marks:
+					suite.check(PropImpact.is_solid(thing.data.id, Vector2(mark.x, mark.y), true), "%s: a mark at %.2f, %.2f sits on the thing itself, not on a gap painted black" % [thing.data.id, mark.x, mark.y])
+					suite.check(thing != stack or (PropImpact.SCARS[roundi(mark.w)] == &"wood") == (mark.y >= 0.885 or (mark.y >= 0.455 and mark.y < 0.575)), "the pallets splinter and the boxes tear (%.2f)" % mark.y)
+					suite.check(thing != stack or not (Rect2(0.47, 0.0, 0.105, 0.455).has_point(Vector2(mark.x, mark.y)) or Rect2(0.455, 0.575, 0.1, 0.31).has_point(Vector2(mark.x, mark.y))), "nothing is torn in the gap between two stacks (%.2f, %.2f)" % [mark.x, mark.y])
+	stack._prop.free()
 	cart._marks.clear()
 	cart.struck(cart._prop.to_global(Vector2(0.5, 0.33) * cart.data.size), ALONG, false)
 	suite.check(cart._marks.is_empty(), "a shot through the open middle of the cart leaves no hole in the air")

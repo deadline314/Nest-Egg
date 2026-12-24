@@ -82,9 +82,11 @@ vec3 prop_hole(vec3 rgb, vec2 from, float size, int kind, float seed) {
 	}
 	if (kind == 2) { // 鐵：往裡面凹的小點，旁邊掉一塊漆露出灰的底
 		float far = length(from);
-		float chip = 1.0 - smoothstep(0.0, 0.22, far + (mark_noise(rough * 0.8) - 0.5) * 2.0 - size * 0.72);
-		rgb = mix(rgb, vec3(light) * vec3(0.66, 0.68, 0.72) + 0.012, chip * 0.75);
-		float bowl = 1.0 - smoothstep(0.7, 1.45, far);
+		float edge = far + (mark_noise(rough * 0.9) - 0.5) * 1.1 - size * 0.58; // 掉漆的邊：小於 0 是露出來的鐵
+		float bare = 1.0 - smoothstep(0.0, 0.07, edge);
+		rgb = mix(rgb, vec3(0.92, 0.96, 1.0) * (light > 0.045 ? light * 0.4 : light * 2.0 + 0.012), bare); // 淺色的漆底下比較暗，深色的漆底下比較亮
+		rgb *= 1.0 - 0.5 * bare * smoothstep(-0.2, -0.1, edge) * step(from.y, 0.0); // 上緣的漆有厚度，壓一條細的影子
+		float bowl = 1.0 - smoothstep(0.7, 1.1, far);
 		rgb *= 1.0 + bowl * (from.y > 0.0 ? 0.45 : 0.7) * dot(from / max(far, 0.2), vec2(0.35, 0.94));
 		return mix(rgb, MARK_DARK, 0.92 * (1.0 - smoothstep(0.42, 0.72, far + jag * 0.3)));
 	}
@@ -188,6 +190,7 @@ vec3 prop_sheen(vec3 rgb, vec2 screen) {
 // w：0 玻璃的裂紋、1 木頭、2 鐵、3 布、4 紙箱、5 石頭、6 紙、7 沙包；加 10 是刀砍的（PropImpact.SCARS）。
 vec3 prop_marks(vec3 rgb, vec2 uv, vec2 to_world) {
 	vec4 marks[6] = {mark_a, mark_b, mark_c, mark_d, mark_e, mark_f};
+	float there = smoothstep(0.004, 0.012, dot(rgb, vec3(0.2126, 0.7152, 0.0722))); // 畫成黑色的縫是空的，翻起來的皮不會浮在上面
 	for (int i = 0; i < 6; i++) {
 		vec4 mark = marks[i];
 		vec2 from = (uv - mark.xy) / to_world;
@@ -199,9 +202,9 @@ vec3 prop_marks(vec3 rgb, vec2 uv, vec2 to_world) {
 		if (kind == 0) {
 			rgb = prop_is_glass(uv) ? prop_crack(rgb, from, mark) : rgb;
 		} else if (kind >= 10) {
-			rgb = prop_cut(rgb, from, mark.z, kind - 10, seed);
+			rgb = mix(rgb, prop_cut(rgb, from, mark.z, kind - 10, seed), there);
 		} else {
-			rgb = prop_hole(rgb, from, mark.z, kind, seed);
+			rgb = mix(rgb, prop_hole(rgb, from, mark.z, kind, seed), there);
 		}
 	}
 	return rgb;

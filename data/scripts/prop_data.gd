@@ -118,6 +118,8 @@ const DRIP_HEIGHT_MAX := 8.0
 @export_range(0.0, 1.0) var arc_light := 1.0
 ## 哪一塊是玻璃（impacts 有 glass；貼圖 0～1 的範圍）：打在上面裂開，打在外面的是框。預設整張。
 @export var glass_region: Rect2 = Rect2(0.0, 0.0, 1.0, 1.0)
+## 哪一塊是別種材質（貼圖 0～1 的範圍 → 材質）：打在上面留那種材質的痕跡，例如紙箱底下的木棧板；材質寫空字串是兩疊之間的縫，痕跡會移到旁邊。沒寫到的地方用 impacts 的第一種。
+@export var scar_regions: Dictionary[Rect2, StringName] = {}
 ## 一台一台的螢幕（impacts 有 screen；貼圖 0～1 的範圍，最多 8 台）：打到哪一台就壞哪一台。不寫＝整張是一台。
 @export var screens: Array[Rect2] = []
 
@@ -138,6 +140,9 @@ func validate() -> PackedStringArray:
 		problems.append("道具 %s 局部水流 UV 無效" % id)
 	if not impacts.is_empty() and not PropImpact.problem(self).is_empty():
 		problems.append("道具 %s 的反應有問題：%s" % [id, PropImpact.problem(self)])
+	for region: Rect2 in scar_regions:
+		if not region.has_area() or not Rect2(Vector2.ZERO, Vector2.ONE).encloses(region) or not (scar_regions[region].is_empty() or PropImpact.SCARS.has(scar_regions[region])):
+			problems.append("道具 %s 的 scar_regions 要在貼圖 0～1 之內，材質要是 %s：%s → %s" % [id, PropImpact.SCARS, region, scar_regions[region]])
 	if screens.size() > 8 or not screens.all(func(r: Rect2) -> bool: return r.has_area() and Rect2(Vector2.ZERO, Vector2.ONE).encloses(r)):
 		problems.append("道具 %s 的 screens 最多 8 台，都要在貼圖 0～1 之內" % id)
 	if not caption.is_empty() and not caption_problem().is_empty():

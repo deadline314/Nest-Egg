@@ -29,7 +29,7 @@ const MARK_GROWS := 1.45
 ## 痕跡的樣子依材質（順序和 prop_blend.gdshaderinc 的 prop_mark 一致）；近戰砍的加 BLADE，是一道刀痕。
 const SCARS: Array[StringName] = [&"glass", &"wood", &"metal", &"cloth", &"box", &"stone", &"paper", &"sand"]
 const BLADE := 10
-## 每一種擺設哪裡是實心的（tools/assets/prop_survey.py 產生，24×24 格）：痕跡只留在上面。
+## 每一種擺設哪裡是實心的（tools/assets/prop_survey.py 產生，24×24 格；前一半是輪廓，後一半再扣掉畫成黑色的縫）：痕跡只留在上面。
 const SHAPES_PATH := "res://data/environment/prop_shapes.json"
 const SHAPE_CELLS := 24
 ## 打在空的地方時，離實心的地方超過這麼遠就不留痕跡。
@@ -186,18 +186,18 @@ func blast(world_position: Vector2, radius: float) -> void:
 		struck(center, center - world_position, true, true)
 
 
-## 這一點（貼圖上的位置）是不是實心的；沒有輪廓資料的當成整塊都是。
-static func is_solid(id: StringName, uv: Vector2) -> bool:
+## 這一點（貼圖上的位置）是不是實心的；沒有輪廓資料的當成整塊都是。gapless：畫成黑色的縫與空隙也不算。
+static func is_solid(id: StringName, uv: Vector2, gapless := false) -> bool:
 	if _shapes.is_empty():
 		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(SHAPES_PATH))
 		_shapes = parsed if parsed is Dictionary else {"": ""}
 		if _shapes.size() < 2:
 			push_error("[PropImpact] 讀不到 %s，彈孔可能留在空的地方" % SHAPES_PATH)
 	var rows := str(_shapes.get(String(id), ""))
-	if rows.length() != SHAPE_CELLS * 6:
+	if rows.length() != SHAPE_CELLS * 12:
 		return true
 	var column := clampi(int(uv.x * SHAPE_CELLS), 0, SHAPE_CELLS - 1)
-	var row := clampi(int(uv.y * SHAPE_CELLS), 0, SHAPE_CELLS - 1)
+	var row := clampi(int(uv.y * SHAPE_CELLS), 0, SHAPE_CELLS - 1) + (SHAPE_CELLS if gapless else 0)
 	return rows.substr(row * 6, 6).hex_to_int() >> (SHAPE_CELLS - 1 - column) & 1 == 1
 
 
@@ -472,6 +472,9 @@ func _scar_kind(uv: Vector2) -> StringName:
 		return &""
 	if _kinds.has(&"glass") and data.glass_region.has_point(uv):
 		return &"glass"
+	for region: Rect2 in data.scar_regions:
+		if region.has_point(uv) and not data.scar_regions[region].is_empty():
+			return data.scar_regions[region]
 	for kind in _kinds:
 		if kind == &"cloth":
 			return &""  # 布排在前面：這件主要是布，破洞由 _dent 留
@@ -489,9 +492,11 @@ func _mark(at: Vector2, kind: StringName, blade := false, within := Rect2(0.0, 0
 	var middle := within.grow_individual(-edge.x, -edge.y, -edge.x, -edge.y) if within.size.x < 1.0 else within
 	var uv := _on_picture(at).clamp(middle.position, middle.end).clamp(Vector2(0.06, 0.06), Vector2(0.94, 0.94))
 	if kind != &"glass":
-		uv = _nearest_solid(uv)
+		uv = _nearest_solid(uv, not _kinds.has(&"screen"))  # 關著的螢幕本來就是黑的，不是縫
 		if not uv.is_finite():
 			return
+		if within.size.x >= 1.0 and not data.scar_regions.is_empty():
+			kind = _scar_kind(uv)  # 移到旁邊以後可能是另一種材質（箱子的縫移到棧板上）
 	var style := SCARS.find(kind) + (BLADE if blade and kind != &"glass" else 0)
 	var radius := minf(float(spec(&"screen" if _kinds.has(&"screen") else kind).get("hole", 1.5)), minf(data.size.x, data.size.y) * 0.3)
 	var nearest := -1
@@ -516,15 +521,23 @@ func _mark_limit(style: int) -> float:
 
 
 ## 離 uv 最近、實心的一點；附近都是空的回傳 INF。
-func _nearest_solid(uv: Vector2) -> Vector2:
-	if is_solid(data.id, uv):
+func _nearest_solid(uv: Vector2, gapless: bool) -> Vector2:
+	if _takes_mark(uv, gapless):
 		return uv
 	for reach: float in [1.7, 3.3, SOLID_REACH]:
 		for i in 8:
 			var at := uv + Vector2.from_angle(TAU * i / 8.0) * reach / data.size
-			if Rect2(0.0, 0.0, 1.0, 1.0).has_point(at) and is_solid(data.id, at):
+			if Rect2(0.0, 0.0, 1.0, 1.0).has_point(at) and _takes_mark(at, gapless):
 				return at
 	return Vector2.INF
+
+
+## 這一點留得住痕跡：實心，而且不在標成空白的縫裡（scar_regions 的材質寫空字串）。
+func _takes_mark(uv: Vector2, gapless: bool) -> bool:
+	for region: Rect2 in data.scar_regions:
+		if data.scar_regions[region].is_empty() and region.has_point(uv):
+			return false
+	return is_solid(data.id, uv, gapless)
 
 
 ## 世界座標換成貼圖上的位置（0～1），鏡像的擺設也對得上。
