@@ -320,7 +320,7 @@ class ChapterOneLayoutTests(unittest.TestCase):
         self.assertEqual(chain['ceiling_row'], 36)
         vault = kit._map_extra(areas['vault'])['props']
         floors = {(p['id'], p['x']): p['y'] + 1 for p in vault if 'y' in p}   # 保險箱平台、上層走道各看一件
-        self.assertEqual(floors['factory_office__wall_safe', 39], 29)
+        self.assertEqual(floors['factory_office__safe_closed', 39], 29)
         self.assertEqual(floors['mezzanine__abandoned_cart', 90], 13)
         container = next(p for p in vault if p['id']=='dock_warehouse__open_container')
         self.assertEqual(container['x'], 65)

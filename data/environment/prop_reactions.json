@@ -44,6 +44,15 @@
    ]
   }
  },
+ "vault_safe": {
+  "swap": {
+   "flag": "ledger_disk_obtained",
+   "prop": "factory_office__wall_safe",
+   "pack": "res://data/environment/scene_props/factory_office",
+   "offset": [-9.5, 0],
+   "sound": "gate"
+  }
+ },
  "bridge_ladder": {
   "swap": {
    "flag": "ch2_sc1_open",

@@ -560,13 +560,6 @@
   "who": "老K",
   "use": "放彈匣和耳罩"
  },
- "pawnshop_front__range_target_rack": {
-  "m": 0.97,
-  "kind": "reacts",
-  "why": "換下來的靶紙",
-  "who": "老K",
-  "use": "打完的靶紙夾起來看準不準"
- },
  "rooftop__rusty_water_tank": {
   "m": 2.99,
   "kind": "moves",
@@ -1161,14 +1154,6 @@
   "todo": "鬆脫的鐵片會晃",
   "who": "食堂老闆以前架在屋頂",
   "use": "招牌被風吹走，只剩鋼架和兩片板"
- },
- "container_back": {
-  "m": 5.2,
-  "kind": "still",
-  "why": "碼頭疊櫃",
-  "later": true,
-  "who": "碼頭的貨主",
-  "use": "還沒領走的整櫃貨，先疊在走道後面"
  },
  "crates_stack": {
   "m": 0.84,
@@ -2321,5 +2306,33 @@
   "why": "金庫牆上打開的保險箱",
   "who": "倉庫的帳房",
   "use": "放帳本和磁碟"
+ },
+ "factory_office__safe_closed": {
+  "m": 1.32,
+  "kind": "reacts",
+  "why": "盤收在裡面",
+  "who": "倉庫的帳房",
+  "use": "鎖帳和收據，晚上派兩個人守著"
+ },
+ "dock_warehouse__pallet_rack": {
+  "m": 3.05,
+  "kind": "reacts",
+  "why": "貨櫃卸下來的貨先上架",
+  "who": "倉庫的管理員",
+  "use": "堆高機把整板的貨送上去，等車來載"
+ },
+ "dock_warehouse__closed_container": {
+  "m": 2.37,
+  "kind": "reacts",
+  "why": "還沒卸的貨櫃",
+  "who": "碼頭的貨主",
+  "use": "龍門吊放下來，排隊等著開櫃"
+ },
+ "pawnshop_front__used_targets": {
+  "m": 0.97,
+  "kind": "reacts",
+  "why": "換下來的靶紙",
+  "who": "來試槍的人",
+  "use": "打完夾起來比，看誰準"
  }
 }

@@ -6335,7 +6335,7 @@ digests = Dictionary[String, String]({
 "res://data/props/switch_b.tres": "89a0d36dd2ff1e0acf26a1567850ab373a9062c2eea5bad60546c317016d6411",
 "res://data/shops/ch1_pawn.tres": "74dc7a1e827634095f5baabda5e7428c9ad692e81f0b9bffeb2dc4ae3576d5eb",
 "res://data/shops/supply.tres": "ca8aafa1d7ab1724ba725bff81ca95f67f71767be3da51b3547a3fa4dce08b92",
-"res://data/story_items/ch1_data_disk.tres": "d4328b94e0ff19d62f8b250e8528b3017ad6f1db6684802d1839b41f4337b561",
+"res://data/story_items/ch1_data_disk.tres": "671ea851c4f9937598b36b43c37b74f02ea604f3ef31fbe2bb303596b4e9085c",
 "res://data/story_items/doc_cargo_manifest.tres": "e52289ec3af29802c6fb66d9908c414bdf98a217f4fe2072e61e2e8d3a586388",
 "res://data/story_items/doc_collection_notice.tres": "f1e90ab34cfeb76579c3f993659d3be8abfb0ed383786ba840ef8fa741ef9bf8",
 "res://data/story_items/doc_cooling_card.tres": "f627521b14f7652d1a8a52cf5cec6016e486f568572485cb72a1c332db851a3d",

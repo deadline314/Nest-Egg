@@ -440,6 +440,7 @@
   },
   "warehouse": {
    "factory_office__wall_safe": "帳房藏資料盤的保險箱（BG-148）",
+   "factory_office__safe_closed": "同一個保險箱，還沒打開（BG-148）",
    "night_harbor__fishing_nets_pile": "雨棚底下晾著的漁網（BG-140）",
    "harbor_street__pole_wire_knot": "裝卸間外的電線桿",
    "pallet_stack": "靠牆堆的棧板（BG-124：貨與搬運）",
@@ -656,6 +657,10 @@
   "factory_office__bulletin_board": "wall_decor",
   "factory_office__blinds_rain_window": "wall_decor",
   "factory_office__wall_safe": "tall_storage",
+  "factory_office__safe_closed": "tall_storage",
+  "dock_warehouse__pallet_rack": "shelf_wall",
+  "dock_warehouse__closed_container": "structure",
+  "pawnshop_front__used_targets": "wall_decor",
   "factory_office__desk_with_ledger": "table",
   "factory_office__filing_cabinet": "tall_storage",
   "factory_office__scattered_papers": "floor_item",

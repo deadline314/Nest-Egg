@@ -21,6 +21,9 @@ func _ready() -> void:
 		queue_free()
 		return
 	super._ready()
+	if item.kept_inside:
+		self_modulate.a = 0.0
+		_emission.visible = false
 
 
 func _apply(_player: Player) -> bool:

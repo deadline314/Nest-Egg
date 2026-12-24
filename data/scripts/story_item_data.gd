@@ -25,6 +25,8 @@ enum Category { KEY_ITEM, DOCUMENT, RECORDING }
 @export var category: Category = Category.KEY_ITEM
 ## 背包的排列順序（小的在前）。
 @export var order: int = 0
+## 收在關著的擺設裡（保險箱）：撿到之前畫面上看不到東西本身，只有走近時的說明。
+@export var kept_inside := false
 @export_group("Collectible")
 ## 文件與錄音屬於哪一章（章節 id，與 data/story/chapter_XX.json 的 chapter.id 相同）；用來計算每章的收集進度。
 @export var chapter: StringName = &""

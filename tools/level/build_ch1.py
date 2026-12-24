@@ -1241,7 +1241,8 @@ def build_prologue():
     # 擋彈牆在低靶後面；全部在主角站位之後或牆上，不擋瞄準。
     a.prop('floor_marking', 45)
     a.prop('pawnshop_front__range_bench', 49, dx=2)   # 桌面在凜的腰（0.55 身高）；擺在第 48 欄的牆柱右邊，靶紙架掛在桌子上方
-    a.prop('pawnshop_front__range_target_rack', 50, y=16, support='wall')
+    a.prop('pawnshop_front__used_targets', 50, y=16, support='wall')
+    a.prop('pawnshop_front__used_targets', 51, y=16, dx=3, dy=2, support='wall', flip=True)
     a.prop('pawnshop_front__range_backstop', 60)
     # 訓練器區：橡膠靶、訓練器、衝刺線
     a.stand(72, '④')
@@ -1259,7 +1260,7 @@ def build_prologue():
     a.prop('radio_workbench__cassette_deck', 27, dy=-31, support='prop', support_id='pawnshop_front__arms_workbench', support_x=26)
     a.prop('revival_lounge__hat_coat_rack', 33, dx=4)   # 站在混凝土台旁的地上，不站在台上
     a.prop('pawnshop_front__range_bench', 68, dx=8)   # 老K身邊；離開第 72 欄的牆柱
-    a.prop('pawnshop_front__range_target_rack', 86, y=16, support='wall')
+    a.prop('pawnshop_front__used_targets', 86, y=16, support='wall')
     a.prop('harbor_street__umbrella_stand', 106)
     # 讓試貨區一眼看得出是當舖後面試槍的地方（BG-124）：射擊線邊一座擺著待試槍的槍架，
     # 訓練器那頭一個鎖著收進來還沒試的槍的櫃子。紅磚牆不加水管：兩頭只能斷在牆中間，還會壓到牆上掛的東西。
@@ -2200,7 +2201,7 @@ def build_warehouse_pair():
     # 倉庫深處（BG-148）：貨板三落各有去處——門口等著送走、剛從橘色貨櫃卸下來、小龍門吊正要吊起來的那一落。
     for x, flip in ((14, True), (78, False), (86, True)):
         back.prop('dock_warehouse__wrapped_pallets', x, flip=flip)
-    back.prop('factory_office__wall_safe', 39, y=28, dx=4)   # 劇情說的保險箱：資料盤就在它前面
+    back.prop('factory_office__safe_closed', 39, y=28, dx=13.5, react='vault_safe')   # 劇情說的保險箱：資料盤收在裡面，拿到的那一刻門才開
     back.prop('forklift', 57, y=48)                             # 停在貨櫃門口前，正在卸貨
     back.prop('dock_warehouse__hoist_chain', 30, y=30)    # 保險箱平台底下
     back.prop('dock_warehouse__rotating_beacon', 112, y=48)   # 儲物間的閘門要動之前先亮
@@ -2226,7 +2227,11 @@ def build_warehouse_pair():
     front.prop('forklift', 143)
     front.prop('abandoned_factory__hook_chain', 126, y=36, support='ceiling')   # 卸貨坑上方的吊鉤
     front.prop('mezzanine__exhaust_fan', 120, y=41, dx=4, support='wall')   # 工作燈右邊高牆上的換氣扇（會轉），被燈照到；燈左邊那片亮牆留著（BG-124）
-    back.prop('container_back', 100)
+    back.prop('dock_warehouse__closed_container', 97, y=48)
+    # 入口到堆高機那條長走道兩旁的貨架：貨櫃卸下來的貨先上架（BG-148）
+    back.prop('dock_warehouse__pallet_rack', 22, y=48)
+    back.prop('dock_warehouse__pallet_rack', 35, y=48)
+    back.prop('dock_warehouse__pallet_rack', 41, y=48, dx=1.5, flip=True)   # 兩格共用中間的柱子
     back.prop('crates_stack', 31)
     back.prop('barrels', 36)
     back.prop('gantry_crane', 82)
