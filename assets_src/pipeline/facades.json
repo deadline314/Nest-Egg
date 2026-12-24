@@ -1877,7 +1877,7 @@
        "h": 30,
        "y": 12,
        "lit": 1,
-       "inside": "person"
+       "inside": "lamp"
       },
       {
        "t": "boards",
@@ -2492,7 +2492,7 @@
        "h": 30,
        "y": 12,
        "lit": 1,
-       "inside": "person"
+       "inside": "blind"
       }
      ]
     },
@@ -3316,7 +3316,7 @@
        "h": 30,
        "y": 12,
        "lit": 1,
-       "inside": "person",
+       "inside": "lamp",
        "gain": 0.85
       }
      ]

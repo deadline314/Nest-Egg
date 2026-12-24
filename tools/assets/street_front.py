@@ -220,7 +220,7 @@ def shop(c: Canvas, p: dict, rng: random.Random, cx, w: float, h: float, sill: f
 
 
 def window(c: Canvas, p: dict, rng: random.Random, cx, w: float, h: float, bottom, lit, inside: str = "curtain", bars: bool = False) -> None:
-    """House window: chamfered frame, 2 x 3 panes, deep sill; lit rooms show curtains and a plant, a lamp or a person."""
+    """House window: chamfered frame, 2 x 3 panes, deep sill; lit rooms show curtains and a blind, a hanging lamp or a box of plants."""
     u = c.u
     w, h = w * u, h * u
     x0, x1, y0, y1 = cx - w / 2, cx + w / 2, bottom - h, bottom
@@ -235,20 +235,23 @@ def window(c: Canvas, p: dict, rng: random.Random, cx, w: float, h: float, botto
     c.poly(inner, glass, 70, p["ink"], 0.28 * u, 60, glow=None if lit is None else mul(lit, 0.85) + (230,))
     tone = lit if lit is not None else mix(p["glass_light"], p["frame"], 0.35)
     with c.clip(inner):
-        if inside == "person" and lit is not None:
-            hx = cx + w * 0.1
-            body = mul(lit, 0.2)
-            g = mul(lit, 0.24) + (235,)
-            c.ellipse(hx, y0 + h * 0.46, 2.6 * u, 3.1 * u, body, None, glow=g)
-            c.poly([(hx - 5.4 * u, y1), (hx - 4.4 * u, y0 + h * 0.66), (hx - 1.4 * u, y0 + h * 0.58), (hx + 1.4 * u, y0 + h * 0.58), (hx + 4.4 * u, y0 + h * 0.66), (hx + 5.4 * u, y1)], body, None, glow=g)
+        # never a still figure in a lit room, nor anything that reads as one when small: no head on shoulders, no ball on a stem (BG-157)
+        if inside == "blind" and lit is not None:
+            for i in range(4):  # a slatted blind let down over the upper part, a cord on the right
+                by = y0 + h * 0.105 * i
+                c.rect(x0, by, x1, by + h * 0.085, mul(lit, 0.62), None, glow=mul(lit, 0.66) + (230,))
+                c.rect(x0, by + h * 0.085, x1, by + h * 0.105, mul(lit, 0.3), None, glow=mul(lit, 0.34) + (230,))
+            c.rect(x1 - w * 0.3, y0 + h * 0.42, x1 - w * 0.3 + 0.3 * u, y0 + h * 0.62, mul(lit, 0.3), None, glow=mul(lit, 0.34) + (230,))
+        elif inside == "lamp" and lit is not None:
+            g = mul(lit, 0.3) + (235,)
+            c.rect(cx - w * 0.16 - 0.2 * u, y0, cx - w * 0.16 + 0.2 * u, y0 + h * 0.17, mul(lit, 0.25), None, glow=g)  # a shade on a flex
+            c.poly([(cx - w * 0.21, y0 + h * 0.17), (cx - w * 0.11, y0 + h * 0.17), (cx - w * 0.02, y0 + h * 0.27), (cx - w * 0.30, y0 + h * 0.27)], mul(lit, 0.25), None, glow=g)
+            c.rect(cx - w * 0.25, y0 + h * 0.27, cx - w * 0.07, y0 + h * 0.295, lit, None, glow=lit + (255,))
         elif inside == "plant" and lit is not None:
             g = mul(lit, 0.26) + (235,)
-            px = cx + w * 0.18
-            c.poly([(px - 3.4 * u, y1 - 5.6 * u), (px + 3.4 * u, y1 - 5.6 * u), (px + 3.4 * u, y1 - 4.4 * u), (px + 2.3 * u, y1), (px - 2.3 * u, y1), (px - 3.4 * u, y1 - 4.4 * u)], mul(lit, 0.25), None, glow=g)
-            # a round, clipped shrub on a short stem: thin leaves fanning out of the pot read as a hand pressed on the glass (BG-154)
-            c.rect(px - 0.5 * u, y1 - 8.0 * u, px + 0.5 * u, y1 - 5.4 * u, mul(lit, 0.22), None, glow=g)
-            for dx, dy, r in ((-2.6, 9.4, 2.5), (2.5, 9.0, 2.4), (0.0, 10.6, 3.0), (-1.3, 12.8, 2.3), (1.5, 12.6, 2.2)):
-                c.ellipse(px + dx * u, y1 - dy * u, r * u, r * 0.9 * u, mul(lit, 0.22), None, glow=g)
+            c.rect(x0 + w * 0.28, y1 - 3.0 * u, x1 - w * 0.28, y1, mul(lit, 0.25), None, glow=g)  # a long low box of clipped greens along the sill
+            for i in range(6):
+                c.ellipse(x0 + w * (0.31 + 0.076 * i), y1 - (3.4 + 0.5 * (i % 2)) * u, 1.7 * u, 1.3 * u, mul(lit, 0.22), None, glow=g)
         for side in (-1, 1):  # curtains drawn back, three folds each
             ex = x0 if side < 0 else x1
             wide = w * (0.24 if lit is not None else 0.34)
