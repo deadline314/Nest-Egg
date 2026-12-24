@@ -857,7 +857,7 @@ func _test_play_all_steps() -> void:
 ## 旁白是內文字級，放在指定的框裡，只在標點後換行；前一個章名的像素大字不會留在它身上（ST-89）。
 func _test_narration_is_read_not_shouted() -> void:
 	_finished_ids.clear()
-	var box := [44, 214, 240]
+	var box := [44, 214, 200]   # 比整句窄，才會換行
 	var player := _play(&"test_narration", {"steps": [
 		{"do": "title", "text": "章名", "sub": "", "time": 0.05},
 		{"do": "narrate", "lines": ["沉港市的下層港區，雨沒有停過，水位每晚都在漲。"], "time": 30.0, "at": box},
