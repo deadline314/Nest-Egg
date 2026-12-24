@@ -41,18 +41,17 @@ def _p01():
     steps = [
         {"do": "scene", "id": "rainy_harbor", "pos": [320, 330], "fade": 1.0},
         # 一次一句，放在左邊的海面上，不壓到當舖的招牌（ST-89）
-        legacy.narrate(["沉港市的下層港區，雨沒有停過，水位每晚都在漲。"], 2.0, at=NARRATION_BOX),
-        legacy.narrate(["在這座城市，人死了還可以再來一次。"], 2.2, at=NARRATION_BOX),
+        legacy.narrate(["沉港市的下層港區，雨沒有停過，水位每晚都在漲。"], 1.3, at=NARRATION_BOX),
+        legacy.narrate(["在這座城市，人死了還可以再來一次。"], 1.5, at=NARRATION_BOX),
         # 標題移到左邊的水面與霧上方，不壓到右邊當舖的牆與掛燈（BG-116）
-        legacy.title("序章　雨裡的燈", "巢蛋當舖", 1.8, x=-140.0),
+        legacy.title("序章　雨裡的燈", "巢蛋當舖", 1.5, x=-140.0),
         # 21:9 遮幅（ST-22）：腳底在對話框頂（y≈232）之上、頭頂在上黑邊（y≈43）之下，人在畫面上約 3 倍。
         # 演員用這個舞台量過的縮放、鏡頭拉遠到 0.88（ST-10）：人在畫面上一樣大，但櫃台回到約 0.65 個身高；
         # 直接把人縮到 2.9 的話櫃台會高到胸口以上。
         # 走位照 CH01_STAGING_REQUESTS.md（NE-500，shop_staging.prologue_shop）：老K在櫃台後擦手、凜進門甩雨、掏本子寫數字、「保單」之後老K停手。
         *shop_staging.prologue_shop(say, legacy.wait, legacy.fade),
     ]
-    # 44 秒：旁白一次一句、存錢本近景停一下，各多一秒多（ST-89、ST-94）
-    return {"mode": "animated", "pose_policy": "supported", "budget": 44.0, "steps": legacy.spaced(steps)}
+    return {"mode": "animated", "pose_policy": "supported", "budget": 40.0, "steps": legacy.spaced(steps)}
 
 
 def build():

@@ -861,14 +861,12 @@ func _test_narration_is_read_not_shouted() -> void:
 	var player := _play(&"test_narration", {"steps": [
 		{"do": "title", "text": "章名", "sub": "", "time": 0.05},
 		{"do": "narrate", "lines": ["沉港市的下層港區，雨沒有停過，水位每晚都在漲。"], "time": 30.0, "at": box},
-	]}, 1.0)
+	]}, 10.0)
 	var label: Label = player._narration
-	var waited := 0
-	while label.visible_ratio < 1.0 or label.text.is_empty():
-		await frames(5)
-		waited += 5
-		if waited > 1200:
+	for i in 200:   # 等字打完；停留 3 秒，最多等 2 秒
+		if label.visible_ratio >= 1.0 and not label.text.is_empty():
 			break
+		await runner.get_tree().create_timer(0.01).timeout
 	check(label.get_theme_font_size(&"font_size") == UiKit.scaled_size(UiKit.FS_BODY) and label.get_theme_font(&"font") == UiStyle.strong_font(), "旁白是內文字級與內文字體")
 	check(Rect2(box[0], box[1], box[2], 100).encloses(label.get_global_rect().intersection(Rect2(0, 0, 640, box[1] + 60))), "旁白在指定的框裡 %s" % label.get_global_rect())
 	var starts := PackedStringArray()

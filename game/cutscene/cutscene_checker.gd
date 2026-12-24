@@ -758,7 +758,7 @@ static func _check_step(where: String, kind: String, step: Dictionary, defined: 
 			if typeof(lines) != TYPE_ARRAY or (lines as Array).is_empty() or (lines as Array).size() > 3:
 				problems.append("%s 的旁白要有 1 到 3 行" % where)
 			if step.has("at") and not _is_text_box(step["at"]):
-				problems.append("%s 的 at 要是畫面內的 [左緣, 上緣, 最寬]" % where)
+				problems.append("%s 的 at 要填三個落在畫面內的數字（左上角位置與最大寬度）" % where)
 	return problems
 
 
