@@ -230,7 +230,7 @@ func is_showing() -> bool:
 	return _layout_allowed and layout_requested()
 
 
-## 不再需要、正在淡出（下一句等它收完才出來，排位置時也不必讓它）。
+## 不再需要、正在淡出（下一句等它收完才出來，淡完之前它還占著位置）。
 func is_leaving() -> bool:
 	return not _wanted and _alpha > 0.0 and visible and can_process()
 

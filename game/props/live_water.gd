@@ -14,8 +14,11 @@ const SHOCK_HEIGHT := 7.0
 const SHOCK_EVERY := 0.5
 const WATER_COLOR := Color(0.32, 0.5, 0.62, 0.7)
 const LIVE_COLOR := Color(0.55, 0.9, 1.0)
-## 大片的水面看得進去多深。
+## 大片的水面看得進去多深；離水邊多近開始變薄變淡（往兩側攤開，不是一刀切齊）。
 const DEPTH := 8.0
+const SHORE := 26.0
+## 水面沿著寬度切成幾段。
+const STEPS := 24
 
 var state: State = State.CALM
 var width := 0.0
@@ -34,12 +37,16 @@ var _time := 0.0
 var _edge := PackedVector2Array()
 var _fill := PackedVector2Array()
 var _shade := PackedColorArray()
+var _faces := PackedInt32Array()
 var _ripple := PackedVector2Array()
+var _rim := PackedColorArray()
+var _ripple_shade := PackedColorArray()
 
 
 ## spares：回傳 true 的受擊框不受傷（例如穿絕緣靴的人）。
 func setup(p_width: float, damage: int, source: StringName, spares := Callable()) -> void:
 	_ripple.resize(9)
+	_ripple_shade.resize(9)
 	width = p_width
 	hit_players = _make_shock(Combat.Team.ENEMY, damage, source, spares)
 	hit_enemies = _make_shock(Combat.Team.PLAYER, damage, source, spares)
@@ -141,12 +148,17 @@ func _draw() -> void:
 
 ## 積在凹處的一片水：地面那條亮邊在這裡斷開，換成一條水線，下面看得進去一點，有慢慢漂的倒影；快通電時兩端的水線先抖。
 func _draw_open_surface(half: float, water: Color) -> void:
-	const STEPS := 24
 	var live := state == State.LIVE
+	var shore := SHORE if state == State.CALM else SHORE * 0.25   # 會電人的時候，水邊要看得準
 	var calm_flashes := Settings.get_reduce_flashes()
 	_edge.resize(STEPS + 1)
 	_fill.resize((STEPS + 1) * 2)
 	_shade.resize((STEPS + 1) * 2)
+	_rim.resize(STEPS + 1)
+	if _faces.is_empty():   # 上下兩排點逐格接成三角形；交給引擎自己切會切出長條，兩側淡出就歪一邊
+		for i in STEPS:
+			_faces.append_array([i, i + 1, STEPS + 1 + i, i + 1, STEPS + 2 + i, STEPS + 1 + i])
+	var rim := Color(0.74, 0.92, 1.0, 0.75 if state == State.CALM and unrest <= 0.0 else 0.95)
 	var top := Color(water, 0.95).darkened(0.0 if live else 0.25)
 	for i in STEPS + 1:
 		var x := lerpf(-half, half, float(i) / STEPS)
@@ -156,16 +168,19 @@ func _draw_open_surface(half: float, water: Color) -> void:
 			shiver = sin(_time * 46.0 + x * 0.9) * (0.3 if calm_flashes else 0.9)
 		_edge[i] = Vector2(x, -0.6 - absf(shiver))
 		_fill[i] = _edge[i]
-		_shade[i] = top
-		# 底下的弧：中間深、兩端淺，越往下越看不清。
-		_fill[(STEPS + 1) * 2 - 1 - i] = Vector2(x, 0.6 + DEPTH * (0.8 if square_ends else sqrt(maxf(0.0, 1.0 - pow(x / half, 2.0)))))
-		_shade[(STEPS + 1) * 2 - 1 - i] = Color(top.darkened(0.45), 0.35)
-	draw_polygon(_fill, _shade)
+		var thin := 1.0 if square_ends else smoothstep(0.0, minf(shore, half), from_end)
+		_shade[i] = Color(top, top.a * thin)
+		# 底下：中間深、往兩側攤薄，越往下越看不清。
+		_fill[STEPS + 1 + i] = Vector2(x, 0.6 + DEPTH * (0.8 if square_ends else thin))
+		_shade[STEPS + 1 + i] = Color(top.darkened(0.45), 0.35 * thin)
+		_rim[i] = Color(rim, rim.a * thin)
+	RenderingServer.canvas_item_add_triangle_array(get_canvas_item(), _faces, _fill, _shade)
 	for row in 3:
 		var y := 2.4 + row * 2.3
 		var reach := half * (0.82 - row * 0.2)
 		var drift := sin(_time * 0.8 + row * 1.9) * 5.0
 		for i in 9:
 			_ripple[i] = Vector2(drift + lerpf(-reach, reach, i / 8.0), y + sin(_time * 1.6 + i * 1.3 + row * 2.0) * 0.25)   # 幾乎是平的一線：起伏大了會像畫在地面側邊的波浪符號
-		draw_polyline(_ripple, Color(0.7, 0.88, 1.0, (0.42 if live else 0.26) - row * 0.07), 0.8)
-	draw_polyline(_edge, Color(0.74, 0.92, 1.0, 0.75 if state == State.CALM and unrest <= 0.0 else 0.95), 1.0)
+			_ripple_shade[i] = Color(0.7, 0.88, 1.0, ((0.42 if live else 0.26) - row * 0.07) * (1.0 - pow(absf(i - 4) / 4.0, 2.0)))
+		draw_polyline_colors(_ripple, _ripple_shade, 0.8)
+	draw_polyline_colors(_edge, _rim, 1.0)

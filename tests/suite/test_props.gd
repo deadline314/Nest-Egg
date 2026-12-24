@@ -2382,6 +2382,16 @@ func _test_doors() -> void:
 		var entry: Variant = family_exit.legend[key]
 		if entry is PortalData and (entry as PortalData).id == &"office_family":
 			family_look = (entry as PortalData).look
+	check(Level.exit_heading(3, 124) == -1 and Level.exit_heading(120, 124) == 1 and Level.exit_heading(34, 208) == 0, "a street exit sign points to the side it leaves by, or inwards when it is far from both sides")
+	var road := PortalData.new()
+	road.id = &"bg148_road"
+	road.style = "road"
+	var street := Portal.new()
+	street.configure(road, Vector2i(10, 10))
+	street.heading = -1
+	level.add_child(street)
+	check(street._art != null and street._art.flip_h and street._art.texture == FixtureArt.texture(&"exit_sign_side"), "a street exit has a real sign that points left")
+	street.queue_free()
 	check(family_look == &"iron_gate", "the ledger office's family exit is the S13 stage's chained iron gate (%s)" % family_look)
 	var doors := {}
 	for state: StringName in [Portal.STATE_OPEN, Portal.STATE_LOCKED, Portal.STATE_STORY]:

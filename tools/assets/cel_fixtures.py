@@ -117,6 +117,45 @@ def ladder():
     return s
 
 
+# 路牌箭頭（世界像素）：side 指右，由遊戲左右翻；ahead 指上（往裡面走的巷子）。
+EXIT_ARROWS = {
+    "side": [(3.2, 6.0), (9.0, 6.0), (9.0, 3.6), (14.2, 7.5), (9.0, 11.4), (9.0, 9.0), (3.2, 9.0)],
+    "ahead": [(7.2, 12.0), (7.2, 7.6), (4.4, 7.6), (8.5, 2.8), (12.6, 7.6), (9.8, 7.6), (9.8, 12.0)],
+}
+EXIT_PAINT = (214, 206, 168, 255)
+EXIT_PAINT_WORN = (150, 142, 112, 255)
+
+
+def exit_sign(way, paint_only=False):
+    """街口的小路牌：矮鐵桿上一塊舊鐵牌，反光漆箭頭磨掉一部分。paint_only 只留箭頭（反光漆在暗處的一點亮度）。"""
+    s = Sheet(17, 30)
+    if not paint_only:
+        s.polygon([(5.0, 30), (6.2, 28.2), (10.8, 28.2), (12.0, 30)], INK)       # 水泥座
+        s.polygon([(5.7, 30), (6.6, 28.7), (10.4, 28.7), (11.3, 30)], BRICK)
+        s.rect(7.5, 12, 9.5, 28.6, INK)                                           # 鐵桿
+        s.rect(7.9, 12, 9.1, 28.6, STEEL)
+        s.rect(7.9, 12, 8.3, 28.6, STEEL_LIGHT)
+        s.polygon([(1.6, 0.6), (15.7, 0.9), (16.6, 1.8), (16.3, 13.2), (15.4, 14.1), (11.6, 13.9), (10.6, 13.1), (1.3, 13.6), (0.4, 12.7), (0.7, 1.4)], INK)   # 牌子：右下角折過
+        s.polygon([(1.9, 1.1), (15.5, 1.4), (16.1, 2.0), (15.8, 12.9), (15.2, 13.6), (11.8, 13.4), (10.8, 12.6), (1.5, 13.1), (0.9, 12.5), (1.2, 1.7)], STEEL_DARK)
+        s.polygon([(1.9, 1.1), (15.5, 1.4), (15.6, 1.9), (1.8, 1.6)], STEEL_LIGHT)
+        s.polygon([(11.8, 13.4), (10.8, 12.6), (15.8, 11.4), (15.8, 12.9), (15.2, 13.6)], STEEL)   # 折起來的角受光
+        for points in ([(1.1, 10.4), (1.9, 11.2), (2.6, 12.0), (4.6, 12.5), (4.2, 12.9), (1.4, 12.9)], [(15.9, 2.0), (14.9, 2.3), (15.2, 3.1), (15.5, 4.6), (15.9, 4.4)]):   # 鏽
+            s.polygon(points, (92, 62, 48, 255))
+        s.rivet(8.5, 2.2)
+    arrow = Sheet(17, 30)
+    arrow.polygon(EXIT_ARROWS[way], EXIT_PAINT)
+    # 磨掉的地方：露出底下的鐵；邊上一塊磨薄的還剩淡淡一層。
+    for points in ([(4.8, 5.8), (5.7, 5.8), (5.1, 6.8)], [(10.0, 9.4), (12.0, 8.4), (10.6, 11.0)], [(6.6, 8.2), (8.0, 7.4), (8.4, 9.2), (7.2, 9.4)],
+                   [(3.0, 7.8), (4.2, 8.2), (3.8, 9.2), (3.0, 9.2)], [(8.2, 10.6), (10.0, 11.2), (9.9, 12.2), (8.6, 12.2)], [(11.2, 5.2), (11.9, 5.7), (11.0, 6.3)]):
+        arrow.polygon(points, CLEAR)
+    thin = Image.new("L", arrow.image.size, 0)
+    ImageDraw.Draw(thin).polygon([(round(x * SCALE), round(y * SCALE)) for x, y in ((9.2, 7.6), (14.4, 7.6), (9.2, 12.0), (3.0, 12.0), (3.0, 8.4))], fill=255)
+    inside = Image.composite(arrow.image.getchannel("A"), Image.new("L", thin.size, 0), thin)
+    arrow.image.paste(Image.new("RGBA", thin.size, EXIT_PAINT_WORN), (0, 0), inside)
+    s.image.alpha_composite(arrow.image)
+    return s
+
+
 def switch_box(on):
     """地面的開關箱：箱體、拉桿（開在左、關在右，和遊戲原本的方向一致）、接進地面的管線。指示燈的位置在箱體正面中央。"""
     s = Sheet(20, 20)
@@ -281,6 +320,10 @@ def power_switch(on):
 FIXTURES = {
     "door_steel": door,
     "ladder_segment": ladder,
+    "exit_sign_side": lambda: exit_sign("side"),
+    "exit_sign_side_paint": lambda: exit_sign("side", True),
+    "exit_sign_ahead": lambda: exit_sign("ahead"),
+    "exit_sign_ahead_paint": lambda: exit_sign("ahead", True),
     "switch_box_off": lambda: switch_box(False),
     "switch_box_on": lambda: switch_box(True),
     "breakable_wall": breakable_wall,

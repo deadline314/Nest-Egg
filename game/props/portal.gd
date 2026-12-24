@@ -11,6 +11,9 @@ signal used(portal: Portal)
 ## 門板開始打開（true）或關上（false）。
 signal door_moved(opening: bool)
 
+## 街口路牌的大小（世界像素），和反光漆在暗處留多少亮度。
+const EXIT_SIGN_SIZE := Vector2(17.0, 30.0)
+const EXIT_PAINT_GLOW := 0.3
 const LOCAL_REPLAY_GROUP := &"local_replay_active"
 const PROMPT_LOCKED_RADIUS := 56.0
 const LOCKED_TOAST_COOLDOWN := 1.2
@@ -53,6 +56,8 @@ var _player_in_range := false
 var _shut := false
 ## false＝剛從這裡出現，玩家離開前不觸發。
 var _armed := true
+## 街口路牌的箭頭指哪裡：-1 左、1 右、0 往裡面走（離地圖兩側都遠的巷子）。由關卡依位置決定。
+var heading := 0
 var _time := 0.0
 var _toast_left := 0.0
 var _rattle_left := 0.0
@@ -131,9 +136,12 @@ func _ready() -> void:
 		_art = FixtureArt.attach(self, &"ladder_segment", frame_top_left, Vector2(data.width, data.height), true)
 	elif data.style == "door":
 		_build_door(frame_top_left)
-	elif data.style != "road" and data.style != "hidden":
+	elif data.style == "road":
+		_build_exit_sign()
+	elif data.style != "hidden":
 		_art = FixtureArt.attach(self, &"door_steel", frame_top_left, Vector2(data.width, data.height))
-	_art_origin = frame_top_left
+	if data.style != "road":
+		_art_origin = frame_top_left
 	if data.style != "road" and data.style != "hidden":
 		var radius := 70.0
 		var energy := 0.5
@@ -146,6 +154,21 @@ func _ready() -> void:
 		var light := LightKit.create_point_light(_accent(), radius, energy, false)
 		light.position = at
 		add_child(light)
+
+
+## 街口沒有門框，立一塊小路牌（BG-148）：箭頭指向離開的方向。反光漆在暗處留一點亮度，被槍燈照到才真的亮。
+func _build_exit_sign() -> void:
+	var id := &"exit_sign_ahead" if heading == 0 else &"exit_sign_side"
+	var top_left := Vector2(-EXIT_SIGN_SIZE.x * 0.5, -EXIT_SIGN_SIZE.y)
+	_art = FixtureArt.attach(self, id, top_left, EXIT_SIGN_SIZE)
+	_art_origin = top_left
+	var paint := FixtureArt.attach(self, StringName(String(id) + "_paint"), top_left, EXIT_SIGN_SIZE)
+	if _art != null:
+		_art.flip_h = heading < 0
+	if paint != null:
+		paint.flip_h = heading < 0
+		paint.modulate.a = EXIT_PAINT_GLOW
+		LightKit.mark_emissive(paint)
 
 
 ## 玩家從這個出入口出現：離開一次之前不觸發。
@@ -502,12 +525,7 @@ func _draw() -> void:
 		"hidden":
 			pass  # 門就是擺設本身，只留互動範圍與提示
 		"road":
-			# 街口：地面上兩個淡淡的箭頭，沒有門框。
-			var pulse := 0.5 + 0.5 * sin(_time * 3.0)
-			var color := Color(UiStyle.color(&"accent"), 0.25 + 0.2 * pulse)
-			for i in 2:
-				var x := -4.0 + float(i) * 8.0
-				draw_polyline(PackedVector2Array([Vector2(x, -10.0), Vector2(x + 4.0, -6.0), Vector2(x, -2.0)]), color, 1.2)
+			pass  # 街口只有一塊小路牌（子節點）
 		_:
 			if not _look.is_empty():
 				_draw_door_state(shake)

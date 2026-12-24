@@ -25,6 +25,7 @@ func _run_all() -> void:
 	await _test_motion_safety()
 	await _test_nodes()
 	await _test_one_leaves_before_next()
+	await _test_leaving_keeps_its_place()
 	await _test_npc_obstacle()
 	await _test_aim_obstacle()
 	await _test_modal_suppression()
@@ -455,6 +456,32 @@ func _test_one_leaves_before_next() -> void:
 	check(first.display_alpha() >= 1.0, "a prompt that stopped processing does not hold back the next one")
 	stage.queue_free()
 	await frames(2)
+
+
+## 兩個同時展開、已經錯開的提示：其中一個淡出時，另一個不能提早滑回去疊在還看得到的字上（倉庫的日誌說明與拉桿）。
+func _test_leaving_keeps_its_place() -> void:
+	var stage := Node2D.new()
+	runner.add_child(stage)
+	stage.position.y = 180.0   # 離開畫面邊緣：靠邊的提示本來就會被推回畫面內
+	var note := _spawn_prompt(stage, 300.0, "水閘管理員留下的日誌")
+	var lever := _spawn_prompt(stage, 306.0, "拉動鐵門旁的拉桿")
+	await frames(40)
+	var apart := note.display_alpha() >= 1.0 and lever.display_alpha() >= 1.0 and not _shown_rect(note).intersects(_shown_rect(lever))
+	note.reach_check = func() -> bool: return false
+	var worst := 0.0
+	for i in 40:
+		await frames(1)
+		if note.display_alpha() > 0.0:
+			worst = maxf(worst, _shown_rect(note).intersection(_shown_rect(lever)).get_area())
+	check(apart and worst <= 0.0, "a prompt does not slide over one that is still fading out (overlap %.1f)" % worst)
+	await frames(60)
+	check(note.display_alpha() <= 0.0 and lever._nudge.length() < 1.0, "it goes back to its own place once the other one is gone (alpha %.2f, moved %.1f)" % [note.display_alpha(), lever._nudge.length()])
+	stage.queue_free()
+	await frames(2)
+
+
+func _shown_rect(prompt: WorldPrompt) -> Rect2:
+	return Rect2(prompt.base_rect().position + prompt._nudge, prompt.base_rect().size)
 
 
 ## 人物登記為障礙：旁邊物件的提示不蓋住人物，自己的提示用「按互動鍵有效」的範圍顯示。

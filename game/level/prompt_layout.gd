@@ -146,6 +146,10 @@ static func update() -> void:
 	for prompt in _active:
 		_rects.append(prompt.base_rect())
 	_collect_obstacles()
+	# 正在淡出的提示淡完之前還占著位置：旁邊的提示不能提早滑回去疊在它上面。
+	for prompt in _prompts:
+		if is_instance_valid(prompt) and prompt.is_leaving():
+			_obstacle_rects.append(Rect2(prompt.base_rect().position + prompt._nudge, prompt.base_rect().size))
 	# 先把靠在畫面邊外的提示推回畫面內，再錯開：錯開的結果才不會又被推回去疊在一起。
 	_keep_on_screen(_active[0].get_viewport())
 	var viewport := _active[0].get_viewport()
