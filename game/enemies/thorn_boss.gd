@@ -833,7 +833,7 @@ func _plug_in() -> void:
 	cable.run_pulse()
 	_power.supply = 1.8
 	Fx.sparks(_box_at, ThornCable.LIVE_COLOR, 8, 170.0, 0.35)
-	Sfx.play(&"zap", 0.0)
+	Sfx.play(&"arc_discharge", 0.0, 0.03, 2)
 	water.surge(_box_at.x)
 	if is_part_broken(&"gloves"):
 		_electrocuted()
@@ -912,8 +912,7 @@ func _on_part_broken(id: StringName) -> void:
 	match id:
 		&"mast":
 			Fx.shards(mast_tip(), Color(0.55, 0.36, 0.24), 6, 180.0, 1.1, 6.0)
-			Sfx.play(&"parry", 3.0, 0.0, 2, 0.6)
-			Sfx.play(&"land_metal", 0.0, 0.0, 1, 0.7)
+			Sfx.play(&"walkway_fall", 0.0, 0.0, 2)
 			_climbing = false
 			if finish_phase(&"mast_broken", false):
 				water.flood()
@@ -1580,7 +1579,7 @@ func _wince(info: DamageInfo) -> void:
 	Fx.sparks(at, ThornStorm.BOLT_COLOR, 7, 190.0, 0.32, Vector2(-facing, -0.5).normalized(), 1.0)
 	Fx.smoke(at, 1, 4.0, 0.7, 12.0)
 	Fx.flash_light(at, ThornStorm.BOLT_COLOR, 60.0, 0.5, 0.16)
-	Sfx.play(&"zap", -9.0, 0.12, 0, 1.3)
+	Sfx.play(&"short_circuit", -12.0, 0.12)
 
 
 ## 落地：鑰匙一聲、腳邊幾滴水、停一拍才邁步。

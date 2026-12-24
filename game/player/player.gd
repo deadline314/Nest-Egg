@@ -1363,6 +1363,12 @@ func _guard(info: DamageInfo) -> Hurtbox.Guard:
 	return Hurtbox.Guard.BLOCK
 
 
+## 格擋聲跟著手上的東西走：近戰武器用自己的（音量已調在音效庫），其他用臂盾的聲音與音量。
+func _play_guard_sound(kind: String, shield: StringName, shield_db: float, jitter: float) -> void:
+	var sound := MeleeData.set_of(loadout.active_weapon()).guard_sound(kind, shield) if holds_melee_weapon() else shield
+	Sfx.play(sound, shield_db if sound == shield else 0.0, jitter)
+
+
 func _on_parry(info: DamageInfo, at: Vector2, approach := Vector2.ZERO) -> void:
 	# 接觸攻擊無法反彈，改為讓攻擊者暈眩（例如盾衛犬的衝撞）。
 	if not info.is_projectile:
@@ -1374,7 +1380,7 @@ func _on_parry(info: DamageInfo, at: Vector2, approach := Vector2.ZERO) -> void:
 	Fx.impact(at, aim_dir, Palette.CYAN, 14)
 	PlayerFx.parry(at, aim_dir)
 	Fx.flash_light(at, Palette.CYAN, 110.0, 2.6, 0.25)
-	Sfx.play(&"parry", -2.0, 0.03)
+	_play_guard_sound("parry", &"parry", -2.0, 0.03)
 	_visual.notify_parry(at, approach)
 	InputBindings.vibrate(0.5, 0.35, 0.12)
 	EventBus.player_parried.emit(at)
@@ -1395,7 +1401,7 @@ func _on_block(info: DamageInfo, at: Vector2, approach := Vector2.ZERO) -> void:
 	Feel.play(&"player_block", {"dir": Vector2(-aim_dir.x, 0.0), "origin": at})
 	Fx.impact(at, aim_dir, Palette.WHITE, 6)
 	PlayerFx.block(at, -approach if approach.length_squared() > 0.0001 else info.origin - at)
-	Sfx.play(&"player_block", -4.0)
+	_play_guard_sound("block", &"player_block", -4.0, 0.06)
 	_visual.notify_block(at, approach)
 	InputBindings.vibrate(0.15, 0.3, 0.09)
 	_emit_guard()

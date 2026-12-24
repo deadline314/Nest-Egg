@@ -117,6 +117,9 @@
    "res://audio/sfx/cable_cut_03.ogg",
    "res://audio/sfx/enemy_shield_absorb_02.ogg",
    "res://audio/sfx/enemy_shield_absorb_03.ogg",
+   "res://audio/sfx/gate_scan_01.ogg",
+   "res://audio/sfx/gate_scan_02.ogg",
+   "res://audio/sfx/gate_scan_03.ogg",
    "res://audio/sfx/hit_laser_01.ogg",
    "res://audio/sfx/hit_laser_02.ogg",
    "res://audio/sfx/leg_break_01.ogg",
@@ -599,6 +602,29 @@
    "res://audio/sfx/melee_whip_swing_heavy_01.ogg"
   ]
  },
+ "fs_cc0-sword-ring": {
+  "title": "Freesound CC0：劍鳴與拔劍",
+  "author": "Freesound 使用者（逐檔作者見 hints.json）",
+  "license": "CC0-1.0",
+  "page": "https://freesound.org/search/?q=sword+ring&f=license%3A%22Creative+Commons+0%22",
+  "files_used": [
+   "175957_2542588-hq.mp3",
+   "320521_2906614-hq.mp3",
+   "577619_13023338-hq.mp3",
+   "581594_5487341-hq.mp3"
+  ],
+  "outputs": [
+   "res://audio/sfx/atropos_line_dark_01.ogg",
+   "res://audio/sfx/atropos_line_dark_02.ogg",
+   "res://audio/sfx/atropos_line_dark_03.ogg",
+   "res://audio/sfx/atropos_line_hit_01.ogg",
+   "res://audio/sfx/atropos_line_hit_02.ogg",
+   "res://audio/sfx/atropos_line_hit_03.ogg",
+   "res://audio/sfx/atropos_line_hit_04.ogg",
+   "res://audio/sfx/atropos_line_tighten_01.ogg",
+   "res://audio/sfx/atropos_line_tighten_02.ogg"
+  ]
+ },
  "fs_cc0-thunder": {
   "title": "Freesound CC0：雷聲",
   "author": "Freesound 使用者（逐檔作者見 hints.json）",
@@ -694,6 +720,7 @@
    "R20-23-Dial Telephone and listen to rings.mp3"
   ],
   "outputs": [
+   "res://audio/sfx/gate_call_01.ogg",
    "res://audio/sfx/phone_dial_01.ogg",
    "res://audio/sfx/phone_dial_02.ogg",
    "res://audio/sfx/phone_dial_03.ogg",
@@ -714,10 +741,19 @@
    "R09-01-Metal Door Slam.mp3"
   ],
   "outputs": [
+   "res://audio/sfx/atropos_line_hit_01.ogg",
+   "res://audio/sfx/atropos_line_hit_04.ogg",
    "res://audio/sfx/conveyor_reverse_03.ogg",
    "res://audio/sfx/crawl_land_01.ogg",
+   "res://audio/sfx/gate_bar_down_01.ogg",
+   "res://audio/sfx/gate_bar_up_03.ogg",
+   "res://audio/sfx/gate_clamp_shut_01.ogg",
+   "res://audio/sfx/gate_counterweight_01.ogg",
    "res://audio/sfx/leg_break_01.ogg",
    "res://audio/sfx/load_land_01.ogg",
+   "res://audio/sfx/melee_maul_block_01.ogg",
+   "res://audio/sfx/melee_maul_block_04.ogg",
+   "res://audio/sfx/melee_maul_parry_03.ogg",
    "res://audio/sfx/shutter_fall_01.ogg",
    "res://audio/sfx/shutter_slip_03.ogg",
    "res://audio/sfx/walkway_fall_03.ogg"
@@ -738,6 +774,10 @@
    "R24-08-Single Thumps or Whacks.mp3"
   ],
   "outputs": [
+   "res://audio/sfx/atropos_nail_set_01.ogg",
+   "res://audio/sfx/atropos_nail_set_02.ogg",
+   "res://audio/sfx/atropos_nail_set_03.ogg",
+   "res://audio/sfx/atropos_nail_set_04.ogg",
    "res://audio/sfx/block_01.ogg",
    "res://audio/sfx/block_02.ogg",
    "res://audio/sfx/block_03.ogg",
@@ -840,6 +880,10 @@
    "res://audio/sfx/mat_generic_04.ogg",
    "res://audio/sfx/mat_generic_05.ogg",
    "res://audio/sfx/mat_generic_06.ogg",
+   "res://audio/sfx/melee_blade_block_01.ogg",
+   "res://audio/sfx/melee_blade_block_02.ogg",
+   "res://audio/sfx/melee_blade_block_03.ogg",
+   "res://audio/sfx/melee_blade_block_04.ogg",
    "res://audio/sfx/melee_blade_hit_01.ogg",
    "res://audio/sfx/melee_blade_hit_02.ogg",
    "res://audio/sfx/melee_blade_hit_03.ogg",
@@ -850,6 +894,15 @@
    "res://audio/sfx/melee_blade_hit_heavy_03.ogg",
    "res://audio/sfx/melee_blade_hit_heavy_04.ogg",
    "res://audio/sfx/melee_blade_hit_heavy_05.ogg",
+   "res://audio/sfx/melee_blade_parry_01.ogg",
+   "res://audio/sfx/melee_blade_parry_02.ogg",
+   "res://audio/sfx/melee_blade_parry_03.ogg",
+   "res://audio/sfx/melee_blade_parry_04.ogg",
+   "res://audio/sfx/melee_dagger_block_01.ogg",
+   "res://audio/sfx/melee_dagger_block_02.ogg",
+   "res://audio/sfx/melee_dagger_block_03.ogg",
+   "res://audio/sfx/melee_dagger_block_04.ogg",
+   "res://audio/sfx/melee_dagger_block_05.ogg",
    "res://audio/sfx/melee_dagger_hit_01.ogg",
    "res://audio/sfx/melee_dagger_hit_02.ogg",
    "res://audio/sfx/melee_dagger_hit_03.ogg",
@@ -860,6 +913,10 @@
    "res://audio/sfx/melee_dagger_hit_heavy_03.ogg",
    "res://audio/sfx/melee_dagger_hit_heavy_04.ogg",
    "res://audio/sfx/melee_dagger_hit_heavy_05.ogg",
+   "res://audio/sfx/melee_glaive_block_01.ogg",
+   "res://audio/sfx/melee_glaive_block_02.ogg",
+   "res://audio/sfx/melee_glaive_block_03.ogg",
+   "res://audio/sfx/melee_glaive_block_04.ogg",
    "res://audio/sfx/melee_glaive_hit_01.ogg",
    "res://audio/sfx/melee_glaive_hit_02.ogg",
    "res://audio/sfx/melee_glaive_hit_03.ogg",
@@ -878,6 +935,10 @@
    "res://audio/sfx/melee_hit_heavy_02.ogg",
    "res://audio/sfx/melee_hit_heavy_03.ogg",
    "res://audio/sfx/melee_hit_heavy_04.ogg",
+   "res://audio/sfx/melee_maul_block_01.ogg",
+   "res://audio/sfx/melee_maul_block_02.ogg",
+   "res://audio/sfx/melee_maul_block_03.ogg",
+   "res://audio/sfx/melee_maul_block_04.ogg",
    "res://audio/sfx/melee_maul_hit_01.ogg",
    "res://audio/sfx/melee_maul_hit_02.ogg",
    "res://audio/sfx/melee_maul_hit_04.ogg",
@@ -886,11 +947,18 @@
    "res://audio/sfx/melee_maul_hit_heavy_03.ogg",
    "res://audio/sfx/melee_maul_hit_heavy_04.ogg",
    "res://audio/sfx/melee_maul_hit_heavy_05.ogg",
+   "res://audio/sfx/melee_maul_parry_01.ogg",
+   "res://audio/sfx/melee_maul_parry_02.ogg",
+   "res://audio/sfx/melee_maul_parry_03.ogg",
    "res://audio/sfx/melee_weight_01.ogg",
    "res://audio/sfx/melee_weight_02.ogg",
    "res://audio/sfx/melee_weight_03.ogg",
    "res://audio/sfx/melee_weight_04.ogg",
    "res://audio/sfx/melee_weight_05.ogg",
+   "res://audio/sfx/melee_whip_block_01.ogg",
+   "res://audio/sfx/melee_whip_block_02.ogg",
+   "res://audio/sfx/melee_whip_block_03.ogg",
+   "res://audio/sfx/melee_whip_block_04.ogg",
    "res://audio/sfx/melee_whip_hit_01.ogg",
    "res://audio/sfx/melee_whip_hit_02.ogg",
    "res://audio/sfx/melee_whip_hit_03.ogg",
@@ -901,6 +969,7 @@
    "res://audio/sfx/melee_whip_hit_heavy_03.ogg",
    "res://audio/sfx/melee_whip_hit_heavy_04.ogg",
    "res://audio/sfx/melee_whip_hit_heavy_05.ogg",
+   "res://audio/sfx/melee_whip_parry_04.ogg",
    "res://audio/sfx/player_block_01.ogg",
    "res://audio/sfx/player_block_02.ogg",
    "res://audio/sfx/player_block_03.ogg",
@@ -935,7 +1004,9 @@
   "page": "https://archive.org/details/Red_Library_Foley_Props_1",
   "files_used": [
    "R10-12-Heavy Leather and Wood Foley.mp3",
-   "R12-59-Saddle and Tack Foley.mp3"
+   "R12-59-Saddle and Tack Foley.mp3",
+   "R15-81-Metal Clanking Coins.flac",
+   "R16-38-Drawers Open Shut.mp3"
   ],
   "outputs": [
    "res://audio/sfx/kill_01.ogg",
@@ -964,7 +1035,20 @@
    "res://audio/sfx/player_hit_heavy_02.ogg",
    "res://audio/sfx/player_hit_heavy_03.ogg",
    "res://audio/sfx/player_hit_heavy_04.ogg",
-   "res://audio/sfx/player_hit_heavy_05.ogg"
+   "res://audio/sfx/player_hit_heavy_05.ogg",
+   "res://audio/sfx/yong_furniture_land_01.ogg",
+   "res://audio/sfx/yong_furniture_land_02.ogg",
+   "res://audio/sfx/yong_furniture_land_03.ogg",
+   "res://audio/sfx/yong_furniture_land_04.ogg",
+   "res://audio/sfx/yong_furniture_lift_01.ogg",
+   "res://audio/sfx/yong_furniture_lift_02.ogg",
+   "res://audio/sfx/yong_furniture_lift_03.ogg",
+   "res://audio/sfx/yong_furniture_shove_01.ogg",
+   "res://audio/sfx/yong_furniture_shove_02.ogg",
+   "res://audio/sfx/yong_furniture_shove_03.ogg",
+   "res://audio/sfx/yong_settle_01.ogg",
+   "res://audio/sfx/yong_settle_02.ogg",
+   "res://audio/sfx/yong_settle_03.ogg"
   ]
  },
  "ia_red-library-foley-props-2": {
@@ -1020,15 +1104,33 @@
   "page": "https://archive.org/details/Red_Library_Impacts",
   "files_used": [
    "R19-29-Banging, Open and Close Large Metal Door.mp3",
+   "R27-18-Axe Hits Wood Door.mp3",
+   "R28-55-Thumps on Large Hollow Wooden Surface.mp3",
    "R28-56-Sand Bags Dropped onto Wood Floor.mp3"
   ],
   "outputs": [
+   "res://audio/sfx/atropos_line_hit_02.ogg",
+   "res://audio/sfx/atropos_line_hit_03.ogg",
+   "res://audio/sfx/atropos_ruler_break_01.ogg",
+   "res://audio/sfx/atropos_ruler_break_02.ogg",
    "res://audio/sfx/conveyor_reverse_01.ogg",
    "res://audio/sfx/conveyor_reverse_02.ogg",
    "res://audio/sfx/crate_break_05.ogg",
    "res://audio/sfx/crawl_land_02.ogg",
    "res://audio/sfx/crawl_land_03.ogg",
    "res://audio/sfx/finisher_01.ogg",
+   "res://audio/sfx/gate_bar_down_02.ogg",
+   "res://audio/sfx/gate_bar_down_03.ogg",
+   "res://audio/sfx/gate_bar_up_01.ogg",
+   "res://audio/sfx/gate_bar_up_02.ogg",
+   "res://audio/sfx/gate_bolt_out_01.ogg",
+   "res://audio/sfx/gate_bolt_out_02.ogg",
+   "res://audio/sfx/gate_bolt_out_03.ogg",
+   "res://audio/sfx/gate_clamp_shut_02.ogg",
+   "res://audio/sfx/gate_clamp_shut_03.ogg",
+   "res://audio/sfx/gate_counterweight_02.ogg",
+   "res://audio/sfx/gate_counterweight_03.ogg",
+   "res://audio/sfx/gate_power_down_01.ogg",
    "res://audio/sfx/guard_break_04.ogg",
    "res://audio/sfx/leg_break_02.ogg",
    "res://audio/sfx/leg_break_03.ogg",
@@ -1037,8 +1139,12 @@
    "res://audio/sfx/melee_glaive_hit_05.ogg",
    "res://audio/sfx/melee_glaive_hit_heavy_04.ogg",
    "res://audio/sfx/melee_hit_heavy_05.ogg",
+   "res://audio/sfx/melee_maul_block_02.ogg",
+   "res://audio/sfx/melee_maul_block_03.ogg",
    "res://audio/sfx/melee_maul_hit_03.ogg",
    "res://audio/sfx/melee_maul_hit_heavy_02.ogg",
+   "res://audio/sfx/melee_maul_parry_01.ogg",
+   "res://audio/sfx/melee_maul_parry_02.ogg",
    "res://audio/sfx/melee_weight_05.ogg",
    "res://audio/sfx/player_hit_05.ogg",
    "res://audio/sfx/player_hit_heavy_03.ogg",
@@ -1047,7 +1153,19 @@
    "res://audio/sfx/shutter_slip_01.ogg",
    "res://audio/sfx/shutter_slip_02.ogg",
    "res://audio/sfx/walkway_fall_01.ogg",
-   "res://audio/sfx/walkway_fall_02.ogg"
+   "res://audio/sfx/walkway_fall_02.ogg",
+   "res://audio/sfx/yong_baton_stuck_01.ogg",
+   "res://audio/sfx/yong_baton_stuck_02.ogg",
+   "res://audio/sfx/yong_baton_stuck_03.ogg",
+   "res://audio/sfx/yong_ledger_scatter_01.ogg",
+   "res://audio/sfx/yong_ledger_scatter_02.ogg",
+   "res://audio/sfx/yong_ledger_scatter_03.ogg",
+   "res://audio/sfx/yong_ledger_slam_01.ogg",
+   "res://audio/sfx/yong_ledger_slam_02.ogg",
+   "res://audio/sfx/yong_ledger_slam_03.ogg",
+   "res://audio/sfx/yong_settle_01.ogg",
+   "res://audio/sfx/yong_settle_02.ogg",
+   "res://audio/sfx/yong_settle_03.ogg"
   ]
  },
  "ia_red-library-machines-1": {
@@ -1065,6 +1183,13 @@
    "res://audio/sfx/conveyor_reverse_01.ogg",
    "res://audio/sfx/conveyor_reverse_02.ogg",
    "res://audio/sfx/conveyor_reverse_03.ogg",
+   "res://audio/sfx/gate_bar_up_01.ogg",
+   "res://audio/sfx/gate_bar_up_02.ogg",
+   "res://audio/sfx/gate_bar_up_03.ogg",
+   "res://audio/sfx/gate_power_down_01.ogg",
+   "res://audio/sfx/gate_scan_aim_01.ogg",
+   "res://audio/sfx/gate_scan_aim_02.ogg",
+   "res://audio/sfx/gate_scan_aim_03.ogg",
    "res://audio/sfx/prop_loop_conveyor_01.ogg"
   ]
  },
@@ -1089,6 +1214,9 @@
    "res://audio/sfx/hit_rail_05.ogg",
    "res://audio/sfx/mat_energy_03.ogg",
    "res://audio/sfx/mat_energy_05.ogg",
+   "res://audio/sfx/melee_blade_block_03.ogg",
+   "res://audio/sfx/melee_blade_parry_02.ogg",
+   "res://audio/sfx/melee_blade_parry_04.ogg",
    "res://audio/sfx/pipe_burst_01.ogg",
    "res://audio/sfx/pipe_burst_02.ogg",
    "res://audio/sfx/pipe_burst_03.ogg",
@@ -1107,9 +1235,17 @@
    "R21-43-Whip Cracks.mp3"
   ],
   "outputs": [
+   "res://audio/sfx/atropos_line_release_01.ogg",
+   "res://audio/sfx/atropos_line_release_02.ogg",
+   "res://audio/sfx/atropos_line_release_03.ogg",
+   "res://audio/sfx/atropos_line_release_04.ogg",
    "res://audio/sfx/cable_cut_01.ogg",
    "res://audio/sfx/cable_cut_02.ogg",
    "res://audio/sfx/cable_cut_03.ogg",
+   "res://audio/sfx/melee_whip_block_01.ogg",
+   "res://audio/sfx/melee_whip_block_02.ogg",
+   "res://audio/sfx/melee_whip_block_03.ogg",
+   "res://audio/sfx/melee_whip_block_04.ogg",
    "res://audio/sfx/melee_whip_hit_01.ogg",
    "res://audio/sfx/melee_whip_hit_02.ogg",
    "res://audio/sfx/melee_whip_hit_03.ogg",
@@ -1117,7 +1253,11 @@
    "res://audio/sfx/melee_whip_hit_heavy_01.ogg",
    "res://audio/sfx/melee_whip_hit_heavy_02.ogg",
    "res://audio/sfx/melee_whip_hit_heavy_03.ogg",
-   "res://audio/sfx/melee_whip_hit_heavy_05.ogg"
+   "res://audio/sfx/melee_whip_hit_heavy_05.ogg",
+   "res://audio/sfx/melee_whip_parry_01.ogg",
+   "res://audio/sfx/melee_whip_parry_02.ogg",
+   "res://audio/sfx/melee_whip_parry_03.ogg",
+   "res://audio/sfx/melee_whip_parry_04.ogg"
   ]
  },
  "ia_red-library-weapons-swords": {
@@ -1131,6 +1271,30 @@
    "R27-03-Large Sword Rings.mp3"
   ],
   "outputs": [
+   "res://audio/sfx/melee_blade_block_01.ogg",
+   "res://audio/sfx/melee_blade_block_02.ogg",
+   "res://audio/sfx/melee_blade_block_03.ogg",
+   "res://audio/sfx/melee_blade_block_04.ogg",
+   "res://audio/sfx/melee_blade_parry_01.ogg",
+   "res://audio/sfx/melee_blade_parry_02.ogg",
+   "res://audio/sfx/melee_blade_parry_03.ogg",
+   "res://audio/sfx/melee_blade_parry_04.ogg",
+   "res://audio/sfx/melee_dagger_parry_01.ogg",
+   "res://audio/sfx/melee_dagger_parry_02.ogg",
+   "res://audio/sfx/melee_dagger_parry_03.ogg",
+   "res://audio/sfx/melee_dagger_parry_04.ogg",
+   "res://audio/sfx/melee_dagger_parry_05.ogg",
+   "res://audio/sfx/melee_glaive_parry_01.ogg",
+   "res://audio/sfx/melee_glaive_parry_02.ogg",
+   "res://audio/sfx/melee_glaive_parry_03.ogg",
+   "res://audio/sfx/melee_glaive_parry_04.ogg",
+   "res://audio/sfx/melee_maul_parry_01.ogg",
+   "res://audio/sfx/melee_maul_parry_02.ogg",
+   "res://audio/sfx/melee_maul_parry_03.ogg",
+   "res://audio/sfx/melee_whip_parry_01.ogg",
+   "res://audio/sfx/melee_whip_parry_02.ogg",
+   "res://audio/sfx/melee_whip_parry_03.ogg",
+   "res://audio/sfx/melee_whip_parry_04.ogg",
    "res://audio/sfx/parry_01.ogg",
    "res://audio/sfx/parry_02.ogg",
    "res://audio/sfx/parry_03.ogg",
@@ -1188,9 +1352,13 @@
    "wood_hit_01.ogg",
    "wood_hit_02.ogg",
    "wood_hit_03.ogg",
-   "wood_hit_06.ogg"
+   "wood_hit_06.ogg",
+   "wood_squeak_01.ogg",
+   "wood_squeak_02.ogg"
   ],
   "outputs": [
+   "res://audio/sfx/atropos_ruler_break_01.ogg",
+   "res://audio/sfx/atropos_ruler_break_02.ogg",
    "res://audio/sfx/block_02.ogg",
    "res://audio/sfx/block_05.ogg",
    "res://audio/sfx/chain_hit_01.ogg",
@@ -1252,7 +1420,12 @@
    "res://audio/sfx/shutter_slip_01.ogg",
    "res://audio/sfx/shutter_slip_02.ogg",
    "res://audio/sfx/shutter_slip_03.ogg",
-   "res://audio/sfx/walkway_fall_03.ogg"
+   "res://audio/sfx/walkway_fall_03.ogg",
+   "res://audio/sfx/yong_furniture_land_03.ogg",
+   "res://audio/sfx/yong_furniture_land_04.ogg",
+   "res://audio/sfx/yong_furniture_lift_01.ogg",
+   "res://audio/sfx/yong_furniture_lift_02.ogg",
+   "res://audio/sfx/yong_furniture_lift_03.ogg"
   ]
  },
  "oga_100-cc0-sfx": {
@@ -1284,6 +1457,9 @@
    "sfx100v2_wood_hit_03.ogg"
   ],
   "outputs": [
+   "res://audio/sfx/atropos_line_hit_02.ogg",
+   "res://audio/sfx/atropos_nail_set_01.ogg",
+   "res://audio/sfx/atropos_nail_set_02.ogg",
    "res://audio/sfx/crate_break_02.ogg",
    "res://audio/sfx/crate_break_05.ogg",
    "res://audio/sfx/guard_break_02.ogg",
@@ -1380,6 +1556,9 @@
    "res://audio/sfx/enemy_guard_block_05.ogg",
    "res://audio/sfx/equip_heavy_01.ogg",
    "res://audio/sfx/equip_heavy_02.ogg",
+   "res://audio/sfx/gate_clamp_shut_01.ogg",
+   "res://audio/sfx/gate_clamp_shut_03.ogg",
+   "res://audio/sfx/gate_clock_noon_01.ogg",
    "res://audio/sfx/hurt_machine_01.ogg",
    "res://audio/sfx/hurt_machine_02.ogg",
    "res://audio/sfx/hurt_machine_03.ogg",
@@ -1390,6 +1569,8 @@
    "res://audio/sfx/mat_energy_05.ogg",
    "res://audio/sfx/mat_metal_01.ogg",
    "res://audio/sfx/mat_metal_03.ogg",
+   "res://audio/sfx/melee_maul_block_01.ogg",
+   "res://audio/sfx/melee_maul_block_03.ogg",
    "res://audio/sfx/melee_maul_hit_01.ogg",
    "res://audio/sfx/melee_maul_hit_03.ogg",
    "res://audio/sfx/melee_maul_hit_heavy_02.ogg",
@@ -1442,11 +1623,32 @@
    "pings and scrapes/pings and scrapes - Marker #7.wav"
   ],
   "outputs": [
+   "res://audio/sfx/gate_bar_down_01.ogg",
+   "res://audio/sfx/gate_bar_down_02.ogg",
+   "res://audio/sfx/gate_bar_down_03.ogg",
+   "res://audio/sfx/gate_call_01.ogg",
+   "res://audio/sfx/melee_glaive_block_01.ogg",
+   "res://audio/sfx/melee_glaive_block_02.ogg",
+   "res://audio/sfx/melee_glaive_block_03.ogg",
+   "res://audio/sfx/melee_glaive_block_04.ogg",
+   "res://audio/sfx/melee_glaive_parry_01.ogg",
+   "res://audio/sfx/melee_glaive_parry_02.ogg",
+   "res://audio/sfx/melee_glaive_parry_03.ogg",
+   "res://audio/sfx/melee_glaive_parry_04.ogg",
    "res://audio/sfx/prop_bell_01.ogg",
    "res://audio/sfx/prop_bell_02.ogg",
    "res://audio/sfx/prop_bell_03.ogg",
    "res://audio/sfx/prop_bell_04.ogg",
-   "res://audio/sfx/prop_bell_05.ogg"
+   "res://audio/sfx/prop_bell_05.ogg",
+   "res://audio/sfx/yong_baton_drop_01.ogg",
+   "res://audio/sfx/yong_baton_drop_02.ogg",
+   "res://audio/sfx/yong_baton_drop_03.ogg",
+   "res://audio/sfx/yong_baton_stuck_01.ogg",
+   "res://audio/sfx/yong_baton_stuck_02.ogg",
+   "res://audio/sfx/yong_baton_stuck_03.ogg",
+   "res://audio/sfx/yong_settle_01.ogg",
+   "res://audio/sfx/yong_settle_02.ogg",
+   "res://audio/sfx/yong_settle_03.ogg"
   ]
  },
  "oga_35-wooden-crackshitsdestructions": {
@@ -1455,11 +1657,19 @@
   "license": "CC0-1.0",
   "page": "https://opengameart.org/content/35-wooden-crackshitsdestructions",
   "files_used": [
-   "wood_impact/crack06.mp3.flac"
+   "wood_impact/crack06.mp3.flac",
+   "wood_impact/impactwood07.mp3.flac",
+   "wood_impact/impactwood10.mp3.flac",
+   "wood_impact/impactwood13.mp3.flac",
+   "wood_impact/impactwood15.mp3.flac"
   ],
   "outputs": [
    "res://audio/sfx/crate_break_05.ogg",
-   "res://audio/sfx/mat_wood_01.ogg"
+   "res://audio/sfx/mat_wood_01.ogg",
+   "res://audio/sfx/yong_furniture_land_01.ogg",
+   "res://audio/sfx/yong_furniture_land_02.ogg",
+   "res://audio/sfx/yong_furniture_land_03.ogg",
+   "res://audio/sfx/yong_furniture_land_04.ogg"
   ]
  },
  "oga_4-metal-dingsrings": {
@@ -1590,13 +1800,29 @@
    "workshop/workshop - machine.wav",
    "workshop/workshop - metal clatter.wav",
    "workshop/workshop - metal hammering 3.wav",
+   "workshop/workshop - metal hammering 4.wav",
    "workshop/workshop - more metal hammering.wav",
    "workshop/workshop - quiet scrape.wav",
    "workshop/workshop - scrape1.wav",
    "workshop/workshop - scrape3.wav",
-   "workshop/workshop - scrapes.wav"
+   "workshop/workshop - scrapes.wav",
+   "workshop/workshop - wood on wood 2.wav"
   ],
   "outputs": [
+   "res://audio/sfx/atropos_line_hit_01.ogg",
+   "res://audio/sfx/atropos_line_hit_02.ogg",
+   "res://audio/sfx/atropos_line_hit_03.ogg",
+   "res://audio/sfx/atropos_line_hit_04.ogg",
+   "res://audio/sfx/atropos_nail_kick_01.ogg",
+   "res://audio/sfx/atropos_nail_kick_02.ogg",
+   "res://audio/sfx/atropos_nail_kick_03.ogg",
+   "res://audio/sfx/atropos_nail_kick_04.ogg",
+   "res://audio/sfx/atropos_nail_set_01.ogg",
+   "res://audio/sfx/atropos_nail_set_02.ogg",
+   "res://audio/sfx/atropos_nail_set_03.ogg",
+   "res://audio/sfx/atropos_nail_set_04.ogg",
+   "res://audio/sfx/atropos_ruler_break_01.ogg",
+   "res://audio/sfx/atropos_ruler_break_02.ogg",
    "res://audio/sfx/block_01.ogg",
    "res://audio/sfx/block_03.ogg",
    "res://audio/sfx/block_04.ogg",
@@ -1624,6 +1850,22 @@
    "res://audio/sfx/crawl_windup_03.ogg",
    "res://audio/sfx/door_steel_open_01.ogg",
    "res://audio/sfx/door_steel_open_02.ogg",
+   "res://audio/sfx/gate_bar_down_01.ogg",
+   "res://audio/sfx/gate_bar_down_02.ogg",
+   "res://audio/sfx/gate_bar_down_03.ogg",
+   "res://audio/sfx/gate_clamp_hold_01.ogg",
+   "res://audio/sfx/gate_clamp_hold_02.ogg",
+   "res://audio/sfx/gate_clamp_hold_03.ogg",
+   "res://audio/sfx/gate_clamp_hold_04.ogg",
+   "res://audio/sfx/gate_clamp_shut_01.ogg",
+   "res://audio/sfx/gate_clamp_shut_02.ogg",
+   "res://audio/sfx/gate_clamp_shut_03.ogg",
+   "res://audio/sfx/gate_clock_hit_01.ogg",
+   "res://audio/sfx/gate_clock_hit_02.ogg",
+   "res://audio/sfx/gate_clock_hit_03.ogg",
+   "res://audio/sfx/gate_counterweight_01.ogg",
+   "res://audio/sfx/gate_counterweight_02.ogg",
+   "res://audio/sfx/gate_counterweight_03.ogg",
    "res://audio/sfx/guard_break_01.ogg",
    "res://audio/sfx/guard_break_02.ogg",
    "res://audio/sfx/guard_break_04.ogg",
@@ -1639,6 +1881,14 @@
    "res://audio/sfx/mat_metal_02.ogg",
    "res://audio/sfx/mat_metal_04.ogg",
    "res://audio/sfx/mat_metal_05.ogg",
+   "res://audio/sfx/melee_glaive_block_01.ogg",
+   "res://audio/sfx/melee_glaive_block_02.ogg",
+   "res://audio/sfx/melee_glaive_block_03.ogg",
+   "res://audio/sfx/melee_glaive_block_04.ogg",
+   "res://audio/sfx/melee_glaive_parry_01.ogg",
+   "res://audio/sfx/melee_glaive_parry_02.ogg",
+   "res://audio/sfx/melee_glaive_parry_03.ogg",
+   "res://audio/sfx/melee_glaive_parry_04.ogg",
    "res://audio/sfx/prop_bell_01.ogg",
    "res://audio/sfx/prop_bell_02.ogg",
    "res://audio/sfx/prop_bell_03.ogg",
@@ -1654,7 +1904,23 @@
    "res://audio/sfx/walkway_creak_03.ogg",
    "res://audio/sfx/walkway_fall_01.ogg",
    "res://audio/sfx/walkway_fall_02.ogg",
-   "res://audio/sfx/walkway_fall_03.ogg"
+   "res://audio/sfx/walkway_fall_03.ogg",
+   "res://audio/sfx/yong_baton_drop_01.ogg",
+   "res://audio/sfx/yong_baton_drop_02.ogg",
+   "res://audio/sfx/yong_baton_drop_03.ogg",
+   "res://audio/sfx/yong_baton_stuck_01.ogg",
+   "res://audio/sfx/yong_baton_stuck_02.ogg",
+   "res://audio/sfx/yong_baton_stuck_03.ogg",
+   "res://audio/sfx/yong_furniture_land_01.ogg",
+   "res://audio/sfx/yong_furniture_land_02.ogg",
+   "res://audio/sfx/yong_furniture_land_03.ogg",
+   "res://audio/sfx/yong_furniture_land_04.ogg",
+   "res://audio/sfx/yong_furniture_lift_01.ogg",
+   "res://audio/sfx/yong_furniture_lift_02.ogg",
+   "res://audio/sfx/yong_furniture_lift_03.ogg",
+   "res://audio/sfx/yong_furniture_shove_01.ogg",
+   "res://audio/sfx/yong_furniture_shove_02.ogg",
+   "res://audio/sfx/yong_furniture_shove_03.ogg"
   ]
  },
  "oga_75-cc0-breaking-falling-hit-sfx": {
@@ -1697,6 +1963,13 @@
    "bfh1_wood_hit_03.ogg"
   ],
   "outputs": [
+   "res://audio/sfx/atropos_line_hit_01.ogg",
+   "res://audio/sfx/atropos_line_hit_03.ogg",
+   "res://audio/sfx/atropos_line_hit_04.ogg",
+   "res://audio/sfx/atropos_nail_set_01.ogg",
+   "res://audio/sfx/atropos_nail_set_02.ogg",
+   "res://audio/sfx/atropos_nail_set_03.ogg",
+   "res://audio/sfx/atropos_nail_set_04.ogg",
    "res://audio/sfx/chain_unwrap_03.ogg",
    "res://audio/sfx/chomp_01.ogg",
    "res://audio/sfx/chomp_02.ogg",
@@ -1723,6 +1996,8 @@
    "res://audio/sfx/explosion_01.ogg",
    "res://audio/sfx/explosion_02.ogg",
    "res://audio/sfx/explosion_03.ogg",
+   "res://audio/sfx/gate_clamp_shut_02.ogg",
+   "res://audio/sfx/gate_clock_noon_01.ogg",
    "res://audio/sfx/guard_break_01.ogg",
    "res://audio/sfx/guard_break_03.ogg",
    "res://audio/sfx/guard_break_04.ogg",
@@ -1756,6 +2031,8 @@
    "res://audio/sfx/mat_metal_02.ogg",
    "res://audio/sfx/mat_metal_04.ogg",
    "res://audio/sfx/mat_wood_03.ogg",
+   "res://audio/sfx/melee_maul_block_02.ogg",
+   "res://audio/sfx/melee_maul_block_04.ogg",
    "res://audio/sfx/melee_maul_hit_02.ogg",
    "res://audio/sfx/melee_maul_hit_04.ogg",
    "res://audio/sfx/melee_maul_hit_heavy_01.ogg",
@@ -1788,7 +2065,9 @@
    "res://audio/sfx/shutter_fall_03.ogg",
    "res://audio/sfx/walkway_creak_02.ogg",
    "res://audio/sfx/walkway_fall_01.ogg",
-   "res://audio/sfx/walkway_fall_02.ogg"
+   "res://audio/sfx/walkway_fall_02.ogg",
+   "res://audio/sfx/yong_furniture_land_01.ogg",
+   "res://audio/sfx/yong_furniture_land_02.ogg"
   ]
  },
  "oga_80-cc0-creture-sfx-2": {
@@ -1815,6 +2094,8 @@
   "license": "CC0-1.0",
   "page": "https://opengameart.org/content/80-cc0-rpg-sfx",
   "files_used": [
+   "book_01.ogg",
+   "book_02.ogg",
    "chain_01.ogg",
    "chain_02.ogg",
    "chain_03.ogg",
@@ -1834,7 +2115,11 @@
    "res://audio/sfx/hurt_creature_02.ogg",
    "res://audio/sfx/hurt_creature_03.ogg",
    "res://audio/sfx/reload_done_heavy_01.ogg",
-   "res://audio/sfx/reload_done_heavy_02.ogg"
+   "res://audio/sfx/reload_done_heavy_02.ogg",
+   "res://audio/sfx/yong_ledger_scatter_01.ogg",
+   "res://audio/sfx/yong_ledger_scatter_02.ogg",
+   "res://audio/sfx/yong_ledger_slam_02.ogg",
+   "res://audio/sfx/yong_ledger_slam_03.ogg"
   ]
  },
  "oga_87-clickety-clips": {
@@ -1923,6 +2208,8 @@
    "rock_break_0.ogg"
   ],
   "outputs": [
+   "res://audio/sfx/atropos_line_hit_02.ogg",
+   "res://audio/sfx/atropos_nail_set_03.ogg",
    "res://audio/sfx/hit_rail_03.ogg",
    "res://audio/sfx/mat_concrete_03.ogg"
   ]
@@ -1972,6 +2259,8 @@
    "winch - Marker #9.wav"
   ],
   "outputs": [
+   "res://audio/sfx/atropos_line_tighten_01.ogg",
+   "res://audio/sfx/atropos_line_tighten_02.ogg",
    "res://audio/sfx/chain_hit_01.ogg",
    "res://audio/sfx/chain_hit_02.ogg",
    "res://audio/sfx/chain_hit_03.ogg",
@@ -1994,6 +2283,16 @@
    "res://audio/sfx/crawl_windup_02.ogg",
    "res://audio/sfx/crawl_windup_03.ogg",
    "res://audio/sfx/gate_01.ogg",
+   "res://audio/sfx/gate_bar_up_01.ogg",
+   "res://audio/sfx/gate_bar_up_02.ogg",
+   "res://audio/sfx/gate_bar_up_03.ogg",
+   "res://audio/sfx/gate_counterweight_01.ogg",
+   "res://audio/sfx/gate_counterweight_02.ogg",
+   "res://audio/sfx/gate_counterweight_03.ogg",
+   "res://audio/sfx/gate_power_down_01.ogg",
+   "res://audio/sfx/gate_scan_aim_01.ogg",
+   "res://audio/sfx/gate_scan_aim_02.ogg",
+   "res://audio/sfx/gate_scan_aim_03.ogg",
    "res://audio/sfx/leg_worn_01.ogg",
    "res://audio/sfx/leg_worn_02.ogg",
    "res://audio/sfx/leg_worn_03.ogg",
@@ -2023,6 +2322,22 @@
    "res://audio/sfx/explosion_03.ogg"
   ]
  },
+ "oga_clock-wind-sounds": {
+  "title": "Clock Wind Sounds",
+  "author": "BMacZero",
+  "license": "CC0-1.0",
+  "page": "https://opengameart.org/content/clock-wind-sounds",
+  "files_used": [
+   "multiwind1.wav",
+   "multiwind2.wav"
+  ],
+  "outputs": [
+   "res://audio/sfx/gate_clock_hit_01.ogg",
+   "res://audio/sfx/gate_clock_hit_02.ogg",
+   "res://audio/sfx/gate_clock_hit_03.ogg",
+   "res://audio/sfx/gate_clock_noon_01.ogg"
+  ]
+ },
  "oga_compressed-gas-leak-sfx": {
   "title": "Compressed Gas Leak SFX",
   "author": "?",
@@ -2047,9 +2362,18 @@
    "creaky_door_hinge.wav"
   ],
   "outputs": [
+   "res://audio/sfx/atropos_line_dark_01.ogg",
+   "res://audio/sfx/atropos_line_dark_02.ogg",
+   "res://audio/sfx/atropos_line_dark_03.ogg",
+   "res://audio/sfx/atropos_line_tighten_01.ogg",
+   "res://audio/sfx/atropos_line_tighten_02.ogg",
    "res://audio/sfx/chain_wrap_01.ogg",
    "res://audio/sfx/chain_wrap_02.ogg",
    "res://audio/sfx/chain_wrap_03.ogg",
+   "res://audio/sfx/gate_clamp_hold_01.ogg",
+   "res://audio/sfx/gate_clamp_hold_02.ogg",
+   "res://audio/sfx/gate_clamp_hold_03.ogg",
+   "res://audio/sfx/gate_clamp_hold_04.ogg",
    "res://audio/sfx/walkway_creak_01.ogg",
    "res://audio/sfx/walkway_creak_02.ogg",
    "res://audio/sfx/walkway_creak_03.ogg"
@@ -2201,10 +2525,18 @@
    "res://audio/sfx/arc_discharge_02.ogg",
    "res://audio/sfx/arc_discharge_03.ogg",
    "res://audio/sfx/arc_discharge_04.ogg",
+   "res://audio/sfx/atropos_line_dark_01.ogg",
+   "res://audio/sfx/atropos_line_dark_02.ogg",
+   "res://audio/sfx/atropos_line_dark_03.ogg",
+   "res://audio/sfx/gate_scan_01.ogg",
+   "res://audio/sfx/gate_scan_02.ogg",
+   "res://audio/sfx/gate_scan_03.ogg",
    "res://audio/sfx/short_circuit_01.ogg",
    "res://audio/sfx/short_circuit_02.ogg",
    "res://audio/sfx/short_circuit_03.ogg",
-   "res://audio/sfx/short_circuit_04.ogg"
+   "res://audio/sfx/short_circuit_04.ogg",
+   "res://audio/sfx/yong_plate_lit_01.ogg",
+   "res://audio/sfx/yong_plate_lit_02.ogg"
   ]
  },
  "oga_electricity-sound-effects-0": {
@@ -2224,6 +2556,7 @@
    "res://audio/sfx/cable_cut_03.ogg",
    "res://audio/sfx/enemy_shield_absorb_01.ogg",
    "res://audio/sfx/enemy_shield_absorb_05.ogg",
+   "res://audio/sfx/gate_scan_03.ogg",
    "res://audio/sfx/hit_laser_04.ogg",
    "res://audio/sfx/hit_laser_05.ogg",
    "res://audio/sfx/leg_break_03.ogg",
@@ -2273,6 +2606,9 @@
    "sfx-cc0/cover-paper-tear-01.wav",
    "sfx-cc0/cover-paper-tear-02.wav",
    "sfx-cc0/drawer-open-01.wav",
+   "sfx-cc0/floor-creak-01.wav",
+   "sfx-cc0/metal-hammer-hit-01.wav",
+   "sfx-cc0/metal-hammer-hit-02.wav",
    "sfx-cc0/plastic-bag-drop-02.wav",
    "sfx-cc0/plastic-bag-pickup-01.wav",
    "sfx-cc0/plastic-bag-pickup-02.wav"
@@ -2286,6 +2622,9 @@
    "res://audio/sfx/drawer_pull_03.ogg",
    "res://audio/sfx/foley_paper_03.ogg",
    "res://audio/sfx/foley_paper_04.ogg",
+   "res://audio/sfx/gate_bolt_out_01.ogg",
+   "res://audio/sfx/gate_bolt_out_02.ogg",
+   "res://audio/sfx/gate_bolt_out_03.ogg",
    "res://audio/sfx/ink_stamp_01.ogg",
    "res://audio/sfx/ink_stamp_02.ogg",
    "res://audio/sfx/jump_01.ogg",
@@ -2322,7 +2661,10 @@
    "res://audio/sfx/ready_gun_up_03.ogg",
    "res://audio/sfx/ready_melee_up_01.ogg",
    "res://audio/sfx/ready_melee_up_02.ogg",
-   "res://audio/sfx/ready_melee_up_03.ogg"
+   "res://audio/sfx/ready_melee_up_03.ogg",
+   "res://audio/sfx/yong_furniture_lift_01.ogg",
+   "res://audio/sfx/yong_furniture_lift_02.ogg",
+   "res://audio/sfx/yong_furniture_lift_03.ogg"
   ]
  },
  "oga_fantasy-weapons-and-apparel-sfx-library": {
@@ -2331,6 +2673,8 @@
   "license": "CC0-1.0",
   "page": "https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library",
   "files_used": [
+   "sfx/belt-buckle-02.wav",
+   "sfx/belt-buckle-03.wav",
    "sfx/quiver-leather-squeeze-01.wav",
    "sfx/quiver-leather-squeeze-02.wav",
    "sfx/quiver-leather-squeeze-03.wav",
@@ -2341,9 +2685,48 @@
    "sfx/quiver-leather-squeeze-09.wav",
    "sfx/quiver-leather-squeeze-10.wav",
    "sfx/quiver-leather-squeeze-11.wav",
-   "sfx/quiver-leather-squeeze-12.wav"
+   "sfx/quiver-leather-squeeze-12.wav",
+   "sfx/sword-knife-clash-13.wav",
+   "sfx/sword-knife-clash-14.wav",
+   "sfx/sword-knife-clash-15.wav",
+   "sfx/sword-knife-clash-16.wav",
+   "sfx/sword-knife-clash-29.wav",
+   "sfx/sword-table-leg-scrape-01.wav",
+   "sfx/sword-table-leg-scrape-02.wav",
+   "sfx/sword-table-leg-scrape-03.wav",
+   "sfx/sword-table-leg-scrape-04.wav"
   ],
   "outputs": [
+   "res://audio/sfx/atropos_line_release_01.ogg",
+   "res://audio/sfx/atropos_line_release_02.ogg",
+   "res://audio/sfx/atropos_line_release_03.ogg",
+   "res://audio/sfx/atropos_line_release_04.ogg",
+   "res://audio/sfx/atropos_nail_kick_01.ogg",
+   "res://audio/sfx/atropos_nail_kick_02.ogg",
+   "res://audio/sfx/atropos_nail_kick_03.ogg",
+   "res://audio/sfx/atropos_nail_kick_04.ogg",
+   "res://audio/sfx/atropos_ruler_break_01.ogg",
+   "res://audio/sfx/atropos_ruler_break_02.ogg",
+   "res://audio/sfx/gate_bolt_out_01.ogg",
+   "res://audio/sfx/gate_bolt_out_02.ogg",
+   "res://audio/sfx/gate_bolt_out_03.ogg",
+   "res://audio/sfx/gate_strap_open_01.ogg",
+   "res://audio/sfx/gate_strap_open_02.ogg",
+   "res://audio/sfx/gate_strap_open_03.ogg",
+   "res://audio/sfx/melee_blade_block_01.ogg",
+   "res://audio/sfx/melee_blade_block_02.ogg",
+   "res://audio/sfx/melee_blade_block_03.ogg",
+   "res://audio/sfx/melee_blade_block_04.ogg",
+   "res://audio/sfx/melee_dagger_block_01.ogg",
+   "res://audio/sfx/melee_dagger_block_02.ogg",
+   "res://audio/sfx/melee_dagger_block_03.ogg",
+   "res://audio/sfx/melee_dagger_block_04.ogg",
+   "res://audio/sfx/melee_dagger_block_05.ogg",
+   "res://audio/sfx/melee_dagger_parry_01.ogg",
+   "res://audio/sfx/melee_dagger_parry_02.ogg",
+   "res://audio/sfx/melee_dagger_parry_03.ogg",
+   "res://audio/sfx/melee_dagger_parry_04.ogg",
+   "res://audio/sfx/melee_dagger_parry_05.ogg",
    "res://audio/sfx/ready_gun_down_01.ogg",
    "res://audio/sfx/ready_gun_down_02.ogg",
    "res://audio/sfx/ready_gun_down_03.ogg",
@@ -2500,11 +2883,45 @@
   "license": "CC0-1.0",
   "page": "https://opengameart.org/content/mechanical-sounds",
   "files_used": [
+   "clank1.wav",
+   "lightclunk1.wav",
    "squeakyclick1.wav",
    "squeakyclick2.wav"
   ],
   "outputs": [
-   "res://audio/sfx/bed_roll_away_01.ogg"
+   "res://audio/sfx/bed_roll_away_01.ogg",
+   "res://audio/sfx/gate_scan_aim_01.ogg",
+   "res://audio/sfx/gate_scan_aim_02.ogg",
+   "res://audio/sfx/gate_scan_aim_03.ogg",
+   "res://audio/sfx/yong_plate_lit_01.ogg",
+   "res://audio/sfx/yong_plate_lit_02.ogg",
+   "res://audio/sfx/yong_settle_01.ogg",
+   "res://audio/sfx/yong_settle_02.ogg",
+   "res://audio/sfx/yong_settle_03.ogg"
+  ]
+ },
+ "oga_metal-clang-sounds": {
+  "title": "Metal clang sounds",
+  "author": "?",
+  "license": "CC0-1.0",
+  "page": "https://opengameart.org/content/metal-clang-sounds",
+  "files_used": [
+   "clang - Marker #1.wav",
+   "clang - Marker #10.wav",
+   "clang - Marker #2.wav",
+   "clang - Marker #5.wav",
+   "clang - Marker #7.wav",
+   "clang - Marker #8.wav",
+   "clang - Marker #9.wav"
+  ],
+  "outputs": [
+   "res://audio/sfx/gate_clock_hit_01.ogg",
+   "res://audio/sfx/gate_clock_hit_02.ogg",
+   "res://audio/sfx/gate_clock_hit_03.ogg",
+   "res://audio/sfx/gate_clock_noon_01.ogg",
+   "res://audio/sfx/melee_maul_parry_01.ogg",
+   "res://audio/sfx/melee_maul_parry_02.ogg",
+   "res://audio/sfx/melee_maul_parry_03.ogg"
   ]
  },
  "oga_old-elevator-door": {
@@ -2652,6 +3069,22 @@
    "res://audio/sfx/foley_paper_02.ogg"
   ]
  },
+ "oga_scrapes": {
+  "title": "Scrapes",
+  "author": "AntumDeluge",
+  "license": "CC0-1.0",
+  "page": "https://opengameart.org/content/scrapes",
+  "files_used": [
+   "scrape-5.ogg",
+   "scrape-7.ogg",
+   "scrape-8.ogg"
+  ],
+  "outputs": [
+   "res://audio/sfx/atropos_nail_throw_01.ogg",
+   "res://audio/sfx/atropos_nail_throw_02.ogg",
+   "res://audio/sfx/atropos_nail_throw_03.ogg"
+  ]
+ },
  "oga_shotgun-reload-sound-effects": {
   "title": "Shotgun Reload Sound effects",
   "author": "?",
@@ -2682,6 +3115,9 @@
    "Cloth, Rustle/320144__owlstorm__blanket-movement-6.wav",
    "Paper/crumples1.wav",
    "Paper/crumples2.wav",
+   "Paper/paper-sketchbook-page-flips-1.wav",
+   "Paper/paper-sketchbook-page-flips-2.wav",
+   "Paper/pencil-scratch-1.wav",
    "Water/tap-water-1.wav"
   ],
   "outputs": [
@@ -2703,7 +3139,23 @@
    "res://audio/sfx/prop_box_hit_02.ogg",
    "res://audio/sfx/prop_box_hit_03.ogg",
    "res://audio/sfx/prop_box_hit_04.ogg",
-   "res://audio/sfx/prop_box_hit_05.ogg"
+   "res://audio/sfx/prop_box_hit_05.ogg",
+   "res://audio/sfx/yong_ledger_page_01.ogg",
+   "res://audio/sfx/yong_ledger_page_02.ogg",
+   "res://audio/sfx/yong_ledger_page_03.ogg",
+   "res://audio/sfx/yong_ledger_page_04.ogg",
+   "res://audio/sfx/yong_ledger_page_05.ogg",
+   "res://audio/sfx/yong_ledger_scatter_01.ogg",
+   "res://audio/sfx/yong_ledger_scatter_02.ogg",
+   "res://audio/sfx/yong_ledger_scatter_03.ogg",
+   "res://audio/sfx/yong_ledger_slam_01.ogg",
+   "res://audio/sfx/yong_ledger_slam_02.ogg",
+   "res://audio/sfx/yong_ledger_slam_03.ogg",
+   "res://audio/sfx/yong_ledger_write_01.ogg",
+   "res://audio/sfx/yong_ledger_write_02.ogg",
+   "res://audio/sfx/yong_ledger_write_03.ogg",
+   "res://audio/sfx/yong_ledger_write_04.ogg",
+   "res://audio/sfx/yong_ledger_write_05.ogg"
   ]
  },
  "oga_steam-boiler-sound-loop": {
@@ -2745,6 +3197,13 @@
    "res://audio/sfx/enemy_shield_break_01.ogg",
    "res://audio/sfx/enemy_shield_break_02.ogg",
    "res://audio/sfx/enemy_shield_break_04.ogg",
+   "res://audio/sfx/gate_clamp_hold_01.ogg",
+   "res://audio/sfx/gate_clamp_hold_02.ogg",
+   "res://audio/sfx/gate_clamp_hold_03.ogg",
+   "res://audio/sfx/gate_clamp_hold_04.ogg",
+   "res://audio/sfx/gate_clamp_shut_01.ogg",
+   "res://audio/sfx/gate_clamp_shut_02.ogg",
+   "res://audio/sfx/gate_clamp_shut_03.ogg",
    "res://audio/sfx/hit_laser_01.ogg",
    "res://audio/sfx/hit_laser_02.ogg",
    "res://audio/sfx/hit_laser_04.ogg",
@@ -2755,6 +3214,11 @@
    "res://audio/sfx/mat_energy_01.ogg",
    "res://audio/sfx/mat_energy_02.ogg",
    "res://audio/sfx/mat_energy_04.ogg",
+   "res://audio/sfx/melee_blade_block_01.ogg",
+   "res://audio/sfx/melee_blade_block_02.ogg",
+   "res://audio/sfx/melee_blade_block_04.ogg",
+   "res://audio/sfx/melee_blade_parry_01.ogg",
+   "res://audio/sfx/melee_blade_parry_03.ogg",
    "res://audio/sfx/shot_launcher_01.ogg",
    "res://audio/sfx/shot_launcher_02.ogg",
    "res://audio/sfx/shot_launcher_03.ogg",
@@ -2785,6 +3249,10 @@
   "license": "CC0-1.0",
   "page": "https://opengameart.org/content/swish-bamboo-stick-weapon-swhoshes",
   "files_used": [
+   "swosh-03.flac",
+   "swosh-05.flac",
+   "swosh-07.flac",
+   "swosh-08.flac",
    "swosh-10.flac",
    "swosh-12.flac",
    "swosh-13.flac",
@@ -2800,8 +3268,24 @@
    "swosh-39.flac"
   ],
   "outputs": [
+   "res://audio/sfx/atropos_line_release_01.ogg",
+   "res://audio/sfx/atropos_line_release_02.ogg",
+   "res://audio/sfx/atropos_line_release_03.ogg",
+   "res://audio/sfx/atropos_line_release_04.ogg",
+   "res://audio/sfx/atropos_nail_throw_01.ogg",
+   "res://audio/sfx/atropos_nail_throw_02.ogg",
+   "res://audio/sfx/atropos_nail_throw_03.ogg",
    "res://audio/sfx/melee_blade_swing_a_01.ogg",
    "res://audio/sfx/melee_blade_swing_b_01.ogg",
+   "res://audio/sfx/melee_dagger_parry_01.ogg",
+   "res://audio/sfx/melee_dagger_parry_02.ogg",
+   "res://audio/sfx/melee_dagger_parry_03.ogg",
+   "res://audio/sfx/melee_dagger_parry_04.ogg",
+   "res://audio/sfx/melee_dagger_parry_05.ogg",
+   "res://audio/sfx/melee_glaive_parry_01.ogg",
+   "res://audio/sfx/melee_glaive_parry_02.ogg",
+   "res://audio/sfx/melee_glaive_parry_03.ogg",
+   "res://audio/sfx/melee_glaive_parry_04.ogg",
    "res://audio/sfx/melee_glaive_swing_a_01.ogg",
    "res://audio/sfx/melee_glaive_swing_b_01.ogg",
    "res://audio/sfx/melee_glaive_swing_heavy_01.ogg",
@@ -2810,9 +3294,22 @@
    "res://audio/sfx/melee_swing_01.ogg",
    "res://audio/sfx/melee_swing_02.ogg",
    "res://audio/sfx/melee_swing_03.ogg",
+   "res://audio/sfx/melee_whip_block_01.ogg",
+   "res://audio/sfx/melee_whip_block_02.ogg",
+   "res://audio/sfx/melee_whip_block_03.ogg",
+   "res://audio/sfx/melee_whip_block_04.ogg",
+   "res://audio/sfx/melee_whip_parry_01.ogg",
+   "res://audio/sfx/melee_whip_parry_02.ogg",
+   "res://audio/sfx/melee_whip_parry_03.ogg",
+   "res://audio/sfx/melee_whip_parry_04.ogg",
    "res://audio/sfx/melee_whip_swing_a_01.ogg",
    "res://audio/sfx/melee_whip_swing_b_01.ogg",
-   "res://audio/sfx/melee_whip_swing_heavy_01.ogg"
+   "res://audio/sfx/melee_whip_swing_heavy_01.ogg",
+   "res://audio/sfx/yong_ledger_page_01.ogg",
+   "res://audio/sfx/yong_ledger_page_02.ogg",
+   "res://audio/sfx/yong_ledger_page_03.ogg",
+   "res://audio/sfx/yong_ledger_page_04.ogg",
+   "res://audio/sfx/yong_ledger_page_05.ogg"
   ]
  },
  "oga_swishes-sound-pack": {

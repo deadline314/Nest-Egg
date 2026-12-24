@@ -1169,6 +1169,11 @@ func _test_melee_weapon_sounds() -> void:
 		var idle := moves.idle_sound()
 		check(String(idle).begins_with(prefix) and not Sfx.bank().variants(idle).is_empty() and not idles.has(idle), "%s 有自己的待機聲" % id)
 		idles[idle] = true
+		var guards_own := true
+		for kind: String in ["block", "parry"]:
+			var guard := moves.guard_sound(kind, &"player_block")
+			guards_own = guards_own and String(guard) == prefix + kind and not Sfx.bank().variants(guard).is_empty()
+		check(guards_own, "%s 格擋與完美格擋各有自己的聲音" % id)
 		check(Sfx.sound_length(StringName(prefix + "swing_heavy")) > Sfx.sound_length(StringName(prefix + "swing_a"))
 				and Sfx.sound_length(StringName(prefix + "hit_heavy")) > Sfx.sound_length(StringName(prefix + "hit")), "%s 重的揮動聲與命中聲比輕的長" % id)
 		var combo := moves.combo()
@@ -1179,6 +1184,10 @@ func _test_melee_weapon_sounds() -> void:
 					"%s 連段最後一段用最重的聲音" % id)
 	# 沒有寫待機聲的招式組（預設的徒手連段）沒有待機聲，也不算錯。
 	check(MeleeData.default_set().idle_sound().is_empty(), "沒有近戰武器時沒有待機聲")
+	check(MeleeData.default_set().guard_sound("block", &"player_block") == &"player_block", "沒有寫格擋聲的招式組用臂盾的聲音")
+	var broken := (MeleeData.set_of(load("res://data/weapons/melee/melee_blade.tres") as WeaponData)._data as Dictionary).duplicate(true)
+	broken["guard_sounds"] = {"block": 3}
+	check("".join(MeleeSet.definition_problems(broken, "test")).contains("guard_sounds"), "格擋聲寫錯格式時指出是哪一欄")
 
 	await open_level(10.0)
 	var player := level.player
@@ -1215,9 +1224,20 @@ func _test_melee_weapon_sounds() -> void:
 	swings = heard.filter(func(sound: String) -> bool: return sound.begins_with("melee_blade_"))
 	check(swings == ["melee_blade_hit"], "命中時播命中聲、不播揮空聲（%s）" % ", ".join(swings))
 	player._interrupt_melee()
+	heard.clear()
+	var hit := DamageInfo.create(1, Combat.Team.ENEMY, &"test")
+	player._on_block(hit, player.global_position)
+	player._on_parry(hit, player.global_position)
+	check(heard.has("melee_blade_block") and heard.has("melee_blade_parry") and not heard.has("player_block") and not heard.has("parry"),
+			"拿熱能長刀格擋時播長刀的聲音（%s）" % ", ".join(heard))
 	player.loadout.reset(load("res://data/weapons/pistol.tres") as WeaponData)
 	await physics_frames(40)
 	check(hum != null and hum.sounding() == &"", "換成槍之後待機聲停止")
+	heard.clear()
+	player._on_block(hit, player.global_position)
+	player._on_parry(hit, player.global_position)
+	check(heard.has("player_block") and heard.has("parry") and not heard.any(func(sound: String) -> bool: return sound.begins_with("melee_")),
+			"拿槍格擋時還是臂盾的聲音（%s）" % ", ".join(heard))
 	Sfx.sound_played.disconnect(listen)
 	await end_level(level)
 

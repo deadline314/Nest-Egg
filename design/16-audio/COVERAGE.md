@@ -101,12 +101,12 @@
 | swarm_bee | 蜂群 | charge | 共用（alert_machine，9 種敵人） | 共用（telegraph_charge，9 種敵人） | 共用（shot_enemy，41 種敵人） | 沒有 | 共用（hurt_machine，13 種敵人） | 共用（death_machine，13 種敵人） | — |
 | sweeper | 清掃兵 | ranged | 共用（alert_humanoid，18 種敵人） | 共用（telegraph_ranged，11 種敵人） | 共用（shot_enemy，41 種敵人） | 沒有 | 共用（hurt_humanoid，22 種敵人） | 共用（death_humanoid，21 種敵人） | — |
 | tangle_wire | 纏絲 | melee | 共用（alert_creature，8 種敵人） | 共用（telegraph_melee，16 種敵人） | 共用（shot_enemy，41 種敵人） | 沒有 | 共用（hurt_creature，10 種敵人） | 共用（death_creature，10 種敵人） | — |
-| thorn | 守衛長　棘 | melee | 沒有 | 共用（telegraph_melee，16 種敵人） | 共用（shot_enemy，41 種敵人） | 沒有 | 共用（hurt_humanoid，22 種敵人） | 共用（death_humanoid，21 種敵人） | ch2_radio_static、land_wet、rattle、switch、thunder_near |
+| thorn | 守衛長　棘 | melee | 沒有 | 共用（telegraph_melee，16 種敵人） | 共用（shot_enemy，41 種敵人） | 沒有 | 共用（hurt_humanoid，22 種敵人） | 共用（death_humanoid，21 種敵人） | arc_discharge、land_metal、land_wet、power_down、rattle、short_circuit、switch、thunder_near、walkway_fall |
 | turret | 哨戒砲台 | beam | 共用（alert_machine，9 種敵人） | 共用（telegraph_beam，5 種敵人） | 有（shot_enemy_turret） | 沒有 | 共用（hurt_machine，13 種敵人） | 共用（death_machine，13 種敵人） | — |
 | wall_gecko | 攀牆者 | charge | 共用（alert_creature，8 種敵人） | 共用（telegraph_charge，9 種敵人） | 共用（shot_enemy，41 種敵人） | 沒有 | 共用（hurt_creature，10 種敵人） | 共用（death_creature，10 種敵人） | — |
 | warden（頭目） | 監管者 WARDEN | melee | 沒有 | 共用（telegraph_melee，16 種敵人） | 共用（shot_enemy，41 種敵人） | 沒有 | 共用（hurt_machine，13 種敵人） | 共用（death_machine，13 種敵人） | explosion、shot_spread |
 | watchdog | 看門狗 | melee | 沒有 | 共用（telegraph_melee，16 種敵人） | 共用（shot_enemy，41 種敵人） | 沒有 | 共用（hurt_machine，13 種敵人） | 共用（death_machine，13 種敵人） | — |
-| yong | 阿勇 | melee | 沒有 | 共用（telegraph_melee，16 種敵人） | 共用（shot_enemy，41 種敵人） | 沒有 | 共用（hurt_humanoid，22 種敵人） | 共用（death_humanoid，21 種敵人） | block |
+| yong | 阿勇 | melee | 沒有 | 共用（telegraph_melee，16 種敵人） | 共用（shot_enemy，41 種敵人） | 沒有 | 共用（hurt_humanoid，22 種敵人） | 共用（death_humanoid，21 種敵人） | brush_cloth、dash、mat_metal、mat_wood、melee_swing_heavy、yong_baton_drop、yong_baton_stuck、yong_furniture_land、yong_furniture_lift、yong_furniture_shove、yong_ledger_page、yong_ledger_slam、yong_settle |
 
 ### 槍械
 
@@ -191,6 +191,7 @@
 | reception_white | 有（amb_ventilation、amb_machine_room） |
 | reclaimer_arena | 有（amb_wind、amb_machine_room） |
 | residential | 有（amb_rain_light、amb_city_night） |
+| roof_dark | 有（amb_rain、amb_wind） |
 | rooftop | 有（amb_rain、amb_wind） |
 | shaft | 有（amb_ventilation、amb_wind、amb_drip） |
 | shaft_deep | 有（amb_drip、amb_ventilation） |

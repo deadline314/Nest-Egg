@@ -17,6 +17,7 @@
  ],
  "combo_window": 0.5,
  "idle_sound": "melee_blade_idle",
+ "guard_sounds": {"block": "melee_blade_block", "parry": "melee_blade_parry"},
  "attacks": {
   "cut_1": {
    "windup": 0.07,

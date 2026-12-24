@@ -24746,6 +24746,6922 @@
      "drive_db": 2
     }
    ]
+  },
+  "yong_ledger_write": {
+   "category": "foley",
+   "volume_db": -3.4,
+   "note": "NE-630：阿勇記一筆帳：鉛筆劃一道，紙沙一下",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/pencil-scratch-1.wav",
+       "mode": "raw",
+       "start": 2.9083,
+       "fade_in_ms": 1.5,
+       "max_len": 0.15,
+       "fade_out_ms": 60,
+       "gain_db": 0,
+       "lowpass": 8000,
+       "highpass": 300
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-1.wav",
+       "mode": "raw",
+       "start": 6.9407,
+       "fade_in_ms": 1.5,
+       "max_len": 0.13,
+       "fade_out_ms": 90,
+       "gain_db": -10,
+       "lowpass": 5000,
+       "highpass": 400,
+       "delay_ms": 60
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/pencil-scratch-1.wav",
+       "mode": "raw",
+       "start": 3.1532,
+       "fade_in_ms": 1.5,
+       "max_len": 0.15,
+       "fade_out_ms": 60,
+       "gain_db": 0,
+       "lowpass": 8000,
+       "highpass": 300
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-1.wav",
+       "mode": "raw",
+       "start": 1.1821,
+       "fade_in_ms": 1.5,
+       "max_len": 0.13,
+       "fade_out_ms": 90,
+       "gain_db": -10,
+       "lowpass": 5000,
+       "highpass": 400,
+       "delay_ms": 60
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/pencil-scratch-1.wav",
+       "mode": "raw",
+       "start": 4.5126,
+       "fade_in_ms": 1.5,
+       "max_len": 0.15,
+       "fade_out_ms": 60,
+       "gain_db": 0,
+       "lowpass": 8000,
+       "highpass": 300
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-2.wav",
+       "mode": "raw",
+       "start": 0.8706,
+       "fade_in_ms": 1.5,
+       "max_len": 0.13,
+       "fade_out_ms": 90,
+       "gain_db": -10,
+       "lowpass": 5000,
+       "highpass": 400,
+       "delay_ms": 60
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/pencil-scratch-1.wav",
+       "mode": "raw",
+       "start": 4.8991,
+       "fade_in_ms": 1.5,
+       "max_len": 0.15,
+       "fade_out_ms": 60,
+       "gain_db": 0,
+       "lowpass": 8000,
+       "highpass": 300
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-2.wav",
+       "mode": "raw",
+       "start": 6.3896,
+       "fade_in_ms": 1.5,
+       "max_len": 0.13,
+       "fade_out_ms": 90,
+       "gain_db": -10,
+       "lowpass": 5000,
+       "highpass": 400,
+       "delay_ms": 60
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/pencil-scratch-1.wav",
+       "mode": "raw",
+       "start": 5.248,
+       "fade_in_ms": 1.5,
+       "max_len": 0.15,
+       "fade_out_ms": 60,
+       "gain_db": 0,
+       "lowpass": 8000,
+       "highpass": 300
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-1.wav",
+       "mode": "raw",
+       "start": 7.2211,
+       "fade_in_ms": 1.5,
+       "max_len": 0.13,
+       "fade_out_ms": 90,
+       "gain_db": -10,
+       "lowpass": 5000,
+       "highpass": 400,
+       "delay_ms": 60
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "yong_ledger_slam": {
+   "category": "foley",
+   "volume_db": 3.2,
+   "note": "NE-630：阿勇把帳本用力闔上：厚書悶悶拍一聲，紙裡的風跟著出來",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-impacts",
+       "file": "R28-55-Thumps on Large Hollow Wooden Surface.mp3",
+       "mode": "raw",
+       "start": 0.5231,
+       "fade_in_ms": 1.5,
+       "max_len": 0.26,
+       "fade_out_ms": 180,
+       "gain_db": 0,
+       "lowpass": 2200
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-2.wav",
+       "mode": "raw",
+       "start": 3.852,
+       "fade_in_ms": 1.5,
+       "max_len": 0.2,
+       "fade_out_ms": 120.0,
+       "gain_db": -2,
+       "lowpass": 6500
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-1.wav",
+       "mode": "raw",
+       "start": 7.2211,
+       "fade_in_ms": 1.5,
+       "max_len": 0.26,
+       "fade_out_ms": 200,
+       "gain_db": -9,
+       "lowpass": 5000,
+       "highpass": 300,
+       "delay_ms": 20
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-impacts",
+       "file": "R28-55-Thumps on Large Hollow Wooden Surface.mp3",
+       "mode": "raw",
+       "start": 2.6911,
+       "fade_in_ms": 1.5,
+       "max_len": 0.26,
+       "fade_out_ms": 180,
+       "gain_db": 0,
+       "lowpass": 2200
+      },
+      {
+       "pack": "oga_80-cc0-rpg-sfx",
+       "file": "book_01.ogg",
+       "mode": "raw",
+       "start": 0.0037,
+       "fade_in_ms": 1.5,
+       "max_len": 0.2,
+       "fade_out_ms": 120.0,
+       "gain_db": -2,
+       "lowpass": 6500
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-1.wav",
+       "mode": "raw",
+       "start": 1.9735,
+       "fade_in_ms": 1.5,
+       "max_len": 0.26,
+       "fade_out_ms": 200,
+       "gain_db": -9,
+       "lowpass": 5000,
+       "highpass": 300,
+       "delay_ms": 20
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-impacts",
+       "file": "R28-55-Thumps on Large Hollow Wooden Surface.mp3",
+       "mode": "raw",
+       "start": 3.4071,
+       "fade_in_ms": 1.5,
+       "max_len": 0.26,
+       "fade_out_ms": 180,
+       "gain_db": 0,
+       "lowpass": 2200
+      },
+      {
+       "pack": "oga_80-cc0-rpg-sfx",
+       "file": "book_02.ogg",
+       "mode": "raw",
+       "start": 0.187,
+       "fade_in_ms": 1.5,
+       "max_len": 0.2,
+       "fade_out_ms": 120.0,
+       "gain_db": -2,
+       "lowpass": 6500
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-1.wav",
+       "mode": "raw",
+       "start": 2.1886,
+       "fade_in_ms": 1.5,
+       "max_len": 0.26,
+       "fade_out_ms": 200,
+       "gain_db": -9,
+       "lowpass": 5000,
+       "highpass": 300,
+       "delay_ms": 20
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "yong_ledger_page": {
+   "category": "foley",
+   "volume_db": -2.9,
+   "note": "NE-630：帳本翻一頁、把紙頁甩出去：紙抖開，劃過去",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-1.wav",
+       "mode": "raw",
+       "start": 7.2211,
+       "fade_in_ms": 1.5,
+       "max_len": 0.345,
+       "fade_out_ms": 180,
+       "gain_db": 0,
+       "lowpass": 8000,
+       "highpass": 200,
+       "rate": 1.15
+      },
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-05.flac",
+       "mode": "raw",
+       "start": 0.0618,
+       "fade_in_ms": 1.5,
+       "max_len": 0.22,
+       "fade_out_ms": 140,
+       "gain_db": -9,
+       "lowpass": 3500,
+       "highpass": 250
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-1.wav",
+       "mode": "raw",
+       "start": 1.9735,
+       "fade_in_ms": 1.5,
+       "max_len": 0.345,
+       "fade_out_ms": 180,
+       "gain_db": 0,
+       "lowpass": 8000,
+       "highpass": 200,
+       "rate": 1.15
+      },
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-07.flac",
+       "mode": "raw",
+       "start": 0.0261,
+       "fade_in_ms": 1.5,
+       "max_len": 0.22,
+       "fade_out_ms": 140,
+       "gain_db": -9,
+       "lowpass": 3500,
+       "highpass": 250
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-1.wav",
+       "mode": "raw",
+       "start": 2.1886,
+       "fade_in_ms": 1.5,
+       "max_len": 0.345,
+       "fade_out_ms": 180,
+       "gain_db": 0,
+       "lowpass": 8000,
+       "highpass": 200,
+       "rate": 1.15
+      },
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-03.flac",
+       "mode": "raw",
+       "start": 0.0527,
+       "fade_in_ms": 1.5,
+       "max_len": 0.22,
+       "fade_out_ms": 140,
+       "gain_db": -9,
+       "lowpass": 3500,
+       "highpass": 250
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-1.wav",
+       "mode": "raw",
+       "start": 6.9407,
+       "fade_in_ms": 1.5,
+       "max_len": 0.345,
+       "fade_out_ms": 180,
+       "gain_db": 0,
+       "lowpass": 8000,
+       "highpass": 200,
+       "rate": 1.15
+      },
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-08.flac",
+       "mode": "raw",
+       "start": 0.0305,
+       "fade_in_ms": 1.5,
+       "max_len": 0.22,
+       "fade_out_ms": 140,
+       "gain_db": -9,
+       "lowpass": 3500,
+       "highpass": 250
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-1.wav",
+       "mode": "raw",
+       "start": 1.1821,
+       "fade_in_ms": 1.5,
+       "max_len": 0.345,
+       "fade_out_ms": 180,
+       "gain_db": 0,
+       "lowpass": 8000,
+       "highpass": 200,
+       "rate": 1.15
+      },
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-05.flac",
+       "mode": "raw",
+       "start": 0.0618,
+       "fade_in_ms": 1.5,
+       "max_len": 0.22,
+       "fade_out_ms": 140,
+       "gain_db": -9,
+       "lowpass": 3500,
+       "highpass": 250
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "yong_ledger_scatter": {
+   "category": "foley",
+   "volume_db": -3.3,
+   "note": "NE-630：帳本散掉：封皮砸在地上，夾著的紙一張張落下來",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-impacts",
+       "file": "R28-55-Thumps on Large Hollow Wooden Surface.mp3",
+       "mode": "raw",
+       "start": 2.6911,
+       "fade_in_ms": 1.5,
+       "max_len": 0.22,
+       "fade_out_ms": 132.0,
+       "gain_db": -1,
+       "lowpass": 1800
+      },
+      {
+       "pack": "oga_80-cc0-rpg-sfx",
+       "file": "book_01.ogg",
+       "mode": "raw",
+       "start": 0.0037,
+       "fade_in_ms": 1.5,
+       "max_len": 0.18,
+       "fade_out_ms": 108.0,
+       "gain_db": 0,
+       "lowpass": 6000
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-1.wav",
+       "mode": "raw",
+       "start": 7.2211,
+       "fade_in_ms": 1.5,
+       "max_len": 0.304,
+       "fade_out_ms": 200,
+       "gain_db": -3,
+       "lowpass": 7000,
+       "highpass": 250,
+       "rate": 0.95,
+       "delay_ms": 90
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-1.wav",
+       "mode": "raw",
+       "start": 1.9735,
+       "fade_in_ms": 1.5,
+       "max_len": 0.3232,
+       "fade_out_ms": 200,
+       "gain_db": -4,
+       "lowpass": 7000,
+       "highpass": 250,
+       "rate": 1.01,
+       "delay_ms": 260
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-1.wav",
+       "mode": "raw",
+       "start": 2.1886,
+       "fade_in_ms": 1.5,
+       "max_len": 0.3424,
+       "fade_out_ms": 200,
+       "gain_db": -5,
+       "lowpass": 7000,
+       "highpass": 250,
+       "rate": 1.0699999999999998,
+       "delay_ms": 430
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-1.wav",
+       "mode": "raw",
+       "start": 6.9407,
+       "fade_in_ms": 1.5,
+       "max_len": 0.3616,
+       "fade_out_ms": 200,
+       "gain_db": -6,
+       "lowpass": 7000,
+       "highpass": 250,
+       "rate": 1.13,
+       "delay_ms": 600
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-1.wav",
+       "mode": "raw",
+       "start": 1.1821,
+       "fade_in_ms": 1.5,
+       "max_len": 0.3808,
+       "fade_out_ms": 200,
+       "gain_db": -7,
+       "lowpass": 7000,
+       "highpass": 250,
+       "rate": 1.19,
+       "delay_ms": 770
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-impacts",
+       "file": "R28-55-Thumps on Large Hollow Wooden Surface.mp3",
+       "mode": "raw",
+       "start": 3.4071,
+       "fade_in_ms": 1.5,
+       "max_len": 0.22,
+       "fade_out_ms": 132.0,
+       "gain_db": -1,
+       "lowpass": 1800
+      },
+      {
+       "pack": "oga_80-cc0-rpg-sfx",
+       "file": "book_02.ogg",
+       "mode": "raw",
+       "start": 0.187,
+       "fade_in_ms": 1.5,
+       "max_len": 0.18,
+       "fade_out_ms": 108.0,
+       "gain_db": 0,
+       "lowpass": 6000
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-1.wav",
+       "mode": "raw",
+       "start": 1.9735,
+       "fade_in_ms": 1.5,
+       "max_len": 0.304,
+       "fade_out_ms": 200,
+       "gain_db": -3,
+       "lowpass": 7000,
+       "highpass": 250,
+       "rate": 0.95,
+       "delay_ms": 90
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-1.wav",
+       "mode": "raw",
+       "start": 2.1886,
+       "fade_in_ms": 1.5,
+       "max_len": 0.3232,
+       "fade_out_ms": 200,
+       "gain_db": -4,
+       "lowpass": 7000,
+       "highpass": 250,
+       "rate": 1.01,
+       "delay_ms": 240
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-1.wav",
+       "mode": "raw",
+       "start": 6.9407,
+       "fade_in_ms": 1.5,
+       "max_len": 0.3424,
+       "fade_out_ms": 200,
+       "gain_db": -5,
+       "lowpass": 7000,
+       "highpass": 250,
+       "rate": 1.0699999999999998,
+       "delay_ms": 390
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-1.wav",
+       "mode": "raw",
+       "start": 1.1821,
+       "fade_in_ms": 1.5,
+       "max_len": 0.3616,
+       "fade_out_ms": 200,
+       "gain_db": -6,
+       "lowpass": 7000,
+       "highpass": 250,
+       "rate": 1.13,
+       "delay_ms": 540
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-2.wav",
+       "mode": "raw",
+       "start": 0.8706,
+       "fade_in_ms": 1.5,
+       "max_len": 0.3808,
+       "fade_out_ms": 200,
+       "gain_db": -7,
+       "lowpass": 7000,
+       "highpass": 250,
+       "rate": 1.19,
+       "delay_ms": 690
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-impacts",
+       "file": "R28-55-Thumps on Large Hollow Wooden Surface.mp3",
+       "mode": "raw",
+       "start": 12.0946,
+       "fade_in_ms": 1.5,
+       "max_len": 0.22,
+       "fade_out_ms": 132.0,
+       "gain_db": -1,
+       "lowpass": 1800
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-2.wav",
+       "mode": "raw",
+       "start": 3.852,
+       "fade_in_ms": 1.5,
+       "max_len": 0.18,
+       "fade_out_ms": 108.0,
+       "gain_db": 0,
+       "lowpass": 6000
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-1.wav",
+       "mode": "raw",
+       "start": 2.1886,
+       "fade_in_ms": 1.5,
+       "max_len": 0.304,
+       "fade_out_ms": 200,
+       "gain_db": -3,
+       "lowpass": 7000,
+       "highpass": 250,
+       "rate": 0.95,
+       "delay_ms": 90
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-1.wav",
+       "mode": "raw",
+       "start": 6.9407,
+       "fade_in_ms": 1.5,
+       "max_len": 0.3232,
+       "fade_out_ms": 200,
+       "gain_db": -4,
+       "lowpass": 7000,
+       "highpass": 250,
+       "rate": 1.01,
+       "delay_ms": 280
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-1.wav",
+       "mode": "raw",
+       "start": 1.1821,
+       "fade_in_ms": 1.5,
+       "max_len": 0.3424,
+       "fade_out_ms": 200,
+       "gain_db": -5,
+       "lowpass": 7000,
+       "highpass": 250,
+       "rate": 1.0699999999999998,
+       "delay_ms": 470
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-2.wav",
+       "mode": "raw",
+       "start": 0.8706,
+       "fade_in_ms": 1.5,
+       "max_len": 0.3616,
+       "fade_out_ms": 200,
+       "gain_db": -6,
+       "lowpass": 7000,
+       "highpass": 250,
+       "rate": 1.13,
+       "delay_ms": 660
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-2.wav",
+       "mode": "raw",
+       "start": 6.3896,
+       "fade_in_ms": 1.5,
+       "max_len": 0.3808,
+       "fade_out_ms": 200,
+       "gain_db": -7,
+       "lowpass": 7000,
+       "highpass": 250,
+       "rate": 1.19,
+       "delay_ms": 850
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "yong_settle": {
+   "category": "foley",
+   "volume_db": -1.5,
+   "note": "NE-630：結帳台把帳結掉：章蓋下去，錢櫃叮一聲彈開，零錢晃一下",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-impacts",
+       "file": "R28-55-Thumps on Large Hollow Wooden Surface.mp3",
+       "mode": "raw",
+       "start": 0.5231,
+       "fade_in_ms": 1.5,
+       "max_len": 0.187,
+       "fade_out_ms": 102.0,
+       "gain_db": 0,
+       "lowpass": 1700,
+       "rate": 1.1
+      },
+      {
+       "pack": "oga_mechanical-sounds",
+       "file": "clank1.wav",
+       "mode": "raw",
+       "start": 0.1729,
+       "fade_in_ms": 1.5,
+       "max_len": 0.13,
+       "fade_out_ms": 78.0,
+       "gain_db": -3,
+       "lowpass": 6000
+      },
+      {
+       "pack": "oga_31-pings-and-metal-filing-sounds",
+       "file": "pings and scrapes/pings and scrapes - Marker #1.wav",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 1.17,
+       "fade_out_ms": 650,
+       "gain_db": -5,
+       "lowpass": 9000,
+       "highpass": 700,
+       "rate": 1.3,
+       "delay_ms": 170
+      },
+      {
+       "pack": "ia_red-library-foley-props-1",
+       "file": "R16-38-Drawers Open Shut.mp3",
+       "mode": "raw",
+       "start": 0.9715,
+       "fade_in_ms": 1.5,
+       "max_len": 0.42,
+       "fade_out_ms": 250,
+       "gain_db": -3,
+       "lowpass": 5500,
+       "delay_ms": 190
+      },
+      {
+       "pack": "ia_red-library-foley-props-1",
+       "file": "R15-81-Metal Clanking Coins.flac",
+       "mode": "raw",
+       "start": 1.4372,
+       "fade_in_ms": 1.5,
+       "max_len": 0.38,
+       "fade_out_ms": 260,
+       "gain_db": -9,
+       "lowpass": 8000,
+       "highpass": 800,
+       "delay_ms": 330
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-impacts",
+       "file": "R28-55-Thumps on Large Hollow Wooden Surface.mp3",
+       "mode": "raw",
+       "start": 2.6911,
+       "fade_in_ms": 1.5,
+       "max_len": 0.187,
+       "fade_out_ms": 102.0,
+       "gain_db": 0,
+       "lowpass": 1700,
+       "rate": 1.1
+      },
+      {
+       "pack": "oga_mechanical-sounds",
+       "file": "lightclunk1.wav",
+       "mode": "raw",
+       "start": 0.1035,
+       "fade_in_ms": 1.5,
+       "max_len": 0.13,
+       "fade_out_ms": 78.0,
+       "gain_db": -3,
+       "lowpass": 6000
+      },
+      {
+       "pack": "oga_31-pings-and-metal-filing-sounds",
+       "file": "pings and scrapes/pings and scrapes - Marker #4.wav",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 1.17,
+       "fade_out_ms": 650,
+       "gain_db": -5,
+       "lowpass": 9000,
+       "highpass": 700,
+       "rate": 1.3,
+       "delay_ms": 170
+      },
+      {
+       "pack": "ia_red-library-foley-props-1",
+       "file": "R16-38-Drawers Open Shut.mp3",
+       "mode": "raw",
+       "start": 2.1474,
+       "fade_in_ms": 1.5,
+       "max_len": 0.42,
+       "fade_out_ms": 250,
+       "gain_db": -3,
+       "lowpass": 5500,
+       "delay_ms": 190
+      },
+      {
+       "pack": "ia_red-library-foley-props-1",
+       "file": "R15-81-Metal Clanking Coins.flac",
+       "mode": "raw",
+       "start": 2.9999,
+       "fade_in_ms": 1.5,
+       "max_len": 0.38,
+       "fade_out_ms": 260,
+       "gain_db": -9,
+       "lowpass": 8000,
+       "highpass": 800,
+       "delay_ms": 330
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-impacts",
+       "file": "R28-55-Thumps on Large Hollow Wooden Surface.mp3",
+       "mode": "raw",
+       "start": 3.4071,
+       "fade_in_ms": 1.5,
+       "max_len": 0.187,
+       "fade_out_ms": 102.0,
+       "gain_db": 0,
+       "lowpass": 1700,
+       "rate": 1.1
+      },
+      {
+       "pack": "oga_mechanical-sounds",
+       "file": "clank1.wav",
+       "mode": "raw",
+       "start": 0.1729,
+       "fade_in_ms": 1.5,
+       "max_len": 0.13,
+       "fade_out_ms": 78.0,
+       "gain_db": -3,
+       "lowpass": 6000
+      },
+      {
+       "pack": "oga_31-pings-and-metal-filing-sounds",
+       "file": "pings and scrapes/pings and scrapes - Marker #7.wav",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 1.17,
+       "fade_out_ms": 650,
+       "gain_db": -5,
+       "lowpass": 9000,
+       "highpass": 700,
+       "rate": 1.3,
+       "delay_ms": 170
+      },
+      {
+       "pack": "ia_red-library-foley-props-1",
+       "file": "R16-38-Drawers Open Shut.mp3",
+       "mode": "raw",
+       "start": 3.0343,
+       "fade_in_ms": 1.5,
+       "max_len": 0.42,
+       "fade_out_ms": 250,
+       "gain_db": -3,
+       "lowpass": 5500,
+       "delay_ms": 190
+      },
+      {
+       "pack": "ia_red-library-foley-props-1",
+       "file": "R15-81-Metal Clanking Coins.flac",
+       "mode": "raw",
+       "start": 1.5326,
+       "fade_in_ms": 1.5,
+       "max_len": 0.38,
+       "fade_out_ms": 260,
+       "gain_db": -9,
+       "lowpass": 8000,
+       "highpass": 800,
+       "delay_ms": 330
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "yong_plate_lit": {
+   "category": "foley",
+   "volume_db": -8.9,
+   "note": "NE-630：地上的結帳台亮起來：開關喀一下，燈管嗡地起來",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_mechanical-sounds",
+       "file": "lightclunk1.wav",
+       "mode": "raw",
+       "start": 0.1035,
+       "fade_in_ms": 1.5,
+       "max_len": 0.11,
+       "fade_out_ms": 66.0,
+       "gain_db": 0,
+       "lowpass": 5000
+      },
+      {
+       "pack": "oga_electric-buzz",
+       "file": "buzz_0.ogg",
+       "mode": "raw",
+       "start": 0.38,
+       "fade_in_ms": 120,
+       "max_len": 0.52,
+       "fade_out_ms": 320,
+       "gain_db": -8,
+       "lowpass": 2600,
+       "highpass": 100,
+       "delay_ms": 60
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_mechanical-sounds",
+       "file": "clank1.wav",
+       "mode": "raw",
+       "start": 0.1729,
+       "fade_in_ms": 1.5,
+       "max_len": 0.11,
+       "fade_out_ms": 66.0,
+       "gain_db": 0,
+       "lowpass": 5000
+      },
+      {
+       "pack": "oga_electric-buzz",
+       "file": "buzz_0.ogg",
+       "mode": "raw",
+       "start": 0.1,
+       "fade_in_ms": 120,
+       "max_len": 0.52,
+       "fade_out_ms": 320,
+       "gain_db": -8,
+       "lowpass": 2600,
+       "highpass": 100,
+       "delay_ms": 60
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "yong_furniture_lift": {
+   "category": "foley",
+   "volume_db": -6.2,
+   "note": "NE-630：阿勇把桌子帳櫃搬起來：木頭吱一聲，抽屜裡的東西滑過去",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_100-cc0-metal-and-wood-sfx",
+       "file": "wood_squeak_01.ogg",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.315,
+       "fade_out_ms": 160,
+       "gain_db": -2,
+       "lowpass": 3500,
+       "rate": 0.75
+      },
+      {
+       "pack": "oga_fantasy-sound-effects-tinysized-sfx",
+       "file": "sfx-cc0/floor-creak-01.wav",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.48,
+       "fade_out_ms": 250,
+       "gain_db": -1,
+       "lowpass": 3200,
+       "rate": 0.8,
+       "delay_ms": 120
+      },
+      {
+       "pack": "ia_red-library-foley-props-1",
+       "file": "R16-38-Drawers Open Shut.mp3",
+       "mode": "raw",
+       "start": 7.6451,
+       "fade_in_ms": 1.5,
+       "max_len": 0.52,
+       "fade_out_ms": 300,
+       "gain_db": -3,
+       "lowpass": 3000,
+       "delay_ms": 230
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - dragging metal.wav",
+       "mode": "raw",
+       "start": 3.55,
+       "fade_in_ms": 40,
+       "max_len": 0.315,
+       "fade_out_ms": 250,
+       "gain_db": -9,
+       "lowpass": 1400,
+       "rate": 0.75
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_100-cc0-metal-and-wood-sfx",
+       "file": "wood_squeak_02.ogg",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.315,
+       "fade_out_ms": 160,
+       "gain_db": -2,
+       "lowpass": 3500,
+       "rate": 0.75
+      },
+      {
+       "pack": "oga_fantasy-sound-effects-tinysized-sfx",
+       "file": "sfx-cc0/floor-creak-01.wav",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.48,
+       "fade_out_ms": 250,
+       "gain_db": -1,
+       "lowpass": 3200,
+       "rate": 0.8,
+       "delay_ms": 120
+      },
+      {
+       "pack": "ia_red-library-foley-props-1",
+       "file": "R16-38-Drawers Open Shut.mp3",
+       "mode": "raw",
+       "start": 5.3621,
+       "fade_in_ms": 1.5,
+       "max_len": 0.52,
+       "fade_out_ms": 300,
+       "gain_db": -3,
+       "lowpass": 3000,
+       "delay_ms": 230
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - dragging metal.wav",
+       "mode": "raw",
+       "start": 6.85,
+       "fade_in_ms": 40,
+       "max_len": 0.315,
+       "fade_out_ms": 250,
+       "gain_db": -9,
+       "lowpass": 1400,
+       "rate": 0.75
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_100-cc0-metal-and-wood-sfx",
+       "file": "wood_squeak_01.ogg",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.315,
+       "fade_out_ms": 160,
+       "gain_db": -2,
+       "lowpass": 3500,
+       "rate": 0.75
+      },
+      {
+       "pack": "oga_fantasy-sound-effects-tinysized-sfx",
+       "file": "sfx-cc0/floor-creak-01.wav",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.48,
+       "fade_out_ms": 250,
+       "gain_db": -1,
+       "lowpass": 3200,
+       "rate": 0.8,
+       "delay_ms": 120
+      },
+      {
+       "pack": "ia_red-library-foley-props-1",
+       "file": "R16-38-Drawers Open Shut.mp3",
+       "mode": "raw",
+       "start": 8.1226,
+       "fade_in_ms": 1.5,
+       "max_len": 0.52,
+       "fade_out_ms": 300,
+       "gain_db": -3,
+       "lowpass": 3000,
+       "delay_ms": 230
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - dragging metal.wav",
+       "mode": "raw",
+       "start": 9.25,
+       "fade_in_ms": 40,
+       "max_len": 0.315,
+       "fade_out_ms": 250,
+       "gain_db": -9,
+       "lowpass": 1400,
+       "rate": 0.75
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "yong_furniture_land": {
+   "category": "foley",
+   "volume_db": 2.1,
+   "note": "NE-630：桌子帳櫃砸在地上：很重的木頭聲，抽屜撞開，裡面的東西散出來",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - wood on wood 2.wav",
+       "mode": "raw",
+       "start": 0.6848,
+       "fade_in_ms": 1.5,
+       "max_len": 0.2736,
+       "fade_out_ms": 260,
+       "gain_db": 0,
+       "lowpass": 1600,
+       "rate": 0.72
+      },
+      {
+       "pack": "oga_35-wooden-crackshitsdestructions",
+       "file": "wood_impact/impactwood07.mp3.flac",
+       "mode": "raw",
+       "start": 0.1265,
+       "fade_in_ms": 1.5,
+       "max_len": 0.3696,
+       "fade_out_ms": 300,
+       "gain_db": -2,
+       "lowpass": 6500,
+       "rate": 0.88
+      },
+      {
+       "pack": "ia_red-library-foley-props-1",
+       "file": "R16-38-Drawers Open Shut.mp3",
+       "mode": "raw",
+       "start": 8.2424,
+       "fade_in_ms": 1.5,
+       "max_len": 0.288,
+       "fade_out_ms": 192.0,
+       "gain_db": -4,
+       "lowpass": 4500,
+       "rate": 0.9,
+       "delay_ms": 70
+      },
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_metal_falling_01.ogg",
+       "mode": "raw",
+       "start": 0.27,
+       "fade_in_ms": 1.5,
+       "max_len": 0.42,
+       "fade_out_ms": 300,
+       "gain_db": -13,
+       "lowpass": 6000,
+       "highpass": 400,
+       "delay_ms": 190
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - wood on wood 2.wav",
+       "mode": "raw",
+       "start": 1.214,
+       "fade_in_ms": 1.5,
+       "max_len": 0.2736,
+       "fade_out_ms": 260,
+       "gain_db": 0,
+       "lowpass": 1600,
+       "rate": 0.72
+      },
+      {
+       "pack": "oga_35-wooden-crackshitsdestructions",
+       "file": "wood_impact/impactwood13.mp3.flac",
+       "mode": "raw",
+       "start": 0.138,
+       "fade_in_ms": 1.5,
+       "max_len": 0.3696,
+       "fade_out_ms": 300,
+       "gain_db": -2,
+       "lowpass": 6500,
+       "rate": 0.88
+      },
+      {
+       "pack": "ia_red-library-foley-props-1",
+       "file": "R16-38-Drawers Open Shut.mp3",
+       "mode": "raw",
+       "start": 16.6433,
+       "fade_in_ms": 1.5,
+       "max_len": 0.288,
+       "fade_out_ms": 192.0,
+       "gain_db": -4,
+       "lowpass": 4500,
+       "rate": 0.9,
+       "delay_ms": 70
+      },
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_metal_falling_02.ogg",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.42,
+       "fade_out_ms": 300,
+       "gain_db": -13,
+       "lowpass": 6000,
+       "highpass": 400,
+       "delay_ms": 190
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - wood on wood 2.wav",
+       "mode": "raw",
+       "start": 3.2877,
+       "fade_in_ms": 1.5,
+       "max_len": 0.2736,
+       "fade_out_ms": 260,
+       "gain_db": 0,
+       "lowpass": 1600,
+       "rate": 0.72
+      },
+      {
+       "pack": "oga_35-wooden-crackshitsdestructions",
+       "file": "wood_impact/impactwood10.mp3.flac",
+       "mode": "raw",
+       "start": 0.0511,
+       "fade_in_ms": 1.5,
+       "max_len": 0.3696,
+       "fade_out_ms": 300,
+       "gain_db": -2,
+       "lowpass": 6500,
+       "rate": 0.88
+      },
+      {
+       "pack": "ia_red-library-foley-props-1",
+       "file": "R16-38-Drawers Open Shut.mp3",
+       "mode": "raw",
+       "start": 0.9715,
+       "fade_in_ms": 1.5,
+       "max_len": 0.288,
+       "fade_out_ms": 192.0,
+       "gain_db": -4,
+       "lowpass": 4500,
+       "rate": 0.9,
+       "delay_ms": 70
+      },
+      {
+       "pack": "oga_100-cc0-metal-and-wood-sfx",
+       "file": "metal_falling_01.ogg",
+       "mode": "raw",
+       "start": 0.21,
+       "fade_in_ms": 1.5,
+       "max_len": 0.42,
+       "fade_out_ms": 300,
+       "gain_db": -13,
+       "lowpass": 6000,
+       "highpass": 400,
+       "delay_ms": 190
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - wood on wood 2.wav",
+       "mode": "raw",
+       "start": 2.7959,
+       "fade_in_ms": 1.5,
+       "max_len": 0.2736,
+       "fade_out_ms": 260,
+       "gain_db": 0,
+       "lowpass": 1600,
+       "rate": 0.72
+      },
+      {
+       "pack": "oga_35-wooden-crackshitsdestructions",
+       "file": "wood_impact/impactwood15.mp3.flac",
+       "mode": "raw",
+       "start": 0.1204,
+       "fade_in_ms": 1.5,
+       "max_len": 0.3696,
+       "fade_out_ms": 300,
+       "gain_db": -2,
+       "lowpass": 6500,
+       "rate": 0.88
+      },
+      {
+       "pack": "ia_red-library-foley-props-1",
+       "file": "R16-38-Drawers Open Shut.mp3",
+       "mode": "raw",
+       "start": 8.2424,
+       "fade_in_ms": 1.5,
+       "max_len": 0.288,
+       "fade_out_ms": 192.0,
+       "gain_db": -4,
+       "lowpass": 4500,
+       "rate": 0.9,
+       "delay_ms": 70
+      },
+      {
+       "pack": "oga_100-cc0-metal-and-wood-sfx",
+       "file": "metal_falling_02.ogg",
+       "mode": "raw",
+       "start": 0.1,
+       "fade_in_ms": 1.5,
+       "max_len": 0.42,
+       "fade_out_ms": 300,
+       "gain_db": -13,
+       "lowpass": 6000,
+       "highpass": 400,
+       "delay_ms": 190
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "yong_furniture_shove": {
+   "category": "foley",
+   "volume_db": -0.4,
+   "note": "NE-630：用力推回去，家具在他手上晃：木頭撞一下，抽屜喀喀響",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - wood on wood 2.wav",
+       "mode": "raw",
+       "start": 3.2877,
+       "fade_in_ms": 1.5,
+       "max_len": 0.209,
+       "fade_out_ms": 132.0,
+       "gain_db": 0,
+       "lowpass": 2200,
+       "rate": 0.95
+      },
+      {
+       "pack": "ia_red-library-foley-props-1",
+       "file": "R16-38-Drawers Open Shut.mp3",
+       "mode": "raw",
+       "start": 0.4879,
+       "fade_in_ms": 1.5,
+       "max_len": 0.26,
+       "fade_out_ms": 180,
+       "gain_db": -4,
+       "lowpass": 4500,
+       "delay_ms": 30
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - wood on wood 2.wav",
+       "mode": "raw",
+       "start": 2.7959,
+       "fade_in_ms": 1.5,
+       "max_len": 0.209,
+       "fade_out_ms": 132.0,
+       "gain_db": 0,
+       "lowpass": 2200,
+       "rate": 0.95
+      },
+      {
+       "pack": "ia_red-library-foley-props-1",
+       "file": "R16-38-Drawers Open Shut.mp3",
+       "mode": "raw",
+       "start": 0.6344,
+       "fade_in_ms": 1.5,
+       "max_len": 0.26,
+       "fade_out_ms": 180,
+       "gain_db": -4,
+       "lowpass": 4500,
+       "delay_ms": 30
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - wood on wood 2.wav",
+       "mode": "raw",
+       "start": 4.86,
+       "fade_in_ms": 1.5,
+       "max_len": 0.209,
+       "fade_out_ms": 132.0,
+       "gain_db": 0,
+       "lowpass": 2200,
+       "rate": 0.95
+      },
+      {
+       "pack": "ia_red-library-foley-props-1",
+       "file": "R16-38-Drawers Open Shut.mp3",
+       "mode": "raw",
+       "start": 7.7834,
+       "fade_in_ms": 1.5,
+       "max_len": 0.26,
+       "fade_out_ms": 180,
+       "gain_db": -4,
+       "lowpass": 4500,
+       "delay_ms": 30
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "yong_baton_drop": {
+   "category": "foley",
+   "volume_db": -5.7,
+   "note": "NE-630：鐵棍脫手掉在地上：鏗，彈兩下，滾一小段",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - more metal hammering.wav",
+       "mode": "raw",
+       "start": 0.6912,
+       "fade_in_ms": 1.5,
+       "max_len": 0.221,
+       "fade_out_ms": 200,
+       "gain_db": 0,
+       "lowpass": 8000,
+       "rate": 0.85
+      },
+      {
+       "pack": "oga_31-pings-and-metal-filing-sounds",
+       "file": "pings and scrapes/pings and scrapes - Marker #1.wav",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.378,
+       "fade_out_ms": 330,
+       "gain_db": -9,
+       "rate": 0.9
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - more metal hammering.wav",
+       "mode": "raw",
+       "start": 0.9934,
+       "fade_in_ms": 1.5,
+       "max_len": 0.184,
+       "fade_out_ms": 120.0,
+       "gain_db": -6,
+       "lowpass": 7500,
+       "rate": 0.92,
+       "delay_ms": 190
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - more metal hammering.wav",
+       "mode": "raw",
+       "start": 1.6203,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1615,
+       "fade_out_ms": 102.0,
+       "gain_db": -11,
+       "lowpass": 7000,
+       "rate": 0.95,
+       "delay_ms": 320
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - dragging metal.wav",
+       "mode": "raw",
+       "start": 3.55,
+       "fade_in_ms": 20,
+       "max_len": 0.429,
+       "fade_out_ms": 260,
+       "gain_db": -15,
+       "lowpass": 4500,
+       "highpass": 300,
+       "rate": 1.3,
+       "delay_ms": 430
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - more metal hammering.wav",
+       "mode": "raw",
+       "start": 0.9934,
+       "fade_in_ms": 1.5,
+       "max_len": 0.221,
+       "fade_out_ms": 200,
+       "gain_db": 0,
+       "lowpass": 8000,
+       "rate": 0.85
+      },
+      {
+       "pack": "oga_31-pings-and-metal-filing-sounds",
+       "file": "pings and scrapes/pings and scrapes - Marker #4.wav",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.378,
+       "fade_out_ms": 330,
+       "gain_db": -9,
+       "rate": 0.9
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - more metal hammering.wav",
+       "mode": "raw",
+       "start": 1.6203,
+       "fade_in_ms": 1.5,
+       "max_len": 0.184,
+       "fade_out_ms": 120.0,
+       "gain_db": -6,
+       "lowpass": 7500,
+       "rate": 0.92,
+       "delay_ms": 215
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - more metal hammering.wav",
+       "mode": "raw",
+       "start": 2.2046,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1615,
+       "fade_out_ms": 102.0,
+       "gain_db": -11,
+       "lowpass": 7000,
+       "rate": 0.95,
+       "delay_ms": 350
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - dragging metal.wav",
+       "mode": "raw",
+       "start": 6.85,
+       "fade_in_ms": 20,
+       "max_len": 0.429,
+       "fade_out_ms": 260,
+       "gain_db": -15,
+       "lowpass": 4500,
+       "highpass": 300,
+       "rate": 1.3,
+       "delay_ms": 430
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - more metal hammering.wav",
+       "mode": "raw",
+       "start": 1.6203,
+       "fade_in_ms": 1.5,
+       "max_len": 0.221,
+       "fade_out_ms": 200,
+       "gain_db": 0,
+       "lowpass": 8000,
+       "rate": 0.85
+      },
+      {
+       "pack": "oga_31-pings-and-metal-filing-sounds",
+       "file": "pings and scrapes/pings and scrapes - Marker #7.wav",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.378,
+       "fade_out_ms": 330,
+       "gain_db": -9,
+       "rate": 0.9
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - more metal hammering.wav",
+       "mode": "raw",
+       "start": 2.2046,
+       "fade_in_ms": 1.5,
+       "max_len": 0.184,
+       "fade_out_ms": 120.0,
+       "gain_db": -6,
+       "lowpass": 7500,
+       "rate": 0.92,
+       "delay_ms": 180
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - more metal hammering.wav",
+       "mode": "raw",
+       "start": 2.509,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1615,
+       "fade_out_ms": 102.0,
+       "gain_db": -11,
+       "lowpass": 7000,
+       "rate": 0.95,
+       "delay_ms": 300
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - dragging metal.wav",
+       "mode": "raw",
+       "start": 9.25,
+       "fade_in_ms": 20,
+       "max_len": 0.429,
+       "fade_out_ms": 260,
+       "gain_db": -15,
+       "lowpass": 4500,
+       "highpass": 300,
+       "rate": 1.3,
+       "delay_ms": 430
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "yong_baton_stuck": {
+   "category": "foley",
+   "volume_db": 3.0,
+   "note": "NE-630：鐵棍打進木頭卡住：木頭裂一下，棍子還在抖",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-impacts",
+       "file": "R27-18-Axe Hits Wood Door.mp3",
+       "mode": "raw",
+       "start": 1.2701,
+       "fade_in_ms": 1.5,
+       "max_len": 0.234,
+       "fade_out_ms": 180,
+       "gain_db": 0,
+       "lowpass": 6500,
+       "rate": 0.9
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - wood on wood 2.wav",
+       "mode": "raw",
+       "start": 1.214,
+       "fade_in_ms": 1.5,
+       "max_len": 0.18,
+       "fade_out_ms": 120.0,
+       "gain_db": -4,
+       "lowpass": 1400,
+       "rate": 0.9
+      },
+      {
+       "pack": "oga_31-pings-and-metal-filing-sounds",
+       "file": "pings and scrapes/pings and scrapes - Marker #1.wav",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.294,
+       "fade_out_ms": 330,
+       "gain_db": -9,
+       "lowpass": 4500,
+       "rate": 0.7,
+       "delay_ms": 15
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-impacts",
+       "file": "R27-18-Axe Hits Wood Door.mp3",
+       "mode": "raw",
+       "start": 11.6265,
+       "fade_in_ms": 1.5,
+       "max_len": 0.234,
+       "fade_out_ms": 180,
+       "gain_db": 0,
+       "lowpass": 6500,
+       "rate": 0.9
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - wood on wood 2.wav",
+       "mode": "raw",
+       "start": 3.2877,
+       "fade_in_ms": 1.5,
+       "max_len": 0.18,
+       "fade_out_ms": 120.0,
+       "gain_db": -4,
+       "lowpass": 1400,
+       "rate": 0.9
+      },
+      {
+       "pack": "oga_31-pings-and-metal-filing-sounds",
+       "file": "pings and scrapes/pings and scrapes - Marker #4.wav",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.294,
+       "fade_out_ms": 330,
+       "gain_db": -9,
+       "lowpass": 4500,
+       "rate": 0.7,
+       "delay_ms": 15
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-impacts",
+       "file": "R27-18-Axe Hits Wood Door.mp3",
+       "mode": "raw",
+       "start": 19.8179,
+       "fade_in_ms": 1.5,
+       "max_len": 0.234,
+       "fade_out_ms": 180,
+       "gain_db": 0,
+       "lowpass": 6500,
+       "rate": 0.9
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - wood on wood 2.wav",
+       "mode": "raw",
+       "start": 2.7959,
+       "fade_in_ms": 1.5,
+       "max_len": 0.18,
+       "fade_out_ms": 120.0,
+       "gain_db": -4,
+       "lowpass": 1400,
+       "rate": 0.9
+      },
+      {
+       "pack": "oga_31-pings-and-metal-filing-sounds",
+       "file": "pings and scrapes/pings and scrapes - Marker #7.wav",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.294,
+       "fade_out_ms": 330,
+       "gain_db": -9,
+       "lowpass": 4500,
+       "rate": 0.7,
+       "delay_ms": 15
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "atropos_nail_throw": {
+   "category": "foley",
+   "volume_db": -6.2,
+   "note": "NE-630：裁把釘子甩出去：短短一聲破風，後面拖著放線的聲音",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-07.flac",
+       "mode": "raw",
+       "start": 0.0261,
+       "fade_in_ms": 1.5,
+       "max_len": 0.2,
+       "fade_out_ms": 130,
+       "gain_db": 0,
+       "lowpass": 6000,
+       "highpass": 300
+      },
+      {
+       "pack": "oga_scrapes",
+       "file": "scrape-5.ogg",
+       "mode": "raw",
+       "start": 0.03,
+       "fade_in_ms": 20,
+       "max_len": 0.528,
+       "fade_out_ms": 220,
+       "gain_db": -5,
+       "lowpass": 9500,
+       "highpass": 1500,
+       "rate": 1.6,
+       "delay_ms": 30
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-03.flac",
+       "mode": "raw",
+       "start": 0.0527,
+       "fade_in_ms": 1.5,
+       "max_len": 0.2,
+       "fade_out_ms": 130,
+       "gain_db": 0,
+       "lowpass": 6000,
+       "highpass": 300
+      },
+      {
+       "pack": "oga_scrapes",
+       "file": "scrape-7.ogg",
+       "mode": "raw",
+       "start": 0.03,
+       "fade_in_ms": 20,
+       "max_len": 0.528,
+       "fade_out_ms": 220,
+       "gain_db": -5,
+       "lowpass": 9500,
+       "highpass": 1500,
+       "rate": 1.6,
+       "delay_ms": 30
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-08.flac",
+       "mode": "raw",
+       "start": 0.0305,
+       "fade_in_ms": 1.5,
+       "max_len": 0.2,
+       "fade_out_ms": 130,
+       "gain_db": 0,
+       "lowpass": 6000,
+       "highpass": 300
+      },
+      {
+       "pack": "oga_scrapes",
+       "file": "scrape-8.ogg",
+       "mode": "raw",
+       "start": 0.03,
+       "fade_in_ms": 20,
+       "max_len": 0.528,
+       "fade_out_ms": 220,
+       "gain_db": -5,
+       "lowpass": 9500,
+       "highpass": 1500,
+       "rate": 1.6,
+       "delay_ms": 30
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "atropos_nail_set": {
+   "category": "foley",
+   "volume_db": -1.7,
+   "note": "NE-630：釘子釘進水泥：叮一下很實，掉一點碎石",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - metal hammering 4.wav",
+       "mode": "raw",
+       "start": 1.1599,
+       "fade_in_ms": 1.5,
+       "max_len": 0.216,
+       "fade_out_ms": 190,
+       "gain_db": 0,
+       "lowpass": 9500,
+       "rate": 0.9
+      },
+      {
+       "pack": "oga_100-cc0-sfx-2",
+       "file": "sfx100v2_stones_01.ogg",
+       "mode": "raw",
+       "start": 0.017,
+       "fade_in_ms": 1.5,
+       "max_len": 0.11,
+       "fade_out_ms": 66.0,
+       "gain_db": -1,
+       "lowpass": 5500
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 5.9585,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 54.0,
+       "gain_db": -5,
+       "lowpass": 900
+      },
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_rock_breaking_02.ogg",
+       "mode": "raw",
+       "start": 0.456,
+       "fade_in_ms": 1.5,
+       "max_len": 0.26,
+       "fade_out_ms": 156.0,
+       "gain_db": -14,
+       "lowpass": 7000,
+       "highpass": 700,
+       "delay_ms": 70
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - metal hammering 4.wav",
+       "mode": "raw",
+       "start": 1.5789,
+       "fade_in_ms": 1.5,
+       "max_len": 0.216,
+       "fade_out_ms": 190,
+       "gain_db": 0,
+       "lowpass": 9500,
+       "rate": 0.9
+      },
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_rock_breaking_01.ogg",
+       "mode": "raw",
+       "start": 0.009,
+       "fade_in_ms": 1.5,
+       "max_len": 0.11,
+       "fade_out_ms": 66.0,
+       "gain_db": -1,
+       "lowpass": 5500
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 7.1098,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 54.0,
+       "gain_db": -5,
+       "lowpass": 900
+      },
+      {
+       "pack": "oga_100-cc0-sfx-2",
+       "file": "sfx100v2_stones_02.ogg",
+       "mode": "raw",
+       "start": 0.0209,
+       "fade_in_ms": 1.5,
+       "max_len": 0.26,
+       "fade_out_ms": 156.0,
+       "gain_db": -14,
+       "lowpass": 7000,
+       "highpass": 700,
+       "delay_ms": 70
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - metal hammering 4.wav",
+       "mode": "raw",
+       "start": 2.0212,
+       "fade_in_ms": 1.5,
+       "max_len": 0.216,
+       "fade_out_ms": 190,
+       "gain_db": 0,
+       "lowpass": 9500,
+       "rate": 0.9
+      },
+      {
+       "pack": "oga_breaking-rock",
+       "file": "rock_break_0.ogg",
+       "mode": "raw",
+       "start": 0.016,
+       "fade_in_ms": 1.5,
+       "max_len": 0.11,
+       "fade_out_ms": 66.0,
+       "gain_db": -1,
+       "lowpass": 5500
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 9.992,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 54.0,
+       "gain_db": -5,
+       "lowpass": 900
+      },
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_rock_falling_05.ogg",
+       "mode": "raw",
+       "start": 0.0339,
+       "fade_in_ms": 1.5,
+       "max_len": 0.26,
+       "fade_out_ms": 156.0,
+       "gain_db": -14,
+       "lowpass": 7000,
+       "highpass": 700,
+       "delay_ms": 70
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - metal hammering 4.wav",
+       "mode": "raw",
+       "start": 3.8514,
+       "fade_in_ms": 1.5,
+       "max_len": 0.216,
+       "fade_out_ms": 190,
+       "gain_db": 0,
+       "lowpass": 9500,
+       "rate": 0.9
+      },
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_rock_falling_02.ogg",
+       "mode": "raw",
+       "start": 0.2255,
+       "fade_in_ms": 1.5,
+       "max_len": 0.11,
+       "fade_out_ms": 66.0,
+       "gain_db": -1,
+       "lowpass": 5500
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 12.9835,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 54.0,
+       "gain_db": -5,
+       "lowpass": 900
+      },
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_rock_falling_08.ogg",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.26,
+       "fade_out_ms": 156.0,
+       "gain_db": -14,
+       "lowpass": 7000,
+       "highpass": 700,
+       "delay_ms": 70
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "atropos_nail_kick": {
+   "category": "foley",
+   "volume_db": -5.6,
+   "note": "NE-630：釘子被踢開：鏗一下，尖端在地上刮過去",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - more metal hammering.wav",
+       "mode": "raw",
+       "start": 0.6912,
+       "fade_in_ms": 1.5,
+       "max_len": 0.207,
+       "fade_out_ms": 108.0,
+       "gain_db": 0,
+       "lowpass": 9000,
+       "rate": 1.15
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/sword-table-leg-scrape-01.wav",
+       "mode": "raw",
+       "start": 0.1708,
+       "fade_in_ms": 10,
+       "max_len": 0.363,
+       "fade_out_ms": 250,
+       "gain_db": -4,
+       "lowpass": 8500,
+       "highpass": 600,
+       "rate": 1.1,
+       "delay_ms": 25
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - more metal hammering.wav",
+       "mode": "raw",
+       "start": 0.9934,
+       "fade_in_ms": 1.5,
+       "max_len": 0.207,
+       "fade_out_ms": 108.0,
+       "gain_db": 0,
+       "lowpass": 9000,
+       "rate": 1.15
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/sword-table-leg-scrape-02.wav",
+       "mode": "raw",
+       "start": 0.1702,
+       "fade_in_ms": 10,
+       "max_len": 0.363,
+       "fade_out_ms": 250,
+       "gain_db": -4,
+       "lowpass": 8500,
+       "highpass": 600,
+       "rate": 1.1,
+       "delay_ms": 25
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - more metal hammering.wav",
+       "mode": "raw",
+       "start": 1.6203,
+       "fade_in_ms": 1.5,
+       "max_len": 0.207,
+       "fade_out_ms": 108.0,
+       "gain_db": 0,
+       "lowpass": 9000,
+       "rate": 1.15
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/sword-table-leg-scrape-03.wav",
+       "mode": "raw",
+       "start": 0.1707,
+       "fade_in_ms": 10,
+       "max_len": 0.363,
+       "fade_out_ms": 250,
+       "gain_db": -4,
+       "lowpass": 8500,
+       "highpass": 600,
+       "rate": 1.1,
+       "delay_ms": 25
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - more metal hammering.wav",
+       "mode": "raw",
+       "start": 2.2046,
+       "fade_in_ms": 1.5,
+       "max_len": 0.207,
+       "fade_out_ms": 108.0,
+       "gain_db": 0,
+       "lowpass": 9000,
+       "rate": 1.15
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/sword-table-leg-scrape-04.wav",
+       "mode": "raw",
+       "start": 0.17,
+       "fade_in_ms": 10,
+       "max_len": 0.363,
+       "fade_out_ms": 250,
+       "gain_db": -4,
+       "lowpass": 8500,
+       "highpass": 600,
+       "rate": 1.1,
+       "delay_ms": 25
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "atropos_line_tighten": {
+   "category": "foley",
+   "volume_db": -7.0,
+   "note": "NE-630：線越拉越緊：鋼索吱吱撐著，愈來愈響，收在要落下的那一刻",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_creaky-door-hinge-spooky",
+       "file": "creaky_door_hinge.wav",
+       "mode": "raw",
+       "start": 0.98,
+       "fade_in_ms": 350,
+       "max_len": 1.125,
+       "fade_out_ms": 50,
+       "gain_db": -2,
+       "lowpass": 6500,
+       "highpass": 500,
+       "rate": 1.25
+      },
+      {
+       "pack": "fs_cc0-sword-ring",
+       "file": "577619_13023338-hq.mp3",
+       "mode": "raw",
+       "start": 0.05,
+       "fade_in_ms": 780,
+       "max_len": 0.72,
+       "fade_out_ms": 50,
+       "gain_db": -3,
+       "lowpass": 8000,
+       "highpass": 900,
+       "rate": 0.8
+      },
+      {
+       "pack": "oga_chain-winch-sounds",
+       "file": "winch - Marker #2.wav",
+       "mode": "raw",
+       "start": 0.335,
+       "fade_in_ms": 1.5,
+       "max_len": 0.117,
+       "fade_out_ms": 54.0,
+       "gain_db": -9,
+       "highpass": 600,
+       "rate": 1.3,
+       "delay_ms": 140
+      },
+      {
+       "pack": "oga_chain-winch-sounds",
+       "file": "winch - Marker #5.wav",
+       "mode": "raw",
+       "start": 0.83,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1215,
+       "fade_out_ms": 54.0,
+       "gain_db": -7,
+       "highpass": 600,
+       "rate": 1.35,
+       "delay_ms": 470
+      },
+      {
+       "pack": "oga_chain-winch-sounds",
+       "file": "winch - Marker #6.wav",
+       "mode": "raw",
+       "start": 0.705,
+       "fade_in_ms": 1.5,
+       "max_len": 0.126,
+       "fade_out_ms": 54.0,
+       "gain_db": -5,
+       "highpass": 600,
+       "rate": 1.4,
+       "delay_ms": 700
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_creaky-door-hinge-spooky",
+       "file": "creaky_door_hinge.wav",
+       "mode": "raw",
+       "start": 1.72,
+       "fade_in_ms": 350,
+       "max_len": 1.125,
+       "fade_out_ms": 50,
+       "gain_db": -2,
+       "lowpass": 6500,
+       "highpass": 500,
+       "rate": 1.25
+      },
+      {
+       "pack": "fs_cc0-sword-ring",
+       "file": "581594_5487341-hq.mp3",
+       "mode": "raw",
+       "start": 0.5,
+       "fade_in_ms": 780,
+       "max_len": 0.72,
+       "fade_out_ms": 50,
+       "gain_db": -3,
+       "lowpass": 8000,
+       "highpass": 900,
+       "rate": 0.8
+      },
+      {
+       "pack": "oga_chain-winch-sounds",
+       "file": "winch - Marker #5.wav",
+       "mode": "raw",
+       "start": 0.83,
+       "fade_in_ms": 1.5,
+       "max_len": 0.117,
+       "fade_out_ms": 54.0,
+       "gain_db": -9,
+       "highpass": 600,
+       "rate": 1.3,
+       "delay_ms": 140
+      },
+      {
+       "pack": "oga_chain-winch-sounds",
+       "file": "winch - Marker #6.wav",
+       "mode": "raw",
+       "start": 0.705,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1215,
+       "fade_out_ms": 54.0,
+       "gain_db": -7,
+       "highpass": 600,
+       "rate": 1.35,
+       "delay_ms": 470
+      },
+      {
+       "pack": "oga_chain-winch-sounds",
+       "file": "winch - Marker #7.wav",
+       "mode": "raw",
+       "start": 0.36,
+       "fade_in_ms": 1.5,
+       "max_len": 0.126,
+       "fade_out_ms": 54.0,
+       "gain_db": -5,
+       "highpass": 600,
+       "rate": 1.4,
+       "delay_ms": 700
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "atropos_line_release": {
+   "category": "foley",
+   "volume_db": 3.5,
+   "note": "NE-630：線放開抽下來：鞭子一樣脆的一響",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-weapons-misc",
+       "file": "R21-43-Whip Cracks.mp3",
+       "mode": "raw",
+       "start": 10.1842,
+       "fade_in_ms": 1.5,
+       "max_len": 0.13,
+       "fade_out_ms": 90,
+       "gain_db": 0,
+       "lowpass": 10000,
+       "highpass": 200
+      },
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-05.flac",
+       "mode": "raw",
+       "start": 0.0618,
+       "fade_in_ms": 1.5,
+       "max_len": 0.24,
+       "fade_out_ms": 130,
+       "gain_db": -5,
+       "lowpass": 7000,
+       "highpass": 300,
+       "rate": 1.2
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/sword-knife-clash-13.wav",
+       "mode": "raw",
+       "start": 0.0214,
+       "fade_in_ms": 1.5,
+       "max_len": 0.12,
+       "fade_out_ms": 72.0,
+       "gain_db": -10,
+       "highpass": 2000
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-weapons-misc",
+       "file": "R21-43-Whip Cracks.mp3",
+       "mode": "raw",
+       "start": 13.6156,
+       "fade_in_ms": 1.5,
+       "max_len": 0.13,
+       "fade_out_ms": 90,
+       "gain_db": 0,
+       "lowpass": 10000,
+       "highpass": 200
+      },
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-07.flac",
+       "mode": "raw",
+       "start": 0.0261,
+       "fade_in_ms": 1.5,
+       "max_len": 0.24,
+       "fade_out_ms": 130,
+       "gain_db": -5,
+       "lowpass": 7000,
+       "highpass": 300,
+       "rate": 1.2
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/sword-knife-clash-14.wav",
+       "mode": "raw",
+       "start": 0.0347,
+       "fade_in_ms": 1.5,
+       "max_len": 0.12,
+       "fade_out_ms": 72.0,
+       "gain_db": -10,
+       "highpass": 2000
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-weapons-misc",
+       "file": "R21-43-Whip Cracks.mp3",
+       "mode": "raw",
+       "start": 16.3065,
+       "fade_in_ms": 1.5,
+       "max_len": 0.13,
+       "fade_out_ms": 90,
+       "gain_db": 0,
+       "lowpass": 10000,
+       "highpass": 200
+      },
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-03.flac",
+       "mode": "raw",
+       "start": 0.0527,
+       "fade_in_ms": 1.5,
+       "max_len": 0.24,
+       "fade_out_ms": 130,
+       "gain_db": -5,
+       "lowpass": 7000,
+       "highpass": 300,
+       "rate": 1.2
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/sword-knife-clash-15.wav",
+       "mode": "raw",
+       "start": 0.0125,
+       "fade_in_ms": 1.5,
+       "max_len": 0.12,
+       "fade_out_ms": 72.0,
+       "gain_db": -10,
+       "highpass": 2000
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-weapons-misc",
+       "file": "R21-43-Whip Cracks.mp3",
+       "mode": "raw",
+       "start": 16.6304,
+       "fade_in_ms": 1.5,
+       "max_len": 0.13,
+       "fade_out_ms": 90,
+       "gain_db": 0,
+       "lowpass": 10000,
+       "highpass": 200
+      },
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-08.flac",
+       "mode": "raw",
+       "start": 0.0305,
+       "fade_in_ms": 1.5,
+       "max_len": 0.24,
+       "fade_out_ms": 130,
+       "gain_db": -5,
+       "lowpass": 7000,
+       "highpass": 300,
+       "rate": 1.2
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/sword-knife-clash-16.wav",
+       "mode": "raw",
+       "start": 0.0172,
+       "fade_in_ms": 1.5,
+       "max_len": 0.12,
+       "fade_out_ms": 72.0,
+       "gain_db": -10,
+       "highpass": 2000
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "atropos_line_hit": {
+   "category": "foley",
+   "volume_db": -0.6,
+   "note": "NE-630：線砸在地上，把東西切斷：短而重的一下，地面裂，鋼線還在嗡",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-doors",
+       "file": "R09-01-Metal Door Slam.mp3",
+       "mode": "raw",
+       "start": 0.99,
+       "fade_in_ms": 1.5,
+       "max_len": 0.297,
+       "fade_out_ms": 220,
+       "gain_db": 0,
+       "lowpass": 1500,
+       "rate": 0.9
+      },
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_rock_breaking_01.ogg",
+       "mode": "raw",
+       "start": 0.009,
+       "fade_in_ms": 1.5,
+       "max_len": 0.13,
+       "fade_out_ms": 78.0,
+       "gain_db": -2,
+       "lowpass": 7000
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - metal hammering 4.wav",
+       "mode": "raw",
+       "start": 1.5789,
+       "fade_in_ms": 1.5,
+       "max_len": 0.14,
+       "fade_out_ms": 120.0,
+       "gain_db": -5,
+       "lowpass": 7000,
+       "rate": 0.7
+      },
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_rock_breaking_02.ogg",
+       "mode": "raw",
+       "start": 0.456,
+       "fade_in_ms": 1.5,
+       "max_len": 0.42,
+       "fade_out_ms": 280,
+       "gain_db": -10,
+       "lowpass": 7000,
+       "highpass": 500,
+       "delay_ms": 60
+      },
+      {
+       "pack": "fs_cc0-sword-ring",
+       "file": "577619_13023338-hq.mp3",
+       "mode": "raw",
+       "start": 0.05,
+       "fade_in_ms": 1.5,
+       "max_len": 0.35,
+       "fade_out_ms": 600,
+       "gain_db": -13,
+       "lowpass": 4000,
+       "rate": 0.5,
+       "delay_ms": 20
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-impacts",
+       "file": "R19-29-Banging, Open and Close Large Metal Door.mp3",
+       "mode": "raw",
+       "start": 0.42,
+       "fade_in_ms": 1.5,
+       "max_len": 0.297,
+       "fade_out_ms": 220,
+       "gain_db": 0,
+       "lowpass": 1500,
+       "rate": 0.9
+      },
+      {
+       "pack": "oga_breaking-rock",
+       "file": "rock_break_0.ogg",
+       "mode": "raw",
+       "start": 0.016,
+       "fade_in_ms": 1.5,
+       "max_len": 0.13,
+       "fade_out_ms": 78.0,
+       "gain_db": -2,
+       "lowpass": 7000
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - metal hammering 4.wav",
+       "mode": "raw",
+       "start": 2.0212,
+       "fade_in_ms": 1.5,
+       "max_len": 0.14,
+       "fade_out_ms": 120.0,
+       "gain_db": -5,
+       "lowpass": 7000,
+       "rate": 0.7
+      },
+      {
+       "pack": "oga_100-cc0-sfx-2",
+       "file": "sfx100v2_stones_02.ogg",
+       "mode": "raw",
+       "start": 0.0209,
+       "fade_in_ms": 1.5,
+       "max_len": 0.42,
+       "fade_out_ms": 280,
+       "gain_db": -10,
+       "lowpass": 7000,
+       "highpass": 500,
+       "delay_ms": 60
+      },
+      {
+       "pack": "fs_cc0-sword-ring",
+       "file": "581594_5487341-hq.mp3",
+       "mode": "raw",
+       "start": 0.5,
+       "fade_in_ms": 1.5,
+       "max_len": 0.35,
+       "fade_out_ms": 600,
+       "gain_db": -13,
+       "lowpass": 4000,
+       "rate": 0.5,
+       "delay_ms": 20
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-impacts",
+       "file": "R19-29-Banging, Open and Close Large Metal Door.mp3",
+       "mode": "raw",
+       "start": 4.14,
+       "fade_in_ms": 1.5,
+       "max_len": 0.297,
+       "fade_out_ms": 220,
+       "gain_db": 0,
+       "lowpass": 1500,
+       "rate": 0.9
+      },
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_rock_falling_02.ogg",
+       "mode": "raw",
+       "start": 0.2255,
+       "fade_in_ms": 1.5,
+       "max_len": 0.13,
+       "fade_out_ms": 78.0,
+       "gain_db": -2,
+       "lowpass": 7000
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - metal hammering 4.wav",
+       "mode": "raw",
+       "start": 3.8514,
+       "fade_in_ms": 1.5,
+       "max_len": 0.14,
+       "fade_out_ms": 120.0,
+       "gain_db": -5,
+       "lowpass": 7000,
+       "rate": 0.7
+      },
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_rock_falling_05.ogg",
+       "mode": "raw",
+       "start": 0.0339,
+       "fade_in_ms": 1.5,
+       "max_len": 0.42,
+       "fade_out_ms": 280,
+       "gain_db": -10,
+       "lowpass": 7000,
+       "highpass": 500,
+       "delay_ms": 60
+      },
+      {
+       "pack": "fs_cc0-sword-ring",
+       "file": "320521_2906614-hq.mp3",
+       "mode": "raw",
+       "start": 0.1,
+       "fade_in_ms": 1.5,
+       "max_len": 0.35,
+       "fade_out_ms": 600,
+       "gain_db": -13,
+       "lowpass": 4000,
+       "rate": 0.5,
+       "delay_ms": 20
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-doors",
+       "file": "R09-01-Metal Door Slam.mp3",
+       "mode": "raw",
+       "start": 0.99,
+       "fade_in_ms": 1.5,
+       "max_len": 0.297,
+       "fade_out_ms": 220,
+       "gain_db": 0,
+       "lowpass": 1500,
+       "rate": 0.9
+      },
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_rock_falling_01.ogg",
+       "mode": "raw",
+       "start": 0.2195,
+       "fade_in_ms": 1.5,
+       "max_len": 0.13,
+       "fade_out_ms": 78.0,
+       "gain_db": -2,
+       "lowpass": 7000
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - metal hammering 4.wav",
+       "mode": "raw",
+       "start": 5.6677,
+       "fade_in_ms": 1.5,
+       "max_len": 0.14,
+       "fade_out_ms": 120.0,
+       "gain_db": -5,
+       "lowpass": 7000,
+       "rate": 0.7
+      },
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_rock_falling_08.ogg",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.42,
+       "fade_out_ms": 280,
+       "gain_db": -10,
+       "lowpass": 7000,
+       "highpass": 500,
+       "delay_ms": 60
+      },
+      {
+       "pack": "fs_cc0-sword-ring",
+       "file": "175957_2542588-hq.mp3",
+       "mode": "raw",
+       "start": 0.22,
+       "fade_in_ms": 1.5,
+       "max_len": 0.35,
+       "fade_out_ms": 600,
+       "gain_db": -13,
+       "lowpass": 4000,
+       "rate": 0.5,
+       "delay_ms": 20
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "atropos_line_dark": {
+   "category": "foley",
+   "volume_db": -4.6,
+   "note": "NE-630：全黑裡那條線繃在兩頭：鋼線低低地嗡，一直往上爬，1.1 秒到頂就是她要衝",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "fs_cc0-sword-ring",
+       "file": "581594_5487341-hq.mp3",
+       "mode": "raw",
+       "start": 0.5,
+       "fade_in_ms": 750,
+       "max_len": 0.594,
+       "fade_out_ms": 40,
+       "gain_db": 0,
+       "lowpass": 5000,
+       "highpass": 200,
+       "rate": 0.55
+      },
+      {
+       "pack": "oga_electric-buzz",
+       "file": "buzz_0.ogg",
+       "mode": "raw",
+       "start": 0.1,
+       "fade_in_ms": 700,
+       "max_len": 1.0,
+       "fade_out_ms": 60,
+       "gain_db": -9,
+       "lowpass": 1800,
+       "highpass": 90
+      },
+      {
+       "pack": "oga_creaky-door-hinge-spooky",
+       "file": "creaky_door_hinge.wav",
+       "mode": "raw",
+       "start": 1.72,
+       "fade_in_ms": 400,
+       "max_len": 0.868,
+       "fade_out_ms": 40,
+       "gain_db": -6,
+       "lowpass": 6000,
+       "highpass": 700,
+       "rate": 1.4,
+       "delay_ms": 440
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "fs_cc0-sword-ring",
+       "file": "320521_2906614-hq.mp3",
+       "mode": "raw",
+       "start": 0.1,
+       "fade_in_ms": 750,
+       "max_len": 0.594,
+       "fade_out_ms": 40,
+       "gain_db": 0,
+       "lowpass": 5000,
+       "highpass": 200,
+       "rate": 0.55
+      },
+      {
+       "pack": "oga_electric-buzz",
+       "file": "buzz_0.ogg",
+       "mode": "raw",
+       "start": 0.35,
+       "fade_in_ms": 700,
+       "max_len": 1.0,
+       "fade_out_ms": 60,
+       "gain_db": -9,
+       "lowpass": 1800,
+       "highpass": 90
+      },
+      {
+       "pack": "oga_creaky-door-hinge-spooky",
+       "file": "creaky_door_hinge.wav",
+       "mode": "raw",
+       "start": 0.98,
+       "fade_in_ms": 400,
+       "max_len": 0.868,
+       "fade_out_ms": 40,
+       "gain_db": -6,
+       "lowpass": 6000,
+       "highpass": 700,
+       "rate": 1.4,
+       "delay_ms": 440
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "fs_cc0-sword-ring",
+       "file": "175957_2542588-hq.mp3",
+       "mode": "raw",
+       "start": 0.22,
+       "fade_in_ms": 750,
+       "max_len": 0.594,
+       "fade_out_ms": 40,
+       "gain_db": 0,
+       "lowpass": 5000,
+       "highpass": 200,
+       "rate": 0.55
+      },
+      {
+       "pack": "oga_electric-buzz",
+       "file": "buzz_0.ogg",
+       "mode": "raw",
+       "start": 0.1,
+       "fade_in_ms": 700,
+       "max_len": 1.0,
+       "fade_out_ms": 60,
+       "gain_db": -9,
+       "lowpass": 1800,
+       "highpass": 90
+      },
+      {
+       "pack": "oga_creaky-door-hinge-spooky",
+       "file": "creaky_door_hinge.wav",
+       "mode": "raw",
+       "start": 1.72,
+       "fade_in_ms": 400,
+       "max_len": 0.868,
+       "fade_out_ms": 40,
+       "gain_db": -6,
+       "lowpass": 6000,
+       "highpass": 700,
+       "rate": 1.4,
+       "delay_ms": 440
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "atropos_ruler_break": {
+   "category": "foley",
+   "volume_db": -2.9,
+   "note": "NE-630：裁的量尺斷掉：鋼片啪地折斷，彈一下，碎片落地",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - metal hammering 4.wav",
+       "mode": "raw",
+       "start": 2.0212,
+       "fade_in_ms": 1.5,
+       "max_len": 0.17,
+       "fade_out_ms": 102.0,
+       "gain_db": 0,
+       "lowpass": 9500
+      },
+      {
+       "pack": "ia_red-library-impacts",
+       "file": "R27-18-Axe Hits Wood Door.mp3",
+       "mode": "raw",
+       "start": 11.6265,
+       "fade_in_ms": 1.5,
+       "max_len": 0.11,
+       "fade_out_ms": 66.0,
+       "gain_db": -5,
+       "lowpass": 7000,
+       "highpass": 500
+      },
+      {
+       "pack": "oga_100-cc0-metal-and-wood-sfx",
+       "file": "metal_spring_02.ogg",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.462,
+       "fade_out_ms": 320,
+       "gain_db": -6,
+       "rate": 1.1,
+       "delay_ms": 10
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/sword-knife-clash-13.wav",
+       "mode": "raw",
+       "start": 0.0214,
+       "fade_in_ms": 1.5,
+       "max_len": 0.18,
+       "fade_out_ms": 108.0,
+       "gain_db": -10,
+       "highpass": 900,
+       "delay_ms": 260
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/sword-knife-clash-15.wav",
+       "mode": "raw",
+       "start": 0.0125,
+       "fade_in_ms": 1.5,
+       "max_len": 0.16,
+       "fade_out_ms": 96.0,
+       "gain_db": -14,
+       "highpass": 900,
+       "delay_ms": 390
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - metal hammering 4.wav",
+       "mode": "raw",
+       "start": 3.8514,
+       "fade_in_ms": 1.5,
+       "max_len": 0.17,
+       "fade_out_ms": 102.0,
+       "gain_db": 0,
+       "lowpass": 9500
+      },
+      {
+       "pack": "ia_red-library-impacts",
+       "file": "R27-18-Axe Hits Wood Door.mp3",
+       "mode": "raw",
+       "start": 19.8179,
+       "fade_in_ms": 1.5,
+       "max_len": 0.11,
+       "fade_out_ms": 66.0,
+       "gain_db": -5,
+       "lowpass": 7000,
+       "highpass": 500
+      },
+      {
+       "pack": "oga_100-cc0-metal-and-wood-sfx",
+       "file": "metal_spring_01.ogg",
+       "mode": "raw",
+       "start": 0.03,
+       "fade_in_ms": 1.5,
+       "max_len": 0.462,
+       "fade_out_ms": 320,
+       "gain_db": -6,
+       "rate": 1.1,
+       "delay_ms": 10
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/sword-knife-clash-14.wav",
+       "mode": "raw",
+       "start": 0.0347,
+       "fade_in_ms": 1.5,
+       "max_len": 0.18,
+       "fade_out_ms": 108.0,
+       "gain_db": -10,
+       "highpass": 900,
+       "delay_ms": 260
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/sword-knife-clash-16.wav",
+       "mode": "raw",
+       "start": 0.0172,
+       "fade_in_ms": 1.5,
+       "max_len": 0.16,
+       "fade_out_ms": 96.0,
+       "gain_db": -14,
+       "highpass": 900,
+       "delay_ms": 390
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "gate_call": {
+   "category": "foley",
+   "volume_db": -1.1,
+   "note": "NE-630：叫號：老喇叭開起來沙一下，櫃檯鈴叮、咚兩聲",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-communications",
+       "file": "R18-23-Shortwave Radio Tunes Randomly.mp3",
+       "mode": "raw",
+       "start": 16.8,
+       "fade_in_ms": 5,
+       "max_len": 0.17,
+       "fade_out_ms": 60,
+       "gain_db": -12,
+       "lowpass": 3200,
+       "highpass": 500
+      },
+      {
+       "pack": "oga_31-pings-and-metal-filing-sounds",
+       "file": "pings and scrapes/pings and scrapes - Marker #1.wav",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.8125,
+       "fade_out_ms": 430,
+       "gain_db": 0,
+       "lowpass": 4200,
+       "highpass": 450,
+       "rate": 1.25,
+       "delay_ms": 110
+      },
+      {
+       "pack": "oga_31-pings-and-metal-filing-sounds",
+       "file": "pings and scrapes/pings and scrapes - Marker #1.wav",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.99,
+       "fade_out_ms": 750,
+       "gain_db": 0,
+       "lowpass": 4000,
+       "highpass": 350,
+       "rate": 0.99,
+       "delay_ms": 490
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "gate_scan_aim": {
+   "category": "foley",
+   "volume_db": -8.9,
+   "note": "NE-630：掃描臂轉過來對準：接點喀一下，小馬達轉到位停住",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_mechanical-sounds",
+       "file": "clank1.wav",
+       "mode": "raw",
+       "start": 0.1729,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 54.0,
+       "gain_db": -2,
+       "lowpass": 5000
+      },
+      {
+       "pack": "ia_red-library-machines-1",
+       "file": "R12-51-Steady Motor Running.mp3",
+       "mode": "raw",
+       "start": 3.0,
+       "fade_in_ms": 60,
+       "max_len": 0.714,
+       "fade_out_ms": 70,
+       "gain_db": -2,
+       "lowpass": 4500,
+       "highpass": 250,
+       "rate": 1.7,
+       "delay_ms": 40
+      },
+      {
+       "pack": "oga_chain-winch-sounds",
+       "file": "winch - Marker #2.wav",
+       "mode": "raw",
+       "start": 0.335,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 60.0,
+       "gain_db": -5,
+       "lowpass": 4500,
+       "rate": 0.9,
+       "delay_ms": 450
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_mechanical-sounds",
+       "file": "lightclunk1.wav",
+       "mode": "raw",
+       "start": 0.1035,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 54.0,
+       "gain_db": -2,
+       "lowpass": 5000
+      },
+      {
+       "pack": "ia_red-library-machines-1",
+       "file": "R12-51-Steady Motor Running.mp3",
+       "mode": "raw",
+       "start": 5.0,
+       "fade_in_ms": 60,
+       "max_len": 0.714,
+       "fade_out_ms": 70,
+       "gain_db": -2,
+       "lowpass": 4500,
+       "highpass": 250,
+       "rate": 1.7,
+       "delay_ms": 40
+      },
+      {
+       "pack": "oga_chain-winch-sounds",
+       "file": "winch - Marker #5.wav",
+       "mode": "raw",
+       "start": 0.83,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 60.0,
+       "gain_db": -5,
+       "lowpass": 4500,
+       "rate": 0.9,
+       "delay_ms": 450
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_mechanical-sounds",
+       "file": "clank1.wav",
+       "mode": "raw",
+       "start": 0.1729,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 54.0,
+       "gain_db": -2,
+       "lowpass": 5000
+      },
+      {
+       "pack": "ia_red-library-machines-1",
+       "file": "R12-51-Steady Motor Running.mp3",
+       "mode": "raw",
+       "start": 7.0,
+       "fade_in_ms": 60,
+       "max_len": 0.714,
+       "fade_out_ms": 70,
+       "gain_db": -2,
+       "lowpass": 4500,
+       "highpass": 250,
+       "rate": 1.7,
+       "delay_ms": 40
+      },
+      {
+       "pack": "oga_chain-winch-sounds",
+       "file": "winch - Marker #6.wav",
+       "mode": "raw",
+       "start": 0.705,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 60.0,
+       "gain_db": -5,
+       "lowpass": 4500,
+       "rate": 0.9,
+       "delay_ms": 450
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "gate_scan": {
+   "category": "foley",
+   "volume_db": -4.7,
+   "note": "NE-630：掃描光掃過來：燈管起火，嗡一聲拉過去",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "fs_cc0-emp",
+       "file": "651471_3379512-hq.mp3",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.05,
+       "fade_out_ms": 30.0,
+       "gain_db": -6,
+       "lowpass": 8500
+      },
+      {
+       "pack": "oga_electric-buzz",
+       "file": "buzz_0.ogg",
+       "mode": "raw",
+       "start": 0.38,
+       "fade_in_ms": 20,
+       "max_len": 0.516,
+       "fade_out_ms": 200,
+       "gain_db": 0,
+       "lowpass": 6500,
+       "highpass": 180,
+       "rate": 1.2
+      },
+      {
+       "pack": "fs_cc0-emp",
+       "file": "560765_8919922-hq.mp3",
+       "mode": "raw",
+       "start": 0.62,
+       "fade_in_ms": 30,
+       "max_len": 0.4,
+       "fade_out_ms": 220,
+       "gain_db": -6,
+       "lowpass": 8500,
+       "highpass": 900
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "fs_cc0-emp",
+       "file": "740268_14631530-hq.mp3",
+       "mode": "raw",
+       "start": 0.6,
+       "fade_in_ms": 1.5,
+       "max_len": 0.05,
+       "fade_out_ms": 30.0,
+       "gain_db": -6,
+       "lowpass": 8500
+      },
+      {
+       "pack": "oga_electric-buzz",
+       "file": "buzz_0.ogg",
+       "mode": "raw",
+       "start": 0.07,
+       "fade_in_ms": 20,
+       "max_len": 0.516,
+       "fade_out_ms": 200,
+       "gain_db": 0,
+       "lowpass": 6500,
+       "highpass": 180,
+       "rate": 1.2
+      },
+      {
+       "pack": "fs_cc0-emp",
+       "file": "560765_8919922-hq.mp3",
+       "mode": "raw",
+       "start": 1.6,
+       "fade_in_ms": 30,
+       "max_len": 0.4,
+       "fade_out_ms": 220,
+       "gain_db": -6,
+       "lowpass": 8500,
+       "highpass": 900
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_electricity-sound-effects-0",
+       "file": "spark.wav",
+       "mode": "raw",
+       "start": 0.13,
+       "fade_in_ms": 1.5,
+       "max_len": 0.05,
+       "fade_out_ms": 30.0,
+       "gain_db": -6,
+       "lowpass": 8500
+      },
+      {
+       "pack": "oga_electric-buzz",
+       "file": "buzz_0.ogg",
+       "mode": "raw",
+       "start": 0.6,
+       "fade_in_ms": 20,
+       "max_len": 0.516,
+       "fade_out_ms": 200,
+       "gain_db": 0,
+       "lowpass": 6500,
+       "highpass": 180,
+       "rate": 1.2
+      },
+      {
+       "pack": "fs_cc0-emp",
+       "file": "560765_8919922-hq.mp3",
+       "mode": "raw",
+       "start": 2.45,
+       "fade_in_ms": 30,
+       "max_len": 0.4,
+       "fade_out_ms": 220,
+       "gain_db": -6,
+       "lowpass": 8500,
+       "highpass": 900
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "gate_bar_up": {
+   "category": "foley",
+   "volume_db": -6.1,
+   "note": "NE-630：橫桿升起來：鎖喀一聲開，絞盤一格一格把它拉上去，一秒到頂",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-impacts",
+       "file": "R19-29-Banging, Open and Close Large Metal Door.mp3",
+       "mode": "raw",
+       "start": 0.42,
+       "fade_in_ms": 1.5,
+       "max_len": 0.156,
+       "fade_out_ms": 78.0,
+       "gain_db": -3,
+       "lowpass": 2500,
+       "rate": 1.2
+      },
+      {
+       "pack": "oga_chain-winch-sounds",
+       "file": "winch - Marker #9.wav",
+       "mode": "raw",
+       "start": 0.42,
+       "fade_in_ms": 15,
+       "max_len": 0.684,
+       "fade_out_ms": 200,
+       "gain_db": 0,
+       "lowpass": 4500,
+       "rate": 0.72,
+       "delay_ms": 60
+      },
+      {
+       "pack": "ia_red-library-machines-1",
+       "file": "R12-51-Steady Motor Running.mp3",
+       "mode": "raw",
+       "start": 2.0,
+       "fade_in_ms": 80,
+       "max_len": 0.9,
+       "fade_out_ms": 250,
+       "gain_db": -7,
+       "lowpass": 1500,
+       "rate": 0.9,
+       "delay_ms": 50
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-impacts",
+       "file": "R19-29-Banging, Open and Close Large Metal Door.mp3",
+       "mode": "raw",
+       "start": 4.14,
+       "fade_in_ms": 1.5,
+       "max_len": 0.156,
+       "fade_out_ms": 78.0,
+       "gain_db": -3,
+       "lowpass": 2500,
+       "rate": 1.2
+      },
+      {
+       "pack": "oga_chain-winch-sounds",
+       "file": "winch - Marker #8.wav",
+       "mode": "raw",
+       "start": 1.55,
+       "fade_in_ms": 15,
+       "max_len": 0.684,
+       "fade_out_ms": 200,
+       "gain_db": 0,
+       "lowpass": 4500,
+       "rate": 0.72,
+       "delay_ms": 60
+      },
+      {
+       "pack": "ia_red-library-machines-1",
+       "file": "R12-51-Steady Motor Running.mp3",
+       "mode": "raw",
+       "start": 5.0,
+       "fade_in_ms": 80,
+       "max_len": 0.9,
+       "fade_out_ms": 250,
+       "gain_db": -7,
+       "lowpass": 1500,
+       "rate": 0.9,
+       "delay_ms": 50
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-doors",
+       "file": "R09-01-Metal Door Slam.mp3",
+       "mode": "raw",
+       "start": 0.99,
+       "fade_in_ms": 1.5,
+       "max_len": 0.156,
+       "fade_out_ms": 78.0,
+       "gain_db": -3,
+       "lowpass": 2500,
+       "rate": 1.2
+      },
+      {
+       "pack": "oga_chain-winch-sounds",
+       "file": "winch - Marker #9.wav",
+       "mode": "raw",
+       "start": 1.0,
+       "fade_in_ms": 15,
+       "max_len": 0.684,
+       "fade_out_ms": 200,
+       "gain_db": 0,
+       "lowpass": 4500,
+       "rate": 0.72,
+       "delay_ms": 60
+      },
+      {
+       "pack": "ia_red-library-machines-1",
+       "file": "R12-51-Steady Motor Running.mp3",
+       "mode": "raw",
+       "start": 8.0,
+       "fade_in_ms": 80,
+       "max_len": 0.9,
+       "fade_out_ms": 250,
+       "gain_db": -7,
+       "lowpass": 1500,
+       "rate": 0.9,
+       "delay_ms": 50
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "gate_counterweight": {
+   "category": "foley",
+   "volume_db": -0.9,
+   "note": "NE-630：橫桿到頂，後面的配重落到底：很沉的一塊鐵墩住，鐵鍊跟著抖",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-doors",
+       "file": "R09-01-Metal Door Slam.mp3",
+       "mode": "raw",
+       "start": 0.99,
+       "fade_in_ms": 1.5,
+       "max_len": 0.2856,
+       "fade_out_ms": 300,
+       "gain_db": 0,
+       "lowpass": 1100,
+       "rate": 0.68
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - wood on wood 2.wav",
+       "mode": "raw",
+       "start": 0.6848,
+       "fade_in_ms": 1.5,
+       "max_len": 0.132,
+       "fade_out_ms": 132.0,
+       "gain_db": -3,
+       "lowpass": 700,
+       "rate": 0.6
+      },
+      {
+       "pack": "oga_chain-winch-sounds",
+       "file": "winch - Marker #2.wav",
+       "mode": "raw",
+       "start": 0.335,
+       "fade_in_ms": 1.5,
+       "max_len": 0.104,
+       "fade_out_ms": 78.0,
+       "gain_db": -9,
+       "lowpass": 5000,
+       "rate": 0.8,
+       "delay_ms": 60
+      },
+      {
+       "pack": "oga_chain-winch-sounds",
+       "file": "winch - Marker #6.wav",
+       "mode": "raw",
+       "start": 0.705,
+       "fade_in_ms": 1.5,
+       "max_len": 0.102,
+       "fade_out_ms": 72.0,
+       "gain_db": -13,
+       "lowpass": 5000,
+       "rate": 0.85,
+       "delay_ms": 170
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-impacts",
+       "file": "R19-29-Banging, Open and Close Large Metal Door.mp3",
+       "mode": "raw",
+       "start": 0.42,
+       "fade_in_ms": 1.5,
+       "max_len": 0.2856,
+       "fade_out_ms": 300,
+       "gain_db": 0,
+       "lowpass": 1100,
+       "rate": 0.68
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - wood on wood 2.wav",
+       "mode": "raw",
+       "start": 1.214,
+       "fade_in_ms": 1.5,
+       "max_len": 0.132,
+       "fade_out_ms": 132.0,
+       "gain_db": -3,
+       "lowpass": 700,
+       "rate": 0.6
+      },
+      {
+       "pack": "oga_chain-winch-sounds",
+       "file": "winch - Marker #5.wav",
+       "mode": "raw",
+       "start": 0.83,
+       "fade_in_ms": 1.5,
+       "max_len": 0.104,
+       "fade_out_ms": 78.0,
+       "gain_db": -9,
+       "lowpass": 5000,
+       "rate": 0.8,
+       "delay_ms": 60
+      },
+      {
+       "pack": "oga_chain-winch-sounds",
+       "file": "winch - Marker #7.wav",
+       "mode": "raw",
+       "start": 0.36,
+       "fade_in_ms": 1.5,
+       "max_len": 0.102,
+       "fade_out_ms": 72.0,
+       "gain_db": -13,
+       "lowpass": 5000,
+       "rate": 0.85,
+       "delay_ms": 170
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-impacts",
+       "file": "R19-29-Banging, Open and Close Large Metal Door.mp3",
+       "mode": "raw",
+       "start": 4.14,
+       "fade_in_ms": 1.5,
+       "max_len": 0.2856,
+       "fade_out_ms": 300,
+       "gain_db": 0,
+       "lowpass": 1100,
+       "rate": 0.68
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - wood on wood 2.wav",
+       "mode": "raw",
+       "start": 3.2877,
+       "fade_in_ms": 1.5,
+       "max_len": 0.132,
+       "fade_out_ms": 132.0,
+       "gain_db": -3,
+       "lowpass": 700,
+       "rate": 0.6
+      },
+      {
+       "pack": "oga_chain-winch-sounds",
+       "file": "winch - Marker #6.wav",
+       "mode": "raw",
+       "start": 0.705,
+       "fade_in_ms": 1.5,
+       "max_len": 0.104,
+       "fade_out_ms": 78.0,
+       "gain_db": -9,
+       "lowpass": 5000,
+       "rate": 0.8,
+       "delay_ms": 60
+      },
+      {
+       "pack": "oga_chain-winch-sounds",
+       "file": "winch - Marker #2.wav",
+       "mode": "raw",
+       "start": 0.695,
+       "fade_in_ms": 1.5,
+       "max_len": 0.102,
+       "fade_out_ms": 72.0,
+       "gain_db": -13,
+       "lowpass": 5000,
+       "rate": 0.85,
+       "delay_ms": 170
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "gate_bar_down": {
+   "category": "foley",
+   "volume_db": 2.0,
+   "note": "NE-630：橫桿砸下來：鐵桿打在托座上，整座門架跟著響",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - more metal hammering.wav",
+       "mode": "raw",
+       "start": 0.6912,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1488,
+       "fade_out_ms": 190,
+       "gain_db": -1,
+       "lowpass": 6500,
+       "rate": 0.62
+      },
+      {
+       "pack": "ia_red-library-doors",
+       "file": "R09-01-Metal Door Slam.mp3",
+       "mode": "raw",
+       "start": 0.99,
+       "fade_in_ms": 1.5,
+       "max_len": 0.323,
+       "fade_out_ms": 260,
+       "gain_db": 0,
+       "lowpass": 1800,
+       "rate": 0.85
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - low hammering.wav",
+       "mode": "raw",
+       "start": 4.24,
+       "fade_in_ms": 1.5,
+       "max_len": 0.336,
+       "fade_out_ms": 330,
+       "gain_db": -8,
+       "lowpass": 2500,
+       "rate": 0.8,
+       "delay_ms": 15
+      },
+      {
+       "pack": "oga_31-pings-and-metal-filing-sounds",
+       "file": "pings and scrapes/pings and scrapes - Marker #1.wav",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.35,
+       "fade_out_ms": 560,
+       "gain_db": -14,
+       "lowpass": 3500,
+       "rate": 0.5,
+       "delay_ms": 20
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - more metal hammering.wav",
+       "mode": "raw",
+       "start": 0.9934,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1488,
+       "fade_out_ms": 190,
+       "gain_db": -1,
+       "lowpass": 6500,
+       "rate": 0.62
+      },
+      {
+       "pack": "ia_red-library-impacts",
+       "file": "R19-29-Banging, Open and Close Large Metal Door.mp3",
+       "mode": "raw",
+       "start": 0.42,
+       "fade_in_ms": 1.5,
+       "max_len": 0.323,
+       "fade_out_ms": 260,
+       "gain_db": 0,
+       "lowpass": 1800,
+       "rate": 0.85
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - low hammering.wav",
+       "mode": "raw",
+       "start": 4.65,
+       "fade_in_ms": 1.5,
+       "max_len": 0.336,
+       "fade_out_ms": 330,
+       "gain_db": -8,
+       "lowpass": 2500,
+       "rate": 0.8,
+       "delay_ms": 15
+      },
+      {
+       "pack": "oga_31-pings-and-metal-filing-sounds",
+       "file": "pings and scrapes/pings and scrapes - Marker #4.wav",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.35,
+       "fade_out_ms": 560,
+       "gain_db": -14,
+       "lowpass": 3500,
+       "rate": 0.5,
+       "delay_ms": 20
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - more metal hammering.wav",
+       "mode": "raw",
+       "start": 1.6203,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1488,
+       "fade_out_ms": 190,
+       "gain_db": -1,
+       "lowpass": 6500,
+       "rate": 0.62
+      },
+      {
+       "pack": "ia_red-library-impacts",
+       "file": "R19-29-Banging, Open and Close Large Metal Door.mp3",
+       "mode": "raw",
+       "start": 4.14,
+       "fade_in_ms": 1.5,
+       "max_len": 0.323,
+       "fade_out_ms": 260,
+       "gain_db": 0,
+       "lowpass": 1800,
+       "rate": 0.85
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - low hammering.wav",
+       "mode": "raw",
+       "start": 5.065,
+       "fade_in_ms": 1.5,
+       "max_len": 0.336,
+       "fade_out_ms": 330,
+       "gain_db": -8,
+       "lowpass": 2500,
+       "rate": 0.8,
+       "delay_ms": 15
+      },
+      {
+       "pack": "oga_31-pings-and-metal-filing-sounds",
+       "file": "pings and scrapes/pings and scrapes - Marker #7.wav",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.35,
+       "fade_out_ms": 560,
+       "gain_db": -14,
+       "lowpass": 3500,
+       "rate": 0.5,
+       "delay_ms": 20
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "gate_bolt_out": {
+   "category": "foley",
+   "volume_db": -0.5,
+   "note": "NE-630：門架背後的螺栓被打斷：鐵崩一聲，螺栓飛出去掉在地上",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_fantasy-sound-effects-tinysized-sfx",
+       "file": "sfx-cc0/metal-hammer-hit-02.wav",
+       "mode": "raw",
+       "start": 0.0185,
+       "fade_in_ms": 1.5,
+       "max_len": 0.357,
+       "fade_out_ms": 320,
+       "gain_db": 0,
+       "lowpass": 7500,
+       "rate": 0.85
+      },
+      {
+       "pack": "ia_red-library-impacts",
+       "file": "R27-18-Axe Hits Wood Door.mp3",
+       "mode": "raw",
+       "start": 1.2701,
+       "fade_in_ms": 1.5,
+       "max_len": 0.12,
+       "fade_out_ms": 72.0,
+       "gain_db": -6,
+       "lowpass": 6000,
+       "highpass": 400
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/sword-knife-clash-14.wav",
+       "mode": "raw",
+       "start": 0.0347,
+       "fade_in_ms": 1.5,
+       "max_len": 0.13,
+       "fade_out_ms": 78.0,
+       "gain_db": -8,
+       "lowpass": 8000,
+       "delay_ms": 430
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/sword-knife-clash-16.wav",
+       "mode": "raw",
+       "start": 0.0172,
+       "fade_in_ms": 1.5,
+       "max_len": 0.11,
+       "fade_out_ms": 66.0,
+       "gain_db": -13,
+       "lowpass": 8000,
+       "delay_ms": 570
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_fantasy-sound-effects-tinysized-sfx",
+       "file": "sfx-cc0/metal-hammer-hit-01.wav",
+       "mode": "raw",
+       "start": 0.0216,
+       "fade_in_ms": 1.5,
+       "max_len": 0.357,
+       "fade_out_ms": 320,
+       "gain_db": 0,
+       "lowpass": 7500,
+       "rate": 0.85
+      },
+      {
+       "pack": "ia_red-library-impacts",
+       "file": "R27-18-Axe Hits Wood Door.mp3",
+       "mode": "raw",
+       "start": 11.6265,
+       "fade_in_ms": 1.5,
+       "max_len": 0.12,
+       "fade_out_ms": 72.0,
+       "gain_db": -6,
+       "lowpass": 6000,
+       "highpass": 400
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/sword-knife-clash-15.wav",
+       "mode": "raw",
+       "start": 0.0125,
+       "fade_in_ms": 1.5,
+       "max_len": 0.13,
+       "fade_out_ms": 78.0,
+       "gain_db": -8,
+       "lowpass": 8000,
+       "delay_ms": 470
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/sword-knife-clash-29.wav",
+       "mode": "raw",
+       "start": 0.0372,
+       "fade_in_ms": 1.5,
+       "max_len": 0.11,
+       "fade_out_ms": 66.0,
+       "gain_db": -13,
+       "lowpass": 8000,
+       "delay_ms": 620
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_fantasy-sound-effects-tinysized-sfx",
+       "file": "sfx-cc0/metal-hammer-hit-02.wav",
+       "mode": "raw",
+       "start": 0.0185,
+       "fade_in_ms": 1.5,
+       "max_len": 0.357,
+       "fade_out_ms": 320,
+       "gain_db": 0,
+       "lowpass": 7500,
+       "rate": 0.85
+      },
+      {
+       "pack": "ia_red-library-impacts",
+       "file": "R27-18-Axe Hits Wood Door.mp3",
+       "mode": "raw",
+       "start": 19.8179,
+       "fade_in_ms": 1.5,
+       "max_len": 0.12,
+       "fade_out_ms": 72.0,
+       "gain_db": -6,
+       "lowpass": 6000,
+       "highpass": 400
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/sword-knife-clash-16.wav",
+       "mode": "raw",
+       "start": 0.0172,
+       "fade_in_ms": 1.5,
+       "max_len": 0.13,
+       "fade_out_ms": 78.0,
+       "gain_db": -8,
+       "lowpass": 8000,
+       "delay_ms": 410
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/sword-knife-clash-13.wav",
+       "mode": "raw",
+       "start": 0.0214,
+       "fade_in_ms": 1.5,
+       "max_len": 0.11,
+       "fade_out_ms": 66.0,
+       "gain_db": -13,
+       "lowpass": 8000,
+       "delay_ms": 540
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "gate_clamp_hold": {
+   "category": "foley",
+   "volume_db": -5.9,
+   "note": "NE-630：撐著夾臂不讓它收起來：油壓推著，鐵臂嘎嘎作響",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_creaky-door-hinge-spooky",
+       "file": "creaky_door_hinge.wav",
+       "mode": "raw",
+       "start": 1.0,
+       "fade_in_ms": 40,
+       "max_len": 0.341,
+       "fade_out_ms": 300,
+       "gain_db": 0,
+       "lowpass": 2400,
+       "rate": 0.55
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - dragging metal.wav",
+       "mode": "raw",
+       "start": 3.55,
+       "fade_in_ms": 60,
+       "max_len": 0.312,
+       "fade_out_ms": 300,
+       "gain_db": -6,
+       "lowpass": 1300,
+       "rate": 0.6
+      },
+      {
+       "pack": "oga_steam-release-sounds",
+       "file": "steam hisses - Marker #1.wav",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 80,
+       "max_len": 0.336,
+       "fade_out_ms": 280,
+       "gain_db": -14,
+       "lowpass": 4500,
+       "highpass": 500,
+       "rate": 0.8,
+       "delay_ms": 120
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_creaky-door-hinge-spooky",
+       "file": "creaky_door_hinge.wav",
+       "mode": "raw",
+       "start": 1.75,
+       "fade_in_ms": 40,
+       "max_len": 0.341,
+       "fade_out_ms": 300,
+       "gain_db": 0,
+       "lowpass": 2400,
+       "rate": 0.55
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - dragging metal.wav",
+       "mode": "raw",
+       "start": 6.85,
+       "fade_in_ms": 60,
+       "max_len": 0.312,
+       "fade_out_ms": 300,
+       "gain_db": -6,
+       "lowpass": 1300,
+       "rate": 0.6
+      },
+      {
+       "pack": "oga_steam-release-sounds",
+       "file": "steam hisses - Marker #2.wav",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 80,
+       "max_len": 0.336,
+       "fade_out_ms": 280,
+       "gain_db": -14,
+       "lowpass": 4500,
+       "highpass": 500,
+       "rate": 0.8,
+       "delay_ms": 120
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_creaky-door-hinge-spooky",
+       "file": "creaky_door_hinge.wav",
+       "mode": "raw",
+       "start": 0.6,
+       "fade_in_ms": 40,
+       "max_len": 0.341,
+       "fade_out_ms": 300,
+       "gain_db": 0,
+       "lowpass": 2400,
+       "rate": 0.55
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - dragging metal.wav",
+       "mode": "raw",
+       "start": 9.25,
+       "fade_in_ms": 60,
+       "max_len": 0.312,
+       "fade_out_ms": 300,
+       "gain_db": -6,
+       "lowpass": 1300,
+       "rate": 0.6
+      },
+      {
+       "pack": "oga_steam-release-sounds",
+       "file": "steam hisses - Marker #3.wav",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 80,
+       "max_len": 0.336,
+       "fade_out_ms": 280,
+       "gain_db": -14,
+       "lowpass": 4500,
+       "highpass": 500,
+       "rate": 0.8,
+       "delay_ms": 120
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_creaky-door-hinge-spooky",
+       "file": "creaky_door_hinge.wav",
+       "mode": "raw",
+       "start": 1.0,
+       "fade_in_ms": 40,
+       "max_len": 0.341,
+       "fade_out_ms": 300,
+       "gain_db": 0,
+       "lowpass": 2400,
+       "rate": 0.55
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - dragging metal.wav",
+       "mode": "raw",
+       "start": 0.7,
+       "fade_in_ms": 60,
+       "max_len": 0.312,
+       "fade_out_ms": 300,
+       "gain_db": -6,
+       "lowpass": 1300,
+       "rate": 0.6
+      },
+      {
+       "pack": "oga_steam-release-sounds",
+       "file": "steam hisses - Marker #4.wav",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 80,
+       "max_len": 0.336,
+       "fade_out_ms": 280,
+       "gain_db": -14,
+       "lowpass": 4500,
+       "highpass": 500,
+       "rate": 0.8,
+       "delay_ms": 120
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "gate_clamp_shut": {
+   "category": "foley",
+   "volume_db": 1.4,
+   "note": "NE-630：兩支夾臂撞在一起：很重的鐵碰鐵，油壓跟著洩掉",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-doors",
+       "file": "R09-01-Metal Door Slam.mp3",
+       "mode": "raw",
+       "start": 0.99,
+       "fade_in_ms": 1.5,
+       "max_len": 0.392,
+       "fade_out_ms": 400,
+       "gain_db": 0,
+       "lowpass": 1700,
+       "rate": 0.7
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - more metal hammering.wav",
+       "mode": "raw",
+       "start": 0.9934,
+       "fade_in_ms": 1.5,
+       "max_len": 0.143,
+       "fade_out_ms": 156.0,
+       "gain_db": -3,
+       "lowpass": 6000,
+       "rate": 0.55
+      },
+      {
+       "pack": "oga_27-metal-audio-samples-sfx",
+       "file": "27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_04_44k_32bit_stereo.wav",
+       "mode": "raw",
+       "start": 0.0349,
+       "fade_in_ms": 1.5,
+       "max_len": 0.128,
+       "fade_out_ms": 96.0,
+       "gain_db": -3,
+       "lowpass": 3500,
+       "rate": 0.8
+      },
+      {
+       "pack": "oga_steam-release-sounds",
+       "file": "steam hisses - Marker #1.wav",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 20,
+       "max_len": 0.408,
+       "fade_out_ms": 350,
+       "gain_db": -11,
+       "lowpass": 6000,
+       "highpass": 500,
+       "rate": 0.85,
+       "delay_ms": 160
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-impacts",
+       "file": "R19-29-Banging, Open and Close Large Metal Door.mp3",
+       "mode": "raw",
+       "start": 0.42,
+       "fade_in_ms": 1.5,
+       "max_len": 0.392,
+       "fade_out_ms": 400,
+       "gain_db": 0,
+       "lowpass": 1700,
+       "rate": 0.7
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - more metal hammering.wav",
+       "mode": "raw",
+       "start": 1.6203,
+       "fade_in_ms": 1.5,
+       "max_len": 0.143,
+       "fade_out_ms": 156.0,
+       "gain_db": -3,
+       "lowpass": 6000,
+       "rate": 0.55
+      },
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_metal_hit_04.ogg",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.128,
+       "fade_out_ms": 96.0,
+       "gain_db": -3,
+       "lowpass": 3500,
+       "rate": 0.8
+      },
+      {
+       "pack": "oga_steam-release-sounds",
+       "file": "steam hisses - Marker #2.wav",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 20,
+       "max_len": 0.408,
+       "fade_out_ms": 350,
+       "gain_db": -11,
+       "lowpass": 6000,
+       "highpass": 500,
+       "rate": 0.85,
+       "delay_ms": 160
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-impacts",
+       "file": "R19-29-Banging, Open and Close Large Metal Door.mp3",
+       "mode": "raw",
+       "start": 4.14,
+       "fade_in_ms": 1.5,
+       "max_len": 0.392,
+       "fade_out_ms": 400,
+       "gain_db": 0,
+       "lowpass": 1700,
+       "rate": 0.7
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - more metal hammering.wav",
+       "mode": "raw",
+       "start": 2.2046,
+       "fade_in_ms": 1.5,
+       "max_len": 0.143,
+       "fade_out_ms": 156.0,
+       "gain_db": -3,
+       "lowpass": 6000,
+       "rate": 0.55
+      },
+      {
+       "pack": "oga_27-metal-audio-samples-sfx",
+       "file": "27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_09_44k_32bit_stereo.wav",
+       "mode": "raw",
+       "start": 0.01,
+       "fade_in_ms": 1.5,
+       "max_len": 0.128,
+       "fade_out_ms": 96.0,
+       "gain_db": -3,
+       "lowpass": 3500,
+       "rate": 0.8
+      },
+      {
+       "pack": "oga_steam-release-sounds",
+       "file": "steam hisses - Marker #3.wav",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 20,
+       "max_len": 0.408,
+       "fade_out_ms": 350,
+       "gain_db": -11,
+       "lowpass": 6000,
+       "highpass": 500,
+       "rate": 0.85,
+       "delay_ms": 160
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "gate_strap_open": {
+   "category": "foley",
+   "volume_db": -4.7,
+   "note": "NE-630：安全帶解開一條：扣環喀開，帶子抽過去",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/belt-buckle-03.wav",
+       "mode": "raw",
+       "start": 0.158,
+       "fade_in_ms": 1.5,
+       "max_len": 0.0765,
+       "fade_out_ms": 54.0,
+       "gain_db": 3,
+       "rate": 0.85
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/quiver-leather-squeeze-01.wav",
+       "mode": "raw",
+       "start": 0.041,
+       "fade_in_ms": 15,
+       "max_len": 0.38,
+       "fade_out_ms": 240,
+       "gain_db": -9,
+       "lowpass": 6000,
+       "highpass": 300,
+       "delay_ms": 70
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/belt-buckle-02.wav",
+       "mode": "raw",
+       "start": 0.0218,
+       "fade_in_ms": 1.5,
+       "max_len": 0.063,
+       "fade_out_ms": 42.0,
+       "gain_db": -10,
+       "rate": 0.9,
+       "delay_ms": 330
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/belt-buckle-02.wav",
+       "mode": "raw",
+       "start": 0.0218,
+       "fade_in_ms": 1.5,
+       "max_len": 0.0765,
+       "fade_out_ms": 54.0,
+       "gain_db": 3,
+       "rate": 0.85
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/quiver-leather-squeeze-02.wav",
+       "mode": "raw",
+       "start": 0.022,
+       "fade_in_ms": 15,
+       "max_len": 0.38,
+       "fade_out_ms": 240,
+       "gain_db": -9,
+       "lowpass": 6000,
+       "highpass": 300,
+       "delay_ms": 70
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/belt-buckle-03.wav",
+       "mode": "raw",
+       "start": 0.5599,
+       "fade_in_ms": 1.5,
+       "max_len": 0.063,
+       "fade_out_ms": 42.0,
+       "gain_db": -10,
+       "rate": 0.9,
+       "delay_ms": 330
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/belt-buckle-03.wav",
+       "mode": "raw",
+       "start": 0.5599,
+       "fade_in_ms": 1.5,
+       "max_len": 0.0765,
+       "fade_out_ms": 54.0,
+       "gain_db": 3,
+       "rate": 0.85
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/quiver-leather-squeeze-03.wav",
+       "mode": "raw",
+       "start": 0.0441,
+       "fade_in_ms": 15,
+       "max_len": 0.38,
+       "fade_out_ms": 240,
+       "gain_db": -9,
+       "lowpass": 6000,
+       "highpass": 300,
+       "delay_ms": 70
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/belt-buckle-03.wav",
+       "mode": "raw",
+       "start": 0.158,
+       "fade_in_ms": 1.5,
+       "max_len": 0.063,
+       "fade_out_ms": 42.0,
+       "gain_db": -10,
+       "rate": 0.9,
+       "delay_ms": 330
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "gate_clock_hit": {
+   "category": "foley",
+   "volume_db": -0.2,
+   "note": "NE-630：子彈打在大鐘上：鐘面噹一聲，指針的齒輪跳過幾格",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_metal-clang-sounds",
+       "file": "clang - Marker #10.wav",
+       "mode": "raw",
+       "start": 0.05,
+       "fade_in_ms": 1.5,
+       "max_len": 0.76,
+       "fade_out_ms": 620,
+       "gain_db": 0,
+       "lowpass": 5000,
+       "rate": 0.95
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - metal hammering 4.wav",
+       "mode": "raw",
+       "start": 1.1599,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 54.0,
+       "gain_db": -6,
+       "lowpass": 8000
+      },
+      {
+       "pack": "oga_clock-wind-sounds",
+       "file": "multiwind1.wav",
+       "mode": "raw",
+       "start": 0.02,
+       "fade_in_ms": 1.5,
+       "max_len": 0.52,
+       "fade_out_ms": 250,
+       "gain_db": -11,
+       "highpass": 300,
+       "rate": 0.8,
+       "delay_ms": 130
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_metal-clang-sounds",
+       "file": "clang - Marker #8.wav",
+       "mode": "raw",
+       "start": 0.05,
+       "fade_in_ms": 1.5,
+       "max_len": 0.76,
+       "fade_out_ms": 620,
+       "gain_db": 0,
+       "lowpass": 5000,
+       "rate": 0.95
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - metal hammering 4.wav",
+       "mode": "raw",
+       "start": 1.5789,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 54.0,
+       "gain_db": -6,
+       "lowpass": 8000
+      },
+      {
+       "pack": "oga_clock-wind-sounds",
+       "file": "multiwind2.wav",
+       "mode": "raw",
+       "start": 0.02,
+       "fade_in_ms": 1.5,
+       "max_len": 0.52,
+       "fade_out_ms": 250,
+       "gain_db": -11,
+       "highpass": 300,
+       "rate": 0.8,
+       "delay_ms": 130
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_metal-clang-sounds",
+       "file": "clang - Marker #9.wav",
+       "mode": "raw",
+       "start": 0.05,
+       "fade_in_ms": 1.5,
+       "max_len": 0.76,
+       "fade_out_ms": 620,
+       "gain_db": 0,
+       "lowpass": 5000,
+       "rate": 0.95
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - metal hammering 4.wav",
+       "mode": "raw",
+       "start": 2.0212,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 54.0,
+       "gain_db": -6,
+       "lowpass": 8000
+      },
+      {
+       "pack": "oga_clock-wind-sounds",
+       "file": "multiwind1.wav",
+       "mode": "raw",
+       "start": 0.02,
+       "fade_in_ms": 1.5,
+       "max_len": 0.52,
+       "fade_out_ms": 250,
+       "gain_db": -11,
+       "highpass": 300,
+       "rate": 0.8,
+       "delay_ms": 130
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "gate_clock_noon": {
+   "category": "foley",
+   "volume_db": -3.9,
+   "note": "NE-630：大鐘走到十二點：齒輪轉到位，慢慢敲四下",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_clock-wind-sounds",
+       "file": "multiwind1.wav",
+       "mode": "raw",
+       "start": 0.02,
+       "fade_in_ms": 1.5,
+       "max_len": 0.3,
+       "fade_out_ms": 150,
+       "gain_db": -6,
+       "lowpass": 5000,
+       "highpass": 200,
+       "rate": 0.6
+      },
+      {
+       "pack": "oga_metal-clang-sounds",
+       "file": "clang - Marker #1.wav",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 1.426,
+       "fade_out_ms": 1900,
+       "gain_db": 0.0,
+       "lowpass": 3600,
+       "rate": 0.62,
+       "delay_ms": 420
+      },
+      {
+       "pack": "oga_metal-clang-sounds",
+       "file": "clang - Marker #1.wav",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 1.426,
+       "fade_out_ms": 1900,
+       "gain_db": -0.6,
+       "lowpass": 3600,
+       "rate": 0.62,
+       "delay_ms": 1470
+      },
+      {
+       "pack": "oga_metal-clang-sounds",
+       "file": "clang - Marker #1.wav",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 1.426,
+       "fade_out_ms": 1900,
+       "gain_db": -1.2,
+       "lowpass": 3600,
+       "rate": 0.62,
+       "delay_ms": 2520
+      },
+      {
+       "pack": "oga_metal-clang-sounds",
+       "file": "clang - Marker #1.wav",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 1.426,
+       "fade_out_ms": 1900,
+       "gain_db": -1.7999999999999998,
+       "lowpass": 3600,
+       "rate": 0.62,
+       "delay_ms": 3570
+      },
+      {
+       "pack": "oga_27-metal-audio-samples-sfx",
+       "file": "27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_04_44k_32bit_stereo.wav",
+       "mode": "raw",
+       "start": 0.0349,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 54.0,
+       "gain_db": -10,
+       "lowpass": 1800,
+       "delay_ms": 420
+      },
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_metal_hit_04.ogg",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 54.0,
+       "gain_db": -10,
+       "lowpass": 1800,
+       "delay_ms": 1470
+      },
+      {
+       "pack": "oga_27-metal-audio-samples-sfx",
+       "file": "27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_09_44k_32bit_stereo.wav",
+       "mode": "raw",
+       "start": 0.01,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 54.0,
+       "gain_db": -10,
+       "lowpass": 1800,
+       "delay_ms": 2520
+      },
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_metal_hit_06.ogg",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 54.0,
+       "gain_db": -10,
+       "lowpass": 1800,
+       "delay_ms": 3570
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "gate_power_down": {
+   "category": "foley",
+   "volume_db": -4.9,
+   "note": "NE-630：大機器停下來：電閘拉掉，馬達愈轉愈慢，剩鐵件晃一下",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-impacts",
+       "file": "R19-29-Banging, Open and Close Large Metal Door.mp3",
+       "mode": "raw",
+       "start": 0.42,
+       "fade_in_ms": 1.5,
+       "max_len": 0.242,
+       "fade_out_ms": 132.0,
+       "gain_db": -2,
+       "lowpass": 2500,
+       "rate": 1.1
+      },
+      {
+       "pack": "ia_red-library-machines-1",
+       "file": "R03-30-Large Factory Machines Starts, Works, Stops.mp3",
+       "mode": "raw",
+       "start": 18.3,
+       "fade_in_ms": 20,
+       "max_len": 3.4,
+       "fade_out_ms": 1600,
+       "gain_db": 0,
+       "lowpass": 3500,
+       "delay_ms": 40
+      },
+      {
+       "pack": "ia_red-library-machines-1",
+       "file": "R12-51-Steady Motor Running.mp3",
+       "mode": "raw",
+       "start": 6.0,
+       "fade_in_ms": 20,
+       "max_len": 1.05,
+       "fade_out_ms": 1300,
+       "gain_db": -5,
+       "lowpass": 1200,
+       "rate": 0.7,
+       "delay_ms": 40
+      },
+      {
+       "pack": "oga_chain-winch-sounds",
+       "file": "winch - Marker #6.wav",
+       "mode": "raw",
+       "start": 0.705,
+       "fade_in_ms": 1.5,
+       "max_len": 0.091,
+       "fade_out_ms": 78.0,
+       "gain_db": -11,
+       "lowpass": 4000,
+       "rate": 0.7,
+       "delay_ms": 2300
+      }
+     ]
+    }
+   ]
+  },
+  "melee_blade_block": {
+   "category": "impact",
+   "volume_db": -9.6,
+   "note": "NE-630：熱刃橫著擋：刀身接住，滑一小段，燙得嘶一下",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R26-26-Sword Fight.mp3",
+       "mode": "raw",
+       "start": 15.3531,
+       "fade_in_ms": 1.5,
+       "max_len": 0.2,
+       "fade_out_ms": 150,
+       "gain_db": 0,
+       "lowpass": 6500,
+       "highpass": 250
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/sword-table-leg-scrape-01.wav",
+       "mode": "raw",
+       "start": 0.1708,
+       "fade_in_ms": 8,
+       "max_len": 0.23,
+       "fade_out_ms": 170,
+       "gain_db": -6,
+       "lowpass": 7000,
+       "highpass": 700,
+       "delay_ms": 25
+      },
+      {
+       "pack": "oga_steam-release-sounds",
+       "file": "steam hisses - Marker #1.wav",
+       "mode": "raw",
+       "start": 0.248,
+       "fade_in_ms": 10,
+       "max_len": 0.23,
+       "fade_out_ms": 190,
+       "gain_db": -12,
+       "lowpass": 8500,
+       "highpass": 1500,
+       "delay_ms": 30
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 5.9585,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 54.0,
+       "gain_db": -5,
+       "lowpass": 900
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R26-26-Sword Fight.mp3",
+       "mode": "raw",
+       "start": 21.3604,
+       "fade_in_ms": 1.5,
+       "max_len": 0.2,
+       "fade_out_ms": 150,
+       "gain_db": 0,
+       "lowpass": 6500,
+       "highpass": 250
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/sword-table-leg-scrape-02.wav",
+       "mode": "raw",
+       "start": 0.1702,
+       "fade_in_ms": 8,
+       "max_len": 0.23,
+       "fade_out_ms": 170,
+       "gain_db": -6,
+       "lowpass": 7000,
+       "highpass": 700,
+       "delay_ms": 25
+      },
+      {
+       "pack": "oga_steam-release-sounds",
+       "file": "steam hisses - Marker #2.wav",
+       "mode": "raw",
+       "start": 0.298,
+       "fade_in_ms": 10,
+       "max_len": 0.23,
+       "fade_out_ms": 190,
+       "gain_db": -12,
+       "lowpass": 8500,
+       "highpass": 1500,
+       "delay_ms": 30
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 7.1098,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 54.0,
+       "gain_db": -5,
+       "lowpass": 900
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R27-03-Large Sword Rings.mp3",
+       "mode": "raw",
+       "start": 14.7245,
+       "fade_in_ms": 1.5,
+       "max_len": 0.2,
+       "fade_out_ms": 150,
+       "gain_db": 0,
+       "lowpass": 6500,
+       "highpass": 250
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/sword-table-leg-scrape-03.wav",
+       "mode": "raw",
+       "start": 0.1707,
+       "fade_in_ms": 8,
+       "max_len": 0.23,
+       "fade_out_ms": 170,
+       "gain_db": -6,
+       "lowpass": 7000,
+       "highpass": 700,
+       "delay_ms": 25
+      },
+      {
+       "pack": "ia_red-library-machines-2",
+       "file": "R30-10-Fire Extinguisher Blasts into Metal Bin.mp3",
+       "mode": "raw",
+       "start": 0.898,
+       "fade_in_ms": 10,
+       "max_len": 0.23,
+       "fade_out_ms": 190,
+       "gain_db": -12,
+       "lowpass": 8500,
+       "highpass": 1500,
+       "delay_ms": 30
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 9.992,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 54.0,
+       "gain_db": -5,
+       "lowpass": 900
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R27-01-Large Sword Stab and Slide.mp3",
+       "mode": "raw",
+       "start": 12.0726,
+       "fade_in_ms": 1.5,
+       "max_len": 0.2,
+       "fade_out_ms": 150,
+       "gain_db": 0,
+       "lowpass": 6500,
+       "highpass": 250
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/sword-table-leg-scrape-04.wav",
+       "mode": "raw",
+       "start": 0.17,
+       "fade_in_ms": 8,
+       "max_len": 0.23,
+       "fade_out_ms": 170,
+       "gain_db": -6,
+       "lowpass": 7000,
+       "highpass": 700,
+       "delay_ms": 25
+      },
+      {
+       "pack": "oga_steam-release-sounds",
+       "file": "steam hisses - Marker #4.wav",
+       "mode": "raw",
+       "start": 0.298,
+       "fade_in_ms": 10,
+       "max_len": 0.23,
+       "fade_out_ms": 190,
+       "gain_db": -12,
+       "lowpass": 8500,
+       "highpass": 1500,
+       "delay_ms": 30
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 12.9835,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 54.0,
+       "gain_db": -5,
+       "lowpass": 900
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "melee_blade_parry": {
+   "category": "impact",
+   "volume_db": -7.0,
+   "note": "NE-630：熱刃完美格擋：刀身彈開，火花嘶地噴一下",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R26-26-Sword Fight.mp3",
+       "mode": "raw",
+       "start": 21.3604,
+       "fade_in_ms": 1.5,
+       "max_len": 0.28,
+       "fade_out_ms": 220,
+       "gain_db": 0,
+       "lowpass": 8500,
+       "highpass": 250
+      },
+      {
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R26-26-Sword Fight.mp3",
+       "mode": "raw",
+       "start": 15.3531,
+       "fade_in_ms": 1.5,
+       "max_len": 0.33,
+       "fade_out_ms": 270,
+       "gain_db": -7,
+       "lowpass": 9000,
+       "highpass": 2600
+      },
+      {
+       "pack": "oga_steam-release-sounds",
+       "file": "steam hisses - Marker #2.wav",
+       "mode": "raw",
+       "start": 0.298,
+       "fade_in_ms": 5,
+       "max_len": 0.3,
+       "fade_out_ms": 250,
+       "gain_db": -8,
+       "lowpass": 9000,
+       "highpass": 1200,
+       "delay_ms": 10
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 7.1098,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 54.0,
+       "gain_db": -5,
+       "lowpass": 900
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R27-03-Large Sword Rings.mp3",
+       "mode": "raw",
+       "start": 14.7245,
+       "fade_in_ms": 1.5,
+       "max_len": 0.28,
+       "fade_out_ms": 220,
+       "gain_db": 0,
+       "lowpass": 8500,
+       "highpass": 250
+      },
+      {
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R26-26-Sword Fight.mp3",
+       "mode": "raw",
+       "start": 15.3531,
+       "fade_in_ms": 1.5,
+       "max_len": 0.33,
+       "fade_out_ms": 270,
+       "gain_db": -7,
+       "lowpass": 9000,
+       "highpass": 2600
+      },
+      {
+       "pack": "ia_red-library-machines-2",
+       "file": "R30-10-Fire Extinguisher Blasts into Metal Bin.mp3",
+       "mode": "raw",
+       "start": 0.898,
+       "fade_in_ms": 5,
+       "max_len": 0.3,
+       "fade_out_ms": 250,
+       "gain_db": -8,
+       "lowpass": 9000,
+       "highpass": 1200,
+       "delay_ms": 10
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 9.992,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 54.0,
+       "gain_db": -5,
+       "lowpass": 900
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R27-01-Large Sword Stab and Slide.mp3",
+       "mode": "raw",
+       "start": 12.0726,
+       "fade_in_ms": 1.5,
+       "max_len": 0.28,
+       "fade_out_ms": 220,
+       "gain_db": 0,
+       "lowpass": 8500,
+       "highpass": 250
+      },
+      {
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R26-26-Sword Fight.mp3",
+       "mode": "raw",
+       "start": 15.3531,
+       "fade_in_ms": 1.5,
+       "max_len": 0.33,
+       "fade_out_ms": 270,
+       "gain_db": -7,
+       "lowpass": 9000,
+       "highpass": 2600
+      },
+      {
+       "pack": "oga_steam-release-sounds",
+       "file": "steam hisses - Marker #4.wav",
+       "mode": "raw",
+       "start": 0.298,
+       "fade_in_ms": 5,
+       "max_len": 0.3,
+       "fade_out_ms": 250,
+       "gain_db": -8,
+       "lowpass": 9000,
+       "highpass": 1200,
+       "delay_ms": 10
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 12.9835,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 54.0,
+       "gain_db": -5,
+       "lowpass": 900
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R27-01-Large Sword Stab and Slide.mp3",
+       "mode": "raw",
+       "start": 14.3514,
+       "fade_in_ms": 1.5,
+       "max_len": 0.28,
+       "fade_out_ms": 220,
+       "gain_db": 0,
+       "lowpass": 8500,
+       "highpass": 250
+      },
+      {
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R26-26-Sword Fight.mp3",
+       "mode": "raw",
+       "start": 15.3531,
+       "fade_in_ms": 1.5,
+       "max_len": 0.33,
+       "fade_out_ms": 270,
+       "gain_db": -7,
+       "lowpass": 9000,
+       "highpass": 2600
+      },
+      {
+       "pack": "ia_red-library-machines-2",
+       "file": "R30-10-Fire Extinguisher Blasts into Metal Bin.mp3",
+       "mode": "raw",
+       "start": 8.198,
+       "fade_in_ms": 5,
+       "max_len": 0.3,
+       "fade_out_ms": 250,
+       "gain_db": -8,
+       "lowpass": 9000,
+       "highpass": 1200,
+       "delay_ms": 10
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 14.7545,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 54.0,
+       "gain_db": -5,
+       "lowpass": 900
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "melee_dagger_block": {
+   "category": "impact",
+   "volume_db": -8.0,
+   "note": "NE-630：短刀撥開：很短很亮的一下",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/sword-knife-clash-13.wav",
+       "mode": "raw",
+       "start": 0.0214,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1232,
+       "fade_out_ms": 85,
+       "gain_db": 0,
+       "lowpass": 9500,
+       "highpass": 500,
+       "rate": 1.12
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 5.9585,
+       "fade_in_ms": 1.5,
+       "max_len": 0.06,
+       "fade_out_ms": 36.0,
+       "gain_db": -9,
+       "lowpass": 900
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/sword-knife-clash-14.wav",
+       "mode": "raw",
+       "start": 0.0347,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1232,
+       "fade_out_ms": 85,
+       "gain_db": 0,
+       "lowpass": 9500,
+       "highpass": 500,
+       "rate": 1.12
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 7.1098,
+       "fade_in_ms": 1.5,
+       "max_len": 0.06,
+       "fade_out_ms": 36.0,
+       "gain_db": -9,
+       "lowpass": 900
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/sword-knife-clash-15.wav",
+       "mode": "raw",
+       "start": 0.0125,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1232,
+       "fade_out_ms": 85,
+       "gain_db": 0,
+       "lowpass": 9500,
+       "highpass": 500,
+       "rate": 1.12
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 9.992,
+       "fade_in_ms": 1.5,
+       "max_len": 0.06,
+       "fade_out_ms": 36.0,
+       "gain_db": -9,
+       "lowpass": 900
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/sword-knife-clash-16.wav",
+       "mode": "raw",
+       "start": 0.0172,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1232,
+       "fade_out_ms": 85,
+       "gain_db": 0,
+       "lowpass": 9500,
+       "highpass": 500,
+       "rate": 1.12
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 12.9835,
+       "fade_in_ms": 1.5,
+       "max_len": 0.06,
+       "fade_out_ms": 36.0,
+       "gain_db": -9,
+       "lowpass": 900
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/sword-knife-clash-29.wav",
+       "mode": "raw",
+       "start": 0.0372,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1232,
+       "fade_out_ms": 85,
+       "gain_db": 0,
+       "lowpass": 9500,
+       "highpass": 500,
+       "rate": 1.12
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 14.7545,
+       "fade_in_ms": 1.5,
+       "max_len": 0.06,
+       "fade_out_ms": 36.0,
+       "gain_db": -9,
+       "lowpass": 900
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "melee_dagger_parry": {
+   "category": "impact",
+   "volume_db": -6.5,
+   "note": "NE-630：短刀完美格擋：叮一下撥掉，刀鋒順勢劃出去",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/sword-knife-clash-14.wav",
+       "mode": "raw",
+       "start": 0.0347,
+       "fade_in_ms": 1.5,
+       "max_len": 0.177,
+       "fade_out_ms": 110,
+       "gain_db": 0,
+       "highpass": 500,
+       "rate": 1.18
+      },
+      {
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R26-26-Sword Fight.mp3",
+       "mode": "raw",
+       "start": 15.3531,
+       "fade_in_ms": 1.5,
+       "max_len": 0.33,
+       "fade_out_ms": 270,
+       "gain_db": -7,
+       "lowpass": 9000,
+       "highpass": 2600
+      },
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-05.flac",
+       "mode": "raw",
+       "start": 0.0618,
+       "fade_in_ms": 1.5,
+       "max_len": 0.255,
+       "fade_out_ms": 110,
+       "gain_db": -8,
+       "lowpass": 9000,
+       "highpass": 700,
+       "rate": 1.5,
+       "delay_ms": 60
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/sword-knife-clash-15.wav",
+       "mode": "raw",
+       "start": 0.0125,
+       "fade_in_ms": 1.5,
+       "max_len": 0.177,
+       "fade_out_ms": 110,
+       "gain_db": 0,
+       "highpass": 500,
+       "rate": 1.18
+      },
+      {
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R26-26-Sword Fight.mp3",
+       "mode": "raw",
+       "start": 15.3531,
+       "fade_in_ms": 1.5,
+       "max_len": 0.33,
+       "fade_out_ms": 270,
+       "gain_db": -7,
+       "lowpass": 9000,
+       "highpass": 2600
+      },
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-07.flac",
+       "mode": "raw",
+       "start": 0.0261,
+       "fade_in_ms": 1.5,
+       "max_len": 0.255,
+       "fade_out_ms": 110,
+       "gain_db": -8,
+       "lowpass": 9000,
+       "highpass": 700,
+       "rate": 1.5,
+       "delay_ms": 60
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/sword-knife-clash-16.wav",
+       "mode": "raw",
+       "start": 0.0172,
+       "fade_in_ms": 1.5,
+       "max_len": 0.177,
+       "fade_out_ms": 110,
+       "gain_db": 0,
+       "highpass": 500,
+       "rate": 1.18
+      },
+      {
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R26-26-Sword Fight.mp3",
+       "mode": "raw",
+       "start": 15.3531,
+       "fade_in_ms": 1.5,
+       "max_len": 0.33,
+       "fade_out_ms": 270,
+       "gain_db": -7,
+       "lowpass": 9000,
+       "highpass": 2600
+      },
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-03.flac",
+       "mode": "raw",
+       "start": 0.0527,
+       "fade_in_ms": 1.5,
+       "max_len": 0.255,
+       "fade_out_ms": 110,
+       "gain_db": -8,
+       "lowpass": 9000,
+       "highpass": 700,
+       "rate": 1.5,
+       "delay_ms": 60
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/sword-knife-clash-29.wav",
+       "mode": "raw",
+       "start": 0.0372,
+       "fade_in_ms": 1.5,
+       "max_len": 0.177,
+       "fade_out_ms": 110,
+       "gain_db": 0,
+       "highpass": 500,
+       "rate": 1.18
+      },
+      {
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R26-26-Sword Fight.mp3",
+       "mode": "raw",
+       "start": 15.3531,
+       "fade_in_ms": 1.5,
+       "max_len": 0.33,
+       "fade_out_ms": 270,
+       "gain_db": -7,
+       "lowpass": 9000,
+       "highpass": 2600
+      },
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-08.flac",
+       "mode": "raw",
+       "start": 0.0305,
+       "fade_in_ms": 1.5,
+       "max_len": 0.255,
+       "fade_out_ms": 110,
+       "gain_db": -8,
+       "lowpass": 9000,
+       "highpass": 700,
+       "rate": 1.5,
+       "delay_ms": 60
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/sword-knife-clash-13.wav",
+       "mode": "raw",
+       "start": 0.0214,
+       "fade_in_ms": 1.5,
+       "max_len": 0.177,
+       "fade_out_ms": 110,
+       "gain_db": 0,
+       "highpass": 500,
+       "rate": 1.18
+      },
+      {
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R26-26-Sword Fight.mp3",
+       "mode": "raw",
+       "start": 15.3531,
+       "fade_in_ms": 1.5,
+       "max_len": 0.33,
+       "fade_out_ms": 270,
+       "gain_db": -7,
+       "lowpass": 9000,
+       "highpass": 2600
+      },
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-05.flac",
+       "mode": "raw",
+       "start": 0.0618,
+       "fade_in_ms": 1.5,
+       "max_len": 0.255,
+       "fade_out_ms": 110,
+       "gain_db": -8,
+       "lowpass": 9000,
+       "highpass": 700,
+       "rate": 1.5,
+       "delay_ms": 60
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "melee_glaive_block": {
+   "category": "impact",
+   "volume_db": -7.6,
+   "note": "NE-630：長戟橫桿擋：鐵桿中段接住，整支桿子嗡嗡抖",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - more metal hammering.wav",
+       "mode": "raw",
+       "start": 0.6912,
+       "fade_in_ms": 1.5,
+       "max_len": 0.2376,
+       "fade_out_ms": 270,
+       "gain_db": 0,
+       "lowpass": 5000,
+       "highpass": 120,
+       "rate": 0.72
+      },
+      {
+       "pack": "oga_31-pings-and-metal-filing-sounds",
+       "file": "pings and scrapes/pings and scrapes - Marker #1.wav",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.252,
+       "fade_out_ms": 340,
+       "gain_db": -6,
+       "lowpass": 3500,
+       "rate": 0.6
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 9.992,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1,
+       "fade_out_ms": 60.0,
+       "gain_db": -3,
+       "lowpass": 1000
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - more metal hammering.wav",
+       "mode": "raw",
+       "start": 0.9934,
+       "fade_in_ms": 1.5,
+       "max_len": 0.2376,
+       "fade_out_ms": 270,
+       "gain_db": 0,
+       "lowpass": 5000,
+       "highpass": 120,
+       "rate": 0.72
+      },
+      {
+       "pack": "oga_31-pings-and-metal-filing-sounds",
+       "file": "pings and scrapes/pings and scrapes - Marker #4.wav",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.252,
+       "fade_out_ms": 340,
+       "gain_db": -6,
+       "lowpass": 3500,
+       "rate": 0.6
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 12.9835,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1,
+       "fade_out_ms": 60.0,
+       "gain_db": -3,
+       "lowpass": 1000
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - more metal hammering.wav",
+       "mode": "raw",
+       "start": 1.6203,
+       "fade_in_ms": 1.5,
+       "max_len": 0.2376,
+       "fade_out_ms": 270,
+       "gain_db": 0,
+       "lowpass": 5000,
+       "highpass": 120,
+       "rate": 0.72
+      },
+      {
+       "pack": "oga_31-pings-and-metal-filing-sounds",
+       "file": "pings and scrapes/pings and scrapes - Marker #7.wav",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.252,
+       "fade_out_ms": 340,
+       "gain_db": -6,
+       "lowpass": 3500,
+       "rate": 0.6
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 14.7545,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1,
+       "fade_out_ms": 60.0,
+       "gain_db": -3,
+       "lowpass": 1000
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - more metal hammering.wav",
+       "mode": "raw",
+       "start": 2.2046,
+       "fade_in_ms": 1.5,
+       "max_len": 0.2376,
+       "fade_out_ms": 270,
+       "gain_db": 0,
+       "lowpass": 5000,
+       "highpass": 120,
+       "rate": 0.72
+      },
+      {
+       "pack": "oga_31-pings-and-metal-filing-sounds",
+       "file": "pings and scrapes/pings and scrapes - Marker #10.wav",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.252,
+       "fade_out_ms": 340,
+       "gain_db": -6,
+       "lowpass": 3500,
+       "rate": 0.6
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 23.158,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1,
+       "fade_out_ms": 60.0,
+       "gain_db": -3,
+       "lowpass": 1000
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "melee_glaive_parry": {
+   "category": "impact",
+   "volume_db": -6.4,
+   "note": "NE-630：長戟完美格擋：桿子一轉把東西帶開，響得比較久",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - more metal hammering.wav",
+       "mode": "raw",
+       "start": 0.9934,
+       "fade_in_ms": 1.5,
+       "max_len": 0.304,
+       "fade_out_ms": 310,
+       "gain_db": 0,
+       "lowpass": 7500,
+       "highpass": 120,
+       "rate": 0.8
+      },
+      {
+       "pack": "oga_31-pings-and-metal-filing-sounds",
+       "file": "pings and scrapes/pings and scrapes - Marker #4.wav",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.468,
+       "fade_out_ms": 530,
+       "gain_db": -5,
+       "lowpass": 5000,
+       "rate": 0.72
+      },
+      {
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R26-26-Sword Fight.mp3",
+       "mode": "raw",
+       "start": 15.3531,
+       "fade_in_ms": 1.5,
+       "max_len": 0.33,
+       "fade_out_ms": 270,
+       "gain_db": -7,
+       "lowpass": 9000,
+       "highpass": 2600
+      },
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-07.flac",
+       "mode": "raw",
+       "start": 0.0261,
+       "fade_in_ms": 1.5,
+       "max_len": 0.26,
+       "fade_out_ms": 180,
+       "gain_db": -9,
+       "lowpass": 4000,
+       "delay_ms": 70
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - more metal hammering.wav",
+       "mode": "raw",
+       "start": 1.6203,
+       "fade_in_ms": 1.5,
+       "max_len": 0.304,
+       "fade_out_ms": 310,
+       "gain_db": 0,
+       "lowpass": 7500,
+       "highpass": 120,
+       "rate": 0.8
+      },
+      {
+       "pack": "oga_31-pings-and-metal-filing-sounds",
+       "file": "pings and scrapes/pings and scrapes - Marker #7.wav",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.468,
+       "fade_out_ms": 530,
+       "gain_db": -5,
+       "lowpass": 5000,
+       "rate": 0.72
+      },
+      {
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R26-26-Sword Fight.mp3",
+       "mode": "raw",
+       "start": 15.3531,
+       "fade_in_ms": 1.5,
+       "max_len": 0.33,
+       "fade_out_ms": 270,
+       "gain_db": -7,
+       "lowpass": 9000,
+       "highpass": 2600
+      },
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-03.flac",
+       "mode": "raw",
+       "start": 0.0527,
+       "fade_in_ms": 1.5,
+       "max_len": 0.26,
+       "fade_out_ms": 180,
+       "gain_db": -9,
+       "lowpass": 4000,
+       "delay_ms": 70
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - more metal hammering.wav",
+       "mode": "raw",
+       "start": 2.2046,
+       "fade_in_ms": 1.5,
+       "max_len": 0.304,
+       "fade_out_ms": 310,
+       "gain_db": 0,
+       "lowpass": 7500,
+       "highpass": 120,
+       "rate": 0.8
+      },
+      {
+       "pack": "oga_31-pings-and-metal-filing-sounds",
+       "file": "pings and scrapes/pings and scrapes - Marker #10.wav",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.468,
+       "fade_out_ms": 530,
+       "gain_db": -5,
+       "lowpass": 5000,
+       "rate": 0.72
+      },
+      {
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R26-26-Sword Fight.mp3",
+       "mode": "raw",
+       "start": 15.3531,
+       "fade_in_ms": 1.5,
+       "max_len": 0.33,
+       "fade_out_ms": 270,
+       "gain_db": -7,
+       "lowpass": 9000,
+       "highpass": 2600
+      },
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-08.flac",
+       "mode": "raw",
+       "start": 0.0305,
+       "fade_in_ms": 1.5,
+       "max_len": 0.26,
+       "fade_out_ms": 180,
+       "gain_db": -9,
+       "lowpass": 4000,
+       "delay_ms": 70
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - more metal hammering.wav",
+       "mode": "raw",
+       "start": 2.509,
+       "fade_in_ms": 1.5,
+       "max_len": 0.304,
+       "fade_out_ms": 310,
+       "gain_db": 0,
+       "lowpass": 7500,
+       "highpass": 120,
+       "rate": 0.8
+      },
+      {
+       "pack": "oga_31-pings-and-metal-filing-sounds",
+       "file": "pings and scrapes/pings and scrapes - Marker #14.wav",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.468,
+       "fade_out_ms": 530,
+       "gain_db": -5,
+       "lowpass": 5000,
+       "rate": 0.72
+      },
+      {
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R26-26-Sword Fight.mp3",
+       "mode": "raw",
+       "start": 15.3531,
+       "fade_in_ms": 1.5,
+       "max_len": 0.33,
+       "fade_out_ms": 270,
+       "gain_db": -7,
+       "lowpass": 9000,
+       "highpass": 2600
+      },
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-05.flac",
+       "mode": "raw",
+       "start": 0.0618,
+       "fade_in_ms": 1.5,
+       "max_len": 0.26,
+       "fade_out_ms": 180,
+       "gain_db": -9,
+       "lowpass": 4000,
+       "delay_ms": 70
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "melee_maul_block": {
+   "category": "impact",
+   "volume_db": -5.8,
+   "note": "NE-630：大錘用錘頭硬吃：悶而重，幾乎沒有餘音",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-doors",
+       "file": "R09-01-Metal Door Slam.mp3",
+       "mode": "raw",
+       "start": 0.99,
+       "fade_in_ms": 1.5,
+       "max_len": 0.247,
+       "fade_out_ms": 180,
+       "gain_db": 0,
+       "lowpass": 1200,
+       "rate": 0.95
+      },
+      {
+       "pack": "oga_27-metal-audio-samples-sfx",
+       "file": "27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_04_44k_32bit_stereo.wav",
+       "mode": "raw",
+       "start": 0.0349,
+       "fade_in_ms": 1.5,
+       "max_len": 0.105,
+       "fade_out_ms": 90.0,
+       "gain_db": -2,
+       "lowpass": 2600,
+       "rate": 0.7
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R15-20-Padded Hits.mp3",
+       "mode": "raw",
+       "start": 4.9468,
+       "fade_in_ms": 1.5,
+       "max_len": 0.144,
+       "fade_out_ms": 96.0,
+       "gain_db": -3,
+       "lowpass": 700,
+       "rate": 0.9
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-impacts",
+       "file": "R19-29-Banging, Open and Close Large Metal Door.mp3",
+       "mode": "raw",
+       "start": 0.42,
+       "fade_in_ms": 1.5,
+       "max_len": 0.247,
+       "fade_out_ms": 180,
+       "gain_db": 0,
+       "lowpass": 1200,
+       "rate": 0.95
+      },
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_metal_hit_04.ogg",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.105,
+       "fade_out_ms": 90.0,
+       "gain_db": -2,
+       "lowpass": 2600,
+       "rate": 0.7
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R15-20-Padded Hits.mp3",
+       "mode": "raw",
+       "start": 3.1399,
+       "fade_in_ms": 1.5,
+       "max_len": 0.144,
+       "fade_out_ms": 96.0,
+       "gain_db": -3,
+       "lowpass": 700,
+       "rate": 0.9
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-impacts",
+       "file": "R19-29-Banging, Open and Close Large Metal Door.mp3",
+       "mode": "raw",
+       "start": 4.14,
+       "fade_in_ms": 1.5,
+       "max_len": 0.247,
+       "fade_out_ms": 180,
+       "gain_db": 0,
+       "lowpass": 1200,
+       "rate": 0.95
+      },
+      {
+       "pack": "oga_27-metal-audio-samples-sfx",
+       "file": "27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_09_44k_32bit_stereo.wav",
+       "mode": "raw",
+       "start": 0.01,
+       "fade_in_ms": 1.5,
+       "max_len": 0.105,
+       "fade_out_ms": 90.0,
+       "gain_db": -2,
+       "lowpass": 2600,
+       "rate": 0.7
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R15-23-Short, Quick Hits.mp3",
+       "mode": "raw",
+       "start": 7.5658,
+       "fade_in_ms": 1.5,
+       "max_len": 0.144,
+       "fade_out_ms": 96.0,
+       "gain_db": -3,
+       "lowpass": 700,
+       "rate": 0.9
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-doors",
+       "file": "R09-01-Metal Door Slam.mp3",
+       "mode": "raw",
+       "start": 0.99,
+       "fade_in_ms": 1.5,
+       "max_len": 0.247,
+       "fade_out_ms": 180,
+       "gain_db": 0,
+       "lowpass": 1200,
+       "rate": 0.95
+      },
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_metal_hit_06.ogg",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.105,
+       "fade_out_ms": 90.0,
+       "gain_db": -2,
+       "lowpass": 2600,
+       "rate": 0.7
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R17-50-Slaps or Smacks.mp3",
+       "mode": "raw",
+       "start": 14.947,
+       "fade_in_ms": 1.5,
+       "max_len": 0.144,
+       "fade_out_ms": 96.0,
+       "gain_db": -3,
+       "lowpass": 700,
+       "rate": 0.9
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "melee_maul_parry": {
+   "category": "impact",
+   "volume_db": -5.2,
+   "note": "NE-630：大錘完美格擋：錘頭把東西撞回去，鐵塊噹一聲",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-impacts",
+       "file": "R19-29-Banging, Open and Close Large Metal Door.mp3",
+       "mode": "raw",
+       "start": 0.42,
+       "fade_in_ms": 1.5,
+       "max_len": 0.27,
+       "fade_out_ms": 210,
+       "gain_db": 0,
+       "lowpass": 1400,
+       "rate": 0.9
+      },
+      {
+       "pack": "oga_metal-clang-sounds",
+       "file": "clang - Marker #5.wav",
+       "mode": "raw",
+       "start": 0.05,
+       "fade_in_ms": 1.5,
+       "max_len": 0.408,
+       "fade_out_ms": 380,
+       "gain_db": -2,
+       "lowpass": 3800,
+       "highpass": 90,
+       "rate": 0.85
+      },
+      {
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R26-26-Sword Fight.mp3",
+       "mode": "raw",
+       "start": 15.3531,
+       "fade_in_ms": 1.5,
+       "max_len": 0.33,
+       "fade_out_ms": 270,
+       "gain_db": -7,
+       "lowpass": 9000,
+       "highpass": 2600
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R15-20-Padded Hits.mp3",
+       "mode": "raw",
+       "start": 3.1399,
+       "fade_in_ms": 1.5,
+       "max_len": 0.144,
+       "fade_out_ms": 96.0,
+       "gain_db": -3,
+       "lowpass": 700,
+       "rate": 0.9
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-impacts",
+       "file": "R19-29-Banging, Open and Close Large Metal Door.mp3",
+       "mode": "raw",
+       "start": 4.14,
+       "fade_in_ms": 1.5,
+       "max_len": 0.27,
+       "fade_out_ms": 210,
+       "gain_db": 0,
+       "lowpass": 1400,
+       "rate": 0.9
+      },
+      {
+       "pack": "oga_metal-clang-sounds",
+       "file": "clang - Marker #7.wav",
+       "mode": "raw",
+       "start": 0.05,
+       "fade_in_ms": 1.5,
+       "max_len": 0.408,
+       "fade_out_ms": 380,
+       "gain_db": -2,
+       "lowpass": 3800,
+       "highpass": 90,
+       "rate": 0.85
+      },
+      {
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R26-26-Sword Fight.mp3",
+       "mode": "raw",
+       "start": 15.3531,
+       "fade_in_ms": 1.5,
+       "max_len": 0.33,
+       "fade_out_ms": 270,
+       "gain_db": -7,
+       "lowpass": 9000,
+       "highpass": 2600
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R15-23-Short, Quick Hits.mp3",
+       "mode": "raw",
+       "start": 7.5658,
+       "fade_in_ms": 1.5,
+       "max_len": 0.144,
+       "fade_out_ms": 96.0,
+       "gain_db": -3,
+       "lowpass": 700,
+       "rate": 0.9
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-doors",
+       "file": "R09-01-Metal Door Slam.mp3",
+       "mode": "raw",
+       "start": 0.99,
+       "fade_in_ms": 1.5,
+       "max_len": 0.27,
+       "fade_out_ms": 210,
+       "gain_db": 0,
+       "lowpass": 1400,
+       "rate": 0.9
+      },
+      {
+       "pack": "oga_metal-clang-sounds",
+       "file": "clang - Marker #2.wav",
+       "mode": "raw",
+       "start": 0.05,
+       "fade_in_ms": 1.5,
+       "max_len": 0.408,
+       "fade_out_ms": 380,
+       "gain_db": -2,
+       "lowpass": 3800,
+       "highpass": 90,
+       "rate": 0.85
+      },
+      {
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R26-26-Sword Fight.mp3",
+       "mode": "raw",
+       "start": 15.3531,
+       "fade_in_ms": 1.5,
+       "max_len": 0.33,
+       "fade_out_ms": 270,
+       "gain_db": -7,
+       "lowpass": 9000,
+       "highpass": 2600
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R17-50-Slaps or Smacks.mp3",
+       "mode": "raw",
+       "start": 14.947,
+       "fade_in_ms": 1.5,
+       "max_len": 0.144,
+       "fade_out_ms": 96.0,
+       "gain_db": -3,
+       "lowpass": 700,
+       "rate": 0.9
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "melee_whip_block": {
+   "category": "impact",
+   "volume_db": -6.3,
+   "note": "NE-630：鞭子在身前甩圈擋：圈子呼地轉著，打進來的東西被啪一下抽偏",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-weapons-misc",
+       "file": "R21-43-Whip Cracks.mp3",
+       "mode": "raw",
+       "start": 10.8603,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 60,
+       "gain_db": 0,
+       "lowpass": 6500
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 12.9835,
+       "fade_in_ms": 1.5,
+       "max_len": 0.07,
+       "fade_out_ms": 42.0,
+       "gain_db": -6,
+       "lowpass": 1000
+      },
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-05.flac",
+       "mode": "raw",
+       "start": 0.0618,
+       "fade_in_ms": 10,
+       "max_len": 0.2125,
+       "fade_out_ms": 110,
+       "gain_db": -5,
+       "lowpass": 6500,
+       "highpass": 250,
+       "rate": 1.25,
+       "delay_ms": 20
+      },
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-07.flac",
+       "mode": "raw",
+       "start": 0.0261,
+       "fade_in_ms": 20,
+       "max_len": 0.209,
+       "fade_out_ms": 130,
+       "gain_db": -8,
+       "lowpass": 5500,
+       "highpass": 250,
+       "rate": 1.1,
+       "delay_ms": 150
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-weapons-misc",
+       "file": "R21-43-Whip Cracks.mp3",
+       "mode": "raw",
+       "start": 14.3254,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 60,
+       "gain_db": 0,
+       "lowpass": 6500
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 14.7545,
+       "fade_in_ms": 1.5,
+       "max_len": 0.07,
+       "fade_out_ms": 42.0,
+       "gain_db": -6,
+       "lowpass": 1000
+      },
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-07.flac",
+       "mode": "raw",
+       "start": 0.0261,
+       "fade_in_ms": 10,
+       "max_len": 0.2125,
+       "fade_out_ms": 110,
+       "gain_db": -5,
+       "lowpass": 6500,
+       "highpass": 250,
+       "rate": 1.25,
+       "delay_ms": 20
+      },
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-03.flac",
+       "mode": "raw",
+       "start": 0.0527,
+       "fade_in_ms": 20,
+       "max_len": 0.209,
+       "fade_out_ms": 130,
+       "gain_db": -8,
+       "lowpass": 5500,
+       "highpass": 250,
+       "rate": 1.1,
+       "delay_ms": 150
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-weapons-misc",
+       "file": "R21-43-Whip Cracks.mp3",
+       "mode": "raw",
+       "start": 1.3809,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 60,
+       "gain_db": 0,
+       "lowpass": 6500
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 23.158,
+       "fade_in_ms": 1.5,
+       "max_len": 0.07,
+       "fade_out_ms": 42.0,
+       "gain_db": -6,
+       "lowpass": 1000
+      },
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-03.flac",
+       "mode": "raw",
+       "start": 0.0527,
+       "fade_in_ms": 10,
+       "max_len": 0.2125,
+       "fade_out_ms": 110,
+       "gain_db": -5,
+       "lowpass": 6500,
+       "highpass": 250,
+       "rate": 1.25,
+       "delay_ms": 20
+      },
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-08.flac",
+       "mode": "raw",
+       "start": 0.0305,
+       "fade_in_ms": 20,
+       "max_len": 0.209,
+       "fade_out_ms": 130,
+       "gain_db": -8,
+       "lowpass": 5500,
+       "highpass": 250,
+       "rate": 1.1,
+       "delay_ms": 150
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-weapons-misc",
+       "file": "R21-43-Whip Cracks.mp3",
+       "mode": "raw",
+       "start": 16.297,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 60,
+       "gain_db": 0,
+       "lowpass": 6500
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 24.4963,
+       "fade_in_ms": 1.5,
+       "max_len": 0.07,
+       "fade_out_ms": 42.0,
+       "gain_db": -6,
+       "lowpass": 1000
+      },
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-08.flac",
+       "mode": "raw",
+       "start": 0.0305,
+       "fade_in_ms": 10,
+       "max_len": 0.2125,
+       "fade_out_ms": 110,
+       "gain_db": -5,
+       "lowpass": 6500,
+       "highpass": 250,
+       "rate": 1.25,
+       "delay_ms": 20
+      },
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-05.flac",
+       "mode": "raw",
+       "start": 0.0618,
+       "fade_in_ms": 20,
+       "max_len": 0.209,
+       "fade_out_ms": 130,
+       "gain_db": -8,
+       "lowpass": 5500,
+       "highpass": 250,
+       "rate": 1.1,
+       "delay_ms": 150
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "melee_whip_parry": {
+   "category": "impact",
+   "volume_db": -6.0,
+   "note": "NE-630：鞭子完美格擋：鞭繩一抖，脆響一聲把東西抽開",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-weapons-misc",
+       "file": "R21-43-Whip Cracks.mp3",
+       "mode": "raw",
+       "start": 10.1842,
+       "fade_in_ms": 1.5,
+       "max_len": 0.19,
+       "fade_out_ms": 140,
+       "gain_db": 0,
+       "lowpass": 10000,
+       "highpass": 150
+      },
+      {
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R26-26-Sword Fight.mp3",
+       "mode": "raw",
+       "start": 15.3531,
+       "fade_in_ms": 1.5,
+       "max_len": 0.33,
+       "fade_out_ms": 270,
+       "gain_db": -7,
+       "lowpass": 9000,
+       "highpass": 2600
+      },
+      {
+       "pack": "ia_red-library-weapons-misc",
+       "file": "R21-43-Whip Cracks.mp3",
+       "mode": "raw",
+       "start": 14.3254,
+       "fade_in_ms": 1.5,
+       "max_len": 0.07,
+       "fade_out_ms": 42.0,
+       "gain_db": -3,
+       "lowpass": 5000
+      },
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-03.flac",
+       "mode": "raw",
+       "start": 0.0527,
+       "fade_in_ms": 1.5,
+       "max_len": 0.24,
+       "fade_out_ms": 140,
+       "gain_db": -9,
+       "lowpass": 6500,
+       "highpass": 300,
+       "rate": 1.2,
+       "delay_ms": 30
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-weapons-misc",
+       "file": "R21-43-Whip Cracks.mp3",
+       "mode": "raw",
+       "start": 13.6156,
+       "fade_in_ms": 1.5,
+       "max_len": 0.19,
+       "fade_out_ms": 140,
+       "gain_db": 0,
+       "lowpass": 10000,
+       "highpass": 150
+      },
+      {
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R26-26-Sword Fight.mp3",
+       "mode": "raw",
+       "start": 15.3531,
+       "fade_in_ms": 1.5,
+       "max_len": 0.33,
+       "fade_out_ms": 270,
+       "gain_db": -7,
+       "lowpass": 9000,
+       "highpass": 2600
+      },
+      {
+       "pack": "ia_red-library-weapons-misc",
+       "file": "R21-43-Whip Cracks.mp3",
+       "mode": "raw",
+       "start": 1.3809,
+       "fade_in_ms": 1.5,
+       "max_len": 0.07,
+       "fade_out_ms": 42.0,
+       "gain_db": -3,
+       "lowpass": 5000
+      },
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-08.flac",
+       "mode": "raw",
+       "start": 0.0305,
+       "fade_in_ms": 1.5,
+       "max_len": 0.24,
+       "fade_out_ms": 140,
+       "gain_db": -9,
+       "lowpass": 6500,
+       "highpass": 300,
+       "rate": 1.2,
+       "delay_ms": 30
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-weapons-misc",
+       "file": "R21-43-Whip Cracks.mp3",
+       "mode": "raw",
+       "start": 16.3065,
+       "fade_in_ms": 1.5,
+       "max_len": 0.19,
+       "fade_out_ms": 140,
+       "gain_db": 0,
+       "lowpass": 10000,
+       "highpass": 150
+      },
+      {
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R26-26-Sword Fight.mp3",
+       "mode": "raw",
+       "start": 15.3531,
+       "fade_in_ms": 1.5,
+       "max_len": 0.33,
+       "fade_out_ms": 270,
+       "gain_db": -7,
+       "lowpass": 9000,
+       "highpass": 2600
+      },
+      {
+       "pack": "ia_red-library-weapons-misc",
+       "file": "R21-43-Whip Cracks.mp3",
+       "mode": "raw",
+       "start": 16.297,
+       "fade_in_ms": 1.5,
+       "max_len": 0.07,
+       "fade_out_ms": 42.0,
+       "gain_db": -3,
+       "lowpass": 5000
+      },
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-05.flac",
+       "mode": "raw",
+       "start": 0.0618,
+       "fade_in_ms": 1.5,
+       "max_len": 0.24,
+       "fade_out_ms": 140,
+       "gain_db": -9,
+       "lowpass": 6500,
+       "highpass": 300,
+       "rate": 1.2,
+       "delay_ms": 30
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-weapons-misc",
+       "file": "R21-43-Whip Cracks.mp3",
+       "mode": "raw",
+       "start": 16.6304,
+       "fade_in_ms": 1.5,
+       "max_len": 0.19,
+       "fade_out_ms": 140,
+       "gain_db": 0,
+       "lowpass": 10000,
+       "highpass": 150
+      },
+      {
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R26-26-Sword Fight.mp3",
+       "mode": "raw",
+       "start": 15.3531,
+       "fade_in_ms": 1.5,
+       "max_len": 0.33,
+       "fade_out_ms": 270,
+       "gain_db": -7,
+       "lowpass": 9000,
+       "highpass": 2600
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R15-12-Loud Slaps or Whacks.mp3",
+       "mode": "raw",
+       "start": 10.8453,
+       "fade_in_ms": 1.5,
+       "max_len": 0.07,
+       "fade_out_ms": 42.0,
+       "gain_db": -3,
+       "lowpass": 5000
+      },
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-07.flac",
+       "mode": "raw",
+       "start": 0.0261,
+       "fade_in_ms": 1.5,
+       "max_len": 0.24,
+       "fade_out_ms": 140,
+       "gain_db": -9,
+       "lowpass": 6500,
+       "highpass": 300,
+       "rate": 1.2,
+       "delay_ms": 30
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
   }
  },
  "music": {

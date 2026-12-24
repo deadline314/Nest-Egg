@@ -2268,6 +2268,193 @@
     "gap": 1.4
    },
    "tip": "高壓電放兩次，再打一聲近雷"
+  },
+  "yong_ledger": {
+   "name": "阿勇：記帳到結清",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "yong_ledger_write",
+     "yong_ledger_write",
+     "yong_ledger_write",
+     "yong_ledger_slam",
+     "yong_ledger_page",
+     "yong_ledger_page",
+     "yong_plate_lit",
+     "yong_settle",
+     "yong_ledger_scatter"
+    ],
+    "gap": 1.0
+   },
+   "tip": "依序：記三筆、闔上帳本、甩兩次紙頁、結帳台亮、結清、帳本散掉"
+  },
+  "yong_brawl": {
+   "name": "阿勇：鐵棍與家具",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "yong_baton_stuck",
+     "yong_baton_drop",
+     "yong_furniture_lift",
+     "yong_furniture_shove",
+     "yong_furniture_land"
+    ],
+    "gap": 1.2
+   },
+   "tip": "依序：鐵棍卡進桌子、鐵棍掉地、搬起家具、被推回去、家具砸下"
+  },
+  "atropos_frame": {
+   "name": "裁：框線到落下",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "atropos_nail_throw",
+     "atropos_nail_set",
+     "atropos_nail_kick",
+     "atropos_line_tighten",
+     "atropos_line_release",
+     "atropos_line_hit",
+     "atropos_ruler_break"
+    ],
+    "gap": 1.0
+   },
+   "tip": "依序：甩釘子、釘進地面、踢開釘子、線繃緊、抽下、砸到地、量尺斷掉"
+  },
+  "atropos_dark": {
+   "name": "裁：全黑時的線",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "atropos_nail_throw",
+     "atropos_nail_set",
+     "atropos_line_dark",
+     "atropos_line_release"
+    ],
+    "gap": 1.15
+   },
+   "tip": "依序：釘子落地、線嗡嗡繃到頂、她衝過來"
+  },
+  "gate_queue": {
+   "name": "守門人：叫號、掃描、放行",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "gate_call",
+     "gate_scan_aim",
+     "gate_scan",
+     "gate_bar_up",
+     "gate_counterweight",
+     "gate_bar_down",
+     "gate_bolt_out"
+    ],
+    "gap": 1.3
+   },
+   "tip": "依序：叫號、掃描臂對準、掃過來、橫桿升起、配重到底、橫桿砸下、螺栓打斷"
+  },
+  "gate_rescue": {
+   "name": "守門人：夾臂與安全帶",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "gate_clamp_hold",
+     "gate_clamp_hold",
+     "gate_strap_open",
+     "gate_clamp_shut",
+     "gate_power_down"
+    ],
+    "gap": 1.0
+   },
+   "tip": "依序：撐住夾臂兩次、解開安全帶、夾臂夾死、機器停下"
+  },
+  "gate_clock": {
+   "name": "守門人：大鐘",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "gate_clock_hit",
+     "gate_clock_hit",
+     "gate_clock_noon"
+    ],
+    "gap": 1.2
+   },
+   "tip": "依序：打中大鐘兩次、敲十二點"
+  },
+  "melee_guard_blade": {
+   "name": "熱能長刀：格擋",
+   "group": "命中",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "melee_blade_block",
+     "melee_blade_block",
+     "melee_blade_parry"
+    ],
+    "gap": 0.8
+   },
+   "tip": "擋兩下，第三下是完美格擋"
+  },
+  "melee_guard_dagger": {
+   "name": "單分子匕首：格擋",
+   "group": "命中",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "melee_dagger_block",
+     "melee_dagger_block",
+     "melee_dagger_parry"
+    ],
+    "gap": 0.8
+   },
+   "tip": "擋兩下，第三下是完美格擋"
+  },
+  "melee_guard_glaive": {
+   "name": "離子戰戟：格擋",
+   "group": "命中",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "melee_glaive_block",
+     "melee_glaive_block",
+     "melee_glaive_parry"
+    ],
+    "gap": 0.8
+   },
+   "tip": "擋兩下，第三下是完美格擋"
+  },
+  "melee_guard_maul": {
+   "name": "液壓錘：格擋",
+   "group": "命中",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "melee_maul_block",
+     "melee_maul_block",
+     "melee_maul_parry"
+    ],
+    "gap": 0.8
+   },
+   "tip": "擋兩下，第三下是完美格擋"
+  },
+  "melee_guard_whip": {
+   "name": "單分子鞭：格擋",
+   "group": "命中",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "melee_whip_block",
+     "melee_whip_block",
+     "melee_whip_parry"
+    ],
+    "gap": 0.8
+   },
+   "tip": "擋兩下，第三下是完美格擋"
   }
  },
  "slots": {
@@ -3129,6 +3316,135 @@
   ],
   "P-ENV-051": [
    "thorn_arc"
+  ],
+  "P-ENV-078": [
+   "yong_ledger"
+  ],
+  "P-ENV-079": [
+   "yong_ledger"
+  ],
+  "P-ENV-080": [
+   "yong_ledger"
+  ],
+  "P-ENV-083": [
+   "yong_ledger"
+  ],
+  "P-ENV-082": [
+   "yong_ledger"
+  ],
+  "P-ENV-081": [
+   "yong_ledger"
+  ],
+  "P-ENV-088": [
+   "yong_brawl"
+  ],
+  "P-ENV-087": [
+   "yong_brawl"
+  ],
+  "P-ENV-084": [
+   "yong_brawl"
+  ],
+  "P-ENV-086": [
+   "yong_brawl"
+  ],
+  "P-ENV-085": [
+   "yong_brawl"
+  ],
+  "P-ENV-089": [
+   "atropos_dark",
+   "atropos_frame"
+  ],
+  "P-ENV-090": [
+   "atropos_dark",
+   "atropos_frame"
+  ],
+  "P-ENV-091": [
+   "atropos_frame"
+  ],
+  "P-ENV-092": [
+   "atropos_frame"
+  ],
+  "P-ENV-093": [
+   "atropos_dark",
+   "atropos_frame"
+  ],
+  "P-ENV-094": [
+   "atropos_frame"
+  ],
+  "P-ENV-096": [
+   "atropos_frame"
+  ],
+  "P-ENV-095": [
+   "atropos_dark"
+  ],
+  "P-ENV-097": [
+   "gate_queue"
+  ],
+  "P-ENV-098": [
+   "gate_queue"
+  ],
+  "P-ENV-099": [
+   "gate_queue"
+  ],
+  "P-ENV-100": [
+   "gate_queue"
+  ],
+  "P-ENV-101": [
+   "gate_queue"
+  ],
+  "P-ENV-102": [
+   "gate_queue"
+  ],
+  "P-ENV-103": [
+   "gate_queue"
+  ],
+  "P-ENV-104": [
+   "gate_rescue"
+  ],
+  "P-ENV-106": [
+   "gate_rescue"
+  ],
+  "P-ENV-105": [
+   "gate_rescue"
+  ],
+  "P-ENV-109": [
+   "gate_rescue"
+  ],
+  "P-ENV-107": [
+   "gate_clock"
+  ],
+  "P-ENV-108": [
+   "gate_clock"
+  ],
+  "P-HIT-033": [
+   "melee_guard_blade"
+  ],
+  "P-HIT-034": [
+   "melee_guard_blade"
+  ],
+  "P-HIT-035": [
+   "melee_guard_dagger"
+  ],
+  "P-HIT-036": [
+   "melee_guard_dagger"
+  ],
+  "P-HIT-037": [
+   "melee_guard_glaive"
+  ],
+  "P-HIT-038": [
+   "melee_guard_glaive"
+  ],
+  "P-HIT-039": [
+   "melee_guard_maul"
+  ],
+  "P-HIT-040": [
+   "melee_guard_maul"
+  ],
+  "P-HIT-041": [
+   "melee_guard_whip"
+  ],
+  "P-HIT-042": [
+   "melee_guard_whip"
   ]
  }
 }

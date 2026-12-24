@@ -487,8 +487,7 @@ func _settle_enter() -> void:
 		contact.active = false
 	set_tag("settling", true)
 	Feel.shake_strength(2.5, 0.15)
-	Sfx.play(&"land_metal", -4.0)
-	Sfx.play(&"ink_stamp", -4.0)
+	Sfx.play(&"yong_settle", 0.0, 0.03, 1)
 
 
 ## 一頁一頁翻完：記得越多翻越久，帳本也磨得越多。
@@ -501,7 +500,7 @@ func _settle_tick(delta: float) -> void:
 		_book_rest = float(_hook("book_rest", 9.0))
 		fsm.transition(&"idle")
 		return
-	Sfx.play(&"foley_paper", -5.0, 0.12)
+	Sfx.play(&"yong_ledger_page", -2.0, 0.1)
 	wear_part(&"ledger", int(_hook("settle_wear", 3)), &"settle")
 	if not fsm.is_in(&"settle"):
 		return
@@ -611,7 +610,7 @@ func _lose_baton(stuck: YongFurniture = null) -> void:
 		_loose_baton.rotation = spin * u, 0.0, 1.0, BATON_FLIGHT)
 	tween.tween_callback(func() -> void:
 		Fx.sparks(to + Vector2(0, 8), Palette.WARNING, 5, 120.0, 0.25)
-		Sfx.play(&"land_metal", -5.0))
+		Sfx.play(&"yong_baton_drop", 0.0, 0.04, 1))
 
 
 func _tile_x(key: String, fallback: float) -> float:
@@ -641,7 +640,7 @@ func _slam_tick() -> void:
 			if _wedges > 0:
 				_lose_baton(piece)
 			_wedges += 1
-			Sfx.play(&"mat_wood", 0.0)
+			Sfx.play(&"yong_baton_stuck", 0.0, 0.04, 1)
 			Fx.shards(Vector2(clampf(global_position.x + facing * 30.0, piece.rect().position.x, piece.rect().end.x), piece.rect().position.y), Color(0.32, 0.18, 0.12), 6, 150.0, 0.8, 5.0)
 			_queue_stagger(float(_hook("wedge_time", 1.4)), &"wedged")
 			return
@@ -747,10 +746,10 @@ func _custom_windup_enter(kind: StringName) -> void:
 		_lift_hits = 0
 		if contact != null:
 			contact.active = false
-		Sfx.play(&"crate_break", -14.0)
+		Sfx.play(&"yong_furniture_lift", 0.0, 0.04, 1)
 	elif kind == &"close_book":
 		ledger.risen = 0
-		Sfx.play(&"mat_wood", -4.0)
+		Sfx.play(&"yong_ledger_page", 0.0, 0.05)
 
 
 func _custom_windup_tick(kind: StringName, _delta: float) -> void:
@@ -761,7 +760,7 @@ func _custom_windup_tick(kind: StringName, _delta: float) -> void:
 			var up := mini(ledger.entries, ceili(ledger.entries * minf(1.0, t / 0.8)))
 			if up > ledger.risen:
 				ledger.risen = up
-				Sfx.play(&"foley_paper", -9.0, 0.1)
+				Sfx.play(&"yong_ledger_page", -6.0, 0.1)
 		&"heave":
 			if _load == null:
 				fsm.transition(&"idle")
@@ -785,7 +784,7 @@ func _on_load_hit(info: DamageInfo) -> void:
 		return
 	_lift_hits += 1
 	Fx.dust(global_position, 5, 50.0)
-	Sfx.play(&"rattle", -3.0)
+	Sfx.play(&"yong_furniture_shove", 0.0, 0.05, 1)
 	if _lift_hits >= int(_hook("lift_hits", 2)) + _wrecks():
 		fsm.transition(&"pinned")
 
@@ -795,7 +794,7 @@ func _custom_act_enter(kind: StringName) -> void:
 		&"close_book":
 			_page_left = 0.0
 			_book_rest = float(_hook("book_rest", 9.0))
-			Sfx.play(&"crate_break", -10.0)
+			Sfx.play(&"yong_ledger_slam", 0.0, 0.03, 1)
 			Feel.shake_strength(2.5, 0.15)
 		&"heave":
 			if _load != null:
@@ -837,7 +836,7 @@ func _return_pages(delta: float) -> void:
 		_shoot(ledger.page, from.direction_to(_target_point()), from, 0.2)
 		ledger.risen -= 1
 		ledger.strike_off()
-	Sfx.play(&"foley_paper", -3.0, 0.1)
+	Sfx.play(&"yong_ledger_page", 0.0, 0.1)
 	if ledger.risen <= 0:
 		ledger.clear()
 		fsm.transition(&"recover")
@@ -875,7 +874,7 @@ func _pinned_enter() -> void:
 	velocity.x = 0.0
 	_telegraph_left = 0.0
 	Fx.dust(global_position, 10, 80.0)
-	Sfx.play(&"crate_break", -3.0)
+	Sfx.play(&"yong_furniture_land", 0.0, 0.04, 1)
 	Feel.play(&"boss_phase_shift")
 
 

@@ -107,6 +107,13 @@ func idle_sound() -> StringName:
 	return StringName(str(_data.get("idle_sound", "")))
 
 
+## 拿這把武器格擋時的聲音：kind 是 block（擋下）或 parry（完美格擋）。資料沒寫就回傳 fallback（臂盾的聲音）。
+func guard_sound(kind: String, fallback: StringName) -> StringName:
+	_ensure_loaded()
+	var sounds: Variant = _data.get("guard_sounds")
+	return StringName(str(sounds.get(kind, fallback))) if sounds is Dictionary else fallback
+
+
 ## Local carry offset from the shoulder and blade direction (x, y, angle).
 func ready_pose() -> Vector3:
 	_ensure_loaded()
@@ -197,10 +204,14 @@ static func definition_problems(raw: Variant, source: String) -> PackedStringArr
 	if not raw is Dictionary or not raw.get("attacks") is Dictionary:
 		return PackedStringArray([source + "/attacks must be an object"])
 	for key: Variant in raw:
-		if not key is String or (key not in ["combo", "combo_window", "attacks", "extension", "idle_sound", "hold", "contact_span", "ready", "links", "flow"] and not key.begins_with("_")):
+		if not key is String or (key not in ["combo", "combo_window", "attacks", "extension", "idle_sound", "guard_sounds", "hold", "contact_span", "ready", "links", "flow"] and not key.begins_with("_")):
 			errors.append("%s/%s unknown field" % [source, key])
 	if raw.has("flow") and not raw["flow"] is bool:
 		errors.append(source + "/flow must be true or false")
+	if raw.has("guard_sounds"):
+		var sounds: Variant = raw["guard_sounds"]
+		if not sounds is Dictionary or sounds.size() != 2 or not sounds.get("block") is String or not sounds.get("parry") is String:
+			errors.append(source + "/guard_sounds must have exactly block and parry as sound names")
 	if raw.has("contact_span"):
 		var span: Variant = raw["contact_span"]
 		if not span is Array or span.size() != 2 or not _number(span[0]) or not _number(span[1]):
@@ -473,4 +484,8 @@ func validate() -> PackedStringArray:
 				errors.append_array(MeleeMove.completeness_problems(attacks[id], "%s/attacks/%s" % [path, id], path.begins_with(MeleeData.PROFILE_DIR)))
 	if not idle_sound().is_empty() and not Sfx.has_sound(idle_sound()):
 		errors.append("%s 的 idle_sound 引用不存在的聲音「%s」" % [path, idle_sound()])
+	for kind: String in ["block", "parry"]:
+		var guard := guard_sound(kind, &"player_block")
+		if not Sfx.has_sound(guard):
+			errors.append("%s 的 guard_sounds/%s 引用不存在的聲音「%s」" % [path, kind, guard])
 	return errors

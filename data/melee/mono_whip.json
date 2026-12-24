@@ -5,6 +5,7 @@
  ],
  "combo_window": 0.4,
  "idle_sound": "melee_whip_idle",
+ "guard_sounds": {"block": "melee_whip_block", "parry": "melee_whip_parry"},
  "attacks": {
   "lash": {
    "windup": 0.17,

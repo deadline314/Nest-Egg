@@ -12,6 +12,7 @@
  ],
  "combo_window": 0.4,
  "idle_sound": "melee_dagger_idle",
+ "guard_sounds": {"block": "melee_dagger_block", "parry": "melee_dagger_parry"},
  "attacks": {
   "stab_1": {
    "windup": 0.03,

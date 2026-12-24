@@ -66,7 +66,7 @@ func tick(delta: float, boss_x: float) -> void:
 	lit = _next
 	_next = (_next + 1) % _spots.size()
 	_light.global_position = _spots[lit] + Vector2(0, -8)
-	Sfx.play(&"switch", -8.0)
+	Sfx.play(&"yong_plate_lit", 0.0)
 	queue_redraw()
 
 

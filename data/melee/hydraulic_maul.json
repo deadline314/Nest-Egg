@@ -11,6 +11,7 @@
  ],
  "combo_window": 0.6,
  "idle_sound": "melee_maul_idle",
+ "guard_sounds": {"block": "melee_maul_block", "parry": "melee_maul_parry"},
  "attacks": {
   "smash": {
    "windup": 0.34,

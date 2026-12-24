@@ -155,7 +155,7 @@ func fling() -> void:
 	_flung = 0.0
 	_from = at
 	Fx.sparks(at, LIVE_COLOR, 8, 200.0, 0.3, Vector2.UP, 1.6)
-	Sfx.play(&"parry", 1.0, 0.0, 2, 1.1)
+	Sfx.play(&"cable_cut", 0.0, 0.03, 2)
 
 
 ## 主雷沿著線跑一趟，從桿子到夾子。
@@ -191,7 +191,7 @@ func _break_off() -> void:
 	hurtbox.enabled = false
 	_velocity = Vector2(side * 60.0, -150.0)
 	Fx.sparks(at, Palette.WARNING, 8, 200.0, 0.35)
-	Sfx.play(&"parry", 2.0, 0.0, 2, 1.35)
+	Sfx.play(&"cable_cut", 0.0, 0.03, 2)
 	Feel.shake_strength(2.5, 0.12)
 	broken.emit()
 

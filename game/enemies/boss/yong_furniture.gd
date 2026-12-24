@@ -94,7 +94,7 @@ func _land(at: Vector2) -> void:
 	Fx.dust(at, 9, 70.0)
 	Fx.shards(at - Vector2(0, 10), Color(0.32, 0.18, 0.12), 5, 130.0, 0.8, 5.0)
 	Feel.shake_strength(5.0, 0.25, Vector2.DOWN, at)
-	Sfx.play(&"crate_break", -3.0)
+	Sfx.play(&"yong_furniture_land", 0.0, 0.04, 1)
 
 
 ## 現在底邊中點在哪裡。

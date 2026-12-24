@@ -151,7 +151,7 @@ func _tick_deck(delta: float) -> void:
 		if _deck_in <= 0.0:
 			_deck_in = INF
 			_deck_live = _cell_live
-			Sfx.play(&"zap", -5.0, 0.06, 0)
+			Sfx.play(&"short_circuit", -8.0, 0.06)
 	if _deck.size.x <= 0.0 or (_deck_in == INF and _deck_live <= 0.0):
 		return
 	_deck_arc -= delta
@@ -248,7 +248,7 @@ func _tick_cells(delta: float) -> void:
 		if _cell_in[i] <= 0.0:
 			_cell_in[i] = INF
 			cells[i].go_live(_cell_live)
-			Sfx.play(&"zap", -7.0, 0.06, 0)
+			Sfx.play(&"short_circuit", -10.0, 0.06)
 			Fx.flash_light(cells[i].global_position + Vector2(0.0, -8.0), LiveWater.LIVE_COLOR, 60.0, 0.2 if Settings.get_reduce_flashes() else 0.5, _cell_live, _cell_live * 0.6)
 
 
@@ -262,7 +262,7 @@ func _run(index: int, delta: float, draw_step: bool) -> void:
 		_runs[index] = INF
 		pool.go_live(_live_seconds)
 		Fx.flash_light(pool.global_position + Vector2(0.0, -8.0), LiveWater.LIVE_COLOR, minf(110.0, pool.width * 0.8), 0.3 if Settings.get_reduce_flashes() else 0.7, _live_seconds, _live_seconds * 0.6)
-		Sfx.play(&"zap", -1.0)
+		Sfx.play(&"short_circuit", -4.0)
 		return
 	for other in index:
 		draw_step = draw_step and absf(_runs[other] - x) > 1.0  # 往同一邊跑的電疊在一起時只畫一道

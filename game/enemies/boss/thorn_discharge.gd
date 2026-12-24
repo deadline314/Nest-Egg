@@ -56,7 +56,7 @@ func advance(delta: float) -> bool:
 	_release = RELEASE_TIME
 	if not Settings.get_reduce_flashes():
 		Fx.flash_light(_boss.body_center(), COLOR, _radius * 1.3, 0.8, 0.2)
-	Sfx.play(&"zap", 0.0, 0.03, 2, 0.75)
+	Sfx.play(&"arc_discharge", 0.0, 0.03, 2)
 	Feel.shake_strength(2.4, 0.14)
 	return true
 
@@ -66,7 +66,7 @@ func _flash(index: int) -> void:
 	if _boss.rig != null:
 		_boss.rig.flash(1.0, Color(0.72, 1.0, 1.15))
 	Fx.arc(_boss.mast_tip(), _boss.hand_point(), COLOR, 0.14, 1.2, 0.35, 0 if Settings.get_reduce_flashes() else 1)
-	Sfx.play(&"zap", -8.0 + 3.0 * index, 0.0, 1, 1.0 + 0.35 * index)
+	Sfx.play(&"short_circuit", -8.0 + 3.0 * index, 0.0, 1, 1.0 + 0.12 * index)
 
 
 func _physics_process(delta: float) -> void:

@@ -11,6 +11,7 @@
  ],
  "combo_window": 0.5,
  "idle_sound": "melee_glaive_idle",
+ "guard_sounds": {"block": "melee_glaive_block", "parry": "melee_glaive_parry"},
  "attacks": {
   "thrust": {
    "windup": 0.15,

@@ -97,7 +97,7 @@ func land() -> void:
 	Fx.sparks(mark + Vector2(0.0, -2.0), ThornCable.LIVE_COLOR if powered else SCRAPE, 5 if powered else 10, 130.0, 0.25, Vector2.UP, 1.4)
 	Sfx.play(&"land_metal", -1.0, 0.05, 1, 0.9)
 	if powered:
-		Sfx.play(&"zap", -7.0, 0.05, 0)
+		Sfx.play(&"short_circuit", -10.0, 0.05)
 	Feel.shake_strength(1.6, 0.1)
 
 

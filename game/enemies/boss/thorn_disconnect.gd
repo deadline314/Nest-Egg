@@ -93,7 +93,7 @@ func _on_held() -> void:
 		return
 	var player := get_tree().get_first_node_in_group(&"player") as Player
 	Fx.lightning(global_position + Vector2(0.0, -24.0), ThornStorm.BOLT_COLOR, 6, 34.0, 0.25)
-	Sfx.play(&"zap", 0.0)
+	Sfx.play(&"arc_discharge", 0.0, 0.03, 2)
 	Feel.shake_strength(3.0, 0.15)
 	if player != null:
 		player.hurtbox.receive(DamageInfo.create(1, Combat.Team.ENEMY, ThornWater.SOURCE, Vector2(-160.0, -60.0)))

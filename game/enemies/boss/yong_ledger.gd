@@ -42,7 +42,7 @@ func write() -> bool:
 		return false
 	_rest = WRITE_REST
 	_set_entries(entries + 1)
-	Sfx.play(&"foley_paper", -12.0, 0.1)
+	Sfx.play(&"yong_ledger_write", 0.0, 0.1)
 	return true
 
 
@@ -68,7 +68,7 @@ func scatter() -> void:
 	gone = true
 	Fx.shards(book_at(), PAGES, 8, 150.0, 1.1, 5.0)
 	Fx.shards(book_at(), LEATHER_EDGE, 3, 90.0, 0.9, 6.0)
-	Sfx.play(&"foley_paper", 0.0)
+	Sfx.play(&"yong_ledger_scatter", 0.0, 0.0, 1)
 	clear()
 
 
