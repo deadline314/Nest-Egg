@@ -186,8 +186,8 @@ static func puff(def: Dictionary, position: Vector2, out: Vector2, color: Color)
 			randf_range(-0.12, 0.12) if upright else out.angle() + randf_range(-0.2, 0.2), 0.0, 0.0, 2.0, 0.15, INF, not upright and randf() < 0.5)
 
 
-## 打下來的碎塊：沿 out 方向飛出、翻滾、落地彈一下。
-static func chips(def: Dictionary, count: int, position: Vector2, out: Vector2, color: Color) -> void:
+## 打下來的碎塊：沿 out 方向飛出、翻滾、落地彈一下。def 的 flat 是壓扁的倍率，沒寫就是原形；start 是離 position 多遠開始飛。
+static func chips(def: Dictionary, count: int, position: Vector2, out: Vector2, color: Color, start := 1.0) -> void:
 	var field := Fx.sprites()
 	if field == null or count <= 0:
 		return
@@ -197,8 +197,8 @@ static func chips(def: Dictionary, count: int, position: Vector2, out: Vector2, 
 	for i in count:
 		var velocity := out.rotated(randf_range(-0.8, 0.8)) * float(def["speed"]) * randf_range(0.35, 1.0) + Vector2(0.0, -30.0)
 		var size := float(def["size"]) * randf_range(0.6, 1.35)
-		field.emit(&"chip", position + out, velocity, randf_range(0.55, 1.1), size, size, first, Color(0.0, 0.0, 0.0, 0.0),
-				randf() * TAU, randf_range(-22.0, 22.0), 620.0, 0.8, 0.7, floor_y)
+		field.emit(&"chip", position + velocity.normalized() * start, velocity, randf_range(0.55, 1.1), size, size, first, Color(0.0, 0.0, 0.0, 0.0),
+				randf() * TAU, randf_range(-22.0, 22.0), 620.0, 0.8, 0.7, floor_y, false, float(def.get("flat", 1.0)))
 
 
 ## 牆面上留下的彈痕：側面看牆，痕跡沿著牆面壓扁，慢慢淡掉。

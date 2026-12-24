@@ -42,7 +42,7 @@ const BLAST_HEAT_TIME := 0.2
 ## 火燒掉煙團壽命的幾成就熄。
 const BLAST_BURN := 0.42
 ## 炸飛的碎塊。
-const BLAST_DEBRIS := {"color": "#4a4642", "speed": 330.0, "size": 4.6}
+const BLAST_DEBRIS := {"color": "#4a4642", "speed": 330.0, "size": 5.6, "flat": 0.4}  # flat：撕開的鐵皮是扁的，不然疊在火上像一個個方孔
 ## 爆炸的光：照到半徑的幾倍遠、顏色往紅偏多少。
 const BLAST_LIGHT_REACH := 5.0
 const BLAST_LIGHT_WARMTH := 0.3
@@ -719,7 +719,7 @@ func _explosion_visual(position: Vector2, radius: float, color: Color, burning :
 		_blast_ground(Vector2(position.x, floor_y), r)
 	sparks(position, color, 9, r * 7.0, 0.35, Vector2.UP if grounded else Vector2.ZERO, PI * 0.9)
 	embers(position, color, 5, r * 1.0, 0.9, r * 0.4)
-	GunFx.chips(BLAST_DEBRIS, particles(6), position, Vector2.UP, color)
+	GunFx.chips(BLAST_DEBRIS, particles(6), position, Vector2.UP, color, r * 0.9)  # 碎片跑得比火快，從火球外緣飛出去
 	if not grounded and LightQuality.tier() != LightQuality.Tier.LOW:  # 貼地的爆炸由推開的塵土交代
 		shock(position, r * 1.9, 0.022, DUST_COLOR, 0.16)
 	return true

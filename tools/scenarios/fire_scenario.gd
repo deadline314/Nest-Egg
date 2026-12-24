@@ -1,7 +1,10 @@
 extends "res://tools/scenarios/combat_reel_scenario.gd"
 ## 火（NE-601）：噴到人、噴到牆、油桶引信到爆炸後的油火，同一個地方連續拍。給人看的用引擎的 --write-movie 錄：
-##   --scenario=fire [--style=puffs|tongues] [--beats=body,wall,barrel] [--view=2.4] [--low] [--reduce-flashes] [--place=關卡檔:牆的欄:列]
+##   --scenario=fire [--style=puffs|tongues] [--beats=body,wall,barrel,bosses] [--view=2.4] [--low|--medium] [--reduce-flashes] [--place=關卡檔:牆的欄:列]
 ##   --cost：不拍，量兩把噴火槍加身上、地上的火每格花多少（處理器、顯示卡，開關輪流相減）。
+
+## 倒下時身上會爆的頭目；棘倒下沒有爆炸，看門狗另外有飛彈。
+const BOSSES: PackedStringArray = ["warden", "reclaimer", "watchdog", "janus", "yong", "atropos", "custodian"]
 
 var _beats: PackedStringArray = ["body", "wall", "barrel"]
 var _view := 2.4
@@ -12,8 +15,8 @@ var _camera: Camera2D
 func run() -> void:
 	_place = "ch1_street:119:48"
 	_read_arguments()
-	if not "--low" in OS.get_cmdline_user_args():
-		Settings.set_light_quality(LightQuality.Tier.HIGH)  # 上一次 --low 會留在設定檔裡
+	if not "--low" in OS.get_cmdline_user_args():  # 上一次的畫質會留在設定檔裡
+		Settings.set_light_quality(LightQuality.Tier.MEDIUM if "--medium" in OS.get_cmdline_user_args() else LightQuality.Tier.HIGH)
 	for argument in OS.get_cmdline_user_args():
 		match argument.get_slice("=", 0):
 			"--style": FireFx.style = StringName(argument.get_slice("=", 1))
@@ -110,6 +113,36 @@ func _beat_barrel() -> void:
 	await wait(barrel.data.fuse + 3.0)
 
 
+## 頭目身上的火一個一個看：站著不動直接播倒下的連環爆炸；看門狗先挨著炸三發飛彈，最後是打壞零件的小爆炸。
+func _beat_bosses() -> void:
+	await clear_enemies()
+	player.teleport_to(Vector2(_x - 2.0 * TILE, _floor - 170.0))
+	player.set_physics_process(false)
+	_look(_x + 58.0)
+	_camera.zoom = Vector2.ONE * 1.8
+	for id in BOSSES:
+		var foe := spawn_enemy("res://data/enemies/%s.tres" % id, _x / TILE + 4.0, _floor)
+		foe.facing = -1
+		await wait(0.3)
+		foe.set_physics_process(false)
+		if id == "watchdog":
+			for k in 3:
+				Fx.explosion(Vector2(_x + 20.0 + 36.0 * k, _floor - 4.0), 22.0, 0, Combat.Team.ENEMY, &"", PatternBoss.MISSILE_COLOR)
+				await wait(0.18)
+			await wait(1.0)
+		_mark("boss " + id)
+		foe._play_death()
+		await wait(0.95 + (PatternBoss.DEATH_COLLAPSE if id == "watchdog" else 0.0))
+		foe.queue_free()  # 炸完就收，不等「打贏了」把關卡結束掉
+		await wait(0.9)
+	_mark("boss parts")
+	for k in 3:
+		Fx.explosion(Vector2(_x + 20.0 + 36.0 * k, _floor - 40.0), [12.0, 14.0, 22.0][k], 0, Combat.Team.PLAYER, &"", Palette.WARNING)
+		await wait(0.2)
+	await wait(1.2)
+	player.set_physics_process(true)
+
+
 func _mark(what: String) -> void:
 	print("FIRE %s frame=%d" % [what, Engine.get_process_frames()])
 
@@ -141,7 +174,7 @@ func _measure() -> void:
 				fires[k]._physics_process(1.0 / 60.0)
 			fires[k].visible = on
 			for layer in fires[k].get_children():
-				if layer is CanvasItem:
+				if layer is CanvasItem and (layer as CanvasItem).top_level:  # 其他的跟著火一起開關
 					(layer as CanvasItem).visible = on
 		var took := float(Time.get_ticks_usec() - began) / 1000.0
 		await get_tree().process_frame

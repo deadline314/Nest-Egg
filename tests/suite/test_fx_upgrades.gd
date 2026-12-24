@@ -842,6 +842,7 @@ func _test_rolling_fire() -> void:
 	var through := 0.0
 	var up := 0
 	var down := 0
+	var stuck := 0  # 往下推開的那一格還在往上飄的：火一路浮過來，往下推得太輕就攤不開
 	for frame in 90:
 		fire.jet(from, Vector2.RIGHT, 40.0, 40.0, FireFx.Stop.WALL, 40.0)
 		await physics_frames(1)
@@ -851,7 +852,8 @@ func _test_rolling_fire() -> void:
 				if fire._curl[i] != 0.0:
 					up += int(fire._vel[i].y < -5.0)
 					down += int(fire._vel[i].y > 5.0)
-	check(through <= 0.0 and up > 0 and down > 0, "fire against a wall spreads both ways and never passes it (%.1f past, %d up, %d down)" % [through, up, down])
+					stuck += int(fire._curl[i] == FirePuffs.WALL_CURL and fire._vel[i].y < 5.0)
+	check(through <= 0.0 and up > 0 and down > 0 and stuck == 0, "fire against a wall spreads both ways and never passes it (%.1f past, %d up, %d down, %d pushed down but still rising)" % [through, up, down, stuck])
 	await physics_frames(180)
 	check(not fire.is_burning() and not fire.is_physics_processing() and not shared.is_burning() and not shared.is_physics_processing(), "every fire burns out and stops ticking")
 	await end_level(level)

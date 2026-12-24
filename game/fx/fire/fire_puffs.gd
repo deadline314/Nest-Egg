@@ -16,6 +16,8 @@ const LAYERS: Array[Array] = [
 	[Color(0.33, 0.06, 0.03), 0.12, 0.3, 1.0], [Color(0.80, 0.21, 0.05), 0.24, 0.3, 1.0], [Color(1.0, 0.48, 0.11), 0.43, 0.4, 1.0], [Color(1.0, 0.78, 0.34), 0.7, 0.4, 1.0],
 ]
 const SMOKE_LAYERS := 2
+## 爆炸的火團不和別團連成一片：最後一層一團一團疊上去，每團自己有暗邊與亮的裡側。
+const LUMP := VARIANTS * 2
 const LIGHT_COLOR := Color(1.0, 0.5, 0.16)
 ## 每一檔畫質：多久噴一團、火團放大多少（團少的時候補滿）、變成煙的機會倍率。
 const BUDGET: Dictionary[int, Vector3] = {
@@ -37,6 +39,8 @@ const WALL_SPREAD := 0.62
 const WALL_UP := 0.68
 const WALL_CURL := 6.5
 const WALL_PUSH := 150.0
+## 撞牆後往兩側滑開至少這麼快：噴得弱的火一路往上浮，推得太輕就沒有一團會往下攤。
+const WALL_SLIDE := 48.0
 ## 人的手腳：[頭, 尾, 半徑, 會不會冒火苗]；頭只擋火，不冒火。
 const LIMBS: Array[Array] = [
 	[&"head", &"head", 5.5, false], [&"hip", &"chest", 5.0, true], [&"chest", &"neck", 5.0, false],
@@ -70,6 +74,8 @@ var _alive := 0
 
 var _buffer := PackedFloat32Array()
 var _mesh: MultiMesh
+var _lump_layer: MultiMeshInstance2D
+var _lumps := 0
 var _due := 0.0
 var _due_body := 0.0
 var _due_flare := 0.0
@@ -119,6 +125,7 @@ func _ready() -> void:
 		layer.light_mask = 0
 		add_child(layer)
 		RenderingServer.canvas_item_set_custom_rect(layer.get_canvas_item(), true, Rect2(-1.0e6, -1.0e6, 2.0e6, 2.0e6))
+		_lump_layer = layer  # 最後加的那一層
 	visible = false
 	set_physics_process(false)
 
@@ -131,8 +138,8 @@ static func _ensure_loaded() -> void:
 	var sheet := load(SHEET_PATH) as Texture2D if ResourceLoader.exists(SHEET_PATH) else null
 	if sheet == null:
 		push_error("[FirePuffs] 火團的連續圖遺失：%s；改畫色塊" % SHEET_PATH)
-	for i in LAYERS.size():
-		var spec := LAYERS[i]
+	for i in LAYERS.size() + 1:
+		var spec := LAYERS[mini(i, LAYERS.size() - 1)]
 		var layer := ShaderMaterial.new()
 		layer.shader = SHADER
 		layer.set_shader_parameter(&"sheet", sheet)
@@ -142,6 +149,7 @@ static func _ensure_loaded() -> void:
 		layer.set_shader_parameter(&"age_cut", spec[2])
 		layer.set_shader_parameter(&"opacity", spec[3])
 		layer.set_shader_parameter(&"smoke", i < SMOKE_LAYERS)
+		layer.set_shader_parameter(&"lump", i == LAYERS.size())
 		_materials.append(layer)
 
 
@@ -170,12 +178,15 @@ func burst(at: Vector2, radius: float, floor_y := INF) -> bool:
 	var grounded := floor_y < INF
 	var budget := BUDGET[LightQuality.tier()]
 	var count := roundi(clampf(radius * 0.36, 8.0, 22.0) * (0.65 if LightQuality.tier() == LightQuality.Tier.LOW else 1.0))
+	var outer := count - roundi(count * 0.42)
 	for i in count:
-		var angle := (-PI if grounded else 0.0) + (PI if grounded else TAU) * (float(i) + randf_range(0.1, 0.9)) / float(count)
+		var middle := i >= outer  # 四成留在中間，散開後底下才不會空一塊；後畫，亮的疊在暗的上面。小一點，才不會一大團光滑的蓋住其他的
+		var share := (float(i - outer) if middle else float(i)) + randf_range(-0.2, 1.2)
+		var angle := (-PI if grounded else 0.0) + (PI if grounded else TAU) * share / float(count - outer if middle else outer)
 		var out := Vector2.from_angle(angle)
-		var speed := radius * (randf_range(2.6, 4.4) if i % 3 != 0 else randf_range(0.6, 1.6))  # 三團裡一團留在中間，散開後底下才不會空一塊
-		_puff(Kind.SMALL, at + out * radius * randf_range(0.05, 0.25), out * speed, randf_range(0.42, 0.72), Vector2(radius * 0.42, radius * randf_range(0.55, 0.95)) * budget.y,
-				0.7, 0.6, floor_y, angle, randf_range(0.15, 0.85))
+		var speed := radius * (randf_range(0.6, 1.6) if middle else randf_range(1.9, 4.6))
+		_puff(Kind.SMALL, at + out * radius * randf_range(0.05, 0.25), out * speed, randf_range(0.42, 0.72), Vector2(0.42, 0.75) * radius * (randf_range(0.55, 0.9) if middle else randf_range(0.65, 1.25)) * budget.y,
+				0.7, 0.6, floor_y, angle, randf_range(0.0, 0.3) if middle else randf_range(0.42, 0.85), true)
 	return true
 
 
@@ -191,7 +202,7 @@ func tip() -> float:
 	return far
 
 
-func _puff(kind: Kind, at: Vector2, velocity: Vector2, life: float, size: Vector2, lift: float, soot: float, ground: float, lean: float, dim := 0.0) -> void:
+func _puff(kind: Kind, at: Vector2, velocity: Vector2, life: float, size: Vector2, lift: float, soot: float, ground: float, lean: float, dim := 0.0, lump := false) -> void:
 	var i := _next
 	_next = (_next + 1) % MAX_PUFFS
 	_kind[i] = kind
@@ -206,7 +217,7 @@ func _puff(kind: Kind, at: Vector2, velocity: Vector2, life: float, size: Vector
 	_ground[i] = ground
 	_curl[i] = 0.0
 	_turn[i] = Vector2(lean, randf_range(-3.0, 3.0))
-	_look[i] = randi() % (VARIANTS * 2)
+	_look[i] = randi() % (VARIANTS * 2) + (LUMP if lump else 0)
 	set_physics_process(true)
 
 
@@ -224,6 +235,7 @@ func _physics_process(delta: float) -> void:
 	_due_flare = budget.x * 2.4 if _due_flare <= 0.0 else _due_flare - delta
 	_odd = not _odd
 	_alive = 0
+	_lumps = 0
 	for i in MAX_PUFFS:
 		if _life[i] > 0.0:
 			_step(i, delta, limbs, budget.z)
@@ -231,6 +243,7 @@ func _physics_process(delta: float) -> void:
 	if _alive > 0:
 		_mesh.buffer = _buffer
 	visible = _alive > 0
+	_lump_layer.visible = _lumps > 0  # 沒有爆炸就不多畫一層
 	_shine()
 	_cling = 0.0
 	_cling_rig = null
@@ -342,7 +355,7 @@ func _step(i: int, delta: float, limbs: int, soot: float) -> void:
 				into = minf(into, WALL_PUSH)
 				# 往上或往下滑開，越滑越往外捲，捲回來的火離開牆面。
 				var slide := Vector2.UP if randf() < WALL_UP else Vector2.DOWN
-				go += -_dir * into * 1.1 + slide * into * WALL_SPREAD
+				go = -_dir * into * 0.1 + slide * maxf(WALL_SLIDE, maxf(0.0, go.dot(slide)) + into * WALL_SPREAD)
 				_curl[i] = signf(slide.cross(-_dir)) * WALL_CURL
 				_life[i] = minf(life, age + 0.34)
 				_lift[i] = 1.0
@@ -388,7 +401,7 @@ func _to_smoke(i: int) -> void:
 func _write(i: int, u: float, size: float) -> void:
 	var at := _pos[i]
 	var x := Vector2.from_angle(_turn[i].x) * size
-	var y := x.orthogonal() * (-1.0 if _look[i] < VARIANTS else 1.0)  # orthogonal 是逆時針，所以沒有翻的要取負
+	var y := x.orthogonal() * (-1.0 if _look[i] % LUMP < VARIANTS else 1.0)  # orthogonal 是逆時針，所以沒有翻的要取負
 	var origin := at - (x + y) * 0.5
 	var smoke := _kind[i] == Kind.SMOKE
 	var n := _alive * STRIDE
@@ -398,10 +411,12 @@ func _write(i: int, u: float, size: float) -> void:
 	_buffer[n + 4] = x.y
 	_buffer[n + 5] = y.y
 	_buffer[n + 7] = origin.y
-	_buffer[n + 8] = float(mini(FRAMES - 1, int((0.45 + 0.35 * u if smoke else u) * FRAMES)))
-	_buffer[n + 9] = float(_look[i] % VARIANTS)
+	var lump := _look[i] >= LUMP
+	_buffer[n + 8] = float(mini(FRAMES - 1, int((0.45 + 0.35 * u if smoke else lerpf(0.2, 1.0, u) if lump else u) * FRAMES)))  # 連續圖的頭幾張還是一塊實心，爆炸從捲起來之後播
+	_buffer[n + 9] = float(_look[i] % VARIANTS + (VARIANTS if lump else 0))
 	_buffer[n + 10] = u
 	_buffer[n + 11] = 1.0 if smoke else _dim[i]
+	_lumps += int(lump)
 	_alive += 1
 
 
