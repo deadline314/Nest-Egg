@@ -104,6 +104,8 @@ const DRIP_HEIGHT_MAX := 8.0
 @export var caption_color: Color = Color(0.9, 0.96, 1.0)
 ## 裝飾分類（預覽與檢查用）。
 @export var category: StringName = &"street"
+## 圖上自己已經有乾淨的深色描線（沒有白邊）：不再換外框的顏色，不然很小的東西會把裡面的顏色拉到邊上。
+@export var inked := false
 ## 打起來會怎樣（BG-146，PropImpact）：light 打得壞、bell 引得到人、power 通電、puddle 導電的積水、water 水管漏水、steam 噴蒸汽、hang 射斷掉下來、
 ## glass／wood／box／paper／metal／stone／sand 掉碎塊破洞、arc 跳電、cloth 凹一下再彈回來、swing 吊著的晃、screen 螢幕花掉（BG-151）。可以寫好幾種；每一種的樣子在 data/environment/prop_impacts.json。
 @export var impacts: PackedStringArray = PackedStringArray()

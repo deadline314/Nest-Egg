@@ -482,9 +482,11 @@ func _draw() -> void:
 				var s := minf(rect.size.x, rect.size.y) * 0.24
 				draw_colored_polygon(PackedVector2Array([c + Vector2(0, -s), c + Vector2(s, s * 0.8), c + Vector2(-s, s * 0.8)]), Palette.WARNING.darkened(0.1))
 		ThrowableData.Look.PIPE:
-			_draw_pipe(rect)
+			if _body_art == null:
+				_draw_pipe(rect)
 		ThrowableData.Look.CHUNK:
-			draw_colored_polygon(PackedVector2Array([rect.position + Vector2(1, 2), Vector2(rect.end.x - 2, rect.position.y), rect.end, Vector2(rect.position.x, rect.end.y)]), data.color)
+			if _body_art == null:
+				draw_colored_polygon(PackedVector2Array([rect.position + Vector2(1, 2), Vector2(rect.end.x - 2, rect.position.y), rect.end, Vector2(rect.position.x, rect.end.y)]), data.color)
 
 
 
@@ -527,7 +529,7 @@ class _Emission:
 		if prop.data.look == ThrowableData.Look.BARREL:
 			draw_rect(Rect2(Vector2(-1.5, rect.position.y - 2.0), Vector2(3, 2)), LightKit.glow(Palette.DANGER, prop.fuse_light_energy()))
 		# 可撿的提示：上緣一條細亮線（與可破壞物的語言一致）。
-		if prop.state == State.REST and prop.data.look not in [ThrowableData.Look.PIPE, ThrowableData.Look.OWN]:   # 圓管自己畫亮面，不再壓一條直線
+		if prop.state == State.REST and prop.data.look not in [ThrowableData.Look.PIPE, ThrowableData.Look.CHUNK, ThrowableData.Look.OWN]:   # 圓管和水泥塊的上緣不是平的，不壓一條直線
 			draw_line(rect.position, Vector2(rect.end.x, rect.position.y), Color(Palette.TERRAIN_TOP, 0.8), 1.0)
 		if prop._flash > 0.0:
 			draw_rect(rect, Color(1, 1, 1, 0.5))

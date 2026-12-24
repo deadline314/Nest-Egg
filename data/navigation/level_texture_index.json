@@ -5103,7 +5103,7 @@
 		"res://data/levels/ch5_basement_stair.tres": {
 			"layout": "res://data/levels/ch5_basement_stair_map.json",
 			"level_sha256": "4613afdb2bd5202cea50e07f7ee3194f14344b95505b6406223c82d17a36545a",
-			"layout_sha256": "609d288b1996999898262ba53c049b1567731f0955a50629dc129ac8a1d5c8ba",
+			"layout_sha256": "d9a85c3338c9df3226ebd9e71aa2d0ce6d35f81053273c9b4831fc6a3e1fe8ff",
 			"paths": {
 				"res://art/environment/scene_props/basement_door/basement_door__concrete_steps.png": true,
 				"res://art/environment/scene_props/basement_door/basement_door__concrete_steps_n.png": false,

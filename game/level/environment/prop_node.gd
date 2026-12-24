@@ -240,7 +240,7 @@ static func body_material(prop: PropData, tex: Texture2D) -> ShaderMaterial:
 	material.set_shader_parameter(&"settle", SETTLE)
 	material.set_shader_parameter(&"air", _air)
 	# 圖集裡的一格（告示的單頁）往外讀會讀到隔壁那一格：只收顏色，不處理外框與底部。
-	material.set_meta(&"rim", 0.0 if _in_atlas(tex) else RIM)
+	material.set_meta(&"rim", 0.0 if prop.inked or _in_atlas(tex) else RIM)
 	_sync_material(material)
 	return material
 

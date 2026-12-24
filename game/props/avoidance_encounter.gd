@@ -3,7 +3,6 @@ extends Node2D
 ## The only persisted values here are room checkpoints. The coat NPC owns its story result.
 
 const Data := preload("res://data/scripts/avoidance_encounter_data.gd")
-const COAT_LABEL_FRACTION := 0.18
 const REST_SECONDS := 0.65
 const HOLD_SECONDS := 0.52
 const ESCAPE_PRESSES := 3
@@ -26,7 +25,6 @@ var _rider: Player
 var _performer: CutsceneActor
 var _coat_source: NpcActor
 var _coat_prop: PropNode
-var _coat_sprite: Sprite2D
 var _hud: CanvasLayer
 var _copy: Label
 var _bar: BossBar
@@ -86,15 +84,10 @@ func configure(spec: Data, layout: LevelLayout, rider: Player, coat_source: NpcA
 		_performer.position = _home
 		_performer.ground_y = floor_y
 		_performer.face(-1)
-	for child: Node in coat_prop.get_children():
-		if child is Sprite2D:
-			_coat_sprite = child as Sprite2D
-			break
 	_setup_hud()
 	_coat_source.set_local_available(false)
 	_coat_prop.hide()
 	add_to_group(WorldState.GROUP)
-	GameState.flag_changed.connect(_on_flag_changed)
 	_rider.set_noncombat_room(true)
 	if identified:
 		retire()
@@ -300,29 +293,8 @@ func retire() -> void:
 		_performer.set_process(false)
 	_coat_source.set_local_available(true)
 	_coat_prop.show()
-	_sync_coat_fold()
 	_hud.hide()
 	queue_redraw()
-
-
-func _on_flag_changed(flag: StringName, _value: Variant) -> void:
-	if flag == _spec.identified and phase == Phase.COMPLETE:
-		_sync_coat_fold()
-
-
-func _sync_coat_fold() -> void:
-	if not is_instance_valid(_coat_sprite) or _coat_sprite.texture == null:
-		return
-	if GameState.has_flag(_spec.identified):
-		_coat_sprite.region_enabled = false
-		_coat_sprite.position.y = 0.0
-	else:
-		# The world copy keeps the stitched label below the fold. The inspection owns the name reveal.
-		var dimensions := _coat_sprite.texture.get_size()
-		var fold := ceilf(dimensions.y * COAT_LABEL_FRACTION)
-		_coat_sprite.region_rect = Rect2(0.0, fold, dimensions.x, dimensions.y - fold)
-		_coat_sprite.region_enabled = true
-		_coat_sprite.position.y = fold * _coat_sprite.scale.y
 
 
 ## 他要做什麼、累不累都從動作看得出來；只有被抓住時才寫字，說怎麼掙脫。

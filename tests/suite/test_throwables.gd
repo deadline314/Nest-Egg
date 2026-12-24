@@ -597,7 +597,7 @@ func _test_terrain() -> void:
 	var crate := _place(PIPE, 46.0)
 	await physics_frames(3)
 	await _pick_up(crate)
-	await _aim(Vector2(0.55, -1.0).normalized())
+	await _aim(Vector2(0.5, -1.0).normalized())
 	await _press(&"shoot")
 	for i in 240:
 		if crate.state == Throwable.State.REST and crate.is_on_floor():

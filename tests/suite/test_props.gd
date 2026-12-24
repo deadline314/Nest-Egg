@@ -92,6 +92,11 @@ func _test_fixture_states() -> void:
 		check(FixtureArt.missing_parts(FixtureArt.body_parts(id)).is_empty(), "all destructible states are packaged: %s" % id)
 	for kind: int in FixtureArt.MECHANISM_PARTS:
 		check(FixtureArt.missing_parts(FixtureArt.MECHANISM_PARTS[kind]).is_empty(), "all mechanism parts are packaged: %s" % kind)
+	check(FixtureArt.missing_parts(FixtureArt.DOOR_PARTS).is_empty(), "the bar, brackets and seal of a locked door are packaged")
+	for look: int in ThrowableData.Look.values():
+		if look != ThrowableData.Look.OWN:
+			var body := FixtureArt.throwable_body(look)
+			check(body != &"" and FixtureArt.missing_parts([body]).is_empty(), "everything Rin can throw has a picture: %s" % ThrowableData.Look.find_key(look))
 	check(FixtureArt.missing_parts([&"test_missing_prop_fixture"]) == PackedStringArray([FixtureArt.FOLDER + "test_missing_prop_fixture.png"]),
 		"the audit retains an exact missing path instead of declaring every fixture complete")
 	var level := await start_level(level_data())
@@ -2464,6 +2469,9 @@ func _test_doors() -> void:
 	var bolt_right := bolt_left + latch._bolt.texture.get_size().x * latch._bolt.scale.x
 	var half := latch._size.x * 0.5
 	check(bolt_right > half + 1.0 if latch.data.latch_side > 0 else bolt_left < -half - 1.0, "the bolt sticks out past the door edge on the latch side: %.1f..%.1f" % [bolt_left, bolt_right])
+	latch.open()
+	await runner.get_tree().create_timer(1.0 / Gate.SLIDE_SPEED + 0.3).timeout
+	check(not latch._bolt.visible and not latch._bolt_bracket.visible and latch._bolt_keeper.visible, "the bolt goes up with the door and the strike plate stays on the frame")
 	await end_level(level)
 
 

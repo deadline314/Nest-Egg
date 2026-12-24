@@ -3,7 +3,7 @@ extends StaticBody2D
 ## 閘門：擋路。同頻道的開關啟動時打開（滑進天花板），關閉時放下。原點在底邊中點。
 ## 門閂門（MechanismData.latch_side，NE-430）：站在門閂那一側按互動鍵拉開，之後一直開著（回頭的捷徑）；另一側只看到一句提示。
 ## 外觀（BG-84）：捲門有兩側導軌、上方捲軸箱、門簾（平鋪）與底部橫桿，開時捲進箱子裡；門閂門是厚重的隔艙門板，
-## 閂那一側有托架與閂桿，另一側是平的；開時閂先滑開、門板再升起。開關緩入緩出，「減少動態」時直接到位。
+## 閂那一側的閂桿穿過門板上的托架、插進門框的插孔座，另一側是平的；開時閂先滑開、門板再連閂一起升起。開關緩入緩出，「減少動態」時直接到位。
 ## 狀態燈在捲軸箱或門楣上：關著是紅燈，開了是黃燈加一個往上的箭頭。別的系統用 open()、close()、openness() 操作。
 
 ## 門開始打開（true）或關上（false）。
@@ -17,10 +17,15 @@ const LATCH_STEEL := Color("8796a6")
 const LATCH_DARK := Color("2a3038")
 ## 捲軸箱與門檻的高度、捲軸箱比門寬出多少、導軌寬（世界像素）；門閂在開門過程的前幾成先滑開。
 const HOUSING_H := 10.0
-const HOUSING_OVERHANG := 3.0
-const SILL_H := 2.0
-const RAIL_W := 2.0
+const HOUSING_OVERHANG := 5.0
+const SILL_H := 3.0
+const RAIL_W := 4.0
 const BOLT_PHASE := 0.3
+## 門閂的三件：帶把手的閂桿、門板上的托架、門框上的插孔座（世界像素）；閂桿往門板裡滑多遠、桿身中心離圖頂多高。
+const LATCH_BAR := Vector2(16.0, 6.0)
+const LATCH_PLATE := Vector2(3.0, 8.0)
+const LATCH_SLIDE := 5.5
+const LATCH_AXIS := 1.2
 ## 門簾一片的高度（世界像素）：door_openings.py 切出的門簾每片 35 貼圖像素，貼圖每世界像素 10。
 const SLAT_PX := 3.5
 
@@ -51,7 +56,10 @@ var _curtain: Sprite2D
 var _bar: Sprite2D
 var _housing: Sprite2D
 var _slab: Sprite2D
+## 門閂的閂桿、托架、插孔座；圖讀不到的那一件是 null。
 var _bolt: Sprite2D
+var _bolt_bracket: Sprite2D
+var _bolt_keeper: Sprite2D
 var _frame: _GateFrame
 ## 捲軸箱燈的光（照在門簾上緣），顏色跟著開關狀態。
 var _lamp_light: PointLight2D
@@ -272,9 +280,12 @@ func _build_look() -> void:
 	add_child(_frame)
 	if data.is_latch_door():
 		_slab = _part_sprite(_parts["slab"], "Slab")
-		_bolt = _part_sprite(_parts["bolt"], "Bolt")
-		_bolt.show_behind_parent = false
-		_bolt.flip_h = data.latch_side < 0
+		# 由後往前：門框上的插孔座、閂桿、門板上壓著閂桿的托架。
+		_bolt_keeper = FixtureArt.attach(self, &"gate_latch_keeper", Vector2.ZERO, LATCH_PLATE)
+		_bolt = FixtureArt.attach(self, &"gate_latch_bar", Vector2.ZERO, LATCH_BAR)
+		_bolt_bracket = FixtureArt.attach(self, &"gate_latch_bracket", Vector2.ZERO, LATCH_PLATE)
+		if _bolt != null:
+			_bolt.flip_h = data.latch_side < 0
 	else:
 		_curtain = _part_sprite(_parts["tile"], "Curtain")
 		_curtain.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
@@ -322,15 +333,7 @@ func _place_parts() -> void:
 		_slab.region_rect = Rect2(0.0, tex.y * rise, tex.x, maxf(0.01, tex.y * (1.0 - rise)))
 		_slab.visible = visible_h > 0.3
 		_fit(_slab, Rect2(-_size.x * 0.5, top, _size.x, maxf(0.01, visible_h)))
-		# 閂：半個門寬長，插進閂那一側的門框；開門的前三成往門板裡縮。
-		var slide := smoothstep(0.0, 1.0, clampf(_openness / BOLT_PHASE, 0.0, 1.0))
-		var side := float(data.latch_side)
-		var bolt_w := _size.x * 1.25
-		var bolt_h := maxf(3.0, bolt_w * _bolt.texture.get_size().y / _bolt.texture.get_size().x)
-		var reach := bolt_w * 0.55 * (1.0 - slide)
-		var x := (_size.x * 0.5 - bolt_w + reach) if side > 0 else (-_size.x * 0.5 - reach)
-		_fit(_bolt, Rect2(x, -_size.y * 0.5 - bolt_h * 0.5, bolt_w, bolt_h))
-		_bolt.visible = _slab.visible
+		_place_latch(slab_h * rise, top)
 	else:
 		var bar_h := _size.x * _bar.texture.get_size().y / _bar.texture.get_size().x
 		var bottom := lerpf(-SILL_H, top + bar_h, t)
@@ -343,6 +346,25 @@ func _place_parts() -> void:
 		_fit(_bar, Rect2(-_size.x * 0.5, bottom - bar_h, _size.x, bar_h))
 	if _frame != null:
 		_frame.queue_redraw()
+
+
+## 門閂：開門的前三成往門板裡滑出插孔，之後跟著門板升進門楣；插孔座留在門框上。
+func _place_latch(lifted: float, top: float) -> void:
+	var slide := LATCH_SLIDE * smoothstep(0.0, 1.0, clampf(_openness / BOLT_PHASE, 0.0, 1.0))
+	var side := float(data.latch_side)
+	var edge := side * _size.x * 0.5
+	var y := -_size.y * 0.5
+	if _bolt_keeper != null:
+		_bolt_keeper.position = Vector2(edge + side * (RAIL_W * 0.5) - LATCH_PLATE.x * 0.5, y - LATCH_PLATE.y * 0.5)
+	var riding := y - lifted
+	var shown := riding > top - LATCH_PLATE.y * 0.5
+	if _bolt_bracket != null:
+		_bolt_bracket.position = Vector2(edge - side * 3.6 - LATCH_PLATE.x * 0.5, riding - LATCH_PLATE.y * 0.5)
+		_bolt_bracket.visible = shown
+	if _bolt != null:
+		var tip := edge + side * (RAIL_W * 0.5 + 0.7 - slide)
+		_bolt.position = Vector2(tip - (LATCH_BAR.x if side > 0.0 else 0.0), riding - LATCH_AXIS)
+		_bolt.visible = shown
 
 
 static func _fit(sprite: Sprite2D, rect: Rect2) -> void:
@@ -417,7 +439,13 @@ func _draw_state() -> void:
 	var top := -_size.y + HOUSING_H
 	for side in [-1.0, 1.0]:
 		var x: float = side * (_size.x * 0.5 + 0.2)
-		draw_line(Vector2(x, top + 1.0), Vector2(x, -SILL_H - 1.0), rail_glow, 0.6)
+		if data.is_latch_door() and side == float(data.latch_side):
+			# 門閂穿過的那一段不畫，亮線不壓在閂桿上。
+			var middle := -_size.y * 0.5
+			draw_line(Vector2(x, top + 1.0), Vector2(x, middle - LATCH_PLATE.y * 0.5), rail_glow, 0.6)
+			draw_line(Vector2(x, middle + LATCH_PLATE.y * 0.5), Vector2(x, -SILL_H - 1.0), rail_glow, 0.6)
+		else:
+			draw_line(Vector2(x, top + 1.0), Vector2(x, -SILL_H - 1.0), rail_glow, 0.6)
 	if _curtain != null and _curtain.visible:
 		# 門簾簾片的橫向明暗：每一片上緣一條很淡的冷白亮線，暗處也看得出是一片片的捲門（不是把整扇調亮）。
 		# 門簾的貼圖從底部對齊，所以從橫桿往上一片片數。
@@ -446,6 +474,9 @@ class _GateFrame:
 
 	const STEEL := Color("3a414b")
 	const STEEL_LIGHT := Color("66707c")
+	## 有螺栓的和沒有螺栓的輪流接，螺栓才不會排得太密。
+	const RAIL_ART: Array[StringName] = [&"gate_rail_plain", &"gate_rail"]
+	const SILL_ART: Array[StringName] = [&"gate_sill", &"gate_sill_plain"]
 
 	var owner_gate: Gate
 
@@ -457,8 +488,12 @@ class _GateFrame:
 		for side in [-1.0, 1.0]:
 			var x: float = side * (size.x * 0.5 + RAIL_W * 0.5)
 			var rail := Rect2(x - RAIL_W * 0.5, top, RAIL_W, size.y - HOUSING_H)
+			if FixtureArt.draw_run(self, RAIL_ART, rail, true, side > 0.0):
+				continue
 			draw_rect(rail, STEEL)
 			draw_line(Vector2(rail.position.x + 0.3, rail.position.y), Vector2(rail.position.x + 0.3, rail.end.y), STEEL_LIGHT, 0.5)
 		var sill := Rect2(-size.x * 0.5 - RAIL_W - 1.0, -SILL_H, size.x + RAIL_W * 2.0 + 2.0, SILL_H)
+		if FixtureArt.draw_run(self, SILL_ART, sill, false):
+			return
 		draw_rect(sill, STEEL.darkened(0.2))
 		draw_line(sill.position, Vector2(sill.end.x, sill.position.y), STEEL_LIGHT, 0.5)

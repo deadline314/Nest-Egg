@@ -156,7 +156,6 @@
     },
     "bulkhead": {
       "slab": "res://art/environment/scene_props/door_parts/door_parts__bulkhead.png",
-      "bolt": "res://art/environment/scene_props/door_parts/door_parts__bolt.png",
       "housing": "res://art/environment/scene_props/door_parts/door_parts__housing.png"
     }
   },

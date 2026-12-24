@@ -1,0 +1,99 @@
+{
+ "version": 1,
+ "note": "門閂、封條、閘門、鐵管與水泥塊的圖（NE-623）：先用程式畫出位置與比例的草圖，再由本機的 Qwen Image 2.1 照草圖畫完。_plain 是同一張圖去掉螺栓，和有螺栓的輪流接。size 是世界像素。",
+ "style": " Hand-drawn game art with bold clean black ink outlines, flat painted cel shading with a few hard-edged shadow shapes, muted cold colours, light from the upper left. Strictly flat orthographic view, no perspective, no floor, no cast shadow, on a plain flat {} ground. No people, no text, no letters, no numbers, no signs, no labels, no logo.",
+ "props": [
+  {
+   "id": "throwable_pipe",
+   "seed": 2,
+   "size": [
+    20,
+    5
+   ],
+   "prompt": "Paint this rough layout as a finished game picture, keep every position, size and proportion exactly: one short old iron water pipe lying level. Its left end is crushed flat and bent, a thick threaded coupling ring sits near it, the right end is cut straight and shows the thick pipe wall around the black hollow inside. Brown rust creeps out from the coupling in ragged stains along the pipe, worn bare edges, dents, deep hard shadow along the lower side."
+  },
+  {
+   "id": "throwable_chunk",
+   "seed": 1,
+   "size": [
+    9,
+    8
+   ],
+   "prompt": "Paint this rough layout as a finished game picture, keep every position, size and proportion exactly: one broken lump of concrete. The dusty grey skin is outside, the broken face in front shows rough darker concrete with pale pebbles in it, one short bent rusty rebar sticks out at the upper right."
+  },
+  {
+   "id": "door_bar",
+   "seed": 1,
+   "size": [
+    26,
+    3.2
+   ],
+   "prompt": "Paint this rough layout as a finished game picture, keep every position, size and proportion exactly: one long plain flat steel locking bar lying exactly level, straight parallel edges over the whole length, both ends slightly rounded, a worn bright upper edge, dark cold steel, a few scratches. No holes, no bolts, no handle."
+  },
+  {
+   "id": "door_bar_bracket",
+   "seed": 1,
+   "size": [
+    3.04,
+    6.4
+   ],
+   "prompt": "Paint this rough layout as a finished game picture, keep every position, size and proportion exactly: one small upright steel bracket for a door bar, a thick dark plate with a raised U-shaped strap across its middle, one big bolt head above and one below, scratched, a little rust under the bolts."
+  },
+  {
+   "id": "door_seal",
+   "seed": 1,
+   "size": [
+    8,
+    9
+   ],
+   "prompt": "Paint this rough layout as a finished game picture, keep every position, size and proportion exactly: two old brown paper sealing strips glued across each other like an X. The ends are torn and curl up, the paper is creased, stained and dirty. Where they cross there is one plain round red wax-red ink spot, a solid flat red disc with a worn rim. Nothing is printed or written on the paper."
+  },
+  {
+   "id": "gate_latch_bar",
+   "seed": 1,
+   "size": [
+    16,
+    6
+   ],
+   "prompt": "Paint this rough layout as a finished game picture, keep every position, size and proportion exactly: one heavy steel sliding bolt, a round bar lying exactly level with a bent handle hanging down near its left end, worn bright steel, scratches, dark grease at the edges."
+  },
+  {
+   "id": "gate_latch_bracket",
+   "seed": 1,
+   "size": [
+    3,
+    8
+   ],
+   "prompt": "Paint this rough layout as a finished game picture, keep every position, size and proportion exactly: one small upright steel guide bracket of a sliding bolt, a thick dark plate with a broad raised strap across its middle, one big bolt head above and one below, scratched, chipped paint."
+  },
+  {
+   "id": "gate_latch_keeper",
+   "seed": 1,
+   "size": [
+    3,
+    8
+   ],
+   "prompt": "Paint this rough layout as a finished game picture, keep every position, size and proportion exactly: one small upright steel strike plate of a sliding bolt, a thick dark plate with one black square hole in its middle with worn bright edges, one big bolt head above and one below, scratched, chipped paint."
+  },
+  {
+   "id": "gate_rail",
+   "seed": 1,
+   "size": [
+    4,
+    16
+   ],
+   "plain": "gate_rail_plain",
+   "prompt": "Paint this rough layout as a finished game picture, keep every position, size and proportion exactly: a long straight steel guide rail of a roller gate, standing upright and running out of the picture at the top and at the bottom, a dark slot in its middle, bolt heads in even distances, worn bright inner edges, dark cold steel, small rust stains, perfectly straight vertical edges."
+  },
+  {
+   "id": "gate_sill",
+   "seed": 1,
+   "size": [
+    16,
+    3
+   ],
+   "plain": "gate_sill_plain",
+   "prompt": "Paint this rough layout as a finished game picture, keep every position, size and proportion exactly: a long straight steel threshold on a floor, running out of the picture at the left and at the right, a worn bright flat top edge, a dark lower edge, bolt heads in even distances, scratches, dark cold steel, perfectly straight level edges."
+  }
+ ]
+}

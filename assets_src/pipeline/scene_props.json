@@ -10783,18 +10783,18 @@
   {
    "id": "basement_door__grey_coat_on_steps",
    "scene": "basement_door",
-   "seed": 4876,
+   "seed": 3,
    "fit": "meters",
    "style": "dark_text",
-   "texture_scale": 14,
-   "prompt": "A worn grey wool overcoat laid flat and spread out over stone steps seen from the side, its lining turned out showing a dark red satin inside with two neat embroidered white Chinese characters 必安 near the collar, frayed cuffs, a missing button, a few drops of rain on the cloth, proportions about seven wide to four tall.",
+   "texture_scale": 16,
+   "prompt": "Paint this rough layout as a finished game picture, keep every position, size and proportion exactly: one long wet dark grey wool overcoat lying flat and limp, spread like a blanket over three stair steps that go down to the right. The steps themselves are not in the picture. The cloth lies flat on each step and bends over each edge, two soft drops. The collar is at the upper left end, one empty sleeve hangs flat over the first edge, the other empty sleeve lies stretched out on the lowest level, the frayed hem is at the lower right. A narrow strip of the dark red lining shows where the front is turned open. Soaked heavy folds, a few drops. Nobody wears it, nothing is under it, no coat hanger, no stairs. The second picture shows the same coat hanging: take only its colours, buttons and material from it.",
    "anchor": {
     "size": [
-     52.5,
-     30.0
+     25.0,
+     13.25
     ]
    },
-   "height_m": 1.0,
+   "height_m": 0.39,
    "new": {
     "display_name": "鋪在樓梯上的灰外套",
     "category": "scene"

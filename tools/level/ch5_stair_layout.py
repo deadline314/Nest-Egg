@@ -2,7 +2,7 @@
 
 COAT_KNOWN = "ch5_bian_coat_identified"
 COAT = "bian_coat"
-COAT_POINT = ("basement_stair", 30, 19)
+COAT_POINT = ("basement_stair", 29, 19)
 TO_ARCHIVE = "⇘"
 TO_STAIR = "⇖"
 COAT_GLYPH = "♧"
@@ -41,7 +41,8 @@ def extend(kit, rooms):
     stair = next(room for room in rooms if room.id == "basement_stair")
     stair.stand(COAT_POINT[1], COAT_GLYPH)
     stair.stand(33, TO_ARCHIVE)
-    for span in ((12, 16, 17), (18, 24, 16), (26, 30, 15)):
+    # 最後一段是樓梯口的平台：台階從它右邊往下，走到地下室的門前。
+    for span in ((12, 16, 17), (18, 24, 16), (26, 30, 15), (25, 27, 18)):
         stair.platform(*span)
     for prop in stair.props:
         if prop["id"] in {"basement_door__storage_rack", "basement_door__concrete_steps"}:
@@ -49,8 +50,12 @@ def extend(kit, rooms):
             prop["y"] = stair.ground - 1
         if prop["id"] == "basement_door__storage_rack":
             prop["x"] = 6   # 門邊伸手拿得到的地方；維修架底下放不下一整座架子
+        if prop["id"] == "basement_door__concrete_steps":
+            prop["x"] = 28
     stair.prop("ch2_medic_transport__stretcher", 9)
-    stair.prop("basement_door__grey_coat_on_steps", 29, y=stair.ground - 1)
+    # 攤在台階最上面那一塊，右邊的袖口垂到下一級。
+    stair.prop("basement_door__grey_coat_on_steps", 28, y=17, dx=0.8, dy=6.6, support="prop",
+               support_id="basement_door__concrete_steps", support_x=28, support_dy=10.6)
     stair.features.update({"loop": "穿過下層或跳上維修架，都能抵達梯口並返回後巷。",
                            "vertical": "維修架越過地面的繩圈和圍堵。"})
 

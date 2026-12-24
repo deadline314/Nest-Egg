@@ -21,7 +21,10 @@ const BREAKABLE_BODIES := {
 const MECHANISM_PARTS := {
 	MechanismData.Kind.LIFT: [&"lift_deck", &"lift_rail", &"lift_stop"],
 	MechanismData.Kind.POWER_SWITCH: [&"power_switch_on", &"power_switch_off"],
+	MechanismData.Kind.GATE: [&"gate_rail", &"gate_rail_plain", &"gate_sill", &"gate_sill_plain", &"gate_latch_bar", &"gate_latch_bracket", &"gate_latch_keeper"],
 }
+## 鎖住的門：橫閂、托架，劇情還沒到時的封條。
+const DOOR_PARTS: Array[StringName] = [&"door_bar", &"door_bar_bracket", &"door_seal"]
 const RUBBLE_LIFETIME := 0.65
 
 static var _cache: Dictionary = {}
@@ -72,6 +75,39 @@ static func resize(sprite: Sprite2D, world_size: Vector2, tiled: bool) -> void:
 		sprite.scale = Vector2(world_size.x / maxf(1.0, size.x), world_size.y / maxf(1.0, size.y))
 
 
+## 把幾張同樣大小的圖輪流接成一長條（導軌、門檻），畫在 canvas 自己的 _draw 裡；最後一張裁到剛好的長度。
+## 圖照寬邊（直的看寬、橫的看高）等比例縮放，所以不用管貼圖的密度。mirrored＝左右翻面。貼圖讀不到回傳 false，由呼叫端畫簡單的。
+static func draw_run(canvas: CanvasItem, ids: Array[StringName], rect: Rect2, vertical: bool, mirrored := false) -> bool:
+	var done := 0.0
+	var index := 0
+	var length := rect.size.y if vertical else rect.size.x
+	while done < length - 0.01:
+		var tile := texture(ids[index % ids.size()])
+		if tile == null:
+			return false
+		var texel := tile.get_width() / rect.size.x if vertical else tile.get_height() / rect.size.y
+		var step := minf((tile.get_height() if vertical else tile.get_width()) / texel, length - done)
+		var at := rect.position + (Vector2(0.0, done) if vertical else Vector2(done, 0.0))
+		var size := Vector2(rect.size.x, step) if vertical else Vector2(step, rect.size.y)
+		canvas.draw_texture_rect_region(tile, Rect2(at, Vector2(-size.x, size.y) if mirrored else size), Rect2(Vector2.ZERO, size * texel))
+		done += step
+		index += 1
+	return true
+
+
+## 把一根桿子畫成任意長度：兩端照原樣，只拉中間。cap 是一端保留的長度（世界像素）。
+static func draw_bar(canvas: CanvasItem, id: StringName, rect: Rect2, cap: float) -> bool:
+	var bar := texture(id)
+	if bar == null:
+		return false
+	var tex := bar.get_size()
+	var end := cap * tex.y / rect.size.y
+	for piece: Array in [[0.0, cap, 0.0, end], [cap, rect.size.x - cap, end, tex.x - end], [rect.size.x - cap, rect.size.x, tex.x - end, tex.x]]:
+		canvas.draw_texture_rect_region(bar, Rect2(rect.position.x + piece[0], rect.position.y, piece[1] - piece[0], rect.size.y),
+			Rect2(piece[2], 0.0, piece[3] - piece[2], tex.y))
+	return true
+
+
 static func breakable_body(look: BreakableData.Look) -> StringName:
 	return BREAKABLE_BODIES.get(look, &"")
 
@@ -80,6 +116,8 @@ static func throwable_body(look: ThrowableData.Look) -> StringName:
 	match look:
 		ThrowableData.Look.CRATE: return &"breakable_crate"
 		ThrowableData.Look.BARREL: return &"breakable_barrel"
+		ThrowableData.Look.PIPE: return &"throwable_pipe"
+		ThrowableData.Look.CHUNK: return &"throwable_chunk"
 	return &""
 
 

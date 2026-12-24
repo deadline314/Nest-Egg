@@ -2542,7 +2542,7 @@
   "no_impact": "凜要翻開的帳本"
  },
  "basement_door__concrete_steps": {
-  "m": 0.62,
+  "m": 1.06,
   "kind": "still",
   "why": "下地下室",
   "made_of": ["stone"],
@@ -2558,7 +2558,7 @@
   "use": "把人抬上抬下，兩個人各握一頭"
  },
  "basement_door__grey_coat_on_steps": {
-  "m": 0.88,
+  "m": 0.39,
   "kind": "still",
   "why": "灰外套鋪在樓梯上",
   "made_of": ["cloth"],

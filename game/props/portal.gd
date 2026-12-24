@@ -564,6 +564,9 @@ class _DoorDecor:
 	## 舊牛皮紙色：暗的鋼門上比門板亮，亮的毛玻璃門上比門板暗，兩邊都分得出來。
 	const PAPER := Color("a8916a")
 	const STAMP := Color("9c2f2a")
+	## 托架與封條的大小（世界像素）。
+	const BRACKET := Vector2(3.04, 6.4)
+	const SEAL := Vector2(8.0, 9.0)
 
 	var owner_portal: Portal
 
@@ -573,28 +576,37 @@ class _DoorDecor:
 		var marks := owner_portal.state_marks()
 		var opening := owner_portal._opening
 		if marks["bar"]:
-			# 一道橫在門板中段的鋼閂，兩端插進門框上的托架。
+			# 一道橫在門板中段的鋼閂，兩端落進門框上的托架（托架的缺口朝門）。
 			var y := opening.position.y + opening.size.y * 0.52
-			var bar := Rect2(opening.position.x - 2.0, y - 1.6, opening.size.x + 4.0, 3.2)
-			draw_rect(bar.grow(0.6), STEEL_DARK)
-			draw_rect(bar, STEEL)
-			draw_line(bar.position, Vector2(bar.end.x, bar.position.y), STEEL.lightened(0.35), 0.6)
-			for x in [opening.position.x - 2.5, opening.end.x - 0.5]:
-				draw_rect(Rect2(x, y - 3.2, 3.0, 6.4), STEEL_DARK)
-				draw_rect(Rect2(x + 0.6, y - 2.6, 1.8, 5.2), STEEL.darkened(0.15))
+			var bracket := FixtureArt.texture(&"door_bar_bracket")
+			if bracket != null:
+				draw_texture_rect(bracket, Rect2(opening.position.x - BRACKET.x, y - BRACKET.y * 0.5, BRACKET.x, BRACKET.y), false)
+				draw_texture_rect(bracket, Rect2(opening.end.x, y - BRACKET.y * 0.5, -BRACKET.x, BRACKET.y), false)
+			if bracket == null or not FixtureArt.draw_bar(self, &"door_bar", Rect2(opening.position.x - 2.2, y - 1.6, opening.size.x + 4.4, 3.2), 2.0):
+				_draw_plain_bar(opening, y)
 		if marks["seal"]:
-			# 封條：兩條交叉貼在門板與門框之間的紙條，交叉處一個紅色印章（沒有字）；
-			# 每條紙底下一圈暗色的膠帶邊，亮的門板上也分得出來。
+			# 封條：兩條交叉貼在門板與門框之間的紙條，交叉處一個紅色印章（沒有字）。
 			var hinge: int = owner_portal._look.get("hinge", -1)
 			var edge := opening.position.x if hinge > 0 else opening.end.x
 			var center := Vector2(edge, opening.position.y + opening.size.y * 0.48)
-			for tilt in [-1.0, 1.0]:
-				var a := center + Vector2(-3.2, -3.6 * tilt)
-				var b := center + Vector2(3.2, 3.6 * tilt)
-				var n := (b - a).orthogonal().normalized()
-				draw_colored_polygon(PackedVector2Array([a + n * 1.9, b + n * 1.9, b - n * 1.9, a - n * 1.9]), Color(0.12, 0.09, 0.08, 0.92))
-				draw_colored_polygon(PackedVector2Array([a + n * 0.95, b + n * 0.95, b - n * 0.95, a - n * 0.95]), PAPER)
-			draw_circle(center, 0.9, STAMP)
+			var seal := FixtureArt.texture(&"door_seal")
+			if seal != null:
+				draw_texture_rect(seal, Rect2(center - SEAL * 0.5, SEAL), false)
+			else:
+				_draw_plain_seal(center)
+
+	## 圖讀不到時的簡單畫法。
+	func _draw_plain_bar(opening: Rect2, y: float) -> void:
+		var bar := Rect2(opening.position.x - 2.0, y - 1.6, opening.size.x + 4.0, 3.2)
+		draw_rect(bar.grow(0.6), STEEL_DARK)
+		draw_rect(bar, STEEL)
+		for x in [opening.position.x - 2.5, opening.end.x - 0.5]:
+			draw_rect(Rect2(x, y - 3.2, 3.0, 6.4), STEEL_DARK)
+
+	func _draw_plain_seal(center: Vector2) -> void:
+		for tilt in [-1.0, 1.0]:
+			draw_line(center + Vector2(-3.2, -3.6 * tilt), center + Vector2(3.2, 3.6 * tilt), PAPER, 1.9)
+		draw_circle(center, 0.9, STAMP)
 
 
 ## 門框的受光邊（自發光）：外緣一圈很淡的冷白線，左上（迎光）較亮、右邊較淡，暗處或深色背景前也看得出門框的輪廓。

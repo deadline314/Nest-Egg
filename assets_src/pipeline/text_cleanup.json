@@ -34548,26 +34548,6 @@
     "basement_door__caged_bulb_n.png": "51425f25e4e877f8643ffdd88181e0548d30c3d6318352d6da127815bf837013"
    }
   },
-  "basement_door__grey_coat_on_steps": {
-   "texture": "art/environment/scene_props/basement_door/basement_door__grey_coat_on_steps.png",
-   "source_sha256": "dfe720df751a9f67d4c0d560053d058bb4fba44346403ef9f0c63220c9ac527a",
-   "source_commit": "5efc6a74f",
-   "steps": [
-    {
-     "name": "rim",
-     "paint": {
-      "kind": "rim"
-     },
-     "record": {
-      "pixels_sha256": "dbd47ace31accad53cfb38e2601b0cca2c3a9fccaf6c04884bfe6e3915f3b576"
-     }
-    }
-   ],
-   "result_sha256": {
-    "basement_door__grey_coat_on_steps.png": "c8c1d222a5fbf94f002b617341d4cd86aee06a6e23922892f2c554d3c16e24f4",
-    "basement_door__grey_coat_on_steps_n.png": "d681177bcd21b934e88db86123182f41650cb77bcd4d8873eba3be4843afb85e"
-   }
-  },
   "basement_door__leaking_pipe": {
    "texture": "art/environment/scene_props/basement_door/basement_door__leaking_pipe.png",
    "source_sha256": "a7519acf601daa2775d6f0dbe2eea91053801246a7e9a3d99cfce2571457c512",
@@ -57510,6 +57490,176 @@
    "result_sha256": {
     "shop_shelf.png": "e45e56c4e3f4e1fd5661c87efb727fec589f456e223de69ddc5302a6d150c3d5",
     "shop_shelf_n.png": "ecd6ec190c92d1b59567ffc71e01a21acfa5df7bbdc521ac72431d101cf74987"
+   }
+  },
+  "basement_door__concrete_steps": {
+   "texture": "art/environment/scene_props/basement_door/basement_door__concrete_steps.png",
+   "source_sha256": "72e94ff4d111e4a7516a2ba06f2bb30523ba92b896d9ed72c1058732e5b73824",
+   "source_commit": "c5d86c499",
+   "steps": [
+    {
+     "name": "handle_top",
+     "polys": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        49,
+        0
+       ],
+       [
+        49,
+        21
+       ],
+       [
+        0,
+        21
+       ]
+      ]
+     ],
+     "copy_from": [
+      160,
+      0
+     ],
+     "cutout": true,
+     "record": {
+      "pixels_sha256": "efa6d1e4ae3d3f8faefae9c26e91cc50ba4915d0954f32751ca4961d24c6d1c1"
+     }
+    },
+    {
+     "name": "handle_corner",
+     "polys": [
+      [
+       [
+        27,
+        22
+       ],
+       [
+        48,
+        22
+       ],
+       [
+        48,
+        24
+       ],
+       [
+        27,
+        28
+       ]
+      ]
+     ],
+     "copy_from": [
+      160,
+      0
+     ],
+     "cutout": true,
+     "record": {
+      "pixels_sha256": "4b564b2838d1129160b863492697c7d633790fa0e3282b3d28fb2ba50e16774e"
+     }
+    },
+    {
+     "name": "handle_post",
+     "polys": [
+      [
+       [
+        27,
+        26
+       ],
+       [
+        32,
+        23
+       ],
+       [
+        48,
+        23
+       ],
+       [
+        48,
+        36
+       ],
+       [
+        27,
+        36
+       ]
+      ]
+     ],
+     "copy_from": [
+      29,
+      0
+     ],
+     "cutout": true,
+     "record": {
+      "pixels_sha256": "d7ea5792f4911032b5da74dc3931e1823cdf60914ff6f31413ce3ff595815678"
+     }
+    },
+    {
+     "name": "handle_base_left",
+     "polys": [
+      [
+       [
+        19,
+        36
+       ],
+       [
+        37,
+        36
+       ],
+       [
+        37,
+        44
+       ],
+       [
+        19,
+        44
+       ]
+      ]
+     ],
+     "copy_from": [
+      38,
+      0
+     ],
+     "cutout": true,
+     "record": {
+      "pixels_sha256": "1296126e5e74e5aaf6234f8f498d2d42f306e15f29b7fb355764e7d14180dc83"
+     }
+    },
+    {
+     "name": "handle_base_right",
+     "polys": [
+      [
+       [
+        38,
+        36
+       ],
+       [
+        56,
+        36
+       ],
+       [
+        56,
+        44
+       ],
+       [
+        38,
+        44
+       ]
+      ]
+     ],
+     "copy_from": [
+      19,
+      0
+     ],
+     "cutout": true,
+     "record": {
+      "pixels_sha256": "61ec7e7fb657f0623e67fe8e2378ff9e63e57670a9188e77ef18ad7de537b801"
+     }
+    }
+   ],
+   "result_sha256": {
+    "basement_door__concrete_steps.png": "59fb82e902907794ad9e3dc3713ae3f182d68211c1921eeb0cab1e9bfb2532d1",
+    "basement_door__concrete_steps_n.png": "db857401ee65aad16b6574f6661574c4a37967c54a4e1339d25ad84eccf95652"
    }
   }
  }
