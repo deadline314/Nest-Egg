@@ -94,6 +94,23 @@ func throw_shield(speed: float) -> void:
 	_carried = null
 
 
+## 盾挨了多少；挨滿就是盾已經沒了。
+func habit() -> int:
+	return ceili(_shield_full if _shield_lost else _shield_full - _shield_left)
+
+
+func restore_habit(habit: int) -> void:
+	if _carried == null or _shield_full <= 0.0:
+		return
+	_shield_left = maxf(0.0, _shield_full - habit)
+	if _shield_left <= 0.0:
+		_shield_lost = true
+		_carried.set(&"visible", false)
+		_carried = null
+	elif _shield_left <= _shield_full * SHIELD_DARK:
+		_show_broken()
+
+
 func _rig_state(input: RigInput) -> void:
 	input.shield_pose_weight = _plate.extension
 	input.hand_grip_back = _plate.extension > 0.0

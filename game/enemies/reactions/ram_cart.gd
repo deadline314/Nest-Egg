@@ -15,6 +15,9 @@ var _wait := 0.0
 
 
 func _begin(info: DamageInfo) -> void:
+	if rule.get("resumed", false):
+		_go(&"fetch")
+		return
 	enemy.lose_baton(signf(info.knockback.x) if info.knockback.x != 0.0 else -float(enemy.facing))
 	_go(&"hurt", &"grunt.disarmed", maxf(HURT_SECONDS, _dazed))
 

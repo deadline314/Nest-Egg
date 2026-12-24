@@ -41,6 +41,8 @@ func _park_cart() -> void:
 		return
 	cart.released.connect(_on_cart_released)
 	get_parent().add_child(cart)
+	if _disarmed and _wear != null:
+		PartReaction.start(self, _wear.already_broken(&"baton_hand").merged({"resumed": true}), DamageInfo.new())
 
 
 func _on_cart_released(info: DamageInfo) -> void:
@@ -61,10 +63,28 @@ func lose_baton(way: float) -> void:
 			baton.lie_flat(true)
 			if not Fx.add_world_node(baton):
 				baton.cancel()
-	_disarmed = true
-	spec = spec.merged(data.behavior_params.get("bare_hands", {}), true)
+	_go_bare_handed()
 	Fx.sparks(to_global(_hand_point()), Palette.WARNING, 4, 130.0, 0.2)
 	Sfx.play(&"mat_metal", -6.0, 0.08)
+
+
+func _go_bare_handed() -> void:
+	_disarmed = true
+	spec = spec.merged(data.behavior_params.get("bare_hands", {}), true)
+
+
+## 棍子沒了是 1；連車也沒了是 2。
+func habit() -> int:
+	if not _disarmed:
+		return 0
+	return 1 if is_instance_valid(cart) and not cart.rolling and not cart.broken else 2
+
+
+func restore_habit(habit: int) -> void:
+	_go_bare_handed()
+	if _wear != null:
+		_wear.already_broken(&"baton_hand")
+	_cart_tried = habit > 1
 
 
 func _strike_enter() -> void:

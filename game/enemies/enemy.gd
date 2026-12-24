@@ -1175,6 +1175,15 @@ func restore_lost_health(lost: int) -> void:
 	health.health_changed.emit(health.current, health.max_health)
 
 
+## 身上的東西被打壞、換了打法沒有（NE-649）：0 是原樣，其他數字由各種敵人自己定。離開再回來、讀檔後用 restore_habit 接著打。
+func habit() -> int:
+	return 0
+
+
+func restore_habit(_habit: int) -> void:
+	pass
+
+
 ## 被警報引來：seconds 秒內偵測範圍變大、巡邏改為往 point 聚集（取較長的戒備時間）。
 func raise_alert(point: Vector2, seconds: float) -> void:
 	if _dying:

@@ -59,6 +59,15 @@ func take(hit_bone: StringName, amount: int, from_behind := false, outright := f
 	return Change.NONE
 
 
+## 那個部位早就壞了（離開再回來）：之後不再算，回傳它的反應設定。
+func already_broken(id: StringName) -> Dictionary:
+	for entry in _parts:
+		if entry["id"] == id:
+			entry["left"] = 0
+			return entry["reaction"]
+	return {}
+
+
 ## 被身體擋住、但子彈穿過去也算打中的部位（資料的 through；every＝全部都算）：還沒壞的那些的骨頭名開頭。
 func through_bones(every := false) -> PackedStringArray:
 	var result := PackedStringArray()

@@ -35,6 +35,10 @@ func _begin(info: DamageInfo) -> void:
 	_hit.struck.connect(func(_other: Hurtbox) -> void: _wreck.call_deferred())
 	if enemy.contact != null:
 		enemy.contact.struck.connect(_on_touched)
+	if rule.get("resumed", false):
+		enemy.velocity = Vector2.ZERO
+		_go(&"hover", &"limp")
+		return
 	Sfx.play(&"power_down", -8.0)
 	_go(&"drop", &"limp", DROP_TIME)
 

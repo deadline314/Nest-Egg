@@ -15,6 +15,8 @@ static var channel_handler: Callable
 
 ## 敵人身上現在有多少錢：和損血記在同一份，鍵是這個開頭加上生成鍵。
 const PURSE := "purse_"
+## 敵人換了打法沒有（Enemy.habit）：和錢記在同一份。
+const HABIT := "habit_"
 const EXIT_EDGE := 16
 const ENCOUNTER_SNAPSHOT = preload("res://game/level/encounter_snapshot.gd")
 const PLAYER_TUNING_PATH := "res://data/player/player_tuning.tres"
@@ -881,6 +883,8 @@ func _add_spawn(spawn: Dictionary, key: String, trackable: bool) -> Node2D:
 				(node as Enemy).restore_lost_health(lost)
 			if node is Enemy and _area.get("damage", {}).has(PURSE + key):
 				(node as Enemy).credits_moved = int(_area["damage"][PURSE + key]) - (node as Enemy).data.credit_value
+			if node is Enemy and _area.get("damage", {}).has(HABIT + key):
+				(node as Enemy).restore_habit(int(_area["damage"][HABIT + key]))
 		if node is Enemy:
 			EnemyEntrance.attach(node)
 	return node
@@ -2205,7 +2209,7 @@ func _save_area_state(boss_recovery: float) -> void:
 		var gone: bool = not is_instance_valid(node) or (node as Node).is_queued_for_deletion()
 		if not gone and node is Enemy:
 			gone = (node as Enemy).is_dying()
-		_save_purse(damage, key, node if not gone else null)
+		_save_enemy_changes(damage, key, node if not gone else null)
 		if gone:
 			consumed[key] = true
 			damage.erase(key)
@@ -2217,13 +2221,18 @@ func _save_area_state(boss_recovery: float) -> void:
 				damage.erase(key)
 
 
-## 活著的敵人身上的錢和原本的賞金不一樣時（掉了一些、撿了同伴的）記下來，不然離開再回來又是全額，可以一直拿。
-func _save_purse(damage: Dictionary, key: String, node: Variant) -> void:
+## 活著的敵人身上的錢和原本的賞金不一樣時（掉了一些、撿了同伴的）記下來，不然離開再回來又是全額，可以一直拿。換過的打法也記在這裡。
+func _save_enemy_changes(damage: Dictionary, key: String, node: Variant) -> void:
 	var enemy := node as Enemy
 	if enemy != null and enemy.credits_moved != 0:
 		damage[PURSE + key] = maxi(0, enemy.data.credit_value + enemy.credits_moved)
 	else:
 		damage.erase(PURSE + key)
+	var habit := enemy.habit() if enemy != null else 0
+	if habit > 0:
+		damage[HABIT + key] = habit
+	else:
+		damage.erase(HABIT + key)
 
 
 ## 死亡時（持久世界）：保留世界、頭目回復一部分，扣信用點、帶走現在的裝備。
@@ -2282,7 +2291,7 @@ func _capture_run_area() -> Dictionary:
 		var gone := not is_instance_valid(node) or (node as Node).is_queued_for_deletion()
 		if not gone and node is Enemy:
 			gone = node.is_dying()
-		_save_purse(result["damage"], key, node if not gone else null)
+		_save_enemy_changes(result["damage"], key, node if not gone else null)
 		if gone:
 			result["consumed"][key] = true
 			result["damage"].erase(key)
@@ -2462,7 +2471,7 @@ func _capture_enemies(enemy_ids: Dictionary = {}) -> Array:
 		var snapshot_id := "enemy:%d" % result.size()
 		enemy_ids[node.get_instance_id()] = snapshot_id
 		result.append({"snapshot_id": snapshot_id, "key": key, "resource": node.data.resource_path,
-			"position": [node.position.x, node.position.y], "lost": node.lost_health()})
+			"position": [node.position.x, node.position.y], "lost": node.lost_health(), "habit": node.habit()})
 	return result
 
 
@@ -2504,6 +2513,8 @@ func _restore_run_entities() -> bool:
 		if node != null:
 			node.position = RunSaveCodec.vector(entry["position"])
 			node.restore_lost_health(entry["lost"])
+			if entry["key"] == "" and entry.get("habit", 0) > 0:  # 地圖上原有的敵人生成時已經照區域紀錄還原
+				node.restore_habit(entry["habit"])
 			if _resume.has("encounter_members_version"):
 				snapshot_enemies[entry["snapshot_id"]] = node
 			if node.has_method(&"set_arena") and _arena_triggered:

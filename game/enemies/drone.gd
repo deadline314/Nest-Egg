@@ -29,6 +29,16 @@ func _guard(info: DamageInfo) -> Hurtbox.Guard:
 	return super(info)
 
 
+## 旋翼壞了就一直壞著：離開再回來還是歪著飛。
+func habit() -> int:
+	return 1 if reaction != null and reaction.rule.get("kind", "") == "limp_flight" else 0
+
+
+func restore_habit(_habit: int) -> void:
+	if _wear != null:
+		PartReaction.start(self, _wear.already_broken(&"rotor").merged({"resumed": true}), DamageInfo.new())
+
+
 func _on_stunned() -> void:
 	fsm.transition(&"climb")
 

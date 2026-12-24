@@ -487,6 +487,7 @@ static func _dynamic(runtime: Dictionary, level: LevelData = null, layout: Level
 					continue
 				entry["key"] = entry.get("key", "")
 				entry["lost"] = int(RunSaveCodec.number(entry.get("lost"), 0, 0, 1000000))
+				entry["habit"] = int(RunSaveCodec.number(entry.get("habit"), 0, 0, 1000))
 			else:
 				if not entry.get("kind") in ["credit", "health", "ammo", "weapon", "consumable"]:
 					return {"error": "run/runtime/loose包含未知掉落種類"}

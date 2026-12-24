@@ -30,6 +30,7 @@ func run() -> void:
 	await _test_cart_spares_owner()
 	await _test_cart_ram()
 	await _test_shield_throw()
+	await _test_habit_kept()
 	await _test_shot_through()
 	await _test_rotor()
 	await _test_shock_reaches_the_pack()
@@ -462,6 +463,11 @@ func _test_cash_kept() -> void:
 	await physics_frames(2)
 	var moved := brute.credits_moved
 	check(moved < 0, "his pouch spills (%d of %d)" % [moved, brute.data.credit_value])
+	level._tracked["habit_probe"] = spawn("res://data/enemies/shield_rusher.tres", 20.0)
+	(level._tracked["habit_probe"] as Enemy).restore_habit(4)
+	check(level.run_snapshot()["area"]["damage"].get(Level.HABIT + "habit_probe") == 4, "a save remembers what else has been broken")
+	(level._tracked["habit_probe"] as Enemy).free()
+	level._tracked.erase("habit_probe")
 	check(level.run_snapshot()["area"]["damage"].get(Level.PURSE + key) == brute.data.credit_value + moved, "a save in the middle of the area remembers what he has left")
 	level.call(&"_save_area_state", 0.0)
 	await end_level(level)
@@ -593,6 +599,41 @@ func _test_cart_ram() -> void:
 	await physics_frames(90)
 	check(cart.rolling and escort.reaction == null and escort.get(&"cart").rolling, "without the brake he has no cart, and fights with his fists")
 	check(float(escort.get(&"spec")["reach"]) < 20.0, "his bare hands do not reach as far")
+	await end_level(level)
+
+
+## 換了打法的人，離開再回來還是換過的打法（NE-649）：三種各記自己的數字，照數字還原。
+func _test_habit_kept() -> void:
+	await open_level(4.0)
+	level.player.global_position.x = 40.0
+	for one: Array in [["drone", &"wing_near", 3], ["ch2_escort", &"hand_front", 3], ["shield_rusher", &"", 5], ["shield_rusher", &"", 7], ["shield_rusher", &"", 9]]:
+		var path := "res://data/enemies/%s.tres" % one[0]
+		var first := spawn(path, 34.0)
+		first.facing = -1
+		await physics_frames(10)
+		check(first.habit() == 0, "%s starts out whole" % one[0])
+		for i in (int(one[2]) if one[1] == &"" else 1):
+			var info := hit(1 if one[1] == &"" else int(one[2]), one[1] != &"", first.global_position + Vector2(60.0 * first.facing, -20.0))
+			info.bone = one[1]
+			first.hurtbox.receive(info)
+		var kept := first.habit()
+		check(kept > 0, "%s has something to remember (%d)" % [one[0], kept])
+		if is_instance_valid(first.get(&"cart")):
+			(first.get(&"cart") as Node).queue_free()
+		first.queue_free()
+		await physics_frames(2)
+		var again := spawn(path, 34.0)
+		again.restore_habit(kept)
+		await physics_frames(20)
+		check(again.habit() == kept, "%s comes back the way he was left (%d, then %d)" % [one[0], kept, again.habit()])
+		if one[0] != "shield_rusher":
+			check(again.reaction != null, "%s goes on with his other way of fighting" % one[0])
+		elif kept == 9:
+			check(not again.call(&"_guard_active"), "his shield is still gone")
+		if is_instance_valid(again.get(&"cart")):
+			(again.get(&"cart") as Node).queue_free()
+		again.queue_free()
+		await physics_frames(2)
 	await end_level(level)
 
 
