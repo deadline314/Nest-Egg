@@ -617,7 +617,7 @@ func _actor_rect(actor: Node2D, viewport: Viewport) -> Rect2i:
 		if node is Sprite2D and (node as Sprite2D).texture != null:
 			rect = (node as Sprite2D).get_rect()
 		elif node is Polygon2D and (node as Polygon2D).polygon.size() > 2:
-			var points := (node as Polygon2D).polygon
+			var points := RigPartMesh.drawn_points(node as Polygon2D)
 			rect = Rect2(points[0], Vector2.ZERO)
 			for p in points:
 				rect = rect.expand(p)

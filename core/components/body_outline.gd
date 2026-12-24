@@ -49,7 +49,7 @@ class Part:
 			for shape in shapes:
 				result.append(xf * shape)
 			return result
-		var mesh := (node as Polygon2D).polygon
+		var mesh := RigPartMesh.drawn_points(node as Polygon2D)
 		for bind in binds:
 			var shape := PackedVector2Array()
 			for i in range(0, bind.size(), 5):
@@ -237,6 +237,7 @@ func _read(part: Part) -> bool:
 	part.shapes.clear()
 	part.binds.clear()
 	var mesh := part.node as Polygon2D
+	var drawn := RigPartMesh.drawn_points(mesh) if mesh != null else PackedVector2Array()
 	var offset := (part.node as Sprite2D).offset if mesh == null else Vector2.ZERO
 	var box := Rect2()
 	for shape: PackedVector2Array in shapes:
@@ -246,7 +247,7 @@ func _read(part: Part) -> bool:
 			part.binds.append(bind)
 			placed = PackedVector2Array()
 			for i in range(0, bind.size(), 5):
-				placed.append(mesh.polygon[int(bind[i])] * bind[i + 3] + mesh.polygon[int(bind[i + 1])] * bind[i + 4] + mesh.polygon[int(bind[i + 2])] * (1.0 - bind[i + 3] - bind[i + 4]))
+				placed.append(drawn[int(bind[i])] * bind[i + 3] + drawn[int(bind[i + 1])] * bind[i + 4] + drawn[int(bind[i + 2])] * (1.0 - bind[i + 3] - bind[i + 4]))
 		part.shapes.append(placed)
 		for point in placed:
 			box = box.expand(point) if box.has_area() or box.position != Vector2.ZERO else Rect2(point, Vector2(0.001, 0.001))

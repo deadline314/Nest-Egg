@@ -414,6 +414,8 @@ func animate(delta: float, input: RigInput) -> void:
 	if turn != null:
 		turn.before_pose(input.facing)
 	facing = input.facing
+	if _shown_share < 1.0:
+		_put_between(1.0)  # 動畫器從真正的姿勢往下算，不從內插到一半的那一格
 	_follow_lighting()
 	_update_hand_grips(input)
 	animator.update(delta, input)
@@ -480,8 +482,35 @@ func pose_change() -> float:
 	if most == 0.0:
 		for i in now.size():
 			most = maxf(most, absf(now[i] - _pose_before[i]))
+	_pose_from = _pose_before
 	_pose_before = now
 	return most
+
+
+var _pose_from := PackedFloat32Array()
+var _shown_share := 1.0
+
+
+## 停在前兩次 pose_change() 之間的姿勢（0～1）：姿勢少算幾次，畫面上照樣每格都在動（NE-581）。
+func show_between(share: float) -> void:
+	if share != _shown_share and _pose_from.size() == _pose_before.size():
+		_put_between(share)
+		refresh_limbs()
+
+
+func _put_between(share: float) -> void:
+	_shown_share = share
+	var i := 0
+	for bone_name: StringName in _bones:
+		var turn_from := _pose_from[i]
+		var turn_to := _pose_before[i]
+		var from := Vector2(_pose_from[i + 1], _pose_from[i + 2])
+		var to := Vector2(_pose_before[i + 1], _pose_before[i + 2])
+		if turn_from != turn_to:
+			_bones[bone_name].rotation = lerpf(turn_from, turn_to, share)
+		if from != to:
+			_bones[bone_name].position = from.lerp(to, share) * 100.0
+		i += 3
 
 
 func _play_footfalls() -> void:
@@ -724,8 +753,20 @@ func place_second_hand(world_target: Vector2, hand_angle: float) -> bool:
 	return placed
 
 
+var _limbs_paused := false
+
+
+## 接下來會連續改好幾次骨頭（擺姿勢、放前手、放後手）：先停住肢體網格，放開時才依最後的姿勢算一次（NE-581）。
+func pause_limbs(paused: bool) -> void:
+	_limbs_paused = paused
+	if not paused:
+		refresh_limbs()
+
+
 ## 依骨頭現在的姿勢重算肢體網格（動畫器改過骨頭之後呼叫；animate() 已經會做）。
 func refresh_limbs(root_moves := false) -> void:
+	if _limbs_paused:
+		return
 	for mesh in _meshes:
 		mesh.refresh(root_moves)
 

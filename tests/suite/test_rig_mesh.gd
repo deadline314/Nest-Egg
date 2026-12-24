@@ -107,6 +107,17 @@ func _test_synthetic() -> void:
 	check(upper.deform_count == counted + 1, "a bone that moved is re-deformed once")
 	upper.refresh()
 	check(upper.deform_count == counted + 1, "a bone that did not move is not re-deformed")
+	# 看不出來的微動不重算；一點一點累積的移動照樣會補上，不會落後（NE-581）
+	var lower_bone := chain["lower"] as Bone2D
+	lower_bone.rotation = 1.2 + RigPartMesh.STILL_TURN * 0.4
+	upper.refresh()
+	check(upper.deform_count == counted + 1, "a movement too small to see is not re-deformed")
+	for i in 20:
+		lower_bone.rotation = 1.2 + RigPartMesh.STILL_TURN * 0.4 * (i + 2)
+		upper.refresh()
+	check(upper.deform_count >= counted + 6, "small movements that add up are re-deformed (%d)" % (upper.deform_count - counted))
+	lower_bone.rotation = 1.2
+	upper.refresh()
 	var rest := upper.rest_vertices()
 	var bent := upper.deformed_vertices()
 	var bent_width := upper.width_ratio()
@@ -135,6 +146,8 @@ func _test_synthetic() -> void:
 		check(joint_upper.distance_to(joint_lower) < 1.2, "the two parts meet at the joint at %.2f rad (%.2f apart)" % [angle, joint_upper.distance_to(joint_lower)])
 	var joint_bone := chain["lower"] as Bone2D
 	for angle: float in [PI - 0.00003, PI - 0.0003]:
+		joint_bone.rotation = 0.0  # 兩個角度差得比「看不出來」還小，先轉開才會重算
+		upper.refresh()
 		joint_bone.rotation = angle
 		upper.refresh()
 		var offset := Vector2(20.0 * SCALE, 0.0)
@@ -600,6 +613,8 @@ func _test_real_rigs() -> void:
 		var worst := 0.0
 		for mesh in rig.limb_meshes():
 			worst = maxf(worst, mesh.fold_fraction())
+			var area := mesh.draw_area()
+			check(Array(mesh.deformed_vertices()).all(func(vertex: Vector2) -> bool: return area.has_point(vertex)), "%s: %s stays inside the area the engine culls and lights by" % [skin, mesh.name])
 			for vertex in mesh.deformed_vertices():
 				if not (is_finite(vertex.x) and is_finite(vertex.y)):
 					check(false, "%s: %s has a non-finite vertex" % [skin, mesh.name])

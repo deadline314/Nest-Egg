@@ -348,8 +348,9 @@ func _part_bounds(item: Node2D) -> Rect2:
 	if item is Sprite2D and item.texture != null:
 		bounds = item.get_rect()
 	elif item is Polygon2D and item.get_bone_count() == 0 and not item.polygon.is_empty():
-		bounds = Rect2(item.polygon[0], Vector2.ZERO)
-		for point: Vector2 in item.polygon:
+		var drawn := RigPartMesh.drawn_points(item)
+		bounds = Rect2(drawn[0], Vector2.ZERO)
+		for point: Vector2 in drawn:
 			bounds = bounds.expand(point)
 	for uniform: StringName in [&"sway_a_shape", &"sway_b_shape"]:
 		var shape: Variant = item.get_instance_shader_parameter(uniform)
@@ -595,7 +596,7 @@ func _head_signature(head: Array[CanvasItem]) -> Array:
 		var xf := get_viewport().get_final_transform() * item.get_global_transform_with_canvas()
 		var state := {"path": str(item.get_path()), "class": item.get_class(), "visible": item.visible,
 			"screen_transform": [xf.x.x, xf.x.y, xf.y.x, xf.y.y, xf.origin.x, xf.origin.y],
-			"geometry": hash(item.polygon) if item is Polygon2D else item.get_rect(),
+			"geometry": hash(RigPartMesh.drawn_points(item)) if item is Polygon2D else item.get_rect(),
 			"modulate": item.modulate, "self_modulate": item.self_modulate,
 			"texture": item.texture.resource_path, "colors": hash(item.vertex_colors) if item is Polygon2D else 0}
 		for uniform: StringName in SWAY_UNIFORMS:

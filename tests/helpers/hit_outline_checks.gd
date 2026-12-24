@@ -98,10 +98,11 @@ static func _draw(mask: BitMap, area: Rect2, node: CanvasItem) -> void:
 			_stamp(mask, cell, image, at)
 		return
 	var mesh := node as Polygon2D
+	var drawn := RigPartMesh.drawn_points(mesh)
 	for triangle: PackedInt32Array in mesh.polygons:
-		var a := xf * mesh.polygon[triangle[0]]
-		var b := xf * mesh.polygon[triangle[1]]
-		var c := xf * mesh.polygon[triangle[2]]
+		var a := xf * drawn[triangle[0]]
+		var b := xf * drawn[triangle[1]]
+		var c := xf * drawn[triangle[2]]
 		var whole := (b - a).cross(c - a)
 		if is_zero_approx(whole):
 			continue

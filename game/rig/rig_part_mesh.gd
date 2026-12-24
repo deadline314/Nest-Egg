@@ -9,6 +9,8 @@ extends Polygon2D
 ##  - 混合會讓關節處變窄（骨頭夾角越大越窄），所以把頂點到肢體軸線的距離修正回原本長度（保持肢體粗細）。
 ##  - 上下兩塊零件用同一套權重曲線，重疊的地方互相遮住，接縫看不到。
 ## 只有靠近關節的頂點每格重算，其餘頂點固定；骨頭沒動就整個跳過。發光層（glow）共用同一份頂點。
+## 畫的方式：Polygon2D 只要頂點變了就會重新切三角形、重建整份網格（一次 80～236 微秒）。這裡的三角形不會變，
+## 所以自己留一份網格，彎的時候只換頂點位置，不重畫（NE-581）。`polygon` 因此停在靜止姿勢，要現在的形狀用 drawn_points()。
 
 ## 欄數（寬度方向的格線：左緣、骨頭軸線、右緣）；肢體很窄，三條就夠。
 const COLUMNS := 3
@@ -16,12 +18,16 @@ const COLUMNS := 3
 const ZONE_ROWS := 3
 ## 三角形索引 → [索引, 引擎要的多邊形清單]。同樣格數的零件內容都一樣，全部角色共用一份。
 static var _split: Dictionary[PackedInt32Array, Array] = {}
-## 骨頭相對變換小於這個值就當作沒動。
-const EPSILON := 0.0005
+## 跟上次畫的比，關節附近的頂點移動不到約 0.01 像素就不重算（呼吸的微動大多在這以下，NE-581）。
+## 每次都和「上次真正畫出來的」比，慢慢累積的移動不會漏掉。
+const STILL_PIXELS := 0.01
+const STILL_TURN := 0.002
 ## 上段零件的根部（髖、肩）在這個範圍內平均地轉過去（混合半徑的倍數，關節上方到下方）。太短的話腿往前抬時前側會擠到翻面，留下一條橫的切口。
 const ROOT_FROM := -0.4
 const ROOT_TO := 1.4
 const WIDTH_EPSILON := 0.0001
+## 可能畫到的範圍比靜止時往外多留多少（圖的對角線的倍數）；引擎靠它判斷在不在畫面裡、照到哪些光。
+const DRAW_MARGIN := 0.6
 ## 關節折過這個角度後（弧度，約 20° 到 50°），外側改成一列一列平均轉過去，是圓弧；直接混合會在正中間一次翻過去，留下尖角。
 const FAN_FROM := 0.35
 const FAN_FULL := 0.9
@@ -85,6 +91,8 @@ var _root_axis := PackedVector2Array()
 var _root_weights := PackedFloat32Array()
 var _last_root := Transform2D.IDENTITY
 var _glow: Polygon2D
+var _mesh: ArrayMesh
+var _glow_mesh: ArrayMesh
 var _beneath: Array[RigPartMesh] = []  ## 關節另一側、畫在這一塊底下的零件（一般的與各姿勢專用的，同時只有一塊看得到）
 var _blend_end := 0.0
 var _blend := PackedColorArray()
@@ -226,7 +234,63 @@ func setup(p_texture: Texture2D, size: Vector2, pivot: Vector2, self_bone: Bone2
 	_last_root = Transform2D.IDENTITY
 	_min_width_ratio = 1.0
 	_width_stale = false
+	if not draw.is_connected(_draw_shape):
+		draw.connect(_draw_shape)
 	return true
+
+
+## 引擎要這個節點重畫時（剛出現、換貼圖、換頂點顏色）才會走到：丟掉 Polygon2D 自己畫的，換成留著的那份網格。
+func _draw_shape() -> void:
+	_mesh = _replace_shape(self, _mesh)
+
+
+func _draw_glow() -> void:
+	_glow_mesh = _replace_shape(_glow, _glow_mesh)
+
+
+func _replace_shape(on: Polygon2D, mesh: ArrayMesh) -> ArrayMesh:
+	if on.texture == null or _triangles.is_empty():
+		return mesh
+	if mesh == null:
+		mesh = ArrayMesh.new()
+	else:
+		mesh.clear_surfaces()
+	var arrays: Array = []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = _deformed
+	arrays[Mesh.ARRAY_TEX_UV] = Transform2D.IDENTITY.scaled(Vector2.ONE / on.texture.get_size()) * on.uv
+	var colors := on.vertex_colors
+	if colors.size() != _deformed.size():
+		colors = PackedColorArray()
+		colors.resize(_deformed.size())
+		colors.fill(on.color)
+	arrays[Mesh.ARRAY_COLOR] = colors
+	arrays[Mesh.ARRAY_INDEX] = _triangles
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	var area := draw_area()
+	mesh.custom_aabb = AABB(Vector3(area.position.x, area.position.y, 0.0), Vector3(area.size.x, area.size.y, 0.0))
+	RenderingServer.canvas_item_clear(on.get_canvas_item())
+	on.draw_mesh(mesh, on.texture)
+	return mesh
+
+
+## 不管怎麼彎都不會超出的範圍（這個節點的座標）。
+func draw_area() -> Rect2:
+	var area := Rect2(_rest_local[0], Vector2.ZERO)
+	for point in _rest_local:
+		area = area.expand(point)
+	# 護膝這種離關節有一段距離的小零件，彎到底時是繞著關節整塊轉過去；膝蓋還會撐寬
+	var joint := _to_local * Vector2(_axis_x, _joint_y)
+	var reach := 0.0
+	for row in _zone_rows:
+		for i in COLUMNS:
+			reach = maxf(reach, joint.distance_to(_rest_local[row + i]))
+	return area.grow(area.size.length() * DRAW_MARGIN).merge(Rect2(joint, Vector2.ZERO).grow(reach * (1.0 + KNEE_WIDEN)))
+
+
+## 現在畫出來的頂點（節點座標）。骨架蒙皮的網格由引擎變形，拿到的是靜止時的頂點。
+static func drawn_points(node: Polygon2D) -> PackedVector2Array:
+	return (node as RigPartMesh)._deformed if node is RigPartMesh and node.skeleton.is_empty() else node.polygon
 
 
 ## 發光層：同樣的網格與貼圖座標，加法混合；呼叫端提供材質。
@@ -243,6 +307,8 @@ func set_glow(glow_texture: Texture2D, glow_material: Material, intensity: Color
 	_glow.material = glow_material
 	_glow.self_modulate = intensity
 	add_child(_glow)
+	if draw.is_connected(_draw_shape):  # 骨架蒙皮的網格照引擎的畫法
+		_glow.draw.connect(_draw_glow)
 
 
 ## 這一塊疊在關節另一側的零件上：重疊的那一段從自己的邊緣漸漸淡入，兩張圖的顏色接在一起，看不到一條切口。
@@ -302,9 +368,11 @@ func refresh(root_moves := false) -> void:
 	if has_root:
 		_last_root = root_follow
 	_deform(follow, root_follow)
-	polygon = _deformed
-	if _glow != null:
-		_glow.polygon = _deformed
+	if _mesh != null:  # 還沒畫過的話，第一次畫就會用現在的頂點
+		var bytes := _deformed.to_byte_array()
+		_mesh.surface_update_vertex_region(0, 0, bytes)
+		if _glow_mesh != null:
+			_glow_mesh.surface_update_vertex_region(0, 0, bytes)
 
 
 func _follow_transform() -> Transform2D:
@@ -530,8 +598,9 @@ static func _weight_at(y: float, joint_y: float, zone: float, partner_is_child: 
 
 
 static func _same(a: Transform2D, b: Transform2D) -> bool:
-	return a.origin.is_equal_approx(b.origin) and absf(a.x.x - b.x.x) < EPSILON and absf(a.x.y - b.x.y) < EPSILON \
-			and absf(a.y.x - b.y.x) < EPSILON and absf(a.y.y - b.y.y) < EPSILON
+	return absf(a.origin.x - b.origin.x) < STILL_PIXELS and absf(a.origin.y - b.origin.y) < STILL_PIXELS \
+			and absf(a.x.x - b.x.x) < STILL_TURN and absf(a.x.y - b.x.y) < STILL_TURN \
+			and absf(a.y.x - b.y.x) < STILL_TURN and absf(a.y.y - b.y.y) < STILL_TURN
 
 
 func _share_triangles() -> void:

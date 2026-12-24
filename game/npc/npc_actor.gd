@@ -389,7 +389,7 @@ func _build_visual() -> void:
 		_actor = null
 		return
 	# This actor lives on the level canvas, unlike independent cutscene actors.
-	_actor.in_level = true
+	_actor.stand_in_level()
 	if _actor.rig != null:
 		_actor.rig.use_level_lighting = true
 	_actor.set_pose(data.current_pose(GameState.has_flag))
@@ -528,7 +528,7 @@ func _physics_process(delta: float) -> void:
 		elif _combat_prompt_shown and not get_tree().paused and Input.is_action_just_pressed(&"interact") and _prompt_reach():
 			_refuse()
 	var marks := _marks_visible()
-	if _shows_object_marker() or (_shows_first_talk_cue() and not Settings.get_reduce_ui_motion()) or marks != _marks_shown:
+	if marks != _marks_shown or (marks and (_shows_object_marker() or (_shows_first_talk_cue() and not Settings.get_reduce_ui_motion()))):
 		_marks_shown = marks
 		queue_redraw()
 

@@ -35,6 +35,11 @@ const BODY_LIFT := 0.4
 ## 撿起時小圖收進手裡的時間。
 const TAKE_TIME := 0.16
 
+## 沒人靠近、也沒在閃的時候只剩很慢的上下浮動：這麼久重畫一次，每次移動不到 0.2 像素（NE-581）。
+const REST_REDRAW := 0.045
+const DRAW_REACH := 24.0
+
+var _redraw_in := 0.0
 var _time := 0.0
 var _retry_left := RETRY_INTERVAL
 var _glint_offset := randf() * GLINT_PERIOD
@@ -254,9 +259,13 @@ func _process(delta: float) -> void:
 	var player := _player_ref.get_player(get_tree())
 	var close := player != null and player.global_position.distance_squared_to(global_position) <= NOTICE_RADIUS * NOTICE_RADIUS
 	_near = move_toward(_near, 1.0 if close else 0.0, OUTLINE_FADE_SPEED * delta)
-	queue_redraw()
-	if _emission != null:
-		_emission.queue_redraw()
+	_redraw_in -= delta
+	var lively := _near > 0.0 or fmod(_time + _glint_offset, GLINT_PERIOD) <= GLINT_TIME
+	if (lively or _redraw_in <= 0.0) and RenderLoad.in_view(self, DRAW_REACH):
+		_redraw_in = 0.0 if lively else REST_REDRAW
+		queue_redraw()
+		if _emission != null:
+			_emission.queue_redraw()
 
 
 ## 輪廓微光目前的不透明度：平常低調，玩家靠近時變亮並緩慢脈動（「減少閃光」時不脈動）。

@@ -465,7 +465,7 @@ func _material_geometry(rig: CharacterRig, clip: Control) -> Array[Dictionary]:
 		elif part is Polygon2D:
 			var polygon := part as Polygon2D
 			data["uv"] = _points(polygon.uv)
-			data["vertices"] = _points(polygon.polygon)
+			data["vertices"] = _points(RigPartMesh.drawn_points(polygon))
 			var triangles: Array = []
 			for indices: PackedInt32Array in polygon.polygons:
 				triangles.append(Array(indices))

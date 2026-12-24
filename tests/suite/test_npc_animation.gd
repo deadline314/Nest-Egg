@@ -223,9 +223,26 @@ func _test_level_people_keep_their_own_rate() -> void:
 		updates += 1 if actors[1]._waited == 0.0 else 0
 		for bone_name: StringName in [&"head", &"hand_front", &"hand_back"]:
 			widest = maxf(widest, actors[0].rig.bone(bone_name).global_position.distance_to(actors[1].rig.bone(bone_name).global_position))
-	check(updates >= 110 and updates <= 260, "a person standing in the level updates 30 to 60 times a second on a 240 Hz screen (%d in four seconds)" % updates)
-	check(absf(actors[0]._t - actors[1]._t) <= CutsceneActor.CALM_STEP, "no time is lost between updates (%.3f / %.3f)" % [actors[0]._t, actors[1]._t])
+	check(updates >= 75 and updates <= 260, "a person standing in the level updates 20 to 60 times a second on a 240 Hz screen (%d in four seconds)" % updates)
+	check(absf(actors[0]._t - actors[1]._t) <= CutsceneActor.SLOW_STEP, "no time is lost between updates (%.3f / %.3f)" % [actors[0]._t, actors[1]._t])
 	check(widest < 1.0, "the pose never strays a pixel from one that updates every frame (%.2f)" % widest)
+	var before: Array[Vector2] = []
+	var moving := 0
+	var stuck := 0
+	for actor in actors:
+		check(actor.play_gesture(&"greet"), "the resident can raise a hand")
+		before.append(actor.rig.bone(&"hand_front").global_position)
+	for i in 120:
+		var moved: Array[float] = []
+		for j in 2:
+			actors[j]._process(1.0 / 60.0)
+			var at := actors[j].rig.bone(&"hand_front").global_position
+			moved.append(at.distance_to(before[j]))
+			before[j] = at
+		if moved[0] > 0.3:
+			moving += 1
+			stuck += 1 if moved[1] < 0.02 else 0
+	check(moving >= 10 and stuck <= 3, "a hand that moves keeps moving on every frame (%d of %d stood still)" % [stuck, moving])
 	actors[1].position.x += 10000.0
 	actors[1]._process(1.0 / 60.0)
 	updates = 0

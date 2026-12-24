@@ -283,7 +283,8 @@ func _physics_process(delta: float) -> void:
 		var player := get_tree().get_first_node_in_group(&"player") as Player
 		if player != null and not player.is_dead():
 			try_use()
-	queue_redraw()
+	if data != null and RenderLoad.in_view(self, float(data.width + data.height)):
+		queue_redraw()
 
 
 func _on_body_entered(body: Node2D) -> void:

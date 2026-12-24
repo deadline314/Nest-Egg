@@ -3,6 +3,7 @@ extends RefCounted
 ## 算出目前畫面「會決定顯示卡時間的東西」有多少（NE-581）：不需要顯示卡，無頭的自動測試也能算，拿來擋效能退步。
 ## 上限在 data/release/render_budget.json；實際的顯示卡時間用 tools/render_cost_probe.tscn --check 在有顯示卡的機器上量。
 
+const VIEW_MARGIN := 32.0
 const BUDGET_PATH := "res://data/release/render_budget.json"
 const TIER_KEYS: Dictionary[int, String] = {LightQuality.Tier.LOW: "low", LightQuality.Tier.MEDIUM: "medium", LightQuality.Tier.HIGH: "high"}
 
@@ -51,6 +52,12 @@ static func measure(level: Node) -> Dictionary:
 				result["screen_readers"] += 1
 	result["light_screens"] = snappedf(result["light_screens"], 0.01)
 	return result
+
+
+## 東西（原點往四周 reach 像素）碰不碰得到畫面：看不到的就不必每格重畫，留一段邊所以走進畫面以前就恢復。
+static func in_view(item: CanvasItem, reach: float) -> bool:
+	var here := item.get_global_transform_with_canvas()
+	return item.get_viewport_rect().grow((reach + VIEW_MARGIN) * here.get_scale().y).has_point(here.origin)
 
 
 static func _add_light(light: PointLight2D, view: Rect2, result: Dictionary) -> void:

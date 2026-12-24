@@ -377,7 +377,7 @@ static func _visual_rect(node: CanvasItem) -> Rect2:
 	if node is Sprite2D:
 		local = (node as Sprite2D).get_rect()
 	elif node is Polygon2D and not (node as Polygon2D).polygon.is_empty():
-		var points := (node as Polygon2D).polygon
+		var points := RigPartMesh.drawn_points(node as Polygon2D)
 		local = Rect2(points[0], Vector2.ZERO)
 		for point in points:
 			local = local.expand(point)

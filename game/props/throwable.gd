@@ -188,9 +188,14 @@ func launch(origin: Vector2, launch_velocity: Vector2, p_team: Combat.Team) -> v
 # 物理
 # ---------------------------------------------------------------------------
 
+var _drawn_state := State.GONE
+
+
 func _physics_process(delta: float) -> void:
 	if state == State.GONE or state == State.HELD:
 		return
+	# 位置由節點帶著走；只有閃白、引信與狀態會改變畫的內容（NE-581）
+	var changed := _flash > 0.0 or _fuse_left >= 0.0 or state != _drawn_state
 	if _flash > 0.0:
 		_flash = maxf(0.0, _flash - delta)
 	if _fuse_left >= 0.0:
@@ -201,6 +206,9 @@ func _physics_process(delta: float) -> void:
 		_fly(delta)
 	else:
 		_rest(delta)
+	if not changed and state == _drawn_state:
+		return
+	_drawn_state = state
 	queue_redraw()
 	if _emission != null:
 		_emission.queue_redraw()

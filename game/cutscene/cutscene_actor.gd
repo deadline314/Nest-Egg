@@ -426,26 +426,41 @@ func _process(delta: float) -> void:
 	_stage_move_render_credit = 0.0
 	if in_level and rig != null:
 		_waited += step_delta
-		if _waited < _level_step():
+		var step := _level_step()
+		if _waited < step:
+			if _eased:
+				rig.show_between(minf(1.0, (_waited + step_delta) / _span))
 			return
 		step_delta = _waited
 		_waited = 0.0
-		_advance_stage_actor(step_delta)
-		_calm = rig.pose_change() < CALM_SPEED * step_delta
+		rig.pause_limbs(not holding_stage())
+		_step_stage_actor(step_delta)
+		var idles := step == CALM_STEP or step == SLOW_STEP
+		var change := rig.pose_change() / step_delta
+		_slow = change < SLOW_SPEED
+		_span = SLOW_STEP if _slow else CALM_STEP
+		_eased = idles and change >= STILL_SPEED
+		if _eased:
+			rig.show_between(minf(1.0, delta / _span))
+		rig.pause_limbs(false)
 	elif step_delta > 0.0 or credit == 0.0:
 		_advance_stage_actor(step_delta)
 
 
-## 站在關卡裡的人（NE-581）：姿勢用自己的更新率，不跟著螢幕更新率跑。動作慢到兩次更新之間差不到半個像素時減半；
-## 畫面外只偶爾動一次，讓做到一半的動作有頭有尾。說話與手在動的時候不減半；走動與轉身每格都算。
+## 站在關卡裡的人（NE-581）：姿勢用自己的更新率，不跟著螢幕更新率跑。閒著的時候一秒算 30 次，動得慢時 20 次，中間的畫面用前後兩次的姿勢內插補滿；
+## 畫面外只偶爾動一次，讓做到一半的動作有頭有尾。說話與手在動的時候一秒 60 次；走動與轉身每格都算。
 const LEVEL_STEP := 0.9 / 60.0  ## 比一格 60 FPS 短一點，計時有誤差也不會漏一格
 const CALM_STEP := 0.9 / 30.0
 const HIDDEN_STEP := 0.5
 const LEVEL_MARGIN := 0.1  ## 進到畫面以前就恢復，看不到補上的那一下
-const CALM_SPEED := 0.24  ## 轉得最快的骨頭每秒不到這麼多弧度，就算動作很慢
+const SLOW_STEP := 0.9 / 20.0
+const SLOW_SPEED := 0.5  ## 轉得最快的骨頭每秒不到這麼多弧度，就算動得慢
+const STILL_SPEED := 0.06  ## 不到這個速度，兩次姿勢之間差不到十分之一個像素，不必內插
 var in_level := false
 var _waited := 0.0
-var _calm := false
+var _slow := false
+var _span := CALM_STEP  ## 這次的姿勢要分多久補滿
+var _eased := false
 
 
 func _level_step() -> float:
@@ -458,7 +473,13 @@ func _level_step() -> float:
 			return LEVEL_STEP
 	if rig.out_of_view(LEVEL_MARGIN):
 		return HIDDEN_STEP
-	return CALM_STEP if _calm else LEVEL_STEP
+	return _span
+
+
+## 從這裡開始用關卡的更新率；每個人錯開，才不會一群人都擠在同一格算。
+func stand_in_level() -> void:
+	in_level = true
+	_waited = randf() * CALM_STEP
 
 
 ## 登場前先讓待機動作走 seconds 秒（actor 步驟的 phase）：同時登場的一群人，呼吸、重心與小動作才不會同一個拍子。
@@ -480,6 +501,14 @@ func _can_rest_unseen(velocity: Vector2) -> bool:
 
 
 func _advance_stage_actor(delta: float) -> void:
+	if rig != null:
+		rig.pause_limbs(not holding_stage())  # 手扶著身體上的一點時，途中就要讀得到現在的網格
+	_step_stage_actor(delta)
+	if rig != null:
+		rig.pause_limbs(false)
+
+
+func _step_stage_actor(delta: float) -> void:
 	_t += delta
 	if _settling:
 		var progress := (rig.animator as NpcAnimator).posture_progress() if rig != null and rig.animator is NpcAnimator else 1.0

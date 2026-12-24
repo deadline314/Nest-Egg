@@ -734,7 +734,7 @@ func _actor_state(entry: Dictionary) -> Dictionary:
 					world.append_array([w.x, w.y])
 			else:
 				var xf := polygon.get_global_transform()
-				for v in polygon.polygon:
+				for v in RigPartMesh.drawn_points(polygon):
 					var w := xf * (v + polygon.offset)
 					world.append_array([w.x, w.y])
 			var uv := PackedFloat32Array()
