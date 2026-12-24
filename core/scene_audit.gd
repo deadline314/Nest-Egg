@@ -566,8 +566,8 @@ static func _validate_capability_targets(raw: Variant, data: LevelData, layout: 
 				continue
 			if not entry is Dictionary or entry.size() != 2 or not entry.has("ability") or not entry.has("flag") or not entry["ability"] is String or entry["ability"] != "air_jump":
 				problem = "只支援air_jump與flag兩個欄位，或只有ability的dash"
-			elif not entry["flag"] is String or tuning == null or tuning.air_jump_unlock_flag == &"" or entry["flag"] != String(tuning.air_jump_unlock_flag):
-				problem = "flag必須符合實際PlayerTuning.air_jump_unlock_flag"
+			elif not entry["flag"] is String or tuning == null or entry["flag"] != String(Unlocks.flag_of(&"air_jump")):
+				problem = "flag必須是功能開放表裡 air_jump 的旗標"
 			else:
 				var resource: Variant = cells[point].get("resource")
 				if resource is PortalData and String(resource.requires_flag) != entry["flag"]:

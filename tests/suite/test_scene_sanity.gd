@@ -304,7 +304,7 @@ func _test_capability_reachability() -> void:
 	var targets: Array[Dictionary] = [{"cell": target, "resource": CreditPileData.new()}]
 	var data := _data("late_fixture")
 	var issues: Array[Dictionary] = []
-	var raw := {"10,15": {"ability": "air_jump", "flag": String(tuning.air_jump_unlock_flag)}}
+	var raw := {"10,15": {"ability": "air_jump", "flag": String(Unlocks.flag_of(&"air_jump"))}}
 	var valid := SceneAudit._validate_capability_targets(raw, data, layout, targets, tuning, issues)
 	check(issues.is_empty() and valid.has(target), "the actual extra-jump flag can describe a real late pickup")
 	check(not SceneAudit.reachable_cells(layout).has(target), "an annotated eight-cell ledge remains unreachable before the ability")
@@ -328,12 +328,12 @@ func _test_capability_reachability() -> void:
 	check(SceneAudit._reachable_cells(layout, [], bound, true).has(target), "the late ledge passes the bounded post-ability geometry screen")
 	for bad in [
 		{"10,15": {"ability": "air_jump", "flag": "unknown_flag"}},
-		{"10,15": {"ability": "flight", "flag": String(tuning.air_jump_unlock_flag)}},
-		{"10,15": {"ability": "air_jump", "flag": String(tuning.air_jump_unlock_flag), "jump": 999}},
-		{"": {"ability": "air_jump", "flag": String(tuning.air_jump_unlock_flag)}},
-		{"99,15": {"ability": "air_jump", "flag": String(tuning.air_jump_unlock_flag)}},
-		{"11,10": {"ability": "air_jump", "flag": String(tuning.air_jump_unlock_flag)}},
-		{"010,15": {"ability": "air_jump", "flag": String(tuning.air_jump_unlock_flag)}}]:
+		{"10,15": {"ability": "flight", "flag": String(Unlocks.flag_of(&"air_jump"))}},
+		{"10,15": {"ability": "air_jump", "flag": String(Unlocks.flag_of(&"air_jump")), "jump": 999}},
+		{"": {"ability": "air_jump", "flag": String(Unlocks.flag_of(&"air_jump"))}},
+		{"99,15": {"ability": "air_jump", "flag": String(Unlocks.flag_of(&"air_jump"))}},
+		{"11,10": {"ability": "air_jump", "flag": String(Unlocks.flag_of(&"air_jump"))}},
+		{"010,15": {"ability": "air_jump", "flag": String(Unlocks.flag_of(&"air_jump"))}}]:
 		issues.clear()
 		var refused := SceneAudit._validate_capability_targets(bad, data, layout, targets, tuning, issues)
 		check(refused.is_empty() and _codes(issues).has("capability_target"), "a malformed or unowned late target is rejected: %s" % bad)

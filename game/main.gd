@@ -264,10 +264,11 @@ func _on_start_requested(difficulty: DifficultyData) -> void:
 	await _cover_route(Transition.SYSTEM, _start_run.bind(difficulty))
 
 
-func _start_run(difficulty: DifficultyData) -> void:
+func _start_run(difficulty: DifficultyData, everything := false) -> void:
 	_active_run = false
 	GameState.story_autosave = false
 	GameState.start_new_run(difficulty)
+	Unlocks.begin_run(everything)
 	_clear_cinematic()
 	_resume_runtime = {}
 	_chapter_complete = false
@@ -275,7 +276,7 @@ func _start_run(difficulty: DifficultyData) -> void:
 	_active_run = true
 	_bind_navigation()
 	# 選單已明確確認覆寫；新輪先落起點，載入失敗不復活舊輪。
-	if not _run_store.write(RunSnapshot.capture(_level_path, {"loadout": {}, "world": {}, "position": [-1, -1], "health": difficulty.player_max_health}), true):
+	if not _run_store.write(RunSnapshot.capture(_level_path, {"loadout": GameState.checkpoint_loadout.duplicate(true), "world": {}, "position": [-1, -1], "health": difficulty.player_max_health}), true):
 		EventBus.toast_requested.emit("新遊戲還沒存到，等一下會再存。原本的存檔還在。")
 	if await _route_frame():
 		await _load_level(Transition.SYSTEM)
@@ -297,6 +298,7 @@ func _continue_run() -> void:
 	if not _import_path.is_empty():
 		push_warning("[RunSave] 從其他累積版本接續：%s；原檔不修改，之後保存到 %s" % [_import_path, _run_store.path])
 	data = _resume_from_safe_area(data)
+	var caught_up := Unlocks.catch_up(data)
 	_active_run = false
 	_restore_publish_pending = true
 	RunSnapshot.apply(data, false)
@@ -312,7 +314,7 @@ func _continue_run() -> void:
 	_cinematic_entry = data.duplicate(true) if _cinematic != "" and Story.scene_mode(StringName(_cinematic)) != Story.MODE_RADIO else {}
 	_active_run = true
 	_bind_navigation()
-	var notices: Array = data.get("notices", [])
+	var notices: Array = data.get("notices", []) + Array(caught_up)
 	if not notices.is_empty():
 		EventBus.toast_requested.emit(str(notices[0]))
 	var terminal := load(_level_path) as LevelData

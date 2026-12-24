@@ -332,21 +332,23 @@ func _ready() -> void:
 	EventBus.player_spawned.emit(self)
 	_on_health_changed(health.current, health.max_health)
 	_emit_guard()
-	GameState.flag_changed.connect(_on_air_jump_unlocked)
+	GameState.flag_changed.connect(_on_flag_changed)
 
 
 func has_air_jump() -> bool:
-	return tuning != null and GameState.has_flag(tuning.air_jump_unlock_flag)
+	return Unlocks.has(&"air_jump")
 
 
-func _on_air_jump_unlocked(flag: StringName, _value: Variant) -> void:
-	if tuning == null or flag != tuning.air_jump_unlock_flag or not has_air_jump():
+## 剛拿到一樣新的動作：提示一次怎麼用（文字在功能開放表）。
+func _on_flag_changed(flag: StringName, _value: Variant) -> void:
+	var hint := Unlocks.hint_for_flag(flag, Story.language)
+	if hint.is_empty():
 		return
 	var ancestor := get_parent()
 	while ancestor != null and not ancestor is Level:
 		ancestor = ancestor.get_parent()
 	if ancestor is Level and is_instance_valid(ancestor.hud):
-		ancestor.hud.show_context_hint(self, "空中再按一次 {jump}", 12.0)
+		ancestor.hud.show_context_hint(self, hint, 12.0)
 
 
 ## Actual standing presentation bounds, mirrored for both facings. The head

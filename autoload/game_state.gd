@@ -307,6 +307,7 @@ func keep_weapon(weapon: WeaponData, default_primary: WeaponData) -> void:
 		return
 	checkpoint_loadout = Loadout.snapshot_with(checkpoint_loadout, weapon, default_primary)
 	level_start_loadout = Loadout.snapshot_with(level_start_loadout, weapon, default_primary)
+	Unlocks.note_weapon(weapon)
 
 
 func clear_checkpoint() -> void:
