@@ -61,7 +61,7 @@ func _physics_process(delta: float) -> void:
 
 ## 看板的教學記號：用原文（不分語言）當作「同一件事」。
 func teach_id() -> String:
-	return "board/%d" % hash(text)
+	return WorldPrompt.teach_id(text)
 
 
 func _update_teaching(delta: float) -> void:

@@ -6,8 +6,8 @@
 script = ExtResource("1_conveyor")
 id = &"conveyor"
 display_name = "輸送帶"
-hint = "射擊馬達，讓輸送帶反轉。"
-localized_hints = Dictionary[String, String]({"en": "Shoot the motor to reverse the belt.", "ja": "モーターを撃ってベルトを逆回転させよう。"})
+hint = "輸送帶的馬達可以射。"
+localized_hints = Dictionary[String, String]({"en": "Shoot the belt motor.", "ja": "ベルトのモーターは撃てる。"})
 length_tiles = 18
 speed = -55.0
 reverse_cooldown = 1.0

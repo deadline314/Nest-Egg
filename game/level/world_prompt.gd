@@ -52,7 +52,14 @@ const REST_TIME := Vector2(0.06, 0.12)  ## 秒；取亂數，一張地圖的提�
 		text_kind = value
 		_refresh_text()
 
-var enabled := true
+var enabled := true:
+	set(value):
+		if enabled and not value:
+			_learn()  # 物件用掉了（鏈條射斷、收音機響了）：玩家已經會了
+		enabled = value
+## 同一句話每位玩家只看一次（NE-625）：填這句話的中文原文，讀完或自己做到之後不再出現；空白＝每次都出現。
+var once := ""
+var _read := 0.0
 ## 這個提示是不是「在講話」的文字（教學看板）：是的話要和氣泡輪流，只在拿到發言時展開（TextTraffic，NE-491）。
 ## 平常是按鍵提示；沒有寫按鍵、也不屬於互動對象的，就是物件的小提示（kind），有更重要的字時先不出。
 var voice: int = TextTraffic.Voice.INTERACTION
@@ -246,7 +253,7 @@ func shown_text() -> String:
 
 ## Hidden for lack of space is still eligible for the next layout pass.
 func layout_requested() -> bool:
-	return _rest_left <= 0.0 and enabled and visible and not _presentation_blocked() and not _display_text.is_empty() \
+	return _rest_left <= 0.0 and enabled and visible and not _already_known() and not _presentation_blocked() and not _display_text.is_empty() \
 			and ((_alpha > 0.0 and not _interaction_superseded()) or _player_near())
 
 
@@ -312,7 +319,11 @@ func _process(delta: float) -> void:
 		_alpha = 0.0
 		_nudge_target = Vector2.ZERO
 		return
-	var near := enabled and _player_near()
+	var near := enabled and not _already_known() and _player_near()
+	if near and not once.is_empty() and _alpha >= 0.99:
+		_read += delta
+		if _read >= HudRules.timing("board_taught_seconds"):
+			_learn()
 	_wanted = near
 	if near or _alpha > 0.0:
 		PromptLayout.update()
@@ -334,6 +345,21 @@ func _process(delta: float) -> void:
 	if _alpha != previous or _alpha > 0.0 or _nudge != previous_nudge:
 		queue_redraw()
 		_leader.queue_redraw()
+
+
+func _learn() -> void:
+	if not once.is_empty():
+		HudRules.mark_taught(teach_id(once))
+
+
+## 看過了；正在讀的那一次不中途收掉。
+func _already_known() -> bool:
+	return not once.is_empty() and _alpha <= 0.0 and HudRules.taught(teach_id(once))
+
+
+## 教過的記號：用中文原文（不分語言）當作「同一件事」。
+static func teach_id(source: String) -> String:
+	return "board/%d" % hash(source)
 
 
 func _far_away() -> bool:

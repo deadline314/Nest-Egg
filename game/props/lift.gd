@@ -66,6 +66,7 @@ func _ready() -> void:
 	if not hint.is_empty():
 		_prompt = WorldPrompt.new()
 		_prompt.text = hint
+		_prompt.once = data.hint
 		_prompt.radius = 70.0
 		_prompt.offset = Vector2(0, -34.0)
 		add_child(_prompt)

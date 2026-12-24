@@ -8,7 +8,7 @@
         "platforms": [[8, 11, 32], [14, 17, 28], [19, 45, 24], [51, 66, 24], [30, 33, 16]]
       },
       "markers": [[31, 15, "c"]],
-      "hints": [[9, "沿纜輪維修道往上，通往貨梯、外梯和泵室。", 31]],
+      "hints": [[9, "往上走是貨梯和泵室。", 31]],
       "portals": [],
       "capability_targets": {"31,15": {"ability": "air_jump", "flag": "ledger_disk_obtained"}}
     },
@@ -39,7 +39,7 @@
         "platforms": [[10, 13, 31], [10, 13, 27], [10, 13, 22], [10, 13, 17], [19, 22, 8]]
       },
       "markers": [[20, 7, "c"], [25, 5, "*"], [8, 5, "*"]],
-      "hints": [[16, "上方豎井通泵室管線廊，貨梯接通後才開。", 35]],
+      "hints": [[16, "豎井還關著，先接通貨梯。", 35]],
       "portals": [
         {"id": "mezz_shaft", "glyph": "⇓", "cell": [28, 15], "target_level": "ch3_pump", "target_portal": "pump_shaft",
          "requires_flag": "ch3_freight_ready", "prompt": "{interact} 沿維修豎井下到泵室管線廊",

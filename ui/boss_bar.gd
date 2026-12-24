@@ -9,7 +9,7 @@ const NAME_SIZE := 12.0
 const BAR_TOP := 17.0
 const BAR_HEIGHT := 3.0
 const DEFAULT_PHASE_MARKS: PackedFloat64Array = [0.5]
-const DEFAULT_HELP := "血條上的刻度，打到那裡頭目會變招。"
+const DEFAULT_HELP := "打到刻度，頭目會變招。"
 const HELP: Dictionary[String, String] = {
 	"ja": "目盛りはボスの次の段階に移る体力を示します。",
 	"en": "Ticks mark the boss's phase changes.",

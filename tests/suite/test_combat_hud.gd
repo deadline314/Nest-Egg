@@ -421,17 +421,7 @@ func _test_tooltips() -> void:
 	for slot in hud.weapon_bar.row_count():
 		check(hud.weapon_bar.get_child(slot).get_tooltip() != "", "武器欄第 %d 列有說明" % (slot + 1))
 	var empty := hud.weapon_bar.get_child(Loadout.slot_limit() - 1) as Control
-	var using_gamepad := InputBindings.using_gamepad
-	var previous_device := InputBindings.active_device
-	var press := InputEventKey.new()
-	press.physical_keycode = KEY_N
-	press.pressed = true
-	InputBindings.observe_device(press)
-	var old_key := InputBindings.get_code(&"weapon_next", 0)
-	InputBindings.set_code(&"weapon_next", 0, KEY_N)
-	check(empty.get_tooltip().contains(InputBindings.primary_label(&"weapon_next")), "empty weapon slot help uses the new cycling binding before another loadout change")
-	InputBindings.set_code(&"weapon_next", 0, old_key)
-	InputBindings._set_device(using_gamepad, previous_device)
+	check(not empty.get_tooltip().contains("{"), "an empty weapon slot only says that it is empty")
 	await end_level(level)
 
 
@@ -501,14 +491,14 @@ func _test_localized_hud_help() -> void:
 	var item_names := {"zh": ["醫療針", "護盾電池"],
 		"ja": ["回復注射", "シールドセル"], "en": ["Med injector", "Shield cell"]}
 	var guard_messages := {
-		"zh": ["子彈會彈回去。", "破防！"],
-		"ja": ["弾を跳ね返せます。", "ガードが崩れた。"],
-		"en": ["reflect bullets.", "Guard broken."],
+		"zh": ["快被打中時", "破防！"],
+		"ja": ["当たる直前に", "ガードが崩れた。"],
+		"en": ["just before impact", "Guard broken."],
 	}
 	var locales := {
-		"zh": ["開啟操作說明", "剩 3 條命", "快速道具", "消耗品", "打倒敵人"],
-		"ja": ["操作ガイド", "残機 ×3", "クイックアイテム", "消耗品", "敵撃破"],
-		"en": ["Controls", "Lives ×3", "quick item", "consumables", "defeating enemies"],
+		"zh": ["開啟操作說明", "剩 3 條命", "使用", "背包", "充滿後"],
+		"ja": ["操作ガイド", "残機 ×3", "使う", "所持品", "溜まったら"],
+		"en": ["Controls", "Lives ×3", "Use", "Inventory", "when charged"],
 	}
 	var legacy := ConsumableData.new()
 	legacy.display_name = "原名"

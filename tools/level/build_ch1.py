@@ -141,16 +141,28 @@ PORTALS = {
 # 序章訓練站（TrainingData）：字元 -> (檔名, 種類, 提示, 前置旗標, 完成旗標, 完成場景, 範圍, 高度, 額外欄位)
 # 種類：0 走到、1 子彈打靶、2 近戰打靶、3 訓練器（格擋）、4 衝刺穿線。提示都是一句完整的話，按鍵依玩家設定顯示。
 TRAINING = {
-    '①': ('ch1_training_workbench', 0, '走到工作桌前，老K會說明今天要試什麼。', '', 'ch1_prologue_bench_done', 'ch1_p02_talk', (20, 40), 8, {}),
-    '②': ('ch1_training_platform', 0, '{jump} 跳上搬貨台，工具就放在上面。', 'ch1_prologue_bench_done', 'ch1_prologue_jump_done', 'ch1_p02_tool', (24, 10), 8, {}),
-    '③': ('ch1_training_range', 0, '到後面的射擊線，老K會說明要試什麼。', 'ch1_prologue_jump_done', 'ch1_prologue_range_reached', 'ch1_p03_range', (20, 48), 8, {}),
-    '◎': ('ch1_training_target', 1, '{shoot} 瞄準低處的靶開一槍。', 'ch1_prologue_range_reached', 'ch1_prologue_shot_done', 'ch1_p03_hit', (22, 60), 56, {}),
-    '◉': ('ch1_training_target_high', 1, '{jump} 跳上平台再開槍，試試上面那個靶。', 'ch1_prologue_shot_done', 'ch1_prologue_high_shot_done', 'ch1_p03_high', (22, 60), 56, {}),
-    '④': ('ch1_training_area', 0, '到訓練器前面，老K會說明怎麼試。', 'ch1_prologue_shot_done', 'ch1_prologue_trainer_reached', 'ch1_p04_intro', (20, 48), 8, {}),
-    'Ⓓ': ('ch1_training_dummy', 2, '{melee} 靠近橡膠靶，用近戰打中它。', 'ch1_prologue_trainer_reached', 'ch1_prologue_melee_done', 'ch1_p04_melee', (26, 56), 52, {}),
-    'Ⓣ': ('ch1_training_trainer', 3, '{block} 亮燈時擋下正面攻擊', 'ch1_prologue_melee_done', 'ch1_prologue_guard_done', 'ch1_p04_guard', (52, 56), 52,
+    '①': ('ch1_training_workbench', 0, '走到工作桌前。', '', 'ch1_prologue_bench_done', 'ch1_p02_talk', (20, 40), 8, {}),
+    '②': ('ch1_training_platform', 0, '{jump} 跳上搬貨台', 'ch1_prologue_bench_done', 'ch1_prologue_jump_done', 'ch1_p02_tool', (24, 10), 8, {}),
+    '③': ('ch1_training_range', 0, '走到後面的射擊線。', 'ch1_prologue_jump_done', 'ch1_prologue_range_reached', 'ch1_p03_range', (20, 48), 8, {}),
+    '◎': ('ch1_training_target', 1, '{shoot} 打低處的靶', 'ch1_prologue_range_reached', 'ch1_prologue_shot_done', 'ch1_p03_hit', (22, 60), 56, {}),
+    '◉': ('ch1_training_target_high', 1, '{jump} 跳上平台，打上面的靶', 'ch1_prologue_shot_done', 'ch1_prologue_high_shot_done', 'ch1_p03_high', (22, 60), 56, {}),
+    '④': ('ch1_training_area', 0, '走到訓練器前面。', 'ch1_prologue_shot_done', 'ch1_prologue_trainer_reached', 'ch1_p04_intro', (20, 48), 8, {}),
+    'Ⓓ': ('ch1_training_dummy', 2, '{melee} 打橡膠靶', 'ch1_prologue_trainer_reached', 'ch1_prologue_melee_done', 'ch1_p04_melee', (26, 56), 52, {}),
+    'Ⓣ': ('ch1_training_trainer', 3, '{block} 亮燈時格擋', 'ch1_prologue_melee_done', 'ch1_prologue_guard_done', 'ch1_p04_guard', (52, 56), 52,
           {'fail_scene': 'ch1_p04_fall', 'fail_flag': 'ch1_prologue_fall_shown', 'fail_repeat_text': '機器停了，可以重新開始。'}),
-    'Ⓛ': ('ch1_training_dash', 4, '{dash} 衝刺穿過訓練線，用走的不算。', 'ch1_prologue_guard_done', 'ch1_prologue_dash_done', 'ch1_p04_dash', (8, 56), 56, {}),
+    'Ⓛ': ('ch1_training_dash', 4, '{dash} 衝過訓練線', 'ch1_prologue_guard_done', 'ch1_prologue_dash_done', 'ch1_p04_dash', (8, 56), 56, {}),
+}
+
+TRAINING_PROMPTS = {
+    '走到工作桌前。': {'en': 'Walk to the workbench.', 'ja': '作業台の前へ。'},
+    '{jump} 跳上搬貨台': {'en': '{jump} Jump onto the loading platform', 'ja': '{jump} 荷台に跳び乗る'},
+    '走到後面的射擊線。': {'en': 'Go to the firing line at the back.', 'ja': '奥の射撃線へ。'},
+    '{shoot} 打低處的靶': {'en': '{shoot} Hit the low target', 'ja': '{shoot} 低い的を撃つ'},
+    '{jump} 跳上平台，打上面的靶': {'en': '{jump} Get on the platform and hit the high target', 'ja': '{jump} 足場に乗って上の的を撃つ'},
+    '走到訓練器前面。': {'en': 'Walk up to the trainer.', 'ja': '訓練機の前へ。'},
+    '{melee} 打橡膠靶': {'en': '{melee} Hit the rubber dummy', 'ja': '{melee} ゴムの的を打つ'},
+    '{block} 亮燈時格擋': {'en': '{block} Block when the lamp lights', 'ja': '{block} ランプが光ったらガード'},
+    '{dash} 衝過訓練線': {'en': '{dash} Dash through the line', 'ja': '{dash} 訓練線を駆け抜ける'},
 }
 
 
@@ -170,7 +182,8 @@ def material_scale(ident):
 def write_training_files():
     for glyph, (name, kind, prompt, requires, done, scene, reach, height, extra) in TRAINING.items():
         w = TresWriter('TrainingData', 'res://data/scripts/training_data.gd')
-        body = [f'script = ExtResource("{w.script_id}")', f'id = &"{name}"', f'kind = {kind}', f'prompt = {json.dumps(prompt, ensure_ascii=False)}']
+        body = [f'script = ExtResource("{w.script_id}")', f'id = &"{name}"', f'kind = {kind}', f'prompt = {json.dumps(prompt, ensure_ascii=False)}',
+                f'prompt_translations = Dictionary[String, String]({json.dumps(TRAINING_PROMPTS[prompt], ensure_ascii=False)})']
         if requires:
             body.append(f'requires_flag = &"{requires}"')
         body += [f'done_flag = &"{done}"', f'done_scene = &"{scene}"']
@@ -601,14 +614,14 @@ def write_data_files():
     os.makedirs(PROP_DIR, exist_ok=True)
     files = {
         'ch1_crate.tres': ('BreakableData', 'res://data/scripts/breakable_data.gd', [
-            'id = &"ch1_crate"', 'display_name = "貨箱"', 'look = 0', 'hint = "貨箱：打破它，裡面有零錢"', 'max_health = 3',
+            'id = &"ch1_crate"', 'display_name = "貨箱"', 'look = 0', 'hint = "貨箱可以打破。"', 'max_health = 3',
             'size_tiles = Vector2i(2, 2)', 'color = Color(0.45, 0.4, 0.34, 1.0)', 'credit_drop = 10']),
         'ch1_secret_wall.tres': ('BreakableData', 'res://data/scripts/breakable_data.gd', [
-            'id = &"ch1_secret_wall"', 'display_name = "裂縫牆"', 'look = 3', 'hint = "牆上有裂縫，打破看看。"', 'max_health = 5',
+            'id = &"ch1_secret_wall"', 'display_name = "裂縫牆"', 'look = 3', 'hint = "有裂縫的牆可以打破。"', 'max_health = 5',
             'size_tiles = Vector2i(1, 3)', 'color = Color(0.3, 0.34, 0.4, 1.0)']),
         # 街道的裂縫牆嵌在地面剖面的冷灰石牆裡：照自己的顏色砌塊，不取被剖面蓋住的地形貼圖（BG-124）。
         'ch1_street_secret_wall.tres': ('BreakableData', 'res://data/scripts/breakable_data.gd', [
-            'id = &"ch1_street_secret_wall"', 'display_name = "裂縫牆"', 'look = 3', 'hint = "牆上有裂縫，打破看看。"', 'max_health = 5',
+            'id = &"ch1_street_secret_wall"', 'display_name = "裂縫牆"', 'look = 3', 'hint = "有裂縫的牆可以打破。"', 'max_health = 5',
             'size_tiles = Vector2i(1, 3)', 'color = Color(0.25, 0.27, 0.3, 1.0)', 'own_color = true']),
         'ch1_switch_a.tres': ('MechanismData', 'res://data/scripts/mechanism_data.gd', [
             'id = &"ch1_switch_a"', 'kind = 2', 'display_name = "閘 A 的拉桿"', 'hint = "{interact} 拉動鐵門旁的拉桿"',
@@ -623,10 +636,10 @@ def write_data_files():
             'id = &"ch1_gate_b"', 'kind = 1', 'display_name = "閘 B"', 'hint = "開關在高處的平台上。"',
             'color = Color(1, 0.76, 0.29, 1)', 'channel = &"flood_b"', 'size_tiles = Vector2i(1, 13)']),
         'ch1_gate_c.tres': ('MechanismData', 'res://data/scripts/mechanism_data.gd', [
-            'id = &"ch1_gate_c"', 'kind = 1', 'display_name = "閘 C"', 'hint = "坑底的踏板打開這道閘。"',
+            'id = &"ch1_gate_c"', 'kind = 1', 'display_name = "閘 C"', 'hint = "踏板在坑底。"',
             'color = Color(1, 0.35, 0.3, 1)', 'channel = &"flood_c"', 'size_tiles = Vector2i(1, 13)']),
         'ch1_gate_watchdog.tres': ('MechanismData', 'res://data/scripts/mechanism_data.gd', [
-            'id = &"ch1_gate_watchdog"', 'kind = 1', 'display_name = "隔牆"', 'hint = "隔牆：打倒看門狗才會升起"',
+            'id = &"ch1_gate_watchdog"', 'kind = 1', 'display_name = "隔牆"', 'hint = "隔牆由看門狗守著。"',
             'color = Color(1, 0.55, 0.2, 1)', 'channel = &"watchdog_gate"', 'size_tiles = Vector2i(1, 13)']),
         'ch1_flood_pit.tres': ('MechanismData', 'res://data/scripts/mechanism_data.gd', [
             'id = &"ch1_flood_pit"', 'kind = 4', 'display_name = "水坑"', 'color = Color(0.35, 0.88, 1, 1)',

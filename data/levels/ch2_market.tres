@@ -131,7 +131,7 @@ legend = Dictionary[String, Resource]({
 "ⓐ": ExtResource("8_ch2_ali_market"),
 "ⓗ": ExtResource("9_ch2_hawker")
 })
-hints = PackedStringArray("雨棚上層通往阿梨家的後窗與後面的貨道。")
+hints = PackedStringArray("雨棚上面可以走。")
 chapter = &"ch2_heron"
 persistent_world = true
 show_chapter_card = false

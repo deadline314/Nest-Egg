@@ -19,6 +19,7 @@ enum Look {
 @export var look: Look = Look.CRATE
 ## 靠近時顯示的一句提示，空白代表不顯示。
 @export var hint: String = ""
+@export var localized_hints: Dictionary[String, String] = {}
 @export var max_health: int = 3
 ## 大小（格）。以所在格的底邊中點為腳底。
 @export var size_tiles := Vector2i(2, 2)
@@ -42,6 +43,10 @@ enum Look {
 @export_range(0.0, 1.0) var health_drop_chance: float = 0.0
 ## 破壞時一定會掉的信用點（0 = 不掉）。
 @export var credit_drop: int = 0
+
+
+func hint_for(language: String) -> String:
+	return StoryLocale.optional_text(localized_hints, language, hint)
 
 
 func is_explosive() -> bool:

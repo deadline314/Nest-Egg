@@ -11,8 +11,8 @@ const ARRIVE_DISTANCE := 26.0
 const BREAK_STUN := 0.9
 const WALL_MASK_FALLBACK := 1
 const ESCAPE_HINTS: Dictionary[String, String] = {
-	"ja": "{dash}で抜け出すか、鎖を攻撃する。",
-	"en": "Press {dash} to break free or hit the chain.",
+	"ja": "{dash} 振りほどく",
+	"en": "{dash} Break free",
 }
 
 var _throw_dir := Vector2.RIGHT
@@ -149,7 +149,7 @@ func _reel_enter() -> void:
 	if _hooked_player != null:
 		_hooked_player.begin_pull(self, float(spec["reel_speed"]), _reel_left)
 	EventBus.toast_requested.emit(
-		StoryLocale.optional_text(ESCAPE_HINTS, Story.language, "{dash} 衝刺掙脫，或攻擊鎖鏈。")
+		StoryLocale.optional_text(ESCAPE_HINTS, Story.language, "{dash} 掙脫")
 	)
 
 

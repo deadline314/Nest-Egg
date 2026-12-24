@@ -6,11 +6,8 @@
 script = ExtResource("1_valve")
 id = &"steam_valve"
 display_name = "蒸汽閥"
-hint = "打中閥門會噴出蒸汽，幾秒內誰的子彈都過不去。"
-localized_hints = Dictionary[String, String]({
-"en": "Shoot the valve: the steam blocks bullets both ways for a few seconds.",
-"ja": "バルブを撃つと蒸気が噴き出し、数秒間お互いの弾を防ぎます。"
-})
+hint = "蒸汽閥可以射。"
+localized_hints = Dictionary[String, String]({"en": "Shoot the steam valve.", "ja": "蒸気バルブは撃てる。"})
 screen_offset = 30.0
 screen_width = 22.0
 screen_height = 72.0

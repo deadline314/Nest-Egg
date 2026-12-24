@@ -302,6 +302,7 @@ func _test_data() -> void:
 		if item != null:
 			check(item.validate().is_empty(), "breakable valid: %s %s" % [path, item.validate()])
 			check(not item.hint.is_empty(), "breakable has a hint: %s" % path)
+			check(item.hint_for("en") != item.hint and item.hint_for("ja") != item.hint, "a breakable hint is available in all three languages: %s" % path)
 	for path in [LIFT_PATH, GATE_PATH, SWITCH_PATH, POWER_PATH]:
 		var mechanism := load(path) as MechanismData
 		check(mechanism != null, "mechanism loads: %s" % path)
@@ -468,7 +469,7 @@ func _test_power_and_lighting() -> void:
 	await runner._press_action(&"interact")
 	await frames(6)
 	check(not grid.is_zone_powered(power_switch.data.channel), "interact cuts the power")
-	check(power_switch._prompt.text.begins_with("{interact} Restore power") and notices.has("Power cut. Lights and security are offline."),
+	check(power_switch._prompt.text.begins_with("{interact} Restore power") and notices.has("Power cut."),
 		"after the interaction the hover offers restoration and the toast reports the outage")
 	check(not PowerGrid.is_powered(fence) and not fence.is_on(), "cut power switches the laser fence off")
 	check(not PowerGrid.is_powered(lift) or lift.global_position.x < 48 * 16.0, "lift in the cut zone loses power")

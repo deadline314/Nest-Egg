@@ -265,7 +265,7 @@ def _build_plaza_v1():
     a.stand(60, 'Ⅴ')
     # 高架維修盒：搭貨梯旁的維修升降台上去（NE-460，在 build_plaza 放）。原本是一塊跳上去的貨架，換成升降台。
     a.platform(73, 77, 14)
-    a.hint(74, '維修盒要等水位降到低線才拿得到。', row=13)
+    a.hint(74, '水退了才拿得到維修盒。', row=13)
     a.stand(75, MAINTENANCE_CREDIT, row=13)
     a.prop('harbor_plaza__queue_barriers', 82)
     a.stand(93, 'Ⅰ')

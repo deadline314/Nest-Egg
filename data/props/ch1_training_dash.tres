@@ -6,7 +6,8 @@
 script = ExtResource("1_training_data")
 id = &"ch1_training_dash"
 kind = 4
-prompt = "{dash} 衝刺穿過訓練線，用走的不算。"
+prompt = "{dash} 衝過訓練線"
+prompt_translations = Dictionary[String, String]({"en": "{dash} Dash through the line", "ja": "{dash} 訓練線を駆け抜ける"})
 requires_flag = &"ch1_prologue_guard_done"
 done_flag = &"ch1_prologue_dash_done"
 done_scene = &"ch1_p04_dash"

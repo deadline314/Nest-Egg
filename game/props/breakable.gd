@@ -92,7 +92,8 @@ func _ready() -> void:
 	LightKit.mark_emissive(_rim)
 	if not data.hint.is_empty():
 		_prompt = WorldPrompt.new()
-		_prompt.text = data.hint
+		_prompt.text = data.hint_for(Story.language)
+		_prompt.once = data.hint
 		_prompt.radius = PROMPT_RADIUS
 		_prompt.offset = Vector2(0, -size_px.y - 10.0)
 		add_child(_prompt)

@@ -6,7 +6,8 @@
 script = ExtResource("1_training_data")
 id = &"ch1_training_target_high"
 kind = 1
-prompt = "{jump} 跳上平台再開槍，試試上面那個靶。"
+prompt = "{jump} 跳上平台，打上面的靶"
+prompt_translations = Dictionary[String, String]({"en": "{jump} Get on the platform and hit the high target", "ja": "{jump} 足場に乗って上の的を撃つ"})
 requires_flag = &"ch1_prologue_shot_done"
 done_flag = &"ch1_prologue_high_shot_done"
 done_scene = &"ch1_p03_high"

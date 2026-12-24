@@ -91,6 +91,7 @@ func _ready() -> void:
 	if not hint.is_empty():
 		_prompt = WorldPrompt.new()
 		_prompt.text = hint
+		_prompt.once = data.hint
 		_prompt.reach_check = _prompt_in_reach
 		_prompt.position = Vector2(width * 0.5, -height)
 		_prompt.offset = Vector2(0.0, -14.0)

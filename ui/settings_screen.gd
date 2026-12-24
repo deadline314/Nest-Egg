@@ -67,13 +67,13 @@ const COPY := {
 	"skip_scenes": ["略過過場動畫", "カットシーンをスキップ", "Skip cutscenes"],
 	"skip_scenes_hint": ["過場和劇情對話都自動跳過。", "カットシーンと会話を自動でスキップします。", "Automatically skip cutscenes and story dialogue."],
 	"feel_shake": ["畫面震動", "画面の揺れ", "Screen shake"],
-	"feel_shake_hint": ["畫面震多大，0% 還是會有一點後座。", "揺れの強さ。0% でも反動は少し残る。", "Impact shake. Some recoil remains at 0%."],
+	"feel_shake_hint": ["打中和爆炸時畫面震多大。", "命中や爆発時の揺れの強さ。", "How much the screen shakes on impact."],
 	"feel_hitstop": ["命中停頓", "ヒットストップ", "Hit stop"],
-	"feel_hitstop_hint": ["打中時畫面停頓多久，0% 就不停。", "命中時の一瞬の停止。0% でオフ。", "Brief pause on impact. 0% turns it off."],
+	"feel_hitstop_hint": ["打中時畫面停頓多久。", "命中時に止まる長さ。", "How long the game pauses on impact."],
 	"feel_particles": ["粒子", "パーティクル", "Particles"],
 	"feel_particles_hint": ["火花和碎片多不多。", "火花や破片の量を調整します。", "Adjust the amount of sparks and debris."],
 	"zoom": ["縮放脈衝", "命中時のズーム", "Impact zoom"],
-	"zoom_hint": ["打中時畫面會縮放一下，震動 0% 時不會。", "命中時に少し拡大。揺れ 0% でオフ。", "Brief zoom on impact. Off when shake is 0%."],
+	"zoom_hint": ["打中時畫面縮放一下。", "命中時に少し拡大します。", "Brief zoom on impact."],
 	"damage_numbers": ["傷害數字", "ダメージ表示", "Damage numbers"],
 	"damage_numbers_hint": ["打中弱點、重擊和格擋時會跳出數字。", "弱点への攻撃、強打、ガード時のダメージを表示します。", "Show damage on weak-point hits, heavy hits and blocks."],
 	"reset_audio": ["音量改回預設了。", "音量を初期設定に戻しました。", "Audio restored to defaults."],
@@ -510,9 +510,9 @@ func _sync_dash_silhouettes() -> void:
 
 ## 打擊回饋強度滑桿：[設定鍵, 名稱, 提示]。
 const FEEL_ROWS: Array[Array] = [
-	["shake", "畫面震動", "打中和爆炸時畫面震多大。怕暈就調低，0% 還是會有一點後座"],
-	["hitstop", "命中停頓", "打中時畫面停頓多久，0% 就不停"],
-	["particles", "粒子", "火花和碎片多不多。跑不順或覺得太亂就調低"],
+	["shake", "畫面震動", "打中和爆炸時畫面震多大。"],
+	["hitstop", "命中停頓", "打中時畫面停頓多久。"],
+	["particles", "粒子", "火花和碎片多不多。"],
 ]
 
 

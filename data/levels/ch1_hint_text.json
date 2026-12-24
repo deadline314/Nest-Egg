@@ -87,12 +87,24 @@
     "en": "{melee} Finish an enemy with a cyan diamond overhead",
     "ja": "{melee} 頭上に青いひし形が出た敵にとどめ"
   },
-  "上方豎井通泵室管線廊，貨梯接通後才開。": {
-    "en": "The shaft above leads to the pump-room pipe gallery. It opens once the freight lift runs.",
-    "ja": "上の縦穴はポンプ室の配管通路へ。貨物エレベーターがつながると開く。"
+  "雨棚踩得上去。": {
+    "en": "You can stand on the awnings.",
+    "ja": "日よけの上に乗れる。"
   },
-  "沿纜輪維修道往上，通往貨梯、外梯和泵室。": {
-    "en": "Climb the pulley service path to the freight lift, outer stairs and pump room.",
-    "ja": "滑車の整備通路を上ると、貨物エレベーター、外階段、ポンプ室へ。"
+  "雨棚上面可以走。": {
+    "en": "You can walk along the awnings.",
+    "ja": "日よけの上を歩ける。"
+  },
+  "豎井還關著，先接通貨梯。": {
+    "en": "The shaft is shut. Connect the freight lift first.",
+    "ja": "縦穴は閉まっている。先に貨物エレベーターをつなごう。"
+  },
+  "水退了才拿得到維修盒。": {
+    "en": "The repair box is under water for now.",
+    "ja": "修理箱は水が引けば取れる。"
+  },
+  "往上走是貨梯和泵室。": {
+    "en": "Freight lift and pump room above.",
+    "ja": "上は貨物エレベーターとポンプ室。"
   }
 }

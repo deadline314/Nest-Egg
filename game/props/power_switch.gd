@@ -5,12 +5,12 @@ extends MechanismSwitch
 
 
 const RESTORE_HINT: Dictionary[String, String] = {
-	"en": "{interact} Restore power and rearm security.",
-	"ja": "{interact} 電源を復旧：照明と警備が再起動する",
+	"en": "{interact} Restore power",
+	"ja": "{interact} 電源を戻す",
 }
 const POWER_CUT: Dictionary[String, String] = {
-	"en": "Power cut. Lights and security are offline.",
-	"ja": "電源を遮断。照明と警備が停止した。",
+	"en": "Power cut.",
+	"ja": "電源を切った。",
 }
 ## 掛牆電箱往上找天花板的距離（像素）。
 const CONDUIT_REACH := 320.0
@@ -58,7 +58,7 @@ func _add_conduit() -> void:
 
 func _hint_text() -> String:
 	if active:
-		return StoryLocale.optional_text(RESTORE_HINT, Story.language, "{interact} 把電接回去，燈和保全會重新啟動")
+		return StoryLocale.optional_text(RESTORE_HINT, Story.language, "{interact} 接回電源")
 	return super._hint_text()
 
 
@@ -71,7 +71,7 @@ func _apply(is_active: bool, silent: bool) -> void:
 		return
 	# 射得到的電箱是謎題的一部分（NE-563）：熄燈、停下的升降梯與門鎖就是回饋，不另外出字。
 	if not data.shootable:
-		var notice := StoryLocale.optional_text(POWER_CUT, Story.language, "電切掉了，燈和保全都停了") if is_active \
+		var notice := StoryLocale.optional_text(POWER_CUT, Story.language, "電切掉了。") if is_active \
 			else StoryLocale.optional_text(POWER_RESTORED, Story.language, "電力恢復")
 		EventBus.toast_requested.emit(notice)
 	Sfx.play(&"power_down" if is_active else &"power_up", -2.0)

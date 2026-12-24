@@ -34,9 +34,9 @@ const DARK_SIGHT_SCALE := 0.5
 const LIT_ENOUGH := 0.3
 const SHOOT_HURTBOX := Vector2(12.0, 10.0)
 const SHOOT_HINT := {
-	"zh": "射暗燈光，還沒察覺的敵人只看得到近處。",
-	"ja": "照明を撃って消すと、気づいていない敵は近くしか見えなくなります。",
-	"en": "Shoot out the light: unaware enemies only see what is close.",
+	"zh": "燈可以射暗。",
+	"ja": "照明は撃って消せる。",
+	"en": "Lights can be shot out.",
 }
 ## 目前關卡裡所有的燈與被射暗的燈。沒有燈被射暗時，敵人的視野檢查直接略過，不花任何成本。
 static var _all: Array[Lamp] = []
@@ -355,6 +355,7 @@ func _make_shootable() -> void:
 		return
 	_prompt = WorldPrompt.new()
 	_prompt.text = SHOOT_HINT.get(Story.language, SHOOT_HINT["zh"])
+	_prompt.once = SHOOT_HINT["zh"]
 	_prompt.radius = 80.0
 	_prompt.offset = Vector2(0.0, -14.0)
 	add_child(_prompt)

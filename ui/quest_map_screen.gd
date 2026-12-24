@@ -29,7 +29,7 @@ const LEGEND := [
 	["exit", ["出入口", "出入口", "Exit"], ["從出入口前往其他區域。", "別のエリアに移動します。", "Leads to another area."]],
 	["checkpoint", ["復原點", "復帰地点", "Checkpoint"], ["實心的是你備份過的地方。", "塗りつぶしはバックアップ済み。", "A filled marker means you backed up here."]],
 	["shop", ["商店", "店", "Shop"], ["在商店查看補給與服務。", "物資やサービスを確認できます。", "Browse supplies and services."]],
-	["pickup", ["拾取點", "アイテム", "Pickup"], ["走到附近，地圖會標出可以撿的東西。", "探索すると入手場所を確認できます。", "Explore nearby to reveal pickups."]],
+	["pickup", ["拾取點", "アイテム", "Pickup"], ["可以撿的東西。", "拾える物。", "Things to pick up."]],
 	["gate", ["閘門", "ゲート", "Gate"], ["選一道閘門，看怎麼打開。", "アイコンを選ぶと通行条件を確認できます。", "Select a gate to see its requirement."]],
 ]
 static var WORLD_LEGEND := [
@@ -198,7 +198,7 @@ func _refresh_footer() -> void:
 		prompt.queue_free()
 	# 說明超出時，「捲動說明」和其他按鍵提示放在同一列。
 	_scroll_note = FlatStyle.prompt(&"", _text(["捲動說明", "説明をスクロール", "Scroll details"]), Callable(),
-		_text(["說明比面板長，可以往下捲動。", "説明が長いのでスクロールできます。", "The details are longer than the panel."]))
+		_text(["往下還有。", "下に続きがあります。", "More below."]))
 	_scroll_keys = FlatStyle.keycap(_scroll_key_text())
 	_scroll_note.add_child(_scroll_keys)
 	_scroll_note.move_child(_scroll_keys, 0)
@@ -336,7 +336,7 @@ func _build_quests() -> void:
 		var empty_text := _text(["還沒有完成的任務。", "完了したクエストはありません。", "You have no completed quests."]) if _completed \
 			else _text(["現在沒有任務。", "追跡できるクエストはありません。", "You have no quests to track."])
 		_wrapped(_list, empty_text, UiStyle.color(&"muted"))
-		_wrapped(_details, _text(["開啟區域地圖，查看你走過的路與出入口。", "エリアマップで通った道や出入口を確認できます。", "Open the area map to see explored paths and exits."]))
+		_wrapped(_details, _text(["看這一區的地圖。", "このエリアの地図を見る。", "See this area's map."]))
 		_status.text = ""
 		return
 	if not quests.any(func(q: Dictionary) -> bool: return q["id"] == _selected):
@@ -534,7 +534,7 @@ func _select(id: String, focus_details := false) -> void:
 	if status != "completed":
 		var pin_text := _text(["取消釘選", "追跡を解除", "Stop tracking"]) if pinned else _text(["釘選這項任務", "追跡する", "Track quest"])
 		var pin_tip := _text(["改回自動追蹤任務。", "クエストの自動追跡に戻します。", "Use automatic quest tracking again."]) if pinned \
-			else _text(["讓目標列與方向箭頭追蹤這項任務。", "このクエストを目標表示に設定します。", "Show this quest and its direction in the HUD."])
+			else _text(["釘選這項任務。", "このクエストをピン留めします。", "Pin this quest."])
 		var pin := UiKit.button(pin_text, _pin.bind(id), pin_tip)
 		pin.set_meta(&"nav_key", "action:pin")
 		FlatStyle.chip(pin)

@@ -22,50 +22,50 @@ const HUD_TEXT := {
 		"vehicle_gauge": "機甲",
 		"full_controls": "移動 {move_left}/{move_right}　跳 {jump}　射擊 {shoot}　格擋 {block}　衝刺 {dash}　近戰／終結 {melee}　換彈 {reload}　換武器 {weapon_next}/1～4　搭乘 {interact}　背包 {inventory}　暫停 {pause}",
 		 "lives": "剩 %d 條命", "lives_help": "命用完要從這一區開頭重來",
-		"items_help": "按 {inventory} 打開背包，用消耗品。",
-		"quick_item_help": "按 {use_item} 用快速道具，其他的到背包裡用。",
-		"cyber_help": "充滿了按 {ability}，放著或打倒敵人都會充電。",
+		"items_help": "{inventory} 背包",
+		"quick_item_help": "{use_item} 使用",
+		"cyber_help": "充滿後按 {ability}。",
 	},
 	"ja": {
 		"quick_controls": "{pause} 操作ガイド",
 		"vehicle_gauge": "機体",
 		"full_controls": "移動 {move_left}/{move_right}　ジャンプ {jump}　射撃 {shoot}　ガード {block}　ダッシュ {dash}　近接／フィニッシュ {melee}　リロード {reload}　武器切替 {weapon_next}/1～4　乗る {interact}　所持品 {inventory}　ポーズ {pause}",
 		 "lives": "残機 ×%d", "lives_help": "残機がなくなると、エリアの入口からやり直します。",
-		"items_help": "{inventory} でインベントリを開いて消耗品を使います。",
-		"quick_item_help": "クイックアイテムは {use_item}、その他はインベントリで使います。",
-		"cyber_help": "準備ができたら {ability} で発動し、時間経過や敵撃破で充電します。",
+		"items_help": "{inventory} 所持品",
+		"quick_item_help": "{use_item} 使う",
+		"cyber_help": "溜まったら {ability} で発動します。",
 	},
 	"en": {
 		"quick_controls": "{pause} Controls",
 		"vehicle_gauge": "Mech",
 		"full_controls": "Move {move_left}/{move_right}　Jump {jump}　Shoot {shoot}　Block {block}　Dash {dash}　Melee / finish {melee}　Reload {reload}　Switch weapon {weapon_next}/1～4　Mount {interact}　Inventory {inventory}　Pause {pause}",
 		 "lives": "Lives ×%d", "lives_help": "When lives run out, restart the area.",
-		"items_help": "Open Inventory with {inventory} to use consumables.",
-		"quick_item_help": "Use {use_item} for the quick item and Inventory for the others.",
-		"cyber_help": "Press {ability} when ready, then recharge over time or by defeating enemies.",
+		"items_help": "{inventory} Inventory",
+		"quick_item_help": "{use_item} Use",
+		"cyber_help": "Press {ability} when charged.",
 	},
 }
 ## 按住與連按的規則（NE-229），一行一件事；設定的「按鍵」「手把」分頁顯示，按鍵名稱跟著目前裝置與改鍵。
 ## 放開跳躍會截短跳躍，射擊與格擋能持續按住，近戰與衝刺有輸入緩衝（data/feel/input.json）。
 const HOLD_RULES: Array[String] = [
-	"按住 {jump} 跳得高，早點放開跳得低。",
+	"按住 {jump} 跳得更高。",
 	"按住 {move_down}，用 {move_left}/{move_right} 蹲行。",
 	"按住 {shoot} 連射，按住 {block} 擋住正面。",
-	"出招時按 {melee} 會接下一招。衝刺快好的時候，可以先按 {dash}。",
+	"連按 {melee} 接下一招。",
 ]
 
 const HOLD_RULE_TRANSLATIONS := {
 	"ja": [
-		"{jump} を長く押すと高く、早く放すと低く跳びます。",
+		"{jump} を長く押すと高く跳びます。",
 		"{move_down} を押したまま {move_left}/{move_right} でしゃがみ移動します。",
 		"{shoot} を長押しして連射。{block} を長押しして正面をガード。",
-		"攻撃中の {melee} は次の攻撃を予約します。冷却終了直前の {dash} も予約できます。",
+		"{melee} を続けて押すと次の攻撃につながります。",
 	],
 	"en": [
-		"Hold {jump} to jump higher. Release early for a shorter jump.",
+		"Hold {jump} to jump higher.",
 		"Hold {move_down} and use {move_left}/{move_right} to crouch-walk.",
 		"Hold {shoot} to fire repeatedly. Hold {block} to guard attacks from the front.",
-		"Press {melee} during an attack to queue the next strike. Press {dash} just before it recharges to queue it.",
+		"Press {melee} again to chain the next strike.",
 	],
 }
 

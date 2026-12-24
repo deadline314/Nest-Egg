@@ -34,6 +34,7 @@ func _run_all() -> void:
 	await _test_long_text()
 	await _test_framing_bounds()
 	await _test_far_prompt_rests()
+	await _test_shown_once()
 
 
 ## 離玩家很遠的提示不每格算，走近時照樣立刻展開（NE-581）。
@@ -79,6 +80,38 @@ func _test_hint_sign() -> void:
 	check(sign._prompt.offset.y <= -60.0, "the text of a hint sits above a standing person")
 	sign.queue_free()
 	await frames(1)
+
+
+## 物件的提示每位玩家只看一次（NE-625）：讀完就記住；自己先做到了也算會了；沒填 once 的每次都出現。
+func _test_shown_once() -> void:
+	var stage := Node2D.new()
+	runner.add_child(stage)
+	Settings.set_hud_density(HudRules.MINIMAL)
+	var words := "測試用的提示。"
+	HudRules.forget_taught(WorldPrompt.teach_id(words))
+	var prompt := _spawn_prompt(stage, 0.0, words)
+	prompt.once = words
+	await frames(2)
+	for i in 30:
+		prompt._process(1.0 / 60.0)
+	check(prompt.display_alpha() >= 0.99 and not HudRules.taught(WorldPrompt.teach_id(words)), "the first time the hint is shown, a glance does not count")
+	prompt._process(HudRules.timing("board_taught_seconds"))
+	check(HudRules.taught(WorldPrompt.teach_id(words)) and prompt.display_alpha() > 0.0, "reading it to the end is remembered without cutting it off")
+	prompt.reach_check = func() -> bool: return false
+	prompt._process(1.0)
+	prompt.reach_check = func() -> bool: return true
+	prompt._process(1.0)
+	check(prompt.display_alpha() <= 0.0 and not prompt.layout_requested(), "the second visit shows nothing")
+	prompt.once = ""
+	prompt._process(1.0)
+	check(prompt.layout_requested(), "a hint without the mark is offered every time")
+	HudRules.forget_taught(WorldPrompt.teach_id(words))
+	prompt.once = words
+	prompt.enabled = false
+	check(HudRules.taught(WorldPrompt.teach_id(words)), "using the object before reading counts as knowing it")
+	HudRules.forget_taught(WorldPrompt.teach_id(words))
+	stage.queue_free()
+	await frames(2)
 
 
 ## 互動點的反光落在它說的那件擺設上（NE-622）。

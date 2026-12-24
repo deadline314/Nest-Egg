@@ -6,10 +6,7 @@
 script = ExtResource("1_spot")
 id = &"hiding_spot"
 display_name = "門簾凹室"
-hint = "蹲在門簾後面，沒發現妳的敵人就看不到妳。"
-localized_hints = Dictionary[String, String]({
-"en": "Crouch behind the strip curtain. Enemies who haven't spotted you can't see you.",
-"ja": "カーテンの裏でしゃがめば、まだ気づいていない敵からは見えません。"
-})
+hint = "蹲在門簾後面可以躲。"
+localized_hints = Dictionary[String, String]({"en": "Crouch behind the curtain to hide.", "ja": "カーテンの裏でしゃがめば隠れられる。"})
 width_tiles = 3
 height_tiles = 3

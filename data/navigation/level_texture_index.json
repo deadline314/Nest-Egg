@@ -1645,7 +1645,7 @@
 		},
 		"res://data/levels/ch2_harbor_street.tres": {
 			"layout": "res://data/levels/ch2_harbor_street_map.json",
-			"level_sha256": "1534c21541f06a8b37ff8529322f80f0aaf28430c5c3285c6b0e8445a1c1e53c",
+			"level_sha256": "480f3259cd81e012e85438f556485c4321235bdf9e60b629e4c8041587602350",
 			"layout_sha256": "84d6c4566232c9c18909cd53c61ca87c6396dc7f7f5a8e081ce7ff6a4600cdac",
 			"paths": {
 				"res://art/environment/scene_props/harbor_street/harbor_street__umbrella_vending.png": true,
@@ -2205,7 +2205,7 @@
 		},
 		"res://data/levels/ch2_market.tres": {
 			"layout": "res://data/levels/ch2_market_map.json",
-			"level_sha256": "ef47c2a8b7fe245bf3a5c355b2d3973069d3233c9d881e0cd7f7e37f58648869",
+			"level_sha256": "ad2d393b7c650b3b8abe03624b6f0b0d0a39907b312dac3b4930d70be15c751c",
 			"layout_sha256": "c1f16608d0374111c839c0582f861784243b3a68caff4cc6cde24ce698747834",
 			"paths": {
 				"res://art/environment/scene_props/neon_market/neon_market__debt_desk.png": true,
@@ -2942,7 +2942,7 @@
 		},
 		"res://data/levels/ch3_mezzanine.tres": {
 			"layout": "res://data/levels/ch3_mezzanine_map.json",
-			"level_sha256": "fec615e31a930bc285934fd0421f58e08ed48a74e83efbedc6a045cae72f5072",
+			"level_sha256": "b9019ff11cbe1627fdc6805f10064835a806da0724e3cd526250c00e89255c92",
 			"layout_sha256": "89a9520209e335c45cb4cdced4136d6e629657288f05d2ef3c7effc1a5a3b928",
 			"paths": {
 				"res://art/environment/scene_props/mezzanine/mezzanine__pipe_manifold.png": true,
@@ -3266,7 +3266,7 @@
 		},
 		"res://data/levels/ch3_plaza.tres": {
 			"layout": "res://data/levels/ch3_plaza_map.json",
-			"level_sha256": "7ef3d1d67ec77896a2b12eb158f483cc62514b70adbaf5f1d5589535045fabb8",
+			"level_sha256": "f78f59bfef212ab83b28ab481217ca329386c6ef40e0346dcd4b75cfd0595c57",
 			"layout_sha256": "680aacf3031f7bfb54007eeb6ef62353044245fe772f40aee041f50bf100535b",
 			"paths": {
 				"res://art/environment/scene_props/harbor_plaza/harbor_plaza__loudspeaker_pole.png": true,
