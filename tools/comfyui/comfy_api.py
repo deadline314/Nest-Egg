@@ -43,10 +43,14 @@ def _get(path, timeout=30):
 
 
 def upload(path):
-    """Upload a local image to the ComfyUI input folder; returns the stored name."""
+    """Upload a local image to the ComfyUI input folder; returns the stored name.
+
+    The name carries the content: every character has a base_grey.png, and several sessions queue on one server, so a plain name
+    could be replaced by another character's picture before the job ran."""
     import requests
-    with open(path, "rb") as f:
-        r = requests.post(HOST + "/upload/image", files={"image": (Path(path).name, f, "image/png")}, data={"overwrite": "true"}, timeout=60)
+    data = Path(path).read_bytes()
+    name = f"{hashlib.sha256(data).hexdigest()[:16]}_{Path(path).name}"
+    r = requests.post(HOST + "/upload/image", files={"image": (name, data, "image/png")}, data={"overwrite": "true"}, timeout=60)
     r.raise_for_status()
     return r.json()["name"]
 

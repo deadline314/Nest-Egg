@@ -2,9 +2,10 @@
 import hashlib
 import json
 from pathlib import Path
+import sys
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from PIL import Image
 import comfy_api
@@ -147,6 +148,21 @@ class CacheOptionsTest(unittest.TestCase):
         self.assertNotEqual(new_key, old_key)
         comfy_api.qwen("edit", seed=9, images=[reference], prefix="old")
         self.assertEqual(len(self.graphs), 1)
+
+    def test_two_pictures_with_the_same_file_name_do_not_overwrite_each_other_on_the_server(self):
+        sent = []
+
+        def post(_url, files, **_options):
+            sent.append(files["image"][0])
+            return Mock(json=lambda: {"name": sent[-1]})
+
+        for who in ("one", "two"):
+            (self.out / who).mkdir()
+            (self.out / who / "base_grey.png").write_bytes(who.encode())
+        with patch.dict(sys.modules, {"requests": Mock(post=post)}):
+            stored = [comfy_api.upload(self.out / who / "base_grey.png") for who in ("one", "two", "one")]
+        self.assertNotEqual(stored[0], stored[1])
+        self.assertEqual(stored[0], stored[2])
 
     def test_bad_option_is_rejected_before_network_or_model_load(self):
         for options in ({"cache_device": "ram"}, {"cache_dtype": "fp8"}):
