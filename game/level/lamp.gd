@@ -110,6 +110,8 @@ var by_day := false:
 			_power_threshold = 0.1
 ## 緊急照明（NE-563）：電池式，所在位置有電時不亮、斷電才亮，不跟著光影設定的燈光比例走。
 var emergency := false
+## 演出時被人切掉電；設回 false 就亮回來。
+var cut := false
 ## 這盞燈投不投牆上的影子（WallShadows）；地圖的 lamp_fixtures 可以逐盞關掉。
 var wall_shadow := true
 var _gate := 1.0
@@ -424,6 +426,18 @@ static func nearest(point: Vector2, reach: float) -> Lamp:
 	return best
 
 
+## 從 low 到 high 之間還亮著、離 x 最遠的那一盞切掉；沒有就回傳 null。
+static func cut_farthest(x: float, low: float, high: float) -> Lamp:
+	var far: Lamp = null
+	for lamp in _all:
+		if is_instance_valid(lamp) and not lamp.dead and not lamp.shot_out and not lamp.cut and lamp._gate > 0.0 and lamp.global_position.x >= low and lamp.global_position.x <= high \
+				and (far == null or absf(lamp.global_position.x - x) > absf(far.global_position.x - x)):
+			far = lamp
+	if far != null:
+		far.cut = true
+	return far
+
+
 ## 擺設上的燈被打壞：那一帶和射暗的場景燈一樣算暗處。
 static func add_dark(source: Node2D, at: Vector2, reach: float) -> void:
 	_dark_spots[source] = Vector3(at.x, at.y, reach)
@@ -461,6 +475,8 @@ func _process(delta: float) -> void:
 	if emergency:
 		gate = 0.0 if PowerGrid.is_powered(self) else 1.0
 	if lit_flag != &"" and not GameState.has_flag(lit_flag):
+		gate = 0.0
+	if cut:
 		gate = 0.0
 	if not is_equal_approx(gate, _gate):
 		_gate = gate

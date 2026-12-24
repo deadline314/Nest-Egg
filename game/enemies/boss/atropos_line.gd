@@ -10,6 +10,8 @@ const HEIGHTS := {Shape.HIGH: [36.0], Shape.LOW: [9.0], Shape.BOTH: [36.0, 9.0]}
 ## 會打到的高度（從哪裡到哪裡，離地）：高的蹲下去從底下過，低的跳過去，兩條一起只能衝過去。
 const REACH := {Shape.HIGH: Vector2(32.0, 120.0), Shape.LOW: Vector2(0.0, 30.0), Shape.BOTH: Vector2(0.0, 120.0)}
 const WIDTH := 24.0
+## 演出時那道光滑完整條線要多久。
+const SWEEP_TIME := 0.75
 
 var shape := Shape.HIGH
 var nail: AtroposNail
@@ -23,6 +25,8 @@ var _points := PackedVector2Array()
 var _ghost := PackedVector2Array()
 var _shine := PackedColorArray()
 var _dim := PackedColorArray()
+## 換階段的演出：一道光從她手上滑到另一頭（0～1）；負的＝平常的反光。
+var _sweep := -1.0
 
 
 func _init() -> void:
@@ -60,8 +64,15 @@ func follow(from: Vector2, charge: float) -> void:
 	_charge = charge
 
 
+## 一片黑裡只有一道光順著線滑過去，看得出線有多高。
+func show_sweep() -> void:
+	_sweep = 0.0
+	_pluck = 1.0
+
+
 func stow() -> void:
 	active = false
+	_sweep = -1.0
 	nail.stow()
 	queue_redraw()
 
@@ -77,6 +88,8 @@ func _physics_process(delta: float) -> void:
 		return
 	_anim += delta
 	_pluck = move_toward(_pluck, 0.25, delta * 1.6)
+	if _sweep >= 0.0:
+		_sweep = minf(1.2, _sweep + delta / SWEEP_TIME)
 	queue_redraw()
 
 
@@ -85,5 +98,14 @@ func _draw() -> void:
 		return
 	for height: float in HEIGHTS[shape]:
 		var to := nail.global_position + Vector2(0.0, -height)
+		if _sweep >= 0.0:
+			var latest: bool = height == (HEIGHTS[shape] as Array)[-1]
+			var from := Vector2(_start.x, nail.global_position.y - height)
+			AtroposFrame.paint_wire(self, from, to, 1.0, _pluck if latest else 0.25, 0.25, 0.6, _anim + height, _points, _ghost, _shine, _dim)
+			if latest and _sweep <= 1.0:
+				var bead := from.lerp(to, _sweep)
+				draw_line(from.lerp(to, maxf(0.0, _sweep - 0.12)), bead, AtroposFrame.HOT, 1.4, true)
+				draw_circle(bead, 1.6, AtroposFrame.HOT)
+			continue
 		AtroposFrame.paint_wire(self, Vector2(_start.x, nail.global_position.y - height), to, lerpf(4.0, 0.3, _charge), _pluck, 0.25 + 0.75 * _charge, 1.0,
 				_anim + height, _points, _ghost, _shine, _dim)

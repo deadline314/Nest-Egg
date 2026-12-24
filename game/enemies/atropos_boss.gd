@@ -38,6 +38,8 @@ const FLINCH_TIME := 0.55
 ## 決鬥時離她多近她會先退開。
 const DUEL_NEAR := 150.0
 const DUEL_FAR := 260.0
+## 工作廊兩端外面多遠的燈也算。
+const LAMP_MARGIN := 60.0
 
 var frame: AtroposFrame
 var line: AtroposLine
@@ -66,6 +68,10 @@ var _open := false
 var _duel_need := 3
 var _dir := 1.0
 var _dark := false
+## 停手結束、還沒演的那一段：等劇情把控制權還回來才開始。
+var _cut_due := false
+## 演出裡一盞一盞切掉的燈；打完亮回來。
+var _cut_lamps: Array[Lamp] = []
 var _bullets_pass := false
 var _ruler: Sprite2D
 var _visor: Sprite2D
@@ -233,9 +239,77 @@ func _on_arena_flag(id: StringName, value: Variant) -> void:
 			HudRules.boss_fight = true
 			_show_cells()
 			fsm.transition(&"intro")
-			_lights_out()
+			_cut_due = BossBeat.is_due(self)
+			if not _cut_due:
+				_lights_out()
 		else:
 			fsm.transition(&"dormant")
+
+
+func _intro_tick(delta: float) -> void:
+	if not _cut_due:
+		super._intro_tick(delta)
+		return
+	velocity.x = 0.0
+	_face_target()
+	if Story.is_cinematic_active() or GameplayLock.is_locked():
+		return
+	_cut_due = false
+	if not act_out_phase():
+		_lights_out()
+
+
+# ---------------------------------------------------------------------------
+# 換階段的演出（資料 phases[].beat，NE-650）
+# ---------------------------------------------------------------------------
+
+func beat_point(point_name: StringName) -> Vector2:
+	if point_name != &"line":
+		return Vector2.INF
+	return Vector2((global_position.x + _line_end()) * 0.5, _floor - 40.0)
+
+
+func _beat_cue(cue: StringName, settled: bool) -> void:
+	match cue:
+		&"lamp_out":
+			if not settled:
+				_cut_farthest_lamp()
+		&"all_dark":
+			_lights_out()
+		&"line_high":
+			if settled:
+				return
+			line.cast(AtroposLine.Shape.HIGH, hand_point(&"hand_front"), Vector2(_line_end(), _floor))
+			line.follow(hand_point(&"hand_front"), 0.0)
+			line.show_sweep()
+			Sfx.play(&"atropos_line_dark", 0.0, 0.0, 1)
+		&"line_low":
+			if settled or not line.active:
+				return
+			line.shape = AtroposLine.Shape.BOTH
+			line.show_sweep()
+			Sfx.play(&"atropos_line_release", -6.0, 0.04, 1, 0.8)
+
+
+## 拉到凜的另一邊，和決鬥時一樣。
+func _line_end() -> float:
+	var target := _target()
+	return clampf((target.global_position.x if target != null else global_position.x + facing * 160.0) + facing * 70.0, _low, _high)
+
+
+## 工作廊上還亮著、離凜最遠的那一盞。
+func _cut_farthest_lamp() -> void:
+	var target := _target()
+	var lamp := Lamp.cut_farthest(target.global_position.x if target != null else global_position.x, _low - LAMP_MARGIN, _high + LAMP_MARGIN)
+	if lamp == null:
+		return
+	_cut_lamps.append(lamp)
+	Sfx.play(&"gate_power_down", -8.0, 0.0, 1, 1.25)
+
+
+func _on_beat_ended(told: Dictionary) -> void:
+	line.stow()
+	super._on_beat_ended(told)
 
 
 ## 剩下的貨一次清光，工作廊的燈全滅，只剩線上的反光。
@@ -257,6 +331,10 @@ func _lights_back() -> void:
 	if _dark:
 		_dark = false
 		EventBus.lighting_override_cleared.emit(DARK, 1.6)
+	for lamp in _cut_lamps:
+		if is_instance_valid(lamp):
+			lamp.cut = false
+	_cut_lamps.clear()
 
 
 func _exit_tree() -> void:
