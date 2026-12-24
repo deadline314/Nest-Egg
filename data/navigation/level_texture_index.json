@@ -3088,8 +3088,8 @@
 		},
 		"res://data/levels/ch3_pawnshop.tres": {
 			"layout": "res://data/levels/ch3_pawnshop_map.json",
-			"level_sha256": "3a30a9ff57a31fd71fcdbd6dbeb4687bc4cf8ef341c026372938b0e95f55eb52",
-			"layout_sha256": "1cab1fda489a710671f466acb80b91abbfe6af170f54d8287a324bf1f4d4edfc",
+			"level_sha256": "4a6a8e859f9bf2787a34cc3bb133102506c256e73581e384e50799c6002a97f6",
+			"layout_sha256": "e0332795dc2e0b203798abe59e8b51a82b1be77d387b156b0487ac6899d845b0",
 			"paths": {
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_wall.png": true,
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_wall_n.png": false,
@@ -4451,8 +4451,8 @@
 		},
 		"res://data/levels/ch4_pawnshop.tres": {
 			"layout": "res://data/levels/ch4_pawnshop_map.json",
-			"level_sha256": "21d9e24c7ba8f356ecb39ed48fcdf09194c1a5fec1a8503c132cc9e21cc84fe4",
-			"layout_sha256": "25bf9057fb5384e44e8a3f4baec1778731f3252b690aa0e75a5b775c48dbca3a",
+			"level_sha256": "38b9a8ea86457430c15c4476f7555041a212daef051fc71c81f6db9d0dfaccc9",
+			"layout_sha256": "5e8afb8350c5c9d65823c2667c2ba36aa1ad5353c26fda02623ed540a908c6c2",
 			"paths": {
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_wall.png": true,
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_wall_n.png": false,
@@ -5287,7 +5287,7 @@
 		},
 		"res://data/levels/ch5_pawnshop.tres": {
 			"layout": "res://data/levels/ch5_pawnshop_map.json",
-			"level_sha256": "f79e56dd15d03be66432d5ad1748190e0660f0a9228ded31b2bb30151b41921b",
+			"level_sha256": "f933411d7235173fcae1507a8d0cb4939edf500dd0096adfbc0faa3c082eeade",
 			"layout_sha256": "93582b89467a7652d2d28c560d5394916032521e66b5a6bef5e0f0b434786221",
 			"paths": {
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_wall.png": true,

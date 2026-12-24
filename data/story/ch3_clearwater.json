@@ -9474,14 +9474,16 @@
        },
        {
         "not": {
-         "flag": "ch3_clinic_access",
-         "equals": true
-        }
-       },
-       {
-        "not": {
-         "flag": "ch3_meal_started",
-         "equals": true
+         "all": [
+          {
+           "flag": "ch3_clinic_access",
+           "equals": true
+          },
+          {
+           "flag": "ch3_meal_started",
+           "equals": true
+          }
+         ]
         }
        }
       ]
@@ -9570,26 +9572,24 @@
        },
        {
         "not": {
-         "flag": "ch3_public_report_taken",
-         "equals": true
-        }
-       },
-       {
-        "not": {
-         "flag": "ch3_nursing_roster_taken",
-         "equals": true
-        }
-       },
-       {
-        "not": {
-         "flag": "ch3_followup_register_taken",
-         "equals": true
-        }
-       },
-       {
-        "not": {
-         "flag": "ch3_report_reconciled",
-         "equals": true
+         "all": [
+          {
+           "flag": "ch3_public_report_taken",
+           "equals": true
+          },
+          {
+           "flag": "ch3_nursing_roster_taken",
+           "equals": true
+          },
+          {
+           "flag": "ch3_followup_register_taken",
+           "equals": true
+          },
+          {
+           "flag": "ch3_report_reconciled",
+           "equals": true
+          }
+         ]
         }
        }
       ]
@@ -9831,20 +9831,20 @@
        },
        {
         "not": {
-         "flag": "ch3_janus_aftercare_done",
-         "equals": true
-        }
-       },
-       {
-        "not": {
-         "flag": "ch3_care_passage_open",
-         "equals": true
-        }
-       },
-       {
-        "not": {
-         "flag": "m3_available",
-         "equals": true
+         "all": [
+          {
+           "flag": "ch3_janus_aftercare_done",
+           "equals": true
+          },
+          {
+           "flag": "ch3_care_passage_open",
+           "equals": true
+          },
+          {
+           "flag": "m3_available",
+           "equals": true
+          }
+         ]
         }
        }
       ]
@@ -10147,14 +10147,16 @@
        },
        {
         "not": {
-         "flag": "ch3_petition_receipt_taken",
-         "equals": true
-        }
-       },
-       {
-        "not": {
-         "flag": "ch3_k_at_office_seen",
-         "equals": true
+         "all": [
+          {
+           "flag": "ch3_petition_receipt_taken",
+           "equals": true
+          },
+          {
+           "flag": "ch3_k_at_office_seen",
+           "equals": true
+          }
+         ]
         }
        }
       ]

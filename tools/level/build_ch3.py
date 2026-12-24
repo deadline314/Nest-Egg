@@ -234,6 +234,7 @@ def build_pawnshop():
     a.stand(40, 'P')
     a.stand(43, 'K')
     a.stand(50, 'ⓞ')
+    a.stand(56, 'V')   # 櫃台照常買補給、典當、改裝：第三章拿到的雷射只有這裡和下一章能改
     a.stand(66, 'Ⓡ')
     a.stand(74, 'F')
     a.stand(90, '㊍')   # 餐桌上那盤「今天的」飯菜（擺設在 pawnshop_shell 第 91 欄）

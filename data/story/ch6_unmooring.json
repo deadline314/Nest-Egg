@@ -458,9 +458,9 @@
      "title": "到市集外街，跟著路標走。",
      "complete_flag": "ch6_ali_rain_arrival_resolved",
      "location": {
-      "level": "res://data/levels/ch6_rain_chase_alley.tres",
+      "level": "res://data/levels/ch6_ali_homefront.tres",
       "cell": [
-       12,
+       17,
        19
       ]
      },
@@ -10905,14 +10905,16 @@
        },
        {
         "not": {
-         "flag": "ch6_broadcast_complete",
-         "equals": true
-        }
-       },
-       {
-        "not": {
-         "flag": "ch6_broadcast_settled",
-         "equals": true
+         "all": [
+          {
+           "flag": "ch6_broadcast_complete",
+           "equals": true
+          },
+          {
+           "flag": "ch6_broadcast_settled",
+           "equals": true
+          }
+         ]
         }
        }
       ]
@@ -11619,14 +11621,16 @@
        },
        {
         "not": {
-         "flag": "ch6_ali_rain_arrived_on_time",
-         "equals": true
-        }
-       },
-       {
-        "not": {
-         "flag": "ch6_ali_rain_arrival_resolved",
-         "equals": true
+         "all": [
+          {
+           "flag": "ch6_ali_rain_arrived_on_time",
+           "equals": true
+          },
+          {
+           "flag": "ch6_ali_rain_arrival_resolved",
+           "equals": true
+          }
+         ]
         }
        }
       ]
@@ -11751,20 +11755,20 @@
        },
        {
         "not": {
-         "flag": "ch6_thorn_present",
-         "equals": true
-        }
-       },
-       {
-        "not": {
-         "flag": "ch6_roof_ladder_open",
-         "equals": true
-        }
-       },
-       {
-        "not": {
-         "flag": "ch6_roof_resolved",
-         "equals": true
+         "all": [
+          {
+           "flag": "ch6_thorn_present",
+           "equals": true
+          },
+          {
+           "flag": "ch6_roof_ladder_open",
+           "equals": true
+          },
+          {
+           "flag": "ch6_roof_resolved",
+           "equals": true
+          }
+         ]
         }
        }
       ]
@@ -11790,26 +11794,24 @@
        },
        {
         "not": {
-         "flag": "ch6_thorn_present",
-         "equals": true
-        }
-       },
-       {
-        "not": {
-         "flag": "ch6_mother_read",
-         "equals": true
-        }
-       },
-       {
-        "not": {
-         "flag": "ch6_roof_ladder_open",
-         "equals": true
-        }
-       },
-       {
-        "not": {
-         "flag": "ch6_roof_resolved",
-         "equals": true
+         "all": [
+          {
+           "flag": "ch6_thorn_present",
+           "equals": true
+          },
+          {
+           "flag": "ch6_mother_read",
+           "equals": true
+          },
+          {
+           "flag": "ch6_roof_ladder_open",
+           "equals": true
+          },
+          {
+           "flag": "ch6_roof_resolved",
+           "equals": true
+          }
+         ]
         }
        }
       ]
@@ -11835,26 +11837,24 @@
        },
        {
         "not": {
-         "flag": "ch6_thorn_present",
-         "equals": true
-        }
-       },
-       {
-        "not": {
-         "flag": "ch6_mother_read",
-         "equals": true
-        }
-       },
-       {
-        "not": {
-         "flag": "ch6_roof_ladder_open",
-         "equals": true
-        }
-       },
-       {
-        "not": {
-         "flag": "ch6_roof_resolved",
-         "equals": true
+         "all": [
+          {
+           "flag": "ch6_thorn_present",
+           "equals": true
+          },
+          {
+           "flag": "ch6_mother_read",
+           "equals": true
+          },
+          {
+           "flag": "ch6_roof_ladder_open",
+           "equals": true
+          },
+          {
+           "flag": "ch6_roof_resolved",
+           "equals": true
+          }
+         ]
         }
        }
       ]
@@ -12221,69 +12221,29 @@
    "routes": [
     {
      "when": {
-      "all": [
-       {
-        "flag": "ch6_notebook_half_written",
-        "equals": true
-       },
-       {
-        "not": {
-         "flag": "ch5_carrot_note_read",
-         "equals": true
-        }
-       }
-      ]
+      "flag": "ch6_notebook_half_written",
+      "equals": true
      },
      "target": "ch6_t_old_k_notebook_0"
     },
     {
      "when": {
-      "all": [
-       {
-        "flag": "ch6_notebook_once_more",
-        "equals": true
-       },
-       {
-        "not": {
-         "flag": "ch5_carrot_note_read",
-         "equals": true
-        }
-       }
-      ]
+      "flag": "ch6_notebook_once_more",
+      "equals": true
      },
      "target": "ch6_t_old_k_notebook_1"
     },
     {
      "when": {
-      "all": [
-       {
-        "flag": "ch6_notebook_second_try",
-        "equals": true
-       },
-       {
-        "not": {
-         "flag": "ch5_carrot_note_read",
-         "equals": true
-        }
-       }
-      ]
+      "flag": "ch6_notebook_second_try",
+      "equals": true
      },
      "target": "ch6_t_old_k_notebook_2"
     },
     {
      "when": {
-      "all": [
-       {
-        "flag": "ch6_notebook_full_page",
-        "equals": true
-       },
-       {
-        "not": {
-         "flag": "ch5_carrot_note_read",
-         "equals": true
-        }
-       }
-      ]
+      "flag": "ch6_notebook_full_page",
+      "equals": true
      },
      "target": "ch6_t_old_k_notebook_3"
     }

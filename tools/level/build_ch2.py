@@ -38,6 +38,8 @@ NPC_CHARS = {
 }
 # 人物可交談；調查目標可選擇有固定骨架的外觀。既有配角的外觀缺口列在 NE-267。
 P, O = 0, 1
+# 錢付了、收據拿了，後面的話卻沒聽完 (舊版按 Esc 會整串略過)：從阿梨的邀請接下去，不再問一次要不要付。
+PAID_NOT_CLOSED = ('ch2_t_s06_invite', 0, 0, {'requires_flag': 'ch2_evidence_receipt', 'unless_flag': 'ch2_market_contact_done'})
 NPCS = {
     'ch2_old_k': dict(name='老K', speaker='old_k', rig='old_k', loop='wipe_hands', facing=1, prompt='{interact} 和老K說話',
                       talks=[('ch2_dispatch_old_k', 0)]),
@@ -47,9 +49,9 @@ NPCS = {
     'ch2_patroller': dict(name='巡帳員', speaker='patroller', rig='ch2_patroller', loop='glance', facing=-1, prompt='{interact} 拿查核證給巡帳員看',
                           talks=[('ch2_dispatch_patroller', 0)]),
     'ch2_vig': dict(name='利息', speaker='vig', rig='vig', loop='tablet', facing=-1, prompt='{interact} 和利息說話',
-                    talks=[('ch2_dispatch_vig', 0)]),
+                    talks=[('ch2_dispatch_vig', 0), PAID_NOT_CLOSED]),
     'ch2_ali_market': dict(name='阿梨', speaker='ali', rig='ali', loop='read_note', facing=1, prompt='{interact} 和阿梨說話',
-                           talks=[('ch2_dispatch_ali_market', 0)], spawn_unless_flag='ch2_audit_submitted'),
+                           talks=[('ch2_dispatch_ali_market', 0), PAID_NOT_CLOSED], spawn_unless_flag='ch2_audit_submitted'),
     'ch2_rent_window': dict(name='租攤窗口', speaker='window_clerk', kind=O, prompt='{interact} 到租攤窗口查合約', talks=[('ch2_dispatch_rent_window', 0)]),
     'ch2_banyan': dict(name='榕伯', speaker='banyan', rig='banyan', loop='stir', facing=1, pause_work_near_player=True, prompt='{interact} 和榕伯說話',
                        talks=[('ch2_dispatch_banyan', 0)]),

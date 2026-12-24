@@ -252,6 +252,8 @@ func _run() -> void:
 	_check(GameState.has_flag(&"ch1_handoff_done") and StoryItems.holds(&"ch1_delivery_receipt") and StoryItems.holds(&"ch1_market_summary"), "receipt and summary are kept and the lounge door opens")
 	# 復原館：點餐 → 名字 → 下班前的話。
 	await _enter("lounge")
+	await _talk(&"ch1_ali_lounge", ["return"])
+	_check(not GameState.has_flag(&"ch1_ali_reception_selected"), "she may leave without ordering")
 	await _talk(&"ch1_ali_lounge", ["order"])
 	_check(GameState.has_flag(&"ch1_met_ali") and Story.outcomes.account_state(&"ch1_lounge") == "open200" and StoryItems.holds(&"ch1_lounge_bill"), "ordering opens the 200 bill and gives the itemised receipt")
 	await _talk(&"ch1_ali_lounge", ["evening"])

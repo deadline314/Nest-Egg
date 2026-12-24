@@ -337,6 +337,9 @@ func _build_quests() -> void:
 	if quests.is_empty():
 		var empty_text := _text(["還沒有完成的任務。", "まだ終わったクエストはありません。", "You haven't finished any quests yet."]) if _completed \
 			else _text(["現在沒有任務。", "今はクエストがありません。", "You don't have any quests right now."])
+		var onward := {} if _completed or _kind == "side" else state.target(catalog, chapter, GameState.world_flags, maps)
+		if not onward.is_empty():
+			empty_text = "◎ " + QuestCatalog.display_text(onward, "title")
 		_wrapped(_list, empty_text, UiStyle.color(&"muted"))
 		_wrapped(_details, _text(["看這一區的地圖。", "このエリアの地図を見ます。", "See the map of this area."]))
 		_status.text = ""
@@ -715,7 +718,7 @@ func _build_map(map_zoom: float, pan_center: Vector2) -> void:
 	var backup_area := GameState.checkpoint_level_path if not GameState.checkpoint_level_path.is_empty() else player_path
 	if GameState.has_checkpoint and backup_area == _map_path:
 		_canvas.latest_checkpoint_position = GameState.checkpoint_position
-	var quest := catalog.find(_selected) if not _selected.is_empty() else state.target(catalog, chapter, GameState.world_flags)
+	var quest := catalog.find(_selected) if not _selected.is_empty() else state.target(catalog, chapter, GameState.world_flags, maps)
 	var step := QuestCatalog.current_step(quest, GameState.world_flags)
 	if step.is_empty() and not quest.is_empty():
 		step = quest["steps"].back()
@@ -920,7 +923,7 @@ func _show_area_info(level_path: String) -> void:
 		lines.append(_text(["▲ 你在這裡", "▲ 今いる所", "▲ You are here"]))
 	elif not visited:
 		lines.append(_text(["還沒去過", "まだ行っていない", "Not visited"]))
-	var quest := state.target(catalog, chapter, GameState.world_flags)
+	var quest := state.target(catalog, chapter, GameState.world_flags, maps)
 	var step := QuestCatalog.current_step(quest, GameState.world_flags)
 	if not step.is_empty() and str(step.get("location", {}).get("level", "")) == level_path:
 		lines.append("◎ " + QuestCatalog.display_text(quest, "title"))

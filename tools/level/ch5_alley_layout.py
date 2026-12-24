@@ -1,5 +1,6 @@
 """Build the rain alley and a returnable landing beyond the voice lock."""
 
+from ch5_revival_route import LOCKED as SHOP_LOCKED, SHOP_SEARCHED
 from ch6_pawnshop_night import night_door
 
 GROUND = 20
@@ -11,7 +12,7 @@ STREET_EXIT_X = 40
 PORCH_GATE = "⟲"
 STREET_GATE = "⇲"
 PORTALS = {
-    PORCH_GATE: ("pawnshop_back", "back_alley", "alley_pawnshop", "去當舖後巷", "", ""),
+    PORCH_GATE: ("pawnshop_back", "back_alley", "alley_pawnshop", "去當舖後巷", SHOP_SEARCHED, SHOP_LOCKED),   # 和前門同一個條件，不能繞過店裡的線索
     STREET_GATE: ("street_back", "back_alley", "alley_street", "轉進當舖後巷", "", ""),
     "⇵": ("alley_pawnshop", "pawnshop", "pawnshop_back", "回當舖", "", ""),
     "⇄": ("alley_street", "harbor_street", "street_back", "回港區街道", "", ""),

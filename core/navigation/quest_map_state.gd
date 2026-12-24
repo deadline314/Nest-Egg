@@ -74,14 +74,15 @@ func pin(id: String, catalog: QuestCatalog) -> void:
 	_touch()
 
 
-func target(catalog: QuestCatalog, chapter: String, flags: Dictionary) -> Dictionary:
+## 有給 maps 時，這一章沒有主線可做就改指往下一段主線的門 (ChapterExitGoal)。
+func target(catalog: QuestCatalog, chapter: String, flags: Dictionary, maps: QuestMapIndex = null) -> Dictionary:
 	var pinned := catalog.find(pinned_id)
 	if not pinned.is_empty() and pinned["chapter"] == chapter and QuestCatalog.all_flags(pinned.get("visible_flags", []), flags) and QuestCatalog.status(pinned, flags) != "completed":
 		return pinned
 	for quest in catalog.list_for(chapter, "main", false, flags):
 		if QuestCatalog.status(quest, flags) == "active":
 			return quest
-	return {}
+	return ChapterExitGoal.find(maps, chapter, flags) if maps != null else {}
 
 
 func reveal(path: String, cells: Array[Vector2i]) -> void:

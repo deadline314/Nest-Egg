@@ -6811,14 +6811,16 @@
        },
        {
         "not": {
-         "flag": "ch4_terminal_revival_denied",
-         "equals": true
-        }
-       },
-       {
-        "not": {
-         "flag": "ch4_egret_departed",
-         "equals": true
+         "all": [
+          {
+           "flag": "ch4_terminal_revival_denied",
+           "equals": true
+          },
+          {
+           "flag": "ch4_egret_departed",
+           "equals": true
+          }
+         ]
         }
        }
       ]
@@ -6967,12 +6969,7 @@
    "mode": "dispatch",
    "routes": [
     {
-     "when": {
-      "not": {
-       "flag": "ch4_ward_scarf_seen",
-       "equals": true
-      }
-     },
+     "when": {},
      "target": "ch4_b_ward_scarf"
     }
    ]

@@ -229,7 +229,7 @@ func _refresh_target() -> void:
 	# Restores may replace the flag table without notifying each individual key.
 	if _route_valid and GameState.world_flags != _route_flags:
 		_route_valid = false
-	_target = state.target(catalog, String(level.data.chapter), GameState.world_flags)
+	_target = state.target(catalog, String(level.data.chapter), GameState.world_flags, maps)
 	var step := QuestCatalog.current_step(_target, GameState.world_flags)
 	var quest_id := str(_target.get("id", ""))
 	var pinned := not quest_id.is_empty() and quest_id == state.pinned_id

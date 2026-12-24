@@ -42,4 +42,4 @@ def add_ward_letter(source, dispatch, consent: str, collected: str):
     source.add(WARD_SCARF, "15", (
         ("rin", "圍巾上面沒有名字，只有寫床號。"),
         ("rin", "……摸起來還溫溫的，剛剛應該有人拿過。"),
-    ), mode="animated", completion=(set_flag(SCARF_SEEN),))
+    ), mode="animated", completion=(set_flag(SCARF_SEEN),), repeats=True)

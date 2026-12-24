@@ -160,6 +160,17 @@ def _presentation_targets(spec: ChapterSpec) -> set[str]:
     return targets
 
 
+def _not_done(scene: dict) -> list[dict]:
+    """這一段還有沒寫下的結果才從入口播；全部寫過就是做完了，不重播。
+
+    要「全部」都寫過才算：其中一個可能是別的段落先寫的 (第三章先看了公開報表，芷姐的午飯照樣要交得出去)。
+    """
+    flags = [{"flag": op["id"], "equals": True} for op in scene.get("results", []) if op["kind"] == "flag" and op["value"] is True]
+    if not flags:
+        return []
+    return [{"not": flags[0] if len(flags) == 1 else {"all": flags}}]
+
+
 def _dispatchers(spec: ChapterSpec, scenes: dict) -> dict:
     out = {}
     for binding, phases in spec.dispatch.items():
@@ -168,9 +179,7 @@ def _dispatchers(spec: ChapterSpec, scenes: dict) -> dict:
             if name not in scenes:
                 raise CompileError(f"分派 {binding}：段落不存在 {name}")
             when = copy.deepcopy(scenes[name].get("when", {}))
-            done = [{"not": {"flag": op["id"], "equals": True}} for op in scenes[name].get("results", [])
-                    if op["kind"] == "flag" and op["value"] is True]
-            clauses = ([when] if when else []) + done
+            clauses = ([when] if when else []) + ([] if spec.source.segments[name].repeats else _not_done(scenes[name]))
             routes.append({"when": clauses[0] if len(clauses) == 1 else ({"all": clauses} if clauses else {}), "target": name})
         out[f"{spec.prefix}_dispatch_{binding}"] = {"mode": "dispatch", "routes": routes}
     return out

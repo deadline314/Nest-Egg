@@ -207,7 +207,8 @@ def _configure():
     kit.RES["Ƶ"] = "res://data/props/ch4_sweep_sample.tres"
     # 玩法線的機關（字元在每一章同義）。
     kit.RES.update({"Ω": "res://data/props/conveyor.tres", "φ": "res://data/props/live_cable.tres", "¡": "res://data/props/suspended_crate_low.tres",
-                    "X": "res://data/props/ch1_secret_wall.tres", "q": "res://data/props/credits_large.tres"})
+                    "X": "res://data/props/ch1_secret_wall.tres", "q": "res://data/props/credits_large.tres",
+                    "V": "res://data/shops/ch1_pawn.tres"})
     kit.NPCS["ch4_egret"].update(spawn_unless_flag="ch4_egret_departed")
     kit.NPCS["ch4_shift_nurse"].update(rig="nurse")   # 講者是 shift_nurse，外觀用護理員的骨架
     kit.NPCS["ch4_loading_hand"].update(rig="night_worker")
@@ -244,6 +245,7 @@ def _pawnshop():
     kit.dress_pawnshop_lot(area, "clinic__fern_pot", "harbor_street__umbrella_stand",
                            "harbor_street__steam_manhole", "anchor_phone_booth__trash_bags")
     area.stand(41, "P")
+    area.stand(56, "V")   # 櫃台照常買補給、典當、改裝：第四章拿到的磁軌槍只有這裡能改
     area.stand(74, "Ⅰ")
     area.stand(79, "⟹")
     # 老K的便條：和過場（CH4-1）特寫的是同一張紙（NE-575）

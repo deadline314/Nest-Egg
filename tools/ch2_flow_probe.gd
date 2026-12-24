@@ -118,8 +118,8 @@ func _play_chapter() -> void:
 	# 跟著收帳人走的那一圈由 CollectorRoundSuite 驗，這裡直接給走完的結果。
 	GameState.set_flag(&"ch2_round_done")
 	await _talk(&"ch2_collection_book")
-	while not GameState.has_flag(&"ch2_market_reconciled") and Story.is_cinematic_active():
-		await get_tree().process_frame
+	# 拿到簿子以後，鷺和燈在下一刻接話 (CollectorRound._hand_over)：等到講完再走。
+	await _drive([], func() -> bool: return GameState.has_flag(&"ch2_market_reconciled") and not Story.is_cinematic_active())
 	_check(GameState.has_flag(&"ch2_sc1_open") and StoryItems.holds(&"ch2_evidence_collection"), "the shortcut opens and today's book is in hand")
 	# H13 前室與帳房：登場、頭目戰的選擇（頭目戰呼叫）、制伏結果（頭目戰交出的旗標）。
 	await _enter("ledger_front")

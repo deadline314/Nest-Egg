@@ -72,7 +72,8 @@ def add_rain_route(source, dispatch):
         "ch6_ali_rain_route", "main", "沿雨巷找阿梨",
         "阿梨的電話接過來了。從前庭去市集外街，沿路找她家的門牌。",
         "", ARRIVED,
-        (QuestStep("到市集外街，跟著路標走。", ARRIVED, START),),
+        # 標記放在門廊，不放在巷口的路標：走過路標以後，方向才不會反過來指回巷口。
+        (QuestStep("到市集外街，跟著路標走。", ARRIVED, PORCH),),
         visible_flags=(RELAYED,), requires_flags=(DECIDED,),
         blocked_reason="控制室的電話還沒轉過來。", suggestion="回控制台，決定電話要不要轉過去。",
         completion_requires_steps=True,

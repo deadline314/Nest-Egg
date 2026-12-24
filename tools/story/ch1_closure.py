@@ -144,6 +144,7 @@ class Segment:
     title: str = ""                   # 圖鑑回看時的名稱；空白＝圖鑑不列
     reference_items: tuple[str, ...] = ()
     cancel_choice_on_back: bool = False
+    repeats: bool = False             # 牆上的紙、桌上的本子：看過還能再看 (結果旗標只是記住「看過」)
     budget: float = 0.0               # 預估秒數上限（CutsceneChecker.estimate_seconds）；自己帶舞台的段落才寫
 
 

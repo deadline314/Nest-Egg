@@ -1484,10 +1484,28 @@ func _queue_dynamic_scene(next: StringName, request: int, context: Dictionary) -
 	return true
 
 
-## 略過這一段只略過這一段：接著照常播 then（NE-571：跌倒可以略過，之後的對答照樣聽得到）。
+## 按 Esc 略過一段之後，接續的段落還播不播：
+## 1. 資料寫明 skip_then="play" 就播（NE-571：跌倒可以略過，之後的對答照樣聽得到）。
+## 2. 後面還有問題等玩家回答，或這一段已經扣款、寫旗標而後面還有結果沒寫完，也照播；否則主線接不回來 (第二章阿梨的四十塊)。
+## 其餘單純一串演出，按一次就整串略過；還沒寫下結果的，下次互動從頭再播。
 func _plays_next_after_skip(scene: Dictionary) -> bool:
+	if scene.get("mode") != String(MODE_ANIMATED):
+		return false
 	var config: Variant = scene.get("skip_then", false)
-	return config is String and config == SKIP_THEN_PLAY and scene.get("mode") == String(MODE_ANIMATED)
+	if config is String:
+		return config == SKIP_THEN_PLAY
+	if config is bool and config:
+		return false  # 明示的收尾由 _skip_tail_target 處理
+	var committed := not StoryOutcomes.operations(scene).is_empty()
+	var visited: Dictionary[StringName, bool] = {}
+	var next := StringName(str(scene.get("then", "")))
+	while next != &"" and not visited.has(next):
+		visited[next] = true
+		var target: Dictionary = _scenes.get(String(resolve_dispatch(next)), {})
+		if offers_choice(target) or (committed and not StoryOutcomes.operations(target).is_empty()):
+			return true
+		next = StringName(str(target.get("then", "")))
+	return false
 
 
 ## 明示略過可跨過同一門檻下、沒有獨立結果或世界動作的一段演出。
@@ -1535,12 +1553,17 @@ func _queue_chained_scene(id: StringName, request: int) -> bool:
 	var target: Dictionary = _scenes[String(next)]
 	if target.get("mode") == String(MODE_DISPATCH):
 		return _queue_dynamic_scene(next, request, _presentation_context)
-	if (_seen.has(next) and (skipped or not _can_replay_chain_middle(scene, target))) or not scene_available(next):
+	if (_seen.has(next) and (skipped or not (_can_replay_chain_middle(scene, target) or _asks_again(target)))) or not scene_available(next):
 		return false
 	_seen[next] = true
 	_cinematic_queue.push_front({"id": next, "context": _presentation_context.duplicate(true),
 			"request": request, "skip_tail": skipped})
 	return true
+
+
+## 問到一半先退出的問題：條件還成立就代表還沒有答案，再談一次要再問 (第一章阿梨的點餐選「先不點」，之後得問得到)。
+func _asks_again(target: Dictionary) -> bool:
+	return target.has("when") and offers_choice(target)
 
 
 ## 三段共用尚未完成的條件時，允許重看無結果的中段，讓舊存檔也能接到原本的收尾。

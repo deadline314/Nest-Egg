@@ -88,7 +88,7 @@ def add_notebook(source, dispatch) -> None:
     for count in range(MAX_LINES + 1):
         state = f"wrote_{count}" if count else HALF
         name = f"ch6_t_old_k_notebook_{count}"
-        source.add(name, "6.10", steps=notebook_steps(state), mode="animated", completion=(set_flag(CARROT_NOTE),), when=flag(WROTE[count]))
+        source.add(name, "6.10", steps=notebook_steps(state), mode="animated", completion=(set_flag(CARROT_NOTE),), when=flag(WROTE[count]), repeats=True)
         names.append(name)
     dispatch["old_k_notebook"] = names
 
@@ -104,5 +104,5 @@ def add_notice(source, dispatch, chapter) -> None:
     source.bindings[NOTICE] = Binding("object", chapter, f"res://data/npcs/ch5_{NOTICE}.tres")
     source.add("ch5_t_inspection_notice", "5.09", steps=(
         *_open(NOTICE_STAGE.ident), wait(5.0), say("rin", "……他們不是答應老K不會來查嗎？"), wait(0.6), fade(1.0, 0.8),
-    ), when=flag(DECLINED), mode="animated", completion=(set_flag(NOTICE_READ),))
+    ), when=flag(DECLINED), mode="animated", completion=(set_flag(NOTICE_READ),), repeats=True)
     dispatch[NOTICE] = ["ch5_t_inspection_notice"]

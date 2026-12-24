@@ -7751,18 +7751,8 @@
    "routes": [
     {
      "when": {
-      "all": [
-       {
-        "flag": "ch5_ye_offer_declined",
-        "equals": true
-       },
-       {
-        "not": {
-         "flag": "ch5_inspection_notice_read",
-         "equals": true
-        }
-       }
-      ]
+      "flag": "ch5_ye_offer_declined",
+      "equals": true
      },
      "target": "ch5_t_inspection_notice"
     }
