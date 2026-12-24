@@ -912,6 +912,22 @@ func _test_crossfade_player() -> void:
 	fader._process(0.0)
 	check(fader.voices_playing() == 1, "zero delta still stops an inactive fade-zero voice already at silence")
 	fader.stop(0.0)
+	# NE-667：淡出到一半又要回來時，接著同一個聲音往上推，不從別的位置重播。
+	fader.play(a, 0.0, 0.0, 0.0, true)
+	var leaving := fader._players[fader._active]
+	fader.play(b, 0.0, 1.0, 1.0, true)
+	fader._process(0.5)
+	var faded := leaving.volume_linear
+	var stream := leaving.stream
+	check(fader.play(a, 0.0, 0.5, 1.0, true, 3.0) and fader._players[fader._active] == leaving and leaving.stream == stream, "returning to a stream that is still fading out takes the same voice back")
+	check(is_equal_approx(leaving.volume_linear, faded), "it rises from where it was instead of cutting to silence")
+	fader._process(0.5)
+	check(is_equal_approx(leaving.volume_db, 0.0), "and reaches full volume again")
+	fader.stop(1.0)
+	check(fader.play(a, 0.0, 0.5, 0.5, true) and fader._players[fader._active] == leaving, "the same holds after a stop that has not finished fading")
+	fader.stop(1.0)
+	check(fader.play(a, 0.0, 0.0, 0.0, false) and fader._players[fader._active].stream == a, "a one-shot always starts over")
+	fader.stop(0.0)
 	fader.queue_free()
 
 

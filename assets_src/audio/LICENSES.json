@@ -1377,6 +1377,18 @@
    "res://audio/music/boss_yong_2.ogg"
   ]
  },
+ "mintodog_heavy-boss-battle-2": {
+  "title": "Heavy Boss Battle 2",
+  "author": "MintoDog",
+  "license": "CC0-1.0",
+  "page": "https://opengameart.org/content/heavy-boss-battle-2",
+  "files_used": [
+   "heavy_boss_battle_2_bpm110_0.ogg"
+  ],
+  "outputs": [
+   "res://audio/music/combat_alleys.ogg"
+  ]
+ },
  "oga_100-cc0-metal-and-wood-sfx": {
   "title": "100 CC0 metal and wood SFX",
   "author": "?",
@@ -3733,8 +3745,7 @@
    "ruskerdax_-_omen.mp3"
   ],
   "outputs": [
-   "res://audio/music/calm_warehouse.ogg",
-   "res://audio/music/combat_robotic.ogg"
+   "res://audio/music/calm_warehouse.ogg"
   ]
  },
  "ruskerdax_pondering-the-cosmos": {
@@ -3748,18 +3759,6 @@
   "outputs": [
    "res://audio/music/menu_dark.ogg",
    "res://audio/music/victory_sting.ogg"
-  ]
- },
- "ruskerdax_savage-ambush": {
-  "title": "Savage Ambush",
-  "author": "Ruskerdax",
-  "license": "CC0-1.0",
-  "page": "https://opengameart.org/content/savage-ambush",
-  "files_used": [
-   "ruskerdax_-_savage_ambush.mp3"
-  ],
-  "outputs": [
-   "res://audio/music/combat_alleys.ogg"
   ]
  },
  "ruskerdax_the-creep": {
@@ -4123,18 +4122,6 @@
   "outputs": [
    "res://audio/music/boss_thorn.ogg",
    "res://audio/music/boss_thorn_2.ogg"
-  ]
- },
- "vitalezzz_brute-force": {
-  "title": "Brute Force",
-  "author": "vitalezzz",
-  "license": "CC0-1.0",
-  "page": "https://opengameart.org/content/brute-force",
-  "files_used": [
-   "brute_force_loop.mp3"
-  ],
-  "outputs": [
-   "res://audio/music/combat_dungeon.ogg"
   ]
  },
  "vitalezzz_hunter-class-lifeform": {

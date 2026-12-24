@@ -35336,24 +35336,10 @@
    "end": 150.0
   },
   "combat_alleys": {
-   "pack": "ruskerdax_savage-ambush",
-   "file": "ruskerdax_-_savage_ambush.mp3",
-   "start": 9.3311,
-   "end": 120.1123,
-   "loop_blend_ms": 12.0
-  },
-  "combat_dungeon": {
-   "pack": "vitalezzz_brute-force",
-   "file": "brute_force_loop.mp3",
-   "start": 0.025,
-   "end": 148.4006,
-   "loop_blend_ms": 12.0
-  },
-  "combat_robotic": {
-   "pack": "ruskerdax_omen",
-   "file": "ruskerdax_-_omen.mp3",
-   "start": 38.4262,
-   "end": 96.0382,
+   "pack": "mintodog_heavy-boss-battle-2",
+   "file": "heavy_boss_battle_2_bpm110_0.ogg",
+   "start": 0.0246,
+   "end": 122.2184,
    "loop_blend_ms": 12.0
   },
   "boss_warden": {

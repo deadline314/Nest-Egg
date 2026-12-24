@@ -4262,7 +4262,7 @@
 | MUS-0068 | 123.4 | mintodog_hard-dungeon／hard_dungeon_bpm140_0.ogg | techno/synth factory dungeon, 140 bpm |  |
 | MUS-0069 | 98.9 | mintodog_heat-boss-battle／heat_boss_battle_bpm165_0.ogg | electric guitar boss battle, exciting |  |
 | MUS-0070 | 108.0 | mintodog_heavy-boss-battle-1／heavy_boss_battle_1_bpm200_0.ogg | heavy metal electric guitar boss, dark |  |
-| MUS-0071 | 130.9 | mintodog_heavy-boss-battle-2／heavy_boss_battle_2_bpm110_0.ogg | heavy metal electric guitar boss, dark, 110 bpm |  |
+| MUS-0071 | 130.9 | mintodog_heavy-boss-battle-2／heavy_boss_battle_2_bpm110_0.ogg | heavy metal electric guitar boss, dark, 110 bpm | P-BGM-018 |
 | MUS-0072 | 115.2 | mintodog_space-dungeon／space_dungeon_bpm100.mp3 | dark synth space dungeon |  |
 | MUS-0073 | 91.2 | mintodog_strange-factory／strange_factory_bpm100_0.ogg | synth factory, strange, 100 bpm |  |
 | MUS-0074 | 111.7 | modanung_digital-graveyard／vitalezzz_-_orbital_graveyard_modanung_remix.mp3 | electronic sci-fi soundtrack, remix |  |
@@ -4285,7 +4285,7 @@
 | MUS-0091 | 243.3 | ruskerdax_menacing-otherworld／ruskerdax_-_menacing_otherworld.mp3 | creepy industrial ambient exploration |  |
 | MUS-0092 | 184.9 | ruskerdax_moil／ruskerdax_-_moil.mp3 | noir jazz mystery detective night |  |
 | MUS-0093 | 307.8 | ruskerdax_pondering-the-cosmos／Ruskerdax - Pondering the Cosmos_0.mp3 | slow dark cyberpunk ambient, night, looping | P-BGM-001、P-BGM-002 |
-| MUS-0094 | 121.8 | ruskerdax_savage-ambush／ruskerdax_-_savage_ambush.mp3 | cyberpunk action sneaking/ambush | P-BGM-018 |
+| MUS-0094 | 121.8 | ruskerdax_savage-ambush／ruskerdax_-_savage_ambush.mp3 | cyberpunk action sneaking/ambush |  |
 | MUS-0095 | 232.6 | ruskerdax_soul-release／ruskerdax_-_soul_release.mp3 | sad piano game-over style |  |
 | MUS-0096 | 14.0 | samza_game-over-instrumental／death_0.wav | death instrumental |  |
 | MUS-0097 | 209.4 | section31_dark-alleys-dark-times／S31-Dark Alleys, Dark Times.ogg | futuristic electronic beats, dark |  |
@@ -4465,7 +4465,7 @@
 | MUS-0271 | 140.3 | rizy_rizy-s-sleep-music／sleep_music2_0.ogg | relaxation, storm; light rain.echoes of Rhodes, bell pad and fm sitar New Sleep Music Remix added |  |
 | MUS-0272 | 118.4 | rubberduck_west-winds／west-winds(storm-version).ogg | west winds, lmms, organ |  |
 | MUS-0273 | 195.5 | ruskerdax_ancient-grudge／ruskerdax_-_ancient_grudge.mp3 | dark, scifi, horror | P-BGM-014 |
-| MUS-0274 | 225.8 | ruskerdax_omen／ruskerdax_-_omen.mp3 | nine inch nails, horror; A track inspired by FILMMAKER, early Nine Inch Nails, and horror movies. | P-BGM-020、P-BGM-035 |
+| MUS-0274 | 225.8 | ruskerdax_omen／ruskerdax_-_omen.mp3 | nine inch nails, horror; A track inspired by FILMMAKER, early Nine Inch Nails, and horror movies. | P-BGM-035 |
 | MUS-0275 | 114.5 | ruskerdax_open-warfare／ruskerdax_-_open_warfare.mp3 | cyberpunk, combat, Action |  |
 | MUS-0276 | 273.9 | ruskerdax_the-creep／ruskerdax_-_the_creep.mp3 | creepy, horror, Ambient, Quake | P-BGM-003 |
 | MUS-0277 | 147.6 | ruskerdax_we-re-lost／ruskerdax_-_were_lost.mp3 | Ambient, horror, scary, lost, Quake |  |
@@ -4500,7 +4500,7 @@
 | MUS-0306 | 26.3 | umplix_hunted-by-the-evil／hunted_by_evil.wav | evil, villain, dark, hunt, horror |  |
 | MUS-0307 | 100.4 | umplix_into-the-caves／into_the_caves.mp3 | Ambient, ambience, dark, crystals |  |
 | MUS-0308 | 208.0 | vitalezzz_apparatus-overlord／apparatus_overlord_4.mp3 | electronic, Sci-Fi, electric guitar | P-BGM-027、P-BGM-032 |
-| MUS-0309 | 148.4 | vitalezzz_brute-force／brute_force_loop.mp3 | electronic, Sci-Fi, 2023, Shoot 'em up | P-BGM-019 |
+| MUS-0309 | 148.4 | vitalezzz_brute-force／brute_force_loop.mp3 | electronic, Sci-Fi, 2023, Shoot 'em up |  |
 | MUS-0310 | 190.2 | vitalezzz_celestial-harmony／celestial_harmony_0.mp3 | electronic, piano, space, Sci-Fi, tranquil, upbeat |  |
 | MUS-0311 | 198.0 | vitalezzz_corrupted-minds／corrupted_minds_2.mp3 | orchestral, Sci-Fi, space, epic |  |
 | MUS-0312 | 191.4 | vitalezzz_descent／descent_2.mp3 | electronic, orchestral, Sci-Fi, space, epic |  |

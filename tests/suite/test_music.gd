@@ -44,8 +44,13 @@ func _test_shipped_data() -> void:
 		if file.ends_with(".tres"):
 			var profile := load("res://data/lighting/" + file) as LightingProfile
 			check(Music.resolve_cue(&"", profile.id, &"calm") != &"", "lighting zone %s has calm music" % profile.id)
-	var combat := Music._cue_list(Music._map["default"]["combat"])
-	check(combat.size() >= 2, "there are at least two combat cues to rotate (%d)" % combat.size())
+	# 使用者選定的戰鬥曲（NE-667）：每個關卡與區段開打都是同一首，不輪流。
+	for group in ["levels", "zones"]:
+		for scope: String in Music._map[group]:
+			var level := StringName(scope) if group == "levels" else &""
+			var zone := StringName(scope) if group == "zones" else &""
+			check(Music._cue_list(Music._map["default"]["combat"]) == [&"combat_alleys"] and Music.resolve_cue(level, zone, &"combat") == &"combat_alleys", "%s fights to the chosen combat track" % scope)
+	check(Music.track_def(&"combat_alleys").get("pack") == "mintodog_heavy-boss-battle-2", "the chosen combat track is the one in the game")
 	check(Music.resolve_cue(&"", &"hangar", &"boss") != Music.resolve_cue(&"", &"reclaimer_arena", &"boss"), "the two bosses have their own tracks")
 	check(Music.resolve_cue(&"", &"clinic_ward", &"safe") != &"" and Music.resolve_cue(&"", &"rooftop", &"safe") != &"", "safe areas have quiet music, everywhere")
 	for track_id: String in Music.track_ids():

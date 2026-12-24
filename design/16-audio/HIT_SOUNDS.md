@@ -111,17 +111,9 @@
 
 擊殺是一聲短而低的骨裂加重擊，不再逐次升音。主角挨打、格擋、破防和機械受傷也換成錄音。能量盾與雷射仍是合成的，它們本來就是電。
 
-### 6.3 三套配樂可以換
+### 6.3 三套配樂
 
-`assets_src/audio/sound_sets/a.json`、`b.json`、`c.json` 只剩配樂；受擊音不再分套（見第 7 節）。
-
-| 套 | 戰鬥 | 頭目 |
-|---|---|---|
-| A（現在裝的） | Savage Ambush | Hunter-class Lifeform |
-| B | Invaderloop | Singularity |
-| C | Heavy Boss Battle 2 | Shadows Awaken Within（金屬吉他） |
-
-換一套：`python tools/audio/apply_sound_set.py b`，再跑 `build_audio.py` 和匯入。
+使用者 2026-12-25 選了 C 套，其他兩套和切換工具都拿掉了。現在的曲目見 `MUSIC.md`。
 
 ### 6.4 錄影時的停頓
 

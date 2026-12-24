@@ -92,25 +92,10 @@
   },
   "combat_alleys": {
    "file": "res://audio/music/combat_alleys.ogg",
-   "title": "Savage Ambush",
-   "pack": "ruskerdax_savage-ambush",
-   "bpm": 104,
-   "downbeat": 0.0
-  },
-  "combat_dungeon": {
-   "file": "res://audio/music/combat_dungeon.ogg",
-   "title": "Brute Force",
-   "pack": "vitalezzz_brute-force",
+   "title": "Heavy Boss Battle 2",
+   "pack": "mintodog_heavy-boss-battle-2",
    "bpm": 110,
    "downbeat": 0.0
-  },
-  "combat_robotic": {
-   "file": "res://audio/music/combat_robotic.ogg",
-   "title": "Omen",
-   "pack": "ruskerdax_omen",
-   "bpm": 100,
-   "downbeat": 0.0,
-   "song": "omen"
   },
   "boss_warden": {
    "file": "res://audio/music/boss_warden.ogg",
@@ -131,8 +116,7 @@
    "title": "Omen",
    "pack": "ruskerdax_omen",
    "bpm": 100,
-   "downbeat": 0.0,
-   "song": "omen"
+   "downbeat": 0.0
   },
   "boss_watchdog": {
    "file": "res://audio/music/boss_watchdog.ogg",
@@ -325,19 +309,7 @@
   "combat_alleys": {
    "track": "combat_alleys",
    "volume_db": 0.0,
-   "fade_in": 0.15,
-   "fade_out": 2.0
-  },
-  "combat_dungeon": {
-   "track": "combat_dungeon",
-   "volume_db": 0.0,
-   "fade_in": 0.15,
-   "fade_out": 2.0
-  },
-  "combat_robotic": {
-   "track": "combat_robotic",
-   "volume_db": 0.0,
-   "fade_in": 0.15,
+   "fade_in": 0.03,
    "fade_out": 2.0
   },
   "boss_warden": {
@@ -427,8 +399,8 @@
   "calm_warehouse": {
    "track": "calm_warehouse",
    "volume_db": -3.0,
-   "fade_in": 2.0,
-   "fade_out": 0.6
+   "fade_in": 2.5,
+   "fade_out": 2.5
   }
  },
  "map": {
@@ -440,11 +412,7 @@
   "default": {
    "calm": "calm_freight",
    "safe": "safe_booth",
-   "combat": [
-    "combat_alleys",
-    "combat_dungeon",
-    "combat_robotic"
-   ],
+   "combat": "combat_alleys",
    "boss": "boss_warden",
    "boss_2": "boss_warden_2"
   },
@@ -472,8 +440,7 @@
    "ch1_warehouse": {
     "calm": "calm_warehouse",
     "boss": "boss_watchdog",
-    "boss_2": "boss_watchdog_2",
-    "combat": "combat_robotic"
+    "boss_2": "boss_watchdog_2"
    },
    "ch1_vault": {
     "calm": "calm_freight",
@@ -511,12 +478,10 @@
     "safe": "safe_pawnshop"
    },
    "ch2_loading": {
-    "calm": "calm_warehouse",
-    "combat": "combat_robotic"
+    "calm": "calm_warehouse"
    },
    "ch2_ledger_front": {
-    "calm": "calm_warehouse",
-    "combat": "combat_robotic"
+    "calm": "calm_warehouse"
    },
    "ch2_ledger_office": {
     "calm": "calm_freight",
@@ -563,8 +528,7 @@
    "ch4_factory_cleaning": {
     "boss": "boss_atropos",
     "boss_2": "boss_atropos_2",
-    "calm": "calm_warehouse",
-    "combat": "combat_robotic"
+    "calm": "calm_warehouse"
    },
    "ch6_broadcast_roof": {
     "boss": "boss_thorn",

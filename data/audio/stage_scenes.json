@@ -1180,8 +1180,7 @@
     "state": "combat",
     "seconds": 8
    },
-   "tip": "三個警戒中的敵人逼近，音樂切到戰鬥曲（三首輪流，每次進入戰鬥換下一首）",
-   "alternates": true
+   "tip": "三個警戒中的敵人逼近，音樂切到戰鬥曲"
   },
   "music_boss_warden": {
    "name": "頭目戰：監管者",
@@ -2636,12 +2635,6 @@
    "music_safe_pawnshop"
   ],
   "P-BGM-018": [
-   "music_combat"
-  ],
-  "P-BGM-019": [
-   "music_combat"
-  ],
-  "P-BGM-020": [
    "music_combat"
   ],
   "P-BGM-021": [

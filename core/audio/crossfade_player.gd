@@ -9,6 +9,8 @@ const SILENT_DB := -60.0
 
 var bus: StringName = &"Master"
 var _players: Array[AudioStreamPlayer] = []
+## 各聲道拿到的原始串流（迴圈時播放的是複製品，認不出是哪一首，所以另外記）。
+var _sources: Array[AudioStream] = [null, null]
 var _targets: Array[float] = [SILENT_DB, SILENT_DB]
 ## 各聲道的振幅／秒；_targets 仍是公開 API 使用的 dB 目標。
 var _rates: Array[float] = [0.0, 0.0]
@@ -32,6 +34,7 @@ func _ready() -> void:
 
 
 ## 播放 stream。同一個串流已經在播時只調整音量，不重頭播。回傳是否換了曲目。
+## 還在淡出的那一首又要回來時，從當下的音量與位置推回來（不看 from_position），才不會斷一下再跳到別處。
 func play(stream: AudioStream, volume_db := 0.0, fade_in := 1.5, fade_out := 1.5, loop := true, from_position := 0.0) -> bool:
 	if stream == null or not AudioRelease.allows_playback():
 		return false
@@ -40,9 +43,15 @@ func play(stream: AudioStream, volume_db := 0.0, fade_in := 1.5, fade_out := 1.5
 		return false
 	if _active >= 0:
 		_fade_to(_active, SILENT_DB, fade_out)
-	_active = 1 - _active if _active >= 0 else 0
+	var returning := _fading_voice(stream) if loop else -1
 	_stream = stream
 	_volume_db = volume_db
+	if returning >= 0:
+		_active = returning
+		_fade_to(_active, volume_db, fade_in)
+		return true
+	_active = 1 - _active if _active >= 0 else 0
+	_sources[_active] = stream
 	var player := _players[_active]
 	player.stream = _prepared(stream, loop)
 	player.volume_db = SILENT_DB if fade_in > 0.0 else volume_db
@@ -50,6 +59,14 @@ func play(stream: AudioStream, volume_db := 0.0, fade_in := 1.5, fade_out := 1.5
 	_rates[_active] = absf(db_to_linear(volume_db) - player.volume_linear) / maxf(0.05, fade_in) if fade_in > 0.0 else 0.0
 	player.play(from_position)
 	return true
+
+
+## 正在淡出、播的是 stream 的聲道；沒有就回傳 -1。
+func _fading_voice(stream: AudioStream) -> int:
+	for index in _players.size():
+		if index != _active and _players[index].playing and _sources[index] == stream:
+			return index
+	return -1
 
 
 ## 目前這首漸變到新的音量（實驗室調音量、暫停降音量用）。

@@ -106,16 +106,8 @@
    "sha1": "db85e3e9f3f9ccf38cae95d014b3b7b95019b0a0"
   },
   "audio/music/combat_alleys.ogg": {
-   "fp": "41529afb31c734ae166bd2e8e6b591817db7d11e",
-   "sha1": "3944b8807ce7a5aa214b1a4e427645174ccaf813"
-  },
-  "audio/music/combat_dungeon.ogg": {
-   "fp": "f343baeccd048ff2dc2114cb0a0ff593d4f55b33",
-   "sha1": "e81d0799d2f7e5b0cfde43259708c54f9a51bc7b"
-  },
-  "audio/music/combat_robotic.ogg": {
-   "fp": "0e661f7931b234bd71298490b64f19170e7b8cc3",
-   "sha1": "9377933f06f260ea9ae0af190c4bf544d4a5f5c5"
+   "fp": "a3d9df86691aa16750c532e2cd80758586a89fd7",
+   "sha1": "0ba05f4a1b50364cc7adec50ec2997191e9112b6"
   },
   "audio/music/death_sting.ogg": {
    "fp": "bbf9ebefa9a1039db7f719639bc0011c46408991",
