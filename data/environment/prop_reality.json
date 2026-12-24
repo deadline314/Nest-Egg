@@ -1220,7 +1220,7 @@
  },
  "guest_book_room__guest_book_table": {
   "m": 0.92,
-  "kind": "moves",
+  "kind": "still",
   "why": "客人留言"
  },
  "guest_book_room__paper_floor_lamp": {
