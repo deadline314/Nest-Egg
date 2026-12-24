@@ -12,13 +12,13 @@
    "id": "window_chair",
    "kind": "seat",
    "rect": [
-    511,
-    262,
-    48,
-    43
+    523,
+    273,
+    40,
+    32
    ],
    "plane": "actor",
-   "back_x": 550
+   "back_x": 556
   }
  ],
  "layers": [

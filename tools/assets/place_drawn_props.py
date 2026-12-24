@@ -47,10 +47,16 @@ LIST = {
     "guest_book_room__guest_book_table": ("客人簿桌椅", 31.5, "pillow", ""),   # 桌面 0.43 個人高，椅面 0.28
     "guest_book_room__paper_floor_lamp": ("布罩落地燈", 45.0, "pillow", ""),
     "neon_market__rent_window": ("租攤窗口", 63.0, "flat", ""),
+    "tianqiong_corridor__frosted_partition": ("會議室的玻璃牆", 78.0, "flat", ""),   # 直接從過場的畫裁下來：看得到裡面的會議桌
+    "revival_lounge__booth_sofa": ("卡座沙發與小桌燈", 30.5, "pillow", ""),   # 椅腳到椅背頂；桌燈在橘椅和紫椅中間
+    "yong_hideout__ledger_wall": ("債務簿牆", 69.0, "flat", ""),
+    "clearwater__sill_with_coin": ("窗台與舊硬幣", 58.0, "flat", ""),   # 樣品房要量的那扇窗，一路畫到地面
+    "clearwater__late_window_shaded": ("遮光後的晚窗", 58.0, "flat", ""),   # 量完之後放下簾子的同一扇窗
 }
 # id -> rules of the emissive layer (qwen_matte.glow_mask): what is already lit in the drawing.
 GLOW = {
     "guest_book_room__paper_floor_lamp": [{"hue": [15, 65], "smin": 0.2, "vmin": 0.85, "soft": 1.5}],
+    "revival_lounge__booth_sofa": [{"hue": [28, 62], "smin": 0.15, "vmin": 0.7, "soft": 1.5}],
     "neon_market__rent_window": [{"hue": [15, 70], "smin": 0.06, "vmin": 0.78, "soft": 1.2}],
 }
 # <folder>__<name> -> normal profile: pictures drawn by code, not placed in levels. Kept at their own size, saved as art/props/<folder>/<name>.png.

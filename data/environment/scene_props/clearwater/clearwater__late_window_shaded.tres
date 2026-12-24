@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_prop")
 id = &"clearwater__late_window_shaded"
-display_name = "遮光後的晚窗模型"
+display_name = "遮光後的晚窗"
 texture = "res://art/environment/scene_props/clearwater/clearwater__late_window_shaded.png"
-has_glow = true
-size = Vector2(32.6, 15)
+has_glow = false
+size = Vector2(46, 58)
 category = &"scene"

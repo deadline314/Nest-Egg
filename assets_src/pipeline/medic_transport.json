@@ -1,7 +1,7 @@
 {
   "description": "S13病床/破傘/鎖具/制服腰袋的有界原RGBA衍生；小鑰匙以鎖具金屬原材質組合，不冒稱原圖有鑰匙。",
   "sources": {
-    "art/environment/scene_props/nursing_ward/nursing_ward__ward_bed.png": "067970f103a05552208472b7961c32b97882f3af2d13bdb726ac50a91e8c3656",
+    "art/environment/scene_props/nursing_ward/nursing_ward__ward_bed.png": "d750c167d142cece42209773cb53708a499f978d9ecc22ec0365f1a5e7791083",
     "art/environment/scene_props/rooftop/rooftop__torn_umbrella_tea.png": "817d8a5dd797bcaf8e0ebd51d1cfb074226104290c9da503ff73d9f7ed7b55a6",
     "art/environment/scene_props/pawnshop_front/pawnshop_front__locked_ledger_box.png": "6e9310565f44214fad674d36670118d9712a21cafc9a884b3acb4aff193a04a5",
     "art/environment/scene_props/yong_hideout/yong_hideout__isolation_box.png": "40b1ad539b19f091b22947e1c7541cac9975d3c5b65c3b8e66935cb04e1e1e71",

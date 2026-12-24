@@ -2445,6 +2445,8 @@ func _run_place() -> void:
 	var keep_enemies := parts.size() > 4 and parts[4] == "enemies"
 	var from_row := int(parts[5]) if parts.size() > 5 else 0
 	GameState.start_new_run(GameState.difficulties[1])
+	for flag: String in _flags:   # --flags=a,b：拍劇情狀態改變之後的樣子（例如量過之後放下遮陽簾的窗）
+		GameState.set_flag(StringName(flag), true, false)
 	var level := Level.new()
 	level.configure(load("res://data/levels/%s.tres" % level_id))
 	add_child(level)

@@ -531,22 +531,22 @@
    ]
   },
   {
-   "id": "bar_stool",
+   "id": "bar_stool_1",
    "kind": "bar_stool",
    "rect": [
-    81,
-    204,
-    30,
-    47
+    69,
+    203,
+    25,
+    49
    ]
   },
   {
    "id": "bar_stool_2",
    "kind": "bar_stool",
    "rect": [
-    156,
+    123,
     203,
-    30,
+    25,
     49
    ]
   },
@@ -554,9 +554,9 @@
    "id": "bar_stool_3",
    "kind": "bar_stool",
    "rect": [
-    232,
+    178,
     203,
-    30,
+    25,
     49
    ]
   },
@@ -564,9 +564,39 @@
    "id": "bar_stool_4",
    "kind": "bar_stool",
    "rect": [
-    327,
+    232,
     203,
-    30,
+    25,
+    49
+   ]
+  },
+  {
+   "id": "bar_stool_5",
+   "kind": "bar_stool",
+   "rect": [
+    286,
+    203,
+    25,
+    49
+   ]
+  },
+  {
+   "id": "bar_stool_6",
+   "kind": "bar_stool",
+   "rect": [
+    329,
+    203,
+    25,
+    49
+   ]
+  },
+  {
+   "id": "bar_stool_7",
+   "kind": "bar_stool",
+   "rect": [
+    373,
+    203,
+    25,
     49
    ]
   },

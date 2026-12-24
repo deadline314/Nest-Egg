@@ -4,10 +4,15 @@
   harbor_back.webp、harbor_front.png  開場港邊（原本的屋瓦房已拿掉、天空補回）
   pawnshop_facade.png                 地圖上的當舖門面（遊戲裡同一格連拍取中間值，沒有雨、人與提示）
   hideout_clear.png                   阿勇的帳房，原本的辦公桌已抹掉
-  clinic_clear.png                    夾層診所，原本的斜櫃檯與牆上的假字已抹掉
+  clinic_clear.png                    夾層診所，原本的斜櫃檯、候診椅與牆上的假字已抹掉
+  rooftop_clear.webp、rooftop_morning_clear.webp  屋頂的夜與清晨，原本的天線與水塔已抹掉
+  factory_office_clear.webp           舊廠辦公室，保險櫃、桌椅、佈告欄已抹掉
+  clearwater_clear.webp               樣品房，窗邊的木椅已抹掉
+  clearwater_reception_clear.webp     樣品房接待處，牆邊的盆栽已抹掉
+  revival_lounge_clear.webp           復原館，舊吧台凳子落在地上的部分已抹掉
 擺設直接讀 art/environment/scene_props/ 的地圖貼圖，那邊換圖之後要重跑一次。
 
-用法：python tools/assets/build_matched_scenes.py [harbor|hideout|clinic ...]
+用法：python tools/assets/build_matched_scenes.py [harbor|hideout|clinic|rooftop|office|showroom|lounge|glass_wall ...]
 """
 from __future__ import annotations
 
@@ -15,7 +20,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
 
 from qwen_matte import glow_mask
 
@@ -113,11 +118,15 @@ def paste(canvas: Image.Image, rgba: np.ndarray, scale: float, left: int, base: 
     return left, base - art.height, left + art.width, base
 
 
-def save_glow(name: str, rules: list[dict]) -> None:
-    """背景的自發光層（<背景>_glow.webp，舞台會自動疊上去）：畫換了要跟著重做，不然舊燈的光會浮在半空。"""
+def save_glow(name: str, rules: list[dict], only: tuple[int, int, int, int] | None = None) -> None:
+    """背景的自發光層（<背景>_glow.webp，舞台會自動疊上去）：畫換了要跟著重做，不然舊燈的光會浮在半空。only 只留這一框裡的光（白紙也很亮，但不會發光）。"""
     with Image.open(SCENES / f"{name}.webp") as painting:
         rgba = np.asarray(painting.convert("RGBA"), dtype=np.float32) / 255.0
     glow = glow_mask(rgba, rules)
+    if glow is not None and only is not None:
+        keep = np.zeros(glow.shape[:2], dtype=bool)
+        keep[only[1]:only[3], only[0]:only[2]] = True
+        glow = np.where(keep.reshape(keep.shape + (1,) * (glow.ndim - 2)), glow, 0)
     if glow is not None:
         Image.fromarray((glow * 255 + 0.5).astype(np.uint8)).save(SCENES / f"{name}_glow.webp", quality=90, method=6)
 
@@ -126,6 +135,20 @@ def shade(canvas: Image.Image, polygon: list[tuple[float, float]], blur: float, 
     mask = Image.new("L", canvas.size, 0)
     ImageDraw.Draw(mask).polygon(polygon, fill=round(255 * strength))
     canvas.paste(Image.new("RGBA", canvas.size, (*color, 255)), (0, 0), mask.filter(ImageFilter.GaussianBlur(blur)))
+
+
+LAMPS = [(624, 170, 0.42), (773, 290, 0.40)]  # 兩盞吊燈：燈泡中心 x、燈泡底 y、貼圖倍率
+
+
+def pendant() -> np.ndarray:
+    """地圖那排吊燈的第一盞，從燈頭裁起；房間裡只有燈光，燈罩壓暗、燈泡照原樣亮。"""
+    lamp = prop_art("yong_hideout", "pendant_bulbs")[104:236, :146]
+    rgb, rows = lamp[..., :3], np.arange(lamp.shape[0])[:, None, None]
+    lit = np.where(rows > 100, np.clip((rgb.min(-1, keepdims=True) - 0.35) / 0.2, 0, 1), 0)
+    grey = rgb.mean(-1, keepdims=True)
+    shell = np.minimum(np.where(rows < 56, grey, rgb), 0.45) * np.array([0.62, 0.55, 0.46], dtype=np.float32)  # 燈頭上的彩色反光是街上的霓虹，屋裡沒有
+    warm = rgb * np.array([1.0, 0.84, 0.62], dtype=np.float32)
+    return np.concatenate([shell * (1 - lit) + warm * lit, lamp[..., 3:]], -1).astype(np.float32)
 
 
 def hideout() -> None:
@@ -140,6 +163,9 @@ def hideout() -> None:
     shade(canvas, [(DESK_LEFT - 96, 646), (DESK_LEFT - 66, 626), (right, 626), (right + 4, 646)], 2, 0.5, (24, 8, 8))
     shade(canvas, [(DESK_LEFT + 2, 636), (right - 2, 636), (right + 2, 645), (DESK_LEFT - 2, 645)], 3, 0.6, (12, 4, 4))
     paste(canvas, desk, DESK_SCALE, DESK_LEFT, DESK_BASE)
+    lamp = pendant()
+    for x, bottom, scale in LAMPS:
+        paste(canvas, lamp, scale, round(x - 71 * scale), bottom)
     canvas.convert("RGB").save(SCENES / "yong_hideout.webp", quality=90, method=6)
     save_glow("yong_hideout", [BULB, {"hue": [95, 150], "smin": 0.6, "vmin": 0.6, "soft": 1.5, "boost": 0.8}])  # 吊燈與綠檯燈
     print("yong_hideout.webp", canvas.size)
@@ -152,26 +178,212 @@ SASH = (70, 164, 442, 184)  # 橫框在貼圖裡的位置
 SASH_OPEN = 119  # 推上去之後的上緣
 
 
+CHAIRS_LEFT, CHAIRS_BASE = 10, 690  # 候診椅和窗口同一個縮放，擺在盆栽前面
+
+
+def fluorescent(rgb: np.ndarray, gain: float) -> np.ndarray:
+    """地圖上是暗的走廊，這裡是日光燈底下：去掉一半的藍，亮部提到和牆面同一階。"""
+    return (rgb * 0.45 + rgb.mean(-1, keepdims=True) * 0.55) * np.array([1.12, 1.15, 1.14], dtype=np.float32) * gain
+
+
 def clinic() -> None:
     booth = prop_art("clinic", "reception_window")
     x0, y0, x1, y1 = SASH
     bar, height = booth[y0:y1, x0:x1].copy(), y1 - y0
     booth[SASH_OPEN:y1, x0:x1] = booth[y1 + 3:y1 + 4, x0:x1]
     booth[SASH_OPEN:SASH_OPEN + height, x0:x1] = bar
-    rgb = booth[..., :3]
-    gray = rgb.mean(-1, keepdims=True)
-    # 地圖上是暗的走廊，這裡是日光燈底下：去掉一半的藍，亮部提到和牆面同一階。
-    lit = (rgb * 0.45 + gray * 0.55) * np.array([1.12, 1.15, 1.14], dtype=np.float32)
-    booth = np.concatenate([lit, booth[..., 3:]], -1)
+    booth = np.concatenate([fluorescent(booth[..., :3], 1.0), booth[..., 3:]], -1)
     canvas = Image.open(SRC / "clinic_clear.png").convert("RGBA")
     right = BOOTH_LEFT + round(booth.shape[1] * BOOTH_SCALE)
     shade(canvas, [(BOOTH_LEFT - 34, 646), (BOOTH_LEFT - 10, 632), (right, 632), (right + 6, 660), (BOOTH_LEFT - 20, 660)], 3, 0.34, (92, 100, 108))
     paste(canvas, booth, BOOTH_SCALE, BOOTH_LEFT, BOOTH_BASE)
+    chairs = prop_art("clinic", "waiting_chairs")
+    rgb = chairs[..., :3]
+    chairs = np.concatenate([fluorescent(rgb, 1.0) * 0.45 + rgb * 0.62, chairs[..., 3:]], -1)  # 椅背的藍留著，認得出是同一排
+    left, right = CHAIRS_LEFT, CHAIRS_LEFT + round(chairs.shape[1] * BOOTH_SCALE)
+    shade(canvas, [(left + 30, CHAIRS_BASE - 26), (right - 4, CHAIRS_BASE - 26), (right - 20, CHAIRS_BASE + 4), (left + 20, CHAIRS_BASE + 4)], 5, 0.36, (78, 88, 98))
+    paste(canvas, chairs, BOOTH_SCALE, left, CHAIRS_BASE)
     canvas.convert("RGB").save(SCENES / "clinic.webp", quality=90, method=6)
     print("clinic.webp", canvas.size)
 
 
-BUILDS = {"harbor": harbor, "hideout": hideout, "clinic": clinic}
+# --- 屋頂：樓梯間與水塔（夜、清晨同一張構圖） ----------------------------------------------------------
+# 縮放照這一場的人（2.2 倍）：貼圖 422 寬＝世界 103.6。樓梯間蓋住原本那座水泥塔，曬衣繩改從它的牆上拉出來。
+HUT_SCALE, HUT_RIGHT, HUT_BASE = 1.08, 432, 566
+TANK_SCALE, TANK_LEFT, TANK_BASE = 0.7, 1322, 584
+ROOF_LIGHT = {  # 染色、去色的比例、亮著的燈保留多少、燈光落在碎石上的顏色與濃度
+    "rooftop": ((0.27, 0.42, 0.55), 0.25, 1.0, (255, 196, 96), 0.2),
+    "rooftop_morning": ((0.66, 0.70, 0.74), 0.72, 0.55, (244, 226, 190), 0.16),
+}
+
+
+def rooftop() -> None:
+    for name, (tint, fade, lamp, spill, amount) in ROOF_LIGHT.items():
+        canvas = Image.open(SRC / f"{name}_clear.webp").convert("RGBA")
+        for prop, scale, left, base in (("rusty_water_tank", TANK_SCALE, TANK_LEFT, TANK_BASE), ("stairwell_hut", HUT_SCALE, None, HUT_BASE)):
+            art = prop_art("rooftop", prop)
+            rgb = art[..., :3]
+            lit = np.clip((rgb[..., 0] - rgb[..., 2] - 0.42) / 0.2, 0, 1) * np.clip((rgb[..., 1] - 0.5) / 0.2, 0, 1)  # 黃燈與門縫
+            lit = lit[..., None] * lamp
+            gray = rgb.mean(-1, keepdims=True)
+            room = (rgb * (1 - fade) + gray * fade) * np.array(tint, dtype=np.float32)
+            art = np.concatenate([room * (1 - lit) + rgb * lit, art[..., 3:]], -1)
+            width = round(art.shape[1] * scale)
+            left = HUT_RIGHT - width if left is None else left
+            shade(canvas, [(left + 6, base - 8), (left + width - 6, base - 8), (left + width + 8, base + 8), (left - 4, base + 8)], 4, 0.5, (4, 10, 16))
+            if prop == "stairwell_hut":  # 半開的門把光灑在門前的碎石上
+                shade(canvas, [(left + 0.39 * width, base), (left + 0.69 * width, base), (left + 0.8 * width, 612), (left + 0.3 * width, 612)], 9, amount, spill)
+            cut = max(0, round(-left / scale))  # 左邊超出畫面的部分
+            paste(canvas, art[:, cut:], scale, max(0, left), base)
+        canvas.convert("RGB").save(SCENES / f"{name}.webp", quality=90, method=6)
+        print(f"{name}.webp", canvas.size)
+
+
+# --- 舊廠辦公室：桌、椅、檔案櫃、佈告欄（演員 3.9 倍，貼圖 8 像素＝世界 1） -----------------------------
+OFFICE_PROPS = (  # 擺設、縮放、左緣、底邊、離桌燈多近（1＝就在燈旁）
+    ("bulletin_board", 0.8, 1246, 372, 0.25),
+    ("filing_cabinet", 0.975, 196, 634, 0.35),
+    ("desk_with_ledger", 0.975, 566, 664, 1.0),
+    ("toppled_chair", 0.975, 962, 658, 0.45),
+)
+
+
+def office() -> None:
+    canvas = Image.open(SRC / "factory_office_clear.webp").convert("RGBA")
+    for prop, scale, left, base, near in OFFICE_PROPS:
+        art = prop_art("factory_office", prop)
+        art = art[: np.flatnonzero((art[..., 3] > 0.5).any(1))[-1] + 1]  # 佈告欄的貼圖下面留了一截空白
+        rgb, gray = art[..., :3], art[..., :3].mean(-1, keepdims=True)
+        lit = np.clip((gray - 0.86) / 0.1, 0, 1) * (prop == "desk_with_ledger")  # 燈罩裡亮著的那一塊
+        room = (rgb * 0.8 + gray * 0.2) * np.array([1.0, 0.9, 0.7], dtype=np.float32) * (0.5 + 0.34 * near)
+        art = np.concatenate([room * (1 - lit) + rgb * lit, art[..., 3:]], -1)
+        right = left + round(art.shape[1] * scale)
+        if prop != "bulletin_board":
+            shade(canvas, [(left + 4, base - 10), (right - 4, base - 10), (right + 16, base + 5), (left - 6, base + 5)], 4, 0.5, (14, 12, 6))
+        else:
+            shade(canvas, box(left + 3, base - round(art.shape[0] * scale) + 6, right + 6, base + 7), 3, 0.45, (14, 12, 6))
+        paste(canvas, art, scale, left, base)
+    canvas.convert("RGB").save(SCENES / "factory_office.webp", quality=90, method=6)
+    save_glow("factory_office", [{**BULB, "smin": 0.0}], (630, 404, 678, 444))  # 燈罩裡面
+    print("factory_office.webp", canvas.size)
+
+
+# --- 樣品房：窗邊的扶手椅與小圓桌（演員 2.4 倍） ---------------------------------------------------------
+# 擺設是一張圖，左邊圓桌、右邊椅子；分開擺，圓桌退到兩個人中間的牆邊，凜走去坐下不會穿過它。
+CHAIR_SCALE, CHAIR_SPLIT = 0.6, 83
+CHAIR_LEFT, CHAIR_BASE = 1038, 612
+TABLE_LEFT, TABLE_BASE = 878, 592
+
+
+def showroom() -> None:
+    art = prop_art("clearwater", "window_chair")
+    canvas = Image.open(SRC / "clearwater_clear.webp").convert("RGBA")
+    right = CHAIR_LEFT + round((art.shape[1] - CHAIR_SPLIT) * CHAIR_SCALE)
+    shade(canvas, [(CHAIR_LEFT - 76, 592), (CHAIR_LEFT, 596), (right, 600), (right - 2, 612), (CHAIR_LEFT + 6, 613)], 3, 0.34, (150, 118, 88))
+    shade(canvas, [(TABLE_LEFT - 40, 584), (TABLE_LEFT + 8, 582), (TABLE_LEFT + 46, 588), (TABLE_LEFT + 6, 592)], 2, 0.3, (150, 118, 88))
+    for x0, x1, base in ((TABLE_LEFT + 4, TABLE_LEFT + 46, TABLE_BASE - 4), (CHAIR_LEFT + 12, CHAIR_LEFT + 34, CHAIR_BASE), (right - 24, right, CHAIR_BASE)):
+        shade(canvas, box(x0, base - 5, x1, base + 2), 2, 0.42, (120, 92, 70))
+    paste(canvas, art[:, :CHAIR_SPLIT], CHAIR_SCALE, TABLE_LEFT, TABLE_BASE)
+    paste(canvas, art[:, CHAIR_SPLIT:], CHAIR_SCALE, CHAIR_LEFT, CHAIR_BASE)
+    canvas.convert("RGB").save(SCENES / "clearwater.webp", quality=90, method=6)
+    print("clearwater.webp", canvas.size)
+    canvas = Image.open(SRC / "clearwater_reception_clear.webp").convert("RGBA")
+    shade(canvas, box(1364, 630, 1452, 641), 3, 0.3, (150, 118, 88))
+    plant = prop_art("clearwater", "tall_floor_plant")
+    plant[..., :3] = plant[..., :3] * 0.82 + 0.17  # 這間很亮，暗葉子提亮一階
+    paste(canvas, plant, 0.63, 1342, 638)
+    canvas.convert("RGB").save(SCENES / "clearwater_reception.webp", quality=90, method=6)
+    print("clearwater_reception.webp", canvas.size)
+
+
+# --- 復原館：吧台（只換檯子與凳子，牆上的酒櫃與燈照過場） ------------------------------------------------
+# 過場的檯子比地圖長：中間的鑲板重複兩段，再各放寬一點，讓第四張凳子落在凜坐的位置（舞台 x 247）。
+# 檯面 y 178、凳面 y 203 和舊的一樣，坐著的人與檯面上的碗都不用動（tools/story/build_ch1_story.py 的 FURNITURE）。
+BAR_PANEL = (275, 441)  # 貼圖裡重複一次剛好接得起來的一段（兩張凳子之間的空隙到下一個）
+BAR_WIDEN = ((150, 34), (290, 34))  # 在這一欄（素木板）多插幾欄
+BAR_LEFT, BAR_BASE, BAR_X, BAR_Y = 240, 582, 0.6476, 0.667
+TILL = [(183, 111), (183, 94), (194, 93), (192, 73), (192, 60), (246, 60), (248, 73), (259, 73), (268, 111)]
+
+
+def long_bar() -> np.ndarray:
+    art = prop_art("revival_lounge", "bar_counter")
+    keep = np.asarray(polygon_mask((art.shape[1], art.shape[0]), TILL)) | (np.arange(art.shape[0])[:, None] >= 109)
+    art[..., 3] *= keep  # 檯面以上只留收銀機
+    x0, x1 = BAR_PANEL
+    columns = np.concatenate([np.arange(x1), np.arange(x0, x1), np.arange(x0, art.shape[1])])
+    for at, extra in sorted(BAR_WIDEN, reverse=True):
+        spot = int(np.flatnonzero(columns == at)[0])
+        columns = np.concatenate([columns[:spot], np.full(extra, at), columns[spot:]])
+    return art[:, columns]
+
+
+def polygon_mask(size: tuple[int, int], polygon: list[tuple[float, float]]) -> np.ndarray:
+    mask = Image.new("1", size, 0)
+    ImageDraw.Draw(mask).polygon(polygon, fill=1)
+    return np.asarray(mask)
+
+
+def lounge() -> None:
+    bar = long_bar()
+    rows = np.arange(bar.shape[0], dtype=np.float32)[:, None, None]
+    rgb = bar[..., :3]
+    room = np.power(rgb, 0.8) * np.array([0.80, 0.52, 0.48], dtype=np.float32) * (1.0 - 0.25 * rows / rows[-1])  # 吊燈在上方，往地面變暗
+    haze = np.clip((rows - 250) / 92, 0, 1) * 0.3  # 過場地面那層淡淡的霧
+    room = room * (1 - haze) + np.array([0.27, 0.15, 0.13], dtype=np.float32) * haze
+    bar = np.concatenate([room, bar[..., 3:]], -1)
+    canvas = Image.open(SRC / "revival_lounge_clear.webp").convert("RGBA")
+    art = Image.fromarray((np.clip(bar, 0, 1) * 255 + 0.5).astype(np.uint8))
+    art = art.resize((round(art.width * BAR_X), round(art.height * BAR_Y)), Image.Resampling.LANCZOS)
+    shade(canvas, box(BAR_LEFT + 16, 566, BAR_LEFT + art.width - 16, 588), 4, 0.5, (20, 8, 8))
+    canvas.alpha_composite(art, (BAR_LEFT, BAR_BASE - art.height))
+    canvas.convert("RGB").save(SCENES / "revival_lounge.webp", quality=90, method=6)
+    print("revival_lounge.webp", canvas.size)
+
+
+# --- 天穹候梯迴廊：會議室的玻璃牆（過場 → 地圖） -------------------------------------------------------
+GLASS_WALL = (253, 166, 746, 662)  # 過場的畫裡兩格玻璃，含左右直框與下框
+MAP_SHADE = 0.6  # 走廊本來就亮，凜的手電筒再照上去會整片死白，所以比過場暗一階
+
+
+def glass_wall() -> None:
+    """地圖的隔間直接用過場的畫：接著跑 place_drawn_props.py tianqiong_corridor__frosted_partition。"""
+    panel = Image.open(SCENES / "tianqiong_corridor.webp").convert("RGBA").crop(GLASS_WALL)
+    pen, (w, h) = ImageDraw.Draw(panel), panel.size
+    for x in (0, w - 7):  # 裁斷的兩側補上和中間一樣的直框
+        pen.rectangle((x, 0, x + 6, h), fill=(196, 208, 220, 255), outline=(112, 128, 146, 255))
+    out = ROOT / "assets_src/generated/drawn_props/tianqiong_corridor__frosted_partition.png"
+    panel.convert("RGB").point(lambda v: round(v * MAP_SHADE)).save(out)  # 整塊不透明
+    print(out.name, panel.size)
+
+
+# --- 樣品房：要去量的那扇窗（過場 → 地圖），和量完之後放下遮陽簾的樣子 --------------------------------------
+BLIND = (66, 56, 1406, 872)  # 簾子在原圖裡的範圍，下緣停在硬幣上面
+WINDOW, WINDOW_SHADE = (57, 50, 1417, 1178), 0.74  # 窗框裡到窗台面；外面是白天，比牆亮一階
+
+
+def coin_window() -> None:
+    """兩張都寫成單件：接著跑 place_drawn_props.py clearwater__sill_with_coin clearwater__late_window_shaded。"""
+    window = Image.open(SRC / "window_with_coin.png").convert("RGB").crop((8, 0, 1464, 1856))  # 兩側各有幾格洋紅雜邊
+    window = ImageOps.expand(window, (8, 0), (24, 22, 24))
+    sky = Image.new("L", window.size, round(MAP_SHADE * 255))
+    sky.paste(round(WINDOW_SHADE * 255), WINDOW)
+    window = ImageChops.multiply(window, Image.merge("RGB", (sky,) * 3))
+    shaded, (left, top, right, bottom) = window.copy(), BLIND
+    pen = ImageDraw.Draw(shaded)
+    for y in range(top, bottom - 40, 48):
+        pen.rectangle((left, y, right, y + 47), fill=(133, 124, 109), outline=(36, 31, 27), width=3)
+        pen.rectangle((left + 3, y + 32, right - 3, y + 44), fill=(112, 102, 88))
+    pen.rectangle((left, bottom - 30, right, bottom), fill=(93, 83, 71), outline=(24, 20, 18), width=5)
+    for x in (left + 190, right - 190):
+        pen.rectangle((x - 5, top, x + 5, bottom - 30), fill=(79, 69, 58))
+    pen.rectangle((left, top, right, bottom), outline=(24, 20, 18), width=5)
+    for ident, picture in (("sill_with_coin", window), ("late_window_shaded", shaded)):
+        picture.save(ROOT / f"assets_src/generated/drawn_props/clearwater__{ident}.png")
+        print(ident, picture.size)
+
+
+BUILDS = {"harbor": harbor, "hideout": hideout, "clinic": clinic, "rooftop": rooftop, "office": office,
+          "showroom": showroom, "lounge": lounge, "glass_wall": glass_wall, "coin_window": coin_window}
 
 
 def main() -> int:

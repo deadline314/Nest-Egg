@@ -3262,26 +3262,6 @@
    }
   },
   {
-   "id": "tianqiong_corridor__frosted_partition",
-   "scene": "tianqiong_corridor",
-   "seed": 9076,
-   "fit": "meters",
-   "style": "day",
-   "texture_scale": 6,
-   "prompt": "A modern office partition wall seen from the front: two large frosted glass panes in thin white aluminium frames, a clear strip of ordinary glass at the middle, soft diffuse light behind the frosted glass with indistinct blurry colour blocks, a brushed steel door handle, a thin black base rail, proportions about seven wide to ten tall.",
-   "anchor": {
-    "size": [
-     54.6,
-     78.0
-    ]
-   },
-   "height_m": 2.6,
-   "new": {
-    "display_name": "霧面玻璃隔間",
-    "category": "scene"
-   }
-  },
-  {
    "id": "flood_street__floating_door",
    "scene": "flood_street",
    "seed": 2263,

@@ -494,7 +494,7 @@ def build_showroom():
     a.grid.put(53, 14, '.')
     a.put(53, 19, LATCH_DOOR)
     a.stand(60, 'Ⓤ')
-    a.prop('clearwater__sill_with_coin', 60, react='showroom_late_shade')
+    a.prop('clearwater__sill_with_coin', 60, y=19, support='wall', react='showroom_late_shade')  # 整扇窗連著下面的牆，底邊在地板
     a.prop('clearwater__plain_wall_clock', 57, y=12, support='wall')
     a.prop('sunlit_district__glass_balcony', 65)   # 照原尺寸搭的樣品陽台（BG-124）
     a.stand(76, 'ⅶ')
@@ -519,7 +519,7 @@ def build_office_hall():
     a.prop('tianqiong_corridor__petition_box', 13, y=FLOOR_ROW)   # 公文取件格（BG-45）
     a.stand(28, 'Ⓦ')
     # 擺設改用天穹接待廊這一包（BG-40）：過場舞台用的就是這個地方的背景，可走的關卡要是同一個樣子。
-    # 等候臺是走廊長凳；辦公內門旁是霧面玻璃隔間；牆上是巨幅畫像與燈條。
+    # 等候臺是走廊長凳；辦公內門旁是會議室的玻璃牆，直接裁自過場那張畫（BG-150）；牆上是巨幅畫像與燈條。
     a.prop('tianqiong_corridor__portrait_frame', 21, y=12, support='wall')
     a.prop('tianqiong_corridor__sleek_bench', 26, y=FLOOR_ROW)
     a.stand(36, 'ⅷ')

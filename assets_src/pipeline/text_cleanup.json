@@ -24273,44 +24273,6 @@
     "mezzanine__pipe_manifold_n.png": "017b1944f40a8e4611e37e53fa3bf635a92a49114d4745365eed323fe8e3ef75"
    }
   },
-  "tianqiong_corridor__frosted_partition": {
-   "texture": "art/environment/scene_props/tianqiong_corridor/tianqiong_corridor__frosted_partition.png",
-   "source_sha256": "3ec32c8d551c23f6d69b35e5c981e14044276693853c0feae71ee2c6bd09dbf1",
-   "source_commit": "47e28c37e",
-   "steps": [
-    {
-     "name": "text_1",
-     "polys": [
-      [
-       [
-        231,
-        231
-       ],
-       [
-        242,
-        231
-       ],
-       [
-        242,
-        246
-       ],
-       [
-        231,
-        246
-       ]
-      ]
-     ],
-     "smooth": true,
-     "record": {
-      "pixels_sha256": "fd6b260b49342eb094626fb7717a3f1d75a79b2ae7bf797d2971e41d91adad58"
-     }
-    }
-   ],
-   "result_sha256": {
-    "tianqiong_corridor__frosted_partition.png": "77c56645c2fc28026d0e2570bf5299d6ba0adf03ae01eaec34591c78649aea71",
-    "tianqiong_corridor__frosted_partition_n.png": "720e08afd8a47913db492670aa56983937468a51ec04f340a954e5555f60ebd5"
-   }
-  },
   "zhi__torso": {
    "texture": "art/characters/zhi/parts/torso.png",
    "source_sha256": "3218b04df759424aa22f7e692d679543022709e4e0074688ba81e3c107fdb91c",

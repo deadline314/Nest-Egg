@@ -3476,7 +3476,7 @@
 		"res://data/levels/ch3_showroom.tres": {
 			"layout": "res://data/levels/ch3_showroom_map.json",
 			"level_sha256": "aba1788b519d4e12c5b5235ac5c9ec6db79a56dd0a9bcbad51d0ccea68ea69be",
-			"layout_sha256": "afabb8f31b9e840ddfb29287c27a9dd26e398125cf223b1b804b37806d71d855",
+			"layout_sha256": "e717cb8b023c53c036c4357aa7bf79b4127833fd5ecc7c7c526a8e7c3556830c",
 			"paths": {
 				"res://art/environment/scene_props/clearwater/clearwater__brochure_rack.png": true,
 				"res://art/environment/scene_props/clearwater/clearwater__brochure_rack_n.png": false,

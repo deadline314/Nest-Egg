@@ -62,7 +62,7 @@
     {"id": "clearwater__model_bed", "x": 39, "dx": 6, "ground": true},
     {"id": "clearwater__white_curtains", "x": 45, "y": 16, "support": "wall"},
     {"id": "clearwater__rain_sound_machine", "x": 50, "y": 19},
-    {"id": "clearwater__sill_with_coin", "x": 60, "react": "showroom_late_shade", "ground": true},
+    {"id": "clearwater__sill_with_coin", "x": 60, "y": 19, "support": "wall", "react": "showroom_late_shade"},
     {"id": "clearwater__plain_wall_clock", "x": 57, "y": 12, "support": "wall"},
     {"id": "sunlit_district__glass_balcony", "x": 65, "ground": true}
   ],

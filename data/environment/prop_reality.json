@@ -377,7 +377,7 @@
   "made_of": ["metal", "loose"]
  },
  "revival_lounge__booth_sofa": {
-  "m": 1.06,
+  "m": 0.89,
   "kind": "moves",
   "why": "客人的卡座",
   "who": "復原館",
@@ -2281,12 +2281,12 @@
   "use": "放雨聲，讓客人覺得睡得著"
  },
  "clearwater__sill_with_coin": {
-  "m": 0.44,
+  "m": 1.7,
   "kind": "used",
-  "why": "舊硬幣",
-  "made_of": ["wood", "loose"],
+  "why": "要量的那扇窗，窗台上立著舊硬幣",
+  "made_of": ["glass", "wood", "loose"],
   "who": "以前住這裡的人",
-  "use": "窗台上忘了帶走的硬幣",
+  "use": "量日照用的窗，窗台上還有忘了帶走的硬幣",
   "no_impact": "故事要看的東西"
  },
  "clearwater__plain_wall_clock": {

@@ -25,7 +25,7 @@ OFFICE = Stage(
         background("factory_office"),
         # 百葉窗下半截看得到外面的雨
         {"kind": "window_rain", "windows": [[262.0, 106.0, 208.0, 58.0]], "inside": True},
-        {"kind": "glow", "pos": [222.0, 146.0], "radius": 90, "color": "#ffcf8a", "intensity": 0.8, "additive": True,
+        {"kind": "glow", "pos": [266.0, 184.0], "radius": 90, "color": "#ffcf8a", "intensity": 0.8, "additive": True,
          "alpha": 0.45, "pulse": 0.05, "pulse_depth": 0.1},
     ),
 )

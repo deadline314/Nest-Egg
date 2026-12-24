@@ -472,7 +472,7 @@ STAGED_TALKS = {
         "seated": {"from": LOUNGE_SCENES, "x": 247, "seat_y": 203, "feet_y": 251,
                    "seat_sag": 0.234,  # seat_contact_scan --solve（腳踩 y=251）
                    "reason": "深夜在阿梨的店裡歇腳，坐在吧台凳上和她說話。",
-                   "support": "復原館第三張吧台凳座面：舞台 x=232～262、y=203（舞台 furniture 的 bar_stool_3）；腳踩在凳子底座那一層的地面。"},
+                   "support": "復原館第四張吧台凳座面：舞台 x=232～257、y=203（舞台 furniture 的 bar_stool_4）；腳踩在凳子底座那一層的地面。"},
     },
     "stall": {
         "stage": "ch1_dawn_noodle_stall", "camera": (360, 262, 1.3),

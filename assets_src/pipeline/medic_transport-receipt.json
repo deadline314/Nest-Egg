@@ -1,6 +1,6 @@
 {
   "sources": {
-    "art/environment/scene_props/nursing_ward/nursing_ward__ward_bed.png": "067970f103a05552208472b7961c32b97882f3af2d13bdb726ac50a91e8c3656",
+    "art/environment/scene_props/nursing_ward/nursing_ward__ward_bed.png": "d750c167d142cece42209773cb53708a499f978d9ecc22ec0365f1a5e7791083",
     "art/environment/scene_props/rooftop/rooftop__torn_umbrella_tea.png": "817d8a5dd797bcaf8e0ebd51d1cfb074226104290c9da503ff73d9f7ed7b55a6",
     "art/environment/scene_props/pawnshop_front/pawnshop_front__locked_ledger_box.png": "6e9310565f44214fad674d36670118d9712a21cafc9a884b3acb4aff193a04a5",
     "art/environment/scene_props/yong_hideout/yong_hideout__isolation_box.png": "40b1ad539b19f091b22947e1c7541cac9975d3c5b65c3b8e66935cb04e1e1e71",
@@ -85,7 +85,7 @@
     }
   },
   "outputs": {
-    "ch2_medic_transport__stretcher.png": "15b60b80e1ce40f9166a2f3d0dbea7d2f9790b1c0e5eb04cac6d591baac96500",
+    "ch2_medic_transport__stretcher.png": "490a045bb1358c8e90db542cee9840051de757b80bed04fce438541b1e8ccd48",
     "ch2_medic_transport__stretcher_n.png": "689d361aaec24a87bca698687bf1dbe5d2f755ad4fa877d64e85b31a556be4ae",
     "ch2_medic_transport__pause_lock.png": "51db123ac9672cea7d9957ac58ef80933a05d3950e77a9d3f9707d45462967a8",
     "ch2_medic_transport__pause_lock_n.png": "47756dcc520eec9db185610d94c0988d1db9b7c14d982865015737ca5563aaf3",
