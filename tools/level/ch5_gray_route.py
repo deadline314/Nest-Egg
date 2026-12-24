@@ -10,7 +10,7 @@ LATCH = "ch5_gray_return_unlatched"
 BROADCAST_REQUEST = "ch5_ledger_broadcast_requested"
 PLAZA_PORTAL = "Ⅻ"
 PLAZA_PROMPT = "上港區廣場"
-PLAZA_LOCK = "先去電話亭打給燈，請他幫忙公開帳本。"
+PLAZA_LOCK = "先去電話亭打給燈。"
 ROUTE_LOCKS = {
     "先回當舖，跟葉把話講完。": ("Go back to the pawnshop and finish talking to Ye first.", "先に質屋へ戻って、葉と話を終わらせる。"),
     "付這一期的工錢，或是從港區街道走去電話亭。": ("Pay this shift's wages, or walk to the phone booth by Harbor Street.", "今回の賃金を払うか、港の通りから電話ボックスまで歩く。"),
@@ -51,8 +51,8 @@ def configure(kit, npc_prompts, portal_prompts, portal_locks):
                                   mode=0, style="door", w=32, h=68, prompt=f"{{interact}} {zh}",  # 和港區街道其他門一樣大（BG-124）
                                   requires=gate, locked=locked)
     portal_prompts[PLAZA_PROMPT] = ("Go up to Harbor Plaza", "港の広場に上がる")
-    portal_locks[PLAZA_LOCK] = ("Call Wick from the phone booth and ask him to help make the ledger public first.",
-                                "先に電話ボックスから灯に電話して、帳簿の公開を手伝ってもらう。")
+    portal_locks[PLAZA_LOCK] = ("Call Wick from the phone booth first.",
+                                "先に電話ボックスから灯に電話する。")
     kit.PORTALS[PLAZA_PORTAL] = dict(
         id="phone_plaza", to="res://data/levels/ch6_harbor_plaza.tres", target="plaza_phone",
         mode=0, style="hidden", w=30, h=63, prompt=f"{{interact}} {PLAZA_PROMPT}",

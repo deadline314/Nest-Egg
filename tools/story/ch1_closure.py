@@ -410,7 +410,7 @@ def _handoff(source):
         when=all_of(flag("ch1_disk_delivered"), flag("ch1_disk_receipt_taken"), negate(flag("ch1_market_summary_known"))),
         completion=(grant("ch1_market_summary"), set_flag("ch1_market_summary_known"), set_flag("ch1_handoff_done")),
         staging="只顯完整待查摘要，沒有已付120答案或父女姓名。凜按紙角收筆記。")
-    source.add("ch1_t_handoff_revisit", "F03", (("terminal", "驗收紀錄已保存，請於明天早上到當舖核對報酬。"),
+    source.add("ch1_t_handoff_revisit", "F03", (("terminal", "驗收紀錄已保存。報酬於明天早上發放，請洽您的介紹人。"),
         ("egret", "交完就可以收工啦，妳還站在那邊幹嘛。")), binding="cabinet", when=flag("ch1_handoff_done"))
 
 
@@ -727,7 +727,7 @@ def _optional(source):
     source.add("ch1_t_lamp_voice_prompt", "O03", (("lamp", "幹嘛？我還在啊。"),),
         binding="voice", when=all_of(flag("ch1_recording_heard"), negate(flag("ch1_lamp_voice_asked"))),
         options=(Option("ask", "問燈為什麼像錄音", "ch1_t_lamp_voice_first", "錄音的聲音跟他很像。", intent=(set_flag("ch1_voice_accepted"),)),
-                 Option("return", "先把路走完", None, "不影響現在的主線，下次還能問。")))
+                 Option("return", "先把路走完", None, "下次還能問。")))
     source.add("ch1_t_lamp_voice_first", "O03", (
         ("rin", "電話亭裡面那個錄音，是不是你的聲音？"),
         ("lamp", "那個喇叭那麼爛，誰的聲音放出來都像我啦。"),
@@ -796,11 +796,11 @@ def _quests(source):
             (step("回廚房吃老K留的晚飯", "ch1_dinner_done", "dinner"), step("上屋頂聽鷺講工作的事", "ch1_heard_brief", "brief"))),
         Quest("ch1_take_disk", "main", "到碼頭倉庫取回資料盤", "賺到這筆，離晴岸的房子又近一點。資料盤在倉庫的保險箱裡。市集今晚封路，燈會帶你走碼頭。", "", "ledger_disk_obtained",
             (step("擊倒看門狗，打開倉庫隔牆", "watchdog_defeated", "watchdog"),
-             step("打開水閘，看浮橋還在不在", "ch1_flood_gate_open", "flood"), step("打開保險箱，取出資料盤", "ledger_disk_obtained", "disk_pickup")),
+             step("打開水閘，往倉庫裡面走", "ch1_flood_gate_open", "flood"), step("打開保險箱，取出資料盤", "ledger_disk_obtained", "disk_pickup")),
             ("ch1_heard_brief",), ("ch1_heard_brief",), "還沒聽鷺講完。", "上屋頂找鷺，聽她講完怎麼回來。", completion_requires_steps=True),
         Quest("ch1_handoff_disk", "main", "把資料盤交到館外交接櫃", "從倉庫上層的出口走，就會到復原館外。櫃子收了盤會給你回執，明天早上拿它領錢。", "", "ch1_handoff_done",
             (step("從樓上的出口走，把盤放進館外的交接櫃", "ch1_disk_delivered", "cabinet"), step("從交接櫃拿驗收回執", "ch1_disk_receipt_taken", "cabinet"),
-             step("把 M17 那筆帳抄一份帶走", "ch1_handoff_done", "cabinet")), ("ledger_disk_obtained",), ("ledger_disk_obtained",), "還沒拿到資料盤。", "回保險箱拿盤。盤已經交了，可以到櫃子補印回執。"),
+             step("在交接櫃把有問題的那筆帳抄下來", "ch1_handoff_done", "cabinet")), ("ledger_disk_obtained",), ("ledger_disk_obtained",), "還沒拿到資料盤。", "回保險箱拿盤。盤已經交了，可以到櫃子補印回執。"),
         Quest("ch1_close_evening", "main", "忙完了，去吃點東西", "盤交出去了。復原館的燈還亮著，吧台有賣湯。", "", "ch1_supper_done",
             (step("進復原館，跟吧台的人點東西", "ch1_met_ali", "ali_lounge"), step("問阿梨怎麼還沒回家", "ch1_lounge_evening_done", "ali_lounge"),
              step("到麵攤，決定要不要留下來", "ch1_supper_done", "ali_stall")), ("ch1_handoff_done",), ("ch1_handoff_done",), "還沒決定要不要留下來。", "到麵攤找阿梨。錢不夠可以先欠著。"),
@@ -809,7 +809,7 @@ def _quests(source):
             ("ch1_supper_done",), ("ch1_supper_done",), "還沒跟阿梨道別。", "先到麵攤找阿梨。"),
         Quest("ch1_next_morning", "main", "明早核對回執與市集附件", "原盤已交，摘要顯示代收缺付款附件。鷺約好明早核對800報酬與80抽成。", "淨額720只在次晨確認後入帳。", "ch2_previous_job_settled",
             (step("次晨在當舖核對交盤回執與報酬", "ch2_previous_job_settled", "next_morning"),), ("ch1_complete",), ("ch1_complete",), "這個版本尚未包含第二章。", "第一章進度已保存；待正式第二章入口繼續。"),
-        Quest("sq8_ch1_labels", "side", "讀老K留下的四張標籤", "貨架上有些東西一直沒賣，老K還記得是誰的。", "", "sq8_first_labels_done",
+        Quest("sq8_ch1_labels", "side", "讀貨架上的四張標籤", "貨架上有些東西一直沒賣，老K還記得是誰的。", "", "sq8_first_labels_done",
             tuple(step(f"讀{label}的標籤", f"ch1_label_{name}_seen", f"label_{name}") for name, label in (("watch", "懷錶"), ("guitar", "吉他"), ("raincoat", "雨衣"), ("fare", "船錢罐"))), ("ch1_labels_started",)),
         Quest("sq2_ch1_sunday", "side", "問鷺禮拜天要做什麼", "鷺今晚不一起去，也沒說要去哪裡。", "", "asked_egret_sunday",
             (step("在屋頂問鷺今晚跟禮拜天的事", "asked_egret_sunday", "brief"),), ("ch1_sunday_accepted",), ("ch1_heard_brief",), "還沒聽鷺講工作的事。", "先聽鷺講完工作的事，之後再問。"),

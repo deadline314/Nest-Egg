@@ -50,7 +50,7 @@ def add_thorn_hints(source, dispatch) -> None:
 
     source.documents[SLIP] = {
         "name": "點歌單", "description": "夾在點歌簿裡的單子，歌名是《借傘謠》。",
-        "body": "歌名：《借傘謠》。點歌人：守衛室。播出時間：禮拜五晚上九點。想說的話那一欄寫了又塗掉，只看得出一個「媽」字。",
+        "body": "點歌人寫的是守衛室，點的是《借傘謠》，希望電台在禮拜五晚上九點播。想說的話那一欄寫了又塗掉，只看得出一個「媽」字。",
         "icon": "doc_stub", "source_actor": f"ch6_{BOOK}",
     }
     source.add("ch6_t_request_book", "6.05", (("label", "點歌簿翻在這個月。每個禮拜五都有人點《借傘謠》，點歌人都寫守衛室。"),),

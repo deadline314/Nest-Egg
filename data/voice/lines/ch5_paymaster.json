@@ -93,11 +93,11 @@
   ],
   "ch5_t_read_bian_coat": [
    ["ch5_t_read_bian_coat_01","外套裡面有縫名字，叫必安。……這個章，我在阿梨那邊看過。","上着の裏に名前が縫ってある。必安。……この判子、梨のところで見た。","There's a name sewn inside the coat. Bian. ...I've seen this stamp before, at Pear's.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
-   ["ch5_t_read_bian_coat_02","單子上寫的日期不是今天。……所以他今天沒有來嗎？","伝票の日付、今日じゃない。……今日は来てないってこと？","The date on the slip isn't today. ...So he didn't come in today?",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"rhetorical"}]
+   ["ch5_t_read_bian_coat_02","單子上寫的日期不是今天。……那他今天來做什麼？","伝票の日付、今日じゃない。……じゃあ、今日は何しに来たんだ？","The slip isn't for today. ...So what was he here for?",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"question"}]
   ],
   "ch5_t_read_bian_coat_with_cloth": [
    ["ch5_t_read_bian_coat_with_cloth_01","外套裡面有縫名字，叫必安。……這個章，我在阿梨那邊看過。","上着の裏に名前が縫ってある。必安。……この判子、梨のところで見た。","There's a name sewn inside the coat. Bian. ...I've seen this stamp before, at Pear's.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
-   ["ch5_t_read_bian_coat_with_cloth_02","單子上寫的日期不是今天。……所以他今天沒有來嗎？","伝票の日付、今日じゃない。……今日は来てないってこと？","The date on the slip isn't today. ...So he didn't come in today?",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"rhetorical"}],
+   ["ch5_t_read_bian_coat_with_cloth_02","單子上寫的日期不是今天。……那他今天來做什麼？","伝票の日付、今日じゃない。……じゃあ、今日は何しに来たんだ？","The slip isn't for today. ...So what was he here for?",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"question"}],
    ["ch5_t_read_bian_coat_with_cloth_03","縫線跟我撿到的那塊灰布一模一樣。原來每次都是你載我。","縫い目が、拾った灰色の布とまったく同じだ。いつも運んでくれてたの、あんただったんだ。","The stitching's just like that piece of gray cloth I found. So it was you carrying me home every time.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
   ],
   "ch5_t_revisit_bian_coat": [

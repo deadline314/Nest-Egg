@@ -92,7 +92,7 @@ NPCS = {
 PORTALS = {
     # 當舖（早上）
     'F': dict(id='pawn_front', to=AREA('harbor_street'), target='street_home', mode=0, prompt='{interact} 出門', style='door', w=32, h=68,
-              requires='ch2_brief_done', locked='鷺在屋頂茶座等你，查核證在她那裡。'),
+              requires='ch2_brief_done', locked='鷺在屋頂茶座等你。'),
     'S': dict(id='pawn_stairs', to=AREA('rooftop'), target='roof_stairs', mode=0, prompt='{interact} 上屋頂', style='ladder', w=20, h=152,
               requires='ch2_morning_settled', locked='昨晚的報酬還沒跟老K對完。'),
     'K': dict(id='pawn_basement', to='', target='', mode=0, prompt='{interact} 地下室', locked='地下室的門鎖著，老K說裡面在漏水。', style='hidden', w=32, h=48),
@@ -122,15 +122,15 @@ PORTALS = {
     'Ⅺ': dict(id='loading_sc1', to=AREA('market'), target='market_sc1', mode=0, prompt='{interact} 走橋梯回代收處', style='hidden', w=32, h=56,
               requires='ch2_sc1_open', locked='橋梯還收著，旁邊的拉桿可以放下來。'),
     'Ⅻ': dict(id='loading_ledger', to=AREA('ledger_front'), target='front_loading', mode=0, prompt='{interact} 進北棟貨門', style='door', w=28, h=56,
-              requires='ch2_market_reconciled', locked='先拿到今天的代收簿，才知道錢送去哪裡。'),
+              requires='ch2_market_reconciled', locked='先拿到今天的代收簿。'),
     # 帳房前室
     'ⅰ': dict(id='front_loading', to=AREA('loading'), target='loading_ledger', mode=0, prompt='{interact} 回裝卸間', style='door', w=28, h=56),
     'ⅱ': dict(id='front_office', to=AREA('ledger_office'), target='office_front', mode=0, prompt='{interact} 進二樓帳房', style='door', w=28, h=56,
-              requires='ch2_yong_intro_seen', locked='先敲門，看阿勇要怎麼對這筆帳。'),
+              requires='ch2_yong_intro_seen', locked='先敲門找阿勇。'),
     # 二樓帳房
     'ⅲ': dict(id='office_front', to=AREA('ledger_front'), target='front_office', mode=0, prompt='{interact} 回前室', style='door', w=28, h=56),
     'ⅳ': dict(id='office_family', to=AREA('market_gate'), target='gate_family', mode=0, prompt='{interact} 走家屬出口到市集電話亭', style='door', w=28, h=56,
-              requires='ch2_egret_transport_done', locked='先撐開家屬出口，讓人把鷺抬出去。',
+              requires='ch2_egret_transport_done', locked='先撐開家屬出口。',
               look='iron_gate'),   # 過場舞台 S13 的家屬出口：加鍊子的鐵柵門（NE-462）
     # 阿梨小廚房的後窗（NE-299）：和公眾攤道雨棚上層的「market_roof」互通
     '⇥': dict(id='home_roof', to=AREA('market'), target='market_roof', mode=0, prompt='{interact} 從後窗爬到雨棚上', style='door', w=24, h=44),

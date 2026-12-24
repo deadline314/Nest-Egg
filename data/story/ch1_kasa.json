@@ -617,7 +617,7 @@
      "title_en": "Beat the Watchdog and open the warehouse partition"
     },
     {
-     "title": "打開水閘，看浮橋還在不在",
+     "title": "打開水閘，往倉庫裡面走",
      "complete_flag": "ch1_flood_gate_open",
      "location": {
       "level": "res://data/levels/ch1_warehouse.tres",
@@ -626,8 +626,8 @@
        54
       ]
      },
-     "title_ja": "水門を開けて、浮き橋が残っているか見る",
-     "title_en": "Open the floodgate and see if the floating bridge is still there"
+     "title_ja": "水門を開けて、倉庫の奥へ進む",
+     "title_en": "Open the floodgate and head deeper into the warehouse"
     },
     {
      "title": "打開保險箱，取出資料盤",
@@ -696,7 +696,7 @@
      "title_en": "Take the receipt from the handoff locker"
     },
     {
-     "title": "把 M17 那筆帳抄一份帶走",
+     "title": "在交接櫃把有問題的那筆帳抄下來",
      "complete_flag": "ch1_handoff_done",
      "location": {
       "level": "res://data/levels/ch1_handoff.tres",
@@ -705,8 +705,8 @@
        19
       ]
      },
-     "title_ja": "整理番号M17の記録を写して持っていく",
-     "title_en": "Copy the M17 entry and take it with you"
+     "title_ja": "受け渡しロッカーで、おかしな記録を書き写す",
+     "title_en": "Copy down the odd entry at the handoff locker"
     }
    ],
    "visible_flags": [
@@ -846,7 +846,7 @@
   {
    "id": "sq8_ch1_labels",
    "kind": "side",
-   "title": "讀老K留下的四張標籤",
+   "title": "讀貨架上的四張標籤",
    "background": "貨架上有些東西一直沒賣，老K還記得是誰的。",
    "reward": "",
    "complete_flag": "sq8_first_labels_done",
@@ -907,8 +907,8 @@
    "visible_flags": [
     "ch1_labels_started"
    ],
-   "title_ja": "老Kが書いた四枚の札を読む",
-   "title_en": "Read the four tags Old K left",
+   "title_ja": "棚の札を四枚読む",
+   "title_en": "Read the four tags on the shelf",
    "background_ja": "棚には、ずっと売らずにいる品がある。老Kは誰のものかまだ覚えている。",
    "background_en": "Some things on the shelves have never been sold. Old K still remembers whose they are."
   },
@@ -2604,9 +2604,9 @@
     {
      "do": "say",
      "speaker": "terminal",
-     "text": "驗收紀錄已保存，請於明天早上到當舖核對報酬。",
-     "ja": "検収の記録を保存しました。明日の朝、質屋で報酬をお受け取りください。",
-     "en": "Your delivery has been recorded. Please settle your payment at the pawnshop tomorrow morning."
+     "text": "驗收紀錄已保存。報酬於明天早上發放，請洽您的介紹人。",
+     "ja": "検収記録を保存しました。報酬は明朝のお支払いです。紹介者にお尋ねください。",
+     "en": "Acceptance record saved. Payment is issued tomorrow morning. Please see your agent."
     },
     {
      "do": "say",
@@ -8363,11 +8363,11 @@
       {
        "id": "return",
        "text": "先把路走完",
-       "explanation": "不影響現在的主線，下次還能問。",
+       "explanation": "下次還能問。",
        "ja": "先に道を進む",
        "en": "Keep going for now",
-       "explanation_ja": "本筋には影響しない。あとでまた聞ける。",
-       "explanation_en": "It won't affect the main story. You can ask next time."
+       "explanation_ja": "次の機会にまた聞ける。",
+       "explanation_en": "You can ask next time."
       }
      ],
      "ja": "なに？　まだいるよ。",
@@ -10705,7 +10705,7 @@
       {
        "id": "egret_brief_revisit",
        "text": "再問一次回程跟交接櫃。",
-       "explanation": "想多問再問，不影響主線。",
+       "explanation": "不急，想問再問。",
        "target": "ch1_t_egret_brief_revisit",
        "when": {
         "flag": "ch1_heard_brief",
@@ -10713,8 +10713,8 @@
        },
        "ja": "帰り道と受け渡しロッカーのことをもう一度聞く",
        "en": "Ask again about the way back and the handoff locker",
-       "explanation_ja": "聞かなくても本筋には影響しない。",
-       "explanation_en": "You don't have to ask. It won't affect the main story."
+       "explanation_ja": "急がなくていい。聞きたければどうぞ。",
+       "explanation_en": "No rush. Ask if you like."
       },
       {
        "id": "leave",
@@ -10787,7 +10787,7 @@
       {
        "id": "ali_death_topic",
        "text": "聊今天復原的事。",
-       "explanation": "想多問再問，不影響主線。",
+       "explanation": "不急，想問再問。",
        "target": "ch1_t_ali_death_topic",
        "when": {
         "all": [
@@ -10807,13 +10807,13 @@
        },
        "ja": "今日の復元のことを話す",
        "en": "Talk about today's restoration",
-       "explanation_ja": "聞かなくても本筋には影響しない。",
-       "explanation_en": "You don't have to ask. It won't affect the main story."
+       "explanation_ja": "急がなくていい。聞きたければどうぞ。",
+       "explanation_en": "No rush. Ask if you like."
       },
       {
        "id": "ali_late_topic",
        "text": "聊這麼晚怎麼還在外面。",
-       "explanation": "想多問再問，不影響主線。",
+       "explanation": "不急，想問再問。",
        "target": "ch1_t_ali_late_topic",
        "when": {
         "flag": "ch1_met_ali",
@@ -10821,8 +10821,8 @@
        },
        "ja": "こんな遅くまで外にいることを話す",
        "en": "Talk about being out this late",
-       "explanation_ja": "聞かなくても本筋には影響しない。",
-       "explanation_en": "You don't have to ask. It won't affect the main story."
+       "explanation_ja": "急がなくていい。聞きたければどうぞ。",
+       "explanation_en": "No rush. Ask if you like."
       },
       {
        "id": "evening",

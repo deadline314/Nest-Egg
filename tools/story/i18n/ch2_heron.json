@@ -39,10 +39,6 @@
   "ja": "聞かずに娘のふりをする。",
   "en": "Play his daughter without asking."
  },
- "不影響主線。": {
-  "ja": "本筋には影響しない。",
-  "en": "It won't affect the main story."
- },
  "不替朋友回答，把筆交給他。": {
   "ja": "友達の代わりに答えず、ペンを渡す。",
   "en": "Don't answer for his friend. Hand him the pen."
@@ -62,10 +58,6 @@
  "今天先不問。": {
   "ja": "今日は聞かない",
   "en": "Don't ask today"
- },
- "今晚先念三個人的名字。陳海生、周美蘭、林兆安，你們的家人有來找過你們。": {
-  "ja": "今夜はまず、三人の名前を読みます。陳海生さん、周美蘭さん、林兆安さん。ご家族が捜しに来ました。",
-  "en": "I will read three names first tonight. Chen Haisheng, Zhou Meilan, Lin Zhao'an. Your families have come looking for you."
  },
  "他剛說過不要這句。": {
   "ja": "その言葉は要らないと、さっき言われた。",
@@ -278,10 +270,6 @@
  "記下地址，先走。": {
   "ja": "住所を覚えて、先に行く",
   "en": "Remember the address and go"
- },
- "想問再問，不影響主線。": {
-  "ja": "聞かなくても本筋には影響しない。",
-  "en": "You don't have to ask. It won't affect the main story."
  },
  "右邊還在滴水。": {
   "ja": "右はまだ水が垂れている。",
@@ -606,10 +594,6 @@
  "收據寫本金200、已付的120裡有100是本金。": {
   "ja": "領収書には元本200とあり、支払い済みの120のうち100が元本だった。",
   "en": "The receipt lists principal of 200, and 100 of the 120 paid was principal."
- },
- "收據上寫，錢都送到阿勇的帳房去了。": {
-  "ja": "受領証によると、集めたお金はみんな勇の帳場に運ばれている。",
-  "en": "The receipt says all the money goes to Yong's ledger office."
  },
  "收據的120裡，100是本金，20是利息，要分開算。": {
   "ja": "領収書の120には元本100と利息20が含まれている。それぞれ分けて比べよ。",
@@ -1339,10 +1323,6 @@
   "ja": "弁償なんてするもんか。天穹に払わせな。",
   "en": "Pay for it, my foot. Let Skydome pay."
  },
- "阿勇說他也是照上面給的表在收錢。他說那張表在夾層的診所。": {
-  "ja": "勇は、上から来る表のとおりに集めてるだけだって。その表、中層の診療所にあるらしい。",
-  "en": "Yong says he just collects what the sheet from upstairs tells him to. He says it's kept at the clinic on the mezzanine."
- },
  "從夾層再上去就是晴岸了欸。妳是真的要去查表，還是想去看房子？": {
   "ja": "中層からもう一つ上がれば晴岸じゃないか。ほんとに表を調べに行くのかい？　それとも家を見に行くのかい？",
   "en": "Go up from the mezzanine and you're on the Far Shore. Are you really going to check a sheet, or do you want to look at houses?"
@@ -1619,10 +1599,6 @@
   "ja": "外の預かり棚に置いといて、梨が見ててくれるから。蓋はきつく閉めてね、漏れるの。",
   "en": "Just put it on the drop-off shelf outside. Pear's keeping an eye on it for me. Make sure the lid's on tight or it'll leak."
  },
- "有人請我幫忙送湯過來。她先生今天早上會醒來。": {
-  "ja": "スープを届けてって頼まれた。旦那さんが今朝起きるらしい。",
-  "en": "Somebody asked me to drop off some soup. Her husband's waking up this morning."
- },
  "他有喝到湯了！阿梨說他一醒來就一直抱著那個壺。": {
   "ja": "スープ、飲んだって！　起きてからずっとあの瓶を抱えてたって、梨が言ってた。",
   "en": "He got his soup! Pear says he hugged that flask from the minute he woke up."
@@ -1766,10 +1742,6 @@
  "妳拿三張影印的紙來，就想叫我不要收錢？": {
   "ja": "写しを三枚持ってきて、金を取るなってか？",
   "en": "You bring me three photocopies and tell me not to collect?"
- },
- "這二十她付過了。": {
-  "ja": "この二十は、あの子はもう払ってる。",
-  "en": "She already paid this twenty."
  },
  "你把原本的帳拿出來，我們對一下就知道了。": {
   "ja": "元の帳簿を出しな。突き合わせりゃ分かることさ。",
@@ -2474,5 +2446,37 @@
  "榕借了三百塊，十月十四日已經全部還完。最下面用粗筆寫了一個「清」，旁邊簽著「勇」。": {
   "ja": "榕は三百借りて、十月十四日に全部返し終えた。一番下に太いペンで「済」とあり、横に「勇」と署名がある。",
   "en": "Banyan borrowed 300 and paid it all back by October 14. At the bottom, in thick pen, it says \"Paid.\" It is signed \"Yong.\""
+ },
+ "下次還能問。": {
+  "ja": "次の機会にまた聞ける。",
+  "en": "You can ask next time."
+ },
+ "今天先念三個人的名字。陳海生、周美蘭、林兆安，你們的家人有來找過你們。": {
+  "ja": "今日はまず、三人の名前を読みます。陳海生さん、周美蘭さん、林兆安さん。ご家族が捜しに来ました。",
+  "en": "I will read three names first today. Chen Haisheng, Zhou Meilan, Lin Zhao'an. Your families have come looking for you."
+ },
+ "不急，想問再問。": {
+  "ja": "急がなくていい。聞きたければどうぞ。",
+  "en": "No rush. Ask if you like."
+ },
+ "代收簿最後面寫，收來的錢都送到北棟二樓。": {
+  "ja": "帳面の最後に、集めた金は北棟の二階へ、と書いてある。",
+  "en": "The last page of the collection book says all the money goes to the second floor of the north block."
+ },
+ "阿勇說他也是照上面給的表在收錢。帳上有寫，那張表在夾層的診所。": {
+  "ja": "勇も、上から来る表どおりに集めてるだけだって。その表は中層の診療所にあるって、帳簿に書いてあった。",
+  "en": "Yong says he just collects off a sheet they send down. The ledger says that sheet's at the clinic on the mezzanine."
+ },
+ "妳先去忙啦，我水才剛放上去燒。等一下路過再來喝。": {
+  "ja": "先に用を済ませてきな。湯は今かけたところだ。帰りに寄って飲んでいけ。",
+  "en": "Go on, do what you've got to do. I only just put the water on. Stop by for a cup on your way back."
+ },
+ "有人請我幫忙送湯過來，是要給她先生醒來喝的。": {
+  "ja": "スープを届けてって頼まれた。旦那さんが起きたら飲ませたいんだって。",
+  "en": "Somebody asked me to drop off some soup. It's for her husband, for when he wakes up."
+ },
+ "這二十塊，阿梨已經付過了。": {
+  "ja": "この二十は、梨がもう払ってる。",
+  "en": "Pear already paid this twenty."
  }
 }

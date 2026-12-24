@@ -338,8 +338,8 @@ def build_spec():
         for binding in POINTS
     })
     source.quests.append(Quest(
-        "ch4_ward_visit", "main", "帶回執去病房看棠",
-        "鷺在夾層病房外面等，約好先看回執。",
+        "ch4_ward_visit", "main", "帶回執去病房找鷺",
+        "約好的禮拜天到了。鷺在夾層病房外面的櫃檯等你。",
         "", CONSENT,
         (QuestStep("請老K把回執裝進防水袋。", WRAPPED, "old_k"),
          QuestStep("去外櫃檯找鷺簽訪客簿。", SIGNED, "egret"),
@@ -351,7 +351,7 @@ def build_spec():
         "", COLLECTED,
         (QuestStep("看走廊桌邊的示範。", DESK, "desk_demo"),
          QuestStep("到窗邊上層看收音機的示範。", VOICE, "voice_demo"),
-         QuestStep("回床頭櫃，照著示範做兩次。", COLLECTED, "cabinet")),
+         QuestStep("回床頭櫃，照兩段示範打開櫃子。", COLLECTED, "cabinet")),
         visible_flags=(CONSENT,), completion_requires_steps=True,
     ))
     source.quests.append(Quest(
@@ -364,8 +364,8 @@ def build_spec():
         visible_flags=(COLLECTED,), completion_requires_steps=True,
     ))
     source.quests.append(Quest(
-        "ch4_sweep_demonstration", "main", "在固定地面試一次清掃線",
-        "舊廠的清掃裝置掃過去，有標記的掩體會不見。",
+        "ch4_sweep_demonstration", "main", "先試一次清掃線",
+        "清掃線掃過去，東西就不見了。先拿一個箱子試試看。",
         "", SWEEP,
         (QuestStep("在裝卸帶試一次清掃線。", SWEEP, "sweep_console"),),
         visible_flags=(FLOOR,),
@@ -381,7 +381,7 @@ def build_spec():
 
     source.quests.append(Quest(
         "ch4_factory_work", "main", "通過清理工作帶",
-        "白線會掃過測試箱和高架。可以在工作臺旁邊等，也可以換一層走。",
+        "原帳辦公室在工作帶的另一頭。白線會掃過上面的高架，可以躲在工作臺旁邊，也可以換一層走。",
         "", WORK_CROSSED,
         (QuestStep("避開白框，到工作帶另一頭看讀數。", WORK_CROSSED, "work_observation"),),
         visible_flags=(BRIEFED,),

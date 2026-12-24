@@ -632,7 +632,7 @@ func _test_toast_reading_space() -> void:
 	banner.position = Vector2(220, 112)
 	banner.center_x = 320
 	ui.add_child(banner)
-	banner.show_text("有人守著保險箱，要小心。", UiBanner.Kind.INFO, 0.4)
+	banner.show_text("有人守著保險箱。", UiBanner.Kind.INFO, 0.4)
 	await frames(2)
 	var inverse := runner.get_viewport().get_canvas_transform().affine_inverse()
 	var toast := inverse * (banner.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, banner.size))

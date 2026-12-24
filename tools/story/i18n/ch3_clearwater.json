@@ -299,14 +299,6 @@
   "ja": "水に浸かった線だけを切る。",
   "en": "This only cuts the line that got wet."
  },
- "想多知道再問，不影響主線。": {
-  "ja": "聞かなくても本筋には影響しない。",
-  "en": "You don't have to ask. It won't affect the main story."
- },
- "不問也沒關係，主線照樣走。": {
-  "ja": "聞かなくても本筋には影響しない。",
-  "en": "You don't have to ask. It won't affect the main story."
- },
  "剛才沒看清的話，可以再看一次。": {
   "ja": "さっき読めなかったなら、もう一度見られる。",
   "en": "If you couldn't read it before, you can look again."
@@ -2130,5 +2122,9 @@
  "拖鞋放在這裡，那這個人是穿什麼回去的？": {
   "ja": "スリッパがここにあるなら、この人、何を履いて帰ったの？",
   "en": "If the slippers are here, what did they wear home?"
+ },
+ "不急，想問再問。": {
+  "ja": "急がなくていい。聞きたければどうぞ。",
+  "en": "No rush. Ask if you like."
  }
 }

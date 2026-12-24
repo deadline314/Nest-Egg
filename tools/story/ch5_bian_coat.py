@@ -13,7 +13,7 @@ def install(source, dispatch, chapter):
     dispatch[COAT] = ["ch5_t_revisit_bian_coat", READ_WITH_CLOTH, READ]
     lines = (
         ("rin", "外套裡面有縫名字，叫必安。……這個章，我在阿梨那邊看過。"),
-        ("rin", "單子上寫的日期不是今天。……所以他今天沒有來嗎？"),
+        ("rin", "單子上寫的日期不是今天。……那他今天來做什麼？"),
     )
     ready = all_of(flag(LOCK), negate(flag(COAT_KNOWN)))
     cloth = item("ch1_grey_cloth")

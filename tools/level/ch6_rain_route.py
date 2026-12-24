@@ -20,19 +20,19 @@ PORTALS = (
     ("ⅺ", "porch_public_rain", "ch6_rain_chase_alley", "rain_public_porch", "door", "", "",
      ("回市集外街", "Go back to the street beside the market", "市場の外の通りに戻る")),
     ("ⅻ", "rain_eaves_porch", "ch6_ali_homefront", "porch_eaves_rain", "hidden", ON_TIME,
-     "先走到便門應聲，問阿梨要去哪裡。", ("從便門到門廊", "Go through the side door to the front porch", "勝手口から玄関先へ行く")),
+     "先到便門，問阿梨要去哪裡。", ("從便門到門廊", "Go through the side door to the front porch", "勝手口から玄関先へ行く")),
     ("◈", "porch_eaves_rain", "ch6_rain_chase_alley", "rain_eaves_porch", "hidden", ON_TIME,
-     "便門還沒開，阿梨還沒回話。", ("回屋簷便門", "Go back to the side door under the eaves", "軒下の勝手口に戻る")),
+     "阿梨還沒回話。", ("回屋簷便門", "Go back to the side door under the eaves", "軒下の勝手口に戻る")),
     ("◇", "porch_market", "ch6_rain_chase_alley", "rain_market", "door", ARRIVED,
-     "先到亮燈的地方，看阿梨留了什麼話。", ("從後門回市集路口", "Take the back door to the market corner", "裏口から市場の角に戻る")),
+     "先看阿梨在門口留的話。", ("從後門回市集路口", "Take the back door to the market corner", "裏口から市場の角に戻る")),
     ("◆", "rain_market", "ch6_ali_homefront", "porch_market", "door", ARRIVED,
      "後門還沒開，先問阿梨。", ("從市集路口回門廊", "Go back to the front porch from the market corner", "市場の角から玄関先に戻る")),
 )
 LOCKS = {
     "先從錄音室接到燈轉來的電話。": ("Take the call Wick is passing along in the booth first.", "先に、灯が回してくれる電話を録音室で受ける。"),
-    "先走到便門應聲，問阿梨要去哪裡。": ("Go answer at the side door and ask Pear where she's going first.", "先に勝手口で返事をして、梨にどこへ行くのか聞く。"),
-    "便門還沒開，阿梨還沒回話。": ("The side door isn't open yet. Pear hasn't answered.", "勝手口はまだ開いていない。梨の返事がまだない。"),
-    "先到亮燈的地方，看阿梨留了什麼話。": ("Go to the lit porch and see what message Pear left first.", "先に明かりのついた所へ行って、梨の書き置きを見る。"),
+    "先到便門，問阿梨要去哪裡。": ("Go to the side door first and ask Pear where she's going.", "先に勝手口へ行って、梨にどこへ行くのか聞く。"),
+    "阿梨還沒回話。": ("Pear hasn't answered yet.", "梨の返事がまだない。"),
+    "先看阿梨在門口留的話。": ("Read the message Pear left at the door first.", "先に、戸口にある梨の書き置きを見る。"),
     "後門還沒開，先問阿梨。": ("The back door isn't open yet. Ask Pear first.", "裏口はまだ開いていない。先に梨に聞く。"),
 }
 OBJECTS = (

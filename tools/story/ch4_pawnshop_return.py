@@ -193,8 +193,8 @@ def add_pawnshop_return(source, dispatch):
         (("old_k", "妳回來啦？今天怎麼這麼晚，湯我都熱三次了。鷺怎麼沒有跟妳一起回來？"),),
         when=all_of(may_return, negate(flag(HEARD))),
         options=(
-            Option("sit", "跟老K講原帳的事。", "ch4_t_homecoming",
-                   "把工廠裡的事告訴他。"),
+            Option("sit", "跟老K說鷺沒有回來。", "ch4_t_homecoming",
+                   "告訴他工廠裡發生的事。"),
             Option("later", "等一下再說。", None, "先在店裡休息一下。"),
         ),
         cancel_choice_on_back=True,
@@ -211,8 +211,8 @@ def add_pawnshop_return(source, dispatch):
     )
     source.quests.append(Quest(
         "ch4_homecoming", "main", "把原帳帶回當舖",
-        "工廠的原帳上，有一個簽名被遮住了。",
+        "帳抄回來了，鷺沒有醒過來。老K還在等你們回去吃飯。",
         "", HEARD,
-        (QuestStep("回當舖，把原帳的事跟老K說。", HEARD, "old_k"),),
+        (QuestStep("回當舖找老K。", HEARD, "old_k"),),
         visible_flags=(ROOF_HEARD,),
     ))

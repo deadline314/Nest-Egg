@@ -35,10 +35,6 @@
   "ja": "借用書は書かない。お金も引かれない。",
   "en": "No IOU, no charge."
  },
- "不影響現在的主線，下次還能問。": {
-  "ja": "本筋には影響しない。あとでまた聞ける。",
-  "en": "It won't affect the main story. You can ask next time."
- },
  "不點也不扣錢，之後還可以再問。": {
   "ja": "頼まなければお金は引かれない。あとでまた聞ける。",
   "en": "You won't be charged. You can ask again later."
@@ -62,10 +58,6 @@
  "抄一份帶走": {
   "ja": "写しを取って持っていく",
   "en": "Make a copy and take it"
- },
- "把 M17 那筆帳抄一份帶走": {
-  "ja": "整理番号M17の記録を写して持っていく",
-  "en": "Copy the M17 entry and take it with you"
  },
  "先不問": {
   "ja": "今は聞かない",
@@ -163,10 +155,6 @@
   "ja": "麺だけ食べる。お金は要らない。",
   "en": "Just the noodles. No charge."
  },
- "想多問再問，不影響主線。": {
-  "ja": "聞かなくても本筋には影響しない。",
-  "en": "You don't have to ask. It won't affect the main story."
- },
  "吃完飯，上屋頂找鷺": {
   "ja": "食べ終えたら屋上へ行き、鷺を探す",
   "en": "Eat, then go up to the roof and find Egret"
@@ -250,10 +238,6 @@
  "拿走布角，茶留著。": {
   "ja": "布だけ取って、お茶は置いていく。",
   "en": "Take the cloth and leave the tea."
- },
- "打開水閘，看浮橋還在不在": {
-  "ja": "水門を開けて、浮き橋が残っているか見る",
-  "en": "Open the floodgate and see if the floating bridge is still there"
  },
  "還沒答應，可以回去重新選。": {
   "ja": "まだ返事はしていない。戻って選び直せる。",
@@ -543,10 +527,6 @@
   "ja": "懐中時計の札を読む",
   "en": "Read the pocket watch's tag"
  },
- "讀老K留下的四張標籤": {
-  "ja": "老Kが書いた四枚の札を読む",
-  "en": "Read the four tags Old K left"
- },
  "讀船錢罐的標籤": {
   "ja": "渡し賃の缶の札を読む",
   "en": "Read the fare jar's tag"
@@ -650,10 +630,6 @@
  "首次建檔與一般復原不同，請依服務人員指示辦理。": {
   "ja": "初回の登録は通常の復元とは異なります。サービス担当者の指示に従って手続きしてください。",
   "en": "First-time registration differs from standard restoration. Please follow the instructions of the service staff."
- },
- "驗收紀錄已保存，請於明天早上到當舖核對報酬。": {
-  "ja": "検収の記録を保存しました。明日の朝、質屋で報酬をお受け取りください。",
-  "en": "Your delivery has been recorded. Please settle your payment at the pawnshop tomorrow morning."
  },
  "鷺": {
   "ja": "鷺",
@@ -2230,5 +2206,29 @@
  "帳本": {
   "ja": "帳簿",
   "en": "Ledger"
+ },
+ "下次還能問。": {
+  "ja": "次の機会にまた聞ける。",
+  "en": "You can ask next time."
+ },
+ "在交接櫃把有問題的那筆帳抄下來": {
+  "ja": "受け渡しロッカーで、おかしな記録を書き写す",
+  "en": "Copy down the odd entry at the handoff locker"
+ },
+ "不急，想問再問。": {
+  "ja": "急がなくていい。聞きたければどうぞ。",
+  "en": "No rush. Ask if you like."
+ },
+ "打開水閘，往倉庫裡面走": {
+  "ja": "水門を開けて、倉庫の奥へ進む",
+  "en": "Open the floodgate and head deeper into the warehouse"
+ },
+ "讀貨架上的四張標籤": {
+  "ja": "棚の札を四枚読む",
+  "en": "Read the four tags on the shelf"
+ },
+ "驗收紀錄已保存。報酬於明天早上發放，請洽您的介紹人。": {
+  "ja": "検収記録を保存しました。報酬は明朝のお支払いです。紹介者にお尋ねください。",
+  "en": "Acceptance record saved. Payment is issued tomorrow morning. Please see your agent."
  }
 }

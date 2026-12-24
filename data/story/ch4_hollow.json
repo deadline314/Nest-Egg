@@ -237,12 +237,12 @@
    "id": "ch4_homecoming",
    "kind": "main",
    "title": "把原帳帶回當舖",
-   "background": "工廠的原帳上，有一個簽名被遮住了。",
+   "background": "帳抄回來了，鷺沒有醒過來。老K還在等你們回去吃飯。",
    "reward": "",
    "complete_flag": "ch4_pawnshop_homecoming_seen",
    "steps": [
     {
-     "title": "回當舖，把原帳的事跟老K說。",
+     "title": "回當舖找老K。",
      "complete_flag": "ch4_pawnshop_homecoming_seen",
      "location": {
       "level": "res://data/levels/ch4_pawnshop.tres",
@@ -251,8 +251,8 @@
        19
       ]
      },
-     "title_ja": "質屋に帰って、老Kに原簿のことを話す",
-     "title_en": "Go back to the pawnshop and tell Old K about the ledger"
+     "title_ja": "質屋に帰って、老Kに会う。",
+     "title_en": "Go back to the pawnshop and see Old K."
     }
    ],
    "visible_flags": [
@@ -260,14 +260,14 @@
    ],
    "title_ja": "原簿の写しを質屋に持ち帰る",
    "title_en": "Take the ledger copy back to the pawnshop",
-   "background_ja": "工場の原簿に、隠された署名が一つあった。",
-   "background_en": "One of the signatures in the factory ledger was covered up."
+   "background_ja": "帳簿の写しは取れた。鷺は目を覚まさなかった。老Kは、二人が食事に帰るのをまだ待っている。",
+   "background_en": "You have the copy of the ledger. Egret didn't wake up. Old K is still expecting you both for dinner."
   },
   {
    "id": "ch4_ward_visit",
    "kind": "main",
-   "title": "帶回執去病房看棠",
-   "background": "鷺在夾層病房外面等，約好先看回執。",
+   "title": "帶回執去病房找鷺",
+   "background": "約好的禮拜天到了。鷺在夾層病房外面的櫃檯等你。",
    "reward": "",
    "complete_flag": "ch4_linden_visit_confirmed",
    "steps": [
@@ -311,10 +311,10 @@
      "title_en": "Ask Linden, by the rainy window, if you can borrow the pickup slip"
     }
    ],
-   "title_ja": "受領証を持って、病室の棠に会いに行く",
-   "title_en": "Take the receipt to the ward and visit Linden",
-   "background_ja": "鷺が中層の病棟の外で待っている。先に受領証を見る約束だ。",
-   "background_en": "Egret is waiting outside the ward on the mezzanine. You agreed to look at the receipt together first."
+   "title_ja": "受領証を持って、病棟の鷺を訪ねる",
+   "title_en": "Take the receipt to Egret at the ward",
+   "background_ja": "約束の日曜日が来た。鷺が中二階の病棟の受付で待っている。",
+   "background_en": "It's the Sunday you agreed on. Egret is waiting at the desk outside the mezzanine ward."
   },
   {
    "id": "ch4_ward_investigation",
@@ -351,7 +351,7 @@
      "title_en": "Watch the radio demonstration on the upper level by the window"
     },
     {
-     "title": "回床頭櫃，照著示範做兩次。",
+     "title": "回床頭櫃，照兩段示範打開櫃子。",
      "complete_flag": "ch4_collection_slip_saved",
      "location": {
       "level": "res://data/levels/ch4_nursing_ward.tres",
@@ -360,8 +360,8 @@
        19
       ]
      },
-     "title_ja": "床頭台に戻り、お手本どおりに二つともやる",
-     "title_en": "Go back to the bedside cabinet and do both steps"
+     "title_ja": "枕元の棚に戻り、二つの手本どおりに開ける。",
+     "title_en": "Go back to the bedside cabinet and open it the way the two demos show."
     }
    ],
    "visible_flags": [
@@ -433,8 +433,8 @@
   {
    "id": "ch4_sweep_demonstration",
    "kind": "main",
-   "title": "在固定地面試一次清掃線",
-   "background": "舊廠的清掃裝置掃過去，有標記的掩體會不見。",
+   "title": "先試一次清掃線",
+   "background": "清掃線掃過去，東西就不見了。先拿一個箱子試試看。",
    "reward": "",
    "complete_flag": "ch4_demo_cover_cleared",
    "steps": [
@@ -455,10 +455,10 @@
    "visible_flags": [
     "ch4_fixed_ground_marked"
    ],
-   "title_ja": "動かない床から清掃ラインを試す",
-   "title_en": "Test the sweep line from the floor that doesn't move",
-   "background_ja": "旧工場の清掃装置が通ると、印のついた物陰は消えてしまう。",
-   "background_en": "When the old factory's sweeper goes over marked cover, the cover disappears."
+   "title_ja": "清掃線を一度試す",
+   "title_en": "Try the sweep line once",
+   "background_ja": "清掃線が通ると、物が消えてしまう。まず箱ひとつで試してみよう。",
+   "background_en": "Whatever the sweep line passes over is gone. Try it on one crate first."
   },
   {
    "id": "ch4_safety_approach",
@@ -494,7 +494,7 @@
    "id": "ch4_factory_work",
    "kind": "main",
    "title": "通過清理工作帶",
-   "background": "白線會掃過測試箱和高架。可以在工作臺旁邊等，也可以換一層走。",
+   "background": "原帳辦公室在工作帶的另一頭。白線會掃過上面的高架，可以躲在工作臺旁邊，也可以換一層走。",
    "reward": "",
    "complete_flag": "ch4_factory_work_crossed",
    "steps": [
@@ -517,8 +517,8 @@
    ],
    "title_ja": "清掃中の作業レーンを通り抜ける",
    "title_en": "Get across the work lane during the sweep",
-   "background_ja": "白い線は試験用の箱と高い足場を通る。作業台の横で待つか、上下の段を移って避ける。",
-   "background_en": "The white line goes over the test crates and the catwalk. Wait next to a workbench or switch levels."
+   "background_ja": "原簿の事務室は作業帯の向こう側にある。白線は上の通路も掃く。作業台のそばでやり過ごすか、別の段を通ろう。",
+   "background_en": "The ledger office is on the far side of the work lane. The white line sweeps the catwalk too. Wait beside a workbench, or switch to the other level."
   },
   {
    "id": "ch4_cleanup_battle",
@@ -5077,12 +5077,12 @@
      "options": [
       {
        "id": "sit",
-       "text": "跟老K講原帳的事。",
-       "explanation": "把工廠裡的事告訴他。",
+       "text": "跟老K說鷺沒有回來。",
+       "explanation": "告訴他工廠裡發生的事。",
        "target": "ch4_t_homecoming",
-       "ja": "老Kに原簿のことを話す",
-       "en": "Tell Old K about the ledger",
-       "explanation_ja": "工場であったことを話す。",
+       "ja": "鷺が帰ってこないと老Kに話す。",
+       "en": "Tell Old K that Egret isn't coming back.",
+       "explanation_ja": "工場で何があったかを話す。",
        "explanation_en": "Tell him what happened at the factory."
       },
       {

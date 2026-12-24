@@ -192,12 +192,12 @@
    "id": "ch5_voice_lock",
    "kind": "main",
    "title": "打開後巷的聲音鎖",
-   "background": "阿梨的日期查到當舖後巷。那裡的門鎖要聽聲音，裡面存著一段錄音。",
+   "background": "阿梨說，那個人每次都從當舖後面的巷子走過來。巷子裡有一扇門，要聽到聲音才會開。",
    "reward": "",
    "complete_flag": "ch5_basement_voice_unlocked",
    "steps": [
     {
-     "title": "到後巷，用當年的那句話回答門鎖。",
+     "title": "到後巷回答門鎖的問題。",
      "complete_flag": "ch5_basement_voice_unlocked",
      "location": {
       "level": "res://data/levels/ch5_back_alley.tres",
@@ -206,8 +206,8 @@
        19
       ]
      },
-     "title_ja": "裏路地で、昔のあの一言を音声ロックに答える",
-     "title_en": "Go to the back alley and give the lock the answer you always gave"
+     "title_ja": "裏路地で、錠の問いかけに答える。",
+     "title_en": "Answer the lock's question in the back alley."
     }
    ],
    "visible_flags": [
@@ -215,8 +215,8 @@
    ],
    "title_ja": "裏路地の音声ロックを開ける",
    "title_en": "Open the voice lock in the back alley",
-   "background_ja": "梨の日付をたどると、質屋の裏路地に行き着いた。扉は声で開く鍵で、中に録音が残っている。",
-   "background_en": "Pear's dates lead to the alley behind the pawnshop. The lock there answers to a voice, and it has a recording inside."
+   "background_ja": "梨の話では、あの人はいつも質屋の裏路地から歩いてくる。路地には、声を聞かせないと開かない扉がある。",
+   "background_en": "Pear says he always walks over from the alley behind the pawnshop. There's a door back there that only opens to a voice."
   },
   {
    "id": "ch5_basement_avoidance",
@@ -2588,9 +2588,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "單子上寫的日期不是今天。……所以他今天沒有來嗎？",
-     "ja": "伝票の日付、今日じゃない。……今日は来てないってこと？",
-     "en": "The date on the slip isn't today. ...So he didn't come in today?"
+     "text": "單子上寫的日期不是今天。……那他今天來做什麼？",
+     "ja": "伝票の日付、今日じゃない。……じゃあ、今日は何しに来たんだ？",
+     "en": "The slip isn't for today. ...So what was he here for?"
     }
    ],
    "overlay": true,
@@ -2640,9 +2640,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "單子上寫的日期不是今天。……所以他今天沒有來嗎？",
-     "ja": "伝票の日付、今日じゃない。……今日は来てないってこと？",
-     "en": "The date on the slip isn't today. ...So he didn't come in today?"
+     "text": "單子上寫的日期不是今天。……那他今天來做什麼？",
+     "ja": "伝票の日付、今日じゃない。……じゃあ、今日は何しに来たんだ？",
+     "en": "The slip isn't for today. ...So what was he here for?"
     },
     {
      "do": "say",

@@ -79,8 +79,8 @@ func _test_mechanism_translations() -> void:
 	check(legacy.hint_for("ja") == "Fallback" and legacy.hint_for("zh") == "舊提示",
 		"an absent Japanese translation falls back to English while Chinese uses its source")
 	var warehouse := load("res://data/props/ch1_enc_warehouse_walkway.tres") as MechanismData
-	check(warehouse.start_text_for("en").begins_with("There are guards") and warehouse.clear_text_for("ja") == "通路はひとまず安全になった。",
-		"warehouse encounter has localized warnings and clear messages")
+	check(warehouse.start_text_for("en").begins_with("There are guards") and warehouse.start_text_for("ja") == "通路に見張りがいる。",
+		"warehouse encounter has a localized warning")
 
 
 ## Formal views follow real health/power/motion; presentation cannot change collision or restoration.

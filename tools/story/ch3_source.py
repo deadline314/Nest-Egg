@@ -244,7 +244,7 @@ def _morning(source: ProductionSource):
         next_scene="ch3_t_c00_choice")
     source.add("ch3_t_c00_choice", "C00", steps=ch3_kitchen.breakfast_seated((("old_k", "東西都有帶到嗎？妳要出門的時候跟我講一聲喔。"),)),
                when=negate(departed), options=(
-                   _opt("ask", "問老K去過上面沒有。", "ch3_t_c00_ask", "不問也沒關係，主線照樣走。"),
+                   _opt("ask", "問老K去過上面沒有。", "ch3_t_c00_ask", "不急，想問再問。"),
                    _opt("go", "出門，去廣場搭貨梯。", "ch3_t_c00_go", "燈會先說貨梯怎麼了。"),
                    _opt("later", "先在店裡看看。", None, "要出門再找老K。")))
     source.add("ch3_t_c00_ask", "C00", steps=ch3_kitchen.breakfast_ask((
@@ -410,7 +410,7 @@ def _clinic(source: ProductionSource):
         completion=(set_flag("ch3_clinic_access"), set_flag(ch3_meal_round.STARTED), grant("ch3_review_slip")), next_scene="ch3_t_c04_after")
     source.add("ch3_t_c04_after", "C04", steps=_clinic_staged((("zhi", "有看不懂的地方再來問我。裡面那扇門今天不會開，妳不要去敲。"),)),
                options=(
-                   _opt("disease", "問她「錨人耗損症」是什麼。", "ch3_t_c04_disease", "不問也沒關係，主線照樣走。"),
+                   _opt("disease", "問她「錨人耗損症」是什麼。", "ch3_t_c04_disease", "不急，想問再問。"),
                    _opt("go", "先去送飯。", None, "推車在裡面的走廊。")))
     source.add("ch3_t_c04_disease", "C04", steps=_clinic_staged((
         ("rin", "「錨人耗損症」是什麼？會生病的是復原的那個人嗎？"),
@@ -652,7 +652,7 @@ def _showroom(source: ProductionSource):
     source.add("ch3_t_c15_hub", "C15", (("lin", "您看得怎麼樣？不用急，可以慢慢看。"),),
                when=all_of(started, negate(done)), options=(
                    _opt("propose", "挑一間，請她記下來。", "ch3_dispatch_proposal", "只是記下來，不簽約，也不扣錢。", when=any_measured),
-                   _opt("ask", "問林小姐住不住這裡。", "ch3_t_c17_ask", "想多知道再問，不影響主線。", when=negate(flag("ch3_lin_asked"))),
+                   _opt("ask", "問林小姐住不住這裡。", "ch3_t_c17_ask", "不急，想問再問。", when=negate(flag("ch3_lin_asked"))),
                    _opt("finish", "看完了，去拿異議的收件回執。", "ch3_t_c17_leave", "回執跟看房卡是兩張。", when=any_measured),
                    _opt("leave", "先去看窗。", None, "三扇窗先看哪一扇都可以。")))
     source.add("ch3_t_c16_locked", "C16", (("label", "要看房，先去接待桌找林小姐。"),), when=negate(started))

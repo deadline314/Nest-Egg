@@ -63,7 +63,7 @@ def add_roof(source, dispatch):
         dispatch[LATCH].append(scene)
     source.quests.append(Quest(
         "ch6_roof", "main", "上廣播站的屋頂",
-        "通往屋頂的檢修梯從上面鎖著，站裡的人上不去。", "", ROOF,
+        "屋頂上有腳步聲。檢修梯從上面鎖著，站裡的人上不去。", "", ROOF,
         (QuestStep("上屋頂，把檢修梯打開。", ROOF, LATCH),),
         visible_flags=(DECIDED,), requires_flags=(READY,),
         blocked_reason="轉給凜的那通電話還沒處理完。", suggestion="沿市集外街找到阿梨家的門廊。",

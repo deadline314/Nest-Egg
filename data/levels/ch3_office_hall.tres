@@ -36,8 +36,8 @@ style = "door"
 [sub_resource type="Resource" id="Resource_2"]
 script = ExtResource("3_portal_data")
 id = &"hall_office"
-locked_text = "進辦公區要有職員證，你只能走到等候臺。"
-localized_locked_text = Dictionary[String, String]({"en": "You need a staff ID for the offices. You can only go as far as the waiting area.", "ja": "事務所に入るには職員証が必要だ。行けるのは待合スペースまで。"})
+locked_text = "進辦公區要有職員證。"
+localized_locked_text = Dictionary[String, String]({"en": "You need a staff ID for the offices.", "ja": "事務所に入るには職員証が必要だ。"})
 prompt = "{interact} 辦公內門"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Inner Office Door", "ja": "{interact} 事務所の内側の扉"})
 width = 32

@@ -570,6 +570,10 @@
    "kind": "street_lamp",
    "exempt": "前庭水位尺；照關卡同一個大小"
   },
+  "broadcast_outside__glue_pot": {
+   "kind": "crate",
+   "exempt": "貼公告用的膠水罐；照關卡同一個大小"
+  },
   "broadcast_outside__cable_reel": {
    "kind": "crate",
    "exempt": "落地的電纜捲；照關卡同一個大小"

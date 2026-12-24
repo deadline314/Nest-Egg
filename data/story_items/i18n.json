@@ -168,12 +168,12 @@
   "ja": {
    "display_name": "知らない放送の一部",
    "description": "ラジオに録れていた、人を捜す放送。三人の名前を読み、帽子の話もしている。",
-   "body": "知らない放送：今夜は三人のお名前から読みます。陳海生さん、周美蘭さん、林兆安さん。ご家族の方が、捜しに来られました。読み間違いがあれば教えてください。帽子も一つお預かりしています。つばに繕った跡があります。見覚えのある方は、港区放送局までお知らせください。"
+   "body": "知らない放送：今日は三人のお名前から読みます。陳海生さん、周美蘭さん、林兆安さん。ご家族の方が、捜しに来られました。読み間違いがあれば教えてください。帽子も一つお預かりしています。つばに繕った跡があります。見覚えのある方は、港区放送局までお知らせください。"
   },
   "en": {
    "display_name": "Part of an Unknown Broadcast",
    "description": "A broadcast the radio picked up, looking for missing people. It reads three names and mentions a cap.",
-   "body": "Unknown broadcast: I'll start tonight with three names. Chen Haisheng, Zhou Meilan, Lin Zhaoan. Your families have been here looking for you. If I've said a name wrong, please tell me. I'm also holding on to a cap. The brim has been mended. If you recognize it, please let me know at Harbor Radio Station."
+   "body": "Unknown broadcast: I'll start today with three names. Chen Haisheng, Zhou Meilan, Lin Zhao'an. Your families have been here looking for you. If I've said a name wrong, please tell me. I'm also holding on to a cap. The brim has been mended. If you recognize it, please let me know at Harbor Radio Station."
   }
  },
  "ch3_ahan_tape": {

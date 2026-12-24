@@ -3,7 +3,7 @@
  "scenes": {
   "ch6_t_offer_approach": [
    ["ch6_t_offer_approach_01","這幾位的家人還在找他們，我今天再念一次名字。","ご家族が今も捜している方々です。今日も、もう一度お名前を読みます。","Their families are still looking for them. I'm going to read their names again today.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch6_t_offer_approach_02","陳海生、周美蘭、林兆安，你們的家人有來找過你們。","陳海生さん、周美蘭さん、林兆安さん。ご家族の方が、捜しに来られました。","Chen Haisheng, Zhou Meilan, Lin Zhaoan. Your families have been here looking for you.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_offer_approach_02","陳海生、周美蘭、林兆安，你們的家人有來找過你們。","陳海生さん、周美蘭さん、林兆安さん。ご家族の方が、捜しに来られました。","Chen Haisheng, Zhou Meilan, Lin Zhao'an. Your families have been here looking for you.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch6_t_offer_approach_03","……這個聲音，我好像在哪裡聽過。","……この声、どこかで聞いたことある気がする。","...I think I've heard this voice somewhere.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch6_t_offer_approach_04","之前在打聽帳本的人就是她。妳說要給大家看，我就去聯絡她了。","前に帳簿のことを聞いて回ってたの、この人だよ。みんなに見せたいって言ってたから、連絡しておいたんだ。","She's the one who was asking around about the ledger. You said you wanted everyone to see it, so I got in touch with her.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch6_t_offer_approach_05","店裡那邊我也有幫妳聽著。老K已經睡著了，還在打呼，妳放心。","お店のほうも、僕がちゃんと聞いてるからね。老Kはもう寝てて、いびきをかいてるよ。安心して。","I'm listening in on the shop for you, too. Old K's asleep. He's even snoring, so don't worry.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],

@@ -21,8 +21,8 @@ const RAFT_ART := "res://art/environment/props/pallet_stack.png"
 const RAFT_REGION := Rect2(0, 248, 457, 105)
 const RAFT_WIDTH := 44.0
 const PLATE_HINT: Dictionary[String, String] = {
-	"en": "Step on the plate to open the gate.",
-	"ja": "踏み板を踏むと水門が開く。",
+	"en": "You can step on the plate.",
+	"ja": "踏み板は踏める。",
 }
 const FLOOD_WATER := preload("res://game/level/environment/flood_water.gd")
 const FLOOD_WARNING: Dictionary[String, String] = {
@@ -92,7 +92,7 @@ func _build_plate() -> void:
 	_prompt = WorldPrompt.new()
 	var hint := data.hint_for(Story.language)
 	_prompt.text = hint if not hint.is_empty() else StoryLocale.optional_text(
-		PLATE_HINT, Story.language, "踏板會打開水閘。")
+		PLATE_HINT, Story.language, "踏板可以踩。")
 	_prompt.radius = 44.0
 	_prompt.offset = Vector2(0, -PLATE_HEIGHT - 52.0)
 	add_child(_prompt)

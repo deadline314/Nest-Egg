@@ -75,14 +75,6 @@
   "ja": "奥の廊下の扉は開いている。外の受付から戻ってこられる。",
   "en": "The door to the inner hallway is open. You can come back this way from the front desk."
  },
- "帶回執去病房看棠": {
-  "ja": "受領証を持って、病室の棠に会いに行く",
-  "en": "Take the receipt to the ward and visit Linden"
- },
- "鷺在夾層病房外面等，約好先看回執。": {
-  "ja": "鷺が中層の病棟の外で待っている。先に受領証を見る約束だ。",
-  "en": "Egret is waiting outside the ward on the mezzanine. You agreed to look at the receipt together first."
- },
  "請老K把回執裝進防水袋。": {
   "ja": "老Kに受領証を防水袋へ入れてもらう",
   "en": "Ask Old K to put the receipt in a waterproof bag"
@@ -110,10 +102,6 @@
  "到窗邊上層看收音機的示範。": {
   "ja": "窓の上の段で、ラジオのお手本を見る",
   "en": "Watch the radio demonstration on the upper level by the window"
- },
- "回床頭櫃，照著示範做兩次。": {
-  "ja": "床頭台に戻り、お手本どおりに二つともやる",
-  "en": "Go back to the bedside cabinet and do both steps"
  },
  "第四章　空殼　完": {
   "en": "Chapter 4: Hollow Shell, Complete",
@@ -171,14 +159,6 @@
   "ja": "荷さばき場で、清掃がどこまで届くか見る",
   "en": "Go to the loading bay and see how far the sweep reaches"
  },
- "在固定地面試一次清掃線": {
-  "ja": "動かない床から清掃ラインを試す",
-  "en": "Test the sweep line from the floor that doesn't move"
- },
- "舊廠的清掃裝置掃過去，有標記的掩體會不見。": {
-  "ja": "旧工場の清掃装置が通ると、印のついた物陰は消えてしまう。",
-  "en": "When the old factory's sweeper goes over marked cover, the cover disappears."
- },
  "在裝卸帶試一次清掃線。": {
   "ja": "荷さばき場で清掃ラインを一度動かす",
   "en": "Run the sweep line once in the loading bay"
@@ -202,10 +182,6 @@
  "通過清理工作帶": {
   "ja": "清掃中の作業レーンを通り抜ける",
   "en": "Get across the work lane during the sweep"
- },
- "白線會掃過測試箱和高架。可以在工作臺旁邊等，也可以換一層走。": {
-  "ja": "白い線は試験用の箱と高い足場を通る。作業台の横で待つか、上下の段を移って避ける。",
-  "en": "The white line goes over the test crates and the catwalk. Wait next to a workbench or switch levels."
  },
  "避開白框，到工作帶另一頭看讀數。": {
   "ja": "白い枠を避けて、作業レーンの向こう側で数値を見る",
@@ -411,14 +387,6 @@
   "ja": "横の窓のベッドのそばにマイクを置き、灯に録音してもらう",
   "en": "Put the microphone by the bed at the side window so Wick can record"
  },
- "跟老K講原帳的事。": {
-  "ja": "老Kに原簿のことを話す",
-  "en": "Tell Old K about the ledger"
- },
- "把工廠裡的事告訴他。": {
-  "ja": "工場であったことを話す。",
-  "en": "Tell him what happened at the factory."
- },
  "等一下再說。": {
   "ja": "後で話す",
   "en": "Tell him later"
@@ -430,14 +398,6 @@
  "把原帳帶回當舖": {
   "ja": "原簿の写しを質屋に持ち帰る",
   "en": "Take the ledger copy back to the pawnshop"
- },
- "工廠的原帳上，有一個簽名被遮住了。": {
-  "ja": "工場の原簿に、隠された署名が一つあった。",
-  "en": "One of the signatures in the factory ledger was covered up."
- },
- "回當舖，把原帳的事跟老K說。": {
-  "ja": "質屋に帰って、老Kに原簿のことを話す",
-  "en": "Go back to the pawnshop and tell Old K about the ledger"
  },
  "櫃台上壓著一張便條，是老K的字：「今天下雨，帶傘了嗎？」": {
   "ja": "カウンターにメモが置いてある。老Kの字だ。「今日は雨だ。傘は持ったか？」",
@@ -1026,5 +986,45 @@
   "ja": "……うん。",
   "en": "...Okay.",
   "note": "NE-609"
+ },
+ "帶回執去病房找鷺": {
+  "ja": "受領証を持って、病棟の鷺を訪ねる",
+  "en": "Take the receipt to Egret at the ward"
+ },
+ "約好的禮拜天到了。鷺在夾層病房外面的櫃檯等你。": {
+  "ja": "約束の日曜日が来た。鷺が中二階の病棟の受付で待っている。",
+  "en": "It's the Sunday you agreed on. Egret is waiting at the desk outside the mezzanine ward."
+ },
+ "回床頭櫃，照兩段示範打開櫃子。": {
+  "ja": "枕元の棚に戻り、二つの手本どおりに開ける。",
+  "en": "Go back to the bedside cabinet and open it the way the two demos show."
+ },
+ "先試一次清掃線": {
+  "ja": "清掃線を一度試す",
+  "en": "Try the sweep line once"
+ },
+ "清掃線掃過去，東西就不見了。先拿一個箱子試試看。": {
+  "ja": "清掃線が通ると、物が消えてしまう。まず箱ひとつで試してみよう。",
+  "en": "Whatever the sweep line passes over is gone. Try it on one crate first."
+ },
+ "原帳辦公室在工作帶的另一頭。白線會掃過上面的高架，可以躲在工作臺旁邊，也可以換一層走。": {
+  "ja": "原簿の事務室は作業帯の向こう側にある。白線は上の通路も掃く。作業台のそばでやり過ごすか、別の段を通ろう。",
+  "en": "The ledger office is on the far side of the work lane. The white line sweeps the catwalk too. Wait beside a workbench, or switch to the other level."
+ },
+ "跟老K說鷺沒有回來。": {
+  "ja": "鷺が帰ってこないと老Kに話す。",
+  "en": "Tell Old K that Egret isn't coming back."
+ },
+ "告訴他工廠裡發生的事。": {
+  "ja": "工場で何があったかを話す。",
+  "en": "Tell him what happened at the factory."
+ },
+ "帳抄回來了，鷺沒有醒過來。老K還在等你們回去吃飯。": {
+  "ja": "帳簿の写しは取れた。鷺は目を覚まさなかった。老Kは、二人が食事に帰るのをまだ待っている。",
+  "en": "You have the copy of the ledger. Egret didn't wake up. Old K is still expecting you both for dinner."
+ },
+ "回當舖找老K。": {
+  "ja": "質屋に帰って、老Kに会う。",
+  "en": "Go back to the pawnshop and see Old K."
  }
 }

@@ -121,18 +121,18 @@ PORTALS = {
     # 倉庫深處（保險庫與上層走道）
     'M': dict(id='vault_prev', to=AREA('warehouse'), target='wh_vault', mode=1, prompt='', style='road', w=20, h=44),
     'L': dict(id='wh_upper', to=AREA('handoff'), target='handoff_arrival', mode=0, prompt='{interact} 走上層通道去館外交接櫃', style='door',
-              requires='ledger_disk_obtained', locked='盤還在保險箱裡，拿了再走上層通道。'),
+              requires='ledger_disk_obtained', locked='盤還在保險箱裡。'),
     # 序章：試完器材後從工作桌旁的門回店裡吃晚飯（略過序章也從這裡走）
     '⇥': dict(id='prologue_exit', to=AREA('pawnshop'), target='pawn_front', mode=0, prompt='{interact} 回店裡吃晚飯', style='door', w=28, h=56,
-              requires='ch1_prologue_exit', locked='器材還沒試完，試完再找老K。'),
+              requires='ch1_prologue_exit', locked='器材還沒試完。'),
     # 復原館外的交接櫃
     '↳': dict(id='handoff_arrival', to=AREA('vault'), target='wh_upper', mode=0, prompt='{interact} 回倉庫上層', style='road', w=24, h=44),
     '↦': dict(id='handoff_lounge', to=AREA('lounge'), target='lounge_handoff', mode=0, prompt='{interact} 進復原館', style='door', w=28, h=72,
-              requires='ch1_handoff_done', locked='先去藍燈的櫃子交盤，把回執跟摘要拿好。'),
+              requires='ch1_handoff_done', locked='先去藍燈的櫃子交盤。'),
     # 復原館
     '↩': dict(id='lounge_handoff', to=AREA('handoff'), target='handoff_lounge', mode=0, prompt='{interact} 回館外交接櫃', style='door', w=24, h=72),
     'G': dict(id='lounge_exit', to=AREA('stall'), target='', mode=1, prompt='', style='road', w=20, h=44,
-              requires='ch1_lounge_evening_done', locked='阿梨還有話跟你說，聊完再去門外的麵攤。'),
+              requires='ch1_lounge_evening_done', locked='阿梨還有話跟你說。'),
     # 宵夜麵攤
     'Z': dict(id='stall_home', to=AREA('pawnshop_dawn'), target='pawn_front', mode=0, prompt='{interact} 回當舖', style='door', preview='ch1_c14_home',
               requires='ch1_supper_done', locked='先跟阿梨談好今晚的事。'),
@@ -860,7 +860,7 @@ def _build_street_v1():
     a.platform(106, 111, 13)
     a.block(113, 114, 18, 19)
     a.encounter('街心', 92, 118, [(98, 'g'), (111, 'g'), (104, 'd', 9)], reinforcements=['k'], lock=True, slug='plaza', gate_h=9,
-                start_text='廣場有收帳人，小心還有人會來。', clear_text='廣場暫時安全了。', start_scene='ch1_k_plaza')
+                start_text='廣場有收帳人。', start_scene='ch1_k_plaza')
     a.stand(121, 'i')
     # 近戰與高路（x=122～147）
     a.trigger(120, 'ch1_g06_tip_blade')
@@ -881,7 +881,7 @@ def _build_street_v1():
     a.block(171, 172, 18, 19)
     a.platform(175, 179, 15)
     a.encounter('路障', 152, 182, [(168, 'z'), (166, 'k', 14), (177, 'k', 14)], reinforcements=['g', 'g'], lock=True, slug='blockade', gate_h=9,
-                start_text='前面有收帳人在搜人，要小心。', clear_text='前面的追兵都倒了。', start_scene='ch1_k_blockade')
+                start_text='前面有收帳人在搜人。', start_scene='ch1_k_blockade')
     a.stand(185, 'o')
     a.stand(184, 'c')
     a.stand(186, 'm')
@@ -1064,7 +1064,7 @@ def build_warehouse_full():
     a.block(150, 151, 14, 16)
     a.platform(158, 163, 13)
     a.encounter('保險箱守衛', 142, 166, [(157, 'z'), (148, 'k')], reinforcements=['b'], lock=True, slug='vault', gate_h=13,
-                start_text='有人守著保險箱，要小心。', clear_text='保險箱安全了', start_scene='ch1_k_vault')
+                start_text='有人守著保險箱。', start_scene='ch1_k_vault')
     a.stand(160, 'y')
     a.stand(146, 'c')
     a.stand(167, 'i')
@@ -1082,7 +1082,7 @@ def build_warehouse_full():
     a.put(240, 8, 'L')
     a.stand(190, 'c', row=8)
     a.encounter('上層走道', 185, 235, [(192, 'g', 8), (204, 'g', 8), (216, 'k', 8), (210, 'd', 6)], reinforcements=['k'], lock=True, slug='walkway',
-                gate_h=5, floor_row=8, start_text='走道有守衛，小心還有人會來。', clear_text='走道暫時安全了。', start_scene='ch1_k_walkway')
+                gate_h=5, floor_row=8, start_text='走道有守衛。', start_scene='ch1_k_walkway')
     # 下層走道（走道下面）：秘密房
     a.stand(210, 'c', row=16)
     a.stand(200, 'i', row=16)

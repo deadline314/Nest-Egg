@@ -87,20 +87,20 @@ PORTALS = {
     "Ⅳ": ("ward_entry", "ward_reception", "reception_ward", "回病房外櫃檯", "", ""),
     "Ⅴ": ("ward_staff", "ward_reception", "reception_staff", "從內廊回外櫃檯", "", ""),
     "Ⅵ": ("reception_staff", "nursing_ward", "ward_staff", "從內廊進病房", "ch4_inner_exit_open",
-          "內廊的門要從病房裡面打開，可以先走訪客入口。"),
+          "內廊的門要從病房裡面打開。"),
     "Ⅶ": ("reception_lounge", "revival_lounge", "lounge_reception", "沿連廊去復原館", "ch4_collection_slip_saved",
           "先去床頭櫃拿公用取件聯。"),
     "Ⅷ": ("lounge_reception", "ward_reception", "reception_lounge", "回病房外櫃檯", "", ""),
     "Ⅸ": ("lounge_factory", "factory_approach", "approach_lounge", "去舊廠房", "ch4_shift_tip_known",
-          "先找吧台旁的阿梨，問清楚舊廠換班的入口。"),
+          "先去吧台旁找阿梨。"),
     "Ⅹ": ("approach_lounge", "revival_lounge", "lounge_factory", "回復原館", "", ""),
     "Ⅺ": ("approach_loading", "factory_loading", "loading_approach", "進舊廠裝卸帶", "ch4_factory_batch_matched",
-          "貨門鎖著，先拿取件聯對外門的班表。"),
+          "先拿取件聯對外門的班表。"),
     "Ⅻ": ("loading_approach", "factory_approach", "approach_loading", "從貨門回外廊", "", ""),
     "Ⅼ": ("approach_rail", "factory_loading", "loading_rail", "沿維修高架進裝卸帶", "ch4_loader_rail_released",
           "維修棘輪在廠內，從貨門進去放開。"),
     "Ⅾ": ("loading_relay", "factory_relay", "relay_loading", "去清理線前的安全臺", "ch4_demo_cover_cleared",
-          "先在固定地面試一次清掃裝置。"),
+          "先試一次清掃線。"),
     "Ⅿ": ("relay_loading", "factory_loading", "loading_relay", "回舊廠裝卸帶", "", ""),
     "↟": ("relay_safe", "factory_safety", "safety_relay", "進安全臺", "", ""),
     "↦": ("safety_work", "factory_work", "work_safety", "進清理工作帶", "ch4_cleaning_briefing_read",
@@ -158,10 +158,10 @@ def _configure():
     kit.PORTALS["↻"] = dict(id="office_sunday_replay", to="", mode=0, style="door", w=28, h=64,
                             local_replay="res://game/cutscene/local_replay/last_sunday.tscn",
                             prompt="{interact} 回到最後一個週日", requires="ch4_original_ledger_saved",
-                            locked="看過原帳，側門的回憶會打開。")
+                            locked="先看辦公桌上的原帳。")
     kit.PORTALS["⟹"] = dict(
         id="pawnshop_next_day", to="res://data/levels/ch5_pawnshop.tres", target="", mode=0,
-        style="hidden", w=32, h=44, prompt="{interact} 休息到隔天，開始第五章",
+        style="hidden", w=32, h=44, prompt="{interact} 休息到隔天",
         requires="ch4_pawnshop_homecoming_seen", locked="帶回來的原帳還沒跟老K談完。",
     )
     for glyph in ("⟱", "⇣"):

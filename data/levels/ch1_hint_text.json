@@ -99,9 +99,9 @@
     "en": "The shaft is still shut. Hook up the freight elevator first.",
     "ja": "縦穴はまだ閉まっている。先に貨物エレベーターをつなぐ。"
   },
-  "水退了才拿得到維修盒。": {
-    "en": "You can't reach the repair box until the water goes down.",
-    "ja": "修理箱は、水が引かないと取れない。"
+  "維修盒還泡在水裡。": {
+    "en": "The repair box is still underwater.",
+    "ja": "修理箱はまだ水の中だ。"
   },
   "往上走是貨梯和泵室。": {
     "en": "The freight elevator and pump room are up ahead.",

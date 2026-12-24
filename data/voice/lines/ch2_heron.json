@@ -58,7 +58,7 @@
   ],
   "ch2_t_s02_broadcast": [
    ["ch2_t_s02_broadcast_01","港區午後降雨持續，市場低窪通道請改走上層雨棚。","港区は午後も雨が続きます。市場の低い通路は避け、上のひさしをお通りください。","Rain will continue in the harbor district this afternoon. Please avoid the low passages in the market and use the upper awnings.",{"emotion":"cold","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
-   ["ch2_t_s02_broadcast_02","今晚先念三個人的名字。陳海生、周美蘭、林兆安，你們的家人有來找過你們。","今夜はまず、三人の名前を読みます。陳海生さん、周美蘭さん、林兆安さん。ご家族が捜しに来ました。","I will read three names first tonight. Chen Haisheng, Zhou Meilan, Lin Zhao'an. Your families have come looking for you.",{"emotion":"cold","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
+   ["ch2_t_s02_broadcast_02","今天先念三個人的名字。陳海生、周美蘭、林兆安，你們的家人有來找過你們。","今日はまず、三人の名前を読みます。陳海生さん、周美蘭さん、林兆安さん。ご家族が捜しに来ました。","I will read three names first today. Chen Haisheng, Zhou Meilan, Lin Zhao'an. Your families have come looking for you.",{"emotion":"cold","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
    ["ch2_t_s02_broadcast_03","如果名字念錯了，請告訴我，我會重新念。","名前を読み間違えていたら、教えてください。読み直します。","If I read a name wrong, please tell me. I will read it again.",{"emotion":"cold","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
    ["ch2_t_s02_broadcast_04","名單上面只寫編號，這些名字是我一個一個去問來的。","名簿には番号しか書いてありません。名前は、私が一人ずつ聞いて回りました。","The list only has numbers on it. I went and asked for the names one at a time.",{"emotion":"cold","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
    ["ch2_t_s02_broadcast_05","我這裡還有一頂帽子，帽沿有補過。如果有人認得，請到港區電臺跟我說一聲。","帽子も一つ預かっています。つばに繕った跡があります。見覚えのある方は、港区放送局まで来て教えてください。","I also have a hat here. The brim has been mended. If you recognize it, please come and tell me at the Harbor Radio Station.",{"emotion":"cold","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
@@ -72,7 +72,7 @@
    ["ch2_t_s02_off_01","陳海生、周美蘭……還有一個誰？","陳海生、周美蘭……あと一人、誰だっけ。","Chen Haisheng, Zhou Meilan... Who was the other one?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
   ],
   "ch2_t_s02_relisten": [
-   ["ch2_t_s02_relisten_01","今晚先念三個人的名字。陳海生、周美蘭、林兆安，你們的家人有來找過你們。","今夜はまず、三人の名前を読みます。陳海生さん、周美蘭さん、林兆安さん。ご家族が捜しに来ました。","I will read three names first tonight. Chen Haisheng, Zhou Meilan, Lin Zhao'an. Your families have come looking for you.",{"emotion":"cold","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_s02_relisten_01","今天先念三個人的名字。陳海生、周美蘭、林兆安，你們的家人有來找過你們。","今日はまず、三人の名前を読みます。陳海生さん、周美蘭さん、林兆安さん。ご家族が捜しに来ました。","I will read three names first today. Chen Haisheng, Zhou Meilan, Lin Zhao'an. Your families have come looking for you.",{"emotion":"cold","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch2_t_s02_relisten_02","我這裡還有一頂帽子，帽沿有補過。如果有人認得，請到港區電臺跟我說一聲。","帽子も一つ預かっています。つばに繕った跡があります。見覚えのある方は、港区放送局まで来て教えてください。","I also have a hat here. The brim has been mended. If you recognize it, please come and tell me at the Harbor Radio Station.",{"emotion":"cold","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch2_t_s02_save_late": [
@@ -130,7 +130,7 @@
    ["ch2_t_s22_tea_01","快喝啊，哪天我不在了，就沒有人泡給妳喝了。","飲みな。あたしがいなくなったら、淹れてくれる人もいないんだよ。","Drink up. One day I won't be around, and then who's going to make it for you?",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch2_t_s22_tea_02","阿勇的櫃子被我們弄壞了，妳賠得起嗎？","勇の棚、壊しちゃったけど、弁償できるの？","We wrecked Yong's cabinet. Can you afford to pay for that?",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
    ["ch2_t_s22_tea_03","賠什麼賠，叫天穹去付啊。","弁償なんてするもんか。天穹に払わせな。","Pay for it, my foot. Let Skydome pay.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch2_t_s22_tea_04","阿勇說他也是照上面給的表在收錢。他說那張表在夾層的診所。","勇は、上から来る表のとおりに集めてるだけだって。その表、中層の診療所にあるらしい。","Yong says he just collects what the sheet from upstairs tells him to. He says it's kept at the clinic on the mezzanine.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_s22_tea_04","阿勇說他也是照上面給的表在收錢。帳上有寫，那張表在夾層的診所。","勇も、上から来る表どおりに集めてるだけだって。その表は中層の診療所にあるって、帳簿に書いてあった。","Yong says he just collects off a sheet they send down. The ledger says that sheet's at the clinic on the mezzanine.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch2_t_s22_tea_05","從夾層再上去就是晴岸了欸。妳是真的要去查表，還是想去看房子？","中層からもう一つ上がれば晴岸じゃないか。ほんとに表を調べに行くのかい？　それとも家を見に行くのかい？","Go up from the mezzanine and you're on the Far Shore. Are you really going to check a sheet, or do you want to look at houses?",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
   ],
   "ch2_t_s22_decided": [
@@ -269,7 +269,7 @@
    ["ch2_t_s08_banyan_revisit_watch_returned_01","不收我的錶就算了嘛。……茶還是可以來喝啊。","時計を取らんのなら、それでいいさ。……茶くらいはまた飲みに来な。","Don't want my watch? Fine, then. ...You can still come by for tea.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}]
   ],
   "ch2_t_s08_banyan_revisit": [
-   ["ch2_t_s08_banyan_revisit_01","妳們喝茶欠的錢我都有記下來，不要裝作沒聽到。","お前さんらの茶のつけは、全部書いてあるぞ。聞こえんふりをするな。","I've written down every tea you two owe me for. Don't pretend you can't hear.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}]
+   ["ch2_t_s08_banyan_revisit_01","妳先去忙啦，我水才剛放上去燒。等一下路過再來喝。","先に用を済ませてきな。湯は今かけたところだ。帰りに寄って飲んでいけ。","Go on, do what you've got to do. I only just put the water on. Stop by for a cup on your way back.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}]
   ],
   "ch2_t_s08_screen": [
    ["ch2_t_s08_screen_01","請大家記得一件事，每一份申請的後面，都有一個人在等另一個人回家。","皆さん、一つだけ覚えておいてください。どの申請の後ろにも、誰かの帰りを待っている人がいます。","I ask everyone to remember one thing. Behind every application, there is a person waiting for someone to come home.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}]
@@ -313,7 +313,7 @@
    ["ch2_t_sq8_waiting_01","妳放在外面的寄放架上就好，阿梨會幫我看著。蓋子要記得轉緊，不然湯會漏出來。","外の預かり棚に置いといて、梨が見ててくれるから。蓋はきつく閉めてね、漏れるの。","Just put it on the drop-off shelf outside. Pear's keeping an eye on it for me. Make sure the lid's on tight or it'll leak.",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch2_t_sq8_deliver": [
-   ["ch2_t_sq8_deliver_01","有人請我幫忙送湯過來。她先生今天早上會醒來。","スープを届けてって頼まれた。旦那さんが今朝起きるらしい。","Somebody asked me to drop off some soup. Her husband's waking up this morning.",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch2_t_sq8_deliver_01","有人請我幫忙送湯過來，是要給她先生醒來喝的。","スープを届けてって頼まれた。旦那さんが起きたら飲ませたいんだって。","Somebody asked me to drop off some soup. It's for her husband, for when he wakes up.",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch2_t_sq8_thanks": [
    ["ch2_t_sq8_thanks_01","他有喝到湯了！阿梨說他一醒來就一直抱著那個壺。","スープ、飲んだって！　起きてからずっとあの瓶を抱えてたって、梨が言ってた。","He got his soup! Pear says he hugged that flask from the minute he woke up.",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
@@ -449,7 +449,7 @@
   ],
   "ch2_t_s11_intro": [
    ["ch2_t_s11_intro_01","妳拿幾張影印的紙來，就想叫我不要收錢？","写しを何枚か持ってきて、それで取り立てをやめろってのか？","You bring me a few photocopies and think I'm going to stop collecting?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch2_t_s11_intro_02","這二十她付過了。","この二十は、あの子はもう払ってる。","She already paid this twenty.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_s11_intro_02","這二十塊，阿梨已經付過了。","この二十は、梨がもう払ってる。","Pear already paid this twenty.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch2_t_s11_intro_03","你把原本的帳拿出來，我們對一下就知道了。","元の帳簿を出しな。突き合わせりゃ分かることさ。","Get out the original ledger. We put them side by side and we'll know.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch2_t_s11_intro_04","上面每天都會給我一張表，上面寫多少，我就收多少。昨天的帳妳現在才來跟我吵？","上から毎日、表が来る。書いてある額だけ取る。昨日の分を、今ごろ言いに来たのか？","They send me a sheet from upstairs every day. Whatever it says, that's what I collect. And you come arguing about yesterday's now?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
    ["ch2_t_s11_intro_05","那你把那張表拿給我看。","じゃあ、その表を見せて。","Then show me that sheet.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],

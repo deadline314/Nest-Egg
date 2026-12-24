@@ -141,7 +141,7 @@ DOCUMENTS = {
         "body": "診所報表索引：港區代收批號M17→夾層診所月報17。夾層在港區和日照區中間，搭廣場的貨梯就到診所。原始月報要到診所現場申請才看得到。"},
     "ch2_radio_clip": {
         "name": "陌生廣播的片段", "icon": "recording", "description": "收音機錄下的一段尋人廣播：念了三個名字，還提到一頂帽子。",
-        "body": "陌生廣播：今晚先念三個人的名字。陳海生、周美蘭、林兆安，你們的家人有來找過你們。名字念錯了請告訴我。我這裡還有一頂帽子，帽沿有補過，如果有人認得，請到港區電臺跟我說一聲。"},
+        "body": "陌生廣播：今天先念三個人的名字。陳海生、周美蘭、林兆安，你們的家人有來找過你們。名字念錯了請告訴我。我這裡還有一頂帽子，帽沿有補過，如果有人認得，請到港區電臺跟我說一聲。"},
 }
 
 # 任務步驟的真實格位（人物或物件站的那一格；區域 id 對應 data/levels/ch2_<區域>.tres）。
@@ -240,7 +240,7 @@ def _morning(source: ProductionSource):
                mode="animated", next_scene="ch2_t_s02_tune")
     source.add("ch2_t_s02_broadcast", "S02", steps=[dict(do="world_action", id="radio_tune_clear"), *beats(
         ("weather", "港區午後降雨持續，市場低窪通道請改走上層雨棚。"),
-        ("broadcast", "今晚先念三個人的名字。陳海生、周美蘭、林兆安，你們的家人有來找過你們。"),
+        ("broadcast", "今天先念三個人的名字。陳海生、周美蘭、林兆安，你們的家人有來找過你們。"),
         ("broadcast", "如果名字念錯了，請告訴我，我會重新念。"),
         ("broadcast", "名單上面只寫編號，這些名字是我一個一個去問來的。"),
         ("broadcast", "我這裡還有一頂帽子，帽沿有補過。如果有人認得，請到港區電臺跟我說一聲。"),
@@ -256,7 +256,7 @@ def _morning(source: ProductionSource):
     source.add("ch2_t_s02_off", "S02", (("rin", "陳海生、周美蘭……還有一個誰？"),), mode="animated",
                when=negate(repaired), completion=done)
     source.add("ch2_t_s02_relisten", "S02", (
-        ("broadcast", "今晚先念三個人的名字。陳海生、周美蘭、林兆安，你們的家人有來找過你們。"),
+        ("broadcast", "今天先念三個人的名字。陳海生、周美蘭、林兆安，你們的家人有來找過你們。"),
         ("broadcast", "我這裡還有一頂帽子，帽沿有補過。如果有人認得，請到港區電臺跟我說一聲。")),
         when=all_of(repaired, negate(flag("sq4_clip_saved"))), options=(
             _opt("save", "這次把廣播存下來。", "ch2_t_s02_save_late", "這段會記進筆記，沒有另外的獎勵。"),
@@ -299,7 +299,7 @@ def _rooftop(source: ProductionSource):
     sunday_asked_ch1 = flag("asked_egret_sunday")
     source.add("ch2_t_egret_hub", "S03", (("egret", "妳還有什麼想問的？等我喝完茶就不講了。"),),
                when=all_of(brief, negate(flag("ch2_audit_submitted"))), options=(
-                   _opt("sunday", "問她禮拜天都去哪。", "ch2_dispatch_sunday", "想問再問，不影響主線。", when=negate(flag("sq2_sunday_heard"))),
+                   _opt("sunday", "問她禮拜天都去哪。", "ch2_dispatch_sunday", "不急，想問再問。", when=negate(flag("sq2_sunday_heard"))),
                    _opt("heavy", "問重擊怎麼打。", "ch2_t_s03_heavy", "鷺會告訴你在哪裡試重擊。"),
                    _opt("brief", "再問一次要找什麼。", "ch2_t_s03_brief_again", "聽鷺再講一次。"),
                    _opt("leave", "先這樣，我去市集。", None, "結束對話，之後可以再來。")))
@@ -332,7 +332,7 @@ def _rooftop(source: ProductionSource):
         ("egret", "快喝啊，哪天我不在了，就沒有人泡給妳喝了。"),
         ("rin", "阿勇的櫃子被我們弄壞了，妳賠得起嗎？"),
         ("egret", "賠什麼賠，叫天穹去付啊。"),
-        ("rin", "阿勇說他也是照上面給的表在收錢。他說那張表在夾層的診所。"),
+        ("rin", "阿勇說他也是照上面給的表在收錢。帳上有寫，那張表在夾層的診所。"),
         ("egret", "從夾層再上去就是晴岸了欸。妳是真的要去查表，還是想去看房子？")), opening=True),
         when=all_of(ready, negate(flag("ch2_heron_closed"))), options=(
             _opt("go", "明天去夾層診所看原本那張表。", "ch2_t_s22_decided", "明天就去夾層，今晚先到這裡。"),
@@ -474,7 +474,7 @@ def _collection_office(source: ProductionSource):
                when=all_of(flag("ch2_banyan_heard"), flag("appraisal_watch", "taken")))
     source.add("ch2_t_s08_banyan_revisit_watch_returned", "S08", (("banyan", "不收我的錶就算了嘛。……茶還是可以來喝啊。"),),
                when=all_of(flag("ch2_banyan_heard"), flag("appraisal_watch", "returned")))
-    source.add("ch2_t_s08_banyan_revisit", "S08", (("banyan", "妳們喝茶欠的錢我都有記下來，不要裝作沒聽到。"),), when=flag("ch2_banyan_heard"))
+    source.add("ch2_t_s08_banyan_revisit", "S08", (("banyan", "妳先去忙啦，我水才剛放上去燒。等一下路過再來喝。"),), when=flag("ch2_banyan_heard"))
     source.add("ch2_t_s08_screen", "S08", (
         ("shen", "請大家記得一件事，每一份申請的後面，都有一個人在等另一個人回家。"),
         ("label", "天穹週年演說，創辦人沈望。旁邊的氣象欄寫著：今晚降雨偏多，復原申請量預計增加。")),
@@ -519,7 +519,7 @@ def _collection_office(source: ProductionSource):
     source.add("ch2_t_sq8_waiting", "S05", (("flyer", "妳放在外面的寄放架上就好，阿梨會幫我看著。蓋子要記得轉緊，不然湯會漏出來。"),),
                when=all_of(taken, negate(delivered)), mode="animated")
     source.add("ch2_t_sq8_deliver", "S16", (
-        ("rin", "有人請我幫忙送湯過來。她先生今天早上會醒來。"),
+        ("rin", "有人請我幫忙送湯過來，是要給她先生醒來喝的。"),
         ("label", "寄放架一格一格貼著名字。阿梨在空著的那格貼了一張字條：「醒來先喝湯，你家人在外面排隊。」")),
         when=all_of(taken, negate(delivered)), completion=(set_flag("sq8_soup_delivered"),))
     source.add("ch2_t_sq8_cubby_idle", "S16", (("label", "寄放架一格一格貼著名字，是替還沒醒來的人留東西的地方。"),), mode="animated")
@@ -622,7 +622,7 @@ def _ledger(source: ProductionSource):
         ("label", "維修用的暫停閂在側箱裡。側箱被帶電的護板擋住，手伸不進去。")))
     source.add("ch2_t_s11_intro", "S11", (
         ("yong", "妳拿幾張影印的紙來，就想叫我不要收錢？"),
-        ("rin", "這二十她付過了。"),
+        ("rin", "這二十塊，阿梨已經付過了。"),
         ("egret", "你把原本的帳拿出來，我們對一下就知道了。"),
         ("yong", "上面每天都會給我一張表，上面寫多少，我就收多少。昨天的帳妳現在才來跟我吵？"),
         ("rin", "那你把那張表拿給我看。"),
@@ -769,7 +769,7 @@ def _return_and_audit(source: ProductionSource):
     source.add("ch2_t_s16_need", "S16", (("ali", "妳不是有事情要問我嗎？攤位的事啊。"),),
                when=negate(flag("ch2_ali_need_asked")), options=(
                    _opt("ask", "問攤位的事。", "ch2_t_s06_ask_late", "問她到底想要什麼。"),
-                   _opt("no", "今天先不問。", None, "不影響主線。")))
+                   _opt("no", "今天先不問。", None, "下次還能問。")))
     source.add("ch2_t_s16_revisit_correct", "S16", (("ali", "他們說那六十先不收了！我的許可還少一張，我再去排隊。"),),
                when=flag("ali_ledger_action", "correct"))
     source.add("ch2_t_s16_revisit_hold", "S16", (("ali", "我還沒去啦，我還在想要怎麼罵他們。"),), when=flag("ali_ledger_action", "hold"))
@@ -1108,7 +1108,7 @@ def _quests(source: ProductionSource):
         QuestStep("到櫃台跟老K算報酬。", "ch2_morning_settled", "old_k"),
         QuestStep("上屋頂跟鷺拿查核證。", "ch2_brief_done", "egret"))))
     q.append(ch2_collector_round.quest())
-    q.append(Quest("ch2_ledger", "main", "到北棟二樓找原帳", "收據上寫，錢都送到阿勇的帳房去了。", "制伏阿勇的報酬120信用點。", "ch2_egret_returned", (
+    q.append(Quest("ch2_ledger", "main", "到北棟二樓找原帳", "代收簿最後面寫，收來的錢都送到北棟二樓。", "制伏阿勇的報酬120信用點。", "ch2_egret_returned", (
         QuestStep("進帳房，問阿勇這筆帳。", "ch2_yong_intro_seen", "ledger_door"),
         QuestStep("制伏阿勇，打開帳櫃。", "ch2_original_ledger_taken", "cabinet"),
         QuestStep("到市集電話亭等鷺。", "ch2_egret_returned", "egret_booth")),

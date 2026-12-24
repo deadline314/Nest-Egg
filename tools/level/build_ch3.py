@@ -121,7 +121,7 @@ NPCS = {
 PORTALS = {
     # 當舖
     'F': dict(id='pawn_front', to=AREA('plaza'), target='plaza_street', mode=0, prompt='{interact} 出門去廣場貨梯', style='door', w=32, h=68,
-              requires='ch3_departure_done', locked='早飯還沒吃完，跟老K說一聲再出門。'),
+              requires='ch3_departure_done', locked='跟老K說一聲再出門。'),
     'K': dict(id='pawn_basement', to='', target='', mode=0, prompt='{interact} 地下室', locked='地下室的門鎖著，老K說裡面在漏水。', style='hidden', w=32, h=48),
     # 廣場貨梯
     'h': dict(id='plaza_street', to=AREA('pawnshop'), target='pawn_front', mode=0, prompt='{interact} 回當舖', style='door'),
@@ -152,7 +152,7 @@ PORTALS = {
     # 玻璃邊緣
     'Ⅸ': dict(id='edge_lift', to=AREA('gate_hall'), target='gate_lift', mode=0, prompt='{interact} 搭邊緣電梯下去', style='door', w=32, h=56),
     'ⅳ': dict(id='edge_homes', to='', target='', mode=0, prompt='{interact} 住宅內區', style='door',
-              locked='進住宅內區要正式參觀證，今天只能看展示接待。'),
+              locked='進住宅內區要正式參觀證。'),
     'ⅴ': dict(id='edge_show', to=AREA('showroom'), target='show_edge', mode=0, prompt='{interact} 進晴岸展示接待', style='door'),
     'ⅵ': dict(id='edge_hall', to=AREA('office_hall'), target='hall_edge', mode=0, prompt='{interact} 走候梯迴廊', style='door'),
     # 晴岸樣品房
@@ -163,7 +163,7 @@ PORTALS = {
     'Ⅺ': dict(id='hall_show', to=AREA('showroom'), target='show_hall', mode=0, prompt='{interact} 回樣品房', style='door'),
     'Ⅻ': dict(id='hall_edge', to=AREA('glass_edge'), target='edge_hall', mode=0, prompt='{interact} 沿候梯迴廊回玻璃邊緣', style='door'),
     'ⅷ': dict(id='hall_office', to='', target='', mode=0, prompt='{interact} 辦公內門', style='door',
-              locked='進辦公區要有職員證，你只能走到等候臺。'),
+              locked='進辦公區要有職員證。'),
 }
 
 THEMES = {
@@ -265,7 +265,7 @@ def _build_plaza_v1():
     a.stand(60, 'Ⅴ')
     # 高架維修盒：搭貨梯旁的維修升降台上去（NE-460，在 build_plaza 放）。原本是一塊跳上去的貨架，換成升降台。
     a.platform(73, 77, 14)
-    a.hint(74, '水退了才拿得到維修盒。', row=13)
+    a.hint(74, '維修盒還泡在水裡。', row=13)
     a.stand(75, MAINTENANCE_CREDIT, row=13)
     a.prop('harbor_plaza__queue_barriers', 82)
     a.stand(93, 'Ⅰ')

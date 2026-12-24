@@ -22,7 +22,7 @@ const COPY := {
 	"set": ["已備份", "バックアップしました", "Backed up"],
 	"refilled": ["已備份，彈藥補滿", "バックアップして、弾薬を補充しました", "Backed up and ammo refilled"],
 	# 第一次死亡（診間）後，醒來的那座亭子說的話（故事線的文字，NE-494 起由亭子自己說）。
-	"registered": ["這座電話亭登記好了，死了會在這裡醒來。", "この電話ボックスは登録された。死んだら、ここで目を覚ます。", "This phone booth is registered. If you die, you'll wake up here."],
+	"registered": ["這座電話亭登記好了。", "この電話ボックスは登録された。", "This phone booth is registered."],
 }
 ## 通話過程中各個時間點（占動作進度 0~1 的比例）：拿起話筒、撥一次轉盤、話筒裡的錄音、掛上、備份完成。
 const T_PICKUP := 0.26

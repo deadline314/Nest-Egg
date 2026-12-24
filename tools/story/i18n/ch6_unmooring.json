@@ -400,11 +400,6 @@
   "en": "Go up to the station roof",
   "note": "6.06 任務名稱"
  },
- "通往屋頂的檢修梯從上面鎖著，站裡的人上不去。": {
-  "ja": "屋上への点検はしごは上から鍵がかかっていて、中の人は上がれない。",
-  "en": "The service ladder to the roof is locked from above. Nobody in the station can get up there.",
-  "note": "6.06 任務背景"
- },
  "轉給凜的那通電話還沒處理完。": {
   "ja": "凛に回ってきた電話の件が、まだ終わっていない。",
   "en": "You haven't dealt with the call that was passed to you yet.",
@@ -579,11 +574,6 @@
   "ja": "お母さんが今夜どこで寝るのか、灯に聞く",
   "en": "Ask Wick where his mother is sleeping tonight",
   "note": "6.11 SQ5 支線目標"
- },
- "到廣播站外的 B10 電話亭試話、登記。": {
-  "ja": "放送局の外の電話ボックスB10で、一度かけて登録する",
-  "en": "Make a test call at booth B10 outside the station and register it",
-  "note": "6.12 目標"
  },
  "廣播牌還在待播，三頁都空著。": {
   "en": "The board is still waiting for the broadcast. All three pages are blank.",
@@ -910,7 +900,7 @@
  },
  "陳海生、周美蘭、林兆安，你們的家人有來找過你們。": {
   "ja": "陳海生さん、周美蘭さん、林兆安さん。ご家族の方が、捜しに来られました。",
-  "en": "Chen Haisheng, Zhou Meilan, Lin Zhaoan. Your families have been here looking for you."
+  "en": "Chen Haisheng, Zhou Meilan, Lin Zhao'an. Your families have been here looking for you."
  },
  "是我，我在樓下，那個人已經走了。……妳要去哪裡？": {
   "ja": "私だよ、下にいる。あの人はもう行ったよ。……どこに行くの？",
@@ -1431,9 +1421,19 @@
   "en": "A slip that was tucked into the request book. The song is \"The Umbrella Song.\"",
   "note": "NE-605 點歌單"
  },
- "歌名：《借傘謠》。點歌人：守衛室。播出時間：禮拜五晚上九點。想說的話那一欄寫了又塗掉，只看得出一個「媽」字。": {
-  "ja": "曲名：『傘貸しうた』。リクエストした人：守衛室。放送：金曜の夜九時。ひとことの欄は、書いてから塗りつぶしてある。「母さん」とだけ読める。",
-  "en": "Song: \"The Umbrella Song.\" Requested by: Security Office. Airs: Friday, 9 p.m. Something was written in the message box and then scribbled out. The only word you can make out is \"Mom.\"",
+ "屋頂上有腳步聲。檢修梯從上面鎖著，站裡的人上不去。": {
+  "ja": "屋上で足音がする。点検はしごは上から鍵がかかっていて、局の中の人は上がれない。",
+  "en": "There are footsteps on the roof. The service ladder is locked from above, so nobody inside the station can get up there.",
+  "note": "6.06 任務背景"
+ },
+ "到廣播站外的電話亭打一通電話。": {
+  "ja": "放送局の外の電話ボックスで、一度電話をかける。",
+  "en": "Make a call from the phone booth outside the broadcast station.",
+  "note": "6.12 目標"
+ },
+ "點歌人寫的是守衛室，點的是《借傘謠》，希望電台在禮拜五晚上九點播。想說的話那一欄寫了又塗掉，只看得出一個「媽」字。": {
+  "ja": "リクエストは守衛室から。曲は『傘貸しうた』、放送の希望は金曜の夜九時。ひとことの欄は、書いてから塗りつぶしてある。「母さん」とだけ読める。",
+  "en": "Requested by the Security Office: \"The Umbrella Song,\" to air Friday at 9 p.m. Something was written in the message box and then scribbled out. The only word you can make out is \"Mom.\"",
   "note": "NE-605 點歌單"
  }
 }

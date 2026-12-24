@@ -459,7 +459,7 @@
    "id": "ch2_ledger",
    "kind": "main",
    "title": "到北棟二樓找原帳",
-   "background": "收據上寫，錢都送到阿勇的帳房去了。",
+   "background": "代收簿最後面寫，收來的錢都送到北棟二樓。",
    "reward": "制伏阿勇的報酬120信用點。",
    "complete_flag": "ch2_egret_returned",
    "steps": [
@@ -508,8 +508,8 @@
    ],
    "title_ja": "北棟の二階で原簿を探す",
    "title_en": "Find the original ledger on the second floor of the north building",
-   "background_ja": "受領証によると、集めたお金はみんな勇の帳場に運ばれている。",
-   "background_en": "The receipt says all the money goes to Yong's ledger office.",
+   "background_ja": "帳面の最後に、集めた金は北棟の二階へ、と書いてある。",
+   "background_en": "The last page of the collection book says all the money goes to the second floor of the north block.",
    "reward_ja": "勇を取り押さえた報酬、120クレジット。",
    "reward_en": "120 credits for subduing Yong."
   },
@@ -2095,9 +2095,9 @@
     {
      "do": "say",
      "speaker": "broadcast",
-     "text": "今晚先念三個人的名字。陳海生、周美蘭、林兆安，你們的家人有來找過你們。",
-     "ja": "今夜はまず、三人の名前を読みます。陳海生さん、周美蘭さん、林兆安さん。ご家族が捜しに来ました。",
-     "en": "I will read three names first tonight. Chen Haisheng, Zhou Meilan, Lin Zhao'an. Your families have come looking for you."
+     "text": "今天先念三個人的名字。陳海生、周美蘭、林兆安，你們的家人有來找過你們。",
+     "ja": "今日はまず、三人の名前を読みます。陳海生さん、周美蘭さん、林兆安さん。ご家族が捜しに来ました。",
+     "en": "I will read three names first today. Chen Haisheng, Zhou Meilan, Lin Zhao'an. Your families have come looking for you."
     },
     {
      "do": "say",
@@ -2274,9 +2274,9 @@
     {
      "do": "say",
      "speaker": "broadcast",
-     "text": "今晚先念三個人的名字。陳海生、周美蘭、林兆安，你們的家人有來找過你們。",
-     "ja": "今夜はまず、三人の名前を読みます。陳海生さん、周美蘭さん、林兆安さん。ご家族が捜しに来ました。",
-     "en": "I will read three names first tonight. Chen Haisheng, Zhou Meilan, Lin Zhao'an. Your families have come looking for you."
+     "text": "今天先念三個人的名字。陳海生、周美蘭、林兆安，你們的家人有來找過你們。",
+     "ja": "今日はまず、三人の名前を読みます。陳海生さん、周美蘭さん、林兆安さん。ご家族が捜しに来ました。",
+     "en": "I will read three names first today. Chen Haisheng, Zhou Meilan, Lin Zhao'an. Your families have come looking for you."
     },
     {
      "do": "say",
@@ -2973,7 +2973,7 @@
       {
        "id": "sunday",
        "text": "問她禮拜天都去哪。",
-       "explanation": "想問再問，不影響主線。",
+       "explanation": "不急，想問再問。",
        "when": {
         "not": {
          "flag": "sq2_sunday_heard",
@@ -2983,8 +2983,8 @@
        "target": "ch2_dispatch_sunday",
        "ja": "日曜はいつもどこへ行くのか聞く",
        "en": "Ask her where she goes on Sundays",
-       "explanation_ja": "聞かなくても本筋には影響しない。",
-       "explanation_en": "You don't have to ask. It won't affect the main story."
+       "explanation_ja": "急がなくていい。聞きたければどうぞ。",
+       "explanation_en": "No rush. Ask if you like."
       },
       {
        "id": "heavy",
@@ -3295,9 +3295,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "阿勇說他也是照上面給的表在收錢。他說那張表在夾層的診所。",
-     "ja": "勇は、上から来る表のとおりに集めてるだけだって。その表、中層の診療所にあるらしい。",
-     "en": "Yong says he just collects what the sheet from upstairs tells him to. He says it's kept at the clinic on the mezzanine."
+     "text": "阿勇說他也是照上面給的表在收錢。帳上有寫，那張表在夾層的診所。",
+     "ja": "勇も、上から来る表どおりに集めてるだけだって。その表は中層の診療所にあるって、帳簿に書いてあった。",
+     "en": "Yong says he just collects off a sheet they send down. The ledger says that sheet's at the clinic on the mezzanine."
     },
     {
      "do": "say",
@@ -6171,9 +6171,9 @@
     {
      "do": "say",
      "speaker": "banyan",
-     "text": "妳們喝茶欠的錢我都有記下來，不要裝作沒聽到。",
-     "ja": "お前さんらの茶のつけは、全部書いてあるぞ。聞こえんふりをするな。",
-     "en": "I've written down every tea you two owe me for. Don't pretend you can't hear."
+     "text": "妳先去忙啦，我水才剛放上去燒。等一下路過再來喝。",
+     "ja": "先に用を済ませてきな。湯は今かけたところだ。帰りに寄って飲んでいけ。",
+     "en": "Go on, do what you've got to do. I only just put the water on. Stop by for a cup on your way back."
     }
    ],
    "when": {
@@ -6475,9 +6475,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "有人請我幫忙送湯過來。她先生今天早上會醒來。",
-     "ja": "スープを届けてって頼まれた。旦那さんが今朝起きるらしい。",
-     "en": "Somebody asked me to drop off some soup. Her husband's waking up this morning."
+     "text": "有人請我幫忙送湯過來，是要給她先生醒來喝的。",
+     "ja": "スープを届けてって頼まれた。旦那さんが起きたら飲ませたいんだって。",
+     "en": "Somebody asked me to drop off some soup. It's for her husband, for when he wakes up."
     },
     {
      "do": "say",
@@ -8342,9 +8342,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "這二十她付過了。",
-     "ja": "この二十は、あの子はもう払ってる。",
-     "en": "She already paid this twenty."
+     "text": "這二十塊，阿梨已經付過了。",
+     "ja": "この二十は、梨がもう払ってる。",
+     "en": "Pear already paid this twenty."
     },
     {
      "do": "say",
@@ -13878,11 +13878,11 @@
       {
        "id": "no",
        "text": "今天先不問。",
-       "explanation": "不影響主線。",
+       "explanation": "下次還能問。",
        "ja": "今日は聞かない",
        "en": "Don't ask today",
-       "explanation_ja": "本筋には影響しない。",
-       "explanation_en": "It won't affect the main story."
+       "explanation_ja": "次の機会にまた聞ける。",
+       "explanation_en": "You can ask next time."
       }
      ],
      "ja": "屋台のこと、聞きたかったんじゃないの？",

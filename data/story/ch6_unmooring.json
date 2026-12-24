@@ -490,7 +490,7 @@
    "id": "ch6_roof",
    "kind": "main",
    "title": "上廣播站的屋頂",
-   "background": "通往屋頂的檢修梯從上面鎖著，站裡的人上不去。",
+   "background": "屋頂上有腳步聲。檢修梯從上面鎖著，站裡的人上不去。",
    "reward": "",
    "complete_flag": "ch6_roof_resolved",
    "steps": [
@@ -519,8 +519,8 @@
    "suggestion": "沿市集外街找到阿梨家的門廊。",
    "title_ja": "放送局の屋上に上がる",
    "title_en": "Go up to the station roof",
-   "background_ja": "屋上への点検はしごは上から鍵がかかっていて、中の人は上がれない。",
-   "background_en": "The service ladder to the roof is locked from above. Nobody in the station can get up there.",
+   "background_ja": "屋上で足音がする。点検はしごは上から鍵がかかっていて、局の中の人は上がれない。",
+   "background_en": "There are footsteps on the roof. The service ladder is locked from above, so nobody inside the station can get up there.",
    "blocked_reason_ja": "凛に回ってきた電話の件が、まだ終わっていない。",
    "blocked_reason_en": "You haven't dealt with the call that was passed to you yet.",
    "suggestion_ja": "市場の外の通りをたどって、梨の家の玄関を探す。",
@@ -690,7 +690,7 @@
    "complete_flag": "ch6_b10_registered",
    "steps": [
     {
-     "title": "到廣播站外的 B10 電話亭試話、登記。",
+     "title": "到廣播站外的電話亭打一通電話。",
      "complete_flag": "ch6_b10_registered",
      "location": {
       "level": "res://data/levels/ch6_broadcast_outside.tres",
@@ -699,8 +699,8 @@
        19
       ]
      },
-     "title_ja": "放送局の外の電話ボックスB10で、一度かけて登録する",
-     "title_en": "Make a test call at booth B10 outside the station and register it"
+     "title_ja": "放送局の外の電話ボックスで、一度電話をかける。",
+     "title_en": "Make a call from the phone booth outside the broadcast station."
     }
    ],
    "visible_flags": [
@@ -1145,7 +1145,7 @@
      "speaker": "su",
      "text": "陳海生、周美蘭、林兆安，你們的家人有來找過你們。",
      "ja": "陳海生さん、周美蘭さん、林兆安さん。ご家族の方が、捜しに来られました。",
-     "en": "Chen Haisheng, Zhou Meilan, Lin Zhaoan. Your families have been here looking for you."
+     "en": "Chen Haisheng, Zhou Meilan, Lin Zhao'an. Your families have been here looking for you."
     },
     {
      "do": "wait",

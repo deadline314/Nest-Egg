@@ -1032,12 +1032,12 @@
       {
        "id": "ask",
        "text": "問老K去過上面沒有。",
-       "explanation": "不問也沒關係，主線照樣走。",
+       "explanation": "不急，想問再問。",
        "target": "ch3_t_c00_ask",
        "ja": "老Kに、上へ行ったことがあるか聞く",
        "en": "Ask Old K if he's ever been up there",
-       "explanation_ja": "聞かなくても本筋には影響しない。",
-       "explanation_en": "You don't have to ask. It won't affect the main story."
+       "explanation_ja": "急がなくていい。聞きたければどうぞ。",
+       "explanation_en": "No rush. Ask if you like."
       },
       {
        "id": "go",
@@ -2738,12 +2738,12 @@
       {
        "id": "disease",
        "text": "問她「錨人耗損症」是什麼。",
-       "explanation": "不問也沒關係，主線照樣走。",
+       "explanation": "不急，想問再問。",
        "target": "ch3_t_c04_disease",
        "ja": "「錨消耗症」とは何か聞く",
        "en": "Ask what Anchor Attrition Syndrome is",
-       "explanation_ja": "聞かなくても本筋には影響しない。",
-       "explanation_en": "You don't have to ask. It won't affect the main story."
+       "explanation_ja": "急がなくていい。聞きたければどうぞ。",
+       "explanation_en": "No rush. Ask if you like."
       },
       {
        "id": "go",
@@ -4627,7 +4627,7 @@
       {
        "id": "ask",
        "text": "問林小姐住不住這裡。",
-       "explanation": "想多知道再問，不影響主線。",
+       "explanation": "不急，想問再問。",
        "when": {
         "not": {
          "flag": "ch3_lin_asked",
@@ -4637,8 +4637,8 @@
        "target": "ch3_t_c17_ask",
        "ja": "林さんに、ここに住んでいるのか聞く",
        "en": "Ask Ms. Lin if she lives here",
-       "explanation_ja": "聞かなくても本筋には影響しない。",
-       "explanation_en": "You don't have to ask. It won't affect the main story."
+       "explanation_ja": "急がなくていい。聞きたければどうぞ。",
+       "explanation_en": "No rush. Ask if you like."
       },
       {
        "id": "finish",

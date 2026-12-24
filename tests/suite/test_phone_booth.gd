@@ -195,7 +195,7 @@ func _test_call_timeline_and_weapon_swap() -> void:
 func _test_checkpoint_language() -> void:
 	var old_language := Story.language
 	for words: Array in [
-			["en", "{interact} Dial to set checkpoint", "{interact} Redial to refill ammo",
+			["en", "{interact} Dial to back up", "{interact} Dial again (refills ammo)",
 					"One more time. It's okay.", "Backed up", "Backed up and ammo refilled"],
 			["ja", "{interact} 電話をかけてバックアップする", "{interact} もう一度かける(弾薬を補充)",
 					"もう一回。大丈夫だよ。", "バックアップしました", "バックアップして、弾薬を補充しました"]]:
