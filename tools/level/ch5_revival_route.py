@@ -36,7 +36,7 @@ def configure():
                           ["harbor_street", "pawnshop_front", "anchor_phone_booth"]),
         # 同一間復原館（NE-462）：和第一、四章一樣的暖色木牆。
         "revival_lounge": ("facility_floor", ["facility_wall"], "lounge_wall", 0.0, "sky_storm_steel",
-                           ["revival_lounge"]),
+                           ["revival_lounge", "factory_office"]),
     })
 
 
@@ -79,6 +79,8 @@ def _hall(ground):
     area.stand(PEAR[1], PEAR_GLYPH, row=PEAR[2])
     area.prop("revival_lounge__booth_sofa", 9)
     area.prop("revival_lounge__round_table_stools", 16)
+    area.prop("factory_office__blinds_rain_window", 16, y=15, support="wall")   # 和第四章同一間：桌邊的窗、角落的盆栽都還在
+    area.prop("revival_lounge__corner_plant_string_lights", 47, dx=8)
     area.prop("revival_lounge__jukebox", 22)
     area.prop("revival_lounge__bar_counter", 30)
     area.prop("revival_lounge__bottle_wall_shelf", 31, y=15, dy=2, support="wall")   # 吧台後面伸手拿得到的高度（BG-124）

@@ -12,7 +12,7 @@
       "#.................................................",
       "#.................................................",
       "#.................................................",
-      "#.................................................",
+      "#....................*............................",
       "#.................................................",
       "#...................................==============",
       "#..........................=============.........=",
@@ -64,5 +64,5 @@
     {"id": "rain_chase_alley__pallet_pile", "x": 56, "y": 19, "support": "ground"}
   ],
   "ground_section": {"style": "mains", "start": 14, "min_level": 0.18, "fade_depth": 260, "fade": 0.6, "under_deck": 1.0, "lip_shadow": 0.7},
-  "lamp_fixtures": {"59,11": {"fixture": "tube_batten", "glow": 0.4, "energy": 1.0, "color": "#e9e1d2"}, "73,14": {"fixture": "street_head", "glow": 0.4, "energy": 1.0, "color": "#ffc27a"}, "12,15": {"fixture": "bulkhead_wall", "glow": 0.5, "energy": 0.8, "color": "#cfdbe6"}, "33,17": {"fixture": "bulkhead_wall", "glow": 0.5, "energy": 0.8, "color": "#cfdbe6"}}
+  "lamp_fixtures": {"59,11": {"fixture": "tube_batten", "glow": 0.4, "energy": 1.0, "color": "#e9e1d2"}, "73,14": {"fixture": "street_head", "glow": 0.4, "energy": 1.0, "color": "#ffc27a"}, "12,15": {"fixture": "bulkhead_wall", "glow": 0.5, "energy": 0.8, "color": "#cfdbe6"}, "33,17": {"fixture": "bulkhead_wall", "glow": 0.5, "energy": 0.8, "color": "#cfdbe6"}, "21,11": {"fixture": "bulkhead_wall", "glow": 0.5, "energy": 0.8, "color": "#cfdbe6"}}
 }

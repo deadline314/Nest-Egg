@@ -57,6 +57,8 @@
     {"id": "anchor_phone_booth__phone_booth", "x": 7, "ground": true},
     {"id": "clinic__waiting_chairs", "x": 14, "ground": true},
     {"id": "clinic__reception_window", "x": 21, "ground": true},
+    {"id": "clinic__water_dispenser", "x": 34, "dx": 4, "ground": true},
+    {"id": "nursing_ward__folded_wheelchair", "x": 29, "ground": true},
     {"id": "clinic__reading_desk", "x": 46, "ground": true},
     {"id": "nursing_ward__ward_bed", "x": 36, "react": "ch6_lamp_bed", "ground": true},
     {"id": "nursing_ward__bed_curtain", "x": 36, "react": "ch6_lamp_bed", "ground": true},

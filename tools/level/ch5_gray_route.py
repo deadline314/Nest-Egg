@@ -68,7 +68,7 @@ def configure(kit, npc_prompts, portal_prompts, portal_locks):
         # 地下的檢修廊（NE-462）：原本沿用病房的櫃板牆（只是主題的預設，和地點不合），換成灰色的磚牆（灰道）。
         # 樓梯口那種更暗的磚試過：深色的煤油暖爐在上面看不見（擺設對牆 0.29）；素混凝土和地面是同一張圖，分不出地面的邊。
         "gray_path": ("concrete", ["facility_wall"], "gray_brick", 0.0, "sky_storm_steel",
-                      ["basement", "basement_door", "dock_warehouse", "revival_room"]),
+                      ["basement", "basement_door", "dock_warehouse", "revival_room", "broadcast_outside", "harbor_street"]),
         "phone_alley": ("asphalt", ["shopfront", "shutter_block"], None, 0.12, "sky_storm_steel",
                         ["anchor_phone_booth", "harbor_street", "mezzanine"]),
     })
@@ -81,6 +81,11 @@ def extend(kit, prior):
     gray.stand(4, "Ⅶ")
     gray.stand(8, "P")
     gray.stand(51, "Ⅹ")
+    # 進門這一頭：外勤換下來的膠鞋掛在牆上，頭上一盞壁燈；置物架和衣櫃之間一盞籠燈（原本第 6～22 欄全黑又全空）。
+    gray.prop("broadcast_outside__boot_hooks", 9, y=17, support="wall")
+    gray.fixed_lamps({(10, 14): "bulkhead_wall"}, glow=0.5, energy=0.8, color="#e6dccb")
+    gray.fixed_lamps({(18, 11): "cage_worklight"}, glow=0.5, energy=0.9, color="#e6dccb")
+    gray.prop("harbor_street__umbrella_stand", 48, dx=4)   # 出去就是下雨的電話亭巷，傘放在門邊
     gray.prop("basement_door__storage_rack", 14)
     gray.prop("revival_room__steel_locker", 20)   # 換班的人放灰衣的鐵櫃，有一扇沒關（BG-140）
     # 換班的牆（BG-140）：外勤回來的灰衣掛在這裡滴水，底下一個接水盤，走過會碰到衣擺；空著的那個鉤子是還沒回來的人。

@@ -56,6 +56,8 @@
   "props": [
     {"id": "revival_lounge__booth_sofa", "x": 9, "ground": true},
     {"id": "revival_lounge__round_table_stools", "x": 16, "ground": true},
+    {"id": "factory_office__blinds_rain_window", "x": 16, "y": 15, "support": "wall"},
+    {"id": "revival_lounge__corner_plant_string_lights", "x": 47, "dx": 8, "ground": true},
     {"id": "revival_lounge__jukebox", "x": 22, "ground": true},
     {"id": "revival_lounge__bar_counter", "x": 30, "ground": true},
     {"id": "revival_lounge__bottle_wall_shelf", "x": 31, "y": 15, "dy": 2, "support": "wall"},

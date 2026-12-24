@@ -12,10 +12,10 @@
       "#.................................................",
       "#.................................................",
       "#.................................................",
-      "#...........................*..................*..",
+      "#.................*.........*..................*..",
       "#.................................................",
       "#................................*................",
-      "#.................................................",
+      "#.........*.......................................",
       "#.................................................",
       "#.................................................",
       "#.................................................",
@@ -54,6 +54,8 @@
     ]
   ],
   "props": [
+    {"id": "broadcast_outside__boot_hooks", "x": 9, "y": 17, "support": "wall"},
+    {"id": "harbor_street__umbrella_stand", "x": 48, "dx": 4, "ground": true},
     {"id": "basement_door__storage_rack", "x": 14, "ground": true},
     {"id": "revival_room__steel_locker", "x": 20, "ground": true},
     {"id": "basement_door__coat_rail", "x": 25, "dx": 3, "ground": true},
@@ -63,5 +65,5 @@
     {"id": "dock_warehouse__bridge_lever", "x": 46, "y": 17, "support": "wall"}
   ],
   "ground_section": {"style": "mains", "start": 14, "min_level": 0.15, "fade_depth": 260, "fade": 0.5, "lip_shadow": 0.7},
-  "lamp_fixtures": {"28,11": {"fixture": "cage_worklight", "glow": 0.5, "energy": 0.8, "radius": 0.55, "color": "#e6dccb"}, "33,13": {"fixture": "tin_shade_bulb", "glow": 0.5, "energy": 1.0, "color": "#ffc070"}, "47,11": {"fixture": "cage_worklight", "glow": 0.5, "energy": 1.0, "color": "#e6dccb"}}
+  "lamp_fixtures": {"10,14": {"fixture": "bulkhead_wall", "glow": 0.5, "energy": 0.8, "color": "#e6dccb"}, "18,11": {"fixture": "cage_worklight", "glow": 0.5, "energy": 0.9, "color": "#e6dccb"}, "28,11": {"fixture": "cage_worklight", "glow": 0.5, "energy": 0.8, "radius": 0.55, "color": "#e6dccb"}, "33,13": {"fixture": "tin_shade_bulb", "glow": 0.5, "energy": 1.0, "color": "#ffc070"}, "47,11": {"fixture": "cage_worklight", "glow": 0.5, "energy": 1.0, "color": "#e6dccb"}}
 }

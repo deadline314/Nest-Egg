@@ -73,8 +73,8 @@ def build(kit):
               react="ch5_voice_lock_status")
     alley.prop("basement_door__caged_bulb", 43, y=14, support="wall")
     # 整條後巷原本沒有燈，平台底面、鐵捲門和牆都糊在黑裡（BG-140）。燈只裝在有人要用的地方，環境光不動：
-    # 漏水管上方的壁燈、維修架底下照著棧板的壁燈、第二面鐵捲門邊與回街道那扇門邊各一盞壁燈。濕地面會映出它們。
-    alley.fixed_lamps({(22, 15): "bulkhead_wall", (29, 16): "bulkhead_wall", (37, 15): "bulkhead_wall", (8, 15): "bulkhead_wall"}, glow=0.7)
+    # 漏水管上方的壁燈、維修架底下照著棧板的壁燈、聲音鎖正上方（原本壓在第二面鐵捲門的捲箱上，門會拉不起來）與回街道那扇門邊各一盞壁燈。濕地面會映出它們。
+    alley.fixed_lamps({(22, 15): "bulkhead_wall", (29, 16): "bulkhead_wall", (41, 15): "bulkhead_wall", (8, 15): "bulkhead_wall"}, glow=0.7)
     # 混合版（BG-124）：後巷窄，維修架的托架、漏水管、聲音鎖和籠燈都掛在牆上，所以整條是正常大小的平房牆，
     # 上面照舊看得到天空。用當舖後面那兩棟鄰樓（紅磚樓、灰藍灰泥樓）和一面鐵捲門灰牆：
     # 門前都是空牆（往港區街道第 4 欄、當舖後門第 30 欄、地下室樓梯第 47 欄），聲音鎖掛在空牆上。
@@ -99,6 +99,8 @@ def build(kit):
     # 樓梯口的燈（NE-462）：雨巷底下的磚砌梯間（牆是暗磚）；頂上那盞寫明成籠燈，和牆上的籠燈同一類，不會輪到日光燈管。
     stair.fixed_lamps({(21, 8): "cage_worklight"}, color="#ffc864")
     # 往上的門口、維修架旁與另一頭的門各一盞，掛在鏡頭看得到的高度；中間那幾塊平台的底面才看得出來（BG-140）。
+    # 階梯和外套上方一盞籠燈：這一頭原本是全黑的，看不出階梯接到哪一塊平台。
+    stair.fixed_lamps({(29, 9): "cage_worklight"}, glow=0.8, color="#ffc864")
     stair.fixed_lamps({(9, 14): "bulkhead_wall", (16, 13): "bulkhead_wall", (32, 13): "bulkhead_wall", (21, 17): "bulkhead_wall"}, glow=0.6)
     # 地面剖面（NE-462）：混凝土地面本體和上緣一樣亮，入口的地面邊緣對比只有 0.36（門檻 1.00）。
     # 和當舖室內那段一樣畫室內的地面剖面，走道下方壓暗、上緣下面一條陰影，地面的邊讀得出來。

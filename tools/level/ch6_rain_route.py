@@ -83,7 +83,8 @@ def rain_alley(kit, ground):
     room.fixed_lamps({(59, 11): "tube_batten"}, glow=0.4, color="#e9e1d2")
     room.fixed_lamps({(73, 14): "street_head"}, glow=0.4, color="#ffc27a")
     # 屋簷底下原本一片黑，看不出階梯通到哪裡（BG-140）：踏階旁與走道下各一盞牆燈。
-    room.fixed_lamps({(12, 15): "bulkhead_wall", (33, 17): "bulkhead_wall"}, glow=0.5, energy=0.8, color="#cfdbe6")
+    # 第三盞在防火梯旁：梯子和兩段欄杆原本幾乎全黑。
+    room.fixed_lamps({(12, 15): "bulkhead_wall", (33, 17): "bulkhead_wall", (21, 11): "bulkhead_wall"}, glow=0.5, energy=0.8, color="#cfdbe6")
     # 混合版（BG-124）：屋簷底下是灰磚牆；露天的三段是凜貼著走、從上面跑過的正常大小平房，上面照舊看得到暴雨的天空。
     # 乾台的高度和平房屋頂齊平。門前都是空牆（廣播站前庭第 4 欄、門廊後門第 7 欄、往門廊的外街第 73 欄）。
     room.buildings = [(0, "street_brick", "33", [], "01"),              # 兩扇門：回廣播站前庭、門廊後門
@@ -106,12 +107,12 @@ def porch(kit, ground):
     room.stand(10, "P")
     room.stand(28, "◇")
     room.prop("rain_chase_alley__ali_window", 16, y=17, support="wall")   # 窗台到腰，和門一樣是真的尺寸（BG-144）
-    room.prop("harbor_plaza__fallen_umbrellas", 23, dx=8)
     room.prop("anchor_phone_booth__leaning_bicycle", 12)     # 阿梨家的腳踏車，靠在窗邊（BG-124：門廊原本只有一扇窗）
-    room.prop("harbor_street__umbrella_stand", 26, dx=8)            # 門邊放濕傘
+    room.prop("harbor_street__umbrella_stand", 25, dx=8)            # 門邊放濕傘，在門燈正下方（地上那堆傘是廣場人群掉的，這裡沒有理由有）
     # 「亮門廊」的兩盞燈（NE-462）：原本是兩支日光燈管、整片過曝；換成門廊頂下垂著的暖色燈泡，發光壓低。
     room.fixed_lamps({(14, 14): "tin_shade_bulb"}, glow=0.45, color="#ffc878")
-    room.fixed_lamps({(25, 14): "tin_shade_bulb"}, glow=0.45, energy=1.2, radius=1.4, color="#ffc878")   # 照得到地上的雨傘（BG-124）
+    room.fixed_lamps({(25, 14): "tin_shade_bulb"}, glow=0.45, color="#ffc878")   # 照著傘架與後門
+    room.fixed_lamps({(6, 15): "bulkhead_wall"}, glow=0.45, color="#ffc878")   # 往外街那扇門邊的門燈，這一頭原本全黑
     room.features = {"landmark": "屋號與留傘的亮門廊。", "loop": "後門往市集路口，前門接外街及屋簷。"}
     return room
 

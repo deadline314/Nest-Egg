@@ -57,6 +57,8 @@ def reception(kit, ground):
     room.prop("anchor_phone_booth__phone_booth", BOOTH_COL)
     room.prop("clinic__waiting_chairs", 14)
     room.prop("clinic__reception_window", 21)
+    room.prop("clinic__water_dispenser", 34, dx=4)   # 和第四章同一間：飲水機、輪椅還在，換到不擋病床的位置
+    room.prop("nursing_ward__folded_wheelchair", 29)
     room.prop("clinic__reading_desk", 46)
     room.prop("nursing_ward__ward_bed", 36, react="ch6_lamp_bed")
     room.prop("nursing_ward__bed_curtain", 36, react="ch6_lamp_bed")

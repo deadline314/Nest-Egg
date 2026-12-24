@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_prop")
 id = &"broadcast_roof__ladder_head"
-display_name = "屋頂這一側收起鎖著的檢修梯"
-texture = "res://art/environment/scene_props/harbor_plaza/harbor_plaza__outer_ladder_up.png"
-size = Vector2(10.3, 45)
+display_name = "冒出女兒牆頭的檢修梯頂"
+texture = "res://art/environment/scene_props/broadcast_roof/broadcast_roof__ladder_head.png"
+size = Vector2(10.3, 21)
 category = &"scene"
 impacts = PackedStringArray("metal")

@@ -4917,7 +4917,7 @@
 		"res://data/levels/ch5_back_alley.tres": {
 			"layout": "res://data/levels/ch5_back_alley_map.json",
 			"level_sha256": "62b1bbffd33bc47c599aa081be5a1a8479f5097723084d36396c2daa340a9d32",
-			"layout_sha256": "30f545e8188921156944cd95556083c5fb869825d1ff8712e65ba792587c8c98",
+			"layout_sha256": "88cfebf6766298629994c11a1e5de208a01b53989aecf0fd3ad8d6708f63bba2",
 			"paths": {
 				"res://art/environment/scene_props/basement_door/basement_door__leaking_pipe.png": true,
 				"res://art/environment/scene_props/basement_door/basement_door__leaking_pipe_n.png": false,
@@ -5105,7 +5105,7 @@
 		"res://data/levels/ch5_basement_stair.tres": {
 			"layout": "res://data/levels/ch5_basement_stair_map.json",
 			"level_sha256": "4613afdb2bd5202cea50e07f7ee3194f14344b95505b6406223c82d17a36545a",
-			"layout_sha256": "d9a85c3338c9df3226ebd9e71aa2d0ce6d35f81053273c9b4831fc6a3e1fe8ff",
+			"layout_sha256": "5c07d6e367b30873b7376ddf1614add46f1e15ae0cb6442e5d61e1f37639dad1",
 			"paths": {
 				"res://art/environment/scene_props/basement_door/basement_door__concrete_steps.png": true,
 				"res://art/environment/scene_props/basement_door/basement_door__concrete_steps_n.png": false,
@@ -5192,8 +5192,14 @@
 		"res://data/levels/ch5_gray_path.tres": {
 			"layout": "res://data/levels/ch5_gray_path_map.json",
 			"level_sha256": "901581a245642e8520415a9ec5402e2e0e7a45b4fa841fd0756f878b532df9e2",
-			"layout_sha256": "c1363e7cd542d83b17c55b2938d36f81ccd982ef1e620981cbbf5a05f6569f54",
+			"layout_sha256": "0cadb4c3c2ac77cb84a217b1f6441483a254eedfdbd56aba87ec71be5b2ca3b2",
 			"paths": {
+				"res://art/environment/scene_props/broadcast_outside/broadcast_outside__boot_hooks.png": true,
+				"res://art/environment/scene_props/broadcast_outside/broadcast_outside__boot_hooks_n.png": false,
+				"res://art/environment/scene_props/broadcast_outside/broadcast_outside__boot_hooks_glow.png": false,
+				"res://art/environment/scene_props/harbor_street/harbor_street__umbrella_stand.png": true,
+				"res://art/environment/scene_props/harbor_street/harbor_street__umbrella_stand_n.png": false,
+				"res://art/environment/scene_props/harbor_street/harbor_street__umbrella_stand_glow.png": false,
 				"res://art/environment/scene_props/basement_door/basement_door__storage_rack.png": true,
 				"res://art/environment/scene_props/basement_door/basement_door__storage_rack_n.png": false,
 				"res://art/environment/scene_props/basement_door/basement_door__storage_rack_glow.png": false,
@@ -5610,7 +5616,7 @@
 		"res://data/levels/ch5_revival_lounge.tres": {
 			"layout": "res://data/levels/ch5_revival_lounge_map.json",
 			"level_sha256": "1dd4523ec13e71e92eeb5bc6e9c45598b1a2ac6a0f8955a1c8f3c9d3f904234c",
-			"layout_sha256": "9794ef3ea861c245d5539d53e6fda2a3da4c00bb63ba65a41602bfed7d3c4e95",
+			"layout_sha256": "cb7019c5aaaa6abb9b2101879c6223640a0402817b8ad7280106475acc389f2f",
 			"paths": {
 				"res://art/environment/scene_props/revival_lounge/revival_lounge__booth_sofa.png": true,
 				"res://art/environment/scene_props/revival_lounge/revival_lounge__booth_sofa_n.png": false,
@@ -5618,6 +5624,12 @@
 				"res://art/environment/scene_props/revival_lounge/revival_lounge__round_table_stools.png": true,
 				"res://art/environment/scene_props/revival_lounge/revival_lounge__round_table_stools_n.png": false,
 				"res://art/environment/scene_props/revival_lounge/revival_lounge__round_table_stools_glow.png": false,
+				"res://art/environment/scene_props/factory_office/factory_office__blinds_rain_window.png": true,
+				"res://art/environment/scene_props/factory_office/factory_office__blinds_rain_window_n.png": false,
+				"res://art/environment/scene_props/factory_office/factory_office__blinds_rain_window_glow.png": false,
+				"res://art/environment/scene_props/revival_lounge/revival_lounge__corner_plant_string_lights.png": true,
+				"res://art/environment/scene_props/revival_lounge/revival_lounge__corner_plant_string_lights_n.png": false,
+				"res://art/environment/scene_props/revival_lounge/revival_lounge__corner_plant_string_lights_glow.png": false,
 				"res://art/environment/scene_props/revival_lounge/revival_lounge__jukebox.png": true,
 				"res://art/environment/scene_props/revival_lounge/revival_lounge__jukebox_n.png": false,
 				"res://art/environment/scene_props/revival_lounge/revival_lounge__jukebox_glow.png": false,
@@ -5683,14 +5695,11 @@
 		"res://data/levels/ch6_ali_homefront.tres": {
 			"layout": "res://data/levels/ch6_ali_homefront_map.json",
 			"level_sha256": "a3101b0a78d595445a7eb5e90cb6c5f94e391fbd322bd11854b419749ddef736",
-			"layout_sha256": "39afa1be716c4556735b7a936a2321a673a35be879ee206d427e3a30aa85c852",
+			"layout_sha256": "2d8e670d390daa568c2cf7f18632e8bfd83e8b7f838336c02ff38f7061ad173b",
 			"paths": {
 				"res://art/environment/scene_props/rain_chase_alley/rain_chase_alley__ali_window.png": true,
 				"res://art/environment/scene_props/rain_chase_alley/rain_chase_alley__ali_window_n.png": false,
 				"res://art/environment/scene_props/rain_chase_alley/rain_chase_alley__ali_window_glow.png": false,
-				"res://art/environment/scene_props/harbor_plaza/harbor_plaza__fallen_umbrellas.png": true,
-				"res://art/environment/scene_props/harbor_plaza/harbor_plaza__fallen_umbrellas_n.png": false,
-				"res://art/environment/scene_props/harbor_plaza/harbor_plaza__fallen_umbrellas_glow.png": false,
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__leaning_bicycle.png": true,
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__leaning_bicycle_n.png": false,
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__leaning_bicycle_glow.png": false,
@@ -5768,7 +5777,7 @@
 		"res://data/levels/ch6_broadcast_outside.tres": {
 			"layout": "res://data/levels/ch6_broadcast_outside_map.json",
 			"level_sha256": "ebaa85ff3025cd6f5950d768901c4ec563343075a52d09b44d645ee498c454eb",
-			"layout_sha256": "462cfef68701dac6cd04225c9cd308fbc9503bf2b614c2fa07185a14f1c56dd2",
+			"layout_sha256": "4c78dda2c150cbf482d4ee73b09f565b3f59f13219d1aac0596798c99c8d78d1",
 			"paths": {
 				"res://art/environment/scene_props/broadcast_outside/broadcast_outside__antenna_tower.png": true,
 				"res://art/environment/scene_props/broadcast_outside/broadcast_outside__antenna_tower_n.png": false,
@@ -5953,7 +5962,7 @@
 		"res://data/levels/ch6_broadcast_roof.tres": {
 			"layout": "res://data/levels/ch6_broadcast_roof_map.json",
 			"level_sha256": "e3943619bcd8cc308ce10da39ec160d9dfed02a0b7394fb6f0c48bde06c90c71",
-			"layout_sha256": "4f2c8f8f198e1688636c85c6f0c96464c97ef93493fe4c0d08fbbfcba89b41a1",
+			"layout_sha256": "aa6ec2d927694cbd569afeedeafe7778ca19c4c87427f1bab7419b2b0a4fe074",
 			"paths": {
 				"res://art/environment/scene_props/rooftop/rooftop__stairwell_hut.png": true,
 				"res://art/environment/scene_props/rooftop/rooftop__stairwell_hut_n.png": false,
@@ -5985,9 +5994,9 @@
 				"res://art/environment/scene_props/broadcast_roof/broadcast_roof__roof_dish.png": true,
 				"res://art/environment/scene_props/broadcast_roof/broadcast_roof__roof_dish_n.png": false,
 				"res://art/environment/scene_props/broadcast_roof/broadcast_roof__roof_dish_glow.png": false,
-				"res://art/environment/scene_props/harbor_plaza/harbor_plaza__outer_ladder_up.png": true,
-				"res://art/environment/scene_props/harbor_plaza/harbor_plaza__outer_ladder_up_n.png": false,
-				"res://art/environment/scene_props/harbor_plaza/harbor_plaza__outer_ladder_up_glow.png": false,
+				"res://art/environment/scene_props/broadcast_roof/broadcast_roof__ladder_head.png": true,
+				"res://art/environment/scene_props/broadcast_roof/broadcast_roof__ladder_head_n.png": false,
+				"res://art/environment/scene_props/broadcast_roof/broadcast_roof__ladder_head_glow.png": false,
 				"res://art/environment/scene_props/broadcast_roof/broadcast_roof__roof_railing.png": true,
 				"res://art/environment/scene_props/broadcast_roof/broadcast_roof__roof_railing_n.png": false,
 				"res://art/environment/scene_props/broadcast_roof/broadcast_roof__roof_railing_glow.png": false,
@@ -6472,7 +6481,7 @@
 		"res://data/levels/ch6_rain_chase_alley.tres": {
 			"layout": "res://data/levels/ch6_rain_chase_alley_map.json",
 			"level_sha256": "dfb7c090051c248db9701bd09c9e8a9cfd09ef0e11868df9af1199a5c82c30c7",
-			"layout_sha256": "55768bc1dbdd7329b75516bebb56d45188281d1d45b74b2e87f5e5c9d57b7518",
+			"layout_sha256": "c10e1b57beae4ed5dffe49917e2da04961287b1bdb2b34cfd7186a9a797bebf9",
 			"paths": {
 				"res://art/environment/scene_props/sluice_hall/sluice_hall__catwalk_section.png": true,
 				"res://art/environment/scene_props/sluice_hall/sluice_hall__catwalk_section_n.png": false,
@@ -6654,7 +6663,7 @@
 		"res://data/levels/ch6_ward_reception.tres": {
 			"layout": "res://data/levels/ch6_ward_reception_map.json",
 			"level_sha256": "fcf6f933e6c55385c2f87d135e86f7c3645ec639bb106c243b18e3d7246c2ba5",
-			"layout_sha256": "8707b3aae314ee7e3cbd69db8e0909874d06c0e7931582cf4099f0f4ccecc3de",
+			"layout_sha256": "30f96c6ba2d9f106145eb6048d23f37fe006e1337067c040359067eb75f2e403",
 			"paths": {
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth.png": true,
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth_n.png": false,
@@ -6665,6 +6674,12 @@
 				"res://art/environment/scene_props/clinic/clinic__reception_window.png": true,
 				"res://art/environment/scene_props/clinic/clinic__reception_window_n.png": false,
 				"res://art/environment/scene_props/clinic/clinic__reception_window_glow.png": false,
+				"res://art/environment/scene_props/clinic/clinic__water_dispenser.png": true,
+				"res://art/environment/scene_props/clinic/clinic__water_dispenser_n.png": false,
+				"res://art/environment/scene_props/clinic/clinic__water_dispenser_glow.png": false,
+				"res://art/environment/scene_props/nursing_ward/nursing_ward__folded_wheelchair.png": true,
+				"res://art/environment/scene_props/nursing_ward/nursing_ward__folded_wheelchair_n.png": false,
+				"res://art/environment/scene_props/nursing_ward/nursing_ward__folded_wheelchair_glow.png": false,
 				"res://art/environment/scene_props/clinic/clinic__reading_desk.png": true,
 				"res://art/environment/scene_props/clinic/clinic__reading_desk_n.png": false,
 				"res://art/environment/scene_props/clinic/clinic__reading_desk_glow.png": false,

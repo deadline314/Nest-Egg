@@ -16,7 +16,7 @@
       "#................................#",
       "#................................#",
       "#.............*..........*.......#",
-      "#................................#",
+      "#.....*..........................#",
       "#................................#",
       "#................................#",
       "#................................#",
@@ -29,10 +29,9 @@
   ],
   "props": [
     {"id": "rain_chase_alley__ali_window", "x": 16, "y": 17, "support": "wall"},
-    {"id": "harbor_plaza__fallen_umbrellas", "x": 23, "dx": 8, "ground": true},
     {"id": "anchor_phone_booth__leaning_bicycle", "x": 12, "ground": true},
-    {"id": "harbor_street__umbrella_stand", "x": 26, "dx": 8, "ground": true}
+    {"id": "harbor_street__umbrella_stand", "x": 25, "dx": 8, "ground": true}
   ],
   "ground_section": {"style": "interior", "start": 14, "min_level": 0.15, "fade_depth": 260, "fade": 0.5, "lip_shadow": 0.7},
-  "lamp_fixtures": {"14,14": {"fixture": "tin_shade_bulb", "glow": 0.45, "energy": 1.0, "color": "#ffc878"}, "25,14": {"fixture": "tin_shade_bulb", "glow": 0.45, "energy": 1.2, "color": "#ffc878"}}
+  "lamp_fixtures": {"14,14": {"fixture": "tin_shade_bulb", "glow": 0.45, "energy": 1.0, "color": "#ffc878"}, "25,14": {"fixture": "tin_shade_bulb", "glow": 0.45, "energy": 1.0, "color": "#ffc878"}, "6,15": {"fixture": "bulkhead_wall", "glow": 0.45, "energy": 1.0, "color": "#ffc878"}}
 }

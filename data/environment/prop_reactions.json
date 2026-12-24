@@ -344,7 +344,7 @@
  "ch6_board_page_1": {"presence": {"show_flag": "ch6_broadcast_settled"}},
  "ch6_board_pages_2_3": {"presence": {"show_flag": "ch6_broadcast_complete"}},
  "ch6_booth_ring": {"lamp": {"at": [0.55, 0.326], "radius": 0.4, "light_radius": 16, "light_energy": 0.25, "states": [{}, {"flag": "ch6_broadcast_settled", "color": "#ff4a3a", "pulse": 1.0, "loop": "phone"}, {"flag": "ch6_shen_call_answered"}]}},
- "ch6_roof_ladder": {"lamp": {"at": [0.5, 0.1], "radius": 1.4, "states": [{"color": "#ba713d", "pulse": 0}, {"flag": "ch6_roof_ladder_open", "color": "#d6f1fa", "pulse": 0}]}},
+ "ch6_roof_ladder": {"lamp": {"at": [0.12, 0.5], "radius": 1.4, "states": [{"color": "#ba713d", "pulse": 0}, {"flag": "ch6_roof_ladder_open", "color": "#d6f1fa", "pulse": 0}]}},
  "ch6_approach_lift": {"lamp": {"at": [0.5, 0.04], "radius": 1.4, "states": [{"color": "#ba713d", "pulse": 0}, {"flag": "ch6_su_approach_confirmed", "color": "#d6f1fa", "pulse": 0}]}},
   "ch6_cooling_gauge": {
     "dial": {

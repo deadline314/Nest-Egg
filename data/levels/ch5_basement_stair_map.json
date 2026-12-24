@@ -10,7 +10,7 @@
       "#..................................#",
       "#..................................#",
       "#....................*.............#",
-      "#..................................#",
+      "#............................*.....#",
       "#..................................#",
       "#..................................#",
       "#..................................#",
@@ -35,5 +35,5 @@
     {"id": "basement_door__grey_coat_on_steps", "x": 28, "y": 17, "dx": 0.8, "dy": 6.6, "support": "prop", "support_id": "basement_door__concrete_steps", "support_x": 28, "support_dy": 10.6}
   ],
   "ground_section": {"style": "interior", "start": 14, "min_level": 0.15, "fade_depth": 260, "fade": 0.5, "lip_shadow": 0.95},
-  "lamp_fixtures": {"21,8": {"fixture": "cage_worklight", "glow": 1.0, "energy": 1.0, "color": "#ffc864"}, "9,14": {"fixture": "bulkhead_wall", "glow": 0.6, "energy": 1.0}, "16,13": {"fixture": "bulkhead_wall", "glow": 0.6, "energy": 1.0}, "32,13": {"fixture": "bulkhead_wall", "glow": 0.6, "energy": 1.0}, "21,17": {"fixture": "bulkhead_wall", "glow": 0.6, "energy": 1.0}}
+  "lamp_fixtures": {"21,8": {"fixture": "cage_worklight", "glow": 1.0, "energy": 1.0, "color": "#ffc864"}, "29,9": {"fixture": "cage_worklight", "glow": 0.8, "energy": 1.0, "color": "#ffc864"}, "9,14": {"fixture": "bulkhead_wall", "glow": 0.6, "energy": 1.0}, "16,13": {"fixture": "bulkhead_wall", "glow": 0.6, "energy": 1.0}, "32,13": {"fixture": "bulkhead_wall", "glow": 0.6, "energy": 1.0}, "21,17": {"fixture": "bulkhead_wall", "glow": 0.6, "energy": 1.0}}
 }

@@ -252,7 +252,8 @@ def roof():
     room.prop("broadcast_roof__roof_dish", 48, y=17, support="ground")
     # 戰後從內側打開的檢修梯，下到廣播站前庭（NE-567）。
     room.stand(59, "⤉")
-    room.prop("broadcast_roof__ladder_head", 59, dx=4.8, react="ch6_roof_ladder")   # 屋頂這一側收起、上鎖的檢修梯；燈由琥珀轉白＝打開了（prop_reactions.json）
+    # 檢修梯從女兒牆外側爬上來，屋頂這邊只看得到冒出牆頭的梯頂（原本整截梯子立在屋頂中間，上下都沒接到東西）；燈由琥珀轉白＝打開了（prop_reactions.json）
+    room.prop("broadcast_roof__ladder_head", 59, y=18, dx=4.8, dy=-8, support="roof", react="ch6_roof_ladder")
     # 角落的玻璃隔間：護欄、底座上的錨椅、後方照護出口（另一座樓梯間）。
     room.prop("broadcast_roof__roof_railing", 61)
     room.block(66, 71, 19, 19)

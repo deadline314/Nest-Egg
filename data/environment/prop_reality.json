@@ -2624,15 +2624,6 @@
   "use": "晚上燈亮著就是有人在家",
   "no_impact": "有人在家，凜不會朝這裡開槍"
  },
- "harbor_plaza__fallen_umbrellas": {
-  "m": 0.53,
-  "kind": "reacts",
-  "why": "人群散掉時掉的傘",
-  "made_of": ["cloth", "loose"],
-  "who": "排隊的人散掉時掉的",
-  "use": "沒人回來撿",
-  "no_impact": "碰到會滾一下"
- },
  "broadcast_outside__antenna_tower": {
   "m": 6.16,
   "kind": "moves",
@@ -2738,9 +2729,9 @@
   "use": "以前收別的城市的訊號"
  },
  "broadcast_roof__ladder_head": {
-  "m": 1.32,
+  "m": 0.62,
   "kind": "used",
-  "why": "收起的檢修梯",
+  "why": "沿外牆爬上屋頂的檢修梯，梯頂冒出女兒牆",
   "made_of": ["metal"],
   "who": "廣播站",
   "use": "放下來就能爬下屋頂"
