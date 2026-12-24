@@ -126,6 +126,20 @@
    "name_ja": "倉庫の番人",
    "name_en": "Warehouse Guard"
   },
+  "blade_collector": {
+   "name": "拿刀的收帳人",
+   "color": "#d9b23c",
+   "portrait": "res://art/portraits/system.png",
+   "name_ja": "刃物の取り立て屋",
+   "name_en": "Collector with a Blade"
+  },
+  "courier": {
+   "name": "送件的人",
+   "color": "#a9c7b0",
+   "portrait": "res://art/portraits/system.png",
+   "name_ja": "配達人",
+   "name_en": "Courier"
+  },
   "rin": {
    "name": "凜",
    "color": "#ff3fa4",
@@ -300,6 +314,11 @@
   "watchdog_defeated": false,
   "ch1_flood_gate_open": false,
   "ledger_disk_obtained": false,
+  "ch1_ticket_returning": false,
+  "ch1_ticket_pawned": false,
+  "ch1_ticket_kept": false,
+  "ch1_ticket_returned": false,
+  "ch1_opening_done": false,
   "ch1_recording_heard": false,
   "ch1_watchdog_losses": 0,
   "ch1_booth_restoration_done": false,
@@ -10744,6 +10763,1490 @@
      ],
      "ja": "これ、どうする？",
      "en": "What do you want to do with it?"
+    }
+   ]
+  },
+  "ch1_o_gap": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "rin",
+     "text": "他就是在這裡滑下去的。牆邊都是水，要跳遠一點。",
+     "ja": "あの人、ここで落ちたんだ。壁ぎわが濡れてるから、遠くまで跳ばないと。",
+     "en": "This is where he slipped. The edge is soaking wet, so I need to jump farther."
+    }
+   ]
+  },
+  "ch1_o_lamp": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "rin",
+     "text": "箱子都掉到水裡了，他們還在上面找。",
+     "ja": "箱はもう水に落ちたのに、あいつらまだ上で探してる。",
+     "en": "The box is already in the water, and they're still looking for it up here."
+    }
+   ]
+  },
+  "ch1_o_ticket": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "rin",
+     "text": "整箱都泡爛了，就這張有包塑膠袋。",
+     "ja": "箱の中身は全部だめだ。これだけビニールに入ってる。",
+     "en": "The whole box is ruined. This is the only one in a plastic bag."
+    }
+   ]
+  },
+  "ch1_o_yard": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "old_k",
+     "text": "後面剛收了一批靶，妳有空再幫我試一下。",
+     "ja": "裏に的をまとめて仕入れた。暇なときに試してくれ。",
+     "en": "I just got a batch of targets out back. Try them for me when you have time."
+    }
+   ]
+  },
+  "ch1_o_blade": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "blade_collector",
+     "text": "欸，那把刀我還在分期！",
+     "ja": "おい、その刀まだローンが残ってんだぞ！",
+     "en": "Hey, I'm still paying off that blade!"
+    }
+   ]
+  },
+  "ch1_t_courier": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "courier",
+     "text": "妳有沒有看到我的箱子？我知道我要送東西，送去哪裡我忘了。",
+     "ja": "俺の箱、見なかった？ 何か届けるはずなんだけど、どこへだったか忘れちゃって。",
+     "en": "Have you seen my box? I know I was delivering something. I forgot where."
+    }
+   ]
+  },
+  "ch1_o_battery_lit": {
+   "mode": "dialogue",
+   "map_interaction": true,
+   "lines": [
+    {
+     "speaker": "rin",
+     "text": "比之前還亮欸。這顆電池是哪裡來的？",
+     "ja": "前より明るい。この電池、どこにあったの？",
+     "en": "It's brighter than before. Where did you get this battery?"
+    },
+    {
+     "speaker": "old_k",
+     "text": "我那支手電筒的啊。",
+     "ja": "わしの懐中電灯のだ。",
+     "en": "Out of my flashlight."
+    },
+    {
+     "speaker": "rin",
+     "text": "那你晚上要用怎麼辦？",
+     "ja": "じゃあ、夜に使うときはどうするの？",
+     "en": "So what do you do when you need it at night?"
+    },
+    {
+     "speaker": "old_k",
+     "text": "晚上我都在睡覺啊。菜車到現在還沒來，妳去街上幫我看一下。",
+     "ja": "夜は寝とるからな。野菜の車がまだ来ん。通りを見てきてくれ。",
+     "en": "I sleep at night. The vegetable truck still hasn't come. Go have a look on the street for me."
+    },
+    {
+     "speaker": "old_k",
+     "text": "電話亭要走進去按才算數，路過的不算，妳每次都忘記。",
+     "ja": "電話ボックスは、中に入って押さんと登録されん。通っただけじゃだめだぞ。お前は毎回忘れる。",
+     "en": "You have to step inside the phone booth and press it. Walking past doesn't count. You forget every time."
+    }
+   ]
+  },
+  "ch1_o_guard_note": {
+   "mode": "animated",
+   "overlay": true,
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "note",
+     "text": "護板用完掛回來，下一班還要戴。",
+     "ja": "腕当ては使ったら戻すこと。次の番も着ける。",
+     "en": "Hang the guard plate back up when you're done. The next shift needs it."
+    }
+   ]
+  },
+  "ch1_t_tk_flyer_return": {
+   "mode": "dialogue",
+   "map_interaction": true,
+   "lines": [
+    {
+     "speaker": "rin",
+     "text": "送件的摔到水裡，傳單都泡爛了，只剩這張。",
+     "ja": "配達の人が水に落ちて、ビラは全部だめになった。残ったのはこれだけ。",
+     "en": "The courier fell in the water and the flyers got ruined. This is all that's left."
+    },
+    {
+     "speaker": "flyer",
+     "text": "有這張就好啦。我就跟他們說傳單發完了，他們又不會去數。",
+     "ja": "これがあれば十分。ビラは配り終わったって言っとくわ。数える人なんていないし。",
+     "en": "This is all I need. I'll tell them I handed out every flyer. It's not like they count."
+    }
+   ]
+  },
+  "ch1_t_tk_worker_pawned": {
+   "mode": "animated",
+   "overlay": true,
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "dock_worker",
+     "text": "老K給了我一張湯票，妳要不要也喝一口？",
+     "ja": "老Kがスープ券をくれたんだ。お前も一口飲むか？",
+     "en": "Old K gave me a soup ticket. Want a sip?"
+    }
+   ]
+  },
+  "ch1_t_tk_flyer_kept": {
+   "mode": "dialogue",
+   "map_interaction": true,
+   "lines": [
+    {
+     "speaker": "flyer",
+     "text": "妳有看到一個送件的嗎？他說晚上會再拿一箱傳單來，我等到現在。",
+     "ja": "配達の人を見なかった？ 夜にもう一箱ビラを持ってくるって言うから、ずっと待ってるの。",
+     "en": "Have you seen a courier? He said he'd bring another box of flyers tonight. I've been waiting ever since."
+    },
+    {
+     "speaker": "rin",
+     "text": "他摔到水裡，箱子也泡爛了。",
+     "ja": "水に落ちたよ。箱の中身もだめになった。",
+     "en": "He fell in the water. The box got ruined too."
+    },
+    {
+     "speaker": "flyer",
+     "text": "人沒事就好。那我今天先不等了。",
+     "ja": "無事ならよかった。じゃあ、今日はもう待たないわ。",
+     "en": "As long as he's all right. I'll stop waiting for today, then."
+    }
+   ]
+  },
+  "ch1_o_counter": {
+   "mode": "animated",
+   "pose_policy": "supported",
+   "budget": 60.0,
+   "steps": [
+    {
+     "do": "scene",
+     "id": "ch1_pawnshop_shop",
+     "pos": [
+      650,
+      256.5
+     ],
+     "zoom": 1.4,
+     "fade": 1.0,
+     "props": {}
+    },
+    {
+     "do": "actor",
+     "id": "k",
+     "kind": "old_k",
+     "pos": [
+      200,
+      292
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "layer": 0,
+     "speaker": "old_k",
+     "loop": "wipe_hands"
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      770,
+      292
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "layer": 2,
+     "speaker": "rin",
+     "pose": "idle",
+     "soles_lit": false,
+     "hands_still": true
+    },
+    {
+     "do": "sfx",
+     "id": "door_wood_close",
+     "volume": -10
+    },
+    {
+     "do": "gesture",
+     "id": "rin",
+     "name": "hair_sweep"
+    },
+    {
+     "do": "wait",
+     "time": 0.6
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "把門關上，鞋子擦一擦。巢蛋當舖不收雨水喔。",
+     "ja": "戸を閉めて、靴を拭きな。巣卵質店は雨水は預からんぞ。",
+     "en": "Shut the door and wipe your shoes. Nest Egg Pawnshop doesn't take rainwater."
+    },
+    {
+     "do": "face",
+     "id": "rin",
+     "dir": 1
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "你那個門扣又鬆了。",
+     "ja": "あの掛け金、また緩んでる。",
+     "en": "Your door latch is loose again."
+    },
+    {
+     "do": "face",
+     "id": "rin",
+     "dir": -1
+    },
+    {
+     "do": "camera",
+     "pos": [
+      262,
+      258.9
+     ],
+     "zoom": 1.5,
+     "time": 3.4,
+     "wait": false
+    },
+    {
+     "do": "move",
+     "id": "rin",
+     "to": [
+      311,
+      292
+     ],
+     "time": 3.4,
+     "wait": true,
+     "pose": "walk",
+     "then": "idle"
+    },
+    {
+     "do": "prop_move",
+     "id": "opening_receipt",
+     "to": [
+      291.6,
+      212.2
+     ],
+     "time": 0
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      302.0,
+      220.0
+     ],
+     "time": 0.35,
+     "wait": true,
+     "angle": 0.0
+    },
+    {
+     "do": "prop_visible",
+     "id": "opening_receipt",
+     "visible": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      80.0,
+      60.0
+     ],
+     "time": 0.175,
+     "wait": true,
+     "angle": 0.0,
+     "space": "prop",
+     "prop": "opening_receipt",
+     "grip": true
+    },
+    {
+     "do": "prop_hold",
+     "id": "opening_receipt",
+     "actor": "rin",
+     "hand": "front",
+     "point": [
+      80.0,
+      60.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      287.0,
+      212.0
+     ],
+     "time": 0.45,
+     "wait": true,
+     "angle": 0.0,
+     "grip": true
+    },
+    {
+     "do": "pose",
+     "id": "k",
+     "pose": "idle",
+     "loop": ""
+    },
+    {
+     "do": "move",
+     "id": "k",
+     "to": [
+      256,
+      292
+     ],
+     "time": 0.8,
+     "wait": true,
+     "pose": "walk",
+     "then": "idle"
+    },
+    {
+     "do": "face",
+     "id": "k",
+     "dir": 1
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      16.0,
+      60.0
+     ],
+     "time": 0.45,
+     "wait": true,
+     "angle": 0.0,
+     "space": "prop",
+     "prop": "opening_receipt"
+    },
+    {
+     "do": "prop_release",
+     "id": "opening_receipt"
+    },
+    {
+     "do": "prop_hold",
+     "id": "opening_receipt",
+     "actor": "k",
+     "hand": "front",
+     "point": [
+      16.0,
+      60.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "release": true,
+     "time": 0.3,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      280.0,
+      200.0
+     ],
+     "time": 0.5,
+     "wait": true,
+     "angle": 0.0
+    },
+    {
+     "do": "wait",
+     "time": 0.9
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "這張收據是誰的？",
+     "ja": "この受領証は誰のだ？",
+     "en": "Whose receipt is this?"
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "麵攤那邊撿的。有個送件的摔死了，剛剛才回來，已經在吃麵了。",
+     "ja": "麺の屋台で拾った。配達の人が落ちて死んでさ、さっき戻ってきて、もう麺を食べてたよ。",
+     "en": "I found it by the noodle stall. A courier fell and died. He just got back, and he's already eating noodles."
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      280.0,
+      214.0
+     ],
+     "time": 0.5,
+     "wait": true,
+     "angle": 0.0
+    },
+    {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "喔。我看到收據，還以為是妳的。",
+     "ja": "そうか。受領証が見えたんで、お前のかと思った。",
+     "en": "Oh. I saw the receipt and thought it was yours."
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "付款人那格是空的，機器沒墨水了吧。你要的話拿去，背面還可以寫字。",
+     "ja": "支払人の欄が空いてる。機械のインク切れだろうね。いるならあげる。裏にまだ書けるよ。",
+     "en": "The payer line is blank. The machine must be out of ink. Take it if you want. You can still write on the back."
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "好啊，那我拿來記帳。",
+     "ja": "じゃあ、帳面代わりにもらっとく。",
+     "en": "All right, I'll use it for my accounts."
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      266.0,
+      222.0
+     ],
+     "time": 0.45,
+     "wait": true,
+     "angle": 0.0
+    },
+    {
+     "do": "prop_visible",
+     "id": "opening_receipt",
+     "visible": false
+    },
+    {
+     "do": "prop_release",
+     "id": "opening_receipt"
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "release": true,
+     "time": 0.3,
+     "wait": true
+    },
+    {
+     "do": "prop_move",
+     "id": "opening_ticket",
+     "to": [
+      292.1,
+      212.5
+     ],
+     "time": 0
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      302.0,
+      220.0
+     ],
+     "time": 0.35,
+     "wait": true,
+     "angle": 0.0
+    },
+    {
+     "do": "prop_visible",
+     "id": "opening_ticket",
+     "visible": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      330.0,
+      250.0
+     ],
+     "time": 0.175,
+     "wait": true,
+     "angle": 0.0,
+     "space": "prop",
+     "prop": "opening_ticket",
+     "grip": true
+    },
+    {
+     "do": "prop_hold",
+     "id": "opening_ticket",
+     "actor": "rin",
+     "hand": "front",
+     "point": [
+      330.0,
+      250.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      287.0,
+      212.0
+     ],
+     "time": 0.45,
+     "wait": true,
+     "angle": 0.0,
+     "grip": true
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "這個也是他掉的。傳單整箱都泡爛了，就剩這張湯票。",
+     "ja": "これもその人の落とし物。ビラは箱ごとだめになって、残ったのはこのスープ券だけ。",
+     "en": "He dropped this too. The whole box of flyers got ruined. This soup ticket is all that's left."
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "那是發傳單那個太太的啊。傳單要發完，才能拿票去換湯喔。",
+     "ja": "それはビラ配りの奥さんのだ。ビラを配り終わらんと、券をスープに替えられんぞ。",
+     "en": "That belongs to the lady with the flyers. She has to hand them all out before she can trade it for soup."
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "傳單都沒有了，她要發什麼？",
+     "ja": "ビラはもうないのに、何を配るの？",
+     "en": "The flyers are gone. What's she going to hand out?"
+    },
+    {
+     "do": "choice",
+     "text": "這張湯票要怎麼辦？",
+     "default": "keep",
+     "options": [
+      {
+       "id": "return",
+       "text": "拿去還她",
+       "target": "ch1_o_return",
+       "ja": "返しに行く",
+       "en": "Take it back to her"
+      },
+      {
+       "id": "pawn",
+       "text": "當給老K",
+       "target": "ch1_o_pawn",
+       "ja": "老Kに質入れする",
+       "en": "Pawn it to Old K"
+      },
+      {
+       "id": "keep",
+       "text": "先留著",
+       "target": "ch1_o_keep",
+       "ja": "取っておく",
+       "en": "Keep it for now"
+      }
+     ],
+     "ja": "このスープ券、どうする？",
+     "en": "What do you want to do with the soup ticket?"
+    }
+   ]
+  },
+  "ch1_o_return": {
+   "mode": "animated",
+   "pose_policy": "supported",
+   "budget": 60.0,
+   "steps": [
+    {
+     "do": "scene",
+     "id": "ch1_pawnshop_shop",
+     "pos": [
+      262,
+      258.9
+     ],
+     "zoom": 1.5,
+     "fade": 0.25,
+     "props": {}
+    },
+    {
+     "do": "actor",
+     "id": "k",
+     "kind": "old_k",
+     "pos": [
+      256,
+      292
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "layer": 0,
+     "speaker": "old_k"
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      311,
+      292
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "layer": 2,
+     "speaker": "rin",
+     "pose": "idle",
+     "soles_lit": false
+    },
+    {
+     "do": "prop_move",
+     "id": "opening_ticket",
+     "to": [
+      277.1,
+      204.5
+     ],
+     "time": 0
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      287.0,
+      212.0
+     ],
+     "time": 0,
+     "wait": true,
+     "angle": 0.0
+    },
+    {
+     "do": "prop_visible",
+     "id": "opening_ticket",
+     "visible": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      330.0,
+      250.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "angle": 0.0,
+     "space": "prop",
+     "prop": "opening_ticket",
+     "grip": true
+    },
+    {
+     "do": "prop_hold",
+     "id": "opening_ticket",
+     "actor": "rin",
+     "hand": "front",
+     "point": [
+      330.0,
+      250.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "她應該還站在街上，我拿去給她。",
+     "ja": "まだ通りに立ってると思う。渡してくる。",
+     "en": "She should still be out on the street. I'll take it to her."
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "她在雨棚那邊。妳跟她說箱子掉到水裡了，叫她不要一直等喔。",
+     "ja": "あの人なら雨よけの下だ。箱は水に落ちたと言ってやれ。ずっと待たせるなよ。",
+     "en": "She's under the awning. Tell her the box fell in the water, so she doesn't keep waiting."
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      302.0,
+      220.0
+     ],
+     "time": 0.45,
+     "wait": true,
+     "angle": 0.0,
+     "grip": true
+    },
+    {
+     "do": "prop_visible",
+     "id": "opening_ticket",
+     "visible": false
+    },
+    {
+     "do": "prop_release",
+     "id": "opening_ticket"
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "release": true,
+     "time": 0.3,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 0.2
+    },
+    {
+     "do": "say",
+     "speaker": "shop_ledger",
+     "text": "湯票一張　凜拿去還　沒收錢",
+     "ja": "スープ券一枚　凛が返しに行く　金は取らず",
+     "en": "Soup ticket ×1  Rin is returning it  No charge"
+    }
+   ],
+   "then": "ch1_o_battery",
+   "skip_then": "play"
+  },
+  "ch1_o_pawn": {
+   "mode": "animated",
+   "pose_policy": "supported",
+   "budget": 60.0,
+   "steps": [
+    {
+     "do": "scene",
+     "id": "ch1_pawnshop_shop",
+     "pos": [
+      262,
+      258.9
+     ],
+     "zoom": 1.5,
+     "fade": 0.25,
+     "props": {}
+    },
+    {
+     "do": "actor",
+     "id": "k",
+     "kind": "old_k",
+     "pos": [
+      256,
+      292
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "layer": 0,
+     "speaker": "old_k"
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      311,
+      292
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "layer": 2,
+     "speaker": "rin",
+     "pose": "idle",
+     "soles_lit": false
+    },
+    {
+     "do": "prop_move",
+     "id": "opening_ticket",
+     "to": [
+      277.1,
+      204.5
+     ],
+     "time": 0
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      287.0,
+      212.0
+     ],
+     "time": 0,
+     "wait": true,
+     "angle": 0.0
+    },
+    {
+     "do": "prop_visible",
+     "id": "opening_ticket",
+     "visible": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      330.0,
+      250.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "angle": 0.0,
+     "space": "prop",
+     "prop": "opening_ticket",
+     "grip": true
+    },
+    {
+     "do": "prop_hold",
+     "id": "opening_ticket",
+     "actor": "rin",
+     "hand": "front",
+     "point": [
+      330.0,
+      250.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "這張你收不收？",
+     "ja": "これ、引き取ってくれる？",
+     "en": "Would you take this one?"
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "收啊，二十給妳。這張票只能用到今天，她沒有來拿的話，我就先給別人去喝喔。",
+     "ja": "ああ、二十やろう。この券は今日までだ。あの人が取りに来んなら、ほかの誰かに飲ませるぞ。",
+     "en": "Sure, here's twenty. It's only good today. If she doesn't come for it, I'll let someone else have the soup."
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      50.0,
+      250.0
+     ],
+     "time": 0.45,
+     "wait": true,
+     "angle": 0.0,
+     "space": "prop",
+     "prop": "opening_ticket"
+    },
+    {
+     "do": "prop_release",
+     "id": "opening_ticket"
+    },
+    {
+     "do": "prop_hold",
+     "id": "opening_ticket",
+     "actor": "k",
+     "hand": "front",
+     "point": [
+      50.0,
+      250.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "release": true,
+     "time": 0.3,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      266.0,
+      222.0
+     ],
+     "time": 0.45,
+     "wait": true,
+     "angle": 0.0
+    },
+    {
+     "do": "prop_visible",
+     "id": "opening_ticket",
+     "visible": false
+    },
+    {
+     "do": "prop_release",
+     "id": "opening_ticket"
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "release": true,
+     "time": 0.3,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 0.2
+    },
+    {
+     "do": "say",
+     "speaker": "shop_ledger",
+     "text": "湯票一張　凜拿來的　給她 20",
+     "ja": "スープ券一枚　凛が持ち込み　20渡した",
+     "en": "Soup ticket ×1  Brought in by Rin  Paid her 20"
+    }
+   ],
+   "then": "ch1_o_battery",
+   "skip_then": "play"
+  },
+  "ch1_o_keep": {
+   "mode": "animated",
+   "pose_policy": "supported",
+   "budget": 60.0,
+   "steps": [
+    {
+     "do": "scene",
+     "id": "ch1_pawnshop_shop",
+     "pos": [
+      262,
+      258.9
+     ],
+     "zoom": 1.5,
+     "fade": 0.25,
+     "props": {}
+    },
+    {
+     "do": "actor",
+     "id": "k",
+     "kind": "old_k",
+     "pos": [
+      256,
+      292
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "layer": 0,
+     "speaker": "old_k"
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      311,
+      292
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "layer": 2,
+     "speaker": "rin",
+     "pose": "idle",
+     "soles_lit": false
+    },
+    {
+     "do": "prop_move",
+     "id": "opening_ticket",
+     "to": [
+      277.1,
+      204.5
+     ],
+     "time": 0
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      287.0,
+      212.0
+     ],
+     "time": 0,
+     "wait": true,
+     "angle": 0.0
+    },
+    {
+     "do": "prop_visible",
+     "id": "opening_ticket",
+     "visible": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      330.0,
+      250.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "angle": 0.0,
+     "space": "prop",
+     "prop": "opening_ticket",
+     "grip": true
+    },
+    {
+     "do": "prop_hold",
+     "id": "opening_ticket",
+     "actor": "rin",
+     "hand": "front",
+     "point": [
+      330.0,
+      250.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "我先留著，晚一點自己去換湯喝。",
+     "ja": "取っておく。あとで自分でスープに替える。",
+     "en": "I'll keep it. I'll go get the soup myself later."
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "那是人家的晚餐喔。",
+     "ja": "それは人様の晩飯だぞ。",
+     "en": "That's somebody's dinner."
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "……她又不知道在我這裡。",
+     "ja": "……私が持ってるなんて、あの人は知らないし。",
+     "en": "...She doesn't know I have it."
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      302.0,
+      220.0
+     ],
+     "time": 0.45,
+     "wait": true,
+     "angle": 0.0,
+     "grip": true
+    },
+    {
+     "do": "prop_visible",
+     "id": "opening_ticket",
+     "visible": false
+    },
+    {
+     "do": "prop_release",
+     "id": "opening_ticket"
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "release": true,
+     "time": 0.3,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 0.2
+    },
+    {
+     "do": "say",
+     "speaker": "shop_ledger",
+     "text": "湯票一張　凜留著　是發傳單那個太太的",
+     "ja": "スープ券一枚　凛が持っている　ビラ配りの奥さんのもの",
+     "en": "Soup ticket ×1  Rin has it  Belongs to the flyer lady"
+    }
+   ],
+   "then": "ch1_o_battery",
+   "skip_then": "play"
+  },
+  "ch1_o_battery": {
+   "mode": "animated",
+   "pose_policy": "supported",
+   "budget": 60.0,
+   "steps": [
+    {
+     "do": "scene",
+     "id": "ch1_pawnshop_shop",
+     "pos": [
+      262,
+      258.9
+     ],
+     "zoom": 1.5,
+     "fade": 0.25,
+     "props": {}
+    },
+    {
+     "do": "actor",
+     "id": "k",
+     "kind": "old_k",
+     "pos": [
+      256,
+      292
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "layer": 0,
+     "speaker": "old_k"
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      311,
+      292
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "layer": 2,
+     "speaker": "rin",
+     "pose": "idle",
+     "soles_lit": false
+    },
+    {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "妳的鞋底怎麼不亮了？",
+     "ja": "靴の底、なんで光っとらんのだ？",
+     "en": "Why aren't your soles lit up?"
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "剛剛在屋頂上跳到一半就沒電了。",
+     "ja": "さっき屋根で跳んでる途中に電池が切れた。",
+     "en": "The battery died in the middle of a jump, up on the roof."
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "妳坐下來，鞋子給我，我幫妳換一顆電池。",
+     "ja": "座って靴をよこしな。電池を替えてやる。",
+     "en": "Sit down and give me your shoe. I'll change the battery."
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 0.4
+    },
+    {
+     "do": "scene",
+     "id": "ch1_pawnshop_shop",
+     "pos": [
+      232,
+      258.9
+     ],
+     "zoom": 1.5,
+     "fade": 0.5,
+     "props": {
+      "opening_stool": {
+       "visible": true
+      }
+     }
+    },
+    {
+     "do": "actor",
+     "id": "k",
+     "kind": "old_k",
+     "pos": [
+      190.0,
+      292
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "layer": 0,
+     "speaker": "old_k",
+     "hands_still": true
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      252.0,
+      288
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "layer": 0,
+     "speaker": "rin",
+     "pose": "sit",
+     "seat_sag": 0.339,
+     "soles_lit": false,
+     "pose_reason": "坐下來等老K換鞋底的電池。",
+     "pose_support": "櫃台後面凳子的座面：舞台 x=239～266.5、y=246。",
+     "ground": 288
+    },
+    {
+     "do": "prop_move",
+     "id": "opening_boot",
+     "to": [
+      212.61,
+      203.84
+     ],
+     "time": 0
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      214.0,
+      208.0
+     ],
+     "time": 0,
+     "wait": true,
+     "angle": 0.0
+    },
+    {
+     "do": "prop_visible",
+     "id": "opening_boot",
+     "visible": true
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      20.0,
+      60.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "angle": 0.0,
+     "space": "prop",
+     "prop": "opening_boot"
+    },
+    {
+     "do": "prop_hold",
+     "id": "opening_boot",
+     "actor": "k",
+     "hand": "front",
+     "point": [
+      20.0,
+      60.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "back",
+     "to": [
+      209.5,
+      220.0
+     ],
+     "time": 0.24,
+     "wait": true,
+     "angle": 0.0
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "back",
+     "to": [
+      211.0,
+      221.5
+     ],
+     "time": 0.24,
+     "wait": true,
+     "angle": 0.0
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "back",
+     "to": [
+      209.5,
+      220.0
+     ],
+     "time": 0.24,
+     "wait": true,
+     "angle": 0.0
+    },
+    {
+     "do": "sfx",
+     "id": "latch_bolt",
+     "volume": -18
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "妳又在算晴岸那間房子的錢喔。那麼遠，電梯就要換兩次。",
+     "ja": "また晴岸のあの家の勘定か。遠いぞ、昇降機を二回も乗り換える。",
+     "en": "Adding up the money for that place on the Far Shore again? It's so far you have to change elevators twice."
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "back",
+     "to": [
+      211.0,
+      221.5
+     ],
+     "time": 0.24,
+     "wait": true,
+     "angle": 0.0
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "back",
+     "to": [
+      209.5,
+      220.0
+     ],
+     "time": 0.24,
+     "wait": true,
+     "angle": 0.0
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "要四十八萬，我已經存了兩萬七千四。那裡下午有太陽，你衣服才會乾。",
+     "ja": "四十八万のうち、二万七千四百まで貯めた。あそこなら午後に日が入る。洗濯物も乾くだろ。",
+     "en": "It's four hundred and eighty thousand. I've saved twenty-seven four. It gets sun in the afternoon there, so your clothes would actually dry."
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "back",
+     "to": [
+      211.0,
+      221.5
+     ],
+     "time": 0.24,
+     "wait": true,
+     "angle": 0.0
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "我在這裡住得很好啊，衣服多晾幾天就乾了。",
+     "ja": "わしはここで十分だ。洗濯物は何日か余分に干しときゃ乾く。",
+     "en": "I'm fine right here. Hang the clothes a few more days and they dry."
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "back",
+     "to": [
+      209.5,
+      220.0
+     ],
+     "time": 0.24,
+     "wait": true,
+     "angle": 0.0
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "back",
+     "to": [
+      211.0,
+      221.5
+     ],
+     "time": 0.24,
+     "wait": true,
+     "angle": 0.0
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "你有多久沒曬到太陽了？……那一成我會照樣給你，你不要把我的保單停掉。",
+     "ja": "最後に日に当たったの、いつだよ？　……一割はちゃんと渡すから、保険は切るなよ。",
+     "en": "When's the last time you saw the sun? ...You'll get your ten percent. Just don't let my policy lapse."
+    },
+    {
+     "do": "wait",
+     "time": 1.1
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "back",
+     "to": [
+      209.5,
+      220.0
+     ],
+     "time": 0.24,
+     "wait": true,
+     "angle": 0.0
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "back",
+     "to": [
+      211.0,
+      221.5
+     ],
+     "time": 0.24,
+     "wait": true,
+     "angle": 0.0
+    },
+    {
+     "do": "sfx",
+     "id": "latch_bolt",
+     "volume": -16
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "保單不會停啦。妳站起來滑一下，我看有沒有亮。",
+     "ja": "保険は止めんよ。立って一回滑ってみな。光るか見てやる。",
+     "en": "I won't stop the policy. Get up and give it a slide, so I can see if it lights."
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 0.6
     }
    ]
   },

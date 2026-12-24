@@ -800,6 +800,16 @@
    "description": "A list of the things the ward is keeping for people. The first few lines have been erased."
   }
  },
+ "ch1_soup_ticket": {
+  "ja": {
+   "display_name": "スープ券",
+   "description": "ビラを配り終えたら、港の広場でスープ一杯と替えられる。"
+  },
+  "en": {
+   "display_name": "Soup Ticket",
+   "description": "Hand out all the flyers and trade it for a bowl of soup at Harbor Plaza."
+  }
+ },
  "ch1_recorder": {
   "ja": {
    "display_name": "落ちて壊れたラジカセ",

@@ -706,6 +706,81 @@
   "ch1_b_rec_guard": [
    ["ch1_b_rec_guard_01","所以他到底不敢吃什麼啊？怎麼沒有錄完。","で、結局なにが苦手なんだよ。なんで途中で終わってんだ。","So what is it he hates? Why does it just stop there?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
+  "ch1_o_gap": [
+   ["ch1_o_gap_01","他就是在這裡滑下去的。牆邊都是水，要跳遠一點。","あの人、ここで落ちたんだ。壁ぎわが濡れてるから、遠くまで跳ばないと。","This is where he slipped. The edge is soaking wet, so I need to jump farther.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}]
+  ],
+  "ch1_o_lamp": [
+   ["ch1_o_lamp_01","箱子都掉到水裡了，他們還在上面找。","箱はもう水に落ちたのに、あいつらまだ上で探してる。","The box is already in the water, and they're still looking for it up here.",{"emotion":"warm","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
+  ],
+  "ch1_o_ticket": [
+   ["ch1_o_ticket_01","整箱都泡爛了，就這張有包塑膠袋。","箱の中身は全部だめだ。これだけビニールに入ってる。","The whole box is ruined. This is the only one in a plastic bag.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch1_o_yard": [
+   ["ch1_o_yard_01","後面剛收了一批靶，妳有空再幫我試一下。","裏に的をまとめて仕入れた。暇なときに試してくれ。","I just got a batch of targets out back. Try them for me when you have time.",{"emotion":"neutral","intensity":2,"volume":"shout","pace":"normal","contour":"statement"}]
+  ],
+  "ch1_o_blade": [
+   ["ch1_o_blade_01","欸，那把刀我還在分期！","おい、その刀まだローンが残ってんだぞ！","Hey, I'm still paying off that blade!",{"emotion":"tense","intensity":2,"volume":"shout","pace":"fast","contour":"exclaim"}]
+  ],
+  "ch1_t_courier": [
+   ["ch1_t_courier_01","妳有沒有看到我的箱子？我知道我要送東西，送去哪裡我忘了。","俺の箱、見なかった？ 何か届けるはずなんだけど、どこへだったか忘れちゃって。","Have you seen my box? I know I was delivering something. I forgot where.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch1_o_battery_lit": [
+   ["ch1_o_battery_lit_01","比之前還亮欸。這顆電池是哪裡來的？","前より明るい。この電池、どこにあったの？","It's brighter than before. Where did you get this battery?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch1_o_battery_lit_02","我那支手電筒的啊。","わしの懐中電灯のだ。","Out of my flashlight.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_o_battery_lit_03","那你晚上要用怎麼辦？","じゃあ、夜に使うときはどうするの？","So what do you do when you need it at night?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch1_o_battery_lit_04","晚上我都在睡覺啊。菜車到現在還沒來，妳去街上幫我看一下。","夜は寝とるからな。野菜の車がまだ来ん。通りを見てきてくれ。","I sleep at night. The vegetable truck still hasn't come. Go have a look on the street for me.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_o_battery_lit_05","電話亭要走進去按才算數，路過的不算，妳每次都忘記。","電話ボックスは、中に入って押さんと登録されん。通っただけじゃだめだぞ。お前は毎回忘れる。","You have to step inside the phone booth and press it. Walking past doesn't count. You forget every time.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch1_t_tk_flyer_return": [
+   ["ch1_t_tk_flyer_return_01","送件的摔到水裡，傳單都泡爛了，只剩這張。","配達の人が水に落ちて、ビラは全部だめになった。残ったのはこれだけ。","The courier fell in the water and the flyers got ruined. This is all that's left.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_t_tk_flyer_return_02","有這張就好啦。我就跟他們說傳單發完了，他們又不會去數。","これがあれば十分。ビラは配り終わったって言っとくわ。数える人なんていないし。","This is all I need. I'll tell them I handed out every flyer. It's not like they count.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch1_t_tk_worker_pawned": [
+   ["ch1_t_tk_worker_pawned_01","老K給了我一張湯票，妳要不要也喝一口？","老Kがスープ券をくれたんだ。お前も一口飲むか？","Old K gave me a soup ticket. Want a sip?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+  ],
+  "ch1_t_tk_flyer_kept": [
+   ["ch1_t_tk_flyer_kept_01","妳有看到一個送件的嗎？他說晚上會再拿一箱傳單來，我等到現在。","配達の人を見なかった？ 夜にもう一箱ビラを持ってくるって言うから、ずっと待ってるの。","Have you seen a courier? He said he'd bring another box of flyers tonight. I've been waiting ever since.",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_t_tk_flyer_kept_02","他摔到水裡，箱子也泡爛了。","水に落ちたよ。箱の中身もだめになった。","He fell in the water. The box got ruined too.",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_t_tk_flyer_kept_03","人沒事就好。那我今天先不等了。","無事ならよかった。じゃあ、今日はもう待たないわ。","As long as he's all right. I'll stop waiting for today, then.",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch1_o_counter": [
+   ["ch1_o_counter_01","把門關上，鞋子擦一擦。巢蛋當舖不收雨水喔。","戸を閉めて、靴を拭きな。巣卵質店は雨水は預からんぞ。","Shut the door and wipe your shoes. Nest Egg Pawnshop doesn't take rainwater.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_o_counter_02","你那個門扣又鬆了。","あの掛け金、また緩んでる。","Your door latch is loose again.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_o_counter_03","這張收據是誰的？","この受領証は誰のだ？","Whose receipt is this?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch1_o_counter_04","麵攤那邊撿的。有個送件的摔死了，剛剛才回來，已經在吃麵了。","麺の屋台で拾った。配達の人が落ちて死んでさ、さっき戻ってきて、もう麺を食べてたよ。","I found it by the noodle stall. A courier fell and died. He just got back, and he's already eating noodles.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_o_counter_05","喔。我看到收據，還以為是妳的。","そうか。受領証が見えたんで、お前のかと思った。","Oh. I saw the receipt and thought it was yours.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_o_counter_06","付款人那格是空的，機器沒墨水了吧。你要的話拿去，背面還可以寫字。","支払人の欄が空いてる。機械のインク切れだろうね。いるならあげる。裏にまだ書けるよ。","The payer line is blank. The machine must be out of ink. Take it if you want. You can still write on the back.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_o_counter_07","好啊，那我拿來記帳。","じゃあ、帳面代わりにもらっとく。","All right, I'll use it for my accounts.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_o_counter_08","這個也是他掉的。傳單整箱都泡爛了，就剩這張湯票。","これもその人の落とし物。ビラは箱ごとだめになって、残ったのはこのスープ券だけ。","He dropped this too. The whole box of flyers got ruined. This soup ticket is all that's left.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_o_counter_09","那是發傳單那個太太的啊。傳單要發完，才能拿票去換湯喔。","それはビラ配りの奥さんのだ。ビラを配り終わらんと、券をスープに替えられんぞ。","That belongs to the lady with the flyers. She has to hand them all out before she can trade it for soup.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_o_counter_10","傳單都沒有了，她要發什麼？","ビラはもうないのに、何を配るの？","The flyers are gone. What's she going to hand out?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+  ],
+  "ch1_o_return": [
+   ["ch1_o_return_01","她應該還站在街上，我拿去給她。","まだ通りに立ってると思う。渡してくる。","She should still be out on the street. I'll take it to her.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_o_return_02","她在雨棚那邊。妳跟她說箱子掉到水裡了，叫她不要一直等喔。","あの人なら雨よけの下だ。箱は水に落ちたと言ってやれ。ずっと待たせるなよ。","She's under the awning. Tell her the box fell in the water, so she doesn't keep waiting.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_o_return_03","湯票一張　凜拿去還　沒收錢","スープ券一枚　凛が返しに行く　金は取らず","Soup ticket ×1  Rin is returning it  No charge",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch1_o_pawn": [
+   ["ch1_o_pawn_01","這張你收不收？","これ、引き取ってくれる？","Would you take this one?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch1_o_pawn_02","收啊，二十給妳。這張票只能用到今天，她沒有來拿的話，我就先給別人去喝喔。","ああ、二十やろう。この券は今日までだ。あの人が取りに来んなら、ほかの誰かに飲ませるぞ。","Sure, here's twenty. It's only good today. If she doesn't come for it, I'll let someone else have the soup.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_o_pawn_03","湯票一張　凜拿來的　給她 20","スープ券一枚　凛が持ち込み　20渡した","Soup ticket ×1  Brought in by Rin  Paid her 20",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch1_o_keep": [
+   ["ch1_o_keep_01","我先留著，晚一點自己去換湯喝。","取っておく。あとで自分でスープに替える。","I'll keep it. I'll go get the soup myself later.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_o_keep_02","那是人家的晚餐喔。","それは人様の晩飯だぞ。","That's somebody's dinner.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_o_keep_03","……她又不知道在我這裡。","……私が持ってるなんて、あの人は知らないし。","...She doesn't know I have it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_o_keep_04","湯票一張　凜留著　是發傳單那個太太的","スープ券一枚　凛が持っている　ビラ配りの奥さんのもの","Soup ticket ×1  Rin has it  Belongs to the flyer lady",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch1_o_battery": [
+   ["ch1_o_battery_01","妳的鞋底怎麼不亮了？","靴の底、なんで光っとらんのだ？","Why aren't your soles lit up?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch1_o_battery_02","剛剛在屋頂上跳到一半就沒電了。","さっき屋根で跳んでる途中に電池が切れた。","The battery died in the middle of a jump, up on the roof.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_o_battery_03","妳坐下來，鞋子給我，我幫妳換一顆電池。","座って靴をよこしな。電池を替えてやる。","Sit down and give me your shoe. I'll change the battery.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_o_battery_04","妳又在算晴岸那間房子的錢喔。那麼遠，電梯就要換兩次。","また晴岸のあの家の勘定か。遠いぞ、昇降機を二回も乗り換える。","Adding up the money for that place on the Far Shore again? It's so far you have to change elevators twice.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_o_battery_05","要四十八萬，我已經存了兩萬七千四。那裡下午有太陽，你衣服才會乾。","四十八万のうち、二万七千四百まで貯めた。あそこなら午後に日が入る。洗濯物も乾くだろ。","It's four hundred and eighty thousand. I've saved twenty-seven four. It gets sun in the afternoon there, so your clothes would actually dry.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_o_battery_06","我在這裡住得很好啊，衣服多晾幾天就乾了。","わしはここで十分だ。洗濯物は何日か余分に干しときゃ乾く。","I'm fine right here. Hang the clothes a few more days and they dry.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_o_battery_07","你有多久沒曬到太陽了？……那一成我會照樣給你，你不要把我的保單停掉。","最後に日に当たったの、いつだよ？　……一割はちゃんと渡すから、保険は切るなよ。","When's the last time you saw the sun? ...You'll get your ten percent. Just don't let my policy lapse.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_o_battery_08","保單不會停啦。妳站起來滑一下，我看有沒有亮。","保険は止めんよ。立って一回滑ってみな。光るか見てやる。","I won't stop the policy. Get up and give it a slide, so I can see if it lights.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
   "ch1_hub_brief": [
    ["ch1_hub_brief_01","又怎麼啦？禮拜天我不去，妳問幾次都一樣。","今度は何？　日曜は行かないよ。何回聞いても同じ。","What is it now? I'm not coming on Sunday. You'll get the same answer every time.",{"emotion":"tease","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"揮手趕人"}]
   ],

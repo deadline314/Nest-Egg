@@ -158,6 +158,19 @@
   },
   {
    "kind": "sprite",
+   "id": "opening_stool",
+   "path": "res://art/environment/scene_props/radio_workbench/radio_workbench__worn_stool_alone.png",
+   "pos": [
+    239.0,
+    246.0
+   ],
+   "scale": 0.1667,
+   "source_width": 165,
+   "filter": "linear",
+   "visible": false
+  },
+  {
+   "kind": "sprite",
    "id": "front_door_frame",
    "path": "res://art/environment/scene_props/door_parts/door_parts__wood_frame.png",
    "pos": [
@@ -182,6 +195,53 @@
    "filter": "linear",
    "actor_slot": 3,
    "support": "前門的門板"
+  },
+  {
+   "kind": "sprite",
+   "id": "opening_receipt",
+   "path": "res://art/items/world/document.png",
+   "pos": [
+    0,
+    0
+   ],
+   "scale": 0.13,
+   "source_width": 96,
+   "filter": "linear",
+   "visible": false,
+   "depth": "front",
+   "support": "手上"
+  },
+  {
+   "kind": "sprite",
+   "id": "opening_ticket",
+   "path": "res://art/items/icons/doc_flyer_hd.png",
+   "pos": [
+    0,
+    0
+   ],
+   "scale": 0.03,
+   "source_width": 384,
+   "filter": "linear",
+   "visible": false,
+   "depth": "front",
+   "support": "手上"
+  },
+  {
+   "kind": "sprite",
+   "id": "opening_boot",
+   "path": "res://art/characters/rin/parts/foot.png",
+   "pos": [
+    0,
+    0
+   ],
+   "scale": 0.0693,
+   "source_width": 222,
+   "filter": "linear",
+   "visible": false,
+   "depth": "front",
+   "support": "手上",
+   "glow": false,
+   "modulate": "#6b6b6b"
   },
   {
    "kind": "sprite",
@@ -215,6 +275,16 @@
     40.0
    ],
    "exempt": "當舖矮櫃台的桌面；照關卡同一個大小（約 0.34H），上面還有收銀機和檯燈"
+  },
+  {
+   "id": "opening_stool_seat",
+   "kind": "stool",
+   "rect": [
+    239.0,
+    246.0,
+    27.5,
+    42.0
+   ]
   }
  ]
 }

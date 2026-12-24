@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="StoryItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/story_item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"ch1_soup_ticket"
+display_name = "湯票"
+description = "傳單發完，可以拿去港口廣場換一碗湯。"
+color = Color(0.62, 0.78, 0.86, 1.0)
+category = 0
+order = 24
+chapter = &"ch1_kasa"
+trigger = 3
+play_scene = &"ch1_o_ticket"
+icon = "doc_flyer"

@@ -689,6 +689,8 @@ static func _check_step(where: String, kind: String, step: Dictionary, defined: 
 					problems.append("%s 的 phase 必須是 0..%d 的數字（登場前待機動作先走幾秒）" % [where, int(CutsceneActor.MAX_PHASE)])
 			if step.has("jacket_off_flag") and (not step["jacket_off_flag"] is String or not String(step["jacket_off_flag"]).is_valid_identifier()):
 				problems.append("%s 的 jacket_off_flag 必須是一個旗標名稱" % where)
+			if step.has("soles_lit") and not step["soles_lit"] is bool:
+				problems.append("%s 的 soles_lit 必須是 true 或 false" % where)
 			for key: String in ["fidget", "hands_still"]:
 				if step.has(key) and typeof(step[key]) != TYPE_BOOL:
 					problems.append("%s 的 %s 必須是 true 或 false" % [where, key])

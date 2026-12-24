@@ -99,6 +99,8 @@
 | 當班照護者 | 当番の介護士 | Caregiver on Duty |
 | 天線師傅 | アンテナの作業員 | Antenna Rigger |
 | 收帳人 | 取り立て屋 | collector |
+| 拿刀的收帳人 | 刃物の取り立て屋 | Collector with a Blade |
+| 送件的人 | 配達人 | Courier |
 | 付帳人 | 支払人 | the Paymaster |
 
 ## 4. 組織與地名
@@ -192,6 +194,7 @@
 | 聲音鎖 | 音声ロック | voice lock |
 | 讀片機、記憶片 | チップリーダー、記憶チップ | chip reader, memory chip |
 | 典當、贖回、當票 | 質入れ、買い戻し、質札 | pawn, buy back, ticket |
+| 湯票 | スープ券 | soup ticket |
 | 保密要約 | 秘密保持契約 | confidentiality agreement |
 | 交班單 | 引き継ぎ票 | handover slip |
 | 筆記 | 手帳 | notes |

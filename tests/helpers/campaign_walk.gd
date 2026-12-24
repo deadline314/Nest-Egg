@@ -18,11 +18,15 @@ const SYSTEMS := {
 	"ch1_street": [
 		{"name": "recorder falls", "wants": &"ch1_recorder", "scenes": ["ch1_t_rec_pickup"]},
 		{"name": "recorder handed back", "item": &"ch1_recorder", "seen": [&"ch1_t_rec_flyer_return"], "gives": &"ch1_recorder", "flags": ["ch1_recorder_returned"]},
+		{"name": "soup ticket handed back", "item": &"ch1_soup_ticket", "seen": [&"ch1_t_tk_flyer_return"], "gives": &"ch1_soup_ticket", "flags": ["ch1_ticket_returned"]},
 	],
 	"ch1_pawnshop": [
 		{"name": "recorder keep", "item": &"ch1_recorder", "unless": RECORDER, "flags": ["ch1_recorder_kept"]},
 		{"name": "recorder return", "item": &"ch1_recorder", "unless": RECORDER, "flags": ["ch1_recorder_returning"]},
 		{"name": "recorder pawn", "item": &"ch1_recorder", "unless": RECORDER, "gives": &"ch1_recorder", "flags": ["ch1_recorder_pawned"]},
+		{"name": "soup ticket keep", "item": &"ch1_soup_ticket", "unless": TICKET, "flags": ["ch1_ticket_kept"]},
+		{"name": "soup ticket return", "item": &"ch1_soup_ticket", "unless": TICKET, "flags": ["ch1_ticket_returning"]},
+		{"name": "soup ticket pawn", "item": &"ch1_soup_ticket", "unless": TICKET, "gives": &"ch1_soup_ticket", "flags": ["ch1_ticket_pawned"]},
 	],
 	"ch2_market_gate": [{"name": "caller names her", "unless": [&"ch2_named_1"], "flags": ["ch2_named_1"], "scenes": ["ch2_b_named_1"]}],
 	"ch2_market": [
@@ -57,6 +61,7 @@ const SYSTEMS := {
 	],
 }
 const RECORDER: Array[StringName] = [&"ch1_recorder_kept", &"ch1_recorder_returning", &"ch1_recorder_pawned", &"ch1_recorder_returned"]
+const TICKET: Array[StringName] = [&"ch1_ticket_kept", &"ch1_ticket_returning", &"ch1_ticket_pawned"]
 var rng := RandomNumberGenerator.new()
 ## 怎麼看過場。WATCH：都看完。SETTING：設定裡的「略過過場動畫」(有選擇的場景照常播，接續的段落照常接)。
 ## ESC：一半的演出會按 Esc：選擇走預設、接續的段落不播、cancel_on_skip 的段落退回原處。

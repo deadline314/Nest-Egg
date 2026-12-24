@@ -337,6 +337,7 @@ func _ready() -> void:
 	_on_health_changed(health.current, health.max_health)
 	_emit_guard()
 	GameState.flag_changed.connect(_on_flag_changed)
+	_visual.light_soles(Unlocks.has(&"dash"))
 
 
 func has_air_jump() -> bool:
@@ -345,6 +346,8 @@ func has_air_jump() -> bool:
 
 ## 剛拿到一樣新的動作：提示一次怎麼用（文字在功能開放表）。
 func _on_flag_changed(flag: StringName, _value: Variant) -> void:
+	if flag == Unlocks.flag_of(&"dash"):
+		_visual.light_soles(Unlocks.has(&"dash"))
 	var hint := Unlocks.hint_for_flag(flag, Story.language)
 	if hint.is_empty():
 		return

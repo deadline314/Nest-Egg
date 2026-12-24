@@ -42,6 +42,9 @@ var stage_glow_scale := 1.0:
 	set(value):
 		stage_glow_scale = clampf(value, 0.0, 1.0) if is_finite(value) else 1.0
 		_apply_stage_glow()
+## 鞋底沒電時鞋子剩下的亮度。
+const UNLIT_SOLE := 0.42
+var _soles_lit := true
 var _glow_items: Array[CanvasItem] = []
 var _glow_bases: Array[Color] = []
 ## 用敵人的補光倍率（LightKit.enemy_fill）而不是主角的；敵人的骨架設成 true。
@@ -1159,6 +1162,24 @@ func wear_outer_layer(worn: bool) -> void:
 
 func is_outer_layer_worn() -> bool:
 	return _outer_layer != OuterLayer.OFF
+
+
+## 鞋底的光亮著還是熄了（凜的電池，NE-637）：熄掉時發光層藏起來，鞋子跟著暗一階。
+func set_soles_lit(lit: bool) -> void:
+	if lit == _soles_lit:
+		return
+	_soles_lit = lit
+	var feet: Array[Node] = _skeleton.find_children("turn_foot*", "Sprite2D", true, false)
+	for i in _parts.size():
+		if String(_parts[i].name).begins_with("foot_"):
+			_part_tints[i] *= 1.0 / UNLIT_SOLE if lit else UNLIT_SOLE
+			var tint := _part_tints[i] * _fill
+			_parts[i].self_modulate = Color(tint, tint, tint, 1.0)
+			feet.append(_parts[i])
+	for foot in feet:
+		for child in foot.get_children(true):
+			if child is CanvasItem and (child as CanvasItem).material == _glow_shared:
+				(child as CanvasItem).visible = lit
 
 
 func armor_count() -> int:

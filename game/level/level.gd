@@ -417,6 +417,7 @@ func _build_entry() -> void:
 	_spawn_collector_round()
 	NamedWatch.attach(self)
 	RecorderLoop.attach(self)
+	OpeningErrand.attach(self)
 	await _entry_checkpoint()
 
 	_tokens = AttackTokens.new(data.attack_caps)

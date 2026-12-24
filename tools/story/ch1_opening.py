@@ -1,0 +1,93 @@
+"""開場後第一圈的台詞（NE-637；稿子的由來見 design/28-opening-and-unlocks 第 3、4 節）：巷底撿到湯票，回當舖選還、當、留，老K換鞋底的電池。
+
+什麼時候播、選完寫什麼旗標在 game/level/opening_errand.gd，這裡只有台詞與接續；當舖兩段的走位在 shop_staging.py。
+日文與英文在 tools/story/i18n/ch1_kasa.json。湯票沒被撿到就不會有任何一段播出來。
+"""
+from __future__ import annotations
+
+import shop_staging
+from build_ch1_story import fade, wait
+
+SPEAKERS = {
+    "blade_collector": {"name": "拿刀的收帳人", "color": "#d9b23c", "portrait": "res://art/portraits/system.png"},
+    "courier": {"name": "送件的人", "color": "#a9c7b0", "portrait": "res://art/portraits/system.png"},
+}
+# 和 data/story_items/ch1_soup_ticket.tres 的當價同一個數字（OpeningErrandSuite 會比對程式）。
+PAWN_CREDITS = 20
+BATTERY = "ch1_o_battery"
+# opening_errand.gd 與街道、倉庫的機關寫入；ability_dash、ability_block 由功能開放表（data/unlocks.json）宣告。
+FLAGS = ("ch1_ticket_returning", "ch1_ticket_pawned", "ch1_ticket_kept", "ch1_ticket_returned", "ch1_opening_done")
+
+BUBBLES = {
+    "ch1_o_gap": (("rin", "他就是在這裡滑下去的。牆邊都是水，要跳遠一點。"),),
+    "ch1_o_lamp": (("rin", "箱子都掉到水裡了，他們還在上面找。"),),
+    "ch1_o_ticket": (("rin", "整箱都泡爛了，就這張有包塑膠袋。"),),
+    # 後院練習場的入口，路過才說，不用去也走得完（NE-637）。
+    "ch1_o_yard": (("old_k", "後面剛收了一批靶，妳有空再幫我試一下。"),),
+    "ch1_o_blade": (("blade_collector", "欸，那把刀我還在分期！"),),
+    "ch1_t_courier": (("courier", "妳有沒有看到我的箱子？我知道我要送東西，送去哪裡我忘了。"),),
+}
+TALKS = {
+    "ch1_o_battery_lit": (
+        ("rin", "比之前還亮欸。這顆電池是哪裡來的？"),
+        ("old_k", "我那支手電筒的啊。"),
+        ("rin", "那你晚上要用怎麼辦？"),
+        ("old_k", "晚上我都在睡覺啊。菜車到現在還沒來，妳去街上幫我看一下。"),
+        ("old_k", "電話亭要走進去按才算數，路過的不算，妳每次都忘記。")),
+    "ch1_o_guard_note": (("note", "護板用完掛回來，下一班還要戴。"),),
+    "ch1_t_tk_flyer_return": (
+        ("rin", "送件的摔到水裡，傳單都泡爛了，只剩這張。"),
+        ("flyer", "有這張就好啦。我就跟他們說傳單發完了，他們又不會去數。")),
+    "ch1_t_tk_worker_pawned": (("dock_worker", "老K給了我一張湯票，妳要不要也喝一口？"),),
+    "ch1_t_tk_flyer_kept": (
+        ("flyer", "妳有看到一個送件的嗎？他說晚上會再拿一箱傳單來，我等到現在。"),
+        ("rin", "他摔到水裡，箱子也泡爛了。"),
+        ("flyer", "人沒事就好。那我今天先不等了。")),
+}
+# 選完在櫃台說的話，最後一行是老K記的帳（付錢的欄位照樣空著）。
+ANSWERS = {
+    "ch1_o_return": (
+        ("rin", "她應該還站在街上，我拿去給她。"),
+        ("old_k", "她在雨棚那邊。妳跟她說箱子掉到水裡了，叫她不要一直等喔。"),
+        ("shop_ledger", "湯票一張　凜拿去還　沒收錢")),
+    "ch1_o_pawn": (
+        ("rin", "這張你收不收？"),
+        ("old_k", "收啊，二十給妳。這張票只能用到今天，她沒有來拿的話，我就先給別人去喝喔。"),
+        ("shop_ledger", f"湯票一張　凜拿來的　給她 {PAWN_CREDITS}")),
+    "ch1_o_keep": (
+        ("rin", "我先留著，晚一點自己去換湯喝。"),
+        ("old_k", "那是人家的晚餐喔。"),
+        ("rin", "……她又不知道在我這裡。"),
+        ("shop_ledger", "湯票一張　凜留著　是發傳單那個太太的")),
+}
+OPTIONS = (("return", "拿去還她"), ("pawn", "當給老K"), ("keep", "先留著"))
+
+
+def scenes() -> dict[str, dict]:
+    built = {ident: {"mode": "bubbles", "lines": _lines(lines)} for ident, lines in BUBBLES.items()}
+    for ident, lines in TALKS.items():
+        if len(lines) > 1:
+            built[ident] = {"mode": "dialogue", "map_interaction": True, "lines": _lines(lines)}
+        else:
+            built[ident] = {"mode": "animated", "overlay": True, "steps": [_say(*lines[0])]}
+    built["ch1_o_counter"] = _staged([
+        *shop_staging.opening_counter(_say, wait),
+        {"do": "choice", "text": "這張湯票要怎麼辦？", "default": "keep", "options": [
+            {"id": ident, "text": text, "target": f"ch1_o_{ident}"} for ident, text in OPTIONS]}])
+    for ident, lines in ANSWERS.items():
+        built[ident] = {**_staged([*shop_staging.opening_answer(ident.removeprefix("ch1_o_"), [_say(*line) for line in lines], wait)]),
+                        "then": BATTERY, "skip_then": "play"}
+    built[BATTERY] = _staged(shop_staging.opening_battery(_say, wait, fade))
+    return built
+
+
+def _staged(steps) -> dict:
+    return {"mode": "animated", "pose_policy": "supported", "budget": 60.0, "steps": list(steps)}
+
+
+def _say(speaker, text) -> dict:
+    return {"do": "say", "speaker": speaker, "text": text}
+
+
+def _lines(pairs) -> list[dict]:
+    return [{"speaker": who, "text": text} for who, text in pairs]

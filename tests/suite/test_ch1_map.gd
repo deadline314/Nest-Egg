@@ -15,6 +15,8 @@ const NEW_KIND_GAP := 12.0
 ## 劇情：不由玩家發起、自己播出的動畫過場（ST-68 起每章 3～4 場，見 design/13-story-v2/CUTSCENE_PLAN.md §1）：序章開場、出門、初次建檔、回家，其餘用氣泡、廣播與人物對話。
 ## 玩家走過去和人說話才開始的舞台談話（屋頂的鷺、復原館與麵攤的阿梨，ST-9）不算在內，但一樣要通過構圖檢查。
 const MAX_CUTSCENES := 4
+## 開場後第一次回店（NE-637）會頂掉原本的開門那一場，兩場只會播其中一場，所以只算一場；ch1_p01_door 刪掉時這一行一起刪。
+const REPLACES_DOOR := &"ch1_o_counter"
 ## ch1_c14_home：CUTSCENE_PLAN.md CH1-3 上限 80 秒；NE-500 補上地下室門與本子的結尾後預估約 63 秒，預算 70 秒（廚房那一段本身約 50 秒）；ST-82 台詞把話講完整，放寬到 72 秒。
 const CUTSCENE_BUDGETS := {"ch1_p01_door": 40.0, "ch1_b_street_in": 20.0, "ch1_c09_wake": 45.0, "ch1_c14_home": 72.0}
 ## 同一區域相鄰兩個氣泡觸發點至少相隔這麼多格（約兩個螢幕寬），不讓地圖對話一個接一個。
@@ -576,7 +578,7 @@ func _test_narrative() -> void:
 		var mode := str(Story._scenes[id].get("mode", ""))
 		# 疊加（overlay）動畫是蓋在遊戲畫面上的對話與選擇面板，不是換舞台的過場；
 		# 同一場過場裡接著播的段落（被 then／選項接續、同一個舞台）算在原本那一場。
-		if mode == "animated" and not bool(Story._scenes[id].get("overlay", false)) and not _continuations().has(id) and not _talk_entries().has(id):
+		if mode == "animated" and not bool(Story._scenes[id].get("overlay", false)) and not _continuations().has(id) and not _talk_entries().has(id) and StringName(id) != REPLACES_DOOR:
 			animated.append(id)
 		elif mode == "cinematic":
 			cinematic.append(id)
@@ -688,7 +690,7 @@ func _test_staging() -> void:
 		if not str(id).begins_with("ch1_") or str(scene.get("mode", "")) != "animated":
 			continue
 		if not bool(scene.get("overlay", false)) and not _continuations().has(id) and not _talk_entries().has(id):
-			checked += 1
+			checked += int(id != REPLACES_DOOR)
 		elif not bool(scene.get("overlay", false)):
 			talks += 1
 		var problems := CutsceneChecker.staging_problems(str(id), scene)

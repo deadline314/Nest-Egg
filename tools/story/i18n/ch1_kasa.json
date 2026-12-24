@@ -2266,5 +2266,181 @@
  "驗收紀錄已保存。報酬於明天早上發放，請洽您的介紹人。": {
   "ja": "検収記録を保存しました。報酬は明朝のお支払いです。紹介者にお尋ねください。",
   "en": "Acceptance record saved. Payment is issued tomorrow morning. Please see your agent."
+ },
+ "拿刀的收帳人": {
+  "ja": "刃物の取り立て屋",
+  "en": "Collector with a Blade"
+ },
+ "送件的人": {
+  "ja": "配達人",
+  "en": "Courier"
+ },
+ "他就是在這裡滑下去的。牆邊都是水，要跳遠一點。": {
+  "ja": "あの人、ここで落ちたんだ。壁ぎわが濡れてるから、遠くまで跳ばないと。",
+  "en": "This is where he slipped. The edge is soaking wet, so I need to jump farther."
+ },
+ "箱子都掉到水裡了，他們還在上面找。": {
+  "ja": "箱はもう水に落ちたのに、あいつらまだ上で探してる。",
+  "en": "The box is already in the water, and they're still looking for it up here."
+ },
+ "整箱都泡爛了，就這張有包塑膠袋。": {
+  "ja": "箱の中身は全部だめだ。これだけビニールに入ってる。",
+  "en": "The whole box is ruined. This is the only one in a plastic bag."
+ },
+ "欸，那把刀我還在分期！": {
+  "ja": "おい、その刀まだローンが残ってんだぞ！",
+  "en": "Hey, I'm still paying off that blade!"
+ },
+ "妳有沒有看到我的箱子？我知道我要送東西，送去哪裡我忘了。": {
+  "ja": "俺の箱、見なかった？ 何か届けるはずなんだけど、どこへだったか忘れちゃって。",
+  "en": "Have you seen my box? I know I was delivering something. I forgot where."
+ },
+ "比之前還亮欸。這顆電池是哪裡來的？": {
+  "ja": "前より明るい。この電池、どこにあったの？",
+  "en": "It's brighter than before. Where did you get this battery?"
+ },
+ "我那支手電筒的啊。": {
+  "ja": "わしの懐中電灯のだ。",
+  "en": "Out of my flashlight."
+ },
+ "那你晚上要用怎麼辦？": {
+  "ja": "じゃあ、夜に使うときはどうするの？",
+  "en": "So what do you do when you need it at night?"
+ },
+ "晚上我都在睡覺啊。菜車到現在還沒來，妳去街上幫我看一下。": {
+  "ja": "夜は寝とるからな。野菜の車がまだ来ん。通りを見てきてくれ。",
+  "en": "I sleep at night. The vegetable truck still hasn't come. Go have a look on the street for me."
+ },
+ "電話亭要走進去按才算數，路過的不算，妳每次都忘記。": {
+  "ja": "電話ボックスは、中に入って押さんと登録されん。通っただけじゃだめだぞ。お前は毎回忘れる。",
+  "en": "You have to step inside the phone booth and press it. Walking past doesn't count. You forget every time."
+ },
+ "護板用完掛回來，下一班還要戴。": {
+  "ja": "腕当ては使ったら戻すこと。次の番も着ける。",
+  "en": "Hang the guard plate back up when you're done. The next shift needs it."
+ },
+ "送件的摔到水裡，傳單都泡爛了，只剩這張。": {
+  "ja": "配達の人が水に落ちて、ビラは全部だめになった。残ったのはこれだけ。",
+  "en": "The courier fell in the water and the flyers got ruined. This is all that's left."
+ },
+ "有這張就好啦。我就跟他們說傳單發完了，他們又不會去數。": {
+  "ja": "これがあれば十分。ビラは配り終わったって言っとくわ。数える人なんていないし。",
+  "en": "This is all I need. I'll tell them I handed out every flyer. It's not like they count."
+ },
+ "老K給了我一張湯票，妳要不要也喝一口？": {
+  "ja": "老Kがスープ券をくれたんだ。お前も一口飲むか？",
+  "en": "Old K gave me a soup ticket. Want a sip?"
+ },
+ "妳有看到一個送件的嗎？他說晚上會再拿一箱傳單來，我等到現在。": {
+  "ja": "配達の人を見なかった？ 夜にもう一箱ビラを持ってくるって言うから、ずっと待ってるの。",
+  "en": "Have you seen a courier? He said he'd bring another box of flyers tonight. I've been waiting ever since."
+ },
+ "他摔到水裡，箱子也泡爛了。": {
+  "ja": "水に落ちたよ。箱の中身もだめになった。",
+  "en": "He fell in the water. The box got ruined too."
+ },
+ "人沒事就好。那我今天先不等了。": {
+  "ja": "無事ならよかった。じゃあ、今日はもう待たないわ。",
+  "en": "As long as he's all right. I'll stop waiting for today, then."
+ },
+ "這張湯票要怎麼辦？": {
+  "ja": "このスープ券、どうする？",
+  "en": "What do you want to do with the soup ticket?"
+ },
+ "先留著": {
+  "ja": "取っておく",
+  "en": "Keep it for now"
+ },
+ "她應該還站在街上，我拿去給她。": {
+  "ja": "まだ通りに立ってると思う。渡してくる。",
+  "en": "She should still be out on the street. I'll take it to her."
+ },
+ "她在雨棚那邊。妳跟她說箱子掉到水裡了，叫她不要一直等喔。": {
+  "ja": "あの人なら雨よけの下だ。箱は水に落ちたと言ってやれ。ずっと待たせるなよ。",
+  "en": "She's under the awning. Tell her the box fell in the water, so she doesn't keep waiting."
+ },
+ "湯票一張　凜拿去還　沒收錢": {
+  "ja": "スープ券一枚　凛が返しに行く　金は取らず",
+  "en": "Soup ticket ×1  Rin is returning it  No charge"
+ },
+ "這張你收不收？": {
+  "ja": "これ、引き取ってくれる？",
+  "en": "Would you take this one?"
+ },
+ "收啊，二十給妳。這張票只能用到今天，她沒有來拿的話，我就先給別人去喝喔。": {
+  "ja": "ああ、二十やろう。この券は今日までだ。あの人が取りに来んなら、ほかの誰かに飲ませるぞ。",
+  "en": "Sure, here's twenty. It's only good today. If she doesn't come for it, I'll let someone else have the soup."
+ },
+ "湯票一張　凜拿來的　給她 20": {
+  "ja": "スープ券一枚　凛が持ち込み　20渡した",
+  "en": "Soup ticket ×1  Brought in by Rin  Paid her 20"
+ },
+ "我先留著，晚一點自己去換湯喝。": {
+  "ja": "取っておく。あとで自分でスープに替える。",
+  "en": "I'll keep it. I'll go get the soup myself later."
+ },
+ "那是人家的晚餐喔。": {
+  "ja": "それは人様の晩飯だぞ。",
+  "en": "That's somebody's dinner."
+ },
+ "……她又不知道在我這裡。": {
+  "ja": "……私が持ってるなんて、あの人は知らないし。",
+  "en": "...She doesn't know I have it."
+ },
+ "湯票一張　凜留著　是發傳單那個太太的": {
+  "ja": "スープ券一枚　凛が持っている　ビラ配りの奥さんのもの",
+  "en": "Soup ticket ×1  Rin has it  Belongs to the flyer lady"
+ },
+ "這張收據是誰的？": {
+  "ja": "この受領証は誰のだ？",
+  "en": "Whose receipt is this?"
+ },
+ "麵攤那邊撿的。有個送件的摔死了，剛剛才回來，已經在吃麵了。": {
+  "ja": "麺の屋台で拾った。配達の人が落ちて死んでさ、さっき戻ってきて、もう麺を食べてたよ。",
+  "en": "I found it by the noodle stall. A courier fell and died. He just got back, and he's already eating noodles."
+ },
+ "喔。我看到收據，還以為是妳的。": {
+  "ja": "そうか。受領証が見えたんで、お前のかと思った。",
+  "en": "Oh. I saw the receipt and thought it was yours."
+ },
+ "付款人那格是空的，機器沒墨水了吧。你要的話拿去，背面還可以寫字。": {
+  "ja": "支払人の欄が空いてる。機械のインク切れだろうね。いるならあげる。裏にまだ書けるよ。",
+  "en": "The payer line is blank. The machine must be out of ink. Take it if you want. You can still write on the back."
+ },
+ "好啊，那我拿來記帳。": {
+  "ja": "じゃあ、帳面代わりにもらっとく。",
+  "en": "All right, I'll use it for my accounts."
+ },
+ "這個也是他掉的。傳單整箱都泡爛了，就剩這張湯票。": {
+  "ja": "これもその人の落とし物。ビラは箱ごとだめになって、残ったのはこのスープ券だけ。",
+  "en": "He dropped this too. The whole box of flyers got ruined. This soup ticket is all that's left."
+ },
+ "那是發傳單那個太太的啊。傳單要發完，才能拿票去換湯喔。": {
+  "ja": "それはビラ配りの奥さんのだ。ビラを配り終わらんと、券をスープに替えられんぞ。",
+  "en": "That belongs to the lady with the flyers. She has to hand them all out before she can trade it for soup."
+ },
+ "傳單都沒有了，她要發什麼？": {
+  "ja": "ビラはもうないのに、何を配るの？",
+  "en": "The flyers are gone. What's she going to hand out?"
+ },
+ "妳的鞋底怎麼不亮了？": {
+  "ja": "靴の底、なんで光っとらんのだ？",
+  "en": "Why aren't your soles lit up?"
+ },
+ "剛剛在屋頂上跳到一半就沒電了。": {
+  "ja": "さっき屋根で跳んでる途中に電池が切れた。",
+  "en": "The battery died in the middle of a jump, up on the roof."
+ },
+ "保單不會停啦。妳站起來滑一下，我看有沒有亮。": {
+  "ja": "保険は止めんよ。立って一回滑ってみな。光るか見てやる。",
+  "en": "I won't stop the policy. Get up and give it a slide, so I can see if it lights."
+ },
+ "後面剛收了一批靶，妳有空再幫我試一下。": {
+  "ja": "裏に的をまとめて仕入れた。暇なときに試してくれ。",
+  "en": "I just got a batch of targets out back. Try them for me when you have time."
+ },
+ "妳坐下來，鞋子給我，我幫妳換一顆電池。": {
+  "ja": "座って靴をよこしな。電池を替えてやる。",
+  "en": "Sit down and give me your shoe. I'll change the battery."
  }
 }

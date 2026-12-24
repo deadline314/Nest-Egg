@@ -48,7 +48,30 @@ RIN_NOTEBOOK = {
     "support": "凜手上",
 }
 RIN_NOTEBOOK_GRIP = [60.0, 42.0]
+# 開場後第一次回店（NE-637）：麵攤撿到的收據、巷底撿到的湯票、沒電的鞋子，和換電池時坐的凳子（同第六章那張）。
+# 平常都收著，演那兩段才拿出來。鞋子是凜腳上那一隻的圖，壓暗、不發光，和她腳上一樣大。
+RIN_RECEIPT_GRIP, K_RECEIPT_GRIP = [80.0, 60.0], [16.0, 60.0]
+RIN_TICKET_GRIP, K_TICKET_GRIP = [330.0, 250.0], [50.0, 250.0]
+BOOT_GRIP = [20.0, 60.0]
+RIN_POCKET = (-9.0, -72.0)
 
+
+def _in_hand(ident, path, scale, width, **extra):
+    return {"kind": "sprite", "id": ident, "path": "res://art/" + path, "pos": [0, 0], "scale": scale, "source_width": width,
+            "filter": "linear", "visible": False, "depth": "front", "support": "手上", **extra}
+
+
+OPENING_PROPS = {prop["id"]: prop for prop in (
+    _in_hand("opening_receipt", "items/world/document.png", 0.13, 96),
+    _in_hand("opening_ticket", "items/icons/doc_flyer_hd.png", 0.03, 384),
+    _in_hand("opening_boot", "characters/rin/parts/foot.png", 0.0693, 222, glow=False, modulate="#6b6b6b"),
+)}
+BEHIND_COUNTER = SHOP_FLOOR - 4        # 坐在櫃台後面的人離鏡頭遠一點，腳才不會從櫃台底下露出來
+STOOL_X, STOOL_TOP = 239.0, BEHIND_COUNTER - 21 * SHOP_SCALE
+OPENING_STOOL = {
+    "kind": "sprite", "id": "opening_stool", "path": SP + "radio_workbench/radio_workbench__worn_stool_alone.png",
+    "pos": [STOOL_X, STOOL_TOP], "scale": round(13.75 * SHOP_SCALE / 165, 4), "source_width": 165, "filter": "linear", "visible": False,
+}
 SHOT_DOOR = standing_shot(SHOP_FLOOR, 650, 1.4)  # 前門和凜
 SHOT_COUNTER = standing_shot(SHOP_FLOOR, 262, 1.5)  # 櫃台兩邊的兩個人
 SHOT_LEAVING = standing_shot(SHOP_FLOOR, 602, 1.36)  # 櫃台右端到前門
@@ -71,7 +94,10 @@ def _shop(plate: str, ident: str, shot: tuple[float, float, float]):
         layers.append(layer)
     if plate == "ch1_pawnshop_shop":
         layers += _front_door()
-    return shop_stage(ident, (*layers, RIN_NOTEBOOK), dict(x=shot[0], y=shot[1], zoom=shot[2]))
+        layers.insert(next(i for i, layer in enumerate(layers) if layer.get("id") == "front_door_frame"), OPENING_STOOL)
+        layers += OPENING_PROPS.values()
+    seat = (dict(id="opening_stool_seat", kind="stool", rect=[STOOL_X, STOOL_TOP, 27.5, BEHIND_COUNTER - STOOL_TOP]),) if plate == "ch1_pawnshop_shop" else ()
+    return shop_stage(ident, (*layers, RIN_NOTEBOOK), dict(x=shot[0], y=shot[1], zoom=shot[2]), furniture=seat)
 
 
 _COUNTER_SLOT = {COUNTER: {"id": "shop_counter", "actor_slot": 1}, "pawnshop_front__locked_ledger_box": {"actor_slot": 1}}
@@ -152,6 +178,139 @@ def put_away_notebook(x):
         {"do": "prop_release", "id": "rin_notebook"},
         {"do": "prop_visible", "id": "rin_notebook", "visible": False},
         _release("rin", hand="back"),
+    ]
+
+
+K_NEAR_X, RIN_NEAR_X = 256, 311        # 隔著櫃台右端，伸手遞得到東西
+HANDOVER = (287.0, 212.0)              # 兩個人的手在櫃台右端上方碰到的地方
+EYE_LEVEL = (24.0, -92.0)              # 老K把紙拿到燈下看的位置（相對他站的地方）
+K_POCKET = (10.0, -70.0)
+# 換電池：凜坐在櫃台後面的凳子上，老K站在旁邊修她的鞋子。櫃台擋住她沒穿鞋的腳。
+SHOT_BENCH = standing_shot(SHOP_FLOOR, 232, 1.5)
+RIN_SEAT_X, K_FIX_X, SEAT_SAG = 252.0, 190.0, 0.339
+BOOT_AT, BOLT_AT = (24.0, -84.0), (19.5, -72.0)   # 拿鞋筒的手、轉鞋底的手（相對老K站的地方）
+
+
+def _show(prop, visible=True):
+    return {"do": "prop_visible", "id": prop, "visible": visible}
+
+
+def _by(x, point):
+    return (round(x + point[0], 1), round(SHOP_FLOOR + point[1], 1))
+
+
+def _bring_out(who, prop, grip, at, time=0.35, hand="front"):
+    """東西從 at 這個位置拿到手上（口袋裡掏出來，或一開場就已經拿著：time=0）。"""
+    s = OPENING_PROPS[prop]["scale"]
+    return [
+        {"do": "prop_move", "id": prop, "to": [round(at[0] - grip[0] * s, 2), round(at[1] - grip[1] * s, 2)], "time": 0},
+        _reach(who, at, hand=hand, time=time),
+        _show(prop),
+        _reach(who, grip, hand=hand, prop=prop, time=time / 2),
+        {"do": "prop_hold", "id": prop, "actor": who, "hand": hand, "point": grip, "follow_rotation": False},
+    ]
+
+
+def _put_away(who, prop, at):
+    return [_reach(who, at, time=0.45), _show(prop, False), {"do": "prop_release", "id": prop}, _release(who, time=0.3)]
+
+
+def _take_from_rin(prop, grip):
+    return [
+        _reach("k", grip, prop=prop, time=0.45),
+        {"do": "prop_release", "id": prop},
+        {"do": "prop_hold", "id": prop, "actor": "k", "hand": "front", "point": grip, "follow_rotation": False},
+        dict(_release("rin", time=0.3), wait=False),
+    ]
+
+
+def opening_counter(say, wait):
+    """開場後第一次回店（NE-637）：凜把收據遞過櫃台；老K拿到燈下看，聽到不是她的才放下來，收進口袋；接著她拿出湯票。"""
+    return [
+        _stage(1.0, {}, SHOT_DOOR),
+        _actor("k", "old_k", K_COUNTER_X, 1, 0, speaker="old_k", loop="wipe_hands"),
+        _actor("rin", "rin", 770, -1, 2, speaker="rin", pose="idle", soles_lit=False, hands_still=True),
+        {"do": "sfx", "id": "door_wood_close", "volume": -10},
+        {"do": "gesture", "id": "rin", "name": "hair_sweep"},  # 進門甩雨
+        wait(0.6),
+        say("old_k", "把門關上，鞋子擦一擦。巢蛋當舖不收雨水喔。"),
+        {"do": "face", "id": "rin", "dir": 1},  # 回頭看門
+        say("rin", "你那個門扣又鬆了。"),
+        {"do": "face", "id": "rin", "dir": -1},
+        _cam(SHOT_COUNTER, 3.4),
+        _move("rin", RIN_NEAR_X, 3.4),
+        *_bring_out("rin", "opening_receipt", RIN_RECEIPT_GRIP, _by_rin(RIN_NEAR_X, RIN_POCKET)),
+        _reach("rin", HANDOVER, time=0.45),
+        {"do": "pose", "id": "k", "pose": "idle", "loop": ""},
+        _move("k", K_NEAR_X, 0.8),
+        {"do": "face", "id": "k", "dir": 1},
+        *_take_from_rin("opening_receipt", K_RECEIPT_GRIP),
+        _reach("k", _by(K_NEAR_X, EYE_LEVEL), time=0.5),   # 拿到燈下看：他怕是她的
+        wait(0.9),
+        say("old_k", "這張收據是誰的？"),
+        say("rin", "麵攤那邊撿的。有個送件的摔死了，剛剛才回來，已經在吃麵了。"),
+        _reach("k", _by(K_NEAR_X, (EYE_LEVEL[0], EYE_LEVEL[1] + 14.0)), time=0.5),
+        wait(0.4),
+        say("old_k", "喔。我看到收據，還以為是妳的。"),
+        say("rin", "付款人那格是空的，機器沒墨水了吧。你要的話拿去，背面還可以寫字。"),
+        say("old_k", "好啊，那我拿來記帳。"),
+        *_put_away("k", "opening_receipt", _by(K_NEAR_X, K_POCKET)),   # 收進自己口袋，不讓她再看
+        *_bring_out("rin", "opening_ticket", RIN_TICKET_GRIP, _by_rin(RIN_NEAR_X, RIN_POCKET)),
+        _reach("rin", HANDOVER, time=0.45),
+        say("rin", "這個也是他掉的。傳單整箱都泡爛了，就剩這張湯票。"),
+        say("old_k", "那是發傳單那個太太的啊。傳單要發完，才能拿票去換湯喔。"),
+        say("rin", "傳單都沒有了，她要發什麼？"),
+    ]
+
+
+def opening_answer(choice, spoken, wait):
+    """選完：要還或要留的，凜把湯票收回口袋；當掉的，老K拿走。spoken 最後一句是老K記的帳。"""
+    taken = [*_take_from_rin("opening_ticket", K_TICKET_GRIP), *_put_away("k", "opening_ticket", _by(K_NEAR_X, K_POCKET))]
+    kept = _put_away("rin", "opening_ticket", _by_rin(RIN_NEAR_X, RIN_POCKET))
+    return [
+        _stage(0.25, {}, SHOT_COUNTER),
+        _actor("k", "old_k", K_NEAR_X, 1, 0, speaker="old_k"),
+        _actor("rin", "rin", RIN_NEAR_X, -1, 2, speaker="rin", pose="idle", soles_lit=False),
+        *_bring_out("rin", "opening_ticket", RIN_TICKET_GRIP, HANDOVER, time=0),
+        *spoken[:-1],
+        *(taken if choice == "pawn" else kept),
+        wait(0.2),
+        spoken[-1],
+    ]
+
+
+def opening_battery(say, wait, fade):
+    """換鞋底的電池（NE-637）：老K叫她坐下，把鞋子拿過去修；聽到保單那句，他手上停了一下。"""
+    sit = {"pose_reason": "坐下來等老K換鞋底的電池。", "pose_support": f"櫃台後面凳子的座面：舞台 x={STOOL_X:g}～{STOOL_X + 27.5:g}、y={STOOL_TOP:g}。"}
+    turn = lambda dx, dy: _reach("k", _by(K_FIX_X, (BOLT_AT[0] + dx, BOLT_AT[1] + dy)), hand="back", time=0.24)
+    return [
+        _stage(0.25, {}, SHOT_COUNTER),
+        _actor("k", "old_k", K_NEAR_X, 1, 0, speaker="old_k"),
+        _actor("rin", "rin", RIN_NEAR_X, -1, 2, speaker="rin", pose="idle", soles_lit=False),
+        wait(0.4),
+        say("old_k", "妳的鞋底怎麼不亮了？"),
+        say("rin", "剛剛在屋頂上跳到一半就沒電了。"),
+        say("old_k", "妳坐下來，鞋子給我，我幫妳換一顆電池。"),
+        fade(1.0, 0.4),
+        _stage(0.5, {"opening_stool": {"visible": True}}, SHOT_BENCH),
+        _actor("k", "old_k", K_FIX_X, 1, 0, speaker="old_k", hands_still=True),
+        dict(_actor("rin", "rin", RIN_SEAT_X, -1, 0, speaker="rin", pose="sit", seat_sag=SEAT_SAG, soles_lit=False, **sit),
+             pos=[RIN_SEAT_X, BEHIND_COUNTER], ground=BEHIND_COUNTER),
+        *_bring_out("k", "opening_boot", BOOT_GRIP, _by(K_FIX_X, BOOT_AT), time=0),
+        turn(0, 0), turn(1.5, 1.5), turn(0, 0),
+        {"do": "sfx", "id": "latch_bolt", "volume": -18},
+        say("old_k", "妳又在算晴岸那間房子的錢喔。那麼遠，電梯就要換兩次。"),
+        turn(1.5, 1.5), turn(0, 0),
+        say("rin", "要四十八萬，我已經存了兩萬七千四。那裡下午有太陽，你衣服才會乾。"),
+        turn(1.5, 1.5),
+        say("old_k", "我在這裡住得很好啊，衣服多晾幾天就乾了。"),
+        turn(0, 0), turn(1.5, 1.5),
+        say("rin", "你有多久沒曬到太陽了？……那一成我會照樣給你，你不要把我的保單停掉。"),
+        wait(1.1),   # 他的手停住：全作第一個伏筆，不加特寫與音效
+        turn(0, 0), turn(1.5, 1.5),
+        {"do": "sfx", "id": "latch_bolt", "volume": -16},
+        say("old_k", "保單不會停啦。妳站起來滑一下，我看有沒有亮。"),
+        fade(1.0, 0.6),
     ]
 
 

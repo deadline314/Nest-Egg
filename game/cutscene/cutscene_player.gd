@@ -903,6 +903,8 @@ func _do_actor(step: Dictionary) -> void:
 	actor.set_idle_actions(bool(step.get("fidget", false)), bool(step.get("hands_still", false)))
 	if step.has("jacket_off_flag"):
 		actor.wear_jacket(not GameState.has_flag(StringName(str(step["jacket_off_flag"]))))
+	if step.has("soles_lit") and actor.rig != null:
+		actor.rig.set_soles_lit(step["soles_lit"] == true)
 	actor.speaker_id = StringName(str(step.get("speaker", id)))
 	actor.ground_y = float(step["ground"]) if step.has("ground") else _stage.floor_y
 	var slot := _actor_slot(id, step)

@@ -398,6 +398,12 @@ func wear_jacket(worn: bool) -> void:
 		rig.wear_outer_layer(worn)
 
 
+## 還沒換電池、不能滑步的時候，鞋底不亮（NE-637）。
+func light_soles(lit: bool) -> void:
+	if rig != null:
+		rig.set_soles_lit(lit)
+
+
 func on_health_changed(ratio: float, decreased: bool) -> void:
 	if rig != null:
 		rig.set_armor_ratio(ratio, decreased)
