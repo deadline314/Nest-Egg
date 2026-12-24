@@ -3192,7 +3192,7 @@
     "oga_chain-winch-sounds"
    ],
    "volume_db": 1.8,
-   "note": "NE-627：收割者的膝蓋被打鬆：裡面的鐵件錯開、嘎一下"
+   "note": "NE-627：回收員的膝蓋被打鬆：裡面的鐵件錯開、嘎一下"
   },
   "leg_break": {
    "files": [
@@ -3211,7 +3211,7 @@
     "oga_electricity-sound-effects-0"
    ],
    "volume_db": 1.0,
-   "note": "NE-627：收割者的腿被打斷：鐵撕開，斷掉的腿掉在地上，冒一下火花"
+   "note": "NE-627：回收員的腿被打斷：鐵撕開，斷掉的腿掉在地上，冒一下火花"
   },
   "crawl_pull": {
    "files": [
@@ -3229,7 +3229,7 @@
     "oga_75-cc0-breaking-falling-hit-sfx"
    ],
    "volume_db": -0.5,
-   "note": "NE-627：收割者用手拖著身體爬：手掌鉗住地面，鐵身子刮過去"
+   "note": "NE-627：回收員用手拖著身體爬：手掌鉗住地面，鐵身子刮過去"
   },
   "crawl_windup": {
    "files": [
@@ -3242,7 +3242,7 @@
     "oga_chain-winch-sounds"
    ],
    "volume_db": -1.6,
-   "note": "NE-627：收割者撐起上身準備撲：關節一格一格頂上去"
+   "note": "NE-627：回收員撐起上身準備撲：關節一格一格頂上去"
   },
   "crawl_land": {
    "files": [
@@ -3258,7 +3258,7 @@
     "oga_68-workshop-sounds"
    ],
    "volume_db": 2.5,
-   "note": "NE-627：收割者的胸口砸回地上"
+   "note": "NE-627：回收員的胸口砸回地上"
   },
   "watchdog_snore": {
    "files": [

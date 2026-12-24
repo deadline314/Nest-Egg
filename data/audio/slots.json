@@ -12067,8 +12067,8 @@
    "domain": "ENV",
    "kind": "sfx",
    "target": "leg_worn",
-   "name": "收割者：膝蓋鬆脫",
-   "where": "收割者的膝蓋被打到冒火花、開始跛",
+   "name": "回收員：膝蓋鬆脫",
+   "where": "回收員的膝蓋被打到冒火花、開始跛",
    "category": "MEC",
    "also": [
     "IMP"
@@ -12138,8 +12138,8 @@
    "domain": "ENV",
    "kind": "sfx",
    "target": "leg_break",
-   "name": "收割者：腿被打斷",
-   "where": "收割者的腿斷掉落地",
+   "name": "回收員：腿被打斷",
+   "where": "回收員的腿斷掉落地",
    "category": "IMP",
    "also": [
     "MEC"
@@ -12215,8 +12215,8 @@
    "domain": "ENV",
    "kind": "sfx",
    "target": "crawl_pull",
-   "name": "收割者：爬行",
-   "where": "斷腿的收割者用手拖著身體往前，每拖一下",
+   "name": "回收員：爬行",
+   "where": "斷腿的回收員用手拖著身體往前，每拖一下",
    "category": "MOV",
    "also": [
     "MEC"
@@ -12282,8 +12282,8 @@
    "domain": "ENV",
    "kind": "sfx",
    "target": "crawl_windup",
-   "name": "收割者：撐起上身",
-   "where": "爬行的收割者準備撲抓",
+   "name": "回收員：撐起上身",
+   "where": "爬行的回收員準備撲抓",
    "category": "MEC",
    "also": [
     "MOV"
@@ -12347,7 +12347,7 @@
    "domain": "ENV",
    "kind": "sfx",
    "target": "crawl_land",
-   "name": "收割者：摔回地上",
+   "name": "回收員：摔回地上",
    "where": "撲抓以後胸口砸回地上",
    "category": "IMP",
    "also": [

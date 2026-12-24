@@ -22272,7 +22272,7 @@
   "leg_worn": {
    "category": "foley",
    "volume_db": 1.8,
-   "note": "NE-628：收割者的膝蓋被打鬆：裡面的鐵件錯開、嘎一下",
+   "note": "NE-628：回收員的膝蓋被打鬆：裡面的鐵件錯開、嘎一下",
    "variants": [
     {
      "layers": [
@@ -22447,7 +22447,7 @@
   "leg_break": {
    "category": "foley",
    "volume_db": 1.0,
-   "note": "NE-628：收割者的腿被打斷：鐵撕開，斷掉的腿掉在地上，冒一下火花",
+   "note": "NE-628：回收員的腿被打斷：鐵撕開，斷掉的腿掉在地上，冒一下火花",
    "variants": [
     {
      "layers": [
@@ -22691,7 +22691,7 @@
   "crawl_pull": {
    "category": "foley",
    "volume_db": -0.5,
-   "note": "NE-628：收割者用手拖著身體爬：手掌鉗住地面，鐵身子刮過去；一秒兩三下，每一下很短",
+   "note": "NE-628：回收員用手拖著身體爬：手掌鉗住地面，鐵身子刮過去；一秒兩三下，每一下很短",
    "variants": [
     {
      "layers": [
@@ -22908,7 +22908,7 @@
   "crawl_windup": {
    "category": "foley",
    "volume_db": -1.6,
-   "note": "NE-628：收割者撐起上身準備撲：關節一格一格頂上去",
+   "note": "NE-628：回收員撐起上身準備撲：關節一格一格頂上去",
    "variants": [
     {
      "layers": [
@@ -23002,7 +23002,7 @@
   "crawl_land": {
    "category": "foley",
    "volume_db": 2.5,
-   "note": "NE-628：收割者的胸口砸回地上",
+   "note": "NE-628：回收員的胸口砸回地上",
    "variants": [
     {
      "layers": [
