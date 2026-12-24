@@ -12,6 +12,8 @@ static var _shapes: Dictionary[String, Array] = {}  ## 貼圖路徑 → 凸多�
 var hit_bone: StringName = &""
 var hit_box: Hurtbox
 
+const LONG_EDGE := 0.15  ## 會彎的圖，邊超過圖高的這個比例就分段
+
 var _parts: Array[Part] = []
 
 
@@ -239,7 +241,7 @@ func _read(part: Part) -> bool:
 	for shape: PackedVector2Array in shapes:
 		var placed := Transform2D(0.0, offset) * shape
 		if mesh != null:
-			var bind := _bind(mesh, shape)
+			var bind := _bind(mesh, _split_long_edges(shape, texture.get_height() * LONG_EDGE))
 			part.binds.append(bind)
 			placed = PackedVector2Array()
 			for i in range(0, bind.size(), 5):
@@ -250,6 +252,18 @@ func _read(part: Part) -> bool:
 	part.center = box.get_center()
 	part.radius = box.size.length() * (0.5 if mesh == null else 0.62)  # 網格彎起來會比靜止時多伸出一點
 	return true
+
+
+## 會彎的圖，邊太長就在中間多放點：膝蓋彎起來往前撐開時，外形才跟得上。
+static func _split_long_edges(shape: PackedVector2Array, limit: float) -> PackedVector2Array:
+	var result := PackedVector2Array()
+	for i in shape.size():
+		var from := shape[i]
+		var to := shape[(i + 1) % shape.size()]
+		var pieces := maxi(1, ceili(from.distance_to(to) / maxf(1.0, limit)))
+		for piece in pieces:
+			result.append(from.lerp(to, float(piece) / pieces))
+	return result
 
 
 ## 外形的每個點落在網格的哪個三角形：[頂點 a, b, c, a 的比重, b 的比重]。之後網格怎麼彎，外形就怎麼彎。
