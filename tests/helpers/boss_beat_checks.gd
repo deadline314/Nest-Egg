@@ -79,7 +79,7 @@ static func _first_time(suite: EnemySuiteBase, dog: Watchdog) -> void:
 	var camera := suite.level.camera
 	suite.check(not camera.acquire_presentation_focus(suite, Vector2.ZERO), "the beat holds the camera")
 	var bar := BossBar.new()
-	suite.add_child(bar)
+	suite.runner.add_child(bar)
 	EventBus.boss_bar_set_aside.connect(bar.set_aside)
 	bar.open("test")
 	bar.set_aside(true)
