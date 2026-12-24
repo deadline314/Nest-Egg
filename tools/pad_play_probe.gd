@@ -373,7 +373,8 @@ func _tour_menus(level: Level) -> void:
 		pages[level._inventory._current] = true
 		await _hit(JOY_BUTTON_DPAD_DOWN, 6)
 		await _hit(JOY_BUTTON_RIGHT_SHOULDER)
-	_expect(pages.size() == level._inventory._pages.size(), "RB 走完背包 %d 頁" % pages.size())
+	var opened := level._inventory._pages.filter(func(page: InventoryPage) -> bool: return page.is_open()).size()  # 還沒開放的分頁是藏起來的
+	_expect(pages.size() == opened, "RB 走完背包 %d 頁（開放 %d 頁）" % [pages.size(), opened])
 	_expect(_keys_are_pad(level._inventory), "背包的按鍵都是手把的")
 	await _hit(JOY_BUTTON_B)
 	_expect(not level._inventory.is_open() and not get_tree().paused, "B 關上背包")
@@ -822,7 +823,7 @@ func _find_path(level: Level, from: Vector2i, goal: Vector2i) -> Array[Vector2i]
 	var extra: Dictionary[Vector2i, bool] = {}
 	for cell in SceneAudit._mechanism_platforms(layout):
 		extra[cell] = true
-	_rise = 8 if GameState.has_flag(level.player.tuning.air_jump_unlock_flag) else 4
+	_rise = 8 if level.player.has_air_jump() else 4
 	var key := [level.get_instance_id(), walls.hash(), _rise]
 	if key != _ways_key:
 		_ways_key = key
