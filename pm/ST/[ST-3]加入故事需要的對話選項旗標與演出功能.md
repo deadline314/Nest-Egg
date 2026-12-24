@@ -33,7 +33,7 @@
 
 # 跟其他票的關係
 
-- Blocks：ST-2
+- Blocks：ST-2、NE-223
 - Blocked by：無
 - Related：ST-1
 

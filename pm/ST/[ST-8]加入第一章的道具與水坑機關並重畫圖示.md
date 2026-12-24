@@ -29,7 +29,7 @@
 # 跟其他票的關係
 
 - Blocks：無
-- Blocked by：ST-5
+- Blocked by：ST-5、ST-4
 - Related：ST-6
 
 ---

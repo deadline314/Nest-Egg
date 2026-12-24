@@ -30,8 +30,8 @@
 
 # 跟其他票的關係
 
-- Blocks：ST-9
-- Blocked by：ST-5
+- Blocks：ST-9、NE-223
+- Blocked by：ST-5、ST-4
 - Related：ST-7、ST-8、BG-11
 
 ---

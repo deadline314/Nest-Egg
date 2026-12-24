@@ -45,7 +45,7 @@
 # 跟其他票的關係
 
 - Blocks：ST-19、NE-233、NE-223
-- Blocked by：ST-6
+- Blocked by：ST-6、ST-4
 - Related：ST-1、ST-2、ST-3
 
 ---

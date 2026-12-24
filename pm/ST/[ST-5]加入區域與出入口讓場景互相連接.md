@@ -31,7 +31,7 @@
 
 # 跟其他票的關係
 
-- Blocks：ST-6
+- Blocks：ST-6、ST-7、ST-8
 - Blocked by：ST-4
 - Related：NE-121、ST-3
 
