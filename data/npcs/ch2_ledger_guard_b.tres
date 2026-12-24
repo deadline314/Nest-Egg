@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/npc_data.gd" id="1_npc_data"]
+[ext_resource type="Script" path="res://data/scripts/npc_talk.gd" id="2_npc_talk"]
+
+[resource]
+script = ExtResource("1_npc_data")
+id = &"ch2_ledger_guard_b"
+display_name = "帳房門口的年輕人"
+speaker = "ledger_guard_b"
+rig_id = "resident"
+spawn_unless_flag = &"ch2_yong_subdued"
+loop = &"yawn"
+facing = -1
+prompt = ""
+talks = Array[ExtResource("2_npc_talk")]([])
+bystander = true
+start_phase = 1.7

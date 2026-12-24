@@ -34,6 +34,7 @@ NPC_CHARS = {
     'ⓨ': 'ch2_ledger_door', 'ⓜ': 'ch2_ledger_cabinet', 'ⓟ': 'ch2_xiaowei', 'ⓣ': 'ch2_terminal', 'ⓢ': 'ch2_ali_lounge',
     'ⓠ': 'ch2_guest_entry',
     'Ⓔ': 'ch2_egret_booth',
+    '⚐': 'ch2_ledger_guard', '⚑': 'ch2_ledger_guard_b', '⚒': 'ch2_notched_desk',
 }
 # 人物可交談；調查目標可選擇有固定骨架的外觀。既有配角的外觀缺口列在 NE-267。
 P, O = 0, 1
@@ -77,6 +78,12 @@ NPCS = {
                             spawn_requires_flag='ch2_audit_submitted'),
     'ch2_egret_booth': dict(name='鷺', speaker='egret', rig='egret', loop='yawn', facing=-1, prompt='{interact} 和鷺說話',
                             talks=[('ch2_dispatch_egret_booth', 0)], spawn_requires_flag='ch2_egret_transport_done', spawn_unless_flag='ch2_audit_submitted'),
+    # 帳房門口聊天的兩個人與他們放便當的那張桌子（NE-607）：只說阿勇平常的事，沒聽到也打得過。
+    'ch2_ledger_guard': dict(name='帳房門口的人', speaker='ledger_guard', rig='ch2_patroller', loop='glance', facing=1, prompt='', talks=[],
+                             bystander=True, spawn_unless_flag='ch2_yong_subdued'),
+    'ch2_ledger_guard_b': dict(name='帳房門口的年輕人', speaker='ledger_guard_b', rig='resident', loop='yawn', facing=-1, prompt='', talks=[],
+                               bystander=True, start_phase=1.7, spawn_unless_flag='ch2_yong_subdued'),
+    'ch2_notched_desk': dict(name='砸壞的桌子', speaker='label', kind=O, prompt='{interact} 看桌上那道溝', talks=[('ch2_dispatch_notched_desk', 0)]),
 }
 
 # ---------------------------------------------------------------------------
@@ -168,14 +175,14 @@ ENEMIES = {
 
 # 戰鬥區與成員（戰鬥 Session 配置，NE-266）：區域 -> [(名稱, x0, x1, 用途, [(欄, 字元)])]。
 # 每場同屏最多三名普通敵人；地面的敵人看不到上層的繞道（高度差超過他們的視線），照劇本可以繞過。
-# 阿勇的兩名小弟由頭目戰第一階段從兩側門補進來（同時最多兩名，第二階段不再增援，見 data/bosses/yong.json）。
+# 阿勇一個人打（NE-607 起沒有小弟）：桌子與帳櫃是他的，見 data/bosses/yong.json。
 COMBAT_ZONES = {
     # 聯絡員第一次出現（NE-452）：單獨一隻、前面有貨箱可以躲著打斷他回報；沒打斷就叫來原本站在這裡的兩名押運手。
     'market_gate': [('入口聯絡員', 30, 48, '聯絡員第一次出現：躲到貨箱後打斷回報，或先處理他；也可從上層公眾攤道繞過', [(44, '☏')]),
                     ('入口第二通電話', 56, 74, '押運手擋在前面，後面的聯絡員在報人；可從上層公眾攤道繞過', [(60, '♞'), (70, '☏')])],
     'loading': [('下層貨道一', 24, 44, '可從雨棚上層繞過', [(30, '♜'), (40, '♞')]),
                 ('下層貨道二', 60, 80, '可從電線橋繞過', [(64, '♞'), (72, '♞'), (78, '♜')])],
-    'ledger_office': [('阿勇與兩名小弟', 8, 58, '頭目戰（NE-265）；小薇的隔間不是戰區', [(40, '♚')])],
+    'ledger_office': [('阿勇', 8, 58, '頭目戰（NE-265）；小薇的隔間不是戰區', [(40, '♚')])],
 }
 
 
@@ -417,6 +424,13 @@ def build_ledger_front():
     a.stand(3, 'ⅰ')
     a.stand(6, 'P')
     a.stand(16, 'C')
+    # 門口的兩個人靠著阿勇砸壞的那張桌子吃便當、聊天（NE-607）。
+    a.prop('yong_hideout__notched_desk', 22)
+    a.stand(19, '⚐')
+    a.stand(25, '⚑')
+    a.stand(23, '⚒')
+    a.trigger(8, 'ch2_b_yong_guards_debt')
+    a.trigger(21, 'ch2_b_yong_guards_plate')
     # 示意圖貼在牆上，旁邊就是它畫的那個隔離箱（BG-42）。
     a.prop('yong_hideout__isolation_diagram', 27, y=17, dx=12, support='wall')
     a.stand(28, 'ⓘ')
@@ -436,7 +450,7 @@ def build_ledger_front():
     # 故事小擺設（畫面線 BG-80，scene_props/common；位置照 tools/scenarios/story_props_scenario.gd 的 PLACEMENTS）
     a.prop('common__unsent_dunning_letters', 60, dx=2, ground=True)
     a.stand(61, 'q')
-    for x in (12, 30, 46, 59):
+    for x in (12, 22, 31, 46, 59):   # 第 22 欄照著門口那張砸壞的桌子（NE-607）
         a.lamp(x, 11)
     a.zone(0, 'warehouse_interior')
     a.features = {'landmark': '隔離箱示意圖（x=28）：主箱永久解除、側箱只能暫停',
@@ -464,7 +478,7 @@ def build_ledger_office():
     a.prop('yong_hideout__banker_desk', 12)
     # 債務簿牆是落地的書櫃（有底座與梯子）：原本掛在牆上離地五格，像浮在半空；改成站在兩座平台之間的地上（NE-462）。
     a.prop('yong_hideout__ledger_wall', 34)
-    a.prop('yong_hideout__teller_cage', 46)
+    a.prop('yong_hideout__teller_cage', 31)   # 站在兩座平台之間的地上、帳簿牆旁邊：阿勇第二段要搬它，不能在平台上（NE-607）
     a.stand(54, 'ⓜ')
     a.prop('yong_hideout__ledger_cabinet', 53, dx=10)   # 帳櫃（BG-42）：玻璃門後一排排帳冊
     a.prop('yong_hideout__pendant_bulbs', 30, support='ceiling', ceiling_row=6)

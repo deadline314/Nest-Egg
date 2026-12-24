@@ -126,10 +126,9 @@ func _run() -> void:
 	await _done()
 
 func _prepare_opening() -> void:
-	# Explicit prior cut choice, health and position; the held box action is real.
+	# Explicit prior cut choice and position; the held box action is real.
 	GameState.set_flag(&"yong_link_choice", "cut", false)
 	_actor.set_physics_process(false)
-	_actor.call("_set_health_silent", _actor.call("_choice_hp"))
 	_actor.call("_start_cut", false)
 	_actor.contact.active = false
 	_player().global_position = (_actor.call("isolation_box") as BossHoldPoint).global_position

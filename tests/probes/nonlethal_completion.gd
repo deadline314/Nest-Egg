@@ -39,7 +39,7 @@ func _run() -> void:
 	if _actor == null: await _done(); return
 	_prepare_opening()
 	var cell: BossHoldPoint = _actor.call("power_cell")
-	_check(cell.enabled and not cell.done, "declared final disarm and health opening exposes the original power cell")
+	_check(cell.enabled and not cell.done, "declared final opening exposes the original power cell")
 	_main.call("_save_run")
 	_before = FileAccess.get_file_as_bytes(store.path)
 	FileAccess.open(_save_dir.path_join("original-primary.json"), FileAccess.WRITE).store_buffer(_before)
@@ -115,8 +115,6 @@ func _prepare_opening() -> void:
 	# Explicit terminal battle-state/position fixture; the held action below is real.
 	_actor.set_physics_process(false)
 	_actor.call("_enter_subdue", "subdue", false)
-	_actor.call("_disarm")
-	_actor.health.current = 1
 	_actor.fsm.transition(&"recover")
 	_actor.contact.active = false
 	_player().global_position = _actor.global_position + Vector2(-_actor.facing * 4, 0)

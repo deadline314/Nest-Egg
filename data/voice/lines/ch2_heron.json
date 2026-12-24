@@ -40,6 +40,15 @@
   "ch2_t_counter_camera": [
    ["ch2_t_counter_camera_01","妳摸摸看這邊，號碼被人磨掉了。失竊名單上就有這一台喔。","ここ触ってみな、番号が削ってある。盗難の一覧に一台載ってるぞ。","Feel right here. Somebody filed the number down. There's one on the stolen list.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
+  "ch2_t_slip_found": [
+   ["ch2_t_slip_found_01","錶盒底下墊著一張紙。","時計の箱の底に、紙が敷いてある。","There's a piece of paper under the watch.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_slip_found_02","這張不是我們家的當票喔。","うちの質札じゃないな。","That's not one of our tickets.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_slip_found_03","這個「勇」是誰？","この「勇」って誰？","Who's Yong?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch2_t_slip_found_04","收帳的阿勇啊。妳看，他寫到紙都破了。","取り立て屋の勇だ。見ろ、力を入れすぎて紙が破れとる。","Yong, the debt collector. Look, he pressed so hard he tore the paper.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_slip_found_05","現在大家都用蓋章的，好久沒看到用寫的了喔。","今はみんな判子だ。手書きなんぞ久しぶりに見たぞ。","It's all stamps now. Been a long time since I saw one written by hand.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_slip_found_06","我先帶著。","とりあえず持っとく。","I'll hold on to it for now.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_slip_found_07","那個摺痕快斷掉了，妳不要塞口袋喔。","折り目が切れかけとる。ポケットに突っ込むなよ。","That fold's about to give. Don't go stuffing it in your pocket.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
   "ch2_t_s02_intro": [
    ["ch2_t_s02_intro_01","明明有電啊，怎麼都沒有聲音？","電気は来てるのに、なんで鳴らない？","It's got power. Why's there no sound?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
    ["ch2_t_s02_intro_02","它以前摔過，裡面的線鬆掉了。零件盒裡有接頭，妳不要用敲的喔。","落としてな、線が緩んでる。部品箱に端子がある。叩いて直すなよ。","It got dropped. Wires came loose. There are connectors in the parts box. And no hitting it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
@@ -181,6 +190,9 @@
   "ch2_b_door_quiet": [
    ["ch2_b_door_quiet_01","門口的人沒有變多，他們還不知道我來了。","入口に人は増えてない。私が来たことを、まだ知らないんだ。","No extra men at the door. They don't know I'm here yet.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
   ],
+  "ch2_b_door_fewer": [
+   ["ch2_b_door_fewer_01","門口的人比我想的少，他們應該不知道我是走貨道過來的。","入口の人数、思ったより少ない。荷物用の通路から来たの、気づかれてないみたい。","Fewer people at the door than I expected. They must not know I came through the lane.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
+  ],
   "ch2_b_booth_b3": [
    ["ch2_b_booth_b3_01","這邊也有電話亭，妳順便進去按一下啦。","ここにも電話ボックスがあるよ。ついでに押しといて。","There's a phone booth here too. Press it on your way past, will you?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
@@ -284,9 +296,6 @@
   ],
   "ch2_t_street_flyer_audit": [
    ["ch2_t_street_flyer_audit_01","孩子他爸醒來了，第一句話就問我晚上要吃什麼。","あの子の父親、起きたの。最初の一言が、晩飯なに、だって。","He's awake. First thing out of his mouth was what's for dinner.",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
-  ],
-  "ch2_c_env_done": [
-   ["ch2_c_env_done_01","妳連一槍都沒開欸。那個巡帳員醒來之後，報告是要怎麼寫啊。","一発も撃ってないよ。あの見回り、起きたらなんて報告書書くんだろ。","You didn't fire a single shot. What's that guard going to put in his report when he wakes up?",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch2_c_unseen_done": [
    ["ch2_c_unseen_done_01","呼。……我可以呼吸了嗎？","ふう。……もう息していい？","Phew. ...Can I breathe now?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
@@ -464,11 +473,31 @@
   "ch2_t_xiaowei_line": [
    ["ch2_t_xiaowei_line_01","爸爸說不要離開椅子。","パパが、椅子から離れちゃだめって。","Daddy said don't leave the chair.",{"emotion":"afraid","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
   ],
-  "ch2_t_s12_choice": [
-   ["ch2_t_s12_choice_01","等他沒電，妳先打他棍子上的鎖扣，再把儲能匣拔掉。他還是會還手，妳要小心。","電気が落ちたら棍の留め金を壊して、蓄電池を引っこ抜くんだ。反撃してくるから、避けて。","When the power's out, hit the latch on his baton, then pull the power cell. He'll hit back, so dodge.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  "ch2_b_yong_guards_debt": [
+   ["ch2_b_yong_guards_debt_01","你走路看一下啦，剛剛差點撞到勇哥。","前見て歩けよ。さっき勇さんにぶつかりかけたぞ。","Watch where you're walking. You almost bumped into Yong just now.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
+   ["ch2_b_yong_guards_debt_02","我上次真的撞到他，他馬上翻開本子寫下來欸。","この前ほんとにぶつかったらさ、すぐ帳面開いて書いてたよ。","I did bump into him once. He opened his book and wrote it down on the spot.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
+   ["ch2_b_yong_guards_debt_03","撞一下也要寫？寫了要幹嘛？","ぶつかっただけで？　書いてどうすんだよ。","For a bump? What's he going to do with that?",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"question"}],
+   ["ch2_b_yong_guards_debt_04","月底他走過來撞了我一下，再把那一行劃掉。","月末に向こうから来て、どんとぶつかって、その行を線で消してった。","End of the month he walked over, bumped me back, and crossed the line out.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
   ],
-  "ch2_s12_bark_mark": [
-   ["ch2_s12_bark_mark_01","快去踩會發光的墊子，標記就會不見！","光ってる床を踏んで！","Step on the lit pad!",{"emotion":"tense","intensity":2,"volume":"shout","pace":"fast","contour":"exclaim"}]
+  "ch2_b_yong_guards_plate": [
+   ["ch2_b_yong_guards_plate_01","勇哥又站在那塊亮燈的鐵板上算帳了，叫他吃飯都不理我。","勇さん、また光る鉄板の上で勘定してる。飯だって呼んでも返事もしない。","Yong's on that lit-up plate doing sums again. Called him for dinner, he didn't look up.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
+   ["ch2_b_yong_guards_plate_02","他算到一半你不要叫他啦，上次他整本從頭再算一次。","途中で声かけんなって。この前なんか、一冊まるごと最初からやり直したんだぞ。","Don't call him halfway through. Last time he started the whole book over.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
+   ["ch2_b_yong_guards_plate_03","那我先幫他把便當蓋起來好了。","じゃあ弁当、蓋しといてやるか。","I'll put the lid back on his lunch, then.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
+  ],
+  "ch2_t_yong_notched_desk": [
+   ["ch2_t_yong_notched_desk_01","拔不出來。……這是用多大的力氣打的啊。","抜けない。……どんな力で叩いたんだ、これ。","It won't come out. ...How hard did they hit this thing?",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
+  ],
+  "ch2_s12_defeat_hint": [
+   ["ch2_s12_defeat_hint_01","阿勇那個人喔，誰欠他、他欠誰，每一筆都記得清清楚楚。","勇って男はな、誰に貸した、誰に借りた、一つ残らず覚えとる。","That Yong. Who owes him, who he owes, he remembers every bit of it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_s12_defeat_hint_02","我幫他付過一碗麵，他隔天就拿錢來還，連加蛋的錢都沒少喔。","昔、麺を一杯おごってやったら、次の日に金を返しに来た。卵の分まできっちりな。","I bought him a bowl of noodles once. He paid me back the next day, right down to the extra egg.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch2_b_slip_yong_kept": [
+   ["ch2_b_slip_yong_kept_01","……這張是我寫的。","……これ、俺が書いたやつだ。","...I wrote this.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}],
+   ["ch2_b_slip_yong_kept_02","榕伯一直壓在手錶下面。","榕じいが、ずっと時計の下に敷いてた。","Old Banyan kept it under his watch.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}],
+   ["ch2_b_slip_yong_kept_03","他那扇門還會卡嗎？","あの戸、まだ引っかかるのか？","That door of his still stick?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"fast","contour":"question"}]
+  ],
+  "ch2_t_s12_choice": [
+   ["ch2_t_s12_choice_01","他那套裝甲全靠背後那顆儲能匣在撐。妳靠過去的時候小心一點，他還是會還手。","あの装甲、背中の蓄電池ひとつで動いてるんだ。近づくときは気をつけて、まだ殴り返してくるから。","That armor's running on the one power cell on his back. Be careful going in close. He'll still hit back.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch2_s12_bark_egret": [
    ["ch2_s12_bark_egret_01","小心，他還有一棍！","もう一発来るよ！","He's got one more swing!",{"emotion":"tense","intensity":2,"volume":"shout","pace":"fast","contour":"exclaim"}]
@@ -480,9 +509,6 @@
   ],
   "ch2_t_s12_keep_pause": [
    ["ch2_t_s12_keep_pause_01","蓋子打開了，妳快趁現在拔！","蓋が開いた、今のうちに抜いて！","The lid popped open! Pull it now!",{"emotion":"neutral","intensity":2,"volume":"loud","pace":"normal","contour":"exclaim"}]
-  ],
-  "ch2_s12_defeat_hint": [
-   ["ch2_s12_defeat_hint_01","看到他舉起棍子，妳就趕快躲。踩地上會發光的墊子可以消掉標記，打開隔離箱可以讓椅子停下來。","棍を振り上げたら避けて。光ってる床で印が消える。隔離箱を外せば椅子が止まるよ。","Dodge when he raises the baton. The lit pads clear the mark, and the isolation box shuts the chair off.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch2_t_s13_cut": [
    ["ch2_t_s13_cut_01","妳把線拆掉了。……沒有那條線，下次就沒有人叫我回來了。","線を外したのか。……あれがなきゃ、次は誰もおれを呼び戻してくれねえ。","You took the line out. ...Without it, there's nobody to call me back next time.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],

@@ -1774,6 +1774,7 @@
   "art/environment/scene_props/weapon_mounts/weapon_mounts__cart_deck.png": {"sha": "ce5bb614a60809b7", "verdict": "lines", "read": "marks"},
   "art/environment/scene_props/weapon_racks/weapon_racks__collector_cabinet.png": {"sha": "a828cd50db554469", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/weapon_racks/weapon_racks__guard_rack.png": {"sha": "eb3fdb192d8b2572", "verdict": "none", "read": "whole"},
+  "art/environment/scene_props/yong_hideout/yong_hideout__notched_desk.png": {"sha": "87230cb3346fdfde", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/yong_hideout/yong_hideout__banker_desk.png": {"sha": "6b1406198e6fb404", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/yong_hideout/yong_hideout__debt_blackboard.png": {"sha": "caa571a76cc7f5cf", "verdict": "unused", "read": "marks", "text": "「本利」對；其餘整片假字"},
   "art/environment/scene_props/yong_hideout/yong_hideout__isolation_box.png": {"sha": "40b1ad539b19f091", "verdict": "none", "read": "whole"},

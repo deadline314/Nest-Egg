@@ -3,12 +3,11 @@ extends ScenarioBase
 ## 升級前後的打法比較（NE-241）：同一個機器人用同一把武器，各打一次基礎與升級，除了時間也記「怎麼打」：
 ## 站多遠、換彈幾次、傷害有多少打在破綻裡、多少從背後打、多少在空中打。
 ## 機器人的規則：站在散佈剛好打滿身體的距離；預兆時退開、撲來時衝刺穿過去或跳過；破綻時衝到背後，跳起來打頭；換彈時拉開距離。
-## 對手：reclaimer（空場地）、yong（二樓帳房，打到剩四分之一、劇情選擇之前）、collector_brute（空場地，一次兩個，共六個）。
+## 對手：reclaimer（空場地）、collector_brute（空場地，一次兩個，共六個）。
 ## 照真實速度跑（不能加 --fixed-fps：命中停頓照真實時鐘算，快轉會把停頓放大成好幾秒，連帶多挨打）。
 ## 這不是實體手把或真人驗收；用法：
-##   godot --headless --max-fps 60 res://tools/screenshot.tscn -- --out=<資料夾> --scenario=boss_upgrade --boss=yong --weapon=rifle [--upgraded] [--seed=2] [--capture=2]
+##   godot --headless --max-fps 60 res://tools/screenshot.tscn -- --out=<資料夾> --scenario=boss_upgrade --boss=reclaimer --weapon=rifle [--upgraded] [--seed=2] [--capture=2]
 
-const YONG_LEVEL := "res://data/levels/ch2_ledger_office.tres"
 const TIME_LIMIT := 180.0
 const ARENA_TILE := 40.0
 const BRUTES := 6
@@ -52,12 +51,9 @@ func run() -> void:
 	_read_args()
 	seed(_seed)
 	Enemy.activation_culling_enabled = false
-	if _boss_id == "yong":
-		await _open_yong()
-	else:
-		await open_arena("", ARENA_TILE)
-		await clear_enemies()
-		_bounds = Vector2((ARENA_TILE - 17.0) * 16.0, (ARENA_TILE + 17.0) * 16.0)
+	await open_arena("", ARENA_TILE)
+	await clear_enemies()
+	_bounds = Vector2((ARENA_TILE - 17.0) * 16.0, (ARENA_TILE + 17.0) * 16.0)
 	player.health.setup(9999, 0.0)
 	player.health.damaged.connect(_on_player_damaged)
 	if not _arm():
@@ -109,16 +105,6 @@ func _read_args() -> void:
 			_upgraded = true
 
 
-func _open_yong() -> void:
-	Story.auto_skip = true
-	GameState.start_new_run(GameState.difficulties[1])
-	level = Level.new()
-	level.configure(load(YONG_LEVEL) as LevelData)
-	add_child(level)
-	await settle(30)
-	player = level.player
-
-
 func _arm() -> bool:
 	var path := "res://data/weapons/%s%s.tres" % ["melee/" if _weapon_id.begins_with("melee_") else "", _weapon_id]
 	var weapon := load(path) as WeaponData if ResourceLoader.exists(path) else null
@@ -140,17 +126,6 @@ func _find_enemy() -> bool:
 	for node in get_tree().get_nodes_in_group(&"enemies"):
 		if node is Enemy and not (node as Enemy).is_dying():
 			alive.append(node as Enemy)
-	if _boss_id == "yong":
-		for enemy in alive:
-			if enemy.data.id != &"yong":
-				enemy.queue_free()  # 只量阿勇，叫來的押運手不算
-			elif _enemy == null:
-				_enemy = enemy
-				_listen(enemy)
-		if _enemy == null:
-			push_error("[BossUpgrade] 帳房裡找不到阿勇")
-			return false
-		return is_instance_valid(_enemy) and str(_enemy.get("stage")) == "fight" and _enemy.health.current > _enemy.health.max_health * 0.25
 	var alone := _boss_id == "reclaimer"
 	while _met < (1 if alone else BRUTES) and alive.size() < (1 if alone else BRUTES_AT_ONCE):
 		var side := 1.0 if _met % 2 == 0 else -1.0

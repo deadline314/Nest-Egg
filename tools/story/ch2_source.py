@@ -18,6 +18,7 @@ from ch1_closure import (Option, ProductionSource, Quest, QuestStep, all_of, any
 from build_ch1_story import actor as stage_actor, stage as stage_scene  # noqa: E402
 from chapter_compiler import route_back_to_choices  # noqa: E402
 import ch2_collector_round  # noqa: E402
+import ch2_yong_hints  # noqa: E402
 import towel_staging  # noqa: E402
 import guest_ticket_staging  # noqa: E402
 import guest_letter_staging  # noqa: E402
@@ -207,6 +208,7 @@ def _morning(source: ProductionSource):
         ("old_k", "那就借錢給他啊。")), mode="bubbles")
     source.add("ch2_t_counter_camera", "S01", (("old_k", "妳摸摸看這邊，號碼被人磨掉了。失竊名單上就有這一台喔。"),),
                when=flag("appraisal_camera", "taken"), mode="bubbles")
+    ch2_yong_hints.add_slip(source)
 
     # S02 收音機：三個接點、一次調頻、聽完廣播、選擇儲存或關掉。
     repaired = flag("ch2_radio_repaired")
@@ -641,17 +643,18 @@ def _ledger(source: ProductionSource):
     source.add("ch2_t_s11_revisit", "S11", (("lamp", "小薇還坐在那張椅子上。……妳準備好了就進去吧。"),), when=intro)
     source.add("ch2_t_xiaowei_line", "S11", (("xiaowei", "爸爸說不要離開椅子。"),))
 
-    # S12：頭目戰在血量門檻安全暫停後播出（NE-265 呼叫），選擇只寫意圖，真正的撤銷由隔離箱的操作寫入。
+    ch2_yong_hints.add_yong_hints(source, DISPATCH)
+
+    # S12：頭目戰在他安全停下後播出（NE-265 呼叫），選擇只寫意圖，真正的撤銷由隔離箱的操作寫入。
     source.add("ch2_t_s12_choice", "S12", (
         ("label", "永久切斷以後，機器會停。阿勇不能再靠小薇復原，小薇也不會再替他忘掉事情。"),
-        ("lamp", "等他沒電，妳先打他棍子上的鎖扣，再把儲能匣拔掉。他還是會還手，妳要小心。"),
+        ("lamp", "他那套裝甲全靠背後那顆儲能匣在撐。妳靠過去的時候小心一點，他還是會還手。"),
         ("label", "不切斷連結，直接打。儲能匣還有電，打到它的話阿勇可能會死。他每復原一次，小薇就會忘掉一些事。"),
         ("label", "側箱被護板擋住，暫停閂用不了。直接打的話，兩個人都可能出事。")),
         when=negate(flag("ch2_yong_subdued")), options=(
             _opt("cut", "永久切斷父女的連結，再制伏他。", None, "接著要親手操作主隔離箱。", intent=(set_flag("yong_link_choice", "cut"),)),
             _opt("keep", "留著連結，直接打。", None, "阿勇可能會死，小薇可能會忘記事情。", intent=(set_flag("yong_link_choice", "keep"),)),
             _opt("back", "從頭再看一次說明。", "ch2_t_s12_choice", "回到第一段。")))
-    source.add("ch2_s12_bark_mark", "S12", (("lamp", "快去踩會發光的墊子，標記就會不見！"),), mode="radio")
     source.add("ch2_s12_bark_egret", "S12", (("egret", "小心，他還有一棍！"),), mode="radio")
     source.add("ch2_t_s12_keep_revival", "S12", (
         ("xiaowei", "爸爸，你說你回來就要一起吃飯。"),
@@ -661,7 +664,6 @@ def _ledger(source: ProductionSource):
         completion=(set_flag("yong_revival_done"), set_flag("xiaowei_read_count", 1), set_flag("xiaowei_yellow_umbrella_recognized", False)))
     source.add("ch2_t_s12_keep_pause", "S12", (("lamp", "蓋子打開了，妳快趁現在拔！"),),
                when=negate(flag("yong_link_isolated")), mode="animated", completion=(set_flag("yong_link_isolated"),))
-    source.add("ch2_s12_defeat_hint", "S12", (("lamp", "看到他舉起棍子，妳就趕快躲。踩地上會發光的墊子可以消掉標記，打開隔離箱可以讓椅子停下來。"),), mode="radio")
 
     subdued = flag("ch2_yong_subdued")
     taken = flag("ch2_original_ledger_taken")
@@ -1145,7 +1147,7 @@ def build_source() -> ProductionSource:
                             "ch2_named_1": False, "ch2_named_2": False,
                             # 貨道上一路沒被看到（NE-613）：帳房門口少一個人。
                             "ch2_loading_unseen": False,
-                            **ch2_collector_round.DEFAULTS,
+                            **ch2_collector_round.DEFAULTS, **ch2_yong_hints.FLAG_DEFAULTS,
                             # 早上的櫃台（NE-562）的結果：taken／returned；沒接櫃台就一直是 unset。
                             "appraisal_watch": "unset", "appraisal_camera": "unset", "appraisal_ring": "unset"}
     _documents_and_transactions(source)

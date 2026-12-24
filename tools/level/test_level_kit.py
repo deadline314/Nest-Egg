@@ -21,6 +21,8 @@ class NpcPromptTests(unittest.TestCase):
 
         for chapter in (kit, build_ch2, build_ch3):
             for identity, npc in chapter.NPCS.items():
+                if not npc["prompt"] and not npc["talks"]:
+                    continue  # 只在旁邊聊天、不能互動的人
                 with self.subTest(npc=identity):
                     localized = localized_prompt(npc["prompt"])
                     self.assertEqual(set(localized), {"en", "ja"})

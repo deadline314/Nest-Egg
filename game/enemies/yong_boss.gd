@@ -1,14 +1,13 @@
+class_name YongBoss
 extends PatternBoss
-## 第二章頭目「阿勇」（二樓帳房，NE-265）：收帳人的頭，用鐵棍近身對決。
-## 核心機制「利息」：被他打中就疊一層（BossMark），每層讓下一擊更痛；踩亮著的「結帳」地墊或 6 秒沒受擊才清掉。
-## 招式、階段、地墊與劇情接點都在 data/bosses/yong.json；這個腳本只管劇本的兩條路：
-##   血量到 25%：他退到終端前，戰鬥安全暫停，由故事端播選擇（ch2_t_s12_choice，寫 yong_link_choice）。
-##   斷連（cut）：玩家去主隔離箱按住 1.5 秒（受擊中斷）→ 寫連結解除旗標 → 血條改成「制伏進度」。
-##   保留（keep）：打到底他真正倒下並復原一次（故事端的 ch2_t_s12_keep_revival）→ 第二階段較慢較重 →
-##                 再打到門檻，鷺關上維修暫停閂（ch2_t_s12_keep_pause）→ 血條改成「制伏進度」。
-##   制伏：打斷棍柄鎖扣（橙色）→ 他棄棍改用短拳 → 進度打完後，趁短拳撲空的空檔按住互動拔出儲能匣 → 啟動 ch2_yong_down。
-## 全程不會被打死（HealthComponent.floor_health 停在門檻）；死亡重試依旗標從正確的階段開始，不會重播選擇或第二次復原。
-## 外觀暫用骨架 yong 與現有動作（角色組交付專屬動作後只改資料，NE-265 票上列了需要的姿勢）。
+## 第二章頭目「阿勇」（二樓帳房，NE-265、NE-607）：收帳人的頭，什麼都記帳。每一段由玩家做到一件事結束，不看血量。
+##   記帳：裝甲接著電，子彈打不穿，打中一發帳本就多一張紙籤；闔上時照數飛回來。他衝過頭踩上亮著的結帳台就得當場翻帳，翻爛或打爛才算完。
+##   翻桌：沒有帳本了，追著揮棍。棍子脫手（被頂飛、卡進家具、手被打壞）之後改舉家具砸人；舉著的時候近戰打他，家具就壓在他自己身上；兩件都垮了才算完。
+##   終端：故事端播選擇（ch2_t_s12_choice，寫 yong_link_choice）。
+##     斷連（cut）：在他面前按住主隔離箱 → 裝甲沒電 → 趁空檔拔儲能匣。
+##     保留（keep）：打壞背後的儲能匣 → 倒下並復原一次（keep_revival）→ 打開匣蓋（keep_pause）→ 趁空檔拔儲能匣。
+## 榕伯那張「清」帶在身上時，靠近可以拿給他看：他停手看一次；不打他，這一段就算了；打他，他就翻臉。
+## 招式、階段、位置與劇情接點都在 data/bosses/yong.json。死亡重試：選過就依旗標從第三段接，沒選過從頭打。
 
 const CUT := "cut"
 const KEEP := "keep"
@@ -17,17 +16,45 @@ const PARLEY_MAX_TIME := 3.5
 const DOWNED_TIME := 1.4
 const BATON_LENGTH := 24.0
 const BATON_HEIGHT := 5.0
+## 血條是這一場還剩多少（三段各佔三分之一），不是體力。
+const BAR_STEPS := 300
+const SWINGS: Array[StringName] = [&"slam", &"slam_combo", &"slam_follow", &"poke"]
+## 她站得比他高這麼多就算在平台上：揮棍和衝都搆不到。
+const UPSTAIRS := 48.0
+const PAGES_PER_WAVE := 3
+## 舉家具時貼多近打才算數；離家具多近才搬得到。
+const SHOVE_REACH := 52.0
+const LIFT_REACH := 12.0
+const BATON_FLIGHT := 0.5
+const PACE_TIME := 0.8
 
+var ledger: YongLedger
+var plates: YongPlates
+var furniture: Array[YongFurniture] = []
 var _hooks: Dictionary = {}
 var _box: BossHoldPoint
 var _pull: BossHoldPoint
-var _lock_hits := 0
+var _slip: BossHoldPoint
 var _baton_texture: Texture2D
-var _disarmed := false
-var _exhaust_hinted := false
+## 手上還有鐵棍；掉了以後是地上或家具上的那一支。
+var _armed := true
+var _loose_baton: Sprite2D
+## 帳沒清帳本就爛了：第二段會撲過來揪人。
+var _owed := false
+var _striking := false
+var _poked := false
+var _book_rest := 0.0
+var _page_left := 0.0
+var _load: YongFurniture
+var _lift_hits := 0
+var _wedges := 0
+var _throw_x := 0.0
+var _slip_used := false
+var _shown_left := -1
 var _busy := false
-## 目前的劇情階段：fight（第一階段）、parley（暫停）、cut_box（等隔離箱）、keep_first（保留路第一階段）、
-## revived（復原後）、subdue（制伏中）、done（制伏完成）。
+var _pace_left := 0.0
+## 目前的劇情階段：fight（第一、二段）、parley（選擇）、cut_box（等隔離箱）、keep_first（保留路還沒倒下）、
+## revived（復原後）、subdue（可以拔匣了）、done（制伏完成）。
 var stage := "fight"
 
 
@@ -38,6 +65,9 @@ func _setup_states() -> void:
 		# 已經制伏過（重新進關卡）：不再出現。
 		queue_free()
 		return
+	_armor_hinted = true
+	_hinted_back = true
+	health.floor_health = 1
 	var baton_art: Variant = _hook("baton_art")
 	if baton_art is String and baton_art.begins_with("res://"):
 		_baton_texture = RigLibrary.optional_texture(baton_art)
@@ -46,12 +76,20 @@ func _setup_states() -> void:
 	fsm.add(&"parley", _parley_tick, _parley_enter)
 	fsm.add(&"downed", _downed_tick, _downed_enter)
 	fsm.add(&"subdued", _subdued_tick, _subdued_enter)
-	for part in hurtbox.parts:
-		if part.part_id == &"baton_lock":
-			part.hit_received.connect(_on_lock_hit)
+	fsm.add(&"settle", _settle_tick, _settle_enter, _settle_exit)
+	fsm.add(&"pinned", _pinned_tick, _pinned_enter, _pinned_exit)
+	fsm.add(&"reading", _reading_tick, _reading_enter, _reading_exit)
 	health.health_changed.connect(_on_route_health)
-	EventBus.player_died.connect(_on_player_died)
+	ledger = YongLedger.new()
+	ledger.name = "Ledger"
+	add_child(ledger)
+	ledger.setup(self, int(_hook("ledger_cap", 10)), _projectile("yong_paper"))
+	ledger.changed.connect(_on_entries_changed)
+	plates = YongPlates.new()
+	plates.name = "Plates"
+	add_child(plates)
 	_build_hold_points()
+	_furnish.call_deferred()
 	_restore_route()
 
 
@@ -76,65 +114,63 @@ func _flag(key: String) -> Variant:
 	return GameState.get_flag(StringName(str(_hook(key))), null)
 
 
-func _hp_at(ratio: float) -> int:
-	return clampi(ceili(health.max_health * ratio), 1, health.max_health)
-
-
-## 第一階段結束的血量（25%）：資料第一個階段的 until。
-func _choice_hp() -> int:
-	var list := pattern.phase_list()
-	return _hp_at(float(list[0]["until"]) if list.size() > 1 else 0.25)
-
-
 # ---------------------------------------------------------------------------
 # 劇情階段與重試
 # ---------------------------------------------------------------------------
 
-## 依旗標決定從哪裡開始（死亡重試、讀檔）：選過就不再選；斷連成功不會回到保留；保留路的復原只發生一次。
+## 依旗標決定從哪裡開始（死亡重試、讀檔）：選過就不再選；斷連成功不會回到保留；保留路的復原只發生一次；沒選過就從頭打。
 func _restore_route() -> void:
-	var choice := str(_flag("choice_flag")) if _flag("choice_flag") != null else "unset"
+	var choice := _choice()
 	var isolated: bool = _flag("isolated_flag") == true
 	var revived: bool = _flag("revived_flag") == true
+	if choice != CUT and choice != KEEP:
+		return
+	_strip()
 	if choice == CUT and isolated:
-		_set_health_silent(_choice_hp())
 		_enter_subdue("subdue", false)
 	elif choice == CUT:
-		_set_health_silent(_choice_hp())
 		_start_cut(false)
-	elif choice == KEEP and revived and isolated:
-		_set_health_silent(_hp_at(float(_hook("latch_ratio", 0.35))))
+	elif revived and isolated:
 		_enter_subdue("subdue_revived", false)
-	elif choice == KEEP and revived:
-		_set_health_silent(_hp_at(float(_hook("revive_ratio", 0.6))))
+	elif revived:
 		_start_revived(false)
-	elif choice == KEEP:
-		_set_health_silent(_choice_hp())
-		_start_keep(false)
 	else:
-		stage = "fight"
-		health.floor_health = _choice_hp()
+		_start_keep(false)
 
 
-func _set_health_silent(value: int) -> void:
-	health.current = clampi(value, 1, health.max_health)
-	_apply_phase(pattern.phase_for(_health_ratio(), phase_set), false)
+func _choice() -> String:
+	var choice: Variant = _flag("choice_flag")
+	return str(choice) if choice != null else "unset"
 
 
-## 血量到 25%：資料的 choice 事件。選過了（重試）就直接接那條路，不再暫停。
+## 前兩段已經打過了：帳本、棍子都不在身上。
+func _strip() -> void:
+	_broken[&"ledger"] = true
+	ledger.gone = true
+	_armed = false
+	_refresh_parts()
+
+
+## 死亡重來一律從這一段的開頭打，不留上次的傷。
+func restore_lost_health(_lost: int) -> void:
+	pass
+
+
+## 第二段結束：資料的 choice 事件。選過了（重試）就直接接那條路，不再暫停。
 func _on_phase_event(event: StringName) -> bool:
 	if event != &"choice" or stage != "fight":
 		return false
-	var choice := str(_flag("choice_flag")) if _flag("choice_flag") != null else "unset"
-	if choice == CUT:
-		_start_cut(true)
-	elif choice == KEEP:
-		_start_keep(true)
-	else:
-		fsm.transition(&"parley")
+	match _choice():
+		CUT:
+			_start_cut(true)
+		KEEP:
+			_start_keep(true)
+		_:
+			fsm.transition(&"parley")
 	return true
 
 
-const PARLEY_TRUCE := [&"dormant", &"parley", &"downed", &"subdued"]
+const PARLEY_TRUCE := [&"dormant", &"parley", &"downed", &"subdued", &"reading"]
 
 
 ## 談判、倒地與被制服時不出手，旁邊的人物與帳櫃照常可以互動（NE-432）。
@@ -146,11 +182,6 @@ func _parley_enter() -> void:
 	stage = "parley"
 	velocity.x = 0.0
 	_telegraph_left = 0.0
-	# 增援也停手（暫停前他退到終端的這一小段），暫停中整個世界由過場凍結。
-	for ref in _summons:
-		var minion := ref.get_ref() as Enemy
-		if minion != null and not minion.is_dying():
-			minion.stun(PARLEY_MAX_TIME + 0.5)
 
 
 ## 退到終端前護住機器，到了（或太久到不了）就播選擇說明。
@@ -175,13 +206,13 @@ func _play_choice() -> void:
 	var played: bool = await Story.play_and_wait(scene, false)
 	if not is_instance_valid(self) or not is_inside_tree() or _dying:
 		return
-	var choice := str(_flag("choice_flag")) if _flag("choice_flag") != null else "unset"
+	var choice := _choice()
 	if choice != CUT and choice != KEEP and played:
 		# 選擇窗被關掉而沒有選（不預設）：再播一次說明。
 		played = await Story.play_and_wait(scene, false)
 		if not is_instance_valid(self) or not is_inside_tree() or _dying:
 			return
-		choice = str(_flag("choice_flag")) if _flag("choice_flag") != null else "unset"
+		choice = _choice()
 	_busy = false
 	if choice == KEEP:
 		_start_keep(true)
@@ -192,14 +223,13 @@ func _play_choice() -> void:
 		_start_cut(true)
 
 
-## 斷連路：等玩家操作主隔離箱；他照常追擊。箱子完成前血量停在 25%（打他不會先把之後的制伏進度打光）。
+## 斷連路：等玩家操作主隔離箱；裝甲還有電，他照常追擊。
 func _start_cut(perform: bool) -> void:
 	stage = "cut_box"
-	health.floor_health = _choice_hp()
+	use_phase_set("cut_box", false)
 	if _box != null:
 		_box.enabled = true
 	if perform:
-		EventBus.toast_requested.emit(_hook_text("box_hint"))
 		fsm.transition(&"idle")
 
 
@@ -224,33 +254,31 @@ func _has_durable_world_owner() -> bool:
 	return false
 
 
-## 保留路第一階段：打到底他會真正倒下一次（血量停在 1，交給 downed）。
+## 保留路：裝甲還有電，只有背後的儲能匣打得到；打壞它，他會真的倒下一次。
 func _start_keep(perform: bool) -> void:
 	stage = "keep_first"
-	health.floor_health = 1
+	use_phase_set("keep", false)
 	if perform:
 		fsm.transition(&"idle")
 
 
 func _start_revived(perform: bool) -> void:
 	stage = "revived"
-	health.floor_health = _hp_at(float(_hook("latch_ratio", 0.35)))
+	_broken[&"cell"] = true
 	use_phase_set("revived", perform)
-	if perform:
-		_show_boss_bar(data.display_name_for(Story.language))
 
 
-## 血量碰到這個階段的門檻時接下一步（保留路倒下、鷺關上暫停閂、制伏進度打完）。
+## 拔匣前撐不住：身體挨夠了就跪一下，體力補滿再來。
 func _on_route_health(current: int, _maximum: int) -> void:
-	if _dying or not _awake or _busy:
+	if stage != "subdue" or current > 1 or _dying or not _awake or _busy:
 		return
-	if stage == "keep_first" and current <= 1:
-		fsm.transition(&"downed")
-	elif stage == "revived" and current <= health.floor_health:
-		_play_latch()
-	elif stage == "subdue" and current <= 1 and not _disarmed and not _exhaust_hinted:
-		_exhaust_hinted = true
-		EventBus.toast_requested.emit(_hook_text("lock_retry_toast", "棍柄的鎖扣還扣著。"))
+	health.heal(health.max_health)
+	_queue_stagger(float(_hook("kneel_time", 1.8)), &"kneel")
+
+
+## 血條看的是這一場的進度，體力變化不換階段。
+func _on_health_changed(_current: int, _maximum: int) -> void:
+	pass
 
 
 ## 保留路：真正倒下（不是普通擊敗），播復原，回來時是第二階段。
@@ -262,8 +290,6 @@ func _downed_enter() -> void:
 		contact.active = false
 	Feel.play(&"boss_phase_shift")
 	Fx.burst(_center(), Palette.DANGER, 20, 200.0, 0.5)
-	if mark != null:
-		mark.stop()
 
 
 func _downed_tick(_delta: float) -> void:
@@ -286,14 +312,10 @@ func _play_revival() -> void:
 	hurtbox.enabled = true
 	if contact != null:
 		contact.active = true
-	health.floor_health = 0
-	health.current = _hp_at(float(_hook("revive_ratio", 0.6)))
-	if mark != null:
-		mark.start()
 	_start_revived(true)
 
 
-## 保留路：鷺關上維修暫停閂（故事端的短演出，寫入讀取停止的旗標），之後才改成制伏進度。
+## 保留路：匣蓋打開了（故事端的短演出，寫入讀取停止的旗標），之後就能拔。
 func _play_latch() -> void:
 	_busy = true
 	var scene := StringName(str(_hook("latch_scene")))
@@ -307,47 +329,18 @@ func _play_latch() -> void:
 	_enter_subdue("subdue_revived", true)
 
 
-## 制伏中：血條改成「制伏進度」，棍柄鎖扣打開（橙色）。
+## 裝甲沒電（斷連）或匣蓋開了（保留）：等他露出空檔就能拔儲能匣。
 func _enter_subdue(set_name: String, perform: bool) -> void:
 	stage = "subdue"
 	if _box != null:
 		_box.enabled = false
-	health.floor_health = 1
-	_lock_hits = 0
-	_disarmed = false
-	set_tag("subdue", true)
+	health.current = health.max_health
 	use_phase_set(set_name, perform)
-	if _awake:
-		_show_boss_bar(_hook_text("subdue_name", data.display_name_for(Story.language)))
 
 
-func _on_lock_hit(_info: DamageInfo) -> void:
-	if stage != "subdue" or _disarmed:
-		return
-	_lock_hits += 1
-	Fx.sparks(_lock_point(), Palette.WARNING, 6, 160.0, 0.2)
-	if _lock_hits >= int(_hook("lock_hits", 3)):
-		_disarm()
-
-
-## 鎖扣斷了：棍子掉地，改用短拳；之後趁撲空拔匣。
-func _disarm() -> void:
-	_disarmed = true
-	set_tag("subdue", false)
-	Sfx.play(&"block", -2.0)
-	Fx.sparks(_lock_point(), Palette.WARNING, 14, 220.0, 0.35)
-	use_phase_set("disarmed_revived" if phase_set == "subdue_revived" else "disarmed", true)
-
-
-func is_disarmed() -> bool:
-	return _disarmed
-
-
-## 拔匣的時機：棍子已經掉了、制伏進度打完，而且他正在短拳撲空或被格擋後的空檔。
+## 拔匣的時機：裝甲沒電了，而且他剛打空、被頂開，或撐不住跪下來。
 func can_pull_cell() -> bool:
-	if stage != "subdue" or not _disarmed or health.current > 1:
-		return false
-	return fsm.is_in(&"yanked") or (fsm.is_in(&"recover") and last_slam_result() != &"hit")
+	return stage == "subdue" and (fsm.is_in(&"yanked") or (fsm.is_in(&"recover") and last_slam_result() != &"hit"))
 
 
 func _on_pull_completed() -> void:
@@ -361,8 +354,6 @@ func _subdued_enter() -> void:
 	hurtbox.enabled = false
 	if contact != null:
 		contact.active = false
-	if mark != null:
-		mark.stop()
 	if _pull != null:
 		_pull.enabled = false
 	Fx.burst(_center(), Palette.WHITE, 18, 160.0, 0.4)
@@ -392,30 +383,585 @@ func is_subdued() -> bool:
 	return stage == "done"
 
 
+# ---------------------------------------------------------------------------
+# 血條與短格
+# ---------------------------------------------------------------------------
+
+func _show_boss_bar(display_name: String) -> void:
+	EventBus.boss_started.emit(display_name, BAR_STEPS)
+	EventBus.boss_phase_marks_changed.emit(_boss_bar_phase_marks())
+	_shown_left = -1
+	_show_progress()
+
+
 func _boss_bar_phase_marks() -> PackedFloat64Array:
-	if stage == "revived":
-		return PackedFloat64Array([float(health.floor_health) / float(maxi(1, health.max_health))])
-	return super._boss_bar_phase_marks()
+	return PackedFloat64Array([2.0 / 3.0, 1.0 / 3.0])
 
 
-## 醒來：已經在制伏中（重試）時，血條直接用「制伏進度」的名字。
+func _show_progress() -> void:
+	var left := roundi(fight_left() * BAR_STEPS)
+	if _awake and left != _shown_left and stage != "done":
+		_shown_left = left
+		EventBus.boss_health_changed.emit(left, BAR_STEPS)
+
+
+## 照場地的打法還剩多少（0～1）：三段各佔三分之一，每做對一件事少一截。
+func fight_left() -> float:
+	var done := 2.0
+	match stage:
+		"fight":
+			done = 1.0 - part_ratio(&"ledger") if phase == 0 else 1.0 + (0.0 if _armed else 0.4) + 0.3 * _wrecks()
+		"cut_box":
+			done += 0.5 * _box.progress()
+		"keep_first":
+			done += 0.35 * (1.0 - part_ratio(&"cell"))
+		"revived":
+			done += 0.35 + 0.35 * (1.0 - part_ratio(&"cover"))
+		"subdue":
+			done += 0.7 + 0.3 * _pull.progress()
+		"done":
+			done = 3.0
+	return clampf(1.0 - done / 3.0, 0.0, 1.0)
+
+
+## 帳本記了幾筆：血條下面亮幾格。
+func _on_entries_changed(entries: int) -> void:
+	if _awake and in_ledger_stage():
+		EventBus.boss_cells_changed.emit(float(entries), ledger.cap, "")
+
+
+# ---------------------------------------------------------------------------
+# 第一段：記帳與結帳台
+# ---------------------------------------------------------------------------
+
+func in_ledger_stage() -> bool:
+	return stage == "fight" and phase == 0
+
+
+func in_table_stage() -> bool:
+	return stage == "fight" and phase == 1
+
+
 func _wake() -> void:
+	if _awake or is_queued_for_deletion():
+		return
 	super._wake()
-	if stage == "subdue":
-		_show_boss_bar(_hook_text("subdue_name", data.display_name_for(Story.language)))
+	if in_ledger_stage():
+		plates.running = true
+		_book_rest = float(_hook("book_rest", 9.0))
+		_on_entries_changed(ledger.entries)
 
 
-func _on_player_died(_cause: StringName) -> void:
-	if _awake and stage != "done":
-		Story.play(StringName(str(_hook("defeat_scene"))), true)
+## 裝甲彈開的每一下：第一段記進帳本，看單子時算翻臉，舉著家具時貼身的那幾下會讓他撐不住。
+func _on_blocked(info: DamageInfo) -> void:
+	super._on_blocked(info)
+	if fsm.is_in(&"reading"):
+		_refuse()
+	elif _load != null and fsm.is_in(&"windup"):
+		_on_load_hit(info)
+	elif in_ledger_stage() and _awake and not fsm.is_in(&"settle"):
+		ledger.write()
 
 
-## 第一次在本場用出連段時，鷺提醒一句（最多一次）。
+func _tick_ledger(delta: float) -> void:
+	plates.tick(delta, global_position.x)
+	if ledger.risen > 0 and not is_kind_active(&"close_book"):
+		ledger.risen = 0  # 闔到一半被打斷：浮起來的紙收回去
+	if in_table_stage() and not _armed and furniture.is_empty() and fsm.is_in(&"idle"):
+		finish_phase(&"table_down")  # 這一間沒有能搬的東西（擺設遺失）：棍子掉了就算，不讓第二段卡住
+		return
+	if not in_ledger_stage() or not _awake:
+		return
+	if not (fsm.is_in(&"windup") and _is_kind(&"close_book")):
+		_book_rest = maxf(0.0, _book_rest - delta)
+	if ledger.entries > 0 and is_on_floor() and plates.holds(global_position.x) and fsm.current in [&"idle", &"act", &"recover"]:
+		fsm.transition(&"settle")
+
+
+func _settle_enter() -> void:
+	velocity.x = 0.0
+	_telegraph_left = 0.0
+	ledger.risen = 0
+	_page_left = float(_hook("settle_page", 0.2)) * 2.0
+	if contact != null:
+		contact.active = false
+	set_tag("settling", true)
+	Feel.shake_strength(2.5, 0.15)
+	Sfx.play(&"land_metal", -4.0)
+	Sfx.play(&"ink_stamp", -4.0)
+
+
+## 一頁一頁翻完：記得越多翻越久，帳本也磨得越多。
+func _settle_tick(delta: float) -> void:
+	velocity.x = 0.0
+	_page_left -= delta
+	if _page_left > 0.0:
+		return
+	if ledger.entries <= 0:
+		_book_rest = float(_hook("book_rest", 9.0))
+		fsm.transition(&"idle")
+		return
+	Sfx.play(&"foley_paper", -5.0, 0.12)
+	wear_part(&"ledger", int(_hook("settle_wear", 3)), &"settle")
+	if not fsm.is_in(&"settle"):
+		return
+	ledger.strike_off()
+	_page_left = float(_hook("settle_page", 0.2)) if ledger.entries > 0 else float(_hook("settle_tail", 0.8))
+
+
+func _settle_exit() -> void:
+	ledger.clear()
+	plates.settle()
+	if contact != null:
+		contact.active = true
+	set_tag("settling", false)
+
+
+func _on_part_broken(id: StringName) -> void:
+	match id:
+		&"ledger":
+			_owed = ledger.entries > 0 and not fsm.is_in(&"settle")
+			_end_ledger_stage()
+		&"hand":
+			Fx.sparks(_lock_point(), Palette.WARNING, 12, 200.0, 0.35)
+			_lose_baton()
+		&"cell":
+			fsm.transition(&"downed")
+		&"cover":
+			Fx.sparks(_cell_point(), Palette.WARNING, 12, 200.0, 0.35)
+			_play_latch()
+
+
+## 帳本沒了：短格收掉，改成追著揮棍。
+func _end_ledger_stage() -> void:
+	ledger.scatter()
+	plates.stop()
+	finish_phase(&"ledger_gone")
+	if _awake:
+		_show_boss_bar(pattern.bar_name_for(Story.language, data.display_name_for(Story.language)))
+
+
+# ---------------------------------------------------------------------------
+# 第二段：棍子與家具
+# ---------------------------------------------------------------------------
+
+## 這一間裡搬得動的家具（資料 hooks.furniture 的擺設 id）與結帳台的位置。
+func _furnish() -> void:
+	if not is_inside_tree() or is_queued_for_deletion():
+		return
+	var spots := PackedVector2Array()
+	for tile: Variant in _hook("plate_tiles", []):
+		spots.append(Vector2(float(tile) * 16.0 + 8.0, global_position.y))  # 剛進場時還打不到地面的射線，用他站的高度
+	plates.setup(spots)
+	var wanted: Array = _hook("furniture", [])
+	for node: Node in get_tree().get_nodes_in_group(PropNode.GROUP):
+		var prop := node as PropNode
+		if prop.data != null and wanted.has(String(prop.data.id)):
+			var foot := prop.to_global(prop.data.size * Vector2(0.5, 1.0))
+			if absf(foot.y - global_position.y) > 8.0:
+				push_error("[YongBoss] %s 不在他站的地面上（腳底 y=%.0f，地面 y=%.0f），他搬不到" % [prop.data.id, foot.y, global_position.y])
+				continue
+			var piece := YongFurniture.new()
+			add_child(piece)
+			piece.setup(self, prop)
+			furniture.append(piece)
+	if furniture.is_empty():
+		push_warning("[YongBoss] 這裡沒有 data/bosses/yong.json hooks.furniture 的擺設，第二段沒有東西可以搬")
+
+
+func is_armed() -> bool:
+	return _armed
+
+
+func is_kind_active(kind: StringName) -> bool:
+	return (fsm.is_in(&"windup") or fsm.is_in(&"act")) and _is_kind(kind)
+
+
+func _is_kind(kind: StringName) -> bool:
+	return StringName(_move().get("kind", &"")) == kind
+
+
+## 棍子脫手：飛到身後插在地上，或卡在 stuck 這件家具上。
+func _lose_baton(stuck: YongFurniture = null) -> void:
+	if not _armed:
+		return
+	_armed = false
+	set_tag("swinging", false)
+	Sfx.play(&"mat_metal", 0.0)
+	Fx.sparks(_lock_point(), Palette.WARNING, 8, 180.0, 0.3)
+	if _baton_texture == null:
+		return
+	_loose_baton = Sprite2D.new()
+	_loose_baton.texture = _baton_texture
+	_loose_baton.scale = Vector2.ONE * (BATON_LENGTH / _baton_texture.get_width())
+	if stuck != null:
+		stuck.prop.add_child(_loose_baton)
+		_loose_baton.position = Vector2(stuck.size().x * (0.35 if facing > 0 else 0.65), 2.0)
+		_loose_baton.rotation = 0.6 if facing > 0 else PI - 0.6
+		return
+	_loose_baton.top_level = true
+	add_child(_loose_baton)
+	var from := _lock_point()
+	var to := _floor_at(Vector2(clampf(from.x - facing * 86.0, _tile_x("floor_left", 8), _tile_x("floor_right", 56)), global_position.y - 8.0)) + Vector2(0, -9)
+	var spin := -facing * (TAU * 2.0) + PI * 0.5 + facing * 0.25
+	_loose_baton.global_position = from
+	var tween := _loose_baton.create_tween()
+	tween.tween_method(func(u: float) -> void:
+		_loose_baton.global_position = from.lerp(to, u) - Vector2(0, sin(u * PI) * 46.0)
+		_loose_baton.rotation = spin * u, 0.0, 1.0, BATON_FLIGHT)
+	tween.tween_callback(func() -> void:
+		Fx.sparks(to + Vector2(0, 8), Palette.WARNING, 5, 120.0, 0.25)
+		Sfx.play(&"land_metal", -5.0))
+
+
+func _tile_x(key: String, fallback: float) -> float:
+	return float(_hook(key, fallback)) * 16.0
+
+
+## 這一棍被完美格擋頂開：第二段棍子就飛了。
+func _on_stunned() -> void:
+	var parried := _striking and _armed and in_table_stage()
+	super._on_stunned()
+	if parried:
+		_lose_baton()
+
+
+## 揮空時棍子前面有家具：砸進去卡住。第一次他硬拔出來，再砸進去就拔不出來了。
+func _slam_tick() -> void:
+	var swung := _slam_done
+	_striking = true
+	super._slam_tick()
+	_striking = false
+	if swung or not _slam_done or _slam_result != &"whiff" or not _armed or not in_table_stage():
+		return
+	var reach := slam_rect()
+	reach.position += global_position
+	for piece in furniture:
+		if piece.is_resting() and piece.rect().grow(-4.0).intersects(reach):
+			if _wedges > 0:
+				_lose_baton(piece)
+			_wedges += 1
+			Sfx.play(&"mat_wood", 0.0)
+			Fx.shards(Vector2(clampf(global_position.x + facing * 30.0, piece.rect().position.x, piece.rect().end.x), piece.rect().position.y), Color(0.32, 0.18, 0.12), 6, 150.0, 0.8, 5.0)
+			_queue_stagger(float(_hook("wedge_time", 1.4)), &"wedged")
+			return
+
+
+## 要去搬的那一件：空手時離他最近、放在地上的。
+func next_piece() -> YongFurniture:
+	if _armed or not in_table_stage():
+		return null
+	var best: YongFurniture = null
+	for piece in furniture:
+		if piece.is_resting() and (best == null or absf(piece.foot.x - global_position.x) < absf(best.foot.x - global_position.x)):
+			best = piece
+	return best
+
+
+func available_moves() -> Array[StringName]:
+	var result := super.available_moves().duplicate()
+	if not _armed:
+		for id in SWINGS:
+			result.erase(id)
+	elif in_table_stage():
+		for id: StringName in [&"heave", &"jab"]:
+			result.erase(id)
+	if not _owed:
+		result.erase(&"snatch")
+	return result
+
+
+func _move_usable(id: StringName) -> bool:
+	if (StringName(pattern.moves[id]["kind"]) == &"slam") and _is_upstairs():
+		return false
+	return (_armed or not SWINGS.has(id)) and super._move_usable(id)
+
+
+func _is_upstairs() -> bool:
+	var target := _target()
+	return target != null and global_position.y - target.global_position.y >= UPSTAIRS
+
+
+## 帳本滿了或時間到就闔上；空手時走到家具旁就搬，路上只在貼身時出一下拳。第一次用出連段時，鷺提醒一句。
 func choose_move() -> StringName:
+	if in_ledger_stage() and _custom_move_usable(&"close_book", &"close_book"):
+		return &"close_book"
+	if next_piece() != null:
+		if _custom_move_usable(&"heave", &"heave"):
+			_last_move = &"heave"
+			return &"heave"
+		if _band() != "close" or _last_move != &"heave":
+			return &""
 	var choice := super.choose_move()
 	if choice == &"slam_combo":
 		Story.play(StringName(str(_hook("combo_scene"))), true)
 	return choice
+
+
+## 自己走路不踩亮著的結帳台；空手時往家具走；她在平台上就走到她正下方，被結帳台擋住時面向她在旁邊來回踱。
+func _idle_speed(target: Node2D) -> float:
+	var piece := next_piece()
+	if piece != null:
+		var gap := piece.foot.x - global_position.x
+		if absf(gap) <= LIFT_REACH * 0.5:
+			return 0.0
+		facing = 1 if gap > 0.0 else -1
+		return signf(gap) * data.move_speed * _speed()
+	var speed := super._idle_speed(target)
+	if target != null and _is_upstairs():
+		var under := target.global_position.x - global_position.x
+		speed = 0.0 if absf(under) < 8.0 else signf(under) * data.move_speed * _speed() * 0.6
+		if plates.is_next_to(global_position.x, signf(under)):
+			_pace_left = PACE_TIME
+		if _pace_left > 0.0:
+			speed = -speed
+	if speed != 0.0 and plates.is_next_to(global_position.x, signf(speed)):
+		velocity.x = 0.0
+		return 0.0
+	return speed
+
+
+func _implements_kind(kind: StringName) -> bool:
+	return kind in [&"close_book", &"heave", &"grab", &"poke"]
+
+
+func _custom_move_usable(_id: StringName, kind: StringName) -> bool:
+	match kind:
+		&"close_book":
+			return in_ledger_stage() and ledger.entries > 0 and (_book_rest <= 0.0 or ledger.entries >= ledger.cap)
+		&"heave":
+			var piece := next_piece()
+			return piece != null and absf(piece.foot.x - global_position.x) <= LIFT_REACH
+		&"poke":
+			return _is_upstairs() and absf(_target().global_position.x - global_position.x) <= 14.0
+	return _distance_to_target() <= _param_of(_id, "max_distance", 70.0)
+
+
+func _param_of(id: StringName, key: String, fallback: float) -> float:
+	return float((pattern.moves[id]["params"] as Dictionary).get(key, fallback))
+
+
+func _custom_windup_enter(kind: StringName) -> void:
+	if kind == &"heave":
+		_load = next_piece()
+		_lift_hits = 0
+		if contact != null:
+			contact.active = false
+		Sfx.play(&"crate_break", -14.0)
+	elif kind == &"close_book":
+		ledger.risen = 0
+		Sfx.play(&"mat_wood", -4.0)
+
+
+func _custom_windup_tick(kind: StringName, _delta: float) -> void:
+	var t := _windup_amount()
+	match kind:
+		&"close_book":
+			_face_target()
+			var up := mini(ledger.entries, ceili(ledger.entries * minf(1.0, t / 0.8)))
+			if up > ledger.risen:
+				ledger.risen = up
+				Sfx.play(&"foley_paper", -9.0, 0.1)
+		&"heave":
+			if _load == null:
+				fsm.transition(&"idle")
+				return
+			_face_target()
+			var target := _target()
+			_throw_x = clampf(target.global_position.x if target != null else global_position.x + facing * 120.0, _tile_x("floor_left", 8), _tile_x("floor_right", 56))
+			_hold_load(t)
+
+
+## 兩隻手把家具撐在頭上；舉到頂之後重量讓它左右晃，挨一下就歪一邊。
+func _hold_load(t: float) -> void:
+	var lifted := clampf(t / 0.45, 0.0, 1.0)
+	var shake := sin(_anim_time * 22.0) * 0.02 * lifted + 0.13 * _lift_hits * facing
+	_load.lift(lifted, global_position + Vector2(-facing * 1.0, -data.body_size.y - 3.0), shake)
+
+
+func _on_load_hit(info: DamageInfo) -> void:
+	var target := _target()
+	if info.is_projectile or target == null or absf(target.global_position.x - global_position.x) > SHOVE_REACH:
+		return
+	_lift_hits += 1
+	Fx.dust(global_position, 5, 50.0)
+	Sfx.play(&"rattle", -3.0)
+	if _lift_hits >= int(_hook("lift_hits", 2)) + _wrecks():
+		fsm.transition(&"pinned")
+
+
+func _custom_act_enter(kind: StringName) -> void:
+	match kind:
+		&"close_book":
+			_page_left = 0.0
+			_book_rest = float(_hook("book_rest", 9.0))
+			Sfx.play(&"crate_break", -10.0)
+			Feel.shake_strength(2.5, 0.15)
+		&"heave":
+			if _load != null:
+				_load.throw_to(_throw_x)
+				_load = null
+			if contact != null:
+				contact.active = true
+			Sfx.play(&"melee_swing_heavy", -2.0)
+		&"poke":
+			_poked = false
+			Sfx.play(&"melee_swing_heavy", -5.0)
+		&"grab":
+			velocity.x = facing * _param("speed", 240.0) * _speed()
+			Sfx.play(&"dash", -6.0)
+
+
+func _custom_act_tick(kind: StringName, delta: float) -> void:
+	match kind:
+		&"close_book":
+			_return_pages(delta)
+		&"heave":
+			if fsm.time_in_state >= 0.35:
+				fsm.transition(&"recover")
+		&"grab":
+			_grab_tick()
+		&"poke":
+			_poke_tick()
+
+
+## 紙一波三張照數飛回來，每一波重新對準她站的地方。
+func _return_pages(delta: float) -> void:
+	velocity.x = 0.0
+	_page_left -= delta
+	if _page_left > 0.0:
+		return
+	_page_left = _param("interval", 0.32)
+	for i in mini(PAGES_PER_WAVE, ledger.risen):
+		var from := ledger.page_at(ledger.risen - 1)
+		_shoot(ledger.page, from.direction_to(_target_point()), from, 0.2)
+		ledger.risen -= 1
+		ledger.strike_off()
+	Sfx.play(&"foley_paper", -3.0, 0.1)
+	if ledger.risen <= 0:
+		ledger.clear()
+		fsm.transition(&"recover")
+
+
+## 棍子往上捅穿平台：站在正上方的人會被頂起來，讓開一步就沒事。
+func _poke_tick() -> void:
+	velocity.x = 0.0
+	if not _poked and fsm.time_in_state >= 0.08:
+		_poked = true
+		var tip := global_position + Vector2(0, -_param("height", 86.0))
+		_strike_player(tip, Vector2(_param("width", 26.0), 28.0), int(_param("damage", 1)), &"yong_baton", 90.0)
+		Fx.dust(tip + Vector2(0, 4), 4, 40.0)
+		Sfx.play(&"mat_wood", -2.0)
+	if fsm.time_in_state >= 0.3:
+		fsm.transition(&"recover")
+
+
+## 伸手揪人：抓到就往自己這邊拖，接一拳。擋不住，只能讓開。
+func _grab_tick() -> void:
+	var reach := Vector2(_param("reach", 22.0), 40.0)
+	var center := global_position + Vector2(facing * (data.body_size.x * 0.5 + reach.x * 0.5), -24.0)
+	if _strike_player(center, reach, int(_param("damage", 1)), &"yong_grab", -190.0, true) == &"hit":
+		velocity.x = 0.0
+		Sfx.play(&"brush_cloth", 0.0)
+		_move_id = &"jab"
+		_last_move = &"jab"
+		fsm.transition(&"windup")
+	elif fsm.time_in_state >= _param("active_time", 0.3) or is_on_wall():
+		fsm.transition(&"recover")
+
+
+## 撐不住了：家具壓在自己身上，過一下才推開它。能搬的都垮了，就退到終端前。
+func _pinned_enter() -> void:
+	velocity.x = 0.0
+	_telegraph_left = 0.0
+	Fx.dust(global_position, 10, 80.0)
+	Sfx.play(&"crate_break", -3.0)
+	Feel.play(&"boss_phase_shift")
+
+
+func _pinned_tick(_delta: float) -> void:
+	velocity.x = 0.0
+	if _load != null:
+		var sag := minf(1.0, fsm.time_in_state / 0.18)
+		_load.lift(1.0, global_position + Vector2(-facing * 5.0, lerpf(-data.body_size.y, -31.0, sag * sag)), (0.13 * _lift_hits + 0.02 * sin(_anim_time * 18.0)) * facing)
+	if fsm.time_in_state >= float(_hook("pinned_time", 2.2)):
+		if _load != null:
+			_load.wreck(global_position.x - facing * 34.0)
+			_load = null
+		if next_piece() != null or not finish_phase(&"table_down"):
+			fsm.transition(&"idle")
+
+
+## 垮掉幾件了。
+func _wrecks() -> int:
+	var count := 0
+	for piece in furniture:
+		count += int(piece.wrecked)
+	return count
+
+
+func _pinned_exit() -> void:
+	if _load != null:
+		_load.drop(global_position.x - facing * 34.0)
+	_load = null
+	if contact != null:
+		contact.active = true
+
+
+func _phase_burst() -> void:
+	pass
+
+
+# ---------------------------------------------------------------------------
+# 榕伯那張「清」
+# ---------------------------------------------------------------------------
+
+func can_show_slip() -> bool:
+	return stage == "fight" and _awake and not _slip_used and GameState.get_flag(StringName(str(_hook("slip_flag"))), "") == str(_hook("slip_kept", KEEP)) \
+			and fsm.current in [&"idle", &"recover", &"yanked"]
+
+
+func _on_slip_shown() -> void:
+	_slip_used = true
+	fsm.transition(&"reading")
+
+
+func _reading_enter() -> void:
+	velocity.x = 0.0
+	_telegraph_left = 0.0
+	ledger.clear()
+	plates.stop()
+	if contact != null:
+		contact.active = false
+	Story.play(StringName(str(_hook("slip_scene"))))
+
+
+func _reading_tick(_delta: float) -> void:
+	velocity.x = 0.0
+	if fsm.time_in_state < float(_hook("reading_time", 6.0)):
+		return
+	# 她沒有動手：這一段的帳他自己收掉。
+	if phase == 0:
+		_broken[&"ledger"] = true
+		_end_ledger_stage()
+	else:
+		_lose_baton()
+		finish_phase(&"table_down")
+
+
+func _reading_exit() -> void:
+	if contact != null:
+		contact.active = true
+
+
+## 他在看的時候打他：翻臉，和帳沒清一樣。
+func _refuse() -> void:
+	_owed = true
+	if phase == 0:
+		_broken[&"ledger"] = true
+		_end_ledger_stage()
+	else:
+		fsm.transition(&"idle")
 
 
 # ---------------------------------------------------------------------------
@@ -437,6 +983,13 @@ func _build_hold_points() -> void:
 	_pull.follow = self
 	_pull.completed.connect(_on_pull_completed)
 	add_child(_pull)
+	_slip = BossHoldPoint.new()
+	_slip.name = "YongPaidSlip"
+	_slip.setup(0.2, _hook_text("slip_prompt"), "prop")
+	_slip.reach = Vector2(56, 40)
+	_slip.follow = self
+	_slip.completed.connect(_on_slip_shown)
+	add_child(_slip)
 
 
 func _place_box() -> void:
@@ -461,28 +1014,70 @@ func _exit_tree() -> void:
 
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
-	if _pull != null:
-		# 儲能匣在背上偏中間：正面貼近或繞到背後都拿得到。
-		_pull.follow_offset = Vector2(-facing * 4.0, -data.body_size.y * 0.6)
-		# 開始按住就是抓住他：空檔不會在按到一半時結束（放開或受擊會中斷）。
-		if _pull.enabled and _pull.progress() > 0.0 and fsm.is_in(&"recover"):
-			fsm.time_in_state = minf(fsm.time_in_state, maxf(0.0, _recover_time - 0.2))
-		var ready := can_pull_cell()
-		if ready != _pull.enabled:
-			_pull.enabled = ready
-			# 拔匣的空檔裡他沒有攻擊性：貼著他按住互動不會被身體碰撞打斷。
-			if contact != null and stage == "subdue":
-				contact.active = not ready
+	if ledger == null or _dying or is_queued_for_deletion():
+		return
+	_tick_ledger(delta)
+	_tick_tags()
+	_pace_left = maxf(0.0, _pace_left - delta)
+	_tick_hold_points()
+	_show_progress()
+
+
+## 部位看得到、打得到的時機：帳本與背後的匣子要繞到他背後，拿棍的手要等他揮棍或棍子卡住。
+func _tick_tags() -> void:
+	var target := _target()
+	var behind := target != null and (target.global_position.x - global_position.x) * facing < 0.0
+	_mark("ledger_side", behind and in_ledger_stage())
+	_mark("swinging", _armed and in_table_stage() and (is_kind_active(&"slam") or fsm.is_in(&"yanked") and _stagger_pose == &"wedged"))
+	_mark("cell_bare", behind and stage == "keep_first")
+	_mark("cover_bare", behind and stage == "revived")
+	_mark("soft", stage == "subdue")
+
+
+func _mark(tag: String, on: bool) -> void:
+	if has_tag(tag) != on:
+		set_tag(tag, on)
+
+
+func _tick_hold_points() -> void:
+	var showing := can_show_slip()
+	if showing != _slip.enabled and not _slip.done:
+		_slip.enabled = showing
+	# 儲能匣在背上偏中間：正面貼近或繞到背後都拿得到。
+	_pull.follow_offset = Vector2(-facing * 4.0, -data.body_size.y * 0.6)
+	# 開始按住就是抓住他：空檔不會在按到一半時結束（放開或受擊會中斷）。
+	if _pull.enabled and _pull.progress() > 0.0 and fsm.is_in(&"recover"):
+		fsm.time_in_state = minf(fsm.time_in_state, maxf(0.0, _recover_time - 0.2))
+	var ready := can_pull_cell()
+	if ready != _pull.enabled:
+		_pull.enabled = ready
+		# 拔匣的空檔裡他沒有攻擊性：貼著他按住互動不會被身體碰撞打斷。
+		if contact != null and stage == "subdue":
+			contact.active = not ready
 
 
 # ---------------------------------------------------------------------------
 # 外觀
 # ---------------------------------------------------------------------------
 
-## 倒下（保留路的第一次倒下）與被制伏後跪低；專屬的倒地與跪坐姿勢由角色組交付後改用資料的 poses。
 func _rig_state(input: RigInput) -> void:
 	super._rig_state(input)
-	input.crouching = fsm.is_in(&"subdued") or fsm.is_in(&"downed")
+	input.crouching = fsm.current in [&"subdued", &"downed", &"pinned"]
+
+
+## 帳本攤在手上：結帳，或正要闔上。
+func holds_book() -> bool:
+	return fsm.is_in(&"settle") or fsm.is_in(&"windup") and _is_kind(&"close_book")
+
+
+## 兩隻手中間（拿著帳本或單子的地方）。
+func hands_at() -> Vector2:
+	var back := anchor_node(&"hand_back")
+	return _lock_point().lerp(back.global_position, 0.5) if back != null else _lock_point()
+
+
+func _cell_point() -> Vector2:
+	return global_position + Vector2(-facing * 10.0, -data.body_size.y * 0.7)
 
 
 func _lock_point() -> Vector2:
@@ -493,13 +1088,14 @@ func _lock_point() -> Vector2:
 ## 鐵棍沿前臂方向握在前手，棍頭會提示重擊蓄力。
 func _draw_overlay() -> void:
 	super._draw_overlay()
-	if _disarmed or stage == "done" or fsm.is_in(&"downed"):
+	if not _armed:
 		return
 	var hand := anchor_node(&"hand_front")
 	var forearm := anchor_node(&"arm_front_lower")
 	if hand == null or forearm == null:
 		return
-	var dir := (hand.global_position - forearm.global_position).normalized() if hand.global_position.distance_to(forearm.global_position) > 0.1 else Vector2(facing, 0)
+	var reading := holds_book() or fsm.is_in(&"reading")  # 手上拿著東西看：棍子吊在手腕上
+	var dir := Vector2(-facing * 0.25, 0.97) if reading else (hand.global_position - forearm.global_position).normalized() if hand.global_position.distance_to(forearm.global_position) > 0.1 else Vector2(facing, 0)
 	var from := to_local(hand.global_position)
 	var to := from + dir * BATON_LENGTH
 	if _baton_texture != null:
@@ -513,9 +1109,20 @@ func _draw_overlay() -> void:
 
 func _show_telegraph() -> void:
 	super._show_telegraph()
-	if _disarmed or not (fsm.is_in(&"windup") and StringName(_move().get("kind", &"")) == &"slam"):
+	if not _armed or not (fsm.is_in(&"windup") and StringName(_move().get("kind", &"")) == &"slam"):
 		return
 	var hand := anchor_node(&"hand_front")
 	var forearm := anchor_node(&"arm_front_lower")
 	if hand != null and forearm != null:
 		telegraph_fx().glint(hand.global_position + forearm.global_position.direction_to(hand.global_position) * BATON_LENGTH, _windup_amount())
+
+
+## 撲過來抓人的範圍、家具會砸到哪裡：地上先震起塵土。
+func _show_windup(t: float) -> void:
+	super._show_windup(t)
+	if _is_kind(&"grab"):
+		var far := data.body_size.x * 0.5 + _param("reach", 22.0) + _param("speed", 240.0) * _param("active_time", 0.3)
+		telegraph_fx().ground(global_position + Vector2(facing * 10.0, 0), global_position + Vector2(facing * far, 0), 0.3 + 0.7 * t, Palette.DANGER)
+	elif _load != null:
+		var half := _load.size().x * 0.4
+		telegraph_fx().ground(Vector2(_throw_x - half, global_position.y), Vector2(_throw_x + half, global_position.y), 0.2 + 0.8 * t, Palette.WARNING)

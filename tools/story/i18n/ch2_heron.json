@@ -1819,14 +1819,6 @@
   "ja": "パパが、椅子から離れちゃだめって。",
   "en": "Daddy said don't leave the chair."
  },
- "等他沒電，妳先打他棍子上的鎖扣，再把儲能匣拔掉。他還是會還手，妳要小心。": {
-  "ja": "電気が落ちたら棍の留め金を壊して、蓄電池を引っこ抜くんだ。反撃してくるから、避けて。",
-  "en": "When the power's out, hit the latch on his baton, then pull the power cell. He'll hit back, so dodge."
- },
- "快去踩會發光的墊子，標記就會不見！": {
-  "ja": "光ってる床を踏んで！",
-  "en": "Step on the lit pad!"
- },
  "小心，他還有一棍！": {
   "ja": "もう一発来るよ！",
   "en": "He's got one more swing!"
@@ -1838,10 +1830,6 @@
  "蓋子打開了，妳快趁現在拔！": {
   "ja": "蓋が開いた、今のうちに抜いて！",
   "en": "The lid popped open! Pull it now!"
- },
- "看到他舉起棍子，妳就趕快躲。踩地上會發光的墊子可以消掉標記，打開隔離箱可以讓椅子停下來。": {
-  "ja": "棍を振り上げたら避けて。光ってる床で印が消える。隔離箱を外せば椅子が止まるよ。",
-  "en": "Dodge when he raises the baton. The lit pads clear the mark, and the isolation box shuts the chair off."
  },
  "妳把線拆掉了。……沒有那條線，下次就沒有人叫我回來了。": {
   "ja": "線を外したのか。……あれがなきゃ、次は誰もおれを呼び戻してくれねえ。",
@@ -2382,5 +2370,109 @@
  "門口的人比我想的少，他們應該不知道我是走貨道過來的。": {
   "ja": "入口の人数、思ったより少ない。荷物用の通路から来たの、気づかれてないみたい。",
   "en": "Fewer people at the door than I expected. They must not know I came through the lane."
+ },
+ "錶盒底下墊著一張紙。": {
+  "ja": "時計の箱の底に、紙が敷いてある。",
+  "en": "There's a piece of paper under the watch."
+ },
+ "這張不是我們家的當票喔。": {
+  "ja": "うちの質札じゃないな。",
+  "en": "That's not one of our tickets."
+ },
+ "借三百，三年前的十月還清。最下面用粗筆寫了一個「清」，旁邊簽著「勇」。": {
+  "ja": "三百の借り、三年前の十月に完済。一番下に太い字で「済」、その横に「勇」と署名がある。",
+  "en": "A loan of 300, paid off in October three years ago. At the bottom, in thick pen: \"PAID,\" signed \"Yong.\""
+ },
+ "這個「勇」是誰？": {
+  "ja": "この「勇」って誰？",
+  "en": "Who's Yong?"
+ },
+ "收帳的阿勇啊。妳看，他寫到紙都破了。": {
+  "ja": "取り立て屋の勇だ。見ろ、力を入れすぎて紙が破れとる。",
+  "en": "Yong, the debt collector. Look, he pressed so hard he tore the paper."
+ },
+ "現在大家都用蓋章的，好久沒看到用寫的了喔。": {
+  "ja": "今はみんな判子だ。手書きなんぞ久しぶりに見たぞ。",
+  "en": "It's all stamps now. Been a long time since I saw one written by hand."
+ },
+ "我先帶著。": {
+  "ja": "とりあえず持っとく。",
+  "en": "I'll hold on to it for now."
+ },
+ "那個摺痕快斷掉了，妳不要塞口袋喔。": {
+  "ja": "折り目が切れかけとる。ポケットに突っ込むなよ。",
+  "en": "That fold's about to give. Don't go stuffing it in your pocket."
+ },
+ "……這張是我寫的。": {
+  "ja": "……これ、俺が書いたやつだ。",
+  "en": "...I wrote this."
+ },
+ "榕伯一直壓在手錶下面。": {
+  "ja": "榕じいが、ずっと時計の下に敷いてた。",
+  "en": "Old Banyan kept it under his watch."
+ },
+ "他那扇門還會卡嗎？": {
+  "ja": "あの戸、まだ引っかかるのか？",
+  "en": "That door of his still stick?"
+ },
+ "你走路看一下啦，剛剛差點撞到勇哥。": {
+  "ja": "前見て歩けよ。さっき勇さんにぶつかりかけたぞ。",
+  "en": "Watch where you're walking. You almost bumped into Yong just now."
+ },
+ "我上次真的撞到他，他馬上翻開本子寫下來欸。": {
+  "ja": "この前ほんとにぶつかったらさ、すぐ帳面開いて書いてたよ。",
+  "en": "I did bump into him once. He opened his book and wrote it down on the spot."
+ },
+ "撞一下也要寫？寫了要幹嘛？": {
+  "ja": "ぶつかっただけで？　書いてどうすんだよ。",
+  "en": "For a bump? What's he going to do with that?"
+ },
+ "月底他走過來撞了我一下，再把那一行劃掉。": {
+  "ja": "月末に向こうから来て、どんとぶつかって、その行を線で消してった。",
+  "en": "End of the month he walked over, bumped me back, and crossed the line out."
+ },
+ "勇哥又站在那塊亮燈的鐵板上算帳了，叫他吃飯都不理我。": {
+  "ja": "勇さん、また光る鉄板の上で勘定してる。飯だって呼んでも返事もしない。",
+  "en": "Yong's on that lit-up plate doing sums again. Called him for dinner, he didn't look up."
+ },
+ "他算到一半你不要叫他啦，上次他整本從頭再算一次。": {
+  "ja": "途中で声かけんなって。この前なんか、一冊まるごと最初からやり直したんだぞ。",
+  "en": "Don't call him halfway through. Last time he started the whole book over."
+ },
+ "那我先幫他把便當蓋起來好了。": {
+  "ja": "じゃあ弁当、蓋しといてやるか。",
+  "en": "I'll put the lid back on his lunch, then."
+ },
+ "桌面上有一道很深的溝，裡面卡著半截斷掉的鐵棍。": {
+  "ja": "机の天板に深い溝があり、折れた鉄の棒が半分はまったままになっている。",
+  "en": "There's a deep gouge in the desktop, with half of a broken iron rod still stuck in it."
+ },
+ "拔不出來。……這是用多大的力氣打的啊。": {
+  "ja": "抜けない。……どんな力で叩いたんだ、これ。",
+  "en": "It won't come out. ...How hard did they hit this thing?"
+ },
+ "阿勇那個人喔，誰欠他、他欠誰，每一筆都記得清清楚楚。": {
+  "ja": "勇って男はな、誰に貸した、誰に借りた、一つ残らず覚えとる。",
+  "en": "That Yong. Who owes him, who he owes, he remembers every bit of it."
+ },
+ "我幫他付過一碗麵，他隔天就拿錢來還，連加蛋的錢都沒少喔。": {
+  "ja": "昔、麺を一杯おごってやったら、次の日に金を返しに来た。卵の分まできっちりな。",
+  "en": "I bought him a bowl of noodles once. He paid me back the next day, right down to the extra egg."
+ },
+ "他那套裝甲全靠背後那顆儲能匣在撐。妳靠過去的時候小心一點，他還是會還手。": {
+  "ja": "あの装甲、背中の蓄電池ひとつで動いてるんだ。近づくときは気をつけて、まだ殴り返してくるから。",
+  "en": "That armor's running on the one power cell on his back. Be careful going in close. He'll still hit back."
+ },
+ "寫著「清」的單子": {
+  "ja": "「済」と書かれた紙",
+  "en": "Slip Marked \"Paid\""
+ },
+ "壓在榕伯錶盒底下的單子，紙邊都磨毛了。": {
+  "ja": "榕じいの時計の下に敷いてあった紙。縁がすり切れている。",
+  "en": "It was under Old Banyan's watch. The edges are worn soft."
+ },
+ "榕借了三百塊，十月十四日已經全部還完。最下面用粗筆寫了一個「清」，旁邊簽著「勇」。": {
+  "ja": "榕が三百借りて、十月十四日に全部返し終えている。一番下に太い字で「済」、その横に「勇」と署名がある。",
+  "en": "Banyan borrowed 300 and had paid all of it back by October 14. At the bottom, in thick pen: \"PAID,\" signed \"Yong.\""
  }
 }

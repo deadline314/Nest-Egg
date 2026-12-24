@@ -1158,6 +1158,13 @@
   "kind": "moves",
   "why": "阿勇算帳"
  },
+ "yong_hideout__notched_desk": {
+  "m": 1.2,
+  "kind": "reacts",
+  "why": "阿勇砸壞了搬出來",
+  "who": "阿勇",
+  "use": "現在給門口的人放便當"
+ },
  "yong_hideout__ledger_wall": {
   "m": 2.02,
   "kind": "still",

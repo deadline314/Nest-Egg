@@ -34,7 +34,7 @@ def main():
     (output / ".gitignore").write_text("*\n")
     names = ["game/main.gd", "game/channel_completion.gd", "game/level/level.gd",
              "game/enemies/enemy.gd", "game/enemies/boss/pattern_boss.gd",
-             "game/enemies/yong_boss.gd", "game/enemies/boss/boss_hold_point.gd",
+             "game/enemies/yong_boss.gd", "game/enemies/boss/yong_ledger.gd", "game/enemies/boss/yong_plates.gd", "game/enemies/boss/yong_furniture.gd", "game/enemies/boss/boss_hold_point.gd",
              "core/run_flag_commit.gd", "core/run_snapshot.gd", "core/run_save_store.gd",
              "core/run_save_codec.gd", "core/story_install_bundle.gd",
              "autoload/game_state.gd", "autoload/story.gd", "autoload/gameplay_lock.gd",

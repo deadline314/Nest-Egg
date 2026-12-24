@@ -129,7 +129,7 @@ def tres() -> str:
         "requires_flag": '&"ch2_morning_settled"',
         "unless_flag": '&"ch2_gate_checked"',
         "intro_scene": '&"ch2_t_counter_handoff"',
-        "after_scenes": 'Array[StringName]([&"ch2_t_counter_camera"])',
+        "after_scenes": 'Array[StringName]([&"ch2_t_counter_camera", &"ch2_t_slip_found"])',
         "reach": "Vector2(22, 48)",
         "prompt_height": "46.0",
     }

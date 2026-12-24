@@ -25,6 +25,7 @@ LIST = {
     "dock_warehouse__guard_table": ("守衛的摺疊桌", 25.5, "pillow", 'wall_shadow = true\nimpacts = PackedStringArray("metal")\n'),
     "dock_warehouse__guard_chair": ("守衛的摺疊椅", 29.0, "pillow", 'wall_shadow = true\nnudge = 1.2\nimpacts = PackedStringArray("metal")\n'),
     "dock_warehouse__dog_power_box": ("狗屋的配電箱", 40.0, "pillow", 'wall_shadow = true\nimpacts = PackedStringArray("power", "metal")\n'),
+    "yong_hideout__notched_desk": ("砸出溝的大桌", 36.0, "pillow", 'light_energy = 0.6\nlight_radius = 50.0\nlight_color = Color(1.0, 0.8, 0.4, 1)\nflicker = 0.05\nlight_offset = Vector2(16.9, 10.8)\nwall_shadow = true\nimpacts = PackedStringArray("wood")\n'),   # 帳房大桌改畫：桌緣的溝裡卡著半截鐵棍（NE-607）
     "common__splinter_pile": ("碎木板", 6.0, "pillow", ""),
     "common__glass_pile": ("碎玻璃", 2.4, "pillow", ""),
     "common__crushed_boxes": ("壓扁的紙箱", 11.5, "pillow", ""),

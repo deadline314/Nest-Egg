@@ -152,6 +152,18 @@
    "body": "Batch M17: outstanding 100. Collection book added 20. For the fee basis, see the mezzanine clinic's Report 17."
   }
  },
+ "ch2_paid_slip": {
+  "ja": {
+   "display_name": "「済」と書かれた紙",
+   "description": "榕じいの時計の下に敷いてあった紙。縁がすり切れている。",
+   "body": "榕が三百借りて、十月十四日に全部返し終えている。一番下に太い字で「済」、その横に「勇」と署名がある。"
+  },
+  "en": {
+   "display_name": "Slip Marked \"Paid\"",
+   "description": "It was under Old Banyan's watch. The edges are worn soft.",
+   "body": "Banyan borrowed 300 and had paid all of it back by October 14. At the bottom, in thick pen: \"PAID,\" signed \"Yong.\""
+  }
+ },
  "ch2_radio_clip": {
   "ja": {
    "display_name": "謎の放送の断片",

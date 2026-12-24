@@ -230,9 +230,9 @@ func _test_boss_display_language() -> void:
 			and BossPattern.phase_message_for(janus.phases[1], "ja").contains("巻き戻"),
 			"the gatekeeper's second stage names its new rewind scan in the active language")
 	var yong := BossPattern.load_for(&"yong")
-	check(BossPattern.phase_message_for(yong.phase_list("subdue")[0], "en").contains("latch")
-			and BossPattern.phase_message_for(yong.phase_list("disarmed")[0], "ja").contains("棍が落ちた"),
-			"both of Yong's subdue stages say what just happened")
+	check(BossPattern.phase_message_for(yong.phase_list("subdue")[0], "en").is_empty()
+			and BossPattern.phase_message_for(yong.phase_list("revived")[0], "ja").contains("立ち上がった"),
+			"Yong's stages say what just happened and never what to do")
 	check(BossPattern.phase_message_for(watchdog.phases[0], "en").is_empty()
 			and BossPattern.phase_message_for(watchdog.phases[1], "zh") == watchdog.phases[1]["enter_toast"],
 			"quiet phases stay quiet and Traditional Chinese keeps the authored warning")

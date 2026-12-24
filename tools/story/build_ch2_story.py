@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT / "tools/story"))
 
 import ch2_source  # noqa: E402
 import ch2_stages  # noqa: E402
+import ch2_yong_hints  # noqa: E402
 import towel_staging  # noqa: E402
 from ch1_runtime_backend import DEATH_SEQUENCES  # noqa: E402
 from chapter_compiler import ChapterSpec, CompileError, write_chapter, write_documents, write_transactions  # noqa: E402
@@ -31,9 +32,10 @@ def spec() -> ChapterSpec:
     return ChapterSpec(
         chapter=dict(ch2_source.CHAPTER), source=source, prefix="ch2", dispatch=ch2_source.DISPATCH,
         quest_locations=ch2_source.QUEST_LOCATIONS,
-        important_radio={"ch2_b_booth_b3", "ch2_s12_defeat_hint"},
+        important_radio={"ch2_b_booth_b3", ch2_yong_hints.THIRD_LOSS},
         dismissible_radio={"ch2_t_s08_screen"},
         flag_defaults=source.flag_defaults,
+        respawn_scenes=ch2_yong_hints.RESPAWN, cause_counters={ch2_yong_hints.CAUSE: ch2_yong_hints.LOSSES},
         completion_policies={
             "ch2_t_s05_gate": "main_terminal_results_v1",
             "ch2_t_s07_resume_soup": "main_terminal_results_v1",

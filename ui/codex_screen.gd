@@ -264,7 +264,7 @@ func _make_card(card: Dictionary) -> UiCard:
 		node.modulate = Color(1, 1, 1, 0.55)
 	node.focus_entered.connect(_show_detail.bind(card))
 	node.mouse_entered.connect(_show_detail.bind(card))
-	node.tooltip_text = str(card.get("hint", "")) if unlocked else _unlock_hint()
+	node.tooltip_text = (str(card.get("hint", "")) if not str(card.get("hint", "")).is_empty() else str(card.get("text", ""))) if unlocked else _unlock_hint()
 	return node
 
 

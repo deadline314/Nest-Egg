@@ -219,6 +219,20 @@
    "portrait": "res://art/portraits/ch2_hawker.png",
    "name_ja": "遠くの屋台の店主",
    "name_en": "Distant vendor"
+  },
+  "ledger_guard": {
+   "name": "帳房門口的人",
+   "name_en": "Ledger Room Guard",
+   "name_ja": "帳場の見張り",
+   "color": "#c0a080",
+   "portrait": "res://art/portraits/ch2_patroller.png"
+  },
+  "ledger_guard_b": {
+   "name": "帳房門口的年輕人",
+   "name_en": "Young Ledger Room Guard",
+   "name_ja": "帳場の若い見張り",
+   "color": "#9fb0c8",
+   "portrait": "res://art/portraits/resident.png"
   }
  },
  "flag_defaults": {
@@ -240,6 +254,8 @@
   "ch2_round_banyan": false,
   "ch2_round_hawker": false,
   "ch2_round_done": false,
+  "ch2_slip_choice": "unset",
+  "ch2_yong_losses": 0,
   "appraisal_watch": "unset",
   "appraisal_camera": "unset",
   "appraisal_ring": "unset",
@@ -1616,6 +1632,91 @@
     "flag": "appraisal_camera",
     "equals": "taken"
    }
+  },
+  "ch2_t_slip_found": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "錶盒底下墊著一張紙。",
+     "ja": "時計の箱の底に、紙が敷いてある。",
+     "en": "There's a piece of paper under the watch."
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "這張不是我們家的當票喔。",
+     "ja": "うちの質札じゃないな。",
+     "en": "That's not one of our tickets."
+    },
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "借三百，三年前的十月還清。最下面用粗筆寫了一個「清」，旁邊簽著「勇」。",
+     "ja": "三百の借り、三年前の十月に完済。一番下に太い字で「済」、その横に「勇」と署名がある。",
+     "en": "A loan of 300, paid off in October three years ago. At the bottom, in thick pen: \"PAID,\" signed \"Yong.\""
+    },
+    {
+     "do": "wait",
+     "time": 0.35
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "這個「勇」是誰？",
+     "ja": "この「勇」って誰？",
+     "en": "Who's Yong?"
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "收帳的阿勇啊。妳看，他寫到紙都破了。",
+     "ja": "取り立て屋の勇だ。見ろ、力を入れすぎて紙が破れとる。",
+     "en": "Yong, the debt collector. Look, he pressed so hard he tore the paper."
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "現在大家都用蓋章的，好久沒看到用寫的了喔。",
+     "ja": "今はみんな判子だ。手書きなんぞ久しぶりに見たぞ。",
+     "en": "It's all stamps now. Been a long time since I saw one written by hand."
+    },
+    {
+     "do": "wait",
+     "time": 0.35
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "我先帶著。",
+     "ja": "とりあえず持っとく。",
+     "en": "I'll hold on to it for now."
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "那個摺痕快斷掉了，妳不要塞口袋喔。",
+     "ja": "折り目が切れかけとる。ポケットに突っ込むなよ。",
+     "en": "That fold's about to give. Don't go stuffing it in your pocket."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "flag": "ch2_slip_choice",
+    "equals": "unset"
+   },
+   "results": [
+    {
+     "kind": "item_acquire",
+     "id": "ch2_paid_slip"
+    },
+    {
+     "kind": "flag",
+     "id": "ch2_slip_choice",
+     "value": "keep"
+    }
+   ]
   },
   "ch2_t_s02_intro": {
    "mode": "animated",
@@ -8563,6 +8664,131 @@
     }
    ]
   },
+  "ch2_b_yong_guards_debt": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "ledger_guard",
+     "text": "你走路看一下啦，剛剛差點撞到勇哥。",
+     "ja": "前見て歩けよ。さっき勇さんにぶつかりかけたぞ。",
+     "en": "Watch where you're walking. You almost bumped into Yong just now."
+    },
+    {
+     "speaker": "ledger_guard_b",
+     "text": "我上次真的撞到他，他馬上翻開本子寫下來欸。",
+     "ja": "この前ほんとにぶつかったらさ、すぐ帳面開いて書いてたよ。",
+     "en": "I did bump into him once. He opened his book and wrote it down on the spot."
+    },
+    {
+     "speaker": "ledger_guard",
+     "text": "撞一下也要寫？寫了要幹嘛？",
+     "ja": "ぶつかっただけで？　書いてどうすんだよ。",
+     "en": "For a bump? What's he going to do with that?"
+    },
+    {
+     "speaker": "ledger_guard_b",
+     "text": "月底他走過來撞了我一下，再把那一行劃掉。",
+     "ja": "月末に向こうから来て、どんとぶつかって、その行を線で消してった。",
+     "en": "End of the month he walked over, bumped me back, and crossed the line out."
+    }
+   ],
+   "when": {
+    "not": {
+     "flag": "ch2_yong_subdued",
+     "equals": true
+    }
+   }
+  },
+  "ch2_b_yong_guards_plate": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "ledger_guard",
+     "text": "勇哥又站在那塊亮燈的鐵板上算帳了，叫他吃飯都不理我。",
+     "ja": "勇さん、また光る鉄板の上で勘定してる。飯だって呼んでも返事もしない。",
+     "en": "Yong's on that lit-up plate doing sums again. Called him for dinner, he didn't look up."
+    },
+    {
+     "speaker": "ledger_guard_b",
+     "text": "他算到一半你不要叫他啦，上次他整本從頭再算一次。",
+     "ja": "途中で声かけんなって。この前なんか、一冊まるごと最初からやり直したんだぞ。",
+     "en": "Don't call him halfway through. Last time he started the whole book over."
+    },
+    {
+     "speaker": "ledger_guard",
+     "text": "那我先幫他把便當蓋起來好了。",
+     "ja": "じゃあ弁当、蓋しといてやるか。",
+     "en": "I'll put the lid back on his lunch, then."
+    }
+   ],
+   "when": {
+    "not": {
+     "flag": "ch2_yong_subdued",
+     "equals": true
+    }
+   }
+  },
+  "ch2_t_yong_notched_desk": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "桌面上有一道很深的溝，裡面卡著半截斷掉的鐵棍。",
+     "ja": "机の天板に深い溝があり、折れた鉄の棒が半分はまったままになっている。",
+     "en": "There's a deep gouge in the desktop, with half of a broken iron rod still stuck in it."
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "拔不出來。……這是用多大的力氣打的啊。",
+     "ja": "抜けない。……どんな力で叩いたんだ、これ。",
+     "en": "It won't come out. ...How hard did they hit this thing?"
+    }
+   ],
+   "overlay": true
+  },
+  "ch2_s12_defeat_hint": {
+   "mode": "radio",
+   "lines": [
+    {
+     "speaker": "old_k",
+     "text": "阿勇那個人喔，誰欠他、他欠誰，每一筆都記得清清楚楚。",
+     "ja": "勇って男はな、誰に貸した、誰に借りた、一つ残らず覚えとる。",
+     "en": "That Yong. Who owes him, who he owes, he remembers every bit of it."
+    },
+    {
+     "speaker": "old_k",
+     "text": "我幫他付過一碗麵，他隔天就拿錢來還，連加蛋的錢都沒少喔。",
+     "ja": "昔、麺を一杯おごってやったら、次の日に金を返しに来た。卵の分まできっちりな。",
+     "en": "I bought him a bowl of noodles once. He paid me back the next day, right down to the extra egg."
+    }
+   ],
+   "freeze": true
+  },
+  "ch2_b_slip_yong_kept": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "yong",
+     "text": "……這張是我寫的。",
+     "ja": "……これ、俺が書いたやつだ。",
+     "en": "...I wrote this."
+    },
+    {
+     "speaker": "rin",
+     "text": "榕伯一直壓在手錶下面。",
+     "ja": "榕じいが、ずっと時計の下に敷いてた。",
+     "en": "Old Banyan kept it under his watch."
+    },
+    {
+     "speaker": "yong",
+     "text": "他那扇門還會卡嗎？",
+     "ja": "あの戸、まだ引っかかるのか？",
+     "en": "That door of his still stick?"
+    }
+   ]
+  },
   "ch2_t_s12_choice": {
    "mode": "animated",
    "steps": [
@@ -8576,9 +8802,9 @@
     {
      "do": "say",
      "speaker": "lamp",
-     "text": "等他沒電，妳先打他棍子上的鎖扣，再把儲能匣拔掉。他還是會還手，妳要小心。",
-     "ja": "電気が落ちたら棍の留め金を壊して、蓄電池を引っこ抜くんだ。反撃してくるから、避けて。",
-     "en": "When the power's out, hit the latch on his baton, then pull the power cell. He'll hit back, so dodge."
+     "text": "他那套裝甲全靠背後那顆儲能匣在撐。妳靠過去的時候小心一點，他還是會還手。",
+     "ja": "あの装甲、背中の蓄電池ひとつで動いてるんだ。近づくときは気をつけて、まだ殴り返してくるから。",
+     "en": "That armor's running on the one power cell on his back. Be careful going in close. He'll still hit back."
     },
     {
      "do": "say",
@@ -8649,17 +8875,6 @@
      "equals": true
     }
    }
-  },
-  "ch2_s12_bark_mark": {
-   "mode": "radio",
-   "lines": [
-    {
-     "speaker": "lamp",
-     "text": "快去踩會發光的墊子，標記就會不見！",
-     "ja": "光ってる床を踏んで！",
-     "en": "Step on the lit pad!"
-    }
-   ]
   },
   "ch2_s12_bark_egret": {
    "mode": "radio",
@@ -8747,18 +8962,6 @@
      "value": true
     }
    ]
-  },
-  "ch2_s12_defeat_hint": {
-   "mode": "radio",
-   "lines": [
-    {
-     "speaker": "lamp",
-     "text": "看到他舉起棍子，妳就趕快躲。踩地上會發光的墊子可以消掉標記，打開隔離箱可以讓椅子停下來。",
-     "ja": "棍を振り上げたら避けて。光ってる床で印が消える。隔離箱を外せば椅子が止まるよ。",
-     "en": "Dodge when he raises the baton. The lit pads clear the mark, and the isolation box shuts the chair off."
-    }
-   ],
-   "freeze": true
   },
   "ch2_t_s13_locked": {
    "mode": "animated",
@@ -17697,6 +17900,15 @@
     }
    ]
   },
+  "ch2_dispatch_notched_desk": {
+   "mode": "dispatch",
+   "routes": [
+    {
+     "when": {},
+     "target": "ch2_t_yong_notched_desk"
+    }
+   ]
+  },
   "ch2_dispatch_back_s02_power": {
    "mode": "dispatch",
    "routes": [
@@ -17958,5 +18170,21 @@
     }
    ]
   }
- ]
+ ],
+ "respawn_scenes": [
+  {
+   "scene": "ch2_s12_defeat_hint",
+   "min_deaths": 3,
+   "counter": "ch2_yong_losses",
+   "when": {
+    "not": {
+     "flag": "ch2_yong_subdued",
+     "equals": true
+    }
+   }
+  }
+ ],
+ "cause_counters": {
+  "yong_": "ch2_yong_losses"
+ }
 }

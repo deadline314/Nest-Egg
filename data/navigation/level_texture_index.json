@@ -1766,9 +1766,12 @@
 		},
 		"res://data/levels/ch2_ledger_front.tres": {
 			"layout": "res://data/levels/ch2_ledger_front_map.json",
-			"level_sha256": "467c41321ed0a3b42376d3b1bd4972d9de3fb856b4e882f48ee08ad8692eb0ea",
-			"layout_sha256": "ad7bbf6d77037fe3d7b6685365e120c34b8fb1a4b2cb793696871d4ec6f17e58",
+			"level_sha256": "95111f72823f0c33e2ded5cd4f252c10f48fdef2eee9ac83508fb664c592c04e",
+			"layout_sha256": "bb667ae5a9b036590fdef9b5646a1a0848403894cfa3e446864ac14c95f8885c",
 			"paths": {
+				"res://art/environment/scene_props/yong_hideout/yong_hideout__notched_desk.png": true,
+				"res://art/environment/scene_props/yong_hideout/yong_hideout__notched_desk_n.png": false,
+				"res://art/environment/scene_props/yong_hideout/yong_hideout__notched_desk_glow.png": false,
 				"res://art/environment/scene_props/yong_hideout/yong_hideout__isolation_diagram.png": true,
 				"res://art/environment/scene_props/yong_hideout/yong_hideout__isolation_diagram_n.png": false,
 				"res://art/environment/scene_props/yong_hideout/yong_hideout__isolation_diagram_glow.png": false,
@@ -1843,7 +1846,7 @@
 		"res://data/levels/ch2_ledger_office.tres": {
 			"layout": "res://data/levels/ch2_ledger_office_map.json",
 			"level_sha256": "3b95f81a76dbd79aeeddae574d4eec6633a9c768cec6e2fcc9c1ac9ca9a9f473",
-			"layout_sha256": "165579090858ac2c807c833e4044aa3599e397c1cea34aa943fa438f97861888",
+			"layout_sha256": "3cea13dbe089e8230353275dc2b2085e352b37160939be546b7212159206284e",
 			"paths": {
 				"res://art/environment/scene_props/yong_hideout/yong_hideout__xiaowei_bed.png": true,
 				"res://art/environment/scene_props/yong_hideout/yong_hideout__xiaowei_bed_n.png": false,

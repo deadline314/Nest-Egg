@@ -93,7 +93,6 @@ const SCENARIOS := {
 	"watchdog_motion": "res://tools/scenarios/watchdog_motion_scenario.gd",
 	"watchdog_spoken": "res://tools/scenarios/watchdog_spoken_scenario.gd",
 	"watchdog_head_aim": "res://tools/scenarios/watchdog_head_aim_scenario.gd",
-	"yong_moves": "res://tools/scenarios/yong_moves_scenario.gd",
 	"yong_fight": "res://tools/scenarios/yong_fight_scenario.gd",
 	"thorn_fight": "res://tools/scenarios/thorn_fight_scenario.gd",
 	"thorn_loop": "res://tools/scenarios/thorn_loop_scenario.gd",

@@ -8787,6 +8787,21 @@
       1.0
     ]
   },
+  "yong_hideout__notched_desk": {
+    "spans": [
+      [
+        0.00739,
+        0.9963
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
   "yong_hideout__banker_desk": {
     "spans": [
       [

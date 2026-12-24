@@ -297,7 +297,7 @@
 | `art/environment/scene_props/tianqiong_corridor/tianqiong_corridor__portrait_frame.png` | 沈望 創辦人 | ch3_office_hall 第 21 欄 |
 | `art/environment/scene_props/tower_floors/tower_floors__anchor_terminal_chair.png` | 0 |  |
 | `art/environment/scene_props/tower_garden/tower_garden__notebook_lectern.png` | 她喜歡茉莉。不要問她昨天的事；早上先開窗。 |  |
-| `art/environment/scene_props/yong_hideout/yong_hideout__teller_cage.png` | 還款 | ch2_ledger_office 第 46 欄 |
+| `art/environment/scene_props/yong_hideout/yong_hideout__teller_cage.png` | 還款 | ch2_ledger_office 第 31 欄 |
 | `art/environment/scene_props/yong_hideout/yong_hideout__toy_corner.png` | 積木 P、N、Y（另一塊只露出一個弧形） | ch2_ledger_office 第 60 欄 |
 | `art/environment/scenes/ch3_ye_hand_written.webp` | 他叫阿翰。你愛他。 | 過場舞台 ch3_ye_hand_detail |
 | `art/environment/stages/ch3_ye_handwriting.png` | 他叫阿翰。你愛他。 |  |

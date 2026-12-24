@@ -97,7 +97,7 @@ S21 在收本中途離開時回到凜，只保留三位客人各自的報酬。�
 - 劇本：`tools/story/ch2_source.py`（作者來源）→ `tools/story/chapter_compiler.py`（共用轉譯）→ `data/story/ch2_heron.json`；`python3 tools/story/build_ch2_story.py` 同時寫出劇情文件與交易資源。
 - 劇情系統的兩個補充：接續（then）可以接到分派，依當下進度挑段落；選錯再選一次經由只有一條路線的分派回到剛才的選擇。
 - 章節銜接：第一章天亮的當舖播完章末卡後接 `ch2_pawnshop`；屋頂的章末對話寫入 `ch2_heron_closed` 時播第二章章末卡並結算（`LevelData.complete_on_flag`）。
-- 阿勇戰的接點（NE-265）：血量到門檻時播 `ch2_t_s12_choice`（寫 `yong_link_choice`）；保留路的復原與暫停閂各是 `ch2_t_s12_keep_revival`、`ch2_t_s12_keep_pause`；斷連成功由隔離箱寫 `yong_link_isolated`、`yong_link_revoked`；制伏完成時啟動機關頻道 `ch2_yong_down`，帳房關卡的 `channel_done_flags` 會寫 `ch2_yong_subdued`（頭目戰不用自己寫旗標），之後帳櫃播 S13（含 120 報酬，只發一次）。戰鬥提示 `ch2_s12_bark_mark`、`ch2_s12_bark_egret`，敗北提示 `ch2_s12_defeat_hint`。
+- 阿勇戰的接點（NE-265、NE-607）：第二段由玩家結束以後播 `ch2_t_s12_choice`（寫 `yong_link_choice`）；保留路的復原與暫停閂各是 `ch2_t_s12_keep_revival`、`ch2_t_s12_keep_pause`；斷連成功由隔離箱寫 `yong_link_isolated`、`yong_link_revoked`；制伏完成時啟動機關頻道 `ch2_yong_down`，帳房關卡的 `channel_done_flags` 會寫 `ch2_yong_subdued`（頭目戰不用自己寫旗標），之後帳櫃播 S13（含 120 報酬，只發一次）。戰鬥中只有鷺的 `ch2_s12_bark_egret`；連輸三次以後老K說一次 `ch2_s12_defeat_hint`；帶著榕伯那張單子給他看時播 `ch2_b_slip_yong_kept`。開打前的東西（前室聊天的兩個人、砸出溝的桌子、錶盒底下的單子）在 `tools/story/ch2_yong_hints.py`。
 - 驗證：`tools/ch2_flow_probe.tscn`（`--route=cut|keep --supper=stay|leave --pay`）從第一章結束推到第二章章末；`Chapter2StorySuite` 檢查出入口、入口、任務標記、劇情關卡與章節銜接。
 
 ## 2026-10-30：原電池動作的持久結果
@@ -207,7 +207,7 @@ S11 帳房對質的第一段沿用辦公桌舞台。凜把合約、已付收據�
 
 ### 帳房頭目戰的操作提示
 
-斷連後的隔離箱指引、箱體與拔匣旁的說明和制伏進度用中、日、英三語。指引和世界提示共用目前的互動鍵，改鍵或切換手把會更新同一條提示。受擊中斷的提示放在同次受擊的其他通知之後，避免被利息說明蓋掉。原本的結帳地墊無線電仍會播放。舊資料缺譯仍保留原文和操作鍵。
+斷連後的隔離箱指引、箱體與拔匣旁的說明和制伏進度用中、日、英三語。指引和世界提示共用目前的互動鍵，改鍵或切換手把會更新同一條提示。受擊中斷的提示放在同次受擊的其他通知之後，避免被利息說明蓋掉。舊資料缺譯仍保留原文和操作鍵。
 
 ### 代收處的收據
 

@@ -25,6 +25,7 @@ TRANSLATIONS = {
     "看掛勾上的舊圍巾": ("Inspect the scarf on the hook", "掛けたマフラーを調べる"),
     "打開內廊的門": ("Unlock the passage door", "内廊下の扉を解錠する"),
     "停在光裡": ("Stand in the light", "光の中で立ち止まる"),
+    "看桌上那道溝": ("Look at the gouge in the desk", "机の溝を見る"),
     "拿查核證給巡帳員看": ("Show the inspection pass", "査察証を見せる"),
     "到租攤窗口查合約": ("Check the contract at the stall rental window", "露店の貸出窓口で契約を調べる"),
     "拿異議的收件回執": ("Take the objection receipt", "異議申立ての受領証を取る"),

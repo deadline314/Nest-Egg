@@ -1,8 +1,8 @@
 class_name Chapter2EnemiesSuite
 extends EnemySuiteBase
 ## 第二章（鷺）的戰鬥（NE-265、NE-266）：頭目阿勇與兩種市集新敵人（押運手、票據投手）。
-## 阿勇：鐵棍蓄力重擊（預兆約 0.8 秒、撲空有反擊空檔）、慢速紙頁扇形、利息標記與結帳地墊、增援上限、
-## 血量 25% 的安全暫停與兩條路（斷連：隔離箱 → 制伏；保留：真正倒下並復原一次 → 暫停閂 → 制伏）、死亡重試從正確的階段開始。
+## 阿勇（NE-607）：打中幾下帳本就記幾筆、闔上照數還；結帳台把帳當場結清；棍子會被頂飛或卡進桌子，之後改舉家具；
+## 那張「清」只給看一次；兩條路（斷連：隔離箱；保留：倒下並復原一次、開匣蓋）與死亡重試。每一段都不看體力。
 ## 也驗證第二章遭遇的配置；共用框架新增欄位的讀取與防呆在 Chapter1EnemiesSuite。
 
 const ESCORT_PATH := "res://data/enemies/ch2_escort.tres"
@@ -11,17 +11,22 @@ const YONG_PATH := "res://data/enemies/yong.tres"
 const OFFICE_PATH := "res://data/levels/ch2_ledger_office.tres"
 const DESIGN_PATH := "res://data/levels/ch2_design.json"
 const YONG_TILE := 40.0
-const FLAGS: Array[StringName] = [&"yong_link_choice", &"yong_link_isolated", &"yong_link_revoked", &"yong_revival_done", &"ch2_yong_subdued"]
+const SLIP := &"ch2_slip_choice"
+const FLAGS: Array[StringName] = [&"yong_link_choice", &"yong_link_isolated", &"yong_link_revoked", &"yong_revival_done", &"ch2_yong_subdued", SLIP]
 
 
 func run() -> void:
 	_test_data()
 	preload("res://tests/helpers/boss_pad_floor_checks.gd").run(self)
 	await _test_slam()
-	await _test_paper_fan()
-	await _test_interest_mark()
-	await _test_habits()
-	await _test_summons()
+	await _test_ledger()
+	await _test_plates()
+	await _test_ledger_side()
+	await _test_poke()
+	await _test_baton_and_furniture()
+	await _test_wedge()
+	await _test_slip()
+	await _test_grab()
 	await _test_cut_route()
 	await _test_keep_route()
 	await _test_retry_stages()
@@ -33,12 +38,16 @@ func run() -> void:
 
 
 func _test_data() -> void:
-	check_enemy_data([ESCORT_PATH, THROWER_PATH, YONG_PATH], [&"ch2_escort_contact", &"ch2_escort_baton", &"ch2_bill_thrower_contact", &"bill_paper",
-			&"yong_contact", &"yong_baton", &"yong_jab", &"yong_paper"])
+	check_enemy_data([ESCORT_PATH, THROWER_PATH, YONG_PATH], [&"ch2_escort_contact", &"ch2_escort_baton", &"ch2_bill_thrower_contact", &"bill_paper"])
+	var cards := {}
+	for card in DefeatCodex.get_all_cards():
+		cards[card["id"]] = card
+	for id: StringName in [&"yong_contact", &"yong_baton", &"yong_jab", &"yong_paper", &"yong_furniture", &"yong_grab"]:
+		check(cards.has(id) and str(cards[id].get("hint", "")).is_empty(), "yong's defeat card %s says what happened and not what to do" % id)
 	BossPattern.clear_cache()
 	var pattern := BossPattern.load_for(&"yong")
 	check(pattern.errors.is_empty(), "yong's boss data loads without errors: %s" % [pattern.errors])
-	for key: String in ["box_hint", "box_prompt", "pull_prompt"]:
+	for key: String in ["box_prompt", "pull_prompt", "slip_prompt"]:
 		for language: String in StoryLocale.LANGUAGES:
 			var field := key if language == StoryLocale.SOURCE_LANGUAGE else StoryLocale.field_key(key, language)
 			var authored: Variant = pattern.hooks.get(field)
@@ -46,13 +55,16 @@ func _test_data() -> void:
 				"Yong's %s guide keeps the live interact binding for %s" % [key, language])
 	var baton := RigLibrary.optional_texture(str(pattern.hooks.get("baton_art", "")))
 	check(baton != null and baton.get_size() == Vector2(96, 20), "the configured baton texture matches the authored grip canvas")
-	for set_name in ["subdue", "subdue_revived", "disarmed", "disarmed_revived", "revived"]:
+	for set_name in ["cut_box", "keep", "revived", "subdue", "subdue_revived"]:
 		check(pattern.phase_sets.has(set_name), "yong has the %s phase set" % set_name)
-	check(str(pattern.phases[1]["event"]) == "choice" and is_equal_approx(float(pattern.phases[0]["until"]), 0.25), "yong's fight pauses for the choice at 25%")
+	check(str(pattern.phases[0].get("ends_on", "")) == "ledger_gone" and str(pattern.phases[1].get("ends_on", "")) == "table_down" and str(pattern.phases[2]["event"]) == "choice",
+			"the first two parts of the fight end on something the player does, then comes the choice")
 	for index in GameState.difficulties.size():
 		GameState.difficulty = GameState.difficulties[index]
-		var slam := float(pattern.moves[&"slam"]["telegraph"]) * lerpf(1.0, GameState.difficulty.enemy_cooldown_multiplier, 0.5)
+		var scale := lerpf(1.0, GameState.difficulty.enemy_cooldown_multiplier, 0.5)
+		var slam := float(pattern.moves[&"slam"]["telegraph"]) * scale
 		check(slam >= 0.7 and slam <= 1.0, "the baton slam winds up for about 0.8 s on %s (%.2f s)" % [GameState.difficulty.id, slam])
+		check(float(pattern.moves[&"close_book"]["telegraph"]) * scale >= 1.0, "closing the ledger shows for at least a second on %s" % GameState.difficulty.id)
 	GameState.difficulty = GameState.difficulties[1]
 
 
@@ -60,6 +72,7 @@ func _reset_flags() -> void:
 	for flag in FLAGS:
 		GameState.set_flag(flag, false, false)
 	GameState.set_flag(&"yong_link_choice", "unset", false)
+	GameState.set_flag(SLIP, "unset", false)
 
 
 func _spawn_yong(wake := true) -> PatternBoss:
@@ -82,7 +95,7 @@ func _test_slam() -> void:
 	await open_level(YONG_TILE - 3.0)
 	var yong := await _spawn_yong()
 	check(yong.get("_baton_texture") is Texture2D, "the real boss loads the configured baton texture")
-	yong.mark.stop()
+	yong.plates.stop()
 	yong.global_position.x = YONG_TILE * 16.0
 	place_player(YONG_TILE - 3.0)
 	await physics_frames(2)
@@ -91,7 +104,7 @@ func _test_slam() -> void:
 	check(yong.telegraph_seconds(&"slam") >= 0.7, "the slam telegraph lasts about 0.8 s")
 	await wait_state(yong, &"recover", 120)
 	check(yong.last_slam_result() == &"hit" and before - level.player.health.current == 2, "a slam that lands deals 2 (%s, %d)" % [yong.last_slam_result(), before - level.player.health.current])
-	await wait_state(yong, &"idle", 120)
+	await wait_state(yong, &"idle", 160)
 	place_player(YONG_TILE - 12.0)
 	await physics_frames(2)
 	_force_move(yong, &"slam")
@@ -99,174 +112,367 @@ func _test_slam() -> void:
 	place_player(YONG_TILE - 14.0)  # 看到判定區後退開
 	await wait_state(yong, &"recover", 120)
 	check(yong.last_slam_result() == &"whiff" and yong.recover_left() >= 1.0, "a whiffed slam leaves a punish window of at least 1 s (%.2f s)" % yong.recover_left())
-	await wait_state(yong, &"idle", 160)
-	place_player(YONG_TILE - 3.0)
-	_force_move(yong, &"slam")
-	await physics_frames(20)
-	yong.stun(0.3)  # 完美格擋讓攻擊者暈眩
-	await physics_frames(1)
-	check(yong.fsm.is_in(&"yanked"), "a perfect parry staggers yong out of the slam")
 	await end_level(level)
 
 
-func _test_paper_fan() -> void:
+## 一發玩家的攻擊打在他身上，等到下一筆能記。
+func _strike(yong: YongBoss, info: DamageInfo = null) -> void:
+	yong.hurtbox.receive(info if info != null else hit(1))
+	await physics_frames(5)
+
+
+func _part(yong: YongBoss, id: StringName) -> Hurtbox:
+	return yong._parts_by_id[id]
+
+
+## 打幾下記幾筆、不扣體力；闔上之前紙先一張張浮起來；照數飛回來，還完歸零。
+func _test_ledger() -> void:
 	await open_level(YONG_TILE - 12.0)
-	var yong := await _spawn_yong()
-	yong.mark.stop()
-	_force_move(yong, &"paper_fan")
-	await wait_state(yong, &"recover", 120)
+	var yong := await _spawn_yong() as YongBoss
+	yong.plates.stop()
+	level.player.set_physics_process(false)
+	var cells: Array[float] = []
+	var record := func(value: float, _total: int, _name: String) -> void: cells.append(value)
+	EventBus.boss_cells_changed.connect(record)
+	yong._book_rest = 99.0
+	for i in 4:
+		await _strike(yong)
+	EventBus.boss_cells_changed.disconnect(record)
+	check(yong.ledger.entries == 4 and cells.back() == 4.0, "four hits write four entries and the cells under the bar say so (%d, %s)" % [yong.ledger.entries, cells])
+	check(yong.health.current == yong.health.max_health and yong.part_ratio(&"ledger") == 1.0, "hits on his armour take nothing off him or the ledger")
+	for i in 12:
+		await _strike(yong)
+	check(yong.ledger.entries == yong.ledger.cap, "a full ledger takes no more entries (%d)" % yong.ledger.entries)
+	yong.ledger._set_entries(4)
+	ProjectilePool.container().get_children().map(func(node: Node) -> void: (node as Projectile).deactivate() if (node as Projectile).active else null)
+	_force_move(yong, &"close_book")
+	var most_risen := 0
+	var early := 0
+	var windup := 0
+	while yong.fsm.is_in(&"windup") and windup < 200:
+		windup += 1
+		most_risen = maxi(most_risen, yong.ledger.risen)
+		early = maxi(early, _sheets())
+		await physics_frames(1)
+	check(windup >= 60 and most_risen == 4 and early == 0, "the slips rise one by one for a second before any of them flies (%d frames, %d up, %d thrown)" % [windup, most_risen, early])
+	var thrown := {}
+	for i in 120:
+		for shot in _sheet_list():
+			thrown[shot.get_instance_id()] = true
+		if not yong.fsm.is_in(&"act"):
+			break
+		await physics_frames(1)
+	check(thrown.size() == 4, "he returns exactly as many sheets as he wrote down (%d)" % thrown.size())
+	check(yong.ledger.entries == 0 and yong.ledger.risen == 0, "after that the ledger starts from nothing")
+	yong.ledger._set_entries(3)
+	yong.ledger.risen = 2
+	await wait_state(yong, &"idle", 200)
+	await physics_frames(2)
+	check(yong.ledger.risen == 0 and yong.ledger.entries == 3, "if he is stopped halfway the slips go back into the book")
+	yong.ledger.clear()
+	yong._book_rest = 0.0
+	check(yong.choose_move() != &"close_book", "an empty ledger is never closed on her")
+	await end_level(level)
+
+
+func _sheet_list() -> Array[Projectile]:
 	var sheets: Array[Projectile] = []
 	for child: Node in ProjectilePool.container().get_children():
 		var shot := child as Projectile
 		if shot != null and shot.active and shot.spec.source_id == &"yong_paper":
 			sheets.append(shot)
-	check(sheets.size() == 5, "the paper fan throws five sheets (%d)" % sheets.size())
-	if sheets.size() == 5:
-		var slowest := INF
-		for shot in sheets:
-			slowest = minf(slowest, shot.velocity.length())
-		check(slowest < 130.0, "the sheets are slow enough to read (%.0f px/s)" % slowest)
-		var angles: Array[float] = []
-		for shot in sheets:
-			angles.append(shot.velocity.angle())
-		angles.sort()
-		check(angles[1] - angles[0] >= deg_to_rad(8.0), "there are gaps between the sheets to jump or crouch through")
-	await end_level(level)
+	return sheets
 
 
-func _test_interest_mark() -> void:
+func _sheets() -> int:
+	return _sheet_list().size()
+
+
+## 亮著的結帳台：自己走路會停在旁邊；踩上去就得當場翻帳，一頁磨一次帳本，翻完熄燈換一塊；帳本翻爛就換段。
+func _test_plates() -> void:
 	await open_level(YONG_TILE - 20.0)
-	var yong := await _spawn_yong()
-	yong.set_physics_process(false)
-	var mark := yong.mark
-	var player := level.player
-	check(mark != null and mark.active and mark.pad_count() == 3, "yong's interest mark is active with three pads")
-	var toasts: Array[String] = []
-	var record := func(text: String) -> void: toasts.append(text)
-	EventBus.toast_requested.connect(record)
-	check(mark.marks_rect() == Rect2(), "nothing is drawn over her head before the first mark")
-	for i in 3:
-		_enemy_hit(player, 1)
-	EventBus.toast_requested.disconnect(record)
-	check(not toasts.has(mark.first_hint), "Lamp explains the pads, a banner does not repeat it (%s)" % [toasts])
-	var standing := player.global_position
-	player.global_position.y -= 90.0  # 跳到最高也不碰到上緣的血條
-	await frames(2)
-	var marks := player.get_viewport().get_canvas_transform() * mark.marks_rect()
-	var vitals: Rect2 = level.hud.instruments.get_global_transform_with_canvas() * level.hud.instruments.occupied_rects()["vitals"]
-	check(marks.has_area() and not marks.intersects(vitals) and marks.position.y > level.hud.boss_bar.position.y + 24.0, "the interest mark stays clear of the bars at the top (%s, %s)" % [marks, vitals])
-	player.global_position = standing
-	player.velocity = Vector2.ZERO
-	await physics_frames(20)
-	check(mark.stacks == 3 and is_equal_approx(player.hurtbox.damage_scale, 1.3), "each hit adds one interest stack, +10%% each (%d, %.2f)" % [mark.stacks, player.hurtbox.damage_scale])
-	var before := player.health.current
-	_enemy_hit(player, 2)
-	check(before - player.health.current == 3, "the next hit is heavier with three stacks (2 -> %d)" % [before - player.health.current])
-	for i in 4:
-		_enemy_hit(player, 1)
-	check(mark.stacks == 5, "interest stops at five stacks (%d)" % mark.stacks)
-	await _wait_for_lit_pad(mark)
-	var pad := mark.lit_pad()
-	player.global_position = mark.pad_position(pad)
-	player.velocity = Vector2.ZERO
-	await physics_frames(6)
-	check(mark.stacks == 0 and is_equal_approx(player.hurtbox.damage_scale, 1.0) and mark.lit_pad() != pad, "stepping on the lit pad clears interest and darkens that pad")
-	_enemy_hit(player, 1)
-	player.global_position.x = YONG_TILE * 16.0 - 300.0
-	await physics_frames(int(6.2 * 60))
-	check(mark.stacks == 0, "six seconds without being hit clears interest")
-	await _wait_for_lit_pad(mark)
-	var lit := mark.lit_pad()
-	mark.boss_arrived(mark.pad_position(lit))
-	check(mark.lit_pad() == -1, "when yong reaches the lit pad first it is used up")
-	_enemy_hit(player, 1)
-	mark.stop()
-	check(is_equal_approx(player.hurtbox.damage_scale, 1.0), "stopping the mark restores the player's damage scale")
-	await end_level(level)
-
-
-func _wait_for_lit_pad(mark: BossMark) -> void:
-	for i in 300:
-		if mark.lit_pad() >= 0:
-			return
-		await physics_frames(1)
-
-
-func _enemy_hit(player: Player, amount: int) -> void:
-	var info := DamageInfo.create(amount, Combat.Team.ENEMY, &"yong_baton")
-	info.ignore_invulnerability = true
-	info.bypass_guard = true
-	player.hurtbox.receive(info)
-
-
-func _test_habits() -> void:
-	await open_level(YONG_TILE - 20.0)
-	var yong := await _spawn_yong()
-	yong.set_physics_process(false)
-	var mark := yong.mark
-	var cases := [[YONG_TILE - 2.0, 0, &"slam"], [YONG_TILE - 16.0, 0, &"paper_fan"], [YONG_TILE - 2.0, 3, &"slam_combo"]]
-	for entry: Array in cases:
-		place_player(float(entry[0]))
-		mark.set(&"stacks", int(entry[1]))
-		await physics_frames(1)
-		var counts := {}
-		for i in 12:
-			yong.set("_last_move", &"")
-			var choice := yong.choose_move()
-			counts[choice] = int(counts.get(choice, 0)) + 1
-		check(counts.has(entry[2]), "player at tile %.0f with %d interest -> yong uses %s (%s)" % [entry[0], int(entry[1]), entry[2], counts])
-	mark.set_physics_process(true)
-	await _wait_for_lit_pad(mark)
-	var pad := mark.pad_position(mark.lit_pad())
-	if absf(pad.y - yong.global_position.y) < 24.0:
-		mark.set(&"stacks", 2)
-		level.player.global_position = pad + Vector2(-30.0, 0)
-		yong.set("_last_move", &"")
-		check(yong.choose_move() == &"rush_pad", "with interest and the lit pad close, yong rushes to stamp the pad first")
-	mark.set(&"stacks", 0)
-	await end_level(level)
-
-
-func _test_summons() -> void:
-	await open_level(YONG_TILE - 20.0)
-	var yong := await _spawn_yong()
-	yong.mark.stop()
+	var yong := await _spawn_yong() as YongBoss
 	level.player.set_physics_process(false)
-	var most := 0
-	for i in 60 * 30:
-		await physics_frames(1)
-		most = maxi(most, yong.alive_summons())
-		if yong.summoned_total() >= 2 and i > 60 * 22:
+	var plates := yong.plates
+	for i in 300:
+		if plates.lit >= 0:
 			break
-	check(yong.summoned_total() == 2 and most <= 2, "phase one brings in at most two escorts (total %d, at once %d)" % [yong.summoned_total(), most])
+		await physics_frames(1)
+	check(plates.lit >= 0 and absf(plates.spot(plates.lit).x - yong.global_position.x) >= YongPlates.CLEAR, "one plate lights up, not the one under his feet")
+	var normal := yong.data
+	yong.data = normal.duplicate() as EnemyData
+	yong.data.attack_cooldown = 1000.0  # 只看走位
+	var at := plates.spot(plates.lit)
+	yong.global_position.x = at.x + 90.0
+	place_player((at.x - 90.0) / 16.0)
+	yong.ledger._set_entries(5)
+	yong._book_rest = 99.0
+	await physics_frames(150)
+	check(not yong.fsm.is_in(&"settle") and yong.global_position.x > at.x + YongPlates.HALF, "walking after her he stops short of the lit plate (%.0f px away)" % (yong.global_position.x - at.x))
+	var lit := plates.lit
+	yong.global_position.x = at.x
+	await physics_frames(2)
+	check(yong.fsm.is_in(&"settle") and yong.has_tag("settling"), "standing on the lit plate he has to settle the book then and there")
+	var settling := 0
+	while yong.fsm.is_in(&"settle") and settling < 300:
+		settling += 1
+		await physics_frames(1)
+	check(settling >= 90, "five entries keep him busy long enough to use (%.1f s)" % (settling / 60.0))
+	check(is_equal_approx(yong.part_ratio(&"ledger"), 1.0 - 15.0 / 140.0) and yong.ledger.entries == 0, "every page he turns wears the ledger (%.2f)" % yong.part_ratio(&"ledger"))
+	check(plates.lit != lit, "a used plate goes dark")
+	yong.global_position.x = at.x
+	await physics_frames(5)
+	check(not yong.fsm.is_in(&"settle"), "with nothing written down the plate does not hold him")
+	yong.wear_part(&"ledger", 115, &"test")
+	yong.ledger._set_entries(6)
+	for i in 600:
+		if plates.lit >= 0:
+			break
+		yong.global_position.x = YONG_TILE * 16.0 if plates._next == 0 else at.x
+		await physics_frames(1)
+	yong.global_position.x = plates.spot(plates.lit).x
+	for i in 200:
+		if yong.phase == 1:
+			break
+		await physics_frames(1)
+	check(yong.phase == 1 and yong.is_part_broken(&"ledger") and not yong._owed, "the ledger falls apart while he settles it and the next part begins")
+	check(yong.health.current == yong.health.max_health, "none of this looks at his health")
+	yong.data = normal
 	await end_level(level)
 
 
-func _damage_to(boss: PatternBoss, hp: int) -> void:
-	while boss.health.current > hp and not boss.is_dying():
-		var before := boss.health.current
-		boss.health.take_damage(hit(mini(4, boss.health.current - hp)))
-		if boss.health.current == before:
+## 繞到他背後打得到帳本；帳還沒清就打爛，下一段他會撲過來揪人。
+func _test_ledger_side() -> void:
+	await open_level(YONG_TILE - 6.0)
+	var yong := await _spawn_yong() as YongBoss
+	yong.set_physics_process(false)
+	level.player.set_physics_process(false)
+	yong.facing = -1
+	yong._tick_tags()
+	check(not yong.is_part_open(&"ledger"), "from the front the ledger is behind his arm")
+	place_player(YONG_TILE + 6.0)
+	yong._tick_tags()
+	check(yong.is_part_open(&"ledger"), "from behind it can be hit")
+	yong.ledger._set_entries(3)
+	_part(yong, &"ledger").receive(hit(200, true))
+	check(yong.phase == 1 and yong._owed and yong.available_moves().has(&"snatch"), "breaking it with entries still open leaves a debt he comes to collect")
+	yong.set_physics_process(true)
+	await end_level(level)
+
+
+## 她站在平台上：揮棍和衝都不出，走到正下方往上捅；站著不動會被頂到，讓開就沒事。
+func _test_poke() -> void:
+	var yong := await _open_office(false)
+	if yong == null:
+		return
+	var player := level.player
+	yong.plates.stop()
+	var on_deck := Vector2(48.0 * 16.0, yong.global_position.y - 80.0)
+	player.global_position = on_deck
+	yong.global_position.x = on_deck.x - 60.0
+	await physics_frames(3)
+	check(not yong._move_usable(&"slam") and not yong._move_usable(&"charge"), "he does not swing or charge at someone on the deck above")
+	var before := player.health.current
+	await wait_state(yong, &"act", 300)
+	check(yong.current_move() == &"poke" and absf(yong.global_position.x - on_deck.x) <= 16.0, "he walks right under her and jabs the baton up through the deck (%s)" % yong.current_move())
+	await wait_state(yong, &"recover", 60)
+	check(player.health.current == before - 1, "standing still above him hurts")
+	await wait_state(yong, &"windup", 300)
+	player.global_position.x += 40.0
+	before = player.health.current
+	await wait_state(yong, &"recover", 120)
+	check(player.health.current == before, "one step aside and it misses")
+	await end_level(level)
+
+
+## 正式的帳房：從第二段開始（家具只有這裡有）。
+func _open_office(from_table := true) -> YongBoss:
+	_reset_flags()
+	level = await start_level(load(OFFICE_PATH) as LevelData)
+	level.player.health.setup(999, 0.0)
+	var yong: YongBoss = null
+	for node in level.get_tree().get_nodes_in_group(&"enemies"):
+		if node is YongBoss:
+			yong = node
+	await physics_frames(5)
+	if yong == null:
+		check(false, "yong is placed in the ledger office")
+		return null
+	level.player.set_physics_process(false)
+	yong._wake()
+	await wait_state(yong, &"idle", 120)
+	if from_table:
+		yong.wear_part(&"ledger", 999, &"test")
+		await wait_state(yong, &"idle", 200)
+	return yong
+
+
+## 完美格擋把棍子頂飛；空手就去搬最近的家具；舉著時近身兩下，家具壓在他身上，這一段就結束。子彈推不倒他。
+func _test_baton_and_furniture() -> void:
+	var yong := await _open_office()
+	if yong == null:
+		return
+	check(yong.phase == 1 and yong.furniture.size() == 2 and yong.is_armed(), "the second part has the desk and the cage to use (%d)" % yong.furniture.size())
+	check(not yong.available_moves().has(&"heave"), "with the baton in hand he leaves the furniture alone")
+	var player := level.player
+	player.global_position = yong.global_position + Vector2(-40, 0)
+	await physics_frames(2)
+	_force_move(yong, &"slam")
+	await wait_state(yong, &"act", 120)
+	yong._striking = true
+	yong.stun(0.3)  # 完美格擋讓攻擊者暈眩（他正在揮）
+	yong._striking = false
+	check(not yong.is_armed() and yong._loose_baton != null, "a perfect parry knocks the baton out of his hand")
+	check(not yong.available_moves().has(&"slam"), "he does not swing a baton he no longer has")
+	var piece := yong.next_piece()
+	check(piece != null, "he looks for something heavy")
+	if piece == null:
+		await end_level(level)
+		return
+	player.global_position = Vector2(30 * 16.0, yong.global_position.y)
+	check(await wait_state(yong, &"windup", 900) and yong.current_move() == &"heave", "he walks over and lifts it (%s)" % yong.current_move())
+	await physics_frames(50)
+	check(piece.held and piece._bottom().y < yong.global_position.y - yong.data.body_size.y + 4.0, "he holds it over his head")
+	var shot := hit(1)
+	shot.is_projectile = true
+	for i in 4:
+		yong.hurtbox.receive(shot)
+	check(yong._lift_hits == 0, "bullets do not tip it over")
+	await wait_state(yong, &"act", 200)
+	await physics_frames(60)
+	check(piece.is_resting() and absf(piece.foot.x - player.global_position.x) < 12.0, "it lands where she was standing and stays there (%.0f)" % (piece.foot.x - player.global_position.x))
+	player.global_position.x = piece.foot.x + 120.0
+	for i in 900:
+		if yong.fsm.is_in(&"windup") and yong.current_move() == &"heave":
 			break
 		await physics_frames(1)
+	player.global_position.x = yong.global_position.x - 30.0
+	await physics_frames(20)
+	for i in 2:
+		yong.hurtbox.receive(hit(1))
+	check(yong.fsm.is_in(&"pinned"), "two close hits while he holds it bring it down on himself")
+	await wait_state(yong, &"idle", 300)
+	check(piece.wrecked and yong.stage == "fight" and yong.phase == 1 and yong.next_piece() != null and yong.next_piece() != piece, "that one is wrecked for good and he goes for the other")
+	for i in 1200:
+		if yong.fsm.is_in(&"windup") and yong.current_move() == &"heave":
+			break
+		await physics_frames(1)
+	player.global_position.x = yong.global_position.x - 30.0
+	await physics_frames(20)
+	for i in 2:
+		yong.hurtbox.receive(hit(1))
+	check(not yong.fsm.is_in(&"pinned"), "he holds on harder the second time")
+	yong.hurtbox.receive(hit(1))
+	check(yong.fsm.is_in(&"pinned"), "one more and that one comes down too")
+	for i in 400:
+		if yong.stage != "fight":
+			break
+		await physics_frames(1)
+	check(yong.stage == "parley" and yong.health.current == yong.health.max_health, "that ends the second part, whatever his health is (%s)" % yong.stage)
+	await end_level(level)
+
+
+## 引他一棍砸進桌子：拔不出來，也算脫手。
+func _test_wedge() -> void:
+	var yong := await _open_office()
+	if yong == null:
+		return
+	var desk := yong.furniture[0]
+	yong.global_position.x = desk.rect().end.x + 40.0
+	level.player.global_position = Vector2(desk.rect().position.x - 60.0, yong.global_position.y)
+	yong.facing = -1
+	await physics_frames(2)
+	_force_move(yong, &"slam")
+	await wait_state(yong, &"yanked", 200)
+	await physics_frames(2)
+	check(yong.is_armed() and yong.is_part_open(&"hand"), "the first time it gets stuck he keeps hold of it, and his hand is there to be hit")
+	await wait_state(yong, &"idle", 300)
+	check(yong.is_armed(), "he pulls it free")
+	yong.global_position.x = desk.rect().end.x + 40.0
+	yong.facing = -1
+	_force_move(yong, &"slam")
+	await wait_state(yong, &"yanked", 200)
+	await physics_frames(2)
+	check(not yong.is_armed() and yong._loose_baton != null and yong._loose_baton.get_parent() == desk.prop, "a swing that misses into the desk leaves the baton stuck in it")
+	check(yong.fsm.is_in(&"yanked"), "he stands there pulling at it")
+	yong.furniture.clear()
+	for i in 400:
+		if yong.stage != "fight":
+			break
+		await physics_frames(1)
+	check(yong.stage == "parley", "with nothing in the room to lift, losing the baton is enough to go on (%s)" % yong.stage)
+	await end_level(level)
+
+
+## 那張「清」：沒帶就沒有提示；給他看一次，不動手，這一段的帳就算了；看的時候打他，他翻臉。
+func _test_slip() -> void:
+	for attack: bool in [false, true]:
+		var yong := await _open_office(false)
+		if yong == null:
+			return
+		yong.plates.stop()
+		check(not yong.can_show_slip(), "without the slip there is nothing to show him")
+		GameState.set_flag(SLIP, "keep", false)
+		await wait_state(yong, &"idle", 200)
+		check(yong.can_show_slip(), "with the slip on her she can show it")
+		yong._on_slip_shown()
+		check(yong.fsm.is_in(&"reading"), "he stops and reads it")
+		await physics_frames(60)
+		if attack:
+			await _strike(yong)
+			check(yong.phase == 1 and yong._owed, "hitting him while he reads starts the second part angry")
+		else:
+			await physics_frames(330)
+			check(yong.phase == 1 and not yong._owed and yong.is_part_broken(&"ledger"), "left alone he drops the account himself")
+		await wait_state(yong, &"idle", 300)
+		check(not yong.can_show_slip(), "he only looks once")
+		await end_level(level)
+	_reset_flags()
+
+
+## 揪人擋不住，拖過來再補一拳；讓開就撲空。
+func _test_grab() -> void:
+	await open_level(YONG_TILE - 3.0)
+	var yong := await _spawn_yong() as YongBoss
+	yong.wear_part(&"ledger", 999, &"test")
+	await wait_state(yong, &"idle", 200)
+	yong._lose_baton()
+	level.player.global_position = yong.global_position + Vector2(-50, 0)
+	await physics_frames(2)
+	var before := level.player.health.current
+	_force_move(yong, &"grab")
+	await wait_state(yong, &"act", 120)
+	for i in 60:
+		if yong.current_move() == &"jab":
+			break
+		await physics_frames(1)
+	check(yong.current_move() == &"jab" and level.player.health.current < before, "the grab pulls her in for a punch")
+	await wait_state(yong, &"recover", 200)
+	await wait_state(yong, &"idle", 300)
+	level.player.global_position = yong.global_position + Vector2(-220, 0)
+	_force_move(yong, &"grab")
+	await wait_state(yong, &"recover", 200)
+	check(yong.current_move() == &"grab", "out of reach he grabs at nothing")
+	await end_level(level)
 
 
 func _test_cut_route() -> void:
-	await open_level(YONG_TILE - 20.0)
-	var yong := await _spawn_yong()
-	check(level.hud.boss_bar.phase_marks.size() == 1 and is_equal_approx(level.hud.boss_bar.phase_marks[0], 0.25), "Yong opens with the authored choice threshold")
+	var yong := await _open_office()
+	if yong == null:
+		return
+	check(level.hud.boss_bar.phase_marks.size() == 2, "the bar is split into the three parts of the fight")
 	var player := level.player
-	await _damage_to(yong, 1)
-	check(yong.health.current == ceili(yong.health.max_health * 0.25) and not yong.is_dying(), "yong cannot be pushed past 25%% before the choice (%d)" % yong.health.current)
-	check(str(yong.get("stage")) == "parley" or yong.fsm.is_in(&"parley"), "at 25%% the fight pauses for the choice")
-	for i in 240:
-		if str(yong.get("stage")) == "cut_box":
+	for i in 60:
+		await _strike(yong, hit(4))
+	check(yong.stage == "fight" and yong.phase == 1, "sixty hits on his armour do not move the fight on")
+	yong.finish_phase(&"table_down")
+	for i in 400:
+		if yong.stage == "cut_box":
 			break
 		await physics_frames(1)
-	check(GameState.get_flag(&"yong_link_choice") == "cut" and str(yong.get("stage")) == "cut_box", "the default (skipped) choice goes down the cut route")
-	var box := yong.call(&"isolation_box") as BossHoldPoint
+	check(GameState.get_flag(&"yong_link_choice") == "cut" and yong.stage == "cut_box", "the default (skipped) choice goes down the cut route")
+	var box := yong.isolation_box()
 	check(box != null and box.enabled, "the main isolation box can be operated after choosing cut")
-	player.set_physics_process(false)
 	player.global_position = box.global_position
 	yong.set_physics_process(false)  # 只驗箱子的規則：按住期間不讓他出招（實戰裡他會用有預兆的重擊打斷你）
 	Input.action_press(&"interact")
@@ -279,12 +485,18 @@ func _test_cut_route() -> void:
 	await physics_frames(2)
 	check(GameState.get_flag(&"yong_link_isolated") == true and GameState.get_flag(&"yong_link_revoked") == true, "holding the box for 1.5 s permanently revokes the link")
 	yong.set_physics_process(true)
-	check(str(yong.get("stage")) == "subdue" and yong.has_tag("subdue") and yong.is_part_open(&"baton_lock"), "the health bar becomes subdue progress and the baton lock opens")
-	check(level.hud.boss_bar.phase_marks.is_empty(), "subdue progress has no false health transition marks")
+	check(yong.stage == "subdue", "without power he can be stopped for good")
 	check(GameState.get_flag(&"yong_revival_done") != true, "the cut route never revives yong")
-	await _subdue_and_pull(yong, player)
+	await _pull_cell(yong, player)
 	await _test_retired_hold_hint(level)
 	await end_level(level)
+
+
+func _enemy_hit(player: Player, amount: int) -> void:
+	var info := DamageInfo.create(amount, Combat.Team.ENEMY, &"yong_baton")
+	info.ignore_invulnerability = true
+	info.bypass_guard = true
+	player.hurtbox.receive(info)
 
 
 func _test_retired_hold_hint(level: Level) -> void:
@@ -305,83 +517,91 @@ func _test_retired_hold_hint(level: Level) -> void:
 	point.free()
 
 
-func _subdue_and_pull(yong: PatternBoss, player: Player) -> void:
-	var lock: Hurtbox = null
-	for part in yong.hurtbox.parts:
-		if part.part_id == &"baton_lock":
-			lock = part
-	for i in 3:
-		lock.receive(hit(1, true))
+func _pull_cell(yong: YongBoss, player: Player) -> void:
+	await wait_state(yong, &"idle", 300)
+	for i in yong.health.max_health:  # 跪下時體力會補滿，所以打到跪下為止，不是打到剩一點
+		if yong.fsm.is_in(&"yanked"):
+			break
+		yong.health.take_damage(hit(4))
 		await physics_frames(1)
-	check(yong.call(&"is_disarmed") and yong.phase_set.begins_with("disarmed"), "breaking the baton lock three times disarms him (short punches)")
-	await _damage_to(yong, 1)
-	check(yong.health.current == 1 and not yong.is_dying(), "subdue progress empties without killing him")
-	var cell := yong.call(&"power_cell") as BossHoldPoint
+	check(yong.fsm.is_in(&"yanked") and not yong.is_dying() and yong.health.current > 1, "wearing him down makes him kneel, it does not kill him (%s, %d)" % [yong.fsm.current, yong.health.current])
+	var cell := yong.power_cell()
 	var pulled := false
 	for attempt in 6:
-		await wait_state(yong, &"idle", 200)
+		await wait_state(yong, &"idle", 300)
 		player.global_position = yong.global_position + Vector2(-90.0, 0)
 		_force_move(yong, &"jab")
 		await wait_state(yong, &"recover", 120)
-		if not yong.call(&"can_pull_cell"):
+		if not yong.can_pull_cell():
 			continue
-		player.global_position = cell.global_position + Vector2(0, -cell.global_position.y + yong.global_position.y)
+		player.global_position = Vector2(cell.global_position.x, yong.global_position.y)
 		Input.action_press(&"interact")
 		await physics_frames(50)
 		Input.action_release(&"interact")
-		if yong.call(&"is_subdued"):
+		if yong.is_subdued():
 			pulled = true
 			break
 	check(pulled, "after a whiffed punch the power cell can be pulled to finish the subdue")
-	check(not yong.is_dying() and yong.call(&"is_subdued"), "yong is subdued alive, not killed")
+	check(not yong.is_dying() and yong.is_subdued(), "yong is subdued alive, not killed")
 
 
 func _test_keep_route() -> void:
 	await open_level(YONG_TILE - 20.0)
 	_reset_flags()
 	GameState.set_flag(&"yong_link_choice", "keep", false)
-	var yong := await _spawn_yong()
+	var yong := await _spawn_yong() as YongBoss
 	var player := level.player
-	await _damage_to(yong, 1)
+	player.set_physics_process(false)
+	for i in 20:
+		await _strike(yong, hit(4))
+	check(yong.stage == "keep_first", "his armour still has power, so shots at his body do nothing")
+	yong.facing = -1
+	place_player(yong.global_position.x / 16.0 + 5.0)
+	yong._tick_tags()
+	check(yong.is_part_open(&"cell"), "the cell on his back can be hit from behind")
+	_part(yong, &"cell").receive(hit(200, true))
+	check(yong.fsm.is_in(&"downed"), "breaking it brings him down")
 	for i in 400:
-		if str(yong.get("stage")) == "revived":
+		if yong.stage == "revived":
 			break
 		await physics_frames(1)
-	check(GameState.get_flag(&"yong_revival_done") == true and str(yong.get("stage")) == "revived", "the keep route: yong truly falls once and revives")
+	check(GameState.get_flag(&"yong_revival_done") == true and yong.stage == "revived", "the keep route: yong truly falls once and revives")
 	check(yong.phase_set == "revived" and float(yong.current_phase()["speed"]) < 1.0 and int(yong.current_phase()["damage_bonus"]) >= 1,
-			"phase two is slower and each hit is heavier")
-	var latch_ratio := float(yong.health.floor_health) / float(yong.health.max_health)
-	check(level.hud.boss_bar.phase_marks.size() == 1 and is_equal_approx(level.hud.boss_bar.phase_marks[0], latch_ratio), "the revived bar marks the true pause latch floor")
-	check(yong.health.current == ceili(yong.health.max_health * 0.6), "he comes back at 60%% (%d)" % yong.health.current)
-	await _damage_to(yong, 1)
+			"after that he is slower and each hit is heavier")
+	await wait_state(yong, &"idle", 300)
+	yong.facing = -1 if player.global_position.x > yong.global_position.x else 1
+	yong._tick_tags()
+	check(yong.is_part_open(&"cover"), "this time the cover over the cell is in the way")
+	_part(yong, &"cover").receive(hit(200, true))
 	for i in 400:
-		if str(yong.get("stage")) == "subdue":
+		if yong.stage == "subdue":
 			break
 		await physics_frames(1)
-	check(GameState.get_flag(&"yong_link_isolated") == true and yong.phase_set == "subdue_revived", "egret's pause latch switches the bar to subdue progress")
-	check(level.hud.boss_bar.phase_marks.is_empty(), "switching to subdue clears the latch mark from the bar")
+	check(GameState.get_flag(&"yong_link_isolated") == true and yong.phase_set == "subdue_revived", "with the cover off the reading stops and he can be stopped")
 	check(GameState.get_flag(&"yong_link_revoked") != true, "the keep route keeps the link eligibility")
-	await _subdue_and_pull(yong, player)
+	await _pull_cell(yong, player)
 	await end_level(level)
 
 
 ## 死亡重試：依旗標直接從正確的階段開始。
 func _test_retry_stages() -> void:
-	var hp := (load(YONG_PATH) as EnemyData).max_health
 	var cases := [
-		[{&"yong_link_choice": "cut"}, "cut_box", ceili(hp * 0.25)],
-		[{&"yong_link_choice": "cut", &"yong_link_isolated": true}, "subdue", ceili(hp * 0.25)],
-		[{&"yong_link_choice": "keep"}, "keep_first", ceili(hp * 0.25)],
-		[{&"yong_link_choice": "keep", &"yong_revival_done": true}, "revived", ceili(hp * 0.6)],
-		[{&"yong_link_choice": "keep", &"yong_revival_done": true, &"yong_link_isolated": true}, "subdue", ceili(hp * 0.35)],
+		[{}, "fight"],
+		[{&"yong_link_choice": "cut"}, "cut_box"],
+		[{&"yong_link_choice": "cut", &"yong_link_isolated": true}, "subdue"],
+		[{&"yong_link_choice": "keep"}, "keep_first"],
+		[{&"yong_link_choice": "keep", &"yong_revival_done": true}, "revived"],
+		[{&"yong_link_choice": "keep", &"yong_revival_done": true, &"yong_link_isolated": true}, "subdue"],
 	]
 	for entry: Array in cases:
 		await open_level(YONG_TILE - 20.0)
 		_reset_flags()
 		for flag: StringName in entry[0]:
 			GameState.set_flag(flag, entry[0][flag], false)
-		var yong := await _spawn_yong(false)
-		check(str(yong.get("stage")) == entry[1] and yong.health.current == int(entry[2]), "retry with %s starts at %s with %d HP (got %s, %d)" % [entry[0], entry[1], entry[2], yong.get("stage"), yong.health.current])
+		var yong := await _spawn_yong(false) as YongBoss
+		var fresh: bool = entry[1] == "fight"
+		check(yong.stage == entry[1] and yong.health.current == yong.health.max_health, "retry with %s starts at %s, unhurt (got %s, %d)" % [entry[0], entry[1], yong.stage, yong.health.current])
+		check(yong.is_armed() == fresh and yong.is_part_broken(&"ledger") != fresh, "the baton and the ledger are %s when he starts at %s" % ["back" if fresh else "already gone", entry[1]])
 		await end_level(level)
 	await open_level(YONG_TILE - 20.0)
 	_reset_flags()
