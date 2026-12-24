@@ -150,6 +150,8 @@ func _place_prop(data: PropData, top: Vector2, size := 1.0) -> void:
 	node.z_as_relative = false
 	node.z_index = WorldLayers.PROPS
 	_level.add_child(node)
+	if _level.data.scenery_reacts and not data.impacts.is_empty():
+		PropImpact.attach(node)
 
 
 func _physics_process(delta: float) -> void:

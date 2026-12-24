@@ -709,12 +709,15 @@
   "m": 1.06,
   "kind": "reacts",
   "why": "沒人收的棧板",
-  "todo": "踩到吱聲、碰到晃"
+  "who": "送貨的人卸完就丟",
+  "use": "等人來收的空棧板，高到腰"
  },
  "neon_market__produce_stall": {
   "m": 2.15,
   "kind": "moves",
-  "why": "蔬果攤"
+  "why": "蔬果攤",
+  "who": "菜販，天還沒亮就來擺",
+  "use": "賣菜的攤子，棚子高過頭，菜擺到腰的高度"
  },
  "clinic__water_dispenser": {
   "m": 1.34,
@@ -1247,17 +1250,23 @@
  "harbor_street__umbrella_vending": {
   "m": 1.67,
   "kind": "moves",
-  "why": "賣傘"
+  "why": "賣傘",
+  "who": "雨具公司放在雨棚下",
+  "use": "投幣買傘，機身比人高一點"
  },
  "harbor_street__parked_scooter": {
   "m": 1.06,
   "kind": "moves",
-  "why": "外送員的車"
+  "why": "外送員的車",
+  "who": "外送員停在門口",
+  "use": "送完這一單就騎走，坐墊到大腿"
  },
  "flood_street__sandbag_wall": {
   "m": 0.79,
-  "kind": "still",
-  "why": "擋淹水"
+  "kind": "reacts",
+  "why": "擋淹水",
+  "who": "附近的住戶堆的",
+  "use": "水淹上來先擋一陣，高到膝蓋"
  },
  "yong_hideout__isolation_diagram": {
   "m": 0.88,
@@ -1393,50 +1402,65 @@
   "m": 2.2,
   "kind": "reacts",
   "why": "鎖被剪斷的門",
-  "todo": "鏈條會晃",
-  "later": true
+  "who": "市集管理處裝的",
+  "use": "晚上鎖起來，鎖頭被人剪斷了"
  },
  "neon_market__tv_stack_stall": {
   "m": 1.58,
   "kind": "moves",
-  "why": "賣舊電視"
+  "why": "賣舊電視",
+  "who": "收舊貨的老闆",
+  "use": "疊著賣的舊電視，開著給人看畫面還好的"
  },
  "night_harbor__harbor_bench_wet": {
   "m": 0.79,
-  "kind": "still",
-  "why": "碼頭等船"
+  "kind": "reacts",
+  "why": "碼頭等船",
+  "who": "港務局",
+  "use": "等船的人坐，淋濕了沒人坐"
  },
  "neon_market__permit_board": {
   "m": 1.7,
-  "kind": "still",
+  "kind": "reacts",
   "why": "攤位許可",
-  "later": true
+  "who": "市集管理處",
+  "use": "貼每一攤的許可證，沒貼的要收攤"
  },
  "neon_market__rent_window": {
   "m": 2.1,
-  "kind": "still",
+  "kind": "reacts",
   "why": "租攤位",
-  "note": "只有燈光"
+  "note": "只有燈光",
+  "who": "市集管理處",
+  "use": "來這裡繳攤位的租金，窗口在胸口的高度"
  },
  "accounting_lobby__contract_stand": {
   "m": 1.01,
-  "kind": "still",
-  "why": "簽合約"
+  "kind": "reacts",
+  "why": "簽合約",
+  "who": "收帳公司擺在路邊",
+  "use": "站著簽合約，檯面在腰的高度"
  },
  "neon_market__tea_urn": {
   "m": 1.23,
   "kind": "moves",
-  "why": "市場的公用茶水"
+  "why": "市場的公用茶水",
+  "who": "市集的人輪流煮",
+  "use": "誰都可以倒一杯，水龍頭在腰的高度"
  },
  "neon_market__speech_screen": {
   "m": 2.29,
   "kind": "moves",
-  "why": "廣場的演說"
+  "why": "廣場的演說",
+  "who": "復原局架在廣場",
+  "use": "整天重播同一段演說"
  },
  "neon_market__ad_pillar": {
   "m": 2.64,
   "kind": "moves",
-  "why": "廣告"
+  "why": "廣告",
+  "who": "廣告公司",
+  "use": "路口四面都看得到的廣告柱"
  },
  "radio_workbench__worn_stool": {
   "m": 0.62,
@@ -2299,13 +2323,6 @@
   "why": "店裡臨街的窗，百葉歪了一片",
   "who": "開店的人",
   "use": "看街上有沒有人來"
- },
- "factory_office__wall_safe": {
-  "m": 1.25,
-  "kind": "reacts",
-  "why": "金庫牆上打開的保險箱",
-  "who": "倉庫的帳房",
-  "use": "放帳本和磁碟"
  },
  "factory_office__safe_closed": {
   "m": 1.32,

@@ -746,10 +746,10 @@ func _spawn_static_entities() -> void:
 		# 風格由所在區段決定；沒有區段時維持霓虹三原色交錯。
 		var tile := int(lamp.position.x / _layout.tile_size)
 		lamp.floor_y = _layout.floor_below(tile, int(lamp.position.y / _layout.tile_size))
-		lamp.ceiling_y = _lamp_ceiling(tile, int(lamp.position.y / _layout.tile_size))
 		var profile := _profile_at_tile(tile)
 		var cell := Vector2i(tile, int(_layout.lamps[i].y / _layout.tile_size))
 		var placed := fixture_overrides.has(cell)
+		lamp.ceiling_y = _lamp_ceiling(tile, cell.y, placed)
 		var ordinal := style_ordinal
 		if not placed:
 			style_ordinal += 1
@@ -766,6 +766,7 @@ func _spawn_static_entities() -> void:
 				lamp.dead = false
 				lamp.lit_flag = placed_spec["flag"]
 				lamp.emergency = placed_spec["emergency"]
+				lamp.by_day = placed_spec["by_day"]
 				lamp.wall_shadow = placed_spec["wall_shadow"]
 		else:
 			lamp.color = [Palette.CYAN, Palette.MAGENTA, Palette.NEON_YELLOW][i % 3]
@@ -783,6 +784,7 @@ func _spawn_static_entities() -> void:
 				lamp.use_fixture(free_spec["id"], supports)
 				lamp.lit_flag = free_spec["flag"]
 				lamp.emergency = free_spec["emergency"]
+				lamp.by_day = free_spec["by_day"]
 				lamp.wall_shadow = free_spec["wall_shadow"]
 			else:
 				lamp.use_fixture(LampFixtures.pick(PackedStringArray(), supports, i, 0), supports)
@@ -2412,7 +2414,10 @@ class _GateVisual:
 
 
 ## 燈頭上最近的天花板底面（世界 y）：往上 LAMP_CEILING_REACH 格內有實心地形才算；沒有回傳 INF。
-func _lamp_ceiling(tile: int, row: int) -> float:
+## 地圖指定的燈（placed）緊貼在踏板底下時掛在踏板上（BG-149），不另外立一根桿子擋住底下的攤子。
+func _lamp_ceiling(tile: int, row: int, placed := false) -> float:
+	if placed and _layout.cell(tile, row - 1) == LevelBuilder.PLATFORM:
+		return float(row * _layout.tile_size)
 	for step in range(1, LAMP_CEILING_REACH + 1):
 		if _layout.cell(tile, row - step) == LevelBuilder.SOLID:
 			return float((row - step + 1) * _layout.tile_size)
@@ -2422,7 +2427,7 @@ func _lamp_ceiling(tile: int, row: int) -> float:
 ## 地圖 JSON 的 "lamp_fixtures"：{"欄,列": 燈具 id 或 {"fixture": id, "glow": 0～1, "energy": 0～1, "radius": 0～1, "color": "#rrggbb", "flag": 劇情旗標, "wall_shadow": false}}，指定那一格的燈用哪一款
 ## （補光時要一盞說得通的燈，不讓相鄰的燈輪流換款換到警示燈）；glow／energy 把燈具的發光與光量壓低（NE-462：不要過曝）；
 ## radius 把光池縮小（BG-124：照一堆貨的工作燈，貨的頂面亮、往下很快變暗，不是整面牆一樣亮）。
-## color 只給不在光影區段裡的燈（區段裡照區段的燈色）；flag 成立前燈是熄的；wall_shadow false 的燈不投牆上的影子。格式或燈具 id 不對的那一項略過並記錄位置，其他照常。
+## color 只給不在光影區段裡的燈（區段裡照區段的燈色）；flag 成立前燈是熄的；wall_shadow false 的燈不投牆上的影子；by_day 的燈白天也亮（攤子自己的燈）。格式或燈具 id 不對的那一項略過並記錄位置，其他照常。
 ## 回傳 {格: {"id", "glow", "energy", "radius", "color", "flag", "wall_shadow"}}。
 func _lamp_fixture_overrides() -> Dictionary:
 	var result := {}
@@ -2435,7 +2440,7 @@ func _lamp_fixture_overrides() -> Dictionary:
 	for key: Variant in raw:
 		var parts := str(key).split(",")
 		var spec: Variant = raw[key]
-		var entry := {"id": StringName(str(spec)), "glow": 1.0, "energy": 1.0, "radius": 1.0, "color": null, "flag": &"", "wall_shadow": true, "emergency": false}
+		var entry := {"id": StringName(str(spec)), "glow": 1.0, "energy": 1.0, "radius": 1.0, "color": null, "flag": &"", "wall_shadow": true, "emergency": false, "by_day": false}
 		if typeof(spec) == TYPE_DICTIONARY:
 			entry["id"] = StringName(str((spec as Dictionary).get("fixture", "")))
 			for field: String in ["glow", "energy", "radius"]:
@@ -2445,6 +2450,7 @@ func _lamp_fixture_overrides() -> Dictionary:
 			entry["flag"] = StringName(str((spec as Dictionary).get("flag", "")))
 			entry["wall_shadow"] = (spec as Dictionary).get("wall_shadow", true) != false
 			entry["emergency"] = (spec as Dictionary).get("emergency", false) == true
+			entry["by_day"] = (spec as Dictionary).get("by_day", false) == true
 			var hex := str((spec as Dictionary).get("color", ""))
 			if not hex.is_empty():
 				if Color.html_is_valid(hex):

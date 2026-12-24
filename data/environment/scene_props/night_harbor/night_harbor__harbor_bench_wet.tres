@@ -9,3 +9,4 @@ display_name = "碼頭的濕長椅"
 texture = "res://art/environment/scene_props/night_harbor/night_harbor__harbor_bench_wet.png"
 size = Vector2(45.8, 27)
 category = &"scene"
+impacts = PackedStringArray("wood")

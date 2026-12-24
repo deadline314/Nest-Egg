@@ -14,3 +14,4 @@ steam_wisps = PackedVector2Array(0.48, 0.163)
 steam_wisp_size = Vector2(9, 18)
 steam_wisp_strength = 0.85
 category = &"scene"
+impacts = PackedStringArray("steam", "metal")

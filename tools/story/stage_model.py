@@ -21,9 +21,15 @@ def _res_path(path: str) -> Path:
     return ROOT / path.removeprefix("res://")
 
 
+def _prop_file(scene: str, prop_id: str) -> Path:
+    """擺設的資料檔；id 沒有場景名（crates_stack）的是共用擺設。"""
+    folder = PROP_DATA / scene if "__" in prop_id else ROOT / "data/environment/props"
+    return folder / f"{prop_id}.tres"
+
+
 def prop_size(scene: str, prop_id: str) -> tuple[float, float]:
     """擺設的世界大小（PropData.size）；檔案缺了或格式不對就直接報錯，指出是哪個擺設。"""
-    path = PROP_DATA / scene / f"{prop_id}.tres"
+    path = _prop_file(scene, prop_id)
     match = _SIZE.search(path.read_text(encoding="utf-8")) if path.exists() else None
     if not match:
         raise ValueError(f"讀不到擺設 {prop_id} 的大小（{path}）")
@@ -65,7 +71,7 @@ def floor_extension(scene: str, modulate: str | None = None, start_row: int | No
 
 def prop_art(scene: str, prop_id: str) -> str:
     """擺設用的貼圖（PropData.texture）：同一張圖可以是好幾件擺設（街上和店裡的招牌）。沒寫就照 id 找。"""
-    path = PROP_DATA / scene / f"{prop_id}.tres"
+    path = _prop_file(scene, prop_id)
     match = re.search(r'^texture = "([^"]+)"', path.read_text(encoding="utf-8"), re.M) if path.exists() else None
     return match[1] if match else PROP_ART % (scene, prop_id)
 

@@ -423,7 +423,9 @@
    "anchor_phone_booth__phone_booth": "電話亭（存檔點）",
    "anchor_phone_booth__phone_booth_warm": "電話亭（存檔點，第五章暖燈）",
    "accounting_lobby__contract_stand": "收帳人擺在攤道的簽約台",
-   "rooftop__stairwell_hut": "攤道上層的屋頂樓梯間"
+   "rooftop__stairwell_hut": "攤道上層的屋頂樓梯間",
+   "trash_can": "攤位旁的垃圾桶（BG-149）",
+   "crates_stack": "菜攤的周轉箱（BG-149）"
   },
   "service": {
    "harbor_street__restore_queue_sign": "復原館門口的排隊牌",

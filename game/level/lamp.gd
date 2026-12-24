@@ -102,6 +102,12 @@ var _glow: Sprite2D
 var _power_threshold := randf_range(0.1, 0.95)
 ## 劇情旗標（NE-462）：有寫時，這個旗標成立前燈是熄的，成立的那一刻亮起來（例如打電話時亭子裡的燈）。
 var lit_flag: StringName = &""
+## 攤子、櫃檯自己開的燈（BG-149）：白天也亮，不跟著路燈一起熄；真的停電時照樣會熄。
+var by_day := false:
+	set(value):
+		by_day = value
+		if by_day:
+			_power_threshold = 0.1
 ## 緊急照明（NE-563）：電池式，所在位置有電時不亮、斷電才亮，不跟著光影設定的燈光比例走。
 var emergency := false
 ## 這盞燈投不投牆上的影子（WallShadows）；地圖的 lamp_fixtures 可以逐盞關掉。

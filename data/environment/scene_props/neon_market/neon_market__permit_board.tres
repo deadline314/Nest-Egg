@@ -7,5 +7,6 @@ script = ExtResource("1_prop")
 id = &"neon_market__permit_board"
 display_name = "攤位許可公告板"
 texture = "res://art/environment/scene_props/neon_market/neon_market__permit_board.png"
-size = Vector2(23, 42)
+size = Vector2(31.8, 58)
 category = &"scene"
+impacts = PackedStringArray("paper", "wood")

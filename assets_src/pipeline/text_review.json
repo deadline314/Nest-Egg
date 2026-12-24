@@ -1864,7 +1864,7 @@
   "art/environment/stages/ch1_dawn_kitchen.webp": {"sha": "afa20e6622f197aa", "verdict": "none", "read": "whole"},
   "art/environment/stages/ch1_dawn_shop.webp": {"sha": "778183cb176c22da", "verdict": "none", "read": "whole"},
   "art/environment/stages/ch1_pawnshop_shop.webp": {"sha": "6f080861d43af15a", "verdict": "none", "read": "whole"},
-  "art/environment/stages/ch2_market_booth.webp": {"sha": "a8c677361485f4f2", "verdict": "lines", "read": "marks", "text": "紙箱標籤與收音機面板上的細線，不成字"},
+  "art/environment/stages/ch2_market_booth.webp": {"sha": "4e86d4bb78e12285", "verdict": "lines", "read": "marks", "text": "紙箱標籤與收音機面板上的細線，不成字"},
   "art/environment/stages/ch2_pawnshop_counter.webp": {"sha": "ec5060ec34cb27d0", "verdict": "none", "read": "whole"},
   "art/environment/stages/ch3_kitchen.webp": {"sha": "238c4072ce3f4795", "verdict": "none", "read": "whole"},
   "art/environment/stages/ch3_reception_chair.png": {"sha": "4df5d47df67ef98a", "verdict": "none", "read": "whole"},

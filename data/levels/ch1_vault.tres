@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="LevelData" load_steps=28 format=3]
+[gd_resource type="Resource" script_class="LevelData" load_steps=29 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/level_data.gd" id="1_level_data"]
 [ext_resource type="Script" path="res://data/scripts/portal_data.gd" id="2_portal_data"]
@@ -18,11 +18,12 @@
 [ext_resource type="Resource" path="res://data/weapon_grants/ch1_rifle.tres" id="16_ch1_rifle"]
 [ext_resource type="Resource" path="res://data/props/puzzle_vault_lever.tres" id="17_puzzle_vault_lever"]
 [ext_resource type="Resource" path="res://data/props/puzzle_vault_gate.tres" id="18_puzzle_vault_gate"]
-[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="19_lighting_zone"]
-[ext_resource type="Resource" path="res://data/lighting/warehouse_interior.tres" id="20_warehouse_interior"]
-[ext_resource type="Resource" path="res://data/environment/themes/ch1_vault.tres" id="21_ch1_vault"]
-[ext_resource type="Script" path="res://data/scripts/puzzle_room_data.gd" id="22_puzzle_room_data"]
-[ext_resource type="Resource" path="res://data/puzzles/ch1_vault_cache.tres" id="23_ch1_vault_cache"]
+[ext_resource type="Resource" path="res://data/story_items/ch1_dock_hook.tres" id="19_ch1_dock_hook"]
+[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="20_lighting_zone"]
+[ext_resource type="Resource" path="res://data/lighting/warehouse_interior.tres" id="21_warehouse_interior"]
+[ext_resource type="Resource" path="res://data/environment/themes/ch1_vault.tres" id="22_ch1_vault"]
+[ext_resource type="Script" path="res://data/scripts/puzzle_room_data.gd" id="23_puzzle_room_data"]
+[ext_resource type="Resource" path="res://data/puzzles/ch1_vault_cache.tres" id="24_ch1_vault_cache"]
 
 [sub_resource type="Resource" id="Resource_0"]
 script = ExtResource("2_portal_data")
@@ -63,10 +64,10 @@ height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_3"]
-script = ExtResource("19_lighting_zone")
+script = ExtResource("20_lighting_zone")
 start_tile = 0
 blend_tiles = 12
-profile = ExtResource("20_warehouse_interior")
+profile = ExtResource("21_warehouse_interior")
 
 [resource]
 script = ExtResource("1_level_data")
@@ -94,16 +95,17 @@ legend = Dictionary[String, Resource]({
 "↞": SubResource("Resource_2"),
 "⇶": ExtResource("16_ch1_rifle"),
 "⊶": ExtResource("17_puzzle_vault_lever"),
-"⊷": ExtResource("18_puzzle_vault_gate")
+"⊷": ExtResource("18_puzzle_vault_gate"),
+"⚘": ExtResource("19_ch1_dock_hook")
 })
 hints = PackedStringArray()
 chapter = &"ch1_kasa"
 persistent_world = true
 show_chapter_card = false
-environment = ExtResource("21_ch1_vault")
+environment = ExtResource("22_ch1_vault")
 layout_path = "res://data/levels/ch1_vault_map.json"
-lighting_zones = Array[ExtResource("19_lighting_zone")]([SubResource("Resource_3")])
+lighting_zones = Array[ExtResource("20_lighting_zone")]([SubResource("Resource_3")])
 story_triggers = PackedStringArray("ch1_g10_disk")
-puzzle_rooms = Array[ExtResource("22_puzzle_room_data")]([ExtResource("23_ch1_vault_cache")])
+puzzle_rooms = Array[ExtResource("23_puzzle_room_data")]([ExtResource("24_ch1_vault_cache")])
 scenery_reacts = true
 death_credit_cap = 250

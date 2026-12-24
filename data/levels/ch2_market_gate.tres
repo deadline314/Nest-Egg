@@ -113,4 +113,5 @@ environment = ExtResource("14_ch2_market_gate")
 layout_path = "res://data/levels/ch2_market_gate_map.json"
 lighting_zones = Array[ExtResource("12_lighting_zone")]([SubResource("Resource_5")])
 story_triggers = PackedStringArray("ch2_b_caller_seen", "ch2_b_booth_b3")
+scenery_reacts = true
 death_credit_cap = 250

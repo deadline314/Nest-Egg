@@ -32,7 +32,7 @@
       "#...........*.....................................",
       "#.................................................",
       "#..........................=======================",
-      "#.....................*...........................",
+      "#.....................*.............*.............",
       "#.................................................",
       "#.......................===.......................",
       "#.................................................",
@@ -74,7 +74,7 @@
       "....................................*.............",
       "c.................................................",
       "===============================...................",
-      "..................................................",
+      "..*.........*...........*.........................",
       "..................................................",
       "...............................===................",
       "..................................................",
@@ -134,12 +134,15 @@
     {"id": "neon_market__produce_stall", "x": 62, "ground": false, "y": 35, "dy": 0.0},
     {"id": "anchor_phone_booth__restore_arrow_sign", "x": 90, "ground": false, "y": 35, "dy": 0.0},
     {"id": "night_harbor__harbor_bench_wet", "x": 93, "dx": 11.5, "ground": false, "y": 35, "dy": 0.0},
-    {"id": "harbor_street__tide_gauge", "x": 112, "ground": false, "y": 35, "dy": 0.0}
+    {"id": "harbor_street__tide_gauge", "x": 112, "ground": false, "y": 35, "dy": 0.0},
+    {"id": "crates_stack", "x": 57, "y": 35},
+    {"id": "anchor_phone_booth__gutter_downpipe", "x": 42, "y": 35, "dx": -3},
+    {"id": "anchor_phone_booth__gutter_downpipe", "x": 67, "y": 35, "dx": -6, "flip": true}
   ],
   "layout_revision": 2,
   "legacy_layout": {"revision": 1, "cell_offset": [0, 16], "cells": {}},
   "capability_targets": {"47,21": {"ability": "air_jump", "flag": "ledger_disk_obtained"}},
-  "ground_section": {"style": "masonry", "start": 14, "min_level": 0.18, "fade_depth": 260, "fade": 0.6, "under_deck": 1.0, "lip_shadow": 0.7},
-  "near_foreground": [{"anchor": "bottom", "base": ["railing"], "rise": 13, "from": 0, "to": 120}, {"anchor": "top", "pieces": ["cables", "lanterns"], "above": 175, "spacing": [140, 320], "from": 0, "to": 120}],
-  "midground": {"pieces": ["vending_machine", "trash_can", "crates_stack", "barrels"], "spacing": [60, 160], "from": 2, "to": 118}
+  "ground_section": {"style": "masonry", "start": 14, "min_level": 0.18, "fade_depth": 260, "fade": 0.6, "lip_shadow": 0.7},
+  "lamp_fixtures": {"36,31": {"fixture": "cage_worklight", "glow": 1.0, "energy": 1.0, "by_day": true}, "74,31": {"fixture": "cage_worklight", "glow": 1.0, "energy": 1.0, "by_day": true}, "52,31": {"fixture": "led_lantern", "glow": 1.0, "energy": 0.55, "radius": 0.6, "by_day": true}, "62,31": {"fixture": "led_lantern", "glow": 1.0, "energy": 0.55, "radius": 0.6, "by_day": true}},
+  "near_foreground": [{"anchor": "bottom", "base": ["railing"], "rise": 13, "from": 0, "to": 120}]
 }

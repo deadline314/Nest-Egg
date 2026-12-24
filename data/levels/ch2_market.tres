@@ -141,4 +141,5 @@ lighting_zones = Array[ExtResource("10_lighting_zone")]([SubResource("Resource_7
 collector_round = "res://data/collector_round/market.json"
 story_triggers = PackedStringArray()
 unarmed = true
+scenery_reacts = true
 death_credit_cap = 250

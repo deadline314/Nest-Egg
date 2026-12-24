@@ -1580,6 +1580,20 @@ func _test_lamp_fixtures() -> void:
 	await tree.process_frame
 	await tree.process_frame
 	check(powered._glow.visible, "復電後燈具的發光部位恢復")
+	# 白天（供電只剩兩成多）路燈多半熄了，攤子自己的燈照樣亮；停電時一樣會熄（BG-149）。
+	powered._power_threshold = 0.9
+	LightKit.lamp_power = 0.25
+	await tree.process_frame
+	await tree.process_frame
+	var street_dark := not powered._glow.visible
+	powered.by_day = true
+	await tree.process_frame
+	await tree.process_frame
+	var stall_lit := powered._glow.visible
+	LightKit.lamp_power = 0.0
+	await tree.process_frame
+	await tree.process_frame
+	check(street_dark and stall_lit and not powered._glow.visible, "攤子自己的燈白天也亮，停電才熄")
 	powered.queue_free()
 	LightKit.lamp_power = previous_power
 	# 每份光影設定的燈風格只用存在的款式。
