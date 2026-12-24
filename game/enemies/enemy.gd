@@ -1638,13 +1638,21 @@ func _try_drop(by_finisher: bool) -> void:
 
 ## 主角還沒有的武器就從他手上掉下來（功能開放表）；怎麼打倒的都掉，地上已經有一把就不再掉。
 func _drop_unlock() -> void:
-	var weapon := Unlocks.drop_of(data.id)
+	var unlock := Unlocks.drop_of(data.id)
+	var weapon := Unlocks.weapon_of(unlock)
 	if weapon == null or get_parent() == null or get_tree().get_first_node_in_group(UNLOCK_DROP) != null:
 		return
 	var pickup := WeaponPickup.new()
 	pickup.configure(weapon)
 	pickup.add_to_group(UNLOCK_DROP)
 	Pickup.toss(get_parent(), pickup, _loot_point() + Vector2(0, -data.body_size.y * 0.5), 14.0 * -facing)
+	var lines := Story.resolved_lines(Unlocks.row_of(unlock)["drop_line"])
+	if lines.is_empty():
+		return
+	# 倒下的這個人自己說，氣泡跟著他。
+	set_meta(MapBubbles.VOICE_OF, str(lines[0].get("speaker", "")))
+	add_to_group(MapBubbles.VOICES)
+	Story.play(Unlocks.row_of(unlock)["drop_line"])
 
 
 func _drop_supply(by_finisher: bool) -> void:

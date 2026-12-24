@@ -51,12 +51,12 @@ static func knows(template: String) -> bool:
 	return true
 
 
-## 打倒這種敵人會掉的武器；已經有了或沒有這一列就是 null。
-static func drop_of(enemy_id: StringName) -> WeaponData:
+## 打倒這種敵人會掉哪一列的武器；已經有了或沒有這一列就是空的。
+static func drop_of(enemy_id: StringName) -> StringName:
 	for id in rows():
 		if rows()[id]["dropped_by"] == enemy_id and not has(id):
-			return weapon_of(id)
-	return null
+			return id
+	return &""
 
 
 static func mode() -> String:
@@ -174,7 +174,7 @@ static func load_rows(path: String, report := true) -> Dictionary[StringName, Di
 		translations.assign(raw.get("translations", {}))
 		result[StringName(raw["id"])] = {"flag": StringName(raw["flag"]), "gated": raw.get("gated") == true, "always_earned": raw.get("always_earned") == true,
 			"passed": raw.get("passed", []), "page": StringName(raw.get("page", "")), "weapon": raw.get("weapon", ""),
-			"action": raw.get("action", ""), "dropped_by": StringName(raw.get("dropped_by", "")),
+			"action": raw.get("action", ""), "dropped_by": StringName(raw.get("dropped_by", "")), "drop_line": StringName(raw.get("drop_line", "")),
 			"hint": raw.get("hint", ""), "translations": translations}
 	return result
 
@@ -187,7 +187,7 @@ static func _problem(raw: Variant, known: Dictionary) -> String:
 			return "缺 %s" % key
 	if known.has(StringName(raw["id"])):
 		return "的 id 重複：%s" % raw["id"]
-	for key: String in ["page", "weapon", "hint", "action", "dropped_by"]:
+	for key: String in ["page", "weapon", "hint", "action", "dropped_by", "drop_line"]:
 		if not raw.get(key, "") is String:
 			return "（%s）的 %s 要是文字" % [raw["id"], key]
 	if not raw.get("passed", []) is Array or not raw.get("translations", {}) is Dictionary:

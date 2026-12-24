@@ -33,6 +33,7 @@ func _test_table() -> void:
 		var dropped_by := String(row["dropped_by"])
 		check(dropped_by.is_empty() or ResourceLoader.exists("res://data/enemies/%s.tres" % dropped_by), "%s: the enemy that drops it exists" % id)
 		check(row["action"] == "" or InputMap.has_action(row["action"]), "%s names a real key" % id)
+		check(row["drop_line"] == &"" or not Story.resolved_lines(row["drop_line"]).is_empty(), "%s: what is said when it drops is a real scene" % id)
 		check(not flags.has(row["flag"]), "%s has its own flag" % id)
 		flags[row["flag"]] = true
 		check(GameState.flag_defaults.get(String(row["flag"])) is bool, "%s: %s is declared, so a story result can still be saved after it is set" % [id, row["flag"]])
@@ -147,13 +148,18 @@ func _test_moves() -> void:
 	brute.position = player.global_position + Vector2(90, 0)
 	level._entities.add_child(brute)
 	await physics_frames(2)
+	Story.restore_progress([])
+	Story.auto_skip = false
 	brute.health.take_damage(DamageInfo.create(999, Combat.Team.PLAYER, &"test"))
 	await physics_frames(4)
+	check(level._bubble_anchor("blade_collector") == brute and Story.bubbles_showing(), "the man who falls complains about his blade from where he lies")
+	check(not level.get_tree().paused and not GameplayLock.is_locked(), "his line does not stop her")
+	Story.auto_skip = true
 	var drops := level.get_tree().get_nodes_in_group(Enemy.UNLOCK_DROP)
 	check(drops.size() == 1 and (drops[0] as WeaponPickup).weapon.resource_path == BLADE, "the first collector with a blade drops it")
 	if not drops.is_empty():
 		(drops[0] as WeaponPickup)._apply(player)
-	check(Unlocks.has(&"melee") and player.holds_melee_weapon() and Unlocks.drop_of(&"collector_brute") == null, "picking the blade up is enough, and it drops once")
+	check(Unlocks.has(&"melee") and player.holds_melee_weapon() and Unlocks.drop_of(&"collector_brute") == &"", "picking the blade up is enough, and it drops once")
 	Input.action_press(&"melee")
 	await physics_frames(3)
 	check(player.melee.is_active(), "the blade swings")
