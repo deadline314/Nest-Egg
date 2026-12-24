@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnvironmentTheme" load_steps=14 format=3]
+[gd_resource type="Resource" script_class="EnvironmentTheme" load_steps=29 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/environment_theme.gd" id="1_environment_theme"]
 [ext_resource type="Script" path="res://data/scripts/env_zone.gd" id="2_env_zone"]
@@ -7,6 +7,12 @@
 [ext_resource type="Resource" path="res://data/environment/facades/warehouse.tres" id="5_warehouse"]
 [ext_resource type="Resource" path="res://data/environment/facades/shutter_block.tres" id="6_shutter_block"]
 [ext_resource type="Script" path="res://data/scripts/facade_data.gd" id="7_facade_data"]
+[ext_resource type="Script" path="res://data/scripts/facade_building.gd" id="8_facade_building"]
+[ext_resource type="Resource" path="res://data/environment/facades/street_brick.tres" id="9_street_brick"]
+[ext_resource type="Resource" path="res://data/environment/facades/street_wall.tres" id="10_street_wall"]
+[ext_resource type="Resource" path="res://data/environment/facades/street_dock.tres" id="11_street_dock"]
+[ext_resource type="Resource" path="res://data/environment/facades/street_depot.tres" id="12_street_depot"]
+[ext_resource type="Resource" path="res://data/environment/facades/street_slate.tres" id="13_street_slate"]
 
 [sub_resource type="Resource" id="Resource_0"]
 script = ExtResource("2_env_zone")
@@ -27,6 +33,78 @@ hole_chance = 0.0
 label = "雨棚背面與裝卸間"
 
 [sub_resource type="Resource" id="Resource_2"]
+script = ExtResource("8_facade_building")
+from_tile = 0
+facade = ExtResource("9_street_brick")
+ground = PackedInt32Array(3, 3, 1)
+floors = Array[PackedInt32Array]([PackedInt32Array(0, 2, 2)])
+cap = PackedInt32Array(1, 1, 0)
+
+[sub_resource type="Resource" id="Resource_3"]
+script = ExtResource("8_facade_building")
+from_tile = 12
+facade = ExtResource("10_street_wall")
+ground = PackedInt32Array(1)
+floors = Array[PackedInt32Array]([])
+cap = PackedInt32Array(0)
+
+[sub_resource type="Resource" id="Resource_4"]
+script = ExtResource("8_facade_building")
+from_tile = 16
+facade = ExtResource("11_street_dock")
+ground = PackedInt32Array(0, 1, 2, 3, 4)
+floors = Array[PackedInt32Array]([PackedInt32Array(0, 2, 1, 1, 0)])
+cap = PackedInt32Array(0, 0, 1, 0, 1)
+
+[sub_resource type="Resource" id="Resource_5"]
+script = ExtResource("8_facade_building")
+from_tile = 36
+facade = ExtResource("10_street_wall")
+ground = PackedInt32Array(0, 2)
+floors = Array[PackedInt32Array]([])
+cap = PackedInt32Array(0, 0)
+
+[sub_resource type="Resource" id="Resource_6"]
+script = ExtResource("8_facade_building")
+from_tile = 44
+facade = ExtResource("12_street_depot")
+ground = PackedInt32Array(0, 1, 2, 4, 5)
+floors = Array[PackedInt32Array]([PackedInt32Array(0, 1, 1, 0, 1)])
+cap = PackedInt32Array(0, 1, 1, 1, 2)
+
+[sub_resource type="Resource" id="Resource_7"]
+script = ExtResource("8_facade_building")
+from_tile = 64
+facade = ExtResource("10_street_wall")
+ground = PackedInt32Array(1)
+floors = Array[PackedInt32Array]([])
+cap = PackedInt32Array(0)
+
+[sub_resource type="Resource" id="Resource_8"]
+script = ExtResource("8_facade_building")
+from_tile = 68
+facade = ExtResource("11_street_dock")
+ground = PackedInt32Array(3, 0, 1, 2, 4)
+floors = Array[PackedInt32Array]([PackedInt32Array(1, 0, 2, 1, 1)])
+cap = PackedInt32Array(0, 1, 0, 0, 1)
+
+[sub_resource type="Resource" id="Resource_9"]
+script = ExtResource("8_facade_building")
+from_tile = 88
+facade = ExtResource("10_street_wall")
+ground = PackedInt32Array(2)
+floors = Array[PackedInt32Array]([])
+cap = PackedInt32Array(1)
+
+[sub_resource type="Resource" id="Resource_10"]
+script = ExtResource("8_facade_building")
+from_tile = 92
+facade = ExtResource("13_street_slate")
+ground = PackedInt32Array(1, 3, 3)
+floors = Array[PackedInt32Array]([PackedInt32Array(0, 2, 2)])
+cap = PackedInt32Array(0, 1, 1)
+
+[sub_resource type="Resource" id="Resource_11"]
 script = ExtResource("3_backdrop_layer")
 texture = "res://art/environment/backdrop/far_skyline_steel.webp"
 tint = Color(1.3, 1.3, 1.4, 1)
@@ -35,7 +113,7 @@ scroll_scale = 0.12
 bottom_y = 300.0
 source_width = 2560
 
-[sub_resource type="Resource" id="Resource_3"]
+[sub_resource type="Resource" id="Resource_12"]
 script = ExtResource("3_backdrop_layer")
 texture = "res://art/environment/backdrop/mid_buildings_steel.webp"
 tint = Color(1.3, 1.3, 1.4, 1)
@@ -44,14 +122,14 @@ scroll_scale = 0.26
 bottom_y = 320.0
 source_width = 2560
 
-[sub_resource type="Resource" id="Resource_4"]
+[sub_resource type="Resource" id="Resource_13"]
 script = ExtResource("3_backdrop_layer")
 texture = "res://art/environment/backdrop/near_foreground.png"
 scroll_scale = 0.5
 bottom_y = 360.0
 source_width = 1280
 
-[sub_resource type="Resource" id="Resource_5"]
+[sub_resource type="Resource" id="Resource_14"]
 script = ExtResource("3_backdrop_layer")
 texture = "res://art/environment/backdrop/sky_storm_steel.webp"
 scroll_scale = 0.03
@@ -64,6 +142,7 @@ drift = -3.0
 [resource]
 script = ExtResource("1_environment_theme")
 zones = Array[ExtResource("2_env_zone")]([SubResource("Resource_0"), SubResource("Resource_1")])
-backdrop = Array[ExtResource("3_backdrop_layer")]([SubResource("Resource_2"), SubResource("Resource_3"), SubResource("Resource_4")])
-sky = SubResource("Resource_5")
+backdrop = Array[ExtResource("3_backdrop_layer")]([SubResource("Resource_11"), SubResource("Resource_12"), SubResource("Resource_13")])
+sky = SubResource("Resource_14")
 extra_prop_dirs = PackedStringArray("res://data/environment/scene_props/dock_warehouse", "res://data/environment/scene_props/neon_market", "res://data/environment/scene_props/harbor_street", "res://data/environment/scene_props/night_harbor")
+buildings = Array[ExtResource("8_facade_building")]([SubResource("Resource_2"), SubResource("Resource_3"), SubResource("Resource_4"), SubResource("Resource_5"), SubResource("Resource_6"), SubResource("Resource_7"), SubResource("Resource_8"), SubResource("Resource_9"), SubResource("Resource_10")])

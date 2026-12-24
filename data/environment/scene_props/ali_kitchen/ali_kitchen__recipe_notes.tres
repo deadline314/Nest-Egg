@@ -9,3 +9,4 @@ display_name = "牆上的手寫食譜與照片"
 texture = "res://art/environment/scene_props/ali_kitchen/ali_kitchen__recipe_notes.png"
 size = Vector2(20.6, 18)
 category = &"scene"
+impacts = PackedStringArray("paper")

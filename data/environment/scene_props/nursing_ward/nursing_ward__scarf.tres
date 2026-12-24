@@ -9,3 +9,5 @@ display_name = "掛勾上的舊圍巾"
 texture = "res://art/environment/scene_props/nursing_ward/nursing_ward__scarf.png"
 size = Vector2(13, 36)
 category = &"scene"
+sway_hang = true
+nudge = 1.0

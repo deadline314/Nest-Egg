@@ -82,5 +82,6 @@ layout_path = "res://data/levels/ch3_glass_edge_map.json"
 lighting_zones = Array[ExtResource("5_lighting_zone")]([SubResource("Resource_4")])
 intro_scene = &"ch3_c13_arrive"
 story_triggers = PackedStringArray()
+scenery_reacts = true
 rain = false
 death_credit_cap = 250

@@ -337,9 +337,11 @@
  },
  "abandoned_factory__sash_window_bank": {
   "m": 2.02,
-  "kind": "still",
+  "kind": "reacts",
   "why": "廠房原本的採光窗，玻璃被打破",
-  "made_of": ["glass"]
+  "made_of": ["glass"],
+  "who": "蓋廠房的人",
+  "use": "白天省電用的採光窗"
  },
  "sluice_hall__catwalk_span": {
   "m": 1.41,
@@ -350,7 +352,7 @@
  "anchor_phone_booth__leaning_bicycle": {
   "m": 0.97,
   "kind": "reacts",
-  "why": "住戶的腳踏車，靠牆停",
+  "why": "住戶的腳踏車，靠牆停；還不出錢的拿來抵債",
   "who": "巷尾那戶人家",
   "use": "上工騎的，靠著牆停",
   "made_of": ["metal", "loose"]
@@ -399,13 +401,18 @@
   "m": 1.23,
   "kind": "still",
   "why": "螢幕被拆走，只剩印子",
-  "made_of": ["none"]
+  "made_of": ["none"],
+  "who": "拆機器的人",
+  "use": "螢幕拆走後牆上的印子",
+  "no_impact": "牆上的印子，不是一件東西"
  },
  "common__conduit_cut": {
   "m": 1.7,
-  "kind": "still",
+  "kind": "reacts",
   "why": "機器被拆走，只剩管線",
-  "made_of": ["power"]
+  "made_of": ["power"],
+  "who": "拆機器的人",
+  "use": "機器搬走，管子鋸到這裡"
  },
  "anchor_phone_booth__news_rack": {
   "m": 1.32,
@@ -496,10 +503,11 @@
  },
  "abandoned_factory__broken_conveyor": {
   "m": 1.23,
-  "kind": "still",
+  "kind": "reacts",
   "why": "停產後沒拆的輸送帶",
-  "todo": "斷掉的皮帶垂著會晃",
-  "made_of": ["metal"]
+  "made_of": ["metal"],
+  "who": "停產時的工人",
+  "use": "送料件，皮帶斷了就沒再接"
  },
  "window_rain": {
   "m": 1.32,
@@ -514,104 +522,135 @@
   "m": 1.64,
   "kind": "still",
   "why": "置物櫃搬走的印子",
-  "made_of": ["none"]
+  "made_of": ["none"],
+  "who": "搬家的人",
+  "use": "置物櫃搬走後牆上的印子",
+  "no_impact": "牆上的印子，不是一件東西"
  },
  "common__vent_loose": {
   "m": 1.06,
   "kind": "reacts",
   "why": "通風口的蓋子只剩一顆螺絲",
-  "todo": "碰到或槍響會晃",
-  "made_of": ["metal", "hanging"]
+  "made_of": ["metal", "hanging"],
+  "who": "清潔的人",
+  "use": "通風口，只剩一顆螺絲掛著"
  },
  "clinic__fern_pot": {
   "m": 0.97,
   "kind": "reacts",
   "why": "候診室的植物",
-  "made_of": ["plant"]
+  "made_of": ["plant"],
+  "who": "芷姐",
+  "use": "候診的人看著比較不慌",
+  "no_impact": "軟的：人走過會晃"
  },
  "clinic__reception_window": {
   "m": 2.77,
-  "kind": "still",
+  "kind": "reacts",
   "why": "掛號的地方",
-  "made_of": ["glass"]
+  "made_of": ["glass"],
+  "who": "芷姐",
+  "use": "掛號、領藥、問事情"
  },
  "clinic__queue_number_display": {
   "m": 0.44,
-  "kind": "moves",
+  "kind": "reacts",
   "why": "叫號",
-  "made_of": ["screen", "power"]
+  "made_of": ["screen", "power"],
+  "who": "芷姐",
+  "use": "叫號"
  },
  "clinic__reading_desk": {
   "m": 1.32,
-  "kind": "still",
+  "kind": "reacts",
   "why": "給民眾看報表的位子",
   "note": "只有燈光",
-  "made_of": ["wood", "paper"]
+  "made_of": ["wood", "paper"],
+  "who": "芷姐",
+  "use": "讓人坐下來看公開報表"
  },
  "nursing_ward__rain_window_wide": {
   "m": 1.93,
-  "kind": "moves",
+  "kind": "reacts",
   "why": "病房的窗",
-  "made_of": ["glass", "water"]
+  "made_of": ["glass", "water"],
+  "who": "蓋病房的人",
+  "use": "躺著也看得到雨"
  },
  "nursing_ward__bedside_locker": {
   "m": 0.97,
-  "kind": "still",
+  "kind": "reacts",
   "why": "棠的東西",
-  "made_of": ["wood"]
+  "made_of": ["wood"],
+  "who": "護理師",
+  "use": "病人放自己的東西"
  },
  "harbor_plaza__notice_board_plaza": {
   "m": 1.7,
   "kind": "reacts",
   "why": "廣場的公告欄",
-  "todo": "紙角被風掀",
   "later": true,
-  "made_of": ["paper"]
+  "made_of": ["paper"],
+  "who": "廣場的管理員",
+  "use": "貼給排隊的人看"
  },
  "harbor_plaza__freight_lift": {
   "m": 2.37,
-  "kind": "used",
+  "kind": "reacts",
   "why": "廣場到下面的貨梯",
-  "made_of": ["metal"]
+  "made_of": ["metal"],
+  "who": "碼頭的搬運工",
+  "use": "廣場和下面之間載貨"
  },
  "factory_office__scattered_papers": {
   "m": 0.53,
-  "kind": "still",
+  "kind": "reacts",
   "why": "清掃隊抄了又劃掉的點貨單，散在裝備箱旁（NE-609）",
-  "made_of": ["paper"]
+  "made_of": ["paper"],
+  "who": "清掃隊",
+  "use": "抄了又劃掉的點貨單"
  },
  "factory_office__bulletin_board": {
   "m": 0.97,
-  "kind": "still",
+  "kind": "reacts",
   "why": "辦公室公告",
-  "made_of": ["paper"]
+  "made_of": ["paper"],
+  "who": "舊廠辦公室",
+  "use": "班表和通知"
  },
  "abandoned_factory__press_machine": {
   "m": 2.99,
-  "kind": "still",
+  "kind": "reacts",
   "why": "停產的沖壓機",
-  "todo": "吊著的鏈條會晃",
-  "made_of": ["metal"]
+  "made_of": ["metal"],
+  "who": "廠裡的沖壓工",
+  "use": "壓鋼板，停產後沒人拆得動"
  },
  "broadcast_roof__roof_railing": {
   "m": 0.97,
-  "kind": "still",
+  "kind": "reacts",
   "why": "屋頂邊緣的護欄",
-  "todo": "鏈條會晃",
-  "made_of": ["metal"]
+  "made_of": ["metal"],
+  "who": "屋頂的管理員",
+  "use": "防人摔下去，缺的那段用鐵鏈補"
  },
  "nursing_ward__bed_curtain": {
   "m": 2.0,
   "kind": "used",
   "why": "病床的隔簾",
   "later": true,
-  "made_of": ["cloth"]
+  "made_of": ["cloth"],
+  "who": "護理師",
+  "use": "換藥時拉上",
+  "no_impact": "軟的：人走過會晃"
  },
  "nursing_ward__ward_bed": {
   "m": 0.84,
-  "kind": "used",
+  "kind": "reacts",
   "why": "空出來的病床",
-  "made_of": ["cloth", "metal"]
+  "made_of": ["cloth", "metal"],
+  "who": "護理師",
+  "use": "病床，換過床單等下一個人"
  },
  "basement_door__caged_bulb": {
   "m": 0.35,
@@ -800,21 +839,27 @@
  },
  "gate_hall__waiting_bench": {
   "m": 0.79,
-  "kind": "still",
-  "why": "等車等叫號",
-  "made_of": ["metal"]
+  "kind": "reacts",
+  "why": "等門開、等叫號的人坐",
+  "made_of": ["metal"],
+  "who": "管這道門的人",
+  "use": "等叫號的人坐"
  },
  "common__notice_frame": {
   "m": 0.79,
-  "kind": "still",
+  "kind": "reacts",
   "why": "公告被撕走",
-  "made_of": ["paper"]
+  "made_of": ["paper"],
+  "who": "撕公告的人",
+  "use": "框還在，公告被撕走了"
  },
  "dock_warehouse__bridge_lever": {
   "m": 1.06,
-  "kind": "used",
+  "kind": "reacts",
   "why": "放下橋梯",
-  "made_of": ["metal"]
+  "made_of": ["metal"],
+  "who": "代收處",
+  "use": "放下橋梯的拉桿"
  },
  "rain_chase_alley__pallet_pile": {
   "m": 1.06,
@@ -834,154 +879,203 @@
  },
  "clinic__water_dispenser": {
   "m": 1.34,
-  "kind": "moves",
+  "kind": "reacts",
   "why": "候診室飲水",
   "todo": "水桶偶爾冒泡",
-  "made_of": ["liquid", "power"]
+  "made_of": ["liquid", "power"],
+  "who": "芷姐",
+  "use": "候診時喝水"
  },
  "sunlit_district__flower_planters": {
   "m": 0.7,
   "kind": "reacts",
   "why": "向陽區的花",
-  "made_of": ["plant"]
+  "made_of": ["plant"],
+  "who": "住戶",
+  "use": "種在門前",
+  "no_impact": "軟的：人走過會晃"
  },
  "basement_door__fuse_box": {
   "m": 0.97,
-  "kind": "moves",
+  "kind": "reacts",
   "why": "舊電表",
   "todo": "電表轉盤在轉",
-  "made_of": ["power", "metal"]
+  "made_of": ["power", "metal"],
+  "who": "夾層的水電工",
+  "use": "夾層的舊電表"
  },
  "harbor_plaza__loudspeaker_pole": {
   "m": 3.17,
-  "kind": "moves",
+  "kind": "reacts",
   "why": "廣場廣播",
-  "made_of": ["power", "metal"]
+  "made_of": ["power", "metal"],
+  "who": "塔裡的廣播室",
+  "use": "整個廣場都聽得到"
  },
  "harbor_plaza__plaza_benches": {
   "m": 0.7,
-  "kind": "still",
+  "kind": "reacts",
   "why": "廣場的長椅",
-  "made_of": ["wood"]
+  "made_of": ["wood"],
+  "who": "廣場的管理員",
+  "use": "等進塔的人坐"
  },
  "sluice_hall__water_level_gauge_tower": {
   "m": 2.99,
-  "kind": "used",
+  "kind": "reacts",
   "why": "看閘門水位",
-  "made_of": ["metal", "glass"]
+  "made_of": ["metal", "glass"],
+  "who": "泵室的技工",
+  "use": "看水位到哪裡"
  },
  "harbor_plaza__lift_control_box": {
   "m": 1.14,
-  "kind": "used",
+  "kind": "reacts",
   "why": "叫貨梯",
-  "made_of": ["power", "metal"]
+  "made_of": ["power", "metal"],
+  "who": "碼頭的搬運工",
+  "use": "叫貨梯上來"
  },
  "harbor_plaza__queue_barriers": {
   "m": 0.88,
   "kind": "reacts",
   "why": "排隊動線",
-  "todo": "碰到會晃",
-  "made_of": ["metal"]
+  "made_of": ["metal"],
+  "who": "塔裡的保全",
+  "use": "把人排成一列"
  },
  "sluice_hall__release_console": {
   "m": 1.23,
-  "kind": "used",
+  "kind": "reacts",
   "why": "控制放水",
-  "made_of": ["screen", "power"]
+  "made_of": ["screen", "power"],
+  "who": "泵室的技工",
+  "use": "控制放水"
  },
  "sluice_hall__orange_flood_lamp": {
   "m": 0.6,
-  "kind": "used",
+  "kind": "reacts",
   "why": "放水時的警示燈",
   "later": true,
-  "made_of": ["power", "metal"]
+  "made_of": ["power", "metal"],
+  "who": "泵室的技工",
+  "use": "放水時亮，叫人離開"
  },
  "abandoned_factory__rust_tank": {
   "m": 2.29,
-  "kind": "still",
+  "kind": "reacts",
   "why": "停用的儲槽",
-  "made_of": ["liquid", "metal"]
+  "made_of": ["liquid", "metal"],
+  "who": "廠裡的鍋爐工",
+  "use": "存冷卻水，早就空了"
  },
  "abandoned_factory__scrap_pile": {
   "m": 0.97,
-  "kind": "still",
+  "kind": "reacts",
   "why": "拆下來等賣的廢鐵",
-  "made_of": ["metal", "loose"]
+  "made_of": ["metal", "loose"],
+  "who": "撿廢鐵的人",
+  "use": "拆下來等人來秤重"
  },
  "factory_office__stopped_clock": {
   "m": 0.48,
-  "kind": "still",
+  "kind": "reacts",
   "why": "停在停產那天，不走",
-  "made_of": ["glass"]
+  "made_of": ["glass"],
+  "who": "舊廠辦公室",
+  "use": "停在停產那一天，沒人上發條"
  },
  "abandoned_factory__fallen_beam_rubble": {
   "m": 1.49,
-  "kind": "still",
+  "kind": "reacts",
   "why": "塌下來的樑",
-  "made_of": ["stone", "metal"]
+  "made_of": ["stone", "metal"],
+  "who": "沒有人：屋頂塌下來的",
+  "use": "擋住半條路的樑和碎塊"
  },
  "basement_door__wet_floor_sign": {
   "m": 0.95,
-  "kind": "still",
+  "kind": "reacts",
   "why": "剛拖過地",
   "later": true,
-  "made_of": ["loose", "water"]
+  "made_of": ["loose", "water"],
+  "who": "清潔的人",
+  "use": "剛拖過，叫人慢慢走"
  },
  "abandoned_factory__cleaner_gear_case": {
   "m": 0.97,
-  "kind": "moves",
+  "kind": "reacts",
   "why": "清理隊帶來的箱子",
-  "made_of": ["metal"]
+  "made_of": ["metal"],
+  "who": "清理隊",
+  "use": "裝清掃機的零件與電池"
  },
  "factory_office__desk_with_ledger": {
   "m": 1.2,
-  "kind": "moves",
+  "kind": "reacts",
   "why": "廠長的桌子",
-  "made_of": ["wood", "power"]
+  "made_of": ["wood", "power"],
+  "who": "廠長",
+  "use": "記原帳的桌子"
  },
  "factory_office__filing_cabinet": {
   "m": 1.23,
-  "kind": "still",
+  "kind": "reacts",
   "why": "放員工資料",
-  "made_of": ["metal"]
+  "made_of": ["metal"],
+  "who": "廠裡的會計",
+  "use": "員工資料，一人一份"
  },
  "recording_booth__reel_recorder": {
   "m": 0.53,
-  "kind": "moves",
+  "kind": "reacts",
   "why": "錄音用",
-  "made_of": ["power"]
+  "made_of": ["power"],
+  "who": "廠長",
+  "use": "開會時錄下來"
  },
  "abandoned_factory__spalled_concrete": {
   "m": 2.99,
-  "kind": "still",
+  "kind": "reacts",
   "why": "牆面剝落",
-  "made_of": ["stone"]
+  "made_of": ["stone"],
+  "who": "沒有人：滲水剝落的",
+  "use": "牆裡的鋼筋露出來"
  },
  "broadcast_roof__generator_unit": {
   "m": 1.32,
-  "kind": "moves",
+  "kind": "reacts",
   "why": "廣播站備用發電機",
-  "made_of": ["power", "metal"]
+  "made_of": ["power", "metal"],
+  "who": "廣播站的技工",
+  "use": "停電時供屋頂的機器用電"
  },
  "abandoned_factory__danger_plate": {
   "m": 0.44,
-  "kind": "still",
+  "kind": "reacts",
   "why": "警告標示",
-  "made_of": ["metal", "loose"]
+  "made_of": ["metal", "loose"],
+  "who": "廠裡的安全員",
+  "use": "叫人不要越線"
  },
  "abandoned_factory__torn_sheet_wall": {
   "m": 4.04,
-  "kind": "still",
+  "kind": "reacts",
   "why": "被撞開的浪板牆",
   "todo": "風大時鐵皮輕晃",
-  "made_of": ["metal"]
+  "made_of": ["metal"],
+  "who": "撞進來的車",
+  "use": "浪板牆撕開一道口子"
  },
  "nursing_ward__bedside_radio": {
   "m": 0.25,
   "kind": "moves",
   "why": "病人聽的收音機",
   "later": true,
-  "made_of": ["power", "loose"]
+  "made_of": ["power", "loose"],
+  "who": "棠",
+  "use": "睡不著的時候聽",
+  "no_impact": "故事要用的收音機"
  },
  "basement__kerosene_heater": {
   "m": 0.66,
@@ -991,9 +1085,11 @@
  },
  "abandoned_factory__cut_shelf": {
   "m": 1.64,
-  "kind": "still",
+  "kind": "reacts",
   "why": "有人切到一半、又走回來看的貨架（NE-609）",
-  "made_of": ["metal"]
+  "made_of": ["metal"],
+  "who": "清掃隊長「裁」，切到一半走開，又走回來切完",
+  "use": "廠裡放料的貨架，現在只剩一截"
  },
  "basement_door__storage_rack": {
   "m": 1.8,
@@ -1401,53 +1497,66 @@
   "m": 0.92,
   "kind": "reacts",
   "why": "阿梨家的傘",
-  "todo": "碰到會晃",
-  "made_of": ["paper", "loose"]
+  "made_of": ["paper", "loose"],
+  "who": "阿梨",
+  "use": "出門撐的傘，破了自己補",
+  "no_impact": "軟的：碰到會晃"
  },
  "ali_kitchen__small_table": {
   "m": 0.7,
-  "kind": "still",
+  "kind": "reacts",
   "why": "阿梨吃飯的桌子",
-  "made_of": ["wood"]
+  "made_of": ["wood"],
+  "who": "阿梨",
+  "use": "一個人吃飯，桌布蓋住缺角"
  },
  "ali_kitchen__window_apron": {
   "m": 1.06,
-  "kind": "moves",
+  "kind": "reacts",
   "why": "晾圍裙",
-  "todo": "圍裙輕擺",
-  "made_of": ["glass", "cloth"]
+  "made_of": ["glass", "cloth"],
+  "who": "阿梨",
+  "use": "窗邊晾圍裙和抹布"
  },
  "ali_kitchen__sink_drying_rack": {
   "m": 1.19,
-  "kind": "moves",
+  "kind": "reacts",
   "why": "洗碗",
-  "todo": "水龍頭滴水",
-  "made_of": ["water", "loose"]
+  "made_of": ["water", "loose"],
+  "who": "阿梨",
+  "use": "洗碗晾碗，水龍頭關不緊"
  },
  "ali_kitchen__spice_shelf": {
   "m": 0.62,
   "kind": "reacts",
   "why": "煮麵用的調味料",
-  "todo": "勺子會晃",
-  "made_of": ["loose", "glass"]
+  "made_of": ["loose", "glass"],
+  "who": "阿梨",
+  "use": "調味料和勺子，伸手就拿得到"
  },
  "ali_kitchen__soup_stove": {
   "m": 1.06,
-  "kind": "moves",
+  "kind": "reacts",
   "why": "煮湯",
-  "made_of": ["hot", "steam"]
+  "made_of": ["hot", "steam"],
+  "who": "阿梨",
+  "use": "整天滾著一鍋湯，替街坊煮"
  },
  "ali_kitchen__small_fridge": {
   "m": 1.14,
-  "kind": "moves",
+  "kind": "reacts",
   "why": "家裡的冰箱",
-  "made_of": ["power", "metal"]
+  "made_of": ["power", "metal"],
+  "who": "阿梨",
+  "use": "冰剩下的湯和菜"
  },
  "ali_kitchen__recipe_notes": {
   "m": 0.53,
-  "kind": "still",
+  "kind": "reacts",
   "why": "食譜",
-  "made_of": ["paper"]
+  "made_of": ["paper"],
+  "who": "阿梨",
+  "use": "手寫的食譜，煮的時候抬頭看"
  },
  "harbor_street__umbrella_vending": {
   "m": 1.67,
@@ -1475,54 +1584,70 @@
  },
  "yong_hideout__isolation_diagram": {
   "m": 0.88,
-  "kind": "still",
+  "kind": "reacts",
   "why": "阿勇的隔離箱圖",
-  "made_of": ["paper"]
+  "made_of": ["paper"],
+  "who": "阿勇",
+  "use": "照著圖裝隔離箱"
  },
  "yong_hideout__isolation_box": {
   "m": 2.1,
-  "kind": "still",
+  "kind": "reacts",
   "why": "小薇在裡面",
   "note": "劇情物件",
-  "later": true,
-  "made_of": ["metal", "glass"]
+  "made_of": ["metal", "glass"],
+  "who": "阿勇",
+  "use": "把人的連線隔開"
  },
  "yong_hideout__money_sacks": {
   "m": 0.7,
   "kind": "still",
   "why": "收來的錢",
-  "made_of": ["cloth", "paper"]
+  "made_of": ["cloth", "paper"],
+  "who": "阿勇的人",
+  "use": "剛收回來還沒點的錢",
+  "no_impact": "軟的一袋一袋，子彈打進去不響"
  },
  "common__unsent_dunning_letters": {
   "m": 0.18,
   "kind": "still",
   "why": "沒寄出去的單子",
-  "made_of": ["paper"]
+  "made_of": ["paper"],
+  "who": "阿勇",
+  "use": "沒寄出去的催收單",
+  "no_impact": "故事要看的東西"
  },
  "yong_hideout__xiaowei_bed": {
   "m": 0.75,
-  "kind": "moves",
+  "kind": "reacts",
   "why": "小薇的床",
-  "made_of": ["cloth"]
+  "made_of": ["cloth"],
+  "who": "小薇",
+  "use": "她睡的床"
  },
  "yong_hideout__toy_corner": {
   "m": 0.4,
-  "kind": "still",
+  "kind": "reacts",
   "why": "小薇的玩具",
-  "later": true,
-  "made_of": ["loose", "cloth"]
+  "made_of": ["loose", "cloth"],
+  "who": "小薇",
+  "use": "玩具，阿勇一件一件買的"
  },
  "yong_hideout__xiaowei_chair_umbrella": {
   "m": 0.82,
-  "kind": "used",
+  "kind": "reacts",
   "why": "小薇坐的位子",
-  "made_of": ["wood", "cloth"]
+  "made_of": ["wood", "cloth"],
+  "who": "小薇",
+  "use": "坐在床邊畫畫"
  },
  "yong_hideout__banker_desk": {
   "m": 1.2,
-  "kind": "moves",
+  "kind": "reacts",
   "why": "阿勇算帳",
-  "made_of": ["wood", "paper"]
+  "made_of": ["wood", "paper"],
+  "who": "阿勇",
+  "use": "每天在這裡算帳"
  },
  "yong_hideout__notched_desk": {
   "m": 1.2,
@@ -1534,98 +1659,127 @@
  },
  "yong_hideout__ledger_wall": {
   "m": 2.02,
-  "kind": "still",
+  "kind": "reacts",
   "why": "所有人的債",
-  "made_of": ["paper"]
+  "made_of": ["paper"],
+  "who": "阿勇",
+  "use": "所有人的債"
  },
  "yong_hideout__teller_cage": {
   "m": 2.2,
-  "kind": "still",
+  "kind": "reacts",
   "why": "繳錢的窗口",
   "note": "只有燈光",
-  "later": true,
-  "made_of": ["metal"]
+  "made_of": ["metal"],
+  "who": "阿勇",
+  "use": "來還錢的人隔著鐵欄繳"
  },
  "yong_hideout__ledger_cabinet": {
   "m": 1.85,
-  "kind": "still",
+  "kind": "reacts",
   "why": "帳本",
-  "made_of": ["wood", "paper"]
+  "made_of": ["wood", "paper"],
+  "who": "阿勇",
+  "use": "一格一格的帳冊"
  },
  "yong_hideout__pendant_bulbs": {
   "m": 0.88,
-  "kind": "moves",
+  "kind": "reacts",
   "why": "帳房的燈",
-  "made_of": ["hanging", "power"]
+  "made_of": ["hanging", "power"],
+  "who": "阿勇",
+  "use": "照著點錢的地方"
  },
  "ch2_medic_transport__loader_body": {
   "m": 1.41,
-  "kind": "moves",
+  "kind": "reacts",
   "why": "裝卸機本體",
   "todo": "警示燈",
-  "made_of": ["metal", "power"]
+  "made_of": ["metal", "power"],
+  "who": "阿勇的人",
+  "use": "搬櫃子和人的裝卸機"
  },
  "ch2_medic_transport__vent_window": {
   "m": 0.55,
-  "kind": "still",
+  "kind": "reacts",
   "why": "通風",
-  "made_of": ["glass", "metal"]
+  "made_of": ["glass", "metal"],
+  "who": "蓋樓的人",
+  "use": "帳房的通風窗"
  },
  "dock_warehouse__bridge_ladder_up": {
   "m": 1.41,
-  "kind": "used",
+  "kind": "reacts",
   "why": "收起的橋梯",
-  "made_of": ["metal"]
+  "made_of": ["metal"],
+  "who": "代收處",
+  "use": "收起來就沒人過得去"
  },
  "dock_warehouse__collection_book_stand": {
   "m": 1.01,
-  "kind": "still",
+  "kind": "reacts",
   "why": "簽收貨物",
-  "made_of": ["wood", "paper"]
+  "made_of": ["wood", "paper"],
+  "who": "代收處",
+  "use": "簽收貨物的簿子"
  },
  "dock_warehouse__drying_desk": {
   "m": 1.32,
-  "kind": "moves",
+  "kind": "reacts",
   "why": "烘乾泡水文件",
-  "todo": "桌邊風扇轉動",
-  "made_of": ["wood", "paper"]
+  "made_of": ["wood", "paper"],
+  "who": "代收處",
+  "use": "烘乾泡過水的單子"
  },
  "night_harbor__fishing_nets_pile": {
   "m": 1.14,
   "kind": "moves",
   "why": "漁民晾網",
-  "made_of": ["cloth"]
+  "made_of": ["cloth"],
+  "who": "漁民",
+  "use": "收工後晾在棚下",
+  "no_impact": "軟的：碰到會晃"
  },
  "revival_lounge__commission_terminal": {
   "m": 1.41,
-  "kind": "moves",
+  "kind": "reacts",
   "why": "看委託",
-  "todo": "螢幕掃描",
-  "made_of": ["screen", "power"]
+  "made_of": ["screen", "power"],
+  "who": "復原館的人",
+  "use": "誰都能用的委託終端"
  },
  "guest_book_room__guest_book_table": {
   "m": 0.92,
-  "kind": "still",
+  "kind": "reacts",
   "why": "客人留言",
-  "made_of": ["wood", "paper"]
+  "made_of": ["wood", "paper"],
+  "who": "復原館的人",
+  "use": "客人走之前留一句話"
  },
  "guest_book_room__paper_floor_lamp": {
   "m": 1.32,
-  "kind": "moves",
+  "kind": "reacts",
   "why": "客房的燈",
-  "made_of": ["paper", "power"]
+  "made_of": ["paper", "power"],
+  "who": "復原館的人",
+  "use": "照著客人簿"
  },
  "common__name_cubby_shelf": {
   "m": 0.79,
-  "kind": "still",
+  "kind": "reacts",
   "why": "醒來的人寄放東西",
-  "made_of": ["wood"]
+  "made_of": ["wood"],
+  "who": "復原館的人",
+  "use": "醒來的人寄放東西，一人一格"
  },
  "common__soup_flask_note": {
   "m": 0.18,
   "kind": "used",
   "why": "留給人的湯",
-  "made_of": ["liquid", "paper"]
+  "made_of": ["liquid", "paper"],
+  "who": "阿梨",
+  "use": "託人留給醒來的人喝",
+  "no_impact": "送到的湯，後面的戲要用"
  },
  "neon_market__cut_lock_gate": {
   "m": 2.2,
@@ -1702,454 +1856,593 @@
  },
  "radio_workbench__worn_stool": {
   "m": 0.62,
-  "kind": "still",
+  "kind": "reacts",
   "why": "修收音機坐的",
-  "made_of": ["wood"]
+  "made_of": ["wood"],
+  "who": "老K",
+  "use": "修東西時坐"
  },
  "radio_workbench__radio_open_bench": {
   "m": 0.88,
-  "kind": "moves",
+  "kind": "reacts",
   "why": "拆開修的收音機",
-  "made_of": ["power", "wood"]
+  "made_of": ["power", "wood"],
+  "who": "老K",
+  "use": "拆開修到一半的收音機"
  },
  "rooftop__cut_cable_box": {
   "m": 1.32,
   "kind": "reacts",
   "why": "被剪斷的線路",
-  "made_of": ["power", "metal"]
+  "made_of": ["power", "metal"],
+  "who": "剪線的人",
+  "use": "整棟樓的訊號線，被人剪斷"
  },
  "rooftop__skylight_hatch": {
   "m": 0.62,
-  "kind": "moves",
+  "kind": "reacts",
   "why": "頂樓天窗",
-  "made_of": ["glass", "metal"]
+  "made_of": ["glass", "metal"],
+  "who": "蓋樓的人",
+  "use": "樓梯間的天窗"
  },
  "clinic__report_cabinet": {
   "m": 1.67,
-  "kind": "still",
+  "kind": "reacts",
   "why": "診所報表",
-  "made_of": ["metal"]
+  "made_of": ["metal"],
+  "who": "芷姐",
+  "use": "每一季的公開報表"
  },
  "revival_room__vitals_monitor": {
   "m": 1.14,
-  "kind": "moves",
+  "kind": "reacts",
   "why": "看生命徵象",
-  "made_of": ["screen", "power"]
+  "made_of": ["screen", "power"],
+  "who": "診所的醫生",
+  "use": "看醒過來的人心跳穩不穩"
  },
  "control_room__whiteboard_notes": {
   "m": 1.14,
-  "kind": "still",
+  "kind": "reacts",
   "why": "值班室討論",
-  "made_of": ["paper"]
+  "made_of": ["paper"],
+  "who": "值班的醫生",
+  "use": "交班時寫給下一班"
  },
  "revival_room__restore_control_panel": {
   "m": 1.06,
-  "kind": "moves",
+  "kind": "reacts",
   "why": "控制復原",
-  "made_of": ["screen", "power"]
+  "made_of": ["screen", "power"],
+  "who": "診所的醫生",
+  "use": "控制復原艙"
  },
  "common__numbered_thermos_cups": {
   "m": 0.24,
-  "kind": "still",
+  "kind": "reacts",
   "why": "值班的人各一個",
-  "made_of": ["liquid", "loose"]
+  "made_of": ["liquid", "loose"],
+  "who": "值班的人",
+  "use": "一人一個，寫了編號"
  },
  "gate_hall__queue_stanchions": {
   "m": 0.88,
   "kind": "reacts",
   "why": "排隊動線",
-  "todo": "繩子會晃",
-  "made_of": ["cloth", "metal"]
+  "made_of": ["cloth", "metal"],
+  "who": "塔裡的保全",
+  "use": "讓人排成一列進門"
  },
  "gate_hall__scanner_gate": {
   "m": 1.19,
-  "kind": "moves",
+  "kind": "reacts",
   "why": "進塔的門禁",
   "todo": "刷卡燈",
-  "made_of": ["metal", "power"]
+  "made_of": ["metal", "power"],
+  "who": "塔裡的保全",
+  "use": "刷了證才開的閘門"
  },
  "gate_hall__pass_kiosk": {
   "m": 1.5,
-  "kind": "moves",
+  "kind": "reacts",
   "why": "換證",
-  "todo": "螢幕掃描",
-  "made_of": ["screen", "power"]
+  "made_of": ["screen", "power"],
+  "who": "塔裡的保全",
+  "use": "換一天的通行證"
  },
  "gate_hall__inspection_table": {
   "m": 0.79,
-  "kind": "still",
+  "kind": "reacts",
   "why": "檢查隨身物品",
-  "made_of": ["metal", "loose"]
+  "made_of": ["metal", "loose"],
+  "who": "塔裡的保全",
+  "use": "翻進塔的人的包"
  },
  "gate_hall__notice_board": {
   "m": 0.88,
-  "kind": "still",
-  "why": "門禁公告",
-  "made_of": ["paper"]
+  "kind": "reacts",
+  "why": "管這道門的人貼的名單與規定",
+  "made_of": ["paper"],
+  "who": "管這道門的人",
+  "use": "貼名單和規定"
  },
  "clinic__gatekeeper_desk": {
   "m": 1.06,
-  "kind": "still",
+  "kind": "reacts",
   "why": "守門人的櫃台",
-  "made_of": ["wood"]
+  "made_of": ["wood"],
+  "who": "守門人",
+  "use": "登記進塔的人"
  },
  "gate_hall__desk_stool": {
   "m": 0.39,
   "kind": "reacts",
   "why": "守門人坐的凳子",
-  "todo": "碰到會晃",
-  "made_of": ["loose"]
+  "made_of": ["loose"],
+  "who": "守門人",
+  "use": "坐著值夜班"
  },
  "gate_hall__guard_booth": {
   "m": 2.4,
-  "kind": "still",
+  "kind": "reacts",
   "why": "守門人值班",
   "note": "只有燈光",
-  "later": true,
-  "made_of": ["glass", "metal"]
+  "made_of": ["glass", "metal"],
+  "who": "塔裡的保全",
+  "use": "守門人值班的崗亭"
  },
  "gate_hall__camera_mast": {
   "m": 0.35,
-  "kind": "moves",
+  "kind": "reacts",
   "why": "拍進出的人",
   "todo": "慢慢左右轉",
-  "later": true,
-  "made_of": ["power", "metal"]
+  "made_of": ["power", "metal"],
+  "who": "塔裡的保全",
+  "use": "拍每一個進出的人"
  },
  "common__seep": {
   "m": 1.7,
   "kind": "moves",
   "why": "樓板接縫滲水",
   "todo": "水滴",
-  "made_of": ["none"]
+  "made_of": ["none"],
+  "who": "沒有人：樓板接縫滲下來的",
+  "use": "牆上的水痕",
+  "no_impact": "牆上的水痕，不是一件東西"
  },
  "sun_patch": {
   "m": 2.58,
   "kind": "still",
   "why": "天窗的光",
   "note": "只有光",
-  "made_of": ["none"]
+  "made_of": ["none"],
+  "who": "沒有人：天窗照下來的",
+  "use": "一塊真的陽光",
+  "no_impact": "光，不是一件東西"
  },
  "sunlit_district__viewing_frame": {
   "m": 1.49,
-  "kind": "still",
+  "kind": "reacts",
   "why": "看風景的框",
-  "made_of": ["metal"]
+  "made_of": ["metal"],
+  "who": "管委會",
+  "use": "讓人站著看塔頂的花園"
  },
  "sunlit_district__white_bench": {
   "m": 0.75,
-  "kind": "still",
+  "kind": "reacts",
   "why": "向陽區休息",
-  "made_of": ["wood"]
+  "made_of": ["wood"],
+  "who": "管委會",
+  "use": "散步的人坐"
  },
  "sunlit_district__street_clock": {
   "m": 2.64,
-  "kind": "moves",
+  "kind": "reacts",
   "why": "街上看時間",
   "todo": "指針",
-  "made_of": ["glass", "metal"]
+  "made_of": ["glass", "metal"],
+  "who": "管委會",
+  "use": "街上看時間"
  },
  "mezzanine__pipe_manifold": {
   "m": 2.64,
-  "kind": "moves",
+  "kind": "reacts",
   "why": "閥門與壓力表",
   "todo": "接頭漏氣",
-  "made_of": ["metal", "steam"]
+  "made_of": ["metal", "steam"],
+  "who": "夾層的水電工",
+  "use": "整層樓的水從這裡分出去"
  },
  "mezzanine__notice_terminal": {
   "m": 1.41,
-  "kind": "moves",
+  "kind": "reacts",
   "why": "看公共通知",
-  "todo": "螢幕掃描",
-  "made_of": ["screen", "power"]
+  "made_of": ["screen", "power"],
+  "who": "夾層的管理員",
+  "use": "查公共通知"
  },
  "clinic__public_rate_poster": {
   "m": 1.14,
-  "kind": "still",
+  "kind": "reacts",
   "why": "宣導海報",
-  "made_of": ["paper"]
+  "made_of": ["paper"],
+  "who": "診所",
+  "use": "公開的收費，貼給所有人看"
  },
  "tianqiong_corridor__petition_box": {
   "m": 1.32,
-  "kind": "still",
+  "kind": "reacts",
   "why": "投公文",
-  "made_of": ["paper", "metal"]
+  "made_of": ["paper", "metal"],
+  "who": "天穹",
+  "use": "公文投進去，三天內回"
  },
  "tianqiong_corridor__portrait_frame": {
   "m": 1.76,
-  "kind": "still",
+  "kind": "reacts",
   "why": "畫像",
-  "made_of": ["glass", "wood"]
+  "made_of": ["glass", "wood"],
+  "who": "天穹",
+  "use": "老闆的畫像"
  },
  "tianqiong_corridor__sleek_bench": {
   "m": 0.48,
-  "kind": "still",
+  "kind": "reacts",
   "why": "走廊等人",
-  "made_of": ["wood"]
+  "made_of": ["wood"],
+  "who": "天穹",
+  "use": "來辦事的人坐著等"
  },
  "tianqiong_corridor__frosted_partition": {
   "m": 2.29,
-  "kind": "still",
+  "kind": "reacts",
   "why": "隔開辦公室",
-  "made_of": ["glass"]
+  "made_of": ["glass"],
+  "who": "天穹",
+  "use": "隔開走廊和辦公室"
  },
  "tianqiong_corridor__cloud_sculpture": {
   "m": 1.32,
-  "kind": "still",
+  "kind": "reacts",
   "why": "擺設品",
-  "made_of": ["metal"]
+  "made_of": ["metal"],
+  "who": "天穹",
+  "use": "給客人看的擺飾"
  },
  "tianqiong_corridor__modern_planter": {
   "m": 1.32,
   "kind": "reacts",
   "why": "走廊的植物",
-  "made_of": ["plant"]
+  "made_of": ["plant"],
+  "who": "天穹",
+  "use": "走廊的盆栽",
+  "no_impact": "軟的：人走過會晃"
  },
  "tianqiong_corridor__water_cooler": {
   "m": 1.3,
-  "kind": "moves",
+  "kind": "reacts",
   "why": "辦公室飲水",
   "todo": "水桶偶爾冒泡",
-  "later": true,
-  "made_of": ["liquid", "power"]
+  "made_of": ["liquid", "power"],
+  "who": "天穹",
+  "use": "等的人喝水"
  },
  "common__ac_service_hatch": {
   "m": 0.41,
-  "kind": "still",
+  "kind": "reacts",
   "why": "空調維修口",
-  "made_of": ["metal", "paper"]
+  "made_of": ["metal", "paper"],
+  "who": "空調工",
+  "use": "維修口，蓋子鎖不緊"
  },
  "harbor_plaza__outer_ladder_up": {
   "m": 1.32,
-  "kind": "used",
+  "kind": "reacts",
   "why": "收起的梯子",
-  "made_of": ["metal"]
+  "made_of": ["metal"],
+  "who": "泵室的技工",
+  "use": "收在上面，要從裡面放下來"
  },
  "sluice_hall__drain_wheel": {
   "m": 1.23,
-  "kind": "used",
+  "kind": "reacts",
   "why": "排水的手輪",
-  "made_of": ["metal"]
+  "made_of": ["metal"],
+  "who": "泵室的技工",
+  "use": "手動排水"
  },
  "sluice_hall__hydraulic_piston": {
   "m": 2.99,
-  "kind": "still",
+  "kind": "reacts",
   "why": "推閘門的油壓桿",
-  "made_of": ["metal", "liquid"]
+  "made_of": ["metal", "liquid"],
+  "who": "泵室的技工",
+  "use": "推閘門"
  },
  "sluice_hall__branch_panel_closed": {
   "m": 1.32,
-  "kind": "used",
+  "kind": "reacts",
   "why": "泵室配電",
-  "made_of": ["power", "metal"]
+  "made_of": ["power", "metal"],
+  "who": "泵室的技工",
+  "use": "分路的配電盤"
  },
  "control_room__cable_bundle_floor": {
   "m": 0.48,
-  "kind": "still",
+  "kind": "reacts",
   "why": "臨時拉的線",
-  "made_of": ["power"]
+  "made_of": ["power"],
+  "who": "值班的技工",
+  "use": "臨時接到水泵的電線"
  },
  "mezzanine__drip_basin": {
   "m": 0.53,
-  "kind": "moves",
+  "kind": "reacts",
   "why": "接冷凝水",
-  "made_of": ["liquid", "water"]
+  "made_of": ["liquid", "water"],
+  "who": "泵室的技工",
+  "use": "接管子滴下來的冷凝水"
  },
  "sluice_hall__main_switchboard": {
   "m": 1.85,
-  "kind": "moves",
+  "kind": "reacts",
   "why": "泵室總電源",
-  "made_of": ["power", "metal"]
+  "made_of": ["power", "metal"],
+  "who": "泵室的技工",
+  "use": "整個泵室的總電源"
  },
  "common__staff_badge": {
   "m": 0.18,
   "kind": "used",
   "why": "有人掉的識別證",
   "later": true,
-  "made_of": ["loose", "hanging"]
+  "made_of": ["loose", "hanging"],
+  "who": "走得很急的人",
+  "use": "掉在地上的識別證",
+  "no_impact": "故事要看的東西"
  },
  "clearwater__brochure_rack": {
   "m": 1.14,
-  "kind": "still",
+  "kind": "reacts",
   "why": "宣傳冊",
-  "made_of": ["paper"]
+  "made_of": ["paper"],
+  "who": "林小姐",
+  "use": "讓客人拿建案的介紹"
  },
  "clearwater__reception_desk": {
   "m": 1.01,
-  "kind": "still",
+  "kind": "reacts",
   "why": "接待",
-  "made_of": ["wood"]
+  "made_of": ["wood"],
+  "who": "林小姐",
+  "use": "接待看房的人"
  },
  "clearwater__tall_floor_plant": {
   "m": 1.67,
   "kind": "reacts",
   "why": "接待室的植物",
-  "made_of": ["plant"]
+  "made_of": ["plant"],
+  "who": "林小姐",
+  "use": "樣品房的擺飾，一週換一盆",
+  "no_impact": "軟的：人走過會晃"
  },
  "clearwater__window_chair": {
   "m": 0.88,
-  "kind": "still",
+  "kind": "reacts",
   "why": "等人的椅子",
-  "made_of": ["wood"]
+  "made_of": ["wood"],
+  "who": "林小姐",
+  "use": "讓客人坐著看窗外"
  },
  "clearwater__sun_chart_notes": {
   "m": 0.4,
-  "kind": "still",
+  "kind": "reacts",
   "why": "凜算的",
-  "made_of": ["paper"]
+  "made_of": ["paper"],
+  "who": "凜",
+  "use": "算幾點太陽照得到這扇窗"
  },
  "clearwater__white_curtains": {
   "m": 2.11,
   "kind": "moves",
   "why": "窗簾",
-  "made_of": ["cloth"]
+  "made_of": ["cloth"],
+  "who": "林小姐",
+  "use": "把窗外遮成一片白",
+  "no_impact": "軟的：自己會飄，人走過會晃"
  },
  "clearwater__rain_sound_machine": {
   "m": 0.66,
-  "kind": "moves",
+  "kind": "reacts",
   "why": "放雨聲助眠",
-  "made_of": ["power", "wood"]
+  "made_of": ["power", "wood"],
+  "who": "林小姐",
+  "use": "放雨聲，讓客人覺得睡得著"
  },
  "clearwater__sill_with_coin": {
   "m": 0.44,
   "kind": "used",
   "why": "舊硬幣",
-  "made_of": ["wood", "loose"]
+  "made_of": ["wood", "loose"],
+  "who": "以前住這裡的人",
+  "use": "窗台上忘了帶走的硬幣",
+  "no_impact": "故事要看的東西"
  },
  "clearwater__plain_wall_clock": {
   "m": 0.35,
-  "kind": "moves",
+  "kind": "reacts",
   "why": "安靜的鐘",
   "todo": "秒針",
-  "later": true,
-  "made_of": ["glass"]
+  "made_of": ["glass"],
+  "who": "林小姐",
+  "use": "樣品房裡裝作有人住"
  },
  "abandoned_factory__oil_drum_spill": {
   "m": 0.79,
-  "kind": "still",
+  "kind": "reacts",
   "why": "打翻的油",
-  "made_of": ["liquid", "metal"]
+  "made_of": ["liquid", "metal"],
+  "who": "停產時的工人",
+  "use": "空油桶倒了，油乾在地上"
  },
  "abandoned_factory__collapsed_roof": {
   "m": 4.04,
-  "kind": "moves",
+  "kind": "reacts",
   "why": "屋頂塌了",
-  "made_of": ["metal", "stone"]
+  "made_of": ["metal", "stone"],
+  "who": "沒有人：漏了幾年自己塌的",
+  "use": "露出屋頂的骨架，水從這裡下來"
  },
  "abandoned_factory__ruin_view_gray": {
   "m": 2.64,
-  "kind": "still",
+  "kind": "reacts",
   "why": "牆破了，看得到外面",
-  "made_of": ["stone"]
+  "made_of": ["stone"],
+  "who": "沒有人：外牆塌的",
+  "use": "看得到外面的破洞"
  },
  "rain_chase_alley__wall_pipe_run": {
   "m": 2.64,
-  "kind": "moves",
+  "kind": "reacts",
   "why": "牆上的水管與電線",
-  "todo": "水龍頭滴水",
-  "made_of": ["metal", "water"]
+  "made_of": ["metal", "water"],
+  "who": "管線工",
+  "use": "牆上的水管，接頭一直滴"
  },
  "basement_door__junk_pile": {
   "m": 0.7,
-  "kind": "still",
+  "kind": "reacts",
   "why": "雨天用具",
-  "made_of": ["loose", "liquid"]
+  "made_of": ["loose", "liquid"],
+  "who": "清潔的人",
+  "use": "接漏水的桶子和拖把"
  },
  "abandoned_factory__ruin_view_brick": {
   "m": 3.25,
-  "kind": "still",
+  "kind": "reacts",
   "why": "牆破了，看得到外面",
-  "made_of": ["stone"]
+  "made_of": ["stone"],
+  "who": "沒有人：外牆塌的",
+  "use": "看得到外面的破洞"
  },
  "abandoned_factory__dock_shutter_bent": {
   "m": 2.2,
-  "kind": "still",
+  "kind": "reacts",
   "why": "被車撞壞",
-  "made_of": ["metal"]
+  "made_of": ["metal"],
+  "who": "倒車的司機",
+  "use": "貨門，撞歪後關不上也拉不開"
  },
  "factory_office__toppled_chair": {
   "m": 0.95,
-  "kind": "still",
+  "kind": "reacts",
   "why": "辦公室搬走時留下",
-  "todo": "碰到會轉",
-  "later": true,
-  "made_of": ["loose"]
+  "made_of": ["loose"],
+  "who": "走掉的人",
+  "use": "輪子掉了的辦公椅"
  },
  "abandoned_factory__burst_main_pipe": {
   "m": 2.29,
-  "kind": "moves",
+  "kind": "reacts",
   "why": "爆管",
-  "made_of": ["metal", "water"]
+  "made_of": ["metal", "water"],
+  "who": "管線工",
+  "use": "送水的主管，凍裂後沒人關"
  },
  "abandoned_factory__fallen_cable_tray": {
   "m": 1.76,
   "kind": "reacts",
   "why": "線槽掉下來",
-  "todo": "電線會晃",
-  "made_of": ["metal", "power"]
+  "made_of": ["metal", "power"],
+  "who": "電工",
+  "use": "架著全廠的電線，一頭掉下來了"
  },
  "abandoned_factory__patched_plates": {
   "m": 2.02,
-  "kind": "still",
+  "kind": "reacts",
   "why": "有人補過牆",
-  "made_of": ["metal"]
+  "made_of": ["metal"],
+  "who": "清理隊",
+  "use": "補牆上的洞，擋風擋雨"
  },
  "nursing_ward__linden_seated": {
   "m": 1.38,
   "kind": "still",
   "why": "棠坐著等",
   "note": "劇情人物",
-  "made_of": ["none"]
+  "made_of": ["none"],
+  "who": "棠",
+  "use": "她坐在床邊等",
+  "no_impact": "是人，不是東西"
  },
  "nursing_ward__scarf": {
   "m": 1.06,
   "kind": "reacts",
   "why": "棠的圍巾",
-  "todo": "碰到會晃",
-  "made_of": ["cloth", "hanging"]
+  "made_of": ["cloth", "hanging"],
+  "who": "棠",
+  "use": "掛在伸手拿得到的地方",
+  "no_impact": "軟的：碰到會晃"
  },
  "nursing_ward__nurse_cart": {
   "m": 0.88,
-  "kind": "still",
+  "kind": "reacts",
   "why": "護理師的推車",
-  "made_of": ["metal", "loose"]
+  "made_of": ["metal", "loose"],
+  "who": "護理師",
+  "use": "換藥時推著走"
  },
  "ch4_note__counter": {
   "m": 0.21,
   "kind": "still",
   "why": "老K的便條",
-  "made_of": ["wood", "paper"]
+  "made_of": ["wood", "paper"],
+  "who": "老K",
+  "use": "留給凜的話",
+  "no_impact": "後面的戲要讀的便條，不讓子彈打碎"
  },
  "ch4_note__coat_hooks": {
   "m": 0.87,
   "kind": "reacts",
   "why": "掛衣服",
-  "todo": "衣服會晃",
-  "made_of": ["cloth", "hanging"]
+  "made_of": ["cloth", "hanging"],
+  "who": "老K",
+  "use": "兩支掛鉤，現在只掛著一件",
+  "no_impact": "軟的：碰到會晃"
  },
  "common__lost_and_found_box": {
   "m": 0.47,
-  "kind": "still",
+  "kind": "reacts",
   "why": "失物招領",
-  "made_of": ["paper", "loose"]
+  "made_of": ["paper", "loose"],
+  "who": "換班的人",
+  "use": "別人忘了的東西先放這裡"
  },
  "nursing_ward__lamp_bedside_cabinet": {
   "m": 0.97,
-  "kind": "still",
+  "kind": "reacts",
   "why": "床頭",
-  "made_of": ["wood", "power"]
+  "made_of": ["wood", "power"],
+  "who": "護理師",
+  "use": "床頭放水和藥"
  },
  "nursing_ward__visitor_chair": {
   "m": 1.06,
-  "kind": "still",
+  "kind": "reacts",
   "why": "探病",
-  "made_of": ["loose", "cloth"]
+  "made_of": ["loose", "cloth"],
+  "who": "護理師",
+  "use": "來看病人的人坐"
  },
  "nursing_ward__folded_wheelchair": {
   "m": 0.88,
-  "kind": "still",
-  "why": "輪椅收在牆邊",
-  "made_of": ["metal", "loose"]
+  "kind": "reacts",
+  "why": "推來就沒人接回去的輪椅，也有人拿來抵債",
+  "made_of": ["metal", "loose"],
+  "who": "推他來的人",
+  "use": "推來之後就沒有人來接"
  },
  "basement_door__leaking_pipe": {
   "m": 1.14,
@@ -2638,23 +2931,22 @@
   "use": "丟垃圾，桶口到腰",
   "made_of": ["metal", "loose"]
  },
- "sunlit_district__sorting_bins": {
-  "m": 0.88,
-  "kind": "still",
-  "why": "人行道的分類回收桶",
-  "made_of": ["metal"]
- },
  "sunlit_district__street_tree_planter": {
   "m": 2.81,
-  "kind": "still",
+  "kind": "reacts",
   "why": "行道樹",
-  "made_of": ["plant"]
+  "made_of": ["plant"],
+  "who": "管委會",
+  "use": "每天有人修剪的行道樹",
+  "no_impact": "軟的：自己會搖，人走過會晃"
  },
  "sunlit_district__cafe_awning_set": {
   "m": 2.02,
-  "kind": "still",
+  "kind": "reacts",
   "why": "咖啡店門口的座位",
-  "made_of": ["cloth", "wood"]
+  "made_of": ["cloth", "wood"],
+  "who": "街角的咖啡店",
+  "use": "住戶坐下來喝咖啡"
  },
  "harbor_street__tin_eave": {
   "m": 0.46,
@@ -2733,7 +3025,7 @@
  "factory_office__blinds_rain_window": {
   "m": 1.45,
   "kind": "reacts",
-  "why": "店裡臨街的窗，百葉歪了一片",
+  "why": "臨街的窗，看得到外面的雨",
   "who": "開店的人",
   "use": "看街上有沒有人來",
   "made_of": ["glass", "hanging"]
@@ -2769,5 +3061,38 @@
   "who": "來試槍的人",
   "use": "打完夾起來比，看誰準",
   "made_of": ["paper", "hanging"]
+ },
+ "rain_chase_alley__wet_laundry": {
+  "m": 1.5,
+  "kind": "moves",
+  "why": "屋裡拉一條繩子晾衣服，外面一直下雨",
+  "who": "阿梨",
+  "use": "一家人的衣服，晾兩天也不乾",
+  "no_impact": "軟的：碰到會晃",
+  "made_of": ["cloth"]
+ },
+ "shop_shelf": {
+  "m": 1.58,
+  "kind": "reacts",
+  "why": "阿梨的存貨，一層一層排好",
+  "who": "阿梨",
+  "use": "替街坊備著的乾貨與罐頭",
+  "made_of": ["wood", "metal"]
+ },
+ "clearwater__model_bed": {
+  "m": 0.62,
+  "kind": "reacts",
+  "why": "樣品房的臥室：床、白簾、放雨聲的機器",
+  "who": "林小姐",
+  "use": "讓客人躺躺看",
+  "made_of": ["wood", "cloth"]
+ },
+ "sunlit_district__glass_balcony": {
+  "m": 2.28,
+  "kind": "reacts",
+  "why": "樣品房裡照原尺寸搭的陽台",
+  "who": "晴岸的建商",
+  "use": "讓客人站上去想像看得到太陽",
+  "made_of": ["glass"]
  }
 }

@@ -9,3 +9,5 @@ display_name = "「小心地滑」警示牌與積水"
 texture = "res://art/environment/scene_props/basement_door/basement_door__wet_floor_sign.png"
 size = Vector2(25.8, 22.5)
 category = &"scene"
+nudge = 1.2
+impacts = PackedStringArray("wood")

@@ -10,3 +10,5 @@ texture = "res://art/environment/scene_props/mezzanine/mezzanine__notice_termina
 has_glow = true
 size = Vector2(15.9, 48)
 category = &"scene"
+glow_scan = 0.2
+impacts = PackedStringArray("glass")

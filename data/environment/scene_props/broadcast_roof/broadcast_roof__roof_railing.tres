@@ -9,3 +9,7 @@ display_name = "屋頂護欄"
 texture = "res://art/environment/scene_props/broadcast_roof/broadcast_roof__roof_railing.png"
 size = Vector2(78, 33)
 category = &"scene"
+sway_parts = Array[Rect2]([Rect2(0.15, 0.1, 0.1, 0.48)])
+part_sway = 0.5
+nudge = 1.0
+impacts = PackedStringArray("metal")

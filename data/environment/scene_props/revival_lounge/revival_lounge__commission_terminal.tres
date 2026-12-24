@@ -10,3 +10,5 @@ texture = "res://art/environment/scene_props/revival_lounge/revival_lounge__comm
 has_glow = true
 size = Vector2(18.5, 48)
 category = &"scene"
+glow_scan = 0.2
+impacts = PackedStringArray("glass")

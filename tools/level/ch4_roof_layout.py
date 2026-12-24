@@ -45,7 +45,7 @@ def build_ward_bay(kit, ground):
     area.stand(8, "P")
     area.lamp(16, 7)
     area.lamp(27, 7)
-    area.prop("nursing_ward__rain_window_wide", 14, y=13, support="wall")
+    area.prop("nursing_ward__rain_window_wide", 14, y=15, support="wall")
     area.prop("nursing_ward__ward_bed", 13)
     area.prop("nursing_ward__bed_curtain", 11)
     area.prop("nursing_ward__lamp_bedside_cabinet", 18)

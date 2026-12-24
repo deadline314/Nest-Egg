@@ -9,3 +9,4 @@ display_name = "宣傳冊架與價目表"
 texture = "res://art/environment/scene_props/clearwater/clearwater__brochure_rack.png"
 size = Vector2(19.9, 39)
 category = &"scene"
+impacts = PackedStringArray("paper")

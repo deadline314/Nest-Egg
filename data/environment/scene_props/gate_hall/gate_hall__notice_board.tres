@@ -9,3 +9,4 @@ display_name = "門禁公告欄"
 texture = "res://art/environment/scene_props/gate_hall/gate_hall__notice_board.png"
 size = Vector2(35.8, 30)
 category = &"scene"
+impacts = PackedStringArray("glass")

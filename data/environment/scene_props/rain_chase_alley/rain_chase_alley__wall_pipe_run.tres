@@ -9,3 +9,7 @@ display_name = "牆上的管線"
 texture = "res://art/environment/scene_props/rain_chase_alley/rain_chase_alley__wall_pipe_run.png"
 size = Vector2(18, 90)
 category = &"scene"
+drip_from = Vector2(0.86, 0.68)
+drip_to = Vector2(0.86, 1.0)
+drip_period = 1.8
+impacts = PackedStringArray("metal", "water")

@@ -102,4 +102,5 @@ layout_path = "res://data/levels/ch3_pump_map.json"
 lighting_zones = Array[ExtResource("13_lighting_zone")]([SubResource("Resource_3")])
 lighting_events = Array[ExtResource("16_lighting_event")]([SubResource("Resource_4")])
 story_triggers = PackedStringArray("ch3_b_c02_upper_route")
+scenery_reacts = true
 death_credit_cap = 250

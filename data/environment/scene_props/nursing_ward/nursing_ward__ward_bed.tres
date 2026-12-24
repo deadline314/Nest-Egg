@@ -9,3 +9,4 @@ display_name = "病房的空床"
 texture = "res://art/environment/scene_props/nursing_ward/nursing_ward__ward_bed.png"
 size = Vector2(68.1, 28.5)
 category = &"scene"
+impacts = PackedStringArray("metal")

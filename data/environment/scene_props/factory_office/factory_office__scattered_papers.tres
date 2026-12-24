@@ -9,3 +9,4 @@ display_name = "散落一地的紙"
 texture = "res://art/environment/scene_props/factory_office/factory_office__scattered_papers.png"
 size = Vector2(54, 18)
 category = &"scene"
+impacts = PackedStringArray("paper")

@@ -9,3 +9,4 @@ display_name = "鏽蝕的儲槽"
 texture = "res://art/environment/scene_props/abandoned_factory/abandoned_factory__rust_tank.png"
 size = Vector2(42.2, 78)
 category = &"scene"
+impacts = PackedStringArray("metal", "bell")

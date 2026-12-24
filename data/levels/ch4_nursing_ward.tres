@@ -84,4 +84,5 @@ environment = ExtResource("13_ch4_nursing_ward")
 layout_path = "res://data/levels/ch4_nursing_ward_map.json"
 lighting_zones = Array[ExtResource("11_lighting_zone")]([SubResource("Resource_3")])
 story_triggers = PackedStringArray()
+scenery_reacts = true
 death_credit_cap = 250

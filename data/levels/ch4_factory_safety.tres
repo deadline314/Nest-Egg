@@ -92,5 +92,6 @@ environment = ExtResource("8_ch4_factory_safety")
 layout_path = "res://data/levels/ch4_factory_safety_map.json"
 lighting_zones = Array[ExtResource("6_lighting_zone")]([SubResource("Resource_4")])
 story_triggers = PackedStringArray()
+scenery_reacts = true
 safe_resume_level = "res://data/levels/ch4_factory_safety.tres"
 death_credit_cap = 250

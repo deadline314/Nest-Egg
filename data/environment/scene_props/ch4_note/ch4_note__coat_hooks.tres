@@ -9,3 +9,6 @@ display_name = "廚房門邊的掛鉤"
 texture = "res://art/environment/scene_props/ch4_note/ch4_note__coat_hooks.png"
 size = Vector2(19.6, 29.8)
 category = &"scene"
+sway_parts = Array[Rect2]([Rect2(0, 0.08, 0.53, 0.92)])
+part_sway = 0.0
+nudge = 1.0

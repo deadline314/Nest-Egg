@@ -9,3 +9,4 @@ display_name = "醒來的人的寄放架"
 texture = "res://art/environment/scene_props/common/common__name_cubby_shelf.png"
 size = Vector2(32.4, 27)
 category = &"scene"
+impacts = PackedStringArray("wood")

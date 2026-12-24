@@ -10,3 +10,4 @@ texture = "res://art/environment/scene_props/control_room/control_room__cable_bu
 has_glow = true
 size = Vector2(98.3, 16.5)
 category = &"scene"
+impacts = PackedStringArray("power")

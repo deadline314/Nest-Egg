@@ -62,7 +62,7 @@
     {"id": "abandoned_factory__ruin_view_brick", "x": 50, "y": 12, "support": "wall"},
     {"id": "abandoned_factory__dock_shutter_bent", "x": 38, "y": 19, "support": "wall"},
     {"id": "abandoned_factory__scrap_pile", "x": 67, "ground": true},
-    {"id": "abandoned_factory__power_panel", "x": 69, "y": 15, "support": "wall"},
+    {"id": "abandoned_factory__power_panel", "x": 64, "y": 18, "support": "wall"},
     {"id": "common__mark_lockers", "x": 75, "y": 19, "support": "wall"},
     {"id": "common__notice_frame", "x": 21, "y": 15, "support": "wall"}
   ],

@@ -9,3 +9,7 @@ display_name = "掉下來的線槽"
 texture = "res://art/environment/scene_props/abandoned_factory/abandoned_factory__fallen_cable_tray.png"
 size = Vector2(252.9, 60)
 category = &"scene"
+sway_parts = Array[Rect2]([Rect2(0.6, 0.06, 0.4, 0.94)])
+part_sway = 0.4
+nudge = 1.0
+impacts = PackedStringArray("metal")

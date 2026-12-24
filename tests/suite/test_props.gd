@@ -2094,7 +2094,7 @@ func _test_decoy_radio() -> void:
 func _test_mechanic_placements() -> void:
 	const EXPECTED := [
 		# [區域, 機關資源, 地圖格]
-		["res://data/levels/ch2_loading.tres", "res://data/props/suspended_crate.tres", Vector2i(73, 35)],
+		["res://data/levels/ch2_loading.tres", "res://data/props/suspended_crate_low.tres", Vector2i(73, 35)],
 		["res://data/levels/ch2_market_gate.tres", "res://data/props/live_cable.tres", Vector2i(40, 35)],
 		["res://data/levels/ch2_market_gate.tres", "res://data/props/live_cable_quiet.tres", Vector2i(65, 35)],   # 同一句提示只在第 40 欄那條（NE-462）
 		["res://data/levels/ch3_pump.tres", "res://data/props/decoy_radio.tres", Vector2i(37, 35)],

@@ -9,3 +9,4 @@ display_name = "打翻的油桶"
 texture = "res://art/environment/scene_props/abandoned_factory/abandoned_factory__oil_drum_spill.png"
 size = Vector2(49.7, 27)
 category = &"scene"
+impacts = PackedStringArray("metal")

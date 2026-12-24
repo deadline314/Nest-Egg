@@ -8,5 +8,6 @@ id = &"gate_hall__camera_mast"
 display_name = "門禁攝影機"
 texture = "res://art/environment/scene_props/gate_hall/gate_hall__camera_mast.png"
 has_glow = true
-size = Vector2(19.6, 24)
+size = Vector2(9.8, 12)
 category = &"scene"
+impacts = PackedStringArray("power")

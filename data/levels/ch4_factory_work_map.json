@@ -45,7 +45,7 @@
       ".....................................#",
       "........................=====........#",
       ".....................................#",
-      "..............................======.#",
+      "..............................===....#",
       "...............................ⓟ..↪..#",
       "######################################",
       "######################################",
@@ -63,8 +63,8 @@
     {"id": "floor_marking", "x": 24, "y": 19},
     {"id": "floor_marking", "x": 34, "y": 19},
     {"id": "floor_marking", "x": 55, "y": 13},
-    {"id": "abandoned_factory__press_machine", "x": 45, "y": 19},
-    {"id": "abandoned_factory__power_panel", "x": 80, "y": 14, "support": "wall"},
+    {"id": "abandoned_factory__rust_tank", "x": 45, "y": 19},
+    {"id": "abandoned_factory__power_panel", "x": 69, "y": 18, "support": "wall"},
     {"id": "common__vent_loose", "x": 76, "y": 12, "support": "wall"}
   ],
   "ground_section": {"style": "mains", "start": 14, "min_level": 0.15, "fade_depth": 260, "fade": 0.5, "lip_shadow": 0.7}

@@ -127,9 +127,9 @@ THEMES = {
                   "anchor_phone_booth", "clinic", "ch4_note"]),
     "ward_reception": ("facility_floor", ["facility_wall"], "ward_wall", 0.0, "sky_storm_steel", ["clinic", "mezzanine", "nursing_ward"]),
     "nursing_ward": ("facility_floor", ["facility_wall"], "ward_wall", 0.0, "sky_storm_steel", ["nursing_ward", "clinic"]),
-    "revival_lounge": ("facility_floor", ["facility_wall"], "lounge_wall", 0.0, "sky_storm_steel", ["revival_lounge"]),   # 同一間復原館：和第一章一樣的暖色木牆（NE-462）
+    "revival_lounge": ("facility_floor", ["facility_wall"], "lounge_wall", 0.0, "sky_storm_steel", ["revival_lounge", "factory_office"]),   # 同一間復原館：和第一章一樣的暖色木牆（NE-462）
     # 廠外和屋頂是同一片舊工業區（NE-462）：原本的鐵捲門樓與倉庫立面滿牆彩色圓窗，像公寓區；換成屋頂那套廠房立面。
-    "factory_approach": ("asphalt", ["factory_roof"], "hangar_wall", 0.19, "sky_storm_steel",
+    "factory_approach": ("asphalt", ["factory_roof"], "hangar_wall", 0.0, "sky_storm_steel",
                          ["abandoned_factory", "factory_office"]),
     "factory_relay": ("steel_plate", ["warehouse"], "pier_concrete", 0.0, "sky_storm_steel", ["abandoned_factory"]),
     "factory_cleaning": ("steel_plate", ["warehouse"], "gray_brick", 0.0, "sky_storm_steel",
@@ -286,15 +286,15 @@ def _ward():
     area.stand(6, "P")
     area.stand(60, "Ⅴ")
     area.platform(34, 36, 18)
-    area.platform(38, 47, 16)
-    area.platform(49, 51, 18)
+    area.platform(38, 46, 16)
+    area.platform(50, 52, 18)   # 第 48 欄是側窗床位的門，平台讓開門框（BG-124）
     # 備品頂架（地圖線）：從收音座右端再往上一層，沿推車上方的頂架走到盡頭拿備品費，
     # 再落回內廊門旁，是一條和病房地面平行的路。
     area.platform(48, 55, 12)
     area.stand(54, "q", row=11)
     area.stand(52, "♠", row=11)   # 備品頂架上的交班便條（ST-63）
     area.prop("clinic__queue_number_display", 14, y=14, support="wall")
-    area.prop("nursing_ward__rain_window_wide", 25, y=13, support="wall")
+    area.prop("nursing_ward__rain_window_wide", 25, y=16, support="wall")   # 窗台到腰，坐著也看得到外面（BG-124）
     area.prop("nursing_ward__bed_curtain", 18)   # 床邊的隔簾，隔壁床已經搬走（BG-140）
     area.prop("nursing_ward__ward_bed", 20)
     area.prop("nursing_ward__linden_seated", 26, dx=-4)
@@ -323,6 +323,8 @@ def _lounge():
     area.prop("revival_lounge__bottle_wall_shelf", 31, y=14, support="wall")
     area.prop("revival_lounge__menu_board", 43, y=14, support="wall")
     area.prop("revival_lounge__hat_coat_rack", 51)
+    area.prop("factory_office__blinds_rain_window", 16, y=15, support="wall")   # 和第二章外面看到的是同一種窗（BG-124）
+    area.prop("revival_lounge__corner_plant_string_lights", 46)
     for x in (10, 24, 41, 53):
         area.lamp(x, 11)
     # 第 41 欄的霓虹燈管在畫面邊緣是一整塊白（NE-462）：同一款燈具、發光壓低到看得出燈管；
@@ -345,10 +347,9 @@ def _factory_approach():
     area.platform(49, 62, 14)
     area.stand(57, "Ⅼ", row=13)
     area.prop("abandoned_factory__rust_tank", 15)
-    area.prop("abandoned_factory__scrap_pile", 23)
     area.prop("abandoned_factory__oil_drum_spill", 30)
     area.ceiling(52, 68, 4)
-    area.prop("factory_office__stopped_clock", 58, y=11, support="wall")
+    area.prop("factory_office__stopped_clock", 59, y=11, dx=-3, support="wall")   # 門與第 60 欄柱子之間的牆上
     area.prop("factory_office__bulletin_board", 59, y=17, support="wall")   # 平台底下的牆上，不被平台切掉（BG-140）
     area.prop("abandoned_factory__broken_conveyor", 48, y=GROUND - 1)   # 停在平台底下的地面：放在平台上左邊兩支腳是懸空的（BG-140）
     # 外門守衛（地圖線 NE-451）：重裝機槍手站在維修架底下守貨門。地面路有兩個掩護箱，槍管轉起來就躲；
@@ -369,7 +370,8 @@ def _factory_approach():
     # 廠外的立面給一層冷色的環境光（只乘在立面上）：整排廠房的輪廓在整個寬度讀得出來，比屋頂暗一階；不加燈、燈不加亮。
     area.facade_ambient = (0.7, 0.82, 1.0, 1.66)
     # 回復原館的門開在一段正常大小的紅磚廠房上（BG-143）：原本門框立在遠處的廠房前面。
-    area.buildings = [(0, "street_brick", "331", ["220"], "110")]
+    area.buildings = [(0, "street_brick", "331", ["220"], "110"), (12, "street_wall", "1021", [], "0010"),
+                      (28, "street_depot", "012345", ["011010"], "011102")]   # 遠處那排縮小的廠房換成走道邊的貨倉與圍牆（BG-124）
     area.features = {"landmark": "外門班表與沿牆升高的維修架。", "loop": "裝卸帶的上層可返回外廊。"}
     return area
 
@@ -408,7 +410,7 @@ def _factory_loading():
     area.prop("abandoned_factory__ruin_view_brick", 50, y=12, support="wall")
     area.prop("abandoned_factory__dock_shutter_bent", 38, y=GROUND - 1, support="wall")
     area.prop("abandoned_factory__scrap_pile", 67)
-    area.prop("abandoned_factory__power_panel", 69, y=15, support="wall")
+    area.prop("abandoned_factory__power_panel", 64, y=18, support="wall")   # 手搆得到的高度
     for x in (10, 25, 45, 58, 72):
         area.lamp(x, 5)
     area.features = {"landmark": "入口可見的鏽蝕沖壓機。", "loop": "維修棘輪通往外廊上層。",
@@ -425,7 +427,7 @@ def _factory_relay():
     area.stand(4, "Ⅿ")
     area.stand(8, "P")
     area.stand(89, "↟")
-    for x0, x1, y in ((12, 16, 18), (18, 22, 16), (24, 39, 14), (43, 59, 14),
+    for x0, x1, y in ((12, 16, 18), (18, 22, 16), (27, 39, 14), (43, 59, 14),
                       (62, 72, 14), (74, 78, 16), (80, 84, 18)):
         area.platform(x0, x1, y)
     area.combat = True
@@ -441,7 +443,7 @@ def _factory_relay():
     area.stand(13, "Ω")
     area.stand(14, "⚘")
     area.stand(32, "φ")   # 斷電纜（NE-407）：下層巡查的重裝機槍手站在積水裡
-    # 吊掛貨箱（NE-456）：正面打重裝機槍手的掩護。用短鏈吊在維修架底下（架下只有 5 格高）、積水左邊；
+    # 吊掛貨箱（NE-456）：正面打重裝機槍手的掩護。從天花板吊到維修架的缺口裡（鉤子原本穿過維修架，BG-124）、積水左邊；
     # 射斷吊鏈，貨箱落在輸送帶上（帶子只帶得動人，貨箱不會被帶走），之後一直擋在玩家與牠之間：
     # 牠看不到就不轉管，躲在箱後等牠散熱再上前。
     area.stand(25, "¡")
@@ -454,7 +456,7 @@ def _factory_relay():
     area.prop("abandoned_factory__fallen_cable_tray", 25, y=10, support="wall")
     area.prop("abandoned_factory__spalled_concrete", 14, y=13, support="wall")
     area.prop("abandoned_factory__spalled_concrete", 74, y=11, support="wall")
-    area.prop("abandoned_factory__power_panel", 80, y=13, support="wall")
+    area.prop("abandoned_factory__power_panel", 67, y=18, support="wall")   # 手搆得到的高度，在兩根平台托架之間
     for x in (10, 28, 47, 69, 87):
         area.lamp(x, 5)
     area.features = {"landmark": "管線跨過分段的維修架。", "loop": "兩側階梯連接上層，底層可不停步穿過。",
@@ -476,7 +478,7 @@ def _factory_safety():
     area.stand(41, "↦")
     area.prop("factory_office__scattered_papers", 11)   # 抄了又劃掉的點貨單（NE-609）
     area.prop("abandoned_factory__cleaner_gear_case", 14)
-    area.prop("abandoned_factory__power_panel", 19, y=13, support="wall")
+    area.prop("abandoned_factory__power_panel", 19, y=18, dx=6, support="wall")   # 手搆得到的高度
     area.prop("abandoned_factory__patched_plates", 27, y=13, support="wall")   # 有人在用、補過的牆（BG-144）
     area.prop("floor_marking", 30, y=GROUND - 1)
     area.prop("factory_office__bulletin_board", 36, y=9, support="wall")
@@ -495,7 +497,7 @@ def _factory_work():
     area.stand(8, "P")
     area.stand(42, "C")
     for x0, x1, y in ((10, 14, 18), (16, 20, 16), (22, 37, 14), (40, 48, 14),
-                      (51, 72, 14), (74, 78, 16), (80, 85, 18)):
+                      (51, 72, 14), (74, 78, 16), (80, 82, 18)):   # 最後一階停在門前面，不插進門框（BG-124）
         area.platform(x0, x1, y)
     area.stand(29, "⭙")
     area.stand(30, "⧈")
@@ -511,8 +513,8 @@ def _factory_work():
     area.prop("floor_marking", 24, y=GROUND - 1)
     area.prop("floor_marking", 34, y=GROUND - 1)
     area.prop("floor_marking", 55, y=13)
-    area.prop("abandoned_factory__press_machine", 45, y=GROUND - 1)
-    area.prop("abandoned_factory__power_panel", 80, y=14, support="wall")
+    area.prop("abandoned_factory__rust_tank", 45, y=GROUND - 1)   # 沖壓機比平台高，會被攔腰切斷；換成放得進底下的水槽（BG-124）
+    area.prop("abandoned_factory__power_panel", 69, y=18, support="wall")   # 手搆得到的高度，在兩根平台托架之間
     for x in (10, 27, 42, 60, 78):
         area.lamp(x, 5)
     area.features = {"landmark": "亮線間隔顯示的固定工作帶。", "loop": "低處和高架交錯，可從另一層繞過白線。",
@@ -535,7 +537,7 @@ def _factory_cleaning():
         area.platform(x0, x1, y)
     area.stand(64, "⦿")
     area.prop("floor_marking", 16, y=GROUND - 1)
-    area.prop("abandoned_factory__press_machine", 30, y=GROUND - 1)
+    area.prop("abandoned_factory__press_machine", 80, y=GROUND - 1)   # 頭上沒有平台的地方（BG-124）
     # 屋頂塌下一角（BG-144）：樑和浪板垂在空地上方，掉下來的碎塊堆在正下方。
     area.prop("abandoned_factory__collapsed_roof", 53, support="ceiling", ceiling_row=4)
     area.prop("abandoned_factory__ruin_view_gray", 75, y=13, support="wall")
@@ -564,8 +566,9 @@ def _factory_office():
     area.stand(8, "P")
     area.stand(39, "↻")
     area.prop("factory_office__desk_with_ledger", 20)
-    area.prop("factory_office__stopped_clock", 24, y=12, support="wall")
-    area.prop("factory_office__bulletin_board", 28, y=14, support="wall")
+    area.prop("factory_office__blinds_rain_window", 16, y=15, dx=8, support="wall")   # 廠長坐著就看得到廠區（BG-124）
+    area.prop("factory_office__stopped_clock", 26, y=12, dx=4, support="wall")   # 第 24 欄是柱子，掛在旁邊的牆上
+    area.prop("factory_office__bulletin_board", 29, y=14, support="wall")
     area.prop("factory_office__toppled_chair", 25)   # 輪子掉了的椅子，人走了就沒再扶正（BG-140）
     area.prop("factory_office__filing_cabinet", 34)
     area.prop("recording_booth__reel_recorder", 34, y=GROUND - 4, dx=-2, dy=6,
@@ -599,7 +602,7 @@ def main():
     for area in areas:
         area.grid.write(area.id, (kit.LEVEL_DIR, f"ch4_{area.id}_map.json"), kit._map_extra(area))
         options = {"safe_resume_level": '"res://data/levels/ch4_factory_safety.tres"'} if area.id in ("factory_cleaning", "factory_safety") else {}
-        kit.write_level(area, show_card=area.id == "pawnshop", **options)
+        kit.write_level(area, show_card=area.id == "pawnshop", scenery_reacts="true", **options)
 
 
 if __name__ == "__main__":

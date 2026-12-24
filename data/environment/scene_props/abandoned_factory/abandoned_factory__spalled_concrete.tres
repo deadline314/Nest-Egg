@@ -9,3 +9,4 @@ display_name = "剝落的混凝土"
 texture = "res://art/environment/scene_props/abandoned_factory/abandoned_factory__spalled_concrete.png"
 size = Vector2(116.6, 102)
 category = &"scene"
+impacts = PackedStringArray("stone")

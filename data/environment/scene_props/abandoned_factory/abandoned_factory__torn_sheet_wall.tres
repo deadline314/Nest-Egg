@@ -9,3 +9,4 @@ display_name = "撕開的浪板"
 texture = "res://art/environment/scene_props/abandoned_factory/abandoned_factory__torn_sheet_wall.png"
 size = Vector2(102.4, 138)
 category = &"scene"
+impacts = PackedStringArray("metal")

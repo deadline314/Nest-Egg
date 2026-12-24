@@ -9,3 +9,4 @@ display_name = "一張小桌與兩張凳"
 texture = "res://art/environment/scene_props/ali_kitchen/ali_kitchen__small_table.png"
 size = Vector2(32.8, 24)
 category = &"scene"
+impacts = PackedStringArray("wood")

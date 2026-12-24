@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="LevelData" load_steps=23 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/level_data.gd" id="1_level_data"]
-[ext_resource type="Resource" path="res://data/props/suspended_crate.tres" id="2_suspended_crate"]
+[ext_resource type="Resource" path="res://data/props/suspended_crate_low.tres" id="2_suspended_crate_low"]
 [ext_resource type="Resource" path="res://data/props/credits_small.tres" id="3_credits_small"]
 [ext_resource type="Script" path="res://data/scripts/portal_data.gd" id="4_portal_data"]
 [ext_resource type="Resource" path="res://data/weapon_grants/ch2_shotgun.tres" id="5_ch2_shotgun"]
@@ -90,7 +90,7 @@ localized_names = Dictionary[String, String]({"en": "Behind the Awnings and Load
 tile_size = 16
 height = 40
 legend = Dictionary[String, Resource]({
-"!": ExtResource("2_suspended_crate"),
+"!": ExtResource("2_suspended_crate_low"),
 "c": ExtResource("3_credits_small"),
 "Ⅹ": SubResource("Resource_0"),
 "Ⅺ": SubResource("Resource_1"),
@@ -115,4 +115,5 @@ lighting_zones = Array[ExtResource("13_lighting_zone")]([SubResource("Resource_4
 collector_round = "res://data/collector_round/loading.json"
 story_triggers = PackedStringArray("ch2_s09_wire", "ch2_s09_hawker")
 shootable_lamps = true
+scenery_reacts = true
 death_credit_cap = 250

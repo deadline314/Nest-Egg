@@ -9,3 +9,4 @@ display_name = "帳櫃"
 texture = "res://art/environment/scene_props/yong_hideout/yong_hideout__ledger_cabinet.png"
 size = Vector2(28.9, 54)
 category = &"scene"
+impacts = PackedStringArray("glass")

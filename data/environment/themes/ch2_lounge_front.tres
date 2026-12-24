@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnvironmentTheme" load_steps=13 format=3]
+[gd_resource type="Resource" script_class="EnvironmentTheme" load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/environment_theme.gd" id="1_environment_theme"]
 [ext_resource type="Script" path="res://data/scripts/env_zone.gd" id="2_env_zone"]
@@ -7,16 +7,26 @@
 [ext_resource type="Resource" path="res://data/environment/facades/facility_wall.tres" id="5_facility_wall"]
 [ext_resource type="Resource" path="res://data/environment/facades/shutter_block.tres" id="6_shutter_block"]
 [ext_resource type="Script" path="res://data/scripts/facade_data.gd" id="7_facade_data"]
+[ext_resource type="Script" path="res://data/scripts/facade_building.gd" id="8_facade_building"]
+[ext_resource type="Resource" path="res://data/environment/facades/street_dock.tres" id="9_street_dock"]
 
 [sub_resource type="Resource" id="Resource_0"]
 script = ExtResource("2_env_zone")
 from_tile = 0
 material = ExtResource("4_asphalt")
 facades = Array[ExtResource("7_facade_data")]([ExtResource("5_facility_wall"), ExtResource("6_shutter_block")])
-hole_chance = 0.22
+hole_chance = 0.0
 label = "復原館外"
 
 [sub_resource type="Resource" id="Resource_1"]
+script = ExtResource("8_facade_building")
+from_tile = 0
+facade = ExtResource("9_street_dock")
+ground = PackedInt32Array(3, 2, 4)
+floors = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2)])
+cap = PackedInt32Array(0, 1, 0)
+
+[sub_resource type="Resource" id="Resource_2"]
 script = ExtResource("3_backdrop_layer")
 texture = "res://art/environment/backdrop/far_skyline_steel.webp"
 tint = Color(1.3, 1.3, 1.4, 1)
@@ -25,7 +35,7 @@ scroll_scale = 0.12
 bottom_y = 300.0
 source_width = 2560
 
-[sub_resource type="Resource" id="Resource_2"]
+[sub_resource type="Resource" id="Resource_3"]
 script = ExtResource("3_backdrop_layer")
 texture = "res://art/environment/backdrop/mid_buildings_steel.webp"
 tint = Color(1.3, 1.3, 1.4, 1)
@@ -34,14 +44,14 @@ scroll_scale = 0.26
 bottom_y = 320.0
 source_width = 2560
 
-[sub_resource type="Resource" id="Resource_3"]
+[sub_resource type="Resource" id="Resource_4"]
 script = ExtResource("3_backdrop_layer")
 texture = "res://art/environment/backdrop/near_foreground.png"
 scroll_scale = 0.5
 bottom_y = 360.0
 source_width = 1280
 
-[sub_resource type="Resource" id="Resource_4"]
+[sub_resource type="Resource" id="Resource_5"]
 script = ExtResource("3_backdrop_layer")
 texture = "res://art/environment/backdrop/sky_storm_steel.webp"
 scroll_scale = 0.03
@@ -54,6 +64,7 @@ drift = -3.0
 [resource]
 script = ExtResource("1_environment_theme")
 zones = Array[ExtResource("2_env_zone")]([SubResource("Resource_0")])
-backdrop = Array[ExtResource("3_backdrop_layer")]([SubResource("Resource_1"), SubResource("Resource_2"), SubResource("Resource_3")])
-sky = SubResource("Resource_4")
-extra_prop_dirs = PackedStringArray("res://data/environment/scene_props/clinic", "res://data/environment/scene_props/revival_lounge", "res://data/environment/scene_props/guest_book_room")
+backdrop = Array[ExtResource("3_backdrop_layer")]([SubResource("Resource_2"), SubResource("Resource_3"), SubResource("Resource_4")])
+sky = SubResource("Resource_5")
+extra_prop_dirs = PackedStringArray("res://data/environment/scene_props/clinic", "res://data/environment/scene_props/revival_lounge", "res://data/environment/scene_props/guest_book_room", "res://data/environment/scene_props/factory_office")
+buildings = Array[ExtResource("8_facade_building")]([SubResource("Resource_1")])

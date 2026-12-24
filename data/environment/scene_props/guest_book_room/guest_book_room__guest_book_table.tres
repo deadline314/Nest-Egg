@@ -10,3 +10,4 @@ texture = "res://art/environment/scene_props/guest_book_room/guest_book_room__gu
 has_glow = false
 size = Vector2(76, 31.5)
 category = &"scene"
+impacts = PackedStringArray("wood")

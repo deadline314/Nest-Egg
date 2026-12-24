@@ -61,6 +61,8 @@
     {"id": "revival_lounge__bottle_wall_shelf", "x": 31, "y": 14, "support": "wall"},
     {"id": "revival_lounge__menu_board", "x": 43, "y": 14, "support": "wall"},
     {"id": "revival_lounge__hat_coat_rack", "x": 51, "ground": true},
+    {"id": "factory_office__blinds_rain_window", "x": 16, "y": 15, "support": "wall"},
+    {"id": "revival_lounge__corner_plant_string_lights", "x": 46, "ground": true},
     {"id": "common__lost_and_found_box", "x": 50, "ground": true}
   ],
   "ground_section": {"style": "interior", "start": 14, "min_level": 0.15, "fade_depth": 260, "fade": 0.5, "lip_shadow": 0.7},

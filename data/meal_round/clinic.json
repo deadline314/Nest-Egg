@@ -1,9 +1,9 @@
 {
- "slots": {"first": 816, "step": 48, "count": 14},
+ "slots": {"first": 800, "step": 48, "count": 14},
  "empty": [4, 11],
  "gap": [8],
  "ledge_y": 281,
- "cart": {"start": 808, "from": 776, "to": 1450, "ahead": 22, "wake": 566},
+ "cart": {"start": 792, "from": 760, "to": 1434, "ahead": 22, "wake": 566},
  "nurse": {"npc": "ch3_zhi_round", "behind": 46, "leash": 96},
  "bowl": 8,
  "portions": 3,

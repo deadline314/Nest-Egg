@@ -9,3 +9,4 @@ display_name = "凜算窗戶方向的紙"
 texture = "res://art/environment/scene_props/clearwater/clearwater__sun_chart_notes.png"
 size = Vector2(9.6, 13.5)
 category = &"scene"
+impacts = PackedStringArray("paper")

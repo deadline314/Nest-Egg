@@ -13,3 +13,4 @@ drip_from = Vector2(0.43, 0.86)
 has_glow = true
 size = Vector2(406.8, 138)
 category = &"scene"
+impacts = PackedStringArray("stone")

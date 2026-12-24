@@ -10,3 +10,5 @@ texture = "res://art/environment/scene_props/gate_hall/gate_hall__pass_kiosk.png
 has_glow = true
 size = Vector2(14.2, 45)
 category = &"scene"
+glow_scan = 0.2
+impacts = PackedStringArray("glass")

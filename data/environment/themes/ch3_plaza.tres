@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnvironmentTheme" load_steps=14 format=3]
+[gd_resource type="Resource" script_class="EnvironmentTheme" load_steps=21 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/environment_theme.gd" id="1_environment_theme"]
 [ext_resource type="Script" path="res://data/scripts/env_zone.gd" id="2_env_zone"]
@@ -8,13 +8,15 @@
 [ext_resource type="Script" path="res://data/scripts/facade_data.gd" id="6_facade_data"]
 [ext_resource type="Script" path="res://data/scripts/facade_building.gd" id="7_facade_building"]
 [ext_resource type="Resource" path="res://data/environment/facades/street_dock.tres" id="8_street_dock"]
+[ext_resource type="Resource" path="res://data/environment/facades/street_wall.tres" id="9_street_wall"]
+[ext_resource type="Resource" path="res://data/environment/facades/street_tower.tres" id="10_street_tower"]
 
 [sub_resource type="Resource" id="Resource_0"]
 script = ExtResource("2_env_zone")
 from_tile = 0
 material = ExtResource("4_plaza_asphalt")
 facades = Array[ExtResource("6_facade_data")]([ExtResource("5_plaza_square")])
-hole_chance = 0.22
+hole_chance = 0.0
 label = "廣場貨梯"
 
 [sub_resource type="Resource" id="Resource_1"]
@@ -26,6 +28,46 @@ floors = Array[PackedInt32Array]([PackedInt32Array(0, 1)])
 cap = PackedInt32Array(0, 1)
 
 [sub_resource type="Resource" id="Resource_2"]
+script = ExtResource("7_facade_building")
+from_tile = 8
+facade = ExtResource("9_street_wall")
+ground = PackedInt32Array(1, 1, 0, 1, 1, 1, 0, 1)
+floors = Array[PackedInt32Array]([])
+cap = PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0)
+
+[sub_resource type="Resource" id="Resource_3"]
+script = ExtResource("7_facade_building")
+from_tile = 40
+facade = ExtResource("8_street_dock")
+ground = PackedInt32Array(4, 2, 3, 2)
+floors = Array[PackedInt32Array]([PackedInt32Array(1, 0, 2, 1)])
+cap = PackedInt32Array(0, 1, 0, 0)
+
+[sub_resource type="Resource" id="Resource_4"]
+script = ExtResource("7_facade_building")
+from_tile = 56
+facade = ExtResource("8_street_dock")
+ground = PackedInt32Array(2, 4, 2)
+floors = Array[PackedInt32Array]([])
+cap = PackedInt32Array(0, 0, 1)
+
+[sub_resource type="Resource" id="Resource_5"]
+script = ExtResource("7_facade_building")
+from_tile = 68
+facade = ExtResource("9_street_wall")
+ground = PackedInt32Array(1, 1, 0, 1)
+floors = Array[PackedInt32Array]([])
+cap = PackedInt32Array(0, 0, 0, 0)
+
+[sub_resource type="Resource" id="Resource_6"]
+script = ExtResource("7_facade_building")
+from_tile = 84
+facade = ExtResource("10_street_tower")
+ground = PackedInt32Array(3, 4, 3)
+floors = Array[PackedInt32Array]([PackedInt32Array(3, 2, 0)])
+cap = PackedInt32Array(0, 1, 0)
+
+[sub_resource type="Resource" id="Resource_7"]
 script = ExtResource("3_backdrop_layer")
 texture = "res://art/environment/backdrop/far_skyline.webp"
 tint = Color(1.3, 1.3, 1.4, 1)
@@ -34,7 +76,7 @@ scroll_scale = 0.12
 bottom_y = 300.0
 source_width = 2560
 
-[sub_resource type="Resource" id="Resource_3"]
+[sub_resource type="Resource" id="Resource_8"]
 script = ExtResource("3_backdrop_layer")
 texture = "res://art/environment/backdrop/mid_buildings.webp"
 tint = Color(1.3, 1.3, 1.4, 1)
@@ -43,7 +85,7 @@ scroll_scale = 0.26
 bottom_y = 320.0
 source_width = 2560
 
-[sub_resource type="Resource" id="Resource_4"]
+[sub_resource type="Resource" id="Resource_9"]
 script = ExtResource("3_backdrop_layer")
 texture = "res://art/environment/backdrop/sky_haze.webp"
 scroll_scale = 0.03
@@ -56,8 +98,8 @@ drift = -3.0
 [resource]
 script = ExtResource("1_environment_theme")
 zones = Array[ExtResource("2_env_zone")]([SubResource("Resource_0")])
-backdrop = Array[ExtResource("3_backdrop_layer")]([SubResource("Resource_2"), SubResource("Resource_3")])
-sky = SubResource("Resource_4")
+backdrop = Array[ExtResource("3_backdrop_layer")]([SubResource("Resource_7"), SubResource("Resource_8")])
+sky = SubResource("Resource_9")
 extra_prop_dirs = PackedStringArray("res://data/environment/scene_props/harbor_plaza", "res://data/environment/scene_props/sluice_hall", "res://data/environment/scene_props/harbor_street")
-buildings = Array[ExtResource("7_facade_building")]([SubResource("Resource_1")])
+buildings = Array[ExtResource("7_facade_building")]([SubResource("Resource_1"), SubResource("Resource_2"), SubResource("Resource_3"), SubResource("Resource_4"), SubResource("Resource_5"), SubResource("Resource_6")])
 daytime = true

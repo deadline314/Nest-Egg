@@ -10,3 +10,4 @@ texture = "res://art/environment/scene_props/harbor_plaza/harbor_plaza__freight_
 has_glow = true
 size = Vector2(41.1, 81)
 category = &"scene"
+impacts = PackedStringArray("metal")

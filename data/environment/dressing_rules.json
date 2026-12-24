@@ -24,7 +24,13 @@
    ],
    "note": "店面鐵捲門 1.8–2.9 公尺"
   },
-  "storefront": {"h": [2.0, 2.8], "note": "一整間店面：捲門加上面的招牌與雨棚，3.4–4.8 公尺"},
+  "storefront": {
+   "h": [
+    2.0,
+    2.8
+   ],
+   "note": "一整間店面：捲門加上面的招牌與雨棚，3.4–4.8 公尺"
+  },
   "tall_storage": {
    "h": [
     0.75,
@@ -438,7 +444,10 @@
    "ch2_medic_transport__vent_window": "帳房牆上的通風窗（第二章 S13 過場舞台）",
    "anchor_phone_booth__phone_booth": "電話亭（存檔點）",
    "anchor_phone_booth__phone_booth_warm": "電話亭（存檔點，第五章暖燈）",
-   "common__unsent_dunning_letters": "暗櫃裡的催收單（劇情收藏）"
+   "common__unsent_dunning_letters": "暗櫃裡的催收單（劇情收藏）",
+   "gate_hall__notice_board": "二樓前室的欠款名單（BG-124）",
+   "nursing_ward__folded_wheelchair": "拿來抵債的輪椅（BG-124）",
+   "anchor_phone_booth__leaning_bicycle": "拿來抵債的腳踏車（BG-124）"
   },
   "warehouse": {
    "factory_office__wall_safe": "帳房藏資料盤的保險箱（BG-148）",
@@ -454,7 +463,8 @@
    "gantry_crane": "吊貨櫃的門式吊車（BG-124）",
    "forklift": "停在棧板旁的堆高機（BG-124）",
    "pipe_horizontal": "沿牆走的水管（BG-124）",
-   "pipe_vertical": "沿牆水管兩頭往上轉進天花板的直管（BG-124）"
+   "pipe_vertical": "沿牆水管兩頭往上轉進天花板的直管（BG-124）",
+   "trash_can": "貨道邊的垃圾桶（BG-124）"
   },
   "bar": {
    "factory_office__blinds_rain_window": "復原館牆上掛百葉的窗，看得到外面的雨（BG-148）",
@@ -471,7 +481,8 @@
    "anchor_phone_booth__phone_booth_warm": "電話亭（存檔點，第五章暖燈）",
    "clinic__gatekeeper_desk": "守門人的櫃台",
    "common__ac_service_hatch": "空調維修口（劇情收藏）",
-   "recording_booth__reel_recorder": "原帳辦公室檔案櫃上的錄音機（第四章劇情）"
+   "recording_booth__reel_recorder": "原帳辦公室檔案櫃上的錄音機（第四章劇情）",
+   "sunlit_district__glass_balcony": "樣品房照原尺寸搭的陽台（BG-124）"
   },
   "outdoor_works": {
    "basement_door__fuse_box": "維修層牆上的舊電箱：電從這裡分出去（BG-140）",
@@ -504,6 +515,10 @@
   },
   "studio": {
    "control_room__sos_panel": "錄音室的求救通話燈"
+  },
+  "home": {
+   "rain_chase_alley__wet_laundry": "阿梨家屋裡拉的曬衣繩（BG-124）",
+   "shop_shelf": "阿梨替街坊備的乾貨（BG-124）"
   }
  },
  "props": {
@@ -872,7 +887,7 @@
   "yong_hideout__ledger_wall": "tall_storage",
   "yong_hideout__money_sacks": "small_item",
   "yong_hideout__pendant_bulbs": "hanging",
-  "yong_hideout__teller_cage": "counter",
+  "yong_hideout__teller_cage": "structure",
   "yong_hideout__toy_corner": "small_item",
   "yong_hideout__xiaowei_bed": "bed",
   "yong_hideout__xiaowei_chair_umbrella": "seat",
@@ -911,7 +926,12 @@
   "broadcast_roof__ladder_head": "structure",
   "broadcast_roof__reinforcement_stairs": "structure",
   "sluice_hall__main_switchboard": "tall_storage",
-  "basement_door__coat_rail": "tall_storage"
+  "basement_door__coat_rail": "tall_storage",
+  "rain_chase_alley__wet_laundry": "hanging",
+  "shop_shelf": "tall_storage",
+  "clearwater__model_bed": "bed",
+  "sunlit_district__glass_balcony": "structure",
+  "sunlit_district__street_tree_planter": "structure"
  },
  "pending": [
   "ch4",

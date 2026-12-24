@@ -56,4 +56,5 @@ layout_path = "res://data/levels/ch2_ali_home_map.json"
 lighting_zones = Array[ExtResource("4_lighting_zone")]([SubResource("Resource_2")])
 story_health_rewards = Dictionary[StringName, int]({&"ch2.sq1_soup": 2})
 story_triggers = PackedStringArray()
+scenery_reacts = true
 death_credit_cap = 250

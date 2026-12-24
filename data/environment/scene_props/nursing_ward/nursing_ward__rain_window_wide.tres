@@ -11,3 +11,4 @@ flicker = 0.04
 has_glow = true
 size = Vector2(58.1, 66)
 category = &"scene"
+impacts = PackedStringArray("glass")

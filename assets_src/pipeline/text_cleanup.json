@@ -57471,6 +57471,46 @@
     "radio_workbench__radio_shelf.png": "e6f8f2a53542c57f17b629dedc18500441bc27ad4d84087fa46b0a447d017488",
     "radio_workbench__radio_shelf_n.png": "c3218ea67301bd0814671bbff5fe1c5b2be545ea59c10d042030790f8056bec6"
    }
+  },
+  "shop_shelf": {
+   "texture": "art/environment/props/shop_shelf.png",
+   "source_sha256": "2ae8038a5fe0fd9ed2537042e87cb345a91ccf72b68799d62bd532a02eff0bc0",
+   "source_commit": "a7c21f62d",
+   "steps": [
+    {
+     "name": "green_box",
+     "smooth": true,
+     "ink": "dark",
+     "lift": 6,
+     "polys": [
+      [
+       [
+        178,
+        227
+       ],
+       [
+        187,
+        227
+       ],
+       [
+        187,
+        250
+       ],
+       [
+        178,
+        250
+       ]
+      ]
+     ],
+     "record": {
+      "pixels_sha256": "57872fbc8bd47571cbf88e05a0d395d6b67358c14c5cba40e5793efb9ec282e5"
+     }
+    }
+   ],
+   "result_sha256": {
+    "shop_shelf.png": "e45e56c4e3f4e1fd5661c87efb727fec589f456e223de69ddc5302a6d150c3d5",
+    "shop_shelf_n.png": "ecd6ec190c92d1b59567ffc71e01a21acfa5df7bbdc521ac72431d101cf74987"
+   }
   }
  }
 }

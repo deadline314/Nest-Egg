@@ -9,3 +9,5 @@ display_name = "復原排隊欄杆"
 texture = "res://art/environment/scene_props/harbor_plaza/harbor_plaza__queue_barriers.png"
 size = Vector2(159.7, 30)
 category = &"scene"
+nudge = 0.6
+impacts = PackedStringArray("metal", "bell")

@@ -9,3 +9,4 @@ display_name = "老電表與保險絲箱"
 texture = "res://art/environment/scene_props/basement_door/basement_door__fuse_box.png"
 size = Vector2(17.1, 33)
 category = &"scene"
+impacts = PackedStringArray("power")

@@ -9,3 +9,7 @@ display_name = "管線閥門組"
 texture = "res://art/environment/scene_props/mezzanine/mezzanine__pipe_manifold.png"
 size = Vector2(46.6, 90)
 category = &"scene"
+impacts = PackedStringArray("metal", "water")
+drip_from = Vector2(0.9, 0.72)
+drip_to = Vector2(0.9, 0.99)
+drip_period = 2.4

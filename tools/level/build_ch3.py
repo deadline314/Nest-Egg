@@ -170,7 +170,7 @@ THEMES = {
     # 區域 -> (地形材質, 立面清單, 室內牆面貼圖, 鏤空機率, 天空, 道具資料夾)
     'pawnshop': ('concrete', ['shopfront', 'brick_block'], 'brick', 0.0, 'sky_haze', ['pawnshop_front', 'pawnshop_kitchen', 'basement_door', 'harbor_street', 'radio_workbench', 'anchor_phone_booth', 'sunlit_district']),
     # 廣場的背景（NE-462 室外背景第二區）：白天小雨的港區廣場自己的立面（公家辦事處、倉庫、騎樓），照公眾攤道的做法。
-    'plaza': ('plaza_asphalt', ['plaza_square'], None, 0.22, 'sky_haze', ['harbor_plaza', 'sluice_hall', 'harbor_street']),
+    'plaza': ('plaza_asphalt', ['plaza_square'], None, 0.0, 'sky_haze', ['harbor_plaza', 'sluice_hall', 'harbor_street']),
     'pump': ('concrete', ['warehouse'], 'hangar_wall', 0.0, 'sky_storm', ['sluice_hall', 'control_room', 'mezzanine']),
     'mezzanine': ('steel_plate', ['facility_wall'], 'maintenance_wall', 0.0, 'sky_storm_steel', ['mezzanine', 'anchor_phone_booth', 'clinic', 'basement_door']),
     'clinic': ('facility_floor', ['facility_wall'], 'hightech_wall', 0.0, 'sky_storm_steel', ['clinic', 'nursing_ward', 'control_room', 'revival_room']),
@@ -316,7 +316,7 @@ def _build_mezzanine_v1():
     a.combat = True
     a.stand(3, 'Ⅲ')
     a.stand(7, 'P')
-    a.prop('mezzanine__pipe_manifold', 14, support='ceiling', ceiling_row=8)
+    a.prop('mezzanine__pipe_manifold', 14, y=19)   # 落地的閥門柱，底座要踩在地板上（BG-124）
     a.stand(22, 'C')
     a.stand(32, 'ⓝ')
     a.prop('mezzanine__notice_terminal', 32)   # 公共通知終端（BG-44）
@@ -330,7 +330,7 @@ def _build_mezzanine_v1():
     a.stand(66, 'Ⅶ')
     a.prop('clinic__public_rate_poster', 70, y=15, support='wall')
     a.stand(76, 'Ⅳ')
-    for x in (12, 28, 46, 64, 74):
+    for x in (12, 31, 46, 64, 74):   # 第 28 欄是升降梯的電箱，它的電線管往上接天花板
         a.lamp(x, 9)
     a.material_zones = [(0, 'mezzanine_steel_plate'), (20, 'steel_plate')]
     a.zone(0, 'transfer')
@@ -351,8 +351,8 @@ def build_clinic():
     a.stand(3, 'm')
     a.stand(6, 'P')
     a.prop('clinic__fern_pot', 9)
-    a.prop('clinic__report_cabinet', 12)
-    a.prop('clinic__water_dispenser', 14, dx=5)
+    a.prop('clinic__report_cabinet', 13, dx=2)   # 第 12 欄是柱子
+    a.prop('clinic__water_dispenser', 15, dx=2)
     a.prop('clinic__waiting_chairs', 18)
     a.stand(24, 'ⓩ')
     a.prop('clinic__reception_window', 26)
@@ -385,8 +385,9 @@ def build_clinic():
            support_id='nursing_ward__bedside_locker', support_x=99, support_dy=10)
     a.stand(101, 'q')
     a.stand(99, 'Ⓩ')   # 備品間的舊備品櫃（ST-61）
-    for x in (10, 22, 36, 56, 72, 88, 100):
+    for x in (10, 22, 39, 56, 72, 88, 100):   # 第 39 欄照著白板與復原設備，原本掛在柱子上、照不到
         a.lamp(x, 11)
+    a.fixed_lamps({(39, 11): 'tube_batten'}, glow=0.6, energy=0.8, existing=True)
     a.zone(0, 'clinic_ward')
     a.features = {'loop': '公開櫃檯與核閱工作廊之間的內側回門（x=47，門閂門）：先從窗前維修道越過，拉開門閂後是平地近路',
                   'vertical': '地面與窗前維修道（第 14 列）兩層', 'landmark': '芷姐的公開櫃檯（x=24）',
@@ -409,11 +410,11 @@ def build_gate_hall():
     a.stand(18, 'Ⓖ')
     a.prop('gate_hall__pass_kiosk', 21)
     a.prop('gate_hall__inspection_table', 23)
-    a.prop('gate_hall__notice_board', 23, y=16, dy=8, support='wall')
+    a.prop('gate_hall__notice_board', 26, y=16, dy=8, support='wall')   # 第 24 欄是柱子
     a.prop('clinic__gatekeeper_desk', 30)
     a.prop('gate_hall__desk_stool', 32, dx=3)   # 守門人停機後坐的凳子（ST-21 C12）：坐姿的骨盆落在凳面上，不坐在空中
     a.stand(32, 'ⓙ')
-    a.prop('gate_hall__guard_booth', 57)
+    a.prop('gate_hall__guard_booth', 52, dx=6)   # 門在第 58 欄，崗亭守在它左邊（BG-124）
     a.prop('gate_hall__waiting_bench', 61)
     # 柱後的短上臺：繞盾架的側路
     a.platform(40, 42, 17)
@@ -440,13 +441,14 @@ def build_glass_edge():
     a.prop('sun_patch', 18, dx=12)                          # 地上的光斑：一道真的會照亮人的日光（BG-45）
     a.stand(30, 'Ⓠ')
     a.prop('sunlit_district__viewing_frame', 29, dx=12)     # 觀景框（BG-45）
+    a.prop('sunlit_district__street_tree_planter', 24)
     a.prop('sunlit_district__flower_planters', 36)
     a.stand(44, 'ⅳ')
-    a.prop('sunlit_district__white_bench', 50)
-    a.prop('sunlit_district__street_clock', 54)
+    a.prop('sunlit_district__white_bench', 51, dx=7)
+    a.prop('sunlit_district__street_clock', 42)
     a.stand(60, 'ⅴ')
     a.stand(68, 'ⅵ')
-    for x in (16, 40, 64):
+    for x in (16, 40, 66):
         a.lamp(x, 7)
     a.zone(0, 'sunlit_edge')
     # 主光（BG-67）：立面上方偏左的午後太陽，光柱往右下斜照到地上的光斑一帶。其他區段照這份當樣板。
@@ -459,10 +461,11 @@ def build_glass_edge():
         # 地面剖面（BG-72）：走道下方往下變暗，看得到橋面樑、基樁與管線。
         'ground_section': {'start': 14, 'fade': 0.7, 'piles': [56, 104], 'pipes': 0.5},
         # 中景（BG-69、BG-71）：靠牆的回收桶、行道樹花台、咖啡棚、販賣機、貨箱、管線、油桶（深色為主），由 Midground 依規則排位置。
-        'midground': {'pieces': ['sunlit_district__sorting_bins', 'sunlit_district__street_tree_planter', 'sunlit_district__cafe_awning_set', 'vending_machine', 'crates_stack', 'pipe_vertical', 'barrels'], 'spacing': [50, 120], 'from': 2, 'to': 70},
+        'midground': {'pieces': ['sunlit_district__street_tree_planter', 'sunlit_district__cafe_awning_set', 'vending_machine'], 'at': [['sunlit_district__cafe_awning_set', 46.3], ['vending_machine', 56.4], ['sunlit_district__street_tree_planter', 62.6]], 'spacing': [50, 120], 'from': 2, 'to': 70},
         'near_foreground': [{'anchor': 'bottom', 'base': ['planter_edge'], 'pieces': ['rose_bush', 'planters'], 'rise': 14, 'spacing': [30, 120], 'scale': [0.6, 1.15], 'from': 0, 'to': 72}, {'anchor': 'top', 'pieces': ['foliage'], 'above': 175, 'spacing': [40, 120], 'from': 4, 'to': 22}, {'anchor': 'top', 'pieces': ['lanterns'], 'above': 175, 'spacing': [110, 260], 'from': 24, 'to': 72}]}
     # 四扇玻璃門開在正常大小的玻璃帷幕樓上（BG-143）：邊緣電梯、住宅內區、展示接待與候梯迴廊各在自己的樓裡，中間照舊露出遠處的樓。
-    a.buildings = [(0, 'street_glass', '01', [], '01'), (40, 'street_glass', '101', [], '010'), (56, 'street_glass', '1010', [], '0100')]
+    # 第 16～40 欄只有一道到腰的矮牆（BG-124）：第一次看見陽光的地方，後面是整片天空與天際線。
+    a.buildings = [(0, 'street_glass', '0110', [], '0100'), (16, 'street_parapet', '000000', [], '000000'), (40, 'street_glass', '101', [], '010'), (56, 'street_glass', '1010', [], '0100')]
     a.features = {'landmark': '地上的光斑（x=20）與觀景框（x=30）', 'secret': '觀景框的塔頂花園遠景（可選）'}
     return a
 
@@ -479,9 +482,10 @@ def build_showroom():
     a.prop('clearwater__tall_floor_plant', 24)
     a.stand(32, 'Ⓐ')
     a.prop('clearwater__window_chair', 35)
-    a.prop('clearwater__sun_chart_notes', 32, y=13, support='wall')
+    a.prop('clearwater__sun_chart_notes', 32, y=16, support='wall')   # 站著看得到的高度
     a.stand(46, 'Ⓑ')
-    a.prop('clearwater__white_curtains', 45, y=12, support='wall')
+    a.prop('clearwater__model_bed', 39, dx=6)   # 靜窗這一間是臥室：床、白簾和放雨聲的機器（BG-124）
+    a.prop('clearwater__white_curtains', 45, y=16, support='wall')   # 掛到人的高度，不在燈底下曝成一片白
     a.prop('clearwater__rain_sound_machine', 50, y=19)   # 頭上有矮台：寫明站在地板上
     # 靜窗與晚窗之間是樣品屋的內門（門閂門，NE-456），從晚窗那一側閂著；看房只要一扇窗，晚窗是可選的。
     # 想看晚窗就踩矮台上到遮陽簾的維修道，從門頂越過；看完晚窗拉開門閂，回接待桌是平地。
@@ -492,8 +496,9 @@ def build_showroom():
     a.stand(60, 'Ⓤ')
     a.prop('clearwater__sill_with_coin', 60, react='showroom_late_shade')
     a.prop('clearwater__plain_wall_clock', 57, y=12, support='wall')
+    a.prop('sunlit_district__glass_balcony', 65)   # 照原尺寸搭的樣品陽台（BG-124）
     a.stand(76, 'ⅶ')
-    for x in (12, 34, 47, 61, 72):
+    for x in (12, 34, 42, 61, 73):
         a.lamp(x, 9)
     a.zone(0, 'showroom_day')
     a.zone(42, 'showroom_quiet', blend=6)
@@ -568,7 +573,9 @@ def build_plaza():
     # 路線檢查不會模擬升降梯：把升降台整段行程宣告成「升降梯在動時站得上去」的支撐。
     a.route_platform('maintenance_lift', (69, 71, 29, 35), mechanism='plaza_maintenance_lift')
     # 回當舖的貨梯門開在一棟正常大小的水泥機房上（BG-143）：原本門框立在遠處的樓前面，後面沒有牆。
-    a.buildings = [(0, 'street_dock', '32', ['01'], '01')]
+    # 廣場三面都換成正常大小（BG-124）：左邊的海堤矮牆讓出天際線，中間是貨梯的機房，收起來的外梯掛在泵房的屋頂邊，右邊是出廣場的樓。
+    a.buildings = [(0, 'street_dock', '32', ['01'], '01'), (8, 'street_wall', '11011101', [], '00000000'), (40, 'street_dock', '4232', ['1021'], '0100'),
+                   (56, 'street_dock', '242', [], '001'), (68, 'street_wall', '1101', [], '0000'), (84, 'street_tower', '343', ['320'], '010')]
     a.features.update(vertical='廣場地面、纜輪維修道與高處三層', reward='纜輪上方第 15 列信用點：空中再躍',
                       loop='纜輪維修道從左側踏台上去、越過貨梯後落到高架維修盒')
     return a
@@ -754,12 +761,12 @@ def main():
         a.grid.write(a.id, (kit.LEVEL_DIR, f'ch3_{a.id}_map.json'), extra)
     by_id = {a.id: a for a in areas}
     # 累積版以 CampaignEdition 停在此處。開發版接上下一週日的病房路線。
-    kit.write_level(by_id['pawnshop'], show_card=True, complete_on_flag='&"ch3_shore_closed"',
+    kit.write_level(by_id['pawnshop'], show_card=True, scenery_reacts='true', complete_on_flag='&"ch3_shore_closed"',
                     next_level='"res://data/levels/ch4_pawnshop.tres"')
     sunlit = {'glass_edge', 'showroom', 'office_hall'}
     for a in areas[1:]:
         lighting_events = [('pump_drained', 12, a.w - 2, 'pump_drained', 'ch3_pump_low')] if a.id == 'pump' else ()
-        kit.write_level(a, lighting_events=lighting_events, meal_round='res://data/meal_round/clinic.json' if a.id == 'clinic' else '', **({'rain': 'false'} if a.id in sunlit else {}), **UNARMED.get(a.id, {}))
+        kit.write_level(a, scenery_reacts='true', lighting_events=lighting_events, meal_round='res://data/meal_round/clinic.json' if a.id == 'clinic' else '', **({'rain': 'false'} if a.id in sunlit else {}), **UNARMED.get(a.id, {}))
 
 
 if __name__ == '__main__':

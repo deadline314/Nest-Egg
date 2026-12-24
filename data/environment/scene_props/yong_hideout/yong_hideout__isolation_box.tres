@@ -8,5 +8,6 @@ id = &"yong_hideout__isolation_box"
 display_name = "隔離箱"
 texture = "res://art/environment/scene_props/yong_hideout/yong_hideout__isolation_box.png"
 has_glow = true
-size = Vector2(30.4, 60)
+size = Vector2(36.5, 72)
 category = &"scene"
+impacts = PackedStringArray("metal")

@@ -10,3 +10,4 @@ texture = "res://art/environment/scene_props/sluice_hall/sluice_hall__branch_pan
 has_glow = true
 size = Vector2(21.7, 45)
 category = &"scene"
+impacts = PackedStringArray("power")

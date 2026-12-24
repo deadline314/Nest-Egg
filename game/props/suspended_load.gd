@@ -28,6 +28,7 @@ const WEAK_LINK_PIXELS := CHAIN_MAX_LENGTH * (HOOK_FROM - WEAK_LINK_FROM)
 const HOOK_THROAT_UP := 6.0
 const RING_ABOVE_CARGO := 7.0
 const RING_RADIUS := 2.6
+const MIN_RIG_SCALE := 0.4
 ## 吊帶：寬度、離貨箱左右邊多遠、顏色（舊的帆布吊帶）。
 const SLING_WIDTH := 1.6
 const SLING_INSET := 5.0
@@ -73,6 +74,8 @@ var hurtbox: Hurtbox
 ## 吊點（天花板）在原點上方多少像素；由關卡依地形算好交進來。
 var _anchor_height := 128.0
 var _hang_height := 64.0
+## 鉤子與扣環的大小：吊在走道底下時頭上只有幾像素，照放得下的高度縮小，鉤子不會從走道面冒出來（BG-124）。
+var _rig_scale := 1.0
 var _drop := 0.0  # 貨箱底部目前離地多高（像素）
 var _fall_speed := 0.0
 var _time := 0.0
@@ -96,6 +99,7 @@ func configure(p_data: SuspendedLoadData, p_cell: Vector2i, tile_size: int, anch
 	size_px = Vector2(data.size_tiles) * tile_size
 	_hang_height = float(data.hang_tiles * tile_size)
 	_anchor_height = maxf(anchor_height, _hang_height + size_px.y + 4.0) if is_finite(anchor_height) else _hang_height + size_px.y + 32.0
+	_rig_scale = clampf((_anchor_height - _hang_height - size_px.y - hook_bottom_above_cargo()) / (HOOK_PIXELS + WEAK_LINK_PIXELS), MIN_RIG_SCALE, 1.0)
 	_drop = _hang_height
 
 
@@ -265,7 +269,8 @@ func _place_cargo() -> void:
 		sway = sin(_time * SWAY_RATE + float(cell.x)) * (SWAY_PIXELS + _nudge * NUDGE_PIXELS) + sin(_time * RATTLE_RATE) * RATTLE_PIXELS * _rattle
 	var sink := jolt()
 	_cargo.position = Vector2(sway, -_drop + sink)
-	_shackle.position = Vector2(0.0, -size_px.y - hook_bottom_above_cargo() - HOOK_PIXELS - (WEAK_LINK_PIXELS + sink) * 0.5)
+	_shackle.position = Vector2(0.0, -size_px.y - hook_bottom_above_cargo() - hook_pixels() - (WEAK_LINK_PIXELS * _rig_scale + sink) * 0.5)
+	_shackle.scale = Vector2.ONE / ReleaseShackle.DENSITY * maxf(_rig_scale, 0.7)   # 可以射的那一環再小也要看得出來
 	_chain.queue_redraw()
 	_sling.queue_redraw()
 	_shadow.queue_redraw()
@@ -284,6 +289,10 @@ func jolt() -> float:
 ## 吊鉤底邊（吊著時鏈條加鉤子的最下端）相對於貨箱頂多高：吊環在開口裡，吊帶從吊環往下繞貨箱。
 func hook_bottom_above_cargo() -> float:
 	return RING_ABOVE_CARGO - HOOK_THROAT_UP
+
+
+func hook_pixels() -> float:
+	return HOOK_PIXELS * _rig_scale
 
 
 ## 落地：變成掩體；with_effects＝false 是從檢查點還原，不播效果也不造成傷害。
@@ -371,13 +380,13 @@ class _Chain:
 			return
 		var top := -host._anchor_height
 		var hanging := host.state == SuspendedLoad.State.HANGING
-		var hook_px := SuspendedLoad.HOOK_PIXELS
+		var hook_px := host.hook_pixels()
 		# 吊著：鏈條接到鉤子頂（鉤子、吊環、吊帶跟著貨箱畫）；鬆動那一下鏈條不跟著沉，扣環下面露出一道縫。
 		# 鬆開後：斷的是扣環，鏈條留在原處，少了那一環與下面的鉤子。
 		var cargo_top := -host._drop - host.size_px.y if hanging else -host._hang_height - host.size_px.y
 		var bottom := cargo_top - host.hook_bottom_above_cargo() - hook_px
 		if not hanging:
-			bottom -= SuspendedLoad.WEAK_LINK_PIXELS
+			bottom -= SuspendedLoad.WEAK_LINK_PIXELS * host._rig_scale
 		var length := bottom - top
 		if length <= 1.0:
 			return
@@ -452,14 +461,14 @@ class _Sling:
 	func _draw_hook(ring: Vector2, hanging: bool) -> void:
 		var host := owner_load
 		var texture := host._chain.texture if host._chain != null else null
-		var hook_px := SuspendedLoad.HOOK_PIXELS
+		var hook_px := host.hook_pixels()
 		if texture == null:
 			draw_arc(ring + Vector2(0.0, -2.0), 3.0, 0.2, PI + 0.6, 10, Color("3d4a5a"), 1.5)
 			return
 		var texels := texture.get_size()
-		var width := SuspendedLoad.CHAIN_WIDTH
+		var width := SuspendedLoad.CHAIN_WIDTH * host._rig_scale
 		var source := Rect2(0.0, texels.y * SuspendedLoad.HOOK_FROM, texels.x, texels.y * (1.0 - SuspendedLoad.HOOK_FROM))
-		var throat := ring + Vector2(0.0, SuspendedLoad.HOOK_THROAT_UP - hook_px)   # 鉤子頂（開口在底邊往上 HOOK_THROAT_UP）
+		var throat := ring + Vector2(0.0, SuspendedLoad.HOOK_THROAT_UP * host._rig_scale - hook_px)   # 鉤子頂（開口在底邊往上 HOOK_THROAT_UP）
 		if hanging:
 			draw_texture_rect_region(texture, Rect2(Vector2(-width * 0.5, throat.y), Vector2(width, hook_px)), source)
 		else:

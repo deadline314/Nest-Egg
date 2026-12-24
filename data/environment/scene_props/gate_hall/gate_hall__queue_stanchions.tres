@@ -9,3 +9,7 @@ display_name = "排隊的紅龍柱"
 texture = "res://art/environment/scene_props/gate_hall/gate_hall__queue_stanchions.png"
 size = Vector2(74.7, 30)
 category = &"scene"
+sway_parts = Array[Rect2]([Rect2(0.13, 0.14, 0.38, 0.36), Rect2(0.55, 0.14, 0.37, 0.36)])
+part_sway = 0.0
+nudge = 1.2
+impacts = PackedStringArray("metal")

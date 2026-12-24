@@ -2381,17 +2381,18 @@ GROUND_STYLES = {
 
 
 # 室內牆上留下的東西（BG-140）：這間房用過什麼、壞過什麼。x 是左邊那一欄，y 是底邊那一列；同一間房不放兩個一樣的。
+# 切斷的電管（conduit_cut）是從天花板下來的，y 寫天花板底下第一列（BG-124）。
 WALL_PARTS = {
     'ch2_ledger_office': (('mark_lockers', 21, 19), ('notice_frame', 8, 14), ('vent_loose', 50, 11)),   # 帳冊櫃搬走了
-    'ch3_clinic': (('mark_screen', 69, 15), ('conduit_cut', 88, 14)),   # 夾層診所的監看螢幕與儀器被收走
+    'ch3_clinic': (('mark_screen', 69, 15), ('conduit_cut', 90, 10)),   # 夾層診所的監看螢幕與儀器被收走
     'ch3_gate_hall': (('seep', 48, 19),),
-    'ch4_factory_cleaning': (('conduit_cut', 70, 15), ('vent_loose', 27, 12)),   # 清掃機停用後拆走
+    'ch4_factory_cleaning': (('conduit_cut', 70, 4), ('vent_loose', 27, 12)),   # 清掃機停用後拆走
     'ch4_factory_loading': (('mark_lockers', 75, 19), ('notice_frame', 21, 15)),   # 裝卸工的置物櫃
     'ch4_factory_work': (('vent_loose', 76, 12),),
     'ch4_factory_office': (('mark_screen', 8, 15),),
-    'ch4_factory_relay': (('conduit_cut', 63, 17),),   # 接線廊被剪斷的主線
+    'ch4_factory_relay': (('conduit_cut', 73, 4),),   # 接線廊被剪斷的主線
     'ch4_factory_safety': (('mark_lockers', 8, 19),),   # 安全帽與防護具的櫃子
-    'ch4_ward_lamp_bay': (('conduit_cut', 29, 16),),
+    'ch4_ward_lamp_bay': (('conduit_cut', 29, 6),),
     'ch4_ward_reception': (('mark_screen', 9, 13),),   # 叫號螢幕
     'ch6_ward_reception': (('mark_screen', 9, 13),),   # 同一個櫃檯
 }
@@ -2415,7 +2416,8 @@ def _default_ground_section(area):
 
 def _map_extra(area):
     props = prepare_props(area.props, placement_id(area.id))
-    props += [{'id': f'common__{part}', 'x': x, 'y': y, 'support': 'wall'} for part, x, y in WALL_PARTS.get(f'{PREFIX}_{area.id}', ())]
+    props += [{'id': f'common__{part}', 'x': x, 'support': 'ceiling', 'ceiling_row': y, 'y': y} if part == 'conduit_cut' else {'id': f'common__{part}', 'x': x, 'y': y, 'support': 'wall'}
+              for part, x, y in WALL_PARTS.get(f'{PREFIX}_{area.id}', ())]
     if not hasattr(area, 'legacy_layout'):
         _check_ground_props(area, props)
     if hasattr(area, 'legacy_layout'):

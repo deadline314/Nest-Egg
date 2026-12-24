@@ -112,4 +112,5 @@ intro_scene = &"ch3_c03_arrive"
 channel_done_flags = Dictionary[StringName, StringName]({&"mezz_storeroom_cabinet": &"ch3_mezz_storeroom_open"})
 story_triggers = PackedStringArray()
 puzzle_rooms = Array[ExtResource("18_puzzle_room_data")]([ExtResource("19_ch3_mezz_storeroom")])
+scenery_reacts = true
 death_credit_cap = 250

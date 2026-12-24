@@ -9,3 +9,4 @@ display_name = "白色長椅"
 texture = "res://art/environment/scene_props/sunlit_district/sunlit_district__white_bench.png"
 size = Vector2(48.1, 25.5)
 category = &"scene"
+impacts = PackedStringArray("wood")

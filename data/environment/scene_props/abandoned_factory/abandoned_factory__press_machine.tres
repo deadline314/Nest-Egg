@@ -9,3 +9,7 @@ display_name = "鏽蝕的沖壓機"
 texture = "res://art/environment/scene_props/abandoned_factory/abandoned_factory__press_machine.png"
 size = Vector2(88.8, 102)
 category = &"scene"
+sway_parts = Array[Rect2]([Rect2(0.27, 0.1, 0.08, 0.46), Rect2(0.77, 0.34, 0.06, 0.28)])
+part_sway = 0.4
+nudge = 1.0
+impacts = PackedStringArray("metal")

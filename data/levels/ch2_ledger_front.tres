@@ -72,4 +72,5 @@ environment = ExtResource("13_ch2_ledger_front")
 layout_path = "res://data/levels/ch2_ledger_front_map.json"
 lighting_zones = Array[ExtResource("11_lighting_zone")]([SubResource("Resource_2")])
 story_triggers = PackedStringArray("ch2_b_yong_guards_debt", "ch2_b_yong_guards_plate")
+scenery_reacts = true
 death_credit_cap = 250

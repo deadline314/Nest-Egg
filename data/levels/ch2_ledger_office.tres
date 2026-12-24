@@ -66,4 +66,5 @@ durable_channel_results = true
 channel_done_flags = Dictionary[StringName, StringName]({&"ch2_yong_down": &"ch2_yong_subdued", &"ch2_yong_isolation": &"yong_link_isolated"})
 channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({&"ch2_yong_isolation": PackedStringArray("yong_link_revoked")})
 story_triggers = PackedStringArray()
+scenery_reacts = true
 death_credit_cap = 250

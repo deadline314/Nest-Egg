@@ -9,3 +9,4 @@ display_name = "探訪椅與探訪袋"
 texture = "res://art/environment/scene_props/nursing_ward/nursing_ward__visitor_chair.png"
 size = Vector2(19.7, 36)
 category = &"scene"
+impacts = PackedStringArray("wood")

@@ -26,6 +26,9 @@ const PROBE_ART_TOP := 3.25
 var _cooldown := 0.6
 var _rail_min := 0.0
 var _rail_max := 0.0
+## 吊軌掛在天花板上的吊桿（世界座標）與每一根的頂端。
+var _hangers := PackedVector2Array()
+var _hanger_tops := PackedFloat32Array()
 ## 探頭目前離機身底部多遠（向下為正），以及這次充電要降到的距離。
 var _probe_drop := PROBE_REST
 var _probe_goal := PROBE_REST
@@ -93,6 +96,9 @@ func _target_below() -> bool:
 func _idle_tick(delta: float) -> void:
 	if _floor_y == INF:
 		_floor_y = _find_floor()  # 第一個物理影格才查：生成當下地形可能還沒登記進物理空間
+		var rail_y := global_position.y - data.body_size.y - RAIL_HEIGHT
+		_hangers = [Vector2(_rail_min - 4.0, rail_y), Vector2((_rail_min + _rail_max) * 0.5, rail_y), Vector2(_rail_max + 4.0, rail_y)]
+		_hanger_tops = GearArt.hanger_tops(self, _hangers)
 	_cooldown = maxf(0.0, _cooldown - delta)
 	_retract(delta)
 	var target := _target()
@@ -190,6 +196,7 @@ func _find_floor() -> float:
 ## 吊軌（一直畫）與充電預兆：水平的預兆線從探頭往前，碰到牆就截斷；鎖定時變亮變實。
 func _draw_overlay() -> void:
 	var top := -data.body_size.y - RAIL_HEIGHT
+	GearArt.draw_hangers(self, _hangers, _hanger_tops)
 	GearArt.draw_rail(self, _rail_min - global_position.x - 10.0, _rail_max - global_position.x + 10.0, top)
 
 

@@ -47,4 +47,5 @@ lighting_zones = Array[ExtResource("5_lighting_zone")]([SubResource("Resource_1"
 story_triggers = PackedStringArray()
 complete_on_flag = &"ch2_heron_closed"
 next_level = "res://data/levels/ch3_pawnshop.tres"
+scenery_reacts = true
 death_credit_cap = 250

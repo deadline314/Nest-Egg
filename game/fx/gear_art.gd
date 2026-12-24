@@ -6,6 +6,10 @@ extends RefCounted
 
 const FOLDER := "res://art/weapons/enemy_gear/"
 const CHAIN_STEPS := 24
+## 吊桿最長多少像素；再高就當作露天，不畫。
+const HANGER_REACH := 320.0
+const HANGER_STEEL := Color(0.22, 0.23, 0.26)
+const HANGER_EDGE := Color(0.42, 0.44, 0.48)
 const RAIL := preload("res://art/environment/props/pipe_horizontal.png")
 
 static var _texture: Texture2D
@@ -41,6 +45,31 @@ static func draw_rail(canvas: CanvasItem, left: float, right: float, y: float, t
 	var width := (right - left) / count
 	for i in count:
 		canvas.draw_texture_rect(RAIL, Rect2(left + i * width, y - thickness * 0.5, width, thickness), false)
+
+
+## 吊桿（BG-124）：掛在空中的機器從 points（世界座標）往上找最近的天花板或平台底，回傳每一根頂端的 y；上面沒有東西的那一根是 NAN。
+## 要在物理影格裡呼叫，找一次存起來就好。
+static func hanger_tops(canvas: CanvasItem, points: PackedVector2Array) -> PackedFloat32Array:
+	var tops := PackedFloat32Array()
+	for point in points:
+		var ray := PhysicsRayQueryParameters2D.create(point, point + Vector2.UP * HANGER_REACH, Layers.WORLD | Layers.PLATFORM)
+		var hit := canvas.get_world_2d().direct_space_state.intersect_ray(ray)
+		tops.append(NAN if hit.is_empty() else (hit["position"] as Vector2).y)
+	return tops
+
+
+## 畫 hanger_tops 找到的吊桿：一根細鋼桿，頂端一塊鎖在天花板上的底板。canvas 不能有旋轉與縮放。
+static func draw_hangers(canvas: CanvasItem, points: PackedVector2Array, tops: PackedFloat32Array) -> void:
+	var origin := (canvas as Node2D).global_position
+	for i in mini(points.size(), tops.size()):
+		if is_nan(tops[i]):
+			continue
+		var top := Vector2(points[i].x, tops[i]) - origin
+		var length := points[i].y - tops[i]
+		canvas.draw_rect(Rect2(top.x - 1.0, top.y, 2.0, length), HANGER_STEEL)
+		canvas.draw_rect(Rect2(top.x - 1.0, top.y, 0.7, length), HANGER_EDGE)
+		canvas.draw_rect(Rect2(top.x - 4.0, top.y, 8.0, 2.0), HANGER_STEEL)
+		canvas.draw_rect(Rect2(top.x - 4.0, top.y + 1.4, 8.0, 0.6), HANGER_EDGE)
 
 
 ## 當成一個節點用：握點在原點，高 height（像素）。要自己轉動、要排在別人後面的零件用這個。

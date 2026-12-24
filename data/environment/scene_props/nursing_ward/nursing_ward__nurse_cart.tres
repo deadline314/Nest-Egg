@@ -9,3 +9,4 @@ display_name = "護理推車"
 texture = "res://art/environment/scene_props/nursing_ward/nursing_ward__nurse_cart.png"
 size = Vector2(29.1, 30)
 category = &"scene"
+impacts = PackedStringArray("metal", "bell")

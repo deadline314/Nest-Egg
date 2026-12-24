@@ -9,3 +9,4 @@ display_name = "通風窗"
 texture = "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__vent_window.png"
 size = Vector2(17.2, 18.6)
 category = &"scene"
+impacts = PackedStringArray("glass")

@@ -113,8 +113,19 @@ class _Mount:
 
 	var sector := Rect2()
 	var hull := Rect2()
+	var _hangers := PackedVector2Array()
+	var _tops := PackedFloat32Array()
+
+	## 地形要到第一個物理影格才查得到；找到天花板就不用再跑。
+	func _physics_process(_delta: float) -> void:
+		var at := to_global(Vector2(hull.get_center().x, hull.position.y - 1.0))
+		_hangers = [at - Vector2(hull.size.x * 0.18, 0.0), at + Vector2(hull.size.x * 0.18, 0.0)]
+		_tops = GearArt.hanger_tops(self, _hangers)
+		set_physics_process(false)
+		queue_redraw()
 
 	func _draw() -> void:
+		GearArt.draw_hangers(self, _hangers, _tops)
 		# A narrow plate centred behind the hull (the texture has transparent margins).
 		var width := hull.size.x * 0.5
 		var plate := Rect2(hull.get_center().x - width * 0.5, hull.get_center().y - hull.size.y * 0.5 - 2.0, width, hull.size.y + 3.0)

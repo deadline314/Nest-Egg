@@ -79,5 +79,6 @@ environment = ExtResource("11_ch3_showroom")
 layout_path = "res://data/levels/ch3_showroom_map.json"
 lighting_zones = Array[ExtResource("8_lighting_zone")]([SubResource("Resource_2"), SubResource("Resource_3"), SubResource("Resource_4")])
 story_triggers = PackedStringArray()
+scenery_reacts = true
 rain = false
 death_credit_cap = 250

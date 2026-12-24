@@ -72,4 +72,5 @@ layout_path = "res://data/levels/ch4_pawnshop_map.json"
 lighting_zones = Array[ExtResource("6_lighting_zone")]([SubResource("Resource_2"), SubResource("Resource_3")])
 intro_scene = &"ch4_t_note_open"
 story_triggers = PackedStringArray()
+scenery_reacts = true
 death_credit_cap = 250

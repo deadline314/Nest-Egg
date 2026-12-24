@@ -9,3 +9,4 @@ display_name = "廢料堆"
 texture = "res://art/environment/scene_props/abandoned_factory/abandoned_factory__scrap_pile.png"
 size = Vector2(60.2, 33)
 category = &"scene"
+impacts = PackedStringArray("metal")

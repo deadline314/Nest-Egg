@@ -9,3 +9,4 @@ display_name = "撞壞的貨門"
 texture = "res://art/environment/scene_props/abandoned_factory/abandoned_factory__dock_shutter_bent.png"
 size = Vector2(114.6, 75)
 category = &"scene"
+impacts = PackedStringArray("metal")

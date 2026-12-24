@@ -9,3 +9,4 @@ display_name = "焊上的補丁板"
 texture = "res://art/environment/scene_props/abandoned_factory/abandoned_factory__patched_plates.png"
 size = Vector2(64.1, 69)
 category = &"scene"
+impacts = PackedStringArray("metal")

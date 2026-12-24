@@ -35,7 +35,10 @@
     {"id": "ali_kitchen__spice_shelf", "x": 27, "y": 15, "support": "wall"},
     {"id": "ali_kitchen__soup_stove", "x": 30, "ground": true},
     {"id": "ali_kitchen__small_fridge", "x": 36, "ground": true},
-    {"id": "ali_kitchen__recipe_notes", "x": 40, "y": 16, "support": "wall"}
+    {"id": "ali_kitchen__recipe_notes", "x": 38, "y": 16, "dx": 2, "support": "wall"},
+    {"id": "shop_shelf", "x": 41, "ground": true},
+    {"id": "rain_chase_alley__wet_laundry", "x": 13, "y": 15, "dx": 2, "support": "wall"}
   ],
-  "ground_section": {"style": "interior", "start": 14, "min_level": 0.15, "fade_depth": 260, "fade": 0.5, "lip_shadow": 0.7}
+  "ground_section": {"style": "interior", "start": 14, "min_level": 0.15, "fade_depth": 260, "fade": 0.5, "lip_shadow": 0.7},
+  "lamp_fixtures": {"12,11": "tin_shade_bulb", "26,11": "tin_shade_bulb", "40,11": "tin_shade_bulb"}
 }
