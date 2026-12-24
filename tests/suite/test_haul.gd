@@ -13,6 +13,7 @@ func run() -> void:
 	_test_data()
 	await _test_holding()
 	await _test_where_he_can_walk()
+	await _test_through_the_hole()
 	await _test_light_first()
 	await _test_things_in_his_way()
 	await _test_left_alone()
@@ -125,6 +126,26 @@ func _test_where_he_can_walk() -> void:
 	check(_haul._spread(68, 18).has(80), "once it is open it is open for him too")
 	_haul.stretch = 2
 	check(_haul._spread(134, 32).has(160), "he can follow her down the last steps")
+	await end_level(_level)
+
+
+## 蹲著鑽得過兩格高的洞；在洞裡放開鍵不會站起來，出去才站直。
+func _test_through_the_hole() -> void:
+	await _open(18.5)
+	var player := _level.player
+	player.set_physics_process(true)
+	Input.action_press(&"move_right")
+	await physics_frames(50)
+	check(player.global_position.x < 20.0 * TILE, "standing up she does not fit")
+	Input.action_press(&"move_down")
+	await physics_frames(20)
+	check(player.global_position.x > 20.2 * TILE, "crouching she goes in")
+	Input.action_release(&"move_down")
+	await physics_frames(5)
+	check(player.is_crouching, "under the wall she stays down")
+	await physics_frames(60)
+	Input.action_release(&"move_right")
+	check(player.global_position.x > 22.0 * TILE and not player.is_crouching, "and stands up on the other side")
 	await end_level(_level)
 
 

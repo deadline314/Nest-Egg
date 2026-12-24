@@ -85,6 +85,10 @@ var aim_point := Vector2.ZERO
 ## 連射造成的準星擴散（0~1），隨時間回復。
 var aim_bloom := 0.0
 var is_crouching := false
+## 蹲著時身體的碰撞也變矮，鑽得過兩格高的洞；頭上沒有空間時站不起來（NE-559）。
+var _body: CollisionShape2D
+var _body_low := false
+var _headroom := PhysicsShapeQueryParameters2D.new()
 var is_blocking := false
 var _cover_early := 0.0  ## 子彈碰到武器時，離飛到身上還差幾秒
 var _noncombat_room := false
@@ -264,12 +268,15 @@ func _ready() -> void:
 	collision_layer = Layers.PLAYER
 	collision_mask = Layers.SOLID
 
-	var body := CollisionShape2D.new()
-	var body_shape := RectangleShape2D.new()
-	body_shape.size = BODY_SIZE
-	body.shape = body_shape
-	body.position = Vector2(0, -BODY_SIZE.y * 0.5)
-	add_child(body)
+	_body = CollisionShape2D.new()
+	_body.shape = RectangleShape2D.new()
+	_set_body_height(BODY_SIZE.y)
+	add_child(_body)
+	var standing := RectangleShape2D.new()
+	standing.size = Vector2(BODY_SIZE.x - 1.0, BODY_SIZE.y - CROUCH_HEIGHT)
+	_headroom.shape = standing
+	_headroom.collision_mask = Layers.WORLD
+	_headroom.exclude = [get_rid()]
 	# 腳下的接觸陰影：比碰撞箱略寬，接近雙腳站開的寬度。
 	_contact_shadow = ContactShadow.attach(self, BODY_SIZE.x * 0.5 + 5.0)
 
@@ -631,7 +638,9 @@ func _process_normal(delta: float) -> void:
 
 	_update_blocking()
 	var was_crouching := is_crouching
-	is_crouching = on_floor and down and not is_blocking
+	var cramped := _is_cramped()
+	is_crouching = on_floor and (down or cramped) and not is_blocking
+	_fit_body(is_crouching or cramped)
 	if was_crouching != is_crouching:
 		_update_hurtbox_shape()
 
@@ -662,7 +671,7 @@ func _process_normal(delta: float) -> void:
 		_air_jump_used = false
 	if Input.is_action_just_pressed(&"jump"):
 		_jump_buffer_left = InputFeel.window("jump_buffer", tuning.jump_buffer)
-	if _jump_buffer_left > 0.0:
+	if _jump_buffer_left > 0.0 and not cramped:
 		if on_floor and down and _is_standing_on_platform():
 			_start_drop_through()
 			_jump_buffer_left = 0.0
@@ -824,6 +833,24 @@ func _update_aim(delta: float) -> void:
 		facing = carry.brace_facing
 	elif absf(aim_dir.x) > 0.05 and state != State.DASH and state != State.MOUNTED and state != State.PHONE:
 		facing = 1 if aim_dir.x > 0.0 else -1
+
+
+func _is_cramped() -> bool:
+	if not _body_low:
+		return false
+	_headroom.transform = Transform2D(0.0, global_position - Vector2(0, (BODY_SIZE.y + CROUCH_HEIGHT) * 0.5))
+	return not get_world_2d().direct_space_state.intersect_shape(_headroom, 1).is_empty()
+
+
+func _fit_body(low: bool) -> void:
+	if low != _body_low:
+		_body_low = low
+		_set_body_height(CROUCH_HEIGHT if low else BODY_SIZE.y)
+
+
+func _set_body_height(height: float) -> void:
+	(_body.shape as RectangleShape2D).size = Vector2(BODY_SIZE.x, height)
+	_body.position = Vector2(0, -height * 0.5)
 
 
 func _update_hurtbox_shape() -> void:
