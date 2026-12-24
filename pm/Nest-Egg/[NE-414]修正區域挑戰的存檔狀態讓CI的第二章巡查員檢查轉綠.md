@@ -17,7 +17,7 @@ main 的 CI 從 NE-410 起每次都紅：`tests` 的 `full` 工作在「Check ch
 - [x] 存檔時世界狀態格式不對（物件、文字）不會讓整份存檔出錯，退回安全預設值
 - [x] 有自動測試把區域挑戰的狀態實際送過存檔清理
 - [x] `tools/select_tests.py` 會挑出受影響的探針檢查，`tools/run_tests_changed.sh` 推送前就會跑
-- [ ] 推送後 CI 轉綠
+- [x] 推送後 CI 轉綠（2026-12-23 的 31c3b0692 全部通過）
 
 ### 測試流程
 1. 執行 `python tools/run_patroller_completion.py --godot <godot> --output <新資料夾>`，預期八種情況都 PASS、沒有腳本錯誤
