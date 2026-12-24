@@ -25,6 +25,7 @@ import ch6_su_hat  # noqa: E402
 import ch6_song_story  # noqa: E402
 from ch6_studio_trial import PEOPLE  # noqa: E402
 from ch6_studio_trial_story import add_studio_trial  # noqa: E402
+import ch6_plaza_board  # noqa: E402
 import ch6_plaza_speaker  # noqa: E402
 import ch6_roof_story  # noqa: E402
 from ch1_closure import Binding, Option, ProductionSource, Quest, QuestStep, all_of, flag, negate, say, set_flag  # noqa: E402
@@ -128,7 +129,7 @@ if __name__ == "__main__":
     write_transactions({ch6_lamp_bed.TRANSACTION: (ch6_lamp_bed.TRANSACTION_FILE, -ch6_lamp_bed.PRICE)}, ROOT / "data/story_transactions", "ch6.")
     missing = write_chapter(spec, ROOT / f"data/story/{CHAPTER}.json")
     import json
-    for stage in (ch6_plaza_speaker.STAGE, BOARD_STAGE, SHEET_STAGE, ch6_bath_care.STAGE, ch6_counter_fall.STAGE, ch6_b10_line.STAGE, ch6_home_papers.BOOK, ch6_su_hat.STAGE):   # 本章自己的過場舞台（格式同第五章：縮排 1、結尾換行）
+    for stage in (ch6_plaza_speaker.STAGE, ch6_plaza_board.STAGE, BOARD_STAGE, SHEET_STAGE, ch6_bath_care.STAGE, ch6_counter_fall.STAGE, ch6_b10_line.STAGE, ch6_home_papers.BOOK, ch6_su_hat.STAGE):   # 本章自己的過場舞台（格式同第五章：縮排 1、結尾換行）
         (ROOT / f"data/cutscene/stages/{stage.ident}.json").write_text(
             json.dumps(stage.definition(), ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     raise SystemExit(int(bool(missing)))

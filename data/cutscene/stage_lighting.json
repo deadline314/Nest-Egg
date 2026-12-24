@@ -1375,6 +1375,40 @@
     298
    ]
   },
+  "ch6_plaza_board": {
+   "ambient": "#8a90a8",
+   "source": {
+    "pos": [
+     496,
+     41
+    ],
+    "color": "#cfe2ea",
+    "what": "螢幕右邊那盞路燈"
+   },
+   "lights": [
+    {
+     "pos": [
+      496,
+      41
+     ],
+     "color": "#cfe2ea",
+     "radius": 440,
+     "energy": 0.5,
+     "role": "key"
+    },
+    {
+     "pos": [
+      330,
+      205
+     ],
+     "color": "#bfe8ff",
+     "radius": 210,
+     "energy": 0.35,
+     "role": "practical"
+    }
+   ],
+   "note": "第六章結尾的公告螢幕（ST-92）：主光是螢幕右邊的路燈，從右上照下來；螢幕亮著的白字照在前面的人臉上。"
+  },
   "ch6_pawnshop_bath": {
    "ambient": "#8b8074",
    "source": {

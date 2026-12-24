@@ -21,7 +21,7 @@
     -6.0,
     -76.0
    ],
-   "scale": 0.5,
+   "scale": 0.6667,
    "filter": "linear",
    "source_width": 1536
   },
@@ -150,6 +150,18 @@
   },
   {
    "kind": "sprite",
+   "path": "res://art/environment/scene_props/revival_lounge/revival_lounge__hat_coat_rack.png",
+   "pos": [
+    858.0,
+    184.0
+   ],
+   "scale": 0.2488,
+   "filter": "linear",
+   "source_width": 123,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
    "path": "res://art/environment/scene_props/radio_workbench/radio_workbench__worn_stool_alone.png",
    "pos": [
     398.0,
@@ -195,6 +207,33 @@
    "depth": "front",
    "traces": "老K手上的抹布；掉在他靠鏡頭這一側的地上",
    "support": "老K手上的抹布，之後掉在地上"
+  },
+  {
+   "kind": "sprite",
+   "id": "rin_coat",
+   "path": "res://art/environment/scene_props/ch6_ending/rin_coat_held.png",
+   "pos": [
+    0,
+    0
+   ],
+   "scale": 0.0833,
+   "source_width": 680,
+   "filter": "linear",
+   "states": {
+    "draped": {
+     "path": "res://art/environment/scene_props/ch6_ending/rin_coat_draped.png"
+    },
+    "spread": {
+     "path": "res://art/environment/scene_props/ch6_ending/rin_coat_spread.png"
+    },
+    "folded": {
+     "path": "res://art/environment/scene_props/ch6_ending/rin_coat_folded.png"
+    }
+   },
+   "visible": false,
+   "depth": "front",
+   "traces": "凜的外套：先在她手上，再到老K身上和腿上",
+   "support": "拿在手上、蓋在老K身上或放在他腿上"
   }
  ],
  "furniture": [

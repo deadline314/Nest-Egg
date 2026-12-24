@@ -1,0 +1,201 @@
+{
+ "camera": {
+  "pos": [
+   350,
+   238
+  ],
+  "zoom": 0.95
+ },
+ "floor": 296,
+ "layers": [
+  {
+   "kind": "gradient",
+   "top": "#04041a",
+   "bottom": "#000000",
+   "parallax": 0.0
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/stages/ch6_plaza_board.webp",
+   "pos": [
+    -16.0,
+    -36.0
+   ],
+   "scale": 0.5,
+   "filter": "linear",
+   "source_width": 1536
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/harbor_plaza/harbor_plaza__plaza_benches.png",
+   "pos": [
+    -48.0,
+    248.0
+   ],
+   "scale": 0.2498,
+   "filter": "linear",
+   "source_width": 482,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/harbor_plaza/harbor_plaza__notice_board_plaza.png",
+   "pos": [
+    120.0,
+    180.0
+   ],
+   "scale": 0.345,
+   "filter": "linear",
+   "source_width": 262,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/harbor_plaza/harbor_plaza__notice_sheet.png",
+   "pos": [
+    129.0,
+    196.2
+   ],
+   "scale": 0.1724,
+   "filter": "linear",
+   "source_width": 428,
+   "support": "放在那張桌子上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/harbor_plaza/harbor_plaza__notice_page_1.png",
+   "pos": [
+    129.0,
+    171.9
+   ],
+   "scale": 0.1724,
+   "filter": "linear",
+   "source_width": 428,
+   "support": "放在那張桌子上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/harbor_plaza/harbor_plaza__notice_pages_2_3.png",
+   "pos": [
+    129.0,
+    194.1
+   ],
+   "scale": 0.1724,
+   "filter": "linear",
+   "source_width": 428,
+   "support": "放在那張桌子上，和關卡同一個位置",
+   "id": "notice_later_pages",
+   "visible": false
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/harbor_plaza/harbor_plaza__plaza_screen.png",
+   "pos": [
+    240.0,
+    128.0
+   ],
+   "scale": 0.3332,
+   "filter": "linear",
+   "source_width": 698,
+   "glow": true,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/harbor_plaza/harbor_plaza__screen_panes.png",
+   "pos": [
+    268.4,
+    143.0
+   ],
+   "scale": 0.3335,
+   "filter": "linear",
+   "source_width": 523,
+   "support": "放在那張桌子上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/harbor_plaza/harbor_plaza__screen_page_1.png",
+   "pos": [
+    268.4,
+    143.0
+   ],
+   "scale": 0.3333,
+   "filter": "linear",
+   "source_width": 174,
+   "glow": true,
+   "support": "放在那張桌子上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/harbor_plaza/harbor_plaza__screen_pages_2_3.png",
+   "pos": [
+    326.4,
+    143.0
+   ],
+   "scale": 0.3335,
+   "filter": "linear",
+   "source_width": 349,
+   "glow": true,
+   "support": "放在那張桌子上，和關卡同一個位置",
+   "id": "screen_later_pages",
+   "visible": false
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/harbor_plaza/harbor_plaza__freight_lift.png",
+   "pos": [
+    566.9,
+    134.0
+   ],
+   "scale": 0.2506,
+   "filter": "linear",
+   "source_width": 328,
+   "glow": true,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "id": "watcher_black_umbrella",
+   "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__broken_umbrella.png",
+   "source_width": 364,
+   "pos": [
+    144,
+    155
+   ],
+   "scale": 0.235,
+   "filter": "linear",
+   "visible": false,
+   "depth": "front",
+   "support": "排隊的人撐在手上"
+  },
+  {
+   "kind": "sprite",
+   "id": "chen_raincoat",
+   "path": "res://art/environment/scene_props/guest_book_contacts/chen_soup_props.png",
+   "source_width": 128,
+   "region": [
+    0,
+    0,
+    82,
+    48
+   ],
+   "pos": [
+    249,
+    222
+   ],
+   "scale": 0.28,
+   "filter": "linear",
+   "visible": false,
+   "depth": "front",
+   "support": "隊尾的人抱在胸前"
+  },
+  {
+   "kind": "rain",
+   "depth": "front",
+   "opacity": 0.38,
+   "rain": 0.95,
+   "wind": 0.3,
+   "floor": 296
+  }
+ ]
+}

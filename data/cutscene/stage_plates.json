@@ -12,6 +12,17 @@
    "path": "res://art/environment/stages/ch6_harbor_plaza.webp",
    "source": "43f08cbd249f3953"
   },
+  "ch6_plaza_board": {
+   "level": "ch6_harbor_plaza",
+   "rect": [
+    688,
+    154,
+    384,
+    216
+   ],
+   "path": "res://art/environment/stages/ch6_plaza_board.webp",
+   "source": "43f08cbd249f3953"
+  },
   "ch5_phone_alley": {
    "level": "ch5_phone_alley",
    "rect": [
@@ -54,10 +65,13 @@
    "flags": [
     "ch6_bath_care_done"
    ],
+   "doors": [
+    "pawnshop_plaza"
+   ],
    "rect": [
     784,
     136,
-    384,
+    512,
     216
    ],
    "path": "res://art/environment/stages/ch6_pawnshop_counter.webp",

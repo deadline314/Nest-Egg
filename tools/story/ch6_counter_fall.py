@@ -51,6 +51,12 @@ SHOT_DOWN = dict(x=380.0, y=226.0, zoom=1.8)
 SHOT_TALK = dict(x=366.0, y=226.0, zoom=2.0)
 SHOT_HAND = dict(x=316.0, y=275.0, zoom=6.5)       # 只有他的手、袖口和地上的抹布
 FEET = 236.0
+# 凜的外套（只有結尾用，tools/story/ch6_ending_shop.py）：四種樣子同一個比例，握點是圖上的像素
+COAT_ART = "res://art/environment/scene_props/ch6_ending/rin_coat_%s.png"
+COAT_SCALE = 0.0833                      # 外套身長約 30 單位（主角身高 116）
+COAT_WIDTH = 680                          # 四張圖同一個畫布寬
+COAT_GRIPS = {"default": [90, 30], "draped": [250, 40], "spread": [330, 70], "folded": [130, 90]}
+COAT_ON_BACK = [331.0, 236.0]            # 蓋在他背上的位置
 SIT_REASON = "站不住，扶著桌沿滑坐下來。"
 SIT_SUPPORT = "坐在店裡的地板上，背靠櫃台右端。"
 
@@ -67,6 +73,9 @@ STAGE = Stage(
         dict(kind="sprite", id=RAG, path=rag_art.TOWEL, pos=[0, 0], scale=RAG_SCALE, source_width=rag_art.SOURCE[0],
              filter="linear", states=rag_art.STATES, depth="front",
              traces="老K手上的抹布；掉在他靠鏡頭這一側的地上", support="老K手上的抹布，之後掉在地上"),
+        dict(kind="sprite", id="rin_coat", path=COAT_ART % "held", pos=[0, 0], scale=COAT_SCALE, source_width=COAT_WIDTH, filter="linear",
+             states={state: {"path": COAT_ART % state} for state in ("draped", "spread", "folded")}, visible=False, depth="front",
+             traces="凜的外套：先在她手上，再到老K身上和腿上", support="拿在手上、蓋在老K身上或放在他腿上"),
     ),
     furniture=(dict(id="counter_edge", kind="counter", rect=[90.0, EDGE[1], 210.0, FLOOR - EDGE[1]],
                     exempt="當舖矮櫃台的桌面；照關卡同一個大小（約 0.34H），上面還有收銀機和檯燈"),),
