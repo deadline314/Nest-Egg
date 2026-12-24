@@ -21,6 +21,10 @@ extends Resource
 @export var round_tint := Color.WHITE
 ## 蓄力時越叫越高的聲音（音效名稱），蓄好就停；空的＝不出聲。
 @export var whine: StringName = &""
+## 連放：放開時把彈匣剩下的依序打完，至少要剩兩發；每發隔幾秒、每多一發散開多幾度。
+@export var dump := false
+@export var dump_interval: float = 0.12
+@export var dump_spread: float = 0.0
 
 
 func validate() -> PackedStringArray:
@@ -31,6 +35,10 @@ func validate() -> PackedStringArray:
 		errors.append("charged/move_scale outside 0–1")
 	if not is_finite(recharge) or recharge < 0.0 or recharge > 60.0:
 		errors.append("charged/recharge must be finite in 0–60")
+	if not is_finite(dump_interval) or dump_interval < WeaponData.MIN_FIRE_INTERVAL or dump_interval > 1.0:
+		errors.append("charged/dump_interval must be finite in %s–1" % WeaponData.MIN_FIRE_INTERVAL)
+	if not is_finite(dump_spread) or dump_spread < 0.0 or dump_spread > 45.0:
+		errors.append("charged/dump_spread must be finite in 0–45")
 	if whine != &"" and not Sfx.has_named(whine):
 		errors.append("charged/whine unknown sound: " + String(whine))
 	if shot == null:

@@ -32,6 +32,7 @@ func run() -> void:
 	check(_player.charged.move() != null, "拿到槍就會重彈，不用買")
 	await _test_hold_and_release()
 	await _test_cancels()
+	await _test_dump()
 	await _test_weaker_push()
 	await _test_wall()
 	await _test_corpse_by_wall()
@@ -395,3 +396,37 @@ func _test_shared_interval() -> void:
 	enemy._on_damaged(_launch_hit())
 	check(enemy._stun_left <= 0.0, "接著換別的重招也不會再站不穩")
 	enemy.queue_free()
+
+
+## 連放（零件換上的槍機）：放開後依序打完，剩一發蓄不起來，衝刺會中斷而且子彈留著。
+func _test_dump() -> void:
+	var held := _player.loadout.weapon_in(_player.loadout.find_slot(&"spread"))  # 技巧和零件調過的那一份
+	var own := held.charged
+	var dump := own.duplicate() as ChargedShotData
+	dump.shot = held.duplicate() as WeaponData
+	dump.shot.charged = null
+	dump.dump = true
+	dump.dump_spread = 6.0
+	check(dump.validate().is_empty(), "連放的資料合理：%s" % dump.validate())
+	held.charged = dump
+	await _reset(136.0)
+	await _hold(0.9)
+	check(_ammo() == 4 and _player.charged.is_dumping(), "放開打出第一發，後面接著打（剩 %d 發）" % _ammo())
+	await physics_frames(45)
+	check(_ammo() <= 0 or _player.loadout.is_reloading(), "一口氣打完（剩 %d 發）" % _ammo())
+	check(not _player.charged.is_dumping() and is_equal_approx(dump.shot.spread_degrees, held.spread_degrees), "打完就停，資料沒有被改掉")
+	await _reset(136.0)
+	await _hold(0.9)
+	PadInput.press(&"dash")
+	await physics_frames(2)
+	PadInput.release(&"dash")
+	var kept := _ammo()
+	await physics_frames(30)
+	check(kept > 0 and _ammo() == kept and not _player.charged.is_dumping(), "衝刺就中斷，沒打出去的留著（剩 %d 發）" % _ammo())
+	await _reset(136.0)
+	_player.loadout.set_ammo(_player.loadout.active_slot, 2, 24)
+	PadInput.press(&"shoot")
+	await physics_frames(70)
+	check(_ammo() == 1 and _player.charged.progress() == 0.0, "只剩一發蓄不起來")
+	PadInput.release(&"shoot")
+	held.charged = own

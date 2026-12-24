@@ -71,7 +71,9 @@ static func muzzle_feedback(weapon: WeaponData, muzzle: Vector2, direction: Vect
 	_last_muzzle_fx[weapon.id] = now
 	var look := GunFx.look_for(weapon.projectile)
 	Fx.flash_light(muzzle, GunFx.light_color(look, weapon.color), weapon.muzzle_light_radius, weapon.muzzle_light_energy * Settings.flash_scale(), GunFx.light_time(look))
-	GunFx.fire(look, muzzle, direction, weapon.color, 1.0, weapon.muzzle_flare_size, weapon.muzzle_spark_count, follow)
+	# 子彈自己指定了樣子（重招、零件）：火的長度和火星數用那個樣子的；沒指定才用這把槍的數字。
+	var own := weapon.projectile != null and weapon.projectile.gunfire != &""
+	GunFx.fire(look, muzzle, direction, weapon.color, 1.0, -1.0 if own else weapon.muzzle_flare_size, -1 if own else weapon.muzzle_spark_count, follow)
 	return true
 
 

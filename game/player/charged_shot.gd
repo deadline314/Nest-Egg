@@ -16,6 +16,7 @@ const WHINE_PITCH := Vector2(0.55, 1.9)
 const BARREL := 26.0  # 電容充電時小電弧沿著槍管多長（像素）
 const WALL_REACH := 640.0  # 瞄準的牆多遠以內會先燒紅
 const BEHIND_REACH := 260.0  # 牆後多遠以內有人算看得到
+const DUMP_CLIMB := 0.045  # 連放時槍口一發比一發高多少（弧度）
 const SLIDE_RECOIL := 600.0  # 後座超過這個數字，腳會在地上拖出塵土
 
 var _player: Player
@@ -30,6 +31,9 @@ var _since_tap := INF
 var _after_tap := false  ## 這次按住接在點一下後面
 var _whine_left := 0.0
 var _ready_at: Dictionary[StringName, int] = {}  ## 打完要重新充電的槍：什麼時候好（毫秒）
+var _dump: WeaponData  ## 正在連放的那一發（自己的一份，散開會越來越大）；沒有在連放是 null
+var _dump_step := 0.0  ## 每發多散開幾度
+var _dumped := 0
 
 
 func _init(player: Player) -> void:
@@ -80,7 +84,13 @@ func is_recharging(weapon: WeaponData) -> bool:
 	return weapon != null and _ready_at.has(weapon.id)
 
 
+## 正在把彈匣一口氣打完。
+func is_dumping() -> bool:
+	return _dump != null
+
+
 func cancel() -> void:
+	_dump = null
 	_held = 0.0
 	_racked = false
 
@@ -97,6 +107,9 @@ func tick(delta: float, held: bool) -> void:
 		_weapon = weapon
 		cancel()
 		_owed = held
+	if _dump != null:
+		_tick_dump()
+		return
 	if is_recharging(weapon) and GameClock.msec() >= _ready_at[weapon.id]:
 		_ready_at.erase(weapon.id)
 		WeaponSounds.play(weapon, &"equip", -10.0)
@@ -118,9 +131,10 @@ func tick(delta: float, held: bool) -> void:
 	if not held:
 		_owed = false
 		_short = false
-		if is_ready() and _can_hold(charge):
-			_release(charge)
+		var ready := is_ready() and _can_hold(charge)
 		cancel()
+		if ready:
+			_release(charge)
 		return
 	if _owed:
 		_owed = not _player._try_fire()
@@ -199,6 +213,13 @@ func _warm_wall() -> void:
 
 
 func _release(charge: ChargedShotData) -> void:
+	if charge.dump:
+		_dump = charge.shot.duplicate() as WeaponData
+		_dump.fire_interval = charge.dump_interval
+		_dump_step = charge.dump_spread
+		_dumped = 0
+		_tick_dump()
+		return
 	if _player._try_fire(charge.shot):
 		if charge.recharge > 0.0:
 			_ready_at[_weapon.id] = GameClock.msec() + roundi(charge.recharge * 1000.0)
@@ -208,6 +229,24 @@ func _release(charge: ChargedShotData) -> void:
 		InputBindings.vibrate(SHOT_BUZZ.x, SHOT_BUZZ.y, SHOT_BUZZ.z)
 
 
+## 連放：隔夠久就打下一發，槍口越跳越高、越打越散。開始就停不下來，只有受傷、衝刺、倒下（或沒子彈）會中斷，沒打出去的留在彈匣。
+func _tick_dump() -> void:
+	if _player.state != Player.State.NORMAL or _player.loadout.is_reloading() or _player.loadout.mag_in(_player.loadout.active_slot) < _dump.ammo_per_shot:
+		_dump = null
+		return
+	var aim := _player.aim_dir
+	_player.aim_dir = aim.rotated(-_player.facing * DUMP_CLIMB * _dumped)
+	var fired := _player._try_fire(_dump)
+	_player.aim_dir = aim
+	if not fired:
+		return
+	_dumped += 1
+	_dump.spread_degrees += _dump_step
+	InputBindings.vibrate(SHOT_BUZZ.x, SHOT_BUZZ.y * 0.7, SHOT_BUZZ.z * 0.6)
+	if _dump.recoil >= SLIDE_RECOIL and _player.is_on_floor():
+		Fx.dust(_player.global_position, 4, 60.0)
+
+
 func _can_hold(charge: ChargedShotData) -> bool:
 	return not is_recharging(_weapon) and (not charge.braced or _player.is_on_floor()) and _player.state == Player.State.NORMAL and not _player.loadout.is_reloading() \
-			and _player.loadout.mag_in(_player.loadout.active_slot) >= charge.shot.ammo_per_shot
+			and _player.loadout.mag_in(_player.loadout.active_slot) >= charge.shot.ammo_per_shot * (2 if charge.dump else 1)
