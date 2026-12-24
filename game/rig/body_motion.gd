@@ -260,8 +260,10 @@ func set_load(value: Vector2) -> void:
 	_load = value
 
 
-func step_shoulders(delta: float) -> void:
+func step_shoulders(delta: float, walking: bool) -> void:
 	var blend := 1.0 - exp(-SHOULDER_SPEED * delta)
+	if not walking:
+		_twist = lerpf(_twist, 0.0, blend)  # 停下來肩膀要轉回正面，不留在最後那一步的角度
 	for i in 2:
 		var arm := wrapf(_rig.bone(SoftBody.ARMS[i]).rotation, -PI, PI)
 		var forward := clampf(-sin(arm), -0.6, 1.0)

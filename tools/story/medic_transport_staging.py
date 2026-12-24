@@ -670,7 +670,7 @@ def fall_clear():
         reach('rin', 'rin', prop=PANEL, to=PANEL_GRIP, time=.35),
         sfx('gate', -8), prop_to(PANEL, PANEL_OPEN, time=.9),
         lights('door', 1.2),
-        move('rin', [PANEL_OPEN[0] + PANEL_GRIP[0] * DOOR_SCALE + 8, FLOOR], .9),
+        move('rin', [PANEL_OPEN[0] + PANEL_GRIP[0] * DOOR_SCALE + 15, FLOOR], .9),  # 退開一點，掛鍊子時手才伸得出去
         reach('rin', 'rin', release=True, time=.25),
         reach('rin', 'rin', to=[CHAIN_POS[0] + 2, CHAIN_POS[1] + 6], time=.4),
         show(CHAIN), sfx('rattle', -10), wait(.3),

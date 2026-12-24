@@ -41,6 +41,8 @@ static func run(suite: TestSuite) -> void:
 		# 倒下、跪下這些姿勢切換要真的時間（動畫器照實際秒數走），快轉時在姿勢步驟後等它做完
 		if step.get("do") == "pose" or (step.get("do") == "move" and step.has("then") and step["then"] != "idle"):
 			steps.append({"do": "wait", "time": 1.8 if step.get("pose") == "lie" else 1.1})
+		elif step.get("do") == "face":
+			steps.append({"do": "wait", "time": 0.5})  # 轉身要真的時間：還沒轉完就伸手，手搆不到桌上的油布
 	steps.append({"do": "wait", "time": 1.4})  # 姿勢切換（跪低）要真的時間
 	steps.append_array(authored.slice(start, settle + 22))  # 一直播到淡入後她躺在擔架上
 	steps.append({"do": "wait", "time": 0.6})

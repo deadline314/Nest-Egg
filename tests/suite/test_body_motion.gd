@@ -22,6 +22,7 @@ func run() -> void:
 	_test_walking()
 	_test_running_on_a_slow_machine()
 	_test_start_and_stop()
+	_test_shoulders_settle()
 	_test_easing_in_and_out()
 	_test_hems()
 	_test_carrying()
@@ -342,6 +343,25 @@ func _test_start_and_stop() -> void:
 			check(slide < 1.5 + 0.1 * body, "%s: planted feet stay put from the first step to the last at %.0f px/s (%.1f of %.1f px)" % [skin, speed, slide, body])
 			check(hand < 2.5, "%s: hands do not jump between standing and walking at %.0f px/s (%.1f px in one frame)" % [skin, speed, hand])
 			rig.free()
+
+
+## 停在步伐的哪一拍都一樣：肩膀轉回正面，不留在最後那一步的角度（曾經歪著，彎腰時手就搆不到東西）。
+func _test_shoulders_settle() -> void:
+	for skin: String in ["rin", "old_k"]:
+		var low := INF
+		var high := -INF
+		for i in 6:
+			var rig := _rig(skin)
+			var input := _input()
+			input.velocity.x = 45.0
+			_run(rig, input, 1.0 + i * 0.13)
+			input.velocity.x = 0.0
+			_run(rig, input, 1.5)
+			var chest := rig.bone(&"clavicle_front").position.x - rig.bone(&"clavicle_back").position.x
+			low = minf(low, chest)
+			high = maxf(high, chest)
+			rig.free()
+		check(high - low < 0.15, "%s: the shoulders face forward again whichever step the walk ends on (%.2f px apart)" % [skin, high - low])
 
 
 ## 過場的走位有緩起緩停：加速與減速時踩著的腳釘在地上，走和小跑互換時沒有一格跳開。

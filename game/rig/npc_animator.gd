@@ -266,7 +266,7 @@ func _body_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -> 
 	if _body != null:
 		_load = input.carry
 		_body.set_load(_load)
-		_body.step_shoulders(delta)
+		_body.step_shoulders(delta, _walking)
 	if not _use_npc:
 		_show_pose_parts(&"")
 		return super._body_pose(delta, input, v, aim_angle) if _body == null else _moving_pose(delta, input, v, aim_angle)
