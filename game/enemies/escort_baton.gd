@@ -5,7 +5,7 @@ extends StrikeEnemy
 ## 短棍貼圖由 EnemyData.behavior_params 指定，故障時保留原本的輪廓與攻擊預兆。
 
 const BATON_LENGTH := 16.0
-const BATON_RECT := Rect2(-2.0, -2.0, 18.0, 4.0)
+const BATON_RECT := Rect2(-4.0, -2.0, 20.0, 4.0)  ## 握點在原點，尾端從拳頭後面露出一點
 ## 突進時離玩家多近就停（像素，從身體前緣算）。
 const STOP_GAP := 10.0
 
@@ -43,18 +43,18 @@ func _rig_state(input: RigInput) -> void:
 
 
 ## 短棍：前手握著，蓄力時棍頭發紅、突進時拉一道殘影。
-func _draw_weapon() -> void:
+func _draw_held(on: CanvasItem) -> void:
 	var from := _hand_point()
-	var dir := _hand_dir()
+	var dir := _blade_carry(_hand_dir())
 	var tip := from + dir * BATON_LENGTH
 	if _baton_texture != null:
-		draw_set_transform(from, dir.angle())
-		draw_texture_rect(_baton_texture, BATON_RECT, false)
-		draw_set_transform(Vector2.ZERO)
+		on.draw_set_transform(from, dir.angle())
+		on.draw_texture_rect(_baton_texture, BATON_RECT, false)
+		on.draw_set_transform(Vector2.ZERO)
 	else:
-		draw_line(from, tip, Color(0.12, 0.12, 0.14), 3.0)
-		draw_line(from, tip, Color(0.55, 0.56, 0.6), 1.0)
+		on.draw_line(from, tip, Color(0.12, 0.12, 0.14), 3.0)
+		on.draw_line(from, tip, Color(0.55, 0.56, 0.6), 1.0)
 
 
 func _weapon_tip() -> Vector2:
-	return _hand_point() + _hand_dir() * BATON_LENGTH
+	return _hand_point() + _blade_carry(_hand_dir()) * BATON_LENGTH

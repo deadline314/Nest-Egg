@@ -9,7 +9,7 @@ extends Enemy
 
 const DEFAULTS := {"count": 5, "spread": 46.0, "lock": 0.25, "keep_away": 56.0}
 const BACKSTEP_SPEED := 70.0
-const PAPER_RECT := Rect2(-3.0, -4.0, 6.0, 5.0)
+const PAPER_RECT := Rect2(-0.5, -2.8, 7.0, 5.8)  ## 從掌心順著手指伸出去
 const RESTOCK_TIME := 0.3
 ## 看得到多高的玩家：上層的繞道（高五格）在視線外，照劇本可以繞過。
 const SIGHT_HEIGHT := 60.0
@@ -112,20 +112,21 @@ func _rig_aim() -> Vector2:
 
 
 func _muzzle() -> Vector2:
-	return to_global(_hand_local() + PAPER_RECT.get_center())
+	return to_global(_hand_point() + _hand_dir() * PAPER_RECT.get_center().x)
 
 
 ## 預兆：舉起的紙疊與扇形兩條邊線（鎖定後變亮）。
-func _draw_overlay() -> void:
+func _draw_held(on: CanvasItem) -> void:
 	if _dying:
 		return
 	if not fsm.is_in(&"recover") or fsm.time_in_state >= RESTOCK_TIME:
-		var paper := Rect2(_hand_local() + PAPER_RECT.position, PAPER_RECT.size)
+		on.draw_set_transform(_hand_point(), _hand_dir().angle())
 		if _paper_texture != null:
-			draw_texture_rect(_paper_texture, paper, false)
+			on.draw_texture_rect(_paper_texture, PAPER_RECT, false)
 		else:
-			draw_rect(paper, Color(0.93, 0.9, 0.8))
-			draw_rect(paper, Color(0.3, 0.28, 0.25), false, 1.0)
+			on.draw_rect(PAPER_RECT, Color(0.93, 0.9, 0.8))
+			on.draw_rect(PAPER_RECT, Color(0.3, 0.28, 0.25), false, 1.0)
+		on.draw_set_transform(Vector2.ZERO)
 
 
 ## 徒手撒出去的扇形：靠甩手的動作看方向，手上那一疊先反光，鎖定後明顯變亮。
@@ -146,8 +147,3 @@ func _draw_body(color: Color) -> void:
 	draw_circle(Vector2(0, -30), 4.0, color.darkened(0.3))
 	var eye := LightKit.glow(Palette.DANGER, 3.0 if is_telegraphing() else 1.6)
 	draw_line(Vector2(f * 0.5, -30.5), Vector2(f * 4.0, -30.5), eye, 1.5)
-
-
-func _hand_local() -> Vector2:
-	var hand := anchor_node(&"hand_front")
-	return to_local(hand.global_position) if hand != null else Vector2(facing * 6.0, -data.body_size.y * 0.6)

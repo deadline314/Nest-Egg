@@ -18,7 +18,7 @@ func _rig_state(input: RigInput) -> void:
 
 
 ## 兩片鉗口：預兆時慢慢張開，出招瞬間夾合，收招保持閉合。
-func _draw_weapon() -> void:
+func _draw_held(on: CanvasItem) -> void:
 	var open := 0.15
 	if fsm.is_in(&"windup"):
 		open = lerpf(0.15, OPEN_ANGLE, clampf(fsm.time_in_state / maxf(0.01, data.telegraph_time), 0.0, 1.0))
@@ -29,8 +29,8 @@ func _draw_weapon() -> void:
 	var from := _hand_point()
 	var dir := _hand_dir()
 	# 兩根鉗爪共用一個軸，往中間咬合。
-	GearArt.draw(self, &"claw", from, dir.rotated(open).angle(), true, Color(0.7, 0.7, 0.75))
-	GearArt.draw(self, &"claw", from, dir.rotated(-open).angle())
+	GearArt.draw(on, &"claw", from, dir.rotated(open).angle(), true, Color(0.7, 0.7, 0.75))
+	GearArt.draw(on, &"claw", from, dir.rotated(-open).angle())
 
 
 ## 反光在兩根鉗爪的軸上。

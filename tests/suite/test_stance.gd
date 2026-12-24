@@ -16,6 +16,7 @@ func run() -> void:
 	_test_walk_and_stop()
 	_test_stops_by_stepping()
 	await _test_edges_and_walls()
+	await _test_things_are_in_the_hand()
 
 
 func _test_every_stance() -> void:
@@ -151,6 +152,26 @@ func _test_edges_and_walls() -> void:
 		check(shadow._surface > standing + 20.0 and shadow.is_cast(), "%s leaves the shadow on the floor when off the ground" % id)
 		open.queue_free()
 		await frames(2)
+	await end_level(level)
+
+
+## 手上拿的東西：握點落在拳頭裡，畫在身體前面、前臂與手指後面。
+func _test_things_are_in_the_hand() -> void:
+	await open_level(4.0)
+	var holders := 0
+	for data in StanceAudit.enemies():
+		var enemy := spawn(data.resource_path, 24.0)
+		await frames(3)
+		if enemy._held_art != null:
+			holders += 1
+			var fist := enemy.rig.contact_part(&"hand_front")
+			var grip := fist.to_local(enemy.to_global(enemy._hand_point()))
+			check(fist.get_rect().grow(-2.0).has_point(grip), "%s holds it inside the fist (%s in %s)" % [data.id, grip, fist.get_rect()])
+			var torso := enemy.rig.contact_surface(&"torso")
+			check(enemy._held_art.z_index < fist.z_index and (torso == null or enemy._held_art.z_index > torso.z_index), "%s: the fingers cover what it holds and the body does not" % data.id)
+		enemy.queue_free()
+		await frames(1)
+	check(holders >= 9, "everyone who holds something has it drawn in the hand (%d)" % holders)
 	await end_level(level)
 
 

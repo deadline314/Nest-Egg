@@ -10,7 +10,8 @@ extends CharacterBody2D
 ##   _draw_body(color)    繪製外觀（color 已處理受擊閃白）；有骨架外觀（data.rig_skin）時改用骨架，僅在骨架載入失敗時使用
 ##   _rig_aim()           （可選）骨架手持武器的瞄準方向（世界座標單位向量）
 ##   _show_telegraph()    （可選）攻擊預警：每個物理格呼叫，用 telegraph_fx() 放出雷射、電弧、地面震起的塵土、火焰、充能
-##   _draw_overlay()      （可選）繪製外觀之外的東西，如手上的武器
+##   _draw_overlay()      （可選）繪製外觀之外的東西
+##   _draw_held(on)       （可選）把手上拿的東西畫在 on 上：在身體前面、前臂與手指後面；握點用 _hand_point()
 ##   _guard(info) -> Hurtbox.Guard （可選）格擋判定，例如盾牌（支援型敵人給的護盾由基底處理，不需要寫在這裡）
 ##   _on_stunned()        （可選）被暈眩時切回安全狀態
 ##   _on_defeated(info)   （可選）死亡時的特殊效果，例如連鎖爆炸
@@ -20,6 +21,7 @@ extends CharacterBody2D
 ## 敵人的槍口火焰比玩家的同一種槍小一些（畫面上同時有好幾個在開火），拋殼口在槍口後面幾像素。
 ## 頭目登場時，其他人離主角至少這麼遠（世界像素，約兩個肩寬）。
 const GIVE_WAY_GAP := 56.0
+const PALM := Vector2(0.7, 0.5)  ## 握點在前手圖的哪裡（手腕在左、指節在右）
 ## 被叫停時離平台邊緣至少這麼遠，兩隻腳都踩在上面。
 const EDGE_ROOM := 15.0
 const ENEMY_FLASH := 0.8
@@ -572,6 +574,54 @@ func _build_rig() -> void:
 	_rig_input.ready_profile = CombatReadiness.profile_for(rig.skin_id)
 	_rig_input.hit_profile = HitReaction.profile_for(rig.skin_id)
 	_rig_input.ready_seed = absi(int(global_position.x) / 7 + int(global_position.y) / 16)  # 同一個人每次一樣，站在旁邊的不一樣
+	_build_held()
+
+
+var _held_art: Node2D  ## 手上拿的東西畫在這一層；沒有要畫的敵人第一次畫完就拿掉
+var _palm := Vector2.ZERO  ## 掌心離手腕多遠（手骨的本地座標）
+
+
+func _build_held() -> void:
+	_palm = rig.hand_grip_offset(&"hand_front")
+	var hand := rig.contact_part(&"hand_front")
+	if _palm == Vector2.ZERO and hand != null and hand.texture != null:
+		var at := rig.hand_source_point(&"front", hand.texture.get_size() * PALM)
+		_palm = at if at.is_finite() else Vector2.ZERO
+	_held_art = Node2D.new()
+	_held_art.name = "Held"
+	_held_art.z_index = rig.z_index + rig.held_draw_z(&"front")
+	_held_art.draw.connect(func() -> void: _draw_held(_held_art))
+	add_child(_held_art)
+
+
+## 前手的掌心（本地座標）；沒有骨架時是身體前方的預設位置。
+func _hand_point() -> Vector2:
+	var hand := rig.bone(&"hand_front") if rig != null else null
+	return to_local(hand.to_global(_palm)) if hand != null else Vector2(facing * 6.0, -data.body_size.y * 0.55)
+
+
+## 前臂朝哪裡。
+func _hand_dir() -> Vector2:
+	var hand := rig.bone(&"hand_front") if rig != null else null
+	var forearm := rig.bone(&"arm_front_lower") if rig != null else null
+	if hand != null and forearm != null and hand.global_position.distance_to(forearm.global_position) > 0.01:
+		return (hand.global_position - forearm.global_position).normalized()
+	return Vector2(facing, 0.3).normalized()
+
+
+## 手上拿的東西。沒有覆寫的敵人不需要這一層。
+func _draw_held(_on: CanvasItem) -> void:
+	if _held_art != null:
+		_held_art.queue_free()
+		_held_art = null
+
+
+## 姿勢變了：自己畫的東西與手上的東西一起重畫。
+func redraw_look() -> void:
+	if not _bare or debug_hurtboxes:
+		queue_redraw()
+	if _held_art != null:
+		_held_art.queue_redraw()
 
 
 ## 換手上的武器外觀；空字串＝空手。
@@ -638,7 +688,7 @@ func present_frozen(delta: float) -> bool:
 	_rig_input.frozen = 0.0
 	_rig_input.hurt = false
 	_present_turn(0.0)
-	queue_redraw()
+	redraw_look()
 	return true
 
 
@@ -904,8 +954,7 @@ func _physics_process(delta: float) -> void:
 			else:
 				_drive_rig(delta)
 				_corpse_rest.watch(rig)
-				if not _bare:
-					queue_redraw()  # 手上的刀、鉤子跟著手倒下，不留在半空
+				redraw_look()  # 手上的刀、鉤子跟著手倒下，不留在半空
 		elif creature != null and creature.motion() != null:
 			_drive_creature(delta)  # 四足動作層有倒地的動作（NE-532）；其他零件式生物照舊停在原姿勢
 			queue_redraw()  # 脖子上的斷鍊跟著身體倒下，不留在半空
@@ -967,8 +1016,7 @@ func _physics_process(delta: float) -> void:
 		_update_hurt_parts()
 		rig.facing = shown
 	_present_turn(delta)
-	if not _bare or debug_hurtboxes:
-		queue_redraw()
+	redraw_look()
 
 
 func _draw() -> void:
@@ -982,6 +1030,8 @@ func _draw() -> void:
 	elif creature != null:
 		_draw_creature_extras()
 	_draw_overlay()
+	if rig == null:
+		_draw_held(self)
 	var top := -data.body_size.y - 8.0
 	_draw_hurtbox_debug()
 
@@ -1402,6 +1452,17 @@ func _resolve_hit_tier(info: DamageInfo) -> HitTier:
 	return HitTier.LIGHT
 
 
+## 告訴骨架這一下打在哪裡、從哪邊、多重（NE-598）；只影響畫面。
+func _feel_hit(info: DamageInfo, tier: HitTier, blocked: bool) -> void:
+	_rig_input.hurt = true
+	_rig_input.hurt_swing = info.swing
+	_rig_input.hurt_dir = 1.0 if _hit_from_front(info) else -1.0
+	_rig_input.hit_tier = tier
+	_rig_input.hit_zone = HitReaction.zone_of(info, global_position.y, data.body_size.y)
+	_rig_input.hit_impact = info.get_impact()
+	_rig_input.hit_blocked = blocked
+
+
 func _apply_hit_tier(tier: HitTier, info: DamageInfo) -> void:
 	if tier == HitTier.LIGHT:
 		return
@@ -1418,6 +1479,8 @@ func _apply_hit_tier(tier: HitTier, info: DamageInfo) -> void:
 
 func _on_blocked(info: DamageInfo) -> void:
 	_flash_left = FLASH_TIME * 0.5
+	if rig != null and rig.animator.reaction.feels_blocked():
+		_feel_hit(info, HitTier.LIGHT, true)
 	if info.launch != null:
 		_shove_back(info)
 
@@ -1452,17 +1515,6 @@ func _on_died(info: DamageInfo) -> void:
 	if _dying:
 		return
 	_dying = true
-## 告訴骨架這一下打在哪裡、從哪邊、多重（NE-598）；只影響畫面。
-func _feel_hit(info: DamageInfo, tier: HitTier, blocked: bool) -> void:
-	_rig_input.hurt = true
-	_rig_input.hurt_swing = info.swing
-	_rig_input.hurt_dir = 1.0 if _hit_from_front(info) else -1.0
-	_rig_input.hit_tier = tier
-	_rig_input.hit_zone = HitReaction.zone_of(info, global_position.y, data.body_size.y)
-	_rig_input.hit_impact = info.get_impact()
-	_rig_input.hit_blocked = blocked
-
-
 	if rig != null and rig.turn != null:  # 倒下的動作不演轉身：轉到一半的就當場接回來
 		rig.turn.finish()
 		rig.turn = null
@@ -1479,8 +1531,6 @@ func _feel_hit(info: DamageInfo, tier: HitTier, blocked: bool) -> void:
 	var force := _rig_input.death_force
 	# 倒下時順著最後一擊的方向被推走，越重推得越遠（頭目不被推）。
 	if _flight.active:
-	if rig != null and rig.animator.reaction.feels_blocked():
-		_feel_hit(info, HitTier.LIGHT, true)
 		pass  # 被轟飛的照原來的方向繼續飛
 	elif rig == null or info == null or data.knockback_scale <= 0.0:
 		velocity = Vector2.ZERO

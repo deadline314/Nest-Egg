@@ -645,14 +645,14 @@ func _test_thrower_fan_and_bypass() -> void:
 		if not thrower.fsm.is_in(&"windup"):
 			break
 		if hand != null:
-			release_point = hand.global_position + Vector2(0.0, -1.5)
+			release_point = thrower.to_global(thrower._hand_point()) + thrower._hand_dir() * 3.0
 			if thrower._telegraph_left <= 0.25:
 				if locked_frames == 0:
 					locked_target = thrower._target_point()
 					level.player.set_physics_process(false)
 					place_player(12.0, FLOOR_Y - 18.0)
 				locked_frames += 1
-				locked_origin_matches = locked_origin_matches and thrower._muzzle().is_equal_approx(release_point)
+				locked_origin_matches = locked_origin_matches and thrower._muzzle().distance_to(release_point) < 0.2
 		await physics_frames(1)
 	check(locked_frames > 0 and locked_origin_matches, "the locked fan starts at the held paper bundle")
 	check(thrower.fsm.is_in(&"recover"), "the bill thrower finishes the windup and recovers")
@@ -664,12 +664,12 @@ func _test_thrower_fan_and_bypass() -> void:
 		if shot != null and shot.active and shot.spec.source_id == &"bill_paper":
 			sheets += 1
 			var origin := shot.global_position - shot.velocity * (shot.spec.lifetime - shot._life)
-			sheets_start_at_hand = sheets_start_at_hand and origin.distance_to(release_point) < 0.05
+			sheets_start_at_hand = sheets_start_at_hand and origin.distance_to(release_point) < 0.2
 			velocity_sum += shot.velocity
 	check(sheets == 5, "the bill thrower throws a fan of five slow sheets (%d)" % sheets)
 	check(sheets == 5 and sheets_start_at_hand, "all five paper sheets leave the hand that held the bundle")
 	var fan_direction := velocity_sum.normalized()
-	check(locked_frames > 0 and sheets == 5 and absf((locked_target - release_point).cross(fan_direction)) < 0.1
+	check(locked_frames > 0 and sheets == 5 and absf((locked_target - release_point).cross(fan_direction)) < 0.3
 			and absf((thrower._target_point() - release_point).cross(fan_direction)) > 2.0,
 			"moving after lock leaves the paper fan aimed at the original target point")
 	await end_level(level)

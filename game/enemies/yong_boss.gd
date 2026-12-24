@@ -15,6 +15,7 @@ const PARLEY_SPEED := 140.0
 const PARLEY_MAX_TIME := 3.5
 const DOWNED_TIME := 1.4
 const BATON_LENGTH := 24.0
+const BATON_BUTT := 4.0  ## 握點離尾端多遠
 const BATON_HEIGHT := 5.0
 ## 血條是這一場還剩多少（三段各佔三分之一），不是體力。
 const BAR_STEPS := 300
@@ -1085,25 +1086,20 @@ func _lock_point() -> Vector2:
 
 
 ## 鐵棍沿前臂方向握在前手，棍頭會提示重擊蓄力。
-func _draw_overlay() -> void:
-	super._draw_overlay()
+func _draw_held(on: CanvasItem) -> void:
 	if not _armed:
 		return
-	var hand := anchor_node(&"hand_front")
-	var forearm := anchor_node(&"arm_front_lower")
-	if hand == null or forearm == null:
-		return
 	var reading := holds_book() or fsm.is_in(&"reading")  # 手上拿著東西看：棍子吊在手腕上
-	var dir := Vector2(-facing * 0.25, 0.97) if reading else (hand.global_position - forearm.global_position).normalized() if hand.global_position.distance_to(forearm.global_position) > 0.1 else Vector2(facing, 0)
-	var from := to_local(hand.global_position)
+	var dir := Vector2(-facing * 0.25, 0.97) if reading else _blade_carry(_hand_dir())
+	var from := _hand_point() - dir * BATON_BUTT
 	var to := from + dir * BATON_LENGTH
 	if _baton_texture != null:
-		draw_set_transform(from, dir.angle())
-		draw_texture_rect(_baton_texture, Rect2(0.0, -BATON_HEIGHT * 0.5, BATON_LENGTH, BATON_HEIGHT), false)
-		draw_set_transform(Vector2.ZERO)
+		on.draw_set_transform(from, dir.angle())
+		on.draw_texture_rect(_baton_texture, Rect2(0.0, -BATON_HEIGHT * 0.5, BATON_LENGTH, BATON_HEIGHT), false)
+		on.draw_set_transform(Vector2.ZERO)
 	else:
-		draw_line(from, to, Color(0.12, 0.12, 0.14), 3.0)
-		draw_line(from, to, Color(0.5, 0.52, 0.56), 1.0)
+		on.draw_line(from, to, Color(0.12, 0.12, 0.14), 3.0)
+		on.draw_line(from, to, Color(0.5, 0.52, 0.56), 1.0)
 
 
 func _show_telegraph() -> void:

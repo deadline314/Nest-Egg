@@ -246,17 +246,17 @@ func _show_telegraph() -> void:
 		_aim_beam(from, _throw_dir, _lock_from(FACE_LOCK_RATIO), Palette.DANGER, float(spec["throw_range"]))
 
 
-func _draw_weapon() -> void:
+func _draw_held(on: CanvasItem) -> void:
 	var from := _hand_point()
 	if fsm.is_in(&"throw") or fsm.is_in(&"reel"):
 		var end := to_local(_hook_pos)
-		GearArt.draw_chain(self, from, end, 0.0 if fsm.is_in(&"reel") else 4.0)
-		GearArt.draw(self, &"hook", end - from.direction_to(end) * GearArt.length(&"hook"), from.angle_to_point(end), end.x < from.x)
+		GearArt.draw_chain(on, from, end, 0.0 if fsm.is_in(&"reel") else 4.0)
+		GearArt.draw(on, &"hook", end - from.direction_to(end) * GearArt.length(&"hook"), from.angle_to_point(end), end.x < from.x)
 	else:
 		# 平時鎖鏈與鐵鉤垂在手邊；預兆時掄動。
 		var down := _hang_dir()
-		GearArt.draw_chain(self, from, from + down * 7.0)
-		GearArt.draw(self, &"hook", from + down * 7.0, down.angle(), facing < 0)
+		GearArt.draw_chain(on, from, from + down * 7.0)
+		GearArt.draw(on, &"hook", from + down * 7.0, down.angle(), facing < 0)
 
 
 ## 鐵鉤垂在手邊，反光在鉤子上。

@@ -689,9 +689,9 @@ func _show_telegraph() -> void:
 		telegraph_fx().arc(core + Vector2(-8, -6), core + Vector2(8, 6), pulse, Palette.CYAN, 7.0)
 
 
-func _draw_overlay() -> void:
+func _draw_held(on: CanvasItem) -> void:
 	if rig != null:
-		_draw_blade()
+		_draw_blade(on)
 
 
 ## 骨架外觀：衝刺蓄力時蹲低、刀臂舉到身後，衝刺時前伸；瞬移瞄準時舉槍，電軌預兆時高舉。
@@ -730,20 +730,16 @@ func _rig_state(input: RigInput) -> void:
 
 
 ## 刀刃接在骨架的前手上；衝刺蓄力與衝刺時發亮。
-func _draw_blade() -> void:
-	var hand := rig.bone(&"hand_front")
-	var forearm := rig.bone(&"arm_front_lower")
-	if hand == null or forearm == null:
-		return
-	var at := to_local(hand.global_position)
-	var along := (hand.global_position - forearm.global_position).normalized()
+func _draw_blade(on: CanvasItem) -> void:
+	var at := _hand_point()
+	var along := _hand_dir()
 	if not _crawling:
 		along = _blade_carry(along)
 	# 手壓低時刀刃貼著地面躺平，刀尖不穿進地板。
 	var steepest := clampf((-1.0 - at.y) / maxf(1.0, GearArt.length(&"arm_blade")), 0.0, 1.0)
 	if is_on_floor() and along.y > steepest:
 		along = Vector2((signf(along.x) if along.x != 0.0 else float(facing)) * sqrt(1.0 - steepest * steepest), steepest)
-	GearArt.draw(self, &"arm_blade", at, along.angle(), facing < 0, Color(1.0, 1.0, 1.0, _alpha))
+	GearArt.draw(on, &"arm_blade", at, along.angle(), facing < 0, Color(1.0, 1.0, 1.0, _alpha))
 
 
 func _draw_body(color: Color) -> void:

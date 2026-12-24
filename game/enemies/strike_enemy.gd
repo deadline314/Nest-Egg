@@ -184,10 +184,6 @@ func _rig_state(input: RigInput) -> void:
 	input.two_handed = false
 
 
-func _draw_overlay() -> void:
-	_draw_weapon()
-
-
 ## 近戰的預警只靠身體蓄力與武器反光，地上不畫範圍。
 func _show_telegraph() -> void:
 	if fsm.is_in(&"windup"):
@@ -197,29 +193,6 @@ func _show_telegraph() -> void:
 ## 武器前端（本地座標）：蓄力時反光的地方。
 func _weapon_tip() -> Vector2:
 	return _hand_point() + _hand_dir() * 14.0
-
-
-## 武器外觀（各子類別覆寫）；骨架的前手位置用 _hand_point()。
-func _draw_weapon() -> void:
-	pass
-
-
-## 前手的本地座標與前臂朝向（沒有骨架時回傳身體前方的預設位置）。
-func _hand_point() -> Vector2:
-	if rig != null:
-		var hand := rig.bone(&"hand_front")
-		if hand != null:
-			return to_local(hand.global_position)
-	return Vector2(facing * 6.0, -data.body_size.y * 0.55)
-
-
-func _hand_dir() -> Vector2:
-	if rig != null:
-		var hand := rig.bone(&"hand_front")
-		var forearm := rig.bone(&"arm_front_lower")
-		if hand != null and forearm != null and hand.global_position.distance_to(forearm.global_position) > 0.01:
-			return (hand.global_position - forearm.global_position).normalized()
-	return Vector2(facing, 0.3).normalized()
 
 
 func _draw_body(color: Color) -> void:

@@ -436,10 +436,11 @@ runtime原有limb_zone範圍0.05至0.6，可由來源spec經cut_layers登記到r
 
 ## 敵人中招的身體反應（NE-598，2026-12-24）
 
-- 內容在 `art/rigs/hit_reactions.json`，程式在 `game/rig/hit_reaction.gd`（`HitReaction`）。新的人形敵人在 `skins` 登記用哪一套（普通人 `person`、重裝與頭目 `heavy`、機械頭目 `machine`）；沒登記就退回原本的胸口後仰。`BodyReactionSuite` 會擋下沒登記的敵人。
+- 內容在 `art/rigs/hit_reactions.json`，程式在 `game/rig/hit_reaction.gd`（`HitReaction`）。新的人形敵人在 `skins` 登記用哪一套（普通人 `person`、穿裝甲的重裝 `armored`、頭目 `heavy`、機械頭目 `machine`）；沒登記就退回原本的胸口後仰。`BodyReactionSuite` 會擋下沒登記的敵人。
 - 反應疊在姿勢平滑之後（`_apply_body`），不要寫進 `_body_pose`：那裡每格只追七成，4 格內到不了位。
 - 停頓中 `Fx` 每格呼叫敵人的 `present_frozen()`，只有反應的時間往前走。節點位置、判定、出招時間都不動；抖動一律只挪畫面（`Fx._draw_at`）。
-- 近戰擊退帶一點向上的速度，人會離地兩三像素：`hopping()` 期間腳仍當成踩著，不然腿會切成跳躍姿勢往後伸。
+- 近戰擊退帶一點向上的速度，人會離地兩三像素：`hopping()` 期間腳仍當成踩著，不然腿會切成跳躍姿勢往後伸。輕擊也一樣，而且挨打那一格反應還沒開始，要看上一格是不是站著，不然腿會跳一格。
+- 重裝（NE-632）：`gun` 讓槍偏得比身體多，`plates` 讓裝甲片抖（抖完要剛好回原位），`feels` 是力道多少以上當成頓一下，`blocked` 是被裝甲擋下時的幅度，也是真的打中時的下限。
 - 腳步寫在 `steps`，單位是「站姿往受力方向幾像素」。踩著的腳每格扣掉身體移動的距離，交還給待機時剩下的位移要慢慢淡掉，不能一格歸零。
 - 被轟飛的姿勢是 `action_poses.json` 的 `thrown.*`：受力的地方帶頭，頭與手腳拖在後面；撞牆用 `thrown.wall_back`／`thrown.wall_front`，停頓中就要到位。
 - 看畫面：`--scenario=hit_reaction_film`（`--legacy` 拍舊反應、`--clip` 錄正常速度），再用 `tools/scenarios/hit_reaction_sheet.py` 拼圖。成本：`rig_perf_probe.tscn -- --hit --count=10 --skin=trooper`。
@@ -461,3 +462,16 @@ runtime原有limb_zone範圍0.05至0.6，可由來源spec經cut_layers登記到r
 - 不踩原地的動作（倒地、爬起）接手多少，固定腳就放開多少；放開的比重要在決定「這一格要不要先擺身體」之前算好，不然那一格整副骨架沒寫到。
 - 手上的長刀用 `Enemy._blade_carry()`：手垂著時往身後收，不從兩腿中間露出來。
 - 測試要改動作資料時先 `duplicate(true)`：動作資料全部的骨架共用，改到就影響後面每一個角色。
+
+## 手上拿的東西（NE-631，2026-12-24）
+
+- 敵人自己畫的刀、棒、鉤、單子一律覆寫 `_draw_held(on)`，畫在 `on` 上，不要畫在 `_draw_overlay()`：那一層在整個身體後面，東西會像浮在旁邊。
+- 握點用 `_hand_point()`（掌心），不是手骨的位置（那是手腕，離拳頭三到五像素）；方向用 `_hand_dir()`。
+- 柄要從握點往後多留一小截，拳頭才像握著它，不是黏在尾端。長的東西垂手時用 `_blade_carry()` 收在身後，尖端不插進地板。
+- 從手上丟出去的東西，起點用同一個握點。
+- 看畫面：`--scenario=stance_sheet --enemies=<id>`（`--clip` 走停轉身，`--clip --fight` 讓他真的出招）。`StanceSuite` 會檢查東西在前臂前面、握點在手的圖上。
+
+## 改到骨架後要跑哪些測試（NE-627 的教訓，2026-12-24）
+
+- 照 `tools/select_tests.py` 挑的整份跑，不要自己刪成一小份：`EnforcerArtDeliverySuite`、`HeavyGunnerArtDeliverySuite` 規定骨頭只能轉不能縮放，漏跑它們讓主線紅了一個多小時。
+- 骨頭縮放只有後腳朝外站這個例外，由 `StanceAudit.is_rigid()` 認得。

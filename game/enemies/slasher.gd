@@ -89,9 +89,9 @@ func _rig_state(input: RigInput) -> void:
 	input.two_handed = false
 
 
-func _draw_overlay() -> void:
+func _draw_held(on: CanvasItem) -> void:
 	if rig != null:
-		_draw_blade()
+		_draw_blade(on)
 
 
 ## 要撲出去了：刀刃的反光從刀根滑到刀尖。
@@ -99,28 +99,20 @@ func _show_telegraph() -> void:
 	if not fsm.is_in(&"windup"):
 		return
 	var t := clampf(fsm.time_in_state / maxf(0.01, data.telegraph_time), 0.0, 1.0)
-	var hand := anchor_node(&"hand_front")
-	var forearm := anchor_node(&"arm_front_lower")
-	var from := hand.global_position if hand != null else global_position + Vector2(facing * 8.0, -data.body_size.y * 0.55)
-	var along := forearm.global_position.direction_to(hand.global_position) if hand != null and forearm != null else Vector2(facing, 0)
-	telegraph_fx().glint(from + along * lerpf(3.0, 15.0, t), t)
+	telegraph_fx().glint(to_global(_hand_point()) + _hand_dir() * lerpf(3.0, 15.0, t), t)
 
 
 ## 刀：握在骨架的前手上，沿前臂方向延伸。
-func _draw_blade() -> void:
-	var hand := rig.bone(&"hand_front")
-	var forearm := rig.bone(&"arm_front_lower")
-	if hand == null or forearm == null:
-		return
-	var at := to_local(hand.global_position)
-	var along := (hand.global_position - forearm.global_position).normalized()
+func _draw_blade(on: CanvasItem) -> void:
+	var at := _hand_point()
+	var along := _hand_dir()
 	var angle := (along if _dying else _blade_carry(along)).angle()
 	if _dying:
 		# 倒下時刀尖碰到地就順著地面躺，不插進地板。
 		var lowest := asin(clampf(-at.y / maxf(1.0, GearArt.length(_gear())), 0.0, 1.0))
 		if sin(angle) > sin(lowest):
 			angle = lowest if cos(angle) >= 0.0 else PI - lowest
-	GearArt.draw(self, _gear(), at, angle, facing < 0)
+	GearArt.draw(on, _gear(), at, angle, facing < 0)
 
 
 ## 手上拿的武器：資料的 hand_gear，沒寫就是刀。

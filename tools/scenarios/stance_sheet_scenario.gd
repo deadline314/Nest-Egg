@@ -4,6 +4,7 @@ extends ScenarioBase
 ## 用法：godot res://tools/screenshot.tscn -- --out=<資料夾> --scenario=stance_sheet [--enemies=grunt,sniper] [--poses=calm,aim] [--zoom=5]
 ## --clip：改錄走路接站姿：巡邏走一段、停下來呼吸、轉身、走回去、再停；鏡頭跟著人。配 --write-movie <檔案.avi>，
 ## 每種敵人 CLIP_FRAMES 格，同時印每一格的骨盆高度、兩腳鞋底離地與在地面上的位置（STANCE_TRACE），查得到頓一下與腳滑。
+## --clip --fight：不走位，主角（看不見、打不死）站在旁邊讓他真的出招，看手上的武器。
 ## 檔名 <敵人>_<姿勢>.png；拼成新舊總覽用 tools/scenarios/stance_sheet.py。
 
 const LEVEL := "res://tools/dev_jump/heavy_shot_level.tres"
@@ -58,7 +59,7 @@ func run() -> void:
 		for pose in poses:
 			StanceAudit.stand(enemy.rig, data, pose)
 			enemy.facing = 1  # 等待時他可能轉去看玩家了
-			enemy.queue_redraw()  # 自己畫的武器跟著新姿勢與面向
+			enemy.redraw_look()  # 自己畫的武器跟著新姿勢與面向
 			for i in 24:
 				await get_tree().process_frame
 			await RenderingServer.frame_post_draw
@@ -73,13 +74,18 @@ func run() -> void:
 func _film(data: EnemyData, camera: Camera2D) -> void:
 	var enemy := spawn_enemy(data.resource_path, HOME / 16.0, FLOOR)
 	var speed := data.move_speed
+	var fight := OS.get_cmdline_user_args().has("--fight")
 	enemy.data = data.duplicate()
-	enemy.data.detect_range = 0.0
-	enemy.data.attack_range = 0.0
+	if fight:
+		player.teleport_to(Vector2(HOME - 70.0, FLOOR))
+		player.health.setup(9999, 0.0)
+	else:
+		enemy.data.detect_range = 0.0
+		enemy.data.attack_range = 0.0
 	enemy.facing = -1
 	camera.zoom = Vector2.ONE * get_viewport().get_visible_rect().size.y / maxf(CLIP_SPAN, data.body_size.y * 1.5)
 	var began := Engine.get_physics_frames()
-	var due := BEATS.duplicate()
+	var due := [] if fight else BEATS.duplicate()
 	var frame := 0  # 用物理影格算，錄 30 格的影片時快慢才一樣
 	while frame < CLIP_FRAMES:
 		frame = Engine.get_physics_frames() - began
