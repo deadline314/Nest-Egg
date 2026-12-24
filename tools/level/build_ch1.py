@@ -725,7 +725,7 @@ def pawnshop_shell(a, lot=None):
     a.prop('pawnshop_kitchen__dining_table', 90)
     a.prop('pawnshop_kitchen__lunch_left_for_today', 91, dy=-25)
     a.prop('pawnshop_kitchen__hanging_pans', 94, y=15)
-    a.prop('pawnshop_kitchen__paper_shade_lamp', 88, y=11)
+    a.prop('pawnshop_kitchen__paper_shade_lamp', 91, y=11)   # 餐桌正上方；吊燈挪到碗櫃上面，不再疊在紙罩裡（BG-148）
     a.prop('common__soot', 97, y=17, dy=13, dx=4, support='wall')
     a.prop('pawnshop_kitchen__kettle_stove', 98)
     a.prop('pawnshop_kitchen__old_fridge', 102)
@@ -733,7 +733,7 @@ def pawnshop_shell(a, lot=None):
     # 牆上有人住的樣子（BG-140）：水缸上方是兩個人每天用的碗筷；餐桌後面的窗臺養著切剩的蔥；爐子上方的牆是多年燻黑的。
     a.prop('pawnshop_kitchen__bowl_shelf', 83, y=15, dx=-10, dy=8, support='wall')
     a.prop('pawnshop_kitchen__scallion_window', 90, y=16, dx=14, support='wall')
-    for x in (88, 98, 106):
+    for x in (82, 98, 106):
         a.lamp(x, 11)
     a.zone(0, 'rooftop')
     a.zone(30, 'pawnshop_warm', 6)
@@ -2478,7 +2478,7 @@ def main():
                 skip_note='"直接回店裡吃晚飯，操作說明在暫停選單。"',
                 skip_label_i18n='Dictionary[String, String]({"ja": "序章をスキップ", "en": "Skip prologue"})',
                 skip_note_i18n='Dictionary[String, String]({"ja": "店に戻って夕食へ。操作説明はポーズ画面にある。", "en": "Return to the shop for dinner. Controls are in the pause menu."})')
-    write_level(by_id['pawnshop'], show_card=True, display_name='當舖')
+    write_level(by_id['pawnshop'], scenery_reacts='true', show_card=True, display_name='當舖')
     write_level(by_id['rooftop'], scenery_reacts='true')
     write_level(by_id['street'], scenery_reacts='true')
     write_level(by_id['booth_alley'], scenery_reacts='true')

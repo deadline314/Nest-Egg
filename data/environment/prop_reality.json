@@ -15,8 +15,10 @@
  },
  "pawnshop_front__tag_wall": {
   "m": 2.95,
-  "kind": "still",
-  "why": "當舖的押品櫃，老K每天在用"
+  "kind": "reacts",
+  "why": "當舖的押品櫃，老K每天在用",
+  "who": "老K",
+  "use": "還沒過期的當品，一件一張牌子"
  },
  "harbor_street__umbrella_stand": {
   "m": 0.88,
@@ -104,101 +106,139 @@
  },
  "pawnshop_front__fare_jar": {
   "m": 0.29,
-  "kind": "still",
-  "why": "裝船錢的罐子，放在櫃台上"
+  "kind": "reacts",
+  "why": "裝船錢的罐子，放在櫃台上",
+  "who": "老K",
+  "use": "存搭船的錢"
  },
  "basement_door__locked_iron_door": {
   "m": 1.99,
   "kind": "moves",
-  "why": "封住的地下室入口"
+  "why": "封住的地下室入口",
+  "who": "老K鎖的",
+  "use": "地下室，他不說裡面有什麼"
  },
  "pawnshop_front__wall_instruments": {
   "m": 1.05,
   "kind": "reacts",
   "why": "押來的樂器，掛在牆釘上",
-  "later": true
+  "later": true,
+  "who": "客人當的",
+  "use": "付不出錢的樂手留下來的"
  },
  "pawnshop_front__counter_register": {
   "m": 1.45,
   "kind": "moves",
   "why": "老K收錢的櫃台",
-  "later": true
+  "later": true,
+  "who": "老K",
+  "use": "收錢、開當票，檯面到腰"
  },
  "pawnshop_front__locked_ledger_box": {
   "m": 0.4,
-  "kind": "still",
-  "why": "第五章要打開的帳本匣"
+  "kind": "reacts",
+  "why": "第五章要打開的帳本匣",
+  "who": "老K",
+  "use": "帳本鎖在裡面"
  },
  "pawnshop_front__pawn_sign": {
   "m": 0.79,
   "kind": "moves",
-  "why": "當舖招牌，掛鍊固定在天花板"
+  "why": "當舖招牌，掛鍊固定在天花板",
+  "who": "老K找人寫的",
+  "use": "進門先看到規矩"
  },
  "radio_workbench__pegboard_tools": {
   "m": 0.72,
-  "kind": "still",
-  "why": "工作檯後面的工具牆"
+  "kind": "reacts",
+  "why": "工作檯後面的工具牆",
+  "who": "老K",
+  "use": "手一伸就拿得到"
  },
  "pawnshop_kitchen__dish_cabinet": {
   "m": 1.49,
-  "kind": "still",
-  "why": "廚房放碗的櫃子"
+  "kind": "reacts",
+  "why": "廚房放碗的櫃子",
+  "who": "老K",
+  "use": "放碗盤和乾糧"
  },
  "pawnshop_kitchen__water_urn": {
   "m": 0.79,
-  "kind": "still",
-  "why": "停水時的存水"
+  "kind": "reacts",
+  "why": "停水時的存水",
+  "who": "老K",
+  "use": "常停水，先存一缸"
  },
  "pawnshop_kitchen__dining_table": {
   "m": 0.97,
   "kind": "reacts",
-  "why": "老K和凜吃飯的桌子"
+  "why": "老K和凜吃飯的桌子",
+  "who": "老K",
+  "use": "兩個人吃飯"
  },
  "pawnshop_kitchen__lunch_left_for_today": {
   "m": 0.18,
   "kind": "moves",
-  "why": "老K留給凜的飯"
+  "why": "老K留給凜的飯",
+  "who": "老K",
+  "use": "給凜留的"
  },
  "pawnshop_kitchen__hanging_pans": {
   "m": 0.88,
   "kind": "reacts",
-  "why": "爐子上方掛鍋"
+  "why": "爐子上方掛鍋",
+  "who": "老K",
+  "use": "炒菜順手拿"
  },
  "pawnshop_kitchen__paper_shade_lamp": {
   "m": 0.7,
   "kind": "moves",
-  "why": "餐桌上方的燈"
+  "why": "餐桌上方的燈",
+  "who": "老K",
+  "use": "照餐桌"
  },
  "common__soot": {
   "m": 1.82,
   "kind": "still",
-  "why": "爐子長年燻出來的"
+  "why": "爐子長年燻出來的",
+  "who": "爐子燻的",
+  "use": "很多年沒重漆"
  },
  "pawnshop_kitchen__kettle_stove": {
   "m": 0.84,
   "kind": "moves",
-  "why": "燒水煮茶"
+  "why": "燒水煮茶",
+  "who": "老K",
+  "use": "燒水，也烤手"
  },
  "pawnshop_kitchen__old_fridge": {
   "m": 1.41,
   "kind": "reacts",
-  "why": "家裡的冰箱"
+  "why": "家裡的冰箱",
+  "who": "老K修好的",
+  "use": "門關不緊，要用腳頂一下"
  },
  "pawnshop_kitchen__tear_off_calendar": {
   "m": 0.38,
-  "kind": "still",
-  "why": "老K每天撕一張"
+  "kind": "reacts",
+  "why": "老K每天撕一張",
+  "who": "老K",
+  "use": "一天撕一張"
  },
  "pawnshop_kitchen__bowl_shelf": {
   "m": 0.7,
-  "kind": "still",
-  "why": "兩個人的碗"
+  "kind": "reacts",
+  "why": "兩個人的碗",
+  "who": "老K",
+  "use": "兩個人的碗"
  },
  "pawnshop_kitchen__scallion_window": {
   "m": 1.1,
   "kind": "moves",
   "why": "廚房的窗，養著蔥",
-  "note": "玻璃上的雨"
+  "note": "玻璃上的雨",
+  "who": "禾",
+  "use": "窗台上種蔥"
  },
  "pawnshop_front__hanging_bulb": {
   "m": 0.79,

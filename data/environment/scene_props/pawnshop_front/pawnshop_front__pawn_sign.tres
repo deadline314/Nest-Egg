@@ -16,3 +16,4 @@ has_glow = true
 keep_clear = true
 size = Vector2(69.5, 27)
 category = &"scene"
+impacts = PackedStringArray("light", "metal")

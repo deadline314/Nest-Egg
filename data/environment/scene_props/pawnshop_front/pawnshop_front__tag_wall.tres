@@ -9,3 +9,4 @@ display_name = "貼滿標籤的押品牆"
 texture = "res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_wall.png"
 size = Vector2(92.5, 100.5)
 category = &"scene"
+impacts = PackedStringArray("metal")

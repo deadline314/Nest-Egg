@@ -9,3 +9,4 @@ display_name = "鎖著的帳本匣"
 texture = "res://art/environment/scene_props/pawnshop_front/pawnshop_front__locked_ledger_box.png"
 size = Vector2(29.8, 13.5)
 category = &"scene"
+impacts = PackedStringArray("metal")

@@ -9,3 +9,4 @@ display_name = "日曆"
 texture = "res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__tear_off_calendar.png"
 size = Vector2(6.4, 13)
 category = &"scene"
+impacts = PackedStringArray("paper")

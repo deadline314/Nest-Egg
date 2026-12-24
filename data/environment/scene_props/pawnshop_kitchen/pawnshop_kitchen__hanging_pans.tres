@@ -11,3 +11,4 @@ size = Vector2(49.9, 30)
 nudge = 1.8
 sway_hang = true
 category = &"scene"
+impacts = PackedStringArray("metal", "bell")

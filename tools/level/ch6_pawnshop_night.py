@@ -119,7 +119,7 @@ def pawnshop(kit):
     room.fixed_lamps({(36, 13): "gooseneck_sign", (54, 13): "tin_shade_bulb", (62, 13): "gooseneck_sign",
                       (73, 13): "gooseneck_sign"}, glow=0.45, energy=0.8, existing=True)
     # 廚房三盞也一樣；冰箱上那盞再暗一點，米白的冰箱頂才不會過曝。
-    room.fixed_lamps({(88, 11): "tin_shade_bulb", (98, 11): "gooseneck_sign"}, glow=0.45, energy=0.7, existing=True)
+    room.fixed_lamps({(82, 11): "tin_shade_bulb", (98, 11): "gooseneck_sign"}, glow=0.45, energy=0.7, existing=True)
     room.fixed_lamps({(106, 11): "tin_shade_bulb"}, glow=0.45, energy=0.4, existing=True)
     room.features = {"landmark": "櫃台的黃燈照到漏水桶，前門邊掛著濕外套。",
                      "loop": "前門回港區廣場，後門通當舖後巷，廚房最右的門進浴室。"}

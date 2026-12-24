@@ -102,4 +102,5 @@ environment = ExtResource("18_ch1_pawnshop")
 layout_path = "res://data/levels/ch1_pawnshop_map.json"
 lighting_zones = Array[ExtResource("15_lighting_zone")]([SubResource("Resource_3"), SubResource("Resource_4")])
 story_triggers = PackedStringArray("ch1_b_dinner")
+scenery_reacts = true
 death_credit_cap = 250
