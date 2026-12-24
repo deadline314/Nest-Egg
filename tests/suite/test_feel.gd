@@ -21,6 +21,7 @@ func run() -> void:
 	_test_camera_retreat()
 	await _test_restrained_warehouse_view()
 	await _test_camera_rear_threat()
+	_test_camera_fight()
 	await _test_camera_ledge_peek()
 	await _test_sound_events()
 	_test_duck_uses_real_time()
@@ -447,6 +448,93 @@ func _test_camera_rear_threat() -> void:
 	check(absf(camera._look - before) + absf(camera._aim_look.x) <= camera.tuning.pan_max_speed / 60.0 + 0.01, "turning pans at a capped speed (%.1f px)" % absf(camera._look - before))
 	camera.free()
 	dummy.free()
+
+
+## NE-669：打鬥時看主角與對手的中間，不隨面向擺；好幾個對手先顧近的；要往下看時照舊；打完等一下才回到前瞻。
+func _test_camera_fight() -> void:
+	HudRules.combat_override = 1
+	var camera := LevelCamera.new()
+	runner.get_tree().root.add_child(camera)
+	var player := Player.new()
+	player.add_child(player.melee)
+	camera.target = player
+	player.position = Vector2(1000.0, 0.0)
+	var data := load("res://data/enemies/grunt.tres") as EnemyData
+	var foes: Array[Enemy] = []
+	for x: float in [120.0, -500.0]:
+		var foe := data.behavior.new() as Enemy
+		foe.configure(data)
+		foe.position = player.position + Vector2(x, 0.0)
+		runner.get_tree().root.add_child(foe)
+		foe.raise_alert(player.position, 60.0)
+		foes.append(foe)
+	var half := camera.get_viewport_rect().size * 0.5 / camera.tuning.zoom
+	for facing: int in [1, -1]:
+		player.facing = facing
+		player.aim_dir = Vector2(facing, 0.35).normalized()  # 準星打在對手身上，稍微朝下
+		camera.snap_to_target()
+		for i in 120:
+			camera._physics_process(1.0 / 60.0)
+		check(absf(camera._look + camera._aim_look.x - 60.0) < 1.0, "facing %d: the camera looks between the two (%.1f)" % [facing, camera._look + camera._aim_look.x])
+	var below := half.y - (player.position.y - camera._desired_position().y)
+	check(absf(below / (half.y * 2.0) - 0.2) < 0.015, "about a fifth of the screen is below her feet (%.0f%%)" % (below / half.y * 50.0))
+	check(is_equal_approx(camera.zoom.x, camera.tuning.zoom), "she stays the same size")
+	player.aim_dir = Vector2.DOWN
+	for i in 120:
+		camera._update_aim_look(1.0 / 60.0)
+	check(absf(camera._aim_look.y - camera.tuning.aim_look_down) < 1.0, "aiming straight down still looks down (%.1f)" % camera._aim_look.y)
+	player.aim_dir = Vector2.LEFT
+	for i in 120:
+		camera._update_aim_look(1.0 / 60.0)
+	foes[1].position.x = player.position.x - 100.0
+	camera._scan_threats()
+	check(is_equal_approx(camera._fight_look, 10.0), "one on each side: both are in the picture (%.1f)" % camera._fight_look)
+	foes[1].position.x = player.position.x - 250.0
+	camera._scan_threats()
+	check(is_equal_approx(camera._fight_look, 60.0), "when both do not fit the nearer one counts (%.1f)" % camera._fight_look)
+	foes[1].position.x = player.position.x - 500.0
+	foes[0].position.x = player.position.x + 290.0
+	camera._scan_threats()
+	check(camera._fight_look <= camera.tuning.look_ahead + camera.tuning.aim_look and half.x + camera._fight_look >= 290.0, "a distant opponent is seen without losing her (%.1f)" % camera._fight_look)
+	foes[0].position.x = player.position.x + 80.0
+	camera.snap_to_target()
+	player.velocity.x = -240.0
+	while foes[0].position.x - player.position.x < 260.0:
+		player.position.x -= 4.0
+		camera._physics_process(1.0 / 60.0)
+	check(foes[0].position.x - camera._desired_position().x < half.x, "running away keeps the opponent in the picture (%.0f of %.0f)" % [foes[0].position.x - camera._desired_position().x, half.x])
+	player.velocity = Vector2.ZERO
+	foes[1].position.x = player.position.x - 500.0
+	foes[0].position = player.position + Vector2(100.0, 48.0)
+	camera._scan_threats()
+	check(is_zero_approx(camera._fight_rise_goal), "an opponent lower down keeps the usual view of the ground")
+	foes[0].position = player.position + Vector2(100.0, 0.0)
+	camera.snap_to_target()
+	var level_y := camera._desired_position().y
+	camera._aim_look.y = 40.0
+	check(is_equal_approx(camera._desired_position().y, player.position.y + camera.tuning.vertical_offset + 40.0) and level_y < camera._desired_position().y, "looking down reaches as far as before")
+	camera._aim_look.y = camera.tuning.aim_look_down
+	player.position.y -= camera.tuning.deadzone_up
+	var head := player.position.y - 46.0 - (camera._desired_position().y - half.y)
+	check(head >= 40.0, "jumping over someone and shooting down keeps her head below the health bar (%.0f px left)" % head)
+	player.position.y += camera.tuning.deadzone_up
+	camera._aim_look.y = 0.0
+	player.facing = 1
+	for foe in foes:
+		foe.free()
+	HudRules.combat_override = 0
+	var fastest := 0.0
+	for i in 300:
+		var before := camera._look + camera._aim_look.x
+		camera._physics_process(1.0 / 60.0)
+		fastest = maxf(fastest, absf(camera._look + camera._aim_look.x - before))
+		if i == 30:
+			check(camera._in_fight(), "the framing stays a moment after the last one falls")
+	check(absf(camera._look - camera.tuning.look_ahead) < 1.0 and camera._fight_rise < 0.5, "then it returns to the walking view (%.1f)" % camera._look)
+	check(fastest <= camera.tuning.pan_max_speed / 60.0 + 0.01, "without a jump (%.1f px a frame)" % fastest)
+	HudRules.combat_override = -1
+	camera.free()
+	player.free()
 
 
 func _test_camera() -> void:

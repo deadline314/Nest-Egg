@@ -37,6 +37,11 @@ const FIELDS := {
 	"ledge_peek_max": [66.0, 0.0, 120.0],
 	"ledge_peek_delay": [0.35, 0.0, 3.0],
 	"down_look_max": [66.0, 0.0, 160.0],
+	"fight_range": [300.0, 0.0, 420.0],
+	"fight_margin": [24.0, 0.0, 120.0],
+	"fight_look_speed": [6.0, 0.1, 20.0],
+	"fight_rise": [13.0, 0.0, 60.0],
+	"fight_hold": [1.2, 0.0, 5.0],
 }
 
 static var _profiles: Dictionary = {}
@@ -81,6 +86,14 @@ var aim_look_down: float
 var ledge_peek_max: float
 var ledge_peek_delay: float
 var down_look_max: float
+## 打鬥時（NE-669）鏡頭看主角與對手的中間，不隨面向左右擺：
+## fight_range＝交戰中的對手離主角多遠以內才算（0＝關閉）；fight_margin＝好幾個對手時，最外面兩個人到畫面邊緣至少留多少，放不下就先顧近的；
+## fight_look_speed＝追上中間點的速度；fight_rise＝平地打鬥時鏡頭上抬多少，少看地板、多看頭上；fight_hold＝沒有對手之後多久才回到走路的構圖。
+var fight_range: float
+var fight_margin: float
+var fight_look_speed: float
+var fight_rise: float
+var fight_hold: float
 
 
 ## 讀出一組鏡頭設定；找不到就用 level 那組，連 level 也沒有就用程式預設值。
