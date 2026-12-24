@@ -507,7 +507,7 @@ func _physics_process(delta: float) -> void:
 		Sfx.play(&"gate_bar_down")
 	if not (fsm.is_in(&"windup") or fsm.is_in(&"act") or fsm.is_in(&"stuck") or fsm.is_in(&"lunch")) and not closing.active:
 		gantry.scan_height = REST_HEIGHT
-	gantry.hatch = move_toward(gantry.hatch, 1.0 if is_resting() else gantry.lift, delta * 4.2)
+	gantry.hatch = move_toward(gantry.hatch, 1.0 if is_resting() else gantry.lift if _awake else 0.0, delta * 4.2)
 	gantry.lunchbox = is_resting()
 	gantry.tick(delta)
 	gantry.block(gantry.lift < 0.5 and not is_resting() and not gantry.bar_gone and phase != CLOSING and not halted, _target() as Player)

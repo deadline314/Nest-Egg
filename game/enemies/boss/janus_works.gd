@@ -15,15 +15,22 @@ const PITCH_MAX := 0.05
 const MOVING := 14.0
 ## 比這還快就是被直接擺過去，不是在開。
 const TELEPORT := 500.0
-## 起步時輪子先空轉。
-const SLIP_TIME := 0.3
+## 每秒減速超過這麼多就是在煞車：輪子鎖住、刮著軌道。
+const BRAKING := 170.0
+## 起步時輪子先空轉；空轉和煞車時一路刮出火花。
+const SLIP_TIME := 0.34
+const SCRAPE_TAIL := 0.14
 const SLIP_SPIN := 13.0
 const CEILING := 170.0
 const GRIT := Color(0.55, 0.54, 0.5)
 ## 後柱底下那塊散熱柵：柴油煙從這裡往後冒。
 const EXHAUST_AT := Vector2(-33.0, -28.0)
 const EXHAUST_EVERY := 1.9
-const EXHAUST_TINT := Color(0.12, 0.12, 0.14, 0.4)
+const EXHAUST_DRIVING := 0.11
+const EXHAUST_TINT := Color(0.34, 0.33, 0.32, 0.5)
+const EXHAUST_SIZE := 15.0
+## 登場時橫桿等燈暗下來才抬。
+const BAR_UP_AT := 0.6
 ## 前柱旁邊那根油壓桿的上端：橫桿一動，氣從這裡洩。
 const RAM_AT := Vector2(36.0, -30.0)
 const RAM_LEAK_EVERY := 6.0
@@ -36,6 +43,8 @@ var _gantry: JanusGantry
 var _speed := 0.0
 var _tilt_speed := 0.0
 var _slip := 0.0
+var _scrape := 0.0
+var _scrape_side := 1.0
 var _exhaust := 0.4
 var _ram_leak := 3.0
 var _leak := 0.0
@@ -71,7 +80,7 @@ func _script() -> Dictionary:
 ## 登場時橫桿先抬著，到時間才砸下來。
 func holds_bar_up() -> bool:
 	var at := _stage_time()
-	return at >= 0.0 and at < float(_script().get("bar", 0.0))
+	return at >= BAR_UP_AT and at < float(_script().get("bar", 0.0))
 
 
 func tick(delta: float) -> void:
@@ -82,10 +91,10 @@ func tick(delta: float) -> void:
 		_lights_back(0.8)
 		for i in 2:
 			_gantry.lamps[i] = move_toward(_gantry.lamps[i], 1.0, delta * 4.0)
-	elif _boss.entrance != null:  # 還沒登場：熄著燈
+	elif _boss.entrance != null and _boss.entrance.time <= 0.0:  # 還沒登場：熄著燈
 		_gantry.lamps.fill(0.0)
 	_roll(delta)
-	_hydraulics(delta)
+	_hydraulics()
 	if _gantry.powered and (_boss.is_awake() or at >= 0.0):
 		_breathe(delta)
 	_leaks(delta)
@@ -149,7 +158,7 @@ func _ceiling_dust(at: Vector2, amount: int) -> void:
 	var field := Fx.sprites()
 	if field == null:
 		return
-	var tone := SpriteField.premultiplied(Color(0.62, 0.62, 0.6) * maxf(0.65, GunFx.ambient_shade()), 0.3)
+	var tone := SpriteField.premultiplied(Color(0.62, 0.62, 0.6) * maxf(0.8, GunFx.ambient_shade()), 0.5)
 	for i in Fx.particles(amount):
 		field.emit(&"smoke", at + Vector2(randf_range(-7.0, 7.0), randf_range(-4.0, 10.0)), Vector2(randf_range(-5.0, 5.0), randf_range(30.0, 80.0)), randf_range(1.0, 1.7),
 				randf_range(5.0, 8.0), randf_range(16.0, 26.0), tone, Color(0.0, 0.0, 0.0, 0.0), randf() * TAU, 0.3, 70.0, 0.6)
@@ -165,12 +174,20 @@ func _roll(delta: float) -> void:
 	var jolt := clampf(speed - _speed, -PITCH_JOLT, PITCH_JOLT)
 	if absf(speed) > MOVING and absf(_speed) <= MOVING:
 		_slip = SLIP_TIME
-		_wheel_sparks(-signf(speed), 5)
+		_scrape = SLIP_TIME
+		_scrape_side = -signf(speed)
 		_exhaust = 0.0
-	elif absf(speed) <= MOVING and absf(_speed) > MOVING:
-		_wheel_sparks(signf(_speed), 4)
-		Fx.dust(_ground(JanusGantry.HALF * signf(_speed)), 6, 70.0)
-		Feel.shake(1.0, 0.16, Vector2.ZERO, _boss.global_position)
+	elif absf(speed) < absf(_speed) and absf(jolt) > BRAKING * delta:
+		_scrape = SCRAPE_TAIL
+		_scrape_side = signf(_speed)
+	if absf(speed) <= MOVING and absf(_speed) > MOVING:
+		for along in JanusGantry.WHEELS:
+			Fx.dust(_ground(along), 4, 60.0)
+		_gantry.shake = maxf(_gantry.shake, 0.8)
+		Feel.shake(1.6, 0.2, Vector2.ZERO, _boss.global_position)
+	if _scrape > 0.0:
+		_scrape -= delta
+		_wheel_sparks()
 	_speed = speed
 	_slip = maxf(0.0, _slip - delta)
 	_gantry.wheel_turn += speed * delta / JanusGantry.WHEEL_RADIUS + (SLIP_SPIN * delta * signf(speed) if _slip > 0.0 else 0.0)
@@ -179,25 +196,29 @@ func _roll(delta: float) -> void:
 	_gantry.pitch = clampf(_gantry.pitch + _tilt_speed * delta, -PITCH_MAX, PITCH_MAX)
 
 
-func _wheel_sparks(side: float, amount: int) -> void:
-	Fx.sparks(_ground(JanusGantry.WHEELS[3 if side < 0.0 else 0]) + Vector2(0.0, -1.0), SPARK, amount, 120.0, 0.28, Vector2(side * _boss.facing, -0.35), 0.5, 420.0)
+## 前後兩顆輪子刮著軌道，火花往外側貼著地噴。
+func _wheel_sparks() -> void:
+	for i: int in [0, 3]:
+		Fx.sparks(_ground(JanusGantry.WHEELS[i]) + Vector2(0.0, -1.0), SPARK, 2, 190.0, 0.38, Vector2(_scrape_side * _boss.facing, -0.3), 0.45, 420.0)
 
 
 func _ground(along: float) -> Vector2:
 	return _boss.global_position + Vector2(along * _boss.facing, 0.0)
 
 
-## 桿子動之前油壓先漲、動完洩氣；橫桿落到底地面震一下。
-func _hydraulics(delta: float) -> void:
+## 橫桿抬起、放下之前油壓都先洩氣；盾架落到底，地面震一下帶起灰。
+func _hydraulics() -> void:
 	var lift := _gantry.lift
-	if lift > 0.0 and _was_lift <= 0.0:
-		Fx.steam_jet(_at(RAM_AT))
+	if lift > 0.0 and _was_lift <= 0.0 or lift < 1.0 and _was_lift >= 1.0:
+		for i in 2:
+			Fx.steam_jet(_at(RAM_AT))
 		_gantry.shake = maxf(_gantry.shake, 0.6)
 	elif lift <= 0.0 and _was_lift > 0.0:
-		Feel.shake(1.3, 0.16, Vector2.ZERO, _boss.global_position)
-		_gantry.shake = maxf(_gantry.shake, 1.0)
-		for along: float in [52.0, 100.0]:
-			Fx.dust(_ground(along), 3, 46.0)
+		Feel.shake(1.8, 0.2, Vector2.ZERO, _boss.global_position)
+		_gantry.shake = maxf(_gantry.shake, 1.2)
+		if not _gantry.shield_down:
+			for along: float in [34.0, 41.0, 48.0]:
+				Fx.dust(_ground(along), 6, 80.0)
 	_was_lift = lift
 
 
@@ -205,8 +226,9 @@ func _hydraulics(delta: float) -> void:
 func _breathe(delta: float) -> void:
 	_exhaust -= delta
 	if _exhaust <= 0.0:
-		_exhaust = EXHAUST_EVERY * randf_range(0.8, 1.25) * (0.12 if absf(_speed) > MOVING else 1.0)
-		Fx.smoke(_at(EXHAUST_AT), 2 if absf(_speed) > MOVING else 1, 3.0, 1.5, 9.0, EXHAUST_TINT)
+		var driving := absf(_speed) > MOVING
+		_exhaust = (EXHAUST_DRIVING if driving else EXHAUST_EVERY) * randf_range(0.8, 1.25)
+		Fx.smoke(_at(EXHAUST_AT), 2, 3.0, 1.6 if driving else 1.2, EXHAUST_SIZE if driving else EXHAUST_SIZE * 0.6, EXHAUST_TINT)
 	_ram_leak -= delta
 	if _ram_leak <= 0.0:
 		_ram_leak = RAM_LEAK_EVERY * randf_range(0.8, 1.3)
