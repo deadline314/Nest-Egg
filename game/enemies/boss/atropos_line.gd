@@ -105,9 +105,11 @@ func _draw() -> void:
 			var from := Vector2(_start.x, nail.global_position.y - height)
 			AtroposFrame.paint_wire(self, from, to, 1.0, _pluck if latest else 0.25, 0.25, 0.6, _anim + height, _points, _ghost, _shine, _dim)
 			if latest and _sweep <= 1.0:
-				var bead := from.lerp(to, _sweep)
-				draw_line(from.lerp(to, maxf(0.0, _sweep - 0.12)), bead, AtroposFrame.HOT, 1.4, true)
-				draw_circle(bead, 1.6, AtroposFrame.HOT)
+				# 沿著垂下來的線走，前端最亮、往後淡掉。
+				var head := int(_sweep * (_points.size() - 1))
+				var tail := maxi(0, head - maxi(2, _points.size() / 6))
+				for i in range(tail, head):
+					draw_line(_points[i], _points[i + 1], Color(AtroposFrame.HOT, float(i + 1 - tail) / (head - tail)), 1.1, true)
 			continue
 		AtroposFrame.paint_wire(self, Vector2(_start.x, nail.global_position.y - height), to, lerpf(4.0, 0.3, _charge), _pluck, 0.25 + 0.75 * _charge, 1.0,
 				_anim + height, _points, _ghost, _shine, _dim)
