@@ -112,6 +112,7 @@ func _hide_entities(doors: Array) -> void:
 			door._prompt.hide()
 			door.open_color = UiStyle.color(&"accent")
 			door.mark_glow = 0.9
+			door.show_arrow = false
 			for light in door.find_children("*", "PointLight2D", false, false):
 				(light as PointLight2D).color = door.open_color
 			door.queue_redraw()

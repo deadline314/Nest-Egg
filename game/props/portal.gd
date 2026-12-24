@@ -46,6 +46,8 @@ const RATTLE_NOISE := 0.35
 ## 門可以進的時候狀態燈的顏色與亮度；照成過場底圖時會換（底圖存不下超過 1 的亮度，太亮會變成白的）。
 var open_color := Palette.NEON_YELLOW
 var mark_glow := 1.6
+## 往門裡走的小箭頭是給玩家看的指引；照成過場底圖時關掉。
+var show_arrow := true
 var data: PortalData
 var cell := Vector2i.ZERO
 ## 所在區域的 id（關卡在加進場景樹之前設定），決定門的材質。
@@ -486,7 +488,7 @@ func _draw_door_state(shake: float) -> void:
 		draw_rect(Rect2(lamp - Vector2(r * 1.4, r * 0.7), Vector2(r * 2.8, r * 1.4)), LightKit.glow(color, mark_glow))
 	else:
 		draw_rect(Rect2(lamp - Vector2(r * 1.4, r * 0.7), Vector2(r * 2.8, r * 1.4)), Color(0.16, 0.16, 0.18, 0.9))
-	if marks["arrow"]:
+	if marks["arrow"] and show_arrow:
 		# 燈下一個往下指的小箭頭（往門裡走），慢慢起伏、不閃。
 		var bob := 0.0 if Settings.get_reduce_ui_motion() else 0.8 * sin(_time * 2.2)
 		var y := lamp.y + r * 1.6 + bob
