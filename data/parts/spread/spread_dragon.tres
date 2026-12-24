@@ -30,7 +30,6 @@ script = ExtResource("2_level")
 credits = 180
 note = "打中的人會著火。"
 localized_notes = Dictionary[String, String]({"en": "Sets whoever you hit on fire.", "ja": "撃った相手に火がつく。"})
-stats = Dictionary[StringName, float]({&"range": -0.1})
 status = SubResource("burn_1")
 
 [sub_resource type="Resource" id="level_2"]
@@ -39,7 +38,6 @@ credits = 120
 scrap = 4
 note = "著火的人會停下來拍火。"
 localized_notes = Dictionary[String, String]({"en": "People on fire stop to pat it out.", "ja": "火がついた相手は、立ち止まって火をはたく。"})
-stats = Dictionary[StringName, float]({&"range": -0.1})
 status = SubResource("burn_2")
 
 [sub_resource type="Resource" id="level_3"]
@@ -48,7 +46,6 @@ credits = 200
 scrap = 8
 note = "盾擋得住鐵砂，擋不住火。"
 localized_notes = Dictionary[String, String]({"en": "A shield stops the pellets, not the fire.", "ja": "盾は散弾を止めても、火は止められない。"})
-stats = Dictionary[StringName, float]({&"range": -0.1})
 status = SubResource("burn_3")
 
 [resource]
