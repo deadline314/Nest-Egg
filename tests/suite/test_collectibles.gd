@@ -537,7 +537,7 @@ func _test_item_translations() -> void:
 	var original := Story.language
 	var item := StoryItems.find(&"ch3_tour_card")
 	Story.language = "en"
-	check(item.title_text() == "Far Shore Viewing Card" and item.body_text().begins_with("Far Shore show flats"), "English shows the translated name and body")
+	check(item.title_text() == "Far Shore Viewing Card" and item.body_text().begins_with("Three Far Shore model apartments"), "English shows the translated name and body")
 	var pickup := CollectiblePickup.new()
 	pickup.configure(item)
 	check(pickup.hint_text().begins_with("Far Shore Viewing Card"), "the pickup prompt uses the translated name")

@@ -1,11 +1,11 @@
 extends RefCounted
-## Payment status and tomorrow's terms must remain distinct from the ledger balance.
+## 市場摘要與交盤回執的英文要說清楚：看不出付了多少、報酬還沒入帳、資料盤留在委託方。
 static func run(s: TestSuite) -> void:
 	var language := Story.language
 	Story.language = "en"
 	var body := StoryItems.find(&"ch1_market_summary").body_text().to_lower()
-	s.check(body.contains("not proof of payment"), "M17 English warns that the page cannot establish payment")
-	s.check(body.contains("extra pay") and body.contains("tomorrow morning"), "M17 English preserves the extra reward and next-morning explanation")
+	s.check(body.contains("doesn't show how much has been paid"), "M17 English warns that the page cannot establish payment")
 	var receipt := StoryItems.find(&"ch1_delivery_receipt").body_text().to_lower()
-	s.check(receipt.contains("no ownership") or receipt.contains("not ownership"), "the English handoff receipt does not grant ownership of the original disk")
+	s.check(receipt.contains("tomorrow morning") and receipt.contains("not yet paid"), "the English handoff receipt says the pay is checked tomorrow and not yet paid")
+	s.check(receipt.contains("stays with the client"), "the English handoff receipt does not grant ownership of the original disk")
 	Story.language = language

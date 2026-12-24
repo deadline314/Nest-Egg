@@ -3,757 +3,801 @@
  "ch1_data_disk": {
   "ja": {
    "display_name": "データディスク",
-   "description": "金庫にあったデータディスク。取り立て屋の徽章が貼ってある。"
+   "description": "金庫に入っていたデータディスク。取り立て屋の徽章が貼ってある。"
   },
   "en": {
    "display_name": "Data Disk",
-   "description": "A data disk from the safe, stamped with the collectors' badge."
+   "description": "A data disk from the safe. It has the collectors' badge on it."
   }
  },
  "ch1_delivery_receipt": {
   "ja": {
-   "display_name": "ディスク引き渡しの受領書",
-   "description": "原盤は依頼主が受け取った。明朝、報酬800と手数料80を確認し、手取りは720の見込み。",
-   "body": "依頼：埠頭の金庫からデータディスクを回収。受け取り済みで、依頼主が保管。報酬800クレジットは明日の朝に確認。老Kが一割を引いて、凛の手取りは720、まだ未入金。市場修繕代収M17とその支払い書類も見てよい。"
+   "display_name": "ディスクの受領証",
+   "description": "データディスクは渡した。報酬は800、老Kの取り分が80。明日の朝、720もらえる。",
+   "body": "依頼：埠頭の金庫からデータディスクを取ってくる。ディスクは受け取り済みで、依頼主が保管する。報酬は800クレジット、明日の朝に確認。老Kが一割取り、凛の手取りは720。まだ入金していない。市場修繕の集金、整理番号M17とその支払い伝票も閲覧できる。"
   },
   "en": {
-   "display_name": "Disk Handoff Receipt",
-   "description": "The client has the original disk. The 800 fee and 80 cut get checked tomorrow morning: about 720 net.",
-   "body": "Job: recover the dock safe's data disk. Accepted; client keeps the original. Fee 800 credits, checked next morning. Old K's usual 10%; Rin about 720 net, unpaid. View rights: market repair M17 and payment papers only, not ownership of the disk."
+   "display_name": "Disk Receipt",
+   "description": "The data disk has been handed over. The job pays 800 and Old K keeps 80, so you can collect 720 tomorrow morning.",
+   "body": "Job: Bring back the data disk from the dock safe. The disk has been received and stays with the client. Pay is 800 credits, to be checked tomorrow morning. Old K takes ten percent, so Rin gets 720. Not yet paid. You may also view market repair collection M17 and its payment slip."
   }
  },
  "ch1_grey_cloth": {
   "ja": {
-   "display_name": "灰色の布切れ",
-   "description": "湯のみの下に挟まっていた、灰色の布の切れ端。"
+   "display_name": "灰色の布の切れ端",
+   "description": "湯呑みの下に敷いてあった、小さな灰色の布。"
   },
   "en": {
-   "display_name": "Grey Cloth Scrap",
-   "description": "A corner of grey cloth tucked under a teacup."
+   "display_name": "Scrap of Gray Cloth",
+   "description": "A small piece of gray cloth that was tucked under a teacup."
   }
  },
  "ch1_lounge_bill": {
   "ja": {
-   "display_name": "今夜の飲食明細",
-   "description": "注文してはじめて成立する200の飲食代。夜食の麺は無料。精算済みかは今夜の会計記録を見ること。",
-   "body": "回復食120クレジット、酒80クレジット、合計200。退店前に精算する。同席と夜食の麺は無料。この紙は明細で、支払い済みの証明ではない。支払い、おごり、つけのどれかは当夜の会計記録で確認すること。"
+   "display_name": "今夜の飲食の明細",
+   "description": "今夜頼んだスープとお酒で、合計200。麺はお代がいらない。",
+   "body": "復元後の食事120クレジット、お酒80クレジット、合計200。お会計はお帰りの前に。席に付き添う分と夜食の麺は無料。これは注文の明細で、支払いの証明にはならない。"
   },
   "en": {
-   "display_name": "Tonight's Food and Drink Bill",
-   "description": "The 200 bill only counts once she orders; the late noodles are free. Check tonight's checkout record to see if it's paid.",
-   "body": "Recovery meal 120 credits, drinks 80, total 200. Settle before leaving; company and late noodles are free. This lists charges, not payment. Whether it was paid, treated or put on a tab is in that night's checkout record."
+   "display_name": "Tonight's Bill",
+   "description": "The soup and drinks you had tonight, 200 in all. The noodles are free.",
+   "body": "Restoration meal 120 credits, drinks 80 credits, total 200. Pay before you leave. Company and late-night noodles are free. This only lists what you ordered. It is not proof of payment."
   }
  },
  "ch1_lounge_tab": {
   "ja": {
    "display_name": "飲食代200のつけ",
-   "description": "凛が自分で残すと決めた飲食代のつけ。未払い200、利息なし、担保なし。",
-   "body": "飲食代200クレジット、まだ払っていない。利息はつかないし、担保もいらない。あとで自分で払いに来ればいい。明日の報酬720から引かれることはない。"
+   "description": "梨に借りた200。利子はつかない。",
+   "body": "飲食代200クレジット、未払い。利子はなく、何かを預ける必要もない。後で自分で払いに来る。明日の報酬720からは引かれない。"
   },
   "en": {
-   "display_name": "200 Food and Drink Tab",
-   "description": "A tab Rin chose to keep: 200 unpaid, no interest, no collateral.",
-   "body": "Food and drink, 200 credits, unpaid. Nothing is taken now; no interest, and the disk is not collateral. She can settle it later herself. It is never taken from the 720 fee, the 40 market advance or Pear's own debt. Kept apart from the job receipt."
+   "display_name": "Tab for 200",
+   "description": "You owe Pear 200. She isn't charging interest.",
+   "body": "Food and drinks, 200 credits, not yet paid. There's no interest, and you don't have to leave anything as security. Come back and pay it yourself. It won't be taken out of tomorrow's 720."
   }
  },
  "ch1_market_summary": {
   "ja": {
-   "display_name": "市場M17の要調査メモ",
-   "description": "この代収には支払い添付がない。要調査の記録で、そのまま支払い義務の結論にはできない。",
-   "body": "市場修繕代収、番号M17。元金200クレジット、今期の利息20。代収帳にはまだ120取ると書いてあるのに、支払いの書類がない。市場の領収書、契約書、代収帳と見比べる。この一枚では分からない。"
+   "display_name": "市場M17のまとめ",
+   "description": "この集金には支払い伝票がない。もっと調べる必要がある。",
+   "body": "市場修繕の集金、整理番号M17。元金200クレジット、今期の利子20クレジット。集金簿には「残り120クレジット」とあるが、支払い伝票がなくなっている。市場で同じ番号の受領証、屋台の契約書、集金簿を探して見比べる。この一枚では、いくら払ったのかわからない。"
   },
   "en": {
-   "display_name": "Market M17 Query Summary",
-   "description": "This collection is missing its payment papers. It's a record to check, not proof that anything is owed.",
-   "body": "M17 repairs: principal 200 credits, current interest 20, book due 120. No payment papers; not proof of payment or debt. Match M17 receipt, stall contract and book at market collection. Check plans and extra pay explained tomorrow morning."
+   "display_name": "Market M17 Summary",
+   "description": "This collection is missing its payment slip. You need to look into it.",
+   "body": "Market repair collection, batch M17. Principal 200 credits, interest this period 20 credits. The collection ledger says 120 credits are still due, but the payment slip is missing. Go to the market and compare the receipt, stall lease, and collection ledger for the same batch. This page alone doesn't show how much has been paid."
   }
  },
  "ch2_ali_page": {
   "ja": {
-   "display_name": "梨の個人帳簿の写し",
-   "description": "帳簿棚にあった梨のページの写し。元金の200は認めるが、誤って足された60は認めない。",
-   "body": "梨は屋台を開くのに600借りて、400返して、残りは200。今期の利息60はもう払ったのに、帳簿にもう一度足されて、あと260払うことになっている。今日市場が立て替えた40は別に書いてあって、まだ入っていない。"
+   "display_name": "梨の帳簿の写し",
+   "description": "帳簿棚にあった梨のページの写し。元金の二百は認めるが、間違って足された六十は認めない。",
+   "body": "梨は屋台を出すときに600借りて、400返した。残りは200。今期の利子60はもう払ったのに、帳簿でもう一度足されて、あと260払うことになっている。市場が今日立て替えた40は別に書いてあり、ここには入っていない。"
   },
   "en": {
    "display_name": "Copy of Pear's Ledger Page",
-   "description": "A copy of Pear's page from the ledger cabinet. She owns the 200 principal, not the 60 added by mistake.",
-   "body": "Pear's stall loan: principal 600, 400 repaid, 200 left. This period's 60 interest is paid. The ledger added that 60 a second time by mistake and shows 260 owed. Today's 40 market advance is listed separately and not yet in her own account."
+   "description": "A copy of Pear's page from the ledger cabinet. She'll pay the 200 principal, but not the 60 that was added by mistake.",
+   "body": "Pear borrowed 600 to open her stall and paid back 400, so she owes 200. She already paid this period's 60 in interest, but the ledger added it again and says she owes 260. The 40 the market advanced today is recorded separately and isn't included here."
   }
  },
  "ch2_check_card": {
   "ja": {
-   "display_name": "市場査察証",
-   "description": "鷺がくれた査察証。通れるのは市場の公共屋台通りだけ。",
-   "body": "所持者は市場修繕代収M17の調査のため、市場の公共屋台通りに入れる。奥の帳房と荷運び通路は対象外。この証は支払いの証明ではなく、どの費用の免除にも使えない。"
+   "display_name": "市場の監査証",
+   "description": "鷺がくれた監査証。市場の屋台通りに入れる。",
+   "body": "この証があれば市場の屋台通りに入り、市場修繕の集金、整理番号M17を調べられる。奥の帳場と荷物の通路には入れない。支払いには使えず、料金の免除にもならない。"
   },
   "en": {
-   "display_name": "Market Inspection Pass",
-   "description": "Egret's inspection pass. It only opens the market's public stall lane.",
-   "body": "The holder may enter the public stall lane to check market repair batch M17. The ledger office and cargo lanes behind are not covered. This is not proof of payment and waives no fee."
+   "display_name": "Market Audit Pass",
+   "description": "The audit pass Egret gave you. It gets you into the market's public stalls.",
+   "body": "This pass lets you into the public stalls to audit market repair collection M17. You may not enter the ledger office or the cargo lane in back. It cannot be used as payment and does not waive any fees."
   }
  },
  "ch2_clinic_index": {
   "ja": {
-   "display_name": "診療所報告の索引",
-   "description": "港区の代収M17は中層診療所の月報17につながる。ここにあるのは索引だけで、原表はない。",
-   "body": "診療所報告の索引：港区代収M17→中層診療所の月報17。中層は港区と日照区の間の作業層で、診療所へは広場の貨物エレベーターから行く。原本の月報は診療所の現地でしか閲覧申請できない。"
+   "display_name": "診療所の報告書の索引",
+   "description": "港区の集金M17は、中層の診療所の月報17に対応する。ここにあるのは番号だけで、元の表はない。",
+   "body": "診療所の報告書の索引：港区の集金M17→中層の診療所、月報17。中層は港区と日照区のあいだにあり、広場の貨物エレベーターで診療所に着く。元の月報は、診療所で申請しないと見られない。"
   },
   "en": {
    "display_name": "Clinic Report Index",
-   "description": "Harbour batch M17 points to the mezzanine clinic's Report 17. This is only the index, not the report.",
-   "body": "Index: harbour batch M17 → mezzanine clinic, monthly Report 17. The mezzanine is the work level between the harbour and the sunlit district; reach the clinic by the plaza freight lift. The original report can only be requested on site."
+   "description": "Harbor district collection M17 matches Monthly Report 17 at the mezzanine clinic. This only has the numbers, not the report itself.",
+   "body": "Clinic report index: Harbor district collection M17 → Mezzanine clinic, Monthly Report 17. The mezzanine is between the harbor district and the Sunlit District. The plaza freight elevator goes straight to the clinic. To see the original report, you have to apply at the clinic in person."
   }
  },
  "ch2_evidence_collection": {
   "ja": {
-   "display_name": "代収帳の写し",
-   "description": "荷捌き場の代収帳の写し。同じ便番号に、まだ未収120と記してある。",
-   "body": "便番号M17／収納120、うち元金100、利息20／北棟二階へ転送／未収欄120。契約と領収書によれば、正しい未収は100のはず。"
+   "display_name": "集金簿の写し",
+   "description": "利息が今日使っていた集金簿の写し。同じ利子を、どの屋台からも二回取っている。",
+   "body": "今日集めたお金：榕じい20、物売り20。その前にも20ずつあり、日付は昨日と今朝。梨の分は整理番号M17で、もう120集めた。そのうち20は利子。その後に「残り120」とあるが、受領証どおりなら残りは100。最後の行：北棟の二階へ届ける。"
   },
   "en": {
-   "display_name": "Copy of the Collection Book",
-   "description": "A copy from the loading room's collection book. The same batch still shows 120 outstanding.",
-   "body": "Batch M17 / collected 120: principal 100, interest 20 / sent to North Block, 2F / outstanding: 120. By the contract and receipt, the correct outstanding is 100."
+   "display_name": "Copy of the Collection Ledger",
+   "description": "A copy of the collection ledger Interest used today. He charged every stall the same interest twice.",
+   "body": "Collected today: Old Banyan 20, hawker 20. There is already a 20 above each of them, dated yesterday and this morning. Pear is batch M17: 120 collected, 20 of it interest. After that it says 120 still due, but by the receipt only 100 is left. Last line: Deliver to the north building, second floor."
   }
  },
  "ch2_evidence_contract": {
   "ja": {
-   "display_name": "出店契約の写し",
-   "description": "出店窓口がくれた契約の写し。保証金の元金200、今期の利息20。",
-   "body": "市場修繕代収M17の契約。屋台保証金の元金は200クレジット、今期の利息は20クレジット。申請が承認されるまで更新料は取らない。押印はまだ承認前のものだ。"
+   "display_name": "屋台の契約書の写し",
+   "description": "屋台の窓口がくれた契約書の写し。保証金の元金200、今期の利子20。",
+   "body": "市場修繕の集金、整理番号M17。屋台の保証金、元金200クレジット。今期の利子20クレジット。申請が承認されるまで、更新料は取らない。判子：未承認。"
   },
   "en": {
-   "display_name": "Copy of the Stall Contract",
-   "description": "The stall window's copy of the contract: deposit principal 200, interest 20 this period.",
-   "body": "Market repair batch M17. Stall deposit principal 200 credits; interest this period 20 credits. No renewal fee until the application is approved. Stamp: not yet approved."
+   "display_name": "Copy of the Stall Lease",
+   "description": "A copy of the lease from the stall rental window. Deposit principal 200, interest this period 20.",
+   "body": "Market repair collection, batch M17. Stall deposit principal 200 credits. Interest this period 20 credits. No renewal fee will be charged before the application is approved. Stamp: Not yet approved."
   }
  },
  "ch2_evidence_receipt": {
   "ja": {
-   "display_name": "代収領収書の写し",
-   "description": "代収所が印刷した領収書の写し。支払い済み120、今期の支払額は100。",
-   "body": "市場修繕代収／便番号M17／元金200／今期利息20／支払い済み120／今期支払額100。押印の日付ははっきりしている。当日立て替えた場合は「本日立て替え40、照合後に相殺」の一行が加わる。"
+   "display_name": "集金の受領証の写し",
+   "description": "集金所が出した受領証の写し。支払い済み120、今期の残りは100。",
+   "body": "市場修繕の集金／整理番号M17／元金200／今期の利子20／支払い済み120／今期の残り100。判子の日付ははっきり読める。その日に立て替えがあれば、「本日立て替え40、確認後に差し引き」の一行が入る。"
   },
   "en": {
    "display_name": "Copy of the Collection Receipt",
-   "description": "The collection desk's printed receipt: 120 paid, 100 due this period.",
-   "body": "Market repair collection / batch M17 / principal 200 / interest 20 / paid 120 / due this period 100. The stamp date is clear. If paid on someone's behalf that day, a line reads: 40 advanced today, to be offset after checking."
+   "description": "A copy of the receipt from the collection office. 120 has been paid, with 100 still due this period.",
+   "body": "Market repair collection / Batch M17 / Principal 200 / Interest this period 20 / Paid 120 / Due this period 100. The date on the stamp is clear. If someone advanced money that day, there is another line: \"40 advanced today, to be deducted after review.\""
   }
  },
  "ch2_original_ledger": {
   "ja": {
-   "display_name": "公開原帳の写し",
-   "description": "帳簿棚の公開原帳。未収は100で、代収帳が足した20には根拠がない。",
-   "body": "便番号M17：未収100。代収帳が20を追加。料金の基準は中層診療所の月報17を参照。"
+   "display_name": "公開された原簿の写し",
+   "description": "帳簿棚にあった原簿。残りは100。集金簿で増えていた20は、どこから来たのかわからない。",
+   "body": "整理番号M17：残り100。集金簿では20多い。料金の基準は、中層の診療所の月報17を参照。"
   },
   "en": {
    "display_name": "Copy of the Public Ledger",
-   "description": "The public ledger from the cabinet: 100 outstanding. The extra 20 in the collection book has no basis.",
-   "body": "Batch M17: outstanding 100. Collection book added 20. For the fee basis, see the mezzanine clinic's Report 17."
+   "description": "The original ledger from the cabinet. It says 100 is still due. There's no telling where the extra 20 in the collection ledger came from.",
+   "body": "Batch M17: 100 still due. The collection ledger added 20. For how fees are set, see Monthly Report 17 at the mezzanine clinic."
   }
  },
  "ch2_paid_slip": {
   "ja": {
    "display_name": "「済」と書かれた紙",
-   "description": "榕じいの時計の下に敷いてあった紙。縁がすり切れている。",
-   "body": "榕が三百借りて、十月十四日に全部返し終えている。一番下に太い字で「済」、その横に「勇」と署名がある。"
+   "description": "榕じいの時計の箱の下に敷いてあった紙。縁がすり切れている。",
+   "body": "榕は三百借りて、十月十四日に全部返し終えた。一番下に太いペンで「済」とあり、横に「勇」と署名がある。"
   },
   "en": {
    "display_name": "Slip Marked \"Paid\"",
-   "description": "It was under Old Banyan's watch. The edges are worn soft.",
-   "body": "Banyan borrowed 300 and had paid all of it back by October 14. At the bottom, in thick pen: \"PAID,\" signed \"Yong.\""
+   "description": "It was under Old Banyan's watch case. The edges are worn soft.",
+   "body": "Banyan borrowed 300 and paid it all back by October 14. At the bottom, in thick pen, it says \"Paid.\" It is signed \"Yong.\""
   }
  },
  "ch2_radio_clip": {
   "ja": {
-   "display_name": "謎の放送の断片",
-   "description": "ラジオが録った人探しの放送。三人の名前を読み上げ、帽子のことにも触れている。",
-   "body": "知らない放送：今夜はまず、返事を待つ三人の名前です。陳海生、周美蘭、林兆安、ご家族が来ました。違っていたら教えてください。帽子も預かっています。つばの縫い目に見覚えのある方は港区ラジオ局へ。"
+   "display_name": "知らない放送の一部",
+   "description": "ラジオに録れていた、人を捜す放送。三人の名前を読み、帽子の話もしている。",
+   "body": "知らない放送：今夜は三人のお名前から読みます。陳海生さん、周美蘭さん、林兆安さん。ご家族の方が、捜しに来られました。読み間違いがあれば教えてください。帽子も一つお預かりしています。つばに繕った跡があります。見覚えのある方は、港区放送局までお知らせください。"
   },
   "en": {
-   "display_name": "Unknown Broadcast Clip",
-   "description": "A missing-persons broadcast caught on the radio: three names, and a hat.",
-   "body": "Unknown broadcast: three names still waiting for a reply. Chen Haisheng, Zhou Meilan, Lin Zhao'an, your families came by. Tell me if I said one wrong. I'm keeping a hat too; if you know the mending on its brim, leave word at the harbour station."
+   "display_name": "Part of an Unknown Broadcast",
+   "description": "A broadcast the radio picked up, looking for missing people. It reads three names and mentions a cap.",
+   "body": "Unknown broadcast: I'll start tonight with three names. Chen Haisheng, Zhou Meilan, Lin Zhaoan. Your families have been here looking for you. If I've said a name wrong, please tell me. I'm also holding on to a cap. The brim has been mended. If you recognize it, please let me know at Harbor Radio Station."
   }
  },
  "ch3_ahan_tape": {
   "ja": {
-   "display_name": "阿翰の録音",
-   "description": "預かりロッカーから借りた、兄が妹に残した録音。売るのも質入れもだめ。",
-   "body": "録音したのは阿翰。妹に聞かせるために録ったもの。貸出票は芷さんが預かっている。妹さんが見つかったら、録音は預かりロッカーに返す。"
+   "display_name": "翰の録音",
+   "description": "預かり棚から借りた、兄が妹に残した録音。売ることも質に入れることもできない。",
+   "body": "録音した人は翰。妹に聞かせるために録ったテープ。貸出票は芷さんが持っている。妹が見つかったら、テープは預かり棚に返す。"
   },
   "en": {
    "display_name": "Ahan's Recording",
-   "description": "A recording a brother left for his sister, borrowed from the storage lockers. Not for sale, not for pawn.",
-   "body": "Ahan made this recording for his sister. Sister Zhi has the loan slip. Once his sister is found, the recording goes back to the storage lockers."
+   "description": "A tape borrowed from the deposit cabinet. A brother left it for his sister. You can't sell or pawn it.",
+   "body": "Ahan recorded this tape for his sister to hear. Sister Zhi has the sign-out sheet. Once you find his sister, the tape goes back to the deposit cabinet."
   }
  },
  "ch3_gate_receipt": {
   "ja": {
-   "display_name": "入室制御停止の受領書",
-   "description": "診療所の依頼で入室制御の作業架を止めた受領書。守衛は無事で、受付に座って休んでいる。",
-   "body": "入室制御作業架の停止処理が完了。外部の盾架、スキャンアーム、通信機は電源を切り、保守ピンを抜いた。人員は無事で、看護スタッフが付き添った。処理報酬は精算済み。"
+   "display_name": "入口の機械を止めた受領証",
+   "description": "診療所の頼みで入口の機械を止めた受領証。門番は無事で、受付に座って休んでいる。",
+   "body": "入口の機械は停止。盾、読み取りアーム、通信機の電源を切り、整備用のピンも抜いた。けが人はなく、看護師が付き添っている。報酬は支払い済み。"
   },
   "en": {
-   "display_name": "Access Rig Shutdown Receipt",
-   "description": "Receipt for shutting down the clinic's access-control rig. The Gatekeeper is safe, resting at the desk.",
-   "body": "Access-control rig shut down. Outer shield frame, scanner arm and comms are powered off; the maintenance pin is out. The person is safe and with the nursing staff. Fee settled."
+   "display_name": "Entrance Machine Shutdown Receipt",
+   "description": "The clinic asked you to shut down the machine at the entrance. The Gatekeeper is fine. He's back at the desk, resting.",
+   "body": "The entrance machine has been shut down. The shield, scanner arm, and radio are off, and the maintenance pin has been pulled. No one was hurt, and the nurses are looking after him. Payment complete."
   }
  },
  "ch3_intake_receipt": {
   "ja": {
-   "display_name": "受付の収受票",
-   "description": "リスク管理受付が月報17の査察書類を受け取った票。受け取りの確認だけで、回答ではない。",
-   "body": "リスク管理受付：月報17査察書類を収受。受取人：リスク管理受付。この票は受け取りの確認のみで、回答は元の発行元から届く。"
+   "display_name": "受付の受領証",
+   "description": "リスク管理の受付が、月報17の書類を受け取った。受け取っただけで、まだ返事はない。",
+   "body": "リスク管理受付は、月報17の監査書類を受け取りました。この受領証は受け取りを示すだけです。返事は、報告書を公表した部署から届きます。"
   },
   "en": {
-   "display_name": "Intake Receipt",
-   "description": "Risk-control reception took the Report 17 inspection file. It confirms receipt, nothing more.",
-   "body": "Risk-control reception: Report 17 inspection file received. Recipient: risk-control reception. This only confirms receipt; any answer comes from the original publisher."
+   "display_name": "Front Desk Receipt",
+   "description": "The Risk Control desk received your papers on Monthly Report 17. They've only received them. There's no answer yet.",
+   "body": "The Risk Control desk has received the audit papers for Monthly Report 17. This receipt only shows that they were received. The reply will come from the office that published the report."
   }
  },
  "ch3_jia_bowl": {
   "ja": {
-   "display_name": "賈さんの昼ごはん",
-   "description": "芷さんがふたをしてくれたお粥。入退館ホールの賈さんに持っていく。",
-   "body": "お椀に皿がかぶせてあって、その上にスプーンがのっている。賈さんは入退館ホールの入口に立っていて、自分では取りに来ないと芷さんが言っていた。"
+   "display_name": "賈さんのお昼ごはん",
+   "description": "芷さんが蓋をしてくれたお粥。入口のホールにいる賈さんに渡す。",
+   "body": "お椀に皿をかぶせて、上にスプーンが置いてある。賈さんは入口のホールに立っていて、自分では取りに来ないと芷さんが言っていた。"
   },
   "en": {
-   "display_name": "Mr. Jia's Lunch",
-   "description": "A bowl of porridge Sister Zhi covered up. It goes to Mr. Jia in the Access Hall.",
-   "body": "There's a plate over the bowl and a spoon on the plate. Sister Zhi says Mr. Jia is standing at the door in the Access Hall and won't come and get it himself."
+   "display_name": "Old Jia's Lunch",
+   "description": "A bowl of porridge Sister Zhi covered up. Give it to Old Jia in the entrance hall.",
+   "body": "There's a plate over the bowl with a spoon on top. Sister Zhi says Old Jia is standing at the door in the entrance hall. He won't come for it himself."
   }
  },
  "ch3_mezz_pass": {
   "ja": {
-   "display_name": "中層証：公開査察",
-   "description": "芷さんが手渡しでくれた証。開くのは診療所の脇通路と縁のエレベーターだけ。",
-   "body": "中層証（公開査察）。通行範囲：診療所の脇通路、看護通路の外側、縁のエレベーター、晴岸の展示受付階。病室の内扉、工場、塔、住宅の内側は開かない。"
+   "display_name": "中層の通行証：公開監査",
+   "description": "芷さんがくれた通行証。診療所の横の通路と、端のエレベーターを使える。",
+   "body": "公開監査のための中層の通行証。診療所の横の通路、看護通路の外側、端のエレベーター、晴岸の展示受付階に入れる。病室の内側、工場、塔、住宅の内側には入れない。"
   },
   "en": {
-   "display_name": "Mezzanine Pass: Public Inspection",
-   "description": "Sister Zhi's pass, handed over in person. It opens only the clinic side passage and the edge lift.",
-   "body": "Mezzanine pass (public inspection). Valid for: clinic side passage, outer care corridor, edge lift and the Far Shore show floor. Not valid for ward doors, the plant, the tower or homes."
+   "display_name": "Mezzanine Pass: Public Audit",
+   "description": "The pass Sister Zhi gave you. You can use the clinic's side passage and the edge elevator.",
+   "body": "A mezzanine pass for public audits. It is good for the clinic's side passage, the outer part of the care hallway, the edge elevator, and the Far Shore reception floor. You may not enter the inner ward, the factory, the tower, or the residential area."
   }
  },
  "ch3_petition_receipt": {
   "ja": {
-   "display_name": "異議の受領書",
-   "description": "三か所の照合は一致。公開の3％と追跡の11％が食い違い、元の発行元に回答を求めた。",
-   "body": "公開査察Q17の異議受領書。三か所の照合結果は一致：公開報告は3％、同じ便の追跡は11％。診療所は元の発行元に回答を求めた。この受領書は報告が訂正されたことを意味しない。"
+   "display_name": "異議の受領証",
+   "description": "公開の報告は3%、実際に確かめた数は11%で、合わない。報告書を公表した部署に返事を求めた。",
+   "body": "公開監査Q17の異議の受領証。三つの資料を見比べた。公開の報告は3%、同じ組の人を実際に確かめた数は11%。診療所は、報告書を公表した部署に返事を求めた。報告書はまだ訂正されていない。"
   },
   "en": {
    "display_name": "Objection Receipt",
-   "description": "All three checks agree: public 3% versus tracked 11%. The publisher has been asked to answer.",
-   "body": "Objection receipt, public inspection Q17. All three checks agree: the public report says 3%, the same batch's tracking says 11%. The clinic has asked the publisher to respond. This does not mean the report has been corrected."
+   "description": "The public report says 3%, but the actual count is 11%. The office that published it has been asked to respond.",
+   "body": "Objection receipt for public audit Q17. All three documents have been compared. The public report says 3%. Tracking the same people shows 11%. The clinic has asked the office that published the report to respond. The report has not been corrected yet."
   }
  },
  "ch3_register_t17": {
   "ja": {
    "display_name": "追跡名簿T17の写し",
-   "description": "転院させた8つの番号は同じ便のままで、月末も継続看護が必要。",
-   "body": "追っているのは、1日に登録した同じ便の錨人100名。転院しても人数に入れたまま。ここで看護している3名も、移っていった8名も、月末の時点でまだ看護が必要。移ったのは病院が変わっただけで、治ったわけではない。"
+   "description": "移された八人も同じ組で、月末になってもまだ看護が必要だ。",
+   "body": "対象：1日に登録した同じ組の錨、全部で100名。病棟が変わっても数に入れる。ここに残った3名も、移された8名も、月末にまだ看護が必要。病棟が変わっただけで、治ったわけではない。"
   },
   "en": {
    "display_name": "Copy of Tracking Register T17",
-   "description": "The eight transferred numbers are still in the batch and still need ongoing care at month's end.",
-   "body": "Group: 100 anchors in the batch logged on the 1st; transfers stay in this month's group. Ongoing care here: 3. Transferred and still tracked: 8, all meeting the ongoing-care mark at month's end. A finished transfer means a new ward, not a cure."
+   "description": "The eight people who were moved are from the same batch. At the end of the month, they all still need care.",
+   "body": "Tracked: 100 anchors from the same batch, registered on the 1st. They are still counted if they change wards. The 3 who stayed here and the 8 who were moved all still need care at the end of the month. They were moved to another ward. They were not cured."
   }
  },
  "ch3_report_p17": {
   "ja": {
    "display_name": "公開報告P17の写し",
-   "description": "公開報告には同じ便100名、損耗率3％とある。ページ下で8つの番号が除外されている。",
-   "body": "月報17が追っているのは同じ便の錨人100名（R17-001～100）。継続看護が必要なのは3名、損耗率3％。下の小さい字に、帳房へ移した八つは数に入れないとある：R17-012、018、024、037、053、067、082、096。"
+   "description": "報告書では、一組100名のうち消耗率は3%。欄外の八つの番号は数に入っていない。",
+   "body": "月報17が追っているのは、同じ組の錨100名、番号はR17-001からR17-100。結論では、継続して看護が必要な人は3名、消耗率は3%。欄外の小さな字に、八つの番号は帳場へ移したので数に入れない、とある。番号はR17-012、018、024、037、053、067、082、096。"
   },
   "en": {
    "display_name": "Copy of Public Report P17",
-   "description": "The public report shows 100 people and a 3% loss rate, with eight numbers left out in the footer.",
-   "body": "Report 17 covers 100 anchors, R17-001 to R17-100. It says 3 met the ongoing-care mark, a 3% loss rate. A footnote moves eight numbers out of the count to the ledger office: R17-012/018/024/037/053/067/082/096."
+   "description": "The report says 100 people in the batch, with 3% attrition. Eight numbers in the footnote weren't counted.",
+   "body": "Monthly Report 17 tracks 100 anchors from the same batch, numbered R17-001 to R17-100. It concludes that 3 need ongoing care, an attrition rate of 3%. A line of small print says eight numbers were transferred to the ledger office and not counted: R17-012, 018, 024, 037, 053, 067, 082, 096."
   }
  },
  "ch3_review_slip": {
   "ja": {
    "display_name": "閲覧番号Q17",
-   "description": "芷さんがくれた閲覧専用の番号。三つの公開資料が見られるが、通行証ではない。",
-   "body": "中層診療所の公開査察：閲覧番号Q17。月報17の公開報告、看護シフト表、追跡名簿を閲覧できる。資料はすべて番号で、氏名は含まない。この番号で病室の内扉は開かない。"
+   "description": "芷さんがくれた番号。公開資料を三つ見られる。扉は開けられない。",
+   "body": "中層の診療所、公開監査、閲覧番号Q17。月報17の公開報告、看護の当番表、追跡名簿を見られる。資料に載っているのは番号だけで、名前はない。この番号で病室の扉は開かない。"
   },
   "en": {
-   "display_name": "Review Number Q17",
-   "description": "A read-only review number from Sister Zhi. It shows three public files; it's not a pass.",
-   "body": "Mezzanine clinic public inspection: review number Q17. View Report 17's public report, care rota and tracking register. Everything uses numbers, no names. This does not open ward doors."
+   "display_name": "Viewing Number Q17",
+   "description": "The number Sister Zhi gave you. It lets you see three public records. It won't open any doors.",
+   "body": "Mezzanine clinic public audit, viewing number Q17. You may view the public Monthly Report 17, the nursing shift schedule, and the tracking roster. The records show numbers only, no names. This number does not open the ward doors."
   }
  },
  "ch3_roster_n17": {
   "ja": {
-   "display_name": "看護シフト表N17の写し",
-   "description": "日勤と夜勤にそれぞれ11の番号。2つの勤務で合計22回、人数は11名。",
-   "body": "月報17の同じ便の錨人を、30日の日勤と夜勤で追跡した記録。両方の勤務に同じ11の番号が並ぶ。公開ページの3名に、転送された8名を足した数だ。引き継ぎの確認は22回、人数は11名。"
+   "display_name": "看護の当番表N17の写し",
+   "description": "日勤に十一の番号があり、夜勤にも同じ十一の番号がある。二十二人に見えるが、実際は十一人。",
+   "body": "月報17の組の錨について、30日の日勤と夜勤の記録。どちらにも同じ十一の番号がある。報告書に載った3名と、移された8名だ。引き継ぎで見たのは22回だが、人数は11名。"
   },
   "en": {
-   "display_name": "Copy of Care Rota N17",
-   "description": "Eleven numbers on the day shift and eleven on the night shift: 22 checks, 11 people.",
-   "body": "Day and night shift checks on the 30th for Report 17's batch. Both shifts list the same eleven numbers: the public page's 3 plus the 8 transferred. 22 handover checks, 11 people."
+   "display_name": "Copy of Nursing Schedule N17",
+   "description": "There are eleven numbers on the day shift and the same eleven on the night shift. It looks like twenty-two people, but it's really eleven.",
+   "body": "Day and night shift records for the 30th, for the anchors in Monthly Report 17. Both shifts list the same eleven numbers: the 3 people in the report and the 8 who were moved. They were checked 22 times in all, but there are only 11 people."
   }
  },
  "ch3_tour_card": {
   "ja": {
    "display_name": "晴岸の内覧カード",
-   "description": "林さんがくれた内覧カード。三部屋とも48万で、違いは向き、日当たり、静かさ。",
-   "body": "晴岸のモデルルーム3室は各総額480,000。A朝窓は東向き、朝8～10時が最も明るい。B静窓は北向きで直射日光が少なく、道の音も低い。C夕窓は西向き、14～16時が最も明るい。提案欄は提案の記録で、枠の予約ではない。"
+   "description": "林さんがくれた内覧カード。三部屋とも四十八万。違うのは窓の向き、日の入る時間、静かさ。",
+   "body": "晴岸のモデルルーム、三部屋とも480,000クレジット。A「朝の窓」は東向きで、朝八時から十時が一番明るい。B「静かな窓」は北向きで、直射日光があまり入らず、静か。C「夕方の窓」は西向きで、午後二時から四時が一番明るい。希望欄に書いても、部屋の予約にはならない。"
   },
   "en": {
    "display_name": "Far Shore Viewing Card",
-   "description": "Ms. Lin's viewing card. All three rooms cost 480,000; they differ in facing, light and quiet.",
-   "body": "Far Shore show flats, all 480,000. A, the morning window, faces east: brightest 8 to 10 am. B, the quiet window, faces north: little sun, low street noise. C, the evening window, faces west: brightest 2 to 4 pm. Proposals are wishes, not reservations."
+   "description": "The viewing card Ms. Lin gave you. All three apartments cost 480,000. What's different is which way they face, when they get sun, and how noisy they are.",
+   "body": "Three Far Shore model apartments, 480,000 each. A, Morning, faces east and is brightest from 8 to 10 a.m. B, Quiet, faces north. It gets little direct sun and is quieter. C, Evening, faces west and is brightest from 2 to 4 p.m. Writing down your choice does not reserve the apartment."
   }
  },
  "ch3_trade_note": {
   "ja": {
-   "display_name": "凛の会話メモ",
-   "description": "凛がエレベーター待ちの回廊で書き留めた会話。老Kが彼女のバックアップを渡し、条件を交わした。彼女には聞かなかった。",
-   "body": "老Kが葉に言った。バックアップは自分が渡した、条件は私に危険な仕事を回さないこと。私には見せてくれなかった。葉は、資料は天穹にあって、渡したのは彼だと言った。金額も理由も聞こえなかった。"
+   "display_name": "凛が書いた会話のメモ",
+   "description": "凛がエレベーターホールで書いたこと。老Kは凛のバックアップを渡して条件をのませた。凛には何も聞いていない。",
+   "body": "老Kは葉に、バックアップを渡したのは自分だと言った。代わりに、もう私に危ない仕事をさせない約束だ。私には見せなかったとも言った。葉は、資料は天穹にあって、渡したのは老Kだと言った。いくらもらったのか、どうしてなのか、ほかに何が書いてあるのかは聞こえなかった。"
   },
   "en": {
-   "display_name": "Rin's Conversation Notes",
-   "description": "What Rin noted in the lift lobby: Old K handed over her backup for a deal, without asking her.",
-   "body": "Old K told Ye he gave them the backup, on condition the dangerous jobs stop; he never showed me. Ye said Skydome keeps the data and that he handed it over. I didn't hear the price, the reason or the full terms."
+   "display_name": "Rin's Notes on the Conversation",
+   "description": "What Rin wrote down in the elevator hall. Old K traded away her backup, and he never asked her.",
+   "body": "Old K told Ye he was the one who gave them the backup. In return, they won't send me on dangerous jobs anymore. He said he never showed me. Ye said Skydome has the data, and that he's the one who handed it over. I didn't hear how much he got, or why, or what else it says."
   }
  },
  "ch4_archive_31_index": {
   "ja": {
-   "display_name": "第31版の登録票",
-   "description": "テープ箱に残された試し録りの版番号。あとで再生するときに使う。",
-   "body": "天穹の電話ボックスの標語の試し録り。版番号は31。旧工場の事務室のテープ再生機か、雨の窓辺のベッド脇にある無線機で字幕を確認できる。"
+   "display_name": "三十一番テープの登録カード",
+   "description": "テープの箱に書いてあった番号。後で聞くときに使う。",
+   "body": "天穹の電話ボックスで流す言葉の試し録り、三十一番。旧工場の事務室の録音機でも、雨の見える窓のそばにあるベッド横のラジオでも聞ける。"
   },
   "en": {
-   "display_name": "Version 31 Index Card",
-   "description": "The test reel's version number, copied from the box for later playback.",
-   "body": "Version 31 of the Skydome phone booth slogan test. View the subtitles on the old factory office reel player or the ward's bedside radio by the rain-streaked window."
+   "display_name": "Take 31 Index Card",
+   "description": "The take number from the tape box. You can use it to play the tape later.",
+   "body": "Test recording of the line for Skydome's phone booths, take 31. You can play it on the machine in the old factory office or on the bedside radio by the rainy window."
   }
  },
  "ch4_archive_31_recording": {
   "ja": {
-   "display_name": "天穹・第31版の文字起こし",
-   "description": "天穹の電話ボックスの標語を試し録りした際の、未公開のエンディング。",
-   "body": "今日もやり直せる。汐、私の声は聞こえる？"
+   "display_name": "天穹、三十一番テープの書き起こし",
+   "description": "天穹の電話ボックスで流す言葉の試し録り。最後に、公開されなかった部分がある。",
+   "body": "今日も、もう一度始められます。汐、私の声が聞こえる？"
   },
   "en": {
-   "display_name": "Skydome Version 31 Transcript",
-   "description": "The Skydome phone booth slogan test includes an unaired ending.",
-   "body": "You can start again today. Xi, can you hear my voice?"
+   "display_name": "Skydome Take 31 Transcript",
+   "description": "A test recording of the line for Skydome's phone booths. The ending was never made public.",
+   "body": "You can start over again today. Xi, can you hear my voice?"
   }
  },
  "ch4_lamp_microphone": {
   "ja": {
    "display_name": "灯のマイク",
-   "description": "灯が母親の枕元に、今の声で伝言を残すためのマイク。療養病棟の東端、側窓のベッドに運ぶ。"
+   "description": "灯に頼まれたマイク。お母さんのいる、横の窓のベッドのそばに置く。"
   },
   "en": {
    "display_name": "Wick's Microphone",
-   "description": "Wick wants to leave his mother a message in his present voice. Take the microphone to the side-window bed in the east bay of the ward."
+   "description": "Wick asked Rin to put this microphone by his mother's bed at the side window."
   }
  },
  "ch4_linden_witness_note": {
   "ja": {
-   "display_name": "棠が控えることを許した名簿",
-   "description": "棠の許可を得て、手紙から聞きに行ける四か所を控えた。",
-   "body": "市場の榕じい、復元館の梨、質屋の老K、病棟で棠の入院手続きをした看護師。原本は棠の手元にある。"
+   "display_name": "棠が書き写していいと言った名前",
+   "description": "手紙に出てきた、話を聞ける四か所。棠がいいと言ったので、凛が書き写した。",
+   "body": "市場では榕じい、復元館では梨、質屋では老K。病棟では、棠の入院手続きをした看護師に聞ける。手紙は棠が持っている。"
   },
   "en": {
-   "display_name": "Linden’s Witness Note",
-   "description": "Four places Rin copied from the letter with Linden’s permission.",
-   "body": "Old Banyan at the market, Pear at the Restoration Hall, Old K at the pawnshop, and the nurse who admitted Linden. The original letter is with Linden."
+   "display_name": "Names Linden Let You Copy",
+   "description": "Four places in the letter where you can go and ask. Linden said it was okay to copy them, so Rin did.",
+   "body": "Ask Old Banyan at the market, Pear at the Restoration Hall, and Old K at the pawnshop. At the ward, ask the nurse who checked Linden in that day. Linden still has the letter."
   }
  },
  "ch4_original_ledger_copy": {
   "ja": {
    "display_name": "旧工場の原簿の写し",
-   "description": "原簿には凛の名前と消耗が記され、もう一人の署名は伏せられている。",
-   "body": "第十七便の原簿では凛が受け手として登録され、錨人の名前は匿名のままです。\n今周はこれまでに {run_restorations} 回復元しました。\n当時の原簿には消耗が 91% と記録されています。"
+   "description": "原簿には凛の名前と消耗がある。もう一人の署名は隠されている。",
+   "body": "17番の組の原簿。目を覚ます人は「凛」とあり、錨の名前は書かれていない。\nこれまでに復元した回数は{run_restorations}回。\n原簿に書かれた当時の消耗は91%。"
   },
   "en": {
-   "display_name": "Old Factory Ledger Copy",
-   "description": "The original ledger names Rin and records depletion. The other signature is blacked out.",
-   "body": "Batch Seventeen names Rin as the recipient and keeps the anchor anonymous.\nRin has been restored {run_restorations} times this run.\nThe original ledger recorded 91% depletion at the time."
+   "display_name": "Copy of the Old Factory Ledger",
+   "description": "The ledger has Rin's name and the attrition. The other signature is covered up.",
+   "body": "The original ledger for Batch 17. The person restored is Rin. The anchor's name isn't written down.\nRestorations so far: {run_restorations}.\nAttrition recorded in the ledger at the time: 91%."
   }
  },
  "ch4_ward_collection_slip": {
   "ja": {
-   "display_name": "病棟の公開受取票",
-   "description": "月報十七の物件は旧工場が受け取る。患者の個人情報は記載されていない。",
-   "body": "月報十七の移送物は旧工場が受け取る。担当者は受取票と外門の当番記録を照合して通す。この票には対象番号と行き先だけが記されている。"
+   "display_name": "病棟の引取票",
+   "description": "月報17の組の荷物は、旧工場が代わりに受け取った。患者のことは書いていない。",
+   "body": "月報17の組から移した物は、旧工場が代わりに受け取る。引取票と外の扉の当番表を照らし合わせてから通すこと。この票には、組の番号と届け先だけを書く。"
   },
   "en": {
-   "display_name": "Ward Collection Slip",
-   "description": "The old factory collects items from batch seventeen. The slip contains no personal patient data.",
-   "body": "The old factory receives referrals from batch seventeen. Staff compare this slip with the shift record at the outer gate before granting entry. The slip lists only the batch and destination."
+   "display_name": "Ward Pickup Slip",
+   "description": "The old factory signed for the items from the Report 17 batch. There's nothing about the patients on it.",
+   "body": "The old factory will receive the items moved from the Report 17 batch. Check this slip against the roster at the outer door before letting anyone through. The slip lists only the batch and destination."
   }
  },
  "ch5_anchor_record": {
   "ja": {
    "display_name": "錨の椅子の登録",
-   "description": "椅子の登録では老Kが錨人で、凛が受錨者。",
-   "body": "椅子の読み取り盤、第十七便。登録された錨人は老K。受錨者は凛。この頁は椅子の登録を写したもの。旧工場の原頁で伏せられた欄はそのまま残す。"
+   "description": "椅子に登録された錨は老K、目を覚ます人は凛。",
+   "body": "椅子の画面には、17番の組、錨は老K、目を覚ます人は凛とある。このページは画面を書き写したもの。旧工場の原簿では、錨の名前はまだ隠されている。"
   },
   "en": {
    "display_name": "Anchor Chair Registration",
-   "description": "The chair lists Old K as the anchor and Rin as the recipient.",
-   "body": "Chair reader, Batch Seventeen. Registered anchor: Old K. Recipient: Rin. This page copies the chair's registration. The field blocked out in the factory ledger stays covered."
+   "description": "The chair is registered to Old K as the anchor. The person he brings back is Rin.",
+   "body": "The chair's screen says Batch 17. The anchor is Old K, and the person he brings back is Rin. This page was copied from the screen. In the old factory's ledger, the anchor's name is still covered up."
   }
  },
  "ch5_gray_wage_receipt": {
   "ja": {
-   "display_name": "灰道・初回賃金の領収書",
-   "description": "必安の引継ぎ票。初回分は凛が支払い済み。",
-   "body": "凛が今回の引き継ぎに800クレジットを支払った。領収書の対象は質屋の地下室から電話ボックスまでの灰道。ほかの区間には別の引き継ぎ記録がある。"
+   "display_name": "灰の道・一回目の賃金の受領証",
+   "description": "必安が残した引き継ぎ票。一回目の分は凛が払った。",
+   "body": "凛が今回の800クレジットを払った。この受領証で、質屋の地下室から電話ボックスまでの道を通れる。その先は別料金。"
   },
   "en": {
-   "display_name": "First Service Passage Wage Receipt",
-   "description": "Bian's handover slip confirms Rin covered the first shift.",
-   "body": "Rin paid 800 credits for this handover. This receipt covers the service passage from the pawnshop basement to the phone booth. The remaining sections have their own handover records."
+   "display_name": "Gray Road Receipt, First Shift",
+   "description": "A handover slip Bian left behind. Rin paid for the first shift.",
+   "body": "Rin paid 800 credits for this shift. This receipt covers the passage from the pawnshop basement to the phone booth. The sections after that are charged separately."
   }
  },
  "ch5_pear_shift_dates": {
   "en": {
-   "display_name": "Pear's Shift Dates",
-   "description": "The hall stamps on the coaster all show the same day of the month.",
-   "body": "For months, the stamps show the same date. Someone in a gray coat brought cash and tucked receipts under a cup. Pear kept the shift dates. The original ledger has no payer name."
+   "display_name": "Shift Dates Pear Copied Down",
+   "description": "The stamps on the back of the coasters are from the same day every month.",
+   "body": "Pear copied down the stamps from the back of the coasters. They fall on the same day, month after month. The man in the gray coat always brings cash and puts the receipt under his glass. Pear only has the dates. The ledger still doesn't say who paid."
   },
   "ja": {
-   "display_name": "梨が控えた交代日",
-   "description": "コースターの裏にある店の印は、毎月同じ日に押されている。",
-   "body": "梨がコースターの裏にある店の印を書き写した。数か月にわたり、押された日は毎月同じ。灰色のコートの人は現金を持ち込み、受取票をカップの下に置いた。梨が控えたのは交代日だけ。原簿の支払人欄は空白のままだ。"
+   "display_name": "梨が書き写した引き継ぎの日付",
+   "description": "コースターの裏の店の判子は、毎月同じ日に押されている。",
+   "body": "梨が、コースターの裏にある店の判子を書き写してくれた。何か月も続けて、同じ日に押されている。灰色のコートの人は毎回現金を持ってきて、受領証をコップの下に置く。梨が知っているのは日付だけ。原簿の払った人の欄は、まだ空いている。"
   }
  },
  "doc_cargo_manifest": {
   "ja": {
-   "display_name": "貨物の積荷目録",
-   "description": "貨物駅の出荷票。一欄が黒く塗りつぶされている。",
-   "body": "NEST-07は低温コンテナで、受取先は軌道病院第三研究所。開封厳禁、中身は「生体適合データ」。受領者の欄にはKの一文字だけ。"
+   "display_name": "貨物の一覧",
+   "description": "貨物駅の出荷票。一か所が黒く塗りつぶされている。",
+   "body": "NEST-07は低温コンテナ。届け先は軌道病院の第三研究所。「開封厳禁」とあり、中身は「生体適合データ」。受け取った人の欄には、Kとだけ書いてある。"
   },
   "en": {
-   "display_name": "Cargo Manifest",
-   "description": "A freight station shipping slip with one column blacked out.",
-   "body": "NEST-07: a cold container for the Orbital Hospital's Third Institute. Never open. Contents: \"biocompatible data\". The signature line reads only: K."
+   "display_name": "Cargo List",
+   "description": "A shipping list from the freight station. One column has been blacked out.",
+   "body": "NEST-07 is a refrigerated container bound for the Third Institute at Orbital Hospital. It says \"Do not open\" and lists the contents as \"biocompatible data.\" The only signature is the letter K."
   }
  },
  "doc_collection_notice": {
   "ja": {
-   "display_name": "取り立て通知",
-   "description": "シャッターに貼られた三度目の通知。",
-   "body": "これは三度目の取り立て通知です。港区14番店舗は63日延滞、未払いは41,000クレジット。今月中に取り立て屋が伺います。抵抗すると手数料が増えます。"
+   "display_name": "督促状",
+   "description": "シャッターに貼られた三回目の督促状。",
+   "body": "これは三回目のお知らせです。港区14番の店舗は、支払いが63日遅れています。未払いは41,000クレジットです。今月中に取り立て屋が伺います。抵抗された場合は手数料を加算します。"
   },
   "en": {
    "display_name": "Collection Notice",
-   "description": "The third notice, taped to a shutter.",
-   "body": "Third collection notice. Harbour shopfront No. 14 is 63 days overdue: 41,000 credits owed. Collectors will call this month. Resistance adds fees."
+   "description": "The third notice, taped to the shutter.",
+   "body": "This is your third notice. Harbor district shop No. 14 is 63 days overdue and owes 41,000 credits. A collector will visit this month. Additional fees will be charged if you resist."
   }
  },
  "doc_crayon_drawing": {
   "ja": {
-   "display_name": "航のクレヨン画",
-   "description": "麺屋台の卓の端に貼られ、油煙で黄ばんでいる。",
-   "body": "赤い傘をさした二人、背の高い人と小さい人。窓の向こうの人はいちばん薄い黄色で描かれ、ほとんど見えない。右下に「おねえちゃんとぼく」と曲がった字。"
+   "display_name": "航がクレヨンで描いた絵",
+   "description": "麺の屋台の机に貼ってある。油の煙で黄色くなっている。",
+   "body": "背の高い人と小さい人が、二人で赤い傘に入っている。窓の向こうの人は一番薄い黄色で描いてあり、よく見ないと気づかない。右下に曲がった字で「おねえちゃんとぼく」とある。"
   },
   "en": {
    "display_name": "Wataru's Crayon Drawing",
-   "description": "Taped to the noodle stall's table, yellowed by cooking smoke.",
-   "body": "Two people under a red umbrella, one tall, one small. Someone behind a window is drawn in the palest yellow, nearly invisible. Bottom right, in wobbly letters: \"Sis and me\"."
+   "description": "It's taped up beside a table at the noodle stall. The cooking smoke has turned it yellow.",
+   "body": "Two people share a red umbrella, one tall and one small. The person behind the window is drawn in the lightest yellow, so it's easy to miss. In the bottom right corner, in crooked letters, it says, \"My sister and me.\""
   }
  },
  "doc_dike_log": {
   "ja": {
-   "display_name": "水門整備日誌：堤",
-   "description": "水門管理人の日誌。最後のページが破り取られている。",
-   "body": "3月9日、水位プラス0.4。3月10日、プラス0.6。C水門のペダルは誰も試そうとしない。3月11日、試した。水は思ったより早く上がった。（その先のページは破られている。）"
+   "display_name": "水門の整備日誌：堤",
+   "description": "水門の管理人が残した日誌。最後のページは破り取られている。",
+   "body": "三月九日、水位プラス0.4。三月十日、プラス0.6。水門Cのペダルは、誰も怖くて試せない。三月十一日、試してみた。思ったより早く水が上がった。(その後のページは破り取られている。)"
   },
   "en": {
-   "display_name": "Floodgate Log: Dike",
-   "description": "The gatekeeper's log. The last page is torn out.",
-   "body": "9 March: water up 0.4. 10 March: up 0.6. No one dares try Gate C's pedal. 11 March: I tried it. The water rose faster than I thought. (The pages after this are torn out.)"
+   "display_name": "Floodgate Maintenance Log: Dike",
+   "description": "A log left by the floodgate keeper. The last page has been torn out.",
+   "body": "March 9, water level up 0.4. March 10, up 0.6. Nobody dares to try the pedal at Gate C. March 11, I tried it. The water rose faster than I expected. (The pages after this have been torn out.)"
   }
  },
  "doc_echo_flyer": {
   "ja": {
-   "display_name": "エコー派のビラ",
-   "description": "港区広場で誰かが配っているビラ。",
-   "body": "エコー派は言う。復元して目を覚ますのはただのこだまで、元の人はもういない、と。日曜の夕方、港の広場で講話。聴講無料。裏に鉛筆で「父さんの言うことは違う」。"
+   "display_name": "残響派のビラ",
+   "description": "港の広場で配られているビラ。",
+   "body": "残響派は、復元されて目を覚ますのはただの残響で、元の人はもういない、と言っている。日曜の夕方、港の広場で説教がある。誰でも無料で聞ける。裏に鉛筆で「お父さんが言ってたのと違う」とある。"
   },
   "en": {
-   "display_name": "Echo Sect Flyer",
-   "description": "A flyer someone is handing out in the harbour plaza.",
-   "body": "The Echo Sect says whoever wakes up after a restoration is only an echo, and the real person is long gone. Sermon at the harbour plaza, Sunday evening. Free to attend. On the back, in pencil: \"Dad says it's not like that.\""
+   "display_name": "Echoes Flyer",
+   "description": "A flyer someone is handing out in Harbor Plaza.",
+   "body": "The Echoes say that whoever wakes up after a restoration is only an echo, and the real person is long gone. They preach at Harbor Plaza on Sunday evenings, and it's free to attend. Someone wrote on the back in pencil, \"That's not what my dad says.\""
   }
  },
  "doc_nest_log": {
   "ja": {
    "display_name": "NEST実験日誌",
-   "description": "壁の裏に隠された日誌。どのページにも番号が振ってある。",
-   "body": "七号の義体適合率が最も高く、基準に指定。十号以降はすべて消耗品と記す。担当技師の署名はK。"
+   "description": "壁の裏に隠してあった日誌。すべてのページに番号がある。",
+   "body": "七号は義体との適合率が最も高く、基準とする。十号以降はすべて消耗品とする。担当技師の署名はK。"
   },
   "en": {
-   "display_name": "NEST Lab Log",
-   "description": "A log hidden behind a wall, every page numbered.",
-   "body": "Subject Seven has the highest implant compatibility; set as baseline. From Ten on, all are marked expendable. Technician's signature: K."
+   "display_name": "NEST Experiment Log",
+   "description": "A log that was hidden behind the wall. Every page is numbered.",
+   "body": "Number Seven has the highest implant compatibility and will be used as the baseline. Number Ten and up are all to be marked as expendable. The technician in charge signed with a K."
   }
  },
  "doc_pawn_stub": {
   "ja": {
    "display_name": "質札の控え",
-   "description": "質屋の帳場の引き出しにあった古い控え。",
-   "body": "この懐中時計は800クレジットで質入れ、流れの期限なし。客は後で取りに来ると言い、もう六年が過ぎた。老Kは毎月これを磨いている。"
+   "description": "質屋のカウンターの引き出しにあった古い控え。",
+   "body": "この懐中時計は八百クレジットで質に入った。請け出しの期限はない。お客は後で取りに来ると言ったが、もう六年になる。老Kは毎月磨いている。"
   },
   "en": {
    "display_name": "Pawn Ticket Stub",
-   "description": "An old stub from the pawnshop's counter drawer.",
-   "body": "This pocket watch was pawned for 800 credits, with no deadline. The owner said they'd be back for it. That was six years ago. Old K polishes it every month."
+   "description": "An old stub from the drawer in the pawnshop counter.",
+   "body": "This pocket watch was pawned for 800 credits, with no deadline to redeem it. The customer said they'd be back for it later. That was six years ago. Old K polishes it every month."
   }
  },
  "doc_power_log": {
   "ja": {
-   "display_name": "電力室の当直記録",
-   "description": "当直員が残した手書きの記録。",
-   "body": "今夜も中継駅が過負荷。上は地区全体の電気をつなげと言う、試験だそうだ。試験のたびに三階で誰かが泣く。私はイヤホンをつけた。"
+   "display_name": "電気室の当直記録",
+   "description": "当直の人が手で書いた記録。",
+   "body": "今夜も中継駅の電力が足りない。上の人は、試験だから地区全体の電気をこちらに回せと言う。試験のたびに、三階で誰かが泣く。私はイヤホンをつけた。"
   },
   "en": {
    "display_name": "Power Room Duty Log",
-   "description": "A handwritten note from the duty officer.",
-   "body": "The transfer station is overloaded again tonight. Upstairs wants the whole district's power routed to it, \"for a test\". Every test, someone cries on the third floor. I put my headphones on."
+   "description": "A handwritten log from the operator on duty.",
+   "body": "The transfer station is overloaded again tonight. The people upstairs told us to send it the whole district's power. They say it's for a test. Every time they run a test, somebody cries on the third floor. I put my headphones on."
   }
  },
  "doc_rain_news": {
   "ja": {
-   "display_name": "港区日報：降水量が過去最高",
-   "description": "新聞ラックの古新聞。一面は雨のこと。",
-   "body": "今月の降水量は過去最高、気象台は通常の変動だとしている。社説によれば、今年は水位も金利も下がっていない。二面には復元館の周年祭、今夜は初回の復元が半額とある。"
+   "display_name": "港区日報：雨量、過去最高",
+   "description": "新聞置き場の古い新聞。一面は雨の記事。",
+   "body": "今月の雨量は過去最高。気象台によると、通常の範囲内だという。社説は、今年は水位も金利も下がっていないと書いている。二面は復元館の記念日の広告で、今夜は初回の復元が半額だという。"
   },
   "en": {
-   "display_name": "Harbour Daily: Record Rainfall",
-   "description": "An old paper from the rack. The front page is about rain.",
-   "body": "Record rainfall this month; the weather station calls it normal variation. The editorial notes neither the water level nor interest rates came down this year. Page two: the restoration hall's anniversary, first restorations half price tonight."
+   "display_name": "Harbor Daily: Record Rainfall",
+   "description": "An old newspaper from the rack. The front page is about the rain.",
+   "body": "Rainfall hit a record this month. The Weather Station says this is normal variation. The editorial says neither the water level nor interest rates have come down this year. On page two, the Restoration Hall announces its anniversary: first restorations are half price tonight."
   }
  },
  "doc_resident_notice": {
   "ja": {
-   "display_name": "中層区住民へのお知らせ",
-   "description": "どの家の戸口にも貼られた告知。",
-   "body": "住環境を守るため、夜9時以降の外出はお控えください。当区の住民はグループの医療優待を受けられます。定期的に中継駅で健康診断を受けてください。子どもを優先します。"
+   "display_name": "中層の住民へのお知らせ",
+   "description": "すべての家の前に貼られたお知らせ。",
+   "body": "住みよい環境を守るため、夜九時以降は外出しないでください。この区の住民は、グループの医療割引を受けられます。定期的に中継駅で健康診断を受けてください。お子様を優先します。"
   },
   "en": {
-   "display_name": "Mezzanine Residents' Notice",
-   "description": "A notice taped to every door.",
-   "body": "To keep the area pleasant, please stay in after 9 pm. Residents receive group medical benefits; visit the transfer station for regular check-ups. Children first."
+   "display_name": "Notice to Mezzanine Residents",
+   "description": "A notice posted at every door.",
+   "body": "To keep this a pleasant place to live, please stay indoors after 9 p.m. Residents of this area receive group medical benefits. Please go to the transfer station for regular checkups. Children will be seen first."
   }
  },
  "doc_shaft_memo": {
   "ja": {
-   "display_name": "昇降路の保守メモ",
-   "description": "昇降路の入口にあった保守の通知。日付は十年前。",
-   "body": "昇降路は本日をもって使用停止、整備員は月末までに撤収。理由：下層の港区に貨物輸送はもう必要ない。署名欄は破り取られている。"
+   "display_name": "昇降路の整備メモ",
+   "description": "昇降路の入口にあった整備のお知らせ。日付は十年前。",
+   "body": "昇降路は本日から使用を停止する。整備員は月末までに引き上げること。理由：下層港区に貨物輸送はもう必要ない。署名のところは破り取られている。"
   },
   "en": {
-   "display_name": "Lift Shaft Maintenance Memo",
-   "description": "A maintenance notice at the shaft mouth, dated ten years ago.",
-   "body": "The lift shaft closes today; maintenance crews leave by month's end. Reason: the lower harbour no longer needs freight. The signature has been torn off."
+   "display_name": "Elevator Shaft Maintenance Memo",
+   "description": "A maintenance notice from the shaft entrance, dated ten years ago.",
+   "body": "The elevator shaft is closed as of today. Maintenance crews are to leave by the end of the month. Reason: The Lower Harbor no longer needs freight service. The signature has been torn off."
   }
  },
  "doc_shift_note": {
   "ja": {
    "display_name": "夜勤の引き継ぎメモ",
-   "description": "作業員が次の勤務に宛てたメモ。筆圧が強い。",
-   "body": "引き継ぎ前に三周見回り、鉄扉を閉めて、クレーンの電源を切る。またNEST-07のコンテナを取りに来た。今月三人目、前の二人は出てこない。主任は聞くなと言う。炊飯器に飯がある、食べて。"
+   "description": "作業員が次の当番に書いたメモ。力を入れて書いてある。",
+   "body": "交代の前に三周見回って、鉄の扉に鍵をかけ、クレーンの電源も切ること。今日もNEST-07のコンテナを取りに来た人がいた。今月三人目だ。前の二人は、中に入ったまま出てこない。上司には何も聞くなと言われている。炊飯器にごはんが一杯残っている。腹が減ったら食べてくれ。"
   },
   "en": {
-   "display_name": "Night Shift Handover Note",
-   "description": "A worker's note to the next shift, pressed hard into the paper.",
-   "body": "Three rounds before handover, lock the iron door, kill the crane power. Someone came for a NEST-07 container again, third this month; the first two never came out. The boss says don't ask. Rice in the cooker for whoever's hungry."
+   "display_name": "Night Shift Note",
+   "description": "A note from a worker to the next shift. They pressed hard when they wrote it.",
+   "body": "Before you hand over, make three rounds, lock the iron gate, and turn off the power to the crane. Someone came for a NEST-07 container again today. That's the third one this month. The first two went in and never came out. The boss told us not to ask. There's a bowl of rice left in the cooker. If you're hungry, help yourself."
   }
  },
  "doc_sky_flyer": {
   "ja": {
    "display_name": "天穹の宣伝ビラ",
-   "description": "下層の港区のあちこちで配られているビラ。",
-   "body": "空をすべての人に。軌道病院の新しい療法、定員わずか、費用は窓口へ。裏にボールペンで「窓口は現金を受け取らない、チップだけ」。"
+   "description": "下層港区のあちこちで配られているビラ。",
+   "body": "空をすべての人に。軌道病院の新しい治療、定員わずか。費用は窓口まで。裏にボールペンで「窓口は現金お断り、チップだけ」とある。"
   },
   "en": {
    "display_name": "Skydome Flyer",
-   "description": "A flyer handed out all over the lower harbour.",
-   "body": "The sky for everyone. A new Orbital Hospital treatment, limited places; ask at the counter for fees. On the back, in ballpoint: \"The counter won't take cash. Chips only.\""
+   "description": "A flyer people are handing out all over the Lower Harbor.",
+   "body": "The sky belongs to everyone. New treatment at Orbital Hospital. Limited places available. Ask at the desk about fees. Someone wrote on the back in ballpoint: \"The desk won't take cash. Only chips.\""
   }
  },
  "doc_transfer_sheet": {
   "ja": {
    "display_name": "12番ベッドの引き継ぎ票",
-   "description": "看護師がこっそり渡してきた。署名欄はまだ空いている。",
-   "body": "12番ベッドの被験者は航、21:00に上層へ移送。家族の七号はまだ来ておらず、ベッドは引き続き確保。リストバンドは37度を維持し、1時間ごとに遠隔確認。七号が戻ったら、あまり待たせないで。"
+   "description": "看護師から渡された。署名欄はまだ空いている。",
+   "body": "12番ベッドの被験者は航。21:00に上層へ移す。家族の七号はまだ来ていない。ベッドはそのまま空けておく。リストバンドは37度を保ち、一時間ごとに遠隔で確認する。七号が戻ったら、長く待たせないであげて。"
   },
   "en": {
-   "display_name": "Bed 12 Transfer Sheet",
-   "description": "The nurse slipped it to you. The signature line is still blank.",
-   "body": "Bed 12: subject Wataru, moved upstairs at 21:00. Family member Seven hasn't come; the bed stays held. Wristband kept at 37°C, checked remotely every hour. If Seven comes back, don't make her wait long."
+   "display_name": "Bed 12 Handover Sheet",
+   "description": "The nurse slipped this to you. The signature line is still blank.",
+   "body": "The subject in Bed 12 is Wataru. He will be moved to the upper level at 21:00. His family, Number Seven, isn't here yet, so the bed will be kept. The wristband stays at 37°C and is checked remotely every hour. If Seven comes back, don't make her wait too long."
   }
  },
  "maintenance_pass": {
   "ja": {
    "display_name": "整備員の通行証",
-   "description": "老Kが若いころ使っていた通行証。磁気帯がすり減って白い。置いてあった引き出しの横で、おかゆが冷めている。"
+   "description": "老Kが若い頃に使っていた通行証。磁気テープがすり減って白くなっている。入っていた引き出しの横で、お粥が冷めている。"
   },
   "en": {
    "display_name": "Maintenance Pass",
-   "description": "Old K's pass from his younger days, its magnetic strip worn white. Beside the drawer it sat in, a bowl of porridge has gone cold."
+   "description": "The pass Old K used when he was young. The magnetic strip is worn white. There's a bowl of porridge next to the drawer it was in. It's gone cold."
   }
  },
  "nest07_shard": {
   "ja": {
-   "display_name": "NEST-07データ断片",
-   "description": "航の神経スキャンが記録されている。移行の進み具合は62％。"
+   "display_name": "NEST-07のデータの破片",
+   "description": "中身は航の神経スキャン。移行は62%まで進んでいる。"
   },
   "en": {
    "display_name": "NEST-07 Data Shard",
-   "description": "It holds Wataru's neural scan. Transfer progress: 62%."
+   "description": "It has Wataru's neural scan on it. The transfer is at 62%."
   }
  },
  "nest_egg_chip": {
   "ja": {
-   "display_name": "巢蛋の預金チップ",
-   "description": "四年分の夜勤で貯めた43,000クレジット。裏に老Kが鉛筆で「最後の一回は48,000、合わせてちょうど91,000」。"
+   "display_name": "巣卵の貯金チップ",
+   "description": "四年間の夜勤で貯めた43,000クレジットが入っている。裏に老Kの鉛筆の字で「最後の一回が48,000。合わせてちょうど91,000」とある。"
   },
   "en": {
    "display_name": "Nest Egg Savings Chip",
-   "description": "43,000 credits from four years of night shifts. On the back, Old K's pencil: \"Last one's 48,000. That makes 91,000.\""
+   "description": "It holds 43,000 credits, saved over four years of night shifts. On the back, Old K wrote in pencil, \"The last job pays 48,000. That makes 91,000 exactly.\""
   }
  },
  "nest_roster": {
   "ja": {
    "display_name": "NEST名簿の切れ端",
-   "description": "端末から切り出した名簿。七号の署名欄の字は子どもが書いたよう。05の行に丸がつき「実行中」とある。下に、補完してアップロードすれば91,000クレジットとある。"
+   "description": "端末から写し取った名簿。七号の署名は、子どもが書いたような字だ。05の行に丸がついていて、「実行中」とある。下には、アップロードが終わると91,000クレジットもらえると書いてある。"
   },
   "en": {
-   "display_name": "NEST Roster Fragment",
-   "description": "A list cut from a terminal. Seven's signature looks like a child's. Line 05 is circled: \"in progress\". Below: 91,000 credits once completed and uploaded."
+   "display_name": "Part of the NEST Roster",
+   "description": "A roster copied from a terminal. Number Seven's signature looks like a child wrote it. Line 05 is circled and marked \"In progress.\" At the bottom it says you get 91,000 credits when the upload is finished."
   }
  },
  "old_k_order": {
   "ja": {
    "display_name": "老Kの依頼票",
-   "description": "最後の一件：天穹の貨物駅でデータ断片を一つ受け取る、コードNEST-07。紙の角がふやけている。右下の印は青で、天穹の公文書と同じ。"
+   "description": "最後の依頼：天穹の貨物駅で、データの破片を一つ受け取る。番号はNEST-07。紙の角が濡れてふやけている。右下の青い判子は、天穹の書類と同じものだ。"
   },
   "en": {
    "display_name": "Old K's Job Slip",
-   "description": "The last job: collect one data shard at the Skydome freight station, code NEST-07. The corner is soaked soft. The stamp is the same cyan as Skydome's official papers."
+   "description": "The last job: Pick up a data shard at the Skydome freight station. Code name NEST-07. The corner of the paper is soft from the wet. The stamp at the bottom right is blue-green, like the ones on Skydome's documents."
   }
  },
  "rec_old_k_voicemail": {
   "ja": {
    "display_name": "老Kの留守電",
-   "description": "出かける前に老Kが残した音声。",
-   "body": "坊主、これを聞く頃、俺はまた心配してる。物を受け取ったら帰ってこい、無茶はするな。おかゆは机の上だ。航が昨夜ひどく咳き込んでたから、先に見てやれ。ガスがまた高くなった、コンロは消せよ。"
+   "description": "出かける前に、老Kが残した伝言。",
+   "body": "おい、お前がこれを聞く頃には、わしはまた心配しとるだろうな。物を受け取ったらすぐ帰ってこい、無茶はするなよ。お粥は作って机に置いてある。航がゆうべひどく咳き込んでたから、帰ったら先に見てやれ。ガスがまた値上がりしたんだ、火はちゃんと消せよ。"
   },
   "en": {
    "display_name": "Old K's Voicemail",
    "description": "A message Old K left before you went out.",
-   "body": "Kid, if you're hearing this, I'm probably worrying again. Get the thing and come home; don't push it. Porridge is on the table. Wataru coughed badly last night, so check on him first. Gas went up again, so don't leave the stove on."
+   "body": "Kid, by the time you hear this, I'm probably worrying again. Come straight home when you've got the thing, and don't push yourself. I made porridge. It's on the table. Wataru was coughing badly last night, so go see him first when you get back. Gas went up again, so remember to turn off the stove."
   }
  },
  "rec_wataru_1": {
   "ja": {
-   "display_name": "航の音声メッセージ・一",
-   "description": "航が病室で録った音声。",
-   "body": "ねえちゃん、看護師さんが明日は窓の外を見られるって。空ってほんとうに青いの？またあの大きな部屋の夢を見た、ずっと誰かが泣いてる。そばにいてあげたいんだ、怒らないでね。"
+   "display_name": "航の伝言(一)",
+   "description": "航が病室で録った伝言。",
+   "body": "おねえちゃん、看護師さんがね、明日は窓の外を見てもいいって。空って、本当にそんなに青いの？　またあの大きな部屋の夢を見たよ。誰かがずっと泣いてるんだ。そばにいてあげたいな。怒らないでね。"
   },
   "en": {
    "display_name": "Wataru's Message, Part One",
-   "description": "A message Wataru recorded on the ward.",
-   "body": "Sis, the nurse says I can look out the window tomorrow. Is the sky really that blue? I had the dream about the big room again, someone kept crying. I want to stay with her. Don't be mad."
+   "description": "A message Wataru recorded in his hospital room.",
+   "body": "Sis, the nurse says I can look out the window tomorrow. Is the sky really that blue? I had the dream about that big room again. Somebody was crying the whole time. I want to go keep her company. Don't be mad, okay?"
   }
  },
  "rec_wataru_2": {
   "ja": {
-   "display_name": "航の音声メッセージ・二",
-   "description": "航の二つ目の録音。音質がとても悪い。",
-   "body": "（録音の奥に、かすかな泣き声）ねえちゃん、今日ね、新しい部屋に連れていくって。あっちのほうが遠くまで見えるんだって。泣いてる人もあっちにいる。ちょっと怖いけど、いい子にしてる。心配しないで。"
+   "display_name": "航の伝言(二)",
+   "description": "航の二つ目の録音。音がとても悪い。",
+   "body": "(録音の奥に、小さな泣き声が聞こえる。)おねえちゃん、今日は新しい部屋に連れていってくれるんだって。そこだと、もっと遠くまで見えるんだよ。ずっと泣いてた人もそこにいるんだ。ちょっと怖いけど、いい子にしてるから、心配しないでね。"
   },
   "en": {
    "display_name": "Wataru's Message, Part Two",
-   "description": "Wataru's second recording. The sound is very poor.",
-   "body": "(Faint crying under the recording.) Sis, today they said they'll take me to a new room. You can see further from there. The crying person is there too. I'm a little scared, but I'll be good. Don't worry."
+   "description": "Wataru's second recording. The sound quality is bad.",
+   "body": "(There's faint crying in the background.) Sis, they said they're taking me to a new room today. You can see farther from there. The person who's always crying is there, too. I'm a little scared, but I'll be good. Don't worry about me."
   }
  },
  "wataru_photo": {
   "ja": {
    "display_name": "航の写真",
-   "description": "角が白くすり切れている。航が空を指さし、思いきり笑っている。空は青すぎて、端に細い継ぎ目が一本。裏に「第七区の景観」。"
+   "description": "角がすり切れて白くなっている。航が空を指さして、思い切り笑っている。空は青すぎて、端に細い継ぎ目が見える。裏に「第七区の景色」とある。"
   },
   "en": {
    "display_name": "Wataru's Photo",
-   "description": "Worn white at the corners. Wataru points at the sky, grinning hard. The sky is too blue, with a thin seam at the edge. On the back: \"District Seven view\"."
+   "description": "The corners are worn white. Wataru is pointing at the sky with a huge smile. The sky is too blue, and there's a very thin seam along the edge. On the back it says, \"View of District Seven.\""
   }
  },
  "wataru_wristband": {
   "ja": {
-   "display_name": "航の医療リストバンド",
-   "description": "番号12が印刷されたプラスチックのバンド。外したばかりのように温かい。内側に小さな接点があるが、電池はない。"
+   "display_name": "航の医療用リストバンド",
+   "description": "プラスチックのリストバンド。12と印刷されている。外したばかりのように、まだ温かい。内側に小さな接点があるが、電池は入っていない。"
   },
   "en": {
-   "display_name": "Wataru's Medical Wristband",
-   "description": "A plastic band printed with the number 12. It's warm, as if just taken off. A tiny contact inside, no battery."
+   "display_name": "Wataru's Hospital Wristband",
+   "description": "A plastic wristband with the number 12 printed on it. It feels warm, as if someone just took it off. There's a tiny contact on the inside, but no battery."
   }
  },
- "doc_ward_handover": {"ja": {"display_name": "病室の引き継ぎメモ", "description": "備品の上段の棚に挟まっていた、看護師から次の当番へのメモ。", "body": "棠のベッド：日曜の面会の人が来ても、先に名前を呼ばないこと。机を叩く音に棠が口ずさんだら、少し長く一緒に。手を布団にしまったら、扉のそばで待ってもらうこと。"}, "en": {"display_name": "Ward Handover Note", "description": "Tucked on the top supply shelf; a nurse's note for the next shift.", "body": "Linden's bed: when the Sunday visitor comes, don't say Linden's name first. If Linden hums along when the visitor taps the bedside table, let them stay a while. If she tucks her hands under the blanket, have the visitor wait by the door."}},
- "doc_cooling_card": {"ja": {"display_name": "空調室外機の点検カード", "description": "屋上の空調室外機の裏に掛かっていて、雨でふやけている。", "body": "最後の点検は工場が止まる前の日。点検者の署名欄にはイニシャルがひとつだけ。カードの裏にボールペンでこう書いてある。「仕事が終わったら、ここから港区の灯りが見える。三つ目を数えたら、それがうちだ」"}, "en": {"display_name": "Rooftop A/C Service Card", "description": "Hung on the back of the rooftop air-conditioning unit, soft from the rain.", "body": "Last service: the day before the factory shut down. The technician signed with initials only. On the back, in ballpoint: \"After my shift you can see the harbour lights from here. Count to the third one; that's my place.\""}},
- "ch6_song_request": {"ja": {"display_name": "リクエスト票", "description": "リクエスト帳に挟まっていた一枚。曲名は『傘貸しうた』。", "body": "守衛室からのリクエストで、曲は『傘貸しうた』。金曜の夜九時に流してほしいと書いてある。メッセージ欄は書いてから塗りつぶされていて、「母」の一字だけ読める。"}, "en": {"display_name": "Song Request Slip", "description": "A slip tucked into the request book. The song is \"The Umbrella Song.\"", "body": "The Security Office asked for \"The Umbrella Song,\" to be played Friday at nine. The message was written and then scribbled out. Only the word \"Mom\" can be made out."}},
- "ch6_bed_transfer_receipt": {"ja": {"display_name": "ベッド移動の領収書", "description": "灯の母親を灰道の療養所に移したときの領収書。", "body": "凛は600クレジットを払い、灯の母親の芸を灰道の療養所に移した。ベッドは今夜から使う。"}, "en": {"display_name": "Transfer Receipt", "description": "A receipt for moving Wick's mother to the care home on the service passage.", "body": "Rin paid 600 credits to move Wick's mother, Yun, to the care home on the service passage. The bed is hers from tonight."}},
+ "doc_ward_handover": {
+  "ja": {
+   "display_name": "病室の引き継ぎメモ",
+   "description": "備品の棚の一番上に挟んであった。看護師が次の当番に書いたメモ。",
+   "body": "棠さんのベッドには、日曜に一人、面会の方が来ます。いらしても、先に棠さんの名前を呼ばないでください。その方がベッドの横の机を何回か叩きます。棠さんが一緒に鼻歌を歌ったら、二人をもう少し座らせてあげてください。棠さんが手を布団に入れたら、扉のところで待ってもらってください。"
+  },
+  "en": {
+   "display_name": "Ward Handover Note",
+   "description": "It was tucked on top of the supply shelf. A nurse wrote it for the next shift.",
+   "body": "Linden has a visitor on Sundays. When she comes, don't say Linden's name first. She'll tap on the bedside table a few times. If Linden hums along, let them sit together a little longer. If Linden puts her hands under the blanket, ask the visitor to wait by the door."
+  }
+ },
+ "doc_cooling_card": {
+  "ja": {
+   "display_name": "エアコン室外機の点検カード",
+   "description": "屋上の室外機の裏に掛けてあった。雨でふやけている。",
+   "body": "最後の点検は、工場が止まる前の日。署名はイニシャルだけ。裏にボールペンでこう書いてある。「仕事が終わると、ここから港区の明かりが見える。三つ目の明かりがうちだ」"
+  },
+  "en": {
+   "display_name": "AC Unit Service Card",
+   "description": "It was hanging behind the AC unit on the roof. The rain has turned it soft.",
+   "body": "The last service was the day before the factory shut down. The technician only signed with initials. Someone wrote on the back in ballpoint: \"After work you can see the lights of the harbor district from here. The third one is my house.\""
+  }
+ },
+ "ch6_song_request": {
+  "ja": {
+   "display_name": "リクエスト票",
+   "description": "リクエスト帳に挟まっていた紙。曲名は『傘貸しうた』。",
+   "body": "リクエストした人の欄には「守衛室」とある。曲は『傘貸しうた』で、金曜の夜九時に流してほしいそうだ。ひとことの欄は、書いてから塗りつぶしてある。「母さん」とだけ読める。"
+  },
+  "en": {
+   "display_name": "Song Request Slip",
+   "description": "A slip that was tucked into the request book. The song is \"The Umbrella Song.\"",
+   "body": "The request is from \"Security Office.\" They want the station to play \"The Umbrella Song\" on Friday at 9 p.m. Something was written in the message box and then scribbled out. The only word you can make out is \"Mom.\""
+  }
+ },
+ "ch6_bed_transfer_receipt": {
+  "ja": {
+   "display_name": "ベッドを移した受領証",
+   "description": "灯のお母さんを灰の道の療養所に移したときの受領証。",
+   "body": "凛が600クレジットを払い、灯のお母さんの芸(ユン)さんを灰の道の療養所に移した。ベッドは今夜から使える。"
+  },
+  "en": {
+   "display_name": "Bed Transfer Receipt",
+   "description": "The receipt for moving Wick's mother to the Gray Road care home.",
+   "body": "Rin paid 600 credits to move Wick's mother, Yun, to the Gray Road care home. The bed is ready tonight."
+  }
+ },
  "ch1_dock_hook": {
   "ja": {
-   "display_name": "手鉤",
-   "description": "港の作業員が箱を引っかけて運ぶ鉄の鉤。木の柄はすり減ってつやがあり、黄緑の反射テープが巻いてある。"
+   "display_name": "荷運びの手鉤",
+   "description": "埠頭の作業員が箱を運ぶときに使う鉄の鉤。木の柄は使い込まれてつやがあり、黄緑の反射テープが巻いてある。"
   },
   "en": {
    "display_name": "Cargo Hook",
-   "description": "An iron hook dockhands use to haul crates. The wooden grip is worn smooth and wrapped in yellow-green reflective tape."
+   "description": "An iron hook dockworkers use to move crates. The wooden handle is worn shiny and wrapped in yellow-green reflective tape."
   }
  },
  "ch3_blue_slippers": {
   "ja": {
-   "display_name": "青と白のサンダル",
-   "description": "履き古した青と白のサンダル。かかとはすっかり平らで、左足に使いかけの絆創膏の箱が入っている。"
+   "display_name": "青と白のスリッパ",
+   "description": "履き古した青と白のスリッパ。かかとがすり減って平らになっている。左のほうに絆創膏が半箱入っている。"
   },
   "en": {
    "display_name": "Blue-and-White Slippers",
-   "description": "An old pair of blue-and-white slippers, worn flat at the heels. There's a half-used box of plasters in the left one."
+   "description": "An old pair of blue-and-white slippers. The heels are worn flat. There's half a box of bandages in the left one."
   }
  },
  "ch4_recount_list": {
   "ja": {
-   "display_name": "三回書き直した点検票",
-   "description": "同じ票を三回書いてある。前の二回は線で消してある。",
-   "body": "一回目は一行抜けていて、全部消してある。二回目は途中まで書いて、これも消してある。三回目はどの行にも印がついている。いちばん下に「線の中のものは全部。誰の物かは聞かなくていい」とある。"
+   "display_name": "三回書き写した点検表",
+   "description": "同じ表を三回書き写してある。初めの二回は線で消してある。",
+   "body": "一回目は一行抜けていて、全部消してある。二回目は途中まで書いて、これも消してある。三回目はどの行にも印がついている。一番下に「線の中の物は全部入れる。誰の物かは聞かなくていい」とある。"
   },
   "en": {
-   "display_name": "Tally Sheet, Copied Three Times",
-   "description": "The same list copied out three times. The first two are crossed out.",
-   "body": "The first copy missed a line and is crossed out whole. The second stops halfway and is crossed out too. On the third, every line is ticked. At the bottom: \"Everything inside the wire counts. No need to ask whose it is.\""
+   "display_name": "Checklist, Copied Three Times",
+   "description": "The same list, copied three times. The first two are crossed out.",
+   "body": "The first copy missed a line, so the whole page is crossed out. The second stops halfway and is crossed out, too. On the third, every line is checked. At the bottom it says, \"Everything inside the line counts. No need to ask whose it is.\""
   }
  },
  "ch4_ward_list": {
   "ja": {
    "display_name": "病棟の預かり品一覧",
-   "description": "病棟が預かった物を書いた紙。上の数行が消されている。"
+   "description": "病棟で預かっている物の一覧。初めの何行かが消されている。"
   },
   "en": {
    "display_name": "Ward Safekeeping List",
-   "description": "The ward's list of things left in its care. The first few rows have been rubbed out."
+   "description": "A list of the things the ward is keeping for people. The first few lines have been erased."
   }
  },
  "ch1_recorder": {
   "ja": {
-   "display_name": "落ちたラジカセ",
-   "description": "アンテナが折れている。テープはまだ回っている。裏に粘着テープが貼ってある。"
+   "display_name": "落ちて壊れたラジカセ",
+   "description": "アンテナが折れているが、テープはまだ回っている。裏にはテープが貼ってある。"
   },
   "en": {
-   "display_name": "Dropped Cassette Player",
-   "description": "The antenna's snapped. The tape is still turning. There's a strip of tape on the back."
+   "display_name": "Broken Cassette Player",
+   "description": "The antenna is broken off, but the tape is still turning. There's a piece of tape stuck on the back."
   }
  }
 }
