@@ -30,7 +30,7 @@ const SPUTTER_REACH := 22.0
 const EMBER_TIME := 0.35
 ## 火碰到人時往身體裡多吃進幾像素，看起來是貼著身體散開。
 const BODY_SINK := 2.0
-const CLING_SECONDS := 0.6
+const CLING_SECONDS := 1.0
 const LIGHT_ENERGY := 1.1
 
 var tank: FuelTank
@@ -122,7 +122,7 @@ func _physics_process(delta: float) -> void:
 	_cling_left = maxf(0.0, _cling_left - delta)
 	var target := _target() as Player
 	if _cling_left > 0.0 and target != null:
-		_fire.cling(target.hurtbox.contact_bounds(), target.velocity, _cling_left / CLING_SECONDS)
+		_fire.cling(target.hurtbox.contact_bounds(), target.velocity, _cling_left / CLING_SECONDS, target.rig())
 
 
 # ---------------------------------------------------------------------------
@@ -159,7 +159,7 @@ func _ignite_tick(delta: float) -> void:
 	# 先是噴口一小截藍火，越燒越旺，中間斷一下才整股噴出來。
 	flame_length = 0.0 if t > 0.86 else lerpf(5.0, data.attack_range * 0.3, t * t)
 	if flame_length > 0.0:
-		_fire.jet(_muzzle(), Vector2(facing, 0.0), flame_length)
+		_short_jet(flame_length)
 	_flame_light.global_position = _muzzle() + Vector2(facing * 10.0, 0)
 	_flame_light.energy = (0.25 + 0.45 * t) * _flicker_scale(delta)
 	if not is_telegraphing():
@@ -207,7 +207,7 @@ func _recover_tick(delta: float) -> void:
 	_flame_light.energy = LIGHT_ENERGY * 0.6 * maxf(0.0, glow) * _flicker_scale(delta)
 	for sputter in SPUTTERS:
 		if fsm.time_in_state >= sputter.x and fsm.time_in_state < sputter.y:
-			_fire.jet(_muzzle(), Vector2(facing, 0.0), SPUTTER_REACH)
+			_short_jet(SPUTTER_REACH)
 	if fsm.time_in_state >= RECOVER_TIME:
 		_cooldown = _scaled_cooldown(data.attack_cooldown)
 		fsm.transition(&"patrol")
@@ -219,6 +219,12 @@ func _stop_flame() -> void:
 		_flame_box.active = false
 	if _flame_light != null:
 		_flame_light.enabled = false
+
+
+## 點火和收火時噴嘴前的一小截，燒不到人；貼著牆也不穿過去。
+func _short_jet(reach: float) -> void:
+	var wall := _clip_to_wall(reach + 12.0)
+	_fire.jet(_muzzle(), Vector2(facing, 0.0), minf(reach, wall), INF, FireFx.Stop.NONE, wall if wall < reach + 12.0 else INF)
 
 
 ## 把這一格的火交給 FireFx：燒到人就在身前散開、包過去，燒到牆就沿牆攤開。會燒到的範圍不變，看到的火也停在同一個地方。
@@ -234,7 +240,7 @@ func _feed_fire(reach: float, wall: float) -> void:
 			stop = maxf(4.0, near * facing + BODY_SINK)
 			kind = FireFx.Stop.BODY
 			_cling_left = CLING_SECONDS
-	_fire.jet(from, Vector2(facing, 0.0), reach, stop, kind)
+	_fire.jet(from, Vector2(facing, 0.0), reach, stop, kind, wall if wall < data.attack_range else INF, data.attack_range)
 
 
 ## 火光的明暗：每隔幾格跳一次，不是平滑的脈動；減少閃光時幾乎不動。

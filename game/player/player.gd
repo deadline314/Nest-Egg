@@ -404,6 +404,11 @@ func is_dead() -> bool:
 	return state == State.DEAD
 
 
+## 身上的骨架（火沿著手腳燒時用）；外觀還沒好是 null。
+func rig() -> CharacterRig:
+	return _visual.rig if is_instance_valid(_visual) else null
+
+
 ## 瞄準的基準點（肩膀高度）。
 func aim_origin() -> Vector2:
 	var fallback := CROUCH_SHOULDER_HEIGHT if is_crouching else SHOULDER_HEIGHT

@@ -12,6 +12,7 @@ func run() -> void:
 	await _test_dual_team_explosion()
 	await _test_volley_shares_one_light()
 	await _test_blast_shape()
+	await _test_rolling_fire()
 	_test_exposure_budget()
 	_test_source_literals()
 	await _test_gunfire()
@@ -813,8 +814,52 @@ func _test_dual_team_explosion() -> void:
 	await end_level(level)
 
 
-## 貼地的爆炸只往上炸開、火球不沉到地板底下；半空中的爆炸四面炸開。
+## 翻滾火團（NE-601）：炸開不沉到地板底下；噴到牆往上下兩側攤開、不穿牆；地上的油火會熄；火團不超過上限，熄完就不再計算。
+func _test_rolling_fire() -> void:
+	FireFx.style = &"puffs"
+	await open_level(10.0)
+	level.player.health.setup(999, 0.0)
+	await physics_frames(2)
+	var feet := level.player.global_position
+	Fx.explosion(feet + Vector2(60, -8), 64.0, 0, Combat.Team.PLAYER, &"test_rolling_fire")
+	Fx.spill_fire(feet + Vector2(60, -8), 64.0)
+	var shared := Fx._fire as FirePuffs
+	check(shared != null and shared.is_burning(), "a warm blast is drawn with the rolling fire")
+	if shared == null:
+		await end_level(level)
+		return
+	var lowest := -INF
+	var most := 0
+	for frame in 90:
+		await physics_frames(1)
+		most = maxi(most, shared._alive)
+		for i in FirePuffs.MAX_PUFFS:
+			if shared._life[i] > 0.0:
+				lowest = maxf(lowest, shared._pos[i].y)
+	check(lowest <= feet.y + 0.5 and most > 8, "the blast and the burning oil stay above the ground (%.1f vs %.1f, %d puffs)" % [lowest, feet.y, most])
+	var fire := FireFx.attach(level) as FirePuffs
+	var from := feet + Vector2(-20, -60)
+	var through := 0.0
+	var up := 0
+	var down := 0
+	for frame in 90:
+		fire.jet(from, Vector2.RIGHT, 40.0, 40.0, FireFx.Stop.WALL, 40.0)
+		await physics_frames(1)
+		for i in FirePuffs.MAX_PUFFS:
+			if fire._life[i] > 0.0 and fire._kind[i] == FirePuffs.Kind.JET:
+				through = maxf(through, fire._pos[i].x - from.x - 40.0)
+				if fire._curl[i] != 0.0:
+					up += int(fire._vel[i].y < -5.0)
+					down += int(fire._vel[i].y > 5.0)
+	check(through <= 0.0 and up > 0 and down > 0, "fire against a wall spreads both ways and never passes it (%.1f past, %d up, %d down)" % [through, up, down])
+	await physics_frames(180)
+	check(not fire.is_burning() and not fire.is_physics_processing() and not shared.is_burning() and not shared.is_physics_processing(), "every fire burns out and stops ticking")
+	await end_level(level)
+
+
+## 貼地的爆炸只往上炸開、火球不沉到地板底下；半空中的爆炸四面炸開。用換回手繪火舌時的火球量。
 func _test_blast_shape() -> void:
+	FireFx.style = &"tongues"
 	await open_level(10.0)
 	level.player.health.setup(999, 0.0)
 	await physics_frames(2)
@@ -851,6 +896,7 @@ func _test_blast_shape() -> void:
 	check(field.alive_count() > 0 and below == 0, "the dust of a jump rests on the ground and grows upward only")
 	await frames(4)
 	await end_level(level)
+	FireFx.style = &""
 
 
 func _blast_lumps(field: SpriteField) -> PackedInt32Array:

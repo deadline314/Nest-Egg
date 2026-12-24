@@ -1,0 +1,4 @@
+{
+ "_說明": "全遊戲的火用哪一種畫法（NE-601）。puffs＝翻滾火團；tongues＝手繪火舌。改這一個字就整套換掉，程式不用動；新的畫法登記在 game/fx/fire/fire_fx.gd 的 STYLES。",
+ "style": "puffs"
+}

@@ -2125,6 +2125,7 @@
   "art/props/watchdog/shutter_flat_right.png": {"sha": "c5db0913a6e71725", "verdict": "none", "read": "whole"},
   "art/props/watchdog/shutter_hanging.png": {"sha": "423a90381cdefcac", "verdict": "none", "read": "whole"},
   "art/vfx/fire/fire_atlas.png": {"sha": "a0cb6edcc5fc75eb", "verdict": "none", "read": "whole"},
+  "art/vfx/fire/fire_puffs.png": {"sha": "3e0f70c184b36a65", "verdict": "none", "read": "whole"},
   "art/vfx/gunfire/gunfire_atlas.png": {"sha": "c7f45d84b469ac2a", "verdict": "none", "read": "whole"},
   "art/weapons/ch2_bill_bundle.png": {"sha": "ef8ceccb2889e93b", "verdict": "lines", "read": "marks"},
   "art/weapons/ch2_escort_baton.png": {"sha": "981f0747ab90f342", "verdict": "none", "read": "whole"},

@@ -20,6 +20,7 @@ var spec: ProjectileSpec
 var is_exploded := false
 
 var _fx: TelegraphFx
+var _fire: FireFx
 var _flash := 0.0
 var _time := randf() * TAU
 var _facing := 1
@@ -95,6 +96,7 @@ func _explode() -> void:
 		return
 	Fx.explosion(center, spec.explosion_radius, spec.explosion_damage, Combat.Team.PLAYER, spec.source_id, Palette.WARNING)
 	Fx.explosion(center, spec.explosion_radius, spec.damage, Combat.Team.ENEMY, spec.source_id, Palette.WARNING)
+	Fx.spill_fire(center, spec.explosion_radius)
 
 
 func _draw() -> void:
@@ -116,4 +118,6 @@ func _physics_process(_delta: float) -> void:
 	_fx.charge(to_global(Vector2(_drawn_x - _drawn_facing, -5.0)), pulse * 0.6, Palette.DANGER if hurt else Palette.WARNING, 4.0)
 	if hurt:
 		var leak := Vector2(_drawn_x - _drawn_facing * 3.0, 3.0 + sin(_time * 20.0))
-		_fx.flame(to_global(leak), to_global(leak + Vector2(-_drawn_facing * 11.0, -5.0)), 0.7, 4.0)
+		if _fire == null:
+			_fire = FireFx.attach(self)
+		_fire.flare(to_global(leak), to_global(leak + Vector2(-_drawn_facing * 11.0, -5.0)), 0.7, 4.0)

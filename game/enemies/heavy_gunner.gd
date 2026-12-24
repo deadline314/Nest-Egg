@@ -34,6 +34,7 @@ var _cooldown := 0.8
 var _fire_left := 0.0
 var _spin := 0.0
 var _heat := 0.0
+var _vent_fire: FireFx
 var _sound_left := 0.0
 var _steam_left := 0.0
 var _armor_open := false
@@ -219,8 +220,10 @@ func _show_telegraph() -> void:
 	if _armor_open:
 		# 裝甲打開：胸口兩道散熱口噴出火舌，提示現在打得進去。
 		var chest := global_position + Vector2(facing * 5.0, -data.body_size.y * 0.55)
-		telegraph_fx().flame(chest + Vector2(0, -4), chest + Vector2(facing * 15.0, -9), 0.8, 4.0)
-		telegraph_fx().flame(chest + Vector2(0, 3), chest + Vector2(facing * 13.0, 0), 0.6, 3.5)
+		if _vent_fire == null:
+			_vent_fire = FireFx.attach(self)
+		_vent_fire.flare(chest + Vector2(0, -4), chest + Vector2(facing * 15.0, -9), 0.8, 4.0)
+		_vent_fire.flare(chest + Vector2(0, 3), chest + Vector2(facing * 13.0, 0), 0.6, 3.5)
 
 
 func _ring_color() -> Color:

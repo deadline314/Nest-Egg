@@ -200,6 +200,7 @@ func _shatter() -> void:
 func _explode(center: Vector2) -> void:
 	Fx.explosion(center, data.explosion_radius, data.explosion_damage, Combat.Team.PLAYER, data.explosion_source_id, Palette.WARNING)
 	Fx.explosion(center, data.explosion_radius, data.explosion_damage, Combat.Team.ENEMY, data.explosion_source_id, Palette.WARNING)
+	Fx.spill_fire(center, data.explosion_radius)
 
 
 func _disable() -> void:

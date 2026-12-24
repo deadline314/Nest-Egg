@@ -1,0 +1,158 @@
+extends "res://tools/scenarios/combat_reel_scenario.gd"
+## 火（NE-601）：噴到人、噴到牆、油桶引信到爆炸後的油火，同一個地方連續拍。給人看的用引擎的 --write-movie 錄：
+##   --scenario=fire [--style=puffs|tongues] [--beats=body,wall,barrel] [--view=2.4] [--low] [--reduce-flashes] [--place=關卡檔:牆的欄:列]
+##   --cost：不拍，量兩把噴火槍加身上、地上的火每格花多少（處理器、顯示卡，開關輪流相減）。
+
+var _beats: PackedStringArray = ["body", "wall", "barrel"]
+var _view := 2.4
+var _cost := false
+var _camera: Camera2D
+
+
+func run() -> void:
+	_place = "ch1_street:119:48"
+	_read_arguments()
+	if not "--low" in OS.get_cmdline_user_args():
+		Settings.set_light_quality(LightQuality.Tier.HIGH)  # 上一次 --low 會留在設定檔裡
+	for argument in OS.get_cmdline_user_args():
+		match argument.get_slice("=", 0):
+			"--style": FireFx.style = StringName(argument.get_slice("=", 1))
+			"--beats": _beats = argument.get_slice("=", 1).split(",", false)
+			"--view": _view = float(argument.get_slice("=", 1))
+			"--cost": _cost = true
+	seed(601)
+	var wall := int(_place.get_slice(":", 1))
+	_place = "%s:%d:%s" % [_place.get_slice(":", 0), wall + 4, _place.get_slice(":", 2)]  # 主角站在牆前四格
+	await _open()
+	for actor in get_tree().get_nodes_in_group(NpcActor.GROUP):
+		actor.queue_free()
+	level.child_entered_tree.connect(_hide_prompt)
+	for prompt: Node in find_children("*", "WorldPrompt", true, false):
+		_hide_prompt(prompt)
+	player.loadout.select(player.loadout.equip(load("res://data/weapons/rifle.tres") as WeaponData))
+	_protect()
+	_camera = Camera2D.new()
+	level.add_child(_camera)
+	_camera.zoom = Vector2.ONE * (1.0 if _cost else _view)
+	_camera.make_current()
+	if _cost:
+		await _measure()
+	else:
+		for beat in _beats:
+			await call("_beat_" + beat)
+	_release()
+	await finish()
+
+
+func _look(x: float) -> void:
+	_camera.global_position = Vector2(x, _floor - 34.0)
+	_camera.reset_smoothing()
+
+
+func _flamer(gap: float) -> Flamer:
+	var foe := spawn_enemy("res://data/enemies/flamer.tres", _x / TILE + gap, _floor) as Flamer
+	foe.health.setup(999, 0.0)
+	foe.facing = -1
+	return foe
+
+
+## 點火、噴到人、收火；她往後走，身上的火跟著斜。
+func _beat_body() -> void:
+	await clear_enemies()
+	await _stand()
+	var foe := _flamer(6.4)
+	_look(_x + 46.0)
+	var clock := 0.0
+	var state := &""
+	while clock < 5.0:
+		await get_tree().physics_frame
+		clock += get_physics_process_delta_time()
+		AimInput._last_stick_dir = Vector2.RIGHT
+		if foe.fsm.current != state:
+			state = foe.fsm.current
+			_mark("body " + state)
+		_hold(&"move_left", state == &"recover" and foe.fsm.time_in_state > 0.25 and foe.fsm.time_in_state < 0.6)
+		if state == &"patrol" and clock > 2.0:
+			foe._cooldown = 9.0
+	foe.queue_free()
+
+
+## 對著牆噴：主角先移到畫面外的上方，火往上下兩側攤開再捲回來。
+func _beat_wall() -> void:
+	await clear_enemies()
+	var foe := _flamer(0.4)
+	player.teleport_to(Vector2(_x - 2.0 * TILE, _floor - 170.0))
+	player.set_physics_process(false)
+	_look(_x - 20.0)
+	foe._cooldown = 9.0
+	await wait(0.3)
+	foe.data = foe.data.duplicate()
+	foe.data.ability_speed = 0.0
+	foe.fsm.transition(&"ignite")
+	_mark("wall")
+	await wait(3.1)
+	player.set_physics_process(true)
+	foe.queue_free()
+
+
+## 油桶被打壞：引信、爆炸、地上的油火慢慢熄。
+func _beat_barrel() -> void:
+	await clear_enemies()
+	await _stand()
+	var barrel := Throwable.new()
+	barrel.configure(load("res://data/throwables/fuel_barrel.tres") as ThrowableData)
+	level.add_child(barrel)
+	barrel.global_position = Vector2(_x + 6.0 * TILE, _floor)
+	_look(_x + 58.0)
+	await wait(0.4)
+	barrel._fuse_left = barrel.data.fuse
+	_mark("barrel")
+	await wait(barrel.data.fuse + 3.0)
+
+
+func _mark(what: String) -> void:
+	print("FIRE %s frame=%d" % [what, Engine.get_process_frames()])
+
+
+## 兩把一直噴到人、地上兩灘火。每 30 格開關一次，兩邊相減就是火的耗時；處理器時間是直接呼叫量的。
+func _measure() -> void:
+	await _stand()
+	_look(_x + 30.0)
+	var fires: Array[FireFx] = []
+	for k in 2:
+		var fire := FireFx.attach(level)
+		fire.process_mode = Node.PROCESS_MODE_DISABLED
+		fires.append(fire)
+	var views: Array[RID] = [get_viewport().get_viewport_rid()]
+	for view: SubViewport in get_tree().root.find_children("*", "SubViewport", true, false):  # 關卡畫在自己的視窗裡
+		views.append(view.get_viewport_rid())
+	for view in views:
+		RenderingServer.viewport_set_measure_render_time(view, true)
+	var spent := {true: [], false: []}
+	var cpu: Array[float] = []
+	for frame in 1200:
+		var on := (frame / 30) % 2 == 0
+		var began := Time.get_ticks_usec()
+		for k in fires.size():
+			if on:
+				fires[k].jet(player.global_position + Vector2(78.0 - 16.0 * k, -30.0), Vector2.LEFT, 78.0, 62.0 - 16.0 * k, FireFx.Stop.BODY)
+				fires[k].cling(player.hurtbox.contact_bounds(), Vector2.ZERO, 1.0, player.rig())
+				fires[k].pool(Vector2(_x + 40.0 * k, _floor), 15.0, 1.0)
+				fires[k]._physics_process(1.0 / 60.0)
+			fires[k].visible = on
+			for layer in fires[k].get_children():
+				if layer is CanvasItem:
+					(layer as CanvasItem).visible = on
+		var took := float(Time.get_ticks_usec() - began) / 1000.0
+		await get_tree().process_frame
+		if frame < 240 or frame % 30 < 10:
+			continue
+		spent[on].append(views.reduce(func(total: float, view: RID) -> float: return total + RenderingServer.viewport_get_measured_render_time_gpu(view), 0.0))
+		if on:
+			cpu.append(took)
+	print("COST %s tier=%s two jets: gpu=%.4f ms cpu=%.4f ms (n=%d)" % [FireFx.current_style(), LightQuality.NAMES[LightQuality.tier()], _median(spent[true]) - _median(spent[false]), _median(cpu), cpu.size()])
+
+
+func _median(values: Array) -> float:
+	values.sort()
+	return values[values.size() / 2] if not values.is_empty() else 0.0

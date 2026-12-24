@@ -31,6 +31,7 @@ var hurtbox: Hurtbox
 
 var _fuse_left := -1.0
 var _fuse_fx: TelegraphFx
+var _fuse_fire: FireFx
 var _flight_time := 0.0
 var _spin := 0.0
 var _hit_ids: Dictionary[int, bool] = {}
@@ -403,7 +404,9 @@ func _show_fuse() -> void:
 		_fuse_fx = TelegraphFx.attach(self)
 	var t := 1.0 - clampf(_fuse_left / maxf(0.01, data.fuse), 0.0, 1.0)
 	var top := to_global(Vector2(0.0, -data.size.y))
-	_fuse_fx.flame(top, top + Vector2.UP * lerpf(8.0, 20.0, t), 0.5 + 0.5 * t, 4.0)
+	if _fuse_fire == null:
+		_fuse_fire = FireFx.attach(self)
+	_fuse_fire.flare(top, top + Vector2.UP * lerpf(8.0, 20.0, t), 0.5 + 0.5 * t, 4.0)
 	var reach := Vector2(data.explosion_radius, 0.0)
 	_fuse_fx.ground(global_position - reach, global_position + reach, 0.4 + 0.6 * t)
 
@@ -430,6 +433,7 @@ func _explode() -> void:
 	FixtureArt.rubble(self, _body_id, data.size)
 	Fx.explosion(center, data.explosion_radius, data.explosion_damage, Combat.Team.PLAYER, data.source_id, Palette.WARNING)
 	Fx.explosion(center, data.explosion_radius, data.explosion_damage, Combat.Team.ENEMY, data.source_id, Palette.WARNING)
+	Fx.spill_fire(center, data.explosion_radius)
 	_finish()
 
 

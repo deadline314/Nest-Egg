@@ -62,6 +62,7 @@ var _arcs: ArcField
 var _sprites: SpriteField
 var _marks: SpriteField
 var _numbers: DamageNumbers
+var _fire: FireFx  # 不屬於任何人的火：炸開的火球、地上的油火
 var _last_blast_msec := -1000
 var _last_blast_position := Vector2.INF
 var _lights: Array[PointLight2D] = []
@@ -115,6 +116,7 @@ func bind_container(container: Node2D) -> void:
 	_arcs = ArcField.new()
 	_arcs.z_index = 6
 	container.add_child(_arcs)
+	_fire = FireFx.attach(container)
 	_lights.clear()
 	_light_tweens.clear()
 	for i in LIGHT_POOL_SIZE:
@@ -139,6 +141,7 @@ func _on_container_exiting(container: Node2D) -> void:
 	_sprites = null
 	_marks = null
 	_numbers = null
+	_fire = null
 	_arcs = null
 	_lights.clear()
 	_light_tweens.clear()
@@ -722,16 +725,41 @@ func _explosion_visual(position: Vector2, radius: float, color: Color, burning :
 	return true
 
 
-## 火球：翻滾的煙團，每一團疊一張同形狀的火；火先熄，煙留下來。floor_y＝腳下的地面（INF＝在空中）：只往上半邊炸開，火與煙都不會蓋到地面以下。
+## 火球：翻滾的火，火先熄，煙留下來。floor_y＝腳下的地面（INF＝在空中）：只往上半邊炸開，火與煙都不會蓋到地面以下。
 ## 冷色的爆炸（被打回去的、電能的）用同一組圖的冷色版，看得出是誰的。
 func fireball(position: Vector2, radius: float, color: Color, floor_y := INF) -> void:
 	if _sprites == null:
 		return
 	var grounded := floor_y < INF
+	var warm := color.h <= 0.2 or color.h >= 0.92
+	var centre := position + Vector2(0.0, -radius * 0.1) if grounded else position
+	if not warm or not _fire.burst(centre, radius, floor_y):
+		_smoky_fireball(centre, radius, warm, floor_y)
+	var heat := BLAST_HEAT if warm else Color(color.r * 0.5, color.g * 0.7, color.b)
+	_glow.emit_ex(centre, Vector2.ZERO, BLAST_HEAT_TIME, VfxAtlas.Cell.GLOW, radius * 1.3, radius * 1.7, Color(heat, 0.6 * Settings.flash_scale()), Color(heat, 0.0))
+	# 起爆的一兩格：中間燒得白黃，邊緣還看得到火的形狀。
+	var core := Color(1.5, 1.2, 0.7) if warm else Color(0.8, 1.2, 1.5)
+	_glow.emit_ex(centre, Vector2.ZERO, BLAST_CORE_TIME, VfxAtlas.Cell.GLOW, radius * 0.8, radius * 1.0, Color(core, 0.95 * Settings.flash_scale()), Color(heat, 0.3 * Settings.flash_scale()))
+
+
+## 地上留一片油火，越燒越小；at 是地面上的點。只是畫面，不傷人。
+func burn_ground(at: Vector2, half: float, seconds: float) -> void:
+	if _fire != null:
+		_fire.pool(at, half, seconds)
+
+
+## 裝油的東西炸開後，正下方的地面留一片油火；底下沒有地面就沒有。
+func spill_fire(position: Vector2, radius: float) -> void:
+	var floor_y := _floor_below(position, radius)
+	if not is_nan(floor_y):
+		burn_ground(Vector2(position.x, floor_y), radius * 0.45, 2.2)
+
+
+## 火球的另一種畫法：柔邊的煙團疊同形狀的火。冷色的爆炸，和火的畫法沒有自己的火球時用。
+func _smoky_fireball(centre: Vector2, radius: float, warm: bool, floor_y: float) -> void:
+	var grounded := floor_y < INF
 	var low := LightQuality.tier() == LightQuality.Tier.LOW
 	var lumps := (3 if low else 5) if radius < SMALL_EXPLOSION_RADIUS else (4 if low else 7)
-	var cold := "_cold" if color.h > 0.2 and color.h < 0.92 else ""
-	var centre := position + Vector2(0.0, -radius * 0.1) if grounded else position
 	var arc_from := PI if grounded else 0.0
 	var arc_span := PI if grounded else TAU
 	var soot := SpriteField.premultiplied(BLAST_SMOKE * maxf(0.7, GunFx.ambient_shade()), 0.94)
@@ -756,12 +784,7 @@ func fireball(position: Vector2, radius: float, color: Color, floor_y := INF) ->
 		_sprites.emit(&"blast_smoke", at, velocity, life, from, to, soot, gone, turn, spin, -20.0, 4.2, 0.3, floor_y, mirrored, 1.0, Callable(), variant, grounded)
 		fires.append([at, velocity, life * BLAST_BURN, from, lerpf(from, to, 1.0 - pow(1.0 - BLAST_BURN, 2.0)), turn, spin, variant, mirrored])
 	for f in fires:  # 火疊在所有的煙上面，火球才是一整團在燒
-		_sprites.emit(StringName("blast_fire" + cold), f[0], f[1], f[2], f[3], f[4], burning, gone, f[5], f[6], -20.0, 4.2, 0.3, floor_y, f[8], 1.0, Callable(), f[7], grounded)
-	var heat := BLAST_HEAT if cold.is_empty() else Color(color.r * 0.5, color.g * 0.7, color.b)
-	_glow.emit_ex(centre, Vector2.ZERO, BLAST_HEAT_TIME, VfxAtlas.Cell.GLOW, radius * 1.3, radius * 1.7, Color(heat, 0.6 * Settings.flash_scale()), Color(heat, 0.0))
-	# 起爆的一兩格：中間燒得白黃，邊緣還看得到火的形狀。
-	var core := Color(1.5, 1.2, 0.7) if cold.is_empty() else Color(0.8, 1.2, 1.5)
-	_glow.emit_ex(centre, Vector2.ZERO, BLAST_CORE_TIME, VfxAtlas.Cell.GLOW, radius * 0.8, radius * 1.0, Color(core, 0.95 * Settings.flash_scale()), Color(heat, 0.3 * Settings.flash_scale()))
+		_sprites.emit(&"blast_fire" if warm else &"blast_fire_cold", f[0], f[1], f[2], f[3], f[4], burning, gone, f[5], f[6], -20.0, 4.2, 0.3, floor_y, f[8], 1.0, Callable(), f[7], grounded)
 
 
 ## 爆炸推開的地面塵土，與碎塊落地後冒的幾縷煙。

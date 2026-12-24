@@ -89,7 +89,7 @@ func _test_flamer_attack() -> void:
 	check(absf(burn_seconds - flamer.data.ability_time) < 0.15, "the burn lasts the configured time (%.2f s of %.1f)" % [burn_seconds, flamer.data.ability_time])
 	var back := await wait_state(flamer, &"patrol", 60 * 3)
 	check(back and flamer._cooldown > 0.0, "the flamer has a cooldown after burning")
-	await physics_frames(30)
+	await physics_frames(120)  # 火熄了還有一點煙要飄完
 	check(not fire.is_burning() and not fire.is_physics_processing(), "nothing is left burning or ticking once the last tongues are gone")
 	flamer.hurtbox.receive(lethal())
 	await physics_frames(90)
@@ -105,15 +105,16 @@ func _test_flamer_range_and_interrupt() -> void:
 	var before := level.player.health.current
 	flamer.fsm.transition(&"ignite")
 	await wait_state(flamer, &"burn", 60 * 3)
+	var behind := 0.0
 	for i in 50:
 		await physics_frames(1)
 		place_player(40.0 - 11.0)
+		if i >= 3:  # 出口有一小截是噴嘴前的空檔
+			behind = maxf(behind, flamer.flame_length - flamer._fire.tip())
+	check(behind < 26.0, "the flame that is seen keeps up with the reach that burns while it shoots out (at most %.0f px behind)" % behind)
 	check(level.player.health.current == before, "a player beyond the flame's reach is not hurt (11 tiles away)")
-	var tip := 0.0
-	for i in FireFx.MAX_PUFFS:
-		if flamer._fire._age[i] < flamer._fire._life[i]:
-			tip = maxf(tip, absf(flamer._fire._pos[i].x - flamer._muzzle().x))
-	check(FireFx._texture != null and tip > flamer.data.attack_range * 0.5 and tip < flamer.data.attack_range * 1.15, "the flame that is seen ends where the damage ends (%.0f of %.0f)" % [tip, flamer.data.attack_range])
+	var tip := flamer._fire.tip()
+	check(tip > flamer.data.attack_range * 0.5 and tip < flamer.data.attack_range * 1.15, "the flame that is seen ends where the damage ends (%.0f of %.0f)" % [tip, flamer.data.attack_range])
 	# 暈眩中斷：噴射中被格擋。
 	flamer.fsm.transition(&"burn")
 	flamer.stun(0.5)
