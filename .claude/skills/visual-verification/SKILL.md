@@ -10,16 +10,15 @@ description: 需要用真實畫面驗證 Nest Egg 的光影、泛光、過曝、
 ## 取得 Forward+ 畫面（雲端環境，沒有 GPU）
 
 ```bash
-# 一次性：軟體 Vulkan（lavapipe）。容器重啟後要重裝。
-apt-get install -y mesa-vulkan-drivers libvulkan1 vulkan-tools
-export VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.json
-# 截圖（Forward+，含泛光）；Godot 要是有 X11 與 Vulkan 的版本（/home/user/godot_build/godot_x11，自編；沒有的話見 CI 的下載方式或重編）
-xvfb-run -a -s "-screen 0 1280x720x24" godot_x11 --path . --rendering-driver vulkan --rendering-method forward_plus \
-  res://tools/screenshot.tscn -- --out=<絕對路徑資料夾> --scenario=<名稱>
+tools/cloud/setup.sh          # 一次性：軟體 Vulkan、虛擬螢幕、ffmpeg、Godot 4.7.2、匯入；重跑會略過做過的步驟
+tools/cloud/shot.sh <輸出資料夾> --scenario=<名稱>                     # 截圖
+tools/cloud/shot.sh <輸出資料夾> --movie --seconds=5 --scenario=<名稱>  # 錄成 mp4
 ```
 
+用法、時間與同時跑幾支見 `tools/cloud/README.md`。
+
 - 啟動訊息會印 `Vulkan … Forward+ … llvmpipe`，沒印就是沒有跑在 Forward+。
-- 軟體渲染很慢（一張約 1～3 分鐘的場景要預留時間，長的掃描放背景跑，不要用 `pkill -f` 清理，會殺到自己的 shell）。
+- 軟體渲染比較慢（一張約 30 秒、5 秒影片約 1 分鐘；長的掃描放背景跑，不要用 `pkill -f` 清理，會殺到自己的 shell）。
 - 只有 Compatibility 可用時（`--rendering-driver opengl3 --rendering-method gl_compatibility`）只能看形狀、接縫、姿勢，**不能判斷過曝與泛光**。
 
 ## 工具

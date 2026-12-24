@@ -11,6 +11,7 @@ extends Node
 ## --brightness=0~1：這次巡覽改用設定裡的這個亮度（結束時還原），看玩家把亮度調高或調低時的畫面。
 ## --no-shadows：拿掉角色腳下的接觸陰影（量陰影成本時當對照）。索引會記錄每關的陰影數與每格實際花的時間
 ##   （關掉垂直同步後相鄰兩格的間隔，取中位數；引擎的處理時間監測值不是每格時間，不要用）。
+## --shots-only：只拍圖，不量每格時間與對比（軟體 Vulkan 量到的時間沒有意義，拍起來快很多）。
 ## --flat 是盤點用的診斷畫面：環境光與背景調成全亮、關掉後製，只看擺放、支撐與圖層；不能拿來驗收光影。
 ## 不顯示主角時也隱藏靠近主角的提示文字；--show-player／--player 保留提示，看板本體始終保留。
 ## 輸出 <關卡>/<標籤>-c<欄>-r<列>.png 與 <關卡>/<標籤>-index.json（每格實際拍到的世界範圍）。
@@ -18,6 +19,7 @@ extends Node
 
 const Capture := preload("res://tools/viewport_capture.gd")
 const SETTLE_FRAMES := 24
+const DRAWN_FRAMES := 3
 ## 相鄰兩格重疊的比例，避免物件剛好被格線切開。
 const OVERLAP := 0.08
 ## 量對比時取幾次樣（燈會閃爍、脈動，取中位數）。
@@ -36,6 +38,7 @@ var _walk_player := false
 var _brightness := -1.0
 var _quality := ""
 var _no_shadows := false
+var _shots_only := false
 
 
 func _ready() -> void:
@@ -59,6 +62,8 @@ func _ready() -> void:
 			_walk_player = true
 		elif argument == "--no-shadows":
 			_no_shadows = true
+		elif argument == "--shots-only":
+			_shots_only = true
 		elif argument.begins_with("--quality="):
 			_quality = argument.trim_prefix("--quality=")
 		elif argument.begins_with("--brightness="):
@@ -70,8 +75,14 @@ func _ready() -> void:
 	_run.call_deferred()
 
 
+## 只拍圖時，等畫面穩定的那幾格照常更新但不畫，只畫最後 DRAWN_FRAMES 格（光影沒有跨格的累積，畫面一樣）。
 func _settle(frames: int) -> void:
-	for _frame in frames:
+	var screen := get_viewport().get_viewport_rid()
+	if _shots_only:
+		RenderingServer.viewport_set_update_mode(screen, RenderingServer.VIEWPORT_UPDATE_DISABLED)
+	for frame in frames:
+		if frame == maxi(0, frames - DRAWN_FRAMES):
+			RenderingServer.viewport_set_update_mode(screen, RenderingServer.VIEWPORT_UPDATE_ALWAYS)
 		await get_tree().process_frame
 	await RenderingServer.frame_post_draw
 
@@ -294,10 +305,11 @@ func _tour(level_id: String) -> bool:
 				push_error("[SceneTour] 無法寫入：%s" % folder.path_join(file))
 				level.queue_free()
 				return false
-			frame_ms.append(await _frame_interval_ms())
+			if not _shots_only:
+				frame_ms.append(await _frame_interval_ms())
 			var shot := {"file": file, "column": column, "row": row,
 				"world": [top_left.x, top_left.y, bottom_right.x - top_left.x, bottom_right.y - top_left.y]}
-			if _walk_player:
+			if _walk_player and not _shots_only:
 				shot.merge(await _measure(level, Rect2(top_left, bottom_right - top_left)))
 			if not _flat:
 				var focus := level._lighting._target
