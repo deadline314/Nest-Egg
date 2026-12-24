@@ -12,6 +12,7 @@ static var _shapes: Dictionary[String, Array] = {}  ## 貼圖路徑 → 凸多�
 var hit_bone: StringName = &""
 var hit_box: Hurtbox
 
+const OVERLAP := 1.0  ## 離中彈的點這麼近（世界像素）就算同一處
 const LONG_EDGE := 0.15  ## 會彎的圖，邊超過圖高的這個比例就分段
 
 var _parts: Array[Part] = []
@@ -148,7 +149,7 @@ func closest_point(point: Vector2, within := INF) -> Vector2:
 	return best
 
 
-## 離 point 最近的是哪一片圖、在那張圖上的哪裡：{node, pixel, color}（color 是那片圖的平均色）；bone 有寫就只找掛在那根骨頭上的。沒有是空的。
+## 離 point 最近的是哪一片圖、在那張圖上的哪裡：{node, pixel, color, also}（color 是那片圖的平均色，also 是疊在同一處的其他圖）；bone 有寫就只找掛在那根骨頭上的。沒有是空的。
 func skin_at(point: Vector2, bone: StringName = &"") -> Dictionary:
 	var nearest: Part
 	var best := INF
@@ -162,7 +163,18 @@ func skin_at(point: Vector2, bone: StringName = &"") -> Dictionary:
 				nearest = part
 	if nearest == null:
 		return {}
-	return {"node": nearest.node, "pixel": pixel_at(nearest.node, point), "color": color_of(_source_of(nearest.texture))}
+	# 關節那裡同一條手腳的上下兩段疊在一起，上面那段的邊是半透明的：兩段都要算。
+	var limb := _limb_of(nearest.bone)
+	var also: Array[CanvasItem] = []
+	for part in _parts:
+		if part.node != null and part != nearest and _limb_of(part.bone) == limb and part.node.is_visible_in_tree() \
+				and part.world().any(func(shape: PackedVector2Array) -> bool: return _gap(shape, point) <= OVERLAP):
+			also.append(part.node)
+	return {"node": nearest.node, "pixel": pixel_at(nearest.node, point), "color": color_of(_source_of(nearest.texture)), "also": also}
+
+
+static func _limb_of(bone: StringName) -> String:
+	return String(bone).trim_suffix("_upper").trim_suffix("_lower")
 
 
 ## 世界座標的一點在這片圖上的哪個像素；會彎的圖跟著網格現在的樣子換算。

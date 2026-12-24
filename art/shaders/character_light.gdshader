@@ -18,6 +18,10 @@ instance uniform float sway_padding = 24.0;
 instance uniform vec2 sway_bounds = vec2(0.0);
 // 這一片朝外或朝內轉開時，側面看到的長度（1＝原樣）：以接點為準左右縮短，只改畫面，骨頭與零件的變換不動（NE-627）。
 instance uniform float turned_width = 1.0;
+// 中彈的地方（NE-658，HitScar 設定）：dent＝貼圖上的位置與往身體裡的方向（像素）。dent_shape.x 是範圍，0＝沒有。
+// y 正＝布料：破口半徑，z 是現在凹多少（0～1）；y 負＝護甲：順著方向一道這麼寬的刮痕。
+instance uniform vec4 dent = vec4(0.0);
+instance uniform vec3 dent_shape = vec3(0.0);
 // 受傷無敵的提亮（NE-596）：越暗的地方放大越多倍，最亮的地方維持原樣（分母就是上限），才不會過曝；用乘的才留得住對比，不會灰成一片。0＝不提亮。
 uniform float safe_lift = 0.0;
 // 命中的那一下（NE-595）：只提亮朝著命中那一側的邊緣，不是整個人塗白。xy＝命中從哪一側來（世界方向），z＝多強；0＝沒有。
@@ -67,6 +71,29 @@ void fragment() {
 		COLOR = texture(TEXTURE, uv) * sway_tint * vec4(1.0, 1.0, 1.0, inside);
 		NORMAL_MAP = texture(NORMAL_TEXTURE, uv).rgb;
 		sampled_normal_uv = uv;
+	}
+	if (dent_shape.x > 0.0) {
+		vec2 away = sampled_normal_uv / TEXTURE_PIXEL_SIZE - dent.xy;
+		float near = dent_shape.z * exp(-dot(away, away) / (dent_shape.x * dent_shape.x));
+		// 往身體裡推：這一點改畫它外側的東西，輪廓就凹進去；凹的地方照不到光。
+		sampled_normal_uv -= dent.zw * near * TEXTURE_PIXEL_SIZE;
+		COLOR = texture(TEXTURE, sampled_normal_uv) * sway_tint;
+		NORMAL_MAP = texture(NORMAL_TEXTURE, sampled_normal_uv).rgb;
+		away = sampled_normal_uv / TEXTURE_PIXEL_SIZE - dent.xy;
+		if (dent_shape.y < 0.0) {
+			vec2 way = normalize(dent.zw + vec2(0.0001, 0.0));
+			float along = dot(away, way) / dent_shape.x;
+			// 兩頭細中間粗；上緣是翻起來的亮邊，下面是刮掉漆的暗溝。
+			float across = dot(away, vec2(-way.y, way.x)) / (-dent_shape.y * max(1.0 - along * along, 0.001)) + 0.45 * sin(along * 11.0 + dent.y) + 0.25 * sin(along * 23.0);
+			if (abs(along) < 1.0 && abs(across) < 1.0) {
+				COLOR.rgb = across < -0.2 ? COLOR.rgb * 1.5 + 0.1 * COLOR.a : COLOR.rgb * 0.25;
+			}
+		} else {
+			float turn = atan(away.y, away.x);
+			float edge = dent_shape.y * (0.8 + 0.25 * sin(turn * 3.0 + dent.x) + 0.15 * sin(turn * 7.0 + dent.y));
+			float out_by = length(away) / max(edge, 0.001);
+			COLOR.rgb *= (1.0 - 0.5 * max(near, 0.0)) * (out_by < 1.0 ? 0.1 : mix(1.35, 1.0, smoothstep(1.0, 1.5, out_by)));
+		}
 	}
 	float lift = safe_lift;
 	if (hit_rim.z > 0.0) {

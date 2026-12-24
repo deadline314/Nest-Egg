@@ -9,6 +9,8 @@ const PATH := "res://data/feel/materials.json"
 const FALLBACK := &"generic"
 ## 碎屑與火花往子彈彈開的方向偏多少：斜著打的牆，火花會順著彈道飛出去。
 const BOUNCE_LEAN := 0.9
+const CLOTH := &"cloth"
+const PLAIN_CLOTH := Color("8a8378")  ## 不知道是哪件衣服時的布色
 
 static var _data: Dictionary = {}
 static var _loaded := false
@@ -56,6 +58,12 @@ static func melee_grip(material: StringName) -> Dictionary:
 	var def: Variant = (_data.get("materials", {}) as Dictionary).get(String(material))
 	var grip: Variant = (def as Dictionary).get("melee") if def is Dictionary else null
 	return grip if grip is Dictionary else {}
+
+
+## 打在這種材質上會不會冒火花（肉和布不會）。
+static func throws_sparks(material: StringName) -> bool:
+	_ensure_loaded()
+	return ((_data.get("materials", {}) as Dictionary).get(String(material), {}) as Dictionary).has("sparks")
 
 
 ## 地形上這一點的命中材質：地形材質 → 地面種類（和腳步聲同一份登記）→ surfaces 表。
@@ -127,7 +135,7 @@ static func impact_event(style: StringName) -> StringName:
 
 ## 在 position 播放材質回饋。normal 是命中面朝外的方向；color 是攻擊方的顏色（材質設定成 projectile 時用）。
 ## flags：weak（弱點）、ricochet（跳彈／被擋）、impact（子彈外觀，疊上「什麼打中」層；不給就不疊）、
-## quiet_db（聲音再小幾分貝）、incoming（子彈的速度，火花順著彈開的方向飛）、marks（打在不會動的牆上，留彈痕）。回傳實際使用的材質 id。
+## quiet_db（聲音再小幾分貝）、incoming（子彈的速度，火花順著彈開的方向飛）、cloth（那件衣服的顏色）、marks（打在不會動的牆上，留彈痕）。回傳實際使用的材質 id。
 static func play(material: StringName, position: Vector2, normal: Vector2, color: Color, flags: Dictionary = {}) -> StringName:
 	_ensure_loaded()
 	var materials: Dictionary = _data.get("materials", {})
@@ -141,6 +149,8 @@ static func play(material: StringName, position: Vector2, normal: Vector2, color
 		def = _data.get("ricochet", {})
 	elif materials.has(String(id)):
 		def = materials[String(id)]
+	if id == CLOTH:
+		color = flags.get("cloth", PLAIN_CLOTH)
 	played_count += 1
 	FeelRecord.capture("material", String(id), {"x": snappedf(position.x, 0.1), "y": snappedf(position.y, 0.1), "weak": bool(flags.get("weak", false)), "ricochet": bool(flags.get("ricochet", false))})
 	Feel.record("材質", String(id) + (" 跳彈" if bool(flags.get("ricochet", false)) else (" 弱點" if bool(flags.get("weak", false)) else "")))
@@ -153,12 +163,21 @@ static func play(material: StringName, position: Vector2, normal: Vector2, color
 	place["volume_db"] += float(flags.get("quiet_db", 0.0))
 	_apply(def, position, normal, out, color, bool(flags.get("marks", false)), place)
 	if bool(flags.get("weak", false)) and not bool(flags.get("ricochet", false)):
-		_apply(_data.get("weak", {}), position, normal, out, color, false, place)
+		var extra: Dictionary = _data.get("weak", {})
+		_apply(extra if throws_sparks(id) else {"sound": extra.get("sound", "")}, position, normal, out, color, false, place)
 	if flags.has("impact") and not bool(flags.get("ricochet", false)):
 		var impact := impact_event(StringName(str(flags["impact"])))
 		if impact != &"":
 			Sfx.play_event(impact, place)
 	return id
+
+
+## 只噴這種材質的碎屑，不出聲（近戰武器自己的痕跡用）；沒有碎屑的材質就什麼都不噴。
+static func spill(material: StringName, position: Vector2, out: Vector2, count: int, cloth := PLAIN_CLOTH) -> void:
+	_ensure_loaded()
+	var chips: Variant = (_data.get("materials", {}) as Dictionary).get(String(material), {}).get("chips")
+	if typeof(chips) == TYPE_DICTIONARY:
+		GunFx.chips(chips, _spend(count), position, out, cloth)
 
 
 ## out 是東西噴出去的方向（介於牆面朝外與子彈彈開的方向之間）；marks＝牆不會動，可以留彈痕。

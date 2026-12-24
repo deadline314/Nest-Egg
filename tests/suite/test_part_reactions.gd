@@ -41,6 +41,8 @@ func run() -> void:
 	await _test_worm_sac()
 	await _test_serpent_beached()
 	await _test_waist_gear()
+	await _test_cloth_and_heads()
+	await _test_weapon_marks()
 
 
 ## 每一筆都要真的演得出來：反應存在、動作存在而且是他自己的。
@@ -946,20 +948,104 @@ func _test_waist_gear() -> void:
 	var item := HitSurface.gear(guard.data.rig_skin)
 	var host := guard.rig.contact_surface(StringName(str(item["part"])))
 	var waist := BrokenGear.spot(host, item)
-	var arcs := Fx._arcs.alive_count()
 	_strike_at(guard, waist)
+	var arcs := Fx._arcs.alive_count()
 	var broken := guard._broken_gear
 	check(broken != null and broken.global_position.distance_to(waist) < 3.0, "a hit on the gear breaks it open where it sits")
-	await frames(2)
+	broken._process(0.02)  # 一道電只亮不到 0.1 秒，等真的影格會等過頭
 	check(Fx._arcs.alive_count() > arcs, "electricity crawls out of it")
 	_strike_at(guard, waist)
 	check(guard._broken_gear == broken and guard.find_children("*", "BrokenGear", true, false).size() == 1, "a second hit does not break it again")
-	guard.queue_free()
-	await frames(1)
+	await end_level(level)
 
 
-func _strike_at(guard: Enemy, at: Vector2) -> void:
+func _strike_at(guard: Enemy, at: Vector2, bone := &"") -> void:
 	var info := hit(1, true, at + Vector2(60.0, 0.0))
 	info.contact_point = at
+	info.bone = bone
+	info.is_projectile = true
 	info.knockback = Vector2(-20.0, 0.0)
 	guard.hurtbox.receive(info)
+
+
+## 打在布上：那片圖凹一下、彈回來、留下破口，布屑是衣服的顏色；打在臉上不冒火花；頭上的火花貼著畫出來的輪廓（NE-658、NE-675）。
+func _test_cloth_and_heads() -> void:
+	await open_level(10.0)
+	var person := spawn("res://data/enemies/ch2_bill_thrower.tres", 20.0)
+	person.health.setup(99, 0.0)
+	person.facing = -1
+	await physics_frames(20)
+	person.set_physics_process(false)
+	var thigh := person.hurtbox.closest_point(person.rig.bone(&"leg_front_upper").global_position + Vector2(-30.0, 6.0))
+	var skin := person.hurtbox.outline.skin_at(thigh, &"leg_front_upper")
+	var node: CanvasItem = skin["node"]
+	var size := ((node.get(&"texture") as CanvasTexture).diffuse_texture if node.get(&"texture") is CanvasTexture else node.get(&"texture") as Texture2D).get_size()
+	check(Rect2(Vector2.ZERO, size).grow(4.0).has_point(skin["pixel"]), "the shot lands on the picture of the trousers (%s of %s)" % [skin["pixel"], size])
+	check(skin["color"] != Color.GRAY, "the trousers have a colour of their own (%s)" % skin["color"])
+	_strike_at(person, thigh, &"leg_front_upper")  # 手就垂在旁邊，要指名打的是腿
+	await frames(3)
+	var shape: Vector3 = node.get_instance_shader_parameter(&"dent_shape")
+	check(shape.x > 0.0 and shape.y > 0.0 and shape.y < shape.x and absf(shape.z) > 0.01, "cloth dents where it was hit (%s)" % shape)
+	await physics_frames(45)
+	shape = node.get_instance_shader_parameter(&"dent_shape")
+	check(absf(shape.z) < 0.02 and shape.y > 0.0, "it springs back and keeps a small tear (%s)" % shape)
+	check(not HitFeedback.throws_sparks(&"flesh") and not HitFeedback.throws_sparks(&"cloth") and HitFeedback.throws_sparks(&"armor"), "flesh and cloth throw no sparks, armour does")
+	for path in ["res://data/enemies/grunt.tres", "res://data/enemies/warden.tres"]:
+		var guard := spawn(path, 26.0)
+		await physics_frames(20)
+		var knee := guard.rig.bone(&"leg_front_lower").global_position
+		check((guard.hurtbox.outline.skin_at(knee, &"leg_front_upper")["also"] as Array).has(guard.hurtbox.outline.skin_at(knee, &"leg_front_lower")["node"]), "at the knee the mark goes through both pieces (%s)" % path)
+		var head := guard.rig.contact_part(&"head")
+		var face := head.global_transform * head.get_rect()
+		for way: float in [1.0, -1.0]:
+			var from := Vector2(face.get_center().x - way * 60.0, face.get_center().y)
+			var touch := from + Vector2(way * 120.0, 0.0) * guard.hurtbox.outline.enter(from, Vector2(way * 120.0, 0.0))
+			var spark := guard.spark_point(touch, Vector2(way, 0.0), true)
+			check(spark.distance_to(touch) <= Enemy.SPARK_CLEAR + 0.1, "sparks on his helmet stay on it (%s, %.1f away)" % [guard.data.id, spark.distance_to(touch)])
+		# 每一個高度打一槍：子彈停下的地方真的碰得到身體，不會停在尖角旁邊的空中。
+		var worst := 0.0
+		for up in range(2, int(guard.data.body_size.y)):
+			var from := guard.global_position + Vector2(-60.0, -up)
+			var went := guard.hurtbox.outline.enter(from, Vector2(120.0, 0.0), Projectile.THIN_REACH)
+			if went >= 0.0:
+				worst = maxf(worst, guard.hurtbox.outline.distance_to(from + Vector2(120.0 * went, 0.0)))
+		check(worst > 0.0 and worst <= Projectile.THIN_REACH + 0.1, "bullets stop on the body of %s, not in the air beside it (%.1f px off at worst)" % [guard.data.id, worst])
+		guard.queue_free()
+	await end_level(level)
+
+
+## 每把近戰武器留下的痕跡（NE-679）：切口、洞、鞭痕掛在打中的骨頭上、不畫到身體外面、自己收掉；碎屑和灰只噴粒子。
+func _test_weapon_marks() -> void:
+	var used := {}
+	for id in ["melee_blade", "melee_dagger", "melee_glaive", "melee_maul", "melee_whip"]:
+		var kind := MeleeData.set_of(load("res://data/weapons/melee/%s.tres" % id) as WeaponData).mark()
+		check(MeleeMark.KINDS.has(kind) and not used.has(kind), "%s leaves a mark of its own (%s)" % [id, kind])
+		used[kind] = true
+	await open_level(10.0)
+	var guard := spawn("res://data/enemies/grunt.tres", 20.0)
+	guard.health.setup(99, 0.0)
+	guard.facing = -1
+	await physics_frames(20)
+	var chest := guard.rig.bone(&"chest").global_position
+	var at := guard.hurtbox.closest_point(chest + Vector2(-30.0, -4.0))
+	var chips := Fx.sprites().alive_count()
+	for kind in ["through", "dust"]:
+		MeleeMark.leave(kind, guard, at, Vector2.RIGHT, Vector2.RIGHT, &"cloth", Color.ORANGE, Color.GRAY)
+	check(_marks(guard).is_empty() and Fx.sprites().alive_count() > chips, "chips and dust fly off without a mark on the body")
+	for kind in ["cut", "dots", "welt"]:
+		MeleeMark.leave(kind, guard, at, Vector2.RIGHT, Vector2.RIGHT, &"cloth", Color.ORANGE, Color.GRAY)
+		var mark: MeleeMark = _marks(guard).back()
+		var outside := 0
+		for shape in mark._shapes:
+			for point in shape:
+				outside += 0 if guard.hurtbox.closest_point(mark.global_transform * point).distance_to(mark.global_transform * point) < 1.5 else 1
+		check(outside == 0, "the %s stays on the body (%d points off)" % [kind, outside])
+	for i in MeleeMark.MOST + 3:
+		MeleeMark.leave("cut", guard, at, Vector2.RIGHT, Vector2.RIGHT, &"cloth", Color.ORANGE, Color.GRAY)
+	await frames(2)
+	check(_marks(guard).size() == MeleeMark.MOST, "old marks make room for new ones (%d)" % _marks(guard).size())
+	await end_level(level)
+
+
+func _marks(enemy: Enemy) -> Array[Node]:
+	return enemy.find_children("*", "MeleeMark", true, false)

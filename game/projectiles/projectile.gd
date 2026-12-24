@@ -383,7 +383,10 @@ func _strike(hurtbox: Hurtbox, bone: StringName = &"", part: Hurtbox = null) -> 
 			var flags := {"weak": info.weak_hit, "impact": StringName(spec.visual_style)} if team == Combat.Team.PLAYER else {"weak": info.weak_hit}
 			flags["incoming"] = velocity
 			var struck := hurtbox.root().get_parent() as Enemy
-			_landed = HitFeedback.play(HitSurface.of(hurtbox, info), struck.spark_point(impact, velocity, info.weak_hit) if struck != null else impact, -velocity.normalized(), spec.color, flags)
+			var surface := HitSurface.of(hurtbox, info)
+			if struck != null and surface == HitFeedback.CLOTH:
+				flags["cloth"] = struck.skin_color(info)
+			_landed = HitFeedback.play(surface, struck.spark_point(impact, velocity, info.weak_hit) if struck != null else impact, -velocity.normalized(), spec.color, flags)
 			if team == Combat.Team.PLAYER:
 				EventBus.hit_confirmed.emit(impact, hurtbox.health.is_dead)
 				EventBus.hit_marker.emit(&"kill" if hurtbox.health.is_dead else (&"weak" if info.weak_hit else &"hit"))

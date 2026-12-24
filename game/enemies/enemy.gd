@@ -46,9 +46,8 @@ const BARE_FACED := &"thug"
 ## 被引來時眼睛反光一閃的時間。
 const ALERT_FLASH_TIME := 0.4
 const FLASH_TIME := 0.08
-## 命中火花離身體前緣幾像素（打中身體／打中頭），以及最高到身高的幾成。
+## 命中火花離碰到的地方幾像素，以及最高到身高的幾成。
 const SPARK_CLEAR := 1.0
-const SPARK_CLEAR_HEAD := 2.0
 const SPARK_TOP := 0.66
 ## 同一隻敵人兩次受擊叫聲之間至少隔幾秒。
 const HURT_VOICE_INTERVAL := 0.45
@@ -1453,8 +1452,14 @@ func _show_hit(info: DamageInfo) -> void:
 		vfx.play_hit(at)
 	if _broken_gear == null and shield <= 0 and BrokenGear.struck(self, info):
 		_break_gear(info)
-	elif HitSurface.of(hurtbox, info) == HitSurface.MACHINE:
-		ArcCrawl.run(edges(), at, 2)
+		return
+	match HitSurface.of(hurtbox, info):
+		HitSurface.MACHINE:
+			ArcCrawl.run(edges(), at, 2)
+		HitFeedback.CLOTH:
+			HitScar.press_cloth(self, info)
+		&"armor" when _broken_gear == null or not BrokenGear.struck(self, info):
+			HitScar.scrape_armor(self, info)
 
 
 func _break_gear(info: DamageInfo) -> void:
@@ -1480,16 +1485,19 @@ func spark_point(contact: Vector2, travel: Vector2, weak: bool) -> Vector2:
 	if rig == null or creature != null:
 		return contact
 	var side := -signf(travel.x)
-	var clear := SPARK_CLEAR_HEAD if weak else SPARK_CLEAR
-	var out := (contact.x - global_position.x) * side + clear
+	var out := (contact.x - global_position.x) * side + SPARK_CLEAR
 	if hurtbox.outline == null:
 		# 只有長方形可以判定時，子彈會停在離身體還有一段的地方：火花最遠只到身體前緣，不飄在空中。
-		out = minf(out, data.body_size.x * 0.5 + clear)
+		out = minf(out, data.body_size.x * 0.5 + SPARK_CLEAR)
 	else:
 		var head := rig.contact_part(&"head")
 		var face := head.global_transform * head.get_rect() if head != null else Rect2()
 		if face.has_point(contact):
-			out = maxf(out, ((face.end.x if side > 0.0 else face.position.x) - global_position.x) * side + clear)
+			# 從圖的邊往臉找第一個真的有畫東西的地方：圖的四周是透明的。
+			var edge := Vector2(face.end.x if side > 0.0 else face.position.x, contact.y)
+			var reach := hurtbox.outline.enter(edge, contact - edge)
+			if reach >= 0.0:
+				out = maxf(out, (lerpf(edge.x, contact.x, reach) - global_position.x) * side + SPARK_CLEAR)
 	var at := Vector2(global_position.x + side * out, contact.y)
 	if not weak and hurtbox.outline == null:
 		at.y = maxf(at.y, global_position.y - data.body_size.y * SPARK_TOP)
@@ -1554,8 +1562,16 @@ func _loot_point() -> Vector2:
 	return position if not _loot_at.is_finite() else _loot_at - global_position + position
 
 
+## 打中的地方是什麼顏色（布屑用）。
+func skin_color(info: DamageInfo) -> Color:
+	var skin := hurtbox.outline.skin_at(info.contact_point, info.bone) if hurtbox.outline != null and info.contact_point.is_finite() else {}
+	return skin.get("color", HitFeedback.PLAIN_CLOTH)
+
+
 ## 打中弱點的回饋：金色火花，克制（少量粒子，不另外震動）；弱點的叮聲由命中回饋（HitFeedback 的 weak）播，這裡不重複。
 func _weak_point_feedback(info: DamageInfo) -> void:
+	if not HitFeedback.throws_sparks(HitSurface.of(hurtbox, info)):
+		return
 	var at := _center()
 	for entry in _parts:
 		if (entry["box"] as Hurtbox).part_id == info.part:
