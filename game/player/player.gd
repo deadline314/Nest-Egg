@@ -140,8 +140,8 @@ var _dash_cooldown_left := 0.0
 var _air_dash_used := false
 var _air_jump_used := false
 var _fire_cooldown_left := 0.0
-const SPIT_TIME := 0.07
-const SPIT_REACH := 58.0
+const SPIT_TIME := 0.16
+const SPIT_REACH := 40.0
 var _spit_left := 0.0
 var _spit: FireFx
 enum MeleePhase { NONE, WINDUP, ACTIVE, RECOVERY }
@@ -920,7 +920,8 @@ func _spit_fire(delta: float) -> void:
 	_spit_left -= delta
 	if _spit == null:
 		_spit = FireFx.attach(self)
-	_spit.jet(drawn_muzzle(), aim_dir, SPIT_REACH, INF, FireFx.Stop.NONE, INF, SPIT_REACH)
+	var burning := clampf(_spit_left / SPIT_TIME, 0.0, 1.0)
+	_spit.flare(drawn_muzzle(), drawn_muzzle() + aim_dir * SPIT_REACH * burning, burning, 6.0)
 
 
 func _try_dash(input_x: float) -> void:
