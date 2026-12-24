@@ -137,6 +137,13 @@ static func _check_haze(suite: TestSuite) -> void:
 		near += 1 if is_near else 0
 		wrong += 1 if is_equal_approx(float(piece["share"]), 1.0) == is_near else 0
 	suite.check(near > 0 and near < haze.band_count() and wrong == 0, "near harbour buildings stand in front of the haze over the far shop houses (%d near of %d, %d wrong)" % [near, haze.band_count(), wrong])
+	# 高低差大的那一側要補側牆，側牆落在比較矮的隔壁那一欄（BG-154）。
+	var hanging := 0
+	for side: Dictionary in walls.geometry.bare_sides:
+		var centre := (side["rect"] as Rect2).get_center().x
+		var beside := walls.geometry.visible_roof[int(centre / float(layout.tile_size * BackWall.PANEL_TILES))]
+		hanging += 1 if side["roof"] < INF and beside <= side["roof"] else 0
+	suite.check(not walls.geometry.bare_sides.is_empty() and hanging == 0, "tall buildings beside lower ones show a side wall (%d pieces, %d on the wrong side)" % [walls.geometry.bare_sides.size(), hanging])
 	haze.free()
 	walls.free()
 

@@ -2831,7 +2831,8 @@ func _test_midground_and_haze() -> void:
 		check(not haze.visible, "low quality drops the facade haze")
 		Settings.set_light_quality(LightQuality.Tier.HIGH)
 	var windows := level._back_wall.window_material()
-	check(windows != null and float(windows.get_shader_parameter(&"key_mix")) > 0.5 and windows != LightKit.window_life_material(), "facade windows lean toward the key light colour with their own material")
+	# 玻璃邊的街是一棟一棟排好的（BG-154），窗光的顏色已經成組，主光不再改它（BG-114）。
+	check(windows != null and windows != LightKit.window_life_material() and windows.get_shader_parameter(&"key_mix") == null, "windows on a fully arranged street keep the colours they were given, on their own material")
 	check(is_zero_approx(float(LightKit.window_life_material().get_shader_parameter(&"key_mix") if LightKit.window_life_material().get_shader_parameter(&"key_mix") != null else 0.0)), "the shared window material elsewhere keeps its own colours")
 	var tinted := 0
 	for node in level.get_tree().get_nodes_in_group(PropNode.GROUP):
@@ -2842,6 +2843,11 @@ func _test_midground_and_haze() -> void:
 			check(shown <= Midground.TARGET_ALBEDO + 0.01, "mid-ground %s is drawn darker than characters (albedo %.2f x tint %.2f)" % [prop.id, Midground.albedo_of(prop), (node as CanvasItem).modulate.get_luminance()])
 	check(tinted >= 3, "mid-ground pieces are drawn a step darker (%d)" % tinted)
 	await end_level(level)
+	var yard := await start_level(load("res://data/levels/ch2_loading.tres") as LevelData)
+	var yard_windows := yard._back_wall.window_material()
+	var lean: Variant = yard_windows.get_shader_parameter(&"key_mix") if yard_windows != null else null
+	check(lean != null and float(lean) > 0.5, "facade windows elsewhere lean toward the key light colour")
+	await end_level(yard)
 	var plain := await start_level(load("res://data/levels/level_01.tres") as LevelData)
 	var plain_windows := plain._back_wall.window_material() if plain._back_wall != null else null
 	check(plain_windows == null or is_zero_approx(float(plain_windows.get_shader_parameter(&"key_mix") if plain_windows.get_shader_parameter(&"key_mix") != null else 0.0)), "an area without a key light keeps its window colours")

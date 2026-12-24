@@ -81,6 +81,10 @@ def build_roof(kit, ground):
     # 天線的航空警示燈與東梯塔旁的三腳投光燈：原本兩盞都擲成壞燈，屋頂只剩遠處的窗光。燈具寫明、不會壞；投光燈壓低，只照梯塔前一片。
     area.fixed_lamps({(27, ground - 6): "obstruction_beacon"})
     area.fixed_lamps({(49, ground - 5): "tripod_flood"}, glow=0.3, energy=0.6)
+    # 廠房退到對街，前面是齊腰的女兒牆（BG-154）：原本一整排縮小的廠房立在腳邊，窗戶比凜的頭還小。天線與投光燈後面留天空。
+    area.buildings = [(0, "roof_across_factory", "0000", ["0315", "2140"], "0000"), (16, "street_parapet", "000", [], "000"),
+                      (28, "roof_across_factory", "000", ["413", "052", "241"], "000"), (40, "roof_across_factory", "00", ["30"], "00"),
+                      (48, "street_parapet", "000", [], "000")]
     # 背景拿掉近處那層電線桿剪影（疊在廠房立面前，和天線混在一起），留遠景城市與中景建築。
     area.backdrop = [layer for layer in kit.BACKDROP if layer[0] != "near_foreground"]
     # 冷卻機的維修平台（地圖線）：欄杆後面踩一階上去，平台盡頭有一包信用點，從地面看得到、要繞上去才拿得到。

@@ -5,6 +5,10 @@ extends RefCounted
 const PANEL_TILES := 4
 ## 一層樓至少這麼高（像素，約一扇門）才是走道旁邊的樓。
 const NEAR_STOREY := 56.0
+## 棟與棟高低差超過這麼多，高的那一棟就露出側面；側牆畫這麼寬（近的樓／退到後面的樓）。
+const BARE_SIDE_MIN := 10.0
+const BARE_SIDE_WIDTH := 4.0
+const BARE_SIDE_WIDTH_FAR := 2.0
 static var _facade_support: Dictionary = {}
 var columns := 0
 var _panel := 64.0
@@ -17,6 +21,11 @@ var ground := PackedFloat32Array()
 var deep := PackedFloat32Array()
 var modules: Array[Array] = []
 var support_rects: Array[Rect2] = []
+## 露在外面的樓側面（一路到地面，隔壁矮的樓會蓋掉下半截）：{"rect": Rect2 側牆（在樓的外緣）, "path": String, "from": Rect2 取自貼圖的哪一塊（0~1）, "right": bool,
+## "tone": Color, "roof": float 屋簷的高度（世界 y），不加屋簷是 INF}（BG-154）。
+var bare_sides: Array[Dictionary] = []
+## 每一欄看得見的屋頂（世界 y）：壓頂的圖上緣多半是透明的，不能直接拿圖的上緣比高低。沒有立面的欄是 INF。
+var visible_roof := PackedFloat32Array()
 ## 立面上真的會照到街上的光源：{"at": Vector2, "strength": float, "color": Color}（亮著的店面、門燈）。
 var street_lights: Array[Dictionary] = []
 
@@ -133,6 +142,40 @@ func setup(layout: LevelLayout, seed_value: int, theme: EnvironmentTheme) -> voi
 			modules[col] = parts
 			for part in parts:
 				support_rects.append(_opaque_wall_rect(part))
+	_find_bare_sides(theme)
+
+
+## 高的樓旁邊是比較矮的樓或天空：那一側補上牆的側面，不然整棟像一片切齊的紙板。只管照名單排好的樓。
+func _find_bare_sides(theme: EnvironmentTheme) -> void:
+	bare_sides.clear()
+	visible_roof.resize(columns)
+	visible_roof.fill(INF)
+	var level_roof := {}   # 欄 → 屋頂是平的；垮掉的壓頂（整張都不平）不加屋簷
+	for col in columns:
+		for part: Dictionary in modules[col]:
+			if is_equal_approx((part["rect"] as Rect2).position.y, facade_top[col]):
+				var solid := _opaque_wall_rect(part)
+				visible_roof[col] = solid.position.y
+				level_roof[col] = solid.size.y > 0.5
+	for col in columns:
+		var building := theme.building_at(col * PANEL_TILES) if theme != null else null
+		if modules[col].is_empty() or building == null or building.facade.low_wall:
+			continue
+		for right: bool in [false, true]:
+			var beside := col + (1 if right else -1)
+			if beside < 0 or beside >= columns or modules[beside].is_empty():
+				continue
+			if visible_roof[beside] - visible_roof[col] < BARE_SIDE_MIN:
+				continue
+			var near := not building.facade.distant
+			var wide := BARE_SIDE_WIDTH if near else BARE_SIDE_WIDTH_FAR
+			for part: Dictionary in modules[col]:
+				var face: Rect2 = part["rect"]
+				var share := wide / face.size.x
+				bare_sides.append({
+					"rect": Rect2(face.end.x if right else face.position.x - wide, face.position.y, wide, face.size.y), "path": part["path"],
+					"from": Rect2(1.0 - share if right else 0.0, 0.0, share, 1.0), "right": right,
+					"tone": part.get("tone", Color.WHITE), "roof": visible_roof[col] if level_roof.get(col, false) and near and is_equal_approx(face.position.y, facade_top[col]) else INF})
 
 
 ## 這個區段的立面要不要不規則的屋頂線（任一張立面寫了 varied_roofline）。

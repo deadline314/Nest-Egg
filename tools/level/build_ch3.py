@@ -483,7 +483,7 @@ def build_glass_edge():
         'near_foreground': [{'anchor': 'bottom', 'base': ['planter_edge'], 'pieces': ['rose_bush', 'planters'], 'rise': 14, 'spacing': [30, 120], 'scale': [0.6, 1.15], 'from': 0, 'to': 72}, {'anchor': 'top', 'pieces': ['foliage'], 'above': 175, 'spacing': [40, 120], 'from': 4, 'to': 22}, {'anchor': 'top', 'pieces': ['lanterns'], 'above': 175, 'spacing': [110, 260], 'from': 24, 'to': 72}]}
     # 四扇玻璃門開在正常大小的玻璃帷幕樓上（BG-143）：邊緣電梯、住宅內區、展示接待與候梯迴廊各在自己的樓裡，中間照舊露出遠處的樓。
     # 第 16～40 欄只有一道到腰的矮牆（BG-124）：第一次看見陽光的地方，後面是整片天空與天際線。
-    a.buildings = [(0, 'street_glass', '0110', [], '0100'), (16, 'street_parapet', '000000', [], '000000'), (40, 'street_glass', '101', [], '010'), (56, 'street_glass', '1010', [], '0100')]
+    a.buildings = [(0, 'street_glass', '0110', [], '0100'), (16, 'street_parapet', '000000', [], '000000'), (40, 'street_glass', '1010', [], '0100'), (56, 'street_glass', '1010', [], '0100')]
     a.features = {'landmark': '地上的光斑（x=20）與觀景框（x=30）', 'secret': '觀景框的塔頂花園遠景（可選）'}
     return a
 

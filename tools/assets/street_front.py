@@ -244,10 +244,11 @@ def window(c: Canvas, p: dict, rng: random.Random, cx, w: float, h: float, botto
         elif inside == "plant" and lit is not None:
             g = mul(lit, 0.26) + (235,)
             px = cx + w * 0.18
-            c.poly([(px - 2.6 * u, y1 - 5.0 * u), (px + 2.6 * u, y1 - 5.0 * u), (px + 1.9 * u, y1), (px - 1.9 * u, y1)], mul(lit, 0.25), None, glow=g)
-            for a in (-1.15, -0.65, -0.2, 0.25, 0.7, 1.1):
-                tip = (px + math.sin(a) * 7.0 * u, y1 - 5.0 * u - math.cos(a) * 7.5 * u)
-                c.poly([(px - 0.5 * u, y1 - 5.0 * u), (tip[0] - 0.8 * u, tip[1] + 1.4 * u), tip, (px + 0.6 * u, y1 - 5.0 * u)], mul(lit, 0.22), None, glow=g)
+            c.poly([(px - 3.4 * u, y1 - 5.6 * u), (px + 3.4 * u, y1 - 5.6 * u), (px + 3.4 * u, y1 - 4.4 * u), (px + 2.3 * u, y1), (px - 2.3 * u, y1), (px - 3.4 * u, y1 - 4.4 * u)], mul(lit, 0.25), None, glow=g)
+            # a round, clipped shrub on a short stem: thin leaves fanning out of the pot read as a hand pressed on the glass (BG-154)
+            c.rect(px - 0.5 * u, y1 - 8.0 * u, px + 0.5 * u, y1 - 5.4 * u, mul(lit, 0.22), None, glow=g)
+            for dx, dy, r in ((-2.6, 9.4, 2.5), (2.5, 9.0, 2.4), (0.0, 10.6, 3.0), (-1.3, 12.8, 2.3), (1.5, 12.6, 2.2)):
+                c.ellipse(px + dx * u, y1 - dy * u, r * u, r * 0.9 * u, mul(lit, 0.22), None, glow=g)
         for side in (-1, 1):  # curtains drawn back, three folds each
             ex = x0 if side < 0 else x1
             wide = w * (0.24 if lit is not None else 0.34)

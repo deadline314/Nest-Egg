@@ -16,6 +16,10 @@ const SEAM_COLOR := Color("333a40")
 const PILLAR_COLOR := Color("23282c")
 const FACADE_COLOR := Color("1b1f23")
 ## 一樓店面的光（BG-124）：強度 1 是一扇一個模組寬的店面櫥窗。
+## 樓的側面：光從左上來，朝右的那一面背光；屋簷壓在側牆上面，往外伸一點。
+const SIDE_LIT := Color(0.85, 0.85, 0.87)
+const SIDE_SHADED := Color(0.66, 0.66, 0.7)
+const EAVE_COLOR := Color("3a4147")
 const STREET_LIGHT_ENERGY := 0.55
 const STREET_LIGHT_RADIUS := 74.0
 const GLASS_COLOR := Color("0d1424")
@@ -150,11 +154,42 @@ func _draw_chunk(canvas: CanvasItem, rect: Rect2) -> void:
 	var panel := float(_tile * PANEL_TILES)
 	var first_col := int(rect.position.x / panel)
 	var last_col := mini(int(ceil(rect.end.x / panel)), _columns)
+	for side in geometry.bare_sides:  # 先畫：隔壁矮的樓蓋掉側牆的下半截
+		_draw_bare_side(canvas, side, rect)
 	for col in range(first_col, last_col):
 		if _outdoor[col] == 1:
 			_draw_facade(canvas, col, rect)
 		else:
 			_draw_interior(canvas, col, rect)
+	for side in geometry.bare_sides:
+		if side["roof"] < INF and (side["rect"] as Rect2).grow(12.0).intersects(rect):
+			_draw_eave(canvas, side)
+
+
+## 露在天空前面的樓側面：樓自己最邊緣的牆面往後轉過去。只畫這一塊範圍裡的部分，才不會蓋到別塊已經畫好的隔壁那棟。
+func _draw_bare_side(canvas: CanvasItem, side: Dictionary, rect: Rect2) -> void:
+	var whole: Rect2 = side["rect"]
+	var area := whole.intersection(rect)
+	if not area.has_area():
+		return
+	var texture := lit_texture(str(side["path"]), Vector2i(64, 64) * 4)
+	var from: Rect2 = side["from"]
+	var part := Rect2(from.position + (area.position - whole.position) / whole.size * from.size, area.size / whole.size * from.size)
+	var right: bool = side["right"]
+	canvas.draw_texture_rect_region(_clamped(texture), area, Rect2(part.position * texture.get_size(), part.size * texture.get_size()),
+			(side["tone"] as Color) * (SIDE_SHADED if right else SIDE_LIT))
+	canvas.draw_rect(Rect2(whole.position.x if right else whole.end.x - 1.0, area.position.y, 1.0, area.size.y), Color(0, 0, 0, 0.45))
+
+
+## 側牆頂上的一截屋簷，往外伸一點。
+func _draw_eave(canvas: CanvasItem, side: Dictionary) -> void:
+	var area: Rect2 = side["rect"]
+	var out := area.end.x + 3.0 if side["right"] else area.position.x - 3.0
+	var inner := area.position.x - 10.0 if side["right"] else area.end.x + 10.0
+	var eave := Rect2(minf(out, inner), side["roof"], absf(out - inner), 3.0)
+	canvas.draw_rect(Rect2(eave.position + Vector2(0, 3.0), Vector2(eave.size.x, 2.0)), Color(0, 0, 0, 0.4))
+	canvas.draw_rect(eave, EAVE_COLOR)
+	canvas.draw_rect(Rect2(eave.position, Vector2(eave.size.x, 0.75)), EAVE_COLOR.lightened(0.2))
 
 
 ## 牆面埋在實心地形裡的那幾列不畫（NE-581）：地形會整個蓋住，畫了只是多算一次燈光。

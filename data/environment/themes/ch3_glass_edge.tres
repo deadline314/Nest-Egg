@@ -38,9 +38,9 @@ cap = PackedInt32Array(0, 0, 0, 0, 0, 0)
 script = ExtResource("7_facade_building")
 from_tile = 40
 facade = ExtResource("8_street_glass")
-ground = PackedInt32Array(1, 0, 1)
+ground = PackedInt32Array(1, 0, 1, 0)
 floors = Array[PackedInt32Array]([])
-cap = PackedInt32Array(0, 1, 0)
+cap = PackedInt32Array(0, 1, 0, 0)
 
 [sub_resource type="Resource" id="Resource_4"]
 script = ExtResource("7_facade_building")
