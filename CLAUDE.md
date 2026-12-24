@@ -19,6 +19,8 @@
   - 已知失敗清單在 `tests/known_failures.txt`：只有「新的失敗」讓平行測試與 CI 不通過；修好一項就從清單刪掉
 - 使用者會同時用這台電腦：測試與截圖都在背景跑。會開視窗的 Godot 一律經過 `python tools/comfyui/gpu_lock.py -- <命令>`（看不見的桌面、低優先權、不出聲），不直接開；要給人看或玩才設 `NEST_EGG_FOREGROUND=1`
 - 截圖：`godot --path . res://tools/screenshot.tscn -- --out=<絕對路徑> [--scenario=<名稱>]`
+- 不想在自己的電腦排隊就丟到 GitHub 的機器跑（先提交改動）：`python tools/remote_run.py tests 套件1,套件2`、`python tools/remote_run.py shot --scenario=<名稱>`、`python tools/remote_run.py movie --scenario=<名稱> --seconds=5`；結果下載到 `D:/NestEggScratch/remote/<run id>/`
+  - 那邊沒有顯示卡，用軟體跑 Forward+：看得到光影與泛光，不能量效能；多組截圖用 ` -- ` 隔開會同時拍，用法細節在 `tools/remote_run.py` 開頭
 
 ## 3. 工作流程
 

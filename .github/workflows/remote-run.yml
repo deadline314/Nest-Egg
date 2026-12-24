@@ -1,0 +1,229 @@
+name: remote-run
+run-name: "remote-run ${{ inputs.ref }}"
+
+# 手動觸發：把測試、截圖、錄影丟到 GitHub 的機器跑，不用在自己的電腦排隊。平常用 tools/remote_run.py 觸發並取回結果。
+# 沒有顯示卡：畫面用軟體 Vulkan（lavapipe）＋虛擬螢幕（xvfb）跑 Forward+，光影與泛光都在，但速度不能拿來量效能。
+# 引擎與匯入結果沿用 tests.yml 在 main 存的快取，這裡只讀不寫。
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 要跑的分支或 commit
+        required: true
+        type: string
+      suites:
+        description: 測試套件，逗號分隔（可空）
+        type: string
+        default: ""
+      shots:
+        description: 截圖：給 tools/screenshot.tscn 的參數，一行一組（可空）
+        type: string
+        default: ""
+      movie:
+        description: 錄影：同上，一行一組（可空）
+        type: string
+        default: ""
+      seconds:
+        description: 每段錄影的秒數（1～60）
+        type: string
+        default: "5"
+
+permissions:
+  contents: read
+
+# 每次執行自成一組：不取消別人，也不被別人取消。
+concurrency:
+  group: remote-run-${{ github.run_id }}
+
+env:
+  GODOT_VERSION: "4.7.2-stable"
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      renders: ${{ steps.plan.outputs.renders }}
+    steps:
+      - name: Check the inputs and list the pictures
+        id: plan
+        env:
+          SUITES: ${{ inputs.suites }}
+          SHOTS: ${{ inputs.shots }}
+          MOVIE: ${{ inputs.movie }}
+          SECONDS_WANTED: ${{ inputs.seconds }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, shlex, sys
+          suites = os.environ["SUITES"].strip()
+          if suites and not re.fullmatch(r"[A-Za-z0-9_]+(,[A-Za-z0-9_]+)*", suites):
+              sys.exit("suites must be suite names separated by commas")
+          if not re.fullmatch(r"[1-9]|[1-5][0-9]|60", os.environ["SECONDS_WANTED"].strip()):
+              sys.exit("seconds must be a whole number from 1 to 60")
+          renders = []
+          for kind, text in (("shot", os.environ["SHOTS"]), ("movie", os.environ["MOVIE"])):
+              lines = [line.strip() for line in text.splitlines() if line.strip()]
+              for number, line in enumerate(lines, 1):
+                  shlex.split(line)  # 引號沒有成對時在這裡就停下來
+                  renders.append({"name": f"{kind}-{number}", "kind": kind, "args": line})
+          if not suites and not renders:
+              sys.exit("nothing to do: give suites, shots or movie")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write("renders=" + json.dumps(renders) + "\n")
+          PY
+
+  tests:
+    if: inputs.suites != ''
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      # 票的附件與美術原始檔很大，遊戲和測試都不讀，不下載。
+      - &checkout
+        name: Check out the game
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/pm/
+            !/art_src/
+
+      - &restore-engine
+        name: Restore the repaired Godot editor
+        uses: actions/cache/restore@v4
+        with:
+          path: work/godot-audio-safe/dist
+          key: godot-audio-linux-x86_64-ubuntu24-${{ hashFiles('tools/godot_audio/manifest.json', 'tools/godot_audio/*.patch', 'tools/godot_audio/build.py') }}
+
+      # 引擎由 tests.yml 編譯並存起來；這裡不重編（要一個多小時），沒有快取就直接說明並停下來。
+      - &verify-engine
+        name: Verify the repaired Godot editor
+        run: |
+          python3 tools/godot_audio/build.py --verify-only --github-env "$GITHUB_ENV" || {
+            echo "::error::No verified engine in the cache. Let the tests workflow finish once on main, then run this again."
+            exit 1
+          }
+
+      - &restore-import
+        name: Restore the import folder
+        id: import-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .godot
+          key: godot-import-${{ env.GODOT_VERSION }}-${{ hashFiles('project.godot', '**/*.import') }}
+          restore-keys: godot-import-${{ env.GODOT_VERSION }}-
+
+      - &import
+        name: Import what changed
+        env:
+          CACHED_IMPORT: ${{ steps.import-cache.outputs.cache-matched-key }}
+        run: |
+          "$GODOT" --headless --import || true
+          # 沒有快取時第一次匯入還不認得全部的類別，再跑一次。
+          [ -n "$CACHED_IMPORT" ] || "$GODOT" --headless --import || true
+
+      - name: Run the suites
+        env:
+          SUITES: ${{ inputs.suites }}
+          LOG_DIR: ${{ runner.temp }}/test-logs
+        run: |
+          set -o pipefail
+          mkdir -p "$LOG_DIR"
+          status=0
+          tools/run_tests_parallel.sh --only="$SUITES" 2>&1 | tee "$LOG_DIR/summary.log" || status=$?
+          # 名稱打錯的套件不會執行，也不會失敗：一定要看到每個套件的耗時才算跑過。
+          for suite in ${SUITES//,/ }; do
+            grep -qsE "^SUITE_TIME $suite " "$LOG_DIR"/shard_*.log || {
+              echo "NEW FAILURE: suite did not run (wrong name?): $suite" | tee -a "$LOG_DIR/summary.log"
+              status=1
+            }
+          done
+          exit $status
+
+      - name: Upload the test logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tests
+          path: ${{ runner.temp }}/test-logs/*.log
+          retention-days: 3
+
+  render:
+    if: needs.plan.outputs.renders != '[]'
+    needs: plan
+    name: ${{ matrix.render.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        render: ${{ fromJSON(needs.plan.outputs.renders) }}
+    steps:
+      - *checkout
+      - *restore-engine
+      - *verify-engine
+      - *restore-import
+
+      - name: Install the software renderer
+        env:
+          KIND: ${{ matrix.render.kind }}
+        run: |
+          packages=(mesa-vulkan-drivers libvulkan1 xvfb xauth libxcursor1 libxinerama1 libxrandr2 libxi6 libxkbcommon0)
+          [ "$KIND" = movie ] && packages+=(ffmpeg)
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends "${packages[@]}"
+
+      - *import
+
+      - name: Draw
+        env:
+          KIND: ${{ matrix.render.kind }}
+          RENDER_ARGS: ${{ matrix.render.args }}
+          SECONDS_WANTED: ${{ inputs.seconds }}
+          OUT: ${{ runner.temp }}/render
+          MOVIE_FILE: ${{ runner.temp }}/movie.avi
+          XDG_DATA_HOME: ${{ runner.temp }}/user-data
+        run: |
+          set -o pipefail
+          mkdir -p "$OUT" "$XDG_DATA_HOME"
+          log="$OUT/godot.log"
+          VK_DRIVER_FILES="$(ls /usr/share/vulkan/icd.d/lvp_icd*.json | head -1)"
+          export VK_DRIVER_FILES VK_ICD_FILENAMES="$VK_DRIVER_FILES"
+          mapfile -t render_args < <(python3 -c 'import os, shlex; print(*shlex.split(os.environ["RENDER_ARGS"]), sep="\n")')
+          # 軟體繪圖一秒只有幾格。固定每格的時間，等待與動畫才會和正常速度時停在同一個地方。
+          if [ "$KIND" = movie ]; then
+            engine_args=(--fixed-fps 30 --quit-after "$((SECONDS_WANTED * 30))" --write-movie "$MOVIE_FILE")
+          else
+            engine_args=(--fixed-fps 60)
+          fi
+          started=$SECONDS
+          status=0
+          xvfb-run -a -s "-screen 0 1920x1080x24" "$GODOT" --path . --rendering-driver vulkan --rendering-method forward_plus \
+            --audio-driver Dummy --resolution 1280x720 "${engine_args[@]}" \
+            res://tools/screenshot.tscn -- "${render_args[@]}" --out="$OUT" 2>&1 | tee "$log" || status=$?
+          echo "Drawing took $((SECONDS - started)) s"
+          source tools/test_filters.sh
+          if has_unexpected_errors "$log"; then
+            echo "::warning::The game printed script errors; see godot.log"
+          fi
+          grep -qE "Forward\+.*llvmpipe" "$log" || { echo "::error::The game did not run on Forward+ with the software renderer"; status=1; }
+          if [ "$KIND" = movie ]; then
+            ffmpeg -hide_banner -loglevel error -y -i "$MOVIE_FILE" -an -c:v libx264 -crf 18 -pix_fmt yuv420p -movflags +faststart "$OUT/movie.mp4" || status=1
+          elif [ -z "$(find "$OUT" -type f -not -name '*.log' -print -quit)" ]; then
+            echo "::error::No picture was saved; check the scenario name"
+            status=1
+          fi
+          exit $status
+
+      - name: Upload the pictures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.render.name }}
+          path: ${{ runner.temp }}/render
+          retention-days: 3

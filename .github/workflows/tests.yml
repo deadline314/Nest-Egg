@@ -91,6 +91,7 @@ jobs:
           python3 -B tools/story/test_dialogue_scan.py
           python3 -B tools/story/test_stage_weather.py
           python3 -B tools/story/test_story_i18n.py
+          python3 -B tools/test_remote_run.py
 
       # NE-280: retain audio, Wayland, accessibility and both renderers.
       # Save a verified engine before game tests so cancellation does not lose a build.
