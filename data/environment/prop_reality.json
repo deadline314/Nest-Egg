@@ -3286,7 +3286,7 @@
   "made_of": ["wood", "cloth"]
  },
  "sunlit_district__glass_balcony": {
-  "m": 2.28,
+  "m": 3.1,
   "kind": "reacts",
   "why": "樣品房裡照原尺寸搭的陽台",
   "who": "晴岸的建商",

@@ -292,23 +292,6 @@
    "fingerprint": "fed6641eab5d"
   },
   {
-   "scene": "ch2_t_s19_done",
-   "actor": "ali",
-   "code": "limb_cut",
-   "occluder": "id=chen_rain",
-   "reason": "NE-501：阿梨把陳女士的雨衣摺好、雨帽疊在上面放在自己膝上，蓋住的是大腿；手臂在雨衣上面、完整看得到。",
-   "ticket": "NE-501",
-   "fingerprint": "6fd1751be9b2"
-  },
-  {
-   "scene": "ch2_t_s13_cut",
-   "actor": "xiaowei",
-   "occluder": "id=family_exit_frame",
-   "reason": "NE-552：小薇穿過門口，量到的那一格正好在門框立柱後面。",
-   "ticket": "NE-552",
-   "fingerprint": "f48e6eb618d7"
-  },
-  {
    "scene": "ch6_t_bath_care",
    "actor": "k",
    "occluder": "pos=[256.0, 184.0]",
@@ -332,7 +315,7 @@
    "occluder": "id=basement_door",
    "reason": "NE-575：老K走進櫃台後面的地下室門下樓，經過門洞的那一刻頭本來就在門框後面。",
    "ticket": "NE-575",
-   "fingerprint": "4b3375fb23e3"
+   "fingerprint": "163bd14afbec"
   },
   {
    "scene": "ch5_t_shop_search",
@@ -341,7 +324,7 @@
    "occluder": "id=basement_door",
    "reason": "NE-575：老K走進櫃台後面的地下室門下樓，經過門洞的那一刻頭本來就在門框後面。",
    "ticket": "NE-575",
-   "fingerprint": "e951f29fc985"
+   "fingerprint": "dfece2623f48"
   },
   {
    "scene": "ch3_t_c22_door",
@@ -350,7 +333,7 @@
    "occluder": "id=kettle",
    "reason": "NE-575：老K站在餐桌後面說話，桌上的水壺擋住他腰側一小塊；餐桌在他前面，水壺也該在他前面。",
    "ticket": "NE-575",
-   "fingerprint": "e4b22feab552"
+   "fingerprint": "0a08dec21574"
   },
   {
    "scene": "ch3_t_c22_room_set",
@@ -359,7 +342,7 @@
    "occluder": "id=kettle",
    "reason": "NE-575：老K站在餐桌後面說話，桌上的水壺擋住他腰側一小塊；餐桌在他前面，水壺也該在他前面。",
    "ticket": "NE-575",
-   "fingerprint": "c198835cd7ae"
+   "fingerprint": "853339dd1479"
   },
   {
    "scene": "ch3_t_c22_room_unset",
@@ -368,7 +351,7 @@
    "occluder": "id=kettle",
    "reason": "NE-575：老K站在餐桌後面說話，桌上的水壺擋住他腰側一小塊；餐桌在他前面，水壺也該在他前面。",
    "ticket": "NE-575",
-   "fingerprint": "5356bc90f913"
+   "fingerprint": "d200ed66b3ab"
   },
   {
    "scene": "ch4_t_note_open",
@@ -422,7 +405,7 @@
    "occluder": "id=rent_window_front",
    "reason": "代收窗口的職員坐在窗台裡面，窗台本來就擋住她的上身下緣；臉、手和桌上的契約都看得到。",
    "ticket": "NE-617",
-   "fingerprint": "a6208ed32ea9"
+   "fingerprint": "7beb6f6e1ad2"
   },
   {
    "scene": "ch2_t_s08_contract_revisit",
@@ -431,16 +414,7 @@
    "occluder": "id=rent_window_front",
    "reason": "代收窗口的職員坐在窗台裡面，窗台本來就擋住她的上身下緣；臉、手和桌上的契約都看得到。",
    "ticket": "NE-617",
-   "fingerprint": "2a86f0c32bc7"
-  },
-  {
-   "scene": "ch6_t_ending_shop",
-   "actor": "k",
-   "code": "limb_cut",
-   "occluder": "id=counter_rag",
-   "reason": "老K滑倒時抹布掉在他腳前、靠鏡頭這一側，本來就會蓋到一點腳；上身、臉和手都看得到。",
-   "ticket": "ST-86",
-   "fingerprint": "ea5ac54d9aa1"
+   "fingerprint": "9d934b9ba865"
   }
  ]
 }

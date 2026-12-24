@@ -514,7 +514,7 @@ def build_showroom():
     a.stand(60, 'Ⓤ')
     a.prop('clearwater__sill_with_coin', 60, y=19, support='wall', react='showroom_late_shade')  # 整扇窗連著下面的牆，底邊在地板
     a.prop('clearwater__plain_wall_clock', 57, y=12, support='wall')
-    a.prop('sunlit_district__glass_balcony', 65)   # 照原尺寸搭的樣品陽台（BG-124）
+    a.prop('sunlit_district__glass_balcony', 65)   # 照原尺寸搭的樣品陽台（BG-124）：門比人高、椅面到膝蓋（BG-155）
     a.stand(76, 'ⅶ')
     for x in (12, 34, 42, 61, 73):
         a.lamp(x, 9)

@@ -392,7 +392,7 @@
 | `sunlit_district__glass_window_wall` | 落地玻璃牆 | 夾層出口的大片玻璃，外面是陽光與淡藍的天；凜第一次看到真正的陽光。 | 2.6 m | 完成 |
 | `sunlit_district__street_tree_planter` | 整齊的行道樹與花槽 | 修剪成圓球的行道樹種在白色花槽裡；乾淨得不像港區。 | 3.2 m | 完成 |
 | `sunlit_district__white_bench` | 白色長椅 | 乾淨的白色公園長椅，日光下的第一個座位。 | 0.85 m | 完成 |
-| `sunlit_district__glass_balcony` | 白色玻璃陽台 | 乾淨的玻璃陽台，欄杆上掛著白色的花盆與一條晾乾的毛巾。 | 2.6 m | 完成 |
+| `sunlit_district__glass_balcony` | 白色玻璃陽台 | 乾淨的玻璃陽台，欄杆上掛著白色的花盆與一條晾乾的毛巾。 | 3.5 m | 完成 |
 | `sunlit_district__street_clock` | 街頭立鐘 | 街邊的立柱鐘，指針與樹影一樣整齊。 | 3.0 m | 完成 |
 | `sunlit_district__flower_planters` | 花槽與白花 | 一排白色花槽，開滿白色與淡黃的花。 | 0.8 m | 完成 |
 | `sunlit_district__sorting_bins` | 分類垃圾桶 | 三個顏色分明的垃圾桶：白、淡藍、淡綠，乾淨得沒有一點污漬。 | 1.0 m | 完成 |

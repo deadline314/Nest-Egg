@@ -6122,7 +6122,7 @@
 		"res://data/levels/ch6_harbor_plaza.tres": {
 			"layout": "res://data/levels/ch6_harbor_plaza_map.json",
 			"level_sha256": "cb4c492406854431c8689b6957763fd7bce97e3c7a579529bc76a668b152ff0f",
-			"layout_sha256": "d3f813210c983fd1e088624f3c81ac79345f037eedd11494dba74c5cb09606ba",
+			"layout_sha256": "c73aeac5701ea8401529dead0c8cdaf6f2ba44ecfcf8e3bb2db3126dc7e17a32",
 			"paths": {
 				"res://art/environment/scene_props/mezzanine/mezzanine__grating_stairs.png": true,
 				"res://art/environment/scene_props/mezzanine/mezzanine__grating_stairs_n.png": false,

@@ -181,8 +181,9 @@ def plaza(people):
     room.prop("harbor_plaza__plaza_benches", 42)
     # 廣播牌（NE-568）：沿用廣場大螢幕，面板先熄著，播出去的頁才亮（data/environment/prop_reactions.json）；旁邊的公告欄釘公共稿。
     room.prop("harbor_plaza__notice_board_plaza", 47, dx=4)
-    for name, react in (("notice_sheet", None), ("notice_page_1", "ch6_board_page_1"), ("notice_pages_2_3", "ch6_board_pages_2_3")):
-        room.prop(f"harbor_plaza__{name}", 47, dx=8.5, dy=-23.5, ground=True, support="prop",
+    # 三張同大小、同位置疊著：稿紙底下的透明邊會被當成離地的距離，要扣回來才對得上底板。
+    for name, blank, react in (("notice_sheet", 0.0, None), ("notice_page_1", 12.16, "ch6_board_page_1"), ("notice_pages_2_3", 1.04, "ch6_board_pages_2_3")):
+        room.prop(f"harbor_plaza__{name}", 47, dx=8.5, dy=round(-23.5 - blank, 2), ground=True, support="prop",
                   support_id="harbor_plaza__notice_board_plaza", support_x=47, support_dy=34.5, **({"react": react} if react else {}))
     room.prop("harbor_plaza__plaza_screen", BOARD_COL)
     for name, dx, react in (("screen_panes", 14.2, None), ("screen_page_1", 14.2, "ch6_board_page_1"),

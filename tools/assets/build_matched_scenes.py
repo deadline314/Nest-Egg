@@ -9,6 +9,7 @@
   factory_office_clear.webp           舊廠辦公室，保險櫃、桌椅、佈告欄已抹掉
   clearwater_clear.webp               樣品房，窗邊的木椅已抹掉
   clearwater_reception_clear.webp     樣品房接待處，牆邊的盆栽已抹掉
+  white_curtains.png                  地圖上白窗簾的原圖
   revival_lounge_clear.webp           復原館，舊吧台凳子落在地上的部分已抹掉
 擺設直接讀 art/environment/scene_props/ 的地圖貼圖，那邊換圖之後要重跑一次。
 
@@ -275,9 +276,43 @@ CHAIR_LEFT, CHAIR_BASE = 1038, 612
 TABLE_LEFT, TABLE_BASE = 878, 592
 
 
+# 椅子後面那片窗簾的下襬：左緣、右邊接到窗框旁那一褶，兩端離地的高度。抹掉原本的椅子時補得太硬，邊緣一格一格的。
+HEM_LEFT, HEM_RIGHT, HEM_TOP, HEM_BOTTOM = 1101, 1143, 584.0, 594.5
+
+
+def curtain_hem(canvas: Image.Image) -> None:
+    """重畫那段下襬：順著布褶微微起伏、柔邊，收一條淡淡的摺邊；窗簾左邊多出來的一小塊還給踢腳板。"""
+    a = np.asarray(canvas.convert("RGB"), np.float32).copy()
+    a[560:584, HEM_LEFT - 5:HEM_LEFT] = a[560:584, HEM_LEFT - 8:HEM_LEFT - 7]
+    floor = a[570:602, HEM_LEFT - 8].copy()
+    floor[:14] = floor[14]
+    y = np.arange(570, 602, dtype=np.float32)
+    a[584:602, HEM_LEFT - 5:HEM_LEFT] = floor[14:, None]
+    for x in range(HEM_LEFT, HEM_RIGHT):
+        t = (x - HEM_LEFT) / (HEM_RIGHT - HEM_LEFT)
+        edge = HEM_TOP + (HEM_BOTTOM - HEM_TOP) * t + 1.1 * np.sin(t * 4.5 * np.pi)
+        cloth = a[576, x] * (1.0 - 0.13 * np.clip(1.0 - np.abs(y - edge + 1.2), 0.0, 1.0))[:, None]
+        cover = np.clip(edge - y + 0.5, 0.0, 1.0)[:, None]
+        a[570:602, x] = cloth * cover + floor * (1.0 - cover)
+    canvas.paste(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)))
+
+
+BED_RAIL = (118, 297, 621, 644)  # 床側板靠床頭那一段（左、右、上、下）：原圖比右邊薄一截，中間錯開一階
+
+
+def bed_rail(canvas: Image.Image) -> None:
+    """把床側板接成一整條：左半段補到和右半段一樣厚，再抹掉中間那條接縫。"""
+    x0, x1, y0, y1 = BED_RAIL
+    canvas.paste(canvas.crop((x1 + 4, y0, x1 + 4 + x1 - x0, y1)).transpose(Image.Transpose.FLIP_LEFT_RIGHT), (x0, y0))
+    top = y0 - 11  # 被子的下緣
+    canvas.paste(canvas.crop((x1 - 30, top, x1 - 12, y1)), (x1 - 12, top))
+
+
 def showroom() -> None:
     art = prop_art("clearwater", "window_chair")
     canvas = Image.open(SRC / "clearwater_clear.webp").convert("RGBA")
+    curtain_hem(canvas)
+    bed_rail(canvas)
     right = CHAIR_LEFT + round((art.shape[1] - CHAIR_SPLIT) * CHAIR_SCALE)
     shade(canvas, [(CHAIR_LEFT - 76, 592), (CHAIR_LEFT, 596), (right, 600), (right - 2, 612), (CHAIR_LEFT + 6, 613)], 3, 0.34, (150, 118, 88))
     shade(canvas, [(TABLE_LEFT - 40, 584), (TABLE_LEFT + 8, 582), (TABLE_LEFT + 46, 588), (TABLE_LEFT + 6, 592)], 2, 0.3, (150, 118, 88))
@@ -382,8 +417,36 @@ def coin_window() -> None:
         print(ident, picture.size)
 
 
+# --- 樣品房：掛在地圖上的白窗簾 --------------------------------------------------------------------------
+CURTAIN_SHADE = (0.50, 0.70)  # 褶子的暗處、亮處：原圖八成是純白，手電筒一照整塊死白
+CURTAIN_FOLDS = (0.17, 0.255, 0.335, 0.42, 0.505, 0.60, 0.685, 0.79, 0.88, 0.965)  # 每個吊環底下鼓一褶（占圖寬）
+CURTAIN_ROD = 14  # 桿子與吊環到第幾列為止，照舊
+
+
+def white_curtain() -> None:
+    """照原圖壓暗，並從每個吊環往下補一道布褶；輪廓、綁帶、桿子不動。"""
+    art = np.asarray(Image.open(SRC / "white_curtains.png").convert("RGBA"), np.float32).copy()
+    high, wide = art.shape[:2]
+    x = np.arange(wide, dtype=np.float32) / wide
+    folds = np.array(CURTAIN_FOLDS)
+    low, top = CURTAIN_SHADE
+    for y in range(CURTAIN_ROD, high):
+        down = (y - CURTAIN_ROD) / (high - CURTAIN_ROD)
+        # 左半邊被綁帶收到旁邊，褶子跟著往綁帶靠；右半邊直直垂下，只微微歪。
+        lean = folds + 0.012 * np.sin(folds * 40 + down * 3.0) - np.where(folds < 0.42, (folds - 0.2) * 0.8 * np.sin(min(down / 0.55, 1.0) * np.pi / 2), 0.0)
+        place = np.interp(x, lean, np.arange(len(folds)))
+        ridge = 0.5 + 0.5 * np.cos((place - np.round(place)) * 2 * np.pi)  # 1＝鼓出來，0＝凹進去
+        soft = 0.55 + 0.45 * np.sin((place * 2.3 + 0.7) + down * 1.5) ** 2  # 每一褶深淺不同，不是一排一樣的條紋
+        tone = low + (top - low) * (1.0 - soft * (1.0 - ridge))
+        art[y, :, :3] *= tone[:, None] * np.array([1.0, 1.0, 1.02])
+    art[:CURTAIN_ROD, :, :3] *= 0.8
+    out = ROOT / "art/environment/scene_props/clearwater/clearwater__white_curtains.png"
+    Image.fromarray(np.clip(art, 0, 255).astype(np.uint8)).save(out, optimize=True)
+    print(out.name, (wide, high))
+
+
 BUILDS = {"harbor": harbor, "hideout": hideout, "clinic": clinic, "rooftop": rooftop, "office": office,
-          "showroom": showroom, "lounge": lounge, "glass_wall": glass_wall, "coin_window": coin_window}
+          "showroom": showroom, "lounge": lounge, "glass_wall": glass_wall, "coin_window": coin_window, "white_curtain": white_curtain}
 
 
 def main() -> int:
