@@ -9,6 +9,7 @@
   15
  ],
  "_說明": "近戰武器的招式組（欄位說明見 data/feel/melee.json 的 _說明）。新增欄位：shape（box 面前矩形／arc 扇形）、height（矩形高，0＝身高）、arc_degrees（扇形總角度）、min_range（近身死角，這段距離內打不到）、aim_follow（跟著準星揮）、sweep（出招區間內每影格判定，同一目標只算一次）、hitstop（命中頓幀秒數）、pose（slash 斜斬／overhead 劈砍／thrust 刺擊／sweep 橫掃，對應角色動作 rin.melee_<pose>）。每揮的電量消耗在武器資料（WeaponData 的 magazine_size、ammo_per_shot、reload_time）。",
+ "flow": true,
  "combo": [
   "stab_1",
   "stab_2",
@@ -160,29 +161,37 @@
      "stop": true
     },
     {
-     "t": 0.2,
+     "t": 0.098,
      "angle": 1.3,
      "reach": 7.2,
      "tilt": -1.42,
      "stop": true
     },
     {
-     "t": 0.48,
+     "t": 0.133,
+     "angle": 1.42,
+     "reach": 6.6,
+     "tilt": -1.52,
+     "stop": true
+    },
+    {
+     "t": 0.431,
      "angle": 0.16,
-     "reach": 8.9,
+     "reach": 6.0,
      "tilt": -0.16
     },
     {
-     "t": 0.62,
+     "t": 0.609,
      "angle": 0.12,
-     "reach": 9.3,
+     "reach": 6.1,
      "tilt": -0.12
     },
     {
-     "t": 0.8,
-     "angle": 0.45,
-     "reach": 11.6,
-     "tilt": -0.7
+     "t": 0.76,
+     "angle": 0.2,
+     "reach": 6.1,
+     "tilt": -0.2,
+     "stop": true
     },
     {
      "t": 1.0,
@@ -202,8 +211,8 @@
    },
    "feet": {
     "front": [
-     0.18,
-     0.48,
+     0.067,
+     0.627,
      3.0
     ],
     "settle": 0.7
@@ -271,28 +280,37 @@
      "stop": true
     },
     {
-     "t": 0.2,
+     "t": 0.098,
      "angle": 1.15,
      "reach": 6.8,
      "tilt": -1.3,
      "stop": true
     },
     {
-     "t": 0.48,
-     "angle": -0.12,
-     "reach": 9.4
+     "t": 0.133,
+     "angle": 1.28,
+     "reach": 6.2,
+     "tilt": -1.38,
+     "stop": true
     },
     {
-     "t": 0.62,
+     "t": 0.432,
+     "angle": -0.12,
+     "reach": 7.9,
+     "tilt": 0.0
+    },
+    {
+     "t": 0.609,
      "angle": -0.16,
-     "reach": 9.8,
+     "reach": 8.0,
      "tilt": 0.02
     },
     {
-     "t": 0.8,
-     "angle": 0.35,
-     "reach": 11.6,
-     "tilt": -0.6
+     "t": 0.76,
+     "angle": -0.08,
+     "reach": 8.0,
+     "tilt": -0.04,
+     "stop": true
     },
     {
      "t": 1.0,
@@ -312,11 +330,11 @@
    },
    "feet": {
     "back": [
-     0.3,
-     0.55,
-     3.0
+     0.096,
+     0.627,
+     4.0
     ],
-    "settle": 0.7
+    "settle": 0.78
    },
    "evade_after": 0.04,
    "evade_windup": true
@@ -343,7 +361,7 @@
    "min_range": 0,
    "aim_follow": false,
    "sweep": true,
-   "hitstop": 0.0,
+   "hitstop": 0.1,
    "pose": "mono_dagger_flurry",
    "trail": {
     "radius": 20,
@@ -382,28 +400,29 @@
     },
     {
      "t": 0.2,
-     "angle": 0.3,
-     "reach": 4.8,
-     "tilt": -3.1,
+     "angle": 0.24,
+     "reach": 4.7,
+     "tilt": -3.09,
      "stop": true
     },
     {
-     "t": 0.48,
+     "t": 0.442,
      "angle": 0.12,
-     "reach": 9.4,
+     "reach": 6.2,
      "tilt": -0.3
     },
     {
-     "t": 0.62,
+     "t": 0.611,
      "angle": 0.5,
-     "reach": 9.8,
+     "reach": 6.3,
      "tilt": 0.08
     },
     {
-     "t": 0.8,
-     "angle": 0.8,
-     "reach": 12.2,
-     "tilt": 0.05
+     "t": 0.77,
+     "angle": 0.85,
+     "reach": 10.4,
+     "tilt": 0.1,
+     "stop": true
     },
     {
      "t": 1.0,
@@ -423,11 +442,11 @@
    },
    "feet": {
     "front": [
-     0.3,
-     0.55,
-     6.0
+     0.144,
+     0.57,
+     8.0
     ],
-    "settle": 0.72
+    "settle": 0.8
    },
    "evade_after": 0.07,
    "evade_windup": true
@@ -494,27 +513,29 @@
     },
     {
      "t": 0.2,
-     "angle": 1.55,
-     "reach": 11.5,
-     "tilt": -0.2,
+     "angle": 1.6,
+     "reach": 11.4,
+     "tilt": -0.18,
      "stop": true
     },
     {
-     "t": 0.48,
+     "t": 0.436,
      "angle": 0.35,
      "reach": 13.8,
      "tilt": -0.1
     },
     {
-     "t": 0.62,
+     "t": 0.61,
      "angle": -0.55,
-     "reach": 13.6
+     "reach": 13.6,
+     "tilt": 0.0
     },
     {
-     "t": 0.8,
-     "angle": -0.8,
+     "t": 0.76,
+     "angle": -0.82,
      "reach": 12.4,
-     "tilt": 0.3
+     "tilt": -0.03,
+     "stop": true
     },
     {
      "t": 1.0,
@@ -534,12 +555,12 @@
    },
    "feet": {
     "back": [
-     0.3,
-     0.6,
+     0.16,
+     0.578,
      -6.0
     ],
     "front": [
-     0.4,
+     0.273,
      0.66,
      -3.0
     ],
@@ -733,36 +754,51 @@
    },
    "path": [
     {
-     "t": 0,
+     "t": 0.0,
      "angle": 1.06,
      "reach": 11.7,
      "tilt": -1.4,
      "stop": true
     },
     {
-     "t": 0.24,
+     "t": 0.165,
      "angle": 1.6,
      "reach": 6.4,
      "tilt": -1.5,
      "stop": true
     },
     {
-     "t": 0.48,
+     "t": 0.2,
+     "angle": 1.74,
+     "reach": 6.0,
+     "tilt": -1.6,
+     "stop": true
+    },
+    {
+     "t": 0.416,
      "angle": 0.24,
-     "reach": 9.0,
+     "reach": 7.2,
      "tilt": -0.2
     },
     {
-     "t": 0.62,
+     "t": 0.606,
      "angle": 0.16,
-     "reach": 9.4,
+     "reach": 7.6,
      "tilt": -0.14
     },
     {
-     "t": 0.8,
-     "angle": 0.45,
-     "reach": 11.6,
-     "tilt": -0.7
+     "t": 0.78,
+     "angle": 0.22,
+     "reach": 7.5,
+     "tilt": -0.18,
+     "stop": true
+    },
+    {
+     "t": 0.91,
+     "angle": 1.0,
+     "reach": 11.4,
+     "tilt": -1.36,
+     "stop": true
     },
     {
      "t": 1.0,
@@ -782,8 +818,8 @@
    },
    "feet": {
     "front": [
-     0.2,
-     0.46,
+     0.111,
+     0.57,
      6.0
     ],
     "settle": 0.76
