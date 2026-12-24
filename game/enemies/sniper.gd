@@ -15,10 +15,16 @@ const RECOVER_TIME := 0.7
 const SWEEP_THIN_ALPHA := 0.6
 const LASER_EXTRA := 80.0
 const LOSE_SIGHT_COOLDOWN := 0.8
+## 瞄準鏡碎了以後（NE-610）：雷射一直晃（弧度），開火前這幾秒才停住，停在主角頭上這麼高的地方。
+const SHAKE := 0.11
+const SETTLED_SECONDS := 0.4
+const MISS_ABOVE := 40.0
 
 var _aim := Vector2.LEFT
 var _cooldown := 0.6
 var _flash_index := -1
+var scope_broken := false
+var _true_aim := Vector2.LEFT  ## 沒有晃的那條線（鏡子碎了才和 _aim 不同）
 
 
 func _setup_states() -> void:
@@ -59,7 +65,8 @@ func _sweep_enter() -> void:
 	velocity.x = 0.0
 	_face_target()
 	# 雷射先從槍口前方水平出發，再慢慢轉向玩家。
-	_aim = Vector2(facing, 0.15).normalized()
+	_true_aim = Vector2(facing, 0.15).normalized()
+	_aim = _true_aim
 
 
 func _sweep_tick(delta: float) -> void:
@@ -69,11 +76,12 @@ func _sweep_tick(delta: float) -> void:
 		fsm.transition(&"idle")
 		return
 	_face_target()
-	var desired := (_target_point() - _muzzle()).angle()
-	var current := _aim.angle()
+	var desired := (_target_point() - Vector2(0.0, MISS_ABOVE if scope_broken else 0.0) - _muzzle()).angle()
+	var current := _true_aim.angle()
 	var diff := wrapf(desired - current, -PI, PI)
 	var step := clampf(diff, -data.ability_speed * delta, data.ability_speed * delta)
-	_aim = Vector2.RIGHT.rotated(current + step)
+	_true_aim = Vector2.RIGHT.rotated(current + step)
+	_aim = _shaken(1.0)
 	if fsm.time_in_state >= data.ability_time:
 		fsm.transition(&"lock")
 
@@ -86,6 +94,9 @@ func _lock_enter() -> void:
 
 func _lock_tick(_delta: float) -> void:
 	velocity.x = 0.0
+	if scope_broken:
+		# 停住之後的那條線才是子彈要走的路，看得到再躲。
+		_aim = _shaken(clampf((data.telegraph_time - fsm.time_in_state - SETTLED_SECONDS) * 5.0, 0.0, 1.0))
 	# 雷射停住：閃爍三次，每次點亮時嗶一聲。
 	var period := data.telegraph_time / float(FLASHES)
 	var index := mini(FLASHES - 1, int(fsm.time_in_state / period))
@@ -96,6 +107,13 @@ func _lock_tick(_delta: float) -> void:
 		_shoot(data.projectile, _aim)
 		Fx.kick(-_aim, 3.0)
 		fsm.transition(&"recover")
+
+
+## 沒有鏡子扶著，手一直在找目標：amount 是晃多大（0＝停住）。
+func _shaken(amount: float) -> Vector2:
+	if not scope_broken:
+		return _true_aim
+	return _true_aim.rotated(SHAKE * amount * (0.65 * sin(_anim_time * 7.3) + 0.35 * sin(_anim_time * 12.1)))
 
 
 func _recover_tick(_delta: float) -> void:
@@ -126,9 +144,17 @@ func _show_telegraph() -> void:
 	var phase := laser_phase()
 	if phase <= 0.0:
 		return
+	if fsm.is_in(&"sweep") and not scope_broken:
+		telegraph_fx().glint(_eye_point(), 0.55, _eye_color(), EYE_GLOW)
 	var lock := lerpf(0.35, 1.0, telegraph_progress()) if fsm.is_in(&"lock") else 0.0
 	# 鎖定後一亮一暗倒數；暗的那一拍光點還在，看得到瞄著哪裡。
 	_aim_beam(_muzzle(), _aim, lock * phase, Palette.DANGER, _laser_length())
+
+
+## 會反光的是瞄準鏡，鏡子碎了就換回面罩。
+func _eye_point() -> Vector2:
+	var scope := weapon_part_point(&"scope")
+	return scope if scope.is_finite() else super._eye_point()
 
 
 func _draw_body(color: Color) -> void:

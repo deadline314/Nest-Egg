@@ -1,6 +1,9 @@
 {
- "_說明": "敵人斷腿試玩（NE-604）的清單。foe 是敵人資料的路徑，distance 是站在玩家右邊幾格。場地和霰彈槍重彈試玩同一塊：有箱子、有落差、右邊有牆。",
+ "_說明": "敵人打得壞的部位試玩（NE-604、NE-610）的清單。foe 是敵人資料的路徑，distance 是站在玩家右邊幾格，friends 是同伴（守衛）各站幾格。場地和霰彈槍重彈試玩同一塊：有箱子、有落差、右邊有牆。",
  "fights": [
-  {"id": "reclaimer", "name": "回收員：斷一條腿，爬過來抓腳踝", "level": "res://tools/dev_jump/heavy_shot_level.tres", "foe": "res://data/enemies/reclaimer.tres", "distance": 12}
+  {"id": "reclaimer", "name": "回收員：斷一條腿，爬過來抓腳踝", "level": "res://tools/dev_jump/heavy_shot_level.tres", "foe": "res://data/enemies/reclaimer.tres", "distance": 12},
+  {"id": "grunt", "name": "守衛：打拿槍的手", "level": "res://tools/dev_jump/heavy_shot_level.tres", "foe": "res://data/enemies/grunt.tres", "distance": 11},
+  {"id": "sniper", "name": "狙擊手：打瞄準鏡", "level": "res://tools/dev_jump/heavy_shot_level.tres", "foe": "res://data/enemies/sniper.tres", "distance": 15},
+  {"id": "flamer", "name": "噴火兵：打背後的罐子一下", "level": "res://tools/dev_jump/heavy_shot_level.tres", "foe": "res://data/enemies/flamer.tres", "distance": 9, "friends": [12, 14]}
  ]
 }

@@ -227,7 +227,7 @@ func _test_soak() -> void:
 
 ## 部位累積傷害（NE-604）：只算打在那個部位的、先說快壞了再說壞了、各說一次；沒寫資料的敵人沒有這個物件。
 func _test_part_wear() -> void:
-	check(PartWear.for_enemy(&"grunt", 100) == null, "enemies without part data keep no wear")
+	check(PartWear.for_enemy(&"no_such_enemy", 100) == null, "enemies without part data keep no wear")
 	for id: String in RigLibrary.load_json(PartWear.PATH)["enemies"]:
 		var boss_file := "res://data/bosses/%s.json" % id
 		check(not FileAccess.file_exists(boss_file) or not RigLibrary.load_json(boss_file).has("parts"), "%s wears out in one place only, not in part_breaks.json and in its boss data" % id)

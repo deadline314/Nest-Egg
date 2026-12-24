@@ -115,5 +115,5 @@ func _physics_process(_delta: float) -> void:
 	var pulse := 0.6 + 0.4 * sin(_time * (14.0 if hurt else 4.0))
 	_fx.charge(to_global(Vector2(_drawn_x - _drawn_facing, -5.0)), pulse * 0.6, Palette.DANGER if hurt else Palette.WARNING, 4.0)
 	if hurt:
-		var leak := Vector2(-_facing * 3.0, 3.0 + sin(_time * 20.0))
-		_fx.flame(to_global(leak), to_global(leak + Vector2(-_facing * 11.0, -5.0)), 0.7, 4.0)
+		var leak := Vector2(_drawn_x - _drawn_facing * 3.0, 3.0 + sin(_time * 20.0))
+		_fx.flame(to_global(leak), to_global(leak + Vector2(-_drawn_facing * 11.0, -5.0)), 0.7, 4.0)

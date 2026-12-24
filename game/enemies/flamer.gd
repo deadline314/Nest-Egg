@@ -73,6 +73,7 @@ func _ready() -> void:
 	tank.setup(maxi(1, data.ability_damage), data.projectile)
 	tank.follow(facing, TANK_OFFSET)
 	tank.exploded.connect(_on_tank_exploded)
+	tank.health.damaged.connect(_on_tank_hit)
 
 
 func has_tank() -> bool:
@@ -85,6 +86,7 @@ func is_burning() -> bool:
 
 func _on_stunned() -> void:
 	if fsm.is_in(&"ignite") or fsm.is_in(&"burn"):
+		_stop_flame()
 		fsm.transition(&"recover")
 
 
@@ -95,11 +97,21 @@ func _on_defeated(_info: DamageInfo) -> void:
 		tank.visible = false
 
 
+## 罐子挨了一下還沒爆：管線破了（part_breaks.json 的 tank，NE-610）。
+func _on_tank_hit(info: DamageInfo) -> void:
+	if _wear == null or is_dying() or tank.health.current <= 0:
+		return
+	info.bone = &"tank"
+	_wear_part(info)
+
+
 ## 燃料罐爆炸：牠被炸得暈眩（爆炸傷害已由爆炸本身造成）。
 func _on_tank_exploded(_tank: FuelTank) -> void:
 	if is_dying():
 		return
 	_stop_flame()
+	if reaction != null:
+		reaction._finish()
 	stun(data.stagger_duration)
 
 

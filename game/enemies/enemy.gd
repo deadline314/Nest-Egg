@@ -129,6 +129,8 @@ const GUARD_SPACING := 26.0
 const GUARD_LOOK_FRAMES := 10
 ## 被打到卻還沒發現玩家：往她那邊找幾秒。
 const HIT_ALERT_SECONDS := 3.0
+## 子彈碰到身體之後再往前看這麼遠，有沒有穿過武器上的部位（像素，約一把長槍）。
+const THROUGH_REACH := 34.0
 
 ## 場上的屍體（由舊到新）。
 static var _corpses: Array[Enemy] = []
@@ -171,6 +173,10 @@ var _rig_input := RigInput.new()
 var _parts: Array[Dictionary] = []
 ## 專屬特效（art/vfx/enemies/<id>.json）：腳步、受擊、死亡、招式狀態切換。
 var _wear: PartWear  ## 會壞的部位（data/combat/part_breaks.json）；沒寫的敵人是 null
+## 打壞他身上的東西之後正在演的反應（NE-610）；平常是 null。
+var reaction: PartReaction
+## 手上現在拿的武器外觀（槍被打掉時是空的、拔手槍後是手槍）；一開始是 data.rig_weapon。
+var held_weapon := ""
 var vfx: EnemyVfx
 var _vfx_state: StringName = &""
 
@@ -336,8 +342,8 @@ func _build_components() -> void:
 		_build_creature()
 	_build_hurt_parts()
 	_update_hurt_parts()  # 還沒走過第一格就先歸位，頭的受擊框不會留在腳底
-	_build_outline()
 	_wear = PartWear.for_enemy(data.id, data.max_health)
+	_build_outline()
 	# 自帶光源的敵人（資料的 Light 群組有設定才會有）。
 	EnemyGlow.attach(self)
 
@@ -464,7 +470,41 @@ func _fill_outline(outline: BodyOutline) -> bool:
 	for entry in _parts:
 		if entry["bone"] == &"":
 			outline.add_box(entry["box"])
+	if _wear != null and rig != null:
+		for part: StringName in _wear.on_weapon():
+			outline.add_strand(_weapon_line.bind(part), null, part)
 	return true
+
+
+## 武器上打得壞的一小塊（瞄準鏡）：part_breaks.json 的 on_weapon 是武器貼圖上的 [x0, y0, x1, y1, 半寬]。壞了就不再擋子彈。
+func _weapon_line(out: PackedVector2Array, part: StringName) -> float:
+	var line := _wear.weapon_line(part)
+	if line.is_empty() or held_weapon != data.rig_weapon:
+		return 0.0
+	var grip := RigLibrary.vec2(rig.weapon_def().get("grip"))
+	var xf := rig.weapon_root().get_global_transform().scaled_local(Vector2.ONE * rig.weapon_scale())
+	out.append(xf * (Vector2(line[0], line[1]) - grip))
+	out.append(xf * (Vector2(line[2], line[3]) - grip))
+	return line[4] * xf.y.length()
+
+
+## 子彈先擦到握槍的手，但彈道接下來會穿過武器上那一塊（瞄準鏡），也算打中它。
+func _shot_through(part: StringName, info: DamageInfo) -> bool:
+	var line := PackedVector2Array()
+	var half := _weapon_line(line, part)
+	if line.size() != 2 or not info.contact_point.is_finite() or info.knockback.is_zero_approx():
+		return false
+	var end := info.contact_point + info.knockback.normalized() * THROUGH_REACH
+	var near := Geometry2D.get_closest_points_between_segments(info.contact_point, end, line[0], line[1])
+	return near[0].distance_to(near[1]) <= half
+
+
+## 武器上那一塊現在在哪裡（世界座標的中點）；沒有或已經壞了是 INF。
+func weapon_part_point(part: StringName) -> Vector2:
+	var line := PackedVector2Array()
+	if _wear != null and rig != null:
+		_weapon_line(line, part)
+	return (line[0] + line[1]) * 0.5 if line.size() == 2 else Vector2.INF
 
 
 ## 子彈靠近到多近才開始細算：現在的外形，加上手腳伸直、蹲下、轉身會多出來的範圍（左右一樣寬）。
@@ -510,7 +550,7 @@ func _build_rig() -> void:
 		rig.queue_free()
 		rig = null
 		return
-	rig.set_weapon(data.rig_weapon)
+	hold_weapon(data.rig_weapon)
 	rig.enable_turn()
 	rig.footstep_db = ENEMY_FOOTSTEP_DB
 	# 骨架畫在敵人自身的疊加圖層（預兆線、標記）之下。
@@ -522,6 +562,13 @@ func _build_rig() -> void:
 	_rig_input.run_speed = maxf(40.0, data.move_speed * 2.0)
 	_rig_input.ready_profile = CombatReadiness.profile_for(rig.skin_id)
 	_rig_input.ready_seed = absi(int(global_position.x) / 7 + int(global_position.y) / 16)  # 同一個人每次一樣，站在旁邊的不一樣
+
+
+## 換手上的武器外觀；空字串＝空手。
+func hold_weapon(id: String) -> void:
+	held_weapon = id
+	if rig != null:
+		rig.set_weapon(id)
 
 
 func _drive_rig(delta: float) -> void:
@@ -641,6 +688,10 @@ func _update_rig_action() -> void:
 	if _flight.pose() != &"":
 		_rig_input.action = _flight.pose()
 		_rig_input.action_t = _flight.pose_progress()
+		return
+	if reaction != null:
+		_rig_input.action = reaction.pose
+		_rig_input.action_t = reaction.pose_progress()
 		return
 	_rig_input.action = action
 	if action == &"":
@@ -839,7 +890,10 @@ func _physics_process(delta: float) -> void:
 		if rig != null and rig.animator != null and rig.animator.is_gun_knocked():
 			rig.refresh_weapon_aim(_rig_input)  # 槍被打開只是畫面：瞄準與開火照沒被打開的槍口算
 		if entrance == null or not entrance.tick(delta):
-			fsm.tick(delta)
+			if reaction != null:
+				reaction.tick(delta)
+			else:
+				fsm.tick(delta)
 			_hold_at_hazard_edge()
 	_tick_alert_voice(delta)
 	_tick_vfx()
@@ -1144,19 +1198,39 @@ func _on_damaged(info: DamageInfo) -> void:
 	if info.launch != null:
 		_take_launch(info)
 	_on_hit(info)
-	if _wear != null and health.current > 0:
+	if _wear != null and health.current > 0 and _parts_can_break():
 		_wear_part(info)
+
+
+## 反應接手之前：手上的動作收掉、停頓歸零。回傳原本還要站不穩幾秒，由反應接著演完。
+func take_over() -> float:
+	var dazed := maxf(_stun_left, _flinch_left)
+	_telegraph_left = 0.0
+	_on_stunned()
+	_stun_left = 0.0
+	_flinch_left = 0.0
+	return dazed
+
+
+## 現在身上的東西打不打得壞；演不了反應的時候（還在牆外往上爬）回 false，這一下只算普通傷害。
+func _parts_can_break() -> bool:
+	return true
 
 
 ## 會壞的部位累積挨的傷害（PartWear）。子彈自己知道打中哪根骨頭；刀和爆炸看碰到的點。
 func _wear_part(info: DamageInfo) -> void:
 	if info.bone == &"" and hurtbox.outline != null and info.contact_point.is_finite():
 		info.bone = hurtbox.outline.bone_at(info.contact_point)
+	elif info.is_projectile and rig != null:
+		for part: StringName in _wear.on_weapon():
+			if _shot_through(part, info):
+				info.bone = part
 	match _wear.take(info.bone, info.amount):
 		PartWear.Change.WORN:
 			_on_limb_worn(_wear.part, _wear.bone)
 		PartWear.Change.BROKEN:
-			_on_limb_broken(_wear.part, _wear.bone, info)
+			if _wear.reaction.is_empty() or PartReaction.start(self, _wear.reaction, info) == null:
+				_on_limb_broken(_wear.part, _wear.bone, info)
 
 
 ## 命中的火花放在哪裡：往子彈來的那一側退一點、不高過肩膀，不蓋住臉。打中頭（弱點）時留在頭的高度，只退開。
@@ -1332,6 +1406,9 @@ func _on_died(info: DamageInfo) -> void:
 		rig.turn = null
 		rig.reset_physics_interpolation()
 	AttackTokens.enemy_release(self)
+	if reaction != null:
+		reaction.stop()
+		reaction = null
 	set_deferred(&"collision_layer", 0)
 	hurtbox.enabled = false
 	if contact != null:
@@ -1455,7 +1532,7 @@ func _core_point() -> Vector2:
 
 
 func _muzzle() -> Vector2:
-	if rig != null and not data.rig_weapon.is_empty():
+	if rig != null and not held_weapon.is_empty():
 		return rig.muzzle_global()
 	return _center() + Vector2(facing * data.body_size.x * 0.5, 0)
 
@@ -1476,7 +1553,7 @@ func _face_target() -> void:
 func _direction_to_target() -> Vector2:
 	var target := _target_point()
 	var from := _muzzle()
-	if rig != null and not data.rig_weapon.is_empty() and _is_target_close():
+	if rig != null and not held_weapon.is_empty() and _is_target_close():
 		from = global_position - Vector2(0.0, rig.anchor_height())
 	return (target - from).normalized()
 

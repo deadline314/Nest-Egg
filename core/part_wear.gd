@@ -11,6 +11,8 @@ const PATH := "res://data/combat/part_breaks.json"
 ## 這一次讓狀況改變的是哪個部位、打在哪根骨頭上。
 var part: StringName = &""
 var bone: StringName = &""
+## 那個部位壞掉時要演的反應（資料的 reaction，見 PartReaction）；沒寫是空的。
+var reaction: Dictionary = {}
 
 var _parts: Array[Dictionary] = []
 
@@ -29,7 +31,12 @@ static func for_enemy(id: StringName, max_health: int) -> PartWear:
 		if share <= 0.0 or share >= 1.0 or not bones is Array or (bones as Array).is_empty():
 			push_error("[PartWear] %s 的 enemies.%s.%s 要有 bones（骨頭名開頭的清單）與 health（0～1，占總生命幾成），這個部位不會壞" % [PATH, id, name])
 			continue
-		wear._parts.append({"id": StringName(name), "bones": PackedStringArray(bones), "left": maxi(1, roundi(max_health * share)),
+		var spec: Variant = entry.get("reaction", {})
+		var line: Variant = entry.get("on_weapon", [])
+		if not spec is Dictionary or not line is Array or not (line as Array).size() in [0, 5]:
+			push_error("[PartWear] %s 的 enemies.%s.%s：reaction 要是物件、on_weapon 要有 5 個數字（x0, y0, x1, y1, 半寬），這個部位不會壞" % [PATH, id, name])
+			continue
+		wear._parts.append({"reaction": spec, "on_weapon": PackedFloat32Array(line), "id": StringName(name), "bones": PackedStringArray(bones), "left": maxi(1, roundi(max_health * share)),
 				"worn_at": floori(max_health * share * clampf(float(entry.get("worn_at", 0.5)), 0.0, 1.0)), "worn": false})
 	return wear if not wear._parts.is_empty() else null
 
@@ -42,6 +49,7 @@ func take(hit_bone: StringName, amount: int) -> Change:
 		entry["left"] = int(entry["left"]) - amount
 		part = entry["id"]
 		bone = hit_bone
+		reaction = entry["reaction"]
 		if int(entry["left"]) <= 0:
 			return Change.BROKEN
 		if not entry["worn"] and int(entry["left"]) <= int(entry["worn_at"]):
@@ -49,6 +57,23 @@ func take(hit_bone: StringName, amount: int) -> Change:
 			return Change.WORN
 		return Change.NONE
 	return Change.NONE
+
+
+## 畫在武器上的部位（瞄準鏡）。
+func on_weapon() -> Array[StringName]:
+	var result: Array[StringName] = []
+	for entry in _parts:
+		if not (entry["on_weapon"] as PackedFloat32Array).is_empty():
+			result.append(entry["id"])
+	return result
+
+
+## 那個部位在武器貼圖上的位置 [x0, y0, x1, y1, 半寬]；不在武器上或已經壞了是空的。
+func weapon_line(id: StringName) -> PackedFloat32Array:
+	for entry in _parts:
+		if entry["id"] == id and int(entry["left"]) > 0:
+			return entry["on_weapon"]
+	return PackedFloat32Array()
 
 
 static func _covers(bones: PackedStringArray, hit_bone: StringName) -> bool:

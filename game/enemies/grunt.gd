@@ -55,6 +55,10 @@ func is_entering() -> bool:
 	return _leg < _route.size()
 
 
+func _parts_can_break() -> bool:
+	return not is_entering()
+
+
 ## 被叫來的人在畫面外也照樣走過來，不跟著離玩家太遠的敵人一起休眠。
 func _uses_activation_culling() -> bool:
 	return _route.is_empty() and super._uses_activation_culling()
@@ -201,7 +205,7 @@ func _set_out_of_reach(value: bool) -> void:
 	if shadow != null:
 		shadow.visible = not value
 	if rig != null:
-		rig.set_weapon("" if value else data.rig_weapon)
+		rig.set_weapon("" if value else held_weapon)
 
 
 func _climb_tick(delta: float) -> void:

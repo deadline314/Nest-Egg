@@ -78,9 +78,10 @@ func add_box(box: Hurtbox) -> void:
 	_parts.append(part)
 
 
-## 觸手、蟲身：一條有粗細的線。box 是它自己的部位（可以沒有）。
-func add_strand(points: Callable, box: Hurtbox = null) -> void:
+## 觸手、蟲身、武器上的瞄準鏡：一條有粗細的線。box 是它自己的部位（可以沒有）；bone 是打中時回報的名字。
+func add_strand(points: Callable, box: Hurtbox = null, bone: StringName = &"") -> void:
 	var part := Part.new()
+	part.bone = bone
 	part.strand = points
 	part.box = box
 	_parts.append(part)

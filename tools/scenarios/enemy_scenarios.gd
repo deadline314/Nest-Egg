@@ -123,6 +123,7 @@ const SCENARIOS := {
 	"boss_fights": "res://tools/scenarios/boss_fights_scenario.gd",
 	"broken_legs": "res://tools/scenarios/broken_legs_scenario.gd",
 	"body_light": "res://tools/scenarios/body_light_scenario.gd",
+	"part_reactions": "res://tools/scenarios/part_reactions_scenario.gd",
 	"hit_outline": "res://tools/scenarios/hit_outline_scenario.gd",
 	"hit_outline_sheet": "res://tools/scenarios/hit_outline_sheet_scenario.gd",
 	"readiness": "res://tools/scenarios/readiness_scenario.gd",

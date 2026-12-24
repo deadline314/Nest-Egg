@@ -168,8 +168,8 @@ const STANCE_TRAVEL := Vector3(1.16, 0.92, 1.42)
 const YAW_DEPTH := Vector2(2.2, 4.1)
 const YAW_JOINTS: Array[Array] = [[&"leg_front_upper", &"leg_back_upper"], [&"arm_front_upper", &"arm_back_upper"]]
 ## 動作資料裡不是骨頭角度的欄位，與它們在姿勢裡的名字。
-const BODY_FIELDS: Array[String] = ["hip_x", "hip_y", "yaw_hip", "yaw_chest"]
-const BODY_KEYS: Array[StringName] = [&"_hip_x", &"_hip_y", &"_yaw_hip", &"_yaw_chest"]
+const BODY_FIELDS: Array[String] = ["hip_x", "hip_y", "yaw_hip", "yaw_chest", "weapon_angle"]
+const BODY_KEYS: Array[StringName] = [&"_hip_x", &"_hip_y", &"_yaw_hip", &"_yaw_chest", &"_weapon_angle"]
 ## 揮刀時頭往前衝多快，頭髮與衣襬就往後甩多少；後腳離髖多遠（腿長比例）腳跟開始踮、踮滿，與踮多高（弧度）。
 const WHIP_HAIR := 0.55
 const HEEL_FROM := 0.35
@@ -261,6 +261,7 @@ var _land_x := 0.0
 var _land_v := 0.0
 ## 待機：腳固定在地上（重心轉移）時兩腳的固定位置（骨架空間 x，前腳與後腳）、這一格是不是待機、固定的權重。
 var _idle_on := false
+var _action_plants := false  ## 這段動作寫了 plant：站定時兩腳踩在原地，身體壓低就是屈膝
 var _idle_pin_w := 0.0
 var _kneel_w := 0.0
 var _kneel_parts := false  # 跪姿的專屬零件（前大腿用坐姿畫的那一塊）有沒有換上
@@ -594,7 +595,7 @@ func update(delta: float, input: RigInput) -> void:
 	var floor_pose := input.on_floor and not input.dead and not input.dashing and not is_lying()
 	var ground_idle := bool(_motion["grounding"])
 	# A braced guard uses the same planted targets when still and the normal stance/swing cycle when moving.
-	var can_pin := floor_pose and ground_idle and not input.crouching and _idle_on and not input.staggered \
+	var can_pin := floor_pose and ground_idle and not input.crouching and (_idle_on or _action_plants and not _gait_on) and not input.staggered \
 			and (not input.blocking or bool(_motion["block"]["plant_feet"]))
 	var gait_goal := 1.0 if _gait_on and floor_pose else 0.0
 	var pin_goal := 1.0 if can_pin else 0.0
@@ -2578,12 +2579,14 @@ func _apply_action(delta: float, input: RigInput, target: Dictionary) -> void:
 		else:
 			RigLibrary.report_once("action:" + str(input.action), "[HumanoidAnimator] %s 沒有專屬動作「%s」" % [ACTIONS_PATH, input.action])
 	if def.is_empty():
+		_action_plants = false
 		# 近戰被打斷：和招式路徑同一個權重淡出（NE-488）；其他動作照舊每秒 10 淡出。
 		_action_w = minf(_action_w, input.melee_clip_weight) if input.melee_clip_weight >= 0.0 else move_toward(_action_w, 0.0, 10.0 * delta)
 	else:
 		_action_skip_ik = bool(def.get("skip_ik", false))
 		_action_air_legs = bool(def.get("air_legs", false))
 		_action_lying = bool(def.get("lying", false))
+		_action_plants = bool(def.get("plant", false))
 		_action_land_kick = float(def.get("land_kick", 0.0))
 		_action_sharpness = clampf(float(def.get("sharpness", POSE_SHARPNESS)), POSE_SHARPNESS, 120.0)
 		_action_weapon_angle = float(def["weapon_angle"]) if def.has("weapon_angle") else NAN
@@ -2594,6 +2597,8 @@ func _apply_action(delta: float, input: RigInput, target: Dictionary) -> void:
 		else:
 			_action_w = move_toward(_action_w, 1.0, float(def.get("blend", 12.0)) * delta)
 		_action_pose = _sample_action(def, clampf(input.action_t, 0.0, 1.0), input.action)
+		if _action_pose.has(&"_weapon_angle"):  # 武器的角度也寫在 key 裡：撿起來、拔出來時跟著轉
+			_action_weapon_angle = _action_pose[&"_weapon_angle"]
 	if _action_w <= 0.0:
 		return
 	# 空中招寫的腿只在離地時算數；著地後約 0.07 秒內還給站姿，屈膝吸收的力道才看得到。

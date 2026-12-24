@@ -1,8 +1,20 @@
 {
- "description": "打得壞的部位（PartWear 讀取，NE-604、NE-610）。enemies.<敵人 id>.<部位名>：bones 是骨頭名的開頭（打中這些骨頭都算這個部位，骨頭名見 art/rigs/<外觀>.json）；health 是總生命的幾成，累積打掉這麼多就壞；worn_at 是剩下幾成時先看得出快壞了。這些傷害照樣從總生命扣，不會多出血量。壞了之後做什麼寫在敵人自己的 _on_limb_broken。沒寫的敵人和以前一樣。data/bosses 裡已經寫了 parts 的頭目不要寫在這裡，不然同一發會算兩次。",
+ "description": "打得壞的部位（PartWear 讀取，NE-604、NE-610）。enemies.<敵人 id>.<部位名>：bones 是骨頭名的開頭（打中這些骨頭都算這個部位，骨頭名見 art/rigs/<外觀>.json）；health 是總生命的幾成，累積打掉這麼多就壞；worn_at 是剩下幾成時先看得出快壞了。這些傷害照樣從總生命扣，不會多出血量。壞了之後做什麼寫在敵人自己的 _on_limb_broken。reaction 是壞掉時只有他會做的事（PartReaction）：kind 是 game/enemies/reactions 裡的檔名，其餘是那種反應自己的設定，寫在各檔開頭；沒寫就呼叫 _on_limb_broken。on_weapon 是畫在手上武器的部位在武器貼圖上的位置 [x0, y0, x1, y1, 半寬]。沒寫的敵人和以前一樣。data/bosses 裡已經寫了 parts 的頭目不要寫在這裡，不然同一發會算兩次。",
  "enemies": {
   "reclaimer": {
    "legs": {"bones": ["leg_", "foot_"], "health": 0.3, "worn_at": 0.5}
+  },
+  "grunt": {
+   "gun_hand": {"bones": ["hand_", "arm_front_lower", "arm_back_lower"], "health": 0.5,
+    "reaction": {"kind": "drop_gun", "pose": "grunt", "sidearm": "pistol", "rests_on": [[74, 62], [155, 26]], "run": 92, "give_up": 2.4}}
+  },
+  "sniper": {
+   "scope": {"bones": ["scope"], "health": 0.25, "on_weapon": [98, 9, 128, 9, 16],
+    "reaction": {"kind": "broken_scope", "pose": "sniper.blinded", "run": 84, "away": 110}}
+  },
+  "flamer": {
+   "tank": {"bones": ["tank"], "health": 0.1,
+    "reaction": {"kind": "fuel_jet", "pose": "flamer.spin", "seconds": 2.3, "push": 88, "reach": 58, "damage": 1}}
   }
  }
 }
