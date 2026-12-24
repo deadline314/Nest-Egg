@@ -269,7 +269,7 @@
   "en": {
    "display_name": "Copy of Public Report P17",
    "description": "The report says 100 people in the batch, with 3% attrition. Eight numbers in the footnote weren't counted.",
-   "body": "Monthly Report 17 tracks 100 anchors from the same batch, numbered R17-001 to R17-100. It concludes that 3 need ongoing care, an attrition rate of 3%. A line of small print says eight numbers were transferred to the ledger office and not counted: R17-012, 018, 024, 037, 053, 067, 082, 096."
+   "body": "Monthly Report 17 tracks 100 anchors from the same batch, numbered R17-001 to R17-100. It concludes that 3 need ongoing care, an attrition rate of 3%. A line of small print says eight numbers were transferred to the ledger office and not counted: R17-012, R17-018, R17-024, R17-037, R17-053, R17-067, R17-082, and R17-096."
   }
  },
  "ch3_review_slip": {
