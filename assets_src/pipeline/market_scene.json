@@ -3,6 +3,18 @@
  "styles": {
   "market": "Anime cel-shaded background painting in the style of Studio Trigger's Cyberpunk Edgerunners: flat colour areas, clean ink outlines, hard-edged two-tone cel shading, seen perfectly straight from the front like a flat theatre flat, no perspective, no vanishing point, a completely deserted place where nobody is present, overcast grey rainy daylight, wet surfaces, muted but clear local colours (faded red, cream, teal, rust brown, grey concrete), clearly lighter than a night scene."
  },
+ "facade_street": {
+  "id": "street_stall",
+  "clean": {
+   "market_stall_g0": [[131, 142, 147, 150]],
+   "market_stall_g2": [[92, 124, 113, 130], [98, 130, 112, 134], [43, 122, 62, 127], [43, 134, 52, 140], [51, 141, 60, 145]]
+  },
+  "parts": {
+   "g": {"pictures": ["market_stall_g0", "market_stall_g1", "market_stall_g2"], "height": 88},
+   "b": {"pictures": ["market_shop_b0", "market_shop_b1"], "height": 72},
+   "cap": {"pictures": ["market_shop_cap0"], "height": 12, "crop": [0.36, 0.7]}
+  }
+ },
  "images": [
   {
    "id": "market_stall_g0",

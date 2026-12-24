@@ -10,6 +10,11 @@ opaque PNG module plus a flat normal map (`_n.png`) and a glow layer (`_glow.png
 Pipeline key "facade_variants": true (or {"off": share}) also writes two variants per module so a row of buildings
 does not read as wallpaper (NE-462): `<stem>_o` (same picture, each painted lamp switched off with probability `off`,
 default 0.5) and `<stem>_m` (mirrored, drawn again). List them in the FacadeData next to (or instead of) the originals.
+
+Pipeline key "facade_street": the same pictures at the size Rin can use (door and awning over her head). Each picture
+covers two modules (128 world px) and is cut in half: picture n becomes modules 2n and 2n+1 of "<id>_<part>". Per part:
+{"pictures": [ids], "height": world px, "crop": [top, bottom] rows kept (0..1), "lift": empty share on top (sky)}.
+"clean" lists rectangles per picture (picture px) painted flat: marks that would read as fake lettering at this size.
 """
 from __future__ import annotations
 
@@ -21,7 +26,7 @@ from pathlib import Path
 
 import numpy as np
 
-from PIL import Image, ImageDraw, ImageEnhance
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).parent))
@@ -129,6 +134,39 @@ def below_module(spec: dict) -> bool:
     return True
 
 
+STREET_SCALE = 4   # texture px per world px, like the other street_* facades
+STREET_WIDTH = 128  # two 64 px modules
+
+
+def street_modules(cfg: dict, entries: list[dict]) -> bool:
+    spec = cfg["facade_street"]
+    by_id = {e["id"]: e for e in entries}
+    for part, rule in spec["parts"].items():
+        height = int(rule["height"]) * STREET_SCALE
+        top, bottom = rule.get("crop", [0.0, 1.0])
+        lift = round(height * float(rule.get("lift", 0.0)))
+        for n, picture in enumerate(rule["pictures"]):
+            img = Image.open(ROOT / by_id[picture]["facade_png"]).convert("RGB")
+            for x0, y0, x1, y1 in spec.get("clean", {}).get(picture, []):
+                patch = np.asarray(img.crop((x0, y0, x1, y1))).reshape(-1, 3)
+                img.paste(tuple(int(v) for v in np.median(patch, axis=0)), (x0, y0, x1, y1))
+            img = img.crop((0, round(img.height * top), img.width, round(img.height * bottom)))
+            img = img.resize((STREET_WIDTH * STREET_SCALE, height - lift), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.6, 90, 2))
+            wall = Image.new("RGBA", (img.width, height), (0, 0, 0, 0))
+            wall.paste(img, (0, lift))
+            half = img.width // 2
+            for side in range(2):
+                dst = (ROOT / by_id[picture]["facade_png"]).with_name(f"{spec['id']}_{part}{n * 2 + side}.png")
+                piece = wall.crop((side * half, 0, (side + 1) * half, height))
+                piece.save(dst)
+                normal = Image.new("RGBA", piece.size, (128, 128, 255, 0))
+                normal.putalpha(piece.getchannel("A"))
+                normal.save(dst.with_name(dst.stem + "_n.png"))
+                Image.new("RGBA", piece.size, (0, 0, 0, 0)).save(dst.with_name(dst.stem + "_glow.png"))
+            print(f"ok    {picture:20} -> {spec['id']}_{part}{n * 2}, {n * 2 + 1}")
+    return True
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--pipeline", default="market_scene")
@@ -143,6 +181,8 @@ def main() -> int:
         spec = cfg["facade_variants"]
         off_share = float(spec.get("off", 0.5)) if isinstance(spec, dict) else 0.5
         ok = all([variants(e, off_share) for e in entries]) and ok
+    if cfg.get("facade_street"):
+        ok = street_modules(cfg, entries) and ok
     if cfg.get("facade_below"):
         ok = below_module(cfg["facade_below"]) and ok
     return 0 if ok else 1

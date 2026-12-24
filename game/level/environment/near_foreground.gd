@@ -27,6 +27,8 @@ const COMBAT_RISE := 9.0
 const HEAD_CLEAR := 84.0
 ## 垂掛物預設從走道往上多高的地方垂下來。
 const DEFAULT_ABOVE := 175.0
+## 垂掛物上方的鋼索往上畫多長（世界像素），一定接出畫面。
+const HANG_WIRE := 260.0
 ## 敵人出生點左右多遠算戰鬥範圍。
 const COMBAT_REACH := 160.0
 ## 比走道捲動得快多少（鏡頭每移動 1 像素多移 DRIFT），位移上限。
@@ -371,6 +373,14 @@ func build(placements: Array[Dictionary], fill: Color, rim: Color, rim_strength:
 		sprite.material = _material(sway, entry["anchor"] == "top", entry.get("rim_all", false) == true, fill, rim, rim_strength, rim_direction)
 		sprite.set_instance_shader_parameter(&"rim_texels", RIM_WIDTH / scale_factor)
 		add_child(sprite)
+		# 吊著它的鋼索往上接出畫面（BG-154）：鏡頭抬高時才不會看到一根橫桿浮在天空裡。
+		for at: Variant in (library()[str(entry["id"])] as Dictionary).get("hung_by", []):
+			var wire := Line2D.new()
+			var x := float(at) * region.size.x
+			wire.points = PackedVector2Array([Vector2(x, 4.0), Vector2(x, -HANG_WIRE / scale_factor)])
+			wire.width = 1.0 / scale_factor
+			wire.default_color = fill
+			sprite.add_child(wire)
 		_drifting.append(sprite)
 		_base_x.append(rect.position.x)
 		_half_width.append(rect.size.x * 0.5)

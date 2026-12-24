@@ -603,7 +603,7 @@
 		"res://data/levels/ch1_prologue.tres": {
 			"layout": "res://data/levels/ch1_prologue_map.json",
 			"level_sha256": "1b6656a673f17ad757c379b4c3008c11470cd7de588120117fca718c83de39f9",
-			"layout_sha256": "033f8a9536a145dc45f93f164ff57a16a0b7f5bff615a14aca1ca6efa60add77",
+			"layout_sha256": "e46775989fd17213e549c1777a58554d0299d214e45aa4d8c279af5fd97535f1",
 			"paths": {
 				"res://art/environment/scene_props/harbor_street/harbor_street__umbrella_stand.png": true,
 				"res://art/environment/scene_props/harbor_street/harbor_street__umbrella_stand_n.png": false,
@@ -939,7 +939,7 @@
 		"res://data/levels/ch1_street.tres": {
 			"layout": "res://data/levels/ch1_street_map.json",
 			"level_sha256": "6fb51dd9893774d50c95db12ff0aacde9c1ade63d4dd6d441fa3ef6ae14b2459",
-			"layout_sha256": "0f0c79a8d1e986165f586f3c5356239a19a0240e2134e1da392502e455af0b3b",
+			"layout_sha256": "112dee28201858a0ab0544c4933fd1195b85d5371e52e8e4e71ba1f55a66738d",
 			"paths": {
 				"res://art/environment/scene_props/harbor_street/harbor_street__chained_stall.png": true,
 				"res://art/environment/scene_props/harbor_street/harbor_street__chained_stall_n.png": false,
@@ -1195,7 +1195,7 @@
 		"res://data/levels/ch1_vault.tres": {
 			"layout": "res://data/levels/ch1_vault_map.json",
 			"level_sha256": "797f835b53b3dfc4eb8e43c5d135e26b240396da49fa93060f987679c44ad086",
-			"layout_sha256": "919971201497cfe451d602f2468d599ea9670953ec31e88db92d011188388f92",
+			"layout_sha256": "5787f93abd9ce0043cd570ebc2d8b7159df45633fdf1a86373388d72aa7679db",
 			"paths": {
 				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__open_container.png": true,
 				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__open_container_n.png": false,
@@ -1377,7 +1377,7 @@
 		"res://data/levels/ch1_warehouse.tres": {
 			"layout": "res://data/levels/ch1_warehouse_map.json",
 			"level_sha256": "9efa1883bcda320a426ff690a31fe20bfdae98f77a93479cc746f8a147084f43",
-			"layout_sha256": "561bdb1d14b6b0e9bf34633828c34a0cde382d382996d5dfae4262c2eb339298",
+			"layout_sha256": "fe03ded3e766c0c64bec64b97442197365bef8805215ad4f0d200ac6de9cd283",
 			"paths": {
 				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__watchdog_dock.png": true,
 				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__watchdog_dock_n.png": false,
@@ -4783,7 +4783,7 @@
 		"res://data/levels/ch4_ward_lamp_bay.tres": {
 			"layout": "res://data/levels/ch4_ward_lamp_bay_map.json",
 			"level_sha256": "c0c75889a639412f674ef09b15c60677f9525b2679562ce917c6188bd2f76f84",
-			"layout_sha256": "3716c2b952a7f3d607335281e35c5c832f27435c799f98a4cdf64adb2dc28d4e",
+			"layout_sha256": "f0d67f6fde1520cba23432796b5e34ffb3a016b56318e63b47e61991c863c905",
 			"paths": {
 				"res://art/environment/scene_props/nursing_ward/nursing_ward__rain_window_wide.png": true,
 				"res://art/environment/scene_props/nursing_ward/nursing_ward__rain_window_wide_n.png": false,

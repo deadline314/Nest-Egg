@@ -174,15 +174,6 @@
           "kind": "EnemyData",
           "glyph": "d",
           "old_cell": [
-            186,
-            11
-          ]
-        },
-        {
-          "id": "drone",
-          "kind": "EnemyData",
-          "glyph": "d",
-          "old_cell": [
             148,
             13
           ]
@@ -246,15 +237,6 @@
           "kind": "EnemyData",
           "glyph": "g",
           "old_cell": [
-            84,
-            19
-          ]
-        },
-        {
-          "id": "sweeper",
-          "kind": "EnemyData",
-          "glyph": "g",
-          "old_cell": [
             98,
             19
           ]
@@ -265,15 +247,6 @@
           "glyph": "g",
           "old_cell": [
             111,
-            19
-          ]
-        },
-        {
-          "id": "sweeper",
-          "kind": "EnemyData",
-          "glyph": "g",
-          "old_cell": [
-            138,
             19
           ]
         },
@@ -633,15 +606,6 @@
           "old_cell": [
             108,
             6
-          ]
-        },
-        {
-          "id": "drone",
-          "kind": "EnemyData",
-          "glyph": "d",
-          "old_cell": [
-            100,
-            7
           ]
         },
         {

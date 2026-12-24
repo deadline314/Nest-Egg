@@ -336,7 +336,7 @@ class ChapterOneLayoutTests(unittest.TestCase):
             elif kind == 'missing_cell':
                 legacy['cells']['999,19'] = [2, 3]
             else:
-                legacy['cells']['66,19'] = [84, 31]
+                legacy['cells']['66,19'] = [78, 31]
             with tempfile.TemporaryDirectory() as folder:
                 (Path(folder)/'ch1_layout_v2.json').write_text(json.dumps(broken), encoding='utf8')
                 with patch.object(kit, 'LEVEL_DIR', folder), self.subTest(kind=kind), self.assertRaises(ValueError):

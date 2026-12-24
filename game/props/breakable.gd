@@ -409,6 +409,8 @@ func _draw_patch() -> void:
 		return
 	var tint_raw: Array = _patch.get("tint", [0.86, 0.86, 0.84])
 	var tint := Color(float(tint_raw[0]), float(tint_raw[1]), float(tint_raw[2]))
+	if _material_texture == null:
+		tint = data.color.lightened(0.12)  # 自己有顏色的牆（空心磚）：補的水泥只比牆新一點，不是一張米色的紙（BG-154）
 	var mix := float(_patch.get("mix", 0.45))
 	var seam_raw: Array = _patch.get("seam", [0.16, 0.15, 0.14])
 	var seam := Color(float(seam_raw[0]), float(seam_raw[1]), float(seam_raw[2]))

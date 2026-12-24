@@ -6380,7 +6380,7 @@ digests = Dictionary[String, String]({
 "res://data/npcs/resident.tres": "c8f2b16c66771daffd3532cda401d0fa9dd989a607012652f4cfe71a23c8cd94",
 "res://data/props/barrel.tres": "0cca7426a52929c65ae1f44edf4c45c6feca82ea1305456394cc246059e6d9f4",
 "res://data/props/ch1_crate.tres": "64e64dcaf3eb6d9b70dfa69178d0ee4eb8ed55acec14d5697769a65e28135ec3",
-"res://data/props/ch1_enc_street_blockade.tres": "7e5c0357e0368a0e8b9f3af1d9cb57237dec008939cda545ee3e45fe66e7afd8",
+"res://data/props/ch1_enc_street_blockade.tres": "754bbed54b78b11df19c9982c7cc9e2cac4b56c55bacb6f9d190fe9b223f5e9e",
 "res://data/props/ch1_enc_street_plaza.tres": "b7c22ba22a64cc8ec47a27c46c1db18e3f0f0b109a405a437f2dd1cd43d20dfe",
 "res://data/props/ch1_enc_warehouse_vault.tres": "d3411728b9699a9bfdeddf8f4ce062b74bf9f1572bbebf42ada140db36f3dff6",
 "res://data/props/ch1_enc_warehouse_walkway.tres": "e5c9c84db8c4aa2a3fbc5d4c1c27f494ec51fffa006decb7811f6c628b90232b",

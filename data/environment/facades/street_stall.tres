@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="FacadeData" format=3]
+
+[ext_resource type="Script" path="res://data/scripts/facade_data.gd" id="1_facade"]
+
+[resource]
+script = ExtResource("1_facade")
+id = &"street_stall"
+display_name = "白天下雨的市集，正常大小：兩個模組一間店（0-1 菜攤、2-3 魚攤、4-5 南北貨）"
+ground = PackedStringArray("res://art/environment/facades/street_stall_g0.png", "res://art/environment/facades/street_stall_g1.png", "res://art/environment/facades/street_stall_g2.png", "res://art/environment/facades/street_stall_g3.png", "res://art/environment/facades/street_stall_g4.png", "res://art/environment/facades/street_stall_g5.png")
+body = PackedStringArray("res://art/environment/facades/street_stall_b0.png", "res://art/environment/facades/street_stall_b1.png", "res://art/environment/facades/street_stall_b2.png", "res://art/environment/facades/street_stall_b3.png")
+cap = PackedStringArray("res://art/environment/facades/street_stall_cap0.png", "res://art/environment/facades/street_stall_cap1.png")
+ground_height = 88.0
+body_height = 72.0
+cap_height = 12.0

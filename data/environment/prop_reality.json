@@ -1107,11 +1107,13 @@
   "use": "地下室濕冷，手放在上面烤"
  },
  "abandoned_factory__footprints_return": {
-  "m": 0.1,
+  "m": 0.05,
   "kind": "still",
   "why": "有人在貨架與門口之間來回走過（NE-609）",
   "no_impact": "地上的灰",
-  "made_of": ["none"]
+  "made_of": ["none"],
+  "who": "清掃隊長「裁」，在貨架和門口之間來回走",
+  "use": "地上積的灰被踩開的痕跡"
  },
  "abandoned_factory__cut_shelf": {
   "m": 1.64,

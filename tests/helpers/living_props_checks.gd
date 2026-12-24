@@ -123,8 +123,8 @@ static func _check_haze(suite: TestSuite) -> void:
 	suite.check(haze.band_count() > 0 and solid == 0, "rooftop haze follows the buildings' silhouettes (%d pieces, %d plain boxes)" % [haze.band_count(), solid])
 	haze.free()
 	walls.free()
-	# 市集：遠處的店屋照樣罩霧，近處那棟樓只留一點（BG-144）。
-	data = load("res://data/levels/ch2_market.tres") as LevelData
+	# 港區街道：遠處的店屋照樣罩霧，近處那棟樓只留一點（BG-144；市集整條改成近處的樓，BG-154）。
+	data = load("res://data/levels/ch2_harbor_street.tres") as LevelData
 	layout = LevelBuilder.parse(data)
 	walls = BackWall.new()
 	walls.setup(layout, 1, data.environment)
@@ -136,7 +136,7 @@ static func _check_haze(suite: TestSuite) -> void:
 		var is_near := walls.geometry.is_near((piece["rect"] as Rect2).get_center().x)
 		near += 1 if is_near else 0
 		wrong += 1 if is_equal_approx(float(piece["share"]), 1.0) == is_near else 0
-	suite.check(near > 0 and near < haze.band_count() and wrong == 0, "near market buildings stand in front of the haze over the far shop houses (%d near of %d, %d wrong)" % [near, haze.band_count(), wrong])
+	suite.check(near > 0 and near < haze.band_count() and wrong == 0, "near harbour buildings stand in front of the haze over the far shop houses (%d near of %d, %d wrong)" % [near, haze.band_count(), wrong])
 	haze.free()
 	walls.free()
 

@@ -17,7 +17,7 @@ def prepare_props(props, level_id):
             continue
         if ident in POLICY["wall"] and not entry.get("ground"):
             entry["support"] = "wall"
-        elif ident in POLICY["ceiling"]:
+        elif ident in POLICY["ceiling"] and entry.get("support") != "hang_prop":
             entry.pop("ground", None)
             entry.pop("dy", None)
             entry.update(support="ceiling", ceiling_row=4)

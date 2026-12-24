@@ -28,7 +28,7 @@
     ]
   ],
   "props": [
-    {"id": "nursing_ward__rain_window_wide", "x": 14, "y": 15, "support": "wall"},
+    {"id": "nursing_ward__rain_window_wide", "x": 14, "y": 16, "support": "wall"},
     {"id": "nursing_ward__ward_bed", "x": 13, "ground": true},
     {"id": "nursing_ward__bed_curtain", "x": 11, "ground": true},
     {"id": "nursing_ward__lamp_bedside_cabinet", "x": 18, "ground": true},
