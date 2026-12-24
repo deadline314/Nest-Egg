@@ -141,9 +141,9 @@ var _air_dash_used := false
 var _air_jump_used := false
 var _fire_cooldown_left := 0.0
 const SPIT_TIME := 0.16
-const SPIT_REACH := 40.0
+const SPIT_REACH := 52.0
 var _spit_left := 0.0
-var _spit: FireFx
+var _spit: TelegraphFx
 enum MeleePhase { NONE, WINDUP, ACTIVE, RECOVERY }
 ## 近戰模組（NE-277）。下面的 _melee_* 是舊名稱的轉接（測試與工具沿用），資料都在模組裡。
 var melee := MeleeModule.new(self)
@@ -919,9 +919,9 @@ func _spit_fire(delta: float) -> void:
 		return
 	_spit_left -= delta
 	if _spit == null:
-		_spit = FireFx.attach(self)
+		_spit = TelegraphFx.attach(self)
 	var burning := clampf(_spit_left / SPIT_TIME, 0.0, 1.0)
-	_spit.flare(drawn_muzzle(), drawn_muzzle() + aim_dir * SPIT_REACH * burning, burning, 6.0)
+	_spit.flame(drawn_muzzle(), drawn_muzzle() + aim_dir * SPIT_REACH * burning, burning, 9.0)
 
 
 func _try_dash(input_x: float) -> void:
