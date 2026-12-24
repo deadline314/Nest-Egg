@@ -215,10 +215,10 @@ func _region_map() -> void:
 		if kind == "checkpoint":
 			var position: Vector2 = marker["position"]
 			if latest_checkpoint_position.distance_squared_to(position) < 1.0:
-				text = _text(["最後一次備份在這裡。", "最後にここでバックアップしました。", "Your latest backup is here."])
+				text = _text(["最後一次備份在這裡。", "最後にバックアップした場所です。", "This is where you last backed up."])
 				color = UiStyle.color(&"accent")
 			elif state.used_checkpoint(path, position, layout.tile_size):
-				text = _text(["你曾在這裡備份。", "ここでバックアップしたことがあります。", "You backed up here before."])
+				text = _text(["你曾在這裡備份。", "前にここでバックアップしました。", "You've backed up here before."])
 			else:
 				symbol = "◇"
 				color = UiStyle.color(&"muted")
@@ -226,7 +226,7 @@ func _region_map() -> void:
 			var resource := marker["resource"] as MechanismData
 			var open: bool = world.get("gate@%d,%d" % [cell.x, cell.y], resource.arena_gate) == true
 			if open:
-				text = _text(["這道閘門現在過得去。", "このゲートは通れます。", "This gate is open."])
+				text = _text(["這道閘門現在過得去。", "このゲートは今通れます。", "You can get through this gate now."])
 				kind = "exit"
 				symbol = SYMBOLS[kind]
 				color = COLORS[kind]
@@ -242,7 +242,7 @@ func _region_map() -> void:
 				color = COLORS[kind]
 			elif allow_portal_links and not destination.is_empty():
 				can_open_map = true
-				text = _text(["查看%s的地圖。", "%sの地図を開きます。", "View the map for %s."]) % destination
+				text = _text(["查看%s的地圖。", "%sの地図を見ます。", "See the map of %s."]) % destination
 		found_kinds[kind] = true
 		if hidden_marker_kinds.has(kind):
 			continue
@@ -261,12 +261,12 @@ func _region_map() -> void:
 	if path == player_path:
 		var point := _map_rect.position + player_position / layout.tile_size * factor
 		if _view.grow(1).has_point(point):
-			_button("marker:player", "▲", _text(["你在這裡。", "ここが現在地です。", "Your current position."]), _player_marker_point(point), MARKER, UiStyle.color(&"accent"))
+			_button("marker:player", "▲", _text(["你在這裡。", "あなたはここにいます。", "You're here."]), _player_marker_point(point), MARKER, UiStyle.color(&"accent"))
 	if goal.get("level", "") == path:
 		var cell: Array = goal.get("cell", [0, 0])
 		var point := _map_rect.position + Vector2(cell[0] + 0.5, cell[1] + 1.0) * factor
 		if _view.grow(1).has_point(point):
-			var text := _text(["現在要去這裡。", "追跡中の目標はここです。", "Go here for the tracked step."]) if goal_name.is_empty() else goal_name
+			var text := _text(["現在要去這裡。", "次に行く所です。", "This is where to go next."]) if goal_name.is_empty() else goal_name
 			var marker := _button("marker:goal", "◎", text, point, MARKER, UiStyle.color(&"accent"))
 			if not goal_name.is_empty():
 				marker.pressed.connect(marker_selected.emit.bind(text))
@@ -312,7 +312,7 @@ func _pan_to(point: Vector2) -> bool:
 
 
 func _get_tooltip(at_position: Vector2) -> String:
-	return _text(["點縮圖，跳到那個地方。", "縮図を選んでその場所へ移動します。", "Select the overview to inspect that location."]) if _overview.has_point(at_position) else ""
+	return _text(["點縮圖，跳到那個地方。", "縮図を選ぶと、その場所へ動きます。", "Pick a spot on the small map to jump there."]) if _overview.has_point(at_position) else ""
 
 
 func _gui_input(event: InputEvent) -> void:
@@ -483,10 +483,10 @@ func _world_map() -> void:
 		var shown := known or current or target or named.has(level_path)
 		var area_name := data.display_name_for(language) if shown else "？？？"
 		var label := ("▲ " if current else "◎ " if target else "") + area_name + (" ◆" if activated_here else "")
-		var tooltip := _text(["開啟%s的地圖。", "%sの地図を開きます。", "Open the map for %s."]) % area_name if shown \
-			else _text(["還沒去過的區域。", "まだ行っていないエリアです。", "An area you haven't reached."])
+		var tooltip := _text(["開啟%s的地圖。", "%sの地図を開きます。", "Open the map of %s."]) % area_name if shown \
+			else _text(["還沒去過的區域。", "まだ行っていないエリアです。", "You haven't been here yet."])
 		if activated_here:
-			tooltip += _text([" 這裡是復原點，不能直接傳送過去。", " 復帰地点は有効です。転送はできません。", " Checkpoint active. No fast travel."])
+			tooltip += _text([" 這裡是復原點，不能直接傳送過去。", " チェックポイントです。ここへ直接は飛べません。", " This is a checkpoint. You can't travel straight to it."])
 		var accent := UiStyle.color(&"accent") if target or current or known else UiStyle.color(&"muted")
 		if _wrap_names and UiKit.font().get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.caption_size()).x + 26.0 > node.x:
 			label = label.replace("（", "\n（")  # 要折行時折在括號前，不把括號裡的字拆開

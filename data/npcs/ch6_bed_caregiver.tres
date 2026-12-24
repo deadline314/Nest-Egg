@@ -16,5 +16,5 @@ rig_id = "nurse"
 loop = &"glance"
 facing = -1
 prompt = "{interact} 和當班照護者說話"
-localized_prompts = Dictionary[String, String]({"en": "{interact} Talk to the caregiver on duty", "ja": "{interact} 当番の介護員と話す"})
+localized_prompts = Dictionary[String, String]({"en": "{interact} Talk to the caregiver on duty", "ja": "{interact} 当番の介護士と話す"})
 talks = Array[ExtResource("2_npc_talk")]([SubResource("Resource_0")])

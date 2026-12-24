@@ -367,7 +367,7 @@ func _test_localized_pickups() -> void:
 	rifle.configure(load("res://data/weapons/rifle.tres"))
 	rifle.position = level._entities.to_local(origin + Vector2(32, 0))
 	level._entities.add_child(rifle)
-	check(rifle.hint_text() == "K-7 Guard Rifle: Dock warehouse guard issue. Fast and accurate at any range.",
+	check(rifle.hint_text() == "K-7 Guard Rifle: The warehouse guards' rifle. Accurate even on full auto, and good at any range.",
 			"the world pickup uses the same localized weapon name and description")
 	player.global_position = rifle.global_position
 	await frames(6)
@@ -386,7 +386,7 @@ func _test_localized_pickups() -> void:
 	level._entities.add_child(injector)
 	await frames(8)
 	check(is_instance_valid(injector) and not injector.is_queued_for_deletion() and injector._full_notified
-			and injector._prompt.shown_text() == "No room for another Med injector (max %d)" % item.max_carry,
+			and injector._prompt.shown_text() == "You can't carry another Med Injector (max %d)" % item.max_carry,
 			"a full inventory still leaves the pickup in place and gives the localized reason")
 	Story.language = previous
 	await end_level(level)
@@ -401,8 +401,8 @@ func _test_tooltips() -> void:
 	var original := Story.language
 	var help := {
 		"zh": ["改裝武器", "頭目會變招"],
-		"ja": ["武器を改造", "次の段階"],
-		"en": ["upgrade weapons", "phase changes"],
+		"ja": ["武器の改造", "攻撃が変わります"],
+		"en": ["weapon upgrades", "attacks will change"],
 	}
 	for language: String in help:
 		Story.set_language(language)
@@ -410,7 +410,7 @@ func _test_tooltips() -> void:
 		check(hud.boss_bar.get_tooltip().contains(help[language][1]), "%s boss hover explains phase marks" % language)
 	hud.boss_bar.set_phase_marks(PackedFloat64Array())
 	Story.set_language("en")
-	check(hud.boss_bar.get_tooltip() == "Shows the amount remaining in this phase.",
+	check(hud.boss_bar.get_tooltip() == "How much is left in this phase.",
 			"without thresholds the boss bar describes the current stage remaining")
 	var original_help := hud.credits_tag.tooltip_text
 	hud.credits_tag.tooltip_text = "Custom help"
@@ -452,8 +452,8 @@ func _check_consumable_feedback(level: Level, language: String) -> void:
 	var cell := ConsumableBag.find(&"shield_cell")
 	var messages := {
 		"zh": ["生命已滿", "沒有醫療針", "回復 1 格生命", "格擋值已滿"],
-		"ja": ["ライフは満タンです", "回復注射を持っていません", "ライフを1回復", "ガード値は満タンです"],
-		"en": ["Health is full", "No Med injector carried", "restored 1 health", "Guard is full"],
+		"ja": ["ライフは満タンです", "回復注射がありません", "ライフが1回復", "ガードは満タンです"],
+		"en": ["Health is full", "No Med Injector left", "restored 1 health", "Guard is full"],
 	}
 	var quick := InputEventAction.new()
 	quick.action = &"use_item"
@@ -489,16 +489,16 @@ func _test_localized_hud_help() -> void:
 	var was_gamepad := InputBindings.using_gamepad
 	var previous_device := InputBindings.active_device
 	var item_names := {"zh": ["醫療針", "護盾電池"],
-		"ja": ["回復注射", "シールドセル"], "en": ["Med injector", "Shield cell"]}
+		"ja": ["回復注射", "シールド電池"], "en": ["Med Injector", "Shield Cell"]}
 	var guard_messages := {
 		"zh": ["快被打中時", "破防！"],
 		"ja": ["当たる直前に", "ガードが崩れた。"],
-		"en": ["just before impact", "Guard broken."],
+		"en": ["right before it hits", "Your guard broke."],
 	}
 	var locales := {
 		"zh": ["開啟操作說明", "剩 3 條命", "使用", "背包", "充滿後"],
-		"ja": ["操作ガイド", "残機 ×3", "使う", "所持品", "溜まったら"],
-		"en": ["Controls", "Lives ×3", "Use", "Inventory", "when charged"],
+		"ja": ["操作説明を開く", "残機 ×3", "使う", "所持品", "溜まったら"],
+		"en": ["Show controls", "Lives ×3", "Use", "Bag", "when it's full"],
 	}
 	var legacy := ConsumableData.new()
 	legacy.display_name = "原名"

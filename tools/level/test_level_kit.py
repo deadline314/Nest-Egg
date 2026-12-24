@@ -146,12 +146,12 @@ class HeightTests(unittest.TestCase):
         from portal_translations import localized_lock, localized_prompt
 
         action = localized_prompt("{interact} 上屋頂")
-        self.assertEqual(action, {"en": "{interact} Go to the rooftop", "ja": "{interact} 屋上へ上がる"})
+        self.assertEqual(action, {"en": "{interact} Go up to the roof", "ja": "{interact} 屋上に上がる"})
         self.assertEqual(localized_prompt("上屋頂"), {})
         self.assertEqual(localized_prompt("{interact} 測試門"), {})
         self.assertEqual(localized_lock("未翻譯的鎖。"), {})
         self.assertEqual(localized_lock("地下室正在漏水，請別開門。")["en"],
-                         "The basement is leaking. Keep the door shut.")
+                         "The basement is leaking. Please don't open the door.")
 
 
 class RouteTests(unittest.TestCase):

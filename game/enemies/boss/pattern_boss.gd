@@ -33,15 +33,15 @@ const ProjectileArt := preload("res://game/projectiles/projectile_art.gd")
 ## 每個頭目共用的回饋（沒有說話者，NE-485 故事線的講法）。
 const OPEN_POWER_TEXT: Dictionary[String, String] = {
 	"ja": "背中の電源が見えた。",
-	"en": "Its rear power unit is showing.",
+	"en": "You can see the power unit on its back.",
 }
 const INTERRUPT_TEXT: Dictionary[String, String] = {
 	"ja": "攻撃を止めた。",
-	"en": "That attack got cut off.",
+	"en": "You stopped the attack.",
 }
 const ARMOR_TEXT: Dictionary[String, String] = {
-	"ja": "装甲で弾かれる。",
-	"en": "The armor's stopping it.",
+	"ja": "装甲に弾かれた。",
+	"en": "The armor blocked it.",
 }
 ## 蓄力重擊：出招（往前踏、判定）最長的時間。
 const SLAM_MAX_TIME := 0.6

@@ -9,10 +9,10 @@ extends Node
 signal solved(room: PuzzleRoom)
 
 const GROUP := &"puzzle_rooms"
-const SOLVED_TEXT := {"zh": "機關解開了（+%d 信用點）", "ja": "仕掛けを解いた（+%d クレジット）", "en": "Puzzle solved (+%d credits)"}
+const SOLVED_TEXT := {"zh": "機關解開了（+%d 信用點）", "ja": "仕掛けが解けた（+%d クレジット）", "en": "Puzzle solved (+%d credits)"}
 ## 第一層提示之後，每隔幾秒再晃一次。
 const CUE_REPEAT := 20.0
-const RESET_TEXT := {"zh": "機關回到原位。", "ja": "仕掛けが元に戻った。", "en": "The mechanisms are back where they started."}
+const RESET_TEXT := {"zh": "機關回到原位。", "ja": "仕掛けが元の位置に戻った。", "en": "Everything went back to where it was."}
 
 var data: PuzzleRoomData
 var is_solved := false

@@ -22,8 +22,8 @@ const POSE_LIFT := &"rin.carry_lift"
 const POSE_HOLD := &"rin.carry_hold"
 const POSE_THROW := &"rin.carry_throw"
 const PICKUP_HINTS: Dictionary[String, String] = {
-	"ja": "{shoot} 照準方向に投げる、{interact} 置く",
-	"en": "{shoot} Throw toward the reticle. {interact} Put down.",
+	"ja": "{shoot} 狙った方へ投げる　{interact} 置く",
+	"en": "{shoot} Throw where you aim　{interact} Put down",
 }
 
 var _fx: TelegraphFx

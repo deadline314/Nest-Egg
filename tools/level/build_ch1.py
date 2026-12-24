@@ -154,15 +154,15 @@ TRAINING = {
 }
 
 TRAINING_PROMPTS = {
-    '走到工作桌前。': {'en': 'Walk to the workbench.', 'ja': '作業台の前へ。'},
+    '走到工作桌前。': {'en': 'Walk up to the workbench.', 'ja': '作業台の前へ行く。'},
     '{jump} 跳上搬貨台': {'en': '{jump} Jump onto the loading platform', 'ja': '{jump} 荷台に跳び乗る'},
-    '走到後面的射擊線。': {'en': 'Go to the firing line at the back.', 'ja': '奥の射撃線へ。'},
-    '{shoot} 打低處的靶': {'en': '{shoot} Hit the low target', 'ja': '{shoot} 低い的を撃つ'},
-    '{jump} 跳上平台，打上面的靶': {'en': '{jump} Get on the platform and hit the high target', 'ja': '{jump} 足場に乗って上の的を撃つ'},
-    '走到訓練器前面。': {'en': 'Walk up to the trainer.', 'ja': '訓練機の前へ。'},
-    '{melee} 打橡膠靶': {'en': '{melee} Hit the rubber dummy', 'ja': '{melee} ゴムの的を打つ'},
-    '{block} 亮燈時格擋': {'en': '{block} Block when the lamp lights', 'ja': '{block} ランプが光ったらガード'},
-    '{dash} 衝過訓練線': {'en': '{dash} Dash through the line', 'ja': '{dash} 訓練線を駆け抜ける'},
+    '走到後面的射擊線。': {'en': 'Walk to the firing line in back.', 'ja': '奥の射撃線へ行く。'},
+    '{shoot} 打低處的靶': {'en': '{shoot} Shoot the low target', 'ja': '{shoot} 低い的を撃つ'},
+    '{jump} 跳上平台，打上面的靶': {'en': '{jump} Jump on the platform and shoot the high target', 'ja': '{jump} 足場に跳び乗って、上の的を撃つ'},
+    '走到訓練器前面。': {'en': 'Walk up to the training machine.', 'ja': '練習台の前へ行く。'},
+    '{melee} 打橡膠靶': {'en': '{melee} Hit the rubber dummy', 'ja': '{melee} ゴムの的を殴る'},
+    '{block} 亮燈時格擋': {'en': '{block} Block when the light comes on', 'ja': '{block} ランプがついたらガード'},
+    '{dash} 衝過訓練線': {'en': '{dash} Dash across the line', 'ja': '{dash} ダッシュで線を越える'},
 }
 
 
@@ -2484,7 +2484,7 @@ def main():
                 skip_flags='PackedStringArray("ch1_prologue_skipped", "ch1_prologue_exit")', skip_label='"略過序章"',
                 skip_note='"直接回店裡吃晚飯，操作說明在暫停選單。"',
                 skip_label_i18n='Dictionary[String, String]({"ja": "序章をスキップ", "en": "Skip prologue"})',
-                skip_note_i18n='Dictionary[String, String]({"ja": "店に戻って夕食へ。操作説明はポーズ画面にある。", "en": "Return to the shop for dinner. Controls are in the pause menu."})')
+                skip_note_i18n='Dictionary[String, String]({"ja": "このまま店に戻って夕飯を食べる。操作説明はポーズ画面にある。", "en": "Go straight back to the shop for dinner. The controls are in the pause menu."})')
     write_level(by_id['pawnshop'], scenery_reacts='true', show_card=True, display_name='當舖')
     write_level(by_id['rooftop'], scenery_reacts='true')
     write_level(by_id['street'], scenery_reacts='true')

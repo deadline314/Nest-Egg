@@ -19,5 +19,5 @@ spawn_unless_flag = &"ch6_roof_resolved"
 loop = &""
 facing = 1
 prompt = "{interact} 打開檢修梯"
-localized_prompts = Dictionary[String, String]({"en": "{interact} Open the service ladder", "ja": "{interact} 点検梯子を開ける"})
+localized_prompts = Dictionary[String, String]({"en": "{interact} Open the service ladder", "ja": "{interact} 点検はしごを開ける"})
 talks = Array[ExtResource("2_npc_talk")]([SubResource("Resource_0")])

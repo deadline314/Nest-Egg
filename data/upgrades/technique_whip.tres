@@ -12,5 +12,5 @@ optional_purchase = true
 cost = 100
 melee_weapon_id = &"melee_whip"
 description = "打完再按一次接回甩，用掉護盾 16。"
-localized_descriptions = Dictionary[String, String]({"en": "Tap again after recovery for a return lash. Costs 16 guard.", "ja": "硬直後にもう一度押して返し振り。ガード16消費。"})
+localized_descriptions = Dictionary[String, String]({"en": "Press again after an attack for a return lash. Uses 16 guard.", "ja": "攻撃の後にもう一度押すと返し振り。ガードを16使う。"})
 order = 10

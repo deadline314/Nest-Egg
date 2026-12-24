@@ -19,5 +19,5 @@ spawn_unless_flag = &"sq9_badge_found"
 loop = &""
 facing = 1
 prompt = "{interact} 撿起識別證"
-localized_prompts = Dictionary[String, String]({"en": "{interact} Pick up the ID badge", "ja": "{interact} 身分証を拾う"})
+localized_prompts = Dictionary[String, String]({"en": "{interact} Pick up the badge", "ja": "{interact} 職員証を拾う"})
 talks = Array[ExtResource("2_npc_talk")]([SubResource("Resource_0")])

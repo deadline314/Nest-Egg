@@ -18,5 +18,5 @@ spawn_requires_flag = &"ch5_fee_ledger_compared"
 loop = &""
 facing = 1
 prompt = "{interact} 翻看手續費存款總帳"
-localized_prompts = Dictionary[String, String]({"en": "{interact} Read the fee deposit ledger", "ja": "{interact} 手数料の積立帳を読む"})
+localized_prompts = Dictionary[String, String]({"en": "{interact} Look through the fee savings ledger", "ja": "{interact} 手数料の貯金の帳簿を見る"})
 talks = Array[ExtResource("2_npc_talk")]([SubResource("Resource_0")])

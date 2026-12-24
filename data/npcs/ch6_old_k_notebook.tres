@@ -17,5 +17,5 @@ kind = 1
 loop = &""
 facing = 1
 prompt = "{interact} 看攤開的筆記本"
-localized_prompts = Dictionary[String, String]({"en": "{interact} Look at the open notebook", "ja": "{interact} 開いたままのノートを見る"})
+localized_prompts = Dictionary[String, String]({"en": "{interact} Look at the open notebook", "ja": "{interact} 開いたままの手帳を見る"})
 talks = Array[ExtResource("2_npc_talk")]([SubResource("Resource_0")])

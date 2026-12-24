@@ -18,6 +18,6 @@ spawn_unless_flag = &"ch6_counter_care_done"
 loop = &"wipe_hands"
 facing = -1
 prompt = "{interact} 看看老K"
-localized_prompts = Dictionary[String, String]({"en": "{interact} Check on Old K", "ja": "{interact} 老Kの様子を見る"})
+localized_prompts = Dictionary[String, String]({"en": "{interact} Go see Old K", "ja": "{interact} 老Kの様子を見る"})
 talks = Array[ExtResource("2_npc_talk")]([SubResource("Resource_0")])
 bystander = true

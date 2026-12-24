@@ -17,32 +17,32 @@ const FILTERS := {
 	"side": [["支線", "サブ", "Side"]],
 }
 const PAGES := ["quests", "region", "world"]
-const PAGE_NAMES := {"quests": ["任務", "クエスト", "Quests"], "region": ["區域地圖", "エリア", "Area"], "world": ["世界地圖", "全体", "World"]}
+const PAGE_NAMES := {"quests": ["任務", "クエスト", "Quests"], "region": ["區域地圖", "エリアの地図", "Area map"], "world": ["世界地圖", "全体の地図", "World map"]}
 const PAGE_TIPS := {
-	"quests": ["查看任務步驟與釘選目標。", "手順を確認して目的を追跡できます。", "Review steps and track a quest."],
-	"region": ["查看目前區域及已探索的地點。", "現在地と探索済みの場所を確認します。", "View this area and explored locations."],
-	"world": ["看每個區域怎麼相通。", "各エリアを結ぶ出入口を確認します。", "See how areas connect."],
+	"quests": ["查看任務步驟與釘選目標。", "クエストの手順を見て、目標をピン留めします。", "See the steps of a quest and pin one."],
+	"region": ["查看目前區域及已探索的地點。", "このエリアと、行った場所を見ます。", "See this area and the places you've been."],
+	"world": ["看每個區域怎麼相通。", "エリアのつながりを見ます。", "See how the areas connect."],
 }
 const LEGEND := [
-	["player", ["你的位置", "現在地", "You are here"], ["你在這裡。", "ここが現在地です。", "Your current position."]],
-	["goal", ["追蹤目標", "追跡中の目標", "Tracked goal"], ["現在要去這裡。", "追跡中の目標はここです。", "Go here for the tracked step."]],
-	["exit", ["出入口", "出入口", "Exit"], ["從出入口前往其他區域。", "別のエリアに移動します。", "Leads to another area."]],
-	["checkpoint", ["復原點", "復帰地点", "Checkpoint"], ["實心的是你備份過的地方。", "塗りつぶしはバックアップ済み。", "A filled marker means you backed up here."]],
-	["shop", ["商店", "店", "Shop"], ["在商店查看補給與服務。", "物資やサービスを確認できます。", "Browse supplies and services."]],
-	["pickup", ["拾取點", "アイテム", "Pickup"], ["可以撿的東西。", "拾える物。", "Things to pick up."]],
-	["gate", ["閘門", "ゲート", "Gate"], ["選一道閘門，看怎麼打開。", "アイコンを選ぶと通行条件を確認できます。", "Select a gate to see its requirement."]],
+	["player", ["你的位置", "現在地", "You"], ["你在這裡。", "あなたはここにいます。", "You're here."]],
+	["goal", ["追蹤目標", "今の目標", "Goal"], ["現在要去這裡。", "次に行く所です。", "This is where to go next."]],
+	["exit", ["出入口", "出入口", "Exit"], ["從出入口前往其他區域。", "ここから別のエリアへ行けます。", "This leads to another area."]],
+	["checkpoint", ["復原點", "チェックポイント", "Checkpoint"], ["實心的是你備份過的地方。", "塗ってある所は、バックアップした場所です。", "The filled ones are where you've backed up."]],
+	["shop", ["商店", "店", "Shop"], ["在商店查看補給與服務。", "店で補給品とサービスを見られます。", "See supplies and services at the shop."]],
+	["pickup", ["拾取點", "拾える物", "Pickup"], ["可以撿的東西。", "拾える物です。", "Something you can pick up."]],
+	["gate", ["閘門", "ゲート", "Gate"], ["選一道閘門，看怎麼打開。", "ゲートを選ぶと、開け方が見られます。", "Pick a gate to see how to open it."]],
 ]
 static var WORLD_LEGEND := [
-	["player", "▲", QuestMapCanvas.COLORS["player"], ["你的位置", "現在地", "You are here"]],
-	["goal", "◎", QuestMapCanvas.COLORS["goal"], ["追蹤目標", "追跡中の目標", "Tracked goal"]],
-	["open", "━", QuestMapCanvas.WORLD_OPEN, ["過得去", "通行可能", "Open"]],
-	["blocked", "┉", QuestMapCanvas.WORLD_BLOCKED, ["過不去", "通行不可", "Blocked"]],
-	["unknown", "…", QuestMapCanvas.WORLD_UNKNOWN, ["還不知道", "未確認", "Unconfirmed"]],
+	["player", "▲", QuestMapCanvas.COLORS["player"], ["你的位置", "現在地", "You"]],
+	["goal", "◎", QuestMapCanvas.COLORS["goal"], ["追蹤目標", "今の目標", "Goal"]],
+	["open", "━", QuestMapCanvas.WORLD_OPEN, ["過得去", "通れる", "Open"]],
+	["blocked", "┉", QuestMapCanvas.WORLD_BLOCKED, ["過不去", "通れない", "Closed"]],
+	["unknown", "…", QuestMapCanvas.WORLD_UNKNOWN, ["還不知道", "まだわからない", "Not known yet"]],
 ]
 const SOURCE_MAP_COPY := {
 	"zh": {"center": "回到來源", "marker": "文件來源", "hint": "你在這裡拿到這份文件。", "zoom": "放大那附近的地圖。"},
-	"ja": {"center": "入手先に戻る", "marker": "入手先", "hint": "この書類を入手した場所。", "zoom": "入手先の周辺を拡大。"},
-	"en": {"center": "Center source", "marker": "Document source", "hint": "Where this document was obtained.", "zoom": "Zoom in around the source."},
+	"ja": {"center": "手に入れた場所に戻る", "marker": "入手先", "hint": "この書類はここで手に入れました。", "zoom": "その辺りの地図を大きくします。"},
+	"en": {"center": "Back to where you found it", "marker": "Found here", "hint": "This is where you found this paper.", "zoom": "Zoom in around here."},
 }
 
 var catalog: QuestCatalog
@@ -200,16 +200,16 @@ func _refresh_footer() -> void:
 		prompt.queue_free()
 	# 說明超出時，「捲動說明」和其他按鍵提示放在同一列。
 	_scroll_note = FlatStyle.prompt(&"", _text(["捲動說明", "説明をスクロール", "Scroll details"]), Callable(),
-		_text(["往下還有。", "下に続きがあります。", "More below."]))
+		_text(["往下還有。", "下に続きがあります。", "There's more below."]))
 	_scroll_keys = FlatStyle.keycap(_scroll_key_text())
 	_scroll_note.add_child(_scroll_keys)
 	_scroll_note.move_child(_scroll_keys, 0)
 	_scroll_note.visible = _details_overflow and _page == "quests"
 	_footer.add_child(_scroll_note)
 	_footer.add_child(FlatStyle.prompt(&"ui_accept", _text(["選擇", "選択", "Select"]), Callable(),
-		_text(["確認目前選取的項目。", "選んでいる項目を決定します。", "Select the focused item."])))
+		_text(["確認目前選取的項目。", "選んだ項目を決定します。", "Choose the selected item."])))
 	_footer.add_child(FlatStyle.prompt(&"ui_cancel", _text(["返回", "戻る", "Back"]), go_back,
-		_text(["返回上一層畫面。", "前の画面へ戻ります。", "Return to the previous screen."])))
+		_text(["返回上一層畫面。", "前の画面に戻ります。", "Go back to the last screen."])))
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -335,10 +335,10 @@ func _build_quests() -> void:
 	columns.add_child(_build_detail_column())
 	var quests := catalog.list_for(chapter, _kind, _completed, GameState.world_flags)
 	if quests.is_empty():
-		var empty_text := _text(["還沒有完成的任務。", "完了したクエストはありません。", "You have no completed quests."]) if _completed \
-			else _text(["現在沒有任務。", "追跡できるクエストはありません。", "You have no quests to track."])
+		var empty_text := _text(["還沒有完成的任務。", "まだ終わったクエストはありません。", "You haven't finished any quests yet."]) if _completed \
+			else _text(["現在沒有任務。", "今はクエストがありません。", "You don't have any quests right now."])
 		_wrapped(_list, empty_text, UiStyle.color(&"muted"))
-		_wrapped(_details, _text(["看這一區的地圖。", "このエリアの地図を見る。", "See this area's map."]))
+		_wrapped(_details, _text(["看這一區的地圖。", "このエリアの地図を見ます。", "See the map of this area."]))
 		_status.text = ""
 		return
 	if not quests.any(func(q: Dictionary) -> bool: return q["id"] == _selected):
@@ -424,7 +424,7 @@ func _quest_row(quest: Dictionary) -> Button:
 	var status := QuestCatalog.status(quest, GameState.world_flags)
 	var symbol := "✓" if status == "completed" else "▣" if status == "blocked" else "◆" if quest["kind"] == "main" else "◇"
 	var localized_title := QuestCatalog.display_text(quest, "title")
-	var tooltip := _text(["查看%s的步驟與地點。", "「%s」の手順と目的地を確認します。", "View steps for “%s”."]) % localized_title
+	var tooltip := _text(["查看%s的步驟與地點。", "「%s」の手順と行き先を見ます。", "See the steps and places for “%s”."]) % localized_title
 	var button := UiKit.button("%s %s" % [symbol, localized_title], _select.bind(quest["id"], true), tooltip)
 	FlatStyle.row(button, quest["id"] == _selected)
 	button.clip_text = true
@@ -503,7 +503,7 @@ func _select(id: String, focus_details := false) -> void:
 	if step.is_empty():
 		step = quest["steps"].back()
 	var location: Dictionary = step["location"]
-	_detail_head.add_child(UiKit.caption(_text(["◎ 目的地：%s", "◎ 目的地：%s", "◎ Destination: %s"]) % _area_name(location["level"])))
+	_detail_head.add_child(UiKit.caption(_text(["◎ 目的地：%s", "◎ 行き先：%s", "◎ Go to: %s"]) % _area_name(location["level"])))
 	if status == "blocked":
 		_wrapped(_details, QuestCatalog.display_text(quest, "blocked_reason")).add_theme_color_override(&"font_color", UiStyle.color(&"accent"))
 		_wrapped(_details, QuestCatalog.display_text(quest, "suggestion"))
@@ -528,14 +528,14 @@ func _select(id: String, focus_details := false) -> void:
 		var color := Color(UiStyle.color(&"muted"), 0.7) if complete else UiStyle.color(&"accent") if current else UiStyle.color(&"muted")
 		_wrapped(_details, prefix + QuestCatalog.display_text(entry, "title"), color)
 	if hidden > 0:
-		_wrapped(_details, _text(["還有 %d 步", "残り %d ステップ", "%d more steps"]) % hidden if hidden > 1 else _text(["還有 1 步", "残り 1 ステップ", "1 more step"]), Color(UiStyle.color(&"muted"), 0.7))
+		_wrapped(_details, _text(["還有 %d 步", "あと %d つ", "%d more steps"]) % hidden if hidden > 1 else _text(["還有 1 步", "あと 1 つ", "1 more step"]), Color(UiStyle.color(&"muted"), 0.7))
 	if not QuestCatalog.display_text(quest, "reward").is_empty():
 		_details.add_child(FlatStyle.section(_text(["獎勵", "報酬", "Reward"])))
 		_reward = _wrapped(_details, QuestCatalog.display_text(quest, "reward"), UiStyle.color(&"accent"))
 	_detail_scroll.scroll_vertical = 0
 	if status != "completed":
-		var pin_text := _text(["取消釘選", "追跡を解除", "Stop tracking"]) if pinned else _text(["釘選這項任務", "追跡する", "Track quest"])
-		var pin_tip := _text(["改回自動追蹤任務。", "クエストの自動追跡に戻します。", "Use automatic quest tracking again."]) if pinned \
+		var pin_text := _text(["取消釘選", "ピン留めを外す", "Unpin"]) if pinned else _text(["釘選這項任務", "ピン留めする", "Pin this quest"])
+		var pin_tip := _text(["改回自動追蹤任務。", "クエストを自動で追うように戻します。", "Go back to following quests automatically."]) if pinned \
 			else _text(["釘選這項任務。", "このクエストをピン留めします。", "Pin this quest."])
 		var pin := UiKit.button(pin_text, _pin.bind(id), pin_tip)
 		pin.set_meta(&"nav_key", "action:pin")
@@ -543,9 +543,9 @@ func _select(id: String, focus_details := false) -> void:
 		_actions.add_child(pin)
 	var data: LevelData = maps.areas.get(location["level"], {}).get("data")
 	if data != null:
-		var jump_text := _text(["前往%s的地圖" % data.display_name_for(_display_language), "地図を開く", "Open map"])
+		var jump_text := _text(["前往%s的地圖" % data.display_name_for(_display_language), "地図を見る", "See map"])
 		var jump := UiKit.button(jump_text, _jump_to_map.bind(location["level"]),
-			_text(["查看選中任務的目的地。", "選んだクエストの目的地を地図で確認します。", "Open the selected quest's destination on the map."]))
+			_text(["查看選中任務的目的地。", "選んだクエストの行き先を見ます。", "See where the selected quest goes."]))
 		jump.set_meta(&"nav_key", "action:destination")
 		FlatStyle.chip(jump)
 		_actions.add_child(jump)
@@ -628,12 +628,12 @@ func _build_map(map_zoom: float, pan_center: Vector2) -> void:
 		ScrollCue.attach(sidebar)
 	var showing_source := not reference_location.is_empty()
 	var source_copy: Dictionary = SOURCE_MAP_COPY.get(_display_language, SOURCE_MAP_COPY["zh"])
-	var area_caption := _text(["目前區域", "現在のエリア", "Current area"]) if _map_path == player_path else _text(["查看中的區域", "表示中のエリア", "Viewing area"])
+	var area_caption := _text(["目前區域", "今いるエリア", "You're in"]) if _map_path == player_path else _text(["查看中的區域", "見ているエリア", "Looking at"])
 	if world_mode:
-		area_caption = _text(["本章區域", "この章のエリア", "Chapter areas"])
+		area_caption = _text(["本章區域", "この章のエリア", "Areas in this chapter"])
 		if not chapter.is_empty():
 			area_caption = str(Story.chapter_info(StringName(chapter)).get("title", area_caption))
-	var heading_text := data.display_name_for(_display_language) if data != null else _text(["尚未載入區域", "エリア未読込", "Area unavailable"])
+	var heading_text := data.display_name_for(_display_language) if data != null else _text(["尚未載入區域", "エリアを読み込んでいません", "Area not loaded"])
 	if world_mode:
 		heading_text = area_caption  # 分頁已寫「世界地圖」，標題改寫這一章的名字
 	else:
@@ -656,15 +656,15 @@ func _build_map(map_zoom: float, pan_center: Vector2) -> void:
 		tools.add_theme_constant_override(&"h_separation", 2)
 		tools.add_theme_constant_override(&"v_separation", 2)
 		info.add_child(tools)
-		var zoom_hint: String = source_copy["zoom"] if showing_source else _text(["放大地圖中心。", "地図の中心を拡大します。", "Zoom in around the map center."])
-		var center_label: String = source_copy["center"] if showing_source else _text(["回到所在區域", "現在地に戻る", "Center on player"])
-		var center_hint: String = source_copy["hint"] if showing_source else _text(["回到你現在的區域。", "現在いるエリアを表示します。", "Show your current area."])
+		var zoom_hint: String = source_copy["zoom"] if showing_source else _text(["放大地圖中心。", "地図の真ん中を大きくします。", "Zoom in on the middle of the map."])
+		var center_label: String = source_copy["center"] if showing_source else _text(["回到所在區域", "今いる所に戻る", "Back to where you are"])
+		var center_hint: String = source_copy["hint"] if showing_source else _text(["回到你現在的區域。", "今いるエリアに戻ります。", "Go back to the area you're in."])
 		var controls := [
 			["zoom_in", _text(["放大", "拡大", "Zoom in"]), _zoom.bind(2.0), zoom_hint],
-			["zoom_out", _text(["縮小", "縮小", "Zoom out"]), _zoom.bind(0.5), _text(["縮小地圖，多看一點周圍。", "地図を縮小して周辺を表示します。", "Zoom out to see farther."])],
+			["zoom_out", _text(["縮小", "縮小", "Zoom out"]), _zoom.bind(0.5), _text(["縮小地圖，多看一點周圍。", "地図を小さくして、周りを広く見ます。", "Zoom out to see more around you."])],
 			["center", center_label, _here, center_hint],
 			["pan", _text(["平移", "移動", "Pan"]), Callable(),
-				_text(["移動地圖，看別的地方。", "オンにして地図を移動。", "Turn on to pan the map."])],
+				_text(["移動地圖，看別的地方。", "地図を動かして、ほかの所を見ます。", "Move the map to look around."])],
 		]
 		for entry: Array in controls:
 			var tool := UiKit.button(entry[1], entry[2], entry[3])
@@ -680,7 +680,7 @@ func _build_map(map_zoom: float, pan_center: Vector2) -> void:
 				tool.focus_exited.connect(func() -> void: tool.set_pressed_no_signal(false))
 	_legend_rows.clear()
 	var filter_markers := not world_mode and not showing_source
-	var legend_heading := ["圖例篩選", "表示切替", "Map filters"] if filter_markers else ["圖例", "凡例", "Legend"]
+	var legend_heading := ["圖例篩選", "印の表示", "Filter markers"] if filter_markers else ["圖例", "凡例", "Legend"]
 	info.add_child(FlatStyle.section(_text(legend_heading)))
 	if world_mode:
 		for item: Array in WORLD_LEGEND:
@@ -737,7 +737,7 @@ func _build_map(map_zoom: float, pan_center: Vector2) -> void:
 		stats.text = _map_stats(world_mode)
 		_dim_unfound_legend())
 	frame.add_child(_canvas)
-	_status.text = "" if world_mode else _text(["還沒走過的地方只會畫外框。", "未探索の場所は輪郭だけ表示されます。", "Unexplored places show an outline."])
+	_status.text = "" if world_mode else _text(["還沒走過的地方只會畫外框。", "まだ歩いていない所は、輪郭だけ出ます。", "Places you haven't walked through only show an outline."])
 	_canvas.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_canvas.queue_refresh()
 
@@ -770,7 +770,7 @@ func _add_map_legend(info: Container, id: String, symbol: String, color: Color, 
 	button.set_pressed_no_signal(not _hidden_marker_kinds.has(id))
 	var update_display := func(shown: bool) -> void:
 		glyph.add_theme_color_override(&"font_color", color if shown else Color(UiStyle.color(&"line"), 0.5))
-		var copy := ["隱藏%s標記。", "%sのマーカーを隠します。", "Hide %s markers."] if shown else ["顯示%s標記。", "%sのマーカーを表示します。", "Show %s markers."]
+		var copy := ["隱藏%s標記。", "%sの印を隠します。", "Hide the %s markers."] if shown else ["顯示%s標記。", "%sの印を出します。", "Show the %s markers."]
 		button.tooltip_text = _text(copy) % title
 	update_display.call(button.button_pressed)
 	button.toggled.connect(func(shown: bool) -> void:
@@ -806,7 +806,7 @@ func _map_stats(world_mode: bool) -> String:
 		for path: String in maps.areas:
 			if state.explored.has(path):
 				visited += 1
-		return _text(["去過 %d／%d 個區域", "%d／%d エリア訪問", "%d/%d areas visited"]) % [visited, maps.areas.size()]
+		return _text(["去過 %d／%d 個區域", "%d／%d エリアに行った", "%d/%d areas visited"]) % [visited, maps.areas.size()]
 	return _text(["已探索 %d%%", "探索率 %d%%", "%d%% explored"]) % roundi(_canvas.explored_ratio * 100.0) if _canvas != null else ""
 
 
@@ -917,9 +917,9 @@ func _show_area_info(level_path: String) -> void:
 	_area_info.add_child(UiKit.label(name_text, UiKit.FS_BODY, UiStyle.color(&"ink")))
 	var lines: Array[String] = []
 	if level_path == player_path:
-		lines.append(_text(["▲ 你在這裡", "▲ 現在地", "▲ You are here"]))
+		lines.append(_text(["▲ 你在這裡", "▲ 今いる所", "▲ You are here"]))
 	elif not visited:
-		lines.append(_text(["還沒去過", "未訪問", "Not visited"]))
+		lines.append(_text(["還沒去過", "まだ行っていない", "Not visited"]))
 	var quest := state.target(catalog, chapter, GameState.world_flags)
 	var step := QuestCatalog.current_step(quest, GameState.world_flags)
 	if not step.is_empty() and str(step.get("location", {}).get("level", "")) == level_path:

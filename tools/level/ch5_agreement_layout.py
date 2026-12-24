@@ -11,8 +11,8 @@ OBJECTS = {
 }
 POINTS = {name: (AREA, x, 19) for name, (_, x, _, _) in OBJECTS.items()}
 PROMPTS = {
-    "問老K備份的事": ("Ask Old K about the backup deal", "バックアップの取引を老Kに聞く"),
-    "看記憶贖回附頁": ("Read the memory redemption appendix", "記憶買い戻しの付則を読む"),
+    "問老K備份的事": ("Ask Old K about the backup", "老Kにバックアップのことを聞く"),
+    "看記憶贖回附頁": ("Read the page on buying back memories", "記憶の買い戻しのページを読む"),
 }
 
 

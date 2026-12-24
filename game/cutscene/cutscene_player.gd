@@ -161,11 +161,11 @@ func _world_action_failed(reason: String, hint: StringName, presentation_only: b
 	Story.reset_active_presentation(&"world_action_unavailable")
 	if _running:
 		cancel()
-	var copy := {"zh":"暫時無法完成互動，請稍後再試。", "ja":"今は操作を完了できません。後でもう一度お試しください。", "en":"This interaction is unavailable. Try again later."}
+	var copy := {"zh":"暫時無法完成互動，請稍後再試。", "ja":"今はできません。少し待ってから、もう一度お試しください。", "en":"You can't do that right now. Try again in a moment."}
 	if hint == &"stance":
-		copy = {"zh":"請站穩並放下手上物品，再試一次。", "ja":"足場と手元を確かめて、もう一度操作してください。", "en":"Stand on clear ground with free hands, then try again."}
+		copy = {"zh":"請站穩並放下手上物品，再試一次。", "ja":"平らな所に立ち、手の物を置いてから、もう一度お試しください。", "en":"Stand still, put down what you're holding, and try again."}
 	elif hint == &"route":
-		copy = {"zh":"前方受阻，換個站位再試。", "ja":"前方がふさがっています。立つ位置を変えてください。", "en":"The approach is blocked. Try another position."}
+		copy = {"zh":"前方受阻，換個站位再試。", "ja":"前がふさがっています。別の場所に立ってください。", "en":"Something's in the way. Try standing somewhere else."}
 	EventBus.toast_requested.emit(copy.get(Story.language, copy["zh"]))
 
 
@@ -1489,8 +1489,8 @@ func _add_choice_references(step: Dictionary) -> void:
 		return
 	var title := "查看證據"
 	match Story.language:
-		"ja": title = "証拠を確認"
-		"en": title = "Review evidence"
+		"ja": title = "証拠を見る"
+		"en": title = "Look at the evidence"
 	_choice.add_reference_heading(title)
 	for item: StoryItemData in references:
 		var button := _choice.add_row(item.title_text(), item.description_text(), Callable())
@@ -1506,8 +1506,8 @@ func _open_choice_reference(item: StoryItemData, anchor: Button) -> void:
 	reader.z_index = EFFECT_Z + 21
 	reader.return_label = "返回對帳"
 	match Story.language:
-		"ja": reader.return_label = "照合に戻る"
-		"en": reader.return_label = "Back to reconciliation"
+		"ja": reader.return_label = "帳合わせに戻る"
+		"en": reader.return_label = "Back to the books"
 	_root.add_child(reader)
 	reader.dismissed.connect(func() -> void:
 		if _choice_reader != reader:
@@ -1541,11 +1541,11 @@ func _offer_reference_map(reader: DocumentReader, item: StoryItemData) -> void:
 	var title := "%s的來源"
 	match Story.language:
 		"ja":
-			label = "地図で入手先を確認"
-			title = "%sの入手先"
+			label = "手に入れた場所を地図で見る"
+			title = "%sを手に入れた場所"
 		"en":
-			label = "Show source on map"
-			title = "Source of %s"
+			label = "See where you found it"
+			title = "Where you found %s"
 	reader.add_source_action(label, _show_reference_map.bind(level, location, title % item.title_text()))
 
 

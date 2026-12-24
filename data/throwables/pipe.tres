@@ -9,7 +9,7 @@ display_name = "鐵管"
 look = 2
 hint = "{interact} 撿起鐵管"
 localized_hints = Dictionary[String, String]({
-"en": "{interact} Pick up pipe",
+"en": "{interact} Pick up the pipe",
 "ja": "{interact} 鉄パイプを拾う"
 })
 size = Vector2(20, 5)

@@ -18,5 +18,5 @@ spawn_unless_flag = &"ch6_su_studio_met"
 loop = &""
 facing = 1
 prompt = "{interact} 問蘇錄音室的事"
-localized_prompts = Dictionary[String, String]({"en": "{interact} Check the booth with Wake", "ja": "{interact} 蘇と録音室を確認する"})
+localized_prompts = Dictionary[String, String]({"en": "{interact} Ask Wake about the recording booth", "ja": "{interact} 蘇に録音室のことを聞く"})
 talks = Array[ExtResource("2_npc_talk")]([SubResource("Resource_0")])

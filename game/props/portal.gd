@@ -19,13 +19,13 @@ const PROMPT_LOCKED_RADIUS := 56.0
 const LOCKED_TOAST_COOLDOWN := 1.2
 const REPLAY_UNAVAILABLE_TEXT := {
 	"zh": "回憶讀不到，等一下再試。",
-	"en": "The memory could not load. Please try again.",
-	"ja": "回想を読み込めませんでした。もう一度お試しください。",
+	"en": "The memory couldn't load. Try again in a moment.",
+	"ja": "回想を読み込めませんでした。少し待ってから、もう一度お試しください。",
 }
 const CINEMATIC_PREVIEW_COPY := {
 	"zh": "前面會有一段劇情。",
-	"en": "A story scene plays ahead.",
-	"ja": "この先でイベントが始まります。",
+	"en": "There's a story scene up ahead.",
+	"ja": "この先で物語が進みます。",
 }
 ## 門貼圖上狀態燈燈座的位置與大小（占門寬、門高的比例）：對應 cel_fixtures.py 的 door()。
 const DOOR_LAMP := Rect2(0.0, 0.5 / 48.0, 4.0 / 28.0, 2.0 / 48.0)

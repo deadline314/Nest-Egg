@@ -12,27 +12,27 @@ PLAZA_PORTAL = "Ⅻ"
 PLAZA_PROMPT = "上港區廣場"
 PLAZA_LOCK = "先去電話亭打給燈，請他幫忙公開帳本。"
 ROUTE_LOCKS = {
-    "先回當舖，跟葉把話講完。": ("Settle the offer at the pawnshop first.", "先に質屋で申し出について話をつける。"),
-    "付這一期的工錢，或是從港區街道走去電話亭。": ("Pay this wage or use Harbor Street to reach the booth.", "今回の賃金を払うか、港の通りから電話ボックスへ行く。"),
-    "先從灰道小桌那一側打開回口。": ("Release the latch from the service table side first.", "先に灰道の小机側から留め金を外す。"),
+    "先回當舖，跟葉把話講完。": ("Go back to the pawnshop and finish talking to Ye first.", "先に質屋へ戻って、葉と話を終わらせる。"),
+    "付這一期的工錢，或是從港區街道走去電話亭。": ("Pay this shift's wages, or walk to the phone booth by Harbor Street.", "今回の賃金を払うか、港の通りから電話ボックスまで歩く。"),
+    "先從灰道小桌那一側打開回口。": ("Open it from the side with the little table on the Gray Road first.", "先に、灰の道の机のある側から帰り口を開ける。"),
 }
 
 PORTALS = (
-    ("Ⅵ", "archive_gray", "gray_path", "gray_archive", "進灰道", "Enter the service passage", "灰道へ入る",
+    ("Ⅵ", "archive_gray", "gray_path", "gray_archive", "進灰道", "Enter the Gray Road", "灰の道に入る",
      PAID, "付這一期的工錢，或是從港區街道走去電話亭。"),
-    ("Ⅶ", "gray_archive", "basement_archive", "archive_gray", "回當舖地下室", "Return to the pawnshop basement", "質屋の地下室に戻る", "", ""),
-    ("Ⅷ", "street_phone", "phone_alley", "phone_street", "去電話亭巷", "Go to Phone Booth Alley", "電話ボックス横丁へ",
+    ("Ⅶ", "gray_archive", "basement_archive", "archive_gray", "回當舖地下室", "Go back to the pawnshop basement", "質屋の地下室に戻る", "", ""),
+    ("Ⅷ", "street_phone", "phone_alley", "phone_street", "去電話亭巷", "Go to Phone Booth Alley", "電話ボックス横丁へ行く",
      DECLINED, "先回當舖，跟葉把話講完。"),
-    ("Ⅸ", "phone_street", "harbor_street", "street_phone", "回港區街道", "Return to Harbor Street", "港の通りへ戻る", "", ""),
-    ("Ⅹ", "gray_phone", "phone_alley", "phone_gray", "從灰道走到電話亭", "Take the passage to the phone booth", "灰道から電話ボックスへ",
+    ("Ⅸ", "phone_street", "harbor_street", "street_phone", "回港區街道", "Go back to Harbor Street", "港の通りに戻る", "", ""),
+    ("Ⅹ", "gray_phone", "phone_alley", "phone_gray", "從灰道走到電話亭", "Take the Gray Road to the phone booth", "灰の道で電話ボックスへ行く",
      LATCH, "先從灰道小桌那一側打開回口。"),
-    ("Ⅺ", "phone_gray", "gray_path", "gray_phone", "從灰道回小桌", "Return to the service table", "灰道の小机に戻る",
+    ("Ⅺ", "phone_gray", "gray_path", "gray_phone", "從灰道回小桌", "Take the Gray Road back to the table", "灰の道の机のところに戻る",
      LATCH, "先從灰道小桌那一側打開回口。"),
 )
 OBJECTS = {
     "paymaster_phone": ("☎", "phone_alley", 29, "電話亭話筒", "拿起電話", "Pick up the phone", "受話器を取る"),
-    "gray_wage_notice": ("▧", "basement_archive", 52, "本期交班單", "看這一期的工錢", "Read the wage notice", "今回の賃金を確認する"),
-    "gray_return_latch": ("⊞", "gray_path", 46, "回口滑扣", "打開回口滑扣", "Release the return latch", "帰り口の留め金を外す"),
+    "gray_wage_notice": ("▧", "basement_archive", 52, "本期交班單", "看這一期的工錢", "Look at this shift's wages", "今回の賃金を見る"),
+    "gray_return_latch": ("⊞", "gray_path", 46, "回口滑扣", "打開回口滑扣", "Undo the latch on the way back", "帰り口の留め金を外す"),
 }
 # 第六章的來電（NE-569）：播出結算後，同一座亭子的話筒接到第六章的那一通；接過之後只有回讀。
 LATER_TALKS = {"paymaster_phone": [("ch6_dispatch_booth_call", 0, 0, {"requires_flag": "ch6_broadcast_settled"})]}
@@ -50,9 +50,9 @@ def configure(kit, npc_prompts, portal_prompts, portal_locks):
         kit.PORTALS[glyph] = dict(id=ident, to=f"res://data/levels/ch5_{target}.tres", target=mate,
                                   mode=0, style="door", w=32, h=68, prompt=f"{{interact}} {zh}",  # 和港區街道其他門一樣大（BG-124）
                                   requires=gate, locked=locked)
-    portal_prompts[PLAZA_PROMPT] = ("Take the stairs to Harbor Plaza", "階段で港の広場へ")
-    portal_locks[PLAZA_LOCK] = ("Call Wick about publishing the ledger first.",
-                                "先に電話ボックスから灯に帳簿公開を頼む。")
+    portal_prompts[PLAZA_PROMPT] = ("Go up to Harbor Plaza", "港の広場に上がる")
+    portal_locks[PLAZA_LOCK] = ("Call Wick from the phone booth and ask him to help make the ledger public first.",
+                                "先に電話ボックスから灯に電話して、帳簿の公開を手伝ってもらう。")
     kit.PORTALS[PLAZA_PORTAL] = dict(
         id="phone_plaza", to="res://data/levels/ch6_harbor_plaza.tres", target="plaza_phone",
         mode=0, style="hidden", w=30, h=63, prompt=f"{{interact}} {PLAZA_PROMPT}",

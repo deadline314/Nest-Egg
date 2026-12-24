@@ -30,8 +30,8 @@
    "kind": "writing",
    "id": "first",
    "text": "她不吃紅蘿蔔。\n下次買菜記得避開。",
-   "ja": "あの子はにんじんを食べない。\n次に買い物するときは\n気をつける。",
-   "en": "She doesn't eat carrots.\nRemember next time\nyou're shopping.",
+   "ja": "あの子はにんじんを食べない。\n次に買い物するときは\n買わないこと。",
+   "en": "She won't eat carrots.\nDon't buy them\nnext time.",
    "pos": [
     100,
     78
@@ -49,7 +49,7 @@
    "id": "half",
    "text": "她不吃紅",
    "ja": "あの子はに",
-   "en": "She doesn't eat ca",
+   "en": "She won't eat ca",
    "pos": [
     344,
     84
@@ -68,7 +68,7 @@
    "id": "again_1",
    "text": "她不吃紅蘿蔔。",
    "ja": "あの子はにんじんを\n食べない。",
-   "en": "She doesn't eat carrots.",
+   "en": "She won't eat carrots.",
    "pos": [
     344,
     84
@@ -87,7 +87,7 @@
    "id": "again_2",
    "text": "她不吃紅蘿蔔。",
    "ja": "あの子はにんじんを\n食べない。",
-   "en": "She doesn't eat carrots.",
+   "en": "She won't eat carrots.",
    "pos": [
     344,
     148
@@ -106,7 +106,7 @@
    "id": "again_3",
    "text": "她不吃紅蘿蔔。",
    "ja": "あの子はにんじんを\n食べない。",
-   "en": "She doesn't eat carrots.",
+   "en": "She won't eat carrots.",
    "pos": [
     344,
     214

@@ -34,23 +34,23 @@ ROOF_FIGHT = "ch6_roof_fight"   # 棘開打後樓梯間的門與檢修梯都上�
 BOARD_COL = 51         # 廣場大螢幕（廣播牌）的左緣
 PORTALS = (
     ("ⅰ", "plaza_phone", "ch5_phone_alley", "phone_plaza", "hidden", "", "",
-     ("回電話亭巷", "Return to Phone Booth Alley", "電話ボックス横丁に戻る")),
+     ("回電話亭巷", "Go back to Phone Booth Alley", "電話ボックス横丁に戻る")),
     ("ⅱ", "plaza_overpass", "ch6_broadcast_overpass", "overpass_plaza", "hidden", WITNESS, LOCK_TEXT,
-     ("上廣播站高架", "Take the broadcast overpass", "放送局の高架に上る")),
+     ("上廣播站高架", "Go up to the broadcast station overpass", "放送局の高架通路に上がる")),
     ("ⅲ", "overpass_plaza", "ch6_harbor_plaza", "plaza_overpass", "hidden", "", "",
-     ("回港區廣場", "Return to the harbor plaza", "港の広場に戻る")),
+     ("回港區廣場", "Go back to Harbor Plaza", "港の広場に戻る")),
     ("ⅳ", "overpass_relay", "ch6_broadcast_outside", "relay_overpass", "door", "", "",
-     ("進廣播站前庭", "Enter the relay yard", "中継所前庭に入る")),
+     ("進廣播站前庭", "Enter the broadcast station yard", "放送局の前庭に入る")),
     ("ⅴ", "relay_overpass", "ch6_broadcast_overpass", "overpass_relay", "door", "", "",
-     ("回高架維修道", "Return to the maintenance overpass", "高架の保守路に戻る")),
+     ("回高架維修道", "Go back to the overpass", "高架通路に戻る")),
     ("⇑", "relay_roof", "ch6_broadcast_roof", "roof_relay", "door", ROOF_GATE, ROOF_LOCK,
-     ("上屋頂", "Take the stairs to the roof", "屋上へ上がる")),
+     ("上屋頂", "Go up to the roof", "屋上に上がる")),
     ("⇓", "roof_relay", "ch6_broadcast_outside", "relay_roof", "hidden", "", "",
-     ("下樓回前庭", "Go down to the relay yard", "中継所前庭へ下りる")),
+     ("下樓回前庭", "Go back down to the yard", "下りて前庭に戻る")),
     ("⤉", "roof_ladder", "ch6_broadcast_outside", "relay_ladder", "hidden", ROOF_LADDER, LADDER_LOCK,
-     ("爬檢修梯下去", "Climb down the service ladder", "点検梯子で下りる")),
+     ("爬檢修梯下去", "Climb down the service ladder", "点検はしごで下りる")),
     ("⤈", "relay_ladder", "ch6_broadcast_roof", "roof_ladder", "ladder", ROOF_LADDER, LADDER_LOCK,
-     ("爬檢修梯上屋頂", "Climb the service ladder to the roof", "点検梯子で屋上へ")),
+     ("爬檢修梯上屋頂", "Climb the service ladder to the roof", "点検はしごで屋上に上がる")),
     *water.PORTALS,
     *rain.PORTALS,
     *home.PORTALS,
@@ -59,15 +59,15 @@ OBJECTS = (
     ("Ⓢ", "plaza_intercom", "廣場廣播喇叭", "harbor_plaza", 30, 19,
      ("聯絡廣播站", "Call the broadcast station", "放送局に連絡する")),
     ("ⓚ", "plaza_board", "廣場廣播牌", "harbor_plaza", 54, 19,
-     ("看廣播牌", "Read the broadcast board", "放送ボードを見る")),
+     ("看廣播牌", "Look at the broadcast board", "放送の掲示板を見る")),
     ("ⓙ", "plaza_sheet", "牆上的公共稿", "harbor_plaza", 48, 19,
-     ("看公共稿", "Read the public sheet", "公開原稿を見る")),
+     ("看公共稿", "Read the public script", "公開原稿を読む")),
     ("ⓐ", "relay_signal", "高架線況表", "broadcast_overpass", 34, 15,
-     ("看中繼站的線路", "Read the relay signal", "中継の信号を確認する")),
+     ("看中繼站的線路", "Look at the relay lines", "中継の回線を見る")),
     ("ⓖ", "yard_gauge", "前庭水位尺", "broadcast_outside", 24, 19,
-     ("看前庭的水位", "Check the yard water level", "前庭の水位を調べる")),
+     ("看前庭的水位", "Look at the yard's water gauge", "前庭の水位計を見る")),
     ("⏏", "roof_latch", "檢修梯的門閂", "broadcast_roof", 60, 19,
-     ("打開檢修梯", "Open the service ladder", "点検梯子を開ける")),
+     ("打開檢修梯", "Open the service ladder", "点検はしごを開ける")),
     *water.OBJECTS,
     *studio.OBJECTS,
     *control.OBJECTS,
@@ -112,12 +112,12 @@ def configure():
     kit.RES = {}
     kit.PORTALS = {}
     kit.THEMES = THEMES
-    LOCKS[LOCK_TEXT] = ("Check the maintenance route with Wake at the plaza speaker first.",
-                       "先に広場のスピーカーで蘇と保守路を確認する。")
+    LOCKS[LOCK_TEXT] = ("Ask Wake for directions over the plaza speaker first.",
+                       "先に、広場のスピーカーで蘇に行き方を聞く。")
     LOCKS[water.LOCK_TEXT] = water.LOCK_COPY
     LOCKS.update(rain.LOCKS)
-    LOCKS[ROOF_LOCK] = ("The call in the control room isn't settled yet.", "制御室にかかってきた電話の件が、まだ片づいていない。")
-    LOCKS[LADDER_LOCK] = ("The service ladder is locked from the roof side.", "点検梯子は屋上側から鍵がかかっている。")
+    LOCKS[ROOF_LOCK] = ("You haven't dealt with the call to the control room yet.", "制御室にかかってきた電話の件が、まだ終わっていない。")
+    LOCKS[LADDER_LOCK] = ("The service ladder is locked from the roof side.", "点検はしごは屋上の側から鍵がかかっている。")
     for glyph, name, target, mate, style, gate, locked, (zh, en, ja) in PORTALS:
         PROMPTS[zh] = (en, ja)
         kit.PORTALS[glyph] = dict(id=name, to=f"res://data/levels/{target}.tres", target=mate,

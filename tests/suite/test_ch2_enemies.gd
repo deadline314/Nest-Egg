@@ -506,7 +506,7 @@ func _test_retired_hold_hint(level: Level) -> void:
 	point._progress = 0.2
 	var notices: Array[String] = []
 	var record := func(text: String) -> void:
-		if text in ["操作被打斷了", "操作が中断された。", "Operation interrupted."]:
+		if text in ["操作被打斷了", "途中で止まった。", "It got interrupted."]:
 			notices.append(text)
 	EventBus.toast_requested.connect(record)
 	point._on_player_damaged(null)

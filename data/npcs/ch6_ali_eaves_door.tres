@@ -20,5 +20,5 @@ start_locked_locally = true
 loop = &""
 facing = 1
 prompt = "{interact} 在便門應聲"
-localized_prompts = Dictionary[String, String]({"en": "{interact} Call from the eaves gate", "ja": "{interact} 勝手口から声をかける"})
+localized_prompts = Dictionary[String, String]({"en": "{interact} Answer at the side door", "ja": "{interact} 勝手口で返事をする"})
 talks = Array[ExtResource("2_npc_talk")]([SubResource("Resource_0")])

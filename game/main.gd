@@ -8,39 +8,39 @@ const FIRST_LEVEL := CampaignEdition.DEFAULT_FIRST_LEVEL
 const RETRY_HOLD := 0.15
 const SAVE_FAILURE_TOAST := "沒有存成功，之前的進度還在。"
 const SAVE_FAILURE_TRANSLATIONS: Dictionary[String, String] = {
-	"ja": "保存できませんでした。前回のセーブは残っています。",
-	"en": "Save failed. Your last save is intact.",
+	"ja": "保存できませんでした。前の進行状況は残っています。",
+	"en": "That didn't save. Your earlier progress is still there.",
 }
 const AREA_SAVE_FAILURE_TRANSLATIONS: Dictionary[String, String] = {
-	"ja": "エリアの進行状況を保存できませんでした。もう一度お試しください。",
-	"en": "Could not save this area. Try again. Your last save is intact.",
+	"ja": "このエリアは保存できませんでした。もう一度お試しください。前の進行状況は残っています。",
+	"en": "This area didn't save. Try again. Your earlier progress is still there.",
 }
 
 const SAVE_MENU_NOTICES := {
 	"unsupported": [
 		"這個版本讀不了這個存檔，換新一點的版本試試。存檔沒有變。",
-		"このセーブは読み込めません。元のデータは残っています。対応するバージョンを使ってください。",
-		"This version cannot read your save. It was kept. Use a compatible game version.",
+		"このバージョンではセーブを読み込めません。新しいバージョンでお試しください。セーブはそのままです。",
+		"This version can't read your save. Try a newer version. Your save hasn't changed.",
 	],
 	"unreadable": [
 		"存檔讀不到，檔案還留著。可以開新遊戲。",
-		"セーブを読み込めませんでした。元のデータは残っています。新しく始めることもできます。",
-		"Could not read your save. It was kept. You can start a new game.",
+		"セーブを読み込めませんでした。ファイルは残っています。新しいゲームを始められます。",
+		"Your save couldn't be read. The file is still there. You can start a new game.",
 	],
 	"backup": [
 		"從備份找回進度了，可以繼續玩。",
-		"バックアップから復元しました。ゲームを再開できます。",
-		"Your backup was recovered. You can continue.",
+		"バックアップから進行状況が戻りました。続きから遊べます。",
+		"Your progress was recovered from a backup. You can keep playing.",
 	],
 	"new_run": [
 		"剛剛的新遊戲找回來了，可以繼續玩。",
-		"開始した新しいゲームを復元しました。続きから再開できます。",
-		"Your new game was recovered. You can continue.",
+		"始めたばかりのゲームが戻りました。続きから遊べます。",
+		"Your new game was recovered. You can keep playing.",
 	],
 	"legacy": [
 		"舊版只存了故事，不能接著玩。可以開新遊戲，舊檔案會留著。",
-		"旧版はストーリーのみを保存します。元のデータを残したまま、新しく始められます。",
-		"The old save contains story progress only. You can start a new game and keep it.",
+		"古いバージョンのセーブはストーリーだけなので、続きからは遊べません。新しいゲームを始めても、古いファイルは残ります。",
+		"The old version only saved the story, so you can't continue from it. You can start a new game. The old file will stay.",
 	],
 }
 
@@ -249,11 +249,11 @@ static func _edition_save_notice(edition: CampaignEdition, can_resume: bool) -> 
 	var title := edition.title(Story.language)
 	match Story.language:
 		"ja":
-			return ("「%s」から再開できます。元のセーブは保持されます。" if can_resume else
-					"再開するには「%s」を開いてください。セーブは保持されます。") % title
+			return ("「%s」の続きから遊べます。元のセーブは変わりません。" if can_resume else
+					"これは「%s」のセーブです。そのバージョンで遊べます。セーブはそのままです。") % title
 		"en":
-			return ("Continue from %s. Your original save stays intact." if can_resume else
-					"Open %s to continue. That save stays intact.") % title
+			return ("You can continue from %s. Your original save won't change." if can_resume else
+					"This save is from %s. You need that version to play it. The save hasn't changed.") % title
 	return ("可以接著「%s」玩，原本的存檔不會變。" if can_resume else
 			"這是「%s」的存檔，要用那個版本才能玩。存檔沒有變。") % title
 

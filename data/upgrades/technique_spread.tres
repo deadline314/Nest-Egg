@@ -11,5 +11,5 @@ effect = 4
 optional_purchase = true
 cost = 140
 description = "按住可以蓄力，放開把人打飛。"
-localized_descriptions = Dictionary[String, String]({"en": "Hold to charge, release to send someone flying.", "ja": "長押しで溜めて、離すと人を吹き飛ばす。"})
+localized_descriptions = Dictionary[String, String]({"en": "Hold to charge, then let go to knock someone back.", "ja": "長押しで溜めて、離すと相手を吹き飛ばす。"})
 order = 10

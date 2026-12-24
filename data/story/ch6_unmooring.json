@@ -54,7 +54,7 @@
   "queue_woman": {
    "name": "排隊的女人",
    "name_en": "Woman in Line",
-   "name_ja": "列に並ぶ女性",
+   "name_ja": "列に並ぶ女の人",
    "color": "#cfc8b8",
    "portrait": "res://art/portraits/nurse.png"
   },

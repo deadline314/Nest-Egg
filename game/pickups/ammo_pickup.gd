@@ -2,7 +2,7 @@ class_name AmmoPickup
 extends Pickup
 ## 彈藥：補手上那把武器的備彈；手上的不吃備彈時，補身上最缺的那一把。都滿了就留在原地。
 
-const COPY: Dictionary[String, String] = {"en": "%s rounds +%d", "ja": "%sの弾薬 +%d"}
+const COPY: Dictionary[String, String] = {"en": "%s ammo +%d", "ja": "%sの弾薬 +%d"}
 
 
 func _apply(player: Player) -> bool:

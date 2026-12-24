@@ -10,9 +10,9 @@ const SYMBOLS := ["→", "↘", "↓", "↙", "←", "↖", "↑", "↗"]
 const COPY := {
 	"zh": {"target": "在任務目錄釘選目標，地圖會標出目的地。", "route": "前往%s",
 		"main": "主線任務", "side": "支線任務", "pinned": "已釘選"},
-	"ja": {"target": "クエストをピン留めすると地図に目的地が表示されます。", "route": " %sへ",
+	"ja": {"target": "クエストで目標をピン留めすると、地図に行き先が出ます。", "route": " %sへ",
 		"main": "メインクエスト", "side": "サブクエスト", "pinned": "ピン留め"},
-	"en": {"target": "Pin a quest to mark its destination on the map.", "route": " To %s",
+	"en": {"target": "Pin a quest and the map will show where to go.", "route": " To %s",
 		"main": "Main objective", "side": "Side objective", "pinned": "Pinned objective"},
 }
 const TRACKER_WIDTH := 208.0

@@ -18,5 +18,5 @@ spawn_requires_flag = &"ch6_song_slip_in_hand"
 loop = &""
 facing = 1
 prompt = "{interact} 把點歌單夾上去"
-localized_prompts = Dictionary[String, String]({"en": "{interact} Add the request slip", "ja": "{interact} リクエスト票を挟む"})
+localized_prompts = Dictionary[String, String]({"en": "{interact} Clip on the request slip", "ja": "{interact} リクエスト票を挟む"})
 talks = Array[ExtResource("2_npc_talk")]([SubResource("Resource_0")])

@@ -17,13 +17,13 @@ HAT_HELD = dict(facing=-1, bystander=True, offset_x=8.0, hand_rests=[dict(
 
 OBJECTS = (
     ("ⓢ", YARD_SU, "蘇", "broadcast_outside", 53, 19,
-     ("問蘇錄音室的事", "Check the booth with Wake", "蘇と録音室を確認する")),
+     ("問蘇錄音室的事", "Ask Wake about the recording booth", "蘇に録音室のことを聞く")),
     ("ⓣ", BOOTH_SU, "蘇", "recording_booth", BOOTH_SU_X, 19,
-     ("和蘇試音", "Check the microphone with Wake", "蘇とマイクを確認する")),
+     ("和蘇試音", "Do a sound check with Wake", "蘇と音を試す")),
     ("ⓗ", HAT_SU, "蘇", "recording_booth", BOOTH_SU_X - 1, 19,
      ("和蘇說話", "Talk to Wake", "蘇と話す")),
     ("ⓜ", MONITOR, "試音稿", "recording_booth", 18, 19,
-     ("看試音稿", "Read the rehearsal script", "音声テストの原稿を読む")),
+     ("看試音稿", "Read the sound check script", "音を試す原稿を読む")),
 )
 PEOPLE = {
     YARD_SU: dict(spawn_requires_flag=POWERED, spawn_unless_flag=MET),

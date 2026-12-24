@@ -20,12 +20,12 @@ def configure(kit, npc_prompts, portal_prompts, lock_text):
                        target="stair_basement", mode=0, style="door", w=28, h=64,
                        prompt="{interact} 上樓回梯口"),
     })
-    npc_prompts["翻看外套衣領"] = ("Examine the coat collar", "コートの襟を調べる")
+    npc_prompts["翻看外套衣領"] = ("Look under the coat collar", "コートの襟を見る")
     portal_prompts.update({
-        "下樓進地下室": ("Descend into the basement", "地下室へ下りる"),
-        "上樓回梯口": ("Go back up to the stairwell", "階段口へ戻る"),
+        "下樓進地下室": ("Go down to the basement", "階段を下りて地下室に入る"),
+        "上樓回梯口": ("Go back up the stairs", "階段を上がって戻る"),
     })
-    lock_text["先看灰衣人留下的外套。"] = ("Examine the coat left by the person in gray.", "灰色のコートの人物が残した服を調べよう。")
+    lock_text["先看灰衣人留下的外套。"] = ("Look at the coat the man in gray left behind first.", "先に、灰色のコートの人が置いていったコートを見る。")
     kit.NPCS[f"ch5_{COAT}"] = dict(name="灰外套", speaker="label", rig="", loop="", facing=1, kind=1,
                                     prompt="{interact} 翻看外套衣領", talks=[("ch5_dispatch_bian_coat", 0)])
     kit.RES[COAT_GLYPH] = f"res://data/npcs/ch5_{COAT}.tres"

@@ -15,11 +15,11 @@ const PLAYER_SOUND_ID := &"player"
 const HEAVY_HURT_POINTS := 2
 const GUARD_TIMING_TEXT: Dictionary[String, String] = {
 	"ja": "当たる直前に {block}。",
-	"en": "Press {block} just before impact.",
+	"en": "Press {block} right before it hits.",
 }
 const GUARD_BROKEN_TEXT: Dictionary[String, String] = {
 	"ja": "ガードが崩れた。",
-	"en": "Guard broken.",
+	"en": "Your guard broke.",
 }
 ## 腳步：每走多少像素一步、低於多慢不算走路、音量範圍（dB）與蹲著再減多少。
 const STEP_DISTANCE := 24.0

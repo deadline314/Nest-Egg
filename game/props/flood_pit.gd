@@ -21,13 +21,13 @@ const RAFT_ART := "res://art/environment/props/pallet_stack.png"
 const RAFT_REGION := Rect2(0, 248, 457, 105)
 const RAFT_WIDTH := 44.0
 const PLATE_HINT: Dictionary[String, String] = {
-	"en": "The plate opens the gate.",
-	"ja": "踏み板で水門が開く。",
+	"en": "Step on the plate to open the gate.",
+	"ja": "踏み板を踏むと水門が開く。",
 }
 const FLOOD_WATER := preload("res://game/level/environment/flood_water.gd")
 const FLOOD_WARNING: Dictionary[String, String] = {
-	"en": "The gate opened. Water is rising.",
-	"ja": "水門が開いた。水位が上昇している。",
+	"en": "The gate opened. The water's coming up.",
+	"ja": "水門が開いた。水が上がってくる。",
 }
 
 var data: MechanismData

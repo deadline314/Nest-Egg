@@ -454,7 +454,7 @@ func _test_inventory_page() -> void:
 	var original := Story.language
 	Story.language = "en"
 	var translated := page._entry_for(StoryItems.find(OPEN_ITEM))
-	check(translated.subtitle == "Document" and translated.detail_stats[0].begins_with("Chapter collection"),
+	check(translated.subtitle == "Paper" and translated.detail_stats[0].begins_with("Found in this chapter"),
 			"the document category and collection count follow the item language")
 	Story.language = original
 	check(not by_id.has(&"doc_nest_log"), "uncollected documents are not listed")

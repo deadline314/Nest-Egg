@@ -196,9 +196,9 @@ func _test_checkpoint_language() -> void:
 	var old_language := Story.language
 	for words: Array in [
 			["en", "{interact} Dial to set checkpoint", "{interact} Redial to refill ammo",
-					"Try again, it's fine.", "Checkpoint set.", "Checkpoint set. Ammo refilled."],
-			["ja", "{interact} 電話をかけて復帰地点を記録", "{interact} かけ直して弾薬を補充",
-					"もう一度でいい。大丈夫。", "復帰地点を記録しました。", "復帰地点を記録し、弾薬を補充しました。"]]:
+					"One more time. It's okay.", "Backed up", "Backed up and ammo refilled"],
+			["ja", "{interact} 電話をかけてバックアップする", "{interact} もう一度かける(弾薬を補充)",
+					"もう一回。大丈夫だよ。", "バックアップしました", "バックアップして、弾薬を補充しました"]]:
 		Story.language = words[0]
 		await open_level(10.0)
 		_clear_enemies()

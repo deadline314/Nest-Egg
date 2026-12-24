@@ -6,8 +6,8 @@ extends Area2D
 
 const NOTICE_COPY := {
 	"zh": {"picked": "取得 %s", "count": "（%d/%d）", "full": "%s帶滿了，最多 %s", "separator": "："},
-	"ja": {"picked": "%sを入手", "count": "（%d/%d）", "full": "%sはもう持てない（最大%s）", "separator": "："},
-	"en": {"picked": "Picked up %s", "count": " (%d/%d)", "full": "No room for another %s (max %s)", "separator": ": "},
+	"ja": {"picked": "%sを手に入れた", "count": "（%d/%d）", "full": "%sはもう持てない（最大%s）", "separator": "："},
+	"en": {"picked": "Picked up %s", "count": " (%d/%d)", "full": "You can't carry another %s (max %s)", "separator": ": "},
 }
 
 const BOB_SPEED := 3.0

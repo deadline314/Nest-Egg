@@ -27,22 +27,22 @@ const HUD_TEXT := {
 		"cyber_help": "充滿後按 {ability}。",
 	},
 	"ja": {
-		"quick_controls": "{pause} 操作ガイド",
+		"quick_controls": "{pause} 操作説明を開く",
 		"vehicle_gauge": "機体",
-		"full_controls": "移動 {move_left}/{move_right}　ジャンプ {jump}　射撃 {shoot}　ガード {block}　ダッシュ {dash}　近接／フィニッシュ {melee}　リロード {reload}　武器切替 {weapon_next}/1～4　乗る {interact}　所持品 {inventory}　ポーズ {pause}",
-		 "lives": "残機 ×%d", "lives_help": "残機がなくなると、エリアの入口からやり直します。",
+		"full_controls": "移動 {move_left}/{move_right}　ジャンプ {jump}　射撃 {shoot}　ガード {block}　ダッシュ {dash}　近接／とどめ {melee}　リロード {reload}　武器切替 {weapon_next}/1～4　乗る {interact}　所持品 {inventory}　ポーズ {pause}",
+		 "lives": "残機 ×%d", "lives_help": "残機がなくなると、エリアの最初からやり直しです",
 		"items_help": "{inventory} 所持品",
 		"quick_item_help": "{use_item} 使う",
-		"cyber_help": "溜まったら {ability} で発動します。",
+		"cyber_help": "溜まったら {ability} を押す。",
 	},
 	"en": {
-		"quick_controls": "{pause} Controls",
+		"quick_controls": "{pause} Show controls",
 		"vehicle_gauge": "Mech",
-		"full_controls": "Move {move_left}/{move_right}　Jump {jump}　Shoot {shoot}　Block {block}　Dash {dash}　Melee / finish {melee}　Reload {reload}　Switch weapon {weapon_next}/1～4　Mount {interact}　Inventory {inventory}　Pause {pause}",
-		 "lives": "Lives ×%d", "lives_help": "When lives run out, restart the area.",
-		"items_help": "{inventory} Inventory",
+		"full_controls": "Move {move_left}/{move_right}　Jump {jump}　Shoot {shoot}　Block {block}　Dash {dash}　Melee / Finish {melee}　Reload {reload}　Switch weapon {weapon_next}/1～4　Ride {interact}　Bag {inventory}　Pause {pause}",
+		 "lives": "Lives ×%d", "lives_help": "When you run out, you start this area over",
+		"items_help": "{inventory} Bag",
 		"quick_item_help": "{use_item} Use",
-		"cyber_help": "Press {ability} when charged.",
+		"cyber_help": "Press {ability} when it's full.",
 	},
 }
 ## 按住與連按的規則（NE-229），一行一件事；設定的「按鍵」「手把」分頁顯示，按鍵名稱跟著目前裝置與改鍵。
@@ -56,16 +56,16 @@ const HOLD_RULES: Array[String] = [
 
 const HOLD_RULE_TRANSLATIONS := {
 	"ja": [
-		"{jump} を長く押すと高く跳びます。",
-		"{move_down} を押したまま {move_left}/{move_right} でしゃがみ移動します。",
-		"{shoot} を長押しして連射。{block} を長押しして正面をガード。",
-		"{melee} を続けて押すと次の攻撃につながります。",
+		"{jump} を長く押すと、高く跳べます。",
+		"{move_down} を押したまま {move_left}/{move_right} で、しゃがんで歩きます。",
+		"{shoot} を押し続けると連射、{block} を押し続けると正面をガード。",
+		"{melee} を続けて押すと、次の技が出ます。",
 	],
 	"en": [
 		"Hold {jump} to jump higher.",
 		"Hold {move_down} and use {move_left}/{move_right} to crouch-walk.",
-		"Hold {shoot} to fire repeatedly. Hold {block} to guard attacks from the front.",
-		"Press {melee} again to chain the next strike.",
+		"Hold {shoot} to keep shooting. Hold {block} to block the front.",
+		"Keep pressing {melee} for the next move.",
 	],
 }
 

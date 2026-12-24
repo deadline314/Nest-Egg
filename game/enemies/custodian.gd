@@ -7,8 +7,8 @@ extends "res://game/enemies/warden_boss.gd"
 const GATE_CHANNEL := &"custodian_gate"
 const WAKE_RANGE := 260.0
 const UNLOCK_TRANSLATIONS: Dictionary[String, String] = {
-	"ja": "中継駅への門のロックが解除された。",
-	"en": "The transfer station gate is unlocked.",
+	"ja": "乗り換え駅へ行く門が開いた。",
+	"en": "The gate to the transfer station is open.",
 }
 
 var _awake := false

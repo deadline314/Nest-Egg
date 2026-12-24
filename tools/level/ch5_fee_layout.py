@@ -5,7 +5,7 @@ FEE_OBJECTS = {
     "fee_ledger": ("ⓛ", 58, "手續費存款總帳", "翻看手續費存款總帳"),
 }
 PROMPTS = {
-    "翻看手續費存款總帳": ("Read the fee deposit ledger", "手数料の積立帳を読む"),
+    "翻看手續費存款總帳": ("Look through the fee savings ledger", "手数料の貯金の帳簿を見る"),
 }
 
 

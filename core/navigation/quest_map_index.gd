@@ -214,20 +214,20 @@ func marker_text(marker: Dictionary, flags: Dictionary, language := StoryLocale.
 			return portal.locked_text_for(language)
 		var target: LevelData = areas.get(portal.target_level, {}).get("data")
 		if target != null:
-			return _marker_copy(["從這裡去%s。", "ここから%sへ移動できます。", "Leads to %s."], language) % target.display_name_for(language)
+			return _marker_copy(["從這裡去%s。", "ここから%sへ行けます。", "This leads to %s."], language) % target.display_name_for(language)
 		return InputBindings.format(portal.default_prompt(language))
 	if resource is ShopData:
-		return _marker_copy(["可以在%s買補給、改裝武器。", "%sで物資やサービスを確認できます。", "Browse supplies and services at %s."], language) % resource.display_name
+		return _marker_copy(["可以在%s買補給、改裝武器。", "%sで補給品を買ったり、武器を改造したりできます。", "Buy supplies and upgrade weapons at %s."], language) % resource.display_name
 	if resource is MechanismData and resource.kind == MechanismData.Kind.GATE and resource.hint.is_empty():
-		return _marker_copy(["看%s怎麼打開。", "%sを開ける条件を確認できます。", "Check the requirement to open %s."], language) % resource.display_name
+		return _marker_copy(["看%s怎麼打開。", "%sの開け方を見ます。", "See how to open %s."], language) % resource.display_name
 	match marker.get("kind", ""):
 		"checkpoint":
-			return _marker_copy(["在這裡啟用復原點。", "ここで復帰地点を有効にできます。", "Activate the checkpoint here."], language)
+			return _marker_copy(["在這裡啟用復原點。", "ここでチェックポイントを使えるようにします。", "Turn on the checkpoint here."], language)
 		"pickup":
 			if resource == null:
-				return _marker_copy(["這裡有補血的東西。", "ここで回復アイテムを入手できます。", "Pick up a healing item here."], language)
+				return _marker_copy(["這裡有補血的東西。", "ここに回復できる物があります。", "There's something here to heal you."], language)
 			var name: String = _marker_copy(["信用點", "クレジット", "credits"], language) if resource is CreditPileData else (resource.weapon.display_name_for(language) if resource is WeaponGrantData and resource.weapon != null else resource.display_name)
-			return _marker_copy(["這裡可以撿到%s。", "ここで%sを入手できます。", "Pick up %s here."], language) % name
+			return _marker_copy(["這裡可以撿到%s。", "ここで%sが拾えます。", "You can pick up %s here."], language) % name
 	return InputBindings.format(str(marker["text"]))
 
 

@@ -8,7 +8,7 @@ OBJECT = "control_link"
 STAGE = "ch6_lamp_control_room"
 OBJECTS = (
     ("ⓛ", OBJECT, "控制室連線", "recording_booth", 29, 19,
-     ("看控制室的線路", "Open the control-room feed", "制御室の回線を確認する")),
+     ("看控制室的線路", "Look at the control room lines", "制御室の回線を見る")),
 )
 ART = "art/environment/scene_props/control_room"
 ALERT = (233, 143, 175, 122)  # 螢幕牆原圖上的紅色警示螢幕 [x, y, 寬, 高]
@@ -57,7 +57,7 @@ def write_stage(root: Path):
         # 面板一直鎖在牆上，來電時只有燈亮起來（紅燈一閃一閃、綠燈常亮）
         sprite("sos_panel_stage", panel, .35, id="call_alarm"),
         # 小螢幕上聽筒下面那行字
-        dict(kind="writing", id="call_label", text="求救來電", ja="救助の電話", en="HELP CALL", align="center", size=3.4, width=11.6,
+        dict(kind="writing", id="call_label", text="求救來電", ja="助けを求める電話", en="HELP CALL", align="center", size=3.4, width=11.6,
              color="#201e26", pos=[round(panel[0] + 60 * .35, 2), round(panel[1] + 118.6 * .35, 2)]),
         lamp,
         dict(lamp, id="call_alarm_ready", pos=[panel[0] + 61 * .35, panel[1] + 140 * .35], radius=10,

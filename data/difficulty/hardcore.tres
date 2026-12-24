@@ -12,8 +12,8 @@ localized_names = Dictionary[String, String]({
 })
 description = "生命少、命有限、敵人更兇，檢查點不補血。"
 localized_descriptions = Dictionary[String, String]({
-"en": "Less health, limited lives, faster enemies, and no checkpoint healing.",
-"ja": "体力と残機が少なく、敵の攻撃が速い。チェックポイントで回復しない。"
+"en": "Less health, limited lives, and tougher enemies. Checkpoints don't heal you.",
+"ja": "体力が少なく、残機に限りがあり、敵も手強い。チェックポイントで回復しない。"
 })
 player_max_health = 4
 lives = 3

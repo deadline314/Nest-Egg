@@ -1,7 +1,7 @@
 {
   "_doc": "守衛長棘（第六章廣播站屋頂，NE-560、NE-605）的打法：搶高低 → 積水通電 → 停電，三段都由玩家做到的事結束。設計見 design/15-combat-feel/BOSS_REDESIGN.md 3.1；hooks 的欄號對應 ch6_broadcast_roof 的地圖，速度是每秒像素。",
   "bar_name": "守衛長　棘",
-  "bar_name_en": "THORN",
+  "bar_name_en": "Head of Security, Thorn",
   "bar_name_ja": "守衛長　棘",
   "wake_range": 280,
   "poses": {

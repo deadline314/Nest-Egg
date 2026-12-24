@@ -18,5 +18,5 @@ spawn_unless_flag = &"ch6_bath_stool_set"
 loop = &""
 facing = 1
 prompt = "{interact} 把凳子移到扶手下"
-localized_prompts = Dictionary[String, String]({"en": "{interact} Move the stool under the rail", "ja": "{interact} 腰掛けを手すりの下に移す"})
+localized_prompts = Dictionary[String, String]({"en": "{interact} Move the stool under the railing", "ja": "{interact} 腰掛けを手すりの下に動かす"})
 talks = Array[ExtResource("2_npc_talk")]([SubResource("Resource_0")])

@@ -79,7 +79,7 @@ func _test_mechanism_translations() -> void:
 	check(legacy.hint_for("ja") == "Fallback" and legacy.hint_for("zh") == "舊提示",
 		"an absent Japanese translation falls back to English while Chinese uses its source")
 	var warehouse := load("res://data/props/ch1_enc_warehouse_walkway.tres") as MechanismData
-	check(warehouse.start_text_for("en").begins_with("Guards") and warehouse.clear_text_for("ja") == "通路はひとまず安全だ。",
+	check(warehouse.start_text_for("en").begins_with("There are guards") and warehouse.clear_text_for("ja") == "通路はひとまず安全になった。",
 		"warehouse encounter has localized warnings and clear messages")
 
 
@@ -454,10 +454,10 @@ func _test_power_and_lighting() -> void:
 	var using_gamepad := InputBindings.using_gamepad
 	var device_before := InputBindings.active_device
 	InputBindings._set_device(false, -1)
-	check(power_switch._prompt._display_text.begins_with(InputBindings.primary_label(&"interact") + " Cut power"),
+	check(power_switch._prompt._display_text.begins_with(InputBindings.primary_label(&"interact") + " Cut the power"),
 		"powered switch uses the localized action and the keyboard binding")
 	InputBindings._set_device(true, 0)
-	check(power_switch._prompt._display_text.begins_with(InputBindings.primary_label(&"interact") + " Cut power"),
+	check(power_switch._prompt._display_text.begins_with(InputBindings.primary_label(&"interact") + " Cut the power"),
 		"the visible power prompt refreshes when the active device changes")
 	InputBindings._set_device(using_gamepad, device_before)
 	check(grid.has_zone(power_switch.data.channel), "power switch registers its zone")
@@ -467,7 +467,7 @@ func _test_power_and_lighting() -> void:
 	await runner._press_action(&"interact")
 	await frames(6)
 	check(not grid.is_zone_powered(power_switch.data.channel), "interact cuts the power")
-	check(power_switch._prompt.text.begins_with("{interact} Restore power") and notices.has("Power cut."),
+	check(power_switch._prompt.text.begins_with("{interact} Turn the power back on") and notices.has("The power's off."),
 		"after the interaction the hover offers restoration and the toast reports the outage")
 	check(not PowerGrid.is_powered(fence) and not fence.is_on(), "cut power switches the laser fence off")
 	check(not PowerGrid.is_powered(lift) or lift.global_position.x < 48 * 16.0, "lift in the cut zone loses power")
@@ -480,11 +480,11 @@ func _test_power_and_lighting() -> void:
 	check(PowerGrid.is_powered(fence), "restored power turns the fence back on")
 	await physics_frames(int((PowerGrid.BLACKOUT_FADE_OUT + 0.4) * 60.0))
 	check(not level._lighting.has_override(&"power_%s" % power_switch.data.channel), "restored power clears the blackout")
-	check(power_switch._prompt.text.begins_with("{interact} Cut power") and notices.has("Power restored."),
+	check(power_switch._prompt.text.begins_with("{interact} Cut the power") and notices.has("The power's back on."),
 		"restoring power changes the hover back and reports the restoration")
 	var before_restore := notices.size()
 	power_switch.restore_state(true)
-	check(power_switch._prompt.text.begins_with("{interact} Restore power") and notices.size() == before_restore,
+	check(power_switch._prompt.text.begins_with("{interact} Turn the power back on") and notices.size() == before_restore,
 		"checkpoint restoration refreshes the resulting hover silently")
 	EventBus.toast_requested.disconnect(record)
 	await end_level(level)
@@ -543,7 +543,7 @@ func _test_suspended_load() -> void:
 	check(load_data != null and load_data.validate().is_empty(), "the suspended crate data is valid: %s" % [load_data.validate() if load_data != null else ["missing"]])
 	if load_data == null:
 		return
-	check(load_data.hint_for("en").begins_with("Shoot") and not load_data.hint_for("ja").is_empty() and load_data.hint_for("zh") == load_data.hint,
+	check(load_data.hint_for("en").contains("shoot") and not load_data.hint_for("ja").is_empty() and load_data.hint_for("zh") == load_data.hint,
 			"the hint is available in all three languages")
 	var bad := SuspendedLoadData.new()
 	bad.hang_tiles = 2

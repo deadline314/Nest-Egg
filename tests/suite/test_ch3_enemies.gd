@@ -255,17 +255,17 @@ func _test_janus_data() -> void:
 ## 登場劇情看過、玩家走近才醒；血條名稱是門禁裝置穩定度。
 func _test_janus_world_guidance() -> void:
 	var config := JanusConfig.load_for(&"janus")
-	check(JanusConfig.hint_for(config, "shield_cracked", "en") == "Shield frame cracked."
-			and JanusConfig.hint_for(config, "shield_cracked", "ja") == "盾枠が割れた。", "shield_cracked has the authored combat guidance")
+	check(JanusConfig.hint_for(config, "shield_cracked", "en") == "The shield frame cracked."
+			and JanusConfig.hint_for(config, "shield_cracked", "ja") == "盾の枠にひびが入った。", "shield_cracked has the authored combat guidance")
 	check(JanusConfig.hint_for(config, "shield_cracked", "zh") == "盾架裂開了。", "shield_cracked keeps the original Chinese guide")
-	check(JanusConfig.hint_for(config, "comms_broken", "en") == "Comms destroyed."
+	check(JanusConfig.hint_for(config, "comms_broken", "en") == "The radio is broken."
 			and JanusConfig.hint_for(config, "comms_broken", "ja") == "通信機が壊れた。", "comms_broken has the authored combat guidance")
 	check(JanusConfig.hint_for(config, "comms_broken", "zh") == "通訊器壞了。", "comms_broken keeps the original Chinese guide")
-	check(JanusConfig.hint_for(config, "protected", "en") == "Bullets don't hurt the man himself."
+	check(JanusConfig.hint_for(config, "protected", "en") == "Bullets don't hurt him."
 			and JanusConfig.hint_for(config, "protected", "ja") == "本人に弾は効かない。", "protected has the authored combat guidance")
 	check(JanusConfig.hint_for(config, "protected", "zh") == "子彈傷不到他本人。", "protected keeps the original Chinese guide")
-	check(JanusConfig.hint_for(config, "halted", "en") == "The frame stopped."
-			and JanusConfig.hint_for(config, "halted", "ja") == "作業架台が止まった。", "halted has the authored combat guidance")
+	check(JanusConfig.hint_for(config, "halted", "en") == "The machine stopped."
+			and JanusConfig.hint_for(config, "halted", "ja") == "機械が止まった。", "halted has the authored combat guidance")
 	check(JanusConfig.hint_for(config, "halted", "zh") == "工作架停住了。", "halted keeps the original Chinese guide")
 	check(JanusConfig.hint_for(config, "pull_pin", "en") == "{interact} Pull the service pin"
 			and JanusConfig.hint_for(config, "pull_pin", "ja") == "{interact} 整備ピンを抜く", "pull_pin has the authored combat guidance")

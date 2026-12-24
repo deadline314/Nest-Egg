@@ -283,7 +283,7 @@ static func _check_input_copy_languages(suite: TestSuite) -> void:
 		var judge := "Hold K" if locale == "en" else "K を長く"
 		suite.check(settings._hold_rule_labels.all(func(label: Label) -> bool: return label.text.begins_with(judge)),
 			"%s controls help shows the rebound key in both places" % locale)
-		suite.check(settings._controller_invert.text == ("Invert vertical aim" if locale == "en" else "上下の照準反転"),
+		suite.check(settings._controller_invert.text == ("Invert vertical aim" if locale == "en" else "上下の照準を反転"),
 			"%s labels the original controller setting" % locale)
 		settings._begin_capture(&"jump", SettingsScreen.JOY_SLOT)
 		suite.check(settings._status.text.contains(InputBindings.joy_label(&"ui_cancel")) and settings._status.text.contains("0.6"),

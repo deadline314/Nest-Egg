@@ -35,8 +35,8 @@ const LIT_ENOUGH := 0.3
 const SHOOT_HURTBOX := Vector2(12.0, 10.0)
 const SHOOT_HINT := {
 	"zh": "燈可以射暗。",
-	"ja": "照明は撃って消せる。",
-	"en": "Lights can be shot out.",
+	"ja": "明かりは撃って消せる。",
+	"en": "You can shoot out the lights.",
 }
 ## 目前關卡裡所有的燈與被射暗的燈。沒有燈被射暗時，敵人的視野檢查直接略過，不花任何成本。
 static var _all: Array[Lamp] = []

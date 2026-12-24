@@ -1,110 +1,110 @@
 {
   "按 {inventory} 打開背包，武器改裝、道具與文件都在裡面。": {
-    "en": "Press {inventory} for weapons, upgrades, items, and documents.",
-    "ja": "{inventory} で武器、改造、アイテム、書類を確認できます。"
+    "en": "Press {inventory} to open your bag. Weapon upgrades, items, and papers are in there.",
+    "ja": "{inventory} を押すと所持品が開く。武器の改造、アイテム、書類はここにある。"
   },
   "{reload} 換彈。想從平台往下跳，按住 {move_down} 再按 {jump}。": {
-    "en": "{reload} reloads. To drop through a platform, hold {move_down} and press {jump}.",
-    "ja": "{reload} でリロード。足場から下りたいときは {move_down} を押しながら {jump}。"
+    "en": "{reload} to reload. To drop down from a platform, hold {move_down} and press {jump}.",
+    "ja": "{reload} でリロード。足場から下りるときは、{move_down} を押したまま {jump}。"
   },
   "屋頂中間有一條縫，助跑後按 {jump} 跳過去。": {
-    "en": "Take a run-up, then press {jump} to clear the roof gap.",
-    "ja": "助走をつけて {jump} で屋上のすき間を跳び越えます。"
+    "en": "There's a gap in the roof. Get a running start and press {jump} to clear it.",
+    "ja": "屋根の間にすき間がある。助走をつけて {jump} で跳び越える。"
   },
   "回頭往左看，對面那片屋頂跳得回去。": {
-    "en": "Turn and look left. You can jump back to that roof.",
-    "ja": "左を振り返れば、向こうの屋上に跳んで戻れる。"
+    "en": "Look back to the left. You can jump back to that roof.",
+    "ja": "左を振り返る。向かいの屋根に跳んで戻れる。"
   },
   "街上有人發傳單、有人聊天，不是每個人都想打你。": {
-    "en": "Some people here hand out flyers or just talk. You can approach them.",
-    "ja": "通りにはビラを配る人や話をする人もいます。近づいて大丈夫です。"
+    "en": "Some people here are handing out flyers or just chatting. Not everyone wants a fight.",
+    "ja": "通りにはビラを配る人もおしゃべりする人もいる。みんなが敵というわけではない。"
   },
   "街角巷子裡有電話亭，先去備份，不然死了沒地方醒。": {
     "en": "There's a phone booth in the alley on the corner. Back up there first, or you'll have nowhere to wake up.",
-    "ja": "角の路地に電話ボックスがある。先に保存しておかないと、死んだとき目覚める場所がない。"
+    "ja": "角の路地に電話ボックスがある。先にバックアップしないと、死んだときに目を覚ます場所がない。"
   },
   "前面有清掃兵。躲在箱子後面，探出來打，打完縮回去。": {
-    "en": "Sweepers ahead. Stay behind the crates, lean out to shoot, then duck back.",
-    "ja": "この先に清掃兵がいる。箱の陰から顔を出して撃ち、撃ったら引っ込む。"
+    "en": "Sweepers ahead. Hide behind a crate, lean out to shoot, then get back down.",
+    "ja": "この先に清掃兵がいる。箱の後ろに隠れ、顔を出して撃ち、すぐに引っ込む。"
   },
   "前面是碼頭倉庫，看門狗睡在大廳深處，走進去再決定要不要叫醒牠。": {
-    "en": "Dock warehouse ahead. The Watchdog is asleep deeper inside.",
-    "ja": "この先は埠頭倉庫。番犬はホールの奥で眠っています。"
+    "en": "The dock warehouse is ahead. The Watchdog is asleep at the back of the hall. Go in, then decide whether to wake it.",
+    "ja": "この先は埠頭の倉庫。番犬はホールの奥で眠っている。起こすかどうかは、入ってから決めればいい。"
   },
   "往斜下瞄，看清楚落腳的地方。": {
-    "en": "Aim down and ahead. See where you'll land.",
-    "ja": "斜め下を狙って、着地する場所をよく見て。"
+    "en": "Aim down at an angle and see where you'll land.",
+    "ja": "斜め下を狙って、着地する所をよく見る。"
   },
   "大廳深處有看門狗。你死了，牠身上的傷也不會好。": {
-    "en": "The watchdog is deep in the hall. If you die, its wounds don't heal.",
-    "ja": "ホールの奥に番犬がいる。こっちが死んでも、あいつの傷は治らない。"
+    "en": "The Watchdog is at the back of the hall. Even if you die, its wounds won't heal.",
+    "ja": "ホールの奥に番犬がいる。あなたが死んでも、番犬の傷は治らない。"
   },
   "前面的隔牆要等看門狗倒下才會升起。": {
-    "en": "The wall ahead only rises once the watchdog goes down.",
-    "ja": "前の隔壁は、番犬を倒すまで上がらない。"
+    "en": "The wall ahead won't rise until the Watchdog is down.",
+    "ja": "この先の隔壁は、番犬が倒れるまで上がらない。"
   },
   "進倉庫前，先在 B2 電話亭備份。": {
-    "en": "Back up at phone booth B2 before you head into the warehouse.",
-    "ja": "倉庫に入る前に、B2 の電話ボックスで保存しておこう。"
+    "en": "Back up at phone booth B2 before you enter the warehouse.",
+    "ja": "倉庫に入る前に、電話ボックスB2でバックアップする。"
   },
   "按 {interact} 扳開關，同一個頻道的閘門會跟著動。": {
-    "en": "Press {interact} to throw the switch. Gates on the same channel move with it.",
-    "ja": "{interact} でスイッチを入れると、同じチャンネルの水門が動く。"
+    "en": "Press {interact} to flip the switch. Gates on the same channel will move.",
+    "ja": "{interact} でスイッチを入れると、同じチャンネルのゲートが動く。"
   },
   "前面的水坑會漲水，看牆上的刻度。": {
-    "en": "The pit ahead floods. Watch the marks on the wall.",
-    "ja": "この先の穴は水が上がる。壁の目盛りを見て。"
+    "en": "The pit ahead fills with water. Watch the marks on the wall.",
+    "ja": "この先の穴は水が上がってくる。壁の目盛りを見る。"
   },
   "倉庫深處的保險箱旁邊有守衛。": {
-    "en": "There are guards by the safe deep in the warehouse.",
-    "ja": "倉庫の奥、金庫のそばに見張りがいる。"
+    "en": "There are guards by the safe at the back of the warehouse.",
+    "ja": "倉庫の奥、金庫の横に見張りがいる。"
   },
   "水梯要來回折著爬，每次先瞄好下一塊踏板。": {
-    "en": "The water ladder zigzags. Aim at the next plate each time before you jump.",
-    "ja": "水のはしごは折り返しながら登る。毎回、次の踏み板を狙ってから。"
+    "en": "Climb the water ladder by jumping side to side. Aim at the next plate each time.",
+    "ja": "水のはしごは、左右に跳びながら登る。毎回、先に次の踏み板を狙う。"
   },
   "資料盤在保險箱裡，拿到了就從上層通道出去。": {
     "en": "The data disk is in the safe. Once you have it, leave by the upper passage.",
-    "ja": "データディスクは金庫の中。取ったら上の通路から出よう。"
+    "ja": "データディスクは金庫の中。取ったら上の通路から出る。"
   },
   "往左上瞄，看清楚踏板在哪再跳。": {
-    "en": "Aim up and left. Find the plate before you jump.",
-    "ja": "左上を狙って、踏み板の位置を確かめてから跳ぼう。"
+    "en": "Aim up and to the left, and find the plate before you jump.",
+    "ja": "左上を狙って、踏み板の場所を見てから跳ぶ。"
   },
   "拿到盤後，在空中再按一次 {jump} 跳上高台。掉下來也沒關係，這裡可以重跳。": {
-    "en": "After you get the disk, press {jump} again in midair to reach the ledge. If you fall, you land back here and can try again.",
-    "ja": "ディスクを取ったら、空中でもう一度 {jump} で高台へ。落ちてもここに戻るから、またやり直せる。"
+    "en": "After you get the disk, press {jump} again in midair to reach the high ledge. If you fall, you can jump again from here.",
+    "ja": "ディスクを取ったら、空中でもう一度 {jump} を押して高台に上がる。落ちても、ここからまた跳べる。"
   },
   "{interact} 在電話亭備份": {
     "en": "{interact} Back up at the phone booth",
-    "ja": "{interact} 電話ボックスで保存"
+    "ja": "{interact} 電話ボックスでバックアップする"
   },
   "{block} 子彈快到時舉盾彈回": {
-    "en": "{block} Raise the shield just before a bullet hits",
-    "ja": "{block} 弾が届く直前に盾で弾き返す"
+    "en": "{block} Raise your shield just before a bullet hits to bounce it back",
+    "ja": "{block} 弾が当たる直前に盾を構えて弾き返す"
   },
   "{melee} 收掉頭上亮青色菱形的敵人": {
     "en": "{melee} Finish an enemy with a cyan diamond overhead",
-    "ja": "{melee} 頭上に青いひし形が出た敵にとどめ"
+    "ja": "{melee} 頭の上に水色のひし形が出た敵にとどめを刺す"
   },
   "雨棚踩得上去。": {
     "en": "You can stand on the awnings.",
-    "ja": "日よけの上に乗れる。"
+    "ja": "ひさしの上に乗れる。"
   },
   "雨棚上面可以走。": {
-    "en": "You can walk along the awnings.",
-    "ja": "日よけの上を歩ける。"
+    "en": "You can walk on top of the awnings.",
+    "ja": "ひさしの上を歩ける。"
   },
   "豎井還關著，先接通貨梯。": {
-    "en": "The shaft is shut. Connect the freight lift first.",
-    "ja": "縦穴は閉まっている。先に貨物エレベーターをつなごう。"
+    "en": "The shaft is still shut. Hook up the freight elevator first.",
+    "ja": "縦穴はまだ閉まっている。先に貨物エレベーターをつなぐ。"
   },
   "水退了才拿得到維修盒。": {
-    "en": "The repair box is under water for now.",
-    "ja": "修理箱は水が引けば取れる。"
+    "en": "You can't reach the repair box until the water goes down.",
+    "ja": "修理箱は、水が引かないと取れない。"
   },
   "往上走是貨梯和泵室。": {
-    "en": "Freight lift and pump room above.",
-    "ja": "上は貨物エレベーターとポンプ室。"
+    "en": "The freight elevator and pump room are up ahead.",
+    "ja": "上へ行くと、貨物エレベーターとポンプ室がある。"
   }
 }

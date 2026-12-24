@@ -40,7 +40,7 @@ def _writing(ident: str, zh: str, ja: str, en: str, x: float, y: float, size: fl
 
 
 def _again(ident: str, y: float, shake: float, drift: float, seed: int) -> dict:
-    return _writing(ident, "她不吃紅蘿蔔。", "あの子はにんじんを\n食べない。", "She doesn't eat carrots.",
+    return _writing(ident, "她不吃紅蘿蔔。", "あの子はにんじんを\n食べない。", "She won't eat carrots.",
                     344, y, 23, line=31, width=196, shake=shake, drift=drift, seed=seed, **HAND)
 
 
@@ -51,9 +51,9 @@ BOOK = Stage(
     ident="ch6_old_k_notebook", floor=330.0, scale=1.0, shot=(320.0, 180.0, 1.0),
     layers=(
         *_paper("notebook"),
-        _writing("first", "她不吃紅蘿蔔。\n下次買菜記得避開。", "あの子はにんじんを食べない。\n次に買い物するときは\n気をつける。",
-                 "She doesn't eat carrots.\nRemember next time\nyou're shopping.", 100, 78, 21, line=31, width=200, shake=0.12, seed=3, **HAND),
-        _writing(HALF, "她不吃紅", "あの子はに", "She doesn't eat ca", 344, 84, 23, line=31, width=196, shake=0.45, drift=0.5, seed=5, **HAND),
+        _writing("first", "她不吃紅蘿蔔。\n下次買菜記得避開。", "あの子はにんじんを食べない。\n次に買い物するときは\n買わないこと。",
+                 "She won't eat carrots.\nDon't buy them\nnext time.", 100, 78, 21, line=31, width=200, shake=0.12, seed=3, **HAND),
+        _writing(HALF, "她不吃紅", "あの子はに", "She won't eat ca", 344, 84, 23, line=31, width=196, shake=0.45, drift=0.5, seed=5, **HAND),
         _again("again_1", 84, 0.4, 0.3, 7), _again("again_2", 148, 0.85, 1.0, 12), _again("again_3", 214, 1.35, 1.9, 19),
     ),
     light_states=tuple((name, {"layers": {ident: float(ident in shown) for ident in (HALF, *REWRITES)}}) for name, shown in STATES.items()),
@@ -63,11 +63,11 @@ NOTICE_STAGE = Stage(
     ident="ch5_inspection_notice", floor=330.0, scale=1.0, shot=(320.0, 180.0, 1.0),
     layers=(
         *_paper("notice"),
-        _writing("title", "查驗通知", "立入検査のお知らせ", "Notice of Inspection", 192, 86, 23, width=250, **PRINT),
+        _writing("title", "查驗通知", "検査のお知らせ", "Notice of Inspection", 192, 86, 23, width=250, **PRINT),
         _writing("body", "地點　當舖地下室\n項目　座椅一張\n時間　星期三　上午十時", "場所　質屋の地下室\n対象　椅子　一脚\n日時　水曜日　午前十時",
-                 "Place: pawnshop basement\nItem: one chair\nTime: Wednesday, 10 a.m.", 193, 124, 17, line=27, width=250, **PRINT),
-        _writing("manners", "當日請派一人在場。\n造成不便，敬請見諒。", "当日はお一人お立ち会いください。\nご不便をおかけいたします。",
-                 "Please have one person present.\nWe apologize for the inconvenience.", 195, 216, 14, line=21, width=250, **PRINT),
+                 "Place: Pawnshop basement\nItem: One chair\nTime: Wednesday, 10 a.m.", 193, 124, 17, line=27, width=250, **PRINT),
+        _writing("manners", "當日請派一人在場。\n造成不便，敬請見諒。", "当日はどなたか一名、お立ち会いください。\nご不便をおかけいたします。",
+                 "Please have one person present.\nWe are sorry for the inconvenience.", 195, 216, 14, line=21, width=250, **PRINT),
         _writing("sender", "天穹復原服務", "天穹　復元サービス", "Skydome Restoration Service", 197, 292, 12, width=200, **PRINT),
     ),
 )

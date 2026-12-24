@@ -28,10 +28,10 @@ INSERT_VIEW = (320.0, 183.0, 0.87)             # 標題到最後一列都落在�
 
 
 LED = "#d6f0ff"
-TITLE = ("第十七批復原名單", "第十七便　復元名簿", "Batch Seventeen: restoration list")
+TITLE = ("第十七批復原名單", "17番の組　復元の名簿", "Batch 17 Restoration List")
 HEADS = (("姓名", "名前", "Name"), ("復原費", "復元費", "Fee"), ("付款人", "支払人", "Payer"))
-EMPTY_BOX = ("空格是本人還沒同意公開", "空欄は本人がまだ同意していない", "Empty box: not agreed to yet")
-WAITING = ("還沒播出", "放送待ち", "Not on air yet")
+EMPTY_BOX = ("空格是本人還沒同意公開", "空欄は、本人がまだ公開に同意していない", "Empty box: person hasn't agreed yet")
+WAITING = ("還沒播出", "まだ放送していない", "Not broadcast yet")
 DIGITS = "零一二三四五六七八九"
 
 
@@ -45,8 +45,8 @@ def _total(pages: int) -> tuple[str, str, str]:
     if not pages:
         return WAITING
     rows, full = pages_of.totals(pages)
-    return (f"{_number(rows)}筆，{_number(full)}筆三格都公開", f"{_number(rows)}件のうち{_number(full)}件は三欄とも公開",
-            f"{rows} entries, {full} with all three boxes public")
+    return (f"{_number(rows)}筆，{_number(full)}筆三格都公開", f"{_number(rows)}件のうち、{_number(full)}件は全部公開",
+            f"{rows} entries, {full} fully public")
 
 
 def _writing(ident: str, words: tuple[str, str, str], x: float, y: float, size: float, width: float, **extra) -> dict:
@@ -178,7 +178,7 @@ def add_broadcast_result(source, dispatch):
     roof, decided, relayed = flag(ROOF), flag(DECIDED), flag(RELAYED)
     settled, complete = flag(SETTLED), flag(COMPLETE)
     pending = (roof, decided, negate(settled))
-    source.speakers[WOMAN] = {"name": "排隊的女人", "name_en": "Woman in Line", "name_ja": "列に並ぶ女性", "color": "#cfc8b8",
+    source.speakers[WOMAN] = {"name": "排隊的女人", "name_en": "Woman in Line", "name_ja": "列に並ぶ女の人", "color": "#cfc8b8",
                               "portrait": "res://art/portraits/nurse.png"}
 
     source.add("ch6_t_broadcast_result_complete", "6.07", steps=_complete_steps(), mode="animated",

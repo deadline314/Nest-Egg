@@ -4,13 +4,13 @@ extends RefCounted
 
 const RESUME_COPY := {
 	"zh": "從%s的%s繼續。",
-	"ja": "%sの%sから再開します。",
+	"ja": "%sの%sから続けます。",
 	"en": "Continue from %s, %s.",
 }
 const RESUME_FALLBACK := {
 	"zh": "從上次存檔接著玩",
-	"ja": "最後に保存した進行状況を再開",
-	"en": "Restore your last campaign save.",
+	"ja": "前のセーブの続きから遊ぶ",
+	"en": "Pick up from your last save",
 }
 
 

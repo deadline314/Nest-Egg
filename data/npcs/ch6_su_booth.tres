@@ -18,5 +18,5 @@ spawn_unless_flag = &"ch6_counter_care_done"
 loop = &""
 facing = 1
 prompt = "{interact} 和蘇試音"
-localized_prompts = Dictionary[String, String]({"en": "{interact} Check the microphone with Wake", "ja": "{interact} 蘇とマイクを確認する"})
+localized_prompts = Dictionary[String, String]({"en": "{interact} Do a sound check with Wake", "ja": "{interact} 蘇と音を試す"})
 talks = Array[ExtResource("2_npc_talk")]([SubResource("Resource_0")])

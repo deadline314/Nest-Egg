@@ -42,8 +42,8 @@
    "kind": "writing",
    "id": "title",
    "text": "第十七批復原名單",
-   "ja": "第十七便　復元名簿",
-   "en": "Batch Seventeen: restoration list",
+   "ja": "17番の組　復元の名簿",
+   "en": "Batch 17 Restoration List",
    "pos": [
     320.0,
     49.5
@@ -57,8 +57,8 @@
    "kind": "writing",
    "id": "empty_box",
    "text": "空格是本人還沒同意公開",
-   "ja": "空欄は本人がまだ同意していない",
-   "en": "Empty box: not agreed to yet",
+   "ja": "空欄は、本人がまだ公開に同意していない",
+   "en": "Empty box: person hasn't agreed yet",
    "pos": [
     390.0,
     308.0
@@ -206,8 +206,8 @@
    "kind": "writing",
    "id": "total_0",
    "text": "還沒播出",
-   "ja": "放送待ち",
-   "en": "Not on air yet",
+   "ja": "まだ放送していない",
+   "en": "Not broadcast yet",
    "pos": [
     30.0,
     309.0
@@ -220,8 +220,8 @@
    "kind": "writing",
    "id": "total_1",
    "text": "五筆，三筆三格都公開",
-   "ja": "五件のうち三件は三欄とも公開",
-   "en": "5 entries, 3 with all three boxes public",
+   "ja": "五件のうち、三件は全部公開",
+   "en": "5 entries, 3 fully public",
    "pos": [
     30.0,
     309.0
@@ -234,8 +234,8 @@
    "kind": "writing",
    "id": "total_2",
    "text": "十筆，六筆三格都公開",
-   "ja": "十件のうち六件は三欄とも公開",
-   "en": "10 entries, 6 with all three boxes public",
+   "ja": "十件のうち、六件は全部公開",
+   "en": "10 entries, 6 fully public",
    "pos": [
     30.0,
     309.0
@@ -248,8 +248,8 @@
    "kind": "writing",
    "id": "total_3",
    "text": "十五筆，九筆三格都公開",
-   "ja": "十五件のうち九件は三欄とも公開",
-   "en": "15 entries, 9 with all three boxes public",
+   "ja": "十五件のうち、九件は全部公開",
+   "en": "15 entries, 9 fully public",
    "pos": [
     30.0,
     309.0

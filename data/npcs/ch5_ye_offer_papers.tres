@@ -18,5 +18,5 @@ spawn_requires_flag = &"ch5_redemption_clause_read"
 loop = &""
 facing = -1
 prompt = "{interact} 看桌上的報價"
-localized_prompts = Dictionary[String, String]({"en": "{interact} Read the offer on the desk", "ja": "{interact} 机の提示額を確認する"})
+localized_prompts = Dictionary[String, String]({"en": "{interact} Look at the offer on the desk", "ja": "{interact} 机の上の金額を見る"})
 talks = Array[ExtResource("2_npc_talk")]([SubResource("Resource_0")])

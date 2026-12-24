@@ -7,8 +7,8 @@ const COUNT_TIME := 0.45
 const FLASH_TIME := 0.25
 const DEFAULT_HELP := "用來改裝武器。"
 const HELP: Dictionary[String, String] = {
-	"ja": "武器を改造できます。",
-	"en": "Spend credits to upgrade weapons.",
+	"ja": "武器の改造に使います。",
+	"en": "Spend these on weapon upgrades.",
 }
 
 

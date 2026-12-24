@@ -13,8 +13,8 @@ extends Enemy
 const DASH_WARNING := 162.0
 const INTRO_TIME := 1.4
 const OVERLOAD_TEXT: Dictionary[String, String] = {
-	"ja": "%sが過負荷状態に入った。",
-	"en": "%s entered overload.",
+	"ja": "%sが過負荷になった。",
+	"en": "%s is overloading.",
 }
 const PHASE_SHIFT_TIME := 1.2
 const DASH_OVERSHOOT := 70.0

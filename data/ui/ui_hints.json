@@ -4,8 +4,8 @@
 		"inventory_first_document": {
 			"when": "第一次取得文件或錄音時，接在拾取通知後面多一行",
 			"zh": "{inventory} 打開背包查看",
-			"ja": "{inventory} バッグを開いて確認",
-			"en": "{inventory} Open your bag to read it"
+			"ja": "{inventory} 所持品を開いて見る",
+			"en": "{inventory} Open your bag to look at it"
 		}
 	}
 }

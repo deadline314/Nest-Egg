@@ -17,5 +17,5 @@ kind = 1
 loop = &""
 facing = 1
 prompt = "{interact} 看記憶贖回附頁"
-localized_prompts = Dictionary[String, String]({"en": "{interact} Read the memory redemption appendix", "ja": "{interact} 記憶買い戻しの付則を読む"})
+localized_prompts = Dictionary[String, String]({"en": "{interact} Read the page on buying back memories", "ja": "{interact} 記憶の買い戻しのページを読む"})
 talks = Array[ExtResource("2_npc_talk")]([SubResource("Resource_0")])

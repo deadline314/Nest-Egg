@@ -18,5 +18,5 @@ spawn_requires_flag = &"ch4_lamp_mic_requested"
 loop = &""
 facing = -1
 prompt = "{interact} 在床邊架好話筒"
-localized_prompts = Dictionary[String, String]({"en": "{interact} Set the microphone by the bed", "ja": "{interact} 枕元にマイクを置く"})
+localized_prompts = Dictionary[String, String]({"en": "{interact} Set up the microphone by the bed", "ja": "{interact} ベッドのそばにマイクを置く"})
 talks = Array[ExtResource("2_npc_talk")]([SubResource("Resource_0")])

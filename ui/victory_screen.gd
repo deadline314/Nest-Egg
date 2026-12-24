@@ -9,21 +9,21 @@ const TITLE_MAX_WIDTH := 420.0
 const REVEAL_INTERVAL := 0.22
 const VALUE_X := 210.0
 const COPY := {
-	"results": ["結算", "リザルト", "Run results"],
+	"results": ["結算", "結果", "Results"],
 	"completed": ["任務完成", "任務完了", "Mission complete"],
 	"difficulty": ["難度　%s", "難易度　%s", "Difficulty: %s"],
-	"edition_end": ["故事目前只做到這裡，進度已經存好了。", "このエディションはここまでです。進行状況を保存しました。", "This edition ends here. Your progress is saved."],
+	"edition_end": ["故事目前只做到這裡，進度已經存好了。", "物語は今のところここまでです。進行状況は保存しました。", "That's all of the story for now. Your progress is saved."],
 	"replay": ["再玩一次", "もう一度遊ぶ", "Play again"],
-	"replay_hint": ["用一樣的難度再玩一次", "同じ難易度で最初から遊びます。", "Start a new run on the same difficulty."],
-	"menu": ["回主選單", "メインメニューへ", "Main menu"],
-	"menu_hint": ["換難度或看圖鑑", "難易度の変更や図鑑の確認ができます。", "Change the difficulty or view the codex."],
+	"replay_hint": ["用一樣的難度再玩一次", "同じ難易度でもう一度遊びます。", "Play again on the same difficulty."],
+	"menu": ["回主選單", "メインメニューに戻る", "Main menu"],
+	"menu_hint": ["換難度或看圖鑑", "難易度を変えたり、図鑑を見たりできます。", "Change the difficulty or look at the codex."],
 	"time": ["通關時間", "クリア時間", "Clear time"],
-	"returns": ["復原次數", "復元回数", "Restorations"],
-	"kills": ["擊破數", "撃破数", "Defeated"],
-	"finishers": ["終結技", "フィニッシャー", "Finishers"],
+	"returns": ["復原次數", "復元した回数", "Restorations"],
+	"kills": ["擊破數", "倒した数", "Enemies beaten"],
+	"finishers": ["終結技", "とどめ", "Finishers"],
 	"credits": ["信用點", "クレジット", "Credits"],
-	"codex": ["死法圖鑑", "敗北図鑑", "Defeat codex"],
-	"collection": ["背景收集", "資料収集", "Story finds"],
+	"codex": ["死法圖鑑", "死に方図鑑", "Death codex"],
+	"collection": ["背景收集", "集めた話", "Story found"],
 }
 
 ## 剛通關的章節（Main 指定），用來取章節名與下一章預告。

@@ -14,19 +14,19 @@ BOOTH_COL = 7
 ALLEY_COL, ALLEY_GLYPH = 27, "⎘"
 OBJECTS = (
     ("⎔", "bed_phone", "病房門口的電話亭", ROOM, 8, 19, ("拿起電話", "Pick up the phone", "受話器を取る")),
-    ("⎕", "bed_caregiver", "當班照護者", ROOM, 27, 19, ("和當班照護者說話", "Talk to the caregiver on duty", "当番の介護員と話す")),
-    ("⎖", "ward_register", "病人名冊", ROOM, 23, 19, ("看病人名冊", "Read the patient register", "患者名簿を見る")),
+    ("⎕", "bed_caregiver", "當班照護者", ROOM, 27, 19, ("和當班照護者說話", "Talk to the caregiver on duty", "当番の介護士と話す")),
+    ("⎖", "ward_register", "病人名冊", ROOM, 23, 19, ("看病人名冊", "Look at the patient register", "患者の名簿を見る")),
 )
 STATES = {"bed_caregiver": dict(speaker="caregiver", rig="nurse", loop="glance", facing=-1, kind=0)}
 THEME = ("facility_floor", ["facility_wall"], "ward_wall", 0.0, "sky_storm_steel", ["clinic", "mezzanine", "nursing_ward", "anchor_phone_booth"])
 CLOSED = "夜裡不開放探訪。"
-LOCKS[CLOSED] = ("No visiting at night.", "夜間の面会はできません。")
+LOCKS[CLOSED] = ("There are no visits at night.", "夜は面会できない。")
 DOORS = (("⎚", "night_ward", 32), ("⎛", "night_staff", 43), ("⎜", "night_lounge", 49), ("⎙", "night_entry", 3))
 
 
 def register(kit, prompts):
     zh = "去電話亭巷"
-    prompts[zh] = ("Go to Phone Booth Alley", "電話ボックス横丁へ")
+    prompts[zh] = ("Go to Phone Booth Alley", "電話ボックス横丁へ行く")
     kit.PORTALS["⎗"] = dict(id="ward_alley", to="res://data/levels/ch5_phone_alley.tres", target="alley_ward", mode=0, style="hidden",
                             w=30, h=63, prompt=f"{{interact}} {zh}", requires="", locked="")
     for glyph, ident, _ in DOORS:
@@ -36,7 +36,7 @@ def register(kit, prompts):
 def register_alley(kit, prompts):
     """電話亭巷那一頭（第五章的關卡，tools/level/ch5_gray_route.py 呼叫）。"""
     zh = "去病房外櫃檯"
-    prompts[zh] = ("Go to the ward reception", "病棟の受付へ")
+    prompts[zh] = ("Go to the ward front desk", "病棟の外の受付へ行く")
     kit.PORTALS[ALLEY_GLYPH] = dict(id="alley_ward", to="res://data/levels/ch6_ward_reception.tres", target="ward_alley", mode=0, style="hidden",
                                     w=30, h=63, prompt=f"{{interact}} {zh}", requires=COUNTER_DONE, locked="", hidden_until_open=True)
 

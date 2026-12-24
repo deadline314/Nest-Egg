@@ -11,5 +11,5 @@ effect = 0
 amount = 0.5
 cost = 120
 description = "彈匣加長，可以多裝 50%。"
-localized_descriptions = Dictionary[String, String]({"en": "Longer magazine with 50% more capacity.", "ja": "弾倉を延長し、容量が50%増加。"})
+localized_descriptions = Dictionary[String, String]({"en": "A longer magazine that holds 50% more.", "ja": "弾倉が長くなり、50%多く入る。"})
 order = 0

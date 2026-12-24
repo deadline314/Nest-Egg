@@ -11,13 +11,13 @@ const BAR_HEIGHT := 3.0
 const DEFAULT_PHASE_MARKS: PackedFloat64Array = [0.5]
 const DEFAULT_HELP := "打到刻度，頭目會變招。"
 const HELP: Dictionary[String, String] = {
-	"ja": "目盛りはボスの次の段階に移る体力を示します。",
-	"en": "Ticks mark the boss's phase changes.",
+	"ja": "目盛りまで減らすと、ボスの攻撃が変わります。",
+	"en": "Get the boss down to a mark and its attacks will change.",
 }
 
 const NO_MARKS_HELP: Dictionary[String, String] = {
-	"ja": "今の段階の残りを示します。",
-	"en": "Shows the amount remaining in this phase.",
+	"ja": "今の段階の残りです。",
+	"en": "How much is left in this phase.",
 }
 
 

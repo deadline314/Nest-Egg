@@ -11,21 +11,21 @@ from portal_translations import LOCKS
 ARRIVE = "ch6_t_home_arrive"
 HOME_GATE = "ch6_shen_call_answered"
 HOME_LOCK = "外面的事還沒做完。"
-LOCKS[HOME_LOCK] = ("There's still something to do out here.", "外の用事がまだ残っている。")
+LOCKS[HOME_LOCK] = ("You're not done out here yet.", "外の用事がまだ終わっていない。")
 # 街道和後巷的當舖門：人就站在屋外，說「外面的事」不順，所以另寫一句。
 STREET_LOCK = "事情還沒辦完，先不回當舖。"
-LOCKS[STREET_LOCK] = ("There's still something left to do. The pawnshop can wait.", "まだ用が残っている。質屋に戻るのは後だ。")
+LOCKS[STREET_LOCK] = ("You're not done out here. Don't go back to the pawnshop yet.", "まだ用事が終わっていない。質屋には帰らない。")
 PORTALS = (
     ("⌂", "plaza_pawnshop", "ch6_pawnshop", "pawnshop_plaza", "hidden", HOME_GATE, HOME_LOCK,
      ("回當舖", "Go back to the pawnshop", "質屋に戻る")),
     ("⍈", "pawnshop_plaza", "ch6_harbor_plaza", "plaza_pawnshop", "door", "", "",
-     ("出門回港區廣場", "Head out to the harbor plaza", "港の広場へ出る")),
+     ("出門回港區廣場", "Head out to Harbor Plaza", "外に出て、港の広場に戻る")),
     ("⍐", "pawnshop_bath", "ch6_pawnshop_bath", "bath_pawnshop", "door", "", "",
      ("進浴室", "Go into the bathroom", "浴室に入る")),
     ("⍇", "bath_pawnshop", "ch6_pawnshop", "pawnshop_bath", "door", "", "",
-     ("回廚房", "Back to the kitchen", "台所に戻る")),
+     ("回廚房", "Go back to the kitchen", "台所に戻る")),
     ("⟲", "pawnshop_back", "ch5_back_alley", "alley_pawnshop", "door", "", "",
-     ("去當舖後巷", "Go to the pawnshop back alley", "質屋の裏路地へ")),
+     ("去當舖後巷", "Go to the alley behind the pawnshop", "質屋の裏路地へ行く")),
 )
 # 街道與後巷是第五章的區域，那兩扇當舖門平常通往第五章的店。第五章最後決定播出帳本以後，同一扇門改通夜裡的這一間，
 # 和廣場那扇門一起鎖到接過沈望的來電。
@@ -52,15 +52,15 @@ JACKET_ROOMS = ("pawnshop", "pawnshop_bath")
 JACKET_TAKEN = {"jacket_taken_flag": f'&"{JACKET_HUNG}"'}   # 出店門的兩個地方（港口廣場、當舖後巷）：她穿著外套走，掛著的紀錄清掉
 OBJECTS = (
     ("㊀", "old_k_shop", "老K", "pawnshop", 64, 19, ("和老K說話", "Talk to Old K", "老Kと話す")),
-    ("㊁", "old_k_after", "老K", "pawnshop", 65, 19, ("看看老K", "Check on Old K", "老Kの様子を見る")),
-    ("㊈", "old_k_counter", "老K", "pawnshop", 59, 19, ("看看老K", "Check on Old K", "老Kの様子を見る")),
-    ("㊋", "old_k_notebook", "老K的筆記本", "pawnshop", 51, 19, ("看攤開的筆記本", "Look at the open notebook", "開いたままのノートを見る")),
-    ("㊌", "basement_seal", "地下室門上的封條", "pawnshop", 42, 19, ("看門上的封條", "Look at the seals on the door", "扉の封を見る")),
+    ("㊁", "old_k_after", "老K", "pawnshop", 65, 19, ("看看老K", "Go see Old K", "老Kの様子を見る")),
+    ("㊈", "old_k_counter", "老K", "pawnshop", 59, 19, ("看看老K", "Go see Old K", "老Kの様子を見る")),
+    ("㊋", "old_k_notebook", "老K的筆記本", "pawnshop", 51, 19, ("看攤開的筆記本", "Look at the open notebook", "開いたままの手帳を見る")),
+    ("㊌", "basement_seal", "地下室門上的封條", "pawnshop", 42, 19, ("看門上的封條", "Look at the seal on the door", "扉の封を見る")),
     ("㊉", "carrot_board", "砧板上的紅蘿蔔", "pawnshop", 95, 19, ("看看紅蘿蔔", "Look at the carrots", "にんじんを見る")),
-    ("㊂", "bath_call", "浴室門邊", "pawnshop", 105, 19, ("等老K出聲", "Wait for Old K to call", "老Kに呼ばれるのを待つ")),
-    ("㊃", "bath_stool", "浴室的凳子", "pawnshop_bath", 10, 19, ("把凳子移到扶手下", "Move the stool under the rail", "腰掛けを手すりの下に移す")),
+    ("㊂", "bath_call", "浴室門邊", "pawnshop", 105, 19, ("等老K出聲", "Wait for Old K to call", "老Kが呼ぶのを待つ")),
+    ("㊃", "bath_stool", "浴室的凳子", "pawnshop_bath", 10, 19, ("把凳子移到扶手下", "Move the stool under the railing", "腰掛けを手すりの下に動かす")),
     ("㊄", "bath_rack", "掛著乾衣與浴巾的架子", "pawnshop_bath", 16, 19,
-     ("把乾衣和浴巾移到扶手旁", "Move the dry clothes and towel beside the rail", "着替えとタオルを手すりのそばに移す")),
+     ("把乾衣和浴巾移到扶手旁", "Put the dry clothes and towel by the railing", "乾いた服とタオルを手すりの横に置く")),
     ("㊅", "old_k_bath", "老K", "pawnshop_bath", 19, 19, ("和老K說話", "Talk to Old K", "老Kと話す")),
     ("㊇", "jacket_rack", "門邊的衣帽架", "pawnshop", 76, 19, ("把濕外套掛起來", "Hang up your wet jacket", "濡れた上着を掛ける")),
     ("㊆", "old_k_rest", "老K", "pawnshop_bath", 20, 19, ("和老K說話", "Talk to Old K", "老Kと話す")),

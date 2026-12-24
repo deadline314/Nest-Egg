@@ -9,8 +9,8 @@ const PICK_REACH := Vector2(16.0, 26.0)
 const LAMP := Color(1.0, 0.72, 0.36)
 const BOX_REACH := Vector2(26.0, 44.0)
 const TEXTS := {
-	"open": {"zh": "{interact} 打開斷線箱", "en": "{interact} Open the cut-off box", "ja": "{interact} 切断箱を開ける"},
-	"shut": {"zh": "斷線箱上了鎖。", "en": "The cut-off box is locked.", "ja": "切断箱には鍵がかかっている。"},
+	"open": {"zh": "{interact} 打開斷線箱", "en": "{interact} Open the disconnect box", "ja": "{interact} 切断箱を開ける"},
+	"shut": {"zh": "斷線箱上了鎖。", "en": "The disconnect box is locked.", "ja": "切断箱には鍵がかかっている。"},
 }
 
 var has_key := false

@@ -18,5 +18,5 @@ spawn_requires_flag = &"ch6_b10_connected"
 loop = &""
 facing = 1
 prompt = "{interact} 看公告欄"
-localized_prompts = Dictionary[String, String]({"en": "{interact} Read the notice board", "ja": "{interact} 掲示板を見る"})
+localized_prompts = Dictionary[String, String]({"en": "{interact} Look at the notice board", "ja": "{interact} 掲示板を見る"})
 talks = Array[ExtResource("2_npc_talk")]([SubResource("Resource_0")])

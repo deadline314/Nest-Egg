@@ -395,8 +395,8 @@ func _test_paused_controller_notice() -> void:
 	await frames(3)
 	var copy := {
 		"zh": "手把斷線了，請先用鍵盤。",
-		"ja": "接続切れ。キーボードで操作。",
-		"en": "Controller disconnected. Use keyboard.",
+		"ja": "コントローラーが切れました。キーボードで操作してください。",
+		"en": "Controller disconnected. Use the keyboard for now.",
 	}
 	var same_banner: UiBanner
 	for language: String in copy:
@@ -453,7 +453,7 @@ func _test_controller_interruption() -> void:
 	Input.parse_input_event(_joy_motion(JOY_AXIS_LEFT_Y, 0.8))
 	await runner.get_tree().process_frame
 	check(InputBindings.is_controller_interrupted() and runner.get_viewport().gui_get_focus_owner() == prompt.resume_button, "cancel and stick motion cannot resume or escape recovery focus")
-	var available_text: String = prompt.copy("手把可用", "コントローラーを使えます", "Controller available")
+	var available_text: String = prompt.copy("手把可用", "コントローラーが使えます", "Controller ready")
 	InputBindings._on_joy_connection_changed(997, true)
 	InputBindings._on_joy_connection_changed(998, true)
 	InputBindings._on_joy_connection_changed(998, false)
@@ -468,7 +468,7 @@ func _test_controller_interruption() -> void:
 	check(InputBindings.is_controller_interrupted(), "reconnecting alone does not resume gameplay")
 	check(prompt._title.text == available_text, "recovery visibly acknowledges a usable controller")
 	InputBindings._on_joy_connection_changed(999, false)
-	check(InputBindings.is_controller_interrupted() and InputBindings._recovery_prompt == prompt and prompt._title.text == prompt.copy("手把斷線了", "接続が切れました", "Controller disconnected"), "repeated disconnect keeps one prompt and one pause")
+	check(InputBindings.is_controller_interrupted() and InputBindings._recovery_prompt == prompt and prompt._title.text == prompt.copy("手把斷線了", "コントローラーが切れました", "Controller disconnected"), "repeated disconnect keeps one prompt and one pause")
 	Input.parse_input_event(_joy_button(JOY_BUTTON_A))
 	await runner.get_tree().process_frame
 	await runner.get_tree().process_frame
@@ -655,7 +655,7 @@ func _test_vehicle_hitstop_interaction() -> void:
 		Story.language = language
 		await end_level(level)
 		return
-	check(vehicle._prompt._display_text == "%s Board Bulwark MK-II" % InputBindings.primary_label(&"interact"),
+	check(vehicle._prompt._display_text == "%s Ride the Bulwark MK-II" % InputBindings.primary_label(&"interact"),
 			"the real vehicle uses its localized name and current boarding key")
 	Fx.thaw_all()
 	player.global_position = vehicle.global_position + Vector2(-8, -2)
@@ -666,12 +666,12 @@ func _test_vehicle_hitstop_interaction() -> void:
 	check(player.state == Player.State.MOUNTED and vehicle.driver == player, "polling interaction mounts the real vehicle while its player is locally stopped")
 	check(level.hud._gauges.vehicle_visible and level.hud._gauges.vehicle_label == "Mech", "active vehicle durability uses the selected locale")
 	var banner := level.hud.toast_banner
-	check(banner._label.text == "Aboard Bulwark MK-II. %s to exit." % InputBindings.primary_label(&"interact"),
+	check(banner._label.text == "Riding the Bulwark MK-II. %s to get off" % InputBindings.primary_label(&"interact"),
 			"mounting displays the actual dismount action in English")
 	var used_gamepad := InputBindings.using_gamepad
 	var active_device := InputBindings.active_device
 	InputBindings._set_device(not used_gamepad, 999 if not used_gamepad else -1)
-	check(banner._label.text == "Aboard Bulwark MK-II. %s to exit." % InputBindings.primary_label(&"interact"),
+	check(banner._label.text == "Riding the Bulwark MK-II. %s to get off" % InputBindings.primary_label(&"interact"),
 			"the already visible dismount banner updates when the input device changes")
 	InputBindings._set_device(used_gamepad, active_device)
 	check(player.process_mode == Node.PROCESS_MODE_DISABLED and Fx._frozen.has(player) and int(Fx._frozen[player][0]) == until, "accepting the command preserves the actor stop and its original deadline")

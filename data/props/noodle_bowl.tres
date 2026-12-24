@@ -9,8 +9,8 @@ display_name = "麵碗"
 look = 4
 hint = "{interact} 拿起麵碗"
 localized_hints = Dictionary[String, String]({
-"en": "{interact} Pick up the bowl",
-"ja": "{interact} どんぶりを拾う"
+"en": "{interact} Pick up the noodle bowl",
+"ja": "{interact} どんぶりを持つ"
 })
 size = Vector2(9, 5)
 color = Color(0.86, 0.88, 0.9, 1)

@@ -4,9 +4,9 @@ extends HBoxContainer
 signal replay_requested(id: StringName)
 
 const DESCRIPTIONS := {
-	&"ch1_p01_door": ["重看凜在雨夜來到店門口的那一刻。", "雨の夜、凜が店の戸口に来た瞬間を振り返る。", "Rin reaches the shop on a rainy night."],
-	&"ch1_c09_wake": ["重看凜醒來之後第一次建檔。", "凜が目覚め、初めて登録される場面を振り返る。", "Rin wakes up for her first registration."],
-	&"ch1_c14_home": ["重看第一章結束時，凜回到店裡的那一刻。", "第一章の終わり、凜が店に帰る瞬間を振り返る。", "Rin returns to the shop after Chapter 1."],
+	&"ch1_p01_door": ["重看凜在雨夜來到店門口的那一刻。", "雨の夜、凛が店の前に来たときを見返す。", "See Rin come to the shop door on that rainy night again."],
+	&"ch1_c09_wake": ["重看凜醒來之後第一次建檔。", "凛が目を覚まして、初めて登録されたときを見返す。", "See Rin wake up and get registered for the first time again."],
+	&"ch1_c14_home": ["重看第一章結束時，凜回到店裡的那一刻。", "第1章の終わり、凛が店に帰ったときを見返す。", "See Rin come back to the shop at the end of Chapter 1 again."],
 }
 
 var entries: Array[Dictionary] = []
@@ -71,13 +71,13 @@ func _ready() -> void:
 	_description = UiKit.label("")
 	_description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	text.add_child(_description)
-	var note := UiKit.label(copy("不會動到你的進度。", "進行状況は変わりません。", "Progress stays unchanged."), UiKit.FS_BODY, UiStyle.color(&"muted"))
+	var note := UiKit.label(copy("不會動到你的進度。", "進行状況は変わりません。", "Your progress won't change."), UiKit.FS_BODY, UiStyle.color(&"muted"))
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	detail.body.add_child(note)
-	_play = UiKit.button(copy("重看", "もう一度見る", "Rewatch"), _request_selected)
+	_play = UiKit.button(copy("重看", "もう一度見る", "Watch again"), _request_selected)
 	detail.body.add_child(_play)
 	if entries.is_empty():
-		var empty := UiKit.label(copy("看過的過場會放在這裡。", "見終えた場面がここに並びます。", "Story scenes you finish appear here."), UiKit.FS_BODY, UiStyle.color(&"ink"))
+		var empty := UiKit.label(copy("看過的過場會放在這裡。", "見た場面がここに並びます。", "Scenes you've seen show up here."), UiKit.FS_BODY, UiStyle.color(&"ink"))
 		empty.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		list.add_child(empty)
 		# 「還沒有」由左邊這句和右上的「已收錄 0 段」說過；右側說明欄沒有可重看的項目，整個收起。
@@ -91,7 +91,7 @@ func description(entry: Dictionary) -> String:
 	var lines: Array = DESCRIPTIONS.get(entry["id"], [])
 	if lines.size() == 3:
 		return copy(str(lines[0]), str(lines[1]), str(lines[2]))
-	return copy("重看「%s」的演出。", "「%s」の場面を振り返る。", "Rewatch the scene: %s.") % str(entry["title"])
+	return copy("重看「%s」的演出。", "「%s」をもう一度見る。", "Watch \"%s\" again.") % str(entry["title"])
 
 
 func focus_selected() -> void:
@@ -118,4 +118,4 @@ func _request_selected() -> void:
 
 
 func show_failure(reading := false) -> void:
-	_description.text = copy("正在對話，等一下再看。", "今の会話を読み終えてから、回想してください。", "Finish the current conversation before rewatching.") if reading else copy("現在不能重看，等一下再試。", "今は回想できません。後でもう一度お試しください。", "This scene cannot be replayed right now. Try again later.")
+	_description.text = copy("正在對話，等一下再看。", "会話中です。終わってから見てください。", "You're in a conversation. Watch this when it's over.") if reading else copy("現在不能重看，等一下再試。", "今は見られません。少し待ってから、もう一度お試しください。", "You can't watch this right now. Try again in a moment.")

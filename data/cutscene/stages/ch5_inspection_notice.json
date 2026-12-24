@@ -30,7 +30,7 @@
    "kind": "writing",
    "id": "title",
    "text": "查驗通知",
-   "ja": "立入検査のお知らせ",
+   "ja": "検査のお知らせ",
    "en": "Notice of Inspection",
    "pos": [
     192,
@@ -46,7 +46,7 @@
    "id": "body",
    "text": "地點　當舖地下室\n項目　座椅一張\n時間　星期三　上午十時",
    "ja": "場所　質屋の地下室\n対象　椅子　一脚\n日時　水曜日　午前十時",
-   "en": "Place: pawnshop basement\nItem: one chair\nTime: Wednesday, 10 a.m.",
+   "en": "Place: Pawnshop basement\nItem: One chair\nTime: Wednesday, 10 a.m.",
    "pos": [
     193,
     124
@@ -61,8 +61,8 @@
    "kind": "writing",
    "id": "manners",
    "text": "當日請派一人在場。\n造成不便，敬請見諒。",
-   "ja": "当日はお一人お立ち会いください。\nご不便をおかけいたします。",
-   "en": "Please have one person present.\nWe apologize for the inconvenience.",
+   "ja": "当日はどなたか一名、お立ち会いください。\nご不便をおかけいたします。",
+   "en": "Please have one person present.\nWe are sorry for the inconvenience.",
    "pos": [
     195,
     216

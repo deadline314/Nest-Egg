@@ -37,7 +37,7 @@ const NONE := 0
 const ACTIONS: Array[Dictionary] = [
 	{"id": &"move_left", "label": "左移", "ja": "左に移動", "en": "Move left"},
 	{"id": &"move_right", "label": "右移", "ja": "右に移動", "en": "Move right"},
-	{"id": &"move_down", "label": "蹲下／落下平台", "ja": "しゃがむ／足場を降りる", "en": "Crouch / Drop"},
+	{"id": &"move_down", "label": "蹲下／落下平台", "ja": "しゃがむ／足場から下りる", "en": "Crouch / Drop down"},
 	{"id": &"jump", "label": "跳躍", "ja": "ジャンプ", "en": "Jump"},
 	{"id": &"shoot", "label": "射擊", "ja": "射撃", "en": "Shoot"},
 	{"id": &"block", "label": "格擋", "ja": "ガード", "en": "Block"},
@@ -46,13 +46,13 @@ const ACTIONS: Array[Dictionary] = [
 	{"id": &"weapon_next", "label": "下一把武器", "ja": "次の武器", "en": "Next weapon"},
 	{"id": &"weapon_prev", "label": "上一把武器", "ja": "前の武器", "en": "Previous weapon"},
 	{"id": &"reload", "label": "換彈", "ja": "リロード", "en": "Reload"},
-	{"id": &"use_item", "label": "使用醫療針", "ja": "治療注射を使う", "en": "Use med injector"},
-	{"id": &"ability", "label": "義體能力", "ja": "義体能力", "en": "Cybernetic ability"},
+	{"id": &"use_item", "label": "使用醫療針", "ja": "回復注射を使う", "en": "Use med injector"},
+	{"id": &"ability", "label": "義體能力", "ja": "義体能力", "en": "Cyberware"},
 	{"id": &"interact", "label": "搭乘／互動", "ja": "乗る／調べる", "en": "Ride / Interact"},
-	{"id": &"inventory", "label": "背包", "ja": "所持品", "en": "Inventory"},
-	{"id": &"pause", "label": "暫停", "ja": "一時停止", "en": "Pause"},
-	{"id": &"quests", "label": "任務目錄", "ja": "クエスト一覧", "en": "Quest log"},
-	{"id": &"map", "label": "地圖", "ja": "マップ", "en": "Map"},
+	{"id": &"inventory", "label": "背包", "ja": "所持品", "en": "Bag"},
+	{"id": &"pause", "label": "暫停", "ja": "ポーズ", "en": "Pause"},
+	{"id": &"quests", "label": "任務目錄", "ja": "クエスト", "en": "Quests"},
+	{"id": &"map", "label": "地圖", "ja": "地図", "en": "Map"},
 ]
 
 const DEFAULT_CODES: Dictionary[StringName, Array] = {
@@ -137,20 +137,20 @@ const BINDING_MESSAGES := {
 		"pad_only": "「%s」只剩這個按鈕了，請換別的。",
 	},
 	"ja": {
-		"key_invalid": "このキーは割り当てられません。",
-		"key_reserved": "Esc、数字キー 1～4、一部の F キーは予約されています。",
-		"key_only": "これは「%s」唯一のキーです。別のキーを選んでください。",
-		"pad_invalid": "このボタンは割り当てられません。",
-		"pad_required": "「%s」にはボタンが一つ必要です。",
-		"pad_only": "これは「%s」唯一のボタンです。別のボタンを選んでください。",
+		"key_invalid": "このキーは使えません。",
+		"key_reserved": "Esc、数字キー 1～4、一部の F キーは変えられません。",
+		"key_only": "「%s」のキーはこれだけです。別のキーを選んでください。",
+		"pad_invalid": "このボタンは使えません。",
+		"pad_required": "「%s」には、ボタンが一つは必要です。",
+		"pad_only": "「%s」のボタンはこれだけです。別のボタンを選んでください。",
 	},
 	"en": {
-		"key_invalid": "This key cannot be assigned.",
-		"key_reserved": "Esc, 1–4 and some function keys are reserved.",
-		"key_only": "This is the only binding for %s. Choose another key.",
-		"pad_invalid": "This controller button cannot be assigned.",
-		"pad_required": "%s needs a controller button.",
-		"pad_only": "This is the only button for %s. Choose another button.",
+		"key_invalid": "You can't use this key.",
+		"key_reserved": "Esc, 1–4, and some F keys can't be changed.",
+		"key_only": "This is the only key for \"%s.\" Pick another one.",
+		"pad_invalid": "You can't use this button.",
+		"pad_required": "\"%s\" needs at least one button.",
+		"pad_only": "This is the only button for \"%s.\" Pick another one.",
 	},
 }
 
@@ -221,8 +221,8 @@ var active_device := -1
 var _axis_values: Dictionary[int, Dictionary] = {}
 const RecoveryPrompt := preload("res://ui/controller_recovery_prompt.gd")
 const DISCONNECT_NOTICE: Dictionary[String, String] = {
-	"en": "Controller disconnected. Use keyboard.",
-	"ja": "接続切れ。キーボードで操作。",
+	"en": "Controller disconnected. Use the keyboard for now.",
+	"ja": "コントローラーが切れました。キーボードで操作してください。",
 }
 const DISCONNECT_NOTICE_ZH := "手把斷線了，請先用鍵盤。"
 const DISCONNECT_NOTICE_SECONDS := 2.2

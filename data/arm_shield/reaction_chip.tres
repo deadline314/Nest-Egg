@@ -11,5 +11,5 @@ effect = 0
 amount = 0.05
 cost = 120
 description = "完美格擋多 0.05 秒，抓準時盾邊會亮。"
-localized_descriptions = Dictionary[String, String]({"en": "Parry window +0.05 s. The rim lights during it.", "ja": "パリィ受付 +0.05秒。受付中は盾の縁が光る。"})
+localized_descriptions = Dictionary[String, String]({"en": "Gives you 0.05 seconds more for a perfect block. The shield's edge lights up when it's time.", "ja": "ジャストガードの受付が0.05秒長くなる。押すタイミングで盾の縁が光る。"})
 order = 1

@@ -5,16 +5,16 @@ extends Control
 signal confirmed
 signal canceled
 const COPY := {
-	"title": ["開始新遊戲", "新しいゲームを開始", "Replace current save?"],
+	"title": ["開始新遊戲", "新しいゲームを始める", "Start a new game"],
 	"warning": [
 		"開新遊戲會蓋掉這格的進度。",
-		"新しく始めると、このスロットの進行状況を上書きします。キャンセルすると現在のセーブを保持します。",
-		"Starting a new game replaces the progress in this slot. Cancel to keep your save.",
+		"新しいゲームを始めると、ここのセーブは消えます。",
+		"Starting a new game will replace the progress in this slot.",
 	],
-	"keep": ["留著原本的進度", "現在のセーブを保持", "Keep save"],
-	"keep_hint": ["回去選難度，存檔不變。", "セーブを保持して難易度選択に戻ります。", "Return to difficulty selection and keep your save."],
-	"replace": ["蓋掉，重新開始", "上書きして開始", "Replace and start"],
-	"replace_hint": ["蓋掉這格，開始新遊戲。", "このスロットを上書きして新しく始めます。", "Replace this slot and start a new game."],
+	"keep": ["留著原本的進度", "前のセーブを残す", "Keep my progress"],
+	"keep_hint": ["回去選難度，存檔不變。", "難易度選択に戻ります。セーブはそのままです。", "Go back to pick a difficulty. Your save won't change."],
+	"replace": ["蓋掉，重新開始", "消して始める", "Replace and start over"],
+	"replace_hint": ["蓋掉這格，開始新遊戲。", "ここのセーブを消して、新しいゲームを始めます。", "Replace this slot and start a new game."],
 }
 
 

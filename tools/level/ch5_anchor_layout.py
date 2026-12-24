@@ -9,8 +9,8 @@ OBJECTS = {
 }
 POINTS = {name: (AREA, x, 19) for name, (_, x, _, _) in OBJECTS.items()}
 PROMPTS = {
-    "看搬運單": ("Look at the hauling counterfoil", "運搬控えを見る"),
-    "看錨椅的登記": ("Compare the anchor chair record", "錨の椅子の記録を照合する"),
+    "看搬運單": ("Look at the hauling slip", "運搬票を見る"),
+    "看錨椅的登記": ("Look at the anchor chair's registration", "錨の椅子の登録を見る"),
     "翻開生活筆記": ("Open the household notebook", "暮らしの手帳を開く"),
     "用讀片機": ("Use the chip reader", "チップリーダーを使う"),
 }

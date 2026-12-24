@@ -12,8 +12,8 @@ const RING_RADIUS := 9.0
 ## 進度環離地的高度（在玩家頭上方）。
 const RING_HEIGHT := 66.0
 const INTERRUPTED_TEXT: Dictionary[String, String] = {
-	"ja": "操作が中断された。",
-	"en": "Operation interrupted.",
+	"ja": "途中で止まった。",
+	"en": "It got interrupted.",
 }
 
 var hold := 1.5

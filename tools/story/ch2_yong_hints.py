@@ -14,9 +14,9 @@ CAUSE = "yong_"                       # 他每一種傷害的來源名稱都這�
 THIRD = 3
 THIRD_LOSS = "ch2_s12_defeat_hint"
 GUARDS = {
-    "ledger_guard": {"name": "帳房門口的人", "name_en": "Ledger Room Guard", "name_ja": "帳場の見張り", "color": "#c0a080",
+    "ledger_guard": {"name": "帳房門口的人", "name_en": "Ledger Office Guard", "name_ja": "帳場の見張り", "color": "#c0a080",
                      "portrait": "res://art/portraits/ch2_patroller.png"},
-    "ledger_guard_b": {"name": "帳房門口的年輕人", "name_en": "Young Ledger Room Guard", "name_ja": "帳場の若い見張り", "color": "#9fb0c8",
+    "ledger_guard_b": {"name": "帳房門口的年輕人", "name_en": "Young Ledger Office Guard", "name_ja": "帳場の若い見張り", "color": "#9fb0c8",
                        "portrait": "res://art/portraits/resident.png"},
 }
 FLAG_DEFAULTS = {CHOICE: "unset", LOSSES: 0}

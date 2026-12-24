@@ -11,5 +11,5 @@ effect = 4
 amount = 0.25
 cost = 110
 description = "舉著盾也走得快，速度從 35% 變 60%"
-localized_descriptions = Dictionary[String, String]({"en": "Raises movement speed while guarding from 35% to 60%.", "ja": "ガード中の移動速度が35%から60%に上昇。"})
+localized_descriptions = Dictionary[String, String]({"en": "Walk faster with the shield up. Speed goes from 35% to 60%.", "ja": "盾を構えたままでも速く歩ける。速度が35%から60%になる。"})
 order = 5

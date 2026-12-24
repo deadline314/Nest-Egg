@@ -31,10 +31,10 @@ func _load_cards() -> void:
 		_register_card({
 			"id": FALLBACK_ID,
 			"title": "不知道是怎麼死的", "text": "連自己都不知道發生了什麼事。", "hint": "別停下來，看敵人的動作。",
-			"title_en": "Unknown Cause", "text_en": "Even you aren't sure what happened.",
-			"hint_en": "Keep moving and watch for tells.",
-			"title_ja": "不明な敗因", "text_ja": "自分でも何が起きたのかわからない。",
-			"hint_ja": "動き続け、前兆を見よう。",
+			"title_en": "Unknown Cause", "text_en": "Not even you know what happened.",
+			"hint_en": "Keep moving and watch what they do.",
+			"title_ja": "不明な死因", "text_ja": "自分でも何が起きたのか、わからない。",
+			"hint_ja": "止まらずに、敵の動きを見る。",
 		})
 
 

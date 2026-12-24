@@ -458,8 +458,8 @@ func _test_area_languages() -> void:
 	if portal == null:
 		return
 	var unlocked := {str(portal.requires_flag): true}
-	check(maps.marker_text(edge, unlocked, "en") == "Leads to Rooftop."
-			and maps.marker_text(edge, unlocked, "ja") == "ここから屋上へ移動できます。",
+	check(maps.marker_text(edge, unlocked, "en") == "This leads to Rooftop."
+			and maps.marker_text(edge, unlocked, "ja") == "ここから屋上へ行けます。",
 			"the route description names the actual destination in each locale")
 	check(maps.marker_text(edge, {}, "zh") == portal.locked_text
 			and maps.marker_text(edge, {}, "en") == portal.locked_text_for("en"),
@@ -1363,7 +1363,7 @@ func _test_journal_language(screen: QuestMapScreen) -> void:
 		Story.set_language(language)
 		await _ui_frames(4)
 		pin = screen._actions.get_child(0) as Button
-		var title := "Track quest" if language == "en" else "追跡する"
+		var title := "Pin this quest" if language == "en" else "ピン留めする"
 		check(pin.text == title and screen.get_viewport().gui_get_focus_owner() == pin, "%s localization preserves the tracking action focus" % language)
 		check(screen._status.text == pin.tooltip_text and screen._selected == selected, "%s preserves the focused hint and selected quest" % language)
 		var tab := screen._tabs.get_child(1) as Button
@@ -1469,15 +1469,15 @@ func _test_map_language(screen: QuestMapScreen) -> void:
 	Story.set_language("en")
 	await _ui_frames(4)
 	var center := screen._buttons[2]
-	check(center.text == "Center on player" and center.has_focus() and center.tooltip_text == screen._status.text,
+	check(center.text == "Back to where you are" and center.has_focus() and center.tooltip_text == screen._status.text,
 		"area map localizes and retains recenter focus and its hint (%s, %s, %s)" % [center.text, center.has_focus(), screen._status.text])
 	check(is_equal_approx(screen._canvas.zoom, zoomed) and screen._map_path == area, "area location and zoom survive a language change")
 	var player := _find_map_marker(screen._canvas, "marker:player")
-	check(player != null and player.tooltip_text == "Your current position.", "area map localizes the player marker in %s" % area)
+	check(player != null and player.tooltip_text == "You're here.", "area map localizes the player marker in %s" % area)
 	screen.show_page("world", false)
 	await frames(3)
 	var node := _find_map_marker(screen._canvas, "area:" + PAWN)
-	check(node != null and node.tooltip_text.begins_with("Open the map for "), "world map localizes its area marker hint")
+	check(node != null and node.tooltip_text.begins_with("Open the map of "), "world map localizes its area marker hint")
 	if node != null:
 		node.grab_focus()
 		Story.set_language("ja")

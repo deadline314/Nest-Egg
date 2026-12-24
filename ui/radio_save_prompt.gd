@@ -28,7 +28,7 @@ func _ready() -> void:
 	var center := CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
-	var panel := UiPanel.new(copy("存檔", "進行状況の保存", "Saving progress"))
+	var panel := UiPanel.new(copy("存檔", "セーブ", "Save"))
 	panel.custom_minimum_size.x = 420
 	center.add_child(panel)
 	_message = UiKit.label("", UiKit.FS_BODY)
@@ -36,9 +36,9 @@ func _ready() -> void:
 	_message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	panel.body.add_child(_message)
 	panel.body.add_child(UiDivider.new())
-	retry_button = UiKit.button(copy("再存一次", "保存を再試行", "Retry saving"), retry_requested.emit)
+	retry_button = UiKit.button(copy("再存一次", "もう一度保存する", "Try saving again"), retry_requested.emit)
 	panel.body.add_child(retry_button)
-	cancel_button = UiKit.button(copy("取消這次通訊", "今回の通信を取り消す", "Cancel this radio"), cancel_requested.emit)
+	cancel_button = UiKit.button(copy("取消這次通訊", "この通信をやめる", "Cancel this call"), cancel_requested.emit)
 	panel.body.add_child(cancel_button)
 	panel.body.add_child(KeyLegend.choices(false))
 	for button: Button in [retry_button, cancel_button]:
@@ -61,17 +61,17 @@ func _focus_retry() -> void:
 func set_recovery(recovery: bool) -> void:
 	var cancel_had_focus := cancel_button.has_focus()
 	if presentation == "skip" and not recovery:
-		_message.text = copy("跳過序章沒有存到，再存一次或繼續練習。", "プロローグのスキップは未保存。再試行か練習を続ける。", "Skipping the prologue was not saved. Retry, or keep practicing.")
+		_message.text = copy("跳過序章沒有存到，再存一次或繼續練習。", "序章を飛ばしたことが保存できませんでした。もう一度保存するか、練習を続けてください。", "Skipping the prologue didn't save. Save again, or keep practicing.")
 	elif presentation == "pickup" and not recovery:
-		_message.text = copy("東西沒有存到，還在原本的地方。", "アイテムは未保存で、元の場所に残っている。", "The item was not saved and is still where it was.")
+		_message.text = copy("東西沒有存到，還在原本的地方。", "手に入れた物が保存できませんでした。まだ元の場所にあります。", "The item didn't save. It's still where you found it.")
 	elif presentation == "event" and not recovery:
-		_message.text = copy("剛剛的事沒有存到，遊戲先暫停。", "イベントは未保存。世界は一時停止中。", "The event was not saved. The world is paused.")
+		_message.text = copy("剛剛的事沒有存到，遊戲先暫停。", "今の出来事が保存できませんでした。ゲームを止めています。", "What just happened didn't save. The game is paused.")
 	else:
-		_message.text = copy("進度存好了，重新載入接著玩。", "進行状況は保存済み。読み込み直してください。", "Progress was saved. Reload to continue.") if recovery else copy("通訊沒有存到，取消的話要重聽。", "通信は未保存。取り消しても読了にならない。", "The radio was not saved. Canceling won't mark it read.")
-	retry_button.text = copy("重新載入", "保存済みの進行状況を読み込む", "Reload saved progress") if recovery else copy("再存一次", "保存を再試行", "Retry saving")
+		_message.text = copy("進度存好了，重新載入接著玩。", "保存できました。読み込み直して続けてください。", "Your progress is saved. Reload to keep playing.") if recovery else copy("通訊沒有存到，取消的話要重聽。", "通信が保存できませんでした。やめると、もう一度聞くことになります。", "The call didn't save. If you cancel, you'll have to listen again.")
+	retry_button.text = copy("重新載入", "読み込み直す", "Reload") if recovery else copy("再存一次", "もう一度保存する", "Try saving again")
 	cancel_button.visible = not recovery and allow_cancel
 	if presentation == "pickup":
-		cancel_button.text = copy("放回", "戻す", "Leave item")
+		cancel_button.text = copy("放回", "元に戻す", "Put it back")
 	elif presentation == "skip":
 		cancel_button.text = copy("繼續練習", "練習を続ける", "Keep practicing")
 	if not cancel_button.visible:
@@ -100,9 +100,9 @@ func _unhandled_input(event: InputEvent) -> void:
 func set_original_recovery() -> void:
 	set_recovery(false)
 	if presentation == "pickup":
-		_message.text = copy("東西沒有存到，之前的進度還在。", "アイテムは未保存。元の進行状況はバックアップにある。", "The item was not saved. Your original progress is in the backup.")
+		_message.text = copy("東西沒有存到，之前的進度還在。", "手に入れた物が保存できませんでした。前の進行状況は残っています。", "The item didn't save. Your earlier progress is still there.")
 	elif presentation in ["event", "skip"]:
-		_message.text = copy("剛剛的事沒有存到，之前的進度還在。", "イベントは未保存。元の進行状況はバックアップにある。", "The event was not saved. Your original progress is in the backup.")
+		_message.text = copy("剛剛的事沒有存到，之前的進度還在。", "今の出来事が保存できませんでした。前の進行状況は残っています。", "What just happened didn't save. Your earlier progress is still there.")
 	else:
-		_message.text = copy("通訊沒有存到，取消的話要重聽。", "通信は未保存。元の進行状況はバックアップにある。取り消しても読了にならない。", "The radio was not saved. Your original progress is in the backup. Canceling won't mark it read.")
-	retry_button.text = copy("載入之前的進度", "元の進行状況を読み込む", "Reload original progress")
+		_message.text = copy("通訊沒有存到，取消的話要重聽。", "通信が保存できませんでした。やめると、もう一度聞くことになります。", "The call didn't save. If you cancel, you'll have to listen again.")
+	retry_button.text = copy("載入之前的進度", "前の進行状況を読み込む", "Load earlier progress")

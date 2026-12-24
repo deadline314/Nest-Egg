@@ -5,18 +5,18 @@ extends MechanismSwitch
 
 
 const RESTORE_HINT: Dictionary[String, String] = {
-	"en": "{interact} Restore power",
+	"en": "{interact} Turn the power back on",
 	"ja": "{interact} 電源を戻す",
 }
 const POWER_CUT: Dictionary[String, String] = {
-	"en": "Power cut.",
+	"en": "The power's off.",
 	"ja": "電源を切った。",
 }
 ## 掛牆電箱往上找天花板的距離（像素）。
 const CONDUIT_REACH := 320.0
 const POWER_RESTORED: Dictionary[String, String] = {
-	"en": "Power restored.",
-	"ja": "電源が復旧した。",
+	"en": "The power's back on.",
+	"ja": "電源が戻った。",
 }
 
 

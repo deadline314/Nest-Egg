@@ -86,14 +86,14 @@ const TEXT := {
 	"round": {"zh": "%d／%d", "ja": "%d／%d", "en": "%d/%d"},
 	"new_ticket": {"zh": "新當", "ja": "新規", "en": "New pawn"},
 	"take": {"zh": "收下", "ja": "預かる", "en": "Take it"},
-	"return": {"zh": "推回去", "ja": "突き返す", "en": "Hand it back"},
+	"return": {"zh": "推回去", "ja": "返す", "en": "Hand it back"},
 	"look": {"zh": "細看", "ja": "よく見る", "en": "Look closer"},
 	"stamp_face": {"zh": "收", "ja": "受", "en": "IN"},
 	"browse": {"zh": "{ui_left}/{ui_right} 選擇　{ui_accept} %s　{ui_cancel} 離開", "ja": "{ui_left}/{ui_right} 選ぶ　{ui_accept} %s　{ui_cancel} やめる",
 			"en": "{ui_left}/{ui_right} Choose　{ui_accept} %s　{ui_cancel} Leave"},
 	"zoom": {"zh": "{ui_accept} 放下", "ja": "{ui_accept} 戻す", "en": "{ui_accept} Put it down"},
 	"next": {"zh": "{ui_accept} 下一位", "ja": "{ui_accept} 次の客", "en": "{ui_accept} Next"},
-	"done": {"zh": "{ui_accept} 闔上帳本", "ja": "{ui_accept} 帳簿を閉じる", "en": "{ui_accept} Close the ledger"},
+	"done": {"zh": "{ui_accept} 闔上帳本", "ja": "{ui_accept} 帳簿を閉じる", "en": "{ui_accept} Close the book"},
 	"ledger": {"zh": "今早", "ja": "今朝", "en": "This morning"},
 }
 ## 句尾、句中標點不放在行首；開頭的引號不放在行尾。

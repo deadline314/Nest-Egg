@@ -33,7 +33,7 @@ extends Resource
 @export var light_energy: float = 1.1
 
 
-const DEFAULT_PROMPT := {"zh": "{interact} 拿起%s", "ja": "{interact} %sを取る", "en": "{interact} Take the %s"}
+const DEFAULT_PROMPT := {"zh": "{interact} 拿起%s", "ja": "{interact} %sを取る", "en": "{interact} Pick up the %s"}
 
 
 func hint_for(language: String) -> String:

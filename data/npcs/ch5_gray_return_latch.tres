@@ -17,5 +17,5 @@ kind = 1
 loop = &""
 facing = 1
 prompt = "{interact} 打開回口滑扣"
-localized_prompts = Dictionary[String, String]({"en": "{interact} Release the return latch", "ja": "{interact} 帰り口の留め金を外す"})
+localized_prompts = Dictionary[String, String]({"en": "{interact} Undo the latch on the way back", "ja": "{interact} 帰り口の留め金を外す"})
 talks = Array[ExtResource("2_npc_talk")]([SubResource("Resource_0")])

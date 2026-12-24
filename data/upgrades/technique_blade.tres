@@ -12,5 +12,5 @@ optional_purchase = true
 cost = 100
 melee_weapon_id = &"melee_blade"
 description = "打完再按一次接突進斬，用掉護盾 18。"
-localized_descriptions = Dictionary[String, String]({"en": "Tap again after recovery for a lunge. Costs 18 guard.", "ja": "硬直後にもう一度押して踏み込み斬り。ガード18消費。"})
+localized_descriptions = Dictionary[String, String]({"en": "Press again after an attack for a lunging slash. Uses 18 guard.", "ja": "攻撃の後にもう一度押すと踏み込み斬り。ガードを18使う。"})
 order = 10

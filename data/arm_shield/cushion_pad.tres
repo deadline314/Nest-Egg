@@ -11,5 +11,5 @@ effect = 2
 amount = 0.3
 cost = 160
 description = "可以多擋 30%，被打穿時也會快 30% 站穩"
-localized_descriptions = Dictionary[String, String]({"en": "Raises guard capacity by 30% and shortens guard-break stun by 30%.", "ja": "ガード上限が30%増え、ガード崩れの硬直を30%短縮。"})
+localized_descriptions = Dictionary[String, String]({"en": "Blocks 30% more. If your guard breaks, you recover 30% sooner.", "ja": "30%多く防げる。ガードを破られても、30%早く立て直せる。"})
 order = 3

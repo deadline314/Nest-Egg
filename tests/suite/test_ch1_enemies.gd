@@ -192,7 +192,7 @@ func _test_boss_combat_notices() -> void:
 		warden._phase_shift_enter()
 		reclaimer._phase_shift_enter()
 		EventBus.toast_requested.disconnect(record)
-		var expected := {"zh": "裝甲打不穿", "ja": "装甲で弾かれる", "en": "armor's stopping it"}
+		var expected := {"zh": "裝甲打不穿", "ja": "装甲に弾かれた", "en": "armor blocked it"}
 		check(notices.size() == 3 and notices[0].contains(expected[language]),
 				"%s emits a usable armor hint exactly once" % language)
 		check(notices.size() == 3 and notices[1].begins_with(warden.data.display_name_for(language))
@@ -206,7 +206,7 @@ func _test_boss_display_language() -> void:
 	var expected := {
 		"watchdog": ["Watchdog", "番犬"], "yong": ["Yong", "勇"], "janus": ["Gatekeeper", "門番"],
 		"warden": ["Warden", "監督官 WARDEN"], "reclaimer": ["Reclaimer", "回収員 RECLAIMER"],
-		"custodian": ["Custodian", "看守長"],
+		"custodian": ["Chief Custodian", "看守長"],
 	}
 	for id: String in expected:
 		var enemy := load("res://data/enemies/%s.tres" % id) as EnemyData
@@ -215,19 +215,19 @@ func _test_boss_display_language() -> void:
 		check(enemy.display_name_for("zh") == enemy.display_name and enemy.display_name_for("unsupported") == enemy.display_name,
 				"%s preserves the authored name and unsupported-language fallback" % id)
 	var janus := BossPattern.load_for(&"janus")
-	check(janus.bar_name_for("ja", "門番") == "門禁装置の安定度" and janus.bar_name_for("en", "Gatekeeper") == "Gate frame stability",
+	check(janus.bar_name_for("ja", "門番") == "入口の機械" and janus.bar_name_for("en", "Gatekeeper") == "Entrance Machine",
 			"Janus names the machine instead of the person")
 	var watchdog := BossPattern.load_for(&"watchdog")
 	check(watchdog.bar_name_for("en", "Watchdog") == "Watchdog", "the unlabelled pattern uses its translated enemy name")
-	check(watchdog.unlock_message_for("en") == "The partition lifted." and watchdog.unlock_message_for("ja") == "仕切りが上がった。",
+	check(watchdog.unlock_message_for("en") == "The wall is up." and watchdog.unlock_message_for("ja") == "隔壁が上がった。",
 			"the original watchdog notice follows the active locale")
-	check(janus.unlock_message_for("en").contains("The gate opened.") and janus.unlock_message_for("ja").contains("門が開いた"),
+	check(janus.unlock_message_for("en").contains("The gate is open.") and janus.unlock_message_for("ja").contains("ゲートが開いた"),
 			"Janus's completed repair pin uses the gate notice in both locales")
 	check(BossPattern.phase_message_for(watchdog.phases[1], "en").contains("shoulder missiles")
 			and BossPattern.phase_message_for(watchdog.phases[2], "ja").contains("鎖が切れた"),
 			"the two watchdog transitions explain their new attacks in the active language")
 	check(BossPattern.phase_message_for(janus.phases[1], "en").contains("rewind")
-			and BossPattern.phase_message_for(janus.phases[1], "ja").contains("巻き戻"),
+			and BossPattern.phase_message_for(janus.phases[1], "ja").contains("戻り始めた"),
 			"the gatekeeper's second stage names its new rewind scan in the active language")
 	var yong := BossPattern.load_for(&"yong")
 	check(BossPattern.phase_message_for(yong.phase_list("subdue")[0], "en").is_empty()

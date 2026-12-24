@@ -8,13 +8,13 @@ const USE_TEXT := {
 		"healed": "%s回復 %d 格生命", "guard_restored": "%s回復格擋值", "both_restored": "%s回復 %d 格生命與格擋值",
 	},
 	"ja": {
-		"out": "%sを持っていません", "health_full": "ライフは満タンです", "guard_full": "ガード値は満タンです",
-		"both_full": "ライフとガード値は満タンです", "healed": "%sでライフを%d回復",
-		"guard_restored": "%sでガード値を回復", "both_restored": "%sでライフを%d回復し、ガード値も回復",
+		"out": "%sがありません", "health_full": "ライフは満タンです", "guard_full": "ガードは満タンです",
+		"both_full": "ライフもガードも満タンです", "healed": "%sでライフが%d回復",
+		"guard_restored": "%sでガードが回復", "both_restored": "%sでライフが%d、ガードも回復",
 	},
 	"en": {
-		"out": "No %s carried", "health_full": "Health is full", "guard_full": "Guard is full", "both_full": "Health and guard are full",
-		"healed": "%s restored %d health", "guard_restored": "%s restored guard", "both_restored": "%s restored %d health and refilled guard",
+		"out": "No %s left", "health_full": "Health is full", "guard_full": "Guard is full", "both_full": "Health and guard are full",
+		"healed": "%s restored %d health", "guard_restored": "%s refilled your guard", "both_restored": "%s restored %d health and refilled your guard",
 	},
 }
 

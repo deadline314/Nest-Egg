@@ -4,9 +4,9 @@ extends CharacterBody2D
 ## 被擊毀時彈出駕駛並給予無敵時間；殘骸數秒後消失。原點位於腳底。
 
 const COPY := {
-	"board": ["{interact} 搭乘 %s", "{interact} %s に乗る", "{interact} Board %s"],
-	"mounted": ["搭乘 %s（{interact} 離開）", "%s に搭乗。{interact} で降りる。", "Aboard %s. {interact} to exit."],
-	"destroyed": ["%s 壞掉了", "%s は大破しました。", "%s destroyed."],
+	"board": ["{interact} 搭乘 %s", "{interact} %s に乗る", "{interact} Ride the %s"],
+	"mounted": ["搭乘 %s（{interact} 離開）", "%sに乗っています（{interact} 降りる）", "Riding the %s. {interact} to get off"],
+	"destroyed": ["%s 壞掉了", "%sが壊れた", "The %s is wrecked"],
 }
 
 const MAX_FALL_SPEED := 520.0

@@ -11,5 +11,5 @@ effect = 2
 amount = 0.25
 cost = 100
 description = "換彈快 25%。"
-localized_descriptions = Dictionary[String, String]({"en": "Powered feed rail cuts reload time by 25%.", "ja": "サーボレールでリロード時間を25%短縮。"})
+localized_descriptions = Dictionary[String, String]({"en": "Reload 25% faster.", "ja": "リロードが25%速くなる。"})
 order = 2

@@ -96,7 +96,7 @@
       {"until": 0.0, "moves": ["jab", "charge"], "armored": true, "speed": 1.0}
     ],
     "revived": [
-      {"until": 0.0, "moves": ["jab", "charge"], "speed": 0.8, "damage_bonus": 1, "recover_scale": 1.5, "enter_toast": "他又站起來了。", "enter_toast_ja": "また立ち上がった。", "enter_toast_en": "He's up again.", "armored": true}
+      {"until": 0.0, "moves": ["jab", "charge"], "speed": 0.8, "damage_bonus": 1, "recover_scale": 1.5, "enter_toast": "他又站起來了。", "enter_toast_ja": "また立ち上がった。", "enter_toast_en": "He's getting up again.", "armored": true}
     ],
     "subdue": [
       {"until": 0.0, "moves": ["jab"], "speed": 1.0}
@@ -136,18 +136,18 @@
     "box_tile": 61,
     "box_hold": 1.5,
     "box_prompt": "{interact} 按住：永久切斷父女連結",
-    "box_prompt_ja": "{interact} 長押し：父娘のリンクを解除",
-    "box_prompt_en": "Hold {interact} to disconnect the link",
+    "box_prompt_ja": "{interact} 長押し：父と娘の接続を完全に切る",
+    "box_prompt_en": "Hold {interact}: Cut the link between father and daughter for good",
     "box_done_toast": "父女的連結切斷了，小薇的記憶還在。",
-    "box_done_toast_ja": "父娘のリンクを永久に解除した。小薇の記憶は読み取られていない。",
-    "box_done_toast_en": "Link permanently disconnected. Wei's memories were not read.",
+    "box_done_toast_ja": "父と娘の接続は切れた。小薇の記憶は無事だ。",
+    "box_done_toast_en": "The link is cut. Wei still has her memories.",
     "pull_hold": 0.6,
     "pull_prompt": "{interact} 按住：拔出儲能匣",
-    "pull_prompt_ja": "{interact} 長押し：電源セルを抜く",
-    "pull_prompt_en": "Hold {interact} to remove the power cell",
+    "pull_prompt_ja": "{interact} 長押し：背中の電池を抜く",
+    "pull_prompt_en": "Hold {interact}: Pull out the power cell",
     "subdued_toast": "儲能匣拔出來，裝甲停了。",
-    "subdued_toast_ja": "電源セルを抜いて、装甲を止めた。",
-    "subdued_toast_en": "Power cell removed. Armor shut down.",
+    "subdued_toast_ja": "背中の電池を抜いた。装甲が止まった。",
+    "subdued_toast_en": "The power cell is out. The armor stopped.",
     "ledger_cap": 10,
     "book_rest": 9.0,
     "settle_page": 0.25,
@@ -166,7 +166,7 @@
     "slip_scene": "ch2_b_slip_yong_kept",
     "reading_time": 6.0,
     "slip_prompt": "{interact} 拿出單子",
-    "slip_prompt_ja": "{interact} 証文を見せる",
-    "slip_prompt_en": "{interact} Show the slip"
+    "slip_prompt_ja": "{interact} 紙を出す",
+    "slip_prompt_en": "{interact} Take out the slip"
   }
 }

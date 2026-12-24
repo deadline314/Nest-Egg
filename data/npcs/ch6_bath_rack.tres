@@ -18,5 +18,5 @@ spawn_unless_flag = &"ch6_bath_clothes_set"
 loop = &""
 facing = 1
 prompt = "{interact} 把乾衣和浴巾移到扶手旁"
-localized_prompts = Dictionary[String, String]({"en": "{interact} Move the dry clothes and towel beside the rail", "ja": "{interact} 着替えとタオルを手すりのそばに移す"})
+localized_prompts = Dictionary[String, String]({"en": "{interact} Put the dry clothes and towel by the railing", "ja": "{interact} 乾いた服とタオルを手すりの横に置く"})
 talks = Array[ExtResource("2_npc_talk")]([SubResource("Resource_0")])

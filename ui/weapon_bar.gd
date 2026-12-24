@@ -10,8 +10,8 @@ const ROW_SIZE := Vector2(132, 18)
 const LOW_RATIO := 0.25
 const EMPTY_SLOT_HELP := {
 	"zh": "這格是空的。",
-	"ja": "空き枠です。",
-	"en": "Empty slot.",
+	"ja": "空いています。",
+	"en": "This slot is empty.",
 }
 
 ## 主角和武器欄真的重疊時（例如站在畫面左下角的低處），武器欄讓位變淡，不蓋住腳邊（NE-264）。

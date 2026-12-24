@@ -14,7 +14,7 @@ const SPEAKER := &"tape_kid"
 const LINE := &"ch1_b_rec_decoy"
 ## 氣泡的錨點以人的腳底計算：往下移，字才會貼著機身上面。
 const VOICE_DROP := 30.0
-const BORROWED_HINT := {"zh": "{interact} 拿起錄音機", "ja": "{interact} ラジカセを持つ", "en": "{interact} Pick up the recorder"}
+const BORROWED_HINT := {"zh": "{interact} 拿起錄音機", "ja": "{interact} ラジカセを持つ", "en": "{interact} Pick up the cassette player"}
 
 ## 別人借走的（當掉以後在守衛桌上那台）：拿得起來、丟得出去，但不收進身上。
 var borrowed := false

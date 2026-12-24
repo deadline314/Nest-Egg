@@ -155,8 +155,8 @@ func _test_title_language() -> void:
 	Settings.set_ui_text_scale(1.2)
 	Settings.set_reduce_ui_motion(true)
 	for entry: Array in [["zh", "開始任務", "硬核", "檢查點補血　沒有"],
-			["ja", "任務を開始", "ハードコア", "チェックポイント回復なし"],
-			["en", "New game", "Hardcore", "Checkpoint healing: Off"]]:
+			["ja", "任務を始める", "ハードコア", "チェックポイントで回復　なし"],
+			["en", "Start mission", "Hardcore", "Checkpoint healing: No"]]:
 		Story.language = entry[0]
 		InputBindings._set_device(false)
 		var menu := MainMenu.new()
@@ -411,17 +411,17 @@ func _test_pause_language() -> void:
 		"English pause labels retain the original map focus")
 	check(menu.status_text().contains("Play time") and menu._controls_label.text.contains("Jump "),
 		"English pause progress and controls are localized")
-	check((focused.tooltip_text.begins_with("View ") or focused.tooltip_text.contains("Open ")) and
+	check((focused.tooltip_text.begins_with("See ") or focused.tooltip_text.contains(" See ")) and
 		menu._menu_hints.text() == focused.tooltip_text, "English map focus hint follows the active device")
 	menu._ask_skip()
 	await frames(3)
 	check(menu._skip_confirm._title_label.text == "Skip prologue" and menu._skip_keep.has_focus() and
-		menu._skip_note_label.text.begins_with("Return to the shop"),
+		menu._skip_note_label.text.begins_with("Go straight back to the shop"),
 		"English prologue confirmation reads authored facts and prioritizes the safe action")
 	Story.set_language("ja")
 	await frames(4)
 	check(menu._skip_confirm._title_label.text == "序章をスキップ" and menu._skip_keep.has_focus() and
-		menu._skip_note_label.text.begins_with("店に戻って") and
+		menu._skip_note_label.text.begins_with("このまま店に戻って") and
 		menu._skip_hints.text() == menu._skip_keep.tooltip_text,
 		"Japanese updates the open confirmation without losing the safe focus")
 	menu._cancel_skip()
@@ -449,13 +449,13 @@ func _test_pause_retry_copy() -> void:
 			"fresh run pause shows actual area restart with accessible guidance")
 	Story.language = "ja"
 	await frames(4)
-	check(retry.has_focus() and retry.text == "エリアの最初から再開" and menu._menu_hints.text() == retry.tooltip_text,
+	check(retry.has_focus() and retry.text == "エリアの最初からやり直す" and menu._menu_hints.text() == retry.tooltip_text,
 			"changing the language preserves the same area restart focus")
 	menu.close()
 	GameState.has_checkpoint = true
 	menu.open()
 	await frames(4)
-	check(retry.text == "復帰地点から再開" and retry.tooltip_text.contains("武器"),
+	check(retry.text == "チェックポイントからやり直す" and retry.tooltip_text.contains("武器"),
 			"reopening the same pause menu after a checkpoint names the saved destination")
 	retry.grab_focus()
 	await frames(2)
@@ -694,9 +694,9 @@ func _test_death_language() -> void:
 	var previous_motion := Settings.get_reduce_ui_motion()
 	Settings.set_reduce_ui_motion(true)
 	for entry: Array in [
-			["en", false, true, "Restart area", "Start this area again."],
-			["en", true, true, "Retry from checkpoint", "Return to your last checkpoint."],
-			["ja", false, false, "エリアの最初から再開", "現在のエリアを最初からやり直します。"],
+			["en", false, true, "Restart area", "Go back to the entrance of this area."],
+			["en", true, true, "Retry from checkpoint", "Go back to your last checkpoint."],
+			["ja", false, false, "エリアの最初からやり直す", "このエリアの入口に戻ります。"],
 			["zh", true, true, "從檢查點重來", "回到最近的檢查點"]]:
 		Story.language = entry[0]
 		GameState.has_checkpoint = entry[1]
@@ -756,15 +756,15 @@ func _test_release_victory_layout() -> void:
 				runner.add_child(screen)
 				await frames(4)
 				var teaser := screen._rows.back() as Label
-				var notices := {"zh": "故事目前只做到這裡，進度已經存好了。", "en": "This edition ends here. Your progress is saved.",
-					"ja": "このエディションはここまでです。進行状況を保存しました。"}
+				var notices := {"zh": "故事目前只做到這裡，進度已經存好了。", "en": "That's all of the story for now. Your progress is saved.",
+					"ja": "物語は今のところここまでです。進行状況は保存しました。"}
 				var separator := " " if locale == "en" else "　"
 				var expected := str(Story.chapter_info(chapter_id).get("teaser", "")) + separator + str(notices[locale])
 				var bounds := screen.get_global_rect()
 				check(teaser.text == expected and teaser.get_visible_line_count() == teaser.get_line_count() and bounds.encloses(teaser.get_global_rect()), "release ending retains the complete %s %s teaser and edition notice at %.0f%%" % [chapter_id, locale, text_scale * 100])
 				check(screen._buttons.all(func(button: Button) -> bool: return bounds.encloses(button.get_global_rect()) and not button.disabled), "release ending keeps both actions visible and usable for %s %s at %.0f%%" % [chapter_id, locale, text_scale * 100])
 				var actions := {"zh": ["再玩一次", "回主選單"], "en": ["Play again", "Main menu"],
-					"ja": ["もう一度遊ぶ", "メインメニューへ"]}
+					"ja": ["もう一度遊ぶ", "メインメニューに戻る"]}
 				check(screen._buttons[0].text == actions[locale][0] and screen._buttons[1].text == actions[locale][1],
 					"release ending actions match the chosen language")
 				screen.queue_free()
@@ -895,8 +895,8 @@ func _test_overwrite_prompt_language() -> void:
 	var previous_language := Story.language
 	for entry: Array in [
 		["zh", "留著原本的進度", "蓋掉，重新開始", "回去選難度，存檔不變。"],
-		["ja", "現在のセーブを保持", "上書きして開始", "セーブを保持して難易度選択に戻ります。"],
-		["en", "Keep save", "Replace and start", "Return to difficulty selection and keep your save."],
+		["ja", "前のセーブを残す", "消して始める", "難易度選択に戻ります。セーブはそのままです。"],
+		["en", "Keep my progress", "Replace and start over", "Go back to pick a difficulty. Your save won't change."],
 	]:
 		Story.language = entry[0]
 		var prompt := RunOverwritePrompt.new()

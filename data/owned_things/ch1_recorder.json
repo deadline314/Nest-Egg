@@ -18,13 +18,13 @@
   "bowl": [290, 736], "hears": 170
  },
  "pawn_credits": 80,
- "cover": {"zh": "爸爸的。紅色不要按，會蓋掉。", "ja": "パパの。赤は押さないで。消えちゃう。", "en": "DAD'S. DON'T PRESS RED. IT ERASES."},
+ "cover": {"zh": "爸爸的。紅色不要按，會蓋掉。", "ja": "パパの。赤は押さないで。消えちゃうから。", "en": "DAD'S. DON'T PRESS RED. IT ERASES."},
  "prompts": {
-  "place": {"zh": "{interact} 給老K看錄音機", "ja": "{interact} 老Kにラジカセを見せる", "en": "{interact} Show Old K the recorder"},
+  "place": {"zh": "{interact} 給老K看錄音機", "ja": "{interact} 老Kにラジカセを見せる", "en": "{interact} Show Old K the cassette player"},
   "turn": {"zh": "{interact} 翻到背面", "ja": "{interact} 裏返す", "en": "{interact} Turn it over"},
   "light": {"zh": "把燈放低", "ja": "ランプを下げる", "en": "Lower the lamp"},
   "rewind": {"zh": "按住 {interact} 倒帶", "ja": "{interact} 長押しで巻き戻す", "en": "Hold {interact} to rewind"},
-  "play": {"zh": "{interact} 播放", "ja": "{interact} 再生", "en": "{interact} Play"},
-  "take_out": {"zh": "{move_down}＋{interact} 拿出錄音機", "ja": "{move_down}＋{interact} ラジカセを出す", "en": "{move_down} + {interact} Take out the recorder"}
+  "play": {"zh": "{interact} 播放", "ja": "{interact} 再生する", "en": "{interact} Play"},
+  "take_out": {"zh": "{move_down}＋{interact} 拿出錄音機", "ja": "{move_down}＋{interact} ラジカセを出す", "en": "{move_down} + {interact} Take out the cassette player"}
  }
 }

@@ -12,8 +12,8 @@ localized_names = Dictionary[String, String]({
 })
 description = "生命多、敵人出手慢，第一次玩動作遊戲選這個。"
 localized_descriptions = Dictionary[String, String]({
-"en": "More health and slower enemies. Good for your first action game.",
-"ja": "体力が多く、敵の攻撃が遅め。アクションゲームが初めての方向け。"
+"en": "You have more health and enemies are slower to attack. Pick this if you're new to action games.",
+"ja": "体力が多く、敵の攻撃が遅い。アクションゲームが初めてならこれ。"
 })
 player_max_health = 10
 lives = -1

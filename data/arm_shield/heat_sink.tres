@@ -11,5 +11,5 @@ effect = 3
 amount = 0.5
 cost = 130
 description = "擋完很快開始回復，速度快 50%"
-localized_descriptions = Dictionary[String, String]({"en": "Guard starts recovering sooner and recovers 50% faster.", "ja": "ガード回復が早く始まり、回復速度が50%上昇。"})
+localized_descriptions = Dictionary[String, String]({"en": "Guard starts refilling sooner after a block, and 50% faster.", "ja": "ガードの後すぐに回復が始まり、50%速く戻る。"})
 order = 4

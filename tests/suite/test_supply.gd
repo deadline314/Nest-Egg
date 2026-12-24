@@ -62,7 +62,7 @@ func _test_progression() -> void:
 	var overclock := _ability(OVERCLOCK_PATH)
 	check(Progression.equipped_ability() == null, "no ability is equipped at the start")
 	check(Progression.ability_unlock_block_reason(emp).contains("不夠"), "cannot unlock without credits")
-	check(Progression.ability_unlock_block_reason(emp, "en").contains("%d more" % (emp.unlock_cost - Progression.credits)), "translated unlock warning includes the exact shortage")
+	check(Progression.ability_unlock_block_reason(emp, "en").contains("%d credits short" % (emp.unlock_cost - Progression.credits)), "translated unlock warning includes the exact shortage")
 	check(not Progression.unlock_ability(emp), "failed unlock does not charge")
 	Progression.add_credits(1000)
 	check(Progression.unlock_ability(emp) and Progression.credits == 1000 - emp.unlock_cost, "unlock charges the price")

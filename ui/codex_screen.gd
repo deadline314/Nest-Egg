@@ -52,7 +52,7 @@ func _ready() -> void:
 
 	var header := HBoxContainer.new()
 	layout.add_child(header)
-	header.add_child(UiKit.screen_title(ReplayPage.copy("圖鑑", "記録", "Archives")))
+	header.add_child(UiKit.screen_title(ReplayPage.copy("圖鑑", "図鑑", "Codex")))
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(spacer)
@@ -64,8 +64,8 @@ func _ready() -> void:
 	layout.add_child(tabs)
 	var group := ButtonGroup.new()
 	var tab_copy := [
-		[ReplayPage.copy("死法紀錄", "敗北の記録", "Defeats"), ReplayPage.copy("你死過的方式，還有怎麼躲。", "やられ方ごとの対策。", "Each way you went down, and how to avoid it.")],
-		[ReplayPage.copy("回顧", "回想", "Memories"), ReplayPage.copy("重看看過的過場。", "見たムービーをもう一度見る。", "Rewatch cutscenes you have seen.")],
+		[ReplayPage.copy("死法紀錄", "死に方の記録", "Deaths"), ReplayPage.copy("你死過的方式，還有怎麼躲。", "これまでの死に方と、よけ方。", "The ways you've died, and how to avoid them.")],
+		[ReplayPage.copy("回顧", "回想", "Memories"), ReplayPage.copy("重看看過的過場。", "見た場面をもう一度見る。", "Watch scenes you've seen again.")],
 	]
 	for entry: Array in tab_copy:
 		var button := UiKit.button(entry[0], select_tab.bind(_tabs.size()), entry[1])
@@ -108,7 +108,7 @@ func select_tab(index: int) -> void:
 	_current_tab = posmod(index, _tabs.size())
 	_defeat_body.visible = _current_tab == 0
 	_replay_page.visible = _current_tab == 1
-	_progress.text = "%d / %d" % [DefeatCodex.unlocked_count(), DefeatCodex.total_count()] if _current_tab == 0 else ReplayPage.copy("已收錄 %d 段", "%d 件の記録", "%d memories") % _replay_page.entries.size()
+	_progress.text = "%d / %d" % [DefeatCodex.unlocked_count(), DefeatCodex.total_count()] if _current_tab == 0 else ReplayPage.copy("已收錄 %d 段", "%d 件収録", "%d collected") % _replay_page.entries.size()
 	_tabs[_current_tab].button_pressed = true
 	if _current_tab == 1 and not _replay_page.buttons.is_empty():
 		_replay_page.focus_selected()
@@ -276,15 +276,15 @@ func _show_detail(card: Dictionary) -> void:
 		_detail_title.text = str(card.get("title", ""))
 		_detail_text.text = UiKit.keep_tail(str(card.get("text", "")))
 		var hint := str(card.get("hint", ""))
-		_detail_hint.text = ReplayPage.copy("攻略　%s", "攻略　%s", "Tip   %s") % hint if not hint.is_empty() else ""
+		_detail_hint.text = ReplayPage.copy("攻略　%s", "よけ方　%s", "Tip   %s") % hint if not hint.is_empty() else ""
 	else:
 		_detail_title.text = "？？？"
-		_detail_text.text = ReplayPage.copy("還沒解鎖。", "未解放。", "Locked.")
+		_detail_text.text = ReplayPage.copy("還沒解鎖。", "まだ解放されていません。", "Not unlocked yet.")
 		_detail_hint.text = _unlock_hint()
 
 
 func _unlock_hint() -> String:
-	return ReplayPage.copy("被這招打死一次解鎖。", "この敗因で一度倒れると解放されます。", "Unlocks the first time this defeats you.")
+	return ReplayPage.copy("被這招打死一次解鎖。", "この攻撃で一度死ぬと解放されます。", "Unlocks when this kills you once.")
 
 
 func _unhandled_input(event: InputEvent) -> void:

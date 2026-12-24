@@ -19,5 +19,5 @@ spawn_unless_flag = &"ch4_office_access"
 loop = &""
 facing = -1
 prompt = "{interact} 看工作廊的終端"
-localized_prompts = Dictionary[String, String]({"en": "{interact} Check the gallery terminal", "ja": "{interact} 作業廊の端末を確認する"})
+localized_prompts = Dictionary[String, String]({"en": "{interact} Look at the terminal in the work corridor", "ja": "{interact} 作業通路の端末を見る"})
 talks = Array[ExtResource("2_npc_talk")]([SubResource("Resource_0")])

@@ -10,8 +10,8 @@ extends Enemy
 
 const INTRO_TIME := 1.4
 const OVERDRIVE_TEXT: Dictionary[String, String] = {
-	"ja": "%sが暴走状態に入った。",
-	"en": "%s entered overdrive.",
+	"ja": "%sが暴走を始めた。",
+	"en": "%s has gone berserk.",
 }
 const BURST_INTERVAL := 0.12
 const LEAP_VELOCITY := 400.0

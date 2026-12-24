@@ -2,11 +2,11 @@
   "_doc": "守門人 JANUS 的打法（NE-271）。格式見 design/15-combat-feel/BOSS_FIGHTS.md 第 5 節；custom_kinds 由 game/enemies/janus_boss.gd 實作；gatekeeper 段是守門人自己的機制（遺忘迴圈、盾裂、通訊器、存檔旗標）。部位大小與位置在 data/enemies/janus.tres 的 hurt_parts。",
   "custom_kinds": ["shield_bash", "scan_sweep", "scan_rewind", "call_backup"],
   "bar_name": "門禁工作架",
-  "bar_name_ja": "門禁装置の安定度",
-  "bar_name_en": "Gate frame stability",
+  "bar_name_ja": "入口の機械",
+  "bar_name_en": "Entrance Machine",
   "wake_range": 260,
   "poses": {"intro": "shield_rusher.brace", "phase_shift": "heavy_gunner.vent", "yanked": "shield_rusher.stagger_back"},
-  "defeat": {"gate_channel": "ch3_janus_down", "unlock_text": "門禁工作架斷電了，閘門開了。", "unlock_text_ja": "門番の作業架台が停止し、門が開いた。", "unlock_text_en": "The gate frame powered off. The gate opened."},
+  "defeat": {"gate_channel": "ch3_janus_down", "unlock_text": "門禁工作架斷電了，閘門開了。", "unlock_text_ja": "入口の機械の電源が落ち、ゲートが開いた。", "unlock_text_en": "The entrance machine lost power. The gate is open."},
   "moves": {
     "shield_bash": {"kind": "shield_bash", "telegraph": 1.0, "recover": 0.5, "weight": 1.3, "repeat": true, "pose_windup": "shield_rusher.brace", "pose_act": "shield_rusher.skid",
       "params": {"distance": 84, "speed": 330, "damage": 2, "stagger": 1.4, "front_range": 150}},
@@ -27,7 +27,7 @@
   "phases": [
     {"until": 0.5, "moves": ["shield_bash", "scan_low", "scan_high", "call_backup"], "speed": 1.0, "armored": true},
     {"until": 0.0, "moves": ["shield_bash", "scan_wide_low", "scan_wide_high", "scan_rewind", "call_backup"], "speed": 1.0, "armored": true,
-      "enter_toast": "掃描線開始倒帶了。", "enter_toast_ja": "走査が巻き戻り始めた。", "enter_toast_en": "The scan has started to rewind."}
+      "enter_toast": "掃描線開始倒帶了。", "enter_toast_ja": "スキャンの光が戻り始めた。", "enter_toast_en": "The scan has started to rewind."}
   ],
   "habits": {
     "close_range": 56,
@@ -62,10 +62,10 @@
     "comm_hits": 6,
     "pin_offset": [-12, -22],
     "hints": {
-      "shield_cracked": {"ja": "盾枠が割れた。", "en": "Shield frame cracked."},
-      "comms_broken": {"ja": "通信機が壊れた。", "en": "Comms destroyed."},
-      "protected": {"ja": "本人に弾は効かない。", "en": "Bullets don't hurt the man himself."},
-      "halted": {"ja": "作業架台が止まった。", "en": "The frame stopped."},
+      "shield_cracked": {"ja": "盾の枠にひびが入った。", "en": "The shield frame cracked."},
+      "comms_broken": {"ja": "通信機が壊れた。", "en": "The radio is broken."},
+      "protected": {"ja": "本人に弾は効かない。", "en": "Bullets don't hurt him."},
+      "halted": {"ja": "機械が止まった。", "en": "The machine stopped."},
       "pull_pin": {"ja": "{interact} 整備ピンを抜く", "en": "{interact} Pull the service pin"}
     }
   }

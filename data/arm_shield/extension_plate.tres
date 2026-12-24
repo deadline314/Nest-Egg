@@ -11,5 +11,5 @@ effect = 1
 amount = 30.0
 cost = 140
 description = "盾會變寬，可以多擋 30°"
-localized_descriptions = Dictionary[String, String]({"en": "Extends the slide and adds 30° of guard coverage.", "ja": "内側のレールが伸び、ガード範囲が30°広がる。"})
+localized_descriptions = Dictionary[String, String]({"en": "Widens the shield so it covers 30° more.", "ja": "盾が広がり、守れる範囲が30°増える。"})
 order = 2

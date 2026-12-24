@@ -13,8 +13,8 @@ OBJECTS = {
 POINTS = {name: ("pawnshop", x, 19) for name, (_, x, _, _, _, _) in OBJECTS.items()}
 PROMPTS = {
     "聽葉的條件": ("Hear Ye's terms", "葉の条件を聞く"),
-    "看桌上的報價": ("Read the offer on the desk", "机の提示額を確認する"),
-    "撿起門縫下的紙": ("Pick up the paper under the door", "ドアの下の紙を拾う"),
+    "看桌上的報價": ("Look at the offer on the desk", "机の上の金額を見る"),
+    "撿起門縫下的紙": ("Pick up the paper under the door", "扉の下の紙を拾う"),
 }
 
 

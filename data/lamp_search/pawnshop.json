@@ -20,8 +20,8 @@
    "found": "ch5_pawnshop_watch_read",
    "text": {
     "zh": ["送貨員的懷錶，明天來拿", "懷錶，明天來拿", "懷錶，明天", "懷錶"],
-    "en": ["Courier's watch, back tomorrow", "Watch, back tomorrow", "Watch, tomorrow", "Watch"],
-    "ja": ["配達員の時計、明日取りに来る", "時計、明日取りに来る", "時計、明日", "時計"]
+    "en": ["Courier's watch, picking up tomorrow", "Watch, picking up tomorrow", "Watch, tomorrow", "Watch"],
+    "ja": ["配達の人の懐中時計、明日取りに来る", "懐中時計、明日取りに来る", "懐中時計、明日", "懐中時計"]
    },
    "scene": "ch5_t_watch_pressed"
   },
@@ -32,8 +32,8 @@
    "found": "ch5_pawnshop_raincoat_read",
    "text": {
     "zh": ["舊雨衣，替人擋過一次水", "舊雨衣，擋過水", "雨衣，擋過水", "雨衣"],
-    "en": ["Raincoat, kept the water off once", "Raincoat, kept water off", "Raincoat, water", "Raincoat"],
-    "ja": ["古い雨合羽、人を水から守った", "雨合羽、水から守った", "雨合羽、水", "雨合羽"]
+    "en": ["Old raincoat, kept someone dry once", "Old raincoat, kept water off", "Raincoat, water", "Raincoat"],
+    "ja": ["古いレインコート、一度人を水から守った", "古いレインコート、水を防いだ", "レインコート、水", "レインコート"]
    },
    "scene": "ch5_t_raincoat_pressed"
   },
@@ -41,9 +41,9 @@
    "at": [597, 214],
    "kind": "ink",
    "number": "04",
-   "text": {"zh": ["船錢，留給", "回不來的人"], "en": ["Fare, for those", "who can't come back"], "ja": ["渡し賃。戻れない", "人のために"]}
+   "text": {"zh": ["船錢，留給", "回不來的人"], "en": ["The Fare, for those who", "couldn't come back"], "ja": ["渡し賃、帰れなかった", "人のために"]}
   },
-  "guitar": {"at": [741, 236], "kind": "ink", "number": "02", "text": {"zh": ["拿來的時候", "就沒有弦了"], "en": ["Came in", "without strings"], "ja": ["預かった時から", "弦がない"]}},
+  "guitar": {"at": [741, 236], "kind": "ink", "number": "02", "text": {"zh": ["拿來的時候", "就沒有弦了"], "en": ["No strings", "when it came in"], "ja": ["預かったときから", "弦がなかった"]}},
   "heights": {
    "at": [1152, 284],
    "kind": "post",
@@ -58,17 +58,17 @@
   "text": {
    "zh": ["凜|10%", "凜|10%", "凜|10%", "累計|52,000"],
    "en": ["Rin|10%", "Rin|10%", "Rin|10%", "Total|52,000"],
-   "ja": ["凛|10%", "凛|10%", "凛|10%", "累計|52,000"]
+   "ja": ["凛|10%", "凛|10%", "凛|10%", "合計|52,000"]
   }
  },
  "rim": {"from": 832, "to": 931, "y": 303, "worn": [908, 921]},
  "path": {"from": 828, "to": 704, "y": 320},
  "scenes": {"dark": "ch5_b_power_out", "sways": "ch5_b_lamp_sways", "both": "ch5_t_lift_catch", "opened": "ch5_t_confirm_fee", "path": "ch5_b_worn_floor"},
  "prompts": {
-  "take": {"zh": "{interact} 拿燈", "en": "{interact} Take the lamp", "ja": "{interact} ランプを取る"},
+  "take": {"zh": "{interact} 拿燈", "en": "{interact} Pick up the lamp", "ja": "{interact} ランプを持つ"},
   "hook": {"zh": "{interact} 把燈掛在這裡", "en": "{interact} Hang the lamp here", "ja": "{interact} ランプをここに掛ける"},
-  "stand": {"zh": "{interact} 把燈放在這裡", "en": "{interact} Set the lamp here", "ja": "{interact} ランプをここに置く"},
-  "push": {"zh": "{interact} 推開磨亮的那一段", "en": "{interact} Push the worn stretch", "ja": "{interact} 磨り減った縁を押す"}
+  "stand": {"zh": "{interact} 把燈放在這裡", "en": "{interact} Put the lamp here", "ja": "{interact} ランプをここに置く"},
+  "push": {"zh": "{interact} 推開磨亮的那一段", "en": "{interact} Push the shiny worn part", "ja": "{interact} すり減って光った所を押す"}
  },
  "writes": {
   "labels": ["ch5_pawnshop_index_read", "ch5_pawnshop_guitar_read", "ch5_pawnshop_fare_read", "ch5_pawnshop_labels_matched"],

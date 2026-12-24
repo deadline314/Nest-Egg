@@ -5,22 +5,22 @@ DRAINED = "ch6_relay_water_drained"
 POWERED = "ch6_relay_powered"
 OBJECTS = (
     ("ⓓ", "relay_diverter", "分流手輪", "broadcast_outside", 29, 17,
-     ("轉分流手輪", "Operate the diversion valve", "分流弁を操作する")),
+     ("轉分流手輪", "Turn the wheel to redirect the water", "ハンドルを回して水をよそへ流す")),
     ("ⓡ", "relay_drain", "退水控制盒", "broadcast_outside", 35, 18,
-     ("開退水控制盒", "Operate the drain control", "排水盤を操作する")),
+     ("開退水控制盒", "Switch on the drain", "排水スイッチを入れる")),
     ("ⓟ", "relay_backup", "備援電源箱", "broadcast_outside", 42, 16,
-     ("看備援電源", "Check the backup power", "予備電源を確認する")),
+     ("看備援電源", "Look at the backup power", "予備電源を見る")),
 )
 PORTALS = (
     ("ⅵ", "relay_recording", "ch6_recording_booth", "recording_relay", "hidden", POWERED,
      "先接上層的備援電源。",
      ("進錄音室", "Enter the recording booth", "録音室に入る")),
     ("ⅶ", "recording_relay", "ch6_broadcast_outside", "relay_recording", "door", "", "",
-     ("回廣播站前庭", "Return to the relay yard", "中継所前庭に戻る")),
+     ("回廣播站前庭", "Go back to the broadcast station yard", "放送局の前庭に戻る")),
 )
 LOCK_TEXT = PORTALS[0][6]
-LOCK_COPY = ("Connect the backup power upstairs first.",
-             "先に上層の予備電源をつなぐ。")
+LOCK_COPY = ("Connect the backup power on the upper level first.",
+             "先に、上の段の予備電源をつなぐ。")
 THEME = ("facility_floor", ["facility_wall"], "maintenance_wall", 0.0, "sky_storm_steel",
          ["recording_booth", "broadcast_outside"])
 

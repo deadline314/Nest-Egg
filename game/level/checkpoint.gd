@@ -16,13 +16,13 @@ const PROMPT_FIRST := "{interact} 撥號備份"
 const PROMPT_AGAIN := "{interact} 再撥一次（補滿彈藥）"
 const SLOGAN := "再來一次，沒關係。"
 const COPY := {
-	"first": [PROMPT_FIRST, "{interact} 電話をかけて復帰地点を記録", "{interact} Dial to set checkpoint"],
-	"again": [PROMPT_AGAIN, "{interact} かけ直して弾薬を補充", "{interact} Redial to refill ammo"],
-	"voice": [SLOGAN, "もう一度でいい。大丈夫。", "Try again, it's fine."],
-	"set": ["已備份", "復帰地点を記録しました。", "Checkpoint set."],
-	"refilled": ["已備份，彈藥補滿", "復帰地点を記録し、弾薬を補充しました。", "Checkpoint set. Ammo refilled."],
+	"first": [PROMPT_FIRST, "{interact} 電話をかけてバックアップする", "{interact} Dial to back up"],
+	"again": [PROMPT_AGAIN, "{interact} もう一度かける(弾薬を補充)", "{interact} Dial again (refills ammo)"],
+	"voice": [SLOGAN, "もう一回。大丈夫だよ。", "One more time. It's okay."],
+	"set": ["已備份", "バックアップしました", "Backed up"],
+	"refilled": ["已備份，彈藥補滿", "バックアップして、弾薬を補充しました", "Backed up and ammo refilled"],
 	# 第一次死亡（診間）後，醒來的那座亭子說的話（故事線的文字，NE-494 起由亭子自己說）。
-	"registered": ["這座電話亭登記好了，死了會在這裡醒來。", "この電話ボックスは登録済みだ。これからは死んだら、ここで目を覚ます。", "This booth is now registered. If you die from here on, you'll wake up here."],
+	"registered": ["這座電話亭登記好了，死了會在這裡醒來。", "この電話ボックスは登録された。死んだら、ここで目を覚ます。", "This phone booth is registered. If you die, you'll wake up here."],
 }
 ## 通話過程中各個時間點（占動作進度 0~1 的比例）：拿起話筒、撥一次轉盤、話筒裡的錄音、掛上、備份完成。
 const T_PICKUP := 0.26

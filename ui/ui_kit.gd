@@ -212,7 +212,7 @@ static func _refit_text(node: Node) -> void:
 
 
 static func cinematic_skip_hint(language: String, action: StringName = &"ui_cancel", exits := false) -> String:
-	var copy := {"zh": "離開", "ja": "終了", "en": "Leave"} if exits else {"zh": "跳過", "ja": "スキップ", "en": "Skip"}
+	var copy := {"zh": "離開", "ja": "やめる", "en": "Leave"} if exits else {"zh": "跳過", "ja": "スキップ", "en": "Skip"}
 	return InputBindings.format("{%s} %s" % [action, copy.get(language, copy["zh"])])
 
 

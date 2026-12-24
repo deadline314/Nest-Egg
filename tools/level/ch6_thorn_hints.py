@@ -10,15 +10,15 @@ CONSOLE_COL = 26
 
 OBJECTS = (
     ("⚐", RIGGER, "天線師傅", "broadcast_outside", 17, 19,
-     ("和天線師傅說話", "Talk to the antenna rigger", "アンテナ技師と話す")),
+     ("和天線師傅說話", "Talk to the antenna rigger", "アンテナの作業員と話す")),
     ("⚑", BOOTS, "門邊的掛鉤", "broadcast_outside", 9, 19,
-     ("看門邊的掛鉤", "Look at the hooks by the door", "ドア横のフックを見る")),
+     ("看門邊的掛鉤", "Look at the hooks by the door", "扉の横のフックを見る")),
     ("⚒", BOOK, "點歌簿", "recording_booth", 15, 19,
      ("翻點歌簿", "Look through the request book", "リクエスト帳を見る")),
     ("⚓", CONSOLE, "播放台", "recording_booth", CONSOLE_COL, 19,
-     ("看看播放台", "Look at the playback desk", "放送卓を見る")),
+     ("看看播放台", "Look at the console", "放送卓を見る")),
     ("♜", CONSOLE_PLACE, "播放台", "recording_booth", CONSOLE_COL + 1, 19,
-     ("把點歌單夾上去", "Add the request slip", "リクエスト票を挟む")),
+     ("把點歌單夾上去", "Clip on the request slip", "リクエスト票を挟む")),
 )
 STATES = {
     RIGGER: dict(speaker="yard_rigger", rig="night_worker", kind=0, facing=-1, loop="yawn", spawn_unless_flag=ROOF_DONE),

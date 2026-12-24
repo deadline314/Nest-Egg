@@ -6,7 +6,7 @@
 script = ExtResource("1_script")
 id = &"ch1_vault_cache"
 hint = "找個東西墊腳。"
-localized_hints = Dictionary[String, String]({"en": "Find something to stand on.", "ja": "足場になる物を探そう。"})
+localized_hints = Dictionary[String, String]({"en": "Find something to stand on.", "ja": "足場になる物を探す。"})
 cue_group = &"suspended_loads"
 recovery = 2
 recovery_note = "落地的貨箱是固定掩體：打不壞、推不動，檢查點與存檔都記得它已經掉下來，所以拿來墊腳的東西不會不見。"

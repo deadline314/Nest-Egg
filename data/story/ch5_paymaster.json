@@ -1429,8 +1429,8 @@
      "do": "say",
      "speaker": "label",
      "text": "榕伯　手錶續當一個月",
-     "ja": "榕じい　腕時計　質入れを一か月延長",
-     "en": "Old Banyan: watch, pawn extended one month"
+     "ja": "榕じい　腕時計　もうひと月預かり",
+     "en": "Old Banyan: watch, one more month"
     }
    ],
    "overlay": true,
@@ -1455,7 +1455,7 @@
      "do": "say",
      "speaker": "label",
      "text": "榕伯　手錶　退回",
-     "ja": "榕じい　腕時計　返却",
+     "ja": "榕じい　腕時計　返した",
      "en": "Old Banyan: watch, returned"
     }
    ],
@@ -1481,8 +1481,8 @@
      "do": "say",
      "speaker": "label",
      "text": "相機一台　照保證單收",
-     "ja": "カメラ一台　保証書どおりに預かり",
-     "en": "One camera: taken in, matches the warranty"
+     "ja": "カメラ一台　保証書のとおり預かり",
+     "en": "One camera: taken per warranty"
     }
    ],
    "overlay": true,
@@ -1507,8 +1507,8 @@
      "do": "say",
      "speaker": "label",
      "text": "相機一台　號碼磨過，退回",
-     "ja": "カメラ一台　番号に削った跡、返却",
-     "en": "One camera: serial number filed off, returned"
+     "ja": "カメラ一台　番号に削った跡、返した",
+     "en": "One camera: number filed off, returned"
     }
    ],
    "overlay": true,
@@ -1533,8 +1533,8 @@
      "do": "say",
      "speaker": "label",
      "text": "金戒指一枚　利息當",
-     "ja": "金の指輪一つ　利息が質入れ",
-     "en": "One gold ring: pawned by Interest"
+     "ja": "金の指輪一つ　利息から預かり",
+     "en": "One gold ring: from Interest"
     }
    ],
    "overlay": true,
@@ -1559,7 +1559,7 @@
      "do": "say",
      "speaker": "label",
      "text": "金戒指一枚　退回",
-     "ja": "金の指輪一つ　返却",
+     "ja": "金の指輪一つ　返した",
      "en": "One gold ring: returned"
     }
    ],
@@ -1592,8 +1592,8 @@
        "do": "say",
        "speaker": "label",
        "text": "榕伯　手錶續當一個月",
-       "ja": "榕じい　腕時計　質入れを一か月延長",
-       "en": "Old Banyan: watch, pawn extended one month"
+       "ja": "榕じい　腕時計　もうひと月預かり",
+       "en": "Old Banyan: watch, one more month"
       }
      ]
     },
@@ -1608,7 +1608,7 @@
        "do": "say",
        "speaker": "label",
        "text": "榕伯　手錶　退回",
-       "ja": "榕じい　腕時計　返却",
+       "ja": "榕じい　腕時計　返した",
        "en": "Old Banyan: watch, returned"
       }
      ]
@@ -1624,8 +1624,8 @@
        "do": "say",
        "speaker": "label",
        "text": "相機一台　照保證單收",
-       "ja": "カメラ一台　保証書どおりに預かり",
-       "en": "One camera: taken in, matches the warranty"
+       "ja": "カメラ一台　保証書のとおり預かり",
+       "en": "One camera: taken per warranty"
       }
      ]
     },
@@ -1640,8 +1640,8 @@
        "do": "say",
        "speaker": "label",
        "text": "相機一台　號碼磨過，退回",
-       "ja": "カメラ一台　番号に削った跡、返却",
-       "en": "One camera: serial number filed off, returned"
+       "ja": "カメラ一台　番号に削った跡、返した",
+       "en": "One camera: number filed off, returned"
       }
      ]
     },
@@ -1656,8 +1656,8 @@
        "do": "say",
        "speaker": "label",
        "text": "金戒指一枚　利息當",
-       "ja": "金の指輪一つ　利息が質入れ",
-       "en": "One gold ring: pawned by Interest"
+       "ja": "金の指輪一つ　利息から預かり",
+       "en": "One gold ring: from Interest"
       }
      ]
     },
@@ -1672,7 +1672,7 @@
        "do": "say",
        "speaker": "label",
        "text": "金戒指一枚　退回",
-       "ja": "金の指輪一つ　返却",
+       "ja": "金の指輪一つ　返した",
        "en": "One gold ring: returned"
       }
      ]
