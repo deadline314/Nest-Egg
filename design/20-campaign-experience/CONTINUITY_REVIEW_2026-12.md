@@ -56,3 +56,5 @@
 - **帳本只對到第三章**：`data/release/campaign.json` 只收錄到第三章，第四到六章的收入沒有對帳。
 - **只寫不讀的旗標 32 個**：都不影響往下走。大多是任務完成記號，或同一支程式自己讀的線索。真正算「玩家做了、後面沒有人提」的有四個，要不要回應由故事線決定：小葦的黃傘認出來了 (`xiaowei_yellow_umbrella_recognized`)、鷺的第 214 次 (`egret_restoration_count`)、第三章送飯時碗怎麼分 (`ch3_meal_bowls`)、贖回附頁的狀態 (`ch5_memory_redemption_status`)。
 - **按鍵提示**：玩家看得到的字裡沒有寫死的按鍵，都用動作代號，鍵盤與手把會各自換成目前的按鍵。任務目錄與地圖沒有手把直達鍵，從暫停選單進得去。
+- **`quest_map_audit` 對第五、六章會誤報**：兩章的區域互相穿插，工具一次只看一章，又只從 `next_level` 找入口。這兩章請改看 `campaign_walk --quests`；第三章報的兩項是 W-03。
+- **沒跑到的探針**：需要先用真實頭目戰存檔接力的 (`ch4_archive`、`ch4_ledger`、`ch4_homecoming`、`ch5_voice_lock`、`ch5_ledger_call`、`ch5_gray_wage`、`ch6_lamp_bed`、`ch6_rain_route` 等) 沒有逐支接起來跑；這些地方的旗標與路線由走查涵蓋，畫面與動作沒有。
