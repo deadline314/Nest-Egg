@@ -1,0 +1,503 @@
+class_name AreaFilm
+extends Node2D
+## 第一次走進一個區域時演的東西（NE-638），一份存檔只演一次。內容寫在 data/area_films/<關卡 id>.json，寫錯時記錄是哪一筆，然後照平常進場。
+## kind：
+##   film    大區的進場短片：玩家停手看，可以跳過；用的是真的關卡，演完鏡頭回到玩家身後，直接交還操作
+##   glance  小區：不鎖操作，鏡頭拉遠看一眼全貌再推回來；不用寫別的
+## film 的欄位（x、y 是格子，可以有小數；秒數由小到大）：
+##   length   整段幾秒
+##   camera   [[秒, x, y, 倍率], …] 1＝平常的遠近；寫 [秒, "rin"] 就是平常玩的時候鏡頭會停的地方，頭尾一定是它
+##   props    [{id, cell, pivot, shadow, rim, path: [[秒, 右, 下, 度], …]}, …] 借用關卡裡這一格的擺設來演。位移是像素，最後一筆一定回到 0：
+##            演完它就在關卡擺它的地方，跳過、讀檔、再訪都一樣。pivot 是吊點在第幾列，角度繞著那一點轉；shadow＝底下拖一片影子，
+##            rim＝邊和稜線留一道冷光、吊著它的天車帶一盞工作燈，盪到暗處也認得出來
+##   slings   {from, to, until}：吊鉤（props 第幾個）和貨（props 第幾個）之間的兩條吊鏈，到第幾秒斷
+##   actors   [{enemy, at, part}, …] 敵人露一下臉：第幾秒開始，part 照 enemy_entrance.gd 的 cameo
+##   sounds   [[秒, 音效, 音量], …]　shakes [[秒, 像素, 秒數], …]　dust [[秒, x, y, 顆數, 散開幾像素], …]　sparks [[秒, x, y, 顆數], …]
+##   still    {from, until, at: [x, y, 倍率]}：「減少動態」時不走鏡頭，只在這一點淡入看這幾秒
+
+signal ended
+
+const DIR := "res://data/area_films"
+const SEEN := "seen_area_%s"
+const TRACKS := {"sounds": 3, "shakes": 3, "dust": 5, "sparks": 4}
+const LENGTH_MAX := 20.0
+const FADE := 0.35
+## 小區：拉出去、停著看、推回來各幾秒。
+const GLANCE := [0.9, 1.5, 1.2]
+## 演完之後，路上的人再停手這麼久。
+const SAFE_TAIL := 0.8
+const TILE := 16.0
+const SHADOW := Color(0.5, 0.52, 0.6)
+## 燈在右上方：影子落到地上時往左偏多少（每往下一像素偏幾像素），貨還沒到頭頂影子就先蓋過去。
+const SHADOW_LEAN := 0.62
+## 正在演的擺設畫在牆上掛的東西與貨架前面、所有會動的東西後面；演完回到自己的圖層。
+const RIM := preload("res://game/level/environment/cold_rim.gdshader")
+const WORK_LIGHT := Color(0.56, 0.74, 0.92)
+const WORK_LIGHT_RADIUS := 170.0
+const WORK_LIGHT_ENERGY := 0.45
+## 冷光在它落定之後幾秒內退掉。
+const RIM_FADE := 1.2
+const MOVING_Z := WorldLayers.ENTITY_BEHIND - 1
+
+## 測其他東西的測試不演（tests/smoke_test.gd 關掉）。
+static var enabled := true
+
+var spec: Dictionary
+var time := 0.0
+var _level: Level
+var _movers: Array[Dictionary] = []
+var _cast: Array[EnemyEntrance] = []
+var _done := {}
+var _still := false
+var _until := 0.0
+var _hud_shown := true
+var _hint: CanvasLayer
+var _cover: ColorRect
+var _over := false
+var _view := Rect2()
+var _slings := Node2D.new()
+var _shade := Node2D.new()
+
+
+## 這一區有東西要演、這份存檔還沒演過，就掛上去開始。
+static func attach(level: Level, again := false) -> AreaFilm:
+	var id := level.data.id
+	var file := "%s/%s.json" % [DIR, id]
+	if not enabled or not FileAccess.file_exists(file) or (not again and seen(id)):
+		return null
+	var loaded := read(file)
+	if loaded.is_empty():
+		return null
+	GameState.set_flag(StringName(SEEN % id))
+	if loaded["kind"] == "glance" and (Settings.get_reduce_ui_motion() or level.camera == null):
+		return null
+	var film := AreaFilm.new()
+	film.name = "AreaFilm"
+	film.spec = loaded
+	film._level = level
+	level.add_child(film)
+	return film
+
+
+## 這一區接下來會演進場短片。
+static func awaits(id: StringName) -> bool:
+	var file := "%s/%s.json" % [DIR, id]
+	return enabled and FileAccess.file_exists(file) and not seen(id) and read(file).get("kind") == "film"
+
+
+## 每一區「演過了」的旗標；劇本載入時一起登記（理由同 EnemyEntrance.flag_defaults）。
+static func flag_defaults() -> Dictionary:
+	var flags := {}
+	for file in DirAccess.get_files_at(DIR):
+		flags[SEEN % file.get_basename()] = false
+	return flags
+
+
+static func seen(id: StringName) -> bool:
+	return GameState.has_flag(StringName(SEEN % id))
+
+
+static func read(file: String) -> Dictionary:
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(file))
+	var problem := problem_in(parsed)
+	if problem != "":
+		push_error("[AreaFilm] %s：%s，這一區照平常進場" % [file, problem])
+		return {}
+	return parsed
+
+
+## 回傳第一個寫錯的地方；沒有就是空字串。
+static func problem_in(raw: Variant) -> String:
+	if not raw is Dictionary:
+		return "不是物件"
+	if raw.get("kind") == "glance":
+		return ""
+	if raw.get("kind") != "film":
+		return "kind 要是 film 或 glance"
+	var length: Variant = raw.get("length")
+	if not length is float or length <= 0.0 or length > LENGTH_MAX:
+		return "length 要大於 0，最多 %d 秒" % LENGTH_MAX
+	for track: String in TRACKS:
+		var wrong := _rows_problem(raw.get(track, []), TRACKS[track], length)
+		if wrong != "":
+			return "%s %s" % [track, wrong]
+	var camera: Variant = raw.get("camera")
+	if not camera is Array or (camera as Array).size() < 3:
+		return "camera 至少要三筆"
+	var last := 0.0
+	for i in (camera as Array).size():
+		var row: Variant = camera[i]
+		var home: bool = row is Array and (row as Array).size() == 2 and row[1] is String and row[1] == "rin"
+		if not row is Array or not home and not _numbers(row, 4) or not row[0] is float or row[0] < last or row[0] > length:
+			return "camera 第 %d 筆要依序寫秒數與位置與倍率（或 rin），而且時間不能往回走" % (i + 1)
+		if home != (i == 0 or i == (camera as Array).size() - 1):
+			return "camera 只有第一筆和最後一筆是 \"rin\""
+		last = row[0]
+	var props: Variant = raw.get("props", [])
+	if not props is Array:
+		return "props 要是清單"
+	for i in (props as Array).size():
+		var row: Variant = props[i]
+		if not row is Dictionary or not row.get("id") is String or not row.get("cell") is Array or not _numbers(row["cell"], 2) or not row.get("pivot", 0.0) is float:
+			return "props 第 %d 個要有 id 與 cell" % (i + 1)
+		var wrong := _rows_problem(row.get("path"), 4, length)
+		if wrong != "":
+			return "props 第 %d 個的 path %s" % [i + 1, wrong]
+		if (row["path"] as Array).is_empty() or row["path"][-1].slice(1) != [0.0, 0.0, 0.0]:
+			return "props 第 %d 個的 path 最後一筆要回到 0, 0, 0" % (i + 1)
+	var slings: Variant = raw.get("slings")
+	if slings != null and (not slings is Dictionary or not _index(slings.get("from"), props) or not _index(slings.get("to"), props) or not slings.get("until") is float):
+		return "slings 要有 from、to（props 第幾個）與 until"
+	var actors: Variant = raw.get("actors", [])
+	if not actors is Array:
+		return "actors 要是清單"
+	for i in (actors as Array).size():
+		var row: Variant = actors[i]
+		if not row is Dictionary or not row.get("enemy") is String or not row.get("at") is float:
+			return "actors 第 %d 個要有 enemy 與 at" % (i + 1)
+		var wrong := EnemyEntrance.problem_in(row.get("part"))
+		if wrong != "" or row["part"]["kind"] != "cameo" or row["at"] + row["part"]["length"] > length:
+			return "actors 第 %d 個的 part：%s" % [i + 1, wrong if wrong != "" else "kind 要是 cameo，而且要在短片結束前演完"]
+	var still: Variant = raw.get("still")
+	if not still is Dictionary or not still.get("from") is float or not still.get("until") is float or still["from"] >= still["until"] or still["until"] > length or not still.get("at") is Array or not _numbers(still["at"], 3):
+		return "still 要有 from、until 與 at"
+	return ""
+
+
+static func _index(value: Variant, list: Array) -> bool:
+	return value is float and value >= 0.0 and int(value) < list.size()
+
+
+static func _numbers(row: Array, count: int) -> bool:
+	return row.size() == count and row.all(func(value: Variant) -> bool: return value is float)
+
+
+static func _rows_problem(rows: Variant, count: int, length: float) -> String:
+	if not rows is Array:
+		return "要是清單"
+	var last := 0.0
+	for i in (rows as Array).size():
+		var row: Variant = rows[i]
+		if not row is Array or (row as Array).size() != count or not row[0] is float or row[0] < last or row[0] > length:
+			return "第 %d 筆要有 %d 項，秒數由小到大而且不超過 length" % [i + 1, count]
+		last = row[0]
+	return ""
+
+
+## 曲線在 at 這一刻的值：經過每一筆、不會衝過頭（單調三次曲線）；頭尾不減速，所以最後一筆是撞上去的。
+static func sample(rows: Array, column: int, at: float) -> float:
+	var next := 0
+	while next < rows.size() and float(rows[next][0]) <= at:
+		next += 1
+	if next == 0:
+		return rows[0][column]
+	if next == rows.size():
+		return rows[-1][column]
+	var from: float = rows[next - 1][column]
+	var to: float = rows[next][column]
+	var span := float(rows[next][0]) - float(rows[next - 1][0])
+	var t := (at - float(rows[next - 1][0])) / span
+	var out := _slope(rows, column, next - 1) * span
+	var into := _slope(rows, column, next) * span
+	var t2 := t * t
+	var t3 := t2 * t
+	return from * (2.0 * t3 - 3.0 * t2 + 1.0) + out * (t3 - 2.0 * t2 + t) + to * (3.0 * t2 - 2.0 * t3) + into * (t3 - t2)
+
+
+static func _slope(rows: Array, column: int, i: int) -> float:
+	var before := _rate(rows, column, i - 1) if i > 0 else _rate(rows, column, 0)
+	var after := _rate(rows, column, i) if i < rows.size() - 1 else before
+	return 2.0 * before * after / (before + after) if before * after > 0.0 else 0.0
+
+
+static func _rate(rows: Array, column: int, i: int) -> float:
+	return (float(rows[i + 1][column]) - float(rows[i][column])) / maxf(0.001, float(rows[i + 1][0]) - float(rows[i][0]))
+
+
+func _ready() -> void:
+	process_physics_priority = -20  # 先算好擺設與鏡頭的位置，鏡頭同一格就用
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
+	EventBus.cinematic_started.connect(finish)
+	tree_exiting.connect(_put_back)
+	if spec["kind"] == "glance":
+		_view = _level._layout.open_rect()
+		_level.player.health.damaged.connect(func(_info: DamageInfo) -> void: finish())
+		return
+	_still = Settings.get_reduce_ui_motion()
+	time = float(spec["still"]["from"]) if _still else 0.0
+	_until = float(spec["still"]["until"]) if _still else float(spec["length"])
+	Lamp.flicker_hold = 1.0  # 壞燈剛好暗掉時會看不到貨櫃經過的路
+	_claim_props()
+	for track: String in TRACKS:
+		_done[track] = 0
+		while _done[track] < (spec.get(track, []) as Array).size() and float(spec[track][_done[track]][0]) < time:
+			_done[track] += 1
+	_slings.z_index = MOVING_Z
+	_slings.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
+	_slings.draw.connect(_draw_slings)
+	add_child(_slings)
+	var multiply := CanvasItemMaterial.new()
+	multiply.blend_mode = CanvasItemMaterial.BLEND_MODE_MUL
+	multiply.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	_shade.material = multiply
+	_shade.z_index = WorldLayers.KEY_LIGHT_FRONT
+	_shade.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
+	_shade.draw.connect(_draw_shade)
+	add_child(_shade)
+	_hud_shown = _level.hud.visible
+	_level.hud.visible = false
+	_level.player.set_watching(true, _movers[0]["node"] if not _movers.is_empty() else null)
+	_level.camera.acquire_presentation_focus(self, _level.camera.rest_point())
+	_show_hint()
+	if _still:
+		_cover.color.a = 1.0
+	_step(0.0)
+	reset_physics_interpolation()
+
+
+func _input(event: InputEvent) -> void:
+	if spec["kind"] == "film" and not _over and event.is_action_pressed(&"ui_cancel"):
+		get_viewport().set_input_as_handled()
+		finish()
+
+
+func _physics_process(delta: float) -> void:
+	if _over:
+		return
+	if spec["kind"] == "glance":
+		_glance(delta)
+	elif _still:
+		_step(delta)
+		_cover.color.a = maxf(1.0 - (time - float(spec["still"]["from"])) / FADE, 1.0 - (_until - time) / FADE)
+		if time >= _until:
+			finish()
+	elif Transition.is_active():
+		pass  # 進場的轉場還蓋著：等看得到再開始
+	else:
+		_step(delta)
+		if time >= _until:
+			_close(false)
+
+
+## 看一眼全貌：人照常走，鏡頭只是退後。
+func _glance(delta: float) -> void:
+	time += delta
+	var leave: float = GLANCE[0] + GLANCE[1]
+	var amount := smoothstep(0.0, GLANCE[0], time) * (1.0 - smoothstep(leave, leave + GLANCE[2], time))
+	_level.camera.glance_at(_view, amount)
+	if time >= leave + GLANCE[2]:
+		_close(false)
+
+
+func _step(delta: float) -> void:
+	time += delta
+	for mover in _movers:
+		_place(mover)
+	_cue()
+	_quiet(delta)
+	var at := _camera_at(time)
+	if _still:
+		at = Vector3(spec["still"]["at"][0] * TILE, spec["still"]["at"][1] * TILE, spec["still"]["at"][2])
+	_level.camera.drive_presentation(self, Vector2(at.x, at.y), at.z)
+	_shade.queue_redraw()
+	_slings.queue_redraw()
+
+
+## 這一刻鏡頭看哪裡（x、y 世界座標，z 倍率）。頭尾兩筆接玩家身後，玩家站在哪裡都接得上。
+func _camera_at(at: float) -> Vector3:
+	var rows: Array = []
+	var home := _level.camera.rest_point() / TILE
+	for row: Array in spec["camera"]:
+		rows.append([row[0], home.x, home.y, 1.0] if row.size() == 2 else row)
+	return Vector3(sample(rows, 1, at) * TILE, sample(rows, 2, at) * TILE, sample(rows, 3, at))
+
+
+func _claim_props() -> void:
+	for row: Dictionary in spec.get("props", []):
+		var cell := Vector2((float(row["cell"][0]) + 0.5) * TILE, (float(row["cell"][1]) + 0.5) * TILE)
+		var found: PropNode = null
+		for node in get_tree().get_nodes_in_group(PropNode.GROUP):
+			var prop := node as PropNode
+			if prop != null and prop.data.id == StringName(row["id"]) and Rect2(prop.home, prop.data.size).has_point(cell):
+				found = prop
+		if found == null:
+			push_error("[AreaFilm] %s 的 (%s) 沒有擺 %s，短片裡少這一件" % [_level.data.id, row["cell"], row["id"]])
+			found = PropNode.new()
+			found.data = PropData.new()
+			found.home = cell
+			add_child(found)
+		_movers.append({"node": found, "row": row, "z": found.z_index, "interpolation": found.physics_interpolation_mode, "lit": _light_up(found) if row.get("rim", false) else []})
+		found.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
+
+
+## 冷光邊與工作燈；掛在擺設底下跟著它動，演完一起拿掉。
+func _light_up(prop: PropNode) -> Array:
+	var rim := Sprite2D.new()
+	rim.texture = RigLibrary.optional_texture(prop.data.texture)
+	if rim.texture == null:
+		return []
+	rim.centered = false
+	rim.flip_h = prop.flip
+	rim.scale = prop.data.size / rim.texture.get_size()
+	rim.material = ShaderMaterial.new()
+	rim.material.shader = RIM
+	rim.material.set_shader_parameter(&"pixels", prop.data.size)
+	prop.add_child(rim)
+	var light := LightKit.create_point_light(WORK_LIGHT, WORK_LIGHT_RADIUS, WORK_LIGHT_ENERGY)
+	light.position = Vector2(prop.data.size.x * 0.5, prop.data.size.y + 10.0)
+	prop.add_child(light)
+	return [rim, light]
+
+
+func _place(mover: Dictionary) -> void:
+	var node: PropNode = mover["node"]
+	if not is_instance_valid(node):
+		return
+	var path: Array = mover["row"]["path"]
+	node.z_index = MOVING_Z if time < float(path[-1][0]) else int(mover["z"])
+	if not mover["lit"].is_empty():
+		var left := clampf(1.0 - (time - float(path[-1][0])) / RIM_FADE, 0.0, 1.0)
+		mover["lit"][0].material.set_shader_parameter(&"strength", left)
+		mover["lit"][1].energy = WORK_LIGHT_ENERGY * left
+	var shift := Vector2(sample(path, 1, time), sample(path, 2, time))
+	var tilt := deg_to_rad(sample(path, 3, time))
+	var pivot := Vector2(node.home.x + node.data.size.x * 0.5 + shift.x, float(mover["row"].get("pivot", 0.0)) * TILE)
+	node.rotation = tilt
+	node.global_position = pivot + (node.home + shift - pivot).rotated(tilt)
+
+
+func _cue() -> void:
+	for track: String in TRACKS:
+		var rows: Array = spec.get(track, [])
+		while _done[track] < rows.size() and time >= float(rows[_done[track]][0]):
+			var row: Array = rows[_done[track]]
+			_done[track] += 1
+			match track:
+				"sounds": Sfx.play(StringName(str(row[1])), row[2])
+				"shakes": Feel.shake(row[1], row[2])
+				"dust": Fx.dust(Vector2(row[1], row[2]) * TILE, int(row[3]), row[4])
+				"sparks": Fx.sparks(Vector2(row[1], row[2]) * TILE, Palette.WARNING, int(row[3]), 170.0, 0.45, Vector2.DOWN, 1.4)
+	for actor: Dictionary in spec.get("actors", []):
+		if time < float(actor["at"]) or _done.has(actor):
+			continue
+		_done[actor] = true
+		for node in get_tree().get_nodes_in_group(&"enemies"):
+			var enemy := node as Enemy
+			if enemy != null and enemy.data.id == StringName(actor["enemy"]) and not enemy.is_dying() and (enemy.entrance == null or not enemy.entrance.playing):
+				_cast.append(EnemyEntrance.cameo(enemy, actor["part"]))
+				break
+
+
+## 玩家站著看的時候誰都不能打她。
+func _quiet(delta: float) -> void:
+	_level.player.health.grant_invulnerability(delta * 2.0 + SAFE_TAIL, false)
+	for node in get_tree().get_nodes_in_group(&"enemies"):
+		var enemy := node as Enemy
+		if enemy != null and not enemy.is_dying() and enemy.is_engaged():
+			enemy.hush_for(SAFE_TAIL)
+
+
+## 跳過、劇情開始：東西直接到位。
+func finish() -> void:
+	if not _over:
+		_close(spec["kind"] == "film" and _level.camera.global_position.distance_to(_level.camera.rest_point()) > TILE)
+
+
+func _close(cut: bool) -> void:
+	_put_back()
+	if cut:
+		# 鏡頭還在別的地方：在暗的那一瞬間換回來，不要整個倉庫倒帶。
+		_level.camera.snap_to_target()
+		_cover.color.a = 1.0
+		var fade := create_tween()
+		fade.tween_property(_cover, ^"color:a", 0.0, FADE)
+		fade.tween_callback(queue_free)
+	else:
+		queue_free()
+	ended.emit()
+
+
+func _put_back() -> void:
+	if _over:
+		return
+	_over = true
+	if spec["kind"] == "film":
+		Lamp.flicker_hold = -1.0
+	for part in _cast:
+		if is_instance_valid(part):
+			part.cut()
+	for mover in _movers:
+		var node: PropNode = mover["node"]
+		if is_instance_valid(node):
+			node.rotation = 0.0
+			node.global_position = node.home
+			node.z_index = mover["z"]
+			node.physics_interpolation_mode = mover["interpolation"]
+			for extra: Node in mover["lit"]:
+				extra.queue_free()
+	_shade.queue_redraw()
+	_slings.queue_redraw()
+	if _hint != null:
+		_hint.get_child(1).visible = false
+	if not is_instance_valid(_level) or not is_instance_valid(_level.camera):
+		return
+	_level.camera.glance_at(Rect2(), 0.0)
+	if spec["kind"] == "film":
+		_level.camera.release_presentation_focus(self)
+		_level.hud.visible = _hud_shown
+		if is_instance_valid(_level.player):
+			_level.player.set_watching(false)
+
+
+func _show_hint() -> void:
+	_hint = CanvasLayer.new()
+	_hint.layer = UiLayers.HUD
+	_cover = ColorRect.new()
+	_cover.color = Color(0.0, 0.0, 0.0, 0.0)
+	_cover.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_cover.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_hint.add_child(_cover)
+	_hint.add_child(SkipHint.make())
+	add_child(_hint)
+
+
+## 貨底下拖著的影子：從貨的底邊一路蓋到地上，邊緣是軟的；人從底下過也暗下來。
+func _draw_shade() -> void:
+	if _over:
+		return
+	for mover in _movers:
+		if not mover["row"].get("shadow", false):
+			continue
+		var node: PropNode = mover["node"]
+		var size := node.data.size
+		var left := node.to_global(Vector2(0.0, size.y))
+		var right := node.to_global(size)
+		var ground := node.home.y + size.y
+		if ground - left.y < 2.0:
+			continue
+		var lean := Vector2(-SHADOW_LEAN, 1.0)
+		var last := left
+		for step: Array in [[0.0, 1.0], [0.16, 0.0], [0.84, 0.0], [1.0, 1.0]]:
+			var top := left.lerp(right, step[0])
+			if step[0] > 0.0:
+				var before := Color.WHITE if step[0] == 0.16 else SHADOW
+				var after := Color.WHITE.lerp(SHADOW, 1.0 - step[1])
+				_shade.draw_polygon([last, top, top + lean * (ground - top.y), last + lean * (ground - last.y)], [before, after, after, before])
+			last = top
+
+
+## 吊鏈：從鉤子到貨的兩個上角；斷了之後垂在貨上，一秒內滑掉。
+func _draw_slings() -> void:
+	var spec_slings: Variant = spec.get("slings")
+	if _over or spec_slings == null:
+		return
+	var hook: PropNode = _movers[int(spec_slings["from"])]["node"]
+	var load_node: PropNode = _movers[int(spec_slings["to"])]["node"]
+	var loose := time - float(spec_slings["until"])
+	if loose > 0.5:
+		return
+	var top := hook.to_global(Vector2(hook.data.size.x * 0.5, hook.data.size.y - 6.0))
+	for side: float in [0.06, 0.94]:
+		var corner := load_node.to_global(Vector2(load_node.data.size.x * side, 2.0))
+		var end := top if loose <= 0.0 else corner.lerp(top, maxf(0.0, 1.0 - loose * 3.0)) + Vector2(0.0, 200.0 * loose * loose)
+		GearArt.draw_chain(_slings, end, corner, 0.0 if loose <= 0.0 else 8.0)

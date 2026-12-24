@@ -184,6 +184,7 @@
 | `dock_warehouse__searchlight_post` | 巡邏探照燈 | 保全機甲的巡邏燈：冷白強光、會明滅。 | 2.4 m | 完成 |
 | `dock_warehouse__open_container` | 開著門的貨櫃 | 一只貨櫃，大門開著，裡面堆著木箱；水位謎的終點。 | 2.7 m | 完成 |
 | `dock_warehouse__hoist_chain` | 吊鏈與吊鉤 | 從天車垂下的粗鏈，末端的大鉤輕輕擺動。 | 3.2 m | 完成 |
+| `dock_warehouse__crane_rail` | 天車的軌道 | 天花板下的軌道梁，從進貨口走到卸貨櫃的地方；先由現有的吊臂桁架裁一段接成。 | 0.47 m | 暫用 |
 | `dock_warehouse__wrapped_pallets` | 纏膜棧板 | 疊在一起的棧板，貨物裹著半透明膠膜，膠膜被雨水泡皺。 | 1.4 m | 完成 |
 | `dock_warehouse__watchdog_dock` | 看門狗的充電座 | 保全機甲看門狗的停機座：粗纜線、紅燈；它現在不在座上。 | 2.0 m | 完成 |
 | `dock_warehouse__rotating_beacon` | 旋轉警示燈 | 桿上的橙紅旋轉警示燈，警戒時閃著。 | 1.1 m | 完成 |

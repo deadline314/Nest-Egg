@@ -2,6 +2,7 @@ class_name EnemyEntrance
 extends Node
 ## 登場演出（NE-577）：掛在敵人身上，播完就移除。內容寫在 data/entrances/<敵人 id>.json，寫錯時記錄是哪一筆並照原本的方式開打。
 ##   kind      foe＝一般敵人：玩家照常操作，鏡頭偏過去，一份存檔只看一次；boss＝頭目：玩家停手看，可以跳過，之後只播短版
+##             cameo＝進場短片裡露一下臉（NE-638，由 AreaFilm 叫）：不動鏡頭、不算看過，演完回到原本的樣子
 ##   length    整段幾秒；short 是頭目短版從第幾秒開始播（到 length 為止）
 ##   grace     結束後還站著不出手幾秒
 ##   height    會飛的停在巡邏點上方幾像素開打
@@ -56,6 +57,8 @@ var _pose_at := 0.0
 var _grace_left := 0.0
 var _hint: CanvasLayer
 var _board: Node2D
+## cameo：演完還給牠自己的登場。
+var _after: EnemyEntrance
 
 
 ## 這種敵人有登場、這份存檔還沒看過（頭目每次都有，看過之後播短版）就掛上去。
@@ -72,6 +75,19 @@ static func attach(to: Enemy) -> EnemyEntrance:
 	entrance.spec = loaded
 	to.entrance = entrance
 	to.add_child(entrance)
+	return entrance
+
+
+## 進場短片裡露一下臉：演完或被跳過（cut）就站回原位，原本的登場照留。
+static func cameo(on: Enemy, part: Dictionary) -> EnemyEntrance:
+	var entrance := EnemyEntrance.new()
+	entrance.name = "Cameo"
+	entrance.enemy = on
+	entrance.spec = part
+	entrance._after = on.entrance
+	on.entrance = entrance
+	on.add_child(entrance)
+	entrance._start(0.0)
 	return entrance
 
 
@@ -100,10 +116,10 @@ static func read(file: String) -> Dictionary:
 static func problem_in(raw: Variant) -> String:
 	if not raw is Dictionary:
 		return "不是物件"
-	if raw.get("kind") not in ["foe", "boss"]:
-		return "kind 要是 foe 或 boss"
+	if raw.get("kind") not in ["foe", "boss", "cameo"]:
+		return "kind 要是 foe、boss 或 cameo"
 	var length: Variant = raw.get("length")
-	if not length is float or length <= 0.0 or length > (10.0 if raw["kind"] == "boss" else 3.0):
+	if not length is float or length <= 0.0 or length > (3.0 if raw["kind"] == "foe" else 10.0):
 		return "length 要大於 0，一般敵人最多 3 秒、頭目最多 10 秒"
 	if raw["kind"] == "boss" and (not raw.get("short") is float or raw["short"] < length - 1.0 or raw["short"] >= length):
 		return "short 要落在最後一秒裡"
@@ -203,6 +219,16 @@ func _input(event: InputEvent) -> void:
 
 func _seen_flag() -> StringName:
 	return StringName(SEEN % enemy.data.id)
+
+
+func is_cameo() -> bool:
+	return spec["kind"] == "cameo"
+
+
+## cameo 提早收掉。
+func cut() -> void:
+	if playing:
+		_finish()
 
 
 func pose() -> StringName:
@@ -359,7 +385,7 @@ static func offset_at(path: Array, at: float) -> Vector2:
 
 func _aim_camera() -> void:
 	var camera := _camera()
-	if camera == null:
+	if camera == null or is_cameo():
 		return
 	if spec["kind"] == "foe":
 		camera.lean_toward((enemy.global_position.x - _player_x()) * float(spec.get("camera", 0.0)))
@@ -374,6 +400,11 @@ func _aim_camera() -> void:
 
 
 func _finish() -> void:
+	if is_cameo():
+		enemy.global_position.x = _post.x
+		enemy.velocity.x = 0.0
+		_leave()
+		return
 	_mark()
 	playing = false
 	_pose = &""
@@ -384,6 +415,8 @@ func _finish() -> void:
 
 
 func _mark() -> void:
+	if is_cameo():
+		return
 	GameState.set_flag(_seen_flag())
 
 
@@ -404,7 +437,7 @@ func _release() -> void:
 		_hint.queue_free()
 		_hint = null
 	var camera := _camera()
-	if camera != null:
+	if camera != null and not is_cameo():
 		camera.release_presentation_focus(self)
 		camera.lean_toward(0.0)
 	if spec["kind"] == "boss" and is_instance_valid(enemy) and enemy.is_inside_tree():
@@ -418,7 +451,7 @@ func _leave() -> void:
 	if playing:
 		playing = false
 		_release()
-	enemy.entrance = null
+	enemy.entrance = _after
 	ended.emit()
 	queue_free()
 
@@ -454,11 +487,5 @@ func _side_for(word: String) -> int:
 func _show_hint() -> void:
 	_hint = CanvasLayer.new()
 	_hint.layer = UiLayers.HUD
-	var label := UiKit.label(UiKit.cinematic_skip_hint(Story.language), UiKit.FS_BODY, UiStyle.color(&"muted"), HORIZONTAL_ALIGNMENT_RIGHT)
-	KeyLegend.attach_key(label, &"ui_cancel", true)
-	label.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	label.offset_left = -110
-	label.offset_right = -10
-	label.offset_top = 6
-	_hint.add_child(label)
+	_hint.add_child(SkipHint.make())
 	add_child(_hint)

@@ -108,6 +108,11 @@ var _presentation_point := Vector2.ZERO
 var _presentation_scale := 1.0
 var _view_scale := 1.0
 var _presentation_mode: ProcessMode
+## 進場短片（NE-638）自己算每一格的位置與倍率，不再追趕平滑。
+var _driven := false
+## 第一次進小區時拉遠看全貌（NE-638）：0 平常～1 整區；人照常走。
+var _glance := 0.0
+var _glance_rect := Rect2()
 
 
 ## Keep simulation at its existing physics rate and smooth only the player and
@@ -205,13 +210,15 @@ func snap_to_target() -> void:
 func _physics_process(delta: float) -> void:
 	if _presentation_owner != null:
 		var owner: Object = _presentation_owner.get_ref()
+		if is_instance_valid(owner) and _driven:
+			global_position = _presentation_point
+			_view_scale = _presentation_scale
+			_frame_presentation(delta)
+			return
 		if is_instance_valid(owner):
 			global_position = global_position.lerp(_presentation_point, 1.0 - exp(-6.0 * maxf(0.0, delta)))
 			_view_scale = lerpf(_view_scale, _presentation_scale, 1.0 - exp(-VIEW_SCALE_SPEED * maxf(0.0, delta)))
-			zoom = Vector2.ONE * tuning.zoom * _view_scale
-			_noise_time += delta * 60.0
-			offset = _shake_offset(delta) * tuning.shake_reference_zoom / tuning.zoom
-			force_update_scroll()
+			_frame_presentation(delta)
 			return
 		_release_presentation_focus()
 	if is_instance_valid(target):
@@ -259,7 +266,7 @@ func _physics_process(delta: float) -> void:
 		_update_fall_look(delta)
 		_lean = lerpf(_lean, 0.0 if _in_fight() else _lean_goal, 1.0 - exp(-LEAN_SPEED * delta))
 		_update_ceiling(delta)
-		global_position = _desired_position()
+		global_position = _desired_position().lerp(_center_to_show(_glance_rect), _glance)
 	_kick = _kick.lerp(Vector2.ZERO, minf(1.0, KICK_RECOVERY * delta))
 	_noise_time += delta * 60.0
 	var shake_offset := _shake_offset(delta)
@@ -269,7 +276,14 @@ func _physics_process(delta: float) -> void:
 	rotation = SHAKE_ROTATION_PER_PX * shake_offset.length() * _noise.get_noise_2d(_noise_time, 100.0) * 2.0
 	position_smoothing_speed = tuning.smoothing_speed
 	_view_scale = lerpf(_view_scale, _ceiling_scale if _ceiling != INF else 1.0, 1.0 - exp(-VIEW_SCALE_SPEED * maxf(0.0, delta)))
-	zoom = Vector2.ONE * tuning.zoom * _view_scale * (1.0 + _pulse_amount(delta))
+	zoom = Vector2.ONE * tuning.zoom * lerpf(_view_scale, scale_to_show(_glance_rect), _glance) * (1.0 + _pulse_amount(delta))
+
+
+func _frame_presentation(delta: float) -> void:
+	zoom = Vector2.ONE * tuning.zoom * _view_scale
+	_noise_time += delta * 60.0
+	offset = _shake_offset(delta) * tuning.shake_reference_zoom / tuning.zoom
+	force_update_scroll()
 
 
 ## A temporary presentation owns only camera framing; gameplay, zoom and tuning
@@ -291,6 +305,44 @@ func move_presentation_focus(owner: Object, point: Vector2, view_scale := 1.0) -
 	if _presentation_owner != null and _presentation_owner.get_ref() == owner and point.is_finite():
 		_presentation_point = point
 		_presentation_scale = clampf(view_scale, MIN_VIEW_SCALE, MAX_VIEW_SCALE)
+
+
+## 短片每一格都給位置：鏡頭照走，不自己平滑。
+func drive_presentation(owner: Object, point: Vector2, view_scale: float) -> void:
+	if _presentation_owner == null or _presentation_owner.get_ref() != owner:
+		return
+	move_presentation_focus(owner, point, view_scale)
+	_driven = true
+	position_smoothing_enabled = false
+
+
+## 現在還給玩家的話鏡頭會停在哪裡（關卡邊界內）：短片的頭尾接這一點，交還時不跳。
+func rest_point() -> Vector2:
+	var half := get_viewport_rect().size * 0.5 / tuning.zoom
+	var low := Vector2(limit_left, limit_top) + half
+	var high := Vector2(limit_right, limit_bottom) - half
+	return _desired_position().clamp(low, low.max(high)) if is_instance_valid(target) else global_position
+
+
+## 要看到整塊 rect 得拉到幾倍（1＝平常），不會拉到關卡外面。
+func scale_to_show(rect: Rect2) -> float:
+	if not rect.has_area():
+		return 1.0
+	var view := get_viewport_rect().size / tuning.zoom
+	var world := Vector2(limit_right - limit_left, limit_bottom - limit_top)
+	var fit := minf(view.x / rect.size.x, view.y / rect.size.y)
+	return clampf(maxf(fit, maxf(view.x / world.x, view.y / world.y)), MIN_VIEW_SCALE, 1.0)
+
+
+## 整塊放得下就看正中間；放不下的方向跟著人，不把她擠出畫面。
+func _center_to_show(rect: Rect2) -> Vector2:
+	var spare := (rect.size - get_viewport_rect().size / tuning.zoom / scale_to_show(rect)).max(Vector2.ZERO) * 0.5
+	return target.global_position.clamp(rect.get_center() - spare, rect.get_center() + spare)
+
+
+func glance_at(rect: Rect2, amount: float) -> void:
+	_glance_rect = rect
+	_glance = clampf(amount, 0.0, 1.0)
 
 
 func lean_toward(offset_x: float) -> void:
@@ -315,6 +367,9 @@ func release_presentation_focus(owner: Object) -> void:
 
 func _release_presentation_focus() -> void:
 	_presentation_owner = null
+	if _driven:
+		_driven = false
+		position_smoothing_enabled = true
 	process_mode = _presentation_mode
 
 

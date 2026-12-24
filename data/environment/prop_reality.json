@@ -3186,6 +3186,14 @@
   "use": "看門狗的充電座從這裡接電",
   "made_of": ["power", "metal"]
  },
+ "dock_warehouse__crane_rail": {
+  "m": 0.47,
+  "kind": "still",
+  "why": "天車的軌道，從進貨口走到卸貨櫃的地方",
+  "who": "倉庫的吊車工人",
+  "use": "吊鏈掛在上面走，貨櫃就是從這裡吊進來的",
+  "made_of": ["metal"]
+ },
  "dock_warehouse__crane_beam": {
   "m": 4.4,
   "kind": "moves",

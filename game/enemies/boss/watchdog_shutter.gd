@@ -27,6 +27,8 @@ const HOOK_AT := 40.0
 const HOOK_BOX := Vector2(18, 20)
 ## 掉下來要 0.45 秒：和 shutter_fall 砸到地的那一刻對齊。
 const FALL_GRAVITY := 930.0
+## 掛著時貼在牆上，路過的東西都在它前面；砸下來才蓋住底下的人。
+const HANGING_Z := WorldLayers.TERRAIN + 1
 const LIE := 6.0
 const RISE_TIME := 1.1
 ## 倒平之後看得到多厚；壓在牠身上時中間裂開多寬（背上的電源從這裡露出來）。
@@ -53,7 +55,7 @@ var _hump := 0.0
 func _init() -> void:
 	name = "Shutter"
 	add_to_group(GROUP)
-	z_index = WorldLayers.CHARACTERS_TOP
+	z_index = HANGING_Z
 
 
 func _ready() -> void:
@@ -161,6 +163,7 @@ func _cut_hook(index: int) -> void:
 	_hooks[index].set_deferred(&"monitorable", false)
 	if _cut[0] and _cut[1] and state == State.HANGING:
 		state = State.FALLING
+		z_index = WorldLayers.CHARACTERS_TOP
 		_speed = 0.0
 		Sfx.play(&"shutter_fall", 0.0)
 	hook_cut.emit(index)
@@ -181,6 +184,7 @@ func _raise() -> void:
 
 func _hang_again() -> void:
 	state = State.HANGING
+	z_index = HANGING_Z
 	_rest = LIE
 	_hump = 0.0
 	_lift = _hung()

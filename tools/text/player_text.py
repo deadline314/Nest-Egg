@@ -101,6 +101,7 @@ HIDDEN = [
     ("data/environment/*", "*", "場景部件的說明"),
     ("data/staging/*", "*", "擺設檢查的說明"),
     ("data/entrances/*", "*", "頭目登場的演出筆記"),
+    ("data/area_films/*", "*", "進場短片的演出筆記"),
     ("data/feel/*", "*", "手感調校的說明"),
     ("data/story_lint/*", "*", "文字檢查的例外清單"),
     ("data/story_items/i18n.json", "*", "日文與英文"),

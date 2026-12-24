@@ -549,6 +549,9 @@ func _begin_intro() -> void:
 		_show_location()
 	if _finished:
 		return
+	# 第一次走進來（NE-638）；舊存檔早就來過的區域不補演。
+	if _resume.is_empty() and _entry_portal != &"" and not _revisit:
+		AreaFilm.attach(self)
 	if data.complete_after_intro:
 		_finished = true
 		_close_menus()
@@ -630,6 +633,8 @@ func _show_location() -> LocationMarker:
 		return null
 	var marker := LocationMarker.for_level(data, Story.language, _revisit)
 	if marker != null:
+		if AreaFilm.awaits(data.id):  # 短片裡沒有儀表，地名放到她的另一側，不壓在她身上
+			marker.left_side = player.global_position.x > camera.rest_point().x
 		add_child(marker)
 	return marker
 

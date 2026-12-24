@@ -71,6 +71,18 @@ func view_rect() -> Rect2:
 	return Rect2(left * tile_size, 0.0, (right - left) * tile_size, height * tile_size)
 
 
+## 走得到的空間外圍（四周整片實心的牆與地層不算），多留一格邊。
+func open_rect() -> Rect2:
+	var low := Vector2i(width, height)
+	var high := Vector2i.ZERO
+	for y in height:
+		for x in width:
+			if cell(x, y) != LevelBuilder.SOLID:
+				low = low.min(Vector2i(x, y))
+				high = high.max(Vector2i(x + 1, y + 1))
+	return cells_to_pixels(Rect2i(low, high - low)).grow(tile_size).intersection(view_rect()) if low.x < high.x else view_rect()
+
+
 func _solid_column(x: int) -> bool:
 	for y in height:
 		if cell(x, y) != LevelBuilder.SOLID:

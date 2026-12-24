@@ -4975,6 +4975,21 @@
       1.0
     ]
   },
+  "dock_warehouse__crane_rail": {
+    "spans": [
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
   "dock_warehouse__dog_power_box": {
     "spans": [
       [

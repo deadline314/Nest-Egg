@@ -2214,7 +2214,13 @@ def build_warehouse_pair():
     for i, x in enumerate((29, 80, 108, 150)):
         front.prop('dock_warehouse__wrapped_pallets', x, flip=i % 2 == 1)
     front.prop('dock_warehouse__hoist_chain', 28, y=36)
-    front.prop('dock_warehouse__hoist_chain', 44, y=36)   # 「吊車下」：貨櫃上方垂著的吊鏈
+    # 進場短片（NE-638，data/area_films/ch1_warehouse.json）：天車把這個貨櫃從門口甩到這裡砸下來。它本來就擺在這裡，短片只是演它怎麼來的；
+    # 軌道從門口走到貨櫃上面，吊鏈就是吊它的那一條。貨櫃在後排，走道照樣通。
+    for i in range(4):
+        x = 16 + i * 206
+        front.prop('dock_warehouse__crane_rail', x // 16, y=36, dx=x % 16, support='ceiling')
+    front.prop('dock_warehouse__hoist_chain', 39, y=36, dx=7)
+    front.prop('dock_warehouse__closed_container', 34, y=48)
     for x in (88, 140):   # 警示燈只立在會動的東西旁邊（BG-140）：水泵與第一道閘門、第三道閘門；看門狗的狗屋旁另有一盞
         front.prop('dock_warehouse__rotating_beacon', x)
     # 倉庫深處（BG-148）：貨板三落各有去處——門口等著送走、剛從橘色貨櫃卸下來、小龍門吊正要吊起來的那一落。
@@ -2234,7 +2240,7 @@ def build_warehouse_pair():
             front.prop('pipe_horizontal', x, y=y, support='wall')
     pipe_ends(front, ((60, 72), (100, None)), 40, top_row=36)
     pipe_ends(front, ((148, 160),), 40, top_row=18)   # 第 100 段右端收進輸送道後面
-    for x in (36, 162):
+    for x in (27, 162):
         front.prop('sluice_hall__pillar_stencil', x)
     # 守衛的一角（BG-147）：看門狗吃電，配電箱就立在狗屋旁邊，門板凹了一塊（牠撞的）；後門旁邊一張摺疊桌，守衛背對著門坐。
     # 進門就讀得到的值班表（NE-606）；哨子那條路過關後，後門裡面有人聊天。

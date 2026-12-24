@@ -241,7 +241,7 @@ func _neck_point() -> Vector2:
 func _physics_process(delta: float) -> void:
 	_tick_lure(delta)
 	super._physics_process(delta)
-	_snore((fsm.is_in(&"dormant") and _stir <= 0.0 or fsm.is_in(&"asleep")) and not _dying)
+	_snore((entrance == null or not entrance.playing) and (fsm.is_in(&"dormant") and _stir <= 0.0 or fsm.is_in(&"asleep")) and not _dying)
 	if chain == null or _dying:
 		return
 	if contact != null:
@@ -277,7 +277,8 @@ func _snore(on: bool) -> void:
 func _hold_back() -> void:
 	var side := chain.side_of(global_position.x)
 	var beyond := (global_position.x + facing * NECK.x - chain.limit_x(side)) * side
-	chain.taut = beyond > -2.0
+	# 進場短片（NE-638）的鍊子演得短一點：走到底再過去就碰到貨櫃了。
+	chain.taut = beyond > -2.0 or entrance != null and entrance.playing and entrance.is_cameo() and entrance.pose() in [&"yanked", &"strain"]
 	if beyond > 0.0 and is_on_floor():
 		global_position.x -= side * minf(beyond, 3.0)
 		if velocity.x * side > 0.0:
@@ -1193,7 +1194,8 @@ func _drive_creature(delta: float) -> void:
 
 ## 第三段又看得到了：扯開的眼窩裡亮起一點紅光，在暗處比身體先看到。
 func _light_eye() -> void:
-	var lit := phase == LOOSE and is_part_broken(COLLAR) and not _dying and not fsm.is_in(&"dormant") and not _spared
+	var filmed := entrance != null and entrance.playing and entrance.is_cameo() and entrance.pose() != &"dormant"  # 進場短片（NE-638）：最裡面先亮起來的是眼睛
+	var lit := filmed or phase == LOOSE and is_part_broken(COLLAR) and not _dying and not fsm.is_in(&"dormant") and not _spared
 	if _eye == null:
 		if not lit:
 			return

@@ -1,0 +1,192 @@
+class_name AreaFilmSuite
+extends EnemySuiteBase
+## 第一次進新區域（NE-638）：大區短片只演一次、可以跳過、演完貨櫃就在關卡擺它的地方、鏡頭交還時不跳；
+## 「減少動態」不走鏡頭；小區拉遠時玩家照常走。
+
+const WAREHOUSE := "res://data/levels/ch1_warehouse.tres"
+const STALL := "res://data/levels/ch1_stall.tres"
+const BOX := &"dock_warehouse__closed_container"
+
+
+func run() -> void:
+	AreaFilm.enabled = true
+	_test_data()
+	_test_curve()
+	await _test_film()
+	await _test_skip()
+	await _test_story_takes_over()
+	await _test_reduced()
+	await _test_glance()
+	AreaFilm.enabled = false
+
+
+func _test_data() -> void:
+	var bank: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/audio/sound_bank.json"))["sounds"]
+	for file in DirAccess.get_files_at(AreaFilm.DIR):
+		var id := file.get_basename()
+		var spec := AreaFilm.read(AreaFilm.DIR + "/" + file)
+		check(not spec.is_empty(), "%s loads" % id)
+		check(GameState.flag_defaults.get(AreaFilm.SEEN % id) is bool, "%s: having seen it is a declared flag" % id)
+		check(ResourceLoader.exists("res://data/levels/%s.tres" % id), "%s is a real area" % id)
+		var sounds: Array = spec.get("sounds", []).duplicate()
+		for actor: Dictionary in spec.get("actors", []):
+			sounds.append_array(actor["part"].get("sounds", []))
+			check(ResourceLoader.exists("res://data/enemies/%s.tres" % actor["enemy"]), "%s films a real enemy" % id)
+		for row: Array in sounds:
+			check(bank.has(row[1]), "%s uses a sound that exists: %s" % [id, row[1]])
+	var good: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(AreaFilm.DIR + "/ch1_warehouse.json"))
+	for broken: Array in [["kind", "movie"], ["length", 90.0], ["camera", [[0.0, "rin"]]], ["sounds", [[2.0, "growl", 0.0], [1.0, "growl", 0.0]]], ["still", {}], ["slings", {"from": 9.0, "to": 0.0, "until": 1.0}], ["actors", [{"enemy": "watchdog", "at": 14.0, "part": {"kind": "cameo", "length": 5.0}}]]]:
+		var bad := good.duplicate(true)
+		bad[broken[0]] = broken[1]
+		check(AreaFilm.problem_in(bad).contains(broken[0]), "a wrong %s is named: %s" % [broken[0], AreaFilm.problem_in(bad)])
+	var adrift := good.duplicate(true)
+	adrift["props"][0]["path"][-1][1] = 5.0
+	check(AreaFilm.problem_in(adrift).contains("props"), "a prop has to end where the level puts it")
+	check(AreaFilm.problem_in([]) != "", "a list is not a film")
+
+
+func _test_curve() -> void:
+	var rows := [[0.0, 0.0], [1.0, 10.0], [2.0, 10.0], [3.0, 40.0]]
+	check(AreaFilm.sample(rows, 1, 1.0) == 10.0 and AreaFilm.sample(rows, 1, 9.0) == 40.0 and AreaFilm.sample(rows, 1, -1.0) == 0.0, "the curve passes through its rows and rests on the ends")
+	check(is_equal_approx(AreaFilm.sample(rows, 1, 1.5), 10.0), "and never overshoots a flat stretch")
+
+
+func _enter(path: String, portal: StringName) -> AreaFilm:
+	GameState.start_new_run(GameState.difficulties[1])
+	return await _enter_again(path, portal)
+
+
+func _enter_again(path: String, portal: StringName) -> AreaFilm:
+	GameState.pending_portal = portal
+	level = await spawn_level(load(path) as LevelData)
+	return level.get_node_or_null(^"AreaFilm") as AreaFilm
+
+
+func _box_is_home() -> bool:
+	var box := PropNode.find(level.get_tree(), BOX)
+	return box != null and box.global_position.is_equal_approx(box.home) and box.rotation == 0.0
+
+
+func _test_film() -> void:
+	var film := await _enter(WAREHOUSE, &"wh_street")
+	check(film != null, "the first visit to the warehouse plays its film")
+	if film == null:
+		return
+	var player := level.player
+	var stood := player.global_position.x
+	var jump := 0.0
+	var last := level.camera.get_screen_center_position()
+	var dog_out := 0.0
+	var tight := false
+	var dog: Watchdog = null
+	for node in level.get_tree().get_nodes_in_group(&"enemies"):
+		if (node as Enemy).data.id == &"watchdog":
+			dog = node
+	var dog_home := dog.global_position.x
+	check(not _box_is_home(), "the container starts up on the crane")
+	var marker := level.get_tree().get_first_node_in_group(LocationMarker.GROUP) as LocationMarker
+	check(marker == null or not marker.left_side, "the place name is on the other side from her")
+	var hint: CanvasItem = film._hint.get_child(1)
+	check(not level.hud.visible and player.is_watching(), "nothing to press and no HUD while it plays")
+	Input.action_press(&"move_right")
+	for i in 1200:
+		await physics_frames(1)
+		if not is_instance_valid(film) or film._over:
+			break
+		jump = maxf(jump, level.camera.get_screen_center_position().distance_to(last))
+		last = level.camera.get_screen_center_position()
+		dog_out = maxf(dog_out, dog_home - dog.global_position.x)
+		tight = tight or dog.chain.taut
+		if i == 240:
+			check(hint.modulate.a == 0.0, "the skip hint fades out after two seconds")
+			var press := InputEventKey.new()
+			press.pressed = true
+			(hint.find_children("*", "SkipHint", true, false)[0] as SkipHint)._input(press)
+		elif i == 250:
+			check(hint.modulate.a == 1.0, "and any key brings it back")
+	Input.action_release(&"move_right")
+	check(not is_instance_valid(film) or film._over, "it ends by itself")
+	check(absf(player.global_position.x - stood) < 1.0, "she stands still and watches")
+	await physics_frames(2)
+	check(jump < 24.0, "the camera never leaps (%.1f px in one frame)" % jump)
+	check(level.camera.get_screen_center_position().distance_to(last) < 6.0, "and hands over without a jump")
+	check(_box_is_home(), "the container stays where the level has it")
+	check(Lamp.flicker_hold < 0.0, "the bad lamps flicker again")
+	check(level.hud.visible and not player.is_watching(), "control comes back at once")
+	check(tight and dog_out > 100.0 and absf(dog.global_position.x - dog_home) < 1.0, "the dog ran to the end of its chain and went back (%.0f)" % dog_out)
+	check(dog.fsm.is_in(&"dormant") and dog.entrance == null and not EnemyEntrance.seen(&"watchdog"), "and still sleeps until she meets it")
+	check(player.health.current == player.health.max_health, "nobody got hurt")
+	await end_level(level)
+	check(AreaFilm.seen(&"ch1_warehouse"), "the save remembers it")
+	film = await _enter_again(WAREHOUSE, &"wh_street")
+	check(film == null and _box_is_home(), "coming back plays nothing, the container is there")
+	await end_level(level)
+
+
+func _test_skip() -> void:
+	var film := await _enter(WAREHOUSE, &"wh_street")
+	await physics_frames(150)
+	var press := InputEventAction.new()
+	press.action = &"ui_cancel"
+	press.pressed = true
+	film._input(press)
+	check(film._over and _box_is_home(), "skipping puts everything in place")
+	check(not level.player.is_watching() and level.hud.visible, "and gives control back at once")
+	await physics_frames(3)
+	check(level.camera.global_position.distance_to(level.camera.rest_point()) < 40.0, "the camera is back behind her")
+	await end_level(level)
+
+
+func _test_story_takes_over() -> void:
+	var film := await _enter(WAREHOUSE, &"wh_street")
+	await physics_frames(20)
+	EventBus.cinematic_started.emit()
+	check(film._over and not level.player.is_watching(), "a story scene takes the stage back")
+	await end_level(level)
+
+
+func _test_reduced() -> void:
+	Settings.set_reduce_ui_motion(true)
+	var film := await _enter(WAREHOUSE, &"wh_street")
+	var spots := {}
+	for i in 900:
+		await physics_frames(1)
+		if not is_instance_valid(film) or film._over:
+			break
+		spots[level.camera.global_position.snappedf(0.5)] = true
+	check(spots.size() == 1, "with reduced motion the camera stays on one spot (%d)" % spots.size())
+	check(_box_is_home(), "and the container still lands")
+	await end_level(level)
+	check(await _enter(STALL, _first_portal(STALL)) == null, "a small area does not pull the view back either")
+	await end_level(level)
+	Settings.set_reduce_ui_motion(false)
+
+
+func _first_portal(path: String) -> StringName:
+	for resource: Resource in (load(path) as LevelData).legend.values():
+		if resource is PortalData:
+			return (resource as PortalData).id
+	return &""
+
+
+func _test_glance() -> void:
+	var film := await _enter(STALL, _first_portal(STALL))
+	check(film != null, "the first visit to a small area looks at the whole place")
+	if film == null:
+		return
+	var widest := 1.0
+	var start := level.player.global_position.x
+	var way := &"move_right" if level.player.facing > 0 else &"move_left"
+	Input.action_press(way)
+	var seconds := 0.0
+	while is_instance_valid(film) and seconds < 8.0:
+		await physics_frames(1)
+		seconds += 1.0 / 60.0
+		widest = minf(widest, level.camera.zoom.x / level.camera.tuning.zoom)
+	Input.action_release(way)
+	check(absf(level.player.global_position.x - start) > 30.0, "she keeps walking meanwhile")
+	check(widest < 0.8, "the view opens up (%.2f)" % widest)
+	check(seconds > 3.0 and seconds < 4.2, "for three to four seconds (%.1f)" % seconds)
+	await physics_frames(5)
+	check(level.camera.zoom.x / level.camera.tuning.zoom > 0.98, "and is back to normal after")
+	await end_level(level)

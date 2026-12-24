@@ -1386,6 +1386,7 @@
   "art/environment/scene_props/dock_warehouse/dock_warehouse__closed_container.png": {"sha": "5964cc2530f36d54", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/dock_warehouse/dock_warehouse__collection_book_stand.png": {"sha": "28572921a24d7257", "verdict": "lines", "read": "marks"},
   "art/environment/scene_props/dock_warehouse/dock_warehouse__crane_beam.png": {"sha": "1f2230ced60d9558", "verdict": "none", "read": "whole"},
+  "art/environment/scene_props/dock_warehouse/dock_warehouse__crane_rail.png": {"sha": "2be770cfc4d60ca3", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/dock_warehouse/dock_warehouse__dog_power_box.png": {"sha": "7faf27a2e48fcaaa", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/dock_warehouse/dock_warehouse__drying_desk.png": {"sha": "ab78cea019c7b378", "verdict": "lines", "read": "marks"},
   "art/environment/scene_props/dock_warehouse/dock_warehouse__duty_roster.png": {"sha": "7c55bbd98fffce06", "verdict": "none", "read": "whole"},
