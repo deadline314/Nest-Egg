@@ -197,6 +197,24 @@
    "res://audio/music/calm_shaft_deep.ogg"
   ]
  },
+ "fs_cc0-arc": {
+  "title": "Freesound CC0：電弧、電焊與火花",
+  "author": "Freesound 使用者（逐檔作者見 hints.json）",
+  "license": "CC0-1.0",
+  "page": "https://freesound.org/s/396240/",
+  "files_used": [
+   "396240_453602-hq.mp3",
+   "675752_2524442-hq.mp3"
+  ],
+  "outputs": [
+   "res://audio/sfx/shot_spread_arc_01.ogg",
+   "res://audio/sfx/shot_spread_arc_02.ogg",
+   "res://audio/sfx/shot_spread_arc_03.ogg",
+   "res://audio/sfx/yong_cord_wake_01.ogg",
+   "res://audio/sfx/yong_cord_wake_02.ogg",
+   "res://audio/sfx/yong_cord_wake_03.ogg"
+  ]
+ },
  "fs_cc0-crate-break": {
   "title": "Freesound CC0：木箱破壞",
   "author": "Freesound 使用者（逐檔作者見 hints.json）",
@@ -243,7 +261,12 @@
    "res://audio/sfx/short_circuit_01.ogg",
    "res://audio/sfx/short_circuit_02.ogg",
    "res://audio/sfx/short_circuit_03.ogg",
-   "res://audio/sfx/short_circuit_04.ogg"
+   "res://audio/sfx/short_circuit_04.ogg",
+   "res://audio/sfx/shot_spread_arc_01.ogg",
+   "res://audio/sfx/shot_spread_arc_02.ogg",
+   "res://audio/sfx/yong_cord_wake_01.ogg",
+   "res://audio/sfx/yong_cord_wake_02.ogg",
+   "res://audio/sfx/yong_cord_wake_03.ogg"
   ]
  },
  "fs_cc0-glass-break": {
@@ -1103,7 +1126,13 @@
    "res://audio/sfx/umbrella_hit_03.ogg",
    "res://audio/sfx/umbrella_hit_04.ogg",
    "res://audio/sfx/umbrella_hit_05.ogg",
-   "res://audio/sfx/umbrella_hit_06.ogg"
+   "res://audio/sfx/umbrella_hit_06.ogg",
+   "res://audio/sfx/yong_page_keep_01.ogg",
+   "res://audio/sfx/yong_page_keep_02.ogg",
+   "res://audio/sfx/yong_page_keep_03.ogg",
+   "res://audio/sfx/yong_terminal_hand_01.ogg",
+   "res://audio/sfx/yong_terminal_hand_02.ogg",
+   "res://audio/sfx/yong_terminal_hand_03.ogg"
   ]
  },
  "ia_red-library-foley-props-1": {
@@ -1202,7 +1231,14 @@
    "res://audio/sfx/umbrella_close_03.ogg",
    "res://audio/sfx/whistle_snatch_01.ogg",
    "res://audio/sfx/whistle_snatch_02.ogg",
-   "res://audio/sfx/whistle_snatch_03.ogg"
+   "res://audio/sfx/whistle_snatch_03.ogg",
+   "res://audio/sfx/yong_cord_drag_01.ogg",
+   "res://audio/sfx/yong_cord_drag_02.ogg",
+   "res://audio/sfx/yong_cord_drag_03.ogg",
+   "res://audio/sfx/yong_cord_drag_04.ogg",
+   "res://audio/sfx/yong_page_keep_01.ogg",
+   "res://audio/sfx/yong_page_keep_02.ogg",
+   "res://audio/sfx/yong_page_keep_03.ogg"
   ]
  },
  "ia_red-library-foley-props-5": {
@@ -1635,7 +1671,8 @@
    "res://audio/sfx/yong_furniture_land_04.ogg",
    "res://audio/sfx/yong_furniture_lift_01.ogg",
    "res://audio/sfx/yong_furniture_lift_02.ogg",
-   "res://audio/sfx/yong_furniture_lift_03.ogg"
+   "res://audio/sfx/yong_furniture_lift_03.ogg",
+   "res://audio/sfx/yong_terminal_hand_03.ogg"
   ]
  },
  "oga_100-cc0-sfx": {
@@ -1827,7 +1864,9 @@
    "res://audio/sfx/smoke_tin_02.ogg",
    "res://audio/sfx/smoke_tin_03.ogg",
    "res://audio/sfx/walkway_creak_01.ogg",
-   "res://audio/sfx/walkway_creak_03.ogg"
+   "res://audio/sfx/walkway_creak_03.ogg",
+   "res://audio/sfx/yong_terminal_wake_01.ogg",
+   "res://audio/sfx/yong_terminal_wake_03.ogg"
   ]
  },
  "oga_30-cc0-sfx-loops": {
@@ -1929,7 +1968,13 @@
   "license": "CC0-1.0",
   "page": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
   "files_used": [
+   "bubble_01.ogg",
+   "bubble_02.ogg",
+   "bubble_03.ogg",
+   "loop_water_02.ogg",
    "splash_02.ogg",
+   "splash_03.ogg",
+   "splash_04.ogg",
    "splash_05.ogg",
    "splash_06.ogg",
    "splash_07.ogg",
@@ -1944,6 +1989,12 @@
   "outputs": [
    "res://audio/sfx/coat_wet_off_01.ogg",
    "res://audio/sfx/coat_wet_off_02.ogg",
+   "res://audio/sfx/film_slip_lift_01.ogg",
+   "res://audio/sfx/film_slip_lift_02.ogg",
+   "res://audio/sfx/film_wade_step_01.ogg",
+   "res://audio/sfx/film_wade_step_02.ogg",
+   "res://audio/sfx/film_wade_step_03.ogg",
+   "res://audio/sfx/film_wade_step_04.ogg",
    "res://audio/sfx/key_drop_01.ogg",
    "res://audio/sfx/key_drop_02.ogg",
    "res://audio/sfx/key_drop_03.ogg",
@@ -2217,6 +2268,10 @@
    "res://audio/sfx/yong_baton_stuck_01.ogg",
    "res://audio/sfx/yong_baton_stuck_02.ogg",
    "res://audio/sfx/yong_baton_stuck_03.ogg",
+   "res://audio/sfx/yong_cord_drag_01.ogg",
+   "res://audio/sfx/yong_cord_drag_02.ogg",
+   "res://audio/sfx/yong_cord_drag_03.ogg",
+   "res://audio/sfx/yong_cord_drag_04.ogg",
    "res://audio/sfx/yong_furniture_land_01.ogg",
    "res://audio/sfx/yong_furniture_land_02.ogg",
    "res://audio/sfx/yong_furniture_land_03.ogg",
@@ -2226,7 +2281,10 @@
    "res://audio/sfx/yong_furniture_lift_03.ogg",
    "res://audio/sfx/yong_furniture_shove_01.ogg",
    "res://audio/sfx/yong_furniture_shove_02.ogg",
-   "res://audio/sfx/yong_furniture_shove_03.ogg"
+   "res://audio/sfx/yong_furniture_shove_03.ogg",
+   "res://audio/sfx/yong_terminal_hand_01.ogg",
+   "res://audio/sfx/yong_terminal_hand_02.ogg",
+   "res://audio/sfx/yong_terminal_hand_03.ogg"
   ]
  },
  "oga_75-cc0-breaking-falling-hit-sfx": {
@@ -2375,7 +2433,10 @@
    "res://audio/sfx/walkway_fall_01.ogg",
    "res://audio/sfx/walkway_fall_02.ogg",
    "res://audio/sfx/yong_furniture_land_01.ogg",
-   "res://audio/sfx/yong_furniture_land_02.ogg"
+   "res://audio/sfx/yong_furniture_land_02.ogg",
+   "res://audio/sfx/yong_terminal_hand_01.ogg",
+   "res://audio/sfx/yong_terminal_hand_02.ogg",
+   "res://audio/sfx/yong_terminal_wake_02.ogg"
   ]
  },
  "oga_80-cc0-creture-sfx-2": {
@@ -2490,7 +2551,16 @@
   ],
   "outputs": [
    "res://audio/sfx/shot_spread_01.ogg",
-   "res://audio/sfx/shot_spread_02.ogg"
+   "res://audio/sfx/shot_spread_02.ogg",
+   "res://audio/sfx/shot_spread_arc_01.ogg",
+   "res://audio/sfx/shot_spread_arc_02.ogg",
+   "res://audio/sfx/shot_spread_arc_03.ogg",
+   "res://audio/sfx/shot_spread_choke_01.ogg",
+   "res://audio/sfx/shot_spread_choke_02.ogg",
+   "res://audio/sfx/shot_spread_choke_03.ogg",
+   "res://audio/sfx/shot_spread_dragon_01.ogg",
+   "res://audio/sfx/shot_spread_dragon_02.ogg",
+   "res://audio/sfx/shot_spread_dragon_03.ogg"
   ]
  },
  "oga_airvent-loop": {
@@ -2608,7 +2678,11 @@
    "res://audio/sfx/shutter_slip_03.ogg",
    "res://audio/sfx/walkway_fall_01.ogg",
    "res://audio/sfx/walkway_fall_02.ogg",
-   "res://audio/sfx/walkway_fall_03.ogg"
+   "res://audio/sfx/walkway_fall_03.ogg",
+   "res://audio/sfx/yong_cord_drag_01.ogg",
+   "res://audio/sfx/yong_cord_drag_02.ogg",
+   "res://audio/sfx/yong_cord_drag_03.ogg",
+   "res://audio/sfx/yong_cord_drag_04.ogg"
   ]
  },
  "oga_chunky-explosion": {
@@ -2809,7 +2883,8 @@
    "atmosbasement.mp3_.flac"
   ],
   "outputs": [
-   "res://audio/sfx/amb_drip_01.ogg"
+   "res://audio/sfx/amb_drip_01.ogg",
+   "res://audio/sfx/film_fall_01.ogg"
   ]
  },
  "oga_electric-buzz": {
@@ -2836,7 +2911,10 @@
    "res://audio/sfx/short_circuit_03.ogg",
    "res://audio/sfx/short_circuit_04.ogg",
    "res://audio/sfx/yong_plate_lit_01.ogg",
-   "res://audio/sfx/yong_plate_lit_02.ogg"
+   "res://audio/sfx/yong_plate_lit_02.ogg",
+   "res://audio/sfx/yong_terminal_wake_01.ogg",
+   "res://audio/sfx/yong_terminal_wake_02.ogg",
+   "res://audio/sfx/yong_terminal_wake_03.ogg"
   ]
  },
  "oga_electricity-sound-effects-0": {
@@ -2865,7 +2943,9 @@
    "res://audio/sfx/short_circuit_01.ogg",
    "res://audio/sfx/short_circuit_02.ogg",
    "res://audio/sfx/short_circuit_03.ogg",
-   "res://audio/sfx/short_circuit_04.ogg"
+   "res://audio/sfx/short_circuit_04.ogg",
+   "res://audio/sfx/shot_spread_arc_03.ogg",
+   "res://audio/sfx/yong_cord_wake_03.ogg"
   ]
  },
  "oga_elevatordoor": {
@@ -2896,7 +2976,10 @@
    "res://audio/sfx/umbrella_close_03.ogg",
    "res://audio/sfx/umbrella_open_01.ogg",
    "res://audio/sfx/umbrella_open_02.ogg",
-   "res://audio/sfx/umbrella_open_03.ogg"
+   "res://audio/sfx/umbrella_open_03.ogg",
+   "res://audio/sfx/yong_terminal_wake_01.ogg",
+   "res://audio/sfx/yong_terminal_wake_02.ogg",
+   "res://audio/sfx/yong_terminal_wake_03.ogg"
   ]
  },
  "oga_explosions-4": {
@@ -2909,6 +2992,26 @@
   ],
   "outputs": [
    "res://audio/sfx/explosion_01.ogg"
+  ]
+ },
+ "oga_fantasy-accessory-sfx-library": {
+  "title": "Fantasy Accessory SFX Library",
+  "author": "Vehicle",
+  "license": "CC0-1.0",
+  "page": "https://opengameart.org/content/fantasy-accessory-sfx-library",
+  "files_used": [
+   "sfx/wood-bowl-drop-wood-spoon-02.wav",
+   "sfx/wood-bowl-drop-wood-spoon-06.wav",
+   "sfx/wood-bowl-drop-wood-spoon-07.wav",
+   "sfx/wood-bowl-drop-wood-spoon-08.wav",
+   "sfx/wood-bowl-put-wood-03.wav",
+   "sfx/wood-bowl-put-wood-06.wav"
+  ],
+  "outputs": [
+   "res://audio/sfx/film_stall_bowl_01.ogg",
+   "res://audio/sfx/film_stall_bowl_02.ogg",
+   "res://audio/sfx/film_stall_bowl_03.ogg",
+   "res://audio/sfx/film_stall_bowl_04.ogg"
   ]
  },
  "oga_fantasy-sound-effects-tinysized-sfx": {
@@ -2984,7 +3087,10 @@
    "res://audio/sfx/umbrella_break_03.ogg",
    "res://audio/sfx/yong_furniture_lift_01.ogg",
    "res://audio/sfx/yong_furniture_lift_02.ogg",
-   "res://audio/sfx/yong_furniture_lift_03.ogg"
+   "res://audio/sfx/yong_furniture_lift_03.ogg",
+   "res://audio/sfx/yong_papers_fly_01.ogg",
+   "res://audio/sfx/yong_papers_fly_02.ogg",
+   "res://audio/sfx/yong_papers_fly_03.ogg"
   ]
  },
  "oga_fantasy-weapons-and-apparel-sfx-library": {
@@ -3094,6 +3200,20 @@
    "res://audio/sfx/hurt_heavy_03.ogg"
   ]
  },
+ "oga_fireball-1": {
+  "title": "Fireball",
+  "author": "diligentcircle",
+  "license": "CC0-1.0",
+  "page": "https://opengameart.org/content/fireball-1",
+  "files_used": [
+   "105016__julien-matthey__jm-fx-fireball-01.wav"
+  ],
+  "outputs": [
+   "res://audio/sfx/shot_spread_dragon_01.ogg",
+   "res://audio/sfx/shot_spread_dragon_02.ogg",
+   "res://audio/sfx/shot_spread_dragon_03.ogg"
+  ]
+ },
  "oga_flare-ignition": {
   "title": "Flare ignition",
   "author": "?",
@@ -3103,6 +3223,9 @@
    "ignition.flac"
   ],
   "outputs": [
+   "res://audio/sfx/shot_spread_dragon_01.ogg",
+   "res://audio/sfx/shot_spread_dragon_02.ogg",
+   "res://audio/sfx/shot_spread_dragon_03.ogg",
    "res://audio/sfx/smoke_tin_01.ogg",
    "res://audio/sfx/smoke_tin_02.ogg",
    "res://audio/sfx/smoke_tin_03.ogg"
@@ -3368,7 +3491,8 @@
   ],
   "outputs": [
    "res://audio/sfx/amb_rain_01.ogg",
-   "res://audio/sfx/amb_rain_light_01.ogg"
+   "res://audio/sfx/amb_rain_light_01.ogg",
+   "res://audio/sfx/film_fall_01.ogg"
   ]
  },
  "oga_sci-fi-sounds": {
@@ -3481,6 +3605,8 @@
    "res://audio/sfx/dash_02.ogg",
    "res://audio/sfx/felt_slide_01.ogg",
    "res://audio/sfx/felt_slide_02.ogg",
+   "res://audio/sfx/film_slip_lift_01.ogg",
+   "res://audio/sfx/film_slip_lift_02.ogg",
    "res://audio/sfx/prop_box_break_01.ogg",
    "res://audio/sfx/prop_box_break_02.ogg",
    "res://audio/sfx/prop_box_break_03.ogg",
@@ -3511,7 +3637,19 @@
    "res://audio/sfx/yong_ledger_write_02.ogg",
    "res://audio/sfx/yong_ledger_write_03.ogg",
    "res://audio/sfx/yong_ledger_write_04.ogg",
-   "res://audio/sfx/yong_ledger_write_05.ogg"
+   "res://audio/sfx/yong_ledger_write_05.ogg",
+   "res://audio/sfx/yong_page_fold_01.ogg",
+   "res://audio/sfx/yong_page_fold_02.ogg",
+   "res://audio/sfx/yong_page_fold_03.ogg",
+   "res://audio/sfx/yong_page_keep_01.ogg",
+   "res://audio/sfx/yong_page_keep_02.ogg",
+   "res://audio/sfx/yong_page_keep_03.ogg",
+   "res://audio/sfx/yong_page_pick_01.ogg",
+   "res://audio/sfx/yong_page_pick_02.ogg",
+   "res://audio/sfx/yong_page_pick_03.ogg",
+   "res://audio/sfx/yong_papers_fly_01.ogg",
+   "res://audio/sfx/yong_papers_fly_02.ogg",
+   "res://audio/sfx/yong_papers_fly_03.ogg"
   ]
  },
  "oga_steam-boiler-sound-loop": {
@@ -3706,6 +3844,8 @@
    "splash2_0.wav"
   ],
   "outputs": [
+   "res://audio/sfx/film_wade_step_02.ogg",
+   "res://audio/sfx/film_wade_step_04.ogg",
    "res://audio/sfx/land_wet_01.ogg",
    "res://audio/sfx/land_wet_02.ogg",
    "res://audio/sfx/land_wet_03.ogg",
@@ -3758,10 +3898,13 @@
   "page": "https://opengameart.org/content/wind1",
   "files_used": [
    "wind1.wav",
+   "wind2.wav",
+   "wind3.wav",
    "wind5.wav"
   ],
   "outputs": [
-   "res://audio/sfx/amb_wind_01.ogg"
+   "res://audio/sfx/amb_wind_01.ogg",
+   "res://audio/sfx/film_fall_01.ogg"
   ]
  },
  "ruskerdax_ancient-grudge": {

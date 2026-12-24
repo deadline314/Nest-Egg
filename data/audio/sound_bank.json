@@ -4155,6 +4155,255 @@
    ],
    "volume_db": -2.0,
    "note": "NE-650：看門狗走一步，後面拖著的底座在地上刮一聲"
+  },
+  "shot_spread_dragon": {
+   "files": [
+    "res://audio/sfx/shot_spread_dragon_01.ogg",
+    "res://audio/sfx/shot_spread_dragon_02.ogg",
+    "res://audio/sfx/shot_spread_dragon_03.ogg"
+   ],
+   "pack": [
+    "oga_action-gameshmup-sfx-pack",
+    "oga_fireball-1",
+    "oga_flare-ignition"
+   ],
+   "volume_db": 1.4,
+   "note": "NE-641：龍息口：舊的霰彈槍，後面帶一口火，0.6 秒燒完",
+   "choke_ms": 70,
+   "speed_files": {
+    "1.25": [
+     "res://audio/sfx/shot_spread_dragon_01_x125.ogg",
+     "res://audio/sfx/shot_spread_dragon_02_x125.ogg",
+     "res://audio/sfx/shot_spread_dragon_03_x125.ogg"
+    ],
+    "1.5": [
+     "res://audio/sfx/shot_spread_dragon_01_x150.ogg",
+     "res://audio/sfx/shot_spread_dragon_02_x150.ogg",
+     "res://audio/sfx/shot_spread_dragon_03_x150.ogg"
+    ],
+    "2.0": [
+     "res://audio/sfx/shot_spread_dragon_01_x200.ogg",
+     "res://audio/sfx/shot_spread_dragon_02_x200.ogg",
+     "res://audio/sfx/shot_spread_dragon_03_x200.ogg"
+    ]
+   }
+  },
+  "shot_spread_choke": {
+   "files": [
+    "res://audio/sfx/shot_spread_choke_01.ogg",
+    "res://audio/sfx/shot_spread_choke_02.ogg",
+    "res://audio/sfx/shot_spread_choke_03.ogg"
+   ],
+   "pack": "oga_action-gameshmup-sfx-pack",
+   "volume_db": 3.4,
+   "note": "NE-641：收束口：舊的霰彈槍收短，前面更脆，後面不散開",
+   "choke_ms": 70,
+   "speed_files": {
+    "1.25": [
+     "res://audio/sfx/shot_spread_choke_01_x125.ogg",
+     "res://audio/sfx/shot_spread_choke_02_x125.ogg",
+     "res://audio/sfx/shot_spread_choke_03_x125.ogg"
+    ],
+    "1.5": [
+     "res://audio/sfx/shot_spread_choke_01_x150.ogg",
+     "res://audio/sfx/shot_spread_choke_02_x150.ogg",
+     "res://audio/sfx/shot_spread_choke_03_x150.ogg"
+    ],
+    "2.0": [
+     "res://audio/sfx/shot_spread_choke_01_x200.ogg",
+     "res://audio/sfx/shot_spread_choke_02_x200.ogg",
+     "res://audio/sfx/shot_spread_choke_03_x200.ogg"
+    ]
+   }
+  },
+  "shot_spread_arc": {
+   "files": [
+    "res://audio/sfx/shot_spread_arc_01.ogg",
+    "res://audio/sfx/shot_spread_arc_02.ogg",
+    "res://audio/sfx/shot_spread_arc_03.ogg"
+   ],
+   "pack": [
+    "fs_cc0-arc",
+    "fs_cc0-emp",
+    "oga_action-gameshmup-sfx-pack",
+    "oga_electricity-sound-effects-0"
+   ],
+   "volume_db": 0.8,
+   "note": "NE-641：電叉口：舊的霰彈槍，尾巴是真的電火花劈啪，0.65 秒收完",
+   "choke_ms": 70,
+   "speed_files": {
+    "1.25": [
+     "res://audio/sfx/shot_spread_arc_01_x125.ogg",
+     "res://audio/sfx/shot_spread_arc_02_x125.ogg",
+     "res://audio/sfx/shot_spread_arc_03_x125.ogg"
+    ],
+    "1.5": [
+     "res://audio/sfx/shot_spread_arc_01_x150.ogg",
+     "res://audio/sfx/shot_spread_arc_02_x150.ogg",
+     "res://audio/sfx/shot_spread_arc_03_x150.ogg"
+    ],
+    "2.0": [
+     "res://audio/sfx/shot_spread_arc_01_x200.ogg",
+     "res://audio/sfx/shot_spread_arc_02_x200.ogg",
+     "res://audio/sfx/shot_spread_arc_03_x200.ogg"
+    ]
+   }
+  },
+  "yong_papers_fly": {
+   "files": [
+    "res://audio/sfx/yong_papers_fly_01.ogg",
+    "res://audio/sfx/yong_papers_fly_02.ogg",
+    "res://audio/sfx/yong_papers_fly_03.ogg"
+   ],
+   "pack": [
+    "oga_fantasy-sound-effects-tinysized-sfx",
+    "oga_sound-effects-pack"
+   ],
+   "volume_db": -10.3,
+   "note": "NE-650：帳頁整疊飛起來：一下散開，再一張一張飄下來，2.4 秒"
+  },
+  "yong_page_pick": {
+   "files": [
+    "res://audio/sfx/yong_page_pick_01.ogg",
+    "res://audio/sfx/yong_page_pick_02.ogg",
+    "res://audio/sfx/yong_page_pick_03.ogg"
+   ],
+   "pack": "oga_sound-effects-pack",
+   "volume_db": -6.2,
+   "note": "NE-650：從木地板上撿起一張紙：指頭刮到紙邊，紙離開地面"
+  },
+  "yong_page_fold": {
+   "files": [
+    "res://audio/sfx/yong_page_fold_01.ogg",
+    "res://audio/sfx/yong_page_fold_02.ogg",
+    "res://audio/sfx/yong_page_fold_03.ogg"
+   ],
+   "pack": "oga_sound-effects-pack",
+   "volume_db": -9.1,
+   "note": "NE-650：把紙對摺一次：紙彎過去，指頭壓過摺痕"
+  },
+  "yong_page_keep": {
+   "files": [
+    "res://audio/sfx/yong_page_keep_01.ogg",
+    "res://audio/sfx/yong_page_keep_02.ogg",
+    "res://audio/sfx/yong_page_keep_03.ogg"
+   ],
+   "pack": [
+    "ia_red-library-fights",
+    "ia_red-library-foley-props-2",
+    "oga_sound-effects-pack"
+   ],
+   "volume_db": -9.0,
+   "note": "NE-650：摺好的紙塞進胸口：紙滑進布裡，手在衣服上按一下"
+  },
+  "yong_cord_drag": {
+   "files": [
+    "res://audio/sfx/yong_cord_drag_01.ogg",
+    "res://audio/sfx/yong_cord_drag_02.ogg",
+    "res://audio/sfx/yong_cord_drag_03.ogg",
+    "res://audio/sfx/yong_cord_drag_04.ogg"
+   ],
+   "pack": [
+    "ia_red-library-foley-props-2",
+    "oga_68-workshop-sounds",
+    "oga_chain-winch-sounds"
+   ],
+   "volume_db": -9.5,
+   "note": "NE-650：背後那條線拖過地板：膠皮貼著木頭刮過去，接頭碰到一下，0.6 秒，一步一次"
+  },
+  "yong_cord_wake": {
+   "files": [
+    "res://audio/sfx/yong_cord_wake_01.ogg",
+    "res://audio/sfx/yong_cord_wake_02.ogg",
+    "res://audio/sfx/yong_cord_wake_03.ogg"
+   ],
+   "pack": [
+    "fs_cc0-arc",
+    "fs_cc0-emp",
+    "oga_electricity-sound-effects-0"
+   ],
+   "volume_db": -10.0,
+   "note": "NE-650：線亮起來，電從他背後跑到牆邊：很小的劈啪加嗡聲，0.85 秒，越後面越清楚"
+  },
+  "yong_terminal_wake": {
+   "files": [
+    "res://audio/sfx/yong_terminal_wake_01.ogg",
+    "res://audio/sfx/yong_terminal_wake_02.ogg",
+    "res://audio/sfx/yong_terminal_wake_03.ogg"
+   ],
+   "pack": [
+    "oga_27-metal-audio-samples-sfx",
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "oga_electric-buzz",
+    "oga_equipment-clicks-iii"
+   ],
+   "volume_db": -6.9,
+   "note": "NE-650：女兒的終端自己醒過來：裡面的開關扣一下，變壓器慢慢嗡起來"
+  },
+  "yong_terminal_hand": {
+   "files": [
+    "res://audio/sfx/yong_terminal_hand_01.ogg",
+    "res://audio/sfx/yong_terminal_hand_02.ogg",
+    "res://audio/sfx/yong_terminal_hand_03.ogg"
+   ],
+   "pack": [
+    "ia_red-library-fights",
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_68-workshop-sounds",
+    "oga_75-cc0-breaking-falling-hit-sfx"
+   ],
+   "volume_db": -2.9,
+   "note": "NE-650：他撐到終端前面，手掌拍在鐵殼上：薄鐵皮悶一下，裡面的零件跟著晃"
+  },
+  "film_fall": {
+   "files": [
+    "res://audio/sfx/film_fall_01.ogg"
+   ],
+   "pack": [
+    "oga_dripping-water-loop",
+    "oga_rain-loopable",
+    "oga_wind1"
+   ],
+   "volume_db": -5.3,
+   "note": "ST-89：開場鏡 1：從雲上往下掉，風聲一層一層換成雨聲，12.5 秒一次",
+   "loop": true
+  },
+  "film_wade_step": {
+   "files": [
+    "res://audio/sfx/film_wade_step_01.ogg",
+    "res://audio/sfx/film_wade_step_02.ogg",
+    "res://audio/sfx/film_wade_step_03.ogg",
+    "res://audio/sfx/film_wade_step_04.ogg"
+   ],
+   "pack": [
+    "oga_40-cc0-water-splash-slime-sfx",
+    "oga_water-splash-and-sand-footsteps"
+   ],
+   "volume_db": -8.9,
+   "note": "ST-89：扛著一個人在及膝的水裡走一步：水被腿推開，後面慢慢合起來，約 0.95 秒"
+  },
+  "film_stall_bowl": {
+   "files": [
+    "res://audio/sfx/film_stall_bowl_01.ogg",
+    "res://audio/sfx/film_stall_bowl_02.ogg",
+    "res://audio/sfx/film_stall_bowl_03.ogg",
+    "res://audio/sfx/film_stall_bowl_04.ogg"
+   ],
+   "pack": "oga_fantasy-accessory-sfx-library",
+   "volume_db": -9.3,
+   "note": "ST-89：麵攤的人照樣吃麵：筷子碰一下碗，有時候碗放回木桌上"
+  },
+  "film_slip_lift": {
+   "files": [
+    "res://audio/sfx/film_slip_lift_01.ogg",
+    "res://audio/sfx/film_slip_lift_02.ogg"
+   ],
+   "pack": [
+    "oga_40-cc0-water-splash-slime-sfx",
+    "oga_sound-effects-pack"
+   ],
+   "volume_db": -9.4,
+   "note": "ST-89：濕的收據從水面撿起來：紙離開水，幾滴水掉回去"
   }
  }
 }

@@ -2537,6 +2537,84 @@
     "gap": 1.3
    },
    "tip": "依序：空罐被風吹倒、一口咬扁、拖著底座走一步"
+  },
+  "wpn_fire_spread_muzzles": {
+   "name": "霰彈槍：三種槍口的開槍聲",
+   "group": "武器",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "shot_spread",
+     "shot_spread_dragon",
+     "shot_spread_choke",
+     "shot_spread_arc"
+    ],
+    "gap": 1.2
+   },
+   "tip": "依序：原本的、龍息口、收束口、電叉口"
+  },
+  "yong_beat_page": {
+   "name": "阿勇：撿起帳頁",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "yong_papers_fly",
+     "yong_page_pick",
+     "yong_page_fold",
+     "yong_page_fold",
+     "yong_page_keep",
+     "yong_cord_drag",
+     "yong_cord_drag"
+    ],
+    "gap": 0.9
+   },
+   "tip": "依序：紙飛起來、撿起一張、摺兩次、收進胸口、拖著線走兩步"
+  },
+  "yong_beat_terminal": {
+   "name": "阿勇：終端醒過來",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "yong_cord_wake",
+     "yong_terminal_wake",
+     "yong_cord_drag",
+     "yong_cord_drag",
+     "yong_terminal_hand"
+    ],
+    "gap": 0.9
+   },
+   "tip": "依序：線亮起來、終端醒過來、拖著線走兩步、手拍在終端上"
+  },
+  "film_opening_fall": {
+   "name": "開場動畫：下墜",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "film_fall"
+    ],
+    "gap": 12.6
+   },
+   "tip": "從雲上掉到淹水的街，12 秒"
+  },
+  "film_opening_street": {
+   "name": "開場動畫：街上",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "film_wade_step",
+     "film_wade_step",
+     "film_stall_bowl",
+     "film_stall_bowl",
+     "film_slip_lift",
+     "yong_page_keep"
+    ],
+    "gap": 1.1
+   },
+   "tip": "依序：涉水兩步、碗筷兩下、收據離開水面、收進口袋"
   }
  },
  "slots": {
@@ -3575,6 +3653,51 @@
   ],
   "P-ENV-126": [
    "watchdog_beats"
+  ],
+  "P-WPN-071": [
+   "wpn_fire_spread_muzzles"
+  ],
+  "P-WPN-072": [
+   "wpn_fire_spread_muzzles"
+  ],
+  "P-WPN-073": [
+   "wpn_fire_spread_muzzles"
+  ],
+  "P-ENV-127": [
+   "yong_beat_page"
+  ],
+  "P-ENV-128": [
+   "yong_beat_page"
+  ],
+  "P-ENV-129": [
+   "yong_beat_page"
+  ],
+  "P-ENV-130": [
+   "yong_beat_page"
+  ],
+  "P-ENV-131": [
+   "yong_beat_terminal"
+  ],
+  "P-ENV-132": [
+   "yong_beat_terminal"
+  ],
+  "P-ENV-133": [
+   "yong_beat_terminal"
+  ],
+  "P-ENV-134": [
+   "yong_beat_terminal"
+  ],
+  "P-ENV-135": [
+   "film_opening_fall"
+  ],
+  "P-ENV-136": [
+   "film_opening_street"
+  ],
+  "P-ENV-137": [
+   "film_opening_street"
+  ],
+  "P-ENV-138": [
+   "film_opening_street"
   ]
  }
 }

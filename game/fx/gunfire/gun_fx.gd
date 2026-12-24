@@ -93,6 +93,8 @@ static func validate() -> PackedStringArray:
 			errors.append("%s 的 %s.residue 只能是 %s" % [PATH, id, RESIDUES])
 		if look.has("color") and not Color.html_is_valid(str(look["color"])):
 			errors.append("%s 的 %s.color 不是顏色" % [PATH, id])
+		if look.has("sound") and not Sfx.has_sound(StringName(str(look["sound"]))):
+			errors.append("%s 的 %s.sound 找不到音效「%s」" % [PATH, id, look["sound"]])
 		if look.has("gust"):
 			var gust: Dictionary = look["gust"] if look["gust"] is Dictionary else {}
 			for field in ["reach", "spread", "count", "size"]:
@@ -118,6 +120,11 @@ static func shot_color(look: Dictionary, color: Color) -> Color:
 
 static func light_time(look: Dictionary) -> float:
 	return float(look.get("light", 0.06))
+
+
+## 開槍聲：這種樣子（零件槍口）有自己的就用它的，沒寫就用武器的。
+static func fire_sound(look: Dictionary, weapon: WeaponData) -> StringName:
+	return StringName(str(look.get("sound", weapon.fire_sound)))
 
 
 ## 一發的槍口特效。color 是武器或子彈的顏色；strength 是整體大小與亮度（連射很快的敵人用小一點）；

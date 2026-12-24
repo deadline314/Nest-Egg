@@ -890,6 +890,11 @@ func _test_shotgun_muzzles() -> void:
 					lowest = maxf(lowest, fire._pos[i].y)
 	check(lowest <= feet.y + 0.5, "the dragon muzzle and a blast at waist height never burn below the ground (%.1f vs %.1f)" % [lowest, feet.y])
 	check(most > 1 and most <= FirePuffs.MAX_POOLS and fire._pools.any(func(spot: Array) -> bool: return float(spot[1]) == 15.0), "embers glow on the ground without pushing out burning oil (%d places)" % most)
+	var sounds := {}
+	for id: StringName in [&"", &"shotgun_fire", &"shotgun_choke", &"shotgun_arc"]:
+		spread.projectile.gunfire = id
+		sounds[GunFx.fire_sound(GunFx.look_for(spread.projectile), spread)] = true
+	check(sounds.size() == 4 and sounds.has(spread.fire_sound) and sounds.keys().all(Sfx.has_sound), "each shotgun muzzle has its own shot, and a plain one keeps the gun's (%s)" % [sounds.keys()])
 	spread.projectile.gunfire = &"shotgun_arc"
 	var arcs := 0
 	for shot in 2:

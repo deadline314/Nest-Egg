@@ -907,7 +907,7 @@ func _try_fire(shot: WeaponData = null) -> bool:
 	if weapon.ejects_casing:
 		Fx.casing(muzzle - direction * CASING_PORT, facing, look)
 	# 射速加快（超頻等）時射擊音效跟著加快、音高不變（NE-182）；射速升級只要改 fire_rate_scale，不必另外處理音效。
-	Sfx.play(weapon.fire_sound, -6.0, 0.06, 0, LOW_AMMO_PITCH if _is_low_ammo(held) else 1.0, rate)
+	Sfx.play(GunFx.fire_sound(look, weapon), -6.0, 0.06, 0, LOW_AMMO_PITCH if _is_low_ammo(held) else 1.0, rate)
 	HitSpace.shot_fired()
 	EventBus.player_shot.emit(muzzle)
 	_kick_back(weapon, held, direction)
