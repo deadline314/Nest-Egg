@@ -22,11 +22,13 @@ func run() -> void:
 func _test_table() -> void:
 	var rows := Unlocks.rows()
 	check(rows.size() >= 5, "the unlock table loads (%d rows)" % rows.size())
+	check(GameState.flag_defaults.get(String(Unlocks.MODE_FLAG)) is String, "how this run unlocks things is declared, so a new game can save story results")
 	var flags := {}
 	for id in rows:
 		var row := rows[id]
 		check(not flags.has(row["flag"]), "%s has its own flag" % id)
 		flags[row["flag"]] = true
+		check(GameState.flag_defaults.get(String(row["flag"])) is bool, "%s: %s is declared, so a story result can still be saved after it is set" % [id, row["flag"]])
 		for flag: String in row["passed"]:
 			check(GameState.flag_defaults.get(flag) is bool, "%s: %s is a flag the story really writes" % [id, flag])
 		if not row["hint"].is_empty():
@@ -72,7 +74,7 @@ func _save(flags: Dictionary, weapons: Array = []) -> Dictionary:
 
 func _test_old_saves() -> void:
 	var early := _save({"ch1_dinner_done": true})
-	check(Unlocks.catch_up(early).is_empty() and not early["story"]["flags"].has("ability_dash"), "a save that has not got there is left alone")
+	check(Unlocks.catch_up(early).is_empty() and early["story"]["flags"].get("ability_dash") == false, "a save that has not got there is left alone")
 	# 第三章的舊存檔：第一章走過的全部補回，第三章還沒走完的不提前給。
 	var late := _save({"ch1_street_route_open": true, "watchdog_defeated": true, "ledger_disk_obtained": true, "ch1_disk_delivered": true, "ch2_heron_closed": true},
 			["res://data/weapons/pistol.tres", RIFLE])
@@ -80,7 +82,7 @@ func _test_old_saves() -> void:
 	var flags: Dictionary = late["story"]["flags"]
 	for id in [&"dash", &"melee", &"block", &"rifle", &"air_jump", &"shotgun"]:
 		check(flags.get(String(Unlocks.flag_of(id))) == true, "a chapter three save has %s" % id)
-	check(not flags.has(String(Unlocks.flag_of(&"laser"))), "a weapon the save has not reached is not handed out early")
+	check(flags.get(String(Unlocks.flag_of(&"laser"))) == false, "a weapon the save has not reached is not handed out early")
 	var weapons: Array = late["runtime"]["loadout"]["weapons"]
 	check(weapons.has(BLADE) and weapons.count(RIFLE) == 1, "missing weapons come back, held ones are not doubled: %s" % [weapons])
 	check(late["state"]["checkpoint_loadout"]["weapons"].has(BLADE), "going back to the checkpoint keeps the restored weapon")

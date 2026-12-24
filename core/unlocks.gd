@@ -68,6 +68,14 @@ static func rows() -> Dictionary[StringName, Dictionary]:
 	return _rows
 
 
+## 表上的旗標都要先宣告，劇情結果存檔時才認得；沒宣告的旗標會讓整筆結果存不進去。
+static func flag_defaults() -> Dictionary:
+	var flags := {String(MODE_FLAG): ""}
+	for id in rows():
+		flags[String(rows()[id]["flag"])] = false
+	return flags
+
+
 static func row_of(id: StringName) -> Dictionary:
 	return rows().get(id, {})
 

@@ -264,6 +264,7 @@ func load_all() -> void:
 	outcomes.clear()
 	GameState.flag_defaults.clear()
 	GameState.register_flag_defaults(EnemyEntrance.flag_defaults(), EnemyEntrance.DIR)
+	GameState.register_flag_defaults(Unlocks.flag_defaults(), Unlocks.PATH)
 	for path in chapter_paths():
 		load_chapter(path)
 
