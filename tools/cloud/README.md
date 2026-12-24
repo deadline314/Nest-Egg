@@ -38,9 +38,10 @@ tools/cloud/shot.sh /tmp/shots --scene=res://tools/scene_tour.tscn --level=ch1_s
 |---|---|
 | 安裝套件與 Godot | 10 秒 |
 | 第一次匯入 | 91 秒 |
-| 一張圖（`screenshot.tscn`） | 28 秒 |
+| 一張圖（`screenshot.tscn`） | 20～28 秒 |
 | 巡覽（`scene_tour.tscn --player --shots-only`） | 開場約 10 秒，之後每張約 1.5 秒 |
-| 5 秒影片（300 格） | 65 秒 |
+| 5 秒影片（300 格） | 86 秒 |
+| 第一到第六章全部拍一輪（61 關、848 張，同時 4 支） | 24 分鐘 |
 
 同時跑幾支（每支都是開關卡、拍兩張）：
 
