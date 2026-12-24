@@ -30,6 +30,7 @@ import shop_staging  # noqa: E402
 import hand_grips  # noqa: E402
 import key_lines  # noqa: E402
 import story_i18n  # noqa: E402
+import story_moods  # noqa: E402
 from ch1_closure import build_source, choice_ui_fields, validate_source  # noqa: E402
 import prologue_source  # noqa: E402
 import ch1_opening  # noqa: E402
@@ -797,6 +798,7 @@ def main():
     missing = story_i18n.apply(data, story_i18n.load_table(story_i18n.table_path("ch1_kasa")))
     if missing:
         print(f"缺譯 {len(missing)} 處（補在 tools/story/i18n/ch1_kasa.json）：" + "；".join(missing[:5]), file=sys.stderr)
+    story_moods.apply(data, "ch1_kasa")
     os.makedirs(legacy.STAGE_DIR, exist_ok=True)
     for stage_id, (scene, top, bottom, rain, glow, extra) in legacy.STAGES.items():
         legacy.write_stage(stage_id, scene, top, bottom, rain, glow, extra)

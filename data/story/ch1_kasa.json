@@ -1141,7 +1141,8 @@
      "speaker": "old_k",
      "text": "他們接得再多，家裡有人煮好飯在等嗎？坐下來吃啦。",
      "ja": "よそがいくら受けたって、家で飯を作って待ってるやつがいるか？　座って食え。",
-     "en": "They can take all the jobs they want. Is anybody at home waiting with dinner? Sit down and eat."
+     "en": "They can take all the jobs they want. Is anybody at home waiting with dinner? Sit down and eat.",
+     "mood": "relaxed"
     }
    ]
   },
@@ -1175,7 +1176,8 @@
      "speaker": "old_k",
      "text": "…又死了？",
      "ja": "……また死んだのか？",
-     "en": "...Dead again?"
+     "en": "...Dead again?",
+     "mood": "troubled"
     },
     {
      "speaker": "rin",
@@ -1187,7 +1189,8 @@
      "speaker": "old_k",
      "text": "臉都白成這樣了還路過。湯在鍋裡喔。",
      "ja": "そんな白い顔で通りかかるやつがあるか。汁なら鍋にあるぞ。",
-     "en": "Just passing through, white as that? Soup's in the pot."
+     "en": "Just passing through, white as that? Soup's in the pot.",
+     "mood": "troubled"
     }
    ]
   },
@@ -1198,7 +1201,8 @@
      "speaker": "old_k",
      "text": "這是這個月第幾次了？",
      "ja": "今月、もう何回目だ？",
-     "en": "How many times is it this month now?"
+     "en": "How many times is it this month now?",
+     "mood": "troubled"
     },
     {
      "speaker": "rin",
@@ -1210,7 +1214,8 @@
      "speaker": "old_k",
      "text": "我不數怎麼知道米要買多少。",
      "ja": "数えなきゃ、米をどれだけ買うか分からんだろう。",
-     "en": "How else do I know how much rice to buy?"
+     "en": "How else do I know how much rice to buy?",
+     "mood": "troubled"
     }
    ]
   },
@@ -3846,7 +3851,8 @@
      "speaker": "ali",
      "text": "因為我放了梨子。以前有個人都這樣煮給我喝。",
      "ja": "梨を入れてるの。昔、こうやって煮てくれた人がいてね。",
-     "en": "There's pear in it. Somebody used to make it for me like this."
+     "en": "There's pear in it. Somebody used to make it for me like this.",
+     "mood": "relaxed"
     },
     {
      "do": "say",
@@ -4020,7 +4026,8 @@
      "speaker": "ali",
      "text": "因為我放了梨子。以前有個人都這樣煮給我喝。",
      "ja": "梨を入れてるの。昔、こうやって煮てくれた人がいてね。",
-     "en": "There's pear in it. Somebody used to make it for me like this."
+     "en": "There's pear in it. Somebody used to make it for me like this.",
+     "mood": "relaxed"
     },
     {
      "do": "say",
@@ -4108,7 +4115,8 @@
      "speaker": "ali",
      "text": "我在等我的麵啊，外面那攤每天都會幫我留一碗。妳要不要一起吃？",
      "ja": "麺を待ってるの。外の屋台が毎日一杯取っといてくれるから。一緒にどう？",
-     "en": "I'm waiting for my noodles. The stall outside saves me a bowl every night. Want to share?"
+     "en": "I'm waiting for my noodles. The stall outside saves me a bowl every night. Want to share?",
+     "mood": "relaxed"
     },
     {
      "do": "say",
@@ -4324,7 +4332,8 @@
      "speaker": "rin",
      "text": "妳不問我今天怎麼死的？",
      "ja": "今日どうやって死んだか、聞かないの？",
-     "en": "Aren't you going to ask how I died today?"
+     "en": "Aren't you going to ask how I died today?",
+     "mood": "troubled"
     },
     {
      "do": "say",
@@ -4338,7 +4347,8 @@
      "speaker": "rin",
      "text": "……不想。",
      "ja": "……別に。",
-     "en": "...No."
+     "en": "...No.",
+     "mood": "troubled"
     }
    ],
    "pose_policy": "supported"
@@ -4523,7 +4533,8 @@
      "speaker": "ali",
      "text": "妳留下來陪我吃，那兩百就不用給了。一個人吃麵很無聊欸。",
      "ja": "残ってくれたら、その二百も私が持つ。一人で麺すするの、つまらないの。",
-     "en": "Stay, and the two hundred's on me too. Eating noodles alone is boring."
+     "en": "Stay, and the two hundred's on me too. Eating noodles alone is boring.",
+     "mood": "relaxed"
     },
     {
      "do": "wait",
@@ -4534,7 +4545,8 @@
      "speaker": "ali",
      "text": "如果妳要先走，就現在付給我。錢不夠的話，先欠著也可以。",
      "ja": "帰るなら今払って。足りなければつけでもいいよ。",
-     "en": "If you're leaving, pay now. If you're short, you can owe me."
+     "en": "If you're leaving, pay now. If you're short, you can owe me.",
+     "mood": "relaxed"
     },
     {
      "do": "choice",
@@ -4667,7 +4679,8 @@
      "speaker": "ali",
      "text": "我知道啊。所以我才問妳餓不餓。",
      "ja": "知ってる。だからお腹すいてないか聞いてるの。",
-     "en": "I know. That's why I'm asking if you're hungry."
+     "en": "I know. That's why I'm asking if you're hungry.",
+     "mood": "relaxed"
     },
     {
      "do": "choice",
@@ -4793,7 +4806,8 @@
      "speaker": "ali",
      "text": "好啊，那我就一個人吃兩人份。",
      "ja": "いいよ。じゃあ二人前、私が一人で食べちゃうから。",
-     "en": "Fine. Then I'll eat for two."
+     "en": "Fine. Then I'll eat for two.",
+     "mood": "relaxed"
     },
     {
      "do": "choice",
@@ -5046,7 +5060,8 @@
      "speaker": "ali",
      "text": "有啊，我烤過一次，整個月的薪水都不見了。",
      "ja": "あるよ。一回あぶったら、給料ひと月分が消えた。",
-     "en": "Once. There went a whole month's pay."
+     "en": "Once. There went a whole month's pay.",
+     "mood": "relaxed"
     },
     {
      "do": "wait",
@@ -5057,7 +5072,8 @@
      "speaker": "rin",
      "text": "……湯還可以。",
      "ja": "……スープは悪くなかった。",
-     "en": "...The soup was all right."
+     "en": "...The soup was all right.",
+     "mood": "relaxed"
     },
     {
      "do": "fade",
@@ -5112,7 +5128,8 @@
      "speaker": "rin",
      "text": "……我錢不夠，明天才會拿到錢。",
      "ja": "……足りない。金が入るのは明日だ。",
-     "en": "...I'm short. I don't get my money till tomorrow."
+     "en": "...I'm short. I don't get my money till tomorrow.",
+     "mood": "troubled"
     },
     {
      "do": "say",
@@ -5326,7 +5343,8 @@
      "speaker": "ali",
      "text": "妳的字好醜。",
      "ja": "字、下手だね。",
-     "en": "Your handwriting's terrible."
+     "en": "Your handwriting's terrible.",
+     "mood": "relaxed"
     },
     {
      "do": "move",
@@ -5630,7 +5648,8 @@
      "speaker": "ali",
      "text": "好啊，妳慢慢想，麵會糊掉而已。",
      "ja": "ゆっくりどうぞ。麺がのびるだけだから。",
-     "en": "Take your time. The noodles are just going soggy, that's all."
+     "en": "Take your time. The noodles are just going soggy, that's all.",
+     "mood": "relaxed"
     },
     {
      "do": "fade",
@@ -5790,7 +5809,8 @@
      "speaker": "ali",
      "text": "不用啦。我很少請客，妳再問我就要反悔了。",
      "ja": "いいってば。私が奢るなんて滅多にないんだから。それ以上聞くと気が変わるよ。",
-     "en": "No, really. I hardly ever treat anyone. Ask me again and I'll change my mind."
+     "en": "No, really. I hardly ever treat anyone. Ask me again and I'll change my mind.",
+     "mood": "relaxed"
     },
     {
      "do": "choice",
@@ -5900,14 +5920,16 @@
      "speaker": "rin",
      "text": "那我欠妳一碗麵。",
      "ja": "じゃあ、麺一杯借りだ。",
-     "en": "Then I owe you a bowl of noodles."
+     "en": "Then I owe you a bowl of noodles.",
+     "mood": "relaxed"
     },
     {
      "do": "say",
      "speaker": "ali",
      "text": "好啊，那妳下次要記得來還，我會幫妳留位子。",
      "ja": "いいよ。じゃあ次、ちゃんと返しに来てね。席、取っておくから。",
-     "en": "Okay. Then make sure you come back and pay me. I'll save you a seat."
+     "en": "Okay. Then make sure you come back and pay me. I'll save you a seat.",
+     "mood": "relaxed"
     },
     {
      "do": "move",
@@ -6148,14 +6170,16 @@
      "speaker": "rin",
      "text": "那我欠妳一碗麵。",
      "ja": "じゃあ、麺一杯借りだ。",
-     "en": "Then I owe you a bowl of noodles."
+     "en": "Then I owe you a bowl of noodles.",
+     "mood": "relaxed"
     },
     {
      "do": "say",
      "speaker": "ali",
      "text": "好啊，那妳下次要記得來還，我會幫妳留位子。",
      "ja": "いいよ。じゃあ次、ちゃんと返しに来てね。席、取っておくから。",
-     "en": "Okay. Then make sure you come back and pay me. I'll save you a seat."
+     "en": "Okay. Then make sure you come back and pay me. I'll save you a seat.",
+     "mood": "relaxed"
     },
     {
      "do": "move",
@@ -6315,14 +6339,16 @@
      "speaker": "rin",
      "text": "怎麼連麵裡面都有梨子？妳到底是有多喜歡梨子啊。",
      "ja": "麺にまで梨？　どれだけ梨が好きなの。",
-     "en": "Pear in the noodles too? Just how much do you like pears?"
+     "en": "Pear in the noodles too? Just how much do you like pears?",
+     "mood": "relaxed"
     },
     {
      "do": "say",
      "speaker": "ali",
      "text": "我以後想自己擺攤賣這個，不好吃的話妳要老實跟我講。",
      "ja": "いつか自分の屋台でこれを出すの。まずかったら言ってね。",
-     "en": "I want to sell this at my own stall someday. If it's bad, tell me straight."
+     "en": "I want to sell this at my own stall someday. If it's bad, tell me straight.",
+     "mood": "relaxed"
     },
     {
      "do": "reach",
@@ -6463,7 +6489,8 @@
      "speaker": "rin",
      "text": "有點太甜了。……還有湯嗎？",
      "ja": "甘すぎ。……スープ、まだある？",
-     "en": "It's kind of too sweet. ...Is there any soup left?"
+     "en": "It's kind of too sweet. ...Is there any soup left?",
+     "mood": "relaxed"
     }
    ],
    "pose_policy": "supported",
@@ -6520,7 +6547,8 @@
      "speaker": "ali",
      "text": "妳來的路上應該有遇到穿黃衣服的人吧？他們也在找我。",
      "ja": "来る途中、黄色い服の連中に会ったでしょう。あの人たち、私も探してるの。",
-     "en": "You must have run into the ones in yellow on your way here. They're looking for me too."
+     "en": "You must have run into the ones in yellow on your way here. They're looking for me too.",
+     "mood": "troubled"
     },
     {
      "do": "say",
@@ -6534,7 +6562,8 @@
      "speaker": "ali",
      "text": "我有借就一定會還。可是我明明付過的錢，他們又跟我算了一次。",
      "ja": "借りた分は返すよ。でも、もう払った分をまた数えられてる。",
-     "en": "What I borrow, I pay back. But I already paid, and they charged me for it again."
+     "en": "What I borrow, I pay back. But I already paid, and they charged me for it again.",
+     "mood": "troubled"
     },
     {
      "do": "wait",
@@ -6595,7 +6624,8 @@
      "speaker": "ali",
      "text": "沒事也可以來。",
      "ja": "用がなくても来ていいよ。",
-     "en": "You don't need a reason to come."
+     "en": "You don't need a reason to come.",
+     "mood": "relaxed"
     },
     {
      "do": "say",
@@ -6609,7 +6639,8 @@
      "speaker": "ali",
      "text": "那就有事的時候順便來。",
      "ja": "じゃあ、用のついでに来て。",
-     "en": "Then come by on your way there."
+     "en": "Then come by on your way there.",
+     "mood": "relaxed"
     },
     {
      "do": "fade",
@@ -6758,7 +6789,8 @@
      "speaker": "rin",
      "text": "幹，我嘴巴裡都是金屬的味道。",
      "ja": "くそ、口の中が金属くさい。",
-     "en": "Damn. My whole mouth tastes like metal."
+     "en": "Damn. My whole mouth tastes like metal.",
+     "mood": "troubled"
     },
     {
      "do": "wait",
@@ -6777,7 +6809,8 @@
      "speaker": "rin",
      "text": "這裡是哪裡？我平常不是在這裡醒的。",
      "ja": "ここどこ？　いつもの場所じゃない。",
-     "en": "Where is this? This isn't where I wake up."
+     "en": "Where is this? This isn't where I wake up.",
+     "mood": "troubled"
     },
     {
      "do": "say",
@@ -7071,7 +7104,8 @@
      "speaker": "rin",
      "text": "老K！水壺都燒乾了。",
      "ja": "老K！　やかん、空焚きだぞ。",
-     "en": "Old K! The kettle's boiled dry."
+     "en": "Old K! The kettle's boiled dry.",
+     "mood": "troubled"
     },
     {
      "do": "move",
@@ -7169,7 +7203,8 @@
      "speaker": "rin",
      "text": "你燒多久了？手給我看一下。",
      "ja": "いつからつけてた？　手、見せて。",
-     "en": "How long's it been on? Let me see your hands."
+     "en": "How long's it been on? Let me see your hands.",
+     "mood": "troubled"
     },
     {
      "do": "move",
@@ -7551,7 +7586,8 @@
      "speaker": "rin",
      "text": "……剛剛啊。火是我關的。",
      "ja": "……さっきだよ。火を止めたの、私だろ。",
-     "en": "...Just now. I'm the one who turned the stove off."
+     "en": "...Just now. I'm the one who turned the stove off.",
+     "mood": "troubled"
     },
     {
      "do": "wait",
@@ -7576,7 +7612,8 @@
      "speaker": "rin",
      "text": "以後你要燒水就叫我，我來燒。",
      "ja": "これから湯を沸かすときは呼んで。私がやる。",
-     "en": "From now on, if you want hot water, call me. I'll do it."
+     "en": "From now on, if you want hot water, call me. I'll do it.",
+     "mood": "troubled"
     },
     {
      "do": "face",
@@ -8429,7 +8466,8 @@
      "speaker": "old_k",
      "text": "這個不賣的。……妳也不要往裡面丟錢喔，那不是存錢筒。",
      "ja": "これは売らん。……金を入れるなよ、貯金箱じゃないんだ。",
-     "en": "Not for sale. ...And don't go dropping money in it. It's not a piggy bank."
+     "en": "Not for sale. ...And don't go dropping money in it. It's not a piggy bank.",
+     "mood": "troubled"
     }
    ],
    "when": {
@@ -8463,7 +8501,8 @@
      "speaker": "old_k",
      "text": "那一罐不要動喔。",
      "ja": "その缶には触るなよ。",
-     "en": "Leave that jar alone."
+     "en": "Leave that jar alone.",
+     "mood": "troubled"
     }
    ],
    "when": {
@@ -8743,7 +8782,8 @@
      "speaker": "rin",
      "text": "沒事，我們晚點再說。",
      "ja": "いい。あとで話そう。",
-     "en": "Never mind. We'll talk later."
+     "en": "Never mind. We'll talk later.",
+     "mood": "troubled"
     },
     {
      "do": "say",
@@ -9911,21 +9951,24 @@
      "speaker": "rin",
      "text": "那裡下午有太陽，你衣服才會乾。",
      "ja": "あそこなら午後に日が入る。洗濯物も乾くだろ。",
-     "en": "It gets sun in the afternoon there, so your clothes would actually dry."
+     "en": "It gets sun in the afternoon there, so your clothes would actually dry.",
+     "mood": "relaxed"
     },
     {
      "do": "say",
      "speaker": "old_k",
      "text": "我在這裡住得很好啊，衣服多晾幾天就乾了。",
      "ja": "わしはここで十分だ。洗濯物は何日か余分に干しときゃ乾く。",
-     "en": "I'm fine right here. Hang the clothes a few more days and they dry."
+     "en": "I'm fine right here. Hang the clothes a few more days and they dry.",
+     "mood": "relaxed"
     },
     {
      "do": "say",
      "speaker": "rin",
      "text": "你有多久沒曬到太陽了？……那一成我會照樣給你，你不要把我的保單停掉。",
      "ja": "最後に日に当たったの、いつだよ？　……一割はちゃんと渡すから、保険は切るなよ。",
-     "en": "When's the last time you saw the sun? ...You'll get your ten percent. Just don't let my policy lapse."
+     "en": "When's the last time you saw the sun? ...You'll get your ten percent. Just don't let my policy lapse.",
+     "mood": "relaxed"
     },
     {
      "do": "reach",
@@ -9976,7 +10019,8 @@
      "speaker": "old_k",
      "text": "後面剛收了一批靶，妳去試試看，試完再來吃飯。",
      "ja": "裏に的をひと山仕入れた。試してきてくれ。終わったら飯だ。",
-     "en": "I just took in a batch of targets out back. Go try them out, then come eat."
+     "en": "I just took in a batch of targets out back. Go try them out, then come eat.",
+     "mood": "relaxed"
     },
     {
      "do": "reach",
@@ -10063,7 +10107,8 @@
      "speaker": "old_k",
      "text": "因為很便宜嘛。工具放在搬貨台上，妳跳上去拿一下，我的腰上不去了喔。",
      "ja": "安かったんだよ。道具は荷台の上だ。跳んで取ってくれ、わしの腰じゃ上がれん。",
-     "en": "It was cheap. Tools are up on the loading platform. You jump up and get them. My back won't do it."
+     "en": "It was cheap. Tools are up on the loading platform. You jump up and get them. My back won't do it.",
+     "mood": "relaxed"
     }
    ]
   },
@@ -10086,7 +10131,8 @@
      "speaker": "rin",
      "text": "窗戶真大。",
      "ja": "窓、でかいな。",
-     "en": "Those are big windows."
+     "en": "Those are big windows.",
+     "mood": "relaxed"
     }
    ]
   },
@@ -10212,7 +10258,8 @@
      "speaker": "old_k",
      "text": "停停停，機器我關掉了。妳有沒有怎麼樣？",
      "ja": "止めた、止めた、機械は切ったぞ。どこか打ったか？",
-     "en": "Stop, stop, it's off. You hurt?"
+     "en": "Stop, stop, it's off. You hurt?",
+     "mood": "troubled"
     },
     {
      "speaker": "rin",
@@ -10224,7 +10271,8 @@
      "speaker": "old_k",
      "text": "好好好，這次不算。下次妳看到燈亮，就要舉盾喔。",
      "ja": "よしよし、なしだ。次はランプがついたら盾を上げるんだぞ。",
-     "en": "All right, all right, it doesn't count. Next time you see the light, get your shield up."
+     "en": "All right, all right, it doesn't count. Next time you see the light, get your shield up.",
+     "mood": "relaxed"
     }
    ]
   },
@@ -10403,7 +10451,8 @@
      "speaker": "old_k",
      "text": "妳叫她也下來一起吃啦，我飯煮太多了喔。",
      "ja": "あいつも下りてきて食うように言え。炊きすぎたんだ。",
-     "en": "Tell her to come down and eat with us. I made too much."
+     "en": "Tell her to come down and eat with us. I made too much.",
+     "mood": "relaxed"
     }
    ]
   },
@@ -10608,7 +10657,8 @@
      "speaker": "old_k",
      "text": "妳是不敢吃紅蘿蔔喔。",
      "ja": "お前はにんじんだな。",
-     "en": "With you, it's carrots."
+     "en": "With you, it's carrots.",
+     "mood": "relaxed"
     },
     {
      "speaker": "rin",
@@ -10671,7 +10721,8 @@
      "speaker": "rin",
      "text": "……我等一下遇到再講。",
      "ja": "……会ったら言う。",
-     "en": "...I'll tell her when I see her."
+     "en": "...I'll tell her when I see her.",
+     "mood": "troubled"
     }
    ]
   },
@@ -10746,7 +10797,8 @@
      "speaker": "rin",
      "text": "……妳去巢蛋當舖問問看。",
      "ja": "……巣卵質店で聞いてみて。",
-     "en": "...Try asking at the Nest Egg."
+     "en": "...Try asking at the Nest Egg.",
+     "mood": "troubled"
     },
     {
      "speaker": "flyer",
@@ -10786,7 +10838,8 @@
      "speaker": "rin",
      "text": "……什麼顏色的？",
      "ja": "……何色の？",
-     "en": "...What color was it?"
+     "en": "...What color was it?",
+     "mood": "troubled"
     },
     {
      "speaker": "flyer",
@@ -11012,7 +11065,8 @@
      "speaker": "rin",
      "text": "比之前還亮欸。這顆電池是哪裡來的？",
      "ja": "前より明るい。この電池、どこにあったの？",
-     "en": "It's brighter than before. Where did you get this battery?"
+     "en": "It's brighter than before. Where did you get this battery?",
+     "mood": "relaxed"
     },
     {
      "speaker": "old_k",
@@ -11098,7 +11152,8 @@
      "speaker": "rin",
      "text": "他摔到水裡，箱子也泡爛了。",
      "ja": "水に落ちたよ。箱の中身もだめになった。",
-     "en": "He fell in the water. The box got ruined too."
+     "en": "He fell in the water. The box got ruined too.",
+     "mood": "troubled"
     },
     {
      "speaker": "flyer",
@@ -11362,7 +11417,8 @@
      "speaker": "old_k",
      "text": "這張收據是誰的？",
      "ja": "この受領証は誰のだ？",
-     "en": "Whose receipt is this?"
+     "en": "Whose receipt is this?",
+     "mood": "troubled"
     },
     {
      "do": "say",
@@ -11392,7 +11448,8 @@
      "speaker": "old_k",
      "text": "喔。我看到收據，還以為是妳的。",
      "ja": "そうか。受領証が見えたんで、お前のかと思った。",
-     "en": "Oh. I saw the receipt and thought it was yours."
+     "en": "Oh. I saw the receipt and thought it was yours.",
+     "mood": "troubled"
     },
     {
      "do": "say",
@@ -12022,7 +12079,8 @@
      "speaker": "rin",
      "text": "……她又不知道在我這裡。",
      "ja": "……私が持ってるなんて、あの人は知らないし。",
-     "en": "...She doesn't know I have it."
+     "en": "...She doesn't know I have it.",
+     "mood": "troubled"
     },
     {
      "do": "reach",
@@ -12556,7 +12614,8 @@
      "speaker": "rin",
      "text": "那裡下午有太陽，你衣服才會乾。",
      "ja": "あそこなら午後に日が入る。洗濯物も乾くだろ。",
-     "en": "It gets sun in the afternoon there, so your clothes would actually dry."
+     "en": "It gets sun in the afternoon there, so your clothes would actually dry.",
+     "mood": "relaxed"
     },
     {
      "do": "reach",
@@ -12575,7 +12634,8 @@
      "speaker": "old_k",
      "text": "我在這裡住得很好啊，衣服多晾幾天就乾了。",
      "ja": "わしはここで十分だ。洗濯物は何日か余分に干しときゃ乾く。",
-     "en": "I'm fine right here. Hang the clothes a few more days and they dry."
+     "en": "I'm fine right here. Hang the clothes a few more days and they dry.",
+     "mood": "relaxed"
     },
     {
      "do": "reach",
@@ -12606,7 +12666,8 @@
      "speaker": "rin",
      "text": "你有多久沒曬到太陽了？……那一成我會照樣給你，你不要把我的保單停掉。",
      "ja": "最後に日に当たったの、いつだよ？　……一割はちゃんと渡すから、保険は切るなよ。",
-     "en": "When's the last time you saw the sun? ...You'll get your ten percent. Just don't let my policy lapse."
+     "en": "When's the last time you saw the sun? ...You'll get your ten percent. Just don't let my policy lapse.",
+     "mood": "relaxed"
     },
     {
      "do": "wait",
@@ -12646,7 +12707,8 @@
      "speaker": "old_k",
      "text": "保單不會停啦。妳站起來滑一下，我看有沒有亮。",
      "ja": "保険は止めんよ。立って一回滑ってみな。光るか見てやる。",
-     "en": "I won't stop the policy. Get up and give it a slide, so I can see if it lights."
+     "en": "I won't stop the policy. Get up and give it a slide, so I can see if it lights.",
+     "mood": "relaxed"
     },
     {
      "do": "fade",

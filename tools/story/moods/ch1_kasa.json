@@ -1,0 +1,140 @@
+{
+ "ch1_t_ali_2_ordered": {
+  "因為我放了梨子。以前有個人都這樣煮給我喝。": "relaxed"
+ },
+ "ch1_t_ali_2_sit": {
+  "因為我放了梨子。以前有個人都這樣煮給我喝。": "relaxed"
+ },
+ "ch1_t_ali_evening_close": {
+  "我在等我的麵啊，外面那攤每天都會幫我留一碗。妳要不要一起吃？": "relaxed"
+ },
+ "ch1_t_ali_death_topic": {
+  "妳不問我今天怎麼死的？": "troubled",
+  "……不想。": "troubled"
+ },
+ "ch1_t_supper_choice_ordered": {
+  "妳留下來陪我吃，那兩百就不用給了。一個人吃麵很無聊欸。": "relaxed",
+  "如果妳要先走，就現在付給我。錢不夠的話，先欠著也可以。": "relaxed"
+ },
+ "ch1_t_supper_choice_none": {
+  "我知道啊。所以我才問妳餓不餓。": "relaxed"
+ },
+ "ch1_t_supper_leave_options": {
+  "好啊，那我就一個人吃兩人份。": "relaxed"
+ },
+ "ch1_t_supper_paid_goodbye": {
+  "有啊，我烤過一次，整個月的薪水都不見了。": "relaxed",
+  "……湯還可以。": "relaxed"
+ },
+ "ch1_t_supper_insufficient": {
+  "……我錢不夠，明天才會拿到錢。": "troubled"
+ },
+ "ch1_t_supper_tab": {
+  "妳的字好醜。": "relaxed"
+ },
+ "ch1_t_supper_return": {
+  "好啊，妳慢慢想，麵會糊掉而已。": "relaxed"
+ },
+ "ch1_t_supper_host_prompt": {
+  "不用啦。我很少請客，妳再問我就要反悔了。": "relaxed"
+ },
+ "ch1_t_supper_stay_host": {
+  "那我欠妳一碗麵。": "relaxed",
+  "好啊，那妳下次要記得來還，我會幫妳留位子。": "relaxed"
+ },
+ "ch1_t_supper_stay_host_none": {
+  "那我欠妳一碗麵。": "relaxed",
+  "好啊，那妳下次要記得來還，我會幫妳留位子。": "relaxed"
+ },
+ "ch1_t_supper_stay_meal": {
+  "怎麼連麵裡面都有梨子？妳到底是有多喜歡梨子啊。": "relaxed",
+  "我以後想自己擺攤賣這個，不好吃的話妳要老實跟我講。": "relaxed",
+  "有點太甜了。……還有湯嗎？": "relaxed"
+ },
+ "ch1_t_supper_stay_address": {
+  "妳來的路上應該有遇到穿黃衣服的人吧？他們也在找我。": "troubled",
+  "我有借就一定會還。可是我明明付過的錢，他們又跟我算了一次。": "troubled",
+  "沒事也可以來。": "relaxed",
+  "那就有事的時候順便來。": "relaxed"
+ },
+ "ch1_c09_wake": {
+  "幹，我嘴巴裡都是金屬的味道。": "troubled",
+  "這裡是哪裡？我平常不是在這裡醒的。": "troubled"
+ },
+ "ch1_c14_home": {
+  "老K！水壺都燒乾了。": "troubled",
+  "你燒多久了？手給我看一下。": "troubled",
+  "……剛剛啊。火是我關的。": "troubled",
+  "以後你要燒水就叫我，我來燒。": "troubled"
+ },
+ "ch1_t_label_fare_revisit": {
+  "那一罐不要動喔。": "troubled"
+ },
+ "ch1_t_label_fare": {
+  "這個不賣的。……妳也不要往裡面丟錢喔，那不是存錢筒。": "troubled"
+ },
+ "ch1_t_lamp_voice_later": {
+  "沒事，我們晚點再說。": "troubled"
+ },
+ "ch1_p01_door": {
+  "那裡下午有太陽，你衣服才會乾。": "relaxed",
+  "我在這裡住得很好啊，衣服多晾幾天就乾了。": "relaxed",
+  "你有多久沒曬到太陽了？……那一成我會照樣給你，你不要把我的保單停掉。": "relaxed",
+  "後面剛收了一批靶，妳去試試看，試完再來吃飯。": "relaxed"
+ },
+ "ch1_o_battery": {
+  "那裡下午有太陽，你衣服才會乾。": "relaxed",
+  "我在這裡住得很好啊，衣服多晾幾天就乾了。": "relaxed",
+  "你有多久沒曬到太陽了？……那一成我會照樣給你，你不要把我的保單停掉。": "relaxed",
+  "保單不會停啦。妳站起來滑一下，我看有沒有亮。": "relaxed"
+ },
+ "ch1_o_counter": {
+  "這張收據是誰的？": "troubled",
+  "喔。我看到收據，還以為是妳的。": "troubled"
+ },
+ "ch1_o_keep": {
+  "……她又不知道在我這裡。": "troubled"
+ },
+ "ch1_t_oldk_1": {
+  "他們接得再多，家裡有人煮好飯在等嗎？坐下來吃啦。": "relaxed"
+ },
+ "ch1_t_oldk_d1": {
+  "…又死了？": "troubled",
+  "臉都白成這樣了還路過。湯在鍋裡喔。": "troubled"
+ },
+ "ch1_t_oldk_d4": {
+  "這是這個月第幾次了？": "troubled",
+  "我不數怎麼知道米要買多少。": "troubled"
+ },
+ "ch1_p02_talk": {
+  "因為很便宜嘛。工具放在搬貨台上，妳跳上去拿一下，我的腰上不去了喔。": "relaxed"
+ },
+ "ch1_p02_catalog": {
+  "窗戶真大。": "relaxed"
+ },
+ "ch1_p04_fall": {
+  "停停停，機器我關掉了。妳有沒有怎麼樣？": "troubled",
+  "好好好，這次不算。下次妳看到燈亮，就要舉盾喔。": "relaxed"
+ },
+ "ch1_p06_call": {
+  "妳叫她也下來一起吃啦，我飯煮太多了喔。": "relaxed"
+ },
+ "ch1_t_rec_after": {
+  "妳是不敢吃紅蘿蔔喔。": "relaxed"
+ },
+ "ch1_t_rec_keep": {
+  "……我等一下遇到再講。": "troubled"
+ },
+ "ch1_t_rec_flyer_pawned": {
+  "……妳去巢蛋當舖問問看。": "troubled"
+ },
+ "ch1_t_rec_flyer_kept": {
+  "……什麼顏色的？": "troubled"
+ },
+ "ch1_t_tk_flyer_kept": {
+  "他摔到水裡，箱子也泡爛了。": "troubled"
+ },
+ "ch1_o_battery_lit": {
+  "比之前還亮欸。這顆電池是哪裡來的？": "relaxed"
+ }
+}
