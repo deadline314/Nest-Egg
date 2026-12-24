@@ -145,6 +145,19 @@
 - 招式種類（程式提供）：`lunge`（沿地面撲咬，到鍊子盡頭會被扯回；`stagger_on_end` 撲完失衡；`until_wall` 不看玩家、衝到撞上牆或落地物件為止，`crash_stagger` 撞上後暈幾秒，`front` 撞上去的部位離身體中心多遠）、`burst`（點射，`lock` 秒前鎖定瞄準）、`bark`（地面震波）、`missiles`（標記轟炸，落點不追蹤）、`pounce`（跳壓）。任何招式都可以設 `break_part`／`break_hits`：預兆中打中該部位幾次就打斷。新頭目先組合既有種類，參數不夠才加種類。
 - 每招可指定 `pose_windup`／`pose_act`，其他狀態用 `poses`：骨架外觀當成骨架動作 id，零件式外觀（例如四足的看門狗）當成零件動畫的狀態名；換外觀時只改資料。階段的 `hide_parts` 在零件式外觀藏起整個零件（例如打壞的砲塔）。
 - `phases` 依序排列，`until` 是這一階段結束的血量比例；最後一階段 `until` 為 0。每階段可設 `cooldown_scale`（兩招之間的待機倍率，節奏用）、`shift_time`（進入這一階段的停頓秒數，預設 1.2）、`shift_pose`（轉換時的姿勢）、`shift_blast`（轉換時在哪個零件上小爆一下，只有特效）。從拴著變成不拴著的轉換會自動演出鍊子繃斷。
+- 階段可以有 `beat`：進入這一階段時在原地演 2～4 秒（NE-650，規則見 [BOSS_BEATS.md](BOSS_BEATS.md) 第 2 節，程式是 `game/enemies/boss/boss_beat.gd`）。有 `beat` 就不用 `shift_time`／`shift_pose` 的停頓。雙方不受傷、按跳過直接到最後的樣子、第二次打只演最後不到 1 秒，都由程式處理，資料只寫內容：
+
+  | 欄位 | 內容 |
+  |---|---|
+  | `length`、`short` | 總長（最多 5 秒）；`short` 是第二次從第幾秒開始演，離結尾要不到 1 秒 |
+  | `first`、`slow` | 演完的第一招（要在這個階段的 `moves` 裡），預兆放慢幾倍（預設 2） |
+  | `poses`、`sounds`、`shakes` | `[秒, 姿勢]`、`[秒, 音效, 音量]`、`[秒, 幾像素, 幾秒]` |
+  | `toward`、`path` | 走向哪樣東西、停在它前面幾像素；`path` 是 `[秒, 往前, 往下]`。她擋在路上時自動停在她面前 |
+  | `face` | `[秒, player／away／keep／subject]`；`subject` 是 `toward` 的東西 |
+  | `camera` | `[秒, 看誰, 倍率]`，最後一筆一定是 `rin`。看的對象是 `rin`、`boss` 或頭目自己取的名字，`boss+can` 是兩個的中間 |
+  | `cues` | `[秒, 名稱]`，場上跟著發生的事 |
+
+  頭目的程式只要覆寫兩個函式：`beat_point(名稱)` 回傳鏡頭要看的東西在哪裡；`_beat_cue(名稱, 直接到最後)` 做那件事，第二個參數是真的時不要播動畫與聲音，直接變成演完的樣子。看門狗是範例；看畫面用 `--scenario=watchdog_beats --every=0.2`，加 `--again` 看短版、`--skip=1` 看跳過。
 - 提示由角色開口（NE-485）：階段的 `enter_scene`、`environment.scene`（第一次被環境機關打倒）、`environment.crash_scene`（第一次撞暈）填故事場景 id，有填就播那段場景（說話者在地圖上用氣泡、不在用通訊框，不鎖操作，整輪只講一次），沒填用對應的 `enter_toast`／`toast`／`crash_toast` 提示條。
 - `leash.front`：身體中心到最前端（口鼻）的距離，撲咬停下時最前端剛好在黃黑線上；沒寫用身體寬度的一半。
 - `leash.runup`：待機時離鍊子盡頭至少留多少助跑距離。沒留的話牠會慢慢走到盡頭，撲不出去，玩家就等不到「撲咬、扯回、露出背部」。

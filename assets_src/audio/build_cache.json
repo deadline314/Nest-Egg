@@ -437,6 +437,22 @@
    "fp": "5e6df5ce03a49095f6b6b258d15222578f69df47",
    "sha1": "a559ef01c4915179d4dbadd74910594185bcd569"
   },
+  "audio/sfx/can_crush_01.ogg": {
+   "fp": "945a78ee00c10bacfeff3bd5996e1bfa902de9e8",
+   "sha1": "3671b6ec46e9f43c538754c8bbecdd8892af0c26"
+  },
+  "audio/sfx/can_crush_02.ogg": {
+   "fp": "c6417e174c63dd93fffdc5432c19bc27e2130929",
+   "sha1": "a4078d1f4243bc5e87c75e43984c802284351d82"
+  },
+  "audio/sfx/can_tip_01.ogg": {
+   "fp": "fd9533fab4edfdcb4466083015b87779a38dd9df",
+   "sha1": "0ee56bba6bd102f5efe6107c8ccbd205cb0fb93c"
+  },
+  "audio/sfx/can_tip_02.ogg": {
+   "fp": "9d90c940c7c4750a06376b362c95aebbe14981f4",
+   "sha1": "8b203be86114cce90550c8e44a53581734cd8646"
+  },
   "audio/sfx/ch2_radio_static_01.ogg": {
    "fp": "1f40eea3dcc4c174af79e4f7b26345c79d485929",
    "sha1": "f16a16cd00ed184fa5acd767873053cb87c0c38a"
@@ -668,6 +684,14 @@
   "audio/sfx/death_player_01.ogg": {
    "fp": "c372707dde79b8a3035eb2c6f568c22c6d4c59c7",
    "sha1": "b891d57e660ca5efd46e591dc9dd02d48f1e2eea"
+  },
+  "audio/sfx/dock_drag_01.ogg": {
+   "fp": "78f1f1dfa75ee57712cdc3cf58f762e230c0f0d1",
+   "sha1": "b1d8d1df407fc26eb0d3f80986b1e3d7cbe62347"
+  },
+  "audio/sfx/dock_drag_02.ogg": {
+   "fp": "2e7322562eacc2188fae0464c09b7c686950b1ed",
+   "sha1": "65cd4e600062a6e9f697f09c63d96c4d64fb6d6f"
   },
   "audio/sfx/door_locked_01.ogg": {
    "fp": "63e0eb1148384bb07f26968a78567346e9a3f3b7",

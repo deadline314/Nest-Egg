@@ -18,6 +18,9 @@ const SIZE := Vector2(104, 46)
 const HANG := 112.0
 const SLIP := 12.0
 const SLIP_NEAR := 70.0
+## 底座拔起來的那一震，門片再掉這麼多，上面的縫漏進外面的光。
+const SAG := 14.0
+const LEAK_COLOR := Color(0.62, 0.78, 0.95)
 const CEILING := 192.0
 const HOOK_HEALTH := 1
 const HOOK_AT := 40.0
@@ -34,6 +37,8 @@ var state := State.HANGING
 var _lift := HANG
 var _speed := 0.0
 var _slipped := false
+var _sagged := false
+var _leak: LightShaft
 var _swing := 0.0
 var _hooks: Array[Hurtbox] = []
 var _cut := [false, false]
@@ -95,7 +100,7 @@ func slip(quietly := false) -> void:
 	if _slipped or state != State.HANGING:
 		return
 	_slipped = true
-	_lift = HANG - SLIP
+	_lift = _hung()
 	_place()
 	if quietly:
 		return
@@ -103,6 +108,40 @@ func slip(quietly := false) -> void:
 	Fx.dust(global_position + Vector2(0.0, -CEILING + 8.0), 8, 50.0)
 	Sfx.play(&"shutter_slip", 0.0)
 	EventBus.world_noise.emit(global_position + Vector2(0.0, -_lift), 1.2)
+
+
+## 掛著時門片下緣離地多高。
+func _hung() -> float:
+	return HANG - SLIP - (SAG if _sagged else 0.0)
+
+
+## 遠處那一震：又鬆了一截，門楣上的縫漏進光來，從此看得到那扇門只剩兩個鉤子。
+func sag(quietly := false) -> void:
+	if _sagged or state != State.HANGING:
+		return
+	_slipped = true
+	_sagged = true
+	_lift = _hung()
+	_place()
+	_leak = LightShaft.new()
+	_leak.position = Vector2(-SIZE.x * 0.2, -CEILING + 4.0)
+	_leak.direction = Vector2(0.42, 1.0).normalized()
+	_leak.length = CEILING * 1.1
+	_leak.source_half_width = SIZE.x * 0.34
+	_leak.half_width = SIZE.x * 0.62
+	_leak.halo_radius = 0.0
+	_leak.crisp = false
+	_leak.color = LEAK_COLOR
+	_leak.floor_y = global_position.y
+	add_child(_leak)
+	if quietly:
+		return
+	_swing = 1.0
+	_leak.intensity = 0.0
+	create_tween().tween_property(_leak, "intensity", 1.0, 0.25)
+	Fx.dust(global_position + Vector2(0.0, -CEILING + 8.0), 14, 60.0)
+	Feel.shake(3.0, 0.25, Vector2.ZERO, global_position)
+	Sfx.play(&"shutter_slip", 0.0)
 
 
 ## 牠一步一步跑近：掛著的門片抖一下，近了才掉灰。
@@ -144,7 +183,7 @@ func _hang_again() -> void:
 	state = State.HANGING
 	_rest = LIE
 	_hump = 0.0
-	_lift = HANG - SLIP
+	_lift = _hung()
 	_cut = [false, false]
 	for hook in _hooks:
 		hook.health.is_dead = false
@@ -174,8 +213,8 @@ func _physics_process(delta: float) -> void:
 				EventBus.world_noise.emit(global_position, 2.0)
 				fell.emit()
 		State.RISING:
-			_lift = move_toward(_lift, HANG - SLIP, (HANG - LIE) / RISE_TIME * delta)
-			if _lift >= HANG - SLIP:
+			_lift = move_toward(_lift, _hung(), (HANG - LIE) / RISE_TIME * delta)
+			if _lift >= _hung():
 				_hang_again()
 	_place()
 	queue_redraw()

@@ -70,6 +70,8 @@ PIECES = {
     "watchdog__shutter_flat_left": "flat",
     "watchdog__shutter_flat_right": "flat",
     "watchdog__guard_whistle": "pillow",
+    "watchdog__can_standing": "pillow",
+    "watchdog__can_flat": "pillow",
     "yong__ledger": "pillow",
     "yong__ledger_open": "pillow",
     "yong__ledger_torn": "pillow",

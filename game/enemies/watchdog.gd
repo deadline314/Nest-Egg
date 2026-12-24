@@ -109,6 +109,12 @@ const BEAM_HOP := 24.0
 ## 第三段：每跑多遠踩一步、多遠以內聽得到、門片跟著震。
 const STRIDE := 46.0
 const STEPS_REACH := 620.0
+## 臉上兩盞燈在頭骨座標的位置（小的、眼睛）；嘴在下顎骨座標的位置。
+const LAMPS: Array[Vector2] = [Vector2(5.9, -2.6), Vector2(9.6, -4.6)]
+const MOUTH := Vector2(13.0, 1.0)
+## 剛瞎的時候頭慢慢轉：幅度、來回一趟幾秒。
+const BLIND_SWEEP := 0.34
+const BLIND_SWEEP_TIME := 2.6
 
 ## 這裡沒有橫梁（試招用的空場地）就是 null，照原本的鍊子打。
 var chain: WatchdogChain
@@ -154,6 +160,12 @@ var _beam_heard := 0.0
 var _beam_hit := false
 var _stride_left := 0.0
 var _eye: Sprite2D
+## 換階段那一小段（NE-650）：會被吹倒的空罐、臉上兩盞燈各還剩多亮、罐子響了多久。
+var _cans: Array[WatchdogCan] = []
+var _can: WatchdogCan
+var _lamps: Array[Sprite2D] = []
+var _lamps_lit := [false, false]
+var _pricked := -1.0
 
 
 func _setup_states() -> void:
@@ -210,6 +222,11 @@ func _place_scene() -> void:
 	if not whistle.setup(self):
 		whistle.queue_free()
 		whistle = null
+	for tile: float in pattern.hooks.get("can_tiles", []):
+		var can := WatchdogCan.new()
+		can.position = Vector2(tile * TILE, _anchor.y)
+		get_parent().add_child(can)
+		_cans.append(can)
 	add_to_group(WorldState.GROUP)
 	_apply_saved()
 
@@ -227,7 +244,7 @@ func _physics_process(delta: float) -> void:
 		return
 	if contact != null:
 		# 撞橫梁的那一跳不咬人：隔著鋼梁碰不到上面的她。
-		contact.active = not HARMLESS.has(fsm.current) and not (_move_id == &"beam" and fsm.is_in(&"act"))
+		contact.active = not HARMLESS.has(fsm.current) and not is_opening() and not (_move_id == &"beam" and fsm.is_in(&"act"))
 	if _look_left > 0.0:
 		_look_back(delta)
 	if _spared:
@@ -617,7 +634,7 @@ func _idle_tick(delta: float) -> void:
 		return
 	if ears.has_clue() and ears.fresh and _retreat_left <= 0.0:
 		ears.fresh = false
-		_move_id = &"seek" if absf(ears.at.x - _anchor.x) < pattern.leash_length + NOSE else (&"missiles" if is_part_broken(GUN) else &"burst")
+		_move_id = &"seek" if is_opening() or absf(ears.at.x - _anchor.x) < pattern.leash_length + NOSE else (&"missiles" if is_part_broken(GUN) else &"burst")
 		_last_move = _move_id
 		_start_move()
 		return
@@ -1048,6 +1065,10 @@ func _apply_saved() -> void:
 	_apply_phase(int(state.get("phase", 0)), false)
 	if phase == BLIND and dock != null:
 		dock.listen(true)
+	if phase > 0 and not _cans.is_empty():
+		_pick_can().flatten()
+	if phase == LOOSE and shutter != null:
+		shutter.sag(true)
 	if bool(state.get("spared", false)):
 		_rest_for_good()
 	elif not _broken.is_empty() or phase > 0:
@@ -1139,6 +1160,9 @@ func _drive_creature(delta: float) -> void:
 	if creature == null:
 		return
 	_light_eye()
+	if beat() != null and beat().playing and is_finite(beat().elapsed()):
+		_act_beat(delta)
+		return
 	if _move_id == &"beam" and fsm.is_in(&"windup"):
 		_ear_angle = lerpf(_ear_angle, EAR_TURN, minf(1.0, delta * 22.0))
 		_head_angle = lerpf(_head_angle, -HEAD_TILT, minf(1.0, delta * 12.0))
@@ -1169,17 +1193,134 @@ func _light_eye() -> void:
 	if _eye == null:
 		if not lit:
 			return
-		_eye = Sprite2D.new()
-		_eye.top_level = true
-		_eye.texture = LightKit.soft_texture()
-		_eye.material = LightKit.additive_emissive_material()
-		_eye.scale = Vector2.ONE * 5.0 / _eye.texture.get_width()
-		_eye.modulate = LightKit.glow(Palette.DANGER, 0.9)
-		_eye.z_index = WorldLayers.CHARACTERS_TOP
-		add_child(_eye)
+		_eye = _new_lamp()
 	_eye.visible = lit
 	if lit:
 		_eye.global_position = creature.eye_global()
+
+
+func _new_lamp() -> Sprite2D:
+	var lamp := Sprite2D.new()
+	lamp.top_level = true
+	lamp.texture = LightKit.soft_texture()
+	lamp.material = LightKit.additive_emissive_material()
+	lamp.scale = Vector2.ONE * 5.0 / lamp.texture.get_width()
+	lamp.modulate = LightKit.glow(Palette.DANGER, 0.9)
+	lamp.z_index = WorldLayers.CHARACTERS_TOP
+	add_child(lamp)
+	return lamp
+
+
+# ---------------------------------------------------------------------------
+# 換階段的演出（資料 phases[].beat）
+# ---------------------------------------------------------------------------
+
+func beat_point(what: StringName) -> Vector2:
+	match what:
+		&"can":
+			return _can.global_position + Vector2(0.0, -24.0) if _can != null else Vector2.INF
+		&"dock":
+			return (dock.dragged if dock.state == WatchdogDock.State.TORN else dock.feet()) + Vector2(0.0, -34.0) if dock != null else Vector2.INF
+		&"shutter":
+			return shutter.global_position + Vector2(0.0, -112.0) if shutter != null else Vector2.INF
+	return Vector2.INF
+
+
+## 牠衝過去的時候不會穿過她：挑離她最遠的那一個。
+func _pick_can() -> WatchdogCan:
+	var player := _player()
+	var best := _cans[0]
+	for can in _cans:
+		if player != null and absf(can.global_position.x - player.global_position.x) > absf(best.global_position.x - player.global_position.x):
+			best = can
+	return best
+
+
+func _phase_shift_enter() -> void:
+	if phase == BLIND and not _cans.is_empty():
+		_can = _pick_can()
+	_pricked = -1.0
+	super._phase_shift_enter()
+
+
+func _on_beat_ended(told: Dictionary) -> void:
+	super._on_beat_ended(told)
+	ears.forget()  # 演的時候聽到的不算
+	_roam_x = global_position.x  # 先站著聽，不馬上走開
+	_roam_wait = ROAM_PAUSE.y
+	for lamp in _lamps:
+		lamp.visible = false
+
+
+func _beat_cue(cue: StringName, settled: bool) -> void:
+	match cue:
+		&"lamps":
+			_lamps_lit = [not settled, not settled]
+		&"lamp_small_out", &"lamp_eye_out":
+			_lamps_lit[0 if cue == &"lamp_small_out" else 1] = false
+			if not settled:
+				Sfx.play(&"switch", -10.0, 0.0, 0, 0.7)
+		&"can_lit":
+			if _can != null and not settled:
+				_can.light_up()
+		&"can_tips":
+			if _can != null and not settled:
+				_can.tip(signf(_can.global_position.x - global_position.x))
+				Fx.dust(_can.global_position, 3, 40.0)
+		&"can_heard":
+			_pricked = -1.0 if settled or _can == null else 0.0
+		&"can_bitten":
+			if _can == null:
+				return
+			if settled:
+				_can.flatten()
+				return
+			_can.bite(_mouth_point)
+			Fx.sparks(_mouth_point(), Palette.WARNING, 5, 120.0, 0.25, Vector2(facing, -0.6), 1.2, 300.0)
+		&"door_sags":
+			if shutter != null:
+				shutter.sag(settled)
+
+
+func _mouth_point() -> Vector2:
+	var jaw := creature.joint_of("jaw") if creature != null else null
+	return jaw.to_global(MOUTH) if jaw != null else _center() + Vector2(facing * 40.0, 0.0)
+
+
+## 瞎了：頭慢慢轉，找不到東西；罐子一響，耳朵先過去，頭再過去，身體最後（演出的 face）。
+func _act_beat(delta: float) -> void:
+	var ear := 0.0
+	var head := 0.0
+	if phase == BLIND:
+		if _pricked < 0.0:
+			head = BLIND_SWEEP * sin(beat().elapsed() * TAU / BLIND_SWEEP_TIME)
+			ear = 0.12 * sin(_anim_time * 1.7)
+		else:
+			_pricked += delta
+			var behind := -1.0 if (_can.global_position.x - global_position.x) * facing < 0.0 else 1.0
+			ear = EAR_TURN * behind
+			head = SNIFF_DROP if beat().pose() == &"bark" else (-HEAD_TILT * behind if _pricked > EAR_LEAD else 0.0)
+	_ear_angle = lerpf(_ear_angle, ear, minf(1.0, delta * 22.0))
+	_head_angle = lerpf(_head_angle, head, minf(1.0, delta * (14.0 if _pricked >= 0.0 else 4.0)))
+	_turn_ears()
+	_show_lamps(delta)
+
+
+## 頸圈扯掉之後臉上還亮著的兩盞，一盞一盞滅掉。
+func _show_lamps(delta: float) -> void:
+	var head := creature.joint_of("head")
+	if head == null:
+		return
+	for i in LAMPS.size():
+		if _lamps.size() <= i:
+			if not _lamps_lit[i]:
+				continue
+			_lamps.append(_new_lamp())
+		var lamp := _lamps[i]
+		lamp.visible = true
+		lamp.global_position = head.to_global(LAMPS[i])
+		# 滅之前先閃一下：亮度往下掉，中間抖。
+		lamp.modulate.a = 1.0 if _lamps_lit[i] else maxf(0.0, lamp.modulate.a - delta * 3.2 * randf_range(0.0, 2.0))
 
 
 func _turn_ears() -> void:

@@ -4248,6 +4248,41 @@
    ],
    "volume_db": -6.8,
    "note": "NE-634：從老鬼腰上扯走銅哨子：衣服被拉一下，短鍊子繃直，斷開叮一聲"
+  },
+  "can_tip": {
+   "files": [
+    "res://audio/sfx/can_tip_01.ogg",
+    "res://audio/sfx/can_tip_02.ogg"
+   ],
+   "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+   "volume_db": -4.0,
+   "note": "NE-650：空罐被風吹倒在水泥地上，彈一下、晃兩下"
+  },
+  "can_crush": {
+   "files": [
+    "res://audio/sfx/can_crush_01.ogg",
+    "res://audio/sfx/can_crush_02.ogg"
+   ],
+   "pack": [
+    "oga_27-metal-audio-samples-sfx",
+    "oga_5-break-crunch-impacts",
+    "oga_75-cc0-breaking-falling-hit-sfx"
+   ],
+   "volume_db": -3.0,
+   "note": "NE-650：看門狗一口把空罐咬扁"
+  },
+  "dock_drag": {
+   "files": [
+    "res://audio/sfx/dock_drag_01.ogg",
+    "res://audio/sfx/dock_drag_02.ogg"
+   ],
+   "pack": [
+    "oga_27-metal-audio-samples-sfx",
+    "oga_68-workshop-sounds",
+    "oga_75-cc0-breaking-falling-hit-sfx"
+   ],
+   "volume_db": -2.0,
+   "note": "NE-650：看門狗走一步，後面拖著的底座在地上刮一聲"
   }
  }
 }

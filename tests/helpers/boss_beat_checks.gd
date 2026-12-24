@@ -1,0 +1,108 @@
+class_name BossBeatChecks
+extends RefCounted
+## 頭目換階段的短演出（NE-650）：雙方不受傷、可以跳過、看過的只剩一秒、演完第一招是新招而且慢一倍。
+## 規則對每個頭目的資料都查；真的演一次用看門狗。
+
+
+static func run(suite: EnemySuiteBase) -> void:
+	_data(suite)
+	var dog := await _blinded(suite)
+	if dog == null:
+		return
+	await _first_time(suite, dog)
+	await suite.end_level(suite.level)
+	dog = await _blinded(suite, true)
+	suite.check(dog.beat() != null and dog.beat().spec["length"] - dog.beat().time < 1.0, "seen before, less than a second is left of it")
+	await suite.end_level(suite.level)
+	dog = await _blinded(suite)
+	await suite.physics_frames(20)
+	var cancel := InputEventAction.new()
+	cancel.action = &"ui_cancel"
+	cancel.pressed = true
+	dog.beat()._input(cancel)
+	await suite.physics_frames(3)
+	suite.check(dog.beat() == null and dog.fsm.is_in(&"idle") and not suite.level.player.is_watching(), "the skip key ends it at once and gives control back")
+	suite.check(dog._can != null and dog._can.state == WatchdogCan.State.FLAT, "what would have happened is there after a skip")
+	await suite.end_level(suite.level)
+
+
+static func _data(suite: EnemySuiteBase) -> void:
+	var bank: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/audio/sound_bank.json"))["sounds"]
+	var flags := BossBeat.flag_defaults()
+	suite.check(flags.has("saw_beat_watchdog_default_1") and flags.has("saw_beat_watchdog_default_2"), "both beats of the watchdog have a declared flag: %s" % [flags.keys()])
+	for flag: String in flags:
+		suite.check(GameState.flag_defaults.get(flag) is bool, "%s is known to the save" % flag)
+	for file in DirAccess.get_files_at("res://data/bosses"):
+		var raw: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/bosses/" + file))
+		if not raw is Dictionary or not raw.get("phases") is Array:
+			continue
+		for entry: Dictionary in raw["phases"]:
+			if not entry.has("beat"):
+				continue
+			var moves: Array = entry.get("moves", []).map(func(id: String) -> StringName: return StringName(id))
+			suite.check(BossBeat.beat_problem(entry["beat"], moves) == "", "%s: %s" % [file, BossBeat.beat_problem(entry["beat"], moves)])
+			for row: Array in entry["beat"].get("sounds", []):
+				suite.check(bank.has(row[1]), "%s uses a sound that exists: %s" % [file, row[1]])
+	var good := {"length": 3.0, "short": 2.2, "first": "bite", "camera": [[0.0, "boss", 1.0], [2.5, "rin", 1.0]]}
+	suite.check(BossBeat.beat_problem(good, [&"bite"]) == "", "the smallest beat is a camera and a first move")
+	for change: Array in [["length", 9.0], ["first", "bark"], ["camera", [[0.0, "boss", 1.0]]], ["slow", 0.5], ["cues", [[0.5]]]]:
+		var bad := good.duplicate(true)
+		bad[change[0]] = change[1]
+		suite.check(BossBeat.beat_problem(bad, [&"bite"]).contains(change[0]), "a wrong %s is named" % change[0])
+
+
+## 倉庫裡，頸圈剛被扯掉的看門狗。
+static func _blinded(suite: EnemySuiteBase, seen := false) -> Watchdog:
+	EnemyEntrance.enabled = false
+	var dog := await WatchdogFightChecks._open(suite)
+	suite.check(dog != null and dog.chain != null, "the watchdog is in the warehouse")
+	if dog == null or dog.chain == null:
+		await suite.end_level(suite.level)
+		return null
+	WatchdogFightChecks._stand(suite, dog.chain.beam_x() - 150.0)
+	GameState.set_flag(&"saw_beat_watchdog_default_1", seen)
+	dog._wake()
+	dog.global_position.x = dog.chain.beam_x() - 60.0
+	dog.chain.half_turns = WatchdogChain.CAUGHT
+	dog.chain._turned = PI * WatchdogChain.CAUGHT
+	dog.fsm.transition(&"caught")
+	await suite.physics_frames(20)
+	EnemyEntrance.enabled = true
+	dog.break_part(&"collar")
+	await suite.physics_frames(2)
+	return dog
+
+
+static func _first_time(suite: EnemySuiteBase, dog: Watchdog) -> void:
+	var player := suite.level.player
+	suite.check(dog.beat() != null and dog.beat().playing and player.is_watching(), "losing the collar is shown, and the player watches")
+	var camera := suite.level.camera
+	suite.check(not camera.acquire_presentation_focus(suite, Vector2.ZERO), "the beat holds the camera")
+	var before := player.health.current
+	player.health.take_damage(DamageInfo.create(1, Combat.Team.ENEMY, &"test_beat"))
+	var leg := dog._parts_by_id[&"front_leg"].health
+	var leg_before := leg.current
+	leg.take_damage(DamageInfo.create(1, Combat.Team.PLAYER, &"test_beat"))
+	suite.check(player.health.current == before and leg.current == leg_before, "nobody is hurt while it plays")
+	var frames := 0
+	while dog.beat() != null and frames < 60 * 6:
+		await suite.physics_frames(1)
+		frames += 1
+	suite.check(frames > 60 * 2 and frames <= 60 * 4, "it takes two to four seconds (%.1f)" % (frames / 60.0))
+	suite.check(dog._can.state != WatchdogCan.State.STANDING, "the can is bitten flat")
+	suite.check(camera.acquire_presentation_focus(suite, camera.global_position), "the camera is free again")
+	camera.release_presentation_focus(suite)
+	suite.check(not player.is_watching() and dog.is_opening() and not dog.contact.active, "she can move again, and touching it is harmless until it strikes")
+	suite.check(absf(dog.global_position.x - player.global_position.x) > dog.data.body_size.x * 0.5 + 10.0, "it does not end up standing on her")
+	var waited := dog.global_position.x
+	await suite.physics_frames(20)
+	suite.check(not dog.fsm.is_in(&"windup"), "a silent player is not attacked (moved %.0f)" % (dog.global_position.x - waited))
+	dog.ears.hear(player.global_position, 1.0)
+	await suite.physics_frames(2)
+	suite.check(dog.fsm.is_in(&"windup") and dog._move_id == &"seek", "the first move is the new one (%s, %s)" % [dog.fsm.current, dog._move_id])
+	var slow := dog.telegraph_seconds(&"seek")
+	frames = 0
+	while dog.fsm.is_in(&"windup") and frames < 300:
+		await suite.physics_frames(1)
+		frames += 1
+	suite.check(dog.fsm.is_in(&"act") and is_equal_approx(dog.telegraph_seconds(&"seek") * 2.0, slow) and frames / 60.0 > slow * 0.85, "its warning takes twice as long, once (%.2f s)" % (frames / 60.0))

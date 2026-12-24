@@ -2169,6 +2169,8 @@
   "art/props/recorder/key.png": {"sha": "5b53ba65168d28bb", "verdict": "none", "read": "whole"},
   "art/props/recorder/reel.png": {"sha": "5663a7d32231690d", "verdict": "none", "read": "whole"},
   "art/props/recorder/side.png": {"sha": "b0e0353df73257a4", "verdict": "none", "read": "whole"},
+  "art/props/watchdog/can_flat.png": {"sha": "d395e328b9af4385", "verdict": "none", "read": "whole"},
+  "art/props/watchdog/can_standing.png": {"sha": "67e6dd477b05b2f0", "verdict": "none", "read": "whole"},
   "art/props/watchdog/dock_hole.png": {"sha": "df07267ae4781fdd", "verdict": "none", "read": "whole"},
   "art/props/watchdog/dock_torn.png": {"sha": "c28e2aea647bd5bd", "verdict": "none", "read": "whole"},
   "art/props/watchdog/guard_whistle.png": {"sha": "36f0474b7b6cbcb2", "verdict": "none", "read": "whole"},

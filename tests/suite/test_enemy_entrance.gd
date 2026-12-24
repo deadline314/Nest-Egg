@@ -22,6 +22,7 @@ func run() -> void:
 	await _test_minions_step_aside()
 	await _test_not_on_the_edge()
 	await _test_reload_goes_on()
+	await BossBeatChecks.run(self)
 	EnemyEntrance.enabled = false
 
 

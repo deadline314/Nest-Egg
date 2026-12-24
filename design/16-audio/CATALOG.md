@@ -1778,12 +1778,12 @@
 | IMP-0247 | 0.3 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_01_44k_32bit_stereo.wav |  | P-WPN-016、P-WPN-017、P-WPN-018、P-WPN-026、P-WPN-035、P-CHR-005、P-CHR-011 |
 | IMP-0248 | 0.7 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_02_44k_32bit_stereo.wav |  |  |
 | IMP-0249 | 0.2 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_03_44k_32bit_stereo.wav |  | P-CHR-005 |
-| IMP-0250 | 0.3 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_04_44k_32bit_stereo.wav |  | P-WPN-060、P-HIT-011、P-HIT-015、P-HIT-025、P-HIT-028、P-CHR-005、P-ENV-049、P-ENV-053、P-ENV-065、P-ENV-067、P-ENV-076、P-ENV-105、P-ENV-108、P-ENV-119 |
+| IMP-0250 | 0.3 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_04_44k_32bit_stereo.wav |  | P-WPN-060、P-HIT-011、P-HIT-015、P-HIT-025、P-HIT-028、P-CHR-005、P-ENV-049、P-ENV-053、P-ENV-065、P-ENV-067、P-ENV-126、P-ENV-076、P-ENV-105、P-ENV-108、P-ENV-119 |
 | IMP-0251 | 0.3 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_05_44k_32bit_stereo.wav |  |  |
 | IMP-0252 | 0.3 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_06_44k_32bit_stereo.wav |  | P-WPN-025、P-WPN-035、P-CHR-010、P-CHR-011 |
 | IMP-0253 | 0.9 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_07_44k_32bit_stereo.wav |  | P-CHR-005 |
 | IMP-0254 | 0.8 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_08_44k_32bit_stereo.wav |  | P-CHR-005 |
-| IMP-0255 | 0.2 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_09_44k_32bit_stereo.wav |  | P-WPN-060、P-WPN-061、P-HIT-011、P-HIT-015、P-HIT-025、P-HIT-017、P-HIT-028、P-CHR-006、P-ENV-049、P-ENV-053、P-ENV-065、P-ENV-067、P-ENV-076、P-ENV-105、P-ENV-108、P-ENV-119 |
+| IMP-0255 | 0.2 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_09_44k_32bit_stereo.wav |  | P-WPN-060、P-WPN-061、P-HIT-011、P-HIT-015、P-HIT-025、P-HIT-017、P-HIT-028、P-CHR-006、P-ENV-049、P-ENV-053、P-ENV-065、P-ENV-067、P-ENV-126、P-ENV-076、P-ENV-105、P-ENV-108、P-ENV-119 |
 | IMP-0256 | 1.4 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_10_44k_32bit_stereo.wav |  | P-CHR-005 |
 | IMP-0257 | 1.1 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_11_44k_32bit_stereo.wav |  | P-CHR-005 |
 | IMP-0258 | 1.0 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_12_44k_32bit_stereo.wav |  |  |
@@ -1901,8 +1901,8 @@
 | IMP-0370 | 0.6 | oga_4-metal-dingsrings／ding.4.ogg |  | P-ENV-036 |
 | IMP-0371 | 0.8 | oga_5-break-crunch-impacts／impcrunch/impactcrunch01.mp3.flac |  |  |
 | IMP-0372 | 1.1 | oga_5-break-crunch-impacts／impcrunch/impactcrunch02.mp3.flac |  |  |
-| IMP-0373 | 0.9 | oga_5-break-crunch-impacts／impcrunch/impactcrunch03.mp3.flac |  |  |
-| IMP-0374 | 0.8 | oga_5-break-crunch-impacts／impcrunch/impactcrunch04.mp3.flac |  |  |
+| IMP-0373 | 0.9 | oga_5-break-crunch-impacts／impcrunch/impactcrunch03.mp3.flac |  | P-ENV-125 |
+| IMP-0374 | 0.8 | oga_5-break-crunch-impacts／impcrunch/impactcrunch04.mp3.flac |  | P-ENV-125 |
 | IMP-0375 | 1.2 | oga_5-break-crunch-impacts／impcrunch/impactcrunch05.mp3.flac |  |  |
 | IMP-0376 | 0.7 | oga_5-hit-sounds-dying／mp3/die1.mp3 |  |  |
 | IMP-0377 | 0.4 | oga_5-hit-sounds-dying／mp3/hit1.mp3 |  |  |
@@ -1961,14 +1961,14 @@
 | IMP-0430 | 0.4 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_hit_13.ogg |  |  |
 | IMP-0431 | 1.2 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_metal_falling_01.ogg |  | P-HIT-020、P-CHR-006、P-ENV-059、P-ENV-060、P-ENV-073、P-ENV-077、P-ENV-085、P-ENV-119 |
 | IMP-0432 | 0.7 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_metal_falling_02.ogg |  | P-CHR-006、P-ENV-060、P-ENV-066、P-ENV-073、P-ENV-077、P-ENV-085、P-ENV-119 |
-| IMP-0433 | 0.4 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_metal_falling_03.ogg |  | P-CHR-006 |
-| IMP-0434 | 0.4 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_metal_falling_04.ogg |  | P-CHR-006 |
-| IMP-0435 | 0.4 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_metal_falling_05.ogg |  | P-CHR-006 |
+| IMP-0433 | 0.4 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_metal_falling_03.ogg |  | P-CHR-006、P-ENV-124、P-ENV-125 |
+| IMP-0434 | 0.4 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_metal_falling_04.ogg |  | P-CHR-006、P-ENV-125 |
+| IMP-0435 | 0.4 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_metal_falling_05.ogg |  | P-CHR-006、P-ENV-124 |
 | IMP-0436 | 0.2 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_metal_hit_01.ogg | metal hits |  |
-| IMP-0437 | 0.6 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_metal_hit_02.ogg | metal hits | P-CHR-010 |
-| IMP-0438 | 0.5 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_metal_hit_03.ogg | metal hits |  |
-| IMP-0439 | 0.4 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_metal_hit_04.ogg |  | P-WPN-060、P-WPN-061、P-HIT-011、P-HIT-015、P-HIT-025、P-HIT-017、P-CHR-006、P-CHR-010、P-ENV-049、P-ENV-053、P-ENV-065、P-ENV-076、P-ENV-105、P-ENV-108、P-ENV-119 |
-| IMP-0440 | 0.3 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_metal_hit_05.ogg |  | P-WPN-008、P-WPN-012、P-WPN-026 |
+| IMP-0437 | 0.6 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_metal_hit_02.ogg | metal hits | P-CHR-010、P-ENV-124 |
+| IMP-0438 | 0.5 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_metal_hit_03.ogg | metal hits | P-ENV-124 |
+| IMP-0439 | 0.4 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_metal_hit_04.ogg |  | P-WPN-060、P-WPN-061、P-HIT-011、P-HIT-015、P-HIT-025、P-HIT-017、P-CHR-006、P-CHR-010、P-ENV-049、P-ENV-053、P-ENV-065、P-ENV-124、P-ENV-076、P-ENV-105、P-ENV-108、P-ENV-119 |
+| IMP-0440 | 0.3 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_metal_hit_05.ogg |  | P-WPN-008、P-WPN-012、P-WPN-026、P-ENV-124 |
 | IMP-0441 | 0.4 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_metal_hit_06.ogg |  | P-WPN-060、P-WPN-061、P-HIT-011、P-HIT-025、P-HIT-017、P-HIT-028、P-CHR-006、P-CHR-010、P-ENV-031、P-ENV-049、P-ENV-053、P-ENV-065、P-ENV-067、P-ENV-108、P-ENV-119 |
 | IMP-0442 | 0.5 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_misc_01.ogg |  |  |
 | IMP-0443 | 0.9 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_misc_02.ogg |  |  |
@@ -1982,7 +1982,7 @@
 | IMP-0451 | 0.5 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_rock_breaking_03.ogg | rock hit/break |  |
 | IMP-0452 | 0.9 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_rock_falling_01.ogg |  | P-HIT-024、P-HIT-012、P-HIT-020、P-ENV-094 |
 | IMP-0453 | 0.5 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_rock_falling_02.ogg |  | P-HIT-024、P-HIT-012、P-ENV-090、P-ENV-094 |
-| IMP-0454 | 0.8 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_rock_falling_03.ogg |  | P-HIT-020 |
+| IMP-0454 | 0.8 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_rock_falling_03.ogg |  | P-HIT-020、P-ENV-126 |
 | IMP-0455 | 0.3 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_rock_falling_04.ogg |  |  |
 | IMP-0456 | 0.6 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_rock_falling_05.ogg |  | P-HIT-007、P-HIT-010、P-HIT-012、P-HIT-018、P-ENV-009、P-ENV-060、P-ENV-073、P-ENV-090、P-ENV-094 |
 | IMP-0457 | 0.5 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_rock_falling_06.ogg |  |  |
@@ -2763,7 +2763,7 @@
 | MEC-0074 | 0.3 | oga_100-cc0-sfx-2／sfx100v2_metal_06.ogg |  |  |
 | MEC-0075 | 0.2 | oga_100-cc0-sfx-2／sfx100v2_switch_01.ogg |  |  |
 | MEC-0076 | 0.2 | oga_100-cc0-sfx-2／sfx100v2_switch_02.ogg |  |  |
-| MEC-0077 | 1.1 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/metal_grit_01_44k_32bit_stereo.wav |  | P-WPN-025、P-WPN-026 |
+| MEC-0077 | 1.1 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/metal_grit_01_44k_32bit_stereo.wav |  | P-WPN-025、P-WPN-026、P-ENV-125 |
 | MEC-0078 | 1.9 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/metal_grit_02_44k_32bit_stereo.wav |  | P-WPN-025、P-WPN-026 |
 | MEC-0079 | 0.8 | oga_4-door-closes／door.1.ogg |  |  |
 | MEC-0080 | 0.8 | oga_4-door-closes／door.2.ogg |  |  |
@@ -2774,7 +2774,7 @@
 | MEC-0085 | 0.8 | oga_68-workshop-sounds／workshop/workshop - clink1.wav | small metal clinks - pitch up/short for casing |  |
 | MEC-0086 | 0.9 | oga_68-workshop-sounds／workshop/workshop - clink2.wav | small metal clinks - pitch up/short for casing |  |
 | MEC-0087 | 0.8 | oga_68-workshop-sounds／workshop/workshop - clink3.wav | small metal clinks - pitch up/short for casing |  |
-| MEC-0088 | 13.1 | oga_68-workshop-sounds／workshop/workshop - dragging metal.wav |  | P-ENV-067、P-ENV-084、P-ENV-087、P-ENV-104 |
+| MEC-0088 | 13.1 | oga_68-workshop-sounds／workshop/workshop - dragging metal.wav |  | P-ENV-067、P-ENV-126、P-ENV-084、P-ENV-087、P-ENV-104 |
 | MEC-0089 | 5.3 | oga_68-workshop-sounds／workshop/workshop - drill long.wav | power tool / ratchet, usable as servo |  |
 | MEC-0090 | 1.9 | oga_68-workshop-sounds／workshop/workshop - drill short 1.wav | power tool / ratchet, usable as servo |  |
 | MEC-0091 | 1.2 | oga_68-workshop-sounds／workshop/workshop - drill short 2.wav | power tool / ratchet, usable as servo |  |

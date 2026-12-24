@@ -117,6 +117,9 @@ var _shift_snaps_chain := false
 var _chain_snapped := false
 ## 打壞了的部位（資料 parts.<id>.health）。
 var _broken: Dictionary[StringName, bool] = {}
+## 換階段演完的第一招（BossBeat）：指定哪一招、預兆放慢幾倍；出手之前碰到牠不會受傷，她站的地方才安全。
+var _opening: StringName = &""
+var _opening_slow := 1.0
 var _crash_hinted := false
 var _environment_hinted := false
 
@@ -405,7 +408,7 @@ func _idle_tick(delta: float) -> void:
 	velocity.x = move_toward(velocity.x, desired, IDLE_ACCEL * delta)
 	if target == null or fsm.time_in_state < idle_cooldown():
 		return
-	var choice := choose_move()
+	var choice := _opening if _opening != &"" else choose_move()
 	if choice != &"":
 		_move_id = choice
 		_start_move()
@@ -534,7 +537,7 @@ func _param(key: String, fallback: float) -> float:
 func telegraph_seconds(move_id: StringName) -> float:
 	var base := float(pattern.moves.get(move_id, {}).get("telegraph", 0.7))
 	var difficulty := lerpf(1.0, GameState.difficulty.enemy_cooldown_multiplier, 0.5)
-	return maxf(BossPattern.MIN_TELEGRAPH, base * difficulty / _speed())
+	return maxf(BossPattern.MIN_TELEGRAPH, base * difficulty / _speed()) * _opening_slow
 
 
 func _windup_enter() -> void:
@@ -572,6 +575,11 @@ func _windup_tick(_delta: float) -> void:
 
 
 func _act_enter() -> void:
+	if is_opening():
+		_opening = &""
+		_opening_slow = 1.0
+		if contact != null:
+			contact.active = true
 	match StringName(_move()["kind"]):
 		&"lunge":
 			velocity.x = signf(_lunge_end_x - global_position.x) * _param("speed", 320.0) * _speed()
@@ -1062,6 +1070,48 @@ func _phase_shift_enter() -> void:
 	var blast := str(current_phase().get("shift_blast", ""))
 	if not blast.is_empty():
 		_shift_blast(blast)
+	var beat := BossBeat.perform(self)
+	if beat != null:
+		beat.ended.connect(_on_beat_ended.bind(beat.spec), CONNECT_ONE_SHOT)
+
+
+func _on_beat_ended(beat: Dictionary) -> void:
+	if _dying or not fsm.is_in(&"phase_shift"):
+		return
+	if _shift_snaps_chain and not _chain_snapped:
+		_snap_chain()
+	_opening = StringName(str(beat["first"]))
+	_opening_slow = float(beat.get("slow", BossBeat.FIRST_SLOW))
+	_retreat_left = 0.0
+	fsm.transition(&"idle")
+	fsm.time_in_state = idle_cooldown()  # 不再空等一次
+
+
+## 演完之後的第一招還沒出手。
+func is_opening() -> bool:
+	return _opening_slow != 1.0 or _opening != &""
+
+
+## 正在演換階段。
+func beat() -> BossBeat:
+	return entrance as BossBeat
+
+
+## 演的時候打不壞部位（已經飛出去的子彈與爆炸）。
+func shield_parts(seconds: float) -> void:
+	for id in _parts_by_id:
+		if _parts_by_id[id].health != null:
+			_parts_by_id[id].health.grant_invulnerability(seconds)
+
+
+## 演出裡用名字指的東西在哪裡（鏡頭要看、要走過去）。子類別覆寫；沒有就回傳 Vector2.INF。
+func beat_point(_name: StringName) -> Vector2:
+	return Vector2.INF
+
+
+## 演出裡場上跟著發生的事。settled＝跳過或短版：不出聲、不噴特效，直接變成最後的樣子。
+func _beat_cue(_name: StringName, _settled: bool) -> void:
+	pass
 
 
 ## 轉換時在某個零件上小爆一下（打壞的砲塔在這一刻消失）：只有特效，不造成傷害。
@@ -1128,6 +1178,8 @@ func _physics_process(delta: float) -> void:
 	_tick_stake(delta)
 	if pattern == null or _dying:
 		return
+	if is_opening() and contact != null:
+		contact.active = false
 	var move := _move_id if fsm.is_in(&"windup") or fsm.is_in(&"act") else &""
 	if _parts_key != _parts_state_key(move):
 		_refresh_parts()

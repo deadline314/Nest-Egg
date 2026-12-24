@@ -1627,10 +1627,14 @@
    "27-Metal-Audio-Samples-blacklodgegames.com/metal_grit_02_44k_32bit_stereo.wav"
   ],
   "outputs": [
+   "res://audio/sfx/can_crush_01.ogg",
+   "res://audio/sfx/can_crush_02.ogg",
    "res://audio/sfx/chomp_02.ogg",
    "res://audio/sfx/crawl_pull_01.ogg",
    "res://audio/sfx/crawl_pull_05.ogg",
    "res://audio/sfx/death_machine_02.ogg",
+   "res://audio/sfx/dock_drag_01.ogg",
+   "res://audio/sfx/dock_drag_02.ogg",
    "res://audio/sfx/enemy_guard_block_01.ogg",
    "res://audio/sfx/enemy_guard_block_05.ogg",
    "res://audio/sfx/equip_heavy_01.ogg",
@@ -1920,6 +1924,20 @@
    "res://audio/sfx/umbrella_hit_06.ogg"
   ]
  },
+ "oga_5-break-crunch-impacts": {
+  "title": "5 break, crunch impacts",
+  "author": "? (submitted by qubodup)",
+  "license": "CC0-1.0",
+  "page": "https://opengameart.org/content/5-break-crunch-impacts",
+  "files_used": [
+   "impcrunch/impactcrunch03.mp3.flac",
+   "impcrunch/impactcrunch04.mp3.flac"
+  ],
+  "outputs": [
+   "res://audio/sfx/can_crush_01.ogg",
+   "res://audio/sfx/can_crush_02.ogg"
+  ]
+ },
  "oga_68-workshop-sounds": {
   "title": "68 Workshop Sounds",
   "author": "?",
@@ -1979,6 +1997,8 @@
    "res://audio/sfx/crawl_windup_01.ogg",
    "res://audio/sfx/crawl_windup_02.ogg",
    "res://audio/sfx/crawl_windup_03.ogg",
+   "res://audio/sfx/dock_drag_01.ogg",
+   "res://audio/sfx/dock_drag_02.ogg",
    "res://audio/sfx/door_steel_open_01.ogg",
    "res://audio/sfx/door_steel_open_02.ogg",
    "res://audio/sfx/gate_bar_down_01.ogg",
@@ -2086,6 +2106,7 @@
    "bfh1_metal_falling_04.ogg",
    "bfh1_metal_falling_05.ogg",
    "bfh1_metal_hit_02.ogg",
+   "bfh1_metal_hit_03.ogg",
    "bfh1_metal_hit_04.ogg",
    "bfh1_metal_hit_05.ogg",
    "bfh1_metal_hit_06.ogg",
@@ -2108,6 +2129,10 @@
    "res://audio/sfx/atropos_nail_set_02.ogg",
    "res://audio/sfx/atropos_nail_set_03.ogg",
    "res://audio/sfx/atropos_nail_set_04.ogg",
+   "res://audio/sfx/can_crush_01.ogg",
+   "res://audio/sfx/can_crush_02.ogg",
+   "res://audio/sfx/can_tip_01.ogg",
+   "res://audio/sfx/can_tip_02.ogg",
    "res://audio/sfx/chain_unwrap_03.ogg",
    "res://audio/sfx/chomp_01.ogg",
    "res://audio/sfx/chomp_02.ogg",
@@ -2122,6 +2147,8 @@
    "res://audio/sfx/death_machine_03.ogg",
    "res://audio/sfx/death_machine_04.ogg",
    "res://audio/sfx/death_machine_05.ogg",
+   "res://audio/sfx/dock_drag_01.ogg",
+   "res://audio/sfx/dock_drag_02.ogg",
    "res://audio/sfx/drawer_pull_01.ogg",
    "res://audio/sfx/drawer_pull_02.ogg",
    "res://audio/sfx/drawer_pull_03.ogg",

@@ -2524,6 +2524,20 @@
     "shots": 3
    },
    "tip": "步槍打在濕傘布材質的靶上，聽悶聲加一點水花，沒有金屬聲"
+  },
+  "watchdog_beats": {
+   "name": "看門狗：換階段",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "can_tip",
+     "can_crush",
+     "dock_drag"
+    ],
+    "gap": 1.3
+   },
+   "tip": "依序：空罐被風吹倒、一口咬扁、拖著底座走一步"
   }
  },
  "slots": {
@@ -3559,6 +3573,15 @@
   ],
   "P-HIT-043": [
    "hit_canopy"
+  ],
+  "P-ENV-124": [
+   "watchdog_beats"
+  ],
+  "P-ENV-125": [
+   "watchdog_beats"
+  ],
+  "P-ENV-126": [
+   "watchdog_beats"
   ]
  }
 }

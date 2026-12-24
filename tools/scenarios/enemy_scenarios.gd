@@ -90,6 +90,7 @@ const SCENARIOS := {
 	"inspector_grab": "res://tools/scenarios/inspector_grab_scenario.gd",
 	"watchdog_fight": "res://tools/scenarios/watchdog_fight_scenario.gd",
 	"watchdog_loop": "res://tools/scenarios/watchdog_loop_scenario.gd",
+	"watchdog_beats": "res://tools/scenarios/watchdog_beats_scenario.gd",
 	"gatekeeper": "res://tools/scenarios/gatekeeper_scenario.gd",
 	"boss_upgrade": "res://tools/scenarios/boss_upgrade_scenario.gd",
 	"watchdog_moves": "res://tools/scenarios/watchdog_moves_scenario.gd",

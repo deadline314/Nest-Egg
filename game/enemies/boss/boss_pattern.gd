@@ -25,7 +25,7 @@ var _bar_names: Dictionary[String, String] = {}
 ## 招式 id → {kind, telegraph, recover, weight, repeat, pose_windup, pose_act, params}
 var moves: Dictionary = {}
 ## 依血量排列：{until, moves, speed, armored, leashed, weapon, hide_parts, enter_toast, event, damage_bonus, recover_scale, cooldown_scale,
-## shift_time, shift_pose, shift_blast, summon}
+## shift_time, shift_pose, shift_blast, beat, summon}
 ## 這是 default 階段組；其他階段組（例如復原後、制伏中）在 phase_sets，由頭目自己的腳本切換。
 var phases: Array[Dictionary] = []
 ## 階段組名稱 → 階段清單（default 就是 phases）。
@@ -270,12 +270,14 @@ func _read_phase_list(source: Variant, where: String, label: String) -> Array[Di
 				"shift_time": clampf(float((entry as Dictionary).get("shift_time", DEFAULT_SHIFT_TIME)), 0.6, 3.0),
 				"shift_pose": StringName(str((entry as Dictionary).get("shift_pose", ""))),
 				"shift_blast": str((entry as Dictionary).get("shift_blast", "")),
+				# 換進這個階段時演的一小段（NE-650，格式見 BossBeat）；沒寫就只照 shift_time 停一下。
+				"beat": BossBeat.read_beat((entry as Dictionary).get("beat"), listed, "%s/%s[%d]" % [where, label, i]),
 				"summon": _read_summon((entry as Dictionary).get("summon", {}), where, "%s[%d].summon" % [label, i]),
 			})
 	if list.is_empty():
 		list.append({"until": 0.0, "ends_on": &"", "moves": _all_moves(), "speed": 1.0, "armored": false, "leashed": false, "weapon": null,
 				"hide_parts": PackedStringArray(), "enter_toast": "", "enter_toast_translations": EMPTY_TRANSLATIONS, "enter_scene": &"", "event": "", "damage_bonus": 0, "recover_scale": 1.0,
-				"cooldown_scale": 1.0, "shift_time": DEFAULT_SHIFT_TIME, "shift_pose": &"", "shift_blast": "", "summon": {}})
+				"cooldown_scale": 1.0, "shift_time": DEFAULT_SHIFT_TIME, "shift_pose": &"", "shift_blast": "", "beat": {}, "summon": {}})
 	for i in list.size():
 		if (list[i]["moves"] as Array).is_empty():
 			_error(where, "%s[%d] 沒有可用招式，補上全部招式" % [label, i])

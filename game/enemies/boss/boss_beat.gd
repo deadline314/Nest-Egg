@@ -1,0 +1,198 @@
+class_name BossBeat
+extends EnemyEntrance
+## 換階段的短演出（NE-650，設計見 design/15-combat-feel/BOSS_BEATS.md 第 2 節）：在原地演，先看頭目身上變了什麼，再把鏡頭帶到接下來用得到的東西。
+## 鎖住雙方、跳過、死掉重來只留最後一秒、旁邊的敵人停手，都沿用登場演出（EnemyEntrance）。內容寫在 data/bosses/<id>.json 階段的 beat：
+##   length、short、poses、path、face、sounds、shakes  和登場一樣；path 可以停在別處，face 多了 "keep"（不轉身）與 "subject"（面向 toward 的東西）
+##   toward  ["名稱", 差幾像素]：path 的正方向朝著哪個東西，最遠只走到它前面幾像素；沒寫就是朝主角
+##   camera  [[秒, 對象, 倍率], …]：關鍵格之間平順移動。對象是 rin、boss、頭目自己取的名字（PatternBoss.beat_point），或用 + 連兩個取中間
+##   cues    [[秒, 名稱], …]：場上跟著發生的事（PatternBoss._beat_cue）。跳過或演短版時，沒演到的直接變成最後的樣子
+##   first   演完的第一招；slow 是這一招的預兆放慢幾倍（預設 2）
+
+const SAW := "saw_beat_%s_%s_%d"
+const MAX_LENGTH := 5.0
+const FIRST_SLOW := 2.0
+const RIN := "rin"
+const BOSS := "boss"
+
+var _flag: StringName
+var _whole := true
+
+
+## 開始演。這個階段沒有演出、或主角不在場就回傳 null，照原本的停頓換階段。
+static func perform(boss: PatternBoss) -> BossBeat:
+	var beat: Dictionary = boss.current_phase().get("beat", {})
+	var player := boss.get_tree().get_first_node_in_group(&"player") as Player
+	if not enabled or beat.is_empty() or player == null or player.is_dead() or boss.entrance != null:
+		return null
+	var it := BossBeat.new()
+	it.name = "Beat"
+	it.enemy = boss
+	it.spec = beat
+	it._flag = StringName(SAW % [boss.data.id, boss.phase_set, boss.phase])
+	boss.entrance = it
+	boss.add_child(it)
+	it.begin()
+	return it
+
+
+## 每一段「看過了」的旗標，和登場的一起登記。
+static func flag_defaults() -> Dictionary:
+	var flags := {}
+	for file in DirAccess.get_files_at(BossPattern.DIR.get_base_dir()):
+		if file.get_extension() != "json":
+			continue
+		var raw: Variant = JSON.parse_string(FileAccess.get_file_as_string(BossPattern.DIR % file.get_basename()))
+		if not raw is Dictionary:
+			continue
+		var sets: Dictionary = {BossPattern.DEFAULT_SET: raw.get("phases", [])}
+		if raw.get("phase_sets") is Dictionary:
+			sets.merge(raw["phase_sets"])
+		for set_name: String in sets:
+			var phases: Array = sets[set_name] if sets[set_name] is Array else []
+			for i in phases.size():
+				if phases[i] is Dictionary and phases[i].has("beat"):
+					flags[SAW % [file.get_basename(), set_name, i]] = false
+	return flags
+
+
+## 讀一段演出；寫錯就說是哪一處並回傳空的（換階段照原本的停頓）。
+static func read_beat(raw: Variant, moves: Array, where: String) -> Dictionary:
+	if raw == null:
+		return {}
+	var problem := beat_problem(raw, moves)
+	if problem != "":
+		push_error("[BossBeat] %s：%s，這次換階段不演" % [where, problem])
+		return {}
+	var beat := (raw as Dictionary).duplicate(true)
+	beat["kind"] = "boss"
+	return beat
+
+
+static func beat_problem(raw: Variant, moves: Array) -> String:
+	if not raw is Dictionary:
+		return "beat 不是物件"
+	var shared := (raw as Dictionary).duplicate()
+	shared["kind"] = "boss"
+	shared.erase("path")
+	if raw.get("length") is float and raw["length"] > MAX_LENGTH:
+		return "length 最多 %d 秒" % int(MAX_LENGTH)
+	var problem := problem_in(shared)
+	if problem != "":
+		return problem
+	var length: float = raw["length"]
+	for row: Array in [["path", 3], ["cues", 2], ["camera", 3]]:
+		problem = rows_problem(raw, row[0], row[1], length)
+		if problem != "":
+			return problem
+	var camera: Array = raw.get("camera", [])
+	if camera.is_empty() or camera[-1][1] != RIN:
+		return "camera 最後要回到 rin"
+	for row: Array in camera:
+		if not row[1] is String or not row[2] is float or row[2] <= 0.0:
+			return "camera 的每一筆要依序寫秒數與對象與倍率"
+	var toward: Variant = raw.get("toward", ["", 0.0])
+	if not toward is Array or toward.size() != 2 or not toward[0] is String or not toward[1] is float:
+		return "toward 要是 [名稱, 像素]"
+	if not StringName(str(raw.get("first", ""))) in moves:
+		return "first 要是這個階段裡的招式"
+	if not raw.get("slow", FIRST_SLOW) is float or raw.get("slow", FIRST_SLOW) < 1.0:
+		return "slow 不能小於 1"
+	return ""
+
+
+## 演到現在幾秒（給頭目自己的骨頭小動作對時間）；短版不算。
+func elapsed() -> float:
+	return time if _whole else INF
+
+
+func _seen_flag() -> StringName:
+	return _flag
+
+
+func _boss() -> PatternBoss:
+	return enemy as PatternBoss
+
+
+func _start(from: float) -> void:
+	_whole = from <= 0.0
+	super._start(from)
+	if not _whole:
+		_settle_cues()
+
+
+## 已經過了時間的 cues 直接變成最後的樣子。
+func _settle_cues() -> void:
+	_read_rows("cues", func(row: Array) -> void: _boss()._beat_cue(StringName(str(row[1])), true))
+
+
+func _walk_side() -> int:
+	if not spec.has("toward"):
+		return super._walk_side()
+	return 1 if _boss().beat_point(StringName(str(spec["toward"][0]))).x >= enemy.global_position.x else -1
+
+
+func _stride_for(gap: float) -> float:
+	if not spec.has("toward"):
+		return super._stride_for(gap)
+	var farthest := 0.0
+	for row: Array in spec.get("path", []):
+		farthest = maxf(farthest, float(row[1]))
+	var room := absf(_boss().beat_point(StringName(str(spec["toward"][0]))).x - enemy.global_position.x) - float(spec["toward"][1])
+	var share := clampf(room / farthest, 0.0, 1.0) if farthest > 0.0 else 1.0
+	# 她就在路上：走到她面前為止，演完不會疊在她身上。
+	return minf(share, super._stride_for(gap)) if _side_of_player() == _toward else share
+
+
+func _side_for(word: String) -> int:
+	match word:
+		"subject":
+			return _toward
+		"keep":
+			return enemy.facing
+	return super._side_for(word)
+
+
+func _play(delta: float) -> void:
+	_boss().shield_parts(delta * 2.0)
+	super._play(delta)
+	if playing:
+		_read_rows("cues", func(row: Array) -> void: _boss()._beat_cue(StringName(str(row[1])), false))
+
+
+func _aim_camera() -> void:
+	var camera := _camera()
+	if camera == null:
+		return
+	if not _whole:
+		return  # 短版不帶鏡頭，停在她身上
+	var rows: Array = spec["camera"]
+	var before: Array = rows[0]
+	for row: Array in rows:
+		if time < float(row[0]):
+			var t := smoothstep(float(before[0]), float(row[0]), time)
+			camera.move_presentation_focus(self, _subject(camera, before[1]).lerp(_subject(camera, row[1]), t), lerpf(before[2], row[2], t))
+			return
+		before = row
+	camera.move_presentation_focus(self, _subject(camera, before[1]), before[2])
+
+
+func _subject(camera: LevelCamera, names: String) -> Vector2:
+	var parts := names.split("+")
+	var sum := Vector2.ZERO
+	for part in parts:
+		var at := camera.dialogue_point(_player_x(), _post.y) if part == RIN else enemy._center() if part == BOSS else _boss().beat_point(StringName(part))
+		if not at.is_finite():
+			RigLibrary.report_once("boss_beat:%s:%s" % [enemy.data.id, part], "[BossBeat] %s 沒有叫「%s」的東西可以看，鏡頭留在牠身上" % [enemy.data.id, part])
+			at = enemy._center()
+		sum += at
+	return sum / parts.size()
+
+
+func _finish() -> void:
+	time = float(spec["length"])
+	playing = false
+	_pose = &""
+	_mark()
+	_settle_cues()
+	_release()
+	_leave()

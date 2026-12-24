@@ -108,21 +108,28 @@ static func problem_in(raw: Variant) -> String:
 	if raw["kind"] == "boss" and (not raw.get("short") is float or raw["short"] < length - 1.0 or raw["short"] >= length):
 		return "short 要落在最後一秒裡"
 	for track: String in TRACKS:
-		var last := 0.0
-		var rows: Variant = raw.get(track, [])
-		if not rows is Array:
-			return "%s 要是清單" % track
-		for i in (rows as Array).size():
-			var row: Variant = rows[i]
-			if not row is Array or (row as Array).size() != TRACKS[track] or not row[0] is float or row[0] < last or row[0] > length:
-				return "%s 第 %d 筆要有 %d 項，秒數由小到大而且不超過 length" % [track, i + 1, TRACKS[track]]
-			last = row[0]
+		var problem := rows_problem(raw, track, TRACKS[track], length)
+		if problem != "":
+			return problem
 	var path: Array = raw.get("path", [])
 	if not path.is_empty() and (path[-1][1] != 0.0 or path[-1][2] != 0.0):
 		return "path 最後一筆要回到 0, 0"
 	var held: Variant = raw.get("held", {"until": 0.0, "strike": [0.0, 0.0]})
 	if not held is Dictionary or not held.get("until") is float or not held.get("strike") is Array or held["strike"].size() != 2:
 		return "held 要有 until 與 strike 兩個秒數"
+	return ""
+
+
+static func rows_problem(raw: Dictionary, track: String, width: int, length: float) -> String:
+	var last := 0.0
+	var rows: Variant = raw.get(track, [])
+	if not rows is Array:
+		return "%s 要是清單" % track
+	for i in (rows as Array).size():
+		var row: Variant = rows[i]
+		if not row is Array or (row as Array).size() != width or not row[0] is float or row[0] < last or row[0] > length:
+			return "%s 第 %d 筆要有 %d 項，秒數由小到大而且不超過 length" % [track, i + 1, width]
+		last = row[0]
 	return ""
 
 
@@ -173,7 +180,7 @@ func begin(hurried := false) -> bool:
 
 ## 從第幾秒開始演：頭目被打醒或看過的只播短版。
 func _begin_at(hurried: bool) -> float:
-	return float(spec["short"]) if spec["kind"] == "boss" and (hurried or seen(enemy.data.id)) else 0.0
+	return float(spec["short"]) if spec["kind"] == "boss" and (hurried or GameState.has_flag(_seen_flag())) else 0.0
 
 
 ## 被打到：一般敵人立刻收掉演出開打，這一下照算。
@@ -192,6 +199,10 @@ func _input(event: InputEvent) -> void:
 	if playing and spec["kind"] == "boss" and event.is_action_pressed(&"ui_cancel"):
 		get_viewport().set_input_as_handled()
 		_finish()
+
+
+func _seen_flag() -> StringName:
+	return StringName(SEEN % enemy.data.id)
 
 
 func pose() -> StringName:
@@ -249,7 +260,7 @@ func _start(from: float) -> void:
 	if _post == Vector2.INF:
 		_post = _own_post()
 	# 從他現在站的地方開始走：玩家繞到另一邊、或被提早打醒時，不會先瞬移過去。
-	_toward = _side_of_player()
+	_toward = _walk_side()
 	_post.x = enemy.global_position.x - offset_at(spec.get("path", []), from).x * _toward
 	_stride = _stride_for(absf(_player_x() - _post.x))
 	_on_stage = weakref(self)
@@ -266,6 +277,7 @@ func _start(from: float) -> void:
 	if spec.has("held") and from < float(spec["held"]["until"]) and enemy.rig != null:
 		_board = Board.put_in(enemy.rig, spec["held"])
 	# 短版從中間開始：之前的站位與姿勢直接到位，聲音不補播。
+	_done["cues"] = 0
 	for track: String in TRACKS:
 		var rows: Array = spec.get(track, [])
 		_done[track] = 0
@@ -291,12 +303,11 @@ func _play(delta: float) -> void:
 	_read_rows("poses", func(row: Array) -> void:
 		_pose = StringName(str(row[1]))
 		_pose_at = float(row[0]))
-	var away := false
+	var face := "player"
 	for row: Array in spec.get("face", []):
 		if time >= float(row[0]):
-			away = row[1] == "away"
-	var toward := _side_of_player()
-	enemy.facing = -toward if away else toward
+			face = row[1]
+	enemy.facing = _side_for(face)
 	_read_rows("sounds", func(row: Array) -> void: Sfx.play(StringName(str(row[1])), float(row[2])))
 	_read_rows("shakes", func(row: Array) -> void: Feel.shake(float(row[1]), float(row[2]), Vector2.ZERO, enemy.global_position))  # 經過「畫面震動」設定
 	if _board != null:
@@ -373,7 +384,7 @@ func _finish() -> void:
 
 
 func _mark() -> void:
-	GameState.set_flag(StringName(SEEN % enemy.data.id))
+	GameState.set_flag(_seen_flag())
 
 
 func _stand() -> void:
@@ -429,6 +440,15 @@ func _player_x() -> float:
 
 func _side_of_player() -> int:
 	return 1 if _player_x() >= _post.x else -1
+
+
+## 演的時候往哪邊走。
+func _walk_side() -> int:
+	return _side_of_player()
+
+
+func _side_for(word: String) -> int:
+	return -_side_of_player() if word == "away" else _side_of_player()
 
 
 func _show_hint() -> void:
