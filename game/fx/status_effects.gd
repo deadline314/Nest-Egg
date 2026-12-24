@@ -12,7 +12,6 @@ const STOP_SCALE: Array[float] = [1.0, 0.5, 0.25, 0.0]
 const FORGET := 6.0
 ## 電對人沒有用：只看得到一下電花。
 const TINGLE := 0.3
-const CRACKLE := 0.09
 ## 最後這幾秒火越燒越小。
 const FADE := 1.0
 ## 身上的火多大：看得到人在做什麼。
@@ -29,7 +28,6 @@ var _kinds: Dictionary[HitStatusData.Kind, Dictionary] = {}
 var _stops := 0
 var _calm := 0.0
 var _fire: FireFx
-var _crackle_left := 0.0
 
 
 func _init(host: Node2D, box: Hurtbox, rig: CharacterRig = null) -> void:
@@ -88,7 +86,7 @@ func _jump(status: HitStatusData, info: DamageInfo) -> void:
 			nearest = other
 			best = away
 	if nearest != null:
-		Fx.arc(from, nearest._center(), Palette.CYAN, 0.18)
+		Fx.arc(from, nearest._center(), Fx.SHOCK_COLOR, 0.18)
 		nearest.status_effects().take(status, info, 1.0, true)
 
 
@@ -111,7 +109,9 @@ func tick(delta: float) -> void:
 				_fire = FireFx.attach(_host)
 			_fire.cling(_box.contact_bounds(), _host.get(&"velocity"), FLAME * clampf(now["left"] / FADE, 0.0, 1.0), _rig)
 		else:
-			_crackle(delta)
+			var area := _box.contact_bounds()
+			area.end.y = minf(area.end.y, _host.global_position.y - 3.0)  # 不掉到地板下面
+			Fx.shock_body(area, clampf(now["left"] / data.seconds, 0.0, 1.0) * (0.33 if Settings.get_reduce_flashes() else 1.0), _rig)
 		if now["left"] <= 0.0:
 			_kinds.erase(kind)
 		if now["due"] >= 0.999:
@@ -120,19 +120,6 @@ func tick(delta: float) -> void:
 			if _box.health.is_dead:
 				_kinds.clear()
 				return
-
-
-## 身上的電花：短短幾段，貼著身體。
-func _crackle(delta: float) -> void:
-	_crackle_left -= delta
-	if _crackle_left > 0.0:
-		return
-	_crackle_left = CRACKLE * randf_range(0.7, 1.6) * (3.0 if Settings.get_reduce_flashes() else 1.0)
-	var area := _box.contact_bounds()
-	var at := area.position + area.size * Vector2(randf_range(0.1, 0.9), randf_range(0.1, 0.9))
-	var to := (at + Vector2(randf_range(-9.0, 9.0), randf_range(-12.0, 12.0))).clamp(area.position, area.end)
-	var floor_y := _host.global_position.y - 3.0  # 不掉到地板下面
-	Fx.arc(Vector2(at.x, minf(at.y, floor_y)), Vector2(to.x, minf(to.y, floor_y)), Palette.CYAN, 0.1, 1.0, 0.35, 0)
 
 
 func _hurt(now: Dictionary) -> void:
