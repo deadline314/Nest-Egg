@@ -633,7 +633,7 @@ static func _closer_problems(scene_id: String, scene: Dictionary, state: Diction
 		return PackedStringArray(["%s：鏡頭要靠近「%s」，但是舞台上沒有這個人" % [where, speaker]])
 	var near := TextBoxPlacement.closer(found[0], state["cam"], state["zoom"], STAGE_SIZE, state["art"])
 	var problems := PackedStringArray()
-	var head := STAGE_SIZE.y * 0.5 + (found[0]["feet"].y - found[0]["tall"] - near["cam"].y) * float(near["zoom"])
+	var head: float = STAGE_SIZE.y * 0.5 + (found[0]["feet"].y - found[0]["tall"] - near["cam"].y) * float(near["zoom"])
 	if head < LETTERBOX_BAR + HEAD_MARGIN:
 		problems.append("%s：靠近後「%s」的頭在畫面 y=%.0f，被上方黑邊切掉" % [where, speaker, head])
 	if TextBoxPlacement.first_free(candidates, TextBoxPlacement.protected_rects(state["actors"], near["cam"], near["zoom"], STAGE_SIZE), safe) < 0:
