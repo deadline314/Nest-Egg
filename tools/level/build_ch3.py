@@ -401,7 +401,6 @@ def build_gate_hall():
     a.stand(3, 'ⅱ')
     a.stand(6, 'P')
     a.stand(10, 'C')
-    a.prop('anchor_phone_booth__phone_booth', 10)
     # 門禁大廳自己的東西（BG-39）：排隊的紅龍柱引到門禁閘，閘後是檢查桌與換證機；守門人的櫃台後面是崗亭。
     # 崗亭放在右側平台後面，不擋守門人站的位置。
     a.prop('gate_hall__queue_stanchions', 12)
@@ -436,7 +435,6 @@ def build_glass_edge():
     a.stand(3, 'Ⅸ')
     a.stand(6, 'P')
     a.stand(12, 'C')
-    a.prop('anchor_phone_booth__phone_booth', 12)
     a.stand(20, 'Ⓟ')
     a.prop('sun_patch', 18, dx=12)                          # 地上的光斑：一道真的會照亮人的日光（BG-45）
     a.stand(30, 'Ⓠ')

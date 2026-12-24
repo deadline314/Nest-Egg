@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://u0bpnykaayia"
-path="res://.godot/imported/handset_glow.png-03ed3c7da1c481877837482597924d0b.ctex"
+uid="uid://bmxe7tgwmmte3"
+path="res://.godot/imported/handset.png-b8b379f6d9ed5ad4384aa042438ae354.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/weapons/handset_glow.png"
-dest_files=["res://.godot/imported/handset_glow.png-03ed3c7da1c481877837482597924d0b.ctex"]
+source_file="res://art/props/phone_booth/handset.png"
+dest_files=["res://.godot/imported/handset.png-b8b379f6d9ed5ad4384aa042438ae354.ctex"]
 
 [params]
 

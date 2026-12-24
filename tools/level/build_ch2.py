@@ -239,7 +239,6 @@ def _build_harbor_street_v1():
     a.stand(6, 'P')
     a.stand(30, 'C')
     a.stand(61, 'm')
-    a.prop('anchor_phone_booth__phone_booth', 30)
     a.prop('harbor_street__umbrella_vending', 9)
     a.prop('harbor_street__fish_cart', 18)
     # 直式霓虹招牌拿掉（NE-462）：立在人行道上像柱子，這段立面矮，掛不上六格高的招牌（第一章街道同理）。
@@ -274,7 +273,6 @@ def _build_market_gate_v1():
     a.stand(50, 'c', row=13)
     a.trigger(88, 'ch2_b_booth_b3')
     a.stand(92, 'C')
-    a.prop('anchor_phone_booth__phone_booth', 92)
     a.prop('anchor_phone_booth__restore_arrow_sign', 90)   # 箭頭朝右，指著亭子
     a.prop('night_harbor__harbor_bench_wet', 93, dx=11.5)   # 亭邊的候位長椅：鷺在這裡醒來（S14 的過場演在這裡，NE-575）
     a.stand(96, 'Ⓔ')   # 鷺在 B3 電話亭醒來（S14），搬送完成後才出現
@@ -419,7 +417,6 @@ def build_ledger_front():
     a.stand(3, 'ⅰ')
     a.stand(6, 'P')
     a.stand(16, 'C')
-    a.prop('anchor_phone_booth__phone_booth', 16)
     # 示意圖貼在牆上，旁邊就是它畫的那個隔離箱（BG-42）。
     a.prop('yong_hideout__isolation_diagram', 27, y=17, dx=12, support='wall')
     a.stand(28, 'ⓘ')

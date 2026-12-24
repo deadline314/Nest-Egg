@@ -59,7 +59,6 @@
     {"id": "broadcast_outside__pump_hut", "x": 32, "y": 19, "support": "ground"},
     {"id": "broadcast_outside__cable_reel", "x": 44, "y": 19, "support": "ground"},
     {"id": "broadcast_outside__studio_door", "x": 50, "react": "ch6_recording_door", "ground": true},
-    {"id": "anchor_phone_booth__phone_booth", "x": 19, "dx": 3, "ground": true},
     {"id": "harbor_plaza__notice_board_plaza", "x": 12, "dx": 8, "ground": true},
     {"id": "broadcast_outside__cooling_valve", "x": 28, "y": 19, "support": "ground", "react": "ch6_diversion_wheel"},
     {"id": "sluice_hall__release_console", "x": 35, "y": 18, "support": "ground", "react": "ch6_drain_indicator"},
@@ -68,5 +67,5 @@
   "ground_section": {"style": "masonry", "start": 14, "min_level": 0.18, "fade_depth": 260, "fade": 0.6, "under_deck": 1.0, "lip_shadow": 0.7},
   "lamp_fixtures": {"19,14": {"fixture": "gooseneck_sign", "glow": 0.3, "energy": 0.2}, "36,13": {"fixture": "street_head", "glow": 0.4, "energy": 1.0, "color": "#dfe8f2"}, "53,15": {"fixture": "cage_worklight", "glow": 0.45, "energy": 1.0}},
   "b10_anchors": {"booth": [19, 19], "notice_lamp": [19, 14], "notice_board": [12, 19], "checkpoint": [19, 19]},
-  "locked_checkpoints": [{"cell": [19, 19], "flag": "ch6_b10_registered", "scenery": true}]
+  "locked_checkpoints": [{"cell": [19, 19], "flag": "ch6_b10_registered"}]
 }

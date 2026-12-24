@@ -54,7 +54,6 @@
     ]
   ],
   "props": [
-    {"id": "anchor_phone_booth__phone_booth", "x": 10, "ground": true},
     {"id": "gate_hall__queue_stanchions", "x": 12, "ground": true},
     {"id": "gate_hall__scanner_gate", "x": 17, "ground": true},
     {"id": "gate_hall__pass_kiosk", "x": 21, "ground": true},

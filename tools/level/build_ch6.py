@@ -337,7 +337,6 @@ def relay():
     # 頭上一盞鵝頸告示燈；和前幾章同一座亭子。門與機櫃門都要完整露出來；這段牆比亭子窄一點，亭子讓開機櫃門、右緣蓋到通風百葉的邊。
     # 公告欄放不進同一段牆，立在上屋頂的樓梯門旁邊（不擋門），遮到一部分通風百葉。
     # 接線、試話、登記以後的檢查點與出入口在 ch6_b10_booth.py（NE-572）。
-    room.prop("anchor_phone_booth__phone_booth", 19, dx=3)   # 離開左邊的機櫃門；右邊稍微蓋到通風百葉的邊
     room.fixed_lamps({(19, 14): "gooseneck_sign"}, glow=0.3, energy=0.2)   # 告示燈：照著亭門
     room.prop("harbor_plaza__notice_board_plaza", 12, dx=8)
     room.map_extra["b10_anchors"] = {"booth": [19, 19], "notice_lamp": [19, 14], "notice_board": [12, 19],

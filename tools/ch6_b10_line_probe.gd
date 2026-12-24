@@ -106,7 +106,7 @@ func _chapter() -> StringName:
 
 func _check_booth(connected: bool, registered: bool) -> void:
 	_check(_object(BOOTH_PHONE).is_present() != registered and _object(BOARD_NOTICE).is_present() == connected, "phone and board, connected %s registered %s" % [connected, registered])
-	_check(_booth().is_powered() == registered and _booth().drawn_by_scenery, "the booth can be dialled: %s" % registered)
+	_check(_booth().is_powered() == registered, "the booth can be dialled: %s" % registered)
 	_check((_level._portals[HERE] as Portal).is_open() == registered and _marked(HERE) == registered, "the line to the alley: %s" % registered)
 
 

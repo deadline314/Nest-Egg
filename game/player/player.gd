@@ -1095,6 +1095,11 @@ func is_on_phone() -> bool:
 	return state == State.PHONE
 
 
+## 手上話筒的位置（世界座標），電話亭的線連到這裡。
+func handset_point() -> Vector2:
+	return _visual.rig.muzzle_global() if _visual.rig != null else global_position
+
+
 ## 撥號動作的進度 0~1（不在撥號時回傳 1）。電話亭的聲音與備份都跟著這條進度走，幀率再低也不會錯開。
 func phone_progress() -> float:
 	return clampf(1.0 - _phone_left / PHONE_DURATION, 0.0, 1.0) if state == State.PHONE else 1.0

@@ -40,4 +40,4 @@ def place(room):
     """亭子前面的檢查點與出入口。亭子是擺設畫的，檢查點自己不再畫一座。"""
     room.stand(BOOTH_COL, "C")
     room.stand(TRAVEL_COL, "⌖")
-    room.map_extra["locked_checkpoints"] = [{"cell": [BOOTH_COL, room.ground - 1], "flag": REGISTERED, "scenery": True}]
+    room.map_extra["locked_checkpoints"] = [{"cell": [BOOTH_COL, room.ground - 1], "flag": REGISTERED}]

@@ -1646,11 +1646,8 @@
 		"res://data/levels/ch2_harbor_street.tres": {
 			"layout": "res://data/levels/ch2_harbor_street_map.json",
 			"level_sha256": "1534c21541f06a8b37ff8529322f80f0aaf28430c5c3285c6b0e8445a1c1e53c",
-			"layout_sha256": "3e79ac548708e2e0ea128890605d6c7a9423946e401be52ca3af2ee1b0c9a23e",
+			"layout_sha256": "84d6c4566232c9c18909cd53c61ca87c6396dc7f7f5a8e081ce7ff6a4600cdac",
 			"paths": {
-				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth.png": true,
-				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth_n.png": false,
-				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth_glow.png": false,
 				"res://art/environment/scene_props/harbor_street/harbor_street__umbrella_vending.png": true,
 				"res://art/environment/scene_props/harbor_street/harbor_street__umbrella_vending_n.png": false,
 				"res://art/environment/scene_props/harbor_street/harbor_street__umbrella_vending_glow.png": false,
@@ -1770,11 +1767,8 @@
 		"res://data/levels/ch2_ledger_front.tres": {
 			"layout": "res://data/levels/ch2_ledger_front_map.json",
 			"level_sha256": "467c41321ed0a3b42376d3b1bd4972d9de3fb856b4e882f48ee08ad8692eb0ea",
-			"layout_sha256": "d2598d2d5725c4e593b5c4870b9ef3f6be60ad6b64f6041cf3d0ea4267dd42b7",
+			"layout_sha256": "ad7bbf6d77037fe3d7b6685365e120c34b8fb1a4b2cb793696871d4ec6f17e58",
 			"paths": {
-				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth.png": true,
-				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth_n.png": false,
-				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth_glow.png": false,
 				"res://art/environment/scene_props/yong_hideout/yong_hideout__isolation_diagram.png": true,
 				"res://art/environment/scene_props/yong_hideout/yong_hideout__isolation_diagram_n.png": false,
 				"res://art/environment/scene_props/yong_hideout/yong_hideout__isolation_diagram_glow.png": false,
@@ -2282,7 +2276,7 @@
 		"res://data/levels/ch2_market_gate.tres": {
 			"layout": "res://data/levels/ch2_market_gate_map.json",
 			"level_sha256": "626845e59fda4b4f66815d895b57023dea77f22a3826624dcd954323c4cbfa95",
-			"layout_sha256": "22cde0700e601d32b3dda1052a30b5100a4f183820f5bac936ab37e1642a9639",
+			"layout_sha256": "376ffcb3bd69e030bf887a39d8a52c3412ef10e71d6f101086fa6e569211a587",
 			"paths": {
 				"res://art/environment/scene_props/neon_market/neon_market__cut_lock_gate.png": true,
 				"res://art/environment/scene_props/neon_market/neon_market__cut_lock_gate_n.png": false,
@@ -2296,9 +2290,6 @@
 				"res://art/environment/scene_props/neon_market/neon_market__produce_stall.png": true,
 				"res://art/environment/scene_props/neon_market/neon_market__produce_stall_n.png": false,
 				"res://art/environment/scene_props/neon_market/neon_market__produce_stall_glow.png": false,
-				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth.png": true,
-				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth_n.png": false,
-				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth_glow.png": false,
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__restore_arrow_sign.png": true,
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__restore_arrow_sign_n.png": false,
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__restore_arrow_sign_glow.png": false,
@@ -2781,11 +2772,8 @@
 		"res://data/levels/ch3_gate_hall.tres": {
 			"layout": "res://data/levels/ch3_gate_hall_map.json",
 			"level_sha256": "615ab465f6101962939b4c6651331979846e8d5f3a4985ddfa9e4f7f20a25cf9",
-			"layout_sha256": "33369b1de8b2b613bb64cce60da6f6b2c63f1c214eb319b699d0cc345d5f67ca",
+			"layout_sha256": "2a26f36d9b785728aabaa003459a5971403df6ec70e09c1990c8b3e11118a9db",
 			"paths": {
-				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth.png": true,
-				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth_n.png": false,
-				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth_glow.png": false,
 				"res://art/environment/scene_props/gate_hall/gate_hall__queue_stanchions.png": true,
 				"res://art/environment/scene_props/gate_hall/gate_hall__queue_stanchions_n.png": false,
 				"res://art/environment/scene_props/gate_hall/gate_hall__queue_stanchions_glow.png": false,
@@ -2891,11 +2879,8 @@
 		"res://data/levels/ch3_glass_edge.tres": {
 			"layout": "res://data/levels/ch3_glass_edge_map.json",
 			"level_sha256": "5272e84709e3b2caaf3dd138bfacbd295cc9582e75ae8f8785dff58ec9b2d622",
-			"layout_sha256": "e5c2ecd8382494f8469ee3700f8fa0ca37a379c27902ccdc23abe07510e26722",
+			"layout_sha256": "b635dbe43112781a4185b9f36e5ab22117b50cbfb3a6cd4663785dd42a678139",
 			"paths": {
-				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth.png": true,
-				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth_n.png": false,
-				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth_glow.png": false,
 				"res://art/environment/props/sun_patch.png": true,
 				"res://art/environment/props/sun_patch_n.png": false,
 				"res://art/environment/props/sun_patch_glow.png": false,
@@ -5712,7 +5697,7 @@
 		"res://data/levels/ch6_broadcast_outside.tres": {
 			"layout": "res://data/levels/ch6_broadcast_outside_map.json",
 			"level_sha256": "a92720cb41868d04cf85e8a523b2232a404875e5a1bd4ce3a2c22a5b58df3e29",
-			"layout_sha256": "3c6abfc81deee119f1d0452c1e341ac32facf74a11db90cb293f9a42f094e51c",
+			"layout_sha256": "f9339424522c8a2607201d2606cea55283853e7cc78ae7dcaee5f8a2fe37c835",
 			"paths": {
 				"res://art/environment/scene_props/broadcast_outside/broadcast_outside__antenna_tower.png": true,
 				"res://art/environment/scene_props/broadcast_outside/broadcast_outside__antenna_tower_n.png": false,
@@ -5729,9 +5714,6 @@
 				"res://art/environment/scene_props/broadcast_outside/broadcast_outside__studio_door.png": true,
 				"res://art/environment/scene_props/broadcast_outside/broadcast_outside__studio_door_n.png": false,
 				"res://art/environment/scene_props/broadcast_outside/broadcast_outside__studio_door_glow.png": false,
-				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth.png": true,
-				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth_n.png": false,
-				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth_glow.png": false,
 				"res://art/environment/scene_props/harbor_plaza/harbor_plaza__notice_board_plaza.png": true,
 				"res://art/environment/scene_props/harbor_plaza/harbor_plaza__notice_board_plaza_n.png": false,
 				"res://art/environment/scene_props/harbor_plaza/harbor_plaza__notice_board_plaza_glow.png": false,

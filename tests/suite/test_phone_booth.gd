@@ -12,6 +12,8 @@ func run() -> void:
 	_test_data()
 	await _test_walking_past_does_nothing()
 	await _test_dial_with_the_interact_key()
+	await _test_hand_reaches_the_handset()
+	_test_no_second_booth_in_the_same_place()
 	await _test_call_timeline_and_weapon_swap()
 	await _test_completion_and_second_call()
 	await _test_checkpoint_language()
@@ -76,6 +78,49 @@ func _test_dial_with_the_interact_key() -> void:
 	await physics_frames(100)
 	check(not level.player.is_on_phone() and not booth.is_calling() and booth.activated, "the call finishes by itself")
 	await end_level(level)
+
+
+## 手伸出去的時候要真的碰到掛著的話筒，左右兩邊都一樣；拿走之後掛鉤是空的，掛回去才又看得到。
+func _test_hand_reaches_the_handset() -> void:
+	for side: float in [-1.0, 1.0]:
+		await open_level(10.0)
+		_clear_enemies()
+		var booth := _booth(level)
+		GameState.clear_checkpoint()
+		place_player(BOOTH_TILE + side)
+		await physics_frames(20)
+		var player := level.player
+		check(booth.start_call(player), "the call starts from side %d" % side)
+		var nearest := INF
+		var away := false
+		for i in 90:
+			await physics_frames(1)
+			if booth.is_calling() and not booth._picked:
+				nearest = minf(nearest, player._visual.rig.bone(&"hand_front").global_position.distance_to(booth.to_global(Checkpoint.HANDSET)))
+			away = away or (booth._handset_out and not booth._handset.visible)
+		check(nearest < 6.0, "from side %d her hand reaches the handset on its hook (%.1f px)" % [side, nearest])
+		check(away and booth._handset.visible, "the handset leaves the hook and is back after the call")
+		await end_level(level)
+
+
+## 能用的亭子就是畫出來的那一座：同一格不能再擺一座佈景用的。
+func _test_no_second_booth_in_the_same_place() -> void:
+	for file in DirAccess.get_files_at("res://data/levels"):
+		if not file.ends_with("_map.json"):
+			continue
+		var map: Dictionary = RigLibrary.load_json("res://data/levels/" + file)
+		var booths: Array[int] = []
+		var left := 0
+		for segment: Variant in map.get("segments", []):
+			var rows: Array = segment.get("rows", []) if segment is Dictionary else segment
+			for row: String in rows:
+				for x in row.length():
+					if row[x] == "C":
+						booths.append(left + x)
+			left += (rows[0] as String).length() if not rows.is_empty() else 0
+		for prop: Dictionary in map.get("props", []):
+			if str(prop.get("id", "")).begins_with("anchor_phone_booth__phone_booth"):
+				check(booths.all(func(x: int) -> bool: return absi(x - int(prop["x"])) > 3), "%s has no painted booth on top of the usable one" % file)
 
 
 func _press_interact() -> void:

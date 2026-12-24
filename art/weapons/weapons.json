@@ -224,23 +224,23 @@
     },
     "handset": {
       "file": "handset.png",
-      "glow": "handset_glow.png",
       "size": [
-        60,
-        22
+        128,
+        48
       ],
       "grip": [
-        30,
-        13
+        62,
+        20
       ],
       "foregrip": [
-        30,
-        13
+        62,
+        20
       ],
       "muzzle": [
-        58,
-        13
+        122,
+        24
       ],
+      "texture_scale": 0.06,
       "style": "pistol"
     }
   }

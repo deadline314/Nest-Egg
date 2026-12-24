@@ -108,11 +108,11 @@ func add_area(data: LevelData, path := "") -> void:
 	if not layout.is_valid():
 		return
 	var markers: Array[Dictionary] = []
-	var booths := Checkpoint.scenery_from_layout(data.load_layout_value("locked_checkpoints"), layout) if not layout.checkpoints.is_empty() else {}
+	var locks := Checkpoint.locks_from_layout(data.load_layout_value("locked_checkpoints"), layout, path) if not layout.checkpoints.is_empty() else {}
 	for position in layout.checkpoints:
 		var checkpoint := _marker("checkpoint", "在這裡啟用復原點。", position, data.tile_size)
-		if booths.has(position):
-			checkpoint["flag"] = booths[position]
+		if locks.has(position):
+			checkpoint["flag"] = locks[position]
 		markers.append(checkpoint)
 		checkpoint_keys.append("%s@%d,%d" % [path, int(position.x / data.tile_size), int(position.y / data.tile_size)])
 	for position in layout.health_pickups:
