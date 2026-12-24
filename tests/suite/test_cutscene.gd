@@ -324,6 +324,8 @@ func _test_choice_panel_layout() -> void:
 	if movie.choice_active():
 		var panel := movie._choice
 		var safe := Rect2(32, 34, 460, 200)
+		while Story.framing.is_processing():
+			await frames(1)  # 上一段演出的遮幅還在收，會把這裡指定的範圍蓋掉
 		panel.layout_safe_rect(safe)
 		await frames(4)
 		var first := panel.rows.get_child(0) as Button
@@ -331,7 +333,7 @@ func _test_choice_panel_layout() -> void:
 		var last := panel.rows.get_child(6) as Button
 		var height := panel.size.y
 		check(safe.encloses(panel.get_rect()) and panel.size.x < safe.size.x * 0.6,
-				"the whole compact plate fits an inset safe rect")
+				"the whole compact plate fits an inset safe rect (%s in %s)" % [panel.get_rect(), safe])
 		check((panel.get_theme_stylebox(&"panel") as StyleBoxTexture).modulate_color.a >= 0.9 and not movie._skip_hint.visible,
 				"the choice sits on a nearly solid shade and contains the only skip hint")
 		check(first.has_focus() and first.size.y > 22.0 and first.tooltip_text.is_empty(),
@@ -522,7 +524,7 @@ func _test_gameplay_input_lock() -> void:
 	click.button_index = MOUSE_BUTTON_LEFT
 	click.pressed = true
 	Input.parse_input_event(click)
-	Input.action_press(&"move_right")
+	PadInput.press(&"move_right")
 	await physics_frames(12)
 	check(player.global_position == before and player.loadout.mag_in(player.loadout.active_slot) == mag, "過場中的左鍵與移動輸入不能移動或消耗彈藥")
 	check(not sounds.has(fire_sound), "過場點擊不會播放玩家開槍聲")
@@ -546,13 +548,13 @@ func _test_gameplay_input_lock() -> void:
 	await physics_frames(3)
 	check(player.loadout.mag_in(player.loadout.active_slot) == mag and not sounds.has(fire_sound), "過場最後的點擊不會在恢復後補開槍")
 	player.process_mode = old_mode
-	Input.action_press(&"move_right")
+	PadInput.press(&"move_right")
 	await physics_frames(8)
-	Input.action_release(&"move_right")
+	PadInput.release(&"move_right")
 	check(player.global_position.x > before.x, "過場後不按 Esc 就能正常移動")
-	Input.action_press(&"shoot")
+	PadInput.press(&"shoot")
 	await physics_frames(2)
-	Input.action_release(&"shoot")
+	PadInput.release(&"shoot")
 	check(player.loadout.mag_in(player.loadout.active_slot) < mag and sounds.has(fire_sound), "恢復後重新按射擊仍能正常開槍")
 	Sfx.sound_played.disconnect(on_sound)
 	await end_level(level)

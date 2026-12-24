@@ -343,7 +343,7 @@ func _test_exchanges() -> void:
 		shapes.append(_boss.line.shape)
 		# 躲的動作：高的用姿勢，另外兩種直接離開線的高度。
 		if _boss.line.shape == AtroposLine.Shape.HIGH:
-			Input.action_press(&"move_down")
+			PadInput.press(&"move_down")
 		for k in 300:
 			await physics_frames(1)
 			if _boss.line.shape == AtroposLine.Shape.LOW and _boss.fsm.is_in(&"act") and not _boss._passed:
@@ -353,7 +353,7 @@ func _test_exchanges() -> void:
 				player.health.grant_invulnerability(0.1)
 			if _boss._open:
 				break
-		Input.action_release(&"move_down")
+		PadInput.release(&"move_down")
 		check(_boss._open and _boss._lost == 1, "exchange %d is dodged and she overshoots with her back turned" % (i + 1))
 		_strike(_boss.hurtbox, -signf(_boss.velocity.x if _boss.velocity.x != 0.0 else float(_boss.facing)))
 		check(_boss._won == i + 1, "a hit now wins it (%d)" % _boss._won)

@@ -796,6 +796,10 @@ func _refresh_bindings() -> void:
 		for slot in InputBindings.KEY_SLOTS:
 			_binding_buttons[_binding_key(action, slot)].text = InputBindings.code_label(InputBindings.get_code(action, slot))
 		_binding_buttons[_binding_key(action, JOY_SLOT)].text = InputBindings.joy_label(action)
+	# 拿手把的人按不到 F11。
+	_fullscreen.tooltip_text = "" if InputBindings.using_gamepad else _text("fullscreen_hint")
+	if _fullscreen.has_focus():
+		_show_control_hint(_fullscreen)
 	_refresh_capture_prompt()
 
 

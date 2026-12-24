@@ -14,8 +14,13 @@ static func run(suite: EnemySuiteBase) -> void:
 	await _beam_is_no_perch(suite)
 
 
-static func _open(suite: EnemySuiteBase) -> Watchdog:
-	suite.level = await suite.start_level(load(WAREHOUSE) as LevelData)
+## saved：牠上次的進度，由關卡自己還原（重生、讀檔、換區都走這條路）。
+static func _open(suite: EnemySuiteBase, saved := {}) -> Watchdog:
+	if saved.is_empty():
+		suite.level = await suite.start_level(load(WAREHOUSE) as LevelData)
+	else:
+		GameState.area_state(&"ch1_warehouse")["world"] = {RunSnapshot.BOSS_KEY + "watchdog": saved}
+		suite.level = await suite.spawn_level(load(WAREHOUSE) as LevelData)
 	suite.level.player.health.setup(999, 0.0)
 	await suite.physics_frames(3)
 	var dog: Watchdog = null
@@ -161,6 +166,9 @@ static func _whistle(suite: EnemySuiteBase) -> void:
 	_stand(suite, dog.global_position.x - 60.0)
 	await suite.physics_frames(60)
 	suite.check(dog.is_spared() and dog.fsm.is_in(&"asleep"), "it stays asleep when she comes back")
+	await suite.end_level(suite.level)
+	dog = await _open(suite, saved)
+	suite.check(dog.is_spared() and dog.fsm.is_in(&"asleep"), "the level itself puts it back to sleep after a death or a load")
 	await suite.end_level(suite.level)
 
 

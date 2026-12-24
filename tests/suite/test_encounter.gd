@@ -105,13 +105,13 @@ func _test_free_encounter() -> void:
 	check(gates[0].collision_layer == 0 and gates[1].collision_layer == 0, "ordinary combat gates have no world collision")
 	AimInput.using_gamepad = true
 	AimInput.restore_direction(Vector2.LEFT)
-	Input.action_press(&"move_right")
+	PadInput.press(&"move_right")
 	await physics_frames(60)
-	Input.action_release(&"move_right")
+	PadInput.release(&"move_right")
 	check(level.player.global_position.x > gates[0].global_position.x + 24.0 and zone.state == &"active", "real movement crosses the former entry gate and starts combat")
-	Input.action_press(&"move_left")
+	PadInput.press(&"move_left")
 	await physics_frames(60)
-	Input.action_release(&"move_left")
+	PadInput.release(&"move_left")
 	check(level.player.global_position.x < gates[0].global_position.x - 12.0 and zone.state == &"active", "the player can physically leave while both members remain alive")
 	zone._lock_time = 100.0
 	await physics_frames(20)

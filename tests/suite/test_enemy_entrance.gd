@@ -68,10 +68,10 @@ func _test_foe() -> void:
 	foe.entrance.arriving = false
 	var post := foe.global_position.x
 	check(await _wait_playing(foe, true, 60), "a sweeper seen for the first time makes an entrance")
-	Input.action_press(&"move_left")
+	PadInput.press(&"move_left")
 	var start := level.player.global_position.x
 	await physics_frames(20)
-	Input.action_release(&"move_left")
+	PadInput.release(&"move_left")
 	check(level.player.global_position.x < start - 10.0, "the player keeps moving meanwhile")
 	check(await _wait_playing(foe, false, 180), "it ends by itself")
 	check(absf(foe.global_position.x - post) < 1.0, "it ends where the fight starts")
@@ -151,9 +151,9 @@ func _test_boss() -> void:
 		check(level.player.is_on_floor(), "the player lands instead of hanging in the air")
 		if not again:
 			var stood := level.player.global_position.x
-			Input.action_press(&"move_right")
+			PadInput.press(&"move_right")
 			await physics_frames(12)
-			Input.action_release(&"move_right")
+			PadInput.release(&"move_right")
 			check(absf(level.player.global_position.x - stood) < 1.0, "the player stands and watches (%.1f, state %d, watching %s, playing %s)" % [level.player.global_position.x - stood, level.player.state, level.player._watching, boss.entrance != null and boss.entrance.playing])
 			check(level.player.aim_dir.dot(level.player.aim_origin().direction_to(boss.global_position)) > 0.8, "she looks at who is coming in, wherever the mouse is (%s)" % level.player.aim_dir)
 			var skip := InputEventAction.new()

@@ -11,6 +11,7 @@ func run() -> void:
 	_test_validation_names_the_field()
 	await _test_offered()
 	await _test_full_round()
+	await _test_gamepad_round()
 	await _test_leave_writes_nothing()
 	await _test_missing_texture()
 	_test_dev_jump_list()
@@ -126,6 +127,77 @@ func _test_full_round() -> void:
 	await runner.get_tree().process_frame
 	check(not GameplayLock.is_locked(), "closing the ledger releases the world")
 	station.queue_free()
+
+
+## 整場只送手把事件（NE-229）：十字鍵與左搖桿選東西、A 細看與放下、蓋章、推回、闔上帳本。
+func _test_gamepad_round() -> void:
+	var was_gamepad := InputBindings.using_gamepad
+	var device := InputBindings.active_device
+	var opened := await _open()
+	var screen: AppraisalScreen = opened[1]
+	await _until(screen, AppraisalScreen.Phase.BROWSE)
+	var first := screen.selection
+	await _pad(JOY_BUTTON_DPAD_RIGHT)
+	check(screen.selection != first, "the d-pad moves to the next thing on the counter")
+	await _pad(JOY_BUTTON_DPAD_LEFT)
+	for value in [1.0, 0.0]:
+		var stick := InputEventJoypadMotion.new()
+		stick.device = PadInput.DEVICE
+		stick.axis = JOY_AXIS_LEFT_X
+		stick.axis_value = value
+		Input.parse_input_event(stick)
+		await _settle_input()
+	check(screen.selection != first, "the left stick moves to the next thing too")
+	for customer in 3:
+		await _until(screen, AppraisalScreen.Phase.BROWSE)
+		await _pad_to(screen, AppraisalScreen.Pick.PART)
+		await _pad(JOY_BUTTON_A)
+		check(screen.phase == AppraisalScreen.Phase.ZOOM, "customer %d: A looks closer" % (customer + 1))
+		await runner.get_tree().create_timer(AppraisalScreen.ZOOM_SECONDS + 0.1).timeout
+		await _pad(JOY_BUTTON_B)
+		check(screen.phase == AppraisalScreen.Phase.BROWSE, "customer %d: B puts it down and stays at the counter" % (customer + 1))
+		await _pad_to(screen, AppraisalScreen.Pick.STAMP if customer == 0 else AppraisalScreen.Pick.PUSH)
+		await _pad(JOY_BUTTON_A)
+	await _until(screen, AppraisalScreen.Phase.LEDGER)
+	check(GameState.get_flag(&"appraisal_watch") == "taken" and GameState.get_flag(&"appraisal_ring") == "returned", "the choices made with the pad are written")
+	await runner.get_tree().create_timer(AppraisalScreen.LEDGER_LINE_SECONDS * 3.0 + 0.1).timeout
+	await _pad(JOY_BUTTON_A)
+	await frames(2)
+	check(not GameplayLock.is_locked(), "A closes the ledger and gives the world back")
+	(opened[0] as MinigameStation).queue_free()
+	InputBindings._set_device(was_gamepad, device)
+
+
+func _pad(button: JoyButton) -> void:
+	for pressed in [true, false]:
+		var event := InputEventJoypadButton.new()
+		event.device = PadInput.DEVICE
+		event.button_index = button
+		event.pressed = pressed
+		Input.parse_input_event(event)
+		await _settle_input()
+
+
+## 等按鍵真的被處理：frames() 等的是物理影格，電腦忙時幾格會擠在同一次更新，畫面還沒收到按鍵。
+func _settle_input() -> void:
+	for i in 3:
+		await runner.get_tree().process_frame
+
+
+func _pad_to(screen: AppraisalScreen, kind: AppraisalScreen.Pick) -> void:
+	for step in screen._picks.size():
+		if screen.selected_kind() == kind:
+			return
+		await _pad(JOY_BUTTON_DPAD_RIGHT)
+	check(screen.selected_kind() == kind, "the d-pad reaches every kind of thing on the counter")
+
+
+func _until(screen: AppraisalScreen, phase: AppraisalScreen.Phase) -> void:
+	for i in 600:
+		if not is_instance_valid(screen) or screen.phase == phase:
+			return
+		await frames(1)
+	check(false, "the counter reaches phase %d" % phase)
 
 
 func _test_leave_writes_nothing() -> void:

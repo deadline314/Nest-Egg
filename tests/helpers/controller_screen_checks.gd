@@ -7,6 +7,7 @@ static func run(suite: TestSuite) -> void:
 	# 合成的手把事件會把輸入裝置切成手把；結束時還原，後面的套件才不會沿用手把的按鍵圖示與版面。
 	var was_gamepad := InputBindings.using_gamepad
 	var device := InputBindings.active_device
+	await _check_held_stick(suite)
 	await _check_pause(suite)
 	await _check_death(suite)
 	await _check_victory(suite)
@@ -18,6 +19,39 @@ static func run(suite: TestSuite) -> void:
 	await _check_input_copy_languages(suite)
 	InputBindings._set_device(was_gamepad, device)
 	await suite.frames(1)
+
+
+## 搖桿一直推到底不會再送新事件：對話、選單結束後要接著走，扳機與按鈕則要重按。
+static func _check_held_stick(suite: TestSuite) -> void:
+	var level := await suite.start_level(PropsSuite.level_data())
+	for pair: Array in [[JOY_AXIS_LEFT_X, 1.0], [JOY_AXIS_TRIGGER_RIGHT, 1.0]]:
+		_push_axis(pair[0], pair[1])
+	await suite.frames(1)
+	var token := GameplayLock.acquire(level)
+	await suite.frames(2)
+	GameplayLock.release(token)
+	await suite.frames(2)
+	suite.check(is_equal_approx(Input.get_axis(&"move_left", &"move_right"), 1.0), "a stick held through a locked scene keeps walking afterwards")
+	suite.check(not Input.is_action_pressed(&"shoot"), "a trigger held through a locked scene does not fire afterwards")
+	level._pause_menu.open()
+	await suite.frames(3)
+	suite.check(level._pause_menu._resume_button.has_focus(), "a held stick does not move the focus when the menu opens")
+	level._pause_menu.close()
+	await suite.frames(2)
+	suite.check(is_equal_approx(Input.get_axis(&"move_left", &"move_right"), 1.0), "a stick held through the pause menu keeps walking afterwards")
+	for axis: JoyAxis in [JOY_AXIS_LEFT_X, JOY_AXIS_TRIGGER_RIGHT]:
+		_push_axis(axis, 0.0)
+	await suite.frames(1)
+	suite.check(is_zero_approx(Input.get_axis(&"move_left", &"move_right")), "letting go of the stick stops the walk")
+	await suite.end_level(level)
+
+
+static func _push_axis(axis: JoyAxis, value: float) -> void:
+	var event := InputEventJoypadMotion.new()
+	event.device = 999
+	event.axis = axis
+	event.axis_value = value
+	Input.parse_input_event(event)
 
 
 static func _check_pause(suite: TestSuite) -> void:
@@ -260,7 +294,13 @@ static func _check_hold_rules(suite: TestSuite) -> void:
 	suite.check(labels.size() == 2 and labels.all(func(label: Label) -> bool: return label.text.split("\n").size() == Hud.HOLD_RULES.size()), "按鍵與手把分頁都有按住與連按的規則")
 	await _joy(suite, JOY_BUTTON_DPAD_DOWN)
 	suite.check(labels[0].text.contains(InputBindings.primary_label(&"jump")) and labels[0].text.contains(InputBindings.primary_label(&"block")), "用手把時規則顯示手把按鍵（%s）" % labels[0].text.get_slice("\n", 0))
+	settings._tabs.current_tab = settings._tabs.get_tab_idx_from_control(settings._tabs.get_node("顯示") as Control)
+	await suite.frames(2)
+	settings._fullscreen.grab_focus()
+	suite.check(not settings._status.text.contains("F11"), "用手把時全螢幕的說明不提鍵盤的 F11（%s）" % settings._status.text)
 	InputBindings._set_device(false, -1)
+	await suite.frames(1)
+	suite.check(settings._status.text.contains("F11"), "換回鍵盤，焦點還在同一項，說明跟著換回來（%s）" % settings._status.text)
 	var original := InputBindings.get_code(&"jump", 0)
 	InputBindings.set_code(&"jump", 0, KEY_K)
 	await suite.frames(1)

@@ -792,9 +792,9 @@ func _test_footsteps_in_play() -> void:
 	var player := level.player
 	await physics_frames(10)
 	var base := Footsteps.played_count
-	Input.action_press(&"move_right")
+	PadInput.press(&"move_right")
 	await physics_frames(60)
-	Input.action_release(&"move_right")
+	PadInput.release(&"move_right")
 	var walked := Footsteps.played_count - base
 	check(walked >= 3 and walked <= 12, "walking for a second makes a handful of footsteps (%d)" % walked)
 	await physics_frames(40)

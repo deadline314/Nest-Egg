@@ -157,9 +157,9 @@ func _test_box() -> void:
 func _hold_at_box() -> void:
 	_level.player.teleport_to(Vector2(_boss.cut_box.global_position.x, FLOOR))
 	await physics_frames(6)
-	Input.action_press(&"interact")
+	PadInput.press(&"interact")
 	await physics_frames(125)
-	Input.action_release(&"interact")
+	PadInput.release(&"interact")
 	await physics_frames(2)
 
 

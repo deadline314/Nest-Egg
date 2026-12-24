@@ -20,7 +20,7 @@ const HUD_TEXT := {
 	"zh": {
 		"quick_controls": "{pause} 開啟操作說明",
 		"vehicle_gauge": "機甲",
-		"full_controls": "移動 {move_left}/{move_right}　跳 {jump}　射擊 {shoot}　格擋 {block}　衝刺 {dash}　近戰／終結 {melee}　換彈 {reload}　換武器 {weapon_next}/1～4　搭乘 {interact}　背包 {inventory}　暫停 {pause}",
+		"full_controls": "移動 {move_left}/{move_right}　跳 {jump}　射擊 {shoot}　格擋 {block}　衝刺 {dash}　近戰／終結 {melee}　換彈 {reload}　換武器 {weapon_next}/1～4　互動 {interact}　背包 {inventory}　暫停 {pause}",
 		 "lives": "剩 %d 條命", "lives_help": "命用完要從這一區開頭重來",
 		"items_help": "{inventory} 背包",
 		"quick_item_help": "{use_item} 使用",
@@ -29,7 +29,7 @@ const HUD_TEXT := {
 	"ja": {
 		"quick_controls": "{pause} 操作説明を開く",
 		"vehicle_gauge": "機体",
-		"full_controls": "移動 {move_left}/{move_right}　ジャンプ {jump}　射撃 {shoot}　ガード {block}　ダッシュ {dash}　近接／とどめ {melee}　リロード {reload}　武器切替 {weapon_next}/1～4　乗る {interact}　所持品 {inventory}　ポーズ {pause}",
+		"full_controls": "移動 {move_left}/{move_right}　ジャンプ {jump}　射撃 {shoot}　ガード {block}　ダッシュ {dash}　近接／とどめ {melee}　リロード {reload}　武器切替 {weapon_next}/1～4　調べる {interact}　所持品 {inventory}　ポーズ {pause}",
 		 "lives": "残機 ×%d", "lives_help": "残機がなくなると、エリアの最初からやり直しです",
 		"items_help": "{inventory} 所持品",
 		"quick_item_help": "{use_item} 使う",
@@ -38,7 +38,7 @@ const HUD_TEXT := {
 	"en": {
 		"quick_controls": "{pause} Show controls",
 		"vehicle_gauge": "Mech",
-		"full_controls": "Move {move_left}/{move_right}　Jump {jump}　Shoot {shoot}　Block {block}　Dash {dash}　Melee / Finish {melee}　Reload {reload}　Switch weapon {weapon_next}/1～4　Ride {interact}　Bag {inventory}　Pause {pause}",
+		"full_controls": "Move {move_left}/{move_right}　Jump {jump}　Shoot {shoot}　Block {block}　Dash {dash}　Melee / Finish {melee}　Reload {reload}　Switch weapon {weapon_next}/1～4　Interact {interact}　Bag {inventory}　Pause {pause}",
 		 "lives": "Lives ×%d", "lives_help": "When you run out, you start this area over",
 		"items_help": "{inventory} Bag",
 		"quick_item_help": "{use_item} Use",

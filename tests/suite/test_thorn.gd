@@ -278,25 +278,25 @@ func _test_floor_in_view() -> void:
 	var half := camera.get_viewport_rect().size.y * 0.5 / camera.zoom.y
 	AimInput.set_virtual_gamepad(_level.player, true)  # 準星的位置由測試決定，不看這台機器的滑鼠停在哪
 	for aim: StringName in [&"aim_down", &"aim_right", &"aim_up"]:
-		Input.action_press(aim)
+		PadInput.press(aim)
 		await physics_frames(60)
 		var bottom := camera.get_screen_center_position().y + half
 		check(absf(_level.player.global_position.y - 240.0) < 2.0 and bottom >= FLOOR + 8.0, "from the catwalk the roof under his feet is in view with %s (bottom edge %.0f)" % [aim, bottom])
-		Input.action_release(aim)
-	Input.action_press(&"jump")
+		PadInput.release(aim)
+	PadInput.press(&"jump")
 	var spare := INF
 	for i in 50:
 		await physics_frames(1)
 		spare = minf(spare, _level.player.global_position.y - 46.0 - (camera.get_screen_center_position().y - half))
-	Input.action_release(&"jump")
+	PadInput.release(&"jump")
 	check(spare > 8.0, "a jump from the catwalk keeps her head in view (%.0f px to spare)" % spare)
 	# 矮的踏板（高 32）平瞄本來就看得到他腳下，往上瞄也不能把那塊地抬出去。
 	_level.player.teleport_to(Vector2(41.5 * TILE, FLOOR - 32.0))
-	Input.action_press(&"aim_up")
+	PadInput.press(&"aim_up")
 	await physics_frames(90)
 	var low := camera.get_screen_center_position().y + half
 	check(absf(_level.player.global_position.y - (FLOOR - 32.0)) < 2.0 and low >= FLOOR + 8.0, "from the low boards the roof under his feet stays in view while aiming up (bottom edge %.0f)" % low)
-	Input.action_release(&"aim_up")
+	PadInput.release(&"aim_up")
 	AimInput.set_virtual_gamepad(_level.player, false)
 	_place(33.0)
 	await physics_frames(60)

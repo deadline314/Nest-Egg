@@ -29,6 +29,7 @@ func _run() -> void:
 	Enemy.activation_culling_enabled = false
 	EnemyEntrance.enabled = false
 	Story.auto_skip = true
+	PadInput.enabled = OS.get_cmdline_user_args().has("--pad")
 	var only := _only_suite()
 	if only == "list":  # 列出所有套件名稱給平行執行器分組（-- --only=list）
 		print("SUITES: %s" % ",".join(PackedStringArray(_suites().map(func(suite: TestSuite) -> String: return str(suite.get_script().get_global_name())))))

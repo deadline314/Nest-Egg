@@ -75,7 +75,7 @@ func _setup(id: String, gap: float) -> StrikeEnemy:
 
 
 func _finish(enemy: StrikeEnemy) -> void:
-	Input.action_release(&"move_down")
+	PadInput.release(&"move_down")
 	enemy.queue_free()
 	await physics_frames(3)
 	await end_level(level)
@@ -160,7 +160,7 @@ func _test_whip() -> void:
 		check((band.y >= 30.0) == (variant == 0), "the %s lash is drawn at the %s height" % [label, label])
 		await _wait_windup_end(enemy)
 		if variant == 0:
-			Input.action_press(&"move_down")  # 蹲下
+			PadInput.press(&"move_down")  # 蹲下
 		else:
 			player.global_position.y -= 60.0  # 跳起來
 			player.velocity = Vector2.ZERO

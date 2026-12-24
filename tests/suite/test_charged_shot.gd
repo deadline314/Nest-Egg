@@ -45,7 +45,7 @@ func run() -> void:
 	await _test_ledge_and_pit()
 	await _test_shield()
 	await _test_heavy()
-	Input.action_release(&"shoot")
+	PadInput.release(&"shoot")
 	AimInput.set_virtual_gamepad(_player, false)
 	await end_level(_level)
 	Enemy.activation_culling_enabled = culling
@@ -67,7 +67,7 @@ func _ammo() -> int:
 
 ## 站到 x、拿好霰彈槍、彈匣補滿、冷卻歸零、放開開槍鍵。
 func _reset(x: float) -> void:
-	Input.action_release(&"shoot")
+	PadInput.release(&"shoot")
 	var slot := _player.loadout.find_slot(&"spread")
 	_player.loadout.select(slot)
 	_player.teleport_to(Vector2(x, FLOOR))
@@ -81,9 +81,9 @@ func _reset(x: float) -> void:
 
 ## 按住 seconds 秒再放開，多等幾格讓那一發出去。
 func _hold(seconds: float) -> void:
-	Input.action_press(&"shoot")
+	PadInput.press(&"shoot")
 	await physics_frames(roundi(seconds * 60.0))
-	Input.action_release(&"shoot")
+	PadInput.release(&"shoot")
 	await physics_frames(3)
 
 
@@ -106,13 +106,13 @@ func _launch_hit() -> DamageInfo:
 
 func _test_hold_and_release() -> void:
 	await _reset(136.0)
-	Input.action_press(&"shoot")
+	PadInput.press(&"shoot")
 	await physics_frames(2)
 	check(_ammo() == 5, "按下去那一發立刻打出（剩 %d 發）" % _ammo())
 	await physics_frames(60)
 	check(_ammo() == 5 and _player.charged.is_ready(), "按住不再連發，蓄好了（剩 %d 發、蓄 %.2f）" % [_ammo(), _player.charged.progress()])
 	check(_player.charged.move_scale() < 1.0, "蓄好時走路變慢")
-	Input.action_release(&"shoot")
+	PadInput.release(&"shoot")
 	await physics_frames(2)
 	check(_ammo() == 3, "放開打出重彈、用掉兩發（剩 %d 發）" % _ammo())
 	await _reset(136.0)
@@ -120,7 +120,7 @@ func _test_hold_and_release() -> void:
 	check(_ammo() == 5, "太早放開不開槍、不扣子彈（剩 %d 發）" % _ammo())
 	await _reset(136.0)
 	_player.loadout.set_ammo(_player.loadout.active_slot, 2, 24)
-	Input.action_press(&"shoot")
+	PadInput.press(&"shoot")
 	await physics_frames(70)
 	check(_ammo() == 1 and _player.charged.progress() == 0.0, "不夠兩發不能蓄")
 
@@ -128,7 +128,7 @@ func _test_hold_and_release() -> void:
 func _test_cancels() -> void:
 	for how: String in ["dash", "hurt", "swap"]:
 		await _reset(136.0)
-		Input.action_press(&"shoot")
+		PadInput.press(&"shoot")
 		await physics_frames(50)
 		check(_player.charged.is_ready(), "%s：先蓄好" % how)
 		match how:
@@ -141,7 +141,7 @@ func _test_cancels() -> void:
 				_player.loadout.select(0)
 		await physics_frames(2)
 		check(_player.charged.progress() < 0.2, "%s 取消蓄力（蓄 %.2f）" % [how, _player.charged.progress()])
-		Input.action_release(&"shoot")
+		PadInput.release(&"shoot")
 		await physics_frames(3)
 		check(_ammo() == 5, "%s 不扣重彈的子彈（剩 %d 發）" % [how, _ammo()])
 
@@ -215,11 +215,11 @@ func _test_bowling() -> void:
 	for enemy: Enemy in pair:  # 按下去那一發也打得到，補回滿血只看重彈
 		enemy.health.max_health = 8
 		enemy.health.current = 8
-	Input.action_press(&"shoot")
+	PadInput.press(&"shoot")
 	await physics_frames(50)
 	for enemy: Enemy in pair:
 		enemy.health.current = 4
-	Input.action_release(&"shoot")
+	PadInput.release(&"shoot")
 	await physics_frames(70)
 	EventBus.enemy_killed.disconnect(count)
 	check(kills[0] == 2, "被轟飛的撞上別人，兩個一起倒（倒 %d 個）" % kills[0])

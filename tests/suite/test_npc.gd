@@ -178,21 +178,21 @@ func _test_cinematic_framing() -> void:
 		check(Story.framing.selected_target() == entrance and not Story.was_seen(entry.scene), "declared entrance previews without starting its movie")
 		entrance.process_mode = Node.PROCESS_MODE_ALWAYS
 		runner.get_tree().paused = true
-		Input.action_press(&"interact")
+		PadInput.press(&"interact")
 		await frames(3)
-		Input.action_release(&"interact")
+		PadInput.release(&"interact")
 		check(not Story.is_cinematic_active() and not Story.was_seen(entry.scene), "ALWAYS entrance cannot consume interact through pause")
 		runner.get_tree().paused = false
 		var lock := GameplayLock.acquire(level)
-		Input.action_press(&"interact")
+		PadInput.press(&"interact")
 		await frames(3)
-		Input.action_release(&"interact")
+		PadInput.release(&"interact")
 		check(not Story.is_cinematic_active(), "ALWAYS entrance cannot consume interact through another gameplay lock")
 		GameplayLock.release(lock)
 		entrance.process_mode = Node.PROCESS_MODE_INHERIT
-		Input.action_press(&"interact")
+		PadInput.press(&"interact")
 		await frames(3)
-		Input.action_release(&"interact")
+		PadInput.release(&"interact")
 		check(Story.is_cinematic_active() and Story.current_presentation_context().get("framing_source") == "entry", "explicit interact starts the declared movie")
 		Story.skip_cinematic()
 		await frames(3)
@@ -661,16 +661,16 @@ func _test_interaction_input() -> void:
 	# 站得太遠：按互動鍵沒有反應。
 	level.player.global_position = Vector2(30 * 16.0, 19 * 16.0)
 	await frames(6)
-	Input.action_press(&"interact")
+	PadInput.press(&"interact")
 	await frames(3)
-	Input.action_release(&"interact")
+	PadInput.release(&"interact")
 	await frames(3)
 	check(npc.talk_count == 0, "pressing interact far away does nothing")
 	# 站在旁邊按互動鍵：開始對話。
 	await _stand_next_to(level, npc)
-	Input.action_press(&"interact")
+	PadInput.press(&"interact")
 	await frames(3)
-	Input.action_release(&"interact")
+	PadInput.release(&"interact")
 	await frames(6)
 	check(npc.talk_count == 1, "pressing interact next to the npc starts the conversation")
 	# 剛說完不會馬上又開始（按住互動鍵時）。
@@ -688,9 +688,9 @@ func _test_interaction_input() -> void:
 
 
 func _press_interact() -> void:
-	Input.action_press(&"interact")
+	PadInput.press(&"interact")
 	await frames(3)
-	Input.action_release(&"interact")
+	PadInput.release(&"interact")
 	await frames(3)
 
 
@@ -835,9 +835,9 @@ func _test_pawnshop_door_and_label() -> void:
 	level.player.global_position = door.global_position
 	await frames(6)
 	check(door.interaction_available() and label.interaction_available(), "basement and fare label overlap at the original door")
-	Input.action_press(&"interact")
+	PadInput.press(&"interact")
 	await frames(3)
-	Input.action_release(&"interact")
+	PadInput.release(&"interact")
 	check(messages.size() == 1 and not Story.is_cinematic_active() and not GameplayLock.is_locked(),
 			"a press at the basement shows only its locked reason")
 	Story.reset_active_presentation()
@@ -846,9 +846,9 @@ func _test_pawnshop_door_and_label() -> void:
 	level.player.global_position = door.global_position + Vector2(19, 0)
 	await frames(6)
 	check(door.interaction_available() and label.interaction_available(), "the nearest label is still inside the door's reach")
-	Input.action_press(&"interact")
+	PadInput.press(&"interact")
 	await frames(3)
-	Input.action_release(&"interact")
+	PadInput.release(&"interact")
 	check(messages.is_empty() and Story.is_cinematic_active() and Story.current_presentation_context().get("source_id", "").contains("ch1_label_fare"),
 			"a press nearer the fare label starts only its conversation")
 	EventBus.toast_requested.disconnect(capture)
@@ -872,9 +872,9 @@ func _test_pawnshop_shop_and_ledger(level: Level) -> void:
 	await frames(6)
 	check(shop._player_in_range and ledger.interaction_available(), "the counter and ledger can both be reached")
 	check(Story.framing.is_interaction_prompt_target(shop), "the closer counter has the only interaction prompt")
-	Input.action_press(&"interact")
+	PadInput.press(&"interact")
 	await frames(3)
-	Input.action_release(&"interact")
+	PadInput.release(&"interact")
 	check(is_instance_valid(shop._screen) and shop._screen._is_open and not Story.is_cinematic_active() and ledger.talk_count == 0,
 		"one press opens the closer shop without also reading the ledger")
 	if is_instance_valid(shop._screen):
@@ -882,9 +882,9 @@ func _test_pawnshop_shop_and_ledger(level: Level) -> void:
 	Story.reset_active_presentation()
 	level.player.global_position = ledger.global_position
 	await frames(6)
-	Input.action_press(&"interact")
+	PadInput.press(&"interact")
 	await frames(3)
-	Input.action_release(&"interact")
+	PadInput.release(&"interact")
 	check(Story.current_presentation_context().get("source_id", "").contains("ch1_ledger_box"),
 		"a press beside the ledger still reads the original box")
 	Story.reset_active_presentation()
@@ -1057,9 +1057,9 @@ func _test_once_object() -> void:
 	var level := await start_level(_level_data({"A": object_data}))
 	var object := _find_npc(level, 14)
 	await _stand_next_to(level, object)
-	Input.action_press(&"interact")
+	PadInput.press(&"interact")
 	await physics_frames(2)
-	Input.action_release(&"interact")
+	PadInput.release(&"interact")
 	for i in 90:
 		if object.talk_count == 1:
 			break

@@ -669,7 +669,7 @@ func _test_hit_feedback_at_contact() -> void:
 		var grunt := await _still_grunt(60.0)
 		place_player(60.0 - side * 1.6)
 		AimInput.set_virtual_gamepad(player, true)
-		Input.action_press(&"aim_right" if side > 0 else &"aim_left")
+		PadInput.press(&"aim_right" if side > 0 else &"aim_left")
 		await physics_frames(8)
 		flashes.clear()
 		player._try_melee()
@@ -679,7 +679,7 @@ func _test_hit_feedback_at_contact() -> void:
 		check(flashes.size() == 1 and bodies[flashes[0]].has(box) and flashes[0].y < feet.y - grunt.data.body_size.y * 0.4,
 				"a melee hit flashes on the body at swing height, not at the feet (side %d, feet %s): %s" % [side, feet, flashes])
 		standing_y = flashes[0].y if flashes.size() == 1 else standing_y
-		Input.action_release(&"aim_right" if side > 0 else &"aim_left")
+		PadInput.release(&"aim_right" if side > 0 else &"aim_left")
 		AimInput.set_virtual_gamepad(player, false)
 		grunt.queue_free()
 		await physics_frames(2)
@@ -687,14 +687,14 @@ func _test_hit_feedback_at_contact() -> void:
 	var tall := await _still_grunt(60.0)
 	place_player(58.4)
 	AimInput.set_virtual_gamepad(player, true)
-	Input.action_press(&"aim_right")
+	PadInput.press(&"aim_right")
 	await physics_frames(8)
-	Input.action_press(&"jump")
+	PadInput.press(&"jump")
 	await physics_frames(1)
 	flashes.clear()
 	player._try_melee()
 	await physics_frames(20)
-	Input.action_release(&"jump")
+	PadInput.release(&"jump")
 	check(flashes.size() == 1 and bodies[flashes[0]].has(tall.hurtbox) and flashes[0].y < standing_y - 4.0,
 			"a jumping slash flashes higher on the body than a standing one (%.1f vs %.1f): %s" % [flashes[0].y if flashes.size() == 1 else INF, standing_y, flashes])
 	tall.queue_free()
@@ -710,7 +710,7 @@ func _test_hit_feedback_at_contact() -> void:
 	var own: bool = flashes.size() == 2 and ((bodies[flashes[0]].has(near.hurtbox) and bodies[flashes[1]].has(far.hurtbox))
 			or (bodies[flashes[1]].has(near.hurtbox) and bodies[flashes[0]].has(far.hurtbox)))
 	check(own, "one slash through two targets flashes inside each target's own hurt box: %s" % [flashes])
-	Input.action_release(&"aim_right")
+	PadInput.release(&"aim_right")
 	AimInput.set_virtual_gamepad(player, false)
 	near.queue_free()
 	far.queue_free()
@@ -763,8 +763,8 @@ func _test_platform_strike_contact() -> void:
 		player._melee_combo_left = 0.0  # 兩個面向都從第一招（平刺）開始，不接上一個面向的連段
 		AimInput.set_virtual_gamepad(player, true)
 		var horizontal := &"aim_right" if side > 0 else &"aim_left"
-		Input.action_press(horizontal)
-		Input.action_press(&"aim_down")
+		PadInput.press(horizontal)
+		PadInput.press(&"aim_down")
 		await physics_frames(10)
 		flashes.clear()
 		var standing := player.global_position.y
@@ -787,8 +787,8 @@ func _test_platform_strike_contact() -> void:
 		var feet := grunt.global_position
 		check(standing < feet.y - 32.0 and flashes.size() == 1 and bodies[flashes[0]].has(grunt.hurtbox) and flashes[0].y < feet.y - grunt.data.body_size.y * 0.4,
 				"a downward strike from a platform flashes on the upper body below, not at the feet (side %d, player feet %.0f, enemy feet %s): %s" % [side, standing, feet, flashes])
-		Input.action_release(horizontal)
-		Input.action_release(&"aim_down")
+		PadInput.release(horizontal)
+		PadInput.release(&"aim_down")
 		AimInput.set_virtual_gamepad(player, false)
 		grunt.queue_free()
 		await physics_frames(20)

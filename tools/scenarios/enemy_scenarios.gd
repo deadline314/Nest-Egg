@@ -43,6 +43,7 @@ const SCENARIOS := {
 	"ui_rest": "res://tools/scenarios/ui_rest_scenario.gd",
 	"ui_look": "res://tools/scenarios/ui_look_scenario.gd",
 	"ui_overview": "res://tools/scenarios/ui_overview_scenario.gd",
+	"pad_prompts": "res://tools/scenarios/pad_prompts_scenario.gd",
 	"hint_order": "res://tools/scenarios/hint_order_scenario.gd",
 	"suspended_load": "res://tools/scenarios/suspended_load_scenario.gd",
 	"steam_valve": "res://tools/scenarios/steam_valve_scenario.gd",

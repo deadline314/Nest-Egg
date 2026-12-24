@@ -126,13 +126,13 @@ func _test_sustain_release_pose() -> void:
 			observer.player = player
 			observer.process_physics_priority = 100000
 			runner.add_child(observer)
-			Input.action_press(&"melee")
+			PadInput.press(&"melee")
 			for guard in 240:
 				await physics_frames(1)
 				if observer.active_ticks >= release_tick:
 					break
 			var active_duration := float(player.melee.attack.get("active", 1.0))
-			Input.action_release(&"melee")
+			PadInput.release(&"melee")
 			await physics_frames(30)
 			var transitions := 0
 			var continuous := true
@@ -649,7 +649,7 @@ func _test_held_input() -> void:
 			var offset := 50.0 if id == "melee_glaive" else 72.0 if id == "melee_whip" else 20.0
 			var enemy := _dummy(offset)
 			await physics_frames(3)
-			Input.action_press(action)
+			PadInput.press(action)
 			var advanced := false
 			var starts := 0
 			var previous_phase := Player.MeleePhase.NONE
@@ -660,7 +660,7 @@ func _test_held_input() -> void:
 				if player._melee_phase == Player.MeleePhase.WINDUP and previous_phase != Player.MeleePhase.WINDUP:
 					starts += 1
 				previous_phase = player._melee_phase
-			Input.action_release(action)
+			PadInput.release(action)
 			check(enemy.health.current < 999, "%s hold %s includes real landed contacts" % [id, action])
 			check(not advanced, "%s holding %s never selects an unrequested later/heavy attack" % [id, action])
 			check(starts > 1, "%s holding %s repeats the short first attack after full recovery" % [id, action])
@@ -933,9 +933,9 @@ func _test_command_paths() -> void:
 		if event_path:
 			_event_tap(&"melee")
 		else:
-			Input.action_press(&"melee")
+			PadInput.press(&"melee")
 		await physics_frames(2)
-		Input.action_release(&"melee")
+		PadInput.release(&"melee")
 		print("COMMAND_DIAG event=", event_path, " phase=", player._melee_phase, " index=", player._melee_index, " pending=", player._melee_commands.remaining())
 		check(player._melee_phase != Player.MeleePhase.NONE and player._melee_index == 0, "event=%s starts exactly one first swing" % event_path)
 		var ticks := 120
@@ -948,9 +948,9 @@ func _test_command_paths() -> void:
 		if event_path:
 			_event_tap(&"shoot")
 		else:
-			Input.action_press(&"shoot")
+			PadInput.press(&"shoot")
 		await physics_frames(2)
-		Input.action_release(&"shoot")
+		PadInput.release(&"shoot")
 		ticks = 40
 		while player._melee_index == 0 and ticks > 0:
 			await physics_frames(1)
@@ -1004,10 +1004,10 @@ func _test_refusals_and_extra_interruptions() -> void:
 	player._try_melee()
 	player.mount_vehicle(null)
 	check(player._melee_phase == Player.MeleePhase.WINDUP, "an invalid mount request does not erase the paid swing")
-	Input.action_press(&"block")
+	PadInput.press(&"block")
 	player._update_blocking()
 	check(not player.is_blocking and player._melee_phase == Player.MeleePhase.WINDUP, "guard cannot cancel the unpaid windup")
-	Input.action_release(&"block")
+	PadInput.release(&"block")
 	player._try_melee()
 	check(player.begin_phone_call(1), "a grounded player can use the real phone command")
 	check(player._melee_phase == Player.MeleePhase.NONE and player._melee_commands.remaining() == 0.0, "phone entry clears the active action and command")
@@ -1138,9 +1138,9 @@ func _test_weapon_guard_transition() -> void:
 				var contact_guard := player.guard
 				# Both production command paths must refuse a tap while the shield is held.
 				_event_tap(&"melee")
-				Input.action_press(&"shoot")
+				PadInput.press(&"shoot")
 				await physics_frames(2)
-				Input.action_release(&"shoot")
+				PadInput.release(&"shoot")
 				check(player._melee_commands.remaining() == 0.0 and player._melee_phase == Player.MeleePhase.NONE
 					and player.loadout.mag_in(player.loadout.active_slot) == charge, label + " event melee and polled shoot cannot queue or spend through a held shield")
 				await _guard_capture(id, face, outcome, player)
@@ -1196,9 +1196,9 @@ func _guard_input(event_path: bool, pressed: bool) -> void:
 		Input.parse_input_event(event)
 	else:
 		if pressed:
-			Input.action_press(&"block")
+			PadInput.press(&"block")
 		else:
-			Input.action_release(&"block")
+			PadInput.release(&"block")
 
 
 func _guard_capture(id: String, face: int, outcome: String, player: Player) -> void:
@@ -1252,7 +1252,7 @@ func _test_guard_with_weapon() -> void:
 			await physics_frames(12)
 			var visual := player._visual
 			var label := "%s 朝%s" % [id, "右" if face > 0 else "左"]
-			Input.action_press(&"block")
+			PadInput.press(&"block")
 			var step := 0.0
 			var last := visual.melee_held().angle()
 			for i in 20:
@@ -1277,10 +1277,10 @@ func _test_guard_with_weapon() -> void:
 			hit.knockback = Vector2(face * 100.0, 0.0)
 			check(player._guard(hit) == Hurtbox.Guard.NONE, label + " 背後擋不到")
 			hit.knockback = Vector2(-face * 100.0, 0.0)
-			Input.action_release(&"block")
+			PadInput.release(&"block")
 			await physics_frames(50)
 			check(not player.melee.guard.is_shown(), label + " 放開就收回來")
-			Input.action_press(&"block")
+			PadInput.press(&"block")
 			await physics_frames(5)
 			check(player._guard(hit) == Hurtbox.Guard.REFLECT and player.melee.guard.part == MeleeGuard.Part.COUNTER, label + " 完美格擋有反擊的動作")
 			var from := player.hurtbox.reflect_from
@@ -1311,14 +1311,14 @@ func _test_guard_with_weapon() -> void:
 			player._cover_early = 0.05
 			check(player._guard(hit) == Hurtbox.Guard.BLOCK, label + " 完美格擋的時機照飛到身上那一刻算")
 			await physics_frames(20)
-			Input.action_release(&"block")
+			PadInput.release(&"block")
 			await physics_frames(50)
 			# 連段：收招能閃避的那一刻就能架，擋完接第二刀。
 			if MeleeData.set_of(_weapon(id)).combo(false).size() < 2:  # 鞭子買了延伸招才有第二下
 				Progression.add_credits(1000)
 				Progression.buy_upgrade(_weapon(id), Progression.find_upgrade(MeleeData.set_of(_weapon(id)).extension_upgrade()))
 			player._try_melee()
-			Input.action_press(&"block")
+			PadInput.press(&"block")
 			var early := false
 			for i in 150:
 				early = early or (player.is_blocking and player.melee.phase in [MeleeModule.Phase.WINDUP, MeleeModule.Phase.ACTIVE])
@@ -1336,13 +1336,13 @@ func _test_guard_with_weapon() -> void:
 				last = blade.angle()
 			check(player.melee.is_active() and player.melee.index == 1 and not player.is_blocking, label + " 擋著的時候出刀，接第二刀")
 			check(step < 0.75, label + " 從架勢直接出刀，武器不跳格（一格最多 %.2f 弧度）" % step)
-			Input.action_release(&"block")
+			PadInput.release(&"block")
 			await end_level(level)
 	await open_level(10.0)
-	Input.action_press(&"block")
+	PadInput.press(&"block")
 	await physics_frames(12)
 	check(level.player.is_blocking and level.player._visual._input.shield_forward and not level.player.melee.guard.is_shown(), "拿槍照舊用臂盾")
-	Input.action_release(&"block")
+	PadInput.release(&"block")
 	await end_level(level)
 
 
@@ -1361,9 +1361,9 @@ func _test_paid_cancels_and_facing() -> void:
 		await physics_frames(1)
 		ticks -= 1
 	check(player._melee_landed and ticks > 0, "locked original-facing swing lands and reaches its paid cancel window")
-	Input.action_press(&"block")
+	PadInput.press(&"block")
 	player._update_blocking()
-	Input.action_release(&"block")
+	PadInput.release(&"block")
 	check(player.is_blocking and player._melee_phase == Player.MeleePhase.NONE and player._melee_index == 0 and player._melee_commands.remaining() == 0.0, "guard at a paid cancel window ends the old action and keeps the chain for a weapon that blocks")
 	await end_level(level)
 	await open_level(10.0)

@@ -395,12 +395,12 @@ func _test_shield_attachment() -> void:
 				var dir := Vector2(aim.x * face, aim.y)
 				for motion: String in ["stand", "run", "air"]:
 					place_player(20.0)
-					Input.action_press(&"block")
+					PadInput.press(&"block")
 					_press_stick(dir)
 					if motion == "run":
-						Input.action_press(&"move_right" if face > 0.0 else &"move_left")
+						PadInput.press(&"move_right" if face > 0.0 else &"move_left")
 					if motion == "air":
-						Input.action_press(&"jump")
+						PadInput.press(&"jump")
 					await physics_frames(12)
 					await frames(2)
 					var center := visual.to_local(player.global_position + Vector2(0, -Player.BODY_SIZE.y * 0.5))
@@ -420,7 +420,7 @@ func _test_shield_attachment() -> void:
 							failures.append("%s face %d aim %s %s: guard gun pos %s hip %s angle %.2f grip error %.2f" %
 									[weapon.id, int(face), dir, motion, gun.position, hip, gun.rotation, grip_error])
 					for action: StringName in [&"block", &"move_left", &"move_right", &"jump"]:
-						Input.action_release(action)
+						PadInput.release(action)
 					await physics_frames(20)
 	_press_stick(Vector2.ZERO)
 	AimInput.set_virtual_gamepad(player, false)
@@ -444,7 +444,7 @@ func _test_shield_outcomes() -> void:
 	_press_stick(Vector2.RIGHT)
 	await physics_frames(6)
 	# 普通格擋：舉盾超過完美窗口後，前方斜上來一發。
-	Input.action_press(&"block")
+	PadInput.press(&"block")
 	await physics_frames(int(ceil(player.parry_window_length() * 60.0)) + 4)
 	var guard_before := player.guard
 	var x_before := player.global_position.x
@@ -460,11 +460,11 @@ func _test_shield_outcomes() -> void:
 	check(shown.is_finite() and shown.distance_to(directional_mark) > 4.0,
 			"the real projectile's block flash moves off the old body-centred arc and onto the forearm (%s)" % shown)
 	check(player.global_position.x < x_before, "a block pushes the player back from the hit")
-	Input.action_release(&"block")
+	PadInput.release(&"block")
 	await physics_frames(40)
 	# 完美反彈：舉盾的同一刻被打到。只有反彈聲，盾量不變。
 	heard.clear()
-	Input.action_press(&"block")
+	PadInput.press(&"block")
 	await physics_frames(1)
 	guard_before = player.guard
 	var chest := player.global_position + Vector2(0, -Player.BODY_SIZE.y * 0.5)
@@ -472,18 +472,18 @@ func _test_shield_outcomes() -> void:
 	await physics_frames(20)
 	check(heard == [&"parry"], "a perfect block plays only the parry sound, once: %s" % [heard])
 	check(is_equal_approx(player.guard, guard_before), "a perfect block costs no guard")
-	Input.action_release(&"block")
+	PadInput.release(&"block")
 	await physics_frames(40)
 	# 破防：最後一點盾量被打掉，只播破防聲，不再疊一個格擋聲與白色火花；角色踉蹌、盾放下。
 	heard.clear()
-	Input.action_press(&"block")
+	PadInput.press(&"block")
 	await physics_frames(int(ceil(player.parry_window_length() * 60.0)) + 4)
 	player.guard = 0.5
 	ProjectilePool.spawn(spec, player.global_position + Vector2(30, -Player.BODY_SIZE.y * 0.5), Vector2.LEFT, Combat.Team.ENEMY)
 	await physics_frames(30)
 	check(heard == [&"guard_break"], "breaking the guard plays only the break sound: %s" % [heard])
 	check(player.is_guard_broken() and not player.is_blocking and player.state == Player.State.STAGGERED, "a broken guard staggers and lowers the shield")
-	Input.action_release(&"block")
+	PadInput.release(&"block")
 	_press_stick(Vector2.ZERO)
 	AimInput.set_virtual_gamepad(player, false)
 	Sfx.sound_played.disconnect(listen)
@@ -503,24 +503,24 @@ func _test_shield_rules_unchanged() -> void:
 	# Register the observer before pressing; sample its first post-player step,
 	# without waiting for a variable-duration visual update.
 	await physics_frames(2)
-	Input.action_press(&"block")
+	PadInput.press(&"block")
 	var raised: Dictionary = await sample.capture()
 	check(raised.get("blocking", false) and raised.get("extension", 1.0) < 1.0 and raised.get("parry", false), "the guard is live on the press frame while the shield is still rising (extension %.2f)" % raised.get("extension", -1.0))
 	check(is_equal_approx(float(raised.get("window", -1.0)), base), "a fresh raise keeps the original perfect window (%.3f)" % raised.get("window", -1.0))
 	await physics_frames(15)
-	Input.action_release(&"block")
+	PadInput.release(&"block")
 	var lowered: Dictionary = await sample.capture()
 	check(not lowered.get("blocking", true) and lowered.get("extension", 0.0) > 0.0, "while the shield fades out it no longer blocks (extension %.2f)" % lowered.get("extension", -1.0))
-	Input.action_press(&"block")
+	PadInput.press(&"block")
 	var repeated: Dictionary = await sample.capture()
 	check(is_equal_approx(float(repeated.get("window", -1.0)), base * tuning.parry_window_repeat_scale), "mashing still shortens the perfect window (%.3f)" % repeated.get("window", -1.0))
-	Input.action_release(&"block")
+	PadInput.release(&"block")
 	await physics_frames(int(ceil(tuning.parry_repeat_time * 60.0)) + 6)
-	Input.action_press(&"block")
+	PadInput.press(&"block")
 	var recovered: Dictionary = await sample.capture()
 	check(is_equal_approx(float(recovered.get("window", -1.0)), base), "after a pause the full perfect window returns")
 	print("SHIELD_PRESS_CLOCK " + JSON.stringify({"raise": raised, "lower": lowered, "repeat": repeated, "recovered": recovered}))
-	Input.action_release(&"block")
+	PadInput.release(&"block")
 	await end_level(level)
 
 ## 落地的每一格盾都接在手腕上（NE-239）：舉盾起跳，一路量到落地後幾格。
@@ -534,11 +534,11 @@ func _test_shield_landing_frames() -> void:
 	for face: float in [1.0, -1.0]:
 		place_player(20.0)
 		await physics_frames(10)
-		Input.action_press(&"block")
+		PadInput.press(&"block")
 		_press_stick(Vector2(face, 0.0))
-		Input.action_press(&"jump")
+		PadInput.press(&"jump")
 		await physics_frames(4)
-		Input.action_release(&"jump")
+		PadInput.release(&"jump")
 		var was_air := false
 		var after_landing := -1
 		for i in 120:
@@ -559,7 +559,7 @@ func _test_shield_landing_frames() -> void:
 				landed_frames += 1
 				if after_landing > 8:
 					break
-		Input.action_release(&"block")
+		PadInput.release(&"block")
 		_press_stick(Vector2.ZERO)
 		await physics_frames(20)
 	AimInput.set_virtual_gamepad(player, false)
@@ -576,22 +576,22 @@ func _test_guard_footing() -> void:
 	for facing: int in [1, -1]:
 		place_player(20.0)
 		_press_stick(Vector2(facing, 0.0))
-		Input.action_press(&"block")
+		PadInput.press(&"block")
 		await physics_frames(25)
 		check(player.is_blocking and player.is_on_floor(), "guard footing sampled in a grounded hold")
 		for foot in [&"foot_front", &"foot_back"]:
 			var depth := animator.foot_contact_depth(foot)
 			check(absf(depth) <= 0.5, "both soles rest on the ground in a held guard: %s facing %d depth %.3f" % [foot, facing, depth])
 		var direction := &"move_right" if facing > 0 else &"move_left"
-		Input.action_press(direction)
+		PadInput.press(direction)
 		await physics_frames(12)
 		check(absf(player.velocity.x) > 10.0 and player.is_blocking, "guarded movement keeps its real gait")
-		Input.action_release(direction)
+		PadInput.release(direction)
 		await physics_frames(28)
 		for foot in [&"foot_front", &"foot_back"]:
 			var depth := animator.foot_contact_depth(foot)
 			check(absf(depth) <= 0.5, "the two-foot brace returns after moving: %s facing %d depth %.3f" % [foot, facing, depth])
-		Input.action_release(&"block")
+		PadInput.release(&"block")
 		await physics_frames(10)
 	_press_stick(Vector2.ZERO)
 	AimInput.set_virtual_gamepad(player, false)
@@ -607,9 +607,9 @@ func _expected_deflector_mount(visual: PlayerVisual) -> Vector2:
 func _press_stick(direction: Vector2) -> void:
 	for pair: Array in [[&"aim_right", maxf(0.0, direction.x)], [&"aim_left", maxf(0.0, -direction.x)], [&"aim_down", maxf(0.0, direction.y)], [&"aim_up", maxf(0.0, -direction.y)]]:
 		if float(pair[1]) > 0.01:
-			Input.action_press(pair[0], float(pair[1]))
+			PadInput.press(pair[0], float(pair[1]))
 		else:
-			Input.action_release(pair[0])
+			PadInput.release(pair[0])
 
 
 func _test_player_fx() -> void:
@@ -1173,9 +1173,9 @@ func _test_guard_arm_transition() -> void:
 			var worst := 0.0
 			for held: bool in [true, false]:
 				if held:
-					Input.action_press(&"block")
+					PadInput.press(&"block")
 				else:
-					Input.action_release(&"block")
+					PadInput.release(&"block")
 				for frame in 12:
 					await physics_frames(1)
 					var wrist := player._visual.shield_wrist_local()
@@ -1188,17 +1188,17 @@ func _test_guard_arm_transition() -> void:
 							"%s %s selects the support-hand sprite for guard=%s" % [weapon_id, direction, held])
 			check(worst < 6.0, "%s %s guard raises and lowers without a snapping wrist (%.2f px)" % [weapon_id, direction, worst])
 			var ammo := player.loadout.mag_in(player.loadout.active_slot)
-			Input.action_press(&"block")
+			PadInput.press(&"block")
 			await physics_frames(10)
-			Input.action_press(&"shoot")
+			PadInput.press(&"shoot")
 			await physics_frames(2)
 			check(player.is_blocking and player.loadout.mag_in(player.loadout.active_slot) == ammo,
 					"%s still keeps the trigger locked while guarding" % weapon_id)
-			Input.action_release(&"block")
+			PadInput.release(&"block")
 			var bullet: Projectile = ProjectilePool._free.back() if not ProjectilePool._free.is_empty() else null
 			await physics_frames(1)
 			await physics_frames(1)
-			Input.action_release(&"shoot")
+			PadInput.release(&"shoot")
 			var visual: PlayerVisual = player._visual
 			check(player.loadout.mag_in(player.loadout.active_slot) == ammo - 1 and visual._input.guard_firearm_weight == 0.0
 					and bullet != null and bullet.active and bullet.velocity.normalized().dot(direction) > 0.99,
@@ -1209,10 +1209,10 @@ func _test_guard_arm_transition() -> void:
 		var hand: Sprite2D = support_hand["sprite"]
 		await physics_frames(12)
 		check(hand.texture == support_hand["open_texture"], "the unarmed support hand rests open")
-		Input.action_press(&"block")
+		PadInput.press(&"block")
 		await physics_frames(12)
 		check(hand.visible and hand.texture == support_hand["grip_texture"], "the unarmed guard keeps its clenched support hand visible")
-		Input.action_release(&"block")
+		PadInput.release(&"block")
 		await physics_frames(12)
 		check(hand.texture == support_hand["open_texture"], "the unarmed support hand opens after release")
 	_press_stick(Vector2.ZERO)
@@ -1249,7 +1249,7 @@ func _test_melee_guard_clearance() -> void:
 				var largest_step := 0.0
 				# 剛換邊就舉盾：手正跟著轉身繞過身前（NE-590），走得比平常舉盾快。
 				var step_limit := GUARD_TURN_STEP if visual.rig.turn.is_active() else GUARD_STEP
-				Input.action_press(&"block")
+				PadInput.press(&"block")
 				for frame in 12:
 					await physics_frames(1)
 					var wrist_at := visual.shield_wrist_local()
@@ -1269,7 +1269,7 @@ func _test_melee_guard_clearance() -> void:
 				if not player.is_blocking or has_weapon != (weapon != null) or (has_weapon and palm.distance_to(visual.melee_hold().origin) > 0.05) or crossing != null:
 					failures.append("%s facing %d pitch %.2f: guard=%s held=%s cross=%s" % [weapon.id if weapon != null else "unarmed", facing, pitch, player.is_blocking, has_weapon, crossing])
 				previous = visual.shield_wrist_local()
-				Input.action_release(&"block")
+				PadInput.release(&"block")
 				for frame in 9:
 					await physics_frames(1)
 					var wrist_at := visual.shield_wrist_local()
@@ -1293,7 +1293,7 @@ func _test_guard_contact_reactions() -> void:
 		var direction := Vector2(facing, 0.0)
 		_press_stick(direction)
 		await physics_frames(3)
-		Input.action_press(&"block")
+		PadInput.press(&"block")
 		await physics_frames(3)
 		var hit := DamageInfo.create(1, Combat.Team.ENEMY, &"guard_contact_pose", -direction * 100.0)
 		hit.origin = player.aim_origin() + direction * 100.0
@@ -1331,7 +1331,7 @@ func _test_guard_contact_reactions() -> void:
 			await physics_frames(1)
 			back = minf(back, visual._input.shield_reaction)
 		check(back < -0.75 and not player.is_blocking, "broken guard presents an inward recovery without reviving the guard")
-		Input.action_release(&"block")
+		PadInput.release(&"block")
 		await physics_frames(15)
 		check(is_zero_approx(visual._input.shield_reaction) and not visual._input.shield_forward,
 				"recovery ends at the regular weapon pose")
@@ -1356,7 +1356,7 @@ func _test_arm_shield_rules() -> void:
 		AimInput.set_virtual_gamepad(player, true)
 		_press_stick(Vector2.RIGHT)
 		await physics_frames(6)
-		Input.action_press(&"block")
+		PadInput.press(&"block")
 		await physics_frames(int(ceil(window * 60.0)) + 4)
 		# 斜角 68°：120° 扇形的半角是 60°（擋不到），150° 的半角是 75°（擋得到）。
 		var guard_before := player.guard
@@ -1387,14 +1387,14 @@ func _test_arm_shield_rules() -> void:
 		check(player._guard(beyond) == Hurtbox.Guard.NONE, "83 degrees is outside tier %d's guard" % tier)
 		player.velocity = Vector2.ZERO
 		_press_stick(Vector2(1.0, 0.0))
-		Input.action_press(&"move_right")
+		PadInput.press(&"move_right")
 		await physics_frames(30)
 		var block_speed := absf(player.velocity.x)
-		Input.action_release(&"move_right")
+		PadInput.release(&"move_right")
 		outcomes[tier] = {"window": window, "blocked_68": blocked, "hurt_68": hurt, "reflected": reflected, "speed": block_speed,
 			"guard_max": player.guard_max(), "arc_drawn": visual._shield.arc_degrees, "parts": visual._shield.parts.size(),
 			"blocked_78": blocked_78, "emitter_span": visual._shield.emitter_span()}
-		Input.action_release(&"block")
+		PadInput.release(&"block")
 		_press_stick(Vector2.ZERO)
 		AimInput.set_virtual_gamepad(player, false)
 		await physics_frames(2)

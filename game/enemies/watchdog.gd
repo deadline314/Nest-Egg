@@ -201,6 +201,7 @@ func _setup_states() -> void:
 	chain.track(home, _neck_point())
 	_armor_hinted = true  # 打起來時不出字：彈開的火花自己會說
 	health.floor_health = health.max_health  # 打身體不會少：三段各由自己的事結束，最後打壞電源才倒下
+	add_to_group(WorldState.GROUP)  # 要現在就登記：關卡同一格就會來還原，等場景擺好才登記會錯過
 	_place_scene.call_deferred()
 
 
@@ -227,7 +228,6 @@ func _place_scene() -> void:
 		can.position = Vector2(tile * TILE, _anchor.y)
 		get_parent().add_child(can)
 		_cans.append(can)
-	add_to_group(WorldState.GROUP)
 	_apply_saved()
 
 
@@ -1032,6 +1032,8 @@ func state_key() -> String:
 
 
 func capture_state() -> Variant:
+	if not _saved.is_empty():
+		return _saved  # 還沒套上去就又要存：原樣留著
 	var broken: Array[String] = []
 	for id in _broken:
 		broken.append(String(id))

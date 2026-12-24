@@ -122,11 +122,11 @@ func _test_insulation_crouch_and_stand() -> void:
 	var height := inspector.probe_height_above_floor()
 	check(height > Player.CROUCH_HEIGHT + 2.0 and height < Player.BODY_SIZE.y - 2.0,
 			"the locked pulse is above a crouching player and inside a standing one (%.1f px above the floor)" % height)
-	Input.action_press(&"move_down")
+	PadInput.press(&"move_down")
 	var before := level.player.health.current
 	for i in 60:
 		await physics_frames(1)
-	Input.action_release(&"move_down")
+	PadInput.release(&"move_down")
 	check(level.player.health.current == before, "crouching under the pulse avoids it")
 	level.player.health.setup(1, 0.0)
 	await expect_codex_unlock(&"insulation_pulse", "the insulation pulse", 400)

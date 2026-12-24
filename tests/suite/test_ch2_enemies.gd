@@ -529,13 +529,13 @@ func _test_cut_route() -> void:
 	check(box != null and box.enabled, "the main isolation box can be operated after choosing cut")
 	player.global_position = box.global_position
 	yong.set_physics_process(false)  # 只驗箱子的規則：按住期間不讓他出招（實戰裡他會用有預兆的重擊打斷你）
-	Input.action_press(&"interact")
+	PadInput.press(&"interact")
 	await physics_frames(50)
 	_enemy_hit(player, 1)
 	await physics_frames(2)
 	check(box.progress() < 0.1 and GameState.get_flag(&"yong_link_isolated") != true, "getting hit interrupts the box and nothing is written")
 	await physics_frames(int(1.6 * 60))
-	Input.action_release(&"interact")
+	PadInput.release(&"interact")
 	await physics_frames(2)
 	check(GameState.get_flag(&"yong_link_isolated") == true and GameState.get_flag(&"yong_link_revoked") == true, "holding the box for 1.5 s permanently revokes the link")
 	yong.set_physics_process(true)
@@ -589,9 +589,9 @@ func _pull_cell(yong: YongBoss, player: Player) -> void:
 		if not yong.can_pull_cell():
 			continue
 		player.global_position = Vector2(cell.global_position.x, yong.global_position.y)
-		Input.action_press(&"interact")
+		PadInput.press(&"interact")
 		await physics_frames(50)
-		Input.action_release(&"interact")
+		PadInput.release(&"interact")
 		if yong.is_subdued():
 			pulled = true
 			break

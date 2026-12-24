@@ -112,3 +112,4 @@ func _clear_actions() -> void:
 		Input.action_release(entry["id"])
 	for action: StringName in InputBindings.FIXED_ACTIONS:
 		Input.action_release(action)
+	InputBindings.resume_sticks.call_deferred()

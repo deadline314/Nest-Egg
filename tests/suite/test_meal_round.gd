@@ -119,11 +119,11 @@ func _test_feet_when_she_stops() -> void:
 	var stride := 0.0
 	for turn in 2:
 		var key: StringName = &"move_right" if turn == 0 else &"move_left"
-		Input.action_press(key)
+		PadInput.press(key)
 		for n in 50:
 			await frames(1)
 			stride = maxf(stride, apart.call())
-		Input.action_release(key)
+		PadInput.release(key)
 		for n in 60:
 			await frames(1)
 			if absf(level.player.velocity.x) < 1.0:
@@ -159,11 +159,11 @@ func _test_greedy_round() -> void:
 	var bar := Vector2(meal._handle_x(), MealRound.FLOOR_Y - MealRound.CART_SIZE.y)
 	for hand: StringName in [&"front", &"back"]:
 		check(rig.hand_contact_global(hand).distance_to(bar) < 4.0, "her %s hand stays on the push bar" % hand)
-	Input.action_press(&"move_left")
+	PadInput.press(&"move_left")
 	await frames(24)
 	bar = Vector2(meal._handle_x(), MealRound.FLOOR_Y - MealRound.CART_SIZE.y)
 	check(level.player.facing == 1 and level.player.velocity.x < -5.0 and rig.hand_contact_global(&"front").distance_to(bar) < 5.0, "pulling the cart back she walks backwards with her hands on it")
-	Input.action_release(&"move_left")
+	PadInput.release(&"move_left")
 	# 站得太遠或太近，車都會自己推到剛好的距離
 	for at: float in [MealRound.REACH.y - 1.0, MealRound.REACH.x + 1.0]:
 		level.player.global_position.x = meal.windows[0].position.x - at

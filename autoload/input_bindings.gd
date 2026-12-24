@@ -817,6 +817,24 @@ func clear_held_inputs() -> void:
 		Input.action_release(action)
 	_axis_values.clear()
 	_stop_vibration()
+	resume_sticks.call_deferred()
+
+
+## 清掉按住的狀態以後，手指還推著的搖桿要接著有效：推到底的搖桿不會再送新事件，人會站著不動（NE-229）。
+## 只補兩支搖桿，不補按鈕與扳機（不能一恢復就開槍或跳躍）；選單開著時不補，免得焦點自己跳。
+func resume_sticks() -> void:
+	if not using_gamepad or _in_ui_context() or GameplayLock.is_locked():
+		return
+	Input.flush_buffered_events()  # 同一格剛送到的新位置先生效，才不會拿舊位置蓋掉它
+	for axis: JoyAxis in [JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y, JOY_AXIS_RIGHT_X, JOY_AXIS_RIGHT_Y]:
+		var value := Input.get_joy_axis(active_device, axis)
+		if absf(value) <= (_aim_deadzone if axis in [JOY_AXIS_RIGHT_X, JOY_AXIS_RIGHT_Y] else DEADZONE):
+			continue
+		var event := InputEventJoypadMotion.new()
+		event.device = active_device
+		event.axis = axis
+		event.axis_value = value
+		Input.parse_input_event(event)
 
 
 func is_controller_interrupted() -> bool:

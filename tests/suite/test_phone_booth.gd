@@ -125,9 +125,9 @@ func _test_no_second_booth_in_the_same_place() -> void:
 
 
 func _press_interact() -> void:
-	Input.action_press(&"interact")
+	PadInput.press(&"interact")
 	await physics_frames(2)
-	Input.action_release(&"interact")
+	PadInput.release(&"interact")
 
 
 func _test_call_timeline_and_weapon_swap() -> void:

@@ -42,7 +42,7 @@ func _test_data() -> void:
 func _target_at(offset_px: float) -> Enemy:  # 呼叫端要 await（等物理空間收錄）
 	# 使用實際瞄準輸入，避免前一套件留下的手把方向在物理影格覆蓋 facing。
 	AimInput.using_gamepad = true
-	Input.action_press(&"aim_left" if offset_px < 0.0 else &"aim_right")
+	PadInput.press(&"aim_left" if offset_px < 0.0 else &"aim_right")
 	var enemy := spawn(GRUNT_PATH, 10.0)
 	enemy.position = Vector2(level.player.global_position.x + offset_px, FLOOR_Y)
 	enemy.data = enemy.data.duplicate()
@@ -373,7 +373,7 @@ func _test_data_only_weapon() -> void:
 			break
 	check(before - enemy.health.current == 2 + 3 and hits_seen == 3, "jab then a three-window stab: every window hits the same target again (lost %d over %d hits)" % [before - enemy.health.current, hits_seen])
 	await physics_frames(40)
-	Input.action_press(&"melee")
+	PadInput.press(&"melee")
 	var charging_frames := 0
 	var lost_before := -1
 	for frame in 150:
@@ -385,7 +385,7 @@ func _test_data_only_weapon() -> void:
 		if player.melee.charged:
 			break
 	await _frames_until(player, Player.MeleePhase.RECOVERY)
-	Input.action_release(&"melee")
+	PadInput.release(&"melee")
 	check(charging_frames >= int((0.1 + 0.3) * 60.0) - 2, "holding keeps the charge wind-up past its normal length (%d frames)" % charging_frames)
 	check(lost_before - enemy.health.current == 9, "a full charge strikes with the hold move's full damage")
 	await physics_frames(60)
@@ -424,7 +424,7 @@ func _test_weapon_holds() -> void:
 		var set := MeleeData.set_of(weapon)
 		var spec := set.hold()
 		var hold_def := set.attack(str(spec.get("attack", "")))
-		Input.action_press(&"melee")
+		PadInput.press(&"melee")
 		var started := false
 		var windup_frames := 0
 		var active_frames := 0
@@ -444,7 +444,7 @@ func _test_weapon_holds() -> void:
 			last = enemy.health.current
 			if started and player._melee_phase == Player.MeleePhase.RECOVERY and str(spec["mode"]) != "repeat":
 				break
-		Input.action_release(&"melee")
+		PadInput.release(&"melee")
 		check(started and player._melee_index <= 0, "%s: keeping the key held after the first move starts its hold move without advancing the combo" % id)
 		match str(spec.get("mode", "")):
 			"charge":
@@ -458,7 +458,7 @@ func _test_weapon_holds() -> void:
 				break
 			await physics_frames(1)
 		check(player._melee_phase == Player.MeleePhase.NONE and player.melee.hold_mode == "", "%s: releasing ends the hold move cleanly" % id)
-		Input.action_release(&"aim_right")
+		PadInput.release(&"aim_right")
 		await end_level(level)
 
 

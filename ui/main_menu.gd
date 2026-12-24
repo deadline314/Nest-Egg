@@ -383,6 +383,8 @@ static func _pace_text(cooldown_multiplier: float) -> String:
 
 func _select_difficulty(difficulty: DifficultyData) -> void:
 	_selected = difficulty
+	# 選好就到「出發」：手把與鍵盤再按一次確認就開始，不用自己往下找。
+	_confirm_button.grab_focus()
 
 
 func _show_page(page: Control) -> void:

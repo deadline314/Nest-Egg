@@ -513,9 +513,9 @@ func _test_checkpoint_restore() -> void:
 	await frames(4)
 	level.player.global_position = checkpoint.global_position
 	await physics_frames(20)
-	Input.action_press(&"interact")  # 電話亭要按互動鍵撥號
+	PadInput.press(&"interact")  # 電話亭要按互動鍵撥號
 	await physics_frames(2)
-	Input.action_release(&"interact")
+	PadInput.release(&"interact")
 	await physics_frames(110)
 	check(GameState.has_checkpoint and GameState.checkpoint_world.size() >= 3, "checkpoint stores the world state (%d entries)" % GameState.checkpoint_world.size())
 	check(GameState.checkpoint_world.get(crate.state_key()) == true, "snapshot records the broken crate")
@@ -1015,14 +1015,14 @@ func _test_crumbling_walkway() -> void:
 	await physics_frames(4)
 	var fell := [0]
 	walkway.segment_fell.connect(func(_index: int) -> void: fell[0] += 1)
-	Input.action_press(&"move_right")
+	PadInput.press(&"move_right")
 	var lowest := top
 	var frames_left := 320
 	while frames_left > 0 and player.global_position.x < 26.0 * 16.0:
 		await physics_frames(1)
 		lowest = maxf(lowest, player.global_position.y)
 		frames_left -= 1
-	Input.action_release(&"move_right")
+	PadInput.release(&"move_right")
 	check(player.global_position.x >= 26.0 * 16.0 and lowest < top + 3.0, "running straight across reaches the far side without falling: x %.1f, lowest feet %.1f" % [player.global_position.x, lowest])
 	var warned := 0
 	for i in walkway.segment_count():
@@ -1118,7 +1118,7 @@ func _test_hiding_spot() -> void:
 	var heard: Array[StringName] = []
 	var listen := func(sound: StringName) -> void: heard.append(sound)
 	Sfx.sound_played.connect(listen)
-	Input.action_press(&"move_down")
+	PadInput.press(&"move_down")
 	await physics_frames(4)
 	Sfx.sound_played.disconnect(listen)
 	check(player.is_crouching and HidingSpot.conceals(player) and spot.is_hiding_player(), "crouching behind the curtain hides the player")
@@ -1136,7 +1136,7 @@ func _test_hiding_spot() -> void:
 	var enemy := level._spawn_reinforcement(load(GRUNT_PATH) as EnemyData, Vector2(inside_x + 90.0, floor_y))
 	if enemy == null:
 		check(false, "the hiding fixture spawns a patrolling enemy")
-		Input.action_release(&"move_down")
+		PadInput.release(&"move_down")
 		await end_level(level)
 		return
 	enemy.facing = -1
@@ -1152,7 +1152,7 @@ func _test_hiding_spot() -> void:
 	check(passed and not engaged and player.health.current == 999 and player.is_crouching, "a patrolling enemy walks right past (and through) the hidden player without noticing or bumping into him (passed %s, engaged %s, health %d)" % [passed, engaged, player.health.current])
 
 	# 站起來就看得到。
-	Input.action_release(&"move_down")
+	PadInput.release(&"move_down")
 	enemy.global_position = Vector2(inside_x + 60.0, floor_y)
 	enemy.facing = -1
 	await physics_frames(4)
@@ -1162,13 +1162,13 @@ func _test_hiding_spot() -> void:
 	# 蹲在簾子外面：藏不住。
 	enemy.fsm.transition(&"patrol")
 	player.global_position = Vector2(spot.global_position.x - 40.0, floor_y)
-	Input.action_press(&"move_down")
+	PadInput.press(&"move_down")
 	await physics_frames(4)
 	check(player.is_crouching and not HidingSpot.conceals(player), "crouching outside the curtain does not hide the player")
 
 	# 巡邏的看守（back_sight_scale < 1）背後只看得到近處：跟在後面一段距離不會被發現；太近或面對面就看得到。
 	# 一般敵人（預設 1）前後一樣。
-	Input.action_release(&"move_down")
+	PadInput.release(&"move_down")
 	await physics_frames(3)
 	var reach := enemy.data.detect_range
 	check(is_equal_approx(enemy.data.back_sight_scale, 1.0), "ordinary enemies see the same distance behind them by default")
@@ -1190,7 +1190,7 @@ func _test_hiding_spot() -> void:
 		watcher.queue_free()
 	else:
 		check(false, "the watcher enemy spawns")
-	Input.action_press(&"move_down")
+	PadInput.press(&"move_down")
 	await physics_frames(3)
 
 	# 已經在戰鬥（被警報引來）的敵人照常看得到。
@@ -1199,28 +1199,28 @@ func _test_hiding_spot() -> void:
 	enemy.global_position = Vector2(inside_x + 60.0, floor_y)
 	enemy.raise_alert(player.global_position, 3.0)
 	check(HidingSpot.conceals(player) and enemy.is_engaged() and enemy._can_see_target(enemy.data.detect_range), "an enemy already in the fight still sees the player behind the curtain")
-	Input.action_release(&"move_down")
+	PadInput.release(&"move_down")
 
 	# 「減少介面動態」：人穿過簾子時條簾不晃。
 	enemy.queue_free()
 	var old_motion := Settings.get_reduce_ui_motion()
 	Settings.set_reduce_ui_motion(true)
 	player.global_position = Vector2(spot.global_position.x - 20.0, floor_y)
-	Input.action_press(&"move_right")
+	PadInput.press(&"move_right")
 	var max_drift := 0.0
 	for i in 30:
 		await physics_frames(1)
 		max_drift = maxf(max_drift, absf(spot.strip_offset(3)))
-	Input.action_release(&"move_right")
+	PadInput.release(&"move_right")
 	check(max_drift == 0.0, "with reduced motion the strip curtain does not sway")
 	Settings.set_reduce_ui_motion(old_motion)
 	player.global_position = Vector2(spot.global_position.x - 20.0, floor_y)
-	Input.action_press(&"move_right")
+	PadInput.press(&"move_right")
 	max_drift = 0.0
 	for i in 30:
 		await physics_frames(1)
 		max_drift = maxf(max_drift, absf(spot.strip_offset(3)))
-	Input.action_release(&"move_right")
+	PadInput.release(&"move_right")
 	check(max_drift > 0.2, "walking through the curtain makes the strips sway (%.2f px)" % max_drift)
 
 	# 從檢查點重來：關卡重建，舊的登記被清掉、新的一處登記一次，玩家站著就沒有藏著。
@@ -1640,9 +1640,9 @@ func _door_open(level: Level, key: String) -> bool:
 
 
 func _press_interact() -> void:
-	Input.action_press(&"interact")
+	PadInput.press(&"interact")
 	await physics_frames(2)
-	Input.action_release(&"interact")
+	PadInput.release(&"interact")
 	await physics_frames(2)
 
 
@@ -1696,9 +1696,9 @@ func _test_latch_door() -> void:
 	door = _find_at(level, Gate, 20) as Gate
 	check(door.is_open, "after respawning the latch door stays open as a shortcut")
 	level.player.global_position = Vector2(door.global_position.x - 40.0, floor_y)
-	Input.action_press(&"move_right")
+	PadInput.press(&"move_right")
 	await physics_frames(40)
-	Input.action_release(&"move_right")
+	PadInput.release(&"move_right")
 	check(level.player.global_position.x > door.global_position.x + 8.0, "the player walks straight through the opened shortcut")
 	await end_level(level)
 	GameState.clear_checkpoint()

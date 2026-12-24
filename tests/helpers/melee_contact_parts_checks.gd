@@ -55,5 +55,5 @@ static func run(suite: Variant) -> void:
 		else:
 			suite.check(hits.size() == 1 and 999 - enemy.health.current == expected, configuration + " keeps exactly one correct damage amount")
 			suite.check(hits.size() == 1 and hits[0][0] == (&"real" if expected == 6 else &"") and hits[0][1] == (expected == 6), configuration + " selects the actually touched weak part or the ordinary body")
-		Input.action_release(&"aim_right")
+		PadInput.release(&"aim_right")
 		await suite.end_level(suite.level)

@@ -431,9 +431,9 @@ func _place(path: String, x_tile: float, y := FLOOR_Y) -> Throwable:
 
 
 func _press(action: StringName) -> void:
-	Input.action_press(action)
+	PadInput.press(action)
 	await physics_frames(1)
-	Input.action_release(action)
+	PadInput.release(action)
 	await physics_frames(1)
 
 
@@ -442,15 +442,15 @@ func _aim(direction: Vector2) -> void:
 	AimInput.set_virtual_gamepad(level.player, true)
 	for pair: Array in [[&"aim_right", maxf(0.0, direction.x)], [&"aim_left", maxf(0.0, -direction.x)], [&"aim_down", maxf(0.0, direction.y)], [&"aim_up", maxf(0.0, -direction.y)]]:
 		if float(pair[1]) > 0.01:
-			Input.action_press(pair[0], float(pair[1]))
+			PadInput.press(pair[0], float(pair[1]))
 		else:
-			Input.action_release(pair[0])
+			PadInput.release(pair[0])
 	await physics_frames(3)
 
 
 func _release_aim() -> void:
 	for action: StringName in [&"aim_left", &"aim_right", &"aim_up", &"aim_down"]:
-		Input.action_release(action)
+		PadInput.release(action)
 	AimInput.set_virtual_gamepad(level.player, false)
 
 
@@ -645,9 +645,9 @@ func _test_no_input_conflicts() -> void:
 	await physics_frames(3)
 	await _pick_up(crate)
 	var x_before := player.global_position.x
-	Input.action_press(&"move_right")
+	PadInput.press(&"move_right")
 	await _press(&"dash")
-	Input.action_release(&"move_right")
+	PadInput.release(&"move_right")
 	await physics_frames(10)
 	check(not player.carry.is_holding() and crate.state == Throwable.State.REST, "dashing puts the crate down")
 	check(player.global_position.x > x_before + 20.0, "and the dash still happens (%.0f -> %.0f)" % [x_before, player.global_position.x])
@@ -700,7 +700,7 @@ func _test_weapon_changes_during_carry() -> void:
 		if dispatch_event:
 			_shoot_event(true)
 		else:
-			Input.action_press(&"shoot")
+			PadInput.press(&"shoot")
 		await physics_frames(5)
 		check(player.carry.phase == PlayerCarry.Phase.THROWING and player.carry.holds_back_shoot(),
 				"the throw press reaches the carried-crate path (event=%s)" % dispatch_event)
@@ -710,7 +710,7 @@ func _test_weapon_changes_during_carry() -> void:
 		if dispatch_event:
 			_shoot_event(false)
 		else:
-			Input.action_release(&"shoot")
+			PadInput.release(&"shoot")
 		loadout.select(Loadout.PRIMARY)
 		check(not visual.rig.weapon_root().visible, "the selected gun stays away during the throw pose")
 		await physics_frames(20)

@@ -70,30 +70,30 @@ func _test_listening() -> void:
 	check(level.player.is_noncombat_room() and not level.hud.crosshair.visible and not level.hud.instruments.occupied_rects().has("weapon"), "no gun, no crosshair and no ammunition on this street")
 	check(round._npc.has_meta(MapBubbles.LISTENED), "what he says is written as large as what is said to Rin")
 	check(round.caught == 0, "standing still in the quiet is safe")
-	Input.action_press(&"move_down")
+	PadInput.press(&"move_down")
 	await frames(20)
 	_quiet(level, round)
 	var from := level.player.global_position.x
-	Input.action_press(&"move_right")
+	PadInput.press(&"move_right")
 	await frames(50)
-	Input.action_release(&"move_right")
-	Input.action_release(&"move_down")
+	PadInput.release(&"move_right")
+	PadInput.release(&"move_down")
 	check(round.caught == 0 and level.player.global_position.x > from + 15.0, "so is creeping along crouched")
 	await frames(20)
 	_quiet(level, round)
 	round._was_airborne = false
-	Input.action_press(&"move_right")
+	PadInput.press(&"move_right")
 	await frames(40)
-	Input.action_release(&"move_right")
+	PadInput.release(&"move_right")
 	check(round.caught == 1 and round.state == CollectorRound.State.CAUGHT, "running in the quiet is heard")
 	check(not level.player.is_dead() and round.stop == 0 and level.get_tree().get_nodes_in_group(&"enemies").is_empty(), "being heard starts no fight")
 	round.state = CollectorRound.State.WALK
 	round.sky = CollectorRound.Downpour.LOUD
 	round._sky_time = 0.0
 	level.player.global_position = Vector2(round._at() + 40.0, ROOF)
-	Input.action_press(&"move_right")
+	PadInput.press(&"move_right")
 	await frames(40)
-	Input.action_release(&"move_right")
+	PadInput.release(&"move_right")
 	check(round.caught == 1, "running in the loud rain is not heard")
 	await end_level(level)
 
@@ -129,7 +129,7 @@ func _test_keeping_pace() -> void:
 	_quiet(level, round)
 	round.sky = CollectorRound.Downpour.LOUD
 	level.player.global_position.x = round._at() - 20.0
-	Input.action_press(&"move_right")
+	PadInput.press(&"move_right")
 	await frames(40)
 	var hip := level.player._visual.rig.bone(&"hip")
 	await runner.get_tree().physics_frame
@@ -144,12 +144,12 @@ func _test_keeping_pace() -> void:
 	level.player.global_position.x = round._at() - CollectorRound.PACE.y - 60.0
 	await frames(16)
 	check(level.player.velocity.x > pace * Engine.physics_ticks_per_second * 1.8, "when he is far ahead she runs to catch up (%.0f)" % level.player.velocity.x)
-	Input.action_release(&"move_right")
+	PadInput.release(&"move_right")
 	_quiet(level, round)
 	level.player.global_position.x = round._at() - 20.0
-	Input.action_press(&"move_right")
+	PadInput.press(&"move_right")
 	await frames(40)
-	Input.action_release(&"move_right")
+	PadInput.release(&"move_right")
 	check(round.caught == 1, "walking upright in the quiet is heard as well")
 	await end_level(level)
 

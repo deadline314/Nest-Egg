@@ -161,10 +161,10 @@ func _test_in_play() -> void:
 	if weapon == null:
 		return
 	AimInput.set_virtual_gamepad(player, true)
-	Input.action_press(&"aim_right")
+	PadInput.press(&"aim_right")
 	await physics_frames(8)
 	await _reload_once(player, true)
-	Input.action_release(&"aim_right")
+	PadInput.release(&"aim_right")
 	AimInput.set_virtual_gamepad(player, false)
 	check(played == [0, 1, 2], "a real reload plays the three default parts in order: %s" % [played])
 	var five: Array = []

@@ -150,7 +150,7 @@ func _test_surge() -> void:
 		return
 	Story._player.speed = 1.0
 	carry.set_process(false)
-	Input.action_press(&"move_left")
+	PadInput.press(&"move_left")
 	_advance_until(carry, func() -> bool: return carry.wave_near())
 	check(carry.wave_near(), "a surge comes while he walks")
 	_advance_until(carry, func() -> bool: return carry.pushes == 1)
@@ -160,15 +160,15 @@ func _test_surge() -> void:
 	_advance_until(carry, func() -> bool: return not carry.wave_near())
 	carry._wave = 0   # 再來一次同一個浪
 	_advance_until(carry, func() -> bool: return carry.wave_near())
-	Input.action_press(&"interact")
+	PadInput.press(&"interact")
 	carry.advance(TICK)
 	await frames(30)
 	var hand: Vector2 = carry._actor.rig.bone(&"hand_front").global_position - carry._actor.global_position
 	check(hand.x * carry._heading > 6.0 * carry._unit, "his near hand reaches ahead for the rope (%s)" % hand)
 	_advance_until(carry, func() -> bool: return not carry.wave_near())
-	Input.action_release(&"interact")
+	PadInput.release(&"interact")
 	check(carry.pushes == 1, "holding the rope keeps him in place (%d pushes)" % carry.pushes)
-	Input.action_release(&"move_left")
+	PadInput.release(&"move_left")
 	carry.set_process(true)
 	await _stays_on_his_back(carry)
 	carry.set_process(false)
@@ -176,7 +176,7 @@ func _test_surge() -> void:
 	carry.left = 0.01
 	carry.advance(TICK)
 	check(carry.phase == carry.Phase.RESET, "running out of time starts the stretch over")
-	Input.action_release(&"move_left")
+	PadInput.release(&"move_left")
 	Story._player.speed = FAST
 	Story._player.skip()
 	await _wait_until_closed()
@@ -196,7 +196,7 @@ func _stays_on_his_back(carry: CutscenePlayable) -> void:
 	var resting: Vector2 = carry._carried._seat.position
 	var drift := 0.0
 	for action: StringName in [&"move_left", &"move_right", &"move_left"]:
-		Input.action_press(action)
+		PadInput.press(action)
 		for i in 40:
 			if i == 20:
 				carry._slip = carry.SHRUG_AT
@@ -204,7 +204,7 @@ func _stays_on_his_back(carry: CutscenePlayable) -> void:
 			for hand: String in (["front", "back"] if carry._brace == 0.0 else ["back"]):   # 抓著繩子的手不算
 				widest = maxf(widest, carry._carried.palm_gap(hand))
 			drift = maxf(drift, resting.distance_to(carry._carried._seat.position))
-		Input.action_release(action)
+		PadInput.release(action)
 	check(carry._carried._seat.get_parent() == chest, "she hangs on his chest bone")
 	check(widest < 0.6, "both palms stay under her thigh (widest gap %.2f)" % widest)
 	check(drift < 3.0, "she never slides off his back (%.2f)" % drift)

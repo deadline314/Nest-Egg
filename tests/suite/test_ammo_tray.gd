@@ -62,14 +62,14 @@ func _test_side_and_fade() -> void:
 	var tray := level.hud.ammo_tray
 	await frames(30)
 	AimInput.using_gamepad = true  # Synthetic action presses choose their source explicitly.
-	Input.action_press(&"aim_right")
+	PadInput.press(&"aim_right")
 	await frames(10)
 	var right_side := tray.side()
-	Input.action_release(&"aim_right")
-	Input.action_press(&"aim_left")
+	PadInput.release(&"aim_right")
+	PadInput.press(&"aim_left")
 	await frames(10)
 	var left_side := tray.side()
-	Input.action_release(&"aim_left")
+	PadInput.release(&"aim_left")
 	check(right_side < 0.0 and left_side > 0.0, "彈匣放在與準星相反的一側")
 	# 常駐：即使開啟 HUD 自動淡出、閒置很久也一直完整顯示。
 	var previous := Settings.get_hud_auto_hide()
@@ -202,7 +202,7 @@ func _test_screen_edge() -> void:
 	player.global_position.x = 20.0
 	player.velocity = Vector2.ZERO
 	AimInput.using_gamepad = true
-	Input.action_press(&"aim_right")
+	PadInput.press(&"aim_right")
 	await frames(60)
 	var view := tray.get_viewport_rect().size.x
 	var to_screen := tray.get_viewport().get_canvas_transform()
@@ -233,17 +233,17 @@ func _test_screen_edge() -> void:
 	check(bar.is_making_way() == overlap, "武器欄只在和主角重疊時讓位（重疊=%s）" % overlap)
 	# NE-256 拉近後，面向右時主角固定站在畫面左側（前方留 300 像素）；轉身面向左，主角才移到畫面右側、真的離開左下角。
 	player.global_position.x = 300.0
-	Input.action_release(&"aim_right")
-	Input.action_press(&"aim_left")
+	PadInput.release(&"aim_right")
+	PadInput.press(&"aim_left")
 	await frames(120)
 	check(not bar.is_making_way(), "主角離開左下角後武器欄恢復完整亮度")
-	Input.action_release(&"aim_left")
-	Input.action_press(&"aim_right")
+	PadInput.release(&"aim_left")
+	PadInput.press(&"aim_right")
 	player.global_position.x = 20.0
 	await frames(120)
 	# 轉身：彈帶從頭頂回到背後（右邊有空間），每一格的移動都很小。
-	Input.action_release(&"aim_right")
-	Input.action_press(&"aim_left")
+	PadInput.release(&"aim_right")
+	PadInput.press(&"aim_left")
 	# 量離主角最遠的那一顆：舊做法轉身時它會一格內跳到另一邊。
 	# Sample one controlled 60Hz UI step per physics sample; rendered frames
 	# may otherwise batch several physics ticks under load.
@@ -259,7 +259,7 @@ func _test_screen_edge() -> void:
 		largest = maxf(largest, now.distance_to(last))
 		last = now
 	tray.set_process(true)
-	Input.action_release(&"aim_left")
+	PadInput.release(&"aim_left")
 	check(largest < 24.0, "轉身時彈帶平滑移動（每格最多 %.1f 畫面像素）" % largest)
 	check(tray.side() > 0.0 and tray._above < 0.01, "面向左、背後（右側）有空間時回到背後")
 	# 跳躍與落地：彈帶跟著主角平滑移動，不會一格內跳位置。
@@ -277,14 +277,14 @@ func _test_screen_edge() -> void:
 	check(largest < 24.0, "跳躍時彈帶平滑移動（每格最多 %.1f 畫面像素）" % largest)
 	# 跑步穿過切換點：從左緣面向右往畫面中間跑，彈帶從頭頂回到背後，過程平滑。
 	player.global_position.x = 20.0
-	Input.action_press(&"aim_right")
+	PadInput.press(&"aim_right")
 	await frames(40)
 	# Keep the original right-facing setup and waits. Public upward aim
 	# removes horizontal aim lookahead so the camera can actually expose
 	# 108px behind the actor; the props crate at x160 remains unchanged.
-	Input.action_release(&"aim_right")
-	Input.action_press(&"aim_up")
-	Input.action_press(&"move_right")
+	PadInput.release(&"aim_right")
+	PadInput.press(&"aim_up")
+	PadInput.press(&"move_right")
 	largest = 0.0
 	last = tray._slot_position(far)
 	var was_above := tray._above
@@ -298,9 +298,9 @@ func _test_screen_edge() -> void:
 		if tray._above < 0.01:
 			break
 	tray.set_process(true)
-	Input.action_release(&"move_right")
-	Input.action_release(&"aim_right")
-	Input.action_release(&"aim_up")
+	PadInput.release(&"move_right")
+	PadInput.release(&"aim_right")
+	PadInput.release(&"aim_up")
 	var end_anchor: Vector2 = tray.get_viewport().get_canvas_transform() * player.global_position
 	check(HudPlacement.above_target(end_anchor.x, -float(player.facing), view) == 0.0, "公開上瞄run真的到達背後空間足夠的站位")
 	check(was_above > 0.99 and tray._above < 0.01, "跑離畫面邊緣後彈帶從頭頂回到背後")

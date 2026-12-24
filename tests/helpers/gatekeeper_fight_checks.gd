@@ -37,7 +37,7 @@ static func open(suite: EnemySuiteBase, flags := {}) -> JanusBoss:
 
 
 static func close(suite: EnemySuiteBase) -> void:
-	Input.action_release(&"interact")
+	PadInput.release(&"interact")
 	clear_flags()
 	await suite.end_level(suite.level)
 
@@ -111,9 +111,9 @@ static func _forget(suite: EnemySuiteBase) -> void:
 	suite.check(steps._decks[&"arm"].collision_layer != 0 and steps._decks[&"bar"].collision_layer == 0, "stuck on the scan, only the arm can be climbed")
 	var player := suite.level.player
 	player.global_position = boss.gantry.comm_point()
-	Input.action_press(&"interact")
+	PadInput.press(&"interact")
 	suite.check(await _until(suite, func() -> bool: return boss.gantry.comm_gone, 180), "holding on at the top tears the comms off")
-	Input.action_release(&"interact")
+	PadInput.release(&"interact")
 	suite.check(boss.phase == JanusBoss.CLOSING and GameState.has_flag(&"ch3_janus_comm_broken"), "that starts the last stage and is kept")
 	await close(suite)
 
@@ -183,7 +183,7 @@ static func _closing(suite: EnemySuiteBase) -> void:
 	_stand(suite, boss, boss.global_position.x - boss.anchor().x - JanusClosing.SIDE_AT)  # 他把機器倒退到窗口前了
 	suite.level.player.set_physics_process(true)
 	await suite.physics_frames(4)
-	Input.action_press(&"interact")
+	PadInput.press(&"interact")
 	await suite.physics_frames(20)
 	suite.check(suite.level.player.carry.pose() == PlayerCarry.POSE_BRACE and suite.level.player.facing == -1, "she has both hands on the arm, pushing it outward")
 	suite.check(await _until(suite, func() -> bool: return boss.closing.pushing == 1, 60 * 5) and boss.straps_left == 3, "halfway through a strap the other arm takes over")
@@ -202,7 +202,7 @@ static func _closing(suite: EnemySuiteBase) -> void:
 		follow.call()
 		return false
 	suite.check(await _until(suite, out, 60 * 16), "three straps, he climbs down and walks back to his desk")
-	Input.action_release(&"interact")
+	PadInput.release(&"interact")
 	suite.check(opened.has(&"ch3_janus_down"), "the gate opens")
 	await suite.physics_frames(4)
 	suite.check(GameState.has_flag(&"ch3_janus_disabled"), "the hall records that the gantry stopped")

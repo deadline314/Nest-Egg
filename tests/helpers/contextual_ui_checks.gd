@@ -262,9 +262,9 @@ static func _important_radio_freezes(suite: TestSuite) -> void:
 	suite.check(not guidance.is_empty() and (guidance[0] as QuestGuidance)._row.mouse_filter == Control.MOUSE_FILTER_IGNORE, "the quest row's hover tip is off while the radio is being read")
 	var clock := GameState.run_time
 	var player_x := level.player.global_position.x
-	Input.action_press(&"move_right")
+	PadInput.press(&"move_right")
 	await suite.frames(150)
-	Input.action_release(&"move_right")
+	PadInput.release(&"move_right")
 	suite.check(GameState.run_time == clock and level.player.global_position.x == player_x, "the play clock and the player stay still while reading")
 	suite.check(layer._radio_queue.size() == 2 and layer._radio_text.visible_ratio == 1.0 and layer._radio_continue.text.contains(InputBindings.primary_label(&"ui_accept")),
 		"the line stays until confirmed and shows the current confirm key")

@@ -292,14 +292,14 @@ func _test_camera_retreat() -> void:
 	player.facing = 1
 	player.velocity.x = -127.5
 	check(is_zero_approx(camera._retreat_follow_x()), "uncommanded motion does not shift the camera")
-	Input.action_press(&"move_left")
+	PadInput.press(&"move_left")
 	check(is_equal_approx(camera._retreat_follow_x(), -camera.tuning.retreat_look_max), "holding back while facing right previews the left landing within the cap")
 	player.facing = -1
 	check(is_zero_approx(camera._retreat_follow_x()), "forward travel keeps the normal view")
 	player.facing = 1
 	player.state = Player.State.DASH
 	player.velocity.x = -360.0
-	Input.action_release(&"move_left")
+	PadInput.release(&"move_left")
 	check(is_equal_approx(camera._retreat_follow_x(), -48.0), "backward dash keeps its capped compensation after input release")
 	player.facing = -1
 	check(is_zero_approx(camera._retreat_follow_x()), "forward dash keeps its normal view")
@@ -315,9 +315,9 @@ func _test_camera_retreat() -> void:
 	camera.position_smoothing_enabled = true
 	player.velocity.x = 30.0
 	player.facing = -1
-	Input.action_press(&"move_right")
+	PadInput.press(&"move_right")
 	check(is_equal_approx(camera._retreat_follow_x(), 30.0 / camera.tuning.smoothing_speed), "rightward retreat previews the right landing in proportion to speed")
-	Input.action_release(&"move_right")
+	PadInput.release(&"move_right")
 	player.free()
 	camera.free()
 

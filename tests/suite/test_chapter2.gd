@@ -177,16 +177,16 @@ func _test_required_route() -> void:
 	check(motor_ran and not motor_after_stop, "the lift motor hums while it moves and stops at the top (ran %s, still on %s)" % [motor_ran, motor_after_stop])
 	check(absf(player.global_position.x - lift.global_position.x) < 30.0, "the player rides the lift")
 	# 按住跳躍鍵（放開太早只會跳一小段）並往右走。
-	Input.action_press(&"move_right")
-	Input.action_press(&"jump")
+	PadInput.press(&"move_right")
+	PadInput.press(&"jump")
 	var landed := false
 	for i in 400:
 		await physics_frames(1)
 		if player.is_on_floor() and absf(player.global_position.y - 14.0 * 16.0) < 3.0 and player.global_position.x > 66.0 * 16.0:
 			landed = true
 			break
-	Input.action_release(&"move_right")
-	Input.action_release(&"jump")
+	PadInput.release(&"move_right")
+	PadInput.release(&"jump")
 	check(landed, "the player gets from the lift onto the plateau (x=%.0f y=%.0f)" % [player.global_position.x, player.global_position.y])
 	# 閘門：先確認擋路，再打開。
 	var gate: Gate = null
@@ -203,15 +203,15 @@ func _test_required_route() -> void:
 	player.global_position = Vector2(86.0 * 16.0, 14.0 * 16.0 - 2.0)
 	player.velocity = Vector2.ZERO
 	await physics_frames(10)
-	Input.action_press(&"move_right")
+	PadInput.press(&"move_right")
 	await physics_frames(120)
-	Input.action_release(&"move_right")
+	PadInput.release(&"move_right")
 	check(player.global_position.x < gate.global_position.x, "a closed gate blocks the tunnel (x=%.0f)" % player.global_position.x)
 	switch.toggle()
 	await physics_frames(10)
-	Input.action_press(&"move_right")
+	PadInput.press(&"move_right")
 	await physics_frames(150)
-	Input.action_release(&"move_right")
+	PadInput.release(&"move_right")
 	check(player.global_position.x > gate.global_position.x + 32.0, "an open gate lets the player through (x=%.0f)" % player.global_position.x)
 	await end_level(level)
 
