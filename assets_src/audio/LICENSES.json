@@ -71,6 +71,120 @@
    "res://audio/music/safe_booth.ogg"
   ]
  },
+ "clips_sfx": {
+  "title": "本機擷取的片段（音效）",
+  "author": "衍生自各素材包，見 clips.json",
+  "license": "CC0-1.0",
+  "page": "assets_src/audio/clips.json",
+  "files_used": [
+   "GUN-0383.wav",
+   "GUN-0384.wav",
+   "GUN-0386.wav",
+   "GUN-0387.wav",
+   "GUN-0388.wav",
+   "GUN-0389.wav",
+   "GUN-0390.wav",
+   "GUN-0391.wav",
+   "RLD-0077.wav",
+   "RLD-0078.wav",
+   "RLD-0079.wav"
+  ],
+  "outputs": [
+   "res://audio/sfx/reload_done_pistol_01.ogg",
+   "res://audio/sfx/reload_mid_pistol_01.ogg",
+   "res://audio/sfx/reload_start_pistol_01.ogg",
+   "res://audio/sfx/shot_enemy_01.ogg",
+   "res://audio/sfx/shot_enemy_heavy_01.ogg",
+   "res://audio/sfx/shot_enemy_heavy_02.ogg",
+   "res://audio/sfx/shot_enemy_sniper_01.ogg",
+   "res://audio/sfx/shot_pistol_01.ogg",
+   "res://audio/sfx/shot_pistol_02.ogg",
+   "res://audio/sfx/shot_rifle_01.ogg",
+   "res://audio/sfx/shot_rifle_02.ogg",
+   "res://audio/sfx/shot_smg_01.ogg",
+   "res://audio/sfx/shot_smg_02.ogg",
+   "res://audio/sfx/shot_smg_03.ogg"
+  ],
+  "derived_from": [
+   {
+    "file": "GUN-0383.wav",
+    "pack": "oga_the-free-firearm-sound-library",
+    "source_file": "Prepared SFX Library/Ruger Mark III/R_35P.wav",
+    "start": 0.417,
+    "end": 0.977
+   },
+   {
+    "file": "GUN-0384.wav",
+    "pack": "oga_the-free-firearm-sound-library",
+    "source_file": "Prepared SFX Library/AK-47/C_29P.wav",
+    "start": 1.31,
+    "end": 1.51
+   },
+   {
+    "file": "GUN-0386.wav",
+    "pack": "oga_the-free-firearm-sound-library",
+    "source_file": "Prepared SFX Library/PPSh/P_34P.wav",
+    "start": 0.83,
+    "end": 0.8954
+   },
+   {
+    "file": "GUN-0387.wav",
+    "pack": "oga_the-free-firearm-sound-library",
+    "source_file": "Prepared SFX Library/PPSh/P_34P.wav",
+    "start": 0.8881,
+    "end": 0.9279
+   },
+   {
+    "file": "GUN-0388.wav",
+    "pack": "oga_the-free-firearm-sound-library",
+    "source_file": "Prepared SFX Library/PPSh/P_34P.wav",
+    "start": 0.9358,
+    "end": 0.9862
+   },
+   {
+    "file": "GUN-0389.wav",
+    "pack": "oga_the-free-firearm-sound-library",
+    "source_file": "Prepared SFX Library/AR-15/D_24P.wav",
+    "start": 0.54,
+    "end": 1.6195
+   },
+   {
+    "file": "GUN-0390.wav",
+    "pack": "oga_the-free-firearm-sound-library",
+    "source_file": "Prepared SFX Library/CD/H_16P.wav",
+    "start": 0.5816,
+    "end": 1.6452
+   },
+   {
+    "file": "GUN-0391.wav",
+    "pack": "oga_the-free-firearm-sound-library",
+    "source_file": "Prepared SFX Library/Mosin Nagant/M_26P.wav",
+    "start": 1.13,
+    "end": 2.665
+   },
+   {
+    "file": "RLD-0077.wav",
+    "pack": "oga_handgun-reload-sound-effect",
+    "source_file": "reload.wav",
+    "start": 0.09,
+    "end": 0.21
+   },
+   {
+    "file": "RLD-0078.wav",
+    "pack": "oga_handgun-reload-sound-effect",
+    "source_file": "reload.wav",
+    "start": 0.57,
+    "end": 0.78
+   },
+   {
+    "file": "RLD-0079.wav",
+    "pack": "oga_handgun-reload-sound-effect",
+    "source_file": "reload.wav",
+    "start": 1.025,
+    "end": 1.355
+   }
+  ]
+ },
  "congusbongus_ancient-caverns-horror-ambient-loop": {
   "title": "Ancient caverns (horror ambient loop)",
   "author": "congusbongus",
@@ -173,11 +287,9 @@
   "files_used": [
    "171211_1769769-hq.mp3",
    "276958_5172328-hq.mp3",
-   "276959_5172328-hq.mp3",
    "276963_5172328-hq.mp3",
    "363168_5487341-hq.mp3",
    "387190_4724550-hq.mp3",
-   "432139_7549712-hq.mp3",
    "677160_7157894-hq.mp3",
    "688765_71257-hq.mp3"
   ],
@@ -194,8 +306,6 @@
    "res://audio/sfx/ready_gun_up_01.ogg",
    "res://audio/sfx/ready_gun_up_02.ogg",
    "res://audio/sfx/ready_gun_up_03.ogg",
-   "res://audio/sfx/reload_done_pistol_01.ogg",
-   "res://audio/sfx/reload_done_pistol_02.ogg",
    "res://audio/sfx/reload_done_rifle_01.ogg",
    "res://audio/sfx/reload_done_rifle_02.ogg",
    "res://audio/sfx/reload_done_shotgun_01.ogg",
@@ -203,14 +313,10 @@
    "res://audio/sfx/reload_done_shotgun_03.ogg",
    "res://audio/sfx/reload_done_smg_01.ogg",
    "res://audio/sfx/reload_done_smg_02.ogg",
-   "res://audio/sfx/reload_mid_pistol_01.ogg",
-   "res://audio/sfx/reload_mid_pistol_02.ogg",
    "res://audio/sfx/reload_mid_rifle_01.ogg",
    "res://audio/sfx/reload_mid_rifle_02.ogg",
    "res://audio/sfx/reload_mid_smg_01.ogg",
    "res://audio/sfx/reload_mid_smg_02.ogg",
-   "res://audio/sfx/reload_start_pistol_01.ogg",
-   "res://audio/sfx/reload_start_pistol_02.ogg",
    "res://audio/sfx/reload_start_rifle_01.ogg",
    "res://audio/sfx/reload_start_rifle_02.ogg",
    "res://audio/sfx/reload_start_smg_01.ogg",
@@ -223,18 +329,11 @@
   "license": "CC0-1.0",
   "page": "https://freesound.org/search/?q=cannon+shot&f=license%3A%22Creative+Commons+0%22",
   "files_used": [
-   "163458_2263027-hq.mp3",
-   "184382_71257-hq.mp3",
-   "441373_6142149-hq.mp3",
-   "529239_8708205-hq.mp3"
+   "163458_2263027-hq.mp3"
   ],
   "outputs": [
-   "res://audio/sfx/shot_cannon_01.ogg",
-   "res://audio/sfx/shot_cannon_02.ogg",
-   "res://audio/sfx/shot_cannon_03.ogg",
    "res://audio/sfx/shot_launcher_01.ogg",
-   "res://audio/sfx/shot_launcher_02.ogg",
-   "res://audio/sfx/shot_launcher_03.ogg"
+   "res://audio/sfx/shot_launcher_02.ogg"
   ]
  },
  "fs_cc0-gunshots-shotgun": {
@@ -262,8 +361,6 @@
    "res://audio/sfx/finisher_01.ogg",
    "res://audio/sfx/hit_weak_02.ogg",
    "res://audio/sfx/hit_weak_03.ogg",
-   "res://audio/sfx/melee_glaive_hit_01.ogg",
-   "res://audio/sfx/melee_glaive_hit_heavy_05.ogg",
    "res://audio/sfx/melee_hit_heavy_01.ogg",
    "res://audio/sfx/melee_hit_heavy_02.ogg",
    "res://audio/sfx/melee_maul_hit_04.ogg",
@@ -588,15 +685,6 @@
    "res://audio/sfx/melee_dagger_swing_a_01.ogg",
    "res://audio/sfx/melee_dagger_swing_b_01.ogg",
    "res://audio/sfx/melee_dagger_swing_heavy_01.ogg",
-   "res://audio/sfx/melee_glaive_hit_01.ogg",
-   "res://audio/sfx/melee_glaive_hit_02.ogg",
-   "res://audio/sfx/melee_glaive_hit_04.ogg",
-   "res://audio/sfx/melee_glaive_hit_05.ogg",
-   "res://audio/sfx/melee_glaive_hit_heavy_01.ogg",
-   "res://audio/sfx/melee_glaive_hit_heavy_03.ogg",
-   "res://audio/sfx/melee_glaive_hit_heavy_04.ogg",
-   "res://audio/sfx/melee_glaive_hit_heavy_05.ogg",
-   "res://audio/sfx/melee_glaive_swing_heavy_01.ogg",
    "res://audio/sfx/melee_maul_swing_a_01.ogg",
    "res://audio/sfx/melee_maul_swing_b_01.ogg",
    "res://audio/sfx/melee_maul_swing_heavy_01.ogg",
@@ -934,10 +1022,11 @@
    "res://audio/sfx/melee_glaive_hit_01.ogg",
    "res://audio/sfx/melee_glaive_hit_02.ogg",
    "res://audio/sfx/melee_glaive_hit_03.ogg",
-   "res://audio/sfx/melee_glaive_hit_04.ogg",
+   "res://audio/sfx/melee_glaive_hit_05.ogg",
    "res://audio/sfx/melee_glaive_hit_heavy_01.ogg",
    "res://audio/sfx/melee_glaive_hit_heavy_02.ogg",
    "res://audio/sfx/melee_glaive_hit_heavy_03.ogg",
+   "res://audio/sfx/melee_glaive_hit_heavy_04.ogg",
    "res://audio/sfx/melee_glaive_hit_heavy_05.ogg",
    "res://audio/sfx/melee_hit_01.ogg",
    "res://audio/sfx/melee_hit_02.ogg",
@@ -1186,8 +1275,8 @@
    "res://audio/sfx/leg_break_03.ogg",
    "res://audio/sfx/load_land_02.ogg",
    "res://audio/sfx/load_land_03.ogg",
-   "res://audio/sfx/melee_glaive_hit_05.ogg",
-   "res://audio/sfx/melee_glaive_hit_heavy_04.ogg",
+   "res://audio/sfx/melee_glaive_hit_04.ogg",
+   "res://audio/sfx/melee_glaive_hit_heavy_02.ogg",
    "res://audio/sfx/melee_hit_heavy_05.ogg",
    "res://audio/sfx/melee_maul_block_02.ogg",
    "res://audio/sfx/melee_maul_block_03.ogg",
@@ -1317,6 +1406,8 @@
   "page": "https://archive.org/details/Red_Library_Weapons_Swords",
   "files_used": [
    "R26-26-Sword Fight.mp3",
+   "R26-31-Large Sword Whooshes.mp3",
+   "R26-33-Single Large Sword Hits.mp3",
    "R27-01-Large Sword Stab and Slide.mp3",
    "R27-03-Large Sword Rings.mp3"
   ],
@@ -1334,10 +1425,26 @@
    "res://audio/sfx/melee_dagger_parry_03.ogg",
    "res://audio/sfx/melee_dagger_parry_04.ogg",
    "res://audio/sfx/melee_dagger_parry_05.ogg",
+   "res://audio/sfx/melee_glaive_hit_01.ogg",
+   "res://audio/sfx/melee_glaive_hit_02.ogg",
+   "res://audio/sfx/melee_glaive_hit_03.ogg",
+   "res://audio/sfx/melee_glaive_hit_04.ogg",
+   "res://audio/sfx/melee_glaive_hit_05.ogg",
+   "res://audio/sfx/melee_glaive_hit_heavy_01.ogg",
+   "res://audio/sfx/melee_glaive_hit_heavy_02.ogg",
+   "res://audio/sfx/melee_glaive_hit_heavy_03.ogg",
+   "res://audio/sfx/melee_glaive_hit_heavy_04.ogg",
+   "res://audio/sfx/melee_glaive_hit_heavy_05.ogg",
    "res://audio/sfx/melee_glaive_parry_01.ogg",
    "res://audio/sfx/melee_glaive_parry_02.ogg",
    "res://audio/sfx/melee_glaive_parry_03.ogg",
    "res://audio/sfx/melee_glaive_parry_04.ogg",
+   "res://audio/sfx/melee_glaive_swing_a_01.ogg",
+   "res://audio/sfx/melee_glaive_swing_a_02.ogg",
+   "res://audio/sfx/melee_glaive_swing_b_01.ogg",
+   "res://audio/sfx/melee_glaive_swing_heavy_01.ogg",
+   "res://audio/sfx/melee_glaive_swing_heavy_02.ogg",
+   "res://audio/sfx/melee_glaive_swing_heavy_03.ogg",
    "res://audio/sfx/melee_maul_parry_01.ogg",
    "res://audio/sfx/melee_maul_parry_02.ogg",
    "res://audio/sfx/melee_maul_parry_03.ogg",
@@ -1375,6 +1482,35 @@
   "outputs": [
    "res://audio/music/boss_yong.ogg",
    "res://audio/music/boss_yong_2.ogg"
+  ]
+ },
+ "kenney_digital-audio": {
+  "title": "Kenney Digital Audio",
+  "author": "Kenney (kenney.nl)",
+  "license": "CC0-1.0",
+  "page": "https://kenney.nl/assets/digital-audio",
+  "files_used": [
+   "Audio/laser9.ogg"
+  ],
+  "outputs": [
+   "res://audio/sfx/shot_railgun_01.ogg",
+   "res://audio/sfx/shot_railgun_02.ogg"
+  ]
+ },
+ "kenney_sci-fi-sounds": {
+  "title": "Kenney Sci-fi Sounds",
+  "author": "Kenney (kenney.nl)",
+  "license": "CC0-1.0",
+  "page": "https://kenney.nl/assets/sci-fi-sounds",
+  "files_used": [
+   "Audio/laserLarge_000.ogg",
+   "Audio/laserLarge_002.ogg"
+  ],
+  "outputs": [
+   "res://audio/sfx/shot_cannon_01.ogg",
+   "res://audio/sfx/shot_cannon_02.ogg",
+   "res://audio/sfx/shot_laser_01.ogg",
+   "res://audio/sfx/shot_laser_02.ogg"
   ]
  },
  "mintodog_heavy-boss-battle-2": {
@@ -2229,12 +2365,6 @@
    "res://audio/sfx/ricochet_01.ogg",
    "res://audio/sfx/ricochet_03.ogg",
    "res://audio/sfx/ricochet_04.ogg",
-   "res://audio/sfx/shot_cannon_01.ogg",
-   "res://audio/sfx/shot_cannon_02.ogg",
-   "res://audio/sfx/shot_cannon_03.ogg",
-   "res://audio/sfx/shot_enemy_turret_01.ogg",
-   "res://audio/sfx/shot_enemy_turret_02.ogg",
-   "res://audio/sfx/shot_enemy_turret_03.ogg",
    "res://audio/sfx/shutter_fall_01.ogg",
    "res://audio/sfx/shutter_fall_02.ogg",
    "res://audio/sfx/shutter_fall_03.ogg",
@@ -2337,10 +2467,6 @@
    "res://audio/sfx/pickup_04.ogg",
    "res://audio/sfx/radio_on_01.ogg",
    "res://audio/sfx/radio_on_02.ogg",
-   "res://audio/sfx/reload_done_pistol_01.ogg",
-   "res://audio/sfx/reload_done_pistol_02.ogg",
-   "res://audio/sfx/reload_mid_pistol_01.ogg",
-   "res://audio/sfx/reload_mid_pistol_02.ogg",
    "res://audio/sfx/reload_mid_shotgun_01.ogg",
    "res://audio/sfx/reload_mid_shotgun_02.ogg",
    "res://audio/sfx/reload_mid_shotgun_03.ogg",
@@ -2348,12 +2474,23 @@
    "res://audio/sfx/reload_mid_smg_02.ogg",
    "res://audio/sfx/reload_start_heavy_01.ogg",
    "res://audio/sfx/reload_start_heavy_02.ogg",
-   "res://audio/sfx/reload_start_pistol_01.ogg",
-   "res://audio/sfx/reload_start_pistol_02.ogg",
    "res://audio/sfx/reload_start_shotgun_01.ogg",
    "res://audio/sfx/reload_start_shotgun_02.ogg",
    "res://audio/sfx/reload_start_smg_01.ogg",
    "res://audio/sfx/reload_start_smg_02.ogg"
+  ]
+ },
+ "oga_action-gameshmup-sfx-pack": {
+  "title": "Action Game/SHMUP SFX Pack",
+  "author": "?",
+  "license": "CC0-1.0",
+  "page": "https://opengameart.org/content/action-gameshmup-sfx-pack",
+  "files_used": [
+   "SFXPack/Bullets/SmallShot5.wav"
+  ],
+  "outputs": [
+   "res://audio/sfx/shot_spread_01.ogg",
+   "res://audio/sfx/shot_spread_02.ogg"
   ]
  },
  "oga_airvent-loop": {
@@ -2406,24 +2543,7 @@
   ],
   "outputs": [
    "res://audio/sfx/dash_01.ogg",
-   "res://audio/sfx/dash_02.ogg",
-   "res://audio/sfx/shot_enemy_01.ogg",
-   "res://audio/sfx/shot_enemy_02.ogg",
-   "res://audio/sfx/shot_enemy_03.ogg",
-   "res://audio/sfx/shot_enemy_heavy_01.ogg",
-   "res://audio/sfx/shot_enemy_heavy_02.ogg",
-   "res://audio/sfx/shot_enemy_heavy_03.ogg",
-   "res://audio/sfx/shot_enemy_heavy_04.ogg",
-   "res://audio/sfx/shot_pistol_01.ogg",
-   "res://audio/sfx/shot_pistol_02.ogg",
-   "res://audio/sfx/shot_pistol_03.ogg",
-   "res://audio/sfx/shot_rifle_01.ogg",
-   "res://audio/sfx/shot_rifle_02.ogg",
-   "res://audio/sfx/shot_rifle_03.ogg",
-   "res://audio/sfx/shot_smg_01.ogg",
-   "res://audio/sfx/shot_smg_02.ogg",
-   "res://audio/sfx/shot_smg_03.ogg",
-   "res://audio/sfx/shot_smg_04.ogg"
+   "res://audio/sfx/dash_02.ogg"
   ]
  },
  "oga_chain-winch-sounds": {
@@ -2577,10 +2697,6 @@
    "res://audio/sfx/finisher_04.ogg",
    "res://audio/sfx/hit_weak_04.ogg",
    "res://audio/sfx/hit_weak_06.ogg",
-   "res://audio/sfx/melee_glaive_hit_02.ogg",
-   "res://audio/sfx/melee_glaive_hit_04.ogg",
-   "res://audio/sfx/melee_glaive_hit_heavy_01.ogg",
-   "res://audio/sfx/melee_glaive_hit_heavy_03.ogg",
    "res://audio/sfx/melee_hit_heavy_03.ogg",
    "res://audio/sfx/melee_hit_heavy_05.ogg",
    "res://audio/sfx/melee_maul_hit_02.ogg",
@@ -3013,10 +3129,6 @@
    "res://audio/sfx/melee_dagger_hit_05.ogg",
    "res://audio/sfx/melee_dagger_hit_heavy_03.ogg",
    "res://audio/sfx/melee_dagger_hit_heavy_04.ogg",
-   "res://audio/sfx/melee_glaive_hit_03.ogg",
-   "res://audio/sfx/melee_glaive_hit_05.ogg",
-   "res://audio/sfx/melee_glaive_hit_heavy_02.ogg",
-   "res://audio/sfx/melee_glaive_hit_heavy_04.ogg",
    "res://audio/sfx/melee_hit_heavy_04.ogg",
    "res://audio/sfx/melee_maul_hit_01.ogg",
    "res://audio/sfx/melee_maul_hit_03.ogg",
@@ -3063,6 +3175,18 @@
    "res://audio/sfx/reload_done_shotgun_01.ogg",
    "res://audio/sfx/reload_done_shotgun_02.ogg",
    "res://audio/sfx/reload_done_shotgun_03.ogg"
+  ]
+ },
+ "oga_gunshot-sound-effect": {
+  "title": "Gunshot sound effect",
+  "author": "?",
+  "license": "CC0-1.0",
+  "page": "https://opengameart.org/content/gunshot-sound-effect",
+  "files_used": [
+   "gunshot.mp3"
+  ],
+  "outputs": [
+   "res://audio/sfx/shot_enemy_turret_01.ogg"
   ]
  },
  "oga_iron-door": {
@@ -3265,15 +3389,6 @@
    "res://audio/sfx/explosion_small_01.ogg",
    "res://audio/sfx/explosion_small_02.ogg",
    "res://audio/sfx/explosion_small_03.ogg",
-   "res://audio/sfx/shot_cannon_01.ogg",
-   "res://audio/sfx/shot_cannon_02.ogg",
-   "res://audio/sfx/shot_cannon_03.ogg",
-   "res://audio/sfx/shot_enemy_sniper_01.ogg",
-   "res://audio/sfx/shot_enemy_sniper_02.ogg",
-   "res://audio/sfx/shot_enemy_sniper_03.ogg",
-   "res://audio/sfx/shot_spread_01.ogg",
-   "res://audio/sfx/shot_spread_02.ogg",
-   "res://audio/sfx/shot_spread_03.ogg",
    "res://audio/sfx/vent_01.ogg",
    "res://audio/sfx/vent_02.ogg",
    "res://audio/sfx/vent_03.ogg"
@@ -3460,9 +3575,6 @@
    "res://audio/sfx/melee_blade_block_04.ogg",
    "res://audio/sfx/melee_blade_parry_01.ogg",
    "res://audio/sfx/melee_blade_parry_03.ogg",
-   "res://audio/sfx/shot_launcher_01.ogg",
-   "res://audio/sfx/shot_launcher_02.ogg",
-   "res://audio/sfx/shot_launcher_03.ogg",
    "res://audio/sfx/steam_burst_01.ogg",
    "res://audio/sfx/steam_burst_02.ogg",
    "res://audio/sfx/steam_burst_03.ogg",
@@ -3495,17 +3607,13 @@
    "swosh-07.flac",
    "swosh-08.flac",
    "swosh-10.flac",
-   "swosh-12.flac",
    "swosh-13.flac",
    "swosh-15.flac",
-   "swosh-16.flac",
    "swosh-17.flac",
    "swosh-19.flac",
    "swosh-20.flac",
    "swosh-21.flac",
    "swosh-22.flac",
-   "swosh-24.flac",
-   "swosh-33.flac",
    "swosh-37.flac",
    "swosh-39.flac"
   ],
@@ -3528,9 +3636,6 @@
    "res://audio/sfx/melee_glaive_parry_02.ogg",
    "res://audio/sfx/melee_glaive_parry_03.ogg",
    "res://audio/sfx/melee_glaive_parry_04.ogg",
-   "res://audio/sfx/melee_glaive_swing_a_01.ogg",
-   "res://audio/sfx/melee_glaive_swing_b_01.ogg",
-   "res://audio/sfx/melee_glaive_swing_heavy_01.ogg",
    "res://audio/sfx/melee_maul_swing_a_01.ogg",
    "res://audio/sfx/melee_maul_swing_b_01.ogg",
    "res://audio/sfx/melee_swing_01.ogg",
@@ -3588,59 +3693,6 @@
    "res://audio/sfx/flame_01.ogg",
    "res://audio/sfx/flame_02.ogg",
    "res://audio/sfx/flame_03.ogg"
-  ]
- },
- "oga_the-free-firearm-sound-library": {
-  "title": "The Free Firearm Sound Library",
-  "author": "Ben Jaszczak, et al. (submitted by bart)",
-  "license": "CC0-1.0",
-  "page": "https://opengameart.org/content/the-free-firearm-sound-library",
-  "files_used": [
-   "Prepared SFX Library/1911/A_34P.wav",
-   "Prepared SFX Library/1917/B_16P.wav",
-   "Prepared SFX Library/AK-47/C_28P.wav",
-   "Prepared SFX Library/AK-47/C_31P.wav",
-   "Prepared SFX Library/AR-15/D_24P.wav",
-   "Prepared SFX Library/AR-15/D_32P.wav",
-   "Prepared SFX Library/CD/H_16P.wav",
-   "Prepared SFX Library/Carl Gustav M45/G_20P.wav",
-   "Prepared SFX Library/Carl Gustav M45/G_31P.wav",
-   "Prepared SFX Library/Mosin Nagant/M_21P.wav",
-   "Prepared SFX Library/Mosin Nagant/M_26P.wav",
-   "Prepared SFX Library/Mossberg/N_30P.wav",
-   "Prepared SFX Library/Nova/O_21P.wav",
-   "Prepared SFX Library/Savage 10 .300 Blackout/T_27P.wav",
-   "Prepared SFX Library/Tikka/W_24P.wav",
-   "Prepared SFX Library/Tikka/W_29P.wav",
-   "Prepared SFX Library/Walther PPQ/X_39P.wav"
-  ],
-  "outputs": [
-   "res://audio/sfx/shot_enemy_01.ogg",
-   "res://audio/sfx/shot_enemy_02.ogg",
-   "res://audio/sfx/shot_enemy_03.ogg",
-   "res://audio/sfx/shot_enemy_heavy_01.ogg",
-   "res://audio/sfx/shot_enemy_heavy_02.ogg",
-   "res://audio/sfx/shot_enemy_heavy_03.ogg",
-   "res://audio/sfx/shot_enemy_heavy_04.ogg",
-   "res://audio/sfx/shot_enemy_sniper_01.ogg",
-   "res://audio/sfx/shot_enemy_sniper_02.ogg",
-   "res://audio/sfx/shot_enemy_sniper_03.ogg",
-   "res://audio/sfx/shot_enemy_turret_01.ogg",
-   "res://audio/sfx/shot_enemy_turret_02.ogg",
-   "res://audio/sfx/shot_enemy_turret_03.ogg",
-   "res://audio/sfx/shot_pistol_01.ogg",
-   "res://audio/sfx/shot_pistol_02.ogg",
-   "res://audio/sfx/shot_pistol_03.ogg",
-   "res://audio/sfx/shot_rifle_01.ogg",
-   "res://audio/sfx/shot_rifle_02.ogg",
-   "res://audio/sfx/shot_rifle_03.ogg",
-   "res://audio/sfx/shot_smg_01.ogg",
-   "res://audio/sfx/shot_smg_02.ogg",
-   "res://audio/sfx/shot_smg_03.ogg",
-   "res://audio/sfx/shot_smg_04.ogg",
-   "res://audio/sfx/shot_spread_01.ogg",
-   "res://audio/sfx/shot_spread_02.ogg",
-   "res://audio/sfx/shot_spread_03.ogg"
   ]
  },
  "oga_water-splash-and-sand-footsteps": {
@@ -3878,9 +3930,6 @@
   "license": "CC0-1.0",
   "page": "tools/audio/synth_devices.py",
   "files_used": [
-   "arc_sweep_01.wav",
-   "arc_sweep_02.wav",
-   "arc_sweep_03.wav",
    "barrel_pass_01.wav",
    "barrel_pass_02.wav",
    "barrel_pass_03.wav",
@@ -3895,10 +3944,6 @@
    "cell_in_02.wav",
    "cell_out_01.wav",
    "cell_out_02.wav",
-   "cutter_shot_01.wav",
-   "cutter_shot_02.wav",
-   "cutter_shot_03.wav",
-   "cutter_shot_04.wav",
    "dagger_loop_01.wav",
    "dead_trigger_01.wav",
    "dead_trigger_02.wav",
@@ -3931,9 +3976,6 @@
    "panel_switch_03.wav",
    "pulse_wave_01.wav",
    "pulse_wave_02.wav",
-   "rail_shot_01.wav",
-   "rail_shot_02.wav",
-   "rail_shot_03.wav",
    "relay_ready_01.wav",
    "relay_ready_02.wav",
    "rotor_loop_01.wav",
@@ -3980,9 +4022,6 @@
    "res://audio/sfx/melee_blade_swing_heavy_01.ogg",
    "res://audio/sfx/melee_dagger_idle_01.ogg",
    "res://audio/sfx/melee_glaive_idle_01.ogg",
-   "res://audio/sfx/melee_glaive_swing_a_01.ogg",
-   "res://audio/sfx/melee_glaive_swing_b_01.ogg",
-   "res://audio/sfx/melee_glaive_swing_heavy_01.ogg",
    "res://audio/sfx/melee_maul_idle_01.ogg",
    "res://audio/sfx/melee_maul_swing_a_01.ogg",
    "res://audio/sfx/melee_maul_swing_b_01.ogg",
@@ -4004,16 +4043,6 @@
    "res://audio/sfx/reload_mid_energy_02.ogg",
    "res://audio/sfx/reload_start_energy_01.ogg",
    "res://audio/sfx/reload_start_energy_02.ogg",
-   "res://audio/sfx/shot_enemy_turret_01.ogg",
-   "res://audio/sfx/shot_enemy_turret_02.ogg",
-   "res://audio/sfx/shot_enemy_turret_03.ogg",
-   "res://audio/sfx/shot_laser_01.ogg",
-   "res://audio/sfx/shot_laser_02.ogg",
-   "res://audio/sfx/shot_laser_03.ogg",
-   "res://audio/sfx/shot_laser_04.ogg",
-   "res://audio/sfx/shot_railgun_01.ogg",
-   "res://audio/sfx/shot_railgun_02.ogg",
-   "res://audio/sfx/shot_railgun_03.ogg",
    "res://audio/sfx/spin_01.ogg",
    "res://audio/sfx/spin_02.ogg",
    "res://audio/sfx/spin_03.ogg",

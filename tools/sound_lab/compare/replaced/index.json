@@ -1231,7 +1231,7 @@
     "ELC-0793",
     "IMP-0551"
    ],
-   "match_db": -2.6
+   "match_db": 0.9
   },
   "melee_glaive_hit_heavy": {
    "files": [
@@ -1246,7 +1246,7 @@
     "ELC-0794",
     "IMP-0549"
    ],
-   "match_db": -3.3
+   "match_db": 0.1
   },
   "melee_glaive_idle": {
    "files": [
@@ -1264,7 +1264,7 @@
    "assets": [
     "ELC-0272"
    ],
-   "match_db": -3.8
+   "match_db": -4.0
   },
   "melee_glaive_swing_b": {
    "files": [
@@ -1273,7 +1273,7 @@
    "assets": [
     "ELC-0272"
    ],
-   "match_db": -4.1
+   "match_db": -3.5
   },
   "melee_glaive_swing_heavy": {
    "files": [
@@ -1282,7 +1282,7 @@
    "assets": [
     "ELC-0266"
    ],
-   "match_db": -3.2
+   "match_db": -3.7
   },
   "melee_hit": {
    "files": [
@@ -1724,15 +1724,6 @@
    ],
    "match_db": -3.4
   },
-  "reload_done_pistol": {
-   "files": [
-    "reload_done_pistol_01.ogg"
-   ],
-   "assets": [
-    "RLD-0079"
-   ],
-   "match_db": -4.3
-  },
   "reload_done_rifle": {
    "files": [
     "reload_done_rifle_01.ogg"
@@ -1779,15 +1770,6 @@
     "MEC-0208"
    ],
    "match_db": -0.5
-  },
-  "reload_mid_pistol": {
-   "files": [
-    "reload_mid_pistol_01.ogg"
-   ],
-   "assets": [
-    "RLD-0078"
-   ],
-   "match_db": 0.8
   },
   "reload_mid_rifle": {
    "files": [
@@ -1836,15 +1818,6 @@
    ],
    "match_db": -1.9
   },
-  "reload_start_pistol": {
-   "files": [
-    "reload_start_pistol_01.ogg"
-   ],
-   "assets": [
-    "RLD-0077"
-   ],
-   "match_db": 0.7
-  },
   "reload_start_rifle": {
    "files": [
     "reload_start_rifle_01.ogg"
@@ -1882,126 +1855,6 @@
     "IMP-0198"
    ],
    "match_db": -0.6
-  },
-  "shot_cannon": {
-   "files": [
-    "shot_cannon_01.ogg",
-    "shot_cannon_02.ogg"
-   ],
-   "assets": [
-    "ELC-0080"
-   ],
-   "match_db": -1.3
-  },
-  "shot_enemy": {
-   "files": [
-    "shot_enemy_01.ogg"
-   ],
-   "assets": [
-    "GUN-0389"
-   ],
-   "match_db": 1.6
-  },
-  "shot_enemy_heavy": {
-   "files": [
-    "shot_enemy_heavy_01.ogg",
-    "shot_enemy_heavy_02.ogg"
-   ],
-   "assets": [
-    "GUN-0391"
-   ],
-   "match_db": -1.9
-  },
-  "shot_enemy_sniper": {
-   "files": [
-    "shot_enemy_sniper_01.ogg"
-   ],
-   "assets": [
-    "GUN-0390"
-   ],
-   "match_db": 2.0
-  },
-  "shot_enemy_turret": {
-   "files": [
-    "shot_enemy_turret_01.ogg"
-   ],
-   "assets": [
-    "GUN-0020"
-   ],
-   "match_db": -3.3
-  },
-  "shot_laser": {
-   "files": [
-    "shot_laser_01.ogg",
-    "shot_laser_02.ogg"
-   ],
-   "assets": [
-    "ELC-0082"
-   ],
-   "match_db": -1.2
-  },
-  "shot_launcher": {
-   "files": [
-    "shot_launcher_01.ogg",
-    "shot_launcher_02.ogg"
-   ],
-   "assets": [
-    "GUN-0262"
-   ],
-   "match_db": 2.9
-  },
-  "shot_pistol": {
-   "files": [
-    "shot_pistol_01.ogg",
-    "shot_pistol_02.ogg"
-   ],
-   "assets": [
-    "GUN-0383"
-   ],
-   "match_db": 0.1
-  },
-  "shot_railgun": {
-   "files": [
-    "shot_railgun_01.ogg",
-    "shot_railgun_02.ogg"
-   ],
-   "assets": [
-    "ELC-0011"
-   ],
-   "match_db": -2.6
-  },
-  "shot_rifle": {
-   "files": [
-    "shot_rifle_01.ogg",
-    "shot_rifle_02.ogg"
-   ],
-   "assets": [
-    "GUN-0384"
-   ],
-   "match_db": 3.1
-  },
-  "shot_smg": {
-   "files": [
-    "shot_smg_01.ogg",
-    "shot_smg_02.ogg",
-    "shot_smg_03.ogg"
-   ],
-   "assets": [
-    "GUN-0386",
-    "GUN-0387",
-    "GUN-0388"
-   ],
-   "match_db": 5.9
-  },
-  "shot_spread": {
-   "files": [
-    "shot_spread_01.ogg",
-    "shot_spread_02.ogg"
-   ],
-   "assets": [
-    "GUN-0018"
-   ],
-   "match_db": -1.6
   },
   "shutter_roll": {
    "files": [

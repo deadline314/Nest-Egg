@@ -3,36 +3,24 @@
  "sounds": {
   "reload_start": {
    "files": [
-    "res://audio/sfx/reload_start_pistol_01.ogg",
-    "res://audio/sfx/reload_start_pistol_02.ogg"
+    "res://audio/sfx/reload_start_pistol_01.ogg"
    ],
-   "pack": [
-    "fs_cc0-gun-handling",
-    "oga_87-clickety-clips"
-   ],
-   "volume_db": -0.7
+   "pack": "clips_sfx",
+   "volume_db": 0.0
   },
   "reload_mid": {
    "files": [
-    "res://audio/sfx/reload_mid_pistol_01.ogg",
-    "res://audio/sfx/reload_mid_pistol_02.ogg"
+    "res://audio/sfx/reload_mid_pistol_01.ogg"
    ],
-   "pack": [
-    "fs_cc0-gun-handling",
-    "oga_87-clickety-clips"
-   ],
-   "volume_db": -0.8
+   "pack": "clips_sfx",
+   "volume_db": 0.0
   },
   "reload_done": {
    "files": [
-    "res://audio/sfx/reload_done_pistol_01.ogg",
-    "res://audio/sfx/reload_done_pistol_02.ogg"
+    "res://audio/sfx/reload_done_pistol_01.ogg"
    ],
-   "pack": [
-    "fs_cc0-gun-handling",
-    "oga_87-clickety-clips"
-   ],
-   "volume_db": 4.3
+   "pack": "clips_sfx",
+   "volume_db": 0.0
   },
   "empty": {
    "files": [
@@ -44,30 +32,23 @@
   "shot_pistol": {
    "files": [
     "res://audio/sfx/shot_pistol_01.ogg",
-    "res://audio/sfx/shot_pistol_02.ogg",
-    "res://audio/sfx/shot_pistol_03.ogg"
+    "res://audio/sfx/shot_pistol_02.ogg"
    ],
-   "pack": [
-    "oga_bub-block-sound-effects",
-    "oga_the-free-firearm-sound-library"
-   ],
-   "volume_db": 2.4,
+   "pack": "clips_sfx",
+   "volume_db": 2.5,
    "choke_ms": 70.0,
    "speed_files": {
     "1.25": [
      "res://audio/sfx/shot_pistol_01_x125.ogg",
-     "res://audio/sfx/shot_pistol_02_x125.ogg",
-     "res://audio/sfx/shot_pistol_03_x125.ogg"
+     "res://audio/sfx/shot_pistol_02_x125.ogg"
     ],
     "1.5": [
      "res://audio/sfx/shot_pistol_01_x150.ogg",
-     "res://audio/sfx/shot_pistol_02_x150.ogg",
-     "res://audio/sfx/shot_pistol_03_x150.ogg"
+     "res://audio/sfx/shot_pistol_02_x150.ogg"
     ],
     "2.0": [
      "res://audio/sfx/shot_pistol_01_x200.ogg",
-     "res://audio/sfx/shot_pistol_02_x200.ogg",
-     "res://audio/sfx/shot_pistol_03_x200.ogg"
+     "res://audio/sfx/shot_pistol_02_x200.ogg"
     ]
    },
    "note": "NE-576：真的 9 毫米近錄，三發各自不同；加街道尾音和一點胸口的低頻"
@@ -75,65 +56,51 @@
   "shot_rifle": {
    "files": [
     "res://audio/sfx/shot_rifle_01.ogg",
-    "res://audio/sfx/shot_rifle_02.ogg",
-    "res://audio/sfx/shot_rifle_03.ogg"
+    "res://audio/sfx/shot_rifle_02.ogg"
    ],
-   "pack": [
-    "oga_bub-block-sound-effects",
-    "oga_the-free-firearm-sound-library"
-   ],
+   "pack": "clips_sfx",
    "choke_ms": 70.0,
    "speed_files": {
     "1.25": [
      "res://audio/sfx/shot_rifle_01_x125.ogg",
-     "res://audio/sfx/shot_rifle_02_x125.ogg",
-     "res://audio/sfx/shot_rifle_03_x125.ogg"
+     "res://audio/sfx/shot_rifle_02_x125.ogg"
     ],
     "1.5": [
      "res://audio/sfx/shot_rifle_01_x150.ogg",
-     "res://audio/sfx/shot_rifle_02_x150.ogg",
-     "res://audio/sfx/shot_rifle_03_x150.ogg"
+     "res://audio/sfx/shot_rifle_02_x150.ogg"
     ],
     "2.0": [
      "res://audio/sfx/shot_rifle_01_x200.ogg",
-     "res://audio/sfx/shot_rifle_02_x200.ogg",
-     "res://audio/sfx/shot_rifle_03_x200.ogg"
+     "res://audio/sfx/shot_rifle_02_x200.ogg"
     ]
    },
-   "volume_db": 2.9,
+   "volume_db": 6.0,
    "note": "NE-576：真的 5.56 毫米單發，爆音加低頻推力與短尾；一扣就響，原本晚 36 毫秒"
   },
   "shot_smg": {
    "files": [
     "res://audio/sfx/shot_smg_01.ogg",
     "res://audio/sfx/shot_smg_02.ogg",
-    "res://audio/sfx/shot_smg_03.ogg",
-    "res://audio/sfx/shot_smg_04.ogg"
+    "res://audio/sfx/shot_smg_03.ogg"
    ],
-   "pack": [
-    "oga_bub-block-sound-effects",
-    "oga_the-free-firearm-sound-library"
-   ],
-   "volume_db": 1.1,
+   "pack": "clips_sfx",
+   "volume_db": 7.0,
    "choke_ms": 70.0,
    "speed_files": {
     "1.25": [
      "res://audio/sfx/shot_smg_01_x125.ogg",
      "res://audio/sfx/shot_smg_02_x125.ogg",
-     "res://audio/sfx/shot_smg_03_x125.ogg",
-     "res://audio/sfx/shot_smg_04_x125.ogg"
+     "res://audio/sfx/shot_smg_03_x125.ogg"
     ],
     "1.5": [
      "res://audio/sfx/shot_smg_01_x150.ogg",
      "res://audio/sfx/shot_smg_02_x150.ogg",
-     "res://audio/sfx/shot_smg_03_x150.ogg",
-     "res://audio/sfx/shot_smg_04_x150.ogg"
+     "res://audio/sfx/shot_smg_03_x150.ogg"
     ],
     "2.0": [
      "res://audio/sfx/shot_smg_01_x200.ogg",
      "res://audio/sfx/shot_smg_02_x200.ogg",
-     "res://audio/sfx/shot_smg_03_x200.ogg",
-     "res://audio/sfx/shot_smg_04_x200.ogg"
+     "res://audio/sfx/shot_smg_03_x200.ogg"
     ]
    },
    "note": "NE-576：真的 9 毫米衝鋒槍單發，四個變體；尾音短，連射時一發一發分得開"
@@ -141,30 +108,23 @@
   "shot_spread": {
    "files": [
     "res://audio/sfx/shot_spread_01.ogg",
-    "res://audio/sfx/shot_spread_02.ogg",
-    "res://audio/sfx/shot_spread_03.ogg"
+    "res://audio/sfx/shot_spread_02.ogg"
    ],
-   "pack": [
-    "oga_sci-fi-sounds",
-    "oga_the-free-firearm-sound-library"
-   ],
-   "volume_db": 2.5,
+   "pack": "oga_action-gameshmup-sfx-pack",
+   "volume_db": 1.0,
    "choke_ms": 70.0,
    "speed_files": {
     "1.25": [
      "res://audio/sfx/shot_spread_01_x125.ogg",
-     "res://audio/sfx/shot_spread_02_x125.ogg",
-     "res://audio/sfx/shot_spread_03_x125.ogg"
+     "res://audio/sfx/shot_spread_02_x125.ogg"
     ],
     "1.5": [
      "res://audio/sfx/shot_spread_01_x150.ogg",
-     "res://audio/sfx/shot_spread_02_x150.ogg",
-     "res://audio/sfx/shot_spread_03_x150.ogg"
+     "res://audio/sfx/shot_spread_02_x150.ogg"
     ],
     "2.0": [
      "res://audio/sfx/shot_spread_01_x200.ogg",
-     "res://audio/sfx/shot_spread_02_x200.ogg",
-     "res://audio/sfx/shot_spread_03_x200.ogg"
+     "res://audio/sfx/shot_spread_02_x200.ogg"
     ]
    },
    "note": "NE-576：真的 12 號霰彈，寬的爆音加低頻，0.7 秒內收完，不蓋住下一發"
@@ -172,30 +132,23 @@
   "shot_launcher": {
    "files": [
     "res://audio/sfx/shot_launcher_01.ogg",
-    "res://audio/sfx/shot_launcher_02.ogg",
-    "res://audio/sfx/shot_launcher_03.ogg"
+    "res://audio/sfx/shot_launcher_02.ogg"
    ],
-   "pack": [
-    "fs_cc0-gunshots-heavy",
-    "oga_steam-release-sounds"
-   ],
-   "volume_db": 0.6,
+   "pack": "fs_cc0-gunshots-heavy",
+   "volume_db": 3.5,
    "choke_ms": 70.0,
    "speed_files": {
     "1.25": [
      "res://audio/sfx/shot_launcher_01_x125.ogg",
-     "res://audio/sfx/shot_launcher_02_x125.ogg",
-     "res://audio/sfx/shot_launcher_03_x125.ogg"
+     "res://audio/sfx/shot_launcher_02_x125.ogg"
     ],
     "1.5": [
      "res://audio/sfx/shot_launcher_01_x150.ogg",
-     "res://audio/sfx/shot_launcher_02_x150.ogg",
-     "res://audio/sfx/shot_launcher_03_x150.ogg"
+     "res://audio/sfx/shot_launcher_02_x150.ogg"
     ],
     "2.0": [
      "res://audio/sfx/shot_launcher_01_x200.ogg",
-     "res://audio/sfx/shot_launcher_02_x200.ogg",
-     "res://audio/sfx/shot_launcher_03_x200.ogg"
+     "res://audio/sfx/shot_launcher_02_x200.ogg"
     ]
    },
    "note": "NE-576：空管的「咚」，後面推出去的低頻和氣體；三個變體"
@@ -203,27 +156,23 @@
   "shot_railgun": {
    "files": [
     "res://audio/sfx/shot_railgun_01.ogg",
-    "res://audio/sfx/shot_railgun_02.ogg",
-    "res://audio/sfx/shot_railgun_03.ogg"
+    "res://audio/sfx/shot_railgun_02.ogg"
    ],
-   "pack": "synth_devices",
-   "volume_db": 5.5,
+   "pack": "kenney_digital-audio",
+   "volume_db": 3.0,
    "choke_ms": 70.0,
    "speed_files": {
     "1.25": [
      "res://audio/sfx/shot_railgun_01_x125.ogg",
-     "res://audio/sfx/shot_railgun_02_x125.ogg",
-     "res://audio/sfx/shot_railgun_03_x125.ogg"
+     "res://audio/sfx/shot_railgun_02_x125.ogg"
     ],
     "1.5": [
      "res://audio/sfx/shot_railgun_01_x150.ogg",
-     "res://audio/sfx/shot_railgun_02_x150.ogg",
-     "res://audio/sfx/shot_railgun_03_x150.ogg"
+     "res://audio/sfx/shot_railgun_02_x150.ogg"
     ],
     "2.0": [
      "res://audio/sfx/shot_railgun_01_x200.ogg",
-     "res://audio/sfx/shot_railgun_02_x200.ogg",
-     "res://audio/sfx/shot_railgun_03_x200.ogg"
+     "res://audio/sfx/shot_railgun_02_x200.ogg"
     ]
    },
    "note": "NE-576：程式合成；見 tools/audio/synth_devices.py"
@@ -231,31 +180,23 @@
   "shot_laser": {
    "files": [
     "res://audio/sfx/shot_laser_01.ogg",
-    "res://audio/sfx/shot_laser_02.ogg",
-    "res://audio/sfx/shot_laser_03.ogg",
-    "res://audio/sfx/shot_laser_04.ogg"
+    "res://audio/sfx/shot_laser_02.ogg"
    ],
-   "pack": "synth_devices",
-   "volume_db": 3.2,
+   "pack": "kenney_sci-fi-sounds",
+   "volume_db": 2.0,
    "choke_ms": 70.0,
    "speed_files": {
     "1.25": [
      "res://audio/sfx/shot_laser_01_x125.ogg",
-     "res://audio/sfx/shot_laser_02_x125.ogg",
-     "res://audio/sfx/shot_laser_03_x125.ogg",
-     "res://audio/sfx/shot_laser_04_x125.ogg"
+     "res://audio/sfx/shot_laser_02_x125.ogg"
     ],
     "1.5": [
      "res://audio/sfx/shot_laser_01_x150.ogg",
-     "res://audio/sfx/shot_laser_02_x150.ogg",
-     "res://audio/sfx/shot_laser_03_x150.ogg",
-     "res://audio/sfx/shot_laser_04_x150.ogg"
+     "res://audio/sfx/shot_laser_02_x150.ogg"
     ],
     "2.0": [
      "res://audio/sfx/shot_laser_01_x200.ogg",
-     "res://audio/sfx/shot_laser_02_x200.ogg",
-     "res://audio/sfx/shot_laser_03_x200.ogg",
-     "res://audio/sfx/shot_laser_04_x200.ogg"
+     "res://audio/sfx/shot_laser_02_x200.ogg"
     ]
    },
    "note": "NE-576：程式合成；見 tools/audio/synth_devices.py"
@@ -263,127 +204,86 @@
   "shot_cannon": {
    "files": [
     "res://audio/sfx/shot_cannon_01.ogg",
-    "res://audio/sfx/shot_cannon_02.ogg",
-    "res://audio/sfx/shot_cannon_03.ogg"
+    "res://audio/sfx/shot_cannon_02.ogg"
    ],
-   "pack": [
-    "fs_cc0-gunshots-heavy",
-    "oga_75-cc0-breaking-falling-hit-sfx",
-    "oga_sci-fi-sounds"
-   ],
-   "volume_db": 3.2,
+   "pack": "kenney_sci-fi-sounds",
+   "volume_db": 2.0,
    "choke_ms": 70.0,
    "speed_files": {
     "1.25": [
      "res://audio/sfx/shot_cannon_01_x125.ogg",
-     "res://audio/sfx/shot_cannon_02_x125.ogg",
-     "res://audio/sfx/shot_cannon_03_x125.ogg"
+     "res://audio/sfx/shot_cannon_02_x125.ogg"
     ],
     "1.5": [
      "res://audio/sfx/shot_cannon_01_x150.ogg",
-     "res://audio/sfx/shot_cannon_02_x150.ogg",
-     "res://audio/sfx/shot_cannon_03_x150.ogg"
+     "res://audio/sfx/shot_cannon_02_x150.ogg"
     ],
     "2.0": [
      "res://audio/sfx/shot_cannon_01_x200.ogg",
-     "res://audio/sfx/shot_cannon_02_x200.ogg",
-     "res://audio/sfx/shot_cannon_03_x200.ogg"
+     "res://audio/sfx/shot_cannon_02_x200.ogg"
     ]
    },
    "note": "NE-576：大口徑砲聲，低頻最重，後面機構退殼一下；0.24 秒一發也分得開"
   },
   "shot_enemy": {
    "files": [
-    "res://audio/sfx/shot_enemy_01.ogg",
-    "res://audio/sfx/shot_enemy_02.ogg",
-    "res://audio/sfx/shot_enemy_03.ogg"
+    "res://audio/sfx/shot_enemy_01.ogg"
    ],
-   "pack": [
-    "oga_bub-block-sound-effects",
-    "oga_the-free-firearm-sound-library"
-   ],
-   "volume_db": -0.1,
+   "pack": "clips_sfx",
+   "volume_db": 1.5,
    "bus": "SFXEnemy",
    "note": "NE-576：真的 7.62 步槍，三發各自不同；和玩家的步槍不同槍，聽得出是對面開的"
   },
   "shot_enemy_sniper": {
    "files": [
-    "res://audio/sfx/shot_enemy_sniper_01.ogg",
-    "res://audio/sfx/shot_enemy_sniper_02.ogg",
-    "res://audio/sfx/shot_enemy_sniper_03.ogg"
+    "res://audio/sfx/shot_enemy_sniper_01.ogg"
    ],
-   "pack": [
-    "oga_sci-fi-sounds",
-    "oga_the-free-firearm-sound-library"
-   ],
-   "volume_db": -0.0,
+   "pack": "clips_sfx",
+   "volume_db": 2.0,
    "bus": "SFXEnemy",
    "note": "NE-576：栓動步槍的尖爆裂，加一秒的長尾；兩個變體"
   },
   "shot_enemy_heavy": {
    "files": [
     "res://audio/sfx/shot_enemy_heavy_01.ogg",
-    "res://audio/sfx/shot_enemy_heavy_02.ogg",
-    "res://audio/sfx/shot_enemy_heavy_03.ogg",
-    "res://audio/sfx/shot_enemy_heavy_04.ogg"
+    "res://audio/sfx/shot_enemy_heavy_02.ogg"
    ],
-   "pack": [
-    "oga_bub-block-sound-effects",
-    "oga_the-free-firearm-sound-library"
-   ],
-   "volume_db": 1.9,
+   "pack": "clips_sfx",
+   "volume_db": 0.0,
    "bus": "SFXEnemy",
    "note": "NE-576：7.62 口徑長彈，四發各自不同，短尾，連射不會糊在一起"
   },
   "shot_enemy_turret": {
    "files": [
-    "res://audio/sfx/shot_enemy_turret_01.ogg",
-    "res://audio/sfx/shot_enemy_turret_02.ogg",
-    "res://audio/sfx/shot_enemy_turret_03.ogg"
+    "res://audio/sfx/shot_enemy_turret_01.ogg"
    ],
-   "pack": [
-    "oga_75-cc0-breaking-falling-hit-sfx",
-    "oga_the-free-firearm-sound-library",
-    "synth_devices"
-   ],
-   "volume_db": 0.3,
+   "pack": "oga_gunshot-sound-effect",
+   "volume_db": -3.0,
    "bus": "SFXEnemy",
    "note": "NE-576：固定砲台：槍聲、鐵架震動、馬達轉一格；三個變體"
   },
   "reload_start_pistol": {
    "files": [
-    "res://audio/sfx/reload_start_pistol_01.ogg",
-    "res://audio/sfx/reload_start_pistol_02.ogg"
+    "res://audio/sfx/reload_start_pistol_01.ogg"
    ],
-   "pack": [
-    "fs_cc0-gun-handling",
-    "oga_87-clickety-clips"
-   ],
-   "volume_db": -0.7,
+   "pack": "clips_sfx",
+   "volume_db": 0.0,
    "note": "NE-576：按下退匣鈕、彈匣滑出，0.15 秒內；加一點握把的低音，不再只有高頻"
   },
   "reload_mid_pistol": {
    "files": [
-    "res://audio/sfx/reload_mid_pistol_01.ogg",
-    "res://audio/sfx/reload_mid_pistol_02.ogg"
+    "res://audio/sfx/reload_mid_pistol_01.ogg"
    ],
-   "pack": [
-    "fs_cc0-gun-handling",
-    "oga_87-clickety-clips"
-   ],
-   "volume_db": -0.8,
+   "pack": "clips_sfx",
+   "volume_db": 0.0,
    "note": "NE-576：彈匣推進去再拍到底，和退匣同一把槍；起音對上動作"
   },
   "reload_done_pistol": {
    "files": [
-    "res://audio/sfx/reload_done_pistol_01.ogg",
-    "res://audio/sfx/reload_done_pistol_02.ogg"
+    "res://audio/sfx/reload_done_pistol_01.ogg"
    ],
-   "pack": [
-    "fs_cc0-gun-handling",
-    "oga_87-clickety-clips"
-   ],
-   "volume_db": 4.3,
+   "pack": "clips_sfx",
+   "volume_db": 0.0,
    "note": "NE-576：滑套往前回位，短而實；切掉 7.5 kHz 以上，加本體"
   },
   "reload_start_rifle": {
@@ -1925,37 +1825,30 @@
   },
   "melee_glaive_swing_a": {
    "files": [
-    "res://audio/sfx/melee_glaive_swing_a_01.ogg"
+    "res://audio/sfx/melee_glaive_swing_a_01.ogg",
+    "res://audio/sfx/melee_glaive_swing_a_02.ogg"
    ],
-   "pack": [
-    "oga_swish-bamboo-stick-weapon-swhoshes",
-    "synth_devices"
-   ],
-   "volume_db": 2.8,
-   "note": "NE-576：長桿的風聲，電弧掃過面前；頂點對上刺出"
+   "pack": "ia_red-library-weapons-swords",
+   "volume_db": 3.2,
+   "note": "NE-668：使用者選的 B，長桿大刀揮過去的風聲"
   },
   "melee_glaive_swing_b": {
    "files": [
     "res://audio/sfx/melee_glaive_swing_b_01.ogg"
    ],
-   "pack": [
-    "oga_swish-bamboo-stick-weapon-swhoshes",
-    "synth_devices"
-   ],
-   "volume_db": 3.1,
-   "note": "NE-576：另一段風聲與電弧，和第一下輪流"
+   "pack": "ia_red-library-weapons-swords",
+   "volume_db": 2.5,
+   "note": "NE-668：使用者選的 B，另一次揮動，和第一下輪流"
   },
   "melee_glaive_swing_heavy": {
    "files": [
-    "res://audio/sfx/melee_glaive_swing_heavy_01.ogg"
+    "res://audio/sfx/melee_glaive_swing_heavy_01.ogg",
+    "res://audio/sfx/melee_glaive_swing_heavy_02.ogg",
+    "res://audio/sfx/melee_glaive_swing_heavy_03.ogg"
    ],
-   "pack": [
-    "fs_cc0-sword-cut",
-    "oga_swish-bamboo-stick-weapon-swhoshes",
-    "synth_devices"
-   ],
-   "volume_db": 3.2,
-   "note": "NE-576：大範圍橫掃，電弧在頂點炸開一下"
+   "pack": "ia_red-library-weapons-swords",
+   "volume_db": 4.1,
+   "note": "NE-668：使用者選的 B，整支桿子橫掃：同一批揮動，更慢更低"
   },
   "melee_glaive_hit": {
    "files": [
@@ -1966,15 +1859,12 @@
     "res://audio/sfx/melee_glaive_hit_05.ogg"
    ],
    "pack": [
-    "fs_cc0-headshot",
-    "fs_cc0-sword-cut",
     "ia_red-library-fights",
     "ia_red-library-impacts",
-    "oga_deep-bone-crackbreak-sfx",
-    "oga_fleshy-bone-breaksnap-sfx"
+    "ia_red-library-weapons-swords"
    ],
-   "volume_db": -2.2,
-   "note": "NE-600：全部用真實錄音重做，不含合成音與卡通拳擊素材",
+   "volume_db": -5.1,
+   "note": "NE-668：使用者選的 B，刃打進身體，帶一點金屬餘音",
    "bus": "HitNear"
   },
   "melee_glaive_hit_heavy": {
@@ -1986,15 +1876,12 @@
     "res://audio/sfx/melee_glaive_hit_heavy_05.ogg"
    ],
    "pack": [
-    "fs_cc0-headshot",
-    "fs_cc0-sword-cut",
     "ia_red-library-fights",
     "ia_red-library-impacts",
-    "oga_deep-bone-crackbreak-sfx",
-    "oga_fleshy-bone-breaksnap-sfx"
+    "ia_red-library-weapons-swords"
    ],
-   "volume_db": -1.6,
-   "note": "NE-600：全部用真實錄音重做，不含合成音與卡通拳擊素材",
+   "volume_db": -4.7,
+   "note": "NE-668：使用者選的 B，重擊：更低更長，底下多一記悶響",
    "bus": "HitNear"
   },
   "melee_glaive_idle": {

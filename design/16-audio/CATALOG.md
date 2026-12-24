@@ -131,7 +131,7 @@
 | AMB-0121 | 30.0 | oga_static／ScatterNoise1.mp3 |  |  |
 | AMB-0122 | 22.1 | oga_steam-boiler-sound-loop／generator_loop.wav |  | P-ENV-070、P-AMB-007 |
 | AMB-0123 | 1.9 | oga_steam-release-sounds／steam hisses - Marker #1.wav | gas/flame hiss texture | P-HIT-023、P-HIT-024、P-HIT-015、P-HIT-033、P-HIT-026、P-HIT-027、P-CHR-006、P-CHR-010、P-CHR-016、P-MOV-009、P-ENV-055、P-ENV-070、P-ENV-071、P-ENV-104、P-ENV-105 |
-| AMB-0124 | 1.9 | oga_steam-release-sounds／steam hisses - Marker #2.wav | gas/flame hiss texture | P-WPN-005、P-HIT-023、P-HIT-024、P-HIT-015、P-HIT-033、P-HIT-034、P-HIT-026、P-HIT-027、P-CHR-006、P-CHR-010、P-CHR-016、P-MOV-009、P-ENV-055、P-ENV-070、P-ENV-104、P-ENV-105 |
+| AMB-0124 | 1.9 | oga_steam-release-sounds／steam hisses - Marker #2.wav | gas/flame hiss texture | P-HIT-023、P-HIT-024、P-HIT-015、P-HIT-033、P-HIT-034、P-HIT-026、P-HIT-027、P-CHR-006、P-CHR-010、P-CHR-016、P-MOV-009、P-ENV-055、P-ENV-070、P-ENV-104、P-ENV-105 |
 | AMB-0125 | 1.9 | oga_steam-release-sounds／steam hisses - Marker #3.wav |  | P-CHR-010、P-CHR-016、P-ENV-055、P-ENV-070、P-ENV-104、P-ENV-105 |
 | AMB-0126 | 1.9 | oga_steam-release-sounds／steam hisses - Marker #4.wav |  | P-HIT-023、P-HIT-024、P-HIT-015、P-HIT-033、P-HIT-034、P-HIT-026、P-HIT-027、P-CHR-006、P-ENV-104 |
 | AMB-0127 | 1.9 | oga_steam-release-sounds／steam hisses - Marker #5.wav |  |  |
@@ -308,7 +308,7 @@
 | ELC-0008 | 1.0 | kenney_digital-audio／Audio/laser6.ogg |  |  |
 | ELC-0009 | 0.9 | kenney_digital-audio／Audio/laser7.ogg |  |  |
 | ELC-0010 | 1.0 | kenney_digital-audio／Audio/laser8.ogg |  |  |
-| ELC-0011 | 1.0 | kenney_digital-audio／Audio/laser9.ogg |  |  |
+| ELC-0011 | 1.0 | kenney_digital-audio／Audio/laser9.ogg |  | P-WPN-006 |
 | ELC-0012 | 0.8 | kenney_digital-audio／Audio/lowDown.ogg |  |  |
 | ELC-0013 | 0.6 | kenney_digital-audio／Audio/lowRandom.ogg |  |  |
 | ELC-0014 | 1.0 | kenney_digital-audio／Audio/lowThreeTone.ogg |  |  |
@@ -377,9 +377,9 @@
 | ELC-0077 | 0.5 | kenney_sci-fi-sounds／Audio/impactMetal_002.ogg |  |  |
 | ELC-0078 | 0.8 | kenney_sci-fi-sounds／Audio/impactMetal_003.ogg |  |  |
 | ELC-0079 | 0.4 | kenney_sci-fi-sounds／Audio/impactMetal_004.ogg |  |  |
-| ELC-0080 | 0.7 | kenney_sci-fi-sounds／Audio/laserLarge_000.ogg | Kenney laser (large) - fairly clean sci-fi |  |
+| ELC-0080 | 0.7 | kenney_sci-fi-sounds／Audio/laserLarge_000.ogg | Kenney laser (large) - fairly clean sci-fi | P-WPN-008 |
 | ELC-0081 | 0.7 | kenney_sci-fi-sounds／Audio/laserLarge_001.ogg | Kenney laser (large) - fairly clean sci-fi |  |
-| ELC-0082 | 0.7 | kenney_sci-fi-sounds／Audio/laserLarge_002.ogg | Kenney laser (large) - fairly clean sci-fi |  |
+| ELC-0082 | 0.7 | kenney_sci-fi-sounds／Audio/laserLarge_002.ogg | Kenney laser (large) - fairly clean sci-fi | P-WPN-007 |
 | ELC-0083 | 0.7 | kenney_sci-fi-sounds／Audio/laserLarge_003.ogg | Kenney laser (large) - fairly clean sci-fi |  |
 | ELC-0084 | 0.7 | kenney_sci-fi-sounds／Audio/laserLarge_004.ogg |  |  |
 | ELC-0085 | 0.2 | kenney_sci-fi-sounds／Audio/laserRetro_000.ogg |  |  |
@@ -1073,13 +1073,13 @@
 | ELC-0807 | 0.1 | synth_devices／pay_phone_key_03.wav | 程式合成：投幣電話按鍵：彈簧鍵按到底，話筒裡一個短雙音。撥號時 0.09 秒一顆，所以不留尾巴。 |  |
 | ELC-0808 | 0.3 | synth_devices／handset_murmur_01.wav | 程式合成：話筒裡的錄音：窄頻的線路聲，裡面有人說了兩三個音，聽不出內容。0.26 秒後就掛電話，不能更長。 | P-ENV-016 |
 | ELC-0809 | 0.3 | synth_devices／handset_murmur_02.wav | 程式合成：話筒裡的錄音：窄頻的線路聲，裡面有人說了兩三個音，聽不出內容。0.26 秒後就掛電話，不能更長。 | P-ENV-016 |
-| ELC-0810 | 0.8 | synth_devices／rail_shot_01.wav | 程式合成：軌道砲：電容放電的爆裂，彈體擦過導軌的金屬撕裂，空氣合起來的一下低頻。 | P-WPN-006 |
-| ELC-0811 | 0.8 | synth_devices／rail_shot_02.wav | 程式合成：軌道砲：電容放電的爆裂，彈體擦過導軌的金屬撕裂，空氣合起來的一下低頻。 | P-WPN-006 |
-| ELC-0812 | 0.8 | synth_devices／rail_shot_03.wav | 程式合成：軌道砲：電容放電的爆裂，彈體擦過導軌的金屬撕裂，空氣合起來的一下低頻。 | P-WPN-006 |
-| ELC-0813 | 0.4 | synth_devices／cutter_shot_01.wav | 程式合成：雷射：光束點著的一下，燒灼聲跟著電流抖，馬上收掉；沒有往下滑的「啾」。 | P-WPN-007 |
-| ELC-0814 | 0.4 | synth_devices／cutter_shot_02.wav | 程式合成：雷射：光束點著的一下，燒灼聲跟著電流抖，馬上收掉；沒有往下滑的「啾」。 | P-WPN-007 |
-| ELC-0815 | 0.4 | synth_devices／cutter_shot_03.wav | 程式合成：雷射：光束點著的一下，燒灼聲跟著電流抖，馬上收掉；沒有往下滑的「啾」。 | P-WPN-007 |
-| ELC-0816 | 0.4 | synth_devices／cutter_shot_04.wav | 程式合成：雷射：光束點著的一下，燒灼聲跟著電流抖，馬上收掉；沒有往下滑的「啾」。 | P-WPN-007 |
+| ELC-0810 | 0.8 | synth_devices／rail_shot_01.wav | 程式合成：軌道砲：電容放電的爆裂，彈體擦過導軌的金屬撕裂，空氣合起來的一下低頻。 |  |
+| ELC-0811 | 0.8 | synth_devices／rail_shot_02.wav | 程式合成：軌道砲：電容放電的爆裂，彈體擦過導軌的金屬撕裂，空氣合起來的一下低頻。 |  |
+| ELC-0812 | 0.8 | synth_devices／rail_shot_03.wav | 程式合成：軌道砲：電容放電的爆裂，彈體擦過導軌的金屬撕裂，空氣合起來的一下低頻。 |  |
+| ELC-0813 | 0.4 | synth_devices／cutter_shot_01.wav | 程式合成：雷射：光束點著的一下，燒灼聲跟著電流抖，馬上收掉；沒有往下滑的「啾」。 |  |
+| ELC-0814 | 0.4 | synth_devices／cutter_shot_02.wav | 程式合成：雷射：光束點著的一下，燒灼聲跟著電流抖，馬上收掉；沒有往下滑的「啾」。 |  |
+| ELC-0815 | 0.4 | synth_devices／cutter_shot_03.wav | 程式合成：雷射：光束點著的一下，燒灼聲跟著電流抖，馬上收掉；沒有往下滑的「啾」。 |  |
+| ELC-0816 | 0.4 | synth_devices／cutter_shot_04.wav | 程式合成：雷射：光束點著的一下，燒灼聲跟著電流抖，馬上收掉；沒有往下滑的「啾」。 |  |
 
 ## EXP 爆炸（116）
 
@@ -1171,7 +1171,7 @@
 | EXP-0109 | 1.6 | oga_sci-fi-sounds／Audio/explosionCrunch_003.ogg |  |  |
 | EXP-0110 | 2.0 | oga_sci-fi-sounds／Audio/explosionCrunch_004.ogg |  |  |
 | EXP-0111 | 2.0 | oga_sci-fi-sounds／Audio/lowFrequency_explosion_000.ogg |  |  |
-| EXP-0112 | 1.0 | oga_sci-fi-sounds／Audio/lowFrequency_explosion_001.ogg |  | P-WPN-004、P-WPN-008、P-WPN-010、P-HIT-020、P-HIT-021 |
+| EXP-0112 | 1.0 | oga_sci-fi-sounds／Audio/lowFrequency_explosion_001.ogg |  | P-HIT-020、P-HIT-021 |
 | EXP-0113 | 0.8 | oga_space-sound-effects／SpaceSFX1/explosion1.ogg |  |  |
 | EXP-0114 | 0.5 | oga_space-sound-effects／SpaceSFX1/explosion2.ogg |  |  |
 | EXP-0115 | 0.5 | oga_space-sound-effects／SpaceSFX1/explosion3.ogg |  |  |
@@ -1223,9 +1223,9 @@
 | GUN-0015 | 0.2 | oga_action-gameshmup-sfx-pack／SFXPack/Bullets/SmallShot2.wav | weak candidate: bullet-ish pings; no true ricochet pack found |  |
 | GUN-0016 | 0.2 | oga_action-gameshmup-sfx-pack／SFXPack/Bullets/SmallShot3.wav |  |  |
 | GUN-0017 | 0.4 | oga_action-gameshmup-sfx-pack／SFXPack/Bullets/SmallShot4.wav |  |  |
-| GUN-0018 | 1.6 | oga_action-gameshmup-sfx-pack／SFXPack/Bullets/SmallShot5.wav |  |  |
+| GUN-0018 | 1.6 | oga_action-gameshmup-sfx-pack／SFXPack/Bullets/SmallShot5.wav |  | P-WPN-004 |
 | GUN-0019 | 3.6 | oga_cannon-fire／cannon_fire_0.ogg | cannon fire [peak-clip heuristic flag] |  |
-| GUN-0020 | 0.7 | oga_gunshot-sound-effect／gunshot.mp3 | short generic pistol shot, mp3 |  |
+| GUN-0020 | 0.7 | oga_gunshot-sound-effect／gunshot.mp3 | short generic pistol shot, mp3 | P-WPN-012 |
 | GUN-0021 | 6.8 | oga_gunshot-sounds／sounds/cz.wav |  |  |
 | GUN-0022 | 14.7 | oga_gunshot-sounds／sounds/mosin.wav | Mosin shot, 14.7s |  |
 | GUN-0023 | 0.7 | oga_gunshot-sounds／sounds/shotty.wav | short 0.7s shotgun blast, ready to use |  |
@@ -1235,28 +1235,28 @@
 | GUN-0027 | 4.0 | oga_gunshots／Black Powder.wav | black-powder boom, usable as cannon/heavy thump |  |
 | GUN-0028 | 5.7 | oga_gunshots／Unkown.wav |  |  |
 | GUN-0029 | 1.7 | oga_hollywood-style-pistol-silencer-sound-effect／silencer.wav | suppressed pistol shot |  |
-| GUN-0030 | 9.9 | oga_the-free-firearm-sound-library／Prepared SFX Library/1911/A_34P.wav | 1911, handgun, pistol, semi automatic, .45, gunshot, mid distance, front of shooter, forward, back, stereo | P-WPN-001 |
+| GUN-0030 | 9.9 | oga_the-free-firearm-sound-library／Prepared SFX Library/1911/A_34P.wav | 1911, handgun, pistol, semi automatic, .45, gunshot, mid distance, front of shooter, forward, back, stereo |  |
 | GUN-0031 | 9.5 | oga_the-free-firearm-sound-library／Prepared SFX Library/1911/A_42P.wav | Real .45 pistol near; 96kHz/24bit stereo, long tail - trim |  |
-| GUN-0032 | 9.8 | oga_the-free-firearm-sound-library／Prepared SFX Library/1917/B_16P.wav | Springfield 1917, rifle, bolt action, .30-06, gunshot, mid distance, front of shooter, forward, back, stereo | P-WPN-010 |
+| GUN-0032 | 9.8 | oga_the-free-firearm-sound-library／Prepared SFX Library/1917/B_16P.wav | Springfield 1917, rifle, bolt action, .30-06, gunshot, mid distance, front of shooter, forward, back, stereo |  |
 | GUN-0033 | 11.5 | oga_the-free-firearm-sound-library／Prepared SFX Library/1917/B_24P.wav | Real bolt-action/heavy rifle: Springfield 1917 .30-06 near |  |
 | GUN-0034 | 9.9 | oga_the-free-firearm-sound-library／Prepared SFX Library/AK-47/C_27P.wav | Real AK-47 long burst near |  |
-| GUN-0035 | 12.5 | oga_the-free-firearm-sound-library／Prepared SFX Library/AK-47/C_28P.wav | Real AK-47 single/semiauto near | P-WPN-009 |
+| GUN-0035 | 12.5 | oga_the-free-firearm-sound-library／Prepared SFX Library/AK-47/C_28P.wav | Real AK-47 single/semiauto near |  |
 | GUN-0036 | 8.7 | oga_the-free-firearm-sound-library／Prepared SFX Library/AK-47/C_29P.wav | Real AK-47 short burst near |  |
-| GUN-0037 | 8.8 | oga_the-free-firearm-sound-library／Prepared SFX Library/AK-47/C_31P.wav | AK-47, rifle, fully automatic, semi automatic, machine gun, assault rifle, 7.62x39, gunshot, mid distance, front of shooter, forward, back, stereo, last round | P-WPN-009 |
+| GUN-0037 | 8.8 | oga_the-free-firearm-sound-library／Prepared SFX Library/AK-47/C_31P.wav | AK-47, rifle, fully automatic, semi automatic, machine gun, assault rifle, 7.62x39, gunshot, mid distance, front of shooter, forward, back, stereo, last round |  |
 | GUN-0038 | 29.4 | oga_the-free-firearm-sound-library／Prepared SFX Library/AK-47/C_34P.wav | AK-47, rifle, fully automatic, semi automatic, machine gun, assault rifle, 7.62x39, gunshots, short burst, mid distance, front of shooter, forward, back, stereo |  |
 | GUN-0039 | 12.3 | oga_the-free-firearm-sound-library／Prepared SFX Library/AK-47/C_36P.wav | AK-47, rifle, fully automatic, semi automatic, machine gun, assault rifle, 7.62x39, gunshots, long burst, mid distance, front of shooter, forward, back, stereo |  |
-| GUN-0040 | 6.5 | oga_the-free-firearm-sound-library／Prepared SFX Library/AR-15/D_24P.wav | AR-15 mid distance (reads as distant enemy) | P-WPN-002 |
-| GUN-0041 | 10.2 | oga_the-free-firearm-sound-library／Prepared SFX Library/AR-15/D_32P.wav | Real AR-15/M4 5.56 single near | P-WPN-002 |
+| GUN-0040 | 6.5 | oga_the-free-firearm-sound-library／Prepared SFX Library/AR-15/D_24P.wav | AR-15 mid distance (reads as distant enemy) |  |
+| GUN-0041 | 10.2 | oga_the-free-firearm-sound-library／Prepared SFX Library/AR-15/D_32P.wav | Real AR-15/M4 5.56 single near |  |
 | GUN-0042 | 8.4 | oga_the-free-firearm-sound-library／Prepared SFX Library/Arisaka/E_18P.wav | Arisaka, rifle, bolt action, .30-06, gunshot, mid distance, front of shooter, forward, back, stereo |  |
 | GUN-0043 | 6.7 | oga_the-free-firearm-sound-library／Prepared SFX Library/Arisaka/E_25P.wav | Real bolt-action/heavy rifle: Arisaka bolt-action near |  |
 | GUN-0044 | 8.4 | oga_the-free-firearm-sound-library／Prepared SFX Library/Bersa/F_41P.wav | .380 pistol mid distance |  |
 | GUN-0045 | 7.6 | oga_the-free-firearm-sound-library／Prepared SFX Library/Bersa/F_47P.wav | Real .380 pistol near; 96kHz/24bit stereo, long tail - trim |  |
-| GUN-0046 | 7.6 | oga_the-free-firearm-sound-library／Prepared SFX Library/CD/H_16P.wav | Charles Daly, CD, FTAW, shotgun, pump action, 12 gauge, gunshot, mid distance, front of shooter, forward, back, stereo | P-WPN-004 |
+| GUN-0046 | 7.6 | oga_the-free-firearm-sound-library／Prepared SFX Library/CD/H_16P.wav | Charles Daly, CD, FTAW, shotgun, pump action, 12 gauge, gunshot, mid distance, front of shooter, forward, back, stereo |  |
 | GUN-0047 | 6.0 | oga_the-free-firearm-sound-library／Prepared SFX Library/CD/H_21P.wav | Real Charles Daly 12ga near |  |
-| GUN-0048 | 8.9 | oga_the-free-firearm-sound-library／Prepared SFX Library/Carl Gustav M45/G_20P.wav | 9mm SMG mid distance | P-WPN-003 |
+| GUN-0048 | 8.9 | oga_the-free-firearm-sound-library／Prepared SFX Library/Carl Gustav M45/G_20P.wav | 9mm SMG mid distance |  |
 | GUN-0049 | 8.9 | oga_the-free-firearm-sound-library／Prepared SFX Library/Carl Gustav M45/G_22P.wav | Carl Gustav M45, Swedish K, rifle, fully automatic, machine gun, sub machine gun, 9mm, gunshots, short burst, mid distance, front of shooter, forward, back, ste |  |
 | GUN-0050 | 4.7 | oga_the-free-firearm-sound-library／Prepared SFX Library/Carl Gustav M45/G_24P.wav | Carl Gustav M45, Swedish K, rifle, fully automatic, machine gun, sub machine gun, 9mm, gunshots, long burst, mid distance, front of shooter, forward, back, ster |  |
-| GUN-0051 | 9.2 | oga_the-free-firearm-sound-library／Prepared SFX Library/Carl Gustav M45/G_31P.wav | Real Carl Gustav 9mm SMG single near | P-WPN-003 |
+| GUN-0051 | 9.2 | oga_the-free-firearm-sound-library／Prepared SFX Library/Carl Gustav M45/G_31P.wav | Real Carl Gustav 9mm SMG single near |  |
 | GUN-0052 | 11.8 | oga_the-free-firearm-sound-library／Prepared SFX Library/Carl Gustav M45/G_33P.wav | Real Carl Gustav short burst near |  |
 | GUN-0053 | 9.1 | oga_the-free-firearm-sound-library／Prepared SFX Library/Carl Gustav M45/G_35P.wav | Real Carl Gustav long burst near |  |
 | GUN-0054 | 11.2 | oga_the-free-firearm-sound-library／Prepared SFX Library/Marlin 336/I_17P.wav | Marlin 336, rifle, carbine, lever action, .30-30, gunshot, mid distance, front of shooter, forward, back, stereo |  |
@@ -1265,12 +1265,12 @@
 | GUN-0057 | 10.7 | oga_the-free-firearm-sound-library／Prepared SFX Library/Model 12/K_22P.wav | Real Winchester Model 12 12ga near |  |
 | GUN-0058 | 7.9 | oga_the-free-firearm-sound-library／Prepared SFX Library/Model 1894/L_17P.wav | Winchester, Model 1894, rifle, lever action, .32 Winchester Special, gunshot, mid distance, front of shooter, forward, back, stereo |  |
 | GUN-0059 | 7.0 | oga_the-free-firearm-sound-library／Prepared SFX Library/Model 1894/L_23P.wav | Winchester, Model 1894, rifle, lever action, .32 Winchester Special, gunshot, near distance, front of shooter, left, right, stereo |  |
-| GUN-0060 | 17.1 | oga_the-free-firearm-sound-library／Prepared SFX Library/Mosin Nagant/M_21P.wav | Real bolt-action/heavy rifle: Mosin Nagant 7.62x54 near | P-WPN-011 |
-| GUN-0061 | 15.4 | oga_the-free-firearm-sound-library／Prepared SFX Library/Mosin Nagant/M_26P.wav | Mosin Nagant, rifle, bolt action, 7.62x54, gunshot, mid distance, front of shooter, forward, back, stereo | P-WPN-011 |
+| GUN-0060 | 17.1 | oga_the-free-firearm-sound-library／Prepared SFX Library/Mosin Nagant/M_21P.wav | Real bolt-action/heavy rifle: Mosin Nagant 7.62x54 near |  |
+| GUN-0061 | 15.4 | oga_the-free-firearm-sound-library／Prepared SFX Library/Mosin Nagant/M_26P.wav | Mosin Nagant, rifle, bolt action, 7.62x54, gunshot, mid distance, front of shooter, forward, back, stereo |  |
 | GUN-0062 | 11.5 | oga_the-free-firearm-sound-library／Prepared SFX Library/Mossberg/N_26P.wav | Mossberg, Model 190, shotgun, bolt action, 12 gauge, gunshot, mid distance, front of shooter, forward, back, stereo |  |
-| GUN-0063 | 8.6 | oga_the-free-firearm-sound-library／Prepared SFX Library/Mossberg/N_30P.wav | Real Mossberg 12ga near | P-WPN-004 |
+| GUN-0063 | 8.6 | oga_the-free-firearm-sound-library／Prepared SFX Library/Mossberg/N_30P.wav | Real Mossberg 12ga near |  |
 | GUN-0064 | 6.6 | oga_the-free-firearm-sound-library／Prepared SFX Library/Nova/O_17P.wav | Real Benelli Nova mid distance |  |
-| GUN-0065 | 6.8 | oga_the-free-firearm-sound-library／Prepared SFX Library/Nova/O_21P.wav | Real Benelli Nova 12ga near | P-WPN-004 |
+| GUN-0065 | 6.8 | oga_the-free-firearm-sound-library／Prepared SFX Library/Nova/O_21P.wav | Real Benelli Nova 12ga near |  |
 | GUN-0066 | 16.4 | oga_the-free-firearm-sound-library／Prepared SFX Library/PPSh/P_16P.wav | PPSh, rifle, fully automatic, machine gun, sub machine gun, 7.62x25 Tokarev, gunshot, mid distance, front of shooter, forward, back, stereo |  |
 | GUN-0067 | 29.9 | oga_the-free-firearm-sound-library／Prepared SFX Library/PPSh/P_18P.wav | PPSh, rifle, fully automatic, machine gun, sub machine gun, 7.62x25 Tokarev, gunshots, short burst, mid distance, front of shooter, forward, back, stereo |  |
 | GUN-0068 | 5.4 | oga_the-free-firearm-sound-library／Prepared SFX Library/PPSh/P_22P.wav | PPSh, rifle, fully automatic, machine gun, sub machine gun, 7.62x25 Tokarev, gunshots, long burst, mid distance, front of shooter, forward, back, stereo |  |
@@ -1284,13 +1284,13 @@
 | GUN-0076 | 21.7 | oga_the-free-firearm-sound-library／Prepared SFX Library/SKS/U_14P.wav | SKS 7.62x39 semi-auto near |  |
 | GUN-0077 | 17.7 | oga_the-free-firearm-sound-library／Prepared SFX Library/SKS/U_19P.wav | Norinco SKS, rifle, carbine, semi automatic, 7.62x39, gunshot, mid distance, front of shooter, forward, back, stereo |  |
 | GUN-0078 | 7.6 | oga_the-free-firearm-sound-library／Prepared SFX Library/Savage 10 .300 Blackout/T_17P.wav | Savage Model 10, rifle, bolt action, .300 AAC Blackout, 7.62x35, gunshot, mid distance, front of shooter, forward, back, stereo |  |
-| GUN-0079 | 7.2 | oga_the-free-firearm-sound-library／Prepared SFX Library/Savage 10 .300 Blackout/T_27P.wav | Real bolt-action/heavy rifle: Savage 10 .300 BLK near | P-WPN-012 |
+| GUN-0079 | 7.2 | oga_the-free-firearm-sound-library／Prepared SFX Library/Savage 10 .300 Blackout/T_27P.wav | Real bolt-action/heavy rifle: Savage 10 .300 BLK near |  |
 | GUN-0080 | 9.5 | oga_the-free-firearm-sound-library／Prepared SFX Library/Smith & Wesson 642/V_22P.wav | Smith & Wesson 642, handgun, pistol, revolver, double action, .38 Special, gunshot, mid distance, front of shooter, forward, back, stereo |  |
 | GUN-0081 | 10.5 | oga_the-free-firearm-sound-library／Prepared SFX Library/Smith & Wesson 642/V_27P.wav | Real .38 revolver near; 96kHz/24bit stereo, long tail - trim |  |
-| GUN-0082 | 9.3 | oga_the-free-firearm-sound-library／Prepared SFX Library/Tikka/W_24P.wav | Tikka Model T3, rifle, bolt action, .30-06, gunshot, mid distance, front of shooter, forward, back, stereo | P-WPN-010、P-WPN-012 |
-| GUN-0083 | 9.7 | oga_the-free-firearm-sound-library／Prepared SFX Library/Tikka/W_29P.wav | Real bolt-action/heavy rifle: Tikka T3 .30-06 near | P-WPN-010 |
+| GUN-0082 | 9.3 | oga_the-free-firearm-sound-library／Prepared SFX Library/Tikka/W_24P.wav | Tikka Model T3, rifle, bolt action, .30-06, gunshot, mid distance, front of shooter, forward, back, stereo |  |
+| GUN-0083 | 9.7 | oga_the-free-firearm-sound-library／Prepared SFX Library/Tikka/W_29P.wav | Real bolt-action/heavy rifle: Tikka T3 .30-06 near |  |
 | GUN-0084 | 9.5 | oga_the-free-firearm-sound-library／Prepared SFX Library/Walther PPQ/X_31P.wav | 9mm pistol mid distance |  |
-| GUN-0085 | 15.7 | oga_the-free-firearm-sound-library／Prepared SFX Library/Walther PPQ/X_39P.wav | Real 9mm pistol near; 96kHz/24bit stereo, long tail - trim | P-WPN-001 |
+| GUN-0085 | 15.7 | oga_the-free-firearm-sound-library／Prepared SFX Library/Walther PPQ/X_39P.wav | Real 9mm pistol near; 96kHz/24bit stereo, long tail - trim |  |
 | GUN-0091 | 6.2 | ia_red-library-guns-misc／R09-71-Rapid Gun Shots.mp3 |  |  |
 | GUN-0092 | 6.3 | ia_red-library-guns-misc／R11-48-Shotgun Blast.mp3 |  |  |
 | GUN-0093 | 21.2 | ia_red-library-guns-misc／R11-51-Loud Gun Blasts with Ricochet.mp3 |  |  |
@@ -1395,7 +1395,7 @@
 | GUN-0260 | 3.3 | fs_cc0-gunshots-heavy／140727_367313-hq.mp3 | tinymortar.wav（j1987，3.3 秒） |  |
 | GUN-0261 | 2.8 | fs_cc0-gunshots-heavy／162455_311243-hq.mp3 | Cannonball.mp3（Kastenfrosch，2.8 秒） |  |
 | GUN-0262 | 0.4 | fs_cc0-gunshots-heavy／163458_2263027-hq.mp3 | Grenade Launcher（LeMudCrab，0.4 秒） | P-WPN-005 |
-| GUN-0263 | 12.0 | fs_cc0-gunshots-heavy／184382_71257-hq.mp3 | Mortar Shots.flac（qubodup，12.0 秒） | P-WPN-005 |
+| GUN-0263 | 12.0 | fs_cc0-gunshots-heavy／184382_71257-hq.mp3 | Mortar Shots.flac（qubodup，12.0 秒） |  |
 | GUN-0264 | 1.4 | fs_cc0-gunshots-heavy／184651_2906575-hq.mp3 | Cannon5.wav（Isaac200000，1.4 秒） |  |
 | GUN-0265 | 4.0 | fs_cc0-gunshots-heavy／187542_71257-hq.mp3 | M-327 Mortar Shots.flac（qubodup，4.0 秒） |  |
 | GUN-0266 | 12.3 | fs_cc0-gunshots-heavy／187767_71257-hq.mp3 | Cannon Shot（qubodup，12.3 秒） |  |
@@ -1405,11 +1405,11 @@
 | GUN-0270 | 1.7 | fs_cc0-gunshots-heavy／241840_4404989-hq.mp3 | Incoming mortar 1（Zagge28，1.7 秒） |  |
 | GUN-0271 | 11.3 | fs_cc0-gunshots-heavy／249298_181941-hq.mp3 | rpg launcher  three shots.wav（klangfabrik，11.3 秒） |  |
 | GUN-0272 | 1.1 | fs_cc0-gunshots-heavy／418881_6616210-hq.mp3 | Tank Turret Rotate（KieranKeegan，1.1 秒） |  |
-| GUN-0273 | 0.5 | fs_cc0-gunshots-heavy／441373_6142149-hq.mp3 | Heavy Artillery Shot（LilMati，0.5 秒） | P-WPN-008 |
+| GUN-0273 | 0.5 | fs_cc0-gunshots-heavy／441373_6142149-hq.mp3 | Heavy Artillery Shot（LilMati，0.5 秒） |  |
 | GUN-0274 | 5.4 | fs_cc0-gunshots-heavy／448002_7811934-hq.mp3 | cannon.mp3（Kneeling，5.4 秒） |  |
 | GUN-0275 | 1.0 | fs_cc0-gunshots-heavy／515801_6142149-hq.mp3 | Retro, Pirate Cannon Shot（LilMati，1.0 秒） |  |
 | GUN-0276 | 1.4 | fs_cc0-gunshots-heavy／521377_10847299-hq.mp3 | Rocket Launch（Jarusca，1.4 秒） |  |
-| GUN-0277 | 4.7 | fs_cc0-gunshots-heavy／529239_8708205-hq.mp3 | Mortar（Mozfoo，4.7 秒） | P-WPN-005 |
+| GUN-0277 | 4.7 | fs_cc0-gunshots-heavy／529239_8708205-hq.mp3 | Mortar（Mozfoo，4.7 秒） |  |
 | GUN-0278 | 5.9 | fs_cc0-gunshots-pistol／148833_2676248-hq.mp3 | .38 targetside with ricochet.mp3（cedarstudios，5.9 秒） |  |
 | GUN-0279 | 5.5 | fs_cc0-gunshots-pistol／148839_2676248-hq.mp3 | 9mm gunside.mp3（cedarstudios，5.5 秒） |  |
 | GUN-0280 | 1.8 | fs_cc0-gunshots-pistol／151071_2732486-hq.mp3 | Desert Eagle .50AE shot（vabadus，1.8 秒） |  |
@@ -1515,15 +1515,15 @@
 | GUN-0380 | 0.2 | fs_cc0-gunshots-silenced／693855_15072041-hq.mp3 | FN FNX .45 Tactical (SilencerCo Osprey).mp3（areniporgen，0.2 秒） |  |
 | GUN-0381 | 0.4 | fs_cc0-gunshots-silenced／740120_71257-hq.mp3 | Silenced SMG Three-Shot Burst（qubodup，0.4 秒） |  |
 | GUN-0382 | 0.5 | fs_cc0-gunshots-silenced／819269_17707799-hq.mp3 | Gunshot with silencer（hotpin7，0.5 秒） |  |
-| GUN-0383 | 0.6 | clips_sfx／GUN-0383.wav | 擷取自 GUN-0073 的 0.42–0.98 秒（Ruger Mark III, handgun, pistol, semi automatic, .22, gunshot, near distance, fr） |  |
-| GUN-0384 | 0.2 | clips_sfx／GUN-0384.wav | 擷取自 GUN-0036 的 1.31–1.51 秒（AK-47, rifle, fully automatic, semi automatic, machine gun, assault rifle, 7.62x） |  |
+| GUN-0383 | 0.6 | clips_sfx／GUN-0383.wav | 擷取自 GUN-0073 的 0.42–0.98 秒（Ruger Mark III, handgun, pistol, semi automatic, .22, gunshot, near distance, fr） | P-WPN-001 |
+| GUN-0384 | 0.2 | clips_sfx／GUN-0384.wav | 擷取自 GUN-0036 的 1.31–1.51 秒（AK-47, rifle, fully automatic, semi automatic, machine gun, assault rifle, 7.62x） | P-WPN-002 |
 | GUN-0385 | 0.1 | clips_sfx／GUN-0385.wav | 擷取自 GUN-0071 的 0.77–0.83 秒（PPSh, rifle, fully automatic, machine gun, sub machine gun, 7.62x25 Tokarev, gun） |  |
-| GUN-0386 | 0.1 | clips_sfx／GUN-0386.wav | 擷取自 GUN-0071 的 0.83–0.90 秒（PPSh, rifle, fully automatic, machine gun, sub machine gun, 7.62x25 Tokarev, gun） |  |
-| GUN-0387 | 0.0 | clips_sfx／GUN-0387.wav | 擷取自 GUN-0071 的 0.89–0.93 秒（PPSh, rifle, fully automatic, machine gun, sub machine gun, 7.62x25 Tokarev, gun） |  |
-| GUN-0388 | 0.1 | clips_sfx／GUN-0388.wav | 擷取自 GUN-0071 的 0.94–0.99 秒（PPSh, rifle, fully automatic, machine gun, sub machine gun, 7.62x25 Tokarev, gun） |  |
-| GUN-0389 | 1.1 | clips_sfx／GUN-0389.wav | 擷取自 GUN-0040 的 0.54–1.62 秒（AR-15, M4, rifle, carbine, semi automatic, assault rifle, .223, 5.56x45, gunshot） |  |
-| GUN-0390 | 1.1 | clips_sfx／GUN-0390.wav | 擷取自 GUN-0046 的 0.58–1.65 秒（Charles Daly, CD, FTAW, shotgun, pump action, 12 gauge, gunshot, mid distance, f） |  |
-| GUN-0391 | 1.5 | clips_sfx／GUN-0391.wav | 擷取自 GUN-0061 的 1.13–2.67 秒（Mosin Nagant, rifle, bolt action, 7.62x54, gunshot, mid distance, front of shoot） |  |
+| GUN-0386 | 0.1 | clips_sfx／GUN-0386.wav | 擷取自 GUN-0071 的 0.83–0.90 秒（PPSh, rifle, fully automatic, machine gun, sub machine gun, 7.62x25 Tokarev, gun） | P-WPN-003 |
+| GUN-0387 | 0.0 | clips_sfx／GUN-0387.wav | 擷取自 GUN-0071 的 0.89–0.93 秒（PPSh, rifle, fully automatic, machine gun, sub machine gun, 7.62x25 Tokarev, gun） | P-WPN-003 |
+| GUN-0388 | 0.1 | clips_sfx／GUN-0388.wav | 擷取自 GUN-0071 的 0.94–0.99 秒（PPSh, rifle, fully automatic, machine gun, sub machine gun, 7.62x25 Tokarev, gun） | P-WPN-003 |
+| GUN-0389 | 1.1 | clips_sfx／GUN-0389.wav | 擷取自 GUN-0040 的 0.54–1.62 秒（AR-15, M4, rifle, carbine, semi automatic, assault rifle, .223, 5.56x45, gunshot） | P-WPN-009 |
+| GUN-0390 | 1.1 | clips_sfx／GUN-0390.wav | 擷取自 GUN-0046 的 0.58–1.65 秒（Charles Daly, CD, FTAW, shotgun, pump action, 12 gauge, gunshot, mid distance, f） | P-WPN-010 |
+| GUN-0391 | 1.5 | clips_sfx／GUN-0391.wav | 擷取自 GUN-0061 的 1.13–2.67 秒（Mosin Nagant, rifle, bolt action, 7.62x54, gunshot, mid distance, front of shoot） | P-WPN-011 |
 
 ## IMP 撞擊與命中（925）
 
@@ -1968,7 +1968,7 @@
 | IMP-0437 | 0.6 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_metal_hit_02.ogg | metal hits | P-CHR-010、P-ENV-124 |
 | IMP-0438 | 0.5 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_metal_hit_03.ogg | metal hits | P-ENV-124 |
 | IMP-0439 | 0.4 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_metal_hit_04.ogg |  | P-WPN-060、P-WPN-061、P-HIT-011、P-HIT-015、P-HIT-025、P-HIT-017、P-CHR-006、P-CHR-010、P-ENV-049、P-ENV-053、P-ENV-065、P-ENV-124、P-ENV-076、P-ENV-105、P-ENV-108、P-ENV-119 |
-| IMP-0440 | 0.3 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_metal_hit_05.ogg |  | P-WPN-008、P-WPN-012、P-WPN-026、P-ENV-124 |
+| IMP-0440 | 0.3 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_metal_hit_05.ogg |  | P-WPN-026、P-ENV-124 |
 | IMP-0441 | 0.4 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_metal_hit_06.ogg |  | P-WPN-060、P-WPN-061、P-HIT-011、P-HIT-025、P-HIT-017、P-HIT-028、P-CHR-006、P-CHR-010、P-ENV-031、P-ENV-049、P-ENV-053、P-ENV-065、P-ENV-067、P-ENV-108、P-ENV-119 |
 | IMP-0442 | 0.5 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_misc_01.ogg |  |  |
 | IMP-0443 | 0.9 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_misc_02.ogg |  |  |
@@ -2015,15 +2015,15 @@
 | IMP-0484 | 0.9 | oga_deep-bone-crackbreak-sfx／Deep Break 1.wav |  |  |
 | IMP-0485 | 0.7 | oga_deep-bone-crackbreak-sfx／Deep Break 10.wav |  |  |
 | IMP-0486 | 0.8 | oga_deep-bone-crackbreak-sfx／Deep Break 2.wav |  |  |
-| IMP-0487 | 0.8 | oga_deep-bone-crackbreak-sfx／Deep Break 3.wav |  | P-WPN-040、P-WPN-055、P-WPN-056、P-WPN-060、P-WPN-061、P-WPN-041、P-HIT-006、P-CHR-023 |
+| IMP-0487 | 0.8 | oga_deep-bone-crackbreak-sfx／Deep Break 3.wav |  | P-WPN-040、P-WPN-060、P-WPN-061、P-WPN-041、P-HIT-006、P-CHR-023 |
 | IMP-0488 | 0.9 | oga_deep-bone-crackbreak-sfx／Deep Break 4.wav |  |  |
 | IMP-0489 | 0.8 | oga_deep-bone-crackbreak-sfx／Deep Break 5.wav |  |  |
 | IMP-0490 | 0.8 | oga_deep-bone-crackbreak-sfx／Deep Break 6.wav |  |  |
 | IMP-0491 | 0.9 | oga_deep-bone-crackbreak-sfx／Deep Break 7.wav |  |  |
-| IMP-0492 | 0.8 | oga_deep-bone-crackbreak-sfx／Deep Break 8.wav |  | P-WPN-040、P-WPN-055、P-WPN-056、P-WPN-061、P-WPN-041、P-HIT-006、P-CHR-023 |
+| IMP-0492 | 0.8 | oga_deep-bone-crackbreak-sfx／Deep Break 8.wav |  | P-WPN-040、P-WPN-061、P-WPN-041、P-HIT-006、P-CHR-023 |
 | IMP-0493 | 0.6 | oga_deep-bone-crackbreak-sfx／Deep Break 9.wav |  |  |
 | IMP-0494 | 1.0 | oga_fleshy-bone-breaksnap-sfx／Wet Break 1.wav |  |  |
-| IMP-0495 | 0.7 | oga_fleshy-bone-breaksnap-sfx／Wet Break 10.wav |  | P-WPN-050、P-WPN-051、P-WPN-055、P-WPN-056、P-WPN-060、P-WPN-041、P-HIT-006、P-CHR-023 |
+| IMP-0495 | 0.7 | oga_fleshy-bone-breaksnap-sfx／Wet Break 10.wav |  | P-WPN-050、P-WPN-051、P-WPN-060、P-WPN-041、P-HIT-006、P-CHR-023 |
 | IMP-0496 | 0.8 | oga_fleshy-bone-breaksnap-sfx／Wet Break 2.wav |  | P-WPN-050、P-WPN-051 |
 | IMP-0497 | 0.8 | oga_fleshy-bone-breaksnap-sfx／Wet Break 3.wav |  |  |
 | IMP-0498 | 0.9 | oga_fleshy-bone-breaksnap-sfx／Wet Break 4.wav |  |  |
@@ -2031,7 +2031,7 @@
 | IMP-0500 | 0.8 | oga_fleshy-bone-breaksnap-sfx／Wet Break 6.wav |  |  |
 | IMP-0501 | 0.9 | oga_fleshy-bone-breaksnap-sfx／Wet Break 7.wav |  |  |
 | IMP-0502 | 0.9 | oga_fleshy-bone-breaksnap-sfx／Wet Break 8.wav |  |  |
-| IMP-0503 | 0.6 | oga_fleshy-bone-breaksnap-sfx／Wet Break 9.wav |  | P-WPN-040、P-WPN-045、P-WPN-046、P-WPN-055、P-WPN-056、P-WPN-060、P-WPN-061、P-WPN-041、P-HIT-006、P-CHR-023 |
+| IMP-0503 | 0.6 | oga_fleshy-bone-breaksnap-sfx／Wet Break 9.wav |  | P-WPN-040、P-WPN-045、P-WPN-046、P-WPN-060、P-WPN-061、P-WPN-041、P-HIT-006、P-CHR-023 |
 | IMP-0504 | 1.3 | oga_glass-break／glass_breaking.wav |  |  |
 | IMP-0505 | 2.0 | oga_hit-sounds／Hits/Hard Hits.wav |  |  |
 | IMP-0506 | 4.4 | oga_hit-sounds／Hits/Hard Metal Hits.wav |  |  |
@@ -2117,7 +2117,7 @@
 | IMP-0619 | 0.6 | oga_bub-block-sound-effects／break1.wav |  |  |
 | IMP-0620 | 0.5 | oga_bub-block-sound-effects／break2.wav |  |  |
 | IMP-0621 | 0.4 | oga_bub-block-sound-effects／break3.wav |  |  |
-| IMP-0622 | 0.1 | oga_bub-block-sound-effects／punch1.wav |  | P-WPN-001、P-WPN-002、P-WPN-003、P-WPN-009、P-WPN-011、P-MOV-009 |
+| IMP-0622 | 0.1 | oga_bub-block-sound-effects／punch1.wav |  | P-MOV-009 |
 | IMP-0623 | 0.1 | oga_bub-block-sound-effects／punch2.wav |  | P-MOV-009 |
 | IMP-0624 | 0.4 | oga_buzz-grid-sounds／crash.wav |  |  |
 | IMP-0625 | 0.3 | oga_buzz-grid-sounds／ding2.wav |  |  |
@@ -2320,7 +2320,7 @@
 | IMP-0822 | 2.3 | fs_cc0-glass-break／613879_5713695-hq.mp3 | window breaking（RangoAnimations，2.3 秒） |  |
 | IMP-0823 | 3.9 | fs_cc0-glass-break／648134_13481362-hq.mp3 | Window break.wav（5plus5equalspatata，3.9 秒） |  |
 | IMP-0824 | 0.7 | fs_cc0-headshot／145363_2611120-hq.mp3 | KleAudio_CrackingBone2_msST.wav（kleanthism，0.7 秒） |  |
-| IMP-0825 | 0.7 | fs_cc0-headshot／147993_2610233-hq.mp3 | Bone Cracking.wav（bewareofkites20，0.7 秒） | P-WPN-040、P-WPN-055、P-WPN-060、P-WPN-061、P-WPN-041、P-HIT-006 |
+| IMP-0825 | 0.7 | fs_cc0-headshot／147993_2610233-hq.mp3 | Bone Cracking.wav（bewareofkites20，0.7 秒） | P-WPN-040、P-WPN-060、P-WPN-061、P-WPN-041、P-HIT-006 |
 | IMP-0826 | 0.2 | fs_cc0-headshot／257927_4206108-hq.mp3 | Bones Crack 2.wav（Kane53126，0.2 秒） |  |
 | IMP-0827 | 0.4 | fs_cc0-headshot／322640_5534635-hq.mp3 | Hitmarker Sound Effect.mp3（aruscio28，0.4 秒） |  |
 | IMP-0828 | 1.8 | fs_cc0-headshot／355052_2474574-hq.mp3 | Bone Crunch.wav（GreatNate98，1.8 秒） |  |
@@ -2338,7 +2338,7 @@
 | IMP-0840 | 0.4 | fs_cc0-headshot／660769_5334162-hq.mp3 | Headshot sound（MadPanCake，0.4 秒） |  |
 | IMP-0841 | 0.5 | fs_cc0-headshot／691824_1540717-hq.mp3 | DFAM perc - Marker #12.wav（nfrae，0.5 秒） |  |
 | IMP-0842 | 1.4 | fs_cc0-headshot／699699_11537497-hq.mp3 | Skull Shot（magnuswaker，1.5 秒） |  |
-| IMP-0843 | 0.5 | fs_cc0-headshot／774962_5287430-hq.mp3 | Cracking bone while sleeping（Sadiquecat，0.5 秒） | P-WPN-040、P-WPN-056、P-WPN-060、P-WPN-061、P-HIT-006、P-CHR-023 |
+| IMP-0843 | 0.5 | fs_cc0-headshot／774962_5287430-hq.mp3 | Cracking bone while sleeping（Sadiquecat，0.5 秒） | P-WPN-040、P-WPN-060、P-WPN-061、P-HIT-006、P-CHR-023 |
 | IMP-0844 | 0.1 | fs_cc0-headshot／792928_71257-hq.mp3 | Mouth Pop Short（qubodup，0.1 秒） |  |
 | IMP-0845 | 0.7 | fs_cc0-headshot／819900_14043346-hq.mp3 | Bone Snapping（DarkDelight，0.7 秒） |  |
 | IMP-0846 | 1.1 | fs_cc0-headshot／850645_5287430-hq.mp3 | IR Caravan Ballon POP 1.5m away（Sadiquecat，1.1 秒） |  |
@@ -2992,7 +2992,7 @@
 | MEC-0322 | 0.1 | oga_87-clickety-clips／click26.wav |  | P-WPN-031 |
 | MEC-0323 | 0.1 | oga_87-clickety-clips／click27.wav |  | P-WPN-031 |
 | MEC-0324 | 0.1 | oga_87-clickety-clips／click28.wav |  |  |
-| MEC-0325 | 0.2 | oga_87-clickety-clips／click29.wav |  | P-WPN-013、P-WPN-014、P-WPN-015、P-WPN-019、P-WPN-020、P-WPN-022、P-WPN-023 |
+| MEC-0325 | 0.2 | oga_87-clickety-clips／click29.wav |  | P-WPN-019、P-WPN-020、P-WPN-022、P-WPN-023 |
 | MEC-0326 | 0.2 | oga_87-clickety-clips／click3.wav |  |  |
 | MEC-0327 | 0.3 | oga_87-clickety-clips／click30.wav |  | P-ENV-012、P-ENV-035、P-ENV-074 |
 | MEC-0328 | 0.3 | oga_87-clickety-clips／click31.wav |  | P-ENV-035 |
@@ -3374,9 +3374,9 @@
 | MEC-0704 | 0.5 | synth_devices／servo_charge_01.wav | 程式合成：出招預兆：關節馬達繃緊，轉速一路拉高，到頂卡住。 | P-CHR-017 |
 | MEC-0705 | 0.5 | synth_devices／servo_charge_02.wav | 程式合成：出招預兆：關節馬達繃緊，轉速一路拉高，到頂卡住。 | P-CHR-017 |
 | MEC-0706 | 0.5 | synth_devices／servo_charge_03.wav | 程式合成：出招預兆：關節馬達繃緊，轉速一路拉高，到頂卡住。 | P-CHR-017 |
-| MEC-0707 | 0.1 | synth_devices／barrel_pass_01.wav | 程式合成：機槍預轉：一根槍管轉過去的一下。遊戲會越播越密，所以單一聲要短，馬達只有一小段上揚。 | P-WPN-012、P-CHR-015 |
-| MEC-0708 | 0.1 | synth_devices／barrel_pass_02.wav | 程式合成：機槍預轉：一根槍管轉過去的一下。遊戲會越播越密，所以單一聲要短，馬達只有一小段上揚。 | P-WPN-012、P-CHR-015 |
-| MEC-0709 | 0.1 | synth_devices／barrel_pass_03.wav | 程式合成：機槍預轉：一根槍管轉過去的一下。遊戲會越播越密，所以單一聲要短，馬達只有一小段上揚。 | P-WPN-012、P-CHR-015 |
+| MEC-0707 | 0.1 | synth_devices／barrel_pass_01.wav | 程式合成：機槍預轉：一根槍管轉過去的一下。遊戲會越播越密，所以單一聲要短，馬達只有一小段上揚。 | P-CHR-015 |
+| MEC-0708 | 0.1 | synth_devices／barrel_pass_02.wav | 程式合成：機槍預轉：一根槍管轉過去的一下。遊戲會越播越密，所以單一聲要短，馬達只有一小段上揚。 | P-CHR-015 |
+| MEC-0709 | 0.1 | synth_devices／barrel_pass_03.wav | 程式合成：機槍預轉：一根槍管轉過去的一下。遊戲會越播越密，所以單一聲要短，馬達只有一小段上揚。 | P-CHR-015 |
 | MEC-0710 | 0.1 | synth_devices／barrel_pass_04.wav | 程式合成：機槍預轉：一根槍管轉過去的一下。遊戲會越播越密，所以單一聲要短，馬達只有一小段上揚。 | P-CHR-015 |
 | MEC-0711 | 0.3 | synth_devices／panel_switch_01.wav | 程式合成：機台按鈕：按到底一下、彈簧推回來一下，後面是薄鐵箱。 | P-ENV-001 |
 | MEC-0712 | 0.3 | synth_devices／panel_switch_02.wav | 程式合成：機台按鈕：按到底一下、彈簧推回來一下，後面是薄鐵箱。 | P-ENV-001 |
@@ -3452,11 +3452,11 @@
 | MLE-0061 | 0.2 | oga_swish-bamboo-stick-weapon-swhoshes／swosh-09.flac |  |  |
 | MLE-0062 | 0.3 | oga_swish-bamboo-stick-weapon-swhoshes／swosh-10.flac |  | P-WPN-058 |
 | MLE-0063 | 0.3 | oga_swish-bamboo-stick-weapon-swhoshes／swosh-11.flac |  |  |
-| MLE-0064 | 0.4 | oga_swish-bamboo-stick-weapon-swhoshes／swosh-12.flac |  | P-WPN-052 |
+| MLE-0064 | 0.4 | oga_swish-bamboo-stick-weapon-swhoshes／swosh-12.flac |  |  |
 | MLE-0065 | 0.5 | oga_swish-bamboo-stick-weapon-swhoshes／swosh-13.flac |  | P-WPN-057 |
 | MLE-0066 | 0.4 | oga_swish-bamboo-stick-weapon-swhoshes／swosh-14.flac |  |  |
 | MLE-0067 | 0.4 | oga_swish-bamboo-stick-weapon-swhoshes／swosh-15.flac |  | P-WPN-037、P-WPN-042 |
-| MLE-0068 | 0.4 | oga_swish-bamboo-stick-weapon-swhoshes／swosh-16.flac |  | P-WPN-053 |
+| MLE-0068 | 0.4 | oga_swish-bamboo-stick-weapon-swhoshes／swosh-16.flac |  |  |
 | MLE-0069 | 0.4 | oga_swish-bamboo-stick-weapon-swhoshes／swosh-17.flac |  | P-WPN-037、P-WPN-043 |
 | MLE-0070 | 0.3 | oga_swish-bamboo-stick-weapon-swhoshes／swosh-18.flac |  |  |
 | MLE-0071 | 0.4 | oga_swish-bamboo-stick-weapon-swhoshes／swosh-19.flac |  | P-ENV-116、P-ENV-117 |
@@ -3464,7 +3464,7 @@
 | MLE-0073 | 0.3 | oga_swish-bamboo-stick-weapon-swhoshes／swosh-21.flac |  | P-WPN-062 |
 | MLE-0074 | 0.3 | oga_swish-bamboo-stick-weapon-swhoshes／swosh-22.flac |  | P-WPN-063 |
 | MLE-0075 | 4.5 | oga_swish-bamboo-stick-weapon-swhoshes／swosh-23.flac | longer whoosh [peak-clip heuristic flag] |  |
-| MLE-0076 | 0.7 | oga_swish-bamboo-stick-weapon-swhoshes／swosh-24.flac |  | P-WPN-052 |
+| MLE-0076 | 0.7 | oga_swish-bamboo-stick-weapon-swhoshes／swosh-24.flac |  |  |
 | MLE-0077 | 0.3 | oga_swish-bamboo-stick-weapon-swhoshes／swosh-25.flac |  |  |
 | MLE-0078 | 0.4 | oga_swish-bamboo-stick-weapon-swhoshes／swosh-26.flac |  |  |
 | MLE-0079 | 0.2 | oga_swish-bamboo-stick-weapon-swhoshes／swosh-27.flac |  |  |
@@ -3473,11 +3473,11 @@
 | MLE-0082 | 0.8 | oga_swish-bamboo-stick-weapon-swhoshes／swosh-30.flac |  |  |
 | MLE-0083 | 1.4 | oga_swish-bamboo-stick-weapon-swhoshes／swosh-31.flac | longer whoosh |  |
 | MLE-0084 | 1.4 | oga_swish-bamboo-stick-weapon-swhoshes／swosh-32.flac |  |  |
-| MLE-0085 | 0.7 | oga_swish-bamboo-stick-weapon-swhoshes／swosh-33.flac |  | P-WPN-054 |
+| MLE-0085 | 0.7 | oga_swish-bamboo-stick-weapon-swhoshes／swosh-33.flac |  |  |
 | MLE-0086 | 0.9 | oga_swish-bamboo-stick-weapon-swhoshes／swosh-34.flac |  |  |
 | MLE-0087 | 1.2 | oga_swish-bamboo-stick-weapon-swhoshes／swosh-35.flac |  |  |
 | MLE-0088 | 0.4 | oga_swish-bamboo-stick-weapon-swhoshes／swosh-36.flac |  |  |
-| MLE-0089 | 0.6 | oga_swish-bamboo-stick-weapon-swhoshes／swosh-37.flac |  | P-WPN-053、P-ENV-116、P-ENV-117 |
+| MLE-0089 | 0.6 | oga_swish-bamboo-stick-weapon-swhoshes／swosh-37.flac |  | P-ENV-116、P-ENV-117 |
 | MLE-0090 | 0.9 | oga_swish-bamboo-stick-weapon-swhoshes／swosh-38.flac |  |  |
 | MLE-0091 | 0.5 | oga_swish-bamboo-stick-weapon-swhoshes／swosh-39.flac |  | P-WPN-064、P-ENV-117 |
 | MLE-0092 | 0.5 | oga_swish-bamboo-stick-weapon-swhoshes／swosh-40.flac |  |  |
@@ -3511,8 +3511,8 @@
 | MLE-0120 | 49.3 | ia_red-library-weapons-swords／R19-47-Sword Fight with Movement and Footsteps.mp3 |  |  |
 | MLE-0121 | 31.1 | ia_red-library-weapons-swords／R26-26-Sword Fight.mp3 |  | P-HIT-017、P-HIT-033、P-HIT-034、P-HIT-036、P-HIT-038、P-HIT-040、P-HIT-042 |
 | MLE-0122 | 23.2 | ia_red-library-weapons-swords／R26-28-Sword Whooshes.mp3 |  |  |
-| MLE-0123 | 21.7 | ia_red-library-weapons-swords／R26-31-Large Sword Whooshes.mp3 |  |  |
-| MLE-0124 | 47.6 | ia_red-library-weapons-swords／R26-33-Single Large Sword Hits.mp3 |  |  |
+| MLE-0123 | 21.7 | ia_red-library-weapons-swords／R26-31-Large Sword Whooshes.mp3 |  | P-WPN-052、P-WPN-053、P-WPN-054 |
+| MLE-0124 | 47.6 | ia_red-library-weapons-swords／R26-33-Single Large Sword Hits.mp3 |  | P-WPN-055、P-WPN-056 |
 | MLE-0125 | 29.3 | ia_red-library-weapons-swords／R27-01-Large Sword Stab and Slide.mp3 |  | P-HIT-017、P-HIT-033、P-HIT-034 |
 | MLE-0126 | 44.7 | ia_red-library-weapons-swords／R27-03-Large Sword Rings.mp3 |  | P-HIT-017、P-HIT-033、P-HIT-034 |
 | MLE-0135 | 1.6 | oga_bub-block-sound-effects／blade1.wav |  |  |
@@ -3595,13 +3595,13 @@
 | MLE-0212 | 1.9 | fs_cc0-sword-cut／364530_3908740-hq.mp3 | Swords Clash - High Quality #2（Christopherderp，1.9 秒） |  |
 | MLE-0213 | 0.3 | fs_cc0-sword-cut／390777_7350412-hq.mp3 | FX_015_sword_swing_1.wav（d00121058，0.3 秒） |  |
 | MLE-0214 | 1.1 | fs_cc0-sword-cut／395372_1675920-hq.mp3 | Sword stab 3（ihitokage，1.1 秒） |  |
-| MLE-0215 | 1.8 | fs_cc0-sword-cut／395373_1675920-hq.mp3 | Sword stab 2（ihitokage，1.8 秒） | P-WPN-045、P-WPN-046、P-WPN-050、P-WPN-051、P-WPN-055、P-WPN-056、P-WPN-041 |
-| MLE-0216 | 1.7 | fs_cc0-sword-cut／411122_1424100-hq.mp3 | Sword hits the body.wav（vdovitsky，1.7 秒） | P-WPN-045、P-WPN-046、P-WPN-055、P-WPN-056、P-WPN-041 |
+| MLE-0215 | 1.8 | fs_cc0-sword-cut／395373_1675920-hq.mp3 | Sword stab 2（ihitokage，1.8 秒） | P-WPN-045、P-WPN-046、P-WPN-050、P-WPN-051、P-WPN-041 |
+| MLE-0216 | 1.7 | fs_cc0-sword-cut／411122_1424100-hq.mp3 | Sword hits the body.wav（vdovitsky，1.7 秒） | P-WPN-045、P-WPN-046、P-WPN-041 |
 | MLE-0217 | 0.8 | fs_cc0-sword-cut／426322_8522109-hq.mp3 | Single Sword Hit.wav（MTJohnson，0.8 秒） |  |
 | MLE-0218 | 0.7 | fs_cc0-sword-cut／434896_6090639-hq.mp3 | Sword Impact（TheBuilder15，0.7 秒） |  |
 | MLE-0219 | 1.4 | fs_cc0-sword-cut／441666_3928631-hq.mp3 | sword slash.wav（ethanchase7744，1.3 秒） |  |
 | MLE-0220 | 0.8 | fs_cc0-sword-cut／442769_71257-hq.mp3 | Sword Hit（qubodup，0.8 秒） |  |
-| MLE-0221 | 0.5 | fs_cc0-sword-cut／443762_7262854-hq.mp3 | 34. Clavada de espada Sword soft stab.wav（cabusta9，0.5 秒） | P-WPN-045、P-WPN-046、P-WPN-050、P-WPN-051、P-WPN-055、P-WPN-056、P-WPN-041 |
+| MLE-0221 | 0.5 | fs_cc0-sword-cut／443762_7262854-hq.mp3 | 34. Clavada de espada Sword soft stab.wav（cabusta9，0.5 秒） | P-WPN-045、P-WPN-046、P-WPN-050、P-WPN-051、P-WPN-041 |
 | MLE-0222 | 0.6 | fs_cc0-sword-cut／464438_6613454-hq.mp3 | S21_Sword_Strike_1.wav（kaygrum，0.6 秒） |  |
 | MLE-0223 | 0.5 | fs_cc0-sword-cut／470175_9982371-hq.mp3 | 44_Espada_Clavandose.wav (Sword Clash)（Atrius1，0.5 秒） |  |
 | MLE-0224 | 2.8 | fs_cc0-sword-cut／471095_9856191-hq.mp3 | Sword clash 1.wav（spycrah，2.8 秒） |  |
@@ -3614,7 +3614,7 @@
 | MLE-0231 | 2.6 | fs_cc0-sword-cut／591155_11076342-hq.mp3 | Sword Contact (with swipe)（ultraaxvii，2.6 秒） |  |
 | MLE-0232 | 0.6 | fs_cc0-sword-cut／60024_71257-hq.mp3 | swosh swinging sword 37.flac（qubodup，0.6 秒） |  |
 | MLE-0233 | 2.4 | fs_cc0-sword-cut／611766_13131817-hq.mp3 | Sword Swings.mp3（Sam300Productions，2.4 秒） | P-WPN-048 |
-| MLE-0234 | 0.2 | fs_cc0-sword-cut／702942_1823770-hq.mp3 | swordhit1.wav（franzzle，0.2 秒） | P-WPN-045、P-WPN-046、P-WPN-050、P-WPN-051、P-WPN-055、P-WPN-056、P-WPN-041 |
+| MLE-0234 | 0.2 | fs_cc0-sword-cut／702942_1823770-hq.mp3 | swordhit1.wav（franzzle，0.2 秒） | P-WPN-045、P-WPN-046、P-WPN-050、P-WPN-051、P-WPN-041 |
 | MLE-0235 | 3.0 | fs_cc0-sword-cut／706204_13504080-hq.mp3 | Nice anime sword hit（xkeril，3.0 秒） |  |
 | MLE-0236 | 3.2 | fs_cc0-sword-cut／723151_15687753-hq.mp3 | starGroundSwordSwing（olliefuzion，3.2 秒） |  |
 | MLE-0237 | 0.4 | fs_cc0-sword-cut／724716_15139380-hq.mp3 | sword slash energy wave（greyfeather，0.4 秒） |  |
@@ -3622,7 +3622,7 @@
 | MLE-0239 | 3.2 | fs_cc0-sword-cut／782966_4501195-hq.mp3 | Sword Swing Connect（GrayEpic，3.2 秒） |  |
 | MLE-0240 | 0.2 | fs_cc0-sword-cut／783059_16503936-hq.mp3 | Sword Hitting Wood（hushless，0.2 秒） |  |
 | MLE-0241 | 0.8 | fs_cc0-sword-cut／840716_18136826-hq.mp3 | Sword Swing 1（Nomagician，0.8 秒） | P-WPN-037、P-WPN-043、P-WPN-049、P-WPN-062 |
-| MLE-0242 | 0.8 | fs_cc0-sword-cut／840717_18136826-hq.mp3 | Sword Swing 3（Nomagician，0.8 秒） | P-WPN-037、P-WPN-038、P-WPN-042、P-WPN-044、P-WPN-054、P-WPN-063、P-WPN-064 |
+| MLE-0242 | 0.8 | fs_cc0-sword-cut／840717_18136826-hq.mp3 | Sword Swing 3（Nomagician，0.8 秒） | P-WPN-037、P-WPN-038、P-WPN-042、P-WPN-044、P-WPN-063、P-WPN-064 |
 | MLE-0243 | 3.4 | fs_cc0-sword-cut／842363_18255452-hq.mp3 | Sword Charge Double Slash（gulfstreamav，3.4 秒） |  |
 | MLE-0244 | 1.0 | fs_cc0-sword-ring／107589_1855536-hq.mp3 | unsheath_sword.wav（Qat，1.0 秒） |  |
 | MLE-0245 | 0.6 | fs_cc0-sword-ring／107590_1855536-hq.mp3 | sheath_sword.wav（Qat，0.6 秒） |  |
@@ -3668,9 +3668,9 @@
 | MLE-0285 | 0.3 | synth_devices／heat_sweep_02.wav | 程式合成：熱能刀掃過：被烤熱的空氣翻動，帶一點火星。後兩個是重斬，更低更長。 | P-WPN-043 |
 | MLE-0286 | 0.5 | synth_devices／heat_sweep_03.wav | 程式合成：熱能刀掃過：被烤熱的空氣翻動，帶一點火星。後兩個是重斬，更低更長。 | P-WPN-044 |
 | MLE-0287 | 0.5 | synth_devices／heat_sweep_04.wav | 程式合成：熱能刀掃過：被烤熱的空氣翻動，帶一點火星。後兩個是重斬，更低更長。 |  |
-| MLE-0288 | 0.3 | synth_devices／arc_sweep_01.wav | 程式合成：離子戟掃過：電弧跟著 120 Hz 抖，掃到面前最亮。後兩個是重斬，頂點炸一下。 | P-WPN-052 |
-| MLE-0289 | 0.3 | synth_devices／arc_sweep_02.wav | 程式合成：離子戟掃過：電弧跟著 120 Hz 抖，掃到面前最亮。後兩個是重斬，頂點炸一下。 | P-WPN-053 |
-| MLE-0290 | 0.5 | synth_devices／arc_sweep_03.wav | 程式合成：離子戟掃過：電弧跟著 120 Hz 抖，掃到面前最亮。後兩個是重斬，頂點炸一下。 | P-WPN-054 |
+| MLE-0288 | 0.3 | synth_devices／arc_sweep_01.wav | 程式合成：離子戟掃過：電弧跟著 120 Hz 抖，掃到面前最亮。後兩個是重斬，頂點炸一下。 |  |
+| MLE-0289 | 0.3 | synth_devices／arc_sweep_02.wav | 程式合成：離子戟掃過：電弧跟著 120 Hz 抖，掃到面前最亮。後兩個是重斬，頂點炸一下。 |  |
+| MLE-0290 | 0.5 | synth_devices／arc_sweep_03.wav | 程式合成：離子戟掃過：電弧跟著 120 Hz 抖，掃到面前最亮。後兩個是重斬，頂點炸一下。 |  |
 | MLE-0291 | 0.5 | synth_devices／arc_sweep_04.wav | 程式合成：離子戟掃過：電弧跟著 120 Hz 抖，掃到面前最亮。後兩個是重斬，頂點炸一下。 |  |
 | MLE-0292 | 0.3 | synth_devices／oil_ram_01.wav | 程式合成：液壓推動：閥門打開，油壓把錘頭推出去。後兩個是重招，更低更長。 | P-WPN-057 |
 | MLE-0293 | 0.3 | synth_devices／oil_ram_02.wav | 程式合成：液壓推動：閥門打開，油壓把錘頭推出去。後兩個是重招，更低更長。 | P-WPN-058 |
@@ -4978,7 +4978,7 @@
 | OTH-0062 | 1.7 | ia_red-library-communications／R20-22-1930s Telephone Hang Up.flac |  |  |
 | OTH-0063 | 63.0 | ia_red-library-communications／R20-23-Dial Telephone and listen to rings.mp3 |  | P-ENV-013 |
 | OTH-0064 | 8.0 | ia_red-library-fights／R15-48-Fight Sounds.mp3 |  |  |
-| OTH-0065 | 28.0 | ia_red-library-fights／R24-08-Single Thumps or Whacks.mp3 |  | P-WPN-039、P-WPN-045、P-WPN-046、P-WPN-050、P-WPN-051、P-WPN-066、P-HIT-001、P-HIT-006、P-HIT-024、P-HIT-008、P-HIT-009、P-HIT-010、P-HIT-012、P-HIT-031、P-HIT-016、P-HIT-025、P-HIT-033、P-HIT-034、P-HIT-035、P-HIT-037、P-HIT-039、P-HIT-041、P-HIT-026、P-HIT-027、P-HIT-028、P-HIT-029、P-HIT-043、P-HIT-019、P-CHR-006、P-ENV-057、P-ENV-061、P-ENV-062、P-ENV-090、P-ENV-111、P-ENV-122 |
+| OTH-0065 | 28.0 | ia_red-library-fights／R24-08-Single Thumps or Whacks.mp3 |  | P-WPN-039、P-WPN-045、P-WPN-046、P-WPN-050、P-WPN-051、P-WPN-056、P-WPN-066、P-HIT-001、P-HIT-006、P-HIT-024、P-HIT-008、P-HIT-009、P-HIT-010、P-HIT-012、P-HIT-031、P-HIT-016、P-HIT-025、P-HIT-033、P-HIT-034、P-HIT-035、P-HIT-037、P-HIT-039、P-HIT-041、P-HIT-026、P-HIT-027、P-HIT-028、P-HIT-029、P-HIT-043、P-HIT-019、P-CHR-006、P-ENV-057、P-ENV-061、P-ENV-062、P-ENV-090、P-ENV-111、P-ENV-122 |
 | OTH-0066 | 48.7 | ia_red-library-foley-props-1／R12-59-Saddle and Tack Foley.mp3 |  | P-WPN-061、P-HIT-008、P-HIT-019、P-CHR-022、P-CHR-023 |
 | OTH-0067 | 49.5 | ia_red-library-foley-props-1／R16-38-Drawers Open Shut.mp3 |  | P-ENV-082、P-ENV-084、P-ENV-085、P-ENV-086 |
 | OTH-0068 | 26.2 | ia_red-library-foley-props-1／R17-15-General Rustling.mp3 |  |  |
@@ -5344,7 +5344,7 @@
 | RLD-0050 | 3.5 | fs_cc0-gun-handling／256912_2276808-hq.mp3 | Assault Rifle Reload（Kodack，3.5 秒） |  |
 | RLD-0051 | 6.0 | fs_cc0-gun-handling／262598_957169-hq.mp3 | Gun Cocking Sound.wav（ricexzeeb，6.0 秒） |  |
 | RLD-0052 | 3.1 | fs_cc0-gun-handling／276958_5172328-hq.mp3 | ak47 reload sound.mp3（GFL7，3.1 秒） | P-WPN-016、P-WPN-017、P-WPN-018 |
-| RLD-0053 | 2.4 | fs_cc0-gun-handling／276959_5172328-hq.mp3 | pistol reload sound.mp3（GFL7，2.4 秒） | P-WPN-013、P-WPN-014、P-WPN-015 |
+| RLD-0053 | 2.4 | fs_cc0-gun-handling／276959_5172328-hq.mp3 | pistol reload sound.mp3（GFL7，2.4 秒） |  |
 | RLD-0054 | 3.6 | fs_cc0-gun-handling／276963_5172328-hq.mp3 | galil reload sound.mp3（GFL7，3.6 秒） | P-WPN-016、P-WPN-017、P-WPN-018 |
 | RLD-0055 | 8.9 | fs_cc0-gun-handling／326042_3972580-hq.mp3 | m4 rifle reload.wav（Freeman213SG，8.9 秒） |  |
 | RLD-0056 | 2.5 | fs_cc0-gun-handling／363167_5487341-hq.mp3 | Mag reload（SamsterBirdies，2.5 秒） |  |
@@ -5358,7 +5358,7 @@
 | RLD-0064 | 0.6 | fs_cc0-gun-handling／421794_8171657-hq.mp3 | Gun cock.wav（RoozyDB，0.6 秒） |  |
 | RLD-0065 | 2.2 | fs_cc0-gun-handling／427593_3094998-hq.mp3 | 9mm pistol load and chamber（michorvath，2.2 秒） |  |
 | RLD-0066 | 0.8 | fs_cc0-gun-handling／427603_3094998-hq.mp3 | Rifle clip empty（michorvath，0.8 秒） |  |
-| RLD-0067 | 2.0 | fs_cc0-gun-handling／432139_7549712-hq.mp3 | PistolReloadSound.wav（MaximBomba，2.0 秒） | P-WPN-013、P-WPN-014、P-WPN-015 |
+| RLD-0067 | 2.0 | fs_cc0-gun-handling／432139_7549712-hq.mp3 | PistolReloadSound.wav（MaximBomba，2.0 秒） |  |
 | RLD-0068 | 3.1 | fs_cc0-gun-handling／432141_7549712-hq.mp3 | Rifle-or-shotgun-reload.wav（MaximBomba，3.1 秒） |  |
 | RLD-0069 | 8.8 | fs_cc0-gun-handling／465488_9243709-hq.mp3 | 1911 Pistol Cocking（J.Anthracite，8.7 秒） |  |
 | RLD-0070 | 2.6 | fs_cc0-gun-handling／530225_11537497-hq.mp3 | Chik-Chak 1 (Gun Slide)（magnuswaker，2.6 秒） |  |
@@ -5368,9 +5368,9 @@
 | RLD-0074 | 2.5 | fs_cc0-gun-handling／90965_861714-hq.mp3 | gun_cocking.wav（Department64，2.5 秒） |  |
 | RLD-0075 | 0.2 | fs_cc0-gun-handling／94119_1554918-hq.mp3 | ClipLoad2.wav（BMacZero，0.2 秒） |  |
 | RLD-0076 | 1.2 | fs_cc0-gun-handling／99217_1667590-hq.mp3 | shotgun_racking.wav（mtadder，1.2 秒） |  |
-| RLD-0077 | 0.1 | clips_sfx／RLD-0077.wav | 擷取自 RLD-0013 的 0.09–0.21 秒：手槍退彈（handgun reload [peak-clip heuristic flag]） |  |
-| RLD-0078 | 0.2 | clips_sfx／RLD-0078.wav | 擷取自 RLD-0013 的 0.57–0.78 秒：手槍裝彈（handgun reload [peak-clip heuristic flag]） |  |
-| RLD-0079 | 0.3 | clips_sfx／RLD-0079.wav | 擷取自 RLD-0013 的 1.02–1.35 秒：手槍上膛（handgun reload [peak-clip heuristic flag]） |  |
+| RLD-0077 | 0.1 | clips_sfx／RLD-0077.wav | 擷取自 RLD-0013 的 0.09–0.21 秒：手槍退彈（handgun reload [peak-clip heuristic flag]） | P-WPN-013 |
+| RLD-0078 | 0.2 | clips_sfx／RLD-0078.wav | 擷取自 RLD-0013 的 0.57–0.78 秒：手槍裝彈（handgun reload [peak-clip heuristic flag]） | P-WPN-014 |
+| RLD-0079 | 0.3 | clips_sfx／RLD-0079.wav | 擷取自 RLD-0013 的 1.02–1.35 秒：手槍上膛（handgun reload [peak-clip heuristic flag]） | P-WPN-015 |
 | RLD-0080 | 0.3 | clips_sfx／RLD-0080.wav | 擷取自 RLD-0068 的 0.00–0.29 秒：步槍退彈（Rifle-or-shotgun-reload.wav（MaximBomba，3.1 秒）） |  |
 | RLD-0081 | 0.3 | clips_sfx／RLD-0081.wav | 擷取自 RLD-0068 的 0.57–0.92 秒：步槍裝子彈（Rifle-or-shotgun-reload.wav（MaximBomba，3.1 秒）） |  |
 | RLD-0082 | 0.7 | clips_sfx／RLD-0082.wav | 擷取自 RLD-0068 的 1.27–1.95 秒：步槍上膛（Rifle-or-shotgun-reload.wav（MaximBomba，3.1 秒）） |  |

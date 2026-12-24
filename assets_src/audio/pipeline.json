@@ -59,140 +59,16 @@
     2.0
    ],
    "choke_ms": 70,
-   "volume_db": 2.4,
+   "volume_db": 2.5,
    "variants": [
     {
-     "layers": [
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/Walther PPQ/X_39P.wav",
-       "mode": "raw",
-       "start": 1.406,
-       "end": 1.547,
-       "fade_in_ms": 0,
-       "max_len": 0.12,
-       "fade_out_ms": 72.0,
-       "drive_db": 14
-      },
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/1911/A_34P.wav",
-       "mode": "raw",
-       "start": 1.642,
-       "end": 2.022,
-       "fade_in_ms": 3,
-       "max_len": 0.36,
-       "fade_out_ms": 252.0,
-       "gain_db": -6,
-       "delay_ms": 5,
-       "lowpass": 3200,
-       "highpass": 90,
-       "drive_db": 8
-      },
-      {
-       "pack": "oga_bub-block-sound-effects",
-       "file": "punch1.wav",
-       "mode": "raw",
-       "start": 0.0077,
-       "end": 0.145,
-       "fade_in_ms": 0,
-       "max_len": 0.147,
-       "fade_out_ms": 48.1,
-       "gain_db": -6,
-       "rate": 1.1
-      }
-     ],
-     "drive_db": 5
-    },
-    {
-     "layers": [
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/Walther PPQ/X_39P.wav",
-       "mode": "raw",
-       "start": 6.443,
-       "end": 6.584,
-       "fade_in_ms": 0,
-       "max_len": 0.12,
-       "fade_out_ms": 72.0,
-       "drive_db": 14
-      },
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/1911/A_34P.wav",
-       "mode": "raw",
-       "start": 6.755,
-       "end": 7.135,
-       "fade_in_ms": 3,
-       "max_len": 0.36,
-       "fade_out_ms": 252.0,
-       "gain_db": -6,
-       "delay_ms": 5,
-       "lowpass": 3200,
-       "highpass": 90,
-       "drive_db": 8
-      },
-      {
-       "pack": "oga_bub-block-sound-effects",
-       "file": "punch1.wav",
-       "mode": "raw",
-       "start": 0.0077,
-       "end": 0.145,
-       "fade_in_ms": 0,
-       "max_len": 0.147,
-       "fade_out_ms": 48.1,
-       "gain_db": -6,
-       "rate": 1.16
-      }
-     ],
-     "drive_db": 5
-    },
-    {
-     "layers": [
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/Walther PPQ/X_39P.wav",
-       "mode": "raw",
-       "start": 10.659,
-       "end": 10.8,
-       "fade_in_ms": 0,
-       "max_len": 0.12,
-       "fade_out_ms": 72.0,
-       "drive_db": 14
-      },
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/1911/A_34P.wav",
-       "mode": "raw",
-       "start": 1.642,
-       "end": 2.004,
-       "fade_in_ms": 3,
-       "max_len": 0.36,
-       "fade_out_ms": 252.0,
-       "gain_db": -6,
-       "delay_ms": 5,
-       "rate": 0.95,
-       "lowpass": 3200,
-       "highpass": 90,
-       "drive_db": 8
-      },
-      {
-       "pack": "oga_bub-block-sound-effects",
-       "file": "punch1.wav",
-       "mode": "raw",
-       "start": 0.0077,
-       "end": 0.145,
-       "fade_in_ms": 0,
-       "max_len": 0.147,
-       "fade_out_ms": 48.1,
-       "gain_db": -6,
-       "rate": 1.04
-      }
-     ],
-     "drive_db": 5
+     "pack": "clips_sfx",
+     "file": "GUN-0383.wav",
+     "split": 2,
+     "max_len": 0.7
     }
    ],
-   "note": "NE-576：真的 9 毫米近錄，三發各自不同；加街道尾音和一點胸口的低頻"
+   "min_variants": 2
   },
   "shot_rifle": {
    "category": "gun",
@@ -204,139 +80,14 @@
    "choke_ms": 70,
    "variants": [
     {
-     "layers": [
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/AR-15/D_32P.wav",
-       "mode": "raw",
-       "start": 0.703,
-       "end": 0.864,
-       "fade_in_ms": 0,
-       "max_len": 0.14,
-       "fade_out_ms": 84.00000000000001,
-       "drive_db": 14
-      },
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/AR-15/D_24P.wav",
-       "mode": "raw",
-       "start": 0.649,
-       "end": 1.069,
-       "fade_in_ms": 3,
-       "max_len": 0.4,
-       "fade_out_ms": 280.0,
-       "gain_db": -5,
-       "delay_ms": 5,
-       "lowpass": 3200,
-       "highpass": 90,
-       "drive_db": 8
-      },
-      {
-       "pack": "oga_bub-block-sound-effects",
-       "file": "punch1.wav",
-       "mode": "raw",
-       "start": 0.0077,
-       "end": 0.145,
-       "fade_in_ms": 0,
-       "max_len": 0.147,
-       "fade_out_ms": 48.1,
-       "gain_db": -3,
-       "rate": 0.88
-      }
-     ],
-     "drive_db": 5
-    },
-    {
-     "layers": [
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/AR-15/D_32P.wav",
-       "mode": "raw",
-       "start": 5.646,
-       "end": 5.807,
-       "fade_in_ms": 0,
-       "max_len": 0.14,
-       "fade_out_ms": 84.00000000000001,
-       "drive_db": 14
-      },
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/AR-15/D_24P.wav",
-       "mode": "raw",
-       "start": 4.01,
-       "end": 4.43,
-       "fade_in_ms": 3,
-       "max_len": 0.4,
-       "fade_out_ms": 280.0,
-       "gain_db": -5,
-       "delay_ms": 5,
-       "lowpass": 3200,
-       "highpass": 90,
-       "drive_db": 8
-      },
-      {
-       "pack": "oga_bub-block-sound-effects",
-       "file": "punch1.wav",
-       "mode": "raw",
-       "start": 0.0077,
-       "end": 0.145,
-       "fade_in_ms": 0,
-       "max_len": 0.147,
-       "fade_out_ms": 48.1,
-       "gain_db": -3,
-       "rate": 0.92
-      }
-     ],
-     "drive_db": 5
-    },
-    {
-     "layers": [
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/AR-15/D_32P.wav",
-       "mode": "raw",
-       "start": 0.703,
-       "end": 0.8696,
-       "fade_in_ms": 0,
-       "max_len": 0.14,
-       "fade_out_ms": 84.00000000000001,
-       "rate": 1.04,
-       "drive_db": 14
-      },
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/AR-15/D_24P.wav",
-       "mode": "raw",
-       "start": 4.01,
-       "end": 4.41,
-       "fade_in_ms": 3,
-       "max_len": 0.4,
-       "fade_out_ms": 280.0,
-       "gain_db": -5,
-       "delay_ms": 5,
-       "rate": 0.95,
-       "lowpass": 3200,
-       "highpass": 90,
-       "drive_db": 8
-      },
-      {
-       "pack": "oga_bub-block-sound-effects",
-       "file": "punch1.wav",
-       "mode": "raw",
-       "start": 0.0077,
-       "end": 0.145,
-       "fade_in_ms": 0,
-       "max_len": 0.147,
-       "fade_out_ms": 48.1,
-       "gain_db": -3,
-       "rate": 0.84
-      }
-     ],
-     "drive_db": 5
+     "pack": "clips_sfx",
+     "file": "GUN-0384.wav",
+     "split": 2,
+     "max_len": 0.8
     }
    ],
-   "volume_db": 2.9,
-   "note": "NE-576：真的 5.56 毫米單發，爆音加低頻推力與短尾；一扣就響，原本晚 36 毫秒"
+   "min_variants": 2,
+   "volume_db": 6.0
   },
   "shot_smg": {
    "category": "gun",
@@ -346,184 +97,28 @@
     2.0
    ],
    "choke_ms": 70,
-   "volume_db": 1.1,
+   "volume_db": 7.0,
    "variants": [
     {
-     "layers": [
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/Carl Gustav M45/G_31P.wav",
-       "mode": "raw",
-       "start": 0.309,
-       "end": 0.43,
-       "fade_in_ms": 0,
-       "max_len": 0.1,
-       "fade_out_ms": 60.0,
-       "drive_db": 14
-      },
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/Carl Gustav M45/G_20P.wav",
-       "mode": "raw",
-       "start": 0.508,
-       "end": 0.728,
-       "fade_in_ms": 3,
-       "max_len": 0.2,
-       "fade_out_ms": 140.0,
-       "gain_db": -8,
-       "delay_ms": 5,
-       "lowpass": 3200,
-       "highpass": 90,
-       "drive_db": 8
-      },
-      {
-       "pack": "oga_bub-block-sound-effects",
-       "file": "punch1.wav",
-       "mode": "raw",
-       "start": 0.0077,
-       "end": 0.145,
-       "fade_in_ms": 0,
-       "max_len": 0.147,
-       "fade_out_ms": 48.1,
-       "gain_db": -8,
-       "rate": 1.25
-      }
-     ],
-     "drive_db": 5
+     "pack": "clips_sfx",
+     "file": "GUN-0386.wav",
+     "split": 2,
+     "max_len": 0.45
     },
     {
-     "layers": [
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/Carl Gustav M45/G_31P.wav",
-       "mode": "raw",
-       "start": 3.5,
-       "end": 3.621,
-       "fade_in_ms": 0,
-       "max_len": 0.1,
-       "fade_out_ms": 60.0,
-       "drive_db": 14
-      },
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/Carl Gustav M45/G_20P.wav",
-       "mode": "raw",
-       "start": 2.419,
-       "end": 2.639,
-       "fade_in_ms": 3,
-       "max_len": 0.2,
-       "fade_out_ms": 140.0,
-       "gain_db": -8,
-       "delay_ms": 5,
-       "lowpass": 3200,
-       "highpass": 90,
-       "drive_db": 8
-      },
-      {
-       "pack": "oga_bub-block-sound-effects",
-       "file": "punch1.wav",
-       "mode": "raw",
-       "start": 0.0077,
-       "end": 0.145,
-       "fade_in_ms": 0,
-       "max_len": 0.147,
-       "fade_out_ms": 48.1,
-       "gain_db": -8,
-       "rate": 1.3
-      }
-     ],
-     "drive_db": 5
+     "pack": "clips_sfx",
+     "file": "GUN-0387.wav",
+     "split": 2,
+     "max_len": 0.45
     },
     {
-     "layers": [
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/Carl Gustav M45/G_31P.wav",
-       "mode": "raw",
-       "start": 6.727,
-       "end": 6.848,
-       "fade_in_ms": 0,
-       "max_len": 0.1,
-       "fade_out_ms": 60.0,
-       "drive_db": 14
-      },
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/Carl Gustav M45/G_20P.wav",
-       "mode": "raw",
-       "start": 5.427,
-       "end": 5.647,
-       "fade_in_ms": 3,
-       "max_len": 0.2,
-       "fade_out_ms": 140.0,
-       "gain_db": -8,
-       "delay_ms": 5,
-       "lowpass": 3200,
-       "highpass": 90,
-       "drive_db": 8
-      },
-      {
-       "pack": "oga_bub-block-sound-effects",
-       "file": "punch1.wav",
-       "mode": "raw",
-       "start": 0.0077,
-       "end": 0.145,
-       "fade_in_ms": 0,
-       "max_len": 0.147,
-       "fade_out_ms": 48.1,
-       "gain_db": -8,
-       "rate": 1.2
-      }
-     ],
-     "drive_db": 5
-    },
-    {
-     "layers": [
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/Carl Gustav M45/G_31P.wav",
-       "mode": "raw",
-       "start": 0.309,
-       "end": 0.435,
-       "fade_in_ms": 0,
-       "max_len": 0.1,
-       "fade_out_ms": 60.0,
-       "rate": 1.05,
-       "drive_db": 14
-      },
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/Carl Gustav M45/G_20P.wav",
-       "mode": "raw",
-       "start": 2.419,
-       "end": 2.627,
-       "fade_in_ms": 3,
-       "max_len": 0.2,
-       "fade_out_ms": 140.0,
-       "gain_db": -8,
-       "delay_ms": 5,
-       "rate": 0.94,
-       "lowpass": 3200,
-       "highpass": 90,
-       "drive_db": 8
-      },
-      {
-       "pack": "oga_bub-block-sound-effects",
-       "file": "punch1.wav",
-       "mode": "raw",
-       "start": 0.0077,
-       "end": 0.145,
-       "fade_in_ms": 0,
-       "max_len": 0.147,
-       "fade_out_ms": 48.1,
-       "gain_db": -8,
-       "rate": 1.35
-      }
-     ],
-     "drive_db": 5
+     "pack": "clips_sfx",
+     "file": "GUN-0388.wav",
+     "split": 2,
+     "max_len": 0.45
     }
    ],
-   "note": "NE-576：真的 9 毫米衝鋒槍單發，四個變體；尾音短，連射時一發一發分得開"
+   "min_variants": 2
   },
   "shot_spread": {
    "category": "gun",
@@ -533,139 +128,16 @@
     2.0
    ],
    "choke_ms": 70,
-   "volume_db": 2.5,
+   "volume_db": 1.0,
    "variants": [
     {
-     "layers": [
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/Nova/O_21P.wav",
-       "mode": "raw",
-       "start": 0.43,
-       "end": 0.631,
-       "fade_in_ms": 0,
-       "max_len": 0.18,
-       "fade_out_ms": 108.0,
-       "drive_db": 14
-      },
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/CD/H_16P.wav",
-       "mode": "raw",
-       "start": 0.677,
-       "end": 1.247,
-       "fade_in_ms": 3,
-       "max_len": 0.55,
-       "fade_out_ms": 385.00000000000006,
-       "gain_db": -5,
-       "delay_ms": 5,
-       "lowpass": 3200,
-       "highpass": 90,
-       "drive_db": 8
-      },
-      {
-       "pack": "oga_sci-fi-sounds",
-       "file": "Audio/lowFrequency_explosion_001.ogg",
-       "mode": "raw",
-       "start": 0.0476,
-       "end": 0.479,
-       "fade_in_ms": 0,
-       "max_len": 0.35,
-       "fade_out_ms": 120,
-       "gain_db": -4
-      }
-     ],
-     "drive_db": 5
-    },
-    {
-     "layers": [
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/Nova/O_21P.wav",
-       "mode": "raw",
-       "start": 3.464,
-       "end": 3.665,
-       "fade_in_ms": 0,
-       "max_len": 0.18,
-       "fade_out_ms": 108.0,
-       "drive_db": 14
-      },
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/CD/H_16P.wav",
-       "mode": "raw",
-       "start": 4.187,
-       "end": 4.757,
-       "fade_in_ms": 3,
-       "max_len": 0.55,
-       "fade_out_ms": 385.00000000000006,
-       "gain_db": -5,
-       "delay_ms": 5,
-       "lowpass": 3200,
-       "highpass": 90,
-       "drive_db": 8
-      },
-      {
-       "pack": "oga_sci-fi-sounds",
-       "file": "Audio/lowFrequency_explosion_001.ogg",
-       "mode": "raw",
-       "start": 0.0476,
-       "end": 0.479,
-       "fade_in_ms": 0,
-       "max_len": 0.35,
-       "fade_out_ms": 120,
-       "gain_db": -4,
-       "rate": 1.06
-      }
-     ],
-     "drive_db": 5
-    },
-    {
-     "layers": [
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/Mossberg/N_30P.wav",
-       "mode": "raw",
-       "start": 1.696,
-       "end": 1.897,
-       "fade_in_ms": 0,
-       "max_len": 0.18,
-       "fade_out_ms": 108.0,
-       "drive_db": 14
-      },
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/CD/H_16P.wav",
-       "mode": "raw",
-       "start": 0.677,
-       "end": 1.2195,
-       "fade_in_ms": 3,
-       "max_len": 0.55,
-       "fade_out_ms": 385.00000000000006,
-       "gain_db": -5,
-       "delay_ms": 5,
-       "rate": 0.95,
-       "lowpass": 3200,
-       "highpass": 90,
-       "drive_db": 8
-      },
-      {
-       "pack": "oga_sci-fi-sounds",
-       "file": "Audio/lowFrequency_explosion_001.ogg",
-       "mode": "raw",
-       "start": 0.0476,
-       "end": 0.479,
-       "fade_in_ms": 0,
-       "max_len": 0.35,
-       "fade_out_ms": 120,
-       "gain_db": -4,
-       "rate": 0.95
-      }
-     ],
-     "drive_db": 5
+     "pack": "oga_action-gameshmup-sfx-pack",
+     "file": "SFXPack/Bullets/SmallShot5.wav",
+     "split": 1,
+     "max_len": 1.1
     }
    ],
-   "note": "NE-576：真的 12 號霰彈，寬的爆音加低頻，0.7 秒內收完，不蓋住下一發"
+   "min_variants": 2
   },
   "shot_launcher": {
    "category": "gun",
@@ -675,129 +147,15 @@
     2.0
    ],
    "choke_ms": 70,
-   "volume_db": 0.6,
+   "volume_db": 3.5,
    "variants": [
     {
-     "layers": [
-      {
-       "pack": "fs_cc0-gunshots-heavy",
-       "file": "163458_2263027-hq.mp3",
-       "mode": "raw",
-       "start": 0.0101,
-       "end": 0.324,
-       "fade_in_ms": 0,
-       "max_len": 0.3,
-       "fade_out_ms": 105.0
-      },
-      {
-       "pack": "fs_cc0-gunshots-heavy",
-       "file": "529239_8708205-hq.mp3",
-       "mode": "raw",
-       "start": 0.0013,
-       "end": 2.33,
-       "fade_in_ms": 0.5,
-       "max_len": 0.55,
-       "fade_out_ms": 120,
-       "gain_db": -3,
-       "lowpass": 2200
-      },
-      {
-       "pack": "oga_steam-release-sounds",
-       "file": "steam hisses - Marker #2.wav",
-       "mode": "raw",
-       "start": 0.0031,
-       "end": 0.3,
-       "fade_in_ms": 0.5,
-       "max_len": 0.25,
-       "fade_out_ms": 87.5,
-       "gain_db": -14,
-       "lowpass": 4000
-      }
-     ],
-     "drive_db": 5
-    },
-    {
-     "layers": [
-      {
-       "pack": "fs_cc0-gunshots-heavy",
-       "file": "163458_2263027-hq.mp3",
-       "mode": "raw",
-       "start": 0.0101,
-       "end": 0.324,
-       "fade_in_ms": 0,
-       "max_len": 0.3,
-       "fade_out_ms": 105.0,
-       "rate": 0.95
-      },
-      {
-       "pack": "fs_cc0-gunshots-heavy",
-       "file": "184382_71257-hq.mp3",
-       "mode": "raw",
-       "start": 4.0006,
-       "end": 4.834,
-       "fade_in_ms": 0.5,
-       "max_len": 0.55,
-       "fade_out_ms": 120,
-       "gain_db": -3,
-       "lowpass": 2200
-      },
-      {
-       "pack": "oga_steam-release-sounds",
-       "file": "steam hisses - Marker #2.wav",
-       "mode": "raw",
-       "start": 0.048,
-       "end": 0.35,
-       "fade_in_ms": 0.5,
-       "max_len": 0.25,
-       "fade_out_ms": 87.5,
-       "gain_db": -14,
-       "lowpass": 4000
-      }
-     ],
-     "drive_db": 5
-    },
-    {
-     "layers": [
-      {
-       "pack": "fs_cc0-gunshots-heavy",
-       "file": "163458_2263027-hq.mp3",
-       "mode": "raw",
-       "start": 0.0101,
-       "end": 0.324,
-       "fade_in_ms": 0,
-       "max_len": 0.3,
-       "fade_out_ms": 105.0,
-       "rate": 1.05
-      },
-      {
-       "pack": "fs_cc0-gunshots-heavy",
-       "file": "184382_71257-hq.mp3",
-       "mode": "raw",
-       "start": 6.0072,
-       "end": 6.835,
-       "fade_in_ms": 0.5,
-       "max_len": 0.55,
-       "fade_out_ms": 120,
-       "gain_db": -3,
-       "lowpass": 2200
-      },
-      {
-       "pack": "oga_steam-release-sounds",
-       "file": "steam hisses - Marker #2.wav",
-       "mode": "raw",
-       "start": 0.098,
-       "end": 0.4,
-       "fade_in_ms": 0.5,
-       "max_len": 0.25,
-       "fade_out_ms": 87.5,
-       "gain_db": -14,
-       "lowpass": 4000
-      }
-     ],
-     "drive_db": 5
+     "pack": "fs_cc0-gunshots-heavy",
+     "file": "163458_2263027-hq.mp3",
+     "max_len": 1.4
     }
    ],
-   "note": "NE-576：空管的「咚」，後面推出去的低頻和氣體；三個變體"
+   "min_variants": 2
   },
   "shot_railgun": {
    "category": "gun",
@@ -807,25 +165,15 @@
     2.0
    ],
    "choke_ms": 70,
-   "volume_db": 5.5,
+   "volume_db": 3.0,
    "variants": [
     {
-     "pack": "synth_devices",
-     "file": "rail_shot_01.wav",
-     "mode": "whole"
-    },
-    {
-     "pack": "synth_devices",
-     "file": "rail_shot_02.wav",
-     "mode": "whole"
-    },
-    {
-     "pack": "synth_devices",
-     "file": "rail_shot_03.wav",
-     "mode": "whole"
+     "pack": "kenney_digital-audio",
+     "file": "Audio/laser9.ogg",
+     "max_len": 1.3
     }
    ],
-   "note": "NE-576：程式合成；見 tools/audio/synth_devices.py"
+   "min_variants": 2
   },
   "shot_laser": {
    "category": "gun",
@@ -835,30 +183,15 @@
     2.0
    ],
    "choke_ms": 70,
-   "volume_db": 3.2,
+   "volume_db": 2.0,
    "variants": [
     {
-     "pack": "synth_devices",
-     "file": "cutter_shot_01.wav",
-     "mode": "whole"
-    },
-    {
-     "pack": "synth_devices",
-     "file": "cutter_shot_02.wav",
-     "mode": "whole"
-    },
-    {
-     "pack": "synth_devices",
-     "file": "cutter_shot_03.wav",
-     "mode": "whole"
-    },
-    {
-     "pack": "synth_devices",
-     "file": "cutter_shot_04.wav",
-     "mode": "whole"
+     "pack": "kenney_sci-fi-sounds",
+     "file": "Audio/laserLarge_002.ogg",
+     "max_len": 0.6
     }
    ],
-   "note": "NE-576：程式合成；見 tools/audio/synth_devices.py"
+   "min_variants": 2
   },
   "shot_cannon": {
    "category": "gun",
@@ -868,955 +201,95 @@
     2.0
    ],
    "choke_ms": 70,
-   "volume_db": 3.2,
+   "volume_db": 2.0,
    "variants": [
     {
-     "layers": [
-      {
-       "pack": "fs_cc0-gunshots-heavy",
-       "file": "441373_6142149-hq.mp3",
-       "mode": "raw",
-       "start": 0,
-       "end": 0.374,
-       "fade_in_ms": 0,
-       "max_len": 0.34,
-       "fade_out_ms": 150,
-       "drive_db": 6
-      },
-      {
-       "pack": "oga_sci-fi-sounds",
-       "file": "Audio/lowFrequency_explosion_001.ogg",
-       "mode": "raw",
-       "start": 0.0476,
-       "end": 0.479,
-       "fade_in_ms": 0,
-       "max_len": 0.35,
-       "fade_out_ms": 120,
-       "gain_db": -1,
-       "rate": 1.1
-      },
-      {
-       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
-       "file": "bfh1_metal_hit_05.ogg",
-       "mode": "raw",
-       "start": 0.006,
-       "end": 0.255,
-       "fade_in_ms": 0.5,
-       "max_len": 0.259,
-       "fade_out_ms": 87.2,
-       "gain_db": -10,
-       "delay_ms": 95
-      }
-     ],
-     "drive_db": 5
-    },
-    {
-     "layers": [
-      {
-       "pack": "fs_cc0-gunshots-heavy",
-       "file": "441373_6142149-hq.mp3",
-       "mode": "raw",
-       "start": 0,
-       "end": 0.374,
-       "fade_in_ms": 0,
-       "max_len": 0.34,
-       "fade_out_ms": 150,
-       "rate": 0.95,
-       "drive_db": 6
-      },
-      {
-       "pack": "oga_sci-fi-sounds",
-       "file": "Audio/lowFrequency_explosion_001.ogg",
-       "mode": "raw",
-       "start": 0.0476,
-       "end": 0.479,
-       "fade_in_ms": 0,
-       "max_len": 0.35,
-       "fade_out_ms": 120,
-       "gain_db": -1,
-       "rate": 1.04
-      },
-      {
-       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
-       "file": "bfh1_metal_hit_05.ogg",
-       "mode": "raw",
-       "start": 0.006,
-       "end": 0.255,
-       "fade_in_ms": 0.5,
-       "max_len": 0.259,
-       "fade_out_ms": 87.2,
-       "gain_db": -10,
-       "delay_ms": 90,
-       "rate": 1.08
-      }
-     ],
-     "drive_db": 5
-    },
-    {
-     "layers": [
-      {
-       "pack": "fs_cc0-gunshots-heavy",
-       "file": "441373_6142149-hq.mp3",
-       "mode": "raw",
-       "start": 0,
-       "end": 0.374,
-       "fade_in_ms": 0,
-       "max_len": 0.34,
-       "fade_out_ms": 150,
-       "rate": 1.05,
-       "drive_db": 6
-      },
-      {
-       "pack": "oga_sci-fi-sounds",
-       "file": "Audio/lowFrequency_explosion_001.ogg",
-       "mode": "raw",
-       "start": 0.0476,
-       "end": 0.479,
-       "fade_in_ms": 0,
-       "max_len": 0.35,
-       "fade_out_ms": 120,
-       "gain_db": -1,
-       "rate": 1.16
-      },
-      {
-       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
-       "file": "bfh1_metal_hit_05.ogg",
-       "mode": "raw",
-       "start": 0.006,
-       "end": 0.255,
-       "fade_in_ms": 0.5,
-       "max_len": 0.259,
-       "fade_out_ms": 87.2,
-       "gain_db": -10,
-       "delay_ms": 100,
-       "rate": 0.94
-      }
-     ],
-     "drive_db": 5
+     "pack": "kenney_sci-fi-sounds",
+     "file": "Audio/laserLarge_000.ogg",
+     "max_len": 1.6
     }
    ],
-   "note": "NE-576：大口徑砲聲，低頻最重，後面機構退殼一下；0.24 秒一發也分得開"
+   "min_variants": 2
   },
   "shot_enemy": {
    "category": "gun",
-   "volume_db": -0.1,
+   "volume_db": 1.5,
    "variants": [
     {
-     "layers": [
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/AK-47/C_28P.wav",
-       "mode": "raw",
-       "start": 0.61,
-       "end": 0.761,
-       "fade_in_ms": 0,
-       "max_len": 0.13,
-       "fade_out_ms": 78.0,
-       "lowpass": 6500,
-       "drive_db": 14
-      },
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/AK-47/C_31P.wav",
-       "mode": "raw",
-       "start": 0.438,
-       "end": 0.798,
-       "fade_in_ms": 3,
-       "max_len": 0.34,
-       "fade_out_ms": 238.00000000000003,
-       "gain_db": -6,
-       "delay_ms": 5,
-       "lowpass": 3200,
-       "highpass": 90,
-       "drive_db": 8
-      },
-      {
-       "pack": "oga_bub-block-sound-effects",
-       "file": "punch1.wav",
-       "mode": "raw",
-       "start": 0.0077,
-       "end": 0.145,
-       "fade_in_ms": 0,
-       "max_len": 0.147,
-       "fade_out_ms": 48.1,
-       "gain_db": -6,
-       "rate": 0.95
-      }
-     ],
-     "drive_db": 5
-    },
-    {
-     "layers": [
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/AK-47/C_28P.wav",
-       "mode": "raw",
-       "start": 3.256,
-       "end": 3.407,
-       "fade_in_ms": 0,
-       "max_len": 0.13,
-       "fade_out_ms": 78.0,
-       "lowpass": 6500,
-       "drive_db": 14
-      },
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/AK-47/C_31P.wav",
-       "mode": "raw",
-       "start": 4.501,
-       "end": 4.861,
-       "fade_in_ms": 3,
-       "max_len": 0.34,
-       "fade_out_ms": 238.00000000000003,
-       "gain_db": -6,
-       "delay_ms": 5,
-       "lowpass": 3200,
-       "highpass": 90,
-       "drive_db": 8
-      },
-      {
-       "pack": "oga_bub-block-sound-effects",
-       "file": "punch1.wav",
-       "mode": "raw",
-       "start": 0.0077,
-       "end": 0.145,
-       "fade_in_ms": 0,
-       "max_len": 0.147,
-       "fade_out_ms": 48.1,
-       "gain_db": -6
-      }
-     ],
-     "drive_db": 5
-    },
-    {
-     "layers": [
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/AK-47/C_28P.wav",
-       "mode": "raw",
-       "start": 6.02,
-       "end": 6.171,
-       "fade_in_ms": 0,
-       "max_len": 0.13,
-       "fade_out_ms": 78.0,
-       "lowpass": 6500,
-       "drive_db": 14
-      },
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/AK-47/C_31P.wav",
-       "mode": "raw",
-       "start": 0.438,
-       "end": 0.781,
-       "fade_in_ms": 3,
-       "max_len": 0.34,
-       "fade_out_ms": 238.00000000000003,
-       "gain_db": -6,
-       "delay_ms": 5,
-       "rate": 0.95,
-       "lowpass": 3200,
-       "highpass": 90,
-       "drive_db": 8
-      },
-      {
-       "pack": "oga_bub-block-sound-effects",
-       "file": "punch1.wav",
-       "mode": "raw",
-       "start": 0.0077,
-       "end": 0.145,
-       "fade_in_ms": 0,
-       "max_len": 0.147,
-       "fade_out_ms": 48.1,
-       "gain_db": -6,
-       "rate": 0.9
-      }
-     ],
-     "drive_db": 5
+     "pack": "clips_sfx",
+     "file": "GUN-0389.wav",
+     "split": 2,
+     "max_len": 0.6,
+     "lowpass": 7000
     }
-   ],
-   "note": "NE-576：真的 7.62 步槍，三發各自不同；和玩家的步槍不同槍，聽得出是對面開的"
+   ]
   },
   "shot_enemy_sniper": {
    "category": "gun",
-   "volume_db": -0.0,
+   "volume_db": 2.0,
    "variants": [
     {
-     "layers": [
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/Tikka/W_29P.wav",
-       "mode": "raw",
-       "start": 0.576,
-       "end": 0.797,
-       "fade_in_ms": 0,
-       "max_len": 0.2,
-       "fade_out_ms": 120.0,
-       "drive_db": 14
-      },
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/1917/B_16P.wav",
-       "mode": "raw",
-       "start": 5.992,
-       "end": 7.062,
-       "fade_in_ms": 3,
-       "max_len": 1.05,
-       "fade_out_ms": 735.0,
-       "gain_db": -3,
-       "delay_ms": 5,
-       "lowpass": 3000,
-       "highpass": 90,
-       "drive_db": 8
-      },
-      {
-       "pack": "oga_sci-fi-sounds",
-       "file": "Audio/lowFrequency_explosion_001.ogg",
-       "mode": "raw",
-       "start": 0.0476,
-       "end": 0.479,
-       "fade_in_ms": 0,
-       "max_len": 0.35,
-       "fade_out_ms": 120,
-       "gain_db": -7,
-       "rate": 1.2
-      }
-     ],
-     "drive_db": 5
-    },
-    {
-     "layers": [
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/Tikka/W_29P.wav",
-       "mode": "raw",
-       "start": 5.664,
-       "end": 5.885,
-       "fade_in_ms": 0,
-       "max_len": 0.2,
-       "fade_out_ms": 120.0,
-       "drive_db": 14
-      },
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/Tikka/W_24P.wav",
-       "mode": "raw",
-       "start": 0.775,
-       "end": 1.845,
-       "fade_in_ms": 3,
-       "max_len": 1.05,
-       "fade_out_ms": 735.0,
-       "gain_db": -3,
-       "delay_ms": 5,
-       "lowpass": 3000,
-       "highpass": 90,
-       "drive_db": 8
-      },
-      {
-       "pack": "oga_sci-fi-sounds",
-       "file": "Audio/lowFrequency_explosion_001.ogg",
-       "mode": "raw",
-       "start": 0.0476,
-       "end": 0.479,
-       "fade_in_ms": 0,
-       "max_len": 0.35,
-       "fade_out_ms": 120,
-       "gain_db": -7,
-       "rate": 1.26
-      }
-     ],
-     "drive_db": 5
-    },
-    {
-     "layers": [
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/Tikka/W_29P.wav",
-       "mode": "raw",
-       "start": 0.576,
-       "end": 0.789,
-       "fade_in_ms": 0,
-       "max_len": 0.2,
-       "fade_out_ms": 120.0,
-       "rate": 0.96,
-       "drive_db": 14
-      },
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/Tikka/W_24P.wav",
-       "mode": "raw",
-       "start": 5.397,
-       "end": 6.467,
-       "fade_in_ms": 3,
-       "max_len": 1.05,
-       "fade_out_ms": 735.0,
-       "gain_db": -3,
-       "delay_ms": 5,
-       "lowpass": 3000,
-       "highpass": 90,
-       "drive_db": 8
-      },
-      {
-       "pack": "oga_sci-fi-sounds",
-       "file": "Audio/lowFrequency_explosion_001.ogg",
-       "mode": "raw",
-       "start": 0.0476,
-       "end": 0.479,
-       "fade_in_ms": 0,
-       "max_len": 0.35,
-       "fade_out_ms": 120,
-       "gain_db": -7,
-       "rate": 1.14
-      }
-     ],
-     "drive_db": 5
+     "pack": "clips_sfx",
+     "file": "GUN-0390.wav",
+     "split": 1,
+     "max_len": 1.4
     }
-   ],
-   "note": "NE-576：栓動步槍的尖爆裂，加一秒的長尾；兩個變體"
+   ]
   },
   "shot_enemy_heavy": {
    "category": "gun",
-   "volume_db": 1.9,
+   "volume_db": 0.0,
    "variants": [
     {
-     "layers": [
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/Mosin Nagant/M_21P.wav",
-       "mode": "raw",
-       "start": 1.033,
-       "end": 1.184,
-       "fade_in_ms": 0,
-       "max_len": 0.13,
-       "fade_out_ms": 78.0,
-       "drive_db": 14
-      },
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/Mosin Nagant/M_26P.wav",
-       "mode": "raw",
-       "start": 1.298,
-       "end": 1.558,
-       "fade_in_ms": 3,
-       "max_len": 0.24,
-       "fade_out_ms": 168.0,
-       "gain_db": -7,
-       "delay_ms": 5,
-       "lowpass": 2400,
-       "highpass": 90,
-       "drive_db": 8
-      },
-      {
-       "pack": "oga_bub-block-sound-effects",
-       "file": "punch1.wav",
-       "mode": "raw",
-       "start": 0.0077,
-       "end": 0.145,
-       "fade_in_ms": 0,
-       "max_len": 0.147,
-       "fade_out_ms": 48.1,
-       "gain_db": -3,
-       "rate": 0.85
-      }
-     ],
-     "drive_db": 5
-    },
-    {
-     "layers": [
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/Mosin Nagant/M_21P.wav",
-       "mode": "raw",
-       "start": 5.019,
-       "end": 5.17,
-       "fade_in_ms": 0,
-       "max_len": 0.13,
-       "fade_out_ms": 78.0,
-       "drive_db": 14
-      },
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/Mosin Nagant/M_26P.wav",
-       "mode": "raw",
-       "start": 6.265,
-       "end": 6.525,
-       "fade_in_ms": 3,
-       "max_len": 0.24,
-       "fade_out_ms": 168.0,
-       "gain_db": -7,
-       "delay_ms": 5,
-       "lowpass": 2400,
-       "highpass": 90,
-       "drive_db": 8
-      },
-      {
-       "pack": "oga_bub-block-sound-effects",
-       "file": "punch1.wav",
-       "mode": "raw",
-       "start": 0.0077,
-       "end": 0.145,
-       "fade_in_ms": 0,
-       "max_len": 0.147,
-       "fade_out_ms": 48.1,
-       "gain_db": -3,
-       "rate": 0.9
-      }
-     ],
-     "drive_db": 5
-    },
-    {
-     "layers": [
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/Mosin Nagant/M_21P.wav",
-       "mode": "raw",
-       "start": 9.155,
-       "end": 9.306,
-       "fade_in_ms": 0,
-       "max_len": 0.13,
-       "fade_out_ms": 78.0,
-       "drive_db": 14
-      },
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/Mosin Nagant/M_26P.wav",
-       "mode": "raw",
-       "start": 10.903,
-       "end": 11.163,
-       "fade_in_ms": 3,
-       "max_len": 0.24,
-       "fade_out_ms": 168.0,
-       "gain_db": -7,
-       "delay_ms": 5,
-       "lowpass": 2400,
-       "highpass": 90,
-       "drive_db": 8
-      },
-      {
-       "pack": "oga_bub-block-sound-effects",
-       "file": "punch1.wav",
-       "mode": "raw",
-       "start": 0.0077,
-       "end": 0.145,
-       "fade_in_ms": 0,
-       "max_len": 0.147,
-       "fade_out_ms": 48.1,
-       "gain_db": -3,
-       "rate": 0.8
-      }
-     ],
-     "drive_db": 5
-    },
-    {
-     "layers": [
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/Mosin Nagant/M_21P.wav",
-       "mode": "raw",
-       "start": 14.136,
-       "end": 14.287,
-       "fade_in_ms": 0,
-       "max_len": 0.13,
-       "fade_out_ms": 78.0,
-       "drive_db": 14
-      },
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/Mosin Nagant/M_26P.wav",
-       "mode": "raw",
-       "start": 1.298,
-       "end": 1.558,
-       "fade_in_ms": 3,
-       "max_len": 0.24,
-       "fade_out_ms": 168.0,
-       "gain_db": -7,
-       "delay_ms": 5,
-       "lowpass": 2400,
-       "highpass": 90,
-       "drive_db": 8
-      },
-      {
-       "pack": "oga_bub-block-sound-effects",
-       "file": "punch1.wav",
-       "mode": "raw",
-       "start": 0.0077,
-       "end": 0.145,
-       "fade_in_ms": 0,
-       "max_len": 0.147,
-       "fade_out_ms": 48.1,
-       "gain_db": -3,
-       "rate": 0.87
-      }
-     ],
-     "drive_db": 5
+     "pack": "clips_sfx",
+     "file": "GUN-0391.wav",
+     "split": 2,
+     "max_len": 0.7
     }
-   ],
-   "note": "NE-576：7.62 口徑長彈，四發各自不同，短尾，連射不會糊在一起"
+   ]
   },
   "shot_enemy_turret": {
    "category": "gun",
-   "volume_db": 0.3,
+   "volume_db": -3.0,
    "variants": [
     {
-     "layers": [
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/Savage 10 .300 Blackout/T_27P.wav",
-       "mode": "raw",
-       "start": 0.95,
-       "end": 1.091,
-       "fade_in_ms": 0,
-       "max_len": 0.12,
-       "fade_out_ms": 72.0,
-       "drive_db": 14
-      },
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/Tikka/W_24P.wav",
-       "mode": "raw",
-       "start": 0.875,
-       "end": 1.155,
-       "fade_in_ms": 3,
-       "max_len": 0.26,
-       "fade_out_ms": 182.0,
-       "gain_db": -9,
-       "delay_ms": 5,
-       "lowpass": 2400,
-       "highpass": 90,
-       "drive_db": 8
-      },
-      {
-       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
-       "file": "bfh1_metal_hit_05.ogg",
-       "mode": "raw",
-       "start": 0.006,
-       "end": 0.255,
-       "fade_in_ms": 0.5,
-       "max_len": 0.259,
-       "fade_out_ms": 87.2,
-       "gain_db": -6,
-       "delay_ms": 20,
-       "rate": 1.1
-      },
-      {
-       "pack": "synth_devices",
-       "file": "barrel_pass_01.wav",
-       "mode": "raw",
-       "start": 0,
-       "end": 0.12,
-       "fade_in_ms": 0.5,
-       "max_len": 0.13,
-       "fade_out_ms": 42.0,
-       "gain_db": -13,
-       "delay_ms": 60
-      }
-     ],
-     "drive_db": 5
-    },
-    {
-     "layers": [
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/Savage 10 .300 Blackout/T_27P.wav",
-       "mode": "raw",
-       "start": 4.967,
-       "end": 5.108,
-       "fade_in_ms": 0,
-       "max_len": 0.12,
-       "fade_out_ms": 72.0,
-       "drive_db": 14
-      },
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/Tikka/W_24P.wav",
-       "mode": "raw",
-       "start": 0.875,
-       "end": 1.155,
-       "fade_in_ms": 3,
-       "max_len": 0.26,
-       "fade_out_ms": 182.0,
-       "gain_db": -9,
-       "delay_ms": 5,
-       "lowpass": 2400,
-       "highpass": 90,
-       "drive_db": 8
-      },
-      {
-       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
-       "file": "bfh1_metal_hit_05.ogg",
-       "mode": "raw",
-       "start": 0.006,
-       "end": 0.255,
-       "fade_in_ms": 0.5,
-       "max_len": 0.259,
-       "fade_out_ms": 87.2,
-       "gain_db": -6,
-       "delay_ms": 20,
-       "rate": 1.16
-      },
-      {
-       "pack": "synth_devices",
-       "file": "barrel_pass_02.wav",
-       "mode": "raw",
-       "start": 0,
-       "end": 0.12,
-       "fade_in_ms": 0.5,
-       "max_len": 0.13,
-       "fade_out_ms": 42.0,
-       "gain_db": -13,
-       "delay_ms": 60
-      }
-     ],
-     "drive_db": 5
-    },
-    {
-     "layers": [
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/Savage 10 .300 Blackout/T_27P.wav",
-       "mode": "raw",
-       "start": 0.95,
-       "end": 1.097,
-       "fade_in_ms": 0,
-       "max_len": 0.12,
-       "fade_out_ms": 72.0,
-       "rate": 1.05,
-       "drive_db": 14
-      },
-      {
-       "pack": "oga_the-free-firearm-sound-library",
-       "file": "Prepared SFX Library/Tikka/W_24P.wav",
-       "mode": "raw",
-       "start": 0.875,
-       "end": 1.155,
-       "fade_in_ms": 3,
-       "max_len": 0.26,
-       "fade_out_ms": 182.0,
-       "gain_db": -9,
-       "delay_ms": 5,
-       "lowpass": 2400,
-       "highpass": 90,
-       "drive_db": 8
-      },
-      {
-       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
-       "file": "bfh1_metal_hit_05.ogg",
-       "mode": "raw",
-       "start": 0.006,
-       "end": 0.255,
-       "fade_in_ms": 0.5,
-       "max_len": 0.259,
-       "fade_out_ms": 87.2,
-       "gain_db": -6,
-       "delay_ms": 20,
-       "rate": 1.04
-      },
-      {
-       "pack": "synth_devices",
-       "file": "barrel_pass_03.wav",
-       "mode": "raw",
-       "start": 0,
-       "end": 0.12,
-       "fade_in_ms": 0.5,
-       "max_len": 0.13,
-       "fade_out_ms": 42.0,
-       "gain_db": -13,
-       "delay_ms": 60
-      }
-     ],
-     "drive_db": 5
+     "pack": "oga_gunshot-sound-effect",
+     "file": "gunshot.mp3",
+     "split": 2,
+     "max_len": 0.5,
+     "lowpass": 6500
     }
-   ],
-   "note": "NE-576：固定砲台：槍聲、鐵架震動、馬達轉一格；三個變體"
+   ]
   },
   "reload_start_pistol": {
    "category": "foley",
-   "volume_db": -0.7,
+   "volume_db": 0.0,
    "variants": [
     {
-     "layers": [
-      {
-       "pack": "fs_cc0-gun-handling",
-       "file": "276959_5172328-hq.mp3",
-       "mode": "raw",
-       "start": 0.1361,
-       "end": 0.294,
-       "fade_in_ms": 0.5,
-       "max_len": 0.168,
-       "fade_out_ms": 55.3,
-       "lowpass": 8000
-      },
-      {
-       "pack": "oga_87-clickety-clips",
-       "file": "click29.wav",
-       "mode": "raw",
-       "start": 0.0099,
-       "end": 0.195,
-       "fade_in_ms": 0.5,
-       "max_len": 0.195,
-       "fade_out_ms": 64.8,
-       "gain_db": -9
-      }
-     ]
-    },
-    {
-     "layers": [
-      {
-       "pack": "fs_cc0-gun-handling",
-       "file": "432139_7549712-hq.mp3",
-       "mode": "raw",
-       "start": 0.0172,
-       "end": 0.2,
-       "fade_in_ms": 0.5,
-       "max_len": 0.193,
-       "fade_out_ms": 64.0,
-       "lowpass": 8000
-      },
-      {
-       "pack": "oga_87-clickety-clips",
-       "file": "click29.wav",
-       "mode": "raw",
-       "start": 0.0099,
-       "end": 0.195,
-       "fade_in_ms": 0.5,
-       "max_len": 0.195,
-       "fade_out_ms": 64.8,
-       "gain_db": -9,
-       "rate": 1.08
-      }
-     ]
+     "pack": "clips_sfx",
+     "file": "RLD-0077.wav"
     }
-   ],
-   "note": "NE-576：按下退匣鈕、彈匣滑出，0.15 秒內；加一點握把的低音，不再只有高頻"
+   ]
   },
   "reload_mid_pistol": {
    "category": "foley",
-   "volume_db": -0.8,
+   "volume_db": 0.0,
    "variants": [
     {
-     "layers": [
-      {
-       "pack": "fs_cc0-gun-handling",
-       "file": "276959_5172328-hq.mp3",
-       "mode": "raw",
-       "start": 0.8513,
-       "end": 1.088,
-       "fade_in_ms": 0.5,
-       "max_len": 0.247,
-       "fade_out_ms": 82.8,
-       "lowpass": 8000,
-       "gain_db": 0
-      },
-      {
-       "pack": "oga_87-clickety-clips",
-       "file": "click29.wav",
-       "mode": "raw",
-       "start": 0.0099,
-       "end": 0.195,
-       "fade_in_ms": 0.5,
-       "max_len": 0.195,
-       "fade_out_ms": 64.8,
-       "gain_db": -9,
-       "delay_ms": 90
-      }
-     ],
-     "gain_db": -0.6
-    },
-    {
-     "layers": [
-      {
-       "pack": "fs_cc0-gun-handling",
-       "file": "432139_7549712-hq.mp3",
-       "mode": "raw",
-       "start": 0.621,
-       "end": 0.803,
-       "fade_in_ms": 0.5,
-       "max_len": 0.192,
-       "fade_out_ms": 63.7,
-       "lowpass": 8000,
-       "gain_db": 0
-      },
-      {
-       "pack": "oga_87-clickety-clips",
-       "file": "click29.wav",
-       "mode": "raw",
-       "start": 0.0099,
-       "end": 0.195,
-       "fade_in_ms": 0.5,
-       "max_len": 0.195,
-       "fade_out_ms": 64.8,
-       "gain_db": -9,
-       "delay_ms": 60,
-       "rate": 1.08
-      }
-     ],
-     "gain_db": 0.6
+     "pack": "clips_sfx",
+     "file": "RLD-0078.wav"
     }
-   ],
-   "note": "NE-576：彈匣推進去再拍到底，和退匣同一把槍；起音對上動作"
+   ]
   },
   "reload_done_pistol": {
    "category": "foley",
-   "volume_db": 4.3,
+   "volume_db": 0.0,
    "variants": [
     {
-     "layers": [
-      {
-       "pack": "fs_cc0-gun-handling",
-       "file": "276959_5172328-hq.mp3",
-       "mode": "raw",
-       "start": 1.7028,
-       "end": 1.851,
-       "fade_in_ms": 0.5,
-       "max_len": 0.158,
-       "fade_out_ms": 51.9,
-       "lowpass": 7500,
-       "gain_db": 0
-      },
-      {
-       "pack": "oga_87-clickety-clips",
-       "file": "click29.wav",
-       "mode": "raw",
-       "start": 0.0099,
-       "end": 0.195,
-       "fade_in_ms": 0.5,
-       "max_len": 0.195,
-       "fade_out_ms": 64.8,
-       "gain_db": -7
-      }
-     ],
-     "gain_db": -0.8
-    },
-    {
-     "layers": [
-      {
-       "pack": "fs_cc0-gun-handling",
-       "file": "432139_7549712-hq.mp3",
-       "mode": "raw",
-       "start": 1.2952,
-       "end": 1.387,
-       "fade_in_ms": 0.5,
-       "max_len": 0.102,
-       "fade_out_ms": 32.1,
-       "lowpass": 7500,
-       "gain_db": 0
-      },
-      {
-       "pack": "oga_87-clickety-clips",
-       "file": "click29.wav",
-       "mode": "raw",
-       "start": 0.0099,
-       "end": 0.195,
-       "fade_in_ms": 0.5,
-       "max_len": 0.195,
-       "fade_out_ms": 64.8,
-       "gain_db": -7,
-       "rate": 1.08
-      }
-     ],
-     "gain_db": 0.8
+     "pack": "clips_sfx",
+     "file": "RLD-0079.wav"
     }
-   ],
-   "note": "NE-576：滑套往前回位，短而實；切掉 7.5 kHz 以上，加本體"
+   ]
   },
   "reload_start_rifle": {
    "category": "foley",
@@ -4659,197 +3132,143 @@
   },
   "melee_glaive_swing_a": {
    "category": "foley",
-   "volume_db": 2.8,
-   "variants": [
-    {
-     "layers": [
-      {
-       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
-       "file": "swosh-24.flac",
-       "mode": "raw",
-       "start": 0.0329,
-       "end": 0.7,
-       "fade_in_ms": 14,
-       "max_len": 0.34,
-       "fade_out_ms": 119.0
-      },
-      {
-       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
-       "file": "swosh-12.flac",
-       "mode": "raw",
-       "start": 0.0108,
-       "end": 0.21,
-       "fade_in_ms": 14,
-       "max_len": 0.3,
-       "fade_out_ms": 69.7,
-       "gain_db": -4
-      },
-      {
-       "pack": "synth_devices",
-       "file": "arc_sweep_01.wav",
-       "mode": "raw",
-       "start": 0.0,
-       "end": 0.3,
-       "fade_in_ms": 0.5,
-       "max_len": 0.31,
-       "fade_out_ms": 105.0,
-       "gain_db": -4
-      }
-     ]
-    }
-   ],
-   "note": "NE-576：長桿的風聲，電弧掃過面前；頂點對上刺出"
-  },
-  "melee_glaive_swing_b": {
-   "category": "foley",
-   "volume_db": 3.1,
-   "variants": [
-    {
-     "layers": [
-      {
-       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
-       "file": "swosh-37.flac",
-       "mode": "raw",
-       "start": 0.067,
-       "end": 0.559,
-       "fade_in_ms": 14,
-       "max_len": 0.34,
-       "fade_out_ms": 119.0
-      },
-      {
-       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
-       "file": "swosh-16.flac",
-       "mode": "raw",
-       "start": 0.0065,
-       "end": 0.369,
-       "fade_in_ms": 14,
-       "max_len": 0.3,
-       "fade_out_ms": 105.0,
-       "gain_db": -4
-      },
-      {
-       "pack": "synth_devices",
-       "file": "arc_sweep_02.wav",
-       "mode": "raw",
-       "start": 0.0,
-       "end": 0.3,
-       "fade_in_ms": 0.5,
-       "max_len": 0.31,
-       "fade_out_ms": 105.0,
-       "gain_db": -4
-      }
-     ]
-    }
-   ],
-   "note": "NE-576：另一段風聲與電弧，和第一下輪流"
-  },
-  "melee_glaive_swing_heavy": {
-   "category": "foley",
    "volume_db": 3.2,
    "variants": [
     {
      "layers": [
       {
-       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
-       "file": "swosh-33.flac",
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R26-31-Large Sword Whooshes.mp3",
        "mode": "raw",
-       "start": 0,
-       "end": 0.589,
-       "fade_in_ms": 14,
-       "max_len": 0.55,
-       "fade_out_ms": 120,
-       "rate": 0.85
-      },
-      {
-       "pack": "fs_cc0-sword-cut",
-       "file": "840717_18136826-hq.mp3",
-       "mode": "raw",
-       "start": 0.0731,
-       "end": 0.449,
-       "fade_in_ms": 14,
-       "max_len": 0.4,
-       "fade_out_ms": 120,
-       "gain_db": -8,
-       "rate": 0.7
-      },
-      {
-       "pack": "synth_devices",
-       "file": "arc_sweep_03.wav",
-       "mode": "raw",
-       "start": 0.0,
-       "end": 0.5,
-       "fade_in_ms": 0.5,
-       "max_len": 0.51,
-       "fade_out_ms": 120,
-       "gain_db": -2
-      }
-     ]
-    }
-   ],
-   "note": "NE-576：大範圍橫掃，電弧在頂點炸開一下"
-  },
-  "melee_glaive_hit": {
-   "category": "impact",
-   "volume_db": -2.2,
-   "bus": "HitNear",
-   "note": "NE-600：全部用真實錄音重做，不含合成音與卡通拳擊素材",
-   "variants": [
-    {
-     "layers": [
-      {
-       "pack": "fs_cc0-sword-cut",
-       "file": "702942_1823770-hq.mp3",
-       "mode": "raw",
-       "start": 0.0868,
-       "fade_in_ms": 1.5,
-       "max_len": 0.162,
-       "fade_out_ms": 108.0,
-       "gain_db": -2,
-       "lowpass": 4800,
-       "highpass": 250,
-       "rate": 0.9
-      },
-      {
-       "pack": "ia_red-library-fights",
-       "file": "R15-20-Padded Hits.mp3",
-       "mode": "raw",
-       "start": 4.9468,
-       "fade_in_ms": 1.5,
-       "max_len": 0.22,
-       "fade_out_ms": 140,
+       "start": 9.8734,
+       "fade_in_ms": 70,
+       "max_len": 0.3344,
+       "fade_out_ms": 190,
        "gain_db": 0,
-       "lowpass": 1700
-      },
-      {
-       "pack": "fs_cc0-headshot",
-       "file": "147993_2610233-hq.mp3",
-       "mode": "raw",
-       "start": 0.2434,
-       "fade_in_ms": 1.5,
-       "max_len": 0.13,
-       "fade_out_ms": 78.0,
-       "gain_db": -9,
-       "lowpass": 3000,
-       "delay_ms": 12
+       "rate": 0.88
       }
      ],
-     "drive_db": 2,
-     "gain_db": -1.6
+     "drive_db": 2
     },
     {
      "layers": [
       {
-       "pack": "fs_cc0-sword-cut",
-       "file": "443762_7262854-hq.mp3",
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R26-31-Large Sword Whooshes.mp3",
        "mode": "raw",
-       "start": 0.0469,
+       "start": 5.852,
+       "fade_in_ms": 70,
+       "max_len": 0.3344,
+       "fade_out_ms": 190,
+       "gain_db": 0,
+       "rate": 0.88
+      }
+     ],
+     "drive_db": 2
+    }
+   ],
+   "note": "NE-668：使用者選的 B，長桿大刀揮過去的風聲"
+  },
+  "melee_glaive_swing_b": {
+   "category": "foley",
+   "volume_db": 2.5,
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R26-31-Large Sword Whooshes.mp3",
+       "mode": "raw",
+       "start": 13.7525,
+       "fade_in_ms": 70,
+       "max_len": 0.3344,
+       "fade_out_ms": 190,
+       "gain_db": 0,
+       "rate": 0.88
+      }
+     ],
+     "drive_db": 2
+    }
+   ],
+   "note": "NE-668：使用者選的 B，另一次揮動，和第一下輪流"
+  },
+  "melee_glaive_swing_heavy": {
+   "category": "foley",
+   "volume_db": 4.1,
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R26-31-Large Sword Whooshes.mp3",
+       "mode": "raw",
+       "start": 9.8734,
+       "fade_in_ms": 95,
+       "max_len": 0.4144,
+       "fade_out_ms": 280,
+       "gain_db": 0,
+       "lowpass": 5200,
+       "rate": 0.74
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R26-31-Large Sword Whooshes.mp3",
+       "mode": "raw",
+       "start": 13.7525,
+       "fade_in_ms": 95,
+       "max_len": 0.4144,
+       "fade_out_ms": 280,
+       "gain_db": 0,
+       "lowpass": 5200,
+       "rate": 0.74
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R26-31-Large Sword Whooshes.mp3",
+       "mode": "raw",
+       "start": 5.852,
+       "fade_in_ms": 95,
+       "max_len": 0.4144,
+       "fade_out_ms": 280,
+       "gain_db": 0,
+       "lowpass": 5200,
+       "rate": 0.74
+      }
+     ],
+     "drive_db": 2
+    }
+   ],
+   "note": "NE-668：使用者選的 B，整支桿子橫掃：同一批揮動，更慢更低"
+  },
+  "melee_glaive_hit": {
+   "category": "impact",
+   "volume_db": -5.1,
+   "bus": "HitNear",
+   "note": "NE-668：使用者選的 B，刃打進身體，帶一點金屬餘音",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R26-33-Single Large Sword Hits.mp3",
+       "mode": "raw",
+       "start": 0.7472,
        "fade_in_ms": 1.5,
-       "max_len": 0.162,
-       "fade_out_ms": 108.0,
-       "gain_db": -2,
-       "lowpass": 4800,
-       "highpass": 250,
-       "rate": 0.9
+       "max_len": 0.33,
+       "fade_out_ms": 260,
+       "gain_db": -5,
+       "lowpass": 6500,
+       "highpass": 250
       },
       {
        "pack": "ia_red-library-fights",
@@ -4860,38 +3279,24 @@
        "max_len": 0.22,
        "fade_out_ms": 140,
        "gain_db": 0,
-       "lowpass": 1700
-      },
-      {
-       "pack": "oga_deep-bone-crackbreak-sfx",
-       "file": "Deep Break 8.wav",
-       "mode": "raw",
-       "start": 0.1896,
-       "fade_in_ms": 1.5,
-       "max_len": 0.13,
-       "fade_out_ms": 78.0,
-       "gain_db": -9,
-       "lowpass": 3000,
-       "delay_ms": 12
+       "lowpass": 1800
       }
      ],
-     "drive_db": 2,
-     "gain_db": -1.8
+     "drive_db": 2
     },
     {
      "layers": [
       {
-       "pack": "oga_fleshy-bone-breaksnap-sfx",
-       "file": "Wet Break 9.wav",
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R26-33-Single Large Sword Hits.mp3",
        "mode": "raw",
-       "start": 0.0858,
+       "start": 5.0744,
        "fade_in_ms": 1.5,
-       "max_len": 0.162,
-       "fade_out_ms": 108.0,
-       "gain_db": -2,
-       "lowpass": 4800,
-       "highpass": 250,
-       "rate": 0.9
+       "max_len": 0.33,
+       "fade_out_ms": 260,
+       "gain_db": -5,
+       "lowpass": 6500,
+       "highpass": 250
       },
       {
        "pack": "ia_red-library-fights",
@@ -4902,38 +3307,24 @@
        "max_len": 0.22,
        "fade_out_ms": 140,
        "gain_db": 0,
-       "lowpass": 1700
-      },
-      {
-       "pack": "oga_fleshy-bone-breaksnap-sfx",
-       "file": "Wet Break 9.wav",
-       "mode": "raw",
-       "start": 0.0858,
-       "fade_in_ms": 1.5,
-       "max_len": 0.13,
-       "fade_out_ms": 78.0,
-       "gain_db": -9,
-       "lowpass": 3000,
-       "delay_ms": 12
+       "lowpass": 1800
       }
      ],
-     "drive_db": 2,
-     "gain_db": -1.4
+     "drive_db": 2
     },
     {
      "layers": [
       {
-       "pack": "fs_cc0-sword-cut",
-       "file": "395373_1675920-hq.mp3",
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R26-33-Single Large Sword Hits.mp3",
        "mode": "raw",
-       "start": 0.2095,
+       "start": 14.2664,
        "fade_in_ms": 1.5,
-       "max_len": 0.162,
-       "fade_out_ms": 108.0,
-       "gain_db": -2,
-       "lowpass": 4800,
-       "highpass": 250,
-       "rate": 0.9
+       "max_len": 0.33,
+       "fade_out_ms": 260,
+       "gain_db": -5,
+       "lowpass": 6500,
+       "highpass": 250
       },
       {
        "pack": "ia_red-library-fights",
@@ -4944,38 +3335,24 @@
        "max_len": 0.22,
        "fade_out_ms": 140,
        "gain_db": 0,
-       "lowpass": 1700
-      },
-      {
-       "pack": "oga_deep-bone-crackbreak-sfx",
-       "file": "Deep Break 3.wav",
-       "mode": "raw",
-       "start": 0.1696,
-       "fade_in_ms": 1.5,
-       "max_len": 0.13,
-       "fade_out_ms": 78.0,
-       "gain_db": -9,
-       "lowpass": 3000,
-       "delay_ms": 12
+       "lowpass": 1800
       }
      ],
-     "drive_db": 2,
-     "gain_db": 0.0
+     "drive_db": 2
     },
     {
      "layers": [
       {
-       "pack": "fs_cc0-sword-cut",
-       "file": "411122_1424100-hq.mp3",
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R26-33-Single Large Sword Hits.mp3",
        "mode": "raw",
-       "start": 0.0678,
+       "start": 18.5863,
        "fade_in_ms": 1.5,
-       "max_len": 0.162,
-       "fade_out_ms": 108.0,
-       "gain_db": -2,
-       "lowpass": 4800,
-       "highpass": 250,
-       "rate": 0.9
+       "max_len": 0.33,
+       "fade_out_ms": 260,
+       "gain_db": -5,
+       "lowpass": 6500,
+       "highpass": 250
       },
       {
        "pack": "ia_red-library-impacts",
@@ -4986,132 +3363,61 @@
        "max_len": 0.22,
        "fade_out_ms": 140,
        "gain_db": 0,
-       "lowpass": 1700
-      },
-      {
-       "pack": "oga_fleshy-bone-breaksnap-sfx",
-       "file": "Wet Break 10.wav",
-       "mode": "raw",
-       "start": 0.4101,
-       "fade_in_ms": 1.5,
-       "max_len": 0.13,
-       "fade_out_ms": 78.0,
-       "gain_db": -9,
-       "lowpass": 3000,
-       "delay_ms": 12
+       "lowpass": 1800
       }
      ],
-     "drive_db": 2,
-     "gain_db": -1.1
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R26-33-Single Large Sword Hits.mp3",
+       "mode": "raw",
+       "start": 23.4245,
+       "fade_in_ms": 1.5,
+       "max_len": 0.33,
+       "fade_out_ms": 260,
+       "gain_db": -5,
+       "lowpass": 6500,
+       "highpass": 250
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R15-20-Padded Hits.mp3",
+       "mode": "raw",
+       "start": 4.9468,
+       "fade_in_ms": 1.5,
+       "max_len": 0.22,
+       "fade_out_ms": 140,
+       "gain_db": 0,
+       "lowpass": 1800
+      }
+     ],
+     "drive_db": 2
     }
    ]
   },
   "melee_glaive_hit_heavy": {
    "category": "impact",
-   "volume_db": -1.6,
+   "volume_db": -4.7,
    "bus": "HitNear",
-   "note": "NE-600：全部用真實錄音重做，不含合成音與卡通拳擊素材",
+   "note": "NE-668：使用者選的 B，重擊：更低更長，底下多一記悶響",
    "variants": [
     {
      "layers": [
       {
-       "pack": "fs_cc0-sword-cut",
-       "file": "443762_7262854-hq.mp3",
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R26-33-Single Large Sword Hits.mp3",
        "mode": "raw",
-       "start": 0.0469,
+       "start": 14.2664,
        "fade_in_ms": 1.5,
-       "max_len": 0.1955,
-       "fade_out_ms": 138.0,
-       "gain_db": -3,
-       "lowpass": 4200,
+       "max_len": 0.3956,
+       "fade_out_ms": 350,
+       "gain_db": -5,
+       "lowpass": 5200,
        "highpass": 200,
-       "rate": 0.85
-      },
-      {
-       "pack": "ia_red-library-fights",
-       "file": "R15-20-Padded Hits.mp3",
-       "mode": "raw",
-       "start": 3.1399,
-       "fade_in_ms": 1.5,
-       "max_len": 0.276,
-       "fade_out_ms": 190,
-       "gain_db": 0,
-       "lowpass": 1500,
-       "rate": 0.92
-      },
-      {
-       "pack": "oga_deep-bone-crackbreak-sfx",
-       "file": "Deep Break 8.wav",
-       "mode": "raw",
-       "start": 0.1896,
-       "fade_in_ms": 1.5,
-       "max_len": 0.17,
-       "fade_out_ms": 102.0,
-       "gain_db": -7,
-       "lowpass": 2600,
-       "delay_ms": 15
-      }
-     ],
-     "drive_db": 2,
-     "gain_db": -1.6
-    },
-    {
-     "layers": [
-      {
-       "pack": "oga_fleshy-bone-breaksnap-sfx",
-       "file": "Wet Break 9.wav",
-       "mode": "raw",
-       "start": 0.0858,
-       "fade_in_ms": 1.5,
-       "max_len": 0.1955,
-       "fade_out_ms": 138.0,
-       "gain_db": -3,
-       "lowpass": 4200,
-       "highpass": 200,
-       "rate": 0.85
-      },
-      {
-       "pack": "ia_red-library-fights",
-       "file": "R15-23-Short, Quick Hits.mp3",
-       "mode": "raw",
-       "start": 7.5658,
-       "fade_in_ms": 1.5,
-       "max_len": 0.276,
-       "fade_out_ms": 190,
-       "gain_db": 0,
-       "lowpass": 1500,
-       "rate": 0.92
-      },
-      {
-       "pack": "oga_fleshy-bone-breaksnap-sfx",
-       "file": "Wet Break 9.wav",
-       "mode": "raw",
-       "start": 0.0858,
-       "fade_in_ms": 1.5,
-       "max_len": 0.17,
-       "fade_out_ms": 102.0,
-       "gain_db": -7,
-       "lowpass": 2600,
-       "delay_ms": 15
-      }
-     ],
-     "drive_db": 2,
-     "gain_db": -1.7
-    },
-    {
-     "layers": [
-      {
-       "pack": "fs_cc0-sword-cut",
-       "file": "395373_1675920-hq.mp3",
-       "mode": "raw",
-       "start": 0.2095,
-       "fade_in_ms": 1.5,
-       "max_len": 0.1955,
-       "fade_out_ms": 138.0,
-       "gain_db": -3,
-       "lowpass": 4200,
-       "highpass": 200,
-       "rate": 0.85
+       "rate": 0.86
       },
       {
        "pack": "ia_red-library-fights",
@@ -5119,42 +3425,41 @@
        "mode": "raw",
        "start": 14.947,
        "fade_in_ms": 1.5,
-       "max_len": 0.276,
-       "fade_out_ms": 190,
+       "max_len": 0.2624,
+       "fade_out_ms": 200,
        "gain_db": 0,
-       "lowpass": 1500,
-       "rate": 0.92
+       "lowpass": 1400,
+       "rate": 0.82
       },
       {
-       "pack": "oga_deep-bone-crackbreak-sfx",
-       "file": "Deep Break 3.wav",
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
        "mode": "raw",
-       "start": 0.1696,
+       "start": 5.9585,
        "fade_in_ms": 1.5,
-       "max_len": 0.17,
-       "fade_out_ms": 102.0,
-       "gain_db": -7,
-       "lowpass": 2600,
-       "delay_ms": 15
+       "max_len": 0.168,
+       "fade_out_ms": 130,
+       "gain_db": -4,
+       "lowpass": 700,
+       "rate": 0.8
       }
      ],
-     "drive_db": 2,
-     "gain_db": 0.0
+     "drive_db": 2
     },
     {
      "layers": [
       {
-       "pack": "fs_cc0-sword-cut",
-       "file": "411122_1424100-hq.mp3",
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R26-33-Single Large Sword Hits.mp3",
        "mode": "raw",
-       "start": 0.0678,
+       "start": 18.5863,
        "fade_in_ms": 1.5,
-       "max_len": 0.1955,
-       "fade_out_ms": 138.0,
-       "gain_db": -3,
-       "lowpass": 4200,
+       "max_len": 0.3956,
+       "fade_out_ms": 350,
+       "gain_db": -5,
+       "lowpass": 5200,
        "highpass": 200,
-       "rate": 0.85
+       "rate": 0.86
       },
       {
        "pack": "ia_red-library-impacts",
@@ -5162,42 +3467,41 @@
        "mode": "raw",
        "start": 10.6229,
        "fade_in_ms": 1.5,
-       "max_len": 0.276,
-       "fade_out_ms": 190,
+       "max_len": 0.2624,
+       "fade_out_ms": 200,
        "gain_db": 0,
-       "lowpass": 1500,
-       "rate": 0.92
+       "lowpass": 1400,
+       "rate": 0.82
       },
       {
-       "pack": "oga_fleshy-bone-breaksnap-sfx",
-       "file": "Wet Break 10.wav",
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
        "mode": "raw",
-       "start": 0.4101,
+       "start": 7.1098,
        "fade_in_ms": 1.5,
-       "max_len": 0.17,
-       "fade_out_ms": 102.0,
-       "gain_db": -7,
-       "lowpass": 2600,
-       "delay_ms": 15
+       "max_len": 0.168,
+       "fade_out_ms": 130,
+       "gain_db": -4,
+       "lowpass": 700,
+       "rate": 0.8
       }
      ],
-     "drive_db": 2,
-     "gain_db": -1.2
+     "drive_db": 2
     },
     {
      "layers": [
       {
-       "pack": "fs_cc0-sword-cut",
-       "file": "702942_1823770-hq.mp3",
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R26-33-Single Large Sword Hits.mp3",
        "mode": "raw",
-       "start": 0.0868,
+       "start": 23.4245,
        "fade_in_ms": 1.5,
-       "max_len": 0.1955,
-       "fade_out_ms": 138.0,
-       "gain_db": -3,
-       "lowpass": 4200,
+       "max_len": 0.3956,
+       "fade_out_ms": 350,
+       "gain_db": -5,
+       "lowpass": 5200,
        "highpass": 200,
-       "rate": 0.85
+       "rate": 0.86
       },
       {
        "pack": "ia_red-library-fights",
@@ -5205,27 +3509,110 @@
        "mode": "raw",
        "start": 4.9468,
        "fade_in_ms": 1.5,
-       "max_len": 0.276,
-       "fade_out_ms": 190,
+       "max_len": 0.2624,
+       "fade_out_ms": 200,
        "gain_db": 0,
-       "lowpass": 1500,
-       "rate": 0.92
+       "lowpass": 1400,
+       "rate": 0.82
       },
       {
-       "pack": "fs_cc0-headshot",
-       "file": "774962_5287430-hq.mp3",
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
        "mode": "raw",
-       "start": 0.001,
+       "start": 9.992,
        "fade_in_ms": 1.5,
-       "max_len": 0.17,
-       "fade_out_ms": 102.0,
-       "gain_db": -7,
-       "lowpass": 2600,
-       "delay_ms": 15
+       "max_len": 0.168,
+       "fade_out_ms": 130,
+       "gain_db": -4,
+       "lowpass": 700,
+       "rate": 0.8
       }
      ],
-     "drive_db": 2,
-     "gain_db": -1.6
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R26-33-Single Large Sword Hits.mp3",
+       "mode": "raw",
+       "start": 0.7472,
+       "fade_in_ms": 1.5,
+       "max_len": 0.3956,
+       "fade_out_ms": 350,
+       "gain_db": -5,
+       "lowpass": 5200,
+       "highpass": 200,
+       "rate": 0.86
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R15-20-Padded Hits.mp3",
+       "mode": "raw",
+       "start": 3.1399,
+       "fade_in_ms": 1.5,
+       "max_len": 0.2624,
+       "fade_out_ms": 200,
+       "gain_db": 0,
+       "lowpass": 1400,
+       "rate": 0.82
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 12.9835,
+       "fade_in_ms": 1.5,
+       "max_len": 0.168,
+       "fade_out_ms": 130,
+       "gain_db": -4,
+       "lowpass": 700,
+       "rate": 0.8
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-weapons-swords",
+       "file": "R26-33-Single Large Sword Hits.mp3",
+       "mode": "raw",
+       "start": 5.0744,
+       "fade_in_ms": 1.5,
+       "max_len": 0.3956,
+       "fade_out_ms": 350,
+       "gain_db": -5,
+       "lowpass": 5200,
+       "highpass": 200,
+       "rate": 0.86
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R15-23-Short, Quick Hits.mp3",
+       "mode": "raw",
+       "start": 7.5658,
+       "fade_in_ms": 1.5,
+       "max_len": 0.2624,
+       "fade_out_ms": 200,
+       "gain_db": 0,
+       "lowpass": 1400,
+       "rate": 0.82
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 14.7545,
+       "fade_in_ms": 1.5,
+       "max_len": 0.168,
+       "fade_out_ms": 130,
+       "gain_db": -4,
+       "lowpass": 700,
+       "rate": 0.8
+      }
+     ],
+     "drive_db": 2
     }
    ]
   },

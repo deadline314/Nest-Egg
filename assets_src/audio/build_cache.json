@@ -2078,44 +2078,44 @@
    "sha1": "c852fe99519d0fbe302c374ddf135e6c92ba1771"
   },
   "audio/sfx/melee_glaive_hit_01.ogg": {
-   "fp": "56b5cbc35d50a49bd4a42fe0c7484a3c7a06beff",
-   "sha1": "e25f47f04f1dbb739ca861e4b3b0f8901a16eb1d"
+   "fp": "38efb3ac9b3cbe94821b0472351ce72a61de3520",
+   "sha1": "59eb646e681837b6aa0ad459433e5dcfca6349a2"
   },
   "audio/sfx/melee_glaive_hit_02.ogg": {
-   "fp": "b7c662757a325abe56fc65ebc6477e623db0dd6e",
-   "sha1": "9ec96ac06c4fc4510beb7ba94b49522b03d8608b"
+   "fp": "40f62cacebacbe5000752de2a7df6cde961455bf",
+   "sha1": "eed84c17e5bdce16c72bd5c1ce535b5c8b7a0d88"
   },
   "audio/sfx/melee_glaive_hit_03.ogg": {
-   "fp": "cd988c881bf37455bde733d84df3b86908307bd1",
-   "sha1": "100cfb7cd8f523edce1d7b8c5231b4572f6ce12a"
+   "fp": "63292135ec2d5533cb3415977289ff9c01461bef",
+   "sha1": "bae32cee4f8edab23d9191c9dd058230c724d0b7"
   },
   "audio/sfx/melee_glaive_hit_04.ogg": {
-   "fp": "f04ce727774121d3432d98a8c2f3b3ffef7a0fbe",
-   "sha1": "7d8d8ee076ecaf3ee3db3eb947e2dbbbe2c93ce3"
+   "fp": "b1463426f4f1e393c28909205d65c616bd4478c1",
+   "sha1": "8be85b045ab9ef166d784fd6a4524edf33f8494f"
   },
   "audio/sfx/melee_glaive_hit_05.ogg": {
-   "fp": "0f8fe3f78d98eed67ebf4497d97390b118c2e4fe",
-   "sha1": "38cdfe2704328f1ac438730bd1d1ac245429ded9"
+   "fp": "021f251ed8b2d93a0ae29385cea8af126af419c5",
+   "sha1": "a366069cac12077182fa9fd1d01e870ad419b8f2"
   },
   "audio/sfx/melee_glaive_hit_heavy_01.ogg": {
-   "fp": "d1fb0d5bd8fcfea33274b1395d77143fc9519ce2",
-   "sha1": "df613edd83b11779cb570594648e9966b0f71309"
+   "fp": "c24741f48e004e2cab362354521908aa27047d1e",
+   "sha1": "9ce9850776959ce5be6c236ef97cb3c9d9594966"
   },
   "audio/sfx/melee_glaive_hit_heavy_02.ogg": {
-   "fp": "959137223622f4f76ea8aa3ad05e780e454c552e",
-   "sha1": "6b655d9c62bc2e96bbb52a60052bd4de0d0e9fa3"
+   "fp": "079acc339ded1d07e97dc3f5936477dde49b53a6",
+   "sha1": "34716cbcb760b31c30b5c0ecf985780b4ae9e580"
   },
   "audio/sfx/melee_glaive_hit_heavy_03.ogg": {
-   "fp": "a0f07100f3bb2391c8d15988a17364931b1a6913",
-   "sha1": "a1ae7ecf53a6bbd43865f9dd3cf8266924b5159b"
+   "fp": "e315a94be39e54d1e9e225c5d3704f299b124145",
+   "sha1": "028c4b14535dad02d0b1247ffabd04b4bb897ebc"
   },
   "audio/sfx/melee_glaive_hit_heavy_04.ogg": {
-   "fp": "8bbaf632bb517ab9b74866f28092bdf71a2dfb91",
-   "sha1": "73dda99995ce4898cda10df38b1d5f56f3d1d2df"
+   "fp": "be2b8283004eca518c81cd18db6b67d80c7a5456",
+   "sha1": "5675180495a878ee7490e2aec3017c9a6b523a0e"
   },
   "audio/sfx/melee_glaive_hit_heavy_05.ogg": {
-   "fp": "bfc08a51e22705db3ed3feeb3c649063c6564e7c",
-   "sha1": "37e448fa87e0e7ae635d9c03d39f35cc21c79701"
+   "fp": "45dbe4890adf74d63e5739ecf29dd3831107a237",
+   "sha1": "1506851ee990e89184733e99be52dda4857f0197"
   },
   "audio/sfx/melee_glaive_idle_01.ogg": {
    "fp": "8de8f425eb35a39bc4333dea170ac9b25068ccfe",
@@ -2138,16 +2138,28 @@
    "sha1": "9200b6d5f318c6f12b85d3ed17a88d648766c7c3"
   },
   "audio/sfx/melee_glaive_swing_a_01.ogg": {
-   "fp": "1743519e6ea6e0b71a7fec8e724ae49153ee1630",
-   "sha1": "09bc25668f204a8901d791b9f065f6c3fcd197aa"
+   "fp": "1a31a58a2d0967d0b5b3c33657ff09411ce19dbb",
+   "sha1": "62bcd9dc1c87b3b9d764a1f2be8193feea7e5743"
+  },
+  "audio/sfx/melee_glaive_swing_a_02.ogg": {
+   "fp": "f7a8b52bd4ea26e9de219f0a5f3ef3ad4df5b27e",
+   "sha1": "3bb4a6621afe21d20c2e114f3a388b927bdeaf56"
   },
   "audio/sfx/melee_glaive_swing_b_01.ogg": {
-   "fp": "e6a214aeea6833a0448add4b66c4267dd28613b6",
-   "sha1": "e70be8f10f3520b0d1cbbd27a2ea04eed31f7a1c"
+   "fp": "96e40e596b4518694cccf332b170e4c95abc2086",
+   "sha1": "9a8afe599f7491ce3e375de71db12ee780bbfe58"
   },
   "audio/sfx/melee_glaive_swing_heavy_01.ogg": {
-   "fp": "a70eeb3e5e9748d0aa12f2dee535c70b9fc4c5b5",
-   "sha1": "ac0557f1f735bdbab50714409d67ab858224f0d0"
+   "fp": "9cc82ee92f1dac7f4cdf70f26383b48c50dc575b",
+   "sha1": "14bb35baacfbf0933063fe59764c71e296480f7f"
+  },
+  "audio/sfx/melee_glaive_swing_heavy_02.ogg": {
+   "fp": "8e1ad3a67a30da0b867653fc8bd62630682081bf",
+   "sha1": "ec12190f32811cdb53fb21215915ebe86b0fa197"
+  },
+  "audio/sfx/melee_glaive_swing_heavy_03.ogg": {
+   "fp": "e0b0c219dd4dee9e46fd6d3aac15ae46a755f7e5",
+   "sha1": "2c0c4fdd4b9e3f2d69bb8313ea76e194cd137393"
   },
   "audio/sfx/melee_hit_01.ogg": {
    "fp": "88c1eca9b74eacbf5bd70b35013a61d32ce26758",
@@ -2750,12 +2762,8 @@
    "sha1": "ca0daa155318af04ae0769931f1e78027a413050"
   },
   "audio/sfx/reload_done_pistol_01.ogg": {
-   "fp": "ce1f009282ec44741a36145431e89bf93310cb08",
-   "sha1": "f4aa3ba0ea9cd3246d3196efe741ddf25221a82e"
-  },
-  "audio/sfx/reload_done_pistol_02.ogg": {
-   "fp": "92e4a6b81533cb1e23b8507896888de3e382d81b",
-   "sha1": "bced919fc09e0fca45d36d471f89b2f3d33b691b"
+   "fp": "f6aeadae3bfc6ad777b27e24bad490886ecf9a53",
+   "sha1": "34a9426822c4a545681b232d8f6b066ca7d950b5"
   },
   "audio/sfx/reload_done_rifle_01.ogg": {
    "fp": "605e50e574e02b2acc1bd682e6ff1cee35884951",
@@ -2802,12 +2810,8 @@
    "sha1": "94d32bb003cd6ddd841d61d28c82973a915ae801"
   },
   "audio/sfx/reload_mid_pistol_01.ogg": {
-   "fp": "dc1c9a9eee2127f2f1f836caa15239fecd18372a",
-   "sha1": "6296a018f6d3e53f5ace9f980afefe4600e194d3"
-  },
-  "audio/sfx/reload_mid_pistol_02.ogg": {
-   "fp": "38d60539ca345ea8f9aeafda5a32c0ad265f5ac1",
-   "sha1": "da7ad85fb71936f9c99b92da2e0a67700677d4c1"
+   "fp": "831634f7c65c1d553ed16d7c30d3c405ea14739e",
+   "sha1": "bfb6da6f201d68bae546633c0170622117efb29e"
   },
   "audio/sfx/reload_mid_rifle_01.ogg": {
    "fp": "f707b09ce5728d40f8bb0b6c7356ca666ed8e1a5",
@@ -2854,12 +2858,8 @@
    "sha1": "609c1cbd1bda2ee1987c9e34d6cdc04e179d2af6"
   },
   "audio/sfx/reload_start_pistol_01.ogg": {
-   "fp": "9bc3adca7cd2972b81d86cbcbb725115533947e5",
-   "sha1": "e1b483f8a406f74a7a4e8c409a3fb5ad081d5602"
-  },
-  "audio/sfx/reload_start_pistol_02.ogg": {
-   "fp": "26f79ed91f71bec5d0924c7fc397f3d13e85129a",
-   "sha1": "e31d4577ab7e3b0ab55943bb16be31862c3213ce"
+   "fp": "a19a419dc8aea80a8786cd3b06075c0fae60b7a2",
+   "sha1": "e40907a048755b59c2485b9b1d0dec10e1a30e7b"
   },
   "audio/sfx/reload_start_rifle_01.ogg": {
    "fp": "a2eb92649a4656477bf61cba1938cbcf474aece2",
@@ -2966,472 +2966,296 @@
    "sha1": "a9bdc93c8fa0bf03e68dbc09a6a4038a89a905f3"
   },
   "audio/sfx/shot_cannon_01.ogg": {
-   "fp": "d66ae76f6fd8f4dffe557d503398b8c4f484a911",
-   "sha1": "79ea18644b41b108625fc99e2b332e9b6e26b9f4"
+   "fp": "e12c7c4b67d1eeec7a41384c3ff342be6d1051d4",
+   "sha1": "38452c803e2576a14229e42b58eaf7ac79722d53"
   },
   "audio/sfx/shot_cannon_01_x125.ogg": {
-   "fp": "9273dfef742fdb8b919c52cc49d01b8c79fa8218",
-   "sha1": "ee694fb5d6d217619335caa5f00bf45f715ba1f1"
+   "fp": "de7eb6179a9cc53273d108b9b1e688ba6178d9dc",
+   "sha1": "cd72281482965179b6b19357ef960fd90bfa35e2"
   },
   "audio/sfx/shot_cannon_01_x150.ogg": {
-   "fp": "6b889907a3c57e5f90ab97e95149b1b200a821f0",
-   "sha1": "00e1c13ebdfd1c616fa07a145ce44aaf6f54a748"
+   "fp": "de964a200b04c4ce6608f2791a2a86bb127c5437",
+   "sha1": "40df1fc5341e28ac72ccb353ee32448e21390daf"
   },
   "audio/sfx/shot_cannon_01_x200.ogg": {
-   "fp": "2fabc7efe0dfda4892a0080731b689fd80ffe066",
-   "sha1": "ac6360cc2b68858e7339eac8e3db4153350ad60b"
+   "fp": "6dbd0de9c6486d016f3030b5578abdde306413ac",
+   "sha1": "d1d1fe7077827376be1c71a43f40b2ea4bbc0d49"
   },
   "audio/sfx/shot_cannon_02.ogg": {
-   "fp": "a2eb12cf964c89a49d69efdd80aeb4dd7b210b76",
-   "sha1": "85bbe1e1d9fe1fb4b5814e7f28e33cc17e987129"
+   "fp": "aa67750dbd9b1dc9b3edcba32f7bfe549209e913",
+   "sha1": "50b47f8b475d48af23517bd57c6a7f2eb714f185"
   },
   "audio/sfx/shot_cannon_02_x125.ogg": {
-   "fp": "60f18f6eb1c75e6c39a2d34ec9a8ad3a3d909e95",
-   "sha1": "aa9595e51269669de09e8ac715478972ec7fa728"
+   "fp": "9e6d071810c9d4dfbe952cd92be92552492f3bf0",
+   "sha1": "a0198a64516f7752cacf2834f18d6b64c6eca000"
   },
   "audio/sfx/shot_cannon_02_x150.ogg": {
-   "fp": "0e30e091099b64c98cf5d32fec34829bc95b521f",
-   "sha1": "0f0e4b432e628910f5f5ac08312ab78f3c95e1e5"
+   "fp": "3a82e4e26a530e991ce8b5b24e87dd5ac5c93e24",
+   "sha1": "d418a9c700c9f8d74958c4d0a53b65cc2bb2cb48"
   },
   "audio/sfx/shot_cannon_02_x200.ogg": {
-   "fp": "821c9ceaa00971876b9d6ef68e1348a65c246db4",
-   "sha1": "7d0afae01cfbb70119cc3e37dc37c34a5af16d28"
-  },
-  "audio/sfx/shot_cannon_03.ogg": {
-   "fp": "d8fe9741d6080efdf1e0d318c4b94fe3207aff19",
-   "sha1": "fbb9e6f43a7307714e5c7fa232123db1104d43fd"
-  },
-  "audio/sfx/shot_cannon_03_x125.ogg": {
-   "fp": "9d9a47566855d4b6dd623850b6580128ab1fc23a",
-   "sha1": "6249c96741bc28fac883f49c70ec349e7c8037aa"
-  },
-  "audio/sfx/shot_cannon_03_x150.ogg": {
-   "fp": "4f9274eb0a300f3d2383da3239c6d2d384591243",
-   "sha1": "a33fd4dd6930e758ccc20cf18f72d0293a470cfd"
-  },
-  "audio/sfx/shot_cannon_03_x200.ogg": {
-   "fp": "b44523023dbd1f962c3f6448443b9b8755915538",
-   "sha1": "d5558ec66e761cc7e758d263066ef4d035b0a7a1"
+   "fp": "1c29da42bb7654a2fdbf22f46153b2f93788384e",
+   "sha1": "aee1c88ebef74f8d9c2aeb983cfafac5ee955efc"
   },
   "audio/sfx/shot_enemy_01.ogg": {
-   "fp": "38ca353a1aa321db738437451c5c116692d1f9d5",
-   "sha1": "7a9c6eaa6ee0aa092ee9aa05ed80141d0c3dfd2f"
-  },
-  "audio/sfx/shot_enemy_02.ogg": {
-   "fp": "4e845e0caa7aa70f3271b3c914555007e70decdf",
-   "sha1": "2f2f77bfb0d3c9e2f54ed401ea6a240a4a489b9f"
-  },
-  "audio/sfx/shot_enemy_03.ogg": {
-   "fp": "416488515242e86add8c9770bf5571006ec3f12c",
-   "sha1": "1aefb5b92d07fd4c5414e9daeb8d35a4a1311f65"
+   "fp": "940d4967e30a8ffdc3a0ff8b8888081c99427328",
+   "sha1": "0747378ff4e89445e5300488c58680da1bd83e9e"
   },
   "audio/sfx/shot_enemy_heavy_01.ogg": {
-   "fp": "b49ca2f4a4ab667619e03d865416635b625664bc",
-   "sha1": "cfd92a0ca72740b98d32a4968d5fdae143b572cc"
+   "fp": "722cc1a0013077d7e01cd70cccc49161fb52d214",
+   "sha1": "7eee8d3a222a1c8d1063a110f4709b5d99305d1e"
   },
   "audio/sfx/shot_enemy_heavy_02.ogg": {
-   "fp": "cee0342b68d4109af40c3d959cd3f74571a556b0",
-   "sha1": "3e511803fbb8244678d6d59e1445fe3368b330c8"
-  },
-  "audio/sfx/shot_enemy_heavy_03.ogg": {
-   "fp": "467780f688b198c5b4fb54245e193a1796db8204",
-   "sha1": "fcd41156349e98b6c5bfbe0609ae36eb6e23489c"
-  },
-  "audio/sfx/shot_enemy_heavy_04.ogg": {
-   "fp": "a1ad870358714e08b9c635318b37fcdf8626df54",
-   "sha1": "bf5d76fb5a447ffb7415894c2f4def810f496b4e"
+   "fp": "7cd831bec0ee4dd863ba4ca33c2f6ba8f9a70204",
+   "sha1": "995c7c0c4d14daa01c6072168503744904262a64"
   },
   "audio/sfx/shot_enemy_sniper_01.ogg": {
-   "fp": "1c03d06f83f57d213b99112b44b92cfba38efcf2",
-   "sha1": "4c8730943fa8ff6b0bbf458d867866bafbfd3b13"
-  },
-  "audio/sfx/shot_enemy_sniper_02.ogg": {
-   "fp": "fe7be5c0be4178df31cf394406aced14d632b38b",
-   "sha1": "276b6637a6b8c093a6000ce69726f6bf9acb2ea0"
-  },
-  "audio/sfx/shot_enemy_sniper_03.ogg": {
-   "fp": "193bdbe309d40083781afda8fd7ecacea21360a2",
-   "sha1": "300efc5200a3c9752b26d5d294dbcca91081d2e3"
+   "fp": "a440c4fe5c8fba785f98735ce5e652a15788d365",
+   "sha1": "19300d436c0eff4b1a82f32824e74df1ccdd7c64"
   },
   "audio/sfx/shot_enemy_turret_01.ogg": {
-   "fp": "b305dadf578837d64e380a16bd0ce3975115fe8b",
-   "sha1": "3dd00434dc74680639480dc6485a2257638b1b7f"
-  },
-  "audio/sfx/shot_enemy_turret_02.ogg": {
-   "fp": "f95ac393be283986170765294c7980677a9eda10",
-   "sha1": "e77e73547aff4f7caae8fc24c63dff419975ebbf"
-  },
-  "audio/sfx/shot_enemy_turret_03.ogg": {
-   "fp": "1f81d0cc9ca806b5dea35634a4a70729b1717976",
-   "sha1": "c3de264d70e289b21d16b386fbf4374a5ea72da2"
+   "fp": "e809bb7536bbe0dfd48f66fca7727bcd5c85b0e0",
+   "sha1": "bb39f33c3042c1ac71502a195d712e87aaf4c6ed"
   },
   "audio/sfx/shot_laser_01.ogg": {
-   "fp": "21dc3077ef734cf3487da8c8d0611b7dcfc253b4",
-   "sha1": "842489589d0e582926297e5a5c6e57b648e1b34e"
+   "fp": "08256ead21aff20ac3a451f9954b6db7225a092e",
+   "sha1": "770c7f1368e5f8b2609f5ccff46e930bd197bcb4"
   },
   "audio/sfx/shot_laser_01_x125.ogg": {
-   "fp": "49a3fce15218a288a4055c5cf95e7a11acc5942f",
-   "sha1": "0367f57efe85d6e83c0e8e0ad4a776e5bc2a4d4e"
+   "fp": "ddec23e5b9643c87add04046fec6cf04007a549c",
+   "sha1": "66b2818c0b31800997e28f32e8eb8c05f286b4f5"
   },
   "audio/sfx/shot_laser_01_x150.ogg": {
-   "fp": "2bb90cf14683c8f143d0f29b8b9fe7efa24fa63b",
-   "sha1": "f158190c5c5d2d9b994d242bfdbb3d149a3c37e0"
+   "fp": "09260424f0be6387e8c60b42e9a7097096a89853",
+   "sha1": "6c2df410088a4d8e9655c92d4648ed7121416067"
   },
   "audio/sfx/shot_laser_01_x200.ogg": {
-   "fp": "4e5f9198c6fcced7273ed4002af6d02595252822",
-   "sha1": "e2350b20503bca105c1e750ab0a18bf3aad8f005"
+   "fp": "f44c915a7f825e47041c6128472119095dbe4649",
+   "sha1": "70a43314335e1bbe138d26748a5365cc1d6ecdd5"
   },
   "audio/sfx/shot_laser_02.ogg": {
-   "fp": "4e662e23c0b3c70dd2431351ba932ef557d9b8e8",
-   "sha1": "3db062fba4643c40ea7d7cc0154542b822900486"
+   "fp": "f2527721f112e6c68002a4df426aca559618dd63",
+   "sha1": "f2275896be7fb14b05b2982ea3cba30619c473b2"
   },
   "audio/sfx/shot_laser_02_x125.ogg": {
-   "fp": "d1027cf578522460111d5b217e8d4eb3ca5a59b0",
-   "sha1": "a5c7211fa536a284694dfc57969ca5624ad6c61c"
+   "fp": "a90226a0952a14c7842614bec52e8cd7bd85d1d9",
+   "sha1": "1cb0b16779b5c8dc3e4e65e50c246a7918a2921f"
   },
   "audio/sfx/shot_laser_02_x150.ogg": {
-   "fp": "49a8af2fae497aba635da5c9b91d4f1b53527663",
-   "sha1": "62682e57014b646804e7487940cbff34d09148ac"
+   "fp": "6222ab3e88d1dad41ed198bd8c1e95ac1b8ab769",
+   "sha1": "1b167ea27300b8c444116f9b179392b298a7b185"
   },
   "audio/sfx/shot_laser_02_x200.ogg": {
-   "fp": "1ba14305b870d852f06b4d4ffb57967182963200",
-   "sha1": "75b6bfbe581cb050d754170190c1738c5e1fdbe5"
-  },
-  "audio/sfx/shot_laser_03.ogg": {
-   "fp": "0f81855110c34979e66e60ce2b2ee13a6d0e8c74",
-   "sha1": "e4e5ad6763ba86e6d428a72cdc6ba61f8fbb83b4"
-  },
-  "audio/sfx/shot_laser_03_x125.ogg": {
-   "fp": "cdf04caf2e96f01ad3d222d47e6ff9066724fdbe",
-   "sha1": "af214a7604b92ab9ce4dca1992020b89d3237c46"
-  },
-  "audio/sfx/shot_laser_03_x150.ogg": {
-   "fp": "9a6d48fc894d82b9760ae49e57b3901025458bef",
-   "sha1": "adee79f1085dca2b6a4f9a2e253ef8621c735707"
-  },
-  "audio/sfx/shot_laser_03_x200.ogg": {
-   "fp": "d9bd646def1e79d07c155c587ccb1b5b467af580",
-   "sha1": "4bf5ed01fb2a094f2771583435e2a1cd7413792c"
-  },
-  "audio/sfx/shot_laser_04.ogg": {
-   "fp": "5cdeec85c3d69a9a8e83e9038e9c93a83878ce0d",
-   "sha1": "2368012bef75bfe9064e37835bb91243b299bc0f"
-  },
-  "audio/sfx/shot_laser_04_x125.ogg": {
-   "fp": "56eab8c3868f86650c592a258570c77a588d69bc",
-   "sha1": "9d8e863d8c54bd3c7cbd5fc78e2bc7f07dca21f3"
-  },
-  "audio/sfx/shot_laser_04_x150.ogg": {
-   "fp": "52267797d0c2dc8134b99d0255db6f92b666ea66",
-   "sha1": "6c13c0aa4042c2f240c5cde173f187e6f5f9f5c3"
-  },
-  "audio/sfx/shot_laser_04_x200.ogg": {
-   "fp": "e07f765e8c9bc3919396121785b1b785870856b6",
-   "sha1": "4258093488fcc3df0c400283c5850a8397efa11f"
+   "fp": "dbd03962821c30883fda6daa509ada7442bac8bd",
+   "sha1": "98567ceebbb454f7f29780a0e2a7a5cfb71789a9"
   },
   "audio/sfx/shot_launcher_01.ogg": {
-   "fp": "aa73bd65473bcf7e5563ea5d4f78b48834de0914",
-   "sha1": "39c438f81480fe9e06a292c98093739f136df222"
+   "fp": "96d6e82d4175c346e9752706cd56136f6951575e",
+   "sha1": "080eb5b33ec5f3278d55f95c6032ae603596030c"
   },
   "audio/sfx/shot_launcher_01_x125.ogg": {
-   "fp": "89ff95f08e38f0e7263dbab42dd1ab67dfa33c51",
-   "sha1": "fca41d3e477ad3f67809102b6da7daefe5153cc4"
+   "fp": "ba6b98ca893e8be8fddbe5b5c344da4b8a411d76",
+   "sha1": "fada9d70ef733c180568620a30e0d1fbad44f3ca"
   },
   "audio/sfx/shot_launcher_01_x150.ogg": {
-   "fp": "3ae876fefdfccb4ad4aa82ae4960b536331336a6",
-   "sha1": "0887faf22bfdc4fdc0923a9d3a30a68f932d8971"
+   "fp": "9c681adeb5ab1f6f93462c130c5ac54a6fff1326",
+   "sha1": "f5ce523eee92b24ce6bd9b640a191a5793f75a34"
   },
   "audio/sfx/shot_launcher_01_x200.ogg": {
-   "fp": "0eb7cdb53f6902011230da416cc752c7bbfe0c93",
-   "sha1": "db10620c0d720fe6196277462bac843bb68a29e1"
+   "fp": "93d4e1b4f68bec11f68387fd59be8b52fe4c57d3",
+   "sha1": "9c4cb61859daa06ccd4cc98b3792b8fdbae388ed"
   },
   "audio/sfx/shot_launcher_02.ogg": {
-   "fp": "fee597298ec026edb121586c36be569ae2e1af91",
-   "sha1": "8044861763064516961edc0fd898cacc156c973b"
+   "fp": "3e0dd8fbfb177eb4353a8f1f2ff49dfa22922c53",
+   "sha1": "93c08be7c63eac972b688b34c4027d3e8c47b4fa"
   },
   "audio/sfx/shot_launcher_02_x125.ogg": {
-   "fp": "a44de09e6a8a69fc98bf46c3e201bed28ab8a1a2",
-   "sha1": "655aec827d056d9c6091cdfce69e12ef291de33c"
+   "fp": "173a401aafbc27641edead0467010c8bbba0f4a4",
+   "sha1": "22e4598a091c3cdc482d988a97d82084710b6958"
   },
   "audio/sfx/shot_launcher_02_x150.ogg": {
-   "fp": "327e56d974742cd1cfb6aeee6e09e0e6a1de8a8a",
-   "sha1": "2f6599f441b5e22309598c3fb7b8878db3e75e23"
+   "fp": "d89317fb19045a18d04a37d4d59c0bab78e5c02c",
+   "sha1": "2b9b7f12c1301de196e6e4923d8a1fb69538c0fb"
   },
   "audio/sfx/shot_launcher_02_x200.ogg": {
-   "fp": "541f9dbf26efd3573ec90314da2dddbdd0c76d05",
-   "sha1": "6ba95046f4dbcb9f5969113dd716085fb83bf61b"
-  },
-  "audio/sfx/shot_launcher_03.ogg": {
-   "fp": "aad1ef0264e55da9a5dd63d0b7f99463c6951a79",
-   "sha1": "1b031fcd83a589f5ef77b819a7ff908b3dcb0686"
-  },
-  "audio/sfx/shot_launcher_03_x125.ogg": {
-   "fp": "388472c4b499358e1c9a1c10550a1cebfa9876c4",
-   "sha1": "1fa2fc260d0a8a0b023ab91f93be0f45f12cfdf7"
-  },
-  "audio/sfx/shot_launcher_03_x150.ogg": {
-   "fp": "cd4d4bad758c5b7e9a55651db87b28dd0996b945",
-   "sha1": "06b757e8a917d1b211e7e129b053697017fb3ebe"
-  },
-  "audio/sfx/shot_launcher_03_x200.ogg": {
-   "fp": "ed7e65d6df90e787acee74eedd07159ca8fdb64e",
-   "sha1": "8d3e99ca6889e16f178cb577be8e1d7691aee32c"
+   "fp": "586cbd1a1e92a08175116630ed58cbfcd32df0b1",
+   "sha1": "8de549ad76cc9515902d1bc7a5f510c055161222"
   },
   "audio/sfx/shot_pistol_01.ogg": {
-   "fp": "0983c31f348cf0cb950527d011eafb28f201c8d6",
-   "sha1": "0370385e0698854a80a774a5f4729ba5a360e9d2"
+   "fp": "f4d86cf40b9762a552366ddb6173f20770809e57",
+   "sha1": "157e5e2233f0e2af60615b696aee28c13ac37c20"
   },
   "audio/sfx/shot_pistol_01_x125.ogg": {
-   "fp": "952e5862bb656834d309b90909db8f3957f3dfda",
-   "sha1": "c0270cb29706ab063cd03308e35a98cc528cc7e9"
+   "fp": "073e9d3eacca6eaba4ac4833fe79feb333f36358",
+   "sha1": "4020e04874e2e7c9a7ed6a4051bd8934d08eb0a6"
   },
   "audio/sfx/shot_pistol_01_x150.ogg": {
-   "fp": "3d13989e8de055933802119c01328ba7e21f84a1",
-   "sha1": "bb5218d83164383cfbe4dfd3911f2fba3a9e37e1"
+   "fp": "cb4da869d757a453bd37bc9f41a1ec5cac1d5b4f",
+   "sha1": "9638b5995b20bde788e61b9f7b8786b2c8e40155"
   },
   "audio/sfx/shot_pistol_01_x200.ogg": {
-   "fp": "d7b0c5e881ab8135e0e2ef5880ac9c354cd2017b",
-   "sha1": "22df030bfc61697620066d2fccd4253d43844c69"
+   "fp": "67b951221f50cafca4ee093ec2e3c024feae3974",
+   "sha1": "3500520554976b92c1d0fd28ffb2e6e03f01bcd9"
   },
   "audio/sfx/shot_pistol_02.ogg": {
-   "fp": "c7b306ef19de1e912b6a3d4b3e2107d7f6fbc52d",
-   "sha1": "600545455963221740f0fd251ca52af223c3a0ee"
+   "fp": "0245becc1c20c1856b353e9d60b32f7cf19d6a6c",
+   "sha1": "2202e84aec67a67101eb0b40b4cd46f43b0792a8"
   },
   "audio/sfx/shot_pistol_02_x125.ogg": {
-   "fp": "e849e0f2cc56fec81242076613836e5900ae1e1c",
-   "sha1": "2aa0b3c6205d83a5cbf2910ab92a7749157cc476"
+   "fp": "6d3c57dffc3b6c9e5821902bdb897732046c630c",
+   "sha1": "07582d0c63f5eefa910fe4dacd2d5e08fd8cb0df"
   },
   "audio/sfx/shot_pistol_02_x150.ogg": {
-   "fp": "b92f62847aada3bed8fe18b2a96f1970dda51a55",
-   "sha1": "e66368bff27a2425b8c0b775e4e7dfeb7e90e3b1"
+   "fp": "0f5f96175d3278701cb83ebb5f74bc6ba636d295",
+   "sha1": "e53da8c9c8094fbc638bd96fe461272f907522ee"
   },
   "audio/sfx/shot_pistol_02_x200.ogg": {
-   "fp": "7b08c0907a2a86c29fdc3ba28e32e7f07146b9c4",
-   "sha1": "807ec1aa77e44800a6bd634fa520051d74a3403c"
-  },
-  "audio/sfx/shot_pistol_03.ogg": {
-   "fp": "83e5c5123e1c3c1a04ef165c37a71cfe2cc173d8",
-   "sha1": "3390b5b4f66734327aea2e1a419e25be29d72b3e"
-  },
-  "audio/sfx/shot_pistol_03_x125.ogg": {
-   "fp": "1640d353a91ba5961e09d246290fd40080f26464",
-   "sha1": "fdb2205e7381ac05d74e96785e84904973e9bb33"
-  },
-  "audio/sfx/shot_pistol_03_x150.ogg": {
-   "fp": "b23b27a8162757e6855fbf239adb3271f2cdf552",
-   "sha1": "bdc1f3d6c18be5b9fbe9861ae9ca25286a7635af"
-  },
-  "audio/sfx/shot_pistol_03_x200.ogg": {
-   "fp": "aaa3069be668401e0bfcc84de6fdf7d1ee0dd074",
-   "sha1": "3982e4e126ece35331409e9feddb5a667088d7c2"
+   "fp": "08f71bca1386a2c1a6bb1a40e4d74bd37b4ac156",
+   "sha1": "3668a2d42b572f3f6cf8ecc68f3cda635376b7a3"
   },
   "audio/sfx/shot_railgun_01.ogg": {
-   "fp": "dce34f3286aa79308c3aa09b6793455c11614304",
-   "sha1": "00661c3388875bf35a96d390a4d0e6c93877aab2"
+   "fp": "466185d9b0f7357869fc5bbbe6c68f5cb3477fdb",
+   "sha1": "df0a3fa3471efe004b4e00f478ebc60b20d28573"
   },
   "audio/sfx/shot_railgun_01_x125.ogg": {
-   "fp": "e1e6a7e475f102591719dd3adf76a83913e55011",
-   "sha1": "8bbe2e293900e3f810619c1dec972f67a04f8bf7"
+   "fp": "2ec74bc391dae673b2b6fce2375162714c86d78d",
+   "sha1": "e5a3924e575851186a43e118e43ee838f9c596e9"
   },
   "audio/sfx/shot_railgun_01_x150.ogg": {
-   "fp": "f429f963efea1040ee8175800cef3c15b6ef8d54",
-   "sha1": "2221b801e67419f290a9d557e4586587b6c98676"
+   "fp": "00f87f0d0bad430fbe5e961bce07e64d2e8de647",
+   "sha1": "7cc0fb48c00afa3d65694ac653f29aa26d7000c0"
   },
   "audio/sfx/shot_railgun_01_x200.ogg": {
-   "fp": "8096a0440c90956283095cd051d1e539576e848d",
-   "sha1": "447d021effadf8d83b6c1e80e43b81e320e4bd63"
+   "fp": "11abc569bb08ea874bc5dab1a471fe4de7138158",
+   "sha1": "597132aef8687d58a397ef90a41365eeb918bc89"
   },
   "audio/sfx/shot_railgun_02.ogg": {
-   "fp": "05fb1e4c536ad15b5af3b5425ea7e4b65aadcf89",
-   "sha1": "f94a6e13f2d91d74932b964f8415f9262fb59678"
+   "fp": "da0f6f7a9ee890e14821690e46fb7e7c9bf063dd",
+   "sha1": "192fb4fd3f7560a19011edc8317ffeae0cc263ea"
   },
   "audio/sfx/shot_railgun_02_x125.ogg": {
-   "fp": "aeeadb25503cd0b92d5731a70d4c146ab00f6066",
-   "sha1": "689c2aaa58fa763cb8f1ca0e814fab0087161569"
+   "fp": "ae1bdb86224cca7efa0b80c03a42ce9105d28c43",
+   "sha1": "fd65e9083e45c040611b7f7077a55f5f4fbb4e67"
   },
   "audio/sfx/shot_railgun_02_x150.ogg": {
-   "fp": "0bdbe9b2b6387a644b7932a03d5c8de747144329",
-   "sha1": "5455f24a31093d66163dd3d90ae0c27519817cc3"
+   "fp": "ce9f8d66a30b1cb6347f9300998fb3f74785248f",
+   "sha1": "2308af0cbbf5f5a860698903e45efbb89dd6014f"
   },
   "audio/sfx/shot_railgun_02_x200.ogg": {
-   "fp": "0b66c5bfb95f9e5b51d0b1669b4f2d69eb48e3ef",
-   "sha1": "9cbb239ebb56e4e0e47d99f95e55d818bbaf5ce3"
-  },
-  "audio/sfx/shot_railgun_03.ogg": {
-   "fp": "f57b1bcbbf69c550aea89e6c3952324ca6b091ff",
-   "sha1": "40af47788d37c454c157887014ac914834d692ba"
-  },
-  "audio/sfx/shot_railgun_03_x125.ogg": {
-   "fp": "bb532554cccd0905c94e543182e274e788eb7b37",
-   "sha1": "8ddb63a6335d053d8b05e6b573ccb076ee278c95"
-  },
-  "audio/sfx/shot_railgun_03_x150.ogg": {
-   "fp": "b3d477bbd534110d97a9b9e4e303f8e5a3f0bfad",
-   "sha1": "5a8ed6676a31544cafa146c5a2f8697a11385391"
-  },
-  "audio/sfx/shot_railgun_03_x200.ogg": {
-   "fp": "ba1c23246db9258f1e6b7495118f581f87c9db43",
-   "sha1": "8ada5e13e43e19e0ed1fb37ef1ae212766a5c517"
+   "fp": "2076e82a47273628972781927e5d9abccb5da72e",
+   "sha1": "8c2e22766b46694c6e26b6ecbcc8cead6a08c3fc"
   },
   "audio/sfx/shot_rifle_01.ogg": {
-   "fp": "18a00422722c28d2b560054608a20562eaee6198",
-   "sha1": "266bf847c632ec451da73bcd8cb73a6483b79930"
+   "fp": "a9f09c7a01426fb583ba500076475741e907875f",
+   "sha1": "754fef7ab7f5e262315e42351f198eefe9bbc846"
   },
   "audio/sfx/shot_rifle_01_x125.ogg": {
-   "fp": "37ece43fbd4f8fcda03fc1380c10dd5a8f4017a3",
-   "sha1": "893358ce05d621bbeb061dc455695b44ab693da9"
+   "fp": "e6769f856686705d1c019e2a3ef3821e9eb3f059",
+   "sha1": "5be07932351ea52fb4a3ccc4ce4b04a7dc01a389"
   },
   "audio/sfx/shot_rifle_01_x150.ogg": {
-   "fp": "05b709dc1195fced4d3b459a5aa70417970f46eb",
-   "sha1": "dc0866a1a1cb779fdf3c94e4719aa75474462175"
+   "fp": "f35667ad996cdfc4918ae1ab29e42293d774ea86",
+   "sha1": "8b770cedd2ca4bf1a52c5dc45de2bd57b6796e5a"
   },
   "audio/sfx/shot_rifle_01_x200.ogg": {
-   "fp": "d8ad34fbccae4b685e9f0bd6e2981c382d1b4c1c",
-   "sha1": "69e2abf1c34155ccb973d09daf490c5dedbb6989"
+   "fp": "b09ac82ecfd3891f484395be740fd254533b8009",
+   "sha1": "9e9922458829c977b96415d2b9660cd12871238c"
   },
   "audio/sfx/shot_rifle_02.ogg": {
-   "fp": "2e398e7adcad46539b20856f3dd488585ea73e8e",
-   "sha1": "3e7ffbca2c517bddfcf1baf48bdc33397f486e98"
+   "fp": "b1c3bab1186983401c2c081a0f1ec636106bff0d",
+   "sha1": "9f6c4319e51a58357338e12358b51045c8a1d968"
   },
   "audio/sfx/shot_rifle_02_x125.ogg": {
-   "fp": "5ad580a84cc756a8a1f335d7c5abb549bf8fbd53",
-   "sha1": "6901813a096fe6c6ee4ab94bf7f1ced65d66a7bc"
+   "fp": "63e227dc982e95ea9042f0fd8aeef3d5e97328b1",
+   "sha1": "7a76c85cea86751f85bc954f5cf446490c47359a"
   },
   "audio/sfx/shot_rifle_02_x150.ogg": {
-   "fp": "f4ec476aec3836990923a98806811b9b2876a15c",
-   "sha1": "7d4076fd7d30acc4819db347449b832022f40bb5"
+   "fp": "a16f1c01f173690622e38c62fbe5363d291c7b95",
+   "sha1": "fea4edd8890d3ee5661a0fb621d58c21104cef5f"
   },
   "audio/sfx/shot_rifle_02_x200.ogg": {
-   "fp": "6128410abb829c1aeeac2570e31cadbcaee9a2e4",
-   "sha1": "3212c8c74f0d9fde9025426899955f56ce33f578"
-  },
-  "audio/sfx/shot_rifle_03.ogg": {
-   "fp": "4e8535633c938d058519803aad51432635980d90",
-   "sha1": "d2d9be1dc378405645a01860e6acd0a22f424390"
-  },
-  "audio/sfx/shot_rifle_03_x125.ogg": {
-   "fp": "652105d2a8b2824ff4e7f7c446a6abdc6d5535cb",
-   "sha1": "d50591b89e3b553eb152c08f6a6c793bf8da0a0f"
-  },
-  "audio/sfx/shot_rifle_03_x150.ogg": {
-   "fp": "e9f86945768cccb78d18973e6f1e6ed78921dc8b",
-   "sha1": "c8d85fd8934c27062e22946b532586ea018738e7"
-  },
-  "audio/sfx/shot_rifle_03_x200.ogg": {
-   "fp": "914781306f1c1041c8a4ebc51e663f24e1243681",
-   "sha1": "d01b270fe1a48c61de4ca72092c56b4b42989e0b"
+   "fp": "23eae564cfca50e6ff820a42cff04ceb6d2420e6",
+   "sha1": "0efa9d2ba7028a1b2e58636ea7a0893b0ed8cf94"
   },
   "audio/sfx/shot_smg_01.ogg": {
-   "fp": "cd85a96fe196ede67af2d05cda5ba8af881e836e",
-   "sha1": "90fc0a26805cceea7bea2dbf06d9484829e4cba6"
+   "fp": "e77a25dbf13180d935c77f1da18cea0592559f25",
+   "sha1": "8ac4f1836f6f2959ed806bab24eec1b2ac00fd69"
   },
   "audio/sfx/shot_smg_01_x125.ogg": {
-   "fp": "e50665b54669b4092f65ce672902168ebed3b1b1",
-   "sha1": "c49830dc9f387c2671938750f59d71efbfe5d402"
+   "fp": "65d9914d0d8795df48b2ed482aec20a12f8943f8",
+   "sha1": "81ceec7f62a9d28e5c33629ecd749ef9b7086a5c"
   },
   "audio/sfx/shot_smg_01_x150.ogg": {
-   "fp": "e933dbd120a96cce4cbcab4e325a84f0cc8979ce",
-   "sha1": "565747ec79898a8e0c9edb09043d1c78641ad9de"
+   "fp": "bbd6ccbac694ac5b95b23e97fecc64c9b98b8d5f",
+   "sha1": "91b773c53e00e72c6a1e1b87419cd4f39bba1614"
   },
   "audio/sfx/shot_smg_01_x200.ogg": {
-   "fp": "4e238e2bec2e33bab8109d6161bc0d19227df45b",
-   "sha1": "69cd260e878700ff24f7f85fc885205acb0d3cf9"
+   "fp": "2e82998cf67d8f9bf33ec0d9fa163a0e2a523a2a",
+   "sha1": "7e2f52f8b6bf5e9a017017e134728097fe8ba7d8"
   },
   "audio/sfx/shot_smg_02.ogg": {
-   "fp": "74b03b72e422212a46d3388453c5127532d2456f",
-   "sha1": "3447f7dece980514fb75cdb8ba3e74a33123f9a6"
+   "fp": "8ba6b914648ce5f79c298d961ca00edb292429ab",
+   "sha1": "c856e11dab02ed2bc8d91eb45c052ac9710269d9"
   },
   "audio/sfx/shot_smg_02_x125.ogg": {
-   "fp": "0bc6cb89bdf49efeb971e9037d38f13e6a0d214e",
-   "sha1": "f1662420405de6449684978a1cbb6e3a14ae318f"
+   "fp": "4b534429ebda5566462708047d72cc882875ec04",
+   "sha1": "6ef198a8c20aa447c9a3ca915a98637c4ba406fa"
   },
   "audio/sfx/shot_smg_02_x150.ogg": {
-   "fp": "70a4848892f809c09562fd33ee08360cda32e3db",
-   "sha1": "dcaeab366243004448aae8e93553951bddebef3b"
+   "fp": "06f25ebf05ca5d64f7dd9124756d2d18a95d461f",
+   "sha1": "19cfb4e88bb896e5dce7c601471ea0cec23a2624"
   },
   "audio/sfx/shot_smg_02_x200.ogg": {
-   "fp": "22034e4bd7a0ffaa44a8dc4a546029affbd68cc7",
-   "sha1": "d871974dad24e1e6099c798020276b0d9e835a0f"
+   "fp": "55b8fdd7c080f4c80f147ad0b59af7fc6a2153b9",
+   "sha1": "859d6556e00ac888e1f474b69eb71c7af3afc1f1"
   },
   "audio/sfx/shot_smg_03.ogg": {
-   "fp": "de0a7e2bdbf0f20cb09a1b57dcde06e546bac417",
-   "sha1": "580fc201625f0d2a836ec7fec816d170a0a849e6"
+   "fp": "aabe14342bc4aebe5864be4a0ddf6934250ab6ee",
+   "sha1": "4dabf83edfc61cd9e30cbe22d2f878cb35b23018"
   },
   "audio/sfx/shot_smg_03_x125.ogg": {
-   "fp": "5645c224ebb105f5cb0897e96c4f585cdc08044f",
-   "sha1": "5fd10bdef8f5720b5cf99fbb23467fdda261d281"
+   "fp": "dff6074c371af345bd934ebc4c5d0e29aea6e924",
+   "sha1": "2aeeea95f472ba26ae5db45ec2070a0f84703282"
   },
   "audio/sfx/shot_smg_03_x150.ogg": {
-   "fp": "5c771ac44ecee2e907ac55f9fb20c851e0ff9e75",
-   "sha1": "2828745f8c0d72fe49c72d7a7dd2cce6eefbd870"
+   "fp": "4606a5419a3287b58ba0b55682e5f6306f5b3ffe",
+   "sha1": "a9878d58618e5496aff3b088c76e51a2ee57bd0a"
   },
   "audio/sfx/shot_smg_03_x200.ogg": {
-   "fp": "c86afa1c148c07154145699c172247bc86da45eb",
-   "sha1": "c76ae839878d545b2bc7209a5db9a9c7d8c82b05"
-  },
-  "audio/sfx/shot_smg_04.ogg": {
-   "fp": "7e0a0e5cd3bd75015cfbb676ffc26273867ea9a9",
-   "sha1": "95b0ce619d0f9d192f6b7210a3cf5b8889a6a83c"
-  },
-  "audio/sfx/shot_smg_04_x125.ogg": {
-   "fp": "bd588752da171dc4b00c6ddab3a3ecd24313e901",
-   "sha1": "e627bdeed4f4ec7e8aaac3b826e44334ae715a33"
-  },
-  "audio/sfx/shot_smg_04_x150.ogg": {
-   "fp": "3be2793d8605a26147e68f7844263467c0fe800c",
-   "sha1": "9ed4dc0212a7eec6114e6bc8221f76cc43df6e93"
-  },
-  "audio/sfx/shot_smg_04_x200.ogg": {
-   "fp": "a71de7164ddf89144237ea6e3003b4043e4b6ce2",
-   "sha1": "7bd43962858bd67616b727a2599f7e8ed32a4fdc"
+   "fp": "c3dd1e6acc46b2cbc02cde857ac63119399147d5",
+   "sha1": "0b959a8b61544af82006d28f559fd6fd0aec553e"
   },
   "audio/sfx/shot_spread_01.ogg": {
-   "fp": "ec31a2c208d7b7706d8e6685d23385b83cb4a413",
-   "sha1": "fe59edc71a017d955e6eb42975a692735238b769"
+   "fp": "80f1aec660c43ee367d17df399cc90d196df117e",
+   "sha1": "b98b6440eede9dbb446bdfa08f7930545dec3f57"
   },
   "audio/sfx/shot_spread_01_x125.ogg": {
-   "fp": "038a7b4e6ad821f339dc7e269180ba37cc70277d",
-   "sha1": "59a827b42517aa89d4ad7314d8e007292b508f8d"
+   "fp": "1ae0e246e63ac678d61756a598132a8f42a46b6d",
+   "sha1": "611200f46d0c08575c61e2d20ceb0d55e82a5777"
   },
   "audio/sfx/shot_spread_01_x150.ogg": {
-   "fp": "e36726e33dcecaab5728f6d5117245103ac5e0d8",
-   "sha1": "d8eac582226b57ab67fbf512efc320bec73f971f"
+   "fp": "eebf3315f0eea715bc5239621e787980e9672d10",
+   "sha1": "abac1e77b11dc1156ad3b31c4d1d4fc13a51d754"
   },
   "audio/sfx/shot_spread_01_x200.ogg": {
-   "fp": "a83e72a70f2d7db1aabaf16b9776148fcb5488d1",
-   "sha1": "ad0224297fd9422743b1e0ddb6093a2ecced3088"
+   "fp": "9c8f306aa92963b32b19f857314864079f7f811f",
+   "sha1": "ca257985283829f7d21ea561d69231933775ab9c"
   },
   "audio/sfx/shot_spread_02.ogg": {
-   "fp": "61c7cb69b7da69a038944a87f89d715fea8664e9",
-   "sha1": "3e1acaf0079fd1e9ba8fecf7c2cd5c5cbab45a23"
+   "fp": "101c14ed70a048109bfd219db4fcfaceb0a6f3d0",
+   "sha1": "786c1934c204f762afadb68e65dcc32f5b845040"
   },
   "audio/sfx/shot_spread_02_x125.ogg": {
-   "fp": "9643f293201a32043ef56548c6d1235773c50eef",
-   "sha1": "d9c2eab1aea0261c91021766e7ea551c3c725438"
+   "fp": "1b7e51c204f408b0f2bbb8fe92488abc9a0709aa",
+   "sha1": "dde73ee333cd8630c368e317b7a9d03765cb5bf6"
   },
   "audio/sfx/shot_spread_02_x150.ogg": {
-   "fp": "7bd40fa59d08b15e712ea42f96e1806e3ca29d39",
-   "sha1": "b2b6eb3378fc9ee40b6c09aae5ad03a2e91f5e87"
+   "fp": "c0a01ac3aa063467bbadc6644c350f3b0c4e7107",
+   "sha1": "2d81044a1477f495ab00003deb58c7c4b329b17c"
   },
   "audio/sfx/shot_spread_02_x200.ogg": {
-   "fp": "142eeee05641914c6db564a7b38343c09ccd4e7a",
-   "sha1": "8a336ee3b9eb6a638c13193d9d72eea2e69c8b24"
-  },
-  "audio/sfx/shot_spread_03.ogg": {
-   "fp": "5cfcc93686857cf686e6d55696a5f82b6638fe9a",
-   "sha1": "1de03b552bdfcf5aa9f0b6cc5dee157db2b26efe"
-  },
-  "audio/sfx/shot_spread_03_x125.ogg": {
-   "fp": "ade528c2fe0f4aec8a97153cc41fedcf8dc0854a",
-   "sha1": "fa445422230e532748bf7ae4289f8a122113d381"
-  },
-  "audio/sfx/shot_spread_03_x150.ogg": {
-   "fp": "986e56a92392e353b9b9d39f08f797185d1cac38",
-   "sha1": "33142b60a4a7b86ecbc05ecf5fa60df113d86f5f"
-  },
-  "audio/sfx/shot_spread_03_x200.ogg": {
-   "fp": "e8013f6a97e4fda36693fabd0aad2cb3d1110693",
-   "sha1": "77a059eb13af24a0f9eb633b88d874d961cf63cb"
+   "fp": "ded15e84999c7440aeb6470fbc3fb82ebff8a870",
+   "sha1": "4b49f9904a4a0be5b9d38a9591a74ab585aa8adc"
   },
   "audio/sfx/shutter_fall_01.ogg": {
    "fp": "c82d47b6de61cdede6560cfc20a3372fe0e3476a",

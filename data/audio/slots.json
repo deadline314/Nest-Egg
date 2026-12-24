@@ -20664,9 +20664,7 @@
     "gunshot_pistol"
    ],
    "current": [
-    "GUN-0085",
-    "GUN-0030",
-    "IMP-0622"
+    "GUN-0383"
    ],
    "candidates": [
     "GUN-0383",
@@ -20750,9 +20748,7 @@
     "gunshot_rifle"
    ],
    "current": [
-    "GUN-0041",
-    "GUN-0040",
-    "IMP-0622"
+    "GUN-0384"
    ],
    "candidates": [
     "GUN-0384",
@@ -20836,9 +20832,9 @@
     "gunshot_smg"
    ],
    "current": [
-    "GUN-0051",
-    "GUN-0048",
-    "IMP-0622"
+    "GUN-0386",
+    "GUN-0387",
+    "GUN-0388"
    ],
    "candidates": [
     "GUN-0386",
@@ -20924,10 +20920,7 @@
     "gunshot_shotgun"
    ],
    "current": [
-    "GUN-0065",
-    "GUN-0046",
-    "EXP-0112",
-    "GUN-0063"
+    "GUN-0018"
    ],
    "candidates": [
     "GUN-0065",
@@ -21011,10 +21004,7 @@
     "gunshot_launcher"
    ],
    "current": [
-    "GUN-0262",
-    "GUN-0277",
-    "AMB-0124",
-    "GUN-0263"
+    "GUN-0262"
    ],
    "candidates": [
     "GUN-0019",
@@ -21100,9 +21090,7 @@
     "gunshot_railgun"
    ],
    "current": [
-    "ELC-0810",
-    "ELC-0811",
-    "ELC-0812"
+    "ELC-0011"
    ],
    "candidates": [
     "ELC-0810",
@@ -21189,10 +21177,7 @@
     "gunshot_energy"
    ],
    "current": [
-    "ELC-0813",
-    "ELC-0814",
-    "ELC-0815",
-    "ELC-0816"
+    "ELC-0082"
    ],
    "candidates": [
     "ELC-0813",
@@ -21279,9 +21264,7 @@
     "gunshot_heavy_cannon"
    ],
    "current": [
-    "GUN-0273",
-    "EXP-0112",
-    "IMP-0440"
+    "ELC-0080"
    ],
    "candidates": [
     "ELC-0080",
@@ -21367,9 +21350,7 @@
     "gunshot_enemy_generic"
    ],
    "current": [
-    "GUN-0035",
-    "GUN-0037",
-    "IMP-0622"
+    "GUN-0389"
    ],
    "candidates": [
     "GUN-0035",
@@ -21455,10 +21436,7 @@
     "gunshot_sniper"
    ],
    "current": [
-    "GUN-0083",
-    "GUN-0032",
-    "EXP-0112",
-    "GUN-0082"
+    "GUN-0390"
    ],
    "candidates": [
     "GUN-0390",
@@ -21543,9 +21521,7 @@
     "gunshot_rifle"
    ],
    "current": [
-    "GUN-0060",
-    "GUN-0061",
-    "IMP-0622"
+    "GUN-0391"
    ],
    "candidates": [
     "GUN-0391",
@@ -21632,12 +21608,7 @@
     "gunshot_smg"
    ],
    "current": [
-    "GUN-0079",
-    "GUN-0082",
-    "IMP-0440",
-    "MEC-0707",
-    "MEC-0708",
-    "MEC-0709"
+    "GUN-0020"
    ],
    "candidates": [
     "GUN-0079",
@@ -21721,9 +21692,7 @@
     "gun_magazine"
    ],
    "current": [
-    "RLD-0053",
-    "MEC-0325",
-    "RLD-0067"
+    "RLD-0077"
    ],
    "candidates": [
     "RLD-0077",
@@ -21803,9 +21772,7 @@
     "gun_magazine"
    ],
    "current": [
-    "RLD-0053",
-    "MEC-0325",
-    "RLD-0067"
+    "RLD-0078"
    ],
    "candidates": [
     "RLD-0078",
@@ -21885,9 +21852,7 @@
     "gun_reload_finish"
    ],
    "current": [
-    "RLD-0053",
-    "MEC-0325",
-    "RLD-0067"
+    "RLD-0079"
    ],
    "candidates": [
     "RLD-0079",
@@ -25185,11 +25150,10 @@
     "melee_swing_light"
    ],
    "current": [
-    "MLE-0076",
-    "MLE-0064",
-    "MLE-0288"
+    "MLE-0123"
    ],
    "candidates": [
+    "MLE-0123",
     "MLE-0076",
     "MLE-0064",
     "MLE-0288",
@@ -25268,11 +25232,10 @@
     "melee_swing_light"
    ],
    "current": [
-    "MLE-0089",
-    "MLE-0068",
-    "MLE-0289"
+    "MLE-0123"
    ],
    "candidates": [
+    "MLE-0123",
     "MLE-0089",
     "MLE-0068",
     "MLE-0289",
@@ -25351,11 +25314,10 @@
     "melee_swing_heavy"
    ],
    "current": [
-    "MLE-0085",
-    "MLE-0242",
-    "MLE-0290"
+    "MLE-0123"
    ],
    "candidates": [
+    "MLE-0123",
     "MLE-0085",
     "ELC-0266",
     "MLE-0290",
@@ -25436,21 +25398,14 @@
     "impact_energy"
    ],
    "current": [
-    "MLE-0234",
+    "MLE-0124",
     "IMP-0564",
-    "IMP-0825",
-    "MLE-0221",
-    "IMP-0492",
-    "IMP-0503",
     "IMP-0565",
-    "MLE-0215",
     "IMP-0567",
-    "IMP-0487",
-    "MLE-0216",
-    "IMP-0571",
-    "IMP-0495"
+    "IMP-0571"
    ],
    "candidates": [
+    "MLE-0124",
     "MLE-0216",
     "IMP-0564",
     "IMP-0825",
@@ -25552,22 +25507,17 @@
     "impact_energy"
    ],
    "current": [
-    "MLE-0221",
-    "IMP-0564",
-    "IMP-0492",
-    "IMP-0503",
-    "IMP-0565",
-    "MLE-0215",
+    "MLE-0124",
     "IMP-0567",
-    "IMP-0487",
-    "MLE-0216",
+    "OTH-0065",
     "IMP-0571",
-    "IMP-0495",
-    "MLE-0234",
-    "IMP-0843"
+    "IMP-0564",
+    "IMP-0565"
    ],
    "candidates": [
+    "MLE-0124",
     "MLE-0221",
+    "OTH-0065",
     "IMP-0564",
     "IMP-0492",
     "IMP-0503",
