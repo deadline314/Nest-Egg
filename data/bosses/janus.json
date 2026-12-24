@@ -162,7 +162,8 @@
       ],
       "speed": 1.0,
       "armored": true,
-      "shift_time": 1.8
+      "shift_time": 1.8,
+   "beat": {"_doc": "維修蓋掉了，機器停了一下。他低頭看單子，又叫一次剛才那個號碼，手做一樣的動作：他忘了已經叫過。", "length": 3.9, "short": 3.05, "first": "call_again", "slow": 2.0, "poses": [[0.0, "janus.cower"], [0.95, "janus.read"], [2.1, "janus.stutter"], [2.6, "janus.call"]], "face": [[0.0, "keep"]], "cues": [[0.35, "hatch"], [0.75, "stall"], [1.0, "sheet"], [1.75, "restart"], [2.1, "same_number"], [2.6, "sheet_down"]], "sounds": [[1.0, "foley_paper", -6.0], [1.75, "power_up", -10.0], [2.1, "gate_call", -4.0]], "shakes": [[0.62, 1.6, 0.2]], "camera": [[0.0, "boss", 1.2], [0.45, "hatch", 1.5], [0.95, "hatch", 1.5], [1.4, "seat", 1.7], [3.0, "seat", 1.7], [3.7, "rin", 1.0]]}
     },
     {
       "until": 0.0,
@@ -171,7 +172,8 @@
       ],
       "speed": 1.0,
       "armored": true,
-      "shift_time": 1.6
+      "shift_time": 1.6,
+   "beat": {"_doc": "通訊器沒聲音了。機器自己報作業結束，兩邊的夾臂開始往內收。他拍玻璃，拍不開。", "length": 4.2, "short": 3.35, "first": "call", "slow": 2.0, "poses": [[0.0, "janus.cower"], [0.8, "janus.seated"], [2.2, "janus.pound"]], "face": [[0.0, "keep"]], "cues": [[0.9, "announce"], [1.5, "arms_out"], [2.34, "knock"], [2.79, "knock"], [3.24, "knock"]], "sounds": [[0.1, "gate_power_down", -10.0], [1.5, "steam_burst", -8.0], [1.95, "gate_clamp_hold", -3.0]], "shakes": [[1.95, 1.8, 0.25]], "camera": [[0.0, "comm", 1.3], [0.8, "comm", 1.3], [1.4, "boss", 1.05], [2.0, "boss", 1.05], [2.4, "seat", 1.6], [3.4, "seat", 1.6], [4.0, "rin", 1.0]]}
     }
   ],
   "habits": {

@@ -627,7 +627,6 @@ func _lose_bolt() -> void:
 	if bolts_left == 0:
 		gantry.shield_down = true
 		_steps.drop_shield()
-		_drop_hatch()
 		finish_phase(BOLTS_EVENT)
 
 
@@ -729,6 +728,59 @@ func _living_backups() -> int:
 # ---------------------------------------------------------------------------
 # 第三段：頂住夾臂，讓他自己出來
 # ---------------------------------------------------------------------------
+
+## 換階段的演出（資料 phases[].beat）。沒有演就直接擺成演完的樣子。
+func _phase_shift_enter() -> void:
+	super._phase_shift_enter()
+	if beat() == null:
+		for row: Array in (current_phase().get("beat", {}) as Dictionary).get("cues", []):
+			_beat_cue(StringName(str(row[1])), true)
+
+
+func _on_beat_ended(told: Dictionary) -> void:
+	super._on_beat_ended(told)
+	if phase == CLOSING:  # 接下來是關門，不出招
+		_opening = &""
+		_opening_slow = 1.0
+
+
+func beat_point(what: StringName) -> Vector2:
+	match what:
+		&"hatch":
+			return gantry.global_position + gantry.mirror(JanusGantry.HATCH_AT + Vector2(0.0, 14.0))
+		&"seat":
+			return gantry.global_position + gantry.mirror(JanusGantry.WINDOW_AT + Vector2(0.0, 6.0))
+		&"comm":
+			return gantry.comm_point() + Vector2(0.0, 14.0)
+	return Vector2.INF
+
+
+func _beat_cue(cue: StringName, settled: bool) -> void:
+	match cue:
+		&"hatch":
+			if settled:
+				gantry.hatch_gone = true
+			else:
+				_drop_hatch()
+		&"stall", &"restart":
+			gantry.powered = cue == &"restart"
+			if not settled:
+				gantry.shake = 1.4
+		&"sheet", &"sheet_down":
+			gantry.sheet = cue == &"sheet"
+		&"same_number":
+			if not settled:
+				_play_if_written(&"ch3_608_stutter_call")
+		&"announce":
+			if not settled:
+				_play_if_written(&"ch3_608_shutdown")
+		&"arms_out":
+			closing.unfold(settled)
+		&"knock":
+			if not settled:
+				gantry.shake = 0.8
+				Sfx.play(&"mat_glass", -4.0, 0.0, 0, 0.7)
+
 
 func _phase_shift_tick(delta: float) -> void:
 	super._phase_shift_tick(delta)

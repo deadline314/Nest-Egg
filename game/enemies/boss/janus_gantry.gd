@@ -23,6 +23,7 @@ const ARM_LENGTH := 35.0
 const ARM_HOME := 44.0
 const SHIELD_AT := Vector2(41.0, 0.0)
 const HATCH_AT := Vector2(-29.0, -63.0)
+const SHEET_AT := Vector2(4.5, -46.5)
 const LUNCH_AT := Vector2(-10.5, -42.5)
 const COMM_AT := Vector2(-6.0, -TOP)
 const LIFT := 62.0
@@ -78,6 +79,8 @@ var scanner_gone := false
 var comm_gone := false
 ## 維修蓋掉了：看得到裡面在轉的齒輪。
 var hatch_gone := false
+## 他把叫號的單子拿起來看。
+var sheet := false
 var glass_cracked := false
 var powered := true
 var shake := 0.0
@@ -354,6 +357,8 @@ func _draw() -> void:
 	# 車子一震，窗子在軌道裡跟著喀喀響。
 	var rattle := sin(_time * 47.0) * minf(shake, 1.0) * 0.5
 	_piece(self, "window_cracked" if glass_cracked else "window", window_point() + Vector2(0.0, rattle), Vector2(43.0, 48.0), Vector2(0.5, 0.5), 0.0, dim)
+	if sheet:
+		_draw_sheet(dim)
 	if lunchbox:
 		_piece(self, "lunchbox", LUNCH_AT, Vector2(13.0, 8.0), Vector2(0.5, 1.0))
 	# 背後：螺栓在蓋板底下，蓋板跟著橫桿掀開。
@@ -408,6 +413,16 @@ func _draw_bolt_holes() -> void:
 					at + Vector2(0.2, low), at + Vector2(-0.6, low * 0.9), at + Vector2(-0.8, low * 0.5)]), OIL)
 		draw_circle(at, 2.7, STEEL.darkened(0.25))
 		draw_circle(at + Vector2(0.2, 0.2), 1.9, Color(0.03, 0.03, 0.035))
+	draw_set_transform_matrix(Transform2D.IDENTITY)
+
+
+## 手上那張單子：折過的紙，幾條看不清楚的線。
+func _draw_sheet(tint: Color) -> void:
+	draw_set_transform_matrix(_mirrored() * _frame() * Transform2D(-0.35, SHEET_AT))
+	draw_colored_polygon(PackedVector2Array([Vector2(-3.4, -4.4), Vector2(0.4, -4.9), Vector2(3.5, -4.2), Vector2(3.2, 3.6), Vector2(2.2, 4.5), Vector2(-3.0, 4.2)]), Color("cfc8b4") * tint)
+	draw_polyline(PackedVector2Array([Vector2(0.4, -4.8), Vector2(0.1, 0.0), Vector2(0.3, 4.3)]), Color(0.45, 0.42, 0.36, 0.45), 0.5, true)
+	for i in 4:
+		draw_line(Vector2(-2.3, -2.8 + 1.6 * i), Vector2(1.9 - 0.7 * (i % 2), -2.9 + 1.6 * i), Color(0.3, 0.29, 0.27, 0.6), 0.45, true)
 	draw_set_transform_matrix(Transform2D.IDENTITY)
 
 

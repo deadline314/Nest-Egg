@@ -2175,6 +2175,10 @@
   "ja": "はい、どうぞお入りください。……はい、どうぞお入りください。",
   "en": "All set, go right in. ...All set, go right in."
  },
+ "本日作業結束，大門關閉。": {
+  "ja": "本日の業務は終了しました。扉を閉めます。",
+  "en": "Work for the day is finished. The gate is closing."
+ },
  "要關門了，請您往後站一點，小心夾到手。": {
   "ja": "扉が閉まります。少しお下がりください、手を挟まないように。",
   "en": "The door is closing. Please step back a little and mind your hands."

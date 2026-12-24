@@ -4394,6 +4394,17 @@
     }
    ]
   },
+  "ch3_608_shutdown": {
+   "mode": "radio",
+   "lines": [
+    {
+     "speaker": "panel",
+     "text": "本日作業結束，大門關閉。",
+     "ja": "本日の業務は終了しました。扉を閉めます。",
+     "en": "Work for the day is finished. The gate is closing."
+    }
+   ]
+  },
   "ch3_608_closing": {
    "mode": "radio",
    "lines": [

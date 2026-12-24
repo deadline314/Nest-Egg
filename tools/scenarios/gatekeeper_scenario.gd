@@ -1,7 +1,7 @@
 class_name GatekeeperScenario
 extends WatchdogFightScenario
 ## 守門人整場（NE-608）：玩家用真的輸入，照他現在的那一步應對。
-## --play= 第二段讓他卡在哪一步（scan、pass、call），rude（第一段站在線內不動，看他把人推回去）、lunch（先打大鐘）、body（只對身體開槍）、damage（站著不打，每隔幾秒直接弄壞一處，看壞掉的樣子）；
+## --play= 第二段讓他卡在哪一步（scan、pass、call），rude（第一段站在線內不動，看他把人推回去）、lunch（先打大鐘）、body（只對身體開槍）、damage（站著不打，每隔幾秒直接弄壞一處，看壞掉的樣子）、beats（不演登場，直接看兩段換階段；--again 看第二次的短版）；
 ## --phase=1、2 直接從那一段開始；--seconds= 最長秒數；--until= 打到第幾段開始就停。扣血與每一步寫到 events.csv。
 ## --sound：把聲音另存成 sound.wav（遠端錄的影片沒有聲音），紀錄裡印出它從影片的第幾格開始，剪的時候用 ffmpeg 合起來。
 
@@ -19,6 +19,7 @@ var _boss: JanusBoss
 var _recorder: AudioEffectRecord
 var _damaged := 0
 var _next_damage := 0.0
+var _calm := 0.0
 
 
 func run() -> void:
@@ -36,6 +37,8 @@ func run() -> void:
 			_until = int(arg.trim_prefix("--until="))
 		elif arg.begins_with("--phase="):
 			_from = int(arg.trim_prefix("--phase="))
+	if _style == "beats":
+		EnemyEntrance.enabled = false
 	seed(_seed)
 	Enemy.activation_culling_enabled = false
 	GameState.start_new_run(GameState.difficulties[_difficulty])
@@ -44,6 +47,9 @@ func run() -> void:
 		GameState.set_flag(&"ch3_janus_shield_misses", 3, false)
 	if _from > 1:
 		GameState.set_flag(&"ch3_janus_comm_broken", true, false)
+	if OS.get_cmdline_user_args().has("--again"):
+		for at: int in [1, 2]:
+			GameState.set_flag(StringName(BossBeat.SAW % ["janus", BossPattern.DEFAULT_SET, at]))
 	level = Level.new()
 	level.configure(load(HALL) as LevelData)
 	add_child(level)
@@ -80,6 +86,7 @@ func run() -> void:
 			_ when _style == "lunch" and _boss.fsm.current != &"closing" and _play_lunch(): pass
 			_ when _style == "body": _play_body()
 			_ when _style == "damage": _play_damage()
+			_ when _style == "beats": _play_beats()
 			0: _play_queue()
 			1: _play_forget()
 			_: _play_closing()
@@ -154,6 +161,22 @@ func _play_damage() -> void:
 	if id == &"comm":
 		_boss._tear_comm()
 	else:
+		_boss._lose_part(id)
+		_boss._on_part_broken(id)
+
+
+## 螺栓打掉看第一段，歇一下再扯通訊器看第二段。
+func _play_beats() -> void:
+	_press_move(0.0, false)
+	EnemyEntrance.enabled = true
+	_calm = _calm + get_physics_process_delta_time() if _boss.is_awake() and _boss.beat() == null else 0.0
+	if _calm < 1.2:
+		return
+	_calm = 0.0
+	if _boss.phase == 1:
+		_boss._tear_comm()
+	elif _boss.phase == 0:
+		var id := JanusBoss.BOLTS[2 - _boss.bolts_left]
 		_boss._lose_part(id)
 		_boss._on_part_broken(id)
 

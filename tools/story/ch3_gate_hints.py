@@ -26,6 +26,7 @@ LINES = {
     "stuck_call": "下一位請到門口。……下一位請到門口。", "stuck_scan": "我再幫您查一次。……我再幫您查一次。",
     "stuck_pass": "可以了，您請進。……可以了，您請進。",
     "noon": "十二點了，不好意思，我去吃個飯。", "back": "讓您久等了。請問您有預約嗎？",
+    "shutdown": "本日作業結束，大門關閉。",
     "closing": "要關門了，請您往後站一點，小心夾到手。",
     "strap_1": "不好意思，要麻煩您再等我一下。", "strap_2": "這條好緊喔……我年紀大了，手沒什麼力氣。",
     "strap_3": "小姐，妳撐很久了，手會不會痠？",
@@ -49,7 +50,7 @@ def install(source, dispatch) -> None:
     dispatch["jia_roster"] = ["ch3_608_roster"]
     dispatch["jia_note"] = ["ch3_608_note_pickup"]
     for key, text in LINES.items():
-        source.add(f"ch3_608_{key}", "C11", (("janus", text),), mode="radio")
+        source.add(f"ch3_608_{key}", "C11", (("panel" if key == "shutdown" else "janus", text),), mode="radio")
     source.add("ch3_608_noon_after", "C12", (("janus", "今天中午有人等我把飯吃完。……那個人是妳嗎？"),),
                when=all_of(flag("ch3_janus_aftercare_done"), flag(LUNCH), negate(flag(THANKED))), mode="animated", completion=(set_flag(THANKED),))
     dispatch["gatekeeper"].insert(-1, "ch3_608_noon_after")

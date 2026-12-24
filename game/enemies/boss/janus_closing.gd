@@ -11,6 +11,7 @@ const PROMPT := {"zh": "{interact} 把夾臂頂住", "ja": "{interact} アーム
 const STRAP_TIME := 4.5
 const CLOSE_TIME := 7.0
 const OPEN_SPEED := 0.6
+const FIRST_BITE := 0.35
 const PROP_REACH := 20.0
 const SIDE_AT := 50.0
 const CLAMP_SIZE := Vector2(44.0, 16.0)
@@ -28,6 +29,8 @@ const SCAN_SWEEP := 0.4
 const SCAN_REACH := 150.0
 
 var active := false
+## 夾臂已經伸出來了（換階段的演出先伸，之後門架再開到關門的位置）。
+var unfolded := false
 ## 左、右夾臂各收了多少：0＝全開，1＝收到底。
 var closed: Array[float] = [0.0, 0.0]
 ## 現在夾的是哪一邊（0 左、1 右）。
@@ -77,9 +80,27 @@ func setup(boss: JanusBoss) -> void:
 	add_child(_prompt)
 
 
+## 樑往兩邊伸、夾臂垂下來，先往裡收一點。at_once＝直接變成伸好的樣子。
+func unfold(at_once := false) -> void:
+	unfolded = true
+	_time = RAIL_TIME if at_once else 0.0
+	closed = [0.0, 0.0]
+
+
+func _physics_process(delta: float) -> void:
+	if active or not unfolded:
+		return
+	_time += delta
+	var goal := FIRST_BITE if _boss.beat() != null else 0.0
+	for i in 2:
+		closed[i] = move_toward(closed[i], goal if _time > RAIL_TIME else 0.0, delta * OPEN_SPEED * 0.5)
+	queue_redraw()
+
+
 func start(p_straps: int) -> void:
 	active = true
-	_time = 0.0
+	if not unfolded:
+		unfold()
 	straps = p_straps
 	closed = [0.0, 0.0]
 	strap = 0.0
@@ -94,6 +115,7 @@ func start(p_straps: int) -> void:
 
 func stop() -> void:
 	active = false
+	unfolded = false
 	_prompt.enabled = false
 	_strike.disarm()
 	for hose in _hoses:
@@ -216,7 +238,7 @@ func _scan(delta: float) -> void:
 
 
 func _draw() -> void:
-	if not active:
+	if not active and not unfolded:
 		return
 	var texture := RigLibrary.optional_texture(JanusGantry.ART % "clamp")
 	var gantry := RigLibrary.optional_texture(JanusGantry.ART % "gantry")
