@@ -375,6 +375,21 @@ class OcclusionAffectedTest(unittest.TestCase):
         self.assertTrue(self.pick("data/staging/occlusion_rules.json")[2])
         self.assertEqual(self.pick("data/environment/weather.json"), (set(), set(), False))
 
+    def test_short_turns_on_the_graphics_card(self):
+        import run_occlusion
+        names = {f"s{i:03d}" for i in range(104)}
+        parts = run_occlusion.batches("cutscene", names)
+        self.assertEqual({n for part in parts for n in part}, names)
+        self.assertTrue(all(len(part) <= 8 for part in parts))
+        self.assertEqual(run_occlusion.batches("level", set()), [])
+
+    def test_reactions_do_not_change_what_hides_what(self):
+        import run_occlusion
+        old = 'size = Vector2(4, 9)\nimpacts = PackedStringArray("metal")\ncategory = &"scene"\n'
+        reaction = 'size = Vector2(4, 9)\nimpacts = PackedStringArray("wood")\nscar_regions = {\nRect2(0, 0, 1, 1): &"box"\n}\ncategory = &"scene"\n'
+        self.assertEqual(run_occlusion.without_reactions(old), run_occlusion.without_reactions(reaction))
+        self.assertNotEqual(run_occlusion.without_reactions(old), run_occlusion.without_reactions(old.replace("9", "8")))
+
 
 if __name__ == "__main__":
     unittest.main()

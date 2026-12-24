@@ -36,6 +36,10 @@ TOOL_PATHS = ("tools/occlusion", "tools/occlusion_probe", "tools/run_occlusion.p
 SECONDS_PER_SCENE = 2.5
 SECONDS_PER_LEVEL = 25.0
 TARGET_SECONDS = 300
+# 一批最多量幾段過場、幾個關卡：每批各自排一次顯示卡的隊，兩批之間別條線插得進來（一次握住不超過 3 分鐘）。
+BATCH = {"cutscene": 8, "level": 5}
+# 擺設資料裡只管打起來怎樣的欄位，不影響誰擋住誰。
+REACTION_FIELDS = ("impacts", "scar_regions", "arc_", "glass_region", "screens")
 
 
 def git(*args):
@@ -85,6 +89,24 @@ def stage_pictures(f):
     if f == "data/environment/art_motion.json":
         return [k.removeprefix("res://") for k in load_json(PROJECT / f, {}) if k.startswith("res://")]
     return []
+
+
+def without_reactions(text):
+    """擺設資料去掉打擊反應的欄位（一個欄位可能佔好幾行）。"""
+    fields = re.split(r"\n(?=\w+ = )", text.replace("\r\n", "\n"))
+    return [f.rstrip() for f in fields if not f.startswith(REACTION_FIELDS)]
+
+
+def only_reactions_changed(f, base):
+    if not re.match(r"data/environment/(scene_props|props)/.+\.tres$", f) or not (PROJECT / f).exists():
+        return False
+    old = subprocess.run(["git", "show", f"{base}:{f}"], cwd=PROJECT, capture_output=True, text=True, encoding="utf-8")
+    return old.returncode == 0 and without_reactions(old.stdout) == without_reactions((PROJECT / f).read_text(encoding="utf-8"))
+
+
+def batches(mode, names):
+    names = sorted(names)
+    return [names[i:i + BATCH[mode]] for i in range(0, len(names), BATCH[mode])]
 
 
 def affected(changed, base):
@@ -247,7 +269,8 @@ def main():
     if args.all:
         scenes, levels, fixtures = None, None, True
     else:
-        scenes, levels, fixtures = affected(changed_files(args.base), args.base)
+        fork = git("merge-base", args.base, "HEAD").strip()
+        scenes, levels, fixtures = affected([f for f in changed_files(args.base) if not only_reactions_changed(f, fork)], args.base)
         if not scenes and not levels and not fixtures:
             print("遮擋檢查：這次的更動沒有影響任何舞台、過場、關卡或檢查工具，不用量。")
             return 0
@@ -262,15 +285,15 @@ def main():
         runs.append(("fixture", [f"--fixture={n}" for n in names]))
     if scenes is None:
         runs.append(("cutscene", []))
-    elif scenes:
-        runs.append(("cutscene", [f"--scenes={','.join(sorted(scenes))}"]))
+    else:
+        runs += [("cutscene", [f"--scenes={','.join(names)}"]) for names in batches("cutscene", scenes)]
     if levels is None:
         runs.append(("level", ["--levels=all"]))
-    elif levels:
-        runs.append(("level", [f"--levels={','.join(sorted(levels))}"]))
+    else:
+        runs += [("level", [f"--levels={','.join(names)}"]) for names in batches("level", levels)]
     fixture_records = []
-    for mode, extra in runs:
-        out = output / mode
+    for number, (mode, extra) in enumerate(runs, 1):
+        out = output / f"{mode}-{number}"
         code, seconds, errors = probe(args.godot, out, extra, 5400)
         timings.append(f"{mode} {seconds:.0f} 秒")
         if errors:
@@ -298,15 +321,16 @@ def main():
             names = sorted({k.split("|")[1] for k in new if k.startswith(prefix + "|")})
             if not names:
                 continue
-            out = output / f"{mode}-again"
-            code, seconds, errors = probe(args.godot, out, [f"{flag}={','.join(names)}"], 5400)
-            timings.append(f"{mode} 重量 {seconds:.0f} 秒")
-            data = load_json(out / f"occlusion-{mode}.json", None)
-            if data is None or errors:
-                failures.append(f"{mode} 重量失敗（結束碼 {code}），新的問題全部照算，見 {out}.log")
-                again.update({k: v for k, v in new.items() if k.startswith(prefix + "|")})
-            else:
-                again.update(issue_keys(data))
+            for number, batch in enumerate(batches(mode, names), 1):
+                out = output / f"{mode}-again-{number}"
+                code, seconds, errors = probe(args.godot, out, [f"{flag}={','.join(batch)}"], 5400)
+                timings.append(f"{mode} 重量 {seconds:.0f} 秒")
+                data = load_json(out / f"occlusion-{mode}.json", None)
+                if data is None or errors:
+                    failures.append(f"{mode} 重量失敗（結束碼 {code}），這一批新的問題全部照算，見 {out}.log")
+                    again.update({k: v for k, v in new.items() if k.startswith(prefix + "|") and k.split("|")[1] in batch})
+                else:
+                    again.update(issue_keys(data))
         once = {k: v for k, v in new.items() if k not in again}
         new = {k: v for k, v in new.items() if k in again}
     if args.update_baseline:
