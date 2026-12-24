@@ -160,9 +160,11 @@ func push(strength: float, at_x := -1.0) -> void:
 
 ## 子彈這一格從 from 飛到 to：碰到會晃的擺設就推它一下。射線從擺設裡面出發時不算，所以一發子彈穿過一件只推一次。
 ## muzzle：剛離開槍口的那一格，人就站在那件東西前面也算打到，但只有樣子的反應（和敵人的子彈一樣）。
-static func graze(space: PhysicsDirectSpaceState2D, from: Vector2, to: Vector2, by_player := true, muzzle := false) -> void:
+## 打中的點還在 to 前面的，這一格不算，回傳給子彈飛到那裡再算：[touch 的五個參數, …]。
+static func graze(space: PhysicsDirectSpaceState2D, from: Vector2, to: Vector2, by_player := true, muzzle := false) -> Array[Array]:
+	var later: Array[Array] = []
 	if from.is_equal_approx(to):
-		return
+		return later
 	if _shot_ray == null:
 		_shot_ray = PhysicsRayQueryParameters2D.new()
 		_shot_ray.collision_mask = Layers.SWAYING
@@ -185,7 +187,14 @@ static func graze(space: PhysicsDirectSpaceState2D, from: Vector2, to: Vector2, 
 			continue
 		touched.append(area.get_parent())
 		var inside := muzzle and from.is_equal_approx(hit["position"])
-		touch(area, PropImpact.landing(area, hit["position"], to - from, by_player), to - from, by_player and not inside, false)
+		var at := PropImpact.landing(area, hit["position"], to - from, by_player)
+		if not at.is_finite():
+			continue
+		if (at - to).dot(to - from) > 0.0:
+			later.append([area, at, to - from, by_player and not inside, false])
+		else:
+			touch(area, at, to - from, by_player and not inside, false)
+	return later
 
 
 ## 一件擺設被打到（子彈、近戰）：會晃的晃一下，有反應的照資料反應（PropImpact）。兩個元件範圍相同，碰到哪一個都算同一件。

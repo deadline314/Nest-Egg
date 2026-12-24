@@ -7,6 +7,7 @@ const REACTING := ["ch1_street", "ch1_warehouse"]
 const ALONG := Vector2(400.0, 0.0)
 ## 打不壞的燈之間最多隔幾格：一個畫面寬是 40 格。
 const TOUGH_GAP := 56
+const BICYCLE := "anchor_phone_booth/anchor_phone_booth__leaning_bicycle"
 
 
 static func run(suite: TestSuite) -> void:
@@ -28,6 +29,8 @@ static func run(suite: TestSuite) -> void:
 		await _check_hang(suite, level, enemy)
 		await _check_chips(suite, level, enemy)
 		await _check_living(suite, level)
+		await _check_outline(suite, level)
+		await _check_falls(suite, level, enemy)
 	await suite.end_level(level)
 	for id: String in REACTING:
 		await _check_area(suite, id)
@@ -255,6 +258,105 @@ static func _check_living(suite: TestSuite, level: Level) -> void:
 	suite.check(front._marks.size() == 1 and behind._hits > hits, "one bullet marks both things that hang in front of each other")
 	front._prop.free()
 	behind._prop.free()
+
+
+## NE-662：判定照圖的輪廓。空的地方穿過去不算，鏡像的也對得上；準星指著它時子彈停在那一點，沒指著就飛過去。
+static func _check_outline(suite: TestSuite, level: Level) -> void:
+	var at := level.player.global_position + Vector2(60.0, -150.0)
+	var space := level.get_world_2d().direct_space_state
+	var rack_data := load("res://data/environment/scene_props/dock_warehouse/dock_warehouse__pallet_rack.tres") as PropData
+	for flipped: bool in [false, true]:
+		var node := PropNode.new()
+		node.setup(rack_data, at, flipped)
+		level.add_child(node)
+		var rack := PropImpact.attach(node)
+		await suite.physics_frames(2)
+		var bay := Vector2(24.0 if flipped else 76.0, 46.0)  # 中間那一層只有一邊放著箱子
+		PropImpact.swept(space, node.to_global(Vector2(50.0, 16.0)), Vector2(40.0, 16.0), ALONG)
+		PropImpact.swept(space, node.to_global(Vector2(100.0 - bay.x, 44.0)), Vector2(20.0, 8.0), ALONG)
+		suite.check(rack._hits == 0, "a blade that only crosses the empty bays of a rack does not hit it (mirrored: %s)" % flipped)
+		PropImpact.swept(space, node.to_global(bay), Vector2(20.0, 8.0), ALONG)
+		suite.check(rack._hits == 1, "a blade that reaches the crate on the shelf does (mirrored: %s)" % flipped)
+		node.free()
+	var corner := _place(level, load("res://data/environment/scene_props/%s.tres" % BICYCLE) as PropData, at)
+	await suite.physics_frames(2)
+	SwayKick.graze(space, at + Vector2(-10.0, 14.0), at + Vector2(14.0, -10.0))
+	suite.check(corner._hits == 0, "a bullet through the empty corner beside the handlebars misses the bicycle")
+	corner._prop.free()
+
+	var spec := ProjectileSpec.new()
+	spec.speed = 900.0
+	for aimed: bool in [true, false]:
+		var box := _place(level, _prop(PackedStringArray(["metal"]), Vector2(40.0, 40.0)), at)
+		var spot := at + Vector2(20.0, 20.0)
+		level.player.aim_point = spot if aimed else at + Vector2(300.0, 20.0)
+		var bullet := Projectile.new()
+		level.add_child(bullet)
+		bullet.activate(spec, at + Vector2(-60.0, 20.0), Vector2.RIGHT, Combat.Team.PLAYER)
+		await suite.physics_frames(12)
+		suite.check(box._hits == 1 and bullet.active != aimed, "a bullet %s" % ("stops on the thing the crosshair is on" if aimed else "aimed past a thing marks it and flies on"))
+		if aimed:
+			suite.check(box._marks.size() == 1 and box._prop.to_global(Vector2(box._marks[0].x, box._marks[0].y) * box.data.size).distance_to(spot) < 3.0, "and its mark is where the crosshair is")
+		bullet.free()
+		box._prop.free()
+
+
+## NE-662：櫃子打久了才慢慢倒、旁邊是牆就不倒；招牌先掉一邊掛著，再打才落地；都不震畫面，存檔後還是倒著。
+static func _check_falls(suite: TestSuite, level: Level, enemy: Enemy) -> void:
+	var tree := suite.runner.get_tree()
+	var floor_y := Fx.floor_y_below(enemy.global_position + Vector2(-60.0, -20.0), 200.0)
+	var size := Vector2(20.0, 44.0)
+	var cabinet := _place(level, _prop(PackedStringArray(["tip"]), size), Vector2(enemy.global_position.x - 110.0, floor_y - size.y))
+	await suite.physics_frames(2)
+	var shakes := int(Feel.counters.get("shakes", 0))
+	var middle := cabinet._prop.to_global(size * 0.5)
+	for i in 8:
+		cabinet.struck(middle, ALONG)
+	suite.check(cabinet._fall.side == 0.0, "a cabinet takes a few shots before it goes over")
+	cabinet.struck(middle, ALONG)
+	await tree.create_timer(0.55).timeout
+	var half := cabinet._prop.rotation
+	suite.check(half > 0.01 and half < PI * 0.2, "it leans slowly at first (%.2f)" % half)
+	await tree.create_timer(1.0).timeout
+	var lowest := maxf(cabinet._prop.to_global(size).y, cabinet._prop.to_global(Vector2(size.x, 0.0)).y)
+	suite.check(is_equal_approx(cabinet._prop.rotation, PI * 0.5) and absf(lowest - floor_y) < 1.0, "and ends up flat on the ground, away from the shooter")
+	suite.check(int(Feel.counters.get("shakes", 0)) == shakes, "a falling cabinet does not shake the screen")
+	var again := _place(level, cabinet.data, cabinet._prop.home)
+	again.restore_state(cabinet.capture_state())
+	await tree.process_frame
+	suite.check(is_equal_approx(again._prop.rotation, cabinet._prop.rotation) and again._prop.position.distance_to(cabinet._prop.position) < 0.5, "it is still lying there after coming back")
+	cabinet._prop.free()
+	again._prop.free()
+
+	var stuck := _place(level, _prop(PackedStringArray(["tip"]), size), Vector2(enemy.global_position.x - 110.0, floor_y - size.y))
+	var wall := StaticBody2D.new()
+	wall.collision_layer = Layers.WORLD
+	var block := CollisionShape2D.new()
+	block.shape = RectangleShape2D.new()
+	(block.shape as RectangleShape2D).size = Vector2(10.0, 60.0)
+	wall.add_child(block)
+	wall.position = stuck._prop.position + Vector2(size.x + 14.0, size.y - 30.0)
+	level.add_child(wall)
+	await suite.physics_frames(2)
+	for i in 12:
+		stuck.struck(middle, ALONG)
+	suite.check(stuck._fall.side == 0.0, "a cabinet beside a wall only rocks")
+	stuck._prop.free()
+	wall.free()
+
+	var board_size := Vector2(24.0, 36.0)
+	var sign := _place(level, _prop(PackedStringArray(["unhook"]), board_size), Vector2(enemy.global_position.x - 110.0, floor_y - 110.0))
+	await suite.physics_frames(2)
+	for i in 4:
+		sign.struck(sign._prop.to_global(Vector2(20.0, 18.0)), ALONG)
+	await tree.create_timer(0.8).timeout
+	suite.check(sign._fall.side == 1.0 and not sign._fall.down and sign._prop.rotation > 0.2, "a sign first drops on the side that was hit and hangs from the other")
+	for i in 4:
+		sign.struck(sign._prop.to_global(Vector2(12.0, 18.0)), ALONG)
+	await tree.create_timer(1.2).timeout
+	var center := sign._prop.to_global(board_size * 0.5)
+	suite.check(sign._fall.down and absf(center.y + board_size.x * 0.5 - floor_y) < 1.0, "hit again, it comes down and lies on the ground")
+	sign._prop.free()
 
 
 ## 紙、葉子、水、熱氣、小東西、有電的：打了看得到，隔一下才再來一次，東西最後回到原位。

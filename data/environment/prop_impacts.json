@@ -19,6 +19,8 @@
   "water": {"sound": "pipe_burst", "volume": -2, "noise": 0.4, "cooldown": 14.0, "seconds": 14, "width": 96, "damage": 2},
   "steam": {"sound": "steam_burst", "volume": -3, "noise": 0.7, "cooldown": 7.0, "seconds": 3.2, "width": 34, "height": 74, "damage": 1},
   "hang": {"sound": "chain_snap", "land_sound": "load_land", "volume": -3, "noise": 0.9, "damage": 3, "radius": 26, "lure_radius": 220, "lure_height": 130, "lure_seconds": 3.0},
+  "tip": {"hits": 9, "heavy": 4, "seconds": 1.1, "hitstop": 0.04, "sound": "walkway_creak", "land_sound": "load_land", "volume": -4, "noise": 0.9, "damage": 3, "lure_radius": 220, "lure_height": 130, "lure_seconds": 3.0},
+  "unhook": {"hits": 4, "heavy": 4, "sound": "chain_snap", "land_sound": "mat_metal", "volume": -5, "noise": 0.7, "damage": 1, "lure_radius": 180, "lure_height": 130, "lure_seconds": 2.5},
   "glass": {"pile": "common__glass_pile", "sound": "mat_glass", "break_sound": "glass_break", "volume": -5, "hits": 2, "hole": 7.5, "chips": 5, "noise": 0.6, "colors": ["#9fb8c4", "#6f8a98", "#c9dbe2"]},
   "wood": {"pile": "common__splinter_pile", "sound": "mat_wood", "break_sound": "crate_break", "volume": -6, "hits": 3, "hole": 3.4, "chips": 4, "noise": 0.5, "colors": ["#6e5038", "#8a6847", "#4a3526"]},
   "box": {"pile": "common__crushed_boxes", "sound": "prop_box_hit", "break_sound": "prop_box_break", "volume": -8, "hits": 3, "hole": 2.3, "chips": 2, "noise": 0.4, "colors": ["#8d7350", "#a88d64", "#9fb0b8"]},

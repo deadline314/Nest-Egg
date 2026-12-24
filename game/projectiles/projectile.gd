@@ -64,6 +64,8 @@ var _contact_normal := Vector2.ZERO
 ## 最後打到什麼材質；空的＝還沒打到東西。
 var _landed := &""
 var _smoke_left := 0.0
+## 前面會打中的擺設，飛到了才算（SwayKick.graze）。
+var _due: Array[Array] = []
 
 
 func _init() -> void:
@@ -97,6 +99,7 @@ func activate(p_spec: ProjectileSpec, origin: Vector2, direction: Vector2, p_tea
 	_life = spec.lifetime
 	_pierce_left = spec.pierce
 	_hit_ids.clear()
+	_due.clear()
 	_streak = 0.0
 	_flown = 0.0
 	_smoke_left = 0.0
@@ -251,7 +254,10 @@ func _leave_traces(from: Vector2, delta: float) -> void:
 	var at := global_position
 	var muzzle := is_zero_approx(_flown)
 	_flown += from.distance_to(at)
-	SwayKick.graze(get_world_2d().direct_space_state, from, at, team == Combat.Team.PLAYER, muzzle)
+	if _reach_scenery(at) and active:
+		deactivate()
+	else:
+		_due.append_array(SwayKick.graze(get_world_2d().direct_space_state, from, at, team == Combat.Team.PLAYER, muzzle))
 	if not WaterSurfaces.is_empty():
 		var splash := WaterSurfaces.crossing(from, at)
 		if splash.is_finite():
@@ -275,6 +281,37 @@ func _leave_traces(from: Vector2, delta: float) -> void:
 	if absf(streak - _streak) > STREAK_STEP:
 		_streak = streak
 		queue_redraw()
+
+
+## 飛到前面記下的擺設了：打中它。準星就指著它、後面又沒有打得到的人時，子彈停在它身上（回傳 true）；其他時候照樣飛過去。
+func _reach_scenery(at: Vector2) -> bool:
+	var stops := false
+	for i in range(_due.size() - 1, -1, -1):
+		var hit := _due[i]
+		var point: Vector2 = hit[1]
+		if (point - at).dot(velocity) > 0.0:
+			continue
+		_due.remove_at(i)
+		if is_instance_valid(hit[0]):
+			SwayKick.touch(hit[0], point, hit[2], hit[3], hit[4])
+			stops = stops or _rests_on(point)
+	return stops
+
+
+func _rests_on(point: Vector2) -> bool:
+	if team != Combat.Team.PLAYER or spec.explosion_radius > 0.0 or spec.pierce > 0 or spec.passes_walls:
+		return false
+	var toward := velocity.normalized()
+	var aimed := PropImpact.aimed_point(self)
+	if not aimed.is_finite() or absf((aimed - point).dot(toward)) > 2.0:
+		return false
+	_path_ray.from = point
+	_path_ray.to = point + velocity * _life
+	_path_ray.collision_mask = _collision_mask()
+	_path_ray.collide_with_areas = true
+	_path_ray.collide_with_bodies = false
+	_path_ray.exclude = []
+	return get_world_2d().direct_space_state.intersect_ray(_path_ray).is_empty()
 
 
 func _on_area_entered(area: Area2D) -> void:
@@ -451,6 +488,7 @@ func _reflect(direction: Vector2) -> void:
 	_color = Palette.CYAN
 	_life = spec.lifetime
 	_hit_ids.clear()
+	_due.clear()
 	_streak = 0.0
 	_flown = 0.0
 	_smoke_left = 0.0

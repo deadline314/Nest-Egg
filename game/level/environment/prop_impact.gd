@@ -14,6 +14,7 @@ extends Area2D
 
 const TABLE_PATH := "res://data/environment/prop_impacts.json"
 const GROUP := &"prop_impact"
+const PropFall := preload("res://game/level/environment/prop_fall.gd")
 ## 平常會自己動的（資料有 idle），PropLife 從這裡挑。
 const LIVELY := &"prop_lively"
 ## 不影響打鬥、每一張地圖都有的幾種；其他的要地圖開了 scenery_reacts 才有。
@@ -29,9 +30,9 @@ const MARK_GROWS := 1.45
 ## 痕跡的樣子依材質（順序和 prop_blend.gdshaderinc 的 prop_mark 一致）；近戰砍的加 BLADE，是一道刀痕。
 const SCARS: Array[StringName] = [&"glass", &"wood", &"metal", &"cloth", &"box", &"stone", &"paper", &"sand"]
 const BLADE := 10
-## 每一種擺設哪裡是實心的（tools/assets/prop_survey.py 產生，24×24 格；前一半是輪廓，後一半再扣掉畫成黑色的縫）：痕跡只留在上面。
+## 每一種擺設哪裡是實心的（tools/assets/prop_survey.py 從圖產生，一格一個世界像素；前一半是輪廓，後一半再扣掉畫成黑色的縫）：
+## 子彈、刀只打得到輪廓（NE-662），痕跡只留在後一半。
 const SHAPES_PATH := "res://data/environment/prop_shapes.json"
-const SHAPE_CELLS := 24
 ## 打在空的地方時，離實心的地方超過這麼遠就不留痕跡。
 const SOLID_REACH := 5.0
 ## 電弧：顏色、跳回自己身上的比例、兩下之間隔幾秒。
@@ -64,6 +65,7 @@ const CONDUCTS: Array[String] = ["metal", "arc", "power"]
 static var _table: Dictionary = {}
 static var _loaded := false
 static var _shapes: Dictionary = {}
+static var _grids: Dictionary[StringName, Shape] = {}
 static var _probe: PhysicsShapeQueryParameters2D
 
 var data: PropData
@@ -86,6 +88,8 @@ var _screen_hits := PackedInt32Array()
 var _dead_screens := 0
 var _effect: Tween
 var _hop: Tween
+## 打久了會倒、會掉的（PropFall）；還沒被打過就沒有。
+var _fall: PropFall
 
 
 ## 一種反應的設定；沒有這一種回傳空的並記錄。
@@ -176,7 +180,9 @@ static func swept(space: PhysicsDirectSpaceState2D, center: Vector2, size: Vecto
 		var area := hit["collider"] as Node
 		if area != null and not touched.has(area.get_parent()):
 			touched.append(area.get_parent())
-			SwayKick.touch(area, center, along, true, true)
+			var at := _nearest_in(area.get_parent() as PropNode, center, size)
+			if at.is_finite():
+				SwayKick.touch(area, at, along, true, true)
 
 
 ## 爆炸：範圍內的擺設都算被打到。
@@ -188,17 +194,63 @@ func blast(world_position: Vector2, radius: float) -> void:
 
 ## 這一點（貼圖上的位置）是不是實心的；沒有輪廓資料的當成整塊都是。gapless：畫成黑色的縫與空隙也不算。
 static func is_solid(id: StringName, uv: Vector2, gapless := false) -> bool:
+	var shape := _shape_of(id)
+	return shape.bits.is_empty() or shape.at(Vector2i(uv * Vector2(shape.size)), gapless)
+
+
+## 一種擺設的輪廓：一個位元一格。
+class Shape:
+	var size := Vector2i.ONE
+	var bits := PackedByteArray()
+
+	func at(cell: Vector2i, gapless: bool) -> bool:
+		cell = cell.clamp(Vector2i.ZERO, size - Vector2i.ONE)
+		var i := cell.y * size.x + cell.x + (size.x * size.y if gapless else 0)
+		return bits[i >> 3] >> (7 - (i & 7)) & 1 == 1
+
+
+static func _shape_of(id: StringName) -> Shape:
+	if _grids.has(id):
+		return _grids[id]
 	if _shapes.is_empty():
 		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(SHAPES_PATH))
 		_shapes = parsed if parsed is Dictionary else {"": ""}
 		if _shapes.size() < 2:
-			push_error("[PropImpact] 讀不到 %s，彈孔可能留在空的地方" % SHAPES_PATH)
-	var rows := str(_shapes.get(String(id), ""))
-	if rows.length() != SHAPE_CELLS * 12:
-		return true
-	var column := clampi(int(uv.x * SHAPE_CELLS), 0, SHAPE_CELLS - 1)
-	var row := clampi(int(uv.y * SHAPE_CELLS), 0, SHAPE_CELLS - 1) + (SHAPE_CELLS if gapless else 0)
-	return rows.substr(row * 6, 6).hex_to_int() >> (SHAPE_CELLS - 1 - column) & 1 == 1
+			push_error("[PropImpact] 讀不到 %s，擺設改用整個方框判定" % SHAPES_PATH)
+	var shape := Shape.new()
+	_grids[id] = shape
+	if not _shapes.has(String(id)):
+		return shape
+	var text := str(_shapes[String(id)]).split(":")
+	var sides := text[0].split(",")
+	if text.size() == 2 and sides.size() == 2:
+		shape.size = Vector2i(int(sides[0]), int(sides[1]))
+		shape.bits = text[1].hex_decode()
+	if shape.size.x < 1 or shape.size.y < 1 or shape.bits.size() * 8 < shape.size.x * shape.size.y * 2:
+		push_error("[PropImpact] %s 裡 %s 的輪廓壞了，改用整個方框判定（重跑 tools/assets/prop_survey.py --table）" % [SHAPES_PATH, id])
+		shape.bits = PackedByteArray()
+	return shape
+
+
+## 揮過的範圍裡，這件擺設離中心最近的實心的一點；範圍裡只有空的地方就是 INF。不是擺設的（門簾、走道）就是中心。
+static func _nearest_in(prop: PropNode, center: Vector2, size: Vector2) -> Vector2:
+	if prop == null or prop.data == null:
+		return center
+	var middle := prop.to_local(center)
+	var area := (prop.get_global_transform().affine_inverse() * Rect2(center - size * 0.5, size)).intersection(Rect2(Vector2.ZERO, prop.data.size))
+	var best := Vector2.INF
+	for y in range(ceili(area.position.y), floori(area.end.y) + 1, 2):
+		for x in range(ceili(area.position.x), floori(area.end.x) + 1, 2):
+			var at := Vector2(x, y)
+			if at.distance_squared_to(middle) < best.distance_squared_to(middle) and _solid_here(prop, at):
+				best = at
+	return prop.to_global(best) if best.is_finite() else best
+
+
+## local：擺設自己的座標（世界像素，左上角是 0）；鏡像的也對得上。
+static func _solid_here(prop: PropNode, local: Vector2) -> bool:
+	var uv := (local / prop.data.size).clamp(Vector2.ZERO, Vector2.ONE)
+	return is_solid(prop.data.id, Vector2(1.0 - uv.x, uv.y) if prop.flip else uv)
 
 
 ## 打在 at（世界座標），來的方向 along。wide：近戰與爆炸，整件都算打到；子彈要離燈夠近才算打中燈。
@@ -226,6 +278,7 @@ func struck(at: Vector2, along: Vector2, by_player := true, wide := false, blade
 			&"water": _leak(at)
 			&"steam": _vent(at)
 			&"hang": _drop(along)
+			&"tip", &"unhook": _falling(kind).push(at, along, float(spec(kind).get("heavy", 4)) if wide or blade else 1.0)
 			&"puddle":
 				if _take(&"puddle"):
 					_sound(&"puddle")
@@ -430,20 +483,52 @@ func _lean(amount: float, stood: Vector2, side: float) -> void:
 
 
 func _landed() -> void:
-	var s := spec(&"hang")
 	var at := _prop.to_global(Vector2(data.size.x * 0.5, data.size.y))
+	Fx.dust(at, 5, maxf(data.size.x, 24.0))
+	_crush(&"hang", at, maxf(data.size.x * 0.5 + 8.0, float(spec(&"hang").get("radius", 26.0))))
+
+
+## 重物砸在地上：砸到的敵人受傷，出聲，附近的人會來看。
+func _crush(kind: StringName, at: Vector2, radius: float) -> void:
+	var s := spec(kind)
 	var hit := Explosion.new()
-	hit.radius = maxf(data.size.x * 0.5 + 8.0, float(s.get("radius", 26.0)))
+	hit.radius = radius
 	hit.damage = int(s.get("damage", 3))
 	hit.team = Combat.Team.PLAYER
 	hit.source_id = &"suspended_crate"
 	hit.environmental = true
 	hit.position = at + Vector2(0.0, -18.0)
 	Fx.add_world_node(hit)
-	Fx.dust(at, 5, maxf(data.size.x, 24.0))
-	_sound(&"hang", "land_sound")
+	_sound(kind, "land_sound")
 	EventBus.world_noise.emit(at, float(s.get("noise", 0.9)))
 	_call_enemies(at, s)
+
+
+func _falling(kind: StringName) -> PropFall:
+	if _fall == null:
+		_fall = PropFall.new()
+		_fall.setup(self, _prop, kind)
+		add_child(_fall)
+	return _fall
+
+
+## PropFall 說它倒在地上了：會亮的熄掉，砸到的受傷。
+func fell(kind: StringName, at: Vector2, radius: float) -> void:
+	if _kinds.has(&"light"):
+		_put_out(true)
+	_crush(kind, at, radius)
+
+
+## 旁邊有重物落地：近的小東西跳一下。
+func jolt(from: Vector2, reach: float) -> void:
+	var center := _prop.to_global(data.size * 0.5)
+	if _kinds.has(&"loose") and center.distance_to(from) <= reach:
+		_rattle(center, center - from)
+
+
+func on_screen(at: Vector2, reach: float) -> bool:
+	var camera := get_viewport().get_camera_2d()
+	return camera != null and camera.get_screen_center_position().distance_to(at) <= reach
 
 
 # --- 玻璃、木板、紙箱、紙、鐵皮 --------------------------------------------
@@ -546,7 +631,7 @@ func _on_picture(at: Vector2) -> Vector2:
 	return Vector2(1.0 - uv.x, uv.y) if _prop.flip else uv
 
 
-## 子彈從邊邊飛進來，實際打在這件東西的哪裡：準星指著它就是準星底下那一點，不然是路徑上靠中間的某一點。
+## 子彈從邊邊飛進來，實際打在這件東西的哪裡：準星指著它就是準星底下那一點，不然是路徑上靠中間的某一點。整條路都從空的地方穿過去就是 INF，沒打到。
 static func landing(area: Node2D, entry: Vector2, along: Vector2, by_player: bool) -> Vector2:
 	var prop := area.get_parent() as PropNode if area != null else null
 	if prop == null or prop.data == null or along.is_zero_approx():
@@ -554,29 +639,28 @@ static func landing(area: Node2D, entry: Vector2, along: Vector2, by_player: boo
 	var dir := along.normalized()
 	# 還要飛多遠才離開這件東西。
 	var local := prop.to_local(entry)
+	var toward := prop.to_local(entry + dir) - local
 	var across := INF
 	for axis in 2:
-		if absf(dir[axis]) > 0.01:
-			across = minf(across, maxf(((prop.data.size[axis] if dir[axis] > 0.0 else 0.0) - local[axis]) / dir[axis], 0.0))
+		if absf(toward[axis]) > 0.01:
+			across = minf(across, maxf(((prop.data.size[axis] if toward[axis] > 0.0 else 0.0) - local[axis]) / toward[axis], 0.0))
 	var inside := randf_range(0.2, 0.75) * across
-	var player := area.get_tree().get_first_node_in_group(&"player") as Player if by_player else null
-	# 手把的準星固定在人前方，只代表方向，不是指著的那一點。
-	if player != null and not AimInput.uses_gamepad(player) and Rect2(Vector2.ZERO, prop.data.size).has_point(prop.to_local(player.aim_point)):
-		inside = (player.aim_point - entry).dot(dir)
-	inside = clampf(inside, 0.0, across)
-	# 想打的那一點是空的（攤車的棚子和檯面之間）：沿著彈道找最近的實心。
-	var best := inside
-	var gap := INF
-	for step in ceili(across / 3.0) + 1:
-		for far: float in [inside + step * 3.0, inside - step * 3.0]:
-			if far >= 0.0 and far <= across and absf(far - inside) < gap:
-				var uv := (prop.to_local(entry + dir * far) / prop.data.size).clamp(Vector2.ZERO, Vector2.ONE)
-				if is_solid(prop.data.id, Vector2(1.0 - uv.x, uv.y) if prop.flip else uv):
-					best = far
-					gap = absf(far - inside)
-		if is_finite(gap):
-			break
-	return prop.to_global(prop.to_local(entry + dir * best).clamp(Vector2.ZERO, prop.data.size))
+	var aimed := aimed_point(area) if by_player else Vector2.INF
+	if aimed.is_finite() and Rect2(Vector2.ZERO, prop.data.size).has_point(prop.to_local(aimed)):
+		inside = (aimed - entry).dot(dir)
+	# 那一點是空的（攤車的棚子和檯面之間）：沿著彈道找最近的實心。
+	var best := INF
+	for step in ceili(across) + 1:
+		var far := minf(step, across)
+		if absf(far - inside) < absf(best - inside) and _solid_here(prop, local + toward * far):
+			best = far
+	return entry + dir * best if is_finite(best) else Vector2.INF
+
+
+## 滑鼠準星指著的那一點。手把的準星固定在人前方，只代表方向，不是指著的那一點，所以是 INF。
+static func aimed_point(near: Node) -> Vector2:
+	var player := near.get_tree().get_first_node_in_group(&"player") as Player
+	return player.aim_point if player != null and not AimInput.uses_gamepad(player) else Vector2.INF
 
 
 # --- 電弧、布、吊著的、螢幕（只改樣子，BG-151） ------------------------------
@@ -1008,6 +1092,8 @@ func capture_state() -> Variant:
 	var names := PackedStringArray()
 	for kind: StringName in _broken:
 		names.append(String(kind))
+	if _fall != null and not _fall.saved().is_empty():
+		names.append(_fall.saved())
 	var marks := PackedStringArray()
 	for mark in _marks:
 		marks.append("%.3f %.3f %.2f %d" % [mark.x, mark.y, mark.z, roundi(mark.w)])
@@ -1032,12 +1118,13 @@ func restore_state(saved: Variant) -> void:
 			if fields[2].to_int() >> screen & 1:
 				_kill_screen(screen)
 	for part in fields[0].split(",", false):
-		var kind := StringName(part)
+		var kind := StringName(part.get_slice(":", 0))
 		if not _kinds.has(kind) or is_broken(kind):
 			continue
 		match kind:
 			&"light": _put_out(false)
 			&"hang": _lie_down.call_deferred()
+			&"tip", &"unhook": _falling(kind).restore.call_deferred(part.get_slice(":", 1).to_int())
 			_:
 				_broken[kind] = true
 				_hits = maxi(_hits, 3)

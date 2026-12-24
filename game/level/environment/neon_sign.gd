@@ -8,6 +8,9 @@ const PADDING := 5.0
 ## 重新點亮的瞬間：持續秒數與額外亮度倍率（合計仍在 Fx.HDR_PEAK_MAX 內）。
 const RESTRIKE_TIME := 0.07
 const RESTRIKE_BOOST := 1.25
+## 被打到時整塊晃一下：最多幾弧度、幾秒停下來。
+const SHAKE := 0.05
+const SHAKE_TIME := 0.45
 
 var text := "拉麵"
 var color := Palette.MAGENTA
@@ -29,6 +32,9 @@ var _restrike_left := 0.0
 ## 供電門檻：供電低於它時這塊招牌熄滅。
 var _power_threshold := randf_range(0.1, 0.95)
 var _broken_index := -1
+## 被打壞、不再亮的字（NE-662）。
+var _dead: Dictionary[int, bool] = {}
+var _shake: Tween
 var _size := Vector2.ZERO
 
 
@@ -42,9 +48,34 @@ func _ready() -> void:
 	_light.position = _size * 0.5
 	Ambience.prop_loops.add(self, PropLoops.kind_for(&"neon_sign"), _size * 0.5)  # 霓虹的電流聲（BG-131）
 	add_child(_light)
+	SwayKick.listen(self, Rect2(Vector2.ZERO, _size))
 	_time = randf() * 10.0
 	if count > 1 and randf() < 0.35:
 		_broken_index = randi() % count
+
+
+## 被子彈或刀打到（SwayKick.listen）：那個字的燈管破掉，掉幾點火花，整塊晃一下；打壞越多，照出來的光越暗。
+func grazed(at: Vector2, along: Vector2) -> void:
+	var local := to_local(at)
+	if local.x < 1.0 or local.x > _size.x - 1.0:
+		# 從旁邊飛進來的只知道高度：準星壓在招牌上就打準星指的那個字，不然隨便一個。
+		var aimed := to_local(PropImpact.aimed_point(self)) if PropImpact.aimed_point(self).is_finite() else Vector2.INF
+		local.x = aimed.x if Rect2(Vector2.ZERO, _size).has_point(aimed) else randf() * _size.x
+	var index := clampi(floori(((local.y if vertical else local.x) - PADDING) / CHAR_STEP), 0, maxi(text.length() - 1, 0))
+	if not _dead.has(index):
+		_dead[index] = true
+		Sfx.play(&"mat_glass", -9.0)
+		Fx.sparks(to_global(local), color, 3, 90.0, 0.25, Vector2.UP, 1.2, 240.0)
+	if Settings.get_reduce_ui_motion() or (_shake != null and _shake.is_running()):
+		return
+	var way := 1.0 if along.x >= 0.0 else -1.0
+	_shake = create_tween()
+	_shake.tween_method(func(t: float) -> void: rotation = way * SHAKE * sin(t * TAU * 2.0) * (1.0 - t), 0.0, 1.0, SHAKE_TIME)
+
+
+## 還亮著的字占幾成。
+func alive_share() -> float:
+	return 1.0 - float(_dead.size()) / maxf(text.length(), 1.0)
 
 
 func _process(delta: float) -> void:
@@ -68,12 +99,12 @@ func _process(delta: float) -> void:
 	_restrike_left = maxf(0.0, _restrike_left - delta)
 	_gate = LightKit.power_gate(LightKit.lamp_power, _power_threshold)
 	_light.enabled = _gate > 0.0
-	_light.energy = (0.15 if _off_left > 0.0 else 0.9 + sin(_time * 30.0) * 0.05) * intensity * _gate
+	_light.energy = (0.15 if _off_left > 0.0 else 0.9 + sin(_time * 30.0) * 0.05) * intensity * _gate * alive_share()
 	queue_redraw()
 
 
 func _draw() -> void:
-	var lit := _off_left <= 0.0 and _gate > 0.0
+	var lit := _off_left <= 0.0 and _gate > 0.0 and alive_share() > 0.0
 	# 外框與背板
 	draw_rect(Rect2(Vector2.ZERO, _size), Color("0b0d16"))
 	draw_rect(Rect2(Vector2.ZERO, _size), Color(color, 0.35 if lit else 0.12), false, 1.0)
@@ -81,7 +112,7 @@ func _draw() -> void:
 		var ch := text[i]
 		var pos := Vector2(PADDING, PADDING + FONT_SIZE + i * CHAR_STEP - 2.0) if vertical \
 				else Vector2(PADDING + i * CHAR_STEP, PADDING + FONT_SIZE - 2.0)
-		var on := lit and not (i == _broken_index and fmod(_time, 1.7) < 0.9)
+		var on := lit and not _dead.has(i) and not (i == _broken_index and fmod(_time, 1.7) < 0.9)
 		var boost := RESTRIKE_BOOST if _restrike_left > 0.0 else 1.0
 		var glow := Fx.hdr(color, 2.6 * intensity * boost) if on else Color(color.darkened(0.6), 0.6)
 		if on:
@@ -95,4 +126,4 @@ func _draw() -> void:
 func _draw_reflection(lit: bool) -> void:
 	if floor_y == INF or not lit:
 		return
-	LightShaft.draw_floor_sheen(self, 0.0, _size.x, floor_y - global_position.y, LightKit.glow(color, 1.4), 0.35 * minf(intensity, 1.0))
+	LightShaft.draw_floor_sheen(self, 0.0, _size.x, floor_y - global_position.y, LightKit.glow(color, 1.4), 0.35 * minf(intensity, 1.0) * alive_share())

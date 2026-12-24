@@ -4,6 +4,8 @@ extends Node2D
 
 const AD_DURATION := 4.5
 const GLITCH_TIME := 0.25
+## 被打到時影像錯開一下；這麼多秒內再打到不重來，連射才不會一直閃。
+const HIT_AGAIN := 0.9
 const TITLE_SIZE := 13
 const TAGLINE_SIZE := 8
 
@@ -16,6 +18,7 @@ var _font: Font
 var _light: PointLight2D
 var _time := 0.0
 var _index := 0
+var _hit_ago := INF
 
 
 func _ready() -> void:
@@ -24,12 +27,20 @@ func _ready() -> void:
 	_light = LightKit.create_point_light(color, size.x * 1.2, 0.55)
 	_light.position = size * 0.5
 	add_child(_light)
+	SwayKick.listen(self, Rect2(Vector2.ZERO, size))
 	_time = randf() * AD_DURATION
 	_index = randi() % maxi(1, ads.size())
 
 
+## 被子彈或刀穿過（SwayKick.listen）：影像抖一下再接回來（NE-662）。
+func grazed(_at: Vector2, _along: Vector2) -> void:
+	if _hit_ago >= HIT_AGAIN:
+		_hit_ago = 0.0
+
+
 func _process(delta: float) -> void:
 	_time += delta
+	_hit_ago += delta
 	if _time >= AD_DURATION:
 		_time = 0.0
 		_index = (_index + 1) % maxi(1, ads.size())
@@ -38,7 +49,7 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	var glitching := _time < GLITCH_TIME
+	var glitching := minf(_time, _hit_ago) < GLITCH_TIME
 	var jitter := Vector2(randf_range(-3, 3), 0) if glitching else Vector2.ZERO
 	# 面板與掃描線
 	draw_rect(Rect2(jitter, size), Color(color, 0.08))

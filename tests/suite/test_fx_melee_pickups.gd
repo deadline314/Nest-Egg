@@ -221,6 +221,28 @@ func _test_slam() -> void:
 	Fx.marks().clear()
 	SlamFx.travel(feet, feet + Vector2(60.0, 0.0), 60.0, false)
 	check(Fx.marks().alive_count() == 0, "a wave that only pushes dust leaves the floor whole")
+	# NE-662：整個身體落地，旁邊吊著的燈跟著晃，近的先晃；大錘砸地不會。
+	var lamps: Array[SwayKick] = []
+	for away: float in [40.0, 180.0]:
+		var hung := PropNode.new()
+		hung.home = feet + Vector2(away, -60.0)
+		hung.position = hung.home
+		level.add_child(hung)
+		hung.set_process(false)  # 沒有擺設資料，只拿來掛著
+		var kick := SwayKick.new()
+		kick.swing_from(hung, Vector2.ZERO, 20.0)
+		hung.add_child(kick)
+		lamps.append(kick)
+	SlamFx.land(feet, 26.0, 1.0)
+	await physics_frames(20)
+	check(lamps[0].offset() == 0.0, "a weapon on the floor does not swing the lamps")
+	SlamFx.land(feet, 26.0)
+	await physics_frames(6)
+	check(absf(lamps[0].offset()) > 0.0 and lamps[1].offset() == 0.0, "a heavy landing swings the near lamp first")
+	await physics_frames(16)
+	check(absf(lamps[1].offset()) > 0.0, "and then the far one")
+	for lamp in lamps:
+		lamp.get_parent().queue_free()
 
 
 ## 液壓錘的錘頭碰到地面的那一格才裂，一招一次。
@@ -239,7 +261,7 @@ func _test_maul_breaks_floor() -> void:
 		if player._melee_phase == Player.MeleePhase.NONE:
 			break
 		await physics_frames(1)
-	check(Fx.marks().alive_count() == 1, "the maul head breaks the floor once (%d)" % Fx.marks().alive_count())
+	check(Fx.marks().alive_count() >= 1 and Fx.marks().alive_count() <= 1 + SlamFx.RUN_STEPS, "the maul head breaks the floor once and the crack runs a few steps on (%d)" % Fx.marks().alive_count())
 	await physics_frames(30)
 
 
@@ -251,7 +273,7 @@ func _test_melee_fx() -> void:
 		check(added >= 3 and added <= 40, "%s impact emits a bounded number of particles (%d)" % [kind, added])
 	var crack := await _particles(func() -> void: MeleeFx.swing(at, Vector2.RIGHT, 100.0, Palette.MAGENTA, true))
 	check(crack >= 1, "a whip lash cracks at its tip (%d)" % crack)
-	_test_slam()
+	await _test_slam()
 	await _test_maul_breaks_floor()
 	var finish := await _particles(func() -> void: MeleeFx.finisher(at, Palette.CYAN))
 	check(finish >= 4 and finish <= 40, "the finisher adds a bounded burst (%d)" % finish)

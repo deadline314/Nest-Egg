@@ -178,8 +178,16 @@ func _add_scar(uv: Vector2, blade := false) -> void:
 		return
 	var kind: StringName = MATERIAL_BY_LOOK.get(data.look, &"wood")
 	var style := PropImpact.SCARS.find(kind)
-	_scars.append(Vector4(uv.x, uv.y, float(PropImpact.spec(kind).get("hole", 2.0)), style + (PropImpact.BLADE if blade and kind != &"glass" else 0)))
+	var hole := float(PropImpact.spec(kind).get("hole", 2.0)) * (1.0 if health == null else lerpf(1.45, 1.0, health.ratio()))  # 越破，再打的洞越大
+	_scars.append(Vector4(uv.x, uv.y, hole, style + (PropImpact.BLADE if blade and kind != &"glass" else 0) + (_grain(uv) if kind == &"wood" else 0.0)))
 	PropNode.paint_marks(_body_art, _scars)
+
+
+## 木箱這一點的木紋轉了幾圈：兩邊的柱子是直的，斜撐是斜的，其他是橫的。
+static func _grain(uv: Vector2) -> float:
+	if uv.x < 0.25 or uv.x > 0.85:
+		return 0.25
+	return -0.135 if uv.y > 0.2 and uv.y < 0.84 and absf(uv.x - 0.55 + (uv.y - 0.5) * 0.88) < 0.09 else 0.0
 
 
 ## 只用共用著色器的痕跡那一段，不另外處理外框和顏色；每一種外觀共用一份。

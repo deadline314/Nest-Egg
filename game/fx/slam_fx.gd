@@ -13,11 +13,18 @@ const DUST_STEP := 11.0
 ## 裂縫圖的底邊往地面以下收幾像素，看不到懸空的邊。
 const SINK := 1.6
 const FLOOR_REACH := 48.0
+## 大錘砸地，裂痕往前再跑幾段、一段隔幾秒。
+const RUN_STEPS := 4
+const RUN_GAP := 0.045
+## 很重的身體落地，震動沿著地面傳多遠（被打到的範圍的幾倍）、每秒幾像素：近的燈先晃，遠的後晃。
+const SHUDDER_REACH := 9.0
+const SHUDDER_SPEED := 900.0
 const CLEAR := Color(0.0, 0.0, 0.0, 0.0)
 
 
 ## at 是砸到的地方，radius 是被打到的範圍（世界像素，半寬）。附近沒有地面就只有塵土。
-static func land(at: Vector2, radius: float) -> void:
+## ahead：手上的武器砸的，裂痕往那一邊跑（1 右、-1 左）；0＝整個身體落地，旁邊吊著的東西跟著晃（NE-662）。
+static func land(at: Vector2, radius: float, ahead := 0.0) -> void:
 	var field := Fx.sprites()
 	if field == null:
 		return
@@ -33,6 +40,14 @@ static func land(at: Vector2, radius: float) -> void:
 		_crack(ground, radius * randf_range(1.5, 1.8), SCAR_LIFE)
 		GunFx.chips(RUBBLE, Fx.particles(10), ground + Vector2(0.0, -4.0), Vector2.UP, Color.WHITE)
 	_push_dust(ground, radius, Fx.particles(9))
+	if ahead == 0.0:
+		_shudder(field.get_tree(), ground, radius)
+	else:
+		for i in RUN_STEPS:
+			var far := radius * 1.1 + TRAVEL_STEP * i
+			field.get_tree().create_timer(RUN_GAP * (i + 1), false).timeout.connect(travel.bind(ground + Vector2(ahead * (far - TRAVEL_STEP), -6.0), ground + Vector2(ahead * far, -6.0), TRAVEL_STEP * (i + 1), true))
+	for node in field.get_tree().get_nodes_in_group(PropImpact.GROUP):
+		(node as PropImpact).jolt(ground, radius * 3.0)
 	if surface == &"wet":
 		for side: float in [-0.8, -0.35, 0.3, 0.85]:
 			_splash(ground + Vector2(side * radius, 0.0), radius * randf_range(1.25, 1.55) * (1.25 - 0.4 * absf(side)), side * 0.4)
@@ -59,6 +74,16 @@ static func travel(from: Vector2, to: Vector2, flown: float, broken: bool) -> vo
 	if broken and surface != &"metal":
 		_crack(ground, randf_range(24.0, 32.0), TRAVEL_LIFE)
 		GunFx.chips(RUBBLE, 2, ground + Vector2(0.0, -3.0), Vector2(way * 0.4, -1.0).normalized(), Color.WHITE)
+
+
+## 震動傳出去：會晃的擺設（吊燈、招牌、鍊子）照距離先後被推一下，越遠越小。
+static func _shudder(tree: SceneTree, ground: Vector2, radius: float) -> void:
+	var reach := radius * SHUDDER_REACH
+	for node in tree.get_nodes_in_group(SwayKick.GROUP):
+		var kick := node as SwayKick
+		var away := kick.global_position.x - ground.x if kick != null else INF
+		if absf(away) < reach and absf(kick.global_position.y - ground.y) < reach:
+			tree.create_timer(absf(away) / SHUDDER_SPEED, false).timeout.connect(kick.push.bind((1.0 if away >= 0.0 else -1.0) * (1.0 - absf(away) / reach)))
 
 
 static func _crack(ground: Vector2, width: float, life: float) -> void:

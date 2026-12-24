@@ -654,7 +654,7 @@ func _strike_ground() -> void:
 	var head := host._visual.melee_held().tip_point()
 	if host.is_on_floor() and head.y >= host.global_position.y - GROUND_CONTACT:
 		_ground_struck = true
-		SlamFx.land(Vector2(head.x, host.global_position.y), GROUND_RADIUS)
+		SlamFx.land(Vector2(head.x, host.global_position.y), GROUND_RADIUS, signf(head.x - host.global_position.x))
 
 
 ## 刀砍進牆裡：在牆面劃出火花與刮痕，刀被彈回來。一招一次；地板不算，低位的收刀本來就會擦過地面。

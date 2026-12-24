@@ -772,6 +772,9 @@ func _test_environment() -> void:
 			break
 	check(offs >= 2, "a neon flicker can come in a quick burst of several blinks (%d)" % offs)
 	check(sign_node._restrike_left >= 0.0, "the sign re-strikes after a blink")
+	# NE-662：打到的那個字不再亮，其他字照亮。
+	sign_node.grazed(sign_node.to_global(Vector2(10.0, NeonSign.PADDING + NeonSign.CHAR_STEP * 1.5)), Vector2.RIGHT)
+	check(sign_node._dead.keys() == [1] and is_equal_approx(sign_node.alive_share(), 0.5), "a shot puts out the letter it hits and leaves the other one lit")
 	sign_node.queue_free()
 	await physics_frames(3)
 	await end_level(level)

@@ -3,6 +3,7 @@
 
     python tools/assets/prop_survey.py --json <輸出.json>            # 量測
     python tools/assets/prop_survey.py --sheets <資料夾>             # 每件和主角並排，由常見到少見
+    python tools/assets/prop_survey.py --hits <資料夾>               # 判定範圍疊在圖上的總表
     python tools/assets/prop_survey.py --table design/22-living-scenes/PROP_SURVEY.md   # 總表，最該先修的在前面
 
 只讀不改。數字用來排順序與找離群的，好不好看仍要看圖（PART_STANDARD.md）。
@@ -26,12 +27,13 @@ STAND = 58.0  # 主角站立身高（世界像素）
 METRES = 1.7 / STAND
 REALITY = ROOT / "data/environment/prop_reality.json"  # 每一種的真實高度、為什麼在這裡、動靜（人工判斷）
 SIZE_SLACK = 0.15
-SHAPES = ROOT / "data/environment/prop_shapes.json"  # 每一種擺設哪裡是實心的：彈孔只留在這上面（PropImpact），跟著總表一起產生
-SHAPE_CELLS = 24
+SHAPES = ROOT / "data/environment/prop_shapes.json"  # 每一種擺設哪裡是實心的：子彈、刀只打得到這上面（PropImpact），跟著總表一起產生
+SHAPE_MOST = 200  # 一邊最多幾格
 IMPACTS = {"light": "打得壞、變暗", "bell": "會響、引人來看", "power": "冒火花、通到水裡", "puddle": "會導電", "water": "漏水", "steam": "噴蒸汽", "hang": "射斷掉下來",
            "glass": "玻璃碎", "wood": "木板破", "box": "紙箱破", "paper": "飛起一張紙", "metal": "鐵皮凹、掉屑", "stone": "掉石屑", "sand": "漏沙",
            "arc": "提早放電、照亮旁邊", "cloth": "凹一下彈回來、留個小洞", "swing": "整件晃、燈跟著晃", "screen": "那一台花掉，再打就黑",
-           "vapor": "冒一口熱氣", "hot": "火星跳、火光晃", "loose": "跳一下、小東西掉下來", "liquid": "濺出來、流一小段", "oil": "漏一小段油", "plant": "掉葉子", "surge": "冒火花、暗一下再亮"}
+           "vapor": "冒一口熱氣", "hot": "火星跳、火光晃", "loose": "跳一下、小東西掉下來", "liquid": "濺出來、流一小段", "oil": "漏一小段油", "plant": "掉葉子", "surge": "冒火花、暗一下再亮",
+           "tip": "打久了慢慢傾斜、倒下", "unhook": "先掉一邊掛著晃，再打才落地"}
 # 是什麼做的（BG-151，prop_reality.json 的 made_of，一件可以有兩種）：反應照這個鋪，每一種擺設都要寫。none＝印在牆上地上的痕跡，或坐著的人。
 MADE_OF = {"power": "通電", "glass": "玻璃", "metal": "金屬", "wood": "木頭", "cloth": "布", "paper": "紙", "water": "水", "steam": "蒸氣", "hot": "會發熱", "hanging": "吊掛",
            "loose": "鬆動的小東西", "screen": "螢幕", "liquid": "液體容器", "plant": "植物", "stone": "石頭水泥", "none": "沒有反應"}
@@ -50,7 +52,8 @@ def props() -> dict[str, dict]:
         size = [float(v) for v in get(r"^size = Vector2\(([^)]*)\)", "16, 16").split(",")]
         found[get(r'^id = &"([^"]*)"')] = {
             "file": Path(path).relative_to(ROOT).as_posix(), "name": get(r'^display_name = "([^"]*)"'), "texture": get(r'^texture = "res://([^"]*)"'), "size": size,
-            "wall_shadow": "wall_shadow = true" in text, "impacts": re.findall(r'"([^"]+)"', get(r"^impacts = PackedStringArray\(([^)]*)\)")), "light": float(get(r"^light_radius = ([0-9.]+)", "0")) > 0}
+            "wall_shadow": "wall_shadow = true" in text, "impacts": re.findall(r'"([^"]+)"', get(r"^impacts = PackedStringArray\(([^)]*)\)")), "light": float(get(r"^light_radius = ([0-9.]+)", "0")) > 0,
+            "sways": bool(re.search(r"^(sway|nudge|sway_parts) = ", text, re.M))}
     return found
 
 
@@ -122,18 +125,49 @@ def measure(texture: str, size: list[float]) -> dict:
             "cut": [k for k, v in cut.items() if v > 0.6]}
 
 
-def shape(texture: str) -> str:
-    """切成 24×24 格，每一列一個 6 位的十六進位數（最左邊是最高位）。前一半：一格裡八成五以上不透明才算實心；
-    後一半：實心、而且不是畫成黑色的縫或空隙（比整件暗很多的像素不到一成八），彈孔只留在這上面。"""
+def cells(texture: str, size: list[float]) -> tuple[np.ndarray, np.ndarray]:
+    """一格一個世界像素。第一張：一格裡四成以上不透明就是實心（細的線、桿子也算）；第二張：實心、而且旁邊沒有畫成黑色的縫或空隙，彈孔只留在這上面。"""
     img = np.asarray(picture(texture)).astype(np.float32) / 255
     solid = img[..., 3] > 0.5
     lum = img[..., :3] @ np.array([0.2126, 0.7152, 0.0722], np.float32)
     gap = solid & (lum < min(0.075, 0.3 * float(np.median(lum[solid])) if solid.any() else 0.0))
-    rows, cols = (np.linspace(0, n, SHAPE_CELLS + 1).round().astype(int) for n in solid.shape)
-    cell = [[np.s_[rows[y]:max(rows[y + 1], rows[y] + 1), cols[x]:max(cols[x + 1], cols[x] + 1)] for x in range(SHAPE_CELLS)] for y in range(SHAPE_CELLS)]
-    whole = [[solid[c].mean() >= 0.85 for c in row] for row in cell]
-    bare = [[ok and gap[c].mean() < 0.18 for ok, c in zip(oks, row)] for oks, row in zip(whole, cell)]
-    return "".join(f"{int(''.join('1' if ok else '0' for ok in row), 2):06x}" for row in whole + bare)
+    high, wide = (min(max(round(v), 1), SHAPE_MOST) for v in (size[1], size[0]))
+    def shrink(mask: np.ndarray) -> np.ndarray:
+        rows, cols = (np.linspace(0, n, k + 1).round().astype(int) for n, k in zip(mask.shape, (high, wide)))
+        total = np.pad(mask.astype(np.float64).cumsum(0).cumsum(1), ((1, 0), (1, 0)))
+        low, right = np.maximum(rows[1:], rows[:-1] + 1).clip(max=mask.shape[0]), np.maximum(cols[1:], cols[:-1] + 1).clip(max=mask.shape[1])
+        top, left = np.minimum(rows[:-1], low - 1), np.minimum(cols[:-1], right - 1)
+        return (total[np.ix_(low, right)] - total[np.ix_(top, right)] - total[np.ix_(low, left)] + total[np.ix_(top, left)]) / np.outer(low - top, right - left)
+    whole = shrink(solid) >= 0.4
+    return whole, whole & (ndimage.uniform_filter(shrink(gap), 2, mode="nearest") < 0.18)
+
+
+def shape(texture: str, size: list[float]) -> str:
+    """寫成「寬,高:十六進位」：一列接一列、每個位元一格，先是輪廓，再是扣掉縫的。"""
+    whole, bare = cells(texture, size)
+    return f"{whole.shape[1]},{whole.shape[0]}:" + np.packbits(np.concatenate([whole.ravel(), bare.ravel()])).tobytes().hex()
+
+
+def outlines(rows: list[dict], folder: Path, scale: int = 3, page: int = 1860) -> None:
+    """判定範圍疊在圖上（NE-662）：亮的是打得到的地方，紅線是它的邊。"""
+    folder.mkdir(parents=True, exist_ok=True)
+    x = y = row_h = index = 0
+    canvas = Image.new("RGB", (page, page), (44, 48, 56))
+    for row in rows:
+        w, h = max(int(row["size"][0] * scale), 1), max(int(row["size"][1] * scale), 1)
+        if x + w + 10 > page:
+            x, y, row_h = 0, y + row_h + 22, 0
+        if y + h + 22 > page:
+            canvas.save(folder / f"hits_{index:02d}.jpg", quality=86)
+            index, x, y, row_h, canvas = index + 1, 0, 0, 0, Image.new("RGB", (page, page), (44, 48, 56))
+        art = picture(row["texture"]).resize((w, h), Image.LANCZOS)
+        canvas.paste(art, (x + 4, y + 4), art)
+        mask = np.asarray(Image.fromarray(cells(row["texture"], row["size"])[0]).resize((w, h), Image.NEAREST))
+        edge = mask & ~ndimage.binary_erosion(np.pad(mask, 1))[1:-1, 1:-1]
+        canvas.paste((255, 60, 50), (x + 4, y + 4), Image.fromarray((edge * 255).astype(np.uint8)))
+        ImageDraw.Draw(canvas).text((x + 4, y + h + 6), row["id"].split("__")[-1][:max(w // 6, 8)], fill=(200, 205, 190))
+        x, row_h = x + max(w, 50) + 12, max(row_h, h)
+    canvas.save(folder / f"hits_{index:02d}.jpg", quality=86)
 
 
 def sheets(rows: list[dict], folder: Path, scale: int = 3, page: int = 1860) -> None:
@@ -212,6 +246,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", default="")
     ap.add_argument("--sheets", default="")
+    ap.add_argument("--hits", default="")
     ap.add_argument("--table", default="")
     args = ap.parse_args()
     data, (count, chapters, supports) = props(), placements()
@@ -227,6 +262,8 @@ def main() -> int:
         Path(args.json).write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
     if args.sheets:
         sheets(rows, Path(args.sheets))
+    if args.hits:
+        outlines([r for r in rows if r["impacts"] or r["sways"]], Path(args.hits))
     if args.table:
         truths = json.loads(REALITY.read_text(encoding="utf-8"))
         missing = [r["id"] for r in rows if r["id"] not in truths]
@@ -237,7 +274,7 @@ def main() -> int:
             print(f"[prop_survey] {REALITY.name} 的 made_of 要寫是什麼做的（{'、'.join(MADE_OF)}）：{'、'.join(unsorted)}", file=sys.stderr)
             return 1
         (ROOT / args.table).write_text(table(rows, truths), encoding="utf-8", newline="\n")
-        shapes = {i: shape(entry["texture"]) for i, entry in sorted(data.items()) if entry["impacts"] and (ROOT / entry["texture"]).exists()}
+        shapes = {i: shape(entry["texture"], entry["size"]) for i, entry in sorted(data.items()) if (entry["impacts"] or entry["sways"]) and (ROOT / entry["texture"]).exists()}
         SHAPES.write_text(json.dumps(shapes, indent=0) + "\n", encoding="utf-8", newline="\n")
     print(f"[prop_survey] {len(rows)} 種、{sum(r['count'] for r in rows)} 件")
     return 0

@@ -733,7 +733,7 @@ func _test_sway_kick() -> void:
 	await _sway_peak(kick)
 
 	var space := prop.get_world_2d().direct_space_state
-	SwayKick.graze(space, center - Vector2(200.0, 0.0), center)
+	SwayKick.graze(space, center - Vector2(200.0, 0.0), center + Vector2(200.0, 0.0))
 	check(await _sway_first_move(kick) > 0.0, "a bullet flying past pushes the prop the way it flies")
 	await _sway_peak(kick)
 	SwayKick.graze(space, center, center + Vector2(200.0, 0.0))
