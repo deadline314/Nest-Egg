@@ -595,7 +595,7 @@ def _loading(source: ProductionSource):
     source.add("ch2_shotgun_pickup", "S09", (("rin", "這把是拿來破門用的？還不錯。"),), mode="bubbles")
     source.add("ch2_s09_wire", "S09", (("rin", "電線被人剪斷了。"), ("lamp", "那橋上就沒有電了，妳可以走過去。……可是是誰剪的啊？")), mode="bubbles")
     source.speakers["hawker_far"] = dict(source.speakers["hawker"], name="遠處的小販",
-        name_ja="遠くの屋台の店主", name_en="Distant vendor")
+        name_ja="遠くの屋台の店主", name_en="Hawker in the Distance")
     source.add("ch2_s09_hawker", "S09", (("hawker_far", "聽說灰無常來過這裡，我才不敢上去看。"),), mode="radio")
     source.add("ch2_t_s09_guard", "S09", steps=[dict(do="world_action", id="loading_guard_inspect"), *beats(
         ("rin", "他還有在呼吸。有人比我先來過這裡了。"),
