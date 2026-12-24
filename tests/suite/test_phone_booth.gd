@@ -87,7 +87,8 @@ func _test_hand_reaches_the_handset() -> void:
 		_clear_enemies()
 		var booth := _booth(level)
 		GameState.clear_checkpoint()
-		place_player(BOOTH_TILE + side)
+		booth.position.x -= 80.0  # 測試關卡的亭子右邊就是一道牆，挪到空地上兩邊才都站得到
+		place_player(booth.position.x / 16.0 + side)
 		await physics_frames(20)
 		var player := level.player
 		check(booth.start_call(player), "the call starts from side %d" % side)
