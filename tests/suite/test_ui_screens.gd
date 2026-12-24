@@ -11,6 +11,7 @@ func frames(count: int) -> void:
 
 func run() -> void:
 	_test_volume_names()
+	await _test_pause_fits()
 	await _test_game_boots_to_menu()
 	await _test_main_menu()
 	await _test_title_mixed_input()
@@ -384,15 +385,39 @@ func _test_volume_names() -> void:
 		check(SettingsScreen.COPY.has("audio_%s_label" % bus) and SettingsScreen.COPY.has("audio_%s_hint" % bus), "%s 音量有三種語言的名稱與說明" % bus)
 
 
+## 三種語言、文字放到最大，暫停頁的兩欄都要留在畫面裡（日文放大時信用點曾經被切掉）。
+func _test_pause_fits() -> void:
+	var language := Story.language
+	var scale := Settings.get_ui_text_scale()
+	for code: String in ["zh", "ja", "en"]:
+		for size: float in [1.0, 1.2]:
+			Story.set_language(code)
+			Settings.set_ui_text_scale(size)
+			var menu := PauseMenu.new()
+			menu.chapter = &"ch1_kasa"
+			runner.add_child(menu)
+			menu.open()
+			await frames(4)
+			var right := menu._info_panel.get_global_rect().end.x
+			check(right <= menu._root.size.x and menu._info_panel.position.x >= menu._menu_panel.get_rect().end.x, "%s ×%.1f：暫停頁的右欄在畫面裡、不壓到選項（%.0f）" % [Story.language, size, right])
+			menu.close()
+			menu.queue_free()
+	Settings.set_ui_text_scale(scale)
+	Story.set_language(language)
+	await frames(2)
+
+
 func _test_pause_info() -> void:
 	var menu := PauseMenu.new()
 	menu.chapter = &"chapter_02"
 	runner.add_child(menu)
 	GameState.deaths = 4
 	menu.open()
-	await runner.get_tree().create_timer(UiFx.seconds("roll") + 0.1).timeout  # 有些樣式的數字會先跳動再停
+	# 數字會先跳動再停。引擎同一格先算計時器再算動畫，所以計時器到了再等兩格。
+	await runner.get_tree().create_timer(UiFx.seconds("roll")).timeout
+	await frames(2)
 	check(menu.status_text().contains("第二章"), "暫停畫面顯示目前章節")
-	check(menu.status_text().contains("4"), "暫停畫面顯示回溯次數")
+	check(menu.status_text().contains("4"), "暫停畫面顯示回溯次數（%s）" % menu.status_text())
 	check(menu._controls_label.text != "", "暫停畫面顯示操作說明")
 	menu.close()
 	menu.queue_free()

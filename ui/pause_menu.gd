@@ -121,15 +121,12 @@ func _ready() -> void:
 	menu.body.add_child(_add_action("retry", _on_retry))
 	menu.body.add_child(_add_action("menu", _on_menu))
 	menu.body.add_theme_constant_override(&"separation", 0 if _skip_button == null else -5)
-	for child: UiButton in menu.body.get_children():
-		child.make_nav(16 if _skip_button != null else 24)  # 過場中多一項「略過」，小一級才排得下
 
 	var info := UiPanel.new(_text("progress"), Color.TRANSPARENT, UiPanel.LOOK_OPEN)
 	info.position = Vector2(248, 44)
 	info.custom_minimum_size = Vector2(290, 0)
 	_root.add_child(info)
-	# 日文與英文的選項比較長：右欄讓開左欄實際的寬度。
-	menu.resized.connect(func() -> void: info.position.x = maxf(248.0, menu.position.x + menu.size.x + 16.0))
+	menu.resized.connect(func() -> void: info.position.x = _info_left())
 	_info_panel = info
 	_place_label = UiKit.label("", UiKit.FS_BODY, UiStyle.color(&"ink"))
 	info.body.add_child(_place_label)
@@ -347,6 +344,22 @@ func _refresh_info() -> void:
 	_rebuild_status(lines.slice(1))
 	_controls_label.text = _controls_text()
 	_rebuild_controls_grid()
+	_size_options()
+
+
+## 選項的字：用右欄還放得進畫面的最大一級（日文加上文字放大時會小一級）；過場中多一項「略過」，從 16 開始。
+func _size_options() -> void:
+	for design: int in ([16, 12] if _skip_button != null else [24, 20, 16, 12]):
+		for child: UiButton in _menu_panel.body.get_children():
+			child.make_nav(design)
+		if _info_left() + _info_panel.get_combined_minimum_size().x <= _root.size.x - 16.0:
+			break
+	_menu_panel.reset_size()
+
+
+## 日文與英文的選項比較長：右欄讓開左欄實際的寬度。
+func _info_left() -> float:
+	return maxf(248.0, _menu_panel.position.x + _menu_panel.get_combined_minimum_size().x + 16.0)
 
 
 ## 進度欄的全部文字（章節與地點、各列標籤與數值）；測試與朗讀用。
