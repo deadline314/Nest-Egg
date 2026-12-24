@@ -1289,6 +1289,31 @@
     "equals": true
    }
   },
+  "ch4_t_nurse_egret_gone": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "shift_nurse",
+     "text": "鷺今天怎麼還沒有簽退？妳等一下看到她，幫我跟她講一聲。",
+     "ja": "鷺さん、今日はまだ退室のサインがないの。会ったら、ひとこと伝えてもらえる？",
+     "en": "Egret hasn't signed out yet today. When you see her, could you let her know?"
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch4_visit_signed",
+      "equals": true
+     },
+     {
+      "flag": "ch4_egret_departed",
+      "equals": true
+     }
+    ]
+   }
+  },
   "ch4_t_list_pickup": {
    "mode": "animated",
    "steps": [
@@ -1834,6 +1859,56 @@
     "equals": true
    }
   },
+  "ch4_t_linden_slip_taken": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "linden",
+     "text": "妳拿到了喔？那就好。妳要不要坐一下？毛巾我快摺完了。",
+     "ja": "見つかった？　よかった。少し座っていかない？　タオル、もうすぐたたみ終わるから。",
+     "en": "You found it? Good. Would you like to sit a while? I'm almost done with the towels."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch4_linden_visit_confirmed",
+      "equals": true
+     },
+     {
+      "flag": "ch4_collection_slip_saved",
+      "equals": true
+     }
+    ]
+   }
+  },
+  "ch4_t_linden_egret_gone": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "linden",
+     "text": "剛剛有一個人講笑話給我聽，妳有看到她嗎？我想再聽一次。",
+     "ja": "さっき、笑い話をしてくれた人がいたの。見かけなかった？　もう一度聞きたくて。",
+     "en": "Someone was just telling me a joke. Have you seen her? I'd like to hear it again."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch4_linden_visit_confirmed",
+      "equals": true
+     },
+     {
+      "flag": "ch4_egret_departed",
+      "equals": true
+     }
+    ]
+   }
+  },
   "ch4_t_visit_first": {
    "mode": "animated",
    "steps": [
@@ -2366,6 +2441,31 @@
    "when": {
     "flag": "ch4_shift_tip_known",
     "equals": true
+   }
+  },
+  "ch4_t_ali_egret_gone": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "ali",
+     "text": "妳怎麼一個人回來？……妳先坐，我去幫妳盛湯。",
+     "ja": "ひとりで帰ってきたの？　……座ってて。スープ、よそってくるね。",
+     "en": "You came back alone? ...Sit down. I'll get you some soup."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch4_shift_tip_known",
+      "equals": true
+     },
+     {
+      "flag": "ch4_egret_departed",
+      "equals": true
+     }
+    ]
    }
   },
   "ch4_t_match_manifest": {
@@ -6261,6 +6361,21 @@
     },
     {
      "when": {
+      "all": [
+       {
+        "flag": "ch4_visit_signed",
+        "equals": true
+       },
+       {
+        "flag": "ch4_egret_departed",
+        "equals": true
+       }
+      ]
+     },
+     "target": "ch4_t_nurse_egret_gone"
+    },
+    {
+     "when": {
       "flag": "ch4_visit_signed",
       "equals": true
      },
@@ -6298,6 +6413,36 @@
       ]
      },
      "target": "ch4_t_linden_meet"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "ch4_linden_visit_confirmed",
+        "equals": true
+       },
+       {
+        "flag": "ch4_egret_departed",
+        "equals": true
+       }
+      ]
+     },
+     "target": "ch4_t_linden_egret_gone"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "ch4_linden_visit_confirmed",
+        "equals": true
+       },
+       {
+        "flag": "ch4_collection_slip_saved",
+        "equals": true
+       }
+      ]
+     },
+     "target": "ch4_t_linden_slip_taken"
     },
     {
      "when": {
@@ -6517,6 +6662,21 @@
   "ch4_dispatch_ali": {
    "mode": "dispatch",
    "routes": [
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "ch4_shift_tip_known",
+        "equals": true
+       },
+       {
+        "flag": "ch4_egret_departed",
+        "equals": true
+       }
+      ]
+     },
+     "target": "ch4_t_ali_egret_gone"
+    },
     {
      "when": {
       "flag": "ch4_shift_tip_known",

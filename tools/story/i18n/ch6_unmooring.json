@@ -1540,5 +1540,17 @@
  "好，我不鎖。": {
   "ja": "うん、閉めない。",
   "en": "Okay. I won't."
+ },
+ "等老K休息": {
+  "ja": "老Kの休憩を待つ",
+  "en": "Let Old K Rest"
+ },
+ "老K說他坐一下就好，好了會叫妳。": {
+  "ja": "老Kは少し座って休むそうです。済んだら呼んでくれます。",
+  "en": "Old K wants to sit for a moment. He'll call you when he's ready."
+ },
+ "到廚房等老K叫妳。": {
+  "ja": "台所で、老Kが呼ぶのを待つ。",
+  "en": "Wait in the kitchen for Old K to call."
  }
 }

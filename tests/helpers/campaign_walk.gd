@@ -552,6 +552,8 @@ func _do_step(step: Dictionary) -> bool:
 					if away > NEAR_CELLS:
 						_gap("%s 的標記離真正要去的 %s 有 %d 格" % [title, entry["name"], int(away)])
 					return true
+				if near and QuestCatalog.current_step(shown_goal(), GameState.world_flags).get("complete_flag", "") != step["complete_flag"]:
+					return true   # 做到一半，畫面上換了一個目標（老K要先休息）：改照新的走
 		if has(flag):
 			return true
 	_gap("%s 走到標記那一區也做不成" % title)

@@ -43,6 +43,9 @@
   "ch4_t_nurse_signed": [
    ["ch4_t_nurse_signed_01","妳可以進去了。她如果沒有馬上回答，妳就再等她一下。","もう入っていいわよ。すぐに返事がなくても、少し待ってあげてね。","You can go in now. If she doesn't answer right away, give her a minute.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
+  "ch4_t_nurse_egret_gone": [
+   ["ch4_t_nurse_egret_gone_01","鷺今天怎麼還沒有簽退？妳等一下看到她，幫我跟她講一聲。","鷺さん、今日はまだ退室のサインがないの。会ったら、ひとこと伝えてもらえる？","Egret hasn't signed out yet today. When you see her, could you let her know?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
   "ch4_t_list_pickup": [
    ["ch4_t_list_pickup_01","這是病房的單子，怎麼會丟在這裡？","これ、病室の紙だ。なんでこんな所に捨ててあるの？","This list is from the ward. Why's it been thrown away here?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
   ],
@@ -55,6 +58,12 @@
   ],
   "ch4_t_linden_revisit": [
    ["ch4_t_linden_revisit_01","妳要的在下層，妳直接拿就好。上層那封信，我不知道是誰放的。","あなたが探してるのは下の段よ。持っていって。上の段の手紙は、誰が入れたのかわからないの。","The one you want is in the bottom. Go ahead and take it. There's a letter in the top, too, but I don't know who put it there.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch4_t_linden_slip_taken": [
+   ["ch4_t_linden_slip_taken_01","妳拿到了喔？那就好。妳要不要坐一下？毛巾我快摺完了。","見つかった？　よかった。少し座っていかない？　タオル、もうすぐたたみ終わるから。","You found it? Good. Would you like to sit a while? I'm almost done with the towels.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch4_t_linden_egret_gone": [
+   ["ch4_t_linden_egret_gone_01","剛剛有一個人講笑話給我聽，妳有看到她嗎？我想再聽一次。","さっき、笑い話をしてくれた人がいたの。見かけなかった？　もう一度聞きたくて。","Someone was just telling me a joke. Have you seen her? I'd like to hear it again.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch4_t_visit_first": [
    ["ch4_t_visit_first_01","她在窗邊，我先去問她一下。","窓際にいる。先に一言聞いてからにしよう。","She's by the window. I should ask her first.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
@@ -98,6 +107,9 @@
   ],
   "ch4_t_tip_known": [
    ["ch4_t_tip_known_01","班表就貼在牆上，旁邊有一個不會動的時鐘。妳自己要小心一點。","当番表は壁に貼ってあるよ。横に止まった時計があるの。気をつけてね。","The roster's on the wall, next to a clock that doesn't work. Be careful out there.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch4_t_ali_egret_gone": [
+   ["ch4_t_ali_egret_gone_01","妳怎麼一個人回來？……妳先坐，我去幫妳盛湯。","ひとりで帰ってきたの？　……座ってて。スープ、よそってくるね。","You came back alone? ...Sit down. I'll get you some soup.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch4_t_match_manifest": [
    ["ch4_t_match_manifest_01","班表上有兩批，哪一批才是病房的？","当番表には二組ある。病室のはどっちだろう？","There are two batches on the roster. Which one's from the ward?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]

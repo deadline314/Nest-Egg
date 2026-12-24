@@ -102,7 +102,7 @@ def _living(source, dispatch):
     source.add("ch4_t_counter_note", "01", tuple(("label", line) for line in note_lines), mode="animated")
     # CH4-1 留言條（ST-70）：一進當舖的開場，便條特寫自己說話、凜只認出字跡，加上鷺的來電；回訪時櫃台上的便條照舊可以再讀
     source.add("ch4_t_note_open", "01", steps=ch4_counter_note.note_steps(), mode="animated", silence_music=True)
-    dispatch["shift_nurse"] = ["ch4_t_nurse_first", "ch4_t_nurse_signed"]
+    dispatch["shift_nurse"] = ["ch4_t_nurse_first", "ch4_t_nurse_egret_gone", "ch4_t_nurse_signed"]
     source.add("ch4_t_nurse_first", "02", (
         ("shift_nurse", "我今天早到了二十分鐘！電梯沒有泡水，我真的好感動。"),
         ("shift_nurse", "妳看床頭的燈，黃色的就可以過去探病，白色的先不要去吵他們。"),
@@ -112,6 +112,9 @@ def _living(source, dispatch):
     source.add("ch4_t_nurse_signed", "02", (
         ("shift_nurse", "妳可以進去了。她如果沒有馬上回答，妳就再等她一下。"),
     ), when=flag(SIGNED), mode="animated")
+    source.add("ch4_t_nurse_egret_gone", "02", (
+        ("shift_nurse", "鷺今天怎麼還沒有簽退？妳等一下看到她，幫我跟她講一聲。"),
+    ), when=all_of(flag(SIGNED), flag(EGRET_GONE)), mode="animated")
     # 從輸送帶上拿到病房的單子（NE-613）；拿到以後怎麼處理由 NE-614 接。
     source.add("ch4_t_list_pickup", "08", (("rin", "這是病房的單子，怎麼會丟在這裡？"),), mode="animated")
     dispatch["lost_box"] = ["ch4_t_lost_box"]
@@ -122,12 +125,18 @@ def _living(source, dispatch):
 
 
 def _ward(source, dispatch):
-    dispatch["linden"] = ["ch4_t_linden_meet", "ch4_t_linden_revisit"]
+    dispatch["linden"] = ["ch4_t_linden_meet", "ch4_t_linden_egret_gone", "ch4_t_linden_slip_taken", "ch4_t_linden_revisit"]
     # CH4-2 你好，我是鷺（ST-70）：病房舞台演出，原本三句台詞與完成旗標不變
     ch4_bedside_tap.add_bedside(source, when=negate(flag(CONSENT)), completion=(set_flag(CONSENT),))
     source.add("ch4_t_linden_revisit", "03", (
         ("linden", "妳要的在下層，妳直接拿就好。上層那封信，我不知道是誰放的。"),
     ), when=flag(CONSENT), mode="animated")
+    source.add("ch4_t_linden_slip_taken", "03", (
+        ("linden", "妳拿到了喔？那就好。妳要不要坐一下？毛巾我快摺完了。"),
+    ), when=all_of(flag(CONSENT), flag(COLLECTED)), mode="animated")
+    source.add("ch4_t_linden_egret_gone", "03", (
+        ("linden", "剛剛有一個人講笑話給我聽，妳有看到她嗎？我想再聽一次。"),
+    ), when=all_of(flag(CONSENT), flag(EGRET_GONE)), mode="animated")
     source.add("ch4_t_visit_first", "03", (
         ("rin", "她在窗邊，我先去問她一下。"),
     ), when=negate(flag(CONSENT)), mode="animated")
@@ -186,7 +195,7 @@ def _ward(source, dispatch):
 
 
 def _factory_approach(source, dispatch):
-    dispatch["ali"] = ["ch4_t_tip_known", "ch4_t_shift_tip"]
+    dispatch["ali"] = ["ch4_t_ali_egret_gone", "ch4_t_tip_known", "ch4_t_shift_tip"]
     source.add("ch4_t_shift_tip", "07", (
         ("ali", "我剛剛聽客人說，天穹的人換班的時候才會去舊廠點箱子。那邊有一個時鐘不會動，旁邊的側門沒有鎖。"),
         ("rin", "可是這張沒有寫是誰收的。"),
@@ -195,6 +204,9 @@ def _factory_approach(source, dispatch):
     source.add("ch4_t_tip_known", "07", (
         ("ali", "班表就貼在牆上，旁邊有一個不會動的時鐘。妳自己要小心一點。"),
     ), when=flag(TIP), mode="animated")
+    source.add("ch4_t_ali_egret_gone", "07", (
+        ("ali", "妳怎麼一個人回來？……妳先坐，我去幫妳盛湯。"),
+    ), when=all_of(flag(TIP), flag(EGRET_GONE)), mode="animated")
 
     dispatch["shift_board"] = ["ch4_t_manifest_revisit", "ch4_t_match_manifest"]
     ready = all_of(flag(TIP), flag(COLLECTED), negate(flag(MATCHED)))

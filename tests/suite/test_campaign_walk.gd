@@ -52,9 +52,7 @@ func _test_quest_guidance() -> void:
 		var walk := CampaignWalk.new()
 		walk.begin(walk_seed)
 		var arrived := walk.follow_quests(GOAL)
-		var gaps := walk.guidance.keys().filter(func(gap: String) -> bool: return not gap.contains("ch6_bath_care_done"))
-		# 浴室那一步例外：玩家可以先讓老K休息，他請凜到廚房等，標記仍留在浴室。
-		check(arrived and gaps.is_empty(), "following the shown goal alone finishes the campaign (seed %d): %s" % [walk_seed, gaps])
+		check(arrived and walk.guidance.is_empty(), "following the shown goal alone finishes the campaign (seed %d): %s" % [walk_seed, walk.guidance.keys()])
 		await frames(1)
 
 

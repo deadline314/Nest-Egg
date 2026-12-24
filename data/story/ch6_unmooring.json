@@ -156,6 +156,7 @@
   "ch6_roof_song": false,
   "ch6_roof_ready": false,
   "ch6_bath_ready": false,
+  "ch6_bath_called": false,
   "ch6_bath_waiting": false,
   "ch6_notebook_half_written": false,
   "ch6_notebook_once_more": false,
@@ -202,6 +203,12 @@
      "equals": true
     }
    ]
+  },
+  "ch6_bath_called": {
+   "not": {
+    "flag": "ch6_bath_resting",
+    "equals": true
+   }
   },
   "ch6_bath_waiting": {
    "all": [
@@ -625,6 +632,36 @@
    "title_en": "Go back to the pawnshop",
    "background_ja": "沈望との電話は終わった。まずは質屋に帰る。",
    "background_en": "The call with Shen Wang is over. Go back to the pawnshop."
+  },
+  {
+   "id": "ch6_bath_wait",
+   "kind": "main",
+   "title": "等老K休息",
+   "background": "老K說他坐一下就好，好了會叫妳。",
+   "reward": "",
+   "complete_flag": "ch6_bath_called",
+   "steps": [
+    {
+     "title": "到廚房等老K叫妳。",
+     "complete_flag": "ch6_bath_called",
+     "location": {
+      "level": "res://data/levels/ch6_pawnshop.tres",
+      "cell": [
+       105,
+       19
+      ]
+     },
+     "title_ja": "台所で、老Kが呼ぶのを待つ。",
+     "title_en": "Wait in the kitchen for Old K to call."
+    }
+   ],
+   "visible_flags": [
+    "ch6_bath_resting"
+   ],
+   "title_ja": "老Kの休憩を待つ",
+   "title_en": "Let Old K Rest",
+   "background_ja": "老Kは少し座って休むそうです。済んだら呼んでくれます。",
+   "background_en": "Old K wants to sit for a moment. He'll call you when he's ready."
   },
   {
    "id": "ch6_bath_care",

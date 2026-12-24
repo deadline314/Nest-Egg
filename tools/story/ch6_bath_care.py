@@ -17,6 +17,8 @@ from ch6_pawnshop_night import ARRIVE, CARED, CLOTHES_SET, COUNTER_DONE, JACKET_
 from level_set import TILE, LevelSet
 import towel_staging as towel_art
 
+CALLED = "ch6_bath_called"               # 推得的旗標：老K沒有在歇，不用等他叫
+
 ANSWERED = "ch6_shen_call_answered"
 ASKED = "ch6_bath_asked"                 # 老K說過浴室的凳子會滑
 HOME = "ch6_home_visited"                # 第一次走進夜裡的當舖（「回當舖」的目標到這裡完成）
@@ -230,6 +232,12 @@ def care_steps() -> tuple[dict, ...]:
 
 
 def home_quests(source) -> None:
+    # 老K想先歇一下的時候才出現，排在前面；他叫了就收掉，目標回到浴室。
+    source.quests.append(Quest(
+        "ch6_bath_wait", "main", "等老K休息",
+        "老K說他坐一下就好，好了會叫妳。", "", CALLED,
+        (QuestStep("到廚房等老K叫妳。", CALLED, "bath_call"),),
+        visible_flags=(RESTING,)))
     source.quests.append(Quest(
         "ch6_bath_care", "main", "浴室的凳子",
         "老K說浴室那張凳子會滑，他想自己來。", "", CARED,
@@ -284,6 +292,7 @@ def add_bath_care(source, dispatch):
 
 DERIVED = {
     READY: all_of(flag(STOOL_SET), flag(CLOTHES_SET)),
+    CALLED: negate(flag(RESTING)),
     WAITING: all_of(flag(STOOL_SET), flag(CLOTHES_SET), negate(flag(RESTING)), negate(flag(CARED))),
 }
 FLAG_DEFAULTS = {CARED: False, COUNTER_DONE: False}

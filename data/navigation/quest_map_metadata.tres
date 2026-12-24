@@ -2445,12 +2445,14 @@ script = ExtResource("16_fvipl")
 id = &"mezz_storeroom_cabinet_door"
 kind = 1
 display_name = "備品櫃門"
+hint = "先去拉開備品櫃。"
 
 [sub_resource type="Resource" id="Resource_kwik1"]
 script = ExtResource("16_fvipl")
 id = &"mezz_storeroom_door"
 kind = 1
 display_name = "備品室電磁鎖門"
+hint = "先把電切斷。"
 
 [sub_resource type="Resource" id="Resource_o04fd"]
 script = ExtResource("1_fuu4v")
@@ -6399,8 +6401,8 @@ digests = Dictionary[String, String]({
 "res://data/props/live_cable_quiet.tres": "5472e364c7358521ef019aeddacc6df5d89dc9bf3f860434af5b2fde38e79d56",
 "res://data/props/mezz_storeroom_breaker.tres": "9bebb1c04c7f144a48c57b9b0831af73f062daadfe42da43638a2256f0dc55bf",
 "res://data/props/mezz_storeroom_cabinet.tres": "34018ff4ec80bdb8416101926adb3268b778c8d1ee843af8c13ff404f1fec6e8",
-"res://data/props/mezz_storeroom_cabinet_door.tres": "58daed17e9acddf0786a96eab4cbf588a62a4d9cf60505b67a24426bd0e892ed",
-"res://data/props/mezz_storeroom_door.tres": "8b2fa99a58bfa674818950729de91688d69ae26816b5c08a90191edc9b75f3bd",
+"res://data/props/mezz_storeroom_cabinet_door.tres": "5a0fbfbf64248851f47cd50e4fce89fa69a06a25a9f6d2b71c253d988ad1710f",
+"res://data/props/mezz_storeroom_door.tres": "10a38c15ae05a61451d321ee9716e07ed042a4be0d0aaa36f27c5660d0da05e6",
 "res://data/props/mezz_storeroom_lift.tres": "36ff9b0006c0f2a95a91150389ccf705f7a44b61d6aad30443d04864b21640cd",
 "res://data/props/power_switch.tres": "8bc621a0bf4c401a81185769d424b766cfbc1100d771986428c97acf97e67eff",
 "res://data/props/puzzle_vault_gate.tres": "01d71af53d4f092230bc2cb9bd4013fa8bc7e595eaebea9d684c7e469289a3da",
