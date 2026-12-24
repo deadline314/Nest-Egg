@@ -17,6 +17,8 @@ const HAZE_COLOR := Color(1.1, 0.6, 1.5)
 ## 遠閃（BG-102）：天空最多往閃電色加亮這麼多（WEATHER.md 3.5：45%），閃電色同光影控制器。
 const SKY_FLASH_PEAK := 0.45
 const CLIP_MARGIN := 8.0
+## 車流在最遠那排樓的後面，跟著鏡頭移動的幅度也比它小（BG-159）。
+const TRAFFIC_SCROLL := 0.08
 ## 整片天空亮的時候，光在地平線附近，人的高度最亮。
 const SKY_FLASH_LOW := 0.5
 const SKY_FLASH_RADIUS := Vector2(0.34, 0.26)
@@ -68,16 +70,14 @@ func _ready() -> void:
 	_add_layer(0.03, arcology, false)
 	_add_layer(0.05, _Searchlights.new(), false)
 	if backdrop.is_empty():
+		_add_layer(TRAFFIC_SCROLL, _Traffic.new(), true)
 		_add_layer(0.1, _Skyline.new(11, Palette.CITY_FAR, 150.0, 260.0, 26.0, 0.55, 0.0), true)
-		_add_layer(0.16, _Traffic.new(), true)
 		_add_layer(0.24, _Skyline.new(23, Palette.CITY_MID, 80.0, 200.0, 40.0, 0.35, 0.5), true)
 		_add_layer(0.38, _Skyline.new(37, Palette.CITY_NEAR, 40.0, 120.0, 60.0, 0.15, 0.25), true)
 		return
-	for i in backdrop.size():
-		_add_textured_layer(backdrop[i])
-		# 車流夾在遠景與中景之間。
-		if i == 0:
-			_add_layer(0.16, _Traffic.new(), true)
+	_add_layer(TRAFFIC_SCROLL, _Traffic.new(), true)
+	for layer in backdrop:
+		_add_textured_layer(layer)
 	Settings.display_changed.connect(_refresh_haze)
 	_refresh_haze()
 
@@ -428,13 +428,15 @@ class _Skyline:
 			x += w
 
 
-## 飛行車流：三條航道上的光點，車頭白光、車尾紅光。每條航道的車畫一次（畫兩段好接起來），每影格只平移那一條。
+## 飛行車流：三條航道上的光點，在最遠那排樓的後面。又暗又小又慢，顏色是琥珀色，不會看成敵人的子彈（BG-159）。每條航道的車畫一次（畫兩段好接起來），每影格只平移那一條。
 class _Traffic:
 	extends Node2D
 
-	## 每條航道：高度、速度（像素／秒，負值往左）、車數。
-	const LANES := [[150.0, 70.0, 9], [185.0, -95.0, 7], [215.0, 120.0, 6]]
+	## 每條航道：高度、速度（像素／秒，負值往左）、車數。樓頂在 150～215 之間：最高那條在樓上面，另外兩條會飛到樓的後面。
+	const LANES := [[114.0, 26.0, 9], [146.0, -34.0, 7], [172.0, 42.0, 6]]
 	const SPACING := 160.0
+	const TAIL := Color(0.62, 0.38, 0.14, 0.6)
+	const LAMP := Color(1.3, 0.86, 0.36, 0.9)
 
 	var _time := 0.0
 	var _lanes: Array[Node2D] = []
@@ -470,8 +472,8 @@ class _Traffic:
 			for copy in 2:
 				for i in cars:
 					var x := fposmod(i * SPACING, LevelBackground.PATTERN_WIDTH) + copy * LevelBackground.PATTERN_WIDTH
-					batch.draw_line(Vector2(x, 0.0), Vector2(x - heading * 10.0, 0.0), Color(Palette.DANGER, 0.6), 1.5)
-					batch.draw_circle(Vector2(x, 0.0), 1.2, LightKit.glow(Palette.WHITE, 1.5))
+					batch.draw_line(Vector2(x, 0.0), Vector2(x - heading * 5.0, 0.0), TAIL, 1.0)
+					batch.draw_circle(Vector2(x, 0.0), 0.8, LAMP)
 			batch.send(self)
 
 
