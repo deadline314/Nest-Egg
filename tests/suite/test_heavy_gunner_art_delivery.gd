@@ -105,7 +105,7 @@ func _errors(rig: CharacterRig, input: RigInput, ratio: float) -> PackedStringAr
 		if not bone.position.is_finite() or not bone.global_position.is_finite() or not bone.transform.x.is_finite() or not bone.transform.y.is_finite():
 			errors.append("finite:" + str(name))
 			continue
-		if absf(bone.transform.determinant() - 1.0) > 0.0001:
+		if not StanceAudit.is_rigid(rig, name, 0.0001):
 			errors.append("bone-basis:" + str(name))
 		if not bone.rest.origin.is_finite() or bone.rest.origin.distance_to(authored) > 0.0001 or bone.get_length() <= 0.0 or not is_finite(bone.get_length()):
 			errors.append("bind:" + str(name))
