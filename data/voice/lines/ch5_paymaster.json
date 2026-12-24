@@ -101,7 +101,7 @@
    ["ch5_t_read_bian_coat_with_cloth_03","縫線跟我撿到的那塊灰布一模一樣。原來每次都是你載我。","縫い目が、拾った灰色の布とまったく同じだ。いつも運んでくれてたの、あんただったんだ。","The stitching's just like that piece of gray cloth I found. So it was you carrying me home every time.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
   ],
   "ch5_t_revisit_bian_coat": [
-   ["ch5_t_revisit_bian_coat_01","外套還掛在這裡，人不在。我趕快下去看一下。","上着は掛かったままで、誰もいない。今のうちに下を見てこよう。","The coat's still hanging here, but he's gone. I'd better go down and look while I can.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"fast","contour":"statement"}]
+   ["ch5_t_revisit_bian_coat_01","外套還放在這裡，人不在。我趕快下去看一下。","上着は置いたままで、誰もいない。今のうちに下を見てこよう。","The coat's still here, but he's gone. I'd better go down and look while I can.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"fast","contour":"statement"}]
   ],
   "ch5_t_anchor_counterfoil_verification": [
    ["ch5_t_anchor_counterfoil_verification_01","又是這個章。……我的名字就寫這麼大，簽收的人是誰就塗掉。","またこの判子だ。……私の名前はこんなに大きく書いてあるのに、受け取った人は塗りつぶしてある。","This stamp again. ...They wrote my name this big, and then they blacked out who signed for it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]

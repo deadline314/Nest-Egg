@@ -2690,9 +2690,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "外套還掛在這裡，人不在。我趕快下去看一下。",
-     "ja": "上着は掛かったままで、誰もいない。今のうちに下を見てこよう。",
-     "en": "The coat's still hanging here, but he's gone. I'd better go down and look while I can."
+     "text": "外套還放在這裡，人不在。我趕快下去看一下。",
+     "ja": "上着は置いたままで、誰もいない。今のうちに下を見てこよう。",
+     "en": "The coat's still here, but he's gone. I'd better go down and look while I can."
     }
    ],
    "overlay": true,

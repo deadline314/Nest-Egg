@@ -23,7 +23,7 @@ def install(source, dispatch, chapter):
         ("rin", "縫線跟我撿到的那塊灰布一模一樣。原來每次都是你載我。"),
     ), when=all_of(ready, cloth), mode="animated", cancel_on_skip=True, completion=(set_flag(COAT_KNOWN),))
     source.add("ch5_t_revisit_bian_coat", "5.05", (
-        ("rin", "外套還掛在這裡，人不在。我趕快下去看一下。"),
+        ("rin", "外套還放在這裡，人不在。我趕快下去看一下。"),
     ), when=flag(COAT_KNOWN), mode="animated")
     source.quests.append(Quest(
         "ch5_basement_avoidance", "main", "繞過灰衣人，查看梯口的外套",
