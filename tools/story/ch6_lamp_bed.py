@@ -38,7 +38,7 @@ HANG_UP = (sfx("phone_hangup", -22),)
 
 
 def add_lamp_bed(source, dispatch) -> None:
-    source.speakers["caregiver"] = {"name": "當班照護者", "name_en": "Caregiver on Duty", "name_ja": "当番の介護員", "color": "#a8d0c8",
+    source.speakers["caregiver"] = {"name": "當班照護者", "name_en": "Caregiver on Duty", "name_ja": "当番の介護士", "color": "#a8d0c8",
                                     "portrait": "res://art/portraits/nurse.png"}
     source.transactions[TRANSACTION] = {"resource": f"res://data/story_transactions/{TRANSACTION_FILE}.tres", "caller": "chapter6", "on_failure": {"insufficient_credits": INSUFFICIENT}}
     source.documents[RECEIPT] = {

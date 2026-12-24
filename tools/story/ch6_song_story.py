@@ -30,7 +30,7 @@ RESPAWN = [
 
 
 def add_thorn_hints(source, dispatch) -> None:
-    source.speakers[RIGGER] = {"name": "天線師傅", "name_en": "Antenna Rigger", "name_ja": "アンテナ技師", "color": "#c9b48a",
+    source.speakers[RIGGER] = {"name": "天線師傅", "name_en": "Antenna Rigger", "name_ja": "アンテナの作業員", "color": "#c9b48a",
                                "portrait": "res://art/portraits/night_worker.png"}
     source.add("ch6_t_yard_rigger", "6.05", (
         (RIGGER, "一打雷，梯子就全部都要放倒。我今天又白來了。"),

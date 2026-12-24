@@ -71,7 +71,7 @@ def _test_steps() -> tuple[dict, ...]:
 def add_b10_line(source, dispatch) -> None:
     source.speakers[NOTICE] = {"name": "送達確認", "name_en": "Delivery Notice", "name_ja": "接続通知", "color": "#a9b4c8",
                                "portrait": "res://art/portraits/system.png", "formal": True}
-    source.speakers[CLERK] = {"name": "值班員", "name_en": "Duty Operator", "name_ja": "当直", "color": "#cfc8b8",
+    source.speakers[CLERK] = {"name": "值班員", "name_en": "Operator on Duty", "name_ja": "当直の人", "color": "#cfc8b8",
                               "portrait": "res://art/portraits/system.png"}
     settled = all_of(flag(SETTLED), flag(COUNTER_DONE), negate(flag(CONNECTED)))
     source.add(KEPT, "6.12", KEPT_LINES,
