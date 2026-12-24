@@ -668,6 +668,7 @@ func _test_shield_throw() -> void:
 	for i in 240:
 		await physics_frames(1)
 		states[rusher.fsm.current] = true
+	check(rusher.held_weapon == "", "his gun is gone from his other hand")
 	check(states.has(&"fists") and states.has(&"punch") and not states.has(&"charge"), "then he comes with his fists (%s)" % [states.keys()])
 	check(level.player.health.current < unhurt, "and they land")
 	await end_level(level)

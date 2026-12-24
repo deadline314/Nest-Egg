@@ -6,6 +6,8 @@ extends TestSuite
 
 const DT := 1.0 / 60.0
 const DATA_PATH := "res://data/enemies/shield_rusher.tres"
+## 盾被打爛之後的動作：槍已經不在手上（NE-649）。
+const BARE_HANDED := ["close_in", "fists", "punch", "breathe"]
 const BODY_SLOTS := [&"head", &"torso", &"pelvis", &"arm_front_upper", &"arm_front_lower", &"hand_front", &"arm_back_upper", &"arm_back_lower", &"hand_back", &"leg_front_upper", &"leg_front_lower", &"foot_front", &"leg_back_upper", &"leg_back_lower", &"foot_back"]
 
 var _right_samples: Array[PackedVector2Array] = []
@@ -79,6 +81,7 @@ func run() -> void:
 				continue
 			var duration := float(actions[action]["duration"])
 			enemy.fsm.current = StringName(state)
+			rig.set_weapon("" if state in BARE_HANDED else data.rig_weapon)
 			for frame in ceili(duration / DT) + 30:
 				enemy.fsm.time_in_state = frame * DT
 				enemy._update_rig_action()
@@ -91,6 +94,7 @@ func run() -> void:
 			enemy._update_rig_action()
 			input.action = enemy._rig_input.action
 			_replay(rig, input, snapshot, "action to patrol", 60)
+			rig.set_weapon(data.rig_weapon)
 			check(input.action == &"" and float(rig.animator._action_w) == 0.0, "patrol clears the registered action and finishes blend-out")
 		enemy.free()
 		for pose in ["aim", "crouch", "block", "hit"]:

@@ -78,8 +78,18 @@ func _on_defeated(info: DamageInfo) -> void:
 func _take_launch(info: DamageInfo) -> void:
 	super(info)
 	_shield_lost = true
+	drop_gun()
 	if _carried != null and rig.drop_part(&"riot_shield", signf(info.knockback.x) * SHIELD_BLOWN):
 		_carried = null
+
+
+## 盾沒了的那一下，另一隻手的槍也震掉；他不回頭撿。
+func drop_gun() -> void:
+	if held_weapon == "" or rig == null:
+		return
+	var gun := DroppedWeapon.drop(rig, held_weapon, [], Vector2(-facing * 60.0, -120.0), get_parent())
+	gun.wanted = false
+	hold_weapon("")
 
 
 ## 把盾丟向目標；手上從此沒有盾。
@@ -107,6 +117,7 @@ func restore_habit(habit: int) -> void:
 		_shield_lost = true
 		_carried.set(&"visible", false)
 		_carried = null
+		hold_weapon("")
 	elif _shield_left <= _shield_full * SHIELD_DARK:
 		_show_broken()
 

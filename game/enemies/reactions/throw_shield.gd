@@ -1,6 +1,6 @@
 extends PartReaction
 ## 盾被打爛了（NE-649）：他踉蹌一下，把破盾往目標丟過去，之後空手打（ShieldRusher 的 fists）。
-## 丟之前正面全空；盾會砸到路上的人，不管是主角還是他自己的同伴。
+## 丟之前正面全空，另一隻手的槍也掉了；盾會砸到路上的人，不管是主角還是他自己的同伴。
 ## 設定：pose（動作名稱的前綴）、stagger、windup、throw（三段各幾秒）、speed（盾飛多快）。
 
 const RELEASE_AT := 0.3
@@ -12,6 +12,7 @@ func _begin(info: DamageInfo) -> void:
 	enemy.velocity.x = signf(info.knockback.x) * 70.0
 	Feel.play(&"shield_dazed")
 	Sfx.play(&"enemy_shield_break", -3.0)
+	enemy.drop_gun()
 	_go(&"stagger", _action("stagger_back"), maxf(float(rule.get("stagger", 0.4)), _dazed))
 
 
