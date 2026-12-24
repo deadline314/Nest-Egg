@@ -113,7 +113,8 @@ func _draw_blade() -> void:
 	if hand == null or forearm == null:
 		return
 	var at := to_local(hand.global_position)
-	var angle := (hand.global_position - forearm.global_position).angle()
+	var along := (hand.global_position - forearm.global_position).normalized()
+	var angle := (along if _dying else _blade_carry(along)).angle()
 	if _dying:
 		# 倒下時刀尖碰到地就順著地面躺，不插進地板。
 		var lowest := asin(clampf(-at.y / maxf(1.0, GearArt.length(_gear())), 0.0, 1.0))

@@ -58,7 +58,8 @@ const DEFAULT_SPRINGS: Array[Dictionary] = [
 ## 空中與落地（NE-192，同樣預設不啟用）：
 ##   air.apex_speed／apex／takeoff：垂直速度的絕對值低於 apex_speed 時在「上升／下落」與「頂點」姿勢之間連續混合（0＝舊的二選一）、起跳後 takeoff.time 秒的蹬地伸展；
 ##   land：落地吸收——gain＝衝擊 1 時彈簧的初速、stiffness／damping、drop＝身體下沉像素、chest＝前傾、legs＝膝蓋彎曲的腿姿（用彈簧所以回彈有過衝）；
-##   dash.hip_drop：衝刺時身體壓低；impulse：起跳／落地／衝刺／受擊時對衣襬與頭髮彈簧注入的角速度（乘上各彈簧自己的 gain）；idle.pin_feet／pin_reach／feet_x／counter：待機時腳固定在地上、feet_x＝兩腳（前腳、後腳）離骨盆的前後距離像素（空陣列＝用 legs 的站姿腿角算出來的位置）、骨盆左右微移讓膝蓋彎曲（重心轉移）、pin_reach 是站姿腿長比例、counter 是胸的反向補償。
+##   dash.hip_drop：衝刺時身體壓低；impulse：起跳／落地／衝刺／受擊時對衣襬與頭髮彈簧注入的角速度（乘上各彈簧自己的 gain）；idle.pin_feet／pin_reach／feet_x／counter：待機時腳固定在地上、feet_x＝兩腳（前腳、後腳）離骨盆的前後距離像素（空陣列＝用 legs 的站姿腿角算出來的位置）、骨盆左右微移讓膝蓋彎曲（重心轉移）、pin_reach 是站姿腿長比例、counter 是胸的反向補償，
+##   turn_out＝後腳朝外站時側面看到的鞋長（1＝朝前）；foot.raise：鞋底畫得比腳踝的接點低多少像素（正＝把腳踝抬高，鞋底才剛好貼地）。
 const MOTION_PATH := "res://art/motion/%s.json"
 const DEATH_SETTLE_FROM := 0.6  # 倒下進行到這個比例才開始把懸著的身體往地面收
 const DEATH_SETS := "res://art/rigs/death_sets.json"
@@ -71,11 +72,11 @@ const DEATH_VARY_LIMBS := {&"arm_front_upper": 0.22, &"arm_back_upper": 0.22, &"
 const DEATH_HEAVY_FORCE := 0.5  # 力道到這裡就算重擊，改用 death.keys.heavy 寫的那一套
 const DEFAULT_MOTION := {
 	"grounding": false,
-	"idle": {"breath_speed": 2.4, "breath_amp": 0.02, "hip_bob": 0.3, "chest": 0.0, "legs": [-0.12, 0.12, 0.2, 0.08], "sway": 0.0, "sway_speed": 1.3, "pin_feet": false, "pin_reach": 0.95, "counter": 0.0, "feet_x": []},
+	"idle": {"breath_speed": 2.4, "breath_amp": 0.02, "hip_bob": 0.3, "chest": 0.0, "legs": [-0.12, 0.12, 0.2, 0.08], "sway": 0.0, "sway_speed": 1.3, "step_in": false, "pin_feet": false, "pin_reach": 0.95, "counter": 0.0, "feet_x": [], "turn_out": 1.0},
 	"move": {"grounding": false, "stride": 50.0, "swing": 0.8, "knee_bend": 1.2, "knee_base": 0.15, "hip_bounce": 1.4, "chest_lean": 0.12, "threshold": 0.08,
 			"duty": 0.55, "lift": 5.0, "reach": 0.985, "bounce": 0.0, "rise": 0.0, "stride_exp": 0.0, "stride_floor": 0.45, "level": 0.0, "bob_slow": 0.5, "level_from": 0.0, "flight_from": 0.7, "flight_full": 1.0,
 			"swing_keys": {}, "hip_tilt": 0.0, "walk_blend": []},
-	"foot": {"droop": 0.25, "heel": 0.0, "toe_off": 0.0},
+	"foot": {"droop": 0.25, "heel": 0.0, "toe_off": 0.0, "raise": 0.0},
 	"torso": {"hip_swing": 0.0, "chest_counter": 0.0, "chest_wobble": 0.0, "wobble_phase": 0.0, "head_hold": 0.0,
 			"follow_hz": 0.0, "follow_damp": 0.0, "follow_gain": 0.0, "head_follow": 0.0},
 	"inertia": {"gain": 0.0, "ref_accel": 1600.0, "stiffness": 90.0, "damping": 11.0, "max": 0.3},
@@ -134,6 +135,11 @@ const GAIT_MIN_SAG := 1.0
 ## move.level_from 之後多少速度比例內把等高跑法完全淡入。
 const LEVEL_BLEND := 0.25
 const GAIT_BLEND_SPEED := 8.0
+## 停步收腳時最多抬多高（像素）。
+const STEP_IN_LIFT := 2.6
+const STEP_IN_SPEED := 5.5
+## 站著時膝蓋至少留的彎度：骨盆傾斜會把其中一條腿往上帶，伸到這個比例就讓身體低一點，不鎖死。
+const SOFT_KNEE := 0.9965
 ## 受擊時頭與骨盆跟著身體的幅度（頭是胸的比例，骨盆往後頂的像素 / 弧度）。
 const HURT_HEAD_RATIO := 0.6
 const HURT_HIP_PUSH := 8.0
@@ -263,6 +269,7 @@ var _land_v := 0.0
 var _idle_on := false
 var _action_plants := false  ## 這段動作寫了 plant：站定時兩腳踩在原地，身體壓低就是屈膝
 var _idle_pin_w := 0.0
+var _steps_in := false  ## 動作資料 idle.step_in：停步時兩腳輪流踏到站姿（NE-627）
 var _kneel_w := 0.0
 var _kneel_parts := false  # 跪姿的專屬零件（前大腿用坐姿畫的那一塊）有沒有換上
 var _squat_support := 0.0
@@ -282,6 +289,14 @@ const CLOSE_FEET: Array[float] = [3.0, -2.2]
 const CLOSE_TIME := 0.3
 const CLOSE_LIFT := 1.4
 var _close_t := 0.0
+## 鞋尖、鞋跟離腳踝多遠（腿長的倍數）：站在平台邊時整隻鞋都要在地上。
+const TOE := 0.24
+const HEEL := 0.1
+## 為了留在地上而挪腳的速度（像素／秒）與抬多高。
+const ROOM_SPEED := 40.0
+const ROOM_LIFT := 1.5
+var _foot_room := Vector2(INF, INF)
+var _room_shift: Array[float] = [0.0, 0.0]
 ## Reused leg IK blend base; do not allocate a temporary pose for each chain each frame.
 var _feet_base: Array[float] = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 ## 放鬆程度 0（舉槍）～1（槍垂下）。
@@ -336,6 +351,7 @@ func _init(rig: CharacterRig) -> void:
 	_rig = rig
 	_death_seed = float(rig.get_instance_id() % 6283) * 0.001
 	_motion = _shared_motion(rig.skin_id)
+	_steps_in = bool((_motion["idle"] as Dictionary)["step_in"])
 	_load_swing_keys(rig.skin_id)
 	if ((_motion["move"] as Dictionary)["walk_blend"] as Array).size() == 2 and not _has_own_walk():
 		_slow = WalkCycle.new()
@@ -346,7 +362,7 @@ func _init(rig: CharacterRig) -> void:
 		_angles[bone_name] = HAND_FOLLOWS_FOREARM if bone_name in [&"hand_front", &"hand_back"] else 0.0
 	_cache_chain()
 	_forward_kinematics()
-	_ground_y = _lowest_foot_y()
+	_ground_y = _lowest_foot_y() - float((_motion["foot"] as Dictionary)["raise"])
 	_guard_firearm_stow = _motion["block"]["firearm_stow"]
 	_read_brace(_motion["block"].get("brace"), rig.skin_id)
 	_squat_arms = _read_squat_arms((_motion["crouch"] as Dictionary).get("squat"), rig.skin_id)
@@ -569,6 +585,9 @@ func update(delta: float, input: RigInput) -> void:
 
 	_input_melee_feet = input.melee_feet if not input.dead else Vector4.ZERO
 	_close_t = move_toward(_close_t, 1.0 if input.stand_close else 0.0, delta / CLOSE_TIME)
+	_foot_room = input.foot_room
+	for i in LEG_CHAINS.size():
+		_room_shift[i] = move_toward(_room_shift[i], _room_needed(i), ROOM_SPEED * delta)
 	_heel_up = input.melee_flow and not input.dead
 	if not input.dead:
 		_input_melee_feet += reaction.feet()
@@ -600,30 +619,36 @@ func update(delta: float, input: RigInput) -> void:
 	_update_springs(delta, local_velocity + Vector2(_head_rush(delta, input), 0.0), input)
 	_update_torso_follow(delta)
 	var floor_pose := input.on_floor and not input.dead and not input.dashing and not is_lying()
-	var ground_idle := bool(_motion["grounding"])
+	var ground_idle := bool(_motion["grounding"]) or bool((_motion["idle"] as Dictionary)["pin_feet"])
 	# A braced guard uses the same planted targets when still and the normal stance/swing cycle when moving.
 	var can_pin := floor_pose and ground_idle and not input.crouching and (_idle_on or _action_plants and not _gait_on) and (not input.staggered or reaction.planted()) \
 			and (not input.blocking or bool(_motion["block"]["plant_feet"]))
 	var gait_goal := 1.0 if _gait_on and floor_pose else 0.0
-	var pin_goal := 1.0 if can_pin else 0.0
-	var step := GAIT_BLEND_SPEED * delta
+	# 動作自己寫了腿（倒地、爬起、跪下）：腳交給動作，動作接手多少，固定腳就放開多少
+	var acts_legs := _steps_in and _action_w > 0.0 and not _action_plants and _action_pose.has(&"leg_front_upper")
+	var pin_goal := 1.0 if can_pin and not acts_legs else 0.0
+	var step := (STEP_IN_SPEED if _steps_in and not _gait_on and _stop_from > 0.0 else GAIT_BLEND_SPEED) * delta
+	var next_pin := move_toward(_idle_pin_w, pin_goal, step)
+	if acts_legs:
+		next_pin = minf(next_pin, 1.0 - _action_w)
 	_ground_shift = 0.0
 	# 等一下一定會用新的身體高度整副重擺（_place_feet）：先只算腿在哪裡，不寫骨頭（NE-581）
 	_legs_only = _posed_once and floor_pose \
-			and (move_toward(_gait_w, gait_goal, step) > 0.01 or ground_idle and move_toward(_idle_pin_w, pin_goal, step) > 0.01)
+			and (move_toward(_gait_w, gait_goal, step) > 0.01 or ground_idle and next_pin > 0.01)
 	if not _legs_only:
 		_apply_body()
 	_forward_kinematics()
 	_feet_placed = false
 	_post_pose(delta, input)
 	_gait_w = move_toward(_gait_w, gait_goal, step)
-	_idle_pin_w = move_toward(_idle_pin_w, pin_goal, step)
+	_idle_pin_w = next_pin
 	_gait_amp_now = lerpf(_gait_amp_now, _gait_amp if _gait_on else 0.0, 1.0 - exp(-10.0 * delta))
 	if floor_pose:
 		if _gait_w > 0.01:
 			_step_legs(input.stage_grounded or input.staggered or _hurt_left > 0.0)  # 被打退時步態正在淡入，身體壓低也不能把腳踩進地面
 		elif ground_idle and not _feet_placed:  # 姿勢已經把腳放在地上（NPC 坐、蹲）時，不再用補償推翻它
 			_plant_feet()
+	_turn_out_back_foot()
 	# 跪姿在步態與固定腳之後套用（NE-534）：從這一格腳的實際位置與身體高度依權重內插到跪姿，
 	# 蹲著起步、停下時不會一格跳回步態算出的身體高度。
 	_kneel(delta, input)
@@ -1195,13 +1220,20 @@ func _step_legs(stage_grounded: bool) -> void:
 	var planted := minf(1.0, _gait_w + _idle_pin_w)
 	var gait := smoothstep(0.0, 1.0, _gait_w / maxf(0.001, _gait_w + _idle_pin_w))
 	var reach := lerpf(_gait_reach, float(_slow.tune["reach"]), _slow_w) if _slow_w > 0.0 else _gait_reach
+	var stepping := false
 	if _idle_pin_w > 0.0:
-		for i in LEG_CHAINS.size():
-			var idle := _idle_foot(i)
-			offsets[i] = Vector2(lerpf(idle.x + reaction.foot_x(i), offsets[i].x, gait), lerpf(idle.y, offsets[i].y, gait))
-			angles[i] *= gait
+		stepping = not _gait_on and _stop_from > 0.0
+		if stepping:
+			_step_to_stance(offsets, angles, _gait_w / (_gait_w + _idle_pin_w))
+		else:
+			for i in LEG_CHAINS.size():
+				var idle := _idle_foot(i)
+				offsets[i] = Vector2(lerpf(idle.x + reaction.foot_x(i), offsets[i].x, gait), lerpf(idle.y, offsets[i].y, gait))
+				angles[i] *= gait
 		reach = lerpf(float((_motion["idle"] as Dictionary)["pin_reach"]), reach, gait)
 		floor_sag *= gait
+	if _steps_in:
+		_remember_stop(offsets, angles, stepping)
 	if not _gait_on:
 		floor_sag += _land_airborne_feet(offsets, angles) * planted * planted * planted  # 腿漸漸交還給站姿，落下的量要收得更快，鞋底才不會陷進地面
 	# 只在移動時落腳的角色，起停時骨盆也要一起淡入淡出，鞋底才不會短暫陷入地面。
@@ -1211,19 +1243,83 @@ func _step_legs(stage_grounded: bool) -> void:
 		drop_offsets.append(low[i] if low[i].is_finite() else offsets[i])
 	if _idle_pin_w > 0.0:
 		drop_offsets = offsets
+	if stepping:  # 抬腳的那一下不算進身體高度，腳放下時骨盆才不會一格掉下去
+		drop_offsets = _step_ground
 	_place_feet(offsets, angles, planted, floor_sag, reach, blend_shift, _land_sag(), drop_offsets)
+	if _gait_on:
+		_stop_shift = _ground_shift
 	if stage_grounded or not _crouch_feet.is_empty():
 		# Both ends of this blend use the same ground: the base pose is planted,
 		# while the gait keeps its authored airborne clearance. Angle blending
 		# can move the final ankles away from either endpoint; correct only the
 		# visual hip translation, preserving the solved leg angles and actor position.
-		var reference := _ground_y - minf(offsets[0].y, offsets[1].y) * planted
-		var shift := clampf(_ground_shift + reference - _lowest_foot_y(), -GROUND_MAX_SHIFT, GROUND_MAX_SHIFT)
-		var change := shift - _ground_shift
-		if not is_zero_approx(change):
-			_ground_shift = shift
-			_rig.bone(&"hip").position.y += change
-			_forward_kinematics()
+		_settle(_ground_y - minf(offsets[0].y, offsets[1].y) * planted)
+
+
+## 停步時腳從哪裡開始收（NE-627）：兩腳的位置、腳掌角度，以及那一刻步態的比重（0＝沒有在記）。
+var _stop_feet: Array[Vector2] = [Vector2.ZERO, Vector2.ZERO]
+var _stop_angles := PackedFloat32Array([0.0, 0.0])
+var _stop_from := 0.0
+var _stop_shift := 0.0  ## 走路最後一格的身體高度
+var _step_lead := 0.0  ## 先踏的那隻腳走了幾成
+var _step_goal: Array[Vector2] = [Vector2.ZERO, Vector2.ZERO]  ## 兩腳最後要踩的位置
+var _step_ground: Array[Vector2] = [Vector2.ZERO, Vector2.ZERO]  ## 收腳途中不含抬腳的腳位
+var _stop_first := 0
+var _was_stopping := false
+## 收腳收到一半又起步：畫面上的腳與步態差多少，隨步態淡入還掉，腳才不會一格跳過去。
+var _stop_debt: Array[Vector2] = [Vector2.ZERO, Vector2.ZERO]
+var _stop_debt_from := 1.0
+
+
+## 停下來時一隻腳先踏到站姿、另一隻再踏，踩著的那隻不動；兩隻一起內插會貼著地面滑過去。left＝步態還剩幾成。
+func _step_to_stance(offsets: Array[Vector2], angles: Array[float], left: float) -> void:
+	var done := clampf(1.0 - left / _stop_from, 0.0, 1.0)
+	_step_lead = smoothstep(0.0, 1.0, minf(1.0, done * 2.0))
+	for i in LEG_CHAINS.size():
+		var idle := _idle_foot(i)
+		var to := Vector2(idle.x + reaction.foot_x(i), idle.y)
+		var t := clampf(done * 2.0 - (0.0 if i == _stop_first else 1.0), 0.0, 1.0)
+		var w := smoothstep(0.0, 1.0, t)
+		offsets[i] = _stop_feet[i].lerp(to, w)
+		_step_ground[i] = offsets[i]
+		_step_goal[i] = to
+		offsets[i].y += sin(t * PI) * minf(STEP_IN_LIFT, absf(to.x - _stop_feet[i].x) * 0.25)
+		angles[i] = _stop_angles[i] * (1.0 - w)
+
+
+func _remember_stop(offsets: Array[Vector2], angles: Array[float], stepping: bool) -> void:
+	if not _gait_on:
+		_was_stopping = stepping
+		if stepping:
+			_stop_debt = offsets.duplicate()  # 這一格畫在哪裡，下一格又起步時要用
+		return
+	if _was_stopping:
+		for i in offsets.size():
+			_stop_debt[i] -= offsets[i]
+		_stop_debt_from = maxf(0.01, 1.0 - _gait_w)
+		_was_stopping = false
+	elif _stop_from <= 0.0:
+		_stop_debt.fill(Vector2.ZERO)
+	var owed := clampf((1.0 - _gait_w) / _stop_debt_from, 0.0, 1.0)
+	for i in offsets.size():
+		offsets[i] += _stop_debt[i] * owed
+		_stop_feet[i] = offsets[i]
+		_stop_angles[i] = angles[i]
+	if owed == 0.0:
+		_stop_debt.fill(Vector2.ZERO)
+	_stop_from = maxf(0.01, _gait_w / maxf(0.001, _gait_w + _idle_pin_w))
+	_stop_first = 0 if offsets[0].y > offsets[1].y else 1  # 正抬著的那隻先落
+
+
+## 腿的角度混合之後，把整個人上下平移到最低的腳剛好在 reference 的高度。
+func _settle(reference: float) -> void:
+	var shift := clampf(_ground_shift + reference - _lowest_foot_y(), -GROUND_MAX_SHIFT, GROUND_MAX_SHIFT)
+	var change := shift - _ground_shift
+	if is_zero_approx(change):
+		return
+	_ground_shift = shift
+	_rig.bone(&"hip").position.y += change
+	_forward_kinematics()
 
 
 ## 騰空那一刻停下：比較低的那隻鞋底馬上踩到地，不會懸著慢慢落下。
@@ -1251,7 +1347,26 @@ func _idle_foot(i: int) -> Vector2:
 		var t := clampf(_close_t * 2.0 - float(i), 0.0, 1.0)
 		x = lerpf(x, _rig.rest(&"hip").x + CLOSE_FEET[i], smoothstep(0.0, 1.0, t))
 		lift = sin(t * PI) * CLOSE_LIFT
+	if _room_shift[i] != 0.0 or _foot_room != Vector2(INF, INF):
+		x += _room_shift[i]
+		lift = maxf(lift, minf(absf(_room_needed(i) - _room_shift[i]), ROOM_LIFT))
 	return Vector2(x - _global_pos[LEG_CHAINS[i][0]].x, lift)
+
+
+## 第 i 隻腳要往身體收多少，整隻鞋才踩得到地。
+func _room_needed(i: int) -> float:
+	var hip := _rig.rest(&"hip").x
+	if i == 0:
+		return minf(0.0, _foot_room.x / _rig.body_scale() - (_idle_foot_x[0] - hip + TOE * _leg_length))
+	return maxf(0.0, (hip - _idle_foot_x[1] + HEEL * _leg_length) - _foot_room.y / _rig.body_scale())
+
+
+## 站姿需要身體前、後各多少像素的地；不把腳釘在地上的角色回傳零。
+func stance_reach() -> Vector2:
+	if not bool((_motion["idle"] as Dictionary)["pin_feet"]):
+		return Vector2.ZERO
+	var hip := _rig.rest(&"hip").x
+	return Vector2(_idle_foot_x[0] - hip + TOE * _leg_length, hip - _idle_foot_x[1] + HEEL * _leg_length) * _rig.body_scale()
 
 
 ## 待機時兩腳固定在地上：骨盆左右微移、身體隨之起伏，膝蓋自然彎曲（重心轉移），腳不滑。
@@ -1273,6 +1388,8 @@ func _pin_feet() -> void:
 				offsets[i] = Vector2(toe.x, offsets[i].y + toe.y)
 				angles[i] = toe.z
 	_place_feet(offsets, angles, _idle_pin_w, reaction.sag() if reaction.planted() else 0.0, float((_motion["idle"] as Dictionary)["pin_reach"]), true, _land_sag())
+	if _steps_in and _idle_pin_w < 1.0 and _input_melee_feet == Vector4.ZERO:
+		_settle(_ground_y)
 
 
 ## 兩隻腳用 IK 放到指定位置：offsets 是相對各自髖關節的目標（x＝前後，y＝抬離地面的高度），angles 是腳掌的絕對角度；
@@ -1283,6 +1400,13 @@ func _place_feet(offsets: Array[Vector2], angles: Array[float], weight: float, f
 	var drop := floor_sag
 	for offset in (drop_offsets if drop_offsets.size() == offsets.size() else offsets):
 		drop = maxf(drop, _leg_length - offset.y - sqrt(maxf(0.0, reach * reach - offset.x * offset.x)))
+	if _steps_in and _idle_pin_w > 0.0:
+		if not _gait_on and _stop_from > 0.0 and _gait_w > 0.0:
+			# 停步：身體跟著先踏的那隻腳一起慢慢降到站姿的高度，不等腿不夠長了才一格掉下去。
+			var stand := maxf(_soft_sag(_step_goal), _leg_length - sqrt(maxf(0.0, pow(_leg_length * float((_motion["idle"] as Dictionary)["pin_reach"]), 2.0) - pow(maxf(absf(_step_goal[0].x), absf(_step_goal[1].x)), 2.0))))
+			drop = maxf(drop, lerpf(_stop_shift, stand, _step_lead))
+		else:
+			drop = lerpf(drop, maxf(drop, _soft_sag(offsets)), _idle_pin_w)
 	drop = minf(drop + extra_sag, _sag_limit)
 	_ground_shift = lerpf(_ground_shift, drop, weight) if blend_shift else drop
 	_legs_only = false
@@ -1304,6 +1428,16 @@ func _place_feet(offsets: Array[Vector2], angles: Array[float], weight: float, f
 			var bone := _rig.bone(chain[j])
 			bone.rotation = lerp_angle(_feet_base[i * 3 + j], bone.rotation, weight)
 	_leg_kinematics()
+
+
+## 兩腳踩在 offsets 時，身體至少要降多少膝蓋才不會鎖死。骨盆的傾斜與起伏都算進去；呼叫時還沒加上 _ground_shift。
+func _soft_sag(offsets: Array[Vector2]) -> float:
+	var soft := _leg_length * SOFT_KNEE
+	var sag := -INF
+	for i in offsets.size():
+		var hip: Vector2 = _global_pos[LEG_CHAINS[i][0]]
+		sag = maxf(sag, _ground_y - hip.y - offsets[i].y - sqrt(maxf(0.0, soft * soft - offsets[i].x * offsets[i].x)))
+	return sag
 
 
 ## 只有腿轉過之後重算位置。
@@ -1849,12 +1983,23 @@ func _lowest_foot_y() -> float:
 ## 跑步時身體高度因此自然隨腿張開而起伏（腿張最開最低、腿併攏最高）。
 func _plant_feet() -> void:
 	var needed := clampf(_ground_y - _lowest_foot_y(), -GROUND_MAX_SHIFT, GROUND_MAX_SHIFT)
-	_ground_shift = needed
+	_ground_shift = needed if bool(_motion["grounding"]) else needed * _idle_pin_w  # 只在站著時釘腳的人，走起來身體高度要慢慢還回去
+	_stop_from = 0.0
+	_was_stopping = false
 	if _idle_pin_w > 0.01:
 		_pin_feet()  # 它會用新的身體高度重擺一次，這裡不必先擺
 		return
+	_legs_only = false
 	_apply_body()
 	_forward_kinematics()
+
+
+## 站著時後腳朝外開：側面看到的鞋子變短。走起來就轉回來朝前。
+func _turn_out_back_foot() -> void:
+	var foot := _rig.bone(&"foot_back")
+	var width := lerpf(1.0, float((_motion["idle"] as Dictionary)["turn_out"]), _idle_pin_w * (1.0 - _gait_w))
+	if foot != null and not is_equal_approx(foot.scale.x, width):
+		foot.scale.x = width
 
 
 ## 姿勢角度、疊上去的動作與擺動先加好，每根骨頭只寫一次：寫一次就要通知底下所有的骨頭與零件（NE-581）。

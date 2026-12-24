@@ -2,6 +2,7 @@
   "description": "裁的工業靴接地與步態。平時短步巡視，出招順序由專屬動作資料決定。角度為弧度，鞋底輪廓由正式靴子貼圖量取。",
   "skin": "atropos",
   "idle": {
+    "pin_feet": true, "pin_reach": 0.997, "feet_x": [5.7, -6.3], "step_in": true, "turn_out": 0.86,
     "breath_speed": 2.91,
     "breath_amp": 0.018,
     "hip_bob": 0.13,

@@ -31,6 +31,8 @@ var recoil_strain := 0.0
 var two_handed := true
 ## 站著時兩腳收到肩膀底下（平常站著做事），不用動作資料裡的站距（NE-588）。
 var stand_close := false
+## 站著時身體前、後各還有多少像素的地可以踩（x 前、y 後）：平台邊、牆邊兩隻腳就站近一點，不會踩在半空中。
+var foot_room := Vector2(INF, INF)
 ## 前手握著近戰武器的握把（武器由別的節點畫）：前手換成握拳的手，握點生效。
 var melee_grip := false
 ## Carry target relative to the leading shoulder, followed by weapon angle.

@@ -108,7 +108,8 @@ func _test_defaults_are_inert() -> void:
 		check(is_equal_approx(float(motion["move"]["duty"]), stride_duty), "%s: stride duty matches its authored gait" % skin)
 		if skin == "old_k":
 			check(bool(motion["move"]["grounding"]) and not bool(motion["grounding"]), "old_k grounds his steps while preserving the original idle pose")
-		check(not bool(motion["idle"]["pin_feet"]), "%s: idle feet are not pinned" % skin)
+		var fights := skin not in ["old_k", "mei"]
+		check(bool(motion["idle"]["pin_feet"]) == fights, "%s: only people who fight stand on pinned feet (NE-627)" % skin)
 		check(float(motion["torso"]["hip_swing"]) == 0.0 and float(motion["torso"]["chest_wobble"]) == 0.0, "%s: torso overlay stays off" % skin)
 	check(float(defaults["air"]["apex_speed"]) == 0.0 and float(defaults["air"]["takeoff"]["time"]) == 0.0, "default motion keeps the two-pose air and no takeoff stretch")
 	check(float(defaults["land"]["gain"]) == 0.0 and float(defaults["land"]["drop"]) == 0.0, "default motion has no landing absorb")

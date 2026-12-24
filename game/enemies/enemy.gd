@@ -191,6 +191,12 @@ var _give_way := 0
 var _flinch_left := 0.0
 var _death_tween: Tween
 var _corpse_ledge := CorpseLedge.new()
+## 上一次量到的站立空間（_standing_room）。
+const ROOM_REFRESH := 0.3
+var _room := Vector2(INF, INF)
+var _room_at := Vector2.INF
+var _room_facing := 0
+var _room_left := 0.0
 var _corpse_rest := CorpseRest.new()
 ## 被重彈轟飛的那段時間（NE-593）；轟不飛的人隔 _shove_left 秒才會再被打斷一次。
 var _flight := LaunchedBody.new(self)
@@ -583,6 +589,7 @@ func _drive_rig(delta: float) -> void:
 	_rig_input.on_floor = _rig_input.grounded or (rig.animator.reaction.hopping() and not _flight.active)
 	_rig_input.thrown = _flight.pose() != &""
 	_rig_input.facing = facing
+	_rig_input.foot_room = _standing_room(delta)
 	_rig_input.aim_dir = _rig_aim()
 	_rig_input.staggered = _stun_left > 0.0 and not _hushed
 	_rig_input.stagger_left = maxf(0.0, _stun_left) if _rig_input.staggered else 0.0
@@ -779,6 +786,14 @@ func _show_telegraph() -> void:
 ## 登場演到 pose 這個動作時每個物理格呼叫（t＝這個動作演了幾秒）：動作不在骨架或零件動畫裡的機器在這裡補（探頭、電弧、塵土）。
 func _act_out(_pose: StringName, _t: float, _delta: float) -> void:
 	pass
+
+
+const BLADE_TUCK := 1.1  ## 手臂垂下時，刀往身後斜多少（弧度，0＝垂直向下）
+
+
+## 手上的長刀朝哪裡：手臂垂著時刀往身後收，不從兩腿中間伸出來；手舉起來就順著前臂 along（NE-627）。
+func _blade_carry(along: Vector2) -> Vector2:
+	return along.slerp(Vector2(-facing * sin(BLADE_TUCK), cos(BLADE_TUCK)), smoothstep(0.6, 0.95, along.y))
 
 
 func _draw_overlay() -> void:
@@ -1674,6 +1689,40 @@ func _ground_under(dx: float) -> bool:
 	var from := global_position + Vector2(dx, -2.0)
 	var query := PhysicsRayQueryParameters2D.create(from, from + Vector2(0, 18), Layers.SOLID)
 	return not get_world_2d().direct_space_state.intersect_ray(query).is_empty()
+
+
+## 站著時前、後各還有多少地可以踩（世界像素，x 前、y 後；夠站就是 INF）。位置沒變時隔一陣子才再看一次。
+func _standing_room(delta: float) -> Vector2:
+	if absf(velocity.x) > 1.0 or not is_on_floor():
+		_room_left = 0.0
+		return Vector2(INF, INF)
+	_room_left -= delta
+	if _room_left > 0.0 and facing == _room_facing and _room_at.distance_squared_to(global_position) < 0.25:
+		return _room
+	_room_left = ROOM_REFRESH
+	_room_at = global_position
+	_room_facing = facing
+	var need := rig.animator.stance_reach()
+	_room = Vector2(_room_toward(facing, need.x), _room_toward(-facing, need.y))
+	return _room
+
+
+func _room_toward(direction: int, need: float) -> float:
+	if need <= 0.0:
+		return INF
+	var from := global_position + Vector2(0.0, -3.0)
+	var hit := get_world_2d().direct_space_state.intersect_ray(PhysicsRayQueryParameters2D.create(from, from + Vector2(direction * need, 0.0), Layers.WORLD))
+	var free := need if hit.is_empty() else absf((hit["position"] as Vector2).x - from.x)
+	if _ground_under(direction * free):
+		return INF if hit.is_empty() else free
+	var on := 0.0
+	for i in 5:  # 對分找出平台邊在哪裡，誤差不到一像素
+		var middle := (on + free) * 0.5
+		if _ground_under(direction * middle):
+			on = middle
+		else:
+			free = middle
+	return on
 
 
 ## 攻擊令牌有空位（同時攻擊的敵人數上限，見 AttackTokens）：行為決定「要不要開始攻擊」時，

@@ -2,6 +2,7 @@
   "skin": "ch2_escort",
   "description": "押運手站穩後壓低肩膀起跑，短棍的蓄力、突進、收招另由專屬招式姿勢控制。",
   "idle": {
+    "pin_feet": true, "pin_reach": 0.984, "feet_x": [4.2, -6.6], "step_in": true, "turn_out": 0.76,
     "breath_speed": 2.26,
     "breath_amp": 0.027,
     "hip_bob": 0.4,

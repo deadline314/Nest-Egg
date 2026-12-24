@@ -2,6 +2,7 @@
  "description": "trooper 的動作資料（HumanoidAnimator 讀取；NPC 動畫器也用 idle／npc 段）。每個角色自己一份，數值要和其他角色不同（測試會檢查）。idle：待機呼吸與站姿；move：stride＝一個步伐週期的像素距離、swing＝腿擺幅、knee_bend＝抬膝、hip_bounce＝骨盆起伏、chest_lean＝跑步前傾；crouch／air／dash／block／hurt／look：各狀態的姿勢；death：倒下方式（rotation 負＝向後、正＝向前；fold＝先把腿折起來的程度；ease＝節奏）；npc：NPC 站姿微調與說話的速度、幅度倍率。",
  "skin": "trooper",
  "idle": {
+  "pin_feet": true, "pin_reach": 0.996, "feet_x": [5.7, -6.8], "step_in": true, "turn_out": 0.84,
   "breath_speed": 3.0,
   "breath_amp": 0.018,
   "hip_bob": 0.25,

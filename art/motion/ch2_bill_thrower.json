@@ -2,6 +2,7 @@
   "skin": "ch2_bill_thrower",
   "description": "票據投手以短步移動，出手前將票據抬起，遇到近身攻擊時仍沿用調整站位的行為。",
   "idle": {
+    "pin_feet": true, "pin_reach": 0.997, "feet_x": [5.3, -4.3], "step_in": true, "turn_out": 0.78,
     "breath_speed": 2.67,
     "breath_amp": 0.018,
     "hip_bob": 0.28,

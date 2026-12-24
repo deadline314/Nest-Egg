@@ -2,6 +2,7 @@
   "description": "棘的動作資料。港區碼頭工出身，背著一截電台天線桿：重心低、步子短而沉，上身幾乎不晃，呼吸慢。倒下時先跪再往前撲（背上有桿子，往後倒會把桿子壓進地面）。角度為弧度，鞋底輪廓由正式靴子貼圖量取。",
   "skin": "thorn",
   "idle": {
+    "pin_feet": true, "pin_reach": 0.99, "feet_x": [6.1, -7.4], "step_in": true, "turn_out": 0.78,
     "breath_speed": 1.62,
     "breath_amp": 0.021,
     "hip_bob": 0.17,

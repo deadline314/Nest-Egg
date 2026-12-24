@@ -737,6 +737,8 @@ func _draw_blade() -> void:
 		return
 	var at := to_local(hand.global_position)
 	var along := (hand.global_position - forearm.global_position).normalized()
+	if not _crawling:
+		along = _blade_carry(along)
 	# 手壓低時刀刃貼著地面躺平，刀尖不穿進地板。
 	var steepest := clampf((-1.0 - at.y) / maxf(1.0, GearArt.length(&"arm_blade")), 0.0, 1.0)
 	if is_on_floor() and along.y > steepest:

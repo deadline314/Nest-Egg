@@ -81,6 +81,7 @@ const SCENARIOS := {
 	"enemy_fit_audit": "res://tools/scenarios/enemy_fit_audit_scenario.gd",
 	"hit_reaction": "res://tools/scenarios/hit_reaction_scenario.gd",
 	"hit_reaction_film": "res://tools/scenarios/hit_reaction_film_scenario.gd",
+	"stance_sheet": "res://tools/scenarios/stance_sheet_scenario.gd",
 	"hit_direction": "res://tools/scenarios/hit_direction_scenario.gd",
 	"hurt_parts": "res://tools/scenarios/hurt_parts_scenario.gd",
 	"boss_hit_parts": "res://tools/scenarios/boss_hit_parts_scenario.gd",
