@@ -58,6 +58,7 @@
         102.03,
         88.25
       ],
+      "joint_edges": [-2.92, -2.7, -2.57, -2.68, -2.63, -2.72, -2.77],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "leg_lower": {
@@ -70,6 +71,7 @@
         59.34,
         11.63
       ],
+      "joint_edges": [-2.92, -2.7, -2.57, -2.68, -2.63, -2.72, -2.77],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "foot": {
@@ -94,6 +96,7 @@
         57.84,
         14.75
       ],
+      "joint_edges": [2.48, 2.57, 2.64, 2.64, 2.39, 2.15, 2.26],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "arm_lower": {
@@ -106,6 +109,7 @@
         59.96,
         11.58
       ],
+      "joint_edges": [2.48, 2.57, 2.64, 2.64, 2.39, 2.15, 2.26],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "hand": {

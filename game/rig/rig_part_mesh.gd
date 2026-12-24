@@ -10,27 +10,45 @@ extends Polygon2D
 ##  - 上下兩塊零件用同一套權重曲線，重疊的地方互相遮住，接縫看不到。
 ## 只有靠近關節的頂點每格重算，其餘頂點固定；骨頭沒動就整個跳過。發光層（glow）共用同一份頂點。
 
-## 欄數（寬度方向的格線，含兩側邊緣）；肢體很窄，三條就夠。
+## 欄數（寬度方向的格線：左緣、骨頭軸線、右緣）；肢體很窄，三條就夠。
 const COLUMNS := 3
-## 關節附近每半段再切幾列（越多越圓，也越耗）。
+## 關節附近每半段再切幾列（越多越圓，也越耗）。圓不圓主要看列的位置：取在每兩列轉過的角度一樣大的地方，外側才是平均的圓弧。
 const ZONE_ROWS := 3
-## 粗細修正的程度：0＝純線性混合（關節縮腰），1＝完全維持原本粗細。實測 1.0 的膝與肘最像真的腿（內側的輕微折疊被貼圖本身的皺褶蓋住）。
-static var volume_keep := 1.0
 ## 三角形索引 → [索引, 引擎要的多邊形清單]。同樣格數的零件內容都一樣，全部角色共用一份。
 static var _split: Dictionary[PackedInt32Array, Array] = {}
 ## 骨頭相對變換小於這個值就當作沒動。
 const EPSILON := 0.0005
+## 上段零件的根部（髖、肩）在這個範圍內平均地轉過去（混合半徑的倍數，關節上方到下方）。太短的話腿往前抬時前側會擠到翻面，留下一條橫的切口。
+const ROOT_FROM := -0.4
+const ROOT_TO := 1.4
 const WIDTH_EPSILON := 0.0001
-## 關節折過這個角度後（弧度，約 126° 到 149°，跪坐才會到），外側改成一列一列平均轉過去，膝頭是圓的；直接混合會在正中間一次翻過去，留下尖角。
-const FAN_FROM := 2.2
-const FAN_FULL := 2.6
-## 膝蓋彎超過這個角度（弧度，約 80° 到 140°）後，前側往外撐開這個比例：大腿骨的前端把膝頭撐寬、撐鈍，不然腿往膝蓋收窄，摺到底會剩一個尖角。
-const KNEE_FROM := 1.4
+## 關節折過這個角度後（弧度，約 20° 到 50°），外側改成一列一列平均轉過去，是圓弧；直接混合會在正中間一次翻過去，留下尖角。
+const FAN_FROM := 0.35
+const FAN_FULL := 0.9
+## 膝蓋彎超過這個角度（弧度，約 60° 到 140°）後，前側往外撐開這個比例：大腿骨的前端把膝頭撐寬、撐鈍，不然腿往膝蓋收窄，摺到底會剩一個尖角。
+const KNEE_FROM := 1.0
 const KNEE_FULL := 2.45
-const KNEE_WIDEN := 0.65
+const KNEE_WIDEN := 0.35
+## 算內側折點時夾角的上限（弧度），避免接近對折時正切爆掉。
+const MAX_CREASE := 2.9
+## 折點的表從 0 到 MAX_CREASE 切幾格（每格約 7 度，中間內插）。
+const FOLD_STEPS := 24
+## joint_edges 量在哪些高度（離關節多遠，混合半徑的倍數）；和 fit_joints.py 的 EDGE_ROWS 一致，就是關節附近那幾列的位置。
+const EDGE_ROWS: Array[float] = [-1.0, -0.4735, -0.2261, 0.0, 0.2261, 0.4735, 1.0]
+## 網格的邊比輪廓多留這麼多（世界像素），描邊的柔邊才不會被切掉。
+const EDGE_MARGIN := 0.07
+## 內側的折點離關節最遠多少（混合半徑的倍數）；彎得更深時兩段的肉互相擠住，輪廓略往內收。
+const CREASE_REACH := 1.4
+## 兩張圖在關節重疊不到這麼多（世界像素）就不淡入，淡入只會留下半透明的邊。
+const MIN_OVERLAP := 0.6
+## 淡入到完全不透明的那一列，至少要進到底下那塊裡面這麼多（世界像素）。
+const SEAL := 0.2
 
 ## 重算過幾次頂點（測試用：骨頭沒動時不該增加）。
 var deform_count := 0
+## 彎起來時在內側的那條輪廓（膝後、肘前；上段加下段的整條輪廓）離骨頭軸線多遠（世界像素，在左邊是負的），高度照 EDGE_ROWS；由 tools/assets/fit_joints.py 量好寫在外觀資料裡，setup 前設好。
+## 沒有這份資料就不收折點，內側照舊直接混合。
+var joint_edges := PackedFloat32Array()
 var pivot_offset := Vector2.ZERO  ## 對應 Sprite2D 的 offset（－支點，貼圖像素）
 
 var _self_bone: Bone2D
@@ -40,22 +58,37 @@ var _partner_direction := 1
 var _self_rest := Vector2.ZERO
 var _partner_rest := Vector2.ZERO
 var _axis_x := 0.0
+var _joint_y := 0.0
+var _joint_local_y := 0.0
+var _zone := 0.0
 var _is_knee := false
 var _rest_local := PackedVector2Array()
 var _triangles := PackedInt32Array()
 var _zone_rows := PackedInt32Array()
-var _zone_offsets := PackedVector2Array()  ## X offsets shared by every joint row.
-var _zone_row_data := PackedVector2Array()  ## (height in bone space, blend weight)
+# 每一列的資料都換算成貼圖座標先存好，每格只做混合。
+var _zone_axis := PackedVector2Array()  ## 每一列的軸線
+var _zone_weights := PackedFloat32Array()
+var _zone_edges := PackedVector2Array()  ## 每一列左、右兩個頂點離軸線多遠
+var _zone_heights := PackedFloat32Array()  ## 每一列離關節多遠
+var _zone_outline := PackedVector2Array()  ## 每一列內側輪廓上的點
+var _zone_margin := PackedFloat32Array()  ## 內側頂點離軸線是輪廓的幾倍（網格比輪廓多留一點邊）
+var _own_folds := PackedVector2Array()  ## 內側折點依夾角的表（FOLD_STEPS 格）：自己這段輪廓上的點
+var _partner_folds := PackedVector2Array()  ## 同一張表，夥伴那段輪廓上的點
+var _middle_offset := 0.0
 var _to_local := Transform2D.IDENTITY
+var _to_bone := Transform2D.IDENTITY
 var _last := Transform2D.IDENTITY
 var _root_partner: Bone2D
-var _root_radius := 0.0
 var _root_origin := Vector2.ZERO
-var _root_indices := PackedInt32Array()
-var _root_points := PackedVector2Array()
+var _root_rows := PackedInt32Array()
+var _root_axis := PackedVector2Array()
 var _root_weights := PackedFloat32Array()
 var _last_root := Transform2D.IDENTITY
 var _glow: Polygon2D
+var _beneath: Array[RigPartMesh] = []  ## 關節另一側、畫在這一塊底下的零件（一般的與各姿勢專用的，同時只有一塊看得到）
+var _blend_end := 0.0
+var _blend := PackedColorArray()
+var _blended := false
 var _deformed := PackedVector2Array()
 var _min_width_ratio := 1.0
 var _width_stale := false
@@ -92,39 +125,52 @@ func setup(p_texture: Texture2D, size: Vector2, pivot: Vector2, self_bone: Bone2
 	_partner_is_child = partner_is_child
 	_partner_direction = direction if direction != 0 else (1 if partner_is_child else -1)
 	_root_partner = root_partner
-	_root_radius = root_radius
 	_root_origin = root_origin
 	_is_knee = String(self_bone.name).begins_with("leg_") and String(partner.name).begins_with("leg_")
 	_self_rest = self_rest
 	_partner_rest = partner_rest
 	_axis_x = partner_rest.x if partner_is_child else 0.0
 	var node_transform := Transform2D(0.0, scale, 0.0, position)
+	_to_bone = node_transform
 	_to_local = node_transform.affine_inverse()
 	var joint_y := partner_rest.y if partner_is_child else 0.0
+	_joint_y = joint_y
+	_joint_local_y = (_to_local * Vector2(0.0, joint_y)).y
+	_zone = zone
 	# 列：上下緣加上關節附近的幾列（本地貼圖座標的 v，由上到下）。
 	var span := vertical_span(size, pivot, node_transform)
 	var rows: Array[float] = [0.0, size.y]
-	# Upward waist bends need fewer rows than the sharply bent knee/elbow.
-	var zone_rows := 2 if _partner_direction != (1 if partner_is_child else -1) else ZONE_ROWS
-	var step := zone / float(zone_rows)
+	# Only the knee needs all rows: a waist bends little, an arm is only a few pixels wide.
+	var zone_rows := ZONE_ROWS if _is_knee else 2
 	for i in range(-zone_rows, zone_rows + 1):
-		var y := joint_y + float(i) * step
+		var y := joint_y + zone * _spread(float(i) / float(zone_rows))
 		if y <= span.x + 0.001 or y >= span.y - 0.001:
 			continue
 		rows.append(((y - position.y) / scale.y) + pivot.y)
+	var root_from := clampf(span.x, root_radius * ROOT_FROM, 0.0)  # 圖就從關節開始的（袖子、衣襬），上緣整個固定在父骨上
 	if _root_partner != null:
 		for i in range(0, ZONE_ROWS + 1):
-			var y := root_radius * float(i) / float(ZONE_ROWS)
+			var y := lerpf(root_from, root_radius * ROOT_TO, float(i) / float(ZONE_ROWS))
 			if y > span.x + 0.001 and y < span.y - 0.001:
 				rows.append(((y - position.y) / scale.y) + pivot.y)
 	rows.sort()
+	# 中間那一欄放在骨頭軸線上：膝蓋往外撐寬時，上下兩塊（寬度不同的圖）撐開的量才一樣，疊在一起的邊才對得上。
+	var middle := clampf((_axis_x - position.x) / scale.x + pivot.x, size.x * 0.1, size.x * 0.9)
 	var uv := PackedVector2Array()
 	_rest_local = PackedVector2Array()
 	_zone_rows = PackedInt32Array()
-	_zone_offsets = PackedVector2Array()
-	_zone_row_data = PackedVector2Array()
-	_root_indices = PackedInt32Array()
-	_root_points = PackedVector2Array()
+	_zone_edges = PackedVector2Array()
+	_zone_outline = PackedVector2Array()
+	_zone_margin = PackedFloat32Array()
+	_zone_axis = PackedVector2Array()
+	_zone_weights = PackedFloat32Array()
+	_zone_heights = PackedFloat32Array()
+	var axis_u := (_axis_x - position.x) / scale.x + pivot.x
+	_middle_offset = middle - axis_u
+	if joint_edges.size() != EDGE_ROWS.size() or is_zero_approx(joint_edges[3]):
+		joint_edges = PackedFloat32Array()
+	_root_rows = PackedInt32Array()
+	_root_axis = PackedVector2Array()
 	_root_weights = PackedFloat32Array()
 	var previous_row := -INF
 	for row in rows:
@@ -134,28 +180,37 @@ func setup(p_texture: Texture2D, size: Vector2, pivot: Vector2, self_bone: Bone2
 		# A row has one Y value because the mesh setup transform has no rotation or shear.
 		var row_y := (node_transform * (Vector2(0.0, row) - pivot)).y
 		var weight := _weight_at(row_y, joint_y, zone, _partner_direction > 0)
-		if weight > 0.0:
+		var bends := weight > 0.0 or absf(row_y - joint_y) <= zone * 1.001
+		if bends:
 			_zone_rows.append(_rest_local.size())
-			_zone_row_data.append(Vector2(row_y, weight))
-		var store_offsets := weight > 0.0 and _zone_offsets.is_empty()
-		for c in COLUMNS:
-			var u := size.x * float(c) / float(COLUMNS - 1)
+			_zone_axis.append(_to_local * Vector2(_axis_x, row_y))
+			_zone_weights.append(weight)
+			_zone_heights.append((row_y - joint_y) / scale.y)
+		var columns := PackedFloat32Array([0.0, middle, size.x])
+		if bends:
+			var outline := _outline_at((row_y - joint_y) / zone)
+			if outline != 0.0 and absf(row_y - joint_y) < zone * 0.999:  # 彎曲區裡網格的內側邊貼著輪廓走，收折點時才不會把留白一起擠進來
+				columns[0 if outline < 0.0 else COLUMNS - 1] = clampf((_axis_x + outline + signf(outline) * EDGE_MARGIN - position.x) / scale.x + pivot.x, 0.0, size.x)
+			var edges := Vector2(columns[0] - axis_u, columns[COLUMNS - 1] - axis_u)
+			_zone_edges.append(edges)
+			_zone_outline.append(_to_local * Vector2(_axis_x + outline, row_y))
+			_zone_margin.append((edges.x if outline < 0.0 else edges.y) * scale.x / outline if outline != 0.0 else 1.0)
+		if _root_partner != null and row_y < root_radius * ROOT_TO:
+			_root_rows.append(_rest_local.size())
+			_root_axis.append(_to_local * Vector2(0.0, row_y))
+			_root_weights.append(clampf(inverse_lerp(root_radius * ROOT_TO, root_from, row_y), 0.0, 1.0))
+		for u in columns:
 			uv.append(Vector2(u, row))
-			var local := Vector2(u, row) - pivot
-			_rest_local.append(local)
-			var in_a: Vector2 = node_transform * local
-			if store_offsets:
-				_zone_offsets.append(Vector2(in_a.x - _axis_x, 0.0))
-			if _root_partner != null and in_a.y < _root_radius:
-				var t := clampf(in_a.y / _root_radius, 0.0, 1.0)
-				_root_indices.append(_rest_local.size() - 1)
-				_root_points.append(in_a)
-				_root_weights.append(1.0 - t * t * (3.0 - 2.0 * t))
+			_rest_local.append(Vector2(u, row) - pivot)
+	_build_folds()
 	_triangles = PackedInt32Array()
-	# 越過關節的尾端先畫：折到底時它疊在自己的上段後面，不會露出直線切口。
+	# 越過關節的尾端先畫：折到底時它疊在自己的上段後面，不會露出直線切口。固定在父骨的根部也先畫：抬腿時大腿蓋在腰帶與衣襬前面。
 	var spans := range(_rest_local.size() / COLUMNS - 1)
 	if partner_is_child:
-		spans.reverse()
+		var middle_span := clampi(_root_rows[-1] / COLUMNS, 0, spans.size() - 1) if not _root_rows.is_empty() else 0
+		var tail := spans.slice(middle_span)
+		tail.reverse()
+		spans = spans.slice(0, middle_span) + tail
 	for r: int in spans:
 		for c in COLUMNS - 1:
 			var i0 := r * COLUMNS + c
@@ -190,11 +245,54 @@ func set_glow(glow_texture: Texture2D, glow_material: Material, intensity: Color
 	add_child(_glow)
 
 
+## 這一塊疊在關節另一側的零件上：重疊的那一段從自己的邊緣漸漸淡入，兩張圖的顏色接在一起，看不到一條切口。
+## 兩張圖在重疊的那一段輪廓要一樣寬（tools/assets/fit_joints.py），不然多出來的邊會半透明。
+## 底下沒有零件看得到時（護甲掉了、腿被打斷）恢復成不透明。可以登記好幾塊，淡入的範圍取重疊最短的。
+func blend_over(beneath: RigPartMesh) -> void:
+	var own := _joint_span()
+	var other := beneath._joint_span()
+	var start := own.y if _partner_is_child else own.x
+	var end := other.x if _partner_is_child else other.y
+	if not _beneath.is_empty():
+		end = maxf(end, _blend_end) if _partner_is_child else minf(end, _blend_end)
+	if (start - end if _partner_is_child else end - start) < MIN_OVERLAP:
+		return
+	_beneath.append(beneath)
+	_blend_end = end
+	_blend.resize(_rest_local.size())
+	# 透明度只存在各列上、中間是內插的：淡到不透明的那一列要在底下那塊的裡面，不然兩列之間沒有東西墊著，背景會透出一條縫。
+	var joint_y := _partner_rest.y if _partner_is_child else 0.0
+	var opaque := start
+	for i in range(0, _rest_local.size(), COLUMNS):
+		var height := position.y + _rest_local[i].y * scale.y - joint_y
+		if minf(absf(height - end), absf(height - start)) >= SEAL and (height - end) * (height - start) < 0.0 and absf(height - end) < absf(opaque - end):
+			opaque = height
+	for i in _rest_local.size():
+		var height := position.y + _rest_local[i].y * scale.y - joint_y
+		_blend[i] = Color(1.0, 1.0, 1.0, 1.0 if opaque == start else smoothstep(start, opaque, height))
+
+
+func _covers_something() -> bool:
+	for part in _beneath:
+		if part.visible:
+			return true
+	return false
+
+
+## 圖的上下緣離關節多遠（往下為正，世界像素）。
+func _joint_span() -> Vector2:
+	var joint_y := _partner_rest.y if _partner_is_child else 0.0
+	return Vector2(position.y + _rest_local[0].y * scale.y, position.y + _rest_local[_rest_local.size() - 1].y * scale.y) - Vector2.ONE * joint_y
+
+
 ## 依兩根骨頭現在的相對姿勢重算關節附近的頂點。骨頭沒動就不做事；零件看不到時也不做（顯示時自然補算）。
 ## root_moves：轉身途中肩、髖有前後厚度，根部跟著接點走，不留在側面時的位置。
 func refresh(root_moves := false) -> void:
 	if not visible or _self_bone == null:
 		return
+	if not _beneath.is_empty() and _covers_something() != _blended:
+		_blended = not _blended
+		vertex_colors = _blend if _blended else PackedColorArray()
 	var follow := _follow_transform()
 	var has_root := _root_partner != null
 	var root_follow := _self_bone.transform.affine_inverse() * Transform2D(0.0, _self_bone.position if root_moves else _root_origin) if has_root else Transform2D.IDENTITY
@@ -217,48 +315,129 @@ func _follow_transform() -> Transform2D:
 
 func _deform(follow: Transform2D, root_follow: Transform2D) -> void:
 	deform_count += 1
-	_deformed = _rest_local.duplicate()
-	var along_x := follow.x
-	var turn := along_x.angle()
-	var fan := smoothstep(FAN_FROM, FAN_FULL, absf(turn))
-	var widen := KNEE_WIDEN * smoothstep(KNEE_FROM, KNEE_FULL, absf(turn)) if _is_knee else 0.0
-	var outside := signf(turn if _partner_is_child else -turn)
-	for row in _zone_rows.size():
-		var first := _zone_rows[row]
-		var row_data := _zone_row_data[row]
-		var w := row_data.y
-		var axis := Vector2(_axis_x, row_data.x)
-		var moved_axis: Vector2 = axis.lerp(follow * axis, w)
-		var blended := Vector2.RIGHT.lerp(along_x, w)
-		var length := blended.length()
-		if fan > 0.0:
-			blended = Vector2.from_angle(lerp_angle(blended.angle(), turn * w, fan))
-			length = 1.0
-		var direction := blended * lerpf(1.0, 1.0 / length, volume_keep)
-		var index := first
-		var knee := 1.0 + widen * 4.0 * w * (1.0 - w)
-		for offset in _zone_offsets:
-			_deformed[index] = _to_local * (moved_axis + direction * (offset.x * knee if offset.x * outside > 0.0 else offset.x))
-			index += 1
+	var out := _rest_local.duplicate()
 	_width_stale = true
 	_folds_stale = true
-	if _root_indices.is_empty():
-		return
+	var along_x := follow.x
+	var turn := along_x.angle()
+	var bend := absf(turn)
+	var fan := smoothstep(FAN_FROM, FAN_FULL, bend)
+	var widen := KNEE_WIDEN * 4.0 * smoothstep(KNEE_FROM, KNEE_FULL, bend) if _is_knee else 0.0
+	var outside := signf(turn if _partner_is_child else -turn)
+	var moved := _to_local * follow * _to_bone
+	var creased := fan > 0.0 and not joint_edges.is_empty() and joint_edges[3] * outside < 0.0
+	var own_side := -1.0 if _partner_is_child else 1.0
+	var own_reach := 0.0
+	var partner_reach := 0.0
+	var crease := Vector2.ZERO
+	if creased:
+		var step := minf(bend / MAX_CREASE, 0.9999) * FOLD_STEPS
+		var entry := int(step)
+		var own_fold := _own_folds[entry].lerp(_own_folds[entry + 1], step - entry)
+		var partner_fold := _partner_folds[entry].lerp(_partner_folds[entry + 1], step - entry)
+		own_reach = absf(own_fold.y - _joint_local_y)
+		partner_reach = absf(partner_fold.y - _joint_local_y)
+		crease = own_fold.lerp(moved * partner_fold, 0.5)
+	var moved_axis := moved * _zone_axis
+	var rest_axis := _zone_axis
+	var weights := _zone_weights
+	var all_edges := _zone_edges
+	var middle := _middle_offset
+	var row := -1
+	for index in _zone_rows:
+		row += 1
+		var w := weights[row]
+		if w == 0.0 and absf(_zone_heights[row]) >= own_reach:
+			continue  # 彎曲區的邊界：留在原位
+		var axis := rest_axis[row].lerp(moved_axis[row], w)
+		var direction: Vector2
+		if fan >= 1.0:
+			direction = Vector2.from_angle(turn * w)
+		else:
+			direction = Vector2.RIGHT.lerp(along_x, w).normalized()  # 正規化：關節維持原本粗細
+			if fan > 0.0:
+				direction = Vector2.from_angle(lerp_angle(direction.angle(), turn * w, fan))
+		var edges := all_edges[row]
+		if widen > 0.0:
+			var knee := 1.0 + widen * w * (1.0 - w)
+			if outside < 0.0:
+				edges.x *= knee
+			else:
+				edges.y *= knee
+		out[index] = axis + direction * edges.x
+		out[index + 1] = axis + direction * middle
+		out[index + 2] = axis + direction * edges.y
+		if creased:
+			var height := _zone_heights[row]
+			var outline := crease
+			if height * own_side >= 0.0:
+				if absf(height) >= own_reach:
+					outline = _zone_outline[row]
+			elif absf(height) >= partner_reach:
+				outline = moved * _zone_outline[row]
+			var inner := index + 2 if outside < 0.0 else index
+			out[inner] = out[inner].lerp(axis + (outline - axis) * _zone_margin[row], fan)
+	if not _root_rows.is_empty():
+		_deform_root(out, root_follow)
+	_deformed = out
+
+
+## 大腿根：最上面的列完全跟著父骨，往下漸漸交給大腿。packed 陣列傳進來改的是同一份。
+func _deform_root(out: PackedVector2Array, root_follow: Transform2D) -> void:
 	# The root edge follows its rigid parent completely; fade to the limb below it.
 	# Rotate the row width instead of averaging opposing vectors at large hip angles.
-	var last_y := INF
-	var moved_axis := Vector2.ZERO
-	var row_direction := Vector2.RIGHT
 	var angle := root_follow.get_rotation()
-	for k in _root_indices.size():
-		var v := _root_points[k]
-		var w := _root_weights[k]
-		if not is_equal_approx(v.y, last_y):
-			last_y = v.y
-			var axis := Vector2(0.0, v.y)
-			moved_axis = axis.lerp(root_follow * axis, w)
-			row_direction = Vector2.from_angle(angle * w)
-		_deformed[_root_indices[k]] = _to_local * (moved_axis + row_direction * v.x)
+	var root_moved := _to_local * root_follow * _to_bone
+	for row in _root_rows.size():
+		var w := _root_weights[row]
+		var from := _root_axis[row]
+		var axis := from.lerp(root_moved * from, w)
+		var direction := Vector2.from_angle(angle * w)
+		var index := _root_rows[row]
+		out[index] = axis + direction * (_rest_local[index].x - from.x)
+		out[index + 1] = axis + direction * (_rest_local[index + 1].x - from.x)
+		out[index + 2] = axis + direction * (_rest_local[index + 2].x - from.x)
+
+
+func _build_folds() -> void:
+	_own_folds = PackedVector2Array()
+	_partner_folds = PackedVector2Array()
+	if joint_edges.is_empty():
+		return
+	var own_side := -1.0 if _partner_is_child else 1.0
+	var joint := Vector2(_axis_x, _joint_y)
+	for i in FOLD_STEPS + 1:
+		var slope := tan(MAX_CREASE * float(i) / float(FOLD_STEPS) * 0.5)
+		_own_folds.append(_to_local * (joint + _fold_point(own_side, slope)))
+		_partner_folds.append(_to_local * (joint + _fold_point(-own_side, slope)))
+
+
+## 彎起來的內側：兩段的輪廓各自維持原樣，交在一個折點上，折點以內的列都收到折點。各列互相越過去會把邊緣翻出來，膝後與肘內側就多出一撮刺。
+## 回傳這一側（side：-1 關節上方、1 下方）的輪廓碰到夾角平分線的地方（離關節多遠）；slope：半個夾角的正切。
+func _fold_point(side: float, slope: float) -> Vector2:
+	var middle := EDGE_ROWS.size() / 2
+	var step := int(side)
+	for i in middle:
+		var near := middle + i * step
+		var far := near + step
+		var before := absf(joint_edges[near]) * slope - absf(EDGE_ROWS[near]) * _zone
+		var after := absf(joint_edges[far]) * slope - absf(EDGE_ROWS[far]) * _zone
+		if after <= 0.0:
+			var share := before / maxf(before - after, 0.0001)
+			return Vector2(lerpf(joint_edges[near], joint_edges[far], share), lerpf(EDGE_ROWS[near], EDGE_ROWS[far], share) * _zone)
+	var edge := joint_edges[middle + middle * step]
+	var reach := absf(edge) * slope
+	var limit := _zone * CREASE_REACH  # 彎得更深時兩段的肉互相擠住，折點不再往外走
+	return Vector2(edge * minf(1.0, limit / maxf(reach, 0.0001)), side * minf(reach, limit))
+
+
+func _outline_at(height: float) -> float:
+	if joint_edges.is_empty():
+		return 0.0
+	for i in range(1, EDGE_ROWS.size()):
+		if height <= EDGE_ROWS[i]:
+			return lerpf(joint_edges[i - 1], joint_edges[i], clampf(inverse_lerp(EDGE_ROWS[i - 1], EDGE_ROWS[i], height), 0.0, 1.0))
+	return joint_edges[EDGE_ROWS.size() - 1]
 
 
 ## 目前的網格有幾個三角形被翻面（折疊）。彎到 90° 以上時內側一定會有幾個（關節的內側被壓攏，貼圖重疊在一起像皺褶）。
@@ -280,12 +459,10 @@ func width_ratio() -> float:
 		_width_stale = false
 		_min_width_ratio = 1.0
 		var along_x := _last.x
-		for row_data in _zone_row_data:
-			for offset in _zone_offsets:
-				var wanted := absf(offset.x)
-				var length := offset.lerp(along_x * offset.x, row_data.y).length()
-				if length > WIDTH_EPSILON and wanted > WIDTH_EPSILON:
-					_min_width_ratio = minf(_min_width_ratio, length / wanted)
+		for row in _zone_weights.size():
+			for x: float in [_zone_edges[row].x, _zone_edges[row].y]:
+				if absf(x) > WIDTH_EPSILON:
+					_min_width_ratio = minf(_min_width_ratio, Vector2(x, 0.0).lerp(along_x * x, _zone_weights[row]).length() / absf(x))
 	return _min_width_ratio
 
 
@@ -337,6 +514,11 @@ func _count_folds() -> int:
 		if now * before < 0.0:
 			folds += 1
 	return folds
+
+
+## 第幾列（-1 到 1）放在離關節多遠（混合半徑的 -1 到 1），讓每一列分到一樣多的轉角：_weight_at 那條曲線的反函數。
+static func _spread(share: float) -> float:
+	return 2.0 * sin(asin(clampf(share, -1.0, 1.0)) / 3.0)
 
 
 static func _weight_at(y: float, joint_y: float, zone: float, partner_is_child: bool) -> float:

@@ -70,6 +70,7 @@ var facing := 1:
 var _base_scale := 1.0
 var _texture_scale := 0.25
 var _limb_zone := 0.3
+var _limb_art: Dictionary[RigPartMesh, String] = {}  ## 肢體網格用的是哪張貼圖（姿勢專用的記它代替的那張），用來找關節另一側的那一半
 var _skeleton: Skeleton2D
 var _bones: Dictionary[StringName, Bone2D] = {}
 var _rest: Dictionary[StringName, Vector2] = {}
@@ -187,6 +188,7 @@ func setup(p_skin_id: String, animator_kind := "") -> bool:
 		_soft_body.setup(_rest_at, skin_id)
 	_build_parts(skin)
 	_build_pose_parts(skin)
+	_blend_joints()
 	for mesh in _body_meshes:
 		mesh.bind(_skeleton)
 	_rest_at.clear()  # 只有建網格時用得到
@@ -1354,7 +1356,7 @@ func _build_parts(skin: Dictionary) -> void:
 		if _soft_body != null:
 			part = _make_body_mesh(bone_name, part_name, texture, glow_texture, size, pivot, Transform2D(part_rot, Vector2.ONE * _texture_scale, 0.0, part_pos), glow_tint)
 		if part == null and bend_limbs and is_zero_approx(part_rot) and not (bone_name in [&"hip", &"chest"] and tex_name.begins_with("armor_")):
-			part = _make_limb_mesh(bone_name, texture, glow_texture, size, pivot, part_pos, glow_tint, bool(entry.get("root_attach", false)), StringName(str(entry.get("bend_partner", ""))))
+			part = _make_limb_mesh(bone_name, texture, glow_texture, size, pivot, part_pos, glow_tint, bool(entry.get("root_attach", false)), StringName(str(entry.get("bend_partner", ""))), _texture_scale, false, _joint_edges(tex_def))
 		if part == null:
 			part = _make_sprite(texture, glow_texture, pivot, part_pos, part_rot, glow_tint)
 		part.name = part_name
@@ -1379,6 +1381,8 @@ func _build_parts(skin: Dictionary) -> void:
 					"grip_pivot": RigLibrary.vec2(grip_def.get("pivot")), "open_scale": (part as Sprite2D).scale,
 					"grip_scale": Vector2.ONE * float(grip_scale), "offset": offset, "shaft": shaft if shaft.is_finite() else Vector2.ZERO, "closed": false})
 		(_skeleton if part is RigBodyMesh else target_bone).add_child(part)
+		if part is RigPartMesh:
+			_limb_art[part as RigPartMesh] = str(entry.get("texture", ""))
 		if int(entry.get("armor_order", 0)) > 0:
 			armor_entries.append([int(entry["armor_order"]), part])
 		if bool(entry.get("under", false)):
@@ -1395,6 +1399,24 @@ func _build_parts(skin: Dictionary) -> void:
 	_armor_visible = _armor.size()
 	_bind_sway(skin)
 	_setup_eye_states(skin)
+
+
+## 膝與肘：同一條肢體的上下兩塊（貼圖名稱只差 upper／lower）都是網格時，畫在上面的那一塊在關節處淡入。
+## 護膝、護肘這類蓋在外面的東西沒有對應的另一半，維持不透明。
+func _blend_joints() -> void:
+	for upper: RigPartMesh in _limb_art:
+		if not _limb_art[upper].contains("_upper"):
+			continue
+		var other := _limb_art[upper].replace("_upper", "_lower")
+		for lower: RigPartMesh in _limb_art:
+			if _limb_art[lower] != other or lower.get_parent().get_parent() != upper.get_parent():
+				continue
+			# 同一層時照樹的順序畫：下段的骨頭排在上段的圖前面，就是上段在上面。
+			var upper_on_top := lower.get_parent().get_index() < upper.get_index() if lower.z_index == upper.z_index else upper.z_index > lower.z_index
+			if upper_on_top:
+				upper.blend_over(lower)
+			else:
+				lower.blend_over(upper)
 
 
 ## Pose assets are optional. Validate each whole set before adding any of its nodes so a bad file
@@ -1595,7 +1617,8 @@ func _build_pose_parts(skin: Dictionary) -> void:
 					break
 				tint = float(alternative["tint"])
 			var pending_item := {"slot": slot_name, "base": base_part, "texture": lit_texture, "glow": glow_texture,
-				"size": size, "pivot": pivot, "offset": offset, "rotation": rotation, "texture_scale": pose_texture_scale, "z": int(pose_z_value), "tint": tint}
+				"size": size, "pivot": pivot, "offset": offset, "rotation": rotation, "texture_scale": pose_texture_scale, "z": int(pose_z_value), "tint": tint,
+				"joint_edges": _joint_edges(texture_def)}
 			if is_mesh:
 				var mesh_data: Dictionary = {}
 				var mesh_error := _parse_pose_mesh(alternative["mesh"], size, mesh_data)
@@ -1620,8 +1643,13 @@ func _build_pose_parts(skin: Dictionary) -> void:
 			var slot_name: StringName = item["slot"]
 			var base_part: CanvasItem = item["base"]
 			if not _pose_slots.has(slot_name):
-				_pose_slots[slot_name] = {"base": base_part, "base_visible": base_part.visible, "alternatives": {}}
+				_pose_slots[slot_name] = {"base": base_part, "base_visible": base_part.visible, "alternatives": {}, "drawn": {}}
 			_pose_slot_by_base_id[base_part.get_instance_id()] = slot_name
+			# 坐、蹲、跪常用同一張大腿：內容完全一樣就共用同一塊，不重複建。
+			var drawn: Dictionary = _pose_slots[slot_name]["drawn"]
+			if drawn.has(item):
+				(_pose_slots[slot_name]["alternatives"] as Dictionary)[pose_key] = drawn[item]
+				continue
 			var alternate: CanvasItem
 			if item.has("mesh"):
 				alternate = _make_pose_mesh(item["mesh"], item["texture"], item["glow"], float(item["tint"]))
@@ -1629,6 +1657,12 @@ func _build_pose_parts(skin: Dictionary) -> void:
 				if _soft_body != null:
 					alternate = _make_body_mesh(StringName(_host_bone(base_part).name), String(slot_name), item["texture"], item["glow"], Vector2(item["size"]), item["pivot"],
 							Transform2D(float(item["rotation"]), Vector2.ONE * float(item["texture_scale"]), 0.0, item["offset"]), float(item["tint"]))
+				# 這個姿勢專用的大腿一樣要在膝蓋彎；髖部本來就照彎好的樣子畫，不再彎一次。
+				if alternate == null and str(_host_bone(base_part).name).begins_with("leg_") and is_zero_approx(float(item["rotation"])) and not force_rigid_limbs:
+					alternate = _make_limb_mesh(StringName(_host_bone(base_part).name), item["texture"], item["glow"], Vector2(item["size"]), item["pivot"], item["offset"], float(item["tint"]), false, &"",
+							float(item["texture_scale"]), true, item["joint_edges"])
+					if alternate != null:
+						_limb_art[alternate as RigPartMesh] = str(base_entries[slot_name].get("texture", ""))
 				if alternate == null:
 					var sprite := _make_sprite(item["texture"], item["glow"], item["pivot"], item["offset"], item["rotation"], float(item["tint"]))
 					sprite.scale = Vector2.ONE * float(item["texture_scale"])
@@ -1647,6 +1681,8 @@ func _build_pose_parts(skin: Dictionary) -> void:
 			else:
 				_host_bone(base_part).add_child(alternate)
 			(_pose_slots[slot_name]["alternatives"] as Dictionary)[pose_key] = alternate
+			if not item.has("mesh"):
+				drawn[item] = alternate
 			_parts.append(alternate)
 			_part_tints.append(float(item["tint"]))
 		_pose_sets[pose_key] = {"bind_pose": bind_pose if contains_mesh else {}, "switch": switch_at}
@@ -2305,7 +2341,7 @@ func _make_body_mesh(bone_name: StringName, part_name: String, texture: Texture2
 
 
 ## 肢體零件（上臂、前臂、大腿、小腿）靠近關節時做成可彎曲的網格，回傳 null＝這個零件維持剛體（不是肢體、碰不到關節、骨架沒有成對的上下段）。
-func _make_limb_mesh(bone_name: StringName, texture: Texture2D, glow_texture: Texture2D, size: Vector2, pivot: Vector2, part_pos: Vector2, glow_tint: float, attach_root := false, bend_partner: StringName = &"") -> RigPartMesh:
+func _make_limb_mesh(bone_name: StringName, texture: Texture2D, glow_texture: Texture2D, size: Vector2, pivot: Vector2, part_pos: Vector2, glow_tint: float, attach_root := false, bend_partner: StringName = &"", texture_scale := _texture_scale, drawn_for_pose := false, joint_edges := PackedFloat32Array()) -> RigPartMesh:
 	var limb := _limb_of(bone_name)
 	if bend_partner != &"":
 		if not _bones.has(bend_partner) or _parent.get(bend_partner, &"") != bone_name:
@@ -2319,13 +2355,14 @@ func _make_limb_mesh(bone_name: StringName, texture: Texture2D, glow_texture: Te
 	var joint_y: float = _rest[partner_name].y if is_upper else 0.0
 	var zone: float = float(limb["zone"])
 	var direction: int = int(limb.get("direction", 1 if is_upper else -1))
-	var node_transform := Transform2D(0.0, Vector2.ONE * _texture_scale, 0.0, part_pos)
+	var node_transform := Transform2D(0.0, Vector2.ONE * texture_scale, 0.0, part_pos)
 	if not RigPartMesh.reaches_joint(RigPartMesh.vertical_span(size, pivot, node_transform), joint_y, zone, direction > 0):
 		return null
 	var mesh := RigPartMesh.new()
 	mesh.position = part_pos
-	mesh.scale = Vector2.ONE * _texture_scale
-	var root_partner: Bone2D = _bones.get(_parent.get(bone_name, &"")) if is_upper and (String(bone_name).begins_with("leg_") or attach_root) else null
+	mesh.scale = Vector2.ONE * texture_scale
+	mesh.joint_edges = joint_edges
+	var root_partner: Bone2D = _bones.get(_parent.get(bone_name, &"")) if is_upper and not drawn_for_pose and (String(bone_name).begins_with("leg_") or attach_root) else null
 	# Both thigh textures were cut around the same illustrated hip.
 	# A far-side copy offset must not pull that root away from the pelvis.
 	var root_origin: Vector2 = Vector2(0.0, _rest[bone_name].y) if String(bone_name).begins_with("leg_") else _rest[bone_name]
@@ -2336,6 +2373,18 @@ func _make_limb_mesh(bone_name: StringName, texture: Texture2D, glow_texture: Te
 		mesh.set_glow(glow_texture, _glow_material(), Color(GLOW_INTENSITY * glow_tint, GLOW_INTENSITY * glow_tint, GLOW_INTENSITY * glow_tint, 1.0))
 	_meshes.append(mesh)
 	return mesh
+
+
+## 貼圖資料裡關節附近的內側輪廓（RigPartMesh.joint_edges）；沒寫或寫壞就是空的，關節照舊直接混合。
+static func _joint_edges(texture_def: Dictionary) -> PackedFloat32Array:
+	var edges := PackedFloat32Array()
+	var values: Variant = texture_def.get("joint_edges", [])
+	if values is Array:
+		for value: Variant in values:
+			if value is not float or not is_finite(value):
+				return PackedFloat32Array()
+			edges.append(value)
+	return edges
 
 
 ## 骨頭 bone_name 若是肢體的上段（xxx_upper，子骨頭 xxx_lower）或下段，回傳 {upper, lower, partner, zone}；否則空字典。

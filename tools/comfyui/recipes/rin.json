@@ -14,5 +14,6 @@
   },
   "source_rebuilds": [
     "art_src/characters/rin_field/extras/register.py"
-  ]
+  ],
+  "clean_rims": true
 }

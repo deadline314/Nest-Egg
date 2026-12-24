@@ -206,7 +206,7 @@ TUCK_POINT = [DECK_UNDER_X + 400.0 * DECK_SCALE, DECK_HIGH_Y + (MATTRESS_TOP + 4
 REAR_STAND_X = 568.0 + FALL_DX           # 站在腳端、面向她握右把手（可站 528～573）：上身直立，臉離她的靴子很遠；離床面尾端（558）一個身寬，擔架不橫過他
 # 擔架上的人放在床墊面下多深（陷進床墊，床墊正面畫在演員前面、約 7.5 高）：照畫出來的輪廓量，
 # 肩到小腿每一欄都貼住或壓進床墊（tools/s13_contact_probe.gd 的 LIE_CONTACT，s13 測試也檢查）
-EGRET_SINK = 7.4
+EGRET_SINK = 7.5
 # 演員的層（過場最多 4 組）：前搬運工 0、凜 1、後搬運工 2、鷺 3；擔架與油布畫在演員前面（靠鏡頭）。
 # 三個人都在她的另一側；伸過她身體的手臂用 part_layer 排到她前面。
 LAYER = {'porter_front': 0, 'rin': 1, 'porter_rear': 2, 'egret': 3}

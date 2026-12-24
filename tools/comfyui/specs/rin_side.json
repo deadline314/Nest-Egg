@@ -489,13 +489,13 @@
         {
           "name": "foot_back",
           "bone": "foot_back",
-          "z": -5,
+          "z": -4,
           "tint": 1.0
         },
         {
           "name": "foot_front",
           "bone": "foot_front",
-          "z": 3
+          "z": 4
         }
       ],
       "pivot": "ankle"

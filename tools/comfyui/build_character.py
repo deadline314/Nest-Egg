@@ -196,6 +196,14 @@ class Build:
             n += 1
         if n:
             log(f"  applied {n} hand-made override(s)")
+        sys.path.insert(0, str(ROOT / "tools/assets"))
+        if self.recipe.get("clean_rims"):
+            from clean_rims import clean_character
+            for line in clean_character(self.char_dir):
+                log(f"  rim {line}")
+        from fit_joints import fit_character  # knees and elbows: both halves get the same outline where they overlap
+        for line in fit_character(self.char_dir, normals=False, rig_path=self.rig):
+            log(f"  joint {line}")
         outs = [self.char_dir / "character.json", self.rig, self.char_dir / "parts"]
         from check_parts import check_character  # the usual cutting mistakes (holes, detached fragments, empty glow layers), with their place
         for problem in check_character(self.id):

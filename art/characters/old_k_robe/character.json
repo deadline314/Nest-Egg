@@ -94,6 +94,7 @@
         61.91,
         24.19
       ],
+      "joint_edges": [3.02, 3.12, 3.12, 3.11, 3.08, 3.02, 2.78],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "arm_lower": {
@@ -106,6 +107,7 @@
         67.4,
         15.24
       ],
+      "joint_edges": [3.02, 3.12, 3.12, 3.11, 3.08, 3.02, 2.78],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "hand": {

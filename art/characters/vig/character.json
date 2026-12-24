@@ -58,6 +58,7 @@
         83.13,
         83.7
       ],
+      "joint_edges": [-2.51, -2.41, -2.43, -2.77, -2.75, -2.63, -2.63],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "leg_lower": {
@@ -70,6 +71,7 @@
         57.39,
         11.96
       ],
+      "joint_edges": [-2.51, -2.41, -2.43, -2.77, -2.75, -2.63, -2.63],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "foot": {
@@ -86,14 +88,9 @@
     },
     "arm_upper": {
       "file": "parts/arm_upper.png",
-      "size": [
-        99,
-        236
-      ],
-      "pivot": [
-        42.3,
-        50.08
-      ],
+      "size": [109, 236],
+      "pivot": [47.3, 50.08],
+      "joint_edges": [1.99, 1.84, 1.95, 2.0, 1.9, 1.84, 1.16],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "arm_lower": {
@@ -106,6 +103,7 @@
         49.94,
         11.98
       ],
+      "joint_edges": [1.99, 1.84, 1.95, 2.0, 1.9, 1.84, 1.16],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "hand": {

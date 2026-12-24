@@ -1,7 +1,7 @@
 extends Node
 ## 骨架效能量測：用法 godot --headless --path . res://tools/rig_perf_probe.tscn [-- --count=10 --frames=600 --skin=rin] [--npc]
 ## --npc：量過場演員（站、坐、走輪替），比較原本的零件組與連續身體（NE-585）。
-## 同時建 count 隻人形，跑 frames 格跑步與蹲下輪替的動畫，印出每格 CharacterRig.animate 的平均耗時（微秒）：
+## 同時建 count 隻人形，跑 frames 格跑步與蹲下輪替的動畫，印出每格 CharacterRig.animate 耗時的中位數（微秒；同一台電腦上別的程式造成的尖峰不算進去）：
 ## 剛體零件（舊）與關節網格（NE-204）各一次，以及網格增加的頂點數。只量腳本端的成本（無頭模式沒有繪圖）。
 
 
@@ -54,7 +54,7 @@ func _measure_npc(skin: String, count: int, frames: int, plain: bool) -> float:
 	return elapsed
 
 
-## 回傳 [每格平均微秒, 每隻的網格頂點數]。
+## 回傳 [每格微秒的中位數, 每隻的網格頂點數]。
 func _measure(skin: String, count: int, frames: int, rigid: bool) -> Array:
 	CharacterRig.force_rigid_limbs = rigid
 	var rigs: Array[CharacterRig] = []
@@ -70,8 +70,9 @@ func _measure(skin: String, count: int, frames: int, rigid: bool) -> Array:
 	var vertices := 0
 	for mesh in rigs[0].limb_meshes():
 		vertices += mesh.vertex_count()
-	var started := Time.get_ticks_usec()
+	var times := PackedInt64Array()
 	for frame in frames:
+		var started := Time.get_ticks_usec()
 		for i in count:
 			var input := inputs[i]
 			input.facing = 1
@@ -81,7 +82,9 @@ func _measure(skin: String, count: int, frames: int, rigid: bool) -> Array:
 			input.run_speed = 150.0
 			input.aim_dir = Vector2.RIGHT
 			rigs[i].animate(1.0 / 60.0, input)
-	var elapsed := float(Time.get_ticks_usec() - started) / float(frames)
+		times.append(Time.get_ticks_usec() - started)
+	times.sort()
+	var elapsed := float(times[times.size() / 2])
 	for rig in rigs:
 		rig.queue_free()
 	return [elapsed, vertices]

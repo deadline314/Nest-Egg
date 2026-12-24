@@ -133,6 +133,7 @@
         44.91,
         -50.25
       ],
+      "joint_edges": [-1.61, -1.58, -1.75, -2.02, -2.29, -2.57, -2.53],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "leg_upper_dmg": {
@@ -145,6 +146,7 @@
         44.91,
         -50.25
       ],
+      "joint_edges": [-1.61, -1.58, -1.75, -2.02, -2.29, -2.57, -2.53],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "leg_lower": {
@@ -157,6 +159,7 @@
         55.84,
         9.45
       ],
+      "joint_edges": [-1.61, -1.58, -1.75, -2.02, -2.29, -2.57, -2.53],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "leg_lower_dmg": {
@@ -169,6 +172,7 @@
         55.84,
         9.45
       ],
+      "joint_edges": [-1.61, -1.58, -1.75, -2.02, -2.29, -2.57, -2.53],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "foot": {
@@ -193,6 +197,7 @@
         14.01,
         23.56
       ],
+      "joint_edges": [1.97, 1.99, 2.0, 2.1, 1.98, 1.88, 1.65],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "arm_upper_dmg": {
@@ -205,6 +210,7 @@
         14.01,
         23.56
       ],
+      "joint_edges": [1.97, 1.99, 2.0, 2.1, 1.98, 1.88, 1.65],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "arm_lower": {
@@ -217,6 +223,7 @@
         26.33,
         9.65
       ],
+      "joint_edges": [1.97, 1.99, 2.0, 2.1, 1.98, 1.88, 1.65],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "arm_lower_dmg": {
@@ -229,18 +236,14 @@
         26.33,
         9.65
       ],
+      "joint_edges": [1.97, 1.99, 2.0, 2.1, 1.98, 1.88, 1.65],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "sleeve_upper": {
       "file": "parts/sleeve_upper.png",
-      "size": [
-        103,
-        187
-      ],
-      "pivot": [
-        43.03,
-        17.12
-      ],
+      "size": [111, 187],
+      "pivot": [47.03, 17.12],
+      "joint_edges": [2.36, 2.26, 2.35, 2.7, 2.7, 2.7, 2.09],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "sleeve_lower": {
@@ -253,6 +256,7 @@
         63.28,
         9.65
       ],
+      "joint_edges": [2.36, 2.26, 2.35, 2.7, 2.7, 2.7, 2.09],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "hand": {

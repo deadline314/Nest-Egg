@@ -98,7 +98,7 @@ func _render_pass(pass_name: String, with_armor: bool) -> void:
 		var pose_name := str(sprite.name)
 		if pose_name.begins_with("Pose_"):
 			var base_name := pose_name.get_slice("__", 1)
-			if pose_name.get_slice("__", 0) != "Pose_%s" % rig.active_pose_parts():
+			if rig._pose_slots[StringName(base_name)]["alternatives"].get(rig.active_pose_parts()) != sprite:  # 幾個姿勢可能共用同一件
 				hidden = true
 			elif base_name.begins_with("armor_") and not with_armor:
 				hidden = true

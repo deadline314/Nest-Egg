@@ -52,6 +52,7 @@
         90.7,
         64.59
       ],
+      "joint_edges": [-2.99, -3.04, -3.04, -3.12, -3.21, -3.37, -3.09],
       "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "leg_lower": {
@@ -64,6 +65,7 @@
         72.39,
         90.2
       ],
+      "joint_edges": [-2.99, -3.04, -3.04, -3.12, -3.21, -3.37, -3.09],
       "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "foot": {
@@ -88,6 +90,7 @@
         54.71,
         31.31
       ],
+      "joint_edges": [2.63, 2.32, 2.44, 2.42, 2.22, 2.11, 2.02],
       "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "arm_lower": {
@@ -100,6 +103,7 @@
         54.71,
         62.49
       ],
+      "joint_edges": [2.63, 2.32, 2.44, 2.42, 2.22, 2.11, 2.02],
       "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "hand": {

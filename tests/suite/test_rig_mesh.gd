@@ -15,6 +15,7 @@ func run() -> void:
 	_test_synthetic()
 	_test_upward_waist()
 	_test_limb_root()
+	_test_inner_crease()
 	_test_reference_geometry()
 	_test_cloth_binding()
 	_test_pose_part_attachments()
@@ -183,6 +184,9 @@ func _test_limb_root() -> void:
 	upper.rest = upper.transform
 	var part := _mesh(chain, true)
 	check(part.setup(part.texture, TEXTURE_SIZE, PIVOT, upper, chain["lower"], true, upper.rest.origin, (chain["lower"] as Bone2D).rest.origin, 3.0, 1, hip, 3.0), "a thigh has a parent attachment as well as a knee")
+	var drawn: PackedInt32Array = part.polygons[-1]
+	var drawn_at := part.position.y + part.rest_vertices()[drawn[0]].y * part.scale.y
+	check(drawn_at > 1.0 and drawn_at < 7.5, "the middle of the thigh is drawn last, over the belt and the hem at its root (%.1f px below the hip)" % drawn_at)
 	for angle in [-1.6, -0.4, 0.8]:
 		upper.rotation = angle
 		part.refresh()
@@ -199,6 +203,49 @@ func _test_limb_root() -> void:
 		var shoulder_edge: Vector2 = upper.transform * (part.transform * part.deformed_vertices()[2])
 		check(shoulder_edge.distance_to(Vector2(0, -7)) < 0.001, "the sleeve root stays at its authored chest attachment at %.2f rad" % angle)
 	chain["root"].queue_free()
+
+
+## 膝後與肘內側（NE-626）：量好的內側輪廓收成一個折點，上下兩塊在同一點相接，不翻出一撮刺；另一側與沒有資料的零件不受影響。
+func _test_inner_crease() -> void:
+	var plain_chain := _chain()
+	var chain := _chain()
+	var plain := _mesh(plain_chain, true)
+	var parts: Array[RigPartMesh] = []
+	for upper_part: bool in [true, false]:
+		var part := _mesh(chain, upper_part)
+		part.joint_edges = PackedFloat32Array([-1.6, -1.6, -1.6, -1.6, -1.6, -1.6, -1.6])
+		var bone: Bone2D = chain["upper"] if upper_part else chain["lower"]
+		var partner: Bone2D = chain["lower"] if upper_part else chain["upper"]
+		part.setup(part.texture, TEXTURE_SIZE, PIVOT, bone, partner, upper_part, bone.rest.origin, partner.rest.origin, 3.0)
+		parts.append(part)
+	for angle: float in [1.2, 2.0, 2.6]:
+		(chain["lower"] as Bone2D).rotation = angle
+		(plain_chain["lower"] as Bone2D).rotation = angle
+		for part: RigPartMesh in parts + ([plain] as Array[RigPartMesh]):
+			part.refresh()
+		var inner := Vector2(-1.6 - RigPartMesh.EDGE_MARGIN, 10.0)
+		var upper_point := _nearest_world(parts[0], inner, true)
+		check(upper_point.distance_to(_nearest_world(parts[1], inner, true)) < 0.001, "both halves fold at the same point behind the joint at %.2f rad" % angle)
+		var bisector := Vector2.RIGHT.rotated(angle * 0.5)
+		check(absf((upper_point - Vector2(0, 10)).cross(bisector)) < 0.001, "the fold lies halfway between the two halves at %.2f rad" % angle)
+		check(_folded_area(parts[0]) <= _folded_area(plain) + 0.1, "the crease turns no visible part of the picture over beyond plain blending at %.2f rad (%.3f, was %.3f)" % [angle, _folded_area(parts[0]), _folded_area(plain)])
+		var knee := Vector2(2.0, 10.0)
+		check(_nearest_world(parts[0], knee, true).distance_to(_nearest_world(plain, knee, true)) < 0.001, "the outer side keeps its shape at %.2f rad" % angle)
+	(chain["root"] as Node2D).queue_free()
+	(plain_chain["root"] as Node2D).queue_free()
+
+
+## 翻面的三角形加起來多大（世界像素平方）。0.1 在過場最大倍率也只有一個畫面像素。
+func _folded_area(part: RigPartMesh) -> float:
+	var rest := part.rest_vertices()
+	var now := part.deformed_vertices()
+	var area := 0.0
+	for triangle: PackedInt32Array in part.polygons:
+		var before := (rest[triangle[1]] - rest[triangle[0]]).cross(rest[triangle[2]] - rest[triangle[0]])
+		var after := (now[triangle[1]] - now[triangle[0]]).cross(now[triangle[2]] - now[triangle[0]])
+		if before * after < 0.0:
+			area += absf(after) * 0.5
+	return area * part.scale.x * part.scale.y
 
 
 func _test_cloth_binding() -> void:
@@ -536,7 +583,15 @@ func _test_real_rigs() -> void:
 		var vertices := 0
 		for mesh in rig.limb_meshes():
 			vertices += mesh.vertex_count()
+		for limb: String in ["leg", "arm"]:
+			var halves: Array = rig.limb_meshes().filter(func(mesh: RigPartMesh) -> bool: return String(mesh.name).begins_with(limb + "_front_"))
+			for half: RigPartMesh in halves:
+				check(half.joint_edges == (halves[0] as RigPartMesh).joint_edges, "%s: both halves of the %s share one inner outline" % [skin, limb])
 		check(vertices <= 500, "%s: the limb meshes stay small (%d vertices)" % [skin, vertices])
+		for mesh in rig.limb_meshes():
+			for beneath: RigPartMesh in mesh._beneath:
+				check(_alpha_at_edge_of(mesh, beneath) > 0.999, "%s: %s is still solid where %s starts, so nothing shows through the joint" % [skin, mesh.name, beneath.name])
+				check(mesh._blend[-1 if mesh._partner_is_child else 0].a < 0.01, "%s: %s fades out over %s instead of ending in a straight cut" % [skin, mesh.name, beneath.name])
 		# 全部關節同時彎到活動範圍的極限
 		for pair in [[&"leg_front_lower", 2.3], [&"leg_back_lower", 2.3], [&"arm_front_lower", -2.3], [&"arm_back_lower", -2.3], [&"leg_front_upper", -1.6], [&"arm_front_upper", -1.4]]:
 			if rig.has_bone(pair[0]):
@@ -553,6 +608,18 @@ func _test_real_rigs() -> void:
 		holder.queue_free()
 		await frames(1)
 	check(with_meshes >= 10, "most humanoid characters use limb meshes (%d)" % with_meshes)
+
+
+## 上面那塊在底下那塊的邊緣處有多不透明（透明度只存在各列上，中間是內插的）。
+func _alpha_at_edge_of(part: RigPartMesh, beneath: RigPartMesh) -> float:
+	var edge := beneath._joint_span().x if part._partner_is_child else beneath._joint_span().y
+	var top := part._joint_span().x - part._rest_local[0].y * part.scale.y
+	for i in range(RigPartMesh.COLUMNS, part._rest_local.size(), RigPartMesh.COLUMNS):
+		var from := top + part._rest_local[i - RigPartMesh.COLUMNS].y * part.scale.y
+		var to := top + part._rest_local[i].y * part.scale.y
+		if edge >= from and edge <= to:
+			return lerpf(part._blend[i - RigPartMesh.COLUMNS].a, part._blend[i].a, inverse_lerp(from, to, edge))
+	return 1.0
 
 
 func _test_part_behaviour() -> void:
