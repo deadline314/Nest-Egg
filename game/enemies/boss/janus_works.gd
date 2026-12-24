@@ -23,11 +23,13 @@ const SCRAPE_TAIL := 0.14
 const SLIP_SPIN := 13.0
 const CEILING := 170.0
 const GRIT := Color(0.55, 0.54, 0.5)
+const DUST_CLOUD := Color(0.62, 0.59, 0.54, 0.34)
 ## 後柱底下那塊散熱柵：柴油煙從這裡往後冒。
 const EXHAUST_AT := Vector2(-33.0, -28.0)
 const EXHAUST_EVERY := 1.9
 const EXHAUST_DRIVING := 0.11
-const EXHAUST_TINT := Color(0.34, 0.33, 0.32, 0.5)
+## 比牆亮的暖灰：和牆一樣深的煙疊上去看不見。
+const EXHAUST_TINT := Color(0.6, 0.55, 0.49, 0.42)
 const EXHAUST_SIZE := 15.0
 ## 登場時橫桿等燈暗下來才抬。
 const BAR_UP_AT := 0.6
@@ -182,7 +184,7 @@ func _roll(delta: float) -> void:
 		_scrape_side = signf(_speed)
 	if absf(speed) <= MOVING and absf(_speed) > MOVING:
 		for along in JanusGantry.WHEELS:
-			Fx.dust(_ground(along), 4, 60.0)
+			_kick_up(along, 60.0)
 		_gantry.shake = maxf(_gantry.shake, 0.8)
 		Feel.shake(1.6, 0.2, Vector2.ZERO, _boss.global_position)
 	if _scrape > 0.0:
@@ -202,6 +204,12 @@ func _wheel_sparks() -> void:
 		Fx.sparks(_ground(JanusGantry.WHEELS[i]) + Vector2(0.0, -1.0), SPARK, 2, 190.0, 0.38, Vector2(_scrape_side * _boss.facing, -0.3), 0.45, 420.0)
 
 
+## 重的東西落到地上或急停：貼地滑開的薄塵，加一團慢慢捲起來的灰。
+func _kick_up(along: float, speed: float) -> void:
+	Fx.dust(_ground(along), 6, speed)
+	Fx.smoke(_ground(along) + Vector2(0.0, -3.0), 4, 7.0, 0.8, 9.0, DUST_CLOUD)
+
+
 func _ground(along: float) -> Vector2:
 	return _boss.global_position + Vector2(along * _boss.facing, 0.0)
 
@@ -218,7 +226,7 @@ func _hydraulics() -> void:
 		_gantry.shake = maxf(_gantry.shake, 1.2)
 		if not _gantry.shield_down:
 			for along: float in [34.0, 41.0, 48.0]:
-				Fx.dust(_ground(along), 6, 80.0)
+				_kick_up(along, 80.0)
 	_was_lift = lift
 
 
@@ -228,7 +236,7 @@ func _breathe(delta: float) -> void:
 	if _exhaust <= 0.0:
 		var driving := absf(_speed) > MOVING
 		_exhaust = (EXHAUST_DRIVING if driving else EXHAUST_EVERY) * randf_range(0.8, 1.25)
-		Fx.smoke(_at(EXHAUST_AT), 2, 3.0, 1.6 if driving else 1.2, EXHAUST_SIZE if driving else EXHAUST_SIZE * 0.6, EXHAUST_TINT)
+		Fx.smoke(_at(EXHAUST_AT), 4 if driving else 2, 3.0, 1.6 if driving else 1.2, EXHAUST_SIZE if driving else EXHAUST_SIZE * 0.6, EXHAUST_TINT)
 	_ram_leak -= delta
 	if _ram_leak <= 0.0:
 		_ram_leak = RAM_LEAK_EVERY * randf_range(0.8, 1.3)
