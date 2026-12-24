@@ -46,14 +46,16 @@
   "kind": "still",
   "why": "試貨場的緩衝墊",
   "who": "老K跟修車行要的",
-  "use": "圍在訓練器旁邊，摔了不會撞到牆"
+  "use": "圍在訓練器旁邊，摔了不會撞到牆",
+  "no_impact": "橡膠，子彈打進去不響也不破"
  },
  "floor_marking": {
   "m": 0.12,
   "kind": "still",
   "why": "貨車與機具的停止線",
   "who": "老K漆的",
-  "use": "試槍站在線後面"
+  "use": "試槍站在線後面",
+  "no_impact": "畫在地上的漆"
  },
  "rooftop__stairwell_hut": {
   "m": 3.1,
@@ -181,7 +183,8 @@
   "kind": "moves",
   "why": "老K留給凜的飯",
   "who": "老K",
-  "use": "給凜留的"
+  "use": "給凜留的",
+  "no_impact": "給凜留的飯菜，後面的戲要用"
  },
  "pawnshop_kitchen__hanging_pans": {
   "m": 0.88,
@@ -202,7 +205,8 @@
   "kind": "still",
   "why": "爐子長年燻出來的",
   "who": "爐子燻的",
-  "use": "很多年沒重漆"
+  "use": "很多年沒重漆",
+  "no_impact": "牆上的煙漬，不是一件東西"
  },
  "pawnshop_kitchen__kettle_stove": {
   "m": 0.84,
@@ -259,7 +263,8 @@
   "kind": "reacts",
   "why": "巷子等清運的垃圾",
   "who": "樓上的住戶",
-  "use": "等清運車，兩三天來一次"
+  "use": "等清運車，兩三天來一次",
+  "no_impact": "軟的一堆，子彈打進去不響"
  },
  "anchor_phone_booth__gutter_downpipe": {
   "m": 2.46,
@@ -588,14 +593,8 @@
   "kind": "moves",
   "why": "住戶曬衣",
   "who": "頂樓那戶",
-  "use": "忘了收的衣服"
- },
- "rooftop__rope_coil_hook": {
-  "m": 0.4,
-  "kind": "still",
-  "why": "吊東西上頂樓用的繩子",
-  "who": "頂樓那戶",
-  "use": "把瓦斯桶吊上來用的繩子"
+  "use": "忘了收的衣服",
+  "no_impact": "軟的：人跑過、子彈飛過會晃"
  },
  "harbor_street__fish_cart_street": {
   "m": 2.1,
@@ -1057,7 +1056,8 @@
   "kind": "still",
   "why": "阿梨的碗",
   "who": "阿梨",
-  "use": "餵貓的碗，缺了口不能給客人用"
+  "use": "餵貓的碗，缺了口不能給客人用",
+  "no_impact": "貓的碗，地上小小一個，子彈打不到"
  },
  "dawn_noodle_stall__ali_noodle_cart": {
   "m": 1.93,
@@ -1101,7 +1101,8 @@
   "kind": "reacts",
   "why": "貓在睡",
   "who": "阿梨鋪的毛巾",
-  "use": "貓睡覺，挨著爐火"
+  "use": "貓睡覺，挨著爐火",
+  "no_impact": "貓在睡：靠近會抬頭，聽到槍響會縮進箱子，不讓人打牠"
  },
  "dawn_noodle_stall__shop_shutter_dawn": {
   "m": 4.2,
@@ -1165,7 +1166,9 @@
   "m": 5.2,
   "kind": "still",
   "why": "碼頭疊櫃",
-  "later": true
+  "later": true,
+  "who": "碼頭的貨主",
+  "use": "還沒領走的整櫃貨，先疊在走道後面"
  },
  "crates_stack": {
   "m": 0.84,
@@ -2304,5 +2307,19 @@
   "who": "蓋倉庫的人",
   "use": "門把到腰，鎖著",
   "no_impact": "牆上的門，現在鎖著"
+ },
+ "factory_office__blinds_rain_window": {
+  "m": 1.45,
+  "kind": "reacts",
+  "why": "店裡臨街的窗，百葉歪了一片",
+  "who": "開店的人",
+  "use": "看街上有沒有人來"
+ },
+ "factory_office__wall_safe": {
+  "m": 1.25,
+  "kind": "reacts",
+  "why": "金庫牆上打開的保險箱",
+  "who": "倉庫的帳房",
+  "use": "放帳本和磁碟"
  }
 }

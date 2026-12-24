@@ -10,3 +10,4 @@ texture = "res://art/environment/scene_props/factory_office/factory_office__blin
 has_glow = true
 size = Vector2(48, 51)
 category = &"scene"
+impacts = PackedStringArray("glass")

@@ -62,7 +62,6 @@
     {"id": "rooftop__torn_umbrella_tea", "x": 37, "dx": 6, "ground": true},
     {"id": "rooftop__folding_chairs_boxes", "x": 34, "ground": true},
     {"id": "rooftop__clothesline", "x": 48, "ground": true},
-    {"id": "rooftop__rope_coil_hook", "x": 22, "ground": true},
     {"id": "rooftop__cut_cable_box", "x": 17, "dx": 4, "ground": true},
     {"id": "rooftop__skylight_hatch", "x": 19, "ground": true}
   ],

@@ -9,3 +9,4 @@ display_name = "背景貨櫃"
 texture = "res://art/environment/props/container_back.png"
 size = Vector2(108.4, 90)
 category = &"cargo"
+impacts = PackedStringArray("metal", "bell")

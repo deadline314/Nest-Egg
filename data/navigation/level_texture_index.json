@@ -104,7 +104,7 @@
 		"res://data/levels/ch1_handoff.tres": {
 			"layout": "res://data/levels/ch1_handoff_map.json",
 			"level_sha256": "c93b03b3b6f585110416f160053543914ae4f28c79a6a93369e56ab32ecfbfd0",
-			"layout_sha256": "f5f0d4510cf0af9956215006ef1c0d397dddd4edd36465c2406fb571b5d99e89",
+			"layout_sha256": "b5796d8e666c866640dc355d0dffccb3d10cc5049211865c1707e1ec4e4e5bc8",
 			"paths": {
 				"res://art/environment/scene_props/handoff/handoff__commission_cabinet.png": true,
 				"res://art/environment/scene_props/handoff/handoff__commission_cabinet_n.png": false,
@@ -742,7 +742,7 @@
 		"res://data/levels/ch1_rooftop.tres": {
 			"layout": "res://data/levels/ch1_rooftop_map.json",
 			"level_sha256": "2bab057834a19dd0e816125d4e196f0b7dd7440ffa8e3a59426f53bfab46f70c",
-			"layout_sha256": "9b6845d40a7cc64a89f01c4b90420f4b20e39f99387d107533f4b1fd40a6c48f",
+			"layout_sha256": "3d275f2a16afc4d23e705c854fd4f458a9445b7aaefc43465d2e62c9c70e021d",
 			"paths": {
 				"res://art/environment/scene_props/rooftop/rooftop__stairwell_hut.png": true,
 				"res://art/environment/scene_props/rooftop/rooftop__stairwell_hut_n.png": false,
@@ -768,9 +768,6 @@
 				"res://art/environment/scene_props/rooftop/rooftop__clothesline.png": true,
 				"res://art/environment/scene_props/rooftop/rooftop__clothesline_n.png": false,
 				"res://art/environment/scene_props/rooftop/rooftop__clothesline_glow.png": false,
-				"res://art/environment/scene_props/rooftop/rooftop__rope_coil_hook.png": true,
-				"res://art/environment/scene_props/rooftop/rooftop__rope_coil_hook_n.png": false,
-				"res://art/environment/scene_props/rooftop/rooftop__rope_coil_hook_glow.png": false,
 				"res://art/environment/materials/rooftop_body.png": true,
 				"res://art/environment/materials/rooftop_body_n.png": false,
 				"res://art/environment/materials/rooftop_body_glow.png": false,
@@ -1198,7 +1195,7 @@
 		"res://data/levels/ch1_vault.tres": {
 			"layout": "res://data/levels/ch1_vault_map.json",
 			"level_sha256": "53e1b3f5846e7403a2a6417cf2e495733edb0c75c9f5437d4ca4ecb67f10750b",
-			"layout_sha256": "0059cc22195ab59656e2723d8e96c07eff00d9eca037d781cc12f45a80ecd616",
+			"layout_sha256": "e1f3bfa89ca5871b072618b0ea29c57258421ac0050b57bd8af0a7696efd8da4",
 			"paths": {
 				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__open_container.png": true,
 				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__open_container_n.png": false,
@@ -2557,7 +2554,7 @@
 		"res://data/levels/ch2_rooftop.tres": {
 			"layout": "res://data/levels/ch2_rooftop_map.json",
 			"level_sha256": "a6201d13122063e8aa39317cfebc3624af1f0b22f15af142ba0955623bc0e1ab",
-			"layout_sha256": "d4bcd45ebd93489e3a104f1d10576b19e48015e5acf0c4718f5d6329fd0cceea",
+			"layout_sha256": "696c60084af7e4261ff561b5030552005b5bfa07beb9b0994c5f6ad8e9c1f0be",
 			"paths": {
 				"res://art/environment/scene_props/rooftop/rooftop__stairwell_hut.png": true,
 				"res://art/environment/scene_props/rooftop/rooftop__stairwell_hut_n.png": false,
@@ -2583,9 +2580,6 @@
 				"res://art/environment/scene_props/rooftop/rooftop__clothesline.png": true,
 				"res://art/environment/scene_props/rooftop/rooftop__clothesline_n.png": false,
 				"res://art/environment/scene_props/rooftop/rooftop__clothesline_glow.png": false,
-				"res://art/environment/scene_props/rooftop/rooftop__rope_coil_hook.png": true,
-				"res://art/environment/scene_props/rooftop/rooftop__rope_coil_hook_n.png": false,
-				"res://art/environment/scene_props/rooftop/rooftop__rope_coil_hook_glow.png": false,
 				"res://art/environment/scene_props/rooftop/rooftop__cut_cable_box.png": true,
 				"res://art/environment/scene_props/rooftop/rooftop__cut_cable_box_n.png": false,
 				"res://art/environment/scene_props/rooftop/rooftop__cut_cable_box_glow.png": false,

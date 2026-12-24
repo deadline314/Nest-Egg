@@ -126,7 +126,6 @@
     {"id": "rooftop__torn_umbrella_tea", "x": 37, "dx": 6, "ground": false, "y": 49, "dy": 0.0},
     {"id": "rooftop__folding_chairs_boxes", "x": 34, "ground": false, "y": 49, "dy": 0.0},
     {"id": "rooftop__clothesline", "x": 48, "ground": false, "y": 49, "dy": 0.0},
-    {"id": "rooftop__rope_coil_hook", "x": 22, "ground": false, "y": 49, "dy": 0.0},
     {"id": "rooftop__stairwell_hut", "x": 63, "y": 31, "dx": 2}
   ],
   "layout_revision": 2,

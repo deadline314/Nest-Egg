@@ -389,6 +389,7 @@
    "weapon_racks__collector_cabinet": "鎖著收進來還沒試的槍（BG-124）"
   },
   "alley": {
+   "pipe_vertical": "落水管上半截，接到屋簷（BG-148）",
    "anchor_phone_booth__phone_booth": "電話亭（存檔點）",
    "anchor_phone_booth__phone_booth_warm": "電話亭（存檔點，第五章暖燈）",
    "mezzanine__grating_stairs": "通上層的鐵網階梯",
@@ -438,6 +439,7 @@
    "common__unsent_dunning_letters": "暗櫃裡的催收單（劇情收藏）"
   },
   "warehouse": {
+   "factory_office__wall_safe": "帳房藏資料盤的保險箱（BG-148）",
    "night_harbor__fishing_nets_pile": "雨棚底下晾著的漁網（BG-140）",
    "harbor_street__pole_wire_knot": "裝卸間外的電線桿",
    "pallet_stack": "靠牆堆的棧板（BG-124：貨與搬運）",
@@ -452,6 +454,7 @@
    "pipe_vertical": "沿牆水管兩頭往上轉進天花板的直管（BG-124）"
   },
   "bar": {
+   "factory_office__blinds_rain_window": "復原館牆上掛百葉的窗，看得到外面的雨（BG-148）",
    "common__name_cubby_shelf": "復原館外醒來的人的寄放架",
    "common__soup_flask_note": "寄放架裡的湯壺（劇情）",
    "common__lost_and_found_box": "換班口的失物招領箱（劇情收藏）"
@@ -651,6 +654,8 @@
   "dock_warehouse__water_pump": "floor_item",
   "dock_warehouse__wrapped_pallets": "floor_item",
   "factory_office__bulletin_board": "wall_decor",
+  "factory_office__blinds_rain_window": "wall_decor",
+  "factory_office__wall_safe": "tall_storage",
   "factory_office__desk_with_ledger": "table",
   "factory_office__filing_cabinet": "tall_storage",
   "factory_office__scattered_papers": "floor_item",

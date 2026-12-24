@@ -802,7 +802,6 @@ def rooftop_shell(a):
     # 折疊椅放在茶座左邊、不被柱子擋住，和破傘、兩杯茶湊成有人常在這裡坐的一角。
     a.prop('rooftop__folding_chairs_boxes', 34)
     a.prop('rooftop__clothesline', 48)
-    a.prop('rooftop__rope_coil_hook', 22, y=10)
     a.lamp(12, 12)
     a.lamp(41, 12)
     a.lamp(66, 12)
@@ -1301,7 +1300,7 @@ def build_handoff():
     a.prop('clinic__quote_plaque', 26, y=14, support='wall')
     a.prop('harbor_street__restore_queue_sign', 39)
     # 傘桶拿掉（NE-462）：傘桶是當舖門口禾留下的規矩，到處都放就不特別了；這裡也在暗處看不見。
-    a.fixed_lamps({(41, 13): 'bulkhead_wall'}, energy=1.3)   # 屋簷下的壁燈（BG-148）：原本立了一根街上的路燈桿
+    a.fixed_lamps({(31, 13): 'bulkhead_wall', (41, 13): 'bulkhead_wall'}, energy=1.3)   # 屋簷下的壁燈（BG-148）：原本立了一根街上的路燈桿
     a.zone(0, 'market')
     a.features = {'landmark': '藍燈交接櫃（x=18）：雨棚下唯一亮著的櫃子，旁邊是復原館的門'}
     return a
@@ -2304,7 +2303,8 @@ def _vault_cache_puzzle(back):
     back.put(110, 48, '‼')              # 吊在樓板下的貨箱：落地後當墊腳
     back.puzzle_rooms = ['res://data/puzzles/ch1_vault_cache.tres']
     # 樓板正下方原本就有一盞燈（第 106 欄）：寫明燈具、不壞不閃，吊著的貨箱和平台才看得清楚。
-    back.fixed_lamps({(106, 37): 'tube_batten', (52, 37): 'cage_worklight', (80, 37): 'highbay_pendant'}, existing=True)   # 大廳中段留一盞打不壞的（BG-148）
+    back.fixed_lamps({(106, 37): 'tube_batten', (52, 37): 'bulkhead_wall', (80, 37): 'gooseneck_sign'}, existing=True)   # 大廳中段留一盞打不壞的（BG-148）
+    back.lamp(66, 37)   # 堆高機上方那盞快壞了，滋滋響；兩旁的燈是好的（BG-148）
 
 
 def _v2_route_checks(area):
