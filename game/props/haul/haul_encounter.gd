@@ -446,6 +446,7 @@ func _wait_for_her(delta: float) -> void:
 	while stretch + 1 < stretches.size() and player.global_position.x >= float(stretches[stretch + 1]["from"]) * TILE:
 		stretch += 1
 		_behind = false
+		_rest = minf(_rest, 0.8)   # 換一段：他已經在那裡等了，光先亮
 	if _at_the_door():
 		_begin_farewell()
 		return
