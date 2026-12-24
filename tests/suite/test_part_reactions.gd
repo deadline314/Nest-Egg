@@ -563,7 +563,7 @@ func _test_cart_spares_owner() -> void:
 ## 押運手的棍子被打掉（NE-649）：改推手推車撞人，同伴也會被撞飛；煞車桿一斷，車就沒了，只剩空手。
 func _test_cart_ram() -> void:
 	await open_level(4.0)
-	var escort := spawn("res://data/enemies/ch2_escort.tres", 34.0)
+	var escort := spawn("res://data/enemies/ch2_escort.tres", 28.0)
 	escort.facing = -1
 	await physics_frames(10)
 	var cart: HandCart = escort.get(&"cart")
@@ -575,7 +575,7 @@ func _test_cart_ram() -> void:
 	level.player.health.setup(99, 0.0)
 	_hit_part(escort, &"hand_front", 3, escort.facing)
 	check(escort.reaction != null and bool(escort.get(&"_disarmed")), "the baton is knocked out of his hand")
-	var grunt := spawn(GRUNT_PATH, 29.0)
+	var grunt := spawn(GRUNT_PATH, 23.0)
 	grunt.set_physics_process(false)  # 只站在路上，不開槍
 	var life := grunt.health.current
 	var unhurt := level.player.health.current
@@ -608,12 +608,12 @@ func _test_habit_kept() -> void:
 	level.player.global_position.x = 40.0
 	for one: Array in [["drone", &"wing_near", 3], ["ch2_escort", &"hand_front", 3], ["shield_rusher", &"", 5], ["shield_rusher", &"", 7], ["shield_rusher", &"", 9]]:
 		var path := "res://data/enemies/%s.tres" % one[0]
-		var first := spawn(path, 34.0)
+		var first := spawn(path, 28.0)
 		first.facing = -1
 		await physics_frames(10)
 		check(first.habit() == 0, "%s starts out whole" % one[0])
 		for i in (int(one[2]) if one[1] == &"" else 1):
-			var info := hit(1 if one[1] == &"" else int(one[2]), one[1] != &"", first.global_position + Vector2(60.0 * first.facing, -20.0))
+			var info := hit(1 if one[1] == &"" else int(one[2]), false, first.global_position + Vector2(60.0 * first.facing, -20.0))
 			info.bone = one[1]
 			first.hurtbox.receive(info)
 		var kept := first.habit()
@@ -622,7 +622,7 @@ func _test_habit_kept() -> void:
 			(first.get(&"cart") as Node).queue_free()
 		first.queue_free()
 		await physics_frames(2)
-		var again := spawn(path, 34.0)
+		var again := spawn(path, 28.0)
 		again.restore_habit(kept)
 		await physics_frames(20)
 		check(again.habit() == kept, "%s comes back the way he was left (%d, then %d)" % [one[0], kept, again.habit()])
@@ -640,7 +640,7 @@ func _test_habit_kept() -> void:
 ## 鎮暴員的盾（NE-649）：燈先閃、再熄，打爛了就丟過來，之後空手一次兩拳；總生命沒有少。
 func _test_shield_throw() -> void:
 	await open_level(4.0)
-	var rusher := spawn("res://data/enemies/shield_rusher.tres", 34.0)
+	var rusher := spawn("res://data/enemies/shield_rusher.tres", 28.0)
 	rusher.facing = -1
 	level.player.global_position.x = rusher.global_position.x - 130.0
 	level.player.health.setup(99, 0.0)
