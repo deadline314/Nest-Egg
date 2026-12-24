@@ -805,9 +805,9 @@
    "path": "res://art/environment/scene_props/guest_book_contacts/zheng_slip_lay_8.png",
    "pos": [
     329,
-    223.09125
+    224.74124999999998
    ],
-   "scale": 0.24,
+   "scale": 0.204,
    "source_width": 96,
    "filter": "linear",
    "depth": "front",
@@ -822,7 +822,7 @@
     0,
     0
    ],
-   "scale": 0.24,
+   "scale": 0.204,
    "source_width": 96,
    "filter": "linear",
    "depth": "front",

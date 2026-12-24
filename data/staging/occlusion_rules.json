@@ -406,6 +406,24 @@
    "reason": "NE-575：便條的特寫佔滿畫面，本來就蓋住後面的人。",
    "ticket": "NE-575",
    "fingerprint": "5ef0747e7b8f"
+  },
+  {
+   "scene": "ch2_t_s08_contract",
+   "actor": "window_clerk",
+   "code": "torso",
+   "occluder": "id=rent_window_front",
+   "reason": "代收窗口的職員坐在窗台裡面，窗台本來就擋住她的上身下緣；臉、手和桌上的契約都看得到。",
+   "ticket": "NE-617",
+   "fingerprint": "333f18c947f8"
+  },
+  {
+   "scene": "ch2_t_s08_contract_revisit",
+   "actor": "window_clerk",
+   "code": "torso",
+   "occluder": "id=rent_window_front",
+   "reason": "代收窗口的職員坐在窗台裡面，窗台本來就擋住她的上身下緣；臉、手和桌上的契約都看得到。",
+   "ticket": "NE-617",
+   "fingerprint": "8dbe193c1bf8"
   }
  ]
 }

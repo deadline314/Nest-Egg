@@ -48,7 +48,7 @@
     201.0,
     223.0
    ],
-   "scale": 0.2,
+   "scale": 0.17,
    "filter": "linear",
    "visible": false,
    "depth": "back",
@@ -88,7 +88,7 @@
     215.0,
     223.0
    ],
-   "scale": 0.2,
+   "scale": 0.17,
    "filter": "linear",
    "visible": false,
    "depth": "back",
@@ -128,7 +128,7 @@
     229.0,
     223.0
    ],
-   "scale": 0.2,
+   "scale": 0.17,
    "filter": "linear",
    "visible": false,
    "depth": "back",

@@ -1,6 +1,6 @@
 {
   "source": "art/items/world/document.png",
-  "source_sha256": "8a64d648de1fe912de9f5ec5259bedab60a6a3c40ff3572186356253e8272862",
+  "source_sha256": "112af66f0d7fbee133e715aba09353f5e9088cbaea3cdf38ba12f4eebc381663",
   "native_size": [
     96,
     96
@@ -9,7 +9,7 @@
   "config": {
     "description": "NE-267: same-source geometric paper tilt states, no new model generation. Original source and approved character art are unchanged.",
     "source": "art/items/world/document.png",
-    "source_sha256": "8a64d648de1fe912de9f5ec5259bedab60a6a3c40ff3572186356253e8272862",
+    "source_sha256": "112af66f0d7fbee133e715aba09353f5e9088cbaea3cdf38ba12f4eebc381663",
     "source_generation_receipt": "assets_src/generated/world_items/document.json",
     "output": "art/environment/scene_props/guest_book_contacts",
     "canvas": [
@@ -30,13 +30,13 @@
       "detail": 0.0
     }
   },
-  "config_sha256": "fb1a6fac279607f6aeeccb167051557adf3847da45bce4a3f01756ece42830cf",
+  "config_sha256": "0a048a5e309728311861d89ba90fb209ccca897ddc3d915d50bccd44570dfeb7",
   "states": [
     {
       "id": "lay_1",
       "path": "art/environment/scene_props/guest_book_contacts/zheng_slip_lay_1.png",
-      "sha256": "19810800868825e016fd0e2a156bbf0571865e15eb1ea52d667c46115ad30bdb",
-      "normal_sha256": "b11e1d8c2460bd10096e4c582e6fed4f61eea6f19f6c5472120061569c3d455b",
+      "sha256": "0a5f1a82e66fe857938f9383db504b54df2df0f911c286f3e90858c33c6de224",
+      "normal_sha256": "a52d6de3feec897d1df69c0505de5c34398e5eb06c41802d0d54909966c177ba",
       "vertical_scale": 0.9025,
       "x_shear": 0.015,
       "inverse_affine": [
@@ -48,19 +48,19 @@
         -4.537396121883658
       ],
       "opaque_bbox_inclusive": [
-        14,
-        11,
-        80,
-        82
+        7,
+        7,
+        87,
+        86
       ],
-      "material_bottom_pixel_centre": 82.5,
-      "hold_point_alpha": 253
+      "material_bottom_pixel_centre": 86.5,
+      "hold_point_alpha": 255
     },
     {
       "id": "lay_2",
       "path": "art/environment/scene_props/guest_book_contacts/zheng_slip_lay_2.png",
-      "sha256": "5230ce43fa39c9be53aebad66c5b45e07357abf7053d4fae3889f49e00c97677",
-      "normal_sha256": "1cd19280fc4f7ee99fe92d277735944409d2e368b38c2a2c9eeb84f1616fdac3",
+      "sha256": "2fef41554348f3d306895663342c1690973a976c130725f2dd1add74cffacb52",
+      "normal_sha256": "249d40cb89ee25425e1f89616111005dfe35dff81fda9a187e0aecc1b5e86ac9",
       "vertical_scale": 0.8049999999999999,
       "x_shear": 0.03,
       "inverse_affine": [
@@ -72,19 +72,19 @@
         -10.173913043478265
       ],
       "opaque_bbox_inclusive": [
-        15,
-        15,
-        80,
-        78
+        7,
+        11,
+        88,
+        82
       ],
-      "material_bottom_pixel_centre": 78.5,
-      "hold_point_alpha": 253
+      "material_bottom_pixel_centre": 82.5,
+      "hold_point_alpha": 255
     },
     {
       "id": "lay_3",
       "path": "art/environment/scene_props/guest_book_contacts/zheng_slip_lay_3.png",
-      "sha256": "1654874984877f53ac230c77f829acf4729eb409df8c8f70dabc17ffe0241c33",
-      "normal_sha256": "1f61ad54d45bb71767137d5dcdbd14122e4d74968a9f4434766b0317b5982630",
+      "sha256": "31d18924aef3dd8a0ffeb31640da766c3de573b93ebfec0f3503aa1636fc263f",
+      "normal_sha256": "678d698036fb9fb89e97d37c7bc8fbc4ea5ccfa5e91395c8337ad8e442288dd9",
       "vertical_scale": 0.7075,
       "x_shear": 0.045,
       "inverse_affine": [
@@ -96,19 +96,19 @@
         -17.363957597173144
       ],
       "opaque_bbox_inclusive": [
+        6,
         15,
-        18,
-        79,
-        73
+        88,
+        77
       ],
-      "material_bottom_pixel_centre": 73.5,
-      "hold_point_alpha": 253
+      "material_bottom_pixel_centre": 77.5,
+      "hold_point_alpha": 255
     },
     {
       "id": "lay_4",
       "path": "art/environment/scene_props/guest_book_contacts/zheng_slip_lay_4.png",
-      "sha256": "c97652217f01d77332a24304c24f38028cfe59c12b4d7c8dfe17061cb1db7c0c",
-      "normal_sha256": "0988494f51b17714d3c0d7c49b62752d8e9eed19d8b4669ce745193a2888b399",
+      "sha256": "118865b46afcd59ac47968fc62241a8aeed9a8da03f24fd188739f660a40bfe6",
+      "normal_sha256": "4eada91a49ddc2dc60477b1e5766335f7335050eb8172d76a72ed0b74be3d559",
       "vertical_scale": 0.61,
       "x_shear": 0.06,
       "inverse_affine": [
@@ -120,19 +120,19 @@
         -26.852459016393443
       ],
       "opaque_bbox_inclusive": [
-        15,
-        21,
-        79,
-        69
+        5,
+        19,
+        89,
+        72
       ],
-      "material_bottom_pixel_centre": 69.5,
-      "hold_point_alpha": 253
+      "material_bottom_pixel_centre": 72.5,
+      "hold_point_alpha": 255
     },
     {
       "id": "lay_5",
       "path": "art/environment/scene_props/guest_book_contacts/zheng_slip_lay_5.png",
-      "sha256": "96d19cacaa7810851d073bc32877bd38f293ba4796e9b0e486a347c64658e7a5",
-      "normal_sha256": "b537a4bacd53c16c3aa25050ec95f6462f1c9a9f0928b4533afe7662cc9281dc",
+      "sha256": "f0795d4dd4bdd49f4301d40902b887c3bb1c9228b3e6dc500c75becbb82a200e",
+      "normal_sha256": "3c05dc3d499e25b8a322ae56a26775b7c3dcdf87336adcc6ca16cc7b6b1dd276",
       "vertical_scale": 0.5125,
       "x_shear": 0.075,
       "inverse_affine": [
@@ -144,19 +144,19 @@
         -39.95121951219513
       ],
       "opaque_bbox_inclusive": [
-        15,
-        25,
-        78,
-        65
+        5,
+        22,
+        89,
+        67
       ],
-      "material_bottom_pixel_centre": 65.5,
-      "hold_point_alpha": 253
+      "material_bottom_pixel_centre": 67.5,
+      "hold_point_alpha": 255
     },
     {
       "id": "lay_6",
       "path": "art/environment/scene_props/guest_book_contacts/zheng_slip_lay_6.png",
-      "sha256": "e7c794063fc4a67a85c28e72f7eca26a9310634f6d30116a7c067b12896d826a",
-      "normal_sha256": "3349ad84da7377e0546de88e0d213123062f9a6ddb14132301ff5f1af93dc54f",
+      "sha256": "b0753a73080de612240ad6270ab16a47866e19d1760deff811b6466ae7863be3",
+      "normal_sha256": "9ddc51a1c400b92f69fb4e679a398175e3eb523e8879ad160d902e7d537f7754",
       "vertical_scale": 0.41500000000000004,
       "x_shear": 0.09,
       "inverse_affine": [
@@ -168,19 +168,19 @@
         -59.20481927710843
       ],
       "opaque_bbox_inclusive": [
-        14,
-        28,
-        78,
-        60
+        4,
+        26,
+        90,
+        62
       ],
-      "material_bottom_pixel_centre": 60.5,
-      "hold_point_alpha": 254
+      "material_bottom_pixel_centre": 62.5,
+      "hold_point_alpha": 255
     },
     {
       "id": "lay_7",
       "path": "art/environment/scene_props/guest_book_contacts/zheng_slip_lay_7.png",
-      "sha256": "a3c082e9b11df7871b5bcf63b5261ec5bd98f575138f3debbb7f3b9feb3ced6f",
-      "normal_sha256": "e2e02fe2fe56c89cc22f9c88534e1fee5b29038a218c3fb9639fc960c75a9be8",
+      "sha256": "f2b1bd87688ba292f4921726cc1d03837548b156b9bd020e8e0e8e6cbc810018",
+      "normal_sha256": "22d87cc3d700e4d20c3f91e74cf47f89f58b84fabce36932dae20de21a22f4ee",
       "vertical_scale": 0.3175,
       "x_shear": 0.105,
       "inverse_affine": [
@@ -192,19 +192,19 @@
         -90.28346456692913
       ],
       "opaque_bbox_inclusive": [
-        14,
-        31,
-        78,
-        56
+        4,
+        30,
+        90,
+        57
       ],
-      "material_bottom_pixel_centre": 56.5,
-      "hold_point_alpha": 254
+      "material_bottom_pixel_centre": 57.5,
+      "hold_point_alpha": 255
     },
     {
       "id": "lay_8",
       "path": "art/environment/scene_props/guest_book_contacts/zheng_slip_lay_8.png",
-      "sha256": "01eee475e8b8a237cd09bc321e995ef11ee6e85b95d06cdb103c3ba19166c07a",
-      "normal_sha256": "f644e7ea728bad6240b5f03fa1e0ecb008ff4ee859f86f0ebef6742db6238469",
+      "sha256": "b9ced8888964ba2c2cb8a238ea04b76e4871a1d307c27ed1b52987eef3c996b5",
+      "normal_sha256": "8444f3aca7a5fed43c2a08de809ce2b3f4cd31d019ce1d118990d2c037558bd8",
       "vertical_scale": 0.21999999999999997,
       "x_shear": 0.12,
       "inverse_affine": [
@@ -216,12 +216,12 @@
         -148.9090909090909
       ],
       "opaque_bbox_inclusive": [
-        13,
-        35,
-        78,
-        51
+        3,
+        34,
+        90,
+        52
       ],
-      "material_bottom_pixel_centre": 51.5,
+      "material_bottom_pixel_centre": 52.5,
       "hold_point_alpha": 255
     }
   ]

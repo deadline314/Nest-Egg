@@ -30,9 +30,9 @@
    "path": "res://art/items/world/document.png",
    "pos": [
     360.0,
-    163.13802083333334
+    165.66731770833334
    ],
-   "scale": 0.19270833333333334,
+   "scale": 0.16380208333333332,
    "source_width": 96,
    "filter": "linear",
    "glow": false,

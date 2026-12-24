@@ -6,6 +6,7 @@ import math
 from pathlib import Path
 
 from build_ch1_story import actor
+from guest_ticket_staging import PAPER_FIT
 
 ROOT = Path(__file__).resolve().parents[2]
 ART = "res://art/environment/scene_props/rent_window_contacts/"
@@ -50,7 +51,7 @@ STAMP_BASE = [23.5, 50.5]
 STAMP_SCALE = WINDOW_SCALE * 0.7  # 章高約 0.07 倍身高；窗口原圖的章放大成了 17 公分
 STAMP_REST = [WINDOW_X + (35 + STAMP_BASE[0]) * WINDOW_SCALE - STAMP_BASE[0] * STAMP_SCALE,
               COUNTER_Y - STAMP_BASE[1] * STAMP_SCALE]
-PAPER_SCALE = ACTOR_SCALE * 9.0 / 96.0
+PAPER_SCALE = PAPER_FIT * ACTOR_SCALE * 9.0 / 96.0
 PAPER_X = 368.0
 PAPER_POINT = [48.0, 43.0]
 PAPER_STATE = json.loads((ROOT / "assets_src/pipeline/guest_book_contacts-receipt.json").read_text(encoding="utf-8"))["states"][-1]

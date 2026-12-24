@@ -1,7 +1,7 @@
 {
   "description": "NE-267: same-source geometric paper tilt states, no new model generation. Original source and approved character art are unchanged.",
   "source": "art/items/world/document.png",
-  "source_sha256": "8a64d648de1fe912de9f5ec5259bedab60a6a3c40ff3572186356253e8272862",
+  "source_sha256": "112af66f0d7fbee133e715aba09353f5e9088cbaea3cdf38ba12f4eebc381663",
   "source_generation_receipt": "assets_src/generated/world_items/document.json",
   "output": "art/environment/scene_props/guest_book_contacts",
   "canvas": [96, 96],

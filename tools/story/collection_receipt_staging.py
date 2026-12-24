@@ -1,6 +1,7 @@
 """Contact cues for the original S06 payment receipt."""
 
 from build_ch1_story import move
+from guest_ticket_staging import PAPER_FIT
 from rent_window_staging import ART, PAPER_PATH, PAPER_POINT, PAPER_STATE, STAMP_BASE, STAMP_GRIP
 
 
@@ -8,7 +9,7 @@ PAPER = "collection_paid_receipt"
 STAMP = "collection_receipt_stamp"
 MARK = "collection_receipt_mark"
 # Widths on the existing stage, normalized from the 96- and 49-pixel sources.
-PAPER_SCALE = 19.0 / 96
+PAPER_SCALE = PAPER_FIT * 19.0 / 96
 STAMP_SCALE = 12.0 / 49
 HAND_CONTACT = [79.5, 37.5]
 

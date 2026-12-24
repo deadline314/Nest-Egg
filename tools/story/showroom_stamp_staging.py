@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from build_ch1_story import actor, contact_shadow, stage, wait
+from guest_ticket_staging import PAPER_FIT
 from rent_window_staging import ART, PAPER_PATH, PAPER_POINT, PAPER_STATE, STAMP_BASE, STAMP_GRIP
 
 STAGE = "ch3_showroom_reception"
@@ -25,7 +26,7 @@ TABLE_Y = DESK_POS[1] + 95 * DESK_SCALE
 PAPER = "showroom_posted_notice"
 STAMP = "showroom_receipt_stamp"
 MARK = "showroom_receipt_mark"
-PAPER_SCALE = 0.24
+PAPER_SCALE = 0.24 * PAPER_FIT
 STAMP_SCALE = 0.25
 PAPER_POS = [329, TABLE_Y - PAPER_STATE["material_bottom_pixel_centre"] * PAPER_SCALE]
 STAMP_POS = [352 - STAMP_BASE[0] * STAMP_SCALE, TABLE_Y - STAMP_BASE[1] * STAMP_SCALE]

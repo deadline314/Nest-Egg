@@ -14,7 +14,8 @@ PROP = "zheng_meal_slip"
 PATH = "res://art/items/world/document.png"
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE_WIDTH = 96
-SCALE = 3.7 * 5.0 / SOURCE_WIDTH  # a 5-world-pixel paper, about 15 cm, relative to H=56
+PAPER_FIT = 0.85  # NE-617 的紙把畫布畫得比較滿（長邊 94 像素，原本 80），過場裡縮回原來的實際大小
+SCALE = PAPER_FIT * 3.7 * 5.0 / SOURCE_WIDTH  # a 5-world-pixel paper, about 15 cm, relative to H=56
 PAPER_POINT = [72, 42]
 HAND_POINT = json.loads((ROOT / "art_src/characters/guest_zheng/hand_contact.json").read_text(encoding="utf8"))["runtime_point"]
 START = [379.0, 153.0]
