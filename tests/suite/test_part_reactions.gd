@@ -28,6 +28,8 @@ func run() -> void:
 	await _test_chain()
 	await _test_cart()
 	await _test_cart_spares_owner()
+	await _test_cart_ram()
+	await _test_shield_throw()
 	await _test_shot_through()
 	await _test_rotor()
 	await _test_shock_reaches_the_pack()
@@ -271,7 +273,7 @@ func _test_every_reaction_runs_once() -> void:
 		for part: String in enemies[id]:
 			var entry: Dictionary = enemies[id][part]
 			var kind := str((entry.get("reaction", {}) as Dictionary).get("kind", ""))
-			if kind in ["", "drop_gun", "broken_scope", "fuel_jet", "crash_down", "limp_flight"] or id == "mimic":
+			if kind in ["", "drop_gun", "broken_scope", "fuel_jet", "crash_down", "limp_flight", "ram_cart"] or id == "mimic":
 				continue  # 這幾種在自己的測試裡
 			var enemy := spawn("res://data/enemies/%s.tres" % id, 38.0)
 			enemy.health.setup(500, 0.0)
@@ -548,6 +550,83 @@ func _test_cart_spares_owner() -> void:
 		thrown = thrown or escort._flight.active
 	check(cart.rolling and cart.global_position.x < escort.global_position.x + 20.0, "the cart rolls to where he stands")
 	check(not thrown and escort.health.current == unhurt, "his own cart does not run him down")
+	await end_level(level)
+
+
+## 押運手的棍子被打掉（NE-649）：改推手推車撞人，同伴也會被撞飛；煞車桿一斷，車就沒了，只剩空手。
+func _test_cart_ram() -> void:
+	await open_level(4.0)
+	var escort := spawn("res://data/enemies/ch2_escort.tres", 34.0)
+	escort.facing = -1
+	await physics_frames(10)
+	var cart: HandCart = escort.get(&"cart")
+	check(cart != null, "his handcart stands next to him")
+	if cart == null:
+		await end_level(level)
+		return
+	level.player.global_position.x = escort.global_position.x - 150.0
+	level.player.health.setup(99, 0.0)
+	_hit_part(escort, &"hand_front", 3, escort.facing)
+	check(escort.reaction != null and bool(escort.get(&"_disarmed")), "the baton is knocked out of his hand")
+	var grunt := spawn(GRUNT_PATH, 29.0)
+	var life := grunt.health.current
+	var unhurt := level.player.health.current
+	var fastest := 0.0
+	var apart := 0.0
+	for i in 480:
+		await physics_frames(1)
+		fastest = maxf(fastest, absf(cart.velocity.x))
+		if escort.reaction != null and escort.reaction._phase == &"ram":
+			apart = maxf(apart, absf(cart.handle_point().x - escort.global_position.x))
+		if level.player.health.current < unhurt:
+			break
+	check(fastest > 120.0 and not cart.rolling, "he runs at her behind the cart (%.0f px/s)" % fastest)
+	check(apart < 20.0, "his hands stay on the handle (%.1f px)" % apart)
+	check(level.player.health.current < unhurt, "the cart hits her")
+	check(_hurt(grunt, life), "and whoever of his own is in the way")
+	var info := hit(1, true, cart.global_position + Vector2(-60.0, -8.0))
+	info.contact_point = cart.brake_point()
+	info.knockback = Vector2(100.0, 0.0)
+	cart._hurtbox.receive(info)
+	await physics_frames(90)
+	check(cart.rolling and escort.reaction == null and escort.get(&"cart").rolling, "without the brake he has no cart, and fights with his fists")
+	check(float(escort.get(&"spec")["reach"]) < 20.0, "his bare hands do not reach as far")
+	await end_level(level)
+
+
+## 鎮暴員的盾（NE-649）：燈先閃、再熄，打爛了就丟過來，之後空手一次兩拳；總生命沒有少。
+func _test_shield_throw() -> void:
+	await open_level(4.0)
+	var rusher := spawn("res://data/enemies/shield_rusher.tres", 34.0)
+	rusher.facing = -1
+	level.player.global_position.x = rusher.global_position.x - 130.0
+	level.player.health.setup(99, 0.0)
+	await physics_frames(4)
+	var life := rusher.health.current
+	var whole: Texture2D = rusher.get(&"_carried").texture
+	var shots := 0
+	while rusher.reaction == null and shots < 20:
+		shots += 1
+		_hit_part(rusher, &"chest", 1, rusher.facing)
+		if shots == 7:
+			check(rusher.get(&"_carried").texture != whole, "the shield cracks before it gives")
+		await physics_frames(1)
+	check(shots == 9 and rusher.health.current == life, "it takes nine shots and costs him no life (%d)" % shots)
+	var unhurt := level.player.health.current
+	var flew := false
+	for i in 120:
+		await physics_frames(1)
+		flew = flew or not level.find_children("*", "ThrownShield", true, false).is_empty()
+	check(flew and level.player.health.current < unhurt, "he throws the broken shield at her")
+	check(rusher.rig.contact_surface(&"riot_shield") == null and not rusher.call(&"_guard_active"), "and has nothing to hide behind any more")
+	level.player.global_position.x = rusher.global_position.x - 60.0
+	unhurt = level.player.health.current
+	var states := {}
+	for i in 240:
+		await physics_frames(1)
+		states[rusher.fsm.current] = true
+	check(states.has(&"fists") and states.has(&"punch") and not states.has(&"charge"), "then he comes with his fists (%s)" % [states.keys()])
+	check(level.player.health.current < unhurt, "and they land")
 	await end_level(level)
 
 

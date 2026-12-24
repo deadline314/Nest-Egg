@@ -18,7 +18,7 @@ const SCENES := {
 	"sweeper": {"at": 6.0, "facing": 1, "hit": &"neck", "friends": [11.0], "after": 3.0, "ready": 0.05},
 	"stalker": {"at": 9.0, "facing": -1, "hit": &"hip", "after": 5.0, "dark": true},
 	"collector_caller": {"at": 10.0, "facing": -1, "hit": &"phone", "after": 3.0, "wait_for": &"call"},
-	"drone": {"at": 9.0, "facing": -1, "hit": &"wing_near", "friends": [10.0], "after": 2.6, "up": 42.0},
+	"drone": {"at": 9.0, "facing": -1, "hit": &"wing_near", "friends": [10.0], "after": 6.0, "up": 42.0},
 	"reclaimer": {"at": 11.0, "facing": -1, "hit": &"head", "after": 4.4},
 	"shaft_bat": {"at": 9.0, "facing": -1, "hit": &"wing_near", "after": 2.4, "up": 48.0},
 	"searchlight_drone": {"at": 9.0, "facing": -1, "hit": &"thruster_near", "friends": [10.0], "after": 2.6, "up": 95.0},
@@ -37,11 +37,13 @@ const SCENES := {
 	"collector_brute": {"at": 9.0, "facing": -1, "hit": &"cash_pouch", "gang": {"collector_gunner": 11.5, "collector_brute": 13.5}, "after": 4.4, "ready": 0.05},
 	"collector_gunner": {"at": 9.0, "facing": -1, "hit": &"neck_chain", "after": 2.6},
 	"ch2_escort": {"at": 4.0, "facing": 1, "hit": &"brake", "friends": [9.5], "after": 4.2, "ready": 0.35},
+	"escort_ram": {"id": "ch2_escort", "at": 11.0, "facing": -1, "hit": &"hand_front", "friends": [6.0], "after": 9.0, "life": 50},
+	"shield_throw": {"id": "shield_rusher", "at": 11.0, "facing": -1, "hit": &"chest", "friends": [5.0], "after": 7.5, "life": 50},
 	"ch2_bill_thrower": {"at": 9.0, "facing": -1, "hit": &"hand_front", "after": 3.4},
 }
 ## 沒有反應元件、用自己的狀態演的。
 const OWN_STATES: Array[StringName] = [&"fall", &"flipped", &"beached"]
-const LONGEST := 12.0
+const LONGEST := 16.0
 
 var _wanted: PackedStringArray = ["grunt", "sniper", "flamer"]
 var _zoom := 0.0
@@ -73,7 +75,7 @@ func _show_part(id: String, scene: Dictionary) -> void:
 	await _stand()
 	if scene.has("beam"):
 		_beam(_x + float(scene["at"]) * TILE, _floor - float(scene["beam"]))
-	var foe := spawn_enemy("res://data/enemies/%s.tres" % id.trim_suffix("_roof").trim_suffix("_dies"), _x / TILE + float(scene["at"]), _floor - float(scene.get("up", 0.0)))
+	var foe := spawn_enemy("res://data/enemies/%s.tres" % str(scene.get("id", id)).trim_suffix("_roof").trim_suffix("_dies"), _x / TILE + float(scene["at"]), _floor - float(scene.get("up", 0.0)))
 	foe.facing = int(scene["facing"])
 	if scene.has("life"):
 		foe.health.setup(int(scene["life"]), 0.0)

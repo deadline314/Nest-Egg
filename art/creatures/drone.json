@@ -29,7 +29,7 @@
     {"part": "wing_far", "prop": "rot", "base": -0.35, "amp": 1.0, "freq": 24, "phase": 1.6},
     {"part": "body", "prop": "rot", "base": -0.3, "amp": 0.05, "freq": 3.0}]},
   "limp": {"root": {"bob_amp": 1.2, "bob_freq": 3.4}, "channels": [
-    {"part": "wing_near", "prop": "rot", "base": 1.75, "amp": 0.16, "freq": 7.0},
+    {"part": "wing_near", "prop": "rot", "base": 2.6, "amp": 0.24, "freq": 1.9},
     {"part": "wing_far", "prop": "rot", "base": -0.35, "amp": 1.0, "freq": 27, "phase": 1.6},
     {"part": "body", "prop": "rot", "base": 0.05, "amp": 0.08, "freq": 2.6}]},
   "limp_dive": {"root": {"bob_amp": 0.0}, "channels": [

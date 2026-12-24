@@ -12,6 +12,7 @@ const STOP_GAP := 10.0
 var _baton_texture: Texture2D
 var cart: HandCart
 var _cart_tried := false
+var _disarmed := false  ## 棍子被打掉了（NE-649）：撿不回來
 
 
 func _setup_states() -> void:
@@ -48,6 +49,24 @@ func _on_cart_released(info: DamageInfo) -> void:
 	PartReaction.start(self, (data.behavior_params["cart"] as Dictionary).merged({"cart": cart}), info)
 
 
+## 棍子從手上飛出去；之後空手打，搆不遠也衝不遠。
+func lose_baton(way: float) -> void:
+	if _disarmed:
+		return
+	if _baton_texture != null and rig != null:
+		var angle := _hand_dir().angle()
+		var art := Transform2D(angle, BATON_RECT.size / _baton_texture.get_size(), 0.0, to_global(_hand_point()))
+		var baton := RigDebris.spawn(_baton_texture, art, BATON_RECT.position * _baton_texture.get_size() / BATON_RECT.size, Vector2(way * 110.0, -190.0))
+		if baton != null:
+			baton.lie_flat(true)
+			if not Fx.add_world_node(baton):
+				baton.cancel()
+	_disarmed = true
+	spec = spec.merged(data.behavior_params.get("bare_hands", {}), true)
+	Fx.sparks(to_global(_hand_point()), Palette.WARNING, 4, 130.0, 0.2)
+	Sfx.play(&"mat_metal", -6.0, 0.08)
+
+
 func _strike_enter() -> void:
 	super._strike_enter()
 	Fx.dust(global_position, 6, 80.0)
@@ -70,6 +89,8 @@ func _rig_state(input: RigInput) -> void:
 
 ## 短棍：前手握著，蓄力時棍頭發紅、突進時拉一道殘影。
 func _draw_held(on: CanvasItem) -> void:
+	if _disarmed:
+		return
 	var from := _hand_point()
 	var dir := _blade_carry(_hand_dir())
 	var tip := from + dir * BATON_LENGTH
@@ -83,4 +104,4 @@ func _draw_held(on: CanvasItem) -> void:
 
 
 func _weapon_tip() -> Vector2:
-	return _hand_point() + _blade_carry(_hand_dir()) * BATON_LENGTH
+	return _hand_point() if _disarmed else _hand_point() + _blade_carry(_hand_dir()) * BATON_LENGTH

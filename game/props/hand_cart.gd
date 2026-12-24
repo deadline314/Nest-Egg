@@ -1,7 +1,7 @@
 class_name HandCart
 extends CharacterBody2D
 ## 押運手停在旁邊的手推車（NE-610）：打中橘色的煞車桿，或把整車貨打到鬆動，車就自己滑出去，順著坡加速、撞倒路上的敵人。
-## 撞停時前輪脫落。車不擋人；滑出去以後子彈也不再打到它。
+## 撞停時前輪脫落。押運手的棍子被打掉之後會推著它撞人（NE-649）。車不擋人；滑出去以後子彈也不再打到它。
 
 signal released(info: DamageInfo)
 
@@ -22,6 +22,8 @@ const FASTEST := 260.0
 const HURTS_FROM := 60.0
 const TIP := 0.07  # 前輪掉了，前面的底板落到地上
 const TOUGH := 3
+const PUSH_GRIP := 560.0  # 有人推的時候多快加到要的速度
+const SWING_SECONDS := 0.42
 
 ## 把手在左邊是 1，在右邊是 -1。
 var side := 1
@@ -35,6 +37,8 @@ var _hurtbox := Hurtbox.new()
 var _ram := ContactHitbox.new()
 var _shake := 0.0
 var _held := false
+var _pushed := 0.0  # 這一格有人用多快的速度推（NE-649）；沒有人推就自己停下來
+var _shove := ContactHitbox.new()  # 被人推著的時候才撞得到主角
 var _beside: Array[Hurtbox] = []  # 車的主人，和煞車斷的時候就站在車邊的人：車不撞他們
 
 
@@ -102,6 +106,11 @@ func _ready() -> void:
 	_ram.launch.wall_damage = 1
 	_ram.launch.body_damage = 1
 	_ram.launch.fall_damage = 1
+	add_child(_shove)
+	_shove.setup(Combat.Team.ENEMY, 1, &"escort_cart", Vector2(SIZE.x, 30.0), Vector2(0.0, -18.0))
+	_shove.knockback_force = 210.0
+	_shove.repeat_every = 0.8
+	_shove.active = false
 
 
 func handle_point() -> Vector2:
@@ -115,6 +124,33 @@ func brake_point() -> Vector2:
 ## 有人抓住把手：很快停下來。
 func grab() -> void:
 	_held = true
+
+
+## 推著車往前（把手的反方向）走；每個物理格叫一次，不叫就停下來。
+func push(speed: float) -> void:
+	_pushed = side * speed
+
+
+## 抓著把手把車甩過來，換一邊推。
+func swing_round() -> void:
+	side = -side
+	Sfx.play(&"rattle", -8.0, 0.1)
+	var swing := create_tween().set_trans(Tween.TRANS_SINE)
+	swing.tween_property(_look, ^"scale:x", float(side), SWING_SECONDS)
+	swing.parallel().tween_property(_look, ^"position:y", -2.0, SWING_SECONDS * 0.5)
+	swing.tween_property(_look, ^"position:y", 0.0, 0.08)
+
+
+## 要被推出去之前，整車貨抖一下。
+func rattle() -> void:
+	_shake = 1.0
+	Sfx.play(&"rattle", -6.0, 0.08)
+
+
+## 車頭前面還有地可以走。
+func clear_ahead() -> bool:
+	var at := global_position + Vector2(side * (SIZE.x * 0.5 + 6.0), 0.0)
+	return not get_world_2d().direct_space_state.intersect_ray(PhysicsRayQueryParameters2D.create(at + Vector2(0.0, -10.0), at + Vector2(0.0, 14.0), Layers.SOLID)).is_empty()
 
 
 func _piece(art: String, pivot: Vector2, at: Vector2) -> Sprite2D:
@@ -161,19 +197,22 @@ func _physics_process(delta: float) -> void:
 		velocity.x += get_floor_normal().x * GRAVITY * 0.5 * delta
 		velocity.x = clampf(move_toward(velocity.x, 0.0, (HELD_DRAG if _held else DRAG) * delta), -FASTEST, FASTEST)
 	elif is_on_floor():
-		velocity.x = move_toward(velocity.x, 0.0, 700.0 * delta)
+		velocity.x = move_toward(velocity.x, _pushed, (700.0 if _pushed == 0.0 else PUSH_GRIP) * delta)
 	var speed := velocity.x
 	move_and_slide()
-	_ram.active = rolling and absf(velocity.x) > HURTS_FROM
+	_ram.active = (rolling or _pushed != 0.0) and absf(velocity.x) > HURTS_FROM
+	_shove.active = _pushed != 0.0 and _ram.active
 	for wheel in _wheels:
 		wheel.rotation += velocity.x * side * delta / WHEEL_RADIUS
-	if rolling and not broken and is_on_wall() and absf(speed) > HURTS_FROM:
+	if (rolling or _pushed != 0.0) and not broken and is_on_wall() and absf(speed) > HURTS_FROM:
 		_crash(speed)
+	_pushed = 0.0
 
 
 ## 撞上牆：彈回一點，前輪脫落滾走，車頭落地。
 func _crash(speed: float) -> void:
 	broken = true
+	_hurtbox.enabled = false
 	_shake = 1.0
 	velocity.x = -speed * 0.25
 	Sfx.play(&"mat_metal", -2.0, 0.06)

@@ -3,6 +3,7 @@ extends Enemy
 ## 正面的盾會擋開子彈與近戰（外觀有手持盾就用手持盾，否則用前臂伸縮板）。發現玩家後原地蓄力，接著高速衝撞。
 ##       撞到牆會暈眩並「盾牌失效」；衝過頭則煞車轉身。
 ## 應對：跳過或用衝刺（無敵）穿越 → 從背後攻擊，或誘導牠撞牆再輸出；爆炸與終結技無視盾牌。
+## 盾會被打爛（NE-649，資料的 behavior_params.shield）：燈先閃、再熄，最後他把破盾丟過來，之後空手一次兩拳，每一拳都可以格擋。
 
 const SKID_TIME := 0.55
 const DAZE_TIME := 1.8
@@ -13,11 +14,28 @@ var _plate := ShieldSurface.new()
 const SHIELD_DROP_FRONT := 45.0
 const SHIELD_DROP_BEHIND := 130.0
 const SHIELD_BLOWN := 200.0
+## 盾剩幾成時燈開始閃、幾成時熄掉並換成裂開的樣子。
+const SHIELD_FLICKER := 0.65
+const SHIELD_DARK := 0.35
+const PUNCH_FROM := 27.0  ## 離目標多近開始出拳
+const PUNCH_RUN := 88.0
+const PUNCH_WINDUP := 0.45
+const PUNCH_SECONDS := 0.72
+const PUNCH_STEP := 62.0
+const PUNCH_REST := 0.75
+const PUNCH_SIZE := Vector2(18.0, 16.0)
+const PUNCH_AT := Vector2(17.0, -33.0)
+## 兩拳各在出拳時間的哪一段打得到人。
+const PUNCHES := [Vector2(0.16, 0.28), Vector2(0.52, 0.66)]
 ## 外觀自帶的手持盾（例如鎮暴員的 riot_shield 零件）：有的話就顯示它，不畫前臂偏折板的伸縮滑軌
 ## （滑軌在遊戲倍率下讀起來像舉著一根長棍，NE-474）。沒有手持盾的外觀才退回偏折板。
 var _carried: Node2D
 ## 盾被重彈轟掉了（NE-593）：撿不回來，正面從此擋不住。
 var _shield_lost := false
+var _shield_full := 0.0  ## 盾挨多少才爛；0＝打不爛
+var _shield_left := 0.0
+var _fist: ContactHitbox
+var _punched := 0
 
 
 func _physics_process(delta: float) -> void:
@@ -35,7 +53,13 @@ func _physics_process(delta: float) -> void:
 func _show_carried(active: bool) -> void:
 	for child in _carried.get_children():
 		if child is CanvasItem:
-			(child as CanvasItem).visible = active
+			(child as CanvasItem).visible = active and _lamps_on()
+
+
+## 盾快爛的時候燈會閃，再打就熄。
+func _lamps_on() -> bool:
+	var left := 1.0 if _shield_full <= 0.0 else _shield_left / _shield_full
+	return left > SHIELD_FLICKER or left > SHIELD_DARK and sin(_anim_time * 31.0) * sin(_anim_time * 11.7) > -0.15
 
 
 ## 有沒有在用外觀自帶的手持盾（測試用）。
@@ -58,6 +82,18 @@ func _take_launch(info: DamageInfo) -> void:
 		_carried = null
 
 
+## 把盾丟向目標；手上從此沒有盾。
+func throw_shield(speed: float) -> void:
+	_shield_lost = true
+	if _carried == null:
+		return
+	var aim := _target_point() - _carried.global_position
+	var push := Vector2(facing * speed, clampf(aim.y / maxf(0.15, absf(aim.x) / speed) - ThrownShield.FALL * 0.5 * absf(aim.x) / speed, -90.0, 90.0))
+	if ThrownShield.from_rig(rig, hurtbox, push, get_parent()) != null:
+		Sfx.play(&"melee_swing", -3.0, 0.08)
+	_carried = null
+
+
 func _rig_state(input: RigInput) -> void:
 	input.shield_pose_weight = _plate.extension
 	input.hand_grip_back = _plate.extension > 0.0
@@ -76,12 +112,21 @@ func _setup_states() -> void:
 	fsm.add(&"charge", _charge_tick, _charge_enter, _charge_exit)
 	fsm.add(&"skid", _skid_tick)
 	fsm.add(&"dazed", _dazed_tick, _dazed_enter)
+	fsm.add(&"close_in", _close_in_tick)
+	fsm.add(&"fists", _fists_tick, _fists_enter)
+	fsm.add(&"punch", _punch_tick, _punch_enter, _punch_exit)
+	fsm.add(&"breathe", _breathe_tick)
 	fsm.start(&"patrol")
+	if _carried != null:
+		_shield_full = float((data.behavior_params.get("shield", {}) as Dictionary).get("life", 0.0))
+		_shield_left = _shield_full
 
 
 func _on_stunned() -> void:
 	if fsm.is_in(&"charge") or fsm.is_in(&"windup"):
 		fsm.transition(&"skid")
+	elif fsm.is_in(&"fists") or fsm.is_in(&"punch"):
+		fsm.transition(&"breathe")
 
 
 ## 正面（面向方向）來的攻擊會被格擋；暈眩時盾牌失效。
@@ -99,6 +144,7 @@ func _on_blocked(info: DamageInfo) -> void:
 	super._on_blocked(info)
 	if _carried != null:
 		Fx.impact(_carried.global_position, Vector2(facing, -0.3), Palette.WARNING, 5)
+		_wear_shield(info)
 		return
 	var origin := to_local(_center() + Vector2(facing * data.body_size.x * 0.6, 0))
 	var elbow := anchor_node(&"arm_back_lower")
@@ -110,11 +156,31 @@ func _on_blocked(info: DamageInfo) -> void:
 	Fx.impact(to_global(mark), Vector2(facing, -0.3), Palette.WARNING, 5)
 
 
+func _wear_shield(info: DamageInfo) -> void:
+	if _shield_full <= 0.0 or _shield_left <= 0.0:
+		return
+	var before := _shield_left
+	_shield_left = maxf(0.0, _shield_left - info.amount)
+	if before > _shield_full * SHIELD_DARK and _shield_left <= _shield_full * SHIELD_DARK:
+		Sfx.play(&"enemy_shield_absorb", -2.0)
+		Fx.sparks(_carried.global_position, Palette.WARNING, 9, 150.0, 0.35)
+		_show_broken()
+	if _shield_left <= 0.0:
+		PartReaction.start(self, data.behavior_params["shield"], info)
+
+
+## 換成裂開的盾：和原圖同框，圖沒有就照舊。
+func _show_broken() -> void:
+	var path := str((data.behavior_params["shield"] as Dictionary).get("broken_art", ""))
+	if path != "" and ResourceLoader.exists(path):
+		_carried.set(&"texture", LitTextures.load_texture(path))
+
+
 func _patrol_tick(delta: float) -> void:
 	_cooldown = maxf(0.0, _cooldown - delta)
 	_patrol(data.move_speed)
 	if _cooldown <= 0.0 and _token_free() and _can_see_target(data.detect_range, 40.0):
-		fsm.transition(&"windup")
+		fsm.transition(&"close_in" if _shield_lost else &"windup")
 
 
 func _windup_enter() -> void:
@@ -173,6 +239,71 @@ func _dazed_tick(delta: float) -> void:
 	if fsm.time_in_state >= DAZE_TIME:
 		_face_target()
 		_cooldown = _scaled_cooldown(data.attack_cooldown)
+		fsm.transition(&"patrol")
+
+
+# ---------------------------------------------------------------------------
+# 盾沒了：跑到面前，一次兩拳（NE-649）
+# ---------------------------------------------------------------------------
+
+func _close_in_tick(_delta: float) -> void:
+	_face_target()
+	if not _has_line_of_sight() or _distance_to_target() > data.detect_range * 1.3:
+		fsm.transition(&"patrol")
+	elif absf(_target().global_position.x - global_position.x) <= PUNCH_FROM:
+		fsm.transition(&"fists")
+	else:
+		velocity.x = facing * PUNCH_RUN if _can_step(facing) else 0.0
+
+
+func _fists_enter() -> void:
+	velocity.x = 0.0
+	_start_telegraph(PUNCH_WINDUP)
+
+
+func _fists_tick(_delta: float) -> void:
+	velocity.x = 0.0
+	if not is_telegraphing():
+		fsm.transition(&"punch")
+
+
+func _punch_enter() -> void:
+	_punched = 0
+	if _fist == null:
+		_fist = ContactHitbox.new()
+		add_child(_fist)
+		_fist.setup(Combat.Team.ENEMY, 1, &"rusher_punch", PUNCH_SIZE)
+		_fist.knockback_force = 90.0
+		_fist.repeat_every = PUNCH_SECONDS * 0.25
+	_fist.resize(PUNCH_SIZE, Vector2(facing * PUNCH_AT.x, PUNCH_AT.y))
+	_fist.active = false
+
+
+func _punch_tick(_delta: float) -> void:
+	var t := fsm.time_in_state / PUNCH_SECONDS
+	var out := false
+	for i in PUNCHES.size():
+		var span: Vector2 = PUNCHES[i]
+		if t >= span.x and t <= span.y:
+			out = true
+			if _punched == i:
+				_punched += 1
+				Sfx.play(&"melee_swing", -7.0, 0.1)
+	_fist.active = out
+	velocity.x = facing * PUNCH_STEP if out and _can_step(facing) else 0.0
+	if t >= 1.0:
+		fsm.transition(&"breathe")
+
+
+func _punch_exit() -> void:
+	_fist.active = false
+
+
+func _breathe_tick(delta: float) -> void:
+	velocity.x = move_toward(velocity.x, 0.0, 600.0 * delta)
+	if fsm.time_in_state >= PUNCH_REST:
+		_face_target()
+		_cooldown = _scaled_cooldown(0.3)
 		fsm.transition(&"patrol")
 
 
