@@ -18,3 +18,4 @@ steam_wisp_size = Vector2(3.9, 10.11)
 steam_wisp_strength = 0.8
 category = &"scene"
 wall_shadow = true
+impacts = PackedStringArray("light")

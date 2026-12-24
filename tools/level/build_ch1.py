@@ -954,7 +954,8 @@ def build_booth_alley():
     a.prop('anchor_phone_booth__poster_wall', 28, y=19)
     # 路燈只留電話亭那一盞（BG-148）：原本五格內立了兩根；落水管接到屋簷，水才有地方來。
     a.prop('anchor_phone_booth__gutter_downpipe', 20)
-    a.prop('pipe_vertical', 20, y=14, dx=6, dy=4, support='wall')
+    for y in (13, 14):
+        a.prop('pipe_vertical', 20, y=y, dx=6, dy=4, support='wall')
     a.lamp(26, 11)
     a.zone(0, 'alley_calm')  # 安全的小巷：和街道同一片夜色，但光較平、沒有閃電
     # 一棟一棟排好的樓（BG-114）：巷子是街道那幾棟樓的背面，用街道同一套牆（原本的捲門牆與公寓牆的零件與顏色）。
@@ -1193,11 +1194,15 @@ def build_lounge():
     a.prop('revival_lounge__hat_coat_rack', 46)
     # 六項第 3 項（BG-124）：每個畫面寬一件自己會動、一件碰到會動。進門的座位旁一台冒熱氣的餐車（給休息的人吃），
     # 吧台另一頭多一組圓桌凳（凳子被撞到會晃）。
-    a.prop('revival_lounge__meal_cart', 13)
+    a.prop('revival_lounge__meal_cart', 18)   # 推在圓桌旁邊（BG-148）：原本跟桌子疊在一起
     a.prop('revival_lounge__round_table_stools', 35)
-    a.prop('revival_lounge__neon_glass_sign', 10, y=13)
-    for x in (10, 24, 38, 50):
-        a.lamp(x, 11)
+    a.prop('revival_lounge__neon_glass_sign', 18, y=13)
+    # 燈一盞照一組座位（BG-148）：卡座、點唱機、右邊的圓桌、出口；原本霓虹杯掛在吊燈正下方、菜單上壓著燈管、出口是一盞警示紅燈。
+    a.fixed_lamps({(8, 11): 'tin_shade_bulb', (22, 11): 'tin_shade_bulb', (35, 11): 'tin_shade_bulb'})
+    a.fixed_lamps({(50, 13): 'bulkhead_wall'}, energy=1.1)
+    # 兩扇臨街的窗：外面在下雨，才看得出這是街邊的店，不是倉庫。
+    for x in (14, 43):
+        a.prop('factory_office__blinds_rain_window', x, y=15, support='wall')
     a.zone(0, 'lounge_safe')  # 復原館是安全區：亮級，進來明顯比街上亮
     return a
 
@@ -1237,7 +1242,7 @@ def build_prologue():
     # 擋彈牆在低靶後面；全部在主角站位之後或牆上，不擋瞄準。
     a.prop('floor_marking', 45)
     a.prop('pawnshop_front__range_bench', 49, dx=2)   # 桌面在凜的腰（0.55 身高）；擺在第 48 欄的牆柱右邊，靶紙架掛在桌子上方
-    a.prop('pawnshop_front__range_target_rack', 50, y=14, support='wall')
+    a.prop('pawnshop_front__range_target_rack', 50, y=16, support='wall')
     a.prop('pawnshop_front__range_backstop', 60)
     # 訓練器區：橡膠靶、訓練器、衝刺線
     a.stand(72, '④')
@@ -1249,14 +1254,13 @@ def build_prologue():
     a.prop('pawnshop_front__trainer_power_cart', 94)
     a.prop('floor_marking', 101)
     a.prop('pawnshop_front__crate_pile', 112)
-    # 六項第 3 項（BG-124）：店裡與試貨區每個畫面寬一件自己會動、一件碰到會動——天花板垂下來的燈泡（晃）、
+    # 六項第 3 項（BG-124）：店裡與試貨區每個畫面寬一件自己會動、一件碰到會動——
     # 工作桌上收音機的燈（閃）、櫃台邊掛外套的衣帽架與試貨區的長凳、靶架（碰到會動），後門邊一個傘桶。
-    for x in (16, 62, 82, 100):
-        a.prop('pawnshop_front__hanging_bulb', x, y=11, support='wall')
+    # 每一站本來就有吊燈，旁邊多掛的四顆燈泡拿掉了（BG-148）：電線沒接到天花板，懸在半空。
     a.prop('radio_workbench__cassette_deck', 27, dy=-31, support='prop', support_id='pawnshop_front__arms_workbench', support_x=26)
     a.prop('revival_lounge__hat_coat_rack', 33, dx=4)   # 站在混凝土台旁的地上，不站在台上
     a.prop('pawnshop_front__range_bench', 68, dx=8)   # 老K身邊；離開第 72 欄的牆柱
-    a.prop('pawnshop_front__range_target_rack', 86, y=14, support='wall')
+    a.prop('pawnshop_front__range_target_rack', 86, y=16, support='wall')
     a.prop('harbor_street__umbrella_stand', 106)
     # 讓試貨區一眼看得出是當舖後面試槍的地方（BG-124）：射擊線邊一座擺著待試槍的槍架，
     # 訓練器那頭一個鎖著收進來還沒試的槍的櫃子。紅磚牆不加水管：兩頭只能斷在牆中間，還會壓到牆上掛的東西。
@@ -1297,7 +1301,7 @@ def build_handoff():
     a.prop('clinic__quote_plaque', 26, y=14, support='wall')
     a.prop('harbor_street__restore_queue_sign', 39)
     # 傘桶拿掉（NE-462）：傘桶是當舖門口禾留下的規矩，到處都放就不特別了；這裡也在暗處看不見。
-    a.fixed_lamps({(36, 13): 'bulkhead_wall'})   # 屋簷下的壁燈（BG-148）：原本立了一根街上的路燈桿
+    a.fixed_lamps({(41, 13): 'bulkhead_wall'}, energy=1.3)   # 屋簷下的壁燈（BG-148）：原本立了一根街上的路燈桿
     a.zone(0, 'market')
     a.features = {'landmark': '藍燈交接櫃（x=18）：雨棚下唯一亮著的櫃子，旁邊是復原館的門'}
     return a
@@ -1647,7 +1651,7 @@ THEMES = {
     'booth_alley': ('asphalt', ['shutter_block', 'apartment'], None, 0.22, 'sky_storm_steel', ['anchor_phone_booth', 'rain_chase_alley']),
     'warehouse': ('concrete', ['warehouse'], 'hangar_wall', 0.0, 'sky_storm_steel', ['dock_warehouse', 'abandoned_factory', 'mezzanine', 'sluice_hall', 'door_parts']),
     'vault': ('concrete', ['warehouse'], 'hangar_wall', 0.0, 'sky_storm_steel', ['dock_warehouse', 'abandoned_factory', 'mezzanine', 'sluice_hall', 'factory_office']),
-    'lounge': ('facility_floor', ['facility_wall'], 'lounge_wall', 0.0, 'sky_storm_steel', ['revival_lounge']),   # 牆照過場舞台：暖色木牆（NE-462）
+    'lounge': ('facility_floor', ['facility_wall'], 'lounge_wall', 0.0, 'sky_storm_steel', ['revival_lounge', 'factory_office']),   # 牆照過場舞台：暖色木牆（NE-462）
     'prologue': ('prologue_concrete', ['shopfront', 'brick_block'], 'brick', 0.0, 'sky_storm_steel', ['pawnshop_front', 'pawnshop_kitchen', 'harbor_street', 'radio_workbench', 'revival_lounge', 'weapon_racks']),
     'handoff': ('asphalt', ['facility_wall', 'shutter_block'], None, 0.0, 'sky_storm_steel', ['clinic', 'revival_lounge', 'harbor_street', 'handoff']),
     'stall': ('asphalt', ['shopfront', 'shutter_block'], None, 0.22, 'sky_misty_dawn', ['dawn_noodle_stall']),
@@ -2026,6 +2030,7 @@ def _v2_area(old):
 
 def build_rooftop():
     area = _v2_area(_build_rooftop_v1())
+    next(p for p in area.props if p['id'] == 'rooftop__dish_pair')['x'] = 18   # 收訊碟移到前面沒有踏板柱子擋住的地方（BG-148）
     # 會塌的走道（NE-420，玩法線的示範）：三段踏板與一格會塌的走道。
     for x0, x1, y in ((9, 11, 47), (14, 15, 44), (30, 32, 44)):
         area.platform(x0, x1, y)
@@ -2468,19 +2473,19 @@ def main():
         extra.update(DEPTH_EXTRA.get(a.id, {}))  # 只給第一章自己的區域（第二章也有 pawnshop、rooftop）
         a.grid.write(a.id, (LEVEL_DIR, f'{PREFIX}_{a.id}_map.json'), extra)
     by_id = {a.id: a for a in areas}
-    write_level(by_id['prologue'], display_name='巢蛋當舖（試貨）', skip_portal='&"prologue_exit"',
+    write_level(by_id['prologue'], scenery_reacts='true', display_name='巢蛋當舖（試貨）', skip_portal='&"prologue_exit"',
                 skip_flags='PackedStringArray("ch1_prologue_skipped", "ch1_prologue_exit")', skip_label='"略過序章"',
                 skip_note='"直接回店裡吃晚飯，操作說明在暫停選單。"',
                 skip_label_i18n='Dictionary[String, String]({"ja": "序章をスキップ", "en": "Skip prologue"})',
                 skip_note_i18n='Dictionary[String, String]({"ja": "店に戻って夕食へ。操作説明はポーズ画面にある。", "en": "Return to the shop for dinner. Controls are in the pause menu."})')
     write_level(by_id['pawnshop'], show_card=True, display_name='當舖')
-    write_level(by_id['rooftop'])
+    write_level(by_id['rooftop'], scenery_reacts='true')
     write_level(by_id['street'], scenery_reacts='true')
     write_level(by_id['booth_alley'], scenery_reacts='true')
     write_level(by_id['warehouse'], restrained_view_columns='Vector2i(3, 19)', scenery_reacts='true')
     write_level(by_id['vault'], scenery_reacts='true')
     write_level(by_id['handoff'], scenery_reacts='true')
-    write_level(by_id['lounge'])
+    write_level(by_id['lounge'], scenery_reacts='true')
     write_level(by_id['stall'], scenery_reacts='true')
     # 天亮的當舖：同一張地圖，換光影與進場後結束本章。
     dawn = build_pawnshop()

@@ -121,7 +121,7 @@
     {"id": "rooftop__stairwell_hut", "x": 1, "ground": false, "y": 49, "dy": 0.0},
     {"id": "rooftop__rusty_water_tank", "x": 44, "ground": false, "y": 49, "dy": 0.0},
     {"id": "rooftop__antenna_forest", "x": 64, "ground": false, "y": 49, "dy": 0.0},
-    {"id": "rooftop__dish_pair", "x": 9, "ground": false, "y": 49, "dy": 0.0},
+    {"id": "rooftop__dish_pair", "x": 18, "ground": false, "y": 49, "dy": 0.0},
     {"id": "rooftop__rain_collecting_barrel", "x": 6, "dx": 5, "ground": false, "y": 49, "dy": 0.0},
     {"id": "rooftop__torn_umbrella_tea", "x": 37, "dx": 6, "ground": false, "y": 49, "dy": 0.0},
     {"id": "rooftop__folding_chairs_boxes", "x": 34, "ground": false, "y": 49, "dy": 0.0},

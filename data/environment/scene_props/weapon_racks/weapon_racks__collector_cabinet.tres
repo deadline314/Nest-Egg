@@ -9,3 +9,4 @@ display_name = "收帳人的槍櫃"
 texture = "res://art/environment/scene_props/weapon_racks/weapon_racks__collector_cabinet.png"
 size = Vector2(41.8, 58)
 category = &"scene"
+impacts = PackedStringArray("metal", "bell")

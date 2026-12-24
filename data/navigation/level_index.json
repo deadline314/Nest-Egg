@@ -24,7 +24,7 @@
 			"height": 24.0,
 			"id": "ch1_lounge",
 			"layout_path": "res://data/levels/ch1_lounge_map.json",
-			"sha256": "ff6a66a5663f4267f7e50f61f8809ba151b6edf3c5692b5ee3107c4c13948d08",
+			"sha256": "b1db2d3ab01d1d21d649667f9944f787fdfc020b5c37056fde5c96eaaa5a04d9",
 			"tile_size": 16.0
 		},
 		{
@@ -51,7 +51,7 @@
 			"height": 24.0,
 			"id": "ch1_prologue",
 			"layout_path": "res://data/levels/ch1_prologue_map.json",
-			"sha256": "a8e801ce4d6241520d8f25cc625f23e376927f8754ec835d717b63578129137f",
+			"sha256": "b78f57261d75fe13c68aaf49e7f6dbbcc8524d6415d86df3cc735baf71981549",
 			"tile_size": 16.0
 		},
 		{
@@ -60,7 +60,7 @@
 			"height": 56.0,
 			"id": "ch1_rooftop",
 			"layout_path": "res://data/levels/ch1_rooftop_map.json",
-			"sha256": "c04194f967aebc51b94d0013445b4bfb81e509159b4d450be1093751a1c21cf6",
+			"sha256": "2bab057834a19dd0e816125d4e196f0b7dd7440ffa8e3a59426f53bfab46f70c",
 			"tile_size": 16.0
 		},
 		{

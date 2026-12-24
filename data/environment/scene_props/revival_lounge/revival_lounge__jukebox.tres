@@ -17,3 +17,4 @@ has_glow = true
 size = Vector2(29.4, 48)
 category = &"scene"
 wall_shadow = true
+impacts = PackedStringArray("light", "bell")

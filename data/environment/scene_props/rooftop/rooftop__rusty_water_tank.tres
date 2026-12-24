@@ -13,3 +13,4 @@ drip_to = Vector2(0.49, 0.995)
 drip_period = 2.6
 category = &"scene"
 wall_shadow = true
+impacts = PackedStringArray("metal", "bell", "water")

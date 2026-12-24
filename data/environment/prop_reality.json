@@ -34,18 +34,24 @@
  },
  "pawnshop_front__crate_pile": {
   "m": 0.97,
-  "kind": "still",
-  "why": "客人寄放的箱子，靠牆堆"
+  "kind": "reacts",
+  "why": "客人寄放的箱子，靠牆堆",
+  "who": "客人寄放的",
+  "use": "付了錢就不問裡面是什麼"
  },
  "pawnshop_front__tire_stack": {
   "m": 0.84,
   "kind": "still",
-  "why": "試貨場的緩衝墊"
+  "why": "試貨場的緩衝墊",
+  "who": "老K跟修車行要的",
+  "use": "圍在訓練器旁邊，摔了不會撞到牆"
  },
  "floor_marking": {
   "m": 0.12,
   "kind": "still",
-  "why": "貨車與機具的停止線"
+  "why": "貨車與機具的停止線",
+  "who": "老K漆的",
+  "use": "試槍站在線後面"
  },
  "rooftop__stairwell_hut": {
   "m": 3.1,
@@ -63,20 +69,26 @@
  },
  "pawnshop_front__arms_workbench": {
   "m": 0.92,
-  "kind": "still",
+  "kind": "reacts",
   "why": "改槍的工作檯，凜在用",
-  "note": "只有燈光"
+  "note": "只有燈光",
+  "who": "老K，凜也在用",
+  "use": "修槍，桌面到腰"
  },
  "pawnshop_front__leak_bucket": {
   "m": 0.66,
   "kind": "moves",
-  "why": "接屋頂漏水"
+  "why": "接屋頂漏水",
+  "who": "老K",
+  "use": "屋頂漏水接了好幾年"
  },
  "pawnshop_front__range_backstop": {
   "m": 1.27,
   "kind": "reacts",
   "why": "試槍的擋彈牆",
-  "todo": "子彈打到會噴沙"
+  "todo": "子彈打到會噴沙",
+  "who": "老K自己堆的沙袋",
+  "use": "擋住子彈，不讓它打穿後牆"
  },
  "abandoned_factory__power_panel": {
   "m": 1.49,
@@ -219,12 +231,16 @@
  "revival_lounge__round_table_stools": {
   "m": 0.88,
   "kind": "moves",
-  "why": "客人坐的位子"
+  "why": "客人坐的位子",
+  "who": "復原館",
+  "use": "吃復原餐，桌子到腰"
  },
  "revival_lounge__hat_coat_rack": {
   "m": 1.58,
   "kind": "used",
-  "why": "客人掛外套"
+  "why": "客人掛外套",
+  "who": "復原館",
+  "use": "進門掛濕外套"
  },
  "harbor_street__steam_manhole": {
   "m": 0.79,
@@ -267,7 +283,9 @@
  "revival_lounge__booth_sofa": {
   "m": 1.06,
   "kind": "moves",
-  "why": "客人的卡座"
+  "why": "客人的卡座",
+  "who": "復原館",
+  "use": "剛復原完的人先坐著等頭不暈"
  },
  "mezzanine__hanging_cables": {
   "m": 1.93,
@@ -309,37 +327,51 @@
  "revival_lounge__jukebox": {
   "m": 1.41,
   "kind": "moves",
-  "why": "酒吧的點唱機"
+  "why": "酒吧的點唱機",
+  "who": "上一任店主留下的",
+  "use": "投幣放歌，現在免費"
  },
  "revival_lounge__bar_counter": {
   "m": 1.67,
-  "kind": "still",
-  "why": "酒吧的吧台"
+  "kind": "reacts",
+  "why": "酒吧的吧台",
+  "who": "復原館",
+  "use": "阿梨在這裡登記、倒水"
  },
  "revival_lounge__bottle_wall_shelf": {
   "m": 1.32,
   "kind": "moves",
-  "why": "酒架燈管"
+  "why": "酒架燈管",
+  "who": "上一任店主留下的",
+  "use": "酒和復原用的藥水擺在一起"
  },
  "revival_lounge__menu_board": {
   "m": 1.06,
   "kind": "moves",
-  "why": "菜單燈箱"
+  "why": "菜單燈箱",
+  "who": "復原館",
+  "use": "今天有什麼可以吃"
  },
  "rooftop__antenna_forest": {
   "m": 3.17,
   "kind": "moves",
-  "why": "整棟樓的天線"
+  "why": "整棟樓的天線",
+  "who": "住戶一家裝一支",
+  "use": "收訊號，最頂上是防撞燈"
  },
  "rooftop__dish_pair": {
   "m": 1.41,
   "kind": "moves",
-  "why": "頂樓的衛星碟"
+  "why": "頂樓的衛星碟",
+  "who": "頂樓那戶",
+  "use": "收外面的電台"
  },
  "rooftop__rain_collecting_barrel": {
   "m": 0.88,
   "kind": "moves",
-  "why": "住戶接雨水用"
+  "why": "住戶接雨水用",
+  "who": "頂樓那戶",
+  "use": "接雨水沖地"
  },
  "harbor_street__pole_wire_knot": {
   "m": 3.96,
@@ -479,37 +511,51 @@
  "pawnshop_front__range_bench": {
   "m": 1.21,
   "kind": "reacts",
-  "why": "試槍時放彈匣"
+  "why": "試槍時放彈匣",
+  "who": "老K",
+  "use": "放彈匣和耳罩"
  },
  "pawnshop_front__range_target_rack": {
   "m": 0.97,
   "kind": "reacts",
-  "why": "換下來的靶紙"
+  "why": "換下來的靶紙",
+  "who": "老K",
+  "use": "打完的靶紙夾起來看準不準"
  },
  "rooftop__rusty_water_tank": {
   "m": 2.99,
   "kind": "moves",
-  "why": "整棟樓的水塔"
+  "why": "整棟樓的水塔",
+  "who": "蓋樓的人",
+  "use": "整棟樓用的水"
  },
  "rooftop__torn_umbrella_tea": {
   "m": 1.9,
   "kind": "moves",
-  "why": "頂樓喝茶的地方，傘撐在桌邊"
+  "why": "頂樓喝茶的地方，傘撐在桌邊",
+  "who": "頂樓那戶",
+  "use": "下雨也要出來喝茶"
  },
  "rooftop__folding_chairs_boxes": {
   "m": 0.97,
   "kind": "reacts",
-  "why": "頂樓聚會用完收在牆邊"
+  "why": "頂樓聚會用完收在牆邊",
+  "who": "頂樓那戶",
+  "use": "有人來才搬出來坐"
  },
  "rooftop__clothesline": {
   "m": 1.49,
   "kind": "moves",
-  "why": "住戶曬衣"
+  "why": "住戶曬衣",
+  "who": "頂樓那戶",
+  "use": "忘了收的衣服"
  },
  "rooftop__rope_coil_hook": {
   "m": 0.4,
   "kind": "still",
-  "why": "吊東西上頂樓用的繩子"
+  "why": "吊東西上頂樓用的繩子",
+  "who": "頂樓那戶",
+  "use": "把瓦斯桶吊上來用的繩子"
  },
  "harbor_street__fish_cart_street": {
   "m": 2.1,
@@ -891,58 +937,80 @@
  "revival_lounge__corner_plant_string_lights": {
   "m": 1.49,
   "kind": "moves",
-  "why": "酒吧角落的植物"
+  "why": "酒吧角落的植物",
+  "who": "阿梨帶來的",
+  "use": "遮住牆角，燈串是過年剩的"
  },
  "revival_lounge__meal_cart": {
   "m": 1.06,
   "kind": "moves",
-  "why": "復原餐"
+  "why": "復原餐",
+  "who": "阿梨推出來的",
+  "use": "一鍋粥，復原完的人都有一碗"
  },
  "revival_lounge__neon_glass_sign": {
   "m": 0.79,
   "kind": "moves",
-  "why": "酒吧招牌"
+  "why": "酒吧招牌",
+  "who": "上一任店主留下的",
+  "use": "這裡以前是酒吧"
  },
  "pawnshop_front__tag_shelf": {
   "m": 2.11,
-  "kind": "still",
-  "why": "押品架"
+  "kind": "reacts",
+  "why": "押品架",
+  "who": "老K",
+  "use": "過期沒贖的東西，拿來賣"
  },
  "pawnshop_front__range_tally_board": {
   "m": 0.79,
-  "kind": "still",
-  "why": "記試槍成績"
+  "kind": "reacts",
+  "why": "記試槍成績",
+  "who": "老K",
+  "use": "記誰打得準"
  },
  "pawnshop_front__trainer_power_cart": {
   "m": 0.75,
   "kind": "moves",
   "why": "供電給訓練器",
-  "todo": "指示燈"
+  "todo": "指示燈",
+  "who": "老K",
+  "use": "給訓練器供電"
  },
  "radio_workbench__cassette_deck": {
   "m": 0.62,
   "kind": "moves",
-  "why": "老K聽的卡帶"
+  "why": "老K聽的卡帶",
+  "who": "老K",
+  "use": "修槍的時候聽"
  },
  "weapon_racks__guard_rack": {
   "m": 1.35,
-  "kind": "still",
-  "why": "守衛站放槍"
+  "kind": "reacts",
+  "why": "守衛站放槍",
+  "who": "老K",
+  "use": "等著試的槍"
  },
  "weapon_racks__collector_cabinet": {
   "m": 1.7,
-  "kind": "still",
-  "why": "收帳人放槍"
+  "kind": "reacts",
+  "why": "收帳人放槍",
+  "who": "老K",
+  "use": "試過、鎖起來的槍"
  },
  "pawnshop_front__casing_bucket": {
   "m": 0.44,
-  "kind": "still",
-  "why": "裝彈殼"
+  "kind": "reacts",
+  "why": "裝彈殼",
+  "who": "老K掃起來的",
+  "use": "彈殼可以賣錢"
  },
  "pawnshop_front__range_exhaust_fan": {
   "m": 1.17,
   "kind": "moves",
-  "why": "排掉火藥味"
+  "why": "排掉火藥味",
+  "who": "老K",
+  "use": "抽走火藥煙"
  },
  "common__chipped_bowl": {
   "m": 0.14,

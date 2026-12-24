@@ -4,7 +4,7 @@
 		"res://data/levels/ch1_booth_alley.tres": {
 			"layout": "res://data/levels/ch1_booth_alley_map.json",
 			"level_sha256": "9ee34cc51fcfe36b982ed7c041be2bf8811cdacaf853dc244f8a4155e03ab9e4",
-			"layout_sha256": "ce9e53414f79ab0c05fdce6f99af449b4b7793f07eb49cbece4419deca5a519d",
+			"layout_sha256": "8d478170c3d9600ee330f7578bba920619ed3c6aae2dc398b43fa8c5818b5d1b",
 			"paths": {
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__shutter_graffiti.png": true,
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__shutter_graffiti_n.png": false,
@@ -104,7 +104,7 @@
 		"res://data/levels/ch1_handoff.tres": {
 			"layout": "res://data/levels/ch1_handoff_map.json",
 			"level_sha256": "c93b03b3b6f585110416f160053543914ae4f28c79a6a93369e56ab32ecfbfd0",
-			"layout_sha256": "1a3828518f55efaa4b1bff611ed163ce3e119ebecb5b7884afa94721c0c2a4e3",
+			"layout_sha256": "f5f0d4510cf0af9956215006ef1c0d397dddd4edd36465c2406fb571b5d99e89",
 			"paths": {
 				"res://art/environment/scene_props/handoff/handoff__commission_cabinet.png": true,
 				"res://art/environment/scene_props/handoff/handoff__commission_cabinet_n.png": false,
@@ -185,8 +185,8 @@
 		},
 		"res://data/levels/ch1_lounge.tres": {
 			"layout": "res://data/levels/ch1_lounge_map.json",
-			"level_sha256": "ff6a66a5663f4267f7e50f61f8809ba151b6edf3c5692b5ee3107c4c13948d08",
-			"layout_sha256": "216cbf7baaeb233322d8e95d4bf59309ecdb5406aa981d3a1bb31f0ba128ee11",
+			"level_sha256": "b1db2d3ab01d1d21d649667f9944f787fdfc020b5c37056fde5c96eaaa5a04d9",
+			"layout_sha256": "f9084b3cb329e38dc544399e5f3ece3744376ce9b5874dbd91eb8530328fe3a3",
 			"paths": {
 				"res://art/environment/scene_props/revival_lounge/revival_lounge__booth_sofa.png": true,
 				"res://art/environment/scene_props/revival_lounge/revival_lounge__booth_sofa_n.png": false,
@@ -218,6 +218,9 @@
 				"res://art/environment/scene_props/revival_lounge/revival_lounge__neon_glass_sign.png": true,
 				"res://art/environment/scene_props/revival_lounge/revival_lounge__neon_glass_sign_n.png": false,
 				"res://art/environment/scene_props/revival_lounge/revival_lounge__neon_glass_sign_glow.png": false,
+				"res://art/environment/scene_props/factory_office/factory_office__blinds_rain_window.png": true,
+				"res://art/environment/scene_props/factory_office/factory_office__blinds_rain_window_n.png": false,
+				"res://art/environment/scene_props/factory_office/factory_office__blinds_rain_window_glow.png": false,
 				"res://art/environment/materials/facility_floor_body.png": true,
 				"res://art/environment/materials/facility_floor_body_n.png": false,
 				"res://art/environment/materials/facility_floor_body_glow.png": false,
@@ -599,8 +602,8 @@
 		},
 		"res://data/levels/ch1_prologue.tres": {
 			"layout": "res://data/levels/ch1_prologue_map.json",
-			"level_sha256": "a8e801ce4d6241520d8f25cc625f23e376927f8754ec835d717b63578129137f",
-			"layout_sha256": "c6decfabee15e3d2d78e82dfb8bc68db10f0b9666dd76655a364c1ac48717130",
+			"level_sha256": "b78f57261d75fe13c68aaf49e7f6dbbcc8524d6415d86df3cc735baf71981549",
+			"layout_sha256": "471286267dbea2576abb9ebf647a74d14295b290cdf65bfb832be2ed68542bc6",
 			"paths": {
 				"res://art/environment/scene_props/harbor_street/harbor_street__umbrella_stand.png": true,
 				"res://art/environment/scene_props/harbor_street/harbor_street__umbrella_stand_n.png": false,
@@ -638,9 +641,6 @@
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__crate_pile.png": true,
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__crate_pile_n.png": false,
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__crate_pile_glow.png": false,
-				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__hanging_bulb.png": true,
-				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__hanging_bulb_n.png": false,
-				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__hanging_bulb_glow.png": false,
 				"res://art/environment/scene_props/radio_workbench/radio_workbench__cassette_deck.png": true,
 				"res://art/environment/scene_props/radio_workbench/radio_workbench__cassette_deck_n.png": false,
 				"res://art/environment/scene_props/radio_workbench/radio_workbench__cassette_deck_glow.png": false,
@@ -741,8 +741,8 @@
 		},
 		"res://data/levels/ch1_rooftop.tres": {
 			"layout": "res://data/levels/ch1_rooftop_map.json",
-			"level_sha256": "c04194f967aebc51b94d0013445b4bfb81e509159b4d450be1093751a1c21cf6",
-			"layout_sha256": "ed7745edbeb61abb8a2f380daf0aaaa88df6db1a33eeb89d7ac14475b69dbf07",
+			"level_sha256": "2bab057834a19dd0e816125d4e196f0b7dd7440ffa8e3a59426f53bfab46f70c",
+			"layout_sha256": "9b6845d40a7cc64a89f01c4b90420f4b20e39f99387d107533f4b1fd40a6c48f",
 			"paths": {
 				"res://art/environment/scene_props/rooftop/rooftop__stairwell_hut.png": true,
 				"res://art/environment/scene_props/rooftop/rooftop__stairwell_hut_n.png": false,

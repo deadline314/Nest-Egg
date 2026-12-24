@@ -10,3 +10,4 @@ texture = "res://art/environment/scene_props/pawnshop_front/pawnshop_front__trai
 has_glow = true
 size = Vector2(35.8, 25.5)
 category = &"scene"
+impacts = PackedStringArray("power", "metal")
