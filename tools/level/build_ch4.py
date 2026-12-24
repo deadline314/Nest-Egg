@@ -301,6 +301,7 @@ def _ward():
     area.prop("nursing_ward__bedside_locker", 31)
     area.prop("nursing_ward__scarf", 35, y=17, dy=-9, support="wall")
     area.prop("nursing_ward__bedside_radio", 42, y=15)
+    area.map_extra = {"street_acts": ["res://data/street_acts/ch4_song_request.json"], "voices": [{"cell": [42, 15], "speaker": "ward_radio"}]}
     area.prop("nursing_ward__nurse_cart", 53, y=GROUND - 1)   # 頭上有備品頂架：寫明站在地板上
     area.prop("clinic__queue_number_display", 55, y=15, support="wall")
     roof.install_ward_door(area)
@@ -319,6 +320,7 @@ def _lounge():
     area.prop("revival_lounge__booth_sofa", 9)
     area.prop("revival_lounge__round_table_stools", 16)
     area.prop("revival_lounge__jukebox", 22)
+    area.map_extra = {"street_acts": ["res://data/street_acts/ch4_half_crate.json"]}
     area.prop("revival_lounge__bar_counter", 30)
     area.prop("revival_lounge__bottle_wall_shelf", 31, y=14, support="wall")
     area.prop("revival_lounge__menu_board", 43, y=14, support="wall")

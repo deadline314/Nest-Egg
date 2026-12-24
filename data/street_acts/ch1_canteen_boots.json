@@ -1,0 +1,345 @@
+{
+ "_說明": "食堂櫃台（ST-90 的 2-2）：下班的守衛穿著襪子走過來，把靴子放在櫃台上掏錢，被唸了才想起來要穿。",
+ "flag": "ch1_act_canteen_boots",
+ "zone": [
+  28,
+  60
+ ],
+ "row": 51,
+ "cast": {
+  "cook": {
+   "npc": "res://data/npcs/ch1_canteen_cook.tres",
+   "col": 49.7,
+   "window": [
+    49.4,
+    50.8,
+    20.5,
+    60
+   ]
+  },
+  "guard": {
+   "npc": "res://data/npcs/ch1_socks_guard.tres",
+   "col": 58,
+   "feet": "res://art/characters/night_worker/shoes_off/sock.png"
+  }
+ },
+ "props": {
+  "boot_a": {
+   "texture": "res://art/characters/night_worker/shoes_off/boot.png",
+   "scale": 0.05,
+   "grip": [
+    52,
+    18
+   ]
+  },
+  "boot_b": {
+   "texture": "res://art/characters/night_worker/shoes_off/boot.png",
+   "scale": 0.05,
+   "grip": [
+    52,
+    18
+   ]
+  },
+  "stool": {
+   "texture": "res://art/environment/scene_props/gate_hall/gate_hall__desk_stool.png",
+   "scale": 0.0714,
+   "grip": [
+    70,
+    188
+   ],
+   "at": [
+    53.2,
+    0
+   ]
+  }
+ },
+ "before": [
+  {
+   "do": "take",
+   "who": "guard",
+   "prop": "boot_b",
+   "hand": "front",
+   "offset": [
+    2.5,
+    -0.5
+   ],
+   "angle": 1.2
+  },
+  {
+   "do": "take",
+   "who": "guard",
+   "prop": "boot_a",
+   "hand": "front",
+   "offset": [
+    0,
+    0
+   ],
+   "angle": 1.05
+  },
+  {
+   "do": "carry",
+   "who": "guard",
+   "hand": "front",
+   "load": 0.3
+  }
+ ],
+ "steps": [
+  {
+   "do": "walk",
+   "who": "guard",
+   "col": 51.5,
+   "speed": 52
+  },
+  {
+   "do": "reach",
+   "who": "guard",
+   "hand": "front",
+   "at": [
+    14,
+    31
+   ],
+   "time": 0.45
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  },
+  {
+   "do": "put",
+   "prop": "boot_a",
+   "at": [
+    50.55,
+    26.2
+   ],
+   "time": 0.12,
+   "layer": 17,
+   "with": true
+  },
+  {
+   "do": "put",
+   "prop": "boot_b",
+   "at": [
+    50.2,
+    26.2
+   ],
+   "time": 0.12,
+   "layer": 16
+  },
+  {
+   "do": "sound",
+   "id": "land_wood",
+   "volume": -10
+  },
+  {
+   "do": "release",
+   "who": "guard",
+   "hand": "front"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.35
+  },
+  {
+   "do": "reach",
+   "who": "guard",
+   "hand": "front",
+   "at": [
+    2,
+    27
+   ],
+   "time": 0.35
+  },
+  {
+   "do": "wait",
+   "seconds": 0.8
+  },
+  {
+   "do": "say",
+   "scene": "ch1_b_canteen_boots"
+  },
+  {
+   "do": "release",
+   "who": "guard",
+   "hand": "front"
+  },
+  {
+   "do": "gesture",
+   "who": "guard",
+   "gesture": "",
+   "loop": "look_down"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.7
+  },
+  {
+   "do": "say",
+   "scene": "ch1_b_canteen_boots_forgot"
+  },
+  {
+   "do": "gesture",
+   "who": "guard",
+   "gesture": ""
+  },
+  {
+   "do": "reach",
+   "who": "guard",
+   "hand": "front",
+   "at": [
+    14,
+    31
+   ],
+   "time": 0.4
+  },
+  {
+   "do": "wait",
+   "seconds": 0.45
+  },
+  {
+   "do": "take",
+   "who": "guard",
+   "prop": "boot_b",
+   "hand": "front",
+   "offset": [
+    2.5,
+    -0.5
+   ],
+   "angle": 1.2
+  },
+  {
+   "do": "take",
+   "who": "guard",
+   "prop": "boot_a",
+   "hand": "front",
+   "angle": 1.05
+  },
+  {
+   "do": "carry",
+   "who": "guard",
+   "hand": "front",
+   "load": 0.3
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "pose",
+   "who": "guard",
+   "pose": "stoop"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.55
+  },
+  {
+   "do": "put",
+   "prop": "boot_a",
+   "at": [
+    51.1,
+    5.6
+   ],
+   "time": 0.18,
+   "layer": 17,
+   "with": true
+  },
+  {
+   "do": "put",
+   "prop": "boot_b",
+   "at": [
+    50.7,
+    5.6
+   ],
+   "time": 0.18,
+   "layer": 16
+  },
+  {
+   "do": "release",
+   "who": "guard",
+   "hand": "front"
+  },
+  {
+   "do": "pose",
+   "who": "guard",
+   "pose": "low_kneel"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.7
+  },
+  {
+   "do": "reach",
+   "who": "guard",
+   "hand": "front",
+   "at": [
+    8,
+    6
+   ],
+   "time": 0.35
+  },
+  {
+   "do": "wait",
+   "seconds": 0.45
+  },
+  {
+   "do": "hide",
+   "prop": "boot_a"
+  },
+  {
+   "do": "hide",
+   "prop": "boot_b"
+  },
+  {
+   "do": "feet",
+   "who": "guard",
+   "texture": ""
+  },
+  {
+   "do": "sound",
+   "id": "brush_cloth",
+   "volume": -14
+  },
+  {
+   "do": "wait",
+   "seconds": 0.7
+  },
+  {
+   "do": "release",
+   "who": "guard",
+   "hand": "front"
+  },
+  {
+   "do": "pose",
+   "who": "guard",
+   "pose": "idle"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.8
+  },
+  {
+   "do": "walk",
+   "who": "guard",
+   "col": 53.2,
+   "speed": 44
+  },
+  {
+   "do": "face",
+   "who": "guard",
+   "dir": -1
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "pose",
+   "who": "guard",
+   "pose": "sit"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.8
+  }
+ ]
+}

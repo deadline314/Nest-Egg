@@ -266,14 +266,20 @@
   "ch4_t_lamp_bedside_revisit": [
    ["ch4_t_lamp_bedside_revisit_01","我剛剛好像看到她的手動了一下。……應該是我看錯了吧。","今、母さんの手が少し動いた気がする。……見間違いかな。","I think I just saw her hand move. ...I'm probably wrong.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
   ],
-  "ch4_t_loading_hand": [
-   ["ch4_t_loading_hand_01","上次我剩半箱沒搬，想說明天再弄就好。","この前、箱を半分だけ残してさ、明日やればいいやと思ったんだよ。","Last time I left half a crate. I figured I'd get to it tomorrow.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch4_t_loading_hand_02","結果我們隊長都下班了，半夜又自己跑回來把它弄完。","そしたら隊長、もう上がってたのに、夜中に一人で戻ってきて片付けてた。","Our captain was already off shift. She came back in the middle of the night and finished it herself.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch4_t_loading_hand_03","那不是很好嗎？有人幫你做完。","いいじゃん、代わりに片づけてくれるなら。","Isn't that good? She finished it for you.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch4_t_loading_hand_04","好什麼。我的便當放在旁邊，也一起被她弄不見了。","よくないよ。横に置いてた俺の弁当まで、一緒に消されたんだぞ。","Good? My lunch was sitting next to it. She got rid of that, too.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  "ch4_b_half_crate": [
+   ["ch4_b_half_crate_01","我上次剩半箱沒搬，想說明天再弄就好。","この前、半箱だけ残してさ。明日やればいいやと思ってたんだ。","Last time I left half a crate. I figured I'd get to it the next day.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch4_b_half_crate_02","後來呢？","それで？","And then?",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch4_b_half_crate_03","我們隊長半夜自己跑回來搬完了。","うちの隊長が、夜中に一人で戻ってきて運び終えてた。","Our captain came back by herself in the middle of the night and finished it.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
-  "ch4_t_loading_hand_revisit": [
-   ["ch4_t_loading_hand_revisit_01","妳如果要叫吃的，不要叫滷肉飯，今天的很鹹。","食べ物を頼むなら、ルーロー飯はやめときな。今日のはしょっぱいよ。","If you're ordering food, don't get the braised pork rice. It's really salty today.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  "ch4_b_half_crate_lunch": [
+   ["ch4_b_half_crate_lunch_01","我的便當放在旁邊，也一起不見了。","横に置いてた俺の弁当まで、一緒に片付けられてた。","My lunch was sitting next to it. That was gone too.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch4_t_loading_hand": [
+   ["ch4_t_loading_hand_01","妳如果要叫吃的，不要叫滷肉飯，今天的很鹹。","食べ物を頼むなら、ルーロー飯はやめときな。今日のはしょっぱいよ。","If you're ordering food, don't get the braised pork rice. It's really salty today.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch4_b_song_request": [
+   ["ch4_b_song_request_01","下一首《借傘謠》，守衛室點的。","次は『傘貸しうた』、守衛室からのリクエストです。","Next up is \"The Umbrella Song.\" The guard room asked for it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch4_b_song_request_02","他每個禮拜都點這首。","この方、毎週この曲なんですよね。","He asks for this one every week.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch4_t_cut_shelf": [
    ["ch4_t_cut_shelf_01","前面都切得好整齊，這邊怎麼只剩一半？","ほかはきれいに切ってあるのに、なんでここだけ半分残ってるんだ。","The rest is cut so clean. Why is there still half of this one?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]

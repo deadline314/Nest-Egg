@@ -1331,11 +1331,6 @@
   "en": "You've been standing all day. Come sit down.",
   "note": "6.06 棘的母親：還認得兒子，叫他坐下"
  },
- "一打雷，梯子就全部都要放倒。我今天又白來了。": {
-  "ja": "雷が鳴ったら、はしごは全部寝かせないといけないんだ。今日もまた無駄足だよ。",
-  "en": "When there's thunder, we have to lay all the ladders down. I came out here for nothing again.",
-  "note": "NE-605 ch6_t_yard_rigger"
- },
  "上次新來的忘了放，人跑去吃飯，回來梯子只剩半支。": {
   "ja": "この前、新入りが寝かせるのを忘れて飯に行ってさ。戻ったら、はしごが半分なくなってたよ。",
   "en": "Last time the new guy forgot and went to eat. When he got back, there was only half a ladder left.",
@@ -1612,5 +1607,15 @@
  "門妳先不要鎖喔。": {
   "en": "Don't lock the door yet, okay?",
   "ja": "戸はまだ閉めないでくれよ。"
+ },
+ "一打雷就要收，我這個禮拜都還沒爬上去過。": {
+  "ja": "雷が鳴ったら片付けなきゃいけなくてさ、今週はまだ一度も上がれてないんだ。",
+  "en": "The second it thunders, I have to put it away. I haven't been up there once this week.",
+  "note": "ST-90"
+ },
+ "好啦，今天又不用做了。": {
+  "ja": "はいはい、今日も仕事はなしだな。",
+  "en": "All right. No work again today.",
+  "note": "ST-90"
  }
 }

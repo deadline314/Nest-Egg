@@ -346,13 +346,16 @@
    ["ch6_t_register_closed_01","我現在沒有要找誰。","今は、探してる人はいない。","There's no one I'm looking for right now.",{"emotion":"tired","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_yard_rigger": [
-   ["ch6_t_yard_rigger_01","一打雷，梯子就全部都要放倒。我今天又白來了。","雷が鳴ったら、はしごは全部寝かせないといけないんだ。今日もまた無駄足だよ。","When there's thunder, we have to lay all the ladders down. I came out here for nothing again.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_yard_rigger_01","一打雷就要收，我這個禮拜都還沒爬上去過。","雷が鳴ったら片付けなきゃいけなくてさ、今週はまだ一度も上がれてないんだ。","The second it thunders, I have to put it away. I haven't been up there once this week.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch6_t_yard_rigger_02","上次新來的忘了放，人跑去吃飯，回來梯子只剩半支。","この前、新入りが寝かせるのを忘れて飯に行ってさ。戻ったら、はしごが半分なくなってたよ。","Last time the new guy forgot and went to eat. When he got back, there was only half a ladder left.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch6_t_yard_rigger_03","他有賠嗎？","弁償したの？","Did he have to pay for it?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
    ["ch6_t_yard_rigger_04","他說要分三個月還。那半支還在那邊，都沒有人要搬。","三か月に分けて返すってさ。残りの半分はあそこに置きっぱなしだよ。誰も運びたがらないんだ。","He says he'll pay it off over three months. The other half's still lying there. Nobody wants to move it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_yard_rigger_revisit": [
    ["ch6_t_yard_rigger_revisit_01","妳有看到我的便當嗎？我剛剛明明放在這裡。","俺の弁当、見なかった？　さっき、確かにここに置いたんだけどな。","Have you seen my lunch? I'm sure I left it right here.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_b_ladder_down": [
+   ["ch6_b_ladder_down_01","好啦，今天又不用做了。","はいはい、今日も仕事はなしだな。","All right. No work again today.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_stair_boots": [
    ["ch6_t_stair_boots_01","……好大一雙。","……大きい長靴だな。","...These are huge.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]

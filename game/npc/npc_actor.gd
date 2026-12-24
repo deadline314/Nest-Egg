@@ -336,6 +336,16 @@ func palm(hand: StringName) -> Vector2:
 	return _actor.hand_contact_global(hand) if _actor != null else Vector2.INF
 
 
+## 現在面向哪一邊。
+func facing_now() -> int:
+	return _actor.facing if _actor != null else data.facing
+
+
+## 身上的一塊零件（換鞋子這種演出用）；沒有就回傳 null。
+func contact_part(part_name: StringName) -> Sprite2D:
+	return _actor.rig.contact_part(part_name) if _actor != null and _actor.rig != null else null
+
+
 ## 手邊的事（NE-588 芷姐幫忙送飯）：伸手扶住東西，或換一個循環、做一個手勢；都空白＝回到平常。
 func reach(step: Dictionary) -> bool:
 	return _actor != null and _actor.set_hand_target(step)
@@ -533,6 +543,10 @@ func _process(delta: float) -> void:
 		set_process(false)
 
 
+## 正在演路上的小戲（StreetAct）：面向和手都聽小戲的，不轉頭看主角、不自己回去做事。
+var acting := false
+
+
 func _physics_process(delta: float) -> void:
 	_time += delta
 	_cooldown = maxf(0.0, _cooldown - delta)
@@ -541,7 +555,7 @@ func _physics_process(delta: float) -> void:
 		return
 	if _actor != null and data.kind == NpcData.Kind.PERSON:
 		_actor.set_listening(_player_in_range and not _talking and not is_silent() and (awareness == null or not awareness.is_cowering()))
-	if awareness != null:
+	if awareness != null and not acting:
 		var player := get_tree().get_first_node_in_group(&"player") as Node2D
 		if awareness.step(delta, global_position, player.global_position if player != null else Vector2.INF, _talking):
 			awareness.react(_reaction_context())
@@ -558,7 +572,7 @@ func _physics_process(delta: float) -> void:
 		elif _looking and not _player_in_range:
 			_actor.face(data.facing)  # 看完聲音來源，轉回原本的方向
 		_looking = look != 0
-	if _player_in_range and not is_silent() and (awareness == null or awareness.look_direction() == 0 or _talking):
+	if _player_in_range and not acting and not is_silent() and (awareness == null or awareness.look_direction() == 0 or _talking):
 		_face_player()
 	if _player_in_range:
 		if _cooldown <= 0.0 and not _talking and not get_tree().paused and Input.is_action_just_pressed(&"interact") \

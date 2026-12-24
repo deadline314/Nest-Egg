@@ -13167,9 +13167,9 @@
     {
      "do": "say",
      "speaker": "yard_rigger",
-     "text": "一打雷，梯子就全部都要放倒。我今天又白來了。",
-     "ja": "雷が鳴ったら、はしごは全部寝かせないといけないんだ。今日もまた無駄足だよ。",
-     "en": "When there's thunder, we have to lay all the ladders down. I came out here for nothing again."
+     "text": "一打雷就要收，我這個禮拜都還沒爬上去過。",
+     "ja": "雷が鳴ったら片付けなきゃいけなくてさ、今週はまだ一度も上がれてないんだ。",
+     "en": "The second it thunders, I have to put it away. I haven't been up there once this week."
     },
     {
      "do": "say",
@@ -13229,6 +13229,17 @@
     "flag": "ch6_yard_rigger_met",
     "equals": true
    }
+  },
+  "ch6_b_ladder_down": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "yard_rigger",
+     "text": "好啦，今天又不用做了。",
+     "ja": "はいはい、今日も仕事はなしだな。",
+     "en": "All right. No work again today."
+    }
+   ]
   },
   "ch6_t_stair_boots": {
    "mode": "animated",

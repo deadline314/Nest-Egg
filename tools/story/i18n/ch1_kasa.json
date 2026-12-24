@@ -2003,6 +2003,30 @@
   "ja": "これ取られたら、どうやって稼いで返すの。",
   "en": "How's he supposed to pay them back without this?"
  },
+ "食堂的人": {
+  "ja": "食堂の人",
+  "en": "Canteen Cook"
+ },
+ "下班的守衛": {
+  "ja": "仕事帰りの番人",
+  "en": "Off-Duty Guard"
+ },
+ "顧狗的工人": {
+  "ja": "犬の世話係",
+  "en": "Dog Handler"
+ },
+ "你怎麼又繞進去了。": {
+  "ja": "また巻きついちゃったのか。",
+  "en": "You went and got yourself tangled up again."
+ },
+ "鞋子不要放我桌上啦。": {
+  "ja": "靴をうちの台に置かないでよ。",
+  "en": "Hey, don't put your shoes on my counter."
+ },
+ "喔，我忘記穿回去了。": {
+  "ja": "あ、履くの忘れてた。",
+  "en": "Oh. I forgot to put them back on."
+ },
  "倉庫的另一個守衛": {
   "ja": "倉庫のもう一人の番人",
   "en": "Other Warehouse Guard"

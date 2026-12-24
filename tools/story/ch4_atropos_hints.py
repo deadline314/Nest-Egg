@@ -8,7 +8,8 @@ from __future__ import annotations
 from ch1_closure import all_of, flag, grant, negate, set_flag
 
 HAND, SHELF, LIST = "loading_hand", "cut_shelf", "recount_list"
-MET = "ch4_loading_hand_met"
+MATE = "loading_mate"
+RADIO = "ward_radio"
 PAPER = "ch4_recount_list"
 TAKEN = "ch4_recount_list_taken"
 LOSSES = "ch4_atropos_losses"           # 輸給裁幾次（章節的 cause_counters）
@@ -27,14 +28,25 @@ def respawn(egret_gone, retreat) -> list:
 def install(source, dispatch) -> None:
     source.speakers[HAND] = {"name": "搬運工", "name_en": "Loader", "name_ja": "荷役の人", "color": "#c9b48a",
                              "portrait": "res://art/portraits/night_worker.png"}
-    source.add("ch4_t_loading_hand", "07", (
-        (HAND, "上次我剩半箱沒搬，想說明天再弄就好。"),
-        (HAND, "結果我們隊長都下班了，半夜又自己跑回來把它弄完。"),
-        ("rin", "那不是很好嗎？有人幫你做完。"),
-        (HAND, "好什麼。我的便當放在旁邊，也一起被她弄不見了。"),
-    ), when=negate(flag(MET)), mode="animated", completion=(set_flag(MET),))
-    source.add("ch4_t_loading_hand_revisit", "07", ((HAND, "妳如果要叫吃的，不要叫滷肉飯，今天的很鹹。"),), when=flag(MET), mode="animated")
-    dispatch[HAND] = ["ch4_t_loading_hand", "ch4_t_loading_hand_revisit"]
+    source.speakers[MATE] = {"name": "同事", "name_en": "Coworker", "name_ja": "同僚", "color": "#9fb0c8",
+                             "portrait": "res://art/portraits/resident.png"}
+    # 走過去就聽得到（ST-90 的 5-1）；動作寫在 data/street_acts/ch4_half_crate.json。
+    source.add("ch4_b_half_crate", "07", (
+        (HAND, "我上次剩半箱沒搬，想說明天再弄就好。"),
+        (MATE, "後來呢？"),
+        (HAND, "我們隊長半夜自己跑回來搬完了。"),
+    ), mode="bubbles")
+    source.add("ch4_b_half_crate_lunch", "07", ((HAND, "我的便當放在旁邊，也一起不見了。"),), mode="bubbles")
+    source.add("ch4_t_loading_hand", "07", ((HAND, "妳如果要叫吃的，不要叫滷肉飯，今天的很鹹。"),), mode="animated")
+    dispatch[HAND] = ["ch4_t_loading_hand"]
+
+    # 病房床邊的收音機（ST-90 的 7-1）；動作寫在 data/street_acts/ch4_song_request.json。
+    source.speakers[RADIO] = {"name": "電台", "name_en": "Radio", "name_ja": "ラジオ", "color": "#a9b4c8",
+                              "portrait": "res://art/portraits/system.png"}
+    source.add("ch4_b_song_request", "05", (
+        (RADIO, "下一首《借傘謠》，守衛室點的。"),
+        (RADIO, "他每個禮拜都點這首。"),
+    ), mode="bubbles")
 
     source.add("ch4_t_cut_shelf", "08", (
         ("label", "貨架從中間被切掉了，切口很平，只剩最後一截還站著。"),

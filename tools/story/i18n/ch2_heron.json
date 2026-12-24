@@ -95,13 +95,13 @@
   "ja": "集金簿の写しは手帳にある。元の帳簿は荷さばき場に置いてある。",
   "en": "You have a copy of the collection ledger in your notes. The ledger itself is still in the loading bay."
  },
- "不切斷連結，直接打。儲能匣還有電，打到它的話阿勇可能會死。他每復原一次，小薇就會忘掉一些事。": {
-  "ja": "つながりを切らずに戦う。背中の電池はまだ生きていて、当たると勇が死ぬかもしれない。勇が復元するたびに、小薇は何かを忘れる。",
-  "en": "Leave the link and fight. The power cell is still live, and hitting it could kill Yong. Every time he's restored, Wei forgets something."
+ "線留著的話，打到電池阿勇可能會死。他每醒來一次，小薇就會忘掉一些事。": {
+  "ja": "線を残すと、電池に当たったとき勇が死ぬかもしれない。勇が目を覚ますたびに、小薇は何かを忘れる。",
+  "en": "If you leave the cord in, hitting the battery could kill Yong. Every time he wakes up, Wei forgets something."
  },
- "留著連結，直接打。": {
-  "ja": "つながりを残して、そのまま戦う",
-  "en": "Leave the link and fight him"
+ "線先留著，直接跟他打。": {
+  "ja": "線はそのままで戦う",
+  "en": "Leave the cord in and fight"
  },
  "信用點不夠，先問阿梨想要什麼。": {
   "ja": "クレジットが足りない。先に梨に、どうしたいのか聞く。",
@@ -118,10 +118,6 @@
  "停在聲音最清楚的地方。": {
   "ja": "音がいちばんはっきりするところで止める。",
   "en": "Stop where the sound is clearest."
- },
- "側箱被護板擋住，暫停閂用不了。直接打的話，兩個人都可能出事。": {
-  "ja": "横の箱は板にふさがれていて、停止レバーは使えない。このまま戦えば、二人とも無事では済まないかもしれない。",
-  "en": "The side box is blocked, so you can't use the latch. If you just fight, either one of them could get hurt."
  },
  "把這段廣播存下來。": {
   "ja": "この放送を残しておく",
@@ -595,9 +591,9 @@
   "ja": "「音源」の穴に差す",
   "en": "Plug it into the hole marked Source"
  },
- "接著要親手操作主隔離箱。": {
-  "ja": "このあと、主箱を自分の手で操作する。",
-  "en": "Next you'll work the main isolation box by hand."
+ "要自己走到箱子旁邊拔。": {
+  "ja": "箱のそばまで行って、自分で抜く。",
+  "en": "You'll have to walk over to the box and pull it yourself."
  },
  "收據寫本金200、已付的120裡有100是本金。": {
   "ja": "領収書には元本200とあり、支払い済みの120のうち100が元本だった。",
@@ -703,13 +699,13 @@
   "ja": "気象台",
   "en": "Weather Station"
  },
- "永久切斷以後，機器會停。阿勇不能再靠小薇復原，小薇也不會再替他忘掉事情。": {
-  "ja": "永久に切ると、機械は止まる。勇はもう小薇を使って復元できず、小薇も父親の代わりに忘れることはなくなる。",
-  "en": "Cut it for good and the machine stops. Yong can't use Wei to come back anymore, and Wei won't forget things for him anymore."
+ "把線拔掉，小薇就不會再忘記事情。可是阿勇下次死掉，就不會再醒來了。": {
+  "ja": "線を抜けば、小薇はもう何も忘れなくなる。でも勇は、次に死んだらもう目を覚まさない。",
+  "en": "Pull the cord and Wei won't forget things anymore. But the next time Yong dies, he won't wake up."
  },
- "永久切斷父女的連結，再制伏他。": {
-  "ja": "父と娘のつながりを永久に切ってから、取り押さえる",
-  "en": "Cut the link between them for good, then subdue him"
+ "把線拔掉，再制伏他。": {
+  "ja": "線を抜いてから、取り押さえる",
+  "en": "Pull the cord, then subdue him"
  },
  "沈望": {
   "ja": "沈望",
@@ -2455,9 +2451,9 @@
   "ja": "昔、麺を一杯おごってやったら、次の日に金を返しに来た。卵の分まできっちりな。",
   "en": "I paid for his noodles once. He was back the next day with the money. Even paid me for the egg."
  },
- "他那套裝甲全靠背後那顆儲能匣在撐。妳靠過去的時候小心一點，他還是會還手。": {
-  "ja": "あの装甲、背中の蓄電池ひとつで動いてるんだ。近づくときは気をつけて、まだ殴り返してくるから。",
-  "en": "That whole suit of armor runs on the power cell on his back. Be careful getting close. He'll still hit back."
+ "他的裝甲是靠背後那顆電池在動。妳靠過去的時候小心一點，他還是會還手。": {
+  "ja": "あの装甲は背中の電池で動いてるんだ。近づくときは気をつけて、まだ殴り返してくるから。",
+  "en": "His armor runs on the battery on his back. Be careful getting close. He'll still hit back."
  },
  "寫著「清」的單子": {
   "ja": "「済」と書かれた紙",
@@ -2506,5 +2502,45 @@
  "鷺剛剛跑來跟我說，她第兩百一十四次了。這種事有什麼好講的啦。": {
   "ja": "鷺がさっき来て、二百十四回目だって言うんだよ。わざわざ言うことかねえ。",
   "en": "Egret came by to tell me it was her two hundred fourteenth. Who brags about that?"
+ },
+ "你那邊再抬高一點。": {
+  "ja": "そっち、もうちょっと上げて。",
+  "en": "Lift your end a little higher."
+ },
+ "我已經抬到胸口了欸。": {
+  "ja": "もう胸まで上げてるって。",
+  "en": "It's already up to my chest."
+ },
+ "以前阿勇一個人就揹上去了，還可以一邊跟我聊天。": {
+  "ja": "前は勇がひとりで背負って上がってたんだよ。俺としゃべりながらさ。",
+  "en": "Yong used to carry these up on his back alone, chatting with me the whole way."
+ },
+ "那你叫他來啊。": {
+  "ja": "じゃあ、呼んでくれよ。",
+  "en": "So call him."
+ },
+ "他現在幫人家收錢，沒有在搬家了。": {
+  "ja": "今は集金の仕事してて、引っ越しはもうやってないんだ。",
+  "en": "He collects money for somebody now. He doesn't do moving anymore."
+ },
+ "一塊錢而已，你拿去啦。": {
+  "ja": "たった1クレジットだよ。取っときな。",
+  "en": "It's one credit. Just take it."
+ },
+ "不行，這樣我晚上會多一塊。": {
+  "ja": "だめだ。それだと夜に1クレジット余る。",
+  "en": "I can't. I'd be one credit over tonight."
+ },
+ "你每次都這樣。": {
+  "ja": "毎回これだよ。",
+  "en": "It's like this every time with you."
+ },
+ "爸爸，你的線又掉了。": {
+  "ja": "パパ、また線が抜けてるよ。",
+  "en": "Dad, your cord came out again."
+ },
+ "喔，好，我接回去。": {
+  "ja": "ああ、うん。つなぎ直すよ。",
+  "en": "Oh. Okay, I'll plug it back in."
  }
 }

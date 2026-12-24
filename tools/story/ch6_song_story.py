@@ -33,12 +33,14 @@ def add_thorn_hints(source, dispatch) -> None:
     source.speakers[RIGGER] = {"name": "天線師傅", "name_en": "Antenna Rigger", "name_ja": "アンテナの作業員", "color": "#c9b48a",
                                "portrait": "res://art/portraits/night_worker.png"}
     source.add("ch6_t_yard_rigger", "6.05", (
-        (RIGGER, "一打雷，梯子就全部都要放倒。我今天又白來了。"),
+        (RIGGER, "一打雷就要收，我這個禮拜都還沒爬上去過。"),
         (RIGGER, "上次新來的忘了放，人跑去吃飯，回來梯子只剩半支。"),
         ("rin", "他有賠嗎？"),
         (RIGGER, "他說要分三個月還。那半支還在那邊，都沒有人要搬。"),
     ), when=negate(flag(MET)), mode="animated", completion=(set_flag(MET),))
     source.add("ch6_t_yard_rigger_revisit", "6.05", ((RIGGER, "妳有看到我的便當嗎？我剛剛明明放在這裡。"),), when=flag(MET), mode="animated")
+    # 走進前庭就看得到他把梯子放倒（ST-90 的 7-2）；動作寫在 data/street_acts/ch6_ladder_down.json。
+    source.add("ch6_b_ladder_down", "6.05", ((RIGGER, "好啦，今天又不用做了。"),), mode="bubbles")
     dispatch[RIGGER] = ["ch6_t_yard_rigger", "ch6_t_yard_rigger_revisit"]
 
     source.add("ch6_t_stair_boots", "6.05", (

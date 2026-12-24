@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/npc_data.gd" id="1_npc_data"]
+
+[resource]
+script = ExtResource("1_npc_data")
+id = &"ch1_dog_handler"
+display_name = "顧狗的工人"
+speaker = "dog_handler"
+rig_id = "night_worker"
+facing = 1
+prompt = ""
+bystander = true

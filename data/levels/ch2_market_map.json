@@ -145,5 +145,6 @@
   "capability_targets": {"89,15": {"ability": "air_jump", "flag": "ledger_disk_obtained"}},
   "ground_section": {"style": "masonry", "start": 14, "min_level": 0.18, "fade_depth": 260, "fade": 0.6, "lip_shadow": 0.7},
   "lamp_fixtures": {"14,28": "led_lantern", "34,28": {"fixture": "led_lantern", "glow": 1.0, "energy": 1.0, "by_day": true}, "54,28": "led_lantern", "74,28": {"fixture": "led_lantern", "glow": 1.0, "energy": 1.0, "by_day": true}, "94,28": {"fixture": "led_lantern", "glow": 1.0, "energy": 1.0, "by_day": true}, "114,28": "led_lantern", "132,28": "led_lantern"},
+  "street_acts": ["res://data/street_acts/ch2_one_credit_over.json"],
   "near_foreground": [{"anchor": "bottom", "base": ["railing"], "rise": 13, "from": 0, "to": 140}]
 }

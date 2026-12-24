@@ -1,0 +1,197 @@
+{
+ "_說明": "廣播站前庭（ST-90 的 7-2）：天線師傅架好梯子正要爬，遠處閃一下，他扶著梯子走回來放倒在地上。",
+ "flag": "ch6_act_ladder_down",
+ "zone": [
+  5,
+  34
+ ],
+ "row": 19,
+ "until": "ch6_roof_resolved",
+ "cast": {
+  "rigger": {
+   "npc": "res://data/npcs/ch6_yard_rigger.tres",
+   "here": true
+  }
+ },
+ "props": {
+  "ladder": {
+   "texture": "res://art/props/side_ladder.png",
+   "scale": 0.125,
+   "grip": [
+    4,
+    18
+   ],
+   "layer": 2,
+   "at": [
+    16.3,
+    1
+   ]
+  }
+ },
+ "before": [
+  {
+   "do": "reach",
+   "who": "rigger",
+   "hand": "front",
+   "at": [
+    10,
+    42
+   ],
+   "time": 0
+  },
+  {
+   "do": "reach",
+   "who": "rigger",
+   "hand": "back",
+   "at": [
+    9,
+    31
+   ],
+   "time": 0
+  },
+  {
+   "do": "tilt",
+   "prop": "ladder",
+   "who": "rigger",
+   "hand": "front"
+  }
+ ],
+ "steps": [
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "gesture",
+   "who": "rigger",
+   "gesture": "look_up_slow"
+  },
+  {
+   "do": "wait",
+   "seconds": 1.4
+  },
+  {
+   "do": "flash"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.7
+  },
+  {
+   "do": "gesture",
+   "who": "rigger",
+   "gesture": "",
+   "loop": "look_up"
+  },
+  {
+   "do": "wait",
+   "seconds": 1.6
+  },
+  {
+   "do": "gesture",
+   "who": "rigger",
+   "gesture": "",
+   "loop": ""
+  },
+  {
+   "do": "release",
+   "who": "rigger",
+   "hand": "back",
+   "time": 0.3
+  },
+  {
+   "do": "reach",
+   "who": "rigger",
+   "hand": "front",
+   "at": [
+    7,
+    50
+   ],
+   "time": 0.4
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "walk",
+   "who": "rigger",
+   "col": 21.3,
+   "speed": 34
+  },
+  {
+   "do": "pose",
+   "who": "rigger",
+   "pose": "stoop"
+  },
+  {
+   "do": "reach",
+   "who": "rigger",
+   "hand": "front",
+   "at": [
+    12,
+    16
+   ],
+   "time": 0.7
+  },
+  {
+   "do": "wait",
+   "seconds": 0.75
+  },
+  {
+   "do": "drop",
+   "prop": "ladder",
+   "angle": 0,
+   "time": 0.12
+  },
+  {
+   "do": "wait",
+   "seconds": 0.1
+  },
+  {
+   "do": "sound",
+   "id": "land_metal",
+   "volume": -10
+  },
+  {
+   "do": "release",
+   "who": "rigger",
+   "hand": "front",
+   "time": 0.4
+  },
+  {
+   "do": "pose",
+   "who": "rigger",
+   "pose": "stand"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.7
+  },
+  {
+   "do": "face",
+   "who": "rigger",
+   "dir": -1
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "say",
+   "scene": "ch6_b_ladder_down"
+  },
+  {
+   "do": "walk",
+   "who": "rigger",
+   "col": 17,
+   "speed": 40
+  },
+  {
+   "do": "gesture",
+   "who": "rigger",
+   "gesture": "rub_neck",
+   "loop": "yawn"
+  }
+ ]
+}

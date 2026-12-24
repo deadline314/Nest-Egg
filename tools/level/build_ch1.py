@@ -2142,8 +2142,8 @@ def build_street():
     area.prop('dawn_noodle_stall__noodle_bowls_table', 188, y=51, dx=2)
     area.prop('trash_can', 186, y=51, dx=10)
     area.prop('harbor_street__tin_eave', 188, y=46, dx=2, support='wall')           # 桌子和門上面的鐵皮雨遮，不然麵是淋著雨吃
-    # 門裡面有兩個守衛在聊天（NE-606），走過門口聽得到；人不出現。
-    area.trigger(187, 'ch1_b_hall_guards_shoes')
+    # 門裡面有兩個守衛在聊天（NE-606），走過門口聽得到；人不出現。聊到一半鑰匙掉了，兩個人都不敢出聲（ST-90）。
+    # 路上的小戲寫在 data/street_acts，走掉回頭再看得到一次。
     # 低的地方排不掉的水，都在電線桿與看板的底下：電打下來會傳過去（BG-146）。
     for x, row in ((51, 51), (99, 31), (108, 31), (145, 51), (181, 51)):
         area.prop('puddle', x, y=row)
@@ -2154,9 +2154,8 @@ def build_street():
     # 夜裡霧色比天空亮，立面霧只加一點（BG-69）。
     area.map_extra = {'facade_haze': 0.1, 'midground': {'pieces': ['vending_machine', 'trash_can', 'crates_stack', 'barrels'], 'from': 36, 'to': 206,
                                                                                 # 中景（BG-69）：一件一個理由（BG-114）
-                                                                                'at': [['vending_machine', 60.4, 51], ['trash_can', 71.6, 31], ['trash_can', 152]]},
-                      'near_foreground': [{'anchor': 'bottom', 'base': ['railing'], 'deck_base': ['curb_bollards', 'deck_beam'], 'rise': 13, 'from': x0, 'to': x1} for x0, x1 in ((186, 196),)]   # 只有碼頭臨水的那一段有欄杆（BG-114）
-                                         + [{'anchor': 'top', 'pieces': ['cables', 'lanterns'], 'above': 175, 'spacing': [360, 520], 'from': 64, 'to': 122}]}
+                                                                                'at': [['vending_machine', 60.4, 51], ['trash_can', 71.6, 31], ['trash_can', 152]]}}   # 近前景不放（ST-90）：碼頭那一段前面是後門的門縫和狗窗，要看得到
+    area.map_extra['street_acts'] = [f'res://data/street_acts/{act}.json' for act in ('ch1_canteen_boots', 'ch1_dropped_keys', 'ch1_dog_wound_up')]
     area.map_extra['voices'] = [{'cell': [191, 51], 'speaker': 'wh_guard'}, {'cell': [192, 51], 'speaker': 'wh_guard_b'}]
     # 路障高台裡的秘密房（NE-458）：挖空的實心地形畫室內牆，不透出街景（畫面線 BG-85 的 interior_backs）。
     area.map_extra['interior_backs'] = [[176, 181, 49, 51]]

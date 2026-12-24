@@ -1,0 +1,29 @@
+{
+ "_說明": "病房床邊的收音機（ST-90 的 7-1）：主持人念出點歌的人，接著放《借傘謠》，放到凜離開病房。",
+ "flag": "ch4_act_song_request",
+ "zone": [
+  10,
+  56
+ ],
+ "row": 19,
+ "cast": {},
+ "steps": [
+  {
+   "do": "wait",
+   "seconds": 1.2
+  },
+  {
+   "do": "say",
+   "scene": "ch4_b_song_request"
+  },
+  {
+   "do": "song",
+   "id": "song_borrowed_umbrella",
+   "at": [
+    42,
+    68
+   ],
+   "volume": -5
+  }
+ ]
+}

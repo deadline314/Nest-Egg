@@ -657,13 +657,12 @@ def _ledger(source: ProductionSource):
 
     # S12：頭目戰在他安全停下後播出（NE-265 呼叫），選擇只寫意圖，真正的撤銷由隔離箱的操作寫入。
     source.add("ch2_t_s12_choice", "S12", (
-        ("label", "永久切斷以後，機器會停。阿勇不能再靠小薇復原，小薇也不會再替他忘掉事情。"),
-        ("lamp", "他那套裝甲全靠背後那顆儲能匣在撐。妳靠過去的時候小心一點，他還是會還手。"),
-        ("label", "不切斷連結，直接打。儲能匣還有電，打到它的話阿勇可能會死。他每復原一次，小薇就會忘掉一些事。"),
-        ("label", "側箱被護板擋住，暫停閂用不了。直接打的話，兩個人都可能出事。")),
+        ("label", "把線拔掉，小薇就不會再忘記事情。可是阿勇下次死掉，就不會再醒來了。"),
+        ("lamp", "他的裝甲是靠背後那顆電池在動。妳靠過去的時候小心一點，他還是會還手。"),
+        ("label", "線留著的話，打到電池阿勇可能會死。他每醒來一次，小薇就會忘掉一些事。")),
         when=negate(flag("ch2_yong_subdued")), options=(
-            _opt("cut", "永久切斷父女的連結，再制伏他。", None, "接著要親手操作主隔離箱。", intent=(set_flag("yong_link_choice", "cut"),)),
-            _opt("keep", "留著連結，直接打。", None, "阿勇可能會死，小薇可能會忘記事情。", intent=(set_flag("yong_link_choice", "keep"),)),
+            _opt("cut", "把線拔掉，再制伏他。", None, "要自己走到箱子旁邊拔。", intent=(set_flag("yong_link_choice", "cut"),)),
+            _opt("keep", "線先留著，直接跟他打。", None, "阿勇可能會死，小薇可能會忘記事情。", intent=(set_flag("yong_link_choice", "keep"),)),
             _opt("back", "從頭再看一次說明。", "ch2_t_s12_choice", "回到第一段。")))
     # 頭目戰裡小薇從終端說的兩句：終端自己醒過來時、那條線被拔掉以後（NE-650、NE-651）。
     source.add("ch2_s12_dad", "S12", (("xiaowei", "爸爸？"),), mode="radio")

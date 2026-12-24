@@ -19,6 +19,17 @@ GUARDS = {
     "ledger_guard_b": {"name": "帳房門口的年輕人", "name_en": "Young Ledger Office Guard", "name_ja": "帳場の若い見張り", "color": "#9fb0c8",
                        "portrait": "res://art/portraits/resident.png"},
 }
+# 還不知道他是阿勇的時候（ST-90）：名字只寫看得到、聽得到的樣子。
+STRANGERS = {
+    "mover_front": {"name": "前面的人", "name_en": "Man in Front", "name_ja": "前の人", "color": "#c8b090",
+                    "portrait": "res://art/portraits/night_worker.png"},
+    "mover_back": {"name": "後面的人", "name_en": "Man Behind", "name_ja": "後ろの人", "color": "#9fb0c8",
+                   "portrait": "res://art/portraits/resident.png"},
+    "tea_customer": {"name": "客人", "name_en": "Customer", "name_ja": "客", "color": "#d46a4a", "portrait": "res://art/portraits/system.png"},
+    "girl_voice": {"name": "小女孩的聲音", "name_en": "Little Girl's Voice", "name_ja": "女の子の声", "color": "#f4e07a",
+                   "portrait": "res://art/portraits/system.png"},
+    "man_voice": {"name": "男人的聲音", "name_en": "Man's Voice", "name_ja": "男の声", "color": "#d46a4a", "portrait": "res://art/portraits/system.png"},
+}
 FLAG_DEFAULTS = {CHOICE: "unset", LOSSES: 0}
 RESPAWN = [{"scene": THIRD_LOSS, "min_deaths": THIRD, "counter": LOSSES, "when": negate(flag("ch2_yong_subdued"))}]
 
@@ -41,8 +52,28 @@ def add_slip(source) -> None:
         when=flag(CHOICE, "unset"), mode="animated", completion=(grant(SLIP), set_flag(CHOICE, "keep")))
 
 
+def add_street_acts(source) -> None:
+    """去帳房的路上先遇到三次（ST-90）；動作寫在 data/street_acts/ch2_*.json。"""
+    source.speakers.update(STRANGERS)
+    source.add("ch2_b_fridge_lift", "S05", (
+        ("mover_front", "你那邊再抬高一點。"),
+        ("mover_back", "我已經抬到胸口了欸。")), mode="bubbles")
+    source.add("ch2_b_fridge_yong", "S05", (
+        ("mover_front", "以前阿勇一個人就揹上去了，還可以一邊跟我聊天。"),
+        ("mover_back", "那你叫他來啊。"),
+        ("mover_front", "他現在幫人家收錢，沒有在搬家了。")), mode="bubbles")
+    source.add("ch2_b_tea_change", "S08", (
+        ("banyan", "一塊錢而已，你拿去啦。"),
+        ("tea_customer", "不行，這樣我晚上會多一塊。")), mode="bubbles")
+    source.add("ch2_b_tea_every_time", "S08", (("banyan", "你每次都這樣。"),), mode="bubbles")
+    source.add("ch2_b_cord_out", "S11", (
+        ("girl_voice", "爸爸，你的線又掉了。"),
+        ("man_voice", "喔，好，我接回去。")), when=negate(flag("ch2_yong_subdued")), mode="bubbles")
+
+
 def add_yong_hints(source, dispatch) -> None:
     source.speakers.update(GUARDS)
+    add_street_acts(source)
     source.add("ch2_b_yong_guards_debt", "S11", (
         ("ledger_guard", "你走路看一下啦，剛剛差點撞到勇哥。"),
         ("ledger_guard_b", "我上次真的撞到他，他馬上翻開本子寫下來欸。"),

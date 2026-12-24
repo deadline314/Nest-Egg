@@ -78,7 +78,7 @@
 			"height": 56.0,
 			"id": "ch1_street",
 			"layout_path": "res://data/levels/ch1_street_map.json",
-			"sha256": "6fb51dd9893774d50c95db12ff0aacde9c1ade63d4dd6d441fa3ef6ae14b2459",
+			"sha256": "8a578198289c8d8c389c6410859f645617e08aa3a72178721c82b389720daaa5",
 			"tile_size": 16.0
 		},
 		{
@@ -114,7 +114,7 @@
 			"height": 40.0,
 			"id": "ch2_harbor_street",
 			"layout_path": "res://data/levels/ch2_harbor_street_map.json",
-			"sha256": "8c620f097b39a7a42c3fd5856fcac85c2935808a8e62a1bab9611e94b40ef09d",
+			"sha256": "e5d9ea93bfd663414d667de535ac2177482e6c2c3f6444cea0586f2a0972366e",
 			"tile_size": 16.0
 		},
 		{
@@ -159,7 +159,7 @@
 			"height": 40.0,
 			"id": "ch2_market",
 			"layout_path": "res://data/levels/ch2_market_map.json",
-			"sha256": "6071137b0d655e2906f666fd4399fb8cb37072e5c251430b977b6df71a1722a5",
+			"sha256": "1bb3cec5a0de0abb083c19e38a81e52e6215a12f05c00442c9f407dbfe018972",
 			"tile_size": 16.0
 		},
 		{

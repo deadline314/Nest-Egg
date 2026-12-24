@@ -1,0 +1,623 @@
+{
+ "_說明": "榕伯的涼茶攤（ST-90 的 3-2）：很壯的客人背對著路喝茶，背上垂著一條沒插的線。他把碗還給榕伯，榕伯找錢給他，他數完把多的一塊放回榕伯手上，記進本子才走。",
+ "flag": "ch2_act_one_credit_over",
+ "zone": [
+  60,
+  82
+ ],
+ "row": 35,
+ "until": "ch2_yong_subdued",
+ "not_while": [
+  "ch2_market_contact_done",
+  "ch2_evidence_collection"
+ ],
+ "cast": {
+  "customer": {
+   "npc": "res://data/npcs/ch2_tea_customer.tres",
+   "col": 70.25
+  },
+  "banyan": {
+   "npc": "res://data/npcs/ch2_banyan.tres",
+   "here": true
+  }
+ },
+ "props": {
+  "table": {
+   "texture": "res://art/environment/scene_props/dock_warehouse/dock_warehouse__guard_table.png",
+   "scale": 0.155,
+   "grip": [
+    143,
+    204
+   ],
+   "layer": 0,
+   "at": [
+    71,
+    0
+   ]
+  },
+  "cord": {
+   "texture": "res://art/props/yong/loose_cord.png",
+   "scale": 0.1,
+   "grip": [
+    60,
+    8
+   ]
+  },
+  "bowl": {
+   "texture": "res://art/environment/scene_props/ali_kitchen_contacts/bowl.png",
+   "scale": 0.034,
+   "grip": [
+    139,
+    120
+   ]
+  },
+  "coins": {
+   "texture": "res://art/minigames/collector_round/token.png",
+   "scale": 0.13,
+   "grip": [
+    12,
+    20
+   ]
+  },
+  "extra": {
+   "texture": "res://art/minigames/collector_round/token.png",
+   "scale": 0.13,
+   "grip": [
+    12,
+    20
+   ]
+  },
+  "book": {
+   "texture": "res://art/props/yong/ledger.png",
+   "scale": 0.098,
+   "grip": [
+    48,
+    70
+   ]
+  },
+  "open_book": {
+   "texture": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__open_ledger.png",
+   "scale": 0.11,
+   "grip": [
+    63,
+    44
+   ]
+  }
+ },
+ "before": [
+  {
+   "do": "hang",
+   "prop": "cord",
+   "who": "customer",
+   "bone": "chest",
+   "offset": [
+    -5,
+    -2
+   ]
+  },
+  {
+   "do": "reach",
+   "who": "customer",
+   "hand": "front",
+   "at": [
+    13,
+    36
+   ],
+   "time": 0
+  },
+  {
+   "do": "take",
+   "prop": "bowl",
+   "who": "customer",
+   "hand": "front",
+   "offset": [
+    2,
+    -1
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "do": "wait",
+   "seconds": 0.3
+  },
+  {
+   "do": "reach",
+   "who": "customer",
+   "hand": "front",
+   "at": [
+    8,
+    53
+   ],
+   "time": 0.5,
+   "angle": -0.35
+  },
+  {
+   "do": "wait",
+   "seconds": 1.6
+  },
+  {
+   "do": "face",
+   "who": "banyan",
+   "dir": -1
+  },
+  {
+   "do": "gesture",
+   "who": "banyan",
+   "gesture": "",
+   "loop": "look_down"
+  },
+  {
+   "do": "reach",
+   "who": "customer",
+   "hand": "front",
+   "at": [
+    14,
+    42
+   ],
+   "time": 0.6
+  },
+  {
+   "do": "reach",
+   "who": "banyan",
+   "hand": "front",
+   "at": [
+    14,
+    42
+   ],
+   "time": 0.6
+  },
+  {
+   "do": "wait",
+   "seconds": 0.75
+  },
+  {
+   "do": "take",
+   "prop": "bowl",
+   "who": "banyan",
+   "hand": "front",
+   "offset": [
+    2,
+    -1
+   ]
+  },
+  {
+   "do": "release",
+   "who": "customer",
+   "hand": "front",
+   "time": 0.45
+  },
+  {
+   "do": "reach",
+   "who": "banyan",
+   "hand": "front",
+   "at": [
+    8,
+    29
+   ],
+   "time": 0.5
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "put",
+   "prop": "bowl",
+   "at": [
+    71.5,
+    25.9
+   ],
+   "time": 0.15,
+   "layer": 1
+  },
+  {
+   "do": "sound",
+   "id": "land_wood",
+   "volume": -18
+  },
+  {
+   "do": "reach",
+   "who": "banyan",
+   "hand": "front",
+   "at": [
+    6,
+    31
+   ],
+   "time": 0.35
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "take",
+   "prop": "coins",
+   "who": "banyan",
+   "hand": "front",
+   "offset": [
+    1,
+    0
+   ]
+  },
+  {
+   "do": "take",
+   "prop": "extra",
+   "who": "banyan",
+   "hand": "front",
+   "offset": [
+    3,
+    -1
+   ]
+  },
+  {
+   "do": "reach",
+   "who": "banyan",
+   "hand": "front",
+   "at": [
+    14,
+    42
+   ],
+   "time": 0.45
+  },
+  {
+   "do": "reach",
+   "who": "customer",
+   "hand": "front",
+   "at": [
+    14,
+    40
+   ],
+   "time": 0.45
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "take",
+   "prop": "coins",
+   "who": "customer",
+   "hand": "front",
+   "offset": [
+    1,
+    -1
+   ]
+  },
+  {
+   "do": "take",
+   "prop": "extra",
+   "who": "customer",
+   "hand": "front",
+   "offset": [
+    -2,
+    -2
+   ]
+  },
+  {
+   "do": "sound",
+   "id": "pickup_coin_item",
+   "volume": -10
+  },
+  {
+   "do": "release",
+   "who": "banyan",
+   "hand": "front",
+   "time": 0.4
+  },
+  {
+   "do": "gesture",
+   "who": "customer",
+   "gesture": "",
+   "loop": "look_down"
+  },
+  {
+   "do": "reach",
+   "who": "customer",
+   "hand": "front",
+   "at": [
+    11,
+    40
+   ],
+   "time": 0.4
+  },
+  {
+   "do": "wait",
+   "seconds": 1.2
+  },
+  {
+   "do": "reach",
+   "who": "customer",
+   "hand": "back",
+   "at": [
+    10,
+    41
+   ],
+   "time": 0.35
+  },
+  {
+   "do": "wait",
+   "seconds": 0.45
+  },
+  {
+   "do": "take",
+   "prop": "extra",
+   "who": "customer",
+   "hand": "back",
+   "offset": [
+    1,
+    -1
+   ]
+  },
+  {
+   "do": "reach",
+   "who": "customer",
+   "hand": "back",
+   "at": [
+    15,
+    43
+   ],
+   "time": 0.4
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "say",
+   "scene": "ch2_b_tea_change"
+  },
+  {
+   "do": "reach",
+   "who": "banyan",
+   "hand": "front",
+   "at": [
+    13,
+    43
+   ],
+   "time": 0.4
+  },
+  {
+   "do": "wait",
+   "seconds": 0.45
+  },
+  {
+   "do": "take",
+   "prop": "extra",
+   "who": "banyan",
+   "hand": "front",
+   "offset": [
+    1,
+    -1
+   ]
+  },
+  {
+   "do": "reach",
+   "who": "banyan",
+   "hand": "front",
+   "at": [
+    8,
+    33
+   ],
+   "time": 0.5
+  },
+  {
+   "do": "release",
+   "who": "customer",
+   "hand": "back",
+   "time": 0.4
+  },
+  {
+   "do": "reach",
+   "who": "customer",
+   "hand": "front",
+   "at": [
+    7,
+    37
+   ],
+   "time": 0.35
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "hide",
+   "prop": "coins"
+  },
+  {
+   "do": "release",
+   "who": "customer",
+   "hand": "front",
+   "time": 0.3
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "reach",
+   "who": "customer",
+   "hand": "back",
+   "at": [
+    9,
+    38
+   ],
+   "time": 0.4
+  },
+  {
+   "do": "take",
+   "prop": "open_book",
+   "who": "customer",
+   "hand": "back",
+   "offset": [
+    2,
+    -1
+   ]
+  },
+  {
+   "do": "wait",
+   "seconds": 0.35
+  },
+  {
+   "do": "reach",
+   "who": "customer",
+   "hand": "front",
+   "at": [
+    12,
+    41
+   ],
+   "time": 0.3
+  },
+  {
+   "do": "wait",
+   "seconds": 0.35
+  },
+  {
+   "do": "reach",
+   "who": "customer",
+   "hand": "front",
+   "at": [
+    15,
+    40.4
+   ],
+   "time": 0.5
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  },
+  {
+   "do": "reach",
+   "who": "customer",
+   "hand": "front",
+   "at": [
+    12,
+    40
+   ],
+   "time": 0.2
+  },
+  {
+   "do": "wait",
+   "seconds": 0.25
+  },
+  {
+   "do": "reach",
+   "who": "customer",
+   "hand": "front",
+   "at": [
+    15,
+    39.4
+   ],
+   "time": 0.5
+  },
+  {
+   "do": "wait",
+   "seconds": 0.7
+  },
+  {
+   "do": "hide",
+   "prop": "open_book"
+  },
+  {
+   "do": "take",
+   "prop": "book",
+   "who": "customer",
+   "hand": "back",
+   "offset": [
+    2,
+    1
+   ]
+  },
+  {
+   "do": "release",
+   "who": "customer",
+   "hand": "front",
+   "time": 0.3
+  },
+  {
+   "do": "reach",
+   "who": "customer",
+   "hand": "back",
+   "at": [
+    8,
+    43
+   ],
+   "time": 0.45
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  },
+  {
+   "do": "hide",
+   "prop": "book"
+  },
+  {
+   "do": "release",
+   "who": "customer",
+   "hand": "back",
+   "time": 0.4
+  },
+  {
+   "do": "say",
+   "scene": "ch2_b_tea_every_time"
+  },
+  {
+   "do": "reach",
+   "who": "banyan",
+   "hand": "front",
+   "at": [
+    6,
+    31
+   ],
+   "time": 0.4
+  },
+  {
+   "do": "wait",
+   "seconds": 0.45
+  },
+  {
+   "do": "hide",
+   "prop": "extra"
+  },
+  {
+   "do": "release",
+   "who": "banyan",
+   "hand": "front"
+  },
+  {
+   "do": "gesture",
+   "who": "banyan",
+   "gesture": "",
+   "loop": "stir"
+  },
+  {
+   "do": "face",
+   "who": "banyan",
+   "dir": 1
+  },
+  {
+   "do": "gesture",
+   "who": "customer",
+   "gesture": ""
+  },
+  {
+   "do": "seen"
+  },
+  {
+   "do": "walk",
+   "who": "customer",
+   "col": 36,
+   "speed": 52
+  },
+  {
+   "do": "leave",
+   "who": "customer"
+  },
+  {
+   "do": "hide",
+   "prop": "cord"
+  }
+ ]
+}

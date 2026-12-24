@@ -34,6 +34,7 @@ def dress_yard(room) -> None:
     room.prop("broadcast_outside__glue_pot", 8, dx=10)
     room.prop("broadcast_outside__ladders_down", 21, y=19, dx=10, support="ground")
     room.prop("broadcast_outside__burnt_ladder", 14, y=19, dx=-6, support="ground")
+    room.map_extra["street_acts"] = ["res://data/street_acts/ch6_ladder_down.json"]
 
 
 def dress_booth(room) -> None:

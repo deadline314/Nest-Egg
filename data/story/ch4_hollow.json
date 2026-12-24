@@ -76,6 +76,20 @@
    "color": "#c9b48a",
    "portrait": "res://art/portraits/night_worker.png"
   },
+  "loading_mate": {
+   "name": "同事",
+   "name_en": "Coworker",
+   "name_ja": "同僚",
+   "color": "#9fb0c8",
+   "portrait": "res://art/portraits/resident.png"
+  },
+  "ward_radio": {
+   "name": "電台",
+   "name_en": "Radio",
+   "name_ja": "ラジオ",
+   "color": "#a9b4c8",
+   "portrait": "res://art/portraits/system.png"
+  },
   "atropos": {
    "name": "裁",
    "name_en": "Atropos",
@@ -120,7 +134,6 @@
   "ch4_roof_radio_heard": false,
   "ch4_lamp_mic_requested": false,
   "ch4_lamp_message_recorded": false,
-  "ch4_loading_hand_met": false,
   "ch4_recount_list_taken": false,
   "ch4_pawnshop_homecoming_seen": false
  },
@@ -4998,59 +5011,41 @@
     "equals": true
    }
   },
-  "ch4_t_loading_hand": {
-   "mode": "animated",
-   "steps": [
+  "ch4_b_half_crate": {
+   "mode": "bubbles",
+   "lines": [
     {
-     "do": "say",
      "speaker": "loading_hand",
-     "text": "上次我剩半箱沒搬，想說明天再弄就好。",
-     "ja": "この前、箱を半分だけ残してさ、明日やればいいやと思ったんだよ。",
-     "en": "Last time I left half a crate. I figured I'd get to it tomorrow."
+     "text": "我上次剩半箱沒搬，想說明天再弄就好。",
+     "ja": "この前、半箱だけ残してさ。明日やればいいやと思ってたんだ。",
+     "en": "Last time I left half a crate. I figured I'd get to it the next day."
     },
     {
-     "do": "say",
+     "speaker": "loading_mate",
+     "text": "後來呢？",
+     "ja": "それで？",
+     "en": "And then?"
+    },
+    {
      "speaker": "loading_hand",
-     "text": "結果我們隊長都下班了，半夜又自己跑回來把它弄完。",
-     "ja": "そしたら隊長、もう上がってたのに、夜中に一人で戻ってきて片付けてた。",
-     "en": "Our captain was already off shift. She came back in the middle of the night and finished it herself."
-    },
-    {
-     "do": "say",
-     "speaker": "rin",
-     "text": "那不是很好嗎？有人幫你做完。",
-     "ja": "いいじゃん、代わりに片づけてくれるなら。",
-     "en": "Isn't that good? She finished it for you."
-    },
-    {
-     "do": "wait",
-     "time": 0.35
-    },
-    {
-     "do": "say",
-     "speaker": "loading_hand",
-     "text": "好什麼。我的便當放在旁邊，也一起被她弄不見了。",
-     "ja": "よくないよ。横に置いてた俺の弁当まで、一緒に消されたんだぞ。",
-     "en": "Good? My lunch was sitting next to it. She got rid of that, too."
+     "text": "我們隊長半夜自己跑回來搬完了。",
+     "ja": "うちの隊長が、夜中に一人で戻ってきて運び終えてた。",
+     "en": "Our captain came back by herself in the middle of the night and finished it."
     }
-   ],
-   "overlay": true,
-   "when": {
-    "not": {
-     "flag": "ch4_loading_hand_met",
-     "equals": true
-    }
-   },
-   "results": [
-    {
-     "kind": "flag",
-     "id": "ch4_loading_hand_met",
-     "value": true
-    }
-   ],
-   "completion_policy": "main_terminal_results_v1"
+   ]
   },
-  "ch4_t_loading_hand_revisit": {
+  "ch4_b_half_crate_lunch": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "loading_hand",
+     "text": "我的便當放在旁邊，也一起不見了。",
+     "ja": "横に置いてた俺の弁当まで、一緒に片付けられてた。",
+     "en": "My lunch was sitting next to it. That was gone too."
+    }
+   ]
+  },
+  "ch4_t_loading_hand": {
    "mode": "animated",
    "steps": [
     {
@@ -5061,11 +5056,24 @@
      "en": "If you're ordering food, don't get the braised pork rice. It's really salty today."
     }
    ],
-   "overlay": true,
-   "when": {
-    "flag": "ch4_loading_hand_met",
-    "equals": true
-   }
+   "overlay": true
+  },
+  "ch4_b_song_request": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "ward_radio",
+     "text": "下一首《借傘謠》，守衛室點的。",
+     "ja": "次は『傘貸しうた』、守衛室からのリクエストです。",
+     "en": "Next up is \"The Umbrella Song.\" The guard room asked for it."
+    },
+    {
+     "speaker": "ward_radio",
+     "text": "他每個禮拜都點這首。",
+     "ja": "この方、毎週この曲なんですよね。",
+     "en": "He asks for this one every week."
+    }
+   ]
   },
   "ch4_t_cut_shelf": {
    "mode": "animated",
@@ -7263,30 +7271,8 @@
    "mode": "dispatch",
    "routes": [
     {
-     "when": {
-      "all": [
-       {
-        "not": {
-         "flag": "ch4_loading_hand_met",
-         "equals": true
-        }
-       },
-       {
-        "not": {
-         "flag": "ch4_loading_hand_met",
-         "equals": true
-        }
-       }
-      ]
-     },
+     "when": {},
      "target": "ch4_t_loading_hand"
-    },
-    {
-     "when": {
-      "flag": "ch4_loading_hand_met",
-      "equals": true
-     },
-     "target": "ch4_t_loading_hand_revisit"
     }
    ]
   },

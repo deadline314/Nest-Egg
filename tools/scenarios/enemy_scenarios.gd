@@ -33,6 +33,7 @@ const SCENARIOS := {
 	"lightning": "res://tools/scenarios/lightning_scenario.gd",
 	"rain_look": "res://tools/scenarios/rain_look_scenario.gd",
 	"npc_look": "res://tools/scenarios/npc_look_scenario.gd",
+	"street_walk": "res://tools/scenarios/street_walk_scenario.gd",
 	"plaza_queue": "res://tools/scenarios/plaza_queue_scenario.gd",
 	"stage_plate": "res://tools/scenarios/stage_plate_scenario.gd",
 	"rain_contact": "res://tools/scenarios/rain_contact_scenario.gd",

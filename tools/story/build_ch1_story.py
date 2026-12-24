@@ -46,6 +46,10 @@ SPEAKERS = {
     "dock_worker": {"name": "夜班工人", "color": "#c8b090", "portrait": "res://art/portraits/night_worker.png"},
     # 倉庫守衛的聲音（NE-606）：隔著他們的後門聽到，人不出現。
     "wh_guard_b": {"name": "倉庫的另一個守衛", "color": "#b8c4cc", "portrait": "res://art/portraits/system.png"},
+    # 食堂櫃台那一小段（ST-90）：下班的守衛提著鞋子來買東西。
+    "canteen_cook": {"name": "食堂的人", "color": "#d8b48a", "portrait": "res://art/portraits/system.png"},
+    "dog_handler": {"name": "顧狗的工人", "color": "#c8b090", "portrait": "res://art/portraits/night_worker.png"},
+    "socks_guard": {"name": "下班的守衛", "color": "#c8b090", "portrait": "res://art/portraits/night_worker.png"},
 }
 
 # ---------------------------------------------------------------------------
@@ -573,6 +577,9 @@ def build():
         ('rin', "牠有多大隻？"),
     ])
     # 看門狗的提示（NE-606）：都是本來就在的東西，沒有人說該怎麼打。閒聊在街上的守衛後門外聽到；哨子那條路過關後，在裡面那扇後門再聽到一次。
+    lines_scene('ch1_b_canteen_boots', 'bubbles', [('canteen_cook', "鞋子不要放我桌上啦。")])
+    lines_scene('ch1_b_canteen_boots_forgot', 'bubbles', [('socks_guard', "喔，我忘記穿回去了。")])
+    lines_scene('ch1_b_dog_wound_up', 'bubbles', [('dog_handler', "你怎麼又繞進去了。")])
     lines_scene('ch1_b_hall_guards_shoes', 'bubbles', [
         ('wh_guard', "等一下換我們巡了，鞋子記得脫喔。"),
         ('wh_guard_b', "地板很冰欸。老高昨天踩到釘子，咬著袖子走完一整圈。"),

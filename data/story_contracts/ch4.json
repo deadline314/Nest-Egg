@@ -999,33 +999,6 @@
       }
     },
     {
-      "id": "ch4_t_loading_hand",
-      "source": "res://data/story/ch4_hollow.json",
-      "npc": "res://data/npcs/ch4_loading_hand.tres",
-      "levels": [
-        "res://data/levels/ch4_revival_lounge.tres"
-      ],
-      "role": "boundary",
-      "rule": {
-        "policy": "main_terminal_results_v1",
-        "mode": "animated",
-        "then": "",
-        "when": {
-          "not": {
-            "flag": "ch4_loading_hand_met",
-            "equals": true
-          }
-        },
-        "operations": [
-          {
-            "kind": "flag",
-            "id": "ch4_loading_hand_met",
-            "value": true
-          }
-        ]
-      }
-    },
-    {
       "id": "ch4_t_recount_list",
       "source": "res://data/story/ch4_hollow.json",
       "npc": "res://data/npcs/ch4_recount_list.tres",

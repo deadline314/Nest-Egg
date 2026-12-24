@@ -114,6 +114,15 @@
    ["ch1_g07_dog_01","看門狗在大廳最裡面，好像在睡覺。","番犬はホールの一番奥。寝てるっぽい。","The Watchdog's at the far end of the hall. Looks like it's asleep.",{"emotion":"tense","intensity":1,"volume":"soft","pace":"normal","contour":"statement","note":"壓低聲音報位置"}],
    ["ch1_g07_dog_02","牠有多大隻？","どのくらいでかい？","How big is it?",{"emotion":"tense","intensity":1,"volume":"soft","pace":"normal","contour":"question","note":"警覺，問得直接"}]
   ],
+  "ch1_b_canteen_boots": [
+   ["ch1_b_canteen_boots_01","鞋子不要放我桌上啦。","靴をうちの台に置かないでよ。","Hey, don't put your shoes on my counter.",{"emotion":"angry","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch1_b_canteen_boots_forgot": [
+   ["ch1_b_canteen_boots_forgot_01","喔，我忘記穿回去了。","あ、履くの忘れてた。","Oh. I forgot to put them back on.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch1_b_dog_wound_up": [
+   ["ch1_b_dog_wound_up_01","你怎麼又繞進去了。","また巻きついちゃったのか。","You went and got yourself tangled up again.",{"emotion":"angry","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
   "ch1_b_hall_guards_shoes": [
    ["ch1_b_hall_guards_shoes_01","等一下換我們巡了，鞋子記得脫喔。","次の見回り、俺らだぞ。靴、脱いどけよ。","We're up next. Don't forget to take your shoes off.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
    ["ch1_b_hall_guards_shoes_02","地板很冰欸。老高昨天踩到釘子，咬著袖子走完一整圈。","床、冷てえんだよな。高さん、昨日釘踏んでさ、袖くわえたまま一周したって。","It's freezing. Gao stepped on a nail last night and bit his sleeve the whole round.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],

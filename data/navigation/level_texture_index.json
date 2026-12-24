@@ -938,8 +938,8 @@
 		},
 		"res://data/levels/ch1_street.tres": {
 			"layout": "res://data/levels/ch1_street_map.json",
-			"level_sha256": "6fb51dd9893774d50c95db12ff0aacde9c1ade63d4dd6d441fa3ef6ae14b2459",
-			"layout_sha256": "112dee28201858a0ab0544c4933fd1195b85d5371e52e8e4e71ba1f55a66738d",
+			"level_sha256": "8a578198289c8d8c389c6410859f645617e08aa3a72178721c82b389720daaa5",
+			"layout_sha256": "44a1472f55f326d75c9a2f699b185b2c1dcc10f9e5bb79788b75513acf9aa8ea",
 			"paths": {
 				"res://art/environment/scene_props/harbor_street/harbor_street__chained_stall.png": true,
 				"res://art/environment/scene_props/harbor_street/harbor_street__chained_stall_n.png": false,
@@ -1672,7 +1672,7 @@
 		},
 		"res://data/levels/ch2_harbor_street.tres": {
 			"layout": "res://data/levels/ch2_harbor_street_map.json",
-			"level_sha256": "8c620f097b39a7a42c3fd5856fcac85c2935808a8e62a1bab9611e94b40ef09d",
+			"level_sha256": "e5d9ea93bfd663414d667de535ac2177482e6c2c3f6444cea0586f2a0972366e",
 			"layout_sha256": "edfa87297df34ea0027804cae5caf450d66f2006dd8fcb325014b9c9d280aa16",
 			"paths": {
 				"res://art/environment/scene_props/harbor_street/harbor_street__umbrella_vending.png": true,
@@ -2276,8 +2276,8 @@
 		},
 		"res://data/levels/ch2_market.tres": {
 			"layout": "res://data/levels/ch2_market_map.json",
-			"level_sha256": "6071137b0d655e2906f666fd4399fb8cb37072e5c251430b977b6df71a1722a5",
-			"layout_sha256": "2519b52e4b2fc17bc4fc21f37f882f251ab0639ff56fbc0f5b1b181c261e775b",
+			"level_sha256": "1bb3cec5a0de0abb083c19e38a81e52e6215a12f05c00442c9f407dbfe018972",
+			"layout_sha256": "98653fc5c6dd82a1bd01361bf99d1109e43533c751a8ac1c16ae5abbfe4a1e12",
 			"paths": {
 				"res://art/environment/scene_props/neon_market/neon_market__debt_desk.png": true,
 				"res://art/environment/scene_props/neon_market/neon_market__debt_desk_n.png": false,
@@ -4478,7 +4478,7 @@
 		"res://data/levels/ch4_nursing_ward.tres": {
 			"layout": "res://data/levels/ch4_nursing_ward_map.json",
 			"level_sha256": "a770ac70795293a9c2359f2ff3ec054adc85068de1aa209e0dd5ef5af8339da5",
-			"layout_sha256": "3d7b1f86bb52a1ddb5d613435dc8e1fbdc5b7618a0cfc9667d6f87f56ddf9c75",
+			"layout_sha256": "d7666707bafeaa509d2efc9ea2457fd915feb825e48955975fb9ec7d2b3c0057",
 			"paths": {
 				"res://art/environment/scene_props/clinic/clinic__queue_number_display.png": true,
 				"res://art/environment/scene_props/clinic/clinic__queue_number_display_n.png": false,
@@ -4738,7 +4738,7 @@
 		"res://data/levels/ch4_revival_lounge.tres": {
 			"layout": "res://data/levels/ch4_revival_lounge_map.json",
 			"level_sha256": "995463159f05f9b2863e6bd7ba2a94eec67f239448b546c00c4c53b9e08b1881",
-			"layout_sha256": "9b9ae43a238ace858e0b150bf24f5d76d2682545856ffbc0cbf4e22e315980cb",
+			"layout_sha256": "80a96455cc008961f57b009074a3e8ecd356fd4be73b6ed8f423b3835c2c33e8",
 			"paths": {
 				"res://art/environment/scene_props/revival_lounge/revival_lounge__booth_sofa.png": true,
 				"res://art/environment/scene_props/revival_lounge/revival_lounge__booth_sofa_n.png": false,
@@ -5826,7 +5826,7 @@
 		"res://data/levels/ch6_broadcast_outside.tres": {
 			"layout": "res://data/levels/ch6_broadcast_outside_map.json",
 			"level_sha256": "ebaa85ff3025cd6f5950d768901c4ec563343075a52d09b44d645ee498c454eb",
-			"layout_sha256": "4c78dda2c150cbf482d4ee73b09f565b3f59f13219d1aac0596798c99c8d78d1",
+			"layout_sha256": "7effecb4d2170ba26597fb2dc31e05cfe4cf7f74789137b6ebd88d846839e1d5",
 			"paths": {
 				"res://art/environment/scene_props/broadcast_outside/broadcast_outside__antenna_tower.png": true,
 				"res://art/environment/scene_props/broadcast_outside/broadcast_outside__antenna_tower_n.png": false,

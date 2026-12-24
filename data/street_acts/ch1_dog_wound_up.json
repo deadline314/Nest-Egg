@@ -1,0 +1,194 @@
+{
+ "_說明": "看門狗把鍊子繞在柱子上（ST-90 的 2-1）：愈繞愈短，被扯住；工人牽著牠反方向走，鍊子鬆開，兩個走出窗子。鐵網窗的兩張圖由 tools/assets/draw_dog_window.py 組出來。",
+ "flag": "ch1_act_dog_wound_up",
+ "zone": [
+  193,
+  203
+ ],
+ "row": 51,
+ "leave": 26,
+ "cast": {
+  "worker": {
+   "npc": "res://data/npcs/ch1_dog_handler.tres",
+   "col": 192.5,
+   "window": [
+    194,
+    200.9,
+    2,
+    77
+   ]
+  }
+ },
+ "dogs": {
+  "dog": {
+   "col": 198,
+   "full": 3,
+   "turns": 1,
+   "window": [
+    194,
+    200.9,
+    2,
+    77
+   ]
+  }
+ },
+ "steps": [
+  {
+   "do": "circle",
+   "dog": "dog",
+   "turns": 2,
+   "time": 4.2
+  },
+  {
+   "do": "circle",
+   "dog": "dog",
+   "turns": 3,
+   "time": 4.6
+  },
+  {
+   "do": "dog",
+   "dog": "dog",
+   "state": "strain"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.9
+  },
+  {
+   "do": "dog",
+   "dog": "dog",
+   "state": "sit"
+  },
+  {
+   "do": "walk",
+   "who": "worker",
+   "col": 194.4,
+   "speed": 40
+  },
+  {
+   "do": "say",
+   "scene": "ch1_b_dog_wound_up"
+  },
+  {
+   "do": "dog",
+   "dog": "dog",
+   "state": "idle"
+  },
+  {
+   "do": "lead",
+   "who": "worker",
+   "hand": "front",
+   "dog": "dog"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  },
+  {
+   "do": "circle",
+   "dog": "dog",
+   "turns": 2.5,
+   "time": 2.4,
+   "with": true
+  },
+  {
+   "do": "walk",
+   "who": "worker",
+   "col": 200.6,
+   "speed": 42
+  },
+  {
+   "do": "circle",
+   "dog": "dog",
+   "turns": 2,
+   "time": 2.4,
+   "with": true
+  },
+  {
+   "do": "walk",
+   "who": "worker",
+   "col": 194.6,
+   "speed": 42
+  },
+  {
+   "do": "circle",
+   "dog": "dog",
+   "turns": 1.5,
+   "time": 2.4,
+   "with": true
+  },
+  {
+   "do": "walk",
+   "who": "worker",
+   "col": 200.9,
+   "speed": 42
+  },
+  {
+   "do": "circle",
+   "dog": "dog",
+   "turns": 1,
+   "time": 2.4,
+   "with": true
+  },
+  {
+   "do": "walk",
+   "who": "worker",
+   "col": 194.2,
+   "speed": 44
+  },
+  {
+   "do": "dog_walk",
+   "dog": "dog",
+   "col": 190,
+   "time": 2.2,
+   "with": true
+  },
+  {
+   "do": "walk",
+   "who": "worker",
+   "col": 188,
+   "speed": 48
+  }
+ ],
+ "props": {
+  "back": {
+   "texture": "res://art/props/dog_window/back.png",
+   "scale": 0.25,
+   "grip": [
+    220,
+    300
+   ],
+   "layer": -11,
+   "at": [
+    196.95,
+    2
+   ]
+  },
+  "lamp": {
+   "texture": "res://art/environment/scene_props/lamps/lamps__cage_worklight.png",
+   "scale": 0.1,
+   "grip": [
+    41,
+    0
+   ],
+   "layer": -10,
+   "at": [
+    198.4,
+    77
+   ]
+  },
+  "mesh": {
+   "texture": "res://art/props/dog_window/mesh.png",
+   "scale": 0.245,
+   "grip": [
+    251,
+    340
+   ],
+   "layer": 22,
+   "at": [
+    196.95,
+    -1
+   ]
+  }
+ }
+}

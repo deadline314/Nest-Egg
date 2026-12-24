@@ -897,26 +897,6 @@
   "en": "Loader",
   "note": "NE-609"
  },
- "上次我剩半箱沒搬，想說明天再弄就好。": {
-  "ja": "この前、箱を半分だけ残してさ、明日やればいいやと思ったんだよ。",
-  "en": "Last time I left half a crate. I figured I'd get to it tomorrow.",
-  "note": "NE-609"
- },
- "結果我們隊長都下班了，半夜又自己跑回來把它弄完。": {
-  "ja": "そしたら隊長、もう上がってたのに、夜中に一人で戻ってきて片付けてた。",
-  "en": "Our captain was already off shift. She came back in the middle of the night and finished it herself.",
-  "note": "NE-609"
- },
- "那不是很好嗎？有人幫你做完。": {
-  "ja": "いいじゃん、代わりに片づけてくれるなら。",
-  "en": "Isn't that good? She finished it for you.",
-  "note": "NE-609"
- },
- "好什麼。我的便當放在旁邊，也一起被她弄不見了。": {
-  "ja": "よくないよ。横に置いてた俺の弁当まで、一緒に消されたんだぞ。",
-  "en": "Good? My lunch was sitting next to it. She got rid of that, too.",
-  "note": "NE-609"
- },
  "妳如果要叫吃的，不要叫滷肉飯，今天的很鹹。": {
   "ja": "食べ物を頼むなら、ルーロー飯はやめときな。今日のはしょっぱいよ。",
   "en": "If you're ordering food, don't get the braised pork rice. It's really salty today.",
@@ -1042,5 +1022,45 @@
  "妳怎麼一個人回來？……妳先坐，我去幫妳盛湯。": {
   "ja": "ひとりで帰ってきたの？　……座ってて。スープ、よそってくるね。",
   "en": "You came back alone? ...Sit down. I'll get you some soup."
+ },
+ "我上次剩半箱沒搬，想說明天再弄就好。": {
+  "ja": "この前、半箱だけ残してさ。明日やればいいやと思ってたんだ。",
+  "en": "Last time I left half a crate. I figured I'd get to it the next day.",
+  "note": "ST-90"
+ },
+ "後來呢？": {
+  "ja": "それで？",
+  "en": "And then?",
+  "note": "ST-90"
+ },
+ "我們隊長半夜自己跑回來搬完了。": {
+  "ja": "うちの隊長が、夜中に一人で戻ってきて運び終えてた。",
+  "en": "Our captain came back by herself in the middle of the night and finished it.",
+  "note": "ST-90"
+ },
+ "我的便當放在旁邊，也一起不見了。": {
+  "ja": "横に置いてた俺の弁当まで、一緒に片付けられてた。",
+  "en": "My lunch was sitting next to it. That was gone too.",
+  "note": "ST-90"
+ },
+ "電台": {
+  "ja": "ラジオ",
+  "en": "Radio",
+  "note": "ST-90"
+ },
+ "同事": {
+  "ja": "同僚",
+  "en": "Coworker",
+  "note": "ST-90"
+ },
+ "下一首《借傘謠》，守衛室點的。": {
+  "ja": "次は『傘貸しうた』、守衛室からのリクエストです。",
+  "en": "Next up is \"The Umbrella Song.\" The guard room asked for it.",
+  "note": "ST-90"
+ },
+ "他每個禮拜都點這首。": {
+  "ja": "この方、毎週この曲なんですよね。",
+  "en": "He asks for this one every week.",
+  "note": "ST-90"
  }
 }

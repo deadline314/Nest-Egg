@@ -654,6 +654,7 @@ def build_market():
             if char == '*' and x in MARKET_LAMPS:
                 a.map_extra.setdefault('lamp_fixtures', {})[f'{x},{y}'] = 'led_lantern'
     assert len(a.map_extra.get('lamp_fixtures', {})) == len(MARKET_LAMPS), 'market: street lamps moved'
+    a.map_extra['street_acts'] = ['res://data/street_acts/ch2_one_credit_over.json']
     a.prop('trash_can', 62, y=35)
     a.prop('crates_stack', 107, y=35)   # 菜攤的周轉箱（BG-149：自動撒的中景拿掉，會站到雨棚頂上）
     # 代收處、涼茶攤、公告屏旁這三盞是攤子開的（BG-149），白天也亮；其他路燈白天照樣熄一部分。

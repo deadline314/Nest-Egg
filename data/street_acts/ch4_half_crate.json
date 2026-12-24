@@ -1,0 +1,67 @@
+{
+ "_說明": "復原館換班口（ST-90 的 5-1）：搬運工隔著圓桌跟同事講隊長半夜回來搬完的事，走過去就聽得到。",
+ "flag": "ch4_act_half_crate",
+ "zone": [
+  9,
+  30
+ ],
+ "row": 19,
+ "cast": {
+  "hand": {
+   "npc": "res://data/npcs/ch4_loading_hand.tres",
+   "here": true
+  },
+  "mate": {
+   "npc": "res://data/npcs/ch4_loading_mate.tres",
+   "col": 13
+  }
+ },
+ "steps": [
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "gesture",
+   "who": "hand",
+   "gesture": "weigh",
+   "with": true
+  },
+  {
+   "do": "say",
+   "scene": "ch4_b_half_crate"
+  },
+  {
+   "do": "gesture",
+   "who": "hand",
+   "gesture": "open_palm"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "say",
+   "scene": "ch4_b_half_crate_lunch"
+  },
+  {
+   "do": "gesture",
+   "who": "mate",
+   "gesture": "shrug"
+  },
+  {
+   "do": "wait",
+   "seconds": 1.2
+  },
+  {
+   "do": "gesture",
+   "who": "hand",
+   "gesture": "rub_neck",
+   "loop": "yawn"
+  },
+  {
+   "do": "wait",
+   "seconds": 1.5
+  }
+ ]
+}

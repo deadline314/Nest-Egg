@@ -66,5 +66,6 @@
     {"id": "common__lost_and_found_box", "x": 50, "ground": true}
   ],
   "ground_section": {"style": "interior", "start": 14, "min_level": 0.15, "fade_depth": 260, "fade": 0.5, "lip_shadow": 0.7},
+  "street_acts": ["res://data/street_acts/ch4_half_crate.json"],
   "lamp_fixtures": {"41,11": {"fixture": "neon_tube_bracket", "glow": 0.35, "energy": 1.0}, "53,11": "led_lantern"}
 }

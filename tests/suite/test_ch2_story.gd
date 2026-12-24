@@ -447,7 +447,9 @@ func _test_street_line() -> void:
 
 
 func _test_market_tea_stall() -> void:
-	var level := await start_level(_datas["market"] as LevelData)
+	GameState.start_new_run(GameState.difficulties[1])
+	GameState.set_flag(&"ch2_act_one_credit_over", true)   # 涼茶攤的小戲（ST-90）已經演過，榕伯照平常做事
+	var level := await spawn_level(_datas["market"] as LevelData)
 	var vendors := level.get_tree().get_nodes_in_group(NpcActor.GROUP).filter(
 		func(node: NpcActor) -> bool: return node.data.id == &"ch2_banyan")
 	var tea_urns := level.get_tree().get_nodes_in_group(PropNode.GROUP).filter(

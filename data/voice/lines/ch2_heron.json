@@ -347,7 +347,7 @@
   ],
   "ch2_b_round_window": [
    ["ch2_b_round_window_01","小姐辛苦了，今天要收的名單麻煩給我一份。","お疲れさまです。本日集金する方の名簿を、一部いただけますか。","Long day, miss? Might I have the list of today's collections?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch2_b_round_window_02","打勾的這幾個，都是已經繳清的吧？","印のついている方は、もうお支払い済みですね？","The ones with a check mark have already paid, haven't they?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch2_b_round_window_02","名單在這裡，打勾的今天都不用再收了。","名簿はこちらです。印のある方からは、本日はもういただきません。","Here is the list. Nothing more is due today from anyone with a check mark.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch2_b_round_window_03","繳清的才好，繳得出來就表示他還有錢。","お支払い済みの方がいいんですよ。払えるなら、まだお金をお持ちですから。","Those are the good ones. If they could pay, they still have money.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch2_b_round_banyan": [
@@ -482,6 +482,26 @@
   "ch2_t_xiaowei_line": [
    ["ch2_t_xiaowei_line_01","爸爸說不要離開椅子。","パパが、椅子から離れちゃだめって。","Dad said not to leave the chair.",{"emotion":"afraid","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
   ],
+  "ch2_b_fridge_lift": [
+   ["ch2_b_fridge_lift_01","你那邊再抬高一點。","そっち、もうちょっと上げて。","Lift your end a little higher.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}],
+   ["ch2_b_fridge_lift_02","我已經抬到胸口了欸。","もう胸まで上げてるって。","It's already up to my chest.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}]
+  ],
+  "ch2_b_fridge_yong": [
+   ["ch2_b_fridge_yong_01","以前阿勇一個人就揹上去了，還可以一邊跟我聊天。","前は勇がひとりで背負って上がってたんだよ。俺としゃべりながらさ。","Yong used to carry these up on his back alone, chatting with me the whole way.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}],
+   ["ch2_b_fridge_yong_02","那你叫他來啊。","じゃあ、呼んでくれよ。","So call him.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}],
+   ["ch2_b_fridge_yong_03","他現在幫人家收錢，沒有在搬家了。","今は集金の仕事してて、引っ越しはもうやってないんだ。","He collects money for somebody now. He doesn't do moving anymore.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}]
+  ],
+  "ch2_b_tea_change": [
+   ["ch2_b_tea_change_01","一塊錢而已，你拿去啦。","たった1クレジットだよ。取っときな。","It's one credit. Just take it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_b_tea_change_02","不行，這樣我晚上會多一塊。","だめだ。それだと夜に1クレジット余る。","I can't. I'd be one credit over tonight.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch2_b_tea_every_time": [
+   ["ch2_b_tea_every_time_01","你每次都這樣。","毎回これだよ。","It's like this every time with you.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch2_b_cord_out": [
+   ["ch2_b_cord_out_01","爸爸，你的線又掉了。","パパ、また線が抜けてるよ。","Dad, your cord came out again.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_b_cord_out_02","喔，好，我接回去。","ああ、うん。つなぎ直すよ。","Oh. Okay, I'll plug it back in.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
   "ch2_b_yong_guards_debt": [
    ["ch2_b_yong_guards_debt_01","你走路看一下啦，剛剛差點撞到勇哥。","前見て歩けよ。さっき勇さんにぶつかりかけたぞ。","Hey, watch where you're going. You almost bumped into Yong back there.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
    ["ch2_b_yong_guards_debt_02","我上次真的撞到他，他馬上翻開本子寫下來欸。","この前ほんとにぶつかったらさ、すぐ帳面開いて書いてたよ。","I actually did bump into him once. He opened his book and wrote it down right there.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
@@ -506,7 +526,7 @@
    ["ch2_b_slip_yong_kept_03","他那扇門還會卡嗎？","あの戸、まだ引っかかるのか？","Does that door of his still stick?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"fast","contour":"question"}]
   ],
   "ch2_t_s12_choice": [
-   ["ch2_t_s12_choice_01","他那套裝甲全靠背後那顆儲能匣在撐。妳靠過去的時候小心一點，他還是會還手。","あの装甲、背中の蓄電池ひとつで動いてるんだ。近づくときは気をつけて、まだ殴り返してくるから。","That whole suit of armor runs on the power cell on his back. Be careful getting close. He'll still hit back.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch2_t_s12_choice_01","他的裝甲是靠背後那顆電池在動。妳靠過去的時候小心一點，他還是會還手。","あの装甲は背中の電池で動いてるんだ。近づくときは気をつけて、まだ殴り返してくるから。","His armor runs on the battery on his back. Be careful getting close. He'll still hit back.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch2_s12_dad": [
    ["ch2_s12_dad_01","爸爸？","パパ？","Dad?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
