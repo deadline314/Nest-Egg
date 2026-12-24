@@ -40,6 +40,9 @@ var _last_x := 0.0
 var _tick := 0
 var _jump_left := 0
 var _wait_left := 0.0
+## 每次一行；HaulPlaySuite 看有沒有跑完、最近兩次被抓差幾秒。
+var rows := PackedStringArray()
+var results: Array[Dictionary] = []
 var _log := PackedStringArray(["run,time,phase,stretch,x,y,his_x,his_y"])
 
 
@@ -49,39 +52,47 @@ func run() -> void:
 		var pair := arg.trim_prefix("--").split("=")
 		if pair.size() == 2 and args.has(pair[0]):
 			args[pair[0]] = pair[1]
-	_who = PEOPLE[args["skill"]]
 	_seconds = float(args["seconds"])
-	var rows := PackedStringArray(["seed,seconds,grabs_1,grabs_2,grabs_3,seconds_1,seconds_2,seconds_3,set_down,finished,closest_grabs,health_lost"])
+	rows = PackedStringArray(["seed,seconds,grabs_1,grabs_2,grabs_3,seconds_1,seconds_2,seconds_3,set_down,finished,closest_grabs,health_lost"])
+	if args["play"] == "sweep":
+		if await _enter(0):
+			await _whole_alley()
+		await finish()
+		return
+	await count(args["skill"], int(args["runs"]), int(args["seed"]), int(args["from"]))
+	for pair: Array in [["runs.csv", rows], ["events.csv", _log]]:
+		var file := FileAccess.open(out_dir.path_join(pair[0]), FileAccess.WRITE)
+		if file != null:
+			file.store_string("\n".join(pair[1] as PackedStringArray))
+	await capture("last")
+	await finish()
+
+
+## 跑幾次，回傳每一段平均被抓幾次；HaulPlaySuite 也用這個。
+func count(skill: String, runs: int, first_seed := 1, from := 0) -> Array[float]:
+	_who = PEOPLE[skill]
 	var sums := [0.0, 0.0, 0.0]
 	var clean := [0, 0, 0]
-	var runs := int(args["runs"])
 	for i in runs:
-		_dice.seed = int(args["seed"]) + i
+		_dice.seed = first_seed + i
 		seed(_dice.seed)
-		if not await _enter(int(args["from"])):
-			await finish()
-			return
-		if args["play"] == "sweep":
-			await _whole_alley()
-			await finish()
-			return
+		if not await _enter(from):
+			return []
 		var one: Dictionary = await _one_run(i)
+		results.append(one)
 		rows.append("%d,%.1f,%d,%d,%d,%.1f,%.1f,%.1f,%d,%s,%.1f,%d" % ([_dice.seed, _elapsed] + one["grabs"] + one["seconds"] + [_haul.carried, one["done"], one["closest"], one["hurt"]]))
-		print("[Haul] ", rows[-1])
+		print("[Haul] ", skill, " ", rows[-1])
 		for part in 3:
 			sums[part] += one["grabs"][part]
 			clean[part] += int(one["grabs"][part] == 0)
 		if i + 1 < runs:
 			level.queue_free()
 			await settle(4)
-	for pair: Array in [["runs.csv", rows], ["events.csv", _log]]:
-		var file := FileAccess.open(out_dir.path_join(pair[0]), FileAccess.WRITE)
-		if file != null:
-			file.store_string("\n".join(pair[1] as PackedStringArray))
-	await capture("last")
-	print("[Haul] %s %d 次：每段平均被抓 %.2f、%.2f、%.2f 次；沒被抓到的比例 %.0f%%、%.0f%%、%.0f%%" % ([args["skill"], runs]
-			+ sums.map(func(sum: float) -> float: return sum / runs) + clean.map(func(count: int) -> float: return 100.0 * count / runs)))
-	await finish()
+	print("[Haul] %s %d 次：每段平均被抓 %.2f、%.2f、%.2f 次；沒被抓到的比例 %.0f%%、%.0f%%、%.0f%%" % ([skill, runs]
+			+ sums.map(func(sum: float) -> float: return sum / runs) + clean.map(func(times: int) -> float: return 100.0 * times / runs)))
+	var average: Array[float] = []
+	average.assign(sums.map(func(sum: float) -> float: return sum / runs))
+	return average
 
 
 func _enter(from: int) -> bool:

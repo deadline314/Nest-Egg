@@ -1,6 +1,6 @@
 class_name HaulSuite
 extends TestSuite
-## 老鬼的搬運戰（NE-559）：沒有一招會傷人；抱得到、跳得過、掙得脫；被扛走三次由他送到門口；讀檔接著走；外套最後才出現。
+## 老鬼的搬運戰（NE-559）：沒有一招會傷人；抱得到、跳得過、掙得脫；矮洞、曬滿的布、放下的捲門他過不去；光比人先到；放下之後 15 秒內不再抓；被扛走三次由他送到門口；讀檔接著走；外套最後才出現。
 
 const ALLEY := "res://data/levels/ch5_basement_stair.tres"
 const TILE := 16.0
@@ -12,6 +12,10 @@ var _level: Level
 func run() -> void:
 	_test_data()
 	await _test_holding()
+	await _test_where_he_can_walk()
+	await _test_light_first()
+	await _test_things_in_his_way()
+	await _test_left_alone()
 	await _test_arms()
 	await _test_rope_and_free()
 	await _test_crate_turns_him()
@@ -66,24 +70,121 @@ func _open(column := 14.0) -> void:
 	await physics_frames(3)
 
 
-func _stand(column: float) -> void:
+## row 是地面那一列；不寫就用那一欄最低的地面。
+func _stand(column: float, row := -1) -> void:
 	_level.player.set_physics_process(false)
-	var row := _level._layout.height - 1
-	while row > 0 and _level._layout.cell(int(column), row - 1) == "#":
-		row -= 1
-	_level.player.teleport_to(Vector2(column * TILE, row * TILE))
+	_level.player.teleport_to(Vector2(column * TILE, (row if row > 0 else _bottom(column)) * TILE))
 	_level.player.state = Player.State.NORMAL
 
 
+func _bottom(column: float) -> int:
+	var row := _level._layout.height - 1
+	while row > 0 and _level._layout.cell(int(column), row - 1) == "#":
+		row -= 1
+	return row
+
+
 ## 直接把他放到某一段的地上，從走近開始。
-func _put(stretch: int, x: float) -> void:
+func _put(stretch: int, x: float, row := -1) -> void:
 	_haul.stretch = stretch
 	_haul.coat_on = _haul.coat_on and stretch < 2
 	_haul.porter.visible = true
+	_haul._exit = _haul._part()["exits"][0]
 	_haul._move = "grab"
 	_haul._tries = 0
-	_haul._place(x)
+	_haul._lost = 0.0
+	_haul._safe = 0.0
+	_haul._place(x, row if row > 0 else _bottom(x / TILE))
 	_haul._land()
+
+
+func _block(id: String) -> HaulBlock:
+	for block in _haul._blocks:
+		if block.id == id:
+			return block
+	check(false, "%s is in the alley" % id)
+	return null
+
+
+## 路線是從地圖算的：每個出口都站得住，矮洞、濕床單、貨架縫把他的路切斷。
+func _test_where_he_can_walk() -> void:
+	await _open()
+	for i in 3:
+		_haul.stretch = i
+		for place: Dictionary in _haul._part()["exits"]:
+			check(not _haul._spread(int(place["x"]), int(place["row"])).is_empty(), "stretch %d: he fits where he comes out (%d, %d)" % [i + 1, place["x"], place["row"]])
+	_haul.stretch = 0
+	var first := _haul._spread(12, 18)
+	check(first.has(19) and not first.has(20) and not first.has(22), "a hole two tiles high stops him")
+	check(not _haul._spread(34, 13).has(24), "wet sheets stop him")
+	_haul.stretch = 1
+	check(not _haul._spread(95, 24).has(101), "the gap between the shelves stops him")
+	var upstairs := _haul._spread(68, 18)
+	check(upstairs.has(77) and not upstairs.has(80), "the bolted door stops him")
+	_block("alley_bolt").restore()
+	check(_haul._spread(68, 18).has(80), "once it is open it is open for him too")
+	_haul.stretch = 2
+	check(_haul._spread(134, 32).has(160), "he can follow her down the last steps")
+	await end_level(_level)
+
+
+## 光先到牆上，人至少一秒半之後才看得到。
+func _test_light_first() -> void:
+	await _open(14.0)
+	_haul._rest = 0.0
+	check(await _until([HaulEncounter.Phase.GLOW], 2.0), "his light comes first")
+	var steps := 0
+	while _haul.phase == HaulEncounter.Phase.GLOW and steps < 300:
+		await physics_frames(1)
+		steps += 1
+		if steps == 80:
+			check(_haul._door_light.energy > 0.5 and _haul.porter.shown == 0.0, "the wall is lit while he is still out of sight")
+	check(steps >= 90, "the light is there %.1f s before he is" % (steps / 60.0))
+	await end_level(_level)
+
+
+func _test_things_in_his_way() -> void:
+	await _open(26.0)
+	_put(0, 34.0 * TILE, 18)
+	var poles := _block("alley_poles")
+	check(poles.try_use(Vector2(27.5 * TILE, 18 * TILE)) and not poles.try_use(Vector2(27.5 * TILE, 18 * TILE)), "the poles go over once")
+	_level.player.teleport_to(Vector2(25.0 * TILE, 18 * TILE))
+	check(not _haul._on_his_floor(), "he cannot get past them")
+	check(await _until([HaulEncounter.Phase.LEAVE], 4.0), "so he goes round")
+	await _until([HaulEncounter.Phase.AWAY], 2.0)
+	var away := 0
+	while _haul.phase in [HaulEncounter.Phase.AWAY, HaulEncounter.Phase.GLOW] and away < 700:
+		await physics_frames(1)
+		away += 1
+	check(away >= 360 and away <= 510, "which takes him six to eight seconds (%.1f)" % (away / 60.0))
+	check(poles.tile() == "", "by then the way is clear again")
+	var gate := _block("alley_gate")
+	var steps := 0
+	while not gate.used and steps < 300:
+		gate.lift(Vector2(49.5 * TILE, 18 * TILE), 1.0 / 60.0)
+		await physics_frames(1)
+		steps += 1
+	check(steps >= 80 and steps <= 100 and gate._body.collision_layer == 0, "the stuck shutter takes a second and a half to lift (%.1f)" % (steps / 60.0))
+	await end_level(_level)
+
+
+## 被抓一次：放回這一段的入口，捲門還開著，之後 15 秒他抓不到人。
+func _test_left_alone() -> void:
+	await _open(40.0)
+	_block("alley_ladder").restore()
+	_put(0, 44.0 * TILE, 18)
+	check(await _until([HaulEncounter.Phase.ACT], 12.0), "he has carried her off and set her down")
+	check(absf(_level.player.global_position.x - _haul._px(9.0)) < 40.0, "at the mouth of this stretch, not further back")
+	check(_block("alley_ladder").tile() == "=", "the ladder she lowered is still down")
+	while _haul._safe <= 0.0:
+		await physics_frames(1)
+	var free := 0
+	while _haul.phase != HaulEncounter.Phase.CARRY and free < 1500:
+		_level.player.state = Player.State.NORMAL
+		await physics_frames(1)
+		free += 1
+	check(free >= 900, "she is left alone for fifteen seconds (%.1f)" % (free / 60.0))
+	await end_level(_level)
 
 
 func _until(phases: Array, seconds := 8.0) -> bool:
@@ -95,10 +196,10 @@ func _until(phases: Array, seconds := 8.0) -> bool:
 
 
 func _test_arms() -> void:
-	await _open(20.0)
+	await _open(24.0)
 	var health := _level.player.health.current
 	var credits := Progression.credits
-	_put(0, 26.0 * TILE)
+	_put(0, 30.0 * TILE)
 	check(await _until([HaulEncounter.Phase.TELL]), "he opens his arms before grabbing")
 	check(await _until([HaulEncounter.Phase.CARRY]), "standing still in front of him ends on his shoulder")
 	await physics_frames(20)
@@ -109,9 +210,9 @@ func _test_arms() -> void:
 	check(_level.player.health.current == health and Progression.credits == credits, "being carried costs neither health nor money")
 	check(_level.player.shouldered == 0 and _level.player.z_index == WorldLayers.PLAYER_Z, "she is herself again")
 	# 在頭上那條路，他抱不到
-	_put(0, 22.0 * TILE)
-	_level.player.global_position = Vector2(20.0 * TILE, _haul._ground() - 64.0)
-	check(not await _until([HaulEncounter.Phase.CARRY], 5.0), "he cannot reach her on the walkway")
+	_put(0, 34.0 * TILE, 18)
+	_level.player.global_position = Vector2(32.0 * TILE, 13 * TILE)
+	check(not await _until([HaulEncounter.Phase.CARRY], 3.0), "he cannot reach her on the walkway")
 	await end_level(_level)
 
 
@@ -122,7 +223,8 @@ func _test_rope_and_free() -> void:
 	_haul.stretch = 1
 	_haul.porter.visible = true
 	_haul._move = "rope"
-	_haul._place(74.0 * TILE)
+	_haul._exit = _haul._part()["exits"][0]
+	_haul._place(74.0 * TILE, 24)
 	_haul._land()
 	check(_haul.phase == HaulEncounter.Phase.SWING, "the rope is swung overhead first")
 	check(await _until([HaulEncounter.Phase.CARRY]), "the loop pulls her in")
@@ -134,24 +236,24 @@ func _test_rope_and_free() -> void:
 
 
 func _test_crate_turns_him() -> void:
-	await _open(33.0)
+	await _open(47.0)
 	var crate: SuspendedLoad
 	for node: Node in _level.get_tree().get_nodes_in_group(SuspendedLoad.GROUP):
-		if absf((node as SuspendedLoad).global_position.x - 29.5 * TILE) < 24.0:
+		if absf((node as SuspendedLoad).global_position.x - 44.5 * TILE) < 24.0:
 			crate = node as SuspendedLoad
 	check(crate != null, "a crate hangs in the first stretch")
-	_put(0, 36.0 * TILE)
+	_put(0, 48.5 * TILE)
 	check(await _until([HaulEncounter.Phase.CARRY]), "he has her")
 	if crate != null:
 		crate._on_released(DamageInfo.new())
 		await _until([HaulEncounter.Phase.LOWER], 12.0)
-		check(_haul._x() > 33.0 * TILE and _haul.carried == 0, "with the way back blocked he carries her forward instead")
+		check(_haul._x() > 45.0 * TILE and _haul.carried == 0, "with the way back blocked he carries her forward instead")
 	await end_level(_level)
 
 
 func _test_parts() -> void:
 	await _open(14.0)
-	_put(0, 30.0 * TILE)
+	_put(0, 34.0 * TILE)
 	_haul.porter._canopy_box.health.kill(DamageInfo.new())
 	_haul.porter._lantern_box.health.kill(DamageInfo.new())
 	await physics_frames(2)
@@ -165,7 +267,7 @@ func _test_three_times() -> void:
 	check(not _haul._coat_prop.visible, "the coat is not on the steps before he takes it off")
 	var acts: Array[int] = []
 	for i in 3:
-		var at := [20.0, 66.0, 118.0][i] as float
+		var at := [24.0, 66.0, 116.0][i] as float
 		_stand(at)
 		_put(i, (at + 5.0) * TILE)
 		check(await _until([HaulEncounter.Phase.ACT], 15.0), "time %d: he sets her down" % (i + 1))
@@ -182,10 +284,10 @@ func _test_three_times() -> void:
 
 ## 門就在旁邊時一路走過去，畫面不變黑。
 func _test_near_the_door() -> void:
-	await _open(135.0)
+	await _open(150.0)
 	_haul.carried = 2
 	_haul._smoke_left = 60.0
-	_put(2, 139.0 * TILE)
+	_put(2, 154.0 * TILE)
 	var dark := 0.0
 	var stood := 0
 	for i in 600:
@@ -208,19 +310,20 @@ func _test_resume() -> void:
 	_haul.stretch = 1
 	_haul.carried = 2
 	_haul.whistle = false
+	_block("alley_bolt").restore()
 	_haul.porter.break_umbrella(true)
 	var saved: Dictionary = _haul.capture_state()
 	await end_level(_level)
 	await _open(66.0)
 	_haul.restore_state(saved)
-	check(_haul.stretch == 1 and _haul.carried == 2 and not _haul.whistle and not _haul.porter.umbrella_whole and _haul.porter.lantern_whole, "a reload keeps what already happened")
+	check(_haul.stretch == 1 and _haul.carried == 2 and not _haul.whistle and not _haul.porter.umbrella_whole and _haul.porter.lantern_whole and _block("alley_bolt").used and not _block("store_gate").used, "a reload keeps what already happened")
 	_haul.restore_state({"done": true})
 	check(_haul.phase == HaulEncounter.Phase.GONE and _haul._coat_prop.visible, "after it is over only the coat is left")
 	await end_level(_level)
 
 
 func _test_running_past() -> void:
-	await _open(144.5)
+	await _open(159.0)
 	check(await _until([HaulEncounter.Phase.FAREWELL], 2.0), "reaching the door is enough")
 	check(await _until([HaulEncounter.Phase.GONE], 9.0), "he lays the coat down and leaves")
 	check(not GameState.has_flag(&"ch5_haul_set_down_at_door") and _haul._coat_prop.visible, "she got there on her own")
