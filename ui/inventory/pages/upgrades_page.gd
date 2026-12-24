@@ -55,11 +55,14 @@ func _add_part_entries(entries: Array[InventoryEntry], weapon: WeaponData) -> vo
 	for slot in PartCatalog.slots_of(weapon):
 		for part in PartCatalog.for_slot(weapon.id, slot):
 			var acts: Array[StringName] = [&"buy"]
-			if Progression.parts.owns(part.id):
-				acts = [&"fit", &"refund"] if Progression.parts.level(part.id) >= part.levels.size() else [&"fit", &"upgrade", &"refund"]
+			var level := Progression.parts.level(part.id)
+			if level > 0:
+				acts = [&"fit"]
+			if level > 0 and level < part.levels.size():
+				acts.append(&"upgrade")
+			if level > 1:
+				acts.append(&"refund")
 			for act in acts:
-				if act == &"refund" and Progression.parts.level(part.id) < 2:
-					continue
 				_part_targets.append({"id": part.id, "act": act})
 				entries.append(_part_entry_for(weapon, part, act))
 
