@@ -138,5 +138,5 @@ func _draw() -> void:
 	var area := _scroll.size  # 捲動區會把這個內部節點縮小，自己的 size 不能用
 	var band := FADE_HEIGHT / FADE_BANDS
 	for i in FADE_BANDS:
-		var alpha := float(i + 1) / FADE_BANDS * 0.85
+		var alpha := float(i + 1) / FADE_BANDS * (0.5 if UiFx.on() else 0.85)
 		draw_rect(Rect2(0, area.y - FADE_HEIGHT + band * i, area.x - _inset, band + 0.5), Color(UiStyle.color(&"panel").darkened(0.5), alpha))

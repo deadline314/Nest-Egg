@@ -218,6 +218,7 @@ func _build_dev_entry() -> void:
 		return
 	_dev_button = UiKit.button(_text("developer"), DevMenu.open, _text("developer_hint"))
 	# 右上角、主角立繪的上方（立繪從 PORTRAIT_ANCHORS 的上緣才開始，兩者不重疊）：寬度只跟字一樣，向左長。
+	_dev_button.focus_mode = Control.FOCUS_NONE  # 用滑鼠或 F5；鍵盤與手把的選單不繞到開發用的按鈕
 	_dev_button.custom_minimum_size.x = 0.0
 	_dev_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	_dev_button.grow_horizontal = Control.GROW_DIRECTION_BEGIN
@@ -292,12 +293,10 @@ func _build_difficulty_page() -> void:
 
 	var shade := ColorRect.new()
 	shade.color = Color(UiStyle.color(&"panel").darkened(0.5), 0.86)
-	if UiFx.on():
-		shade.material = UiFx.backdrop(false)
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_difficulty_page.add_child(shade)
-	UiSelector.attach(_difficulty_page, 1)
+	UiFx.dress(_difficulty_page, shade, false, false)
 
 	var heading := UiKit.screen_title(_text("difficulty"))
 	heading.position = Vector2(36, 28)

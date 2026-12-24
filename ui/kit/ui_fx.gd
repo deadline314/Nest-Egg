@@ -15,8 +15,8 @@ const CIRCUIT_LINES := 58
 const FADE := 0.14
 
 static var _circuit: ImageTexture
-## 模糊與不模糊各一份，所有選單共用。
-static var _backdrops: Dictionary[bool, ShaderMaterial] = {}
+## 照（模糊、走線）各一份，所有選單共用。
+static var _backdrops: Dictionary[Vector2i, ShaderMaterial] = {}
 
 
 static func on() -> bool:
@@ -28,6 +28,27 @@ static func calm() -> bool:
 	return Settings.get_reduce_ui_motion() or Settings.get_reduce_flashes()
 
 
+## 安靜時背景、漸層與掃光要不要慢慢動：「減少閃爍」「減少介面動態」或低光影品質時停住（低階顯示卡不多花力氣）。
+static func flowing() -> bool:
+	return on() and not calm() and Settings.get_light_quality() > LightQuality.Tier.LOW
+
+
+## 把一整頁換成目前的樣式：底換成會動的背景，選到的那一列由選取列畫。舊螢幕綠時什麼都不改。
+## shade 是這一頁最底下那塊（page 的子節點）；opens 為 true 時順便播通電（不是經由 UiOverlay 打開的頁面）；wires 為 false 時不畫走線（地圖自己就是線，疊在一起會看錯路）。
+static func dress(page: Control, shade: ColorRect, opens := false, scene_blur := true, wires := true) -> UiSelector:
+	if not on():
+		return null
+	shade.color = Color(UiStyle.color(&"panel").darkened(0.5), 1.0 if scene_blur else shade.color.a)
+	shade.material = backdrop(scene_blur, wires)
+	if opens:
+		power_on(page)
+	return UiSelector.attach(page, shade.get_index() + 1)
+
+
+static func forget() -> void:
+	_backdrops.clear()
+
+
 static func seconds(name: String) -> float:
 	return UiStyle.value("fx", name)
 
@@ -36,7 +57,7 @@ static func seconds(name: String) -> float:
 static func power_on(page: Control, line_y := 0.5) -> void:
 	if not on() or not page.is_inside_tree():
 		return
-	still_backdrops()
+	refresh_flow()
 	if calm():
 		page.modulate.a = 0.0
 		page.create_tween().tween_property(page, "modulate:a", 1.0, FADE)
@@ -95,7 +116,7 @@ static func show_picture(picture: TextureRect, animate: bool) -> void:
 		material = _material(ITEM)
 		material.set_shader_parameter(&"sheen_every", seconds("sheen_every"))
 		picture.material = material
-	material.set_shader_parameter(&"bob", 0.0 if calm() else seconds("bob"))
+	material.set_shader_parameter(&"bob", seconds("bob") if flowing() else 0.0)
 	material.set_shader_parameter(&"reveal", 1.0)
 	if animate and not calm() and picture.is_inside_tree():
 		picture.create_tween().tween_method(func(done: float) -> void: material.set_shader_parameter(&"reveal", done), 0.0, 1.0, seconds("scramble"))
@@ -114,9 +135,10 @@ static func pulse(at: Vector2) -> void:
 
 
 ## 選單底的材質。scene_blur 為 false 時保留後面的畫面（主選單的城市燈火），只壓暗。
-static func backdrop(scene_blur: bool) -> ShaderMaterial:
-	if _backdrops.has(scene_blur):
-		return _backdrops[scene_blur]
+static func backdrop(scene_blur: bool, wires := true) -> ShaderMaterial:
+	var key := Vector2i(int(scene_blur), int(wires))
+	if _backdrops.has(key):
+		return _backdrops[key]
 	var material := _material(BACKDROP)
 	material.set_shader_parameter(&"circuit", circuit())
 	material.set_shader_parameter(&"trace_color", UiStyle.color(&"trace"))
@@ -127,14 +149,22 @@ static func backdrop(scene_blur: bool) -> ShaderMaterial:
 		material.set_shader_parameter(&"blur_reach", 0.0)
 	for name: String in ["haze", "trace", "band", "band_every"]:
 		material.set_shader_parameter(name, seconds(name))
-	_backdrops[scene_blur] = material
+	if not wires:
+		material.set_shader_parameter(&"trace", 0.0)
+	_backdrops[key] = material
+	if not Settings.display_changed.is_connected(refresh_flow):
+		Settings.display_changed.connect(refresh_flow)
+	refresh_flow()
 	return material
 
 
-## 照目前的設定讓背景動或停（每次打開選單時更新）。
-static func still_backdrops() -> void:
+## 照目前的設定讓共用的背景與標題漸層動或停（打開選單、改設定時）。
+static func refresh_flow() -> void:
+	var moving := flowing()
 	for material: ShaderMaterial in _backdrops.values():
-		material.set_shader_parameter(&"motion", 0.0 if calm() else 1.0)
+		material.set_shader_parameter(&"motion", 1.0 if moving else 0.0)
+	if on():
+		UiStyle.title_material().set_shader_parameter(&"flow", seconds("flow") if moving else 0.0)
 
 
 static func _material(shader: Shader) -> ShaderMaterial:

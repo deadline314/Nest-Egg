@@ -192,11 +192,9 @@ func _ready() -> void:
 
 	var shade := ColorRect.new()
 	shade.color = UiStyle.color(&"panel").darkened(0.5)
-	if UiFx.on():
-		shade.material = UiFx.backdrop(true)
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(shade)
-	UiSelector.attach(self, shade.get_index() + 1)
+	UiFx.dress(self, shade)
 
 	var layout := VBoxContainer.new()
 	layout.set_anchors_preset(Control.PRESET_FULL_RECT)

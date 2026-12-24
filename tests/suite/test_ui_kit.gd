@@ -261,11 +261,26 @@ func _test_widgets() -> void:
 	await frames(2)
 
 
+## 每一套樣式的共用主題（NE-611）：選到的一列沒有框、字和底分得開；平常只有字；換樣式後主題跟著重建。
 func _test_theme() -> void:
+	for look: String in ["", "neon", "signal", "duet"]:
+		UiStyle.override_look(look)
+		var theme := UiKit.theme()
+		var what := look if look != "" else "舊螢幕綠"
+		var chosen := theme.get_stylebox(&"focus", &"Button")
+		check(theme.get_color(&"font_focus_color", &"Button") == UiStyle.color(&"on") and theme.get_color(&"font_color", &"Button") == UiStyle.color(&"ink"), "%s：按鈕的字用這套樣式的顏色" % what)
+		var bar := chosen as StyleBoxFlat
+		if UiFx.on():
+			var stops := bar == null or (bar.bg_color != UiStyle.color(&"danger") and bar.get_border_width_min() == 0)
+			check(stops, "%s：選到的一列沒有框、不是危險的紅" % what)
+		else:
+			check(bar != null and bar.bg_color == UiStyle.color(&"accent") and bar.get_border_width_min() == 0 and UiStyle.color(&"on") == UiStyle.color(&"panel"), "%s：選到的一列整列反白，沒有框" % what)
+		check(theme.get_stylebox(&"normal", &"Button") is StyleBoxEmpty, "%s：平常的按鈕只有字" % what)
+		var tab := Button.new()
+		FlatStyle.tab(tab, false)
+		check((tab.get_theme_stylebox(&"focus") is StyleBoxEmpty) == UiFx.on(), "%s：分頁選到時的底由同一套樣式畫" % what)
+		tab.free()
+	UiStyle.override_look("")
 	var t := UiKit.theme()
-	var row := t.get_stylebox(&"focus", &"Button") as StyleBoxFlat
-	check(row != null and row.bg_color == UiStyle.color(&"accent") and row.get_border_width_min() == 0
-		and t.get_color(&"font_focus_color", &"Button") == UiStyle.color(&"panel"), "選到的一列整列反白：綠底黑字、沒有框")
-	check(t.get_stylebox(&"normal", &"Button") is StyleBoxEmpty, "平常的按鈕只有字")
 	check(t.has_icon(&"checked", &"CheckButton"), "勾選框有圖示")
 	check(t.default_font_size == UiKit.FS_BODY, "預設字級為內文字級")

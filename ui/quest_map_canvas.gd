@@ -14,10 +14,10 @@ signal connection_selected(path: String, landing: StringName)
 signal refreshed
 const SYMBOLS := {"player": "▲", "exit": "↔", "checkpoint": "◆", "shop": "＄", "pickup": "＋", "goal": "◎", "gate": "▣"}
 static var COLORS := {"player": UiStyle.color(&"accent"), "exit": UiStyle.color(&"ink"), "checkpoint": UiStyle.color(&"ink"), "shop": UiStyle.color(&"ink"), "pickup": UiStyle.color(&"accent"), "goal": UiStyle.color(&"accent"), "gate": UiStyle.color(&"danger")}
-static var WORLD_OPEN := Color(UiStyle.color(&"line"), 0.95)
+## 會動的樣式的線是洋紅，和「過不去」的紅太近，過得去的路改用數據色。
+static var WORLD_OPEN := Color(UiStyle.color(&"data" if UiFx.on() else &"line"), 0.75 if UiFx.on() else 0.95)
 static var WORLD_BLOCKED := Color(UiStyle.color(&"danger"), 0.9)
 static var WORLD_UNKNOWN := Color(Color(UiStyle.color(&"line"), 0.5), 0.9)
-static var WORLD_BREAK_BG := UiStyle.color(&"panel").darkened(0.5)
 ## 區域地形由亮到暗：能站的面、牆與天花板的邊、牆和平台的本體、走過的空處；沒去過的地方不畫。
 static var STAND := UiStyle.color(&"ink")
 static var EDGE := UiStyle.color(&"line")
@@ -734,10 +734,12 @@ func _clear_direction(level_path: String, edge: Dictionary) -> Vector2i:
 
 func _world_node_style(button: Button, current: bool, target: bool, known: bool) -> void:
 	# 沒有框：深底讓連線不會穿過名稱，下緣一條線的亮度表示去過沒有；目標與所在區域是亮綠字。焦點由主題反白。
-	var rest := UiStyle.block(UiStyle.color(&"panel").darkened(0.4), Vector4(18, 2, 6, 2))
+	# 有彩色背景的樣式把底染成接近背景的顏色（還是不透的），不然每個節點都是一塊黑方框。
+	var fill := UiStyle.color(&"panel").darkened(0.4)
+	var rest := UiStyle.block(fill.lerp(UiStyle.color(&"glow_c"), 0.09) if UiFx.on() else fill, Vector4(18, 2, 6, 2))
 	rest.set_border_width(SIDE_BOTTOM, 2 if current or target else 1)
 	rest.border_color = UiStyle.color(&"accent") if current or target else Color(UiStyle.color(&"line"), 0.9 if known else 0.45)
-	var active := UiStyle.block(UiStyle.color(&"accent"), Vector4(18, 2, 6, 2))
+	var active := UiStyle.select_box(Vector4(18, 2, 6, 2))
 	for state_name in [&"normal", &"disabled"]:
 		button.add_theme_stylebox_override(state_name, rest)
 	for state_name in [&"hover", &"focus", &"pressed", &"hover_pressed"]:
@@ -819,7 +821,7 @@ func _draw() -> void:
 		if _line_colors[i] != WORLD_BLOCKED or points.size() < 2:
 			continue
 		var mid := points[points.size() / 2 - 1].lerp(points[points.size() / 2], 0.5)
-		draw_circle(mid, 5.5, WORLD_BREAK_BG)
+		draw_circle(mid, 5.5, UiStyle.color(&"panel").darkened(0.5))
 		draw_line(mid + Vector2(-3.5, -3.5), mid + Vector2(3.5, 3.5), WORLD_BLOCKED, 2.0)
 		draw_line(mid + Vector2(-3.5, 3.5), mid + Vector2(3.5, -3.5), WORLD_BLOCKED, 2.0)
 	if _texture == null:

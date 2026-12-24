@@ -163,6 +163,14 @@ static func theme() -> Theme:
 	return _theme
 
 
+## 換了樣式：依樣式建好的主題、底盒與背景下次要用時重建。
+static func forget_style() -> void:
+	_theme = null
+	FlatStyle.forget()
+	UiFx.forget()
+	SceneBackdrop.forget()
+
+
 static func scaled_size(base: int) -> int:
 	if FONT_STYLES[font_style()]["pixel"]:
 		return PixelText.size_at(base)

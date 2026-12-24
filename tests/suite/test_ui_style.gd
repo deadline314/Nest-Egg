@@ -7,6 +7,7 @@ func run() -> void:
 	_test_data()
 	_test_contrast()
 	_test_looks()
+	_test_quiet_backdrop()
 	_test_min_size()
 	_test_cues()
 	_test_pixel_text()
@@ -31,7 +32,12 @@ func _test_cues() -> void:
 
 func _test_data() -> void:
 	UiStyle.override({})
-	check(UiStyle.color(&"accent") == Color("a8ffc8") and UiStyle.color(&"danger") == Color("ff3a2f"), "the style file provides the green and the danger red")
+	# 使用者挑了哪一套都要過：主色是檔案裡那一套寫的，危險的紅永遠一樣。
+	var file: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(UiStyle.PATH))
+	var written := [Color(file["colors"]["accent"])]
+	for look: Dictionary in (file["looks"] as Dictionary).values():
+		written.append(Color((look["colors"] as Dictionary).get("accent", file["colors"]["accent"])))
+	check(UiStyle.color(&"accent") in written and UiStyle.color(&"danger") == Color("ff3a2f"), "the style file provides the main colour and the danger red")
 	UiStyle.override({"colors": {"accent": "not-a-colour", "ink": 7}, "shade": {"feather": -2, "alpha": 0.5}, "_origin": "test_ui_style_bad"})
 	check(UiStyle.color(&"accent") == Color("a8ffc8") and UiStyle.color(&"ink") == Color("eafff2"), "broken colours fall back to the built-in roles")
 	check(is_equal_approx(UiStyle.value("shade", "feather"), 14.0) and is_equal_approx(UiStyle.value("shade", "alpha"), 0.5), "a negative size falls back while valid fields still apply")
@@ -45,7 +51,7 @@ func _test_contrast() -> void:
 	var menu := Typography.blend(dark, UiStyle.value("shade", "menu"), Color.WHITE)
 	for entry: Array in [[&"ink", hud], [&"accent", hud], [&"ink", menu], [&"accent", menu], [&"muted", menu]]:
 		var ratio := Typography.contrast_ratio(UiStyle.color(entry[0]), entry[1])
-		check(ratio >= Typography.MIN_CONTRAST, "%s text over a white scene has contrast %.2f (at least 4.5)" % [entry[0], ratio])
+		check(ratio >= Typography.MIN_CONTRAST, "%s%s text over a white scene has contrast %.2f (at least 4.5)" % [UiStyle._look_override + " " if not UiStyle._look_override.is_empty() else "", entry[0], ratio])
 	check(Typography.contrast_ratio(UiStyle.color(&"panel"), UiStyle.color(&"accent")) >= 7.0, "dark text reads clearly on an inverted row or key")
 
 
@@ -66,12 +72,39 @@ func _test_looks() -> void:
 			var apart := absf(wrapf(stop.h - UiStyle.color(&"danger").h, -0.5, 0.5)) * 360.0
 			check(apart >= 20.0, "%s: gradient step %d is %.0f degrees away from the danger red" % [look, i, apart])
 		check(Typography.contrast_ratio(UiStyle.color(&"panel"), UiStyle.color(&"accent")) >= Typography.MIN_CONTRAST, "%s: dark text reads on a key" % look)
+		_test_contrast()  # 戰鬥畫面上的字也用這套的顏色
 		check(UiStyle.color(&"danger") == Color("ff3a2f") and UiFx.on(), "%s keeps the danger red and turns the motion on" % look)
 	UiStyle.override_look("no_such_look")
 	check(UiStyle.color(&"accent") == Color("a8ffc8") and not UiFx.on(), "an unknown look falls back to the green")
 	UiStyle.override({})
 	check(UiFx._rolled("¥420", 3, 1.0) == "¥420" and UiFx._rolled("¥420", 3, 0.0).length() == 4 and UiFx._rolled("¥420", 3, 0.4).begins_with("¥4"),
 		"rolling digits stop from left to right on the real number")
+
+
+## 低光影品質、減少閃爍、減少介面動態：背景走線與漸層當場停住，關掉後再動（NE-611）。
+func _test_quiet_backdrop() -> void:
+	var quality := Settings.get_light_quality()
+	var flashes := Settings.get_reduce_flashes()
+	var motion := Settings.get_reduce_ui_motion()
+	UiStyle.override_look("duet")
+	Settings.set_light_quality(LightQuality.Tier.HIGH)
+	Settings.set_reduce_flashes(false)
+	Settings.set_reduce_ui_motion(false)
+	var backdrop := UiFx.backdrop(true)
+	var title := UiStyle.title_material()
+	var moves := func() -> bool: return float(backdrop.get_shader_parameter(&"motion")) > 0.0 and float(title.get_shader_parameter(&"flow")) > 0.0
+	var still := func() -> bool: return float(backdrop.get_shader_parameter(&"motion")) == 0.0 and float(title.get_shader_parameter(&"flow")) == 0.0
+	check(moves.call(), "the backdrop and the titles move at high quality")
+	for entry: Array in [["low light quality", Settings.set_light_quality, LightQuality.Tier.LOW, LightQuality.Tier.HIGH], ["reduce flashes", Settings.set_reduce_flashes, true, false], ["reduce UI motion", Settings.set_reduce_ui_motion, true, false]]:
+		entry[1].call(entry[2])
+		check(still.call(), "%s stops the backdrop and the titles at once" % entry[0])
+		entry[1].call(entry[3])
+		check(moves.call(), "they move again after %s is turned off" % entry[0])
+	check(float(UiFx.backdrop(true, false).get_shader_parameter(&"trace")) == 0.0 and float(backdrop.get_shader_parameter(&"trace")) > 0.0, "the map page has no wires behind its own lines")
+	Settings.set_light_quality(quality)
+	Settings.set_reduce_flashes(flashes)
+	Settings.set_reduce_ui_motion(motion)
+	UiStyle.override_look("")
 
 
 ## 像素字：換算成實際畫面像素後一定是 12 的整數倍；有缺字就整串改用內文粗體，不會一串兩種字。

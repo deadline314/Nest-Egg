@@ -46,9 +46,13 @@ static func override(data: Dictionary) -> void:
 	_data = _validated(data, str(data.get("_origin", "override"))) if not data.is_empty() else {}
 	_look_override = ""
 	_colors.clear()
+	_scan = null
+	_title = null
+	_shade = null
+	UiKit.forget_style()
 
 
-## 測試用：換成檔案裡的某一套樣式（空字串回到檔案指定的那套）。已建立的主題不會跟著變。
+## 測試用：換成檔案裡的某一套樣式（空字串回到檔案指定的那套）。共用的主題與材質一起重建；已經開著的畫面不會變。
 static func override_look(look: String) -> void:
 	override({})
 	_look_override = look
@@ -223,7 +227,7 @@ static func apply_glow(material: ShaderMaterial) -> void:
 	for role: StringName in [&"glow_a", &"glow_b", &"glow_c", &"spark"]:
 		material.set_shader_parameter(role, color(role))
 	material.set_shader_parameter(&"lift", value("fx", "lift"))
-	material.set_shader_parameter(&"flow", value("fx", "flow"))
+	material.set_shader_parameter(&"flow", value("fx", "flow") if UiFx.flowing() else 0.0)
 
 
 static func _style() -> Dictionary:
@@ -235,7 +239,7 @@ static func _style() -> Dictionary:
 			parsed = {}
 		_data = _validated(parsed, PATH)
 		var look := _look_override if not _look_override.is_empty() else str((parsed as Dictionary).get("look", ""))
-		if OS.is_debug_build():
+		if OS.is_debug_build() and _look_override.is_empty():
 			for arg in OS.get_cmdline_user_args():
 				if arg.begins_with(LOOK_ARG):
 					look = arg.trim_prefix(LOOK_ARG)

@@ -18,7 +18,7 @@ var _title_label: Label
 
 func _init(title := "", tint := Color.TRANSPARENT, p_look: StringName = LOOK_PANEL, title_size := TITLE_SIZE) -> void:
 	look = p_look
-	add_theme_stylebox_override(&"panel", UiStyle.empty_box() if look == LOOK_OPEN else UiStyle.shade_box(SHADE, PADDING))
+	add_theme_stylebox_override(&"panel", _box())
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override(&"separation", 4)
 	add_child(column)
@@ -30,6 +30,13 @@ func _init(title := "", tint := Color.TRANSPARENT, p_look: StringName = LOOK_PAN
 	body = VBoxContainer.new()
 	body.add_theme_constant_override(&"separation", 6)
 	column.add_child(body)
+
+
+## 會動的樣式整頁已經有不透的背景，對話框不再加一塊暗底（看起來就是一個方框）。
+func _box() -> StyleBox:
+	if look == LOOK_OPEN:
+		return UiStyle.empty_box()
+	return UiStyle.empty_box(PADDING) if UiFx.on() else UiStyle.shade_box(SHADE, PADDING)
 
 
 func set_title(title: String) -> void:

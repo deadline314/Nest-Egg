@@ -73,7 +73,7 @@ static func _sliders(t: Theme) -> void:
 	for state: StringName in [&"grabber_area", &"grabber_area_highlight"]:
 		t.set_stylebox(state, &"HSlider", UiStyle.block(UiStyle.color(&"accent"), pad))
 	t.set_icon(&"grabber", &"HSlider", _grabber(UiStyle.color(&"accent")))
-	t.set_icon(&"grabber_highlight", &"HSlider", _grabber(UiStyle.color(&"ink")))
+	t.set_icon(&"grabber_highlight", &"HSlider", _grabber(UiStyle.color(&"ink"), 14))  # 選到的滑桿把手比較高，不只靠顏色
 	t.set_icon(&"grabber_disabled", &"HSlider", _grabber(UiStyle.color(&"line")))
 	t.set_constant(&"center_grabber", &"HSlider", 1)
 
@@ -109,8 +109,8 @@ static func _scrollbars(t: Theme) -> void:
 		t.set_stylebox(&"grabber_pressed", kind, UiStyle.block(UiStyle.color(&"ink"), Vector4()))
 
 
-static func _grabber(color: Color) -> ImageTexture:
-	var img := Image.create(4, 10, false, Image.FORMAT_RGBA8)
+static func _grabber(color: Color, height := 10) -> ImageTexture:
+	var img := Image.create(4, height, false, Image.FORMAT_RGBA8)
 	img.fill(color)
 	return ImageTexture.create_from_image(img)
 

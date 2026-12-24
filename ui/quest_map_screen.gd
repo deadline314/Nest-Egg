@@ -114,7 +114,9 @@ func _ready() -> void:
 	UiKit.fill_parent(self)
 	theme = UiKit.theme()
 	# 模糊壓暗的遊戲畫面：背景 HUD 讀不出字，不會在分頁列後面透出。
-	add_child(SceneBackdrop.new())
+	var shade := SceneBackdrop.new()
+	add_child(shade)
+	UiFx.dress(self, shade, false, true, false)
 	var layout := VBoxContainer.new()
 	UiKit.fill_parent(layout)
 	layout.offset_left = 16

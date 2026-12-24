@@ -13,6 +13,10 @@ var _legend: KeyLegend
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	if UiFx.on():
+		# 蓋住背包的清單：同一片背景，看不出是另外一塊。
+		add_theme_stylebox_override(&"panel", UiStyle.block(UiStyle.color(&"panel").darkened(0.5), PADDING))
+		material = UiFx.backdrop(true)
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_heading = UiKit.heading("", UiStyle.color(&"accent"))
 	_heading.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

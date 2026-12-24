@@ -43,7 +43,7 @@ static func _apply(button: Button, current: bool, kind: String, padding: Vector4
 	button.add_theme_color_override(&"font_color", UiStyle.color(&"accent") if current else idle)
 	var rest := _box(kind + ("_on" if current else "_off"), func() -> StyleBox:
 		return UiStyle.line_box(padding, SIDE_BOTTOM, 1.0) if current else UiStyle.empty_box(padding))
-	var active := _box(kind + "_active", func() -> StyleBox: return UiStyle.block(UiStyle.color(&"accent"), padding))
+	var active := _box(kind + "_active", func() -> StyleBox: return UiStyle.empty_box(padding) if UiFx.on() else UiStyle.block(UiStyle.color(&"accent"), padding))  # 有漸層的樣式由 UiSelector 畫底
 	for state: StringName in [&"normal", &"disabled"]:
 		button.add_theme_stylebox_override(state, rest)
 	for state: StringName in [&"hover", &"hover_pressed", &"focus"]:
@@ -58,7 +58,11 @@ static func _apply(button: Button, current: bool, kind: String, padding: Vector4
 
 
 static func _follow_focus(button: Button) -> void:
-	button.add_theme_color_override(&"font_pressed_color", UiStyle.color(&"panel" if button.has_focus() else &"accent"))
+	button.add_theme_color_override(&"font_pressed_color", UiStyle.color(&"on" if button.has_focus() else &"accent"))
+
+
+static func forget() -> void:
+	_boxes.clear()
 
 
 static func _box(key: String, build: Callable) -> StyleBox:

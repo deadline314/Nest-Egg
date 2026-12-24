@@ -24,10 +24,11 @@ func _ready() -> void:
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(shade)
+	UiFx.dress(self, shade, true)
 	var center := CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
-	var panel := UiPanel.new(copy("存檔", "進行状況の保存", "Saving progress"), UiStyle.color(&"accent"))
+	var panel := UiPanel.new(copy("存檔", "進行状況の保存", "Saving progress"))
 	panel.custom_minimum_size.x = 420
 	center.add_child(panel)
 	_message = UiKit.label("", UiKit.FS_BODY)

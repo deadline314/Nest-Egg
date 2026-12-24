@@ -52,6 +52,7 @@ func _ready() -> void:
 	shade.color = Color(UiStyle.color(&"panel").darkened(0.5), 0.95)
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(shade)
+	UiFx.dress(self, shade, true)
 
 	var center := CenterContainer.new()
 	center.set_anchors_preset(Control.PRESET_FULL_RECT)

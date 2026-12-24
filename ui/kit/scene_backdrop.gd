@@ -32,6 +32,10 @@ func _yield_hud() -> void:
 	get_tree().set_group(Hud.GROUP, &"visible", not open)
 
 
+static func forget() -> void:
+	_shared = null
+
+
 static func _backdrop_material() -> ShaderMaterial:
 	if _shared != null:
 		return _shared

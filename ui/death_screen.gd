@@ -72,6 +72,7 @@ func _ready() -> void:
 	shade.color = Color(UiStyle.color(&"panel").darkened(0.5), 0.72)
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.add_child(shade)
+	UiFx.dress(root, shade)
 
 	var center := CenterContainer.new()
 	center.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -175,7 +176,7 @@ func _fit_file_height(frame: Control, recovery: Control, file: Control) -> void:
 
 
 func _make_file_card() -> Control:
-	var panel := UiPanel.new(_text("codex") % int(_card.get("number", 0)), UiStyle.color(&"accent"), UiPanel.LOOK_OPEN)
+	var panel := UiPanel.new(_text("codex") % int(_card.get("number", 0)), Color.TRANSPARENT, UiPanel.LOOK_OPEN)
 	if bool(_card.get("is_new", false)):
 		panel.body.add_child(UiKit.label(_text("new"), UiKit.FS_BODY, UiStyle.color(&"accent")))
 	var title := UiKit.heavy(UiKit.label(str(_card.get("title", "???")), UiKit.FS_TITLE, UiStyle.color(&"ink"))) as Label

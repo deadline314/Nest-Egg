@@ -39,6 +39,7 @@ func _ready() -> void:
 	var shade := SceneBackdrop.new()
 	shade.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(shade)
+	UiFx.dress(self, shade)
 
 	var layout := VBoxContainer.new()
 	layout.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -55,7 +56,7 @@ func _ready() -> void:
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(spacer)
-	var progress := UiKit.pixel("%d / %d" % [DefeatCodex.unlocked_count(), DefeatCodex.total_count()], 24, UiStyle.color(&"accent"))
+	var progress := UiKit.pixel("%d / %d" % [DefeatCodex.unlocked_count(), DefeatCodex.total_count()], 24, UiStyle.color(&"data"))
 	header.add_child(progress)
 	_progress = progress
 	layout.add_child(UiDivider.new())
@@ -220,13 +221,12 @@ func _apply_wall_focus_layout(scroll: ScrollContainer, view_size: Vector2, minim
 
 func _build_detail() -> Control:
 	# 卡片編號與名稱就在面板裡，不另放「詳情」標題（沒有資訊的小標）。
-	var panel := UiPanel.new("", UiStyle.color(&"accent"), UiPanel.LOOK_OPEN)
+	var panel := UiPanel.new("", Color.TRANSPARENT, UiPanel.LOOK_OPEN)
 	panel.custom_minimum_size = Vector2(DETAIL_WIDTH, 0)
 	panel.body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_detail_scroll = ScrollContainer.new()
 	_detail_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_detail_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_detail_scroll.focus_mode = Control.FOCUS_ALL
 	panel.body.add_child(_detail_scroll)
 	var text := VBoxContainer.new()
 	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL

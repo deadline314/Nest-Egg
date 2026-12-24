@@ -382,7 +382,7 @@ func _test_pause_info() -> void:
 	runner.add_child(menu)
 	GameState.deaths = 4
 	menu.open()
-	await frames(2)
+	await runner.get_tree().create_timer(UiFx.seconds("roll") + 0.1).timeout  # 有些樣式的數字會先跳動再停
 	check(menu.status_text().contains("第二章"), "暫停畫面顯示目前章節")
 	check(menu.status_text().contains("4"), "暫停畫面顯示回溯次數")
 	check(menu._controls_label.text != "", "暫停畫面顯示操作說明")
@@ -677,7 +677,7 @@ func _test_death_screen() -> void:
 	var animated_overlay := false
 	for node in reduced.find_children("*", "", true, false):
 		if node is UiPanel: card = node
-		if node is ColorRect and node.material is ShaderMaterial: animated_overlay = true
+		if node is ColorRect and node.material is ShaderMaterial and node.material.shader.resource_path == DeathScreen.NOISE_SHADER: animated_overlay = true
 	check(card != null and card.scale == Vector2.ONE and card.modulate.a == 1.0, "減少介面動態時敗北卡片立即完整顯示")
 	check(not animated_overlay, "減少介面動態時不播放敗北雜訊遮罩")
 	Settings.set_reduce_ui_motion(previous_motion)

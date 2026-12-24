@@ -22,10 +22,11 @@ func _ready() -> void:
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(shade)
+	UiFx.dress(self, shade, true)
 	var center := CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
-	var panel := UiPanel.new(copy("遊戲已暫停", "ゲームは一時停止中です", "Game paused"), UiStyle.color(&"accent"))
+	var panel := UiPanel.new(copy("遊戲已暫停", "ゲームは一時停止中です", "Game paused"))
 	panel.custom_minimum_size.x = 380
 	center.add_child(panel)
 	_title = UiKit.heavy(UiKit.label(copy("手把斷線了", "接続が切れました", "Controller disconnected"), UiKit.FS_TITLE, UiStyle.color(&"ink"))) as Label

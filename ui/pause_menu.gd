@@ -96,7 +96,7 @@ func _ready() -> void:
 	# Keep the pause modal's existing click barrier over the frozen world.
 	shade.mouse_filter = Control.MOUSE_FILTER_STOP
 	_root.add_child(shade)
-	UiSelector.attach(_root, 1)
+	UiFx.dress(_root, shade)
 
 	# 整頁版面（NE-592）：左邊大標題與選項，右邊進度與操作，下方按鍵列。沒有框。
 	var menu := UiPanel.new(_text("title"), Color.TRANSPARENT, UiPanel.LOOK_OPEN, UiKit.SCREEN_TITLE_SIZE)
@@ -428,7 +428,7 @@ func _open_codex() -> void:
 func _ask_skip() -> void:
 	if is_instance_valid(_skip_confirm):
 		return
-	var panel := UiPanel.new(_skip_text(), UiStyle.color(&"accent"))
+	var panel := UiPanel.new(_skip_text())
 	panel.position = Vector2(250, 48)
 	panel.custom_minimum_size = Vector2(354, 0)
 	_skip_note_label = UiKit.label("", UiKit.FS_BODY, UiStyle.color(&"ink"))

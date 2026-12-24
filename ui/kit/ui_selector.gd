@@ -18,6 +18,8 @@ var _from := Rect2()
 var _rect := Rect2()
 var _age := 10.0
 var _pulse := 1.0
+## 滑桿與勾選框自己有亮色的圖示，蓋上漸層會看不見：只在整列下緣畫一條亮線。
+var _underline := false
 
 
 static func attach(page: Control, index := 0) -> UiSelector:
@@ -67,9 +69,11 @@ func _process(delta: float) -> void:
 		_curtain.visible = false
 		return
 	_age += delta
-	var goal := get_global_transform().affine_inverse() * _target.get_global_rect()
+	var goal := get_global_transform().affine_inverse() * _area_of(_target)
 	if _clip != null:
 		goal = goal.intersection(get_global_transform().affine_inverse() * _clip.get_global_rect())
+	if _underline:
+		goal = Rect2(goal.position.x, goal.end.y + 1.0, goal.size.x, 2.0)
 	var calm := UiFx.calm()
 	var slide := 1.0 if calm else clampf(_age / UiFx.seconds("slide"), 0.0, 1.0)
 	# 前進的那一邊先到、後面那一邊跟上，看起來是滑過去而不是跳過去。
@@ -82,10 +86,13 @@ func _process(delta: float) -> void:
 	_rect = Rect2(start, end - start)
 	var reveal := 1.0 if calm else clampf((_age - UiFx.seconds("slide") * 0.4) / UiFx.seconds("reveal"), 0.0, 1.0)
 	_place(_bar, _rect)
+	var flowing := UiFx.flowing()
+	for piece: ColorRect in [_bar, _curtain]:
+		(piece.material as ShaderMaterial).set_shader_parameter(&"flow", UiFx.seconds("flow") if flowing else 0.0)
 	_bar.modulate.a = clampf(_age / UiFx.FADE, 0.0, 1.0) if calm else 1.0
-	(_bar.material as ShaderMaterial).set_shader_parameter(&"sheen", 0.0 if calm else 0.05)
+	(_bar.material as ShaderMaterial).set_shader_parameter(&"sheen", 0.05 if flowing else 0.0)
 	(_bar.material as ShaderMaterial).set_shader_parameter(&"lock_in", 1.0 if calm else clampf(_age / 0.3, 0.0, 1.0))
-	_curtain.visible = reveal < 1.0 and _rect.has_area()
+	_curtain.visible = reveal < 1.0 and not _underline and _rect.has_area()
 	if _curtain.visible:
 		_place(_curtain, _rect)
 		(_curtain.material as ShaderMaterial).set_shader_parameter(&"cover_from", reveal)
@@ -98,7 +105,7 @@ func _current() -> Control:
 	var found: Control = pick.call() if pick.is_valid() else get_viewport().gui_get_focus_owner()
 	if found == null or not found.is_visible_in_tree() or not get_parent().is_ancestor_of(found):
 		return null
-	if not pick.is_valid() and (not found is Button or found is CheckBox or found is CheckButton):
+	if not pick.is_valid() and (not found is Button and not found is Slider):
 		return null
 	return found
 
@@ -108,12 +115,13 @@ func _take(target: Control) -> void:
 	_target = target
 	if target == null:
 		return
+	_underline = _is_control(target)
 	_clip = null
 	var above := target.get_parent()
 	while above != get_parent() and _clip == null:
 		_clip = above as ScrollContainer
 		above = above.get_parent()
-	if target is Button:
+	if target is Button and not _underline:
 		# 底由這裡畫，按鈕自己的反白塊拿掉，留白不變。
 		for state: StringName in [&"focus", &"hover", &"hover_pressed"]:
 			if not target.has_theme_stylebox_override(state):
@@ -122,9 +130,19 @@ func _take(target: Control) -> void:
 		(target as UiCard).pressed.connect(spark)
 	_from = _rect
 	if first:
-		_from = get_global_transform().affine_inverse() * target.get_global_rect()
+		_from = get_global_transform().affine_inverse() * _area_of(target)
 		_from.size.x = 0.0
 	_age = 0.0
+
+
+static func _is_control(target: Control) -> bool:
+	return target is Slider or target is CheckBox or target is CheckButton
+
+
+## 滑桿連同左邊的名稱算一整列。
+static func _area_of(target: Control) -> Rect2:
+	var row := target.get_parent() as HBoxContainer if target is Slider else null
+	return (row if row != null else target).get_global_rect()
 
 
 static func _place(piece: ColorRect, area: Rect2) -> void:
