@@ -117,6 +117,7 @@ func _ready() -> void:
 	notifier.screen_entered.connect(func() -> void: _on_screen = true)
 	notifier.screen_exited.connect(func() -> void: _on_screen = false)
 	add_child(notifier)
+	Ambience.prop_loops.add(self, &"conveyor", Vector2(length * 0.5, 0.0))
 
 
 ## 提示在玩家走近或站上帶子時出現（帶子很長，只看離馬達多遠會在最需要的時候看不到）。
@@ -155,7 +156,7 @@ func reverse() -> bool:
 	_flipped = not _flipped
 	speed = -data.speed if _flipped else data.speed
 	Fx.sparks(motor_center(), Palette.WARNING, 6, 120.0, 0.3)
-	Sfx.play(&"switch", -4.0)
+	Sfx.play(&"conveyor_reverse", -4.0)
 	reversed.emit(self)
 	_lamp.queue_redraw()
 	return true

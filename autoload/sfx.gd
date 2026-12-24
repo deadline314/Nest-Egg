@@ -241,7 +241,7 @@ const SOUNDS := {
 	&"ui_error": [
 		{"wave": "square", "from": 200.0, "to": 160.0, "time": 0.14, "volume": 0.12, "decay": 1.5},
 	],
-	# 電話亭（NE-121）：拿起話筒、撥號（三種音高）、話筒裡的錄音（占位，之後換成配音）、掛上、來電鈴聲。
+	# 電話亭（NE-121）：拿起話筒、撥號、話筒裡的錄音（占位，之後換成配音）、掛上、來電鈴聲。
 	&"phone_pickup": [
 		{"wave": "noise", "time": 0.04, "volume": 0.2, "lowpass": 0.35, "decay": 3.0},
 		{"wave": "sine", "from": 140.0, "to": 90.0, "time": 0.1, "volume": 0.2, "decay": 2.0},
@@ -249,14 +249,6 @@ const SOUNDS := {
 	&"phone_dial": [
 		{"wave": "sine", "from": 697.0, "to": 697.0, "time": 0.09, "volume": 0.1, "decay": 1.0},
 		{"wave": "sine", "from": 1209.0, "to": 1209.0, "time": 0.09, "volume": 0.1, "decay": 1.0},
-	],
-	&"phone_dial2": [
-		{"wave": "sine", "from": 770.0, "to": 770.0, "time": 0.09, "volume": 0.1, "decay": 1.0},
-		{"wave": "sine", "from": 1336.0, "to": 1336.0, "time": 0.09, "volume": 0.1, "decay": 1.0},
-	],
-	&"phone_dial3": [
-		{"wave": "sine", "from": 852.0, "to": 852.0, "time": 0.09, "volume": 0.1, "decay": 1.0},
-		{"wave": "sine", "from": 1477.0, "to": 1477.0, "time": 0.09, "volume": 0.1, "decay": 1.0},
 	],
 	&"phone_voice": [
 		{"wave": "noise", "time": 0.7, "volume": 0.1, "lowpass": 0.78, "decay": 0.6, "attack": 0.1},

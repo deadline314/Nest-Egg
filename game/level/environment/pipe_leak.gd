@@ -35,6 +35,7 @@ func setup(height: float, width: float, seconds: float, damage: int) -> void:
 	add_child(_water)
 	_water.setup(width, damage, &"live_cable")
 	_water.scale.x = 0.05
+	Ambience.prop_loops.add(self, &"pipe_leak")
 
 
 ## 水現在多大（0～1）。
@@ -49,6 +50,8 @@ func _process(delta: float) -> void:
 		return
 	_water.scale.x = maxf(0.05, minf(_time / GROW_SECONDS, 1.0))
 	_water.modulate.a = clampf((_seconds - _time) / FADE_SECONDS, 0.0, 1.0)
+	if _time >= _seconds - FADE_SECONDS:
+		Ambience.prop_loops.remove(self, &"pipe_leak")
 	_splash_in -= delta
 	if _splash_in <= 0.0 and flow() > 0.2:
 		_splash_in = SPLASH_EVERY

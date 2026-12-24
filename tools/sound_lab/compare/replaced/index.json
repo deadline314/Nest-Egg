@@ -1517,25 +1517,7 @@
    "assets": [
     "ELC-0755"
    ],
-   "match_db": -2.4
-  },
-  "phone_dial2": {
-   "files": [
-    "phone_dial2_01.ogg"
-   ],
-   "assets": [
-    "ELC-0756"
-   ],
-   "match_db": -1.4
-  },
-  "phone_dial3": {
-   "files": [
-    "phone_dial3_01.ogg"
-   ],
-   "assets": [
-    "ELC-0757"
-   ],
-   "match_db": -1.1
+   "match_db": 3.2
   },
   "phone_hangup": {
    "files": [

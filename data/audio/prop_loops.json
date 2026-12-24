@@ -40,6 +40,20 @@
    "sound": "phone_ring",
    "volume_db": -10.0,
    "range": 460.0
+  },
+  "conveyor": {
+   "sound": "prop_loop_conveyor",
+   "volume_db": -14.0,
+   "range": 300.0
+  },
+  "pipe_leak": {
+   "sound": "prop_loop_leak",
+   "volume_db": -15.0
+  },
+  "snore": {
+   "sound": "watchdog_snore",
+   "volume_db": -10.0,
+   "range": 420.0
   }
  },
  "keywords": [

@@ -311,7 +311,7 @@ func _drop(along: Vector2) -> void:
 	if _topples():
 		var side := 1.0 if along.x >= 0.0 else -1.0
 		tween.tween_method(_lean.bind(_prop.position + Vector2(0.0, drop), side), 0.0, 1.0, TOPPLE_SECONDS).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-		tween.tween_callback(func() -> void: Sfx.play(&"brush_chain" if data.id.contains("chain") else &"mat_metal", -6.0))
+		tween.tween_callback(func() -> void: Sfx.play(&"chain_unwrap" if data.id.contains("chain") else &"mat_metal", -6.0))
 
 
 func _drop_height() -> float:

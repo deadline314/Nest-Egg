@@ -26,7 +26,7 @@
 | 閘門（gate） | 有（latch） | 有（move，預設 gate） | 有（move） | 有（latch_blocked 提示＋latch 聲） |
 | 機關開關、頻道開關 | 有（switch） | — | — | 沒有（頻道未通電時不響） |
 | 電源開關 | 有（power_up／power_down） | — | — | — |
-| 輸送帶 | 有（switch） | — | — | — |
+| 輸送帶 | 有（跑著時馬達迴圈 prop_loop_conveyor；反轉 conveyor_reverse，NE-628） | — | — | — |
 | 蒸氣閥 | 有（vent） | — | — | — |
 | 漏電電纜 | 有（zap） | — | — | — |
 | 可破壞物 | 有（crate_break、玻璃 glass_break、hit） | — | — | — |
@@ -36,6 +36,8 @@
 | 升降梯 | 移動時馬達迴圈（BG-134） | latch_bolt（起動） | latch_bolt 低音高（停靠） | power_down（移動中斷電） |
 | 躲藏點 | brush_plastic（躲進大、鑽出小，BG-134） | — | — | — |
 | 商店、武器發放台 | 共用介面音（ui_panel_open／ui_confirm） | — | — | 共用（ui_denied） |
+| 打得到的擺設（BG-146、BG-148） | 有（NE-628：鐵桶 prop_bell、紙箱 prop_box_hit／break、電線 short_circuit、水管 pipe_burst 加漏水迴圈、人孔 steam_burst、吊掛 chain_snap 加 load_land） | — | — | — |
+| 電話亭 | 有（phone_pickup、phone_dial 撥盤轉一圈、phone_ring、phone_hangup；對方的說話聲 phone_voice 仍是合成的） | — | — | — |
 | 會晃的擺設 | 有（BG-125 布料、塑膠、枝葉、吊鏈、燈具、風鈴） | — | — | — |
 
 ## 過場裡演員的動作（人工整理，數字是劇本裡出現的次數）
@@ -86,7 +88,7 @@
 | mortar | 天穹擲彈兵 | explosive | 共用（alert_humanoid，18 種敵人） | 共用（telegraph_explosive，2 種敵人） | 共用（shot_enemy，41 種敵人） | 沒有 | 共用（hurt_humanoid，22 種敵人） | 共用（death_humanoid，21 種敵人） | shot_cannon |
 | pump_inspector | 抽水巡檢器 | melee | 共用（alert_machine，9 種敵人） | 共用（telegraph_melee，16 種敵人） | 共用（shot_enemy，41 種敵人） | 沒有 | 共用（hurt_machine，13 種敵人） | 共用（death_machine，13 種敵人） | beep、dash |
 | rail_cannon | 吊軌砲 | ranged | 共用（alert_machine，9 種敵人） | 共用（telegraph_ranged，11 種敵人） | 共用（shot_enemy，41 種敵人） | 沒有 | 共用（hurt_machine，13 種敵人） | 共用（death_machine，13 種敵人） | — |
-| reclaimer（頭目） | 回收員 RECLAIMER | melee | 沒有 | 共用（telegraph_melee，16 種敵人） | 共用（shot_enemy，41 種敵人） | 沒有 | 共用（hurt_humanoid，22 種敵人） | 共用（death_humanoid，21 種敵人） | dash、emp、shot_spread |
+| reclaimer（頭目） | 回收員 RECLAIMER | melee | 沒有 | 共用（telegraph_melee，16 種敵人） | 共用（shot_enemy，41 種敵人） | 沒有 | 共用（hurt_humanoid，22 種敵人） | 共用（death_humanoid，21 種敵人） | crawl_land、crawl_pull、crawl_windup、dash、emp、leg_break、leg_worn、melee_hit、melee_swing、shot_spread |
 | repair_drone | 維修機 | support | 共用（alert_machine，9 種敵人） | 共用（telegraph_support，2 種敵人） | 共用（shot_enemy，41 種敵人） | 沒有 | 共用（hurt_machine，13 種敵人） | 共用（death_machine，13 種敵人） | pickup |
 | salvage_arm | 打撈臂 | melee | 共用（alert_creature，8 種敵人） | 共用（telegraph_melee，16 種敵人） | 共用（shot_enemy，41 種敵人） | 沒有 | 共用（hurt_creature，10 種敵人） | 共用（death_creature，10 種敵人） | — |
 | searchlight_drone | 探照無人機 | beam | 沒有 | 共用（telegraph_beam，5 種敵人） | 共用（shot_enemy，41 種敵人） | 沒有 | 共用（hurt_machine，13 種敵人） | 共用（death_machine，13 種敵人） | alarm、beep、power_down |

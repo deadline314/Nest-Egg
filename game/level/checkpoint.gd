@@ -24,10 +24,9 @@ const COPY := {
 	# 第一次死亡（診間）後，醒來的那座亭子說的話（故事線的文字，NE-494 起由亭子自己說）。
 	"registered": ["這座電話亭登記好了，死了會在這裡醒來。", "この電話ボックスは登録済みだ。これからは死んだら、ここで目を覚ます。", "This booth is now registered. If you die from here on, you'll wake up here."],
 }
-## 通話過程中各個時間點（占動作進度 0~1 的比例）：拿起話筒、三聲撥號音、話筒裡的錄音、掛上、備份完成。
+## 通話過程中各個時間點（占動作進度 0~1 的比例）：拿起話筒、撥一次轉盤、話筒裡的錄音、掛上、備份完成。
 const T_PICKUP := 0.26
-const T_DIAL: Array[float] = [0.42, 0.5, 0.58]
-const DIAL_SOUNDS: Array[StringName] = [&"phone_dial", &"phone_dial2", &"phone_dial3"]
+const T_DIAL := 0.4
 const T_VOICE := 0.66
 const T_HANGUP := 0.9
 const T_DONE := 0.97
@@ -67,7 +66,7 @@ var _player_ref: WeakRef
 ## 通話中的已過秒數（負值＝沒在通話）與已經播過的事件。
 var _call_t := -1.0
 var _picked := false
-var _dialed := 0
+var _dialed := false
 var _voiced := false
 var _hung := false
 ## 話筒是不是離開了掛鉤（拿在玩家手上）；掛回去之後還會晃的秒數。
@@ -166,7 +165,7 @@ func start_call(player: Player) -> bool:
 	_snap_beside(player, face)
 	_call_t = 0.0
 	_picked = false
-	_dialed = 0
+	_dialed = false
 	_voiced = false
 	_hung = false
 	_prompt.enabled = false
@@ -248,9 +247,9 @@ func _tick_call(delta: float) -> void:
 		_picked = true
 		_handset_out = true
 		Sfx.play(&"phone_pickup", -3.0)
-	while _dialed < T_DIAL.size() and p >= T_DIAL[_dialed]:
-		Sfx.play(DIAL_SOUNDS[_dialed], -6.0)
-		_dialed += 1
+	if not _dialed and p >= T_DIAL:
+		_dialed = true
+		Sfx.play(&"phone_dial", -6.0)
 	if not _voiced and p >= T_VOICE:
 		_voiced = true
 		Sfx.play(&"phone_voice", -4.0)

@@ -390,7 +390,7 @@ func _on_limb_worn(_part: StringName, bone: StringName) -> void:
 	_limp_bone = bone
 	_limping = LIMP_SPARKS
 	_knee_sparks(8)
-	Sfx.play(&"rattle", -4.0, 0.1)
+	Sfx.play(&"leg_worn", -4.0)
 
 
 func _knee_sparks(count: int) -> void:
@@ -422,7 +422,7 @@ func _on_limb_broken(_part: StringName, bone: StringName, info: DamageInfo) -> v
 	_knee_sparks(12)
 	_leak(9, Vector2(signf(info.knockback.x) * 60.0, -30.0))
 	Feel.play(&"boss_recover_thud")
-	Sfx.play(&"enemy_shield_break", -2.0)
+	Sfx.play(&"leg_break", -2.0)
 	if rig != null:
 		var stump := rig.break_limb(StringName(_limb_of(bone)), Vector2(signf(info.knockback.x) * 70.0, -120.0))
 		if stump != null and hurtbox.outline != null:
@@ -490,6 +490,7 @@ func _crawl_tick(delta: float) -> void:
 	_crawl_phase = fposmod(_crawl_phase + rate * delta, 1.0)
 	if _crawl_phase < pulled:
 		_leak(2)
+		Sfx.play(&"crawl_pull", -6.0)
 	velocity.x = facing * rate * CRAWL_STRIDE * (1.0 - 0.75 * cos(4.0 * PI * _crawl_phase) if is_on_floor() else 1.0)
 	var near := absf(offset.x) <= GRAB_RANGE and absf(offset.y) <= GRAB_HEIGHT and sees
 	if near and _grab_wait <= 0.0 and is_on_floor():
@@ -514,7 +515,10 @@ func _crawl_back(delta: float, sees: bool) -> void:
 			fsm.transition(&"crawl_aim")
 		return
 	var rate := CRAWL_RATE[_phase - 1] * 0.7
+	var pushed := _crawl_phase
 	_crawl_phase = fposmod(_crawl_phase - rate * delta, 1.0)
+	if _crawl_phase > pushed:
+		Sfx.play(&"crawl_pull", -8.0)
 	velocity.x = -facing * rate * CRAWL_STRIDE * (1.0 - 0.75 * cos(4.0 * PI * _crawl_phase))
 
 
@@ -536,7 +540,7 @@ func _crawl_windup_enter() -> void:
 	velocity.x = 0.0
 	_face_target()
 	_start_telegraph(GRAB_WINDUP)
-	Sfx.play(&"rattle", -4.0, 0.1)
+	Sfx.play(&"crawl_windup", -4.0)
 
 
 func _crawl_windup_tick(_delta: float) -> void:
@@ -584,6 +588,7 @@ func _crawl_recover_enter() -> void:
 	_vulnerable = true
 	hurtbox.damage_scale = VULNERABLE_SCALE
 	Fx.dust(global_position + Vector2(facing * 20.0, 0.0), 5, 50.0)
+	Sfx.play(&"crawl_land", -3.0)
 
 
 func _crawl_recover_tick(delta: float) -> void:

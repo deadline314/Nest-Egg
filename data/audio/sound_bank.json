@@ -1695,27 +1695,13 @@
   },
   "phone_dial": {
    "files": [
-    "res://audio/sfx/phone_dial_01.ogg"
+    "res://audio/sfx/phone_dial_01.ogg",
+    "res://audio/sfx/phone_dial_02.ogg",
+    "res://audio/sfx/phone_dial_03.ogg"
    ],
-   "pack": "synth_devices",
+   "pack": "ia_red-library-communications",
    "note": "NE-576：程式合成；見 tools/audio/synth_devices.py",
-   "volume_db": 2.4
-  },
-  "phone_dial2": {
-   "files": [
-    "res://audio/sfx/phone_dial2_01.ogg"
-   ],
-   "pack": "synth_devices",
-   "note": "NE-576：程式合成；見 tools/audio/synth_devices.py",
-   "volume_db": 2.2
-  },
-  "phone_dial3": {
-   "files": [
-    "res://audio/sfx/phone_dial3_01.ogg"
-   ],
-   "pack": "synth_devices",
-   "note": "NE-576：程式合成；見 tools/audio/synth_devices.py",
-   "volume_db": 2.1
+   "volume_db": -2.8
   },
   "step_wood": {
    "files": [
@@ -2992,6 +2978,445 @@
    "volume_db": -4.0,
    "note": "NE-600：《借傘謠》的旋律，口琴從號角喇叭出來，25.6 秒首尾相接；見 tools/audio/synth_foley.py",
    "loop": true
+  },
+  "prop_bell": {
+   "files": [
+    "res://audio/sfx/prop_bell_01.ogg",
+    "res://audio/sfx/prop_bell_02.ogg",
+    "res://audio/sfx/prop_bell_03.ogg",
+    "res://audio/sfx/prop_bell_04.ogg",
+    "res://audio/sfx/prop_bell_05.ogg"
+   ],
+   "pack": [
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_27-metal-audio-samples-sfx",
+    "oga_31-pings-and-metal-filing-sounds",
+    "oga_68-workshop-sounds",
+    "oga_75-cc0-breaking-falling-hit-sfx"
+   ],
+   "volume_db": -0.2,
+   "note": "NE-627：空鐵桶、垃圾桶、招牌架被打到：鏗一聲，後面有鐵皮的餘音"
+  },
+  "short_circuit": {
+   "files": [
+    "res://audio/sfx/short_circuit_01.ogg",
+    "res://audio/sfx/short_circuit_02.ogg",
+    "res://audio/sfx/short_circuit_03.ogg",
+    "res://audio/sfx/short_circuit_04.ogg"
+   ],
+   "pack": [
+    "fs_cc0-emp",
+    "oga_electric-buzz",
+    "oga_electricity-sound-effects-0"
+   ],
+   "volume_db": 0.1,
+   "note": "NE-627：電線、變電箱短路：啪一聲、連著幾下火花、嗡一下斷掉"
+  },
+  "arc_discharge": {
+   "files": [
+    "res://audio/sfx/arc_discharge_01.ogg",
+    "res://audio/sfx/arc_discharge_02.ogg",
+    "res://audio/sfx/arc_discharge_03.ogg",
+    "res://audio/sfx/arc_discharge_04.ogg"
+   ],
+   "pack": [
+    "fs_cc0-emp",
+    "oga_electric-buzz",
+    "oga_electricity-sound-effects-0"
+   ],
+   "volume_db": -0.9,
+   "note": "NE-627：高壓電放出來：一聲爆開，後面是一段劈啪的電流"
+  },
+  "pipe_burst": {
+   "files": [
+    "res://audio/sfx/pipe_burst_01.ogg",
+    "res://audio/sfx/pipe_burst_02.ogg",
+    "res://audio/sfx/pipe_burst_03.ogg",
+    "res://audio/sfx/pipe_burst_04.ogg"
+   ],
+   "pack": [
+    "fs_cc0-kitchen-faucet",
+    "ia_red-library-machines-2",
+    "oga_27-metal-audio-samples-sfx",
+    "oga_40-cc0-water-splash-slime-sfx",
+    "oga_75-cc0-breaking-falling-hit-sfx"
+   ],
+   "volume_db": -4.0,
+   "note": "NE-627：水管打破：管子鏗一下，水噴出來"
+  },
+  "prop_loop_leak": {
+   "files": [
+    "res://audio/sfx/prop_loop_leak_01.ogg"
+   ],
+   "pack": [
+    "fs_cc0-kitchen-faucet",
+    "oga_waterflow-sound"
+   ],
+   "volume_db": -3.8,
+   "note": "NE-627：破掉的水管一直流：水柱打在地上",
+   "loop": true
+  },
+  "steam_burst": {
+   "files": [
+    "res://audio/sfx/steam_burst_01.ogg",
+    "res://audio/sfx/steam_burst_02.ogg",
+    "res://audio/sfx/steam_burst_03.ogg"
+   ],
+   "pack": [
+    "ia_red-library-machines-2",
+    "oga_compressed-gas-leak-sfx",
+    "oga_steam-release-sounds"
+   ],
+   "volume_db": -8.7,
+   "note": "NE-627：蒸氣從人孔蓋噴出來三秒：先衝一下，再慢慢洩完"
+  },
+  "chain_hit": {
+   "files": [
+    "res://audio/sfx/chain_hit_01.ogg",
+    "res://audio/sfx/chain_hit_02.ogg",
+    "res://audio/sfx/chain_hit_03.ogg",
+    "res://audio/sfx/chain_hit_04.ogg",
+    "res://audio/sfx/chain_hit_05.ogg"
+   ],
+   "pack": [
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_68-workshop-sounds",
+    "oga_chain-winch-sounds"
+   ],
+   "volume_db": -2.7,
+   "note": "NE-627：子彈打在繃緊的鐵鍊上：一節鏗一下，上面幾節跟著響"
+  },
+  "chain_snap": {
+   "files": [
+    "res://audio/sfx/chain_snap_01.ogg",
+    "res://audio/sfx/chain_snap_02.ogg",
+    "res://audio/sfx/chain_snap_03.ogg",
+    "res://audio/sfx/chain_snap_04.ogg"
+   ],
+   "pack": [
+    "ia_red-library-fights",
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_68-workshop-sounds",
+    "oga_chain-winch-sounds"
+   ],
+   "volume_db": -1.9,
+   "note": "NE-627：鐵鍊斷掉：崩一聲，斷掉的鍊子唰地抽上去"
+  },
+  "load_land": {
+   "files": [
+    "res://audio/sfx/load_land_01.ogg",
+    "res://audio/sfx/load_land_02.ogg",
+    "res://audio/sfx/load_land_03.ogg"
+   ],
+   "pack": [
+    "ia_red-library-doors",
+    "ia_red-library-fights",
+    "ia_red-library-impacts",
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_100-cc0-sfx-2",
+    "oga_75-cc0-breaking-falling-hit-sfx"
+   ],
+   "volume_db": 2.9,
+   "note": "NE-627：吊著的重貨砸到地上：悶重的一下，貨物裡的鐵件跟著跳"
+  },
+  "prop_box_hit": {
+   "files": [
+    "res://audio/sfx/prop_box_hit_01.ogg",
+    "res://audio/sfx/prop_box_hit_02.ogg",
+    "res://audio/sfx/prop_box_hit_03.ogg",
+    "res://audio/sfx/prop_box_hit_04.ogg",
+    "res://audio/sfx/prop_box_hit_05.ogg"
+   ],
+   "pack": [
+    "ia_red-library-fights",
+    "oga_sound-effects-pack"
+   ],
+   "volume_db": 4.2,
+   "note": "NE-627：紙箱被打到：悶悶一下，紙板凹進去"
+  },
+  "prop_box_break": {
+   "files": [
+    "res://audio/sfx/prop_box_break_01.ogg",
+    "res://audio/sfx/prop_box_break_02.ogg",
+    "res://audio/sfx/prop_box_break_03.ogg",
+    "res://audio/sfx/prop_box_break_04.ogg"
+   ],
+   "pack": [
+    "ia_red-library-fights",
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "oga_fantasy-sound-effects-tinysized-sfx",
+    "oga_sound-effects-pack"
+   ],
+   "volume_db": 3.1,
+   "note": "NE-627：紙箱爛掉：紙板撕開、裡面的東西散出來"
+  },
+  "prop_loop_conveyor": {
+   "files": [
+    "res://audio/sfx/prop_loop_conveyor_01.ogg"
+   ],
+   "pack": [
+    "ia_red-library-machines-1",
+    "oga_68-workshop-sounds"
+   ],
+   "volume_db": -4.6,
+   "note": "NE-627：輸送帶在跑：低低的馬達，滾輪一下一下喀過去",
+   "loop": true
+  },
+  "conveyor_reverse": {
+   "files": [
+    "res://audio/sfx/conveyor_reverse_01.ogg",
+    "res://audio/sfx/conveyor_reverse_02.ogg",
+    "res://audio/sfx/conveyor_reverse_03.ogg"
+   ],
+   "pack": [
+    "ia_red-library-doors",
+    "ia_red-library-impacts",
+    "ia_red-library-machines-1",
+    "oga_68-workshop-sounds",
+    "oga_chain-winch-sounds"
+   ],
+   "volume_db": -1.2,
+   "note": "NE-627：輸送帶反轉：接觸器喀一下、帶子煞住、齒輪換邊再拉起來"
+  },
+  "leg_worn": {
+   "files": [
+    "res://audio/sfx/leg_worn_01.ogg",
+    "res://audio/sfx/leg_worn_02.ogg",
+    "res://audio/sfx/leg_worn_03.ogg",
+    "res://audio/sfx/leg_worn_04.ogg"
+   ],
+   "pack": [
+    "oga_27-metal-audio-samples-sfx",
+    "oga_68-workshop-sounds",
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "oga_chain-winch-sounds"
+   ],
+   "volume_db": 1.8,
+   "note": "NE-627：收割者的膝蓋被打鬆：裡面的鐵件錯開、嘎一下"
+  },
+  "leg_break": {
+   "files": [
+    "res://audio/sfx/leg_break_01.ogg",
+    "res://audio/sfx/leg_break_02.ogg",
+    "res://audio/sfx/leg_break_03.ogg"
+   ],
+   "pack": [
+    "fs_cc0-emp",
+    "ia_red-library-doors",
+    "ia_red-library-fights",
+    "ia_red-library-impacts",
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_68-workshop-sounds",
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "oga_electricity-sound-effects-0"
+   ],
+   "volume_db": 1.0,
+   "note": "NE-627：收割者的腿被打斷：鐵撕開，斷掉的腿掉在地上，冒一下火花"
+  },
+  "crawl_pull": {
+   "files": [
+    "res://audio/sfx/crawl_pull_01.ogg",
+    "res://audio/sfx/crawl_pull_02.ogg",
+    "res://audio/sfx/crawl_pull_03.ogg",
+    "res://audio/sfx/crawl_pull_04.ogg",
+    "res://audio/sfx/crawl_pull_05.ogg"
+   ],
+   "pack": [
+    "ia_red-library-foley-props-2",
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_27-metal-audio-samples-sfx",
+    "oga_68-workshop-sounds",
+    "oga_75-cc0-breaking-falling-hit-sfx"
+   ],
+   "volume_db": -0.5,
+   "note": "NE-627：收割者用手拖著身體爬：手掌鉗住地面，鐵身子刮過去"
+  },
+  "crawl_windup": {
+   "files": [
+    "res://audio/sfx/crawl_windup_01.ogg",
+    "res://audio/sfx/crawl_windup_02.ogg",
+    "res://audio/sfx/crawl_windup_03.ogg"
+   ],
+   "pack": [
+    "oga_68-workshop-sounds",
+    "oga_chain-winch-sounds"
+   ],
+   "volume_db": -1.6,
+   "note": "NE-627：收割者撐起上身準備撲：關節一格一格頂上去"
+  },
+  "crawl_land": {
+   "files": [
+    "res://audio/sfx/crawl_land_01.ogg",
+    "res://audio/sfx/crawl_land_02.ogg",
+    "res://audio/sfx/crawl_land_03.ogg"
+   ],
+   "pack": [
+    "ia_red-library-doors",
+    "ia_red-library-fights",
+    "ia_red-library-impacts",
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_68-workshop-sounds"
+   ],
+   "volume_db": 2.5,
+   "note": "NE-627：收割者的胸口砸回地上"
+  },
+  "watchdog_snore": {
+   "files": [
+    "res://audio/sfx/watchdog_snore_01.ogg"
+   ],
+   "pack": [
+    "oga_80-cc0-creture-sfx-2",
+    "oga_dog-snarl-grunt-grumble",
+    "oga_steam-boiler-sound-loop",
+    "oga_steam-release-sounds"
+   ],
+   "volume_db": -3.8,
+   "note": "NE-627：看門狗在牆後面睡覺：低低的機器打呼，吸一口、停一下、漏一口氣；已經悶過，隔著牆聽的",
+   "loop": true
+  },
+  "iron_whistle": {
+   "files": [
+    "res://audio/sfx/iron_whistle_01.ogg"
+   ],
+   "pack": [
+    "oga_steam-release-sounds",
+    "oga_steam-whistle"
+   ],
+   "volume_db": -4.5,
+   "note": "NE-627：鐵哨子吹一長一短，叫狗用的：真的汽笛錄音，調高到手上那種鐵管哨的高度"
+  },
+  "chain_wrap": {
+   "files": [
+    "res://audio/sfx/chain_wrap_01.ogg",
+    "res://audio/sfx/chain_wrap_02.ogg",
+    "res://audio/sfx/chain_wrap_03.ogg"
+   ],
+   "pack": [
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_68-workshop-sounds",
+    "oga_chain-winch-sounds",
+    "oga_creaky-door-hinge-spooky"
+   ],
+   "volume_db": -3.3,
+   "note": "NE-627：鐵鍊甩過橫梁纏住：一節一節繞上去，最後整條繃緊"
+  },
+  "chain_unwrap": {
+   "files": [
+    "res://audio/sfx/chain_unwrap_01.ogg",
+    "res://audio/sfx/chain_unwrap_02.ogg",
+    "res://audio/sfx/chain_unwrap_03.ogg"
+   ],
+   "pack": [
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_68-workshop-sounds",
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "oga_chain-winch-sounds"
+   ],
+   "volume_db": -6.6,
+   "note": "NE-627：鐵鍊從橫梁滑下來，落在地上堆成一團"
+  },
+  "shutter_slip": {
+   "files": [
+    "res://audio/sfx/shutter_slip_01.ogg",
+    "res://audio/sfx/shutter_slip_02.ogg",
+    "res://audio/sfx/shutter_slip_03.ogg"
+   ],
+   "pack": [
+    "ia_red-library-doors",
+    "ia_red-library-impacts",
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_chain-winch-sounds"
+   ],
+   "volume_db": -0.4,
+   "note": "NE-627：鐵捲門鉤子鬆一格：整片往下頓一下"
+  },
+  "shutter_fall": {
+   "files": [
+    "res://audio/sfx/shutter_fall_01.ogg",
+    "res://audio/sfx/shutter_fall_02.ogg",
+    "res://audio/sfx/shutter_fall_03.ogg"
+   ],
+   "pack": [
+    "ia_red-library-doors",
+    "ia_red-library-fights",
+    "ia_red-library-impacts",
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_100-cc0-sfx-2",
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "oga_chain-winch-sounds",
+    "oga_old-elevator-door"
+   ],
+   "volume_db": -0.5,
+   "note": "NE-627：整片鐵捲門掉下來：嘩啦一路下來，重重砸在地上"
+  },
+  "radio_on": {
+   "files": [
+    "res://audio/sfx/radio_on_01.ogg",
+    "res://audio/sfx/radio_on_02.ogg"
+   ],
+   "pack": [
+    "ia_red-library-communications",
+    "oga_87-clickety-clips"
+   ],
+   "volume_db": -13.9,
+   "note": "NE-627：打開收音機：旋鈕喀一下，轉過幾個台"
+  },
+  "radio_playing": {
+   "files": [
+    "res://audio/sfx/radio_playing_01.ogg",
+    "res://audio/sfx/radio_playing_02.ogg",
+    "res://audio/sfx/radio_playing_03.ogg",
+    "res://audio/sfx/radio_playing_04.ogg"
+   ],
+   "pack": "ia_red-library-communications",
+   "volume_db": -12.8,
+   "note": "NE-627：收音機沒調準的電台：滋滋聲裡有訊號飄過去"
+  },
+  "cable_cut": {
+   "files": [
+    "res://audio/sfx/cable_cut_01.ogg",
+    "res://audio/sfx/cable_cut_02.ogg",
+    "res://audio/sfx/cable_cut_03.ogg"
+   ],
+   "pack": [
+    "fs_cc0-emp",
+    "ia_red-library-weapons-misc",
+    "oga_electricity-sound-effects-0"
+   ],
+   "volume_db": -2.6,
+   "note": "NE-627：通電的纜線被打斷：線抽一下，斷口噴一串火花"
+  },
+  "walkway_creak": {
+   "files": [
+    "res://audio/sfx/walkway_creak_01.ogg",
+    "res://audio/sfx/walkway_creak_02.ogg",
+    "res://audio/sfx/walkway_creak_03.ogg"
+   ],
+   "pack": [
+    "oga_27-metal-audio-samples-sfx",
+    "oga_68-workshop-sounds",
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "oga_creaky-door-hinge-spooky"
+   ],
+   "volume_db": -5.3,
+   "note": "NE-627：走道的鐵架撐不住：嘎吱往下沉一點"
+  },
+  "walkway_fall": {
+   "files": [
+    "res://audio/sfx/walkway_fall_01.ogg",
+    "res://audio/sfx/walkway_fall_02.ogg",
+    "res://audio/sfx/walkway_fall_03.ogg"
+   ],
+   "pack": [
+    "ia_red-library-doors",
+    "ia_red-library-impacts",
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_68-workshop-sounds",
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "oga_chain-winch-sounds"
+   ],
+   "volume_db": -2.4,
+   "note": "NE-627：整片走道斷掉往下掉：螺絲崩開，鐵板互撞著下去"
   }
  }
 }

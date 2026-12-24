@@ -41,10 +41,10 @@ func _test_data() -> void:
 	check(weapons.has("handset") and FileAccess.file_exists("res://art/weapons/%s" % HANDSET_FILE), "the handset exists as a hand-held visual")
 	var actions: Dictionary = RigLibrary.load_json(HumanoidAnimator.ACTIONS_PATH).get("actions", {})
 	check(actions.has("rin.phone_call") and absf(float(actions["rin.phone_call"]["duration"]) - Player.PHONE_DURATION) < 0.01, "the phone call action matches the call duration")
-	for id in [&"phone_pickup", &"phone_dial", &"phone_dial2", &"phone_dial3", &"phone_voice", &"phone_hangup", &"phone_ring"]:
+	for id in [&"phone_pickup", &"phone_dial", &"phone_voice", &"phone_hangup", &"phone_ring"]:
 		check(Sfx.SOUNDS.has(id), "sound exists: %s" % id)
 	var last := 0.0
-	for t in [Checkpoint.T_PICKUP] + Checkpoint.T_DIAL + [Checkpoint.T_VOICE, Checkpoint.T_HANGUP, Checkpoint.T_DONE]:
+	for t in [Checkpoint.T_PICKUP, Checkpoint.T_DIAL, Checkpoint.T_VOICE, Checkpoint.T_HANGUP, Checkpoint.T_DONE]:
 		check(float(t) > last and float(t) <= 1.0, "call timeline is in order (%.2f)" % float(t))
 		last = float(t)
 	check(Player.PHONE_DURATION <= 1.2, "a call is about a second so it does not slow the pace")

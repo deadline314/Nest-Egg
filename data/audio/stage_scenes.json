@@ -893,7 +893,7 @@
    "params": {
     "mode": "call"
    },
-   "tip": "玩家在電話亭拿起話筒、撥三聲號碼、聽話筒裡的錄音、掛上話筒"
+   "tip": "玩家在電話亭拿起話筒、撥一次轉盤、聽話筒裡的錄音、掛上話筒"
   },
   "env_phone_rebirth": {
    "name": "電話亭來電鈴聲（重生）",
@@ -2164,6 +2164,110 @@
     "gap": 6.0
    },
    "tip": "口琴吹的旋律，從號角喇叭傳出來；遊戲裡會一直循環"
+  },
+  "prop_strike_metal": {
+   "name": "打鐵桶、水管、人孔蓋",
+   "group": "機關",
+   "action": "strike_prop",
+   "params": {
+    "props": [
+     "barrels",
+     "pipe_vertical",
+     "harbor_street__steam_manhole"
+    ]
+   },
+   "tip": "每件擺設挨一下：鐵桶響一聲、水管噴水漏十幾秒、人孔蓋噴蒸氣三秒"
+  },
+  "prop_strike_power": {
+   "name": "打電線、吊鏈、紙箱",
+   "group": "機關",
+   "action": "strike_prop",
+   "params": {
+    "props": [
+     "harbor_street__pole_wire_knot",
+     "dock_warehouse__hoist_chain",
+     "dock_warehouse__wrapped_pallets"
+    ],
+    "hits": 3
+   },
+   "tip": "電線短路、吊鏈斷掉落地、紙箱挨三下爛掉"
+  },
+  "prop_conveyor": {
+   "name": "輸送帶：跑著、打馬達反轉",
+   "group": "機關",
+   "action": "conveyor",
+   "params": {},
+   "tip": "站在輸送帶旁聽它跑，開槍打馬達，帶子煞住再反著跑"
+  },
+  "reclaimer_leg": {
+   "name": "收割者：膝蓋鬆脫到爬行",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "leg_worn",
+     "leg_break",
+     "crawl_pull",
+     "crawl_pull",
+     "crawl_pull",
+     "crawl_windup",
+     "melee_swing",
+     "crawl_land"
+    ],
+    "gap": 0.75
+   },
+   "tip": "依序：膝蓋被打鬆、腿斷掉、用手拖三下、撐起來、撲出去、摔回地上"
+  },
+  "watchdog_dock": {
+   "name": "看門狗：打呼、哨子、鍊子、鐵捲門",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "watchdog_snore",
+     "iron_whistle",
+     "chain_wrap",
+     "chain_unwrap",
+     "shutter_slip",
+     "shutter_fall"
+    ],
+    "gap": 2.2
+   },
+   "tip": "依序：隔牆的打呼、吹哨子、鍊子纏上橫梁、滑下來、鐵捲門頓一下、整片掉下來"
+  },
+  "fixture_fall": {
+   "name": "吊鏈、纜線、走道、收音機",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "chain_hit",
+     "chain_hit",
+     "chain_snap",
+     "load_land",
+     "cable_cut",
+     "walkway_creak",
+     "walkway_fall",
+     "radio_on",
+     "radio_playing"
+    ],
+    "gap": 1.3
+   },
+   "tip": "依序：鐵鍊中彈兩下、斷掉、貨落地、纜線被打斷、走道嘎吱、塌掉、打開收音機、收音機在響"
+  },
+  "thorn_arc": {
+   "name": "棘：放電",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "arc_discharge",
+     "arc_discharge",
+     "thunder_near"
+    ],
+    "gap": 1.4
+   },
+   "tip": "高壓電放兩次，再打一聲近雷"
   }
  },
  "slots": {
@@ -2412,12 +2516,6 @@
    "env_phone_call"
   ],
   "P-ENV-013": [
-   "env_phone_call"
-  ],
-  "P-ENV-014": [
-   "env_phone_call"
-  ],
-  "P-ENV-015": [
    "env_phone_call"
   ],
   "P-ENV-016": [
@@ -2941,6 +3039,96 @@
   ],
   "P-AMB-019": [
    "env_borrowed_umbrella"
+  ],
+  "P-ENV-049": [
+   "prop_strike_metal"
+  ],
+  "P-ENV-053": [
+   "prop_strike_metal"
+  ],
+  "P-ENV-054": [
+   "prop_strike_metal"
+  ],
+  "P-ENV-055": [
+   "prop_strike_metal"
+  ],
+  "P-ENV-050": [
+   "prop_strike_power"
+  ],
+  "P-ENV-061": [
+   "prop_strike_power"
+  ],
+  "P-ENV-062": [
+   "prop_strike_power"
+  ],
+  "P-ENV-063": [
+   "prop_conveyor"
+  ],
+  "P-ENV-064": [
+   "prop_conveyor"
+  ],
+  "P-ENV-065": [
+   "reclaimer_leg"
+  ],
+  "P-ENV-066": [
+   "reclaimer_leg"
+  ],
+  "P-ENV-067": [
+   "reclaimer_leg"
+  ],
+  "P-ENV-068": [
+   "reclaimer_leg"
+  ],
+  "P-ENV-069": [
+   "reclaimer_leg"
+  ],
+  "P-ENV-070": [
+   "watchdog_dock"
+  ],
+  "P-ENV-071": [
+   "watchdog_dock"
+  ],
+  "P-ENV-058": [
+   "watchdog_dock"
+  ],
+  "P-ENV-072": [
+   "watchdog_dock"
+  ],
+  "P-ENV-073": [
+   "watchdog_dock"
+  ],
+  "P-ENV-059": [
+   "prop_strike_power",
+   "watchdog_dock"
+  ],
+  "P-ENV-056": [
+   "fixture_fall"
+  ],
+  "P-ENV-057": [
+   "prop_strike_power",
+   "fixture_fall"
+  ],
+  "P-ENV-060": [
+   "prop_strike_power",
+   "fixture_fall"
+  ],
+  "P-ENV-052": [
+   "fixture_fall"
+  ],
+  "P-ENV-076": [
+   "fixture_fall"
+  ],
+  "P-ENV-077": [
+   "fixture_fall"
+  ],
+  "P-ENV-074": [
+   "fixture_fall"
+  ],
+  "P-ENV-075": [
+   "fixture_fall"
+  ],
+  "P-ENV-051": [
+   "thorn_arc"
   ]
  }
 }

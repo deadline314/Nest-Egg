@@ -680,6 +680,46 @@ func act_brush(params: Dictionary) -> void:
 	await _wait(TAIL_TIME)
 
 
+## 打得到的擺設（NE-628）：每件擺設放在玩家前方，挨 hits 下（預設 1），聽打中與打破以後的聲音。props 同 act_brush。
+func act_strike_prop(params: Dictionary) -> void:
+	for id: Variant in params.get("props", []):
+		arena.place_player()
+		var data := PropLibrary.find_in(StringName(str(id)), _prop_dirs(str(id)))
+		if data == null:
+			_fail("找不到擺設 %s" % id)
+			return
+		var prop := PropNode.new()
+		# 吊著的擺設掛高一點，掉下來才有落地聲。
+		var lift := 48.0 if data.impacts.has("hang") else 0.0
+		prop.setup(data, Vector2(arena.player.global_position.x + 3.0 * LabArena.TILE, LabArena.FLOOR_Y - data.size.y - lift))
+		arena.level._entities.add_child(arena.adopt(prop))
+		PropImpact.attach(prop)
+		if not await _wait(0.4):
+			return
+		for i in int(params.get("hits", 1)):
+			PropImpact.swept(arena.level.get_world_2d().direct_space_state, prop.to_global(data.size * 0.5), data.size, Vector2.RIGHT)
+			if not await _wait(0.5):
+				return
+		if not await _wait(3.0):
+			return
+		prop.queue_free()
+	await _wait(TAIL_TIME)
+
+
+## 輸送帶（NE-620）：站在旁邊聽它跑，打一下馬達讓它反轉，再聽一段。
+func act_conveyor(_params: Dictionary) -> void:
+	var belt := arena.spawn_prop("res://data/props/conveyor.tres", 2.0) as Conveyor
+	if belt == null:
+		_fail("找不到輸送帶")
+		return
+	for i in 2:
+		if not await _wait(2.5):
+			return
+		belt.reverse()
+	await _wait(2.5)
+	arena.release_all()
+
+
 static func _prop_dirs(id: String) -> PackedStringArray:
 	var pack := id.get_slice("__", 0) if id.contains("__") else ""
 	return PackedStringArray(["res://data/environment/scene_props/" + pack] if not pack.is_empty() else [PropLibrary.DEFAULT_DIR])
