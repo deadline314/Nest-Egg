@@ -153,6 +153,16 @@ class SoftenPeaksTest(unittest.TestCase):
         self.assertFalse(build.soften_peaks(np.zeros(8, dtype=np.float32), 8.0).any())
 
 
+class FlattenTipsTest(unittest.TestCase):
+    def test_only_the_tips_change(self):
+        x = np.array([0.0, 0.3, -0.4, 0.95, -1.0], dtype=np.float32)
+        y = build.flatten_tips(x, -4.5)
+        np.testing.assert_array_equal(y[:3], x[:3])
+        self.assertLessEqual(float(np.abs(y).max()), build.lib.from_db(-4.5) + 1e-6)
+        self.assertLess(y[4], y[2])
+        self.assertIs(build.flatten_tips(x, None), x)
+
+
 class WrapTest(unittest.TestCase):
     def test_a_layered_mix_is_wrapped_into_a_loop_after_mixing(self):
         sr = build.lib.SR

@@ -100,6 +100,24 @@
 - vending machine specific sounds; crowd murmur without speech (only a shouting/speaking crowd and a cyber-city bed)
 - flamethrower: only fire crackle/ignite/gas hiss textures, no real flamethrower loop
 
+### 打中東西的補充素材（2026-12-25，使用者同意下載）
+
+Freesound 的 CC0 錄音，每一頁都重新確認過授權。原始檔要登入才能下載，所以用網頁上的試聽版（約 200 kbps 的 mp3）。登記了 20 個，還沒有用在遊戲裡，也沒有人聽過。
+
+| 素材包 | 內容 | 注意 |
+|---|---|---|
+| fs_cc0-arc | 電焊、高壓電、火花 | 256915 有很重的低頻，要切掉 150 Hz 以下；499690 是持續的電聲，適合當底 |
+| fs_cc0-tile-break | 磁磚碎裂 | 554367 用 0.48、1.96、4.55、6.9 秒那幾下，其他幾下爆掉 |
+| fs_cc0-body-hit | 打在穿衣服的身體上 | 519262 用 0.16、1.42 秒那兩下 |
+| fs_cc0-meat-hit | 捶打生肉與麵團 | 可以切出幾十下乾淨的 |
+| fs_cc0-concrete-hit | 石頭砸石堆、斧頭砍磚 | 567701 可以切出約 50 下 |
+| fs_cc0-dirt-hit | 石頭打土、碎石 | 319229 很小聲，要放大 |
+| fs_cc0-ricochet | 跳彈 | 作者說是自己錄的 |
+| fs_cc0-plate-hit | 薄鐵板互敲、擬音的子彈打金屬 | |
+| fs_cc0-bullet-water | 子彈打水 | |
+
+量過之後放棄四個：磚頭砸地（418861，背景太吵）、敲碎磁磚（383720）和兩個 .22 跳彈（148827、523403），後三個在最響的那一下都爆掉。「bullets hit EDIT」（116645）沒有抓。
+
 缺口的處理：用相近素材加工（降頻、濾波、疊層），或保留原本的合成音；實際處理方式記在換入該類音效的票上。
 
 ## 音樂：各用途的候選曲目數

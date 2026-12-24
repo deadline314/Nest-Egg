@@ -328,6 +328,19 @@ def soften_peaks(x: np.ndarray, drive_db: float) -> np.ndarray:
     return (np.tanh(x / peak * k) / np.tanh(k)).astype(np.float32)
 
 
+TIP_KNEE_DB = 2.0
+
+
+def flatten_tips(x: np.ndarray, peak_db) -> np.ndarray:
+    """只把高過 peak_db 的尖峰壓到 peak_db 以下，低於它 2 dB 的取樣一個都不動，也不調整響度（NE-668）。
+    用在要保留原本聲音、但尖峰會讓主匯流排限幅器一直動作的槍聲。只有寫了 peak_db 的變體走這裡。"""
+    if peak_db is None:
+        return x
+    top, knee = lib.from_db(float(peak_db)), lib.from_db(float(peak_db) - TIP_KNEE_DB)
+    size = np.abs(x)
+    return np.where(size > knee, np.sign(x) * (knee + (top - knee) * np.tanh((size - knee) / (top - knee))), x).astype(np.float32)
+
+
 def render_job(job: dict) -> np.ndarray:
     mix, spec = mix_layers(job), job["spec"]
     if len(job["layers"]) == 1:  # 只有一層時，那一層已經處理過
@@ -453,7 +466,7 @@ def main() -> int:
                 if not stale and not args.report:
                     skipped += 1
                     continue
-                x = render_job(job)
+                x = render_job(job)  # 加速變體從沒壓過尖峰的這份做，寫檔前才壓
                 if len(x) < int(0.02 * lib.SR):
                     raise BuildError("加工後短於 20 ms，請檢查 mode／start／end")
                 if args.report:
@@ -461,13 +474,13 @@ def main() -> int:
                 rebuilt += 1 if stale else 0
                 skipped += 0 if stale else 1
                 if not args.check and stale:
-                    lib.encode_ogg(x, base_path, quality=float(job["spec"]["quality"]))
+                    lib.encode_ogg(flatten_tips(x, job["spec"].get("peak_db")), base_path, quality=float(job["spec"]["quality"]))
                     cache.record(base_path, base_fp)
                 for speed, speed_name in speed_names.items():
                     if speed not in stale_speeds and not args.report:
                         continue
                     # 時間伸縮後響度對回原速的響度，起音保留。
-                    faster = lib.normalize_rms(lib.time_stretch(x, speed), lib.active_rms_db(x))
+                    faster = flatten_tips(lib.normalize_rms(lib.time_stretch(x, speed), lib.active_rms_db(x)), job["spec"].get("peak_db"))
                     if not args.check and speed in stale_speeds:
                         lib.encode_ogg(faster, SFX_DIR / speed_name, quality=float(job["spec"]["quality"]))
                         cache.record(SFX_DIR / speed_name, speed_fps[speed])

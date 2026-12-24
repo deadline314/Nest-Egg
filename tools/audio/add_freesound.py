@@ -5,6 +5,7 @@
 不需要帳號或金鑰：搜尋頁加上授權篩選（Creative Commons 0）、依下載數排序，頁面本身就帶有每個聲音的預聽 mp3（128 kbps）、
 時長、作者與下載數；原檔需登入才能下載，所以素材用預聽 mp3。授權仍是 CC0，只是格式有損，對槍聲這類短音效，加工後的音質足夠。
 配方檔每個素材包有：id、title、queries（搜尋字串）、match／exclude（標題的正規表示式）、min_dur／max_dur（秒）、min_downloads、max（上限）。
+已經挑好是哪幾個聲音時改寫 ids（Freesound 編號），不搜尋；每一個都打開頁面確認仍是 CC0，不是就停下來。
 結果寫進 assets_src/audio/manifest.json（素材包，同 id 重跑會覆寫）與 hints.json 的 notes（逐檔標題與作者，實驗室的素材說明用）。
 之後照 audio-pipeline 的流程：fetch_audio.py 下載、build_catalog.py 編號。
 """
@@ -24,6 +25,7 @@ MANIFEST = AUDIO_SRC / "manifest.json"
 HINTS = AUDIO_SRC / "hints.json"
 UA = {"User-Agent": "Mozilla/5.0 (audio-research)"}
 PAGES_PER_QUERY = 3
+CC0_LINK = "creativecommons.org/publicdomain/zero/1.0"
 
 
 def get(url: str) -> str:
@@ -37,27 +39,45 @@ def get(url: str) -> str:
     raise error
 
 
+def players(page: str) -> list[dict]:
+    """頁面上的每個播放器：編號、作者、標題、時長、下載數與預聽 mp3。"""
+    found = []
+    for block in page.split('class="bw-player"')[1:]:
+        def field(name: str) -> str:
+            match = re.search(name + r'="([^"]*)"', block)
+            return match.group(1) if match else ""
+        if field("data-sound-id") and field("data-mp3"):
+            found.append({"id": field("data-sound-id"), "user": field("data-username"), "title": html.unescape(field("data-title")),
+                          "dur": float(field("data-duration") or 0.0), "downloads": int(field("data-num-downloads") or 0),
+                          "mp3": field("data-mp3").replace("-lq.mp3", "-hq.mp3")})
+    return found
+
+
+def sound_from_page(sound_id: str, page: str) -> dict:
+    """單一聲音的頁面 → 聲音資料；授權不是 CC0 或找不到播放器就報錯。"""
+    if CC0_LINK not in page or "creativecommons.org/licenses/" in page:
+        raise SystemExit(f"Freesound {sound_id}：頁面上的授權不是 CC0，不能收")
+    sound = next((s for s in players(page) if s["id"] == sound_id), None)
+    if sound is None:
+        raise SystemExit(f"Freesound {sound_id}：頁面上找不到這個聲音的預聽檔")
+    author = re.search(rf"/people/([^/\"]+)/sounds/{sound_id}/", page)
+    return {**sound, "user": sound["user"] or (urllib.parse.unquote(author.group(1)) if author else "不明")}
+
+
 def search(query: str) -> list[dict]:
     results = []
     for page in range(1, PAGES_PER_QUERY + 1):
         url = "https://freesound.org/search/?" + urllib.parse.urlencode({"q": query, "f": 'license:"Creative Commons 0"', "s": "downloads desc", "page": page})
-        found = 0
-        for block in get(url).split('class="bw-player"')[1:]:
-            def field(name: str) -> str:
-                match = re.search(name + r'="([^"]*)"', block)
-                return match.group(1) if match else ""
-            if not field("data-sound-id") or not field("data-mp3"):
-                continue
-            found += 1
-            results.append({"id": field("data-sound-id"), "user": field("data-username"), "title": html.unescape(field("data-title")),
-                            "dur": float(field("data-duration") or 0.0), "downloads": int(field("data-num-downloads") or 0),
-                            "mp3": field("data-mp3").replace("-lq.mp3", "-hq.mp3")})
-        if found == 0:
+        found = players(get(url))
+        results += found
+        if not found:
             break
     return results
 
 
 def select(recipe: dict) -> list[dict]:
+    if recipe.get("ids"):
+        return [sound_from_page(str(i), get(f"https://freesound.org/s/{i}/")) for i in recipe["ids"]]
     chosen: dict = {}
     match = re.compile(recipe.get("match", "."), re.I)
     exclude = re.compile(recipe["exclude"], re.I) if recipe.get("exclude") else None
@@ -91,7 +111,8 @@ def main() -> int:
             continue
         by_id[recipe["id"]] = {
             "id": recipe["id"], "kind": "sfx", "title": recipe["title"], "author": "Freesound 使用者（逐檔作者見 hints.json）", "license": "CC0-1.0",
-            "page": "https://freesound.org/search/?" + urllib.parse.urlencode({"q": recipe["queries"][0], "f": 'license:"Creative Commons 0"'}),
+            "page": f'https://freesound.org/s/{sounds[0]["id"]}/' if recipe.get("ids") else
+                    "https://freesound.org/search/?" + urllib.parse.urlencode({"q": recipe["queries"][0], "f": 'license:"Creative Commons 0"'}),
             "download": [s["mp3"] for s in sounds], "dir": recipe["id"],
             "notes": f'Freesound CC0 預聽 mp3（128 kbps）；{recipe.get("notes", "")}',
         }

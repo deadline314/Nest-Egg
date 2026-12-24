@@ -34,11 +34,11 @@ EXCLUDE = r"announcer|arenacombat"
 
 RULES: list[tuple[str, str]] = [
     # Freesound 專題素材包（add_freesound.py）：檔名只有編號，靠素材包名稱歸類
-    ("ELC", r"^fs_cc0-(emp|overload|ability-ready)/"),
+    ("ELC", r"^fs_cc0-(emp|arc|overload|ability-ready)/"),
     ("ITM", r"^fs_cc0-pickup/"),
     ("MEC", r"^fs_cc0-phone-(ring|handset)/"),
     ("ELC", r"^fs_cc0-phone-dial/"),
-    ("IMP", r"^fs_cc0-(headshot|shield-break|kill-burst)/"),
+    ("IMP", r"^fs_cc0-(headshot|shield-break|kill-burst|tile-break|body-hit|meat-hit|concrete-hit|dirt-hit|ricochet|plate-hit|bullet-water)/"),
     ("MLE", r"^fs_cc0-sword-(ring|cut)/"),
     ("UIS", r"interface-sounds|ui-audio|ui-sound|/ui_|menu_|rollover|confirmation_|_ui\b|buttons-switches|button-sfx"),
     ("RLD", r"reload|clipload|singlebullet|shotguncock|shotgun-reload|magazine|dryfire|equipment-click|lock-or-click|\brack\b|shell in chamber|gunreload|cocking|\bcock\b|loading|\bclip\b|eject|breech|pulling back hammer|cylinder|gun movement|handling"),

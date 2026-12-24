@@ -50,8 +50,7 @@
      "res://audio/sfx/shot_pistol_01_x200.ogg",
      "res://audio/sfx/shot_pistol_02_x200.ogg"
     ]
-   },
-   "note": "NE-576：真的 9 毫米近錄，三發各自不同；加街道尾音和一點胸口的低頻"
+   }
   },
   "shot_rifle": {
    "files": [
@@ -74,8 +73,7 @@
      "res://audio/sfx/shot_rifle_02_x200.ogg"
     ]
    },
-   "volume_db": 6.0,
-   "note": "NE-576：真的 5.56 毫米單發，爆音加低頻推力與短尾；一扣就響，原本晚 36 毫秒"
+   "volume_db": 6.0
   },
   "shot_smg": {
    "files": [
@@ -102,8 +100,7 @@
      "res://audio/sfx/shot_smg_02_x200.ogg",
      "res://audio/sfx/shot_smg_03_x200.ogg"
     ]
-   },
-   "note": "NE-576：真的 9 毫米衝鋒槍單發，四個變體；尾音短，連射時一發一發分得開"
+   }
   },
   "shot_spread": {
    "files": [
@@ -126,8 +123,7 @@
      "res://audio/sfx/shot_spread_01_x200.ogg",
      "res://audio/sfx/shot_spread_02_x200.ogg"
     ]
-   },
-   "note": "NE-576：真的 12 號霰彈，寬的爆音加低頻，0.7 秒內收完，不蓋住下一發"
+   }
   },
   "shot_launcher": {
    "files": [
@@ -150,8 +146,7 @@
      "res://audio/sfx/shot_launcher_01_x200.ogg",
      "res://audio/sfx/shot_launcher_02_x200.ogg"
     ]
-   },
-   "note": "NE-576：空管的「咚」，後面推出去的低頻和氣體；三個變體"
+   }
   },
   "shot_railgun": {
    "files": [
@@ -174,8 +169,7 @@
      "res://audio/sfx/shot_railgun_01_x200.ogg",
      "res://audio/sfx/shot_railgun_02_x200.ogg"
     ]
-   },
-   "note": "NE-576：程式合成；見 tools/audio/synth_devices.py"
+   }
   },
   "shot_laser": {
    "files": [
@@ -198,8 +192,7 @@
      "res://audio/sfx/shot_laser_01_x200.ogg",
      "res://audio/sfx/shot_laser_02_x200.ogg"
     ]
-   },
-   "note": "NE-576：程式合成；見 tools/audio/synth_devices.py"
+   }
   },
   "shot_cannon": {
    "files": [
@@ -222,8 +215,7 @@
      "res://audio/sfx/shot_cannon_01_x200.ogg",
      "res://audio/sfx/shot_cannon_02_x200.ogg"
     ]
-   },
-   "note": "NE-576：大口徑砲聲，低頻最重，後面機構退殼一下；0.24 秒一發也分得開"
+   }
   },
   "shot_enemy": {
    "files": [
@@ -231,8 +223,7 @@
    ],
    "pack": "clips_sfx",
    "volume_db": 1.5,
-   "bus": "SFXEnemy",
-   "note": "NE-576：真的 7.62 步槍，三發各自不同；和玩家的步槍不同槍，聽得出是對面開的"
+   "bus": "SFXEnemy"
   },
   "shot_enemy_sniper": {
    "files": [
@@ -240,8 +231,7 @@
    ],
    "pack": "clips_sfx",
    "volume_db": 2.0,
-   "bus": "SFXEnemy",
-   "note": "NE-576：栓動步槍的尖爆裂，加一秒的長尾；兩個變體"
+   "bus": "SFXEnemy"
   },
   "shot_enemy_heavy": {
    "files": [
@@ -250,8 +240,7 @@
    ],
    "pack": "clips_sfx",
    "volume_db": 0.0,
-   "bus": "SFXEnemy",
-   "note": "NE-576：7.62 口徑長彈，四發各自不同，短尾，連射不會糊在一起"
+   "bus": "SFXEnemy"
   },
   "shot_enemy_turret": {
    "files": [
@@ -259,32 +248,28 @@
    ],
    "pack": "oga_gunshot-sound-effect",
    "volume_db": -3.0,
-   "bus": "SFXEnemy",
-   "note": "NE-576：固定砲台：槍聲、鐵架震動、馬達轉一格；三個變體"
+   "bus": "SFXEnemy"
   },
   "reload_start_pistol": {
    "files": [
     "res://audio/sfx/reload_start_pistol_01.ogg"
    ],
    "pack": "clips_sfx",
-   "volume_db": 0.0,
-   "note": "NE-576：按下退匣鈕、彈匣滑出，0.15 秒內；加一點握把的低音，不再只有高頻"
+   "volume_db": 0.0
   },
   "reload_mid_pistol": {
    "files": [
     "res://audio/sfx/reload_mid_pistol_01.ogg"
    ],
    "pack": "clips_sfx",
-   "volume_db": 0.0,
-   "note": "NE-576：彈匣推進去再拍到底，和退匣同一把槍；起音對上動作"
+   "volume_db": 0.0
   },
   "reload_done_pistol": {
    "files": [
     "res://audio/sfx/reload_done_pistol_01.ogg"
    ],
    "pack": "clips_sfx",
-   "volume_db": 0.0,
-   "note": "NE-576：滑套往前回位，短而實；切掉 7.5 kHz 以上，加本體"
+   "volume_db": 0.0
   },
   "reload_start_rifle": {
    "files": [

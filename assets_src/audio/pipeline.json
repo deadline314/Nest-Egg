@@ -65,7 +65,8 @@
      "pack": "clips_sfx",
      "file": "GUN-0383.wav",
      "split": 2,
-     "max_len": 0.7
+     "max_len": 0.7,
+     "peak_db": -4.5
     }
    ],
    "min_variants": 2

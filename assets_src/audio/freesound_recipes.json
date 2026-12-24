@@ -939,6 +939,89 @@
    "max_dur": 240.0,
    "min_downloads": 20,
    "max": 6
+  },
+  {
+   "id": "fs_cc0-arc",
+   "title": "Freesound CC0：電弧、電焊與火花",
+   "notes": "電焊與高壓電的真實火花；256915 有很重的低頻，要切掉 150 Hz 以下",
+   "ids": [
+    396240,
+    256915,
+    499690,
+    675752
+   ]
+  },
+  {
+   "id": "fs_cc0-tile-break",
+   "title": "Freesound CC0：磁磚碎裂",
+   "notes": "陶瓷板碎掉；554367 用 0.48、1.96、4.55、6.9 秒那幾下，其他幾下爆掉",
+   "ids": [
+    554367,
+    711734
+   ]
+  },
+  {
+   "id": "fs_cc0-body-hit",
+   "title": "Freesound CC0：打在穿衣服的身體上",
+   "notes": "衣服與身體的悶擊；519262 用 0.16、1.42 秒那兩下",
+   "ids": [
+    629977,
+    235451,
+    519262
+   ]
+  },
+  {
+   "id": "fs_cc0-meat-hit",
+   "title": "Freesound CC0：捶打生肉與麵團",
+   "notes": "打在肉上",
+   "ids": [
+    871872,
+    223965,
+    172489
+   ]
+  },
+  {
+   "id": "fs_cc0-concrete-hit",
+   "title": "Freesound CC0：石頭與磚的撞擊",
+   "notes": "混凝土、磚、石頭",
+   "ids": [
+    567701,
+    321478
+   ]
+  },
+  {
+   "id": "fs_cc0-dirt-hit",
+   "title": "Freesound CC0：石頭打土與碎石",
+   "notes": "泥土與碎石",
+   "ids": [
+    319229,
+    179341
+   ]
+  },
+  {
+   "id": "fs_cc0-ricochet",
+   "title": "Freesound CC0：跳彈",
+   "notes": "真的跳彈",
+   "ids": [
+    187533
+   ]
+  },
+  {
+   "id": "fs_cc0-plate-hit",
+   "title": "Freesound CC0：薄鐵板撞擊",
+   "notes": "鋼板與鐵板",
+   "ids": [
+    145122,
+    182263
+   ]
+  },
+  {
+   "id": "fs_cc0-bullet-water",
+   "title": "Freesound CC0：子彈打水",
+   "notes": "子彈打進水裡",
+   "ids": [
+    675947
+   ]
   }
  ]
 }

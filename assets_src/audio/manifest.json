@@ -6551,6 +6551,64 @@
    "notes": "Freesound CC0 預聽 mp3（128 kbps）；能力就緒、充滿、冷卻完成的短提示音"
   },
   {
+   "id": "fs_cc0-arc",
+   "kind": "sfx",
+   "title": "Freesound CC0：電弧、電焊與火花",
+   "author": "Freesound 使用者（逐檔作者見 hints.json）",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/396240/",
+   "download": [
+    "https://cdn.freesound.org/previews/396/396240_453602-hq.mp3",
+    "https://cdn.freesound.org/previews/256/256915_1149179-hq.mp3",
+    "https://cdn.freesound.org/previews/499/499690_2247456-hq.mp3",
+    "https://cdn.freesound.org/previews/675/675752_2524442-hq.mp3"
+   ],
+   "dir": "fs_cc0-arc",
+   "notes": "Freesound CC0 預聽 mp3（128 kbps）；電焊與高壓電的真實火花；256915 有很重的低頻，要切掉 150 Hz 以下"
+  },
+  {
+   "id": "fs_cc0-body-hit",
+   "kind": "sfx",
+   "title": "Freesound CC0：打在穿衣服的身體上",
+   "author": "Freesound 使用者（逐檔作者見 hints.json）",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/629977/",
+   "download": [
+    "https://cdn.freesound.org/previews/629/629977_12715066-hq.mp3",
+    "https://cdn.freesound.org/previews/235/235451_3843719-hq.mp3",
+    "https://cdn.freesound.org/previews/519/519262_3834156-hq.mp3"
+   ],
+   "dir": "fs_cc0-body-hit",
+   "notes": "Freesound CC0 預聽 mp3（128 kbps）；衣服與身體的悶擊；519262 用 0.16、1.42 秒那兩下"
+  },
+  {
+   "id": "fs_cc0-bullet-water",
+   "kind": "sfx",
+   "title": "Freesound CC0：子彈打水",
+   "author": "Freesound 使用者（逐檔作者見 hints.json）",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/675947/",
+   "download": [
+    "https://cdn.freesound.org/previews/675/675947_2524442-hq.mp3"
+   ],
+   "dir": "fs_cc0-bullet-water",
+   "notes": "Freesound CC0 預聽 mp3（128 kbps）；子彈打進水裡"
+  },
+  {
+   "id": "fs_cc0-concrete-hit",
+   "kind": "sfx",
+   "title": "Freesound CC0：石頭與磚的撞擊",
+   "author": "Freesound 使用者（逐檔作者見 hints.json）",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/567701/",
+   "download": [
+    "https://cdn.freesound.org/previews/567/567701_9250976-hq.mp3",
+    "https://cdn.freesound.org/previews/321/321478_5485024-hq.mp3"
+   ],
+   "dir": "fs_cc0-concrete-hit",
+   "notes": "Freesound CC0 預聽 mp3（128 kbps）；混凝土、磚、石頭"
+  },
+  {
    "id": "fs_cc0-crate-break",
    "kind": "sfx",
    "title": "Freesound CC0：木箱破壞",
@@ -6591,6 +6649,20 @@
    ],
    "dir": "fs_cc0-crate-break",
    "notes": "Freesound CC0 預聽 mp3（128 kbps）；打破木箱、木桶、木板"
+  },
+  {
+   "id": "fs_cc0-dirt-hit",
+   "kind": "sfx",
+   "title": "Freesound CC0：石頭打土與碎石",
+   "author": "Freesound 使用者（逐檔作者見 hints.json）",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/319229/",
+   "download": [
+    "https://cdn.freesound.org/previews/319/319229_3443504-hq.mp3",
+    "https://cdn.freesound.org/previews/179/179341_544580-hq.mp3"
+   ],
+   "dir": "fs_cc0-dirt-hit",
+   "notes": "Freesound CC0 預聽 mp3（128 kbps）；泥土與碎石"
   },
   {
    "id": "fs_cc0-emp",
@@ -7095,6 +7167,21 @@
    "notes": "Freesound 公開預聽。取流水穩定且沒有開關碰撞的短片段。"
   },
   {
+   "id": "fs_cc0-meat-hit",
+   "kind": "sfx",
+   "title": "Freesound CC0：捶打生肉與麵團",
+   "author": "Freesound 使用者（逐檔作者見 hints.json）",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/871872/",
+   "download": [
+    "https://cdn.freesound.org/previews/871/871872_19229683-hq.mp3",
+    "https://cdn.freesound.org/previews/223/223965_1303681-hq.mp3",
+    "https://cdn.freesound.org/previews/172/172489_71257-hq.mp3"
+   ],
+   "dir": "fs_cc0-meat-hit",
+   "notes": "Freesound CC0 預聽 mp3（128 kbps）；打在肉上"
+  },
+  {
    "id": "fs_cc0-overload",
    "kind": "sfx",
    "title": "Freesound CC0：過載與能量爆發",
@@ -7309,6 +7396,20 @@
    "notes": "Freesound CC0 預聽 mp3（128 kbps）；撿到物品、補給、彈藥、信用點"
   },
   {
+   "id": "fs_cc0-plate-hit",
+   "kind": "sfx",
+   "title": "Freesound CC0：薄鐵板撞擊",
+   "author": "Freesound 使用者（逐檔作者見 hints.json）",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/145122/",
+   "download": [
+    "https://cdn.freesound.org/previews/145/145122_71257-hq.mp3",
+    "https://cdn.freesound.org/previews/182/182263_84709-hq.mp3"
+   ],
+   "dir": "fs_cc0-plate-hit",
+   "notes": "Freesound CC0 預聽 mp3（128 kbps）；鋼板與鐵板"
+  },
+  {
    "id": "fs_cc0-rain-canopy",
    "kind": "sfx",
    "title": "Freesound CC0：雨打在雨棚與傘上",
@@ -7379,6 +7480,19 @@
    ],
    "dir": "fs_cc0-rain-window",
    "notes": "Freesound CC0 預聽 mp3（128 kbps）；室內聽到的雨打在玻璃窗上的聲音（天氣線 BG-108 的窗上雨聲）"
+  },
+  {
+   "id": "fs_cc0-ricochet",
+   "kind": "sfx",
+   "title": "Freesound CC0：跳彈",
+   "author": "Freesound 使用者（逐檔作者見 hints.json）",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/187533/",
+   "download": [
+    "https://cdn.freesound.org/previews/187/187533_1911810-hq.mp3"
+   ],
+   "dir": "fs_cc0-ricochet",
+   "notes": "Freesound CC0 預聽 mp3（128 kbps）；真的跳彈"
   },
   {
    "id": "fs_cc0-shield-break",
@@ -7805,6 +7919,20 @@
    ],
    "dir": "fs_cc0-thunder",
    "notes": "Freesound CC0 預聽 mp3（128 kbps）；雷聲、遠雷、閃電後的雷鳴"
+  },
+  {
+   "id": "fs_cc0-tile-break",
+   "kind": "sfx",
+   "title": "Freesound CC0：磁磚碎裂",
+   "author": "Freesound 使用者（逐檔作者見 hints.json）",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/s/554367/",
+   "download": [
+    "https://cdn.freesound.org/previews/554/554367_9250976-hq.mp3",
+    "https://cdn.freesound.org/previews/711/711734_14820833-hq.mp3"
+   ],
+   "dir": "fs_cc0-tile-break",
+   "notes": "Freesound CC0 預聽 mp3（128 kbps）；陶瓷板碎掉；554367 用 0.48、1.96、4.55、6.9 秒那幾下，其他幾下爆掉"
   },
   {
    "id": "fs_cc0-voice-female-death",
@@ -12801,6 +12929,42 @@
    "notes": "CC0 confirmed on OGA page (License(s): CC0). 6 audio files, 0.1 min, formats {'mp3': 6}, sample rates ['44100']; all decode OK."
   },
   {
+   "id": "synth_contacts",
+   "kind": "sfx",
+   "title": "程式合成的實體觸點介面音效（終端機鍵帽、撥桿、紙帶）",
+   "author": "Nest Egg（tools/audio/synth_contacts.py 產生）",
+   "license": "CC0-1.0",
+   "page": "tools/audio/synth_contacts.py",
+   "download": [],
+   "dir": "synth_contacts",
+   "local": true,
+   "notes": "本專案用程式合成，無第三方素材；執行 python tools/audio/synth_contacts.py --register 重新產生（位元組相同），不下載。"
+  },
+  {
+   "id": "synth_devices",
+   "kind": "sfx",
+   "title": "程式合成的電子與機械聲（燈管、能量武器、伺服、電話、警報）",
+   "author": "Nest Egg（tools/audio/synth_devices.py 產生）",
+   "license": "CC0-1.0",
+   "page": "tools/audio/synth_devices.py",
+   "download": [],
+   "dir": "synth_devices",
+   "local": true,
+   "notes": "本專案用程式合成，無第三方素材；執行 python tools/audio/synth_devices.py --register 重新產生（位元組相同），不下載。"
+  },
+  {
+   "id": "synth_foley",
+   "kind": "sfx",
+   "title": "程式合成的櫃台小聲音（銅鈴、蓋章、絨布上滑、拉抽屜）",
+   "author": "Nest Egg（tools/audio/synth_foley.py 產生）",
+   "license": "CC0-1.0",
+   "page": "tools/audio/synth_foley.py",
+   "download": [],
+   "dir": "synth_foley",
+   "local": true,
+   "notes": "本專案用程式合成，無第三方素材；執行 python tools/audio/synth_foley.py --register 重新產生（位元組相同），不下載。"
+  },
+  {
    "id": "synth_hits",
    "kind": "sfx",
    "title": "程式合成的受擊音（命中瞬態、金屬與護甲模態、能量盾、玩家受傷）",
@@ -12823,42 +12987,6 @@
    "dir": "synth_ui",
    "local": true,
    "notes": "本專案用程式合成，無第三方素材；執行 python tools/audio/synth_ui.py --register 重新產生（位元組相同），不下載。"
-  },
-  {
-   "id": "synth_foley",
-   "kind": "sfx",
-   "title": "程式合成的櫃台小聲音（銅鈴、蓋章、絨布上滑、拉抽屜）",
-   "author": "Nest Egg（tools/audio/synth_foley.py 產生）",
-   "license": "CC0-1.0",
-   "page": "tools/audio/synth_foley.py",
-   "download": [],
-   "dir": "synth_foley",
-   "local": true,
-   "notes": "本專案用程式合成，無第三方素材；執行 python tools/audio/synth_foley.py --register 重新產生（位元組相同），不下載。"
-  },
-  {
-   "id": "synth_devices",
-   "kind": "sfx",
-   "title": "程式合成的電子與機械聲（燈管、能量武器、伺服、電話、警報）",
-   "author": "Nest Egg（tools/audio/synth_devices.py 產生）",
-   "license": "CC0-1.0",
-   "page": "tools/audio/synth_devices.py",
-   "download": [],
-   "dir": "synth_devices",
-   "local": true,
-   "notes": "本專案用程式合成，無第三方素材；執行 python tools/audio/synth_devices.py --register 重新產生（位元組相同），不下載。"
-  },
-  {
-   "id": "synth_contacts",
-   "kind": "sfx",
-   "title": "程式合成的實體觸點介面音效（終端機鍵帽、撥桿、紙帶）",
-   "author": "Nest Egg（tools/audio/synth_contacts.py 產生）",
-   "license": "CC0-1.0",
-   "page": "tools/audio/synth_contacts.py",
-   "download": [],
-   "dir": "synth_contacts",
-   "local": true,
-   "notes": "本專案用程式合成，無第三方素材；執行 python tools/audio/synth_contacts.py --register 重新產生（位元組相同），不下載。"
   }
  ]
 }

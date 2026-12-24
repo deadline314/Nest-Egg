@@ -294,7 +294,7 @@
 | AMB-0337 | 173.9 | fs_cc0-rain-window／648529_457982-hq.mp3 | RAIN on glass window.wav（nicoproson，173.9 秒） |  |
 | AMB-0338 | 49.1 | fs_cc0-rain-window／81819_280284-hq.mp3 | Silencyo_CC_Rain on Window_Reverberant room_Medium Perspective .aif（silencyo，49.1 秒） | P-AMB-018 |
 
-## ELC 電子與能量（782）
+## ELC 電子與能量（786）
 
 | 編號 | 時長 | 素材包／檔案 | 說明 | 位置 |
 |---|---|---|---|---|
@@ -1080,6 +1080,10 @@
 | ELC-0814 | 0.4 | synth_devices／cutter_shot_02.wav | 程式合成：雷射：光束點著的一下，燒灼聲跟著電流抖，馬上收掉；沒有往下滑的「啾」。 |  |
 | ELC-0815 | 0.4 | synth_devices／cutter_shot_03.wav | 程式合成：雷射：光束點著的一下，燒灼聲跟著電流抖，馬上收掉；沒有往下滑的「啾」。 |  |
 | ELC-0816 | 0.4 | synth_devices／cutter_shot_04.wav | 程式合成：雷射：光束點著的一下，燒灼聲跟著電流抖，馬上收掉；沒有往下滑的「啾」。 |  |
+| ELC-0817 | 19.6 | fs_cc0-arc／256915_1149179-hq.mp3 | Arc Welding.wav（squashy555，19.7 秒） |  |
+| ELC-0818 | 4.5 | fs_cc0-arc／396240_453602-hq.mp3 | Welding_Electric Sparks.wav（weaveofkev，4.5 秒） |  |
+| ELC-0819 | 56.7 | fs_cc0-arc／499690_2247456-hq.mp3 | High Voltage Sparks 3x（Kinoton，56.7 秒） |  |
+| ELC-0820 | 31.6 | fs_cc0-arc／675752_2524442-hq.mp3 | S23-10 Electrical arcing and sparking.wav（craigsmith，31.6 秒） |  |
 
 ## EXP 爆炸（116）
 
@@ -1525,7 +1529,7 @@
 | GUN-0390 | 1.1 | clips_sfx／GUN-0390.wav | 擷取自 GUN-0046 的 0.58–1.65 秒（Charles Daly, CD, FTAW, shotgun, pump action, 12 gauge, gunshot, mid distance, f） | P-WPN-010 |
 | GUN-0391 | 1.5 | clips_sfx／GUN-0391.wav | 擷取自 GUN-0061 的 1.13–2.67 秒（Mosin Nagant, rifle, bolt action, 7.62x54, gunshot, mid distance, front of shoot） | P-WPN-011 |
 
-## IMP 撞擊與命中（925）
+## IMP 撞擊與命中（941）
 
 | 編號 | 時長 | 素材包／檔案 | 說明 | 位置 |
 |---|---|---|---|---|
@@ -2454,6 +2458,22 @@
 | IMP-0956 | 0.4 | synth_devices／ricochet_02.wav | 程式合成：跳彈：彈頭擦過硬物的一下脆響，變形的彈頭翻滾著飛走，嗡鳴一路往下掉。 |  |
 | IMP-0957 | 0.4 | synth_devices／ricochet_03.wav | 程式合成：跳彈：彈頭擦過硬物的一下脆響，變形的彈頭翻滾著飛走，嗡鳴一路往下掉。 |  |
 | IMP-0958 | 0.4 | synth_devices／ricochet_04.wav | 程式合成：跳彈：彈頭擦過硬物的一下脆響，變形的彈頭翻滾著飛走，嗡鳴一路往下掉。 |  |
+| IMP-0959 | 6.3 | fs_cc0-body-hit／235451_3843719-hq.mp3 | Body_Hit_Coat_Against_Wall.wav（jcdecha，6.3 秒） |  |
+| IMP-0960 | 3.3 | fs_cc0-body-hit／519262_3834156-hq.mp3 | Fall Impacts（SeanPorio，3.3 秒） |  |
+| IMP-0961 | 0.5 | fs_cc0-body-hit／629977_12715066-hq.mp3 | Clothed Body Hit 1 .wav（Flem0527，0.5 秒） |  |
+| IMP-0962 | 18.8 | fs_cc0-bullet-water／675947_2524442-hq.mp3 | S31-17 Bullets hitting water.wav（craigsmith，18.8 秒） |  |
+| IMP-0963 | 0.8 | fs_cc0-concrete-hit／321478_5485024-hq.mp3 | Concrete Hit 2（dslrguide，0.8 秒） |  |
+| IMP-0964 | 34.2 | fs_cc0-concrete-hit／567701_9250976-hq.mp3 | Foley_Rocks_Stones_Impacts_Mono.wav（Nox_Sound，34.2 秒） |  |
+| IMP-0965 | 12.8 | fs_cc0-dirt-hit／179341_544580-hq.mp3 | Gravel Impacts and Falls.wav（lolamadeus，12.8 秒） |  |
+| IMP-0966 | 1.5 | fs_cc0-dirt-hit／319229_3443504-hq.mp3 | Single Rock hit dirt 2.wav（worthahep88，1.5 秒） |  |
+| IMP-0967 | 16.1 | fs_cc0-meat-hit／172489_71257-hq.mp3 | Punching Dough.flac（qubodup，16.1 秒） |  |
+| IMP-0968 | 1.6 | fs_cc0-meat-hit／223965_1303681-hq.mp3 | d0 Meatslap on Glass 3（dav0r，1.6 秒） |  |
+| IMP-0969 | 22.2 | fs_cc0-meat-hit／871872_19229683-hq.mp3 | Someone is pounding a piece of meat（HülyeHangok，22.2 秒） |  |
+| IMP-0970 | 30.1 | fs_cc0-plate-hit／145122_71257-hq.mp3 | thin metal plate against wood, stone and metal.flac（qubodup，30.1 秒） |  |
+| IMP-0971 | 20.0 | fs_cc0-plate-hit／182263_84709-hq.mp3 | Foley bullet hit metal 02.wav（martian，20.0 秒） |  |
+| IMP-0972 | 6.6 | fs_cc0-ricochet／187533_1911810-hq.mp3 | incoming Ricochets .wav（rakurka，6.6 秒） |  |
+| IMP-0973 | 9.7 | fs_cc0-tile-break／554367_9250976-hq.mp3 | Foley_Impact_Smash_Tiles_Stereo.wav（Nox_Sound，9.7 秒） |  |
+| IMP-0974 | 9.1 | fs_cc0-tile-break／711734_14820833-hq.mp3 | SFXTile_EXT_TileBreak_Group15_OWSFX（MulisaNdou，9.1 秒） |  |
 
 ## ITM 物品與拾取（223）
 
