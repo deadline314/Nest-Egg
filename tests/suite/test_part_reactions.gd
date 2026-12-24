@@ -719,10 +719,11 @@ func _test_gecko_falls() -> void:
 	check(await wait_state(gecko, &"flipped", 90) and gecko.global_position.y > FLOOR_Y - 12.0, "it lands on the floor")
 	check(not gecko.contact.active, "lying on its back it hurts nobody")
 	await physics_frames(60)
-	check(absf(wrapf(gecko.creature.extra_rotation, -PI, PI)) > 2.6, "belly up (%.2f)" % gecko.creature.extra_rotation)
+	check(absf(gecko.creature.roll - PI) < 0.4 and absf(wrapf(gecko.creature.extra_rotation, -PI, PI)) < 0.2, "belly up, rolled about its spine and not the picture turned (%.2f, %.2f)" % [gecko.creature.roll, gecko.creature.extra_rotation])
+	check(gecko.creature.joint_of("leg_near_front").scale.y < 0.0, "its legs point up")
 	check(await wait_state(gecko, &"patrol", 120), "it gets back on its feet")
 	await physics_frames(30)
-	check(absf(wrapf(gecko.creature.extra_rotation, -PI, PI)) < 0.2 and gecko.contact.active, "and crawls on as before")
+	check(gecko.creature.roll == 0.0 and gecko.creature.joint_of("leg_near_front").scale.y > 0.0 and gecko.contact.active, "and crawls on as before")
 	var other := spawn("res://data/enemies/wall_gecko.tres", 34.0, FLOOR_Y)  # 關卡把牠放在地板線上
 	other.health.setup(50, 0.0)
 	_hit_part(other, &"body", 2)

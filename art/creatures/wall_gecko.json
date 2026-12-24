@@ -1,298 +1,1063 @@
 {
- "description": "攀牆者（PartCreature）：貼著表面爬行的壁虎。整隻是一張圖，爬行時身體一伸一縮、前後輪流抬起（四肢交替的節奏），倒掛不動時尾巴區域輕輕甩動，撲下前蹲伏蓄力，撲出時身體拉長，落地緩衝壓扁。貼著的表面（地、牆、天花板）由敵人整體旋轉。",
+ "description": "攀牆者（PartCreature）：貼著表面爬行的壁虎。頭、身體、三節尾巴、四條腿各自動；翻身時身體繞長軸滾，看得到肚皮，腿從下面繞到上面（NE-659）。零件與支點由 art_src/creatures/wall_gecko/parts/build_parts.py 產生。貼著的表面（地、牆、天花板）由敵人整體旋轉。",
  "dir": "res://art/creatures/wall_gecko/",
  "texture_scale": 0.25,
  "parts": [
   {
    "name": "body",
-   "file": "body.png", "eye": [91, 5],
+   "file": "body.png",
+   "turn": "body_turn.png",
+   "turn_frames": 16,
+   "z": 0,
    "pivot": [
-    52,
-    30
+    29.14,
+    17.17
    ],
    "pos": [
-    0,
-    0
+    -0.39,
+    -2.17
+   ]
+  },
+  {
+   "name": "tail_1",
+   "file": "tail_1.png",
+   "parent": "body",
+   "z": -1,
+   "lead": -0.7,
+   "pivot": [
+    14.47,
+    7.33
    ],
-   "z": 0
+   "pos": [
+    -6.08,
+    0.94
+   ]
+  },
+  {
+   "name": "tail_2",
+   "file": "tail_2.png",
+   "parent": "tail_1",
+   "z": 0,
+   "pivot": [
+    15.34,
+    18.33
+   ],
+   "pos": [
+    -2.99,
+    0.05
+   ]
+  },
+  {
+   "name": "tail_3",
+   "file": "tail_3.png",
+   "parent": "tail_2",
+   "z": 0,
+   "pivot": [
+    4.15,
+    10.71
+   ],
+   "pos": [
+    -2.6,
+    -3.96
+   ]
+  },
+  {
+   "name": "leg_far_front",
+   "file": "leg_far_front.png",
+   "parent": "body",
+   "z": -1,
+   "side": -1,
+   "reach": 1.6,
+   "lead": 0.7,
+   "tint": 0.8,
+   "pivot": [
+    3.67,
+    2.89
+   ],
+   "pos": [
+    6.17,
+    -0.65
+   ]
+  },
+  {
+   "name": "leg_far_back",
+   "file": "leg_far_back.png",
+   "parent": "body",
+   "z": -1,
+   "side": -1,
+   "reach": 1.6,
+   "lead": -0.5,
+   "tint": 0.8,
+   "pivot": [
+    8.78,
+    0.77
+   ],
+   "pos": [
+    2.41,
+    1.21
+   ]
+  },
+  {
+   "name": "head",
+   "file": "head.png",
+   "turn": "head_turn.png",
+   "turn_frames": 16,
+   "parent": "body",
+   "z": 0,
+   "lead": 1.0,
+   "eye": [
+    24,
+    6
+   ],
+   "pivot": [
+    7.91,
+    11.77
+   ],
+   "pos": [
+    6.27,
+    -2.65
+   ]
+  },
+  {
+   "name": "leg_near_back",
+   "file": "leg_near_back.png",
+   "parent": "body",
+   "z": 1,
+   "side": 1,
+   "reach": 1.6,
+   "lead": -0.5,
+   "pivot": [
+    21.61,
+    9.65
+   ],
+   "pos": [
+    -3.62,
+    0.6
+   ]
+  },
+  {
+   "name": "leg_near_front",
+   "file": "leg_near_front.png",
+   "parent": "body",
+   "z": 1,
+   "side": 1,
+   "reach": 1.6,
+   "lead": 0.7,
+   "pivot": [
+    12.06,
+    6.37
+   ],
+   "pos": [
+    4.05,
+    -1.09
+   ]
   }
  ],
  "gait": {
   "full_speed": 50,
+  "stride": 13,
   "hop": 0,
-  "legs": []
+  "legs": [
+   {
+    "part": "leg_near_front",
+    "phase": 0,
+    "swing": 0.34,
+    "lift": 0.5
+   },
+   {
+    "part": "leg_far_back",
+    "phase": 0.5,
+    "swing": 0.34,
+    "lift": 0.5
+   },
+   {
+    "part": "leg_far_front",
+    "phase": 3.14,
+    "swing": 0.34,
+    "lift": 0.5
+   },
+   {
+    "part": "leg_near_back",
+    "phase": 3.64,
+    "swing": 0.34,
+    "lift": 0.5
+   }
+  ]
  },
  "states": {
   "idle": {
    "root": {
-    "bob_amp": 0.3,
-    "bob_freq": 2.0
+    "bob_amp": 0.15,
+    "bob_freq": 0.5
    },
    "channels": [
     {
-     "part": "body",
-     "prop": "sx",
+     "part": "tail_1",
+     "prop": "rot",
+     "base": 0.03,
+     "amp": 0.05,
+     "freq": 0.45
+    },
+    {
+     "part": "tail_2",
+     "prop": "rot",
+     "base": 0.0,
+     "amp": 0.09,
+     "freq": 0.45,
+     "phase": -0.9
+    },
+    {
+     "part": "tail_3",
+     "prop": "rot",
+     "base": 0.0,
+     "amp": 0.14,
+     "freq": 0.45,
+     "phase": -1.8
+    },
+    {
+     "part": "head",
+     "prop": "rot",
      "base": 0,
-     "amp": 0,
-     "freq": 5
+     "amp": 0.05,
+     "freq": 0.35
     },
     {
      "part": "body",
      "prop": "sy",
      "base": 0,
      "amp": 0.02,
-     "freq": 1.5,
-     "phase": 1.6
-    },
-    {
-     "part": "body",
-     "prop": "rot",
-     "base": 0,
-     "amp": 0.01,
-     "freq": 1.5,
-     "phase": 0.8
-    },
-    {
-     "part": "body",
-     "prop": "y",
-     "base": 0,
-     "amp": 0,
-     "freq": 5,
-     "phase": 0.4
+     "freq": 0.5
     }
    ]
   },
   "crawl": {
    "root": {
-    "bob_amp": 0.3,
-    "bob_freq": 2.0
+    "bob_amp": 0.12,
+    "bob_freq": 3.2
    },
    "channels": [
     {
-     "part": "body",
-     "prop": "sx",
-     "base": 0,
-     "amp": 0.07,
-     "freq": 7.0
-    },
-    {
-     "part": "body",
-     "prop": "sy",
-     "base": 0.0,
-     "amp": 0.06,
-     "freq": 7.0,
-     "phase": 1.6
-    },
-    {
-     "part": "body",
+     "part": "tail_1",
      "prop": "rot",
      "base": 0,
-     "amp": 0.07,
-     "freq": 7.0,
-     "phase": 0.8
+     "amp": 0.09,
+     "freq": 1.6
     },
     {
-     "part": "body",
-     "prop": "y",
-     "base": 0,
-     "amp": 0.5,
-     "freq": 7.0,
-     "phase": 0.4
-    }
-   ]
-  },
-  "hang": {
-   "root": {
-    "bob_amp": 0.0,
-    "bob_freq": 2.0
-   },
-   "channels": [
-    {
-     "part": "body",
-     "prop": "sx",
-     "base": 0,
-     "amp": 0.02,
-     "freq": 2.0
-    },
-    {
-     "part": "body",
-     "prop": "sy",
-     "base": 0.0,
-     "amp": 0.03,
-     "freq": 2.0,
-     "phase": 1.6
-    },
-    {
-     "part": "body",
+     "part": "tail_2",
      "prop": "rot",
      "base": 0,
-     "amp": 0.1,
-     "freq": 9.0,
-     "phase": 0.8
+     "amp": 0.14,
+     "freq": 1.6,
+     "phase": -0.9
     },
     {
-     "part": "body",
-     "prop": "y",
+     "part": "tail_3",
+     "prop": "rot",
      "base": 0,
      "amp": 0.2,
-     "freq": 9.0,
-     "phase": 0.4
+     "freq": 1.6,
+     "phase": -1.8
+    },
+    {
+     "part": "body",
+     "prop": "rot",
+     "base": 0,
+     "amp": 0.035,
+     "freq": 1.6
+    },
+    {
+     "part": "head",
+     "prop": "rot",
+     "base": 0,
+     "amp": 0.05,
+     "freq": 1.6,
+     "phase": 1.6
     }
    ]
   },
   "windup": {
    "root": {
-    "bob_amp": 0.0,
-    "bob_freq": 2.0
+    "bob_amp": 0,
+    "bob_freq": 2
    },
    "channels": [
     {
-     "part": "body",
-     "prop": "sx",
-     "base": 0.14,
-     "amp": 0.03,
-     "freq": 16.0
+     "part": "tail_1",
+     "prop": "rot",
+     "base": 0.18,
+     "amp": 0.04,
+     "freq": 5
     },
     {
-     "part": "body",
-     "prop": "sy",
-     "base": -0.2,
-     "amp": 0.03,
-     "freq": 16.0,
-     "phase": 1.6
+     "part": "tail_2",
+     "prop": "rot",
+     "base": 0.25,
+     "amp": 0.12,
+     "freq": 5,
+     "phase": -0.9
+    },
+    {
+     "part": "tail_3",
+     "prop": "rot",
+     "base": 0.2,
+     "amp": 0.3,
+     "freq": 5,
+     "phase": -1.8
     },
     {
      "part": "body",
      "prop": "rot",
-     "base": 0,
-     "amp": 0.04,
-     "freq": 16.0,
-     "phase": 0.8
+     "base": -0.06,
+     "amp": 0.012,
+     "freq": 9
     },
     {
      "part": "body",
      "prop": "y",
-     "base": 1.6,
-     "amp": 0.2,
-     "freq": 16.0,
-     "phase": 0.4
+     "base": 0.7,
+     "amp": 0.0,
+     "freq": 1.0
+    },
+    {
+     "part": "head",
+     "prop": "rot",
+     "base": 0.12,
+     "amp": 0.02,
+     "freq": 9
+    },
+    {
+     "part": "leg_near_front",
+     "prop": "rot",
+     "base": 0.28,
+     "amp": 0.02,
+     "freq": 9.0
+    },
+    {
+     "part": "leg_near_back",
+     "prop": "rot",
+     "base": -0.3,
+     "amp": 0.02,
+     "freq": 10.169999999999998,
+     "phase": 1.7
+    },
+    {
+     "part": "leg_far_front",
+     "prop": "rot",
+     "base": 0.25,
+     "amp": 0.02,
+     "freq": 11.34,
+     "phase": 3.4
+    },
+    {
+     "part": "leg_far_back",
+     "prop": "rot",
+     "base": -0.2,
+     "amp": 0.02,
+     "freq": 12.510000000000002,
+     "phase": 5.1
     }
    ]
   },
   "leap": {
    "root": {
-    "bob_amp": 0.0,
-    "bob_freq": 2.0
+    "bob_amp": 0,
+    "bob_freq": 2
    },
    "channels": [
     {
-     "part": "body",
-     "prop": "sx",
-     "base": 0.28,
-     "amp": 0.02,
-     "freq": 3.0
+     "part": "tail_1",
+     "prop": "rot",
+     "base": -0.25,
+     "amp": 0.03,
+     "freq": 3
     },
     {
-     "part": "body",
-     "prop": "sy",
-     "base": -0.14,
-     "amp": 0.02,
-     "freq": 3.0,
-     "phase": 1.6
+     "part": "tail_2",
+     "prop": "rot",
+     "base": -0.7,
+     "amp": 0.05,
+     "freq": 3,
+     "phase": -0.9
+    },
+    {
+     "part": "tail_3",
+     "prop": "rot",
+     "base": -0.7,
+     "amp": 0.08,
+     "freq": 3,
+     "phase": -1.8
     },
     {
      "part": "body",
      "prop": "rot",
-     "base": 0,
+     "base": -0.05,
      "amp": 0.0,
-     "freq": 1.0,
-     "phase": 0.8
+     "freq": 1.0
     },
     {
-     "part": "body",
-     "prop": "y",
-     "base": 0,
-     "amp": 0,
-     "freq": 5,
-     "phase": 0.4
+     "part": "head",
+     "prop": "rot",
+     "base": 0.05,
+     "amp": 0.0,
+     "freq": 1.0
+    },
+    {
+     "part": "leg_near_front",
+     "prop": "rot",
+     "base": -0.55,
+     "amp": 0.05,
+     "freq": 4.0
+    },
+    {
+     "part": "leg_near_back",
+     "prop": "rot",
+     "base": 0.75,
+     "amp": 0.05,
+     "freq": 4.52,
+     "phase": 1.7
+    },
+    {
+     "part": "leg_far_front",
+     "prop": "rot",
+     "base": -0.5,
+     "amp": 0.05,
+     "freq": 5.04,
+     "phase": 3.4
+    },
+    {
+     "part": "leg_far_back",
+     "prop": "rot",
+     "base": 0.6,
+     "amp": 0.05,
+     "freq": 5.5600000000000005,
+     "phase": 5.1
     }
    ]
   },
   "land": {
    "root": {
-    "bob_amp": 0.0,
-    "bob_freq": 2.0
+    "bob_amp": 0,
+    "bob_freq": 2
    },
    "channels": [
     {
-     "part": "body",
-     "prop": "sx",
-     "base": 0.22,
-     "amp": 0.0,
-     "freq": 1.0
+     "part": "tail_1",
+     "prop": "rot",
+     "base": 0.15,
+     "amp": 0,
+     "freq": 1
+    },
+    {
+     "part": "tail_2",
+     "prop": "rot",
+     "base": 0.2,
+     "amp": 0,
+     "freq": 1,
+     "phase": -0.9
+    },
+    {
+     "part": "tail_3",
+     "prop": "rot",
+     "base": 0.15,
+     "amp": 0,
+     "freq": 1,
+     "phase": -1.8
     },
     {
      "part": "body",
-     "prop": "sy",
-     "base": -0.3,
+     "prop": "y",
+     "base": 0,
      "amp": 0.0,
      "freq": 1.0,
-     "phase": 1.6
+     "keys": [
+      [
+       0,
+       1.1
+      ],
+      [
+       0.12,
+       0.9
+      ],
+      [
+       0.45,
+       0
+      ]
+     ]
+    },
+    {
+     "part": "head",
+     "prop": "rot",
+     "base": 0,
+     "amp": 0.0,
+     "freq": 1.0,
+     "keys": [
+      [
+       0,
+       0.25
+      ],
+      [
+       0.2,
+       0.12
+      ],
+      [
+       0.45,
+       0
+      ]
+     ]
+    },
+    {
+     "part": "leg_near_front",
+     "prop": "rot",
+     "base": 0,
+     "amp": 0.0,
+     "freq": 1.0,
+     "keys": [
+      [
+       0,
+       -0.35
+      ],
+      [
+       0.15,
+       -0.24499999999999997
+      ],
+      [
+       0.45,
+       0
+      ]
+     ]
+    },
+    {
+     "part": "leg_near_back",
+     "prop": "rot",
+     "base": 0,
+     "amp": 0.0,
+     "freq": 1.0,
+     "keys": [
+      [
+       0,
+       0.4
+      ],
+      [
+       0.15,
+       0.27999999999999997
+      ],
+      [
+       0.45,
+       0
+      ]
+     ]
+    },
+    {
+     "part": "leg_far_front",
+     "prop": "rot",
+     "base": 0,
+     "amp": 0.0,
+     "freq": 1.0,
+     "keys": [
+      [
+       0,
+       -0.3
+      ],
+      [
+       0.15,
+       -0.21
+      ],
+      [
+       0.45,
+       0
+      ]
+     ]
+    },
+    {
+     "part": "leg_far_back",
+     "prop": "rot",
+     "base": 0,
+     "amp": 0.0,
+     "freq": 1.0,
+     "keys": [
+      [
+       0,
+       0.3
+      ],
+      [
+       0.15,
+       0.21
+      ],
+      [
+       0.45,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  "fall": {
+   "root": {
+    "bob_amp": 0,
+    "bob_freq": 2
+   },
+   "channels": [
+    {
+     "part": "tail_1",
+     "prop": "rot",
+     "base": -0.2,
+     "amp": 0.45,
+     "freq": 2.6
+    },
+    {
+     "part": "tail_2",
+     "prop": "rot",
+     "base": -0.55,
+     "amp": 0.5,
+     "freq": 2.6,
+     "phase": -0.9
+    },
+    {
+     "part": "tail_3",
+     "prop": "rot",
+     "base": -0.5,
+     "amp": 0.55,
+     "freq": 2.6,
+     "phase": -1.8
     },
     {
      "part": "body",
      "prop": "rot",
      "base": 0,
-     "amp": 0.0,
-     "freq": 1.0,
-     "phase": 0.8
+     "amp": 0.09,
+     "freq": 2.6,
+     "phase": 1.2
+    },
+    {
+     "part": "head",
+     "prop": "rot",
+     "base": -0.12,
+     "amp": 0.16,
+     "freq": 3.1
+    },
+    {
+     "part": "leg_near_front",
+     "prop": "rot",
+     "base": 0,
+     "amp": 0.6,
+     "freq": 4.4
+    },
+    {
+     "part": "leg_near_back",
+     "prop": "rot",
+     "base": 0,
+     "amp": 0.6,
+     "freq": 4.9719999999999995,
+     "phase": 1.7
+    },
+    {
+     "part": "leg_far_front",
+     "prop": "rot",
+     "base": 0,
+     "amp": 0.6,
+     "freq": 5.5440000000000005,
+     "phase": 3.4
+    },
+    {
+     "part": "leg_far_back",
+     "prop": "rot",
+     "base": 0,
+     "amp": 0.6,
+     "freq": 6.116000000000001,
+     "phase": 5.1
+    }
+   ]
+  },
+  "flipped": {
+   "root": {
+    "bob_amp": 0,
+    "bob_freq": 2
+   },
+   "channels": [
+    {
+     "part": "tail_1",
+     "prop": "rot",
+     "base": -0.1,
+     "amp": 0.12,
+     "freq": 1.3
+    },
+    {
+     "part": "tail_2",
+     "prop": "rot",
+     "base": -1.15,
+     "amp": 0.2,
+     "freq": 1.3,
+     "phase": -0.9
+    },
+    {
+     "part": "tail_3",
+     "prop": "rot",
+     "base": -1.0,
+     "amp": 0.32,
+     "freq": 1.3,
+     "phase": -1.8
     },
     {
      "part": "body",
-     "prop": "y",
-     "base": 1.2,
+     "prop": "rot",
+     "base": 0.02,
+     "amp": 0.03,
+     "freq": 1.3
+    },
+    {
+     "part": "head",
+     "prop": "rot",
+     "base": 0.1,
+     "amp": 0.14,
+     "freq": 1.7
+    },
+    {
+     "part": "leg_near_front",
+     "prop": "rot",
+     "base": 0.1,
+     "amp": 0.42,
+     "freq": 2.7
+    },
+    {
+     "part": "leg_near_back",
+     "prop": "rot",
+     "base": -0.1,
+     "amp": 0.42,
+     "freq": 3.0509999999999997,
+     "phase": 1.7
+    },
+    {
+     "part": "leg_far_front",
+     "prop": "rot",
+     "base": 0.1,
+     "amp": 0.42,
+     "freq": 3.402,
+     "phase": 3.4
+    },
+    {
+     "part": "leg_far_back",
+     "prop": "rot",
+     "base": -0.1,
+     "amp": 0.42,
+     "freq": 3.7530000000000006,
+     "phase": 5.1
+    }
+   ]
+  },
+  "righting": {
+   "root": {
+    "bob_amp": 0,
+    "bob_freq": 2
+   },
+   "channels": [
+    {
+     "part": "tail_1",
+     "prop": "rot",
+     "base": 0.0,
      "amp": 0.0,
      "freq": 1.0,
-     "phase": 0.4
+     "keys": [
+      [
+       0,
+       -0.1
+      ],
+      [
+       0.14,
+       0.55
+      ],
+      [
+       0.36,
+       -0.5
+      ],
+      [
+       0.7,
+       0
+      ]
+     ]
+    },
+    {
+     "part": "tail_2",
+     "prop": "rot",
+     "base": 0.0,
+     "amp": 0.0,
+     "freq": 1.0,
+     "keys": [
+      [
+       0,
+       -1.15
+      ],
+      [
+       0.16,
+       -0.2
+      ],
+      [
+       0.4,
+       -1.2
+      ],
+      [
+       0.7,
+       0
+      ]
+     ]
+    },
+    {
+     "part": "tail_3",
+     "prop": "rot",
+     "base": 0.0,
+     "amp": 0.0,
+     "freq": 1.0,
+     "keys": [
+      [
+       0,
+       -1.0
+      ],
+      [
+       0.2,
+       0.3
+      ],
+      [
+       0.46,
+       -1.1
+      ],
+      [
+       0.7,
+       0
+      ]
+     ]
+    },
+    {
+     "part": "body",
+     "prop": "rot",
+     "base": 0.0,
+     "amp": 0.0,
+     "freq": 1.0,
+     "keys": [
+      [
+       0,
+       0
+      ],
+      [
+       0.18,
+       0.1
+      ],
+      [
+       0.42,
+       -0.1
+      ],
+      [
+       0.7,
+       0
+      ]
+     ]
+    },
+    {
+     "part": "head",
+     "prop": "rot",
+     "base": 0.0,
+     "amp": 0.0,
+     "freq": 1.0,
+     "keys": [
+      [
+       0,
+       0.1
+      ],
+      [
+       0.16,
+       -0.3
+      ],
+      [
+       0.4,
+       0.18
+      ],
+      [
+       0.7,
+       0
+      ]
+     ]
+    },
+    {
+     "part": "leg_near_front",
+     "prop": "rot",
+     "base": 0.0,
+     "amp": 0.0,
+     "freq": 1.0,
+     "keys": [
+      [
+       0,
+       0.1
+      ],
+      [
+       0.2,
+       -0.5
+      ],
+      [
+       0.42,
+       -0.3
+      ],
+      [
+       0.7,
+       0
+      ]
+     ]
+    },
+    {
+     "part": "leg_far_front",
+     "prop": "rot",
+     "base": 0.0,
+     "amp": 0.0,
+     "freq": 1.0,
+     "keys": [
+      [
+       0,
+       0.1
+      ],
+      [
+       0.18,
+       -0.6
+      ],
+      [
+       0.4,
+       -0.25
+      ],
+      [
+       0.7,
+       0
+      ]
+     ]
+    },
+    {
+     "part": "leg_near_back",
+     "prop": "rot",
+     "base": 0.0,
+     "amp": 0.0,
+     "freq": 1.0,
+     "keys": [
+      [
+       0,
+       -0.1
+      ],
+      [
+       0.3,
+       0.7
+      ],
+      [
+       0.52,
+       0.35
+      ],
+      [
+       0.7,
+       0
+      ]
+     ]
+    },
+    {
+     "part": "leg_far_back",
+     "prop": "rot",
+     "base": 0.0,
+     "amp": 0.0,
+     "freq": 1.0,
+     "keys": [
+      [
+       0,
+       -0.1
+      ],
+      [
+       0.28,
+       0.7
+      ],
+      [
+       0.5,
+       0.3
+      ],
+      [
+       0.7,
+       0
+      ]
+     ]
     }
    ]
   },
   "dead": {
    "root": {
-    "bob_amp": 0.0,
-    "bob_freq": 2.0
+    "bob_amp": 0,
+    "bob_freq": 2
    },
    "channels": [
     {
+     "part": "tail_1",
+     "prop": "rot",
+     "base": 0.0,
+     "amp": 0,
+     "freq": 1
+    },
+    {
+     "part": "tail_2",
+     "prop": "rot",
+     "base": -0.5,
+     "amp": 0,
+     "freq": 1,
+     "phase": -0.9
+    },
+    {
+     "part": "tail_3",
+     "prop": "rot",
+     "base": -0.6,
+     "amp": 0,
+     "freq": 1,
+     "phase": -1.8
+    },
+    {
      "part": "body",
-     "prop": "sx",
-     "base": 0.1,
+     "prop": "y",
+     "base": 0.9,
      "amp": 0.0,
      "freq": 1.0
     },
     {
      "part": "body",
-     "prop": "sy",
-     "base": -0.32,
-     "amp": 0.0,
-     "freq": 1.0,
-     "phase": 1.6
-    },
-    {
-     "part": "body",
      "prop": "rot",
-     "base": 0.1,
+     "base": 0.02,
      "amp": 0.0,
-     "freq": 1.0,
-     "phase": 0.8
+     "freq": 1.0
     },
     {
-     "part": "body",
-     "prop": "y",
-     "base": 1.5,
+     "part": "head",
+     "prop": "rot",
+     "base": 0.28,
+     "amp": 0.0,
+     "freq": 1.0
+    },
+    {
+     "part": "leg_near_front",
+     "prop": "rot",
+     "base": -0.35,
      "amp": 0,
-     "freq": 1.0,
-     "phase": 0.4
+     "freq": 1.0
+    },
+    {
+     "part": "leg_near_back",
+     "prop": "rot",
+     "base": 0.45,
+     "amp": 0,
+     "freq": 1.13,
+     "phase": 1.7
+    },
+    {
+     "part": "leg_far_front",
+     "prop": "rot",
+     "base": -0.3,
+     "amp": 0,
+     "freq": 1.26,
+     "phase": 3.4
+    },
+    {
+     "part": "leg_far_back",
+     "prop": "rot",
+     "base": 0.35,
+     "amp": 0,
+     "freq": 1.3900000000000001,
+     "phase": 5.1
     }
    ]
   }

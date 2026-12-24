@@ -13,12 +13,15 @@ const RETURN_PATROL := 3.5
 const MAX_AIR_TIME := 1.2
 ## 被打到鬆手：摔下來肚子朝上躺多久、翻過來要多久、每秒翻幾弧度。
 const FLIPPED_TIME := 1.8
-const ROLL_BACK_TIME := 0.35
+const ROLL_BACK_TIME := 0.7
 const ROLL_SPEED := 9.0
-## 身體的輪廓離支點多遠：頭尾、背、肚子（翻身時算要抬多高）。
-const HALF_LENGTH := 13.0
-const BACK := 9.0
-const BELLY := 2.75
+## 肚子朝上時左右晃多少（弧度）、翻回來時頭比身體早轉多少、身體彈起多高。
+const ROCK := 0.24
+const TWIST := 1.0
+const ROLL_HOP := 3.0
+## 圖上的腳底離貼著的表面還差多少。
+const SEAT := 2.2
+const CORPSE_LIES := 1.1
 
 var _surface := SurfaceWalker.new()
 var _cooldown := 0.8
@@ -27,7 +30,8 @@ var _leap_velocity := Vector2.ZERO
 var _attached := false
 var _moving := false
 var _flipped_time := FLIPPED_TIME
-var _roll := 0.0
+var _roll := 0.0  ## 繞身體長軸：0＝腳朝下、PI＝肚子朝上
+var _spin := 0.0  ## 從牆上鬆手時，身體還留著牆的角度，往下掉時才慢慢轉平
 
 
 func _setup_states() -> void:
@@ -57,8 +61,10 @@ func _muzzle() -> Vector2:
 func _creature_state() -> StringName:
 	if _dying:
 		return &"dead"
-	if fsm.is_in(&"fall") or fsm.is_in(&"flipped"):
-		return &"crawl"  # 腳在空中亂划
+	if fsm.is_in(&"fall"):
+		return &"fall"
+	if fsm.is_in(&"flipped"):
+		return &"righting" if _righting() > 0.0 else &"flipped"
 	if fsm.is_in(&"patrol"):
 		return &"crawl" if velocity.length() > 4.0 or _moving else &"idle"
 	return super()
@@ -145,12 +151,48 @@ func _on_limb_broken(_part: StringName, _bone: StringName, info: DamageInfo) -> 
 	_flipped_time = maxf(FLIPPED_TIME, take_over())
 	if not fsm.is_in(&"leap"):
 		_ensure_attached()  # 要從貼著的地方開始掉，才不會掉進地板裡
+	_let_go()
 	var hop := -90.0 if _attached and _surface.normal.y < -0.5 else 0.0
 	_leap_velocity = Vector2(signf(info.knockback.x) * 30.0 if hop != 0.0 else _surface.normal.x * 30.0, hop)
 	_attached = false
 	_moving = false
 	fsm.transition(&"fall")
 	Sfx.play(&"rattle", -8.0, 0.1)
+
+
+## 鬆手那一刻的樣子不能跳：倒掛著的本來就是肚子朝上（頭換一邊），在牆上的先留著牆的角度。
+func _let_go() -> void:
+	if not _attached:
+		return
+	if _surface.normal.y > 0.5:
+		facing = -facing
+		_roll = PI
+	else:
+		_spin = _surface.angle()
+	_surface.dir = facing
+
+
+## 翻回來翻了幾成；還躺著是 0。
+func _righting() -> float:
+	return clampf((fsm.time_in_state - _flipped_time + ROLL_BACK_TIME) / ROLL_BACK_TIME, 0.0, 1.0) if fsm.is_in(&"flipped") else 0.0
+
+
+## 死了就抓不住：從原來的地方掉下來，肚子朝上躺一下才淡出。
+func _play_death() -> void:
+	_let_go()
+	var on_floor := _attached and _surface.normal.y < -0.5
+	_attached = false
+	var land := global_position
+	var hit := _surface.land(get_world_2d().direct_space_state, global_position, global_position + Vector2(0.0, 400.0))
+	if not on_floor and not hit.is_empty():
+		land = hit["position"]
+	var fall := sqrt(2.0 * maxf(0.0, land.y - global_position.y) / _gravity)
+	_death_tween = create_tween()
+	_death_tween.tween_property(self, "global_position", land, fall).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	_death_tween.tween_interval(CORPSE_LIES)
+	_death_tween.tween_property(self, "modulate:a", 0.0, CORPSE_FADE)
+	_death_tween.tween_callback(queue_free)
+	_register_corpse()
 
 
 func _flipped_enter() -> void:
@@ -188,15 +230,25 @@ func _on_stunned() -> void:
 
 
 ## 身體整個隨表面旋轉（背朝外）：樣式在零件動畫器上疊一個旋轉；面向翻轉時旋轉方向跟著翻。
+## 翻身不轉圖：身體繞長軸滾，尾巴先甩，頭和前腳先著地，後半身再跟過來。
 func _drive_creature(delta: float) -> void:
 	if creature == null:
 		return
-	var on_back := fsm.is_in(&"fall") or fsm.is_in(&"flipped") and fsm.time_in_state < _flipped_time - ROLL_BACK_TIME
-	_roll = move_toward(_roll, PI if on_back and not _dying else 0.0, ROLL_SPEED * delta)
-	var angle := (_surface.angle() if _attached else 0.0) + _roll
+	var righting := _righting()
+	if _dying or fsm.is_in(&"fall") or fsm.is_in(&"flipped"):
+		_roll = move_toward(_roll, PI, ROLL_SPEED * delta)
+	else:
+		_roll = 0.0
+	_spin = move_toward(_spin, 0.0, ROLL_SPEED * 0.6 * delta)
+	var turned := smoothstep(0.12, 0.9, righting)
+	creature.roll = _roll + PI * turned
+	if fsm.is_in(&"flipped") and not _dying:
+		creature.roll += ROCK * sin(fsm.time_in_state * 6.0) * (1.0 - smoothstep(0.0, 0.12, righting))
+	creature.roll_twist = TWIST * sin(PI * righting)
+	var angle := (_surface.angle() if _attached else 0.0) + _spin
 	var params := _body_kick_params()
-	creature.extra_position = params[0] + Vector2(0.0, -_roll_lift())
 	creature.extra_rotation = angle * float(facing) + float(params[1])
+	creature.extra_position = params[0] + Vector2(0.0, SEAT - ROLL_HOP * sin(PI * turned)).rotated(angle * float(facing))
 	creature.extra_scale = params[2]
 	if fsm.is_in(&"windup"):
 		creature.extra_position -= Vector2.RIGHT.rotated(angle) * float(facing) * WINDUP_PULL * telegraph_progress()
@@ -206,13 +258,6 @@ func _drive_creature(delta: float) -> void:
 	var vertical := absf(_surface.normal.x) > 0.5
 	var size := Vector2(data.body_size.y, data.body_size.x) if vertical else data.body_size
 	hurtbox.resize(size, Vector2.ZERO)
-
-
-## 翻身時身體要抬高多少，背和頭尾才不會轉進地板裡。
-func _roll_lift() -> float:
-	if _roll <= 0.0:
-		return 0.0
-	return maxf(0.0, HALF_LENGTH * absf(sin(_roll)) + maxf(BELLY * cos(_roll), -BACK * cos(_roll)) - RADIUS)
 
 
 ## 撲之前：眼睛亮起來，爪子摳緊表面，灰一直被刨起來，越接近撲出越多；身體往後縮（_drive_creature）。

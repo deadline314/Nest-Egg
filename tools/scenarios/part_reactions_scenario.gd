@@ -30,6 +30,8 @@ const SCENES := {
 	"pump_inspector": {"at": 6.0, "facing": 1, "hit": &"body", "friends": [11.0], "after": 3.0, "ready": 0.05},
 	"mimic": {"at": 2.5, "facing": -1, "hit": &"open", "after": 3.0, "wait_for": &"exposed", "wait": 0.1},
 	"wall_gecko": {"at": 8.0, "facing": -1, "hit": &"body", "after": 3.4, "up": 5.0},
+	"wall_gecko_roof": {"at": 7.0, "facing": -1, "hit": &"body", "after": 4.0, "up": 78.0, "beam": 84.0, "ready": 0.9},
+	"wall_gecko_dies": {"at": 7.0, "facing": -1, "hit": &"body", "after": 3.0, "up": 78.0, "beam": 84.0, "ready": 0.9, "life": 1},
 	"buoy_worm": {"at": 8.0, "facing": -1, "hit": &"body", "friends": [9.0], "after": 2.6, "wait_for": &"swell", "wait": 0.0},
 	"cloud_serpent": {"at": 6.0, "facing": -1, "hit": &"head", "after": 3.6, "wait_for": &"erupt", "wait": 0.1},
 	"collector_brute": {"at": 9.0, "facing": -1, "hit": &"cash_pouch", "gang": {"collector_gunner": 11.5, "collector_brute": 13.5}, "after": 4.4, "ready": 0.05},
@@ -69,8 +71,12 @@ func _show_part(id: String, scene: Dictionary) -> void:
 	player.loadout.refill_all()
 	_protect()
 	await _stand()
-	var foe := spawn_enemy("res://data/enemies/%s.tres" % id, _x / TILE + float(scene["at"]), _floor - float(scene.get("up", 0.0)))
+	if scene.has("beam"):
+		_beam(_x + float(scene["at"]) * TILE, _floor - float(scene["beam"]))
+	var foe := spawn_enemy("res://data/enemies/%s.tres" % id.trim_suffix("_roof").trim_suffix("_dies"), _x / TILE + float(scene["at"]), _floor - float(scene.get("up", 0.0)))
 	foe.facing = int(scene["facing"])
+	if scene.has("life"):
+		foe.health.setup(int(scene["life"]), 0.0)
 	if foe.facing > 0:  # 他正盯著前面的聲音，主角在他背後
 		foe.lure_to(foe.global_position + Vector2(90.0, 0.0), 1.5)
 	for at: float in scene.get("friends", []):
@@ -86,7 +92,7 @@ func _show_part(id: String, scene: Dictionary) -> void:
 	var left := float(scene["after"])
 	var phase := &""
 	var broken := false
-	while clock < LONGEST and left > 0.0 and is_instance_valid(foe) and not foe.is_dying():
+	while clock < LONGEST and left > 0.0 and is_instance_valid(foe) and (scene.has("life") or not foe.is_dying()):
 		await get_tree().physics_frame
 		clock += get_physics_process_delta_time()
 		get_tree().call_group(SupplyDrops.GROUP, &"queue_free")
@@ -96,7 +102,7 @@ func _show_part(id: String, scene: Dictionary) -> void:
 		if now != phase:
 			phase = now
 			print("PART %s t=%.2f frame=%d %s weapon=%s x=%.0f" % [id, clock, Engine.get_process_frames(), now, foe.held_weapon, foe.global_position.x])
-		broken = broken or foe.reaction != null or now in OWN_STATES or foe.get(&"sac_burst") == true or foe.get(&"cloak_torn") == true
+		broken = broken or foe.is_dying() or foe.reaction != null or now in OWN_STATES or foe.get(&"sac_burst") == true or foe.get(&"cloak_torn") == true
 		if broken:
 			left -= get_physics_process_delta_time()
 			_hold(&"shoot", false)
@@ -107,6 +113,24 @@ func _show_part(id: String, scene: Dictionary) -> void:
 		var ready := clock > float(scene.get("ready", 0.55)) and (not scene.has("wait_for") or foe.fsm.is_in(scene["wait_for"]) and foe.fsm.time_in_state > float(scene.get("wait", 0.7)))
 		_hold(&"shoot", ready and fmod(clock, 0.3) < 0.1)
 	_release()
+
+
+## 給會倒掛的敵人抓的一根鋼樑（底邊在 y）。
+func _beam(x: float, y: float) -> void:
+	var body := StaticBody2D.new()
+	body.collision_layer = Layers.SOLID
+	body.position = Vector2(x, y - 8.0)
+	var shape := CollisionShape2D.new()
+	var box := RectangleShape2D.new()
+	box.size = Vector2(150.0, 16.0)
+	shape.shape = box
+	body.add_child(shape)
+	for row: Array in [[-8.0, 3.0, "39424a"], [-5.0, 9.0, "20262c"], [4.0, 4.0, "465059"]]:
+		var plate := Polygon2D.new()
+		plate.polygon = PackedVector2Array([Vector2(-75, row[0]), Vector2(75, row[0]), Vector2(75, row[0] + row[1]), Vector2(-75, row[0] + row[1])])
+		plate.color = Color(row[2])
+		body.add_child(plate)
+	level.add_child(body)
 
 
 func _aim_point(foe: Enemy, part: StringName) -> Vector2:

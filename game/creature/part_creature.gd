@@ -7,6 +7,10 @@ extends Node2D
 ##   parts[]               name、file、pivot（關節在貼圖上的像素位置）、pos（相對父零件關節的世界像素）、parent、z、rot、tint、
 ##                         aim（跟著瞄準方向轉，倍率）、recoil（開火時往後退的位移 [x, y]）、muzzle（零件座標的槍口 [x, y]）、
 ##                         eye（鏡頭或眼睛在貼圖上的像素位置，發現與出手前在這裡反光）
+##   繞身體長軸翻滾（NE-659，翻身用；呼叫端每格給 roll 與 roll_twist）：
+##     turn、turn_frames   這個零件滾一圈的連續圖（橫排），0 度用 file 那張
+##     side、reach         長在身體近側（1）或遠側（-1）、離長軸多少世界像素：腿會從下面繞到上面，前後也跟著換；兩個都沒有的（尾巴）照角度翻面
+##     lead                扭腰：這個零件比身體早轉多少（乘 roll_twist；負的較晚）
 ##   states{}              每個狀態有 channels[]（part、prop＝rot／x／y／sx／sy、base、amp、freq、phase、abs）與 root{bob_amp、bob_freq、tilt}
 ##   channels 的 vfreq     頻率隨速度增加：實際頻率 = freq + vfreq × 速度比例（速度 ÷ gait.full_speed，上限 1.5），拍翼隨飛行速度加快用
 ##   gait{}                腳的步態：stride（一個週期走多遠）、hop（身體起伏）、legs[]（part、phase、swing、lift）
@@ -28,6 +32,12 @@ const LIGHT_SHADER := preload("res://art/shaders/character_light.gdshader")
 var creature_id := ""
 var state: StringName = &"idle"
 var state_time := 0.0
+
+## 繞長軸翻滾的角度：0＝腳朝下、PI＝肚子朝上；roll_twist 是頭尾錯開多少。
+var roll := 0.0
+var roll_twist := 0.0
+const LIMB_SPREAD := 0.8  # 肚皮朝著鏡頭時，兩側的腿往上下張開多少
+const EDGE_ON := 0.3  # 側面轉到只剩邊緣時至少留多厚
 
 var _root: Node2D
 var _parts: Array[Dictionary] = []
@@ -157,6 +167,13 @@ func _add_part(entry: Dictionary, dir: String, texture_scale: float) -> void:
 	_lighting_tints.append(sprite.self_modulate)
 	_lighting_claimed.append(0)
 	joint.add_child(sprite)
+	var turn: Texture2D = null
+	if entry.has("turn"):
+		var turn_path := dir.path_join(str(entry["turn"]))
+		if ResourceLoader.exists(turn_path):
+			turn = LitTextures.load_texture(turn_path)
+		else:
+			RigLibrary.report_once("part_creature_turn:" + turn_path, "[PartCreature] 找不到翻滾的連續圖 %s，這個零件照角度翻面" % turn_path)
 	if entry.has("eye"):
 		_eye_sprite = sprite
 		_eye = RigLibrary.vec2(entry["eye"])
@@ -169,6 +186,8 @@ func _add_part(entry: Dictionary, dir: String, texture_scale: float) -> void:
 		"recoil": Vector2(float(recoil[0]), float(recoil[1])) if typeof(recoil) == TYPE_ARRAY and (recoil as Array).size() >= 2 else Vector2.ZERO,
 		"muzzle": RigLibrary.vec2(entry.get("muzzle"), Vector2.ZERO) if entry.has("muzzle") else Vector2.INF,
 		"pos": Vector2.ZERO, "rot": 0.0, "scale": Vector2.ONE,
+		"still": sprite.texture, "turn": turn, "turn_frames": maxi(1, int(entry.get("turn_frames", 1))),
+		"side": float(entry.get("side", 0.0)), "reach": float(entry.get("reach", 0.0)), "lead": float(entry.get("lead", 0.0)), "z": joint.z_index,
 	})
 
 
@@ -367,6 +386,8 @@ func animate(delta: float, new_state: StringName, velocity := Vector2.ZERO, face
 		joint.rotation = float(part["rest_rot"]) + rot
 		part["jolt"] = 0.0
 		joint.scale = part["scale"]
+		if roll != 0.0 or part.get("rolled", false):
+			_roll_part(part, joint)
 		joint.visible = (_shown.is_empty() or _shown.has(str(part["name"]))) and not _hidden.has(str(part["name"]))
 	var hop := 0.0 if _motion != null else float(_gait.get("hop", 0.0)) * absf(sin(_gait_phase)) * _speed_ratio
 	var bob := sin(_bob_phase) * float(_root_params["bob_amp"]) - hop
@@ -379,6 +400,29 @@ func animate(delta: float, new_state: StringName, velocity := Vector2.ZERO, face
 		var def: Variant = _states.get(String(state), {})
 		_motion.apply(delta, velocity.x * float(face), def if def is Dictionary else {})
 	_update_flash(delta)
+
+
+## 這個零件繞身體長軸轉到現在的角度：換到那一面的圖，或從下面繞到上面。
+func _roll_part(part: Dictionary, joint: Node2D) -> void:
+	part["rolled"] = roll != 0.0
+	var angle := roll + roll_twist * float(part["lead"]) if roll != 0.0 else 0.0
+	var side := float(part["side"])
+	var up := cos(angle)
+	var toward := sin(angle)
+	joint.position.y += (part["rest_pos"] as Vector2).y * (up - 1.0) - side * float(part["reach"]) * toward
+	if side != 0.0:
+		joint.z_index = absi(int(part["z"])) * (1 if side * up + LIMB_SPREAD * toward > 0.0 else -1)
+	var sprite := part["sprite"] as Sprite2D
+	if part["turn"] == null:
+		var tall := up - side * LIMB_SPREAD * toward
+		joint.scale.y *= (1.0 if tall >= 0.0 else -1.0) * maxf(absf(tall), EDGE_ON)
+		return
+	var frames := int(part["turn_frames"])
+	var frame := posmod(roundi(angle / TAU * frames), frames)
+	sprite.frame = 0
+	sprite.texture = part["still"] if frame == 0 else part["turn"]
+	sprite.hframes = 1 if frame == 0 else frames
+	sprite.frame = frame
 
 
 ## 關鍵影格取樣：關鍵之間用 smoothstep 緩入緩出（不是等速線性），超出範圍停在頭尾的值。
