@@ -11,6 +11,9 @@ signal reload_started
 signal reload_finished
 signal reload_cancelled
 
+## 一發一發裝的彈倉（零件的 shell_reload）：前面這一段在打開槍，之後才開始進子彈。
+const SHELL_START := 0.35
+
 const PRIMARY := 0
 ## 武器欄的格數來自主角的手感資料（PlayerTuning.weapon_slots），讀不到時用 DEFAULT_SLOTS。
 const TUNING_PATH := "res://data/player/player_tuning.tres"
@@ -153,6 +156,8 @@ func retune() -> void:
 ## rounds 大於 0 時改用這個發數（重彈），平常用武器自己的。
 func consume_ammo(rounds := 0) -> bool:
 	var weapon := active_weapon()
+	if is_reloading() and _shells_in() >= maxi(rounds, maxi(1, weapon.ammo_per_shot)):
+		cancel_reload()  # 裝到一半就開槍：已經裝進去的算數
 	if weapon == null or is_reloading():
 		return false
 	if not weapon.has_magazine():
@@ -358,6 +363,7 @@ static func _effective(base: WeaponData) -> WeaponData:
 
 
 func _switch_to(slot: int) -> void:
+	_load(_shells_in())
 	_cancel_reload()
 	active_slot = slot
 	changed.emit()
@@ -370,16 +376,29 @@ func _begin_reload(weapon: WeaponData) -> void:
 	reload_started.emit()
 
 
+## 最多裝進 rounds 發：不超過彈匣、不超過備彈。
+func _load(rounds: int) -> void:
+	var take := mini(rounds, active_weapon().magazine_size - _mag[active_slot]) if rounds > 0 else 0
+	if not _reserve_is_infinite(active_slot):
+		take = mini(take, _reserve[active_slot])
+		_reserve[active_slot] -= take
+	_mag[active_slot] += take
+
+
+## 這次換彈到現在已經裝進去幾發；整匣換的槍是 0。
+func _shells_in() -> int:
+	var weapon := active_weapon()
+	if not is_reloading() or WeaponTuning.trait_of(weapon, &"shell_reload") <= 0.0:
+		return 0
+	return floori(maxf(0.0, reload_progress() - SHELL_START) / (1.0 - SHELL_START) * (weapon.magazine_size - _mag[active_slot]))
+
+
 func _finish_reload() -> void:
 	var weapon := active_weapon()
 	_cancel_reload()
 	if weapon == null or not weapon.has_magazine():
 		return
-	var need := weapon.magazine_size - _mag[active_slot]
-	var take := need if _reserve[active_slot] < 0 else mini(need, _reserve[active_slot])
-	_mag[active_slot] += take
-	if _reserve[active_slot] >= 0:
-		_reserve[active_slot] -= take
+	_load(weapon.magazine_size)
 	reload_finished.emit()
 	changed.emit()
 
@@ -388,6 +407,7 @@ func _finish_reload() -> void:
 func cancel_reload() -> bool:
 	if not is_reloading():
 		return false
+	_load(_shells_in())
 	_cancel_reload()
 	reload_cancelled.emit()
 	changed.emit()

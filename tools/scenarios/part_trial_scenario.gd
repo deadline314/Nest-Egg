@@ -10,19 +10,7 @@ var _at := "ch2_loading:40"
 
 
 func run() -> void:
-	Settings.set_skip_cutscenes(true)
-	Story.auto_skip = true
-	Enemy.activation_culling_enabled = false
-	seed(641)
-	for a in OS.get_cmdline_user_args():
-		if a.begins_with("--place="): _at = a.trim_prefix("--place=")
-	_place = _at
-	var layer := CanvasLayer.new(); layer.layer = 120; add_child(layer)
-	_veil.color = Color.BLACK; _veil.set_anchors_preset(Control.PRESET_FULL_RECT); layer.add_child(_veil)
-	_note.add_theme_font_override(&"font", Typography.font(&"body"))
-	_note.position = Vector2(250, 10); _note.add_theme_font_size_override(&"font_size", 12)
-	_note.add_theme_color_override(&"font_outline_color", Color(0.05, 0.02, 0.04)); _note.add_theme_constant_override(&"outline_size", 4)
-	layer.add_child(_note)
+	setup_stage()
 	await _enter()
 	Progression.reset_run()
 	Progression.add_credits(620)
@@ -67,6 +55,23 @@ func run() -> void:
 	print("REEL end %d credits=%d" % [Engine.get_process_frames(), Progression.credits])
 	AimInput.set_virtual_gamepad(player, false)
 	await finish()
+
+
+## 字幕、黑幕和場地；接著呼叫 _enter()。
+func setup_stage() -> void:
+	Settings.set_skip_cutscenes(true)
+	Story.auto_skip = true
+	Enemy.activation_culling_enabled = false
+	seed(641)
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--place="): _at = a.trim_prefix("--place=")
+	_place = _at
+	var layer := CanvasLayer.new(); layer.layer = 120; add_child(layer)
+	_veil.color = Color.BLACK; _veil.set_anchors_preset(Control.PRESET_FULL_RECT); layer.add_child(_veil)
+	_note.add_theme_font_override(&"font", Typography.font(&"body"))
+	_note.position = Vector2(250, 10); _note.add_theme_font_size_override(&"font_size", 12)
+	_note.add_theme_color_override(&"font_outline_color", Color(0.05, 0.02, 0.04)); _note.add_theme_constant_override(&"outline_size", 4)
+	layer.add_child(_note)
 
 
 func _enter(before := Callable()) -> void:

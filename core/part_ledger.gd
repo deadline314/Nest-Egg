@@ -24,7 +24,13 @@ static func valid_price(price: Vector3i) -> bool:
 
 
 func owns(id: StringName) -> bool:
-	return _owned.has(id)
+	return _owned.has(id) or _is_stock(id)
+
+
+## 槍本來就有的零件不記帳，升了級才寫進存檔。
+static func _is_stock(id: StringName) -> bool:
+	var part := PartCatalog.find(id)
+	return part != null and part.stock
 
 
 func owned_ids() -> Array[StringName]:
@@ -33,13 +39,13 @@ func owned_ids() -> Array[StringName]:
 
 ## 現在幾級；沒有就是 0。
 func level(id: StringName) -> int:
-	return _owned[id].size() if _owned.has(id) else 0
+	return _owned[id].size() if _owned.has(id) else 1 if _is_stock(id) else 0
 
 
 ## 從 above 級以上總共付了多少（錢、舊零件、原廠件）。
 func paid(id: StringName, above := 0) -> Vector3i:
 	var total := Vector3i.ZERO
-	for i in range(above, level(id)):
+	for i in range(above, _owned.get(id, []).size()):
 		total += _owned[id][i]
 	return total
 
@@ -54,15 +60,18 @@ func invested() -> Vector3i:
 
 ## 這個位置裝著哪個零件；空的＝原本的。
 func fitted(owner: StringName, slot: StringName) -> StringName:
-	return _fitted.get(owner, {}).get(slot, &"")
+	var id: StringName = _fitted.get(owner, {}).get(slot, &"")
+	var stock := PartCatalog.stock(owner, slot) if id == &"" else null
+	return stock.id if stock != null else id
 
 
 ## 這把武器裝著的零件現在這一級的樣子。
 func fitted_levels(owner: StringName) -> Array[PartLevelData]:
 	var result: Array[PartLevelData] = []
-	for slot: StringName in _fitted.get(owner, {}):
-		var id: StringName = _fitted[owner][slot]
-		result.append(PartCatalog.find(id).at_level(level(id)))
+	for slot in PartCatalog.slots_with_parts(owner):
+		var id := fitted(owner, slot)
+		if id != &"" and (level(id) > 1 or not _is_stock(id)):  # 本來就有的一級就是槍自己的資料
+			result.append(PartCatalog.find(id).at_level(level(id)))
 	return result
 
 
@@ -87,14 +96,14 @@ func setup_gaps(i: int) -> Array[StringName]:
 
 func add_level(id: StringName, price: Vector3i) -> void:
 	if not _owned.has(id):
-		_owned[id] = []
+		_owned[id] = [Vector3i.ZERO] if _is_stock(id) else []
 	_owned[id].append(price)
 
 
 ## 只留 keep 級（0＝整個拿掉），回傳退多少。
 func drop_levels(id: StringName, keep: int) -> Vector3i:
 	var refund := paid(id, keep)
-	if keep > 0:
+	if keep > 0 and not (keep == 1 and _is_stock(id)):
 		_owned[id].resize(mini(keep, level(id)))
 		return refund
 	_owned.erase(id)
@@ -108,7 +117,7 @@ func drop_levels(id: StringName, keep: int) -> Vector3i:
 func fit(owner: StringName, slot: StringName, id: StringName) -> void:
 	if not _fitted.has(owner):
 		_fitted[owner] = {}
-	if id == &"":
+	if id == &"" or _is_stock(id):
 		_fitted[owner].erase(slot)
 	else:
 		_fitted[owner][slot] = id
@@ -266,7 +275,7 @@ static func tidy(progress: Dictionary) -> void:
 			var part := PartCatalog.replacing(StringName(str(weapon)), StringName(str(upgrade)))
 			if part != null and not ledger.owns(part.id):
 				ledger.add_level(part.id, Vector3i(part.replaces_price, 0, 0))
-				if ledger.fitted(part.owner, part.slot) == &"":
+				if ledger.fitted(part.owner, part.slot) in [&"", part.id]:
 					ledger.fit(part.owner, part.slot, part.id)
 				continue
 			var old := Progression.find_upgrade(StringName(str(upgrade)))

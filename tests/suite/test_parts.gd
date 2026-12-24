@@ -20,6 +20,8 @@ func run() -> void:
 	_test_shared_data()
 	_test_broken_save()
 	_test_old_upgrades()
+	_test_kill_times()
+	_test_looks()
 	Progression.reset_run()
 	await _test_burning()
 	Progression.restore(saved)
@@ -130,6 +132,7 @@ func _level_of(stats: Dictionary[StringName, float]) -> PartLevelData:
 
 ## 同類加成相加、有上限；彈匣變小退回備彈、變大不送。
 func _test_magazine() -> void:
+	Progression.reset_run()
 	var weapon := load(SHOTGUN) as WeaponData
 	var big := WeaponTuning.apply(weapon, [], [_level_of({&"magazine": 2.0, &"fire_rate": 0.15}), _level_of({&"fire_rate": 0.15, &"pellets": 9.0})])
 	check(big.magazine_size == weapon.magazine_size + 2, "彈匣多兩發")
@@ -176,10 +179,81 @@ func _test_old_upgrades() -> void:
 			continue
 		var raw := {"credits": 10, "upgrades": {String(part.owner): [String(part.replaces_upgrade)]}}
 		Progression.restore(raw)
-		check(Progression.parts.fitted(part.owner, part.slot) == part.id and Progression.parts.invested().x == part.replaces_price and Progression.credits == 10, "舊改裝 %s 換成 %s" % [part.replaces_upgrade, part.id])
+		var back := part.replaces_price if part.stock else 0  # 槍本來就有的：買過的錢還回來
+		check(Progression.parts.fitted(part.owner, part.slot) == part.id and Progression.parts.invested().x == part.replaces_price - back and Progression.credits == 10 + back, "舊改裝 %s 換成 %s" % [part.replaces_upgrade, part.id])
 		var once := Progression.snapshot()
 		Progression.restore(_through_json(once))
 		check(Progression.snapshot() == once, "再讀一次結果一樣")
+
+
+## 每一級寫的是完整的樣子：升級之後開火的樣子不能不見。
+func _test_looks() -> void:
+	for part in PartCatalog.all():
+		for level in part.levels:
+			check(level.gunfire == part.levels[0].gunfire, "%s 升級後開火的樣子還在（%s）" % [part.id, level.gunfire])
+
+
+## 每一種零件組合打倒士兵、重裝、頭目、機器要多久，都在原本的 0.7～1.35 倍之內。
+## 不含砲塔這種矮小的目標：散開的槍在 64 像素外大半打空，收束口全中，時間只剩 0.4 倍；這是收束口的用處，不是漏算。
+func _test_kill_times() -> void:
+	var weapon := load(SHOTGUN) as WeaponData
+	var sets: Array[Array] = [[]]
+	for slot in PartData.GUN_SLOTS:
+		var grown: Array[Array] = []
+		for made in sets:
+			grown.append(made)
+			for part in PartCatalog.for_slot(weapon.id, slot):
+				for level in part.levels.size():
+					grown.append(made + [[part.id, level + 1]])
+		sets = grown
+	var out: Array[String] = []
+	var range_seen := Vector2(INF, 0.0)
+	for id: String in ["grunt", "heavy_gunner", "thorn", "janus"]:
+		var foe := load("res://data/enemies/%s.tres" % id) as EnemyData
+		var plain := _kill_time(weapon, foe)
+		for made in sets:
+			var levels: Array[PartLevelData] = []
+			for entry: Array in made:
+				levels.append(PartCatalog.find(entry[0]).at_level(entry[1]))
+			var ratio := _kill_time(WeaponTuning.apply(weapon, [], levels), foe) / plain
+			range_seen = Vector2(minf(range_seen.x, ratio), maxf(range_seen.y, ratio))
+			if ratio < 0.7 or ratio > 1.35:
+				out.append("%s %.2f %s" % [id, ratio, made])
+	check(out.is_empty(), "%d 種組合的擊倒時間在 0.7～1.35 倍（%.2f～%.2f），超出 %d 組：%s" % [sets.size(), range_seen.x, range_seen.y, out.size(), out.slice(0, 6)])
+
+
+## 站在 64 像素外按平常的節奏一直打，打空就換彈；算到倒下、可以再開下一槍為止。
+func _kill_time(weapon: WeaponData, foe: EnemyData) -> float:
+	const AWAY := 64.0
+	var landed := 0
+	for i in weapon.pellets:
+		var angle := deg_to_rad(weapon.spread_degrees) * (float(i) / maxi(1, weapon.pellets - 1) - 0.5)
+		if absf(tan(angle)) * AWAY <= foe.body_size.y * 0.5 and weapon.projectile.speed * weapon.projectile.lifetime >= AWAY:
+			landed += 1
+	var status := weapon.projectile.status
+	var machine := foe.hit_material in StatusEffects.MACHINE_MATERIALS
+	var lasting := 0.0
+	var per_second := 0.0
+	if status != null and (status.kind == HitStatusData.Kind.BURN or machine):
+		lasting = status.seconds * (StatusEffects.MACHINE_BURN if status.kind == HitStatusData.Kind.BURN and machine else 1.0)
+		per_second = status.damage / status.seconds
+	var left := float(foe.max_health)
+	var time := 0.0
+	var mag := weapon.magazine_size
+	while true:
+		left -= landed * weapon.projectile.damage
+		mag -= 1
+		var wait := weapon.fire_interval if mag > 0 else weapon.reload_time
+		if left <= 0.0:
+			return time + weapon.fire_interval
+		var burnt := per_second * minf(wait, lasting)
+		if burnt >= left:
+			return time + left / per_second + weapon.fire_interval
+		left -= burnt
+		time += wait
+		if mag <= 0:
+			mag = weapon.magazine_size
+	return time
 
 
 # ---------------------------------------------------------------------------
@@ -237,6 +311,8 @@ func _test_burning() -> void:
 	man.status_effects().clear()
 	man._on_blocked(guarded)
 	check(is_equal_approx(man.status_effects().left(HitStatusData.Kind.BURN), guarded.status.seconds * guarded.status.through_guard), "第三級的火穿過盾，燒一半的時間")
+	await _test_shock()
+	await _test_tricks()
 	await _test_page()
 	await end_level(_level)
 	Enemy.activation_culling_enabled = culling
@@ -263,6 +339,161 @@ func _test_page() -> void:
 		check(row >= 0 and Progression.parts.level(DRAGON) == step[1] and Progression.credits == step[2],
 				"改裝頁 %s 之後是第 %d 級、¥%d" % [step[0], Progression.parts.level(DRAGON), Progression.credits])
 	check(Progression.parts.fitted(&"spread", &"muzzle") == &"" and Progression.parts.scrap == 20, "拆下了，材料也全拿回來")
+
+
+## 電：機器停一下、會跳到旁邊那台；人不怕，除非站在雨裡。
+func _test_shock() -> void:
+	for node in runner.get_tree().get_nodes_in_group(&"enemies"):
+		node.queue_free()
+	await physics_frames(3)
+	var fork := PartCatalog.find(&"spread_fork")
+	var machine := _spawn("pump_inspector", 40)
+	var beside := _spawn("mortar", 40)
+	var man := _spawn("grunt", 40)
+	beside.position.x += 60.0
+	man.position.x -= 40.0
+	await physics_frames(2)
+	_light(machine, fork.at_level(1).status)
+	check(not beside.status_effects().has(HitStatusData.Kind.SHOCK), "第一級的電不會跳")
+	_light(man, fork.at_level(1).status)
+	check(man._stop_due <= 0.0 and man.status_effects().left(HitStatusData.Kind.SHOCK) <= StatusEffects.TINGLE, "電不停人")
+	await physics_frames(22)
+	check(machine._flinch_left > 0.0, "機器停下來了（%.2f 秒）" % machine._flinch_left)
+	await physics_frames(60)
+	check(machine.health.current == 40 - fork.at_level(1).status.damage and man.health.current == 40, "電只傷機器（機器剩 %d、人剩 %d）" % [machine.health.current, man.health.current])
+	_light(machine, fork.at_level(2).status)
+	check(beside.status_effects().has(HitStatusData.Kind.SHOCK), "第二級的電會跳到旁邊那台")
+	var rain := RainLayer.new()
+	rain.rain = 1.0
+	_level.add_child(rain)
+	man.status_effects().clear()
+	_light(man, fork.at_level(3).status)
+	check(man._stop_due > 0.0, "第三級在雨裡也停得住人")
+	rain.queue_free()
+
+
+## 槍托、彈倉：空中推開自己、快拔、滑步換彈、裝到一半也能開。
+func _test_tricks() -> void:
+	for node in runner.get_tree().get_nodes_in_group(&"enemies"):
+		node.queue_free()
+	await physics_frames(3)
+	Progression.reset_run()
+	Progression.add_credits(5000)
+	PartShop.add_materials(200, 9)
+	var player := _level.player
+	player.loadout.equip(load(SHOTGUN) as WeaponData)
+	var slot := player.loadout.find_slot(&"spread")
+	check(PartShop.buy_block(&"spread_recoil") == PartShop.Block.NOT_SOLD and PartShop.grant(&"spread_recoil"), "孤品買不到，撿得到")
+	check((await _air_shot(1, Vector2.DOWN)).y < -200.0, "空中往下打，把自己往上推")
+	check((await _air_shot(1, Vector2.RIGHT)).x < -250.0 and (await _air_shot(2, Vector2.RIGHT)).x > -150.0, "往旁邊打把自己往後推，落地前只有一次")
+	check((await _air_shot(1, Vector2.DOWN, 200.0)).y > -150.0, "第一級停不住掉落")
+	PartShop.upgrade(&"spread_recoil")
+	check((await _air_shot(1, Vector2.DOWN, 200.0)).y < -200.0, "第二級往下打先停住掉落")
+	PartShop.upgrade(&"spread_recoil")
+	check((await _air_shot(2, Vector2.RIGHT)).x < -250.0, "第三級落地前可以推兩次")
+	check(is_zero_approx((await _air_shot(2, Vector2.DOWN, 200.0)).y), "第二次只停住掉落，不再往上抬")
+	var sprung := await _highest(false)
+	PartShop.fit(&"spread", &"stock", &"")
+	var heavy := await _highest(true)
+	var plain := await _highest(false)
+	print("PARTS jump plain=%.0f heavy=%.0f spring=%.0f" % [plain, heavy, sprung])
+	check(sprung <= heavy + 1.0, "反衝托跳得不比原本的重彈高（平常 %.0f、重彈 %.0f、反衝托 %.0f）" % [plain, heavy, sprung])
+	PartShop.fit(&"spread", &"stock", &"spread_recoil")
+	PartShop.upgrade(&"spread_recoil")
+	var behind := _spawn("grunt", 40)
+	player.teleport_to(Vector2(400.0, FLOOR))
+	behind.position.x = 376.0
+	await physics_frames(3)
+	player.aim_dir = Vector2.RIGHT
+	player._fire_cooldown_left = 0.0
+	player.loadout.set_ammo(slot, 6, 24)
+	check(player._try_fire() and behind.velocity.x < -50.0, "第四級把背後的人推開（%.0f）" % behind.velocity.x)
+	behind.queue_free()
+
+	PartShop.buy(&"spread_sawn")
+	PartShop.fit(&"spread", &"stock", &"spread_sawn")
+	player.loadout.select(0)
+	player._fire_cooldown_left = 1.0
+	player._shot_due.clear()
+	player.loadout.select(slot)
+	check(is_zero_approx(player._fire_cooldown_left), "換到鋸掉的托，不用等上一把")
+	player._try_fire()
+	player.loadout.select(0)
+	player._fire_cooldown_left = 0.1
+	player.loadout.select(slot)
+	check(player._shot_due[&"spread"] > Engine.get_physics_frames(), "自己上一發的間隔照算")
+	for owned: bool in [false, true]:
+		if owned:
+			PartShop.upgrade(&"spread_sawn")
+		player.loadout.set_ammo(slot, 1, 24)
+		player.loadout.start_reload()
+		player.state = Player.State.NORMAL
+		player._dash_cooldown_left = 0.0
+		player._try_dash(1.0)
+		check(player.loadout.is_reloading() == owned, "滑步%s換彈" % ("不中斷" if owned else "會中斷"))
+		await physics_frames(30)
+
+	PartShop.buy(&"spread_long_tube")
+	for level: int in [1, 2]:
+		if level == 2:
+			PartShop.upgrade(&"spread_long_tube")
+		player.loadout.set_ammo(slot, 0, 24)
+		player.loadout.start_reload()
+		player.loadout._reload_left = player.loadout._reload_total * 0.4
+		var ready := player.loadout.consume_ammo()
+		check(ready == (level == 2) and player.loadout.reserve_in(slot) + player.loadout.mag_in(slot) == (23 if ready else 24), "長彈倉第 %d 級裝到一半%s開槍，子彈沒有變多" % [level, "能" if ready else "不能"])
+	check(player.loadout.active_weapon().magazine_size == 8, "長彈倉裝八發")
+
+	PartShop.buy(&"spread_choke")
+	PartShop.upgrade(&"spread_choke")
+	check(player.loadout.active_weapon().projectile.wear == 2 and player.loadout.active_weapon().spread_degrees < 20.0, "收束口第二級部位壞得快一倍")
+	check(player.charged.move_scale() == 1.0 and Progression.parts.fitted(&"spread", &"action") == &"spread_slug", "槍本來就有重彈機")
+	PartShop.upgrade(&"spread_slug")
+	check(player.charged.move().move_scale == 1.0 and PartShop.refund(&"spread_slug") and player.charged.move().move_scale < 1.0, "重彈機升級、退回")
+	Progression.reset_run()
+	player.loadout.retune()
+
+
+## 原地跳起來、在最有利的時候往下開槍，能到多高（像素）；heavy 用重彈。
+func _highest(heavy: bool) -> float:
+	var player := _level.player
+	var best := 0.0
+	for shoot_at: float in [-380.0, -200.0, 0.0]:  # 剛起跳、一半、最高點
+		player.velocity = Vector2.ZERO
+		player.teleport_to(Vector2(400.0, FLOOR))
+		await physics_frames(12)
+		PadInput.press(&"jump")  # 按住跳：最高點會多停一下
+		await physics_frames(2)
+		var shots := 0
+		for i in 90:
+			await physics_frames(1)
+			best = maxf(best, FLOOR - player.global_position.y)
+			if shots < 2 and player.velocity.y >= (shoot_at if shots == 0 else 0.0):
+				shots += 1
+				var held := player.loadout.active_weapon()
+				if not heavy:
+					player._kick_back(held, held, Vector2.DOWN)
+				elif shots == 1:
+					player._kick_back(held.charged.shot, held, Vector2.DOWN)
+		PadInput.release(&"jump")
+	return best
+
+
+## 站在半空往 direction 打 shots 槍，回傳最後一槍之後的速度。
+func _air_shot(shots: int, direction: Vector2, falling := 0.0) -> Vector2:
+	var player := _level.player
+	player.velocity = Vector2.ZERO
+	player.teleport_to(Vector2(400.0, FLOOR))
+	await physics_frames(12)
+	player.teleport_to(Vector2(400.0, FLOOR - 150.0))
+	await physics_frames(2)
+	for i in shots:
+		player.velocity = Vector2(0.0, falling)
+		player.aim_dir = direction
+		player._fire_cooldown_left = 0.0
+		player.loadout.set_ammo(player.loadout.active_slot, 6, 24)
+		player._try_fire()
+	return player.velocity
 
 
 func _light(enemy: Enemy, status: HitStatusData) -> void:

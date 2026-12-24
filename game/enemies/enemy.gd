@@ -1411,7 +1411,7 @@ func _wear_part(info: DamageInfo) -> void:
 		if crossed != &"":
 			info.bone = crossed
 	# 有自己判定框的部位（雲蛇的頭）不掛在骨頭上，用部位的名稱。
-	match _wear.take(info.bone if info.bone != &"" else info.part, info.amount, info.breaks_parts or _came_from_behind(info), info.breaks_parts and not data.is_boss):
+	match _wear.take(info.bone if info.bone != &"" else info.part, info.amount * info.wear, info.breaks_parts or _came_from_behind(info), info.breaks_parts and not data.is_boss):
 		PartWear.Change.WORN:
 			_on_limb_worn(_wear.part, _wear.bone)
 		PartWear.Change.BROKEN:

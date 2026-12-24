@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="PartData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/part_data.gd" id="1_part"]
+[ext_resource type="Script" path="res://data/scripts/part_level_data.gd" id="2_level"]
+
+[sub_resource type="Resource" id="level_1"]
+script = ExtResource("2_level")
+gunfire = &"shotgun_choke"
+credits = 160
+note = "鐵砂飛得遠，不會散開。"
+localized_notes = Dictionary[String, String]({"en": "Pellets fly farther without spreading.", "ja": "散弾が遠くまで、散らずに飛ぶ。"})
+stats = Dictionary[StringName, float]({&"spread": -0.75, &"range": 0.6})
+
+[sub_resource type="Resource" id="level_2"]
+script = ExtResource("2_level")
+gunfire = &"shotgun_choke"
+credits = 140
+scrap = 4
+note = "打中的部位壞得快一倍。"
+localized_notes = Dictionary[String, String]({"en": "The part you hit breaks twice as fast.", "ja": "当たった部位が2倍早く壊れる。"})
+stats = Dictionary[StringName, float]({&"spread": -0.75, &"range": 0.6, &"wear": 1.0})
+
+[resource]
+script = ExtResource("1_part")
+id = &"spread_choke"
+owner = &"spread"
+slot = &"muzzle"
+order = 20
+display_name = "收束口"
+localized_names = Dictionary[String, String]({"en": "Narrow Muzzle", "ja": "細口マズル"})
+good = "鐵砂比較集中，中距離也有傷害。"
+localized_goods = Dictionary[String, String]({"en": "Pellets stay together and still hurt at mid range.", "ja": "散弾がまとまり、中距離でも効く。"})
+bad = "靠近時一次只打得到一個人。"
+localized_bads = Dictionary[String, String]({"en": "Up close it only hits one person at a time.", "ja": "近くでは一度に一人にしか当たらない。"})
+school = &"dismantle"
+rarity = 0
+replaces_upgrade = &"steady_barrel"
+replaces_price = 150
+levels = Array[ExtResource("2_level")]([SubResource("level_1"), SubResource("level_2")])

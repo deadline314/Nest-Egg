@@ -1,0 +1,74 @@
+[gd_resource type="Resource" script_class="PartData" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/part_data.gd" id="1_part"]
+[ext_resource type="Script" path="res://data/scripts/part_level_data.gd" id="2_level"]
+[ext_resource type="Script" path="res://data/scripts/hit_status_data.gd" id="3_status"]
+
+[sub_resource type="Resource" id="status_1"]
+script = ExtResource("3_status")
+kind = 1
+seconds = 0.8
+damage = 2
+stop_time = 0.5
+
+[sub_resource type="Resource" id="level_1"]
+script = ExtResource("2_level")
+gunfire = &"shotgun_arc"
+credits = 200
+note = "打中的機器會停一下。"
+localized_notes = Dictionary[String, String]({"en": "Machines you hit stop for a moment.", "ja": "当たった機械が一瞬止まる。"})
+stats = Dictionary[StringName, float]({&"pellets": -1.0})
+status = SubResource("status_1")
+
+[sub_resource type="Resource" id="status_2"]
+script = ExtResource("3_status")
+kind = 1
+seconds = 0.8
+damage = 2
+stop_time = 0.5
+jump = 110.0
+
+[sub_resource type="Resource" id="level_2"]
+script = ExtResource("2_level")
+gunfire = &"shotgun_arc"
+credits = 130
+scrap = 5
+note = "電會跳到旁邊另一台機器。"
+localized_notes = Dictionary[String, String]({"en": "The shock jumps to another machine nearby.", "ja": "電気が近くの機械にも飛ぶ。"})
+stats = Dictionary[StringName, float]({&"pellets": -1.0})
+status = SubResource("status_2")
+
+[sub_resource type="Resource" id="status_3"]
+script = ExtResource("3_status")
+kind = 1
+seconds = 0.8
+damage = 2
+stop_time = 0.5
+jump = 110.0
+wet_people = true
+
+[sub_resource type="Resource" id="level_3"]
+script = ExtResource("2_level")
+gunfire = &"shotgun_arc"
+credits = 210
+scrap = 8
+note = "下雨時，人也會被電停。"
+localized_notes = Dictionary[String, String]({"en": "In the rain, people are stopped too.", "ja": "雨の中では、人も感電して止まる。"})
+stats = Dictionary[StringName, float]({&"pellets": -1.0})
+status = SubResource("status_3")
+
+[resource]
+script = ExtResource("1_part")
+id = &"spread_fork"
+owner = &"spread"
+slot = &"muzzle"
+order = 30
+display_name = "電叉口"
+localized_names = Dictionary[String, String]({"en": "Shock Fork", "ja": "電極マズル"})
+good = "打中的機器會停一下。"
+localized_goods = Dictionary[String, String]({"en": "Machines you hit stop for a moment.", "ja": "当たった機械が一瞬止まる。"})
+bad = "對人的傷害比較低。"
+localized_bads = Dictionary[String, String]({"en": "Does less damage to people.", "ja": "人へのダメージは低い。"})
+school = &"shock"
+rarity = 1
+levels = Array[ExtResource("2_level")]([SubResource("level_1"), SubResource("level_2"), SubResource("level_3")])

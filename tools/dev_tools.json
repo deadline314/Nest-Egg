@@ -29,7 +29,7 @@
    "id": "heavy_shot_trial",
    "name": "重招試玩",
    "scene": "res://tools/dev_jump/heavy_shot_trial.tscn",
-   "tip": "選霰彈槍、步槍或軌道槍，直接站到為那一招準備的場地；全部打倒後自動重來，不寫存檔"
+   "tip": "選霰彈槍、步槍或軌道槍，直接站到為那一招準備的場地；也可以拿霰彈槍換零件；全部打倒後自動重來，不寫存檔"
   },
   {
    "id": "broken_legs_trial",

@@ -22,6 +22,23 @@ static func for_slot(owner: StringName, slot: StringName) -> Array[PartData]:
 	return all().filter(func(part: PartData) -> bool: return part.owner == owner and part.slot == slot)
 
 
+## 那個位置本來就有的零件；沒有就是 null。
+static func stock(owner: StringName, slot: StringName) -> PartData:
+	for part in all():
+		if part.stock and part.owner == owner and part.slot == slot:
+			return part
+	return null
+
+
+## 這把武器有哪些位置已經有零件可換。
+static func slots_with_parts(owner: StringName) -> Array[StringName]:
+	var slots: Array[StringName] = []
+	for part in all():
+		if part.owner == owner and part.slot not in slots:
+			slots.append(part.slot)
+	return slots
+
+
 static func slots_of(weapon: WeaponData) -> Array[StringName]:
 	if weapon == null:
 		return []

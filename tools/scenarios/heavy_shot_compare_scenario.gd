@@ -41,9 +41,6 @@ func run() -> void:
 	player.health.damaged.connect(func(_info: DamageInfo) -> void: _tally["hurt"] += 1)
 	var rows: Array[Dictionary] = []
 	for heavy: bool in [false, true]:
-		if heavy:
-			Progression.add_credits(500)
-			Progression.buy_upgrade(_weapon, Progression.find_upgrade(_weapon.charged.upgrade))
 		for id: String in FIGHTS:
 			var samples: Array[Dictionary] = []
 			for i in RUNS:

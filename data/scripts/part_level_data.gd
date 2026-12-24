@@ -9,7 +9,7 @@ extends Resource
 ## 這一級看得見的那件事，一句。
 @export var note: String = ""
 @export var localized_notes: Dictionary[String, String] = {}
-## 改哪些數字（WeaponTuning.STATS 認得的名字）。
+## 改哪些數字、給什麼本事（WeaponTuning.STATS、TRAITS 認得的名字）。
 @export var stats: Dictionary[StringName, float] = {}
 @export var status: HitStatusData
 ## 槍機才有：按住再放開的那一發。
@@ -33,10 +33,10 @@ func validate() -> PackedStringArray:
 	if note.strip_edges().is_empty():
 		errors.append("note missing")
 	for key in stats:
-		if not WeaponTuning.STATS.has(key):
-			errors.append("stats/%s unknown, use %s" % [key, WeaponTuning.STATS])
-		elif not is_finite(stats[key]) or absf(stats[key]) > 100.0:
-			errors.append("stats/%s outside +/-100" % key)
+		if key not in WeaponTuning.STATS and key not in WeaponTuning.TRAITS:
+			errors.append("stats/%s unknown, use %s" % [key, WeaponTuning.STATS + WeaponTuning.TRAITS])
+		elif not is_finite(stats[key]) or absf(stats[key]) > 1000.0:
+			errors.append("stats/%s outside +/-1000" % key)
 	if status != null:
 		errors.append_array(status.validate())
 	if charged != null:

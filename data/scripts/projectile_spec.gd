@@ -12,7 +12,7 @@ const NUMERIC_LIMITS := {
 	"length": 512.0,
 }
 const INTEGER_LIMITS := {"damage": 10000, "stagger": 1000, "pierce": 512, "guard_pierce": 9,
-	"explosion_damage": 10000}
+	"explosion_damage": 10000, "wear": 10}
 
 @export var source_id: StringName = &""
 
@@ -29,6 +29,8 @@ const INTEGER_LIMITS := {"damage": 10000, "stagger": 1000, "pierce": 512, "guard
 @export var pierce: int = 0
 ## 破甲等級（DamageInfo.guard_pierce）：0 打不穿任何格擋，雷射 1 穿巡檢器格柵，軌道砲 2 穿盾與重裝甲（NE-433）。
 @export_range(0, 9) var guard_pierce: int = 0
+## 打中的部位磨損算幾倍（只影響部位壞得多快，不影響傷害）。
+@export var wear: int = 1
 @export var passes_walls: bool = false
 ## 打中的人整個飛出去（NE-593）；空的＝一般擊退。
 @export var launch: LaunchData

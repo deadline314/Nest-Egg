@@ -16,7 +16,7 @@
 | 遮擋檢查工具 | `godot --path . res://tools/occlusion_probe.tscn -- …`、`tools/run_occlusion.py` | 在 `tools/`，匯出版沒有 | NE-550～552 |
 | 頭目戰直達（選頭目與難度直接開打，不寫存檔） | 除錯版 F5 →「頭目戰直達」；`godot --path . res://tools/dev_jump/boss_jump.tscn -- --jump=<id>`（清單 `tools/dev_jump/boss_fights.json`） | 在 `tools/`，匯出版沒有；F5 選單只在除錯版 | NE-253 |
 | 小遊戲直達（選小遊戲直接打開，不寫存檔） | 除錯版 F5 →「小遊戲直達」；`godot --path . res://tools/dev_jump/minigame_jump.tscn -- --jump=<id>`（清單 `tools/dev_jump/minigames.json`） | 在 `tools/`，匯出版沒有；F5 選單只在除錯版 | NE-562 |
-| 霰彈槍重彈試玩（直接拿著學會重彈的霰彈槍站到試玩場地，不寫存檔） | 除錯版 F5 →「霰彈槍重彈試玩」；`godot --path . res://tools/dev_jump/heavy_shot_trial.tscn`（場地 `tools/dev_jump/heavy_shot_level.tres`） | 在 `tools/`，匯出版沒有；F5 選單只在除錯版 | NE-593 |
+| 重招與霰彈槍零件試玩（直接拿著槍站到試玩場地；換零件那一項會給好錢、材料和撿得到的零件，不寫存檔） | 除錯版 F5 →「重招試玩」；`godot --path . res://tools/dev_jump/heavy_shot_trial.tscn`（場地 `tools/dev_jump/heavy_shot_level.tres`） | 在 `tools/`，匯出版沒有；F5 選單只在除錯版 | NE-593 |
 | 打得壞的部位試玩（對上一隻身上有東西打得壞的敵人，不寫存檔） | 除錯版 F5 →「打得壞的部位試玩」；`godot --path . res://tools/dev_jump/broken_legs_trial.tscn`（清單 `tools/dev_jump/broken_legs.json`） | 在 `tools/`，匯出版沒有；F5 選單只在除錯版 | NE-604 |
 | 能力全部都有／照進度（切換這一輪的能力和武器） | 除錯版 F5 →「能力全部都有／照進度」（`autoload/dev_menu.gd`） | F5 選單只在除錯版而且讀得到 `tools/dev_tools.json` 時啟用。玩完一次後新遊戲頁出現的「一開始就全部都有」是正式功能，不用屏蔽 | NE-636 |
 | 舊示範關卡 | `data/levels/level_01.tres`、`level_02.tres`（開發用的關卡入口） | **上線前要確認**：正式選單與章節流程進不去，或從匯出排除 | 舊資料 |

@@ -458,10 +458,11 @@ func _test_upgrades() -> void:
 	check(tuned.reload_time < rifle.reload_time and tuned.reload_time >= rifle.reload_time * 0.4, "reload is faster but bounded")
 	check(tuned.random_spread_degrees < rifle.random_spread_degrees, "spread is reduced")
 	check(rifle.magazine_size == 30, "original weapon data is never modified")
-	# 散霧槍的固定散佈角也會減少。
+	# 散霧槍的穩定槍管換成了收束口（零件）：舊的買不到，裝上收束口鐵砂會集中。
 	var spread := load(SPREAD_PATH) as WeaponData
 	Progression.add_credits(1000)
-	Progression.buy_upgrade(spread, _upgrade(BARREL_ID))
+	check(not Progression.buy_upgrade(spread, _upgrade(BARREL_ID)), "the replaced barrel upgrade is no longer sold for the shotgun")
+	check(PartShop.buy(&"spread_choke"), "the narrow muzzle can be bought instead")
 	check(Progression.tuned(spread).spread_degrees < spread.spread_degrees, "pellet spread is reduced")
 	check(Progression.upgrades_for(cannon).is_empty() or not Progression.upgrades_for(cannon).any(func(u: WeaponUpgradeData) -> bool: return u.effect == WeaponUpgradeData.Effect.MAGAZINE), "magazine-less weapons are not offered a magazine upgrade")
 	_fresh()

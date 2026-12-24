@@ -29,13 +29,7 @@ func run() -> void:
 	AimInput.set_virtual_gamepad(_player, true)
 	AimInput.restore_direction(Vector2.RIGHT)
 	_player.loadout.equip(_weapon)
-	await _reset(136.0)
-	await _hold(1.3)
-	check(_ammo() == 3, "沒學會時按住照舊連發（剩 %d 發）" % _ammo())
-	var old := Progression.prepare_install(Progression.snapshot())
-	check(not old.has("error") and not Progression.has_upgrade(_weapon, _weapon.charged.upgrade), "沒有這一招的舊存檔照常讀取：%s" % old.get("error", ""))
-	Progression.add_credits(500)
-	check(Progression.buy_upgrade(_weapon, Progression.find_upgrade(_weapon.charged.upgrade)), "重彈可以買")
+	check(_player.charged.move() != null, "拿到槍就會重彈，不用買")
 	await _test_hold_and_release()
 	await _test_cancels()
 	await _test_weaker_push()
@@ -59,11 +53,6 @@ func run() -> void:
 func _test_data() -> void:
 	check(_weapon.validate().is_empty(), "霰彈槍的資料合理：%s" % _weapon.validate())
 	check(_weapon.charged.hold_time >= _weapon.fire_interval, "蓄好時上一發的間隔已經過了")
-	var upgrade := Progression.find_upgrade(_weapon.charged.upgrade)
-	check(upgrade != null and upgrade.optional_purchase and upgrade.applies_to(_weapon), "重彈是選買的技巧")
-	check(not upgrade.applies_to(load("res://data/weapons/pistol.tres") as WeaponData), "其他槍沒有這一招")
-	for language: String in ["en", "ja"]:
-		check(upgrade.localized_descriptions.has(language) and upgrade.localized_names.has(language), "重彈有 %s 說明" % language)
 
 
 func _ammo() -> int:

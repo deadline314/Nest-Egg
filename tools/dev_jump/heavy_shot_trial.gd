@@ -6,6 +6,8 @@ extends BossJump
 ##   匯出版沒有 tools/，這個入口不存在。
 
 const AGAIN_AFTER := 3.0
+const CREDITS := 5000
+const MATERIALS := Vector2i(99, 9)
 
 var _clear_time := 0.0
 
@@ -30,6 +32,12 @@ func _arrived(_target_node: Node2D) -> void:
 	if upgrade != null and not Progression.has_upgrade(weapon, upgrade.id):
 		Progression.add_credits(upgrade.cost)
 		Progression.buy_upgrade(weapon, upgrade)
+	if _fight.get("parts", false) and Progression.parts.owned_ids().is_empty():  # 重來時裝著的零件還在
+		Progression.add_credits(CREDITS)
+		PartShop.add_materials(MATERIALS.x, MATERIALS.y)
+		for part in PartCatalog.all():
+			if part.owner == weapon.id and not part.sold:
+				PartShop.grant(part.id)
 	level.player.loadout.select(level.player.loadout.equip(weapon))
 	if _fight.has("column"):
 		level.player.teleport_to(level._layout.cell_to_feet(int(_fight["column"]), 21))
@@ -46,6 +54,6 @@ func _physics_process(delta: float) -> void:
 			_clear_time = 0.0
 			return
 	_clear_time += delta
-	if _clear_time >= AGAIN_AFTER:
+	if _clear_time >= float(_fight.get("again_after", AGAIN_AFTER)):
 		_clear_time = 0.0
 		_on_retry()

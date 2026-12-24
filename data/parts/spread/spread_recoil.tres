@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="PartData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/part_data.gd" id="1_part"]
+[ext_resource type="Script" path="res://data/scripts/part_level_data.gd" id="2_level"]
+
+[sub_resource type="Resource" id="level_1"]
+script = ExtResource("2_level")
+note = "落地前可以推一次。"
+localized_notes = Dictionary[String, String]({"en": "Works once before you land.", "ja": "着地するまでに1回飛べる。"})
+stats = Dictionary[StringName, float]({&"air_push": 300.0, &"ground_push": 160.0, &"air_kicks": 1.0})
+
+[sub_resource type="Resource" id="level_2"]
+script = ExtResource("2_level")
+credits = 150
+scrap = 6
+note = "往下開槍，會先停止掉落。"
+localized_notes = Dictionary[String, String]({"en": "Firing down stops your fall first.", "ja": "下に撃つと、まず落下が止まる。"})
+stats = Dictionary[StringName, float]({&"air_push": 300.0, &"ground_push": 160.0, &"air_kicks": 1.0, &"air_brake": 1.0})
+
+[sub_resource type="Resource" id="level_3"]
+script = ExtResource("2_level")
+credits = 220
+scrap = 10
+note = "落地前可以推兩次。"
+localized_notes = Dictionary[String, String]({"en": "Works twice before you land.", "ja": "着地するまでに2回飛べる。"})
+stats = Dictionary[StringName, float]({&"air_push": 300.0, &"ground_push": 160.0, &"air_kicks": 2.0, &"air_brake": 1.0})
+
+[sub_resource type="Resource" id="level_4"]
+script = ExtResource("2_level")
+credits = 260
+scrap = 14
+factory = 1
+note = "開槍時，背後的人會被推開。"
+localized_notes = Dictionary[String, String]({"en": "Firing also shoves whoever is behind you.", "ja": "撃つと、後ろの相手も押しのける。"})
+stats = Dictionary[StringName, float]({&"air_push": 300.0, &"ground_push": 160.0, &"air_kicks": 2.0, &"air_brake": 1.0, &"back_blast": 170.0})
+
+[resource]
+script = ExtResource("1_part")
+id = &"spread_recoil"
+owner = &"spread"
+slot = &"stock"
+order = 10
+display_name = "反衝托"
+localized_names = Dictionary[String, String]({"en": "Crane Spring", "ja": "クレーンのばね"})
+good = "在空中開槍，會把自己往後推。"
+localized_goods = Dictionary[String, String]({"en": "Firing in the air pushes you backward.", "ja": "空中で撃つと、自分が後ろへ飛ぶ。"})
+bad = "站在地上開槍也會退半步。"
+localized_bads = Dictionary[String, String]({"en": "Firing on the ground pushes you back half a step.", "ja": "地上で撃っても半歩下がる。"})
+school = &"brawl"
+rarity = 3
+sold = false
+levels = Array[ExtResource("2_level")]([SubResource("level_1"), SubResource("level_2"), SubResource("level_3"), SubResource("level_4")])

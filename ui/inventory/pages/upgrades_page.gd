@@ -60,8 +60,12 @@ func _add_part_entries(entries: Array[InventoryEntry], weapon: WeaponData) -> vo
 		for part in PartCatalog.for_slot(weapon.id, slot):
 			var acts: Array[StringName] = [&"buy"]
 			var level := Progression.parts.level(part.id)
+			if level == 0 and not part.sold:
+				continue  # 只能撿到的，拿到才列出來
 			if level > 0:
 				acts = [&"fit"]
+			if part.stock and Progression.parts.fitted(weapon.id, slot) == part.id:
+				acts.clear()  # 本來就有的拆不下來
 			if level > 0 and level < part.levels.size():
 				acts.append(&"upgrade")
 			if level > 1:

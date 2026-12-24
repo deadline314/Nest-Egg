@@ -369,6 +369,7 @@ func _make_damage() -> DamageInfo:
 	info.is_projectile = true
 	info.guard_pierce = spec.guard_pierce
 	info.launch = spec.launch
+	info.wear = spec.wear
 	if spec.status != null and (spec.status.reach <= 0.0 or _flown <= spec.status.reach):
 		info.status = spec.status
 	info.heavy = spec.breaks_parts or spec.pierces_wall

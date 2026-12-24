@@ -22,6 +22,10 @@ const SCHOOLS: Array[StringName] = [&"", &"burn", &"shock", &"dismantle", &"braw
 @export var localized_bads: Dictionary[String, String] = {}
 @export var school: StringName = &""
 @export var rarity: Rarity = Rarity.USED
+## 槍本來就有的：不用買，那個位置空著就是它。
+@export var stock: bool = false
+## 店裡買得到；孤品只能撿到。
+@export var sold: bool = true
 @export var levels: Array[PartLevelData] = []
 ## 是哪個零件的改良版；拿到時舊的收走、投資全退。
 @export var improves: StringName = &""

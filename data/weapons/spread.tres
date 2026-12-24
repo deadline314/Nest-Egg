@@ -28,7 +28,6 @@ ammo_icon = &"shell"
 
 [sub_resource type="Resource" id="charged"]
 script = ExtResource("3_charged")
-upgrade = &"technique_spread"
 shot = SubResource("heavy")
 
 [resource]

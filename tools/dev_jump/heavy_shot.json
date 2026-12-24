@@ -1,5 +1,5 @@
 {
- "_說明": "重招試玩（NE-593、NE-648）。weapon：拿哪把槍；column：站在第幾格；hint：怎麼用，一句。",
+ "_說明": "重招試玩（NE-593、NE-648）。weapon：拿哪把槍；column：站在第幾格；parts：錢、材料和撿得到的零件都給好；again_after：倒完幾秒後重來；hint：怎麼用，一句。",
  "fights": [
   {
    "id": "heavy_shot",
@@ -8,6 +8,16 @@
    "place": "場地",
    "weapon": "res://data/weapons/spread.tres",
    "hint": "按住，放開打出重彈 {shoot}"
+  },
+  {
+   "id": "shotgun_parts",
+   "name": "霰彈槍：換零件",
+   "level": "res://tools/dev_jump/heavy_shot_level.tres",
+   "place": "場地",
+   "weapon": "res://data/weapons/spread.tres",
+   "parts": true,
+   "again_after": 8,
+   "hint": "敵人倒完，打開背包的改裝頁換零件 {inventory}"
   },
   {
    "id": "rifle_long",

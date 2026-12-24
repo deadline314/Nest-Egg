@@ -3,12 +3,14 @@ extends RefCounted
 ## 零件的買、升、退、換上與配置（NE-641、NE-643、NE-645）。每個動作先把錢、材料、等級全部改完才通知，
 ## 存檔只會看到做完或還沒做。*_block 先問為什麼不行，選單用來灰掉並說原因。
 
-enum Block { NONE, MISSING, OWNED, NOT_OWNED, TOP_LEVEL, NOTHING_PAID, FOUND, SHORT_CREDITS, SHORT_SCRAP, SHORT_FACTORY, WALLET_FULL, EMPTY }
+enum Block { NONE, MISSING, OWNED, NOT_OWNED, TOP_LEVEL, NOTHING_PAID, FOUND, SHORT_CREDITS, SHORT_SCRAP, SHORT_FACTORY, WALLET_FULL, EMPTY, NOT_SOLD }
 
 
 static func buy_block(id: StringName) -> Block:
 	if PartCatalog.find(id) == null:
 		return Block.MISSING
+	if not PartCatalog.find(id).sold:
+		return Block.OWNED if _parts().owns(id) else Block.NOT_SOLD
 	return Block.OWNED if _parts().owns(id) else _price_block(PartCatalog.find(id).at_level(1).price())
 
 

@@ -120,7 +120,7 @@ func _run() -> void:
 		await _run_item_inventory()
 		get_tree().quit()
 		return
-	if _scenario in ["chapter_roster", "strike_placement", "part_trial"]:
+	if _scenario in ["chapter_roster", "strike_placement", "part_trial", "part_show"]:
 		var capture_scenario: Node = load("res://tools/scenarios/%s_scenario.gd" % _scenario).new()
 		capture_scenario.out_dir = _out_dir
 		add_child(capture_scenario)

@@ -138,8 +138,16 @@ const LATENCY_ACTIONS: Array[StringName] = [&"shoot", &"melee", &"jump", &"dash"
 var _dash_left := 0.0
 var _dash_cooldown_left := 0.0
 var _air_dash_used := false
+## 這次離地之後已經用槍把自己推開幾次（零件的 air_kicks）。
+var _air_kicks := 0
+## 每把槍自己的下一發什麼時候好（武器 id → 物理格）；換到能快拔的槍時用。
+var _shot_due: Dictionary[StringName, int] = {}
 var _air_jump_used := false
 var _fire_cooldown_left := 0.0
+## 槍托零件往下開槍最多把人抬多快：和原本的重彈一樣，不讓零件跳過關卡用高度擋住的地方。
+const SPRING_LIFT := 230.0
+const BLAST_REACH := 46.0
+const BLAST_IMPACT := 3.0
 enum MeleePhase { NONE, WINDUP, ACTIVE, RECOVERY }
 ## 近戰模組（NE-277）。下面的 _melee_* 是舊名稱的轉接（測試與工具沿用），資料都在模組裡。
 var melee := MeleeModule.new(self)
@@ -304,6 +312,7 @@ func _ready() -> void:
 		var weapon := loadout.active_weapon()
 		reload_track.begin(weapon.id if weapon != null else &""))
 	loadout.reload_cancelled.connect(reload_track.cancel)
+	loadout.weapon_switched.connect(_quick_draw)
 	loadout.weapon_switched.connect(func() -> void: WeaponSounds.play(loadout.active_weapon(), &"equip", -6.0))
 	loadout.reload_finished.connect(_on_reload_finished)
 	loadout.restore(_loadout_snapshot, tuning.default_weapon)
@@ -645,6 +654,7 @@ func _process_normal(delta: float) -> void:
 	if on_floor:
 		_coyote_left = InputFeel.window("coyote", tuning.coyote_time)
 		_air_dash_used = false
+		_air_kicks = 0
 		_air_jump_used = false
 	if Input.is_action_just_pressed(&"jump"):
 		_jump_buffer_left = InputFeel.window("jump_buffer", tuning.jump_buffer)
@@ -886,6 +896,7 @@ func _try_fire(shot: WeaponData = null) -> bool:
 	if melee.is_active():
 		melee.end(false)
 	_fire_cooldown_left = weapon.fire_interval / rate
+	_shot_due[held.id] = Engine.get_physics_frames() + ceili(_fire_cooldown_left * Engine.physics_ticks_per_second)
 	InputFeel.resolve(&"shoot")
 	WeaponSystem.fire(weapon, muzzle, direction, Combat.Team.PLAYER, 1.0, aim_bloom * AIM_BLOOM_MAX_DEGREES)
 	aim_bloom = minf(1.0, aim_bloom + weapon.bloom_per_shot)
@@ -899,11 +910,55 @@ func _try_fire(shot: WeaponData = null) -> bool:
 	Sfx.play(weapon.fire_sound, -6.0, 0.06, 0, LOW_AMMO_PITCH if _is_low_ammo(held) else 1.0, rate)
 	HitSpace.shot_fired()
 	EventBus.player_shot.emit(muzzle)
-	if weapon.recoil > 0.0:
-		velocity -= direction * weapon.recoil * (1.0 if not is_on_floor() else 0.3)
+	_kick_back(weapon, held, direction)
 	_visual.notify_fired(look)
 	InputBindings.vibrate(0.18, 0.08, 0.05)
 	return true
+
+
+## 開槍把人往後推：空中全額、站著三成。槍托零件在空中能把人整個推開（落地前有次數，只有第一槍能往上抬），站著也會退半步。
+func _kick_back(weapon: WeaponData, held: WeaponData, direction: Vector2) -> void:
+	var push := weapon.recoil * (0.3 if is_on_floor() else 1.0)
+	var kicks := int(WeaponTuning.trait_of(held, &"air_kicks"))
+	var highest := -INF
+	if is_on_floor():
+		push = maxf(push, WeaponTuning.trait_of(held, &"ground_push"))
+	elif kicks > 0:
+		highest = minf(velocity.y, -SPRING_LIFT if _air_kicks == 0 else 0.0)
+		if _air_kicks < kicks:
+			push = maxf(push, WeaponTuning.trait_of(held, &"air_push"))
+			if WeaponTuning.trait_of(held, &"air_brake") > 0.0 and direction.y > 0.0:
+				velocity.y = minf(velocity.y, 0.0)
+		_air_kicks += 1
+	velocity -= direction * push
+	velocity.y = maxf(velocity.y, highest)
+	if WeaponTuning.trait_of(held, &"back_blast") > 0.0:
+		_blast_behind(direction, WeaponTuning.trait_of(held, &"back_blast"))
+
+
+## 槍托噴的氣：把緊貼在背後的人推開，讓他站不穩。
+func _blast_behind(direction: Vector2, push: float) -> void:
+	var back := global_position + Vector2(0.0, -SHOULDER_HEIGHT * 0.7) - direction * 14.0
+	Fx.dust(back, 5, 60.0)
+	for node in get_tree().get_nodes_in_group(&"enemies"):
+		var enemy := node as Enemy
+		if enemy == null or enemy.is_dying():
+			continue
+		var away := enemy._center() - back
+		if away.length() > BLAST_REACH or away.dot(direction) > 0.0:
+			continue
+		var info := DamageInfo.create(1, Combat.Team.PLAYER, &"player_spread", -direction * push)
+		info.origin = back
+		info.impact = BLAST_IMPACT
+		enemy.hurtbox.receive(info)
+
+
+## 換到能快拔的槍：不用等上一把的間隔，但自己上一發的間隔照算。
+func _quick_draw() -> void:
+	var weapon := loadout.active_weapon()
+	if WeaponTuning.trait_of(weapon, &"quick_draw") > 0.0:
+		var due: int = _shot_due.get(weapon.id, 0) - Engine.get_physics_frames()
+		_fire_cooldown_left = minf(_fire_cooldown_left, maxf(0.0, float(due) / Engine.physics_ticks_per_second))
 
 
 func _try_dash(input_x: float) -> void:
@@ -920,7 +975,8 @@ func _try_dash(input_x: float) -> void:
 	end_pull()  # 衝刺能掙脫鎖鏈
 	if melee.is_active():
 		melee.end(false)
-	loadout.cancel_reload()
+	if WeaponTuning.trait_of(loadout.active_weapon(), &"dash_reload") <= 0.0:
+		loadout.cancel_reload()
 	# 衝刺方向以移動輸入為準（可往後閃），沒有輸入時朝面向。
 	_dash_dir = (1 if input_x > 0.0 else -1) if absf(input_x) > 0.2 else facing
 	if not is_on_floor():
