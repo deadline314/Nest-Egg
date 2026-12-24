@@ -11,6 +11,7 @@ uniform vec2 water = vec2(0.0);     // 水面從哪一列開始、到哪一列�
 uniform float water_sway = 5.0;
 uniform vec4 steam = vec4(0.0);     // 蒸汽的中心與半徑（貼圖像素）
 uniform float blur = 0.0;           // 放射模糊：離中心多遠就拉多長
+uniform float soft = 0.0;           // 失焦：糊掉的半徑（貼圖像素）
 uniform vec2 blur_centre = vec2(0.5);
 uniform vec3 tint = vec3(1.0);
 uniform float stripes = 0.0;        // 1＝當倒影用：碎成橫條，越遠越淡
@@ -51,6 +52,13 @@ void fragment() {
 			c += texture(TEXTURE, from / size + step_uv * float(i));
 		}
 		c /= 8.0;
+	}
+	if (soft > 0.0) {
+		for (int i = 0; i < 20; i++) {
+			float turn = float(i) * 2.39996;
+			c += texture(TEXTURE, (from + vec2(cos(turn), sin(turn)) * soft * sqrt((float(i) + 0.5) / 20.0)) / size);
+		}
+		c /= 21.0;
 	}
 	c.rgb *= tint * shine;
 	if (stripes > 0.0) {

@@ -7,8 +7,13 @@ const FRAME := Vector2(1920.0, 1080.0)
 const ART := "res://art/film/opening/"
 const PLATE := preload("res://game/cutscene/film/film_plate.gdshader")
 const RAIN_TILT := -0.08
+## 凜的鞋底最亮只到定格的七成。
+const SOLE_TOP := 0.7
 
 var seconds := 10.0
+## 跟前後鏡頭之間要不要從黑裡淡出淡入；同一段動作裡直接接過去。
+var fade_in := true
+var fade_out := true
 var time := 0.0
 
 
@@ -129,3 +134,10 @@ static func rain_rings(canvas: CanvasItem, t: float, area: Rect2, count: int, co
 		var down := pick(seed_at, salt + 2)
 		var at := area.position + Vector2(pick(seed_at, salt + 3), down * down) * area.size
 		ring(canvas, at, lerpf(9.0, 34.0, down), fposmod(turn, 1.0), color, 0.18, 1.6)
+
+
+## 鞋底接觸不良：亮著、抖兩下、暗掉一下又回來。0～1。
+static func sole_light(t: float) -> float:
+	var turn := fposmod(t, 1.9)
+	var on := 1.0 if turn < 1.15 or (turn > 1.24 and turn < 1.31) or turn > 1.62 else 0.12
+	return on * (0.92 + 0.08 * sin(t * 23.0))

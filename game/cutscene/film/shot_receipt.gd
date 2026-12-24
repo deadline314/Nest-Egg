@@ -1,5 +1,5 @@
 extends FilmShot
-## 鏡 6：收據漂到凜的靴子前面，她撿起來看，再抬頭看最上面那道照不下來的陽光。
+## 鏡 6 後段：她看完收據，抬頭看最上面那道照不下來的陽光。
 
 const SIZE := 0.44
 const RIN := Vector2(537.0, 275.0)      ## 她那張原稿的左上角放在畫面哪裡
@@ -8,7 +8,6 @@ const TIE := Vector2(410, 165)
 const SOLE := Vector2(268, 1275)
 const SLAB_WATER := 980.0
 const PINK := Color(1.0, 0.12, 0.66)
-const SOLE_TOP := 0.7                   ## 鞋底最亮只到定格的七成
 const STALL := Vector4(62.0, 560.0, 90.0, 170.0)
 
 var _camera: Node2D
@@ -25,6 +24,8 @@ var _spill: Sprite2D
 
 func _build() -> void:
 	seconds = 5.0
+	fade_in = false
+	fade_out = false
 	_camera = Node2D.new()
 	add_child(_camera)
 	_street = plate(_camera, "s6_bg")
@@ -45,13 +46,6 @@ func _build() -> void:
 	_halo = lamp(_camera, RIN + SOLE * SIZE, Vector2(120, 100), PINK)
 	_spill = lamp(_camera, Vector2(RIN.x + SOLE.x * SIZE, SLAB_WATER + 40.0), Vector2(44, 70), PINK)
 	sketch(_camera, _paint_near)
-
-
-## 鞋底接觸不良：亮著、抖兩下、暗掉一下又回來。0～1。
-static func sole_light(t: float) -> float:
-	var turn := fposmod(t, 1.9)
-	var on := 1.0 if turn < 1.15 or (turn > 1.24 and turn < 1.31) or turn > 1.62 else 0.12
-	return on * (0.92 + 0.08 * sin(t * 23.0))
 
 
 func _show(t: float) -> void:

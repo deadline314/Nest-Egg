@@ -5,7 +5,10 @@ extends Node2D
 const SHOTS: Array[Script] = [
 	preload("res://game/cutscene/film/shot_fall.gd"),
 	preload("res://game/cutscene/film/shot_carry.gd"),
+	preload("res://game/cutscene/film/shot_drift.gd"),
+	preload("res://game/cutscene/film/shot_read.gd"),
 	preload("res://game/cutscene/film/shot_receipt.gd"),
+	preload("res://game/cutscene/film/shot_pocket.gd"),
 ]
 const FADE := 0.55       ## 鏡頭之間從黑裡淡出淡入
 
@@ -40,6 +43,8 @@ func show_at(t: float) -> void:
 			for child in shot.find_children("*", "Node2D", true, false):
 				if child.get_script() == null and child.get_class() == "Node2D":
 					(child as Node2D).queue_redraw()
-			var black := maxf(0.0 if i == 0 else 1.0 - smoothstep(0.0, FADE, local), smoothstep(shot.seconds - FADE, shot.seconds, local) if last or i > 0 else 0.0)
+			var dark_in := 1.0 - smoothstep(0.0, FADE, local) if shot.fade_in and i > 0 else 0.0
+			var dark_out := smoothstep(shot.seconds - FADE, shot.seconds, local) if shot.fade_out and i > 0 else 0.0
+			var black := maxf(dark_in, dark_out)
 			_dark.color = Color(0.008, 0.014, 0.026, black)
 		start += shot.seconds
