@@ -26,19 +26,19 @@ const STANCES := {
 	&"cover": {"pose": &"idle", "back": Vector2(14, -45), "hold": &"back", "tilt": 0.35},
 	&"undress": {"pose": &"idle", "front": Vector2(5, -40), "back": Vector2(3, -41), "hold": &"", "tilt": 0.0},
 	&"lay": {"pose": &"stoop", "front": Vector2(12, -23), "back": Vector2(10, -22), "hold": &"", "tilt": 0.0},
-	&"give": {"pose": &"low_kneel", "front": Vector2(13, -20), "hold": &"", "tilt": 0.0},
+	&"give": {"pose": &"low_kneel", "front": Vector2(13, -20), "back": Vector2(15, -17), "hold": &"", "lantern_at": Vector2(-15.0, -11.6), "closed_tilt": 1.05, "tilt": 0.0},
 }
 ## 扛著人時，她的腰擱在肩膀前緣、比肩關節高一點。
 const ON_SHOULDER := Vector2(5.0, -4.0)
 const UMBRELLA := {"whole": ["res://art/environment/scene_props/bian_carry/bian_umbrella_open.png", Rect2(), 59.0],
 	"broken": ["res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__broken_umbrella.png", Rect2(), 54.0]}
-const CLOSED := ["res://art/environment/scene_props/bian_carry/bian_umbrella_closed.png", Rect2(), 10.0]
+const CLOSED := ["res://art/environment/scene_props/bian_carry/bian_umbrella_closed.png", Rect2(), 8.3]
 const LANTERN_ART := "res://art/environment/scene_props/bian_carry/bian_lantern.png"
-const LANTERN_AT := Vector2(-5.5, -31.0)
+const LANTERN_AT := Vector2(-2.0, -30.0)
 const HANDLE_FROM := 0.845   ## 傘圖從這裡以下是握把
 const LANTERN_WIDTH := 5.45
 const LANTERN_COLOR := Color(1.0, 0.7, 0.36)
-const LANTERN_ENERGY := 0.7
+const LANTERN_ENERGY := 1.5
 ## 燈籠紙的亮度：不要亮成一顆黃球。
 const LANTERN_TINT := Color(0.5, 0.42, 0.38)
 const CANOPY_REACH := 31.0   ## 傘面中心離握把多遠
@@ -292,17 +292,18 @@ func _process(delta: float) -> void:
 		# 收起來的傘掛在手肘後面
 		var hip := actor.rig.bone(&"hip")
 		_closed.global_position = hip.global_position + Vector2(-6.0 * side, -14.0)
-		_closed.rotation = 0.22 * side + actor.rig.bone(&"chest").rotation * 0.4
+		_closed.rotation = float(entry.get("closed_tilt", 0.22)) * side + actor.rig.bone(&"chest").rotation * 0.4
 	var speed := (actor.position.x - _last_x) / maxf(delta, 0.001)
 	_last_x = actor.position.x
 	_swing = lerpf(_swing, clampf(-speed * 0.004, -0.5, 0.5) + 0.06 * sin(Time.get_ticks_msec() * 0.004), minf(1.0, delta * 6.0))
-	_lantern.position = actor.position + Vector2(LANTERN_AT.x * side, LANTERN_AT.y)
+	var rest: Vector2 = entry.get("lantern_at", LANTERN_AT)   # 蹲下時放在腳邊
+	_lantern.position = actor.position + Vector2(rest.x * side, rest.y)
 	var lamp_hand: StringName = entry.get("lantern", &"")   # 手空著就提在手上，不然掛在腰上
 	if lamp_hand != &"":
 		var held := actor.hand_contact_global(lamp_hand)
 		if held.is_finite():
 			_lantern.global_position = held
-	_lantern.rotation = _swing
+	_lantern.rotation = 0.0 if entry.has("lantern_at") else _swing
 	_body_box.position = actor.position + Vector2(0, -24)
 	_lantern_box.position = _lantern.position + Vector2(0, 7)
 	_canopy_box.global_position = canopy()
