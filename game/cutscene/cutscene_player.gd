@@ -1124,6 +1124,8 @@ func _move_job(reference: WeakRef, id: StringName, step: Dictionary) -> void:
 		tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 		tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	var duration := maxf(.01, float(step.get("time", 1.0)) - turned)
+	if move_pose == &"walk" and not actor.holding_stage():
+		duration = maxf(duration, walk_time(absf(target.x - actor.position.x) / maxf(1.0, actor.walk_speed())))
 	var publication := preload("res://game/cutscene/cutscene_move_clock.gd").new(self, actor, target, duration, speed, physics_clock, passive_pose, bool(step.get("ground_follows", false)), _move_ease(actor, move_pose, step, duration))
 	tween.tween_method(publication.publish, 0.0, 1.0, duration)
 	tween.tween_callback(publication.complete.bind(then_pose))
@@ -1144,6 +1146,12 @@ func _move_job(reference: WeakRef, id: StringName, step: Dictionary) -> void:
 ## 走路起步與停下要多久才到平常的速度（秒），最多佔全程的幾成。
 const WALK_EASE := 0.35
 const WALK_EASE_SHARE := 0.22
+
+
+## 走這段路連起步與停下至少要幾秒；seconds 是一直用最快的走法要多久。
+## 劇本給的時間不夠時就晚一點到，不會為了準時邁出腿搆不到的步子；真的要趕路的寫 pose: run。
+static func walk_time(seconds: float) -> float:
+	return minf(seconds + WALK_EASE, seconds / (1.0 - WALK_EASE_SHARE))
 
 
 ## 走、跑的人起步加速、停下減速；手扶著擔架、門這類舞台上的東西時等速，才跟得上它。

@@ -9442,14 +9442,14 @@
       722,
       296.0
      ],
-     "time": 3.4,
+     "time": 4.4,
      "pose": "walk",
      "then": "idle",
      "wait": false
     },
     {
      "do": "wait",
-     "time": 3.4
+     "time": 4.4
     },
     {
      "do": "prop_release",
@@ -10103,7 +10103,7 @@
       722,
       296.0
      ],
-     "time": 3.4,
+     "time": 3.6,
      "pose": "walk",
      "then": "idle",
      "wait": false
@@ -10122,7 +10122,7 @@
     },
     {
      "do": "wait",
-     "time": 3.4
+     "time": 3.6
     },
     {
      "do": "remove",
@@ -11786,7 +11786,7 @@
       348.0,
       296.0
      ],
-     "time": 1.5,
+     "time": 1.8,
      "pose": "walk",
      "then": "idle",
      "wait": false
@@ -11798,7 +11798,7 @@
       505.0,
       296.0
      ],
-     "time": 1.4,
+     "time": 1.8,
      "pose": "walk",
      "then": "idle",
      "wait": true

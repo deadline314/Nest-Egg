@@ -8,6 +8,7 @@ extends HumanoidAnimator
 
 ## 遠側手臂的姿勢角度在這個範圍內算「垂著」（弧度）。
 const FAR_ARM_HANGING := 0.4
+const FAR_ARM_RAISED := 0.8  ## 到這裡就完全照姿勢資料
 ## Wrist offsets from the head joint in forearm lengths, near side first.
 const COVER_OFFSETS := [Vector2(0.53, -0.27), Vector2(0.17, -0.47)]
 const COVER_PALM_ANGLES := [-1.28, -1.72]
@@ -73,6 +74,10 @@ var _pose_before := &""  # 過渡的前半段還顯示這個姿勢的零件
 var _parts_pose := &""  # 目前顯示的是哪個姿勢的專屬零件
 var _trans_t := -1.0
 var _trans_def: Dictionary = {}
+var _target_base: Dictionary = {}
+var _across_first := 0  ## 換姿勢時先踏哪隻腳
+var _turn_rise_only := false  ## 前後的位置交給換姿勢的踏步，這裡只把抬著的腳放下
+var _turn_first := -1  ## 踏步時先動哪隻腳；-1＝還沒決定
 var _from_base: Dictionary = {}
 var _base_now: Dictionary = {}
 var _feet_from: Dictionary = {}
@@ -113,6 +118,7 @@ var _turn_t := 1.0
 var _arms_npc := true
 var _arms_mix := 0.0
 var _arms_from: Array[float] = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+var _arms_shown: Array[float] = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]  ## 上一格畫面上的手臂角度
 var _turn_from: Array[Vector2] = [Vector2.ZERO, Vector2.ZERO]  ## 踏步前兩腳的位置（x 含骨盆的偏移，y＝離地）
 var _turn_angles: Array[float] = [0.0, 0.0]
 var _turn_carry := 0.0  ## 踏步開始那格，骨盆比新站姿低多少，踏完歸零
@@ -129,6 +135,7 @@ var _rest_sag := 0.0
 var _step_keep: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
 var _step_from: Array[float] = [0.0, 0.0]  ## 這次前擺從哪裡（0～1）開始收
 var _planted: Array[float] = [NAN, NAN]  ## 上一格踩著的腳在髖關節前方多遠；沒踩著是 NAN
+var _leaves: Array[float] = [0.0, 0.0]  ## 照上一格的步幅，腳會在髖關節前後哪裡離地
 var _stance_keep: Array[float] = [0.0, 0.0]  ## 停下後腳和站姿差多遠
 var _first_step := false
 var _was_walking := false
@@ -196,13 +203,14 @@ const ARM_EASE_TIME := 0.3
 const NPC_KNEEL_SPEED := 2.0
 const TURN_TIME := 0.4  ## 原地轉身：身體先轉，兩腳一前一後踏過去
 const TURN_DIP := 0.02  ## 踏步時膝蓋鬆多少（腿長比例）
+const TURN_BEND := 0.1  ## 身體轉到側面時膝蓋鬆多少：每窄掉一成，骨盆低腿長的 1%
 const TURN_LEAN := 0.09  ## 剛轉過去時上身還留在後面一點
 const TURN_LIFT := 0.07
 const LEG_UNLOCK_TIME := 0.18
 const STAND_MIDDLE := -0.03  ## 站著時兩腳中點在骨盆前後的位置（大腿長的比例）
 ## 換姿勢時腳要挪超過這個距離（大腿長的比例）就抬起來踏過去，不在地上滑。
 const STEP_FROM := 0.12
-const STEP_LIFT := 0.1
+const STEP_LIFT := 0.12
 const FIST_TIME := 0.12  ## 握起來時手腕轉直要多久
 
 
@@ -293,7 +301,8 @@ func _moving_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -
 		_slow_sag = 0.0
 		_gait_last.clear()
 		var back_first := _rest_offsets[1].x + _rig.rest(LEG_CHAINS[1][0]).x > _rest_offsets[0].x + _rig.rest(LEG_CHAINS[0][0]).x
-		_phase = (START_CYCLE + (0.5 if back_first else 0.0)) * TAU  # 起步：前腳正踩在身體下面、後腳正要跨出去，和站著的樣子最接近，腳不用貼地滑過去
+		var start := START_CYCLE if v.x >= 0.0 else _walk.duty - START_CYCLE + 0.5  # 倒退時反過來：後面的腳踩著，前面的腳往後跨
+		_phase = (start + (0.5 if back_first else 0.0)) * TAU  # 起步：前腳正踩在身體下面、後腳正要跨出去，和站著的樣子最接近，腳不用貼地滑過去
 	var phase := _phase
 	var pose := super._body_pose(delta, input, v, aim_angle)
 	_balance_x = lerpf(_balance_x, 0.0, 1.0 - exp(-6.0 * delta))
@@ -301,6 +310,7 @@ func _moving_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -
 	if _walking:
 		_step_open = move_toward(_step_open, 1.0, delta / STEP_OPEN_TIME)
 		# 提著重物步子會變小，但換腳不快過上限，不然看起來是碎步（起步那一步照樣從小步張開）
+		_walk.set_pace(v.x, _leg_length)
 		var least := 2.0 * absf(v.x) / MAX_WALK_STEPS * lerpf(float(_walk.tune["open"]), 1.0, _step_open)
 		_walk_stride = maxf(_walk.stride(v.x, _leg_length, maxf(_load.x, _load.y), _step_open), least)
 		_phase = phase + v.x * TAU / _walk_stride * delta
@@ -350,9 +360,13 @@ func _posture_pose(delta: float, input: RigInput) -> Dictionary:
 		pose[key] = float(pose.get(key, 0.0)) + float(_base_now[key])
 	# 這個姿勢的遠側手臂只是垂著（上臂、前臂都接近垂直）：改用這副骨架量出來的藏手角度，手才不會從髖前緣探出來（NE-222）。
 	var still := input.npc_pose == &"rest" or bool(_entry(data, "poses", str(input.npc_pose), "stand").get("still", false))
-	if _far_arm_tuck.is_finite() and absf(float(pose.get(&"arm_back_upper", 1.0))) < FAR_ARM_HANGING and absf(float(pose.get(&"arm_back_lower", 1.0))) < FAR_ARM_HANGING:
-		pose[&"arm_back_upper"] = _far_arm_tuck.x
-		pose[&"arm_back_lower"] = _far_arm_tuck.y
+	# 換姿勢時手臂會經過這個範圍：越接近垂著就藏得越多，不能一過線就整隻換角度。
+	if _far_arm_tuck.is_finite():
+		var raised := maxf(absf(float(pose.get(&"arm_back_upper", 1.0))), absf(float(pose.get(&"arm_back_lower", 1.0))))
+		var tuck := 1.0 - smoothstep(FAR_ARM_HANGING, FAR_ARM_RAISED, raised)
+		if tuck > 0.0:
+			pose[&"arm_back_upper"] = lerpf(float(pose.get(&"arm_back_upper", 0.0)), _far_arm_tuck.x, tuck)
+			pose[&"arm_back_lower"] = lerpf(float(pose.get(&"arm_back_lower", 0.0)), _far_arm_tuck.y, tuck)
 	var resting := still
 	var breath_rate := 1.0
 	var extra_breath := 0.0
@@ -426,6 +440,11 @@ func release_gesture() -> void:
 		_life.release_cue()
 
 
+## 用走的最快多快（骨架自己的像素／秒）；再快就要用跑的。
+func walk_speed() -> float:
+	return float(_walk.tune["fastest"]) * _leg_length
+
+
 ## 姿勢切換的進度（0~1，主要動作的緩動後進度；沒有在切換時是 1）。過場演員從座位起身時，用它讓身體落回地面與起身同步。
 func posture_progress() -> float:
 	return _posture_u if _trans_t >= 0.0 else 1.0
@@ -487,7 +506,15 @@ func _post_pose(delta: float, _input: RigInput) -> void:
 	if _body != null and _use_npc:
 		if _gait_w > 0.0:
 			_stop_walking()
-			_choose_stance(offsets)
+			if _trans_t >= 0.0 and _pose_now != &"stand" and not _feet_from.is_empty():
+				# 一停下就彎腰、坐下：不先踏回站姿，直接從這一步的腳踏到新姿勢；抬著的那隻先落
+				_leave_from(_gait_offsets[0].x + drift, _gait_offsets[1].x + drift, false)
+				_across_first = 1 if _gait_offsets[1].y > _gait_offsets[0].y else 0
+				_turn_rise_only = true
+				for i in 2:
+					offsets[i].x = _gait_offsets[i].x
+			else:
+				_choose_stance(offsets)
 		_keep_stance(offsets)
 		sag += _step_turn(offsets, angles, delta)
 	# _place_feet 取「姿勢下沉」與「腳搆得到目標所需的下沉」較大的一個；起身時兩者交叉會讓骨盆突然停住（折角）。
@@ -513,12 +540,14 @@ func _post_pose(delta: float, _input: RigInput) -> void:
 		_leg_lock = move_toward(_leg_lock, 1.0 if settled else 0.0, delta / (LEG_LOCK_TIME if settled else LEG_UNLOCK_TIME))
 		sag_blend = lerpf(lerpf(SAG_BLEND, STAND_SAG_BLEND, standing * soften), STEP_SAG_BLEND, moving)
 		sag_blend = lerpf(sag_blend, SETTLED_SAG_BLEND, _smoother(_leg_lock))
+		# 轉身前先鬆開膝蓋：翻面那一格兩腳換了前後，腿伸直的話骨盆會突然掉一截
+		sag = maxf(sag, (1.0 - _rig.turn_width) * TURN_BEND * _leg_length)
 	for offset in offsets:
 		var need := _leg_length - offset.y - sqrt(maxf(0.0, reach * reach - offset.x * offset.x))
 		sag = _smooth_max(sag, need, sag_blend * _leg_length)
-	if _turn_t < 1.0 and _turn_from_walk:
+	if _turn_t < 1.0:
 		if is_nan(_turn_carry):
-			_turn_carry = _walk_shift - sag
+			_turn_carry = _walk_shift - sag if _turn_from_walk else clampf(_rest_sag - sag, -TURN_DIP * _leg_length, TURN_DIP * _leg_length)
 		sag += _turn_carry * (1.0 - _smoother(_turn_t))
 	# 深蹲會碰到共用的下沉上限 GROUND_MAX_SHIFT：硬夾的話起身時骨盆要等下沉低於上限才突然開始動，這裡先平滑地靠近上限
 	_sag_limit = _deepest(_feet_last)
@@ -608,14 +637,14 @@ func _step_legs(stage_grounded: bool) -> void:
 		return
 	_cycle = fposmod(_phase / TAU, 1.0)
 	var w := smoothstep(0.0, 1.0, _gait_w)
-	var duty: float = _walk.tune["duty"]
+	var duty := _walk.duty
 	var reach := _leg_length * float(_walk.tune["reach"])
 	var offsets: Array[Vector2] = []
 	var angles: Array[float] = []
 	var sag := 0.0
 	for i in LEG_CHAINS.size():
 		var p := fposmod(_cycle + (0.0 if i == 0 else 0.5), 1.0)
-		var stance := p < duty
+		var stance := _on_ground(i, p)
 		if _gait_on and _stance_known and stance and not _was_stance[i]:
 			_footfalls = mini(_footfalls + 1, MAX_PENDING_FOOTFALLS)
 		_was_stance[i] = stance
@@ -624,6 +653,7 @@ func _step_legs(stage_grounded: bool) -> void:
 		offsets.append(at)
 		angles.append(step.z)
 		sag = _smooth_max(sag, _leg_length - at.y - sqrt(maxf(0.0, reach * reach - at.x * at.x)), 0.03 * _leg_length)
+	sag = _smooth_max(sag, _walk.least_sag(_walk_stride, _leg_length, -_ground_y), 0.03 * _leg_length)
 	if _walking and not _was_walking:
 		_slow_sag = _walk_shift - sag
 	sag += _slow_sag * (1.0 - _smoother(_gait_change if _was_walking else 0.0))
@@ -634,10 +664,16 @@ func _step_legs(stage_grounded: bool) -> void:
 	_body.set_twist(cos(_phase) * w * float(_walk.tune["twist"]) * (1.0 - 0.5 * maxf(_load.x, _load.y)))
 
 
+## 這隻腳現在踩著嗎。慢下來時踩地的比例會變長，已經抬起來的腳不能又算回踩著，不然會往回跳一下、多響一聲腳步。
+func _on_ground(i: int, p: float) -> bool:
+	var lifted := _speed >= 0.0 and _was_walking and not _first_step and is_nan(_planted[i])
+	return p < _walk.duty and not (lifted and p > 0.5 * _walk.duty)
+
+
 ## 踩著的腳釘在地上：步幅隨速度變大變小時，步態算出的落腳點會跟著動，差多少就補多少；抬起來以後在這次前擺裡收掉。
 ## 起步的第一步從站著的位置開始，兩隻腳都不會貼地滑過去。
 func _keep_step(i: int, p: float, step: Vector3) -> Vector3:
-	var duty: float = _walk.tune["duty"]
+	var duty := _walk.duty
 	var t := clampf((p - duty) / (1.0 - duty), 0.0, 1.0)
 	if _first_step:
 		_step_keep[i] = Vector3(_rest_offsets[i].x, _rest_offsets[i].y, 0.0) - step
@@ -649,7 +685,7 @@ func _keep_step(i: int, p: float, step: Vector3) -> Vector3:
 		_step_keep[i] = Vector3(_gait_offsets[i].x - (_leg_turn if i == 0 else -_leg_turn), _gait_offsets[i].y, _gait_angles[i]) + _gait_moved[i] - step
 		_step_from[i] = t
 		_planted[i] = NAN
-	if p < duty:
+	if _on_ground(i, p):
 		var flat := _walk.planted(p, _walk_stride) + (_global_pos[LEG_CHAINS[i][0]] as Vector2).x  # 髖關節自己也會前後擺
 		if is_finite(_planted[i]):
 			var limit := STEP_KEEP * _leg_length
@@ -657,13 +693,20 @@ func _keep_step(i: int, p: float, step: Vector3) -> Vector3:
 		elif not _first_step and _was_walking:
 			_step_keep[i] = Vector3.ZERO  # 剛著地：前擺時已經收完
 		_planted[i] = flat
-		_step_from[i] = 0.0
+		_leaves[i] = _walk.planted(duty if _speed >= 0.0 else 0.0, _walk_stride)
+		_step_from[i] = 0.0 if _speed >= 0.0 else 1.0
 		# 高度與角度只有起步那一格有差，踩著時很快收掉
 		_step_keep[i].y = move_toward(_step_keep[i].y, 0.0, 0.3 * _leg_length * _delta)
 		_step_keep[i].z = move_toward(_step_keep[i].z, 0.0, 2.0 * _delta)
 		return step + _step_keep[i]
 	_planted[i] = NAN
-	var swung := clampf((t - _step_from[i]) / maxf(0.05, 1.0 - _step_from[i]), 0.0, 1.0)
+	# 步幅忽然變小（快停下來）時離地點也跟著往前縮：從腳真的離地的地方起步，不會先往回跳
+	var leaves := _walk.planted(duty if _speed >= 0.0 else 0.0, _walk_stride)
+	if not _first_step and _was_walking:
+		_step_keep[i].x -= leaves - _leaves[i]
+	_leaves[i] = leaves
+	# 前擺走了多少；倒退時步伐倒著播，從著地的那一頭往離地的那一頭走
+	var swung := clampf((t - _step_from[i]) / maxf(0.05, 1.0 - _step_from[i]) if _speed >= 0.0 else (_step_from[i] - t) / maxf(0.05, _step_from[i]), 0.0, 1.0)
 	var left := 1.0 - _smoother(swung)
 	var low := 1.0 - _smoother(minf(1.0, swung * 3.0))  # 先抬腳，再往前送
 	return step + _step_keep[i] * Vector3(left, low, low)
@@ -827,6 +870,9 @@ func _step_posture(data: Dictionary, mine: Dictionary, posture: StringName, delt
 		_trans_def = _transition_of(data, _pose_now, posture)
 		_from_base = _base_now.duplicate()
 		_feet_from = _feet_to if _feet_weight > 0.0 else {}
+		_across_first = 0
+		if _stance_keep[0] != 0.0 or _stance_keep[1] != 0.0:  # 腳停在離站姿一點點的地方：從那裡踏過去，不邊彎腰邊滑回來
+			_leave_from(_stance_keep[0], _stance_keep[1], true)
 		_pose_before = _pose_now
 		_pose_now = posture
 		_trans_t = 0.0
@@ -857,6 +903,7 @@ func _step_posture(data: Dictionary, mine: Dictionary, posture: StringName, delt
 		blended[key] = float(_from_base[key]) * (1.0 - u)
 	for key: Variant in target.keys():
 		blended[key] = float(blended.get(key, 0.0)) + float(target[key]) * u
+	_target_base = target
 	var lead: Variant = _trans_def.get("lead", {})
 	if typeof(lead) == TYPE_DICTIONARY:
 		for key: Variant in (lead as Dictionary).keys():
@@ -943,20 +990,25 @@ func _feet_from_height(posture: StringName, feet: Dictionary) -> Dictionary:
 	return _leg_feet[posture]
 
 
-## 換姿勢時腳要到別的地方：先前腳、再後腳，抬起來踏過去；挪一點點的就直接移。
+## 換姿勢時腳要到別的地方：先一腳、再另一腳，抬起來踏過去，同一時間至少一隻腳踩著；挪一點點的不抬。
+## 腳的位置照踩在地上的點算（骨盆在兩個姿勢的前後位置加上資料的 x）：骨盆往後讓的時候腳不跟著滑。
 func _step_across(feet: Dictionary, from: Dictionary, to: Dictionary, raw: float) -> void:
 	var a: Variant = from.get("x")
 	var b: Variant = to.get("x")
 	if not a is Array or not b is Array or (a as Array).size() < 2 or (b as Array).size() < 2:
 		return
+	var thigh := _rig.rest(&"leg_front_lower").length()
+	var start := float(_from_base.get(&"_hip_x", 0.0)) / thigh
+	var finish := float(_target_base.get(&"_hip_x", 0.0)) / thigh
+	var now := float(_base_now.get(&"_hip_x", 0.0)) / thigh
 	var lifts := [0.0, 0.0]
 	for i in 2:
-		var gap := absf(float(b[i]) - float(a[i]))
-		if gap < STEP_FROM:
-			continue
-		var p := clampf((raw - (0.04 if i == 0 else 0.2)) / 0.74, 0.0, 1.0)
-		(feet["x"] as Array)[i] = lerpf(float(a[i]), float(b[i]), _smoother(p))
-		lifts[i] = pow(sin(PI * p), 2.0) * STEP_LIFT * minf(1.0, gap / 0.5)
+		var gap := absf(float(b[i]) + finish - float(a[i]) - start)
+		var p := clampf((raw - (0.08 if i == _across_first else 0.26)) / 0.74, 0.0, 1.0)
+		(feet["x"] as Array)[i] = lerpf(float(a[i]) + start, float(b[i]) + finish, _smoother(p)) - now
+		if gap >= STEP_FROM:
+			# 四次方：腿快打直時抬一點點膝蓋就彎很多，一開始要慢慢抬
+			lifts[i] = pow(sin(PI * p), 4.0) * STEP_LIFT * minf(1.6, gap / 0.35)
 	feet["lift"] = lifts
 
 
@@ -1183,14 +1235,15 @@ func _ease_arms(input: RigInput) -> void:
 	if _use_npc != _arms_npc:
 		_arms_npc = _use_npc
 		_arms_mix = 1.0
+		for i in 6:
+			_arms_from[i] = _arms_shown[i]  # 只走一兩步就停時上一次還沒接完，也從畫面上的角度接
 	_arms_mix = 0.0 if not _rig.weapon_def().is_empty() or input.melee_grip or input.dead else move_toward(_arms_mix, 0.0, _delta / ARM_EASE_TIME)
 	var w := _smoother(_arms_mix)
 	for i in 6:
 		var bone := _rig.bone(ARM_CHAINS[i / 3][i % 3])
 		if w > 0.0:
 			bone.rotation = lerp_angle(bone.rotation, _arms_from[i], w)
-		else:
-			_arms_from[i] = bone.rotation
+		_arms_shown[i] = bone.rotation
 	if w > 0.0:
 		for chain: Array in ARM_CHAINS:
 			_forward_chain(chain)
@@ -1458,8 +1511,11 @@ func _on_turned() -> void:
 		_turn_angles[i] = 0.0
 	_balance_x = -_balance_x
 	_stance_keep.fill(0.0)
-	_turn_t = 0.0
+	_turn_t = 0.0 if _pose_now == &"stand" or posture_progress() < 1.0 else 1.0  # 坐定、跪定的人轉身不動腳
+	_turn_first = -1
+	_turn_rise_only = false
 	_turn_from_walk = false
+	_turn_carry = NAN
 	_angles[&"chest"] = float(_angles.get(&"chest", 0.0)) - TURN_LEAN
 
 
@@ -1469,10 +1525,23 @@ func _stop_walking() -> void:
 		_turn_from[i] = _gait_offsets[i] + Vector2(_hip_offset.x, 0.0)
 		_turn_angles[i] = _gait_angles[i]
 	_turn_t = 0.0
+	_turn_first = -1
+	_turn_rise_only = false
 	_turn_from_walk = true
 	_turn_carry = NAN
 	_gait_w = 0.0
 	_stance_known = false
+
+
+## 換姿勢時兩腳從哪裡踏出去（相對髖關節，像素）；shift 是在原本的位置上再挪。
+func _leave_from(front: float, back: float, shift: bool) -> void:
+	_stance_keep.fill(0.0)
+	var old: Variant = _feet_from.get("x")
+	if not old is Array or (old as Array).size() < 2:
+		return
+	var thigh := _rig.rest(&"leg_front_lower").length()
+	_feet_from = _feet_from.duplicate()
+	_feet_from["x"] = [front / thigh + (float(old[0]) if shift else 0.0), back / thigh + (float(old[1]) if shift else 0.0)]
 
 
 ## 停下時哪隻腳在前面就讓它留在前面：硬換回站姿的左右，腳會往後退、兩條腿疊成一條。
@@ -1481,9 +1550,14 @@ func _choose_stance(offsets: Array[Vector2]) -> void:
 	var other: Array[float] = [offsets[1].x + roots[1] - roots[0], offsets[0].x + roots[0] - roots[1]]
 	var same := absf(_gait_offsets[0].x - offsets[0].x) + absf(_gait_offsets[1].x - offsets[1].x)
 	var swapped := absf(_gait_offsets[0].x - other[0]) + absf(_gait_offsets[1].x - other[1])
+	var places: Array[float] = [offsets[0].x, offsets[1].x]
+	if swapped < same:
+		places = other
+	var lead := 0 if places[0] + roots[0] > places[1] + roots[1] else 1
 	for i in 2:
-		var place := other[i] if swapped < same else offsets[i].x
-		_stance_keep[i] = place + clampf(_gait_offsets[i].x - place, -0.4 * STANCE_KEEP * _leg_length, STANCE_KEEP * _leg_length) - offsets[i].x
+		# 前面的腳可以多留在前面一點；後面的腳不能跟著往前，兩腳才不會併成一條
+		var ahead := (1.0 if i == lead else 0.4) * STANCE_KEEP * _leg_length
+		_stance_keep[i] = places[i] + clampf(_gait_offsets[i].x - places[i], -0.4 * STANCE_KEEP * _leg_length, ahead) - offsets[i].x
 
 
 ## 走到定位後腳就踩在那裡，不為了對準站姿再縮回來；換成別的姿勢時跟著收掉。
@@ -1495,17 +1569,19 @@ func _keep_stance(offsets: Array[Vector2]) -> void:
 		offsets[i].x += _stance_keep[i] * standing
 
 
-## 踏步：在空中或比較遠的那隻腳先動，另一隻在它快落地時跟上。轉身只有站著時才踏，坐、跪的人不動腳。
+## 踏步：在空中或比較遠的那隻腳先動，另一隻在它快落地時跟上。兩腳的目標中途換了（剛停下就坐、彎腰）也照樣一腳一腳踏過去。
 func _step_turn(offsets: Array[Vector2], angles: Array[float], delta: float) -> float:
 	if _turn_t >= 1.0:
 		return 0.0
 	_turn_t = minf(1.0, _turn_t + delta / TURN_TIME)
-	if not _turn_from_walk and (_pose_now != &"stand" or posture_progress() < 1.0):
-		_turn_t = 1.0
-		return 0.0
 	var from := [_turn_from[0] - Vector2(_hip_offset.x, 0.0), _turn_from[1] - Vector2(_hip_offset.x, 0.0)]
+	if _turn_rise_only:
+		for i in 2:
+			from[i].x = offsets[i].x
 	var reach := [absf(offsets[0].x - from[0].x) + from[0].y * 4.0, absf(offsets[1].x - from[1].x) + from[1].y * 4.0]
-	var first := 0 if reach[0] > reach[1] else 1
+	if _turn_first < 0:  # 開始踏時就決定；中途換姿勢兩腳的目標會變，重算會換腳、兩隻一起跳
+		_turn_first = 0 if reach[0] > reach[1] else 1
+	var first := _turn_first
 	for i in 2:
 		var u := clampf(_turn_t / 0.6 if i == first else (_turn_t - 0.4) / 0.6, 0.0, 1.0)
 		var far := minf(1.0, absf(offsets[i].x - from[i].x) / (0.2 * _leg_length))

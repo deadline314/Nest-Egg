@@ -157,13 +157,13 @@ static func _ownership_and_pause(s:TestSuite)->void:
 	s.check(is_equal_approx(actor._t,settled+.01),"physical completion introduces no future-clock catch-up wait")
 	actor.set_pose(&"idle")
 	actor._process(.01)
-	_start(p,{"id":"visitor","to":[80,100],"time":.2,"pose":"walk","then":"idle","wait":true})
+	_start(p,{"id":"visitor","to":[80,100],"time":2.0,"pose":"walk","then":"idle","wait":true})
 	var tween:Tween=p._tweens.back()
 	tween.pause()
 	var position_before:=actor.position
 	for frame in 3:await s.frames(1)
 	s.check(p._running and not p.skipping and actor.position==position_before and actor._stage_move_active,"paused move stays pending without false completion or cancellation")
-	tween.custom_step(.2)
+	tween.custom_step(2.0)
 	tween.play()
 	for frame in 30:
 		if actor.pose==&"idle":break

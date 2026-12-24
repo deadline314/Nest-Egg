@@ -392,7 +392,8 @@ func turning() -> bool:
 
 
 func _turns_in_view() -> bool:
-	return rig != null and _position_known and is_inside_tree() and is_processing() and pose in TURNING_POSES and rig.animator is NpcAnimator
+	return rig != null and _position_known and is_inside_tree() and is_processing() and rig.animator is NpcAnimator \
+			and (pose in TURNING_POSES or pose == &"sit" and not (rig.animator as NpcAnimator).posture_ready(pose))  # 走到椅子前才要坐：邊轉邊坐下
 
 
 func _flip() -> void:
@@ -421,6 +422,12 @@ func _step_turn(delta: float) -> void:
 		return
 	var closed := smoothstep(0.0, TURN_LEAD, _turn_t) if _turn_t < TURN_LEAD else 1.0 - smoothstep(TURN_LEAD, TURN_LEAD + TURN_TAIL, _turn_t)
 	rig.turn_width = lerpf(1.0, TURN_WIDTH, closed)
+
+
+## 這個人在舞台上最快走多快（像素／秒）：再快就是跑了。
+func walk_speed() -> float:
+	var animator := rig.animator as NpcAnimator if rig != null else null
+	return animator.walk_speed() * absf(scale.x) * rig.body_scale() if animator != null else INF
 
 
 func holding_stage() -> bool:

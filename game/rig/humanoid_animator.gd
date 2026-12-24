@@ -900,6 +900,7 @@ func _body_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -> 
 			var travel := lerpf(lerpf(STANCE_TRAVEL.x, STANCE_TRAVEL.y, smoothstep(0.4, 0.6, speed_ratio)), STANCE_TRAVEL.z, _slow_w)
 			_gait_duty = _fit_duty(maxf(0.25, minf(_gait_duty, travel * _leg_length / stride)), v.x)
 			if _slow_w > 0.0:
+				_slow.duty = _gait_duty
 				_slow.tune["duty"] = _gait_duty  # 兩種步態同一格著地、同一格離地，混在一起腳才不滑
 			_gait_amp = minf(stride * _gait_duty * 0.5, _leg_length * 0.75)
 			_gait_lift = float(move["lift"]) * (0.5 + 0.5 * minf(speed_ratio, 1.0)) * clampf(stride / float(move["stride"]), 1.0, 1.5)  # 步子被放大時腳也抬高一點，才不會貼地掃過去
@@ -2577,14 +2578,16 @@ func place_hand(which: StringName, target: Vector2, hand_angle: float, weight :=
 	var lower := _rig.rest(chain[2]).length()
 	var distance := wrist.distance_to(_global_pos[chain[0]])
 	var blend := clampf(weight, 0.0, 1.0)
+	var side := 0 if which == &"front" else 1
+	var caught := _arm_caught(side, blend)
+	var touching := blend > 0.999 and caught >= 1.0
 	if distance > upper + lower - 0.01 and lean_limit > 0.0:
 		var lean := _lean_to_reach(chain[0], wrist, upper + lower - LEAN_MARGIN, lean_limit)
+		_lean_chest(side, lean * blend, lean_limit, touching)
 		if lean == 0.0:
+			_arm_missed[side] = _time
+			_arm_missed_at[side] = blend
 			return false
-		_rig.bone(&"chest").rotation += lean * blend
-		if _rig.has_bone(&"neck"):
-			_rig.bone(&"neck").rotation -= lean * blend * LEAN_NECK_SHARE
-		_forward_kinematics()
 		# 傾到一半時還差一截：手臂先朝目標伸到底，權重滿了剛好碰到。
 		var shoulder: Vector2 = _global_pos[chain[0]]
 		hand_angle = _palm_angle(chain, target, offset, asked)
@@ -2592,15 +2595,15 @@ func place_hand(which: StringName, target: Vector2, hand_angle: float, weight :=
 		wrist = shoulder + (wrist - shoulder).limit_length(upper + lower - LEAN_MARGIN)
 		distance = wrist.distance_to(shoulder)
 	elif lean_limit > 0.0:
-		var away := _lean_for_elbow(chain[0], wrist, lean_limit)
-		if away != 0.0:
-			_rig.bone(&"chest").rotation += away * blend
-			if _rig.has_bone(&"neck"):
-				_rig.bone(&"neck").rotation -= away * blend * LEAN_NECK_SHARE
-			_forward_kinematics()
+		var least := absf(upper - lower) + LEAN_MARGIN
+		if _lean_chest(side, _lean_for_elbow(chain[0], wrist, lean_limit) * blend, lean_limit, touching and distance < least):
 			hand_angle = _palm_angle(chain, target, offset, asked)
 			wrist = target - offset.rotated(hand_angle)
 			distance = wrist.distance_to(_global_pos[chain[0]])
+		# 上身還沒讓夠時手先停在旁邊，不能整條手臂放掉再接回來
+		if _lean_shown[side] != 0.0 and distance < least:
+			wrist = _global_pos[chain[0]] + (wrist - (_global_pos[chain[0]] as Vector2)).normalized() * least
+			distance = least
 	# 拒絕 IK 自動夾住而假裝接觸；保持兩段骨長，也避免完全打直的奇異點。
 	if distance > upper + lower - 0.01 or distance < absf(upper - lower) + 0.01:
 		return false
@@ -2615,11 +2618,61 @@ func place_hand(which: StringName, target: Vector2, hand_angle: float, weight :=
 	var before_lower := _rig.bone(chain[1]).rotation
 	var before_hand := _rig.bone(chain[2]).rotation
 	_reach_arm(chain[0], wrist, hand_angle)
+	if lean_limit > 0.0:
+		blend *= smoothstep(0.0, 1.0, caught)
 	_rig.bone(chain[0]).rotation = wrapf(lerp_angle(before_upper, _rig.bone(chain[0]).rotation, blend), -PI, PI)
 	_rig.bone(chain[1]).rotation = wrapf(lerp_angle(before_lower, _rig.bone(chain[1]).rotation, blend), -PI, PI)
 	_rig.bone(chain[2]).rotation = wrapf(lerp_angle(before_hand, _rig.bone(chain[2]).rotation, blend), -PI, PI)
 	_forward_chain(chain)
 	return touched
+
+
+const LEAN_SPEED := 4.5  ## 一秒轉幾個 limit
+const LEAN_HOLD_SPEED := 3.0  ## 手已經碰著東西時可以轉快幾倍，手才不會脫開
+const ARM_CATCH_TIME := 0.15  ## 本來搆不到、忽然搆得到時，手臂多久過去
+var _lean_shown: Array[float] = [0.0, 0.0]
+var _lean_before: Array[float] = [NAN, NAN]
+var _lean_step: Array[float] = [0.0, 0.0]
+var _lean_time: Array[float] = [-INF, -INF]
+var _arm_missed: Array[float] = [-INF, -INF]  ## 最後一次搆不到是什麼時候
+var _arm_missed_at: Array[float] = [0.0, 0.0]  ## 那時候手該伸到幾成
+
+
+## 搆不到以後又搆得到，手臂接回去多少（0～1）：在該到位的那一刻剛好接上，早就該到位的就花 ARM_CATCH_TIME。
+## 同一格裡先試一個搆不到的地方不算。
+func _arm_caught(side: int, weight: float) -> float:
+	if _arm_missed[side] == _time:
+		return 1.0
+	var by_time := (_time - _arm_missed[side]) / ARM_CATCH_TIME
+	var by_weight := (weight - _arm_missed_at[side]) / maxf(0.001, 1.0 - _arm_missed_at[side])
+	return clampf(maxf(by_time, by_weight), 0.0, 1.0)
+
+
+## 為了一隻手讓上身轉多少：照身體轉得動的速度過去，需要的角度一格之間變了也不跳；同一格再算一次時只補差額，加起來不超過 limit。
+## 剛開始伸手（上一格沒伸）直接照需要的角度。回傳這次有沒有真的轉。
+func _lean_chest(side: int, more: float, limit: float, touching := false) -> bool:
+	var passed := _time - _lean_time[side]
+	if passed > 0.0:
+		var fresh := passed > 0.1
+		_lean_before[side] = NAN if fresh else _lean_shown[side]
+		_lean_step[side] = passed * LEAN_SPEED * limit
+		if fresh:
+			_arm_missed[side] = -INF
+		_lean_shown[side] = 0.0
+		_lean_time[side] = _time
+	var lean := clampf(_lean_shown[side] + more, -limit, limit)
+	if is_finite(_lean_before[side]):
+		var step := _lean_step[side] * (LEAN_HOLD_SPEED if touching else 1.0)
+		lean = clampf(lean, _lean_before[side] - step, _lean_before[side] + step)
+	var turn := lean - _lean_shown[side]
+	_lean_shown[side] = lean
+	if absf(turn) < 0.00001:
+		return false
+	_rig.bone(&"chest").rotation += turn
+	if _rig.has_bone(&"neck"):
+		_rig.bone(&"neck").rotation -= turn * LEAN_NECK_SHARE
+	_forward_kinematics()
+	return true
 
 
 func bow(chest: float, head: float) -> void:

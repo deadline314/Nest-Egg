@@ -497,6 +497,7 @@ def _open_gate(who, kind, walk=.6, hand='front'):
 def escort_steps(route):
     """小薇從家屬出口走出去：鷺站在原地攤手讓路，救護員開門後先出去，小薇跟著走，誰都不用穿過誰。
     keep：阿勇跟到門口停下看她走遠（取帳那句他在門口回頭講）。cut：阿勇綁在椅子上，整場都在。"""
+    leaving = 3.6 if route == 'keep' else 4.4   # 小薇腿短：走到畫面外要這麼久，不能用趕的
     steps = [
         dict(do='gesture', id='egret', name='open_palm'),
         # 救護員拉開鐵柵門，先走出去等她
@@ -504,11 +505,11 @@ def escort_steps(route):
         move('medic', [MEDIC_OUTSIDE_X, FLOOR], 1.7, wait=False), wait(.7),
         # 傘比她的手到地面還長，走路要稍微提著；她起步才轉身，位置會跟著左右對調，所以寫轉身前的那一側
         *(() if route == 'keep' else (reach('xiaowei', 'xiaowei', to=[-11.0, -46.0], space='actor', angle=.9, time=.4, wait=False),)),
-        move('xiaowei', [722, FLOOR], 3.4, wait=False),
+        move('xiaowei', [722, FLOOR], leaving, wait=False),
     ]
     if route == 'keep':
         steps.append(move('yong', [YONG_GATE_X, FLOOR], 3.0, wait=False))   # 取帳那一段從這裡接著講
-    steps += [wait(3.4), *(() if route == 'keep' else (dict(do='prop_release', id=YELLOW), show(YELLOW, False))),
+    steps += [wait(leaving), *(() if route == 'keep' else (dict(do='prop_release', id=YELLOW), show(YELLOW, False))),
               dict(do='remove', id='xiaowei'), dict(do='remove', id='medic'),
               # 鍊子沒勾住：門板自己彈回去關上
               prop_to(PANEL, PANEL_POS, time=.35, wait_for=True), sfx('gate', -6)]
@@ -722,8 +723,8 @@ def fall_clear():
         # 放下後直接起身走開（站起來時還在擔架的範圍裡，腳會被收起的擔架擋住）
         # 前面那人掀開油布摺好，放在一旁
         # 站在她頭頂外側與靴尖外側，不站在她身上（ST-69 複審）
-        move('porter_front', [HEAD_X - 36.0, FLOOR], 1.5, wait=False),
-        move('porter_rear', [FEET_X + 24.0, FLOOR], 1.4),   # 她的靴尖與收起的擔架之間
+        move('porter_front', [HEAD_X - 36.0, FLOOR], 1.8, wait=False),
+        move('porter_rear', [FEET_X + 24.0, FLOOR], 1.8),   # 她的靴尖與收起的擔架之間
         move('rin', [RIN_WATCH_X, FLOOR], 1.4, wait=False),   # 後面那人走開，凜才往門口退（同時走會在門口撞在一起）
         dict(do='face', id='porter_front', dir=1), pose('porter_front', 'stoop'), wait(.5),
         show(TARP_DRAPED, False), prop_to(TARP_FOLDED, [HEAD_X - 70.0, FLOOR - png_size('tarp_folded')[1] * TARP_F_SCALE]), show(TARP_FOLDED),

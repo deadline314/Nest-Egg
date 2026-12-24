@@ -24,6 +24,8 @@ func run() -> void:
 	_test_start_and_stop()
 	_test_shoulders_settle()
 	_test_easing_in_and_out()
+	_test_brisk_and_backward_walking()
+	_test_stepping_between_poses()
 	_test_hems()
 	_test_carrying()
 	_test_opening_step()
@@ -362,6 +364,70 @@ func _test_shoulders_settle() -> void:
 			high = maxf(high, chest)
 			rig.free()
 		check(high - low < 0.15, "%s: the shoulders face forward again whichever step the walk ends on (%.2f px apart)" % [skin, high - low])
+
+
+## 走到最快（再快就要用跑的）身體也不會每一步都掉下去；劇本給的時間不夠時晚一點到；倒退走時踩著的腳釘在地上。
+func _test_brisk_and_backward_walking() -> void:
+	for skin in SKINS:
+		var rig := _rig(skin)
+		var npc := rig.animator as NpcAnimator
+		var input := _input()
+		input.velocity.x = npc.walk_speed()
+		_run(rig, input, 1.5)
+		var hips := Vector2(INF, -INF)
+		for i in 90:
+			rig.animate(DT, input)
+			hips = Vector2(minf(hips.x, _at(rig, &"hip").y), maxf(hips.y, _at(rig, &"hip").y))
+		check(npc._walking and hips.y - hips.x < 0.095 * npc._leg_length, "%s does not drop at every step of the fastest walk (%.3f of a leg)" % [skin, (hips.y - hips.x) / npc._leg_length])
+		rig.free()
+		var got := _ease_walk(skin, -30.0)
+		check(got["slide"] < 2.5 and got["jump"] < 3.0, "%s walks backwards on planted feet (slides %.1f px, jumps %.1f px)" % [skin, got["slide"], got["jump"]])
+	var ease := CutscenePlayer.WALK_EASE
+	var share := CutscenePlayer.WALK_EASE_SHARE
+	for seconds: float in [0.2, 1.0, 1.24, 3.0]:
+		var needed := CutscenePlayer.walk_time(seconds)
+		check(is_equal_approx(needed * (1.0 - minf(share, ease / needed)), seconds), "a walk of %.2f s at full speed gets the time to speed up and slow down (%.2f s)" % [seconds, needed])
+
+
+## 站著、彎腰、蹲下互換：腳要換地方就抬起來踏過去，踩著地的時候不滑。
+func _test_stepping_between_poses() -> void:
+	for skin in SKINS:
+		var rig := _rig(skin)
+		_run(rig, _input(), 1.5)
+		var ground := maxf(_at(rig, &"foot_front").y, _at(rig, &"foot_back").y)
+		var slide := 0.0
+		for posture: StringName in [&"stoop", &"stand"]:
+			for i in 90:
+				var was := [_at(rig, &"foot_front"), _at(rig, &"foot_back")]
+				rig.animate(DT, _input(posture))
+				for f in 2:
+					var now := _at(rig, [&"foot_front", &"foot_back"][f])
+					if absf(now.y - ground) < 0.1 and absf((was[f] as Vector2).y - ground) < 0.1:
+						slide += absf(now.x - (was[f] as Vector2).x)
+		check(slide < 2.0, "%s steps into and out of a stoop instead of sliding the feet (%.1f px)" % [skin, slide])
+		rig.free()
+		# 剛停下就彎腰：不管停在步伐的哪裡，腳都從原地踏過去，沒有一格跳開
+		var jump := 0.0
+		var where := ""
+		for stop in 6:
+			rig = _rig(skin)
+			var input := _input()
+			input.velocity.x = 40.0
+			_run(rig, input, 0.4 + 0.13 * stop)
+			input = _input(&"stoop")
+			var step := [Vector2.ZERO, Vector2.ZERO]
+			for i in 90:
+				var was := [_at(rig, &"foot_front"), _at(rig, &"foot_back")]
+				rig.animate(DT, input)
+				for f in 2:
+					var now := _at(rig, [&"foot_front", &"foot_back"][f]) - (was[f] as Vector2)
+					var moved := now.distance_to(step[f]) if i > 0 else now.length()
+					step[f] = now
+					if moved > jump:
+						jump = moved
+						where = "stop %d, foot %d, frame %d" % [stop, f, i]
+			rig.free()
+		check(jump < 1.5, "%s stoops right after a walk without a foot jumping (its step changes by %.1f px in one frame, %s)" % [skin, jump, where])
 
 
 ## 過場的走位有緩起緩停：加速與減速時踩著的腳釘在地上，走和小跑互換時沒有一格跳開。
