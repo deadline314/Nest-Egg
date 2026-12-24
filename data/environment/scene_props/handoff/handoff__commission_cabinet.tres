@@ -9,3 +9,4 @@ display_name = "委託交接櫃"
 texture = "res://art/environment/scene_props/handoff/handoff__commission_cabinet.png"
 size = Vector2(19.5, 57)
 category = &"scene"
+impacts = PackedStringArray("metal", "bell")

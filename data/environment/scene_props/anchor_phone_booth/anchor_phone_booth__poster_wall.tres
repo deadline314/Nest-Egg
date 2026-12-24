@@ -11,3 +11,4 @@ size = Vector2(40.5, 66)
 sway_parts = Array[Rect2]([Rect2(0.05, 0.42, 0.2, 0.5), Rect2(0.72, 0.08, 0.27, 0.32)])
 part_sway = 1.2
 category = &"scene"
+impacts = PackedStringArray("paper")

@@ -61,8 +61,8 @@
     {"id": "anchor_phone_booth__restore_arrow_sign", "x": 48, "ground": true},
     {"id": "anchor_phone_booth__backup_kiosk", "x": 51, "ground": true},
     {"id": "anchor_phone_booth__poster_wall", "x": 28, "y": 19, "support": "wall"},
-    {"id": "anchor_phone_booth__flicker_lamp_post", "x": 31, "ground": true},
     {"id": "anchor_phone_booth__gutter_downpipe", "x": 20, "ground": true},
+    {"id": "pipe_vertical", "x": 20, "y": 14, "dx": 6, "dy": 4, "support": "wall"},
     {"id": "anchor_phone_booth__trash_bags", "x": 38, "ground": true},
     {"id": "rain_chase_alley__ac_stack", "x": 42, "ground": true}
   ],

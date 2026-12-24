@@ -11,3 +11,4 @@ flicker = 0.1
 has_glow = true
 size = Vector2(73.2, 66)
 category = &"scene"
+impacts = PackedStringArray("metal", "bell")

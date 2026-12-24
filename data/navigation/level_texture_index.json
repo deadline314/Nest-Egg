@@ -3,8 +3,8 @@
 	"levels": {
 		"res://data/levels/ch1_booth_alley.tres": {
 			"layout": "res://data/levels/ch1_booth_alley_map.json",
-			"level_sha256": "1c2033dd7f71eea8e40214de179087fd1423929c166126c000fb02296d1784f2",
-			"layout_sha256": "dc26748268074533778b635d48be31c0790575617bfb9d54e4d2815d29b2a4b4",
+			"level_sha256": "9ee34cc51fcfe36b982ed7c041be2bf8811cdacaf853dc244f8a4155e03ab9e4",
+			"layout_sha256": "ce9e53414f79ab0c05fdce6f99af449b4b7793f07eb49cbece4419deca5a519d",
 			"paths": {
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__shutter_graffiti.png": true,
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__shutter_graffiti_n.png": false,
@@ -27,12 +27,12 @@
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__poster_wall.png": true,
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__poster_wall_n.png": false,
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__poster_wall_glow.png": false,
-				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__flicker_lamp_post.png": true,
-				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__flicker_lamp_post_n.png": false,
-				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__flicker_lamp_post_glow.png": false,
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__gutter_downpipe.png": true,
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__gutter_downpipe_n.png": false,
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__gutter_downpipe_glow.png": false,
+				"res://art/environment/props/pipe_vertical.png": true,
+				"res://art/environment/props/pipe_vertical_n.png": false,
+				"res://art/environment/props/pipe_vertical_glow.png": false,
 				"res://art/environment/scene_props/rain_chase_alley/rain_chase_alley__ac_stack.png": true,
 				"res://art/environment/scene_props/rain_chase_alley/rain_chase_alley__ac_stack_n.png": false,
 				"res://art/environment/scene_props/rain_chase_alley/rain_chase_alley__ac_stack_glow.png": false,
@@ -103,8 +103,8 @@
 		},
 		"res://data/levels/ch1_handoff.tres": {
 			"layout": "res://data/levels/ch1_handoff_map.json",
-			"level_sha256": "6d314254536308a22ddcabdecc56ed1f3539fa944f8b17f9487a2ef123c42a5d",
-			"layout_sha256": "0b21d1ebb6dd51bd2d5faebc4b1dcabe7bced2fa6c5a00ec7be97820b249e179",
+			"level_sha256": "c93b03b3b6f585110416f160053543914ae4f28c79a6a93369e56ab32ecfbfd0",
+			"layout_sha256": "1a3828518f55efaa4b1bff611ed163ce3e119ebecb5b7884afa94721c0c2a4e3",
 			"paths": {
 				"res://art/environment/scene_props/handoff/handoff__commission_cabinet.png": true,
 				"res://art/environment/scene_props/handoff/handoff__commission_cabinet_n.png": false,
@@ -847,7 +847,7 @@
 		},
 		"res://data/levels/ch1_stall.tres": {
 			"layout": "res://data/levels/ch1_stall_map.json",
-			"level_sha256": "2d921c7d3ab671b92a587a42bf66392f03835fa220e7b2bc1f9dce985d962638",
+			"level_sha256": "f733571dac55f1915a3a0a57e5d21f49eeed26962fb1e0aa1d416d6361dc0f77",
 			"layout_sha256": "3bc38bcab3f1ec4af51a37e65b26873a6e5200e1a3f48741322e88107b3bb9e6",
 			"paths": {
 				"res://art/environment/scene_props/common/common__chipped_bowl.png": true,

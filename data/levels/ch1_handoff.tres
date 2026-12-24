@@ -58,4 +58,5 @@ environment = ExtResource("6_ch1_handoff")
 layout_path = "res://data/levels/ch1_handoff_map.json"
 lighting_zones = Array[ExtResource("4_lighting_zone")]([SubResource("Resource_2")])
 story_triggers = PackedStringArray("ch1_b_handoff")
+scenery_reacts = true
 death_credit_cap = 250

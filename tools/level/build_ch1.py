@@ -952,8 +952,9 @@ def build_booth_alley():
     a.prop('anchor_phone_booth__backup_kiosk', 51)
     # Keep the whole 66 px poster below the visible facade, not in the sky.
     a.prop('anchor_phone_booth__poster_wall', 28, y=19)
-    a.prop('anchor_phone_booth__flicker_lamp_post', 31)
+    # 路燈只留電話亭那一盞（BG-148）：原本五格內立了兩根；落水管接到屋簷，水才有地方來。
     a.prop('anchor_phone_booth__gutter_downpipe', 20)
+    a.prop('pipe_vertical', 20, y=14, dx=6, dy=4, support='wall')
     a.lamp(26, 11)
     a.zone(0, 'alley_calm')  # 安全的小巷：和街道同一片夜色，但光較平、沒有閃電
     # 一棟一棟排好的樓（BG-114）：巷子是街道那幾棟樓的背面，用街道同一套牆（原本的捲門牆與公寓牆的零件與顏色）。
@@ -1296,7 +1297,7 @@ def build_handoff():
     a.prop('clinic__quote_plaque', 26, y=14, support='wall')
     a.prop('harbor_street__restore_queue_sign', 39)
     # 傘桶拿掉（NE-462）：傘桶是當舖門口禾留下的規矩，到處都放就不特別了；這裡也在暗處看不見。
-    a.lamp(36, 14)
+    a.fixed_lamps({(36, 13): 'bulkhead_wall'})   # 屋簷下的壁燈（BG-148）：原本立了一根街上的路燈桿
     a.zone(0, 'market')
     a.features = {'landmark': '藍燈交接櫃（x=18）：雨棚下唯一亮著的櫃子，旁邊是復原館的門'}
     return a
@@ -1648,7 +1649,7 @@ THEMES = {
     'vault': ('concrete', ['warehouse'], 'hangar_wall', 0.0, 'sky_storm_steel', ['dock_warehouse', 'abandoned_factory', 'mezzanine', 'sluice_hall', 'factory_office']),
     'lounge': ('facility_floor', ['facility_wall'], 'lounge_wall', 0.0, 'sky_storm_steel', ['revival_lounge']),   # 牆照過場舞台：暖色木牆（NE-462）
     'prologue': ('prologue_concrete', ['shopfront', 'brick_block'], 'brick', 0.0, 'sky_storm_steel', ['pawnshop_front', 'pawnshop_kitchen', 'harbor_street', 'radio_workbench', 'revival_lounge', 'weapon_racks']),
-    'handoff': ('asphalt', ['facility_wall', 'shutter_block'], None, 0.22, 'sky_storm_steel', ['clinic', 'revival_lounge', 'harbor_street', 'handoff']),
+    'handoff': ('asphalt', ['facility_wall', 'shutter_block'], None, 0.0, 'sky_storm_steel', ['clinic', 'revival_lounge', 'harbor_street', 'handoff']),
     'stall': ('asphalt', ['shopfront', 'shutter_block'], None, 0.22, 'sky_misty_dawn', ['dawn_noodle_stall']),
 }
 SCENE_PROPS = 'res://data/environment/scene_props/%s'
@@ -2475,12 +2476,12 @@ def main():
     write_level(by_id['pawnshop'], show_card=True, display_name='當舖')
     write_level(by_id['rooftop'])
     write_level(by_id['street'], scenery_reacts='true')
-    write_level(by_id['booth_alley'])
+    write_level(by_id['booth_alley'], scenery_reacts='true')
     write_level(by_id['warehouse'], restrained_view_columns='Vector2i(3, 19)', scenery_reacts='true')
     write_level(by_id['vault'], scenery_reacts='true')
-    write_level(by_id['handoff'])
+    write_level(by_id['handoff'], scenery_reacts='true')
     write_level(by_id['lounge'])
-    write_level(by_id['stall'])
+    write_level(by_id['stall'], scenery_reacts='true')
     # 天亮的當舖：同一張地圖，換光影與進場後結束本章。
     dawn = build_pawnshop()
     dawn.id = 'pawnshop'

@@ -11,3 +11,4 @@ size = Vector2(136, 143)
 sway_parts = Array[Rect2]([Rect2(0, 0.28, 1, 0.09)])
 part_sway = 1.6
 category = &"scene"
+impacts = PackedStringArray("metal", "bell")

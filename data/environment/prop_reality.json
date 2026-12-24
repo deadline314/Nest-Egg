@@ -205,12 +205,16 @@
  "anchor_phone_booth__trash_bags": {
   "m": 0.79,
   "kind": "reacts",
-  "why": "巷子等清運的垃圾"
+  "why": "巷子等清運的垃圾",
+  "who": "樓上的住戶",
+  "use": "等清運車，兩三天來一次"
  },
  "anchor_phone_booth__gutter_downpipe": {
   "m": 2.46,
   "kind": "moves",
-  "why": "屋頂排水，沿牆下來"
+  "why": "屋頂排水，沿牆下來",
+  "who": "蓋樓的人",
+  "use": "屋頂的雨水從這裡下來"
  },
  "revival_lounge__round_table_stools": {
   "m": 0.88,
@@ -242,12 +246,16 @@
  "anchor_phone_booth__leaning_bicycle": {
   "m": 0.97,
   "kind": "reacts",
-  "why": "住戶的腳踏車，靠牆停"
+  "why": "住戶的腳踏車，靠牆停",
+  "who": "巷尾那戶人家",
+  "use": "上工騎的，靠著牆停"
  },
  "clinic__waiting_chairs": {
   "m": 0.86,
-  "kind": "still",
-  "why": "等叫號的人坐"
+  "kind": "reacts",
+  "why": "等叫號的人坐",
+  "who": "復原館",
+  "use": "排隊的人坐，座面到膝蓋"
  },
  "harbor_street__restore_queue_sign": {
   "m": 1.58,
@@ -289,7 +297,9 @@
   "m": 1.32,
   "kind": "reacts",
   "why": "賣報紙的架子",
-  "todo": "報紙邊會被帶起來"
+  "todo": "報紙邊會被帶起來",
+  "who": "巷口賣報的人",
+  "use": "晚上蓋塑膠布，明早接著賣"
  },
  "anchor_phone_booth__flicker_lamp_post": {
   "m": 2.99,
@@ -462,7 +472,9 @@
   "m": 2.1,
   "kind": "moves",
   "why": "指路到復原室",
-  "later": true
+  "later": true,
+  "who": "復原館的人",
+  "use": "指給剛醒的人看，復原室往哪走"
  },
  "pawnshop_front__range_bench": {
   "m": 1.21,
@@ -836,33 +848,45 @@
  "anchor_phone_booth__shutter_graffiti": {
   "m": 1.93,
   "kind": "moves",
-  "why": "停業的店"
+  "why": "停業的店",
+  "who": "來討債的人噴的",
+  "use": "店早就收了，捲門沒再拉起來"
  },
  "anchor_phone_booth__backup_kiosk": {
   "m": 1.23,
   "kind": "moves",
-  "why": "查備份狀態"
+  "why": "查備份狀態",
+  "who": "復原館裝的",
+  "use": "查自己上次備份是什麼時候"
  },
  "anchor_phone_booth__poster_wall": {
   "m": 1.93,
   "kind": "reacts",
-  "why": "被貼了很多層的牆"
+  "why": "被貼了很多層的牆",
+  "who": "一家貼過一家",
+  "use": "貼新的不撕舊的，貼到人的高度"
  },
  "rain_chase_alley__ac_stack": {
   "m": 2.11,
   "kind": "moves",
   "why": "整棟樓的冷氣外機",
-  "todo": "風扇轉動、滴水"
+  "todo": "風扇轉動、滴水",
+  "who": "樓下三戶",
+  "use": "外機沒地方掛，疊在牆邊"
  },
  "handoff__commission_cabinet": {
   "m": 1.67,
   "kind": "used",
-  "why": "接委託"
+  "why": "接委託",
+  "who": "委託行",
+  "use": "晚上交東西不用見到人"
  },
  "clinic__quote_plaque": {
   "m": 0.97,
-  "kind": "still",
-  "why": "診所的標語"
+  "kind": "reacts",
+  "why": "診所的標語",
+  "who": "復原館",
+  "use": "每一家門口都掛同一句"
  },
  "revival_lounge__corner_plant_string_lights": {
   "m": 1.49,
@@ -923,12 +947,16 @@
  "common__chipped_bowl": {
   "m": 0.14,
   "kind": "still",
-  "why": "阿梨的碗"
+  "why": "阿梨的碗",
+  "who": "阿梨",
+  "use": "餵貓的碗，缺了口不能給客人用"
  },
  "dawn_noodle_stall__ali_noodle_cart": {
   "m": 1.93,
   "kind": "moves",
-  "why": "阿梨的麵攤"
+  "why": "阿梨的麵攤",
+  "who": "阿梨，每天推過來",
+  "use": "煮麵，檯面到腰"
  },
  "dawn_noodle_stall__noodle_bowls_table": {
   "m": 0.98,
@@ -949,22 +977,30 @@
  "dawn_noodle_stall__hanging_lantern": {
   "m": 0.7,
   "kind": "moves",
-  "why": "麵攤的燈籠"
+  "why": "麵攤的燈籠",
+  "who": "阿梨",
+  "use": "掛出來就是有開"
  },
  "dawn_noodle_stall__dawn_string_lights": {
   "m": 1.06,
   "kind": "moves",
-  "why": "麵攤的燈"
+  "why": "麵攤的燈",
+  "who": "阿梨跟隔壁借牆釘的",
+  "use": "照矮桌這一段"
  },
  "dawn_noodle_stall__cat_box_bed": {
   "m": 0.42,
   "kind": "reacts",
-  "why": "貓在睡"
+  "why": "貓在睡",
+  "who": "阿梨鋪的毛巾",
+  "use": "貓睡覺，挨著爐火"
  },
  "dawn_noodle_stall__shop_shutter_dawn": {
   "m": 4.2,
   "kind": "reacts",
-  "why": "還沒開門的店"
+  "why": "還沒開門的店",
+  "who": "賣早餐的那一家",
+  "use": "天亮才開，現在關著"
  },
  "harbor_street__chained_stall": {
   "m": 1.9,

@@ -51,4 +51,5 @@ environment = ExtResource("8_ch1_stall")
 layout_path = "res://data/levels/ch1_stall_map.json"
 lighting_zones = Array[ExtResource("6_lighting_zone")]([SubResource("Resource_1")])
 story_triggers = PackedStringArray("ch1_b_stall")
+scenery_reacts = true
 death_credit_cap = 250
