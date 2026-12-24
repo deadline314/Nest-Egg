@@ -295,9 +295,9 @@ func pawn_block(item: ConsumableData) -> PawnBlock:
 
 func pawn_block_reason(item: ConsumableData) -> String:
 	match pawn_block(item):
-		PawnBlock.NOT_ACCEPTED: return "這個東西當舖不收"
-		PawnBlock.TICKET_LIMIT: return "當票滿了（最多 %d 張），先贖幾樣回去" % MAX_PAWNED
-		PawnBlock.WALLET_FULL: return "身上的錢已經滿了"
+		PawnBlock.NOT_ACCEPTED: return "當舖不收這項物品"
+		PawnBlock.TICKET_LIMIT: return "當票已達上限（%d 張）" % MAX_PAWNED
+		PawnBlock.WALLET_FULL: return "信用點已達上限"
 	return ""
 
 

@@ -362,6 +362,8 @@ func _test_line_exemptions() -> void:
 	check(StoryLint.readability("妳好，我是鷺。", "fixture").is_empty(), "the exempt catchphrase passes as written")
 	check(_has_rule(StoryLint.readability("你好，我是凜。", "fixture"), "短子句數", StoryLint.Level.WARNING),
 			"a different line with the same shape still warns: the rule itself is not relaxed")
+	check(StoryLint.readability("攻擊快，距離短。長按：連續刺擊。", "res://data/weapons/x.tres:1/description").is_empty() and not StoryLint.readability("攻擊快，距離短。長按：連續刺擊。", "res://data/npcs/x.tres:1/description").is_empty(),
+			"what a weapon does may be listed in short pieces, other written text may not")
 	check(_has_rule(StoryLint.readability("你好。", "fixture"), "短片段", StoryLint.Level.ERROR),
 			"part of an exempt line is not exempt")
 	check(not StoryLint.exemption_problem({"text": "走吧。別問。", "rules": ["短句並列"]}).is_empty(), "an exemption without a reason is rejected")

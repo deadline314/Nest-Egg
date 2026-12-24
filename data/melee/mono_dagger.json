@@ -940,7 +940,7 @@
  "hold": {
   "attack": "frenzy",
   "mode": "repeat",
-  "hint": "按住連續快刺"
+  "hint": "長按：連續刺擊"
  },
  "links": {
   "dash": "rush_stab",

@@ -10,10 +10,10 @@ localized_names = Dictionary[String, String]({
 "en": "Hardcore",
 "ja": "ハードコア"
 })
-description = "生命少、命有限、敵人更兇，檢查點不補血。"
+description = "生命 4 格，共 3 條命。敵人的攻擊間隔縮短 20%，子彈速度增加 15%。檢查點不回復生命。"
 localized_descriptions = Dictionary[String, String]({
-"en": "Less health, limited lives, and tougher enemies. Checkpoints don't heal you.",
-"ja": "体力が少なく、残機に限りがあり、敵も手強い。チェックポイントで回復しない。"
+"en": "4 health, 3 lives. Enemies attack 20% sooner, bullets fly 15% faster. Checkpoints don't heal.",
+"ja": "ライフは4、残機は3。敵の攻撃間隔が20%短く、弾が15%速い。チェックポイントで回復しない。"
 })
 player_max_health = 4
 lives = 3

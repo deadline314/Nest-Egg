@@ -285,6 +285,11 @@ static func _spoken_issues(text: String, where: String, clauses: PackedStringArr
 	return issues
 
 
+## 裝備的功能說明有自己的寫法（ST-91）：「長按：連續刺擊。」一句一個功能、操作寫在冒號前，子句本來就短；由 tools/text/instruction_text.py 檢查。
+static func _is_equipment(where: String) -> bool:
+	return where.ends_with("/description") and (where.begins_with("res://data/weapons/") or where.begins_with("res://data/upgrades/"))
+
+
 ## 畫面上的字（任務、提示、說明、紙條）：每句都要完整。
 static func _written_issues(text: String, where: String, clauses: PackedStringArray) -> Array[Dictionary]:
 	var issues: Array[Dictionary] = []
@@ -297,6 +302,8 @@ static func _written_issues(text: String, where: String, clauses: PackedStringAr
 			short_sentences += 1
 	if short_sentences >= 2:
 		issues.append(_issue(Level.ERROR if short_sentences >= 3 else Level.WARNING, "短句並列", where, "有 %d 個三字以內的獨立片段：「%s」" % [short_sentences, text]))
+	if _is_equipment(where):
+		return issues
 	var tiny := 0
 	var streak := 0
 	var max_streak := 0

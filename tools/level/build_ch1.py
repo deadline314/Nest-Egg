@@ -616,14 +616,14 @@ def write_data_files():
     os.makedirs(PROP_DIR, exist_ok=True)
     files = {
         'ch1_crate.tres': ('BreakableData', 'res://data/scripts/breakable_data.gd', [
-            'id = &"ch1_crate"', 'display_name = "貨箱"', 'look = 0', 'hint = "貨箱可以打破。"', 'max_health = 3',
+            'id = &"ch1_crate"', 'display_name = "貨箱"', 'look = 0', 'hint = "可以打破貨箱。"', 'max_health = 3',
             'size_tiles = Vector2i(2, 2)', 'color = Color(0.45, 0.4, 0.34, 1.0)', 'credit_drop = 10']),
         'ch1_secret_wall.tres': ('BreakableData', 'res://data/scripts/breakable_data.gd', [
-            'id = &"ch1_secret_wall"', 'display_name = "裂縫牆"', 'look = 3', 'hint = "有裂縫的牆可以打破。"', 'max_health = 5',
+            'id = &"ch1_secret_wall"', 'display_name = "裂縫牆"', 'look = 3', 'hint = "可以打破有裂縫的牆。"', 'max_health = 5',
             'size_tiles = Vector2i(1, 3)', 'color = Color(0.3, 0.34, 0.4, 1.0)']),
         # 街道的裂縫牆嵌在地面剖面的冷灰石牆裡：照自己的顏色砌塊，不取被剖面蓋住的地形貼圖（BG-124）。
         'ch1_street_secret_wall.tres': ('BreakableData', 'res://data/scripts/breakable_data.gd', [
-            'id = &"ch1_street_secret_wall"', 'display_name = "裂縫牆"', 'look = 3', 'hint = "有裂縫的牆可以打破。"', 'max_health = 5',
+            'id = &"ch1_street_secret_wall"', 'display_name = "裂縫牆"', 'look = 3', 'hint = "可以打破有裂縫的牆。"', 'max_health = 5',
             'size_tiles = Vector2i(1, 3)', 'color = Color(0.25, 0.27, 0.3, 1.0)', 'own_color = true']),
         'ch1_switch_a.tres': ('MechanismData', 'res://data/scripts/mechanism_data.gd', [
             'id = &"ch1_switch_a"', 'kind = 2', 'display_name = "閘 A 的拉桿"', 'hint = "{interact} 拉動鐵門旁的拉桿"',
@@ -852,7 +852,7 @@ def _build_street_v1():
     a.encounter('高台', 76, 86, [(78, 'g', 15)])
     # 格擋（x=84～90）
     a.trigger(82, 'ch1_g06_tip_slide')
-    a.hint(86, '{block} 子彈快到時舉盾彈回')
+    a.hint(86, '{block} 在子彈命中前按下，可以反彈子彈')
     a.block(88, 88, 18, 19)
     a.encounter('格擋', 89, 90, [(90, 'k')])
     # 鎖場「街心」（x=92～118）：兩層平台與一架無人機，增援一名槍手
@@ -864,7 +864,7 @@ def _build_street_v1():
     a.stand(121, 'i')
     # 近戰與高路（x=122～147）
     a.trigger(120, 'ch1_g06_tip_blade')
-    a.hint(123, '{melee} 收掉頭上亮青色菱形的敵人')
+    a.hint(123, '{melee} 終結頭上有青色菱形的敵人')
     a.block(127, 128, 18, 19)
     a.encounter('近戰', 124, 140, [(133, 'b')])
     a.platform(122, 125, 16)

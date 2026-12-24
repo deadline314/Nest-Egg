@@ -241,7 +241,7 @@ func _test_shop() -> void:
 	var credits := Progression.credits
 	check(not page._activate_entry(0) and Progression.credits == credits, "the carry limit blocks buying without charging")
 	entries = page._build_entries()
-	check(not entries[0].action_enabled and entries[0].action_hint.contains("最多 %d 支" % med.max_carry), "a full item shows the limit, counted the way that item is counted (%s)" % entries[0].action_hint)
+	check(not entries[0].action_enabled and entries[0].action_hint.contains("%d 支" % med.max_carry), "a full item shows the limit, counted the way that item is counted (%s)" % entries[0].action_hint)
 	check(ConsumableBag.find(&"shield_cell").limit_text("zh") == "2 個" and med.limit_text("ja") == "3個" and med.limit_text("en") == "3", "an item without its own counter uses the common one, other languages keep theirs")
 	page.refresh()
 	check(page.current_hint() == entries[0].action_hint, "a full item announces the carry limit when selected")
@@ -315,7 +315,7 @@ func _test_shop_invalid_stock() -> void:
 	if empty._pages.size() == 1:
 		var empty_shelf := empty._pages[0] as ShopPage
 		check(empty_shelf != null and empty_shelf._detail._empty.visible
-			and empty_shelf._detail._empty.text == "這裡沒有賣東西。", "the open shelf explains that it has no stock")
+			and empty_shelf._detail._empty.text == "沒有可以購買的商品。", "the open shelf explains that it has no stock")
 		await runner._press_action(&"ui_accept")
 		check(Progression.credits == credits, "confirm on the empty shelf does not charge anything")
 	await runner._press_action(&"ui_cancel")

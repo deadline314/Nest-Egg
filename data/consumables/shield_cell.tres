@@ -6,9 +6,9 @@
 script = ExtResource("1_script")
 id = &"shield_cell"
 display_name = "護盾電池"
-description = "格擋值馬上補滿，破防了也會站穩。"
+description = "護盾完全回復，並解除破防。"
 localized_names = Dictionary[String, String]({"en": "Shield Cell", "ja": "シールド電池"})
-localized_descriptions = Dictionary[String, String]({"en": "Refills your guard at once. Gets you steady again after a guard break.", "ja": "ガードがすぐに満タンになる。ガードを破られた後でも立て直せる。"})
+localized_descriptions = Dictionary[String, String]({"en": "Fully restores guard and ends a guard break.", "ja": "ガードをすべて回復し、ガード崩れも解除する。"})
 color = Color(0.45, 0.95, 1.0, 1.0)
 order = 1
 max_carry = 2

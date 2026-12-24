@@ -65,7 +65,7 @@ legend = Dictionary[String, Resource]({
 "Ⓙ": ExtResource("5_ch2_street_news"),
 "Ⓚ": ExtResource("6_ch2_street_worker")
 })
-hints = PackedStringArray("雨棚踩得上去。")
+hints = PackedStringArray("可以站上雨棚。")
 chapter = &"ch2_heron"
 persistent_world = true
 show_chapter_card = false

@@ -23,6 +23,12 @@ class InstructionTextTest(unittest.TestCase):
         self.assertEqual(instruction_text.problems(row), [])
         self.assertTrue(instruction_text._is_key_row("%s↑↓ 選擇　{confirm}　{ui_cancel} 離開"))
         self.assertFalse(instruction_text._is_key_row("先到泵室，再回來　按 A"))
+        # ST-91：裝備與設定的說明可以分句寫數值，其他類別還是一句一件事。
+        numbers = "三段斬擊，第三段傷害加倍。長按後放開：衝刺斬。"
+        self.assertEqual(instruction_text.problems(instruction_text._entry("equipment", "x", "k", numbers)), [])
+        self.assertIn("multi_sentence", instruction_text.problems(instruction_text._entry("ui_copy", "x", "k", numbers)))
+        self.assertIn("multi_sentence", instruction_text.problems(instruction_text._entry("equipment", "x", "k", numbers * 2)))
+        self.assertIn("too_long", instruction_text.problems(instruction_text._entry("equipment", "x", "k", "攻" * 31)))
         counted = instruction_text._entry("ui_copy", "x", "k", "{inventory_prev_tab}/{inventory_next_tab} 切換分頁，長按 %s 取消")
         self.assertNotIn("too_long", instruction_text.problems(counted))
 
@@ -30,7 +36,7 @@ class InstructionTextTest(unittest.TestCase):
         # 每一種來源至少讀到一句：改掃描方式時漏掉整個來源（例如背包提示、頭目提示、教學看板）會在這裡失敗。
         sources = {e["source"] for e in instruction_text.collect()}
         for expected in ["data/ui/ui_hints.json", "data/bosses/yong.json", "data/encounters/ch5_stair_avoidance_text.json",
-                         "data/weapons/melee/melee_dagger.tres", "data/melee/mono_dagger.json", "data/levels/ch1_street.tres",
+                         "data/weapons/melee/melee_dagger.tres", "data/melee/mono_dagger.json", "data/parts/spread/spread_dragon.tres", "data/levels/ch1_street.tres",
                          "data/levels/ch1_prologue.tres", "data/difficulty/assist.tres",
                          "data/minigames/ch2_pawnshop_appraisal.tres", "data/props/ch1_training_trainer.tres"]:
             self.assertIn(expected, sources)

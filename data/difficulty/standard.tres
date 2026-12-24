@@ -10,10 +10,10 @@ localized_names = Dictionary[String, String]({
 "en": "Standard",
 "ja": "標準"
 })
-description = "一般的難度，不確定就選這個。"
+description = "適合玩過動作遊戲。生命 6 格，不限命數。"
 localized_descriptions = Dictionary[String, String]({
-"en": "The normal difficulty. Pick this if you're not sure.",
-"ja": "ふつうの難しさ。迷ったらこれ。"
+"en": "Best if you've played action games. 6 health and unlimited lives.",
+"ja": "アクションゲームに慣れた人向け。ライフは6。残機は無制限。"
 })
 player_max_health = 6
 lives = -1

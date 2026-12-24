@@ -116,7 +116,7 @@ func add_area(data: LevelData, path := "") -> void:
 		markers.append(checkpoint)
 		checkpoint_keys.append("%s@%d,%d" % [path, int(position.x / data.tile_size), int(position.y / data.tile_size)])
 	for position in layout.health_pickups:
-		markers.append(_marker("pickup", "這裡有補血的東西。", position, data.tile_size))
+		markers.append(_marker("pickup", "這裡有回復生命的道具。", position, data.tile_size))
 	for spawn in layout.spawns:
 		var resource: Resource = spawn["resource"]
 		if resource is MechanismData and resource.is_retired_arena_gate():
@@ -132,7 +132,7 @@ func add_area(data: LevelData, path := "") -> void:
 			marker["text"] = "可以在%s買補給、改裝武器。" % resource.display_name
 		elif resource is MechanismData and resource.kind == MechanismData.Kind.GATE:
 			marker["kind"] = "gate"
-			marker["text"] = resource.hint if not resource.hint.is_empty() else "看%s怎麼打開。" % resource.display_name
+			marker["text"] = resource.hint if not resource.hint.is_empty() else "查看%s的開啟方法。" % resource.display_name
 		elif resource is WeaponData or resource is WeaponGrantData or resource is ConsumableData or resource is StoryItemData or resource is CreditPileData:
 			marker["kind"] = "pickup"
 			marker["text"] = "這裡可以撿到%s。" % ("信用點" if resource is CreditPileData else (resource.weapon.display_name if resource is WeaponGrantData else resource.display_name))
@@ -229,13 +229,13 @@ func marker_text(marker: Dictionary, flags: Dictionary, language := StoryLocale.
 	if resource is ShopData:
 		return _marker_copy(["可以在%s買補給、改裝武器。", "%sで補給品を買ったり、武器を改造したりできます。", "Buy supplies and upgrade weapons at %s."], language) % resource.display_name
 	if resource is MechanismData and resource.kind == MechanismData.Kind.GATE and resource.hint.is_empty():
-		return _marker_copy(["看%s怎麼打開。", "%sの開け方を見ます。", "See how to open %s."], language) % resource.display_name
+		return _marker_copy(["查看%s的開啟方法。", "%sの開け方を見ます。", "See how to open %s."], language) % resource.display_name
 	match marker.get("kind", ""):
 		"checkpoint":
 			return _marker_copy(["在這裡啟用復原點。", "ここでチェックポイントを使えるようにします。", "Turn on the checkpoint here."], language)
 		"pickup":
 			if resource == null:
-				return _marker_copy(["這裡有補血的東西。", "ここに回復できる物があります。", "There's something here to heal you."], language)
+				return _marker_copy(["這裡有回復生命的道具。", "ここに回復アイテムがあります。", "There's a healing item here."], language)
 			var name: String = _marker_copy(["信用點", "クレジット", "credits"], language) if resource is CreditPileData else (resource.weapon.display_name_for(language) if resource is WeaponGrantData and resource.weapon != null else resource.display_name)
 			return _marker_copy(["這裡可以撿到%s。", "ここで%sが拾えます。", "You can pick up %s here."], language) % name
 	return InputBindings.format(str(marker["text"]))

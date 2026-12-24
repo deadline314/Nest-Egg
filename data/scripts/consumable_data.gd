@@ -4,8 +4,8 @@ extends Resource
 
 const USE_TEXT := {
 	"zh": {
-		"out": "沒有%s", "health_full": "生命已滿", "guard_full": "格擋值已滿", "both_full": "生命與格擋值已滿",
-		"healed": "%s回復 %d 格生命", "guard_restored": "%s回復格擋值", "both_restored": "%s回復 %d 格生命與格擋值",
+		"out": "沒有%s", "health_full": "生命已滿", "guard_full": "護盾已滿", "both_full": "生命與護盾已滿",
+		"healed": "%s回復 %d 格生命", "guard_restored": "%s回復護盾", "both_restored": "%s回復 %d 格生命與護盾",
 	},
 	"ja": {
 		"out": "%sがありません", "health_full": "ライフは満タンです", "guard_full": "ガードは満タンです",
@@ -37,7 +37,7 @@ const USE_TEXT := {
 @export_group("Effect")
 ## 回復的生命格數。
 @export var heal_amount: int = 0
-## 格擋值立即充滿並解除破防。
+## 護盾立即充滿並解除破防。
 @export var restores_guard: bool = false
 ## 是否為快速使用鍵（{use_item}）使用的道具。
 @export var quick_use: bool = false

@@ -900,7 +900,7 @@
   "mode": "charge",
   "max": 0.8,
   "full_damage": 12,
-  "hint": "按住蓄力，放開砸地"
+  "hint": "長按後放開：砸擊地面"
  },
  "links": {
   "dash": "ram",

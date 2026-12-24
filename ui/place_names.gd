@@ -8,9 +8,9 @@ const RESUME_COPY := {
 	"en": "Continue from %s, %s.",
 }
 const RESUME_FALLBACK := {
-	"zh": "從上次存檔接著玩",
-	"ja": "前のセーブの続きから遊ぶ",
-	"en": "Pick up from your last save",
+	"zh": "從上次的存檔繼續。",
+	"ja": "前回のセーブから続けます。",
+	"en": "Continue from your last save.",
 }
 
 

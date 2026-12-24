@@ -9,7 +9,7 @@ extends VBoxContainer
 const ROW_SIZE := Vector2(132, 18)
 const LOW_RATIO := 0.25
 const EMPTY_SLOT_HELP := {
-	"zh": "這格是空的。",
+	"zh": "空的欄位。",
 	"ja": "空いています。",
 	"en": "This slot is empty.",
 }

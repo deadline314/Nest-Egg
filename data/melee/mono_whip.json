@@ -706,7 +706,7 @@
   "max": 1.6,
   "interval": 0.2,
   "loop": true,
-  "hint": "按住，鞭子會一直甩"
+  "hint": "長按：連續揮擊"
  },
  "ready": [
   3.5,

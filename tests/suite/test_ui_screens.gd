@@ -156,7 +156,7 @@ func _test_title_language() -> void:
 	var previous_device := InputBindings.active_device
 	Settings.set_ui_text_scale(1.2)
 	Settings.set_reduce_ui_motion(true)
-	for entry: Array in [["zh", "開始任務", "硬核", "檢查點補血　沒有"],
+	for entry: Array in [["zh", "開始任務", "硬核", "檢查點回復生命　沒有"],
 			["ja", "任務を始める", "ハードコア", "チェックポイントで回復　なし"],
 			["en", "Start mission", "Hardcore", "Checkpoint healing: No"]]:
 		Story.language = entry[0]
@@ -613,7 +613,7 @@ func _test_story_language_preference() -> void:
 	check(menu.item_count == StoryLocale.LANGUAGES.size() and menu.get_item_text(1) == "日本語",
 			"display settings offer all supported story languages")
 	menu.get_popup().index_pressed.emit(1)
-	check(Settings.get_story_language() == "ja" and Story.language == active and screen._status.text.contains("下次開遊戲"),
+	check(Settings.get_story_language() == "ja" and Story.language == active and screen._status.text.contains("重新啟動"),
 			"choosing a language persists it for restart without resetting the current story")
 	check(not Settings.set_story_language("unknown") and Settings.get_story_language() == "ja",
 			"unsupported preferences cannot overwrite the saved language")

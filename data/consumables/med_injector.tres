@@ -6,9 +6,9 @@
 script = ExtResource("1_script")
 id = &"med_injector"
 display_name = "醫療針"
-description = "補 2 格生命，滿血時不會用掉。"
+description = "回復 2 格生命。生命全滿時無法使用。"
 localized_names = Dictionary[String, String]({"en": "Med Injector", "ja": "回復注射"})
-localized_descriptions = Dictionary[String, String]({"en": "Restores 2 health. It isn't used up if you're at full health.", "ja": "体力を2つ回復する。体力が満タンなら使われない。"})
+localized_descriptions = Dictionary[String, String]({"en": "Restores 2 health. Can't be used at full health.", "ja": "ライフを2回復する。満タンのときは使えない。"})
 color = Color(1.0, 0.36, 0.5, 1.0)
 order = 0
 max_carry = 3

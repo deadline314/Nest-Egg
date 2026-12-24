@@ -20,7 +20,7 @@ const HUD_TEXT := {
 	"zh": {
 		"quick_controls": "{pause} 暫停，按鍵在設定裡看",
 		"vehicle_gauge": "機甲",
-		 "lives": "剩 %d 條命", "lives_help": "命用完要從這一區開頭重來",
+		 "lives": "剩 %d 條命", "lives_help": "命用完時，從這一區的起點重新開始。",
 		"items_help": "{inventory} 背包",
 		"quick_item_help": "{use_item} 使用",
 		"cyber_help": "充滿後按 {ability}。",
@@ -28,7 +28,7 @@ const HUD_TEXT := {
 	"ja": {
 		"quick_controls": "{pause} ポーズ。キーは設定で確認",
 		"vehicle_gauge": "機体",
-		 "lives": "残機 ×%d", "lives_help": "残機がなくなると、エリアの最初からやり直しです",
+		 "lives": "残機 ×%d", "lives_help": "残機がなくなると、エリアの最初からやり直しです。",
 		"items_help": "{inventory} 所持品",
 		"quick_item_help": "{use_item} 使う",
 		"cyber_help": "溜まったら {ability} を押す。",
@@ -36,7 +36,7 @@ const HUD_TEXT := {
 	"en": {
 		"quick_controls": "{pause} Pause. Keys are in Settings",
 		"vehicle_gauge": "Mech",
-		 "lives": "Lives ×%d", "lives_help": "When you run out, you start this area over",
+		 "lives": "Lives ×%d", "lives_help": "At zero, you restart from the beginning of the area.",
 		"items_help": "{inventory} Bag",
 		"quick_item_help": "{use_item} Use",
 		"cyber_help": "Press {ability} when it's full.",

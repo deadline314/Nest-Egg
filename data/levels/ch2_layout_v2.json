@@ -8,7 +8,7 @@
         "platforms": [[9, 12, 32], [15, 18, 28], [21, 40, 24], [44, 62, 24], [26, 29, 16]]
       },
       "markers": [[27, 15, "c"]],
-      "hints": [[10, "雨棚踩得上去。", 31]],
+      "hints": [[10, "可以站上雨棚。", 31]],
       "portals": [
         {"id": "street_upper", "glyph": "⇡", "cell": [61, 23], "target_level": "ch2_market_gate", "target_portal": "gate_upper",
          "requires_flag": "", "prompt": "{interact} 沿雨棚走到市集入口上層", "style": "road", "w": 28, "h": 44}
@@ -35,7 +35,7 @@
         "platforms": [[7, 11, 32], [15, 19, 29], [22, 102, 27], [104, 138, 24], [92, 95, 24], [88, 91, 16]]
       },
       "markers": [[89, 15, "c"]],
-      "hints": [[8, "雨棚上面可以走。", 31]],
+      "hints": [[8, "可以在雨棚上行走。", 31]],
       "portals": [
         {"id": "market_roof", "glyph": "⇠", "cell": [116, 23], "target_level": "ch2_ali_home", "target_portal": "home_roof",
          "requires_flag": "", "prompt": "{interact} 從後窗進阿梨的小廚房", "style": "door", "w": 24, "h": 44},

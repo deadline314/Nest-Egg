@@ -2,7 +2,7 @@
 
 零件、身上的改裝、修義肢的藤叔和電話亭要用的字，中文、日文、英文。做到哪一樣就從這裡照抄，不另外寫。設計見 [零件、流派與配置](DESIGN.md)，資料格式見 [零件的資料格式](DATA.md)。
 
-- 說明只寫功能，一句好處、一句代價。功能還沒做的，數字以做出來的為準，改了要回來改這裡。
+- 說明只寫功能，一句好處、一句代價，寫法與用詞見 [說明文字規範](../20-campaign-experience/INSTRUCTION_TEXT.md) 的「裝備與設定的說明」。功能還沒做的，數字以做出來的為準，改了要回來改這裡。
 - ★ 是全遊戲只有一個的孤品。
 - 名字和台詞使用者還沒有看完，看過之前，已經在遊戲裡的「龍息口」和六個臂盾零件先不改名。
 - 日文、英文還沒有請母語的人看過。
@@ -25,11 +25,11 @@
 
 | 名字 | 好處 | 代價 |
 | --- | --- | --- |
-| 噴火嘴 | 打中的人會燒三秒。<br>当たった相手が3秒燃える。<br>Whoever you hit burns for three seconds. | 飛遠了就熄，下雨時燒得短。<br>遠くでは消える。雨の中では長く燃えない。<br>Goes out at a distance, and burns shorter in the rain. |
+| 噴火嘴 | 命中的敵人會燃燒 3 秒。<br>当たった敵が3秒燃える。<br>Enemies you hit burn for 3 seconds. | 只有近距離會點燃敵人。下雨時燃燒縮短為 1 秒。<br>近距離の敵にだけ火がつく。雨の中では1秒で消える。<br>Only ignites enemies at close range. In the rain, they burn for just 1 second. |
 | 細嘴 | 鐵砂比較集中，中距離也有傷害。<br>散弾がまとまり、中距離でも効く。<br>Pellets stay together and still hurt at mid range. | 靠近時一次只打得到一個人。<br>近くでは一度に一人にしか当たらない。<br>Up close it only hits one person at a time. |
-| 電叉 | 打中的機器會停一下。<br>当たった機械が一瞬止まる。<br>Machines you hit stop for a moment. | 對人的傷害比較低。<br>人へのダメージは低い。<br>Does less damage to people. |
-| 轟門機 | 按住再放開，可以把人轟飛。<br>長押しして放すと、相手を吹き飛ばす。<br>Hold and release to blast someone back. | 一次用掉兩發。<br>一度に2発使う。<br>Uses two shells. |
-| 清倉 | 按住再放開，剩下的子彈一次打完。<br>長押しして放すと、残りの弾を全部撃つ。<br>Hold and release to fire every shell left. | 打完要從第一發重新裝。<br>そのあと、1発目から込め直す。<br>You then reload from the first shell. |
+| 電叉 | 命中的機械敵人會短暫硬直。<br>当たった機械が一瞬止まる。<br>Machines you hit stop for a moment. | 對人的傷害比較低。<br>人へのダメージは低い。<br>Does less damage to people. |
+| 轟門機 | 長按後放開：擊飛敵人。<br>長押しして放すと、相手を吹き飛ばす。<br>Hold and release to blast someone back. | 每次消耗 2 發子彈。<br>一度に2発使う。<br>Uses two shells. |
+| 清倉 | 長按後放開：射出剩下的所有子彈。<br>長押しして放すと、残りの弾を全部撃つ。<br>Hold and release to fire every shell left. | 之後要從第 1 發開始裝填。<br>そのあと、1発目から込め直す。<br>You then reload from the first shell. |
 | 長管 | 可以裝八發。<br>8発入る。<br>Holds eight shells. | 裝滿比較久。<br>満タンにするまで時間がかかる。<br>Takes longer to fill. |
 | 吊車簧 | 在空中開槍，會把自己往後推。<br>空中で撃つと、自分が後ろへ飛ぶ。<br>Firing in the air pushes you backward. | 站在地上開槍也會退半步。<br>地上で撃っても半歩下がる。<br>Firing on the ground pushes you back half a step. |
 | 半截托 | 換到這把槍很快，滑步時也能開槍。<br>持ち替えが速く、ダッシュ中も撃てる。<br>Quick to switch to, and you can fire while dashing. | 鐵砂散得比較開。<br>散弾が広く散る。<br>Pellets spread wider. |
@@ -45,8 +45,8 @@
 
 | 名字 | 好處 | 代價 |
 | --- | --- | --- |
-| 悶管 | 沒被發現時，第一槍會讓人站不穩，聲音也小。<br>気づかれる前の1発目は相手をよろけさせる。音も小さい。<br>Before you are seen, the first shot staggers and makes little noise. | 射程比較短。<br>射程が短くなる。<br>Shorter range. |
-| 三響 | 按住再放開，連開三槍。<br>長押しして放すと、3発続けて撃つ。<br>Hold and release to fire three shots. | 後座力比較大。<br>反動が大きくなる。<br>Kicks harder. |
+| 悶管 | 沒被發現時，第一槍會造成硬直，槍聲較小。<br>気づかれる前の1発目は相手をよろけさせる。音も小さい。<br>Before you are seen, the first shot staggers and makes little noise. | 射程比較短。<br>射程が短くなる。<br>Shorter range. |
+| 三響 | 長按後放開：連續射擊 3 發。<br>長押しして放すと、3発続けて撃つ。<br>Hold and release to fire three shots. | 後座力比較大。<br>反動が大きくなる。<br>Kicks harder. |
 | 螢光彈 | 打中的地方亮三秒，換別把槍打那裡傷害更高。<br>当たった所が3秒光る。別の武器でそこを撃つとダメージが上がる。<br>The spot you hit glows for three seconds. Other weapons do more damage there. | 手槍本身的傷害變低。<br>ピストル自体のダメージは下がる。<br>The pistol itself does less damage. |
 | 傘骨 | 近戰打完可以直接接著開槍。<br>近接攻撃のあと、すぐに撃てる。<br>You can fire straight after a melee attack. | 換子彈比較慢。<br>リロードが遅くなる。<br>Slower to reload. |
 
@@ -94,17 +94,17 @@
 | --- | --- | --- |
 | 貓眼片 | 暗處看得清楚。<br>暗い所でもよく見える。<br>See clearly in the dark. | 被強光照到會白一下。<br>強い光を浴びると、一瞬目がくらむ。<br>Bright light blinds you for a moment. |
 | 估價鏡 | 看得到敵人的弱點。<br>敵の弱点が見える。<br>Shows where enemies are weak. | 暗處會更暗。<br>暗い所がもっと暗くなる。<br>Dark places look darker. |
-| 電磁脈衝 | 附近的敵人停兩秒，子彈全部消失。<br>近くの敵が2秒止まり、弾がすべて消える。<br>Nearby enemies stop for two seconds and every bullet disappears. | 對頭目沒有用。<br>ボスには効かない。<br>Does not work on bosses. |
-| 超頻 | 四秒內開槍、換子彈和跑步都變快。<br>4秒間、射撃もリロードも走りも速くなる。<br>Fire, reload and run faster for four seconds. | 結束後有一下子跑得比較慢。<br>終わると、しばらく足が遅くなる。<br>You run slower for a moment afterward. |
+| 電磁脈衝 | 附近的敵人硬直 2 秒，並清除附近的敵方子彈。<br>近くの敵を2秒止め、近くの敵の弾を消す。<br>Stuns nearby enemies for 2 seconds and clears nearby enemy bullets. | 頭目不會硬直。<br>ボスは止まらない。<br>Bosses aren't stunned. |
+| 超頻 | 4 秒內，射擊和換彈速度增加 40%，移動速度增加 15%。<br>4秒間、射撃とリロードが40%、移動が15%速くなる。<br>For 4 seconds, shoot and reload 40% faster and move 15% faster. | 結束後有一下子跑得比較慢。<br>終わると、しばらく足が遅くなる。<br>You run slower for a moment afterward. |
 | 打火輪 | 滑步會在後面留下一道火。<br>ダッシュの跡に火が残る。<br>Dashing leaves a line of fire behind you. | 連續滑步會燒到自己。<br>続けてダッシュすると自分も燃える。<br>Dash too often and you burn yourself. |
 | 老虎鉗 | 丟出去的東西傷害更高。<br>投げた物のダメージが上がる。<br>Things you throw do more damage. | 手上拿著東西時走得比較慢。<br>物を持っている間、歩くのが遅くなる。<br>You walk slower while holding something. |
 | 接地線 | 抓著鐵管時可以放電。<br>鉄パイプを握ると放電できる。<br>Send a shock through a metal pipe you are holding. | 踩在水裡會電到自己。<br>水の中では自分も感電する。<br>Standing in water shocks you too. |
-| 鏡面漆 | 普通格擋也能彈回子彈。<br>普通のガードでも弾を跳ね返せる。<br>Even a normal block sends bullets back. | 擋近戰時消耗比較多。<br>近接攻撃を防ぐと、ガードが多く減る。<br>Blocking melee attacks costs more guard. |
-| 加寬板 | 可以多擋 30°。<br>守れる範囲が30°増える。<br>Covers 30° more. | 舉盾時走得比較慢。<br>盾を構えている間、歩くのが遅くなる。<br>You walk slower with the shield up. |
-| 空心架 | 舉盾時走得比較快。<br>盾を構えたままでも速く歩ける。<br>Walk faster with the shield up. | 比較容易被打穿。<br>ガードを破られやすい。<br>Your guard breaks more easily. |
-| 輪胎皮 | 可以多擋 30%，被打穿也比較快站穩。<br>30%多く防げる。破られても早く立て直せる。<br>Blocks 30% more, and you recover sooner if it breaks. | 舉盾比較慢。<br>盾を構えるのが遅くなる。<br>Slower to raise the shield. |
-| 散熱片 | 擋完很快開始回復。<br>ガードの後、すぐに回復が始まる。<br>Guard refills soon after a block. | 能擋的量比較少。<br>防げる量が減る。<br>Blocks less in total. |
-| 提醒燈 | 該擋的時候盾邊會亮，完美格擋多 0.05 秒。<br>防ぐ瞬間に盾の縁が光る。ジャストガードの受付が0.05秒長くなる。<br>The shield's edge lights up when it is time to block. 0.05 seconds more for a perfect block. | 在暗處，敵人看得到那個光。<br>暗い所では、敵にもその光が見える。<br>Enemies can see the light in the dark. |
+| 鏡面漆 | 一般格擋也能反彈子彈。<br>ふつうのガードでも弾を跳ね返す。<br>Normal blocks also reflect bullets. | 擋近戰時消耗比較多。<br>近接攻撃を防ぐと、ガードが多く減る。<br>Blocking melee attacks costs more guard. |
+| 加寬板 | 格擋角度增加 30°。<br>ガードの角度が30°広がる。<br>Widens the block angle by 30°. | 格擋時的移動速度降低。<br>盾を構えている間、歩くのが遅くなる。<br>You walk slower with the shield up. |
+| 空心架 | 格擋時的移動速度提高。<br>盾を構えたままでも速く歩ける。<br>Walk faster with the shield up. | 比較容易破防。<br>ガードを破られやすい。<br>Your guard breaks more easily. |
+| 輪胎皮 | 護盾上限增加 30%，破防硬直縮短 30%。<br>ガードの上限が30%増え、崩されたときの隙が30%短くなる。<br>Increases maximum guard by 30%. Guard break stun is 30% shorter. | 開始格擋的動作變慢。<br>盾を構えるのが遅くなる。<br>Slower to raise the shield. |
+| 散熱片 | 護盾開始回復的等待時間縮短 50%，回復速度增加 50%。<br>ガードの回復が始まるまでの時間が50%短くなり、回復が50%速くなる。<br>Guard starts recovering in half the time and recovers 50% faster. | 護盾上限降低。<br>防げる量が減る。<br>Blocks less in total. |
+| 提醒燈 | 完美格擋的判定時間延長 0.05 秒，期間盾的邊緣會發亮。<br>ジャストガードの受付が0.05秒長くなり、その間は盾の縁が光る。<br>Extends the perfect block window by 0.05 seconds. The shield's edge glows during it. | 在暗處，敵人看得到那個光。<br>暗い所では、敵にもその光が見える。<br>Enemies can see the light in the dark. |
 | 軟鞋底 | 走路沒有聲音。<br>足音がしない。<br>Your steps make no sound. | 滑步比較短。<br>ダッシュが短くなる。<br>Shorter dash. |
 | 彈簧跟 | 落地可以馬上再跳。<br>着地してすぐにまた跳べる。<br>Jump again as soon as you land. | 停下來時會滑。<br>止まるときに滑る。<br>You slide when you stop. |
 | 舊外套 | 沒有特別的效果。<br>特別な効果はない。<br>No special effect. | — |

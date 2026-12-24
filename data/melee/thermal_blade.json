@@ -1048,7 +1048,7 @@
   "mode": "charge",
   "max": 0.5,
   "full_damage": 7,
-  "hint": "按住蓄力，放開衝刺斬"
+  "hint": "長按後放開：衝刺斬"
  },
  "links": {
   "dash": "rush_cut",

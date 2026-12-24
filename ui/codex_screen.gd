@@ -64,8 +64,8 @@ func _ready() -> void:
 	layout.add_child(tabs)
 	var group := ButtonGroup.new()
 	var tab_copy := [
-		[ReplayPage.copy("死法紀錄", "死に方の記録", "Deaths"), ReplayPage.copy("你死過的方式，還有怎麼躲。", "これまでの死に方と、よけ方。", "The ways you've died, and how to avoid them.")],
-		[ReplayPage.copy("回顧", "回想", "Memories"), ReplayPage.copy("重看看過的過場。", "見た場面をもう一度見る。", "Watch scenes you've seen again.")],
+		[ReplayPage.copy("死法紀錄", "死に方の記録", "Deaths"), ReplayPage.copy("死法紀錄和躲避方法。", "死に方の記録と、よけ方。", "How you died, and how to avoid it.")],
+		[ReplayPage.copy("回顧", "回想", "Memories"), ReplayPage.copy("重看過場。", "見たムービーを見返します。", "Rewatch cutscenes.")],
 	]
 	for entry: Array in tab_copy:
 		var button := UiKit.button(entry[0], select_tab.bind(_tabs.size()), entry[1])
@@ -284,7 +284,7 @@ func _show_detail(card: Dictionary) -> void:
 
 
 func _unlock_hint() -> String:
-	return ReplayPage.copy("被這招打死一次解鎖。", "この攻撃で一度死ぬと解放されます。", "Unlocks when this kills you once.")
+	return ReplayPage.copy("被這一招擊敗後解鎖。", "この攻撃で倒されると解放されます。", "Unlocks after this attack kills you.")
 
 
 func _unhandled_input(event: InputEvent) -> void:

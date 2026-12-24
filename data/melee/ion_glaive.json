@@ -846,7 +846,7 @@
   "max": 2.0,
   "interval": 0.25,
   "hold_at": 0.55,
-  "hint": "按住，戟頭會一直放電"
+  "hint": "長按：持續放電"
  },
  "links": {
   "dash": "slide_thrust",

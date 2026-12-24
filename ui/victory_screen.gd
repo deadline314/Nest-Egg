@@ -14,7 +14,7 @@ const COPY := {
 	"difficulty": ["難度　%s", "難易度　%s", "Difficulty: %s"],
 	"edition_end": ["故事目前只做到這裡，進度已經存好了。", "物語は今のところここまでです。進行状況は保存しました。", "That's all of the story for now. Your progress is saved."],
 	"replay": ["再玩一次", "もう一度遊ぶ", "Play again"],
-	"replay_hint": ["用一樣的難度再玩一次", "同じ難易度でもう一度遊びます。", "Play again on the same difficulty."],
+	"replay_hint": ["用相同的難度重新開始。", "同じ難易度で最初から遊びます。", "Start over on the same difficulty."],
 	"menu": ["回主選單", "メインメニューに戻る", "Main menu"],
 	"menu_hint": ["換難度或看圖鑑", "難易度を変えたり、図鑑を見たりできます。", "Change the difficulty or look at the codex."],
 	"time": ["通關時間", "クリア時間", "Clear time"],

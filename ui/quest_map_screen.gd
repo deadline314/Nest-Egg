@@ -21,7 +21,7 @@ const PAGE_NAMES := {"quests": ["任務", "クエスト", "Quests"], "region": [
 const PAGE_TIPS := {
 	"quests": ["查看任務步驟與釘選目標。", "クエストの手順を見て、目標をピン留めします。", "See the steps of a quest and pin one."],
 	"region": ["查看目前區域及已探索的地點。", "このエリアと、行った場所を見ます。", "See this area and the places you've been."],
-	"world": ["看每個區域怎麼相通。", "エリアのつながりを見ます。", "See how the areas connect."],
+	"world": ["查看區域之間的通路。", "エリアのつながりを見ます。", "See how the areas connect."],
 }
 const LEGEND := [
 	["player", ["你的位置", "現在地", "You"], ["你在這裡。", "あなたはここにいます。", "You're here."]],
@@ -29,8 +29,8 @@ const LEGEND := [
 	["exit", ["出入口", "出入口", "Exit"], ["從出入口前往其他區域。", "ここから別のエリアへ行けます。", "This leads to another area."]],
 	["checkpoint", ["復原點", "チェックポイント", "Checkpoint"], ["實心的是你備份過的地方。", "塗ってある所は、バックアップした場所です。", "The filled ones are where you've backed up."]],
 	["shop", ["商店", "店", "Shop"], ["在商店查看補給與服務。", "店で補給品とサービスを見られます。", "See supplies and services at the shop."]],
-	["pickup", ["拾取點", "拾える物", "Pickup"], ["可以撿的東西。", "拾える物です。", "Something you can pick up."]],
-	["gate", ["閘門", "ゲート", "Gate"], ["選一道閘門，看怎麼打開。", "ゲートを選ぶと、開け方が見られます。", "Pick a gate to see how to open it."]],
+	["pickup", ["拾取點", "拾える物", "Pickup"], ["可以拾取的物品。", "拾える物です。", "Items you can pick up."]],
+	["gate", ["閘門", "ゲート", "Gate"], ["選取閘門，查看開啟方法。", "ゲートを選ぶと、開け方が見られます。", "Pick a gate to see how to open it."]],
 ]
 static var WORLD_LEGEND := [
 	["player", "▲", QuestMapCanvas.COLORS["player"], ["你的位置", "現在地", "You"]],
@@ -344,7 +344,7 @@ func _build_quests() -> void:
 		if not onward.is_empty():
 			empty_text = "◎ " + QuestCatalog.display_text(onward, "title")
 		_wrapped(_list, empty_text, UiStyle.color(&"muted"))
-		_wrapped(_details, _text(["看這一區的地圖。", "このエリアの地図を見ます。", "See the map of this area."]))
+		_wrapped(_details, _text(["查看這一區的地圖。", "このエリアの地図を見ます。", "View the map of this area."]))
 		_status.text = ""
 		return
 	if not quests.any(func(q: Dictionary) -> bool: return q["id"] == _selected):
@@ -662,15 +662,15 @@ func _build_map(map_zoom: float, pan_center: Vector2) -> void:
 		tools.add_theme_constant_override(&"h_separation", 2)
 		tools.add_theme_constant_override(&"v_separation", 2)
 		info.add_child(tools)
-		var zoom_hint: String = source_copy["zoom"] if showing_source else _text(["放大地圖中心。", "地図の真ん中を大きくします。", "Zoom in on the middle of the map."])
+		var zoom_hint: String = source_copy["zoom"] if showing_source else _text(["放大地圖。", "地図を拡大します。", "Zoom in."])
 		var center_label: String = source_copy["center"] if showing_source else _text(["回到所在區域", "今いる所に戻る", "Back to where you are"])
 		var center_hint: String = source_copy["hint"] if showing_source else _text(["回到你現在的區域。", "今いるエリアに戻ります。", "Go back to the area you're in."])
 		var controls := [
 			["zoom_in", _text(["放大", "拡大", "Zoom in"]), _zoom.bind(2.0), zoom_hint],
-			["zoom_out", _text(["縮小", "縮小", "Zoom out"]), _zoom.bind(0.5), _text(["縮小地圖，多看一點周圍。", "地図を小さくして、周りを広く見ます。", "Zoom out to see more around you."])],
+			["zoom_out", _text(["縮小", "縮小", "Zoom out"]), _zoom.bind(0.5), _text(["縮小地圖。", "地図を縮小します。", "Zoom out."])],
 			["center", center_label, _here, center_hint],
 			["pan", _text(["平移", "移動", "Pan"]), Callable(),
-				_text(["移動地圖，看別的地方。", "地図を動かして、ほかの所を見ます。", "Move the map to look around."])],
+				_text(["移動地圖。", "地図を動かします。", "Move the map."])],
 		]
 		for entry: Array in controls:
 			var tool := UiKit.button(entry[1], entry[2], entry[3])
@@ -744,7 +744,7 @@ func _build_map(map_zoom: float, pan_center: Vector2) -> void:
 		stats.text = _map_stats(world_mode)
 		_dim_unfound_legend())
 	frame.add_child(_canvas)
-	_status.text = "" if world_mode else _text(["還沒走過的地方只會畫外框。", "まだ歩いていない所は、輪郭だけ出ます。", "Places you haven't walked through only show an outline."])
+	_status.text = "" if world_mode else _text(["還沒走過的地方只顯示外框。", "まだ歩いていない所は、輪郭だけ出ます。", "Unexplored places only show an outline."])
 	_canvas.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_canvas.queue_refresh()
 

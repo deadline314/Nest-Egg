@@ -4,15 +4,15 @@ extends CardListPage
 
 
 const TEXT := {
-	"zh": {"title": "消耗品", "help": "看你帶了哪些消耗品，可以直接用", "empty": "沒有消耗品可以用。",
+	"zh": {"title": "消耗品", "help": "查看和使用消耗品。", "empty": "沒有消耗品。",
 		"count": "持有 %d／%d", "count_detail": "持有　%d ／ %d", "quick": "・快速鍵 %s",
-		"use": "使用", "use_item": "使用一個%s", "pick_up": "已經用完了，路上可以撿到"},
-	"ja": {"title": "消耗品", "help": "持っている消耗品を見て、その場で使う", "empty": "使える消耗品がありません。",
+		"use": "使用", "use_item": "使用一個%s", "pick_up": "已用完"},
+	"ja": {"title": "消耗品", "help": "消耗品の確認と使用。", "empty": "消耗品がありません。",
 		"count": "所持 %d／%d", "count_detail": "所持　%d ／ %d", "quick": "・クイックキー %s",
-		"use": "使う", "use_item": "%sを1つ使う", "pick_up": "もうありません。道中で拾えます"},
-	"en": {"title": "Supplies", "help": "See the supplies you're carrying and use them", "empty": "You don't have any supplies to use.",
+		"use": "使う", "use_item": "%sを1つ使う", "pick_up": "残っていません"},
+	"en": {"title": "Supplies", "help": "View and use supplies.", "empty": "No supplies.",
 		"count": "Carrying %d/%d", "count_detail": "Carrying %d / %d", "quick": " · Quick key %s",
-		"use": "Use", "use_item": "Use one %s", "pick_up": "You're out. You can find more along the way"},
+		"use": "Use", "use_item": "Use one %s", "pick_up": "None left"},
 }
 
 

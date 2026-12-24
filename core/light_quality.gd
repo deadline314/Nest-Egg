@@ -9,9 +9,9 @@ const DEFAULT_TIER := Tier.HIGH
 const NAMES: Dictionary[int, String] = {Tier.LOW: "低", Tier.MEDIUM: "中", Tier.HIGH: "高"}
 ## 設定選單與 tooltip 用的一句說明。
 const DESCRIPTIONS: Dictionary[int, String] = {
-	Tier.LOW: "場景用較低的解析度畫，只留基本光源與腳下的影子；文字一樣清楚，效能最好",
-	Tier.MEDIUM: "場景解析度略低，光源與投影減半；效能與畫面折衷",
-	Tier.HIGH: "全部光影效果，設計的完整畫面",
+	Tier.LOW: "降低場景解析度，只保留基本光源和腳下的影子。最順暢。",
+	Tier.MEDIUM: "場景解析度略低，光源和影子減半。",
+	Tier.HIGH: "使用全部光影效果。",
 }
 const SETTINGS: Dictionary[int, Dictionary] = {
 	Tier.LOW: {"render_lines": 540, "max_lights": 8, "shadow_lights": 1, "shadow_filter": Light2D.SHADOW_FILTER_NONE, "post_effects": 0.0, "smooth_glow": false, "volumetrics": false, "shaft_detail": 0.0, "normal_maps": false, "wall_shadow_lights": 0},

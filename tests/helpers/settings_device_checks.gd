@@ -195,8 +195,8 @@ static func _localized_av_copy(suite: TestSuite) -> void:
 	var previous_language := Story.language
 	var previous_master := Settings.get_volume(&"Master")
 	Settings.set_volume(&"Master", 0.0)
-	for entry: Array in [["en", "Mute", "Fullscreen", "Low", "Changes the next time you start the game."],
-			["ja", "音を消す", "フルスクリーン", "低", "次に起動したときに変わります。"]]:
+	for entry: Array in [["en", "Mute", "Fullscreen", "Low", "Takes effect after you restart the game."],
+			["ja", "音を消す", "フルスクリーン", "低", "ゲームを再起動すると変わります。"]]:
 		Story.language = entry[0]
 		var screen := SettingsScreen.new()
 		suite.runner.add_child(screen)

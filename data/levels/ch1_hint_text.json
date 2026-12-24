@@ -79,20 +79,20 @@
     "en": "{interact} Back up at the phone booth",
     "ja": "{interact} 電話ボックスでバックアップする"
   },
-  "{block} 子彈快到時舉盾彈回": {
-    "en": "{block} Raise your shield just before a bullet hits to bounce it back",
-    "ja": "{block} 弾が当たる直前に盾を構えて弾き返す"
+  "{block} 在子彈命中前按下，可以反彈子彈": {
+    "en": "{block} Press just before a bullet hits to reflect it",
+    "ja": "{block} 弾が当たる直前に押すと、弾き返す"
   },
-  "{melee} 收掉頭上亮青色菱形的敵人": {
+  "{melee} 終結頭上有青色菱形的敵人": {
     "en": "{melee} Finish an enemy with a cyan diamond overhead",
     "ja": "{melee} 頭の上に水色のひし形が出た敵にとどめを刺す"
   },
-  "雨棚踩得上去。": {
+  "可以站上雨棚。": {
     "en": "You can stand on the awnings.",
     "ja": "ひさしの上に乗れる。"
   },
-  "雨棚上面可以走。": {
-    "en": "You can walk on top of the awnings.",
+  "可以在雨棚上行走。": {
+    "en": "You can walk on the awnings.",
     "ja": "ひさしの上を歩ける。"
   },
   "豎井還關著，先接通貨梯。": {

@@ -393,7 +393,7 @@ func _test_localized_pickups() -> void:
 	rifle.configure(load("res://data/weapons/rifle.tres"))
 	rifle.position = level._entities.to_local(origin + Vector2(32, 0))
 	level._entities.add_child(rifle)
-	check(rifle.hint_text() == "K-7 Guard Rifle: The warehouse guards' rifle. Accurate even on full auto, and good at any range.",
+	check(rifle.hint_text() == "K-7 Guard Rifle: Long range. Fires 9 rounds per second.",
 			"the world pickup uses the same localized weapon name and description")
 	player.global_position = rifle.global_position
 	await frames(6)
@@ -477,7 +477,7 @@ func _check_consumable_feedback(level: Level, language: String) -> void:
 	var med := ConsumableBag.find(&"med_injector")
 	var cell := ConsumableBag.find(&"shield_cell")
 	var messages := {
-		"zh": ["生命已滿", "沒有醫療針", "回復 1 格生命", "格擋值已滿"],
+		"zh": ["生命已滿", "沒有醫療針", "回復 1 格生命", "護盾已滿"],
 		"ja": ["ライフは満タンです", "回復注射がありません", "ライフが1回復", "ガードは満タンです"],
 		"en": ["Health is full", "No Med Injector left", "restored 1 health", "Guard is full"],
 	}

@@ -23,6 +23,10 @@ BASELINE = Path(__file__).with_name("instruction_text_baseline.json")
 ALLOW = Path(__file__).with_name("instruction_text_allow.json")
 
 MAX_ZH = 20  # 中文超過這個字數要有理由（目標 14）
+# 裝備與設定的說明要寫數值，照 ST-91 的寫法：一項最多三句、一句講一個功能、每句 30 字以內。
+FUNCTION_CATEGORIES = {"equipment", "settings_help"}
+MAX_FUNCTION_ZH = 30
+MAX_FUNCTION_SENTENCES = 3
 CJK = re.compile(r"[㐀-鿿]")
 COUNTED = re.compile(r"[㐀-鿿぀-ヿA-Za-z0-9]")
 SEMICOLON = re.compile(r"[；;]")
@@ -44,6 +48,7 @@ EQUIPMENT_DIRS = ["weapons", "upgrades", "arm_shield", "consumables", "abilities
 INTERACTION_DIRS = ["levels", "props", "npcs", "shops", "puzzles", "weapon_grants", "throwables"]  # navigation 是關卡資料的產生副本，不重複算
 TRES_FIELDS = {"description": "localized_descriptions", "prompt": "localized_prompts", "hint": "localized_hints",
                "locked_text": "localized_locked_text", "goal": "localized_goals", "skip_note": "skip_note_i18n",
+               "good": "localized_goods", "bad": "localized_bads", "note": "localized_notes",
                "latch_blocked_text": "localized_latch_blocked_text", "start_text": "localized_start_text",
                "clear_text": "localized_clear_text", "fail_repeat_text": "localized_fail_repeat_text"}
 UI_DIRS = ["ui", "game", "autoload", "core"]
@@ -165,6 +170,7 @@ def _json_fields(pattern: str, category: str, fields: str) -> list[dict]:
 def collect() -> list[dict]:
     return (_defeat_hints()
             + _tres(EQUIPMENT_DIRS, "equipment", ["description", "hint"])
+            + _tres(["parts"], "equipment", ["good", "bad", "note"])
             + _json_fields("data/melee/*.json", "equipment", "hint")
             + _tres(INTERACTION_DIRS, "interaction", ["prompt", "hint", "locked_text"])
             + _tres(["minigames"], "interaction", ["prompt"])
@@ -195,9 +201,12 @@ def problems(entry: dict) -> list[str]:
     if SEMICOLON.search(zh) or SEMICOLON.search(entry["ja"]) or ";" in entry["en"]:
         found.append("semicolon")
     # 按鍵範本與格式符號（{ui_cancel}、%s）在畫面上換成按鍵帽或數字，不算字數。
-    if len(COUNTED.findall(re.sub(r"\{[a-z_]+\}|%[sd]", "", zh))) > MAX_ZH:
+    sentences = SENTENCE_END.split(re.sub(r"\{[a-z_]+\}|%[sd]", "", zh).rstrip("。！？!? \n"))
+    function = entry["category"] in FUNCTION_CATEGORIES
+    lengths = [len(COUNTED.findall(part)) for part in sentences]
+    if max(lengths) > MAX_FUNCTION_ZH if function else sum(lengths) > MAX_ZH:
         found.append("too_long")
-    if len(SENTENCE_END.findall(zh.rstrip("。！？!? \n"))) > 0:
+    if len(sentences) > (MAX_FUNCTION_SENTENCES if function else 1):
         found.append("multi_sentence")
     if OUTCOME.search(zh):
         found.append("outcome")

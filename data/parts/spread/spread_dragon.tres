@@ -29,8 +29,8 @@ through_guard = 0.5
 script = ExtResource("2_level")
 gunfire = &"shotgun_fire"
 credits = 180
-note = "打中的人會著火。"
-localized_notes = Dictionary[String, String]({"en": "Sets whoever you hit on fire.", "ja": "撃った相手に火がつく。"})
+note = "命中的敵人會著火。"
+localized_notes = Dictionary[String, String]({"en": "Sets enemies you hit on fire.", "ja": "当たった敵に火がつく。"})
 status = SubResource("burn_1")
 
 [sub_resource type="Resource" id="level_2"]
@@ -38,8 +38,8 @@ script = ExtResource("2_level")
 gunfire = &"shotgun_fire"
 credits = 120
 scrap = 4
-note = "著火的人會停下來拍火。"
-localized_notes = Dictionary[String, String]({"en": "People on fire stop to pat it out.", "ja": "火がついた相手は、立ち止まって火をはたく。"})
+note = "著火的敵人會硬直 0.7 秒。"
+localized_notes = Dictionary[String, String]({"en": "Burning enemies are stunned for 0.7 seconds.", "ja": "火がついた敵は0.7秒動きが止まる。"})
 status = SubResource("burn_2")
 
 [sub_resource type="Resource" id="level_3"]
@@ -47,8 +47,8 @@ script = ExtResource("2_level")
 gunfire = &"shotgun_fire"
 credits = 200
 scrap = 8
-note = "盾擋得住鐵砂，擋不住火。"
-localized_notes = Dictionary[String, String]({"en": "A shield stops the pellets, not the fire.", "ja": "盾は散弾を止めても、火は止められない。"})
+note = "持盾的敵人也會著火，燃燒時間減半。"
+localized_notes = Dictionary[String, String]({"en": "Also sets enemies with shields on fire, for half as long.", "ja": "盾を持つ敵にも火がつく。燃える時間は半分。"})
 status = SubResource("burn_3")
 
 [resource]
@@ -59,10 +59,10 @@ slot = &"muzzle"
 order = 10
 display_name = "龍息口"
 localized_names = Dictionary[String, String]({"en": "Dragon Muzzle", "ja": "竜の息"})
-good = "打中的人會燒三秒。"
-localized_goods = Dictionary[String, String]({"en": "Whoever you hit burns for three seconds.", "ja": "当たった相手が3秒燃える。"})
-bad = "飛遠了就熄，下雨時燒得短。"
-localized_bads = Dictionary[String, String]({"en": "Goes out at a distance, and burns shorter in the rain.", "ja": "遠くでは消える。雨の中では長く燃えない。"})
+good = "命中的敵人會燃燒 3 秒。"
+localized_goods = Dictionary[String, String]({"en": "Enemies you hit burn for 3 seconds.", "ja": "当たった敵が3秒燃える。"})
+bad = "只有近距離會點燃敵人。下雨時燃燒縮短為 1 秒。"
+localized_bads = Dictionary[String, String]({"en": "Only ignites enemies at close range. In the rain, they burn for just 1 second.", "ja": "近距離の敵にだけ火がつく。雨の中では1秒で消える。"})
 school = &"burn"
 rarity = 1
 levels = Array[ExtResource("2_level")]([SubResource("level_1"), SubResource("level_2"), SubResource("level_3")])
