@@ -216,12 +216,13 @@
    ["ch3_t_c10_scan_04","對不起，我這邊找不到您的預約。不好意思，要請您先在這裡等一下。真的很對不起。","申し訳ございません、ご予約が見つかりません。恐れ入りますが、こちらで少々お待ちください。本当に申し訳ございません。","I'm sorry, I can't find your appointment. I'll have to ask you to wait here for a moment. I'm so very sorry.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch3_t_c10_scan_05","他不記得今天已經有人來過了。是身上那個架子一直叫他擋人的。……妳不要打他，把架子關掉就好。","今日もう人が来たことを、覚えていられないの。体につけた機械が、人を止めろって言い続けてるのよ。……あの人は叩かないで、機械だけ止めて。","He doesn't remember that anyone's been here today. That frame on him keeps telling him to stop people. ...Please don't hit him. Just shut off the frame.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch3_t_c10_scan_06","就當作是診所請妳幫忙，我付妳一百。拜託妳了。","診療所からの仕事ってことにして、百払うわ。お願い。","Call it a job from the clinic. I'll pay you a hundred. Please.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c10_scan_07","他前面有盾，妳打不動的。等他手臂亮起來，妳就打手臂。背後那個通訊器會叫人過來，也要把它關掉。","前に盾があるから、正面からは効かないよ。腕が光ったら腕を狙って。背中の通信機は仲間を呼ぶから、それも止めてね。","He's got a shield in front, so you can't get through. When his arm lights up, hit the arm. The radio on his back calls for help, so shut that off too.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c10_scan_07","他整個人都被綁在裡面欸。……妳輕一點，他年紀很大了。","あの人、体ごと中に縛られてるよ。……そっとやってあげて。けっこうな年だよ。","He's strapped inside that thing. ...Go easy. He's an old man.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch3_t_c10_scan_08","我把證件放在這裡給你看，你不用再找了。","証明書、ここに置いておくね。もう探さなくていいよ。","I'll put my pass right here where you can see it. You don't have to look anymore.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch3_t_c10_scan_09","不好意思，要請您先退到等待線後面。","恐れ入りますが、線の後ろまでお下がりください。","I'm sorry, please step back behind the waiting line.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c10_hint": [
-   ["ch3_t_c10_hint_01","妳要打亮橘燈的地方。讓他撞空三次，盾就會裂開。通訊器在他背後。","オレンジに光ったところを狙って。突進を三回空振りさせれば盾が割れる。通信機は背中だよ。","Hit the part that lights up orange. Make him charge and miss three times, and the shield will crack. The radio's on his back.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c10_hint_01","他請妳等一下，還先跟妳說不好意思欸。","待ってくださいって言う前に、まず謝るんだね、あの人。","He says sorry before he even asks you to wait.",{"emotion":"neutral","intensity":2,"volume":"shout","pace":"normal","contour":"statement"}],
+   ["ch3_t_c10_hint_02","我上次去掛號，人家都是用吼的。","僕がこの前受付に行ったときなんか、怒鳴られたよ。","Last time I went to check in somewhere, they just yelled at me.",{"emotion":"neutral","intensity":2,"volume":"shout","pace":"normal","contour":"statement"}]
   ],
   "ch3_c11_bark_sorry": [
    ["ch3_c11_bark_sorry_01","對不起，我再幫您查一次。","申し訳ございません、もう一度お調べします。","I'm sorry. Let me look that up again.",{"emotion":"neutral","intensity":2,"volume":"shout","pace":"normal","contour":"statement"}]
@@ -230,8 +231,8 @@
    ["ch3_c11_bark_repeat_01","你不要再跟我道歉了。","もう謝らなくていいから。","You can stop apologizing to me.",{"emotion":"neutral","intensity":2,"volume":"shout","pace":"normal","contour":"statement"}]
   ],
   "ch3_c11_defeat_hint": [
-   ["ch3_c11_defeat_hint_01","看到他的手臂亮橘燈，妳就打手臂，不要打到他的人。","腕がオレンジに光ったら、腕だけ狙って。","When his arm glows orange, hit only the arm.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_c11_defeat_hint_02","妳讓他撞空三次，盾就會裂開。背後的通訊器關掉之後，就不會再有人過來了。","三回空振りさせれば盾が割れるよ。背中の通信機を切れば、もう誰も来ない。","Make him miss three times and the shield will crack. Shut off the radio on his back and no one else will come.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_c11_defeat_hint_01","我剛剛問芷姐，她說他以前叫號從來沒有叫錯過。","さっき芷さんに聞いたら、昔から番号を呼び間違えたことがないんだって。","I just asked Zhi. She says he never once called the wrong number.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_c11_defeat_hint_02","有人插隊的話，他就從一號重新叫，叫到大家都排好。","割り込む人がいると、一番から呼び直すんだって。みんなが並ぶまで。","If somebody cut in line, he'd start over from number one until everyone was lined up.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c12_aftercare": [
    ["ch3_t_c12_aftercare_01","謝謝光臨，歡迎您再來。","ご来店ありがとうございました。またお越しくださいませ。","Thank you for coming. Please visit us again.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
@@ -250,6 +251,55 @@
   "ch3_t_c12_revisit": [
    ["ch3_t_c12_revisit_01","您好，請問您有預約嗎？","いらっしゃいませ。ご予約はございますか？","Welcome. Do you have an appointment?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
    ["ch3_t_c12_revisit_02","有啦，她有預約。你先喝點水。","はいはい、予約してるわよ。お水を飲んでね。","Yes, yes, she has an appointment. Here, drink some water.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_608_overheard_noon": [
+   ["ch3_608_overheard_noon_01","我上次中午來，站在門口都沒有人理我。","この前、昼に来たら、入口に立ってても誰も相手してくれなくてさ。","Last time I came at noon, I stood at the door and nobody paid me any attention.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_608_overheard_noon_02","老賈在吃便當啦。你坐一下，他吃完就會叫你了。","賈さん、弁当食べてるんだよ。座ってな、食べ終わったら呼んでくれるから。","Mr. Jia's having his lunch. Take a seat. He'll call you when he's done.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_608_roster": [
+   ["ch3_608_roster_01","圈畫這麼大，是有多餓啊。","こんな大きな丸つけて、どんだけ腹減ってるんだ。","That's a big circle. How hungry is this person?",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_608_note_pickup": [
+   ["ch3_608_note_pickup_01","勾打這麼多次，他到底做了幾遍？","こんなに印つけて、何回やったんだ、これ。","That's a lot of check marks. How many times did he do this?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+  ],
+  "ch3_608_stutter_call": [
+   ["ch3_608_stutter_call_01","下一位……下、下一位……","次の方……つ、次の方……","Next... N-next...",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"trailing"}]
+  ],
+  "ch3_608_stutter_scan": [
+   ["ch3_608_stutter_scan_01","我再幫您……再幫您……","もう一度……もう、一度……","Let me check... let me...",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"trailing"}]
+  ],
+  "ch3_608_stutter_pass": [
+   ["ch3_608_stutter_pass_01","可以了……可、可以了……","はい、どう……どうぞ……","All set... a-all set...",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"trailing"}]
+  ],
+  "ch3_608_stuck_call": [
+   ["ch3_608_stuck_call_01","下一位請到門口。……下一位請到門口。","次の方、入口へどうぞ。……次の方、入口へどうぞ。","Next, please come to the door. ...Next, please come to the door.",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_608_stuck_scan": [
+   ["ch3_608_stuck_scan_01","我再幫您查一次。……我再幫您查一次。","もう一度お調べします。……もう一度お調べします。","Let me check that again. ...Let me check that again.",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_608_stuck_pass": [
+   ["ch3_608_stuck_pass_01","可以了，您請進。……可以了，您請進。","はい、どうぞお入りください。……はい、どうぞお入りください。","All set, go right in. ...All set, go right in.",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_608_noon": [
+   ["ch3_608_noon_01","十二點了，不好意思，我去吃個飯。","十二時ですね。恐れ入ります、食事に行ってまいります。","It's twelve o'clock. Excuse me, I'm going to have my lunch.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_608_back": [
+   ["ch3_608_back_01","讓您久等了。請問您有預約嗎？","お待たせいたしました。ご予約はございますか。","Thank you for waiting. Do you have an appointment?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+  ],
+  "ch3_608_closing": [
+   ["ch3_608_closing_01","要關門了，請您往後站一點，小心夾到手。","扉が閉まります。少しお下がりください、手を挟まないように。","The door is closing. Please step back a little and mind your hands.",{"emotion":"afraid","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_608_strap_1": [
+   ["ch3_608_strap_1_01","不好意思，要麻煩您再等我一下。","恐れ入ります、もう少々お待ちいただけますか。","I'm sorry, could I trouble you to wait a moment longer?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}]
+  ],
+  "ch3_608_strap_2": [
+   ["ch3_608_strap_2_01","這條好緊喔……我年紀大了，手沒什麼力氣。","これは固いな……年だから、手に力が入らなくてね。","This one's tight... I'm getting old. There's not much strength in these hands.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}]
+  ],
+  "ch3_608_strap_3": [
+   ["ch3_608_strap_3_01","小姐，妳撐很久了，手會不會痠？","お嬢さん、ずっと支えてて、腕がだるくないかい。","You've been holding that a long time, miss. Aren't your arms sore?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+  ],
+  "ch3_608_noon_after": [
+   ["ch3_608_noon_after_01","今天中午有人等我把飯吃完。……那個人是妳嗎？","今日の昼、食べ終わるまで待っててくれた人がいてね。……あれは、あんたかい。","Somebody waited for me to finish my lunch today. ...Was that you?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"question"}]
   ],
   "ch3_t_m3_record": [
    ["ch3_t_m3_record_01","……我講價的時候會敲桌子？","……私、値切るとき机を叩いてるの？","...I tap the table when I haggle?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
