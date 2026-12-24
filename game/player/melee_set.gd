@@ -449,7 +449,7 @@ static func _attack_problems(raw: Variant, source: String) -> PackedStringArray:
 	else:
 		var trail: Dictionary = raw.trail
 		for key: Variant in trail:
-			if key not in ["radius", "arc", "life", "width", "brightness", "afterimage", "color", "style", "edge_width"]:
+			if key not in ["radius", "arc", "life", "width", "brightness", "afterimage", "color", "style", "edge_width", "heat"]:
 				errors.append("%s/trail/%s unknown field" % [source, key])
 		for field: String in ["radius", "arc", "life", "width", "brightness"]:
 			if not _number(trail.get(field)) or float(trail[field]) <= 0.0:
@@ -463,6 +463,8 @@ static func _attack_problems(raw: Variant, source: String) -> PackedStringArray:
 			errors.append(source + "/trail/brightness exceeds supported maximum")
 		if trail.has("edge_width") and (not _number(trail.edge_width) or float(trail.edge_width) <= 0.0 or float(trail.edge_width) > 12.0):
 			errors.append(source + "/trail/edge_width must be between 0 and 12 pixels")
+		if trail.has("heat") and (not _number(trail.heat) or float(trail.heat) <= 0.0 or float(trail.heat) > 0.6):
+			errors.append(source + "/trail/heat must be between 0 and 0.6 seconds")
 		if not trail.get("afterimage", false) is bool:
 			errors.append(source + "/trail/afterimage must be boolean")
 		if not trail.get("color", "#35e0ff") is String or not str(trail.get("color", "#35e0ff")).is_valid_html_color():

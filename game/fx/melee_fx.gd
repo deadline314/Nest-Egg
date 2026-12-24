@@ -7,18 +7,18 @@ extends RefCounted
 const KINDS: PackedStringArray = ["slash", "pierce", "crush"]
 
 
-## 命中：at 是命中位置，direction 是揮擊方向，heavy 是重擊（硬直以上）。
-static func hit(at: Vector2, direction: Vector2, color: Color, kind: StringName, heavy: bool) -> void:
+## 命中：at 是命中位置，direction 是揮擊方向，heavy 是重擊（硬直以上），share 是火花留幾成（砍進肉裡幾乎沒有火花）。
+static func hit(at: Vector2, direction: Vector2, color: Color, kind: StringName, heavy: bool, share := 1.0) -> void:
 	var dir := direction.normalized() if direction.length_squared() > 0.0001 else Vector2.RIGHT
 	match kind:
 		&"crush":
-			Fx.sparks(at, color, 11 if heavy else 8, 260.0, 0.3, dir, 1.5, 320.0)
+			Fx.sparks(at, color, ceili((11 if heavy else 8) * share), 260.0, 0.3, dir, 1.5, 320.0)
 			Fx.flare(at, color, 26.0, 0.09)
 		&"pierce":
-			Fx.sparks(at, color, 6, 340.0, 0.22, dir, 0.6, 80.0)
+			Fx.sparks(at, color, ceili(6 * share), 340.0, 0.22, dir, 0.6, 80.0)
 			Fx.flare(at, color, 16.0, 0.07)
 		_:
-			Fx.sparks(at, color, 7, 260.0, 0.25, dir, 1.7, 260.0)
+			Fx.sparks(at, color, ceili(7 * share), 260.0, 0.25, dir, 1.7, 260.0)
 			Fx.flare(at, color, 22.0 if heavy else 15.0, 0.08)
 
 

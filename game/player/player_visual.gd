@@ -124,6 +124,12 @@ var _edge_count := 0
 ## 最新一筆是哪個物理影格記的：就是這一格時，前緣只畫到畫面上刀刃所在的地方。
 var _edge_tick := -1
 var _edge_trail: Dictionary = {}
+## 熱刃留在空氣裡的熱（NE-597）：兩道輪流用，下一刀不會把上一道切掉。
+var _wakes: Array[HeatWake] = []
+var _wake := 0
+var _wake_open := false
+## 出手前一格刀在哪：握把與刃的方向。
+var _wake_from := Transform2D.IDENTITY
 var _edge_quad := PackedVector2Array([Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO])
 var _edge_colors := PackedColorArray([Color.WHITE, Color.WHITE, Color.WHITE, Color.WHITE])
 ## 手上的近戰武器（握在拳頭裡、有自己的重量）。
@@ -234,6 +240,9 @@ func _ready() -> void:
 	_melee_held.z_index = (front_hand[0] as CanvasItem).z_index if not front_hand.is_empty() else 10
 	rig.add_child(_melee_held)
 	rig.move_child(_melee_held, 0)
+	for i in 2:
+		_wakes.append(HeatWake.new())
+		add_child(_wakes[i])
 	_blade_light = BladeLight.new()
 	_blade_light.name = "BladeLight"
 	add_child(_blade_light)
@@ -407,6 +416,12 @@ func notify_melee_swing(trail: Dictionary, swing_facing: int, direction := Vecto
 	if str(trail.get("style", "arc")) == "arc":
 		_show_slash(_trails.back())
 		_combat_fx().show_now()
+
+
+## 刀打到東西（NE-597）：grip 是命中材質的 melee 設定。硬的把刀彈回來，軟的咬住刀、拖一下才劃過去。
+func notify_melee_struck(grip: Dictionary) -> void:
+	if _input.melee_flow:
+		_flow.strike(float(grip.get("kick", 0.0)), float(grip.get("drag", 0.05)))
 
 
 ## 腳步聲是否跟著骨架的落腳事件走（兩腳正在跑步落腳）；false 時（蹲著、骨架無效…）由玩家腳本依距離計步。
@@ -806,6 +821,7 @@ func _physics_process(delta: float) -> void:
 		_weapon_mechanism.show_round(0.0 if _input.dead else charging)
 	_melee_held.update(delta, melee_path, _input.melee_path_w, _input.melee_ready.z)
 	_record_edge()
+	_record_heat()
 	if _input.melee_second and not _input.shield_forward and (player.melee.two_handed_now() or not player.melee.is_active()):
 		# 雙手招式：武器這一格的位置定了，後手才去握桿（每一格兩隻手都在武器上，不晚一格）。
 		# 長柄武器的後手可以沿著桿子滑：握在桿上離後肩最近、搆得到的那一點（手臂短，伸直刺擊時固定的握點會搆不到）。
@@ -981,7 +997,7 @@ func _record_edge() -> void:
 		_edge_grip.resize(EDGE_SAMPLES)
 		_edge_age.resize(EDGE_SAMPLES)
 	var progress := player.melee_pose_progress()
-	if _edge_trail.is_empty() or not shows_melee_weapon() or progress < MeleeModule.POSE_ACTIVE_FROM or progress > EDGE_RECORD_TO 			or (_melee_held.whip() != null and _melee_held.whip().is_laid()):
+	if _edge_trail.is_empty() or _edge_trail.has("heat") or not shows_melee_weapon() or progress < MeleeModule.POSE_ACTIVE_FROM or progress > EDGE_RECORD_TO 			or (_melee_held.whip() != null and _melee_held.whip().is_laid()):
 		return
 	var span := player.melee.set_in_use.contact_span()
 	var hold := _melee_held.hold()
@@ -1004,7 +1020,34 @@ func _record_edge() -> void:
 	queue_redraw()
 
 
+## 熱刃的刀光：從出手前停著的那一格就開始記。最快的一下只有一格，緊接著就是命中的定格，從出手後才記就什麼都看不到。
+func _record_heat() -> void:
+	if not shows_melee_weapon() or not player.melee.is_active():
+		_wake_open = false
+		return
+	var hold := _melee_held.hold()
+	var progress := player.melee.pose_progress()
+	if progress < MeleeModule.POSE_ACTIVE_FROM:
+		_wake_from = hold
+		_wake_open = false
+		return
+	var seconds := float((player.melee.attack["trail"] as Dictionary).get("heat", 0.0))
+	if seconds <= 0.0 or progress > EDGE_RECORD_TO:
+		return
+	var length := minf(player.melee.set_in_use.contact_span().y, _melee_held.tip_point().distance_to(hold.origin))
+	if not _wake_open:
+		_wake_open = true
+		_wake = (_wake + 1) % _wakes.size()
+		_wakes[_wake].begin(seconds, z_index)
+		_wakes[_wake].add(_wake_from.origin, _wake_from.x, length)
+	_wakes[_wake].add(hold.origin, hold.x, length)
+	_wakes[_wake].advance(0.0, 1.0)  # 這一格打中就定住了，熱要跟刀一起出現
+
+
 func _age_edge(delta: float) -> void:
+	for wake in _wakes:
+		if wake.is_alive() or wake.visible:
+			wake.advance(delta, drawn_fraction())
 	if _edge_count == 0:
 		return
 	var life := float(_edge_trail.get("life", 0.1))

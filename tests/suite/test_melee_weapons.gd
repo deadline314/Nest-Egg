@@ -55,6 +55,7 @@ func run() -> void:
 	await _test_sustain_release_pose()
 	await _test_late_target_hitstop()
 	await _test_combo_flow()
+	await _test_material_grip()
 	await _test_optional_tails()
 	await _test_frozen_paid_tail_refusal()
 	await _test_command_paths()
@@ -824,6 +825,56 @@ func _test_combo_flow() -> void:
 	check(trace[0][0] == 2 and not trace[0][1], "熱刃連按三下，刀不回持刀姿勢就接下一刀：%s" % [trace[0]])
 	check(trace[1][0] == 0 and trace[1][1], "熱刃只按一下，收招會走完回到持刀姿勢：%s" % [trace[1]])
 	check(trace[0][2] < 0.9, "熱刃接刀的時候刀不跳格（一格最多轉 %.2f 弧度）" % trace[0][2])
+	await end_level(level)
+
+
+## 熱刃砍在不同東西上（NE-597）：硬的把刀彈回來、軟的咬住，傷害與時間不變；刀光從蓄力的位置就看得到；砍到牆一招一次。
+func _test_material_grip() -> void:
+	var seen := {}
+	for material: StringName in [&"flesh", &"armor"]:
+		await open_level(10.0)
+		var player := _arm("melee_blade")
+		var target := _dummy(24.0)
+		target.hurtbox.hit_material = material
+		for part in target.hurtbox.parts:
+			part.hit_material = material
+		await physics_frames(12)
+		player._try_melee()
+		var ticks := 0
+		var lag := 0.0
+		var wake := 0.0
+		while player.melee.is_active() and ticks < 120:
+			await physics_frames(1)
+			ticks += 0 if Fx.is_frozen(player) else 1
+			if player.melee.landed:
+				var held := player._visual.melee_held()
+				var path := player.melee.path_now()
+				if player.melee.phase == MeleeModule.Phase.ACTIVE and not path.is_empty():
+					lag = maxf(lag, absf(held.lag_from(path[0] + path[2])))
+				for strip in player._visual._wakes:
+					for i in range(2, strip._points.size(), 2):
+						wake = maxf(wake, strip._points[0].distance_to(strip._points[i]))
+		seen[material] = [999 - target.health.current, ticks, lag, wake]
+		await end_level(level)
+	check(seen[&"flesh"][0] == seen[&"armor"][0] and absi(seen[&"flesh"][1] - seen[&"armor"][1]) <= 1, "材質只改手感，傷害和招式長度一樣：%s" % [seen])
+	check(seen[&"armor"][2] > 0.15, "砍在護甲上刀會被彈開：%s" % [seen])
+	check(seen[&"flesh"][3] > 25.0, "打中時看得到整道刀光：%s" % [seen])
+	check(HitFeedback.melee_grip(&"flesh").get("freeze", 1.0) > HitFeedback.melee_grip(&"armor").get("freeze", 1.0), "砍進肉裡停得比護甲久")
+	await open_level(10.0)
+	var player := _arm("melee_blade")
+	var wall := StaticBody2D.new()
+	wall.collision_layer = Layers.WORLD
+	var shape := CollisionShape2D.new()
+	shape.shape = RectangleShape2D.new()
+	(shape.shape as RectangleShape2D).size = Vector2(16.0, 120.0)
+	wall.add_child(shape)
+	level.add_child(wall)
+	wall.global_position = player.global_position + Vector2(26.0, -50.0)
+	await physics_frames(12)
+	var before := HitFeedback.played_count
+	player._try_melee()
+	await _until(func() -> bool: return not player.melee.is_active(), 120)
+	check(HitFeedback.played_count == before + 1, "熱刃砍進牆裡，一刀一次火花和刮痕（%d 次）" % (HitFeedback.played_count - before))
 	await end_level(level)
 
 

@@ -50,6 +50,14 @@ static func sound_event(material: StringName) -> StringName:
 	return StringName(str((def as Dictionary).get("sound", ""))) if typeof(def) == TYPE_DICTIONARY else &""
 
 
+## 近戰砍在這種材質上刀會怎樣：kick 彈回幾弧度、drag 幾秒內退到最遠、freeze 命中停頓的倍率、sparks 火花留幾成。沒寫就照一般處理。
+static func melee_grip(material: StringName) -> Dictionary:
+	_ensure_loaded()
+	var def: Variant = (_data.get("materials", {}) as Dictionary).get(String(material))
+	var grip: Variant = (def as Dictionary).get("melee") if def is Dictionary else null
+	return grip if grip is Dictionary else {}
+
+
 ## 地形上這一點的命中材質：地形材質 → 地面種類（和腳步聲同一份登記）→ surfaces 表。
 static func surface_at(tree: SceneTree, point: Vector2) -> StringName:
 	_ensure_loaded()
@@ -85,6 +93,11 @@ static func validate() -> PackedStringArray:
 		for kind in ["sparks", "chips"]:
 			if (def as Dictionary).has(kind) and (typeof((def as Dictionary)[kind]) != TYPE_DICTIONARY or int(((def as Dictionary)[kind] as Dictionary).get("count", 0)) <= 0):
 				errors.append("%s 的「%s」的 %s 要有大於 0 的 count" % [PATH, id, kind])
+		var grip: Variant = (def as Dictionary).get("melee", {})
+		for key in ["kick", "drag", "freeze", "sparks"]:
+			var value: Variant = (grip as Dictionary).get(key, 0.0) if grip is Dictionary else null
+			if not (value is float or value is int) or not is_finite(float(value)) or float(value) < 0.0 or float(value) > 2.0:
+				errors.append("%s 的「%s」的 melee.%s 要是 0～2 的數字" % [PATH, id, key])
 	for surface: String in Footsteps.surfaces():
 		if not materials.has(str((_data.get("surfaces", {}) as Dictionary).get(surface, ""))):
 			errors.append("%s 的 surfaces 缺少地面種類「%s」對應的材質" % [PATH, surface])

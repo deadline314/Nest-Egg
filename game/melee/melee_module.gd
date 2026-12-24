@@ -16,6 +16,8 @@ const ACTIONS: Array[StringName] = [&"melee", &"shoot"]
 const AIM_LIMIT := 1.2
 ## 近戰命中時，材質聲墊在招式自己的命中聲底下的量（分貝）。
 const MATERIAL_UNDER_MELEE_DB := -6.0
+## 牆面朝外的方向多水平才算砍到牆。
+const WALL_NORMAL := 0.7
 ## 動作進度上三段的分界（角色姿勢依它播放）：前搖 0～0.4、出招 0.4～0.7、收招 0.7～1。
 const POSE_ACTIVE_FROM := 0.4
 const POSE_RECOVERY_FROM := 0.7
@@ -71,6 +73,7 @@ var _contact_current := 0.0
 var _sustain_contact_pending := false
 var _manual_contact_pending := false
 var _ground_struck := false
+var _wall_struck := false
 var _in_contact_window := false
 var _recovery_pending := false
 var _recovery_pose_from := POSE_RECOVERY_FROM
@@ -515,6 +518,7 @@ func _strike() -> void:
 	if host._visual != null:
 		host._visual.notify_melee_swing(def.get("trail", {}), host.facing, direction(def))
 	_ground_struck = false
+	_wall_struck = false
 	MeleeFx.swing(_chest(), direction(def), float(def["range"]), color_of(def), str((def["trail"] as Dictionary).get("style", "arc")) == "lash")
 	_advance_hit_windows(-1.0)
 	_swing_sound_pending = true
@@ -621,6 +625,8 @@ func after_visible_pose() -> void:
 		_finish_swing_sound()
 	if phase == Phase.ACTIVE and not _ground_struck and str(attack["impact_fx"]) == "crush" and _uses_visible_contact():
 		_strike_ground()
+	if phase == Phase.ACTIVE and not _wall_struck and not landed and set_in_use.flows() and _uses_visible_contact():
+		_strike_wall()
 
 	if _recovery_pending and phase == Phase.ACTIVE:
 		_recovery_pending = false
@@ -633,6 +639,23 @@ func _strike_ground() -> void:
 	if host.is_on_floor() and head.y >= host.global_position.y - GROUND_CONTACT:
 		_ground_struck = true
 		SlamFx.land(Vector2(head.x, host.global_position.y), GROUND_RADIUS)
+
+
+## 刀砍進牆裡：在牆面劃出火花與刮痕，刀被彈回來。一招一次；地板不算，低位的收刀本來就會擦過地面。
+func _strike_wall() -> void:
+	var held := host._visual.melee_held()
+	var query := PhysicsRayQueryParameters2D.create(held.hold().origin, held.tip_point(), Layers.WORLD)
+	var struck := host.get_world_2d().direct_space_state.intersect_ray(query)
+	if struck.is_empty() or absf((struck["normal"] as Vector2).x) < WALL_NORMAL:
+		return
+	_wall_struck = true
+	var at: Vector2 = struck["position"]
+	var normal: Vector2 = struck["normal"]
+	var surface := HitFeedback.surface_at(host.get_tree(), at - normal * 2.0)
+	host._visual.notify_melee_struck(HitFeedback.melee_grip(surface))
+	MeleeFx.hit(at, normal, color_of(attack), StringName(str(attack["impact_fx"])), false)
+	HitFeedback.play(surface, at, normal, Palette.CYAN, {"marks": true})
+	InputBindings.vibrate(0.2, 0.25, 0.07)
 
 
 ## A sustained loop can be released at any point in its stroke. Continue from
@@ -715,6 +738,7 @@ func hit_pass() -> void:
 	var knock: Array = def["knockback"]
 	var heavy := int(def["stagger"]) >= 3
 	var landed_now := false
+	var first_grip := {}  # 這一刀先砍進什麼材質
 	# 武器打到的點：揮擊方向上、攻擊距離約四分之三處；每個目標的回饋放在自己受擊範圍內最靠近這一點的位置（NE-268）。
 	var strike := _chest() + direction(def) * float(def["range"]) * 0.75
 	for candidate in targets(def):
@@ -748,10 +772,15 @@ func hit_pass() -> void:
 			EventBus.hit_marker.emit(&"kill" if target_hurtbox.health.is_dead else (&"weak" if info.weak_hit else &"hit"))
 			if info.weak_hit or int(def["stagger"]) >= 3:
 				EventBus.damage_number.emit(contact, info.amount, &"weak" if info.weak_hit else &"crit", target_hurtbox.health.get_instance_id())
-			MeleeFx.hit(contact, direction(def), color_of(def), StringName(str(def["impact_fx"])), heavy)
+			var grip := HitFeedback.melee_grip(target_hurtbox.material_id()) if set_in_use.flows() else {}
+			if not landed_now or first_grip.is_empty():
+				first_grip = grip
+			MeleeFx.hit(contact, direction(def), color_of(def), StringName(str(def["impact_fx"])), heavy, float(grip.get("sparks", 1.0)))
 			HitFeedback.play(target_hurtbox.material_id(), contact, Vector2(-host.facing, -0.2), Palette.CYAN, {"weak": info.weak_hit, "quiet_db": MATERIAL_UNDER_MELEE_DB})
 	if landed_now and not feedback_done:
 		feedback_done = true
+		if host._visual != null:
+			host._visual.notify_melee_struck(first_grip)
 		InputBindings.vibrate(0.25, 0.45 if heavy else 0.2, 0.1)
 		# 延後到物理步驟之後：第一個接觸同步暫停雙方，不提升敵人的受傷等級。
 		# 後續目標仍依自身受傷反應停頓，不再凍住攻擊者。
@@ -761,7 +790,7 @@ func hit_pass() -> void:
 		_first_contact_targets.clear()
 		var ctx := {"targets": nodes, "dir": host.aim_dir, "origin": host.global_position}
 		if float(def["hitstop"]) > 0.0:
-			ctx["freeze"] = float(def["hitstop"])
+			ctx["freeze"] = float(def["hitstop"]) * float(first_grip.get("freeze", 1.0))
 		Feel.play.call_deferred(StringName(str(def["event"])), ctx)
 	if landed_now and not _window_sound_done:
 		# 命中聲分層（MeleeFx 的回饋層之一）：低頻的悶擊在下、高頻的切割或撞擊在上；多段攻擊每一段各響一次。

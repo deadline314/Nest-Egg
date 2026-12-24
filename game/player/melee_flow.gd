@@ -11,6 +11,8 @@ const CATCH_UP := Vector2(14.0, 60.0)
 const CATCH_SPAN := 4.5
 ## 上一招的姿勢還占這麼多以上才算接得上，否則照舊從持刀姿勢開始。
 const LINK_FROM := 0.5
+## 刀被彈回來 1 弧度，握把往身體縮幾單位。
+const STRIKE_REACH := 6.0
 
 var move: Dictionary = {}
 var progress := -1.0
@@ -48,6 +50,15 @@ func pick(melee: MeleeModule, weight: float) -> void:
 	if _linked:
 		progress = maxf(progress, ready)
 	pull = _catch if _linked and progress <= ready else 0.0
+
+
+## 打到東西：刀往回退 kick 弧度，drag 秒內退到最遠再追上原本的路徑。只動畫面上的刀，出手與判定的時間不變。
+func strike(kick: float, drag: float) -> void:
+	if kick <= 0.0 or not _offset.is_finite():
+		return
+	_catch = 1.0 / maxf(drag, 0.02)
+	var back := -signf(_rate.z) * kick
+	_offset_rate += Vector3(back * 0.5, -kick * STRIKE_REACH, back) * _catch * exp(1.0)
 
 
 ## 刀現在的 (握把方向, 握把離肩膀的距離, 武器相對這個方向的傾角)。

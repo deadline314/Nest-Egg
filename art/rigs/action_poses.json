@@ -2335,14 +2335,14 @@
         {
           "t": 0.24,
           "stop": true,
-          "hip_x": 1.2,
-          "hip_y": 3.2,
-          "yaw_hip": -0.3,
-          "yaw_chest": -0.55,
+          "hip_x": -1.2,
+          "hip_y": 4.6,
+          "yaw_hip": -0.36,
+          "yaw_chest": -0.62,
           "bones": {
-            "hip": 0.1,
-            "chest": 0.34,
-            "head": -0.3,
+            "hip": 0.12,
+            "chest": 0.38,
+            "head": -0.33,
             "arm_back_upper": -0.85,
             "arm_back_lower": -1.1
           }
@@ -2350,28 +2350,28 @@
         {
           "t": 0.32,
           "stop": true,
-          "hip_x": 0.9,
-          "hip_y": 3.6,
-          "yaw_hip": -0.36
+          "hip_x": -1.6,
+          "hip_y": 5.2,
+          "yaw_hip": -0.44
         },
         {
           "t": 0.36,
           "stop": true,
-          "yaw_chest": -0.62,
+          "yaw_chest": -0.7,
           "bones": {
-            "chest": 0.37,
-            "head": -0.32,
+            "chest": 0.42,
+            "head": -0.35,
             "arm_back_upper": -0.9,
             "arm_back_lower": -1.15
           }
         },
         {
           "t": 0.42,
-          "hip_x": 4.2,
-          "hip_y": 0.2,
-          "yaw_hip": 0.35,
+          "hip_x": 4.5,
+          "hip_y": 1.4,
+          "yaw_hip": 0.45,
           "bones": {
-            "hip": -0.02
+            "hip": 0.0
           }
         },
         {
@@ -2392,16 +2392,16 @@
         {
           "t": 0.75,
           "stop": true,
-          "hip_x": 5.0,
-          "hip_y": -0.4,
-          "yaw_hip": 0.4,
-          "yaw_chest": 0.78,
+          "hip_x": 7.2,
+          "hip_y": 0.6,
+          "yaw_hip": 0.55,
+          "yaw_chest": 0.9,
           "bones": {
-            "hip": -0.04,
-            "chest": -0.15,
-            "head": 0.12,
-            "arm_back_upper": 0.85,
-            "arm_back_lower": -0.75
+            "hip": -0.05,
+            "chest": -0.2,
+            "head": 0.15,
+            "arm_back_upper": -0.5,
+            "arm_back_lower": -0.5
           }
         },
         {
@@ -2465,14 +2465,14 @@
         {
           "t": 0.24,
           "stop": true,
-          "hip_x": 1.6,
-          "hip_y": -0.6,
-          "yaw_hip": -0.4,
-          "yaw_chest": -0.4,
+          "hip_x": -0.4,
+          "hip_y": -0.4,
+          "yaw_hip": -0.5,
+          "yaw_chest": -0.6,
           "bones": {
-            "hip": -0.06,
-            "chest": -0.18,
-            "head": 0.14,
+            "hip": -0.08,
+            "chest": -0.22,
+            "head": 0.17,
             "arm_back_upper": -1.4,
             "arm_back_lower": -0.6
           }
@@ -2480,26 +2480,26 @@
         {
           "t": 0.33,
           "stop": true,
-          "hip_x": 0.8,
-          "hip_y": -0.4,
-          "yaw_hip": -0.46
+          "hip_x": -1.0,
+          "hip_y": 0.0,
+          "yaw_hip": -0.58
         },
         {
           "t": 0.37,
           "stop": true,
-          "yaw_chest": -0.46,
+          "yaw_chest": -0.7,
           "bones": {
-            "chest": -0.22,
-            "head": 0.16
+            "chest": -0.27,
+            "head": 0.19
           }
         },
         {
           "t": 0.43,
-          "hip_x": 4.6,
-          "hip_y": 4.0,
-          "yaw_hip": 0.45,
+          "hip_x": 5.6,
+          "hip_y": 4.4,
+          "yaw_hip": 0.5,
           "bones": {
-            "hip": 0.16
+            "hip": 0.18
           }
         },
         {
@@ -2515,16 +2515,16 @@
         {
           "t": 0.76,
           "stop": true,
-          "hip_x": 5.4,
-          "hip_y": 4.8,
-          "yaw_hip": 0.5,
-          "yaw_chest": 0.55,
+          "hip_x": 7.0,
+          "hip_y": 5.4,
+          "yaw_hip": 0.6,
+          "yaw_chest": 0.65,
           "bones": {
-            "hip": 0.19,
-            "chest": 0.56,
-            "head": -0.4,
-            "arm_back_upper": 0.6,
-            "arm_back_lower": -1.0
+            "hip": 0.22,
+            "chest": 0.62,
+            "head": -0.44,
+            "arm_back_upper": -1.2,
+            "arm_back_lower": -0.35
           }
         },
         {
