@@ -6685,15 +6685,6 @@
    "glow": [
     {
      "red_beacon": true
-    },
-    {
-     "hue": [
-      190,
-      260
-     ],
-     "smin": 0.1,
-     "vmin": 0.85,
-     "soft": 1.5
     }
    ],
    "data": {
@@ -6704,7 +6695,7 @@
     "light_energy": 0.5
    },
    "texture_scale": 8,
-   "prompt": "A big grey electrical distribution panel on a wall seen from the front: a hinged door hanging open showing rows of breakers and tangled wires, blue-white electric sparks at one terminal, a bright red fault lamp, a yellow lightning bolt warning plate, burn marks on the metal, proportions about four wide to six tall.",
+   "prompt": "A big grey electrical distribution panel on a wall seen from the front: a hinged door hanging open showing rows of breakers and tangled wires, no sparks (the game draws them), a bright red fault lamp, a yellow lightning bolt warning plate, burn marks on the metal, proportions about four wide to six tall.",
    "anchor": {
     "size": [
      34.0,

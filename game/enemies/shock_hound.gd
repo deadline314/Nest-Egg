@@ -20,11 +20,16 @@ const PACK_ALERT_TIME := 4.0
 const LOCK_RATIO := 0.7
 const BARK_INTERVAL := 1.6
 const ARC_COLOR := Color(0.55, 0.9, 1.0)
+## 平常電在背上跳一下（NE-652）：隔幾秒、背脊的幾個點與尾巴的兩根叉子（離各自關節的像素）。
+const IDLE_GAP := Vector2(0.7, 2.2)
+const BACK: Array[Vector2] = [Vector2(-3.0, -13.0), Vector2(1.0, -13.4), Vector2(4.5, -13.6), Vector2(8.0, -12.0)]
+const PRONGS: Array[Vector2] = [Vector2(-16.0, -0.6), Vector2(-16.0, 1.2)]
 
 var _cooldown := 0.3
 var _lunge_dir := 1.0
 var _bark_left := 0.0
 var _arcs: Array[PackedVector2Array] = []
+var _idle_left := randf_range(IDLE_GAP.x, IDLE_GAP.y)
 
 
 func _setup_states() -> void:
@@ -180,6 +185,22 @@ func _show_telegraph() -> void:
 	elif fsm.is_in(&"pounce"):
 		var tail := global_position + Vector2(-_lunge_dir * 12.0, -data.body_size.y * 0.5)
 		telegraph_fx().arc(tail, tail + Vector2(-_lunge_dir * 18.0, 2.0), 0.7, ARC_COLOR, 6.0)
+	else:
+		_idle_left -= get_physics_process_delta_time()
+		if _idle_left <= 0.0:
+			_idle_left = randf_range(IDLE_GAP.x, IDLE_GAP.y)
+			_idle_arc()
+
+
+## 沒在蓄力時的小電：背脊上兩點之間，或尾巴的兩根叉子之間。比蓄力細、暗，看得出牠還沒要撲。
+func _idle_arc() -> void:
+	var tail := creature.joint_of("tail") if creature != null else null
+	if tail != null and tail.is_visible_in_tree() and randf() < 0.4:
+		Fx.arc(tail.to_global(PRONGS[0]), tail.to_global(PRONGS[1]), ARC_COLOR, 0.12, 0.8, 0.3, 1)
+		return
+	var body := creature.joint_of("body") if creature != null else self as Node2D
+	var i := randi() % (BACK.size() - 1)
+	Fx.arc(body.to_global(BACK[i]), body.to_global(BACK[i + 1]), ARC_COLOR, 0.1, 0.8, 0.5, 1)
 
 
 func _draw_body(color: Color) -> void:
