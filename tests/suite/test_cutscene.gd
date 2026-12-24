@@ -870,13 +870,13 @@ func _test_narration_is_read_not_shouted() -> void:
 	check(label.get_theme_font_size(&"font_size") == UiKit.scaled_size(UiKit.FS_BODY) and label.get_theme_font(&"font") == UiStyle.strong_font(), "旁白是內文字級與內文字體")
 	check(Rect2(box[0], box[1], box[2], 100).encloses(label.get_global_rect().intersection(Rect2(0, 0, 640, box[1] + 60))), "旁白在指定的框裡 %s" % label.get_global_rect())
 	var starts := PackedStringArray()
-	var line_y := -1.0
+	var line_y := -100.0
 	for i in label.text.length():
 		var at := label.get_character_bounds(i)
 		if at.size.x > 0.0 and at.position.y > line_y + 2.0:
 			line_y = at.position.y
 			starts.append(label.text.substr(maxi(0, i - 1), 1))
-	check(starts.size() == 2 and UiKit.PHRASE_ENDS.contains(starts[1]), "旁白在標點後換行，不切開詞 %s" % [starts])
+	check(starts.size() == 2 and UiKit.PHRASE_ENDS.contains(starts[1]), "旁白在標點後換行，不切開詞 %s（%s，%.2f）" % [starts, label.text, label.visible_ratio])
 	player.skip()
 	check(await _wait_finished(&"test_narration", 120), "旁白可以跳過")
 	check(not CutsceneChecker.validate("box", {"steps": [{"do": "scene", "id": "test_room"}, {"do": "narrate", "lines": ["雨。"], "at": [500, 214, 240]}]}, _speakers()).is_empty(), "超出畫面的旁白位置會被檢查擋下")

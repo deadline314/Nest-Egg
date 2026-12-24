@@ -2809,6 +2809,8 @@ func _run_overlays() -> void:
 func _run_cutscenes(only: String) -> void:
 	const INTERVAL := 1.6
 	const MAX_FRAMES := 40
+	for flag: String in _flags:   # --flags=a,b=值：有條件的分支與穿著
+		GameState.set_flag(StringName(flag.get_slice("=", 0)), flag.get_slice("=", 1) if flag.contains("=") else true, false)
 	for id: String in Story.scene_ids():
 		var scene: Dictionary = Story._scenes[id]
 		if str(scene.get("mode", "")) != "animated" or bool(scene.get("overlay", false)):

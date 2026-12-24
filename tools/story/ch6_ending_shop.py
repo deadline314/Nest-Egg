@@ -7,6 +7,8 @@
 """
 from __future__ import annotations
 
+from math import cos, sin
+
 from build_ch1_story import cam, face, fade, letterbox, move, pose, sfx, stage, wait
 from ch1_closure import flag, say
 import ch6_counter_fall as counter
@@ -16,15 +18,17 @@ from ch6_roof_story import END
 COAT, HELD, DRAPED, SPREAD, FOLDED = "rin_coat", "default", "draped", "spread", "folded"
 FLOOR, SCALE = counter.FLOOR, counter.SCALE
 K_X = counter.K_DOWN
-RIN_STOP, RIN_BESIDE = 420.0, 386.0     # 她先停在他面前；之後坐在他旁邊，比他離鏡頭遠一點
-SHOULDER = [331.0, 238.0]               # 外套蓋上去時她的手到的地方
-CHEST = [352.0, 238.0]                  # 他把外套拿到胸前
-LAP = [352.0, 252.0]                    # 腿上，摺好的外套
-AWAY = [343.0, 252.0]                   # 推遠：往自己懷裡收
+RIN_STOP, RIN_NEAR, RIN_BESIDE = 420.0, 362.0, 386.0     # 她先停在他面前，靠過去蓋外套；之後坐在他旁邊，比他離鏡頭遠一點
+LIFTED = [340.0, 226.0]                 # 她雙膝跪著，把外套提在兩個人中間
+SHOULDER = [326.0, 239.0]               # 外套蓋上去時她的手到的地方
+CHEST = [336.0, 241.0]                  # 他把外套拿到胸前。他坐著時肩膀在 (308, 244)，手只伸得到前面 35 單位
+LAP = [336.0, 250.0]                    # 腿上，摺好的外套
+AWAY = [330.0, 248.0]                   # 推遠：往自己懷裡收
+SHARED, SLOPE = [362.0, 260.0], 0.2      # 一頭在他膝上，一頭垂到她腿上
 SHOT_COVER = dict(x=372.0, y=226.0, zoom=2.1)
-SHOT_LAP = dict(x=350.0, y=262.0, zoom=4.6)
+SHOT_LAP = dict(x=340.0, y=262.0, zoom=4.6)
 SHOT_BESIDE = dict(x=372.0, y=226.0, zoom=1.9)
-SHOT_DOOR = dict(x=590.0, y=206.0, zoom=1.08)
+SHOT_DOOR = dict(x=590.0, y=189.0, zoom=1.08)     # 下緣剛好到店面照片的邊
 RIN_SIT = dict(pose_reason="在老K旁邊的地板上坐下來，陪他等。", pose_support="坐在店裡的地板上，靠著他和櫃台右端。")
 ROOF_WORDS = {
     "cut_before": "後來她兒子有來。",
@@ -33,13 +37,14 @@ ROOF_WORDS = {
 }
 
 
-def _coat(state: str, at=None, time: float = 0.0) -> tuple[dict, ...]:
-    """換樣子；at 是圖上的握點要落在哪裡。"""
+def _coat(state: str, at=None, time: float = 0.0, angle: float = 0.0) -> tuple[dict, ...]:
+    """換樣子；at 是圖上的握點要落在哪裡，angle 是繞著握點轉多少。"""
     steps = (dict(do="prop", id=COAT, state=state),)
     if at is None:
         return steps
     grip, s = counter.COAT_GRIPS[state], counter.COAT_SCALE
-    return (*steps, dict(do="prop_move", id=COAT, to=[round(at[0] - grip[0] * s, 1), round(at[1] - grip[1] * s, 1)], time=time, wait=time > 0))
+    away = [(grip[0] * cos(angle) - grip[1] * sin(angle)) * s, (grip[0] * sin(angle) + grip[1] * cos(angle)) * s]
+    return (*steps, dict(do="prop_move", id=COAT, to=[round(at[0] - away[0], 1), round(at[1] - away[1], 1)], angle=angle, time=time, wait=time > 0))
 
 
 def _hold(who: str, state: str) -> dict:
@@ -63,8 +68,8 @@ def _show(state: str, at) -> tuple[dict, ...]:
     return (dict(do="prop_visible", id=COAT, visible=True), *_coat(state, at))
 
 
-def _kneeling() -> dict:
-    return _rin(counter.RIN_KNEEL, -1, layer=0, pose="kneel_both", pose_reason="跪到老K跟前，幫他蓋外套。",
+def _kneeling(x: float = counter.RIN_KNEEL) -> dict:
+    return _rin(x, -1, layer=0, pose="kneel_both", pose_reason="跪到老K跟前，幫他蓋外套。",
                 pose_support="兩膝與腳背在店裡的地板上，臀部坐在腳跟上。")
 
 
@@ -74,7 +79,7 @@ def coat_steps() -> tuple[dict, ...]:
         *_seated(counter.SHOT_SHOP), {**counter._rin(counter.RIN_START, -1), "layer": 0}, letterbox(), fade(0.0, 1.2), wait(0.8),
         move("rin", RIN_STOP, FLOOR, t=2.0), wait(0.6),
         # 蓋上去
-        *_seated(SHOT_COVER), _kneeling(), *_show(HELD, [366.0, 222.0]),
+        *_seated(SHOT_COVER), _kneeling(RIN_NEAR), *_show(HELD, LIFTED),
         dict(do="reach", id="rin", hand="front", space="prop", prop=COAT, to=counter.COAT_GRIPS[HELD], time=0.0, wait=True, contact=counter.RIN_PALM),
         _hold("rin", HELD), wait(0.5),
         counter._reach("rin", SHOULDER, 0.9), dict(do="prop_release", id=COAT), *_coat(DRAPED, counter.COAT_ON_BACK),
@@ -82,18 +87,18 @@ def coat_steps() -> tuple[dict, ...]:
         # 他摸到袖子，把外套拿下來，拍掉灰
         counter._reach("k", CHEST, 0.9), wait(0.9),
         *_coat(HELD, CHEST), _hold("k", HELD), sfx("brush_cloth", -16),
-        counter._reach("k", [CHEST[0] + 6.0, CHEST[1] - 6.0], 0.5), wait(0.4),
+        counter._reach("k", [CHEST[0] + 4.0, CHEST[1] - 4.0], 0.5), wait(0.4),
         *(step for _ in range(2) for step in (
             dict(do="reach", id="k", hand="back", to=[CHEST[0] + 2.0, CHEST[1] + 14.0], time=0.22, wait=True), sfx("brush_cloth", -22),
             dict(do="reach", id="k", hand="back", to=[CHEST[0] - 4.0, CHEST[1] + 6.0], time=0.22, wait=True))),
         wait(0.2),
         # 攤在腿上，摺好，用手壓著
-        *_seated(SHOT_LAP), *_show(SPREAD, LAP), counter._reach("k", [LAP[0] + 14.0, LAP[1]], 0.0), wait(0.5),
+        *_seated(SHOT_LAP), *_show(SPREAD, LAP), counter._reach("k", [LAP[0] + 6.0, LAP[1]], 0.0), wait(0.5),
         counter._reach("k", [LAP[0] - 2.0, LAP[1] - 3.0], 0.8), *_coat(FOLDED, LAP), sfx("brush_cloth", -18), wait(0.3),
         counter._reach("k", [LAP[0] + 5.0, LAP[1] - 5.0], 0.5), counter._reach("k", [LAP[0], LAP[1] - 4.0], 0.4), wait(0.9),
         # 她伸手，他把外套收回自己懷裡
         *_seated(SHOT_COVER), _kneeling(), *_show(FOLDED, LAP), counter._reach("k", [LAP[0], LAP[1] - 4.0], 0.0), wait(0.5),
-        dict(counter._reach("rin", [LAP[0] + 18.0, LAP[1] - 10.0], 0.8), wait=False), wait(0.4),
+        dict(counter._reach("rin", [LAP[0] + 10.0, LAP[1] - 5.0], 0.8), wait=False), wait(0.4),
         counter._look_up(), wait(0.5),
         dict(counter._reach("k", [AWAY[0], AWAY[1] - 4.0], 0.5), wait=False), *_coat(FOLDED, AWAY, 0.5), wait(0.3),
         say("old_k", "這件不能穿喔，這是我們家凜的。"), wait(2.2),
@@ -115,10 +120,10 @@ def stay_steps() -> tuple[dict, ...]:
         wait(0.6), dict(do="gesture", id="k", name="nod"), wait(1.6),
         # 外套分她一半
         *_coat(SPREAD, LAP), sfx("brush_cloth", -18),
-        dict(counter._reach("k", [LAP[0] + 24.0, LAP[1] - 2.0], 1.0), wait=False), *_coat(SPREAD, [LAP[0] + 16.0, LAP[1]], 1.0), wait(0.8),
+        dict(counter._reach("k", [LAP[0] + 6.0, LAP[1] + 2.0], 1.0), wait=False), *_coat(SPREAD, SHARED, 1.0, SLOPE), wait(0.8),
         counter._let_go("k", 0.8),
         say("old_k", "門妳先不要鎖喔。"), wait(0.8),
         say("rin", "好，我不鎖。"), wait(1.0),
-        cam(**SHOT_DOOR, t=4.5, feet=FLOOR), wait(5.6),
+        cam(**SHOT_DOOR, t=4.5, feet=230.0), wait(5.6),
         fade(1.0, 1.8), sfx("amb_drip", -24), wait(0.4),
     )

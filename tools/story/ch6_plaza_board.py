@@ -40,7 +40,7 @@ STAGE = Stage(
             {"kind": "rain", "depth": "front", "opacity": 0.38, "rain": 0.95, "wind": 0.3, "floor": FLOOR}))
 
 SHOT_QUEUE = dict(x=196, y=237, zoom=1.35)       # 申請機、隊頭到蹲著的女人
-FINDER_X = 246.0                                 # 站在第一頁左邊，伸手摸得到
+FINDER_X = 233.0                                 # 站在第一頁左邊，伸手摸得到
 FIRST_LINE, MIDDLE, LAST_LINE = [266.0, 195.0], [266.0, 213.0], [266.0, 231.0]   # 第一頁三列編號的左邊，肩膀到腰的高度
 # 後面來的人：站在螢幕前面各看各的，不排成一直線。（誰, 站哪裡, 面向）
 CROWD = (("queue_worker", 338.0, 1), (NURSE, 196.0, 1), ("queue_last", 404.0, -1), ("queue_umbrella", 140.0, 1))

@@ -56,7 +56,7 @@ COAT_ART = "res://art/environment/scene_props/ch6_ending/rin_coat_%s.png"
 COAT_SCALE = 0.0833                      # 外套身長約 30 單位（主角身高 116）
 COAT_WIDTH = 680                          # 四張圖同一個畫布寬
 COAT_GRIPS = {"default": [90, 30], "draped": [250, 40], "spread": [330, 70], "folded": [130, 90]}
-COAT_ON_BACK = [331.0, 236.0]            # 蓋在他背上的位置
+COAT_ON_BACK = [316.0, 236.5]            # 蓋在他肩上的位置：領口在他脖子前面
 SIT_REASON = "站不住，扶著桌沿滑坐下來。"
 SIT_SUPPORT = "坐在店裡的地板上，背靠櫃台右端。"
 

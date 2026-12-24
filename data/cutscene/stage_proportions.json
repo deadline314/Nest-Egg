@@ -585,6 +585,42 @@
    "kind": "crate",
    "exempt": "落地的電纜捲；照關卡同一個大小"
   },
+  "revival_lounge__hat_coat_rack": {
+   "kind": "shelf",
+   "exempt": "衣帽架；照關卡同一個大小"
+  },
+  "harbor_plaza__notice_sheet": {
+   "kind": "wall_decor",
+   "exempt": "公告欄上的紙；照關卡同一個大小"
+  },
+  "harbor_plaza__notice_page_1": {
+   "kind": "wall_decor",
+   "exempt": "公告欄上的名單第一頁；照關卡同一個大小"
+  },
+  "harbor_plaza__notice_pages_2_3": {
+   "kind": "wall_decor",
+   "exempt": "公告欄上的名單後兩頁；照關卡同一個大小"
+  },
+  "harbor_plaza__plaza_screen": {
+   "kind": "shelf",
+   "exempt": "廣場的大螢幕；照關卡同一個大小"
+  },
+  "harbor_plaza__screen_panes": {
+   "kind": "wall_decor",
+   "exempt": "大螢幕的面板；照關卡同一個大小"
+  },
+  "harbor_plaza__screen_page_1": {
+   "kind": "wall_decor",
+   "exempt": "大螢幕上的第一頁；照關卡同一個大小"
+  },
+  "harbor_plaza__screen_pages_2_3": {
+   "kind": "wall_decor",
+   "exempt": "大螢幕上的後兩頁；照關卡同一個大小"
+  },
+  "harbor_plaza__freight_lift": {
+   "kind": "door",
+   "exempt": "貨梯；照關卡同一個大小"
+  },
   "harbor_plaza__notice_board_plaza": {
    "kind": "shelf",
    "exempt": "戶外公告欄；照關卡同一個大小"

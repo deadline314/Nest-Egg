@@ -71,7 +71,8 @@
 			"open_umbrella": [0.55, 0.95],
 			"handset": [0.09, 0.15],
 			"stool": [0.30, 0.40],
-			"boot": [0.12, 0.18]
+			"boot": [0.12, 0.18],
+			"jacket": [0.24, 0.34]
 		},
 		"props": {
 			"shop_leaning_umbrella": "closed_umbrella",
@@ -105,6 +106,7 @@
 			"counter_note": "document",
 			"booth_handset": "handset",
 			"rin_notebook": "document",
+			"rin_coat": "jacket",
 			"opening_receipt": "document",
 			"opening_ticket": "document",
 			"opening_boot": "boot",
