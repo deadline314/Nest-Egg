@@ -6,7 +6,9 @@
   python tools/remote_run.py shot --scenario=spots:ch1_rooftop
   python tools/remote_run.py shot --scenario=hud -- --scenario=pawn       # 用 -- 隔開多組，各用一台機器同時拍
   python tools/remote_run.py movie --scenario=combat_reel --only=1 --seconds=5
-選項：--out=<資料夾>（預設 D:/NestEggScratch/remote/<run id>/）、--seconds=<每段錄影秒數 1～60>；其他參數原樣交給 tools/screenshot.tscn。
+選項：--out=<資料夾>（預設 D:/NestEggScratch/remote/<run id>/）、--seconds=<每段錄影秒數 1～60，從遊戲開啟算起，含進場>；其他參數原樣交給 tools/screenshot.tscn。
+
+一件大約 2～4 分鐘，但同一個 GitHub 帳號的所有專案合計最多同時 20 台機器，滿的時候要排隊。
 
 流程：把目前的 HEAD 推到暫時分支 remote/<分支名>-<隨機碼> → 觸發 main 上的 remote-run.yml → 等完成 → 下載 → 刪掉自己推的暫時分支。
 結束代碼：0 全部成功；1 測試或出圖失敗；2 沒有跑成（參數錯、有沒提交的改動、推送或觸發失敗、等太久）。
@@ -137,12 +139,11 @@ def duration(job: dict) -> str:
 
 
 def summary_lines(folder: Path) -> list[str]:
-    """測試紀錄裡要給人看的行：新的失敗、停掉或沒跑完的程序、腳本錯誤、總數。"""
-    log = folder / "tests" / "summary.log"
-    if not log.is_file():
-        return []
-    wanted = re.compile(r"NEW FAILURE|^checks: |did not finish|was stopped|Detected script errors")
-    return [line for line in log.read_text(encoding="utf-8", errors="replace").splitlines() if wanted.search(line)]
+    """紀錄裡要給人看的行：測試的新失敗、停掉或沒跑完的程序、總數；出圖時的腳本錯誤。"""
+    wanted = re.compile(r"NEW FAILURE|^checks: |did not finish|was stopped|Detected script errors|SCRIPT ERROR|Parse Error")
+    logs = [folder / "tests" / "summary.log", *sorted(folder.glob("*/godot.log"))]
+    return [line for log in logs if log.is_file()
+            for line in log.read_text(encoding="utf-8", errors="replace").splitlines() if wanted.search(line)]
 
 
 def report(run_id: str, state: dict, folder: Path) -> int:
