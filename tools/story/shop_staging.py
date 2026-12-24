@@ -47,7 +47,7 @@ RIN_NOTEBOOK = {
     "states": {"open": {"path": SP + "rin_notebook/rin_notebook__open.png"}},
     "support": "凜手上",
 }
-RIN_NOTEBOOK_GRIP = [60.0, 76.0]   # 拇指壓在書溝下緣：手只擋住底下一點，兩頁都看得到（ST-94）
+RIN_NOTEBOOK_GRIP = [60.0, 64.0]   # 拇指壓在書溝下緣：手只擋住底下一點，兩頁都看得到（ST-94）
 # 開場後第一次回店（NE-637）：麵攤撿到的收據、巷底撿到的湯票、沒電的鞋子，和換電池時坐的凳子（同第六章那張）。
 # 平常都收著，演那兩段才拿出來。鞋子是凜腳上那一隻的圖，壓暗、不發光，和她腳上一樣大。
 RIN_RECEIPT_GRIP, K_RECEIPT_GRIP = [80.0, 60.0], [16.0, 60.0]

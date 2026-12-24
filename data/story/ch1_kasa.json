@@ -7686,7 +7686,7 @@
      "id": "rin_notebook",
      "to": [
       -111.4,
-      213.36
+      215.04
      ],
      "time": 0
     },
@@ -7696,7 +7696,7 @@
      "hand": "back",
      "to": [
       60.0,
-      76.0
+      64.0
      ],
      "time": 0.35,
      "wait": true,
@@ -7712,7 +7712,7 @@
      "hand": "back",
      "point": [
       60.0,
-      76.0
+      64.0
      ],
      "follow_rotation": false
     },
@@ -9605,7 +9605,7 @@
      "id": "rin_notebook",
      "to": [
       296.6,
-      213.36
+      215.04
      ],
      "time": 0
     },
@@ -9615,7 +9615,7 @@
      "hand": "back",
      "to": [
       60.0,
-      76.0
+      64.0
      ],
      "time": 0.35,
      "wait": true,
@@ -9631,7 +9631,7 @@
      "hand": "back",
      "point": [
       60.0,
-      76.0
+      64.0
      ],
      "follow_rotation": false
     },
@@ -9839,7 +9839,7 @@
      "id": "rin_notebook",
      "to": [
       291.6,
-      207.36
+      209.04
      ],
      "time": 0
     },
@@ -9849,7 +9849,7 @@
      "hand": "back",
      "to": [
       60.0,
-      76.0
+      64.0
      ],
      "time": 0,
      "wait": true,
@@ -9865,7 +9865,7 @@
      "hand": "back",
      "point": [
       60.0,
-      76.0
+      64.0
      ],
      "follow_rotation": false
     },
@@ -12262,7 +12262,7 @@
      "id": "rin_notebook",
      "to": [
       225.6,
-      219.36
+      221.04
      ],
      "time": 0
     },
@@ -12272,7 +12272,7 @@
      "hand": "back",
      "to": [
       60.0,
-      76.0
+      64.0
      ],
      "time": 0,
      "wait": true,
@@ -12288,7 +12288,7 @@
      "hand": "back",
      "point": [
       60.0,
-      76.0
+      64.0
      ],
      "follow_rotation": false
     },
@@ -12516,7 +12516,7 @@
      "id": "rin_notebook",
      "to": [
       225.6,
-      219.36
+      221.04
      ],
      "time": 0
     },
@@ -12526,7 +12526,7 @@
      "hand": "back",
      "to": [
       60.0,
-      76.0
+      64.0
      ],
      "time": 0,
      "wait": true,
@@ -12542,7 +12542,7 @@
      "hand": "back",
      "point": [
       60.0,
-      76.0
+      64.0
      ],
      "follow_rotation": false
     },
