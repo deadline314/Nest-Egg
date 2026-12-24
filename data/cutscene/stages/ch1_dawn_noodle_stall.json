@@ -89,6 +89,7 @@
    "kind": "sprite",
    "id": "meal_chopsticks",
    "path": "res://art/environment/scene_props/dawn_noodle_stall_contacts/utensil_atlas.png",
+   "support": "擱在麵碗的碗緣上",
    "pos": [
     339.0145,
     255.02849999999998

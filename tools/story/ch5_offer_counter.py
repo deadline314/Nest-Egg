@@ -47,8 +47,9 @@ STAGE = shop_stage(STAGE_ID, (
     *_SHOP,
     {"kind": "sprite", "id": SHEET, "path": SHEET_ART, "pos": list(SHEET_SPOT), "scale": SHEET_SCALE,
      "pivot": list(SHEET_PIVOT), "source_width": 96, "filter": "linear", "modulate": "#c7b795",
-     "support": "平放在工作桌的紙疊上，被手推著滑"},
-), SHOT_WIDE)
+     "support": "arms_workbench"},
+), SHOT_WIDE, furniture=(dict(id="arms_workbench", kind="table", rect=[378.0, 253.0, 101.0, 39.0],
+                                 exempt="工作桌照關卡同一個大小，和擺設的登記一樣"),))
 
 INSERT = Stage(
     ident=INSERT_ID, floor=330.0, scale=1.0, shot=(320.0, 180.0, 1.0),

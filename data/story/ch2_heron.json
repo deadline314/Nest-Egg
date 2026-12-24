@@ -1076,8 +1076,8 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      2,
-      122
+      10,
+      111
      ],
      "time": 0.4,
      "space": "part",
@@ -1102,8 +1102,8 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      2,
-      122
+      10,
+      111
      ],
      "time": 0.4,
      "space": "part",
@@ -3657,7 +3657,7 @@
      "prop": "watcher_black_umbrella",
      "to": [
       158.5,
-      180.0
+      184.0
      ],
      "contact": [
       75.5,
@@ -3674,7 +3674,7 @@
      "hand": "front",
      "point": [
       158.5,
-      180.0
+      184.0
      ],
      "follow_rotation": false
     },
@@ -3685,7 +3685,7 @@
      "space": "actor",
      "to": [
       -6.0,
-      -27.0
+      -29.0
      ],
      "contact": [
       75.5,
@@ -3712,31 +3712,26 @@
      "wait": true
     },
     {
+     "do": "sfx",
+     "id": "pickup",
+     "volume": -26
+    },
+    {
      "do": "reach",
      "id": "greycoat",
      "hand": "front",
      "space": "actor",
      "to": [
-      2.0,
-      -18.0
+      6.0,
+      -26.0
      ],
      "contact": [
       75.5,
       48.5
      ],
      "angle": 1.5707963267948966,
-     "time": 0.35,
+     "time": 0.16,
      "wait": true
-    },
-    {
-     "do": "sfx",
-     "id": "pickup",
-     "volume": -26
-    },
-    {
-     "do": "prop_visible",
-     "id": "watcher_black_umbrella",
-     "visible": false
     },
     {
      "do": "prop_release",
@@ -3747,49 +3742,175 @@
      "id": "greycoat",
      "hand": "front",
      "space": "prop",
-     "prop": "watcher_closed_umbrella",
+     "prop": "watcher_umbrella_fold_1",
      "to": [
-      54.5,
-      125.0
+      162.0,
+      205.0
      ],
      "contact": [
       75.5,
       48.5
      ],
      "angle": 1.5707963267948966,
-     "time": 0.12,
+     "time": 0.0,
      "wait": true
     },
     {
-     "do": "prop_visible",
-     "id": "watcher_closed_umbrella",
-     "visible": true
-    },
-    {
      "do": "prop_hold",
-     "id": "watcher_closed_umbrella",
+     "id": "watcher_umbrella_fold_1",
      "actor": "greycoat",
      "hand": "front",
      "point": [
-      54.5,
-      125.0
+      162.0,
+      205.0
      ],
-     "hang": [
-      54.5,
-      230.0
-     ]
+     "follow_rotation": false
+    },
+    {
+     "do": "prop_visible",
+     "id": "watcher_umbrella_fold_1",
+     "visible": true
+    },
+    {
+     "do": "prop_visible",
+     "id": "watcher_black_umbrella",
+     "visible": false
     },
     {
      "do": "reach",
      "id": "greycoat",
      "hand": "front",
-     "space": "carry",
-     "load": 0.05,
+     "space": "actor",
+     "to": [
+      6.0,
+      -22.0
+     ],
      "contact": [
       75.5,
       48.5
      ],
-     "time": 0.1,
+     "angle": 1.5707963267948966,
+     "time": 0.16,
+     "wait": true
+    },
+    {
+     "do": "prop_release",
+     "id": "watcher_umbrella_fold_1"
+    },
+    {
+     "do": "reach",
+     "id": "greycoat",
+     "hand": "front",
+     "space": "prop",
+     "prop": "watcher_umbrella_fold_2",
+     "to": [
+      162.0,
+      225.0
+     ],
+     "contact": [
+      75.5,
+      48.5
+     ],
+     "angle": 1.5707963267948966,
+     "time": 0.0,
+     "wait": true
+    },
+    {
+     "do": "prop_hold",
+     "id": "watcher_umbrella_fold_2",
+     "actor": "greycoat",
+     "hand": "front",
+     "point": [
+      162.0,
+      225.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "prop_visible",
+     "id": "watcher_umbrella_fold_2",
+     "visible": true
+    },
+    {
+     "do": "prop_visible",
+     "id": "watcher_umbrella_fold_1",
+     "visible": false
+    },
+    {
+     "do": "reach",
+     "id": "greycoat",
+     "hand": "front",
+     "space": "actor",
+     "to": [
+      6.0,
+      -18.5
+     ],
+     "contact": [
+      75.5,
+      48.5
+     ],
+     "angle": 1.5707963267948966,
+     "time": 0.16,
+     "wait": true
+    },
+    {
+     "do": "prop_release",
+     "id": "watcher_umbrella_fold_2"
+    },
+    {
+     "do": "reach",
+     "id": "greycoat",
+     "hand": "front",
+     "space": "prop",
+     "prop": "watcher_umbrella_fold_3",
+     "to": [
+      162.0,
+      236.0
+     ],
+     "contact": [
+      75.5,
+      48.5
+     ],
+     "angle": 1.5707963267948966,
+     "time": 0.0,
+     "wait": true
+    },
+    {
+     "do": "prop_hold",
+     "id": "watcher_umbrella_fold_3",
+     "actor": "greycoat",
+     "hand": "front",
+     "point": [
+      162.0,
+      236.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "prop_visible",
+     "id": "watcher_umbrella_fold_3",
+     "visible": true
+    },
+    {
+     "do": "prop_visible",
+     "id": "watcher_umbrella_fold_2",
+     "visible": false
+    },
+    {
+     "do": "reach",
+     "id": "greycoat",
+     "hand": "front",
+     "space": "actor",
+     "to": [
+      6.0,
+      -18.5
+     ],
+     "contact": [
+      75.5,
+      48.5
+     ],
+     "angle": 1.5707963267948966,
+     "time": 0.2,
      "wait": true
     },
     {
@@ -3806,7 +3927,7 @@
     },
     {
      "do": "prop_visible",
-     "id": "watcher_closed_umbrella",
+     "id": "watcher_umbrella_fold_3",
      "visible": false
     },
     {
@@ -10245,7 +10366,7 @@
     {
      "do": "reach",
      "id": "egret",
-     "hand": "back",
+     "hand": "front",
      "time": 0,
      "wait": true,
      "angle": 1.45,
@@ -10260,7 +10381,7 @@
      "do": "prop_hold",
      "id": "egret_umbrella_closed",
      "actor": "egret",
-     "hand": "back",
+     "hand": "front",
      "point": [
       54.0,
       50.0
@@ -10273,7 +10394,7 @@
     {
      "do": "reach",
      "id": "egret",
-     "hand": "back",
+     "hand": "front",
      "space": "carry",
      "load": 0.05,
      "time": 0,
@@ -10548,7 +10669,7 @@
     {
      "do": "reach",
      "id": "egret",
-     "hand": "back",
+     "hand": "front",
      "time": 0,
      "wait": true,
      "angle": 1.45,
@@ -10563,7 +10684,7 @@
      "do": "prop_hold",
      "id": "egret_umbrella_closed",
      "actor": "egret",
-     "hand": "back",
+     "hand": "front",
      "point": [
       54.0,
       50.0
@@ -10576,7 +10697,7 @@
     {
      "do": "reach",
      "id": "egret",
-     "hand": "back",
+     "hand": "front",
      "space": "carry",
      "load": 0.05,
      "time": 0,
@@ -10606,7 +10727,7 @@
     {
      "do": "reach",
      "id": "egret",
-     "hand": "front",
+     "hand": "back",
      "time": 0.55,
      "wait": true,
      "angle": 0.5,
@@ -10637,7 +10758,7 @@
     {
      "do": "reach",
      "id": "egret",
-     "hand": "front",
+     "hand": "back",
      "time": 0.3,
      "wait": false,
      "release": true
@@ -10678,7 +10799,7 @@
     {
      "do": "reach",
      "id": "egret",
-     "hand": "back",
+     "hand": "front",
      "time": 0.2,
      "wait": false,
      "release": true
@@ -10715,16 +10836,16 @@
      "pose": "idle"
     },
     {
-     "do": "face",
-     "id": "rin",
-     "dir": 1
-    },
-    {
      "do": "prop_move",
      "id": "loader_arm",
      "time": 0.32,
      "wait": true,
      "angle": -1.25
+    },
+    {
+     "do": "face",
+     "id": "rin",
+     "dir": 1
     },
     {
      "do": "prop_move",
@@ -11053,7 +11174,7 @@
      "do": "move",
      "id": "rin",
      "to": [
-      280.0,
+      274.0,
       296.0
      ],
      "time": 2.1,
@@ -12827,10 +12948,10 @@
      "fade": 0.8,
      "props": {
       "egret_closed_umbrella": {
-       "angle": 0.28,
+       "angle": -0.17,
        "pos": [
-        287.0,
-        265.0
+        309.0,
+        290.5
        ]
       }
      }
@@ -12857,7 +12978,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      321,
+      338,
       292
      ],
      "facing": -1,
@@ -13013,23 +13134,23 @@
       38.5,
       10.5
      ],
-     "follow_rotation": false
+     "hang": [
+      38.0,
+      62.0
+     ]
     },
     {
      "do": "reach",
      "id": "egret",
      "hand": "front",
-     "to": [
-      252.0,
-      228.0
-     ],
-     "time": 0.4,
-     "wait": false,
+     "space": "carry",
+     "load": 0.3,
      "contact": [
       75.5,
       36.5
      ],
-     "angle": 0.0
+     "time": 0.6,
+     "wait": false
     },
     {
      "do": "pose",
@@ -13130,10 +13251,10 @@
      "do": "move",
      "id": "rin",
      "to": [
-      306,
+      322,
       292
      ],
-     "time": 0.5,
+     "time": 0.4,
      "pose": "walk",
      "then": "idle"
     },
@@ -13141,8 +13262,8 @@
      "do": "pose",
      "id": "rin",
      "pose": "stoop",
-     "pose_reason": "凜彎腰拿起立在長椅右端的破傘（過場的彎腰，不是戰鬥跪姿）。",
-     "pose_support": "雙腳踩地，上身前傾、膝蓋微彎，手到傘身中段的高度。"
+     "pose_reason": "凜彎腰拿起靠在候位椅旁邊的傘，傘柄只到大腿高。",
+     "pose_support": "雙腳踩地，上身前傾、膝蓋微彎，手到傘柄的高度。"
     },
     {
      "do": "wait",
@@ -13154,11 +13275,11 @@
      "hand": "front",
      "to": [
       54.0,
-      178.0
+      34.0
      ],
-     "time": 0.45,
+     "time": 0.4,
      "wait": true,
-     "angle": 3.14159,
+     "angle": 1.6,
      "space": "prop",
      "prop": "egret_closed_umbrella",
      "grip": true
@@ -13170,28 +13291,19 @@
      "hand": "front",
      "point": [
       54.0,
-      178.0
+      34.0
      ],
      "follow_rotation": false
     },
     {
-     "do": "reach",
-     "id": "rin",
-     "hand": "front",
-     "to": [
-      289.0,
-      216.0
-     ],
-     "time": 0.7,
-     "wait": false,
-     "angle": 3.14159,
-     "grip": true
+     "do": "wait",
+     "time": 0.1
     },
     {
      "do": "prop_move",
      "id": "egret_closed_umbrella",
-     "angle": -0.3,
-     "time": 0.7,
+     "angle": 0.0,
+     "time": 0.5,
      "wait": false
     },
     {
@@ -13200,8 +13312,42 @@
      "pose": "idle"
     },
     {
-     "do": "wait",
-     "time": 0.9
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "space": "actor",
+     "to": [
+      -16.0,
+      -72.0
+     ],
+     "time": 0.6,
+     "wait": true,
+     "angle": 1.6,
+     "grip": true
+    },
+    {
+     "do": "move",
+     "id": "rin",
+     "to": [
+      309,
+      292
+     ],
+     "time": 0.45,
+     "pose": "walk",
+     "then": "idle"
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      289.0,
+      212.0
+     ],
+     "time": 0.4,
+     "wait": true,
+     "angle": 1.6,
+     "grip": true
     },
     {
      "do": "reach",
@@ -13209,7 +13355,7 @@
      "hand": "back",
      "to": [
       54.0,
-      50.0
+      76.0
      ],
      "time": 0.45,
      "wait": true,
@@ -13236,7 +13382,7 @@
      "hand": "back",
      "point": [
       54.0,
-      50.0
+      76.0
      ],
      "follow_rotation": false
     },
@@ -13249,19 +13395,12 @@
      "wait": true
     },
     {
-     "do": "prop_move",
-     "id": "egret_closed_umbrella",
-     "angle": 0.0,
-     "time": 0.5,
-     "wait": false
-    },
-    {
      "do": "reach",
      "id": "egret",
      "hand": "back",
      "to": [
-      269.0,
-      226.0
+      270.0,
+      230.0
      ],
      "time": 0.5,
      "wait": true,
@@ -13269,11 +13408,11 @@
       75.5,
       36.5
      ],
-     "angle": 0.0
+     "angle": 1.2
     },
     {
      "do": "wait",
-     "time": 0.5
+     "time": 0.4
     },
     {
      "do": "say",
@@ -13334,14 +13473,14 @@
       "egret_closed_umbrella": {
        "angle": 0.0,
        "pos": [
-        268.5,
-        271.33
+        269.5,
+        271.0
        ]
       },
       "egret_equipment_bag": {
        "pos": [
-        243.89,
-        225.79
+        248.0,
+        232.0
        ]
       }
      }
@@ -13365,7 +13504,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      321,
+      309,
       292
      ],
      "facing": -1,
@@ -13417,15 +13556,15 @@
      "hand": "back",
      "to": [
       54.0,
-      50.0
+      76.0
      ],
-     "time": 0.1,
+     "time": 0.0,
      "wait": true,
      "contact": [
       75.5,
       36.5
      ],
-     "angle": 0.0,
+     "angle": 1.2,
      "space": "prop",
      "prop": "egret_closed_umbrella"
     },
@@ -13436,7 +13575,7 @@
      "hand": "back",
      "point": [
       54.0,
-      50.0
+      76.0
      ],
      "follow_rotation": false
     },
@@ -13448,7 +13587,7 @@
       38.5,
       10.5
      ],
-     "time": 0.1,
+     "time": 0.0,
      "wait": true,
      "contact": [
       75.5,
@@ -13467,7 +13606,23 @@
       38.5,
       10.5
      ],
-     "follow_rotation": false
+     "hang": [
+      38.0,
+      62.0
+     ]
+    },
+    {
+     "do": "reach",
+     "id": "egret",
+     "hand": "front",
+     "space": "carry",
+     "load": 0.3,
+     "contact": [
+      75.5,
+      36.5
+     ],
+     "time": 0.0,
+     "wait": true
     },
     {
      "do": "say",

@@ -32,7 +32,7 @@ def pickup(floor, actor_scale):
 
 
 def layers(floor, actor_scale):
-    return [dict(kind="sprite", id="meal_chopsticks", path=ATLAS,
+    return [dict(kind="sprite", id="meal_chopsticks", path=ATLAS, support="擱在麵碗的碗緣上",
                  pos=pickup(floor, actor_scale), region=[40, 444, 1088, 116],
                  pivot=[270, 37], scale=UTENSIL_SCALE, source_width=1536,
                  filter="linear"),

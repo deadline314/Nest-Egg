@@ -4355,7 +4355,7 @@
      "do": "move",
      "id": "old_k",
      "to": [
-      606.0,
+      600.0,
       320.0
      ],
      "time": 4.4,
@@ -4365,13 +4365,6 @@
      "do": "face",
      "id": "old_k",
      "dir": 1
-    },
-    {
-     "do": "pose",
-     "id": "old_k",
-     "pose": "stoop",
-     "pose_reason": "桌子只到膝蓋上面，彎腰才按得到桌上的附頁。",
-     "pose_support": "兩腳踩在地下室的地上，手指壓在靠著帳本的附頁上。"
     },
     {
      "do": "wait",
@@ -4387,7 +4380,7 @@
      ],
      "time": 0.6,
      "wait": true,
-     "angle": 0.9,
+     "angle": 0.6,
      "contact": [
       64,
       39
@@ -4624,7 +4617,7 @@
      "do": "move",
      "id": "old_k",
      "to": [
-      606.0,
+      600.0,
       320.0
      ],
      "time": 4.4,
@@ -4634,13 +4627,6 @@
      "do": "face",
      "id": "old_k",
      "dir": 1
-    },
-    {
-     "do": "pose",
-     "id": "old_k",
-     "pose": "stoop",
-     "pose_reason": "桌子只到膝蓋上面，彎腰才按得到桌上的附頁。",
-     "pose_support": "兩腳踩在地下室的地上，手指壓在靠著帳本的附頁上。"
     },
     {
      "do": "wait",
@@ -4656,7 +4642,7 @@
      ],
      "time": 0.6,
      "wait": true,
-     "angle": 0.9,
+     "angle": 0.6,
      "contact": [
       64,
       39

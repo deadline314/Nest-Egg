@@ -27,6 +27,26 @@
 			"shaft": [20.0, 20.0, 90.0, 325.0],
 			"max_tilt": 0.35
 		},
+		"rooftop__folding_umbrella_1.png": {
+			"kind": "closed_umbrella",
+			"shaft": [152.0, 20.0, 172.0, 248.0],
+			"max_tilt": 0.35
+		},
+		"rooftop__folding_umbrella_2.png": {
+			"kind": "closed_umbrella",
+			"shaft": [152.0, 20.0, 172.0, 248.0],
+			"max_tilt": 0.35
+		},
+		"rooftop__folding_umbrella_3.png": {
+			"kind": "closed_umbrella",
+			"shaft": [152.0, 20.0, 172.0, 248.0],
+			"max_tilt": 0.35
+		},
+		"yellow_umbrella.png": {
+			"kind": "closed_umbrella",
+			"shaft": [18.0, 0.0, 52.0, 250.0],
+			"max_tilt": 0.35
+		},
 		"ch3_ye_clear_umbrella.png": {
 			"kind": "closed_umbrella",
 			"shaft": [25.0, 35.0, 52.0, 160.0],
@@ -57,7 +77,9 @@
 			"egret_umbrella_closed": "closed_umbrella",
 			"egret_closed_umbrella": "closed_umbrella",
 			"xiaowei_umbrella": "child_umbrella",
-			"watcher_closed_umbrella": "closed_umbrella",
+			"watcher_umbrella_fold_1": "open_umbrella",
+			"watcher_umbrella_fold_2": "open_umbrella",
+			"watcher_umbrella_fold_3": "closed_umbrella",
 			"watcher_black_umbrella": "open_umbrella",
 			"ali_lounge_soup_bowl": "bowl",
 			"chen_pear_soup": "bowl",

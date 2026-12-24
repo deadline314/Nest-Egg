@@ -41,7 +41,11 @@ SET, _SHOP = shop_layers("ch4_pawnshop_counter", replace={"ch4_note__counter": {
 NOTE_LAYER = next(layer for layer in _SHOP if layer.get("id") == NOTE)
 NOTE_POS = [round(NOTE_LAYER["pos"][0] + 70.0 * NOTE_LAYER["scale"], 1), round(NOTE_LAYER["pos"][1] + 60.0 * NOTE_LAYER["scale"], 1)]
 NOTE_LAYER["pos"] = NOTE_POS            # 有 pivot 的圖層用中心擺
-RIN_X = NOTE_POS[0] + 17.0              # 站在便條右邊，彎腰正好拿到（tools/s13_contact_probe）
+# 凜站在櫃台前面：紙還躺著時畫在她後面，手抓到的那一刻才換成拿在手上的那一層
+NOTE_ON_COUNTER = "counter_note_resting"
+_SHOP = tuple(part for layer in _SHOP for part in (
+    ({**NOTE_LAYER, "id": NOTE_ON_COUNTER, "depth": "back"}, {**NOTE_LAYER, "visible": False}) if layer is NOTE_LAYER else (layer,)))
+RIN_X = NOTE_POS[0] + 5.0               # 站在便條正前方；再往右，彎腰時前臂會橫過臉（可站 +2～+8）
 NOTE_CORNER = [98.0, 100.0]             # 捏著紙的下緣，兩行字都露出來
 NOTE_AT_CHEST = [-18.0, -84.0]          # 拿到胸前看（手相對她腳底）
 NOTE_LOW = [-20.0, -70.0]               # 彎腰前先放低，紙不擋臉
@@ -112,6 +116,7 @@ def note_steps():
         # 彎腰拿起便條
         *_stoop("彎下來拿櫃台上的便條。", RIN_X),
         _pinch(NOTE_CORNER, 0.45, space="prop", prop=NOTE),
+        {"do": "prop_visible", "id": NOTE_ON_COUNTER, "visible": False}, {"do": "prop_visible", "id": NOTE, "visible": True},
         dict(do="prop_hold", id=NOTE, actor="rin", hand="front", point=NOTE_CORNER, follow_rotation=False),
         *_straighten(), _pinch(NOTE_AT_CHEST, 0.8, space="actor"), wait(0.5),
         # 特寫：先讀到第一行，往下又是同一句，字更歪

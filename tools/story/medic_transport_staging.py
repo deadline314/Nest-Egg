@@ -182,7 +182,7 @@ TORSO_BELLY = [214.0, 275.0]   # 軀幹貼圖上大衣正面的肚子：倒地�
 KNEE_HOLD = [130.0, 300.0]     # 仰躺時托在膝蓋上方的大腿下（舞台約 511, 276）：跪在膝旁的後手可站 509～534
 DECK_UNDER_X = HEAD_X - DECK_PILLOW_X * DECK_SCALE      # 枕墊在頭下
 DECK_SIDE_X = FEET_X + 30.0                                       # 先放在她腳邊（右邊）
-TARP_PICK_X = 280.0            # 拿桌上油布時站的位置（可站 240～293）
+TARP_PICK_X = 274.0            # 拿桌上油布時站的位置（可站 250～281；再遠手要伸直，放下來時上身會突然往後讓）
 RIN_WATCH_X = 655.0            # 擔架放在腳邊時，凜退到開著的門口（門框兩根柱子 612～623、687～698 之間）看著，不被門框擋住
 RIN_UMBRELLA_X = 594.0         # 在傘右邊彎腰、面向左握傘柄（可站 568～597），也在這裡遞傘（門框柱子在 612 起，馬尾在身後右邊）
 RIN_RISE_HOLD = [588.0, 237.0]  # 握著傘起身時手停在站著搆得到的最低處（y 245 搆不到，手會跳回原本的姿勢）；傘尖約在 280，不碰地板
@@ -509,11 +509,12 @@ def escort_steps(route):
 
 
 def egret_holds_umbrella(x):
-    """鷺垂手提著收起的傘（傘尖朝下、離地一點）：先把傘放到手邊，手扣上傘柄再拿著。"""
+    """鷺垂手提著收起的傘（傘尖朝下、離地一點）：先把傘放到手邊，手扣上傘柄再拿著。
+    用靠鏡頭的手：遠側的手垂著時整隻被身體擋住，看不出傘是誰拿的（NE-531）。"""
     return (prop_to(CLOSED, [x - 2.5, FLOOR - 23.0], angle=0.0), show(CLOSED), wait(.12),
-            reach('egret', '', hand='back', prop=CLOSED, to=CLOSED_HANDLE, time=0, angle=DOWN),
-            dict(do='prop_hold', id=CLOSED, actor='egret', hand='back', point=CLOSED_HANDLE, hang=CLOSED_MIDDLE),
-            carry('egret', '', .05, hand='back', time=0))
+            reach('egret', '', prop=CLOSED, to=CLOSED_HANDLE, time=0, angle=DOWN),
+            dict(do='prop_hold', id=CLOSED, actor='egret', hand='front', point=CLOSED_HANDLE, hang=CLOSED_MIDDLE),
+            carry('egret', '', .05, time=0))
 
 
 KEEP_ROUTE = {'not': CUT_ROUTE}
@@ -576,25 +577,25 @@ def fall_opening():
         pose('rin', 'stoop'),
         camera(455 + FALL_DX * .5, 262, 1.36),
         wait(.9),
-        # 拍 1：一手扶機身、一手拉下紅色斷電桿；嗡聲停半拍，長臂的煞車放開往回彈，掃中她的胸口
-        reach('egret', '', prop=LEVER, to=LEVER_GRIP, time=.55, angle=0.5),
+        # 拍 1：近側的手提著傘、遠側的手往前拉下紅色斷電桿；嗡聲停半拍，長臂的煞車放開往回彈，掃中她的胸口
+        reach('egret', '', hand='back', prop=LEVER, to=LEVER_GRIP, time=.55, angle=0.5),
         wait(.25),
         prop_to(LEVER, angle=LEVER_DOWN, time=.32, wait_for=True), sfx('switch', -4),
         # 拉到底就放手（長臂反彈前的半拍），被打中時手已經離開桿子：倒下時手不會還追著桿頭搆
-        reach('egret', '', release=True, time=.3, wait=False),
+        reach('egret', '', hand='back', release=True, time=.3, wait=False),
         wait(.45),
         sfx('mat_metal', -2),
         prop_to(ARM, angle=-3.2, time=.2, wait_for=True),
         sfx('melee_hit_heavy', -6), dict(do='fx', kind='shake', strength=2.5, time=.25),
-        dict(do='prop_release', id=CLOSED), reach('egret', '', hand='back', release=True, time=.2, wait=False),
+        dict(do='prop_release', id=CLOSED), reach('egret', '', release=True, time=.2, wait=False),
         prop_to(CLOSED, CLOSED_DROPPED, angle=CLOSED_DROP_LEAN, time=.45),
         # 拍 2：被打退兩步、膝軟、坐倒再仰躺（stand>lie 的分段倒地：失衡、重心下降、軀幹落地、四肢跟隨）；
         # 長臂回彈到直立，晃兩下停住；吊燈和機器的燈先閃一下再熄
         move('egret', [FALL_ROOT_X, FLOOR], .44, pose=FALL_POSE, then=FALL_POSE, wait=False, facing=1,
              reason='被長臂打中胸口往後倒，落在裝卸機左邊的空地上。', support='背、臀、腳跟落在帳房地板 y296，在通風窗的光裡。'),
-        # 凜聽到撞擊聲：直起身、轉過來（不再彎腰趴在桌上）
-        pose('rin', 'idle'), dict(do='face', id='rin', dir=1),
-        prop_to(ARM, angle=-1.25, time=.32, wait_for=True),
+        # 凜聽到撞擊聲：先直起身、再轉過來（彎著腰就轉，臀部會從一邊跳到另一邊）
+        pose('rin', 'idle'),
+        prop_to(ARM, angle=-1.25, time=.32, wait_for=True), dict(do='face', id='rin', dir=1),
         prop_to(ARM, angle=-1.72, time=.3, wait_for=True),
         prop_to(ARM, angle=ARM_STOWED, time=.35),
         sfx('power_down', -4), lights('flicker', .06), wait(.12), lights('on', .05), wait(.1), lights('off', .25),

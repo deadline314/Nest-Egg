@@ -46,9 +46,9 @@
 | SCRIPT_CH03 第 331 行 | C16 看房 | 凜量窗臺、推遮陽板、**坐椅** | ch3_t_c16_morning、ch3_t_c16_late | 晨光那段凜蹲在椅子旁，午後那段站著；兩段都沒有坐上椅子 |
 | SCRIPT_CH03 第 385 行 | C20 員工門外 | 凜**靠在可支撐的實牆**，手持筆記 | ch3_t_c20_* 7 段 | 凜站在玻璃門邊，沒有靠牆 |
 | SCRIPT_CH03 第 415 行 | C22 兩次問傘 | 桌椅前後層，**坐定**腳著地、手在碗旁 | ch3_t_c22_* 5 段 | 凜和老K都站著，桌邊的兩張椅子空著 |
-| SCRIPT_CH01 第 957 行 | C1-12 | 角落**靠著一把油紙傘**（道具） | ch1_t_ali_* | 待確認舞台上有沒有這把傘 |
-| SCRIPT_CH02 第 185 行 | S06 | 阿梨的油紙傘**放在自己腳邊**（道具） | ch2_t_s06_* | 待確認 |
-| PROLOGUE_SCRIPT 第 50 行 | P01 | 路人收傘、**放進傘桶** | ch1_p01_door | 過場裡沒有路人與傘桶（只有街景） |
+| SCRIPT_CH01 第 957 行 | C1-12 | 角落**靠著一把油紙傘**（道具） | ch1_t_ali_* | 已有：靠在吧台左端 |
+| SCRIPT_CH02 第 185 行 | S06 | 阿梨的油紙傘**放在自己腳邊**（道具） | ch2_t_s06_* | 已補：傘靠在她身後的鐵捲門上，和復原館吧台邊是同一把 |
+| PROLOGUE_SCRIPT 第 50 行 | P01 | 路人收傘、**放進傘桶** | ch1_p01_door | 不補：這一場後來改寫成只有凜和老 K，路人不再出現；傘桶與老 K 扶正傘的動作在 ch1_b_street_in |
 
 劇本有寫、舞台也有演的姿勢：C1-09 凜在金屬台上坐起、S13 凜蹲下檢視、S14 鷺扶扶手坐起、S20 洪拉開椅子再坐。
 
@@ -255,14 +255,8 @@
 | ch2_t_s03_brief | 19 | rin | 伸手 | 舞台座標 [310.0, 181.0] | 對得上 | 通行證交接，手對得上 |
 | ch2_t_s03_brief | 21 | — | 放開道具 | public_aisle_pass | 對得上 | 通行證交接，手對得上 |
 | ch2_t_s03_brief | 22 | rin | 手收回 | — | 對得上 | 同一個動作的另一半，跟著前後伸手的判定 |
-| ch2_t_s22_greycoat | 7 | greycoat | 伸手 | watcher_black_umbrella | 對得上 | 遠處的監視者撐傘，距離很遠，看得出拿著傘 |
-| ch2_t_s22_greycoat | 9 | greycoat | 拿起 | watcher_black_umbrella | 對得上 | 同一個動作的另一半，跟著前後伸手的判定 |
-| ch2_t_s22_greycoat | 10 | greycoat | 伸手 | — | 對得上 | 遠處的監視者撐傘，距離很遠，看得出拿著傘 |
-| ch2_t_s22_greycoat | 13 | greycoat | 伸手 | — | 對得上 | 遠處的監視者撐傘，距離很遠，看得出拿著傘 |
-| ch2_t_s22_greycoat | 15 | — | 放開道具 | watcher_black_umbrella | 對得上 | 遠處的監視者撐傘，距離很遠，看得出拿著傘 |
-| ch2_t_s22_greycoat | 16 | greycoat | 伸手 | watcher_closed_umbrella | 對得上 | 遠處的監視者撐傘，距離很遠，看得出拿著傘 |
-| ch2_t_s22_greycoat | 18 | greycoat | 拿起 | watcher_closed_umbrella | 對得上 | 同一個動作的另一半，跟著前後伸手的判定 |
-| ch2_t_s22_greycoat | 19 | greycoat | 伸手 | — | 對得上 | 遠處的監視者撐傘，距離很遠，看得出拿著傘 |
+| ch2_t_s22_greycoat | 6–10 | greycoat | 撐傘站、撐傘走 | watcher_black_umbrella | 對得上（NE-531）| 傘柄在手裡，傘緣在頭頂 |
+| ch2_t_s22_greycoat | 12–30 | greycoat | 收傘 | watcher_umbrella_fold_1～3 | 對得上（NE-531）| 分三格收攏，傘一直在同一隻手裡，收好後垂直提著離開 |
 | ch2_t_s22_greycoat | 32 | rin | 蹲／跪 | — | 對得上 | 凜蹲在桌邊，手到杯子 |
 | ch2_t_s22_greycoat | 34 | rin | 伸手 | rin_roof_cup | 對得上 | 凜蹲在桌邊，手到杯子 |
 | ch2_t_s22_greycoat | 35 | rin | 拿起 | rin_roof_cup | 對得上 | 同一個動作的另一半，跟著前後伸手的判定 |
@@ -391,9 +385,9 @@
 | ch2_t_s14_return | 12–14 | egret | 站起、放手 | — | 對得上（NE-531 第三版）| 坐→站先前傾、腳踩穩再起身，放開扶手 |
 | ch2_t_s14_return | 16–23 | egret | 彎腰、拿起 | egret_equipment_bag | 對得上（NE-531 第三版）| 彎腰從座面提起自己的裝備袋，提在近側的手 |
 | ch2_t_s14_return | 27 | banyan | 手勢 | — | 對得上（NE-531 第三版）| 榕伯回嘴時指鷺一下 |
-| ch2_t_s14_return | 38–44 | rin | 彎腰、拿起、遞 | egret_closed_umbrella | 對得上（NE-531 第三版）| 凜彎腰握傘身中段拿起收起的破傘，轉手讓傘柄朝鷺 |
-| ch2_t_s14_return | 46–51 | egret／rin | 接、放手、垂在身側 | egret_closed_umbrella | 對得上（NE-531 第三版）| 鷺握傘柄（兩隻手都在傘上），凜放手，傘尖朝下垂在鷺身側 |
-| ch2_t_s14_quiet | 7–10 | egret | 拿著 | 傘、裝備袋 | 對得上（NE-531 第三版）| 另一個分支：一開場就提著袋子與收起的傘 |
+| ch2_t_s14_return | 38–46 | rin | 彎腰、拿起、帶過去 | egret_closed_umbrella | 對得上（NE-531 第四版）| 傘靠在長椅右柱外側；凜彎腰握住傘柄，直起身時把傘轉直，再走到鷺面前 |
+| ch2_t_s14_return | 47–53 | egret／rin | 接、放手、拿著 | egret_closed_umbrella | 對得上（NE-531 第四版）| 鷺握在凜的手下方，兩隻手都在傘上之後凜才放手；鷺把傘直直拿在身前，袋子提在另一隻手 |
+| ch2_t_s14_quiet | 6–10 | egret | 拿著 | 傘、裝備袋 | 對得上（NE-531 第四版）| 一開場就拿著傘、提著袋子，和前一段的結尾同一個樣子 |
 | ch2_t_s18_ticket | 2 | ali | 坐 | — | 對得上 | 阿梨坐在紅椅上，腳踩地 |
 | ch2_t_s18_ticket | 7 | zheng | 伸手 | 舞台座標 [392.875, 161.09375] | 對得上 | 鄭手上拿著票 |
 | ch2_t_s18_ticket | 9 | zheng | 拿起 | zheng_meal_slip | 對得上 | 同一個動作的另一半，跟著前後伸手的判定 |

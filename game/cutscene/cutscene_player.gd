@@ -570,6 +570,8 @@ func _process(delta: float) -> void:
 			var actor := _actors[id]
 			if is_instance_valid(actor) and actor.hand_targets_active():
 				actor.refresh_bound_contacts()
+		if _stage != null:
+			_stage.follow_hands()
 	if _shake_time > 0.0:
 		_shake_time -= delta
 		if _shake_time <= 0.0:

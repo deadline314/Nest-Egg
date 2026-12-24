@@ -1362,7 +1362,7 @@ REACTIONS = {
                   dict(gesture='dismiss', min_talks=1),
                   dict(gesture='dismiss', requires_flag='ch1_ledger_checked', once=True),
                   dict(gesture='rub_neck', min_deaths=1)],
-    # 鷺（靠牆、手抱胸）：初見只點頭；交代完差事後抬下巴示意「還不去」；回訪時揉眼（夜班累）
+    # 鷺（站在屋頂門邊；背後沒有東西可靠，不用靠姿）：初見只點頭；交代完差事後抬下巴示意「還不去」；回訪時揉眼（夜班累）
     'ch1_egret': [dict(gesture='nod', max_talks=0), dict(gesture='rub_eyes', min_talks=1),
                   dict(gesture='chin_up', requires_flag='ch1_heard_brief')],
     # 阿梨（復原館）：初見看一下錶（還在值班）；認識之後點頭；凜死過之後手按胸口
@@ -1380,7 +1380,7 @@ NPCS = {
     'ch1_old_k': dict(name='老K', speaker='old_k', rig='old_k', loop='wipe_hands', facing=-1, prompt='{interact} 和老K說話',
                       talks=[('ch1_t_oldk_1', 0), ('ch1_t_oldk_2', 1), ('ch1_t_oldk_d1', 1, 1), ('ch1_t_oldk_d4', 1, 4),
                              ('ch1_t_rec_shelf_empty', 0, 0, dict(requires_flag='ch1_recorder_with_guard', once=True))]),   # 錄音機給了守衛（NE-612）：架子空了，只說一次
-    'ch1_egret': dict(name='鷺', speaker='egret', rig='egret', pose='lean', loop='yawn', facing=-1, prompt='{interact} 問鷺今晚的工作',
+    'ch1_egret': dict(name='鷺', speaker='egret', rig='egret', loop='yawn', facing=-1, prompt='{interact} 問鷺今晚的工作',
                       talks=[('ch1_dispatch_brief', 0)]),
     # 阿梨說完今晚的話就收店去門外麵攤：館內與麵攤不會同時有兩個阿梨。
     'ch1_ali_lounge': dict(name='阿梨', speaker='ali', rig='ali', loop='wipe_hands', facing=-1, prompt='{interact} 和阿梨說話',

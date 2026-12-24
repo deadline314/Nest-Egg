@@ -592,6 +592,11 @@ class Stage:
 				return hold
 		return null
 
+	## 手在道具之後又對過一次位（扶著東西、摸自己）：手上的東西當格跟上，不慢一拍。
+	func follow_hands() -> void:
+		for hold: StagePropHold in _held:
+			hold.update(self)
+
 	func prop_held(id: String) -> bool:
 		return prop_hold(id) != null
 

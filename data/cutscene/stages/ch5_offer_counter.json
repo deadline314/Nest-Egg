@@ -188,7 +188,7 @@
    "source_width": 96,
    "filter": "linear",
    "modulate": "#c7b795",
-   "support": "平放在工作桌的紙疊上，被手推著滑"
+   "support": "arms_workbench"
   }
  ],
  "furniture": [
@@ -202,6 +202,17 @@
     40.0
    ],
    "exempt": "當舖矮櫃台的桌面；照關卡同一個大小（約 0.34H），上面還有收銀機和檯燈"
+  },
+  {
+   "id": "arms_workbench",
+   "kind": "table",
+   "rect": [
+    378.0,
+    253.0,
+    101.0,
+    39.0
+   ],
+   "exempt": "工作桌照關卡同一個大小，和擺設的登記一樣"
   }
  ]
 }

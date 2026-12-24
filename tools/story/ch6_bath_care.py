@@ -47,7 +47,7 @@ SCREEN_X = SET.at(SCREEN_PROP, 12)                               # 屏風左緣
 DOOR_X = SET.x(3.5 * TILE)                                       # 門的中間
 
 K_RAIL, K_BEHIND, K_SEAT = 494.0, SCREEN_X + 26.0, SEAT_X
-RIN_STOOL, RIN_SCREEN, RIN_CUFF, RIN_WATCH = 561.0, SCREEN_X - 40.0, SEAT_X - 46.0, 184.0
+RIN_STOOL, RIN_SCREEN, RIN_CUFF, RIN_WATCH = 561.0, SCREEN_X - 40.0, SEAT_X - 52.0, 184.0
 CARRY = [RIN_SCREEN + 14.0, 222.0]                               # 浴巾拿在身前
 HANDOVER = [SCREEN_X - 12.0, 208.0]                              # 在屏風邊上換手：她握中間，他握右端
 K_TOWEL = [400, 30]

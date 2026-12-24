@@ -182,7 +182,7 @@ func apply(actor: CutsceneActor, delta: float) -> void:
 	if (_carry or _was_carry) and progress < 1.0:
 		target = _swing_path(actor, progress)
 	elif _actor_space and not _carry:
-		target += actor.body_ride(hand)
+		target = actor.tucked_in(hand, target + actor.body_ride(hand))
 	angle = lerp_angle(_from_angle, _to_angle, progress)
 	weight = move_toward(weight, _wanted, delta / maxf(_duration, 0.0001))
 	_shut = _shut or (closing() and settled() and not _via)

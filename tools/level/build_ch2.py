@@ -44,7 +44,7 @@ NPCS = {
     'ch2_old_k': dict(name='老K', speaker='old_k', rig='old_k', loop='wipe_hands', facing=1, prompt='{interact} 和老K說話',
                       talks=[('ch2_dispatch_old_k', 0)]),
     'ch2_radio': dict(name='工作檯的收音機', speaker='label', kind=O, prompt='{interact} 看看工作檯的收音機', talks=[('ch2_dispatch_radio', 0)]),
-    'ch2_egret': dict(name='鷺', speaker='egret', rig='egret', pose='lean', loop='yawn', facing=-1, prompt='{interact} 和鷺說話',
+    'ch2_egret': dict(name='鷺', speaker='egret', rig='egret', loop='yawn', facing=-1, prompt='{interact} 和鷺說話',
                       talks=[('ch2_dispatch_egret', 0)]),
     'ch2_patroller': dict(name='巡帳員', speaker='patroller', rig='ch2_patroller', loop='glance', facing=-1, prompt='{interact} 拿查核證給巡帳員看',
                           talks=[('ch2_dispatch_patroller', 0)]),

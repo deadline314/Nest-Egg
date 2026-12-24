@@ -1260,7 +1260,7 @@
      "fade": 1.0,
      "props": {
       "shop_leaning_umbrella": {
-       "angle": -0.3
+       "angle": -0.26
       }
      }
     },
@@ -1473,7 +1473,14 @@
       54.0,
       50.0
      ],
-     "follow_rotation": true
+     "follow_rotation": false
+    },
+    {
+     "do": "prop_move",
+     "id": "shop_leaning_umbrella",
+     "angle": 0.0,
+     "time": 0.6,
+     "wait": false
     },
     {
      "do": "reach",
@@ -9445,7 +9452,7 @@
      "fade": 1.0,
      "props": {
       "shop_leaning_umbrella": {
-       "angle": -0.3
+       "angle": -0.26
       }
      }
     },

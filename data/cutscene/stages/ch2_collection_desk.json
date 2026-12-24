@@ -27,6 +27,102 @@
    "modulate": "#c9ccd0"
   },
   {
+   "kind": "poly",
+   "color": "#0a0c0ea0",
+   "visible": true,
+   "points": [
+    [
+     288.5,
+     300.0
+    ],
+    [
+     287.81,
+     300.54
+    ],
+    [
+     285.86,
+     300.99
+    ],
+    [
+     282.94,
+     301.29
+    ],
+    [
+     279.5,
+     301.4
+    ],
+    [
+     276.06,
+     301.29
+    ],
+    [
+     273.14,
+     300.99
+    ],
+    [
+     271.19,
+     300.54
+    ],
+    [
+     270.5,
+     300.0
+    ],
+    [
+     271.19,
+     299.46
+    ],
+    [
+     273.14,
+     299.01
+    ],
+    [
+     276.06,
+     298.71
+    ],
+    [
+     279.5,
+     298.6
+    ],
+    [
+     282.94,
+     298.71
+    ],
+    [
+     285.86,
+     299.01
+    ],
+    [
+     287.81,
+     299.46
+    ]
+   ]
+  },
+  {
+   "kind": "sprite",
+   "id": "ali_paper_umbrella",
+   "path": "res://art/environment/scene_props/ali_kitchen/ali_kitchen__patched_umbrella.png",
+   "pos": [
+    276,
+    300
+   ],
+   "region": [
+    18,
+    0,
+    108,
+    276
+   ],
+   "pivot": [
+    38,
+    274
+   ],
+   "angle": 0.1,
+   "scale": 0.195,
+   "source_width": 152,
+   "filter": "linear",
+   "modulate": "#93706a",
+   "support": "傘柄著地，靠在鐵捲門上"
+  },
+  {
    "kind": "sprite",
    "path": "res://art/environment/scene_props/neon_market/neon_market__debt_desk.png",
    "pos": [
@@ -124,6 +220,7 @@
   }
  ],
  "floors": [
-  322
+  322,
+  300
  ]
 }

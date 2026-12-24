@@ -96,7 +96,7 @@
    ],
    "pos": [
     499.9425,
-    95.9
+    93.52
    ],
    "scale": 0.095,
    "filter": "linear",
@@ -107,25 +107,51 @@
   },
   {
    "kind": "sprite",
-   "id": "watcher_closed_umbrella",
-   "path": "res://art/environment/scene_props/ending_a_stall/ending_a_stall__wet_umbrella_hung.png",
-   "source_width": 109,
-   "region": [
-    0,
-    0,
-    109,
-    331
-   ],
+   "id": "watcher_umbrella_fold_1",
+   "path": "res://art/environment/scene_props/rooftop/rooftop__folding_umbrella_1.png",
+   "source_width": 324,
    "pos": [
-    546.185,
-    111.25
+    540.61,
+    94.525
    ],
-   "scale": 0.07,
+   "scale": 0.095,
    "filter": "linear",
-   "modulate": "#242b40",
+   "modulate": "#6a7387",
    "visible": false,
    "depth": "front",
-   "support": "收起後仍由灰衣人手中提著"
+   "support": "灰衣人握著，正在收"
+  },
+  {
+   "kind": "sprite",
+   "id": "watcher_umbrella_fold_2",
+   "path": "res://art/environment/scene_props/rooftop/rooftop__folding_umbrella_2.png",
+   "source_width": 324,
+   "pos": [
+    540.61,
+    96.625
+   ],
+   "scale": 0.095,
+   "filter": "linear",
+   "modulate": "#6a7387",
+   "visible": false,
+   "depth": "front",
+   "support": "灰衣人握著，正在收"
+  },
+  {
+   "kind": "sprite",
+   "id": "watcher_umbrella_fold_3",
+   "path": "res://art/environment/scene_props/rooftop/rooftop__folding_umbrella_3.png",
+   "source_width": 324,
+   "pos": [
+    540.61,
+    99.08
+   ],
+   "scale": 0.095,
+   "filter": "linear",
+   "modulate": "#6a7387",
+   "visible": false,
+   "depth": "front",
+   "support": "灰衣人握著，正在收"
   },
   {
    "kind": "sprite",

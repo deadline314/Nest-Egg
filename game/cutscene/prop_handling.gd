@@ -95,7 +95,7 @@ static func held_problem(layer: Dictionary, sprite: Node2D, actor: CutsceneActor
 	var rim := StagePropBinding.new(sprite, Vector2(float(rim_raw[0]), float(rim_raw[1]))).stage_point(holder)
 	var name := str(layer.get("id", ""))
 	var lowest := head.position.y + head.size.y * RIM_DROP
-	if rim.y > lowest:
+	if rim.y > lowest and actor.rig.turn_width >= 1.0:  # 轉身那幾格手收到胸口，傘跟著低一下，不算
 		return "「%s」的傘緣在 y=%.1f，%s 的頭頂在 y=%.1f（傘緣最低到 y=%.1f）：傘面蓋住臉" % [name, rim.y, actor.name, head.position.y, lowest]
 	var half := float(found.get("canopy_half_width", 0.0)) * absf(sprite.global_scale.x) * 0.6
 	var center := head.get_center().x

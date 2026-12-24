@@ -159,12 +159,31 @@
    "filter": "linear",
    "source_width": 140,
    "support": "放在那張桌子上，和關卡同一個位置",
+   "id": "counter_note_resting",
+   "pivot": [
+    70.0,
+    60.0
+   ],
+   "depth": "back"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/ch4_note/ch4_note__counter.png",
+   "pos": [
+    224.4,
+    244.8
+   ],
+   "scale": 0.12,
+   "filter": "linear",
+   "source_width": 140,
+   "support": "放在那張桌子上，和關卡同一個位置",
    "id": "counter_note",
    "pivot": [
     70.0,
     60.0
    ],
-   "depth": "front"
+   "depth": "front",
+   "visible": false
   },
   {
    "kind": "sprite",

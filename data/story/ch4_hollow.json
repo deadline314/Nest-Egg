@@ -863,7 +863,7 @@
      "do": "move",
      "id": "rin",
      "to": [
-      241.4,
+      229.4,
       292
      ],
      "time": 3.4,
@@ -889,7 +889,7 @@
      "id": "rin",
      "hand": "back",
      "to": [
-      240.4,
+      228.4,
       252.0
      ],
      "time": 0.45,
@@ -918,6 +918,16 @@
      "grip": true,
      "space": "prop",
      "prop": "counter_note"
+    },
+    {
+     "do": "prop_visible",
+     "id": "counter_note_resting",
+     "visible": false
+    },
+    {
+     "do": "prop_visible",
+     "id": "counter_note",
+     "visible": true
     },
     {
      "do": "prop_hold",

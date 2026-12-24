@@ -21,7 +21,7 @@ import roof_watcher_staging
 import roof_tea_staging
 import morning_stages
 from level_set import LevelSet
-from build_ch1_story import actor as stage_actor
+from build_ch1_story import contact_shadow, actor as stage_actor
 from stage_model import PROP_ART, ROOT, STAGE_DATA, Cast, Stage, _res_path, background, floor_extension, png_width, prop_layer, prop_size  # noqa: F401  其他章的舞台檔也從這裡取
 
 # --- 帳房（S13）：art/environment/scenes/yong_hideout.webp ---------------------------------------------
@@ -143,13 +143,20 @@ MARKET_STREET_RAIN = {**MARKET_RAIN, "shelters": [
     {"x": [-64 + 0.5 * x0, -64 + 0.5 * x1], "top": -36 + 0.5 * top, "drip": "edge"} for x0, x1, top in MARKET_AWNINGS]}
 COLLECTION_FLOOR = 330
 COLLECTION_BEHIND = 322
+COLLECTION_PAVEMENT = 300   # 騎樓人行道，鐵捲門下緣
 COLLECTION_CLERK_X = 430
 _COLLECTION_DESK = prop_layer("neon_market", "neon_market__debt_desk", 380, COLLECTION_FLOOR, 2.0, front=True)
 _COLLECTION_RECEIPT_LAYERS, COLLECTION_RECEIPT_STAMP = collection_receipt_staging.scene(
     _COLLECTION_DESK, COLLECTION_CLERK_X, COLLECTION_BEHIND)
+# 阿梨的油紙傘（劇本 S06「油紙傘放在自己腳邊」）：和復原館吧台邊是同一把、一樣大，靠在她身後的鐵捲門上。
+_LOUNGE = json.loads((STAGE_DATA / "ch1_revival_lounge.json").read_text(encoding="utf-8"))
+_ALI_UMBRELLA = {**next(layer for layer in _LOUNGE["layers"] if layer.get("id") == "ali_lounge_paper_umbrella"),
+                 "id": "ali_paper_umbrella", "pos": [276, 300], "angle": 0.1, "support": "傘柄著地，靠在鐵捲門上"}
 COLLECTION = Stage(
-    "ch2_collection_desk", floor=COLLECTION_FLOOR, scale=2.0, shot=(330, 226, 1.2), floors=(COLLECTION_BEHIND,),
-    layers=(MARKET_SKY, background("market_day_rain_set", modulate=MARKET_TONE), _COLLECTION_DESK)
+    "ch2_collection_desk", floor=COLLECTION_FLOOR, scale=2.0, shot=(330, 226, 1.2),
+    floors=(COLLECTION_BEHIND, COLLECTION_PAVEMENT),
+    layers=(MARKET_SKY, background("market_day_rain_set", modulate=MARKET_TONE),
+            contact_shadow(None, 279.5, COLLECTION_PAVEMENT, 9.0, 1.4, "#0a0c0ea0", True), _ALI_UMBRELLA, _COLLECTION_DESK)
     + _COLLECTION_RECEIPT_LAYERS + (MARKET_STREET_RAIN,))
 
 

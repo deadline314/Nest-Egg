@@ -95,15 +95,15 @@
     322.0
    ],
    "pos": [
-    287.0,
-    265.0
+    309.0,
+    290.5
    ],
    "scale": 0.16665,
    "filter": "linear",
    "glow": false,
    "depth": "back",
    "lighting": "physical",
-   "support": "傘尖著地、斜靠在候位椅右端扶手外側"
+   "support": "傘尖著地、靠在候位椅右端立柱外側"
   }
  ],
  "furniture": [

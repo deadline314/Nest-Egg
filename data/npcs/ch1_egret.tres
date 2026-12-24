@@ -29,7 +29,6 @@ id = &"ch1_egret"
 display_name = "鷺"
 speaker = "egret"
 rig_id = "egret"
-pose = &"lean"
 loop = &"yawn"
 facing = -1
 prompt = "{interact} 問鷺今晚的工作"

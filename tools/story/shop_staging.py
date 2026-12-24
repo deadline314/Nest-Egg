@@ -38,7 +38,7 @@ SHOP_LEANING_UMBRELLA = {
     "pivot": [51.0, 322.0], "pos": [646, 282.6], "scale": round(27.58 * SHOP_SCALE / 331.0, 5), "source_width": 109,
     "filter": "linear", "support": "傘尖插在傘桶裡",
 }
-SHOP_UMBRELLA_LEAN = -0.3
+SHOP_UMBRELLA_LEAN = -0.26
 SHOP_UMBRELLA_HANDLE = [54.0, 50.0]
 # 凜的本子：黑色硬皮、角被水泡過。拿在手上（closed）、翻開寫字（open）。
 RIN_NOTEBOOK = {
@@ -236,7 +236,8 @@ def umbrella_at_the_door(say, wait, fade):
         {"do": "pose", "id": "k", "pose": "stoop", "pose_reason": "傘柄在大腿高，彎腰伸手扶正傘桶裡歪掉的傘。", "pose_support": "雙腳踩著店裡的地板。"},
         wait(0.4),
         _reach("k", SHOP_UMBRELLA_HANDLE, prop="shop_leaning_umbrella", time=0.45, angle=1.3),
-        {"do": "prop_hold", "id": "shop_leaning_umbrella", "actor": "k", "hand": "front", "point": SHOP_UMBRELLA_HANDLE, "follow_rotation": True},
+        {"do": "prop_hold", "id": "shop_leaning_umbrella", "actor": "k", "hand": "front", "point": SHOP_UMBRELLA_HANDLE, "follow_rotation": False},
+        {"do": "prop_move", "id": "shop_leaning_umbrella", "angle": 0.0, "time": 0.6, "wait": False},
         _reach("k", _handle_at(0.0), time=0.6, angle=1.3),
         {"do": "prop_release", "id": "shop_leaning_umbrella"},
         _release("k", time=0.4),

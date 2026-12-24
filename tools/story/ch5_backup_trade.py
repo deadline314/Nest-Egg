@@ -35,7 +35,7 @@ CHAIR_BACK = [222.0, 226.0]        # 椅背上緣（貼圖約 (25, 5)）
 SET = LevelSet(LEVEL_ID, floor=FLOOR, scale=SCALE, anchor="basement__anchor_chair", anchor_x=CHAIR_X)
 TABLE_X = SET.at("basement__notebook_desk", 44)    # 放附頁的小桌子左緣
 TABLE_TOP = FLOOR - 29 * SCALE                     # 桌面後緣離地 29（ch5_anchor_layout：貼圖上半是桌燈）
-K_TABLE_X = TABLE_X - 20.0         # 彎腰時手搆得到附頁的範圍 591～638，靠左站才不擋住它
+K_TABLE_X = TABLE_X - 26.0         # 桌面到腰，站著就按得到附頁（可站 -20～-26，再遠手搆不到）；靠左站才不擋住它
 PAPER_WIDTH = 38.0                 # 附頁立在桌面上、靠著翻開的帳本（帳本 45.5×31.2）；下緣蓋住桌面前半的筆記
 PAPER_POS = [round(TABLE_X + 1.5, 1), round(TABLE_TOP - 27.0, 1)]
 PAPER_PRESS = [round(TABLE_X + 10.0, 1), round(TABLE_TOP - 19.0, 1)]
@@ -122,9 +122,8 @@ def _appendix_ending(say):
     return (
         cam(**SHOT_TABLE, t=4.2, feet=FLOOR),
         move("old_k", K_TABLE_X, FLOOR, t=4.4), face("old_k", 1),
-        pose("old_k", "stoop", pose_reason="桌子只到膝蓋上面，彎腰才按得到桌上的附頁。", pose_support="兩腳踩在地下室的地上，手指壓在靠著帳本的附頁上。"),
         wait(0.9),
-        _reach("old_k", PAPER_PRESS, time=0.6, angle=0.9), sfx("foley_paper", -16),
+        _reach("old_k", PAPER_PRESS, time=0.6, angle=0.6), sfx("foley_paper", -16),
         wait(1.0),
         stage(INSERT_ID, 320, 180, zoom=1.0, fade_in=0.5),
         wait(1.6),

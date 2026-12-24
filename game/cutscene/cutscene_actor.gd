@@ -323,6 +323,15 @@ func body_ride(_hand: StringName) -> Vector2:
 	return Vector2(animator.ride.x * rig.scale.x, animator.ride.y * rig.scale.y) * scale if animator != null else Vector2.ZERO
 
 
+## 轉身時拿在身前的手先收到胸口，翻面後再伸到新的一側；手不會從背後或頭上繞過去，東西也不會跳到另一邊。
+func tucked_in(hand: StringName, point: Vector2) -> Vector2:
+	if rig == null or rig.turn_width >= 1.0:
+		return point
+	var chain: Array = HumanoidAnimator.ARM_CHAINS[0 if hand == &"front" else 1]
+	var arm := (rig.rest(chain[1]).length() + rig.rest(chain[2]).length()) * absf(rig.scale.y * scale.y)
+	return point.lerp(Vector2(0.0, maxf(point.y, shoulder_point(hand).y + arm * TUCK)), inverse_lerp(1.0, TURN_WIDTH, rig.turn_width))
+
+
 ## 這隻手提著東西的程度（0～1）。
 func carrying(hand: StringName) -> float:
 	return _reaches[0 if hand == &"front" else 1].carrying()
@@ -366,6 +375,7 @@ const TURN_LEAD := 0.15
 const TURN_TAIL := 0.22
 const TURN_HEAD := 0.07  ## 頭比身體早多久
 const TURN_WIDTH := 0.74
+const TUCK := 0.55  ## 轉到正面那一刻，拿著東西的手收到肩膀下方多遠（手臂長的幾倍）：再近手肘會折起來
 const TURNING_POSES: Array[StringName] = [&"idle", &"walk", &"run", &"listen", &"wave"]
 var _shown_facing := 1  ## 畫面上現在朝哪邊；facing 是劇本要他朝哪邊
 var _turn_t := INF
@@ -564,10 +574,12 @@ func refresh_bound_contacts() -> void:
 	_match_both_hands()
 
 
-## 後手可能讓上身傾了，前手照新的肩膀位置再對一次。
+## 一隻手伸出去會帶著上身傾，另一隻手跟著離開它扶著的地方：前手、後手照新的肩膀位置各再對一次。
 func _match_both_hands() -> void:
 	if _reaches[0].active() and _reaches[1].active():
 		_reaches[0].apply(self, 0.0)
+		if _reaches[1].weight >= 1.0:  # 還在伸的手不用：套兩次會比排好的時間快
+			_reaches[1].apply(self, 0.0)
 
 
 ## 舞台上腳下的影子（只有登記了地面線的舞台才畫）：和關卡同一套規則（ShadowPaint），只是地板有透視，用四邊都軟的 pool——每隻腳一片深影、整個身體一片淡影，
