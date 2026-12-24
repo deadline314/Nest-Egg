@@ -46,7 +46,10 @@ func run() -> void:
 	for node: PropNode in get_tree().get_nodes_in_group(PropNode.GROUP):
 		var rect := Rect2(node.home, node.data.size)
 		var acts := not node.data.impacts.is_empty() or node.data.platform.size.x > 0.0 or node.find_children("*", "PropReaction", true, false).size() > 0
-		props.append({"id": String(node.data.id), "texture": node.data.texture, "rect": [rect.position.x, rect.position.y, rect.size.x, rect.size.y], "flip": node.flip, "acts": acts})
+		# 會掉、會晃、會依劇情搬走的，影子不能畫死在牆上
+		var stays := node.data.layer == PropData.Layer.BACK and node.find_children("*", "PropReaction", true, false).is_empty() \
+				and not node.data.impacts.has("swing") and not node.data.impacts.has("hang")
+		props.append({"stays": stays, "id": String(node.data.id), "texture": node.data.texture, "rect": [rect.position.x, rect.position.y, rect.size.x, rect.size.y], "flip": node.flip, "acts": acts})
 		if acts:
 			mask.fill_rect(Rect2i(rect), Color.WHITE)
 	for shape: CollisionShape2D in level._entities.find_children("*", "CollisionShape2D", true, false):
@@ -57,7 +60,7 @@ func run() -> void:
 			mask.fill_rect(Rect2i(area), Color.WHITE)
 	_check(mask.save_png(out_dir.path_join(id + "_mask.png")), id)
 	var file := FileAccess.open(out_dir.path_join(id + ".json"), FileAccess.WRITE)
-	file.store_string(JSON.stringify({"level": id, "size": [size.x, size.y], "px": WallPlate.PX, "source": source, "props": props}, " "))
+	file.store_string(JSON.stringify({"level": id, "size": [size.x, size.y], "px": WallPlate.PX, "source": source, "arrangement": WallPlate.arrangement(level.data), "props": props}, " "))
 	file.close()
 	print("WALL_PLATE %s %s props=%d failures=%d" % [id, image.get_size(), props.size(), failures])
 

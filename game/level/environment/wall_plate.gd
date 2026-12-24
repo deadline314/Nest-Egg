@@ -68,6 +68,11 @@ static func fingerprint(walls: BackWall) -> String:
 	return "\n".join(parts).md5_text().left(16)
 
 
+## 擺設排在哪裡：它們的影子畫在牆上，搬了東西就要重新切塊（wall_plate.py cut，不用重畫）。
+static func arrangement(data: LevelData) -> String:
+	return (str(data.load_layout_value("props")) + str(data.load_layout_value("midground"))).md5_text().left(16)
+
+
 func _ready() -> void:
 	Settings.display_changed.connect(_refresh_normals)
 
