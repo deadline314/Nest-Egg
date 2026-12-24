@@ -1875,7 +1875,7 @@
 		"res://data/levels/ch2_ledger_office.tres": {
 			"layout": "res://data/levels/ch2_ledger_office_map.json",
 			"level_sha256": "3f81cf9eec2b4f3fe906ef2776a88150d26538c59be4eeb4b1f153bdce00f097",
-			"layout_sha256": "ddc1a08b50f6fb6d0c2be9fe56dc26025202ab56347583afa3a665f07ec37e9c",
+			"layout_sha256": "4203d542cc81afc27726bd19749737968c0b5a7db0528c97d71f4fa57c0f6446",
 			"paths": {
 				"res://art/environment/scene_props/yong_hideout/yong_hideout__xiaowei_bed.png": true,
 				"res://art/environment/scene_props/yong_hideout/yong_hideout__xiaowei_bed_n.png": false,
@@ -1901,6 +1901,9 @@
 				"res://art/environment/scene_props/yong_hideout/yong_hideout__pendant_bulbs.png": true,
 				"res://art/environment/scene_props/yong_hideout/yong_hideout__pendant_bulbs_n.png": false,
 				"res://art/environment/scene_props/yong_hideout/yong_hideout__pendant_bulbs_glow.png": false,
+				"res://art/environment/scene_props/revival_room/revival_room__vitals_monitor.png": true,
+				"res://art/environment/scene_props/revival_room/revival_room__vitals_monitor_n.png": false,
+				"res://art/environment/scene_props/revival_room/revival_room__vitals_monitor_glow.png": false,
 				"res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__loader_body.png": true,
 				"res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__loader_body_n.png": false,
 				"res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__loader_body_glow.png": false,

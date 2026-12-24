@@ -62,6 +62,7 @@
     {"id": "yong_hideout__teller_cage", "x": 31, "ground": true},
     {"id": "yong_hideout__ledger_cabinet", "x": 53, "dx": 10, "ground": true},
     {"id": "yong_hideout__pendant_bulbs", "x": 25, "support": "ceiling", "ceiling_row": 6, "ground": true},
+    {"id": "revival_room__vitals_monitor", "x": 66, "y": 19},
     {"id": "ch2_medic_transport__loader_body", "x": 62, "y": 19},
     {"id": "ch2_medic_transport__vent_window", "x": 59, "y": 14, "support": "wall"},
     {"id": "common__mark_lockers", "x": 21, "y": 19, "support": "wall"},

@@ -27,6 +27,7 @@ func run() -> void:
 	await _test_poke()
 	await _test_baton_and_furniture()
 	await _test_wedge()
+	await _test_beats()
 	await _test_slip()
 	await _test_grab()
 	await _test_cut_route()
@@ -516,6 +517,52 @@ func _test_wedge() -> void:
 		await physics_frames(1)
 	check(yong.stage == "parley", "with nothing in the room to lift, losing the baton is enough to go on (%s)" % yong.stage)
 	await end_level(level)
+
+
+## 換階段的兩小段（NE-650）：撿起一張收好再去提家具；桌子壓垮之後終端自己亮，他走到前面擋著。
+func _test_beats() -> void:
+	var yong := await _open_office(false)
+	if yong == null:
+		return
+	GameState.set_flag(&"saw_beat_yong_default_1", false, false)
+	GameState.set_flag(&"saw_beat_yong_default_2", false, false)
+	EnemyEntrance.enabled = true
+	yong.plates.stop()
+	level.player.global_position = Vector2(20 * 16.0, yong.global_position.y)
+	yong.break_part(&"ledger")
+	check(yong.beat() == null, "he smashes the floor first")
+	await _until(func() -> bool: return yong.beat() != null, 120)
+	check(yong.aftermath.done and yong.beat() != null, "then he acts, with the pages lying about")
+	await _until(func() -> bool: return yong._page != null, 90)
+	check(yong._page != null and yong._leaning, "he leans on the baton and picks one page up")
+	await _until(func() -> bool: return yong.beat() == null, 300)
+	check(yong._page == null and not yong._leaning and yong.is_armed(), "it is put away and the baton is back in his hand")
+	await _until(func() -> bool: return yong.fsm.is_in(&"windup"), 600)
+	check(yong.current_move() == &"heave" and yong._load != null, "the first thing he does is lift the nearest furniture (%s)" % yong.current_move())
+	level.player.global_position.x = yong.global_position.x - 30.0
+	await physics_frames(20)
+	for i in 2:
+		yong.hurtbox.receive(hit(1))
+	check(yong.fsm.is_in(&"pinned") and not yong.is_armed() and not yong.is_opening(), "two close hits bring it down on him and the baton goes too")
+	await wait_state(yong, &"idle", 300)
+	check(yong.phase == 1 and yong.next_piece() != null, "one is left to throw")
+	check(not yong.cord.awake and absf(yong.cord.terminal_at().x - yong._terminal_x()) < 30.0 and absf(yong.cord.terminal_at().y - yong.global_position.y) < 40.0, "the terminal stands on his floor and still asleep")
+	level.player.global_position.x = 20 * 16.0
+	yong.finish_phase(&"table_down")
+	check(yong.beat() != null and yong.stage == "fight", "the second change is acted out before the choice")
+	await _until(func() -> bool: return yong.beat() == null, 360)
+	check(yong.cord.awake and absf(yong.global_position.x - yong._terminal_x()) < 12.0, "the terminal woke by itself and he stands in front of it (%.0f)" % (yong.global_position.x - yong._terminal_x()))
+	check(yong.stage == "parley", "then the choice comes (%s)" % yong.stage)
+	EnemyEntrance.enabled = false
+	await end_level(level)
+	_reset_flags()
+
+
+func _until(done: Callable, frames: int) -> void:
+	for i in frames:
+		if done.call():
+			return
+		await physics_frames(1)
 
 
 ## 那張「清」：沒帶就沒有提示；給他看一次，不動手，這一段的帳就算了；看的時候打他，他翻臉。

@@ -85,8 +85,32 @@
   },
   "phases": [
     {"ends_on": "ledger_gone", "moves": ["slam", "charge", "poke", "close_book"], "armored": true, "speed": 1.0},
-    {"ends_on": "table_down", "shift_pose": "yong.slam", "moves": ["slam", "slam_combo", "charge", "poke", "heave", "jab", "snatch"], "armored": true, "speed": 1.0},
-    {"until": 0.0, "moves": ["jab", "charge"], "armored": true, "speed": 1.0, "event": "choice"}
+    {"ends_on": "table_down", "shift_pose": "yong.slam", "moves": ["slam", "slam_combo", "charge", "poke", "heave", "jab", "snatch"], "armored": true, "speed": 1.0, "beat": {
+      "_doc": "砸完那一棍，帳頁落了一地。他撐著棍子蹲下撿起一張，看了一眼，摺好放進胸口；站起來往最近的家具走，走到就一隻手提起來。",
+      "length": 3.7,
+      "short": 3.0,
+      "toward": ["piece", 14.0],
+      "poses": [[0.0, "yong.pick_up"], [2.6, ""]],
+      "face": [[0.0, "away"], [2.35, "subject"]],
+      "path": [[2.5, 0.0, 0.0], [3.7, 80.0, 0.0]],
+      "sounds": [[0.5, "step_wood", -7.0], [0.72, "yong_page_pick", 0.0], [1.5, "yong_page_fold", 0.0], [1.72, "yong_page_fold", 0.0], [1.95, "yong_page_keep", 0.0]],
+      "camera": [[0.0, "boss", 1.25], [2.2, "boss", 1.25], [2.8, "piece", 1.1], [3.1, "piece", 1.1], [3.7, "rin", 1.0]],
+      "cues": [[0.24, "lean"], [0.72, "page_up"], [1.5, "page_folded"], [1.72, "page_folded"], [1.96, "page_kept"], [2.34, "baton_back"]],
+      "first": "heave"
+    }},
+    {"until": 0.0, "moves": ["jab", "charge"], "armored": true, "speed": 1.0, "event": "choice", "beat": {
+      "_doc": "桌子壓垮了，他跪在那裡，沒有聲音。背後的線亮了一下，一路跑到牆邊，終端自己醒過來。鏡頭還在那裡，他撐著走進來，擋在前面。",
+      "length": 4.0,
+      "short": 3.3,
+      "toward": ["terminal", 0.0],
+      "poses": [[0.0, "yong.buckled"], [1.5, ""], [2.5, "yong.shield"]],
+      "face": [[0.0, "keep"], [1.5, "subject"], [2.5, "player"]],
+      "path": [[1.5, 0.0, 0.0], [2.55, 190.0, 0.0]],
+      "sounds": [[0.55, "yong_cord_wake", 0.0], [1.4, "yong_terminal_wake", 0.0], [2.6, "yong_terminal_hand", 0.0]],
+      "camera": [[0.0, "boss", 1.25], [0.6, "boss", 1.25], [1.4, "terminal", 1.25], [3.5, "terminal", 1.25], [4.0, "rin", 1.0]],
+      "cues": [[0.55, "stirs"], [1.4, "terminal_on"], [1.49, "comes"]],
+      "first": "charge"
+    }}
   ],
   "phase_sets": {
     "cut_box": [
@@ -133,6 +157,7 @@
     "combo_scene": "ch2_s12_bark_egret",
     "done_channel": "ch2_yong_down",
     "terminal_tile": 65,
+    "terminal": "revival_room__vitals_monitor",
     "box_tile": 61,
     "box_hold": 1.5,
     "box_prompt": "{interact} 按住：永久切斷父女連結",

@@ -40,11 +40,19 @@ const HAUL_PATIENCE := 1.4
 const TEAR_AT := 0.5
 ## 帳本毀了：舉棍多久之後砸在地上（秒）。
 const SMASH_AT := 0.5
+## 砸完多久之後開始演（秒）。
+const SMASH_REST := 0.4
+## 撿起來的那一張多大、離手腕多遠（像素）。
+const PAGE_SIZE := Vector2(10.0, 6.4)
+const PAGE_HELD := Vector2(6.5, 3.4)
+const PAGE_FOLDED := Vector2(6.0, 1.2)
 
 var ledger: YongLedger
 var plates: YongPlates
 var furniture: Array[YongFurniture] = []
 var aftermath: YongAftermath
+## 背後那條線與它接著的終端。
+var cord: YongCord
 var _hooks: Dictionary = {}
 var _box: BossHoldPoint
 var _pull: BossHoldPoint
@@ -58,6 +66,10 @@ var _owed := false
 var _striking := false
 var _poked := false
 var _smash_due := false
+var _smashed := false
+## 撿紙的時候棍子換到另一隻手撐著地。
+var _leaning := false
+var _page: Sprite2D
 var _book_rest := 0.0
 var _page_left := 0.0
 var _pages_thrown := 0
@@ -189,7 +201,8 @@ func _on_phase_event(event: StringName) -> bool:
 		KEEP:
 			_start_keep(true)
 		_:
-			fsm.transition(&"parley")
+			if not act_out_phase():
+				fsm.transition(&"parley")
 	return true
 
 
@@ -212,8 +225,7 @@ func _parley_tick(_delta: float) -> void:
 	if _busy:
 		velocity.x = 0.0
 		return
-	var goal := float(_hook("terminal_tile", 56)) * 16.0 + 8.0
-	var gap := goal - global_position.x
+	var gap := _terminal_x() - global_position.x
 	if absf(gap) > 6.0 and fsm.time_in_state < PARLEY_MAX_TIME and not is_on_wall():
 		facing = 1 if gap > 0.0 else -1
 		velocity.x = signf(gap) * PARLEY_SPEED
@@ -221,6 +233,10 @@ func _parley_tick(_delta: float) -> void:
 	velocity.x = 0.0
 	_face_target()
 	_play_choice()
+
+
+func _terminal_x() -> float:
+	return float(_hook("terminal_tile", 56)) * 16.0 + 8.0
 
 
 func _play_choice() -> void:
@@ -586,21 +602,132 @@ func _end_ledger_stage() -> void:
 		_show_boss_bar(pattern.bar_name_for(Story.language, data.display_name_for(Story.language)))
 
 
-## 帳本散了，他一棍砸在地上：書櫃倒、燈壞、帳頁落一地。自己收帳（看完那張「清」）的時候不會。
+## 帳本散了，他一棍砸在地上：書櫃倒、燈壞、帳頁落一地，然後才演。自己收帳（看完那張「清」）的時候不砸。
+func _phase_shift_enter() -> void:
+	velocity.x = 0.0
+	_pending_shift = false
+	_smashed = false
+	if _smash_due:
+		Feel.play(&"boss_phase_shift")
+	elif not _perform_beat():
+		super._phase_shift_enter()
+
+
 func _phase_shift_tick(delta: float) -> void:
-	super._phase_shift_tick(delta)
-	if _smash_due and fsm.time_in_state >= SMASH_AT:
-		_smash_due = false
-		Fx.dust(global_position + Vector2(facing * 26.0, 0.0), 10, 90.0)
-		Feel.shake_strength(6.0, 0.3)
-		Sfx.play(&"yong_ledger_slam", 0.0, 0.03, 1)
-		aftermath.wreck()
+	if _smash_due:
+		velocity.x = 0.0
+		if fsm.time_in_state >= SMASH_AT:
+			_smash()
+	elif _smashed and fsm.time_in_state >= SMASH_AT + SMASH_REST:
+		_smashed = false
+		_perform_beat()
+	else:
+		super._phase_shift_tick(delta)
+
+
+func _smash() -> void:
+	_smash_due = false
+	_smashed = true
+	Fx.dust(global_position + Vector2(facing * 26.0, 0.0), 10, 90.0)
+	Feel.shake_strength(6.0, 0.3)
+	Sfx.play(&"yong_ledger_slam", 0.0, 0.03, 1)
+	aftermath.wreck()
 
 
 func _current_pose() -> StringName:
 	if fsm.is_in(&"phase_shift") and in_table_stage() and _smash_due:
 		return &"yong.windup_overhead"
+	if fsm.is_in(&"parley") and _busy:
+		return &"yong.stand_guard"
+	if _armed and _is_kind(&"heave"):  # 另一隻手還拿著棍子
+		if fsm.is_in(&"windup"):
+			return &"yong.lift_one"
+		if fsm.is_in(&"act"):
+			return &"yong.hurl_one"
 	return super._current_pose()
+
+
+# ---------------------------------------------------------------------------
+# 換階段的演出（資料 phases[].beat，NE-650）
+# ---------------------------------------------------------------------------
+
+func beat_point(point_name: StringName) -> Vector2:
+	match point_name:
+		&"piece":
+			var piece := _nearest_piece()
+			return piece.foot - Vector2(0.0, 40.0) if piece != null else Vector2.INF
+		&"terminal":
+			return Vector2(cord.terminal_at().x, global_position.y - 62.0)
+	return Vector2.INF
+
+
+func _beat_cue(cue: StringName, settled: bool) -> void:
+	match cue:
+		&"lean":
+			_leaning = not settled
+		&"page_up":
+			if not settled:
+				_pick_page()
+		&"page_folded":
+			if _page != null:
+				var fold := _page.create_tween().set_parallel()
+				fold.tween_property(_page, ^"scale:x", _page.scale.x * 0.5, 0.12)
+				fold.tween_property(_page, ^"position", PAGE_FOLDED, 0.12)
+		&"page_kept":
+			_drop_page()
+		&"baton_back":
+			_leaning = false
+		&"stirs":
+			if not settled:
+				cord.run_pulse(0.85)
+				Fx.sparks(_cell_point(), YongCord.LIVE_COLOR, 4, 90.0, 0.25)
+		&"terminal_on":
+			cord.wake()
+		&"comes":
+			if not settled:
+				beat().head_for(_terminal_x())
+
+
+## 蹲下撿起來的那一張，夾在前手的指頭裡。
+func _pick_page() -> void:
+	var hand := anchor_node(&"hand_front")
+	if hand == null:
+		return
+	_page = Sprite2D.new()
+	_page.texture = LitTextures.load_texture(YongAftermath.PAGES_ART, Vector2i(YongAftermath.PAGE_CELL) * 2)
+	_page.region_enabled = true
+	_page.region_rect = Rect2(Vector2.ZERO, YongAftermath.PAGE_CELL - Vector2(23, 16))
+	_page.scale = PAGE_SIZE / _page.region_rect.size
+	_page.position = PAGE_HELD
+	_page.rotation = PI * 0.5
+	_page.z_index = rig.hand_draw_z(&"front") - 1
+	hand.add_child(_page)
+
+
+func _drop_page() -> void:
+	if _page != null:
+		_page.queue_free()
+		_page = null
+
+
+## 演完：第二次換階段接著走原本的選擇，選完之後的第一招一樣放慢。
+func _on_beat_ended(told: Dictionary) -> void:
+	_drop_page()
+	_leaning = false
+	super._on_beat_ended(told)
+	if current_phase()["event"] == "choice" and not _dying:
+		fsm.transition(&"parley")
+
+
+## 第一招是搬家具：人先走到旁邊才出手；房間裡沒有得搬就照平常挑。
+func _start_move() -> void:
+	if _opening == &"heave":
+		if next_piece() == null:
+			_opening = &""
+			return
+		if not _custom_move_usable(&"heave", &"heave"):
+			return
+	super._start_move()
 
 
 # ---------------------------------------------------------------------------
@@ -639,6 +766,12 @@ func _furnish() -> void:
 		var impact := prop.get_node_or_null(^"PropImpact") as PropImpact if prop != null else null
 		if impact != null:
 			impact.carried = true
+	cord = YongCord.new()
+	cord.name = "Cord"
+	add_child(cord)
+	cord.setup(self, float(_hook("box_tile", 60)) * 16.0 + 8.0, global_position.y, PropNode.find(get_tree(), StringName(str(_hook("terminal")))))
+	if _choice() != "unset":
+		cord.wake()
 	aftermath.setup(global_position.y, _tile_x("floor_left", 8), _tile_x("floor_right", 56), shelf, lamp_prop)
 	if furniture.is_empty():
 		push_warning("[YongBoss] 這裡沒有 data/bosses/yong.json hooks.furniture 的擺設，第二段沒有東西可以搬")
@@ -722,10 +855,12 @@ func _slam_tick() -> void:
 			return
 
 
-## 要去搬的那一件：空手時離他最近、放在地上的。
+## 要去搬的那一件：空手時（或換階段後的第一招）離他最近、放在地上的。
 func next_piece() -> YongFurniture:
-	if _armed or not in_table_stage():
-		return null
+	return _nearest_piece() if in_table_stage() and (not _armed or _opening == &"heave") else null
+
+
+func _nearest_piece() -> YongFurniture:
 	var best: YongFurniture = null
 	for piece in furniture:
 		if piece.is_resting() and (best == null or absf(piece.foot.x - global_position.x) < absf(best.foot.x - global_position.x)):
@@ -859,6 +994,8 @@ func _custom_windup_tick(kind: StringName, _delta: float) -> void:
 func _hold_load(t: float) -> void:
 	var lifted := clampf(t / 0.45, 0.0, 1.0)
 	var shake := sin(_anim_time * 22.0) * 0.02 * lifted + 0.13 * _lift_hits * facing
+	if _armed:
+		shake = shake * 1.4 + 0.07 * facing * lifted  # 一隻手撐著：往前斜、晃得多一點
 	_load.lift(lifted, global_position + Vector2(-facing * 1.0, -data.body_size.y - 3.0), shake)
 
 
@@ -962,6 +1099,9 @@ func _grab_tick() -> void:
 ## 撐不住了：家具壓在自己身上，過一下才推開它。能搬的都垮了，就退到終端前。
 func _pinned_enter() -> void:
 	velocity.x = 0.0
+	_opening = &""
+	_opening_slow = 1.0
+	_lose_baton()
 	_telegraph_left = 0.0
 	Fx.dust(global_position, 10, 80.0)
 	Sfx.play(&"yong_furniture_land", 0.0, 0.04, 1)
@@ -1085,7 +1225,7 @@ func _build_hold_points() -> void:
 func _place_box() -> void:
 	if not is_instance_valid(_box) or not _box.is_inside_tree():
 		return
-	_box.global_position = _floor_at(Vector2(float(_hook("box_tile", 60)) * 16.0 + 8.0, global_position.y - 8.0))
+	_box.global_position = _floor_at(Vector2(float(_hook("box_tile", 60)) * 16.0 + 8.0, global_position.y))
 
 
 func isolation_box() -> BossHoldPoint:
@@ -1181,7 +1321,13 @@ func _draw_held(on: CanvasItem) -> void:
 		return
 	var reading := holds_book() or fsm.is_in(&"reading")  # 手上拿著東西看：棍子吊在手腕上
 	var dir := Vector2(-facing * 0.25, 0.97) if reading else _blade_carry(_hand_dir())
-	var from := _hand_point() - dir * BATON_BUTT
+	var grip := _hand_point()
+	if _leaning:
+		grip = to_local(anchor_node(&"hand_back").global_position)
+		var tall := minf(-grip.y / (BATON_LENGTH - BATON_BUTT), 1.0)  # 棍頭頂在地上
+		dir = Vector2(facing * sqrt(1.0 - tall * tall), tall)
+	on.z_index = rig.z_index + rig.held_draw_z(&"back" if _leaning else &"front") if rig != null else on.z_index
+	var from := grip - dir * BATON_BUTT
 	var to := from + dir * BATON_LENGTH
 	if _baton_texture != null:
 		on.draw_set_transform(from, dir.angle())

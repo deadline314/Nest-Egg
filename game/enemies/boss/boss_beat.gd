@@ -119,6 +119,15 @@ func move_to(at: Vector2) -> void:
 	_post = at - offset_at(spec.get("path", []), time) * Vector2(_toward * _stride, 1.0)
 
 
+## 還沒邁開的那一段路改成走到 goal：太遠就趁鏡頭不在他身上時，從 path 最遠那一格的距離外走進來。
+func head_for(goal: float) -> void:
+	var gap := goal - enemy.global_position.x
+	var reach := float((spec["path"] as Array).back()[1])
+	_toward = 1 if gap >= 0.0 else -1
+	_stride = minf(absf(gap) / reach, 1.0)
+	move_to(Vector2(goal - _toward * _stride * reach, enemy.global_position.y))
+
+
 ## 演到現在幾秒（給頭目自己的骨頭小動作對時間）；短版不算。
 func elapsed() -> float:
 	return time if _whole else INF

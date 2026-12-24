@@ -68,6 +68,8 @@ func wreck(shown := true) -> void:
 	_time = 0.0 if shown else FALL_TIME * 2.0
 	_flick = LampFlicker.pattern(&"loose", 0)
 	_spoil_lamp()
+	if shown:
+		Sfx.play(&"yong_papers_fly", 0.0, 0.03, 1)
 	set_physics_process(true)
 	_tick_shelf(shown)
 	queue_redraw()
@@ -116,7 +118,7 @@ func _tick_shelf(shown: bool) -> void:
 			var side := _pivot + Vector2(_shelf.data.size.y * 0.6, 0.0)
 			Fx.dust(side, 12, 90.0)
 			Feel.shake_strength(5.0, 0.3, Vector2.DOWN, side)
-			Sfx.play(&"yong_furniture_land", 0.0, 0.03, 1)
+			Sfx.play(&"yong_furniture_land", -4.0, 0.03, 1)
 	_shelf.rotation = angle
 	_shelf.global_position = _pivot - _shelf.data.size.rotated(angle)
 

@@ -154,7 +154,7 @@ THEMES = {
     'ali_home': ('concrete', ['apartment'], 'brick', 0.0, 'sky_storm_steel', ['ali_kitchen', 'rain_chase_alley']),
     'loading': ('concrete', ['warehouse', 'shutter_block'], None, 0.22, 'sky_storm_steel', ['dock_warehouse', 'neon_market', 'harbor_street', 'night_harbor']),
     'ledger_front': ('concrete', ['warehouse'], 'dark_brick', 0.0, 'sky_storm_steel', ['yong_hideout', 'accounting_lobby', 'anchor_phone_booth', 'gate_hall', 'harbor_street', 'nursing_ward']),   # 和帳房同一棟：暗紅磚（NE-462）
-    'ledger_office': ('concrete', ['warehouse'], 'dark_brick', 0.0, 'sky_storm_steel', ['yong_hideout', 'ch2_medic_transport']),   # 暗紅磚牆對齊 S13 舞台（NE-462）
+    'ledger_office': ('concrete', ['warehouse'], 'dark_brick', 0.0, 'sky_storm_steel', ['yong_hideout', 'ch2_medic_transport', 'revival_room']),   # 暗紅磚牆對齊 S13 舞台（NE-462）
     'lounge_front': ('asphalt', ['facility_wall', 'shutter_block'], None, 0.0, 'sky_storm_steel', ['clinic', 'revival_lounge', 'guest_book_room', 'factory_office']),
 }
 
@@ -496,6 +496,7 @@ def build_ledger_office():
     a.prop('yong_hideout__pendant_bulbs', 25, support='ceiling', ceiling_row=6)   # 和第 34 欄的燈分開（BG-124）
     # 對齊過場舞台（S13，鷺倒下那場，NE-462）：家屬出口前停著那台黃色裝卸機，牆上一扇通風窗；
     # 小薇的房間是粉紅色的小房間（房裡一盞暖紅燈）；牆是紅磚（主題）。
+    a.prop('revival_room__vitals_monitor', 66, y=19)   # 阿勇背後那條線接的終端，在他最後守的位置後面（NE-650）
     a.prop('ch2_medic_transport__loader_body', 62, y=19)   # 寫明站在地上（頭上是小薇的房間）
     a.prop('ch2_medic_transport__vent_window', 59, y=14, support='wall')
     a.map_extra = getattr(a, 'map_extra', {})

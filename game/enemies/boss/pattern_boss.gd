@@ -1070,9 +1070,15 @@ func _phase_shift_enter() -> void:
 	var blast := str(current_phase().get("shift_blast", ""))
 	if not blast.is_empty():
 		_shift_blast(blast)
+	_perform_beat()
+
+
+## 這個階段有演出就開始演。
+func _perform_beat() -> bool:
 	var beat := BossBeat.perform(self)
 	if beat != null:
 		beat.ended.connect(_on_beat_ended.bind(beat.spec), CONNECT_ONE_SHOT)
+	return beat != null
 
 
 func _on_beat_ended(beat: Dictionary) -> void:
