@@ -62,6 +62,7 @@ VISIBLE = [
     ("data/weapon_grants/*.tres", "*", "gear"),
     ("data/arm_shield/*.tres", "*", "gear"),
     ("data/upgrades/*.tres", "*", "gear"),
+    ("data/parts/*/*.tres", "*", "gear"),
     ("data/abilities/*.tres", "*", "gear"),
     ("data/consumables/*.tres", "*", "gear"),
     ("data/throwables/*.tres", "*", "gear"),
