@@ -33,7 +33,7 @@
   ],
   "ch2_t_counter_handoff": [
    ["ch2_t_counter_handoff_01","我上去收一下衣服，妳幫我顧櫃台喔。","洗濯物を取り込んでくる。帳場を見ててくれ。","I'm going up to get the laundry in. Mind the counter for me.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch2_t_counter_handoff_02","票對不起來的就不要收。東西哪來的講不清楚，也不要收。","札が合わんものは取るな。出どころをはっきり言えんのもだ。","If the ticket doesn't match, don't take it. If they can't say where they got it, don't take that either.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_counter_handoff_02","票對不起來的就不要收。東西哪來的講不清楚，也不要收。","札が合わんものは取るな。出どころをはっきり言えんのもだ。","If the ticket's wrong, don't take it. If they can't say where they got it, don't take it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch2_t_counter_handoff_03","那對得起來的呢？","じゃあ、合うものは？","And if it matches?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
    ["ch2_t_counter_handoff_04","那就借錢給他啊。","なら貸してやれ。","Then lend him the money.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
@@ -191,7 +191,7 @@
    ["ch2_b_door_quiet_01","門口的人沒有變多，他們還不知道我來了。","入口に人は増えてない。私が来たことを、まだ知らないんだ。","No extra men on the door. They don't know I'm here yet.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
   ],
   "ch2_b_door_fewer": [
-   ["ch2_b_door_fewer_01","門口的人比我想的少，他們應該不知道我是走貨道過來的。","入口の人数、思ったより少ないな。荷物の通路から来たの、気づかれてないみたいだ。","Fewer men on the door than I expected. I guess they don't know I came through the cargo lane.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
+   ["ch2_b_door_fewer_01","門口的人比我想的少，他們應該不知道我是走貨道過來的。","入口の人数、思ったより少ないな。荷物の通路から来たの、気づかれてないみたいだ。","Not many men on the door. I guess they don't know I came through the cargo lane.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
   ],
   "ch2_b_booth_b3": [
    ["ch2_b_booth_b3_01","這邊也有電話亭，妳順便進去按一下啦。","ここにも電話ボックスがあるよ。ついでに押しといて。","There's a phone booth here too. Go press the button while you're at it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
@@ -343,12 +343,12 @@
   ],
   "ch2_b_round_banyan": [
    ["ch2_b_round_banyan_01","我早上就繳過了，你看，章都蓋在這裡。","今朝もう払ったぞ。ほら、判子もここにある。","I paid this morning. See, the stamp's right here.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch2_b_round_banyan_02","這張沒有錯。可是簿子上，您還欠我二十。","こちらは間違いございません。ただ、帳簿ではまだ二十いただいておりません。","There's nothing wrong with this one. According to my book, though, you still owe me twenty.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_b_round_banyan_02","這張沒有錯。可是簿子上，您還欠我二十。","こちらは間違いございません。ただ、帳簿ではまだ二十いただいておりません。","There's nothing wrong with this one. But my book says you still owe me twenty.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch2_b_round_banyan_03","每次都這樣。……拿去啦，我還要做生意。","毎回これだ。……持ってけ。こっちは商売があるんだ。","It's like this every time. ...Fine, take it. I've got a stall to run.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch2_b_round_hawker": [
    ["ch2_b_round_hawker_01","這二十我昨天付過了，收據還在我手上。","この二十は昨日払った。受領証もここにある。","I paid that twenty yesterday. I've still got the receipt.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch2_b_round_hawker_02","您覺得不對的話，明天可以去帳房排隊問。","おかしいとお思いでしたら、明日、帳場に並んでお尋ねください。","If you think it's a mistake, you're welcome to line up at the ledger office tomorrow and ask.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_b_round_hawker_02","您覺得不對的話，明天可以去帳房排隊問。","おかしいとお思いでしたら、明日、帳場に並んでお尋ねください。","If you think it's a mistake, you're welcome to ask at the ledger office tomorrow.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch2_b_round_hawker_03","排隊要排一整天，我的攤子誰幫我顧？","並んだら一日つぶれる。その間、誰がうちの屋台を見るんだ？","You wait in that line all day. Who's going to look after my stall?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
   ],
   "ch2_b_round_basket": [
@@ -429,7 +429,7 @@
    ["ch2_s09_wire_02","那橋上就沒有電了，妳可以走過去。……可是是誰剪的啊？","じゃあ橋に電気は来てない、渡れるよ。……誰が切ったんだろ。","Then there's no power on the bridge. You can walk across. ...But who cut it?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
   ],
   "ch2_s09_hawker": [
-   ["ch2_s09_hawker_01","聽說灰無常來過這裡，我才不敢上去看。","灰色の死神がここに来たって話だよ。怖くて上は見に行けないね。","I hear the Greycoat came through here. No way I'm going up there to look.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch2_s09_hawker_01","聽說灰無常來過這裡，我才不敢上去看。","灰色の死神がここに来たって話だよ。怖くて上は見に行けないね。","I hear the Graycoat came through here. No way I'm going up there to look.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch2_t_s09_guard": [
    ["ch2_t_s09_guard_01","他還有在呼吸。有人比我先來過這裡了。","息はある。先に誰か来てるな。","He's still breathing. Somebody got here before me.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],

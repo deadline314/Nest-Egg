@@ -8075,8 +8075,8 @@
     {
      "speaker": "old_k",
      "text": "他說明天來，那就留到明天喔。",
-     "ja": "明日来ると言ったんだ。なら明日まで取っとく。",
-     "en": "He said he'd come tomorrow. So I'll keep it till tomorrow."
+     "ja": "明日来ると言ったんだ、明日まで取っておいてやる。",
+     "en": "He said he'd come tomorrow, so I'll keep it till tomorrow."
     }
    ],
    "when": {
@@ -8197,8 +8197,8 @@
     {
      "speaker": "old_k",
      "text": "擋過一次就夠啦。",
-     "ja": "一度防げば十分さ。",
-     "en": "It did once. That's enough."
+     "ja": "一度守ってくれたんだ、それで十分だよ。",
+     "en": "It did its job once. That's good enough."
     }
    ],
    "when": {

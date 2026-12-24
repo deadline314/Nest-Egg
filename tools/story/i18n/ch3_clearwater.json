@@ -664,8 +664,8 @@
   "en": "Cross-check the three public documents."
  },
  "180信用點。": {
-  "ja": "異議を出した報酬は180クレジット。",
-  "en": "180 credits for filing the objection."
+  "ja": "180クレジット。",
+  "en": "180 credits."
  },
  "診所委託：對出報表哪裡不一樣，三份資料對完，付180信用點。": {
   "ja": "異議審査の報酬は180クレジット。診療所の公開監査口座から支払われ、三つの証拠が確認されてから精算されます。",
@@ -1064,8 +1064,8 @@
   "en": "Old Supply Cabinet"
  },
  "空調維修口": {
-  "ja": "空調の点検口",
-  "en": "Air-Con Service Hatch"
+  "ja": "エアコンの点検口",
+  "en": "AC Service Hatch"
  },
  "上橋的欄杆卡著一張識別證，照片是廣場那個早班護理員。": {
   "ja": "上の橋の手すりに職員証が引っかかっている。写真は広場にいた早番の看護師だ。",
@@ -1092,7 +1092,7 @@
   "en": "Give the badge back to the nurse in the plaza"
  },
  "卡在欄杆邊的識別證": {
-  "ja": "手すりに挟まった身分証",
+  "ja": "手すりに引っかかった職員証",
   "en": "Badge Caught on the Railing"
  },
  "好，再來一次。": {
@@ -1968,16 +1968,16 @@
   "en": "Tell Sister Zhi that lunch is done"
  },
  "老賈的午飯": {
-  "ja": "老賈の昼食",
+  "ja": "賈さんのお昼ごはん",
   "en": "Old Jia's Lunch"
  },
  "芷姐蓋好的一碗粥，要拿給門禁大廳的老賈。": {
-  "ja": "芷さんが蓋をしてくれたお粥。ゲートホールの老賈に渡す。",
-  "en": "A bowl of porridge Sister Zhi covered up, for Old Jia in the gate hall."
+  "ja": "芷さんが蓋をしてくれたお粥。入口のホールにいる賈さんに渡す。",
+  "en": "A bowl of porridge Sister Zhi covered up. Give it to Old Jia in the entrance hall."
  },
  "碗上蓋了一個盤子，盤子上放著湯匙。芷姐說老賈在門禁大廳站門口，他自己不會過來拿。": {
-  "ja": "お椀に皿がかぶせてあり、皿の上にスプーンがのっている。芷さんによると、老賈はゲートホールの入口に立っていて、自分では取りに来ない。",
-  "en": "There's a plate over the bowl and a spoon on the plate. Sister Zhi says Old Jia is standing at the door in the gate hall and won't come for it himself."
+  "ja": "お椀に皿をかぶせて、上にスプーンが置いてある。賈さんは入口のホールに立っていて、自分では取りに来ないと芷さんが言っていた。",
+  "en": "There's a plate over the bowl with a spoon on top. Sister Zhi says Old Jia is standing at the door in the entrance hall. He won't come for it himself."
  },
  "報表就在桌上，妳等一下自己看。可以先幫我一個忙嗎？早班的人還沒來，沒有人幫我送午飯。": {
   "ja": "報告書は机の上だから、後で見て。先に一つ頼んでいい？　早番が来なくて、昼ごはんを配る人がいないの。",

@@ -669,7 +669,7 @@
  },
  "聽說灰無常來過這裡，我才不敢上去看。": {
   "ja": "灰色の死神がここに来たって話だよ。怖くて上は見に行けないね。",
-  "en": "I hear the Greycoat came through here. No way I'm going up there to look."
+  "en": "I hear the Graycoat came through here. No way I'm going up there to look."
  },
  "查核報酬250信用點。": {
   "ja": "監査の報酬、250クレジット。",
@@ -1056,8 +1056,8 @@
   "en": "The top one says in pencil: \"Don't send these yet. Wait till the rainy season's over.\""
  },
  "暗櫃裡的催收單": {
-  "ja": "隠し戸棚の督促状",
-  "en": "Notices in the Hidden Cabinet"
+  "ja": "隠し棚の督促状",
+  "en": "Notices from the Hidden Cabinet"
  },
  "替排隊的人把熱湯送到復原館": {
   "ja": "列に並ぶ人の代わりに、復元館へスープを届ける",
@@ -1088,8 +1088,8 @@
   "en": "Leave the soup on the drop-off shelf outside the Restoration Hall"
  },
  "醒來的人的寄放架": {
-  "ja": "目覚めた人の預かり棚",
-  "en": "Cubbies for the Waking"
+  "ja": "目を覚ました人の預かり棚",
+  "en": "Shelf for Those Who Woke Up"
  },
  "那對得起來的呢？": {
   "ja": "じゃあ、合うものは？",
@@ -2340,12 +2340,12 @@
   "en": "You need the receipt, the collection ledger and the original ledger to upload. The original is in the ledger cabinet on the second floor of the north building."
  },
  "利息今天用的代收簿副本：同一筆利息，每一攤都收了兩次。": {
-  "ja": "利息が今日使っていた代収簿の写し。同じ利子を、どの屋台からも二回取っている。",
-  "en": "A copy of the ledger Interest used today. He charged every stall the same interest twice."
+  "ja": "利息が今日使っていた集金簿の写し。同じ利子を、どの屋台からも二回取っている。",
+  "en": "A copy of the collection ledger Interest used today. He charged every stall the same interest twice."
  },
  "今天收的錢：榕伯20、小販20，前面各有一筆20，日期是昨天和今天早上。阿梨那一筆是批號M17，已經收了120，其中20是利息。後面又寫還要收120，可是照收據算只剩100。最後一行：送北棟二樓。": {
-  "ja": "今日の集金：榕じい20、物売り20。その前にも20ずつあり、日付は昨日と今朝。梨の分はロット番号M17：回収済み120（元本100、利子20）。そのあとに未収120とあるが、受領証どおりなら残りは100。最後の行：北棟2階へ。",
-  "en": "Collected today: Old Banyan 20, the hawker 20. Each already has another 20 above it, dated this morning and yesterday. Pear's line is batch M17: 120 collected (100 principal, 20 interest), then 120 still due. By the receipt only 100 is left. Last line: to North Building, 2nd floor."
+  "ja": "今日集めたお金：榕じい20、物売り20。その前にも20ずつあり、日付は昨日と今朝。梨の分は整理番号M17で、もう120集めた。そのうち20は利子。その後に「残り120」とあるが、受領証どおりなら残りは100。最後の行：北棟の二階へ届ける。",
+  "en": "Collected today: Old Banyan 20, hawker 20. There is already a 20 above each of them, dated yesterday and this morning. Pear is batch M17: 120 collected, 20 of it interest. After that it says 120 still due, but by the receipt only 100 is left. Last line: Deliver to the north building, second floor."
  },
  "打勾的這幾個，都是已經繳清的吧？": {
   "ja": "印のついている方は、もうお支払い済みですね？",
@@ -2468,11 +2468,11 @@
   "en": "Slip Marked \"Paid\""
  },
  "壓在榕伯錶盒底下的單子，紙邊都磨毛了。": {
-  "ja": "榕じいの時計の下に敷いてあった紙。縁がすり切れている。",
-  "en": "It was under Old Banyan's watch. The edges are worn soft."
+  "ja": "榕じいの時計の箱の下に敷いてあった紙。縁がすり切れている。",
+  "en": "It was under Old Banyan's watch case. The edges are worn soft."
  },
  "榕借了三百塊，十月十四日已經全部還完。最下面用粗筆寫了一個「清」，旁邊簽著「勇」。": {
-  "ja": "榕が三百借りて、十月十四日に全部返し終えている。一番下に太い字で「済」、その横に「勇」と署名がある。",
-  "en": "Banyan borrowed 300 and had paid all of it back by October 14. At the bottom, in thick pen: \"PAID,\" signed \"Yong.\""
+  "ja": "榕は三百借りて、十月十四日に全部返し終えた。一番下に太いペンで「済」とあり、横に「勇」と署名がある。",
+  "en": "Banyan borrowed 300 and paid it all back by October 14. At the bottom, in thick pen, it says \"Paid.\" It is signed \"Yong.\""
  }
 }

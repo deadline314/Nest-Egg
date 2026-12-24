@@ -713,19 +713,19 @@
  },
  "帳冊箱": {
   "ja": "帳簿の箱",
-  "en": "Ledger box"
+  "en": "Ledger Box"
  },
  "抽水機外殼": {
-  "ja": "ポンプのケース",
-  "en": "Pump casing"
+  "ja": "ポンプのカバー",
+  "en": "Pump Casing"
  },
  "{interact} 看帳冊箱的鎖": {
-  "ja": "{interact} 帳簿箱の錠を見る",
-  "en": "{interact} Inspect the ledger lock"
+  "ja": "{interact} 帳簿の箱の鍵を見る",
+  "en": "{interact} Look at the ledger box lock"
  },
  "{interact} 看抽水機的外殼": {
-  "ja": "{interact} ポンプのケースを見る",
-  "en": "{interact} Inspect the pump casing"
+  "ja": "{interact} ポンプのカバーを見る",
+  "en": "{interact} Look at the pump casing"
  },
  "發傳單的人": {
   "ja": "ビラ配り",
@@ -1764,8 +1764,8 @@
   "en": "It's been three years. He's not coming."
  },
  "他說明天來，那就留到明天喔。": {
-  "ja": "明日来ると言ったんだ。なら明日まで取っとく。",
-  "en": "He said he'd come tomorrow. So I'll keep it till tomorrow."
+  "ja": "明日来ると言ったんだ、明日まで取っておいてやる。",
+  "en": "He said he'd come tomorrow, so I'll keep it till tomorrow."
  },
  "還在還在，我沒有賣掉喔。": {
   "ja": "あるある、売っとらんよ。",
@@ -1788,8 +1788,8 @@
   "en": "The sleeve's all torn up. You'd get wet in that anyway."
  },
  "擋過一次就夠啦。": {
-  "ja": "一度防げば十分さ。",
-  "en": "It did once. That's enough."
+  "ja": "一度守ってくれたんだ、それで十分だよ。",
+  "en": "It did its job once. That's good enough."
  },
  "袖子我都已經補兩次了，又破掉了喔。": {
   "ja": "袖は二回繕ったんだが、また破れた。",

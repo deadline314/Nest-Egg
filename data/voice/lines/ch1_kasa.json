@@ -428,7 +428,7 @@
   ],
   "ch1_t_label_watch": [
    ["ch1_t_label_watch_01","都三年了，他不會來了啦。","もう三年だよ。来ないって。","It's been three years. He's not coming.",{"emotion":"cold","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"講得很直"}],
-   ["ch1_t_label_watch_02","他說明天來，那就留到明天喔。","明日来ると言ったんだ。なら明日まで取っとく。","He said he'd come tomorrow. So I'll keep it till tomorrow.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"slow","contour":"statement","note":"溫和"}]
+   ["ch1_t_label_watch_02","他說明天來，那就留到明天喔。","明日来ると言ったんだ、明日まで取っておいてやる。","He said he'd come tomorrow, so I'll keep it till tomorrow.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"slow","contour":"statement","note":"溫和"}]
   ],
   "ch1_t_label_watch_revisit": [
    ["ch1_t_label_watch_revisit_01","還在還在，我沒有賣掉喔。","あるある、売っとらんよ。","Still here, still here. Haven't sold it.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"slow","contour":"statement","note":"溫和"}]
@@ -442,7 +442,7 @@
   ],
   "ch1_t_label_raincoat": [
    ["ch1_t_label_raincoat_01","袖子都破成這樣了，穿了還是會濕吧。","袖が破れてる。水なんか防げないだろ。","The sleeve's all torn up. You'd get wet in that anyway.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"實際"}],
-   ["ch1_t_label_raincoat_02","擋過一次就夠啦。","一度防げば十分さ。","It did once. That's enough.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"slow","contour":"statement","note":"摸著袖子說"}]
+   ["ch1_t_label_raincoat_02","擋過一次就夠啦。","一度守ってくれたんだ、それで十分だよ。","It did its job once. That's good enough.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"slow","contour":"statement","note":"摸著袖子說"}]
   ],
   "ch1_t_label_raincoat_revisit": [
    ["ch1_t_label_raincoat_revisit_01","袖子我都已經補兩次了，又破掉了喔。","袖は二回繕ったんだが、また破れた。","I've mended that sleeve twice. It tore again.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"slow","contour":"statement","note":"溫和"}]
