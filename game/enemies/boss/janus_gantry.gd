@@ -23,7 +23,7 @@ const ARM_LENGTH := 35.0
 const ARM_HOME := 44.0
 const SHIELD_AT := Vector2(41.0, 0.0)
 const HATCH_AT := Vector2(-29.0, -63.0)
-const SHEET_AT := Vector2(4.5, -46.5)
+const SHEET_AT := Vector2(-3.6, -48.0)
 const LUNCH_AT := Vector2(-10.5, -42.5)
 const COMM_AT := Vector2(-6.0, -TOP)
 const LIFT := 62.0
@@ -50,8 +50,8 @@ const LAMP_CONE := 30.0
 const SCAN_LAMP := Color("ff9a3c")
 const STEEL := Color("4a4f57")
 ## 橫桿斷掉後留在轉軸上的那一截（圖上到第幾像素），斷口照 BAR_TEETH 參差不齊。
-const BAR_STUMP := 168.0
-const BAR_TEETH: Array[float] = [6.0, -17.0, 3.0, -9.0, 14.0]
+const BAR_STUMP := 204.0
+const BAR_TEETH: Array[float] = [4.0, -20.0, -6.0, -24.0, 2.0, -13.0, 16.0]
 const STUMP_HANG := 0.16  # 只歪一點：垂太低會被掃描臂整個擋住
 ## 維修蓋後面：深色的洞、兩顆咬在一起的齒輪。
 const GEARS: Array[Array] = [[Vector2(-29.5, -55.5), 5.0, 10], [Vector2(-27.5, -46.6), 3.6, 7]]
@@ -362,9 +362,9 @@ func _draw() -> void:
 	if lunchbox:
 		_piece(self, "lunchbox", LUNCH_AT, Vector2(13.0, 8.0), Vector2(0.5, 1.0))
 	# 背後：螺栓在蓋板底下，蓋板跟著橫桿掀開。
+	_draw_bolt_holes()
 	if hatch_gone:
 		_draw_inside()
-	_draw_bolt_holes()
 	for i in range(2 - bolts, 2):  # 下面那顆先掉
 		_piece(self, "bolt", bolt_at(i), Vector2(8.0, 8.0), Vector2(0.5, 0.5), 0.0, dim)
 	if not hatch_gone:
@@ -399,6 +399,10 @@ func _draw_bar_stump(tint: Color) -> void:
 		uvs.append(at / size)
 	draw_set_transform_matrix(_mirrored() * _frame() * Transform2D(STUMP_HANG + _swing + sin(_time * 9.0) * 0.05 * minf(shake, 1.0), BAR_PIVOT))
 	draw_colored_polygon(points, tint, uvs, texture)
+	# 斷口翻出來的鐵皮：一道深色，裡面一道亮邊。
+	var torn := points.slice(1, points.size() - 1)
+	draw_polyline(torn, DARK * tint, 0.9)
+	draw_polyline(Transform2D(0.0, Vector2(-0.6, 0.0)) * torn, STEEL.lightened(0.35) * tint, 0.35)
 	draw_set_transform_matrix(Transform2D.IDENTITY)
 
 
@@ -430,7 +434,8 @@ func _draw_inside() -> void:
 	draw_set_transform_matrix(_mirrored() * _frame())
 	# 開口有一圈鐵邊，右下被扯歪；裡面是後板、兩條肋、一束管線，再來才是齒輪。
 	var dim := _dim()
-	draw_colored_polygon(PackedVector2Array([Vector2(-36.4, -61.0), Vector2(-35.2, -62.6), Vector2(-23.6, -62.8), Vector2(-21.9, -61.0), Vector2(-22.2, -47.5), Vector2(-20.6, -43.4), Vector2(-23.0, -39.8), Vector2(-34.8, -39.6), Vector2(-36.8, -41.6)]), STEEL.lightened(0.12) * dim)
+	draw_colored_polygon(PackedVector2Array([Vector2(-36.4, -61.0), Vector2(-35.2, -62.6), Vector2(-23.6, -62.8), Vector2(-21.9, -61.0), Vector2(-22.2, -47.5), Vector2(-20.6, -43.4), Vector2(-23.0, -39.8), Vector2(-34.8, -39.6), Vector2(-36.8, -41.6)]), DARK * dim)
+	draw_colored_polygon(PackedVector2Array([Vector2(-35.9, -60.9), Vector2(-34.9, -62.0), Vector2(-23.9, -62.2), Vector2(-22.4, -60.8), Vector2(-22.7, -47.5), Vector2(-21.2, -43.4), Vector2(-23.3, -40.3), Vector2(-34.6, -40.1), Vector2(-36.2, -41.8)]), STEEL.lightened(0.12) * dim)
 	draw_colored_polygon(PackedVector2Array([Vector2(-35.2, -60.6), Vector2(-24.2, -61.6), Vector2(-23.1, -60.2), Vector2(-23.4, -46.8), Vector2(-22.4, -43.2), Vector2(-24.2, -41.0), Vector2(-34.2, -40.8), Vector2(-35.5, -42.4)]), DARK.lightened(0.05) * dim)
 	for y: float in [-57.4, -44.4]:
 		draw_rect(Rect2(-35.0, y, 11.8, 1.1), STEEL.darkened(0.3) * dim)
