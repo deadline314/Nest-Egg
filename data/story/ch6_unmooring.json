@@ -9527,23 +9527,6 @@
      "time": 1.0
     },
     {
-     "do": "reach",
-     "id": "rin",
-     "hand": "front",
-     "release": true,
-     "time": 0.3,
-     "wait": true
-    },
-    {
-     "do": "face",
-     "id": "rin",
-     "dir": 1
-    },
-    {
-     "do": "wait",
-     "time": 0.8
-    },
-    {
      "do": "say",
      "speaker": "rin",
      "text": "好，我不鎖。",

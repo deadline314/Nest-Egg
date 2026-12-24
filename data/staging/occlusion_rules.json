@@ -424,6 +424,15 @@
    "reason": "代收窗口的職員坐在窗台裡面，窗台本來就擋住她的上身下緣；臉、手和桌上的契約都看得到。",
    "ticket": "NE-617",
    "fingerprint": "2a86f0c32bc7"
+  },
+  {
+   "scene": "ch6_t_ending_shop",
+   "actor": "k",
+   "code": "limb_cut",
+   "occluder": "id=counter_rag",
+   "reason": "老K滑倒時抹布掉在他腳前、靠鏡頭這一側，本來就會蓋到一點腳；上身、臉和手都看得到。",
+   "ticket": "ST-86",
+   "fingerprint": "ea5ac54d9aa1"
   }
  ]
 }

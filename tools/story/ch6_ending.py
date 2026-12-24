@@ -1,7 +1,7 @@
 """第六章的結尾（ST-86）：陪老K坐過之後由關卡接著播（LevelData.outro_scene），播完出章末畫面，再回到店裡。
 
 三段都照玩家做過的事換句子，不加新的事件：廣場上的隊伍（名單有沒有念完）、燈的控制室（電話有沒有轉給凜、趕上阿梨沒有）、
-當舖（她今天去了哪裡、屋頂怎麼結束）。最後兩個人一起看著前門：老K在等「我們家那個」，凜留下來。
+當舖（她今天去了哪裡、屋頂怎麼結束）。最後老K看著前門等「我們家那個」，凜的手還放在他膝蓋上，留下來。
 這一場只演，不寫旗標；看過沒有由關卡記。屋頂用講的：棘的母親還沒有定案的外觀（NE-566）。
 """
 from __future__ import annotations
@@ -96,10 +96,9 @@ def _shop_steps() -> tuple[dict, ...]:
         *(_if(flag(END, end), (say("rin", words),)) for end, words in ROOF_ANSWER.items()),
         wait(0.8),
         say("old_k", "那就陪她等一下啊。"), wait(1.2),
-        # 他一直看著前門；她收回手，轉過去跟他看同一邊
+        # 他一直看著前門；她的手留在他膝蓋上
         cam(**counter.SHOT_SHOP, t=2.6, feet=counter.FEET), wait(1.6),
         say("old_k", "門妳先不要鎖喔。我們家那個還沒有回來。"), wait(1.0),
-        counter._let_go("rin"), face("rin", 1), wait(0.8),
         say("rin", "好，我不鎖。"),
         wait(3.2), fade(1.0, 1.8), sfx("amb_drip", -24), wait(0.4),
     )
