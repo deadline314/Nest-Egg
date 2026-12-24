@@ -117,7 +117,8 @@ LEDGER_CONTROLS = replace(
 # 長椅左緣對齊 x=205，走位照 booth_return_staging 原本的座標。
 BOOTH_FLOOR = booth_return_staging.FLOOR
 _BOOTH_LEVEL = LevelSet("ch2_market_booth", floor=BOOTH_FLOOR, scale=booth_return_staging.SCALE,
-                        anchor="night_harbor__harbor_bench_wet", anchor_x=205)
+                        anchor="night_harbor__harbor_bench_wet", anchor_x=205,
+                        drawn_by_level=({"id": "anchor_phone_booth__phone_booth", "x": 92, "ground": False, "y": 35},))   # 存檔電話亭由關卡自己畫
 BOOTH = Stage(
     "ch2_phone_booth", floor=BOOTH_FLOOR, scale=booth_return_staging.SCALE, shot=(300, 214, 1.36),
     layers=({"kind": "gradient", "top": "#0a1220", "bottom": "#0c1218", "parallax": 0.0},

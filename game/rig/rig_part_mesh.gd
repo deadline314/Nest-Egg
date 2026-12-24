@@ -24,6 +24,10 @@ const WIDTH_EPSILON := 0.0001
 ## 關節折過這個角度後（弧度，約 126° 到 149°，跪坐才會到），外側改成一列一列平均轉過去，膝頭是圓的；直接混合會在正中間一次翻過去，留下尖角。
 const FAN_FROM := 2.2
 const FAN_FULL := 2.6
+## 膝蓋彎超過這個角度（弧度，約 80° 到 140°）後，前側往外撐開這個比例：大腿骨的前端把膝頭撐寬、撐鈍，不然腿往膝蓋收窄，摺到底會剩一個尖角。
+const KNEE_FROM := 1.4
+const KNEE_FULL := 2.45
+const KNEE_WIDEN := 0.65
 
 ## 重算過幾次頂點（測試用：骨頭沒動時不該增加）。
 var deform_count := 0
@@ -36,6 +40,7 @@ var _partner_direction := 1
 var _self_rest := Vector2.ZERO
 var _partner_rest := Vector2.ZERO
 var _axis_x := 0.0
+var _is_knee := false
 var _rest_local := PackedVector2Array()
 var _triangles := PackedInt32Array()
 var _zone_rows := PackedInt32Array()
@@ -89,6 +94,7 @@ func setup(p_texture: Texture2D, size: Vector2, pivot: Vector2, self_bone: Bone2
 	_root_partner = root_partner
 	_root_radius = root_radius
 	_root_origin = root_origin
+	_is_knee = String(self_bone.name).begins_with("leg_") and String(partner.name).begins_with("leg_")
 	_self_rest = self_rest
 	_partner_rest = partner_rest
 	_axis_x = partner_rest.x if partner_is_child else 0.0
@@ -215,6 +221,8 @@ func _deform(follow: Transform2D, root_follow: Transform2D) -> void:
 	var along_x := follow.x
 	var turn := along_x.angle()
 	var fan := smoothstep(FAN_FROM, FAN_FULL, absf(turn))
+	var widen := KNEE_WIDEN * smoothstep(KNEE_FROM, KNEE_FULL, absf(turn)) if _is_knee else 0.0
+	var outside := signf(turn if _partner_is_child else -turn)
 	for row in _zone_rows.size():
 		var first := _zone_rows[row]
 		var row_data := _zone_row_data[row]
@@ -228,8 +236,9 @@ func _deform(follow: Transform2D, root_follow: Transform2D) -> void:
 			length = 1.0
 		var direction := blended * lerpf(1.0, 1.0 / length, volume_keep)
 		var index := first
+		var knee := 1.0 + widen * 4.0 * w * (1.0 - w)
 		for offset in _zone_offsets:
-			_deformed[index] = _to_local * (moved_axis + direction * offset.x)
+			_deformed[index] = _to_local * (moved_axis + direction * (offset.x * knee if offset.x * outside > 0.0 else offset.x))
 			index += 1
 	_width_stale = true
 	_folds_stale = true

@@ -17,11 +17,13 @@ PLATE_WIDTH = 1536.0     # 舞台裡照片的登記寬度（同場景立繪）
 
 
 class LevelSet:
-    """level：stage_plates.json 的 id；origin：舞台 x=0 對到的關卡 x（像素）；floor：地面線；scale：關卡像素 → 舞台的倍率（＝演員縮放）。"""
+    """level：stage_plates.json 的 id；origin：舞台 x=0 對到的關卡 x（像素）；floor：地面線；scale：關卡像素 → 舞台的倍率（＝演員縮放）。
+    drawn_by_level：關卡自己畫、不在擺設清單裡的東西（存檔電話亭），寫法和地圖檔的擺設一樣。"""
 
-    def __init__(self, level: str, *, floor: float, scale: float, anchor: str, anchor_x: float, centered: bool = False) -> None:
+    def __init__(self, level: str, *, floor: float, scale: float, anchor: str, anchor_x: float, centered: bool = False,
+                 drawn_by_level: tuple[dict, ...] = ()) -> None:
         self.plate = json.loads((ROOT / "data/cutscene/stage_plates.json").read_text(encoding="utf-8"))["plates"][level]
-        self.props = json.loads(self._layout().read_text(encoding="utf-8"))["props"]
+        self.props = list(drawn_by_level) + json.loads(self._layout().read_text(encoding="utf-8"))["props"]
         self.floor, self.scale, self.origin = floor, scale, 0.0
         found = [prop for prop in self.props if prop["id"] == anchor]
         if len(found) != 1:

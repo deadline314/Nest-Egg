@@ -36,14 +36,15 @@ STOOL_TOP = FLOOR - 21 * SCALE
 STOOL_GRIP = [48, 8]                     # 提凳子的地方：坐墊左邊（凳子圖的像素）
 STOOL_MASS = [82, 120]                   # 凳子的重心
 K_START, K_EDGE, K_DOWN = 470.0, 319.0, 337.0      # 坐下時背剛好貼著櫃台右端
-RIN_START, RIN_STOOL, RIN_KNEEL = 556.0, STOOL_X - 25.0, 388.0      # 凳子在她身前，不是在她身下
-KNEE = [347.0, 260.0]                    # 他近側的膝蓋，布的前緣
+RIN_START, RIN_STOOL, RIN_KNEEL = 556.0, STOOL_X - 25.0, 374.0      # 凳子在她身前，不是在她身下
+KNEE = [343.0, 257.0]                    # 他近側的膝蓋，布的前緣
 RAG_SCALE = round(SCALE * 9.0 / rag_art.SOURCE[0], 4)
 RAG_GRIP = rag_art.RIN_GRIP
 RAG_FLOOR = [312.0, FLOOR + 2.0 - 132 * RAG_SCALE]     # 抹布掉在他手邊的地上
 RAG_HAND = [K_START - 8.0, 228.0]       # 開場時抹布在他身前的位置
 RAG_MASS = [240, 130]                    # 抹布從手裡垂下去的重心（來源圖像素）：走路時跟著手晃
 RIN_PALM = [73, 40]
+RIN_ON_KNEE = 2.45                       # 手掌朝下，貼著他膝蓋的弧度
 
 SHOT_SHOP = dict(x=400.0, y=214.0, zoom=1.5)
 SHOT_DOWN = dict(x=380.0, y=226.0, zoom=1.8)
@@ -142,7 +143,7 @@ def _kneel() -> tuple:
     return (
         face("rin", -1),
         pose("rin", "kneel_both", pose_reason="跪到老K跟前，看著他。", pose_support="兩膝與腳背在店裡的地板上，臀部坐在腳跟上。"), wait(1.0),
-        _reach("rin", KNEE, 0.5, angle=2.8),
+        _reach("rin", KNEE, 0.5, angle=RIN_ON_KNEE),
     )
 
 
@@ -158,7 +159,7 @@ def talk_steps() -> tuple[dict, ...]:
         _stool(), *_rag(rag_art.USED, RAG_FLOOR),
         _k(K_DOWN, 1, pose="slump", pose_reason=SIT_REASON, pose_support=SIT_SUPPORT),
         _rin(RIN_KNEEL, -1, pose="kneel_both", pose_reason="跪到老K跟前，看著他。", pose_support="兩膝與腳背在店裡的地板上，臀部坐在腳跟上。"),
-        _reach("rin", KNEE, 0.0, angle=2.8),
+        _reach("rin", KNEE, 0.0, angle=RIN_ON_KNEE),
         letterbox(), wait(0.8),
         _look_up(), wait(1.2),
         say("old_k", "小朋友，妳是誰家的孩子啊？"), wait(1.0),

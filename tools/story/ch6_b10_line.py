@@ -31,7 +31,8 @@ STAGE_ID = "ch6_b10_booth"
 BOOTH_PROP = "anchor_phone_booth__phone_booth"
 OFF_HOOK_ART = "res://art/environment/scene_props/ch5_call/ch5_call__b10_off_hook.png"
 # 亭子放在和第五章同一個舞台位置，拿話筒、撥號、掛回去的動作才能整套共用
-SET = LevelSet("ch6_broadcast_outside", floor=booth.FLOOR, scale=booth.SCALE, anchor=BOOTH_PROP, anchor_x=booth.BOOTH_POS[0])
+SET = LevelSet("ch6_broadcast_outside", floor=booth.FLOOR, scale=booth.SCALE, anchor=BOOTH_PROP, anchor_x=booth.BOOTH_POS[0],
+               drawn_by_level=({"id": BOOTH_PROP, "x": 19, "dx": 3, "ground": True},))   # 存檔電話亭在第 19 欄（tools/level/ch6_b10_booth.py）
 PLATE_TOP = booth.FLOOR - (320 - SET.plate["rect"][1]) * booth.SCALE
 SHOT_AFTER = dict(x=200.0, y=176.0, zoom=1.15)     # 掛上以後退開一點，看得到整座亭子和頭上的告示燈
 

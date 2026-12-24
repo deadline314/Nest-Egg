@@ -27,6 +27,25 @@
   },
   {
    "kind": "sprite",
+   "path": "res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth.png",
+   "pos": [
+    150.0,
+    142.0
+   ],
+   "scale": 0.2492,
+   "filter": "linear",
+   "source_width": 191,
+   "glow": true,
+   "support": "放在地面上，和關卡同一個位置",
+   "id": "booth_phone",
+   "states": {
+    "off_hook": {
+     "path": "res://art/environment/scene_props/ch5_call/ch5_call__b10_off_hook.png"
+    }
+   }
+  },
+  {
+   "kind": "sprite",
    "path": "res://art/environment/scene_props/broadcast_outside/broadcast_outside__antenna_tower.png",
    "pos": [
     16.0,
@@ -49,25 +68,6 @@
    "filter": "linear",
    "source_width": 180,
    "support": "放在地面上，和關卡同一個位置"
-  },
-  {
-   "kind": "sprite",
-   "path": "res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth.png",
-   "pos": [
-    150.0,
-    142.0
-   ],
-   "scale": 0.2492,
-   "filter": "linear",
-   "source_width": 191,
-   "glow": true,
-   "support": "放在地面上，和關卡同一個位置",
-   "id": "booth_phone",
-   "states": {
-    "off_hook": {
-     "path": "res://art/environment/scene_props/ch5_call/ch5_call__b10_off_hook.png"
-    }
-   }
   },
   {
    "kind": "sprite",
