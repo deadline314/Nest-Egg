@@ -271,7 +271,7 @@ func _test_every_reaction_runs_once() -> void:
 		for part: String in enemies[id]:
 			var entry: Dictionary = enemies[id][part]
 			var kind := str((entry.get("reaction", {}) as Dictionary).get("kind", ""))
-			if kind in ["", "drop_gun", "broken_scope", "fuel_jet", "crash_down"] or id == "mimic":
+			if kind in ["", "drop_gun", "broken_scope", "fuel_jet", "crash_down", "limp_flight"] or id == "mimic":
 				continue  # 這幾種在自己的測試裡
 			var enemy := spawn("res://data/enemies/%s.tres" % id, 38.0)
 			enemy.health.setup(500, 0.0)
@@ -596,7 +596,7 @@ func _test_shot_through() -> void:
 		await end_level(level)
 
 
-## 旋翼壞了：掉到地上才摔爛，砸到下面的人，只算倒一隻。
+## 旋翼壞了：監視蜂歪著飛，撞到東西才摔爛，只算倒一隻；探照燈照舊直接掉下來。
 func _test_rotor() -> void:
 	await open_level(4.0)
 	var drone := spawn("res://data/enemies/drone.tres", 38.0, FLOOR_Y - 110.0)
@@ -606,16 +606,17 @@ func _test_rotor() -> void:
 	EventBus.enemy_killed.connect(note)
 	_hit_part(drone, &"wing_far", 2)
 	check(drone.reaction != null and not drone.is_dying(), "a broken rotor does not kill it yet")
-	var high := drone.global_position.y
-	var low := high
-	for i in 240:
+	check(drone.health.current >= 1, "the shot that takes the rotor always leaves it some life")
+	await physics_frames(60)
+	check(is_instance_valid(drone) and not drone.is_dying() and drone.creature.state == &"limp" and absf(drone.creature.extra_rotation) > 0.2, "it stays up, flying lopsided")
+	drone.reaction._go(&"dive", &"limp_dive")
+	drone.reaction.set(&"_dive", Vector2.DOWN)
+	for i in 120:
 		await physics_frames(1)
 		if not is_instance_valid(drone) or drone.is_dying():
 			break
-		low = drone.global_position.y
 	EventBus.enemy_killed.disconnect(note)
-	check(low > high + 60.0, "it spins down to the floor (%.0f px)" % (low - high))
-	check(kills == [&"drone"], "and counts as one kill (%s)" % [kills])
+	check(kills == [&"drone"], "it goes to pieces on the floor and counts as one kill (%s)" % [kills])
 	var lamp := spawn("res://data/enemies/searchlight_drone.tres", 38.0, FLOOR_Y - 110.0) as SearchlightDrone
 	await physics_frames(5)
 	_hit_part(lamp, &"thruster_near", 2)

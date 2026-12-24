@@ -27,6 +27,14 @@
   "climb": {"root": {"bob_amp": 0.6, "bob_freq": 3.0}, "channels": [
     {"part": "wing_near", "prop": "rot", "base": -0.3, "amp": 1.0, "freq": 24},
     {"part": "wing_far", "prop": "rot", "base": -0.35, "amp": 1.0, "freq": 24, "phase": 1.6},
-    {"part": "body", "prop": "rot", "base": -0.3, "amp": 0.05, "freq": 3.0}]}
+    {"part": "body", "prop": "rot", "base": -0.3, "amp": 0.05, "freq": 3.0}]},
+  "limp": {"root": {"bob_amp": 1.2, "bob_freq": 3.4}, "channels": [
+    {"part": "wing_near", "prop": "rot", "base": 1.75, "amp": 0.16, "freq": 7.0},
+    {"part": "wing_far", "prop": "rot", "base": -0.35, "amp": 1.0, "freq": 27, "phase": 1.6},
+    {"part": "body", "prop": "rot", "base": 0.05, "amp": 0.08, "freq": 2.6}]},
+  "limp_dive": {"root": {"bob_amp": 0.0}, "channels": [
+    {"part": "wing_near", "prop": "rot", "base": -1.9, "amp": 0.3, "freq": 11.0},
+    {"part": "wing_far", "prop": "rot", "base": -1.2, "amp": 0.25, "freq": 30, "phase": 1.6},
+    {"part": "body", "prop": "rot", "base": 0.45, "amp": 0.1, "freq": 6.0}]}
  }
 }

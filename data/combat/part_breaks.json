@@ -34,7 +34,7 @@
   },
   "drone": {
    "rotor": {"bones": ["wing_"], "through": true, "health": 0.34,
-    "reaction": {"kind": "crash_down", "drift": 60, "turns": 1.6, "damage": 2}}
+    "reaction": {"kind": "limp_flight", "drift": 34, "height": 62, "damage": 2}}
   },
   "shaft_bat": {
    "wing": {"bones": ["wing_"], "through": true, "health": 0.5,

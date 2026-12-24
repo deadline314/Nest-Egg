@@ -72,6 +72,11 @@ func aim() -> Vector2:
 	return Vector2.INF
 
 
+## 會飛的敵人整隻往哪邊斜（弧度，正＝往右倒）。
+func lean() -> float:
+	return 0.0
+
+
 ## 敵人倒下或離開時收尾（關掉火、聲音）。
 func stop() -> void:
 	pass

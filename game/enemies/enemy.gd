@@ -422,6 +422,8 @@ func _build_creature() -> void:
 func _creature_state() -> StringName:
 	if entrance != null and entrance.pose() != &"":
 		return entrance.pose()
+	if reaction != null and reaction.pose != &"":
+		return reaction.pose
 	return StringName(str(data.creature_states.get(String(fsm.current), String(fsm.current))))
 
 
@@ -443,6 +445,8 @@ func _drive_creature(delta: float) -> void:
 		_hover_ready.update(delta, _alert_left <= 0.0 and data.relaxed_states.has(String(fsm.current)), 6.0, false, is_telegraphing() or _stun_left > 0.0)
 		creature.extra_position += Vector2(0.0, _hover_ready.offset(&"hip_y"))
 		creature.extra_rotation += _hover_ready.offset(&"chest")
+	if reaction != null:
+		creature.extra_rotation += reaction.lean() * facing
 	creature.extra_scale = params[2]
 	creature.set_wear(data.color.lerp(Color.WHITE, 1.0).lerp(DAMAGE_WEAR_COLOR.lightened(0.55), DAMAGE_WEAR * _damage_stage))
 	creature.animate(delta, _creature_state(), velocity, facing, _creature_aim())
@@ -1396,6 +1400,20 @@ func _parts_can_break() -> bool:
 
 ## 會壞的部位累積挨的傷害（PartWear）。子彈自己知道打中哪根骨頭；刀和爆炸看碰到的點。
 func _wear_part(info: DamageInfo) -> void:
+	_find_bone(info)
+	# 有自己判定框的部位（雲蛇的頭）不掛在骨頭上，用部位的名稱。
+	match _wear.take(info.bone if info.bone != &"" else info.part, info.amount * info.wear, info.breaks_parts or _came_from_behind(info), info.breaks_parts and not data.is_boss):
+		PartWear.Change.WORN:
+			_on_limb_worn(_wear.part, _wear.bone)
+		PartWear.Change.BROKEN:
+			if info.breaks_parts:
+				_shed_pieces(info)
+			if _wear.reaction.is_empty() or PartReaction.start(self, _wear.reaction, info) == null:
+				_on_limb_broken(_wear.part, _wear.bone, info)
+
+
+## 這一下打在哪根骨頭上，寫進 info.bone。
+func _find_bone(info: DamageInfo) -> void:
 	if info.bone == &"" and hurtbox.outline != null and info.contact_point.is_finite():
 		info.bone = hurtbox.outline.bone_at(info.contact_point)
 	elif info.is_projectile and rig != null:
@@ -1410,15 +1428,6 @@ func _wear_part(info: DamageInfo) -> void:
 		var crossed := hurtbox.outline.crosses(through, info.contact_point, info.knockback.normalized() * THROUGH_BODY)
 		if crossed != &"":
 			info.bone = crossed
-	# 有自己判定框的部位（雲蛇的頭）不掛在骨頭上，用部位的名稱。
-	match _wear.take(info.bone if info.bone != &"" else info.part, info.amount * info.wear, info.breaks_parts or _came_from_behind(info), info.breaks_parts and not data.is_boss):
-		PartWear.Change.WORN:
-			_on_limb_worn(_wear.part, _wear.bone)
-		PartWear.Change.BROKEN:
-			if info.breaks_parts:
-				_shed_pieces(info)
-			if _wear.reaction.is_empty() or PartReaction.start(self, _wear.reaction, info) == null:
-				_on_limb_broken(_wear.part, _wear.bone, info)
 
 
 ## 被長彈一發打壞（NE-648）：那個東西的碎片順著子彈的方向飛出去。

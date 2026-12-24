@@ -21,6 +21,14 @@ func _setup_states() -> void:
 	fsm.start(&"idle")
 
 
+## 打在旋翼上的那一發不會直接打死：至少留一點生命，看得到牠歪著飛（NE-649）。
+func _guard(info: DamageInfo) -> Hurtbox.Guard:
+	if reaction == null and _wear != null:
+		_find_bone(info)
+		health.floor_health = 1 if info.bone.begins_with("wing_") else 0
+	return super(info)
+
+
 func _on_stunned() -> void:
 	fsm.transition(&"climb")
 
