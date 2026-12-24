@@ -7,7 +7,7 @@
       "steps": [
         {"do": "scene", "id": "rainy_harbor", "pos": [320, 330], "fade": 1.6},
         {"do": "letterbox", "on": true, "time": 0.8},
-        {"do": "narrate", "lines": ["天穹氣象台提醒您", "今晚降雨持續", "凌晨三點十二分起，暫停降雨約一分鐘"], "time": 2.4},
+        {"do": "narrate", "lines": ["天穹氣象台提醒您", "今晚降雨持續", "凌晨三點十二分起，暫停降雨約一分鐘"], "at": [44, 196, 240], "time": 2.4},
         {"do": "camera", "pos": [320, 150], "zoom": 1.0, "time": 4.5},
         {"do": "wait", "time": 3.0},
         {"do": "fx", "kind": "lightning", "time": 0.6},

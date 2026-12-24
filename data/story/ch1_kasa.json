@@ -2181,6 +2181,7 @@
      "do": "say",
      "speaker": "egret",
      "text": "這是天穹要的。",
+     "closer": true,
      "ja": "天穹が欲しがってるんだ。",
      "en": "Skydome wants it."
     },

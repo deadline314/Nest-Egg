@@ -608,6 +608,9 @@ static func text_box_problems(scene_id: String, scene: Dictionary, legacy := fal
 			candidates = TextBoxPlacement.choice_candidate_set(safe, estimate_choice_size(state["step"], safe), CutsceneChoicePanel.INSET, CutsceneDialogue.SAFE_BOTTOM_GAP, CutsceneChoicePanel.PANEL_PADDING.y)
 		else:
 			continue
+		if kind == "say" and state["step"].get("closer", false):
+			problems.append_array(_closer_problems(scene_id, scene, state, candidates, safe))
+			continue
 		var protected := TextBoxPlacement.protected_rects(state["actors"], state["cam"], state["zoom"], STAGE_SIZE)
 		var blocked := false
 		if legacy:
@@ -617,6 +620,24 @@ static func text_box_problems(scene_id: String, scene: Dictionary, legacy := fal
 					and not TextBoxPlacement.make_room(state["actors"], state["cam"], state["zoom"], STAGE_SIZE, safe, candidates, state["art"])["ok"]
 		if blocked:
 			problems.append("%s 第 %d 步（%s）：%s蓋住在場演員的臉或上半身" % [scene_id, state["index"], kind, "對話框" if kind == "say" else "選擇框"])
+	return problems
+
+
+## 鏡頭靠近的那一句（ST-93）：說話的人要在舞台上，靠近後頭沒被黑邊切到、對話框也沒蓋住人。
+static func _closer_problems(scene_id: String, scene: Dictionary, state: Dictionary, candidates: Array[Rect2], safe: Rect2) -> PackedStringArray:
+	var where := "%s 第 %d 步（closer）" % [scene_id, state["index"]]
+	var speaker := str(state["step"].get("speaker", ""))
+	var ids: Array = scene["steps"].filter(func(step: Dictionary) -> bool: return step.get("do") == "actor" and speaker in [step.get("speaker"), step.get("id")]).map(func(step: Dictionary) -> String: return step["id"])
+	var found: Array = (state["actors"] as Array).filter(func(actor: Dictionary) -> bool: return actor["id"] in ids and actor["tall"] > 0.0)
+	if found.is_empty():
+		return PackedStringArray(["%s：鏡頭要靠近「%s」，但是舞台上沒有這個人" % [where, speaker]])
+	var near := TextBoxPlacement.closer(found[0], state["cam"], state["zoom"], STAGE_SIZE, state["art"])
+	var problems := PackedStringArray()
+	var head := STAGE_SIZE.y * 0.5 + (found[0]["feet"].y - found[0]["tall"] - near["cam"].y) * float(near["zoom"])
+	if head < LETTERBOX_BAR + HEAD_MARGIN:
+		problems.append("%s：靠近後「%s」的頭在畫面 y=%.0f，被上方黑邊切掉" % [where, speaker, head])
+	if TextBoxPlacement.first_free(candidates, TextBoxPlacement.protected_rects(state["actors"], near["cam"], near["zoom"], STAGE_SIZE), safe) < 0:
+		problems.append("%s：靠近後對話框蓋住在場演員的臉或上半身" % where)
 	return problems
 
 

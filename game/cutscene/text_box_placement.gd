@@ -114,6 +114,18 @@ static func make_room(actors: Array[Dictionary], cam: Vector2, zoom: float, scre
 			return {"ok": true, "cam": attempt[0], "zoom": attempt[1], "index": index}
 	return {"ok": false, "cam": cam, "zoom": zoom, "index": -1}
 
+## 講到最重要的那一句，鏡頭慢慢靠近說話的人（ST-93）：放大一點、往他那邊移一半，他的臉在畫面上的高度不變。
+## speaker 是 {feet, tall}。回傳 {cam, zoom}；播放器和靜態檢查用同一套算法。
+const CLOSER_ZOOM := 1.2
+
+
+static func closer(speaker: Dictionary, cam: Vector2, zoom: float, screen: Vector2, art := DEFAULT_ART) -> Dictionary:
+	var near := zoom * CLOSER_ZOOM
+	var chest: Vector2 = speaker["feet"] - Vector2(0.0, float(speaker["tall"]) * (1.0 - BODY_SHARE * 0.5))
+	var target := Vector2(lerpf(cam.x, chest.x, 0.5), chest.y - (chest.y - cam.y) / CLOSER_ZOOM)
+	return {"cam": clamp_cam(target, near, screen, art.merge(view_rect(cam, zoom, screen))), "zoom": near}
+
+
 ## 鏡頭在舞台座標裡看到的範圍。
 static func view_rect(cam: Vector2, zoom: float, screen: Vector2) -> Rect2:
 	return Rect2(cam - screen * 0.5 / zoom, screen / zoom)

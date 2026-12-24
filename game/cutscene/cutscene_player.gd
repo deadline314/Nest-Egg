@@ -18,6 +18,10 @@ const InventoryLabels := preload("res://ui/inventory/inventory_labels.gd")
 const ChoicePanel := preload("res://game/cutscene/cutscene_choice_panel.gd")
 ## 文字框擠不下時鏡頭讓位的時間（秒，NE-492）。
 const ROOM_CAMERA_TIME := 0.35
+## 最重要的那一句（ST-93）：慢慢靠近、講完停一下、退回來各幾秒。
+const CLOSER_TIME := 1.8
+const CLOSER_HOLD := 0.5
+const CLOSER_BACK_TIME := 0.9
 ## 效果層（色調、閃光、雜訊、淡入淡出、黑邊、字幕、對話）的 z_index 起點，需高於任何角色零件。
 const EFFECT_Z := 200
 ## 按鍵提示（press 步驟）在畫面上的高度：下黑邊上面一點。
@@ -91,6 +95,7 @@ var _overlay_mode := false
 ## 目前執行的步驟位置（錯誤訊息用）與下一步是否也是台詞（決定要不要收起對話框）。
 var _current_where := ""
 var _next_is_say := false
+var _cam_tween: Tween  ## 正在移動的鏡頭；下一個鏡頭指令來了就停，不會兩個一起拉
 var _choice: ChoicePanel
 var _choice_reader: DocumentReader
 var _choice_map: QuestMapScreen
@@ -843,6 +848,7 @@ func _do_scene(step: Dictionary) -> void:
 	if not prop_issue.is_empty():
 		push_error("[Cutscene] %s: %s" % [_current_where, prop_issue])
 	_stage_holder.add_child(_stage)
+	_stop_camera()
 	cam_pos = _vec(step.get("pos"), _stage.default_camera_pos)
 	cam_zoom = float(step.get("zoom", _stage.default_camera_zoom))
 	_apply_camera()
@@ -872,16 +878,50 @@ func _do_camera(step: Dictionary) -> void:
 	var time := float(step.get("time", 0.0))
 	var target_pos := _vec(step.get("pos"), cam_pos)
 	var target_zoom := float(step.get("zoom", cam_zoom))
+	_glide_camera(target_pos, target_zoom, time)
+	if time > 0.0 and bool(step.get("wait", false)):
+		await _wait_tween(_cam_tween)
+
+
+func _stop_camera() -> void:
+	if _cam_tween != null and _cam_tween.is_valid():
+		_cam_tween.kill()
+
+
+func _glide_camera(target_pos: Vector2, target_zoom: float, time: float) -> void:
+	_stop_camera()
 	if time <= 0.0:
 		cam_pos = target_pos
 		cam_zoom = target_zoom
 		return
-	var tween := _new_tween().set_parallel(true)
-	var ease_type := Tween.EASE_IN_OUT
-	tween.tween_property(self, "cam_pos", target_pos, time).set_trans(Tween.TRANS_SINE).set_ease(ease_type)
-	tween.tween_property(self, "cam_zoom", target_zoom, time).set_trans(Tween.TRANS_SINE).set_ease(ease_type)
-	if bool(step.get("wait", false)):
-		await _wait_tween(tween)
+	_cam_tween = _new_tween().set_parallel(true)
+	_cam_tween.tween_property(self, "cam_pos", target_pos, time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_cam_tween.tween_property(self, "cam_zoom", target_zoom, time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+
+## 這一句最重要（say 的 closer，ST-93）：鏡頭慢慢靠近說話的人。回傳原本的鏡頭，講完退回去用；沒有靠近就回傳空的。
+func _step_closer(step: Dictionary) -> Dictionary:
+	if step.get("closer") != true or skipping or Settings.get_reduce_ui_motion():
+		return {}
+	var speaker := StringName(str(step.get("speaker", "")))
+	var found := _reading_actors().filter(func(entry: Dictionary) -> bool: return _speaks_as(StringName(entry["id"]), speaker))
+	if found.is_empty():
+		push_error("[Cutscene] %s：鏡頭要靠近「%s」，但是舞台上沒有這個人，鏡頭不動" % [_current_where, speaker])
+		return {}
+	var home := {"pos": cam_pos, "zoom": cam_zoom}
+	var near := TextBoxPlacement.closer(found[0], cam_pos, cam_zoom, get_viewport().get_visible_rect().size, _stage_art)
+	_glide_camera(near["cam"], near["zoom"], CLOSER_TIME)
+	return home
+
+
+## 講完停一下再退回原位；還沒靠到就被按過去的，直接退。
+func _step_back(home: Dictionary) -> void:
+	if home.is_empty():
+		return
+	_dialogue.hide_box()
+	if not _cam_tween.is_running():
+		await _wait_time(CLOSER_HOLD)
+	_glide_camera(home["pos"], home["zoom"], 0.0 if skipping else CLOSER_BACK_TIME)
 
 
 func _do_actor(step: Dictionary) -> void:
@@ -1003,9 +1043,13 @@ func _set_talkers(speaker_id: StringName) -> void:
 	for id: StringName in _actors.keys():
 		var actor := _actors[id] as CutsceneActor
 		if is_instance_valid(actor):
-			var talks := speaker_id != &"" and (actor.speaker_id == speaker_id or id == speaker_id)
+			var talks := _speaks_as(id, speaker_id)
 			actor.set_talking(talks, talks and _someone_in_reach(actor))
 			actor.set_listening(speaker_id != &"" and not talks)
+
+
+func _speaks_as(id: StringName, speaker_id: StringName) -> bool:
+	return speaker_id != &"" and (id == speaker_id or _actors[id].speaker_id == speaker_id)
 
 
 func _someone_in_reach(actor: CutsceneActor) -> bool:
@@ -1187,7 +1231,8 @@ func _do_say(step: Dictionary) -> void:
 	_set_talkers(StringName(str(step.get("speaker", ""))))
 	_advance_requested = false
 	_dialogue.show_line(speaker, str(step.get("text", "")), str(step.get("style", "normal")), _voice_of(step, speaker))
-	_place_text_boxes(true)
+	var home := _step_closer(step)
+	_place_text_boxes(home.is_empty())   # 靠近的位置已經算好不會蓋到人，不用再讓位
 	var auto := float(step.get("auto", 0.0))
 	var waited := 0.0
 	while not skipping and _running:
@@ -1202,6 +1247,7 @@ func _do_say(step: Dictionary) -> void:
 	if not _next_is_say:
 		_dialogue.hide_box()
 		_set_talkers(&"")
+	await _step_back(home)
 
 
 func _do_narrate(step: Dictionary) -> void:

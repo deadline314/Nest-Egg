@@ -89,6 +89,7 @@ func run() -> void:
 	await _test_gallery_initial_stage_fade()
 	await _test_play_all_steps()
 	await _test_narration_is_read_not_shouted()
+	await _test_camera_steps_closer_and_back()
 	await _test_skip()
 	await _test_broken_data()
 	await _test_missing_stage()
@@ -751,6 +752,14 @@ func _wait_finished(id: StringName, max_frames := 900) -> bool:
 	return _finished_ids.has(id)
 
 
+func _wait_until(done: Callable, max_frames: int) -> bool:
+	for i in max_frames:
+		if done.call():
+			return true
+		await runner.get_tree().process_frame
+	return done.call()
+
+
 func _test_initial_stage_fade() -> void:
 	var opening := {"do": "scene", "id": "test_room", "fade": 0.0}
 	var authored_cover := {"do": "fade", "to": 0.75, "time": 0.05}
@@ -873,6 +882,37 @@ func _test_narration_is_read_not_shouted() -> void:
 	player.skip()
 	check(await _wait_finished(&"test_narration", 120), "旁白可以跳過")
 	check(not CutsceneChecker.validate("box", {"steps": [{"do": "scene", "id": "test_room"}, {"do": "narrate", "lines": ["雨。"], "at": [500, 214, 240]}]}, _speakers()).is_empty(), "超出畫面的旁白位置會被檢查擋下")
+
+
+## 最重要的那一句鏡頭靠近、講完退回原位；快速按過也要回到原位；減少動態時不動（ST-93）。
+func _test_camera_steps_closer_and_back() -> void:
+	var cast := [{"do": "scene", "id": "test_room", "pos": [320, 190]},
+		{"do": "actor", "id": "a", "kind": "rin", "speaker": "rin", "pos": [240, 250], "scale": 2.0},
+		{"do": "actor", "id": "b", "kind": "old_k", "speaker": "old_k", "pos": [400, 250], "facing": -1, "scale": 2.0}]
+	var scene := {"steps": cast + [{"do": "say", "speaker": "old_k", "text": "重點。", "closer": true}, {"do": "say", "speaker": "rin", "text": "下一句。"}]}
+	var was_reduced := Settings.get_reduce_ui_motion()
+	for case: String in ["read", "rushed", "reduced"]:
+		Settings.set_reduce_ui_motion(case == "reduced")
+		_finished_ids.clear()
+		var player := _play(&"test_closer", scene, 1.0)
+		await _wait_until(func() -> bool: return player._dialogue.visible and player._dialogue.is_complete(), 600)
+		var home := Vector2(320, 190)
+		if case == "read":
+			await _wait_until(func() -> bool: return not player._cam_tween.is_running(), 300)
+			check(is_equal_approx(player.cam_zoom, TextBoxPlacement.CLOSER_ZOOM) and player.cam_pos.x > home.x + 20.0, "講重點時鏡頭靠近說話的人 %s ×%.2f" % [player.cam_pos, player.cam_zoom])
+			check(TextBoxPlacement.first_free(player._dialogue.box_candidates(), TextBoxPlacement.protected_rects(player._reading_actors(), player.cam_pos, player.cam_zoom, Vector2(640, 360)), Story.framing.safe_rect()) >= 0, "靠近後對話框不蓋住人")
+		elif case == "reduced":
+			await frames(30)
+			check(player.cam_pos == home and player.cam_zoom == 1.0, "減少動態時鏡頭不動")
+		player._advance_requested = true
+		check(await _wait_until(func() -> bool: return player._dialogue.visible and player._dialogue._text.get_parsed_text().replace("\u2060", "").contains("下一句"), 300), "%s：講完接下一句" % case)
+		check(await _wait_until(func() -> bool: return player.cam_pos.is_equal_approx(home) and is_equal_approx(player.cam_zoom, 1.0), 300), "%s：鏡頭回到原位 %s ×%.2f" % [case, player.cam_pos, player.cam_zoom])
+		player.skip()
+		await _wait_finished(&"test_closer", 120)
+	Settings.set_reduce_ui_motion(was_reduced)
+	check(CutsceneChecker.text_box_problems("closer", scene).is_empty(), "靠近的位置通過靜態檢查 %s" % CutsceneChecker.text_box_problems("closer", scene))
+	var nobody := {"steps": cast.slice(0, 2) + [{"do": "say", "speaker": "old_k", "text": "重點。", "closer": true}]}
+	check(not CutsceneChecker.text_box_problems("closer", nobody).is_empty(), "要靠近的人不在舞台上會被擋下")
 
 
 func _test_skip() -> void:
