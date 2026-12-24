@@ -69,6 +69,8 @@ func run() -> void:
 func _show_part(id: String, scene: Dictionary) -> void:
 	await clear_enemies()
 	Fx.marks().clear()
+	for left_over in level.find_children("*", "HandCart", true, false):  # 上一段留下的推車會撞進下一段
+		left_over.queue_free()
 	player.loadout.select(player.loadout.equip(load("res://data/weapons/pistol.tres") as WeaponData))
 	player.loadout.refill_all()
 	_protect()

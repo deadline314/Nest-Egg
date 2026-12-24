@@ -491,7 +491,7 @@ func _physics_process(delta: float) -> void:
 	_update_weapon_light(delta)
 	if _watching and state in [State.NORMAL, State.DASH]:
 		state = State.NORMAL
-		velocity.x = move_toward(velocity.x, 0.0, tuning.ground_deceleration * delta)
+		velocity.x = move_toward(velocity.x, 0.0, (tuning.ground_deceleration if is_on_floor() else tuning.air_deceleration) * delta)  # 人還在空中就照拋物線落下，不會懸空煞車
 		_apply_gravity(delta)
 		move_and_slide()
 		return

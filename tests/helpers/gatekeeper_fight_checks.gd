@@ -116,6 +116,8 @@ static func _forget(suite: EnemySuiteBase) -> void:
 	PadInput.release(&"interact")
 	suite.check(boss.phase == JanusBoss.CLOSING and GameState.has_flag(&"ch3_janus_comm_broken"), "that starts the last stage and is kept")
 	var front := boss.facing
+	player.set_physics_process(true)  # 前面為了站定停掉的
+	await _until(suite, func() -> bool: return not player.is_on_floor(), 1200)  # 頓幀照真實時間算，無頭測試的影格跑得比較快
 	await _until(suite, func() -> bool: return player.is_on_floor(), 120)
 	var aside := (player.global_position.x - boss.global_position.x) * front
 	suite.check(aside > 70.0, "the jerk throws her down in front of the gate, not between the viewer and the man behind the glass (%.0f)" % aside)

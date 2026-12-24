@@ -259,7 +259,7 @@ func _test_minions_step_aside() -> void:
 	var chasers: Array[Enemy] = [spawn("res://data/enemies/collector_gunner.tres", 10.2), spawn(SWEEPER, 9.6)]
 	var boss := _meet(WATCHDOG, 20.0) as PatternBoss
 	check(await _wait_playing(boss, true, 90), "the watchdog makes an entrance with others around")
-	await physics_frames(75)
+	await physics_frames(95)  # 她被打離地時會照拋物線多飄一點，讓他們有時間走完
 	for other in chasers:
 		var gap := absf(other.global_position.x - level.player.global_position.x)
 		check(gap >= Enemy.GIVE_WAY_GAP - 4.0 and gap < 120.0, "%s stands aside (%.0f px away)" % [other.data.id, gap])
