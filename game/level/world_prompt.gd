@@ -319,7 +319,7 @@ func _process(delta: float) -> void:
 		_alpha = 0.0
 		_nudge_target = Vector2.ZERO
 		return
-	var near := enabled and not _already_known() and _player_near(false)
+	var near := enabled and not _already_known() and _player_near(false) and not _out_of_shot()
 	if near and not once.is_empty() and _alpha >= 0.99:
 		_read += delta
 		if _read >= HudRules.timing("board_taught_seconds"):
@@ -371,6 +371,12 @@ func _presentation_blocked() -> bool:
 	return get_tree().paused or GameplayLock.is_locked() or Story.is_cinematic_active() or DialogueLayer.radio_visible()
 
 
+## 鏡頭正帶去看別的地方（例如頭目的樣子）：不在畫面裡的東西不把提示黏在畫面邊上。
+func _out_of_shot() -> bool:
+	var camera := get_viewport().get_camera_2d() as LevelCamera
+	return camera != null and camera.is_looking_away_from(global_position)
+
+
 ## blocked：畫面是不是被別的東西佔著；這一格已經確認沒有時傳 false，不必再問一次。
 func _player_near(blocked := _presentation_blocked()) -> bool:
 	# A modal owns interaction; the invitation to start another action should fade
@@ -389,7 +395,7 @@ func _player_near(blocked := _presentation_blocked()) -> bool:
 	if player != null and player.has_method(&"is_watching") and player.call(&"is_watching"):
 		return false
 	# 手上舉著東西時只教怎麼丟；地上東西的說明等手空了再出（NE-612）。
-	if text_kind == &"pickup" and player is Player and (player as Player).carry.held != null:
+	if text_kind == &"pickup" and (HudRules.boss_fight or player is Player and (player as Player).carry.held != null):
 		return false
 	var in_reach: bool = reach_check.call() if reach_check.is_valid() \
 			else player != null and player.global_position.distance_to(global_position - offset) <= radius

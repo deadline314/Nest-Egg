@@ -239,6 +239,7 @@ def _bindings(source):
     entries = {
         "ledger_box": ("object", "NE-240", "pawnshop locked ledger box", location("pawnshop", 53, 19), "inspect the lock without opening the ledger"),
         "umbrella_stand": ("object", "NE-178", "pawnshop umbrella stand", location("pawnshop", 69, 19), "optional look and short revisit"),
+        "duty_roster": ("object", "NE-606", "warehouse guard duty roster", location("warehouse", 12, 48), "optional read"),
         "pump_service": ("object", "NE-240", "warehouse pump casing switch", location("warehouse", 86, 48), "optional casing service, independent of the flood gate"),
         "dinner": ("map_scene", "ST-9/ST-16/ST-22", "P06 safe exit -> ch1_pawnshop kitchen dinner", location("pawnshop", 82, 19), "real prologue safe exit and split bubble continuation"),
         "brief": ("npc", "ST-9/ST-22", "ch1_rooftop Egret talks", location("rooftop", 54, 49), "bind complete briefing"),
@@ -725,6 +726,8 @@ def _optional(source):
         ("rin", "拿著傘是要怎麼開槍？")), binding="umbrella_stand", mode="radio")
     source.add("ch1_t_umbrella_stand_revisit", "O02", (("rin", "拿著傘是要怎麼開槍？"),),
                binding="umbrella_stand", mode="radio")
+    # 守衛的值班表（NE-606）：貼在倉庫進門的牆上，主動看才讀得到。
+    source.add("ch1_t_duty_roster", "O02", (("label", "牆上貼著今晚的值班表，早上六點那一格寫著吹哨放飯。"),), binding="duty_roster", mode="radio")
     source.add("ch1_t_lamp_voice_prompt", "O03", (("lamp", "幹嘛？我還在啊。"),),
         binding="voice", when=all_of(flag("ch1_recording_heard"), negate(flag("ch1_lamp_voice_asked"))),
         options=(Option("ask", "問燈為什麼像錄音", "ch1_t_lamp_voice_first", "錄音的聲音跟他很像。", intent=(set_flag("ch1_voice_accepted"),)),

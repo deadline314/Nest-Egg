@@ -38,6 +38,11 @@ ALPHA_FLOOR = 40
 WHITE_KNEE = 150.0    # 亮度（RGB 最大值）超過這裡的部分減半
 JOINT_DISC = 34       # 每段腿在關節多留的圓盤半徑（設計圖像素），比關節的圓軸大一點
 BODY_PIVOT = (700, 400)
+# 耳朵各一片（NE-606 第二段牠用聽的，耳朵要先轉）：基部壓在頭上，頭骨線以上的部分從頭上拿掉，轉開才不會露出兩隻。
+EAR_POLY = [(1126, 112), (1125, 142), (1155, 143), (1167, 145), (1189, 118), (1186, 94), (1176, 50), (1156, 48), (1139, 88)]
+FAR_EAR_POLY = [(1180, 92), (1184, 116), (1198, 120), (1213, 118), (1213, 66), (1200, 58)]
+EAR_CUT = [(1090, 40), (1126, 113), (1160, 108), (1187, 110), (1213, 117), (1230, 40)]
+EAR_PIVOT, FAR_EAR_PIVOT = (1153, 126), (1198, 112)
 HEAD_PIVOT, TAIL_PIVOT, TURRET_PIVOT, MUZZLE = (1140, 228), (430, 353), (927, 205), (1048, 157)
 FRONT = [("front_upper", (947, 402)), ("front_lower", (845, 571)), ("front_paw", (835, 797)), (None, (900, 880))]
 REAR = [("rear_thigh", (494, 410)), ("rear_shank", (430, 579)), ("rear_meta", (319, 643)), ("rear_paw", (256, 790)), (None, (300, 880))]
@@ -171,6 +176,22 @@ def states() -> dict:
         "strain": {"root": {"bob_amp": 0.0, "bob_freq": 1.0}, "stance": {"front": [7.0, 0.0], "rear": [-6.0, 0.0]},
                    "channels": [ch("chest", "x", 2.0, 0.4, 17.0), ch("chest", "y", 2.5), ch("hip", "y", 3.0), ch("chest", "rot", 0.05), ch("head", "rot", -0.12, 0.03, 9.0),
                                 ch("tail", "rot", -0.35, 0.04, 11.0)]},
+        # 頸圈被鍊子吊在橫梁邊（NE-606）：前半身懸空、前腳離地亂蹬，後腳撐著地發抖，頭被往上扯。
+        "caught": {"root": {"bob_amp": 0.0, "bob_freq": 1.0}, "stance": {"front": [9.0, -20.0], "rear": [5.0, 0.0]},
+                   "channels": [kc("chest", "y", [[0, 0], [0.12, -20.0], [0.24, -15.0], [0.4, -17.0]], 0.8, 5.3), kc("chest", "x", [[0, 0], [0.2, -5.0]], 0.7, 3.7),
+                                kc("chest", "rot", [[0, 0], [0.12, -0.5], [0.3, -0.42]], 0.03, 4.1), kc("hip", "y", [[0, 0], [0.2, 4.0]], 0.5, 6.1), ch("hip", "rot", -0.2),
+                                kc("neck", "rot", [[0, 0], [0.1, -0.5], [0.3, -0.3]], 0.05, 3.1), kc("head", "rot", [[0, 0], [0.1, -0.5], [0.35, -0.2]], 0.16, 2.3),
+                                ch("jaw", "rot", 0.24, 0.1, 3.3), ch("tail", "rot", 0.3, 0.25, 4.7), ch("front_paw", "rot", 0.4, 0.3, 4.3), ch("far_front_paw", "rot", 0.4, 0.3, 4.9)]},
+        # 聽到哨子坐下（NE-606）：臀部著地、前腳打直、抬頭看人，尾巴慢慢掃。
+        "sit": {"root": {"bob_amp": 0.0, "bob_freq": 0.4}, "stance": {"front": [-3.0, 0.0], "rear": [13.0, 0.0]},
+                "channels": [kc("hip", "y", [[0, 0], [0.35, 21.0]], 0.2, 0.3), kc("hip", "x", [[0, 0], [0.35, 5.0]], 0.0, 1.0), kc("chest", "rot", [[0, 0], [0.35, -0.5]], 0.01, 0.3),
+                             kc("chest", "y", [[0, 0], [0.35, 1.0]], 0.4, 0.3), kc("neck", "rot", [[0, 0], [0.4, 0.2]], 0.02, 0.3), kc("head", "rot", [[0, 0], [0.4, 0.24]], 0.03, 0.4),
+                             ch("jaw", "rot", 0.12, 0.05, 2.1), ch("tail", "rot", 0.5, 0.3, 1.3)]},
+        # 被鐵捲門壓在底下（NE-606）：胸臀貼地、四腳攤開，頭抬起來掙扎，尾巴拍地。
+        "pinned": {"root": {"bob_amp": 0.0, "bob_freq": 1.0}, "stance": {"front": [14.0, 0.0], "rear": [-12.0, 0.0]},
+                   "channels": [kc("chest", "y", [[0, 0], [0.08, 19.0], [0.2, 16.0], [0.35, 18.0]], 1.1, 2.9), kc("hip", "y", [[0, 0], [0.1, 21.0]], 0.7, 2.3),
+                                ch("chest", "x", 0.0, 0.8, 5.3), kc("neck", "rot", [[0, 0], [0.12, 0.35], [0.6, -0.1]], 0.12, 1.7), kc("head", "rot", [[0, 0], [0.1, 0.4], [0.6, -0.2]], 0.2, 2.1),
+                                ch("jaw", "rot", 0.2, 0.12, 3.1), ch("tail", "rot", 0.5, 0.35, 3.7)]},
         # ── 一次性的動作（keys＝[[秒, 值], …]，關鍵之間緩入緩出）──
         # 被鍊子扯回：頸被往後拽（頭往上後甩）、胸往後頓、前腳往後打滑、臀下沉，之後甩頭站穩。
         "yanked": {"root": {"bob_amp": 0.0, "bob_freq": 1.0}, "stance": {"front": [-4.0, 0.0], "rear": [0.0, 0.0]},
@@ -291,7 +312,9 @@ def main() -> None:
     mouth = design.copy()
     inner = jaw & ~grow(~jaw, 2)
     mouth[:, :, :3][inner] = MOUTH_COLOR
-    textures["head"] = save_part("head", mouth, head, HEAD_PIVOT)
+    textures["head"] = save_part("head", mouth, head & ~polygon(shape, EAR_CUT), HEAD_PIVOT)
+    textures["ear"] = save_part("ear", design, polygon(shape, EAR_POLY) & head, EAR_PIVOT)
+    textures["far_ear"] = save_part("far_ear", design, polygon(shape, FAR_EAR_POLY) & head & ~polygon(shape, EAR_POLY), FAR_EAR_PIVOT)
     textures["jaw"] = save_part("jaw", design, jaw | (disc(shape, JAW_PIVOT, 10) & head), JAW_PIVOT)
     textures["tail"] = save_part("tail", design, fin | (disc(shape, TAIL_HINGE, 14) & tail), TAIL_PIVOT)
     textures["tail_tip"] = save_part("tail_tip", design, paddle | (disc(shape, TAIL_HINGE, 14) & tail), TAIL_HINGE)
@@ -318,7 +341,10 @@ def main() -> None:
     parts.append({"name": "turret", **textures["turret"], "pos": world(TURRET_PIVOT, BODY_PIVOT), "parent": "body", "z": 1, "aim": 1.0,
                   "recoil": [-1.2, 0.0], "muzzle": world(MUZZLE, TURRET_PIVOT)})
     parts.append({"name": "neck", **textures["neck"], "pos": world(NECK_BASE, BODY_PIVOT), "parent": "body", "z": 2})
-    parts.append({"name": "head", **textures["head"], "pos": world(HEAD_PIVOT, NECK_BASE), "parent": "neck", "z": 0})
+    head_at = textures["head"]["pivot"]
+    parts.append({"name": "head", **textures["head"], "eye": [head_at[0] + 120, head_at[1] - 57], "pos": world(HEAD_PIVOT, NECK_BASE), "parent": "neck", "z": 0})
+    parts.append({"name": "far_ear", **textures["far_ear"], "pos": world(FAR_EAR_PIVOT, HEAD_PIVOT), "parent": "head", "z": -1})
+    parts.append({"name": "ear", **textures["ear"], "pos": world(EAR_PIVOT, HEAD_PIVOT), "parent": "head", "z": 1})
     parts.append({"name": "jaw", **textures["jaw"], "pos": world(JAW_PIVOT, HEAD_PIVOT), "parent": "head", "z": 1})
     add_leg("", FRONT, (0, 0), 3, None)
     add_leg("", REAR, (0, 0), 3, None)

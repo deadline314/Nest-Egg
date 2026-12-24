@@ -64,6 +64,8 @@ const VOICES := &"bubble_voices"
 const VOICE_OF := &"voice_of"
 ## 說話的東西不在畫面裡：這個記號是它在哪一邊（-1 左、1 右），0 是看得到。看不到人的話要寫出是誰說的。
 const VOICE_SIDE := &"voice_side"
+## 人在門後面、看不到，但聲音的位置在畫面裡：一樣要寫出是誰說的。
+const VOICE_NAMED := &"voice_named"
 const READ_TAIL := 0.9
 var _speeches: Array[LineSpeech] = []
 
@@ -502,6 +504,24 @@ func _drifted(bubble: Dictionary, box: Rect2) -> bool:
 	return absf(box.get_center().x - head.x) > MAX_DRIFT + box.size.x * 0.5 or box.position.y > head.y
 
 
+## 地圖 JSON 的 voices：[{"cell": [欄, 列], "speaker": 講者 id}]，門後面看不到的人從那一格說話（NE-606）。壞掉的項目記錄後略過。
+static func voices_from_layout(value: Variant, layout: LevelLayout, where: String) -> Array[Node2D]:
+	var voices: Array[Node2D] = []
+	for entry: Variant in (value if value is Array else []):
+		var cell: Variant = entry.get("cell") if entry is Dictionary else null
+		if not cell is Array or (cell as Array).size() != 2 or str(entry.get("speaker", "")).is_empty():
+			push_error("[MapBubbles] %s 的 voices 有一項不是 {cell: [欄, 列], speaker: 講者}，略過：%s" % [where, entry])
+			continue
+		var voice := Node2D.new()
+		voice.position = layout.cell_to_feet(int(cell[0]), int(cell[1]))
+		voice.set_meta(LISTENED, true)
+		voice.set_meta(VOICE_NAMED, true)
+		voice.set_meta(VOICE_OF, str(entry["speaker"]))
+		voice.add_to_group(VOICES)
+		voices.append(voice)
+	return voices
+
+
 ## 頭頂正上方往上疊（越過跟著主角的 HUD 與提示），再試頭的左右兩側。
 func _near_candidates(natural: Rect2) -> Array[Rect2]:
 	var result: Array[Rect2] = []
@@ -552,6 +572,10 @@ func _draw() -> void:
 			draw_set_transform(box.position, 0.0, Vector2.ONE * unit)
 			draw_string(_font, Vector2(PADDING.x, -NAME_GAP), str(bubble["name"]), HORIZONTAL_ALIGNMENT_LEFT, -1.0, WorldText.font_size(&"ambient"), Color(UiStyle.color(&"accent"), alpha))
 		else:
+			if target != null and target.has_meta(VOICE_NAMED):
+				draw_set_transform(box.position, 0.0, Vector2.ONE * unit)
+				draw_string(_font, Vector2(PADDING.x, -NAME_GAP), str(bubble["name"]), HORIZONTAL_ALIGNMENT_LEFT, -1.0, WorldText.font_size(&"ambient"), Color(UiStyle.color(&"accent"), alpha))
+				draw_set_transform_matrix(Transform2D.IDENTITY)
 			var head: Vector2 = bubble["pos"] + Vector2(0.0, -HEAD_HEIGHT + 2.0)
 			var tip := Vector2(clampf(head.x, box.position.x + 6.0 * unit, box.end.x - 6.0 * unit), box.end.y)
 			draw_line(tip, head if head.y > tip.y + 2.0 * unit else tip + Vector2(0.0, TAIL * unit), line_ink, unit)

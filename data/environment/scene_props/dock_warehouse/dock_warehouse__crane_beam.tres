@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PropData" format=3]
+
+[ext_resource type="Script" path="res://data/scripts/prop_data.gd" id="1_prop"]
+
+[resource]
+script = ExtResource("1_prop")
+id = &"dock_warehouse__crane_beam"
+display_name = "放低的吊車橫梁"
+texture = "res://art/environment/scene_props/dock_warehouse/dock_warehouse__crane_beam.png"
+size = Vector2(72, 150)
+category = &"scene"
+platform = Rect2(0, 136, 72, 6)
+impacts = PackedStringArray("metal")

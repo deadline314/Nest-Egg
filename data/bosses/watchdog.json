@@ -1,49 +1,38 @@
 {
   "_doc": "看門狗 CERBERUS 的打法（NE-253，NE-483 改節奏、轉換與環境）。格式見 design/15-combat-feel/BOSS_FIGHTS.md 第 5 節；部位大小與骨頭在 data/enemies/watchdog.tres 的 hurt_parts。",
   "wake_range": 260,
-  "phase_gate": true,
-  "leash": {"length": 120, "retreat": 1.0, "front": 58, "runup": 36},
-  "poses": {"yanked": "yanked", "crash": "crash", "environment": "knocked", "landing": "landing", "dying": "dying", "phase_shift": "phase_shift", "intro": "intro"},
-  "environment": {"stagger": 2.4, "_doc": "倒地與撞暈的提示文字（ST-66 依故事線定案）：貨箱砸倒不加字，背部的橙色標記已經交代；鍊子斷後第一次撞牆撞暈接一句，和鍊子斷時那句拆成兩個時機。", "crash_toast": "撞到了，就是現在。", "crash_toast_ja": "ぶつかった。今だ。", "crash_toast_en": "It hit the wall. Now!"},
+  "custom_kinds": ["over", "under", "seek", "chase", "dart"],
+  "hooks": {"_doc": "home_tile：底座在哪一欄；beam_prop：放低的橫梁；chain_per_turn：每繞一圈少走多少像素；shutter_tile：門口的鐵捲門。", "home_tile": 63, "beam_prop": "dock_warehouse__crane_beam", "chain_per_turn": 24, "shutter_tile": 10},
+  "leash": {"length": 226, "retreat": 1.0, "front": 58, "runup": 36},
+  "poses": {"yanked": "yanked", "crash": "crash", "environment": "knocked", "landing": "landing", "caught": "caught", "dying": "dying", "pinned": "pinned", "sit": "sit", "asleep": "dormant", "bite": "bark", "phase_shift": "phase_shift", "intro": "intro"},
+  "environment": {"stagger": 2.4},
   "defeat": {"gate_channel": "watchdog_gate", "unlock_text": "隔牆升起了", "unlock_text_ja": "隔壁が上がった。", "unlock_text_en": "The wall is up."},
   "moves": {
     "lunge": {"kind": "lunge", "telegraph": 0.7, "recover": 0.5, "weight": 1.0, "pose_windup": "leap_windup", "pose_act": "run",
       "params": {"speed": 330, "max_distance": 176, "overshoot": 20, "stagger": 1.4, "yank_push": 160}},
-    "lunge_twice": {"kind": "lunge", "telegraph": 0.55, "recover": 0.2, "weight": 1.0, "repeat": true, "pose_windup": "leap_windup", "pose_act": "run",
-      "params": {"speed": 380, "max_distance": 200, "overshoot": 28, "stagger": 0.9, "stagger_on_end": true}},
-    "rampage": {"kind": "lunge", "telegraph": 0.95, "recover": 0.6, "weight": 1.4, "pose_windup": "leap_windup", "pose_act": "run",
-      "params": {"speed": 360, "max_distance": 420, "until_wall": true, "crash_stagger": 1.8, "front": 46}},
+    "over": {"kind": "over", "telegraph": 0.75, "recover": 0.45, "weight": 1.0, "repeat": true, "pose_windup": "leap_windup", "pose_act": "leap", "pose_recover": "landing", "params": {"back_speed": 90}},
+    "under": {"kind": "under", "telegraph": 0.6, "recover": 0.4, "weight": 1.0, "repeat": true, "pose_windup": "leap_windup", "pose_act": "run", "params": {"speed": 340, "overshoot": 24}},
     "burst": {"kind": "burst", "telegraph": 0.6, "recover": 0.4, "weight": 1.0, "pose_windup": "burst_windup", "pose_act": "burst",
       "params": {"count": 3, "interval": 0.14, "lock": 0.25, "projectile": "watchdog_burst"}},
     "bark": {"kind": "bark", "telegraph": 0.8, "recover": 0.5, "weight": 1.0, "pose_windup": "fan_windup", "pose_act": "fan_windup", "pose_recover": "bark",
       "params": {"projectile": "watchdog_bark", "break_part": "head", "break_hits": 3, "break_stagger": 1.2}},
     "missiles": {"kind": "missiles", "telegraph": 1.0, "recover": 0.6, "weight": 1.0, "pose_windup": "fan_windup", "pose_act": "burst", "pose_recover": "missile_recoil",
       "params": {"count": 3, "spacing": 40, "radius": 22, "damage": 1, "source": "watchdog_missile", "drop": ["watchdog_missile", 0.62, 1.0]}},
-    "siege": {"kind": "missiles", "telegraph": 1.0, "recover": 0.35, "weight": 1.2, "pose_windup": "fan_windup", "pose_act": "burst", "pose_recover": "missile_recoil",
-      "params": {"count": 3, "spacing": 40, "radius": 22, "damage": 1, "source": "watchdog_missile", "drop": ["watchdog_missile", 0.62, 1.0], "next": "lunge"}},
-    "pounce": {"kind": "pounce", "telegraph": 0.8, "recover": 0.3, "weight": 1.0, "pose_windup": "leap_windup", "pose_act": "leap",
-      "params": {"projectile": "watchdog_bark", "stagger": 1.0}}
+    "seek": {"kind": "seek", "telegraph": 0.62, "recover": 0.7, "weight": 1.0, "repeat": true, "pose_windup": "idle", "pose_act": "run", "params": {"speed": 400}},
+    "dart": {"kind": "dart", "telegraph": 0.55, "recover": 0.1, "weight": 1.0, "repeat": true, "pose_windup": "leap_windup", "pose_act": "leap", "params": {"speed": 380, "lift": 210}},
+    "chase": {"kind": "chase", "telegraph": 0.5, "recover": 0.3, "weight": 1.0, "repeat": true, "pose_windup": "leap_windup", "pose_act": "run", "params": {"speed": 190, "limp": 0.84, "seeing": 1.18}}
   },
   "phases": [
-    {"until": 0.6, "moves": ["lunge", "burst", "bark"], "speed": 1.0, "cooldown_scale": 1.0, "armored": true, "leashed": true},
-    {"until": 0.3, "moves": ["lunge", "bark", "missiles", "siege"], "speed": 1.1, "cooldown_scale": 1.35, "armored": true, "leashed": true, "weapon": "", "hide_parts": ["turret"],
-      "shift_time": 1.6, "shift_pose": "phase_shift", "shift_blast": "turret",
-      "enter_toast": "槍臂壞了，換肩上的飛彈了。", "enter_toast_ja": "銃腕が壊れた。今度は肩のミサイルだ。", "enter_toast_en": "Its gun arm broke. Now it's using the shoulder missiles."},
-    {"until": 0.0, "moves": ["rampage", "lunge_twice", "bark", "missiles", "pounce"], "speed": 1.25, "cooldown_scale": 0.75, "armored": true, "leashed": false, "weapon": "", "hide_parts": ["turret"],
-      "shift_time": 1.8, "shift_pose": "strain",
-      "enter_toast": "鍊子斷了，牠要衝過來了。", "enter_toast_ja": "鎖が切れた。突っ込んでくる。", "enter_toast_en": "The chain broke. It's going to charge."}
+    {"ends_on": "collar", "until": 0.0, "moves": ["over", "under", "lunge", "burst", "bark"], "speed": 1.0, "cooldown_scale": 0.6, "armored": true, "leashed": true},
+    {"ends_on": "dock", "until": 0.0, "moves": ["seek", "burst"], "speed": 1.0, "cooldown_scale": 1.0, "armored": true, "leashed": true, "shift_time": 1.8, "shift_pose": "phase_shift"},
+    {"until": 0.0, "moves": ["chase"], "speed": 1.0, "cooldown_scale": 0.2, "armored": true, "leashed": false, "shift_time": 2.4, "shift_pose": "knocked"}
   ],
-  "habits": {
-    "close_range": 72,
-    "far_range": 300,
-    "close": ["bark"],
-    "mid": ["lunge", "lunge_twice", "rampage", "pounce", "siege"],
-    "far": ["burst", "missiles", "rampage", "pounce"],
-    "after_yank": ["burst", "missiles", "bark"]
-  },
+  "habits": {"close_range": 72, "far_range": 300, "close": ["bark"], "mid": ["lunge"], "far": ["burst", "missiles"], "after_yank": ["burst", "missiles", "bark"]},
   "parts": {
+    "collar": {"open": "tag:collar_out", "closed": "armor", "health": 14},
     "head": {"open": "move:bark", "closed": "armor"},
-    "gun_arm": {"open": "move:burst", "closed": "armor", "gone_from_phase": 2, "close_in_stagger": true},
-    "back_power": {"open": "stagger", "closed": "hidden"}
+    "gun_arm": {"open": "move:burst", "closed": "armor", "health": 9, "hide": ["turret"], "off": ["burst"], "add": ["missiles"]},
+    "front_leg": {"open": "always", "health": 16, "hide": ["front_lower"]},
+    "back_power": {"open": "tag:pinned", "closed": "hidden", "health": 16}
   }
 }

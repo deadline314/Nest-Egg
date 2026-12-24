@@ -21,18 +21,12 @@ func run() -> void:
 	await _test_boss_combat_notices()
 	_test_framework_extensions()
 	await _test_watchdog_habits()
+	await WatchdogFightChecks.run(self)
 	await _test_watchdog_leash_yank()
 	await _test_watchdog_keeps_run_up()
-	await _test_watchdog_phases()
 	await _test_watchdog_missiles_dodgeable()
-	await _test_watchdog_melee_windows()
-	await _test_watchdog_rhythm()
-	await _test_watchdog_airborne_shift()
-	await _test_watchdog_chain_snap()
-	await _test_watchdog_rampage_crash()
 	await _test_watchdog_crate()
 	_test_watchdog_paws_grounded()
-	await _test_watchdog_phase_gate()
 	await _test_hit_box_offset()
 	_test_white_armor_light_cap()
 	await _test_spoken_boss_hint()
@@ -41,7 +35,8 @@ func run() -> void:
 
 
 func _test_data() -> void:
-	check_enemy_data(ALL, [&"sweeper_shot", &"sweeper_contact", &"collector_shot", &"collector_gunner_contact", &"collector_brute_contact", &"watchdog_contact", &"ch1_inspector_contact", &"ch1_inspector_grab"])
+	check_enemy_data(ALL, [&"sweeper_shot", &"sweeper_contact", &"collector_shot", &"collector_gunner_contact", &"collector_brute_contact", &"ch1_inspector_contact", &"ch1_inspector_grab"])
+	check(DefeatCodex.has_card(&"watchdog_contact"), "the watchdog has a defeat card (without advice, NE-606)")
 	for path in ALL:
 		var data := load(path) as EnemyData
 		check(CharacterSounds.name_for(data.id, &"death") != &"", "%s has a death sound through its profile" % data.id)
@@ -186,18 +181,14 @@ func _test_boss_combat_notices() -> void:
 		Story.set_language(language)
 		notices.clear()
 		EventBus.toast_requested.connect(record)
-		dog._armor_hinted = false
 		dog._on_blocked(hit)
 		dog._on_blocked(hit)
 		warden._phase_shift_enter()
 		reclaimer._phase_shift_enter()
 		EventBus.toast_requested.disconnect(record)
-		var expected := {"zh": "裝甲打不穿", "ja": "装甲に弾かれた", "en": "armor blocked it"}
-		check(notices.size() == 3 and notices[0].contains(expected[language]),
-				"%s emits a usable armor hint exactly once" % language)
-		check(notices.size() == 3 and notices[1].begins_with(warden.data.display_name_for(language))
-				and notices[2].begins_with(reclaimer.data.display_name_for(language)),
-				"%s phase notices use the same names as the boss bars" % language)
+		check(notices.size() == 2 and notices[0].begins_with(warden.data.display_name_for(language))
+				and notices[1].begins_with(reclaimer.data.display_name_for(language)),
+				"%s phase notices use the same names as the boss bars, and the watchdog explains nothing" % language)
 	Story.set_language(original)
 	await end_level(level)
 
@@ -223,9 +214,6 @@ func _test_boss_display_language() -> void:
 			"the original watchdog notice follows the active locale")
 	check(janus.unlock_message_for("en").contains("The gate is open.") and janus.unlock_message_for("ja").contains("ゲートが開いた"),
 			"Janus's completed repair pin uses the gate notice in both locales")
-	check(BossPattern.phase_message_for(watchdog.phases[1], "en").contains("shoulder missiles")
-			and BossPattern.phase_message_for(watchdog.phases[2], "ja").contains("鎖が切れた"),
-			"the two watchdog transitions explain their new attacks in the active language")
 	check(BossPattern.phase_message_for(janus.phases[1], "en").contains("rewind")
 			and BossPattern.phase_message_for(janus.phases[1], "ja").contains("戻り始めた"),
 			"the gatekeeper's second stage names its new rewind scan in the active language")
@@ -233,8 +221,8 @@ func _test_boss_display_language() -> void:
 	check(BossPattern.phase_message_for(yong.phase_list("subdue")[0], "en").is_empty()
 			and BossPattern.phase_message_for(yong.phase_list("revived")[0], "ja").contains("立ち上がった"),
 			"Yong's stages say what just happened and never what to do")
-	check(BossPattern.phase_message_for(watchdog.phases[0], "en").is_empty()
-			and BossPattern.phase_message_for(watchdog.phases[1], "zh") == watchdog.phases[1]["enter_toast"],
+	check(BossPattern.phase_message_for(watchdog.phases[1], "en").is_empty()
+			and BossPattern.phase_message_for(janus.phases[1], "zh") == janus.phases[1]["enter_toast"],
 			"quiet phases stay quiet and Traditional Chinese keeps the authored warning")
 	var damaged := BossPattern.parse({"bar_name": "原名", "bar_name_ja": 3, "bar_name_en": "Fallback"}, "boss-language-fixture", true)
 	check(damaged.bar_name_for("ja", "") == "Fallback" and damaged.errors[0].contains("bar_name_ja"),
@@ -249,11 +237,6 @@ func _test_watchdog_pattern_data() -> void:
 	for id: StringName in pattern.moves:
 		kinds[pattern.moves[id]["kind"]] = true
 	check(kinds.size() >= 4, "the watchdog mixes at least four kinds of attack: %s" % [kinds.keys()])
-	for i in pattern.phases.size():
-		var phase_kinds := {}
-		for id: StringName in pattern.phases[i]["moves"]:
-			phase_kinds[pattern.moves[id]["kind"]] = true
-		check(phase_kinds.size() >= 3, "phase %d offers three different kinds of attack" % [i + 1])
 	check(pattern.leash_length > 0.0 and pattern.gate_channel == &"watchdog_gate", "the watchdog is chained and opens its gate")
 	# 動作是看門狗自己的：引用的每個姿勢都是四足零件外觀（art/creatures/watchdog.json）裡的狀態。
 	var states: Dictionary = RigLibrary.load_json(PartCreature.PATH % "watchdog").get("states", {})
@@ -316,14 +299,16 @@ func _spawn_dog() -> PatternBoss:
 	return dog
 
 
-## 攻擊習慣：太近就吠、地盤裡撲咬、地盤外開槍（第二階段改叫飛彈）；每種難度的預兆都至少 0.5 秒。
+## 攻擊習慣：太近就吠、地盤裡撲咬、地盤外開槍（槍被打掉就改叫飛彈）；每種難度的預兆都至少 0.5 秒。
 func _test_watchdog_habits() -> void:
 	await open_level(DOG_TILE - 20.0)
 	var dog := await _spawn_dog()
 	dog.set_physics_process(false)
-	var cases := [[DOG_TILE + 2.0, 0, &"bark"], [DOG_TILE + 7.0, 0, &"lunge"], [DOG_TILE + 18.0, 0, &"burst"], [DOG_TILE + 18.0, 1, &"missiles"]]
+	var cases := [[DOG_TILE + 2.0, 0, &"bark"], [DOG_TILE + 7.0, 0, &"lunge"], [DOG_TILE + 22.0, 0, &"burst"], [DOG_TILE + 22.0, 0, &"missiles"]]
 	for entry: Array in cases:
 		dog.call(&"_apply_phase", int(entry[1]), false)
+		if entry[2] == &"missiles":
+			dog.break_part(&"gun_arm")  # 槍被打掉，遠的改叫飛彈
 		place_player(float(entry[0]))
 		await physics_frames(1)
 		dog.set("_last_move", &"")
@@ -368,7 +353,7 @@ func _test_watchdog_keeps_run_up() -> void:
 	await end_level(level)
 
 
-## 鍊子：玩家站在鍊子盡頭外，撲咬停在盡頭、被扯回並硬直；背部電源只在硬直時打開，打中算 2.5 倍弱點；之後先換招。
+## 鍊子：玩家站在鍊子盡頭外，撲咬停在盡頭、被扯回並硬直；之後先退回去、換一招。
 func _test_watchdog_leash_yank() -> void:
 	await open_level(DOG_TILE - 20.0)
 	var dog := await _spawn_dog()
@@ -381,48 +366,14 @@ func _test_watchdog_leash_yank() -> void:
 	var hurt: Array = []
 	var on_hurt := func(info: DamageInfo) -> void: hurt.append(info.source_id)
 	level.player.health.damaged.connect(on_hurt)
-	var back: Hurtbox = null
-	for part in dog.hurtbox.parts:
-		if part.part_id == &"back_power":
-			back = part
-	check(back != null and not back.enabled, "the back power source is closed while the watchdog stands")
 	dog.set("_move_id", &"lunge")
 	dog.fsm.transition(&"windup")
 	var yanked := await wait_state(dog, &"yanked", 150)
 	check(yanked, "a lunge that hits the end of the chain yanks the watchdog back")
 	check(dog.global_position.x <= reach + 4.0, "the lunge stops at the chain's end (%.0f <= %.0f)" % [dog.global_position.x, reach])
 	check(hurt.is_empty() or not hurt.has(&"watchdog_contact") or level.player.global_position.x <= reach + 8.0, "the lunge never passes the chain's end: %s" % [hurt])
-	await physics_frames(2)
-	check(back.enabled, "the back power source opens while it is yanked")
-	var aim := back.center()
-	var hits: Array = []
-	var record := func(info: DamageInfo) -> void: hits.append([info.part, info.amount, info.weak_hit])
-	dog.health.damaged.connect(record)
-	# 玩家站在牠前方的地上：子彈從低處斜向上、從頭底下穿過，射向發橙光的背部電源（槍臂硬直時垂下，不擋）。
-	var front := float(dog.facing)
-	# 被扯回時牠還在往後滑：子彈飛行的這幾格先停住牠，量的是命中位置，不是追不追得上。
-	var origin := aim + Vector2(front * 70.0, 24.0)
-	dog.set_physics_process(false)
-	var deflected: Array = []
-	var on_deflect := func(info: DamageInfo) -> void: deflected.append(info.part)
-	for box: Hurtbox in [dog.hurtbox] + dog.hurtbox.parts:
-		box.hit_blocked.connect(on_deflect)
-	ProjectilePool.spawn(load(PISTOL_SHOT) as ProjectileSpec, origin, (aim - origin).normalized(), Combat.Team.PLAYER)
-	# 等子彈真的打到（頓幀期間遊戲時間變慢，負載高時頓幀會吃掉好幾個物理影格）。
-	for i in 90:
-		if not hits.is_empty() or not deflected.is_empty():
-			break
-		await physics_frames(1)
-	await physics_frames(4)
-	for box: Hurtbox in [dog.hurtbox] + dog.hurtbox.parts:
-		box.hit_blocked.disconnect(on_deflect)
-	dog.set_physics_process(true)
-	dog.health.damaged.disconnect(record)
-	var base := roundi((load(PISTOL_SHOT) as ProjectileSpec).damage)
-	check(hits.size() == 1 and hits[0][0] == &"back_power" and hits[0][2] and hits[0][1] == roundi(base * 2.0), "the exposed back takes a 2x weak hit: %s (deflected by %s, back %s open %s)" % [hits, deflected, aim, back.enabled])
 	var recovered := await wait_state(dog, &"idle", 150)
-	await physics_frames(2)
-	check(recovered and not back.enabled, "the back closes again once it recovers")
+	check(recovered, "it gets up again")
 	var gap_before := absf(dog.global_position.x - dog.anchor().x)
 	await physics_frames(30)
 	check(dog.fsm.is_in(&"idle") and absf(dog.global_position.x - dog.anchor().x) < gap_before - 4.0, "after a yank it backs off toward its kennel before attacking again")
@@ -433,52 +384,6 @@ func _test_watchdog_leash_yank() -> void:
 	check(dog.pattern.habits["after_yank"].has(after), "after being yanked it switches to another attack first (%s)" % after)
 	level.player.health.damaged.disconnect(on_hurt)
 	level.player.set_physics_process(true)
-	await end_level(level)
-
-
-## 階段：60% 槍臂壞（不再點射、槍臂判定消失）、30% 鍊斷（不再受鍊子限制，連撲撲完會失衡）。
-## 死後回來（持久世界還原損血）時直接套用到對應階段，不重播演出。
-func _test_watchdog_phases() -> void:
-	await open_level(DOG_TILE - 20.0)
-	var dog := await _spawn_dog()
-	await wait_state(dog, &"idle", 120)
-	var gun: Hurtbox = null
-	for part in dog.hurtbox.parts:
-		if part.part_id == &"gun_arm":
-			gun = part
-	check(gun != null and gun.enabled and dog.is_leashed(), "phase one: gun arm is a target and the chain holds")
-	var bar := level.hud.boss_bar
-	check(bar.phase_marks.size() == 2 and is_equal_approx(bar.phase_marks[0], 0.6) and is_equal_approx(bar.phase_marks[1], 0.3), "the real watchdog HUD shows the combat data’s 60 and 30 percent thresholds")
-	dog.hurtbox.receive(hit(int(dog.health.max_health * 0.45), true))
-	await physics_frames(2)
-	check(dog.phase == 1 and dog.fsm.is_in(&"phase_shift"), "losing 45%% health breaks the gun arm with a pause (phase %d, %s)" % [dog.phase + 1, dog.fsm.current])
-	check(bar._crossed.has(0) and not bar._crossed.has(1), "only the first HUD threshold has crossed at 55 percent")
-	check(not gun.enabled and not (dog.current_phase()["moves"] as Array).has(&"burst"), "the broken gun arm stops the burst")
-	await physics_frames(2)
-	var turret := dog.creature.joint_of("turret") if dog.creature != null else null
-	check(turret != null and not turret.visible, "the broken turret is gone from its back, not just switched off")
-	check(dog.current_phase()["armored"] and dog.is_leashed(), "phase two keeps the armour and the chain")
-	await wait_state(dog, &"idle", 240)  # 門檻卡血（NE-484）：轉換演完才繼續扣
-	dog.hurtbox.receive(hit(int(dog.health.max_health * 0.3), true))
-	await physics_frames(2)
-	check(dog.phase == 2 and not dog.is_leashed() and dog.current_phase()["armored"], "below 30% the chain snaps; the armour still deflects body shots")
-	check(bar._crossed.has(1) and is_equal_approx(bar.ratio(), float(dog.health.current) / dog.health.max_health), "the second tick and HUD health update with the snapped chain")
-	await wait_state(dog, &"idle", 120)
-	# 第三階段：連撲撲完會失衡，背部電源打開。
-	place_player(dog.global_position.x / 16.0 + 6.0)
-	dog.set("_move_id", &"lunge_twice")
-	dog.fsm.transition(&"windup")
-	var staggered := await wait_state(dog, &"yanked", 180)
-	await physics_frames(1)
-	check(staggered and dog.is_part_open(&"back_power"), "the unchained double lunge over-extends and opens the back")
-	dog.queue_free()
-	place_player(DOG_TILE - 30.0)
-	await physics_frames(2)
-	var revived := spawn(WATCHDOG_PATH, DOG_TILE) as PatternBoss
-	await physics_frames(2)
-	revived.restore_lost_health(int(revived.health.max_health * 0.75))
-	await physics_frames(1)
-	check(revived.phase == 2 and revived.fsm.is_in(&"dormant") and not revived.is_leashed(), "coming back after a death keeps the snapped chain without replaying the shift (phase %d, %s)" % [revived.phase + 1, revived.fsm.current])
 	await end_level(level)
 
 
@@ -510,153 +415,12 @@ func _test_watchdog_missiles_dodgeable() -> void:
 		await end_level(level)
 
 
-## 近戰（頭目反制）：平常身體裝甲擋下近戰；被扯回背部打開時，繞到牠背後近戰，打得到背部電源（弱點、兩倍）。
-## 牠是四足機械犬，背部電源在後半身的背上：近戰要繞到背後；子彈從正面低處斜射、從頭底下穿過也打得到。
-## 用手把右搖桿瞄準（無頭環境讀不到滑鼠）。
-func _test_watchdog_melee_windows() -> void:
-	await open_level(DOG_TILE - 20.0)
-	var dog := await _spawn_dog()
-	await wait_state(dog, &"idle", 120)
-	dog.set_physics_process(false)
-	var player := level.player
-	AimInput.set_virtual_gamepad(player, true)
-	var hits: Array = []
-	var blocked: Array = []
-	var record := func(info: DamageInfo) -> void: hits.append([info.part, info.amount, info.weak_hit])
-	var on_block := func(_info: DamageInfo) -> void: blocked.append(true)
-	dog.health.damaged.connect(record)
-	# 判定框貼合外觀之後（NE-484）頭也在範圍裡：打到裝甲的頭或身體都算被擋下。
-	for box: Hurtbox in [dog.hurtbox] + dog.hurtbox.parts:
-		box.hit_blocked.connect(on_block)
-	var melee_damage := int(MeleeData.default_set().attack(str(MeleeData.default_set().combo()[0]))["damage"])
-	for side: float in [-1.0, 1.0]:
-		var toward := &"aim_right" if side < 0.0 else &"aim_left"
-		Input.action_press(toward)
-		hits.clear()
-		blocked.clear()
-		# 在牠面前要站在頭的接觸範圍外（NE-484 判定框貼合外觀：頭前方 24 像素已經會被撞到），背後照舊 24 像素。
-		player.global_position = dog.global_position + Vector2(side * (50.0 if int(side) == dog.facing else 24.0), 0.0)
-		player.velocity = Vector2.ZERO
-		await physics_frames(25)
-		player._try_melee()
-		await physics_frames(30)
-		check(hits.is_empty() and not blocked.is_empty(), "melee on the armoured watchdog is blocked, not damage (side %d): %s" % [int(side), hits])
-		dog.call(&"_yanked_enter")
-		# 繞到背後（牠面向的另一側）。
-		var behind := -float(dog.facing)
-		Input.action_release(toward)
-		toward = &"aim_left" if behind > 0.0 else &"aim_right"
-		Input.action_press(toward)
-		player.global_position = dog.global_position + Vector2(behind * 24.0, 0.0)
-		player.velocity = Vector2.ZERO
-		await physics_frames(25)
-		hits.clear()
-		player._try_melee()
-		await physics_frames(30)
-		check(hits.size() == 1 and hits[0][0] == &"back_power" and hits[0][2] and hits[0][1] == maxi(1, roundi(melee_damage * 2.0)),
-				"with the back open, a melee from behind strikes the back power as a weak hit (round %d): %s" % [int(side), hits])
-		dog.call(&"_yanked_exit")
-		dog.health.setup(dog.data.max_health, 0.0)
-		Input.action_release(toward)
-		await physics_frames(40)
-	AimInput.set_virtual_gamepad(player, false)
-	dog.health.damaged.disconnect(record)
-	for box: Hurtbox in [dog.hurtbox] + dog.hurtbox.parts:
-		box.hit_blocked.disconnect(on_block)
-	await end_level(level)
-
-
 # ---------------------------------------------------------------------------
 # NE-483：每階段換節奏、轉換不被略過、衝撞撞牆會暈、環境機關讓牠倒地、腳掌貼地
 # ---------------------------------------------------------------------------
 
 const CRATE_PATH := "res://data/props/suspended_crate.tres"
 const ARENA_TILE := 44.0
-
-
-## 每階段的節奏不同：第二階段出招之間喘得比較久、會「飛彈接撲咬」；第三階段逼得緊；轉換的停頓比一般長、階段各自的姿勢。
-func _test_watchdog_rhythm() -> void:
-	await open_level(ARENA_TILE - 20.0)
-	var dog := spawn(WATCHDOG_PATH, ARENA_TILE) as PatternBoss
-	await physics_frames(2)
-	var waits: Array[float] = []
-	for index in dog.pattern.phases.size():
-		dog.call(&"_apply_phase", index, false)
-		waits.append(dog.idle_cooldown())
-	check(waits[1] > waits[0] * 1.1 and waits[2] < waits[0] * 0.75, "each phase changes the gap between attacks: %s" % [waits])
-	var siege: Dictionary = dog.pattern.moves.get(&"siege", {})
-	check(dog.pattern.phases[1]["moves"].has(&"siege") and str(siege.get("params", {}).get("next", "")) == "lunge", "phase two chains missiles into a lunge")
-	check(dog.pattern.phases[2]["moves"].has(&"rampage") and bool(dog.pattern.moves[&"rampage"]["params"].get("until_wall", false)), "phase three charges until it hits something")
-	for index in [1, 2]:
-		var config: Dictionary = dog.pattern.phases[index]
-		check(float(config["shift_time"]) >= 1.5 and config["shift_pose"] != &"", "phase %d has a readable pause (%.1f s) and its own pose" % [index + 1, config["shift_time"]])
-	await end_level(level)
-
-
-## 跳壓在空中跨過門檻：不在半空中定住、也不略過，落地那一格演出轉換，停滿這一階段的秒數。
-func _test_watchdog_airborne_shift() -> void:
-	await open_level(ARENA_TILE - 8.0)
-	var dog := await _spawn_at(ARENA_TILE)
-	await wait_state(dog, &"idle", 120)
-	dog.set("_move_id", &"pounce")
-	dog.fsm.transition(&"windup")
-	await wait_state(dog, &"act", 120)
-	for i in 20:
-		if not dog.is_on_floor():
-			break
-		await physics_frames(1)
-	check(not dog.is_on_floor(), "the pounce is airborne")
-	dog.hurtbox.receive(hit(int(dog.health.max_health * 0.45), true))
-	await physics_frames(1)
-	check(dog.phase == 1 and dog.has_pending_shift() and not dog.fsm.is_in(&"phase_shift"), "crossing the threshold mid-air waits for the landing (%s)" % dog.fsm.current)
-	var shifted := await wait_state(dog, &"phase_shift", 180)
-	check(shifted and dog.is_on_floor() and not dog.has_pending_shift(), "the shift plays as soon as it lands")
-	var frames := 0
-	while dog.fsm.is_in(&"phase_shift") and frames < 240:
-		frames += 1
-		await physics_frames(1)
-	check(absf(frames / 60.0 - dog.shift_seconds()) < 0.1, "the landed shift lasts its full pause (%.2f s of %.2f)" % [frames / 60.0, dog.shift_seconds()])
-	await end_level(level)
-
-
-## 鍊子斷的轉換：先拉直，CHAIN_SNAP_AT 秒時才繃斷；之後地盤消失。
-func _test_watchdog_chain_snap() -> void:
-	await open_level(ARENA_TILE - 8.0)
-	var dog := await _spawn_at(ARENA_TILE)
-	await wait_state(dog, &"idle", 120)
-	dog.call(&"_apply_phase", 1, false)
-	dog.health.current = int(dog.health.max_health * 0.4)
-	dog.hurtbox.receive(hit(int(dog.health.max_health * 0.15), true))
-	await physics_frames(2)
-	check(dog.phase == 2 and dog.fsm.is_in(&"phase_shift") and not bool(dog.get("_chain_snapped")), "the chain strains before it breaks")
-	await physics_frames(int(PatternBoss.CHAIN_SNAP_AT * 60.0) + 4)
-	check(bool(dog.get("_chain_snapped")) and not dog.is_leashed(), "the chain snaps partway through the pause")
-	await end_level(level)
-
-
-## 第三階段的衝撞：一路衝到撞上牆，撞上就暈（背部電源打開），比一般撲咬硬直久。
-func _test_watchdog_rampage_crash() -> void:
-	await open_level(36.0)
-	var dog := await _spawn_at(ARENA_TILE)
-	dog.health.current = int(dog.health.max_health * 0.25)
-	dog.call(&"_apply_phase", 2, false)
-	await wait_state(dog, &"idle", 120)
-	dog.set("_move_id", &"rampage")
-	dog.fsm.transition(&"windup")
-	await physics_frames(1)
-	check(bool(dog.get("_lunge_crashes")), "the rampage path ends at the wall and is marked as a crash")
-	var stunned := await wait_state(dog, &"yanked", 200)
-	await physics_frames(2)
-	check(stunned and dog.get("_stagger_pose") == &"crash" and dog.is_part_open(&"back_power"), "crashing into the wall dazes it with the back open")
-	var wall_face := 32.0 * 16.0
-	var chest := float(dog.pattern.moves[&"rampage"]["params"].get("front", 25.0))
-	check(absf(dog.global_position.x - chest - wall_face) <= 4.0, "it ran all the way to the wall, chest against it (x %.0f, wall %.0f)" % [dog.global_position.x, wall_face])
-	var frames := 0
-	while dog.fsm.is_in(&"yanked") and frames < 300:
-		frames += 1
-		await physics_frames(1)
-	check(frames / 60.0 > 1.6, "the crash stun is longer than a plain lunge stagger (%.2f s)" % (frames / 60.0))
-	await end_level(level)
 
 
 ## 吊掛貨箱：砸到牠就倒地（環境硬直、背部打開）；落地的貨箱擋在中間時牠不再撲過去。
@@ -707,7 +471,7 @@ func _test_watchdog_paws_grounded() -> void:
 	const PoseReport := preload("res://tools/creature_pose_report.gd")
 	var definition := RigLibrary.load_json(PartCreature.PATH % "watchdog")
 	for state: String in (definition.get("states", {}) as Dictionary):
-		if state == "leap":
+		if state in ["leap", "caught"]:  # 跳在半空、被吊在梁邊
 			continue
 		var result: Dictionary = PoseReport.measure((Engine.get_main_loop() as SceneTree).root, "watchdog", StringName(state))
 		check(not result.is_empty(), "watchdog pose %s builds" % state)
@@ -738,29 +502,6 @@ func _crate_at(tile: float) -> SuspendedLoad:
 # ---------------------------------------------------------------------------
 # NE-484：門檻卡血、判定框貼合外觀、白色裝甲的光上限
 # ---------------------------------------------------------------------------
-
-## 一擊大於到門檻的距離：停在門檻、演完轉換才繼續扣；轉換中打不動；不會一次跨兩階段。
-func _test_watchdog_phase_gate() -> void:
-	await open_level(ARENA_TILE - 8.0)
-	var dog := await _spawn_at(ARENA_TILE)
-	await wait_state(dog, &"idle", 120)
-	var gate := int(dog.health.max_health * 0.6)
-	dog.hurtbox.receive(hit(int(dog.health.max_health * 0.9), true))
-	await physics_frames(1)
-	check(dog.health.current == gate and dog.phase == 1 and dog.fsm.is_in(&"phase_shift"), "a 90%% hit stops at the 60%% gate and plays the first shift (hp %d, phase %d, %s)" % [dog.health.current, dog.phase + 1, dog.fsm.current])
-	dog.hurtbox.receive(hit(10, true))
-	await physics_frames(1)
-	check(dog.health.current == gate, "damage during the shift is held back (hp %d)" % dog.health.current)
-	await wait_state(dog, &"idle", 240)
-	dog.hurtbox.receive(hit(int(dog.health.max_health * 0.9), true))
-	await physics_frames(1)
-	check(dog.health.current == int(dog.health.max_health * 0.3) and dog.phase == 2 and dog.fsm.is_in(&"phase_shift"), "the next big hit stops at the 30%% gate and plays the second shift (hp %d)" % dog.health.current)
-	await wait_state(dog, &"idle", 240)
-	dog.hurtbox.receive(lethal())
-	await physics_frames(1)
-	check(dog.is_dying(), "the last phase can be finished")
-	await end_level(level)
-
 
 ## 判定框：沒寫 hit_size／hit_offset 的敵人和以前一樣；看門狗的判定框跟著面向翻、前後都在外觀 8 像素內。
 func _test_hit_box_offset() -> void:
@@ -800,38 +541,36 @@ func _test_white_armor_light_cap() -> void:
 
 ## 頭目提示由角色開口（NE-485）：階段指定故事場景時播那段場景、不跳提示條；場景不存在時退回提示條。
 func _test_spoken_boss_hint() -> void:
-	await open_level(ARENA_TILE - 8.0)
-	var dog := await _spawn_at(ARENA_TILE)
-	await wait_state(dog, &"idle", 120)
-	const SCENE := "test_watchdog_spoken_hint"
-	Story._scenes[SCENE] = {"mode": "bubbles", "bark": true, "lines": [{"speaker": "lamp", "text": "鍊子要斷了。"}]}
-	var phase: Dictionary = dog.pattern.phases[1]
-	var original: StringName = phase.get("enter_scene", &"")
-	var toasts: Array[String] = []
-	var started: Array[StringName] = []
-	var on_toast := func(text: String) -> void: toasts.append(text)
-	var on_scene := func(id: StringName, _mode: StringName) -> void: started.append(id)
-	EventBus.toast_requested.connect(on_toast)
-	Story.scene_started.connect(on_scene)
-	phase["enter_scene"] = StringName(SCENE)
-	dog.hurtbox.receive(hit(int(dog.health.max_health * 0.45), true))
-	await physics_frames(2)
-	check(started.has(StringName(SCENE)) and not toasts.has(BossPattern.phase_message_for(phase, Story.language)), "a phase hint with a scene is spoken instead of toasted (%s, %s)" % [started, toasts])
-	await wait_state(dog, &"idle", 240)
-	phase = dog.pattern.phases[2]
-	var original_last: StringName = phase.get("enter_scene", &"")
-	phase["enter_scene"] = &"missing_watchdog_scene"
-	toasts.clear()
-	dog.hurtbox.receive(hit(int(dog.health.max_health * 0.45), true))
-	await physics_frames(2)
-	check(toasts.has(BossPattern.phase_message_for(phase, Story.language)), "a missing hint scene falls back to the toast (%s)" % [toasts])
-	phase["enter_scene"] = original_last
-	dog.pattern.phases[1]["enter_scene"] = original
-	EventBus.toast_requested.disconnect(on_toast)
-	Story.scene_started.disconnect(on_scene)
-	Story._scenes.erase(SCENE)
-	Story._seen.erase(StringName(SCENE))
-	await end_level(level)
+	const SCENE := &"test_spoken_boss_hint"
+	Story._scenes[String(SCENE)] = {"mode": "bubbles", "bark": true, "lines": [{"speaker": "lamp", "text": "鍊子要斷了。"}]}
+	for scene: StringName in [SCENE, &"missing_watchdog_scene"]:
+		await open_level(ARENA_TILE - 8.0)
+		var boss := spawn("res://data/enemies/janus.tres", ARENA_TILE) as PatternBoss
+		await physics_frames(2)
+		boss.call(&"_wake")
+		await wait_state(boss, &"idle", 240)
+		var phase: Dictionary = boss.pattern.phases[1]
+		var original: StringName = phase.get("enter_scene", &"")
+		var toasts: Array[String] = []
+		var started: Array[StringName] = []
+		var on_toast := func(text: String) -> void: toasts.append(text)
+		var on_scene := func(id: StringName, _mode: StringName) -> void: started.append(id)
+		EventBus.toast_requested.connect(on_toast)
+		Story.scene_started.connect(on_scene)
+		phase["enter_scene"] = scene
+		boss.hurtbox.receive(hit(int(boss.health.max_health * 0.6), true))
+		await physics_frames(2)
+		var message := BossPattern.phase_message_for(phase, Story.language)
+		if scene == SCENE:
+			check(started.has(SCENE) and not toasts.has(message), "a phase hint with a scene is spoken instead of toasted (%s, %s)" % [started, toasts])
+		else:
+			check(not message.is_empty() and toasts.has(message), "a missing hint scene falls back to the toast (%s)" % [toasts])
+		phase["enter_scene"] = original
+		EventBus.toast_requested.disconnect(on_toast)
+		Story.scene_started.disconnect(on_scene)
+		await end_level(level)
+	Story._scenes.erase(String(SCENE))
+	Story._seen.erase(SCENE)
 
 
 # ---------------------------------------------------------------------------

@@ -1,28 +1,28 @@
 [gd_resource type="Resource" script_class="LevelData" load_steps=33 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/level_data.gd" id="1_level_data"]
-[ext_resource type="Resource" path="res://data/props/suspended_crate.tres" id="2_suspended_crate"]
-[ext_resource type="Resource" path="res://data/throwables/crate_small.tres" id="3_crate_small"]
-[ext_resource type="Resource" path="res://data/throwables/concrete_chunk.tres" id="4_concrete_chunk"]
-[ext_resource type="Resource" path="res://data/props/ch1_switch_a.tres" id="5_ch1_switch_a"]
-[ext_resource type="Resource" path="res://data/throwables/fuel_barrel.tres" id="6_fuel_barrel"]
-[ext_resource type="Resource" path="res://data/throwables/pipe.tres" id="7_pipe"]
-[ext_resource type="Script" path="res://data/scripts/portal_data.gd" id="8_portal_data"]
-[ext_resource type="Resource" path="res://data/props/ch1_switch_b.tres" id="9_ch1_switch_b"]
-[ext_resource type="Resource" path="res://data/props/ch1_flood_pit.tres" id="10_ch1_flood_pit"]
-[ext_resource type="Resource" path="res://data/props/ch1_gate_a.tres" id="11_ch1_gate_a"]
-[ext_resource type="Resource" path="res://data/enemies/collector_brute.tres" id="12_collector_brute"]
-[ext_resource type="Resource" path="res://data/props/credits_small.tres" id="13_credits_small"]
-[ext_resource type="Resource" path="res://data/enemies/drone.tres" id="14_drone"]
-[ext_resource type="Resource" path="res://data/enemies/sweeper.tres" id="15_sweeper"]
-[ext_resource type="Resource" path="res://data/consumables/med_injector.tres" id="16_med_injector"]
-[ext_resource type="Resource" path="res://data/enemies/collector_gunner.tres" id="17_collector_gunner"]
-[ext_resource type="Resource" path="res://data/story_items/doc_dike_log.tres" id="18_doc_dike_log"]
-[ext_resource type="Resource" path="res://data/props/ch1_gate_b.tres" id="19_ch1_gate_b"]
-[ext_resource type="Resource" path="res://data/props/ch1_gate_c.tres" id="20_ch1_gate_c"]
-[ext_resource type="Resource" path="res://data/props/ch1_gate_watchdog.tres" id="21_ch1_gate_watchdog"]
-[ext_resource type="Resource" path="res://data/enemies/watchdog.tres" id="22_watchdog"]
-[ext_resource type="Resource" path="res://data/props/suspended_crate_quiet.tres" id="23_suspended_crate_quiet"]
+[ext_resource type="Resource" path="res://data/throwables/crate_small.tres" id="2_crate_small"]
+[ext_resource type="Resource" path="res://data/throwables/concrete_chunk.tres" id="3_concrete_chunk"]
+[ext_resource type="Resource" path="res://data/props/ch1_switch_a.tres" id="4_ch1_switch_a"]
+[ext_resource type="Resource" path="res://data/throwables/fuel_barrel.tres" id="5_fuel_barrel"]
+[ext_resource type="Resource" path="res://data/throwables/pipe.tres" id="6_pipe"]
+[ext_resource type="Script" path="res://data/scripts/portal_data.gd" id="7_portal_data"]
+[ext_resource type="Resource" path="res://data/props/ch1_switch_b.tres" id="8_ch1_switch_b"]
+[ext_resource type="Resource" path="res://data/props/ch1_flood_pit.tres" id="9_ch1_flood_pit"]
+[ext_resource type="Resource" path="res://data/props/ch1_gate_a.tres" id="10_ch1_gate_a"]
+[ext_resource type="Resource" path="res://data/enemies/collector_brute.tres" id="11_collector_brute"]
+[ext_resource type="Resource" path="res://data/props/credits_small.tres" id="12_credits_small"]
+[ext_resource type="Resource" path="res://data/enemies/drone.tres" id="13_drone"]
+[ext_resource type="Resource" path="res://data/enemies/sweeper.tres" id="14_sweeper"]
+[ext_resource type="Resource" path="res://data/consumables/med_injector.tres" id="15_med_injector"]
+[ext_resource type="Resource" path="res://data/enemies/collector_gunner.tres" id="16_collector_gunner"]
+[ext_resource type="Resource" path="res://data/story_items/doc_dike_log.tres" id="17_doc_dike_log"]
+[ext_resource type="Resource" path="res://data/props/ch1_gate_b.tres" id="18_ch1_gate_b"]
+[ext_resource type="Resource" path="res://data/props/ch1_gate_c.tres" id="19_ch1_gate_c"]
+[ext_resource type="Resource" path="res://data/props/ch1_gate_watchdog.tres" id="20_ch1_gate_watchdog"]
+[ext_resource type="Resource" path="res://data/enemies/watchdog.tres" id="21_watchdog"]
+[ext_resource type="Resource" path="res://data/props/suspended_crate_quiet.tres" id="22_suspended_crate_quiet"]
+[ext_resource type="Resource" path="res://data/npcs/ch1_duty_roster.tres" id="23_ch1_duty_roster"]
 [ext_resource type="Resource" path="res://data/npcs/ch1_pump_service.tres" id="24_ch1_pump_service"]
 [ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="25_lighting_zone"]
 [ext_resource type="Resource" path="res://data/lighting/warehouse_quay.tres" id="26_warehouse_quay"]
@@ -30,7 +30,7 @@
 [ext_resource type="Resource" path="res://data/environment/themes/ch1_warehouse.tres" id="28_ch1_warehouse"]
 
 [sub_resource type="Resource" id="Resource_0"]
-script = ExtResource("8_portal_data")
+script = ExtResource("7_portal_data")
 id = &"wh_street"
 target_level = "res://data/levels/ch1_street.tres"
 target_portal = &"street_warehouse"
@@ -41,7 +41,7 @@ height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_1"]
-script = ExtResource("8_portal_data")
+script = ExtResource("7_portal_data")
 id = &"wh_vault"
 target_level = "res://data/levels/ch1_vault.tres"
 target_portal = &"vault_prev"
@@ -70,29 +70,29 @@ localized_names = Dictionary[String, String]({"en": "Dock Warehouse", "ja": "埠
 tile_size = 16
 height = 56
 legend = Dictionary[String, Resource]({
-"!": ExtResource("2_suspended_crate"),
-"%": ExtResource("3_crate_small"),
-"@": ExtResource("4_concrete_chunk"),
-"A": ExtResource("5_ch1_switch_a"),
-"D": ExtResource("6_fuel_barrel"),
-"I": ExtResource("7_pipe"),
+"%": ExtResource("2_crate_small"),
+"@": ExtResource("3_concrete_chunk"),
+"A": ExtResource("4_ch1_switch_a"),
+"D": ExtResource("5_fuel_barrel"),
+"I": ExtResource("6_pipe"),
 "O": SubResource("Resource_0"),
-"R": ExtResource("9_ch1_switch_b"),
+"R": ExtResource("8_ch1_switch_b"),
 "U": SubResource("Resource_1"),
-"W": ExtResource("10_ch1_flood_pit"),
-"a": ExtResource("11_ch1_gate_a"),
-"b": ExtResource("12_collector_brute"),
-"c": ExtResource("13_credits_small"),
-"d": ExtResource("14_drone"),
-"g": ExtResource("15_sweeper"),
-"i": ExtResource("16_med_injector"),
-"k": ExtResource("17_collector_gunner"),
-"l": ExtResource("18_doc_dike_log"),
-"r": ExtResource("19_ch1_gate_b"),
-"s": ExtResource("20_ch1_gate_c"),
-"v": ExtResource("21_ch1_gate_watchdog"),
-"w": ExtResource("22_watchdog"),
-"‼": ExtResource("23_suspended_crate_quiet"),
+"W": ExtResource("9_ch1_flood_pit"),
+"a": ExtResource("10_ch1_gate_a"),
+"b": ExtResource("11_collector_brute"),
+"c": ExtResource("12_credits_small"),
+"d": ExtResource("13_drone"),
+"g": ExtResource("14_sweeper"),
+"i": ExtResource("15_med_injector"),
+"k": ExtResource("16_collector_gunner"),
+"l": ExtResource("17_doc_dike_log"),
+"r": ExtResource("18_ch1_gate_b"),
+"s": ExtResource("19_ch1_gate_c"),
+"v": ExtResource("20_ch1_gate_watchdog"),
+"w": ExtResource("21_watchdog"),
+"‼": ExtResource("22_suspended_crate_quiet"),
+"⒟": ExtResource("23_ch1_duty_roster"),
 "ⓟ": ExtResource("24_ch1_pump_service")
 })
 hints = PackedStringArray()

@@ -192,13 +192,18 @@ func _nearest_interaction() -> Node2D:
 		if closest != null:
 			distance = absf(closest.global_position.x - player.global_position.x)
 	for candidate in _targets:
-		if not is_instance_valid(candidate) or not bool(candidate.call("interaction_available")):
+		if not is_instance_valid(candidate) or HudRules.boss_fight and _waits_for_fight(candidate) or not bool(candidate.call("interaction_available")):
 			continue
 		var offset := candidate.global_position - player.global_position
 		if (candidate is Portal or candidate is Vehicle or absf(offset.y) <= VERTICAL_RANGE) and absf(offset.x) < distance:
 			closest = candidate
 			distance = absf(offset.x)
 	return closest
+
+
+## 打頭目的時候不能做的事：撥電話、交談、看東西、買賣、小遊戲。門、開關、載具與撿東西照常。
+static func _waits_for_fight(target: Node2D) -> bool:
+	return target is Checkpoint or target is NpcActor or target is ShopStation or target is MinigameStation or target is CinematicEntrance
 
 
 func _player_spawned(player: Node2D) -> void:

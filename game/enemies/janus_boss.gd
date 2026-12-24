@@ -584,6 +584,7 @@ func _halt(perform: bool) -> void:
 	if halted or not is_inside_tree():
 		return
 	halted = true
+	HudRules.boss_fight = false  # 停住就打完了：旁邊的東西可以用，血條留到拔掉插銷
 	velocity = Vector2.ZERO
 	AttackTokens.enemy_release(self)
 	if _strike != null:

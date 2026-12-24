@@ -2696,6 +2696,22 @@
   "use": "看門狗的充電座從這裡接電",
   "made_of": ["power", "metal"]
  },
+ "dock_warehouse__crane_beam": {
+  "m": 4.4,
+  "kind": "moves",
+  "why": "吊貨用的橫梁，放低了沒收回去（連兩條吊鏈一起量）",
+  "who": "倉庫的吊車工人",
+  "use": "站得上去；看門狗的鍊子會繞在上面",
+  "made_of": ["metal"]
+ },
+ "dock_warehouse__duty_roster": {
+  "m": 0.41,
+  "kind": "reacts",
+  "why": "進門第一面牆，換班的人先看它",
+  "who": "夜班守衛領班",
+  "use": "夾在板子上寫誰幾點巡哪裡",
+  "made_of": ["paper", "wood"]
+ },
  "door_parts__steel_frame": {
   "m": 1.99,
   "kind": "still",

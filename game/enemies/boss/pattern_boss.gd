@@ -167,12 +167,11 @@ func _setup_states() -> void:
 	fsm.add(&"act", _act_tick, _act_enter)
 	fsm.add(&"recover", _recover_tick, _recover_enter)
 	fsm.add(&"yanked", _yanked_tick, _yanked_enter, _yanked_exit)
-	fsm.add(&"phase_shift", _phase_shift_tick, _phase_shift_enter, _phase_shift_exit)
+	fsm.add(&"phase_shift", _phase_shift_tick, _phase_shift_enter)
 	for kind in pattern.custom_kinds:
 		if not _implements_kind(kind):
 			push_error("[PatternBoss] %s 的資料宣告了招式種類「%s」，但 %s 沒有實作；用到它的招式不會被選" % [data.id, kind, get_script().resource_path])
 	_apply_phase(pattern.phase_for(_health_ratio(), phase_set), false)
-	_update_health_floor()
 	if pattern.wake_range > 0.0:
 		fsm.start(&"dormant")
 	else:
@@ -249,6 +248,9 @@ func break_part(id: StringName) -> void:
 		for part_name: String in swap["hide"]:
 			for node: Node in rig.find_children(part_name, "CanvasItem", true, false):
 				(node as CanvasItem).visible = false
+	elif creature != null:
+		for part_name: String in swap["hide"]:
+			creature.set_part_hidden(part_name, true)
 	set_tag("%s_broken" % id, true)
 	Feel.shake_strength(4.0, 0.2)
 	if (fsm.is_in(&"windup") or fsm.is_in(&"act")) and (swap["off"] as Array).has(_move_id):
@@ -1018,10 +1020,8 @@ func _apply_phase(index: int, perform: bool) -> void:
 		_chain_snapped = false
 		if not is_on_floor():
 			_pending_shift = true  # 空中不打斷：落地那一格再演出（_physics_process），不會被略過
-			_update_health_floor()
 			return
 		fsm.transition(&"phase_shift")
-	_update_health_floor()
 
 
 ## 換階段那一刻噴的火花。
@@ -1089,22 +1089,6 @@ func _snap_chain() -> void:
 
 func _phase_flash_energy() -> float:
 	return 2.0
-
-
-func _phase_shift_exit() -> void:
-	_update_health_floor(false)  # 離開時狀態機還停在 phase_shift，所以明說「不在轉換中」
-
-
-## 門檻卡血（資料 phase_gate）：轉換中（含等落地）血量不再往下扣；平常最多扣到這一階段的門檻，
-## 這一擊多出來的傷害不算，所以每一次轉換都演得到、不會一次跨兩階段。最後一階段可以打死。
-func _update_health_floor(shifting := true) -> void:
-	if pattern == null or not pattern.phase_gate or health == null:
-		return
-	if shifting and (fsm.is_in(&"phase_shift") or _pending_shift):
-		health.floor_health = maxi(1, health.current)
-		return
-	var until := float(current_phase()["until"])
-	health.floor_health = floori(until * health.max_health + 0.0001) if until > 0.0 else 0
 
 
 ## 階段轉換不是出招：不亮預兆的紅色脈動光（整隻被照成一片、又一閃一閃），只靠姿勢、特效與背部的橙色標記。

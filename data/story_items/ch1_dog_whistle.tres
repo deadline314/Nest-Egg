@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="StoryItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/story_item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"ch1_dog_whistle"
+display_name = "哨子"
+description = "早上放飯時吹的鐵哨子。繩子上都是牙印，哨子擦得很亮。"
+color = Color(1.0, 0.76, 0.29, 1.0)
+category = 0
+order = 37
+trigger = 3
+icon = "dog_whistle"

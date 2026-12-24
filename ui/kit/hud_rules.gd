@@ -117,11 +117,15 @@ static func in_combat() -> bool:
 	return Music.engaged_enemies() > 0
 
 
+## 頭目的名字與血條在畫面上（HUD 寫）：電話亭、交談、擺設說明、拾取紀錄與任務列都等打完再出。
+static var boss_fight := false
+
+
 ## HUD 用的戰鬥狀態：交戰中，或剛打中敵人／剛受傷的幾秒內（交戰判定還沒成立時，任務列與操作卡也先讓位）。
 static func hud_combat() -> bool:
 	if combat_override >= 0:
 		return combat_override == 1
-	return in_combat() or Time.get_ticks_msec() < _recent_combat_until
+	return boss_fight or in_combat() or Time.get_ticks_msec() < _recent_combat_until
 
 
 ## 剛打中敵人或剛受傷：之後幾秒也算交戰（敵人還沒發現主角、或剛被打倒時，engaged_enemies 會是 0）。

@@ -527,7 +527,7 @@ func _test_watchdog_head_shot() -> void:
 		for from: int in [-1, 1]:
 			await _freeze_facing(dog, side)
 			var head := _head_center(dog)
-			var lift := 0.0 if from == side else -70.0
+			var lift := 0.0 if from == side else -110.0
 			var hits := await _shot(dog, head + Vector2(from * 140.0, lift), head)
 			check(hits.size() == 1 and hits[0][0] == &"blocked" and hits[0][1] == &"head",
 					"a shot at the watchdog's drawn head registers on the armoured head (facing %d, from %d): %s" % [side, from, hits])
@@ -544,6 +544,8 @@ func _test_watchdog_head_shot() -> void:
 	for phase: int in dog.pattern.phases.size():
 		dog.call(&"_apply_phase", phase, false)
 		for move: StringName in dog.pattern.phases[phase]["moves"]:
+			if move in [&"over", &"under", &"seek"]:
+				continue  # 要倉庫裡的橫梁與底座，正式倉庫那一場另外驗
 			dog.set("_move_id", move)
 			dog.fsm.transition(&"windup")
 			await physics_frames(12)
@@ -554,9 +556,13 @@ func _test_watchdog_head_shot() -> void:
 					head_box = part
 			check(head_box != null and head_box.contains_point(drawn), "the head box follows the drawn head while winding up %s (phase %d)" % [move, phase + 1])
 	dog.call(&"_apply_phase", 0, false)
+	dog.fsm.transition(&"idle")
+	for tag: String in ["pinned", "collar_out"]:
+		dog.set_tag(tag, false)  # 空場地的背部電源與項圈一直開著，收起來才驗得到裝甲
+	dog.call(&"_refresh_parts")
 	await _freeze_facing(dog, -1)
-	var body := dog.hurtbox.center() + Vector2(0, 12)
-	var body_hits := await _shot(dog, body + Vector2(-140, 0), body)
+	var body := dog.global_position + Vector2(14, -40)  # 從上面打背甲：路徑上沒有項圈、頭和前腿（NE-606）
+	var body_hits := await _shot(dog, body + Vector2(0, -140), body)
 	check(body_hits.size() == 1 and body_hits[0][0] == &"blocked" and body_hits[0][1] == &"", "the armoured body deflects a body shot: %s" % [body_hits])
 	# 真正的玩家：站在牠前方的地上，斜向上瞄準抬起的頭開一槍（從背後打，背上的砲塔會先擋住，那是正確的遮擋）。
 	await _freeze_facing(dog, -1)
@@ -833,17 +839,15 @@ func _test_watchdog_head_in_warehouse() -> void:
 		await end_level(level)
 		return
 	var player := level.player
+	dog.global_position.x -= 80.0  # 夾在貨櫃與底座中間，兩邊都沒有東西擋子彈
 	for side: int in [-1, 1]:
-		# 站得很近（但在頭的接觸範圍外，NE-484 判定框貼合外觀）：牠的習慣是抬頭吠叫；預兆中頭部感測器打開，真正的手槍瞄準畫面上的頭開一槍。
+		# 站得很近（但在頭的接觸範圍外，NE-484 判定框貼合外觀）：讓牠抬頭吠叫，頭部感測器打開，真正的手槍瞄準畫面上的頭開一槍。
 		player.global_position = dog.global_position + Vector2(side * 60.0, 0.0)
 		player.velocity = Vector2.ZERO
-		var settled := false
-		for frame in 600:
-			await physics_frames(1)
-			player.global_position.x = dog.global_position.x + side * 60.0
-			if dog.fsm.is_in(&"windup") and (dog as PatternBoss).current_move() == &"bark" and (dog as PatternBoss).is_part_open(&"head"):
-				settled = true
-				break
+		dog.facing = side
+		await _open_watchdog_head(dog as PatternBoss)
+		await physics_frames(20)  # 四足轉身要 0.12 秒，等頭轉到定位再瞄
+		var settled := (dog as PatternBoss).is_part_open(&"head")
 		# 預兆中退開一步再瞄頭（太近時子彈的路徑會先穿過有裝甲的軀幹）。
 		player.global_position.x = dog.global_position.x + side * 90.0
 		await _settle_player_aim(player, _head_center(dog))

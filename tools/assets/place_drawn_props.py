@@ -25,6 +25,8 @@ LIST = {
     "dock_warehouse__guard_table": ("守衛的摺疊桌", 25.5, "pillow", 'wall_shadow = true\nimpacts = PackedStringArray("metal")\n'),
     "dock_warehouse__guard_chair": ("守衛的摺疊椅", 29.0, "pillow", 'wall_shadow = true\nnudge = 1.2\nimpacts = PackedStringArray("metal")\n'),
     "dock_warehouse__dog_power_box": ("狗屋的配電箱", 40.0, "pillow", 'wall_shadow = true\nimpacts = PackedStringArray("power", "metal")\n'),
+    "dock_warehouse__crane_beam": ("放低的吊車橫梁", 150.0, "flat", 'platform = Rect2(0, 136, 72, 6)\nimpacts = PackedStringArray("metal")\n'),
+    "dock_warehouse__duty_roster": ("守衛的值班表", 14.0, "flat", 'impacts = PackedStringArray("paper")\n'),
     "yong_hideout__notched_desk": ("砸出溝的大桌", 36.0, "pillow", 'light_energy = 0.6\nlight_radius = 50.0\nlight_color = Color(1.0, 0.8, 0.4, 1)\nflicker = 0.05\nlight_offset = Vector2(16.9, 10.8)\nwall_shadow = true\nimpacts = PackedStringArray("wood")\n'),   # 帳房大桌改畫：桌緣的溝裡卡著半截鐵棍（NE-607）
     "factory_office__safe_closed": ("關著的保險箱", 45.0, "pillow", 'wall_shadow = true\nimpacts = PackedStringArray("metal", "bell")\n'),
     "dock_warehouse__pallet_rack": ("倉庫貨架", 104.0, "flat", 'impacts = PackedStringArray("metal", "box")\n'),
@@ -50,6 +52,15 @@ LIST = {
 GLOW = {
     "guest_book_room__paper_floor_lamp": [{"hue": [15, 65], "smin": 0.2, "vmin": 0.85, "soft": 1.5}],
     "neon_market__rent_window": [{"hue": [15, 70], "smin": 0.06, "vmin": 0.78, "soft": 1.2}],
+}
+# <folder>__<name> -> normal profile: pictures drawn by code, not placed in levels. Kept at their own size, saved as art/props/<folder>/<name>.png.
+PIECES = {
+    "watchdog__dock_torn": "pillow",
+    "watchdog__dock_hole": "flat",
+    "watchdog__shutter_hanging": "flat",
+    "watchdog__shutter_flat_left": "flat",
+    "watchdog__shutter_flat_right": "flat",
+    "watchdog__guard_whistle": "pillow",
 }
 TRES = """[gd_resource type="Resource" script_class="PropData" format=3]
 
@@ -97,7 +108,18 @@ def place(ident: str) -> None:
     print(ident, size[0] / TEXELS, size[1] / TEXELS)
 
 
+def place_piece(ident: str) -> None:
+    folder, name = ident.split("__")
+    art = ROOT / f"art/props/{folder}/{name}.png"
+    art.parent.mkdir(parents=True, exist_ok=True)
+    source = Image.open(ROOT / f"assets_src/generated/drawn_props/{ident}.png").convert("RGBA")
+    source.save(art)
+    normal = depth_normal_map(np.asarray(source).astype(np.float32) / 255.0, PIECES[ident])
+    Image.fromarray((normal * 255.0 + 0.5).astype(np.uint8), "RGBA").save(art.with_name(f"{name}_n.png"))
+    print(ident, *source.size)
+
+
 if __name__ == "__main__":
-    wanted = sys.argv[1:] or [i for i in LIST if (ROOT / f"assets_src/generated/drawn_props/{i}.png").exists()]
+    wanted = sys.argv[1:] or [i for i in [*LIST, *PIECES] if (ROOT / f"assets_src/generated/drawn_props/{i}.png").exists()]
     for one in wanted:
-        place(one)
+        (place_piece if one in PIECES else place)(one)

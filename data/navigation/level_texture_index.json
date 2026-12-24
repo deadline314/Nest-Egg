@@ -938,8 +938,8 @@
 		},
 		"res://data/levels/ch1_street.tres": {
 			"layout": "res://data/levels/ch1_street_map.json",
-			"level_sha256": "5269a88ec08ab0fb8fc8da839dea855d70afc94a60c3549a04a0581a07dd53e5",
-			"layout_sha256": "a7ad3f63dc95a97a0b492337b7e68b1ca085988ea7cc893326c63a0235219c3c",
+			"level_sha256": "6fb51dd9893774d50c95db12ff0aacde9c1ade63d4dd6d441fa3ef6ae14b2459",
+			"layout_sha256": "0f0c79a8d1e986165f586f3c5356239a19a0240e2134e1da392502e455af0b3b",
 			"paths": {
 				"res://art/environment/scene_props/harbor_street/harbor_street__chained_stall.png": true,
 				"res://art/environment/scene_props/harbor_street/harbor_street__chained_stall_n.png": false,
@@ -1376,8 +1376,8 @@
 		},
 		"res://data/levels/ch1_warehouse.tres": {
 			"layout": "res://data/levels/ch1_warehouse_map.json",
-			"level_sha256": "7ad1bea6be5861ecce720a6560a1b4af03264f4f87fa4538e85828a0ad8b93e9",
-			"layout_sha256": "0fe7fa82778e98b0d919cdfe4b662c72408066a3d5959e26963d9ab60f76f1cb",
+			"level_sha256": "9efa1883bcda320a426ff690a31fe20bfdae98f77a93479cc746f8a147084f43",
+			"layout_sha256": "561bdb1d14b6b0e9bf34633828c34a0cde382d382996d5dfae4262c2eb339298",
 			"paths": {
 				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__watchdog_dock.png": true,
 				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__watchdog_dock_n.png": false,
@@ -1415,6 +1415,12 @@
 				"res://art/environment/scene_props/sluice_hall/sluice_hall__pillar_stencil.png": true,
 				"res://art/environment/scene_props/sluice_hall/sluice_hall__pillar_stencil_n.png": false,
 				"res://art/environment/scene_props/sluice_hall/sluice_hall__pillar_stencil_glow.png": false,
+				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__duty_roster.png": true,
+				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__duty_roster_n.png": false,
+				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__duty_roster_glow.png": false,
+				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__crane_beam.png": true,
+				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__crane_beam_n.png": false,
+				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__crane_beam_glow.png": false,
 				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__dog_power_box.png": true,
 				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__dog_power_box_n.png": false,
 				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__dog_power_box_glow.png": false,

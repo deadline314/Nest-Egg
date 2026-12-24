@@ -22,6 +22,16 @@
    "body": "Job: Bring back the data disk from the dock safe. The disk has been received and stays with the client. Pay is 800 credits, to be checked tomorrow morning. Old K takes ten percent, so Rin gets 720. Not yet paid. You may also view market repair collection M17 and its payment slip."
   }
  },
+ "ch1_dog_whistle": {
+  "ja": {
+   "display_name": "笛",
+   "description": "朝のメシどきに吹く鉄の笛。ひもは歯形だらけだが、笛はぴかぴかに磨いてある。"
+  },
+  "en": {
+   "display_name": "Whistle",
+   "description": "A steel whistle blown at chow time every morning. The cord's covered in tooth marks, but the whistle is polished bright."
+  }
+ },
  "ch1_grey_cloth": {
   "ja": {
    "display_name": "灰色の布の切れ端",

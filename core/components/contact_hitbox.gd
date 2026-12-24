@@ -1,5 +1,9 @@
 class_name ContactHitbox
 extends Area2D
+
+## 碰到能受傷的目標並送出這一下之後（無論有沒有被擋下來）。
+signal struck(hurtbox: Hurtbox)
+
 ## 接觸傷害（敵人身體、尖刺、雷射柵欄）。
 ## 每個物理影格檢查重疊：目標無敵結束後若仍重疊，會再次受傷。
 
@@ -79,6 +83,7 @@ func _physics_process(delta: float) -> void:
 		info.origin = origin
 		info.attacker = weakref(get_parent())
 		hurtbox.receive(info)
+		struck.emit(hurtbox)
 
 
 ## 攻擊來源（世界座標）。子類別有多個形狀時覆寫，回傳離目標最近的那個。

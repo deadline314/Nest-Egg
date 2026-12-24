@@ -2100,8 +2100,8 @@ func _test_creature_glow_anchor(level: Level, feet: Vector2) -> void:
 			enemy.creature.z_index = -1
 			glow._searched = false
 			glow._place()
-			var eye := sprite.to_global(sprite.offset + Vector2(160.5, 120.5))
-			var corner := sprite.to_global(sprite.offset + Vector2(163.0, 123.0))
+			var eye := sprite.to_global(sprite.offset + Vector2(160.5, 63.5))
+			var corner := sprite.to_global(sprite.offset + Vector2(163.0, 66.0))
 			check(glow.global_position.distance_to(eye) < 0.001, "光源跟隨真眼點：face%d angle%.2f" % [face, angle])
 			check(glow.to_global(enemy.data.light_mark * 0.5).distance_to(corner) < 0.001,
 					"眼標記範圍隨零件旋轉與縮放，不蓋住整張臉：face%d angle%.2f" % [face, angle])

@@ -1999,6 +1999,46 @@
   "ja": "これ取られたら、どうやって稼いで返すの。",
   "en": "How's he supposed to pay them back without this?"
  },
+ "倉庫的另一個守衛": {
+  "ja": "倉庫のもう一人の番人",
+  "en": "Other Warehouse Guard"
+ },
+ "倉庫的守衛": {
+  "ja": "倉庫の番人",
+  "en": "Warehouse Guard"
+ },
+ "等一下換我們巡了，鞋子記得脫喔。": {
+  "ja": "次の見回り、俺らだぞ。靴、脱いどけよ。",
+  "en": "We're up next. Don't forget to take your shoes off."
+ },
+ "地板很冰欸。老高昨天踩到釘子，咬著袖子走完一整圈。": {
+  "ja": "床、冷てえんだよな。高さん、昨日釘踏んでさ、袖くわえたまま一周したって。",
+  "en": "It's freezing. Gao stepped on a nail last night and bit his sleeve the whole round."
+ },
+ "他後來有去看醫生嗎？": {
+  "ja": "あのあと医者行ったのか？",
+  "en": "Did he get it looked at?"
+ },
+ "有啊，回來就跟老闆要錢買厚襪子。": {
+  "ja": "行った行った。で、帰ってきて社長に厚い靴下代せびってた。",
+  "en": "Yeah. Then he came back and hit the boss up for thick socks."
+ },
+ "狗今天睡得很熟欸。": {
+  "ja": "犬、今日はぐっすりだな。",
+  "en": "The dog's out cold tonight."
+ },
+ "你小聲一點。上次把牠吵醒，我的便當被牠踩成一片。": {
+  "ja": "声でかいって。この前起こしたとき、俺の弁当ぺちゃんこに踏まれたんだぞ。",
+  "en": "Keep it down. Last time we woke it, it stomped my lunch flat."
+ },
+ "這麼晚了，巷口那隻黃狗還坐在店門口等妳。我叫牠回去，牠都不走喔。": {
+  "ja": "こんな時間だってのに、路地の黄色い犬がまだ店の前でお前を待っとるぞ。帰れと言っても動きゃせん。",
+  "en": "It's late, and that yellow dog from the alley's still at our door waiting for you. I tell it to go home. It won't budge."
+ },
+ "牆上貼著今晚的值班表，早上六點那一格寫著吹哨放飯。": {
+  "ja": "壁に今夜の当番表が貼ってある。朝六時の欄に「笛、メシ」とある。",
+  "en": "Tonight's duty roster, taped to the wall. The 6 AM box says: \"Whistle, then chow.\""
+ },
  "還在轉欸。": {
   "ja": "まだ回ってる。",
   "en": "It's still running."
@@ -2186,10 +2226,6 @@
  "錄音裡的爸爸": {
   "ja": "録音の父親",
   "en": "Dad on the Tape"
- },
- "倉庫的守衛": {
-  "ja": "倉庫の番人",
-  "en": "Warehouse Guard"
  },
  "錄音機一台　凜拿去還　天線接好，沒收錢": {
   "ja": "ラジカセ一台　凛が返しに行った　アンテナ修理、代金なし",

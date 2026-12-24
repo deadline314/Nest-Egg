@@ -49,6 +49,7 @@ RES = {
     'ⓡ': 'res://data/npcs/ch1_label_raincoat.tres',
     'ⓕ': 'res://data/npcs/ch1_label_fare.tres',
     '⒰': 'res://data/npcs/ch1_umbrella_stand.tres',
+    '⒟': 'res://data/npcs/ch1_duty_roster.tres',
     'ⓥ': 'res://data/npcs/ch1_lamp_voice.tres',
     # 序章（ST-16）：試貨區的老K、住宅目錄與復原服務單；訓練站見 TRAINING
     'ⓚ': 'res://data/npcs/ch1_old_k_prologue.tres',
@@ -74,7 +75,6 @@ RES = {
     'X': 'res://data/props/ch1_secret_wall.tres',
     # 玩法線的機關（字元在每一章同義）。
     'σ': 'res://data/props/steam_valve.tres',
-    '!': 'res://data/props/suspended_crate.tres',
     '‼': 'res://data/props/suspended_crate_quiet.tres',
     '┅': 'res://data/props/crumbling_walkway.tres',
     'A': 'res://data/props/ch1_switch_a.tres',
@@ -1400,6 +1400,8 @@ NPCS = {
                            talks=[('ch1_dispatch_label_fare', 0)]),
     'ch1_umbrella_stand': dict(name='傘桶', speaker='label', rig='', loop='', facing=1, kind=1, prompt='{interact} 看傘桶',
                                talks=[('ch1_t_umbrella_stand', 0), ('ch1_t_umbrella_stand_revisit', 1)]),
+    'ch1_duty_roster': dict(name='值班表', speaker='label', rig='', loop='', facing=1, kind=1, prompt='{interact} 看值班表',
+                            talks=[('ch1_t_duty_roster', 0)]),
     # 序章：老K在店後的櫃台邊等你試完；住宅目錄與服務單是自願閱讀的紙本。
     'ch1_old_k_prologue': dict(name='老K', speaker='old_k', rig='old_k', loop='wipe_hands', facing=1, prompt='{interact} 和老K說話',
                                talks=[('ch1_dispatch_prologue_old_k', 0)], spawn_unless_flag='ch1_prologue_jump_done'),
@@ -2133,6 +2135,8 @@ def build_street():
     area.prop('dawn_noodle_stall__noodle_bowls_table', 188, y=51, dx=2)
     area.prop('trash_can', 186, y=51, dx=10)
     area.prop('harbor_street__tin_eave', 188, y=46, dx=2, support='wall')           # 桌子和門上面的鐵皮雨遮，不然麵是淋著雨吃
+    # 門裡面有兩個守衛在聊天（NE-606），走過門口聽得到；人不出現。
+    area.trigger(187, 'ch1_b_hall_guards_shoes')
     # 低的地方排不掉的水，都在電線桿與看板的底下：電打下來會傳過去（BG-146）。
     for x, row in ((51, 51), (99, 31), (108, 31), (145, 51), (181, 51)):
         area.prop('puddle', x, y=row)
@@ -2146,6 +2150,7 @@ def build_street():
                                                                                 'at': [['vending_machine', 60.4, 51], ['trash_can', 71.6, 31], ['trash_can', 152]]},
                       'near_foreground': [{'anchor': 'bottom', 'base': ['railing'], 'deck_base': ['curb_bollards', 'deck_beam'], 'rise': 13, 'from': x0, 'to': x1} for x0, x1 in ((186, 196),)]   # 只有碼頭臨水的那一段有欄杆（BG-114）
                                          + [{'anchor': 'top', 'pieces': ['cables', 'lanterns'], 'above': 175, 'spacing': [360, 520], 'from': 64, 'to': 122}]}
+    area.map_extra['voices'] = [{'cell': [191, 51], 'speaker': 'wh_guard'}, {'cell': [192, 51], 'speaker': 'wh_guard_b'}]
     # 路障高台裡的秘密房（NE-458）：挖空的實心地形畫室內牆，不透出街景（畫面線 BG-85 的 interior_backs）。
     area.map_extra['interior_backs'] = [[176, 181, 49, 51]]
     # 裂縫牆後的小房間有人躲過，留下一盞燈（BG-140）：牆還沒破，燈光先從裂縫旁邊看得到。
@@ -2181,10 +2186,10 @@ def pipe_ends(area, runs, low_row):
 def build_warehouse_pair():
     front, back = _build_warehouse_pair_v1()
     front, back = _v2_area(front), _v2_area(back)
-    front.put(37, 48, '‼')   # 吊掛貨箱（NE-397）：開關守衛頭上。不掛提示（NE-462）：「射斷吊鏈」只在看門狗地盤那一個（第 54 欄）講一次
+    front.put(37, 48, '‼')   # 吊掛貨箱（NE-397）：開關守衛頭上。不掛提示（NE-462、NE-606）
     # 保留（地圖線）：倉庫第 52～56 欄的上方與地面不要放東西擋住——下面這個貨箱的位置是照看門狗的鍊長、
     # 以及「砸中後把牠往狗屋那側推」算的；平台、擺設、掩護箱都不要放進這五欄。
-    front.put(54, 48, '!')   # 看門狗地盤裡的吊掛貨箱（NE-483）：牠撲到左邊鍊子盡頭被扯回時正好在底下；中心在鍊子讓牠到得了的範圍左邊，砸下來時一定把牠推回狗屋那一側（不會被關在貨箱與黃黑線之間）；落地後當掩體與高台，第三階段引牠撞上去
+    front.put(33, 48, '‼')   # 吊掛貨箱（不掛提示，打起來時畫面不出字；NE-483；NE-606 從看門狗的地盤搬到貨櫃左邊）：第三段往門口跑的路上，打下來擋牠一下；放低的橫梁占了原來的位置
     # 蒸汽閥（地圖線 NE-450）：保險箱平台上，槍手與督察之間；射開後蒸汽牆擋住督察那一側的子彈。
     back.put(31, 28, 'σ')
     # 第一章的步槍（玩法線 NE-433）：倉庫深處入口、檢查點右邊；看門狗倒下（watchdog_defeated）後才出現。
@@ -2219,7 +2224,16 @@ def build_warehouse_pair():
     for x in (36, 162):
         front.prop('sluice_hall__pillar_stencil', x)
     # 守衛的一角（BG-147）：看門狗吃電，配電箱就立在狗屋旁邊，門板凹了一塊（牠撞的）；後門旁邊一張摺疊桌，守衛背對著門坐。
-    front.prop('dock_warehouse__dog_power_box', 62, y=48, dx=2)
+    # 進門就讀得到的值班表（NE-606）；哨子那條路過關後，後門裡面有人聊天。
+    front.prop('dock_warehouse__duty_roster', 12, y=45, dx=4, support='wall')
+    front.put(12, 48, '⒟')
+    front.map_extra = getattr(front, 'map_extra', {})
+    front.map_extra['voices'] = [{'cell': [70, 48], 'speaker': 'wh_guard'}, {'cell': [71, 48], 'speaker': 'wh_guard_b'}]
+    # 看門狗的場地（NE-606）：放低的吊車橫梁在底座與貨櫃之間，她跳得上去，狗從上面撲、從底下鑽，鍊子就繞住它。
+    # 底座往右搬五格，兩邊才都有落地的空間；狗的出生格不動，存檔裡打倒過的記錄才對得上（牠自己走到底座，見 data/bosses/watchdog.json）。
+    next(p for p in front.props if p['id'] == 'dock_warehouse__watchdog_dock')['x'] = 63
+    front.prop('dock_warehouse__crane_beam', 55, y=36, support='ceiling')
+    front.prop('dock_warehouse__dog_power_box', 65, y=48, dx=6)
     front.prop('dock_warehouse__guard_table', 67, y=48, dx=-12)
     front.prop('dock_warehouse__guard_chair', 68, y=48, dx=6)
     front.prop('door_parts__steel_frame', 70, y=48, support='wall')

@@ -37,6 +37,9 @@ var _damage_scale := 1.0
 var _color := Color.WHITE
 var _hit_ids: Dictionary[int, bool] = {}
 var _shape := CircleShape2D.new()
+## 子彈打在牆上的聲響：比開槍小，只有靠聽的敵人會當真。
+const WALL_NOISE := 0.45
+
 var _sweep := PhysicsShapeQueryParameters2D.new()
 var _sweep_exclude: Array[RID] = []
 ## 部位路徑檢查（resolve_along）用的射線；只在接觸點落在整體、路徑上可能有部位時才查詢。
@@ -354,6 +357,8 @@ func _on_body_entered(body: Node2D) -> void:
 	var normal := _surface_normal()
 	var contact := global_position - normal * _shape.radius
 	HitFeedback.play(HitFeedback.surface_at(get_tree(), contact - normal * 4.0), contact, normal, _color.darkened(0.2), {"incoming": velocity, "marks": body is StaticBody2D or body is TileMapLayer})
+	if team == Combat.Team.PLAYER:
+		EventBus.world_noise.emit(contact, WALL_NOISE)
 	_finish(true)
 
 

@@ -42,7 +42,7 @@ creature_states = {
 "yanked": "leap_windup"
 }
 credit_value = 40
-hurt_parts = Array[Dictionary]([{"id": "back_power", "bone": "body", "offset": Vector2(-15, -12), "size": Vector2(14, 10), "mult": 2.0}, {"id": "head", "bone": "head", "offset": Vector2(8, -5), "size": Vector2(22, 18), "mult": 1.5}, {"id": "gun_arm", "bone": "turret", "offset": Vector2(3, -2), "size": Vector2(16, 9), "mult": 1.0}])
+hurt_parts = Array[Dictionary]([{"id": "collar", "bone": "neck", "offset": Vector2(2, -4), "size": Vector2(18, 18), "mult": 1.0}, {"id": "back_power", "bone": "body", "offset": Vector2(-15, -12), "size": Vector2(14, 10), "mult": 2.0}, {"id": "head", "bone": "head", "offset": Vector2(8, -5), "size": Vector2(22, 18), "mult": 1.5}, {"id": "gun_arm", "bone": "turret", "offset": Vector2(3, -2), "size": Vector2(16, 9), "mult": 1.0}, {"id": "front_leg", "bone": "front_lower", "offset": Vector2(0, 6), "size": Vector2(12, 20), "mult": 1.0}])
 light_radius = 96.0
 light_color = Color(0.55, 0.92, 1.0, 1)
 light_energy = 0.8

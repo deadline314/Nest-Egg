@@ -85,7 +85,7 @@ for _path in ("autoload/settings.gd", "autoload/input_bindings.gd", "autoload/pr
               "game/main.gd", "game/npc/npc_actor.gd", "game/level/checkpoint.gd",
               "game/level/level.gd", "game/pickups/*.gd", "game/player/cyber_system.gd",
               "game/player/loadout.gd", "game/player/player.gd", "game/player/player_carry.gd", "game/props/*.gd",
-              "game/enemies/boss/boss_hold_point.gd", "game/enemies/*_boss.gd",
+              "game/enemies/boss/boss_hold_point.gd", "game/enemies/boss/watchdog_whistle.gd", "game/enemies/*_boss.gd",
               "game/story_result_completion.gd", "game/vehicles/vehicle.gd", "game/fx/damage_numbers.gd"):
     VISIBLE.append((_path, "*", "enemy" if "/enemies/" in _path else "prompt" if _path.startswith("game/") else "ui"))
 

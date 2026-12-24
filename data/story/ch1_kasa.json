@@ -66,6 +66,13 @@
    "name_ja": "夜勤の作業員",
    "name_en": "Night-Shift Worker"
   },
+  "wh_guard_b": {
+   "name": "倉庫的另一個守衛",
+   "color": "#b8c4cc",
+   "portrait": "res://art/portraits/system.png",
+   "name_ja": "倉庫のもう一人の番人",
+   "name_en": "Other Warehouse Guard"
+  },
   "terminal": {
    "name": "交接櫃",
    "color": "#9ad7ff",
@@ -229,6 +236,17 @@
    "scene": "ch1_d_back_c",
    "min_deaths": 10,
    "repeat": true
+  },
+  {
+   "scene": "ch1_g07_third_loss",
+   "min_deaths": 3,
+   "counter": "ch1_watchdog_losses",
+   "when": {
+    "not": {
+     "flag": "watchdog_defeated",
+     "equals": true
+    }
+   }
   }
  ],
  "death_scenes": [
@@ -239,6 +257,9 @@
    "register_checkpoint": true
   }
  ],
+ "cause_counters": {
+  "watchdog_": "ch1_watchdog_losses"
+ },
  "flag_defaults": {
   "ch1_supper_choice": "unset",
   "ch1_dinner_done": false,
@@ -280,6 +301,7 @@
   "ch1_flood_gate_open": false,
   "ledger_disk_obtained": false,
   "ch1_recording_heard": false,
+  "ch1_watchdog_losses": 0,
   "ch1_booth_restoration_done": false,
   "ch1_lounge_ordered": false,
   "ch1_lounge_tab_settled": false,
@@ -1812,6 +1834,63 @@
     }
    ],
    "freeze": true
+  },
+  "ch1_b_hall_guards_shoes": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "wh_guard",
+     "text": "等一下換我們巡了，鞋子記得脫喔。",
+     "ja": "次の見回り、俺らだぞ。靴、脱いどけよ。",
+     "en": "We're up next. Don't forget to take your shoes off."
+    },
+    {
+     "speaker": "wh_guard_b",
+     "text": "地板很冰欸。老高昨天踩到釘子，咬著袖子走完一整圈。",
+     "ja": "床、冷てえんだよな。高さん、昨日釘踏んでさ、袖くわえたまま一周したって。",
+     "en": "It's freezing. Gao stepped on a nail last night and bit his sleeve the whole round."
+    },
+    {
+     "speaker": "wh_guard",
+     "text": "他後來有去看醫生嗎？",
+     "ja": "あのあと医者行ったのか？",
+     "en": "Did he get it looked at?"
+    },
+    {
+     "speaker": "wh_guard_b",
+     "text": "有啊，回來就跟老闆要錢買厚襪子。",
+     "ja": "行った行った。で、帰ってきて社長に厚い靴下代せびってた。",
+     "en": "Yeah. Then he came back and hit the boss up for thick socks."
+    }
+   ]
+  },
+  "ch1_b_vault_guards_dog_asleep": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "wh_guard",
+     "text": "狗今天睡得很熟欸。",
+     "ja": "犬、今日はぐっすりだな。",
+     "en": "The dog's out cold tonight."
+    },
+    {
+     "speaker": "wh_guard_b",
+     "text": "你小聲一點。上次把牠吵醒，我的便當被牠踩成一片。",
+     "ja": "声でかいって。この前起こしたとき、俺の弁当ぺちゃんこに踏まれたんだぞ。",
+     "en": "Keep it down. Last time we woke it, it stomped my lunch flat."
+    }
+   ]
+  },
+  "ch1_g07_third_loss": {
+   "mode": "radio",
+   "lines": [
+    {
+     "speaker": "old_k",
+     "text": "這麼晚了，巷口那隻黃狗還坐在店門口等妳。我叫牠回去，牠都不走喔。",
+     "ja": "こんな時間だってのに、路地の黄色い犬がまだ店の前でお前を待っとるぞ。帰れと言っても動きゃせん。",
+     "en": "It's late, and that yellow dog from the alley's still at our door waiting for you. I tell it to go home. It won't budge."
+    }
+   ]
   },
   "ch1_c11_watchdog": {
    "mode": "radio",
@@ -8327,6 +8406,18 @@
      "text": "拿著傘是要怎麼開槍？",
      "ja": "傘を持ってたら、どうやって撃つんだよ。",
      "en": "How am I supposed to shoot holding an umbrella?"
+    }
+   ],
+   "dismissible": true
+  },
+  "ch1_t_duty_roster": {
+   "mode": "radio",
+   "lines": [
+    {
+     "speaker": "label",
+     "text": "牆上貼著今晚的值班表，早上六點那一格寫著吹哨放飯。",
+     "ja": "壁に今夜の当番表が貼ってある。朝六時の欄に「笛、メシ」とある。",
+     "en": "Tonight's duty roster, taped to the wall. The 6 AM box says: \"Whistle, then chow.\""
     }
    ],
    "dismissible": true

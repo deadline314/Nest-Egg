@@ -426,6 +426,7 @@ def _defaults(source, scenes):
     for name in WORLD_FLAGS:
         out.setdefault(name, False)
     out.setdefault("ch1_recording_heard", False)
+    out.setdefault("ch1_watchdog_losses", 0)   # 輸給看門狗幾次（下面的 cause_counters）
     out.setdefault("ch1_booth_restoration_done", False)
     for name in (*source.derived_flags, *EXTRA_DERIVED):
         out.setdefault(name, False)
@@ -661,8 +662,8 @@ def _stage_talks(scenes):
 
 # 重要通訊（NE-246）：教學、頭目、謎題提示與劇情通訊顯示時凍結世界、等玩家確認。
 # 只有這些一句話的隨口回應維持不暫停（死後回來的反應、清場後的一句）。
-AMBIENT_RADIO = {"ch1_p01_announce", "ch1_p04_dash", "ch1_g06_clear", "ch1_d_back_a", "ch1_d_back_b", "ch1_d_back_c"}
-REPEATABLE_NOTICES = {"ch1_t_umbrella_stand", "ch1_t_umbrella_stand_revisit"}
+AMBIENT_RADIO = {"ch1_p01_announce", "ch1_p04_dash", "ch1_g06_clear", "ch1_d_back_a", "ch1_d_back_b", "ch1_d_back_c", "ch1_g07_third_loss"}
+REPEATABLE_NOTICES = {"ch1_t_umbrella_stand", "ch1_t_umbrella_stand_revisit", "ch1_t_duty_roster"}
 
 
 def _mark_important_radio(scenes):
@@ -769,6 +770,7 @@ def compile_document():
     return {
         "chapter": {**legacy.CHAPTER, **CHAPTER_EXTRA}, "speakers": speakers, "death_sequences": copy.deepcopy(DEATH_SEQUENCES),
         "respawn_scenes": legacy.RESPAWN, "death_scenes": legacy.DEATH_SCENES,
+        "cause_counters": {"watchdog_": "ch1_watchdog_losses"},
         "flag_defaults": defaults,
         "transactions": {k: {"resource": v["resource"]} for k, v in source.transactions.items() if v["caller"] == "chapter1"},
         "derived_flags": derived, "runtime_facts": dict(RUNTIME_FACTS),

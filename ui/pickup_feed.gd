@@ -120,8 +120,8 @@ func _free_row() -> _Row:
 
 
 func _process(delta: float) -> void:
-	# 通訊佔用畫面上方時先收起，計時也暫停，通訊結束後照原本剩下的時間顯示。
-	visible = not DialogueLayer.radio_visible()
+	# 通訊佔用畫面上方、或正在打頭目時先收起，計時也暫停，之後照原本剩下的時間顯示。
+	visible = not DialogueLayer.radio_visible() and not HudRules.boss_fight
 	if not visible:
 		return
 	var still_showing := false

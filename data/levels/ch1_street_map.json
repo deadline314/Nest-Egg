@@ -226,7 +226,7 @@
       "..###############################.................",
       "..########################..*.....................",
       "..########################........................",
-      "..########################...q..Ẋ&com.e...........",
+      "..########################...q..Ẋ&com&e...........",
       "##################################################",
       "##################################################",
       "##################################################",
@@ -333,6 +333,7 @@
   "facade_haze": 0.1,
   "midground": {"pieces": ["vending_machine", "trash_can", "crates_stack", "barrels"], "from": 36, "to": 206, "at": [["vending_machine", 60.4, 51], ["trash_can", 71.6, 31], ["trash_can", 152]]},
   "near_foreground": [{"anchor": "bottom", "base": ["railing"], "deck_base": ["curb_bollards", "deck_beam"], "rise": 13, "from": 186, "to": 196}, {"anchor": "top", "pieces": ["cables", "lanterns"], "above": 175, "spacing": [360, 520], "from": 64, "to": 122}],
+  "voices": [{"cell": [191, 51], "speaker": "wh_guard"}, {"cell": [192, 51], "speaker": "wh_guard_b"}],
   "interior_backs": [[176, 181, 49, 51]],
   "lamp_fixtures": {"178,49": {"fixture": "cage_worklight", "glow": 0.5, "energy": 0.55}, "11,44": "gooseneck_sign", "31,44": "gooseneck_sign", "54,44": "street_head", "78,27": "gooseneck_sign", "126,44": "neon_tube_bracket", "150,44": "street_head", "176,32": "led_lantern", "201,44": "bulkhead_wall", "109,27": {"fixture": "bulkhead_wall", "glow": 1.0, "energy": 0.8, "wall_shadow": false}, "69,27": {"fixture": "tripod_flood", "glow": 0.5, "energy": 0.6}, "104,27": {"fixture": "gooseneck_sign", "glow": 1.0, "energy": 1.0, "wall_shadow": false}},
   "key_light": {"source": "lamp", "x": 104, "y": 27, "color": [0.78, 0.9, 1.0], "energy": 0.45, "light_radius": 320, "halo_radius": 56, "halo_alpha": 0.3, "front_wash": 0.03, "shafts": {"count": 0}, "occlusion": [0.05, 0.3], "period": 36}

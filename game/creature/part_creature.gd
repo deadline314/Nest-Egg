@@ -523,6 +523,37 @@ func set_part_hidden(part_name: String, hidden: bool) -> bool:
 	return true
 
 
+## 這個零件（連同接在後面的）斷掉：原本的藏起來，換成會落地躺平的碎件；場上碎件已滿時只藏起來。
+func drop_part(part_name: String, push: float) -> void:
+	if not _by_name.has(part_name):
+		return
+	var first := _parts[int(_by_name[part_name])]["joint"] as Node2D
+	for i in _parts.size():
+		var sprite := _parts[i]["sprite"] as Sprite2D
+		if sprite == null or not first.is_ancestor_of(sprite):
+			continue
+		var debris := RigDebris.spawn(sprite.texture, sprite.global_transform, sprite.offset, Vector2(push * randf_range(0.8, 1.2), -170.0),
+				_source_tints[i] if _lighting_claimed[i] != 0 else sprite.self_modulate, maxf(1.0, _lighting_fill), _lighting_cap, sprite.light_mask)
+		if debris == null:
+			break
+		debris.lie_flat()
+		if not Fx.add_world_node(debris):
+			debris.cancel()
+	set_part_hidden(part_name, true)
+
+
+## 這個零件換成壞掉的樣子（同資料夾的 <名稱>_torn.png，畫布和原圖一樣大）；藏起來的會再出現。
+func show_torn(part_name: String) -> void:
+	if not _by_name.has(part_name):
+		return
+	var path := "res://art/creatures/%s/%s_torn.png" % [creature_id, part_name]
+	if not ResourceLoader.exists(path):
+		RigLibrary.report_once("part_creature_torn:" + path, "[PartCreature] 找不到壞掉的圖 %s，零件照原樣" % path)
+		return
+	(_parts[int(_by_name[part_name])]["sprite"] as Sprite2D).texture = LitTextures.load_texture(path)
+	set_part_hidden(part_name, false)
+
+
 ## 零件的目前關節（測試與稽核用）。
 func joint_of(part_name: String) -> Node2D:
 	return _parts[int(_by_name[part_name])]["joint"] if _by_name.has(part_name) else null

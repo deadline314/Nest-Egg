@@ -58,6 +58,15 @@ var _on_screen := false
 var _power_threshold := randf_range(0.1, 0.95)
 
 
+## 場景裡第一個這種道具；沒有就是 null。
+static func find(tree: SceneTree, id: StringName) -> PropNode:
+	for node: Node in tree.get_nodes_in_group(GROUP):
+		var prop := node as PropNode
+		if prop != null and prop.data != null and prop.data.id == id:
+			return prop
+	return null
+
+
 func setup(p_data: PropData, top_left: Vector2, p_flip := false, p_standing := false) -> void:
 	data = p_data
 	standing = p_standing

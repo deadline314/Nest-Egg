@@ -279,6 +279,11 @@ func dialogue_point(x: float, floor_y: float) -> Vector2:
 	return Vector2(x, floor_y - (feet_y - get_viewport_rect().size.y * 0.5) / zoom.y)
 
 
+## 鏡頭被帶去看別的地方，而 point 不在畫面裡。
+func is_looking_away_from(point: Vector2) -> bool:
+	return _presentation_owner != null and not get_viewport_rect().has_point(get_viewport().get_canvas_transform() * point)
+
+
 func release_presentation_focus(owner: Object) -> void:
 	if _presentation_owner != null and _presentation_owner.get_ref() == owner:
 		_release_presentation_focus()

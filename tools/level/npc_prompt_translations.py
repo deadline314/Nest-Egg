@@ -72,6 +72,7 @@ TRANSLATIONS = {
     "看貨梯控制箱": ("Look at the freight elevator's control box", "貨物エレベーターの制御盤を見る"),
     "用耳機問燈那段錄音": ("Ask Wick about the recording", "イヤホンで灯に録音のことを聞く"),
     "看傘桶": ("Look at the umbrella stand", "傘立てを見る"),
+    "看值班表": ("Read the duty roster", "当番表を読む"),
     "看公告屏": ("Read the notice screen", "お知らせの画面を読む"),
     "看桌上的飯菜": ("Look at the food on the table", "机のごはんを見る"),
     "看看守門人": ("See how the Gatekeeper is", "門番の様子を見る"),

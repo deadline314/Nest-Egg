@@ -44,6 +44,8 @@ SPEAKERS = {
     # 港區街道的場景人物（ST-59）：市集口的安全段，提示牌說「有人發傳單、有人聊天」的那兩個人。
     "flyer": {"name": "發傳單的人", "color": "#c9b8e0", "portrait": "res://art/portraits/flyer_mother.png"},
     "dock_worker": {"name": "夜班工人", "color": "#c8b090", "portrait": "res://art/portraits/night_worker.png"},
+    # 倉庫守衛的聲音（NE-606）：隔著他們的後門聽到，人不出現。
+    "wh_guard_b": {"name": "倉庫的另一個守衛", "color": "#b8c4cc", "portrait": "res://art/portraits/system.png"},
 }
 
 # ---------------------------------------------------------------------------
@@ -568,6 +570,18 @@ def build():
         ('lamp', "看門狗在大廳最裡面，好像在睡覺。"),
         ('rin', "牠有多大隻？"),
     ])
+    # 看門狗的提示（NE-606）：都是本來就在的東西，沒有人說該怎麼打。閒聊在街上的守衛後門外聽到；哨子那條路過關後，在裡面那扇後門再聽到一次。
+    lines_scene('ch1_b_hall_guards_shoes', 'bubbles', [
+        ('wh_guard', "等一下換我們巡了，鞋子記得脫喔。"),
+        ('wh_guard_b', "地板很冰欸。老高昨天踩到釘子，咬著袖子走完一整圈。"),
+        ('wh_guard', "他後來有去看醫生嗎？"),
+        ('wh_guard_b', "有啊，回來就跟老闆要錢買厚襪子。"),
+    ])
+    lines_scene('ch1_b_vault_guards_dog_asleep', 'bubbles', [
+        ('wh_guard', "狗今天睡得很熟欸。"),
+        ('wh_guard_b', "你小聲一點。上次把牠吵醒，我的便當被牠踩成一片。"),
+    ])
+    lines_scene('ch1_g07_third_loss', 'radio', [('old_k', "這麼晚了，巷口那隻黃狗還坐在店門口等妳。我叫牠回去，牠都不走喔。")])
     lines_scene('ch1_c11_watchdog', 'radio', [
         ('lamp', "還好，只有一個頭。我看過三個頭的。"),
         ('rin', "你平常都在看什麼？"),
@@ -632,6 +646,8 @@ def build():
     RESPAWN.append({"scene": "ch1_d_back_a", "min_deaths": 1, "max_deaths": 3, "repeat": True})
     RESPAWN.append({"scene": "ch1_d_back_b", "min_deaths": 4, "max_deaths": 9, "repeat": True})
     RESPAWN.append({"scene": "ch1_d_back_c", "min_deaths": 10, "repeat": True})
+    RESPAWN.append({"scene": "ch1_g07_third_loss", "min_deaths": 3, "counter": "ch1_watchdog_losses",
+                    "when": {"not": {"flag": "watchdog_defeated", "equals": True}}})
 
     # 復原館與麵攤（可走動的場景，不是過場）：進門一句氣泡，人物對話由玩家主動；說完才開出口（旗標有人讀）。
     lines_scene('ch1_b_lounge', 'bubbles', [('ali', "先坐下喝湯吧，湯還熱著。")])

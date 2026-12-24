@@ -720,6 +720,8 @@ func _spawn_static_entities() -> void:
 		var fence := LaserFence.new()
 		fence.setup(_layout.cells_to_pixels(_layout.laser_rects[i]), i * 0.7)
 		_entities.add_child(fence)
+	for voice in MapBubbles.voices_from_layout(data.load_layout_value("voices"), _layout, "%s（%s）" % [data.id, data.layout_path]):
+		_entities.add_child(voice)
 	_checkpoint_locks = Checkpoint.locks_from_layout(data.load_layout_value("locked_checkpoints"), _layout, "%s（%s）" % [data.id, data.layout_path])
 	for pos in _layout.checkpoints:
 		var checkpoint := Checkpoint.new()
