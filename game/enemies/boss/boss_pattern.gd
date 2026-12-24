@@ -7,9 +7,9 @@ const DIR := "res://data/bosses/%s.json"
 ## 程式提供的招式種類；新頭目先用資料組合這些，真的需要新動作才加種類（PatternBoss._act_* 對應）。
 ## 頭目專屬的動作由子類別實作，資料用 custom_kinds 宣告（見 custom_kinds）。
 const KINDS: Array[StringName] = [&"lunge", &"burst", &"bark", &"missiles", &"pounce", &"slam", &"fan", &"rush"]
-## 距離帶與情境帶：after_yank（剛被鍊子扯回）、marked（玩家身上的標記到 marked_stacks 層）、pad（玩家帶著標記走向亮著的地墊）、
+## 距離帶與情境帶：after_yank（剛被鍊子扯回）、
 ## hugged（玩家貼著牠站太久）、after_stagger（剛從硬直站起來）；最後兩個由子類別判斷。
-const BANDS: Array[String] = ["close", "mid", "far", "after_yank", "marked", "pad", "hugged", "after_stagger"]
+const BANDS: Array[String] = ["close", "mid", "far", "after_yank", "hugged", "after_stagger"]
 const DEFAULT_SET := "default"
 const MIN_TELEGRAPH := 0.5
 ## 階段轉換的預設停頓（秒）；階段資料的 shift_time 可以改。
@@ -34,12 +34,6 @@ var phase_sets: Dictionary = {}
 var habits: Dictionary = {}
 var close_range := 48.0
 var far_range := 260.0
-## 玩家身上的標記到幾層時改用 marked 帶的招式（攻擊習慣「你疊越多他越貪」）。
-var marked_stacks := 3
-## 玩家身上的標記到幾層、而且往亮著的地墊走時，改用 pad 帶的招式（搶地墊）。
-var pad_stacks := 2
-## 標記與地墊的設定（BossMark 解析）；空白代表這個頭目沒有標記機制。
-var mark_config: Dictionary = {}
 ## 頭目自己的腳本用的接點（劇情場景、旗標、機關位置）；框架不解讀，只原樣保留。
 var hooks: Dictionary = {}
 ## 鍊長（像素，從錨點量起）；0 代表沒有鍊子。
@@ -153,10 +147,6 @@ func _apply(source: Dictionary, where: String) -> void:
 				continue
 			phase_sets[str(name)] = _read_phase_list(sets[name], where, "phase_sets.%s" % name)
 	_read_habits(source.get("habits", {}), where)
-	var mark: Variant = source.get("mark", {})
-	mark_config = mark if mark is Dictionary else {}
-	if not (mark is Dictionary):
-		_error(where, "mark 不是物件，這個頭目不使用標記")
 	var hook_table: Variant = source.get("hooks", {})
 	hooks = hook_table if hook_table is Dictionary else {}
 	var leash: Variant = source.get("leash", {})
@@ -339,8 +329,6 @@ func _read_habits(source: Variant, where: String) -> void:
 	var table: Dictionary = source if source is Dictionary else {}
 	close_range = maxf(0.0, float(table.get("close_range", close_range)))
 	far_range = maxf(close_range, float(table.get("far_range", far_range)))
-	marked_stacks = maxi(1, int(table.get("marked_stacks", marked_stacks)))
-	pad_stacks = maxi(1, int(table.get("pad_stacks", pad_stacks)))
 	for band in BANDS:
 		var listed: Array[StringName] = []
 		for id: Variant in table.get(band, []):

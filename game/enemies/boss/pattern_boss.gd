@@ -2,7 +2,7 @@ class_name PatternBoss
 extends Enemy
 ## 資料驅動的頭目（NE-253）：招式、階段、攻擊習慣、鍊子（地盤）與部位開關都來自 data/bosses/<id>.json（BossPattern）。
 ## 這個類別只提供「招式種類」的動作（撲咬、點射、吠叫震波、標記轟炸、跳壓、蓄力重擊、扇形投擲、衝向地點）與共用流程，新頭目以資料組合，不必再寫一份狀態機。
-## 共用機制（都由資料開啟）：階段增援（summon）、階段事件（event，交給子類別的 _on_phase_event）、玩家身上的標記與地墊（BossMark）、
+## 共用機制（都由資料開啟）：階段增援（summon）、階段事件（event，交給子類別的 _on_phase_event）、
 ## 標籤（tags，部位規則 tag:<名稱> 用）、階段組（phase_sets，例如劇情頭目復原後換一套階段）。
 ## 流程：睡著（可選）→ 登場 → 待機（依習慣選招）→ 預兆 → 出招 → 收招／被鍊子扯回 → 待機；血量跨過門檻時換階段。
 ## 階段由目前血量推得，所以持久世界保留的損血（persists_damage）也會保留斷掉的零件與鍊子。
@@ -63,8 +63,6 @@ var phase := 0
 var phase_set := BossPattern.DEFAULT_SET
 ## 頭目腳本掛上的標籤（部位規則 tag:<名稱>、子類別判斷用）。
 var tags := PackedStringArray()
-## 玩家身上的標記與地墊（資料有 mark 才建立）。
-var mark: BossMark
 var _awake := false
 var _move_id: StringName = &""
 var _last_move: StringName = &""
@@ -173,11 +171,6 @@ func _setup_states() -> void:
 	for kind in pattern.custom_kinds:
 		if not _implements_kind(kind):
 			push_error("[PatternBoss] %s 的資料宣告了招式種類「%s」，但 %s 沒有實作；用到它的招式不會被選" % [data.id, kind, get_script().resource_path])
-	if not pattern.mark_config.is_empty():
-		mark = BossMark.new()
-		mark.name = "BossMark"
-		add_child(mark)
-		mark.configure(self, pattern.mark_config, String(data.id))
 	_apply_phase(pattern.phase_for(_health_ratio(), phase_set), false)
 	_update_health_floor()
 	if pattern.wake_range > 0.0:
@@ -363,8 +356,6 @@ func _wake() -> void:
 	_awake = true
 	_show_boss_bar(pattern.bar_name_for(Story.language, data.display_name_for(Story.language)))
 	Feel.play(&"boss_intro")
-	if mark != null:
-		mark.start()
 	if fsm.current == &"":
 		fsm.start(&"intro")
 	else:
@@ -481,21 +472,16 @@ func _filter_moves(listed: Array, available: Array[StringName]) -> Array[StringN
 	return result
 
 
-## 這一次選招依序看的習慣帶：剛被扯回 → 玩家帶著標記走向亮墊（搶地墊）→ 玩家身上標記很多（貪）→ 距離帶。
+## 這一次選招依序看的習慣帶：剛被扯回 → 距離帶。
 func habit_bands() -> PackedStringArray:
 	var bands := PackedStringArray()
 	if _yanked_recently:
 		bands.append("after_yank")
-	if mark != null:
-		if mark.stacks >= pattern.pad_stacks and mark.player_heading_to_lit_pad():
-			bands.append("pad")
-		if mark.stacks >= pattern.marked_stacks:
-			bands.append("marked")
 	bands.append(_band())
 	return bands
 
 
-## 招式本身的使用條件：撲咬要玩家在同一層地面附近、牠能撲到的方向；衝向地墊要有亮著的地墊。
+## 招式本身的使用條件：撲咬要玩家在同一層地面附近、牠能撲到的方向。
 func _move_usable(id: StringName) -> bool:
 	var target := _target()
 	if target == null:
@@ -511,9 +497,6 @@ func _move_usable(id: StringName) -> bool:
 			var reach := minf(absf(target.global_position.x - global_position.x), float(params.get("max_distance", 176.0)))
 			reach = minf(reach, _leash_room(dir))  # 鍊子拉住、到不了的牆不算擋路（玩家背後就是貨櫃時照樣撲，NE-241）
 			return not is_finite(_wall_ahead(dir, reach))
-		&"rush":
-			if str(pattern.moves[id]["params"].get("target", "pad")) == "pad":
-				return mark != null and mark.rush_target_x(global_position) != INF
 	var kind := StringName(pattern.moves[id]["kind"])
 	if pattern.custom_kinds.has(kind):
 		return _implements_kind(kind) and _custom_move_usable(id, kind)
@@ -934,14 +917,11 @@ func _fire_fan() -> void:
 	Sfx.play(&"shot_spread", -8.0)
 
 
-## 衝向地點：target＝pad（亮著的地墊，搶在玩家前面踩掉）或 player（玩家腳下）。
+## 衝向玩家腳下。
 func _plan_rush() -> void:
 	var target := _target()
 	_rush_x = global_position.x
-	if str(_params().get("target", "pad")) == "pad" and mark != null:
-		var x := mark.rush_target_x(global_position)
-		_rush_x = x if x != INF else global_position.x
-	elif target != null:
+	if target != null:
 		_rush_x = target.global_position.x
 	facing = 1 if _rush_x >= global_position.x else -1
 
@@ -950,8 +930,6 @@ func _rush_tick(delta: float) -> void:
 	var remaining := absf(_rush_x - global_position.x)
 	if remaining <= 2.0 or is_on_wall() or fsm.time_in_state > RUSH_MAX_TIME:
 		velocity.x = 0.0
-		if mark != null:
-			mark.boss_arrived(global_position)
 		fsm.transition(&"recover")
 		return
 	velocity.x = signf(_rush_x - global_position.x) * minf(_param("speed", 300.0) * _speed(), remaining / maxf(delta, 0.0001))

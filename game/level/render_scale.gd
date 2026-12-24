@@ -250,7 +250,7 @@ func _sort_added() -> void:
 		if not is_instance_valid(node) or not (node as Node).is_inside_tree() or not _root.is_ancestor_of(node as Node):
 			continue
 		var item := node as CanvasItem
-		if item is WorldPrompt or item is MapBubbles or item is DamageNumbers or item is BossMark:
+		if item is WorldPrompt or item is MapBubbles or item is DamageNumbers:
 			RenderingServer.canvas_item_set_parent(item.get_canvas_item(), canvas)
 			if not _items.has(item):
 				_items.append(item)

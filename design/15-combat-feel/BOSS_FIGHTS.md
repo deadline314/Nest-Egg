@@ -193,12 +193,11 @@
 
 **2026-10-11 擴充（NE-265，只做加法，看門狗的資料不用改）**
 
-- 新招式種類：`slam`（蓄力重擊：預兆時地上紅條往前填滿，最後 `lock` 秒不再轉身；`reach`／`height` 是判定區，`damage`、`advance_speed`、`active_at`；結果分打中、被擋、揮空，揮空收招乘 `whiff_recover`、被擋乘 `blocked_recover`；`parry_stagger` 讓完美格擋打出硬直；`next` 接下一招成連段）、`fan`（扇形投擲：`count`、`spread`、`lock`、`projectile`，張與張之間留縫）、`rush`（衝向地點：`target` 是 `pad` 亮著的地墊或 `player`）。
+- 新招式種類：`slam`（蓄力重擊：預兆時地上紅條往前填滿，最後 `lock` 秒不再轉身；`reach`／`height` 是判定區，`damage`、`advance_speed`、`active_at`；結果分打中、被擋、揮空，揮空收招乘 `whiff_recover`、被擋乘 `blocked_recover`；`parry_stagger` 讓完美格擋打出硬直；`next` 接下一招成連段）、`fan`（扇形投擲：`count`、`spread`、`lock`、`projectile`，張與張之間留縫）、`rush`（衝向玩家腳下）。
 - 階段新欄位：`event`（進入時交給頭目腳本，例如劇情暫停；腳本回傳已接手就不播一般轉換）、`damage_bonus`（招式傷害加成）、`recover_scale`（收招倍率）、`summon`（增援：`every` 秒、同時 `max_alive`、整場 `total`、`spawn_tiles` 出現的欄；增援種類是 EnemyData 的 `summon`）。
 - `phase_sets`：其他階段組（例如復原後、制伏中），由頭目腳本切換；`phases` 就是 `default`。
 - 部位規則多一個 `tag:<名稱>`：頭目腳本掛上標籤時打開（例如制伏時的棍柄鎖扣）。
-- `habits` 多兩個情境帶：`marked`（玩家身上的標記到 `marked_stacks` 層）、`pad`（玩家帶著 `pad_stacks` 層以上走向亮墊）。選招順序：剛被扯回 → 搶地墊 → 貪 → 距離帶。
-- `mark`：玩家身上的疊層標記與清除地墊（`label`、`pad_label`、`max`、`per_stack`、`decay`、`lit_time`、`dark_time`、`pads` 的欄與列、`first_hint`、`first_scene`）。只改玩家受擊的傷害倍率，頭目離場時一定還原。
+- 玩家身上的疊層標記與清除地墊（`mark`、`marked`、`pad`）只有舊版阿勇用過，NE-607 整套移除。
 - `hooks`：頭目自己的腳本用的接點（劇情場景、旗標、機關位置），框架不解讀。
 - 生命元件多一個血量下限（`floor_health`）：劇情頭目在門檻前停住、不會被打死；停在下限時仍有命中回饋。
 

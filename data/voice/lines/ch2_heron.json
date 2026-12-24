@@ -508,7 +508,7 @@
    ["ch2_t_s12_keep_revival_03","這把傘是誰的？","この傘、誰の？","Whose umbrella is this?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
   ],
   "ch2_t_s12_keep_pause": [
-   ["ch2_t_s12_keep_pause_01","蓋子打開了，妳快趁現在拔！","蓋が開いた、今のうちに抜いて！","The lid popped open! Pull it now!",{"emotion":"neutral","intensity":2,"volume":"loud","pace":"normal","contour":"exclaim"}]
+   ["ch2_t_s12_keep_pause_01","他背後那個蓋子打開了！","あいつの背中の蓋が開いた！","The lid on his back just opened!",{"emotion":"neutral","intensity":2,"volume":"shout","pace":"normal","contour":"exclaim"}]
   ],
   "ch2_t_s13_cut": [
    ["ch2_t_s13_cut_01","妳把線拆掉了。……沒有那條線，下次就沒有人叫我回來了。","線を外したのか。……あれがなきゃ、次は誰もおれを呼び戻してくれねえ。","You took the line out. ...Without it, there's nobody to call me back next time.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],

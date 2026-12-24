@@ -662,7 +662,7 @@ def _ledger(source: ProductionSource):
         ("xiaowei", "這把傘是誰的？")),
         when=negate(flag("yong_revival_done")), mode="animated",
         completion=(set_flag("yong_revival_done"), set_flag("xiaowei_read_count", 1), set_flag("xiaowei_yellow_umbrella_recognized", False)))
-    source.add("ch2_t_s12_keep_pause", "S12", (("lamp", "蓋子打開了，妳快趁現在拔！"),),
+    source.add("ch2_t_s12_keep_pause", "S12", (("lamp", "他背後那個蓋子打開了！"),),
                when=negate(flag("yong_link_isolated")), mode="animated", completion=(set_flag("yong_link_isolated"),))
 
     subdued = flag("ch2_yong_subdued")

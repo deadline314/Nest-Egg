@@ -8943,9 +8943,9 @@
     {
      "do": "say",
      "speaker": "lamp",
-     "text": "蓋子打開了，妳快趁現在拔！",
-     "ja": "蓋が開いた、今のうちに抜いて！",
-     "en": "The lid popped open! Pull it now!"
+     "text": "他背後那個蓋子打開了！",
+     "ja": "あいつの背中の蓋が開いた！",
+     "en": "The lid on his back just opened!"
     }
    ],
    "overlay": true,
