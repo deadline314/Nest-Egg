@@ -253,6 +253,7 @@ func _test_rope_and_free() -> void:
 	check(await _until([HaulEncounter.Phase.MISS], 3.0), "holding the key gets her loose")
 	Input.action_release(&"interact")
 	check(_haul.carried == 0 and _level.player.shouldered == 0, "getting loose does not count as being carried off")
+	check(_haul._safe > HaulEncounter.SAFE_SECONDS - 1.0, "and he leaves her alone for a while after that too")
 	await end_level(_level)
 
 

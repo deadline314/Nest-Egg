@@ -872,6 +872,7 @@ func _break_free() -> void:
 	player.velocity = Vector2(-_side * 130.0, -150.0)
 	Sfx.play(&"brush_cloth", -2.0)
 	_tries = TRIES   # 掙脫之後他就退開，不在原地再撲一次
+	_safe = SAFE_SECONDS
 	porter.walking(false)
 	porter.reachable(true)
 	porter.take(&"bent", 0.12)

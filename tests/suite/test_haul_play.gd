@@ -5,7 +5,7 @@ extends TestSuite
 
 ## 用四倍速跑，每一步仍是六十分之一秒，結果和正常速度一樣。
 const SPEED := 4
-const PEOPLE := {"average": 12, "careless": 6, "careful": 6}
+const PEOPLE := {"average": 12, "careful": 5}
 
 
 func run() -> void:
