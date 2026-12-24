@@ -440,6 +440,8 @@ func _tick_phase(delta: float) -> void:
 				_strike()
 		Phase.ACTIVE:
 			_advance_hit_windows(time - delta)
+			if phase != Phase.ACTIVE:
+				return  # 打中後開始對話或被中斷，這一招已經清掉
 			if _keep_sustaining(delta):
 				return
 			if time >= float(attack["active"]):
@@ -675,9 +677,9 @@ func _resolve_hit_windows(previous_time: float, current_time: float) -> void:
 		if hit_window > 0:
 			hit_ids.clear()
 		_window_sound_done = false
+		if hit_window == 0:
+			_sweep_scenery()  # 要在命中之前：打中可能開始對話、把這一招清掉
 		_window_contact(windows[hit_window], previous_time, current_time)
-	if opened and hit_window == 0:
-		_sweep_scenery()
 	if opened or hit_window < 0 or not bool(attack["sweep"]):
 		return
 	var window: Dictionary = windows[hit_window]

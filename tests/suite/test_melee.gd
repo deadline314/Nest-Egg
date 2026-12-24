@@ -11,6 +11,7 @@ func run() -> void:
 	await preload("res://tests/helpers/melee_contact_geometry_checks.gd").run(self)
 	await preload("res://tests/helpers/melee_contact_parts_checks.gd").run(self)
 	await _test_phases_and_single_hit()
+	await _test_hit_that_ends_the_attack()
 	await _test_light_contact_pair_pause()
 	await _test_whiff_recovers_fully()
 	await _test_expired_early_command()
@@ -76,6 +77,26 @@ func _test_phases_and_single_hit() -> void:
 	check(enemy.health.current == before - int(MeleeData.attack(str(MeleeData.combo()[0]))["damage"]), "one swing hits the same target only once")
 	await physics_frames(3)
 	await end_level(level)
+
+
+## 訓練木樁：打中就開始對話，招式在命中的當下被清掉。之後不能再讀這一招（腳本錯誤會讓測試失敗）。
+func _test_hit_that_ends_the_attack() -> void:
+	for armed: bool in [false, true]:
+		await open_level(10.0)
+		var player := level.player
+		if armed:
+			player.loadout.reset(load("res://data/weapons/melee/melee_dagger.tres") as WeaponData)
+		player.facing = -1
+		var enemy := await _target_at(-16.0)
+		enemy.health.setup(999, 0.0)
+		enemy.hurtbox.hit_received.connect(func(_info: DamageInfo) -> void: player.melee.interrupt())
+		player._try_melee()
+		await _frames_until(player, Player.MeleePhase.ACTIVE)
+		await physics_frames(20)
+		check(enemy.health.current < 999 and player._melee_phase == Player.MeleePhase.NONE and player.melee.attack.is_empty(),
+			"a hit that ends the attack leaves no move behind (armed: %s)" % armed)
+		await physics_frames(3)
+		await end_level(level)
 
 
 func _test_light_contact_pair_pause() -> void:
