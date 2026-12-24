@@ -110,7 +110,7 @@ static func _forget(suite: EnemySuiteBase) -> void:
 	var steps := boss._steps
 	suite.check(steps._decks[&"arm"].collision_layer != 0 and steps._decks[&"bar"].collision_layer == 0, "stuck on the scan, only the arm can be climbed")
 	var player := suite.level.player
-	player.global_position = boss.gantry.comm_point()
+	player.global_position = boss.gantry.comm_point() + Vector2(-boss.facing * 14.0, -20.0)  # 還在空中，沒有踩著哪一階
 	PadInput.press(&"interact")
 	suite.check(await _until(suite, func() -> bool: return boss.gantry.comm_gone, 180), "holding on at the top tears the comms off")
 	PadInput.release(&"interact")

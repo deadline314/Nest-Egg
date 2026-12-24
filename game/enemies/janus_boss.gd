@@ -700,15 +700,16 @@ func _tear_comm() -> void:
 	_burst_at(gantry.comm_point())
 	Feel.shake_strength(4.0, 0.25)
 	stuck_on = &""
-	if _steps.is_occupied():
-		_shake_off(_target())
+	var player := _target() as Player
+	if player != null and (_steps.is_occupied() or not player.is_on_floor() and absf(player.global_position.x - global_position.x) < SHAKE_OFF_AT):
+		_shake_off(player)
 	Story.cut_radio()
 	_steps.stop()
 	finish_phase(COMM_EVENT)
 	_save_progress("comm_flag", true)
 
 
-## 扯掉的那一下門架猛地一抽，把站在頂上的人甩到他面前的地上：接下來要看他拍玻璃，不能擋在中間。
+## 扯掉的那一下門架猛地一抽，把站在頂上、掛在旁邊的人甩到他面前的地上：接下來要看他拍玻璃，不能擋在中間。
 func _shake_off(player: Player) -> void:
 	var pull := player.tuning.gravity
 	var falls := (SHAKE_LIFT + sqrt(SHAKE_LIFT * SHAKE_LIFT + 2.0 * pull * maxf(0.0, global_position.y - player.global_position.y))) / pull
