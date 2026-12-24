@@ -396,7 +396,7 @@ def umbrella_at_the_door(say, wait, fade):
         {"do": "pose", "id": "k", "pose": "stoop", "pose_reason": "傘柄在大腿高，彎腰伸手扶正傘桶裡歪掉的傘。", "pose_support": "雙腳踩著店裡的地板。"},
         wait(0.4),
         _reach("k", SHOP_UMBRELLA_HANDLE, prop="shop_leaning_umbrella", time=0.45, angle=1.3),
-        {"do": "prop_hold", "id": "shop_leaning_umbrella", "actor": "k", "hand": "front", "point": SHOP_UMBRELLA_HANDLE, "follow_rotation": False},
+        {"do": "prop_hold", "id": "shop_leaning_umbrella", "actor": "k", "hand": "front", "point": SHOP_UMBRELLA_HANDLE, "in_place": True, "follow_rotation": False},
         {"do": "prop_move", "id": "shop_leaning_umbrella", "angle": 0.0, "time": 0.6, "wait": False},
         _reach("k", _handle_at(0.0), time=0.6, angle=1.3),
         {"do": "prop_release", "id": "shop_leaning_umbrella"},

@@ -90,6 +90,9 @@ static func run(s: TestSuite) -> void:
 				actor.set_hand_target(command, StagePropBinding.new(sprite, source))
 				actor._process(0.1)
 				s.check(stage.hold_prop("held_fixture", actor, hand, source).is_empty(), label + " same object can be picked up again after a real new contact")
+				# 扶著還插在桶子裡的東西：留在原本的層次，不跳到桶子前面（NE-635）。
+				stage.release_prop("held_fixture")
+				s.check(stage.hold_prop("held_fixture", actor, hand, source, false, Vector2.INF, true).is_empty() and sprite.z_index == original_z and sprite.z_as_relative == original_relative, label + " a prop steadied in place keeps its own layer")
 				actor.free()
 				stage._process(1.0 / 60.0)
 				s.check(not stage.prop_held("held_fixture") and not stage.is_processing() and sprite.z_as_relative == original_relative, label + " disappearing actor safely releases weak hold ownership")

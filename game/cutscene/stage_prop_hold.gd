@@ -24,7 +24,7 @@ var _original_material: Material
 var _original_tint := Color.WHITE
 
 
-func setup(id: String, sprite: StageLayers._Sprite, actor: CutsceneActor, hand: StringName, point: Vector2, stage: Node2D, follow_rotation := false, hang := Vector2.INF) -> String:
+func setup(id: String, sprite: StageLayers._Sprite, actor: CutsceneActor, hand: StringName, point: Vector2, stage: Node2D, follow_rotation := false, hang := Vector2.INF, in_place := false) -> String:
 	if not is_instance_valid(sprite) or not is_instance_valid(actor) or actor.rig == null or not is_instance_valid(stage) or not stage.is_inside_tree():
 		return "hold requires a live stage sprite and rigged actor"
 	if not actor.hand_target_settled(hand):
@@ -77,8 +77,9 @@ func setup(id: String, sprite: StageLayers._Sprite, actor: CutsceneActor, hand: 
 			return "held physical prop has an incompatible appearance material"
 		_bound_rig = weakref(actor.rig)
 		_bound_material = sprite.material
-	sprite.z_as_relative = false
-	sprite.z_index = WorldLayers.stage_actor_z(actor.layer_slot) + actor.rig.held_draw_z(hand)
+	if not in_place:  # in_place：東西還插在桶子裡，只是扶著它；搬到手的圖層會整支跳到桶子前面
+		sprite.z_as_relative = false
+		sprite.z_index = WorldLayers.stage_actor_z(actor.layer_slot) + actor.rig.held_draw_z(hand)
 	actor.keep_hand_with_body(hand)
 	return ""
 

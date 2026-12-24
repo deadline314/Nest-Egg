@@ -656,7 +656,7 @@ func _do_prop_hold(step: Dictionary) -> void:
 		return
 	var actor := _actors.get(StringName(step["actor"])) as CutsceneActor
 	var take := func() -> String:
-		return _stage.hold_prop(step["id"], actor, StringName(step["hand"]), _vec(step["point"], Vector2.INF), bool(step.get("follow_rotation", false)), _vec(step.get("hang"), Vector2.INF))
+		return _stage.hold_prop(step["id"], actor, StringName(step["hand"]), _vec(step["point"], Vector2.INF), bool(step.get("follow_rotation", false)), _vec(step.get("hang"), Vector2.INF), bool(step.get("in_place", false)))
 	var issue: String = take.call()  # 手已經碰到就馬上握住；多等一格，東西會先蓋住手
 	if not issue.is_empty():
 		await get_tree().process_frame  # 先讓最後一次接觸 IK 完成，才核對真實握點。

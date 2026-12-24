@@ -26,6 +26,7 @@ func run() -> void:
 	_test_easing_in_and_out()
 	_test_brisk_and_backward_walking()
 	_test_stepping_between_poses()
+	_test_one_foot_stays_down()
 	_test_hems()
 	_test_carrying()
 	_test_opening_step()
@@ -428,6 +429,33 @@ func _test_stepping_between_poses() -> void:
 						where = "stop %d, foot %d, frame %d" % [stop, f, i]
 			rig.free()
 		check(jump < 1.5, "%s stoops right after a walk without a foot jumping (its step changes by %.1f px in one frame, %s)" % [skin, jump, where])
+
+
+## 走到凳子前停下、轉身坐下或彎腰：兩隻腳不會同時離地往前滑（NE-635）。
+func _test_one_foot_stays_down() -> void:
+	for skin in SKINS:
+		for posture: StringName in [&"sit", &"stoop"]:
+			var rig := _rig(skin)
+			_run(rig, _input(), 1.0)
+			var ground := _sole(rig, &"foot_front")
+			var input := _input()
+			input.velocity.x = 40.0
+			_run(rig, input, 0.6)
+			input = _input(posture)
+			var highest := 0.0
+			for i in 90:
+				input.facing = 1 if i < 8 else -1
+				rig.animate(DT, input)
+				highest = maxf(highest, ground - maxf(_sole(rig, &"foot_front"), _sole(rig, &"foot_back")))
+			check(highest < 0.6, "%s keeps one foot down on the way into %s (both %.2f px up)" % [skin, posture, highest])
+			rig.free()
+
+
+func _sole(rig: CharacterRig, foot: StringName) -> float:
+	var low := -INF
+	for point in StanceAudit.sole_points(rig, foot):
+		low = maxf(low, point.y)
+	return low
 
 
 ## 過場的走位有緩起緩停：加速與減速時踩著的腳釘在地上，走和小跑互換時沒有一格跳開。

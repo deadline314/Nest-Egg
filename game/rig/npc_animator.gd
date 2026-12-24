@@ -76,6 +76,8 @@ var _trans_t := -1.0
 var _trans_def: Dictionary = {}
 var _target_base: Dictionary = {}
 var _across_first := 0  ## 換姿勢時先踏哪隻腳
+var _across_from := 0.0  ## 過渡到幾成才開始踏（途中轉身會從那一刻重踏）
+var _trans_raw := 0.0
 var _turn_rise_only := false  ## 前後的位置交給換姿勢的踏步，這裡只把抬著的腳放下
 var _turn_first := -1  ## 踏步時先動哪隻腳；-1＝還沒決定
 var _from_base: Dictionary = {}
@@ -871,6 +873,7 @@ func _step_posture(data: Dictionary, mine: Dictionary, posture: StringName, delt
 		_from_base = _base_now.duplicate()
 		_feet_from = _feet_to if _feet_weight > 0.0 else {}
 		_across_first = 0
+		_across_from = 0.0
 		if _stance_keep[0] != 0.0 or _stance_keep[1] != 0.0:  # 腳停在離站姿一點點的地方：從那裡踏過去，不邊彎腰邊滑回來
 			_leave_from(_stance_keep[0], _stance_keep[1], true)
 		_pose_before = _pose_now
@@ -891,6 +894,7 @@ func _step_posture(data: Dictionary, mine: Dictionary, posture: StringName, delt
 	var duration := maxf(0.1, _num(_trans_def, "time", DEFAULT_TRANSITION)) / speed
 	_trans_t += delta
 	var raw := clampf(_trans_t / duration, 0.0, 1.0)
+	_trans_raw = raw
 	var delay := clampf(_num(_trans_def, "delay", 0.0), 0.0, 0.8)
 	# smootherstep：起止的加速度也是 0（C2），收尾更柔和；骨盆接近站直時 IK 膝角對高度很敏感，需要這種收尾
 	var u := _smoother(clampf((raw - delay) / (1.0 - delay), 0.0, 1.0))
@@ -1002,13 +1006,15 @@ func _step_across(feet: Dictionary, from: Dictionary, to: Dictionary, raw: float
 	var finish := float(_target_base.get(&"_hip_x", 0.0)) / thigh
 	var now := float(_base_now.get(&"_hip_x", 0.0)) / thigh
 	var lifts := [0.0, 0.0]
+	var time := maxf(0.05, 1.0 - _across_from)
 	for i in 2:
 		var gap := absf(float(b[i]) + finish - float(a[i]) - start)
-		var p := clampf((raw - (0.08 if i == _across_first else 0.26)) / 0.74, 0.0, 1.0)
+		# 每一步佔七成時間：四次方的抬腳在頭尾幾乎貼地，看起來就是一隻落地另一隻才起；再短的話膝蓋會抖一下
+		var p := clampf(((raw - _across_from) / time - (0.0 if i == _across_first else 0.3)) / 0.7, 0.0, 1.0)
 		(feet["x"] as Array)[i] = lerpf(float(a[i]) + start, float(b[i]) + finish, _smoother(p)) - now
 		if gap >= STEP_FROM:
 			# 四次方：腿快打直時抬一點點膝蓋就彎很多，一開始要慢慢抬
-			lifts[i] = pow(sin(PI * p), 4.0) * STEP_LIFT * minf(1.6, gap / 0.35)
+			lifts[i] = pow(sin(PI * p), 4.0) * STEP_LIFT * minf(0.9, gap / 0.35)
 	feet["lift"] = lifts
 
 
@@ -1513,7 +1519,13 @@ func _on_turned() -> void:
 	_stance_keep.fill(0.0)
 	_turn_t = 0.0 if _pose_now == &"stand" or posture_progress() < 1.0 else 1.0  # 坐定、跪定的人轉身不動腳
 	_turn_first = -1
-	_turn_rise_only = false
+	_turn_rise_only = _trans_t >= 0.0 and _pose_now != &"stand" and not _feet_from.is_empty() and not _feet_to.is_empty()
+	if _turn_rise_only:
+		# 坐下、彎腰的途中轉身：從翻面後踩著的地方直接踏到新姿勢，不先縮回站姿的位置
+		var hip := _hip_offset.x - float(_from_base.get(&"_hip_x", 0.0))
+		_leave_from(_rest_offsets[0].x + hip, _rest_offsets[1].x + hip, false)
+		_across_first = 1 if _rest_offsets[1].y > _rest_offsets[0].y else 0
+		_across_from = _trans_raw
 	_turn_from_walk = false
 	_turn_carry = NAN
 	_angles[&"chest"] = float(_angles.get(&"chest", 0.0)) - TURN_LEAN

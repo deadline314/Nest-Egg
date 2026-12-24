@@ -1492,6 +1492,7 @@
       54.0,
       50.0
      ],
+     "in_place": true,
      "follow_rotation": false
     },
     {
