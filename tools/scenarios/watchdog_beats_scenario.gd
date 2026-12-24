@@ -12,7 +12,7 @@ var _again := false
 var _skip := 0.0
 
 
-func run() -> void:
+func _read_args() -> void:
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--every="):
 			_every = float(arg.trim_prefix("--every="))
@@ -22,6 +22,10 @@ func run() -> void:
 			_again = true
 		elif arg.begins_with("--skip="):
 			_skip = float(arg.trim_prefix("--skip="))
+
+
+func run() -> void:
+	_read_args()
 	seed(650)
 	Enemy.activation_culling_enabled = false
 	EnemyEntrance.enabled = false
@@ -80,7 +84,7 @@ func run() -> void:
 
 
 ## seconds 0＝錄到演完再多幾秒。
-func _record(title: String, dog: Watchdog, seconds: float) -> void:
+func _record(title: String, dog: PatternBoss, seconds: float) -> void:
 	var time := 0.0
 	var next := 0.0
 	var after := 0.0

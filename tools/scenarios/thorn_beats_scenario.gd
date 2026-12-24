@@ -1,0 +1,72 @@
+class_name ThornBeatsScenario
+extends WatchdogBeatsScenario
+## 棘換階段的兩小段（NE-650）：正式的第六章屋頂，桿子與變壓箱用正式的程式弄壞，之後照演。參數和看門狗那支一樣（--beat、--again、--skip、--every）。
+## --x=欄 是她站的地方、--his=欄 是他站的地方，看不同距離演起來怎麼樣。
+
+const TILE := 16.0
+
+var _her := 27.0
+var _his := 32.0
+
+
+func run() -> void:
+	_read_args()
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--x="):
+			_her = float(arg.trim_prefix("--x="))
+		elif arg.begins_with("--his="):
+			_his = float(arg.trim_prefix("--his="))
+	seed(650)
+	Story.auto_skip = true
+	Enemy.activation_culling_enabled = false
+	EnemyEntrance.enabled = false
+	GameState.start_new_run(GameState.difficulties[1])
+	level = Level.new()
+	level.configure(load("res://data/levels/ch6_broadcast_roof.tres") as LevelData)
+	add_child(level)
+	await settle(40)
+	player = level.player
+	player.health.setup(200, 0.6)
+	var boss: ThornBoss
+	for node in get_tree().get_nodes_in_group(&"enemies"):
+		if node is ThornBoss:
+			boss = node
+		else:
+			node.queue_free()
+	if boss == null:
+		push_error("[ThornBeats] 屋頂上找不到棘")
+		failures += 1
+		await finish()
+		return
+	if _again:
+		for phase: int in [1, 2]:
+			GameState.set_flag(StringName(BossBeat.SAW % ["thorn", BossPattern.DEFAULT_SET, phase]))
+	player.global_position = Vector2(_her * TILE, boss.spawn_floor())
+	boss.call(&"_wake")
+	await _record("idle", boss, 2.6)
+	EnemyEntrance.enabled = true
+	if _only != 2:
+		_put(boss)
+		await _record("mast", boss, 0.3)
+		boss.wear_part(&"mast", 80, &"test_bolt")
+		await _record("broken", boss, 0.0)
+	if _only != 1:
+		if boss.phase == 0:
+			EnemyEntrance.enabled = false
+			boss.wear_part(&"mast", 80, &"test_bolt")
+			await _record("skip", boss, 3.0)
+			EnemyEntrance.enabled = true
+		_put(boss)
+		boss._shocks = 2
+		await _record("box", boss, 0.3)
+		boss.call(&"_electrocuted")
+		await _record("dark", boss, 0.0)
+	Story.auto_skip = false
+	await finish()
+
+
+func _put(boss: ThornBoss) -> void:
+	boss.global_position = Vector2(_his * TILE, boss.spawn_floor())
+	player.global_position = Vector2(_her * TILE, boss.spawn_floor())
+	boss.fsm.transition(&"idle")
+	snap_camera()

@@ -139,6 +139,15 @@ func surge(from_x: float) -> void:
 	_deck_in = CELL_WARN + CELL_GAP * 2.0
 
 
+## 只讓 x 附近的水面通電（換階段的演出）。
+func spark_near(x: float, reach: float) -> void:
+	for cell in cells:
+		if absf(cell.global_position.x - x) <= reach:
+			cell.go_live(_cell_live)
+			Fx.flash_light(cell.global_position + Vector2(0.0, -8.0), LiveWater.LIVE_COLOR, 60.0, 0.2 if Settings.get_reduce_flashes() else 0.5, _cell_live, _cell_live * 0.6)
+	Sfx.play(&"short_circuit", -4.0)
+
+
 func is_deck_live() -> bool:
 	return _deck_live > 0.0
 

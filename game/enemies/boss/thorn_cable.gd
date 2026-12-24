@@ -326,7 +326,7 @@ func _draw_clamp() -> void:
 		State.BITING, State.HAND:
 			angle = PI if facing > 0.0 else 0.0
 		State.FLYING, State.FLUNG:
-			angle = _anim * 9.0
+			angle = _anim * 9.0 if at != _to or state == State.FLUNG else (PI if facing > 0.0 else 0.0)
 		State.SPINNING:
 			angle = (at - _boss.hand_point()).angle()
 		State.LYING, State.STUCK:

@@ -25,10 +25,9 @@ var _dimmed := false
 
 ## 開始演。這個階段沒有演出、或主角不在場就回傳 null，照原本的停頓換階段。
 static func perform(boss: PatternBoss) -> BossBeat:
-	var beat: Dictionary = boss.current_phase().get("beat", {})
-	var player := boss.get_tree().get_first_node_in_group(&"player") as Player
-	if not enabled or beat.is_empty() or player == null or player.is_dead() or boss.entrance != null:
+	if not is_due(boss):
 		return null
+	var beat: Dictionary = boss.current_phase()["beat"]
 	var it := BossBeat.new()
 	it.name = "Beat"
 	it.enemy = boss
@@ -38,6 +37,11 @@ static func perform(boss: PatternBoss) -> BossBeat:
 	boss.add_child(it)
 	it.begin()
 	return it
+
+
+static func is_due(boss: PatternBoss) -> bool:
+	var player := boss.get_tree().get_first_node_in_group(&"player") as Player
+	return enabled and not (boss.current_phase().get("beat", {}) as Dictionary).is_empty() and player != null and not player.is_dead() and boss.entrance == null
 
 
 ## 每一段「看過了」的旗標，和登場的一起登記。
@@ -106,6 +110,13 @@ static func beat_problem(raw: Variant, moves: Array) -> String:
 	if not raw.get("slow", FIRST_SLOW) is float or raw.get("slow", FIRST_SLOW) < 1.0:
 		return "slow 不能小於 1"
 	return ""
+
+
+## 一片黑的時候換了位置：之後從那裡接著演。
+func move_to(at: Vector2) -> void:
+	enemy.global_position = at
+	enemy.velocity = Vector2.ZERO
+	_post = at - offset_at(spec.get("path", []), time) * Vector2(_toward * _stride, 1.0)
 
 
 ## 演到現在幾秒（給頭目自己的骨頭小動作對時間）；短版不算。

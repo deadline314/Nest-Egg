@@ -28,7 +28,12 @@ var keys_taken := false
 ## 沒有人召的雷：桿子斷了之後，雷自己找最高的東西打。
 var wild := false
 ## 停電：探照燈全滅，召雷也不會再亮回來。
-var blackout := false
+var blackout := false:
+	set(on):
+		blackout = on
+		_dead_lamps.clear()
+## 停電時一盞一盞熄：已經熄掉的探照燈。
+var _dead_lamps: Array[PropNode] = []
 
 var _boss: ThornBoss
 var _coil: PropNode
@@ -274,13 +279,25 @@ func _process(delta: float) -> void:
 	_dim = move_toward(_dim, 1.0 if _dimming else 0.0, delta / (1.6 if _dimming else 0.7))
 	for lamp in _lamps:
 		if is_instance_valid(lamp):
-			lamp.supply = _lamp_supply()
+			lamp.supply = 0.0 if lamp in _dead_lamps else _lamp_supply()
 	if is_instance_valid(_coil):
 		_coil.supply = 0.0 if blackout else 1.0 + 0.7 * _dim
 	_update_hum()
 	_move_keys(delta)
 	queue_redraw()
 	_glow.queue_redraw()
+
+
+## 還亮著的探照燈裡離 x 最遠的那一盞熄掉；回傳它在哪裡，全熄了就是 INF。
+func cut_farthest_lamp(x: float) -> Vector2:
+	var farthest: PropNode = null
+	for lamp in _lamps:
+		if is_instance_valid(lamp) and not lamp in _dead_lamps and (farthest == null or absf(lamp.global_position.x - x) > absf(farthest.global_position.x - x)):
+			farthest = lamp
+	if farthest == null:
+		return Vector2.INF
+	_dead_lamps.append(farthest)
+	return farthest.to_global(farthest.data.size * Vector2(0.5, 0.1))
 
 
 func _lamp_supply() -> float:

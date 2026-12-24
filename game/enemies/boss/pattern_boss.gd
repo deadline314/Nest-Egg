@@ -1092,6 +1092,15 @@ func is_opening() -> bool:
 	return _opening_slow != 1.0 or _opening != &""
 
 
+## 自己換階段的頭目（不走 finish_phase 的停頓）：這個階段有演出就開始演並回傳 true；手上的硬直取消。
+func act_out_phase() -> bool:
+	if not BossBeat.is_due(self):
+		return false
+	_queued_stagger = 0.0
+	fsm.transition(&"phase_shift")
+	return true
+
+
 ## 正在演換階段。
 func beat() -> BossBeat:
 	return entrance as BossBeat

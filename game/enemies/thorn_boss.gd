@@ -68,6 +68,14 @@ const ANSWERS := ["ch6_t_roof_mother_1", "ch6_t_roof_mother_2", "ch6_t_roof_moth
 ## 三盞燈都亮著、她還認得他的時候說的話；第一句接停電，其餘順序隨便，同一場不重複。
 const KNOWS := ["ch6_b_mother_knows_4", "ch6_b_mother_knows_1", "ch6_b_mother_knows_2", "ch6_b_mother_knows_3", "ch6_b_mother_knows_5", "ch6_t_roof_mother_1"]
 const BAR_STEPS := 300
+## 換階段的演出：夾子飛到變壓箱要多久、空罐在他前面多遠多高、讓多遠的水通電、黑裡換到離她多遠的地方、斷桿在手上的角度。
+const CLAMP_FLIGHT := 0.4
+const CAN_ART := "res://art/props/watchdog/can_standing.png"
+const CAN_HEIGHT := 12.0
+const CAN_AHEAD := 30.0
+const SHOW_REACH := 60.0
+const CROSS_GAP := 120.0
+const STUB_ANGLE := 1.9
 ## 斷線箱打開、他停手之後，她說的那一句。
 const CUT_ANSWER := &"ch6_t_roof_mother_cut"
 const OPENING_NEAR := 112.0
@@ -132,6 +140,9 @@ var _wince_rest := 0.0
 ## 倒著的時候斷線箱被打開：等他站起來再結束。
 var _cut_late := false
 static var _seen_fall := false
+## 換階段的演出：手上那截斷桿、水面上的空罐。
+var _stub: Node2D
+var _can: Sprite2D
 ## 護欄的位置（0＝沒有護欄，他不會停手）；她在外面動手時，他走過去推她回來。
 var _rail := 0.0
 ## 這個 x 以左是門外的避雨棚，不是戰區。
@@ -828,20 +839,24 @@ func _kick_down(index: int) -> void:
 ## 夾子接上變壓箱：電從他腳下一格一格往外跑。手套破了，他自己也被電到。
 func _plug_in() -> void:
 	_surge_wait = _surge_every
+	_light_the_box()
+	water.surge(_box_at.x)
+	if is_part_broken(&"gloves"):
+		_electrocuted()
+
+
+func _light_the_box() -> void:
 	cable.at = _box_at
 	cable.live = true
 	cable.run_pulse()
 	_power.supply = 1.8
 	Fx.sparks(_box_at, ThornCable.LIVE_COLOR, 8, 170.0, 0.35)
 	Sfx.play(&"arc_discharge", 0.0, 0.03, 2)
-	water.surge(_box_at.x)
-	if is_part_broken(&"gloves"):
-		_electrocuted()
 
 
 ## 她打中變壓箱：箱子把電全放進水裡，誰站在水裡誰倒楣。
 func _dump_power() -> void:
-	if phase != 1 or _dump_rest > 0.0 or water.is_surging():
+	if phase != 1 or beat() != null or _dump_rest > 0.0 or water.is_surging():
 		return
 	_dump_rest = DUMP_REST
 	Fx.sparks(_box_at, Palette.WARNING, 10, 200.0, 0.4)
@@ -901,10 +916,175 @@ func _burn_out() -> void:
 	Sfx.play(&"power_down", 2.0, 0.0, 2, 0.7)
 	_power.supply = 0.0
 	_dump_box.enabled = false
-	storm.blackout = true
 	water.drain()
-	dark.begin()
 	cut_box.set_dead(true)
+	if not act_out_phase():
+		_roof_goes_dark()
+
+
+func _roof_goes_dark() -> void:
+	if dark.active:
+		return
+	storm.blackout = true
+	dark.begin()
+
+
+# ---------------------------------------------------------------------------
+# 換階段的演出（資料 phases[].beat，NE-650）
+# ---------------------------------------------------------------------------
+
+func beat_point(point_name: StringName) -> Vector2:
+	match point_name:
+		&"box":
+			return _box_at
+		&"boots":
+			return global_position + Vector2(facing * 16.0, -12.0)
+	return Vector2.INF
+
+
+func _beat_cue(cue: StringName, settled: bool) -> void:
+	match cue:
+		&"stub_taken":
+			if not settled:
+				_take_stub()
+		&"stub_tossed":
+			_toss_stub(settled)
+		&"clamp_thrown":
+			if settled or _box_at == Vector2.INF:
+				return
+			cable.side = 1 if _box_at.x >= global_position.x else -1
+			cable.take()
+			cable.throw(_box_at, 26.0)
+			create_tween().tween_method(cable.fly, 0.0, 1.0, CLAMP_FLIGHT)
+			Sfx.play(&"cable_cut", -8.0, 0.05, 1, 0.8)
+		&"plugged":
+			if settled or _box_at == Vector2.INF:
+				return
+			_light_the_box()
+		&"can_floats":
+			if not settled:
+				_float_can()
+		&"water_live":
+			if not settled:
+				water.spark_near(global_position.x + facing * CAN_AHEAD * 0.5, SHOW_REACH)
+				_jump_can()
+		&"lamp_out":
+			var at := storm.cut_farthest_lamp(_player_x())
+			if not settled and at != Vector2.INF:
+				Sfx.play(&"power_down", -6.0, 0.0, 1, 1.2)
+				Fx.sparks(at, Palette.WARNING, 6, 120.0, 0.3)
+		&"roof_dark":
+			_roof_goes_dark()
+			if not settled:
+				Sfx.play(&"power_down", 0.0, 0.0, 2, 0.6)
+		&"steps":
+			if not settled:
+				dark.step_sound()
+				Sfx.play(&"rattle", KEYS_DARK_DB + 4.0, 0.12)
+		&"cross":
+			if not settled:
+				beat().move_to(_other_side())
+		&"lightning":
+			var here := level()
+			if not settled and here != null and here.strike_lightning():
+				Sfx.play(&"thunder_near", -3.0, 0.04, 2)
+
+
+func _player_x() -> float:
+	var target := _target()
+	return target.global_position.x if target != null else global_position.x
+
+
+## 斷下來的那一截（尖端與礙子）拿在前手上。
+func _take_stub() -> void:
+	var hand := anchor_node(&"hand_front")
+	if hand == null:
+		return
+	_stub = Node2D.new()
+	_stub.position = Vector2(0.0, 3.0)
+	_stub.rotation = STUB_ANGLE
+	_stub.z_index = 9
+	var base := Vector2.INF
+	for part_name: String in ["mast_insulators", "mast_tip"]:
+		for part: Sprite2D in rig.find_children(part_name, "Sprite2D", true, false):
+			var copy := part.duplicate() as Sprite2D
+			copy.visible = true
+			if base == Vector2.INF:
+				base = part.transform * (part.get_rect().position + part.get_rect().size * Vector2(0.5, 0.75))
+			copy.position -= base
+			_stub.add_child(copy)
+	hand.add_child(_stub)
+
+
+## 甩到身後，掉在水裡。
+func _toss_stub(settled: bool) -> void:
+	if _stub == null:
+		return
+	if not settled:
+		for part: Sprite2D in _stub.get_children():
+			var piece := RigDebris.spawn(part.texture, part.global_transform, part.offset, Vector2(-facing * 120.0, -90.0))
+			if piece != null:
+				get_parent().add_child(piece)
+		Sfx.play(&"land_metal", -6.0, 0.05, 0, 1.3)
+	_stub.queue_free()
+	_stub = null
+
+
+func _float_can() -> void:
+	if water.cells.is_empty():
+		return
+	_can = Sprite2D.new()
+	_can.texture = LitTextures.load_texture(CAN_ART)
+	_can.top_level = true
+	_can.scale = Vector2.ONE * CAN_HEIGHT / _can.texture.get_height()
+	_can.z_index = WorldLayers.CHARACTERS_BOTTOM - 1
+	_can.rotation = 1.3
+	_can.global_position = Vector2(global_position.x + facing * CAN_AHEAD, spawn_floor() - 2.5)
+	add_child(_can)
+
+
+## 水通電：罐子被打得跳起來。
+func _jump_can() -> void:
+	if _can == null:
+		return
+	Fx.sparks(_can.global_position, LiveWater.LIVE_COLOR, 9, 190.0, 0.4, Vector2.UP, 1.1)
+	Fx.splash(_can.global_position)
+	var piece := RigDebris.spawn(_can.texture, _can.global_transform, -_can.texture.get_size() * 0.5, Vector2(facing * 26.0, -230.0))
+	if piece != null:
+		get_parent().add_child(piece)
+	Sfx.play(&"can_tip", -4.0, 0.05, 0, 1.2)
+	_can.queue_free()
+	_can = null
+
+
+## 她的另一邊、站得住的地方；那一邊太擠就留在原來這一邊的遠處。
+func _other_side() -> Vector2:
+	var x := _player_x()
+	var side := -1.0 if global_position.x > x else 1.0
+	for way: float in [side, -side]:
+		var there := clampf(x + way * CROSS_GAP, _ground.x, far_limit())
+		if absf(there - x) < CROSS_GAP * 0.6:
+			continue
+		_step_ray.from = Vector2(there, spawn_floor() - 50.0)
+		_step_ray.to = Vector2(there, spawn_floor() + 20.0)
+		_step_ray.collision_mask = Layers.WORLD
+		var hit := get_world_2d().direct_space_state.intersect_ray(_step_ray)
+		if not hit.is_empty():
+			return hit["position"]
+	return global_position
+
+
+## 演完：手上的東西收掉，下一招從新的開始。
+func _on_beat_ended(told: Dictionary) -> void:
+	_toss_stub(true)
+	if _can != null:
+		_can.queue_free()
+		_can = null
+	cable.reel()
+	water.stop()
+	_wild_wait = maxf(_wild_wait, _wild_every * 0.5)
+	_surge_wait = 0.0
+	super._on_beat_ended(told)
 
 
 ## 部位壞掉那一刻：桿子斷了換第二段；靴子手套破了，皮跟著掉下來；鑰匙被打掉。
@@ -918,7 +1098,9 @@ func _on_part_broken(id: StringName) -> void:
 				water.flood()
 				if _dump_box != null:
 					_dump_box.enabled = true
-				_queue_stagger(PART_BREAK_STAGGER, &"part_broken")
+				_drop_down()
+				if not act_out_phase():
+					_queue_stagger(PART_BREAK_STAGGER, &"part_broken")
 		&"boots", &"gloves":
 			var point := _parts_by_id[id].center()
 			Fx.shards(point, Color(0.09, 0.09, 0.1), 5, 130.0, 0.9, 5.0)
@@ -1371,14 +1553,16 @@ func _on_bolt(target: StringName, index: int, point: Vector2) -> void:
 			_strike_deck()
 	elif target == &"mast":  # 夾子掉了，電出不去，留在他身上
 		wear_part(&"mast", int(_param("wear_loose", 25)), &"thorn_own_bolt")
-		_shocked()
+		if beat() == null:
+			_shocked()
 		return
 	elif target == &"antenna":
 		antennas.set_raised(index, false)
 		if absf(antennas.foot(index).x - global_position.x) <= BESIDE:
 			Fx.arc(point, mast_tip(), ThornStorm.BOLT_COLOR, 0.35, 2.6, 0.16, 2)
 			wear_part(&"mast", int(_param("wear_antenna", 40)), &"thorn_own_bolt")
-			_shocked()
+			if beat() == null:
+				_shocked()
 			return
 		_strike_player(antennas.foot(index) - Vector2(0.0, 20.0), Vector2(44.0, 40.0), 1, _bolt_source(), 120.0, true)
 		Fx.lightning(antennas.foot(index) - Vector2(0.0, 6.0), ThornStorm.BOLT_COLOR, 4, 30.0, 0.25)
