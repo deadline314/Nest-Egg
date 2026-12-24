@@ -26,7 +26,7 @@ const STANCES := {
 	&"cover": {"pose": &"idle", "back": Vector2(14, -45), "hold": &"back", "tilt": 0.35},
 	&"undress": {"pose": &"idle", "front": Vector2(5, -40), "back": Vector2(3, -41), "hold": &"", "tilt": 0.0},
 	&"lay": {"pose": &"stoop", "front": Vector2(12, -23), "back": Vector2(10, -22), "hold": &"", "tilt": 0.0},
-	&"give": {"pose": &"low_kneel", "front": Vector2(13, -20), "back": Vector2(15, -17), "hold": &"", "lantern_at": Vector2(-15.0, -11.6), "closed_tilt": 1.05, "tilt": 0.0},
+	&"give": {"pose": &"low_kneel", "front": Vector2(13, -20), "back": Vector2(15, -17), "hold": &"", "lantern_at": Vector2(-15.0, -11.6), "closed_at": Vector2(-2.0, -3.0), "closed_tilt": 1.5, "tilt": 0.0},
 }
 ## 扛著人時，她的腰擱在肩膀前緣、比肩關節高一點。
 const ON_SHOULDER := Vector2(5.0, -4.0)
@@ -38,9 +38,9 @@ const LANTERN_AT := Vector2(-2.0, -30.0)
 const HANDLE_FROM := 0.845   ## 傘圖從這裡以下是握把
 const LANTERN_WIDTH := 5.45
 const LANTERN_COLOR := Color(1.0, 0.7, 0.36)
-const LANTERN_ENERGY := 1.5
+const LANTERN_ENERGY := 4.0
 ## 燈籠紙的亮度：不要亮成一顆黃球。
-const LANTERN_TINT := Color(0.5, 0.42, 0.38)
+const LANTERN_TINT := Color(0.4, 0.35, 0.33)
 const CANOPY_REACH := 31.0   ## 傘面中心離握把多遠
 const TURN_SPEED := 9.0
 const BARE_TINT := Color(0.46, 0.47, 0.5)
@@ -90,7 +90,7 @@ func setup(rig_id: String, durability: Dictionary) -> bool:
 	_closed = _picture(CLOSED, Vector2(0.5, 0.1), 7)
 	_closed.hide()
 	_lantern = _picture([LANTERN_ART, Rect2(), LANTERN_WIDTH], Vector2(0.5, 0.035), 6)
-	_light = LightKit.create_point_light(LANTERN_COLOR, 90.0, LANTERN_ENERGY)
+	_light = LightKit.create_point_light(LANTERN_COLOR, 72.0, LANTERN_ENERGY)
 	_lantern.add_child(_light)
 	_light.scale = Vector2.ONE / _lantern.scale
 	_light.position = Vector2(0.0, _lantern.texture.get_height() * 0.715)
@@ -292,7 +292,10 @@ func _process(delta: float) -> void:
 		# 收起來的傘掛在手肘後面
 		var hip := actor.rig.bone(&"hip")
 		_closed.global_position = hip.global_position + Vector2(-6.0 * side, -14.0)
-		_closed.rotation = float(entry.get("closed_tilt", 0.22)) * side + actor.rig.bone(&"chest").rotation * 0.4
+		if entry.has("closed_at"):   # 蹲下時放在身後的地上
+			var down: Vector2 = entry["closed_at"]
+			_closed.position = actor.position + Vector2(down.x * side, down.y)
+		_closed.rotation = float(entry.get("closed_tilt", 0.22)) * side + (0.0 if entry.has("closed_at") else actor.rig.bone(&"chest").rotation * 0.4)
 	var speed := (actor.position.x - _last_x) / maxf(delta, 0.001)
 	_last_x = actor.position.x
 	_swing = lerpf(_swing, clampf(-speed * 0.004, -0.5, 0.5) + 0.06 * sin(Time.get_ticks_msec() * 0.004), minf(1.0, delta * 6.0))

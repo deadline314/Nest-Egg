@@ -37,6 +37,7 @@ func run() -> void:
 			continue
 		porter.global_position = ground + Vector2(70, 0)
 		porter.z_index = WorldLayers.level_actor_z(6)
+		porter.show_lantern(1.0)
 		porter.take(StringName(shot[0]), 0.1)
 		var carrying: bool = shot[0] == "carry"
 		player.visible = carrying
