@@ -1,12 +1,13 @@
-[gd_resource type="Resource" script_class="LevelData" load_steps=13 format=3]
+[gd_resource type="Resource" script_class="LevelData" load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/level_data.gd" id="1_level_data"]
 [ext_resource type="Script" path="res://data/scripts/portal_data.gd" id="2_portal_data"]
 [ext_resource type="Resource" path="res://data/npcs/ch4_safety_instruction.tres" id="3_ch4_safety_instruction"]
 [ext_resource type="Resource" path="res://data/npcs/ch4_safety_catch.tres" id="4_ch4_safety_catch"]
-[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="5_lighting_zone"]
-[ext_resource type="Resource" path="res://data/lighting/ch4_loading_bay.tres" id="6_ch4_loading_bay"]
-[ext_resource type="Resource" path="res://data/environment/themes/ch4_factory_safety.tres" id="7_ch4_factory_safety"]
+[ext_resource type="Resource" path="res://data/npcs/ch4_recount_list.tres" id="5_ch4_recount_list"]
+[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="6_lighting_zone"]
+[ext_resource type="Resource" path="res://data/lighting/ch4_loading_bay.tres" id="7_ch4_loading_bay"]
+[ext_resource type="Resource" path="res://data/environment/themes/ch4_factory_safety.tres" id="8_ch4_factory_safety"]
 
 [sub_resource type="Resource" id="Resource_0"]
 script = ExtResource("2_portal_data")
@@ -62,10 +63,10 @@ height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_4"]
-script = ExtResource("5_lighting_zone")
+script = ExtResource("6_lighting_zone")
 start_tile = 0
 blend_tiles = 12
-profile = ExtResource("6_ch4_loading_bay")
+profile = ExtResource("7_ch4_loading_bay")
 
 [resource]
 script = ExtResource("1_level_data")
@@ -80,15 +81,16 @@ legend = Dictionary[String, Resource]({
 "⇡": SubResource("Resource_2"),
 "ⓘ": ExtResource("3_ch4_safety_instruction"),
 "ⓤ": ExtResource("4_ch4_safety_catch"),
+"⚒": ExtResource("5_ch4_recount_list"),
 "⤓": SubResource("Resource_3")
 })
 hints = PackedStringArray()
 chapter = &"ch4_hollow"
 persistent_world = true
 show_chapter_card = false
-environment = ExtResource("7_ch4_factory_safety")
+environment = ExtResource("8_ch4_factory_safety")
 layout_path = "res://data/levels/ch4_factory_safety_map.json"
-lighting_zones = Array[ExtResource("5_lighting_zone")]([SubResource("Resource_4")])
+lighting_zones = Array[ExtResource("6_lighting_zone")]([SubResource("Resource_4")])
 story_triggers = PackedStringArray()
 safe_resume_level = "res://data/levels/ch4_factory_safety.tres"
 death_credit_cap = 250

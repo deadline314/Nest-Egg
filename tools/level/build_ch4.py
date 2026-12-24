@@ -60,10 +60,15 @@ POINTS.update({
     "counter_note": ("pawnshop", 52, GROUND - 1),   # 櫃台收銀機上
     "shift_nurse": ("ward_reception", 27, GROUND - 1),
     "lost_box": ("revival_lounge", 50, GROUND - 1),   # 衣帽架旁
+    # 清掃工作廊之前的三處提示（NE-609；台詞在 tools/story/ch4_atropos_hints.py）：不擋路，沒看也打得過。
+    "loading_hand": ("revival_lounge", 19, GROUND - 1),   # 換班口，圓桌旁
+    "cut_shelf": ("factory_loading", 63, GROUND - 1),
+    "recount_list": ("factory_safety", 11, GROUND - 1),   # 散在工具箱旁的紙
 })
 PEOPLE["shift_nurse"] = ("早班護理員", "shift_nurse", "glance")
-STATIONS.update({"counter_note": "櫃台上的便條", "lost_box": "失物招領箱"})
-GLYPHS.update({"counter_note": "♦", "shift_nurse": "♪", "lost_box": "♫"})
+PEOPLE["loading_hand"] = ("搬運工", "loading_hand", "yawn")
+STATIONS.update({"counter_note": "櫃台上的便條", "lost_box": "失物招領箱", "cut_shelf": "只剩一截的貨架", "recount_list": "點貨單"})
+GLYPHS.update({"counter_note": "♦", "shift_nurse": "♪", "lost_box": "♫", "loading_hand": "⚐", "cut_shelf": "⚑", "recount_list": "⚒"})
 # 兩處秘密空間的收藏文件（要爬上去才拿得到）：字元 -> 文件。
 WARD_LIST = {"⚘": "res://data/story_items/ch4_ward_list.tres"}   # 夾在接線廊的輸送帶上
 SECRET_DOCS = {"♠": "res://data/story_items/doc_ward_handover.tres", "♣": "res://data/story_items/doc_cooling_card.tres"}
@@ -176,6 +181,9 @@ def _configure():
         "counter_note": "看櫃台上的便條",
         "shift_nurse": "和早班護理員說話",
         "lost_box": "看失物招領箱",
+        "loading_hand": "和搬運工說話",
+        "cut_shelf": "看只剩一截的貨架",
+        "recount_list": "拿起點貨單",
         "shift_board": "看舊廠的班表",
         "rail_release": "放開維修棘輪",
         "workbench": "看清理線",
@@ -202,6 +210,8 @@ def _configure():
                     "X": "res://data/props/ch1_secret_wall.tres", "q": "res://data/props/credits_large.tres"})
     kit.NPCS["ch4_egret"].update(spawn_unless_flag="ch4_egret_departed")
     kit.NPCS["ch4_shift_nurse"].update(rig="nurse")   # 講者是 shift_nurse，外觀用護理員的骨架
+    kit.NPCS["ch4_loading_hand"].update(rig="night_worker")
+    kit.NPCS["ch4_recount_list"].update(spawn_unless_flag="ch4_recount_list_taken")
     kit.RES.update({**SECRET_DOCS, **WARD_LIST})
     kit.NPCS["ch4_egret_at_rail"].update(spawn_requires_flag="ch4_atropos_midpoint_ready", spawn_unless_flag="ch4_egret_departed")
     kit.NPCS["ch4_office_release"].update(spawn_requires_flag="ch4_atropos_retreat_ready", spawn_unless_flag="ch4_office_access")
@@ -220,8 +230,6 @@ def _configure():
         "⭙": "res://data/props/ch4_lower_sweep.tres",
         "⭗": "res://data/props/ch4_upper_sweep.tres",
         "⧈": "res://data/props/ch4_work_test_cover.tres",
-        "⏚": "res://data/props/ch4_arena_lower_sweep.tres",
-        "⏛": "res://data/props/ch4_arena_upper_sweep.tres",
         "▧": "res://data/props/ch4_arena_cover.tres",
     })
     kit.ENEMY_NAMES.update({"b": "切割者", "d": "探照無人機", "Щ": "重裝機槍手", "Ф": "狙擊手", "Ѫ": "鎮暴員", "Ѧ": "擲彈兵"})
@@ -390,7 +398,8 @@ def _factory_loading():
     area.stand(25, "▧")
     area.stand(53, "▧")
     area.prop("abandoned_factory__press_machine", 13)
-    area.prop("abandoned_factory__cleaner_gear_case", 60)
+    area.prop("abandoned_factory__cleaner_gear_case", 59)
+    area.prop("abandoned_factory__cut_shelf", 63)   # 有人切到一半、又走回來看的貨架（NE-609）
     # 廢掉的貨場（BG-144）：破掉的高窗、牆上的破洞、被撞歪的貨門；都放在兩根柱子之間，不壓到平台上的門與砲位。
     area.prop("abandoned_factory__sash_window_bank", 13, y=12, support="wall")
     area.prop("abandoned_factory__sash_window_bank", 61, y=12, support="wall")
@@ -463,6 +472,7 @@ def _factory_safety():
     area.platform(32, 41, 14)
     area.stand(39, "⤓", row=13)
     area.stand(41, "↦")
+    area.prop("factory_office__scattered_papers", 11)   # 抄了又劃掉的點貨單（NE-609）
     area.prop("abandoned_factory__cleaner_gear_case", 14)
     area.prop("abandoned_factory__power_panel", 19, y=13, support="wall")
     area.prop("abandoned_factory__patched_plates", 27, y=13, support="wall")   # 有人在用、補過的牆（BG-144）
@@ -518,17 +528,14 @@ def _factory_cleaning():
     # 離清理隊長 50 格（醒來距離 17.5 格、索敵 20 格），離兩道白線的範圍都遠。
     area.stand(14, "C")
     area.stand(88, "↥")
-    for x0, x1, y in ((22, 28, 18), (30, 36, 16), (38, 52, 14), (55, 59, 16), (61, 67, 18)):
+    # 右半邊是平地（NE-609）：清理隊長在這裡拉線，擺的貨由 data/bosses/atropos.json 的 hooks.goods 決定（會被她擦掉）。
+    for x0, x1, y in ((22, 28, 18), (30, 36, 16), (38, 52, 14)):
         area.platform(x0, x1, y)
     area.stand(64, "⦿")
-    area.stand(52, "⏚")
-    area.stand(53, "▧")
-    area.stand(42, "⏛", row=13)
     area.prop("floor_marking", 16, y=GROUND - 1)
     area.prop("abandoned_factory__press_machine", 30, y=GROUND - 1)
     # 屋頂塌下一角（BG-144）：樑和浪板垂在空地上方，掉下來的碎塊堆在正下方。
     area.prop("abandoned_factory__collapsed_roof", 53, support="ceiling", ceiling_row=4)
-    area.prop("abandoned_factory__fallen_beam_rubble", 57, y=GROUND - 1)
     area.prop("abandoned_factory__ruin_view_gray", 75, y=13, support="wall")
     area.prop("abandoned_factory__sash_window_bank", 13, y=12, support="wall")
     area.prop("abandoned_factory__sash_window_bank", 37, y=12, support="wall")

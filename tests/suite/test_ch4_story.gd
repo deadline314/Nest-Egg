@@ -217,26 +217,17 @@ func _check_boss_arena(safety: LevelData, work: LevelData, gallery: LevelData, o
 		"the office portal requires the durable withdrawal result")
 	check(gallery.safe_resume_level == safety.resource_path, "combat retries and cold resumes target the safe platform")
 	var layout := LevelBuilder.parse(gallery)
-	var erased_covers := 0
-	var controlled_lanes := 0
 	var boss_roster := 0
 	var player_start := layout.player_start
 	for entry: Dictionary in layout.spawns:
 		var resource: Resource = entry["resource"]
-		if resource is MechanismData and resource.kind == MechanismData.Kind.SWEEP_LANE:
-			check(resource.channel == &"ch4_arena_sweeps" and resource.validate().is_empty(),
-				"the gallery has controller-owned sweep sectors")
-			controlled_lanes += 1
-		elif resource is BreakableData and resource.sweep_result == &"ch4_arena_cover_erased":
-			var cell: Vector2i = entry["cell"]
-			check(layout.cell(cell.x, cell.y + 1) == LevelBuilder.SOLID, "the marked cover is independent of the permanent floor")
-			erased_covers += 1
-		elif resource is EnemyData and resource.id == &"atropos":
+		check(not (resource is MechanismData or resource is BreakableData), "nothing but the captain's own goods stands in the gallery (%s)" % entry["cell"])
+		if resource is EnemyData and resource.id == &"atropos":
 			check(not resource.is_boss and entry["position"].x > player_start.x, "the captain is a local encounter facing the entrance")
 			check(DefeatCodex.has_card(resource.contact_source_id) and resource.projectile != null and DefeatCodex.has_card(resource.projectile.source_id)
-				and DefeatCodex.has_card(&"atropos_barrage"), "all captain attacks have their own practical defeat guidance")
+				and DefeatCodex.has_card(AtroposBoss.WIRE_SOURCE) and DefeatCodex.has_card(AtroposBoss.DUEL_SOURCE), "every way to fall to the captain has its own card")
 			boss_roster += 1
-	check(erased_covers == 1 and controlled_lanes == 2 and boss_roster == 1, "the gallery has two elevations, one marked cover and one captain")
+	check(boss_roster == 1, "one captain waits in the gallery")
 	var handoff := &"ch4_dispatch_egret_at_rail"
 	var release := &"ch4_dispatch_office_release"
 	check(Story.resolve_dispatch(handoff) != &"ch4_t_egret_handoff", "the midpoint conversation cannot start at entry")

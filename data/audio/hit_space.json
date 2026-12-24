@@ -58,6 +58,7 @@
   "facility": "hall",
   "hangar": "hall",
   "blackout": "hall",
+  "atropos_dark": "hall",
   "blackout_emergency": "hall",
   "alarm": "hall",
   "factory_rust": "hall",

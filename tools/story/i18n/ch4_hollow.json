@@ -223,10 +223,6 @@
   "en": "Open the original ledger office",
   "ja": "原簿の事務室を開ける"
  },
- "清理隊長守在前面的工作廊。鷺會在高處幫你看清掃線。": {
-  "en": "The cleanup captain holds the gallery ahead. Egret watches the railing and the sweep line from above.",
-  "ja": "前方の作業廊を清掃隊長が守っている。鷺は高い所から固定の手すりと清掃線を見張る。"
- },
  "通過清掃工作廊，打開辦公室。": {
   "en": "Cross the cleanup gallery and open the office.",
   "ja": "清掃作業廊を通り、事務室を開ける。"
@@ -930,5 +926,100 @@
  "這是病房的單子，怎麼會丟在這裡？": {
   "ja": "病棟の紙だ。なんでこんな所に捨ててあるの？",
   "en": "This is from the ward. What's it doing in the trash here?"
+ },
+ "清理隊長守在前面的工作廊。鷺會在高處幫你看著。": {
+  "ja": "清掃隊の隊長が、先の作業廊に立っている。鷺が上から見ていてくれる。",
+  "en": "The cleanup captain is waiting in the gallery ahead. Egret will keep watch from above.",
+  "note": "NE-609"
+ },
+ "搬運工": {
+  "ja": "荷役の人",
+  "en": "Loader",
+  "note": "NE-609"
+ },
+ "我們那班有一個人，看到東西做一半就受不了。": {
+  "ja": "うちの班に一人さ、やりかけの物を見るとだめな人がいるんだよ。",
+  "en": "There's someone on our shift who can't stand seeing a job half done.",
+  "note": "NE-609"
+ },
+ "上次我剩半箱還沒搬，她都走到門口了，又自己跑回來弄。": {
+  "ja": "この前、箱を半分残しといたら、もう出口まで行ってたのに、わざわざ戻ってきてさ。",
+  "en": "Last time I left half a crate. She was already at the door, and she came all the way back to do it herself.",
+  "note": "NE-609"
+ },
+ "那不是很好嗎？有人幫你做完。": {
+  "ja": "いいじゃん。代わりにやってくれるんでしょ。",
+  "en": "Isn't that nice? Somebody finished it for you.",
+  "note": "NE-609"
+ },
+ "好什麼。我的便當放在旁邊，也一起被她弄不見了。": {
+  "ja": "よくないよ。隣に置いてた弁当まで、一緒に消されたんだから。",
+  "en": "Nice? My lunch was sitting next to it. That's gone too.",
+  "note": "NE-609"
+ },
+ "妳如果要叫吃的，不要叫滷肉飯，今天的很鹹。": {
+  "ja": "何か頼むなら、ルーロー飯はやめときな。今日のはしょっぱい。",
+  "en": "If you're ordering food, skip the braised pork rice. It's salty today.",
+  "note": "NE-609"
+ },
+ "貨架從中間被切掉了，切口很平，只剩最後一截還站著。": {
+  "ja": "棚が途中からすっぱり切られている。切り口は平らで、端の一つだけがまだ立っている。",
+  "en": "The shelving has been cut away partway along. The cut is perfectly flat, and only the last section still stands.",
+  "note": "NE-609"
+ },
+ "地上有一排腳印走到門口，又走回來。": {
+  "ja": "床の足跡は出口まで行って、また戻ってきている。",
+  "en": "One set of footprints goes to the door and comes back again.",
+  "note": "NE-609"
+ },
+ "……都要走了，還回來看它。": {
+  "ja": "……帰るところだったのに、戻ってきたんだ。",
+  "en": "...They were leaving, and still came back to look at it.",
+  "note": "NE-609"
+ },
+ "抄了三遍的點貨單": {
+  "ja": "三回書き直した点検票",
+  "en": "Tally Sheet, Copied Three Times",
+  "note": "NE-609"
+ },
+ "同一張單子抄了三遍，前兩遍都劃掉了。": {
+  "ja": "同じ票を三回書いてある。前の二回は線で消してある。",
+  "en": "The same list copied out three times. The first two are crossed out.",
+  "note": "NE-609"
+ },
+ "第一遍少抄一行，整張劃掉。第二遍寫到一半，也劃掉。第三遍每一行都打了勾。最下面寫著：線裡面的都算，不用問是誰的。": {
+  "ja": "一回目は一行抜けていて、全部消してある。二回目は途中まで書いて、これも消してある。三回目はどの行にも印がついている。いちばん下に「線の中のものは全部。誰の物かは聞かなくていい」とある。",
+  "en": "The first copy missed a line and is crossed out whole. The second stops halfway and is crossed out too. On the third, every line is ticked. At the bottom: \"Everything inside the wire counts. No need to ask whose it is.\"",
+  "note": "NE-609"
+ },
+ "同一張單子，抄了三遍……": {
+  "ja": "同じ票を、三回も……",
+  "en": "The same list, three times over...",
+  "note": "NE-609"
+ },
+ "……還剩一截。": {
+  "ja": "……まだ残ってる。",
+  "en": "...There is still a piece left.",
+  "note": "NE-609"
+ },
+ "小鬼，先坐一下。帳本又不會長腳。": {
+  "ja": "ちび、ちょっと座りな。帳簿に足は生えないよ。",
+  "en": "Sit down a minute, kid. The ledger isn't going to grow legs.",
+  "note": "NE-609"
+ },
+ "棠以前切蘿蔔也是這樣，剩一小塊她就睡不著。": {
+  "ja": "棠も昔、大根を切るとそうだった。ひとかけ残ると眠れないの。",
+  "en": "Linden used to be like that with radishes. One little piece left over and she couldn't sleep.",
+  "note": "NE-609"
+ },
+ "妳先坐下來，把鞋子裡的水倒掉。我在這裡。": {
+  "ja": "まず座って、靴の水を出しなよ。ここにいるから。",
+  "en": "Sit down first and pour the water out of your shoes. I'm right here.",
+  "note": "NE-609"
+ },
+ "……嗯。": {
+  "ja": "……うん。",
+  "en": "...Okay.",
+  "note": "NE-609"
  }
 }

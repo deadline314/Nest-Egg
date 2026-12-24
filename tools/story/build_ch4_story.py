@@ -10,6 +10,7 @@ sys.path.insert(0, str(ROOT / "tools/level"))
 
 from build_ch4 import CHAPTER, POINTS  # noqa: E402
 import ch4_roof_story  # noqa: E402
+import ch4_atropos_hints  # noqa: E402
 from ch4_office_evidence import add_office_evidence  # noqa: E402
 from ch4_pawnshop_return import STAGE as RETURN_STAGE, add_pawnshop_return  # noqa: E402
 import ch4_counter_note  # noqa: E402
@@ -328,10 +329,11 @@ def build_spec():
     add_factory_recording(source, dispatch)
     add_ward_letter(source, dispatch, CONSENT, COLLECTED)
     ch4_roof_story.install(source, dispatch)
+    ch4_atropos_hints.install(source, dispatch)
     add_pawnshop_return(source, dispatch)
     route_back_to_choices(source, dispatch, "ch4")
     source.bindings.update({
-        binding: Binding("npc" if binding in ("old_k", "egret", "ali", "egret_at_rail", "shift_nurse") else "object", CHAPTER,
+        binding: Binding("npc" if binding in ("old_k", "egret", "ali", "egret_at_rail", "shift_nurse", ch4_atropos_hints.HAND) else "object", CHAPTER,
                          f"res://data/npcs/ch4_{binding}.tres")
         for binding in POINTS
     })
@@ -387,14 +389,15 @@ def build_spec():
 
     source.quests.append(Quest(
         "ch4_cleanup_battle", "main", "打開原帳辦公室",
-        "清理隊長守在前面的工作廊。鷺會在高處幫你看清掃線。",
+        "清理隊長守在前面的工作廊。鷺會在高處幫你看著。",
         "", OFFICE,
         (QuestStep("通過清掃工作廊，打開辦公室。", OFFICE, "office_release"),),
         visible_flags=(WORK_CROSSED,),
     ))
     return ChapterSpec(CHAPTER_INFO, source, "ch4", dispatch, POINTS,
         death_sequences=restoration_states.CH4_SEQUENCES, restoration_states=restoration_states.STATES,
-        flag_defaults={**restoration_states.FLAG_DEFAULTS, "ch4_work_cover_erased": False, "ch4_arena_cover_erased": False, ATROPOS_MID: False, ATROPOS_RETREAT: False})
+        respawn_scenes=ch4_atropos_hints.respawn(EGRET_GONE, ATROPOS_RETREAT), cause_counters={ch4_atropos_hints.CAUSE: ch4_atropos_hints.LOSSES},
+        flag_defaults={**restoration_states.FLAG_DEFAULTS, **ch4_atropos_hints.FLAG_DEFAULTS, "ch4_work_cover_erased": False, "ch4_arena_cover_erased": False, ATROPOS_MID: False, ATROPOS_RETREAT: False})
 
 
 def main():

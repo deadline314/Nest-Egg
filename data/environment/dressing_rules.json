@@ -561,6 +561,7 @@
   "basement_door__leaking_pipe": "wall_decor",
   "basement_door__locked_iron_door": "door",
   "basement_door__storage_rack": "tall_storage",
+  "abandoned_factory__cut_shelf": "tall_storage",
   "basement_door__voice_lock": "wall_decor",
   "basement_door__seal_strips": "wall_decor",
   "basement_door__wet_floor_sign": "floor_sign",

@@ -3661,8 +3661,8 @@
 		},
 		"res://data/levels/ch4_factory_cleaning.tres": {
 			"layout": "res://data/levels/ch4_factory_cleaning_map.json",
-			"level_sha256": "30ecb61418fc80b44b5980f21696d77f2be0a035bc650c982584fcd18c7aa57f",
-			"layout_sha256": "eaadd57c4c433e2e85ff2bd4ea43a15eda326eba887353cbf14ab0f959df53d8",
+			"level_sha256": "1e9854995a4a42fd94d49be99dd70b3edf15c91efafab6151668d8c81aca5f1a",
+			"layout_sha256": "8835b62cc1ee0a0d5175d240f4318820de7ae4ee1675726cdb2c649da3a708d0",
 			"paths": {
 				"res://art/environment/props/floor_marking.png": true,
 				"res://art/environment/props/floor_marking_n.png": false,
@@ -3673,9 +3673,6 @@
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__collapsed_roof.png": true,
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__collapsed_roof_n.png": false,
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__collapsed_roof_glow.png": false,
-				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__fallen_beam_rubble.png": true,
-				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__fallen_beam_rubble_n.png": false,
-				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__fallen_beam_rubble_glow.png": false,
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__ruin_view_gray.png": true,
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__ruin_view_gray_n.png": false,
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__ruin_view_gray_glow.png": false,
@@ -3773,8 +3770,8 @@
 		},
 		"res://data/levels/ch4_factory_loading.tres": {
 			"layout": "res://data/levels/ch4_factory_loading_map.json",
-			"level_sha256": "d274151f9129bd8e3b9bec345ef822f5812eabf5eb762593cb46a47b9005f7b0",
-			"layout_sha256": "7ebf3d3021e0f41189d87e2558a657acf9fbae54e65c3972481bdb7d7327a95a",
+			"level_sha256": "22fd9ca4640ad3956b75a8fc20c60ee8aaf8e922bcaec173222da569a69d5661",
+			"layout_sha256": "0becb47e1022ef24c7c6d4a39997b9283cf398f2361879cd9aa0b075fcad4cd9",
 			"paths": {
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__press_machine.png": true,
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__press_machine_n.png": false,
@@ -3782,6 +3779,9 @@
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__cleaner_gear_case.png": true,
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__cleaner_gear_case_n.png": false,
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__cleaner_gear_case_glow.png": false,
+				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__cut_shelf.png": true,
+				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__cut_shelf_n.png": false,
+				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__cut_shelf_glow.png": false,
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__sash_window_bank.png": true,
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__sash_window_bank_n.png": false,
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__sash_window_bank_glow.png": false,
@@ -4211,9 +4211,12 @@
 		},
 		"res://data/levels/ch4_factory_safety.tres": {
 			"layout": "res://data/levels/ch4_factory_safety_map.json",
-			"level_sha256": "aac6b7660a4a7e3679468d23ea78f50d3d6cb4d8b71aa8e5803efa645cb361a3",
-			"layout_sha256": "0181ad0d005026d7d82dd59f6dc7292d050926ef0068c38fc72141b09ef87314",
+			"level_sha256": "b15bfb03d724c25436b3020f5095eb598ca5acf3ee6aeea8a9b995ea00ce3b80",
+			"layout_sha256": "c66077708d1007fb9c8a5cf241ef0501905691d938952cfe56c627c4b077d1b8",
 			"paths": {
+				"res://art/environment/scene_props/factory_office/factory_office__scattered_papers.png": true,
+				"res://art/environment/scene_props/factory_office/factory_office__scattered_papers_n.png": false,
+				"res://art/environment/scene_props/factory_office/factory_office__scattered_papers_glow.png": false,
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__cleaner_gear_case.png": true,
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__cleaner_gear_case_n.png": false,
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__cleaner_gear_case_glow.png": false,
@@ -4629,8 +4632,8 @@
 		},
 		"res://data/levels/ch4_revival_lounge.tres": {
 			"layout": "res://data/levels/ch4_revival_lounge_map.json",
-			"level_sha256": "53f905249c3b945bbdac88d586586a8f88aedb5aed9ccf389cfe9ce0cdc165b7",
-			"layout_sha256": "4c6ca64289ab7669e6c3b7ecb88c1d0651ac04ba6d99fa9ca49d1416db6c8eb5",
+			"level_sha256": "94e503ee125a2a6925aa853bc98cc38cb9d4bb63f397530f593a17a48abbf10f",
+			"layout_sha256": "e2bd12543aa3545e3021affe8c46233ed8cf9ddf3bf52c9be35ac340f9bf8fd1",
 			"paths": {
 				"res://art/environment/scene_props/revival_lounge/revival_lounge__booth_sofa.png": true,
 				"res://art/environment/scene_props/revival_lounge/revival_lounge__booth_sofa_n.png": false,

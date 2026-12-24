@@ -36,6 +36,11 @@ func _walk_to_safety() -> void:
 	Input.action_press(&"move_right")
 	var deadline := Time.get_ticks_msec() + 30000
 	while player.global_position.x < exit.global_position.x - 22.0 and Time.get_ticks_msec() < deadline:
+		# 走道上撿到東西會播一小段：跟玩家一樣看完再走。
+		if GameplayLock.is_locked():
+			Input.action_release(&"move_right")
+			await _drive([], func() -> bool: return not GameplayLock.is_locked())
+			Input.action_press(&"move_right")
 		await get_tree().physics_frame
 	Input.action_release(&"move_right")
 	_check(player.global_position.x >= exit.global_position.x - 22.0 and player.is_on_floor(),

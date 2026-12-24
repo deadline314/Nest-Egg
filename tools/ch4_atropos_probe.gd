@@ -9,7 +9,6 @@ const GONE := &"ch4_egret_departed"
 const DENIED := &"ch4_terminal_revival_denied"
 const RETREATED := &"ch4_atropos_retreat_ready"
 const RELEASED := &"ch4_office_access"
-const COVER_GONE := &"ch4_arena_cover_erased"
 const HANDOFF := &"ch4_t_egret_handoff"
 const SIDE_HOST := &"ch4_egret_at_rail"
 const RELEASE_HOST := &"ch4_office_release"
@@ -33,36 +32,26 @@ func _write() -> void:
 	if _failures or not await _reenter():
 		return
 	var boss := _boss()
-	var cover := _arena_cover()
-	_check(boss != null and cover != null and not cover.is_broken, "phase one starts with a real marked cover")
-	if boss == null or cover == null:
-		return
-	var larger := _lower_lane()
-	_check(larger != null and not larger.is_physics_processing(), "the work machinery is disarmed before the captain wakes")
-	if larger == null:
+	_check(boss != null and boss.goods.size() == 4, "phase one starts with all of her stacks standing")
+	if boss == null:
 		return
 	var player := _level.player
 	var camera := _level.camera
 	if DisplayServer.get_name() != "headless":
 		# Keep the complete combat warning in frame after the area card clears.
 		await get_tree().create_timer(2.6, false).timeout
-		var midpoint := (larger.global_position.x + boss.global_position.x) * 0.5
-		camera.acquire_presentation_focus(self, Vector2(midpoint, boss.global_position.y - 54.0))
+		camera.acquire_presentation_focus(self, Vector2(boss.global_position.x - 60.0, boss.global_position.y - 54.0))
 	player.teleport_to(Vector2(57.5 * _level._layout.tile_size, boss.global_position.y))
 	camera.snap_to_target()
 	_check(await _until(func() -> bool: return boss.is_awake()), "the captain wakes in the encounter on sight")
-	_check(await _wait_state(larger, WorkSweep.State.WARNING), "the arena uses the earlier readable warning")
+	player.health.grant_invulnerability(60.0)
+	_check(await _until(func() -> bool: return boss.frame.is_taut()), "the wire is strung and seen before it falls")
 	await get_tree().create_timer(0.30, false).timeout
 	_capture("atropos-arena")
 	camera.release_presentation_focus(self)
-	player.health.grant_invulnerability(35.0)
-	_check(await _wait_state(larger, WorkSweep.State.LIVE) and cover.is_broken and GameState.has_flag(COVER_GONE),
-		"the live sector erases exactly its marked barrier")
-	_check(_floor_present(cover), "the load-bearing floor is still solid below the erased cover")
-	_damage(boss)
-	_check(await _until(func() -> bool: return Story._current_cinematic == HANDOFF), "the half-health boundary starts the registered handoff")
-	_check(boss.health.current == int(boss.health.max_health * 0.5) and not boss.hurtbox.enabled
-		and not larger.is_physics_processing(), "half health suspends damage and arena sectors")
+	boss._catch(boss._need)
+	_check(await _until(func() -> bool: return Story._current_cinematic == HANDOFF), "being caught in her own line often enough starts the registered handoff")
+	_check(not boss.hurtbox.enabled and not boss.frame.is_busy(), "the handoff suspends damage and the wire")
 	Story.reset_active_presentation(&"leave")
 	await _settle(15)
 	_check(not GameState.has_flag(GONE) and not GameState.has_flag(DENIED), "interruption keeps both atomic flags clear")
@@ -73,13 +62,13 @@ func _write() -> void:
 	var stored := _read_slot()
 	var flags: Dictionary = stored.get("story", {}).get("flags", {})
 	_check(GameState.has_flag(MID) and boss.phase == 1 and boss.hurtbox.enabled, "the genuine result enables the second phase")
-	_check(flags.get(String(GONE), false) and flags.get(String(DENIED), false) and flags.get(String(COVER_GONE), false),
-		"one durable save preserves both handoff results and the removed cover")
+	_check(flags.get(String(GONE), false) and flags.get(String(DENIED), false),
+		"one durable save preserves both handoff results")
 	await _ordinary_retry()
 	_check(GameState.has_flag(GONE) and not GameState.has_flag(RELEASED), "death in phase two never replays the handoff or opens the office")
 	if await _reenter():
 		var restarted := _boss()
-		_check(restarted != null and restarted.phase == 1 and _arena_cover().is_broken, "retry starts phase two with stable floor and cover state")
+		_check(restarted != null and restarted.phase == 1 and restarted.goods.is_empty(), "retry starts phase two in the emptied gallery")
 		_check(_played.count(String(HANDOFF)) == 2, "only the cancelled and accepted handoff played")
 
 
@@ -96,13 +85,12 @@ func _continue() -> void:
 	_check(await _wait_for_route_input(), "safe continue finishes loading")
 	await get_tree().physics_frame
 	await get_tree().physics_frame
-	_check(_level.player.is_on_floor() and GameState.has_flag(GONE) and GameState.has_flag(DENIED)
-		and GameState.has_flag(COVER_GONE), "the safe entry settles on solid ground with both durable results")
+	_check(_level.player.is_on_floor() and GameState.has_flag(GONE) and GameState.has_flag(DENIED), "the safe entry settles on solid ground with both durable results")
 	if not await _reenter():
 		return
 	var boss := _boss()
-	_check(boss != null and boss.phase == 1 and _arena_cover().is_broken and _played.count(String(HANDOFF)) == 0,
-		"cold re-entry restores phase two without respawning cover or repeating the departure")
+	_check(boss != null and boss.phase == 1 and boss.goods.is_empty() and _played.count(String(HANDOFF)) == 0,
+		"cold re-entry restores phase two without restocking or repeating the departure")
 	if boss == null:
 		return
 	var player := _level.player
@@ -117,7 +105,8 @@ func _continue() -> void:
 	GameState.flag_changed.connect(mark_exit)
 	var boss_defeated := func() -> void: event_count[0] += 1
 	EventBus.boss_defeated.connect(boss_defeated)
-	_damage(boss)
+	for i in boss._duel_need:
+		boss._win_exchange()
 	_check(await _until(func() -> bool: return GameState.has_flag(RETREATED)), "the captain reaches the right-hand exit alive")
 	GameState.flag_changed.disconnect(mark_exit)
 	_check(exit_marked[0], "the retreat flag is published at the actual shutter")
@@ -127,7 +116,7 @@ func _continue() -> void:
 	await _talk(RELEASE_HOST)
 	_check(GameState.has_flag(RELEASED), "the terminal preserves the withdrawal and opens the office")
 	if await _portal(&"arena_office", OFFICE) and await _portal(&"office_arena", ARENA):
-		_check(_boss() == null and _arena_cover().is_broken, "visiting the office and returning preserves the cleared arena")
+		_check(_boss() == null, "visiting the office and returning preserves the cleared arena")
 
 
 func _ordinary_retry() -> void:
@@ -163,33 +152,11 @@ func _until(condition: Callable) -> bool:
 	return condition.call()
 
 
-func _boss() -> PatternBoss:
+func _boss() -> AtroposBoss:
 	for actor: Enemy in get_tree().get_nodes_in_group(&"enemies"):
 		if actor.data.id == &"atropos" and not actor.is_queued_for_deletion():
-			return actor as PatternBoss
+			return actor as AtroposBoss
 	return null
-
-
-func _arena_cover() -> Breakable:
-	for node: Node in get_tree().get_nodes_in_group(WorldState.GROUP):
-		var cover := node as Breakable
-		if cover != null and cover.data.id == &"ch4_arena_cover" and _level.is_ancestor_of(cover):
-			return cover
-	return null
-
-
-func _lower_lane() -> Area2D:
-	for node: Node in _level.find_children("*", "Area2D", true, false):
-		var sector := node as Area2D
-		if node.get_script() == WorkSweep and (sector.get("_profile") as MechanismData).id == &"ch4_arena_lower_sweep":
-			return sector
-	return null
-
-
-func _damage(boss: PatternBoss) -> void:
-	var shot := DamageInfo.create(boss.health.max_health * 2, Combat.Team.PLAYER, &"atropos_probe")
-	shot.ignore_invulnerability = true
-	boss.health.take_damage(shot)
 
 
 func _capture(name: String) -> void:

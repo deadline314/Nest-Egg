@@ -3,15 +3,12 @@
 [ext_resource type="Script" path="res://data/scripts/enemy_data.gd" id="1"]
 [ext_resource type="Script" path="res://game/enemies/atropos_boss.gd" id="2"]
 [ext_resource type="Resource" path="res://data/projectiles/atropos_burst.tres" id="3"]
-[ext_resource type="Script" path="res://data/scripts/projectile_spec.gd" id="4_spec"]
-[ext_resource type="Resource" path="res://data/projectiles/mortar_shell.tres" id="5_drop"]
 
 [resource]
 script = ExtResource("1")
 id = &"atropos"
 behavior = ExtResource("2")
 projectile = ExtResource("3")
-extra_projectiles = Array[ExtResource("4_spec")]([ExtResource("5_drop")])
 display_name = "清理隊隊長　裁"
 localized_names = Dictionary[String, String]({"en": "Cleanup Captain Atropos", "ja": "清掃隊長 裁"})
 attack_category = &"melee"
@@ -27,7 +24,7 @@ detect_range = 320.0
 attack_cooldown = 1.06
 knockback_scale = 0.0
 poise = 38.0
-hurt_parts = Array[Dictionary]([{"id": "head", "bone": "head", "offset": Vector2(0.25, -4.75), "size": Vector2(10, 10), "mult": 1.0}, {"id": "chest", "bone": "chest", "offset": Vector2(1, -1), "size": Vector2(16, 16), "mult": 2.0}])
+hurt_parts = Array[Dictionary]([{"id": "ruler", "bone": "hand_back", "offset": Vector2(5, 8), "size": Vector2(13, 18), "mult": 1.0}, {"id": "visor", "bone": "head", "offset": Vector2(1, -5), "size": Vector2(12, 11), "mult": 1.0}])
 health_drop_chance = 0.0
 credit_value = 90
 finish_health_ratio = 0.0

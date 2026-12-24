@@ -46,7 +46,7 @@
       ".===...........................#",
       "...............................#",
       ".....====......................#",
-      "...▧.............ⓦ...ⓧ....Ƶ.Ⅾ..#",
+      "...▧.........⚑...ⓦ...ⓧ....Ƶ.Ⅾ..#",
       "################################",
       "################################",
       "################################",
@@ -55,7 +55,8 @@
   ],
   "props": [
     {"id": "abandoned_factory__press_machine", "x": 13, "ground": true},
-    {"id": "abandoned_factory__cleaner_gear_case", "x": 60, "ground": true},
+    {"id": "abandoned_factory__cleaner_gear_case", "x": 59, "ground": true},
+    {"id": "abandoned_factory__cut_shelf", "x": 63, "ground": true},
     {"id": "abandoned_factory__sash_window_bank", "x": 13, "y": 12, "support": "wall"},
     {"id": "abandoned_factory__sash_window_bank", "x": 61, "y": 12, "support": "wall"},
     {"id": "abandoned_factory__ruin_view_brick", "x": 50, "y": 12, "support": "wall"},

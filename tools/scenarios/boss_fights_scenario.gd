@@ -1,5 +1,5 @@
 extends "res://tools/scenarios/field_fights_scenario.gd"
-## 頭目與菁英各打一場（NE-595）：沒有自己打法的四場。看門狗、阿勇、棘用各自的情境（watchdog_fight、yong_fight、thorn_loop）。
+## 頭目與菁英各打一場（NE-595）：沒有自己打法的三場。看門狗、阿勇、棘、裁用各自的情境（watchdog_fight、yong_fight、thorn_loop、atropos_loop）。
 ##   ... --scenario=boss_fights --fight=janus --boss-trace=<檔案.csv>
 ## 自動操作看得懂預兆：三次躲兩次，第三次站著挨，兩種結果都錄得到。
 ## 加 --move=<招式 id> 只看那一招：頭目每次都出它，主角站在原地不開槍、不閃。
@@ -8,7 +8,6 @@ const BOSSES := {
 	"inspector_street": {"level": "ch1_street", "boss": &"ch1_inspector", "back": 15.0, "weapon": "pistol", "keep": 70.0, "seconds": 26.0},
 	"inspector_vault": {"level": "ch1_vault", "boss": &"ch1_inspector", "back": 7.0, "weapon": "melee_blade", "keep": 30.0, "seconds": 26.0},
 	"janus": {"level": "ch3_gate_hall", "boss": &"janus", "back": 18.0, "weapon": "rifle", "keep": 100.0, "seconds": 75.0, "flags": [&"ch3_janus_intro_seen"]},
-	"atropos": {"level": "ch4_factory_cleaning", "boss": &"atropos", "back": 19.0, "weapon": "smg", "keep": 110.0, "seconds": 75.0},
 }
 
 var _foe: Enemy

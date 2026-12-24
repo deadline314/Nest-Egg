@@ -25,7 +25,7 @@
 | `⊷` | `data/props/puzzle_vault_gate.tres` | 謎題房「儲物間」的閘門（6 格高，頻道 `vault_cache`，房間解開時打開，NE-473） | 第一章倉庫深處（第 113 欄、第 48 列） |
 | `▦` | `data/props/ch3_clinic_cracked_partition.tres` | 從地板接到天花板的裂縫隔牆（3 格寬 10 格高，放在中間那一格，NE-458） | 第三章診所的備品間 |
 | `x` | `data/props/ch1_crate.tres` | 可打破的貨箱（掩護，掉零錢） | 第一章當舖；第二章市集入口 |
-| `▧` | `data/props/ch4_arena_cover.tres` | 廠房掩護箱 | 第四章清掃工作廊、舊廠外廊、裝卸帶 |
+| `▧` | `data/props/ch4_arena_cover.tres` | 廠房掩護箱 | 第四章舊廠外廊、裝卸帶 |
 | `c`／`q` | `data/props/credits_small.tres`／`credits_large.tres` | 信用點 | 各章 |
 | `⇶` | `data/weapon_grants/ch1_rifle.tres` | 章節武器取得：守衛槍架（畫面線 BG-88）上放著第一章的步槍，看門狗倒下（`watchdog_defeated`）後才出現，走近按互動鍵拿起（NE-433）；每章一把各用自己的字元 | 第一章倉庫深處的入口（第 10 欄、第 48 列） |
 | `⇉` | `data/weapon_grants/ch2_shotgun.tres` | 章節武器取得：第二章的霰彈槍，收帳人的槍櫃（畫面線 BG-88），一開始就在；放在裝卸區入口，前段的押運手是它第一個用武之地（NE-433） | 第二章雨棚背面的入口（第 12 欄、第 35 列，門簾凹室右邊） |

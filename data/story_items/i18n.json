@@ -724,6 +724,18 @@
    "description": "An old pair of blue-and-white slippers, worn flat at the heels. There's a half-used box of plasters in the left one."
   }
  },
+ "ch4_recount_list": {
+  "ja": {
+   "display_name": "三回書き直した点検票",
+   "description": "同じ票を三回書いてある。前の二回は線で消してある。",
+   "body": "一回目は一行抜けていて、全部消してある。二回目は途中まで書いて、これも消してある。三回目はどの行にも印がついている。いちばん下に「線の中のものは全部。誰の物かは聞かなくていい」とある。"
+  },
+  "en": {
+   "display_name": "Tally Sheet, Copied Three Times",
+   "description": "The same list copied out three times. The first two are crossed out.",
+   "body": "The first copy missed a line and is crossed out whole. The second stops halfway and is crossed out too. On the third, every line is ticked. At the bottom: \"Everything inside the wire counts. No need to ask whose it is.\""
+  }
+ },
  "ch4_ward_list": {
   "ja": {
    "display_name": "病棟の預かり品一覧",

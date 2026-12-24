@@ -68,12 +68,27 @@
    "name_en": "Rin reading aloud",
    "color": "#e2d5b8",
    "portrait": "res://art/portraits/rin.png"
+  },
+  "loading_hand": {
+   "name": "搬運工",
+   "name_en": "Loader",
+   "name_ja": "荷役の人",
+   "color": "#c9b48a",
+   "portrait": "res://art/portraits/night_worker.png"
+  },
+  "atropos": {
+   "name": "裁",
+   "name_en": "Atropos",
+   "name_ja": "裁",
+   "color": "#e4bd91",
+   "portrait": "res://art/portraits/atropos.png"
   }
  },
  "flag_defaults": {
   "restored_after_egret": 0,
   "restored_after_ledger": 0,
   "restored_after_anchor": 0,
+  "ch4_atropos_losses": 0,
   "ch4_work_cover_erased": false,
   "ch4_arena_cover_erased": false,
   "ch4_atropos_midpoint_ready": false,
@@ -105,6 +120,8 @@
   "ch4_roof_radio_heard": false,
   "ch4_lamp_mic_requested": false,
   "ch4_lamp_message_recorded": false,
+  "ch4_loading_hand_met": false,
+  "ch4_recount_list_taken": false,
   "ch4_pawnshop_homecoming_seen": false
  },
  "transactions": {},
@@ -507,7 +524,7 @@
    "id": "ch4_cleanup_battle",
    "kind": "main",
    "title": "打開原帳辦公室",
-   "background": "清理隊長守在前面的工作廊。鷺會在高處幫你看清掃線。",
+   "background": "清理隊長守在前面的工作廊。鷺會在高處幫你看著。",
    "reward": "",
    "complete_flag": "ch4_office_access",
    "steps": [
@@ -530,8 +547,8 @@
    ],
    "title_ja": "原簿の事務室を開ける",
    "title_en": "Open the original ledger office",
-   "background_ja": "前方の作業廊を清掃隊長が守っている。鷺は高い所から固定の手すりと清掃線を見張る。",
-   "background_en": "The cleanup captain holds the gallery ahead. Egret watches the railing and the sweep line from above."
+   "background_ja": "清掃隊の隊長が、先の作業廊に立っている。鷺が上から見ていてくれる。",
+   "background_en": "The cleanup captain is waiting in the gallery ahead. Egret will keep watch from above."
   }
  ],
  "scenes": {
@@ -4871,6 +4888,178 @@
     "equals": true
    }
   },
+  "ch4_t_loading_hand": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "loading_hand",
+     "text": "我們那班有一個人，看到東西做一半就受不了。",
+     "ja": "うちの班に一人さ、やりかけの物を見るとだめな人がいるんだよ。",
+     "en": "There's someone on our shift who can't stand seeing a job half done."
+    },
+    {
+     "do": "say",
+     "speaker": "loading_hand",
+     "text": "上次我剩半箱還沒搬，她都走到門口了，又自己跑回來弄。",
+     "ja": "この前、箱を半分残しといたら、もう出口まで行ってたのに、わざわざ戻ってきてさ。",
+     "en": "Last time I left half a crate. She was already at the door, and she came all the way back to do it herself."
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "那不是很好嗎？有人幫你做完。",
+     "ja": "いいじゃん。代わりにやってくれるんでしょ。",
+     "en": "Isn't that nice? Somebody finished it for you."
+    },
+    {
+     "do": "wait",
+     "time": 0.35
+    },
+    {
+     "do": "say",
+     "speaker": "loading_hand",
+     "text": "好什麼。我的便當放在旁邊，也一起被她弄不見了。",
+     "ja": "よくないよ。隣に置いてた弁当まで、一緒に消されたんだから。",
+     "en": "Nice? My lunch was sitting next to it. That's gone too."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "not": {
+     "flag": "ch4_loading_hand_met",
+     "equals": true
+    }
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch4_loading_hand_met",
+     "value": true
+    }
+   ],
+   "completion_policy": "main_terminal_results_v1"
+  },
+  "ch4_t_loading_hand_revisit": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "loading_hand",
+     "text": "妳如果要叫吃的，不要叫滷肉飯，今天的很鹹。",
+     "ja": "何か頼むなら、ルーロー飯はやめときな。今日のはしょっぱい。",
+     "en": "If you're ordering food, skip the braised pork rice. It's salty today."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "flag": "ch4_loading_hand_met",
+    "equals": true
+   }
+  },
+  "ch4_t_cut_shelf": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "貨架從中間被切掉了，切口很平，只剩最後一截還站著。",
+     "ja": "棚が途中からすっぱり切られている。切り口は平らで、端の一つだけがまだ立っている。",
+     "en": "The shelving has been cut away partway along. The cut is perfectly flat, and only the last section still stands."
+    },
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "地上有一排腳印走到門口，又走回來。",
+     "ja": "床の足跡は出口まで行って、また戻ってきている。",
+     "en": "One set of footprints goes to the door and comes back again."
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "……都要走了，還回來看它。",
+     "ja": "……帰るところだったのに、戻ってきたんだ。",
+     "en": "...They were leaving, and still came back to look at it."
+    }
+   ],
+   "overlay": true
+  },
+  "ch4_t_recount_list": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "同一張單子，抄了三遍……",
+     "ja": "同じ票を、三回も……",
+     "en": "The same list, three times over..."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "not": {
+     "flag": "ch4_recount_list_taken",
+     "equals": true
+    }
+   },
+   "results": [
+    {
+     "kind": "item_acquire",
+     "id": "ch4_recount_list"
+    },
+    {
+     "kind": "flag",
+     "id": "ch4_recount_list_taken",
+     "value": true
+    }
+   ],
+   "completion_policy": "main_terminal_results_v1"
+  },
+  "ch4_atropos_unfinished": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "atropos",
+     "text": "……還剩一截。",
+     "ja": "……まだ残ってる。",
+     "en": "...There is still a piece left."
+    }
+   ]
+  },
+  "ch4_t_arena_third_loss": {
+   "mode": "radio",
+   "lines": [
+    {
+     "speaker": "egret",
+     "text": "小鬼，先坐一下。帳本又不會長腳。",
+     "ja": "ちび、ちょっと座りな。帳簿に足は生えないよ。",
+     "en": "Sit down a minute, kid. The ledger isn't going to grow legs."
+    },
+    {
+     "speaker": "egret",
+     "text": "棠以前切蘿蔔也是這樣，剩一小塊她就睡不著。",
+     "ja": "棠も昔、大根を切るとそうだった。ひとかけ残ると眠れないの。",
+     "en": "Linden used to be like that with radishes. One little piece left over and she couldn't sleep."
+    }
+   ]
+  },
+  "ch4_t_arena_third_loss_alone": {
+   "mode": "radio",
+   "lines": [
+    {
+     "speaker": "lamp",
+     "text": "妳先坐下來，把鞋子裡的水倒掉。我在這裡。",
+     "ja": "まず座って、靴の水を出しなよ。ここにいるから。",
+     "en": "Sit down first and pour the water out of your shoes. I'm right here."
+    },
+    {
+     "speaker": "rin",
+     "text": "……嗯。",
+     "ja": "……うん。",
+     "en": "...Okay."
+    }
+   ]
+  },
   "ch4_t_homecoming_choice": {
    "mode": "animated",
    "steps": [
@@ -6903,6 +7092,70 @@
     }
    ]
   },
+  "ch4_dispatch_loading_hand": {
+   "mode": "dispatch",
+   "routes": [
+    {
+     "when": {
+      "all": [
+       {
+        "not": {
+         "flag": "ch4_loading_hand_met",
+         "equals": true
+        }
+       },
+       {
+        "not": {
+         "flag": "ch4_loading_hand_met",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch4_t_loading_hand"
+    },
+    {
+     "when": {
+      "flag": "ch4_loading_hand_met",
+      "equals": true
+     },
+     "target": "ch4_t_loading_hand_revisit"
+    }
+   ]
+  },
+  "ch4_dispatch_cut_shelf": {
+   "mode": "dispatch",
+   "routes": [
+    {
+     "when": {},
+     "target": "ch4_t_cut_shelf"
+    }
+   ]
+  },
+  "ch4_dispatch_recount_list": {
+   "mode": "dispatch",
+   "routes": [
+    {
+     "when": {
+      "all": [
+       {
+        "not": {
+         "flag": "ch4_recount_list_taken",
+         "equals": true
+        }
+       },
+       {
+        "not": {
+         "flag": "ch4_recount_list_taken",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch4_t_recount_list"
+    }
+   ]
+  },
   "ch4_dispatch_back_reception_sign": {
    "mode": "dispatch",
    "routes": [
@@ -7124,5 +7377,50 @@
     }
    ]
   }
- ]
+ ],
+ "respawn_scenes": [
+  {
+   "scene": "ch4_t_arena_third_loss",
+   "min_deaths": 3,
+   "counter": "ch4_atropos_losses",
+   "when": {
+    "all": [
+     {
+      "not": {
+       "flag": "ch4_egret_departed",
+       "equals": true
+      }
+     },
+     {
+      "not": {
+       "flag": "ch4_atropos_retreat_ready",
+       "equals": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "scene": "ch4_t_arena_third_loss_alone",
+   "min_deaths": 3,
+   "counter": "ch4_atropos_losses",
+   "when": {
+    "all": [
+     {
+      "flag": "ch4_egret_departed",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch4_atropos_retreat_ready",
+       "equals": true
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "cause_counters": {
+  "atropos_": "ch4_atropos_losses"
+ }
 }

@@ -285,7 +285,7 @@
 			"height": 24.0,
 			"id": "ch4_factory_cleaning",
 			"layout_path": "res://data/levels/ch4_factory_cleaning_map.json",
-			"sha256": "30ecb61418fc80b44b5980f21696d77f2be0a035bc650c982584fcd18c7aa57f",
+			"sha256": "1e9854995a4a42fd94d49be99dd70b3edf15c91efafab6151668d8c81aca5f1a",
 			"tile_size": 16.0
 		},
 		{
@@ -294,7 +294,7 @@
 			"height": 24.0,
 			"id": "ch4_factory_loading",
 			"layout_path": "res://data/levels/ch4_factory_loading_map.json",
-			"sha256": "d274151f9129bd8e3b9bec345ef822f5812eabf5eb762593cb46a47b9005f7b0",
+			"sha256": "22fd9ca4640ad3956b75a8fc20c60ee8aaf8e922bcaec173222da569a69d5661",
 			"tile_size": 16.0
 		},
 		{
@@ -330,7 +330,7 @@
 			"height": 24.0,
 			"id": "ch4_factory_safety",
 			"layout_path": "res://data/levels/ch4_factory_safety_map.json",
-			"sha256": "aac6b7660a4a7e3679468d23ea78f50d3d6cb4d8b71aa8e5803efa645cb361a3",
+			"sha256": "b15bfb03d724c25436b3020f5095eb598ca5acf3ee6aeea8a9b995ea00ce3b80",
 			"tile_size": 16.0
 		},
 		{
@@ -366,7 +366,7 @@
 			"height": 24.0,
 			"id": "ch4_revival_lounge",
 			"layout_path": "res://data/levels/ch4_revival_lounge_map.json",
-			"sha256": "53f905249c3b945bbdac88d586586a8f88aedb5aed9ccf389cfe9ce0cdc165b7",
+			"sha256": "94e503ee125a2a6925aa853bc98cc38cb9d4bb63f397530f593a17a48abbf10f",
 			"tile_size": 16.0
 		},
 		{

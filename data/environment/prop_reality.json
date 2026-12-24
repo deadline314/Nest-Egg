@@ -500,6 +500,11 @@
   "kind": "used",
   "why": "廣場到下面的貨梯"
  },
+ "factory_office__scattered_papers": {
+  "m": 0.53,
+  "kind": "still",
+  "why": "清掃隊抄了又劃掉的點貨單，散在裝備箱旁（NE-609）"
+ },
  "factory_office__bulletin_board": {
   "m": 0.97,
   "kind": "still",
@@ -850,6 +855,11 @@
   "m": 0.66,
   "kind": "moves",
   "why": "地下室取暖"
+ },
+ "abandoned_factory__cut_shelf": {
+  "m": 1.64,
+  "kind": "still",
+  "why": "有人切到一半、又走回來看的貨架（NE-609）"
  },
  "basement_door__storage_rack": {
   "m": 1.8,

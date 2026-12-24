@@ -173,6 +173,16 @@
     "volume_db": -12
    }
   ],
+  "atropos_dark": [
+   {
+    "sound": "amb_drip",
+    "volume_db": -8
+   },
+   {
+    "sound": "amb_ventilation",
+    "volume_db": -20
+   }
+  ],
   "blackout_emergency": [
    {
     "sound": "amb_machine_room",

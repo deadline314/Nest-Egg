@@ -32,6 +32,7 @@ LIST = {
     "pawnshop_front__used_targets": ("打過的靶紙", 33.0, "flat", 'nudge = 1.8\nimpacts = PackedStringArray("paper")\n'),
     "common__splinter_pile": ("碎木板", 6.0, "pillow", ""),
     "common__glass_pile": ("碎玻璃", 2.4, "pillow", ""),
+    "abandoned_factory__cut_shelf": ("只剩一截的貨架", 56.0, "pillow", 'wall_shadow = true\nimpacts = PackedStringArray("metal")\n'),   # 暫代：現有貨架切一刀，正式的圖在 NE-609 的美術清單
     "common__crushed_boxes": ("壓扁的紙箱", 11.5, "pillow", ""),
     # 上屋頂之前的三處提示（NE-605）
     "broadcast_outside__ladders_down": ("放倒的梯子", 12.75, "flat", 'wall_shadow = true\nimpacts = PackedStringArray("metal")\n'),
