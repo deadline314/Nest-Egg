@@ -210,6 +210,11 @@ func _push(info: DamageInfo, to_right: bool) -> DamageInfo:
 	return info
 
 
+func _rim(rig: CharacterRig) -> Vector3:
+	var value: Variant = rig._light_material.get_shader_parameter("hit_rim")
+	return value if value is Vector3 else Vector3.ZERO
+
+
 func _test_reduced_rig_flashes() -> void:
 	await open_level(10.0)
 	var player := level.player
@@ -221,15 +226,16 @@ func _test_reduced_rig_flashes() -> void:
 		player.health.setup(6, 0.0)
 		light.hurtbox.receive(_light())
 		heavy.hurtbox.receive(_heavy(6.0))
-		player.hurtbox.receive(DamageInfo.create(1, Combat.Team.ENEMY, &"rig_flash"))
-		var boost := (CharacterRig.FLASH_BRIGHTNESS - 1.0) * (Settings.REDUCED_FLASH_SCALE if reduced else 1.0)
-		check(is_equal_approx(light.rig._skeleton.modulate.r, 1.0 + boost * 0.5), "light enemy rig flash respects the setting (%s)" % reduced)
-		check(is_equal_approx(heavy.rig._skeleton.modulate.r, 1.0 + boost), "heavy enemy rig flash respects the setting (%s)" % reduced)
-		check(is_equal_approx(player._visual.rig._skeleton.modulate.r, 1.0 + boost), "player rig flash respects the setting (%s)" % reduced)
+		player.hurtbox.receive(DamageInfo.create(1, Combat.Team.ENEMY, &"rig_flash", Vector2(-80.0, 0.0)))
+		var boost := LightKit.HIT_RIM * (Settings.REDUCED_FLASH_SCALE if reduced else 1.0)
+		check(is_equal_approx(_rim(light.rig).z, boost * 0.5), "light enemy rig flash respects the setting (%s)" % reduced)
+		check(is_equal_approx(_rim(heavy.rig).z, boost), "heavy enemy rig flash respects the setting (%s)" % reduced)
+		check(is_equal_approx(_rim(player._visual.rig).z, boost), "player rig flash respects the setting (%s)" % reduced)
+		check(_rim(player._visual.rig).x > 0.9 and heavy.rig._skeleton.modulate == Color.WHITE and player._visual.rig._skeleton.modulate == Color.WHITE, "a hit lights only the edge it came from, never the whole body (%s)" % reduced)
 		check(heavy.is_stunned() and player.health.current == 5, "reducing rig flashes preserves the actual hit reactions (%s)" % reduced)
 		# 命中停頓時身體不動，閃白照樣兩格就熄，不會停在最亮的那一格。
 		await physics_frames(3)
-		check(heavy.rig._skeleton.modulate.is_equal_approx(Color.WHITE), "the flash is over after two frames even while the hit is held (%s)" % reduced)
+		check(_rim(heavy.rig) == Vector3.ZERO, "the flash is over after two frames even while the hit is held (%s)" % reduced)
 		# 命中的火花退到子彈來的那一側、不高過肩膀，不蓋住臉；打中頭時留在頭的高度。
 		var face := heavy.global_position - Vector2(0.0, heavy.data.body_size.y * 0.9)
 		var shot := heavy.spark_point(face, Vector2.RIGHT, false)

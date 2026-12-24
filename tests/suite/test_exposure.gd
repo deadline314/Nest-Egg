@@ -20,6 +20,7 @@ func run() -> void:
 	_test_glow_cap()
 	_test_flash_cap()
 	_test_character_light_cap()
+	await _test_lights_on_a_character_add_up_to_a_limit()
 	await _test_rig_uses_the_light_material()
 	await _test_player_light_follows_the_scene()
 	await _test_enemy_fill_is_separate()
@@ -114,6 +115,32 @@ func _test_character_light_cap() -> void:
 	check(LightKit.character_light_cap_for(0.3, 3.0) <= LightKit.character_light_cap_for(0.3, 1.0), "a stronger fill also lowers the cap")
 
 
+## 再多的燈、槍口光與命中閃光疊在角色身上，加起來也不超過 CHARACTER_LIGHT_SUM；只有一盞弱燈時不受影響（NE-595）。
+func _test_lights_on_a_character_add_up_to_a_limit() -> void:
+	var holder := Node2D.new()
+	runner.add_child(holder)
+	var body := Vector2(-9000.0, -9000.0)
+	check(is_equal_approx(LightKit.shared_light_cap(runner.get_tree(), body, 0.5, 0.2), 0.5), "with no lamp nearby each lamp keeps its own limit")
+	for setup: Array in [[1, 0.2], [1, 3.0], [4, 1.2], [12, 0.15], [30, 0.6]]:
+		for child in holder.get_children():
+			child.free()
+		var powers := PackedFloat32Array()
+		for i in int(setup[0]):
+			var light := LightKit.create_point_light(Color.WHITE, 100.0, setup[1], false, false)
+			light.position = body
+			holder.add_child(light)
+			powers.append(setup[1])
+		for ambient_fill: float in [0.1, 0.4, 1.0]:
+			LightKit._lit_frame = -1
+			var cap := LightKit.shared_light_cap(runner.get_tree(), body, 0.8, ambient_fill)
+			var room := maxf(LightKit.CHARACTER_LIGHT_ROOM_MIN, LightKit.CHARACTER_LIGHT_SUM - ambient_fill)
+			check(LightKit.capped_sum(powers, cap) <= room * 1.03, "%d lamps of %.2f stay inside what the ambient light leaves (%.2f of %.2f)" % [setup[0], setup[1], LightKit.capped_sum(powers, cap), room])
+			check(cap >= minf(0.8, room / int(setup[0])) * 0.97, "%d lamps of %.2f are not dimmed more than needed (%.3f)" % [setup[0], setup[1], cap])
+	holder.free()
+	LightKit._lit_frame = -1
+	await frames(1)
+
+
 ## 角色的每個零件與武器都掛著共用的受光材質；補光倍率與亮度上限會寫進材質。
 func _test_rig_uses_the_light_material() -> void:
 	var holder := Node2D.new()
@@ -121,6 +148,7 @@ func _test_rig_uses_the_light_material() -> void:
 	var rig := CharacterRig.new()
 	holder.add_child(rig)
 	check(rig.setup("rin"), "rin builds for the light material check")
+	var ambient := LightKit.ambient_luma
 	var material := rig._light_material
 	check(material != null and material.shader != null, "the rig has a light material")
 	var parts := 0
@@ -134,10 +162,12 @@ func _test_rig_uses_the_light_material() -> void:
 	check(parts >= 10, "the rig's lit parts were checked (%d)" % parts)
 	LightKit.character_fill = 3.0
 	LightKit.character_light_cap = 0.3
+	LightKit.ambient_luma = 0.1
 	rig.animate(0.016, RigInput.new())
 	check(is_equal_approx(float(material.get_shader_parameter("fill")), 3.0) and is_equal_approx(float(material.get_shader_parameter("light_cap")), 0.3), "fill and cap are written into the material")
 	LightKit.character_fill = 1.0
 	LightKit.character_light_cap = LightKit.CHARACTER_LIGHT_CAP_MAX
+	LightKit.ambient_luma = ambient
 	holder.queue_free()
 	await frames(1)
 

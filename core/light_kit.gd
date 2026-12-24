@@ -26,6 +26,15 @@ const ENEMY_LIGHT_GAIN := 1.6
 ## 敵人站在槍燈正前方，打得更低。過場的燈是逐盞擺的，不打折。
 const LEVEL_LIGHT_SHARE := 0.75
 const ENEMY_LEVEL_LIGHT_SHARE := 0.5
+## 角色身上所有的光加起來（環境光 × 補光 + 每一盞燈 + 槍口與命中的閃光）最亮到這裡，再多的燈也是分這個額度（NE-595）。
+const CHARACTER_LIGHT_SUM := 0.8
+## 命中那一側的邊緣最多提亮幾倍（暗處；越亮的地方提得越少）。
+const HIT_RIM := 3.0
+## 環境光已經用掉大半額度時，燈至少還分得到這麼多。
+const CHARACTER_LIGHT_ROOM_MIN := 0.12
+const LIGHT_SHARE_STEPS := 6
+## 量燈有多近時，從角色身體的邊緣算起，不從中心（像素）。
+const BODY_REACH := 16.0
 const PLAYER_LIGHT_BASE_ENERGY := 0.75
 const PLAYER_LIGHT_MIN_ENERGY := 0.15
 ## 離玩家很近的閃光（受傷、格擋反彈、補給…）能量上限：閃光是回饋，不是要把角色照成白色。
@@ -61,6 +70,11 @@ static var emissive_scale := 1.0
 static var ambient_luma := 0.3
 const WINDOW_LIFE_SHADER := preload("res://game/level/environment/window_life.gdshader")
 
+static var _lit_frame := -1
+static var _lit_at := PackedVector2Array()
+static var _lit_reach := PackedFloat32Array()
+static var _lit_power := PackedFloat32Array()
+static var _near_power := PackedFloat32Array()
 static var _emissive_material: CanvasItemMaterial
 static var _cone_textures: Dictionary[int, ImageTexture] = {}
 static var _window_life_material: ShaderMaterial
@@ -140,6 +154,8 @@ static func mark_aimed(light: PointLight2D, reach: float, cone_degrees: float) -
 
 ## 場景光源群組：LightBudget 只管理這個群組裡的光源（鏡頭外停用、同時啟用與陰影數量有上限）。
 const SCENE_LIGHTS := &"scene_lights"
+## 每一盞點光源都在這裡，包括特效的光（算角色身上總共多亮）。
+const POINT_LIGHTS := &"point_lights"
 ## 光源「想要陰影」的標記（預算決定實際給不給）。
 ## 朝某個方向照的光（槍燈）的群組與它記在光源上的資料。
 const AIMED_LIGHTS := &"aimed_lights"
@@ -225,6 +241,7 @@ static func create_point_light(color: Color, radius: float, energy: float, shado
 	light.range_z_max = RenderingServer.CANVAS_ITEM_Z_MAX
 	light.shadow_enabled = shadows
 	light.set_meta(META_WANTS_SHADOW, shadows)
+	light.add_to_group(POINT_LIGHTS)
 	if managed:
 		light.add_to_group(SCENE_LIGHTS)
 	if shadows:
@@ -335,6 +352,56 @@ static func player_light_for(ambient_luma: float, fill: float) -> float:
 ## 單盞光對角色的亮度上限：預算扣掉「環境光 × 補光」，夾在最小與最大之間。
 static func character_light_cap_for(ambient_luma: float, fill: float) -> float:
 	return clampf(CHARACTER_EXPOSURE_BUDGET - ambient_luma * fill, CHARACTER_LIGHT_CAP_MIN, CHARACTER_LIGHT_CAP_MAX)
+
+
+## 命中的一閃：給 character_light.gdshader 的 hit_rim。from＝命中從哪一側來，power 0~1。
+static func hit_rim(from: Vector2, power: float) -> Vector3:
+	var way := from.normalized()
+	return Vector3(way.x, way.y, HIT_RIM * power)
+
+
+## 這個位置的角色，單盞燈現在最多能照多亮：附近的燈加起來超過剩下的額度時，每一盞的上限一起往下壓。
+## 每盞燈照上去是 上限 × tanh(亮度 ÷ 上限)（character_light_response），所以要反覆壓幾次才會剛好用完額度。
+static func shared_light_cap(tree: SceneTree, body: Vector2, cap: float, ambient_fill: float) -> float:
+	_read_point_lights(tree)
+	_near_power.clear()
+	for i in _lit_at.size():
+		var away := maxf(0.0, _lit_at[i].distance_to(body) - BODY_REACH) / _lit_reach[i]
+		if away < 1.0:
+			_near_power.append(_lit_power[i] * (1.0 - away))
+	var room := maxf(CHARACTER_LIGHT_ROOM_MIN, CHARACTER_LIGHT_SUM - ambient_fill)
+	cap = minf(cap, room)
+	for turn in LIGHT_SHARE_STEPS:
+		var sum := capped_sum(_near_power, cap)
+		if sum <= room:
+			break
+		cap *= room / sum
+	return cap
+
+
+## 這幾盞燈正面照在白色零件上，加起來多亮。
+static func capped_sum(powers: PackedFloat32Array, cap: float) -> float:
+	var sum := 0.0
+	for power in powers:
+		sum += cap * tanh(power / cap)
+	return sum
+
+
+## 一格只收集一次亮著的燈。
+static func _read_point_lights(tree: SceneTree) -> void:
+	var now := Engine.get_process_frames()
+	if now == _lit_frame:
+		return
+	_lit_frame = now
+	_lit_at.clear()
+	_lit_reach.clear()
+	_lit_power.clear()
+	for node in tree.get_nodes_in_group(POINT_LIGHTS):
+		var light := node as PointLight2D
+		if light.enabled and light.energy > 0.02 and light.is_visible_in_tree():
+			_lit_at.append(light.global_position)
+			_lit_reach.append(maxf(1.0, light.texture_scale * TEXTURE_SIZE * 0.5))
+			_lit_power.append(light.energy * maxf(light.color.r, maxf(light.color.g, light.color.b)))
 
 
 ## 白色零件的曝光估計峰值（0~1 以上）：環境光 × 補光 + 玩家的光 + 最亮的一盞附近的燈（兩者都被單盞上限夾住）。大於預算很多代表會被泛光吃掉。

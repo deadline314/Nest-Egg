@@ -42,6 +42,7 @@ var _speed_all := 0.0
 var _aim := 0.0
 var _recoil := 0.0
 var _flash_left := 0.0
+var _rim_on := false
 var _flash_brightness := FLASH_BRIGHTNESS
 var _active_flash_brightness := 1.0
 var _wear := Color.WHITE
@@ -422,15 +423,22 @@ func _apply_gait_to_parts() -> void:
 		part["pos"] = (part["pos"] as Vector2) + Vector2(0.0, -float(l.get("lift", 2.0)) * _speed_ratio * maxf(0.0, cos(phase)))
 
 
-## 受擊閃白（亮度提高一下，不是純白，外形與顏色看得出來）。
-func flash() -> void:
+## 受擊的一閃。from：命中從哪一側來；有給、又用共用的受光材質時只提亮那一側的邊緣（NE-595），否則整隻亮一下。
+func flash(from := Vector2.ZERO) -> void:
 	_flash_left = FLASH_TIME
-	_active_flash_brightness = lerpf(1.0, _flash_brightness, Settings.flash_scale())
+	var on_edge := from != Vector2.ZERO and _lighting_fill > 0.0
+	if on_edge:
+		_light_material.set_shader_parameter("hit_rim", LightKit.hit_rim(from, Settings.flash_scale()))
+		_rim_on = true
+	_active_flash_brightness = 1.0 if on_edge else lerpf(1.0, _flash_brightness, Settings.flash_scale())
 	_update_flash(0.0)
 
 
 func _update_flash(delta: float) -> void:
 	_flash_left = maxf(0.0, _flash_left - delta)
+	if _rim_on and _flash_left <= 0.0:
+		_rim_on = false
+		_light_material.set_shader_parameter("hit_rim", Vector3.ZERO)
 	var k := _active_flash_brightness if _flash_left > 0.0 else 1.0
 	modulate = Color(_wear.r * k, _wear.g * k, _wear.b * k, 1.0)
 

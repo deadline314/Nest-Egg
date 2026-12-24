@@ -709,7 +709,7 @@ func notify_hurt(info: DamageInfo) -> void:
 	_input.hurt = true
 	_input.hurt_dir = 1.0 if RigInput.hit_from_front(info, player.global_position.x, player.facing) else -1.0
 	if rig != null:
-		rig.flash()
+		rig.flash(1.0, Color.WHITE, -info.knockback if info.knockback != Vector2.ZERO else Vector2(_input.hurt_dir * player.facing, 0.0))
 
 
 func notify_death(info: DamageInfo) -> void:

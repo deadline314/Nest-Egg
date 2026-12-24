@@ -402,7 +402,7 @@ func _drive_creature(delta: float) -> void:
 	_mirror_hit_box()
 	if creature == null:
 		return
-	creature.set_lighting(LightKit.creature_fill, LightKit.creature_light_cap)
+	creature.set_lighting(LightKit.creature_fill, LightKit.shared_light_cap(get_tree(), _center(), LightKit.creature_light_cap, LightKit.ambient_luma * maxf(1.0, LightKit.creature_fill)))
 	var params := _body_kick_params()
 	creature.extra_position = params[0]
 	creature.extra_rotation = params[1]
@@ -1104,7 +1104,7 @@ func _on_damaged(info: DamageInfo) -> void:
 		_weak_point_feedback(info)
 	var tier := _resolve_hit_tier(info) if health.current > 0 else HitTier.LIGHT
 	if creature != null:
-		creature.flash()
+		creature.flash(_struck_from(info))
 		# 四足動作層（NE-532）：頭與尾往受力方向晃一下（受力方向換成面向座標）。
 		creature.hit_impulse(signf(info.knockback.x) * float(facing) if info.knockback.x != 0.0 else -1.0, 1.0 if tier == HitTier.LIGHT else 2.0)
 	if rig == null:
@@ -1118,7 +1118,7 @@ func _on_damaged(info: DamageInfo) -> void:
 	if vfx != null:
 		vfx.play_hit(spark_point(info.contact_point, info.knockback, info.weak_hit) if info.contact_point.is_finite() else _center(), -info.knockback.normalized() if info.knockback != Vector2.ZERO else Vector2.UP)
 	if rig != null:
-		rig.flash(0.5 if tier == HitTier.LIGHT else 1.0)
+		rig.flash(0.5 if tier == HitTier.LIGHT else 1.0, Color.WHITE, _struck_from(info))
 		rig.set_armor_ratio(health.ratio())
 		_rig_input.hurt = true
 		_rig_input.hurt_scale = [LIGHT_HURT_SCALE, FLINCH_HURT_SCALE, STAGGER_HURT_SCALE][tier] * clampf(HURT_POISE / maxf(0.1, data.poise), HURT_LEAST, 1.0)
@@ -1234,7 +1234,16 @@ func _weak_point_feedback(info: DamageInfo) -> void:
 	for entry in _parts:
 		if (entry["box"] as Hurtbox).part_id == info.part:
 			at = global_position + (entry["box"] as Hurtbox).shape_offset()
+	if info.contact_point.is_finite():
+		at = spark_point(info.contact_point, info.knockback, true)  # 退到子彈來的那一側，不蓋住臉
 	Fx.sparks(at, Palette.WARNING, 6, 150.0, 0.25, -info.knockback.normalized() if info.knockback != Vector2.ZERO else Vector2.UP, 1.6)
+
+
+## 從哪一側挨打（亮那一側的邊緣）；沒有擊退的攻擊看它來自前面還是後面。
+func _struck_from(info: DamageInfo) -> Vector2:
+	if info.knockback != Vector2.ZERO:
+		return -info.knockback
+	return Vector2(facing if _hit_from_front(info) else -facing, 0.0)
 
 
 ## 這一擊是不是從正面來（受力方向與面向相反）；沒有方向資訊時當作正面。

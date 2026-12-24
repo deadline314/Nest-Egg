@@ -18,6 +18,11 @@ instance uniform float sway_padding = 24.0;
 instance uniform vec2 sway_bounds = vec2(0.0);
 // 受傷無敵的提亮（NE-596）：越暗的地方放大越多倍，最亮的地方維持原樣（分母就是上限），才不會過曝；用乘的才留得住對比，不會灰成一片。0＝不提亮。
 uniform float safe_lift = 0.0;
+// 命中的那一下（NE-595）：只提亮朝著命中那一側的邊緣，不是整個人塗白。xy＝命中從哪一側來（世界方向），z＝多強；0＝沒有。
+uniform vec3 hit_rim = vec3(0.0);
+const float RIM_FROM = 0.45;
+const float RIM_FULL = 0.85;
+varying flat vec4 part_axes;
 varying vec4 sway_tint;
 varying vec2 normal_surface_position;
 
@@ -46,6 +51,7 @@ void vertex() {
 		UV += corner * sway_padding * TEXTURE_PIXEL_SIZE;
 	}
 	normal_surface_position = VERTEX;
+	part_axes = vec4(normalize(MODEL_MATRIX[0].xy), normalize(MODEL_MATRIX[1].xy));
 }
 
 void fragment() {
@@ -59,7 +65,12 @@ void fragment() {
 		NORMAL_MAP = texture(NORMAL_TEXTURE, uv).rgb;
 		sampled_normal_uv = uv;
 	}
-	COLOR.rgb *= max(1.0, (1.0 + safe_lift) / (1.0 + safe_lift * max(COLOR.r, max(COLOR.g, COLOR.b)) / max(fill, 0.0001)));
+	float lift = safe_lift;
+	if (hit_rim.z > 0.0) {
+		vec2 facing = NORMAL_MAP.xy * vec2(2.0, -2.0) - vec2(1.0, -1.0);
+		lift += hit_rim.z * smoothstep(RIM_FROM, RIM_FULL, dot(part_axes.xy * facing.x + part_axes.zw * facing.y, hit_rim.xy));
+	}
+	COLOR.rgb *= max(1.0, (1.0 + lift) / (1.0 + lift * max(COLOR.r, max(COLOR.g, COLOR.b)) / max(fill, 0.0001)));
 	NORMAL_MAP = character_mesh_normal(NORMAL_MAP, normal_surface_position, sampled_normal_uv);
 }
 

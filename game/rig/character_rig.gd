@@ -10,6 +10,8 @@ signal armor_broken(part_name: StringName)
 
 const GLOW_INTENSITY := 2.4
 ## 受擊閃白只亮兩格，照真實的格數算：命中停頓時身體不動，閃白照樣熄掉，不會停在最亮的那一格。
+## 量身上的光時，從腳底往上到身體中間（像素）。
+const BODY_MIDDLE := 32.0
 const FLASH_TIME := 2.0 / 60.0
 ## 受擊閃白亮度：一眼看得出挨打，臉和衣服的紋路還在。
 const FLASH_BRIGHTNESS := 1.15
@@ -444,11 +446,16 @@ func out_of_view(margin: float) -> bool:
 
 func _follow_lighting() -> void:
 	_apply_fill((LightKit.enemy_fill if use_enemy_fill else LightKit.character_fill) if use_level_lighting else 1.0)
-	_apply_light_cap((LightKit.enemy_light_cap if use_enemy_fill else LightKit.character_light_cap) if use_level_lighting else LightKit.character_light_cap_for(_local_ambient_luma, 1.0))
+	if not use_level_lighting:
+		_apply_light_cap(LightKit.character_light_cap_for(_local_ambient_luma, 1.0))
+	elif is_inside_tree():
+		_apply_light_cap(LightKit.shared_light_cap(get_tree(), global_position + Vector2(0.0, -BODY_MIDDLE), LightKit.enemy_light_cap if use_enemy_fill else LightKit.character_light_cap, LightKit.ambient_luma * _fill))
 
 
 func _end_flash() -> void:
 	_flash_timer = null
+	if _light_material != null:
+		_light_material.set_shader_parameter("hit_rim", Vector3.ZERO)
 	if _skeleton != null:
 		_skeleton.modulate = Color.WHITE
 		_sync_attachments(_fill)
@@ -1004,14 +1011,19 @@ func body_point(height01: float, spread := 6.0) -> Vector2:
 	return global_position + Vector2(randf_range(-spread, spread), -h * clampf(height01, 0.0, 1.0))
 
 
-## 受擊閃白（HDR，會帶一點泛光）。strength 0~1：輕擊用較弱的閃白。tint：不是受擊的閃光換一種顏色，例如身上帶電。
-func flash(strength := 1.0, tint := Color.WHITE) -> void:
+## 受擊的一閃。strength 0~1：輕擊較弱。tint：不是受擊的閃光換一種顏色，例如身上帶電。
+## from：命中從哪一側來；有給就只提亮那一側的邊緣，臉和衣服不會整片變白（NE-595）。
+func flash(strength := 1.0, tint := Color.WHITE, from := Vector2.ZERO) -> void:
 	if _skeleton == null:
 		return
 	if _flash_timer != null:
 		_flash_timer.timeout.disconnect(_end_flash)
 		_flash_timer = null
-	var level := lerpf(1.0, FLASH_BRIGHTNESS, clampf(strength, 0.0, 1.0) * Settings.flash_scale())
+	var power := clampf(strength, 0.0, 1.0) * Settings.flash_scale()
+	var on_edge := from != Vector2.ZERO and _light_material != null
+	if on_edge:
+		_light_material.set_shader_parameter("hit_rim", LightKit.hit_rim(from, power))
+	var level := 1.0 if on_edge else lerpf(1.0, FLASH_BRIGHTNESS, power)
 	_skeleton.modulate = Color(level * tint.r, level * tint.g, level * tint.b, 1)
 	_sync_attachments(_fill)
 	if is_inside_tree():
