@@ -164,6 +164,7 @@ func _restore_from_flags() -> void:
 		_lose_part(BOLTS[1 - i])
 	gantry.bolts = bolts_left
 	gantry.shield_down = bolts_left == 0
+	gantry.hatch_gone = bolts_left == 0
 	if GameState.has_flag(_flag("comm_flag")) or stability == 0:
 		_lose_part(COMM)
 		gantry.comm_gone = true
@@ -178,6 +179,7 @@ func _restore_from_flags() -> void:
 func _lose_all_parts() -> void:
 	gantry.bolts = 0
 	gantry.shield_down = true
+	gantry.hatch_gone = true
 	gantry.comm_gone = true
 
 
@@ -601,6 +603,7 @@ func _on_part_broken(id: StringName) -> void:
 		gantry.scanner_gone = true
 		_burst_at(gantry.scan_point())
 	elif id == BAR:
+		gantry.shed("bar", JanusGantry.BAR_PIVOT, Vector2(0.051, 0.5), Vector2(70.0, -130.0), gantry.bar_angle(), JanusGantry.BAR_STUMP)
 		gantry.bar_gone = true
 		_open_left = 0.0
 		_burst_at(gantry.global_position + gantry.mirror(JanusGantry.BAR_PIVOT))
@@ -614,20 +617,31 @@ func _burst_at(at: Vector2) -> void:
 
 func _lose_bolt() -> void:
 	bolts_left -= 1
+	gantry.shed("bolt", JanusGantry.bolt_at(1 - bolts_left), Vector2(0.5, 0.5), Vector2(-120.0, -150.0))
 	gantry.bolts = bolts_left
 	_open_left = 0.0
 	Sfx.play(&"gate_bolt_out")
-	Fx.sparks(gantry.global_position + gantry.mirror(JanusGantry.bolt_at(0)), Palette.WARNING, 12, 200.0, 0.4, Vector2(-facing, -0.4), 1.2, 300.0)
+	works.spurt(1 - bolts_left)
+	Fx.sparks(gantry.global_position + gantry.mirror(JanusGantry.bolt_at(1 - bolts_left)), Palette.WARNING, 12, 200.0, 0.4, Vector2(-facing, -0.4), 1.2, 300.0)
 	_save_progress("misses_flag", 3 - bolts_left)
 	if bolts_left == 0:
 		gantry.shield_down = true
 		_steps.drop_shield()
+		_drop_hatch()
 		finish_phase(BOLTS_EVENT)
 
 
 # ---------------------------------------------------------------------------
 # 第二段：同一步被打斷兩次就卡住
 # ---------------------------------------------------------------------------
+
+func _drop_hatch() -> void:
+	if gantry.hatch_gone:
+		return
+	gantry.shed("hatch", JanusGantry.HATCH_AT, Vector2(0.5, 0.0), Vector2(-40.0, -30.0), gantry.hatch * 2.3)
+	gantry.hatch_gone = true
+	Sfx.play(&"door_steel_close", -6.0, 0.0, 0, 1.3)
+
 
 func _yanked_enter() -> void:
 	_strike.disarm()
@@ -678,6 +692,7 @@ func _stuck_exit() -> void:
 func _tear_comm() -> void:
 	if gantry.comm_gone:
 		return
+	gantry.shed("comm", JanusGantry.COMM_AT, Vector2(0.5, 1.0), Vector2(60.0, -120.0))
 	gantry.comm_gone = true
 	_lose_part(COMM)
 	_burst_at(gantry.comm_point())

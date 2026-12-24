@@ -1,11 +1,13 @@
 class_name GatekeeperScenario
 extends WatchdogFightScenario
 ## 守門人整場（NE-608）：玩家用真的輸入，照他現在的那一步應對。
-## --play= 第二段讓他卡在哪一步（scan、pass、call），rude（第一段站在線內不動，看他把人推回去）、lunch（先打大鐘）、body（只對身體開槍）；
+## --play= 第二段讓他卡在哪一步（scan、pass、call），rude（第一段站在線內不動，看他把人推回去）、lunch（先打大鐘）、body（只對身體開槍）、damage（站著不打，每隔幾秒直接弄壞一處，看壞掉的樣子）；
 ## --phase=1、2 直接從那一段開始；--seconds= 最長秒數；--until= 打到第幾段開始就停。扣血與每一步寫到 events.csv。
 ## --sound：把聲音另存成 sound.wav（遠端錄的影片沒有聲音），紀錄裡印出它從影片的第幾格開始，剪的時候用 ffmpeg 合起來。
 
 const HALL := "res://data/levels/ch3_gate_hall.tres"
+const DAMAGE: Array[StringName] = [&"scanner", &"bar", &"bolt_low", &"bolt_high", &"comm"]
+const DAMAGE_EVERY := 2.4
 const STEP_PART: Dictionary[String, StringName] = {"scan": &"scanner", "pass": &"bar", "call": &"comm"}
 
 var _style := "scan"
@@ -15,6 +17,8 @@ var _from := 0
 var _rows: PackedStringArray = ["time,what,value,state,move,player_x,boss_x,player_y,lift"]
 var _boss: JanusBoss
 var _recorder: AudioEffectRecord
+var _damaged := 0
+var _next_damage := 0.0
 
 
 func run() -> void:
@@ -75,6 +79,7 @@ func run() -> void:
 		match phase:
 			_ when _style == "lunch" and _boss.fsm.current != &"closing" and _play_lunch(): pass
 			_ when _style == "body": _play_body()
+			_ when _style == "damage": _play_damage()
 			0: _play_queue()
 			1: _play_forget()
 			_: _play_closing()
@@ -136,6 +141,21 @@ func _play_lunch() -> bool:
 			_shoot_part(&"bolt_low" if _boss.bolts_left == 2 else &"bolt_high")
 		return true
 	return false
+
+
+func _play_damage() -> void:
+	_press_move(0.0, false)
+	if not _boss.is_awake() or _damaged >= DAMAGE.size() or _elapsed < _next_damage:
+		return
+	_next_damage = _elapsed + DAMAGE_EVERY
+	var id := DAMAGE[_damaged]
+	_damaged += 1
+	_mark("break:%s" % id, 0)
+	if id == &"comm":
+		_boss._tear_comm()
+	else:
+		_boss._lose_part(id)
+		_boss._on_part_broken(id)
 
 
 ## 只站著對身體開槍，不管流程：要證明這樣過不了關。

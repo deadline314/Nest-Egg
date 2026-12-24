@@ -48,6 +48,17 @@ const LAMP_ENERGY := 0.55
 const LAMP_CONE := 30.0
 const SCAN_LAMP := Color("ff9a3c")
 const STEEL := Color("4a4f57")
+## 橫桿斷掉後留在轉軸上的那一截（圖上到第幾像素），斷口照 BAR_TEETH 參差不齊。
+const BAR_STUMP := 168.0
+const BAR_TEETH: Array[float] = [6.0, -17.0, 3.0, -9.0, 14.0]
+const STUMP_HANG := 0.62
+## 維修蓋後面：深色的洞、兩顆咬在一起的齒輪。
+const GEARS: Array[Array] = [[Vector2(-29.5, -55.5), 5.0, 10], [Vector2(-27.5, -46.6), 3.6, 7]]
+const GEAR_SPEED := 2.6
+const OIL := Color(0.075, 0.06, 0.05, 0.85)
+## 油從螺栓孔往下流，最長流到這裡，要這麼多秒。
+const RUN_LENGTH := 26.0
+const RUN_TIME := 9.0
 const DARK := Color("1c2026")
 
 var facing := 1
@@ -65,6 +76,8 @@ var shield_down := false
 var bar_gone := false
 var scanner_gone := false
 var comm_gone := false
+## 維修蓋掉了：看得到裡面在轉的齒輪。
+var hatch_gone := false
 var glass_cracked := false
 var powered := true
 var shake := 0.0
@@ -83,6 +96,8 @@ var _barrier_shape: CollisionShape2D
 var _textures: Dictionary[String, Texture2D] = {}
 var _time := 0.0
 var _swing := 0.0
+var _gear := 0.0
+var _runs: Array[float] = [0.0, 0.0]
 var _last_lift := 0.0
 var _glow: Node2D
 var _lights: Node2D
@@ -228,6 +243,10 @@ func tick(delta: float) -> void:
 	motor = move_toward(motor, 1.0 if arm_height != arm_was and powered else 0.0, delta * (12.0 if arm_height != arm_was else 1.6))
 	window = move_toward(window, 1.0 if lunchbox else 0.0, WINDOW_SPEED * delta)
 	_place_lights()
+	if powered:
+		_gear += GEAR_SPEED * (1.0 + 2.0 * motor + absf(speed)) * delta
+	for i in 2 - bolts:
+		_runs[i] = minf(1.0, _runs[i] + delta / RUN_TIME)
 	arm = lerpf(arm, 1.2 if scanner_gone else 0.0, minf(1.0, delta * 8.0))
 	queue_redraw()
 	_back.queue_redraw()
@@ -326,7 +345,9 @@ func _draw_back() -> void:
 
 func _draw() -> void:
 	var dim := _dim()
-	if not comm_gone:
+	if comm_gone:
+		_draw_torn_wires()
+	else:
 		_piece(self, "comm", COMM_AT, Vector2(20.0, 18.0), Vector2(0.5, 1.0), 0.0, dim)
 	for x in RAILS:
 		_piece(self, "window_rail", Vector2(x, -60.0), Vector2(3.0, 80.0), Vector2(0.5, 0.5), 0.0, dim)
@@ -336,9 +357,13 @@ func _draw() -> void:
 	if lunchbox:
 		_piece(self, "lunchbox", LUNCH_AT, Vector2(13.0, 8.0), Vector2(0.5, 1.0))
 	# 背後：螺栓在蓋板底下，蓋板跟著橫桿掀開。
-	for i in bolts:
+	if hatch_gone:
+		_draw_inside()
+	_draw_bolt_holes()
+	for i in range(2 - bolts, 2):  # 下面那顆先掉
 		_piece(self, "bolt", bolt_at(i), Vector2(8.0, 8.0), Vector2(0.5, 0.5), 0.0, dim)
-	_piece(self, "hatch", HATCH_AT, Vector2(18.0, 24.0), Vector2(0.5, 0.0), hatch * 2.3, dim)
+	if not hatch_gone:
+		_piece(self, "hatch", HATCH_AT, Vector2(18.0, 24.0), Vector2(0.5, 0.0), hatch * 2.3, dim)
 	if not bar_gone:
 		_piece(self, "weight", Vector2(-24.0, -88.0 + 46.0 * lift), Vector2(14.0, 18.0), Vector2(0.5, 0.0), 0.0, dim)
 	if not shield_down:
@@ -346,8 +371,102 @@ func _draw() -> void:
 		_piece(self, "shield", SHIELD_AT + Vector2(0.0, -LIFT * lift), Vector2(14.0, 52.0), Vector2(0.5, 1.0), sag, dim)
 	if not bar_gone:
 		_piece(self, "bar", BAR_PIVOT, Vector2(BAR_LENGTH, 8.0), Vector2(0.051, 0.5), bar_angle(), dim)
+	else:
+		_draw_bar_stump(dim)
 	var buzz := Vector2(sin(_time * 90.0), cos(_time * 73.0)) * 0.35 * motor
 	_piece(self, "scanner_broken" if scanner_gone else "scanner", arm_point(0.0) + buzz, Vector2(40.0, 12.0), Vector2(0.128, 0.5), arm, dim)
+
+
+## 橫桿斷在轉軸前面一點：剩下的一截垂著，機器一震就跟著晃。
+func _draw_bar_stump(tint: Color) -> void:
+	var texture := _texture("bar")
+	if texture == null:
+		return
+	var size := texture.get_size()
+	var outline := PackedVector2Array([Vector2.ZERO])
+	for i in BAR_TEETH.size():
+		outline.append(Vector2(BAR_STUMP + BAR_TEETH[i], size.y * i / (BAR_TEETH.size() - 1)))
+	outline.append(Vector2(0.0, size.y))
+	var points := PackedVector2Array()
+	var uvs := PackedVector2Array()
+	for at in outline:
+		points.append((at - Vector2(size.x * 0.051, size.y * 0.5)) * DENSITY)
+		uvs.append(at / size)
+	draw_set_transform_matrix(_mirrored() * _frame() * Transform2D(STUMP_HANG + _swing + sin(_time * 9.0) * 0.05 * minf(shake, 1.0), BAR_PIVOT))
+	draw_colored_polygon(points, tint, uvs, texture)
+	draw_set_transform_matrix(Transform2D.IDENTITY)
+
+
+## 螺栓打掉留下的孔，油順著柱子往下流，越流越長、越往下越細。
+func _draw_bolt_holes() -> void:
+	draw_set_transform_matrix(_mirrored() * _frame())
+	for i in 2 - bolts:
+		var at := bolt_at(i)
+		var low := RUN_LENGTH * (1.0 if i == 0 else 0.62) * _runs[i]
+		if low > 1.0:
+			draw_colored_polygon(PackedVector2Array([at + Vector2(-1.7, 0.0), at + Vector2(1.5, 0.0), at + Vector2(1.0, low * 0.55), at + Vector2(0.9, low * 0.93),
+					at + Vector2(0.2, low), at + Vector2(-0.6, low * 0.9), at + Vector2(-0.8, low * 0.5)]), OIL)
+		draw_circle(at, 2.7, STEEL.darkened(0.25), true, -1.0, true)
+		draw_circle(at + Vector2(0.2, 0.2), 1.9, Color(0.03, 0.03, 0.035), true, -1.0, true)
+	draw_set_transform_matrix(Transform2D.IDENTITY)
+
+
+func _draw_inside() -> void:
+	draw_set_transform_matrix(_mirrored() * _frame())
+	draw_colored_polygon(PackedVector2Array([Vector2(-35.5, -61.5), Vector2(-24.0, -62.0), Vector2(-22.6, -60.4), Vector2(-22.8, -42.0), Vector2(-24.4, -40.6), Vector2(-34.6, -40.4), Vector2(-36.0, -42.2)]), DARK.darkened(0.35))
+	for i in GEARS.size():
+		var spin := _gear if i == 0 else -_gear * float(GEARS[0][2]) / float(GEARS[1][2]) + 0.3
+		_draw_gear(GEARS[i][0], GEARS[i][1], GEARS[i][2], spin)
+	draw_set_transform_matrix(Transform2D.IDENTITY)
+
+
+func _draw_gear(at: Vector2, radius: float, teeth: int, spin: float) -> void:
+	var rim := PackedVector2Array()
+	for i in teeth:
+		for step: Array in [[0.0, 0.8], [0.22, 1.0], [0.5, 1.0], [0.72, 0.8]]:
+			rim.append(at + Vector2.from_angle(spin + TAU * (i + step[0]) / teeth) * radius * step[1])
+	var steel := STEEL.lightened(0.24) * _dim()
+	draw_colored_polygon(rim, steel)
+	rim.append(rim[0])
+	draw_polyline(rim, DARK, 0.6, true)
+	for i in 3:
+		draw_circle(at + Vector2.from_angle(spin + TAU * i / 3.0) * radius * 0.48, radius * 0.17, DARK, true, -1.0, true)
+	draw_circle(at, radius * 0.2, DARK, true, -1.0, true)
+
+
+## 通訊器扯掉之後，樑上剩幾條斷線垂著晃。
+func _draw_torn_wires() -> void:
+	draw_set_transform_matrix(_mirrored() * _frame())
+	for i in 3:
+		var from := COMM_AT + Vector2(-5.0 + 4.6 * i, 0.5)
+		var sway := sin(_time * (1.7 + 0.3 * i) + i * 2.0) * 1.4 + _swing * 20.0
+		var length := 9.0 + 4.0 * ((i * 2) % 3)
+		var wire := PackedVector2Array()
+		for step in 7:
+			var t := step / 6.0
+			wire.append(from + Vector2((i - 1) * 3.0 * t + sway * t * t, -3.0 * sin(PI * minf(1.0, t * 2.2)) * (1.0 - t) + length * t * t))
+		draw_polyline(wire, DARK, 1.3, true)
+		draw_line(wire[5], wire[6], Color("a5673f"), 0.8, true)
+	draw_set_transform_matrix(Transform2D.IDENTITY)
+
+
+## 一個零件現在畫在哪裡（世界座標、圖的像素），給掉下來的碎件接手用。
+func piece_transform(at: Vector2, angle := 0.0) -> Transform2D:
+	return global_transform * _mirrored() * _frame() * Transform2D(angle, at) * Transform2D(0.0, Vector2.ONE * DENSITY, 0.0, Vector2.ZERO)
+
+
+## 零件掉下來：從原來的地方接著翻滾落地。grip 是圖上哪一點（0～1）在 at；from_x 之前的那截留在機器上。
+func shed(id: String, at: Vector2, grip: Vector2, velocity: Vector2, angle := 0.0, from_x := 0.0) -> void:
+	var texture := _texture(id)
+	if texture == null:
+		return
+	var size := texture.get_size()
+	var region := Rect2(from_x, 0.0, size.x - from_x, size.y) if from_x > 0.0 else Rect2()
+	var middle := Vector2((from_x + size.x) * 0.5, size.y * 0.5)
+	var source := piece_transform(at, angle) * Transform2D(0.0, middle - size * grip)
+	var piece := RigDebris.spawn(texture, source, Vector2(-(size.x - from_x) * 0.5, -size.y * 0.5), Vector2(velocity.x * facing, velocity.y), _dim(), 1.0, -1.0, light_mask, region)
+	if piece != null and Fx.add_world_node(piece):
+		piece.lie_flat(true)
 
 
 static func bolt_at(index: int) -> Vector2:

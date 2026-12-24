@@ -33,14 +33,23 @@ const EXHAUST_DRIVING := 0.11
 ## 比牆亮的暖灰：和牆一樣深的煙疊上去看不見。
 const EXHAUST_TINT := Color(0.6, 0.55, 0.49, 0.42)
 const EXHAUST_SIZE := 15.0
-## 登場時橫桿等燈暗下來才抬。
-const BAR_UP_AT := 0.6
+## 登場時橫桿等自己的燈亮了才抬。
+const BAR_UP_AT := 1.8
+## 登場：整間的燈一下子斷掉；機器自己的燈亮之前融在黑裡，亮了以後這麼久才整台看得清楚。
+const CUT := 0.12
+const UNSEEN := 0.02
+const REVEAL := 0.7
 ## 前柱旁邊那根油壓桿的上端：橫桿一動，氣從這裡洩。
 const RAM_AT := Vector2(36.0, -30.0)
 const RAM_LEAK_EVERY := 6.0
 ## 漏油與火花：一次只有一處，輪流。
 const LEAK_EVERY := 0.45
 const SPARK := Color("ffb45a")
+## 螺栓一掉，油先噴這麼久（秒），之後才慢慢滴。
+const SPURT_TIME := 0.7
+const SPURT_EVERY := 0.05
+## 只剩一根螺栓時盾架歪著，上下都刮著柱子。
+const GRIND_EVERY := 0.06
 
 var engine := JanusEngine.new()
 
@@ -56,6 +65,10 @@ var _ram_leak := 3.0
 var _leak := 0.0
 var _turn := 0
 var _was_lift := 0.0
+var _spurt := 0.0
+var _spurt_from := 0
+var _grind := 0.0
+var _grind_lift := 0.0
 var _was_powered := true
 var _last_x := 0.0
 var _dark := false
@@ -95,6 +108,7 @@ func tick(delta: float) -> void:
 	if at >= 0.0:
 		_act(at)
 	elif _boss.is_awake():
+		_boss.modulate = Color.WHITE
 		_lights_back(0.8)
 		for i in 2:
 			_gantry.lamps[i] = move_toward(_gantry.lamps[i], FIGHT_LAMPS, delta * 1.5)
@@ -103,9 +117,10 @@ func tick(delta: float) -> void:
 	_roll(delta)
 	engine.tick(delta, _gantry.powered and (at >= 0.0 or _boss.is_awake()), _loudness(at), _speed, PropLoops.nearness_to_camera(_boss, JanusEngine.RANGE))
 	_hydraulics()
-	if _gantry.powered and (_boss.is_awake() or at >= 0.0):
+	if _gantry.powered and (_boss.is_awake() or at >= 0.0) and _boss.modulate.r > 0.5:
 		_breathe(delta)
 	_leaks(delta)
+	_grinding(delta)
 	if _was_powered and not _gantry.powered:
 		Fx.steam_jet(_at(RAM_AT))
 	_was_powered = _gantry.powered
@@ -128,8 +143,11 @@ func _act(at: float) -> void:
 		_lights_back(1.4)
 	elif not _dark and at >= float(dark[0]):
 		_dark = true
-		EventBus.lighting_override_requested.emit(DARK, DARK_PROFILE, 0.5)
+		EventBus.lighting_override_requested.emit(DARK, DARK_PROFILE, CUT)
 	var lamps: Array = script["lamps"]
+	var seen := smoothstep(CUT, 0.0, at) + smoothstep(0.0, REVEAL, at - float(lamps[0]))
+	_boss.modulate = Color.WHITE * lerpf(UNSEEN, 1.0, minf(1.0, seen))
+	_boss.modulate.a = 1.0
 	for i in 2:
 		var on := at - float(lamps[i])
 		var was := _gantry.lamps[i]
@@ -256,19 +274,46 @@ func _breathe(delta: float) -> void:
 		Fx.steam(_at(RAM_AT))
 
 
-## 打壞的地方接著漏，一次一處：螺栓孔噴油、兩根都掉就冒火花、橫桿的斷口漏油。
+## 螺栓剛掉：油壓把油噴出來。
+func spurt(index: int) -> void:
+	_spurt = SPURT_TIME
+	_spurt_from = index
+
+
+## 盾架歪了：每次上下都刮著前柱，掉下鐵屑和一點火花。
+func _grinding(delta: float) -> void:
+	_grind -= delta
+	if _gantry.bolts != 1 or _gantry.shield_down or _grind > 0.0 or _gantry.lift == _grind_lift:
+		return
+	_grind = GRIND_EVERY
+	_grind_lift = _gantry.lift
+	var at := _at(Vector2(36.0, -46.0 - JanusGantry.LIFT * _gantry.lift * 0.5))
+	Fx.sparks(at, SPARK, 2, 80.0, 0.3, Vector2(_boss.facing * 0.5, 1.0), 0.7, 520.0)
+	Fx.shards(at, JanusGantry.STEEL, 1, 30.0, 0.6, 1.4)
+
+
+## 打壞的地方接著漏，一次一處：螺栓孔滴油、維修蓋後面的齒輪冒火花、橫桿的斷口漏油、扯斷的線打火。
 func _leaks(delta: float) -> void:
 	if not _gantry.powered:
 		return
 	_leak -= delta
+	if _spurt > 0.0:
+		_spurt -= delta
+		if _leak > 0.0:
+			return
+		_leak = SPURT_EVERY
+		Fx.oil(_at(JanusGantry.bolt_at(_spurt_from)), 2, Vector2(-150.0 * _spurt / SPURT_TIME * _boss.facing, -40.0))
+		return
 	if _leak > 0.0:
 		return
 	_leak = LEAK_EVERY * randf_range(0.7, 1.5)
 	var sources: Array[Callable] = []
 	if _gantry.bolts < 2:
-		sources.append(func() -> void: Fx.oil(_at(JanusGantry.bolt_at(1)), 3, Vector2(-46.0 * _boss.facing, -20.0)))
-	if _gantry.bolts < 1:
-		sources.append(func() -> void: Fx.sparks(_at(JanusGantry.bolt_at(0)), SPARK, 4, 90.0, 0.3, Vector2(-_boss.facing, 0.2), 0.9, 420.0))
+		sources.append(func() -> void: Fx.oil(_at(JanusGantry.bolt_at(0)), 3, Vector2(-46.0 * _boss.facing, -20.0)))
+	if _gantry.hatch_gone:
+		sources.append(func() -> void: Fx.sparks(_at(Vector2(-28.0, -49.0)), SPARK, 4, 90.0, 0.3, Vector2(-_boss.facing, 0.2), 0.9, 420.0))
+	if _gantry.comm_gone:
+		sources.append(func() -> void: Fx.sparks(_at(JanusGantry.COMM_AT + Vector2(0.0, 6.0)), SPARK, 2, 45.0, 0.25, Vector2.DOWN, 1.4, 420.0))
 	if _gantry.bar_gone:
 		sources.append(func() -> void: Fx.oil(_at(JanusGantry.BAR_PIVOT), 3, Vector2(30.0 * _boss.facing, 0.0)))
 	if _gantry.scanner_gone:
