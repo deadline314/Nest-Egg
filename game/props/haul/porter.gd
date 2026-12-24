@@ -10,7 +10,8 @@ signal lantern_broken
 ## 手與傘的擺法：front、back 是兩隻手掌離腳底中點的位置（面向右），umbrella 是傘面朝哪（弧度，0 是撐在頭上、正的往前倒）、
 ## 拿傘的是哪一隻手，pose 是身體姿勢。空的手垂著。
 const STANCES := {
-	&"over": {"pose": &"idle", "back": Vector2(14, -41), "hold": &"back", "tilt": -0.26},
+	&"stand": {"pose": &"idle", "front": Vector2(8, -26), "hold": &"", "lantern": &"front", "tilt": 0.0},
+	&"over": {"pose": &"idle", "front": Vector2(9, -27), "lantern": &"front", "back": Vector2(14, -41), "hold": &"back", "tilt": -0.26},
 	&"shield": {"pose": &"idle", "back": Vector2(11, -39), "front": Vector2(11, -36), "hold": &"back", "tilt": 1.35},
 	&"spread": {"pose": &"idle", "front": Vector2(14, -52), "back": Vector2(4, -53), "hold": &"back", "tilt": -0.5},
 	&"grab": {"pose": &"run", "front": Vector2(14, -44), "back": Vector2(13, -40), "hold": &"", "tilt": 0.0},
@@ -29,12 +30,12 @@ const STANCES := {
 }
 ## 扛著人時，她的腰擱在肩膀前緣、比肩關節高一點。
 const ON_SHOULDER := Vector2(5.0, -4.0)
-const UMBRELLA := {"whole": ["res://art/environment/scene_props/suo_boat/suo_boat__boat_umbrella.png", Rect2(0, 0, 1, 0.71), 58.0],
+const UMBRELLA := {"whole": ["res://art/environment/scene_props/bian_carry/bian_umbrella_open.png", Rect2(), 59.0],
 	"broken": ["res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__broken_umbrella.png", Rect2(), 54.0]}
-const CLOSED := ["res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__closed_umbrella.png", Rect2(), 10.0]
-const LANTERN_ART := "res://art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__hanging_lantern.png"
+const CLOSED := ["res://art/environment/scene_props/bian_carry/bian_umbrella_closed.png", Rect2(), 10.0]
+const LANTERN_ART := "res://art/environment/scene_props/bian_carry/bian_lantern.png"
 const LANTERN_AT := Vector2(-5.5, -31.0)
-const LANTERN_WIDTH := 7.0
+const LANTERN_WIDTH := 5.45
 const LANTERN_COLOR := Color(1.0, 0.7, 0.36)
 const LANTERN_ENERGY := 0.7
 ## 燈籠紙的亮度：不要亮成一顆黃球。
@@ -80,14 +81,14 @@ func setup(rig_id: String, durability: Dictionary) -> bool:
 		return false
 	actor.rig.use_level_lighting = true
 	process_priority = 1   # 等演員這一格的手算完，傘才放上去
-	_umbrella = _picture(UMBRELLA["whole"], Vector2(0.5, 0.9), 7)
+	_umbrella = _picture(UMBRELLA["whole"], Vector2(0.4976, 0.887), 7)
 	_closed = _picture(CLOSED, Vector2(0.5, 0.1), 7)
 	_closed.hide()
-	_lantern = _picture([LANTERN_ART, Rect2(), LANTERN_WIDTH], Vector2(0.5, 0.0), 6)
+	_lantern = _picture([LANTERN_ART, Rect2(), LANTERN_WIDTH], Vector2(0.5, 0.035), 6)
 	_light = LightKit.create_point_light(LANTERN_COLOR, 90.0, LANTERN_ENERGY)
 	_lantern.add_child(_light)
 	_light.scale = Vector2.ONE / _lantern.scale
-	_light.position = Vector2(0.0, _lantern.texture.get_height() * 0.5)
+	_light.position = Vector2(0.0, _lantern.texture.get_height() * 0.715)
 	_body_box = _box(1000, Vector2(14, 46), &"canopy")
 	_body_box.position = Vector2(0, -24)
 	_body_box.health.damaged.connect(_on_body_hit)
@@ -195,7 +196,7 @@ func take(next: StringName, time := 0.2) -> void:
 		var toward := Vector2(at.x * actor.facing, at.y)
 		var angle := (at - Vector2(-2, -48)).angle()
 		actor.set_hand_target({"hand": hand, "space": "actor", "to": [toward.x, toward.y], "time": time,
-			"angle": angle if actor.facing > 0 else PI - angle, "grip": entry["hold"] == StringName(hand) and actor.rig.has_hand_grip(StringName(hand))})   # 沒有握拳圖的外觀張著手拿
+			"angle": angle if actor.facing > 0 else PI - angle, "grip": StringName(hand) in [entry["hold"], entry.get("lantern", &"")] and actor.rig.has_hand_grip(StringName(hand))})   # 沒有握拳圖的外觀張著手拿
 
 
 func _umbrella_sound(id: StringName, time := 1.0) -> void:
@@ -288,6 +289,11 @@ func _process(delta: float) -> void:
 	_last_x = actor.position.x
 	_swing = lerpf(_swing, clampf(-speed * 0.004, -0.5, 0.5) + 0.06 * sin(Time.get_ticks_msec() * 0.004), minf(1.0, delta * 6.0))
 	_lantern.position = actor.position + Vector2(LANTERN_AT.x * side, LANTERN_AT.y)
+	var lamp_hand: StringName = entry.get("lantern", &"")   # 手空著就提在手上，不然掛在腰上
+	if lamp_hand != &"":
+		var held := actor.hand_contact_global(lamp_hand)
+		if held.is_finite():
+			_lantern.global_position = held
 	_lantern.rotation = _swing
 	_body_box.position = actor.position + Vector2(0, -24)
 	_lantern_box.position = _lantern.position + Vector2(0, 7)

@@ -65,6 +65,7 @@ const SCENARIOS := {
 	"staged_entrance": "res://tools/scenarios/staged_entrance_scenario.gd",
 	"hazard_avoidance": "res://tools/scenarios/hazard_avoidance_scenario.gd",
 	"haul": "res://tools/scenarios/haul_scenario.gd",
+	"bian_poses": "res://tools/scenarios/bian_poses_scenario.gd",
 	"crate_cover": "res://tools/scenarios/crate_cover_scenario.gd",
 	"minigame": "res://tools/scenarios/minigame_scenario.gd",
 	"flank": "res://tools/scenarios/flank_scenario.gd",
