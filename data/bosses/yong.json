@@ -61,7 +61,7 @@
       "pose_act": "",
       "params": {"speed": 300, "max_distance": 230, "overshoot": 74}
     },
-    "close_book": {"kind": "close_book", "telegraph": 1.2, "recover": 1.0, "weight": 1.0, "repeat": true, "pose_windup": "yong.settle", "pose_act": "yong.throw", "params": {"interval": 0.32}},
+    "close_book": {"kind": "close_book", "telegraph": 1.2, "recover": 1.0, "weight": 1.0, "repeat": true, "pose_windup": "yong.settle", "pose_act": "yong.throw", "params": {"interval": 0.12}},
     "poke": {"kind": "poke", "telegraph": 0.7, "recover": 1.1, "weight": 1.0, "repeat": true, "pose_windup": "yong.poke_ready", "pose_act": "yong.poke", "params": {"height": 86, "width": 26, "damage": 1}},
     "heave": {"kind": "heave", "telegraph": 1.6, "recover": 1.0, "weight": 1.0, "repeat": true, "pose_windup": "yong.lift", "pose_act": "yong.hurl", "params": {}},
     "grab": {

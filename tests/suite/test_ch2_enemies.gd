@@ -20,6 +20,7 @@ func run() -> void:
 	preload("res://tests/helpers/boss_pad_floor_checks.gd").run(self)
 	await _test_slam()
 	await _test_ledger()
+	await _test_pages()
 	await _test_plates()
 	await _test_torn_ledger()
 	await _test_ledger_side()
@@ -189,6 +190,65 @@ func _sheet_list() -> Array[Projectile]:
 
 func _sheets() -> int:
 	return _sheet_list().size()
+
+
+## 帳頁是一張一張的紙（NE-651）：各自彎、翻，打得掉，判定跟著紙的寬窄，撞牆會折到、掉到地上還會被走過的風掀起來。
+func _test_pages() -> void:
+	await open_level(YONG_TILE - 12.0)
+	var yong := await _spawn_yong() as YongBoss
+	yong.plates.stop()
+	yong.set_physics_process(false)
+	level.player.set_physics_process(false)
+	yong.ledger._set_entries(10)
+	yong.ledger.risen = 10
+	await physics_frames(60)
+	var sheets := PaperSheets.here()
+	var up: Array[PaperSheets.Sheet] = yong.ledger._pages.duplicate()
+	check(up.size() == 10 and sheets.count(PaperSheets.State.HOVER) == 10, "ten pages come out of the book and hang in the air (%d)" % up.size())
+	var before := up.map(func(sheet: PaperSheets.Sheet) -> Vector3: return Vector3(sheet.turn.y, sheet.turn.z, sheet.bend))
+	await physics_frames(8)
+	var moved := {}
+	for i in up.size():
+		moved[(Vector3(up[i].turn.y, up[i].turn.z, up[i].bend) - (before[i] as Vector3)).snappedf(0.01)] = true
+	check(moved.size() == 10 and not moved.has(Vector3.ZERO), "every one bends and turns in its own way (%d of 10)" % moved.size())
+	var kinds := {}
+	for sheet in up:
+		kinds[sheet.kind] = true
+	check(kinds.size() >= 4, "there are at least four kinds of paper (%d)" % kinds.size())
+	var shot := hit(1)
+	shot.is_projectile = true
+	up[4].box.receive(shot)
+	check(yong.ledger.entries == 9 and yong.ledger.risen == 9 and up[4].tear == 3, "a page shot out of the air is one he cannot give back")
+	var from := yong.ledger.take_page()
+	var page := ProjectilePool.spawn(yong.ledger.page, from, Vector2.LEFT, Combat.Team.ENEMY, 0.05)
+	var sheet := page._sheet
+	check(sheet == up[9] and sheet.at.is_equal_approx(from), "the page that flies is the one that was hanging there")
+	var narrow := INF
+	var wide := 0.0
+	for i in 90:
+		await physics_frames(1)
+		narrow = minf(narrow, page._shape.radius)
+		wide = maxf(wide, page._shape.radius)
+	check(narrow < wide - 1.0 and wide <= yong.ledger.page.radius and narrow >= PaperSheets.THINNEST, "what can hurt her is as wide as the page looks (%.1f to %.1f)" % [narrow, wide])
+	var falling := sheets.count(PaperSheets.State.FALL)
+	sheet.box.receive(hit(1))
+	check(not page.active and sheet.tear == 1 and sheets.count(PaperSheets.State.FALL) == falling + 1 + 1, "a blade cuts a flying page in two and neither half hurts")
+	yong.ledger.clear()
+	from = yong.ledger.page_at(0)
+	page = ProjectilePool.spawn(yong.ledger.page, from, Vector2.LEFT, Combat.Team.ENEMY)
+	sheet = page._sheet
+	page._contact_normal = Vector2.RIGHT
+	page.deactivate()
+	check(sheet.state == PaperSheets.State.STUCK and absf(sheet.bend) > 2.5, "a page that meets a wall folds against it")
+	for i in 600:
+		await physics_frames(1)
+		if sheet.state == PaperSheets.State.REST:
+			break
+	await physics_frames(60)
+	check(sheet.state == PaperSheets.State.REST and absf(sheet.at.y - yong.global_position.y) < 4.0, "then slides off and lies on the floor")
+	sheets.gust(sheet.at, 40.0, Vector2(60.0, -50.0))
+	check(sheet.state == PaperSheets.State.FALL, "a gust lifts it again")
+	await end_level(level)
 
 
 ## 亮著的結帳台：自己走路會停在旁邊；踩上去就得當場翻帳，一頁磨一次帳本，翻完熄燈換一塊；帳本翻爛就換段。

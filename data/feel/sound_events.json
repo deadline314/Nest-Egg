@@ -367,6 +367,29 @@
     "window": 0.12
    }
   },
+  "mat_paper": {
+   "priority": 4,
+   "layers": [
+    {
+     "sounds": [
+      "foley_paper"
+     ],
+     "pitch": [
+      0.97,
+      1.03
+     ],
+     "volume_db": -5,
+     "volume_range": [
+      -1.5,
+      0.0
+     ]
+    }
+   ],
+   "limit": {
+    "count": 3,
+    "window": 0.12
+   }
+  },
   "mat_concrete": {
    "priority": 4,
    "layers": [

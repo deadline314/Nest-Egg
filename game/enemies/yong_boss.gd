@@ -23,6 +23,8 @@ const SWINGS: Array[StringName] = [&"slam", &"slam_combo", &"slam_follow", &"pok
 ## 她站得比他高這麼多就算在平台上：揮棍和衝都搆不到。
 const UPSTAIRS := 48.0
 const PAGES_PER_WAVE := 3
+## 同一波的三張瞄在她身上的高低（像素）：各走各的線，不擠成一團。
+const PAGE_SPREAD: Array[float] = [-15.0, 4.0, 19.0]
 ## 舉家具時貼多近打才算數；離家具多近才搬得到。
 const SHOVE_REACH := 52.0
 const LIFT_REACH := 12.0
@@ -58,6 +60,8 @@ var _poked := false
 var _smash_due := false
 var _book_rest := 0.0
 var _page_left := 0.0
+var _pages_thrown := 0
+var _page_aim := Vector2.ZERO
 var _load: YongFurniture
 var _lift_hits := 0
 var _wedges := 0
@@ -873,7 +877,9 @@ func _custom_act_enter(kind: StringName) -> void:
 	match kind:
 		&"close_book":
 			_page_left = 0.0
+			_pages_thrown = 0
 			_book_rest = float(_hook("book_rest", 9.0))
+			ledger.fan(Vector2(facing * 70.0, -26.0))
 			Sfx.play(&"yong_ledger_slam", 0.0, 0.03, 1)
 			Feel.shake_strength(2.5, 0.15)
 		&"heave":
@@ -904,19 +910,22 @@ func _custom_act_tick(kind: StringName, delta: float) -> void:
 			_poke_tick()
 
 
-## 紙一波三張照數飛回來，每一波重新對準她站的地方。
+## 紙照數一張一張飛回來，每三張重新對準她站的地方。
 func _return_pages(delta: float) -> void:
 	velocity.x = 0.0
 	_page_left -= delta
 	if _page_left > 0.0:
 		return
-	_page_left = _param("interval", 0.32)
-	for i in mini(PAGES_PER_WAVE, ledger.risen):
-		var from := ledger.page_at(ledger.risen - 1)
-		_shoot(ledger.page, from.direction_to(_target_point()), from, 0.2)
-		ledger.risen -= 1
-		ledger.strike_off()
-	Sfx.play(&"yong_ledger_page", 0.0, 0.1)
+	_page_left = _param("interval", 0.12)
+	if ledger.risen > 0:
+		var turn := _pages_thrown % PAGES_PER_WAVE
+		if turn == 0:
+			_page_aim = _target_point()
+			ledger.fan(Vector2(facing * 46.0, -14.0))
+		var from := ledger.take_page()
+		_shoot(ledger.page, from.direction_to(_page_aim + Vector2(0.0, PAGE_SPREAD[turn])), from, 0.2)
+		_pages_thrown += 1
+		Sfx.play(&"yong_ledger_page", -3.0, 0.14)
 	if ledger.risen <= 0:
 		ledger.clear()
 		plates.running = in_ledger_stage()

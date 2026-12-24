@@ -66,6 +66,9 @@ var _landed := &""
 var _smoke_left := 0.0
 ## 前面會打中的擺設，飛到了才算（SwayKick.graze）。
 var _due: Array[Array] = []
+var _went_through := false
+## 紙頁（NE-651）：畫面與判定的寬窄都由這張紙決定。
+var _sheet: PaperSheets.Sheet
 
 
 func _init() -> void:
@@ -100,6 +103,7 @@ func activate(p_spec: ProjectileSpec, origin: Vector2, direction: Vector2, p_tea
 	_pierce_left = spec.pierce
 	_hit_ids.clear()
 	_due.clear()
+	_went_through = false
 	_streak = 0.0
 	_flown = 0.0
 	_smoke_left = 0.0
@@ -124,6 +128,8 @@ func activate(p_spec: ProjectileSpec, origin: Vector2, direction: Vector2, p_tea
 	set_physics_process(true)
 	set_deferred(&"monitoring", true)
 	queue_redraw()
+	var pages := PaperSheets.here() if spec.visual_style == "paper" else null
+	_sheet = pages.follow(self) if pages != null else null
 
 
 func deactivate() -> void:
@@ -133,7 +139,22 @@ func deactivate() -> void:
 	visible = false
 	set_physics_process(false)
 	set_deferred(&"monitoring", false)
+	if _sheet != null:
+		var sheet := _sheet
+		_sheet = null
+		sheet.leave(_contact_normal)
 	expired.emit(self)
+
+
+## 紙被打掉了：子彈結束，紙自己飄下去。
+func drop_sheet() -> void:
+	_sheet = null
+	deactivate()
+
+
+## 判定的半徑跟著外形變（紙側過去就變窄）。
+func set_reach(radius: float) -> void:
+	_shape.radius = maxf(1.0, radius)
 
 
 func _physics_process(delta: float) -> void:
@@ -342,6 +363,10 @@ func _strike(hurtbox: Hurtbox, bone: StringName = &"", part: Hurtbox = null) -> 
 	if _hit_ids.has(id):
 		return
 	_hit_ids[id] = true
+	if hurtbox.lets_bullets_through:  # 一發只打壞一張紙，不會把排在後面的全部打穿
+		if _went_through:
+			return
+		_went_through = true
 	var info := _make_damage()
 	info.contact_point = impact
 	info.bone = bone
@@ -492,6 +517,7 @@ func _reflect(direction: Vector2) -> void:
 	_life = spec.lifetime
 	_hit_ids.clear()
 	_due.clear()
+	_went_through = false
 	_streak = 0.0
 	_flown = 0.0
 	_smoke_left = 0.0

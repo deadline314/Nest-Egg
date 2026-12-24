@@ -5,7 +5,6 @@ extends Node2D
 
 signal changed(entries: int)
 
-const ProjectileArt := preload("res://game/projectiles/projectile_art.gd")
 const LEATHER_EDGE := Color(0.42, 0.26, 0.17)
 const PAGES := Color(0.78, 0.72, 0.58)
 const TAB := Color(0.62, 0.17, 0.13)
@@ -13,7 +12,7 @@ const TAB := Color(0.62, 0.17, 0.13)
 const WRITE_REST := 0.05
 ## 浮起來的紙離腳底多高、兩排各隔多遠（像素）。
 const RISE_HEIGHT := 58.0
-const RISE_GAP := Vector2(13.0, 12.0)
+const RISE_GAP := Vector2(17.0, 15.0)
 const ROW := 5
 ## 在身體和腿（到 3）前面、在前面那隻手（8）後面：掛在腰上看得到整本，不會只露出紙邊。
 const LAYER := 4
@@ -41,6 +40,8 @@ var _time := 0.0
 var _cross := 0.0
 var _far := Vector2.ZERO
 var _side := 1.0
+## 浮起來的紙，順序和 page_at 一樣。
+var _pages: Array[PaperSheets.Sheet] = []
 
 
 func setup(boss: YongBoss, p_cap: int, p_page: ProjectileSpec) -> void:
@@ -72,6 +73,58 @@ func clear() -> void:
 	_set_entries(0)
 
 
+## 要還的那一張：先告訴子彈就是它，回傳它現在飄在哪裡。
+func take_page() -> Vector2:
+	risen -= 1
+	strike_off()
+	var sheet: PaperSheets.Sheet = _pages.pop_back() if not _pages.is_empty() else null
+	if sheet == null:
+		return page_at(risen)
+	PaperSheets.here().offered = sheet
+	return sheet.at
+
+
+## 他出手的風：吹得到身邊還飄著的紙。
+func fan(push: Vector2) -> void:
+	var sheets := PaperSheets.here()
+	if sheets != null:
+		sheets.gust(_boss.hands_at(), 90.0, push)
+
+
+## 飄著的紙被打掉：少還一張。
+func _lose_page(sheet: PaperSheets.Sheet) -> void:
+	_pages.erase(sheet)
+	risen = maxi(0, risen - 1)
+	strike_off()
+
+
+## 浮起來幾張就從帳本裡抽幾張；停下來的收回帳本。
+func _tend_pages() -> void:
+	var sheets := PaperSheets.here()
+	if sheets == null or page == null:
+		return
+	while _pages.size() < risen:
+		var sheet := sheets.draw_out(book_at(), page_at(_pages.size()))
+		sheet.on_broken = _lose_page
+		_pages.append(sheet)
+	while _pages.size() > risen:
+		sheets.put_back(_pages.pop_back(), book_at())
+	for i in _pages.size():
+		_pages[i].goal = page_at(i)
+
+
+func _scatter_pages(amount: int, speed: float) -> void:
+	var sheets := PaperSheets.here()
+	if sheets != null:
+		sheets.burst(book_at(), amount, speed)
+
+
+func _exit_tree() -> void:
+	for sheet in _pages:
+		sheet.on_broken = Callable()
+	_pages.clear()
+
+
 func _set_entries(value: int) -> void:
 	if value == entries:
 		return
@@ -82,7 +135,7 @@ func _set_entries(value: int) -> void:
 ## 第一次結帳結到撐不住：撕掉半本，紙飛出來，剩下的他抓著繼續記。
 func tear() -> void:
 	torn = true
-	Fx.shards(book_at(), PAGES, 6, 130.0, 1.0, 5.0)
+	_scatter_pages(6, 130.0)
 	Sfx.play(&"yong_ledger_scatter", -3.0, 0.03, 1)
 
 
@@ -100,7 +153,7 @@ func cross_over(t: float, her: Vector2, left: float, right: float) -> void:
 ## 帳本散了：封皮掉下去，夾著的紙飛散。
 func scatter() -> void:
 	gone = true
-	Fx.shards(book_at(), PAGES, 8, 150.0, 1.1, 5.0)
+	_scatter_pages(9, 150.0)
 	Fx.shards(book_at(), LEATHER_EDGE, 3, 90.0, 0.9, 6.0)
 	Sfx.play(&"yong_ledger_scatter", 0.0, 0.0, 1)
 	clear()
@@ -125,7 +178,7 @@ func _spot(i: int, center: Vector2) -> Vector2:
 	var row := i / ROW
 	var column := i % ROW
 	var side := float((column + 1) / 2) * (1.0 if column % 2 == 1 else -1.0)
-	return center + Vector2(side * RISE_GAP.x + (row % 2) * RISE_GAP.x * 0.5, -RISE_HEIGHT - row * RISE_GAP.y + sin(_time * 5.0 + i * 1.7) * 1.5)
+	return center + Vector2(side * RISE_GAP.x + (row % 2) * RISE_GAP.x * 0.5, -RISE_HEIGHT - row * RISE_GAP.y)
 
 
 func _physics_process(delta: float) -> void:
@@ -133,6 +186,7 @@ func _physics_process(delta: float) -> void:
 	_time += delta
 	visible = _boss != null and not _boss.is_dying()
 	z_index = _layer()
+	_tend_pages()
 	queue_redraw()
 
 
@@ -145,12 +199,6 @@ func _draw() -> void:
 		draw_set_transform(_boss.hands_at() + Vector2(0, -2), -0.2 * _boss.facing)
 		draw_texture_rect(SLIP, Rect2(-7.0, -7.0, 14.0, 14.0), false)
 		draw_set_transform(Vector2.ZERO)
-	if page == null:
-		return
-	for i in risen:
-		draw_set_transform(page_at(i), sin(_time * 3.0 + i) * 0.35)
-		ProjectileArt.paint(self, page, page.color, Combat.Team.ENEMY, 0.0)
-	draw_set_transform(Vector2.ZERO)
 
 
 func _draw_book() -> void:

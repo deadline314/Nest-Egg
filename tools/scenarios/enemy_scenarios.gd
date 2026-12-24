@@ -105,6 +105,7 @@ const SCENARIOS := {
 	"watchdog_motion": "res://tools/scenarios/watchdog_motion_scenario.gd",
 	"watchdog_spoken": "res://tools/scenarios/watchdog_spoken_scenario.gd",
 	"watchdog_head_aim": "res://tools/scenarios/watchdog_head_aim_scenario.gd",
+	"yong_pages": "res://tools/scenarios/yong_pages_scenario.gd",
 	"yong_fight": "res://tools/scenarios/yong_fight_scenario.gd",
 	"thorn_fight": "res://tools/scenarios/thorn_fight_scenario.gd",
 	"live_arcs": "res://tools/scenarios/live_arcs_scenario.gd",

@@ -1,5 +1,5 @@
 extends RefCounted
-## 飛行中的子彈（NE-579）：一次曝光拍到的曳光，頭亮尾淡，中間是白熱的芯；榴彈、砲彈、紙頁這些夠慢的東西畫成看得清楚的實物。
+## 飛行中的子彈（NE-579）：一次曝光拍到的曳光，頭亮尾淡，中間是白熱的芯；榴彈、砲彈這些夠慢的東西畫成看得清楚的實物。
 ## 圖集由 art_src/vfx/gunfire/build.py 產生，全部子彈共用一張圖，畫幾百發也能合併。頭的中心就是物理圓心。
 const PATH := "res://art/projectiles/tracers.png"
 const SIZE := Vector2(512.0, 512.0)
@@ -11,7 +11,6 @@ const OBJECTS := {
 	"grenade": {"at": Vector2(384.0, 0.0), "size": 1.35, "tinted": false},
 	"shell": {"at": Vector2(384.0, 64.0), "size": 1.6, "tinted": false},
 	"organic": {"at": Vector2(384.0, 128.0), "size": 3.0, "tinted": true},
-	"paper": {"at": Vector2(384.0, 192.0), "size": 2.0, "tinted": false},
 }
 ## 貼著地面跑的震波：本體不畫，裂開的地面與推起來的塵土由 SlamFx 沿路留下。
 const GROUND_WAVES: PackedStringArray = ["wave", "quake"]
@@ -39,7 +38,7 @@ static var _slug: Texture2D = load(SLUG_PATH) as Texture2D if ResourceLoader.exi
 
 ## streak 是曳光拖多長（世界像素，見 Projectile.EXPOSURE）。座標以子彈為原點、+X 是飛行方向。
 static func paint(canvas: CanvasItem, spec: ProjectileSpec, color: Color, team: Combat.Team, streak: float) -> void:
-	if spec.visual_style in GROUND_WAVES:
+	if spec.visual_style in GROUND_WAVES or spec.visual_style == "paper":  # 紙由 PaperSheets 畫
 		return
 	var r := maxf(1.0, spec.radius)
 	if _texture == null:
@@ -77,12 +76,7 @@ static func _paint_object(canvas: CanvasItem, object: Dictionary, spec: Projecti
 	var size := Vector2(height * OBJECT_CELL.x / OBJECT_CELL.y, height)
 	var shade := lerpf(0.62, 1.0, GunFx.ambient_shade())
 	var tint := LightKit.glow(color, 1.1) if bool(object["tinted"]) else Color(shade, shade, shade)
-	if spec.visual_style == "paper":
-		# 一疊撒出去的紙：每一張的角度、正反都不同，邊飛邊飄。
-		var own := float(hash(canvas.get_instance_id()) % 628) * 0.01
-		canvas.draw_set_transform(Vector2.ZERO, own, Vector2(0.8 + 0.2 * sin(own * 7.0), 0.75 + 0.25 * cos(own * 5.0)))
 	canvas.draw_texture_rect_region(_texture, Rect2(-size * 0.5, size), Rect2(object["at"], OBJECT_CELL), tint)
-	canvas.draw_set_transform(Vector2.ZERO)
 
 
 static func _load_texture() -> Texture2D:
