@@ -1301,7 +1301,7 @@ func _act_beat(delta: float) -> void:
 			_pricked += delta
 			var behind := -1.0 if (_can.global_position.x - global_position.x) * facing < 0.0 else 1.0
 			ear = EAR_TURN * behind
-			head = SNIFF_DROP if beat().pose() == &"bark" else (-HEAD_TILT * behind if _pricked > EAR_LEAD else 0.0)
+			head = 0.0 if beat().pose() == &"snap" else (-HEAD_TILT * behind if _pricked > EAR_LEAD else 0.0)
 	_ear_angle = lerpf(_ear_angle, ear, minf(1.0, delta * 22.0))
 	_head_angle = lerpf(_head_angle, head, minf(1.0, delta * (14.0 if _pricked >= 0.0 else 4.0)))
 	_turn_ears()

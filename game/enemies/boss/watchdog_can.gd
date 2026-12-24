@@ -11,7 +11,9 @@ const FALL_TIME := 0.34
 const ROCK := 0.22
 const ROCK_TIME := 0.6
 ## 咬在嘴裡多久才掉下來。
-const IN_MOUTH := 0.42
+const IN_MOUTH := 0.8
+## 咬住的地方在罐子中間，不是罐底。
+const HELD_BELOW := 4.0
 const DROP_PULL := 620.0
 ## 牠擋在前面，罐子在牠的影子裡：演出時從牆縫漏一點光到地上。
 const GLINT := Color(0.72, 0.82, 0.95)
@@ -93,7 +95,7 @@ func _physics_process(delta: float) -> void:
 		State.BITTEN:
 			if _time < IN_MOUTH:
 				var at: Vector2 = _mouth.call()
-				_lift = maxf(0.0, global_position.y - at.y)
+				_lift = maxf(0.0, global_position.y - at.y - HELD_BELOW)
 				global_position.x = at.x
 			else:
 				_speed += DROP_PULL * delta
