@@ -144,7 +144,7 @@ def _release(ident, hand="front", time=0.35):
 # 凜拿本子：遠側的手在胸前拿著本子，近側的手在本子上寫（面向左；位置相對於她站的地方）。
 NOTEBOOK_AT_CHEST = (-18.0, -78.0)   # 離身體近一點手肘就會翹到背後
 PEN_STROKES = ((-19.8, -80.4), (-21.5, -78.9))
-IN_POCKET = (9.0, 6.0)
+IN_POCKET = (5.0, 6.0)
 
 
 def _by_rin(x, point):
@@ -153,14 +153,15 @@ def _by_rin(x, point):
 
 def take_out_notebook(x):
     at = _by_rin(x, NOTEBOOK_AT_CHEST)
+    pocket = (at[0] + IN_POCKET[0], at[1] + IN_POCKET[1])
     s = RIN_NOTEBOOK["scale"]
-    pos = [round(at[0] - RIN_NOTEBOOK_GRIP[0] * s, 2), round(at[1] - RIN_NOTEBOOK_GRIP[1] * s, 2)]
+    pos = [round(pocket[0] - RIN_NOTEBOOK_GRIP[0] * s, 2), round(pocket[1] - RIN_NOTEBOOK_GRIP[1] * s, 2)]
     return [
         {"do": "prop_move", "id": "rin_notebook", "to": pos, "time": 0},
-        _reach("rin", (at[0] + IN_POCKET[0], at[1] + IN_POCKET[1]), hand="back", time=0.35),  # 手伸進外套內袋
-        {"do": "prop_visible", "id": "rin_notebook", "visible": True},
-        _reach("rin", RIN_NOTEBOOK_GRIP, hand="back", prop="rin_notebook", time=0.35),
+        _reach("rin", RIN_NOTEBOOK_GRIP, hand="back", prop="rin_notebook", time=0.35),  # 手伸進外套內袋，握住本子才拿出來
         {"do": "prop_hold", "id": "rin_notebook", "actor": "rin", "hand": "back", "point": RIN_NOTEBOOK_GRIP, "follow_rotation": False},
+        {"do": "prop_visible", "id": "rin_notebook", "visible": True},
+        _reach("rin", at, hand="back", time=0.35),
         {"do": "prop", "id": "rin_notebook", "state": "open"},
     ]
 
@@ -343,8 +344,8 @@ def prologue_shop(say, wait, fade):
         *write_in_notebook(RIN_COUNTER_X),
         say("rin", "你有多久沒曬到太陽了？……那一成我會照樣給你，你不要把我的保單停掉。"),
         # 擦手停住：全作第一個伏筆。兩手停在櫃台上方擦到一半的位置約 0.9 秒，不加特寫與音效，再接著擦。
-        dict(_reach("k", (K_PEEK_X + 8.2, SHOP_FLOOR - 89.4), time=0.12), wait=False),
-        _reach("k", (K_PEEK_X + 4.1, SHOP_FLOOR - 87.6), hand="back", time=0.12),
+        dict(_reach("k", (K_PEEK_X + 8.2, SHOP_FLOOR - 89.4), time=0.35), wait=False),
+        _reach("k", (K_PEEK_X + 4.1, SHOP_FLOOR - 87.6), hand="back", time=0.35),
         wait(0.9),
         dict(_release("k", time=0.3), wait=False),
         _release("k", hand="back", time=0.3),

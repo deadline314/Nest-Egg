@@ -26,6 +26,8 @@ var _binding: StagePropBinding
 var _binding_angle := 0.0
 var _lean_share := 1.0  ## 上身可以讓開多少：摸自己時不讓，頭和脖子會跟著退，永遠讓不夠
 var _contact_offset: Variant = null
+var _from_offset: Variant = null  ## 還在從上一個抓點換過來：握點跟著進度慢慢移，手腕才不會憑空跳一下（NE-530）
+var _offset := Vector2.ZERO  ## 這一格真正用的握點
 var _follow_rotation := false
 var _grip := false
 var _via := false  ## 只是經過這一點，到了也不合手
@@ -136,6 +138,7 @@ func configure(step: Dictionary, actor_position := Vector2.ZERO) -> void:
 	else:
 		# 路徑走到一半就收手時，從當下接觸點放開，不能繼續追尚未到達的目標。
 		_shut = false
+		_keep_offset()
 		_from_target = target
 		_to_target = target
 		_from_angle = angle
@@ -191,9 +194,10 @@ func apply(actor: CutsceneActor, delta: float) -> void:
 		return
 	if parent == null or actor.rig == null:
 		return
+	_step_offset(actor, progress)
 	var direction := parent.global_transform.basis_xform(Vector2.from_angle(angle))
 	var stage_point := actor.position + target if _actor_space else target
-	var placed := actor.rig.place_hand(hand, parent.to_global(stage_point), direction.angle(), smoothstep(0.0, 1.0, weight), _contact_offset, actor.reach_lean_limit() * _lean_share, _over_face)
+	var placed := actor.rig.place_hand(hand, parent.to_global(stage_point), direction.angle(), smoothstep(0.0, 1.0, weight), contact_offset(), actor.reach_lean_limit() * _lean_share, _over_face)
 	# 手伸出去時身體可能還在彎下去：到位了還搆不到才算擺錯
 	if not placed and settled() and not _reported:
 		push_warning("[CutsceneReach] %s/%s cannot reach stage point %s; keeping original arm pose" % [actor.actor_id, hand, stage_point])
@@ -214,12 +218,30 @@ func bind_to(binding: StagePropBinding, angle_offset: float, follow_rotation := 
 	_follow_rotation = follow_rotation
 
 
+## 要在 configure 之後呼叫：手已經伸出去時，從現在的握點慢慢換過去。
 func set_contact_offset(value: Variant) -> void:
+	_from_offset = _offset if weight > 0.0 and _duration > 0.0 else null
 	_contact_offset = value
 
 
 func contact_offset() -> Variant:
-	return _contact_offset
+	return _contact_offset if _from_offset == null else _offset
+
+
+func _step_offset(actor: CutsceneActor, progress: float) -> void:
+	var whole: Vector2 = actor.rig.hand_grip_offset(&"hand_front" if hand == &"front" else &"hand_back") if _contact_offset == null else _contact_offset
+	if _from_offset == null or progress >= 1.0:
+		_from_offset = null
+		_offset = whole
+	else:
+		_offset = (_from_offset as Vector2).lerp(whole, progress)
+
+
+## 換到一半就收手：停在現在的握點。
+func _keep_offset() -> void:
+	if _from_offset != null:
+		_contact_offset = _offset
+		_from_offset = null
 
 
 ## 提著東西的程度（0 沒有、1 完全垂在身側）；放到桌上的途中慢慢變 0。
@@ -316,4 +338,5 @@ func keep_with_body(actor_position: Vector2) -> void:
 	_from_angle = angle
 	_to_angle = angle
 	_to_turns = _from_turns
+	_keep_offset()
 	_elapsed = _duration

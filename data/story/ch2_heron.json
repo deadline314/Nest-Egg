@@ -1037,6 +1037,11 @@
      "time": 0.3
     },
     {
+     "do": "prop",
+     "id": "towel",
+     "state": "hanging"
+    },
+    {
      "do": "reach",
      "id": "rin",
      "hand": "back",
@@ -1050,13 +1055,14 @@
      "pose": "idle"
     },
     {
-     "do": "wait",
-     "time": 0.35
-    },
-    {
-     "do": "prop",
-     "id": "towel",
-     "state": "hanging"
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      101.0,
+      207.0
+     ],
+     "time": 0.4
     },
     {
      "do": "reach",
@@ -1119,10 +1125,34 @@
      "id": "rin",
      "hand": "front",
      "to": [
+      30,
+      88
+     ],
+     "time": 0.25,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head"
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      101.0,
+      207.0
+     ],
+     "time": 0.35,
+     "via": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
       110.0,
       222.0
      ],
-     "time": 0.35
+     "time": 0.25
     },
     {
      "do": "pose",
@@ -9150,6 +9180,11 @@
    "mode": "animated",
    "steps": [
     {
+     "do": "fade",
+     "to": 1.0,
+     "time": 0.0
+    },
+    {
      "do": "scene",
      "id": "ch2_medic_transport",
      "pos": [
@@ -9157,7 +9192,7 @@
       256
      ],
      "zoom": 1.1,
-     "fade": 0.8
+     "fade": 0.0
     },
     {
      "do": "actor",
@@ -9293,6 +9328,11 @@
       45.0
      ],
      "follow_rotation": false
+    },
+    {
+     "do": "fade",
+     "to": 0.0,
+     "time": 0.8
     },
     {
      "do": "say",
@@ -9516,6 +9556,11 @@
    "mode": "animated",
    "steps": [
     {
+     "do": "fade",
+     "to": 1.0,
+     "time": 0.0
+    },
+    {
      "do": "scene",
      "id": "ch2_medic_transport",
      "pos": [
@@ -9523,7 +9568,7 @@
       256
      ],
      "zoom": 1.1,
-     "fade": 0.8
+     "fade": 0.0
     },
     {
      "do": "actor",
@@ -9650,6 +9695,11 @@
       45.0
      ],
      "follow_rotation": false
+    },
+    {
+     "do": "fade",
+     "to": 0.0,
+     "time": 0.8
     },
     {
      "do": "move",
@@ -10191,6 +10241,11 @@
    "mode": "animated",
    "steps": [
     {
+     "do": "fade",
+     "to": 1.0,
+     "time": 0.0
+    },
+    {
      "do": "scene",
      "id": "ch2_medic_transport",
      "pos": [
@@ -10198,7 +10253,7 @@
       256
      ],
      "zoom": 1.1,
-     "fade": 0.25
+     "fade": 0.0
     },
     {
      "do": "actor",
@@ -10444,6 +10499,11 @@
      "wait": true
     },
     {
+     "do": "fade",
+     "to": 0.0,
+     "time": 0.25
+    },
+    {
      "do": "reach",
      "id": "rin",
      "hand": "front",
@@ -10661,6 +10721,11 @@
    "mode": "animated",
    "steps": [
     {
+     "do": "fade",
+     "to": 1.0,
+     "time": 0.0
+    },
+    {
      "do": "scene",
      "id": "ch2_medic_transport",
      "pos": [
@@ -10668,7 +10733,7 @@
       256
      ],
      "zoom": 1.1,
-     "fade": 0.25
+     "fade": 0.0
     },
     {
      "do": "actor",
@@ -10814,6 +10879,11 @@
      "zoom": 1.36,
      "time": 0.0,
      "wait": false
+    },
+    {
+     "do": "fade",
+     "to": 0.0,
+     "time": 0.25
     },
     {
      "do": "wait",
@@ -12298,7 +12368,7 @@
      "id": "porter_front",
      "hand": "front",
      "time": 0.35,
-     "wait": false,
+     "wait": true,
      "release": true
     },
     {
@@ -12317,7 +12387,7 @@
      "do": "move",
      "id": "porter_rear",
      "to": [
-      448.0,
+      462.0,
       296.0
      ],
      "time": 0.6,
@@ -12365,6 +12435,27 @@
     {
      "do": "wait",
      "time": 0.3
+    },
+    {
+     "do": "reach",
+     "id": "porter_rear",
+     "hand": "front",
+     "time": 0.3,
+     "wait": true,
+     "release": true
+    },
+    {
+     "do": "move",
+     "id": "porter_rear",
+     "to": [
+      490.0,
+      296.0
+     ],
+     "time": 0.6,
+     "pose": "walk",
+     "then": "idle",
+     "wait": true,
+     "facing": -1
     },
     {
      "do": "reach",

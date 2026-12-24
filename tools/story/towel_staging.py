@@ -28,6 +28,7 @@ RIN_GRIP = [240, 30]         # 凜捏住毛巾中間；抖開後布從這裡往�
 NAPE = [30, 88]             # 凜頭部貼圖上的後頸（head.png 168×199）：前臂從下巴下面過，不擋臉；布蓋在馬尾上
 TAIL = [10, 111]            # 再往下順一段馬尾（再往後手臂就到極限，停步後肩膀轉回正面時會搆不到）
 DOWN = 1.4                   # 彎著腰往檯面伸的手的方向（contact probe 量）
+IN_FRONT = [101.0, 207.0]    # 從頭後面拿下來時先經過胸前，手腕不從肩膀中間穿過去（NE-530）
 LIFTED = [110.0, 222.0]     # 離開檯面、到頭之前：布在這裡抖開；彎著腰也不擋臉
 
 
@@ -80,14 +81,17 @@ def wipe_steps() -> list[dict]:
         _walk("rin", RIN_TAKE_X, .8), *_bend("rin", "彎下來拿櫃臺上的毛巾。"),
         _reach("rin", space="prop", prop="towel", to=RIN_GRIP, time=.35, grip=True, angle=DOWN),
         dict(do="prop_hold", id="towel", actor="rin", hand="front", point=RIN_GRIP, follow_rotation=False),
-        _reach("rin", to=LIFTED, time=.3), *_stand("rin"),   # 手先離開檯面再站直，站著的手碰不到檯面
-        _look(HANGING),
+        _reach("rin", to=LIFTED, time=.3),   # 手先離開檯面再站直，站著的手碰不到檯面
+        _look(HANGING),   # 離開檯面就抖開，不平舉在嘴前
+        off_counter("rin"), dict(do="pose", id="rin", pose="idle"), _reach("rin", to=IN_FRONT, time=.4),   # 站直時手留在胸前，不貼到肩膀上
         _reach("rin", to=NAPE, time=.35, **hair),
         _reach("rin", to=TAIL, time=.4, **hair),
         _reach("rin", to=NAPE, time=.3, **hair),
         _reach("rin", to=TAIL, time=.4, **hair),
         dict(do="wait", time=.2),
-        _reach("rin", to=LIFTED, time=.35),
+        _reach("rin", to=NAPE, time=.25, **hair),
+        _reach("rin", to=IN_FRONT, time=.35, via=True),
+        _reach("rin", to=LIFTED, time=.25),
         *_bend("rin", "彎下來把毛巾放回櫃臺。"),
         _reach("rin", to=_stage_point(RETURNED_X, RIN_GRIP), time=.25, angle=DOWN),
         _look(USED),

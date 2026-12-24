@@ -7683,27 +7683,10 @@
      "do": "prop_move",
      "id": "rin_notebook",
      "to": [
-      -114.0,
-      209.8
+      -109.0,
+      215.8
      ],
      "time": 0
-    },
-    {
-     "do": "reach",
-     "id": "rin",
-     "hand": "back",
-     "to": [
-      -99.0,
-      220.0
-     ],
-     "time": 0.35,
-     "wait": true,
-     "angle": 0.0
-    },
-    {
-     "do": "prop_visible",
-     "id": "rin_notebook",
-     "visible": true
     },
     {
      "do": "reach",
@@ -7730,6 +7713,24 @@
       42.0
      ],
      "follow_rotation": false
+    },
+    {
+     "do": "prop_visible",
+     "id": "rin_notebook",
+     "visible": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      -108.0,
+      214.0
+     ],
+     "time": 0.35,
+     "wait": true,
+     "angle": 0.0,
+     "grip": true
     },
     {
      "do": "prop",
@@ -9573,27 +9574,10 @@
      "do": "prop_move",
      "id": "rin_notebook",
      "to": [
-      294.0,
-      209.8
+      299.0,
+      215.8
      ],
      "time": 0
-    },
-    {
-     "do": "reach",
-     "id": "rin",
-     "hand": "back",
-     "to": [
-      309.0,
-      220.0
-     ],
-     "time": 0.35,
-     "wait": true,
-     "angle": 0.0
-    },
-    {
-     "do": "prop_visible",
-     "id": "rin_notebook",
-     "visible": true
     },
     {
      "do": "reach",
@@ -9620,6 +9604,24 @@
       42.0
      ],
      "follow_rotation": false
+    },
+    {
+     "do": "prop_visible",
+     "id": "rin_notebook",
+     "visible": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      300.0,
+      214.0
+     ],
+     "time": 0.35,
+     "wait": true,
+     "angle": 0.0,
+     "grip": true
     },
     {
      "do": "prop",
@@ -9763,7 +9765,7 @@
       244.2,
       202.6
      ],
-     "time": 0.12,
+     "time": 0.35,
      "wait": false,
      "angle": 0.0
     },
@@ -9775,7 +9777,7 @@
       240.1,
       204.4
      ],
-     "time": 0.12,
+     "time": 0.35,
      "wait": true,
      "angle": 0.0
     },
@@ -9824,7 +9826,7 @@
      "id": "rin",
      "hand": "back",
      "to": [
-      309.0,
+      305.0,
       220.0
      ],
      "time": 0.35,

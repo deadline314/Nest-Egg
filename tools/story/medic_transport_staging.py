@@ -206,7 +206,8 @@ REAR_PULL = 8.5
 FRONT_GRIP_X = DECK_UNDER_X + DECK_LEFT_GRIP[0] * DECK_SCALE + FRONT_LOW_GRIP    # 擔架在她身下時，跪著握低把手的位置
 REAR_GRIP_X = DECK_UNDER_X + DECK_RIGHT_GRIP[0] * DECK_SCALE + REAR_LOW_GRIP
 STRAP_FRONT_X = 470.0 + FALL_DX          # 站著扣胸前綁帶（架高的床面 x≈477）：可站 450～505
-STRAP_REAR_X = 508.0 + FALL_DX           # 站著扣骨盆綁帶（x≈505，可站 472～525）、掛裝備袋（x≈535，可站 504～553）
+STRAP_REAR_X = 522.0 + FALL_DX           # 站著扣骨盆綁帶（x≈505，可站 472～525）：綁帶在身前一點，手肘不用折到背後
+BAG_REAR_X = 550.0 + FALL_DX             # 往腳端退半步掛裝備袋（x≈535，可站 504～553）：不退的話袋子在他背後
 STRAP_CHEST_POINT = [DECK_UNDER_X + 258.0 * DECK_SCALE, DECK_HIGH_Y + 26.0 * DECK_SCALE]
 STRAP_HIPS_POINT = [DECK_UNDER_X + 404.0 * DECK_SCALE, DECK_HIGH_Y + 26.0 * DECK_SCALE]
 BAG_POINT = [DECK_UNDER_X + 560.0 * DECK_SCALE, DECK_HIGH_Y + 40.0 * DECK_SCALE]
@@ -458,7 +459,7 @@ def medic_opening(*, keep):
     steps = [lights('on'), *(() if keep else (show(CHAIR),)),
              {**actor('medic', 'ch2_medic', 652, FLOOR, facing=-1, scale=SCALE, speaker='medic', weapon=''), 'layer': 0},
              {**actor('egret', 'egret/transport', 372, FLOOR, facing=1, scale=SCALE, speaker='egret', weapon=''), 'layer': LAYER['egret']},
-             *xiaowei_holds_umbrella(490.0 if keep else 430.0)]
+             *xiaowei_holds_umbrella(490.0 if keep else 430.0), reveal(.8)]
     if keep:
         lock_grip = [28.5, 8.5]
         key_grip = [8.5, 12.5]  # 原鑰匙環的實心金屬邊，不取透明環心或齒尖。
@@ -544,6 +545,11 @@ def _staging_branch(when, steps):
         {k: v for k, v in step.items() if not (k == 'then' and v == 'idle')} for step in steps])
 
 
+def reveal(time):
+    """人和手上的東西都擺好了才亮起來：段落在 ch2_source 標 dark=True，畫面從全黑開始（NE-530）。"""
+    return dict(do='fade', to=0.0, time=time)
+
+
 def rin_reads(hand_at, time=0.0):
     """凜站在帳桌前低頭看原帳：遠側的手按著頁角，近側的手指停在讀到的那一行。"""
     return (pose('rin', 'read'),
@@ -566,6 +572,7 @@ def cabinet_opening():
             carry('yong', 'yong', .05, time=0)]),
         *rin_reads(BOOK_LINE[0]),
         *egret_holds_umbrella(420.0),
+        reveal(.25),
         reach('rin', 'rin', prop=BOOK, to=BOOK_LINE[1], time=1.6, angle=0.9, wait=False),
     )
 
@@ -594,7 +601,7 @@ def fall_opening():
         *egret_holds_umbrella(EGRET_X),
         *rin_reads(BOOK_LINE[1]),
         camera(455 + FALL_DX * .5, 262, 1.36),
-        wait(.9),
+        reveal(.25), wait(.9),
         # 拍 1：近側的手提著傘、遠側的手往前拉下紅色斷電桿；嗡聲停半拍，長臂的煞車放開往回彈，掃中她的胸口
         reach('egret', '', hand='back', prop=LEVER, to=LEVER_GRIP, time=.55, angle=0.5),
         wait(.25),
@@ -769,11 +776,13 @@ def fall_clear():
         move('porter_front', [STRAP_FRONT_X, FLOOR], .7), dict(do='face', id='porter_front', dir=1),
         reach('porter_front', 'ch2_greycoat', to=STRAP_CHEST_POINT, time=.45, angle=1.0),
         show(STRAP_CHEST), sfx('latch_bolt', -14), wait(.3),
-        reach('porter_front', 'ch2_greycoat', release=True, time=.35, wait=False),
+        reach('porter_front', 'ch2_greycoat', release=True, time=.35),   # 手收回來才轉身走開：伸著手轉身，手會一格換到另一邊
         move('porter_front', [FRONT_STAND_X, FLOOR], .6, wait=False),
         move('porter_rear', [STRAP_REAR_X, FLOOR], .6), dict(do='face', id='porter_rear', dir=-1), dict(do='face', id='porter_front', dir=1),
         reach('porter_rear', 'ch2_medic', to=STRAP_HIPS_POINT, time=.45, angle=1.0),
         show(STRAP_HIPS), sfx('latch_bolt', -14), wait(.3),
+        reach('porter_rear', 'ch2_medic', release=True, time=.3),
+        move('porter_rear', [BAG_REAR_X, FLOOR], .6, facing=-1),   # 面向她退半步
         reach('porter_rear', 'ch2_medic', to=BAG_POINT, time=.4, angle=1.0),
         show(BAG), wait(.3),
         reach('porter_rear', 'ch2_medic', release=True, time=.35),

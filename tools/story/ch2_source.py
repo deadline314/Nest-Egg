@@ -960,6 +960,7 @@ class Frame:
     cast: tuple[Cast, ...]
     opening: bool = False
     cues: tuple[tuple[int, tuple[dict, ...]], ...] = ()   # （第幾句台詞之前, 動作）
+    dark: bool = False   # 從全黑開始，人就位、手拿好東西之後由動作裡的 reveal() 亮起來
 
 
 _PAWNSHOP_CAST = (Cast("k", towel_staging.K_X, 1, kind="old_k"), Cast("rin", towel_staging.RIN_X, -1))
@@ -1010,16 +1011,16 @@ FORMAL_FRAMES = {
         (2, (dict(do="camera", pos=[414, 254], zoom=1.19, time=0.45, wait=True),)),
     )),
     # S13（導演稿 CH02_S13_DIRECTION）：cut 路的阿勇綁在帳桌左邊的椅子上；keep 路的阿勇站著，之後跟到門口。
-    "ch2_t_s13_cut": Frame(MEDIC_LEDGER, _S13_CUT_CAST, True, ((0, medic_transport_staging.medic_opening(keep=False)),)),
-    "ch2_t_s13_keep": Frame(MEDIC_LEDGER, _S13_KEEP_CAST, True, ((0, medic_transport_staging.medic_opening(keep=True)), (4, medic_transport_staging.xiaowei_gives_umbrella()))),
+    "ch2_t_s13_cut": Frame(MEDIC_LEDGER, _S13_CUT_CAST, True, ((0, medic_transport_staging.medic_opening(keep=False)),), dark=True),
+    "ch2_t_s13_keep": Frame(MEDIC_LEDGER, _S13_KEEP_CAST, True, ((0, medic_transport_staging.medic_opening(keep=True)), (4, medic_transport_staging.xiaowei_gives_umbrella())), dark=True),
     # 取帳：凜在帳桌前背對房間翻帳，鷺拿著傘走向裝卸機；cut 路阿勇綁在畫面外左邊的椅子上，keep 路他站在門邊講完那句才出門。
     "ch2_t_s13_cabinet": Frame(MEDIC_LEDGER, (Cast("rin", medic_transport_staging.RIN_READ_X, -1, layer=medic_transport_staging.LAYER["rin"]), Cast("egret", 420, 1, kind="egret/transport", layer=medic_transport_staging.LAYER["egret"]),
-                                                Cast("yong", medic_transport_staging.YONG_OFFSTAGE_X, -1, layer=2)), cues=(
+                                                Cast("yong", medic_transport_staging.YONG_OFFSTAGE_X, -1, layer=2)), dark=True, cues=(
         (0, medic_transport_staging.cabinet_opening()), (1, medic_transport_staging.cabinet_walk()), (4, medic_transport_staging.cabinet_keep_exit()))),
     # 鷺去關裝卸機被長臂打倒；凜跪在她肩旁；灰衣人用肢體托抱把她抬上擔架，推出鐵柵門。
     "ch2_t_s13_fall": Frame(MEDIC_LEDGER, (
         Cast("rin", medic_transport_staging.RIN_READ_X, -1, layer=medic_transport_staging.LAYER["rin"], hands_still=True, breath="tense"), Cast("egret", medic_transport_staging.EGRET_X, 1, kind="egret/transport", layer=medic_transport_staging.LAYER["egret"], hands_still=True)),
-        cues=((0, medic_transport_staging.fall_opening()), (1, medic_transport_staging.fall_grip()),
+        dark=True, cues=((0, medic_transport_staging.fall_opening()), (1, medic_transport_staging.fall_grip()),
               (2, medic_transport_staging.fall_silence()), (3, medic_transport_staging.fall_clear()))),
 }
 
@@ -1045,7 +1046,10 @@ def _formal_frames(source: ProductionSource):
         segment = source.segments.get(ident)
         if segment is None:
             raise KeyError(f"FORMAL_FRAMES 指到不存在的段落 {ident}")
-        steps = tuple(frame.stage.frame(frame.cast, frame.opening)) + _with_cues(segment.steps, frame.cues, ident)
+        opening = tuple(frame.stage.frame(frame.cast, frame.opening))
+        if frame.dark:
+            opening = (dict(do="fade", to=1.0, time=0.0), {**opening[0], "fade": 0.0}, *opening[1:])
+        steps = opening + _with_cues(segment.steps, frame.cues, ident)
         source.segments[ident] = replace(segment, mode="animated", steps=steps)
 
 def _booth_return_frames(source: ProductionSource):
