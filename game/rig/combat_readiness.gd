@@ -40,7 +40,16 @@ const CUE_FROM := 0.5
 ## 放低武器的程度：0＝待戰、1＝平靜。
 var calm := 0.0
 
-var _profile: Dictionary = {}
+var _profile: Dictionary = {}:
+	set(value):
+		_profile = value
+		_calm_pose = value.get("calm", {})
+		_stance_pose = value.get("stance", {})
+		_brace_pose = value.get("brace", {})
+## 這一套的三段姿勢，換一套時取出來；每格直接查。沒有指定時是空的，查到的都是預設值。
+var _calm_pose: Dictionary = {}
+var _stance_pose: Dictionary = {}
+var _brace_pose: Dictionary = {}
 var _profile_id := &""
 var _seed := 0
 var _pace := 1.0
@@ -179,7 +188,7 @@ func is_playing() -> bool:
 
 
 func calm_value(key: String, fallback: float) -> float:
-	return float((_profile.get("calm", {}) as Dictionary).get(key, fallback)) if not _profile.is_empty() else fallback
+	return float(_calm_pose.get(key, fallback))
 
 
 func offset(channel: StringName) -> float:
@@ -213,7 +222,7 @@ func reach_scale() -> float:
 
 ## 待戰站姿兩腳多跨開的距離與抬腳高度（x 前腳、y 前腳抬起、z 後腳、w 後腳抬起）；前腳先跨、後腳後到。
 func feet() -> Vector4:
-	var spread: Variant = (_profile.get("stance", {}) as Dictionary).get("feet") if not _profile.is_empty() else null
+	var spread: Variant = _stance_pose.get("feet")
 	if not (spread is Array and (spread as Array).size() >= 2):
 		return Vector4.ZERO
 	var front := smoothstep(0.0, 0.6, _step)
@@ -223,7 +232,7 @@ func feet() -> Vector4:
 
 ## 近戰武器的拿法：平靜時垂在身側，待戰時回到武器自己的架勢。
 func melee_ready(ready: Vector3) -> Vector3:
-	var low: Variant = (_profile.get("calm", {}) as Dictionary).get("melee") if not _profile.is_empty() else null
+	var low: Variant = _calm_pose.get("melee")
 	if not ready.is_finite() or not (low is Array and (low as Array).size() >= 3):
 		return ready
 	var rest := Vector3(float(low[0]), float(low[1]), float(low[2]))
@@ -231,18 +240,16 @@ func melee_ready(ready: Vector3) -> Vector3:
 
 
 func _stance(key: String) -> float:
-	return float((_profile.get("stance", {}) as Dictionary).get(key, 0.0)) if not _profile.is_empty() else 0.0
+	return float(_stance_pose.get(key, 0.0))
 
 
 func _braced(key: String) -> float:
-	return float((_profile.get("brace", {}) as Dictionary).get(key, 0.0)) if not _profile.is_empty() else 0.0
+	return float(_brace_pose.get(key, 0.0))
 
 
 ## 巡邏時張望：兩個不同週期疊起來，每個人的相位不同。
 func _scan() -> float:
-	if _profile.is_empty():
-		return 0.0
-	var scan: Variant = (_profile.get("calm", {}) as Dictionary).get("scan")
+	var scan: Variant = _calm_pose.get("scan")
 	if not scan is Dictionary:
 		return 0.0
 	var period := maxf(1.0, float((scan as Dictionary).get("period", 5.0))) / _pace

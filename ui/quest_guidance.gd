@@ -130,7 +130,7 @@ func _process(delta: float) -> void:
 	var row_rect := row_world_rect()
 	yielding = (row_rect.has_area() and (PromptLayout.covers(row_rect) or _combat_hud_intersects(row_rect))) \
 			or get_tree().get_first_node_in_group(CutsceneChoicePanel.GROUP) != null or level.player.is_watching()
-	_set_pointer_covered(DialogueLayer.radio_visible() or yielding)
+	_set_pointer_covered(yielding)  # 通訊框開著的話前面就先離開了
 	var target_alpha := 0.0 if yielding else (1.0 if _idle < 5 or not Settings.get_hud_auto_hide() else 0.4)
 	if HudRules.value("objective") == "contextual":
 		target_alpha = 0.0 if yielding or not _contextual_wanted(delta) else 1.0

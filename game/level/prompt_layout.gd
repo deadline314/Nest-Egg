@@ -62,7 +62,7 @@ static func release_interaction(prompt: WorldPrompt) -> void:
 ## 有沒有互動提示（不是講話的世界提示）正展開著。
 static func any_showing() -> bool:
 	for prompt in _prompts:
-		if is_instance_valid(prompt) and prompt.voice != TextTraffic.Voice.BOARD and prompt.is_showing() and prompt.display_alpha() > 0.2:
+		if is_instance_valid(prompt) and prompt.voice != TextTraffic.Voice.BOARD and prompt.display_alpha() > 0.2 and prompt.is_showing():
 			return true
 	return false
 
@@ -116,7 +116,11 @@ static func covers(rect: Rect2) -> bool:
 	if not rect.has_area():
 		return false
 	for prompt in _prompts:
-		if is_instance_valid(prompt) and prompt.is_showing() and Rect2(prompt.base_rect().position + prompt._nudge, prompt.base_rect().size).intersects(rect):
+		if not is_instance_valid(prompt):
+			continue
+		var box := prompt.base_rect()
+		box.position += prompt._nudge
+		if box.intersects(rect) and prompt.is_showing():
 			return true
 	for owner in _reading_surfaces:
 		if is_instance_valid(owner) and not owner.is_queued_for_deletion() and _reading_surfaces[owner].is_valid():

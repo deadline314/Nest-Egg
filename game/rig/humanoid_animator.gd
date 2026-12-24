@@ -297,6 +297,7 @@ var _action_land_kick := 0.0
 var _air_legs_w := 0.0
 var _action_weapon_angle := NAN  # 動作指定的武器角度（NAN＝跟著手轉）
 var _springs: Array[Dictionary] = []
+var _spring_tunes: Array[SpringTune] = []
 ## 角色 → [讀進來的原始資料, 補好預設的動作資料]。同一個角色的每副骨架共用一份，只讀不寫。
 static var _motions: Dictionary[String, Array] = {}
 ## 這個角色自己的動作資料（預設值被 art/motion/<角色>.json 蓋過後的結果）。
@@ -319,6 +320,12 @@ var _chain_angles := PackedFloat32Array()
 var _chain_points := PackedVector2Array()
 var _all_links := PackedInt32Array()
 var _leg_links := PackedInt32Array()  ## 腿和掛在腿上的骨頭
+var _lower_links := PackedInt32Array()  ## 骨盆與兩條腿
+var _chain_index: Dictionary[StringName, int] = {}
+var _turns := PackedFloat32Array()  ## 每根骨頭這一格的角度
+var _late_links := PackedInt32Array()  ## 手臂與垂下的下襬
+var _posed_once := true  ## 身體在手臂之前就定下來；場景人物的手會再牽動上身，要整副重算
+var _legs_only := false
 
 
 func _init(rig: CharacterRig) -> void:
@@ -360,8 +367,10 @@ func _init(rig: CharacterRig) -> void:
 			RigLibrary.report_once("spring:%s:%s" % [rig.skin_id, bone_name], "[HumanoidAnimator] %s 的擺動 %s 設定不合理（%s），這一項不擺動。" % [rig.skin_id, bone_name, problem])
 			continue
 		_springs.append(entry)
+		_spring_tunes.append(SpringTune.new(bone_name, entry))
 		_spring_angle[bone_name] = 0.0
 		_spring_velocity[bone_name] = 0.0
+	_cache_late_links()
 	_far_arm_tuck = _measure_far_arm_tuck()
 	_record_idle_feet()
 
@@ -582,18 +591,25 @@ func update(delta: float, input: RigInput) -> void:
 
 	_update_springs(delta, local_velocity + Vector2(_head_rush(delta, input), 0.0), input)
 	_update_torso_follow(delta)
-	_ground_shift = 0.0
-	_apply_body()
-	_forward_kinematics()
-	_feet_placed = false
-	_post_pose(delta, input)
 	var floor_pose := input.on_floor and not input.dead and not input.dashing and not is_lying()
 	var ground_idle := bool(_motion["grounding"])
 	# A braced guard uses the same planted targets when still and the normal stance/swing cycle when moving.
 	var can_pin := floor_pose and ground_idle and not input.crouching and _idle_on and not input.staggered \
 			and (not input.blocking or bool(_motion["block"]["plant_feet"]))
-	_gait_w = move_toward(_gait_w, 1.0 if _gait_on and floor_pose else 0.0, GAIT_BLEND_SPEED * delta)
-	_idle_pin_w = move_toward(_idle_pin_w, 1.0 if can_pin else 0.0, GAIT_BLEND_SPEED * delta)
+	var gait_goal := 1.0 if _gait_on and floor_pose else 0.0
+	var pin_goal := 1.0 if can_pin else 0.0
+	var step := GAIT_BLEND_SPEED * delta
+	_ground_shift = 0.0
+	# 等一下一定會用新的身體高度整副重擺（_place_feet）：先只算腿在哪裡，不寫骨頭（NE-581）
+	_legs_only = _posed_once and floor_pose \
+			and (move_toward(_gait_w, gait_goal, step) > 0.01 or ground_idle and move_toward(_idle_pin_w, pin_goal, step) > 0.01)
+	if not _legs_only:
+		_apply_body()
+	_forward_kinematics()
+	_feet_placed = false
+	_post_pose(delta, input)
+	_gait_w = move_toward(_gait_w, gait_goal, step)
+	_idle_pin_w = move_toward(_idle_pin_w, pin_goal, step)
 	_gait_amp_now = lerpf(_gait_amp_now, _gait_amp if _gait_on else 0.0, 1.0 - exp(-10.0 * delta))
 	if floor_pose:
 		if _gait_w > 0.01:
@@ -612,7 +628,11 @@ func update(delta: float, input: RigInput) -> void:
 	if not input.dead:
 		_solve_arms(input, aim_angle)
 		_solve_melee_path(input)
-		_forward_kinematics()  # 手臂 IK 之後重算一次，位置快取才是最終的姿勢
+		# 手臂 IK 與下襬之後重算一次，位置快取才是最終的姿勢
+		if _posed_once:
+			_chain_kinematics(_late_links)
+		else:
+			_forward_kinematics()
 	else:
 		_rig.weapon_root().visible = false
 
@@ -1224,6 +1244,7 @@ func _place_feet(offsets: Array[Vector2], angles: Array[float], weight: float, f
 		drop = maxf(drop, _leg_length - offset.y - sqrt(maxf(0.0, reach * reach - offset.x * offset.x)))
 	drop = minf(drop + extra_sag, _sag_limit)
 	_ground_shift = lerpf(_ground_shift, drop, weight) if blend_shift else drop
+	_legs_only = false
 	_apply_body()
 	_forward_kinematics()
 	_remember_feet_base()
@@ -1793,30 +1814,31 @@ func _plant_feet() -> void:
 	_forward_kinematics()
 
 
+## 姿勢角度、疊上去的動作與擺動先加好，每根骨頭只寫一次：寫一次就要通知底下所有的骨頭與零件（NE-581）。
 func _apply_body() -> void:
-	_write_angles()
+	for i in _chain_names.size():
+		_turns[i] = _angles[_chain_names[i]]
+	for bone_name: StringName in _overlay:
+		_turn_more(bone_name, _overlay[bone_name])
+	if _chest_follow != 0.0:
+		# 胸以腰為軸前後點一下（不是整塊平移：平移會把腰與頸的接縫拉開）；頭反向轉回來保持穩定。
+		_turn_more(&"chest", _chest_follow)
+		_turn_more(&"neck", _head_follow)
+	for bone_name: StringName in _spring_angle:
+		_turn_more(bone_name, _spring_angle[bone_name])
+	for i in _chain_bones.size():
+		_chain_bones[i].rotation = _turns[i]
 	var hip := _rig.bone(&"hip")
 	if hip != null:
 		hip.position = _rig.rest(&"hip") + _hip_offset + Vector2(0.0, _ground_shift)
-	if _chest_follow != 0.0:
-		# 胸以腰為軸前後點一下（不是整塊平移：平移會把腰與頸的接縫拉開）；頭反向轉回來保持穩定。
-		_rig.bone(&"chest").rotation += _chest_follow
-		if _rig.has_bone(&"neck"):
-			_rig.bone(&"neck").rotation += _head_follow
-	for bone_name: StringName in _spring_angle:
-		var bone := _rig.bone(bone_name)
-		if bone != null:
-			bone.rotation += _spring_angle[bone_name]
 
 
-## 把姿勢角度（加上疊上去的動作）寫到骨頭。
-func _write_angles() -> void:
-	for i in _chain_bones.size():
-		_chain_bones[i].rotation = _angles[_chain_names[i]]
-	for bone_name: StringName in _overlay:
-		var bone := _rig.bone(bone_name)
-		if bone != null:
-			bone.rotation += _overlay[bone_name]
+func _turn_more(bone_name: StringName, by: float) -> void:
+	var at: int = _chain_index.get(bone_name, -1)
+	if at >= 0:
+		_turns[at] += by
+	elif _rig.has_bone(bone_name):  # 只推動網格的骨頭（下襬）沒有姿勢角度，直接加在骨頭上
+		_rig.bone(bone_name).rotation += by
 
 
 ## 骨架建好之後不會再增減骨頭，所以只整理一次。without_surfaces：只推動網格的骨頭（腹、胸廓、下襬）沒有姿勢角度，不必寫也不算位置；
@@ -1827,27 +1849,66 @@ func _cache_chain(without_surfaces := false) -> void:
 	_chain_parents.clear()
 	_all_links.clear()
 	_leg_links.clear()
-	var index := {}
+	_lower_links.clear()
+	_chain_index.clear()
 	for bone_name in _rig.bone_order():
 		if without_surfaces and SoftBody.is_surface(bone_name):
 			_global_pos.erase(bone_name)
 			_global_angle.erase(bone_name)
 			continue
 		var at := _chain_bones.size()
-		var parent := int(index.get(_rig.parent_of(bone_name), -1))
-		index[bone_name] = at
+		var parent: int = _chain_index.get(_rig.parent_of(bone_name), -1)
+		_chain_index[bone_name] = at
 		_all_links.append(at)
 		if bone_name in LEG_CHAINS[0] or bone_name in LEG_CHAINS[1] or parent in _leg_links:
 			_leg_links.append(at)
+		if bone_name == &"hip" or bone_name in LEG_CHAINS[0] or bone_name in LEG_CHAINS[1]:
+			_lower_links.append(at)
 		_chain_bones.append(_rig.bone(bone_name))
 		_chain_names.append(bone_name)
 		_chain_parents.append(parent)
 	_chain_angles.resize(_chain_bones.size())
 	_chain_points.resize(_chain_bones.size())
+	_turns.resize(_chain_bones.size())
 
 
 func _forward_kinematics() -> void:
-	_chain_kinematics(_all_links)
+	if _legs_only:
+		_preview_legs()
+	else:
+		_chain_kinematics(_all_links)
+
+
+## 照姿勢角度算出骨盆與腿的位置，不寫到骨頭上（算式和 _apply_body 之後再算一次相同）。
+func _preview_legs() -> void:
+	for i in _lower_links:
+		var bone_name := _chain_names[i]
+		var parent := _chain_parents[i]
+		var angle: float = _angles[bone_name] + _overlay.get(bone_name, 0.0)
+		var point := _chain_bones[i].position
+		if parent >= 0:
+			var above := _chain_angles[parent]
+			angle += above
+			point = _chain_points[parent] + point.rotated(above)
+		else:
+			point = _rig.rest(bone_name) + _hip_offset + Vector2(0.0, _ground_shift)
+		_chain_angles[i] = angle
+		_chain_points[i] = point
+		_global_angle[bone_name] = angle
+		_global_pos[bone_name] = point
+
+
+## 手臂和垂在大腿上的下襬最後才定下來：只有它們（和掛在上面的骨頭）要再算一次位置。
+func _cache_late_links() -> void:
+	_late_links.clear()
+	var late: Array[StringName] = [ARM_CHAINS[0][0], ARM_CHAINS[1][0]]
+	for spring in _springs:
+		if spring.has("drape"):
+			late.append(_spring_key(spring))
+			late.append(StringName(str(spring.get("drape_tip", ""))))
+	for i in _chain_names.size():
+		if _chain_names[i] in late or _chain_parents[i] in _late_links:
+			_late_links.append(i)
 
 
 func _chain_kinematics(links: PackedInt32Array) -> void:
@@ -1911,10 +1972,28 @@ func _local_aim_angle(input: RigInput) -> float:
 	return clampf(Vector2(input.aim_dir.x * input.facing, input.aim_dir.y).angle(), -MAX_AIM_ANGLE, MAX_AIM_ANGLE)
 
 
+## 握把到護木、到槍口的距離只在換槍時量一次。
+func _measure_weapon(weapon: Dictionary, scale: float) -> void:
+	if scale == _measured_scale and is_same(weapon, _measured_weapon):
+		return
+	_measured_weapon = weapon
+	_measured_scale = scale
+	var grip := RigLibrary.vec2(weapon.get("grip"))
+	_to_foregrip = (RigLibrary.vec2(weapon.get("foregrip")) - grip) * scale
+	_to_muzzle = (RigLibrary.vec2(weapon.get("muzzle")) - grip) * scale
+
+
+var _measured_weapon: Dictionary = {}
+var _measured_scale := NAN
+var _to_foregrip := Vector2.ZERO
+var _to_muzzle := Vector2.ZERO
+
+
 func _solve_arms(input: RigInput, aim_angle: float) -> void:
 	if not _recoil_level:
 		aim_angle = clampf(aim_angle + _hurt_gun() - _recoil_rise - _recoil_strain * float((_motion["recoil"] as Dictionary)["strain_rise"]), -MAX_AIM_ANGLE, MAX_AIM_ANGLE)
 	var weapon := _rig.weapon_def()
+	_measure_weapon(weapon, _rig.weapon_scale())
 	var weapon_root := _rig.weapon_root()
 	var action_arms := {}
 	var action_hand := Vector2.ZERO
@@ -1953,7 +2032,7 @@ func _solve_arms(input: RigInput, aim_angle: float) -> void:
 				continue
 			if not (_rig.has_bone(chain[0]) and _rig.has_bone(chain[1]) and _rig.has_bone(hand)):
 				continue
-			var fore := (RigLibrary.vec2(weapon.get("foregrip")) - RigLibrary.vec2(weapon.get("grip"))) * _rig.weapon_scale() if hand == &"hand_back" else Vector2.ZERO
+			var fore := _to_foregrip if hand == &"hand_back" else Vector2.ZERO
 			var delta_to_shoulder: Vector2 = anchor_point + (fore - _rig.hand_grip_offset(hand)).rotated(aim_angle) - _global_pos[chain[0]]
 			var upper_length := _rig.rest(chain[1]).length()
 			var forearm_length := _rig.rest(hand).length()
@@ -1975,7 +2054,7 @@ func _solve_arms(input: RigInput, aim_angle: float) -> void:
 		if minimum <= maximum:
 			reach = clampf(reach, minimum, maximum)
 			if floor_limited:
-				var muzzle_offset := (RigLibrary.vec2(weapon.get("muzzle")) - RigLibrary.vec2(weapon.get("grip"))) * _rig.weapon_scale()
+				var muzzle_offset := _to_muzzle
 				var cleared_max := (_dash_floor - input.crouched_muzzle_clearance - anchor_point.y - muzzle_offset.rotated(aim_angle).y) / aim.y
 				# Stay on the original side of the fully folded elbow to keep both grips planted.
 				var allowed_min := minf(reach, maxf(minimum, folded_elbow_limit))
@@ -2017,7 +2096,7 @@ func _solve_arms(input: RigInput, aim_angle: float) -> void:
 	var guard_pose := clampf(input.shield_pose_weight, 0.0, 1.0) if input.shield_forward else 0.0
 	if guard_pose < 1.0:
 		if input.two_handed and not weapon.is_empty():
-			var offset := (RigLibrary.vec2(weapon.get("foregrip")) - RigLibrary.vec2(weapon.get("grip"))) * _rig.weapon_scale()
+			var offset := _to_foregrip
 			_reach_arm(&"arm_back_upper", &"arm_back_lower", &"hand_back", gun_grip + (offset + input.support_hand - _rig.hand_grip_offset(&"hand_back")).rotated(gun_angle), gun_angle)
 		elif _second_hand_reaches(input, weapon):
 			# 雙手的近戰武器：後手握在桿子上（搆得到才握，不拉長手臂）。
@@ -2619,6 +2698,44 @@ func _set_rotation(bone_name: StringName, value: float) -> void:
 # 4. 次級動態（衣襬、頭髮）
 # ---------------------------------------------------------------------------
 
+## 一個擺動的設定，建立時讀好；每格直接用，不再逐項查字典（NE-581）。
+class SpringTune:
+	var key: StringName
+	var trail: float
+	var lift: float
+	var wind: float
+	var own_wind: bool
+	var wind_rate: float
+	var wind_phase: float
+	var wind_gust: float
+	var rest: float
+	var gain: float
+	var droop: float
+	var stiffness: float
+	var damping: float
+	var low: float
+	var high: float
+	var warps: bool
+
+	func _init(spring_key: StringName, spring: Dictionary) -> void:
+		key = spring_key
+		trail = float(spring.get("trail", 1.0))
+		lift = float(spring.get("lift", 1.0))
+		wind = float(spring.get("wind", 1.0))
+		own_wind = spring.has("wind_rate") or spring.has("wind_phase") or spring.has("wind_gust")
+		wind_rate = float(spring.get("wind_rate", 1.0))
+		wind_phase = float(spring.get("wind_phase", 0.0))
+		wind_gust = float(spring.get("wind_gust", 0.0))
+		rest = float(spring.get("rest", 0.0))
+		gain = float(spring.get("gain", 0.5))
+		droop = float(spring.get("droop", 0.0))
+		stiffness = float(spring.get("stiffness", SPRING_STIFFNESS))
+		damping = float(spring.get("damping", SPRING_DAMPING))
+		low = float(spring.get("min", SPRING_MIN))
+		high = float(spring.get("max", SPRING_MAX))
+		warps = spring.has("warp")
+
+
 func _update_springs(delta: float, v: Vector2, input: RigInput) -> void:
 	# 往前跑時向後飄；下落時被氣流往上掀；上升時下垂。
 	var trail := clampf(v.x / 220.0, -0.4, 1.0) * 0.9
@@ -2627,24 +2744,22 @@ func _update_springs(delta: float, v: Vector2, input: RigInput) -> void:
 	var steps := maxi(1, ceili(delta / (1.0 / 120.0)))
 	var dt := delta / steps
 	var pitch := maxf(0.0, float(_global_angle.get(&"head", 0.0)) - DROOP_FROM) if posture_active() and not input.dead else 0.0
-	for spring in _springs:
-		var bone_name := _spring_key(spring)
+	for spring in _spring_tunes:
+		var bone_name := spring.key
 		var breeze := wind
-		if spring.has("wind_rate") or spring.has("wind_phase") or spring.has("wind_gust"):
-			var rate := float(spring.get("wind_rate", 1.0))
-			var phase := float(spring.get("wind_phase", 0.0))
-			breeze = sin(_time * WIND_RATE * rate + phase) * WIND_AMOUNT
-			breeze += sin(_time * WIND_RATE * rate * WIND_GUST_RATIO + phase * 1.7) * WIND_AMOUNT * float(spring.get("wind_gust", 0.0))
-		var base := trail * float(spring.get("trail", 1.0)) + lift * float(spring.get("lift", 1.0)) + breeze * float(spring.get("wind", 1.0))
+		if spring.own_wind:
+			breeze = sin(_time * WIND_RATE * spring.wind_rate + spring.wind_phase) * WIND_AMOUNT
+			breeze += sin(_time * WIND_RATE * spring.wind_rate * WIND_GUST_RATIO + spring.wind_phase * 1.7) * WIND_AMOUNT * spring.wind_gust
+		var base := trail * spring.trail + lift * spring.lift + breeze * spring.wind
 		if input.dead:
 			base = 0.6
-		var target := float(spring.get("rest", 0.0)) + base * float(spring.get("gain", 0.5))
-		var droop := pitch * float(spring.get("droop", 0.0))
+		var target := spring.rest + base * spring.gain
+		var droop := pitch * spring.droop
 		target -= droop
-		var stiffness := float(spring.get("stiffness", SPRING_STIFFNESS))
-		var damping := float(spring.get("damping", SPRING_DAMPING))
-		var low := float(spring.get("min", SPRING_MIN)) - droop
-		var high := float(spring.get("max", SPRING_MAX))
+		var stiffness := spring.stiffness
+		var damping := spring.damping
+		var low := spring.low - droop
+		var high := spring.high
 		var velocity: float = _spring_velocity[bone_name]
 		var angle: float = _spring_angle[bone_name]
 		for i in steps:
@@ -2655,5 +2770,5 @@ func _update_springs(delta: float, v: Vector2, input: RigInput) -> void:
 				velocity = 0.0
 		_spring_velocity[bone_name] = velocity
 		_spring_angle[bone_name] = angle
-		if spring.has("warp"):
+		if spring.warps:
 			_rig.set_sway(bone_name, angle)

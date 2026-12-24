@@ -208,6 +208,7 @@ const FIST_TIME := 0.12  ## 握起來時手腕轉直要多久
 
 func _init(rig: CharacterRig) -> void:
 	super(rig)
+	_posed_once = false
 	var arms := SoftBody.tuning("arms", rig.skin_id)
 	_wrist_limit = deg_to_rad(clampf(SoftBody.number(arms, "wrist", 50.0, "arms", rig.skin_id), 0.0, 180.0))
 	_fist_limit = minf(_wrist_limit, deg_to_rad(clampf(SoftBody.number(arms, "fist", 50.0, "arms", rig.skin_id), 0.0, 180.0)))

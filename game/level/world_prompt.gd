@@ -253,8 +253,8 @@ func shown_text() -> String:
 
 ## Hidden for lack of space is still eligible for the next layout pass.
 func layout_requested() -> bool:
-	return _rest_left <= 0.0 and enabled and visible and not _already_known() and not _presentation_blocked() and not _display_text.is_empty() \
-			and ((_alpha > 0.0 and not _interaction_superseded()) or _player_near())
+	return _rest_left <= 0.0 and enabled and visible and not _already_known() and not _display_text.is_empty() \
+			and ((_alpha > 0.0 and not _interaction_superseded() and not _presentation_blocked()) or _player_near())
 
 
 ## 沒被推開時文字框在世界座標的矩形。
@@ -319,7 +319,7 @@ func _process(delta: float) -> void:
 		_alpha = 0.0
 		_nudge_target = Vector2.ZERO
 		return
-	var near := enabled and not _already_known() and _player_near()
+	var near := enabled and not _already_known() and _player_near(false)
 	if near and not once.is_empty() and _alpha >= 0.99:
 		_read += delta
 		if _read >= HudRules.timing("board_taught_seconds"):
@@ -371,10 +371,11 @@ func _presentation_blocked() -> bool:
 	return get_tree().paused or GameplayLock.is_locked() or Story.is_cinematic_active() or DialogueLayer.radio_visible()
 
 
-func _player_near() -> bool:
+## blocked：畫面是不是被別的東西佔著；這一格已經確認沒有時傳 false，不必再問一次。
+func _player_near(blocked := _presentation_blocked()) -> bool:
 	# A modal owns interaction; the invitation to start another action should fade
 	# out with the normal prompt animation and return after control is released.
-	if _presentation_blocked():
+	if blocked:
 		return false
 	var player: Node2D = _player_ref.get_ref() as Node2D if _player_ref != null else null
 	if player == null:
