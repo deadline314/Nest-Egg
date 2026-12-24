@@ -3976,10 +3976,10 @@
     "ia_red-library-doors",
     "ia_red-library-fights",
     "ia_red-library-impacts",
-    "oga_27-metal-audio-samples-sfx",
-    "oga_75-cc0-breaking-falling-hit-sfx"
+    "oga_68-workshop-sounds",
+    "oga_metal-clang-sounds"
    ],
-   "volume_db": -5.8,
+   "volume_db": -6.7,
    "note": "NE-629：大錘用錘頭硬吃：悶而重，幾乎沒有餘音"
   },
   "melee_maul_parry": {
@@ -3990,12 +3990,12 @@
    ],
    "pack": [
     "ia_red-library-doors",
-    "ia_red-library-fights",
     "ia_red-library-impacts",
     "ia_red-library-weapons-swords",
+    "oga_68-workshop-sounds",
     "oga_metal-clang-sounds"
    ],
-   "volume_db": -5.2,
+   "volume_db": -6.1,
    "note": "NE-629：大錘完美格擋：錘頭把東西撞回去，鐵塊噹一聲"
   },
   "melee_whip_block": {

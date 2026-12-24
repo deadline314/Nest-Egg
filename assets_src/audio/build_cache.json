@@ -2118,20 +2118,20 @@
    "sha1": "0fa23f4ad8a5f91950975f939b4abdaaa3862575"
   },
   "audio/sfx/melee_maul_block_01.ogg": {
-   "fp": "592ec520e7f297065facd88e8eca26b9bd4f1f4f",
-   "sha1": "4bb5d9097df5bd065175f2ae9cc20d5beae083b7"
+   "fp": "182f2233b3599f649e40ad3035c995ffac1e5637",
+   "sha1": "60ecb798994d414f3bf6562f3a73d47b5042be99"
   },
   "audio/sfx/melee_maul_block_02.ogg": {
-   "fp": "9746bebce0ba9fcc9a0cd9015b40c91cf9c024d5",
-   "sha1": "4323531eb8f9ebdef59e013a9fa3070d7df00abc"
+   "fp": "8cd3a18dfc0ff1d2cc07b0fa3679888663a75038",
+   "sha1": "3c9343ce8bab2c33fbc5495769a561a240e6313b"
   },
   "audio/sfx/melee_maul_block_03.ogg": {
-   "fp": "3d350456177d0becd5323797fde72323e4db3e0a",
-   "sha1": "776b71fe2ea355de7aedfde9c49552d22236f73e"
+   "fp": "bea660544582bfe5bc74df81f5ac13af1c858374",
+   "sha1": "86374e0ac762574b81f2453508efa4a8b9efc185"
   },
   "audio/sfx/melee_maul_block_04.ogg": {
-   "fp": "5cfe946b15456c1048c0f6f23c0fa62d58b82fc7",
-   "sha1": "43c9d1d23fcda7a6507c79603a5b5da787179a31"
+   "fp": "3de62837634df2720e70996bed0fcff96a2de166",
+   "sha1": "ffb7068db9568b9a4dbf55b99f1d33a207ec3328"
   },
   "audio/sfx/melee_maul_hit_01.ogg": {
    "fp": "62f671d7a11ee244a5231fa528403b9c3ff8d989",
@@ -2178,16 +2178,16 @@
    "sha1": "1009ed552c4351a41f12f9561cc007a969b82146"
   },
   "audio/sfx/melee_maul_parry_01.ogg": {
-   "fp": "acb090652f17f5e88f4c62d350337c21495a8248",
-   "sha1": "afef6cf8ebd08b4034f2a2bc8c992aee3c056200"
+   "fp": "176ce3f5c6625aae6987485c8995239a7c84f867",
+   "sha1": "4eab4065ef0ed2f7ac2644d88c8cf101dea85938"
   },
   "audio/sfx/melee_maul_parry_02.ogg": {
-   "fp": "43abee7e18a8181eda18f58ae89761447ed87fe1",
-   "sha1": "fa3a4d7ff99e02a9be5ad06fa8c87b315a04a371"
+   "fp": "3e6d3eab8b0672a798af8f916ea6dc57e2889d06",
+   "sha1": "70b6157596a6ccd36551a227cccb8aa8a9386753"
   },
   "audio/sfx/melee_maul_parry_03.ogg": {
-   "fp": "ad485be0dddf5e55c781b26b0a8356c9ed3400e1",
-   "sha1": "1842ba3c10b789268a0467e9f94140fba1dffe91"
+   "fp": "f7dad50e94a5ead31c0e79b539996de912ca539d",
+   "sha1": "1b6fa3e7dc30f568fd7ebdddba0fbd30f3391d18"
   },
   "audio/sfx/melee_maul_swing_a_01.ogg": {
    "fp": "65f0e8095954fa04d64aaa328893823acde62a85",

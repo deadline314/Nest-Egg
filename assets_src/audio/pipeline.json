@@ -30875,128 +30875,173 @@
   },
   "melee_maul_block": {
    "category": "impact",
-   "volume_db": -5.8,
-   "note": "NE-630：大錘用錘頭硬吃：悶而重，幾乎沒有餘音",
+   "volume_db": -6.7,
+   "note": "NE-630：大錘拄在地上用柄擋：金屬長柄鏗一下，錘頭在地上悶響",
    "variants": [
     {
      "layers": [
+      {
+       "pack": "oga_metal-clang-sounds",
+       "file": "clang - Marker #5.wav",
+       "mode": "raw",
+       "start": 0.05,
+       "fade_in_ms": 1.5,
+       "max_len": 0.2808,
+       "fade_out_ms": 200,
+       "gain_db": 0,
+       "lowpass": 5200,
+       "highpass": 220,
+       "rate": 1.08
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - more metal hammering.wav",
+       "mode": "raw",
+       "start": 0.9934,
+       "fade_in_ms": 1.5,
+       "max_len": 0.104,
+       "fade_out_ms": 100,
+       "gain_db": -4,
+       "lowpass": 5500,
+       "highpass": 300,
+       "rate": 0.8
+      },
       {
        "pack": "ia_red-library-doors",
        "file": "R09-01-Metal Door Slam.mp3",
        "mode": "raw",
        "start": 0.99,
        "fade_in_ms": 1.5,
-       "max_len": 0.247,
-       "fade_out_ms": 180,
-       "gain_db": 0,
-       "lowpass": 1200,
-       "rate": 0.95
-      },
-      {
-       "pack": "oga_27-metal-audio-samples-sfx",
-       "file": "27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_04_44k_32bit_stereo.wav",
-       "mode": "raw",
-       "start": 0.0349,
-       "fade_in_ms": 1.5,
-       "max_len": 0.105,
-       "fade_out_ms": 90.0,
-       "gain_db": -2,
-       "lowpass": 2600,
-       "rate": 0.7
+       "max_len": 0.221,
+       "fade_out_ms": 190,
+       "gain_db": -4,
+       "lowpass": 700,
+       "rate": 0.85,
+       "delay_ms": 18
       },
       {
        "pack": "ia_red-library-fights",
-       "file": "R15-20-Padded Hits.mp3",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
        "mode": "raw",
-       "start": 4.9468,
+       "start": 5.9585,
        "fade_in_ms": 1.5,
-       "max_len": 0.144,
-       "fade_out_ms": 96.0,
-       "gain_db": -3,
+       "max_len": 0.11,
+       "fade_out_ms": 66.0,
+       "gain_db": -6,
        "lowpass": 700,
-       "rate": 0.9
+       "delay_ms": 18
       }
      ],
      "drive_db": 2
     },
     {
      "layers": [
+      {
+       "pack": "oga_metal-clang-sounds",
+       "file": "clang - Marker #7.wav",
+       "mode": "raw",
+       "start": 0.05,
+       "fade_in_ms": 1.5,
+       "max_len": 0.2808,
+       "fade_out_ms": 200,
+       "gain_db": 0,
+       "lowpass": 5200,
+       "highpass": 220,
+       "rate": 1.08
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - more metal hammering.wav",
+       "mode": "raw",
+       "start": 1.6203,
+       "fade_in_ms": 1.5,
+       "max_len": 0.104,
+       "fade_out_ms": 100,
+       "gain_db": -4,
+       "lowpass": 5500,
+       "highpass": 300,
+       "rate": 0.8
+      },
       {
        "pack": "ia_red-library-impacts",
        "file": "R19-29-Banging, Open and Close Large Metal Door.mp3",
        "mode": "raw",
        "start": 0.42,
        "fade_in_ms": 1.5,
-       "max_len": 0.247,
-       "fade_out_ms": 180,
-       "gain_db": 0,
-       "lowpass": 1200,
-       "rate": 0.95
-      },
-      {
-       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
-       "file": "bfh1_metal_hit_04.ogg",
-       "mode": "raw",
-       "start": 0,
-       "fade_in_ms": 1.5,
-       "max_len": 0.105,
-       "fade_out_ms": 90.0,
-       "gain_db": -2,
-       "lowpass": 2600,
-       "rate": 0.7
+       "max_len": 0.221,
+       "fade_out_ms": 190,
+       "gain_db": -4,
+       "lowpass": 700,
+       "rate": 0.85,
+       "delay_ms": 18
       },
       {
        "pack": "ia_red-library-fights",
-       "file": "R15-20-Padded Hits.mp3",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
        "mode": "raw",
-       "start": 3.1399,
+       "start": 7.1098,
        "fade_in_ms": 1.5,
-       "max_len": 0.144,
-       "fade_out_ms": 96.0,
-       "gain_db": -3,
+       "max_len": 0.11,
+       "fade_out_ms": 66.0,
+       "gain_db": -6,
        "lowpass": 700,
-       "rate": 0.9
+       "delay_ms": 18
       }
      ],
      "drive_db": 2
     },
     {
      "layers": [
+      {
+       "pack": "oga_metal-clang-sounds",
+       "file": "clang - Marker #2.wav",
+       "mode": "raw",
+       "start": 0.05,
+       "fade_in_ms": 1.5,
+       "max_len": 0.2808,
+       "fade_out_ms": 200,
+       "gain_db": 0,
+       "lowpass": 5200,
+       "highpass": 220,
+       "rate": 1.08
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - more metal hammering.wav",
+       "mode": "raw",
+       "start": 2.2046,
+       "fade_in_ms": 1.5,
+       "max_len": 0.104,
+       "fade_out_ms": 100,
+       "gain_db": -4,
+       "lowpass": 5500,
+       "highpass": 300,
+       "rate": 0.8
+      },
       {
        "pack": "ia_red-library-impacts",
        "file": "R19-29-Banging, Open and Close Large Metal Door.mp3",
        "mode": "raw",
        "start": 4.14,
        "fade_in_ms": 1.5,
-       "max_len": 0.247,
-       "fade_out_ms": 180,
-       "gain_db": 0,
-       "lowpass": 1200,
-       "rate": 0.95
-      },
-      {
-       "pack": "oga_27-metal-audio-samples-sfx",
-       "file": "27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_09_44k_32bit_stereo.wav",
-       "mode": "raw",
-       "start": 0.01,
-       "fade_in_ms": 1.5,
-       "max_len": 0.105,
-       "fade_out_ms": 90.0,
-       "gain_db": -2,
-       "lowpass": 2600,
-       "rate": 0.7
+       "max_len": 0.221,
+       "fade_out_ms": 190,
+       "gain_db": -4,
+       "lowpass": 700,
+       "rate": 0.85,
+       "delay_ms": 18
       },
       {
        "pack": "ia_red-library-fights",
-       "file": "R15-23-Short, Quick Hits.mp3",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
        "mode": "raw",
-       "start": 7.5658,
+       "start": 9.992,
        "fade_in_ms": 1.5,
-       "max_len": 0.144,
-       "fade_out_ms": 96.0,
-       "gain_db": -3,
+       "max_len": 0.11,
+       "fade_out_ms": 66.0,
+       "gain_db": -6,
        "lowpass": 700,
-       "rate": 0.9
+       "delay_ms": 18
       }
      ],
      "drive_db": 2
@@ -31004,40 +31049,55 @@
     {
      "layers": [
       {
+       "pack": "oga_metal-clang-sounds",
+       "file": "clang - Marker #8.wav",
+       "mode": "raw",
+       "start": 0.05,
+       "fade_in_ms": 1.5,
+       "max_len": 0.2808,
+       "fade_out_ms": 200,
+       "gain_db": 0,
+       "lowpass": 5200,
+       "highpass": 220,
+       "rate": 1.08
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - more metal hammering.wav",
+       "mode": "raw",
+       "start": 2.509,
+       "fade_in_ms": 1.5,
+       "max_len": 0.104,
+       "fade_out_ms": 100,
+       "gain_db": -4,
+       "lowpass": 5500,
+       "highpass": 300,
+       "rate": 0.8
+      },
+      {
        "pack": "ia_red-library-doors",
        "file": "R09-01-Metal Door Slam.mp3",
        "mode": "raw",
        "start": 0.99,
        "fade_in_ms": 1.5,
-       "max_len": 0.247,
-       "fade_out_ms": 180,
-       "gain_db": 0,
-       "lowpass": 1200,
-       "rate": 0.95
-      },
-      {
-       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
-       "file": "bfh1_metal_hit_06.ogg",
-       "mode": "raw",
-       "start": 0,
-       "fade_in_ms": 1.5,
-       "max_len": 0.105,
-       "fade_out_ms": 90.0,
-       "gain_db": -2,
-       "lowpass": 2600,
-       "rate": 0.7
+       "max_len": 0.221,
+       "fade_out_ms": 190,
+       "gain_db": -4,
+       "lowpass": 700,
+       "rate": 0.85,
+       "delay_ms": 18
       },
       {
        "pack": "ia_red-library-fights",
-       "file": "R17-50-Slaps or Smacks.mp3",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
        "mode": "raw",
-       "start": 14.947,
+       "start": 12.9835,
        "fade_in_ms": 1.5,
-       "max_len": 0.144,
-       "fade_out_ms": 96.0,
-       "gain_db": -3,
+       "max_len": 0.11,
+       "fade_out_ms": 66.0,
+       "gain_db": -6,
        "lowpass": 700,
-       "rate": 0.9
+       "delay_ms": 18
       }
      ],
      "drive_db": 2
@@ -31046,34 +31106,35 @@
   },
   "melee_maul_parry": {
    "category": "impact",
-   "volume_db": -5.2,
-   "note": "NE-630：大錘完美格擋：錘頭把東西撞回去，鐵塊噹一聲",
+   "volume_db": -6.1,
+   "note": "NE-630：大錘完美格擋：長柄鏗一聲把東西頂回去，錘頭在地上重重墩一下",
    "variants": [
     {
      "layers": [
-      {
-       "pack": "ia_red-library-impacts",
-       "file": "R19-29-Banging, Open and Close Large Metal Door.mp3",
-       "mode": "raw",
-       "start": 0.42,
-       "fade_in_ms": 1.5,
-       "max_len": 0.27,
-       "fade_out_ms": 210,
-       "gain_db": 0,
-       "lowpass": 1400,
-       "rate": 0.9
-      },
       {
        "pack": "oga_metal-clang-sounds",
        "file": "clang - Marker #5.wav",
        "mode": "raw",
        "start": 0.05,
        "fade_in_ms": 1.5,
-       "max_len": 0.408,
+       "max_len": 0.48,
        "fade_out_ms": 380,
-       "gain_db": -2,
-       "lowpass": 3800,
-       "highpass": 90,
+       "gain_db": 0,
+       "lowpass": 6000,
+       "highpass": 160,
+       "rate": 1.0
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - more metal hammering.wav",
+       "mode": "raw",
+       "start": 0.6912,
+       "fade_in_ms": 1.5,
+       "max_len": 0.136,
+       "fade_out_ms": 120,
+       "gain_db": -3,
+       "lowpass": 6500,
+       "highpass": 300,
        "rate": 0.85
       },
       {
@@ -31089,45 +31150,47 @@
        "highpass": 2600
       },
       {
-       "pack": "ia_red-library-fights",
-       "file": "R15-20-Padded Hits.mp3",
+       "pack": "ia_red-library-impacts",
+       "file": "R19-29-Banging, Open and Close Large Metal Door.mp3",
        "mode": "raw",
-       "start": 3.1399,
+       "start": 0.42,
        "fade_in_ms": 1.5,
-       "max_len": 0.144,
-       "fade_out_ms": 96.0,
+       "max_len": 0.255,
+       "fade_out_ms": 210,
        "gain_db": -3,
-       "lowpass": 700,
-       "rate": 0.9
+       "lowpass": 800,
+       "rate": 0.85,
+       "delay_ms": 25
       }
      ],
      "drive_db": 2
     },
     {
      "layers": [
-      {
-       "pack": "ia_red-library-impacts",
-       "file": "R19-29-Banging, Open and Close Large Metal Door.mp3",
-       "mode": "raw",
-       "start": 4.14,
-       "fade_in_ms": 1.5,
-       "max_len": 0.27,
-       "fade_out_ms": 210,
-       "gain_db": 0,
-       "lowpass": 1400,
-       "rate": 0.9
-      },
       {
        "pack": "oga_metal-clang-sounds",
        "file": "clang - Marker #7.wav",
        "mode": "raw",
        "start": 0.05,
        "fade_in_ms": 1.5,
-       "max_len": 0.408,
+       "max_len": 0.48,
        "fade_out_ms": 380,
-       "gain_db": -2,
-       "lowpass": 3800,
-       "highpass": 90,
+       "gain_db": 0,
+       "lowpass": 6000,
+       "highpass": 160,
+       "rate": 1.0
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - more metal hammering.wav",
+       "mode": "raw",
+       "start": 0.9934,
+       "fade_in_ms": 1.5,
+       "max_len": 0.136,
+       "fade_out_ms": 120,
+       "gain_db": -3,
+       "lowpass": 6500,
+       "highpass": 300,
        "rate": 0.85
       },
       {
@@ -31143,16 +31206,17 @@
        "highpass": 2600
       },
       {
-       "pack": "ia_red-library-fights",
-       "file": "R15-23-Short, Quick Hits.mp3",
+       "pack": "ia_red-library-impacts",
+       "file": "R19-29-Banging, Open and Close Large Metal Door.mp3",
        "mode": "raw",
-       "start": 7.5658,
+       "start": 4.14,
        "fade_in_ms": 1.5,
-       "max_len": 0.144,
-       "fade_out_ms": 96.0,
+       "max_len": 0.255,
+       "fade_out_ms": 210,
        "gain_db": -3,
-       "lowpass": 700,
-       "rate": 0.9
+       "lowpass": 800,
+       "rate": 0.85,
+       "delay_ms": 25
       }
      ],
      "drive_db": 2
@@ -31160,28 +31224,29 @@
     {
      "layers": [
       {
-       "pack": "ia_red-library-doors",
-       "file": "R09-01-Metal Door Slam.mp3",
-       "mode": "raw",
-       "start": 0.99,
-       "fade_in_ms": 1.5,
-       "max_len": 0.27,
-       "fade_out_ms": 210,
-       "gain_db": 0,
-       "lowpass": 1400,
-       "rate": 0.9
-      },
-      {
        "pack": "oga_metal-clang-sounds",
        "file": "clang - Marker #2.wav",
        "mode": "raw",
        "start": 0.05,
        "fade_in_ms": 1.5,
-       "max_len": 0.408,
+       "max_len": 0.48,
        "fade_out_ms": 380,
-       "gain_db": -2,
-       "lowpass": 3800,
-       "highpass": 90,
+       "gain_db": 0,
+       "lowpass": 6000,
+       "highpass": 160,
+       "rate": 1.0
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - more metal hammering.wav",
+       "mode": "raw",
+       "start": 1.6203,
+       "fade_in_ms": 1.5,
+       "max_len": 0.136,
+       "fade_out_ms": 120,
+       "gain_db": -3,
+       "lowpass": 6500,
+       "highpass": 300,
        "rate": 0.85
       },
       {
@@ -31197,16 +31262,17 @@
        "highpass": 2600
       },
       {
-       "pack": "ia_red-library-fights",
-       "file": "R17-50-Slaps or Smacks.mp3",
+       "pack": "ia_red-library-doors",
+       "file": "R09-01-Metal Door Slam.mp3",
        "mode": "raw",
-       "start": 14.947,
+       "start": 0.99,
        "fade_in_ms": 1.5,
-       "max_len": 0.144,
-       "fade_out_ms": 96.0,
+       "max_len": 0.255,
+       "fade_out_ms": 210,
        "gain_db": -3,
-       "lowpass": 700,
-       "rate": 0.9
+       "lowpass": 800,
+       "rate": 0.85,
+       "delay_ms": 25
       }
      ],
      "drive_db": 2

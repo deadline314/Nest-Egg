@@ -1778,12 +1778,12 @@
 | IMP-0247 | 0.3 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_01_44k_32bit_stereo.wav |  | P-WPN-016、P-WPN-017、P-WPN-018、P-WPN-026、P-WPN-035、P-CHR-005、P-CHR-011 |
 | IMP-0248 | 0.7 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_02_44k_32bit_stereo.wav |  |  |
 | IMP-0249 | 0.2 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_03_44k_32bit_stereo.wav |  | P-CHR-005 |
-| IMP-0250 | 0.3 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_04_44k_32bit_stereo.wav |  | P-WPN-060、P-HIT-011、P-HIT-015、P-HIT-025、P-HIT-039、P-HIT-028、P-CHR-005、P-ENV-049、P-ENV-053、P-ENV-065、P-ENV-067、P-ENV-076、P-ENV-105、P-ENV-108 |
+| IMP-0250 | 0.3 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_04_44k_32bit_stereo.wav |  | P-WPN-060、P-HIT-011、P-HIT-015、P-HIT-025、P-HIT-028、P-CHR-005、P-ENV-049、P-ENV-053、P-ENV-065、P-ENV-067、P-ENV-076、P-ENV-105、P-ENV-108 |
 | IMP-0251 | 0.3 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_05_44k_32bit_stereo.wav |  |  |
 | IMP-0252 | 0.3 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_06_44k_32bit_stereo.wav |  | P-WPN-025、P-WPN-035、P-CHR-010、P-CHR-011 |
 | IMP-0253 | 0.9 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_07_44k_32bit_stereo.wav |  | P-CHR-005 |
 | IMP-0254 | 0.8 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_08_44k_32bit_stereo.wav |  | P-CHR-005 |
-| IMP-0255 | 0.2 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_09_44k_32bit_stereo.wav |  | P-WPN-060、P-WPN-061、P-HIT-011、P-HIT-015、P-HIT-025、P-HIT-017、P-HIT-039、P-HIT-028、P-CHR-006、P-ENV-049、P-ENV-053、P-ENV-065、P-ENV-067、P-ENV-076、P-ENV-105、P-ENV-108 |
+| IMP-0255 | 0.2 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_09_44k_32bit_stereo.wav |  | P-WPN-060、P-WPN-061、P-HIT-011、P-HIT-015、P-HIT-025、P-HIT-017、P-HIT-028、P-CHR-006、P-ENV-049、P-ENV-053、P-ENV-065、P-ENV-067、P-ENV-076、P-ENV-105、P-ENV-108 |
 | IMP-0256 | 1.4 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_10_44k_32bit_stereo.wav |  | P-CHR-005 |
 | IMP-0257 | 1.1 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_11_44k_32bit_stereo.wav |  | P-CHR-005 |
 | IMP-0258 | 1.0 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_12_44k_32bit_stereo.wav |  |  |
@@ -1967,9 +1967,9 @@
 | IMP-0436 | 0.2 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_metal_hit_01.ogg | metal hits |  |
 | IMP-0437 | 0.6 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_metal_hit_02.ogg | metal hits | P-CHR-010 |
 | IMP-0438 | 0.5 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_metal_hit_03.ogg | metal hits |  |
-| IMP-0439 | 0.4 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_metal_hit_04.ogg |  | P-WPN-060、P-WPN-061、P-HIT-011、P-HIT-015、P-HIT-025、P-HIT-017、P-HIT-039、P-CHR-006、P-CHR-010、P-ENV-049、P-ENV-053、P-ENV-065、P-ENV-076、P-ENV-105、P-ENV-108 |
+| IMP-0439 | 0.4 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_metal_hit_04.ogg |  | P-WPN-060、P-WPN-061、P-HIT-011、P-HIT-015、P-HIT-025、P-HIT-017、P-CHR-006、P-CHR-010、P-ENV-049、P-ENV-053、P-ENV-065、P-ENV-076、P-ENV-105、P-ENV-108 |
 | IMP-0440 | 0.3 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_metal_hit_05.ogg |  | P-WPN-008、P-WPN-012、P-WPN-026 |
-| IMP-0441 | 0.4 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_metal_hit_06.ogg |  | P-WPN-060、P-WPN-061、P-HIT-011、P-HIT-025、P-HIT-017、P-HIT-039、P-HIT-028、P-CHR-006、P-CHR-010、P-ENV-031、P-ENV-049、P-ENV-053、P-ENV-065、P-ENV-067、P-ENV-108 |
+| IMP-0441 | 0.4 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_metal_hit_06.ogg |  | P-WPN-060、P-WPN-061、P-HIT-011、P-HIT-025、P-HIT-017、P-HIT-028、P-CHR-006、P-CHR-010、P-ENV-031、P-ENV-049、P-ENV-053、P-ENV-065、P-ENV-067、P-ENV-108 |
 | IMP-0442 | 0.5 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_misc_01.ogg |  |  |
 | IMP-0443 | 0.9 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_misc_02.ogg |  |  |
 | IMP-0444 | 0.4 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_misc_03.ogg |  |  |
@@ -2061,13 +2061,13 @@
 | IMP-0530 | 5.4 | oga_metal-clang-sounds／clang - Marker #10.wav |  | P-ENV-107 |
 | IMP-0531 | 5.4 | oga_metal-clang-sounds／clang - Marker #11.wav |  |  |
 | IMP-0532 | 0.1 | oga_metal-clang-sounds／clang - Marker #12.wav |  |  |
-| IMP-0533 | 5.4 | oga_metal-clang-sounds／clang - Marker #2.wav |  | P-HIT-040 |
+| IMP-0533 | 5.4 | oga_metal-clang-sounds／clang - Marker #2.wav |  | P-HIT-039、P-HIT-040 |
 | IMP-0534 | 5.3 | oga_metal-clang-sounds／clang - Marker #3.wav |  |  |
 | IMP-0535 | 10.8 | oga_metal-clang-sounds／clang - Marker #4.wav |  |  |
-| IMP-0536 | 5.4 | oga_metal-clang-sounds／clang - Marker #5.wav |  | P-HIT-040 |
+| IMP-0536 | 5.4 | oga_metal-clang-sounds／clang - Marker #5.wav |  | P-HIT-039、P-HIT-040 |
 | IMP-0537 | 5.4 | oga_metal-clang-sounds／clang - Marker #6.wav |  |  |
-| IMP-0538 | 5.4 | oga_metal-clang-sounds／clang - Marker #7.wav |  | P-HIT-040 |
-| IMP-0539 | 5.4 | oga_metal-clang-sounds／clang - Marker #8.wav |  | P-ENV-107 |
+| IMP-0538 | 5.4 | oga_metal-clang-sounds／clang - Marker #7.wav |  | P-HIT-039、P-HIT-040 |
+| IMP-0539 | 5.4 | oga_metal-clang-sounds／clang - Marker #8.wav |  | P-HIT-039、P-ENV-107 |
 | IMP-0540 | 5.4 | oga_metal-clang-sounds／clang - Marker #9.wav |  | P-ENV-107 |
 | IMP-0541 | 0.7 | oga_metal-impact-sounds／bing1.wav |  |  |
 | IMP-0542 | 2.1 | oga_metal-impact-sounds／bong1.wav |  |  |
@@ -2092,10 +2092,10 @@
 | IMP-0561 | 11.1 | ia_red-library-fights／R15-14-Soft Punches.mp3 |  | P-WPN-039、P-WPN-046、P-WPN-051、P-WPN-066、P-HIT-024、P-HIT-027、P-HIT-029、P-HIT-019、P-CHR-006、P-ENV-057、P-ENV-062 |
 | IMP-0562 | 2.6 | ia_red-library-fights／R15-16-One Slap.flac |  | P-WPN-065、P-WPN-066 |
 | IMP-0563 | 5.3 | ia_red-library-fights／R15-18-Shot or Hit with Debris.mp3 |  |  |
-| IMP-0564 | 14.2 | ia_red-library-fights／R15-20-Padded Hits.mp3 |  | P-WPN-040、P-WPN-055、P-WPN-056、P-WPN-060、P-WPN-061、P-WPN-041、P-HIT-018、P-HIT-039、P-HIT-040、P-HIT-029、P-CHR-022、P-CHR-023、P-ENV-009、P-ENV-060、P-ENV-066、P-ENV-073 |
-| IMP-0565 | 16.2 | ia_red-library-fights／R15-23-Short, Quick Hits.mp3 |  | P-WPN-039、P-WPN-040、P-WPN-051、P-WPN-055、P-WPN-056、P-WPN-060、P-WPN-061、P-WPN-066、P-WPN-041、P-HIT-018、P-HIT-039、P-HIT-040、P-HIT-029、P-HIT-019、P-CHR-022、P-CHR-023、P-CHR-006、P-ENV-009、P-ENV-060、P-ENV-066、P-ENV-069、P-ENV-073 |
+| IMP-0564 | 14.2 | ia_red-library-fights／R15-20-Padded Hits.mp3 |  | P-WPN-040、P-WPN-055、P-WPN-056、P-WPN-060、P-WPN-061、P-WPN-041、P-HIT-018、P-HIT-029、P-CHR-022、P-CHR-023、P-ENV-009、P-ENV-060、P-ENV-066、P-ENV-073 |
+| IMP-0565 | 16.2 | ia_red-library-fights／R15-23-Short, Quick Hits.mp3 |  | P-WPN-039、P-WPN-040、P-WPN-051、P-WPN-055、P-WPN-056、P-WPN-060、P-WPN-061、P-WPN-066、P-WPN-041、P-HIT-018、P-HIT-029、P-HIT-019、P-CHR-022、P-CHR-023、P-CHR-006、P-ENV-009、P-ENV-060、P-ENV-066、P-ENV-069、P-ENV-073 |
 | IMP-0566 | 21.5 | ia_red-library-fights／R17-40-Padded Punches.mp3 |  |  |
-| IMP-0567 | 37.3 | ia_red-library-fights／R17-50-Slaps or Smacks.mp3 |  | P-WPN-040、P-WPN-055、P-WPN-056、P-WPN-060、P-WPN-061、P-WPN-065、P-WPN-066、P-WPN-041、P-HIT-018、P-HIT-039、P-HIT-040、P-HIT-029、P-CHR-022、P-CHR-023、P-ENV-009、P-ENV-066、P-ENV-069 |
+| IMP-0567 | 37.3 | ia_red-library-fights／R17-50-Slaps or Smacks.mp3 |  | P-WPN-040、P-WPN-055、P-WPN-056、P-WPN-060、P-WPN-061、P-WPN-065、P-WPN-066、P-WPN-041、P-HIT-018、P-HIT-029、P-CHR-022、P-CHR-023、P-ENV-009、P-ENV-066、P-ENV-069 |
 | IMP-0568 | 35.4 | ia_red-library-foley-props-5／R27-14-Break Sticks and Twigs.mp3 |  | P-HIT-014、P-ENV-009 |
 | IMP-0569 | 21.1 | ia_red-library-impacts／R27-18-Axe Hits Wood Door.mp3 |  | P-ENV-088、P-ENV-096、P-ENV-103 |
 | IMP-0570 | 15.6 | ia_red-library-impacts／R28-55-Thumps on Large Hollow Wooden Surface.mp3 |  | P-ENV-079、P-ENV-081、P-ENV-082 |
@@ -2517,7 +2517,7 @@
 | ITM-0056 | 4.6 | oga_68-workshop-sounds／workshop/workshop - metal hammering 6.wav |  |  |
 | ITM-0057 | 3.7 | oga_68-workshop-sounds／workshop/workshop - metal hammering 7.wav |  |  |
 | ITM-0058 | 2.5 | oga_68-workshop-sounds／workshop/workshop - metal hammering.wav |  |  |
-| ITM-0059 | 3.5 | oga_68-workshop-sounds／workshop/workshop - more metal hammering.wav |  | P-HIT-007、P-HIT-011、P-HIT-016、P-HIT-018、P-HIT-037、P-HIT-038、P-ENV-056、P-ENV-057、P-ENV-058、P-ENV-066、P-ENV-077、P-ENV-087、P-ENV-091、P-ENV-102、P-ENV-105 |
+| ITM-0059 | 3.5 | oga_68-workshop-sounds／workshop/workshop - more metal hammering.wav |  | P-HIT-007、P-HIT-011、P-HIT-016、P-HIT-018、P-HIT-037、P-HIT-038、P-HIT-039、P-HIT-040、P-ENV-056、P-ENV-057、P-ENV-058、P-ENV-066、P-ENV-077、P-ENV-087、P-ENV-091、P-ENV-102、P-ENV-105 |
 | ITM-0060 | 9.2 | oga_68-workshop-sounds／workshop/workshop - wood hammering.wav |  |  |
 | ITM-0061 | 0.7 | oga_80-cc0-rpg-sfx／book_01.ogg |  | P-ENV-079、P-ENV-081 |
 | ITM-0062 | 0.9 | oga_80-cc0-rpg-sfx／book_02.ogg |  | P-ENV-079、P-ENV-081 |
@@ -4978,7 +4978,7 @@
 | OTH-0062 | 1.7 | ia_red-library-communications／R20-22-1930s Telephone Hang Up.flac |  |  |
 | OTH-0063 | 63.0 | ia_red-library-communications／R20-23-Dial Telephone and listen to rings.mp3 |  | P-ENV-013 |
 | OTH-0064 | 8.0 | ia_red-library-fights／R15-48-Fight Sounds.mp3 |  |  |
-| OTH-0065 | 28.0 | ia_red-library-fights／R24-08-Single Thumps or Whacks.mp3 |  | P-WPN-039、P-WPN-045、P-WPN-046、P-WPN-050、P-WPN-051、P-WPN-066、P-HIT-001、P-HIT-006、P-HIT-024、P-HIT-008、P-HIT-009、P-HIT-010、P-HIT-012、P-HIT-031、P-HIT-016、P-HIT-025、P-HIT-033、P-HIT-034、P-HIT-035、P-HIT-037、P-HIT-041、P-HIT-026、P-HIT-027、P-HIT-028、P-HIT-029、P-HIT-019、P-CHR-006、P-ENV-057、P-ENV-061、P-ENV-062、P-ENV-090 |
+| OTH-0065 | 28.0 | ia_red-library-fights／R24-08-Single Thumps or Whacks.mp3 |  | P-WPN-039、P-WPN-045、P-WPN-046、P-WPN-050、P-WPN-051、P-WPN-066、P-HIT-001、P-HIT-006、P-HIT-024、P-HIT-008、P-HIT-009、P-HIT-010、P-HIT-012、P-HIT-031、P-HIT-016、P-HIT-025、P-HIT-033、P-HIT-034、P-HIT-035、P-HIT-037、P-HIT-039、P-HIT-041、P-HIT-026、P-HIT-027、P-HIT-028、P-HIT-029、P-HIT-019、P-CHR-006、P-ENV-057、P-ENV-061、P-ENV-062、P-ENV-090 |
 | OTH-0066 | 48.7 | ia_red-library-foley-props-1／R12-59-Saddle and Tack Foley.mp3 |  | P-WPN-061、P-HIT-008、P-HIT-019、P-CHR-022、P-CHR-023 |
 | OTH-0067 | 49.5 | ia_red-library-foley-props-1／R16-38-Drawers Open Shut.mp3 |  | P-ENV-082、P-ENV-084、P-ENV-085、P-ENV-086 |
 | OTH-0068 | 26.2 | ia_red-library-foley-props-1／R17-15-General Rustling.mp3 |  |  |
