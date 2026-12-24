@@ -2,7 +2,7 @@ class_name BianPosesScenario
 extends ScenarioBase
 ## 必安在後巷裡站著、撐傘、扛著人、蹲下，兩套衣服各拍一張拉近的圖。
 
-const ZOOM := 5.0
+const ZOOM := 2.7
 const SHOTS := [["stand", "bian"], ["over", "bian"], ["carry", "bian"], ["give", "bian"],
 	["stand", "bian_uncoated"], ["carry", "bian_uncoated"], ["give", "bian_uncoated"]]
 
@@ -48,10 +48,16 @@ func run() -> void:
 				player.global_position = porter.shoulder() + HaulEncounter.HIP
 				player.z_index = WorldLayers.level_actor_z(4)
 			camera.make_current()
-			camera.global_position = porter.global_position + Vector2(4, -42)
+			camera.global_position = porter.global_position + Vector2(4, -46)
 			camera.reset_smoothing()
 			await get_tree().process_frame
 		await capture("%s_%s" % [shot[1], shot[0]])
+		camera.zoom = Vector2.ONE * 8.0
+		for spot: Array in [["hand", porter.actor.hand_contact_global(&"front")], ["far", porter.actor.hand_contact_global(&"back")], ["feet", porter.global_position + Vector2(2, -14)], ["chest", porter.global_position + Vector2(0, -52)]]:
+			camera.global_position = spot[1]
+			await settle(2)
+			await capture("%s_%s_%s" % [shot[1], shot[0], spot[0]])
+		camera.zoom = Vector2.ONE * ZOOM
 		player.shouldered = 0
 		porter.queue_free()
 	await finish()

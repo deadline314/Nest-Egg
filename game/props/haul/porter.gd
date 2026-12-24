@@ -35,6 +35,7 @@ const UMBRELLA := {"whole": ["res://art/environment/scene_props/bian_carry/bian_
 const CLOSED := ["res://art/environment/scene_props/bian_carry/bian_umbrella_closed.png", Rect2(), 10.0]
 const LANTERN_ART := "res://art/environment/scene_props/bian_carry/bian_lantern.png"
 const LANTERN_AT := Vector2(-5.5, -31.0)
+const HANDLE_FROM := 0.845   ## 傘圖從這裡以下是握把
 const LANTERN_WIDTH := 5.45
 const LANTERN_COLOR := Color(1.0, 0.7, 0.36)
 const LANTERN_ENERGY := 0.7
@@ -60,6 +61,7 @@ var plain := false
 
 var _umbrella: Sprite2D
 var _closed: Sprite2D
+var _handle: Sprite2D   ## 握把那一截：夾在手掌與手指後面，拳頭才像包住它
 var _lantern: Sprite2D
 var _light: PointLight2D
 var _body_box: Hurtbox
@@ -82,6 +84,9 @@ func setup(rig_id: String, durability: Dictionary) -> bool:
 	actor.rig.use_level_lighting = true
 	process_priority = 1   # 等演員這一格的手算完，傘才放上去
 	_umbrella = _picture(UMBRELLA["whole"], Vector2(0.4976, 0.887), 7)
+	_handle = _picture([UMBRELLA["whole"][0], Rect2(0.44, HANDLE_FROM, 0.12, 1.0 - HANDLE_FROM), 59.0 * 0.12], Vector2(0.48, (0.887 - HANDLE_FROM) / (1.0 - HANDLE_FROM)), -7)
+	_umbrella.region_enabled = true
+	_umbrella.region_rect = Rect2(Vector2.ZERO, _umbrella.texture.get_size() * Vector2(1.0, HANDLE_FROM))
 	_closed = _picture(CLOSED, Vector2(0.5, 0.1), 7)
 	_closed.hide()
 	_lantern = _picture([LANTERN_ART, Rect2(), LANTERN_WIDTH], Vector2(0.5, 0.035), 6)
@@ -272,6 +277,7 @@ func _process(delta: float) -> void:
 	var hold: StringName = entry["hold"] if _opening <= 0.0 else &""
 	_umbrella.visible = hold != &"" and not plain
 	_closed.visible = hold == &"" and umbrella_whole
+	_handle.visible = _umbrella.visible and umbrella_whole
 	_lantern.visible = not plain
 	var goal := float(entry["tilt"]) * side
 	_tilt = lerp_angle(_tilt, goal, 1.0 - exp(-TURN_SPEED * delta))
@@ -280,6 +286,8 @@ func _process(delta: float) -> void:
 		if at.is_finite():
 			_umbrella.global_position = at
 		_umbrella.rotation = _tilt
+		_handle.global_position = _umbrella.global_position
+		_handle.rotation = _tilt
 	else:
 		# 收起來的傘掛在手肘後面
 		var hip := actor.rig.bone(&"hip")

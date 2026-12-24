@@ -29,6 +29,7 @@
         111.43,
         336.53
       ],
+      "back_inked": true,
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "head": {
@@ -124,8 +125,8 @@
     "coat_tail": {
       "file": "parts/coat_tail.png",
       "size": [
-        223,
-        520
+        219,
+        517
       ],
       "pivot": [
         138.43,
@@ -136,11 +137,11 @@
     "coat_far": {
       "file": "parts/coat_far.png",
       "size": [
-        86,
+        88,
         496
       ],
       "pivot": [
-        -75.57,
+        -73.57,
         13.59
       ],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
