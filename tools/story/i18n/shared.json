@@ -1,35 +1,35 @@
 {
  "接電話亭的電話": {
-  "ja": "電話ボックスの着信に出る",
-  "en": "Answer the Booth Phone"
+  "ja": "電話ボックスの電話に出る",
+  "en": "Answer the phone in the booth"
  },
  "播完以後，電話亭巷的電話響了。": {
-  "ja": "放送の結果が出たあと、電話ボックスの路地で電話が鳴りだした。",
-  "en": "After the broadcast result came in, the phone in the phone alley started ringing."
+  "ja": "放送が終わると、電話ボックス横丁の電話が鳴りだした。",
+  "en": "After the broadcast ended, the phone in Phone Booth Alley started ringing."
  },
  "接了沈望的電話。": {
   "ja": "沈望からの電話に出た。",
   "en": "Shen Wang's call has been answered."
  },
  "到電話亭接沈望的電話，再回當舖。": {
-  "ja": "電話ボックスで沈望からの着信に出てから、質屋へ戻る。",
-  "en": "Answer Shen Wang's call at a phone booth, then go back to the pawnshop.",
+  "ja": "電話ボックスで沈望の電話に出てから、質屋に帰る",
+  "en": "Take Shen Wang's call at the phone booth, then go back to the pawnshop",
   "note": "6.08 目標"
  },
  "回當舖": {
-  "ja": "質屋に戻る",
-  "en": "Back to the Pawnshop"
+  "ja": "質屋に帰る",
+  "en": "Go back to the pawnshop"
  },
  "沈望的電話講完了，先回當舖。": {
-  "ja": "沈望との電話が終わった。凜はまず質屋に戻る。",
-  "en": "The call with Shen Wang is over. Rin is going back to the pawnshop first."
+  "ja": "沈望との電話は終わった。まずは質屋に帰る。",
+  "en": "The call with Shen Wang is over. Go back to the pawnshop."
  },
  "回到當舖了。": {
   "ja": "凜は質屋に戻った。",
   "en": "Rin is back at the pawnshop."
  },
  "從港區廣場回當舖。": {
-  "ja": "港区広場から質屋に戻る。",
-  "en": "Go back to the pawnshop from Harbor Plaza."
+  "ja": "港の広場から質屋に帰る",
+  "en": "Go back to the pawnshop from Harbor Plaza"
  }
 }

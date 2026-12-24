@@ -300,13 +300,13 @@ def _cleanup_battle(source, dispatch):
 def build_spec():
     source = ProductionSource(flag_defaults={})
     source.speakers = {
-        "factory_terminal": {"name": "復原終端", "name_ja": "復元端末", "name_en": "Restoration terminal",
+        "factory_terminal": {"name": "復原終端", "name_ja": "復元端末", "name_en": "Restoration Terminal",
                              "color": "#cad8dd", "portrait": "res://art/portraits/system.png"},
-        "factory_pa": {"name": "廠內廣播", "name_ja": "工場内放送", "name_en": "Factory PA",
+        "factory_pa": {"name": "廠內廣播", "name_ja": "工場の放送", "name_en": "Factory PA",
                        "color": "#e4bd91", "portrait": "res://art/portraits/atropos.png"},
         "linden": {"name": "棠", "name_ja": "棠", "name_en": "Linden",
                    "color": "#c0d3c8", "portrait": "res://art/portraits/linden.png"},
-        "ward_demo": {"name": "護理示範", "name_ja": "看護手順", "name_en": "Ward demonstration",
+        "ward_demo": {"name": "護理示範", "name_ja": "看護のお手本", "name_en": "Nurse's Demonstration",
                       "color": "#c3d7e5", "portrait": "res://art/portraits/system.png"},
         "shift_nurse": {"name": "早班護理員", "name_ja": "早番の看護師", "name_en": "Morning-Shift Nurse",
                         "color": "#a8d0c8", "portrait": "res://art/portraits/nurse.png"},

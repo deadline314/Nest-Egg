@@ -8,7 +8,7 @@ SCARF_SEEN = "ch4_ward_scarf_seen"     # 第六章查名冊時認得出這個床
 
 
 def add_ward_letter(source, dispatch, consent: str, collected: str):
-    source.speakers["ward_letter"] = {"name": "凜讀信", "name_ja": "手紙を読む凜", "name_en": "Rin reading aloud",
+    source.speakers["ward_letter"] = {"name": "凜讀信", "name_ja": "手紙を読む凛", "name_en": "Rin, Reading Aloud",
                         "color": "#e2d5b8", "portrait": "res://art/portraits/rin.png"}
     source.documents[WITNESS_NOTE] = {
         "name": "棠同意抄下的名單", "icon": "doc_stub", "source_actor": "ch4_cabinet",

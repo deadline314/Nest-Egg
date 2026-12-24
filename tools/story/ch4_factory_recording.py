@@ -15,7 +15,7 @@ RECORDING_LINE = "今天也可以重新開始。汐聽得見我的聲音嗎？"
 
 def add_factory_recording(source, dispatch):
     source.speakers["archive_tape"] = {
-        "name": "盤帶錄音", "name_ja": "テープ録音", "name_en": "Reel recording",
+        "name": "盤帶錄音", "name_ja": "録音テープ", "name_en": "Reel Recording",
         "color": "#d5c7a3", "portrait": "res://art/portraits/system.png",
     }
     source.documents[ARCHIVE_INDEX] = {
