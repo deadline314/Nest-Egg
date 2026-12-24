@@ -53,6 +53,7 @@ func run() -> void:
 	await preload("res://tests/helpers/wet_ground_checks.gd").run(self)
 	await preload("res://tests/helpers/weather_audio_checks.gd").run(self)
 	await preload("res://tests/helpers/living_props_checks.gd").run(self)
+	await preload("res://tests/helpers/wall_plate_checks.gd").run(self)
 	await preload("res://tests/helpers/prop_impact_checks.gd").run(self)
 	preload("res://tests/helpers/visual_clutter_checks.gd").run(self)
 	await preload("res://tests/helpers/window_rain_checks.gd").run(self)
@@ -80,7 +81,9 @@ func _test_import_policy(directory: String) -> void:
 		var path := directory.path_join(file)
 		var config := ConfigFile.new()
 		check(config.load(path) == OK, "環境匯入設定可讀：%s" % path)
-		check(config.get_value("params", "compress/mode", -1) == 0, "環境使用無損匯入：%s" % file)
+		# 整條牆的大圖（BG-156）用顯示卡壓縮，其他環境圖無損。
+		var packed := directory.contains("/walls/") and not directory.ends_with("props")
+		check(config.get_value("params", "compress/mode", -1) == (2 if packed else 0), "環境使用%s匯入：%s" % ["顯示卡壓縮" if packed else "無損", file])
 		check(not config.get_value("params", "mipmaps/generate", true), "環境 linear／nearest 取樣不配置未用 mipmaps：%s" % file)
 		if directory.ends_with("materials"):
 			check(config.get_value("params", "process/size_limit", -1) == 0, "區域取樣／視差層保留尺寸：%s" % file)

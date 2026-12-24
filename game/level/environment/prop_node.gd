@@ -40,6 +40,8 @@ var data: PropData
 var flip := false
 ## 站在地上（不是掛著）：底部有髒污。關卡擺放時給。
 var standing := false
+## 在哪一關：那一關的牆整張重畫過的話，擺設也用同一次重畫的圖（WallPlate.prop_texture）。
+var level_id := ""
 ## 關卡擺放的位置（被射斷掉下去之後，存檔仍認得是哪一件）。
 var home := Vector2.ZERO
 
@@ -85,7 +87,7 @@ func _ready() -> void:
 		return
 	add_to_group(GROUP)
 	var size := data.size
-	var tex := LitTextures.load_texture(data.texture, Vector2i(size) * PropData.TEXTURE_SCALE)
+	var tex := LitTextures.load_texture(WallPlate.prop_texture(level_id, data.texture), Vector2i(size) * PropData.TEXTURE_SCALE)
 	var sprite := Sprite2D.new()
 	_sprite = sprite
 	sprite.texture = tex

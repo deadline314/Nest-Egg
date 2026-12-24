@@ -39,6 +39,7 @@ const SCENARIOS := {
 	"handoff_walk": "res://tools/scenarios/handoff_walk_scenario.gd",
 	"plaza_queue": "res://tools/scenarios/plaza_queue_scenario.gd",
 	"stage_plate": "res://tools/scenarios/stage_plate_scenario.gd",
+	"wall_plate": "res://tools/scenarios/wall_plate_scenario.gd",
 	"rain_contact": "res://tools/scenarios/rain_contact_scenario.gd",
 	"wet_ground": "res://tools/scenarios/wet_ground_scenario.gd",
 	"window_rain": "res://tools/scenarios/window_rain_scenario.gd",

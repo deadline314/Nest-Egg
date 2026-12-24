@@ -680,7 +680,7 @@ static func level_texture_candidates(data: LevelData) -> Dictionary[String, bool
 		for entry in data.load_props():
 			var prop := PropLibrary.find_in(StringName(str(entry["id"])), dirs)
 			if prop != null:
-				_add_candidates(candidates, prop.texture)
+				_add_candidates(candidates, WallPlate.prop_texture(String(data.id), prop.texture))
 		for zone in theme.zones:
 			if zone == null:
 				continue
@@ -688,7 +688,7 @@ static func level_texture_candidates(data: LevelData) -> Dictionary[String, bool
 				for path in [zone.material.body, zone.material.top, zone.material.side]:
 					_add_candidates(candidates, path)
 			for facade in zone.facades:
-				if facade != null:
+				if facade != null and not WallPlate.exists(String(data.id)):  # 整張背景由 WallPlate 照鏡頭位置載入
 					for list in [facade.ground, facade.body, facade.cap]:
 						for path in list:
 							_add_candidates(candidates, path)

@@ -63,7 +63,9 @@ func setup(walls: BackWall, panel_width: float, p_strength: float) -> void:
 		if modules.is_empty():
 			_add(Rect2(col * panel_width, top, panel_width, bottom - top), top, bottom, "", share)
 		for module: Dictionary in modules:
-			_add(module["rect"], top, bottom, str(module["path"]), share)
+			# 整張背景重畫過的關卡（WallPlate）不再載入小貼圖：整塊都是牆的直接照範圍蓋，只有屋頂那幾張還要照透明度。
+			var solid: bool = walls.plate != null and BackWallGeometry._opaque_wall_rect(module) == module["rect"]
+			_add(module["rect"], top, bottom, "" if solid else str(module["path"]), share)
 	for piece in _pieces:
 		bounds = piece["rect"] if bounds.size == Vector2.ZERO else bounds.merge(piece["rect"])
 	if _shader == null:

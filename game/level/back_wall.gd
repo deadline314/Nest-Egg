@@ -39,6 +39,9 @@ var _theme: EnvironmentTheme
 ## 每一欄的立面模組（由下往上）：{ "rect": Rect2, "path": String }。只在有立面主題時使用。
 var _col_modules: Array[Array] = []
 var geometry := BackWallGeometry.new()
+## 這一關的 id：有整張重畫的背景（WallPlate）就用它，空字串或沒有圖就一格一格畫立面。
+var plate_id := ""
+var plate: WallPlate
 var _glow: _FacadeGlow
 ## 畫過的貼圖要自己留著：繪製指令只記貼圖的編號、不算「有人在用」，沒留著的話釋放用不到的貼圖時（BG-32）
 ## 會被放掉，整面牆變成白色方塊。值可以是 null（沒有發光層）。
@@ -84,7 +87,11 @@ func setup(layout: LevelLayout, p_seed := 1, theme: EnvironmentTheme = null) -> 
 	_facade_top = geometry.facade_top
 	_ground = geometry.ground
 	_col_modules = geometry.modules
-	build_chunks(Rect2(Vector2.ZERO, size))
+	plate = WallPlate.open(plate_id, self)
+	if plate != null:
+		add_child(plate)
+	else:
+		build_chunks(Rect2(Vector2.ZERO, size))
 	if not _col_modules.is_empty():
 		var glow := _FacadeGlow.new()
 		glow.name = "FacadeGlow"
@@ -107,7 +114,7 @@ func setup(layout: LevelLayout, p_seed := 1, theme: EnvironmentTheme = null) -> 
 		light.name = "StreetLight"
 		light.position = source["at"]
 		add_child(light, true)
-	if not interior_rects.is_empty():
+	if plate == null and not interior_rects.is_empty():
 		var inside := _InteriorBacks.new()
 		inside.name = "InteriorBacks"
 		inside.walls = self

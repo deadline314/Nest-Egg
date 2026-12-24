@@ -111,6 +111,9 @@ def apply_policy(check: bool = False) -> int:
             f'[deps]\n\nsource_file="res://{image.relative_to(ROOT).as_posix()}"\n\n[params]\n'
         )
         params = dict(policy["params"])
+        for pattern, extra in policy.get("params_by_pattern", {}).items():
+            if fnmatch.fnmatch(image.relative_to(ART).as_posix(), pattern):
+                params.update(extra)
         # A scoped build must use the same category as a full pipeline run.
         scale = policy["resolution_scale_by_directory"].get(image.relative_to(ROOT / "art/environment").parts[0], 1.0)
         if any(fnmatch.fnmatch(image.name, pattern) for pattern in policy.get("preserve_resolution_patterns", [])):

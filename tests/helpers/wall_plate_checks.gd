@@ -1,0 +1,57 @@
+extends RefCounted
+## 整張重畫的背牆（BG-156）：圖對得上現在的關卡、每一塊立面都蓋得到、只留鏡頭附近的塊、對不上就退回小貼圖。
+
+
+static func run(s: TestSuite) -> void:
+	for file in DirAccess.get_files_at(WallPlate.DIR):
+		if file.ends_with(".json"):
+			await _check_level(s, file.get_basename())
+	s.check(not WallPlate.exists("no_such_level") and not WallPlate.exists(""), "a level without a repainted wall keeps its small wall pictures")
+
+
+static func _check_level(s: TestSuite, id: String) -> void:
+	var data := load("res://data/levels/%s.tres" % id) as LevelData
+	s.check(data != null, "%s: the repainted wall belongs to a level" % id)
+	var walls := _walls(data, id)
+	s.check(walls.plate != null, "%s: the repainted wall matches the level (repaint it with tools/assets/wall_plate.py after moving walls)" % id)
+	if walls.plate == null:
+		walls.free()
+		return
+	var plate := walls.plate
+	var bare := 0
+	for modules: Array in walls.geometry.modules:
+		for module: Dictionary in modules:
+			var middle := (BackWallGeometry._opaque_wall_rect(module) as Rect2).get_center()
+			if not plate._cells.any(func(cell: WallPlate._Cell) -> bool: return cell.rect.has_point(middle)):
+				bare += 1
+	s.check(bare == 0, "%s: every wall piece is on the repainted wall (%d missing)" % [id, bare])
+	for cell in plate._cells:
+		s.check(RigLibrary.texture_size(cell.path) == cell.rect.size * WallPlate.PX, "%s has the size of its place" % cell.path)
+	s.check(walls.get_children().all(func(child: Node) -> bool: return not child is ChunkedDrawer._Chunk), "%s: the small wall pictures are not drawn as well" % id)
+	var view := SubViewport.new()
+	view.size = Vector2i(334, 188)
+	s.runner.add_child(view)
+	view.add_child(walls)
+	var most := 0
+	for x in range(0, int(walls._layout.pixel_size().x), 160):
+		view.canvas_transform = Transform2D(0.0, Vector2(-x, -walls._layout.pixel_size().y * 0.7))
+		plate._process(0.0)
+		var seen := Rect2(Vector2(x, walls._layout.pixel_size().y * 0.7), view.size)
+		s.check(plate._cells.all(func(cell: WallPlate._Cell) -> bool: return cell.texture != null or not cell.rect.intersects(seen)), "%s: everything on screen at x %d is there" % [id, x])
+		most = maxi(most, plate.held())
+	s.check(most < plate._cells.size(), "%s: only the pieces near the camera are kept (%d of %d)" % [id, most, plate._cells.size()])
+	view.queue_free()
+	var moved := _walls(data, "")
+	moved.geometry.modules[0][0]["rect"] = Rect2(1, 1, 64, 64)
+	s.check(WallPlate.fingerprint(moved) != WallPlate.fingerprint(walls), "%s: moving a wall piece makes the repainted wall out of date" % id)
+	moved.free()
+	await s.runner.get_tree().process_frame
+
+
+static func _walls(data: LevelData, plate_id: String) -> BackWall:
+	var layout := LevelBuilder.parse(data)
+	var walls := BackWall.new()
+	walls.plate_id = plate_id
+	walls.interior_rects = BackWall.interior_from_layout(data.load_layout_value("interior_backs"), layout.tile_size, plate_id)
+	walls.setup(layout, hash(data.id), data.environment)
+	return walls
