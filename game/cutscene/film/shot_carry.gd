@@ -88,7 +88,7 @@ func _show(t: float) -> void:
 	var nods: Array = EATERS.map(func(eater: Array) -> Vector2: return Vector2(1.5 * sin(t * 0.9 + eater[1]), 4.0 * maxf(0.0, sin(t * 1.25 + eater[1] * 2.0))))
 	tune(_street, {"clock": t, "nudge_by": nods})
 	var flicker := 1.0 + 0.06 * sin(t * 11.0) * sin(t * 3.1) - 0.25 * smoothstep(0.985, 1.0, sin(t * 1.7 + 0.6))
-	_bulb.modulate.a = 0.26 * flicker
+	_bulb.modulate.a = 0.06 * flicker
 	var x := walker_x(t)
 	var near_stall := smoothstep(620.0, 250.0, absf(x - 430.0))
 	for rig: Node2D in [_man, _mirror]:
@@ -100,9 +100,9 @@ func _show(t: float) -> void:
 	tune(_group, {"line": line, "depth": 0.13 * zoom, "clock": t})
 	var flame := 0.9 + 0.1 * sin(t * 9.0 + 1.0) * sin(t * 4.3)
 	_lantern.position = _man.position + _man.place(&"lantern", Vector2(741, 625))
-	_lantern.modulate.a = 0.34 * flame
+	_lantern.modulate.a = 0.10 * flame
 	_spill.position = Vector2(_lantern.position.x + 4.0, WATER + 62.0 + 3.0 * sin(t * 2.0))
-	_spill.modulate.a = 0.34 * flame
+	_spill.modulate.a = 0.12 * flame
 
 
 func _paint_far(canvas: Node2D, t: float) -> void:

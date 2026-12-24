@@ -58,7 +58,7 @@ static func tune(sprite: CanvasItem, values: Dictionary) -> void:
 		(sprite.material as ShaderMaterial).set_shader_parameter(key, values[key])
 
 
-## 圓形的光（相加）。
+## 圓形的光（相加）。遊戲用線性色彩相加，透明度 0.05～0.1 就已經看得見。
 func lamp(parent: Node, at: Vector2, radius: Vector2, color: Color) -> Sprite2D:
 	var fade := Gradient.new()
 	fade.offsets = PackedFloat32Array([0.0, 0.25, 0.55, 1.0])

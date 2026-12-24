@@ -41,4 +41,4 @@ func _show(t: float) -> void:
 	_hold.scale = Vector2.ONE * SIZE * (1.0 + 0.02 * t)
 	_hold.position = AT + Vector2(3.0 * sin(t * 0.9), lerpf(260.0, 0.0, rise) + 4.0 * sin(t * 1.5) + 620.0 * lower)
 	_hold.rotation = 0.03 * (1.0 - rise) + 0.006 * sin(t * 1.2) - 0.08 * lower
-	_shaft.modulate.a = 0.08 + 0.16 * lower
+	_shaft.modulate.a = 0.02 + 0.05 * lower

@@ -55,8 +55,8 @@ func _show(t: float) -> void:
 	var aim := Vector2(lerpf(860.0, 940.0, up), lerpf(600.0, 520.0, up))
 	_camera.position = (FRAME * 0.5 - aim * zoom).clamp(FRAME - FRAME * zoom, Vector2.ZERO)
 	tune(_street, {"clock": t})
-	_bulb.modulate.a = 0.22 * (1.0 + 0.06 * sin(t * 11.0) * sin(t * 3.1))
-	_shaft.modulate.a = 0.10 + 0.14 * up + 0.015 * sin(t * 1.3)
+	_bulb.modulate.a = 0.05 * (1.0 + 0.06 * sin(t * 11.0) * sin(t * 3.1))
+	_shaft.modulate.a = 0.02 + 0.05 * up + 0.004 * sin(t * 1.3)
 	var bow := 0.42 * (1.0 - up) - 0.02 * sin(PI * clampf((t - 2.5) / 0.6, 0.0, 1.0))
 	var breath := sin(t * 1.5)
 	_head.rotation = bow
@@ -67,8 +67,8 @@ func _show(t: float) -> void:
 	tune(_tail, {"nudge_by": [Vector2(60.0 * (late - bow) + 7.0 * sin(t * 1.2 - 0.8), 0.0), Vector2(8.0 * sin(t * 1.2 - 1.5), 0.0)]})
 	var glow := sole_light(t) * SOLE_TOP
 	_sole.modulate = Color(glow, glow, glow, 1.0)
-	_halo.modulate.a = 0.20 * glow
-	_spill.modulate.a = 0.42 * glow
+	_halo.modulate.a = 0.05 * glow
+	_spill.modulate.a = 0.15 * glow
 
 
 func _paint_far(canvas: Node2D, t: float) -> void:

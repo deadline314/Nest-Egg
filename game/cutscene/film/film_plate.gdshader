@@ -16,6 +16,10 @@ uniform vec2 blur_centre = vec2(0.5);
 uniform vec3 tint = vec3(1.0);
 uniform float stripes = 0.0;        // 1＝當倒影用：碎成橫條，越遠越淡
 
+varying vec4 ink;                    // 節點自己的顏色；fragment 的 COLOR 已經乘過貼圖，不能再乘一次
+
+void vertex() { ink = COLOR; }
+
 float hash(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
 float noise(vec2 p) {
 	vec2 i = floor(p), f = fract(p);
@@ -65,5 +69,5 @@ void fragment() {
 		float cut = noise(vec2(at.x * 0.03 + clock * 0.3, at.y * 0.16 + clock * 1.3)) + 0.4 * noise(vec2(at.x * 0.09, at.y * 0.4 - clock));
 		c.a *= mix(1.0, smoothstep(0.45, 0.85, cut), stripes);
 	}
-	COLOR = c * COLOR;
+	COLOR = c * ink;
 }

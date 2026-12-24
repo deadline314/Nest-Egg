@@ -42,7 +42,7 @@ func _show(t: float) -> void:
 	tune(_street, {"clock": t})
 	var glow := sole_light(t) * SOLE_TOP
 	_soles.modulate = Color(glow, glow, glow)
-	_halo.modulate.a = 0.12 * glow
+	_halo.modulate.a = 0.03 * glow
 	# 漂過來時越來越慢，最後輕輕撞一下停住
 	var came := 1.0 - pow(1.0 - clampf(t / 2.7, 0.0, 1.0), 2.0)
 	var afloat := Vector2(lerpf(-60.0, REST.x, came) - 9.0 * sin(clampf((t - 2.6) / 0.7, 0.0, 1.0) * PI), LANE + 3.0 * sin(t * 1.9))
