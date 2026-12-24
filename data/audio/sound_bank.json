@@ -4028,6 +4028,226 @@
    ],
    "volume_db": -6.0,
    "note": "NE-629：鞭子完美格擋：鞭繩一抖，脆響一聲把東西抽開"
+  },
+  "umbrella_open": {
+   "files": [
+    "res://audio/sfx/umbrella_open_01.ogg",
+    "res://audio/sfx/umbrella_open_02.ogg",
+    "res://audio/sfx/umbrella_open_03.ogg"
+   ],
+   "pack": [
+    "oga_12-wet-towel-hittingfallingpunching-floor-sounds",
+    "oga_40-cc0-water-splash-slime-sfx",
+    "oga_equipment-clicks-iii",
+    "oga_sound-effects-pack"
+   ],
+   "volume_db": -3.6,
+   "note": "NE-634：大黑傘撐開：扣子一鬆，厚布一下繃緊，布上的水甩出去"
+  },
+  "umbrella_close": {
+   "files": [
+    "res://audio/sfx/umbrella_close_01.ogg",
+    "res://audio/sfx/umbrella_close_02.ogg",
+    "res://audio/sfx/umbrella_close_03.ogg"
+   ],
+   "pack": [
+    "ia_red-library-fights",
+    "ia_red-library-foley-props-2",
+    "oga_40-cc0-water-splash-slime-sfx",
+    "oga_equipment-clicks-iii"
+   ],
+   "volume_db": -8.4,
+   "note": "NE-634：大黑傘收起來：濕布一褶一褶收回去，扣上，滴兩滴水"
+  },
+  "umbrella_hit": {
+   "files": [
+    "res://audio/sfx/umbrella_hit_01.ogg",
+    "res://audio/sfx/umbrella_hit_02.ogg",
+    "res://audio/sfx/umbrella_hit_03.ogg",
+    "res://audio/sfx/umbrella_hit_04.ogg",
+    "res://audio/sfx/umbrella_hit_05.ogg",
+    "res://audio/sfx/umbrella_hit_06.ogg"
+   ],
+   "pack": [
+    "ia_red-library-fights",
+    "oga_40-cc0-water-splash-slime-sfx",
+    "oga_40-wet-towel-clubpoundhitattack-sounds"
+   ],
+   "volume_db": -5.6,
+   "note": "NE-634：子彈打在撐開的濕傘布上：悶一聲，布凹進去，水濺開；沒有金屬聲"
+  },
+  "umbrella_break": {
+   "files": [
+    "res://audio/sfx/umbrella_break_01.ogg",
+    "res://audio/sfx/umbrella_break_02.ogg",
+    "res://audio/sfx/umbrella_break_03.ogg"
+   ],
+   "pack": [
+    "ia_red-library-foley-props-2",
+    "ia_red-library-foley-props-5",
+    "oga_12-wet-towel-hittingfallingpunching-floor-sounds",
+    "oga_40-cc0-water-splash-slime-sfx",
+    "oga_fantasy-sound-effects-tinysized-sfx",
+    "oga_fantasy-weapons-and-apparel-sfx-library"
+   ],
+   "volume_db": -3.5,
+   "note": "NE-634：大黑傘被打壞：兩三根傘骨折斷，濕布裂開，整面塌下來"
+  },
+  "umbrella_glide": {
+   "files": [
+    "res://audio/sfx/umbrella_glide_01.ogg",
+    "res://audio/sfx/umbrella_glide_02.ogg",
+    "res://audio/sfx/umbrella_glide_03.ogg"
+   ],
+   "pack": [
+    "oga_12-wet-towel-hittingfallingpunching-floor-sounds",
+    "oga_sound-effects-pack",
+    "oga_wind-whoosh-loop"
+   ],
+   "volume_db": -7.7,
+   "note": "NE-634：撐著傘從屋頂飄下來：風灌進傘布，布一下一下鼓起來，1.3 秒收在落地"
+  },
+  "haul_lift": {
+   "files": [
+    "res://audio/sfx/haul_lift_01.ogg",
+    "res://audio/sfx/haul_lift_02.ogg",
+    "res://audio/sfx/haul_lift_03.ogg",
+    "res://audio/sfx/haul_lift_04.ogg"
+   ],
+   "pack": [
+    "ia_red-library-fights",
+    "ia_red-library-foley-props-2",
+    "oga_40-wet-towel-clubpoundhitattack-sounds",
+    "oga_fantasy-weapons-and-apparel-sfx-library"
+   ],
+   "volume_db": -3.7,
+   "note": "NE-634：老鬼把人扛上肩：濕衣服擠在一起，重量壓上來"
+  },
+  "haul_set_down": {
+   "files": [
+    "res://audio/sfx/haul_set_down_01.ogg",
+    "res://audio/sfx/haul_set_down_02.ogg",
+    "res://audio/sfx/haul_set_down_03.ogg",
+    "res://audio/sfx/haul_set_down_04.ogg"
+   ],
+   "pack": [
+    "fs_cc0-steps-concrete",
+    "fs_cc0-steps-wet",
+    "ia_red-library-foley-props-2"
+   ],
+   "volume_db": -8.4,
+   "note": "NE-634：老鬼把人放下：兩隻鞋跟一前一後輕輕碰到濕地，衣服鬆開"
+  },
+  "rope_swing": {
+   "files": [
+    "res://audio/sfx/rope_swing_01.ogg",
+    "res://audio/sfx/rope_swing_02.ogg",
+    "res://audio/sfx/rope_swing_03.ogg"
+   ],
+   "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+   "volume_db": -4.4,
+   "note": "NE-634：繩圈在頭上轉：低低的呼、呼聲，一圈 0.42 秒，跟畫面上的圈同步"
+  },
+  "rope_throw": {
+   "files": [
+    "res://audio/sfx/rope_throw_01.ogg",
+    "res://audio/sfx/rope_throw_02.ogg",
+    "res://audio/sfx/rope_throw_03.ogg"
+   ],
+   "pack": [
+    "ia_red-library-foley-props-2",
+    "oga_12-wet-towel-hittingfallingpunching-floor-sounds",
+    "oga_40-cc0-water-splash-slime-sfx",
+    "oga_swish-bamboo-stick-weapon-swhoshes"
+   ],
+   "volume_db": -6.7,
+   "note": "NE-634：繩圈貼著濕地拋出去：呼一聲，繩子在水上刷過去，圈子落定"
+  },
+  "rope_catch": {
+   "files": [
+    "res://audio/sfx/rope_catch_01.ogg",
+    "res://audio/sfx/rope_catch_02.ogg",
+    "res://audio/sfx/rope_catch_03.ogg"
+   ],
+   "pack": [
+    "ia_red-library-foley-props-2",
+    "oga_40-cc0-water-splash-slime-sfx",
+    "oga_40-wet-towel-clubpoundhitattack-sounds",
+    "oga_fantasy-weapons-and-apparel-sfx-library"
+   ],
+   "volume_db": -4.8,
+   "note": "NE-634：繩圈套緊、把人拉過去：繩子勒住腳踝，鞋子在濕地上滑過去"
+  },
+  "smoke_tin": {
+   "files": [
+    "res://audio/sfx/smoke_tin_01.ogg",
+    "res://audio/sfx/smoke_tin_02.ogg",
+    "res://audio/sfx/smoke_tin_03.ogg"
+   ],
+   "pack": [
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_27-metal-audio-samples-sfx",
+    "oga_40-cc0-water-splash-slime-sfx",
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "oga_compressed-gas-leak-sfx",
+    "oga_flare-ignition"
+   ],
+   "volume_db": -9.0,
+   "note": "NE-634：鐵皮煙罐掉在濕地上，彈兩下，嘶嘶地慢慢冒煙，不是噴出來的"
+  },
+  "coat_wet_off": {
+   "files": [
+    "res://audio/sfx/coat_wet_off_01.ogg",
+    "res://audio/sfx/coat_wet_off_02.ogg"
+   ],
+   "pack": [
+    "ia_red-library-foley-props-2",
+    "oga_12-wet-towel-hittingfallingpunching-floor-sounds",
+    "oga_40-cc0-water-splash-slime-sfx"
+   ],
+   "volume_db": -6.4,
+   "note": "NE-634：脫下淋濕的長外套：布黏著手臂，拉開一邊、再一邊，整件沉沉地甩下來，滴水"
+  },
+  "key_drop": {
+   "files": [
+    "res://audio/sfx/key_drop_01.ogg",
+    "res://audio/sfx/key_drop_02.ogg",
+    "res://audio/sfx/key_drop_03.ogg"
+   ],
+   "pack": [
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_40-cc0-water-splash-slime-sfx"
+   ],
+   "volume_db": -6.7,
+   "note": "NE-634：一把鑰匙掉在濕地上：叮一下，彈一次，壓在水裡"
+  },
+  "key_set": {
+   "files": [
+    "res://audio/sfx/key_set_01.ogg",
+    "res://audio/sfx/key_set_02.ogg"
+   ],
+   "pack": [
+    "ia_red-library-fights",
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_40-cc0-water-splash-slime-sfx"
+   ],
+   "volume_db": -9.4,
+   "note": "NE-634：一把鑰匙輕輕放在濕地上：很小的一聲，手指先碰到"
+  },
+  "whistle_snatch": {
+   "files": [
+    "res://audio/sfx/whistle_snatch_01.ogg",
+    "res://audio/sfx/whistle_snatch_02.ogg",
+    "res://audio/sfx/whistle_snatch_03.ogg"
+   ],
+   "pack": [
+    "ia_red-library-foley-props-2",
+    "oga_31-pings-and-metal-filing-sounds",
+    "oga_80-cc0-rpg-sfx",
+    "oga_fantasy-weapons-and-apparel-sfx-library"
+   ],
+   "volume_db": -6.8,
+   "note": "NE-634：從老鬼腰上扯走銅哨子：衣服被拉一下，短鍊子繃直，斷開叮一聲"
   }
  }
 }

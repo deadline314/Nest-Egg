@@ -1061,6 +1061,30 @@
      "volume_db": 0
     }
    ]
+  },
+  "umbrella_hit": {
+   "_說明": "NE-634 子彈打在撐開的濕傘布上",
+   "priority": 4,
+   "layers": [
+    {
+     "sounds": [
+      "umbrella_hit"
+     ],
+     "pitch": [
+      0.97,
+      1.03
+     ],
+     "volume_db": 0.0,
+     "volume_range": [
+      -1.5,
+      0.0
+     ]
+    }
+   ],
+   "limit": {
+    "count": 3,
+    "window": 0.12
+   }
   }
  }
 }

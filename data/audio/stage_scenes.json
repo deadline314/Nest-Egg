@@ -2455,6 +2455,75 @@
     "gap": 0.8
    },
    "tip": "擋兩下，第三下是完美格擋"
+  },
+  "haul_umbrella": {
+   "name": "老鬼：大黑傘",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "umbrella_open",
+     "umbrella_close",
+     "umbrella_glide",
+     "umbrella_break"
+    ],
+    "gap": 1.7
+   },
+   "tip": "依序：撐開、收起、撐著飄下來、被打壞"
+  },
+  "haul_carry": {
+   "name": "老鬼：扛走與放下",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "haul_lift",
+     "whistle_snatch",
+     "key_drop",
+     "haul_set_down",
+     "key_set"
+    ],
+    "gap": 1.1
+   },
+   "tip": "依序：扛上肩、扯走哨子、鑰匙掉下、把人放下、鑰匙輕輕放回來"
+  },
+  "haul_rope": {
+   "name": "老鬼：繩圈",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "rope_swing",
+     "rope_throw",
+     "rope_catch"
+    ],
+    "gap": 0.8
+   },
+   "tip": "依序：在頭上轉、拋出、套緊拉過去"
+  },
+  "haul_smoke_coat": {
+   "name": "老鬼：煙罐與外套",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "smoke_tin",
+     "coat_wet_off"
+    ],
+    "gap": 3.2
+   },
+   "tip": "依序：煙罐落地冒煙、脫下濕外套"
+  },
+  "hit_canopy": {
+   "name": "子彈打在濕傘布上",
+   "group": "命中",
+   "action": "shoot_target",
+   "params": {
+    "material": "canopy",
+    "weapon": "rifle",
+    "shots": 3
+   },
+   "tip": "步槍打在濕傘布材質的靶上，聽悶聲加一點水花，沒有金屬聲"
   }
  },
  "slots": {
@@ -3445,6 +3514,51 @@
   ],
   "P-HIT-042": [
    "melee_guard_whip"
+  ],
+  "P-ENV-110": [
+   "haul_umbrella"
+  ],
+  "P-ENV-111": [
+   "haul_umbrella"
+  ],
+  "P-ENV-113": [
+   "haul_umbrella"
+  ],
+  "P-ENV-112": [
+   "haul_umbrella"
+  ],
+  "P-ENV-114": [
+   "haul_carry"
+  ],
+  "P-ENV-123": [
+   "haul_carry"
+  ],
+  "P-ENV-121": [
+   "haul_carry"
+  ],
+  "P-ENV-115": [
+   "haul_carry"
+  ],
+  "P-ENV-122": [
+   "haul_carry"
+  ],
+  "P-ENV-116": [
+   "haul_rope"
+  ],
+  "P-ENV-117": [
+   "haul_rope"
+  ],
+  "P-ENV-118": [
+   "haul_rope"
+  ],
+  "P-ENV-119": [
+   "haul_smoke_coat"
+  ],
+  "P-ENV-120": [
+   "haul_smoke_coat"
+  ],
+  "P-HIT-043": [
+   "hit_canopy"
   ]
  }
 }

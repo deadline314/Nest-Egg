@@ -12,6 +12,7 @@
   "wet":      {"puff": {"cell": "dust", "length": 20, "life": 0.32, "alpha": 0.7, "tint": "#9fb2c4"}, "chips": {"count": 4, "size": 1.5, "speed": 160, "color": "#4c5058"}, "sparks": {"count": 2, "speed": 220, "life": 0.12, "color": "#ffcf8a"}, "mark": {"cell": "scar_concrete", "size": 6.5}, "sound": "mat_wet", "melee": {"kick": 0.34, "drag": 0.05, "freeze": 0.85, "sparks": 0.6}},
   "dirt":     {"puff": {"cell": "dust", "length": 24, "life": 0.5, "alpha": 0.85, "tint": "#7d6a55"}, "chips": {"count": 5, "size": 1.5, "speed": 130, "color": "#4f4236"}, "sound": "mat_dirt", "melee": {"kick": 0.14, "drag": 0.08, "freeze": 1, "sparks": 0.2}},
   "water":    {"puff": {"cell": "splash", "length": 20, "life": 0.38, "alpha": 0.9, "tint": "#cfe0ea", "upright": true}, "sound": "mat_water"},
+  "canopy":   {"puff": {"cell": "splash", "length": 13, "life": 0.3, "alpha": 0.6, "tint": "#aebccb"}, "sound": "umbrella_hit", "melee": {"kick": 0.08, "drag": 0.06, "freeze": 0.8, "sparks": 0.1}},
   "energy":   {"puff": {"cell": "flash_energy_short", "length": 18, "life": 0.12, "alpha": 0.9, "tint": "#58dcff", "light": true}, "sparks": {"count": 6, "speed": 280, "life": 0.24, "color": "#44e8ff"}, "flare": 12, "sound": "mat_energy", "melee": {"kick": 0.26, "drag": 0.045, "freeze": 0.9, "sparks": 1}},
   "player":   {"puff": {"cell": "dust", "length": 14, "life": 0.24, "alpha": 0.6, "tint": "#6b1216"}, "sparks": {"count": 4, "speed": 240, "life": 0.2, "color": "projectile"}, "sound": ""}
  },

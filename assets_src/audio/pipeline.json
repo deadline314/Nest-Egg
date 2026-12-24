@@ -31728,6 +31728,3213 @@
      "drive_db": 2
     }
    ]
+  },
+  "umbrella_open": {
+   "category": "foley",
+   "volume_db": -3.6,
+   "note": "NE-634：大黑傘撐開：扣子一鬆，厚布一下繃緊，布上的水甩出去",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_equipment-clicks-iii",
+       "file": "equipment_clicks3.wav",
+       "mode": "raw",
+       "start": 2.8042,
+       "fade_in_ms": 1.5,
+       "max_len": 0.048,
+       "fade_out_ms": 36.0,
+       "gain_db": -9,
+       "lowpass": 5000,
+       "rate": 0.8
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Cloth, Rustle/320138__owlstorm__blanket-movement-2.wav",
+       "mode": "raw",
+       "start": 0.8594,
+       "fade_in_ms": 1.5,
+       "max_len": 0.192,
+       "fade_out_ms": 160,
+       "gain_db": 0,
+       "lowpass": 3500,
+       "highpass": 90,
+       "rate": 0.8,
+       "delay_ms": 70
+      },
+      {
+       "pack": "oga_12-wet-towel-hittingfallingpunching-floor-sounds",
+       "file": "wet_towel_on_floor/wet_towel_on_floor-01.flac",
+       "mode": "raw",
+       "start": 0.0009,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1872,
+       "fade_out_ms": 190,
+       "gain_db": -1,
+       "lowpass": 3000,
+       "highpass": 80,
+       "rate": 0.72,
+       "delay_ms": 74
+      },
+      {
+       "pack": "oga_40-cc0-water-splash-slime-sfx",
+       "file": "splash_06.ogg",
+       "mode": "raw",
+       "start": 0.0178,
+       "fade_in_ms": 6,
+       "max_len": 0.34,
+       "fade_out_ms": 250,
+       "gain_db": -8,
+       "lowpass": 7500,
+       "highpass": 700,
+       "delay_ms": 105
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_equipment-clicks-iii",
+       "file": "equipment_clicks3.wav",
+       "mode": "raw",
+       "start": 1.4785,
+       "fade_in_ms": 1.5,
+       "max_len": 0.048,
+       "fade_out_ms": 36.0,
+       "gain_db": -9,
+       "lowpass": 5000,
+       "rate": 0.8
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Cloth, Rustle/320144__owlstorm__blanket-movement-6.wav",
+       "mode": "raw",
+       "start": 0.35,
+       "fade_in_ms": 1.5,
+       "max_len": 0.192,
+       "fade_out_ms": 160,
+       "gain_db": 0,
+       "lowpass": 3500,
+       "highpass": 90,
+       "rate": 0.8,
+       "delay_ms": 70
+      },
+      {
+       "pack": "oga_12-wet-towel-hittingfallingpunching-floor-sounds",
+       "file": "wet_towel_on_floor/wet_towel_on_floor-04.flac",
+       "mode": "raw",
+       "start": 0.0048,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1872,
+       "fade_out_ms": 190,
+       "gain_db": -1,
+       "lowpass": 3000,
+       "highpass": 80,
+       "rate": 0.72,
+       "delay_ms": 74
+      },
+      {
+       "pack": "oga_40-cc0-water-splash-slime-sfx",
+       "file": "splash_13.ogg",
+       "mode": "raw",
+       "start": 0.0347,
+       "fade_in_ms": 6,
+       "max_len": 0.34,
+       "fade_out_ms": 250,
+       "gain_db": -8,
+       "lowpass": 7500,
+       "highpass": 700,
+       "delay_ms": 105
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_equipment-clicks-iii",
+       "file": "equipment_clicks3.wav",
+       "mode": "raw",
+       "start": 0.8858,
+       "fade_in_ms": 1.5,
+       "max_len": 0.048,
+       "fade_out_ms": 36.0,
+       "gain_db": -9,
+       "lowpass": 5000,
+       "rate": 0.8
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Cloth, Rustle/320137__owlstorm__blanket-movement-1.wav",
+       "mode": "raw",
+       "start": 1.62,
+       "fade_in_ms": 1.5,
+       "max_len": 0.192,
+       "fade_out_ms": 160,
+       "gain_db": 0,
+       "lowpass": 3500,
+       "highpass": 90,
+       "rate": 0.8,
+       "delay_ms": 70
+      },
+      {
+       "pack": "oga_12-wet-towel-hittingfallingpunching-floor-sounds",
+       "file": "wet_towel_on_floor/wet_towel_on_floor-06.flac",
+       "mode": "raw",
+       "start": 0.0026,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1872,
+       "fade_out_ms": 190,
+       "gain_db": -1,
+       "lowpass": 3000,
+       "highpass": 80,
+       "rate": 0.72,
+       "delay_ms": 74
+      },
+      {
+       "pack": "oga_40-cc0-water-splash-slime-sfx",
+       "file": "splash_15.ogg",
+       "mode": "raw",
+       "start": 0.0614,
+       "fade_in_ms": 6,
+       "max_len": 0.34,
+       "fade_out_ms": 250,
+       "gain_db": -8,
+       "lowpass": 7500,
+       "highpass": 700,
+       "delay_ms": 105
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "umbrella_close": {
+   "category": "foley",
+   "volume_db": -8.4,
+   "note": "NE-634：大黑傘收起來：濕布一褶一褶收回去，扣上，滴兩滴水",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-14-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 5.4331,
+       "fade_in_ms": 15,
+       "max_len": 0.297,
+       "fade_out_ms": 180,
+       "gain_db": 0,
+       "lowpass": 4500,
+       "highpass": 110,
+       "rate": 0.9
+      },
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-14-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 16.7473,
+       "fade_in_ms": 10,
+       "max_len": 0.247,
+       "fade_out_ms": 150,
+       "gain_db": -4,
+       "lowpass": 4500,
+       "highpass": 110,
+       "rate": 0.95,
+       "delay_ms": 210
+      },
+      {
+       "pack": "oga_equipment-clicks-iii",
+       "file": "equipment_clicks3.wav",
+       "mode": "raw",
+       "start": 1.4785,
+       "fade_in_ms": 1.5,
+       "max_len": 0.045,
+       "fade_out_ms": 36.0,
+       "gain_db": -3,
+       "lowpass": 4500,
+       "rate": 0.75,
+       "delay_ms": 450
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 5.9585,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 54.0,
+       "gain_db": -6,
+       "lowpass": 800,
+       "delay_ms": 452
+      },
+      {
+       "pack": "oga_40-cc0-water-splash-slime-sfx",
+       "file": "splash_09.ogg",
+       "mode": "raw",
+       "start": 0.0115,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 54.0,
+       "gain_db": -13,
+       "lowpass": 5000,
+       "delay_ms": 600
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-14-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 10.9424,
+       "fade_in_ms": 15,
+       "max_len": 0.297,
+       "fade_out_ms": 180,
+       "gain_db": 0,
+       "lowpass": 4500,
+       "highpass": 110,
+       "rate": 0.9
+      },
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-14-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 1.4151,
+       "fade_in_ms": 10,
+       "max_len": 0.247,
+       "fade_out_ms": 150,
+       "gain_db": -4,
+       "lowpass": 4500,
+       "highpass": 110,
+       "rate": 0.95,
+       "delay_ms": 210
+      },
+      {
+       "pack": "oga_equipment-clicks-iii",
+       "file": "equipment_clicks3.wav",
+       "mode": "raw",
+       "start": 0.8858,
+       "fade_in_ms": 1.5,
+       "max_len": 0.045,
+       "fade_out_ms": 36.0,
+       "gain_db": -3,
+       "lowpass": 4500,
+       "rate": 0.75,
+       "delay_ms": 450
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 7.1098,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 54.0,
+       "gain_db": -6,
+       "lowpass": 800,
+       "delay_ms": 452
+      },
+      {
+       "pack": "oga_40-cc0-water-splash-slime-sfx",
+       "file": "splash_10.ogg",
+       "mode": "raw",
+       "start": 0.0255,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 54.0,
+       "gain_db": -13,
+       "lowpass": 5000,
+       "delay_ms": 600
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-14-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 16.1953,
+       "fade_in_ms": 15,
+       "max_len": 0.297,
+       "fade_out_ms": 180,
+       "gain_db": 0,
+       "lowpass": 4500,
+       "highpass": 110,
+       "rate": 0.9
+      },
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-13-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 28.2943,
+       "fade_in_ms": 10,
+       "max_len": 0.247,
+       "fade_out_ms": 150,
+       "gain_db": -4,
+       "lowpass": 4500,
+       "highpass": 110,
+       "rate": 0.95,
+       "delay_ms": 210
+      },
+      {
+       "pack": "oga_equipment-clicks-iii",
+       "file": "equipment_clicks3.wav",
+       "mode": "raw",
+       "start": 3.2821,
+       "fade_in_ms": 1.5,
+       "max_len": 0.045,
+       "fade_out_ms": 36.0,
+       "gain_db": -3,
+       "lowpass": 4500,
+       "rate": 0.75,
+       "delay_ms": 450
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 9.992,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 54.0,
+       "gain_db": -6,
+       "lowpass": 800,
+       "delay_ms": 452
+      },
+      {
+       "pack": "oga_40-cc0-water-splash-slime-sfx",
+       "file": "splash_12.ogg",
+       "mode": "raw",
+       "start": 0.0544,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 54.0,
+       "gain_db": -13,
+       "lowpass": 5000,
+       "delay_ms": 600
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "umbrella_hit": {
+   "category": "impact",
+   "volume_db": -5.6,
+   "note": "NE-634：子彈打在撐開的濕傘布上：悶一聲，布凹進去，水濺開；沒有金屬聲",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_40-wet-towel-clubpoundhitattack-sounds",
+       "file": "wet_towel_on_body/wet_towel_on_body-13.flac",
+       "mode": "raw",
+       "start": 0.001,
+       "fade_in_ms": 1.5,
+       "max_len": 0.104,
+       "fade_out_ms": 90,
+       "gain_db": 0,
+       "lowpass": 2600,
+       "highpass": 90,
+       "rate": 0.8
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 5.9585,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 54.0,
+       "gain_db": -3,
+       "lowpass": 900
+      },
+      {
+       "pack": "oga_40-cc0-water-splash-slime-sfx",
+       "file": "splash_06.ogg",
+       "mode": "raw",
+       "start": 0.0178,
+       "fade_in_ms": 1.5,
+       "max_len": 0.17,
+       "fade_out_ms": 130,
+       "gain_db": -8,
+       "lowpass": 7500,
+       "highpass": 1000,
+       "delay_ms": 8
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_40-wet-towel-clubpoundhitattack-sounds",
+       "file": "wet_towel_on_body/wet_towel_on_body-29.flac",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.104,
+       "fade_out_ms": 90,
+       "gain_db": 0,
+       "lowpass": 2600,
+       "highpass": 90,
+       "rate": 0.8
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 7.1098,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 54.0,
+       "gain_db": -3,
+       "lowpass": 900
+      },
+      {
+       "pack": "oga_40-cc0-water-splash-slime-sfx",
+       "file": "splash_13.ogg",
+       "mode": "raw",
+       "start": 0.0347,
+       "fade_in_ms": 1.5,
+       "max_len": 0.17,
+       "fade_out_ms": 130,
+       "gain_db": -8,
+       "lowpass": 7500,
+       "highpass": 1000,
+       "delay_ms": 8
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_40-wet-towel-clubpoundhitattack-sounds",
+       "file": "wet_towel_on_body/wet_towel_on_body-14.flac",
+       "mode": "raw",
+       "start": 0.01,
+       "fade_in_ms": 1.5,
+       "max_len": 0.104,
+       "fade_out_ms": 90,
+       "gain_db": 0,
+       "lowpass": 2600,
+       "highpass": 90,
+       "rate": 0.8
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 9.992,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 54.0,
+       "gain_db": -3,
+       "lowpass": 900
+      },
+      {
+       "pack": "oga_40-cc0-water-splash-slime-sfx",
+       "file": "splash_15.ogg",
+       "mode": "raw",
+       "start": 0.0614,
+       "fade_in_ms": 1.5,
+       "max_len": 0.17,
+       "fade_out_ms": 130,
+       "gain_db": -8,
+       "lowpass": 7500,
+       "highpass": 1000,
+       "delay_ms": 8
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_40-wet-towel-clubpoundhitattack-sounds",
+       "file": "wet_towel_on_body/wet_towel_on_body-33.flac",
+       "mode": "raw",
+       "start": 0.001,
+       "fade_in_ms": 1.5,
+       "max_len": 0.104,
+       "fade_out_ms": 90,
+       "gain_db": 0,
+       "lowpass": 2600,
+       "highpass": 90,
+       "rate": 0.8
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 12.9835,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 54.0,
+       "gain_db": -3,
+       "lowpass": 900
+      },
+      {
+       "pack": "oga_40-cc0-water-splash-slime-sfx",
+       "file": "splash_08.ogg",
+       "mode": "raw",
+       "start": 0.0383,
+       "fade_in_ms": 1.5,
+       "max_len": 0.17,
+       "fade_out_ms": 130,
+       "gain_db": -8,
+       "lowpass": 7500,
+       "highpass": 1000,
+       "delay_ms": 8
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_40-wet-towel-clubpoundhitattack-sounds",
+       "file": "wet_towel_on_body/wet_towel_on_body-25.flac",
+       "mode": "raw",
+       "start": 0.006,
+       "fade_in_ms": 1.5,
+       "max_len": 0.104,
+       "fade_out_ms": 90,
+       "gain_db": 0,
+       "lowpass": 2600,
+       "highpass": 90,
+       "rate": 0.8
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 14.7545,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 54.0,
+       "gain_db": -3,
+       "lowpass": 900
+      },
+      {
+       "pack": "oga_40-cc0-water-splash-slime-sfx",
+       "file": "splash_06.ogg",
+       "mode": "raw",
+       "start": 0.0178,
+       "fade_in_ms": 1.5,
+       "max_len": 0.17,
+       "fade_out_ms": 130,
+       "gain_db": -8,
+       "lowpass": 7500,
+       "highpass": 1000,
+       "delay_ms": 8
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_40-wet-towel-clubpoundhitattack-sounds",
+       "file": "wet_towel_on_body/wet_towel_on_body-37.flac",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.104,
+       "fade_out_ms": 90,
+       "gain_db": 0,
+       "lowpass": 2600,
+       "highpass": 90,
+       "rate": 0.8
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 23.158,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 54.0,
+       "gain_db": -3,
+       "lowpass": 900
+      },
+      {
+       "pack": "oga_40-cc0-water-splash-slime-sfx",
+       "file": "splash_13.ogg",
+       "mode": "raw",
+       "start": 0.0347,
+       "fade_in_ms": 1.5,
+       "max_len": 0.17,
+       "fade_out_ms": 130,
+       "gain_db": -8,
+       "lowpass": 7500,
+       "highpass": 1000,
+       "delay_ms": 8
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "umbrella_break": {
+   "category": "foley",
+   "volume_db": -3.5,
+   "note": "NE-634：大黑傘被打壞：兩三根傘骨折斷，濕布裂開，整面塌下來",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-foley-props-5",
+       "file": "R27-14-Break Sticks and Twigs.mp3",
+       "mode": "raw",
+       "start": 0.3344,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1368,
+       "fade_out_ms": 120,
+       "gain_db": 0,
+       "lowpass": 6000,
+       "highpass": 150,
+       "rate": 0.72
+      },
+      {
+       "pack": "ia_red-library-foley-props-5",
+       "file": "R27-14-Break Sticks and Twigs.mp3",
+       "mode": "raw",
+       "start": 6.2114,
+       "fade_in_ms": 1.5,
+       "max_len": 0.12,
+       "fade_out_ms": 100,
+       "gain_db": -5,
+       "lowpass": 6000,
+       "highpass": 150,
+       "rate": 0.8,
+       "delay_ms": 95
+      },
+      {
+       "pack": "oga_fantasy-sound-effects-tinysized-sfx",
+       "file": "sfx-cc0/cover-paper-tear-01.wav",
+       "mode": "raw",
+       "start": 0.25,
+       "fade_in_ms": 8,
+       "max_len": 0.258,
+       "fade_out_ms": 250,
+       "gain_db": -3,
+       "lowpass": 3800,
+       "highpass": 150,
+       "rate": 0.6,
+       "delay_ms": 50
+      },
+      {
+       "pack": "oga_12-wet-towel-hittingfallingpunching-floor-sounds",
+       "file": "wet_towel_on_floor/wet_towel_on_floor-01.flac",
+       "mode": "raw",
+       "start": 0.0009,
+       "fade_in_ms": 1.5,
+       "max_len": 0.21,
+       "fade_out_ms": 200,
+       "gain_db": -1,
+       "lowpass": 2200,
+       "rate": 0.7,
+       "delay_ms": 20
+      },
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-14-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 5.4331,
+       "fade_in_ms": 1.5,
+       "max_len": 0.264,
+       "fade_out_ms": 220,
+       "gain_db": -5,
+       "lowpass": 3000,
+       "highpass": 100,
+       "rate": 0.8,
+       "delay_ms": 330
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/sword-knife-clash-13.wav",
+       "mode": "raw",
+       "start": 0.0214,
+       "fade_in_ms": 1.5,
+       "max_len": 0.077,
+       "fade_out_ms": 66.0,
+       "gain_db": -15,
+       "lowpass": 4000,
+       "rate": 0.7,
+       "delay_ms": 430
+      },
+      {
+       "pack": "oga_40-cc0-water-splash-slime-sfx",
+       "file": "splash_13.ogg",
+       "mode": "raw",
+       "start": 0.0347,
+       "fade_in_ms": 1.5,
+       "max_len": 0.32,
+       "fade_out_ms": 230,
+       "gain_db": -11,
+       "lowpass": 7000,
+       "highpass": 700,
+       "delay_ms": 350
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-foley-props-5",
+       "file": "R27-14-Break Sticks and Twigs.mp3",
+       "mode": "raw",
+       "start": 3.8266,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1368,
+       "fade_out_ms": 120,
+       "gain_db": 0,
+       "lowpass": 6000,
+       "highpass": 150,
+       "rate": 0.72
+      },
+      {
+       "pack": "ia_red-library-foley-props-5",
+       "file": "R27-14-Break Sticks and Twigs.mp3",
+       "mode": "raw",
+       "start": 9.3723,
+       "fade_in_ms": 1.5,
+       "max_len": 0.12,
+       "fade_out_ms": 100,
+       "gain_db": -5,
+       "lowpass": 6000,
+       "highpass": 150,
+       "rate": 0.8,
+       "delay_ms": 95
+      },
+      {
+       "pack": "oga_fantasy-sound-effects-tinysized-sfx",
+       "file": "sfx-cc0/cover-paper-tear-02.wav",
+       "mode": "raw",
+       "start": 0.5,
+       "fade_in_ms": 8,
+       "max_len": 0.258,
+       "fade_out_ms": 250,
+       "gain_db": -3,
+       "lowpass": 3800,
+       "highpass": 150,
+       "rate": 0.6,
+       "delay_ms": 50
+      },
+      {
+       "pack": "oga_12-wet-towel-hittingfallingpunching-floor-sounds",
+       "file": "wet_towel_on_floor/wet_towel_on_floor-04.flac",
+       "mode": "raw",
+       "start": 0.0048,
+       "fade_in_ms": 1.5,
+       "max_len": 0.21,
+       "fade_out_ms": 200,
+       "gain_db": -1,
+       "lowpass": 2200,
+       "rate": 0.7,
+       "delay_ms": 20
+      },
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-14-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 10.9424,
+       "fade_in_ms": 1.5,
+       "max_len": 0.264,
+       "fade_out_ms": 220,
+       "gain_db": -5,
+       "lowpass": 3000,
+       "highpass": 100,
+       "rate": 0.8,
+       "delay_ms": 330
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/sword-knife-clash-14.wav",
+       "mode": "raw",
+       "start": 0.0347,
+       "fade_in_ms": 1.5,
+       "max_len": 0.077,
+       "fade_out_ms": 66.0,
+       "gain_db": -15,
+       "lowpass": 4000,
+       "rate": 0.7,
+       "delay_ms": 430
+      },
+      {
+       "pack": "oga_40-cc0-water-splash-slime-sfx",
+       "file": "splash_15.ogg",
+       "mode": "raw",
+       "start": 0.0614,
+       "fade_in_ms": 1.5,
+       "max_len": 0.32,
+       "fade_out_ms": 230,
+       "gain_db": -11,
+       "lowpass": 7000,
+       "highpass": 700,
+       "delay_ms": 350
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-foley-props-5",
+       "file": "R27-14-Break Sticks and Twigs.mp3",
+       "mode": "raw",
+       "start": 6.2114,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1368,
+       "fade_out_ms": 120,
+       "gain_db": 0,
+       "lowpass": 6000,
+       "highpass": 150,
+       "rate": 0.72
+      },
+      {
+       "pack": "ia_red-library-foley-props-5",
+       "file": "R27-14-Break Sticks and Twigs.mp3",
+       "mode": "raw",
+       "start": 11.3492,
+       "fade_in_ms": 1.5,
+       "max_len": 0.12,
+       "fade_out_ms": 100,
+       "gain_db": -5,
+       "lowpass": 6000,
+       "highpass": 150,
+       "rate": 0.8,
+       "delay_ms": 95
+      },
+      {
+       "pack": "oga_fantasy-sound-effects-tinysized-sfx",
+       "file": "sfx-cc0/cover-paper-tear-01.wav",
+       "mode": "raw",
+       "start": 0.5,
+       "fade_in_ms": 8,
+       "max_len": 0.258,
+       "fade_out_ms": 250,
+       "gain_db": -3,
+       "lowpass": 3800,
+       "highpass": 150,
+       "rate": 0.6,
+       "delay_ms": 50
+      },
+      {
+       "pack": "oga_12-wet-towel-hittingfallingpunching-floor-sounds",
+       "file": "wet_towel_on_floor/wet_towel_on_floor-06.flac",
+       "mode": "raw",
+       "start": 0.0026,
+       "fade_in_ms": 1.5,
+       "max_len": 0.21,
+       "fade_out_ms": 200,
+       "gain_db": -1,
+       "lowpass": 2200,
+       "rate": 0.7,
+       "delay_ms": 20
+      },
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-14-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 16.1953,
+       "fade_in_ms": 1.5,
+       "max_len": 0.264,
+       "fade_out_ms": 220,
+       "gain_db": -5,
+       "lowpass": 3000,
+       "highpass": 100,
+       "rate": 0.8,
+       "delay_ms": 330
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/sword-knife-clash-15.wav",
+       "mode": "raw",
+       "start": 0.0125,
+       "fade_in_ms": 1.5,
+       "max_len": 0.077,
+       "fade_out_ms": 66.0,
+       "gain_db": -15,
+       "lowpass": 4000,
+       "rate": 0.7,
+       "delay_ms": 430
+      },
+      {
+       "pack": "oga_40-cc0-water-splash-slime-sfx",
+       "file": "splash_08.ogg",
+       "mode": "raw",
+       "start": 0.0383,
+       "fade_in_ms": 1.5,
+       "max_len": 0.32,
+       "fade_out_ms": 230,
+       "gain_db": -11,
+       "lowpass": 7000,
+       "highpass": 700,
+       "delay_ms": 350
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "umbrella_glide": {
+   "category": "foley",
+   "volume_db": -7.7,
+   "note": "NE-634：撐著傘從屋頂飄下來：風灌進傘布，布一下一下鼓起來，1.3 秒收在落地",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_wind-whoosh-loop",
+       "file": "wind woosh loop.ogg",
+       "mode": "raw",
+       "start": 0.9,
+       "fade_in_ms": 220,
+       "max_len": 1.105,
+       "fade_out_ms": 380,
+       "gain_db": -7,
+       "lowpass": 1500,
+       "highpass": 90,
+       "rate": 0.85
+      },
+      {
+       "pack": "oga_12-wet-towel-hittingfallingpunching-floor-sounds",
+       "file": "wet_towel_on_floor/wet_towel_on_floor-01.flac",
+       "mode": "raw",
+       "start": 0.0009,
+       "fade_in_ms": 12,
+       "max_len": 0.1428,
+       "fade_out_ms": 150,
+       "gain_db": -2,
+       "lowpass": 1900,
+       "highpass": 80,
+       "rate": 0.68,
+       "delay_ms": 90
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Cloth, Rustle/320144__owlstorm__blanket-movement-6.wav",
+       "mode": "raw",
+       "start": 0.35,
+       "fade_in_ms": 12,
+       "max_len": 0.1428,
+       "fade_out_ms": 150,
+       "gain_db": -4,
+       "lowpass": 1900,
+       "highpass": 80,
+       "rate": 0.68,
+       "delay_ms": 355
+      },
+      {
+       "pack": "oga_12-wet-towel-hittingfallingpunching-floor-sounds",
+       "file": "wet_towel_on_floor/wet_towel_on_floor-06.flac",
+       "mode": "raw",
+       "start": 0.0026,
+       "fade_in_ms": 12,
+       "max_len": 0.1428,
+       "fade_out_ms": 150,
+       "gain_db": -1,
+       "lowpass": 1900,
+       "highpass": 80,
+       "rate": 0.68,
+       "delay_ms": 540
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Cloth, Rustle/320137__owlstorm__blanket-movement-1.wav",
+       "mode": "raw",
+       "start": 0.4201,
+       "fade_in_ms": 12,
+       "max_len": 0.1428,
+       "fade_out_ms": 150,
+       "gain_db": -4,
+       "lowpass": 1900,
+       "highpass": 80,
+       "rate": 0.68,
+       "delay_ms": 815
+      },
+      {
+       "pack": "oga_12-wet-towel-hittingfallingpunching-floor-sounds",
+       "file": "wet_towel_on_floor/wet_towel_on_floor-10.flac",
+       "mode": "raw",
+       "start": 0.0013,
+       "fade_in_ms": 12,
+       "max_len": 0.1428,
+       "fade_out_ms": 150,
+       "gain_db": -6,
+       "lowpass": 1900,
+       "highpass": 80,
+       "rate": 0.68,
+       "delay_ms": 1075
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_wind-whoosh-loop",
+       "file": "wind woosh loop.ogg",
+       "mode": "raw",
+       "start": 2.5,
+       "fade_in_ms": 220,
+       "max_len": 1.105,
+       "fade_out_ms": 380,
+       "gain_db": -7,
+       "lowpass": 1500,
+       "highpass": 90,
+       "rate": 0.85
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Cloth, Rustle/320144__owlstorm__blanket-movement-6.wav",
+       "mode": "raw",
+       "start": 0.35,
+       "fade_in_ms": 12,
+       "max_len": 0.1428,
+       "fade_out_ms": 150,
+       "gain_db": -2,
+       "lowpass": 1900,
+       "highpass": 80,
+       "rate": 0.68,
+       "delay_ms": 115
+      },
+      {
+       "pack": "oga_12-wet-towel-hittingfallingpunching-floor-sounds",
+       "file": "wet_towel_on_floor/wet_towel_on_floor-06.flac",
+       "mode": "raw",
+       "start": 0.0026,
+       "fade_in_ms": 12,
+       "max_len": 0.1428,
+       "fade_out_ms": 150,
+       "gain_db": -4,
+       "lowpass": 1900,
+       "highpass": 80,
+       "rate": 0.68,
+       "delay_ms": 310
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Cloth, Rustle/320137__owlstorm__blanket-movement-1.wav",
+       "mode": "raw",
+       "start": 0.4201,
+       "fade_in_ms": 12,
+       "max_len": 0.1428,
+       "fade_out_ms": 150,
+       "gain_db": -1,
+       "lowpass": 1900,
+       "highpass": 80,
+       "rate": 0.68,
+       "delay_ms": 560
+      },
+      {
+       "pack": "oga_12-wet-towel-hittingfallingpunching-floor-sounds",
+       "file": "wet_towel_on_floor/wet_towel_on_floor-10.flac",
+       "mode": "raw",
+       "start": 0.0013,
+       "fade_in_ms": 12,
+       "max_len": 0.1428,
+       "fade_out_ms": 150,
+       "gain_db": -4,
+       "lowpass": 1900,
+       "highpass": 80,
+       "rate": 0.68,
+       "delay_ms": 840
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Cloth, Rustle/320138__owlstorm__blanket-movement-2.wav",
+       "mode": "raw",
+       "start": 0.8594,
+       "fade_in_ms": 12,
+       "max_len": 0.1428,
+       "fade_out_ms": 150,
+       "gain_db": -6,
+       "lowpass": 1900,
+       "highpass": 80,
+       "rate": 0.68,
+       "delay_ms": 1030
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_wind-whoosh-loop",
+       "file": "wind woosh loop.ogg",
+       "mode": "raw",
+       "start": 4.1,
+       "fade_in_ms": 220,
+       "max_len": 1.105,
+       "fade_out_ms": 380,
+       "gain_db": -7,
+       "lowpass": 1500,
+       "highpass": 90,
+       "rate": 0.85
+      },
+      {
+       "pack": "oga_12-wet-towel-hittingfallingpunching-floor-sounds",
+       "file": "wet_towel_on_floor/wet_towel_on_floor-06.flac",
+       "mode": "raw",
+       "start": 0.0026,
+       "fade_in_ms": 12,
+       "max_len": 0.1428,
+       "fade_out_ms": 150,
+       "gain_db": -2,
+       "lowpass": 1900,
+       "highpass": 80,
+       "rate": 0.68,
+       "delay_ms": 70
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Cloth, Rustle/320137__owlstorm__blanket-movement-1.wav",
+       "mode": "raw",
+       "start": 0.4201,
+       "fade_in_ms": 12,
+       "max_len": 0.1428,
+       "fade_out_ms": 150,
+       "gain_db": -4,
+       "lowpass": 1900,
+       "highpass": 80,
+       "rate": 0.68,
+       "delay_ms": 330
+      },
+      {
+       "pack": "oga_12-wet-towel-hittingfallingpunching-floor-sounds",
+       "file": "wet_towel_on_floor/wet_towel_on_floor-10.flac",
+       "mode": "raw",
+       "start": 0.0013,
+       "fade_in_ms": 12,
+       "max_len": 0.1428,
+       "fade_out_ms": 150,
+       "gain_db": -1,
+       "lowpass": 1900,
+       "highpass": 80,
+       "rate": 0.68,
+       "delay_ms": 585
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Cloth, Rustle/320138__owlstorm__blanket-movement-2.wav",
+       "mode": "raw",
+       "start": 0.8594,
+       "fade_in_ms": 12,
+       "max_len": 0.1428,
+       "fade_out_ms": 150,
+       "gain_db": -4,
+       "lowpass": 1900,
+       "highpass": 80,
+       "rate": 0.68,
+       "delay_ms": 795
+      },
+      {
+       "pack": "oga_12-wet-towel-hittingfallingpunching-floor-sounds",
+       "file": "wet_towel_on_floor/wet_towel_on_floor-01.flac",
+       "mode": "raw",
+       "start": 0.0009,
+       "fade_in_ms": 12,
+       "max_len": 0.1428,
+       "fade_out_ms": 150,
+       "gain_db": -6,
+       "lowpass": 1900,
+       "highpass": 80,
+       "rate": 0.68,
+       "delay_ms": 1050
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "haul_lift": {
+   "category": "foley",
+   "volume_db": -3.7,
+   "note": "NE-634：老鬼把人扛上肩：濕衣服擠在一起，重量壓上來",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-14-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 5.4331,
+       "fade_in_ms": 8,
+       "max_len": 0.2816,
+       "fade_out_ms": 170,
+       "gain_db": 0,
+       "lowpass": 4200,
+       "highpass": 100,
+       "rate": 0.88
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R15-20-Padded Hits.mp3",
+       "mode": "raw",
+       "start": 4.9468,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1445,
+       "fade_out_ms": 110,
+       "gain_db": 0,
+       "lowpass": 750,
+       "rate": 0.85,
+       "delay_ms": 110
+      },
+      {
+       "pack": "oga_40-wet-towel-clubpoundhitattack-sounds",
+       "file": "wet_towel_on_body/wet_towel_on_body-13.flac",
+       "mode": "raw",
+       "start": 0.001,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1125,
+       "fade_out_ms": 90.0,
+       "gain_db": -6,
+       "lowpass": 2200,
+       "highpass": 90,
+       "rate": 0.75,
+       "delay_ms": 105
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/quiver-leather-squeeze-01.wav",
+       "mode": "raw",
+       "start": 0.041,
+       "fade_in_ms": 10,
+       "max_len": 0.204,
+       "fade_out_ms": 150,
+       "gain_db": -13,
+       "lowpass": 3500,
+       "rate": 0.85,
+       "delay_ms": 130
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-14-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 10.9424,
+       "fade_in_ms": 8,
+       "max_len": 0.2816,
+       "fade_out_ms": 170,
+       "gain_db": 0,
+       "lowpass": 4200,
+       "highpass": 100,
+       "rate": 0.88
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R15-20-Padded Hits.mp3",
+       "mode": "raw",
+       "start": 3.1399,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1445,
+       "fade_out_ms": 110,
+       "gain_db": 0,
+       "lowpass": 750,
+       "rate": 0.85,
+       "delay_ms": 110
+      },
+      {
+       "pack": "oga_40-wet-towel-clubpoundhitattack-sounds",
+       "file": "wet_towel_on_body/wet_towel_on_body-29.flac",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1125,
+       "fade_out_ms": 90.0,
+       "gain_db": -6,
+       "lowpass": 2200,
+       "highpass": 90,
+       "rate": 0.75,
+       "delay_ms": 105
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/quiver-leather-squeeze-02.wav",
+       "mode": "raw",
+       "start": 0.022,
+       "fade_in_ms": 10,
+       "max_len": 0.204,
+       "fade_out_ms": 150,
+       "gain_db": -13,
+       "lowpass": 3500,
+       "rate": 0.85,
+       "delay_ms": 130
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-14-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 16.1953,
+       "fade_in_ms": 8,
+       "max_len": 0.2816,
+       "fade_out_ms": 170,
+       "gain_db": 0,
+       "lowpass": 4200,
+       "highpass": 100,
+       "rate": 0.88
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R15-23-Short, Quick Hits.mp3",
+       "mode": "raw",
+       "start": 7.5658,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1445,
+       "fade_out_ms": 110,
+       "gain_db": 0,
+       "lowpass": 750,
+       "rate": 0.85,
+       "delay_ms": 110
+      },
+      {
+       "pack": "oga_40-wet-towel-clubpoundhitattack-sounds",
+       "file": "wet_towel_on_body/wet_towel_on_body-14.flac",
+       "mode": "raw",
+       "start": 0.01,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1125,
+       "fade_out_ms": 90.0,
+       "gain_db": -6,
+       "lowpass": 2200,
+       "highpass": 90,
+       "rate": 0.75,
+       "delay_ms": 105
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/quiver-leather-squeeze-03.wav",
+       "mode": "raw",
+       "start": 0.0441,
+       "fade_in_ms": 10,
+       "max_len": 0.204,
+       "fade_out_ms": 150,
+       "gain_db": -13,
+       "lowpass": 3500,
+       "rate": 0.85,
+       "delay_ms": 130
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-14-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 16.7473,
+       "fade_in_ms": 8,
+       "max_len": 0.2816,
+       "fade_out_ms": 170,
+       "gain_db": 0,
+       "lowpass": 4200,
+       "highpass": 100,
+       "rate": 0.88
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R17-50-Slaps or Smacks.mp3",
+       "mode": "raw",
+       "start": 14.947,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1445,
+       "fade_out_ms": 110,
+       "gain_db": 0,
+       "lowpass": 750,
+       "rate": 0.85,
+       "delay_ms": 110
+      },
+      {
+       "pack": "oga_40-wet-towel-clubpoundhitattack-sounds",
+       "file": "wet_towel_on_body/wet_towel_on_body-33.flac",
+       "mode": "raw",
+       "start": 0.001,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1125,
+       "fade_out_ms": 90.0,
+       "gain_db": -6,
+       "lowpass": 2200,
+       "highpass": 90,
+       "rate": 0.75,
+       "delay_ms": 105
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/quiver-leather-squeeze-09.wav",
+       "mode": "raw",
+       "start": 0.0209,
+       "fade_in_ms": 10,
+       "max_len": 0.204,
+       "fade_out_ms": 150,
+       "gain_db": -13,
+       "lowpass": 3500,
+       "rate": 0.85,
+       "delay_ms": 130
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "haul_set_down": {
+   "category": "foley",
+   "volume_db": -8.4,
+   "note": "NE-634：老鬼把人放下：兩隻鞋跟一前一後輕輕碰到濕地，衣服鬆開",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-14-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 16.1953,
+       "fade_in_ms": 20,
+       "max_len": 0.228,
+       "fade_out_ms": 160,
+       "gain_db": -6,
+       "lowpass": 3500,
+       "highpass": 150,
+       "rate": 0.95
+      },
+      {
+       "pack": "fs_cc0-steps-concrete",
+       "file": "521590_9395330-hq.mp3",
+       "mode": "raw",
+       "start": 0.1014,
+       "fade_in_ms": 1.5,
+       "max_len": 0.11,
+       "fade_out_ms": 66.0,
+       "gain_db": 1,
+       "lowpass": 3500,
+       "delay_ms": 70
+      },
+      {
+       "pack": "fs_cc0-steps-wet",
+       "file": "231850_2531187-hq.mp3",
+       "mode": "raw",
+       "start": 0.0867,
+       "fade_in_ms": 1.5,
+       "max_len": 0.18,
+       "fade_out_ms": 120,
+       "gain_db": -1,
+       "lowpass": 3800,
+       "delay_ms": 70
+      },
+      {
+       "pack": "fs_cc0-steps-concrete",
+       "file": "521590_9395330-hq.mp3",
+       "mode": "raw",
+       "start": 1.2708,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1,
+       "fade_out_ms": 60.0,
+       "gain_db": -6,
+       "lowpass": 3200,
+       "delay_ms": 195
+      },
+      {
+       "pack": "fs_cc0-steps-wet",
+       "file": "231850_2531187-hq.mp3",
+       "mode": "raw",
+       "start": 0.6588,
+       "fade_in_ms": 1.5,
+       "max_len": 0.15,
+       "fade_out_ms": 110,
+       "gain_db": -5,
+       "lowpass": 5000,
+       "delay_ms": 195
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-14-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 16.7473,
+       "fade_in_ms": 20,
+       "max_len": 0.228,
+       "fade_out_ms": 160,
+       "gain_db": -6,
+       "lowpass": 3500,
+       "highpass": 150,
+       "rate": 0.95
+      },
+      {
+       "pack": "fs_cc0-steps-concrete",
+       "file": "521590_9395330-hq.mp3",
+       "mode": "raw",
+       "start": 1.2708,
+       "fade_in_ms": 1.5,
+       "max_len": 0.11,
+       "fade_out_ms": 66.0,
+       "gain_db": 1,
+       "lowpass": 3500,
+       "delay_ms": 70
+      },
+      {
+       "pack": "fs_cc0-steps-wet",
+       "file": "231850_2531187-hq.mp3",
+       "mode": "raw",
+       "start": 0.6588,
+       "fade_in_ms": 1.5,
+       "max_len": 0.18,
+       "fade_out_ms": 120,
+       "gain_db": -1,
+       "lowpass": 3800,
+       "delay_ms": 70
+      },
+      {
+       "pack": "fs_cc0-steps-concrete",
+       "file": "521590_9395330-hq.mp3",
+       "mode": "raw",
+       "start": 0.1014,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1,
+       "fade_out_ms": 60.0,
+       "gain_db": -6,
+       "lowpass": 3200,
+       "delay_ms": 195
+      },
+      {
+       "pack": "fs_cc0-steps-wet",
+       "file": "231850_2531187-hq.mp3",
+       "mode": "raw",
+       "start": 0.0867,
+       "fade_in_ms": 1.5,
+       "max_len": 0.15,
+       "fade_out_ms": 110,
+       "gain_db": -5,
+       "lowpass": 5000,
+       "delay_ms": 195
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-14-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 1.4151,
+       "fade_in_ms": 20,
+       "max_len": 0.228,
+       "fade_out_ms": 160,
+       "gain_db": -6,
+       "lowpass": 3500,
+       "highpass": 150,
+       "rate": 0.95
+      },
+      {
+       "pack": "fs_cc0-steps-concrete",
+       "file": "521590_9395330-hq.mp3",
+       "mode": "raw",
+       "start": 0.1014,
+       "fade_in_ms": 1.5,
+       "max_len": 0.11,
+       "fade_out_ms": 66.0,
+       "gain_db": 1,
+       "lowpass": 3500,
+       "delay_ms": 70
+      },
+      {
+       "pack": "fs_cc0-steps-wet",
+       "file": "231850_2531187-hq.mp3",
+       "mode": "raw",
+       "start": 0.0867,
+       "fade_in_ms": 1.5,
+       "max_len": 0.18,
+       "fade_out_ms": 120,
+       "gain_db": -1,
+       "lowpass": 3800,
+       "delay_ms": 70
+      },
+      {
+       "pack": "fs_cc0-steps-concrete",
+       "file": "521590_9395330-hq.mp3",
+       "mode": "raw",
+       "start": 1.2708,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1,
+       "fade_out_ms": 60.0,
+       "gain_db": -6,
+       "lowpass": 3200,
+       "delay_ms": 195
+      },
+      {
+       "pack": "fs_cc0-steps-wet",
+       "file": "231850_2531187-hq.mp3",
+       "mode": "raw",
+       "start": 0.6588,
+       "fade_in_ms": 1.5,
+       "max_len": 0.15,
+       "fade_out_ms": 110,
+       "gain_db": -5,
+       "lowpass": 5000,
+       "delay_ms": 195
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-13-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 28.2943,
+       "fade_in_ms": 20,
+       "max_len": 0.228,
+       "fade_out_ms": 160,
+       "gain_db": -6,
+       "lowpass": 3500,
+       "highpass": 150,
+       "rate": 0.95
+      },
+      {
+       "pack": "fs_cc0-steps-concrete",
+       "file": "521590_9395330-hq.mp3",
+       "mode": "raw",
+       "start": 1.2708,
+       "fade_in_ms": 1.5,
+       "max_len": 0.11,
+       "fade_out_ms": 66.0,
+       "gain_db": 1,
+       "lowpass": 3500,
+       "delay_ms": 70
+      },
+      {
+       "pack": "fs_cc0-steps-wet",
+       "file": "231850_2531187-hq.mp3",
+       "mode": "raw",
+       "start": 0.6588,
+       "fade_in_ms": 1.5,
+       "max_len": 0.18,
+       "fade_out_ms": 120,
+       "gain_db": -1,
+       "lowpass": 3800,
+       "delay_ms": 70
+      },
+      {
+       "pack": "fs_cc0-steps-concrete",
+       "file": "521590_9395330-hq.mp3",
+       "mode": "raw",
+       "start": 0.1014,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1,
+       "fade_out_ms": 60.0,
+       "gain_db": -6,
+       "lowpass": 3200,
+       "delay_ms": 195
+      },
+      {
+       "pack": "fs_cc0-steps-wet",
+       "file": "231850_2531187-hq.mp3",
+       "mode": "raw",
+       "start": 0.0867,
+       "fade_in_ms": 1.5,
+       "max_len": 0.15,
+       "fade_out_ms": 110,
+       "gain_db": -5,
+       "lowpass": 5000,
+       "delay_ms": 195
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "rope_swing": {
+   "category": "foley",
+   "volume_db": -4.4,
+   "note": "NE-634：繩圈在頭上轉：低低的呼、呼聲，一圈 0.42 秒，跟畫面上的圈同步",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-19.flac",
+       "mode": "raw",
+       "start": 0.0069,
+       "fade_in_ms": 25,
+       "max_len": 0.215,
+       "fade_out_ms": 140,
+       "gain_db": 0,
+       "lowpass": 2800,
+       "highpass": 170,
+       "rate": 0.86
+      },
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-19.flac",
+       "mode": "raw",
+       "start": 0.0069,
+       "fade_in_ms": 25,
+       "max_len": 0.215,
+       "fade_out_ms": 140,
+       "gain_db": -5,
+       "lowpass": 2800,
+       "highpass": 170,
+       "rate": 0.86,
+       "delay_ms": 209
+      },
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-19.flac",
+       "mode": "raw",
+       "start": 0.0069,
+       "fade_in_ms": 25,
+       "max_len": 0.215,
+       "fade_out_ms": 140,
+       "gain_db": 0,
+       "lowpass": 2800,
+       "highpass": 170,
+       "rate": 0.86,
+       "delay_ms": 419
+      },
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-19.flac",
+       "mode": "raw",
+       "start": 0.0069,
+       "fade_in_ms": 25,
+       "max_len": 0.215,
+       "fade_out_ms": 140,
+       "gain_db": -5,
+       "lowpass": 2800,
+       "highpass": 170,
+       "rate": 0.86,
+       "delay_ms": 628
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-20.flac",
+       "mode": "raw",
+       "start": 0.0359,
+       "fade_in_ms": 25,
+       "max_len": 0.225,
+       "fade_out_ms": 140,
+       "gain_db": 0,
+       "lowpass": 2800,
+       "highpass": 170,
+       "rate": 0.9
+      },
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-20.flac",
+       "mode": "raw",
+       "start": 0.0359,
+       "fade_in_ms": 25,
+       "max_len": 0.225,
+       "fade_out_ms": 140,
+       "gain_db": -5,
+       "lowpass": 2800,
+       "highpass": 170,
+       "rate": 0.9,
+       "delay_ms": 209
+      },
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-20.flac",
+       "mode": "raw",
+       "start": 0.0359,
+       "fade_in_ms": 25,
+       "max_len": 0.225,
+       "fade_out_ms": 140,
+       "gain_db": 0,
+       "lowpass": 2800,
+       "highpass": 170,
+       "rate": 0.9,
+       "delay_ms": 419
+      },
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-20.flac",
+       "mode": "raw",
+       "start": 0.0359,
+       "fade_in_ms": 25,
+       "max_len": 0.225,
+       "fade_out_ms": 140,
+       "gain_db": -5,
+       "lowpass": 2800,
+       "highpass": 170,
+       "rate": 0.9,
+       "delay_ms": 628
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-37.flac",
+       "mode": "raw",
+       "start": 0.0948,
+       "fade_in_ms": 25,
+       "max_len": 0.235,
+       "fade_out_ms": 140,
+       "gain_db": 0,
+       "lowpass": 2800,
+       "highpass": 170,
+       "rate": 0.94
+      },
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-37.flac",
+       "mode": "raw",
+       "start": 0.0948,
+       "fade_in_ms": 25,
+       "max_len": 0.235,
+       "fade_out_ms": 140,
+       "gain_db": -5,
+       "lowpass": 2800,
+       "highpass": 170,
+       "rate": 0.94,
+       "delay_ms": 209
+      },
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-37.flac",
+       "mode": "raw",
+       "start": 0.0948,
+       "fade_in_ms": 25,
+       "max_len": 0.235,
+       "fade_out_ms": 140,
+       "gain_db": 0,
+       "lowpass": 2800,
+       "highpass": 170,
+       "rate": 0.94,
+       "delay_ms": 419
+      },
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-37.flac",
+       "mode": "raw",
+       "start": 0.0948,
+       "fade_in_ms": 25,
+       "max_len": 0.235,
+       "fade_out_ms": 140,
+       "gain_db": -5,
+       "lowpass": 2800,
+       "highpass": 170,
+       "rate": 0.94,
+       "delay_ms": 628
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "rope_throw": {
+   "category": "foley",
+   "volume_db": -6.7,
+   "note": "NE-634：繩圈貼著濕地拋出去：呼一聲，繩子在水上刷過去，圈子落定",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-19.flac",
+       "mode": "raw",
+       "start": 0.0069,
+       "fade_in_ms": 10,
+       "max_len": 0.1768,
+       "fade_out_ms": 160,
+       "gain_db": 0,
+       "lowpass": 2600,
+       "highpass": 80,
+       "rate": 0.68
+      },
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-34-Drag Body Across Floor.mp3",
+       "mode": "raw",
+       "start": 1.0,
+       "fade_in_ms": 40,
+       "max_len": 0.429,
+       "fade_out_ms": 170,
+       "gain_db": -4,
+       "lowpass": 4200,
+       "highpass": 350,
+       "rate": 1.1,
+       "delay_ms": 60
+      },
+      {
+       "pack": "oga_40-cc0-water-splash-slime-sfx",
+       "file": "splash_13.ogg",
+       "mode": "raw",
+       "start": 0.0347,
+       "fade_in_ms": 20,
+       "max_len": 0.26,
+       "fade_out_ms": 180,
+       "gain_db": -12,
+       "lowpass": 7000,
+       "highpass": 900,
+       "delay_ms": 170
+      },
+      {
+       "pack": "oga_12-wet-towel-hittingfallingpunching-floor-sounds",
+       "file": "wet_towel_on_floor/wet_towel_on_floor-04.flac",
+       "mode": "raw",
+       "start": 0.0048,
+       "fade_in_ms": 1.5,
+       "max_len": 0.117,
+       "fade_out_ms": 78.0,
+       "gain_db": -6,
+       "lowpass": 2600,
+       "highpass": 120,
+       "rate": 0.9,
+       "delay_ms": 395
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-37.flac",
+       "mode": "raw",
+       "start": 0.0948,
+       "fade_in_ms": 10,
+       "max_len": 0.1768,
+       "fade_out_ms": 160,
+       "gain_db": 0,
+       "lowpass": 2600,
+       "highpass": 80,
+       "rate": 0.68
+      },
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-34-Drag Body Across Floor.mp3",
+       "mode": "raw",
+       "start": 2.6,
+       "fade_in_ms": 40,
+       "max_len": 0.429,
+       "fade_out_ms": 170,
+       "gain_db": -4,
+       "lowpass": 4200,
+       "highpass": 350,
+       "rate": 1.1,
+       "delay_ms": 60
+      },
+      {
+       "pack": "oga_40-cc0-water-splash-slime-sfx",
+       "file": "splash_15.ogg",
+       "mode": "raw",
+       "start": 0.0614,
+       "fade_in_ms": 20,
+       "max_len": 0.26,
+       "fade_out_ms": 180,
+       "gain_db": -12,
+       "lowpass": 7000,
+       "highpass": 900,
+       "delay_ms": 170
+      },
+      {
+       "pack": "oga_12-wet-towel-hittingfallingpunching-floor-sounds",
+       "file": "wet_towel_on_floor/wet_towel_on_floor-06.flac",
+       "mode": "raw",
+       "start": 0.0026,
+       "fade_in_ms": 1.5,
+       "max_len": 0.117,
+       "fade_out_ms": 78.0,
+       "gain_db": -6,
+       "lowpass": 2600,
+       "highpass": 120,
+       "rate": 0.9,
+       "delay_ms": 395
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+       "file": "swosh-39.flac",
+       "mode": "raw",
+       "start": 0.0393,
+       "fade_in_ms": 10,
+       "max_len": 0.1768,
+       "fade_out_ms": 160,
+       "gain_db": 0,
+       "lowpass": 2600,
+       "highpass": 80,
+       "rate": 0.68
+      },
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-34-Drag Body Across Floor.mp3",
+       "mode": "raw",
+       "start": 10.2,
+       "fade_in_ms": 40,
+       "max_len": 0.429,
+       "fade_out_ms": 170,
+       "gain_db": -4,
+       "lowpass": 4200,
+       "highpass": 350,
+       "rate": 1.1,
+       "delay_ms": 60
+      },
+      {
+       "pack": "oga_40-cc0-water-splash-slime-sfx",
+       "file": "splash_08.ogg",
+       "mode": "raw",
+       "start": 0.0383,
+       "fade_in_ms": 20,
+       "max_len": 0.26,
+       "fade_out_ms": 180,
+       "gain_db": -12,
+       "lowpass": 7000,
+       "highpass": 900,
+       "delay_ms": 170
+      },
+      {
+       "pack": "oga_12-wet-towel-hittingfallingpunching-floor-sounds",
+       "file": "wet_towel_on_floor/wet_towel_on_floor-09.flac",
+       "mode": "raw",
+       "start": 0.0026,
+       "fade_in_ms": 1.5,
+       "max_len": 0.117,
+       "fade_out_ms": 78.0,
+       "gain_db": -6,
+       "lowpass": 2600,
+       "highpass": 120,
+       "rate": 0.9,
+       "delay_ms": 395
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "rope_catch": {
+   "category": "foley",
+   "volume_db": -4.8,
+   "note": "NE-634：繩圈套緊、把人拉過去：繩子勒住腳踝，鞋子在濕地上滑過去",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_40-wet-towel-clubpoundhitattack-sounds",
+       "file": "wet_towel_on_body/wet_towel_on_body-29.flac",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.11,
+       "fade_out_ms": 70,
+       "gain_db": 0,
+       "lowpass": 3200,
+       "highpass": 150
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/quiver-leather-squeeze-01.wav",
+       "mode": "raw",
+       "start": 0.041,
+       "fade_in_ms": 8,
+       "max_len": 0.2574,
+       "fade_out_ms": 170,
+       "gain_db": -3,
+       "lowpass": 3500,
+       "highpass": 120,
+       "rate": 0.78,
+       "delay_ms": 20
+      },
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-34-Drag Body Across Floor.mp3",
+       "mode": "raw",
+       "start": 2.6,
+       "fade_in_ms": 30,
+       "max_len": 0.378,
+       "fade_out_ms": 150,
+       "gain_db": -4,
+       "lowpass": 3200,
+       "highpass": 200,
+       "rate": 1.05,
+       "delay_ms": 70
+      },
+      {
+       "pack": "oga_40-cc0-water-splash-slime-sfx",
+       "file": "splash_15.ogg",
+       "mode": "raw",
+       "start": 0.0614,
+       "fade_in_ms": 20,
+       "max_len": 0.26,
+       "fade_out_ms": 170,
+       "gain_db": -11,
+       "lowpass": 6500,
+       "highpass": 800,
+       "delay_ms": 130
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_40-wet-towel-clubpoundhitattack-sounds",
+       "file": "wet_towel_on_body/wet_towel_on_body-14.flac",
+       "mode": "raw",
+       "start": 0.01,
+       "fade_in_ms": 1.5,
+       "max_len": 0.11,
+       "fade_out_ms": 70,
+       "gain_db": 0,
+       "lowpass": 3200,
+       "highpass": 150
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/quiver-leather-squeeze-02.wav",
+       "mode": "raw",
+       "start": 0.022,
+       "fade_in_ms": 8,
+       "max_len": 0.2574,
+       "fade_out_ms": 170,
+       "gain_db": -3,
+       "lowpass": 3500,
+       "highpass": 120,
+       "rate": 0.78,
+       "delay_ms": 20
+      },
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-34-Drag Body Across Floor.mp3",
+       "mode": "raw",
+       "start": 10.2,
+       "fade_in_ms": 30,
+       "max_len": 0.378,
+       "fade_out_ms": 150,
+       "gain_db": -4,
+       "lowpass": 3200,
+       "highpass": 200,
+       "rate": 1.05,
+       "delay_ms": 70
+      },
+      {
+       "pack": "oga_40-cc0-water-splash-slime-sfx",
+       "file": "splash_08.ogg",
+       "mode": "raw",
+       "start": 0.0383,
+       "fade_in_ms": 20,
+       "max_len": 0.26,
+       "fade_out_ms": 170,
+       "gain_db": -11,
+       "lowpass": 6500,
+       "highpass": 800,
+       "delay_ms": 130
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_40-wet-towel-clubpoundhitattack-sounds",
+       "file": "wet_towel_on_body/wet_towel_on_body-33.flac",
+       "mode": "raw",
+       "start": 0.001,
+       "fade_in_ms": 1.5,
+       "max_len": 0.11,
+       "fade_out_ms": 70,
+       "gain_db": 0,
+       "lowpass": 3200,
+       "highpass": 150
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/quiver-leather-squeeze-03.wav",
+       "mode": "raw",
+       "start": 0.0441,
+       "fade_in_ms": 8,
+       "max_len": 0.2574,
+       "fade_out_ms": 170,
+       "gain_db": -3,
+       "lowpass": 3500,
+       "highpass": 120,
+       "rate": 0.78,
+       "delay_ms": 20
+      },
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-34-Drag Body Across Floor.mp3",
+       "mode": "raw",
+       "start": 13.9,
+       "fade_in_ms": 30,
+       "max_len": 0.378,
+       "fade_out_ms": 150,
+       "gain_db": -4,
+       "lowpass": 3200,
+       "highpass": 200,
+       "rate": 1.05,
+       "delay_ms": 70
+      },
+      {
+       "pack": "oga_40-cc0-water-splash-slime-sfx",
+       "file": "splash_06.ogg",
+       "mode": "raw",
+       "start": 0.0178,
+       "fade_in_ms": 20,
+       "max_len": 0.26,
+       "fade_out_ms": 170,
+       "gain_db": -11,
+       "lowpass": 6500,
+       "highpass": 800,
+       "delay_ms": 130
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "smoke_tin": {
+   "category": "foley",
+   "volume_db": -9.0,
+   "note": "NE-634：鐵皮煙罐掉在濕地上，彈兩下，嘶嘶地慢慢冒煙，不是噴出來的",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_metal_falling_02.ogg",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.2375,
+       "fade_out_ms": 130,
+       "gain_db": 0,
+       "lowpass": 5500,
+       "highpass": 200,
+       "rate": 1.25
+      },
+      {
+       "pack": "oga_27-metal-audio-samples-sfx",
+       "file": "27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_04_44k_32bit_stereo.wav",
+       "mode": "raw",
+       "start": 0.0349,
+       "fade_in_ms": 1.5,
+       "max_len": 0.132,
+       "fade_out_ms": 66.0,
+       "gain_db": -4,
+       "lowpass": 3500,
+       "rate": 1.2
+      },
+      {
+       "pack": "oga_40-cc0-water-splash-slime-sfx",
+       "file": "splash_09.ogg",
+       "mode": "raw",
+       "start": 0.0115,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 54.0,
+       "gain_db": -7,
+       "lowpass": 4500
+      },
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_metal_hit_04.ogg",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.117,
+       "fade_out_ms": 54.0,
+       "gain_db": -9,
+       "lowpass": 4000,
+       "rate": 1.3,
+       "delay_ms": 165
+      },
+      {
+       "pack": "oga_27-metal-audio-samples-sfx",
+       "file": "27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_09_44k_32bit_stereo.wav",
+       "mode": "raw",
+       "start": 0.01,
+       "fade_in_ms": 1.5,
+       "max_len": 0.108,
+       "fade_out_ms": 48.0,
+       "gain_db": -14,
+       "lowpass": 4000,
+       "rate": 1.35,
+       "delay_ms": 270
+      },
+      {
+       "pack": "oga_flare-ignition",
+       "file": "ignition.flac",
+       "mode": "raw",
+       "start": 0.02,
+       "fade_in_ms": 60,
+       "max_len": 0.56,
+       "fade_out_ms": 450,
+       "gain_db": -11,
+       "lowpass": 4500,
+       "highpass": 300,
+       "rate": 0.8,
+       "delay_ms": 300
+      },
+      {
+       "pack": "oga_compressed-gas-leak-sfx",
+       "file": "compressed_gas_leak_0.ogg",
+       "mode": "raw",
+       "start": 0.02,
+       "fade_in_ms": 420,
+       "max_len": 1.65,
+       "fade_out_ms": 1500,
+       "gain_db": -7,
+       "lowpass": 3800,
+       "highpass": 200,
+       "rate": 0.66,
+       "delay_ms": 420
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_metal_falling_01.ogg",
+       "mode": "raw",
+       "start": 0.17,
+       "fade_in_ms": 1.5,
+       "max_len": 0.2375,
+       "fade_out_ms": 130,
+       "gain_db": 0,
+       "lowpass": 5500,
+       "highpass": 200,
+       "rate": 1.25
+      },
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_metal_hit_04.ogg",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.132,
+       "fade_out_ms": 66.0,
+       "gain_db": -4,
+       "lowpass": 3500,
+       "rate": 1.2
+      },
+      {
+       "pack": "oga_40-cc0-water-splash-slime-sfx",
+       "file": "splash_10.ogg",
+       "mode": "raw",
+       "start": 0.0255,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 54.0,
+       "gain_db": -7,
+       "lowpass": 4500
+      },
+      {
+       "pack": "oga_27-metal-audio-samples-sfx",
+       "file": "27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_09_44k_32bit_stereo.wav",
+       "mode": "raw",
+       "start": 0.01,
+       "fade_in_ms": 1.5,
+       "max_len": 0.117,
+       "fade_out_ms": 54.0,
+       "gain_db": -9,
+       "lowpass": 4000,
+       "rate": 1.3,
+       "delay_ms": 165
+      },
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_metal_hit_06.ogg",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.108,
+       "fade_out_ms": 48.0,
+       "gain_db": -14,
+       "lowpass": 4000,
+       "rate": 1.35,
+       "delay_ms": 270
+      },
+      {
+       "pack": "oga_flare-ignition",
+       "file": "ignition.flac",
+       "mode": "raw",
+       "start": 0.02,
+       "fade_in_ms": 60,
+       "max_len": 0.56,
+       "fade_out_ms": 450,
+       "gain_db": -11,
+       "lowpass": 4500,
+       "highpass": 300,
+       "rate": 0.8,
+       "delay_ms": 300
+      },
+      {
+       "pack": "oga_compressed-gas-leak-sfx",
+       "file": "compressed_gas_leak_0.ogg",
+       "mode": "raw",
+       "start": 0.15,
+       "fade_in_ms": 420,
+       "max_len": 1.65,
+       "fade_out_ms": 1500,
+       "gain_db": -7,
+       "lowpass": 3800,
+       "highpass": 200,
+       "rate": 0.66,
+       "delay_ms": 420
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_metal_falling_02.ogg",
+       "mode": "raw",
+       "start": 0.33,
+       "fade_in_ms": 1.5,
+       "max_len": 0.2375,
+       "fade_out_ms": 130,
+       "gain_db": 0,
+       "lowpass": 5500,
+       "highpass": 200,
+       "rate": 1.25
+      },
+      {
+       "pack": "oga_27-metal-audio-samples-sfx",
+       "file": "27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_09_44k_32bit_stereo.wav",
+       "mode": "raw",
+       "start": 0.01,
+       "fade_in_ms": 1.5,
+       "max_len": 0.132,
+       "fade_out_ms": 66.0,
+       "gain_db": -4,
+       "lowpass": 3500,
+       "rate": 1.2
+      },
+      {
+       "pack": "oga_40-cc0-water-splash-slime-sfx",
+       "file": "splash_12.ogg",
+       "mode": "raw",
+       "start": 0.0544,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 54.0,
+       "gain_db": -7,
+       "lowpass": 4500
+      },
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_metal_hit_06.ogg",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.117,
+       "fade_out_ms": 54.0,
+       "gain_db": -9,
+       "lowpass": 4000,
+       "rate": 1.3,
+       "delay_ms": 165
+      },
+      {
+       "pack": "oga_100-cc0-metal-and-wood-sfx",
+       "file": "metal_hit_01.ogg",
+       "mode": "raw",
+       "start": 0.015,
+       "fade_in_ms": 1.5,
+       "max_len": 0.108,
+       "fade_out_ms": 48.0,
+       "gain_db": -14,
+       "lowpass": 4000,
+       "rate": 1.35,
+       "delay_ms": 270
+      },
+      {
+       "pack": "oga_flare-ignition",
+       "file": "ignition.flac",
+       "mode": "raw",
+       "start": 0.02,
+       "fade_in_ms": 60,
+       "max_len": 0.56,
+       "fade_out_ms": 450,
+       "gain_db": -11,
+       "lowpass": 4500,
+       "highpass": 300,
+       "rate": 0.8,
+       "delay_ms": 300
+      },
+      {
+       "pack": "oga_compressed-gas-leak-sfx",
+       "file": "compressed_gas_leak_0.ogg",
+       "mode": "raw",
+       "start": 0.3,
+       "fade_in_ms": 420,
+       "max_len": 1.65,
+       "fade_out_ms": 1500,
+       "gain_db": -7,
+       "lowpass": 3800,
+       "highpass": 200,
+       "rate": 0.66,
+       "delay_ms": 420
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "coat_wet_off": {
+   "category": "foley",
+   "volume_db": -6.4,
+   "note": "NE-634：脫下淋濕的長外套：布黏著手臂，拉開一邊、再一邊，整件沉沉地甩下來，滴水",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-14-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 5.4331,
+       "fade_in_ms": 25,
+       "max_len": 0.336,
+       "fade_out_ms": 220,
+       "gain_db": -2,
+       "lowpass": 4000,
+       "highpass": 100,
+       "rate": 0.8
+      },
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-14-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 16.1953,
+       "fade_in_ms": 30,
+       "max_len": 0.368,
+       "fade_out_ms": 230,
+       "gain_db": -1,
+       "lowpass": 4000,
+       "highpass": 100,
+       "rate": 0.8,
+       "delay_ms": 400
+      },
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-13-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 28.2943,
+       "fade_in_ms": 20,
+       "max_len": 0.3354,
+       "fade_out_ms": 230,
+       "gain_db": -3,
+       "lowpass": 3600,
+       "highpass": 100,
+       "rate": 0.78,
+       "delay_ms": 800
+      },
+      {
+       "pack": "oga_12-wet-towel-hittingfallingpunching-floor-sounds",
+       "file": "wet_towel_on_floor/wet_towel_on_floor-01.flac",
+       "mode": "raw",
+       "start": 0.0009,
+       "fade_in_ms": 1.5,
+       "max_len": 0.231,
+       "fade_out_ms": 230,
+       "gain_db": -3,
+       "lowpass": 2400,
+       "highpass": 70,
+       "rate": 0.7,
+       "delay_ms": 1130
+      },
+      {
+       "pack": "oga_40-cc0-water-splash-slime-sfx",
+       "file": "splash_09.ogg",
+       "mode": "raw",
+       "start": 0.0115,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 54.0,
+       "gain_db": -14,
+       "lowpass": 5000,
+       "delay_ms": 1330
+      },
+      {
+       "pack": "oga_40-cc0-water-splash-slime-sfx",
+       "file": "splash_10.ogg",
+       "mode": "raw",
+       "start": 0.0255,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 54.0,
+       "gain_db": -17,
+       "lowpass": 5000,
+       "delay_ms": 1480
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-14-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 10.9424,
+       "fade_in_ms": 25,
+       "max_len": 0.336,
+       "fade_out_ms": 220,
+       "gain_db": -2,
+       "lowpass": 4000,
+       "highpass": 100,
+       "rate": 0.8
+      },
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-14-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 16.7473,
+       "fade_in_ms": 30,
+       "max_len": 0.368,
+       "fade_out_ms": 230,
+       "gain_db": -1,
+       "lowpass": 4000,
+       "highpass": 100,
+       "rate": 0.8,
+       "delay_ms": 400
+      },
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-13-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 35.2592,
+       "fade_in_ms": 20,
+       "max_len": 0.3354,
+       "fade_out_ms": 230,
+       "gain_db": -3,
+       "lowpass": 3600,
+       "highpass": 100,
+       "rate": 0.78,
+       "delay_ms": 800
+      },
+      {
+       "pack": "oga_12-wet-towel-hittingfallingpunching-floor-sounds",
+       "file": "wet_towel_on_floor/wet_towel_on_floor-04.flac",
+       "mode": "raw",
+       "start": 0.0048,
+       "fade_in_ms": 1.5,
+       "max_len": 0.231,
+       "fade_out_ms": 230,
+       "gain_db": -3,
+       "lowpass": 2400,
+       "highpass": 70,
+       "rate": 0.7,
+       "delay_ms": 1130
+      },
+      {
+       "pack": "oga_40-cc0-water-splash-slime-sfx",
+       "file": "splash_10.ogg",
+       "mode": "raw",
+       "start": 0.0255,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 54.0,
+       "gain_db": -14,
+       "lowpass": 5000,
+       "delay_ms": 1330
+      },
+      {
+       "pack": "oga_40-cc0-water-splash-slime-sfx",
+       "file": "splash_12.ogg",
+       "mode": "raw",
+       "start": 0.0544,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 54.0,
+       "gain_db": -17,
+       "lowpass": 5000,
+       "delay_ms": 1480
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "key_drop": {
+   "category": "foley",
+   "volume_db": -6.7,
+   "note": "NE-634：一把鑰匙掉在濕地上：叮一下，彈一次，壓在水裡",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_100-cc0-metal-and-wood-sfx",
+       "file": "keys_02.ogg",
+       "mode": "raw",
+       "start": 0.015,
+       "fade_in_ms": 1.5,
+       "max_len": 0.2208,
+       "fade_out_ms": 150,
+       "gain_db": 0,
+       "lowpass": 7500,
+       "highpass": 500,
+       "rate": 0.92
+      },
+      {
+       "pack": "oga_40-cc0-water-splash-slime-sfx",
+       "file": "splash_09.ogg",
+       "mode": "raw",
+       "start": 0.0115,
+       "fade_in_ms": 1.5,
+       "max_len": 0.11,
+       "fade_out_ms": 66.0,
+       "gain_db": -2,
+       "lowpass": 5000
+      },
+      {
+       "pack": "oga_40-cc0-water-splash-slime-sfx",
+       "file": "splash_06.ogg",
+       "mode": "raw",
+       "start": 0.0178,
+       "fade_in_ms": 1.5,
+       "max_len": 0.15,
+       "fade_out_ms": 90.0,
+       "gain_db": -12,
+       "lowpass": 7000,
+       "highpass": 1000,
+       "delay_ms": 10
+      },
+      {
+       "pack": "oga_100-cc0-metal-and-wood-sfx",
+       "file": "keys_04.ogg",
+       "mode": "raw",
+       "start": 0.035,
+       "fade_in_ms": 1.5,
+       "max_len": 0.12,
+       "fade_out_ms": 80,
+       "gain_db": -9,
+       "lowpass": 7000,
+       "highpass": 700,
+       "delay_ms": 145
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_100-cc0-metal-and-wood-sfx",
+       "file": "keys_03.ogg",
+       "mode": "raw",
+       "start": 0.095,
+       "fade_in_ms": 1.5,
+       "max_len": 0.24,
+       "fade_out_ms": 150,
+       "gain_db": 0,
+       "lowpass": 7500,
+       "highpass": 500,
+       "rate": 1.0
+      },
+      {
+       "pack": "oga_40-cc0-water-splash-slime-sfx",
+       "file": "splash_10.ogg",
+       "mode": "raw",
+       "start": 0.0255,
+       "fade_in_ms": 1.5,
+       "max_len": 0.11,
+       "fade_out_ms": 66.0,
+       "gain_db": -2,
+       "lowpass": 5000
+      },
+      {
+       "pack": "oga_40-cc0-water-splash-slime-sfx",
+       "file": "splash_13.ogg",
+       "mode": "raw",
+       "start": 0.0347,
+       "fade_in_ms": 1.5,
+       "max_len": 0.15,
+       "fade_out_ms": 90.0,
+       "gain_db": -12,
+       "lowpass": 7000,
+       "highpass": 1000,
+       "delay_ms": 10
+      },
+      {
+       "pack": "oga_100-cc0-metal-and-wood-sfx",
+       "file": "keys_06.ogg",
+       "mode": "raw",
+       "start": 0.14,
+       "fade_in_ms": 1.5,
+       "max_len": 0.12,
+       "fade_out_ms": 80,
+       "gain_db": -9,
+       "lowpass": 7000,
+       "highpass": 700,
+       "delay_ms": 145
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_100-cc0-metal-and-wood-sfx",
+       "file": "keys_02.ogg",
+       "mode": "raw",
+       "start": 0.015,
+       "fade_in_ms": 1.5,
+       "max_len": 0.2544,
+       "fade_out_ms": 150,
+       "gain_db": 0,
+       "lowpass": 7500,
+       "highpass": 500,
+       "rate": 1.06
+      },
+      {
+       "pack": "oga_40-cc0-water-splash-slime-sfx",
+       "file": "splash_12.ogg",
+       "mode": "raw",
+       "start": 0.0544,
+       "fade_in_ms": 1.5,
+       "max_len": 0.11,
+       "fade_out_ms": 66.0,
+       "gain_db": -2,
+       "lowpass": 5000
+      },
+      {
+       "pack": "oga_40-cc0-water-splash-slime-sfx",
+       "file": "splash_15.ogg",
+       "mode": "raw",
+       "start": 0.0614,
+       "fade_in_ms": 1.5,
+       "max_len": 0.15,
+       "fade_out_ms": 90.0,
+       "gain_db": -12,
+       "lowpass": 7000,
+       "highpass": 1000,
+       "delay_ms": 10
+      },
+      {
+       "pack": "oga_100-cc0-metal-and-wood-sfx",
+       "file": "keys_07.ogg",
+       "mode": "raw",
+       "start": 0.27,
+       "fade_in_ms": 1.5,
+       "max_len": 0.12,
+       "fade_out_ms": 80,
+       "gain_db": -9,
+       "lowpass": 7000,
+       "highpass": 700,
+       "delay_ms": 145
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "key_set": {
+   "category": "foley",
+   "volume_db": -9.4,
+   "note": "NE-634：一把鑰匙輕輕放在濕地上：很小的一聲，手指先碰到",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 5.9585,
+       "fade_in_ms": 1.5,
+       "max_len": 0.072,
+       "fade_out_ms": 36.0,
+       "gain_db": -6,
+       "lowpass": 900,
+       "rate": 1.2
+      },
+      {
+       "pack": "oga_100-cc0-metal-and-wood-sfx",
+       "file": "keys_04.ogg",
+       "mode": "raw",
+       "start": 0.035,
+       "fade_in_ms": 4,
+       "max_len": 0.117,
+       "fade_out_ms": 90,
+       "gain_db": 0,
+       "lowpass": 5500,
+       "highpass": 500,
+       "rate": 0.9,
+       "delay_ms": 25
+      },
+      {
+       "pack": "oga_40-cc0-water-splash-slime-sfx",
+       "file": "splash_10.ogg",
+       "mode": "raw",
+       "start": 0.0255,
+       "fade_in_ms": 1.5,
+       "max_len": 0.08,
+       "fade_out_ms": 48.0,
+       "gain_db": -9,
+       "lowpass": 3000,
+       "delay_ms": 25
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 7.1098,
+       "fade_in_ms": 1.5,
+       "max_len": 0.072,
+       "fade_out_ms": 36.0,
+       "gain_db": -6,
+       "lowpass": 900,
+       "rate": 1.2
+      },
+      {
+       "pack": "oga_100-cc0-metal-and-wood-sfx",
+       "file": "keys_01.ogg",
+       "mode": "raw",
+       "start": 0.055,
+       "fade_in_ms": 4,
+       "max_len": 0.117,
+       "fade_out_ms": 90,
+       "gain_db": 0,
+       "lowpass": 5500,
+       "highpass": 500,
+       "rate": 0.9,
+       "delay_ms": 25
+      },
+      {
+       "pack": "oga_40-cc0-water-splash-slime-sfx",
+       "file": "splash_12.ogg",
+       "mode": "raw",
+       "start": 0.0544,
+       "fade_in_ms": 1.5,
+       "max_len": 0.08,
+       "fade_out_ms": 48.0,
+       "gain_db": -9,
+       "lowpass": 3000,
+       "delay_ms": 25
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "whistle_snatch": {
+   "category": "foley",
+   "volume_db": -6.8,
+   "note": "NE-634：從老鬼腰上扯走銅哨子：衣服被拉一下，短鍊子繃直，斷開叮一聲",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-14-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 10.9424,
+       "fade_in_ms": 1.5,
+       "max_len": 0.17,
+       "fade_out_ms": 110,
+       "gain_db": -4,
+       "lowpass": 4000,
+       "highpass": 200
+      },
+      {
+       "pack": "oga_80-cc0-rpg-sfx",
+       "file": "chain_01.ogg",
+       "mode": "raw",
+       "start": 0.015,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1872,
+       "fade_out_ms": 150,
+       "gain_db": 0,
+       "lowpass": 6500,
+       "highpass": 400,
+       "rate": 0.78,
+       "delay_ms": 35
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/sword-knife-clash-13.wav",
+       "mode": "raw",
+       "start": 0.0214,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1045,
+       "fade_out_ms": 66.0,
+       "gain_db": -8,
+       "lowpass": 7000,
+       "highpass": 500,
+       "rate": 0.95,
+       "delay_ms": 150
+      },
+      {
+       "pack": "oga_31-pings-and-metal-filing-sounds",
+       "file": "pings and scrapes/pings and scrapes - Marker #4.wav",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.39,
+       "fade_out_ms": 210,
+       "gain_db": -13,
+       "lowpass": 6500,
+       "highpass": 900,
+       "rate": 1.5,
+       "delay_ms": 155
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-14-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 16.1953,
+       "fade_in_ms": 1.5,
+       "max_len": 0.17,
+       "fade_out_ms": 110,
+       "gain_db": -4,
+       "lowpass": 4000,
+       "highpass": 200
+      },
+      {
+       "pack": "oga_80-cc0-rpg-sfx",
+       "file": "chain_02.ogg",
+       "mode": "raw",
+       "start": 0.015,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1872,
+       "fade_out_ms": 150,
+       "gain_db": 0,
+       "lowpass": 6500,
+       "highpass": 400,
+       "rate": 0.78,
+       "delay_ms": 35
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/sword-knife-clash-14.wav",
+       "mode": "raw",
+       "start": 0.0347,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1045,
+       "fade_out_ms": 66.0,
+       "gain_db": -8,
+       "lowpass": 7000,
+       "highpass": 500,
+       "rate": 0.95,
+       "delay_ms": 150
+      },
+      {
+       "pack": "oga_31-pings-and-metal-filing-sounds",
+       "file": "pings and scrapes/pings and scrapes - Marker #7.wav",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.39,
+       "fade_out_ms": 210,
+       "gain_db": -13,
+       "lowpass": 6500,
+       "highpass": 900,
+       "rate": 1.5,
+       "delay_ms": 155
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-14-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 16.7473,
+       "fade_in_ms": 1.5,
+       "max_len": 0.17,
+       "fade_out_ms": 110,
+       "gain_db": -4,
+       "lowpass": 4000,
+       "highpass": 200
+      },
+      {
+       "pack": "oga_80-cc0-rpg-sfx",
+       "file": "chain_03.ogg",
+       "mode": "raw",
+       "start": 0.015,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1872,
+       "fade_out_ms": 150,
+       "gain_db": 0,
+       "lowpass": 6500,
+       "highpass": 400,
+       "rate": 0.78,
+       "delay_ms": 35
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/sword-knife-clash-15.wav",
+       "mode": "raw",
+       "start": 0.0125,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1045,
+       "fade_out_ms": 66.0,
+       "gain_db": -8,
+       "lowpass": 7000,
+       "highpass": 500,
+       "rate": 0.95,
+       "delay_ms": 150
+      },
+      {
+       "pack": "oga_31-pings-and-metal-filing-sounds",
+       "file": "pings and scrapes/pings and scrapes - Marker #10.wav",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.39,
+       "fade_out_ms": 210,
+       "gain_db": -13,
+       "lowpass": 6500,
+       "highpass": 900,
+       "rate": 1.5,
+       "delay_ms": 155
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
   }
  },
  "music": {

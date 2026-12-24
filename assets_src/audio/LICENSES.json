@@ -374,6 +374,10 @@
    "521590_9395330-hq.mp3"
   ],
   "outputs": [
+   "res://audio/sfx/haul_set_down_01.ogg",
+   "res://audio/sfx/haul_set_down_02.ogg",
+   "res://audio/sfx/haul_set_down_03.ogg",
+   "res://audio/sfx/haul_set_down_04.ogg",
    "res://audio/sfx/jump_01.ogg",
    "res://audio/sfx/jump_02.ogg",
    "res://audio/sfx/jump_03.ogg",
@@ -492,6 +496,10 @@
    "res://audio/sfx/finisher_03.ogg",
    "res://audio/sfx/finisher_04.ogg",
    "res://audio/sfx/finisher_05.ogg",
+   "res://audio/sfx/haul_set_down_01.ogg",
+   "res://audio/sfx/haul_set_down_02.ogg",
+   "res://audio/sfx/haul_set_down_03.ogg",
+   "res://audio/sfx/haul_set_down_04.ogg",
    "res://audio/sfx/land_wet_01.ogg",
    "res://audio/sfx/land_wet_02.ogg",
    "res://audio/sfx/land_wet_03.ogg",
@@ -821,6 +829,10 @@
    "res://audio/sfx/guard_break_02.ogg",
    "res://audio/sfx/guard_break_03.ogg",
    "res://audio/sfx/guard_break_05.ogg",
+   "res://audio/sfx/haul_lift_01.ogg",
+   "res://audio/sfx/haul_lift_02.ogg",
+   "res://audio/sfx/haul_lift_03.ogg",
+   "res://audio/sfx/haul_lift_04.ogg",
    "res://audio/sfx/hit_01.ogg",
    "res://audio/sfx/hit_02.ogg",
    "res://audio/sfx/hit_03.ogg",
@@ -838,6 +850,8 @@
    "res://audio/sfx/hit_weak_04.ogg",
    "res://audio/sfx/hit_weak_05.ogg",
    "res://audio/sfx/hit_weak_06.ogg",
+   "res://audio/sfx/key_set_01.ogg",
+   "res://audio/sfx/key_set_02.ogg",
    "res://audio/sfx/kill_01.ogg",
    "res://audio/sfx/kill_02.ogg",
    "res://audio/sfx/kill_03.ogg",
@@ -991,7 +1005,16 @@
    "res://audio/sfx/prop_box_hit_05.ogg",
    "res://audio/sfx/shutter_fall_01.ogg",
    "res://audio/sfx/shutter_fall_02.ogg",
-   "res://audio/sfx/shutter_fall_03.ogg"
+   "res://audio/sfx/shutter_fall_03.ogg",
+   "res://audio/sfx/umbrella_close_01.ogg",
+   "res://audio/sfx/umbrella_close_02.ogg",
+   "res://audio/sfx/umbrella_close_03.ogg",
+   "res://audio/sfx/umbrella_hit_01.ogg",
+   "res://audio/sfx/umbrella_hit_02.ogg",
+   "res://audio/sfx/umbrella_hit_03.ogg",
+   "res://audio/sfx/umbrella_hit_04.ogg",
+   "res://audio/sfx/umbrella_hit_05.ogg",
+   "res://audio/sfx/umbrella_hit_06.ogg"
   ]
  },
  "ia_red-library-foley-props-1": {
@@ -1054,16 +1077,43 @@
   "license": "CC0-1.0",
   "page": "https://archive.org/details/Red_Library_Foley_Props_2",
   "files_used": [
+   "R18-13-Heavy Clothing Movement in Room.mp3",
+   "R18-14-Heavy Clothing Movement in Room.mp3",
    "R18-34-Drag Body Across Floor.mp3",
    "R18-35-Drag Body Across Floor.flac"
   ],
   "outputs": [
    "res://audio/sfx/bed_roll_away_01.ogg",
+   "res://audio/sfx/coat_wet_off_01.ogg",
+   "res://audio/sfx/coat_wet_off_02.ogg",
    "res://audio/sfx/crawl_pull_01.ogg",
    "res://audio/sfx/crawl_pull_02.ogg",
    "res://audio/sfx/crawl_pull_03.ogg",
    "res://audio/sfx/crawl_pull_04.ogg",
-   "res://audio/sfx/crawl_pull_05.ogg"
+   "res://audio/sfx/crawl_pull_05.ogg",
+   "res://audio/sfx/haul_lift_01.ogg",
+   "res://audio/sfx/haul_lift_02.ogg",
+   "res://audio/sfx/haul_lift_03.ogg",
+   "res://audio/sfx/haul_lift_04.ogg",
+   "res://audio/sfx/haul_set_down_01.ogg",
+   "res://audio/sfx/haul_set_down_02.ogg",
+   "res://audio/sfx/haul_set_down_03.ogg",
+   "res://audio/sfx/haul_set_down_04.ogg",
+   "res://audio/sfx/rope_catch_01.ogg",
+   "res://audio/sfx/rope_catch_02.ogg",
+   "res://audio/sfx/rope_catch_03.ogg",
+   "res://audio/sfx/rope_throw_01.ogg",
+   "res://audio/sfx/rope_throw_02.ogg",
+   "res://audio/sfx/rope_throw_03.ogg",
+   "res://audio/sfx/umbrella_break_01.ogg",
+   "res://audio/sfx/umbrella_break_02.ogg",
+   "res://audio/sfx/umbrella_break_03.ogg",
+   "res://audio/sfx/umbrella_close_01.ogg",
+   "res://audio/sfx/umbrella_close_02.ogg",
+   "res://audio/sfx/umbrella_close_03.ogg",
+   "res://audio/sfx/whistle_snatch_01.ogg",
+   "res://audio/sfx/whistle_snatch_02.ogg",
+   "res://audio/sfx/whistle_snatch_03.ogg"
   ]
  },
  "ia_red-library-foley-props-5": {
@@ -1076,7 +1126,10 @@
   ],
   "outputs": [
    "res://audio/sfx/crate_break_02.ogg",
-   "res://audio/sfx/mat_wood_04.ogg"
+   "res://audio/sfx/mat_wood_04.ogg",
+   "res://audio/sfx/umbrella_break_01.ogg",
+   "res://audio/sfx/umbrella_break_02.ogg",
+   "res://audio/sfx/umbrella_break_03.ogg"
   ]
  },
  "ia_red-library-guns-misc": {
@@ -1331,6 +1384,12 @@
   "page": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
   "files_used": [
    "hammer_01.ogg",
+   "keys_01.ogg",
+   "keys_02.ogg",
+   "keys_03.ogg",
+   "keys_04.ogg",
+   "keys_06.ogg",
+   "keys_07.ogg",
    "metal_falling_01.ogg",
    "metal_falling_02.ogg",
    "metal_hit_01.ogg",
@@ -1385,6 +1444,11 @@
    "res://audio/sfx/guard_break_03.ogg",
    "res://audio/sfx/ink_stamp_01.ogg",
    "res://audio/sfx/ink_stamp_02.ogg",
+   "res://audio/sfx/key_drop_01.ogg",
+   "res://audio/sfx/key_drop_02.ogg",
+   "res://audio/sfx/key_drop_03.ogg",
+   "res://audio/sfx/key_set_01.ogg",
+   "res://audio/sfx/key_set_02.ogg",
    "res://audio/sfx/leg_break_02.ogg",
    "res://audio/sfx/leg_break_03.ogg",
    "res://audio/sfx/load_land_03.ogg",
@@ -1417,6 +1481,7 @@
    "res://audio/sfx/shutter_slip_01.ogg",
    "res://audio/sfx/shutter_slip_02.ogg",
    "res://audio/sfx/shutter_slip_03.ogg",
+   "res://audio/sfx/smoke_tin_03.ogg",
    "res://audio/sfx/walkway_fall_03.ogg",
    "res://audio/sfx/yong_furniture_land_03.ogg",
    "res://audio/sfx/yong_furniture_land_04.ogg",
@@ -1483,14 +1548,19 @@
   "license": "CC0-1.0",
   "page": "https://opengameart.org/content/12-wet-towel-hittingfallingpunching-floor-sounds",
   "files_used": [
+   "wet_towel_on_floor/wet_towel_on_floor-01.flac",
+   "wet_towel_on_floor/wet_towel_on_floor-04.flac",
    "wet_towel_on_floor/wet_towel_on_floor-05.flac",
    "wet_towel_on_floor/wet_towel_on_floor-06.flac",
    "wet_towel_on_floor/wet_towel_on_floor-07.flac",
    "wet_towel_on_floor/wet_towel_on_floor-08.flac",
+   "wet_towel_on_floor/wet_towel_on_floor-09.flac",
    "wet_towel_on_floor/wet_towel_on_floor-10.flac",
    "wet_towel_on_floor/wet_towel_on_floor-12.flac"
   ],
   "outputs": [
+   "res://audio/sfx/coat_wet_off_01.ogg",
+   "res://audio/sfx/coat_wet_off_02.ogg",
    "res://audio/sfx/mat_water_01.ogg",
    "res://audio/sfx/mat_water_02.ogg",
    "res://audio/sfx/mat_water_03.ogg",
@@ -1502,7 +1572,19 @@
    "res://audio/sfx/mat_wet_03.ogg",
    "res://audio/sfx/mat_wet_04.ogg",
    "res://audio/sfx/mat_wet_05.ogg",
-   "res://audio/sfx/mat_wet_06.ogg"
+   "res://audio/sfx/mat_wet_06.ogg",
+   "res://audio/sfx/rope_throw_01.ogg",
+   "res://audio/sfx/rope_throw_02.ogg",
+   "res://audio/sfx/rope_throw_03.ogg",
+   "res://audio/sfx/umbrella_break_01.ogg",
+   "res://audio/sfx/umbrella_break_02.ogg",
+   "res://audio/sfx/umbrella_break_03.ogg",
+   "res://audio/sfx/umbrella_glide_01.ogg",
+   "res://audio/sfx/umbrella_glide_02.ogg",
+   "res://audio/sfx/umbrella_glide_03.ogg",
+   "res://audio/sfx/umbrella_open_01.ogg",
+   "res://audio/sfx/umbrella_open_02.ogg",
+   "res://audio/sfx/umbrella_open_03.ogg"
   ]
  },
  "oga_25-cc0-bang-firework-sfx": {
@@ -1589,6 +1671,9 @@
    "res://audio/sfx/reload_start_heavy_02.ogg",
    "res://audio/sfx/reload_start_rifle_01.ogg",
    "res://audio/sfx/reload_start_rifle_02.ogg",
+   "res://audio/sfx/smoke_tin_01.ogg",
+   "res://audio/sfx/smoke_tin_02.ogg",
+   "res://audio/sfx/smoke_tin_03.ogg",
    "res://audio/sfx/walkway_creak_01.ogg",
    "res://audio/sfx/walkway_creak_03.ogg"
   ]
@@ -1635,6 +1720,9 @@
    "res://audio/sfx/prop_bell_03.ogg",
    "res://audio/sfx/prop_bell_04.ogg",
    "res://audio/sfx/prop_bell_05.ogg",
+   "res://audio/sfx/whistle_snatch_01.ogg",
+   "res://audio/sfx/whistle_snatch_02.ogg",
+   "res://audio/sfx/whistle_snatch_03.ogg",
    "res://audio/sfx/yong_baton_drop_01.ogg",
    "res://audio/sfx/yong_baton_drop_02.ogg",
    "res://audio/sfx/yong_baton_drop_03.ogg",
@@ -1691,13 +1779,24 @@
   "files_used": [
    "splash_02.ogg",
    "splash_05.ogg",
+   "splash_06.ogg",
    "splash_07.ogg",
    "splash_08.ogg",
+   "splash_09.ogg",
+   "splash_10.ogg",
    "splash_12.ogg",
+   "splash_13.ogg",
    "splash_14.ogg",
    "splash_15.ogg"
   ],
   "outputs": [
+   "res://audio/sfx/coat_wet_off_01.ogg",
+   "res://audio/sfx/coat_wet_off_02.ogg",
+   "res://audio/sfx/key_drop_01.ogg",
+   "res://audio/sfx/key_drop_02.ogg",
+   "res://audio/sfx/key_drop_03.ogg",
+   "res://audio/sfx/key_set_01.ogg",
+   "res://audio/sfx/key_set_02.ogg",
    "res://audio/sfx/mat_water_01.ogg",
    "res://audio/sfx/mat_water_02.ogg",
    "res://audio/sfx/mat_water_03.ogg",
@@ -1708,7 +1807,31 @@
    "res://audio/sfx/pipe_burst_01.ogg",
    "res://audio/sfx/pipe_burst_02.ogg",
    "res://audio/sfx/pipe_burst_03.ogg",
-   "res://audio/sfx/pipe_burst_04.ogg"
+   "res://audio/sfx/pipe_burst_04.ogg",
+   "res://audio/sfx/rope_catch_01.ogg",
+   "res://audio/sfx/rope_catch_02.ogg",
+   "res://audio/sfx/rope_catch_03.ogg",
+   "res://audio/sfx/rope_throw_01.ogg",
+   "res://audio/sfx/rope_throw_02.ogg",
+   "res://audio/sfx/rope_throw_03.ogg",
+   "res://audio/sfx/smoke_tin_01.ogg",
+   "res://audio/sfx/smoke_tin_02.ogg",
+   "res://audio/sfx/smoke_tin_03.ogg",
+   "res://audio/sfx/umbrella_break_01.ogg",
+   "res://audio/sfx/umbrella_break_02.ogg",
+   "res://audio/sfx/umbrella_break_03.ogg",
+   "res://audio/sfx/umbrella_close_01.ogg",
+   "res://audio/sfx/umbrella_close_02.ogg",
+   "res://audio/sfx/umbrella_close_03.ogg",
+   "res://audio/sfx/umbrella_hit_01.ogg",
+   "res://audio/sfx/umbrella_hit_02.ogg",
+   "res://audio/sfx/umbrella_hit_03.ogg",
+   "res://audio/sfx/umbrella_hit_04.ogg",
+   "res://audio/sfx/umbrella_hit_05.ogg",
+   "res://audio/sfx/umbrella_hit_06.ogg",
+   "res://audio/sfx/umbrella_open_01.ogg",
+   "res://audio/sfx/umbrella_open_02.ogg",
+   "res://audio/sfx/umbrella_open_03.ogg"
   ]
  },
  "oga_40-wet-towel-clubpoundhitattack-sounds": {
@@ -1726,6 +1849,10 @@
    "wet_towel_on_body/wet_towel_on_body-37.flac"
   ],
   "outputs": [
+   "res://audio/sfx/haul_lift_01.ogg",
+   "res://audio/sfx/haul_lift_02.ogg",
+   "res://audio/sfx/haul_lift_03.ogg",
+   "res://audio/sfx/haul_lift_04.ogg",
    "res://audio/sfx/hit_01.ogg",
    "res://audio/sfx/hit_02.ogg",
    "res://audio/sfx/hit_03.ogg",
@@ -1781,7 +1908,16 @@
    "res://audio/sfx/melee_whip_hit_02.ogg",
    "res://audio/sfx/melee_whip_hit_03.ogg",
    "res://audio/sfx/melee_whip_hit_04.ogg",
-   "res://audio/sfx/melee_whip_hit_05.ogg"
+   "res://audio/sfx/melee_whip_hit_05.ogg",
+   "res://audio/sfx/rope_catch_01.ogg",
+   "res://audio/sfx/rope_catch_02.ogg",
+   "res://audio/sfx/rope_catch_03.ogg",
+   "res://audio/sfx/umbrella_hit_01.ogg",
+   "res://audio/sfx/umbrella_hit_02.ogg",
+   "res://audio/sfx/umbrella_hit_03.ogg",
+   "res://audio/sfx/umbrella_hit_04.ogg",
+   "res://audio/sfx/umbrella_hit_05.ogg",
+   "res://audio/sfx/umbrella_hit_06.ogg"
   ]
  },
  "oga_68-workshop-sounds": {
@@ -2063,6 +2199,9 @@
    "res://audio/sfx/shutter_fall_01.ogg",
    "res://audio/sfx/shutter_fall_02.ogg",
    "res://audio/sfx/shutter_fall_03.ogg",
+   "res://audio/sfx/smoke_tin_01.ogg",
+   "res://audio/sfx/smoke_tin_02.ogg",
+   "res://audio/sfx/smoke_tin_03.ogg",
    "res://audio/sfx/walkway_creak_02.ogg",
    "res://audio/sfx/walkway_fall_01.ogg",
    "res://audio/sfx/walkway_fall_02.ogg",
@@ -2116,6 +2255,9 @@
    "res://audio/sfx/hurt_creature_03.ogg",
    "res://audio/sfx/reload_done_heavy_01.ogg",
    "res://audio/sfx/reload_done_heavy_02.ogg",
+   "res://audio/sfx/whistle_snatch_01.ogg",
+   "res://audio/sfx/whistle_snatch_02.ogg",
+   "res://audio/sfx/whistle_snatch_03.ogg",
    "res://audio/sfx/yong_ledger_scatter_01.ogg",
    "res://audio/sfx/yong_ledger_scatter_02.ogg",
    "res://audio/sfx/yong_ledger_slam_02.ogg",
@@ -2348,6 +2490,9 @@
   ],
   "outputs": [
    "res://audio/sfx/prop_loop_steam_01.ogg",
+   "res://audio/sfx/smoke_tin_01.ogg",
+   "res://audio/sfx/smoke_tin_02.ogg",
+   "res://audio/sfx/smoke_tin_03.ogg",
    "res://audio/sfx/steam_burst_01.ogg",
    "res://audio/sfx/steam_burst_02.ogg",
    "res://audio/sfx/steam_burst_03.ogg"
@@ -2582,6 +2727,23 @@
    "res://audio/sfx/gate_01.ogg"
   ]
  },
+ "oga_equipment-clicks-iii": {
+  "title": "equipment clicks III",
+  "author": "?",
+  "license": "CC0-1.0",
+  "page": "https://opengameart.org/content/equipment-clicks-iii",
+  "files_used": [
+   "equipment_clicks3.wav"
+  ],
+  "outputs": [
+   "res://audio/sfx/umbrella_close_01.ogg",
+   "res://audio/sfx/umbrella_close_02.ogg",
+   "res://audio/sfx/umbrella_close_03.ogg",
+   "res://audio/sfx/umbrella_open_01.ogg",
+   "res://audio/sfx/umbrella_open_02.ogg",
+   "res://audio/sfx/umbrella_open_03.ogg"
+  ]
+ },
  "oga_explosions-4": {
   "title": "Explosions",
   "author": "?",
@@ -2662,6 +2824,9 @@
    "res://audio/sfx/ready_melee_up_01.ogg",
    "res://audio/sfx/ready_melee_up_02.ogg",
    "res://audio/sfx/ready_melee_up_03.ogg",
+   "res://audio/sfx/umbrella_break_01.ogg",
+   "res://audio/sfx/umbrella_break_02.ogg",
+   "res://audio/sfx/umbrella_break_03.ogg",
    "res://audio/sfx/yong_furniture_lift_01.ogg",
    "res://audio/sfx/yong_furniture_lift_02.ogg",
    "res://audio/sfx/yong_furniture_lift_03.ogg"
@@ -2713,6 +2878,10 @@
    "res://audio/sfx/gate_strap_open_01.ogg",
    "res://audio/sfx/gate_strap_open_02.ogg",
    "res://audio/sfx/gate_strap_open_03.ogg",
+   "res://audio/sfx/haul_lift_01.ogg",
+   "res://audio/sfx/haul_lift_02.ogg",
+   "res://audio/sfx/haul_lift_03.ogg",
+   "res://audio/sfx/haul_lift_04.ogg",
    "res://audio/sfx/melee_blade_block_01.ogg",
    "res://audio/sfx/melee_blade_block_02.ogg",
    "res://audio/sfx/melee_blade_block_03.ogg",
@@ -2738,7 +2907,16 @@
    "res://audio/sfx/ready_melee_down_03.ogg",
    "res://audio/sfx/ready_melee_up_01.ogg",
    "res://audio/sfx/ready_melee_up_02.ogg",
-   "res://audio/sfx/ready_melee_up_03.ogg"
+   "res://audio/sfx/ready_melee_up_03.ogg",
+   "res://audio/sfx/rope_catch_01.ogg",
+   "res://audio/sfx/rope_catch_02.ogg",
+   "res://audio/sfx/rope_catch_03.ogg",
+   "res://audio/sfx/umbrella_break_01.ogg",
+   "res://audio/sfx/umbrella_break_02.ogg",
+   "res://audio/sfx/umbrella_break_03.ogg",
+   "res://audio/sfx/whistle_snatch_01.ogg",
+   "res://audio/sfx/whistle_snatch_02.ogg",
+   "res://audio/sfx/whistle_snatch_03.ogg"
   ]
  },
  "oga_female-hurt-grunts-groans": {
@@ -2759,6 +2937,20 @@
    "res://audio/sfx/hurt_heavy_01.ogg",
    "res://audio/sfx/hurt_heavy_02.ogg",
    "res://audio/sfx/hurt_heavy_03.ogg"
+  ]
+ },
+ "oga_flare-ignition": {
+  "title": "Flare ignition",
+  "author": "?",
+  "license": "CC0-1.0",
+  "page": "https://opengameart.org/content/flare-ignition",
+  "files_used": [
+   "ignition.flac"
+  ],
+  "outputs": [
+   "res://audio/sfx/smoke_tin_01.ogg",
+   "res://audio/sfx/smoke_tin_02.ogg",
+   "res://audio/sfx/smoke_tin_03.ogg"
   ]
  },
  "oga_fleshy-bone-breaksnap-sfx": {
@@ -3144,6 +3336,12 @@
    "res://audio/sfx/prop_box_hit_03.ogg",
    "res://audio/sfx/prop_box_hit_04.ogg",
    "res://audio/sfx/prop_box_hit_05.ogg",
+   "res://audio/sfx/umbrella_glide_01.ogg",
+   "res://audio/sfx/umbrella_glide_02.ogg",
+   "res://audio/sfx/umbrella_glide_03.ogg",
+   "res://audio/sfx/umbrella_open_01.ogg",
+   "res://audio/sfx/umbrella_open_02.ogg",
+   "res://audio/sfx/umbrella_open_03.ogg",
    "res://audio/sfx/yong_ledger_page_01.ogg",
    "res://audio/sfx/yong_ledger_page_02.ogg",
    "res://audio/sfx/yong_ledger_page_03.ogg",
@@ -3263,6 +3461,7 @@
    "swosh-15.flac",
    "swosh-16.flac",
    "swosh-17.flac",
+   "swosh-19.flac",
    "swosh-20.flac",
    "swosh-21.flac",
    "swosh-22.flac",
@@ -3309,6 +3508,12 @@
    "res://audio/sfx/melee_whip_swing_a_01.ogg",
    "res://audio/sfx/melee_whip_swing_b_01.ogg",
    "res://audio/sfx/melee_whip_swing_heavy_01.ogg",
+   "res://audio/sfx/rope_swing_01.ogg",
+   "res://audio/sfx/rope_swing_02.ogg",
+   "res://audio/sfx/rope_swing_03.ogg",
+   "res://audio/sfx/rope_throw_01.ogg",
+   "res://audio/sfx/rope_throw_02.ogg",
+   "res://audio/sfx/rope_throw_03.ogg",
    "res://audio/sfx/yong_ledger_page_01.ogg",
    "res://audio/sfx/yong_ledger_page_02.ogg",
    "res://audio/sfx/yong_ledger_page_03.ogg",
@@ -3439,6 +3644,20 @@
   ],
   "outputs": [
    "res://audio/sfx/amb_wind_01.ogg"
+  ]
+ },
+ "oga_wind-whoosh-loop": {
+  "title": "wind whoosh loop",
+  "author": "SketchMan3",
+  "license": "CC0-1.0",
+  "page": "https://opengameart.org/content/wind-whoosh-loop",
+  "files_used": [
+   "wind woosh loop.ogg"
+  ],
+  "outputs": [
+   "res://audio/sfx/umbrella_glide_01.ogg",
+   "res://audio/sfx/umbrella_glide_02.ogg",
+   "res://audio/sfx/umbrella_glide_03.ogg"
   ]
  },
  "oga_wind1": {
