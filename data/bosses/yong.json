@@ -85,7 +85,7 @@
   },
   "phases": [
     {"ends_on": "ledger_gone", "moves": ["slam", "charge", "poke", "close_book"], "armored": true, "speed": 1.0},
-    {"ends_on": "table_down", "moves": ["slam", "slam_combo", "charge", "poke", "heave", "jab", "snatch"], "armored": true, "speed": 1.0},
+    {"ends_on": "table_down", "shift_pose": "yong.slam", "moves": ["slam", "slam_combo", "charge", "poke", "heave", "jab", "snatch"], "armored": true, "speed": 1.0},
     {"until": 0.0, "moves": ["jab", "charge"], "armored": true, "speed": 1.0, "event": "choice"}
   ],
   "phase_sets": {
@@ -150,11 +150,14 @@
     "subdued_toast_en": "The power cell is out. The armor stopped.",
     "ledger_cap": 10,
     "book_rest": 9.0,
+    "book_rest_torn": 4.0,
     "settle_page": 0.25,
     "settle_tail": 1.0,
-    "settle_wear": 3,
+    "settle_wear": 10,
     "plate_tiles": [24, 42],
     "furniture": ["yong_hideout__banker_desk", "yong_hideout__teller_cage"],
+    "shelf": "yong_hideout__ledger_wall",
+    "flicker_prop": "yong_hideout__teller_cage",
     "lift_hits": 2,
     "wedge_time": 1.4,
     "pinned_time": 2.2,

@@ -44,6 +44,8 @@ static var _loaded := false
 static var _probe: PhysicsShapeQueryParameters2D
 
 var data: PropData
+## 會被人搬起來、倒下或換成壞掉的圖：只掉會消失的碎片，不留洞也不在腳邊留東西（會跟著飛走）。
+var carried := false
 var _prop: PropNode
 var _kinds: Array[StringName] = []
 var _hits := 0
@@ -394,7 +396,7 @@ func _chip(kind: StringName, at: Vector2, along: Vector2) -> void:
 		_sound(kind)
 		_throw(kind, at + along * 6.0, along, int(s.get("chips", 3)))
 	var grow := float(s.get("hole", 0.0))
-	if grow <= 0.0 or (kind == &"glass" and not data.glass_region.has_point(_on_picture(at))):
+	if grow <= 0.0 or carried or (kind == &"glass" and not data.glass_region.has_point(_on_picture(at))):
 		return  # 玻璃早就掉光的格子只掉碎片，不會多一道裂紋
 	_broken[kind] = true
 	_mark(at, grow, data.glass_region if kind == &"glass" else Rect2(0.0, 0.0, 1.0, 1.0))

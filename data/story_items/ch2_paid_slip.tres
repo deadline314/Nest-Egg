@@ -14,4 +14,4 @@ chapter = &"ch2_heron"
 body = "榕借了三百塊，十月十四日已經全部還完。最下面用粗筆寫了一個「清」，旁邊簽著「勇」。"
 trigger = 3
 source_actor = &"ch2_old_k"
-icon = "doc_stub"
+icon = "doc_paid_slip"

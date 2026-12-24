@@ -7,6 +7,8 @@ const FLIGHT := 0.55
 const ARC := 26.0
 const DAMAGE := 2
 const SOURCE := &"yong_furniture"
+## 砸爛的樣子：banker_desk 用 desk，teller_cage 用 cage。
+const BROKEN := "res://art/props/yong/%s_broken.png"
 
 var prop: PropNode
 ## 底邊中點（世界座標）與歪斜。
@@ -63,13 +65,13 @@ func drop(x: float) -> void:
 	_land(Vector2(x, _boss.global_position.y))
 
 
-## 壓在他身上垮掉：歪在地上，暗一階，不能再搬。
+## 壓在他身上垮掉：換成砸爛的樣子，不能再搬。
 func wreck(x: float) -> void:
 	wrecked = true
 	drop(x)
 	Fx.shards(foot - Vector2(0, size().y * 0.5), Color(0.32, 0.18, 0.12), 8, 170.0, 1.0, 7.0)
-	_place(foot + Vector2(0, 2.0), 0.16)
-	prop.modulate = prop.modulate.darkened(0.3)
+	_place(foot, 0.0)
+	prop.show_broken(BROKEN % String(prop.data.id).get_slice("__", 1).get_slice("_", 1))
 
 
 func _physics_process(delta: float) -> void:

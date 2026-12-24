@@ -157,7 +157,7 @@ func _skip_ahead() -> void:
 	_yong._wake()
 	while not _yong.fsm.is_in(&"idle"):
 		await get_tree().physics_frame
-	_yong.wear_part(&"ledger", 999, &"skip")
+	_yong.break_part(&"ledger")
 	if _from > 2:
 		_yong._lose_baton()
 		_yong.finish_phase(&"table_down")
@@ -218,7 +218,7 @@ func _think() -> void:
 					swing = gap < 46.0
 					fire = false
 				elif _yong.next_piece() != null:
-					goal = him + side * 64.0
+					goal = him + signf(_yong.next_piece().foot.x - him) * 80.0  # 擋在他要去的那一邊
 					fire = false
 	match _yong.stage:
 		"cut_box":
@@ -262,7 +262,14 @@ func _think() -> void:
 	elif coming and kind == &"heave" and not swing and gap > 70.0 and _yong._telegraph_left < 0.1:
 		goal = x + side * 90.0
 	if kind == &"close_book" and _style != "body" and (coming or _yong.fsm.is_in(&"act") or _yong.fsm.is_in(&"recover")):
-		goal = him + side * 280.0  # 紙頁飛得比跑步慢：往空的那一邊跑開
+		if _yong.ledger.torn:  # 兩邊都有紙：站定等紙飛出來，再從身後那一疊底下衝過去
+			goal = (him + side * 120.0 if gap < 100.0 else x) if coming else him + side * 320.0
+			if _yong.fsm.is_in(&"act") and _yong.fsm.time_in_state < 0.2:
+				_dash(side)
+			elif _yong.fsm.is_in(&"recover") and _paper_close():
+				_jump_left = 0.25
+		else:
+			goal = him + side * 280.0  # 紙頁飛得比跑步慢：往空的那一邊跑開
 		if goal < LEFT or goal > RIGHT:
 			goal = him - side * 280.0
 			if gap < 60.0 or _paper_close():
@@ -281,6 +288,8 @@ func _think() -> void:
 	_set_stick((aim - player.muzzle_position()).normalized())
 	_set_action(&"melee", swing and _swing_rest > 0.38)
 	_set_action(&"shoot", not use and fire and Engine.get_physics_frames() % 12 < 6)
+	if not fire and player.loadout.mag_in(player.loadout.active_slot) <= 4:  # 不開槍的時候把子彈補滿，跟人一樣（換彈只認按鍵事件，模擬按住沒有用）
+		player.loadout.start_reload()
 	player.loadout.refill_slot(player.loadout.active_slot, 1.0) if _style == "body" else null
 
 
@@ -348,5 +357,5 @@ func _set_action(action: StringName, pressed: bool) -> void:
 
 
 func _release_all() -> void:
-	for action: StringName in [&"move_left", &"move_right", &"move_down", &"jump", &"dash", &"shoot", &"interact", &"melee", &"block", &"aim_left", &"aim_right", &"aim_up", &"aim_down"]:
+	for action: StringName in [&"move_left", &"move_right", &"move_down", &"jump", &"dash", &"shoot", &"interact", &"melee", &"block", &"reload", &"aim_left", &"aim_right", &"aim_up", &"aim_down"]:
 		_set_action(action, false)

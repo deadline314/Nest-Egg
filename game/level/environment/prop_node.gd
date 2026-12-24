@@ -412,6 +412,15 @@ func put_out() -> void:
 	set_process(data.steam and data.steam_wisps.is_empty())
 
 
+## 整件換成壞掉的樣子（尺寸不變）；找不到圖就照原樣。
+func show_broken(path: String) -> void:
+	if _sprite == null or not ResourceLoader.exists(path):
+		push_warning("[PropNode] %s 找不到壞掉的圖 %s，照原樣" % [data.id if data != null else &"?", path])
+		return
+	_sprite.texture = LitTextures.load_texture(path)
+	_sprite.scale = _scale_for(_sprite.texture)
+
+
 ## 留下的痕跡（PropImpact，最多三個）：xy 是在貼圖上的位置（0～1），z 是半徑（世界像素）。
 func show_marks(marks: Array[Vector3]) -> void:
 	if _sprite != null:

@@ -26,7 +26,7 @@ RESPAWN = [{"scene": THIRD_LOSS, "min_deaths": THIRD, "counter": LOSSES, "when":
 def add_slip(source) -> None:
     """早上顧完櫃台：錶盒底下掉出來的單子。看完就先帶在身上。"""
     source.documents[SLIP] = {
-        "name": "寫著「清」的單子", "icon": "doc_stub", "description": "壓在榕伯錶盒底下的單子，紙邊都磨毛了。",
+        "name": "寫著「清」的單子", "icon": "doc_paid_slip", "description": "壓在榕伯錶盒底下的單子，紙邊都磨毛了。",
         "source_actor": "ch2_old_k",
         "body": "榕借了三百塊，十月十四日已經全部還完。最下面用粗筆寫了一個「清」，旁邊簽著「勇」。"}
     source.add("ch2_t_slip_found", "S01", (

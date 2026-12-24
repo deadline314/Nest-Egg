@@ -1,7 +1,7 @@
 class_name YongBoss
 extends PatternBoss
 ## 第二章頭目「阿勇」（二樓帳房，NE-265、NE-607）：收帳人的頭，什麼都記帳。每一段由玩家做到一件事結束，不看血量。
-##   記帳：裝甲接著電，子彈打不穿，打中一發帳本就多一張紙籤；闔上時照數飛回來。他衝過頭踩上亮著的結帳台就得當場翻帳，翻爛或打爛才算完。
+##   記帳：裝甲接著電，子彈打不穿，打中一發帳本就多一張紙籤；闔上時照數飛回來。他衝過頭踩上亮著的結帳台就得當場翻帳，第一次結帳撕掉半本，之後還的紙從前後兩邊飛來；第二次結完帳本就散了。
 ##   翻桌：沒有帳本了，追著揮棍。棍子脫手（被頂飛、卡進家具、手被打壞）之後改舉家具砸人；舉著的時候近戰打他，家具就壓在他自己身上；兩件都垮了才算完。
 ##   終端：故事端播選擇（ch2_t_s12_choice，寫 yong_link_choice）。
 ##     斷連（cut）：在他面前按住主隔離箱 → 裝甲沒電 → 趁空檔拔儲能匣。
@@ -28,10 +28,21 @@ const SHOVE_REACH := 52.0
 const LIFT_REACH := 12.0
 const BATON_FLIGHT := 0.5
 const PACE_TIME := 0.8
+const HAND_BROKEN := "res://art/characters/yong/parts/hand_broken.png"
+const HAND_TOP := 29.0
+## 空手去搬家具時走得比平常快幾倍。
+const HAUL_SPEED := 1.5
+## 空手走這麼久還沒走到，就先對附近的她出手（秒）。
+const HAUL_PATIENCE := 1.4
+## 一次結帳最多毀掉帳本的一半。
+const TEAR_AT := 0.5
+## 帳本毀了：舉棍多久之後砸在地上（秒）。
+const SMASH_AT := 0.5
 
 var ledger: YongLedger
 var plates: YongPlates
 var furniture: Array[YongFurniture] = []
+var aftermath: YongAftermath
 var _hooks: Dictionary = {}
 var _box: BossHoldPoint
 var _pull: BossHoldPoint
@@ -44,6 +55,7 @@ var _loose_baton: Sprite2D
 var _owed := false
 var _striking := false
 var _poked := false
+var _smash_due := false
 var _book_rest := 0.0
 var _page_left := 0.0
 var _load: YongFurniture
@@ -89,6 +101,11 @@ func _setup_states() -> void:
 	plates = YongPlates.new()
 	plates.name = "Plates"
 	add_child(plates)
+	aftermath = YongAftermath.new()
+	aftermath.name = "Aftermath"
+	add_child(aftermath)
+	if _parts_by_id.has(&"ledger"):
+		_parts_by_id[&"ledger"].health.floor_health = ceili(_parts_by_id[&"ledger"].health.max_health * TEAR_AT)
 	_build_hold_points()
 	_furnish.call_deferred()
 	_restore_route()
@@ -144,8 +161,9 @@ func _choice() -> String:
 	return str(choice) if choice != null else "unset"
 
 
-## 前兩段已經打過了：帳本、棍子都不在身上。
+## 前兩段已經打過了：帳本、棍子都不在身上，房間也已經亂了。
 func _strip() -> void:
+	(func() -> void: aftermath.wreck(false)).call_deferred()
 	_broken[&"ledger"] = true
 	ledger.gone = true
 	_armed = false
@@ -448,7 +466,6 @@ func _wake() -> void:
 		return
 	super._wake()
 	if in_ledger_stage():
-		plates.running = true
 		_book_rest = float(_hook("book_rest", 9.0))
 		_on_entries_changed(ledger.entries)
 
@@ -498,7 +515,7 @@ func _settle_tick(delta: float) -> void:
 	if _page_left > 0.0:
 		return
 	if ledger.entries <= 0:
-		_book_rest = float(_hook("book_rest", 9.0))
+		_book_rest = float(_hook("book_rest_torn", 4.0) if ledger.torn else _hook("book_rest", 9.0))
 		fsm.transition(&"idle")
 		return
 	Sfx.play(&"yong_ledger_page", -2.0, 0.1)
@@ -517,19 +534,43 @@ func _settle_exit() -> void:
 	set_tag("settling", false)
 
 
+## 帳本毀了一半：半本撕掉，正在結的帳到此為止。
+func _on_part_worn(info: DamageInfo, id: StringName) -> void:
+	super._on_part_worn(info, id)
+	if id != &"ledger" or ledger.torn or part_ratio(id) > TEAR_AT:
+		return
+	_parts_by_id[id].health.floor_health = 0
+	ledger.tear()
+	Feel.shake_strength(3.5, 0.2)
+	_book_rest = float(_hook("book_rest_torn", 4.0))
+	if fsm.is_in(&"settle"):
+		_queue_stagger(PART_BREAK_STAGGER, &"part_broken")
+
+
 func _on_part_broken(id: StringName) -> void:
 	match id:
 		&"ledger":
 			_owed = ledger.entries > 0 and not fsm.is_in(&"settle")
+			_smash_due = _awake
 			_end_ledger_stage()
 		&"hand":
 			Fx.sparks(_lock_point(), Palette.WARNING, 12, 200.0, 0.35)
+			_show_broken_hand()
 			_lose_baton()
 		&"cell":
 			fsm.transition(&"downed")
 		&"cover":
 			Fx.sparks(_cell_point(), Palette.WARNING, 12, 200.0, 0.35)
 			_play_latch()
+
+
+## 拿棍的手甲掀開、露出線。壞掉的圖上緣比原本的多 HAND_TOP 列，關節才對得上。
+func _show_broken_hand() -> void:
+	var hand := rig.contact_part(&"hand_front") if rig != null else null
+	if hand == null or not ResourceLoader.exists(HAND_BROKEN):
+		return
+	hand.texture = LitTextures.load_texture(HAND_BROKEN)
+	hand.offset.y -= HAND_TOP
 
 
 ## 帳本沒了：短格收掉，改成追著揮棍。
@@ -539,6 +580,23 @@ func _end_ledger_stage() -> void:
 	finish_phase(&"ledger_gone")
 	if _awake:
 		_show_boss_bar(pattern.bar_name_for(Story.language, data.display_name_for(Story.language)))
+
+
+## 帳本散了，他一棍砸在地上：書櫃倒、燈壞、帳頁落一地。自己收帳（看完那張「清」）的時候不會。
+func _phase_shift_tick(delta: float) -> void:
+	super._phase_shift_tick(delta)
+	if _smash_due and fsm.time_in_state >= SMASH_AT:
+		_smash_due = false
+		Fx.dust(global_position + Vector2(facing * 26.0, 0.0), 10, 90.0)
+		Feel.shake_strength(6.0, 0.3)
+		Sfx.play(&"yong_ledger_slam", 0.0, 0.03, 1)
+		aftermath.wreck()
+
+
+func _current_pose() -> StringName:
+	if fsm.is_in(&"phase_shift") and in_table_stage() and _smash_due:
+		return &"yong.windup_overhead"
+	return super._current_pose()
 
 
 # ---------------------------------------------------------------------------
@@ -554,9 +612,17 @@ func _furnish() -> void:
 		spots.append(Vector2(float(tile) * 16.0 + 8.0, global_position.y))  # 剛進場時還打不到地面的射線，用他站的高度
 	plates.setup(spots)
 	var wanted: Array = _hook("furniture", [])
+	var shelf: PropNode = null
+	var lamp_prop: PropNode = null
 	for node: Node in get_tree().get_nodes_in_group(PropNode.GROUP):
 		var prop := node as PropNode
-		if prop.data != null and wanted.has(String(prop.data.id)):
+		if prop.data == null:
+			continue
+		if String(prop.data.id) == str(_hook("shelf")):
+			shelf = prop
+		if String(prop.data.id) == str(_hook("flicker_prop")):
+			lamp_prop = prop
+		if wanted.has(String(prop.data.id)):
 			var foot := prop.to_global(prop.data.size * Vector2(0.5, 1.0))
 			if absf(foot.y - global_position.y) > 8.0:
 				push_error("[YongBoss] %s 不在他站的地面上（腳底 y=%.0f，地面 y=%.0f），他搬不到" % [prop.data.id, foot.y, global_position.y])
@@ -565,6 +631,11 @@ func _furnish() -> void:
 			add_child(piece)
 			piece.setup(self, prop)
 			furniture.append(piece)
+	for prop: PropNode in furniture.map(func(piece: YongFurniture) -> PropNode: return piece.prop) + [shelf]:
+		var impact := prop.get_node_or_null(^"PropImpact") as PropImpact if prop != null else null
+		if impact != null:
+			impact.carried = true
+	aftermath.setup(global_position.y, _tile_x("floor_left", 8), _tile_x("floor_right", 56), shelf, lamp_prop)
 	if furniture.is_empty():
 		push_warning("[YongBoss] 這裡沒有 data/bosses/yong.json hooks.furniture 的擺設，第二段沒有東西可以搬")
 
@@ -690,12 +761,19 @@ func choose_move() -> StringName:
 		if _custom_move_usable(&"heave", &"heave"):
 			_last_move = &"heave"
 			return &"heave"
-		if _band() != "close" or _last_move != &"heave":
+		if _band() == "far" or (_last_move != &"heave" and not _is_in_his_way()):  # 搬下一件之前先衝她一次
 			return &""
 	var choice := super.choose_move()
 	if choice == &"slam_combo":
 		Story.play(StringName(str(_hook("combo_scene"))), true)
 	return choice
+
+
+## 走去搬家具走了一陣子：她貼著他，或擋在他要去的那一邊，就先對她出手，不會空著手一路走過去。往反方向不追，不然永遠搬不到。
+func _is_in_his_way() -> bool:
+	if _target() == null or fsm.time_in_state < HAUL_PATIENCE:
+		return false
+	return _band() == "close" or signf(_target().global_position.x - global_position.x) == signf(next_piece().foot.x - global_position.x)
 
 
 ## 自己走路不踩亮著的結帳台；空手時往家具走；她在平台上就走到她正下方，被結帳台擋住時面向她在旁邊來回踱。
@@ -706,7 +784,7 @@ func _idle_speed(target: Node2D) -> float:
 		if absf(gap) <= LIFT_REACH * 0.5:
 			return 0.0
 		facing = 1 if gap > 0.0 else -1
-		return signf(gap) * data.move_speed * _speed()
+		return signf(gap) * data.move_speed * _speed() * HAUL_SPEED
 	var speed := super._idle_speed(target)
 	if target != null and _is_upstairs():
 		var under := target.global_position.x - global_position.x
@@ -758,6 +836,7 @@ func _custom_windup_tick(kind: StringName, _delta: float) -> void:
 	match kind:
 		&"close_book":
 			_face_target()
+			ledger.cross_over(t, _target_point(), _tile_x("floor_left", 8), _tile_x("floor_right", 56))
 			var up := mini(ledger.entries, ceili(ledger.entries * minf(1.0, t / 0.8)))
 			if up > ledger.risen:
 				ledger.risen = up
@@ -840,6 +919,7 @@ func _return_pages(delta: float) -> void:
 	Sfx.play(&"yong_ledger_page", 0.0, 0.1)
 	if ledger.risen <= 0:
 		ledger.clear()
+		plates.running = in_ledger_stage()
 		fsm.transition(&"recover")
 
 
@@ -958,6 +1038,7 @@ func _reading_exit() -> void:
 func _refuse() -> void:
 	_owed = true
 	if phase == 0:
+		_smash_due = true
 		_broken[&"ledger"] = true
 		_end_ledger_stage()
 	else:

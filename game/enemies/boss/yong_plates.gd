@@ -1,14 +1,14 @@
 class_name YongPlates
 extends Node2D
-## 帳房地上的結帳台（NE-607）：同一時間只亮一塊，亮到有人站上去結完為止，隔一會兒換另一塊。
-## 阿勇自己走路會在亮著的那塊旁邊停下來；衝過來時煞不住。鐵板的圖還沒交，先用程式畫。
+## 帳房地上的結帳台（NE-607）：同一時間只亮一塊，亮到有人站上去結完為止，隔一會兒換另一塊。他還過一次帳（闔上過一次帳本）之後才開始亮。
+## 阿勇自己走路會在亮著的那塊旁邊停下來；衝過來時煞不住。鐵板嵌在地板的邊上，亮的那塊縫裡透光。
 
 const HALF := 20.0
 const REST := 4.0
 ## 他離多遠才會亮（不會亮在他腳下）。
 const CLEAR := 56.0
-const STEEL := Color(0.2, 0.22, 0.25)
-const EDGE := Color(0.44, 0.47, 0.5)
+const SIZE := Vector2(48.0, 6.0)
+const ART: PackedStringArray = ["res://art/props/yong/plate.png", "res://art/props/yong/plate_lit.png"]
 const LAMP := Color(0.8, 0.92, 1.0)
 
 var lit := -1
@@ -18,12 +18,15 @@ var _spots: PackedVector2Array = []
 var _next := 0
 var _rest := 1.0
 var _light: PointLight2D
+var _art: Array[Texture2D] = []
 
 
 func setup(spots: PackedVector2Array) -> void:
 	_spots = spots
 	top_level = true
 	show_behind_parent = true
+	for path in ART:
+		_art.append(LitTextures.load_texture(path, Vector2i(SIZE) * 8))
 	_light = LightKit.create_point_light(LAMP, 62.0, 0.0)
 	add_child(_light)
 
@@ -73,8 +76,4 @@ func tick(delta: float, boss_x: float) -> void:
 func _draw() -> void:
 	for i in _spots.size():
 		var at := _spots[i]
-		draw_colored_polygon(PackedVector2Array([at + Vector2(-HALF - 2, 1), at + Vector2(-HALF + 2, -2.4), at + Vector2(HALF - 2, -2.4), at + Vector2(HALF + 2, 1)]), STEEL)
-		draw_line(at + Vector2(-HALF + 2, -2.4), at + Vector2(HALF - 2, -2.4), EDGE, 0.8)
-		for step in 5:
-			var x := (step - 2) * 7.0
-			draw_line(at + Vector2(x - 2.4, -0.6), at + Vector2(x + 2.4, -0.6), LightKit.glow(LAMP, 1.5) if i == lit else Color(0.08, 0.09, 0.1), 1.0)
+		draw_texture_rect(_art[1 if i == lit else 0], Rect2(at + Vector2(-SIZE.x * 0.5, -1.0), SIZE), false, LightKit.glow(Color.WHITE, 1.7) if i == lit else Color.WHITE)

@@ -27,7 +27,7 @@ LIST = {
     "dock_warehouse__dog_power_box": ("狗屋的配電箱", 40.0, "pillow", 'wall_shadow = true\nimpacts = PackedStringArray("power", "metal")\n'),
     "dock_warehouse__crane_beam": ("放低的吊車橫梁", 150.0, "flat", 'platform = Rect2(0, 136, 72, 6)\nimpacts = PackedStringArray("metal")\n'),
     "dock_warehouse__duty_roster": ("守衛的值班表", 14.0, "flat", 'impacts = PackedStringArray("paper")\n'),
-    "yong_hideout__notched_desk": ("砸出溝的大桌", 36.0, "pillow", 'light_energy = 0.6\nlight_radius = 50.0\nlight_color = Color(1.0, 0.8, 0.4, 1)\nflicker = 0.05\nlight_offset = Vector2(16.9, 10.8)\nwall_shadow = true\nimpacts = PackedStringArray("wood")\n'),   # 帳房大桌改畫：桌緣的溝裡卡著半截鐵棍（NE-607）
+    "yong_hideout__notched_desk": ("砸出溝的大桌", 29.8157, "pillow", 'light_energy = 0.6\nlight_radius = 50.0\nlight_color = Color(1.0, 0.8, 0.4, 1)\nflicker = 0.05\nlight_offset = Vector2(16.9, 10.8)\nwall_shadow = true\nimpacts = PackedStringArray("wood")\n'),   # 帳房大桌改畫：桌緣的溝裡卡著半截鐵棍（NE-607）
     "factory_office__safe_closed": ("關著的保險箱", 45.0, "pillow", 'wall_shadow = true\nimpacts = PackedStringArray("metal", "bell")\n'),
     "dock_warehouse__pallet_rack": ("倉庫貨架", 104.0, "flat", 'impacts = PackedStringArray("metal", "box")\n'),
     "dock_warehouse__closed_container": ("關著的貨櫃", 81.0, "flat", 'impacts = PackedStringArray("metal", "bell")\n'),
@@ -67,6 +67,16 @@ PIECES = {
     "watchdog__shutter_flat_left": "flat",
     "watchdog__shutter_flat_right": "flat",
     "watchdog__guard_whistle": "pillow",
+    "yong__ledger": "pillow",
+    "yong__ledger_open": "pillow",
+    "yong__ledger_torn": "pillow",
+    "yong__loose_pages": "flat",
+    "yong__loose_books": "pillow",
+    "yong__plate": "flat",
+    "yong__plate_lit": "flat",
+    "yong__shelf_fallen": "flat",
+    "yong__desk_broken": "pillow",
+    "yong__cage_broken": "pillow",
 }
 TRES = """[gd_resource type="Resource" script_class="PropData" format=3]
 

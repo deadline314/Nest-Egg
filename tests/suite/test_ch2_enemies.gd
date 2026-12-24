@@ -21,6 +21,7 @@ func run() -> void:
 	await _test_slam()
 	await _test_ledger()
 	await _test_plates()
+	await _test_torn_ledger()
 	await _test_ledger_side()
 	await _test_poke()
 	await _test_baton_and_furniture()
@@ -194,6 +195,9 @@ func _test_plates() -> void:
 	var yong := await _spawn_yong() as YongBoss
 	level.player.set_physics_process(false)
 	var plates := yong.plates
+	await physics_frames(120)
+	check(plates.lit < 0, "no plate lights before he has paid her back once")
+	plates.running = true
 	for i in 300:
 		if plates.lit >= 0:
 			break
@@ -218,13 +222,14 @@ func _test_plates() -> void:
 		settling += 1
 		await physics_frames(1)
 	check(settling >= 90, "five entries keep him busy long enough to use (%.1f s)" % (settling / 60.0))
-	check(is_equal_approx(yong.part_ratio(&"ledger"), 1.0 - 15.0 / 140.0) and yong.ledger.entries == 0, "every page he turns wears the ledger (%.2f)" % yong.part_ratio(&"ledger"))
+	check(is_equal_approx(yong.part_ratio(&"ledger"), 1.0 - 50.0 / 140.0) and yong.ledger.entries == 0, "every page he turns wears the ledger (%.2f)" % yong.part_ratio(&"ledger"))
 	check(plates.lit != lit, "a used plate goes dark")
 	yong.global_position.x = at.x
 	await physics_frames(5)
 	check(not yong.fsm.is_in(&"settle"), "with nothing written down the plate does not hold him")
-	yong.wear_part(&"ledger", 115, &"test")
-	yong.ledger._set_entries(6)
+	yong.wear_part(&"ledger", 999, &"test")
+	check(yong.phase == 0 and yong.ledger.torn and is_equal_approx(yong.part_ratio(&"ledger"), 0.5), "however hard it is hit the first time, only half of the ledger is torn away (%.2f)" % yong.part_ratio(&"ledger"))
+	yong.ledger._set_entries(8)
 	for i in 600:
 		if plates.lit >= 0:
 			break
@@ -237,7 +242,32 @@ func _test_plates() -> void:
 		await physics_frames(1)
 	check(yong.phase == 1 and yong.is_part_broken(&"ledger") and not yong._owed, "the ledger falls apart while he settles it and the next part begins")
 	check(yong.health.current == yong.health.max_health, "none of this looks at his health")
+	var sheets_at_rest := yong.aftermath.done
+	for i in 120:
+		await physics_frames(1)
+	check(not sheets_at_rest and yong.aftermath.done, "once the book is gone he smashes the floor and the room comes apart")
 	yong.data = normal
+	await end_level(level)
+
+
+## 撕掉半本之後：紙一半飄到她身後，兩邊一起飛來；身後沒有位置就全留在他這邊。
+func _test_torn_ledger() -> void:
+	await open_level(YONG_TILE - 12.0)
+	var yong := await _spawn_yong() as YongBoss
+	yong.plates.stop()
+	level.player.set_physics_process(false)
+	var her := level.player.global_position
+	yong.ledger._set_entries(6)
+	yong.ledger.risen = 6
+	yong.ledger.cross_over(1.0, her, 0.0, 9999.0)
+	var behind := func() -> int: return range(6).filter(func(i: int) -> bool: return yong.ledger.page_at(i).x < her.x - 40.0).size()
+	check(behind.call() == 0, "with the whole book every slip stays above him")
+	yong.wear_part(&"ledger", 999, &"test")
+	yong.ledger.cross_over(0.0, her, 0.0, 9999.0)
+	yong.ledger.cross_over(1.0, her, 0.0, 9999.0)
+	check(behind.call() == 3, "with half a book half of the slips drift over behind her (%d)" % behind.call())
+	yong.ledger.cross_over(1.0, her, her.x - 20.0, 9999.0)
+	check(behind.call() == 0, "with her back to the wall none of them can appear on top of her")
 	await end_level(level)
 
 
@@ -254,6 +284,9 @@ func _test_ledger_side() -> void:
 	yong._tick_tags()
 	check(yong.is_part_open(&"ledger"), "from behind it can be hit")
 	yong.ledger._set_entries(3)
+	_part(yong, &"ledger").receive(hit(200, true))
+	check(yong.phase == 0 and yong.ledger.torn, "from behind too the first blow only takes half")
+	yong._tick_tags()
 	_part(yong, &"ledger").receive(hit(200, true))
 	check(yong.phase == 1 and yong._owed and yong.available_moves().has(&"snatch"), "breaking it with entries still open leaves a debt he comes to collect")
 	yong.set_physics_process(true)
@@ -302,7 +335,7 @@ func _open_office(from_table := true) -> YongBoss:
 	yong._wake()
 	await wait_state(yong, &"idle", 120)
 	if from_table:
-		yong.wear_part(&"ledger", 999, &"test")
+		yong.break_part(&"ledger")
 		await wait_state(yong, &"idle", 200)
 	return yong
 
@@ -314,6 +347,11 @@ func _test_baton_and_furniture() -> void:
 		return
 	check(yong.phase == 1 and yong.furniture.size() == 2 and yong.is_armed(), "the second part has the desk and the cage to use (%d)" % yong.furniture.size())
 	check(not yong.available_moves().has(&"heave"), "with the baton in hand he leaves the furniture alone")
+	for piece: YongFurniture in yong.furniture:
+		var impact := piece.prop.get_node(^"PropImpact") as PropImpact
+		for i in 4:
+			impact.struck(piece.rect().get_center(), Vector2.RIGHT)
+		check(impact._marks.is_empty() and impact._litter.is_empty() and impact._pile == null, "stray shots leave nothing on %s that would fly along when he lifts it" % piece.prop.data.id)
 	var player := level.player
 	player.global_position = yong.global_position + Vector2(-40, 0)
 	await physics_frames(2)
@@ -330,7 +368,11 @@ func _test_baton_and_furniture() -> void:
 		await end_level(level)
 		return
 	player.global_position = Vector2(30 * 16.0, yong.global_position.y)
-	check(await wait_state(yong, &"windup", 900) and yong.current_move() == &"heave", "he walks over and lifts it (%s)" % yong.current_move())
+	for i in 900:
+		if yong.fsm.is_in(&"windup") and yong.current_move() == &"heave":
+			break
+		await physics_frames(1)
+	check(yong.fsm.is_in(&"windup") and yong.current_move() == &"heave", "he walks over and lifts it (%s)" % yong.current_move())
 	await physics_frames(50)
 	check(piece.held and piece._bottom().y < yong.global_position.y - yong.data.body_size.y + 4.0, "he holds it over his head")
 	var shot := hit(1)
@@ -353,6 +395,16 @@ func _test_baton_and_furniture() -> void:
 	check(yong.fsm.is_in(&"pinned"), "two close hits while he holds it bring it down on himself")
 	await wait_state(yong, &"idle", 300)
 	check(piece.wrecked and yong.stage == "fight" and yong.phase == 1 and yong.next_piece() != null and yong.next_piece() != piece, "that one is wrecked for good and he goes for the other")
+	var stroll := 0
+	var longest := 0
+	for i in 900:
+		player.global_position.x = yong.global_position.x + signf(yong.next_piece().foot.x - yong.global_position.x) * 90.0
+		stroll = stroll + 1 if yong.fsm.is_in(&"idle") else 0
+		longest = maxi(longest, stroll)
+		if yong.fsm.is_in(&"windup") and yong.current_move() == &"heave":
+			break
+		await physics_frames(1)
+	check(longest > 0 and longest < 100, "with her in his way he does not just stroll past to the next one (%.1f s)" % (longest / 60.0))
 	for i in 1200:
 		if yong.fsm.is_in(&"windup") and yong.current_move() == &"heave":
 			break
@@ -434,7 +486,7 @@ func _test_slip() -> void:
 func _test_grab() -> void:
 	await open_level(YONG_TILE - 3.0)
 	var yong := await _spawn_yong() as YongBoss
-	yong.wear_part(&"ledger", 999, &"test")
+	yong.break_part(&"ledger")
 	await wait_state(yong, &"idle", 200)
 	yong._lose_baton()
 	level.player.global_position = yong.global_position + Vector2(-50, 0)
