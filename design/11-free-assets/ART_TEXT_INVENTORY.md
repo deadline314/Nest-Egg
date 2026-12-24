@@ -12,7 +12,7 @@
 
 ## 一、要修，依建議順序
 
-還有 6 張有假字或錯字、1 張太小讀不出來。全部是裝飾，沒有非讀不可的字，都不用改關卡資料。沒寫處理方式的，一律改成同位置、同顏色的短線條，不留大片空白。過場背景正在一場一場換成從關卡照的，所以只當過場背景用的立繪排到最後：換完還有人引用的再修，沒人引用的移到第五節。
+全部修完，待修是零。原本等過場線換掉的五張裡，四張還有過場在用，已經修好、移到第二節；淹水街景沒有任何地方用到，移到第五節。
 
 ### 第 1 批：當舖（每一章都看得到）
 
@@ -48,16 +48,11 @@
 | 圖檔 | 用在哪裡 | 字的內容 | 判定 | 處理 |
 |---|---|---|---|---|
 
-### 第 8 批：只當過場背景用的立繪，等過場線
+### 第 8 批：只當過場背景用的立繪（完成）
 
 | 圖檔 | 用在哪裡 | 字的內容 | 判定 | 處理 |
 |---|---|---|---|---|
 | `art/environment/scenes/pawnshop_front_morning.webp` | 只當估價小遊戲背景的來源圖（模糊過，讀不到字） | 吊著的木匾、價目紙條的假字 | 假字，遊戲裡不直接用 | — |
-| `art/environment/stages/old_k_shop.webp` | 過場舞台 old_k_shop | 窗外 3 塊發光招牌假字；屋內箱子、紙張是線條 | 假字或錯字 | 等過場線 |
-| `art/environment/scenes/market_day_rain_set.webp` | 過場舞台 ch2_collection_desk、ch2_market_pass | 兩張紅色海報、春聯 | 太小讀不出來 | 等過場線 |
-| `art/environment/scenes/clinic.webp` | 過場舞台 ch3_clinic_counter | 牆上告示「?店?」與假圖示；門牌一個假符號 | 假字或錯字 | 等過場線 |
-| `art/environment/scene_props/control_room/control_room__monitor_wall_stage.png` | 過場舞台 ch6_lamp_control_room | 監視畫面裡的亂碼（只在過場舞台用，等過場線） | 假字或錯字 | 等過場線 |
-| `art/environment/scenes/flood_street.webp` | 過場：淹水回憶 | 兩側約 10 塊招牌假字 | 假字或錯字 | 等過場線 |
 
 ## 二、已經修好
 
@@ -207,6 +202,10 @@
 | `art/environment/scene_props/training_range/training_range__light_gate.png` | 無 |
 | `art/environment/scene_props/broadcast_roof/broadcast_roof__magnet_coil.png` | 無 |
 | `art/environment/scene_props/broadcast_roof/broadcast_roof__generator_unit.png` | 無 |
+| `art/environment/stages/old_k_shop.webp` | 線條（窗外招牌、牆上的紙與箱子） |
+| `art/environment/scenes/market_day_rain_set.webp` | 線條 |
+| `art/environment/scenes/clinic.webp` | 掛號 |
+| `art/environment/scene_props/control_room/control_room__monitor_wall_stage.png` | 線條 |
 
 ## 三、正確，保留
 
@@ -432,6 +431,7 @@
 | `art/environment/scene_props/school_terminal/school_terminal__child_umbrella_pegs.png` | 傘上名牌的假字 | 假字，沒有用到 |
 | `art/environment/scenes/dawn_noodle_stall.webp` | 招牌假字 | 假字，沒有用到 |
 | `art/environment/scenes/dock_warehouse.webp` | 貨櫃上的假字 | 假字，沒有用到 |
+| `art/environment/scenes/flood_street.webp` | 兩側約 10 塊招牌假字 | 假字，沒有用到 |
 | `art/environment/scenes/gate_hall.webp` | 門牌假字 | 假字，沒有用到 |
 | `art/environment/scenes/harbor_plaza.webp` | 招牌假字 | 假字，沒有用到 |
 | `art/environment/scenes/harbor_street.webp` | 招牌假字 | 假字，沒有用到 |
@@ -450,5 +450,5 @@
 - `python tools/assets/text_review.py` 檢查，CI 每次都跑：有圖不在登記裡、雜湊和登記的不同，或第五節的假字圖被放進關卡或過場，就不通過，並印出是哪一張。
 - 改了圖或加了新圖的人，用同一支工具先放大（`--sheets`）、讀過，再登記那一張（`--record`）；沒有放大過的圖工具不收。一次只收一張，並且要寫判定，不能整批更新雜湊。
 - 一個部件可以借用另一個部件的圖，所以「有沒有用到」看部件實際載入哪張圖，不是只比對名字。
-- 還沒修的圖標「待修」，檢查只列出張數；清單修完後待修必須是零。
+- 還沒修的圖標「待修」，檢查只列出張數。清單已經修完，待修是零。
 - 新圖做好時的規則寫進 `free-asset-pipeline` 與 `scene-staging`：提示詞要求不含文字；驗收時照固定倍率放大、逐字讀。
