@@ -86,6 +86,7 @@ var aim_point := Vector2.ZERO
 var aim_bloom := 0.0
 var is_crouching := false
 var is_blocking := false
+var _cover_early := 0.0  ## 子彈碰到武器時，離飛到身上還差幾秒
 var _noncombat_room := false
 ## 手上推著重物時走路與起步都變慢（NE-588 的推車）；1 是平常。
 var load_scale := 1.0
@@ -278,6 +279,7 @@ func _ready() -> void:
 	hurtbox.setup(Combat.Team.PLAYER, health, Vector2.ZERO)
 	hurtbox.hit_material = &"player"  # 材質層不發聲：玩家被打的聲音由下面的受傷聲負責，一聽就知道是自己
 	hurtbox.guard = _guard
+	hurtbox.cover = _cover
 	hurtbox.presents_own_guard_feedback = true  # 盾的普通格擋、反彈、破防由玩家自己播回饋
 	_update_hurtbox_shape()
 	guard_stats = GuardStats.build(tuning, Progression.owned_arm_shield_parts())
@@ -624,7 +626,7 @@ func _process_normal(delta: float) -> void:
 	if is_crouching:
 		target_speed *= tuning.crouch_speed_multiplier
 	elif is_blocking:
-		target_speed *= guard_stats.block_speed_multiplier()
+		target_speed *= guard_stats.block_speed_multiplier() * float(melee.guard_move().get("move", 1.0))
 	var accel: float
 	if absf(target_speed) > 1.0:
 		accel = tuning.ground_acceleration if on_floor else tuning.air_acceleration
@@ -1290,10 +1292,10 @@ func _update_blocking() -> void:
 		return
 	var pressed := Input.is_action_pressed(&"block") and _guard_lockout_left <= 0.0
 	# 舉盾需要最低能量；已經舉著的盾可以一直撐到能量耗盡。
-	var wants := pressed and not is_melee_locked() and (guard >= tuning.guard_min_to_raise if not is_blocking else guard > 0.0)
+	var wants := pressed and melee.can_guard(Input.is_action_just_pressed(&"block")) and (guard >= tuning.guard_min_to_raise if not is_blocking else guard > 0.0)
 	if wants and not is_blocking:
 		# 舉盾也結束已收完、仍在接續窗口內的舊連段。
-		_end_melee(false)
+		_end_melee(not melee.guard_move().is_empty())
 		_block_time = 0.0
 		# 放開後很快又舉盾：完美格擋窗口縮短，不能狂按亂彈。
 		_window_scale = tuning.parry_window_repeat_scale if _since_block_release < tuning.parry_repeat_time else 1.0
@@ -1348,17 +1350,20 @@ func _guard(info: DamageInfo) -> Hurtbox.Guard:
 	var incoming := info.origin - center
 	if info.is_projectile and info.knockback.length_squared() > 0.0001:
 		incoming = -info.knockback
-	if incoming.length_squared() > 1.0 and rad_to_deg(absf(incoming.angle_to(aim_dir))) > guard_stats.block_arc_degrees() * 0.5:
+	if not _guard_faces(incoming):
 		return Hurtbox.Guard.NONE
+	var early := _cover_early
+	_cover_early = 0.0
 	# 接觸攻擊每影格都會判定：短時間內重複的接觸只算一次，不會瞬間耗光能量。
 	if not info.is_projectile and _contact_block_left > 0.0:
 		return Hurtbox.Guard.BLOCK
 	if not info.is_projectile:
 		_contact_block_left = CONTACT_BLOCK_INTERVAL
 	var directional_point := ShieldSurface.contact(center, incoming, aim_dir)
-	var impact := _visual.guard_impact_world(directional_point)
+	var impact := _visual.guard_impact_world(directional_point, info.contact_point if info.is_projectile else Vector2.INF, incoming)
 	var approach := directional_point - center
-	if is_parry_window():
+	hurtbox.reflect_from = _clear_point(center, impact) if _visual.guards_with_weapon() else Vector2.INF
+	if _block_time + early <= parry_window_length():
 		_on_parry(info, impact, approach)
 		return Hurtbox.Guard.REFLECT if info.is_projectile else Hurtbox.Guard.BLOCK
 	_on_block(info, impact, approach)
@@ -1372,6 +1377,28 @@ func _guard(info: DamageInfo) -> Hurtbox.Guard:
 func _play_guard_sound(kind: String, shield: StringName, shield_db: float, jitter: float) -> void:
 	var sound := MeleeData.set_of(loadout.active_weapon()).guard_sound(kind, shield) if holds_melee_weapon() else shield
 	Sfx.play(sound, shield_db if sound == shield else 0.0, jitter)
+
+
+func _guard_faces(incoming: Vector2) -> bool:
+	return incoming.length_squared() <= 1.0 or rad_to_deg(absf(incoming.angle_to(aim_dir))) <= guard_stats.block_arc_degrees() * 0.5
+
+
+## 子彈這一格會不會碰到架著的武器。碰到武器比碰到身體早，完美格擋仍照「飛到身上的那一刻」算，時機和臂盾一樣。
+func _cover(from: Vector2, motion: Vector2) -> Vector2:
+	if not is_blocking or state != State.NORMAL or not _visual.guards_with_weapon() or not _guard_faces(-motion):
+		return Vector2.INF
+	var at := _visual.guard_weapon_crossing(from, from + motion)
+	if at.is_finite():
+		var way := motion.normalized()
+		var gap := (global_position + Vector2(0, -BODY_SIZE.y * 0.5) - at).dot(way) - absf(way.x) * BODY_SIZE.x * 0.5 - absf(way.y) * BODY_SIZE.y * 0.5
+		_cover_early = maxf(0.0, gap) * get_physics_process_delta_time() / maxf(motion.length(), 0.001)
+	return at
+
+
+## 武器伸進牆裡時，彈回去的子彈從牆外出去。
+func _clear_point(from: Vector2, to: Vector2) -> Vector2:
+	var struck := get_world_2d().direct_space_state.intersect_ray(PhysicsRayQueryParameters2D.create(from, to, Layers.WORLD))
+	return to if struck.is_empty() else from.lerp(struck["position"] as Vector2, 0.8)
 
 
 func _on_parry(info: DamageInfo, at: Vector2, approach := Vector2.ZERO) -> void:
@@ -1398,7 +1425,7 @@ func _on_block(info: DamageInfo, at: Vector2, approach := Vector2.ZERO) -> void:
 		EventBus.toast_requested.emit(StoryLocale.optional_text(GUARD_TIMING_TEXT, Story.language, "快被打中時按 {block}。"))
 	guard -= maxf(1.0, float(info.amount)) * tuning.guard_cost_per_damage
 	_guard_regen_delay_left = guard_stats.guard_regen_delay()
-	velocity.x -= aim_dir.x * 90.0
+	velocity.x -= aim_dir.x * 90.0 * float(melee.guard_move().get("push", 1.0))
 	if guard <= 0.0:
 		_guard_break(at)
 		_emit_guard()

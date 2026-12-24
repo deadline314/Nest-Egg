@@ -17,6 +17,15 @@ var health: HealthComponent
 var guard: Callable = Callable()
 ## 反彈子彈時的飛行方向（例如玩家的準星方向）；零向量代表原路彈回。
 var reflect_direction: Vector2 = Vector2.ZERO
+## 彈回去的子彈從哪一點飛出去（擋下它的武器碰到的地方）；INF＝就在原地。
+var reflect_from := Vector2.INF
+## 身體前面有東西擋著（架起來的武器）：func(from: Vector2, motion: Vector2) -> Vector2，子彈這一格會碰到它的點，碰不到是 INF。
+## 沒有設定就只在碰到身體時判定。covered 是現在有這個設定的受擊框（只有玩家）。
+var cover := Callable():
+	set(value):
+		cover = value
+		covered = self
+static var covered: Hurtbox
 ## 擋下攻擊時由擁有者自己播放格擋回饋（例如玩家的盾：普通格擋、破防各有聲音與火花），子彈就不再另外播一份。
 var presents_own_guard_feedback := false
 ## 傷害倍率（例如頭目露出弱點時 > 1）。部位受擊框（頭、核心）再乘上自己的倍率。

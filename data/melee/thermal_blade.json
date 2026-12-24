@@ -17,7 +17,89 @@
  ],
  "combo_window": 0.5,
  "idle_sound": "melee_blade_idle",
- "guard_sounds": {"block": "melee_blade_block", "parry": "melee_blade_parry"},
+ "guard_sounds": {
+  "block": "melee_blade_block",
+  "parry": "melee_blade_parry"
+ },
+ "guard": {
+  "pose": "thermal_blade_guard",
+  "move": 1.0,
+  "push": 1.0,
+  "aim": 0.6,
+  "times": [
+   0.08,
+   0.18,
+   0.3,
+   0.14
+  ],
+  "path": [
+   {
+    "t": 0,
+    "angle": 1.086,
+    "reach": 10.73,
+    "tilt": -1.436,
+    "stop": true
+   },
+   {
+    "t": 0.2,
+    "angle": -0.3,
+    "reach": 11.0,
+    "tilt": 1.25,
+    "stop": true
+   },
+   {
+    "t": 0.26,
+    "angle": -0.35,
+    "reach": 9.2,
+    "tilt": 1.45,
+    "stop": true
+   },
+   {
+    "t": 0.4,
+    "angle": -0.3,
+    "reach": 11.0,
+    "tilt": 1.25,
+    "stop": true
+   },
+   {
+    "t": 0.45,
+    "angle": -0.25,
+    "reach": 9.2,
+    "tilt": 1.4,
+    "stop": true
+   },
+   {
+    "t": 0.52,
+    "angle": -0.02,
+    "reach": 12.4,
+    "tilt": -0.28
+   },
+   {
+    "t": 0.6,
+    "angle": -0.25,
+    "reach": 12.6,
+    "tilt": -0.37,
+    "stop": true
+   },
+   {
+    "t": 0.7,
+    "angle": -0.3,
+    "reach": 11.0,
+    "tilt": 1.25,
+    "stop": true
+   },
+   {
+    "t": 1,
+    "angle": 1.086,
+    "reach": 10.73,
+    "tilt": -1.436,
+    "stop": true
+   }
+  ],
+  "grip": {
+   "hands": 1
+  }
+ },
  "attacks": {
   "cut_1": {
    "windup": 0.07,

@@ -135,6 +135,8 @@ func _physics_process(delta: float) -> void:
 ## The bounded contact loop also handles penetration and a new team after a parry.
 func _move_swept(delta: float) -> void:
 	var space := get_world_2d().direct_space_state
+	if _meet_cover(velocity * delta):
+		return
 	var remaining := delta
 	_sweep_exclude.clear()
 	_sweep_exclude.append(get_rid())
@@ -184,6 +186,19 @@ func _move_swept(delta: float) -> void:
 			_on_body_entered(collider)
 	# Dense overlap cannot turn into unbounded query work or a head passing through walls.
 	deactivate()
+
+
+## 碰到架在身體前面的武器（NE-629）：在那一點就算打到，不飛過武器才消失。
+func _meet_cover(motion: Vector2) -> bool:
+	var target := Hurtbox.covered if is_instance_valid(Hurtbox.covered) else null
+	if target == null or target.team == team or not target.can_receive():
+		return false
+	var at: Vector2 = target.cover.call(global_position, motion)
+	if not at.is_finite():
+		return false
+	global_position = at
+	_strike(target)
+	return true
 
 
 ## 進了某個敵人的大框：算這一格剩下的路會不會真的碰到他的身體，會的話記下來，走到那裡才算命中。
@@ -280,6 +295,9 @@ func _strike(hurtbox: Hurtbox, bone: StringName = &"", part: Hurtbox = null) -> 
 				if info.weak_hit or info.get_impact() >= HEAVY_NUMBER_IMPACT:
 					EventBus.damage_number.emit(impact, info.amount, &"weak" if info.weak_hit else &"crit", hurtbox.health.get_instance_id())
 		Hurtbox.Result.REFLECTED:
+			if hurtbox.reflect_from.is_finite():
+				global_position = hurtbox.reflect_from
+				reset_physics_interpolation()
 			_reflect(hurtbox.reflect_direction)
 			return
 		Hurtbox.Result.BLOCKED:

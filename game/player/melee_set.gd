@@ -33,6 +33,7 @@ const DEFAULT_ATTACK := {"windup": 0.05, "active": 0.06, "recovery": 0.16, "canc
 
 var path := ""
 var _data: Dictionary = {}
+var _guard: Dictionary = {}
 var _ready_pose := Vector3.INF
 var _loaded := false
 var _load_errors := PackedStringArray()
@@ -54,6 +55,13 @@ func _ensure_loaded() -> void:
 		_data = {"combo": ["light"], "combo_window": 0.5, "attacks": {"light": DEFAULT_ATTACK.duplicate(true)}}
 		return
 	_data = json.data
+	_guard = {}
+	if _data.has("guard"):
+		var issues := _guard_problems(_data["guard"], path + "/guard")
+		if issues.is_empty():
+			_guard = (_data["guard"] as Dictionary).merged({"aim_follow": false})
+		for issue in issues:
+			push_error("[MeleeSet] %s; guarding with the forearm shield instead" % issue)
 	var ready: Variant = _data.get("ready")
 	_ready_pose = Vector3.INF
 	if ready != null:
@@ -137,6 +145,12 @@ func combo_window() -> float:
 	return float(value)
 
 
+## 用這把武器格擋的動作（MeleeGuard）；沒寫就是空的，照舊用臂盾擋。
+func guard() -> Dictionary:
+	_ensure_loaded()
+	return _guard
+
+
 ## 連段一刀接一刀，不回持刀姿勢（MeleeFlow）。
 func flows() -> bool:
 	_ensure_loaded()
@@ -204,7 +218,7 @@ static func definition_problems(raw: Variant, source: String) -> PackedStringArr
 	if not raw is Dictionary or not raw.get("attacks") is Dictionary:
 		return PackedStringArray([source + "/attacks must be an object"])
 	for key: Variant in raw:
-		if not key is String or (key not in ["combo", "combo_window", "attacks", "extension", "idle_sound", "guard_sounds", "hold", "contact_span", "ready", "links", "flow"] and not key.begins_with("_")):
+		if not key is String or (key not in ["combo", "combo_window", "attacks", "extension", "idle_sound", "guard_sounds", "hold", "contact_span", "ready", "links", "flow", "guard"] and not key.begins_with("_")):
 			errors.append("%s/%s unknown field" % [source, key])
 	if raw.has("flow") and not raw["flow"] is bool:
 		errors.append(source + "/flow must be true or false")
@@ -233,6 +247,8 @@ static func definition_problems(raw: Variant, source: String) -> PackedStringArr
 			errors.append("%s/attacks invalid id: %s" % [source, id])
 			continue
 		errors.append_array(_attack_problems(attacks[id], "%s/attacks/%s" % [source, id]))
+	if raw.has("guard"):
+		errors.append_array(_guard_problems(raw.guard, source + "/guard"))
 	if raw.has("hold"):
 		errors.append_array(_hold_problems(raw.hold, raw, source + "/hold"))
 	if raw.has("links"):
@@ -490,4 +506,22 @@ func validate() -> PackedStringArray:
 		var guard := guard_sound(kind, &"player_block")
 		if not Sfx.has_sound(guard):
 			errors.append("%s 的 guard_sounds/%s 引用不存在的聲音「%s」" % [path, kind, guard])
+	return errors
+
+
+## 格擋動作：path、grip 與招式同格式；move 移動倍率、push 被震退的倍率、aim 跟著準星上下轉幾成、times 每一段幾秒。
+static func _guard_problems(raw: Variant, source: String) -> PackedStringArray:
+	if not raw is Dictionary or not (raw as Dictionary).get("path") is Array or not (raw as Dictionary).get("pose") is String:
+		return PackedStringArray([source + " needs a path and a pose"])
+	var def: Dictionary = raw
+	for key: Variant in def:
+		if key not in ["pose", "path", "grip", "move", "push", "aim", "times"]:
+			return PackedStringArray(["%s/%s unknown field" % [source, key]])
+	var errors := MeleeMove.problems(def, source)
+	for field: String in ["move", "push", "aim"]:
+		if not _number(def.get(field, 1.0)) or float(def.get(field, 1.0)) < 0.0 or float(def.get(field, 1.0)) > 1.5:
+			errors.append("%s/%s must be between 0 and 1.5" % [source, field])
+	var times: Variant = def.get("times", MeleeGuard.TIMES)
+	if not times is Array or (times as Array).size() != MeleeGuard.TIMES.size() or (times as Array).any(func(value: Variant) -> bool: return not _number(value) or float(value) < 0.02 or float(value) > 1.0):
+		errors.append(source + "/times must be four durations between 0.02 and 1 second")
 	return errors

@@ -86,6 +86,8 @@ const FEET_HOME := Vector2(0.13, 0.1)
 const FEET_HOME_LIFT := 2.6
 ## 雙手招式時後手握在離後肩「手臂全長的這個比例」的桿上（手肘自然彎著）。
 const SECOND_HAND_BEND := 0.72
+## 用武器擋時，沿子彈來的方向往回找多長的彈道。
+const GUARD_PATH := 48.0
 ## 後手的握點離後肩至少「手臂全長的這個比例」：再近手肘就折到底，關節的網格會變得太窄。
 const SECOND_HAND_NEAREST := 0.5
 ## 拿東西時收起了武器外觀，放下後要放回。
@@ -157,6 +159,9 @@ const SECOND_ARM: Array[StringName] = [&"arm_back_upper", &"arm_back_lower", &"h
 const SECOND_RELEASE_SPEED := 10.0
 var _second_pose := PackedFloat32Array([0.0, 0.0, 0.0])
 var _second_hold := 0.0
+## 上一格還架著武器；_guard_link 是從架勢直接出的那一招，一律從現在的位置接過去，不先回持武姿勢。
+var _guarded := false
+var _guard_link: Dictionary = {}
 var _second_held_now := false
 var _feet_lift := Vector2.ZERO
 var _feet_attack: Dictionary = {}
@@ -460,6 +465,7 @@ func _soft_squash(full: Vector2) -> Vector2:
 
 func notify_parry(at := Vector2.INF, incoming := Vector2.ZERO) -> void:
 	_parry_flash = PARRY_FLASH_TIME
+	player.melee.guard.counter()
 	_parry_pose_left = PARRY_FLASH_TIME
 	_absorption_pose_left = 0.0
 	_notify_guard_impact(at, incoming)
@@ -467,7 +473,7 @@ func notify_parry(at := Vector2.INF, incoming := Vector2.ZERO) -> void:
 
 func notify_guard_break() -> void:
 	_guard_break_pose_left = GUARD_BREAK_POSE_TIME
-	_guard_break_pose_weight = maxf(_guard_arm_weight, 0.30)
+	_guard_break_pose_weight = 0.0 if guards_with_weapon() else maxf(_guard_arm_weight, 0.30)
 	_parry_flash = 0.0
 	_parry_pose_left = 0.0
 	_absorption_pose_left = 0.0
@@ -475,6 +481,7 @@ func notify_guard_break() -> void:
 
 func notify_block(at := Vector2.INF, incoming := Vector2.ZERO) -> void:
 	_block_flash = BLOCK_FLASH_TIME
+	player.melee.guard.struck()
 	# Successive hits blend back from the current compression instead of resetting it.
 	_absorption_pose_left = GUARD_ABSORPTION_TIME * (1.0 - 0.18 * _input.shield_absorption)
 	_notify_guard_impact(at, incoming)
@@ -546,19 +553,32 @@ func _update_phone(delta: float) -> void:
 
 
 ## 近戰武器揮擊時播放對應的揮砍動作（資料的 pose → art/rigs/action_poses.json 的 rin.melee_<pose>）；撥號中不覆蓋。
-func _update_melee_pose() -> void:
+func _update_melee_pose(delta: float) -> void:
 	if _phone_t >= 0.0:
 		return
 	if _update_carry_pose():
 		return
+	player.melee.guard.tick(delta, player.is_blocking and shows_melee_weapon(), player.melee.is_active() or _input.staggered or _input.dead, player.melee.guard_move())
+	if player.melee.guard.is_shown():
+		_flow.pick_guard(player.melee.guard, _input.melee_path_w)
+		_guard_link = {}
+		_guarded = true
+		_input.melee_flow = true
+		_input.action = StringName(MELEE_ACTION_PREFIX + str(_flow.move["pose"]))
+		_input.action_t = _flow.progress
+		_input.melee_pull = _flow.pull
+		return
 	var pose := player.melee_pose() if player.holds_melee_weapon() else ""
+	if _guarded:
+		_guard_link = player.melee.attack if player.melee.is_active() else {}
+		_guarded = false
 	if pose.is_empty():
 		_input.action = &""
 		_input.melee_flow = false
 		_input.melee_pull = 0.0
 		_flow.pick(player.melee, 0.0)
 		return
-	_input.melee_flow = player.melee.set_in_use.flows()
+	_input.melee_flow = player.melee.set_in_use.flows() or (not _guard_link.is_empty() and is_same(_guard_link, player.melee.attack))
 	if _input.melee_flow:
 		_flow.pick(player.melee, _input.melee_path_w)
 		_input.action = StringName(MELEE_ACTION_PREFIX + str(_flow.move["pose"]))
@@ -600,7 +620,13 @@ func second_hand_reach() -> float:
 func _update_melee_path(delta: float) -> PackedFloat32Array:
 	var path := PackedFloat32Array()
 	if player.holds_melee_weapon() and _phone_t < 0.0 and _input.action != &"":
-		path = _flow.path(player.melee, delta) if _input.melee_flow else player.melee.path_now()
+		if _input.melee_flow:
+			path = _flow.path(player.melee, delta)
+		else:
+			path = player.melee.path_now()
+			_flow.watch(path, delta)
+		if player.melee.guard.is_shown():
+			path[0] += _guard_pitch() * float(player.melee.guard.move.get("aim", 0.0))
 	_input.melee_clip_weight = -1.0
 	if path.is_empty():
 		if _input.melee_ready.is_finite() and _input.melee_path_w > 0.0:
@@ -746,7 +772,7 @@ func _sync_aim_pose(aim: Vector2) -> void:
 	_input.facing = player.facing
 	_input.crouching = player.is_crouching
 	_input.crouch_walking = _input.crouching and player.state == Player.State.NORMAL and absf(player.velocity.x) >= 4.0
-	_input.blocking = player.is_blocking
+	_input.blocking = player.is_blocking and not guards_with_weapon()
 	_input.crouch_uses_kneel = not rig.weapon_def().is_empty()
 	_input.crouched_muzzle_clearance = 0.0
 	if _input.crouching and _input.crouch_uses_kneel and aim.y > 0.0:
@@ -796,7 +822,7 @@ func _physics_process(delta: float) -> void:
 	_input.staggered = player.state == Player.State.STAGGERED
 	_input.dead = player.state == Player.State.DEAD
 	_update_phone(delta)
-	_update_melee_pose()
+	_update_melee_pose(delta)
 	_input.melee_grip = shows_melee_weapon()
 	_update_readiness(delta)
 	_input.melee_ready = rig.animator.readiness.melee_ready(MeleeData.set_of(player.loadout.active_weapon()).ready_pose()) if _input.melee_grip else Vector3.INF
@@ -826,7 +852,7 @@ func _physics_process(delta: float) -> void:
 		# 雙手招式：武器這一格的位置定了，後手才去握桿（每一格兩隻手都在武器上，不晚一格）。
 		# 長柄武器的後手可以沿著桿子滑：握在桿上離後肩最近、搆得到的那一點（手臂短，伸直刺擊時固定的握點會搆不到）。
 		var shoulder := rig.bone(&"arm_back_upper").global_position if rig.has_bone(&"arm_back_upper") else _melee_held.second_grip()
-		var grip := second_grip(shoulder) if player.melee.is_active() else _melee_held.second_grip()
+		var grip := second_grip(shoulder) if player.melee.two_handed_now() else _melee_held.second_grip()
 		if rig.place_second_hand(grip, _melee_held.angle()):
 			_melee_held.remember_second_grip(grip)
 			_hold_second_pose()
@@ -899,7 +925,7 @@ func _update_guard_pose(delta: float) -> void:
 	# All pose envelopes advance on the rig clock, independently of contact flashes.
 	var break_progress := 1.0 - _guard_break_pose_left / GUARD_BREAK_POSE_TIME
 	var retreat := 1.0 - smoothstep(0.28, 0.88, break_progress)
-	var guard_target := 1.0 if player.is_blocking else retreat * _guard_break_pose_weight
+	var guard_target := 1.0 if _input.blocking else retreat * _guard_break_pose_weight
 	_guard_break_pose_left = maxf(0.0, _guard_break_pose_left - delta)
 	var parry_progress := 1.0 - _parry_pose_left / PARRY_FLASH_TIME
 	_parry_pose_left = maxf(0.0, _parry_pose_left - delta)
@@ -942,7 +968,7 @@ func _process(delta: float) -> void:
 	_parry_flash = maxf(0.0, _parry_flash - delta)
 	_block_flash = maxf(0.0, _block_flash - delta)
 	_shield.parts = player.guard_stats.parts
-	_shield.update(delta, player.is_blocking, player.is_guard_broken(), player.aim_dir, player.guard_stats.block_arc_degrees())
+	_shield.update(delta, player.is_blocking and not guards_with_weapon(), player.is_guard_broken(), player.aim_dir, player.guard_stats.block_arc_degrees())
 	_squash = _squash.lerp(Vector2.ONE, minf(1.0, SQUASH_RECOVERY * delta))
 	scale = _squash
 	modulate.a = 1.0
@@ -1228,11 +1254,25 @@ func _guard_forearm(wrist: Vector2) -> Vector2:
 
 
 ## Capture the forearm contact before the recoil pose moves it.
-func guard_impact_world(at: Vector2) -> Vector2:
+## shot 是子彈打到的點、incoming 是它來的方向：用武器擋時取刀身上離彈道最近的地方。
+func guard_impact_world(at: Vector2, shot := Vector2.INF, incoming := Vector2.ZERO) -> Vector2:
+	if guards_with_weapon():
+		var hilt := _melee_held.hold().origin
+		if shot.is_finite():
+			return Geometry2D.get_closest_points_between_segments(hilt, _melee_held.drawn_tip(), shot, shot + incoming.normalized() * GUARD_PATH)[0]
+		return Geometry2D.get_closest_point_to_segment(at, hilt, _melee_held.drawn_tip())
 	var wrist := shield_wrist_local()
 	var contact := _shield.position_on_surface(to_local(at), wrist, _guard_forearm(wrist), player.facing,
 			Settings.get_feel_scale("shake"))
 	return to_global(contact)
+
+
+## 從 from 飛到 to 會在哪裡碰到架著的武器；碰不到是 INF。
+func guard_weapon_crossing(from: Vector2, to: Vector2) -> Vector2:
+	if not player.melee.guard.is_shown():
+		return Vector2.INF
+	var at: Variant = Geometry2D.segment_intersects_segment(from, to, _melee_held.hold().origin, _melee_held.drawn_tip())
+	return at if at is Vector2 else Vector2.INF
 
 
 func _draw_shield() -> void:
@@ -1244,6 +1284,16 @@ func _draw_shield() -> void:
 	_shield.paint_emitter(self, wrist, center, ratio, _guard_forearm(wrist), player.facing, motion_scale)
 	_shield.paint(self, center, ratio, player.is_parry_window(), left, _block_flash, _parry_flash,
 		Settings.flash_scale(), motion_scale)
+
+
+## 現在擋的話是不是用手上的武器擋。
+func guards_with_weapon() -> bool:
+	return shows_melee_weapon() and not player.melee.guard_move().is_empty()
+
+
+## 準星往上或往下抬多少（朝右空間的弧度），武器跟著斜過去。
+func _guard_pitch() -> float:
+	return clampf(atan2(player.aim_dir.y, absf(player.aim_dir.x)), -1.0, 1.0)
 
 
 ## 手上現在有沒有畫出近戰武器。撥號和搬運姿勢會占用手部。

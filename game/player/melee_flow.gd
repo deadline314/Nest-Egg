@@ -11,6 +11,8 @@ const CATCH_UP := Vector2(14.0, 60.0)
 const CATCH_SPAN := 4.5
 ## 上一招的姿勢還占這麼多以上才算接得上，否則照舊從持刀姿勢開始。
 const LINK_FROM := 0.5
+## 架起武器時每秒追上多快。
+const GUARD_CATCH := 34.0
 ## 刀被彈回來 1 弧度，握把往身體縮幾單位。
 const STRIKE_REACH := 6.0
 
@@ -37,7 +39,7 @@ func pick(melee: MeleeModule, weight: float) -> void:
 		move = {}
 		progress = -1.0
 		return
-	var next := melee.coming_attack()
+	var next := melee.coming_attack() if melee.set_in_use.flows() else {}  # 其他招式組只有從格擋出的那一招會進來
 	early = not next.is_empty()
 	var wanted := next if early else melee.attack
 	if not is_same(wanted, move):
@@ -59,6 +61,28 @@ func strike(kick: float, drag: float) -> void:
 	_catch = 1.0 / maxf(drag, 0.02)
 	var back := -signf(_rate.z) * kick
 	_offset_rate += Vector3(back * 0.5, -kick * STRIKE_REACH, back) * _catch * exp(1.0)
+
+
+## 用武器格擋（MeleeGuard）：換段的時候從現在的位置接過去；從招式直接架起來就不先回持刀姿勢。
+func pick_guard(guard: MeleeGuard, weight: float) -> void:
+	early = false
+	move = guard.move
+	if guard.jumped:
+		guard.jumped = false
+		_linked = weight > LINK_FROM
+		_offset = Vector3.INF
+		_catch = GUARD_CATCH
+	progress = maxf(guard.progress, MeleeGuard.RAISED) if _linked and guard.part == MeleeGuard.Part.RAISE else guard.progress
+	pull = GUARD_CATCH if _linked and guard.part == MeleeGuard.Part.RAISE else 0.0
+
+
+## 招式照原本的路徑演（沒有啟用 flow）時也記著刀在哪，接著架起來才接得上。
+func watch(path_now: PackedFloat32Array, delta: float) -> void:
+	if path_now.is_empty():
+		return
+	var now := Vector3(path_now[0], path_now[1], path_now[0] + path_now[2])
+	_rate = (now - _shown) / maxf(delta, 0.0001)
+	_shown = now
 
 
 ## 刀現在的 (握把方向, 握把離肩膀的距離, 武器相對這個方向的傾角)。

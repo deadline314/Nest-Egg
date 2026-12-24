@@ -313,6 +313,11 @@ func tip_point() -> Vector2:
 	return draw_transform() * Vector2(_tip, 0.0)
 
 
+## 畫面上看到的刃尖（世界座標）。tip_point 是算打得到多遠用的，比圖長一成多；火花、擋子彈要貼著看得到的刀身。
+func drawn_tip() -> Vector2:
+	return _origin + _direction * _tip * _shortened
+
+
 ## 握把的位置與刃尖的方向（世界座標）：origin 是掌心，x 軸指向刃尖。
 func hold() -> Transform2D:
 	return Transform2D(_direction, _direction.orthogonal(), _origin)

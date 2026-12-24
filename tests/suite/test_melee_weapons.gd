@@ -62,6 +62,7 @@ func run() -> void:
 	await _test_refusals_and_extra_interruptions()
 	await _test_paid_cancels_and_facing()
 	await _test_weapon_guard_transition()
+	await _test_guard_with_weapon()
 	await _test_tail_contacts()
 	await _test_whiff_and_reduced_feedback()
 	await _test_multi_target_hitstop()
@@ -1071,6 +1072,7 @@ func _test_weapon_guard_transition() -> void:
 				player.add_child(stop)
 				await physics_frames(3)
 				var label := "%s face=%d %s" % [id, face, outcome]
+				var by_weapon := not player.melee.guard_move().is_empty()  # 用武器擋：連段等著，擋的時候可以出刀
 				check(player._try_melee(), label + " begins a paid real swing")
 				var attack := player._melee_attack.duplicate(true)
 				var ticks := 180
@@ -1093,7 +1095,7 @@ func _test_weapon_guard_transition() -> void:
 				while not player.is_blocking and ticks > 0:
 					await physics_frames(1)
 					ticks -= 1
-				check(ticks > 0 and player._melee_phase == Player.MeleePhase.NONE and player._melee_index == -1
+				check(ticks > 0 and player._melee_phase == Player.MeleePhase.NONE and (player._melee_index == -1 or by_weapon)
 					and player._melee_commands.remaining() == 0.0, label + " real held block cancels only after payment and clears the old chain")
 				if outcome != "parry":
 					ticks = 60
@@ -1127,6 +1129,10 @@ func _test_weapon_guard_transition() -> void:
 				else:
 					check(not reflected and return_hits.is_empty() and damage_hits == [spec.damage] and player.health.current == hp - spec.damage
 						and is_equal_approx(player.guard, energy), label + " rear contact deals one health hit without spending directional guard")
+				if by_weapon:
+					_guard_input(face < 0, false)
+					await end_level(level)
+					continue
 				var charge := player.loadout.mag_in(player.loadout.active_slot)
 				var contact_hp := player.health.current
 				var contact_guard := player.guard
@@ -1147,6 +1153,8 @@ func _test_weapon_guard_transition() -> void:
 					"guard_after":contact_guard, "reflected":reflected, "return_hits":return_hits, "player_hits":damage_hits,
 					"pending":player._melee_commands.remaining(), "final_index":player._melee_index}))
 				await end_level(level)
+		if not MeleeData.set_of(_weapon(id)).guard().is_empty():
+			continue  # 用武器擋的收招規則在 _test_guard_with_weapon
 		# A held shield during a miss cannot erase windup, active or full recovery.
 		await open_level(10.0)
 		var player := _arm(id)
@@ -1215,6 +1223,126 @@ func _guard_capture(id: String, face: int, outcome: String, player: Player) -> v
 			"health":player.health.current, "guard":player.guard, "phase":player._melee_phase}))
 
 
+## 用手上的武器格擋（NE-628）：規則和臂盾一樣，子彈從武器上彈回去，從連段接進來也接得回去。
+## 這一格手臂有多彆扭：(手肘最多彎幾度, 手肘高過下巴多少, 握柄與前臂的夾角)。人的手肘彎到約 150 度，手腕往後折到握柄與前臂約 145 度。
+func _arm_strain(visual: PlayerVisual, hands: int) -> Vector3:
+	var strain := Vector3(0.0, -INF, 0.0)
+	for side: String in ["front", "back"].slice(0, hands):
+		var shoulder := visual.rig.bone(StringName("arm_%s_upper" % side)).global_position
+		var elbow := visual.rig.bone(StringName("arm_%s_lower" % side)).global_position
+		var wrist := visual.rig.bone(StringName("hand_" + side)).global_position
+		strain.x = maxf(strain.x, rad_to_deg(absf((elbow - shoulder).angle_to(wrist - elbow))))
+		strain.y = maxf(strain.y, ArmLimits.elbow_over(elbow, visual.rig.bone(&"head").global_position, Vector2.UP))
+		strain.z = maxf(strain.z, rad_to_deg(absf((wrist - elbow).angle_to(visual.melee_held().hold().x))))
+	return strain
+
+
+func _test_guard_with_weapon() -> void:
+	for id in WEAPONS:
+		var move := MeleeData.set_of(_weapon(id)).guard()
+		if move.is_empty():
+			continue
+		var held_pose := MeleeMove.path_at(move, MeleeGuard.RAISED)
+		for edge: float in [MeleeGuard.STRUCK, MeleeGuard.COUNTER]:
+			check(MeleeMove.path_at(move, edge) == held_pose, "%s 格擋的每一段都從架好的樣子開始與結束" % id)
+		for face in [1, -1]:
+			await open_level(10.0)
+			var player := _arm(id)
+			_aim(player, Vector2(face, 0.0))
+			await physics_frames(12)
+			var visual := player._visual
+			var label := "%s 朝%s" % [id, "右" if face > 0 else "左"]
+			Input.action_press(&"block")
+			var step := 0.0
+			var last := visual.melee_held().angle()
+			for i in 20:
+				await physics_frames(1)
+				step = maxf(step, absf(angle_difference(last, visual.melee_held().angle())))
+				last = visual.melee_held().angle()
+			check(player.is_blocking and player.melee.guard.is_shown() and not visual._input.shield_forward and visual._shield.extension <= 0.0,
+					label + " 架起武器，臂盾不出現")
+			check(step < 0.75, label + " 架起來不跳格（一格最多 %.2f 弧度）" % step)
+			check(visual.rig.second_hand_on_weapon == (MeleeMove.hands(move) == 2), label + " 兩隻手都握著")
+			var blade := visual.melee_held()
+			var hit := DamageInfo.create(1, Combat.Team.ENEMY, &"guard_with_weapon", Vector2(-face * 100.0, 0.0))
+			hit.is_projectile = true
+			var energy := player.guard
+			check(player._guard(hit) == Hurtbox.Guard.BLOCK and is_equal_approx(energy - player.guard, player.tuning.guard_cost_per_damage) and player.melee.guard.part == MeleeGuard.Part.STRUCK,
+					label + " 擋下來扣一樣的體力，人被震一下")
+			var strain := Vector3(0.0, -INF, 0.0)
+			for i in 14:
+				await physics_frames(1)
+				strain = strain.max(_arm_strain(visual, MeleeMove.hands(move)))
+			hit.origin = player.global_position + Vector2(-face * 60.0, -20.0)
+			hit.knockback = Vector2(face * 100.0, 0.0)
+			check(player._guard(hit) == Hurtbox.Guard.NONE, label + " 背後擋不到")
+			hit.knockback = Vector2(-face * 100.0, 0.0)
+			Input.action_release(&"block")
+			await physics_frames(50)
+			check(not player.melee.guard.is_shown(), label + " 放開就收回來")
+			Input.action_press(&"block")
+			await physics_frames(5)
+			check(player._guard(hit) == Hurtbox.Guard.REFLECT and player.melee.guard.part == MeleeGuard.Part.COUNTER, label + " 完美格擋有反擊的動作")
+			var from := player.hurtbox.reflect_from
+			var hilt := blade.hold().origin
+			var tip := blade.drawn_tip()
+			var held := true
+			for i in 30:
+				await physics_frames(1)
+				strain = strain.max(_arm_strain(visual, MeleeMove.hands(move)))
+				held = held and visual.rig.second_hand_on_weapon == (MeleeMove.hands(move) == 2)
+			check(held, label + " 反擊時兩隻手沒有鬆開")
+			check(strain.x <= 150.0 and strain.y <= 0.0 and strain.z <= 145.0, label + " 手臂彎得出來（手肘 %.0f 度、高過下巴 %.1f、手腕 %.0f 度）" % [strain.x, strain.y, strain.z])
+			check(from.is_finite() and Geometry2D.get_closest_point_to_segment(from, hilt, tip).distance_to(from) < 0.5,
+					label + " 子彈從武器上彈出去：%s" % [from])
+			# 真的飛一發過來：停在武器上，不是飛到身上才消失；離身體還有一段時，完美格擋照飛到身上的時間算。
+			await physics_frames(50)
+			var middle := blade.hold().origin.lerp(blade.drawn_tip(), 0.6)
+			var shot := ProjectilePool.spawn(load("res://data/projectiles/grunt_shot.tres") as ProjectileSpec, middle + Vector2(face * 40.0, 0.0), Vector2(-face, 0.0), Combat.Team.ENEMY)
+			energy = player.guard
+			for i in 40:
+				if not shot.active:
+					break
+				await physics_frames(1)
+			check(not shot.active and player.guard < energy and Geometry2D.get_closest_point_to_segment(shot.global_position, blade.hold().origin, blade.drawn_tip()).distance_to(shot.global_position) < 2.0,
+					label + " 子彈停在武器上：%s" % [shot.global_position - middle])
+			check(player._cover(player.global_position + Vector2(-face * 60.0, -20.0), Vector2(face * 100.0, 0.0)) == Vector2.INF, label + " 背後來的不算碰到武器")
+			player._block_time = player.parry_window_length() - 0.01
+			player._cover_early = 0.05
+			check(player._guard(hit) == Hurtbox.Guard.BLOCK, label + " 完美格擋的時機照飛到身上那一刻算")
+			await physics_frames(20)
+			Input.action_release(&"block")
+			await physics_frames(50)
+			# 連段：收招能閃避的那一刻就能架，擋完接第二刀。
+			player._try_melee()
+			Input.action_press(&"block")
+			var early := false
+			for i in 150:
+				early = early or (player.is_blocking and player.melee.phase in [MeleeModule.Phase.WINDUP, MeleeModule.Phase.ACTIVE])
+				if player.is_blocking:
+					break
+				await physics_frames(1)
+			check(player.is_blocking and not early and player.melee.index == 0, label + " 前搖與出招照樣付完，收招中架起來")
+			await physics_frames(50)
+			last = blade.angle()
+			step = 0.0
+			_event_tap(&"melee")
+			for i in 4:
+				await physics_frames(1)
+				step = maxf(step, absf(angle_difference(last, blade.angle())))
+				last = blade.angle()
+			check(player.melee.is_active() and player.melee.index == 1 and not player.is_blocking, label + " 擋著的時候出刀，接第二刀")
+			check(step < 0.75, label + " 從架勢直接出刀，武器不跳格（一格最多 %.2f 弧度）" % step)
+			Input.action_release(&"block")
+			await end_level(level)
+	await open_level(10.0)
+	Input.action_press(&"block")
+	await physics_frames(12)
+	check(level.player.is_blocking and level.player._visual._input.shield_forward and not level.player.melee.guard.is_shown(), "拿槍照舊用臂盾")
+	Input.action_release(&"block")
+	await end_level(level)
+
+
 func _test_paid_cancels_and_facing() -> void:
 	await open_level(10.0)
 	var player := _arm("melee_blade")
@@ -1233,7 +1361,7 @@ func _test_paid_cancels_and_facing() -> void:
 	Input.action_press(&"block")
 	player._update_blocking()
 	Input.action_release(&"block")
-	check(player.is_blocking and player._melee_phase == Player.MeleePhase.NONE and player._melee_index == -1 and player._melee_commands.remaining() == 0.0, "guard at a paid cancel window ends the old action and chain")
+	check(player.is_blocking and player._melee_phase == Player.MeleePhase.NONE and player._melee_index == 0 and player._melee_commands.remaining() == 0.0, "guard at a paid cancel window ends the old action and keeps the chain for a weapon that blocks")
 	await end_level(level)
 	await open_level(10.0)
 	player = level.player # 槍械的預設近戰，有真命中後才准許射擊取消。

@@ -80,6 +80,8 @@ var _recovery_pose_from := POSE_RECOVERY_FROM
 var contact_from := 1.0
 var contact_to := 1.0
 var last_contact := Vector2.INF
+## 用手上的武器格擋時的動作。
+var guard := MeleeGuard.new()
 
 
 
@@ -123,6 +125,16 @@ func can_evade() -> bool:
 func release_for_jump() -> void:
 	if phase == Phase.RECOVERY and can_evade() and not set_in_use.link("air").is_empty():
 		end(false)
+
+
+## 手上這把武器的格擋動作；空的＝沒拿近戰武器，或這把還是用臂盾擋。
+func guard_move() -> Dictionary:
+	return MeleeData.set_of(host.loadout.active_weapon()).guard() if host.holds_melee_weapon() else {}
+
+
+## 收招中能不能直接架起武器：和閃避同一個時間點，前搖與出招照樣要付完。排了下一刀就先出刀；這一格才按下格擋就先擋。
+func can_guard(just_pressed: bool) -> bool:
+	return not is_locked() or (phase == Phase.RECOVERY and can_evade() and (just_pressed or buffer_left <= 0.0) and not guard_move().is_empty())
 
 
 ## 近戰期間的移動倍率（前搖與收招比較慢，出招時往前衝）。
@@ -193,6 +205,8 @@ func until_strike(def: Dictionary, waiting: bool) -> float:
 
 ## 這一招要不要雙手握。
 func two_handed_now() -> bool:
+	if guard.is_shown():
+		return MeleeMove.hands(guard.move) == 2
 	return phase != Phase.NONE and MeleeMove.hands(attack) == 2
 
 
@@ -238,6 +252,7 @@ func poll_input() -> bool:
 		commands.poll(action)
 	if commands.remaining() > 0.0:
 		if phase == Phase.NONE:
+			host.is_blocking = false  # 架著武器直接出刀；還按著格擋就在收招時架回來
 			try_attack()
 			return true
 		buffer_left = commands.remaining()
@@ -427,7 +442,8 @@ func tick(delta: float) -> void:
 func _tick_phase(delta: float) -> void:
 	buffer_left = commands.remaining()
 	if phase == Phase.NONE:
-		combo_left = maxf(0.0, combo_left - delta)
+		if not host.is_blocking:
+			combo_left = maxf(0.0, combo_left - delta)  # 用武器擋著的時候連段等著，擋完接得回去
 		if combo_left <= 0.0:
 			index = -1
 		return

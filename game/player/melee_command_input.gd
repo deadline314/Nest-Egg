@@ -29,8 +29,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func accepts_input() -> bool:
-	# 閃避中只有近戰武器收得下提早按的攻擊（閃避接攻擊，NE-237）。
-	return is_instance_valid(player) and (player.state == Player.State.NORMAL or (player.state == Player.State.DASH and player.holds_melee_weapon())) and not player.is_blocking and not GameplayLock.is_locked() and not get_tree().paused
+	# 閃避中只有近戰武器收得下提早按的攻擊（閃避接攻擊，NE-237）；用武器擋著的時候可以直接出刀，舉著臂盾不行（NE-629）。
+	return is_instance_valid(player) and (player.state == Player.State.NORMAL or (player.state == Player.State.DASH and player.holds_melee_weapon())) and (not player.is_blocking or not player.melee.guard_move().is_empty()) and not GameplayLock.is_locked() and not get_tree().paused
 
 
 ## action_press 的輪詢路徑；held latch 避免同一邊緣跨補步重複入列。

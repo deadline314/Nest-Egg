@@ -1,5 +1,9 @@
 {
- "ready": [3.0, 12.0, -0.75],
+ "ready": [
+  3.0,
+  12.0,
+  -0.75
+ ],
  "contact_span": [
   20.5,
   28
@@ -11,7 +15,89 @@
  ],
  "combo_window": 0.6,
  "idle_sound": "melee_maul_idle",
- "guard_sounds": {"block": "melee_maul_block", "parry": "melee_maul_parry"},
+ "guard_sounds": {
+  "block": "melee_maul_block",
+  "parry": "melee_maul_parry"
+ },
+ "guard": {
+  "pose": "hydraulic_maul_guard",
+  "move": 0.62,
+  "push": 0.35,
+  "aim": 0.15,
+  "times": [
+   0.17,
+   0.22,
+   0.42,
+   0.24
+  ],
+  "path": [
+   {
+    "t": 0,
+    "angle": 1.326,
+    "reach": 12.37,
+    "tilt": -2.076,
+    "stop": true
+   },
+   {
+    "t": 0.2,
+    "angle": 0.72,
+    "reach": 12.4,
+    "tilt": 0.72,
+    "stop": true
+   },
+   {
+    "t": 0.26,
+    "angle": 0.86,
+    "reach": 11.2,
+    "tilt": 0.4,
+    "stop": true
+   },
+   {
+    "t": 0.4,
+    "angle": 0.72,
+    "reach": 12.4,
+    "tilt": 0.72,
+    "stop": true
+   },
+   {
+    "t": 0.45,
+    "angle": 0.9,
+    "reach": 11.0,
+    "tilt": 0.44,
+    "stop": true
+   },
+   {
+    "t": 0.52,
+    "angle": 0.72,
+    "reach": 10.4,
+    "tilt": -0.37
+   },
+   {
+    "t": 0.6,
+    "angle": 0.6,
+    "reach": 9.6,
+    "tilt": -1.0,
+    "stop": true
+   },
+   {
+    "t": 0.7,
+    "angle": 0.72,
+    "reach": 12.4,
+    "tilt": 0.72,
+    "stop": true
+   },
+   {
+    "t": 1,
+    "angle": 1.326,
+    "reach": 12.37,
+    "tilt": -2.076,
+    "stop": true
+   }
+  ],
+  "grip": {
+   "hands": 2
+  }
+ },
  "attacks": {
   "smash": {
    "windup": 0.34,
