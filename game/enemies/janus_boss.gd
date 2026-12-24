@@ -41,8 +41,9 @@ const STEP_DOWN_TIME := 0.4
 const STEP_REST := 0.15
 const WALK_SPEED := 62.0
 const STOOL_AT := -66.0
-## 扯掉通訊器時被甩下來的初速：落在他面前的橫桿外面。
-const SHAKE_OFF := Vector2(360.0, -150.0)
+## 扯掉通訊器時被甩下來：往上彈多快、落在他面前多遠的地方（橫桿旁邊，不擋住玻璃）。
+const SHAKE_LIFT := 150.0
+const SHAKE_OFF_AT := 96.0
 ## 玻璃裂開之後，他縮起來，機器自己趕。
 const HURRY := 1.35
 ## 第一輪放慢，讓人看完整套；被打斷過一次的那一步，下一次走到時手停在半空這麼久。
@@ -709,7 +710,10 @@ func _tear_comm() -> void:
 
 ## 扯掉的那一下門架猛地一抽，把站在頂上的人甩到他面前的地上：接下來要看他拍玻璃，不能擋在中間。
 func _shake_off(player: Player) -> void:
-	player.velocity = Vector2(facing * SHAKE_OFF.x, SHAKE_OFF.y)
+	var pull := player.tuning.gravity
+	var falls := (SHAKE_LIFT + sqrt(SHAKE_LIFT * SHAKE_LIFT + 2.0 * pull * maxf(0.0, global_position.y - player.global_position.y))) / pull
+	var way := global_position.x + facing * SHAKE_OFF_AT - player.global_position.x
+	player.velocity = Vector2(way / falls + signf(way) * player.tuning.air_deceleration * falls * 0.5, -SHAKE_LIFT)
 	gantry.shake = 1.4
 
 

@@ -118,7 +118,7 @@ static func _forget(suite: EnemySuiteBase) -> void:
 	var front := boss.facing
 	await _until(suite, func() -> bool: return player.is_on_floor(), 120)
 	var aside := (player.global_position.x - boss.global_position.x) * front
-	suite.check(aside > 60.0, "the jerk throws her down in front of the gate, not between the viewer and the man behind the glass (%.0f)" % aside)
+	suite.check(aside > 70.0, "the jerk throws her down in front of the gate, not between the viewer and the man behind the glass (%.0f)" % aside)
 	await close(suite)
 
 
