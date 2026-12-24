@@ -195,6 +195,13 @@ static func _play_action(ctx: Dictionary, input: RigInput, action: StringName) -
 	var def: Dictionary = (actions as Dictionary)[String(action)]
 	var duration := maxf(0.05, float(def.get("duration", 0.5)))
 	input.action = action
+	# 趴在地上的動作（斷腿之後，NE-604）只會接在另一個趴著的動作後面，不會從站姿切進來，播完也不會站起來：
+	# 先擺好第一個姿勢才量，結束後站回去的過程不量。趴著沒有腳踩地，不量離地；腳穿進地面照樣量，只有被打斷、畫面上已經沒有的那隻（missing_foot）不量。
+	var lying := bool(def.get("lying", false))
+	ctx["lying"] = lying
+	ctx["missing_foot"] = StringName(def.get("missing_foot", ""))
+	if lying:
+		_settle(ctx, input)
 	ctx["pop_scale"] = ACTION_POP_SCALE
 	ctx["grounded"] = not bool(def.get("skip_ik", false)) or true
 	var t := 0.0
@@ -209,8 +216,20 @@ static func _play_action(ctx: Dictionary, input: RigInput, action: StringName) -
 		frame += 1
 	input.action = &""
 	input.action_t = 0.0
-	_hold(ctx, input, 30, "after %s" % action)
+	ctx["lying"] = false
+	ctx["missing_foot"] = &""
+	if lying:
+		_settle(ctx, input)
+	else:
+		_hold(ctx, input, 30, "after %s" % action)
 	ctx["pop_scale"] = 1.0
+
+
+## 播半秒讓姿勢到位，這段不量。
+static func _settle(ctx: Dictionary, input: RigInput) -> void:
+	for i in 30:
+		(ctx["rig"] as CharacterRig).animate(DT, input)
+	(ctx["prev"] as Dictionary).clear()
 
 
 static func _death(ctx: Dictionary, rig: CharacterRig, dir: float, force: float) -> void:
@@ -326,10 +345,13 @@ static func _measure(ctx: Dictionary, with_ground := true) -> void:
 		_record(ctx, "limb_pinch", pinch, where, frame)
 	# 腳底與地面
 	if with_ground and ctx.get("grounded", false):
-		var depth := animator.foot_floor_depth()
+		var depth := -INF
+		for foot: StringName in [&"foot_front", &"foot_back"]:
+			if foot != ctx.get("missing_foot", &""):
+				depth = maxf(depth, animator.foot_contact_depth(foot))
 		if is_finite(depth):
 			_record(ctx, "foot_below_ground", depth, where, frame)
-			if not animator.in_flight():
+			if not animator.in_flight() and not ctx.get("lying", false):
 				_record(ctx, "foot_floating", -depth, where, frame)
 	# 手握武器
 	var weapon := rig.weapon_def()
