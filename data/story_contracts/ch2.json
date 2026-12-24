@@ -134,6 +134,45 @@
       }
     },
     {
+      "id": "ch2_t_s08_banyan_count",
+      "source": "res://data/story/ch2_heron.json",
+      "npc": "res://data/npcs/ch2_banyan.tres",
+      "levels": [
+        "res://data/levels/ch2_market.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "mode": "animated",
+        "then": "",
+        "when": {
+          "all": [
+            {
+              "flag": "ch2_banyan_heard",
+              "equals": true
+            },
+            {
+              "flag": "ch2_egret_returned",
+              "equals": true
+            },
+            {
+              "not": {
+                "flag": "ch2_banyan_count_heard",
+                "equals": true
+              }
+            }
+          ]
+        },
+        "operations": [
+          {
+            "kind": "flag",
+            "id": "ch2_banyan_count_heard",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
       "id": "ch2_t_s08_rumor",
       "source": "res://data/story/ch2_heron.json",
       "npc": "res://data/npcs/ch2_hawker.tres",

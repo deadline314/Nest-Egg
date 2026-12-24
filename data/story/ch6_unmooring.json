@@ -137,6 +137,7 @@
   "ch6_shen_call_answered": false,
   "ch6_home_visited": false,
   "ch6_bath_asked": false,
+  "ch6_redemption_asked": false,
   "ch6_bath_stool_set": false,
   "ch6_bath_clothes_set": false,
   "ch6_jacket_hung": false,
@@ -157,6 +158,7 @@
   "ch6_roof_ready": false,
   "ch6_bath_ready": false,
   "ch6_bath_called": false,
+  "ch6_redemption_open": false,
   "ch6_bath_waiting": false,
   "ch6_notebook_half_written": false,
   "ch6_notebook_once_more": false,
@@ -209,6 +211,10 @@
     "flag": "ch6_bath_resting",
     "equals": true
    }
+  },
+  "ch6_redemption_open": {
+   "flag": "ch5_memory_redemption_status",
+   "equals": "awaiting_personal_consent"
   },
   "ch6_bath_waiting": {
    "all": [
@@ -6705,6 +6711,52 @@
     "equals": true
    }
   },
+  "ch6_t_redemption_ask": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "那張紙的事你想好了沒？你忘掉的那些，要不要拿回來？",
+     "ja": "あの紙のこと、決めた？　忘れた分、取り戻したい？",
+     "en": "Have you decided about that paper? Do you want back what you forgot?"
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "還沒想好啦。要四十八萬，妳留著買房子比較實在。",
+     "ja": "まだ決めとらんよ。四十八万もするんだ、家を買うのに取っておけ。",
+     "en": "Not yet. It's 480,000. You're better off keeping it for your house."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_bath_asked",
+      "equals": true
+     },
+     {
+      "flag": "ch6_redemption_open",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch6_redemption_asked",
+       "equals": true
+      }
+     }
+    ]
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch6_redemption_asked",
+     "value": true
+    }
+   ],
+   "completion_policy": "main_terminal_results_v1"
+  },
   "ch6_t_bath_stool": {
    "mode": "animated",
    "steps": [
@@ -13078,6 +13130,37 @@
   "ch6_dispatch_old_k_shop": {
    "mode": "dispatch",
    "routes": [
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "flag": "ch6_bath_asked",
+          "equals": true
+         },
+         {
+          "flag": "ch6_redemption_open",
+          "equals": true
+         },
+         {
+          "not": {
+           "flag": "ch6_redemption_asked",
+           "equals": true
+          }
+         }
+        ]
+       },
+       {
+        "not": {
+         "flag": "ch6_redemption_asked",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_redemption_ask"
+    },
     {
      "when": {
       "flag": "ch6_bath_asked",

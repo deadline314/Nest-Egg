@@ -12,12 +12,15 @@ import json
 
 from build_ch1_story import cam, face, fade, letterbox, move, pose, sfx, stage, wait
 from ch1_closure import Option, Quest, QuestStep, all_of, flag, negate, say, set_flag
+from ch5_anchor_agreement import AWAITING, CONSENT_STATUS
 from ch2_stages import ROOT, Stage, _res_path, png_width
 from ch6_pawnshop_night import ARRIVE, CARED, CLOTHES_SET, COUNTER_DONE, JACKET_HUNG, OLD_K_DRY, READY, RESTING, STOOL_SET, WAITING
 from level_set import TILE, LevelSet
 import towel_staging as towel_art
 
 CALLED = "ch6_bath_called"               # 推得的旗標：老K沒有在歇，不用等他叫
+REDEMPTION_OPEN = "ch6_redemption_open"   # 推得的旗標：第五章看過附頁，還在等老K同意
+REDEMPTION_ASKED = "ch6_redemption_asked"
 
 ANSWERED = "ch6_shen_call_answered"
 ASKED = "ch6_bath_asked"                 # 老K說過浴室的凳子會滑
@@ -257,7 +260,13 @@ def add_bath_care(source, dispatch):
                when=all_of(home, negate(flag(ASKED))), mode="animated", completion=(set_flag(ASKED),), cancel_on_skip=True)
     source.add("ch6_t_bath_ask_revisit", "6.09", (("old_k", "凳子放好了嗎？妳也幫我拿一套乾的衣服過去喔。"),),
                when=flag(ASKED), mode="animated")
-    dispatch["old_k_shop"] = ["ch6_t_bath_ask_revisit", "ch6_t_bath_ask"]
+    # 第五章的附頁寫著「等待本人同意」：凜問一次，他還沒決定（ST-88）
+    source.add("ch6_t_redemption_ask", "6.09", (
+        ("rin", "那張紙的事你想好了沒？你忘掉的那些，要不要拿回來？"),
+        ("old_k", "還沒想好啦。要四十八萬，妳留著買房子比較實在。"),
+    ), when=all_of(flag(ASKED), flag(REDEMPTION_OPEN), negate(flag(REDEMPTION_ASKED))), mode="animated",
+               completion=(set_flag(REDEMPTION_ASKED),))
+    dispatch["old_k_shop"] = ["ch6_t_redemption_ask", "ch6_t_bath_ask_revisit", "ch6_t_bath_ask"]
 
     for name, done, line in (("bath_stool", STOOL_SET, "這樣坐下去就不會晃了。"),
                              ("bath_rack", CLOTHES_SET, "放在這裡，他坐著應該就拿得到了。")):
@@ -293,6 +302,7 @@ def add_bath_care(source, dispatch):
 DERIVED = {
     READY: all_of(flag(STOOL_SET), flag(CLOTHES_SET)),
     CALLED: negate(flag(RESTING)),
+    REDEMPTION_OPEN: flag(CONSENT_STATUS, AWAITING),
     WAITING: all_of(flag(STOOL_SET), flag(CLOTHES_SET), negate(flag(RESTING)), negate(flag(CARED))),
 }
 FLAG_DEFAULTS = {CARED: False, COUNTER_DONE: False}

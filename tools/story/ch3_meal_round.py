@@ -17,6 +17,7 @@ SERVED = "ch3_meal_served"
 SHARED = "ch3_lunch_shared"
 FULLEST = "ch3_meal_fullest"
 JIA_FED = "ch3_jia_fed"
+UMBRELLA_HEARD = "ch3_umbrella_girl_heard"
 JIA_BOWL = "ch3_jia_bowl"
 DEFAULTS = {AWAKE: False, SERVED: False, SHARED: False, "ch3_meal_bowls": "unset", FULLEST: "unset"}
 DOCUMENTS = {JIA_BOWL: {
@@ -35,6 +36,9 @@ TOO_FULL = {
     "young": "戴手環的小姐一吃就停不下來，等一下又要喊肚子痛。",
 }
 
+# 沒有哪一碗特別滿，也沒有動到她的便當（ST-88）
+EVEN = "每一碗妳都盛得差不多欸。平常一定有人跑來跟我說，隔壁那碗比較多。"
+
 
 def install(source, dispatch):
     access, reconciled, started, served = (flag(name) for name in ("ch3_clinic_access", "ch3_report_reconciled", STARTED, SERVED))
@@ -52,8 +56,15 @@ def install(source, dispatch):
     source.add("ch3_b_meal_keeps", "C05", (("rin", "他把碗抱得緊緊的，不想分給別人。"),), mode="bubbles")
     source.add("ch3_b_meal_nobody", "C05", (("rin", "這扇窗沒有人來拿。"), ("zhi", "那是老賈的，他在外面顧門口。妳先幫他盛一碗。")), mode="bubbles")
 
+    # 上一章接回來的時候，小薇認不出自己的黃傘；父女後來到過診所（C03 的回執），遇到他們的是芷姐（ST-88）
+    source.add("ch3_t_c08_umbrella", "C08", (
+        ("zhi", "昨天有個小女孩來，問我她手上那把黃傘是誰的。她爸爸一直說，那是妳的啊。"),
+    ), when=all_of(reconciled, flag("yong_revival_done"), flag("xiaowei_yellow_umbrella_recognized", False), negate(flag(UMBRELLA_HEARD))),
+               mode="animated", completion=(set_flag(UMBRELLA_HEARD),))
+
     pause = {"do": "wait", "time": 0.35}
     said = [{"do": "branch", "when": {"flag": FULLEST, "equals": who}, "steps": [say("zhi", text)]} for who, text in TOO_FULL.items()]
+    said.append({"do": "branch", "when": all_of(flag(FULLEST, "none"), negate(flag(SHARED))), "steps": [say("zhi", EVEN)]})
     source.add("ch3_t_c08_result", "C08", steps=[
         say("rin", "飯都送完了，裡面一共有十一個人。"),
         {"do": "branch", "when": {"flag": SHARED, "equals": True}, "steps": [
@@ -79,6 +90,7 @@ def install(source, dispatch):
     source.add("ch3_t_c08_eleven", "C08", (("zhi", "我叫廚房明天送十一份過來，他們居然問我，怎麼突然多了八個人。"),),
                when=all_of(reconciled, served))
     dispatch["zhi"].insert(dispatch["zhi"].index("ch3_t_c08_zhi_revisit"), "ch3_t_c08_eleven")
+    dispatch["zhi"].insert(dispatch["zhi"].index("ch3_t_c08_eleven"), "ch3_t_c08_umbrella")
 
 
 def install_gatekeeper(source, dispatch, item):

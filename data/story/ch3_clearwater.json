@@ -138,6 +138,7 @@
   "ch3_clinic_access": false,
   "ch3_meal_started": false,
   "ch3_public_report_taken": false,
+  "ch3_umbrella_girl_heard": false,
   "ch3_nursing_roster_taken": false,
   "ch3_followup_register_taken": false,
   "ch3_report_reconciled": false,
@@ -3220,6 +3221,48 @@
     }
    ]
   },
+  "ch3_t_c08_umbrella": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "zhi",
+     "text": "昨天有個小女孩來，問我她手上那把黃傘是誰的。她爸爸一直說，那是妳的啊。",
+     "ja": "昨日、小さな女の子が来てね。手に持った黄色い傘が誰のか聞くの。お父さんは、お前のだよって何度も言ってた。",
+     "en": "A little girl asked me whose yellow umbrella she had. Her dad kept saying, it's yours."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch3_report_reconciled",
+      "equals": true
+     },
+     {
+      "flag": "yong_revival_done",
+      "equals": true
+     },
+     {
+      "flag": "xiaowei_yellow_umbrella_recognized",
+      "equals": false
+     },
+     {
+      "not": {
+       "flag": "ch3_umbrella_girl_heard",
+       "equals": true
+      }
+     }
+    ]
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch3_umbrella_girl_heard",
+     "value": true
+    }
+   ]
+  },
   "ch3_t_c08_result": {
    "mode": "animated",
    "steps": [
@@ -3302,6 +3345,32 @@
        "text": "戴手環的小姐一吃就停不下來，等一下又要喊肚子痛。",
        "ja": "腕輪の子は、食べ始めると止まらないの。後でまたお腹が痛いって言うわよ。",
        "en": "The young lady with the bracelet can't stop once she starts. She'll be telling me her stomach hurts later."
+      }
+     ]
+    },
+    {
+     "do": "branch",
+     "when": {
+      "all": [
+       {
+        "flag": "ch3_meal_fullest",
+        "equals": "none"
+       },
+       {
+        "not": {
+         "flag": "ch3_lunch_shared",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "steps": [
+      {
+       "do": "say",
+       "speaker": "zhi",
+       "text": "每一碗妳都盛得差不多欸。平常一定有人跑來跟我說，隔壁那碗比較多。",
+       "ja": "どのお椀も同じくらいによそってくれたのね。いつもは、隣のほうが多いって言いに来る人がいるのよ。",
+       "en": "You filled every bowl about the same. Someone always tells me next door got more."
       }
      ]
     },
@@ -9626,6 +9695,41 @@
       ]
      },
      "target": "ch3_t_c05_lunch_wait"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "flag": "ch3_report_reconciled",
+          "equals": true
+         },
+         {
+          "flag": "yong_revival_done",
+          "equals": true
+         },
+         {
+          "flag": "xiaowei_yellow_umbrella_recognized",
+          "equals": false
+         },
+         {
+          "not": {
+           "flag": "ch3_umbrella_girl_heard",
+           "equals": true
+          }
+         }
+        ]
+       },
+       {
+        "not": {
+         "flag": "ch3_umbrella_girl_heard",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch3_t_c08_umbrella"
     },
     {
      "when": {

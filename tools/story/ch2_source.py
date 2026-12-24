@@ -474,6 +474,10 @@ def _collection_office(source: ProductionSource):
                when=all_of(flag("ch2_banyan_heard"), flag("appraisal_watch", "taken")))
     source.add("ch2_t_s08_banyan_revisit_watch_returned", "S08", (("banyan", "不收我的錶就算了嘛。……茶還是可以來喝啊。"),),
                when=all_of(flag("ch2_banyan_heard"), flag("appraisal_watch", "returned")))
+    # 復原館報過次數以後，鷺自己跑去講給他聽（ST-88）
+    source.add("ch2_t_s08_banyan_count", "S08", (("banyan", "鷺剛剛跑來跟我說，她第兩百一十四次了。這種事有什麼好講的啦。"),),
+               when=all_of(flag("ch2_banyan_heard"), flag("ch2_egret_returned"), negate(flag("ch2_banyan_count_heard"))), mode="animated",
+               completion=(set_flag("ch2_banyan_count_heard"),))
     source.add("ch2_t_s08_banyan_revisit", "S08", (("banyan", "妳先去忙啦，我水才剛放上去燒。等一下路過再來喝。"),), when=flag("ch2_banyan_heard"))
     source.add("ch2_t_s08_screen", "S08", (
         ("shen", "請大家記得一件事，每一份申請的後面，都有一個人在等另一個人回家。"),
@@ -1074,7 +1078,7 @@ DISPATCH = {
     "ali_market": ["ch2_t_s06_open", "ch2_t_s06_ali_paid_revisit", "ch2_t_s06_ali_revisit"],
     "s06_supper": ["ch2_t_s06_invite_stayed", "ch2_t_s06_invite_left"],
     "rent_window": ["ch2_t_s08_contract", "ch2_t_s08_contract_revisit"],
-    "banyan": ["ch2_t_s08_banyan", "ch2_t_s08_banyan_paid", "ch2_t_s08_banyan_revisit_watch_taken", "ch2_t_s08_banyan_revisit_watch_returned",
+    "banyan": ["ch2_t_s08_banyan", "ch2_t_s08_banyan_paid", "ch2_t_s08_banyan_count", "ch2_t_s08_banyan_revisit_watch_taken", "ch2_t_s08_banyan_revisit_watch_returned",
                "ch2_t_s08_banyan_revisit"],
     "notice": ["ch2_t_s08_screen"],
     "hawker": ["ch2_t_s08_rumor", "ch2_t_s08_hawker_paid", "ch2_t_s08_rumor_revisit"],

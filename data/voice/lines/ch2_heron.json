@@ -268,6 +268,9 @@
   "ch2_t_s08_banyan_revisit_watch_returned": [
    ["ch2_t_s08_banyan_revisit_watch_returned_01","不收我的錶就算了嘛。……茶還是可以來喝啊。","時計を取らんのなら、それでいいさ。……茶くらいはまた飲みに来な。","Don't want my watch? Fine, then. ...You can still come by for tea.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}]
   ],
+  "ch2_t_s08_banyan_count": [
+   ["ch2_t_s08_banyan_count_01","鷺剛剛跑來跟我說，她第兩百一十四次了。這種事有什麼好講的啦。","鷺がさっき来て、二百十四回目だって言うんだよ。わざわざ言うことかねえ。","Egret came by to tell me it was her two hundred fourteenth. Who brags about that?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
   "ch2_t_s08_banyan_revisit": [
    ["ch2_t_s08_banyan_revisit_01","妳先去忙啦，我水才剛放上去燒。等一下路過再來喝。","先に用を済ませてきな。湯は今かけたところだ。帰りに寄って飲んでいけ。","Go on, do what you've got to do. I only just put the water on. Stop by for a cup on your way back.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}]
   ],

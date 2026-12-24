@@ -809,6 +809,45 @@
       }
     },
     {
+      "id": "ch6_t_redemption_ask",
+      "source": "res://data/story/ch6_unmooring.json",
+      "npc": "res://data/npcs/ch6_old_k_shop.tres",
+      "levels": [
+        "res://data/levels/ch6_pawnshop.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "mode": "animated",
+        "then": "",
+        "when": {
+          "all": [
+            {
+              "flag": "ch6_bath_asked",
+              "equals": true
+            },
+            {
+              "flag": "ch6_redemption_open",
+              "equals": true
+            },
+            {
+              "not": {
+                "flag": "ch6_redemption_asked",
+                "equals": true
+              }
+            }
+          ]
+        },
+        "operations": [
+          {
+            "kind": "flag",
+            "id": "ch6_redemption_asked",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
       "id": "ch6_t_jacket_hang",
       "source": "res://data/story/ch6_unmooring.json",
       "npc": "res://data/npcs/ch6_jacket_rack.tres",

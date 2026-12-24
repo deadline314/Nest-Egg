@@ -273,6 +273,7 @@
   "ch2_market_contact_done": false,
   "ch2_evidence_contract": false,
   "ch2_banyan_heard": false,
+  "ch2_banyan_count_heard": false,
   "ch2_rumor_heard": false,
   "sq8_soup_taken": false,
   "sq8_soup_delivered": false,
@@ -6163,6 +6164,45 @@
      }
     ]
    }
+  },
+  "ch2_t_s08_banyan_count": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "banyan",
+     "text": "鷺剛剛跑來跟我說，她第兩百一十四次了。這種事有什麼好講的啦。",
+     "ja": "鷺がさっき来て、二百十四回目だって言うんだよ。わざわざ言うことかねえ。",
+     "en": "Egret came by to tell me it was her two hundred fourteenth. Who brags about that?"
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch2_banyan_heard",
+      "equals": true
+     },
+     {
+      "flag": "ch2_egret_returned",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch2_banyan_count_heard",
+       "equals": true
+      }
+     }
+    ]
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch2_banyan_count_heard",
+     "value": true
+    }
+   ],
+   "completion_policy": "main_terminal_results_v1"
   },
   "ch2_t_s08_banyan_revisit": {
    "mode": "animated",
@@ -17056,6 +17096,37 @@
       ]
      },
      "target": "ch2_t_s08_banyan_paid"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "flag": "ch2_banyan_heard",
+          "equals": true
+         },
+         {
+          "flag": "ch2_egret_returned",
+          "equals": true
+         },
+         {
+          "not": {
+           "flag": "ch2_banyan_count_heard",
+           "equals": true
+          }
+         }
+        ]
+       },
+       {
+        "not": {
+         "flag": "ch2_banyan_count_heard",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch2_t_s08_banyan_count"
     },
     {
      "when": {

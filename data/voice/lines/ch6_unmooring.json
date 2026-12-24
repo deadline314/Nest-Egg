@@ -153,6 +153,10 @@
   "ch6_t_bath_ask_revisit": [
    ["ch6_t_bath_ask_revisit_01","凳子放好了嗎？妳也幫我拿一套乾的衣服過去喔。","腰掛けは置いたか？　乾いた服も一組、持っていってくれ。","Did you set the stool up? Take some dry clothes in there for me, too.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
+  "ch6_t_redemption_ask": [
+   ["ch6_t_redemption_ask_01","那張紙的事你想好了沒？你忘掉的那些，要不要拿回來？","あの紙のこと、決めた？　忘れた分、取り戻したい？","Have you decided about that paper? Do you want back what you forgot?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch6_t_redemption_ask_02","還沒想好啦。要四十八萬，妳留著買房子比較實在。","まだ決めとらんよ。四十八万もするんだ、家を買うのに取っておけ。","Not yet. It's 480,000. You're better off keeping it for your house.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
   "ch6_t_bath_stool": [
    ["ch6_t_bath_stool_01","這樣坐下去就不會晃了。","これなら座ってもぐらつかない。","It won't wobble when he sits on it now.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],

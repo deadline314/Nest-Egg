@@ -42,6 +42,7 @@ def spec() -> ChapterSpec:
             "ch2_t_s08_contract": "main_terminal_results_v1",
             "ch2_t_s08_collection": "main_terminal_results_v1",
             "ch2_t_s08_banyan": "main_terminal_results_v1",
+            "ch2_t_s08_banyan_count": "main_terminal_results_v1",
             "ch2_t_s08_rumor": "main_terminal_results_v1",
             "ch2_t_s09_guard": "main_terminal_results_v1",
             "ch2_t_s09_lever": "main_terminal_results_v1",
