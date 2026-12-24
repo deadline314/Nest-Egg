@@ -73,7 +73,7 @@
     "reaction": {"kind": "fumble", "seconds": 2.2, "sounds": [[0.05, "mat_metal", -4], [0.5, "rattle", -7], [1.1, "rattle", -6], [1.9, "chomp", -5]]}}
   },
   "wall_gecko": {
-   "grip": {"bones": ["body"], "health": 0.4}
+   "grip": {"bones": ["body", "head", "leg_", "tail_"], "health": 0.4}
   },
   "buoy_worm": {
    "sac": {"bones": ["body"], "health": 0.34}

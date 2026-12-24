@@ -29,8 +29,8 @@ const SCENES := {
 	"insulation_inspector": {"at": 9.0, "facing": -1, "hit": &"probe", "after": 2.8, "up": 70.0},
 	"pump_inspector": {"at": 6.0, "facing": 1, "hit": &"body", "friends": [11.0], "after": 3.0, "ready": 0.05},
 	"mimic": {"at": 2.5, "facing": -1, "hit": &"open", "after": 3.0, "wait_for": &"exposed", "wait": 0.1},
-	"wall_gecko": {"at": 8.0, "facing": -1, "hit": &"body", "after": 3.4, "up": 5.0},
-	"wall_gecko_roof": {"at": 7.0, "facing": -1, "hit": &"body", "after": 4.0, "up": 78.0, "beam": 84.0, "ready": 0.9},
+	"wall_gecko": {"at": 8.0, "facing": -1, "hit": &"body", "after": 3.4, "up": 5.0, "life": 50},
+	"wall_gecko_roof": {"at": 7.0, "facing": -1, "hit": &"body", "after": 4.0, "up": 78.0, "beam": 84.0, "ready": 0.9, "life": 50},
 	"wall_gecko_dies": {"at": 7.0, "facing": -1, "hit": &"body", "after": 3.0, "up": 78.0, "beam": 84.0, "ready": 0.9, "life": 1},
 	"buoy_worm": {"at": 8.0, "facing": -1, "hit": &"body", "friends": [9.0], "after": 2.6, "wait_for": &"swell", "wait": 0.0},
 	"cloud_serpent": {"at": 6.0, "facing": -1, "hit": &"head", "after": 3.6, "wait_for": &"erupt", "wait": 0.1},
@@ -94,6 +94,8 @@ func _show_part(id: String, scene: Dictionary) -> void:
 	var broken := false
 	while clock < LONGEST and left > 0.0 and is_instance_valid(foe) and (scene.has("life") or not foe.is_dying()):
 		await get_tree().physics_frame
+		if not is_instance_valid(foe):
+			break
 		clock += get_physics_process_delta_time()
 		get_tree().call_group(SupplyDrops.GROUP, &"queue_free")
 		if _zoom > 0.0:

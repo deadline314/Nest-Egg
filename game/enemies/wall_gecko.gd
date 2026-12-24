@@ -31,6 +31,7 @@ var _attached := false
 var _moving := false
 var _flipped_time := FLIPPED_TIME
 var _roll := 0.0  ## 繞身體長軸：0＝腳朝下、PI＝肚子朝上
+var _death_floor := 0.0  ## 屍體會落在哪個高度；還沒到之前四肢還在抓
 var _spin := 0.0  ## 從牆上鬆手時，身體還留著牆的角度，往下掉時才慢慢轉平
 
 
@@ -58,9 +59,16 @@ func _muzzle() -> Vector2:
 	return global_position
 
 
+## 死了身體還在動：掉下來時四肢在抓，落地才攤開。
+func _physics_process(delta: float) -> void:
+	super(delta)
+	if _dying:
+		_drive_creature(delta)
+
+
 func _creature_state() -> StringName:
 	if _dying:
-		return &"dead"
+		return &"fall" if _death_floor - global_position.y > 2.0 else &"dead"
 	if fsm.is_in(&"fall"):
 		return &"fall"
 	if fsm.is_in(&"flipped"):
@@ -186,6 +194,7 @@ func _play_death() -> void:
 	var hit := _surface.land(get_world_2d().direct_space_state, global_position, global_position + Vector2(0.0, 400.0))
 	if not on_floor and not hit.is_empty():
 		land = hit["position"]
+	_death_floor = land.y
 	var fall := sqrt(2.0 * maxf(0.0, land.y - global_position.y) / _gravity)
 	_death_tween = create_tween()
 	_death_tween.tween_property(self, "global_position", land, fall).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
