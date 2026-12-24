@@ -113,7 +113,7 @@ static func rain(canvas: CanvasItem, t: float, count: int, near: float, color: C
 		var x := pick(i + int(floorf(turn)) * 977, salt + 4) * (FRAME.x + 240.0) - 60.0 + y * RAIN_TILT
 		points.append_array([Vector2(x, y), Vector2(x + length * RAIN_TILT, y + length)])
 		colors.append(Color(color, color.a * lerpf(0.35, 1.0, pick(i, salt + 5))))
-	canvas.draw_multiline_colors(points, colors, 1.0 + near * 0.8)
+	canvas.draw_multiline_colors(points, colors, 1.4 + near * 1.0, true)
 
 
 ## 水面上一圈一圈往外擴的波紋。age 是 0～1；flat 是壓扁多少。

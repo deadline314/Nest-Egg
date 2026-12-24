@@ -126,7 +126,7 @@ func _paint_wake(canvas: Node2D, t: float) -> void:
 		var landed := _time_of(float(step))
 		var at := Vector2(walker_x(landed) + RIG.STRIDE * 0.5 - 8.0, WATER + (3.0 if step % 2 == 0 else -3.0))
 		for loop in 3:
-			ring(canvas, at, 150.0, (t - landed - loop * 0.22) / 2.4, Color(COLD, 0.75 - loop * 0.18), 0.15, 3.0)
+			ring(canvas, at, 150.0, (t - landed - loop * 0.22) / 2.4, Color(COLD, 0.42 - loop * 0.11), 0.15, 2.6)
 		var splash := (t - landed) / 0.42
 		if splash > 0.0 and splash < 1.0:
 			for i in 9:
@@ -137,7 +137,7 @@ func _paint_wake(canvas: Node2D, t: float) -> void:
 	for i in 9:
 		var born := (floorf(t / 0.3) - i) * 0.3
 		if born >= 0.0 and born < _time_of((STAND - START) / RIG.STRIDE - 0.2):
-			ring(canvas, Vector2(walker_x(born) + 6.0, WATER + 1.0), 78.0, (t - born) / 2.7, Color(COLD, 0.34), 0.13, 2.0)
+			ring(canvas, Vector2(walker_x(born) + 6.0, WATER + 1.0), 78.0, (t - born) / 2.7, Color(COLD, 0.2), 0.13, 2.0)
 
 
 static func _time_of(walked: float) -> float:
@@ -167,6 +167,6 @@ func _paint_drips(canvas: Node2D, t: float) -> void:
 			var fallen := 0.5 * FALLING * age * age
 			var way := WATER + 6.0 - from.y
 			if fallen < way:
-				canvas.draw_line(from + Vector2(0, fallen), from + Vector2(0, minf(fallen + 6.0 + age * 36.0, way)), Color(0.78, 0.88, 0.98, 0.75), 2.0, true)
+				canvas.draw_line(from + Vector2(0, fallen), from + Vector2(0, minf(fallen + 6.0 + age * 36.0, way)), Color(0.78, 0.88, 0.98, 0.5), 1.8, true)
 			else:
 				ring(canvas, Vector2(from.x, WATER + 6.0), 26.0, (age - sqrt(2.0 * way / FALLING)) / 0.6, Color(COLD, 0.85), 0.18, 1.8)

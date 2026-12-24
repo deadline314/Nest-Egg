@@ -87,7 +87,7 @@ func _show(t: float) -> void:
 ## 雨和我們一起往下掉，看起來是從井底往外散開；越深越多。
 func _paint_rain(canvas: Node2D, t: float) -> void:
 	var z := depth_at(t)
-	var count := int(260.0 * smoothstep(1.1, 3.6, z))
+	var count := int(210.0 * smoothstep(1.1, 3.6, z))
 	for i in count:
 		var life := lerpf(0.5, 1.1, pick(i, 1))
 		var turn := t / life + pick(i, 2)
@@ -96,4 +96,4 @@ func _paint_rain(canvas: Node2D, t: float) -> void:
 		var angle := pick(seed_at, 3) * TAU
 		var reach := 60.0 * exp(age * 3.3)
 		var way := Vector2(cos(angle), sin(angle))
-		canvas.draw_line(HOLE + way * reach, HOLE + way * reach * lerpf(1.08, 1.2, pick(i, 4)), Color(0.66, 0.78, 0.92, 0.42 * smoothstep(0.0, 0.35, age)), 1.0 + age * 1.6, true)
+		canvas.draw_line(HOLE + way * reach, HOLE + way * reach * lerpf(1.05, 1.12, pick(i, 4)), Color(0.66, 0.78, 0.92, 0.24 * smoothstep(0.0, 0.5, age)), 1.0 + age * 1.6, true)
