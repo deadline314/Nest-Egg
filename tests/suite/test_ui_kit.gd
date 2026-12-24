@@ -49,7 +49,7 @@ func _test_accessibility() -> void:
 	check(is_equal_approx(label.position.x, home.x + UiMotion.SLIDE_DISTANCE) and label.modulate.a == 0.0, "分頁內容從移動的方向進來")
 	UiMotion.slide_in(label, Vector2(-UiMotion.SLIDE_DISTANCE, 0.0))
 	check(is_equal_approx(label.position.x, home.x - UiMotion.SLIDE_DISTANCE), "連續切換時以最後一次為準，不從滑到一半的位置起算")
-	await runner.get_tree().create_timer(UiStyle.duration("enter") + 0.12).timeout
+	await motion(UiStyle.duration("enter") + 0.12)
 	check(label.position.is_equal_approx(home) and is_equal_approx(label.modulate.a, 1.0) and not label.has_meta(UiMotion.TWEEN_META),
 			"滑入結束後回到原位、完全顯示，不殘留位移或半透明")
 	check(UiStyle.duration("enter") <= 0.15, "分頁滑入在 150 毫秒內完成")

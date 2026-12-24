@@ -12,7 +12,7 @@ const TOAST_TIME := 2.2
 const GROUP := &"hud"
 ## 公告橫幅（區域挑戰、檢查點、警告）平常的位置；通訊框同時在畫面上而且會疊到時，橫幅排到通訊框下方（NE-505）。
 const TOAST_HOME := Vector2(220, 112)
-const TOAST_BELOW_RADIO_GAP := 4.0
+const TOAST_GAP := 4.0
 ## 橫幅要讓開走過來的人時，上下移動的速度（像素／秒）。
 const TOAST_DODGE_SPEED := 240.0
 const CONTROLS_HINT_TIME := 5.0
@@ -652,16 +652,26 @@ func _update_toast(delta: float) -> void:
 		toast_banner.position.y = _toast_y if Settings.get_reduce_ui_motion() else move_toward(toast_banner.position.y, _toast_y, TOAST_DODGE_SPEED * delta)
 
 
-## 第一個不蓋住人物、氣泡、通訊框與角落儀表的高度；全都擠滿時挑蓋住最少的。
+## 第一個不蓋住人物、氣泡、通訊框與角落儀表的高度；固定的幾格都有東西時，
+## 改停在擋路的東西正上方（用當下的頭頂位置算），再不行才挑蓋住最少的。
 func _free_toast_row() -> float:
 	var rows := HudRules.banner_rows().duplicate()
 	var radio := DialogueLayer.radio_rect()
 	if radio.has_area():
-		rows.insert(1, radio.end.y + TOAST_BELOW_RADIO_GAP)
+		rows.insert(1, radio.end.y + TOAST_GAP)
 	var best: float = rows[0]
 	var least := INF
 	for y: float in rows:
 		var covered := _toast_overlap(y)
+		if covered < least:
+			least = covered
+			best = y
+	if least <= 0.0:
+		return best
+	var to_screen := get_viewport().get_canvas_transform()
+	for obstacle: Rect2 in _toast_obstacles.duplicate():
+		var y := (to_screen * obstacle).position.y - toast_banner.size.y - TOAST_GAP
+		var covered := _toast_overlap(y) if y >= TOAST_GAP else INF
 		if covered < least:
 			least = covered
 			best = y

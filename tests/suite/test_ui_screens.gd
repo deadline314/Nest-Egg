@@ -413,9 +413,8 @@ func _test_pause_info() -> void:
 	runner.add_child(menu)
 	GameState.deaths = 4
 	menu.open()
-	# 數字會先跳動再停。引擎同一格先算計時器再算動畫，所以計時器到了再等兩格。
-	await runner.get_tree().create_timer(UiFx.seconds("roll")).timeout
-	await frames(2)
+	# 數字會先跳動再停。
+	await motion(UiFx.seconds("roll"))
 	check(menu.status_text().contains("第二章"), "暫停畫面顯示目前章節")
 	check(menu.status_text().contains("4"), "暫停畫面顯示回溯次數（%s）" % menu.status_text())
 	check(menu._controls_label.text != "", "暫停畫面顯示操作說明")

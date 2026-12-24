@@ -23,6 +23,12 @@ func frames(count: int) -> void:
 	await runner._frames(count)
 
 
+## 等一段動畫播完。引擎同一格先算計時器再算動畫：機器卡住時計時器先到、動畫還差一格，所以再等兩格。
+func motion(seconds: float) -> void:
+	await runner.get_tree().create_timer(seconds).timeout
+	await frames(2)
+
+
 func physics_frames(count: int) -> void:
 	for i in count:
 		await runner.get_tree().physics_frame
