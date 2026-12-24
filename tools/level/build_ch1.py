@@ -1373,7 +1373,8 @@ NPCS = {
     'ch1_pump_service': dict(name='抽水機外殼', speaker='label', rig='', loop='', facing=1, kind=1,
                            prompt='{interact} 看抽水機的外殼', talks=[('ch1_dispatch_pump_service', 0)], spawn_requires_flag='watchdog_defeated', spawn_unless_flag='ch1_pump_case_reset'),
     'ch1_old_k': dict(name='老K', speaker='old_k', rig='old_k', loop='wipe_hands', facing=-1, prompt='{interact} 和老K說話',
-                      talks=[('ch1_t_oldk_1', 0), ('ch1_t_oldk_2', 1), ('ch1_t_oldk_d1', 1, 1), ('ch1_t_oldk_d4', 1, 4)]),
+                      talks=[('ch1_t_oldk_1', 0), ('ch1_t_oldk_2', 1), ('ch1_t_oldk_d1', 1, 1), ('ch1_t_oldk_d4', 1, 4),
+                             ('ch1_t_rec_shelf_empty', 0, 0, dict(requires_flag='ch1_recorder_with_guard', once=True))]),   # 錄音機給了守衛（NE-612）：架子空了，只說一次
     'ch1_egret': dict(name='鷺', speaker='egret', rig='egret', pose='lean', loop='yawn', facing=-1, prompt='{interact} 問鷺今晚的工作',
                       talks=[('ch1_dispatch_brief', 0)]),
     # 阿梨說完今晚的話就收店去門外麵攤：館內與麵攤不會同時有兩個阿梨。
@@ -1465,6 +1466,8 @@ def write_npc_files():
                 for key in ('requires_flag', 'unless_flag'):
                     if key in talk[3]:
                         body.append(f'{key} = &"{talk[3][key]}"')
+                if talk[3].get('once'):
+                    body.append('once = true')
             subs.append(w.sub(body))
         reaction_subs = []
         reaction_script = w.ext('res://data/scripts/npc_reaction.gd', 'Script') if REACTIONS.get(ident) else None
