@@ -3,13 +3,43 @@ extends "res://tools/scenarios/combat_reel_scenario.gd"
 ## 用 --write-movie 錄（聲音一起寫進去），同時印出每件事發生在哪一格：
 ##   godot --path . --audio-driver Dummy --fixed-fps 60 --resolution 1280x720 --write-movie <檔案>.avi res://tools/screenshot.tscn -- --out=<資料夾> --scenario=part_reactions [--parts=grunt,sniper,flamer] [--zoom=3]
 
-## 站幾格外、面向（1＝背對主角）、打哪裡、同伴站幾格外、反應開始後再錄幾秒、幾秒後開槍、等牠做什麼才開槍。
+## 站幾格外、面向（1＝背對主角）、打哪裡、同伴站幾格外、反應開始後再錄幾秒、幾秒後開槍、等牠做什麼才開槍、要不要關燈（亮的地方看不出隱形）。
 const SCENES := {
 	"grunt": {"at": 9.0, "facing": -1, "hit": &"hand_front", "after": 4.3},
 	"sniper": {"at": 13.0, "facing": -1, "hit": &"scope", "after": 4.6, "wait_for": &"sweep"},
 	"flamer": {"at": 7.0, "facing": 1, "hit": &"tank", "friends": [10.5], "after": 3.7, "ready": 0.05},
+	"elite_grunt": {"at": 10.0, "facing": -1, "hit": &"head", "after": 3.4},
+	"shield_rusher": {"at": 9.0, "facing": -1, "hit": &"foot_front", "after": 2.4},
+	"collector_shield": {"at": 9.0, "facing": -1, "hit": &"foot_front", "after": 2.4},
+	"mortar": {"at": 11.0, "facing": -1, "hit": &"hip", "friends": [5.5], "after": 3.2},
+	"heavy_gunner": {"at": 10.0, "facing": -1, "hit": &"hip", "after": 3.8},
+	"collector_heavy": {"at": 10.0, "facing": -1, "hit": &"hip", "after": 3.8},
+	"slasher": {"at": 11.0, "facing": -1, "hit": &"arm_front_lower", "after": 2.6},
+	"sweeper": {"at": 6.0, "facing": 1, "hit": &"neck", "friends": [11.0], "after": 3.0, "ready": 0.05},
+	"stalker": {"at": 9.0, "facing": -1, "hit": &"hip", "after": 5.0, "dark": true},
+	"collector_caller": {"at": 10.0, "facing": -1, "hit": &"phone", "after": 3.0, "wait_for": &"call"},
+	"drone": {"at": 9.0, "facing": -1, "hit": &"wing_near", "friends": [10.0], "after": 2.6, "up": 42.0},
+	"reclaimer": {"at": 11.0, "facing": -1, "hit": &"head", "after": 4.4},
+	"shaft_bat": {"at": 9.0, "facing": -1, "hit": &"wing_near", "after": 2.4, "up": 48.0},
+	"searchlight_drone": {"at": 9.0, "facing": -1, "hit": &"thruster_near", "friends": [10.0], "after": 2.6, "up": 95.0},
+	"rail_cannon": {"at": 9.0, "facing": -1, "hit": &"slider", "friends": [9.0], "after": 2.2, "up": 100.0},
+	"turret": {"at": 8.0, "facing": -1, "hit": &"barrel", "friends": [12.0], "after": 3.4},
+	"shock_hound": {"at": 5.0, "facing": 1, "hit": &"tail", "friends": [9.0], "after": 2.6, "ready": 0.05},
+	"repair_drone": {"at": 9.0, "facing": -1, "hit": &"arm_near", "after": 2.6, "up": 60.0},
+	"insulation_inspector": {"at": 9.0, "facing": -1, "hit": &"probe", "after": 2.8, "up": 70.0},
+	"pump_inspector": {"at": 6.0, "facing": 1, "hit": &"body", "friends": [11.0], "after": 3.0, "ready": 0.05},
+	"mimic": {"at": 2.5, "facing": -1, "hit": &"open", "after": 3.0, "wait_for": &"exposed", "wait": 0.1},
+	"wall_gecko": {"at": 8.0, "facing": -1, "hit": &"body", "after": 3.4, "up": 5.0},
+	"buoy_worm": {"at": 8.0, "facing": -1, "hit": &"body", "friends": [9.0], "after": 2.6, "wait_for": &"swell", "wait": 0.0},
+	"cloud_serpent": {"at": 6.0, "facing": -1, "hit": &"head", "after": 3.6, "wait_for": &"erupt", "wait": 0.1},
+	"collector_brute": {"at": 9.0, "facing": -1, "hit": &"cash_pouch", "gang": {"collector_gunner": 11.5, "collector_brute": 13.5}, "after": 4.4, "ready": 0.05},
+	"collector_gunner": {"at": 9.0, "facing": -1, "hit": &"neck_chain", "after": 2.6},
+	"ch2_escort": {"at": 4.0, "facing": 1, "hit": &"brake", "friends": [9.5], "after": 4.2, "ready": 0.35},
+	"ch2_bill_thrower": {"at": 9.0, "facing": -1, "hit": &"hand_front", "after": 3.4},
 }
-const LONGEST := 8.0
+## 沒有反應元件、用自己的狀態演的。
+const OWN_STATES: Array[StringName] = [&"fall", &"flipped", &"beached"]
+const LONGEST := 12.0
 
 var _wanted: PackedStringArray = ["grunt", "sniper", "flamer"]
 var _zoom := 0.0
@@ -39,14 +69,19 @@ func _show_part(id: String, scene: Dictionary) -> void:
 	player.loadout.refill_all()
 	_protect()
 	await _stand()
-	var foe := spawn_enemy("res://data/enemies/%s.tres" % id, _x / TILE + float(scene["at"]), _floor)
+	var foe := spawn_enemy("res://data/enemies/%s.tres" % id, _x / TILE + float(scene["at"]), _floor - float(scene.get("up", 0.0)))
 	foe.facing = int(scene["facing"])
 	if foe.facing > 0:  # 他正盯著前面的聲音，主角在他背後
 		foe.lure_to(foe.global_position + Vector2(90.0, 0.0), 1.5)
 	for at: float in scene.get("friends", []):
 		spawn_enemy("res://data/enemies/grunt.tres", _x / TILE + at, _floor).facing = -1
+	var gang: Dictionary = scene.get("gang", {})
+	for id_near: String in gang:
+		spawn_enemy("res://data/enemies/%s.tres" % id_near, _x / TILE + float(gang[id_near]), _floor).facing = -1
 	foe.health.damaged.connect(func(info: DamageInfo) -> void: print("PART %s hit bone=%s amount=%d left=%d" % [id, info.bone, info.amount, foe.health.current]))
 	print("PART %s start frame=%d" % [id, Engine.get_process_frames()])
+	if scene.has("dark"):
+		_lights_out()
 	var clock := 0.0
 	var left := float(scene["after"])
 	var phase := &""
@@ -61,7 +96,7 @@ func _show_part(id: String, scene: Dictionary) -> void:
 		if now != phase:
 			phase = now
 			print("PART %s t=%.2f frame=%d %s weapon=%s x=%.0f" % [id, clock, Engine.get_process_frames(), now, foe.held_weapon, foe.global_position.x])
-		broken = broken or foe.reaction != null
+		broken = broken or foe.reaction != null or now in OWN_STATES or foe.get(&"sac_burst") == true or foe.get(&"cloak_torn") == true
 		if broken:
 			left -= get_physics_process_delta_time()
 			_hold(&"shoot", false)
@@ -69,17 +104,29 @@ func _show_part(id: String, scene: Dictionary) -> void:
 		var target := _aim_point(foe, scene["hit"])
 		var to := target - player.aim_origin()
 		AimInput._last_stick_dir = to.normalized()
-		var ready := clock > float(scene.get("ready", 0.55)) and (not scene.has("wait_for") or foe.fsm.is_in(scene["wait_for"]) and foe.fsm.time_in_state > 0.7)
+		var ready := clock > float(scene.get("ready", 0.55)) and (not scene.has("wait_for") or foe.fsm.is_in(scene["wait_for"]) and foe.fsm.time_in_state > float(scene.get("wait", 0.7)))
 		_hold(&"shoot", ready and fmod(clock, 0.3) < 0.1)
 	_release()
 
 
 func _aim_point(foe: Enemy, part: StringName) -> Vector2:
-	if part == &"scope":
+	if part in [&"scope", &"phone"]:
 		return foe.weapon_part_point(part) if foe.weapon_part_point(part).is_finite() else foe._center()
 	if part == &"tank":
 		return (foe as Flamer).tank.world_center()
-	return foe.rig.bone(part).global_position
+	if part == &"brake":
+		var cart: HandCart = foe.get(&"cart")
+		return cart.brake_point() if cart != null and not cart.rolling else foe._center()
+	if foe.rig != null and foe.rig.contact_part(part) != null:
+		var worn := foe.rig.contact_part(part)
+		return worn.to_global(worn.get_rect().get_center())
+	var joint := foe.anchor_node(part)
+	if joint == null:
+		return foe._center()
+	for art in joint.get_children():  # 瞄那張圖的中間，不是它轉動的關節
+		if art is Sprite2D and art.visible:
+			return art.to_global(art.get_rect().get_center())
+	return joint.global_position
 
 
 func _look(foe: Enemy) -> void:
@@ -88,5 +135,17 @@ func _look(foe: Enemy) -> void:
 		level.add_child(_camera)
 		_camera.make_current()
 	_camera.zoom = Vector2.ONE * _zoom
-	_camera.global_position = Vector2(foe.global_position.x, _floor - 40.0)
+	_camera.global_position = Vector2(foe.global_position.x, minf(_floor - 40.0, foe.global_position.y + 10.0))
 	_camera.reset_smoothing()
+
+
+## 把燈全關掉、留一點環境光：看得見牆，但沒有燈照得到牠。燈先退出群組，不然光源預算會再打開。只給排在最後面的敵人用，不開回來。
+func _lights_out() -> void:
+	for group: StringName in [LightKit.SCENE_LIGHTS, LightKit.AIMED_LIGHTS]:
+		for light: PointLight2D in get_tree().get_nodes_in_group(group):
+			light.remove_from_group(group)
+			light.hide()
+	for controller: LightingController in get_tree().root.find_children("*", "LightingController", true, false):
+		controller.process_mode = Node.PROCESS_MODE_DISABLED
+	for ambient: CanvasModulate in get_tree().root.find_children("*", "CanvasModulate", true, false):
+		ambient.color = Color(0.2, 0.22, 0.26)

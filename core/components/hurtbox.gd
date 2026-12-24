@@ -39,6 +39,8 @@ var main: Hurtbox
 var parts: Array[Hurtbox] = []
 ## 近戰是否分部位：一般敵人近戰打整體（不吃頭部倍率）；有裝甲與弱點窗口的頭目設為 true，近戰碰到打開的部位就打那個部位。
 var parts_take_melee := false
+## 紙箱之類擋不住子彈的東西：算打中，子彈照樣飛過去打後面的人。
+var lets_bullets_through := false
 ## 身體現在的外形（NE-599）。有值時長方形只用來粗篩，子彈、刀、爆炸有沒有碰到以它為準；沒有就只看長方形。
 var outline: BodyOutline
 ## 停用時不會被任何攻擊判定到（透過 deferred 切換，物理回呼中呼叫也安全）。

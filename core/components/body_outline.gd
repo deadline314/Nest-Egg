@@ -104,6 +104,17 @@ func enter(from: Vector2, motion: Vector2, reach := 0.0) -> float:
 	return first if first <= 1.0 else -1.0
 
 
+## 從 from 走 motion，路上會不會穿過名字以 bones 其中之一開頭的那一片（不管前面有沒有別的擋著）；回傳它的名字，沒有是空的。
+func crosses(bones: PackedStringArray, from: Vector2, motion: Vector2) -> StringName:
+	for part in _parts:
+		if not Array(bones).any(func(start: String) -> bool: return part.bone.begins_with(start)) or not _near(part, from, motion, 0.0):
+			continue
+		for shape in part.world():
+			if _segment_enters(shape, from, motion, 0.0) >= 0.0:
+				return part.bone
+	return &""
+
+
 ## 點離身體多遠；在身體裡面是 0。
 func distance_to(point: Vector2, within := INF) -> float:
 	return point.distance_to(closest_point(point, within))

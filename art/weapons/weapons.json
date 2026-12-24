@@ -178,6 +178,7 @@
       "texture_scale": 0.125,
       "style": "laser"
     },
+    "sniper_scope_broken": {"file": "sniper_scope_broken.png", "size": [280, 72], "grip": [68, 44], "foregrip": [152, 40], "muzzle": [276, 28], "texture_scale": 0.125, "style": "sniper"},
     "sniper": {
       "file": "sniper.png",
       "glow": "sniper_glow.png",

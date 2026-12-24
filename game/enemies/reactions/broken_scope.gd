@@ -15,6 +15,7 @@ func _begin(info: DamageInfo) -> void:
 	var sniper := enemy as Sniper
 	if sniper != null:
 		sniper.scope_broken = true
+		enemy.hold_weapon(str(rule.get("broken_weapon", enemy.held_weapon)))
 	var at := info.contact_point if info.contact_point.is_finite() else enemy.rig.weapon_root().global_position.lerp(enemy.rig.muzzle_global(), 0.25)
 	Fx.sparks(at, GLASS, 9, 130.0, 0.4, Vector2(-enemy.facing, -0.5), 1.5)
 	Sfx.play(&"glass_break", -3.0, 0.05)

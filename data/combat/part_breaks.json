@@ -1,8 +1,104 @@
 {
- "description": "打得壞的部位（PartWear 讀取，NE-604、NE-610）。enemies.<敵人 id>.<部位名>：bones 是骨頭名的開頭（打中這些骨頭都算這個部位，骨頭名見 art/rigs/<外觀>.json）；health 是總生命的幾成，累積打掉這麼多就壞；worn_at 是剩下幾成時先看得出快壞了。這些傷害照樣從總生命扣，不會多出血量。壞了之後做什麼寫在敵人自己的 _on_limb_broken。reaction 是壞掉時只有他會做的事（PartReaction）：kind 是 game/enemies/reactions 裡的檔名，其餘是那種反應自己的設定，寫在各檔開頭；沒寫就呼叫 _on_limb_broken。on_weapon 是畫在手上武器的部位在武器貼圖上的位置 [x0, y0, x1, y1, 半寬]。沒寫的敵人和以前一樣。data/bosses 裡已經寫了 parts 的頭目不要寫在這裡，不然同一發會算兩次。",
+ "description": "打得壞的部位（PartWear 讀取，NE-604、NE-610）。enemies.<敵人 id>.<部位名>：bones 是骨頭名的開頭（打中這些骨頭都算這個部位，骨頭名見 art/rigs/<外觀>.json）；health 是總生命的幾成，累積打掉這麼多就壞；worn_at 是剩下幾成時先看得出快壞了。這些傷害照樣從總生命扣，不會多出血量。壞了之後做什麼寫在敵人自己的 _on_limb_broken。reaction 是壞掉時只有他會做的事（PartReaction）：kind 是 game/enemies/reactions 裡的檔名，其餘是那種反應自己的設定，寫在各檔開頭；沒寫就呼叫 _on_limb_broken。on_weapon 是畫在手上武器的部位在武器貼圖上的位置 [x0, y0, x1, y1, 半寬]。behind＝true 的部位在背後，從背後打中才算（背上的氣瓶）。through＝true 的部位常被身體擋住，子彈打進身體後的路徑會穿過它就算打中（翅膀、尾巴、垂在身後的刀臂）。沒寫的敵人和以前一樣。data/bosses 裡已經寫了 parts 的頭目不要寫在這裡，不然同一發會算兩次。",
  "enemies": {
+  "elite_grunt": {
+   "visor": {"bones": ["head"], "health": 0.22,
+    "reaction": {"kind": "blind_fire", "pose": "elite_grunt.visor", "looks": [[0.56, "head", "head_visor_up"]], "seconds": 0.95, "shots": 7, "every": 0.11, "spread": 0.16}}
+  },
+  "shield_rusher": {
+   "feet": {"bones": ["foot_", "leg_"], "health": 0.25,
+    "reaction": {"kind": "fumble", "pose": "shield_rusher.stumble", "seconds": 1.15, "shove": 80, "sounds": [[0.12, "land_metal", -5], [0.95, "equip_heavy", -10]]}}
+  },
+  "mortar": {
+   "pouches": {"bones": ["hip"], "health": 0.4, "through": true,
+    "reaction": {"kind": "toss_bag", "pose": "mortar.toss_bag", "seconds": 1.25, "throw_at": 0.6, "far": 90, "flight": 0.7}}
+  },
+  "heavy_gunner": {
+   "belt": {"bones": ["hip"], "health": 0.15,
+    "reaction": {"kind": "fumble", "pose": "heavy_gunner.belt", "seconds": 2.6, "sounds": [[0.05, "empty", -4], [0.28, "empty", -5], [0.5, "empty", -6], [0.8, "brush_chain", -8], [1.75, "latch_bolt", -6], [2.2, "equip_heavy", -7]]}}
+  },
+  "slasher": {
+   "blade_arm": {"bones": ["arm_front_", "hand_front"], "through": true, "health": 0.4,
+    "reaction": {"kind": "fumble", "pose": "slasher.stuck", "weapon_along_arm": true, "seconds": 1.5, "sounds": [[0.14, "mat_metal", -3], [0.52, "rattle", -8], [0.92, "rattle", -7], [1.03, "melee_swing", -8]]}}
+  },
+  "sweeper": {
+   "tank": {"bones": ["chest"], "behind": true, "health": 0.34,
+    "reaction": {"kind": "gas_rush", "pose": "sweeper.rush", "seconds": 1.3, "push": 210, "damage": 1}}
+  },
+  "stalker": {
+   "cloak": {"bones": ["hip"], "through": true, "health": 0.3}
+  },
+  "collector_caller": {
+   "phone": {"bones": ["phone"], "health": 0.25, "on_weapon": [20, 24, 108, 24, 26],
+    "reaction": {"kind": "fumble", "pose": "collector_caller.dead_line", "seconds": 1.7, "sounds": [[0.0, "ch2_radio_static", -10], [0.45, "phone_hangup", -7], [1.2, "phone_hangup", -10]]}}
+  },
+  "drone": {
+   "rotor": {"bones": ["wing_"], "through": true, "health": 0.34,
+    "reaction": {"kind": "crash_down", "drift": 60, "turns": 1.6, "damage": 2}}
+  },
+  "shaft_bat": {
+   "wing": {"bones": ["wing_"], "through": true, "health": 0.5,
+    "reaction": {"kind": "crash_down", "drift": 90, "turns": 1.1, "lift": 40, "damage": 2}}
+  },
+  "searchlight_drone": {
+   "thruster": {"bones": ["thruster_"], "through": true, "health": 0.5,
+    "reaction": {"kind": "crash_down", "drift": 45, "turns": 1.2, "damage": 2}}
+  },
+  "rail_cannon": {
+   "clamp": {"bones": ["slider"], "health": 0.45,
+    "reaction": {"kind": "crash_down", "drift": 0, "turns": 0.12, "lift": 0, "damage": 4}}
+  },
+  "turret": {
+   "barrel": {"bones": ["barrel"], "health": 0.35,
+    "reaction": {"kind": "wild_turret", "seconds": 2.6, "swing": 0.6, "every": 0.14}}
+  },
+  "shock_hound": {
+   "tail": {"bones": ["tail"], "through": true, "health": 0.67,
+    "reaction": {"kind": "short_out", "seconds": 1.3, "radius": 90, "damage": 1}}
+  },
+  "repair_drone": {
+   "arm": {"bones": ["arm_"], "health": 0.34,
+    "reaction": {"kind": "short_out", "seconds": 1.1, "radius": 80, "damage": 1}}
+  },
+  "insulation_inspector": {
+   "probe": {"bones": ["probe"], "health": 0.4,
+    "reaction": {"kind": "short_out", "seconds": 1.8, "radius": 70, "damage": 1}}
+  },
+  "pump_inspector": {
+   "valve": {"bones": ["body", "track"], "behind": true, "health": 0.15,
+    "reaction": {"kind": "gas_rush", "seconds": 1.1, "push": 190, "damage": 2, "hole": [13, -11]}}
+  },
+  "mimic": {
+   "lid": {"bones": ["open"], "health": 0.4,
+    "reaction": {"kind": "fumble", "seconds": 2.2, "sounds": [[0.05, "mat_metal", -4], [0.5, "rattle", -7], [1.1, "rattle", -6], [1.9, "chomp", -5]]}}
+  },
+  "wall_gecko": {
+   "grip": {"bones": ["body"], "health": 0.4}
+  },
+  "buoy_worm": {
+   "sac": {"bones": ["body"], "health": 0.34}
+  },
+  "buoy_worm_small": {
+   "sac": {"bones": ["body"], "health": 0.5}
+  },
+  "cloud_serpent": {
+   "head": {"bones": ["head"], "through": true, "health": 0.17}
+  },
+  "ch2_bill_thrower": {
+   "bills": {"bones": ["hand_", "arm_front_lower", "arm_back_lower"], "health": 0.4,
+    "reaction": {"kind": "fumble", "pose": "ch2_bill_thrower.scatter", "seconds": 2.2, "sounds": [[0.8, "foley_paper", -8], [1.25, "foley_paper", -8], [1.7, "foley_paper", -9]]}}
+  },
+  "collector_shield": {
+   "feet": {"bones": ["foot_", "leg_"], "health": 0.28,
+    "reaction": {"kind": "fumble", "pose": "shield_rusher.stumble", "seconds": 1.15, "shove": 80, "sounds": [[0.12, "land_metal", -5], [0.95, "equip_heavy", -10]]}}
+  },
+  "collector_heavy": {
+   "belt": {"bones": ["hip"], "health": 0.17,
+    "reaction": {"kind": "fumble", "pose": "heavy_gunner.belt", "seconds": 2.6, "sounds": [[0.05, "empty", -4], [0.28, "empty", -5], [0.5, "empty", -6], [0.8, "brush_chain", -8], [1.75, "latch_bolt", -6], [2.2, "equip_heavy", -7]]}}
+  },
   "reclaimer": {
-   "legs": {"bones": ["leg_", "foot_"], "health": 0.3, "worn_at": 0.5}
+   "legs": {"bones": ["leg_", "foot_"], "health": 0.3, "worn_at": 0.5},
+   "head": {"bones": ["head"], "health": 0.2, "reaction": {"kind": "last_order", "seconds": 3.5, "speed": 46}}
   },
   "grunt": {
    "gun_hand": {"bones": ["hand_", "arm_front_lower", "arm_back_lower"], "health": 0.5,
@@ -10,11 +106,20 @@
   },
   "sniper": {
    "scope": {"bones": ["scope"], "health": 0.25, "on_weapon": [98, 9, 128, 9, 16],
-    "reaction": {"kind": "broken_scope", "pose": "sniper.blinded", "run": 84, "away": 110}}
+    "reaction": {"kind": "broken_scope", "pose": "sniper.blinded", "broken_weapon": "sniper_scope_broken", "run": 84, "away": 110}}
   },
   "flamer": {
    "tank": {"bones": ["tank"], "health": 0.1,
     "reaction": {"kind": "fuel_jet", "pose": "flamer.spin", "seconds": 2.3, "push": 88, "reach": 58, "damage": 1}}
+  },
+  "collector_brute": {
+   "pouch": {"bones": ["hip"], "health": 0.28, "through": true,
+    "reaction": {"kind": "spill_cash", "pose": "collector_brute.clutch", "seconds": 1.3, "looks": [[0.0, "cash_pouch", "cash_pouch_torn"]], "share": 0.5, "piles": 3, "reach": 150,
+     "tempts": ["collector_brute", "collector_gunner"]}}
+  },
+  "collector_gunner": {
+   "chain": {"bones": ["neck"], "health": 0.17, "through": true,
+    "reaction": {"kind": "catch_chain", "pose": "collector_gunner.chain", "seconds": 1.25, "chain": "neck_chain", "caught": 0.11, "pocket": 0.9, "sounds": [[0.0, "chain_snap", -8], [0.9, "brush_chain", -14]]}}
   }
  }
 }

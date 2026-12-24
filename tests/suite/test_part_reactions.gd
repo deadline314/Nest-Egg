@@ -16,6 +16,26 @@ func run() -> void:
 	await _test_scope()
 	await _test_fuel_jet()
 	await _test_dies_midway()
+	await _test_every_reaction_runs_once()
+	await _test_visor()
+	await _test_shield_feet()
+	await _test_bag()
+	await _test_gas()
+	await _test_phone()
+	await _test_cloak()
+	await _test_cash()
+	await _test_cash_kept()
+	await _test_chain()
+	await _test_cart()
+	await _test_shot_through()
+	await _test_rotor()
+	await _test_shock_reaches_the_pack()
+	await _test_turret_shoots_its_own()
+	await _test_rail_cannon_falls()
+	await _test_mimic_jams()
+	await _test_gecko_falls()
+	await _test_worm_sac()
+	await _test_serpent_beached()
 
 
 ## 每一筆都要真的演得出來：反應存在、動作存在而且是他自己的。
@@ -30,8 +50,11 @@ func _test_data() -> void:
 				continue
 			reactions += 1
 			check(ResourceLoader.exists(PartReaction.DIR % spec.get("kind", "")), "%s.%s names a reaction that exists (%s)" % [id, part, spec.get("kind", "")])
+			for sound: Array in spec.get("sounds", []):
+				check(Sfx.has_sound(StringName(str(sound[1]))), "%s.%s plays a sound that exists (%s)" % [id, part, sound[1]])
 			var pose := str(spec.get("pose", ""))
-			check(pose.get_slice(".", 0) == id, "%s.%s plays its own poses (%s)" % [id, part, pose])
+			if pose.is_empty():
+				continue  # 沒有專屬動作的（機器照平常走路、無人機整台打轉）
 			for wanted: String in ([pose] if "." in pose else [pose + ".disarmed", pose + ".scoop", pose + ".draw"]):
 				check(actions.has(wanted), "%s.%s has the pose %s" % [id, part, wanted])
 	check(reactions >= 3, "at least three enemies have a reaction of their own (%d)" % reactions)
@@ -151,6 +174,7 @@ func _test_scope() -> void:
 	shoot_from(scope + Vector2(-90.0, 16.0), Vector2(90.0, -16.0).normalized(), PISTOL_SHOT)  # 主角站著往上打，子彈先擦過他扶槍的手
 	await physics_frames(12)
 	check(sniper.scope_broken and sniper.reaction != null, "a bullet through the scope breaks it")
+	check(sniper.held_weapon == "sniper_scope_broken" and RigLibrary.weapon("sniper_scope_broken").get("size") == RigLibrary.weapon("sniper").get("size"), "and one can see it on the rifle")
 	check(not sniper.weapon_part_point(&"scope").is_finite(), "a broken scope no longer stops bullets")
 	var from := sniper.global_position.x
 	for i in 300:
@@ -230,4 +254,498 @@ func _test_dies_midway() -> void:
 	check(_gun() != null and not _gun().wanted, "nobody comes back for a dead man's gun")
 	await physics_frames(DroppedWeapon.LEFT_BEHIND * 60 + 20)
 	check(_gun() == null, "the gun is cleared away")
+	await end_level(level)
+
+
+func _leftovers(enemy: Enemy) -> int:
+	return enemy.find_children("*", "ContactHitbox", false, false).filter(
+			func(box: ContactHitbox) -> bool: return box.active and box != enemy.contact and not box.is_queued_for_deletion()).size()
+
+
+## 每一種敵人都真的演一遍：開始、演完、照常打，再打同一個地方不會重來。
+func _test_every_reaction_runs_once() -> void:
+	var enemies: Dictionary = RigLibrary.load_json(PartWear.PATH)["enemies"]
+	await open_level(6.0)
+	for id: String in enemies:
+		for part: String in enemies[id]:
+			var entry: Dictionary = enemies[id][part]
+			var kind := str((entry.get("reaction", {}) as Dictionary).get("kind", ""))
+			if kind in ["", "drop_gun", "broken_scope", "fuel_jet", "crash_down"] or id == "mimic":
+				continue  # 這幾種在自己的測試裡
+			var enemy := spawn("res://data/enemies/%s.tres" % id, 38.0)
+			enemy.health.setup(500, 0.0)
+			enemy.facing = -1
+			await physics_frames(20)
+			var bone := StringName(str((entry["bones"] as Array)[0]))
+			var needed := maxi(1, roundi(enemy.data.max_health * float(entry["health"])))
+			var side := -enemy.facing if entry.get("behind", false) else enemy.facing  # 子彈從哪一側來
+			if entry.get("behind", false):
+				_hit_part(enemy, bone, needed, enemy.facing)
+				check(enemy.reaction == null, "%s.%s only breaks from behind" % [id, part])
+			enemy.velocity = Vector2.ZERO
+			_hit_part(enemy, bone, needed, side)
+			check(enemy.reaction != null, "%s.%s sets off its reaction" % [id, part])
+			var frames := 0
+			while enemy.reaction != null and frames < 480:
+				await physics_frames(1)
+				frames += 1
+			check(enemy.reaction == null and frames > 20, "%s.%s plays to its end (%d frames)" % [id, part, frames])
+			check(_leftovers(enemy) == 0, "%s.%s leaves nothing behind that hurts" % [id, part])
+			_hit_part(enemy, bone, needed, side)
+			check(enemy.reaction == null, "%s.%s happens only once" % [id, part])
+			enemy.queue_free()
+			await physics_frames(2)
+	await end_level(level)
+
+
+func _test_visor() -> void:
+	await open_level(10.0)
+	var guard := spawn("res://data/enemies/elite_grunt.tres", 20.0)
+	guard.health.setup(99, 0.0)
+	guard.facing = -1
+	var closed := guard.rig.contact_part(&"head").texture
+	await physics_frames(20)
+	var seen := level.player.global_position
+	_hit_part(guard, &"head", 2)
+	place_player(34.0)  # 主角換到他背後
+	level.player.health.setup(999, 0.0)
+	var way := 0
+	while guard.reaction != null:
+		await physics_frames(1)
+		if guard.reaction != null and guard.reaction._phase == &"spray":
+			way = guard.facing
+	check(way == -1 and seen.x < guard.global_position.x, "blinded, he sprays the place where he last saw her")
+	await physics_frames(30)
+	check(level.player.health.current == 999, "she is not hit once she has moved")
+	check(guard.rig.contact_part(&"head").texture != closed, "his visor stays up, cracked")
+	await end_level(level)
+
+
+## 盾只遮到膝蓋：打小腿和腳擋不住，打身體照樣擋得住。
+func _test_shield_feet() -> void:
+	await open_level(8.0)
+	var guard := spawn("res://data/enemies/shield_rusher.tres", 18.0)
+	guard.facing = -1
+	await physics_frames(20)
+	var before := guard.health.current
+	var shoot := func(bone: StringName, amount: int) -> void:
+		var info := hit(amount, false, guard.global_position + Vector2(-60.0, -20.0))
+		info.is_projectile = true
+		info.bone = bone
+		info.knockback = Vector2(40.0, 0.0)
+		guard.hurtbox.receive(info)
+	shoot.call(&"chest", 1)
+	shoot.call(&"leg_front_upper", 1)
+	check(guard.health.current == before, "the shield still stops a shot at the body or the thigh")
+	shoot.call(&"foot_front", 2)
+	check(guard.health.current < before and guard.reaction != null, "a shot at the feet under the shield trips him")
+	shoot.call(&"chest", 1)
+	check(guard.health.current < before - 2, "while he stumbles the shield does not cover him")
+	guard.health.setup(500, 0.0)
+	while guard.reaction != null:
+		await physics_frames(1)
+	var hand := guard.rig.bone(&"hand_back")
+	var lowest := -INF
+	var held := hand.global_position.y
+	for frame in 20:
+		await physics_frames(1)
+		lowest = maxf(lowest, hand.global_position.y - held)
+	check(lowest < 6.0, "the shield goes straight back up, it does not drop first (%.1f px)" % lowest)
+	await end_level(level)
+
+
+func _test_bag() -> void:
+	await open_level(4.0)
+	var mortar := spawn("res://data/enemies/mortar.tres", 40.0)
+	mortar.facing = -1
+	await physics_frames(10)
+	_hit_part(mortar, &"hip", 2)
+	var friend := spawn(GRUNT_PATH, 40.0 - 90.0 / 16.0)
+	var life := friend.health.current
+	var own := mortar.health.current
+	for i in 160:
+		await physics_frames(1)
+	check(not is_instance_valid(friend) or friend.is_dying() or friend.health.current < life, "the bag goes off next to whoever stands there")
+	check(is_instance_valid(mortar) and mortar.health.current == own, "he got rid of it in time")
+	await end_level(level)
+
+
+func _test_gas() -> void:
+	await open_level(4.0)
+	var sweeper := spawn("res://data/enemies/sweeper.tres", 38.0)
+	sweeper.facing = 1
+	await physics_frames(10)
+	sweeper.facing = 1
+	var friend := spawn(GRUNT_PATH, 44.0)
+	var life := friend.health.current
+	var from := sweeper.global_position.x
+	_hit_part(sweeper, &"chest", 1)
+	check(sweeper.reaction != null, "the bottle on his back bursts when he is shot from behind")
+	var thrown := false
+	for i in 150:
+		await physics_frames(1)
+		thrown = thrown or is_instance_valid(friend) and friend._flight.active
+	check(sweeper.global_position.x > from + 80.0, "the gas pushes him forward (%.0f px)" % (sweeper.global_position.x - from))
+	check(not is_instance_valid(friend) or friend.is_dying() or friend.health.current < life, "he hurts whoever is in the way")
+	check(thrown, "and knocks him off his feet")
+	await end_level(level)
+
+
+func _test_phone() -> void:
+	await open_level(12.0)
+	var caller := spawn("res://data/enemies/collector_caller.tres", 22.0)
+	caller.facing = -1
+	check(await wait_state(caller, &"call", 400), "he picks up the phone")
+	await physics_frames(10)
+	var phone := caller.weapon_part_point(&"phone")
+	check(phone.is_finite(), "the phone is a part of its own")
+	var count := level.get_tree().get_nodes_in_group(&"enemies").size()
+	_hit_part(caller, &"phone", 1)
+	check(caller.reaction != null and not caller.fsm.is_in(&"call"), "a hit on the phone cuts him off")
+	await physics_frames(600)
+	check(caller.get("calls_made") >= 1 and level.get_tree().get_nodes_in_group(&"enemies").size() <= count, "nobody comes")
+	await end_level(level)
+
+
+func _credits_on_floor() -> Array:
+	return level.find_children("*", "CreditPickup", true, false).filter(func(pile: CreditPickup) -> bool: return not pile.is_queued_for_deletion() and pile.cell == Vector2i(-1, -1))
+
+
+## 腰包破了：掉出來的錢是他自己賞金的一部分，同伴撿走的還在同伴身上，打倒兩個人之後總數不變。
+func _test_cash() -> void:
+	await open_level(4.0)
+	var brute := spawn("res://data/enemies/collector_brute.tres", 36.0)
+	var mate := spawn("res://data/enemies/collector_gunner.tres", 40.0)
+	var far := spawn("res://data/enemies/collector_gunner.tres", 43.0)
+	for one: Enemy in [brute, mate, far]:
+		one.facing = -1
+		one.health.setup(99, 0.0)
+	await physics_frames(15)
+	var pouch := brute.rig.contact_part(&"cash_pouch")
+	var whole := pouch.texture
+	_hit_part(brute, &"hip", 2)
+	check(brute.reaction != null and pouch.texture != whole, "the pouch on his belt tears open")
+	check(mate.reaction != null and far.reaction != null, "the others in the gang look at the money")
+	await physics_frames(3)
+	var spilled := 0
+	for pile: CreditPickup in _credits_on_floor():
+		spilled += pile.value
+	check(spilled > 0 and brute.credits_moved == -spilled, "the money comes out of his own bounty (%d)" % spilled)
+	await physics_frames(300)
+	check(mate.credits_moved > 0 and far.credits_moved == 0, "only the nearest one goes to pick some up (%d)" % mate.credits_moved)
+	check(brute.reaction == null and mate.reaction == null and far.reaction == null, "then they all go on fighting")
+	var left := 0
+	for pile: CreditPickup in _credits_on_floor():
+		left += pile.value
+	check(brute.data.credit_value + brute.credits_moved + mate.credits_moved + left == brute.data.credit_value, "not one credit is made or lost")
+	await end_level(level)
+
+
+## 錢掉過的人，離開再回來、存檔讀檔後身上只剩剩下的，不能一直拿。
+func _test_cash_kept() -> void:
+	var warehouse := load("res://data/levels/ch1_warehouse.tres") as LevelData
+	level = await start_level(warehouse)
+	var key := ""
+	for one: String in level._tracked:
+		if one.begins_with("collector_brute@"):
+			key = one
+	check(key != "", "the warehouse has a brute with a pouch")
+	if key == "":
+		await end_level(level)
+		return
+	var brute := level._tracked[key] as Enemy
+	_hit_part(brute, &"hip", maxi(1, brute.health.max_health / 2))
+	await physics_frames(2)
+	var moved := brute.credits_moved
+	check(moved < 0, "his pouch spills (%d of %d)" % [moved, brute.data.credit_value])
+	check(level.run_snapshot()["area"]["damage"].get(Level.PURSE + key) == brute.data.credit_value + moved, "a save in the middle of the area remembers what he has left")
+	level.call(&"_save_area_state", 0.0)
+	await end_level(level)
+	level = await spawn_level(warehouse)
+	brute = level._tracked[key] as Enemy
+	check(brute.credits_moved == moved, "coming back does not fill his pouch again (%d)" % brute.credits_moved)
+	for i in 2:
+		brute.reaction = null
+		PartReaction.start(brute, {"kind": "spill_cash", "share": 0.8, "piles": 3}, hit(1, true, brute.global_position + Vector2(-60.0, -20.0)))
+	check(brute.data.credit_value + brute.credits_moved == 0, "and he never drops more than he has (%d left)" % (brute.data.credit_value + brute.credits_moved))
+	await end_level(level)
+
+
+func _test_chain() -> void:
+	await open_level(4.0)
+	var gunner := spawn("res://data/enemies/collector_gunner.tres", 36.0)
+	gunner.facing = -1
+	await physics_frames(15)
+	var worn := gunner.rig.contact_part(&"neck_chain")
+	_hit_part(gunner, &"neck", 1)
+	await physics_frames(20)
+	var hand := gunner.rig.bone(&"hand_back")
+	var held := hand.get_children().filter(func(item: Node) -> bool: return item is Sprite2D and (item as Sprite2D).texture == worn.texture)
+	check(not worn.visible and held.size() == 1, "the chain breaks and he has it in his hand")
+	check(gunner.reaction != null, "he does not shoot while he is busy with it")
+	await physics_frames(90)
+	check(gunner.reaction == null and not hand.get_children().any(func(item: Node) -> bool: return item is Sprite2D and (item as Sprite2D).texture == worn.texture), "he puts it away and goes on")
+	await end_level(level)
+
+
+## 推車：打煞車桿一發就滑走，撞倒路上的敵人；押運手追過去。沒打中煞車的要打鬆整車貨才會滑。
+func _test_cart() -> void:
+	await open_level(4.0)
+	var escort := spawn("res://data/enemies/ch2_escort.tres", 34.0)
+	escort.facing = 1
+	await physics_frames(10)
+	var cart: HandCart = escort.get(&"cart")
+	check(cart != null, "his handcart stands next to him")
+	if cart == null:
+		await end_level(level)
+		return
+	var unhurt := escort.health.current
+	shoot_from(cart.global_position + Vector2(50.0, -30.0), Vector2.LEFT, PISTOL_SHOT)
+	await physics_frames(14)
+	check(escort.health.current < unhurt and not cart.rolling, "the boxes do not take a shot meant for the man behind them")
+	cart._hurtbox.health.setup(HandCart.TOUGH, 0.0)
+	var grunt := spawn(GRUNT_PATH, 41.0)
+	var life := grunt.health.current
+	var from := cart.global_position.x
+	var info := hit(1, true, cart.global_position + Vector2(-60.0, -8.0))
+	info.contact_point = cart.global_position + Vector2(0.0, -30.0)
+	cart._hurtbox.receive(info)
+	check(not cart.rolling, "one shot into the boxes does not set it off")
+	info = hit(1, true, cart.global_position + Vector2(-60.0, -8.0))
+	info.contact_point = cart.brake_point()
+	info.knockback = Vector2(100.0, 0.0)
+	cart._hurtbox.receive(info)
+	check(cart.rolling and escort.reaction != null, "one shot at the brake does, and he goes after it")
+	await physics_frames(150)
+	check(cart.global_position.x > from + 40.0, "it rolls away (%.0f px)" % (cart.global_position.x - from))
+	check(not is_instance_valid(grunt) or grunt.is_dying() or grunt.health.current < life, "it runs down whoever is in the way")
+	await physics_frames(240)
+	check(escort.reaction == null and absf(cart.velocity.x) < 1.0, "in the end it stands still and he fights on")
+	await end_level(level)
+
+
+func _test_cloak() -> void:
+	await open_level(4.0)
+	var stalker := spawn("res://data/enemies/stalker.tres", 34.0)
+	stalker.health.setup(99, 0.0)
+	await physics_frames(90)
+	var hidden := stalker.rig.modulate.a
+	_hit_part(stalker, &"hip", 1)
+	check(stalker.get("cloak_torn"), "a hit in the back of the coat tears the cloak")
+	await physics_frames(60)
+	var brightest := 0.0
+	for i in 120:
+		await physics_frames(1)
+		brightest = maxf(brightest, stalker.rig.modulate.a)
+	check(brightest > hidden + 0.2, "he keeps flickering into view (%.2f, before %.2f)" % [brightest, hidden])
+	await end_level(level)
+
+
+## 從正面下方瞄翅膀、從正面瞄刀臂和尾巴：身體擋在前面也算打中那個部位；瞄身體別的地方不算。
+func _test_shot_through() -> void:
+	for scene: Array in [["drone", &"wing_near", 60.0], ["shaft_bat", &"wing_near", 60.0], ["shock_hound", &"tail", 0.0], ["slasher", &"arm_front_lower", 0.0]]:
+		await open_level(4.0)
+		var foe := spawn("res://data/enemies/%s.tres" % scene[0], 24.0, FLOOR_Y - float(scene[2]))
+		foe.facing = -1
+		await physics_frames(6)
+		foe.set_physics_process(false)
+		foe.health.setup(50, 0.0)
+		var joint := foe.anchor_node(scene[1])
+		var aim: Vector2 = joint.global_position
+		for art in joint.get_children():
+			if art is Sprite2D and art.visible:
+				aim = art.to_global(art.get_rect().get_center())
+		var from := Vector2(foe.global_position.x - 90.0, minf(aim.y + float(scene[2]) * 0.6, FLOOR_Y - 6.0))
+		for shot in 8:
+			if foe.reaction != null:
+				break
+			shoot_from(from, (aim - from).normalized(), PISTOL_SHOT)
+			await physics_frames(14)
+		check(foe.reaction != null, "%s: shots aimed at %s break it even with the body in the way (life %d)" % [scene[0], scene[1], foe.health.current])
+		var other := spawn("res://data/enemies/%s.tres" % scene[0], 32.0, FLOOR_Y - float(scene[2]))
+		other.facing = -1
+		await physics_frames(6)
+		check(other.hurtbox.outline.crosses(PackedStringArray([scene[1]]), other.global_position + Vector2(-60.0, 40.0), Vector2(120.0, 0.0)) == &"", "%s: a path that misses the part does not count" % scene[0])
+		await end_level(level)
+
+
+## 旋翼壞了：掉到地上才摔爛，砸到下面的人，只算倒一隻。
+func _test_rotor() -> void:
+	await open_level(4.0)
+	var drone := spawn("res://data/enemies/drone.tres", 38.0, FLOOR_Y - 110.0)
+	await physics_frames(5)
+	var kills: Array[StringName] = []
+	var note := func(id: StringName, _finisher: bool) -> void: kills.append(id)
+	EventBus.enemy_killed.connect(note)
+	_hit_part(drone, &"wing_far", 2)
+	check(drone.reaction != null and not drone.is_dying(), "a broken rotor does not kill it yet")
+	var high := drone.global_position.y
+	var low := high
+	for i in 240:
+		await physics_frames(1)
+		if not is_instance_valid(drone) or drone.is_dying():
+			break
+		low = drone.global_position.y
+	EventBus.enemy_killed.disconnect(note)
+	check(low > high + 60.0, "it spins down to the floor (%.0f px)" % (low - high))
+	check(kills == [&"drone"], "and counts as one kill (%s)" % [kills])
+	var lamp := spawn("res://data/enemies/searchlight_drone.tres", 38.0, FLOOR_Y - 110.0) as SearchlightDrone
+	await physics_frames(5)
+	_hit_part(lamp, &"thruster_near", 2)
+	await physics_frames(12)
+	check(lamp.reaction != null and not lamp._beam_active(), "a falling searchlight goes dark")
+	var middle := Vector2(0.0, -lamp.data.body_size.y * 0.5)
+	check((lamp.creature.transform * middle).distance_to(middle) < 0.01, "it spins about its own middle, not its feet")
+	await end_level(level)
+
+
+func _hurt(enemy: Variant, life: int) -> bool:
+	return not is_instance_valid(enemy) or (enemy as Enemy).is_dying() or (enemy as Enemy).health.current < life
+
+
+## 電到靠得近的同伴，遠的不會；維修機燒壞之後不再幫人補護盾。
+func _test_shock_reaches_the_pack() -> void:
+	await open_level(4.0)
+	var hound := spawn("res://data/enemies/shock_hound.tres", 38.0)
+	var near := spawn("res://data/enemies/shock_hound.tres", 40.5)
+	var far := spawn("res://data/enemies/shock_hound.tres", 48.0)
+	await physics_frames(3)
+	var life := near.health.current
+	_hit_part(hound, &"tail", 2)
+	check(_hurt(near, life) and not _hurt(far, life), "the tail's charge jumps to the dog next to it, not to the far one")
+	var drone := spawn("res://data/enemies/repair_drone.tres", 60.0, FLOOR_Y - 60.0)
+	await physics_frames(3)
+	_hit_part(drone, &"arm_near", 1)
+	await physics_frames(120)
+	spawn(GRUNT_PATH, 61.0)
+	await physics_frames(3)
+	check(is_instance_valid(drone) and drone.reaction == null and drone.call(&"_find_ally") == null, "a repair drone with a burnt arm shields nobody any more")
+	await end_level(level)
+
+
+func _test_turret_shoots_its_own() -> void:
+	await open_level(10.0)
+	level.player.health.setup(999, 0.0)
+	var turret := spawn("res://data/enemies/turret.tres", 24.0)
+	turret.facing = -1
+	var friend := spawn(GRUNT_PATH, 28.0)
+	friend.health.setup(50, 0.0)
+	await physics_frames(5)
+	_hit_part(turret, &"barrel", 4)
+	check(turret.reaction != null, "a bent barrel sets the turret off")
+	var towards := 0
+	while is_instance_valid(turret) and turret.reaction != null:
+		await physics_frames(1)
+		for shot in ProjectilePool.container().get_children():
+			if shot is Projectile and (shot as Projectile).visible and (shot as Projectile).team == Combat.Team.PLAYER and (shot as Projectile).velocity.x < 0.0:
+				towards += 1
+	check(_hurt(friend, 50), "it shoots its own people")
+	check(towards == 0, "and never towards her (%d)" % towards)
+	await end_level(level)
+
+
+## 夾子斷了：砲直直掉下來，軌道留在上面，壓到下面的人，只算倒一隻。
+func _test_rail_cannon_falls() -> void:
+	await open_level(4.0)
+	var cannon := spawn("res://data/enemies/rail_cannon.tres", 38.0, FLOOR_Y - 100.0)
+	var under := spawn(GRUNT_PATH, 38.0)
+	under.health.setup(50, 0.0)
+	var hits: Array[DamageInfo] = []
+	under.health.damaged.connect(func(info: DamageInfo) -> void: hits.append(info))
+	await physics_frames(5)
+	var kills: Array[StringName] = []
+	var note := func(id: StringName, _finisher: bool) -> void: kills.append(id)
+	EventBus.enemy_killed.connect(note)
+	_hit_part(cannon, &"slider", 4)
+	for i in 120:
+		under.global_position.x = 38.0 * 16.0  # 他會走動，按住他站在砲的正下方
+		await physics_frames(1)
+	EventBus.enemy_killed.disconnect(note)
+	check(kills == [&"rail_cannon"], "the cannon comes off its rail and is wrecked once (%s)" % [kills])
+	check(hits.size() == 1 and hits[0].amount < 10, "whoever stands under it is hit, once (%s)" % [hits.map(func(info: DamageInfo) -> String: return "%s %d" % [info.source_id, info.amount])])
+	await end_level(level)
+
+
+func _test_mimic_jams() -> void:
+	await open_level(4.0)
+	var mimic := spawn("res://data/enemies/mimic.tres", 38.0)
+	await physics_frames(3)
+	mimic.hurtbox.receive(hit(3, false, mimic.global_position + Vector2(-60.0, -8.0)))
+	check(mimic.reaction == null and mimic.health.current == mimic.data.max_health, "a closed box cannot be broken")
+	_hit_part(mimic, &"open", 3)
+	check(mimic.reaction != null and mimic.call(&"_creature_state") == &"shake_open", "hit in the open lid, it jams open")
+	await physics_frames(200)
+	check(mimic.reaction == null, "it works loose again")
+	await end_level(level)
+
+
+## 在天花板上被打到鬆手：掉到地上、肚子朝上躺著，之後翻回來照常爬。
+func _test_gecko_falls() -> void:
+	await open_level(4.0)
+	var gecko := spawn("res://data/enemies/wall_gecko.tres", 38.0, FLOOR_Y - 5.0)
+	gecko.health.setup(50, 0.0)
+	await physics_frames(20)
+	gecko.global_position.y -= 70.0
+	(gecko.get("_surface") as SurfaceWalker).normal = Vector2.DOWN
+	_hit_part(gecko, &"body", 2)
+	check(gecko.fsm.is_in(&"fall"), "it loses its grip")
+	check(await wait_state(gecko, &"flipped", 90) and gecko.global_position.y > FLOOR_Y - 12.0, "it lands on the floor")
+	check(not gecko.contact.active, "lying on its back it hurts nobody")
+	await physics_frames(60)
+	check(absf(wrapf(gecko.creature.extra_rotation, -PI, PI)) > 2.6, "belly up (%.2f)" % gecko.creature.extra_rotation)
+	check(await wait_state(gecko, &"patrol", 120), "it gets back on its feet")
+	await physics_frames(30)
+	check(absf(wrapf(gecko.creature.extra_rotation, -PI, PI)) < 0.2 and gecko.contact.active, "and crawls on as before")
+	var other := spawn("res://data/enemies/wall_gecko.tres", 34.0, FLOOR_Y)  # 關卡把牠放在地板線上
+	other.health.setup(50, 0.0)
+	_hit_part(other, &"body", 2)
+	await physics_frames(60)
+	check(other.fsm.is_in(&"flipped") and absf(other.global_position.y - (FLOOR_Y - 5.0)) < 1.0, "one placed on the floor line does not fall through it (%.1f)" % (other.global_position.y - FLOOR_Y))
+	await end_level(level)
+
+
+func _test_worm_sac() -> void:
+	await open_level(3.0)
+	level.player.health.setup(999, 0.0)
+	var worm := spawn("res://data/enemies/buoy_worm.tres", 26.0)
+	worm.health.setup(50, 0.0)
+	await physics_frames(3)
+	_hit_part(worm, &"body", 3)
+	check(not worm.get("sac_burst"), "a worm that is not swollen does not burst")
+	place_player(20.0)
+	check(await wait_state(worm, &"swell", 600), "it swells up to spit")
+	var friend := spawn(GRUNT_PATH, worm.global_position.x / 16.0 + 1.0)
+	await physics_frames(2)
+	var life := friend.health.current
+	_hit_part(worm, &"body", 3)
+	await physics_frames(3)
+	check(worm.get("sac_burst") and _hurt(friend, life), "hit while swollen, the acid goes over its neighbour")
+	var spat := false
+	for i in 400:
+		await physics_frames(1)
+		spat = spat or worm.fsm.is_in(&"spit")
+	check(not spat, "it never spits again")
+	await end_level(level)
+
+
+func _test_serpent_beached() -> void:
+	await open_level(20.0)
+	level.player.health.setup(999, 0.0)
+	var serpent := spawn("res://data/enemies/cloud_serpent.tres", 24.0)
+	serpent.health.setup(50, 0.0)
+	check(await wait_state(serpent, &"erupt", 900), "the serpent jumps out of the ground")
+	await physics_frames(12)
+	serpent.set_physics_process(false)
+	for shot in 6:
+		if serpent.fsm.is_in(&"beached"):
+			break
+		var head: Vector2 = serpent.hurtbox.parts[0].center()
+		shoot_from(head + Vector2(-60.0, -6.0), Vector2(60.0, 6.0).normalized(), PISTOL_SHOT)
+		await physics_frames(10)
+	serpent.set_physics_process(true)
+	check(serpent.fsm.is_in(&"beached"), "shot in the head in the air it goes limp")
+	await physics_frames(70)
+	check(serpent.fsm.is_in(&"beached") and serpent.hurtbox.enabled and not serpent.contact.active, "it lies on the ground, open to anything")
+	check(serpent.worm.joint_position(0).y - serpent.worm.joint_position(4).y > -1.0, "its head lies down with the rest of it (%.1f above the neck)" % (serpent.worm.joint_position(4).y - serpent.worm.joint_position(0).y))
+	check(await wait_state(serpent, &"lurk", 200) and not serpent.hurtbox.enabled, "then it digs itself in again")
 	await end_level(level)

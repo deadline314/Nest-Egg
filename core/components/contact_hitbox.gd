@@ -22,6 +22,8 @@ var environmental := false
 var spares: Callable
 ## 同一個目標隔幾秒才再受傷一次；0＝只靠目標自己的無敵時間。敵人沒有無敵時間，留在範圍裡會每一格都扣血（NE-595）。
 var repeat_every := 0.0
+## 選用：碰到的人整個被撞飛（NE-610）。空的＝只有擊退。
+var launch: LaunchData = null
 
 var _shape: RectangleShape2D
 var _shape_node: CollisionShape2D
@@ -71,6 +73,7 @@ func _physics_process(delta: float) -> void:
 		var info := DamageInfo.create(damage, team, source_id)
 		info.bypass_guard = bypass_guard
 		info.environmental = environmental
+		info.launch = launch
 		# 以碰撞形狀中心作為攻擊來源（而非節點原點／腳底），讓格擋方向判定準確。
 		var origin := _origin_for(hurtbox)
 		var side := signf(hurtbox.global_position.x - origin.x)

@@ -6,6 +6,7 @@
   "scale": 1.0,
   "description": "外觀（skin）定義：textures 是零件圖片的尺寸與支點；parts 是把圖片掛到骨頭上的方式。由 tools/comfyui/cut_layers.py 依分件圖層切出。",
   "textures": {
+    "neck_chain": {"file": "parts/neck_chain.png", "size": [144, 128], "pivot": [72, 6], "note": "領口的鍊子（NE-610）"},
     "pelvis": {
       "file": "parts/pelvis.png",
       "size": [
@@ -181,6 +182,7 @@
       "bone": "chest",
       "z": 1
     },
+    {"name": "neck_chain", "texture": "neck_chain", "bone": "neck", "z": 2, "offset": [2.2, -0.6]},
     {
       "name": "leg_front_upper",
       "texture": "leg_upper",

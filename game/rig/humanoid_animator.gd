@@ -206,6 +206,7 @@ var _hurt_swing := 0.0
 var _hurt_dir := 1.0
 var _death_dir := 1.0
 var _death_force := 0.0
+var _death_cause: StringName = &""
 const DEATH_HANG_TIME := 0.28  # 懸空的頭與手腳多久垂到底
 const HALF_HEAD := 3.5  ## 頸到頭中央（骨架像素）
 var _ledge_hang := 0.0
@@ -620,7 +621,7 @@ func update(delta: float, input: RigInput) -> void:
 	_update_springs(delta, local_velocity + Vector2(_head_rush(delta, input), 0.0), input)
 	_update_torso_follow(delta)
 	var floor_pose := input.on_floor and not input.dead and not input.dashing and not is_lying()
-	var ground_idle := bool(_motion["grounding"]) or bool((_motion["idle"] as Dictionary)["pin_feet"])
+	var ground_idle := bool(_motion["grounding"]) or bool((_motion["idle"] as Dictionary)["pin_feet"]) or _action_plants  # 平常不固定腳的外觀，跪下時也要踩在地上
 	# A braced guard uses the same planted targets when still and the normal stance/swing cycle when moving.
 	var can_pin := floor_pose and ground_idle and not input.crouching and (_idle_on or _action_plants and not _gait_on) and (not input.staggered or reaction.planted()) \
 			and (not input.blocking or bool(_motion["block"]["plant_feet"]))
@@ -1037,6 +1038,7 @@ func _advance_death(delta: float, input: RigInput) -> void:
 	if _death_time == 0.0:
 		_death_dir = input.death_dir
 		_death_force = input.death_force
+		_death_cause = input.death_cause
 		_death_air_limit = INF
 		_death_touched_ground = false
 		var keys := _death_keys()
@@ -1060,6 +1062,7 @@ func _advance_death(delta: float, input: RigInput) -> void:
 ## 依序是失衡、重心下降、軀幹落地、四肢跟隨、停止；相鄰兩格之間平滑內插，某一格沒寫的骨頭沿用它上一次出現的角度。
 ## 力道大的一擊倒得比較快（和舊的倒法同一個倍率）。沒有這份資料的角色維持原本的倒法。
 ## 寫成 {"set": 名稱} 就用 DEATH_SETS 裡共用的那一套，秒數沒寫時用角色自己的 death.duration；再寫 "heavy": 名稱，被重擊打倒時就換成那一套。
+## 用共用倒法的人打腿、打頭、從上面、從下面打倒時改用 DEATH_SETS 的 causes（NE-610）；被重擊打飛時不看打中哪裡，只看角度。
 func _death_keys() -> Dictionary:
 	var keys: Variant = (_motion["death"] as Dictionary).get("keys", {})
 	if typeof(keys) != TYPE_DICTIONARY:
@@ -1073,6 +1076,10 @@ func _death_keys() -> Dictionary:
 			RigLibrary.report_once("death_set:" + id, "[HumanoidAnimator] %s: death.keys.set「%s」不在 %s，改用原本的倒法。" % [MOTION_PATH % _rig.skin_id, id, DEATH_SETS])
 			return {}
 		keys = shared
+		var heavy := _death_force >= DEATH_HEAVY_FORCE and _death_cause in [&"leg", &"head"]
+		var special: Variant = (RigLibrary.load_json(DEATH_SETS).get("causes", {}) as Dictionary).get(String(_death_cause))
+		if special is Dictionary and not heavy:
+			keys = special
 	var chosen: Variant = (keys as Dictionary).get("prone" if _death_dir < 0.0 else "supine", {})
 	if typeof(chosen) != TYPE_DICTIONARY or typeof((chosen as Dictionary).get("frames")) != TYPE_ARRAY or ((chosen as Dictionary)["frames"] as Array).size() < 2:
 		return {}

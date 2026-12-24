@@ -11,9 +11,13 @@ const RECOVER_TIME := 0.5
 const SPLIT_COUNT := 2
 const SPLIT_OFFSET := 8.0
 const SPLIT_HOP := 140.0
+const BURST_RADIUS := 34.0
+const ACID := Color(0.72, 1.0, 0.15)
 
 var _cooldown := 0.0
 var _fired := false
+## 鼓起時肚子被打破：之後噴不了酸液，只會用身體撞（NE-610）。
+var sac_burst := false
 
 
 func _setup_states() -> void:
@@ -39,7 +43,7 @@ func _chase_tick(delta: float) -> void:
 		fsm.transition(&"patrol")
 		return
 	var blocked := is_on_floor() and (is_on_wall() or _is_ledge_ahead())
-	var stop := _cooldown <= 0.0 and _token_free() and distance <= SPIT_RANGE and distance >= SPIT_MIN_RANGE and _has_line_of_sight()
+	var stop := not sac_burst and _cooldown <= 0.0 and _token_free() and distance <= SPIT_RANGE and distance >= SPIT_MIN_RANGE and _has_line_of_sight()
 	velocity.x = 0.0 if blocked or stop else facing * _move_speed()
 	if stop:
 		fsm.transition(&"swell")
@@ -83,6 +87,21 @@ func _spit() -> void:
 	_shoot(spec, direction, from)
 
 
+## 只有鼓起來的時候一戳就破。
+func _parts_can_break() -> bool:
+	return fsm.is_in(&"swell")
+
+
+## 酸液噴在自己身邊：站在旁邊的同伴會被燙到。
+func _on_limb_broken(_part: StringName, _bone: StringName, _info: DamageInfo) -> void:
+	sac_burst = true
+	take_over()
+	fsm.transition(&"recover")
+	Sfx.play(&"vent", -5.0, 0.1)
+	Fx.burst(_center(), ACID, 14, 130.0, 0.45)
+	Fx.explosion.call_deferred(_center(), BURST_RADIUS, 1, Combat.Team.PLAYER, &"buoy_burst", ACID, false)
+
+
 func _recover_enter() -> void:
 	velocity.x = 0.0
 	_cooldown = _scaled_cooldown(data.attack_cooldown)
@@ -116,4 +135,4 @@ func _on_defeated(info: DamageInfo) -> void:
 func _show_telegraph() -> void:
 	if fsm.is_in(&"swell"):
 		# 鼓起時浮標燈發亮：越接近噴出越亮。
-		telegraph_fx().charge(global_position + Vector2(-float(facing), -data.body_size.y - 1.0), telegraph_progress(), Color(0.72, 1.0, 0.15), 12.0)
+		telegraph_fx().charge(global_position + Vector2(-float(facing), -data.body_size.y - 1.0), telegraph_progress(), ACID, 12.0)

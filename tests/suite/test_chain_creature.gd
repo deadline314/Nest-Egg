@@ -97,6 +97,7 @@ func _test_data() -> void:
 			worm.animate(DT, StringName(state))
 		check(is_finite(worm.joint_position(worm.joint_count() - 1).x), "the serpent in state %s has finite joints" % state)
 	worm.queue_free()
+	_test_worm_ground()
 	# 不共用動畫：每個敵人用自己的美術與狀態表，專屬特效也各一份
 	var skins := {}
 	for path in [SALVAGE_PATH, TANGLE_PATH, BUOY_PATH, SERPENT_PATH]:
@@ -109,6 +110,39 @@ func _test_data() -> void:
 
 ## The pale underside must follow the head on both sides, including its first frame.
 ## The leading body cross-section must overlap opaque neck pixels, not meet a cut edge.
+## 直立的身體突然失去力氣：往下垮，不折成 Z 字；頭先鑽進地下時，沒有一截畫在地板底下。
+func _test_worm_ground() -> void:
+	var worm := WormCreature.new()
+	runner.get_tree().root.add_child(worm)
+	check(worm.setup("cloud_serpent"), "the ground fixture builds")
+	worm.clip_y = 200.0
+	worm.global_position = Vector2(100.0, 110.0)
+	worm.reset_trail(Vector2.UP)
+	worm.slack = true
+	var sharpest := 0.0
+	for frame in 12:
+		worm.animate(DT, &"dead")
+		for i in range(2, 14):
+			var one := worm.joint_position(i) - worm.joint_position(i - 1)
+			var before := worm.joint_position(i - 1) - worm.joint_position(i - 2)
+			sharpest = maxf(sharpest, absf(before.angle_to(one)))
+	check(sharpest < 1.0, "an upright serpent that goes limp does not fold into a zigzag (%.2f rad)" % sharpest)
+	worm.slack = false
+	worm.global_position = Vector2(100.0, 170.0)
+	worm.reset_trail(Vector2.DOWN)
+	var body := worm.get_node("Body") as Polygon2D
+	var deepest := -INF
+	for frame in 40:
+		worm.global_position.y += 4.0
+		worm.animate(DT, &"dive")
+		if body.visible:
+			for vertex in body.polygon:
+				deepest = maxf(deepest, vertex.y - worm.clip_y)
+	check(deepest < 5.0, "nothing of a diving serpent is drawn under the floor (%.1f px)" % deepest)
+	check(not body.visible, "a serpent that is all the way in is not drawn")
+	worm.free()
+
+
 func _test_worm_belly_and_neck() -> void:
 	var head_image := (load("res://art/creatures/cloud_serpent/head.png") as Texture2D).get_image()
 	for direction: Vector2 in [Vector2.RIGHT, Vector2.LEFT, Vector2(1, 0.4).normalized(), Vector2(-1, 0.4).normalized()]:

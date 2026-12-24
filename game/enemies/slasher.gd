@@ -25,6 +25,11 @@ func _on_stunned() -> void:
 		fsm.transition(&"recover")
 
 
+## 撲在半空中時刀卡不進地板。
+func _parts_can_break() -> bool:
+	return is_on_floor()
+
+
 func _patrol_tick(delta: float) -> void:
 	_cooldown = maxf(0.0, _cooldown - delta)
 	_patrol(data.move_speed)
@@ -106,7 +111,8 @@ func _show_telegraph() -> void:
 func _draw_blade(on: CanvasItem) -> void:
 	var at := _hand_point()
 	var along := _hand_dir()
-	var angle := (along if _dying else _blade_carry(along)).angle()
+	var stuck := reaction != null and bool(reaction.rule.get("weapon_along_arm", false))
+	var angle := (along if _dying or stuck else _blade_carry(along)).angle()
 	if _dying:
 		# 倒下時刀尖碰到地就順著地面躺，不插進地板。
 		var lowest := asin(clampf(-at.y / maxf(1.0, GearArt.length(_gear())), 0.0, 1.0))

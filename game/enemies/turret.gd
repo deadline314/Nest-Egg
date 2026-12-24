@@ -79,13 +79,18 @@ func _lock_tick(_delta: float) -> void:
 		fsm.transition(&"idle")
 
 
+## 砲塔直接轉到 way（失控時用）。
+func turn_to(way: Vector2) -> void:
+	_aim = way
+	facing = 1 if way.x >= 0.0 else -1
+
+
 func _rotate_aim_toward(point: Vector2, delta: float) -> void:
 	var desired := (point - _pivot()).angle()
 	var current := _aim.angle()
 	var diff := wrapf(desired - current, -PI, PI)
 	var step := clampf(diff, -TURN_SPEED * delta, TURN_SPEED * delta)
-	_aim = Vector2.RIGHT.rotated(current + step)
-	facing = 1 if _aim.x >= 0.0 else -1
+	turn_to(Vector2.RIGHT.rotated(current + step))
 
 
 func _show_telegraph() -> void:

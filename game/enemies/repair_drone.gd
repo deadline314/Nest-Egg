@@ -16,6 +16,8 @@ var _ally_ref: WeakRef
 var _cooldown := 1.0
 var _scan_left := 0.0
 var _beam_time := 0.0
+## 修理臂燒壞了：之後只會跟著飛，不再幫人補護盾（NE-610）。
+var arm_burnt := false
 
 
 func _setup_states() -> void:
@@ -23,6 +25,11 @@ func _setup_states() -> void:
 	fsm.add(&"follow", _follow_tick)
 	fsm.add(&"channel", _channel_tick, _channel_enter)
 	fsm.start(&"idle")
+
+
+func take_over() -> float:
+	arm_burnt = true
+	return super()
 
 
 func _on_stunned() -> void:
@@ -39,6 +46,8 @@ func _ally() -> Enemy:
 
 ## 最近的、還沒有護盾的同伴（不含自己、其他維修機與頭目）。
 func _find_ally() -> Enemy:
+	if arm_burnt:
+		return null
 	var best: Enemy = null
 	var best_distance := data.ability_radius
 	for node in get_tree().get_nodes_in_group(&"enemies"):

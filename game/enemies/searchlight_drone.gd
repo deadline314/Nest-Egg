@@ -271,7 +271,7 @@ func _beam_color() -> Color:
 
 
 func _beam_active() -> bool:
-	return _powered and not is_dying() and not is_stunned() and not fsm.is_in(&"unpowered") and not fsm.is_in(&"reboot")
+	return _powered and reaction == null and not is_dying() and not is_stunned() and not fsm.is_in(&"unpowered") and not fsm.is_in(&"reboot")
 
 
 func _update_beam() -> void:

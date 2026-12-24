@@ -10,6 +10,8 @@ const BATON_RECT := Rect2(-4.0, -2.0, 20.0, 4.0)  ## 握點在原點，尾端從
 const STOP_GAP := 10.0
 
 var _baton_texture: Texture2D
+var cart: HandCart
+var _cart_tried := false
 
 
 func _setup_states() -> void:
@@ -20,6 +22,30 @@ func _setup_states() -> void:
 	if _baton_texture == null and (not baton_art is String or not baton_art.is_empty()):
 		RigLibrary.report_once("escort-baton:%s" % data.id,
 				"[EscortBaton] %s behavior_params.baton_art 讀不到貼圖 %s，使用線段備援。" % [data.resource_path, str(baton_art)])
+
+
+## 站上地面之後把推車停在旁邊；增援跑進來的沒有推車。
+func _physics_process(delta: float) -> void:
+	if not _cart_tried and is_on_floor():
+		_cart_tried = true
+		_park_cart()
+	super(delta)
+
+
+func _park_cart() -> void:
+	if not data.behavior_params.has("cart") or is_engaged() or get_parent() == null:
+		return
+	cart = HandCart.park(self)
+	if cart == null:
+		return
+	cart.released.connect(_on_cart_released)
+	get_parent().add_child(cart)
+
+
+func _on_cart_released(info: DamageInfo) -> void:
+	if _dying or reaction != null or not is_on_floor() or _flight.active:
+		return
+	PartReaction.start(self, (data.behavior_params["cart"] as Dictionary).merged({"cart": cart}), info)
 
 
 func _strike_enter() -> void:

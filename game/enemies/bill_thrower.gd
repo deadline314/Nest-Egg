@@ -38,6 +38,14 @@ func _param(key: String) -> float:
 	return float(data.behavior_params.get(key, DEFAULTS[key]))
 
 
+## 手上那一疊被打散（NE-610）：紙飛得到處都是，他得蹲下去撿。
+func take_over() -> float:
+	Fx.shards(_muzzle(), Color(0.93, 0.9, 0.8), 12, 120.0, 1.1, 5.0)
+	Sfx.play(&"foley_paper", -3.0, 0.1)
+	_cooldown = _scaled_cooldown(data.attack_cooldown)
+	return super()
+
+
 func _on_stunned() -> void:
 	if fsm.is_in(&"windup"):
 		_aim = _muzzle().direction_to(_target_at_lock)
@@ -117,7 +125,7 @@ func _muzzle() -> Vector2:
 
 ## 預兆：舉起的紙疊與扇形兩條邊線（鎖定後變亮）。
 func _draw_held(on: CanvasItem) -> void:
-	if _dying:
+	if _dying or reaction != null:
 		return
 	if not fsm.is_in(&"recover") or fsm.time_in_state >= RESTOCK_TIME:
 		on.draw_set_transform(_hand_point(), _hand_dir().angle())

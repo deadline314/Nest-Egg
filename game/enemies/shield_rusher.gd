@@ -23,7 +23,8 @@ var _shield_lost := false
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 	var active := _guard_active()
-	_plate.update(delta, active, not active, Vector2(float(facing), 0.0), 180.0)
+	# 絆倒時盾擋不住，但手還舉著它：演完直接接回防守，不會先垂下去再舉起來。
+	_plate.update(delta, active or reaction != null, not active, Vector2(float(facing), 0.0), 180.0)
 	if _carried != null:
 		_show_carried(active)
 	if is_dying():
@@ -63,7 +64,7 @@ func _rig_state(input: RigInput) -> void:
 
 
 func _guard_active() -> bool:
-	return not _shield_lost and not is_dying() and not is_stunned() and not fsm.is_in(&"dazed")
+	return not _shield_lost and not is_dying() and not is_stunned() and not fsm.is_in(&"dazed") and reaction == null
 
 
 func _setup_states() -> void:
@@ -86,6 +87,9 @@ func _on_stunned() -> void:
 ## 正面（面向方向）來的攻擊會被格擋；暈眩時盾牌失效。
 func _guard(info: DamageInfo) -> Hurtbox.Guard:
 	if not _guard_active():
+		return Hurtbox.Guard.NONE
+	# 盾只遮到膝蓋：真的打在小腿和腳上的子彈擋不住（NE-610）。
+	if info.is_projectile and (info.bone.begins_with("foot_") or info.bone.begins_with("leg_") and info.bone.ends_with("_lower")):
 		return Hurtbox.Guard.NONE
 	var from_side := signf(info.origin.x - global_position.x)
 	return Hurtbox.Guard.BLOCK if from_side == float(facing) else Hurtbox.Guard.NONE

@@ -6,6 +6,8 @@
   "scale": 1.0,
   "description": "外觀（skin）定義：textures 是零件圖片的尺寸與支點；parts 是把圖片掛到骨頭上的方式。由 tools/comfyui/cut_layers.py 依分件圖層切出。",
   "textures": {
+    "cash_pouch_torn": {"file": "parts/cash_pouch_torn.png", "size": [192, 144], "pivot": [96, 22], "note": "打破的腰包，和 cash_pouch 同框（NE-610）"},
+    "cash_pouch": {"file": "parts/cash_pouch.png", "size": [192, 144], "pivot": [96, 22], "note": "腰包（NE-610）"},
     "pelvis": {
       "file": "parts/pelvis.png",
       "size": [
@@ -225,6 +227,7 @@
       "bone": "hip",
       "z": 4
     },
+    {"name": "cash_pouch", "texture": "cash_pouch", "bone": "hip", "z": 4, "offset": [3.6, -3.4]},
     {
       "name": "head",
       "texture": "head",

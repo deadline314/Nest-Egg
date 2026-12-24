@@ -28,6 +28,7 @@ func run() -> void:
 	await _test_hurt_follows_the_blade()
 	await _test_player_hurt_direction()
 	await _test_death_direction_and_force()
+	_test_fall_follows_the_shot()
 	_test_every_body_lies_down()
 	_test_body_outlines_match_the_art()
 	_test_shared_fall_bounces_once_and_varies()
@@ -420,6 +421,49 @@ func _test_armor_still_flies_off() -> void:
 const HEAD_ENEMIES := ["grunt", "elite_grunt", "sniper", "stalker", "slasher", "flamer", "shield_rusher", "heavy_gunner"]
 
 
+const FALL_CAUSES: Array[StringName] = [&"", &"leg", &"head", &"above", &"below"]
+
+
+## (方向, 力道, FALL_CAUSES 第幾個)。
+func _fall_cases() -> Array[Vector3]:
+	var cases: Array[Vector3] = [Vector3(1, 1, 0), Vector3(-1, 1, 0)]
+	for cause in FALL_CAUSES.size():
+		cases.append_array([Vector3(1, 0, cause), Vector3(-1, 0, cause)])
+	return cases
+
+
+## 打中哪裡、從哪個角度來，決定怎麼倒。
+func _test_fall_follows_the_shot() -> void:
+	var shot := func(push: Vector2, bone: StringName) -> StringName:
+		var info := hit(1)
+		info.knockback = push
+		info.bone = bone
+		return RigInput.cause_of(info)
+	check(shot.call(Vector2(40, 5), &"leg_front_lower") == &"leg", "a shot in the shin sweeps the legs")
+	check(shot.call(Vector2(-40, 0), &"head") == &"head", "a shot in the head drops him on the spot")
+	check(shot.call(Vector2(20, 35), &"head") == &"above", "a steep shot from above presses him down wherever it lands")
+	check(shot.call(Vector2(20, -35), &"chest") == &"below", "a steep shot from below lifts him")
+	check(shot.call(Vector2(40, 0), &"chest") == &"" and RigInput.cause_of(null) == &"", "a level shot in the body falls as before")
+	var ends := {}
+	for cause in FALL_CAUSES:
+		var rig := CharacterRig.new()
+		runner.add_child(rig)
+		var input := RigInput.new()
+		input.on_floor = true
+		if rig.setup("trooper"):
+			rig.animate(1.0 / 60.0, input)
+			input.dead = true
+			input.death_cause = cause
+			for i in 18:
+				rig.animate(1.0 / 60.0, input)
+			ends[cause] = Vector3(rig.bone(&"hip").rotation, rig.bone(&"leg_front_lower").rotation, rig.bone(&"arm_front_upper").rotation)
+		rig.free()
+	for a in FALL_CAUSES:
+		for b in FALL_CAUSES:
+			if String(a) < String(b):
+				check((ends[a] as Vector3).distance_to(ends[b]) > 0.4, "halfway down, a fall from '%s' looks different from '%s'" % [a, b])
+
+
 ## 每個人形敵人被打倒後都要躺平（頭和骨盆貼近地面），倒下途中身體不能一格跳一大段。
 func _test_every_body_lies_down() -> void:
 	var skins := {}
@@ -429,7 +473,7 @@ func _test_every_body_lies_down() -> void:
 			skins[data.rig_skin] = true
 	check(skins.size() > 10, "the humanoid enemies are found (%d)" % skins.size())
 	for skin: String in skins:
-		for case: Vector2 in [Vector2(1, 0), Vector2(-1, 0), Vector2(1, 1), Vector2(-1, 1)]:
+		for case: Vector3 in _fall_cases():
 			var from_front := case.x > 0.0
 			var rig := CharacterRig.new()
 			runner.add_child(rig)
@@ -442,6 +486,7 @@ func _test_every_body_lies_down() -> void:
 				input.dead = true
 				input.death_dir = case.x
 				input.death_force = case.y
+				input.death_cause = FALL_CAUSES[int(case.z)]
 				var previous := rig.bone(&"hip").global_position.y
 				var jump := 0.0
 				for i in 90:
@@ -449,7 +494,7 @@ func _test_every_body_lies_down() -> void:
 					var now := rig.bone(&"hip").global_position.y
 					jump = maxf(jump, absf(now - previous))
 					previous = now
-				var side := "front" if from_front else "back"
+				var side := "%s %s" % ["front" if from_front else "back", FALL_CAUSES[int(case.z)]]
 				check(-previous < 13.0 and -rig.bone(&"head").global_position.y < 13.0, "%s lies flat after a hit from the %s (hip %.0f, head %.0f px up)" % [skin, side, -previous, -rig.bone(&"head").global_position.y])
 				var animator := rig.animator as HumanoidAnimator
 				if animator._death_is_shared():

@@ -85,7 +85,7 @@ func _on_stunned() -> void:
 
 ## 軌道本身：滑座上方的一段鋼軌，滑動時亮起火花。
 func _draw_overlay() -> void:
-	var y := -RAIL_HEIGHT
+	var y := _home.y - global_position.y - RAIL_HEIGHT  # 砲掉下來時軌道留在天花板上
 	var left := to_local(Vector2(_rail_min, global_position.y)).x - 8.0
 	var right := to_local(Vector2(_rail_max, global_position.y)).x + 8.0
 	GearArt.draw_rail(self, left, right, y)

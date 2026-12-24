@@ -17,6 +17,8 @@ var _time := 0.0
 var _pose_seconds := 0.5
 ## 挨這一下原本就會站不穩幾秒：反應的第一段至少這麼長，打中特別的地方不會讓敵人更快恢復。
 var _dazed := 0.0
+var _age := 0.0
+var _next_look := 0
 
 
 ## 開始演；寫錯名字時記錄是哪一筆並回傳 null，敵人就只有身體反應。
@@ -32,17 +34,42 @@ static func start(on: Enemy, spec: Dictionary, info: DamageInfo) -> PartReaction
 	reaction._dazed = on.take_over()
 	on.reaction = reaction
 	reaction._begin(info)
+	reaction._change_looks()
 	return reaction
 
 
 ## 每個物理格由敵人呼叫；敵人站不穩、畏縮、飛在空中時不會呼叫，時間也停著。
 func tick(delta: float) -> void:
 	_time += delta
+	_age += delta
 	_tick(delta)
+	_change_looks()
+
+
+## 身上看得出壞了：反應設定的 looks 是 [[第幾秒, 零件名, 換成 character.json 的哪張圖], …]，依時間排；換上的圖要和原圖同框。
+func _change_looks() -> void:
+	var looks: Array = rule.get("looks", [])
+	while _next_look < looks.size() and _age >= float(looks[_next_look][0]):
+		var look: Array = looks[_next_look]
+		_next_look += 1
+		var part := enemy.rig.contact_part(StringName(str(look[1])))
+		var art: Dictionary = (RigLibrary.character(enemy.data.rig_skin).get("textures", {}) as Dictionary).get(str(look[2]), {})
+		if part == null or art.is_empty():
+			RigLibrary.report_once("look:%s:%s" % [enemy.data.id, look[1]], "[PartReaction] %s 的 looks 找不到零件 %s 或貼圖 %s，外觀不變" % [enemy.data.id, look[1], look[2]])
+			continue
+		part.texture = LitTextures.load_texture(RigLibrary.character_dir(enemy.data.rig_skin).path_join(str(art["file"])), Vector2i(RigLibrary.vec2(art["size"])))
+		for glow in part.get_children():  # 原圖的燈條不會剛好對上新圖
+			if glow is CanvasItem:
+				glow.visible = false
 
 
 func pose_progress() -> float:
 	return clampf(_time / _pose_seconds, 0.0, 1.0)
+
+
+## 手上的槍要指哪裡；INF＝照敵人自己的（blind_fire 掃射時用）。
+func aim() -> Vector2:
+	return Vector2.INF
 
 
 ## 敵人倒下或離開時收尾（關掉火、聲音）。

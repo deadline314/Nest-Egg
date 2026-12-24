@@ -86,7 +86,9 @@ func setup(id: String) -> bool:
 	_belly_roll.resize(_joints)
 	var polys: Array = []
 	for i in _joints - 1:
-		polys.append(PackedInt32Array([i * 2, i * 2 + 1, i * 2 + 3, i * 2 + 2]))
+		# 一節拆成兩個三角形：身體折得很急時四邊形會自己交叉，整節就畫不出來。
+		polys.append(PackedInt32Array([i * 2, i * 2 + 1, i * 2 + 3]))
+		polys.append(PackedInt32Array([i * 2, i * 2 + 3, i * 2 + 2]))
 	_mesh.polygons = polys
 	_params = (_states.get("idle", DEFAULT_STATE) as Dictionary).duplicate()
 	for key: String in DEFAULT_STATE.keys():
@@ -164,14 +166,16 @@ func _follow(delta: float) -> void:
 	_pts[0] = global_position
 	var pulse := float(_params["pulse"])
 	var wavelength := maxf(1.0, float(_params["wavelength"]))
+	var floor_y := clip_y - _width * 0.25 if clip_y != INF else INF
+	if slack:  # 整條先一起往下掉，再一節一節拉回節距；邊拉邊掉會讓直立的身體折成 Z 字
+		for i in range(1, _joints):
+			_pts[i].y = minf(_pts[i].y + SAG_SPEED * delta, floor_y)
 	for i in range(1, _joints):
 		var gap := _spacing * (1.0 + pulse * sin(TAU * float(i) / wavelength - _pulse))
 		var from_prev := _pts[i] - _pts[i - 1]
 		var dir := from_prev.normalized() if from_prev.length_squared() > 0.0001 else Vector2.LEFT
 		var next := _pts[i - 1] + dir * gap
 		if slack:
-			next.y += SAG_SPEED * delta
-			var floor_y := clip_y - _width * 0.25 if clip_y != INF else INF
 			next.y = minf(next.y, floor_y)
 		_pts[i] = next
 
@@ -196,14 +200,16 @@ func _build_mesh(delta: float) -> void:
 	for i in range(1, _joints):
 		total += _drawn[i].distance_to(_drawn[i - 1])
 	var covered := 0.0
-	var last_visible := _drawn[0]
+	var first := _first_above()
+	_mesh.visible = first < _joints
+	var last_visible := _drawn[0] if first == 0 or first >= _joints else _at_surface(first, first - 1)
 	for i in _joints:
 		var p := _drawn[i]
 		if i > 0:
 			covered += p.distance_to(_drawn[i - 1])
 		if clip_y != INF and p.y > clip_y:
 			if i > 0 and _drawn[i - 1].y <= clip_y:
-				p = _drawn[i - 1].lerp(p, clampf(inverse_lerp(_drawn[i - 1].y, p.y, clip_y), 0.0, 1.0))  # 穿過地面的那一節裁在地面上
+				p = _at_surface(i - 1, i)  # 穿過地面的那一節裁在地面上
 			else:
 				p = last_visible
 		last_visible = p
@@ -213,7 +219,7 @@ func _build_mesh(delta: float) -> void:
 			# Blend the first two intervals from the opaque neck to the full body.
 			# The trail and damage joints remain unchanged.
 			half = lerpf(_neck_width * 0.5, half, clampf(covered / (_spacing * 2.0), 0.0, 1.0))
-			if i == 0:
+			if i == 0 and first == 0:
 				p = _head.to_global(_neck_join)
 				normal = Vector2.from_angle(_head_heading).rotated(-PI * 0.5)
 				if clip_y != INF:
@@ -233,6 +239,19 @@ func _build_mesh(delta: float) -> void:
 		_uvs[i * 2 + 1] = Vector2(u, _tex_size.y * (1.0 - _belly_roll[i]))
 	_mesh.polygon = _verts
 	_mesh.uv = _uvs
+
+
+## 從頭數來第一個在地面以上的關節；整條都在地下回傳關節數。
+func _first_above() -> int:
+	for i in _joints:
+		if clip_y == INF or _drawn[i].y <= clip_y:
+			return i
+	return _joints
+
+
+## 地面以上的關節 above 和地下的關節 below 之間，穿過地面的那一點。
+func _at_surface(above: int, below: int) -> Vector2:
+	return _drawn[above].lerp(_drawn[below], clampf(inverse_lerp(_drawn[above].y, _drawn[below].y, clip_y), 0.0, 1.0))
 
 
 func _place_head() -> void:

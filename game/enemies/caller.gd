@@ -68,6 +68,12 @@ func _on_stunned() -> void:
 		_fail_call()
 
 
+## 電話打壞了：講到一半的當場斷線，之後也叫不到人（NE-610）。
+func take_over() -> float:
+	calls_made = int(_param("max_calls"))
+	return super()
+
+
 func _patrol_tick(delta: float) -> void:
 	_cooldown = maxf(0.0, _cooldown - delta)
 	_patrol(data.move_speed)

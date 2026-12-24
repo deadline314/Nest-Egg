@@ -134,6 +134,7 @@ const GUARD_LOOK_FRAMES := 10
 const HIT_ALERT_SECONDS := 3.0
 ## 子彈碰到身體之後再往前看這麼遠，有沒有穿過武器上的部位（像素，約一把長槍）。
 const THROUGH_REACH := 34.0
+const THROUGH_BODY := 48.0  ## 子彈打進身體之後還能穿多遠，碰到翅膀、尾巴、刀臂也算打中它
 
 ## 場上的屍體（由舊到新）。
 static var _corpses: Array[Enemy] = []
@@ -180,6 +181,8 @@ var _wear: PartWear  ## 會壞的部位（data/combat/part_breaks.json）；沒�
 var reaction: PartReaction
 ## 手上現在拿的武器外觀（槍被打掉時是空的、拔手槍後是手槍）；一開始是 data.rig_weapon。
 var held_weapon := ""
+## 身上的錢比賞金多或少了多少（NE-610）：腰包破了先掉出去的、撿了同伴的；倒下時只掉剩下的，總數不變。
+var credits_moved := 0
 var vfx: EnemyVfx
 var _vfx_state: StringName = &""
 
@@ -643,6 +646,8 @@ func _drive_rig(delta: float) -> void:
 	_rig_input.facing = facing
 	_rig_input.foot_room = _standing_room(delta)
 	_rig_input.aim_dir = _rig_aim()
+	if reaction != null and reaction.aim().is_finite():
+		_rig_input.aim_dir = reaction.aim()
 	_rig_input.staggered = _stun_left > 0.0 and not _hushed
 	_rig_input.stagger_left = maxf(0.0, _stun_left) if _rig_input.staggered else 0.0
 	_rig_input.relaxed = _alert_left <= 0.0 and data.relaxed_states.has(String(fsm.current))
@@ -1313,6 +1318,12 @@ func take_over() -> float:
 	return dazed
 
 
+## 這一下是不是從背後來的（背上的氣瓶只有從背後打得到）。
+func _came_from_behind(info: DamageInfo) -> bool:
+	var way := info.knockback.x if info.knockback.x != 0.0 else global_position.x - info.origin.x
+	return way * facing > 0.0
+
+
 ## 現在身上的東西打不打得壞；演不了反應的時候（還在牆外往上爬）回 false，這一下只算普通傷害。
 func _parts_can_break() -> bool:
 	return true
@@ -1326,7 +1337,13 @@ func _wear_part(info: DamageInfo) -> void:
 		for part: StringName in _wear.on_weapon():
 			if _shot_through(part, info):
 				info.bone = part
-	match _wear.take(info.bone, info.amount):
+	var through := _wear.through_bones()
+	if info.is_projectile and not through.is_empty() and hurtbox.outline != null and info.contact_point.is_finite():
+		var crossed := hurtbox.outline.crosses(through, info.contact_point, info.knockback.normalized() * THROUGH_BODY)
+		if crossed != &"":
+			info.bone = crossed
+	# 有自己判定框的部位（雲蛇的頭）不掛在骨頭上，用部位的名稱。
+	match _wear.take(info.bone if info.bone != &"" else info.part, info.amount, _came_from_behind(info)):
 		PartWear.Change.WORN:
 			_on_limb_worn(_wear.part, _wear.bone)
 		PartWear.Change.BROKEN:
@@ -1515,6 +1532,8 @@ func _on_died(info: DamageInfo) -> void:
 	if _dying:
 		return
 	_dying = true
+	if info != null and info.bone == &"" and hurtbox.outline != null and info.contact_point.is_finite():
+		info.bone = hurtbox.outline.bone_at(info.contact_point)  # 刀和爆炸：看碰到的點，倒法才對得上
 	if rig != null and rig.turn != null:  # 倒下的動作不演轉身：轉到一半的就當場接回來
 		rig.turn.finish()
 		rig.turn = null
@@ -1582,7 +1601,7 @@ func _drop_supply(by_finisher: bool) -> void:
 
 
 func _drop_credits() -> void:
-	_scatter_credits(data.credit_value)
+	_scatter_credits(data.credit_value + credits_moved)
 
 
 ## 劇情會付錢的頭目：把那筆錢散在地上，等結算；已經付過就不再出現。

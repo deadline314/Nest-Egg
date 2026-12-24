@@ -211,6 +211,8 @@ func _draw_body(color: Color) -> void:
 
 ## 零件動畫：現形後的待機與預兆都用張嘴的外觀，偽裝時用緊閉的貨箱。
 func _creature_state() -> StringName:
+	if reaction != null:
+		return &"shake_open"  # 蓋子卡住，合不起來
 	if fsm.is_in(&"shake") and _revealed:
 		return &"shake_open"
 	if fsm.is_in(&"dormant") and _revealed:

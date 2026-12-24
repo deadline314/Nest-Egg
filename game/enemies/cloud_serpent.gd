@@ -18,6 +18,12 @@ const DEATH_FADE := 0.8
 const PROBE_UP := 24.0
 const PROBE_DOWN := 90.0
 
+## 頭在空中被打到：摔在地上躺多久才鑽回去（NE-610）。
+const BEACHED_TIME := 1.8
+## 沒力氣時頭落到離地多高、落得多快；身體自己會攤平，頭不跟著下來就會翹在半空。
+const HEAD_REST := 2.2
+const HEAD_DROP := 90.0
+
 var worm: WormCreature
 
 var _ground := GroundProbe.new()
@@ -27,6 +33,7 @@ var _strike: BoneHitbox
 var _points := PackedVector2Array()
 var _body_parts: Array[Hurtbox] = []
 var _underground := true
+var _beached_time := BEACHED_TIME
 
 
 func _build_creature() -> void:
@@ -73,12 +80,13 @@ func _setup_states() -> void:
 	fsm.add(&"rumble", _rumble_tick, _rumble_enter)
 	fsm.add(&"erupt", _erupt_tick, _erupt_enter, _erupt_exit)
 	fsm.add(&"dive", _dive_tick)
+	fsm.add(&"beached", _beached_tick, _beached_enter, _beached_exit)
 	fsm.start(&"lurk")
 	_set_underground(true)
 
 
 func _creature_state() -> StringName:
-	return &"dead" if _dying else fsm.current
+	return &"dead" if _dying or fsm.is_in(&"beached") else fsm.current
 
 
 func _set_underground(value: bool) -> void:
@@ -168,6 +176,43 @@ func _dive_tick(delta: float) -> void:
 		fsm.transition(&"lurk")
 
 
+# --- 頭被打到，摔在地上 ---
+
+func _parts_can_break() -> bool:
+	return fsm.is_in(&"erupt")
+
+
+func _on_limb_broken(_part: StringName, _bone: StringName, _info: DamageInfo) -> void:
+	_beached_time = maxf(BEACHED_TIME, take_over())
+	fsm.transition(&"beached")
+
+
+## 失去力氣的身體不傷人，整條都打得到。
+func _beached_enter() -> void:
+	velocity *= 0.4
+	if _strike != null:
+		_strike.active = false
+	if contact != null:
+		contact.active = false
+	Sfx.play(&"power_down", -6.0)
+
+
+func _beached_tick(delta: float) -> void:
+	velocity.y += GRAVITY * delta
+	if global_position.y + velocity.y * delta >= _ground_y:
+		if velocity.y > 60.0:
+			Fx.dust(Vector2(global_position.x, _ground_y), 5, SPOT_RADIUS * 2.0)
+			Sfx.play(&"land_metal", -5.0, 0.1)
+		velocity = Vector2.ZERO
+		global_position.y = _ground_y
+	if fsm.time_in_state >= _beached_time:
+		fsm.transition(&"dive")
+
+
+func _beached_exit() -> void:
+	Fx.dust(Vector2(global_position.x, _ground_y), 5, SPOT_RADIUS * 2.0)
+
+
 # --- 每影格 ---
 
 func _physics_process(delta: float) -> void:
@@ -189,7 +234,9 @@ func _drive_worm(delta: float) -> void:
 	if worm == null:
 		return
 	worm.clip_y = _ground_y
-	worm.slack = _dying
+	worm.slack = _dying or fsm.is_in(&"beached")
+	var lying := worm.slack and global_position.y >= _ground_y - 1.0
+	worm.position.y = move_toward(worm.position.y, -HEAD_REST if lying else -data.body_size.y * 0.5, HEAD_DROP * delta)
 	worm.animate(delta, _creature_state())
 	if _strike != null and _strike.active and not _underground:
 		worm.fill_hit_points(STRIKE_STRIDE, _points)

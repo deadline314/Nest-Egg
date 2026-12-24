@@ -312,6 +312,8 @@ func _strike(hurtbox: Hurtbox, bone: StringName = &"", part: Hurtbox = null) -> 
 			return
 		_:
 			return
+	if hurtbox.lets_bullets_through:
+		return
 	if _pierce_left > 0:
 		_pierce_left -= 1
 	else:

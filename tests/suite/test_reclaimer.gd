@@ -235,7 +235,7 @@ func _test_part_wear() -> void:
 	check(wear != null, "reclaimer legs can wear out")
 	if wear == null:
 		return
-	check(wear.take(&"head", 60) == PartWear.Change.NONE and wear.take(&"", 60) == PartWear.Change.NONE, "hits elsewhere do not wear the legs")
+	check(wear.take(&"chest", 60) == PartWear.Change.NONE and wear.take(&"", 60) == PartWear.Change.NONE, "hits elsewhere do not wear the legs")
 	var said: Array[int] = []
 	for i in 40:
 		var change := wear.take(&"leg_front_lower" if i % 2 == 0 else &"foot_back", 1)

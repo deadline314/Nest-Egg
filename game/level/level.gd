@@ -13,6 +13,8 @@ signal area_requested(level_path: String)
 static var skip_handler: Callable
 static var channel_handler: Callable
 
+## 敵人身上現在有多少錢：和損血記在同一份，鍵是這個開頭加上生成鍵。
+const PURSE := "purse_"
 const EXIT_EDGE := 16
 const ENCOUNTER_SNAPSHOT = preload("res://game/level/encounter_snapshot.gd")
 const PLAYER_TUNING_PATH := "res://data/player/player_tuning.tres"
@@ -860,6 +862,8 @@ func _add_spawn(spawn: Dictionary, key: String, trackable: bool) -> Node2D:
 			var lost: int = int(_area.get("damage", {}).get(key, 0))
 			if lost > 0 and node is Enemy:
 				(node as Enemy).restore_lost_health(lost)
+			if node is Enemy and _area.get("damage", {}).has(PURSE + key):
+				(node as Enemy).credits_moved = int(_area["damage"][PURSE + key]) - (node as Enemy).data.credit_value
 		if node is Enemy:
 			EnemyEntrance.attach(node)
 	return node
@@ -2118,6 +2122,7 @@ func _save_area_state(boss_recovery: float) -> void:
 		var gone: bool = not is_instance_valid(node) or (node as Node).is_queued_for_deletion()
 		if not gone and node is Enemy:
 			gone = (node as Enemy).is_dying()
+		_save_purse(damage, key, node if not gone else null)
 		if gone:
 			consumed[key] = true
 			damage.erase(key)
@@ -2127,6 +2132,15 @@ func _save_area_state(boss_recovery: float) -> void:
 				damage[key] = lost
 			else:
 				damage.erase(key)
+
+
+## 活著的敵人身上的錢和原本的賞金不一樣時（掉了一些、撿了同伴的）記下來，不然離開再回來又是全額，可以一直拿。
+func _save_purse(damage: Dictionary, key: String, node: Variant) -> void:
+	var enemy := node as Enemy
+	if enemy != null and enemy.credits_moved != 0:
+		damage[PURSE + key] = maxi(0, enemy.data.credit_value + enemy.credits_moved)
+	else:
+		damage.erase(PURSE + key)
 
 
 ## 死亡時（持久世界）：保留世界、頭目回復一部分，扣信用點、帶走現在的裝備。
@@ -2185,6 +2199,7 @@ func _capture_run_area() -> Dictionary:
 		var gone := not is_instance_valid(node) or (node as Node).is_queued_for_deletion()
 		if not gone and node is Enemy:
 			gone = node.is_dying()
+		_save_purse(result["damage"], key, node if not gone else null)
 		if gone:
 			result["consumed"][key] = true
 			result["damage"].erase(key)

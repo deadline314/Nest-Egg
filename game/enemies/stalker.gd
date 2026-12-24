@@ -18,6 +18,9 @@ const RETREAT_TIME := 0.9
 const BURST_SHOTS := 2
 const HURT_REVEAL := 2.0
 const SHIMMER_PERIOD := 0.9
+const TORN_ALPHA := 0.75
+const TORN_LOW := 0.28
+const TORN_PERIOD := 0.7
 
 var _aim := Vector2.LEFT
 var _cooldown := 0.6
@@ -27,6 +30,8 @@ var _lit := false
 var _lit_check := 0.0
 var _shots_left := 0
 var _shot_timer := 0.0
+## 背後的披布破了：隱形一閃一閃，藏不住（NE-610）。
+var cloak_torn := false
 
 
 func _setup_states() -> void:
@@ -50,6 +55,12 @@ func _on_hit(_info: DamageInfo) -> void:
 	_reveal_left = maxf(_reveal_left, HURT_REVEAL)
 
 
+func _on_limb_broken(_part: StringName, _bone: StringName, info: DamageInfo) -> void:
+	cloak_torn = true
+	Sfx.play(&"zap", -5.0, 0.1)
+	Fx.sparks(info.contact_point if info.contact_point.is_finite() else _center(), Color(0.6, 0.95, 1.0), 8, 110.0, 0.4, Vector2(-facing, -0.4), 1.3)
+
+
 func _physics_process(delta: float) -> void:
 	_update_visibility(delta)
 	super._physics_process(delta)
@@ -66,7 +77,9 @@ func _update_visibility(delta: float) -> void:
 		_lit = level >= LIT_THRESHOLD or near
 	var revealed := _lit or _reveal_left > 0.0 or is_telegraphing() or fsm.is_in(&"aim") or fsm.is_in(&"burst") or can_be_finished()
 	var goal := 1.0 if revealed else HIDDEN_ALPHA
-	_visibility = move_toward(_visibility, goal, (FADE_IN_SPEED if revealed else FADE_OUT_SPEED) * delta)
+	if cloak_torn and not revealed:
+		goal = TORN_ALPHA if fmod(_anim_time, TORN_PERIOD) < TORN_PERIOD * 0.55 or fmod(_anim_time, 0.31) < 0.09 else TORN_LOW
+	_visibility = move_toward(_visibility, goal, (FADE_IN_SPEED if revealed or cloak_torn else FADE_OUT_SPEED) * delta)
 
 
 func _stalk_tick(delta: float) -> void:

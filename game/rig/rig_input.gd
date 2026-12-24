@@ -111,6 +111,10 @@ var hurt_dir := 1.0
 ## 死亡時最後一擊的方向（-1＝從背後來，後倒的角色改成向前撲）與力道（0 輕擊～1 重擊：倒得更快、更用力）。
 var death_dir := 1.0
 var death_force := 0.0
+## 最後一擊打在哪裡或從哪個角度來（death_sets.json 的 causes：leg、head、above、below）；空＝一般倒法。
+var death_cause: StringName = &""
+## 上下的力道是左右的幾倍以上才算從上面或下面打來。
+const STEEP := 0.7
 ## 倒下的身體下方撐得住的範圍（骨架座標的左右 x）：關節超出去的頭與手腳往下垂（CorpseLedge）。
 const NO_LEDGE := Vector2(-1000.0, 1000.0)
 var death_ledge := NO_LEDGE
@@ -151,6 +155,18 @@ func set_death_hit(info: DamageInfo, target_x: float, target_facing: int) -> voi
 	death_dir = 1.0 if hit_from_front(info, target_x, target_facing) else -1.0
 	var impact := info.get_impact() if info != null else 0.0
 	death_force = clampf((impact - 1.0) / DEATH_FORCE_RANGE, 0.0, 1.0) if is_finite(impact) else 0.0
+	death_cause = cause_of(info)
+
+
+static func cause_of(info: DamageInfo) -> StringName:
+	if info == null:
+		return &""
+	var push := info.knockback
+	if push.is_finite() and absf(push.y) > absf(push.x) * STEEP:
+		return &"below" if push.y < 0.0 else &"above"
+	if info.bone.begins_with("leg_") or info.bone.begins_with("foot_"):
+		return &"leg"
+	return &"head" if info.bone == &"head" or info.bone == &"neck" else &""
 
 
 static func hit_from_front(info: DamageInfo, target_x: float, target_facing: int) -> bool:
