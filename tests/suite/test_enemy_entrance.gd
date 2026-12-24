@@ -45,6 +45,7 @@ func _test_data() -> void:
 
 func _meet(path: String, tile: float) -> Enemy:
 	EnemyEntrance._fight_until = 0  # 上一段測試打過的那一下不算
+	EnemyEntrance._quiet_until = 0  # 上一段測試留下的間隔也不算：它照真實時間到期，兩隻可能剛好顛倒登場
 	var enemy := spawn(path, tile)
 	EnemyEntrance.attach(enemy)
 	return enemy
