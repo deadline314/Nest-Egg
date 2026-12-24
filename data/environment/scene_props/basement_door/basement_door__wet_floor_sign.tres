@@ -10,4 +10,4 @@ texture = "res://art/environment/scene_props/basement_door/basement_door__wet_fl
 size = Vector2(36.7, 32)
 category = &"scene"
 nudge = 1.2
-impacts = PackedStringArray("box")
+impacts = PackedStringArray("liquid", "loose")

@@ -10,4 +10,4 @@ texture = "res://art/environment/scene_props/gate_hall/gate_hall__scanner_gate.p
 has_glow = true
 size = Vector2(54.6, 40.5)
 category = &"scene"
-impacts = PackedStringArray("metal")
+impacts = PackedStringArray("metal", "surge")

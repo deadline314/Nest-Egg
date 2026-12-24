@@ -9,4 +9,4 @@ display_name = "樑柱碎塊"
 texture = "res://art/environment/scene_props/abandoned_factory/abandoned_factory__fallen_beam_rubble.png"
 size = Vector2(207, 51)
 category = &"scene"
-impacts = PackedStringArray("stone")
+impacts = PackedStringArray("stone", "metal")

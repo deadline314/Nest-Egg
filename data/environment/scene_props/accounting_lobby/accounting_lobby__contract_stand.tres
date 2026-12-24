@@ -9,4 +9,4 @@ display_name = "合約與簽名台"
 texture = "res://art/environment/scene_props/accounting_lobby/accounting_lobby__contract_stand.png"
 size = Vector2(17.6, 34.5)
 category = &"scene"
-impacts = PackedStringArray("paper", "metal")
+impacts = PackedStringArray("paper", "wood")

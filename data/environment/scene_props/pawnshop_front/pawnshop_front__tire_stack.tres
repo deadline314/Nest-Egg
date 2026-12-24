@@ -9,3 +9,4 @@ display_name = "舊輪胎與練習墊"
 texture = "res://art/environment/scene_props/pawnshop_front/pawnshop_front__tire_stack.png"
 size = Vector2(37, 28.5)
 category = &"scene"
+impacts = PackedStringArray("loose")

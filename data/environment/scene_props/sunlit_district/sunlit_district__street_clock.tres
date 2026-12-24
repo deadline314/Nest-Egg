@@ -9,4 +9,4 @@ display_name = "街頭立鐘"
 texture = "res://art/environment/scene_props/sunlit_district/sunlit_district__street_clock.png"
 size = Vector2(12.3, 90)
 category = &"scene"
-impacts = PackedStringArray("glass")
+impacts = PackedStringArray("glass", "metal")

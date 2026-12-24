@@ -10,3 +10,4 @@ texture = "res://art/environment/scene_props/clearwater/clearwater__sill_with_co
 has_glow = false
 size = Vector2(46, 58)
 category = &"scene"
+impacts = PackedStringArray("wood", "loose")

@@ -13,4 +13,4 @@ steam_wisp_size = Vector2(8, 13)
 steam_wisp_strength = 0.6
 size = Vector2(76, 31.5)
 category = &"scene"
-impacts = PackedStringArray("wood")
+impacts = PackedStringArray("wood", "paper", "vapor")

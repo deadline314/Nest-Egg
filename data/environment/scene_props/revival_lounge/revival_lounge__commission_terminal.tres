@@ -11,4 +11,4 @@ has_glow = true
 size = Vector2(18.5, 48)
 category = &"scene"
 glow_scan = 0.2
-impacts = PackedStringArray("glass")
+impacts = PackedStringArray("glass", "surge")

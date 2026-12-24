@@ -11,4 +11,4 @@ ripple = true
 has_glow = true
 size = Vector2(25.8, 18)
 category = &"scene"
-impacts = PackedStringArray("metal", "bell")
+impacts = PackedStringArray("metal", "bell", "liquid")

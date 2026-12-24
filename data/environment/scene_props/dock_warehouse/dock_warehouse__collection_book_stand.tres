@@ -10,4 +10,4 @@ texture = "res://art/environment/scene_props/dock_warehouse/dock_warehouse__coll
 has_glow = true
 size = Vector2(14, 34.5)
 category = &"scene"
-impacts = PackedStringArray("paper")
+impacts = PackedStringArray("wood", "paper")

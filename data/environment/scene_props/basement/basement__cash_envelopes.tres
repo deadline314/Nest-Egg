@@ -9,3 +9,4 @@ display_name = "一疊給她的錢"
 texture = "res://art/environment/scene_props/basement/basement__cash_envelopes.png"
 size = Vector2(9.0, 4.7)
 category = &"scene"
+impacts = PackedStringArray("paper")

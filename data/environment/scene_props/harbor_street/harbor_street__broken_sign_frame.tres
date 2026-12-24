@@ -9,4 +9,4 @@ display_name = "半掉的招牌鋼架"
 texture = "res://art/environment/scene_props/harbor_street/harbor_street__broken_sign_frame.png"
 size = Vector2(58.5, 78)
 category = &"scene"
-impacts = PackedStringArray("metal", "bell")
+impacts = PackedStringArray("metal", "bell", "surge")

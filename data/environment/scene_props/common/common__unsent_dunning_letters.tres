@@ -9,3 +9,4 @@ display_name = "沒寄出去的催收單"
 texture = "res://art/environment/scene_props/common/common__unsent_dunning_letters.png"
 size = Vector2(10, 6)
 category = &"scene"
+impacts = PackedStringArray("paper")

@@ -9,3 +9,4 @@ display_name = "行軍床與毯子"
 texture = "res://art/environment/scene_props/basement/basement__army_cot.png"
 size = Vector2(74.1, 18)
 category = &"scene"
+impacts = PackedStringArray("cloth")

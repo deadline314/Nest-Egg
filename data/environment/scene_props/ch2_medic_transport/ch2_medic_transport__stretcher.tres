@@ -9,4 +9,4 @@ display_name = "醫護搬送床"
 texture = "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__stretcher.png"
 size = Vector2(78.94736842105263, 33.02752293577982)
 category = &"scene"
-impacts = PackedStringArray("metal")
+impacts = PackedStringArray("cloth", "metal")

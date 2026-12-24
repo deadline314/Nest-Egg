@@ -9,4 +9,4 @@ display_name = "守衛站槍架"
 texture = "res://art/environment/scene_props/weapon_racks/weapon_racks__guard_rack.png"
 size = Vector2(49.1, 46)
 category = &"scene"
-impacts = PackedStringArray("metal")
+impacts = PackedStringArray("metal", "loose")

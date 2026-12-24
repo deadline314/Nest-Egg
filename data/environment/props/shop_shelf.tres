@@ -9,4 +9,4 @@ display_name = "雜貨架"
 texture = "res://art/environment/props/shop_shelf.png"
 size = Vector2(47.1, 54)
 category = &"interior"
-impacts = PackedStringArray("glass", "wood")
+impacts = PackedStringArray("glass", "wood", "metal")

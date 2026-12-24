@@ -9,4 +9,4 @@ display_name = "空調維修口與工作單"
 texture = "res://art/environment/scene_props/common/common__ac_service_hatch.png"
 size = Vector2(21.9, 14.1)
 category = &"scene"
-impacts = PackedStringArray("metal")
+impacts = PackedStringArray("metal", "paper")

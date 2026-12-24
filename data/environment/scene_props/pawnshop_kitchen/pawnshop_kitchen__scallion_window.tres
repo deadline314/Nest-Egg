@@ -9,4 +9,4 @@ display_name = "養蔥的廚房窗"
 texture = "res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__scallion_window.png"
 size = Vector2(30.5, 37.5)
 category = &"scene"
-impacts = PackedStringArray("glass")
+impacts = PackedStringArray("glass", "plant")

@@ -9,4 +9,4 @@ display_name = "鋼柱與水位數字"
 texture = "res://art/environment/scene_props/sluice_hall/sluice_hall__pillar_stencil.png"
 size = Vector2(16.6, 102)
 category = &"scene"
-impacts = PackedStringArray("stone")
+impacts = PackedStringArray("stone", "metal")

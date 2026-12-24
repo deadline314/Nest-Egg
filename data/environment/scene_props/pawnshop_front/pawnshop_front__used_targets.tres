@@ -10,4 +10,4 @@ texture = "res://art/environment/scene_props/pawnshop_front/pawnshop_front__used
 size = Vector2(13, 33)
 category = &"scene"
 nudge = 1.8
-impacts = PackedStringArray("paper")
+impacts = PackedStringArray("paper", "swing")

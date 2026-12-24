@@ -10,3 +10,4 @@ texture = "res://art/environment/scene_props/clinic/clinic__fern_pot.png"
 sway = 0.5
 size = Vector2(28.2, 33)
 category = &"scene"
+impacts = PackedStringArray("plant")

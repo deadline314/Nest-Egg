@@ -12,4 +12,4 @@ category = &"scene"
 sway_parts = Array[Rect2]([Rect2(0.23, 0.53, 0.17, 0.45), Rect2(0.49, 0.53, 0.18, 0.45), Rect2(0.7, 0.53, 0.18, 0.45)])
 part_sway = 0.0
 nudge = 1.0
-impacts = PackedStringArray("glass")
+impacts = PackedStringArray("glass", "loose")

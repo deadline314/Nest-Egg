@@ -10,4 +10,4 @@ texture = "res://art/environment/scene_props/factory_office/factory_office__topp
 size = Vector2(30.6, 32)
 category = &"scene"
 nudge = 1.0
-impacts = PackedStringArray("metal")
+impacts = PackedStringArray("metal", "loose")

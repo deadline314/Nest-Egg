@@ -9,4 +9,4 @@ display_name = "補膠罐"
 texture = "res://art/environment/scene_props/broadcast_outside/broadcast_outside__glue_pot.png"
 size = Vector2(7, 7.6)
 category = &"scene"
-impacts = PackedStringArray("metal")
+impacts = PackedStringArray("metal", "liquid", "loose")

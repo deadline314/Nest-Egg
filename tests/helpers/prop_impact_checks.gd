@@ -234,6 +234,8 @@ static func _check_living(suite: TestSuite, level: Level) -> void:
 	tv._prop.free()
 	again._prop.free()
 
+	await _check_small_reactions(suite, level, at)
+
 	var window := _place(level, _prop(PackedStringArray(["glass"]), Vector2(60.0, 40.0)), at)
 	for i in 9:
 		window.struck(window._prop.to_global(Vector2(6.0 + 24.0 * (i % 3), 5.0 + 14.0 * (i / 3))), ALONG, false)
@@ -248,6 +250,39 @@ static func _check_living(suite: TestSuite, level: Level) -> void:
 	suite.check(front._marks.size() == 1 and behind._hits > hits, "one bullet marks both things that hang in front of each other")
 	front._prop.free()
 	behind._prop.free()
+
+
+## 紙、葉子、水、熱氣、小東西、有電的：打了看得到，隔一下才再來一次，東西最後回到原位。
+static func _check_small_reactions(suite: TestSuite, level: Level, at: Vector2) -> void:
+	for kind: StringName in [&"paper", &"plant", &"liquid", &"oil"]:
+		var thing := _place(level, _prop(PackedStringArray([kind])), at)
+		var pool := DebrisPool.near(thing._prop)
+		pool._alive.fill(0)
+		pool._active = 0
+		PropImpact._chip_ready_at = 0
+		thing.struck(at + Vector2(12.0, 15.0), ALONG, false)
+		suite.check(pool.active_count() > 0, "%s: something comes off when it is hit" % kind)
+		var first := pool.active_count()
+		thing.struck(at + Vector2(12.0, 15.0), ALONG, false)
+		suite.check(pool.active_count() <= first + (2 if kind == &"paper" else 0), "%s: a burst of fire does not make it rain (%d)" % [kind, pool.active_count()])
+		thing._prop.free()
+	var pool := DebrisPool.near(level.player)
+	pool._alive.fill(0)
+	pool._active = 0
+	pool.spawn(at, Vector2(60.0, -90.0), at.y + 50.0, 5.0, Color.WHITE, DebrisPool.Look.SHEET)
+	pool.spawn(at, Vector2(60.0, -90.0), at.y + 50.0, 1.0, Color.WHITE, DebrisPool.Look.DROP)
+	await suite.runner.get_tree().create_timer(0.75).timeout
+	suite.check(pool.active_count() == 1, "a drop is gone when it lands, a sheet of paper is still in the air")
+	var cup := PropNode.new()
+	cup.setup(_prop(PackedStringArray(["loose", "surge", "vapor", "hot"]), Vector2(14.0, 14.0)), at, false, true)
+	level.add_child(cup)
+	var part := PropImpact.attach(cup, false)
+	part.struck(at + Vector2(7.0, 7.0), ALONG, false)
+	await suite.runner.get_tree().create_timer(0.1).timeout
+	suite.check(cup.position.y < at.y - 0.5, "a small thing jumps when it is hit")
+	await suite.runner.get_tree().create_timer(0.4).timeout
+	suite.check(cup.position.is_equal_approx(at) and is_zero_approx(cup.rotation), "and lands exactly where it stood")
+	cup.free()
 
 
 ## 真的地圖：每一件會反應的擺設都掛上了，而且一路上都留著打不壞的燈。

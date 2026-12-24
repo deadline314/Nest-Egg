@@ -9,4 +9,4 @@ display_name = "檢查桌與置物籃"
 texture = "res://art/environment/scene_props/gate_hall/gate_hall__inspection_table.png"
 size = Vector2(45.8, 27)
 category = &"scene"
-impacts = PackedStringArray("metal")
+impacts = PackedStringArray("metal", "loose")

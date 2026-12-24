@@ -13,3 +13,4 @@ glow_life = true
 has_glow = true
 size = Vector2(15, 30)
 category = &"scene"
+impacts = PackedStringArray("metal", "surge")

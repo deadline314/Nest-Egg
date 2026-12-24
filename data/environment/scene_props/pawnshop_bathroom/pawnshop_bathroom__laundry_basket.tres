@@ -9,3 +9,4 @@ display_name = "洗衣籃"
 texture = "res://art/environment/scene_props/pawnshop_bathroom/pawnshop_bathroom__laundry_basket.png"
 size = Vector2(22.6, 19.5)
 category = &"scene"
+impacts = PackedStringArray("cloth", "loose")

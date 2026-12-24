@@ -9,3 +9,4 @@ display_name = "櫃台上的便條"
 texture = "res://art/environment/scene_props/ch4_note/ch4_note__counter.png"
 size = Vector2(8.4, 7.2)
 category = &"scene"
+impacts = PackedStringArray("wood", "paper")

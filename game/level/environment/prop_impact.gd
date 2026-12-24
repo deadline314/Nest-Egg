@@ -5,8 +5,10 @@ extends Area2D
 ##   light 打得壞，那一塊真的變暗，沒察覺的敵人看不遠；bell 會響，附近沒察覺的敵人走過去看；power 冒火花，電會傳到附近的水裡；
 ##   puddle 會導電的積水；water 水管打破漏水，地上積成一灘；steam 噴一陣蒸汽，擋視線也擋子彈，站進去會燙；hang 射斷掉下來砸人；
 ##   glass、wood、box、paper、metal、stone、sand（沙包漏沙）掉碎塊、留下洞或裂紋，碎的留在地上。軟的東西由 SwayKick 負責（sway、nudge）。
-##   只改樣子、不影響打鬥的四種（BG-151）：arc 露在外面的電，平常偶爾跳到旁邊的金屬，跳的那一刻照亮四周；cloth 打到的地方凹一下彈回來；
-##   swing 吊著的整件晃，燈跟著晃；screen 打到哪一台就花掉哪一台，再打就黑了。平常自己動由 PropLife 一次挑一件（stir）。
+##   只改樣子、不影響打鬥的（BG-151）：arc 露在外面的電，平常偶爾跳到旁邊的金屬，跳的那一刻照亮四周；cloth 打到的地方凹一下彈回來；
+##   swing 吊著的整件晃，燈跟著晃；screen 打到哪一台就花掉哪一台，再打就黑了；
+##   paper 飛起一兩張紙；plant 掉幾片葉子；liquid、oil 濺出來、從洞裡流一小段；vapor 冒一口熱氣（不燙人，燙人的是 steam）；hot 火星跳一下、火光晃一下；
+##   loose 小東西跳一下，大架子掉幾件小的；surge 有電的冒一點火花、暗一下再亮。平常自己動由 PropLife 一次挑一件（stir）。
 ## 只給子彈飛過、近戰揮過、爆炸震到時查詢，不擋子彈、不擋人；沒被打到時不跑每影格更新。
 ## 敵人的子彈只會打出碎塊，不會替玩家打壞燈或引爆機關。壞掉的（light、hang、破洞）跟著 WorldState 存下來。
 
@@ -15,9 +17,10 @@ const GROUP := &"prop_impact"
 ## 平常會自己動的（資料有 idle），PropLife 從這裡挑。
 const LIVELY := &"prop_lively"
 ## 不影響打鬥、每一張地圖都有的幾種；其他的要地圖開了 scenery_reacts 才有。
-const LIVING: Array[StringName] = [&"arc", &"cloth", &"swing", &"screen", &"glass"]
+const LIVING: Array[StringName] = [&"arc", &"cloth", &"swing", &"screen", &"glass", &"vapor", &"hot", &"loose", &"liquid", &"oil", &"plant", &"surge"]
 ## 敵人的子彈也打得到的幾種。
-const HARMLESS: Array[StringName] = [&"glass", &"wood", &"box", &"paper", &"metal", &"stone", &"sand", &"arc", &"cloth", &"swing", &"screen"]
+const HARMLESS: Array[StringName] = [&"glass", &"wood", &"box", &"paper", &"metal", &"stone", &"sand", &"arc", &"cloth", &"swing", &"screen",
+	&"puddle", &"vapor", &"hot", &"loose", &"liquid", &"oil", &"plant", &"surge"]
 ## 一件最多留下幾個痕跡。離舊的這麼近就算打在同一個上，它的裂痕或掉漆變大一點，中間的洞不變大，疊在一起才不會連成一片黑。
 const MARKS_MAX := 6
 const MARK_APART := 2.4
@@ -44,6 +47,10 @@ const BLADE_AGAIN := 0.035
 const LIGHT_REACH := 13.0
 ## 掉在地上的碎片最多幾塊。
 const LITTER_MAX := 8
+## 比這個大的擺設不會整件跳起來，只從上面掉幾件小東西。
+const HOP_MAX := Vector2(44.0, 44.0)
+## 打破的容器多久滴一下（秒）。
+const LEAK_GAP := 0.03
 const FALL_GRAVITY := 1300.0
 const FALL_REACH := 480.0
 ## 比寬高這麼多倍的東西落地後會倒下來，不會直直立著。
@@ -78,6 +85,7 @@ var _stir_at := 0
 var _screen_hits := PackedInt32Array()
 var _dead_screens := 0
 var _effect: Tween
+var _hop: Tween
 
 
 ## 一種反應的設定；沒有這一種回傳空的並記錄。
@@ -211,20 +219,31 @@ func struck(at: Vector2, along: Vector2, by_player := true, wide := false, blade
 				var reach := data.size.y * 0.3 if _kinds.has(&"swing") else LIGHT_REACH # 吊著的燈：打到掛鉤那頭只會晃
 				if wide or _kinds.size() == 1 or _passes(at, along, light_point(), reach):
 					_put_out(true)
+				elif not is_broken(&"light"):
+					_prop.flutter(0.4, 0.45)  # 打在旁邊：接觸不良，暗一下再亮
 			&"bell": _ring()
 			&"power": _short(light_point() if data.light_radius > 0.0 else at)
 			&"water": _leak(at)
 			&"steam": _vent(at)
 			&"hang": _drop(along)
-			&"puddle": pass
+			&"puddle":
+				if _take(&"puddle"):
+					_sound(&"puddle")
+					_splash(&"puddle", Vector2(at.x, _prop.global_position.y + data.size.y * 0.5), Vector2.ZERO, int(spec(&"puddle").get("chips", 4)))
 			&"arc":
 				if _discharge(true):
 					shed(_prop, _prop.to_global(data.arc_from * data.size) if not wide else at.clamp(_prop.global_position, _prop.global_position + data.size), along)
 					_prop.go_dark(ARC_DARK, ARC_BACK)
 					_stir_at = Time.get_ticks_msec() + int((ARC_DARK + ARC_BACK) * 1000.0)
-			&"cloth": _dent(at, along)
+			&"cloth": _dent(at, along, blade)
 			&"swing": _creak()
 			&"screen": _scramble(at)
+			&"vapor": _puff(at)
+			&"hot": _stoke(at)
+			&"loose": _rattle(at, along)
+			&"liquid", &"oil": _spill(kind, at, along)
+			&"plant": _shed(at, along)
+			&"surge": _surge(at)
 			&"glass":
 				if _kinds.size() == 1 or data.glass_region.has_point(_on_picture(at)):
 					_chip(kind, at, along)
@@ -454,7 +473,9 @@ func _scar_kind(uv: Vector2) -> StringName:
 	if _kinds.has(&"glass") and data.glass_region.has_point(uv):
 		return &"glass"
 	for kind in _kinds:
-		if kind != &"glass" and kind != &"cloth" and SCARS.has(kind) and float(spec(kind).get("hole", 0.0)) > 0.0:
+		if kind == &"cloth":
+			return &""  # 布排在前面：這件主要是布，破洞由 _dent 留
+		if kind != &"glass" and SCARS.has(kind) and float(spec(kind).get("hole", 0.0)) > 0.0:
 			return kind
 	return &""
 
@@ -561,6 +582,7 @@ func stir() -> void:
 		_stir_at = Time.get_ticks_msec() + int(randf_range(float(idle[0]), float(idle[1])) * 1000.0)
 		match kind:
 			&"arc": _discharge(false)
+			&"hot": _prop.flutter(randf_range(0.12, 0.25), randf_range(0.6, 1.1))
 			&"swing": _sway_kick().push(randf_range(0.12, 0.24) * (1.0 if randf() < 0.5 else -1.0))
 			&"screen":
 				var screen := randi() % _screen_hits.size()
@@ -681,11 +703,12 @@ func _sway_kick() -> SwayKick:
 
 
 ## 布：打到的地方往子彈的方向凹，彈回來，留下一個小破洞。整塊晃動由 SwayKick 負責。
-func _dent(at: Vector2, along: Vector2) -> void:
+func _dent(at: Vector2, along: Vector2, blade := false) -> void:
 	var s := spec(&"cloth")
 	_sound(&"cloth")
 	_broken[&"cloth"] = true
-	_mark(at, &"cloth", false, _garment_at(at))
+	if _kinds[0] == &"cloth" or data.sway_parts.size() > 0:
+		_mark(at, &"cloth", blade, _garment_at(at))
 	if Settings.get_reduce_ui_motion():
 		return
 	var uv := _on_picture(at)
@@ -774,6 +797,120 @@ func _play_glitch(screen: int, steps: Array) -> void:
 		from = float(step[0])
 
 
+# --- 冒熱氣的、裝了水的、鬆動的、植物、有電的（只改樣子，BG-151） ----------------
+
+## 熱氣一口一口冒出來，不擋視線也不燙人。
+func _puff(at: Vector2) -> void:
+	if not _take(&"vapor"):
+		return
+	_sound(&"vapor")
+	var from := at
+	if data.steam:
+		from = _prop.steam_world_position()
+	elif not data.steam_wisps.is_empty():
+		var uv := data.steam_wisps[0]
+		from = _prop.to_global(Vector2(1.0 - uv.x if _prop.flip else uv.x, uv.y) * data.size)
+	var tween := create_tween()
+	for i in int(spec(&"vapor").get("puffs", 4)):
+		tween.tween_callback(func() -> void: Fx.steam(from + Vector2(randf_range(-3.0, 3.0), 0.0)))
+		tween.tween_interval(0.09)
+
+
+## 爐火被震一下：幾顆火星、火光暗一下再旺起來。
+func _stoke(at: Vector2) -> void:
+	if not _take(&"hot"):
+		return
+	var from := light_point() if data.light_radius > 0.0 else at
+	Fx.embers(from, Color(1.0, 0.55, 0.22), int(spec(&"hot").get("chips", 5)), 55.0, 0.7, 3.0)
+	if not is_broken(&"light"):
+		_prop.flutter(0.45, 0.6)
+
+
+## 有電的東西：打到的地方冒一點火花，自己暗一下再亮。
+func _surge(at: Vector2) -> void:
+	if _prop.supply <= 0.0 or not _take(&"surge"):
+		return
+	_sound(&"surge")
+	Fx.sparks(at, ARC_COLOR, int(spec(&"surge").get("chips", 4)), 95.0, 0.24)
+	_prop.flutter(0.55, 0.5)
+
+
+## 裝著液體的：濺出幾滴，再從洞裡流一小段就停。
+func _spill(kind: StringName, at: Vector2, along: Vector2) -> void:
+	if not _take(kind):
+		return
+	var s := spec(kind)
+	_sound(kind)
+	_splash(kind, at, -along, int(s.get("chips", 4)))
+	if Settings.get_reduce_ui_motion():
+		return
+	var hole := _prop.to_local(at)
+	var tween := create_tween()
+	for i in int(s.get("leak", 7)):
+		tween.tween_interval(LEAK_GAP)
+		tween.tween_callback(func() -> void: _drop_liquid(kind, _prop.to_global(hole), Vector2(-along.x * randf_range(12.0, 18.0) * (1.0 - float(i) / float(s.get("leak", 7))), 16.0)))
+
+
+func _splash(kind: StringName, at: Vector2, back: Vector2, count: int) -> void:
+	for i in count:
+		_drop_liquid(kind, at, Vector2(back.x * randf_range(15.0, 60.0) + randf_range(-32.0, 32.0), randf_range(-95.0, -40.0)))
+
+
+func _drop_liquid(kind: StringName, at: Vector2, velocity: Vector2) -> void:
+	var pool := DebrisPool.near(_prop)
+	var floor_y := Fx.floor_y_below(at + Vector2.UP * 4.0, FALL_REACH)
+	if pool != null and is_finite(floor_y) and not Settings.get_reduce_ui_motion():
+		var colors := _colors(kind)
+		pool.spawn(at, velocity, floor_y, randf_range(0.35, 0.65), colors[randi() % colors.size()], DebrisPool.Look.DROP)
+
+
+## 小東西整件跳一下、歪一下再站好；大架子和貨架不動，從上面掉下一兩件小的。
+func _rattle(at: Vector2, along: Vector2) -> void:
+	if carried or not _take(&"loose"):
+		return
+	_sound(&"loose")
+	if data.size.x > HOP_MAX.x or data.size.y > HOP_MAX.y or not _prop.standing:
+		_throw(&"loose", at, along, 2)
+		return
+	if Settings.get_reduce_ui_motion() or (_hop != null and _hop.is_running()):
+		return
+	var rest := _prop.position
+	var foot := Vector2(data.size.x * 0.5, data.size.y)
+	var side := 1.0 if along.x >= 0.0 else -1.0
+	var high := float(spec(&"loose").get("hop", 2.6))
+	_hop = create_tween()
+	_hop.tween_method(func(t: float) -> void:
+		# 跳一大下、落地再小彈一下；兩下之間都踩回地面。
+		var air := sin(PI * t / 0.62) if t < 0.62 else 0.28 * sin(PI * (t - 0.62) / 0.38)
+		var angle := side * 0.07 * sin(PI * t * 1.6) * (1.0 - t)
+		_prop.rotation = angle
+		_prop.position = rest + foot - foot.rotated(angle) - Vector2(0.0, absf(air) * high)
+	, 0.0, 1.0, 0.3)
+	_hop.tween_callback(func() -> void:
+		_prop.rotation = 0.0
+		_prop.position = rest)
+
+
+## 植物掉幾片葉子。
+func _shed(at: Vector2, along: Vector2) -> void:
+	if not _take(&"plant"):
+		return
+	_sound(&"plant")
+	_flutter_down(&"plant", at, along, int(spec(&"plant").get("chips", 3)), DebrisPool.Look.LEAF, Vector2(3.4, 5.0))
+
+
+## 輕的東西飛起來再飄下來（紙、葉子）。
+func _flutter_down(kind: StringName, at: Vector2, along: Vector2, count: int, look: DebrisPool.Look, sizes: Vector2) -> void:
+	var pool := DebrisPool.near(_prop)
+	var floor_y := Fx.floor_y_below(at, FALL_REACH)
+	if pool == null or not is_finite(floor_y) or Settings.get_reduce_ui_motion():
+		return
+	var colors := _colors(kind)
+	for i in count:
+		pool.spawn(at + Vector2(randf_range(-4.0, 4.0), randf_range(-4.0, 2.0)), Vector2(along.x * randf_range(30.0, 80.0), randf_range(-120.0, -60.0)), floor_y,
+			randf_range(sizes.x, sizes.y), colors[i % colors.size()], look)
+
+
 func _restart_effect() -> void:
 	if _effect != null:
 		_effect.kill()
@@ -781,6 +918,12 @@ func _restart_effect() -> void:
 
 
 func _throw(kind: StringName, at: Vector2, along: Vector2, count: int) -> void:
+	if kind == &"metal":
+		Fx.sparks(at, Color(1.0, 0.72, 0.4), count, 110.0, 0.2, -along + Vector2.UP * 0.4, 1.4)  # 鐵不會掉塊，只冒火花
+		return
+	if kind == &"paper":
+		_flutter_down(kind, at, along, mini(count, 2), DebrisPool.Look.SHEET, Vector2(3.0, 4.2))
+		return
 	if Settings.get_reduce_ui_motion():
 		return
 	var pool := DebrisPool.near(_prop)
@@ -789,7 +932,7 @@ func _throw(kind: StringName, at: Vector2, along: Vector2, count: int) -> void:
 		return
 	var colors := _colors(kind)
 	for i in count:
-		pool.spawn(at, Vector2(along.x * randf_range(20.0, 90.0) + randf_range(-30.0, 30.0), randf_range(-110.0, -30.0)), floor_y, randf_range(1.8, 4.2), colors[i % colors.size()], kind == &"glass")
+		pool.spawn(at, Vector2(along.x * randf_range(20.0, 90.0) + randf_range(-30.0, 30.0), randf_range(-110.0, -30.0)), floor_y, randf_range(1.8, 4.2), colors[i % colors.size()], DebrisPool.Look.SHARD if kind == &"glass" else DebrisPool.Look.CHUNK)
 
 
 func _colors(kind: StringName) -> Array[Color]:

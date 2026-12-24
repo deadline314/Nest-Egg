@@ -9,4 +9,4 @@ display_name = "小板凳與臉盆"
 texture = "res://art/environment/scene_props/pawnshop_bathroom/pawnshop_bathroom__bath_stool_basin.png"
 size = Vector2(22.3, 18)
 category = &"scene"
-impacts = PackedStringArray("wood")
+impacts = PackedStringArray("wood", "liquid", "loose")

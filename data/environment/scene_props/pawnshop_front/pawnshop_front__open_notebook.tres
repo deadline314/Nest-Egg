@@ -9,3 +9,4 @@ display_name = "櫃台上攤開的筆記本"
 texture = "res://art/environment/scene_props/pawnshop_front/pawnshop_front__open_notebook.png"
 size = Vector2(14, 5.5)
 category = &"scene"
+impacts = PackedStringArray("paper")

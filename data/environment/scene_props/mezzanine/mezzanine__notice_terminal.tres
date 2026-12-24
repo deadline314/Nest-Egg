@@ -11,4 +11,5 @@ has_glow = true
 size = Vector2(15.9, 48)
 category = &"scene"
 glow_scan = 0.2
-impacts = PackedStringArray("glass")
+impacts = PackedStringArray("screen")
+screens = Array[Rect2]([Rect2(0.19, 0.09, 0.5, 0.18)])

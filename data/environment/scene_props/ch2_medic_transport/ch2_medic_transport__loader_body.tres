@@ -9,4 +9,4 @@ display_name = "裝卸機機身"
 texture = "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__loader_body.png"
 size = Vector2(45, 48)
 category = &"scene"
-impacts = PackedStringArray("metal")
+impacts = PackedStringArray("metal", "surge")

@@ -9,4 +9,4 @@ display_name = "玩偶與積木"
 texture = "res://art/environment/scene_props/yong_hideout/yong_hideout__toy_corner.png"
 size = Vector2(40.3, 14)
 category = &"scene"
-impacts = PackedStringArray("wood")
+impacts = PackedStringArray("wood", "cloth", "loose")

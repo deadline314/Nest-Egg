@@ -29,8 +29,9 @@ SIZE_SLACK = 0.15
 SHAPES = ROOT / "data/environment/prop_shapes.json"  # 每一種擺設哪裡是實心的：彈孔只留在這上面（PropImpact），跟著總表一起產生
 SHAPE_CELLS = 24
 IMPACTS = {"light": "打得壞、變暗", "bell": "會響、引人來看", "power": "冒火花、通到水裡", "puddle": "會導電", "water": "漏水", "steam": "噴蒸汽", "hang": "射斷掉下來",
-           "glass": "玻璃碎", "wood": "木板破", "box": "紙箱破", "paper": "紙飛", "metal": "鐵皮凹、掉屑", "stone": "掉石屑", "sand": "漏沙",
-           "arc": "提早放電、照亮旁邊", "cloth": "凹一下彈回來、留個小洞", "swing": "整件晃、燈跟著晃", "screen": "那一台花掉，再打就黑"}
+           "glass": "玻璃碎", "wood": "木板破", "box": "紙箱破", "paper": "飛起一張紙", "metal": "鐵皮凹、掉屑", "stone": "掉石屑", "sand": "漏沙",
+           "arc": "提早放電、照亮旁邊", "cloth": "凹一下彈回來、留個小洞", "swing": "整件晃、燈跟著晃", "screen": "那一台花掉，再打就黑",
+           "vapor": "冒一口熱氣", "hot": "火星跳、火光晃", "loose": "跳一下、小東西掉下來", "liquid": "濺出來、流一小段", "oil": "漏一小段油", "plant": "掉葉子", "surge": "冒火花、暗一下再亮"}
 # 是什麼做的（BG-151，prop_reality.json 的 made_of，一件可以有兩種）：反應照這個鋪，每一種擺設都要寫。none＝印在牆上地上的痕跡，或坐著的人。
 MADE_OF = {"power": "通電", "glass": "玻璃", "metal": "金屬", "wood": "木頭", "cloth": "布", "paper": "紙", "water": "水", "steam": "蒸氣", "hot": "會發熱", "hanging": "吊掛",
            "loose": "鬆動的小東西", "screen": "螢幕", "liquid": "液體容器", "plant": "植物", "stone": "石頭水泥", "none": "沒有反應"}

@@ -9,4 +9,4 @@ display_name = "守衛的值班表"
 texture = "res://art/environment/scene_props/dock_warehouse/dock_warehouse__duty_roster.png"
 size = Vector2(18, 14)
 category = &"scene"
-impacts = PackedStringArray("paper")
+impacts = PackedStringArray("paper", "wood")

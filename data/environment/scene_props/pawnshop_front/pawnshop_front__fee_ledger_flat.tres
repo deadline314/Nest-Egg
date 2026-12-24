@@ -9,3 +9,4 @@ display_name = "手續費帳本"
 texture = "res://art/environment/scene_props/pawnshop_front/pawnshop_front__fee_ledger_flat.png"
 size = Vector2(14, 4.5)
 category = &"scene"
+impacts = PackedStringArray("paper")

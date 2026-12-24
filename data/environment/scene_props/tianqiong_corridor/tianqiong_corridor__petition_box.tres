@@ -10,4 +10,4 @@ texture = "res://art/environment/scene_props/tianqiong_corridor/tianqiong_corrid
 has_glow = true
 size = Vector2(48, 45)
 category = &"scene"
-impacts = PackedStringArray("metal")
+impacts = PackedStringArray("paper", "metal")

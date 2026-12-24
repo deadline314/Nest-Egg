@@ -17,4 +17,5 @@ light_offset = Vector2(9.5, 14)
 size = Vector2(18.9, 42)
 category = &"scene"
 wall_shadow = true
-impacts = PackedStringArray("light", "metal")
+impacts = PackedStringArray("screen", "light", "metal")
+screens = Array[Rect2]([Rect2(0.3, 0.25, 0.42, 0.17)])

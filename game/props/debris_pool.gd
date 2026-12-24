@@ -17,6 +17,14 @@ const FADE_TIME := 0.5
 ## 玻璃片：尖的三角形，透得過去，轉到某個角度才反一下光。
 const SHARD_ALPHA := 0.42
 const GROUP := &"debris_pool"
+## 碎塊的樣子：塊、玻璃片、一張紙、一片葉子、一滴水。紙和葉子輕，左右飄著慢慢落；水滴落地就沒了。
+enum Look {CHUNK, SHARD, SHEET, LEAF, DROP}
+## 紙與葉子最快落多快、左右飄多遠（像素／秒）、多久飄一個來回（弧度／秒）。
+const DRIFT_FALL := {Look.SHEET: 42.0, Look.LEAF: 34.0}
+const DRIFT_SIDE := 26.0
+const DRIFT_RATE := 4.2
+## 飄下來的留久一點。
+const DRIFT_REST := 2.6
 
 var _pos := PackedVector2Array()
 var _vel := PackedVector2Array()
@@ -28,7 +36,8 @@ var _angle := PackedFloat32Array()
 var _rest := PackedFloat32Array()
 var _color := PackedColorArray()
 var _alive := PackedByteArray()
-var _shard := PackedByteArray()
+var _look := PackedByteArray()
+var _age := PackedFloat32Array()
 var _next := 0
 var _active := 0
 var _shape := PackedVector2Array()
@@ -60,13 +69,14 @@ func _init() -> void:
 	_rest.resize(CAPACITY)
 	_color.resize(CAPACITY)
 	_alive.resize(CAPACITY)
-	_shard.resize(CAPACITY)
+	_look.resize(CAPACITY)
+	_age.resize(CAPACITY)
 	_shape.resize(4)
 	set_process(false)
 
 
 ## 放出一塊碎塊（世界座標）；floor_y 是它會落在的地面高度。回傳用到的格位。
-func spawn(at: Vector2, velocity: Vector2, floor_y: float, size: float, color: Color, shard := false) -> int:
+func spawn(at: Vector2, velocity: Vector2, floor_y: float, size: float, color: Color, look := Look.CHUNK) -> int:
 	var i := _next
 	_next = (_next + 1) % CAPACITY
 	if _alive[i] == 0:
@@ -80,7 +90,8 @@ func spawn(at: Vector2, velocity: Vector2, floor_y: float, size: float, color: C
 	_angle[i] = float(i) * 0.7
 	_rest[i] = -1.0
 	_color[i] = color
-	_shard[i] = 1 if shard else 0
+	_look[i] = look
+	_age[i] = float(i) * 1.3
 	set_process(true)
 	return i
 
@@ -95,16 +106,23 @@ func _process(delta: float) -> void:
 			continue
 		if _rest[i] >= 0.0:
 			_rest[i] += delta
-			if _rest[i] >= REST_TIME + FADE_TIME:
+			if _rest[i] >= _rest_time(i) + FADE_TIME:
 				_alive[i] = 0
 				_active -= 1
 			continue
 		var v := _vel[i]
+		if DRIFT_FALL.has(_look[i]):
+			_drift(i, v, delta)
+			continue
 		v.y += GRAVITY * delta
 		var p := _pos[i] + v * delta
 		_angle[i] += _spin[i] * delta
 		var ground := _floor[i] - _size[i] * 0.5
 		if p.y >= ground and v.y > 0.0:
+			if _look[i] == Look.DROP:
+				_alive[i] = 0
+				_active -= 1
+				continue
 			p.y = ground
 			v = Vector2(v.x * FRICTION, -v.y * BOUNCE)
 			_spin[i] *= FRICTION
@@ -119,28 +137,72 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 
+func _rest_time(i: int) -> float:
+	return DRIFT_REST if DRIFT_FALL.has(_look[i]) else REST_TIME
+
+
+## 紙和葉子：被帶起來的速度很快被空氣吃掉，然後左右飄著落下，到地上就平躺。
+func _drift(i: int, v: Vector2, delta: float) -> void:
+	_age[i] += delta
+	v.x = lerpf(v.x, cos(_age[i] * DRIFT_RATE) * DRIFT_SIDE, 1.0 - exp(-3.0 * delta))
+	v.y = lerpf(v.y, DRIFT_FALL[_look[i]] * (0.55 + 0.45 * absf(cos(_age[i] * DRIFT_RATE))), 1.0 - exp(-4.0 * delta))
+	_pos[i] += v * delta
+	_vel[i] = v
+	_angle[i] = sin(_age[i] * DRIFT_RATE) * 0.6
+	if _pos[i].y >= _floor[i] - 0.6 and v.y > 0.0:
+		_pos[i].y = _floor[i] - 0.6
+		_angle[i] = 0.0
+		_rest[i] = 0.0
+
+
 func _draw() -> void:
 	for i in CAPACITY:
 		if _alive[i] == 0:
 			continue
 		var fade := 1.0
-		if _rest[i] > REST_TIME:
-			fade = 1.0 - (_rest[i] - REST_TIME) / FADE_TIME
+		if _rest[i] > _rest_time(i):
+			fade = 1.0 - (_rest[i] - _rest_time(i)) / FADE_TIME
 		var half := _size[i] * 0.5
-		if _shard[i] == 1:
-			_draw_shard(i, half, fade)
-			continue
-		# 不規則的四邊形（每塊依格位固定形狀），左上亮、其餘是本色，底下一條暗邊當影子。
+		match _look[i]:
+			Look.SHARD:
+				_draw_shard(i, half, fade)
+				continue
+			Look.SHEET, Look.LEAF:
+				_draw_drifting(i, half, fade)
+				continue
+			Look.DROP:
+				draw_line(_pos[i], _pos[i] - _vel[i].normalized() * clampf(_vel[i].length() * 0.022, 1.2, 3.4), Color(_color[i], 0.8), _size[i], true)
+				continue
+		# 扁而長短不一的四邊形（每塊依格位固定形狀；接近正方形的看起來像方塊），左上亮、其餘是本色，底下一條暗邊當影子。
 		var rot := Transform2D(_angle[i], _pos[i])
 		var k := float(i % 5) * 0.12
-		_shape[0] = rot * Vector2(-half, -half * (0.6 + k))
-		_shape[1] = rot * Vector2(half * (0.8 - k), -half)
-		_shape[2] = rot * Vector2(half, half * (0.7 + k))
-		_shape[3] = rot * Vector2(-half * (0.9 - k), half)
+		var tall := half * (0.34 + float(i % 4) * 0.12)
+		_shape[0] = rot * Vector2(-half, -tall * (0.6 + k))
+		_shape[1] = rot * Vector2(half * (0.8 - k), -tall)
+		_shape[2] = rot * Vector2(half, tall * (0.7 + k))
+		_shape[3] = rot * Vector2(-half * (0.9 - k), tall)
 		var base := _color[i]
 		draw_colored_polygon(_shape, Color(base, fade))
 		draw_line(_shape[0], _shape[1], Color(base.lightened(0.25), fade), 1.0)
 		draw_line(_shape[2], _shape[3], Color(base.darkened(0.5), fade), 1.0)
+
+
+## 飄著的時候一直翻面，看得到正面與背面；躺在地上時只剩薄薄一片。
+func _draw_drifting(i: int, half: float, fade: float) -> void:
+	var turn := cos(_age[i] * DRIFT_RATE * 0.7)
+	var flat := 0.14 if _rest[i] >= 0.0 else signf(turn) * maxf(absf(turn), 0.16)
+	var rot := Transform2D(_angle[i], _pos[i])
+	var leaf := _look[i] == Look.LEAF
+	var tall := half * flat * (0.55 if leaf else 1.3)
+	# 紙不是硬板：飛的時候兩個對角翹起來，四邊不平行。
+	var curl := 0.0 if leaf or _rest[i] >= 0.0 else half * 0.45 * absf(flat) * sin(_age[i] * DRIFT_RATE * 1.3)
+	_shape[0] = rot * Vector2(-half, 0.0 if leaf else -tall + curl)
+	_shape[1] = rot * Vector2(half * (0.1 if leaf else 0.9), -tall)
+	_shape[2] = rot * Vector2(half, 0.0 if leaf else tall + curl)
+	_shape[3] = rot * Vector2(half * (0.1 if leaf else -0.8), tall)
+	draw_primitive(_shape, PackedColorArray([Color(_color[i] if flat > 0.0 else _color[i].darkened(0.3), fade)]), PackedVector2Array())
+	if leaf:
+		draw_line(_shape[0], _shape[2], Color(_color[i].darkened(0.45), fade), 0.4)
 
 
 func _draw_shard(i: int, half: float, fade: float) -> void:

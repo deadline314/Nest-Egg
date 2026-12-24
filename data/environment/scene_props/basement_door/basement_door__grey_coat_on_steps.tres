@@ -10,3 +10,4 @@ texture = "res://art/environment/scene_props/basement_door/basement_door__grey_c
 size = Vector2(25, 13.25)
 category = &"scene"
 inked = true
+impacts = PackedStringArray("cloth")

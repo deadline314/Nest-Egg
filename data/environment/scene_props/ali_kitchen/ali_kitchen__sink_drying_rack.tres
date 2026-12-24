@@ -15,4 +15,4 @@ drip_period = 2.6
 sway_parts = Array[Rect2]([Rect2(0.63, 0.51, 0.22, 0.31)])
 part_sway = 0.0
 nudge = 0.8
-impacts = PackedStringArray("glass")
+impacts = PackedStringArray("glass", "liquid", "loose")

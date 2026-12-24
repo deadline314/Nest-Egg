@@ -12,3 +12,4 @@ category = &"scene"
 sway_parts = Array[Rect2]([Rect2(0, 0.08, 0.53, 0.92)])
 part_sway = 0.0
 nudge = 1.0
+impacts = PackedStringArray("cloth")

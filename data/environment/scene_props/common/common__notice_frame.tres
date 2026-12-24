@@ -9,4 +9,4 @@ display_name = "只剩紙角的公告框"
 texture = "res://art/environment/scene_props/common/common__notice_frame.png"
 size = Vector2(33, 27)
 category = &"scene"
-impacts = PackedStringArray("glass")
+impacts = PackedStringArray("glass", "paper")

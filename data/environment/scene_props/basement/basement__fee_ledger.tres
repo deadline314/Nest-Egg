@@ -9,3 +9,4 @@ display_name = "手續費帳本"
 texture = "res://art/environment/scene_props/basement/basement__fee_ledger.png"
 size = Vector2(11.7, 8)
 category = &"scene"
+impacts = PackedStringArray("paper")

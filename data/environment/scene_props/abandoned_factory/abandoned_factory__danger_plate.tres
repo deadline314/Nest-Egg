@@ -9,4 +9,4 @@ display_name = "小警示鐵牌"
 texture = "res://art/environment/scene_props/abandoned_factory/abandoned_factory__danger_plate.png"
 size = Vector2(15.7, 15)
 category = &"scene"
-impacts = PackedStringArray("metal")
+impacts = PackedStringArray("metal", "loose")

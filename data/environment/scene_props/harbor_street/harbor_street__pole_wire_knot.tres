@@ -10,4 +10,4 @@ texture = "res://art/environment/scene_props/harbor_street/harbor_street__pole_w
 sway = 0.6
 size = Vector2(27.8, 135)
 category = &"scene"
-impacts = PackedStringArray("power")
+impacts = PackedStringArray("power", "wood")

@@ -13,4 +13,4 @@ has_glow = true
 size = Vector2(60.8, 54)
 steam_offset = Vector2(9.9, 24)
 category = &"scene"
-impacts = PackedStringArray("steam")
+impacts = PackedStringArray("steam", "metal")

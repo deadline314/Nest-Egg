@@ -9,4 +9,4 @@ display_name = "拆掉機器後剩下的配線"
 texture = "res://art/environment/scene_props/common/common__conduit_cut.png"
 size = Vector2(27, 58)
 category = &"scene"
-impacts = PackedStringArray("metal")
+impacts = PackedStringArray("metal", "surge")

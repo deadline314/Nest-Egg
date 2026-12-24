@@ -16,4 +16,4 @@ has_glow = true
 glow_intensity = 0.7
 size = Vector2(103.6, 106)
 category = &"scene"
-impacts = PackedStringArray("light")
+impacts = PackedStringArray("light", "metal", "stone")

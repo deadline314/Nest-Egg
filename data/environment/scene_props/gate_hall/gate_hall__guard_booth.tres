@@ -13,4 +13,4 @@ light_color = Color(1, 0.86, 0.62, 1)
 light_offset = Vector2(35.65, 49.2)
 size = Vector2(71.2, 82)
 category = &"scene"
-impacts = PackedStringArray("glass")
+impacts = PackedStringArray("glass", "metal")

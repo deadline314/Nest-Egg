@@ -9,3 +9,4 @@ display_name = "錢袋與錢箱"
 texture = "res://art/environment/scene_props/yong_hideout/yong_hideout__money_sacks.png"
 size = Vector2(34.3, 24)
 category = &"scene"
+impacts = PackedStringArray("cloth", "paper")

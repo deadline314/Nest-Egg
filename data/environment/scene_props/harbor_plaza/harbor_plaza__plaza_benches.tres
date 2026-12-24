@@ -9,4 +9,4 @@ display_name = "廣場長椅"
 texture = "res://art/environment/scene_props/harbor_plaza/harbor_plaza__plaza_benches.png"
 size = Vector2(60.2, 24)
 category = &"scene"
-impacts = PackedStringArray("stone")
+impacts = PackedStringArray("wood", "stone")

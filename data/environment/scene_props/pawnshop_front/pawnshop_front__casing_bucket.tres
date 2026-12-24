@@ -9,4 +9,4 @@ display_name = "彈殼桶"
 texture = "res://art/environment/scene_props/pawnshop_front/pawnshop_front__casing_bucket.png"
 size = Vector2(17.4, 15)
 category = &"scene"
-impacts = PackedStringArray("metal", "bell")
+impacts = PackedStringArray("metal", "bell", "loose")

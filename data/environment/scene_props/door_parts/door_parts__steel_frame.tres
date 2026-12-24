@@ -9,3 +9,4 @@ display_name = "鋼門框"
 texture = "res://art/environment/scene_props/door_parts/door_parts__steel_frame.png"
 size = Vector2(32, 68)
 category = &"scene"
+impacts = PackedStringArray("metal")

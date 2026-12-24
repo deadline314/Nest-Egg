@@ -11,4 +11,4 @@ steam_offset = Vector2(10, 2)
 steam = true
 size = Vector2(29.9, 27)
 category = &"scene"
-impacts = PackedStringArray("steam")
+impacts = PackedStringArray("steam", "metal")

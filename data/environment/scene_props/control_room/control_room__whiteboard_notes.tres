@@ -9,4 +9,4 @@ display_name = "白板與便利貼"
 texture = "res://art/environment/scene_props/control_room/control_room__whiteboard_notes.png"
 size = Vector2(47.9, 39)
 category = &"scene"
-impacts = PackedStringArray("metal")
+impacts = PackedStringArray("paper")

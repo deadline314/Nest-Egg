@@ -15,4 +15,4 @@ light_offset = Vector2(34.58, 41)
 has_glow = true
 size = Vector2(69.2, 82)
 category = &"scene"
-impacts = PackedStringArray("light", "steam", "metal")
+impacts = PackedStringArray("light", "steam", "metal", "wood")

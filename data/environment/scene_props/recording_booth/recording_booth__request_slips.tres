@@ -9,3 +9,4 @@ display_name = "夾好的點歌單"
 texture = "res://art/environment/scene_props/recording_booth/recording_booth__request_slips.png"
 size = Vector2(8.1, 6.4)
 category = &"scene"
+impacts = PackedStringArray("paper")

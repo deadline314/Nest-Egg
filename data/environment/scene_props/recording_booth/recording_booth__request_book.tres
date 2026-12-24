@@ -9,3 +9,4 @@ display_name = "點歌簿"
 texture = "res://art/environment/scene_props/recording_booth/recording_booth__request_book.png"
 size = Vector2(16, 10.1)
 category = &"scene"
+impacts = PackedStringArray("paper")
