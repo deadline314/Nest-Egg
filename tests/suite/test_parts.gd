@@ -313,6 +313,7 @@ func _test_burning() -> void:
 	check(is_equal_approx(man.status_effects().left(HitStatusData.Kind.BURN), guarded.status.seconds * guarded.status.through_guard), "第三級的火穿過盾，燒一半的時間")
 	await _test_shock()
 	await _test_tricks()
+	await _test_gun_art()
 	await _test_page()
 	await end_level(_level)
 	Enemy.activation_culling_enabled = culling
@@ -373,6 +374,57 @@ func _test_shock() -> void:
 
 
 ## 槍托、彈倉：空中推開自己、快拔、滑步換彈、裝到一半也能開。
+## 手上的槍照裝著的零件換樣子：槍口往前移、護木和後手一起動、燈有子彈才亮；圖都找得到。
+func _test_gun_art() -> void:
+	Progression.reset_run()
+	var player := _level.player
+	player.loadout.select(player.loadout.equip(load(SHOTGUN) as WeaponData))
+	await physics_frames(3)
+	var rig := player._visual.rig
+	var gun := player._visual._weapon_mechanism
+	var bare := RigLibrary.vec2(rig.weapon_def()["muzzle"])
+	var plain := rig._weapon_sprite.texture
+	var drawn: Dictionary = RigLibrary.weapon("shotgun")["parts"]
+	check(gun._has_pump() and rig._weapon_glow.visible, "護木是分開的一塊，有子彈時燈亮著")
+	for id: String in drawn:
+		var part := PartCatalog.find(StringName(id))
+		check(part != null and PartShop.grant(part.id), "%s 是真的零件" % id)
+		PartShop.fit(part.owner, part.slot, part.id)
+		await physics_frames(2)
+		check(rig._weapon_sprite.texture != plain and rig._weapon_sprite.texture.get_width() > int(drawn[id]["at"][0]) + 8, "%s 換了樣子" % id)
+		var ahead := RigLibrary.vec2(rig.weapon_def()["muzzle"]).x - bare.x
+		check(ahead > 5.0 if part.slot == &"muzzle" else is_zero_approx(ahead), "%s 的槍口在對的位置（%.1f）" % [id, ahead])
+		PartShop.fit(part.owner, part.slot, &"")
+		await physics_frames(2)
+		check(rig._weapon_sprite.texture == plain and RigLibrary.vec2(rig.weapon_def()["muzzle"]) == bare, "%s 拆下來就回到原本的槍" % id)
+	check(not gun._hot.visible and not gun._sparks.has_area(), "拆下電叉後不發紅、不跳電")
+	PartShop.fit(&"spread", &"muzzle", &"spread_fork")
+	await physics_frames(2)
+	gun.warm(1.0, 0.0)
+	check(gun._pump.self_modulate == rig._weapon_sprite.self_modulate, "護木和槍身一樣亮")
+	check(gun._hot.visible and gun._hot.self_modulate.r > 0.5 and gun._sparks.has_area(), "電叉開過槍棒子發紅，兩根棒子之間跳電")
+	gun.warm(0.0, 0.0)
+	check(is_zero_approx(gun._hot.self_modulate.r), "涼了就不紅")
+	PartShop.fit(&"spread", &"muzzle", &"")
+	var slot := player.loadout.active_slot
+	player.loadout.set_ammo(slot, 0, 24)
+	await physics_frames(2)
+	check(not rig._weapon_glow.visible, "打光子彈燈就熄")
+	player.loadout.start_reload()
+	var pulled := 0.0
+	while player.is_reloading():
+		await physics_frames(1)
+		var moved := gun._pump.position.x - gun._pump_at.x
+		check(is_equal_approx(moved, player._visual._input.support_hand.x), "後手跟著護木走")
+		pulled = minf(pulled, moved)
+	await physics_frames(2)
+	check(is_equal_approx(pulled, -gun._pump_travel) and is_zero_approx(gun._pump.position.x - gun._pump_at.x), "換彈時護木拉到底再推回來（%.2f）" % pulled)
+	check(rig._weapon_glow.visible, "裝好子彈燈又亮")
+	player.loadout.select(player.loadout.equip(load("res://data/weapons/rifle.tres") as WeaponData))
+	await physics_frames(2)
+	check(not gun._has_pump() and gun._parts[0].visible, "換成別把槍，照原本的零件畫")
+
+
 func _test_tricks() -> void:
 	for node in runner.get_tree().get_nodes_in_group(&"enemies"):
 		node.queue_free()

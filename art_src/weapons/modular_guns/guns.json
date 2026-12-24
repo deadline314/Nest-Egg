@@ -1,0 +1,26 @@
+{
+  "_說明": "能換零件的槍（build.py 讀取）。座標都是原圖像素；parts 的圖和原圖對齊，只有 region 裡不一樣。加一把槍、一個零件只加一筆。",
+  "guns": {
+    "shotgun": {
+      "source": "shotgun_base.webp",
+      "width": 192,
+      "grip": [558, 236],
+      "foregrip": [1275, 262],
+      "muzzle": [1966, 90],
+      "port": [702, 38, 168, 70],
+      "lamp": [659, 146, 26],
+      "highlight": 1.0,
+      "rust": 0.9,
+      "round": 4.5,
+      "pump": {"rect": [1080, 116, 496, 178], "tube_from": [955, 1072], "tube_rows": [140, 262], "barrel_from": [1000, 1060], "travel": 230},
+      "parts": {
+        "spread_dragon": {"source": "shotgun_dragon.webp", "region": [1725, 0, 375, 262], "muzzle": [2047, 91], "hot": [1950, 10, 110, 160]},
+        "spread_choke": {"source": "shotgun_choke.webp", "region": [1725, 0, 475, 262], "muzzle": [2140, 88]},
+        "spread_fork": {"source": "shotgun_fork.webp", "region": [1725, 0, 475, 262], "muzzle": [2066, 101], "hot": [1872, 45, 200, 110], "sparks": [1890, 72, 160, 58]},
+        "spread_long_tube": {"source": "shotgun_long_tube.webp", "region": [1880, 158, 140, 122], "over": true},
+        "spread_recoil": {"source": "shotgun_spring.webp", "region": [0, 0, 440, 500]},
+        "spread_sawn": {"source": "shotgun_sawn.webp", "region": [0, 0, 440, 500]}
+      }
+    }
+  }
+}

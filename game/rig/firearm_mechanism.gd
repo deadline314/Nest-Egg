@@ -8,11 +8,14 @@ const SLOTS: Array[String] = ["cell", "barrel", "rail"] # WeaponUpgradeData.Effe
 const FEEDS: Array[String] = ["drop", "rack", "split", "hinge"]
 
 const ROUND := "res://art/weapons/modular/heavy_round.png"
-const ROUND_LENGTH := 7.5  # 像素
+const ROUND_LENGTH := 7.5  # 像素；能換零件的槍寫在那把槍的 round
 const ROUND_OFFSET := Vector2(-2.0, 10.0)  # 手從腰側拿出來的位置（相對槍機）
 const HAND_UNDER := Vector2(-2.0, 1.0)  # 推彈時手掌在彈的下面
 const PUMP := 8.0  # 護木往後拉多遠（像素）
 const ROUND_FROM := 0.3
+const HOT := Color(1.0, 0.2, 0.04)
+const SPARK_EVERY := Vector2(1.6, 3.4)  # 平常隔幾秒跳一下；剛開過槍跳得比較密
+const SPARK_EVERY_HOT := Vector2(0.05, 0.16)
 const ROUND_TO := 0.72
 
 static var _recipes: Dictionary = {}
@@ -28,6 +31,17 @@ var _scale := 1.0
 var _progress := -1.0
 var _round: Sprite2D
 var _foregrip := Vector2.ZERO
+## 能換零件的槍只有護木會動；其他槍是三塊零件（_parts）。
+var _pump: Sprite2D
+var _body: Sprite2D
+var _round_length := ROUND_LENGTH
+var _pump_at := Vector2.ZERO
+var _pump_travel := 0.0
+var _port_at := Vector2.ZERO
+## 開槍後發紅的那一段，以及電在上下兩緣之間跳的那一段（沒有就是空的）。
+var _hot: Sprite2D
+var _sparks := Rect2()
+var _next_spark := 0.0
 
 
 func setup(weapon_root: Node2D, material: Material) -> void:
@@ -60,6 +74,8 @@ func present(visual_id: String, grip: Vector2, scale_per_texel: float, flags: in
 	var recipe: Dictionary = _recipes.get(visual_id, {})
 	if recipe.is_empty():
 		return {}
+	_show_pump(false)
+	_round_length = ROUND_LENGTH
 	_scale = scale_per_texel
 	_foregrip = (foregrip - grip) * _scale
 	_tier = int((flags & 1) != 0) + int((flags & 2) != 0) + int((flags & 4) != 0)
@@ -90,8 +106,86 @@ func present(visual_id: String, grip: Vector2, scale_per_texel: float, flags: in
 	return recipe
 
 
+## 能換零件的槍：槍身由骨架畫，這裡只放護木。gun 是 GunArt.dressed 的結果。
+func present_pump(gun: Dictionary, body: Sprite2D) -> void:
+	_body = body
+	var scale_per_texel := body.scale.x
+	var grip := RigLibrary.vec2(gun["grip"])
+	var pump: Dictionary = gun["pump"]
+	var port: Array = gun["port"]
+	if _pump == null:
+		_pump = Sprite2D.new()
+		_pump.centered = false
+		_pump.material = _parts[0].material
+		add_child(_pump)
+	_pump.texture = LitTextures.load_texture(RigLibrary.WEAPONS_PATH.get_base_dir().path_join(str(pump["file"])))
+	_pump.scale = Vector2.ONE * scale_per_texel
+	_pump_at = (RigLibrary.vec2(pump["at"]) - grip) * scale_per_texel
+	_pump_travel = float(pump["travel"]) * scale_per_texel
+	_port_at = (Vector2(port[0], port[1]) + Vector2(port[2], port[3]) * 0.5 - grip) * scale_per_texel
+	_foregrip = (RigLibrary.vec2(gun["foregrip"]) - grip) * scale_per_texel
+	_show_pump(true)
+	visible = true
+	_round_length = float(gun.get("round", ROUND_LENGTH))
+	_sparks = _on_gun(gun.get("sparks"), grip, scale_per_texel)
+	if gun.has("hot") and _hot == null:
+		_hot = Sprite2D.new()
+		_hot.centered = false
+		_hot.region_enabled = true
+		_hot.material = CharacterRig._glow_material()
+		add_child(_hot)
+	if _hot != null:
+		_hot.visible = gun.has("hot")
+		_hot.self_modulate = Color.BLACK
+	if gun.has("hot"):
+		var spot := _on_gun(gun["hot"], grip, scale_per_texel)
+		_hot.texture = gun["body"]
+		_hot.region_rect = Rect2(spot.position / scale_per_texel + grip, spot.size / scale_per_texel)
+		_hot.position = spot.position
+		_hot.scale = Vector2.ONE * scale_per_texel
+	support_hand(0.0)
+
+
+static func _on_gun(box: Variant, grip: Vector2, scale_per_texel: float) -> Rect2:
+	if not box is Array or box.size() != 4:
+		return Rect2()
+	return Rect2((Vector2(box[0], box[1]) - grip) * scale_per_texel, Vector2(box[2], box[3]) * scale_per_texel)
+
+
+## 每格呼叫：槍口剛開過槍發紅，電叉的兩根棒子偶爾跳一下電。heat 是槍管的熱度（0～1）。
+func warm(heat: float, delta: float) -> void:
+	if not _has_pump() or not is_visible_in_tree():
+		return
+	_pump.self_modulate = _body.self_modulate  # 暗處的補光和槍身一樣，不然護木會黑一塊
+	var glow := clampf(heat * 4.0, 0.0, 1.0)
+	if _hot != null and _hot.visible:
+		_hot.self_modulate = HOT * glow
+	if not _sparks.has_area():
+		return
+	_next_spark -= delta
+	if _next_spark > 0.0:
+		return
+	var wait := SPARK_EVERY_HOT if glow > 0.4 else SPARK_EVERY
+	_next_spark = randf_range(wait.x, wait.y)
+	var at := randf_range(0.0, 0.7)
+	Fx.arc(to_global(_sparks.position + _sparks.size * Vector2(at, 0.0)), to_global(_sparks.position + _sparks.size * Vector2(at + randf_range(0.1, 0.3), 1.0)), Fx.SHOCK_COLOR, 0.09, 0.5, 0.3, 0)
+
+
+func _show_pump(shown: bool) -> void:
+	if _hot != null:
+		_hot.visible = shown
+	if _pump != null:
+		_pump.visible = shown
+	for part in _parts:
+		part.visible = not shown
+
+
+func _has_pump() -> bool:
+	return _pump != null and _pump.visible
+
+
 func update_reload(fraction: float) -> void:
-	if not visible or is_equal_approx(fraction, _progress):
+	if not visible or _has_pump() or is_equal_approx(fraction, _progress):
 		return
 	_progress = fraction
 	var latch := smoothstep(0.08, 0.28, fraction) * (1.0 - smoothstep(0.70, 0.94, fraction))
@@ -129,13 +223,16 @@ func update_reload(fraction: float) -> void:
 
 
 ## 換上重彈（NE-593）：後手把護木往後拉、退殼，從腰側拿一顆粗彈推進槍機，再抓回護木往前推上。fraction 是蓄到哪裡（0～1）。
-## 回傳後手離開前握把多遠（沿著槍的方向）。
-func support_hand(fraction: float) -> Vector2:
+## 一般換彈（reloading）只在裝完時拉一下護木，手不離開。回傳後手離開前握把多遠（沿著槍的方向）。
+func support_hand(fraction: float, reloading := 0.0) -> Vector2:
 	if not visible:
 		return Vector2.ZERO
 	var away := smoothstep(0.17, ROUND_FROM, fraction) * (1.0 - smoothstep(ROUND_TO, 0.88, fraction))
 	var pulled := smoothstep(0.0, 0.14, fraction) * (1.0 - smoothstep(0.88, 0.98, fraction))
-	var held := _foregrip - Vector2(PUMP * pulled, 0.0)
+	if _has_pump():
+		pulled = maxf(pulled, smoothstep(0.62, 0.72, reloading) * (1.0 - smoothstep(0.76, 0.86, reloading)))
+		_pump.position = _pump_at - Vector2(_pump_travel * pulled, 0.0)
+	var held := _foregrip - Vector2((_pump_travel if _has_pump() else PUMP) * pulled, 0.0)
 	return held.lerp((_port() + ROUND_OFFSET).lerp(_port() + HAND_UNDER, _push(fraction)), away) - _foregrip
 
 
@@ -147,11 +244,11 @@ func show_round(fraction: float, tint := Color.WHITE) -> void:
 			return
 		_round = Sprite2D.new()
 		_round.texture = load(ROUND) as Texture2D
-		_round.scale = Vector2.ONE * (ROUND_LENGTH / _round.texture.get_width())
 		add_child(_round)
 	_round.visible = shown
 	if shown:
 		_round.modulate = tint
+		_round.scale = Vector2.ONE * (_round_length / _round.texture.get_width())
 		_round.position = (_port() + ROUND_OFFSET - HAND_UNDER).lerp(_port(), _push(fraction))
 
 
@@ -160,6 +257,8 @@ func _push(fraction: float) -> float:
 
 
 func _port() -> Vector2:
+	if _has_pump():
+		return _port_at
 	return _sockets[0] + _parts[0].texture.get_size() * _parts[0].scale * 0.5
 
 

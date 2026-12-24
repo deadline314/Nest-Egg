@@ -125,3 +125,14 @@ levels:
 - 任何改變都會發出 `Progression.upgrades_changed`（錢變了另外有 `credits_changed`），收到就重畫。
 - 能不能現在換：`PartShop.swap_block(player)`，空的＝可以，否則是 `fight`、`boss`、`locked`、`scene`。`fit` 和 `use_setup` 自己不查，由按鍵那一端先問。
 - 買、升、退只在店裡：由選單知道自己是不是從店裡的桌子打開。
+
+## 6. 槍的圖
+
+能換零件的槍都從一張高解析的側面圖做出來，手上、選單、地上、武器欄用的是同一把。
+
+- 原圖放 `art_src/weapons/modular_guns/source/`，座標寫在同資料夾的 `guns.json`（都是原圖像素）：前手握把 `grip`、護木 `foregrip`、槍口 `muzzle`、彈孔 `port`、燈 `lamp`、會滑動的護木 `pump`；`round` 是手上那顆重彈畫多長（世界像素）。
+- 零件寫在 `parts`，名字就是零件 id：和原圖對齊的圖、換掉哪一塊 `region`；會改變長度的寫新的 `muzzle`，子彈和火光就從那裡出來。`hot` 是開槍後發紅的那一段，`sparks` 是電在上下兩緣之間跳的那一段，沒有就不寫。會和別的零件碰在一起的加 `"over": true`（疊上去，不整塊蓋掉）。
+- `python art_src/weapons/modular_guns/build.py [槍的 id]` 一次產生所有圖，並把接點寫回 `art/weapons/weapons.json`。暗的地方看不清楚就調 `highlight`（只加亮邊，不是整把調亮）；冷光下鏽色變灰就調 `rust`。
+- 遊戲裡由 `GunArt` 把裝上的零件貼到槍身。選單要畫裝好零件的槍：`GunArt.dressed(visual_id, GunArt.worn(武器))`，`body` 是槍身（不含護木），護木在 `pump`。
+- 看成果：`--scenario=gun_look --gun=<武器 id>`，每個零件、換彈、打光、蹲著各裁一格。
+- 換掉的舊圖留在 `art_src/weapons/modular_guns/before/`。

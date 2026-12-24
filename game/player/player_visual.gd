@@ -105,6 +105,9 @@ var _weapon_visual_id := ""
 var _weapon_swapped := false
 var _check_left := 0.0
 var _weapon_visual_mods := 0
+var _weapon_worn: Array[StringName] = []
+## 槍上的燈有子彈才亮（weapons.json 的 glow_when_loaded）。
+var _lamp_shows_ammo := false
 var _weapon_mechanism: FirearmMechanism
 
 var _carry_hid_weapon := false
@@ -304,13 +307,21 @@ func set_weapon_visual(visual_id: String) -> void:
 		return
 	var display_id := "" if _interacting else visual_id
 	var mods := WeaponTuning.visual_parts(player.loadout.active_weapon()) if player != null else 0
-	if display_id == _weapon_visual_id and mods == _weapon_visual_mods:
+	var worn := GunArt.worn(player.loadout.active_weapon()) if player != null else [] as Array[StringName]
+	if display_id == _weapon_visual_id and mods == _weapon_visual_mods and worn == _weapon_worn:
 		return
 	_weapon_visual_id = display_id
 	_weapon_visual_mods = mods
+	_weapon_worn = worn
 	_weapon_swapped = true
 	rig.set_weapon(display_id)
-	if _weapon_mechanism != null:
+	var gun := GunArt.dressed(display_id, worn) if _weapon_mechanism != null and not display_id.is_empty() else {}
+	_lamp_shows_ammo = bool(gun.get("glow_when_loaded", false))
+	if not gun.is_empty():
+		rig._weapon_def = gun
+		rig._weapon_sprite.texture = gun["body"]
+		_weapon_mechanism.present_pump(gun, rig._weapon_sprite)
+	elif _weapon_mechanism != null:
 		var grip := RigLibrary.vec2(rig.weapon_def().get("grip"))
 		var mechanism := _weapon_mechanism.present(display_id, grip, rig.weapon_scale(), mods, RigLibrary.vec2(rig.weapon_def().get("foregrip")))
 		if not mechanism.is_empty():
@@ -849,7 +860,9 @@ func _physics_process(delta: float) -> void:
 			progress = 0.0
 			charging = 0.0
 		aim = aim.rotated(player.facing * CHARGE_DIP * smoothstep(0.02, 0.2, progress) * (1.0 - smoothstep(0.82, 0.99, progress)))
-	_input.support_hand = _weapon_mechanism.support_hand(charging) if charging > 0.0 and _weapon_mechanism != null else Vector2.ZERO
+	_input.support_hand = _weapon_mechanism.support_hand(charging, progress) if _weapon_mechanism != null else Vector2.ZERO
+	if _lamp_shows_ammo:
+		rig._weapon_glow.visible = player.loadout.mag_in(player.loadout.active_slot) > 0
 	_sync_aim_pose(aim)
 	_input.run_speed = player.tuning.run_speed
 	_update_guard_pose(delta)
@@ -998,6 +1011,8 @@ func _process(delta: float) -> void:
 	_melee_hum.follow(self, delta)
 	if _heat.tick(delta):
 		GunFx.wisp(muzzle_global(), _heat.level)
+	if _weapon_mechanism != null:
+		_weapon_mechanism.warm(_heat.level, delta)
 	_age_edge(delta)
 	for i in range(_trails.size() - 1, -1, -1):
 		_trails[i]["age"] = float(_trails[i]["age"]) + delta

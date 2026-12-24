@@ -28,23 +28,115 @@
       "file": "shotgun.png",
       "glow": "shotgun_glow.png",
       "size": [
-        192,
-        72
+        194,
+        50
       ],
       "grip": [
-        56,
-        44
+        54.9,
+        23.8
       ],
       "foregrip": [
-        120,
-        42
+        124.3,
+        26.3
       ],
       "muzzle": [
-        188,
-        30
+        191.1,
+        9.7
       ],
       "texture_scale": 0.125,
-      "style": "shotgun"
+      "style": "shotgun",
+      "bare": "parts/shotgun_bare.png",
+      "port": [
+        68,
+        4,
+        18,
+        8
+      ],
+      "glow_when_loaded": true,
+      "round": 4.5,
+      "pump": {
+        "file": "parts/shotgun_pump.png",
+        "at": [
+          105,
+          12
+        ],
+        "travel": 22.2
+      },
+      "parts": {
+        "spread_dragon": {
+          "file": "parts/spread_dragon.png",
+          "at": [
+            167,
+            1
+          ],
+          "muzzle": [
+            198.9,
+            9.8
+          ],
+          "hot": [
+            189,
+            1,
+            12,
+            17
+          ]
+        },
+        "spread_choke": {
+          "file": "parts/spread_choke.png",
+          "at": [
+            167,
+            1
+          ],
+          "muzzle": [
+            207.9,
+            9.5
+          ]
+        },
+        "spread_fork": {
+          "file": "parts/spread_fork.png",
+          "at": [
+            167,
+            1
+          ],
+          "muzzle": [
+            200.7,
+            10.8
+          ],
+          "hot": [
+            181,
+            5,
+            21,
+            11
+          ],
+          "sparks": [
+            183,
+            7,
+            17,
+            7
+          ]
+        },
+        "spread_long_tube": {
+          "file": "parts/spread_long_tube.png",
+          "at": [
+            182,
+            16
+          ],
+          "over": true
+        },
+        "spread_recoil": {
+          "file": "parts/spread_recoil.png",
+          "at": [
+            1,
+            1
+          ]
+        },
+        "spread_sawn": {
+          "file": "parts/spread_sawn.png",
+          "at": [
+            1,
+            1
+          ]
+        }
+      }
     },
     "railgun": {
       "file": "railgun.png",
@@ -178,7 +270,27 @@
       "texture_scale": 0.125,
       "style": "laser"
     },
-    "sniper_scope_broken": {"file": "sniper_scope_broken.png", "size": [280, 72], "grip": [68, 44], "foregrip": [152, 40], "muzzle": [276, 28], "texture_scale": 0.125, "style": "sniper"},
+    "sniper_scope_broken": {
+      "file": "sniper_scope_broken.png",
+      "size": [
+        280,
+        72
+      ],
+      "grip": [
+        68,
+        44
+      ],
+      "foregrip": [
+        152,
+        40
+      ],
+      "muzzle": [
+        276,
+        28
+      ],
+      "texture_scale": 0.125,
+      "style": "sniper"
+    },
     "sniper": {
       "file": "sniper.png",
       "glow": "sniper_glow.png",

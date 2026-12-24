@@ -128,10 +128,11 @@ def rebuild(root, out, assets):
     registration = read_json(SOURCE / "registration.json")
     sizes = metadata["output_sizes"]
     images = open_atlases(metadata)
-    firearms = registration["firearms"]
     melee = registration["melee"]
     housings = housing_images(images, registration)
     weapons = json.loads((root/'art/weapons/weapons.json').read_bytes())["weapons"]
+    # 能換零件的槍已經重畫，由 art_src/weapons/modular_guns/build.py 產生。
+    firearms = {key: entry for key, entry in registration["firearms"].items() if "bare" not in weapons[key]}
     for key,(atlas,box,grip,fore,muzzle,lights) in firearms.items():
         rgba = extract(images[atlas],box)
         l,r,t,b=shape(rgba)

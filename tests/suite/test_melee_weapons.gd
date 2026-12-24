@@ -766,7 +766,7 @@ func _test_growth_contract() -> void:
 		page.free() # 型錄描述檢查不留下未進 tree 的 UI 節點。
 		check(entry.dimmed and not entry.action_enabled and entry.detail_body.contains("再按") and entry.detail_body.contains("護盾"), "%s existing upgrade card explains optional input and energy" % id)
 	var prices := EconomyReport.price_list()
-	check(prices.required == 570 and prices.optional == 680 and prices.upgrades == 1050 and prices.optional_list.size() == 6, "optional technique costs remain visible without raising the original 570-credit required budget")
+	check(prices.required == 570 and prices.optional == 540 and prices.upgrades == 910 and prices.optional_list.size() == 5, "optional technique costs remain visible without raising the original 570-credit required budget")
 	print("NE237_ECONOMY ",JSON.stringify(prices))
 	var bought := Progression.snapshot()
 	var install := Progression.prepare_install(bought)

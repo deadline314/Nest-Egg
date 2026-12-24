@@ -23,20 +23,32 @@ static func load_texture(path: String, fallback_size := Vector2i(16, 16)) -> Tex
 	if ResourceLoader.exists(path):
 		var normal: Texture2D = load(normal_path) as Texture2D if ResourceLoader.exists(normal_path) else null
 		if normal != null:
-			var canvas := CanvasTexture.new()
-			canvas.diffuse_texture = diffuse
-			canvas.normal_texture = normal if _enabled else null
-			_canvas_textures[path] = canvas
-			_normals[path] = normal
-			result = canvas
-		elif not _reported.has(path):
+			return add(path, diffuse, normal)
+		if not _reported.has(path):
 			_reported[path] = true
 			push_warning("[LitTextures] 沒有法線貼圖，改用平面貼圖：%s（可用 tools/art/paint_normals.tscn 產生）" % normal_path)
 	_cache[path] = result
 	return result
 
 
-## 開關所有已載入貼圖的法線貼圖（光影品質改變時呼叫）。
+## 放進程式組好的受光貼圖（例如裝了零件的槍），之後和檔案載入的一樣共用、一樣跟著光影品質開關。
+static func add(key: String, diffuse: Texture2D, normal: Texture2D) -> Texture2D:
+	var result := diffuse
+	if normal != null:
+		var canvas := CanvasTexture.new()
+		canvas.diffuse_texture = diffuse
+		canvas.normal_texture = normal if _enabled else null
+		_canvas_textures[key] = canvas
+		_normals[key] = normal
+		result = canvas
+	_cache[key] = result
+	return result
+
+
+static func cached(key: String) -> Texture2D:
+	return _cache.get(key)
+
+
 ## 放掉「除了這裡以外沒有人在用」的受光貼圖（路徑以 prefixes 之一開頭的才看）；要在 RigLibrary.release_unused 之前呼叫。
 static func release_unused(prefixes: PackedStringArray) -> int:
 	var dropped := 0
@@ -58,6 +70,7 @@ static func release_unused(prefixes: PackedStringArray) -> int:
 	return dropped
 
 
+## 開關所有已載入貼圖的法線貼圖（光影品質改變時呼叫）。
 static func set_enabled(enabled: bool) -> void:
 	_enabled = enabled
 	for path in _canvas_textures:
