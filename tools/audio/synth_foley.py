@@ -66,11 +66,51 @@ def drawer_pull(r, n):
                                   (stop, seconds, 0.9)), fade_ms=30.0)
 
 
+# 《借傘謠》的旋律（SCRIPT_CH01 5.3）：(大調音階上的半音, 拍數)，None 是換氣。前五個音 Do Re Mi Sol Mi 是全遊戲的主題。
+UMBRELLA_SONG = [(0, 1), (2, 1), (4, 1), (7, 1), (4, 3), (None, 1), (2, 1), (4, 0.5), (2, 0.5), (0, 1), (-3, 1), (0, 3), (None, 1),
+                 (0, 1), (2, 1), (4, 1), (7, 1), (9, 2), (7, 1.5), (None, 0.5), (4, 1), (2, 1.5), (0, 0.5), (2, 1), (0, 3), (None, 1)]
+SONG_BEAT = 0.8
+SONG_DO = 392.0
+
+
+def borrowed_umbrella(r, n):
+    """老廣播喇叭放的《借傘謠》：一支口琴慢慢吹，從號角喇叭出來，悶、窄、帶一點沙沙聲與屋頂間的回音；首尾相接可以一直循環。"""
+    total = int(round(sum(beats for _, beats in UMBRELLA_SONG) * SONG_BEAT * SR))
+    dry = np.zeros(total)
+    at = 0.0
+    for semitones, beats in UMBRELLA_SONG:
+        seconds = beats * SONG_BEAT
+        if semitones is not None:
+            t = base.t_axis(seconds + 0.12)
+            held = np.clip((t - 0.35) / 0.4, 0, 1)
+            vibrato = 0.0045 * held * np.sin(2 * np.pi * 5.2 * t)
+            scoop = -0.012 * np.exp(-t / 0.05)   # 吹進去的那一下音還沒到
+            phase = 2 * np.pi * np.cumsum(SONG_DO * 2 ** (semitones / 12) * (1 + vibrato + scoop)) / SR
+            reeds = sum(np.sin(phase * k * d + k) * a for k, a in enumerate([1.0, 0.75, 0.5, 0.36, 0.22, 0.14, 0.08], 1) for d in (1.0, 1.0035))
+            breath = base.lowpass(base.highpass(r.standard_normal(len(t)), 900.0), 3500.0) * 0.12
+            shape = np.clip(t / 0.06, 0, 1) * np.clip((seconds + 0.12 - t) / 0.16, 0, 1) * (1 + 0.1 * held * np.sin(2 * np.pi * 5.2 * t))
+            index = (int(at * SR) + np.arange(len(t))) % total
+            np.add.at(dry, index, (reeds + breath) * shape)
+        at += seconds
+    dry /= np.abs(dry).max()
+
+    def around(x, fn):   # 首尾相接的濾波：前面墊上結尾，濾完再切掉
+        pad = SR
+        return fn(np.concatenate([x[-pad:], x]))[pad:]
+    horn = around(np.tanh(dry * 1.6), lambda x: base.lowpass(base.highpass(x, 420.0, 3), 2300.0, 3))
+    wet = horn + sum(np.roll(horn, int(d * SR)) * g for d, g in ((0.031, 0.25), (0.13, 0.22), (0.21, 0.16), (0.34, 0.1), (0.47, 0.06)))
+    wet = around(wet, lambda x: base.lowpass(x, 2600.0))
+    hiss = around(r.standard_normal(total), lambda x: base.lowpass(base.highpass(x, 700.0), 3000.0)) * 0.012
+    out = wet / np.abs(wet).max() + hiss
+    return out / np.abs(out).max() * 0.8
+
+
 RECIPES = {
     "shop_bell": (1, shop_bell),
     "ink_stamp": (1, ink_stamp),
     "felt_slide": (1, felt_slide),
     "drawer_pull": (2, drawer_pull),
+    "borrowed_umbrella": (1, borrowed_umbrella),
 }
 
 

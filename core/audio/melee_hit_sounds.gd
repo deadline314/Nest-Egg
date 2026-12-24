@@ -44,14 +44,16 @@ static func for_reaction(reaction: String, label := "") -> Dictionary:
 
 
 ## 播一招的命中聲：招式自己的各層（MeleeMove.hit_layers，低頻層在前）照輕重的音量與音高，重招再疊重量層；同時讓音樂讓開一點。
-static func play(def: Dictionary, layers: Array[StringName]) -> void:
+## position 是打到的點（決定殘響與距離衰減）。
+static func play(def: Dictionary, layers: Array[StringName], position: Vector2) -> void:
 	var feedback: Variant = def.get("feedback")
 	var reaction := str((feedback as Dictionary).get("reaction", "")) if feedback is Dictionary else ""
 	var chosen := for_reaction(reaction, str(def.get("id", "")))
+	var place := HitSpace.at(position)
 	for layer in (layers if chosen["low_layer"] else layers.slice(-1)):
-		Sfx.play_named(layer, chosen["volume_db"], chosen["pitch"])
+		Sfx.play_named(layer, chosen["volume_db"], chosen["pitch"], place)
 	if chosen["weight"] != &"":
-		Sfx.play_named(chosen["weight"], chosen["volume_db"])
+		Sfx.play_named(chosen["weight"], chosen["volume_db"], 1.0, place)
 	if chosen["music_db"] < 0.0:
 		Music.duck(chosen["music_db"], chosen["music_time"])
 

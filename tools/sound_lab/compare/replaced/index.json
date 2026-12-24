@@ -147,7 +147,7 @@
    "assets": [
     "MLE-0025"
    ],
-   "match_db": -1.0
+   "match_db": -1.6
   },
   "brush_chain": {
    "files": [
@@ -264,7 +264,7 @@
     "IMP-0786",
     "IMP-0792"
    ],
-   "match_db": 3.8
+   "match_db": 1.4
   },
   "dash": {
    "files": [
@@ -306,7 +306,7 @@
    "assets": [
     "EXP-0064"
    ],
-   "match_db": 7.2
+   "match_db": 4.3
   },
   "death_player": {
    "files": [
@@ -440,7 +440,7 @@
     "IMP-0247",
     "IMP-0550"
    ],
-   "match_db": -2.0
+   "match_db": -1.8
   },
   "enemy_shield_absorb": {
    "files": [
@@ -453,7 +453,7 @@
     "ELC-0774",
     "ELC-0775"
    ],
-   "match_db": -2.3
+   "match_db": 1.0
   },
   "enemy_shield_break": {
    "files": [
@@ -464,7 +464,7 @@
     "ELC-0776",
     "ELC-0777"
    ],
-   "match_db": -0.0
+   "match_db": -2.1
   },
   "equip_ballistic": {
    "files": [
@@ -536,7 +536,7 @@
     "MLE-0278",
     "IMP-0477"
    ],
-   "match_db": -2.6
+   "match_db": -3.8
   },
   "flame": {
    "files": [
@@ -609,7 +609,7 @@
     "IMP-0119",
     "IMP-0459"
    ],
-   "match_db": -3.5
+   "match_db": -4.5
   },
   "hit": {
    "files": [
@@ -618,7 +618,7 @@
    "assets": [
     "IMP-0424"
    ],
-   "match_db": -2.9
+   "match_db": -4.2
   },
   "hit_bullet": {
    "files": [
@@ -636,7 +636,7 @@
     "IMP-0907",
     "IMP-0908"
    ],
-   "match_db": -0.3
+   "match_db": -2.9
   },
   "hit_laser": {
    "files": [
@@ -651,7 +651,7 @@
     "ELC-0771",
     "ELC-0772"
    ],
-   "match_db": 2.7
+   "match_db": 5.3
   },
   "hit_rail": {
    "files": [
@@ -664,7 +664,7 @@
     "IMP-0925",
     "IMP-0926"
    ],
-   "match_db": 1.5
+   "match_db": 1.6
   },
   "hit_tail": {
    "files": [
@@ -675,7 +675,7 @@
     "IMP-0076",
     "IMP-0077"
    ],
-   "match_db": 5.5
+   "match_db": 5.4
   },
   "hit_weak": {
    "files": [
@@ -690,7 +690,7 @@
     "IMP-0489",
     "IMP-0929"
    ],
-   "match_db": -3.7
+   "match_db": -4.5
   },
   "hurt": {
    "files": [
@@ -811,7 +811,7 @@
     "IMP-0933",
     "IMP-0491"
    ],
-   "match_db": -2.1
+   "match_db": -1.4
   },
   "lamp_buzz": {
    "files": [
@@ -923,7 +923,7 @@
     "IMP-0917",
     "IMP-0918"
    ],
-   "match_db": -3.4
+   "match_db": -3.0
   },
   "mat_concrete": {
    "files": [
@@ -936,7 +936,7 @@
     "ELC-0233",
     "ELC-0231"
    ],
-   "match_db": 6.9
+   "match_db": 3.3
   },
   "mat_dirt": {
    "files": [
@@ -953,7 +953,7 @@
     "IMP-0454",
     "IMP-0461"
    ],
-   "match_db": -1.1
+   "match_db": -2.8
   },
   "mat_energy": {
    "files": [
@@ -968,7 +968,7 @@
     "ELC-0767",
     "ELC-0768"
    ],
-   "match_db": -0.1
+   "match_db": 2.0
   },
   "mat_flesh": {
    "files": [
@@ -988,7 +988,7 @@
     "IMP-0548",
     "IMP-0913"
    ],
-   "match_db": -0.3
+   "match_db": 0.3
   },
   "mat_generic": {
    "files": [
@@ -1003,7 +1003,7 @@
     "IMP-0461",
     "IMP-0469"
    ],
-   "match_db": -0.8
+   "match_db": -1.3
   },
   "mat_glass": {
    "files": [
@@ -1018,7 +1018,7 @@
     "IMP-0196",
     "IMP-0195"
    ],
-   "match_db": 1.7
+   "match_db": -0.0
   },
   "mat_metal": {
    "files": [
@@ -1040,7 +1040,7 @@
     "IMP-0439",
     "IMP-0923"
    ],
-   "match_db": -0.2
+   "match_db": 1.7
   },
   "mat_water": {
    "files": [
@@ -1055,7 +1055,7 @@
     "IMP-0461",
     "IMP-0469"
    ],
-   "match_db": 1.1
+   "match_db": 0.1
   },
   "mat_wet": {
    "files": [
@@ -1072,7 +1072,7 @@
     "IMP-0454",
     "IMP-0461"
    ],
-   "match_db": 0.3
+   "match_db": -2.4
   },
   "mat_wood": {
    "files": [
@@ -1085,7 +1085,7 @@
     "IMP-0099",
     "IMP-0100"
    ],
-   "match_db": 4.0
+   "match_db": 2.4
   },
   "melee_blade_hit": {
    "files": [
@@ -1101,7 +1101,7 @@
     "MLE-0234",
     "AMB-0124"
    ],
-   "match_db": -2.1
+   "match_db": -3.6
   },
   "melee_blade_hit_heavy": {
    "files": [
@@ -1117,7 +1117,7 @@
     "IMP-0526",
     "AMB-0124"
    ],
-   "match_db": -4.2
+   "match_db": -4.8
   },
   "melee_blade_idle": {
    "files": [
@@ -1166,7 +1166,7 @@
     "IMP-0547",
     "MLE-0221"
    ],
-   "match_db": -0.6
+   "match_db": -3.3
   },
   "melee_dagger_hit_heavy": {
    "files": [
@@ -1181,7 +1181,7 @@
     "MLE-0221",
     "IMP-0548"
    ],
-   "match_db": 0.0
+   "match_db": -2.4
   },
   "melee_dagger_idle": {
    "files": [
@@ -1231,7 +1231,7 @@
     "ELC-0793",
     "IMP-0551"
    ],
-   "match_db": -1.2
+   "match_db": -2.6
   },
   "melee_glaive_hit_heavy": {
    "files": [
@@ -1246,7 +1246,7 @@
     "ELC-0794",
     "IMP-0549"
    ],
-   "match_db": -2.5
+   "match_db": -3.3
   },
   "melee_glaive_idle": {
    "files": [
@@ -1296,7 +1296,7 @@
     "MLE-0234",
     "IMP-0548"
    ],
-   "match_db": -1.0
+   "match_db": -3.1
   },
   "melee_hit_heavy": {
    "files": [
@@ -1312,7 +1312,7 @@
     "IMP-0525",
     "IMP-0833"
    ],
-   "match_db": -1.9
+   "match_db": -2.3
   },
   "melee_maul_hit": {
    "files": [
@@ -1328,7 +1328,7 @@
     "IMP-0549",
     "IMP-0491"
    ],
-   "match_db": -2.6
+   "match_db": -2.7
   },
   "melee_maul_hit_heavy": {
    "files": [
@@ -1344,7 +1344,7 @@
     "IMP-0336",
     "IMP-0484"
    ],
-   "match_db": -1.5
+   "match_db": -2.3
   },
   "melee_maul_idle": {
    "files": [
@@ -1419,7 +1419,7 @@
     "IMP-0954",
     "IMP-0551"
    ],
-   "match_db": -3.2
+   "match_db": -2.2
   },
   "melee_whip_hit": {
    "files": [
@@ -1433,7 +1433,7 @@
     "MLE-0297",
     "MLE-0114"
    ],
-   "match_db": -0.5
+   "match_db": -1.5
   },
   "melee_whip_hit_heavy": {
    "files": [
@@ -1447,7 +1447,7 @@
     "IMP-0477",
     "MLE-0296"
    ],
-   "match_db": -0.3
+   "match_db": -2.8
   },
   "melee_whip_idle": {
    "files": [
@@ -1508,7 +1508,7 @@
     "IMP-0949",
     "IMP-0441"
    ],
-   "match_db": -6.3
+   "match_db": -5.9
   },
   "phone_dial": {
    "files": [
@@ -1601,7 +1601,7 @@
     "IMP-0946",
     "IMP-0550"
    ],
-   "match_db": -3.3
+   "match_db": -3.4
   },
   "player_hit": {
    "files": [
@@ -1622,7 +1622,7 @@
     "IMP-0550",
     "IMP-0938"
    ],
-   "match_db": -0.8
+   "match_db": 0.8
   },
   "player_hit_heavy": {
    "files": [
@@ -1899,7 +1899,7 @@
     "IMP-0199",
     "IMP-0198"
    ],
-   "match_db": 0.2
+   "match_db": -0.6
   },
   "shot_cannon": {
    "files": [

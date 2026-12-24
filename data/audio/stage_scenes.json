@@ -2152,6 +2152,18 @@
     "seconds": 4
    },
    "tip": "倉庫沒有戰鬥時的曲子"
+  },
+  "env_borrowed_umbrella": {
+   "name": "《借傘謠》：屋頂的老廣播喇叭",
+   "group": "環境",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "song_borrowed_umbrella"
+    ],
+    "gap": 6.0
+   },
+   "tip": "口琴吹的旋律，從號角喇叭傳出來；遊戲裡會一直循環"
   }
  },
  "slots": {
@@ -2926,6 +2938,9 @@
   ],
   "P-ENV-048": [
    "bed_away"
+  ],
+  "P-AMB-019": [
+   "env_borrowed_umbrella"
   ]
  }
 }

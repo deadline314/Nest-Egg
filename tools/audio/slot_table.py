@@ -229,6 +229,7 @@ SFX = [
     ("amb_rain_canopy", "AMB", "環境：雨打在雨棚與傘上", "站在棚下、傘下時；第二章攤道漲水第 1 段起的雨棚層", "AMB", [], {"kw": ["rain", "awning", "umbrella", "tarp", "canopy"], "hint": ["amb_rain"], "dur": [5.0, 400.0]}),
     ("amb_rain_roof", "AMB", "環境：雨打在屋頂", "室內聽到的屋頂雨聲；第二章攤道漲水的屋頂層", "AMB", [], {"kw": ["rain", "roof", "tin"], "hint": ["amb_rain"], "dur": [5.0, 400.0]}),
     ("amb_rain_window", "AMB", "環境：雨打在窗上", "室內靠近窗戶時聽到的雨打在玻璃上的聲音", "AMB", [], {"kw": ["rain", "window", "glass"], "hint": ["amb_rain"], "dur": [5.0, 400.0]}),
+    ("song_borrowed_umbrella", "AMB", "《借傘謠》從老廣播喇叭傳來", "第六章屋頂的廣播喇叭放的整首旋律，離喇叭越近越清楚（NE-605）", "ITM", ["AMB"], {"dur": [5.0, 400.0]}),
     ("amb_city_night", "AMB", "環境：夜城", "市場、住宅區、轉運站的遠處城市底噪", "AMB", [], {"kw": ["city", "night", "traffic", "urban"], "hint": ["amb_city_night"], "dur": [5.0, 400.0]}),
     ("amb_machine_room", "AMB", "環境：機房嗡鳴", "設施、機庫、電力室的機械低頻嗡鳴", "AMB", ["ELC"], {"hint": ["amb_machine_room"], "dur": [5.0, 400.0]}),
     ("amb_ventilation", "AMB", "環境：通風", "設施、豎井、診所的通風聲", "AMB", [], {"hint": ["amb_ventilation"], "dur": [3.0, 400.0]}),

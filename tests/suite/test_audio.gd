@@ -3,6 +3,8 @@ extends EnemySuiteBase
 ## 音效庫與聲音設定表（NE-156）：檔案優先、缺檔退回合成音、變體輪播、武器與角色查表、資料檢查。
 ## 缺檔測試用的路徑與 id 含 test_audio_missing，執行器會忽略它的錯誤輸出。
 
+## 受擊類不准用的素材包：卡通拳擊與打架音效。
+const BANNED_HIT_PACKS: PackedStringArray = ["oga_punch", "oga_impact", "oga_37-hitspunches", "oga_bub-block-sound-effects", "oga_hit-sounds", "oga_thwack-sounds"]
 const FIXTURES := "res://tests/fixtures/audio/"
 const SOURCE_DIRS: PackedStringArray = ["res://game", "res://ui", "res://autoload", "res://core"]
 const MANIFEST_PATH := "res://assets_src/audio/manifest.json"
@@ -25,6 +27,7 @@ func run() -> void:
 	_test_loadout_switch_signal()
 	_test_gun_sounds()
 	_test_impact_and_character_sounds()
+	_test_hit_space()
 	_test_ui_sounds()
 	await _test_hurt_voice_cooldown()
 	_test_world_sounds()
@@ -487,6 +490,54 @@ func _test_impact_and_character_sounds() -> void:
 		if file.ends_with(".tres"):
 			var enemy := load("res://data/enemies/" + file) as EnemyData
 			check(CharacterSounds.table().has_profile(enemy.id), "enemy %s has a sound profile" % enemy.id)
+
+
+## 命中聲（NE-600）：每種至少五個錄音、不含合成音與卡通拳擊素材；依距離選匯流排與音量、連射變小、接在槍聲後面、殘響跟著區段。
+func _test_hit_space() -> void:
+	var clips: Dictionary = (JSON.parse_string(FileAccess.get_file_as_string("res://assets_src/audio/pipeline.json")) as Dictionary)["sfx"]
+	var checked := 0
+	for id: String in clips:
+		if str((clips[id] as Dictionary).get("bus", "")) != "HitNear":
+			continue
+		checked += 1
+		check(Sfx.bank().bus(StringName(id)) == &"HitNear" and Sfx.bank().files_of(StringName(id)).size() >= 5, "%s has at least five recordings and sits in the room" % id)
+		for variant: Dictionary in clips[id]["variants"]:
+			for layer: Dictionary in variant.get("layers", [variant]):
+				var pack := str(layer["pack"])
+				check(not pack.begins_with("synth_") and not BANNED_HIT_PACKS.has(pack), "%s uses a recording, not %s" % [id, pack])
+	check(checked >= 40, "every hit sound is covered (%d)" % checked)
+	for error in HitSpace.validate():
+		check(false, error)
+	for profile: String in Ambience._profiles:
+		check((HitSpace._data["zones"] as Dictionary).has(profile), "zone %s says what kind of space it is" % profile)
+	HitSpace.reset()
+	var player := Node2D.new()
+	player.add_to_group(&"player")
+	runner.add_child(player)
+	var near := HitSpace.at(player.global_position + Vector2(80.0, 0.0), true)
+	check(near["bus"] == &"HitNear" and is_zero_approx(near["volume_db"]) and is_zero_approx(near["delay"]), "a hit at hand is dry, full and immediate without a recent shot")
+	var far := HitSpace.at(player.global_position + Vector2(600.0, 0.0), false, false)
+	check(far["bus"] == &"HitFar" and far["volume_db"] < -4.0, "a hit off screen is quieter and goes through the far bus")
+	HitSpace._repeats = 0
+	var levels: Array[float] = []
+	for i in 5:
+		HitSpace._last_hit_msec = GameClock.msec() - 100
+		levels.append(HitSpace.at(player.global_position)["volume_db"])
+	check(levels[0] < 0.0 and levels[2] < levels[1] and levels[4] >= -5.0, "each further hit of a burst is a little quieter, down to a floor: %s" % [levels])
+	var pellet: float = HitSpace.at(player.global_position)["volume_db"]
+	check(is_equal_approx(pellet, levels[4]), "pellets of one blast count as one hit")
+	HitSpace._last_hit_msec = GameClock.msec() - 1000
+	check(is_zero_approx(HitSpace.at(player.global_position)["volume_db"]), "a pause brings the next hit back to full")
+	HitSpace.shot_fired()
+	check(HitSpace.at(player.global_position, true)["delay"] > 0.02, "a point blank hit waits for the gunshot")
+	player.queue_free()
+	HitSpace.apply_zone(&"rooftop")
+	var open_air := HitSpace.reverb_of(&"HitFar").wet
+	var near_wet := HitSpace.reverb_of(&"HitNear").wet
+	HitSpace.apply_zone(&"shaft")
+	check(HitSpace.reverb_of(&"HitFar").wet > open_air and open_air > near_wet, "a shaft echoes more than a rooftop, and far hits more than near ones")
+	HitSpace.apply_zone(&"")
+	HitSpace.reset()
 
 
 func _check_event_from_files(event: StringName, label: String) -> void:

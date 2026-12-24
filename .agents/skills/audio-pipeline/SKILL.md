@@ -68,8 +68,10 @@ description: 把 CC0 音效與音樂換進 Nest Egg 的完整流程：找來源�
 
 ## 受擊音效（BG-109）
 
+- **受擊類一律用真實錄音**（NE-600，使用者兩次退回後定的）：不疊合成音、不用卡通拳擊與打架素材包，AudioSuite 會擋；每種至少五個不同的錄音，同一次撞擊貼好幾遍的不算（用互相關檢查）。起音照原樣，不補尖銳的瞬態。
+- 命中聲要待在場景裡：`core/audio/hit_space.gd` 依距離選匯流排與音量，依區段給殘響，連射變小，接在槍聲後面。新增會發出命中聲的程式時把 `HitSpace.at(位置)` 傳進 `Sfx.play_event`；新增光影區段要在 `data/audio/hit_space.json` 寫它是哪種空間。
 - 分層：材質（`data/feel/materials.json` 的 `sound`）＋什麼打中（同檔 `impacts`：子彈外觀 → 聲音事件，玩家的子彈才疊）＋確認（弱點、擊殺）＋防禦（護盾、格擋）＋玩家受傷（`character_sounds.json` 的 player：`hurt`、`hurt_heavy`、`low_health`、`death`）。新增子彈外觀或材質只改資料。設計與出處見 `design/16-audio/HIT_SOUNDS.md`。
-- 程式合成的素材：`python tools/audio/synth_hits.py --register`（產生到 `assets_src/raw/audio/synth_hits/` 並登記素材目錄），配方在檔案裡的 `RECIPES`，同樣的參數位元組相同（`tools/audio/test_synth_hits.py`）；pipeline 的 `layers` 把合成的瞬態疊在 CC0 錄音上。
+- 不是受擊的聲音（心跳、低吼）用的合成素材：`python tools/audio/synth_hits.py --register`（產生到 `assets_src/raw/audio/synth_hits/` 並登記素材目錄），配方在檔案裡的 `RECIPES`，同樣的參數位元組相同（`tools/audio/test_synth_hits.py`）。
 - 連射保護：聲音事件或其中一層加 `limit: {count, window}`（window 秒內最多 count 次）；音量隨機用層的 `volume_range`。
 - 響度對齊看最大瞬時響度（`tools/audio/ab_report.py` 的 LUFS-M），不要只看 RMS：低頻多的聲音 RMS 一樣時聽起來小很多。
 - 拿兩個聲音比大小（「比腳步小」「比預備動作小 5 dB」）一律量遊戲裡實際播出來的音量：`python tools/audio/game_level.py 名稱@呼叫端分貝[:匯流排] ...`，它把呼叫端的音量、聲音事件與每一層的音量、音效庫音量、匯流排（環境音預設 0.8、敵人匯流排的低通）都算進去。不要拿音檔本身或只加音效庫音量去比。玩家腳步平常是 -14（只有剛起步時 -24、蹲著再 -8），持續的聲音看 M、短促的看 100 毫秒 RMS。

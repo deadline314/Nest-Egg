@@ -653,16 +653,16 @@
     "res://audio/sfx/melee_hit_02.ogg",
     "res://audio/sfx/melee_hit_03.ogg",
     "res://audio/sfx/melee_hit_04.ogg",
-    "res://audio/sfx/melee_hit_05.ogg"
+    "res://audio/sfx/melee_hit_05.ogg",
+    "res://audio/sfx/melee_hit_06.ogg"
    ],
    "pack": [
     "ia_red-library-fights",
-    "oga_40-wet-towel-clubpoundhitattack-sounds",
-    "oga_impact",
-    "oga_punch"
+    "oga_40-wet-towel-clubpoundhitattack-sounds"
    ],
-   "volume_db": -0.4,
-   "note": "NE-600：徒手與沒指定的命中：拳頭打在身上，尾巴一點濕布"
+   "volume_db": -1.8,
+   "note": "NE-600：全部用真實錄音重做，不含合成音與卡通拳擊素材",
+   "bus": "HitNear"
   },
   "melee_hit_heavy": {
    "files": [
@@ -673,71 +673,85 @@
     "res://audio/sfx/melee_hit_heavy_05.ogg"
    ],
    "pack": [
+    "fs_cc0-headshot",
     "ia_red-library-fights",
-    "oga_37-hitspunches",
-    "oga_deep-bone-crackbreak-sfx"
+    "ia_red-library-impacts",
+    "oga_40-wet-towel-clubpoundhitattack-sounds",
+    "oga_deep-bone-crackbreak-sfx",
+    "oga_fleshy-bone-breaksnap-sfx"
    ],
-   "volume_db": 0.0,
-   "note": "NE-600：徒手重擊：更沉的重物撞擊，尾巴帶骨裂"
+   "volume_db": -1.3,
+   "note": "NE-600：全部用真實錄音重做，不含合成音與卡通拳擊素材",
+   "bus": "HitNear"
   },
   "finisher": {
    "files": [
     "res://audio/sfx/finisher_01.ogg",
     "res://audio/sfx/finisher_02.ogg",
     "res://audio/sfx/finisher_03.ogg",
-    "res://audio/sfx/finisher_04.ogg"
+    "res://audio/sfx/finisher_04.ogg",
+    "res://audio/sfx/finisher_05.ogg"
    ],
    "pack": [
     "fs_cc0-headshot",
+    "fs_cc0-steps-wet",
     "fs_cc0-sword-cut",
-    "oga_37-hitspunches",
-    "oga_40-wet-towel-clubpoundhitattack-sounds",
+    "ia_red-library-fights",
+    "ia_red-library-impacts",
     "oga_deep-bone-crackbreak-sfx",
     "oga_fleshy-bone-breaksnap-sfx"
    ],
-   "volume_db": 0.6,
-   "note": "NE-600：終結技：劃過、重擊、骨裂，低頻最重"
+   "volume_db": -1.4,
+   "note": "NE-600：全部用真實錄音重做，不含合成音與卡通拳擊素材",
+   "bus": "HitNear"
   },
   "hit": {
    "files": [
     "res://audio/sfx/hit_01.ogg",
     "res://audio/sfx/hit_02.ogg",
-    "res://audio/sfx/hit_03.ogg"
+    "res://audio/sfx/hit_03.ogg",
+    "res://audio/sfx/hit_04.ogg",
+    "res://audio/sfx/hit_05.ogg",
+    "res://audio/sfx/hit_06.ogg"
    ],
    "pack": [
-    "oga_punch",
-    "synth_hits"
+    "ia_red-library-fights",
+    "oga_40-wet-towel-clubpoundhitattack-sounds"
    ],
-   "volume_db": 2.9,
-   "note": "NE-576：短促的悶擊加一個硬點，不帶木頭或金屬的音色；三個變體"
+   "volume_db": 0.7,
+   "note": "NE-600：全部用真實錄音重做，不含合成音與卡通拳擊素材",
+   "bus": "HitNear"
   },
   "hit_tail": {
    "files": [
     "res://audio/sfx/hit_tail_01.ogg",
     "res://audio/sfx/hit_tail_02.ogg",
-    "res://audio/sfx/hit_tail_03.ogg"
+    "res://audio/sfx/hit_tail_03.ogg",
+    "res://audio/sfx/hit_tail_04.ogg",
+    "res://audio/sfx/hit_tail_05.ogg",
+    "res://audio/sfx/hit_tail_06.ogg"
    ],
-   "pack": [
-    "oga_bub-block-sound-effects",
-    "oga_punch"
-   ],
-   "volume_db": -9.5,
-   "note": "NE-576：低頻一下，加一層 200 到 400 赫茲的悶擊，小喇叭也有東西；三個變體"
+   "pack": "oga_40-wet-towel-clubpoundhitattack-sounds",
+   "volume_db": -6.9,
+   "note": "NE-600：全部用真實錄音重做，不含合成音與卡通拳擊素材",
+   "bus": "HitNear"
   },
   "mat_generic": {
    "files": [
     "res://audio/sfx/mat_generic_01.ogg",
     "res://audio/sfx/mat_generic_02.ogg",
     "res://audio/sfx/mat_generic_03.ogg",
-    "res://audio/sfx/mat_generic_04.ogg"
+    "res://audio/sfx/mat_generic_04.ogg",
+    "res://audio/sfx/mat_generic_05.ogg",
+    "res://audio/sfx/mat_generic_06.ogg"
    ],
    "pack": [
-    "fs_cc0-sword-cut",
     "ia_red-library-fights",
-    "oga_impact"
+    "ia_red-library-foley-props-1"
    ],
-   "volume_db": -0.6,
-   "note": "NE-600：其他材質：短悶擊"
+   "volume_db": -0.2,
+   "note": "NE-600：打在沒標材質的東西上：悶的一下",
+   "bus": "HitNear"
   },
   "mat_flesh": {
    "files": [
@@ -745,15 +759,16 @@
     "res://audio/sfx/mat_flesh_02.ogg",
     "res://audio/sfx/mat_flesh_03.ogg",
     "res://audio/sfx/mat_flesh_04.ogg",
-    "res://audio/sfx/mat_flesh_05.ogg"
+    "res://audio/sfx/mat_flesh_05.ogg",
+    "res://audio/sfx/mat_flesh_06.ogg"
    ],
    "pack": [
-    "oga_40-wet-towel-clubpoundhitattack-sounds",
-    "oga_impact",
-    "oga_punch"
+    "ia_red-library-fights",
+    "oga_40-wet-towel-clubpoundhitattack-sounds"
    ],
-   "volume_db": -0.6,
-   "note": "NE-600：打在肉上：濕、悶"
+   "volume_db": -0.7,
+   "note": "NE-600：打在肉上：悶撞加濕布",
+   "bus": "HitNear"
   },
   "mat_armor": {
    "files": [
@@ -761,16 +776,17 @@
     "res://audio/sfx/mat_armor_02.ogg",
     "res://audio/sfx/mat_armor_03.ogg",
     "res://audio/sfx/mat_armor_04.ogg",
-    "res://audio/sfx/mat_armor_05.ogg"
+    "res://audio/sfx/mat_armor_05.ogg",
+    "res://audio/sfx/mat_armor_06.ogg"
    ],
    "pack": [
-    "fs_cc0-sword-cut",
-    "oga_27-metal-audio-samples-sfx",
-    "oga_impact",
-    "oga_punch"
+    "ia_red-library-fights",
+    "oga_100-cc0-sfx-2",
+    "oga_75-cc0-breaking-falling-hit-sfx"
    ],
-   "volume_db": 3.6,
-   "note": "NE-600：打在護甲上：短、硬，敲在殼上"
+   "volume_db": -0.7,
+   "note": "NE-600：打在護甲上：悶撞加陶板裂開",
+   "bus": "HitNear"
   },
   "mat_metal": {
    "files": [
@@ -778,36 +794,55 @@
     "res://audio/sfx/mat_metal_02.ogg",
     "res://audio/sfx/mat_metal_03.ogg",
     "res://audio/sfx/mat_metal_04.ogg",
-    "res://audio/sfx/mat_metal_05.ogg"
+    "res://audio/sfx/mat_metal_05.ogg",
+    "res://audio/sfx/mat_metal_06.ogg"
    ],
    "pack": [
-    "fs_cc0-shield-break",
-    "oga_27-metal-audio-samples-sfx"
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_27-metal-audio-samples-sfx",
+    "oga_68-workshop-sounds",
+    "oga_75-cc0-breaking-falling-hit-sfx"
    ],
-   "volume_db": -2.6,
-   "note": "NE-600：打在機械上：鋼板，多響一下"
+   "volume_db": -4.0,
+   "note": "NE-600：打在鋼板上：短的一聲鏗",
+   "bus": "HitNear"
   },
   "mat_concrete": {
    "files": [
     "res://audio/sfx/mat_concrete_01.ogg",
     "res://audio/sfx/mat_concrete_02.ogg",
     "res://audio/sfx/mat_concrete_03.ogg",
-    "res://audio/sfx/mat_concrete_04.ogg"
+    "res://audio/sfx/mat_concrete_04.ogg",
+    "res://audio/sfx/mat_concrete_05.ogg",
+    "res://audio/sfx/mat_concrete_06.ogg"
    ],
-   "pack": "oga_75-cc0-breaking-falling-hit-sfx",
-   "volume_db": -6.9,
-   "note": "NE-576：混凝土崩一角，碎屑掉一點；一碰就響，原本最慢晚 0.13 秒"
+   "pack": [
+    "fs_cc0-steps-land",
+    "ia_red-library-fights",
+    "oga_100-cc0-sfx-2",
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "oga_breaking-rock"
+   ],
+   "volume_db": -0.4,
+   "note": "NE-600：打在水泥上：石頭裂，後面碎屑落下",
+   "bus": "HitNear"
   },
   "mat_glass": {
    "files": [
     "res://audio/sfx/mat_glass_01.ogg",
     "res://audio/sfx/mat_glass_02.ogg",
     "res://audio/sfx/mat_glass_03.ogg",
-    "res://audio/sfx/mat_glass_04.ogg"
+    "res://audio/sfx/mat_glass_04.ogg",
+    "res://audio/sfx/mat_glass_05.ogg",
+    "res://audio/sfx/mat_glass_06.ogg"
    ],
-   "pack": "oga_75-cc0-breaking-falling-hit-sfx",
-   "volume_db": -1.7,
-   "note": "NE-576：厚玻璃挨一下，表面裂開但沒破；後面沒有碎片掉落，和全破分得開"
+   "pack": [
+    "fs_cc0-glass-break",
+    "oga_75-cc0-breaking-falling-hit-sfx"
+   ],
+   "volume_db": -2.5,
+   "note": "NE-600：打在玻璃上：裂開，後面碎片落下",
+   "bus": "HitNear"
   },
   "mat_wood": {
    "files": [
@@ -815,41 +850,61 @@
     "res://audio/sfx/mat_wood_02.ogg",
     "res://audio/sfx/mat_wood_03.ogg",
     "res://audio/sfx/mat_wood_04.ogg",
-    "res://audio/sfx/mat_wood_05.ogg"
+    "res://audio/sfx/mat_wood_05.ogg",
+    "res://audio/sfx/mat_wood_06.ogg"
    ],
    "pack": [
+    "fs_cc0-crate-break",
+    "ia_red-library-foley-props-5",
     "oga_100-cc0-metal-and-wood-sfx",
     "oga_100-cc0-sfx-2",
+    "oga_35-wooden-crackshitsdestructions",
     "oga_75-cc0-breaking-falling-hit-sfx"
    ],
-   "volume_db": -3.9,
-   "note": "NE-576：厚木頭被打中的悶聲，加一小片木頭裂開；五個變體"
+   "volume_db": -1.2,
+   "note": "NE-600：打在木頭上：敲木頭加木頭裂開",
+   "bus": "HitNear"
   },
   "mat_energy": {
    "files": [
     "res://audio/sfx/mat_energy_01.ogg",
     "res://audio/sfx/mat_energy_02.ogg",
     "res://audio/sfx/mat_energy_03.ogg",
-    "res://audio/sfx/mat_energy_04.ogg"
+    "res://audio/sfx/mat_energy_04.ogg",
+    "res://audio/sfx/mat_energy_05.ogg"
    ],
-   "pack": "synth_hits",
-   "volume_db": 0.2,
-   "note": "NE-576：電弧縮短，加護罩的一下悶震；和電擊人身的聲音分開"
+   "pack": [
+    "fs_cc0-emp",
+    "fs_cc0-glass-break",
+    "ia_red-library-machines-2",
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_27-metal-audio-samples-sfx",
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "oga_electricity-sound-effects-0",
+    "oga_steam-release-sounds"
+   ],
+   "volume_db": -4.3,
+   "note": "NE-600：打在能量盾上：鐵塊聲加電容放電與蒸汽",
+   "bus": "HitNear"
   },
   "ricochet": {
    "files": [
     "res://audio/sfx/ricochet_01.ogg",
     "res://audio/sfx/ricochet_02.ogg",
     "res://audio/sfx/ricochet_03.ogg",
-    "res://audio/sfx/ricochet_04.ogg"
+    "res://audio/sfx/ricochet_04.ogg",
+    "res://audio/sfx/ricochet_05.ogg",
+    "res://audio/sfx/ricochet_06.ogg"
    ],
    "pack": [
     "oga_100-cc0-metal-and-wood-sfx",
-    "oga_75-cc0-breaking-falling-hit-sfx",
-    "synth_devices"
+    "oga_100-cc0-sfx-2",
+    "oga_68-workshop-sounds",
+    "oga_75-cc0-breaking-falling-hit-sfx"
    ],
-   "volume_db": -2.2,
-   "note": "NE-576：彈頭擦過硬物，翻滾著飛走，音高一路往下；原本是玻璃碎片。目錄裡沒有真的跳彈，飛走那段用合成的"
+   "volume_db": -7.1,
+   "note": "NE-600：全部用真實錄音重做，不含合成音與卡通拳擊素材",
+   "bus": "HitNear"
   },
   "hit_weak": {
    "files": [
@@ -857,46 +912,53 @@
     "res://audio/sfx/hit_weak_02.ogg",
     "res://audio/sfx/hit_weak_03.ogg",
     "res://audio/sfx/hit_weak_04.ogg",
-    "res://audio/sfx/hit_weak_05.ogg"
+    "res://audio/sfx/hit_weak_05.ogg",
+    "res://audio/sfx/hit_weak_06.ogg"
    ],
    "pack": [
     "fs_cc0-headshot",
-    "oga_deep-bone-crackbreak-sfx"
+    "ia_red-library-fights",
+    "oga_deep-bone-crackbreak-sfx",
+    "oga_fleshy-bone-breaksnap-sfx"
    ],
-   "volume_db": -1.3,
-   "note": "NE-600：打中弱點：短而脆的骨裂"
+   "volume_db": -2.7,
+   "note": "NE-600：全部用真實錄音重做，不含合成音與卡通拳擊素材",
+   "bus": "HitNear"
   },
   "block": {
    "files": [
     "res://audio/sfx/block_01.ogg",
     "res://audio/sfx/block_02.ogg",
     "res://audio/sfx/block_03.ogg",
-    "res://audio/sfx/block_04.ogg"
+    "res://audio/sfx/block_04.ogg",
+    "res://audio/sfx/block_05.ogg"
    ],
    "pack": [
-    "oga_27-metal-audio-samples-sfx",
-    "oga_75-cc0-breaking-falling-hit-sfx",
-    "oga_punch"
+    "ia_red-library-fights",
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_68-workshop-sounds"
    ],
-   "volume_db": -1.0,
-   "note": "NE-576：金屬架住，手臂吃到力；四個變體，原本是同一聲劍響"
+   "volume_db": -2.3,
+   "note": "NE-600：全部用真實錄音重做，不含合成音與卡通拳擊素材",
+   "bus": "HitNear"
   },
   "kill": {
    "files": [
     "res://audio/sfx/kill_01.ogg",
     "res://audio/sfx/kill_02.ogg",
     "res://audio/sfx/kill_03.ogg",
-    "res://audio/sfx/kill_04.ogg"
+    "res://audio/sfx/kill_04.ogg",
+    "res://audio/sfx/kill_05.ogg",
+    "res://audio/sfx/kill_06.ogg"
    ],
    "pack": [
-    "fs_cc0-crate-break",
-    "ia_red-library-impacts",
-    "oga_12-wet-towel-hittingfallingpunching-floor-sounds",
-    "oga_37-hitspunches",
-    "oga_deep-bone-crackbreak-sfx"
+    "ia_red-library-fights",
+    "ia_red-library-foley-props-1",
+    "oga_40-wet-towel-clubpoundhitattack-sounds"
    ],
-   "volume_db": 1.8,
-   "note": "NE-600：擊殺的收尾：短、低、乾"
+   "volume_db": -2.6,
+   "note": "NE-600：全部用真實錄音重做，不含合成音與卡通拳擊素材",
+   "bus": "HitNear"
   },
   "explosion": {
    "files": [
@@ -997,16 +1059,21 @@
    "files": [
     "res://audio/sfx/death_machine_01.ogg",
     "res://audio/sfx/death_machine_02.ogg",
-    "res://audio/sfx/death_machine_03.ogg"
+    "res://audio/sfx/death_machine_03.ogg",
+    "res://audio/sfx/death_machine_04.ogg",
+    "res://audio/sfx/death_machine_05.ogg"
    ],
    "pack": [
-    "oga_25-cc0-bang-firework-sfx",
+    "ia_red-library-fights",
+    "ia_red-library-machines-2",
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_27-metal-audio-samples-sfx",
     "oga_75-cc0-breaking-falling-hit-sfx",
-    "synth_devices"
+    "oga_steam-release-sounds"
    ],
-   "volume_db": -13.2,
-   "bus": "SFXEnemy",
-   "note": "NE-576：短爆、馬達斷電往下掉、零件落地；三個變體，小喇叭也聽得到"
+   "volume_db": -10.0,
+   "bus": "HitNear",
+   "note": "NE-600：全部用真實錄音重做，不含合成音與卡通拳擊素材"
   },
   "hurt_creature": {
    "files": [
@@ -1043,29 +1110,38 @@
     "res://audio/sfx/parry_01.ogg",
     "res://audio/sfx/parry_02.ogg",
     "res://audio/sfx/parry_03.ogg",
-    "res://audio/sfx/parry_04.ogg"
+    "res://audio/sfx/parry_04.ogg",
+    "res://audio/sfx/parry_05.ogg"
    ],
    "pack": [
-    "fs_cc0-shield-break",
-    "ia_red-library-weapons-swords"
+    "ia_red-library-weapons-swords",
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_27-metal-audio-samples-sfx",
+    "oga_75-cc0-breaking-falling-hit-sfx"
    ],
-   "volume_db": 0.6,
-   "note": "NE-600：完美格擋：刀刃咬住鋼板"
+   "volume_db": -2.1,
+   "note": "NE-600：全部用真實錄音重做，不含合成音與卡通拳擊素材",
+   "bus": "HitNear"
   },
   "guard_break": {
    "files": [
     "res://audio/sfx/guard_break_01.ogg",
     "res://audio/sfx/guard_break_02.ogg",
     "res://audio/sfx/guard_break_03.ogg",
-    "res://audio/sfx/guard_break_04.ogg"
+    "res://audio/sfx/guard_break_04.ogg",
+    "res://audio/sfx/guard_break_05.ogg"
    ],
    "pack": [
-    "fs_cc0-shield-break",
-    "oga_27-metal-audio-samples-sfx",
-    "oga_deep-bone-crackbreak-sfx"
+    "ia_red-library-fights",
+    "ia_red-library-impacts",
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_100-cc0-sfx-2",
+    "oga_68-workshop-sounds",
+    "oga_75-cc0-breaking-falling-hit-sfx"
    ],
-   "volume_db": 3.0,
-   "note": "NE-600：破防：鋼板彎掉崩開"
+   "volume_db": 0.7,
+   "note": "NE-600：全部用真實錄音重做，不含合成音與卡通拳擊素材",
+   "bus": "HitNear"
   },
   "step_metal": {
    "files": [
@@ -1282,10 +1358,17 @@
    ],
    "pack": [
     "fs_cc0-crate-break",
-    "oga_punch"
+    "ia_red-library-fights",
+    "ia_red-library-foley-props-5",
+    "ia_red-library-impacts",
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_100-cc0-sfx-2",
+    "oga_35-wooden-crackshitsdestructions",
+    "oga_75-cc0-breaking-falling-hit-sfx"
    ],
-   "volume_db": -3.8,
-   "note": "NE-576：木板一碰就裂，五個都在 10 毫秒內起音；換掉木頭掉在地上的那一個"
+   "volume_db": -2.0,
+   "note": "NE-600：全部用真實錄音重做，不含合成音與卡通拳擊素材",
+   "bus": "HitNear"
   },
   "glass_break": {
    "files": [
@@ -1741,12 +1824,13 @@
    ],
    "pack": [
     "fs_cc0-sword-cut",
+    "ia_red-library-fights",
     "oga_40-wet-towel-clubpoundhitattack-sounds",
-    "oga_impact",
-    "oga_punch"
+    "oga_fleshy-bone-breaksnap-sfx"
    ],
-   "volume_db": -1.6,
-   "note": "NE-600：刀：劃過布料，悶擊，濕的收尾"
+   "volume_db": -2.6,
+   "note": "NE-600：全部用真實錄音重做，不含合成音與卡通拳擊素材",
+   "bus": "HitNear"
   },
   "melee_blade_hit_heavy": {
    "files": [
@@ -1757,13 +1841,14 @@
     "res://audio/sfx/melee_blade_hit_heavy_05.ogg"
    ],
    "pack": [
+    "fs_cc0-steps-wet",
     "fs_cc0-sword-cut",
-    "oga_37-hitspunches",
-    "oga_40-wet-towel-clubpoundhitattack-sounds",
+    "ia_red-library-fights",
     "oga_fleshy-bone-breaksnap-sfx"
    ],
-   "volume_db": -2.5,
-   "note": "NE-600：刀的重斬：劃過之後血肉撕開"
+   "volume_db": -2.0,
+   "note": "NE-600：全部用真實錄音重做，不含合成音與卡通拳擊素材",
+   "bus": "HitNear"
   },
   "melee_blade_idle": {
    "files": [
@@ -1817,12 +1902,13 @@
    ],
    "pack": [
     "fs_cc0-sword-cut",
-    "oga_fleshy-bone-breaksnap-sfx",
-    "oga_impact",
-    "oga_punch"
+    "ia_red-library-fights",
+    "oga_40-wet-towel-clubpoundhitattack-sounds",
+    "oga_fleshy-bone-breaksnap-sfx"
    ],
-   "volume_db": -2.9,
-   "note": "NE-600：匕首：短刺，乾脆"
+   "volume_db": -2.1,
+   "note": "NE-600：全部用真實錄音重做，不含合成音與卡通拳擊素材",
+   "bus": "HitNear"
   },
   "melee_dagger_hit_heavy": {
    "files": [
@@ -1833,13 +1919,14 @@
     "res://audio/sfx/melee_dagger_hit_heavy_05.ogg"
    ],
    "pack": [
+    "fs_cc0-steps-wet",
     "fs_cc0-sword-cut",
-    "oga_fleshy-bone-breaksnap-sfx",
-    "oga_impact",
-    "oga_punch"
+    "ia_red-library-fights",
+    "oga_fleshy-bone-breaksnap-sfx"
    ],
-   "volume_db": -3.2,
-   "note": "NE-600：匕首連刺的最後一下：刺進去再拔出來"
+   "volume_db": -2.1,
+   "note": "NE-600：全部用真實錄音重做，不含合成音與卡通拳擊素材",
+   "bus": "HitNear"
   },
   "melee_dagger_idle": {
    "files": [
@@ -1893,12 +1980,16 @@
     "res://audio/sfx/melee_glaive_hit_05.ogg"
    ],
    "pack": [
+    "fs_cc0-headshot",
     "fs_cc0-sword-cut",
     "ia_red-library-fights",
-    "oga_deep-bone-crackbreak-sfx"
+    "ia_red-library-impacts",
+    "oga_deep-bone-crackbreak-sfx",
+    "oga_fleshy-bone-breaksnap-sfx"
    ],
-   "volume_db": -6.6,
-   "note": "NE-600：戟：寬的切口，骨頭被劈到"
+   "volume_db": -2.2,
+   "note": "NE-600：全部用真實錄音重做，不含合成音與卡通拳擊素材",
+   "bus": "HitNear"
   },
   "melee_glaive_hit_heavy": {
    "files": [
@@ -1909,13 +2000,16 @@
     "res://audio/sfx/melee_glaive_hit_heavy_05.ogg"
    ],
    "pack": [
+    "fs_cc0-headshot",
     "fs_cc0-sword-cut",
-    "oga_37-hitspunches",
-    "oga_40-wet-towel-clubpoundhitattack-sounds",
-    "oga_deep-bone-crackbreak-sfx"
+    "ia_red-library-fights",
+    "ia_red-library-impacts",
+    "oga_deep-bone-crackbreak-sfx",
+    "oga_fleshy-bone-breaksnap-sfx"
    ],
-   "volume_db": -0.8,
-   "note": "NE-600：戟的重劈：骨頭斷開"
+   "volume_db": -1.6,
+   "note": "NE-600：全部用真實錄音重做，不含合成音與卡通拳擊素材",
+   "bus": "HitNear"
   },
   "melee_glaive_idle": {
    "files": [
@@ -1970,12 +2064,18 @@
     "res://audio/sfx/melee_maul_hit_05.ogg"
    ],
    "pack": [
-    "fs_cc0-shield-break",
-    "oga_37-hitspunches",
-    "oga_deep-bone-crackbreak-sfx"
+    "fs_cc0-headshot",
+    "ia_red-library-fights",
+    "ia_red-library-impacts",
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_27-metal-audio-samples-sfx",
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "oga_deep-bone-crackbreak-sfx",
+    "oga_fleshy-bone-breaksnap-sfx"
    ],
-   "volume_db": -3.9,
-   "note": "NE-600：錘：鋼板敲下去，悶重，骨裂"
+   "volume_db": -1.1,
+   "note": "NE-600：全部用真實錄音重做，不含合成音與卡通拳擊素材",
+   "bus": "HitNear"
   },
   "melee_maul_hit_heavy": {
    "files": [
@@ -1986,13 +2086,19 @@
     "res://audio/sfx/melee_maul_hit_heavy_05.ogg"
    ],
    "pack": [
-    "fs_cc0-shield-break",
-    "oga_37-hitspunches",
+    "fs_cc0-headshot",
+    "ia_red-library-fights",
+    "ia_red-library-foley-props-1",
+    "ia_red-library-impacts",
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_27-metal-audio-samples-sfx",
+    "oga_75-cc0-breaking-falling-hit-sfx",
     "oga_deep-bone-crackbreak-sfx",
     "oga_fleshy-bone-breaksnap-sfx"
    ],
-   "volume_db": -1.5,
-   "note": "NE-600：錘的重砸：整個塌下去的碎裂"
+   "volume_db": -1.3,
+   "note": "NE-600：全部用真實錄音重做，不含合成音與卡通拳擊素材",
+   "bus": "HitNear"
   },
   "melee_maul_idle": {
    "files": [
@@ -2050,11 +2156,11 @@
    "pack": [
     "ia_red-library-fights",
     "ia_red-library-weapons-misc",
-    "oga_impact",
-    "oga_punch"
+    "oga_40-wet-towel-clubpoundhitattack-sounds"
    ],
-   "volume_db": -3.5,
-   "note": "NE-600：鞭：鞭梢爆裂，抽在皮肉上"
+   "volume_db": -2.6,
+   "note": "NE-600：全部用真實錄音重做，不含合成音與卡通拳擊素材",
+   "bus": "HitNear"
   },
   "melee_whip_hit_heavy": {
    "files": [
@@ -2065,14 +2171,12 @@
     "res://audio/sfx/melee_whip_hit_heavy_05.ogg"
    ],
    "pack": [
-    "fs_cc0-sword-cut",
     "ia_red-library-fights",
-    "ia_red-library-weapons-misc",
-    "oga_impact",
-    "oga_punch"
+    "ia_red-library-weapons-misc"
    ],
-   "volume_db": -4.1,
-   "note": "NE-600：鞭的重抽：撕開布料"
+   "volume_db": -1.3,
+   "note": "NE-600：全部用真實錄音重做，不含合成音與卡通拳擊素材",
+   "bus": "HitNear"
   },
   "melee_whip_idle": {
    "files": [
@@ -2258,89 +2362,127 @@
     "res://audio/sfx/hit_bullet_02.ogg",
     "res://audio/sfx/hit_bullet_03.ogg",
     "res://audio/sfx/hit_bullet_04.ogg",
-    "res://audio/sfx/hit_bullet_05.ogg"
+    "res://audio/sfx/hit_bullet_05.ogg",
+    "res://audio/sfx/hit_bullet_06.ogg"
    ],
-   "pack": [
-    "fs_cc0-headshot",
-    "oga_40-wet-towel-clubpoundhitattack-sounds"
-   ],
-   "volume_db": -0.8,
-   "note": "NE-600：子彈打進去的一瞬間"
+   "pack": "oga_40-wet-towel-clubpoundhitattack-sounds",
+   "volume_db": -1.1,
+   "note": "NE-600：全部用真實錄音重做，不含合成音與卡通拳擊素材",
+   "bus": "HitNear"
   },
   "hit_laser": {
    "files": [
     "res://audio/sfx/hit_laser_01.ogg",
     "res://audio/sfx/hit_laser_02.ogg",
     "res://audio/sfx/hit_laser_03.ogg",
-    "res://audio/sfx/hit_laser_04.ogg"
+    "res://audio/sfx/hit_laser_04.ogg",
+    "res://audio/sfx/hit_laser_05.ogg"
    ],
-   "pack": "synth_hits",
-   "volume_db": -2.8,
-   "note": "NE-576：燒灼的嘶聲，後面幾下焦掉的劈啪"
+   "pack": [
+    "fs_cc0-emp",
+    "fs_cc0-glass-break",
+    "ia_red-library-machines-2",
+    "oga_electricity-sound-effects-0",
+    "oga_steam-release-sounds"
+   ],
+   "volume_db": -7.7,
+   "note": "NE-600：全部用真實錄音重做，不含合成音與卡通拳擊素材",
+   "bus": "HitNear"
   },
   "hit_rail": {
    "files": [
     "res://audio/sfx/hit_rail_01.ogg",
     "res://audio/sfx/hit_rail_02.ogg",
-    "res://audio/sfx/hit_rail_03.ogg"
+    "res://audio/sfx/hit_rail_03.ogg",
+    "res://audio/sfx/hit_rail_04.ogg",
+    "res://audio/sfx/hit_rail_05.ogg"
    ],
    "pack": [
-    "oga_100-cc0-metal-and-wood-sfx",
-    "synth_hits"
+    "ia_red-library-fights",
+    "ia_red-library-machines-2",
+    "oga_100-cc0-sfx-2",
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "oga_breaking-rock",
+    "oga_steam-release-sounds"
    ],
-   "volume_db": -1.5,
-   "note": "NE-576：重量照舊，補一下鐵皮被撕開的中高頻"
+   "volume_db": -2.9,
+   "note": "NE-600：全部用真實錄音重做，不含合成音與卡通拳擊素材",
+   "bus": "HitNear"
   },
   "enemy_shield_absorb": {
    "files": [
     "res://audio/sfx/enemy_shield_absorb_01.ogg",
     "res://audio/sfx/enemy_shield_absorb_02.ogg",
-    "res://audio/sfx/enemy_shield_absorb_03.ogg"
+    "res://audio/sfx/enemy_shield_absorb_03.ogg",
+    "res://audio/sfx/enemy_shield_absorb_04.ogg",
+    "res://audio/sfx/enemy_shield_absorb_05.ogg"
    ],
-   "pack": "synth_hits",
-   "volume_db": 2.3,
-   "note": "NE-576：重心往上移，短促回彈；不再和擊殺的低頻混在一起"
+   "pack": [
+    "fs_cc0-emp",
+    "fs_cc0-glass-break",
+    "ia_red-library-fights",
+    "ia_red-library-machines-2",
+    "oga_electricity-sound-effects-0",
+    "oga_steam-release-sounds"
+   ],
+   "volume_db": -2.3,
+   "note": "NE-600：全部用真實錄音重做，不含合成音與卡通拳擊素材",
+   "bus": "HitNear"
   },
   "enemy_shield_break": {
    "files": [
     "res://audio/sfx/enemy_shield_break_01.ogg",
-    "res://audio/sfx/enemy_shield_break_02.ogg"
+    "res://audio/sfx/enemy_shield_break_02.ogg",
+    "res://audio/sfx/enemy_shield_break_03.ogg",
+    "res://audio/sfx/enemy_shield_break_04.ogg",
+    "res://audio/sfx/enemy_shield_break_05.ogg"
    ],
    "pack": [
+    "fs_cc0-glass-break",
+    "ia_red-library-fights",
+    "ia_red-library-machines-2",
     "oga_75-cc0-breaking-falling-hit-sfx",
-    "synth_hits"
+    "oga_steam-release-sounds"
    ],
-   "volume_db": 0.0,
-   "note": "NE-576：護罩破掉的音照舊，後面有碎片散開"
+   "volume_db": -2.8,
+   "note": "NE-600：全部用真實錄音重做，不含合成音與卡通拳擊素材",
+   "bus": "HitNear"
   },
   "enemy_guard_block": {
    "files": [
     "res://audio/sfx/enemy_guard_block_01.ogg",
     "res://audio/sfx/enemy_guard_block_02.ogg",
     "res://audio/sfx/enemy_guard_block_03.ogg",
-    "res://audio/sfx/enemy_guard_block_04.ogg"
+    "res://audio/sfx/enemy_guard_block_04.ogg",
+    "res://audio/sfx/enemy_guard_block_05.ogg"
    ],
    "pack": [
-    "fs_cc0-shield-break",
-    "oga_punch"
+    "ia_red-library-fights",
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_27-metal-audio-samples-sfx",
+    "oga_75-cc0-breaking-falling-hit-sfx"
    ],
-   "volume_db": 3.0,
-   "note": "NE-600：盾兵擋下：厚鋼板"
+   "volume_db": -1.2,
+   "note": "NE-600：全部用真實錄音重做，不含合成音與卡通拳擊素材",
+   "bus": "HitNear"
   },
   "player_block": {
    "files": [
     "res://audio/sfx/player_block_01.ogg",
     "res://audio/sfx/player_block_02.ogg",
     "res://audio/sfx/player_block_03.ogg",
-    "res://audio/sfx/player_block_04.ogg"
+    "res://audio/sfx/player_block_04.ogg",
+    "res://audio/sfx/player_block_05.ogg"
    ],
    "pack": [
-    "fs_cc0-shield-break",
-    "oga_impact",
-    "oga_punch"
+    "ia_red-library-fights",
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_27-metal-audio-samples-sfx",
+    "oga_75-cc0-breaking-falling-hit-sfx"
    ],
-   "volume_db": 2.2,
-   "note": "NE-600：主角格擋：鋼板加手臂頂住"
+   "volume_db": 0.0,
+   "note": "NE-600：全部用真實錄音重做，不含合成音與卡通拳擊素材",
+   "bus": "HitNear"
   },
   "player_hit": {
    "files": [
@@ -2352,27 +2494,32 @@
    ],
    "pack": [
     "ia_red-library-fights",
-    "oga_37-hitspunches",
-    "oga_impact",
-    "oga_punch"
+    "ia_red-library-foley-props-1",
+    "ia_red-library-impacts"
    ],
-   "volume_db": 1.8,
-   "note": "NE-600：主角挨打：胸口悶擊"
+   "volume_db": -0.3,
+   "note": "NE-600：全部用真實錄音重做，不含合成音與卡通拳擊素材",
+   "bus": "HitNear"
   },
   "player_hit_heavy": {
    "files": [
     "res://audio/sfx/player_hit_heavy_01.ogg",
     "res://audio/sfx/player_hit_heavy_02.ogg",
     "res://audio/sfx/player_hit_heavy_03.ogg",
-    "res://audio/sfx/player_hit_heavy_04.ogg"
+    "res://audio/sfx/player_hit_heavy_04.ogg",
+    "res://audio/sfx/player_hit_heavy_05.ogg"
    ],
    "pack": [
-    "oga_37-hitspunches",
-    "oga_40-wet-towel-clubpoundhitattack-sounds",
-    "oga_deep-bone-crackbreak-sfx"
+    "fs_cc0-headshot",
+    "ia_red-library-fights",
+    "ia_red-library-foley-props-1",
+    "ia_red-library-impacts",
+    "oga_deep-bone-crackbreak-sfx",
+    "oga_fleshy-bone-breaksnap-sfx"
    ],
-   "volume_db": 0.6,
-   "note": "NE-600：主角重傷：悶擊加骨裂"
+   "volume_db": 0.3,
+   "note": "NE-600：全部用真實錄音重做，不含合成音與卡通拳擊素材",
+   "bus": "HitNear"
   },
   "low_health": {
    "files": [
@@ -2534,14 +2681,16 @@
     "res://audio/sfx/melee_weight_01.ogg",
     "res://audio/sfx/melee_weight_02.ogg",
     "res://audio/sfx/melee_weight_03.ogg",
-    "res://audio/sfx/melee_weight_04.ogg"
+    "res://audio/sfx/melee_weight_04.ogg",
+    "res://audio/sfx/melee_weight_05.ogg"
    ],
    "pack": [
-    "fs_cc0-headshot",
-    "oga_37-hitspunches"
+    "ia_red-library-fights",
+    "ia_red-library-impacts"
    ],
-   "volume_db": 3.0,
-   "note": "NE-600：重招與終結的重量：低沉的重擊"
+   "volume_db": -1.5,
+   "note": "NE-600：全部用真實錄音重做，不含合成音與卡通拳擊素材",
+   "bus": "HitNear"
   },
   "amb_rain_window": {
    "files": [
@@ -2724,44 +2873,53 @@
     "res://audio/sfx/mat_wet_01.ogg",
     "res://audio/sfx/mat_wet_02.ogg",
     "res://audio/sfx/mat_wet_03.ogg",
-    "res://audio/sfx/mat_wet_04.ogg"
+    "res://audio/sfx/mat_wet_04.ogg",
+    "res://audio/sfx/mat_wet_05.ogg",
+    "res://audio/sfx/mat_wet_06.ogg"
    ],
    "pack": [
-    "oga_75-cc0-breaking-falling-hit-sfx",
-    "oga_tiny-naval-battle-sounds-set",
-    "oga_water-splash-and-sand-footsteps"
+    "fs_cc0-steps-wet",
+    "oga_12-wet-towel-hittingfallingpunching-floor-sounds",
+    "oga_40-cc0-water-splash-slime-sfx"
    ],
-   "volume_db": -7.1,
-   "note": "NE-576：悶掉的水泥崩點，後面帶一小片水花；四個變體，0.2 秒內收掉"
+   "volume_db": -1.6,
+   "note": "NE-600：打在濕地上：濕布甩地加水花",
+   "bus": "HitNear"
   },
   "mat_dirt": {
    "files": [
     "res://audio/sfx/mat_dirt_01.ogg",
     "res://audio/sfx/mat_dirt_02.ogg",
     "res://audio/sfx/mat_dirt_03.ogg",
-    "res://audio/sfx/mat_dirt_04.ogg"
+    "res://audio/sfx/mat_dirt_04.ogg",
+    "res://audio/sfx/mat_dirt_05.ogg",
+    "res://audio/sfx/mat_dirt_06.ogg"
    ],
    "pack": [
     "fs_cc0-steps-ground",
-    "oga_punch"
+    "ia_red-library-fights",
+    "oga_water-splash-and-sand-footsteps"
    ],
-   "volume_db": -5.8,
-   "note": "NE-576：低沉的一下悶擊，土粒鬆開掉落，沒有回音；四個變體"
+   "volume_db": -1.7,
+   "note": "NE-600：打在泥土上：很悶的一下加撥土",
+   "bus": "HitNear"
   },
   "mat_water": {
    "files": [
     "res://audio/sfx/mat_water_01.ogg",
     "res://audio/sfx/mat_water_02.ogg",
     "res://audio/sfx/mat_water_03.ogg",
-    "res://audio/sfx/mat_water_04.ogg"
+    "res://audio/sfx/mat_water_04.ogg",
+    "res://audio/sfx/mat_water_05.ogg",
+    "res://audio/sfx/mat_water_06.ogg"
    ],
    "pack": [
-    "fs_cc0-kill-burst",
-    "oga_tiny-naval-battle-sounds-set",
-    "oga_water-splash-and-sand-footsteps"
+    "oga_12-wet-towel-hittingfallingpunching-floor-sounds",
+    "oga_40-cc0-water-splash-slime-sfx"
    ],
-   "volume_db": -2.5,
-   "note": "NE-576：彈頭鑽進水面，短促的一下水花；四個變體"
+   "volume_db": -1.6,
+   "note": "NE-600：打在水面上：短水花",
+   "bus": "HitNear"
   },
   "ready_gun_up": {
    "files": [
@@ -2825,6 +2983,15 @@
    ],
    "volume_db": 0.4,
    "note": "NE-576：先拉開簾子，床輪在地上滾，帶兩下輪子的吱聲，越推越遠；約 3 秒"
+  },
+  "song_borrowed_umbrella": {
+   "files": [
+    "res://audio/sfx/song_borrowed_umbrella_01.ogg"
+   ],
+   "pack": "synth_foley",
+   "volume_db": -4.0,
+   "note": "NE-600：《借傘謠》的旋律，口琴從號角喇叭出來，25.6 秒首尾相接；見 tools/audio/synth_foley.py",
+   "loop": true
   }
  }
 }

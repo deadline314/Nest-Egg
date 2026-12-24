@@ -1,7 +1,8 @@
 extends GunfireScenario
 ## 戰鬥短片（NE-579、NE-580）：手槍、步槍、霰彈、近戰、液壓錘、頭目跳壓、打撈臂、纏絲、火焰兵各打一段，敵人照常行動，主角只用玩家的按鍵。
 ## 給人看的連續畫面，用引擎的 --write-movie 錄（聲音會一起寫進影片）：
-##   godot --path . --audio-driver Dummy --fixed-fps 60 --resolution 1920x1080 --write-movie <檔案>.avi res://tools/screenshot.tscn -- --out=<資料夾> --scenario=combat_reel [--place=關卡檔:欄] [--only=0,3] [--sounds=<一套聲音的絕對資料夾>] [--duel=yong,janus]
+##   godot --path . --audio-driver Dummy --fixed-fps 60 --resolution 1920x1080 --write-movie <檔案>.avi res://tools/screenshot.tscn -- --out=<資料夾> --scenario=combat_reel [--place=關卡檔:欄] [--only=0,3] [--sounds=<一套聲音的絕對資料夾>] [--duel=yong,janus] [--materials=flesh,armor,energy:laser]
+## --materials：改成站著對每種材質的靶各開三槍（NE-600 的材質短段），冒號後面換武器，預設手槍；一種 2.2 秒，三發依序在近、中、遠。
 ## --duel：改成一對一，依序和這幾個敵人各打八秒（配樂介紹用）。
 ## --sounds：同一段打鬥換一套受擊音與配樂來比（NE-600）。資料夾裡有 set.json：sfx 是音效 id → {volume_db, files}，music 是曲目 id → 檔名，路徑都相對於資料夾。
 
@@ -21,9 +22,13 @@ const ROUNDS: Array[Dictionary] = [
 const BURST := 0.55
 const REST := 0.35
 const JUMP_AHEAD := 0.2
+## 材質短段：三發各自的靶離幾格、每一發佔幾秒。
+const MATERIAL_REACH: Array[float] = [6.0, 13.0, 19.0]
+const MATERIAL_BEAT := 0.7
 
 var _only: PackedStringArray = []
 var _duel: PackedStringArray = []
+var _materials: PackedStringArray = []
 var _kept: Array[AudioStream] = []
 
 
@@ -34,6 +39,8 @@ func run() -> void:
 			_only = argument.trim_prefix("--only=").split(",", false)
 		elif argument.begins_with("--duel="):
 			_duel = argument.trim_prefix("--duel=").split(",", false)
+		elif argument.begins_with("--materials="):
+			_materials = argument.trim_prefix("--materials=").split(",", false)
 		elif argument.begins_with("--sounds="):
 			_use_sounds(argument.trim_prefix("--sounds="))
 	seed(580)
@@ -45,7 +52,9 @@ func run() -> void:
 		_hide_prompt(prompt)
 	for id in _duel:
 		await _fight({"weapon": "rifle", "enemies": {id: 9.0}, "keep": 130.0, "seconds": 7.1, "tough": true})
-	for i in ROUNDS.size() if _duel.is_empty() else 0:
+	for entry in _materials:
+		await _shoot_material(entry)
+	for i in ROUNDS.size() if _duel.is_empty() and _materials.is_empty() else 0:
 		if _only.is_empty() or str(i) in _only:
 			await _fight(ROUNDS[i])
 	await wait(0.5)
@@ -136,6 +145,27 @@ func _fight(entry: Dictionary) -> void:
 		_act(foe, float(entry["keep"]), folder != "", clock, clock >= float(entry.get("calm", 0.0)))
 	_release()
 	await wait(0.35)
+
+
+## 一種材質三發：每一發換一個靶（近、中、遠），用真的射擊鍵。
+func _shoot_material(entry: String) -> void:
+	var parts := entry.split(":")
+	player.loadout.select(player.loadout.equip(load("res://data/weapons/%s.tres" % (parts[1] if parts.size() > 1 else "pistol")) as WeaponData))
+	player.loadout.refill_all()
+	await _stand()
+	for reach in MATERIAL_REACH:
+		var target := MaterialDummy.new()
+		target.setup(StringName(parts[0]))
+		target.position = Vector2(_x + reach * TILE, _floor)
+		level._entities.add_child(target)
+		await settle(4)
+		AimInput._last_stick_dir = (target.hurtbox.center() - player.aim_origin()).normalized()
+		await settle(4)
+		_hold(&"shoot", true)
+		await settle(3)
+		_hold(&"shoot", false)
+		await wait(MATERIAL_BEAT - 11.0 / 60.0)
+		target.queue_free()
 
 
 ## 自動操作：瞄準最近的敵人、保持距離、開一段停一段；貼地的震波快到腳邊就跳過去。

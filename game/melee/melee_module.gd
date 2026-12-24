@@ -14,6 +14,8 @@ enum Phase { NONE, WINDUP, ACTIVE, RECOVERY }
 const ACTIONS: Array[StringName] = [&"melee", &"shoot"]
 ## 揮擊跟著準星時，離水平方向最多偏幾度（弧度）。
 const AIM_LIMIT := 1.2
+## 近戰命中時，材質聲墊在招式自己的命中聲底下的量（分貝）。
+const MATERIAL_UNDER_MELEE_DB := -6.0
 ## 動作進度上三段的分界（角色姿勢依它播放）：前搖 0～0.4、出招 0.4～0.7、收招 0.7～1。
 const POSE_ACTIVE_FROM := 0.4
 const POSE_RECOVERY_FROM := 0.7
@@ -745,7 +747,7 @@ func hit_pass() -> void:
 			if info.weak_hit or int(def["stagger"]) >= 3:
 				EventBus.damage_number.emit(contact, info.amount, &"weak" if info.weak_hit else &"crit", target_hurtbox.health.get_instance_id())
 			MeleeFx.hit(contact, direction(def), color_of(def), StringName(str(def["impact_fx"])), heavy)
-			HitFeedback.play(target_hurtbox.material_id(), contact, Vector2(-host.facing, -0.2), Palette.CYAN, {"weak": info.weak_hit})
+			HitFeedback.play(target_hurtbox.material_id(), contact, Vector2(-host.facing, -0.2), Palette.CYAN, {"weak": info.weak_hit, "quiet_db": MATERIAL_UNDER_MELEE_DB})
 	if landed_now and not feedback_done:
 		feedback_done = true
 		InputBindings.vibrate(0.25, 0.45 if heavy else 0.2, 0.1)
@@ -763,7 +765,7 @@ func hit_pass() -> void:
 		# 命中聲分層（MeleeFx 的回饋層之一）：低頻的悶擊在下、高頻的切割或撞擊在上；多段攻擊每一段各響一次。
 		_window_sound_done = true
 		# 輕重依招式的 feedback.reaction（data/audio/melee_hits.json，BG-112）：重招壓低音高、疊一層重量。
-		MeleeHitSounds.play(def, MeleeMove.hit_layers(def))
+		MeleeHitSounds.play(def, MeleeMove.hit_layers(def), last_contact)
 
 
 ## Broadphase may nominate an open weak point that the actual blade never reaches.

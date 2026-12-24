@@ -367,6 +367,8 @@ func _ready() -> void:
 		_voice_sound.append(&"")
 		_voice_choke.append(null)
 	_ensure_mix_buses()
+	HitSpace.apply_zone(&"")
+	EventBus.zone_changed.connect(HitSpace.apply_zone)
 	_build_streams()
 	load_events()
 
@@ -512,12 +514,14 @@ func play(id: StringName, volume_db := 0.0, pitch_jitter := 0.06, priority := 0,
 
 
 ## 依名稱播放：是聲音事件就播事件，否則當成單一音效；資料檔（武器、角色）引用的名稱用這個。空名稱什麼都不做。
-## pitch：整體音高倍率（近戰重招壓低一點，BG-112）。
-func play_named(id: StringName, volume_db := 0.0, pitch := 1.0) -> void:
+## pitch：整體音高倍率（近戰重招壓低一點，BG-112）。place：聲音在場景裡的位置（HitSpace.at 的結果）。
+func play_named(id: StringName, volume_db := 0.0, pitch := 1.0, place: Dictionary = {}) -> void:
 	if id == &"":
 		return
 	if has_event(id):
-		play_event(id, {"volume_db": volume_db, "pitch": pitch})
+		play_event(id, {"volume_db": volume_db + float(place.get("volume_db", 0.0)), "pitch": pitch, "bus": place.get("bus", &""), "delay": place.get("delay", 0.0)})
+	elif not place.is_empty():
+		_play_voice(id, volume_db + float(place.get("volume_db", 0.0)), pitch * randf_range(0.94, 1.06), 0, 1.0, place.get("bus", &""))
 	else:
 		play(id, volume_db, 0.06, 0, pitch)
 
@@ -528,7 +532,8 @@ func has_named(id: StringName) -> bool:
 
 
 ## 播一個發聲位；回傳是否真的播放。滿載時只搶優先級不高於自己的聲音，沒有可搶的就丟棄。
-func _play_voice(id: StringName, volume_db: float, pitch: float, priority: int, speed := 1.0) -> bool:
+## placed_bus：依距離選的匯流排（HitSpace），空的就用音效庫登記的那一條。
+func _play_voice(id: StringName, volume_db: float, pitch: float, priority: int, speed := 1.0, placed_bus := &"") -> bool:
 	if not enabled or not AudioRelease.allows_playback():
 		return false
 	sound_played.emit(id)
@@ -569,7 +574,7 @@ func _play_voice(id: StringName, volume_db: float, pitch: float, priority: int, 
 		_voice_choke[index] = null
 	_voice_sound[index] = id
 	player.stream = stream
-	var bus := _bank.bus(id)
+	var bus := placed_bus if placed_bus != &"" else _bank.bus(id)
 	player.bus = bus if bus != &"" and AudioServer.get_bus_index(bus) >= 0 else BUS
 	_voice_priority[index] = priority
 	_voice_base_db[index] = volume_db
@@ -717,7 +722,7 @@ func validate_events() -> PackedStringArray:
 	return errors
 
 
-## 播放聲音事件。ctx：volume_db（整體增減）、pitch（整體音高倍率）。事件不存在時記錄一次錯誤並播 fallback 音效。
+## 播放聲音事件。ctx：volume_db（整體增減）、pitch（整體音高倍率）、bus（依距離選的匯流排）、delay（整個事件晚幾秒）。事件不存在時記錄一次錯誤並播 fallback 音效。
 func play_event(id: StringName, ctx: Dictionary = {}) -> void:
 	var def: Variant = _events.get(String(id))
 	if typeof(def) != TYPE_DICTIONARY or typeof((def as Dictionary).get("layers")) != TYPE_ARRAY:
@@ -735,7 +740,9 @@ func play_event(id: StringName, ctx: Dictionary = {}) -> void:
 	var chain_pitch := _chain_pitch(key, d.get("chain"), now) * float(ctx.get("pitch", 1.0))
 	var base_db := float(ctx.get("volume_db", 0.0)) + float(d.get("volume_db", 0.0))
 	var keys: PackedStringArray = _layer_keys.get(key, PackedStringArray())
-	var played := false
+	var bus := StringName(str(ctx.get("bus", "")))
+	var wait := float(ctx.get("delay", 0.0))
+	var played := wait > 0.0
 	for n in (d["layers"] as Array).size():
 		var layer: Dictionary = (d["layers"] as Array)[n]
 		var variants: Array = layer.get("sounds", [])
@@ -747,12 +754,12 @@ func play_event(id: StringName, ctx: Dictionary = {}) -> void:
 		var pitch := _random_between(float(pitch_range[0]), float(pitch_range[1])) * chain_pitch
 		var spread: Array = layer.get("volume_range", [0.0, 0.0])
 		var volume := base_db + float(layer.get("volume_db", 0.0)) + _random_between(float(spread[0]), float(spread[1]))
-		var delay := float(layer.get("delay", 0.0))
+		var delay := wait + float(layer.get("delay", 0.0))
 		var sound := StringName(str(variants[pick]))
 		if delay > 0.0:
-			get_tree().create_timer(delay, true, false, true).timeout.connect(_play_voice.bind(sound, volume, pitch, priority))
+			get_tree().create_timer(delay, true, false, true).timeout.connect(_play_voice.bind(sound, volume, pitch, priority, 1.0, bus))
 		else:
-			played = _play_voice(sound, volume, pitch, priority) or played
+			played = _play_voice(sound, volume, pitch, priority, 1.0, bus) or played
 	var duck: Variant = d.get("duck")
 	if played and typeof(duck) == TYPE_DICTIONARY:
 		_start_duck(float((duck as Dictionary).get("db", -6.0)), float((duck as Dictionary).get("time", 0.15)), priority, now)
@@ -764,15 +771,17 @@ func _random_between(low: float, high: float) -> float:
 	return low if is_equal_approx(low, high) else randf_range(low, high)
 
 
-## 變體輪播：有兩個以上變體時，不連續播同一個。
+## 變體輪播：不重播最近用過的那幾個（最多一半，連射時才不會一直聽到同一個）。
 func _pick_variant(key: String, count: int) -> int:
 	if count <= 1:
-		_last_variant[key] = 0
 		return 0
+	var recent: Array = _last_variant.get_or_add(key, [])
 	var pick := randi() % count
-	if pick == int(_last_variant.get(key, -1)):
-		pick = (pick + 1 + randi() % (count - 1)) % count
-	_last_variant[key] = pick
+	while recent.has(pick):
+		pick = (pick + 1) % count
+	recent.append(pick)
+	while recent.size() > maxi(1, count / 2):
+		recent.pop_front()
 	return pick
 
 
@@ -843,6 +852,8 @@ func _ensure_mix_buses() -> void:
 		AudioServer.set_bus_name(index, StringName(name))
 		AudioServer.set_bus_send(index, send)
 		AudioServer.set_bus_volume_db(index, float((def as Dictionary).get("volume_db", 0.0)))
+		if bool((def as Dictionary).get("reverb", false)):
+			AudioServer.add_bus_effect(index, AudioEffectReverb.new())  # 參數依區域由 HitSpace 設定
 		if float((def as Dictionary).get("lowpass_hz", 0.0)) > 0.0:
 			var filter := AudioEffectLowPassFilter.new()
 			filter.cutoff_hz = float(def["lowpass_hz"])

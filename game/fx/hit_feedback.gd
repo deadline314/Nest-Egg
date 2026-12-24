@@ -114,7 +114,7 @@ static func impact_event(style: StringName) -> StringName:
 
 ## 在 position 播放材質回饋。normal 是命中面朝外的方向；color 是攻擊方的顏色（材質設定成 projectile 時用）。
 ## flags：weak（弱點）、ricochet（跳彈／被擋）、impact（子彈外觀，疊上「什麼打中」層；不給就不疊）、
-## incoming（子彈的速度，火花順著彈開的方向飛）、marks（打在不會動的牆上，留彈痕）。回傳實際使用的材質 id。
+## quiet_db（聲音再小幾分貝）、incoming（子彈的速度，火花順著彈開的方向飛）、marks（打在不會動的牆上，留彈痕）。回傳實際使用的材質 id。
 static func play(material: StringName, position: Vector2, normal: Vector2, color: Color, flags: Dictionary = {}) -> StringName:
 	_ensure_loaded()
 	var materials: Dictionary = _data.get("materials", {})
@@ -135,18 +135,21 @@ static func play(material: StringName, position: Vector2, normal: Vector2, color
 	var incoming: Vector2 = flags.get("incoming", Vector2.ZERO)
 	if incoming != Vector2.ZERO and normal != Vector2.ZERO:
 		out = (normal + incoming.normalized().bounce(normal.normalized()) * BOUNCE_LEAN).normalized()
-	_apply(def, position, normal, out, color, bool(flags.get("marks", false)))
+	# 帶著子彈外觀的是玩家自己的子彈：聲音接在槍聲後面；近戰招式自己有命中聲，材質聲墊在底下（quiet_db）。
+	var place := HitSpace.at(position, flags.has("impact"))
+	place["volume_db"] += float(flags.get("quiet_db", 0.0))
+	_apply(def, position, normal, out, color, bool(flags.get("marks", false)), place)
 	if bool(flags.get("weak", false)) and not bool(flags.get("ricochet", false)):
-		_apply(_data.get("weak", {}), position, normal, out, color, false)
+		_apply(_data.get("weak", {}), position, normal, out, color, false, place)
 	if flags.has("impact") and not bool(flags.get("ricochet", false)):
 		var impact := impact_event(StringName(str(flags["impact"])))
 		if impact != &"":
-			Sfx.play_event(impact)
+			Sfx.play_event(impact, place)
 	return id
 
 
 ## out 是東西噴出去的方向（介於牆面朝外與子彈彈開的方向之間）；marks＝牆不會動，可以留彈痕。
-static func _apply(def: Dictionary, position: Vector2, normal: Vector2, out: Vector2, color: Color, marks: bool) -> void:
+static func _apply(def: Dictionary, position: Vector2, normal: Vector2, out: Vector2, color: Color, marks: bool, place: Dictionary) -> void:
 	if def.is_empty():
 		return
 	var sparks: Variant = def.get("sparks")
@@ -168,7 +171,7 @@ static func _apply(def: Dictionary, position: Vector2, normal: Vector2, out: Vec
 		Fx.flare(position, _color_of(null, color), flare, 0.07)
 	var sound := StringName(str(def.get("sound", "")))
 	if sound != &"":
-		Sfx.play_event(sound)
+		Sfx.play_event(sound, place)
 
 
 static func _color_of(value: Variant, projectile_color: Color) -> Color:

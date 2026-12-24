@@ -1286,7 +1286,7 @@ func _on_died(info: DamageInfo) -> void:
 	if by_finisher:
 		Fx.burst(center, Palette.CYAN, 24, 240.0, 0.5)
 	Feel.play(&"enemy_kill", {"targets": [self, info.attacker_feedback_target() if info != null else null]})
-	CharacterSounds.play(data.id, &"death")
+	CharacterSounds.play(data.id, &"death", 0.0, {"place": HitSpace.at(center, false, false)})
 	Ambience.prop_loops.remove(self, PropLoops.enemy_kind(data.id))
 	if by_player:
 		_note_kill()
