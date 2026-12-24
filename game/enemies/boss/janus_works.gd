@@ -34,7 +34,7 @@ const EXHAUST_DRIVING := 0.11
 const EXHAUST_TINT := Color(0.6, 0.55, 0.49, 0.42)
 const EXHAUST_SIZE := 15.0
 ## 登場時橫桿等自己的燈亮了才抬。
-const BAR_UP_AT := 1.8
+const BAR_UP_AT := 2.1
 ## 登場：整間的燈一下子斷掉；機器自己的燈亮之前融在黑裡，亮了以後這麼久才整台看得清楚。
 const CUT := 0.12
 const UNSEEN := 0.02

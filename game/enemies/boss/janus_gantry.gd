@@ -51,7 +51,7 @@ const STEEL := Color("4a4f57")
 ## 橫桿斷掉後留在轉軸上的那一截（圖上到第幾像素），斷口照 BAR_TEETH 參差不齊。
 const BAR_STUMP := 168.0
 const BAR_TEETH: Array[float] = [6.0, -17.0, 3.0, -9.0, 14.0]
-const STUMP_HANG := 0.62
+const STUMP_HANG := 0.16  # 只歪一點：垂太低會被掃描臂整個擋住
 ## 維修蓋後面：深色的洞、兩顆咬在一起的齒輪。
 const GEARS: Array[Array] = [[Vector2(-29.5, -55.5), 5.0, 10], [Vector2(-27.5, -46.6), 3.6, 7]]
 const GEAR_SPEED := 2.6
@@ -406,14 +406,21 @@ func _draw_bolt_holes() -> void:
 		if low > 1.0:
 			draw_colored_polygon(PackedVector2Array([at + Vector2(-1.7, 0.0), at + Vector2(1.5, 0.0), at + Vector2(1.0, low * 0.55), at + Vector2(0.9, low * 0.93),
 					at + Vector2(0.2, low), at + Vector2(-0.6, low * 0.9), at + Vector2(-0.8, low * 0.5)]), OIL)
-		draw_circle(at, 2.7, STEEL.darkened(0.25), true, -1.0, true)
-		draw_circle(at + Vector2(0.2, 0.2), 1.9, Color(0.03, 0.03, 0.035), true, -1.0, true)
+		draw_circle(at, 2.7, STEEL.darkened(0.25))
+		draw_circle(at + Vector2(0.2, 0.2), 1.9, Color(0.03, 0.03, 0.035))
 	draw_set_transform_matrix(Transform2D.IDENTITY)
 
 
 func _draw_inside() -> void:
 	draw_set_transform_matrix(_mirrored() * _frame())
-	draw_colored_polygon(PackedVector2Array([Vector2(-35.5, -61.5), Vector2(-24.0, -62.0), Vector2(-22.6, -60.4), Vector2(-22.8, -42.0), Vector2(-24.4, -40.6), Vector2(-34.6, -40.4), Vector2(-36.0, -42.2)]), DARK.darkened(0.35))
+	# 開口有一圈鐵邊，右下被扯歪；裡面是後板、兩條肋、一束管線，再來才是齒輪。
+	var dim := _dim()
+	draw_colored_polygon(PackedVector2Array([Vector2(-36.4, -61.0), Vector2(-35.2, -62.6), Vector2(-23.6, -62.8), Vector2(-21.9, -61.0), Vector2(-22.2, -47.5), Vector2(-20.6, -43.4), Vector2(-23.0, -39.8), Vector2(-34.8, -39.6), Vector2(-36.8, -41.6)]), STEEL.lightened(0.12) * dim)
+	draw_colored_polygon(PackedVector2Array([Vector2(-35.2, -60.6), Vector2(-24.2, -61.6), Vector2(-23.1, -60.2), Vector2(-23.4, -46.8), Vector2(-22.4, -43.2), Vector2(-24.2, -41.0), Vector2(-34.2, -40.8), Vector2(-35.5, -42.4)]), DARK.lightened(0.05) * dim)
+	for y: float in [-57.4, -44.4]:
+		draw_rect(Rect2(-35.0, y, 11.8, 1.1), STEEL.darkened(0.3) * dim)
+	for i in 3:
+		draw_polyline(PackedVector2Array([Vector2(-34.2 + 0.9 * i, -60.2), Vector2(-34.4 + 1.1 * i, -52.0), Vector2(-33.4 + 0.8 * i, -46.5), Vector2(-34.0 + 1.3 * i, -41.2)]), [Color("5b3527"), Color("2c3a44"), Color("6a5a34")][i] * dim, 0.6)
 	for i in GEARS.size():
 		var spin := _gear if i == 0 else -_gear * float(GEARS[0][2]) / float(GEARS[1][2]) + 0.3
 		_draw_gear(GEARS[i][0], GEARS[i][1], GEARS[i][2], spin)
@@ -428,15 +435,16 @@ func _draw_gear(at: Vector2, radius: float, teeth: int, spin: float) -> void:
 	var steel := STEEL.lightened(0.24) * _dim()
 	draw_colored_polygon(rim, steel)
 	rim.append(rim[0])
-	draw_polyline(rim, DARK, 0.6, true)
+	draw_polyline(rim, DARK, 0.5)
 	for i in 3:
-		draw_circle(at + Vector2.from_angle(spin + TAU * i / 3.0) * radius * 0.48, radius * 0.17, DARK, true, -1.0, true)
-	draw_circle(at, radius * 0.2, DARK, true, -1.0, true)
+		draw_circle(at + Vector2.from_angle(spin + TAU * i / 3.0) * radius * 0.48, radius * 0.15, DARK)
+	draw_circle(at, radius * 0.2, DARK)
 
 
-## 通訊器扯掉之後，樑上剩幾條斷線垂著晃。
+## 通訊器扯掉之後，樑上剩一片掀起來的底座和幾條垂著晃的斷線。
 func _draw_torn_wires() -> void:
 	draw_set_transform_matrix(_mirrored() * _frame())
+	draw_colored_polygon(PackedVector2Array([COMM_AT + Vector2(-8.5, 0.8), COMM_AT + Vector2(-8.0, -1.0), COMM_AT + Vector2(3.0, -1.2), COMM_AT + Vector2(7.6, -3.6), COMM_AT + Vector2(8.4, -2.4), COMM_AT + Vector2(4.4, 0.8)]), STEEL * _dim())
 	for i in 3:
 		var from := COMM_AT + Vector2(-5.0 + 4.6 * i, 0.5)
 		var sway := sin(_time * (1.7 + 0.3 * i) + i * 2.0) * 1.4 + _swing * 20.0
@@ -445,8 +453,8 @@ func _draw_torn_wires() -> void:
 		for step in 7:
 			var t := step / 6.0
 			wire.append(from + Vector2((i - 1) * 3.0 * t + sway * t * t, -3.0 * sin(PI * minf(1.0, t * 2.2)) * (1.0 - t) + length * t * t))
-		draw_polyline(wire, DARK, 1.3, true)
-		draw_line(wire[5], wire[6], Color("a5673f"), 0.8, true)
+		draw_polyline(wire, DARK, 0.9)
+		draw_line(wire[5], wire[6], Color("a5673f") * _dim(), 0.5)
 	draw_set_transform_matrix(Transform2D.IDENTITY)
 
 

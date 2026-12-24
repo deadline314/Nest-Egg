@@ -244,10 +244,10 @@ void fragment() {
 				vec2 at = world / cell + TIME * vec2(0.25, -0.12);
 				vec2 id = floor(at);
 				vec2 mote = (at - id - 0.25 - 0.5 * vec2(hash(id + vec2(seed, 0.0)), hash(id + vec2(7.0 + seed, 7.0)))) * cell;
-				dust += exp(-dot(mote, mote) * 4.2) * step(layer == 0 ? 0.5 : 0.65, hash(id + vec2(3.0 + seed, 3.0))) * (0.4 + 0.6 * hash(id + vec2(seed, 9.0)));
+				dust += exp(-dot(mote, mote) * (layer == 0 ? 11.0 : 5.0)) * step(layer == 0 ? 0.6 : 0.82, hash(id + vec2(3.0 + seed, 3.0))) * (0.12 + 0.88 * pow(hash(id + vec2(seed, 9.0)), 3.0));
 			}
 			dust *= (back > 0.0 ? fade : exp(back * 0.22)) * (1.0 - smoothstep(0.6, 1.0, abs(UV.y)));
-			light = (color * (glow * 0.62 + veil * 0.34 + dust * 0.75) + vec3(1.0, 0.82, 0.72) * (glow * glow * 0.12 * mix(0.6, 1.0, flash) + dust * 0.4)) * amount;
+			light = (color * (glow * 0.42 + veil * 0.3 + dust * 0.9) + vec3(1.0, 0.82, 0.72) * (glow * glow * 0.12 * mix(0.6, 1.0, flash) + dust * 0.4)) * amount;
 			cover = clamp((glow * 0.12 + veil * 0.1 + dust * 0.2) * amount, 0.0, 1.0);
 		} else if (UV.x > 54500.0) {
 			// 光幕：一整面往前推的光。前緣最亮、被亂流撕得不整齊，往後拖成一絲一絲往下流的光塵，沒有直邊。
