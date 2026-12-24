@@ -157,6 +157,14 @@
   "boat_coin": {
    "seed": 1,
    "prompt": "One old ferry fare coin made of dull bronze, thick and worn, lying tilted: a simple relief of a small sailing boat over two waves inside a plain raised ring, dents on the rim, green tarnish in the grooves."
+  },
+  "dock_hook": {
+   "seed": 1,
+   "prompt": "One dock worker's hand hook: a short thick worn wooden T handle wrapped in dirty yellow-green reflective tape, a forged steel shank and one large curved pointed hook polished bright by use, grease and rust near the wood. No chain."
+  },
+  "blue_slippers": {
+   "seed": 1,
+   "prompt": "One pair of cheap old rubber flip-flops side by side: worn thin white soles, blue rubber straps, scuffed edges, grey dirt in the footprints, a half used small paper box of sticking plasters pushed under the strap of the left one. The box is plain white with one red stripe."
   }
  }
 }
