@@ -86,6 +86,7 @@ description: 做或調整 Nest Egg 的骨架角色與動畫時使用：新增角
 - **關節網格的頂點不在 `polygon` 裡（NE-581）**：`RigPartMesh` 自己留一份網格，彎的時候只換頂點，`polygon` 停在靜止姿勢。要讀現在的形狀用 `RigPartMesh.drawn_points(node)`；直接讀 `polygon` 會拿到沒彎的手腳。引擎用 `draw_area()` 判斷在不在畫面裡、照到哪些燈，新零件超出這個範圍 `RigMeshSuite` 會擋。連續改好幾次骨頭時用 `pause_limbs(true)`／`pause_limbs(false)` 包起來，網格只算一次。
 - **站在關卡裡的人物不是每格都算姿勢（NE-581）**：閒著時一秒 30 次，動得慢時 20 次，中間用 `show_between()` 補。量動作要走真正的 `_process`，不要只看骨頭有沒有每格重算。
 - **關節網格效能對照**：同一台主機、同版引擎、同一份量測腳本交替跑 NE-204 原版與現版，使用 `--count=10 --frames=1800 --skin=rin`，保留工具輸出的每隻額外耗時與各輪原始結果。歷史的 +36 µs 是當時主機的量測值。記錄邏輯頂點數，以及同角色切換剛體／網格的 CPU 靜態配置差；GPU 記憶體另用渲染器量測。
+- **姿勢的捷徑（NE-581、NE-598）**：動畫器不寫馬上會被手腳 IK 蓋掉的角度。新增會讀手腳骨頭角度的步驟時，放在腳落地、手臂 IK 之後，或先整套算一次；`RigMeshSuite` 會拿省步驟和整套重算逐格比對。
 - **所有腳踩實地的角色（`grounding: true`）都要啟用等高跑法**（`move.level`、`bounce`、`rise`、`bob_slow`，數值抄 `art/motion/rin.json` 再依角色微調）：不寫的話骨盆起伏會有 0.10–0.16 L（sniper、stalker、reclaimer 曾經如此），`LocomotionSuite` 對所有 grounding 角色驗證起伏 ≤ 0.09 L、腳滑 ≤ 0.03 L。
 - **跑步像蹲著走時怎麼調（NE-566）**：滿速的 `duty` 太高（0.6）會讓腳在地上拖太遠，等高跑法只好把骨盆壓低、膝蓋一直彎。`duty` 降到 0.3、`stride` 拉到 2.4 L（一步 1.2 L）、`stride_floor` 0.5 左右讓走路縮回小步，`flight_from`／`flight_full` 提早到 0.64／0.8（再早的話三分之二速度就騰空，動作稽核會擋）。`bounce` 至少是 `rise` 的 1.7 倍：`rise` 太大時落地的腳搆不到地，會把骨盆往下扯，單格掉將近 1 px。空手的角色加 `arms.run_bend`（跑步時多彎的手肘）。
 - `rig_locomotion_report` 的 `hip(L)` 是從腳踝量的，站直也只有約 0.87；和規範的 0.93／0.88 L 比要加回踝高（除以 L，棘是 0.12）。

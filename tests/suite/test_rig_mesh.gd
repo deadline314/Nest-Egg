@@ -22,6 +22,43 @@ func run() -> void:
 	await _test_real_rigs()
 	await _test_part_behaviour()
 	_test_pose_snapshot()
+	_test_shortcuts_keep_the_pose()
+
+
+## 動畫器省掉「馬上會被蓋掉的姿勢」（NE-581、NE-598）：同樣的輸入，省步驟的人和整套重算的人每一格都要一樣。
+func _test_shortcuts_keep_the_pose() -> void:
+	for skin: String in ["trooper", "slasher", "rin"]:
+		var rigs: Array[CharacterRig] = []
+		for i in 2:
+			var rig := CharacterRig.new()
+			runner.add_child(rig)
+			rig.setup(skin)
+			rigs.append(rig)
+		rigs[1].animator._posed_once = false
+		var input := RigInput.new()
+		input.hit_profile = HitReaction.profile_for(skin)
+		input.ready_profile = CombatReadiness.profile_for(skin)
+		var worst := 0.0
+		for frame in 360:
+			var part := frame / 60  # 站、走、蹲、離地、挨打、格擋
+			input.velocity = Vector2(110.0 if part == 1 else 0.0, -120.0 + frame % 60 * 4.0 if part == 3 else 0.0)
+			input.crouching = part == 2
+			input.on_floor = part != 3
+			input.hurt = part == 4 and frame % 30 == 0
+			input.stagger_left = 0.4 - frame % 30 / 60.0 if part == 4 else 0.0
+			input.staggered = input.stagger_left > 0.0
+			input.blocking = part == 5
+			input.aim_dir = Vector2.RIGHT.rotated(0.8 * sin(frame * 0.05))
+			for rig in rigs:
+				rig.position.x += input.velocity.x / 60.0
+				rig.animate(1.0 / 60.0, input)
+			for bone_name in rigs[0].bone_order():
+				var a := rigs[0].bone(bone_name)
+				var b := rigs[1].bone(bone_name)
+				worst = maxf(worst, maxf(a.position.distance_to(b.position), absf(angle_difference(a.rotation, b.rotation))))
+		check(worst < 0.001, "%s：省掉中間步驟後姿勢不變（最大差 %.4f）" % [skin, worst])
+		for rig in rigs:
+			rig.free()
 
 
 ## 稽核在另一個骨架上原樣重現遊戲裡的一格（NE-488）：骨頭、肢體網格與握拳的手都要一樣，兩個面向。

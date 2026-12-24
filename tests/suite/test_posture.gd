@@ -60,7 +60,7 @@ func _test_reach_leg_canonical_angles() -> void:
 					var hip: Vector2 = animator._global_pos[upper]
 					var target := hip + Vector2.RIGHT.rotated(local_target_angle) * target_distance
 					var requested_foot_angle := test_angle * 0.37
-					animator._reach_leg(upper, lower, foot, target, requested_foot_angle)
+					animator._reach_leg(upper, target, requested_foot_angle)
 					animator._forward_kinematics()
 					tested_cases += 1
 					var endpoint_error := animator._global_pos[foot].distance_to(target)

@@ -340,6 +340,13 @@ var _chain_parents := PackedInt32Array()
 var _chain_angles := PackedFloat32Array()
 var _chain_points := PackedVector2Array()
 var _all_links := PackedInt32Array()
+## 手腳的角度常常馬上整個換成 IK 的結果，先寫一般姿勢再算一遍位置是白做的。_later 記哪些還沒輪到（LEGS_LATER、ARMS_LATER 相加），
+## 各種組合要寫的骨頭、要先知道位置的骨頭（多了肩與髖）先排好（NE-598）。
+const LEGS_LATER := 1
+const ARMS_LATER := 2
+var _later := 0
+var _links_to_pose: Array[PackedInt32Array] = []
+var _links_to_place: Array[PackedInt32Array] = []
 var _leg_links := PackedInt32Array()  ## 腿和掛在腿上的骨頭
 var _lower_links := PackedInt32Array()  ## 骨盆與兩條腿
 var _chain_index: Dictionary[StringName, int] = {}
@@ -347,6 +354,19 @@ var _turns := PackedFloat32Array()  ## 每根骨頭這一格的角度
 var _late_links := PackedInt32Array()  ## 手臂與垂下的下襬
 var _posed_once := true  ## 身體在手臂之前就定下來；場景人物的手會再牽動上身，要整副重算
 var _legs_only := false
+
+
+## 兩段式的手或腿：每格都要用的骨頭與長度，骨架建好之後不會變，先查好（NE-598）。
+class Limb extends RefCounted:
+	var upper: Bone2D
+	var lower: Bone2D
+	var tip: Bone2D  ## 手掌或腳掌
+	var parent: StringName
+	var length_upper := 0.0
+	var length_lower := 0.0
+
+
+var _limbs: Dictionary[StringName, Limb] = {}  # 上段骨頭 → 肢體；少了任何一根骨頭就沒有
 
 
 func _init(rig: CharacterRig) -> void:
@@ -363,6 +383,7 @@ func _init(rig: CharacterRig) -> void:
 	for bone_name in rig.bone_order():
 		_angles[bone_name] = HAND_FOLLOWS_FOREARM if bone_name in [&"hand_front", &"hand_back"] else 0.0
 	_cache_chain()
+	_cache_limbs()
 	_forward_kinematics()
 	_ground_y = _lowest_foot_y() - float((_motion["foot"] as Dictionary)["raise"])
 	_guard_firearm_stow = _motion["block"]["firearm_stow"]
@@ -634,6 +655,9 @@ func update(delta: float, input: RigInput) -> void:
 	if acts_legs:
 		next_pin = minf(next_pin, 1.0 - _action_w)
 	_ground_shift = 0.0
+	var takes_arms := _posed_once and not input.dead and not (_action_skip_ik and _action_w > 0.001) \
+			and limb_of(ARM_CHAINS[0][0]) != null and limb_of(ARM_CHAINS[1][0]) != null
+	_later = ARMS_LATER if takes_arms else 0
 	# 等一下一定會用新的身體高度整副重擺（_place_feet）：先只算腿在哪裡，不寫骨頭（NE-581）
 	_legs_only = _posed_once and floor_pose \
 			and (move_toward(_gait_w, gait_goal, step) > 0.01 or ground_idle and next_pin > 0.01)
@@ -659,6 +683,7 @@ func update(delta: float, input: RigInput) -> void:
 		_hang_over_ledge(delta, input)
 	if not _dash_sole.is_empty():
 		_support_floor_contact(delta, input)
+	_later = 0
 	_drape_hems()
 	if not input.dead:
 		_solve_arms(input, aim_angle)
@@ -738,7 +763,7 @@ func _support_floor_contact(delta: float, input: RigInput) -> void:
 		if absf(excess) > 0.001 or angle != original_angle:
 			# Keep the hip and muzzle on their authored path.
 			ankle.y -= excess
-			_reach_leg(chain[0], chain[1], foot, ankle, angle)
+			_reach_leg(chain[0], ankle, angle)
 			corrected = true
 	if corrected:
 		_forward_kinematics()
@@ -1419,23 +1444,26 @@ func _place_feet(offsets: Array[Vector2], angles: Array[float], weight: float, f
 	drop = minf(drop + extra_sag, _sag_limit)
 	_ground_shift = lerpf(_ground_shift, drop, weight) if blend_shift else drop
 	_legs_only = false
+	var replaced := weight >= 1.0 and _posed_once and limb_of(LEG_CHAINS[0][0]) != null and limb_of(LEG_CHAINS[1][0]) != null
+	if replaced:
+		_later |= LEGS_LATER
 	_apply_body()
 	_forward_kinematics()
-	_remember_feet_base()
+	_later &= ~LEGS_LATER
+	if not replaced:
+		_remember_feet_base()
 	for i in LEG_CHAINS.size():
-		var chain: Array = LEG_CHAINS[i]
-		var upper: StringName = chain[0]
-		var lower: StringName = chain[1]
-		var foot: StringName = chain[2]
-		if not (_rig.has_bone(upper) and _rig.has_bone(lower) and _rig.has_bone(foot)):
+		var upper: StringName = LEG_CHAINS[i][0]
+		var leg := limb_of(upper)
+		if leg == null:
 			continue
 		var hip: Vector2 = _global_pos[upper]
-		_reach_leg(upper, lower, foot, Vector2(hip.x + offsets[i].x, _ground_y - offsets[i].y), angles[i])
+		_reach_leg(upper, Vector2(hip.x + offsets[i].x, _ground_y - offsets[i].y), angles[i])
 		if weight >= 1.0:
 			continue
-		for j in 3:
-			var bone := _rig.bone(chain[j])
-			bone.rotation = lerp_angle(_feet_base[i * 3 + j], bone.rotation, weight)
+		leg.upper.rotation = lerp_angle(_feet_base[i * 3], leg.upper.rotation, weight)
+		leg.lower.rotation = lerp_angle(_feet_base[i * 3 + 1], leg.lower.rotation, weight)
+		leg.tip.rotation = lerp_angle(_feet_base[i * 3 + 2], leg.tip.rotation, weight)
 	_leg_kinematics()
 
 
@@ -1456,10 +1484,12 @@ func _leg_kinematics() -> void:
 
 func _remember_feet_base() -> void:
 	for i in LEG_CHAINS.size():
-		for j in 3:
-			var bone := _rig.bone(LEG_CHAINS[i][j])
-			if bone != null:
-				_feet_base[i * 3 + j] = bone.rotation
+		var leg := limb_of(LEG_CHAINS[i][0])
+		if leg == null:
+			continue
+		_feet_base[i * 3] = leg.upper.rotation
+		_feet_base[i * 3 + 1] = leg.lower.rotation
+		_feet_base[i * 3 + 2] = leg.tip.rotation
 
 
 ## 單膝跪（動作資料 crouch.kneel 有內容時，蹲下就用它）：後膝著地、後腳腳尖點地，前腳掌用 IK 平放在地上。
@@ -1501,7 +1531,7 @@ func _kneel(delta: float, input: RigInput) -> void:
 	_rig.bone(&"leg_back_lower").rotation = float(kneel.get("back_shin", 0.0))
 	_rig.bone(&"foot_back").rotation = float(kneel.get("back_foot", 0.0))
 	var hip: Vector2 = _global_pos[&"leg_front_upper"]
-	_reach_leg(&"leg_front_upper", &"leg_front_lower", &"foot_front", Vector2(hip.x + float(kneel.get("front_foot_x", 1.0)) * thigh, _ground_y), 0.0)
+	_reach_leg(&"leg_front_upper", Vector2(hip.x + float(kneel.get("front_foot_x", 1.0)) * thigh, _ground_y), 0.0)
 	for i in bones.size():
 		_rig.bone(bones[i]).rotation = lerp_angle(before[i], _rig.bone(bones[i]).rotation, w)
 	_forward_kinematics()
@@ -1780,10 +1810,13 @@ func _record_idle_feet() -> void:
 
 
 ## 腿的兩段 IK（和手臂相同，只是膝蓋朝前彎）；foot_angle 是腳掌的絕對角度（0＝放平）。
-func _reach_leg(upper: StringName, lower: StringName, foot: StringName, target: Vector2, foot_angle: float) -> void:
+func _reach_leg(upper: StringName, target: Vector2, foot_angle: float) -> void:
+	var limb := limb_of(upper)
+	if limb == null:
+		return
 	var hip: Vector2 = _global_pos[upper]
-	var length_upper := _rig.rest(lower).length()
-	var length_lower := _rig.rest(foot).length()
+	var length_upper := limb.length_upper
+	var length_lower := limb.length_lower
 	var to_target := target - hip
 	var distance := clampf(to_target.length(), 0.01, length_upper + length_lower - 0.01)
 	var base := to_target.angle()
@@ -1791,12 +1824,11 @@ func _reach_leg(upper: StringName, lower: StringName, foot: StringName, target: 
 	var upper_dir := base - acos(cos_alpha)
 	var knee := hip + Vector2.RIGHT.rotated(upper_dir) * length_upper
 	var lower_dir := (target - knee).angle()
-	var parent_angle: float = _global_angle.get(_rig.parent_of(upper), 0.0)
 	var upper_global := upper_dir - PI * 0.5
 	var lower_global := lower_dir - PI * 0.5
-	_rig.bone(upper).rotation = angle_difference(parent_angle, upper_global)
-	_rig.bone(lower).rotation = angle_difference(upper_global, lower_global)
-	_rig.bone(foot).rotation = angle_difference(lower_global, foot_angle)
+	limb.upper.rotation = angle_difference(limb_angle(limb), upper_global)
+	limb.lower.rotation = angle_difference(upper_global, lower_global)
+	limb.tip.rotation = angle_difference(lower_global, foot_angle)
 
 
 ## 倒下的身體不陷進地裡：陷進去的部分隨時往上推；還懸著的部分在倒下後段逐漸降到地面，倒完時整個貼地躺平。
@@ -2029,7 +2061,7 @@ func _apply_body() -> void:
 	for bone_name: StringName in _spring_angle:
 		_turn_more(bone_name, _spring_angle[bone_name])
 	reaction.write_body(self)
-	for i in _chain_bones.size():
+	for i in _links_to_pose[_later]:
 		_chain_bones[i].rotation = _turns[i]
 	var hip := _rig.bone(&"hip")
 	if hip != null:
@@ -2073,13 +2105,40 @@ func _cache_chain(without_surfaces := false) -> void:
 	_chain_angles.resize(_chain_bones.size())
 	_chain_points.resize(_chain_bones.size())
 	_turns.resize(_chain_bones.size())
+	_sort_links()
+
+
+func _sort_links() -> void:
+	_links_to_pose.clear()
+	_links_to_place.clear()
+	for later in LEGS_LATER + ARMS_LATER + 1:
+		var skipped: Array[StringName] = []
+		var roots: Array[StringName] = []
+		for chain: Array in (LEG_CHAINS if later & LEGS_LATER else []) + (ARM_CHAINS if later & ARMS_LATER else []):
+			skipped.append_array(chain)
+			roots.append(chain[0])
+		var pose := PackedInt32Array()
+		var place := PackedInt32Array()
+		var waits := PackedInt32Array()  # 手腳與掛在上面的骨頭，IK 之後才算
+		for i in _all_links:
+			if not _chain_names[i] in skipped:
+				pose.append(i)
+			if _chain_names[i] in roots:
+				place.append(i)
+				waits.append(i)
+			elif _chain_parents[i] in waits:
+				waits.append(i)
+			else:
+				place.append(i)
+		_links_to_pose.append(pose)
+		_links_to_place.append(place)
 
 
 func _forward_kinematics() -> void:
 	if _legs_only:
 		_preview_legs()
 	else:
-		_chain_kinematics(_all_links)
+		_chain_kinematics(_links_to_place[_later])
 
 
 ## 照姿勢角度算出骨盆與腿的位置，不寫到骨頭上（算式和 _apply_body 之後再算一次相同）。
@@ -2102,6 +2161,30 @@ func _preview_legs() -> void:
 
 
 ## 手臂和垂在大腿上的下襬最後才定下來：只有它們（和掛在上面的骨頭）要再算一次位置。
+func _cache_limbs() -> void:
+	for chain: Array in ARM_CHAINS + LEG_CHAINS:
+		if not (_rig.has_bone(chain[0]) and _rig.has_bone(chain[1]) and _rig.has_bone(chain[2])):
+			continue
+		var limb := Limb.new()
+		limb.upper = _rig.bone(chain[0])
+		limb.lower = _rig.bone(chain[1])
+		limb.tip = _rig.bone(chain[2])
+		limb.parent = _rig.parent_of(chain[0])
+		limb.length_upper = _rig.rest(chain[1]).length()
+		limb.length_lower = _rig.rest(chain[2]).length()
+		_limbs[chain[0]] = limb
+
+
+## 這條手臂或腿（用上段骨頭的名字問）；骨架缺骨頭時是 null。
+func limb_of(upper: StringName) -> Limb:
+	return _limbs.get(upper)
+
+
+## 肩或髖接著的那根骨頭現在轉了多少。
+func limb_angle(limb: Limb) -> float:
+	return _global_angle.get(limb.parent, 0.0)
+
+
 func _cache_late_links() -> void:
 	_late_links.clear()
 	var late: Array[StringName] = [ARM_CHAINS[0][0], ARM_CHAINS[1][0]]
@@ -2237,12 +2320,13 @@ func _solve_arms(input: RigInput, aim_angle: float) -> void:
 			var hand: StringName = chain[2]
 			if hand == &"hand_back" and (not input.two_handed or input.shield_forward):
 				continue
-			if not (_rig.has_bone(chain[0]) and _rig.has_bone(chain[1]) and _rig.has_bone(hand)):
+			var arm := limb_of(chain[0])
+			if arm == null:
 				continue
 			var fore := _to_foregrip if hand == &"hand_back" else Vector2.ZERO
 			var delta_to_shoulder: Vector2 = anchor_point + (fore - _rig.hand_grip_offset(hand)).rotated(aim_angle) - _global_pos[chain[0]]
-			var upper_length := _rig.rest(chain[1]).length()
-			var forearm_length := _rig.rest(hand).length()
+			var upper_length := arm.length_upper
+			var forearm_length := arm.length_lower
 			var length := upper_length + forearm_length - 0.01
 			var along := delta_to_shoulder.dot(aim)
 			var across_squared := delta_to_shoulder.length_squared() - along * along
@@ -2283,7 +2367,7 @@ func _solve_arms(input: RigInput, aim_angle: float) -> void:
 			var sway := sin(_arm_phase()) * _arm_swing(input)
 			var offset := Vector2(input.melee_ready.x + sway, input.melee_ready.y).rotated(_global_angle.get(&"chest", 0.0))
 			var wrist := shoulder + offset - _rig.hand_grip_offset(&"hand_front").rotated(input.melee_ready.z)
-			_reach_arm(&"arm_front_upper", &"arm_front_lower", &"hand_front", wrist, input.melee_ready.z)
+			_reach_arm(&"arm_front_upper", wrist, input.melee_ready.z)
 		else:
 			var hang := _arm_hang()
 			_set_rotation(&"arm_front_upper", hang[0] + sin(_arm_phase()) * _arm_swing(input))
@@ -2298,16 +2382,16 @@ func _solve_arms(input: RigInput, aim_angle: float) -> void:
 		weapon_root.visible = true
 		weapon_root.position = gun_grip
 		weapon_root.rotation = gun_angle
-		_reach_arm(&"arm_front_upper", &"arm_front_lower", &"hand_front", gun_grip - _rig.hand_grip_offset(&"hand_front").rotated(gun_angle), gun_angle)
+		_reach_arm(&"arm_front_upper", gun_grip - _rig.hand_grip_offset(&"hand_front").rotated(gun_angle), gun_angle)
 
 	var guard_pose := clampf(input.shield_pose_weight, 0.0, 1.0) if input.shield_forward else 0.0
 	if guard_pose < 1.0:
 		if input.two_handed and not weapon.is_empty():
 			var offset := _to_foregrip
-			_reach_arm(&"arm_back_upper", &"arm_back_lower", &"hand_back", gun_grip + (offset + input.support_hand - _rig.hand_grip_offset(&"hand_back")).rotated(gun_angle), gun_angle)
+			_reach_arm(&"arm_back_upper", gun_grip + (offset + input.support_hand - _rig.hand_grip_offset(&"hand_back")).rotated(gun_angle), gun_angle)
 		elif _second_hand_reaches(input, weapon):
 			# 雙手的近戰武器：後手握在桿子上（搆得到才握，不拉長手臂）。
-			_reach_arm(&"arm_back_upper", &"arm_back_lower", &"hand_back",
+			_reach_arm(&"arm_back_upper",
 					input.melee_second_target - _rig.shaft_grip_offset(&"hand_back").rotated(input.melee_second_angle), input.melee_second_angle)
 		else:
 			# 空著的後手自然下垂、隨步伐輕擺。
@@ -2344,7 +2428,7 @@ func _solve_arms(input: RigInput, aim_angle: float) -> void:
 			var regular_wrist: Vector2 = _global_pos[&"hand_back"]
 			guard_wrist = regular_wrist.lerp(guard_wrist, weight)
 			guard_angle = lerp_angle(_global_angle[&"hand_back"], guard_angle, weight)
-		_reach_arm(&"arm_back_upper", &"arm_back_lower", &"hand_back", guard_wrist, guard_angle)
+		_reach_arm(&"arm_back_upper", guard_wrist, guard_angle)
 		if input.forearm_brace:
 			var wrist := _rig.bone(&"hand_back")
 			wrist.rotation = lerp_angle(wrist.rotation, HAND_FOLLOWS_FOREARM, guard_pose)
@@ -2460,11 +2544,11 @@ func _solve_melee_path(input: RigInput) -> void:
 		var ready_grip := shoulder + Vector2(input.melee_ready.x + sin(_phase) * _arm_swing(input), input.melee_ready.y).rotated(_global_angle.get(&"chest", 0.0))
 		var hand_angle := lerp_angle(input.melee_ready.z, weapon, w)
 		var target := ready_grip.lerp(grip, w)
-		_reach_arm(&"arm_front_upper", &"arm_front_lower", &"hand_front", target - _rig.hand_grip_offset(&"hand_front").rotated(hand_angle), hand_angle)
+		_reach_arm(&"arm_front_upper", target - _rig.hand_grip_offset(&"hand_front").rotated(hand_angle), hand_angle)
 		for bone_name: StringName in chain:
 			_rig.bone(bone_name).rotation = wrapf(_rig.bone(bone_name).rotation, -PI, PI)
 		return
-	_reach_arm(&"arm_front_upper", &"arm_front_lower", &"hand_front", grip - _rig.hand_grip_offset(&"hand_front").rotated(weapon), weapon)
+	_reach_arm(&"arm_front_upper", grip - _rig.hand_grip_offset(&"hand_front").rotated(weapon), weapon)
 	for i in chain.size():
 		var bone := _rig.bone(chain[i])
 		# IK 算出來的是兩個方向角相減，可能超出 ±π（同一個姿勢、轉了一圈）；包回來，插值與關節檢查才不會繞遠路。
@@ -2530,7 +2614,7 @@ func place_hand(which: StringName, target: Vector2, hand_angle: float, weight :=
 	var before_upper := _rig.bone(chain[0]).rotation
 	var before_lower := _rig.bone(chain[1]).rotation
 	var before_hand := _rig.bone(chain[2]).rotation
-	_reach_arm(chain[0], chain[1], chain[2], wrist, hand_angle)
+	_reach_arm(chain[0], wrist, hand_angle)
 	_rig.bone(chain[0]).rotation = wrapf(lerp_angle(before_upper, _rig.bone(chain[0]).rotation, blend), -PI, PI)
 	_rig.bone(chain[1]).rotation = wrapf(lerp_angle(before_lower, _rig.bone(chain[1]).rotation, blend), -PI, PI)
 	_rig.bone(chain[2]).rotation = wrapf(lerp_angle(before_hand, _rig.bone(chain[2]).rotation, blend), -PI, PI)
@@ -2591,7 +2675,7 @@ func place_second_hand(target: Vector2, hand_angle: float) -> bool:
 	var distance: float = (target - (_global_pos[&"arm_back_upper"] as Vector2)).length()
 	if distance > reach * SECOND_HAND_REACH or distance < reach * SECOND_HAND_MIN:
 		return false
-	_reach_arm(&"arm_back_upper", &"arm_back_lower", &"hand_back", target - _rig.shaft_grip_offset(&"hand_back").rotated(hand_angle), hand_angle)
+	_reach_arm(&"arm_back_upper", target - _rig.shaft_grip_offset(&"hand_back").rotated(hand_angle), hand_angle)
 	for bone_name: StringName in ARM_CHAINS[1]:
 		_rig.bone(bone_name).rotation = wrapf(_rig.bone(bone_name).rotation, -PI, PI)
 	_forward_chain(ARM_CHAINS[1])
@@ -2741,12 +2825,13 @@ func _arm_run_bend(input: RigInput) -> float:
 
 
 ## 兩段骨頭的 IK：手肘朝下彎，目標超出臂長時手臂伸直指向目標。hand_angle 為手部最終角度（骨架空間）。
-func _reach_arm(upper: StringName, lower: StringName, hand: StringName, target: Vector2, hand_angle: float) -> void:
-	if not (_rig.has_bone(upper) and _rig.has_bone(lower) and _rig.has_bone(hand)):
+func _reach_arm(upper: StringName, target: Vector2, hand_angle: float) -> void:
+	var limb := limb_of(upper)
+	if limb == null:
 		return
 	var shoulder: Vector2 = _global_pos[upper]
-	var length_upper := _rig.rest(lower).length()
-	var length_lower := _rig.rest(hand).length()
+	var length_upper := limb.length_upper
+	var length_lower := limb.length_lower
 	var to_target := target - shoulder
 	var distance := clampf(to_target.length(), 0.01, length_upper + length_lower - 0.01)
 	var base := to_target.angle()
@@ -2754,13 +2839,12 @@ func _reach_arm(upper: StringName, lower: StringName, hand: StringName, target: 
 	var upper_dir := base + acos(cos_alpha)
 	var elbow := shoulder + Vector2.RIGHT.rotated(upper_dir) * length_upper
 	var lower_dir := (target - elbow).angle()
-	var parent_angle: float = _global_angle.get(_rig.parent_of(upper), 0.0)
 	# 骨頭靜止時沿 +Y（角度 PI/2），所以骨頭的累積旋轉 = 方向角 - PI/2。
 	var upper_global := upper_dir - PI * 0.5
 	var lower_global := lower_dir - PI * 0.5
-	_rig.bone(upper).rotation = upper_global - parent_angle
-	_rig.bone(lower).rotation = lower_global - upper_global
-	_rig.bone(hand).rotation = hand_angle - lower_global
+	limb.upper.rotation = upper_global - limb_angle(limb)
+	limb.lower.rotation = lower_global - upper_global
+	limb.tip.rotation = hand_angle - lower_global
 
 
 ## 趴在地上的動作（def.lying，NE-604）：腿照寫好的角度拖著，不走步態、不把腳放回地面。

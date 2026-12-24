@@ -50,6 +50,7 @@ var _t := INF
 var _end := 0.0
 var _out := INF            ## 從第幾格開始收回；還在硬直時是 INF
 var _hold := 0.0
+var _risen := 0.0          ## 到第幾格全身都到位了
 var _recover := 12.0
 var _over := 0.0
 var _tier := 0
@@ -340,8 +341,10 @@ func begin(input: RigInput, ankles: Array[Vector2], body_sag: float) -> void:
 	_arms[1] = Vector2(pose["arm_back"][0], pose["arm_back"][1])
 	_gun_down = float(pose.get("gun_down", 0.9))
 	_gun_free = true
+	_risen = 0.0
 	for i in CHANNELS:
 		_from[i] = _now[i]
+		_risen = maxf(_risen, _late[i] + maxf(1.0, _rise[i]))
 	_joints = float(_profile.get("joints", 0.0)) * float(rules["amount"])
 	_hold = float(timing["rise"]) + float(rules["hold"])
 	_recover = maxf(1.0, float(rules["recover"]) * float(_profile.get("recover", 1.0)))
@@ -403,24 +406,31 @@ func walk_away(input: RigInput) -> void:
 func _sample() -> void:
 	var tired := 1.0 - TIRED * smoothstep(_hold, _hold + TIRED_TIME, _t)
 	var sway := SWAY * float(_tier) * 0.5 * smoothstep(_hold, _hold + 8.0, _t) * sin((_t - _hold) * 0.22)
+	var rising := _t < _risen
+	var leaving := not is_inf(_out)
+	var late := -1.0  # 晚的格數只有兩三種，同樣晚的部位收回多少也一樣
+	var left := 1.0
+	var past := 0.0
 	for i in CHANNELS:
-		var short := 1.0 - (_t - _late[i]) / maxf(1.0, _rise[i])  # 還差多少到位
 		var value := _peak[i]
-		if short > 0.0:
-			short = minf(short, 1.0)
-			value = lerpf(value, _from[i], short * short * short)
-		if i >= CHEST and i <= HEAD:  # 只有上半身會慢慢鬆：腿停著，膝蓋的網格就不必每格重算
+		if rising:
+			var short := 1.0 - (_t - _late[i]) / maxf(1.0, _rise[i])  # 還差多少到位
+			if short > 0.0:
+				short = minf(short, 1.0)
+				value = lerpf(value, _from[i], short * short * short)
+		if i == CHEST:  # 只有上半身會慢慢鬆：腿停著，膝蓋的網格就不必每格重算
+			value = value * tired + sway
+		elif i == NECK:
 			value *= tired
-		if i == CHEST:
-			value += sway
 		elif i == HEAD:
-			value -= sway * 1.4
-		if not is_inf(_out):
-			var back := clampf((_t - _out - _late[i]) / _recover, 0.0, 1.0)
-			var left := 1.0 - smoothstep(0.0, 0.75, back)
-			if i < ARM_FRONT and back > 0.55:
-				left -= _over * sin(PI * (back - 0.55) / 0.45)
-			value *= left
+			value = value * tired - sway * 1.4
+		if leaving and value != 0.0:
+			if _late[i] != late:
+				late = _late[i]
+				var back := clampf((_t - _out - late) / _recover, 0.0, 1.0)
+				left = 1.0 - smoothstep(0.0, 0.75, back)
+				past = _over * sin(PI * (back - 0.55) / 0.45) if back > 0.55 else 0.0
+			value *= left - past if i < ARM_FRONT else left
 		_now[i] = value
 	if _joints > 0.0:
 		var shaking := maxf(0.0, 1.0 - _t / JOINT_TIME)
@@ -515,14 +525,14 @@ func write_arms(animator: HumanoidAnimator) -> void:
 	var swing := WHIP * exp(-after * 0.16) * sin(after * 0.5)
 	for i in 2:
 		var weight := _now[ARM_FRONT + i]
-		var chain: Array = HumanoidAnimator.ARM_CHAINS[i]
 		if weight <= 0.001:
 			continue
-		var upper := rig.bone(chain[0])
-		var lower := rig.bone(chain[1])
-		var hand := rig.bone(chain[2])
-		if upper == null or lower == null or hand == null:
+		var arm := animator.limb_of(HumanoidAnimator.ARM_CHAINS[i][0])
+		if arm == null:
 			continue
+		var upper := arm.upper
+		var lower := arm.lower
+		var hand := arm.tip
 		upper.rotation = lerp_angle(upper.rotation, _arms[i].x + swing, weight)
 		lower.rotation = lerp_angle(lower.rotation, _arms[i].y, weight)  # 手肘不跟著晃：網格不必重算
 		if i == 1 or not armed:
@@ -530,7 +540,11 @@ func write_arms(animator: HumanoidAnimator) -> void:
 			continue
 		var root := rig.weapon_root()
 		var angle := lerp_angle(root.rotation, _gun_down + swing, weight)
-		animator._forward_chain(chain)  # 手腕的位置只看上臂與前臂，手轉多少不影響
-		hand.rotation = angle - float(animator._global_angle[chain[1]])
+		# 手腕的位置只看上臂與前臂，手轉多少不影響
+		var turned := animator.limb_angle(arm) + upper.rotation
+		var wrist: Vector2 = animator.bone_pos(HumanoidAnimator.ARM_CHAINS[i][0]) + lower.position.rotated(turned)
+		turned += lower.rotation
+		wrist += hand.position.rotated(turned)
+		hand.rotation = angle - turned
 		root.rotation = angle
-		root.position = animator._global_pos[chain[2]] + rig.hand_grip_offset(chain[2]).rotated(angle)
+		root.position = wrist + rig.hand_grip_offset(HumanoidAnimator.ARM_CHAINS[i][2]).rotated(angle)

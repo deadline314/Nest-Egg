@@ -96,6 +96,7 @@ var _active_pose_set: StringName = &""
 var _pose_rest_snapshot: Dictionary[StringName, Transform2D] = {}
 ## 做成可彎曲網格的肢體零件（RigPartMesh；也在 _parts 裡）：每格動畫之後依骨頭姿勢重算關節附近的頂點。
 var _meshes: Array[RigPartMesh] = []
+var _bone_watches: Dictionary[Bone2D, RigPartMesh.BoneWatch] = {}
 ## 連續的身體（NE-585）：只有 NPC 動畫器的人形有；null＝舊的剛體軀幹（主角與敵人的戰鬥骨架）。
 var _soft_body: SoftBody
 var _body_meshes: Array[RigBodyMesh] = []
@@ -767,8 +768,10 @@ func pause_limbs(paused: bool) -> void:
 func refresh_limbs(root_moves := false) -> void:
 	if _limbs_paused:
 		return
+	for bone in _bone_watches:
+		_bone_watches[bone].check()
 	for mesh in _meshes:
-		mesh.refresh(root_moves)
+		mesh.follow_bones(root_moves)
 
 
 ## 這一格的姿勢：面向、每根骨頭的本地變換 [轉角, x, y, 縮放x, 縮放y]、每隻手是不是握拳。
@@ -2402,6 +2405,7 @@ func _make_limb_mesh(bone_name: StringName, texture: Texture2D, glow_texture: Te
 	mesh.position = part_pos
 	mesh.scale = Vector2.ONE * texture_scale
 	mesh.joint_edges = joint_edges
+	mesh.watches = _bone_watches
 	var drawn_poses: Variant = RigLibrary.character(skin_id).get("pose_parts")
 	if drawn_poses is Dictionary and drawn_poses.has("crouch"):
 		mesh.root_rows = RigPartMesh.ZONE_ROWS

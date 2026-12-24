@@ -21,7 +21,7 @@ static var _split: Dictionary[PackedInt32Array, Array] = {}
 ## 跟上次畫的比，關節附近的頂點移動不到約 0.01 像素就不重算（呼吸的微動大多在這以下，NE-581）。
 ## 每次都和「上次真正畫出來的」比，慢慢累積的移動不會漏掉。
 const STILL_PIXELS := 0.01
-const STILL_TURN := 0.002
+const STILL_TURN := 0.001
 ## 上段零件的根部（髖、肩）在這個範圍內平均地轉過去（混合半徑的倍數，關節上方到下方）。太短的話腿往前抬時前側會擠到翻面，留下一條橫的切口。
 const ROOT_FROM := -0.4
 const ROOT_TO := 1.4
@@ -59,6 +59,8 @@ var deform_count := 0
 var joint_edges := PackedFloat32Array()
 ## 坐、蹲另外畫了大腿（pose_parts）的角色，原本的大腿不會折到 90 度，用 ZONE_ROWS 就夠；setup 前設好。
 var root_rows := THIGH_ROOT_ROWS
+## 同一副骨架的網格共用（骨頭 → BoneWatch）；setup 前設好，沒設就自己一份。
+var watches: Dictionary[Bone2D, BoneWatch] = {}
 var pivot_offset := Vector2.ZERO  ## 對應 Sprite2D 的 offset（－支點，貼圖像素）
 
 var _self_bone: Bone2D
@@ -88,6 +90,11 @@ var _middle_offset := 0.0
 var _to_local := Transform2D.IDENTITY
 var _to_bone := Transform2D.IDENTITY
 var _last := Transform2D.IDENTITY
+var _joint: BoneWatch  ## 決定關節附近形狀的那根骨頭（下段）
+var _joint_seen := -1
+var _root: BoneWatch
+var _root_seen := -1
+var _root_moves := false
 var _root_partner: Bone2D
 var _root_origin := Vector2.ZERO
 var _root_rows := PackedInt32Array()
@@ -101,11 +108,31 @@ var _beneath: Array[RigPartMesh] = []  ## 關節另一側、畫在這一塊底�
 var _blend_end := 0.0
 var _blend := PackedColorArray()
 var _blended := false
+var _blend_due := false  ## 底下的零件出現或不見了，下次更新要重看一次
 var _deformed := PackedVector2Array()
 var _min_width_ratio := 1.0
 var _width_stale := false
 var _folds := 0
 var _folds_stale := false  ## 折疊數只在有人問（測試、稽核）時才算，每格動畫不付這個成本
+
+
+## 一根骨頭上次「看得出有動」是什麼樣子。同一個關節上的好幾塊網格共用一份，每格只查一次（NE-598）。
+class BoneWatch extends RefCounted:
+	var version := 0
+	var _bone: Bone2D
+	var _seen := Transform2D(0.0, Vector2.INF)
+
+	func _init(bone: Bone2D) -> void:
+		_bone = bone
+
+	func check() -> void:
+		var now := _bone.transform
+		if absf(now.x.x - _seen.x.x) < STILL_TURN and absf(now.x.y - _seen.x.y) < STILL_TURN \
+				and absf(now.y.x - _seen.y.x) < STILL_TURN and absf(now.y.y - _seen.y.y) < STILL_TURN \
+				and absf(now.origin.x - _seen.origin.x) < STILL_PIXELS and absf(now.origin.y - _seen.origin.y) < STILL_PIXELS:
+			return
+		_seen = now
+		version += 1
 
 
 ## 這個零件在骨頭 A 的空間裡佔的垂直範圍（上緣、下緣）；node_transform 是零件節點對骨頭的變換（位置、縮放，沒有旋轉）。
@@ -141,6 +168,10 @@ func setup(p_texture: Texture2D, size: Vector2, pivot: Vector2, self_bone: Bone2
 	_is_knee = String(self_bone.name).begins_with("leg_") and String(partner.name).begins_with("leg_")
 	_self_rest = self_rest
 	_partner_rest = partner_rest
+	_joint = _watch(partner if partner_is_child else self_bone)
+	_joint_seen = -1
+	_root = _watch(self_bone) if root_partner != null else null
+	_root_seen = -1
 	_axis_x = partner_rest.x if partner_is_child else 0.0
 	var node_transform := Transform2D(0.0, scale, 0.0, position)
 	_to_bone = node_transform
@@ -329,6 +360,8 @@ func blend_over(beneath: RigPartMesh) -> void:
 	if (start - end if _partner_is_child else end - start) < MIN_OVERLAP:
 		return
 	_beneath.append(beneath)
+	beneath.visibility_changed.connect(_on_beneath_changed)
+	_blend_due = true
 	_blend_end = end
 	_blend.resize(_rest_local.size())
 	# 透明度只存在各列上、中間是內插的：淡到不透明的那一列要在底下那塊的裡面，不然兩列之間沒有東西墊著，背景會透出一條縫。
@@ -341,6 +374,10 @@ func blend_over(beneath: RigPartMesh) -> void:
 	for i in _rest_local.size():
 		var height := position.y + _rest_local[i].y * scale.y - joint_y
 		_blend[i] = Color(1.0, 1.0, 1.0, 1.0 if opaque == start else smoothstep(start, opaque, height))
+
+
+func _on_beneath_changed() -> void:
+	_blend_due = true
 
 
 func _covers_something() -> bool:
@@ -359,25 +396,48 @@ func _joint_span() -> Vector2:
 ## 依兩根骨頭現在的相對姿勢重算關節附近的頂點。骨頭沒動就不做事；零件看不到時也不做（顯示時自然補算）。
 ## root_moves：轉身途中肩、髖有前後厚度，根部跟著接點走，不留在側面時的位置。
 func refresh(root_moves := false) -> void:
-	if not visible or _self_bone == null:
+	if _joint == null:
 		return
-	if not _beneath.is_empty() and _covers_something() != _blended:
-		_blended = not _blended
-		vertex_colors = _blend if _blended else PackedColorArray()
+	_joint.check()
+	if _root != null:
+		_root.check()
+	follow_bones(root_moves)
+
+
+## 同上，但骨頭已經查過了（整副骨架一起更新時，由骨架先把每根骨頭各查一次）。
+func follow_bones(root_moves: bool) -> void:
+	if not visible:
+		return
+	if _blend_due:
+		_blend_due = false
+		if _covers_something() != _blended:
+			_blended = not _blended
+			vertex_colors = _blend if _blended else PackedColorArray()
+	if _joint.version == _joint_seen and (_root == null or _root.version == _root_seen and root_moves == _root_moves):
+		return
+	_joint_seen = _joint.version
 	var follow := _follow_transform()
-	var has_root := _root_partner != null
-	var root_follow := _self_bone.transform.affine_inverse() * Transform2D(0.0, _self_bone.position if root_moves else _root_origin) if has_root else Transform2D.IDENTITY
-	if _same(follow, _last) and (not has_root or _same(root_follow, _last_root)):
+	var root_follow := Transform2D.IDENTITY
+	if _root != null:
+		_root_seen = _root.version
+		_root_moves = root_moves
+		root_follow = _self_bone.transform.affine_inverse() * Transform2D(0.0, _self_bone.position if root_moves else _root_origin)
+	if follow == _last and root_follow == _last_root:
 		return
 	_last = follow
-	if has_root:
-		_last_root = root_follow
+	_last_root = root_follow
 	_deform(follow, root_follow)
 	if _mesh != null:  # 還沒畫過的話，第一次畫就會用現在的頂點
 		var bytes := _deformed.to_byte_array()
 		_mesh.surface_update_vertex_region(0, 0, bytes)
 		if _glow_mesh != null:
 			_glow_mesh.surface_update_vertex_region(0, 0, bytes)
+
+
+func _watch(bone: Bone2D) -> BoneWatch:
+	if not watches.has(bone):
+		watches[bone] = BoneWatch.new(bone)
+	return watches[bone]
 
 
 func _follow_transform() -> Transform2D:
@@ -601,11 +661,6 @@ static func _weight_at(y: float, joint_y: float, zone: float, partner_is_child: 
 	# 關節遠端的頂點完全不動（不需要每格重算）。
 	return w if w > 0.001 else 0.0
 
-
-static func _same(a: Transform2D, b: Transform2D) -> bool:
-	return absf(a.origin.x - b.origin.x) < STILL_PIXELS and absf(a.origin.y - b.origin.y) < STILL_PIXELS \
-			and absf(a.x.x - b.x.x) < STILL_TURN and absf(a.x.y - b.x.y) < STILL_TURN \
-			and absf(a.y.x - b.y.x) < STILL_TURN and absf(a.y.y - b.y.y) < STILL_TURN
 
 
 func _share_triangles() -> void:

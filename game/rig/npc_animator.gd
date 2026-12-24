@@ -1378,7 +1378,7 @@ func _ease_hand(side: int, at: Vector2, angle: float, weight: float) -> void:
 	var before := Vector3(_rig.bone(chain[0]).rotation, _rig.bone(chain[1]).rotation, _rig.bone(chain[2]).rotation)
 	var want := Vector3.ZERO
 	if weight > 0.001:
-		_reach_arm(chain[0], chain[1], chain[2], at, _palm_angle(chain, at, Vector2.ZERO, angle))
+		_reach_arm(chain[0], at, _palm_angle(chain, at, Vector2.ZERO, angle))
 		for i in 3:
 			want[i] = wrapf(_rig.bone(chain[i]).rotation - before[i], -PI, PI) * weight
 	elif _rest_arm[side].length_squared() < 0.000001:
