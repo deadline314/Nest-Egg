@@ -1,4 +1,12 @@
 {
+  "touch_up": {
+    "leg_upper": [
+      {"erase": [[0, 0], [104, 0], [100, 34], [84, 43], [24, 66], [0, 72]]}
+    ],
+    "torso": [
+      {"paint": [[103, 157], [119, 157], [119, 172], [103, 172]], "like": [124, 163]}
+    ]
+  },
   "description": "護理師（nurse）的建置配方：build_character.py 依這份檔案從頭產出角色。每個步驟的輸入輸出見 design/03-art-pipeline/CHARACTER_PIPELINE.md。",
   "id": "nurse",
   "name": "護理師",

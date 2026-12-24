@@ -458,7 +458,7 @@ STAGED_TALKS = {
         "cast": (("egret", "egret", 541, -1), ("rin", "rin", 458, 1)),
         "scenes": ("ch1_t_egret_1", "ch1_t_egret_sunday_prompt", "ch1_t_egret_sunday"),
         "seated": {"actor": "egret", "from": ("ch1_t_egret_1", "ch1_t_egret_sunday_prompt", "ch1_t_egret_sunday"),
-                   "x": 541, "seat_y": 203, "feet_y": 232, "seat_sag": 0.515,  # seat_contact_scan --solve
+                   "x": 541, "seat_y": 203, "feet_y": 232, "seat_sag": 0.544,  # seat_contact_scan --solve
                    "reason": "鷺在屋頂等凜，坐在水塔邊的電箱上。",
                    "support": "屋頂電箱頂面：舞台 x=520～562、y=203（舞台 furniture 的 roof_utility_box）；腳踩在電箱前的碎石地面 y=232。"},
     },

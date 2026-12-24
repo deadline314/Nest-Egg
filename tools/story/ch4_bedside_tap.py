@@ -59,7 +59,7 @@ SHOT_TALK = dict(x=400, y=271, zoom=1.2)       # 凜上前，三個人
 
 SIT_REASON = "鷺坐在棠旁邊的藍色塑膠椅上，跟她一樣高。"
 SIT_SUPPORT = "骨盆落在塑膠椅面 y277，雙腳踩病房地板 y312。"
-EGRET_SAG = 0.515   # seat_contact_scan --solve：臀部落在椅面 y277.2
+EGRET_SAG = 0.53   # seat_contact_scan --solve：臀部落在椅面 y277.2
 
 LINDEN_HAND = "linden_hand"
 EGRET_HELLO = "妳好，我是鷺。"   # 她的口頭禪（劇本原句、這場的標題）；文字檢查的短子句數在 data/story_lint/exemptions.json 逐句豁免

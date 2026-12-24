@@ -1,4 +1,9 @@
 {
+  "touch_up": {
+    "armor_shoulder": [
+      {"erase": [[0, 181], [17, 181], [29, 187], [46, 187], [46, 215], [0, 215]]}
+    ]
+  },
   "description": "切割者（slasher）的建置配方：build_character.py 依這份檔案從頭產出角色。每個步驟的輸入輸出見 design/03-art-pipeline/CHARACTER_PIPELINE.md。",
   "id": "slasher",
   "name": "切割者",

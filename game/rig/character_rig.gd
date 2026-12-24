@@ -2402,6 +2402,9 @@ func _make_limb_mesh(bone_name: StringName, texture: Texture2D, glow_texture: Te
 	mesh.position = part_pos
 	mesh.scale = Vector2.ONE * texture_scale
 	mesh.joint_edges = joint_edges
+	var drawn_poses: Variant = RigLibrary.character(skin_id).get("pose_parts")
+	if drawn_poses is Dictionary and drawn_poses.has("crouch"):
+		mesh.root_rows = RigPartMesh.ZONE_ROWS
 	var root_partner: Bone2D = _bones.get(_parent.get(bone_name, &"")) if is_upper and not drawn_for_pose and (String(bone_name).begins_with("leg_") or attach_root) else null
 	# Both thigh textures were cut around the same illustrated hip.
 	# A far-side copy offset must not pull that root away from the pelvis.

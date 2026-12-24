@@ -1,4 +1,7 @@
 {
+  "touch_up": {
+    "torso": [{"erase": [[171, 52], [173, 0], [195, 0], [195, 52]]}, {"close": [[120, 0], [200, 0], [200, 60], [120, 60]], "width": 9}]
+  },
   "description": "擲彈兵（grenadier）的建置配方：build_character.py 依這份檔案從頭產出角色。每個步驟的輸入輸出見 design/03-art-pipeline/CHARACTER_PIPELINE.md。",
   "id": "grenadier",
   "name": "擲彈兵",
@@ -9,6 +12,7 @@
   "height": 56.0,
   "scale": 1.0,
   "weapon": "launcher",
+  "hip_garment": true,
   "armor": [
     "shoulder",
     "forearm",

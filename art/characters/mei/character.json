@@ -48,6 +48,7 @@
         57.2,
         99.24
       ],
+      "touched_up": true,
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "pelvis_dmg": {
@@ -72,6 +73,7 @@
         64.34,
         262.48
       ],
+      "touched_up": true,
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "torso_dmg": {
@@ -159,6 +161,7 @@
         55.84,
         9.45
       ],
+      "touched_up": true,
       "joint_edges": [-1.61, -1.58, -1.75, -2.02, -2.29, -2.57, -2.53],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
@@ -172,6 +175,7 @@
         55.84,
         9.45
       ],
+      "touched_up": true,
       "joint_edges": [-1.61, -1.58, -1.75, -2.02, -2.29, -2.57, -2.53],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },

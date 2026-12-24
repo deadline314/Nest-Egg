@@ -25,6 +25,8 @@ const STILL_TURN := 0.002
 ## 上段零件的根部（髖、肩）在這個範圍內平均地轉過去（混合半徑的倍數，關節上方到下方）。太短的話腿往前抬時前側會擠到翻面，留下一條橫的切口。
 const ROOT_FROM := -0.4
 const ROOT_TO := 1.4
+## 大腿根切幾段：坐下、跪下時整條腿抬起 90 度，切四段臀部才是圓的（三段會剩一個尖角）；手臂細，用 ZONE_ROWS 就夠。
+const THIGH_ROOT_ROWS := 4
 const WIDTH_EPSILON := 0.0001
 ## 可能畫到的範圍比靜止時往外多留多少（圖的對角線的倍數）；引擎靠它判斷在不在畫面裡、照到哪些光。
 const DRAW_MARGIN := 0.6
@@ -55,6 +57,8 @@ var deform_count := 0
 ## 彎起來時在內側的那條輪廓（膝後、肘前；上段加下段的整條輪廓）離骨頭軸線多遠（世界像素，在左邊是負的），高度照 EDGE_ROWS；由 tools/assets/fit_joints.py 量好寫在外觀資料裡，setup 前設好。
 ## 沒有這份資料就不收折點，內側照舊直接混合。
 var joint_edges := PackedFloat32Array()
+## 坐、蹲另外畫了大腿（pose_parts）的角色，原本的大腿不會折到 90 度，用 ZONE_ROWS 就夠；setup 前設好。
+var root_rows := THIGH_ROOT_ROWS
 var pivot_offset := Vector2.ZERO  ## 對應 Sprite2D 的 offset（－支點，貼圖像素）
 
 var _self_bone: Bone2D
@@ -157,8 +161,9 @@ func setup(p_texture: Texture2D, size: Vector2, pivot: Vector2, self_bone: Bone2
 		rows.append(((y - position.y) / scale.y) + pivot.y)
 	var root_from := clampf(span.x, root_radius * ROOT_FROM, 0.0)  # 圖就從關節開始的（袖子、衣襬），上緣整個固定在父骨上
 	if _root_partner != null:
-		for i in range(0, ZONE_ROWS + 1):
-			var y := lerpf(root_from, root_radius * ROOT_TO, float(i) / float(ZONE_ROWS))
+		var steps := root_rows if _is_knee else ZONE_ROWS
+		for i in range(0, steps + 1):
+			var y := lerpf(root_from, root_radius * ROOT_TO, float(i) / float(steps))
 			if y > span.x + 0.001 and y < span.y - 0.001:
 				rows.append(((y - position.y) / scale.y) + pivot.y)
 	rows.sort()

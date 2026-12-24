@@ -169,5 +169,27 @@
     "outputs": [
       ".godot"
     ]
+  },
+  {
+    "step": "refine",
+    "seconds": 4.9,
+    "outputs": [
+      "art_src\\characters\\flyer_mother\\07_refined"
+    ]
+  },
+  {
+    "step": "damage",
+    "seconds": 0.0,
+    "outputs": []
+  },
+  {
+    "step": "textures",
+    "seconds": 3.9,
+    "outputs": [
+      "art\\characters\\flyer_mother\\character.json",
+      "art\\rigs\\flyer_mother.json",
+      "art\\characters\\flyer_mother\\parts",
+      "art\\portraits\\flyer_mother.png"
+    ]
   }
 ]

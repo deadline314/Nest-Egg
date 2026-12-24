@@ -515,5 +515,27 @@
     "outputs": [
       ".godot"
     ]
+  },
+  {
+    "step": "refine",
+    "seconds": 5.6,
+    "outputs": [
+      "art_src\\characters\\wataru\\07_refined"
+    ]
+  },
+  {
+    "step": "damage",
+    "seconds": 0.0,
+    "outputs": []
+  },
+  {
+    "step": "textures",
+    "seconds": 3.4,
+    "outputs": [
+      "art\\characters\\wataru\\character.json",
+      "art\\rigs\\wataru.json",
+      "art\\characters\\wataru\\parts",
+      "art\\portraits\\wataru.png"
+    ]
   }
 ]

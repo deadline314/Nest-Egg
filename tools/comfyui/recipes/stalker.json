@@ -1,4 +1,7 @@
 {
+  "touch_up": {
+    "torso": [{"erase": [[110, 48], [117, 0], [150, 0], [150, 48]]}, {"close": [[50, 0], [130, 0], [130, 60], [50, 60]], "width": 9}]
+  },
   "description": "迷彩獵手（stalker）的建置配方：build_character.py 依這份檔案從頭產出角色。每個步驟的輸入輸出見 design/03-art-pipeline/CHARACTER_PIPELINE.md。",
   "id": "stalker",
   "name": "迷彩獵手",

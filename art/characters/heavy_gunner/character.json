@@ -16,6 +16,7 @@
         129.9,
         201.63
       ],
+      "hip_fitted": true,
       "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "torso": {
@@ -28,6 +29,7 @@
         152.87,
         395.98
       ],
+      "back_inked": true,
       "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出",
       "glow": "parts/torso_glow.png"
     },
@@ -54,6 +56,7 @@
         129.44,
         118.16
       ],
+      "hip_fitted": true,
       "joint_edges": [-4.88, -4.04, -4.33, -4.69, -5.65, -5.81, -5.79],
       "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
@@ -80,6 +83,7 @@
         77.64,
         84.36
       ],
+      "leg_trimmed": true,
       "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "arm_upper": {
@@ -154,6 +158,7 @@
         104.78,
         68.01
       ],
+      "touched_up": true,
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "armor_knee": {

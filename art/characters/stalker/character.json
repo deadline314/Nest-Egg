@@ -16,6 +16,7 @@
         108.1,
         167.58
       ],
+      "hip_fitted": true,
       "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "torso": {
@@ -28,6 +29,7 @@
         85.1,
         294.0
       ],
+      "touched_up": true,
       "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "head": {
@@ -53,6 +55,7 @@
         61.24,
         38.32
       ],
+      "hip_fitted": true,
       "joint_edges": [-1.92, -1.63, -1.86, -2.23, -2.51, -2.69, -2.83],
       "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },

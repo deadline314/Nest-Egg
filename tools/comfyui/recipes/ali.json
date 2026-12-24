@@ -1,4 +1,12 @@
 {
+  "touch_up": {
+    "leg_upper": [
+      {"paint": [[20, 250], [126, 250], [126, 300], [20, 300]], "like": [90, 305], "soft": 14, "around_ink": true}
+    ]
+  },
+  "leg_front": {
+    "leg_upper": [[136, 97], [130, 128], [127, 167], [125, 219], [124, 271], [123, 297]]
+  },
   "description": "阿梨（ali）的建置配方。來源是功能姿勢的文生圖（art_src/characters/ali/01_design/prompt.txt，seed 21921）；建置從 parts 或之後的步驟開始。",
   "id": "ali",
   "name": "阿梨",

@@ -25,6 +25,7 @@
         108.8,
         149.92
       ],
+      "hip_fitted": true,
       "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "torso": {
@@ -37,6 +38,8 @@
         92.69,
         288.78
       ],
+      "touched_up": true,
+      "back_inked": true,
       "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "head": {
@@ -49,6 +52,7 @@
         105.93,
         173.37
       ],
+      "touched_up": true,
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "leg_upper": {
@@ -61,6 +65,7 @@
         102.78,
         58.8
       ],
+      "hip_fitted": true,
       "joint_edges": [-3.86, -3.7, -3.64, -3.55, -3.47, -3.37, -3.22],
       "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
@@ -87,6 +92,7 @@
         41.02,
         29.57
       ],
+      "leg_trimmed": true,
       "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "arm_upper": {
@@ -99,6 +105,7 @@
         50.05,
         28.79
       ],
+      "touched_up": true,
       "joint_edges": [2.31, 2.25, 2.16, 2.37, 2.32, 1.99, 1.74],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
@@ -148,6 +155,7 @@
         105.93,
         173.37
       ],
+      "touched_up": true,
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "head_closed": {
@@ -160,6 +168,7 @@
         105.93,
         173.37
       ],
+      "touched_up": true,
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "head_somber": {
@@ -172,6 +181,7 @@
         105.93,
         173.37
       ],
+      "touched_up": true,
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     }
   },

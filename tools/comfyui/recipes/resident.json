@@ -1,4 +1,12 @@
 {
+  "touch_up": {
+    "torso": [{"close": [[100, 0], [180, 0], [180, 48], [100, 48]], "width": 9}],
+    "pelvis": [
+      {"erase": [[216, 128.5], [222, 128], [222, 132], [216, 132.5]]},
+      {"paint": [[222.6, 123.5], [225, 123.5], [226, 128], [223, 128]], "like": [222, 122]}
+    ]
+  },
+  "rim_tint": ["pelvis", "torso", "leg_upper", "leg_lower", "foot", "arm_upper", "arm_lower", "hand", "head", "head_half", "head_closed"],
   "description": "住戶（resident）的建置配方：build_character.py 依這份檔案從頭產出角色。每個步驟的輸入輸出見 design/03-art-pipeline/CHARACTER_PIPELINE.md。",
   "id": "resident",
   "name": "住戶",

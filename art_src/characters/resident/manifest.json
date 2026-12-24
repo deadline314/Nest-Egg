@@ -310,5 +310,27 @@
     "outputs": [
       ".godot"
     ]
+  },
+  {
+    "step": "refine",
+    "seconds": 5.3,
+    "outputs": [
+      "art_src\\characters\\resident\\07_refined"
+    ]
+  },
+  {
+    "step": "damage",
+    "seconds": 0.0,
+    "outputs": []
+  },
+  {
+    "step": "textures",
+    "seconds": 4.9,
+    "outputs": [
+      "art\\characters\\resident\\character.json",
+      "art\\rigs\\resident.json",
+      "art\\characters\\resident\\parts",
+      "art\\portraits\\resident.png"
+    ]
   }
 ]

@@ -22,6 +22,8 @@
         105.39,
         112.78
       ],
+      "touched_up": true,
+      "hip_fitted": true,
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "torso": {
@@ -34,6 +36,7 @@
         118.29,
         290.8
       ],
+      "touched_up": true,
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "head": {
@@ -58,6 +61,8 @@
         68.74,
         55.09
       ],
+      "touched_up": true,
+      "hip_fitted": true,
       "joint_edges": [-2.86, -3.23, -3.25, -3.28, -3.37, -3.38, -3.28],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },

@@ -1,4 +1,10 @@
 {
+  "touch_up": {
+    "torso": [{"erase": [[114, 46], [120, 0], [150, 0], [150, 46]]}],
+    "armor_chest": [
+      {"erase": [[99, 120], [100, 136], [127, 154], [126, 176], [129, 192], [55, 196], [55, 150], [80, 138]]}
+    ]
+  },
   "description": "狙擊手（sniper）的建置配方：build_character.py 依這份檔案從頭產出角色。每個步驟的輸入輸出見 design/03-art-pipeline/CHARACTER_PIPELINE.md。",
   "id": "sniper",
   "name": "狙擊手",

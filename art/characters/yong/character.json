@@ -23,6 +23,7 @@
         155.0,
         130.0
       ],
+      "hip_fitted": true,
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "torso": {
@@ -59,7 +60,8 @@
         119.96,
         111.61
       ],
-      "joint_edges": [-3.96, -3.76, -3.44, -3.71, -3.71, -4.33, -4.11],
+      "hip_fitted": true,
+      "joint_edges": [-3.96, -4.07, -4.12, -4.14, -4.16, -4.24, -4.11],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "leg_lower": {
@@ -72,7 +74,7 @@
         82.31,
         12.03
       ],
-      "joint_edges": [-3.96, -3.76, -3.44, -3.71, -3.71, -4.33, -4.11],
+      "joint_edges": [-3.96, -4.07, -4.12, -4.14, -4.16, -4.24, -4.11],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "foot": {
@@ -85,6 +87,7 @@
         53.0,
         71.0
       ],
+      "leg_trimmed": true,
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "arm_upper": {

@@ -22,6 +22,8 @@
         161.0,
         194.0
       ],
+      "touched_up": true,
+      "hip_fitted": true,
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "torso": {
@@ -52,6 +54,8 @@
       "file": "parts/leg_upper.png",
       "size": [246, 445],
       "pivot": [135.45, 117.96],
+      "touched_up": true,
+      "hip_fitted": true,
       "joint_edges": [-2.06, -1.98, -2.2, -2.05, -2.12, -2.24, -2.24],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
@@ -78,6 +82,7 @@
         72.0,
         64.0
       ],
+      "leg_trimmed": true,
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "arm_upper": {

@@ -1,4 +1,10 @@
 {
+  "touch_up": {
+    "arm_upper": [
+      {"erase": [[0, 0], [76, 0], [60, 6], [48, 9], [40, 16], [34, 28], [27, 44], [16, 64], [0, 74]]}
+    ]
+  },
+  "hip_garment": true,
   "description": "航（wataru）的建置配方：build_character.py 依這份檔案從頭產出角色。每個步驟的輸入輸出見 design/03-art-pipeline/CHARACTER_PIPELINE.md。",
   "id": "wataru",
   "name": "航",

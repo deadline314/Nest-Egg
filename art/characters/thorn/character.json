@@ -22,6 +22,7 @@
         134.0,
         136.0
       ],
+      "hip_fitted": true,
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "belt": {
@@ -46,6 +47,7 @@
         170.0,
         373.0
       ],
+      "back_inked": true,
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "collar": {
@@ -82,6 +84,7 @@
         126.52,
         118.56
       ],
+      "hip_fitted": true,
       "joint_edges": [-4.16, -3.66, -4.18, -4.35, -4.19, -4.4, -4.48],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
@@ -108,6 +111,7 @@
         52.0,
         55.0
       ],
+      "leg_trimmed": true,
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "arm_upper": {

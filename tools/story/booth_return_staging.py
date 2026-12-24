@@ -35,7 +35,7 @@ UMBRELLA_REST = [309.0, FLOOR - 1.5]
 
 # 鷺坐在左端，遠側的手扶左端扶手；袋子在她右手邊的座面上。
 EGRET_SEAT_X = 238
-EGRET_SAG = 0.498
+EGRET_SAG = 0.523
 LEFT_ARMREST = [221.0, 247.0]
 BAG_ON_SEAT = [248.0, 265.0 - 99.0 * BAG_SCALE]
 # 拿袋子時往前一步、彎腰；之後提著袋子走到凜面前。

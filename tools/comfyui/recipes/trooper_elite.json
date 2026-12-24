@@ -1,4 +1,7 @@
 {
+  "touch_up": {
+    "torso": [{"erase": [[166, 44], [172, 0], [205, 0], [205, 44]]}, {"add": [[156, 30], [168, 30], [169, 56], [158, 52]], "like": [150, 40]}]
+  },
   "description": "精銳保全（trooper_elite）的建置配方：build_character.py 依這份檔案從頭產出角色。每個步驟的輸入輸出見 design/03-art-pipeline/CHARACTER_PIPELINE.md。",
   "id": "trooper_elite",
   "name": "精銳保全",
@@ -29,5 +32,6 @@
     ],
     "pick": 3,
     "prompt": "Anime cel-shaded character art in the style of Studio Trigger's Cyberpunk Edgerunners: flat colors, bold clean black outlines, hard-edged two-tone shading, saturated neon accents. Full body, strict side view facing right, standing upright with the arms relaxed at the sides and empty hands, the far-side leg hidden behind the near leg. an elite Skydome corporate security trooper, slightly taller and broader than a regular trooper, about seven heads tall: a darker charcoal-blue armored tactical uniform with an extra layered shoulder pauldron with a bright orange rank stripe, a heavier chest armor plate, a full closed helmet with a dark visor and a small antenna, forearm guards, knee pads, black combat boots, dark gloves."
-  }
+  },
+  "knee_strap": {"above": [[-60, -34], [-20, -28], [20, -30], [40, -44], [55, -42]], "below": [[-60, 18], [-40, 13], [0, 20], [15, 40], [45, 47]]}
 }

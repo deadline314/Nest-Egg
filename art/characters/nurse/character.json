@@ -22,6 +22,7 @@
         86.8,
         108.37
       ],
+      "hip_fitted": true,
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出",
       "glow": "parts/pelvis_glow.png"
     },
@@ -35,6 +36,8 @@
         91.89,
         284.06
       ],
+      "touched_up": true,
+      "back_inked": true,
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "head": {
@@ -59,6 +62,8 @@
         67.74,
         55.39
       ],
+      "touched_up": true,
+      "hip_fitted": true,
       "joint_edges": [-2.74, -2.98, -3.28, -3.22, -3.06, -2.97, -2.94],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },

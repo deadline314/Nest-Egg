@@ -1,4 +1,10 @@
 {
+  "touch_up": {
+    "armor_forearm": [
+      {"erase": [[196, 78], [246, 120], [246, 160], [186, 160], [194, 130]]},
+      {"ink": [[195, 80], [194, 128], [187, 156]], "width": 4}
+    ]
+  },
   "description": "重裝機槍手（heavy_gunner）的建置配方：build_character.py 依這份檔案從頭產出角色。每個步驟的輸入輸出見 design/03-art-pipeline/CHARACTER_PIPELINE.md。",
   "id": "heavy_gunner",
   "name": "重裝機槍手",

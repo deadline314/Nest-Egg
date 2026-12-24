@@ -7,7 +7,7 @@ extends Node
 ##   label, scale, ground, seat_sag?}；給了就只印這些接觸的可站範圍（NE-502 第三章廚房等）。
 
 ## 擔架床墊上的人放在床墊面下多深（與 tools/story/medic_transport_staging.py 的 EGRET_SINK 相同）
-const MATTRESS_SINK := 7.4
+const MATTRESS_SINK := 9.2
 var holder := Node2D.new()
 
 

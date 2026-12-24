@@ -26,6 +26,7 @@ Hand-fixed textures: put a PNG with the SAME size as the generated part into wor
 art/characters/<id>/parts/ after `textures`, so re-running never loses it.
 """
 import argparse
+import importlib
 import json
 import os
 import re
@@ -201,8 +202,25 @@ class Build:
             from clean_rims import clean_character
             for line in clean_character(self.char_dir):
                 log(f"  rim {line}")
+        for key, tool, function in (("rim_tint", "tint_rims", "tint_character"), ("touch_up", "touch_up", "touch_up_character")):
+            if self.recipe.get(key):
+                for line in getattr(importlib.import_module(tool), function)(self.char_dir, self.recipe[key]):
+                    log(f"  repair {line}")
+        if self.recipe.get("knee_strap"):
+            from close_knee import close_character
+            for line in close_character(self.char_dir, self.recipe["knee_strap"], self.rig):
+                log(f"  joint {line}")
+        from trim_legs import trim_character  # one leg only, and a foot that is round where it turns
+        for line in trim_character(self.char_dir, self.recipe, rig_path=self.rig):
+            log(f"  joint {line}")
         from fit_joints import fit_character  # knees and elbows: both halves get the same outline where they overlap
         for line in fit_character(self.char_dir, normals=False, rig_path=self.rig):
+            log(f"  joint {line}")
+        from fit_hips import fit_character as fit_hips  # thigh and pelvis run into each other instead of ending in two rounds
+        for line in fit_hips(self.char_dir, rig_path=self.rig, garment=bool(self.recipe.get("hip_garment"))):
+            log(f"  joint {line}")
+        from ink_back import ink_character  # the back behind the arm gets its outline
+        for line in ink_character(self.char_dir, rig_path=self.rig):
             log(f"  joint {line}")
         outs = [self.char_dir / "character.json", self.rig, self.char_dir / "parts"]
         from check_parts import check_character  # the usual cutting mistakes (holes, detached fragments, empty glow layers), with their place

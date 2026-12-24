@@ -1,4 +1,7 @@
 {
+  "touch_up": {
+    "torso": [{"erase": [[207, 68], [215, 0], [235, 0], [235, 66]]}]
+  },
   "description": "清掃兵（sweeper）的建置配方。來源是功能姿勢的文生圖（art_src/characters/sweeper/01_design/prompt.txt，seed 21941）；建置從 parts 或之後的步驟開始。",
   "id": "sweeper",
   "name": "清掃兵",

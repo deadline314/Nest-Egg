@@ -792,6 +792,7 @@
       }
     ],
     "erase": [
+      {"part": "armor_knee", "note": "buckle that was pinched in the bend of the knee", "poly": [[320, 780], [361, 780], [361, 900], [320, 900]]},
       {
         "part": "pelvis",
         "poly": [
