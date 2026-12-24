@@ -7684,8 +7684,8 @@
      "do": "prop_move",
      "id": "rin_notebook",
      "to": [
-      -109.0,
-      215.8
+      -111.4,
+      213.36
      ],
      "time": 0
     },
@@ -7695,7 +7695,7 @@
      "hand": "back",
      "to": [
       60.0,
-      42.0
+      76.0
      ],
      "time": 0.35,
      "wait": true,
@@ -7711,7 +7711,7 @@
      "hand": "back",
      "point": [
       60.0,
-      42.0
+      76.0
      ],
      "follow_rotation": false
     },
@@ -7726,7 +7726,7 @@
      "hand": "back",
      "to": [
       -108.0,
-      214.0
+      218.0
      ],
      "time": 0.35,
      "wait": true,
@@ -7761,6 +7761,14 @@
      "time": 0.24,
      "wait": true,
      "angle": 0.0
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "release": true,
+     "time": 0.3,
+     "wait": false
     },
     {
      "do": "scene",
@@ -9595,8 +9603,8 @@
      "do": "prop_move",
      "id": "rin_notebook",
      "to": [
-      299.0,
-      215.8
+      296.6,
+      213.36
      ],
      "time": 0
     },
@@ -9606,7 +9614,7 @@
      "hand": "back",
      "to": [
       60.0,
-      42.0
+      76.0
      ],
      "time": 0.35,
      "wait": true,
@@ -9622,7 +9630,7 @@
      "hand": "back",
      "point": [
       60.0,
-      42.0
+      76.0
      ],
      "follow_rotation": false
     },
@@ -9637,7 +9645,7 @@
      "hand": "back",
      "to": [
       300.0,
-      214.0
+      218.0
      ],
      "time": 0.35,
      "wait": true,
@@ -9672,6 +9680,14 @@
      "time": 0.24,
      "wait": true,
      "angle": 0.0
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "release": true,
+     "time": 0.3,
+     "wait": false
     },
     {
      "do": "pose",
@@ -9734,11 +9750,145 @@
      "angle": 0.0
     },
     {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "release": true,
+     "time": 0.3,
+     "wait": false
+    },
+    {
+     "do": "scene",
+     "id": "rin_notebook_insert",
+     "fade": 0,
+     "props": {
+      "notebook_page": {
+       "state": "amount"
+      }
+     }
+    },
+    {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
      "do": "say",
      "speaker": "rin",
-     "text": "要四十八萬，我已經存了兩萬七千四。那裡下午有太陽，你衣服才會乾。",
-     "ja": "四十八万のうち、二万七千四百まで貯めた。あそこなら午後に日が入る。洗濯物も乾くだろ。",
-     "en": "It's four hundred and eighty thousand. I've saved twenty-seven four. It gets sun in the afternoon there, so your clothes would actually dry."
+     "text": "要四十八萬，我已經存了兩萬七千四。",
+     "ja": "四十八万のうち、二万七千四百まで貯めた。",
+     "en": "It's four hundred and eighty thousand. I've saved twenty-seven four."
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 0.0
+    },
+    {
+     "do": "scene",
+     "id": "ch1_pawnshop_shop",
+     "pos": [
+      262,
+      258.9
+     ],
+     "zoom": 1.5,
+     "fade": 0,
+     "props": {
+      "shop_leaning_umbrella": {
+       "angle": -0.26
+      }
+     }
+    },
+    {
+     "do": "actor",
+     "id": "k",
+     "kind": "old_k",
+     "pos": [
+      236,
+      292
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "layer": 0,
+     "speaker": "old_k",
+     "loop": "wipe_hands"
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      318,
+      292
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "layer": 2,
+     "speaker": "rin",
+     "pose": "idle",
+     "hands_still": true
+    },
+    {
+     "do": "prop_move",
+     "id": "rin_notebook",
+     "to": [
+      291.6,
+      207.36
+     ],
+     "time": 0
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      60.0,
+      76.0
+     ],
+     "time": 0,
+     "wait": true,
+     "angle": 0.0,
+     "space": "prop",
+     "prop": "rin_notebook",
+     "grip": true
+    },
+    {
+     "do": "prop_hold",
+     "id": "rin_notebook",
+     "actor": "rin",
+     "hand": "back",
+     "point": [
+      60.0,
+      76.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "prop",
+     "id": "rin_notebook",
+     "state": "open"
+    },
+    {
+     "do": "prop_visible",
+     "id": "rin_notebook",
+     "visible": true
+    },
+    {
+     "do": "fade",
+     "to": 0.0,
+     "time": 0.2
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "那裡下午有太陽，你衣服才會乾。",
+     "ja": "あそこなら午後に日が入る。洗濯物も乾くだろ。",
+     "en": "It gets sun in the afternoon there, so your clothes would actually dry."
     },
     {
      "do": "say",
@@ -9770,6 +9920,14 @@
      "time": 0.24,
      "wait": true,
      "angle": 0.0
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "release": true,
+     "time": 0.3,
+     "wait": false
     },
     {
      "do": "say",
@@ -9848,7 +10006,7 @@
      "hand": "back",
      "to": [
       305.0,
-      220.0
+      224.0
      ],
      "time": 0.35,
      "wait": true,
@@ -12004,7 +12162,7 @@
       258.9
      ],
      "zoom": 1.5,
-     "fade": 0.5,
+     "fade": 0,
      "props": {
       "opening_stool": {
        "visible": true
@@ -12042,6 +12200,7 @@
      "pose": "sit",
      "seat_sag": 0.339,
      "soles_lit": false,
+     "hands_still": true,
      "pose_reason": "坐下來等老K換鞋底的電池。",
      "pose_support": "櫃台後面凳子的座面：舞台 x=239～266.5、y=246。",
      "ground": 288
@@ -12096,6 +12255,56 @@
       60.0
      ],
      "follow_rotation": false
+    },
+    {
+     "do": "prop_move",
+     "id": "rin_notebook",
+     "to": [
+      225.6,
+      219.36
+     ],
+     "time": 0
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      60.0,
+      76.0
+     ],
+     "time": 0,
+     "wait": true,
+     "angle": 0.0,
+     "space": "prop",
+     "prop": "rin_notebook",
+     "grip": true
+    },
+    {
+     "do": "prop_hold",
+     "id": "rin_notebook",
+     "actor": "rin",
+     "hand": "back",
+     "point": [
+      60.0,
+      76.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "prop",
+     "id": "rin_notebook",
+     "state": "open"
+    },
+    {
+     "do": "prop_visible",
+     "id": "rin_notebook",
+     "visible": true
+    },
+    {
+     "do": "fade",
+     "to": 0.0,
+     "time": 0.5
     },
     {
      "do": "reach",
@@ -12170,11 +12379,193 @@
      "angle": 0.0
     },
     {
+     "do": "scene",
+     "id": "rin_notebook_insert",
+     "fade": 0,
+     "props": {
+      "notebook_page": {
+       "state": "amount"
+      }
+     }
+    },
+    {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
      "do": "say",
      "speaker": "rin",
-     "text": "要四十八萬，我已經存了兩萬七千四。那裡下午有太陽，你衣服才會乾。",
-     "ja": "四十八万のうち、二万七千四百まで貯めた。あそこなら午後に日が入る。洗濯物も乾くだろ。",
-     "en": "It's four hundred and eighty thousand. I've saved twenty-seven four. It gets sun in the afternoon there, so your clothes would actually dry."
+     "text": "要四十八萬，我已經存了兩萬七千四。",
+     "ja": "四十八万のうち、二万七千四百まで貯めた。",
+     "en": "It's four hundred and eighty thousand. I've saved twenty-seven four."
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 0.0
+    },
+    {
+     "do": "scene",
+     "id": "ch1_pawnshop_shop",
+     "pos": [
+      232,
+      258.9
+     ],
+     "zoom": 1.5,
+     "fade": 0,
+     "props": {
+      "opening_stool": {
+       "visible": true
+      }
+     }
+    },
+    {
+     "do": "actor",
+     "id": "k",
+     "kind": "old_k",
+     "pos": [
+      190.0,
+      292
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "layer": 0,
+     "speaker": "old_k",
+     "hands_still": true
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      252.0,
+      288
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "layer": 0,
+     "speaker": "rin",
+     "pose": "sit",
+     "seat_sag": 0.339,
+     "soles_lit": false,
+     "hands_still": true,
+     "pose_reason": "坐下來等老K換鞋底的電池。",
+     "pose_support": "櫃台後面凳子的座面：舞台 x=239～266.5、y=246。",
+     "ground": 288
+    },
+    {
+     "do": "prop_move",
+     "id": "opening_boot",
+     "to": [
+      212.61,
+      203.84
+     ],
+     "time": 0
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      214.0,
+      208.0
+     ],
+     "time": 0,
+     "wait": true,
+     "angle": 0.0
+    },
+    {
+     "do": "prop_visible",
+     "id": "opening_boot",
+     "visible": true
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      20.0,
+      60.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "angle": 0.0,
+     "space": "prop",
+     "prop": "opening_boot"
+    },
+    {
+     "do": "prop_hold",
+     "id": "opening_boot",
+     "actor": "k",
+     "hand": "front",
+     "point": [
+      20.0,
+      60.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "prop_move",
+     "id": "rin_notebook",
+     "to": [
+      225.6,
+      219.36
+     ],
+     "time": 0
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      60.0,
+      76.0
+     ],
+     "time": 0,
+     "wait": true,
+     "angle": 0.0,
+     "space": "prop",
+     "prop": "rin_notebook",
+     "grip": true
+    },
+    {
+     "do": "prop_hold",
+     "id": "rin_notebook",
+     "actor": "rin",
+     "hand": "back",
+     "point": [
+      60.0,
+      76.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "prop",
+     "id": "rin_notebook",
+     "state": "open"
+    },
+    {
+     "do": "prop_visible",
+     "id": "rin_notebook",
+     "visible": true
+    },
+    {
+     "do": "fade",
+     "to": 0.0,
+     "time": 0.2
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "那裡下午有太陽，你衣服才會乾。",
+     "ja": "あそこなら午後に日が入る。洗濯物も乾くだろ。",
+     "en": "It gets sun in the afternoon there, so your clothes would actually dry."
     },
     {
      "do": "reach",

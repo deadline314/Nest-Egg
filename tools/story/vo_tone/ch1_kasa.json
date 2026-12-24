@@ -2521,15 +2521,24 @@
   "note": "探頭看她的本子，半調侃"
  },
  "ch1_p01_door_04": {
-  "text": "要四十八萬，我已經存了兩萬七千四。那裡下午有太陽，你衣服才會乾。",
+  "text": "要四十八萬，我已經存了兩萬七千四。",
   "emotion": "warm",
   "intensity": 2,
   "volume": "normal",
   "pace": "normal",
   "contour": "statement",
-  "note": "數字唸得很認真，說到搬過去時抬頭看他"
+  "note": "數字唸得很認真"
  },
  "ch1_p01_door_05": {
+  "text": "那裡下午有太陽，你衣服才會乾。",
+  "emotion": "warm",
+  "intensity": 2,
+  "volume": "normal",
+  "pace": "normal",
+  "contour": "statement",
+  "note": "說到搬過去時抬頭看他"
+ },
+ "ch1_p01_door_06": {
   "text": "我在這裡住得很好啊，衣服多晾幾天就乾了。",
   "emotion": "warm",
   "intensity": 1,
@@ -2538,7 +2547,7 @@
   "contour": "statement",
   "note": "打哈哈岔開"
  },
- "ch1_p01_door_06": {
+ "ch1_p01_door_07": {
   "text": "你有多久沒曬到太陽了？……那一成我會照樣給你，你不要把我的保單停掉。",
   "emotion": "neutral",
   "intensity": 1,
@@ -2547,7 +2556,7 @@
   "contour": "statement",
   "note": "前半是真的在問；他沒答，後半才轉去講保單"
  },
- "ch1_p01_door_07": {
+ "ch1_p01_door_08": {
   "text": "後面剛收了一批靶，妳去試試看，試完再來吃飯。",
   "emotion": "warm",
   "intensity": 1,

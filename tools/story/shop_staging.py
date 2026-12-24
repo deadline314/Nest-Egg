@@ -43,11 +43,11 @@ SHOP_UMBRELLA_HANDLE = [54.0, 50.0]
 # 凜的本子：黑色硬皮、角被水泡過。拿在手上（closed）、翻開寫字（open）。
 RIN_NOTEBOOK = {
     "kind": "sprite", "id": "rin_notebook", "path": SP + "rin_notebook/rin_notebook__closed.png",
-    "pos": [0, 0], "scale": 0.1, "source_width": 120, "filter": "linear", "visible": False, "depth": "front",
+    "pos": [0, 0], "scale": 0.14, "source_width": 120, "filter": "linear", "visible": False, "depth": "front",
     "states": {"open": {"path": SP + "rin_notebook/rin_notebook__open.png"}},
     "support": "凜手上",
 }
-RIN_NOTEBOOK_GRIP = [60.0, 42.0]
+RIN_NOTEBOOK_GRIP = [60.0, 76.0]   # 拇指壓在書溝下緣：手只擋住底下一點，兩頁都看得到（ST-94）
 # 開場後第一次回店（NE-637）：麵攤撿到的收據、巷底撿到的湯票、沒電的鞋子，和換電池時坐的凳子（同第六章那張）。
 # 平常都收著，演那兩段才拿出來。鞋子是凜腳上那一隻的圖，壓暗、不發光，和她腳上一樣大。
 RIN_RECEIPT_GRIP, K_RECEIPT_GRIP = [80.0, 60.0], [16.0, 60.0]
@@ -142,7 +142,7 @@ def _release(ident, hand="front", time=0.35):
 
 
 # 凜拿本子：遠側的手在胸前拿著本子，近側的手在本子上寫（面向左；位置相對於她站的地方）。
-NOTEBOOK_AT_CHEST = (-18.0, -78.0)   # 離身體近一點手肘就會翹到背後
+NOTEBOOK_AT_CHEST = (-18.0, -74.0)   # 離身體近一點手肘就會翹到背後
 PEN_STROKES = ((-19.8, -80.4), (-21.5, -78.9))
 IN_POCKET = (5.0, 6.0)
 
@@ -167,7 +167,34 @@ def take_out_notebook(x):
 
 
 def write_in_notebook(x, strokes=PEN_STROKES):
-    return [_reach("rin", _by_rin(x, point), time=0.24) for point in strokes]
+    """寫幾筆就把手放下來：手停在本子上會把它整本擋住（ST-94）。"""
+    return [*(_reach("rin", _by_rin(x, point), time=0.24) for point in strokes), dict(_release("rin", time=0.3), wait=False)]
+
+
+def _holding_notebook(at):
+    """一亮起來本子就翻開拿在手上；at 是手在舞台上的位置。"""
+    s = RIN_NOTEBOOK["scale"]
+    return [
+        {"do": "prop_move", "id": "rin_notebook", "to": [round(at[0] - RIN_NOTEBOOK_GRIP[0] * s, 2), round(at[1] - RIN_NOTEBOOK_GRIP[1] * s, 2)], "time": 0},
+        _reach("rin", RIN_NOTEBOOK_GRIP, hand="back", prop="rin_notebook", time=0),
+        {"do": "prop_hold", "id": "rin_notebook", "actor": "rin", "hand": "back", "point": RIN_NOTEBOOK_GRIP, "follow_rotation": False},
+        {"do": "prop", "id": "rin_notebook", "state": "open"},
+        {"do": "prop_visible", "id": "rin_notebook", "visible": True},
+    ]
+
+
+def _tell_savings(say, wait, fade, back):
+    """「存了兩萬七千四」切到本子那一頁，停一下再切回來（ST-94）。back 把人重新擺好；擺好才亮，不會看到手跳一下。"""
+    return [
+        {"do": "scene", "id": "rin_notebook_insert", "fade": 0, "props": {"notebook_page": {"state": "amount"}}},
+        wait(0.4),
+        say("rin", "要四十八萬，我已經存了兩萬七千四。"),
+        wait(0.5),
+        fade(1.0, 0.0),
+        *back,
+        fade(0.0, 0.2),
+        say("rin", "那裡下午有太陽，你衣服才會乾。"),
+    ]
 
 
 def put_away_notebook(x):
@@ -189,6 +216,7 @@ K_POCKET = (10.0, -70.0)
 # 換電池：凜坐在櫃台後面的凳子上，老K站在旁邊修她的鞋子。櫃台擋住她沒穿鞋的腳。
 SHOT_BENCH = standing_shot(SHOP_FLOOR, 232, 1.5)
 RIN_SEAT_X, K_FIX_X, SEAT_SAG = 252.0, 190.0, 0.339
+NOTEBOOK_SEATED = (-18.0, -62.0)   # 坐著時本子拿在胸前、櫃台面上方
 BOOT_AT, BOLT_AT = (24.0, -84.0), (19.5, -72.0)   # 拿鞋筒的手、轉鞋底的手（相對老K站的地方）
 
 
@@ -284,6 +312,14 @@ def opening_battery(say, wait, fade):
     """換鞋底的電池（NE-637）：老K叫她坐下，把鞋子拿過去修；聽到保單那句，他手上停了一下。"""
     sit = {"pose_reason": "坐下來等老K換鞋底的電池。", "pose_support": f"櫃台後面凳子的座面：舞台 x={STOOL_X:g}～{STOOL_X + 27.5:g}、y={STOOL_TOP:g}。"}
     turn = lambda dx, dy: _reach("k", _by(K_FIX_X, (BOLT_AT[0] + dx, BOLT_AT[1] + dy)), hand="back", time=0.24)
+    bench = [   # 老K修她的鞋子，凜坐著算錢
+        _stage(0, {"opening_stool": {"visible": True}}, SHOT_BENCH),
+        _actor("k", "old_k", K_FIX_X, 1, 0, speaker="old_k", hands_still=True),
+        dict(_actor("rin", "rin", RIN_SEAT_X, -1, 0, speaker="rin", pose="sit", seat_sag=SEAT_SAG, soles_lit=False, hands_still=True, **sit),
+             pos=[RIN_SEAT_X, BEHIND_COUNTER], ground=BEHIND_COUNTER),
+        *_bring_out("k", "opening_boot", BOOT_GRIP, _by(K_FIX_X, BOOT_AT), time=0),
+        *_holding_notebook(_by_rin(RIN_SEAT_X, NOTEBOOK_SEATED)),
+    ]
     return [
         _stage(0.25, {}, SHOT_COUNTER),
         _actor("k", "old_k", K_NEAR_X, 1, 0, speaker="old_k"),
@@ -293,16 +329,13 @@ def opening_battery(say, wait, fade):
         say("rin", "剛剛在屋頂上跳到一半就沒電了。"),
         say("old_k", "妳坐下來，鞋子給我，我幫妳換一顆電池。"),
         fade(1.0, 0.4),
-        _stage(0.5, {"opening_stool": {"visible": True}}, SHOT_BENCH),
-        _actor("k", "old_k", K_FIX_X, 1, 0, speaker="old_k", hands_still=True),
-        dict(_actor("rin", "rin", RIN_SEAT_X, -1, 0, speaker="rin", pose="sit", seat_sag=SEAT_SAG, soles_lit=False, **sit),
-             pos=[RIN_SEAT_X, BEHIND_COUNTER], ground=BEHIND_COUNTER),
-        *_bring_out("k", "opening_boot", BOOT_GRIP, _by(K_FIX_X, BOOT_AT), time=0),
+        *bench,
+        fade(0.0, 0.5),
         turn(0, 0), turn(1.5, 1.5), turn(0, 0),
         {"do": "sfx", "id": "latch_bolt", "volume": -18},
         say("old_k", "妳又在算晴岸那間房子的錢喔。那麼遠，電梯就要換兩次。"),
         turn(1.5, 1.5), turn(0, 0),
-        say("rin", "要四十八萬，我已經存了兩萬七千四。那裡下午有太陽，你衣服才會乾。"),
+        *_tell_savings(say, wait, fade, bench),
         turn(1.5, 1.5),
         say("old_k", "我在這裡住得很好啊，衣服多晾幾天就乾了。"),
         turn(0, 0), turn(1.5, 1.5),
@@ -339,7 +372,12 @@ def prologue_shop(say, wait, fade):
         {"do": "pose", "id": "k", "pose": "idle", "loop": "wipe_hands"},
         say("old_k", "妳又在算晴岸那間房子的錢喔。那麼遠，電梯就要換兩次。"),
         *write_in_notebook(RIN_COUNTER_X, PEN_STROKES[::-1]),
-        say("rin", "要四十八萬，我已經存了兩萬七千四。那裡下午有太陽，你衣服才會乾。"),
+        *_tell_savings(say, wait, fade, [
+            _stage(0, {"shop_leaning_umbrella": {"angle": SHOP_UMBRELLA_LEAN}}, SHOT_COUNTER),
+            _actor("k", "old_k", K_PEEK_X, 1, 0, speaker="old_k", loop="wipe_hands"),
+            _actor("rin", "rin", RIN_COUNTER_X, -1, 2, speaker="rin", pose="idle", hands_still=True),
+            *_holding_notebook(_by_rin(RIN_COUNTER_X, NOTEBOOK_AT_CHEST)),
+        ]),
         say("old_k", "我在這裡住得很好啊，衣服多晾幾天就乾了。"),
         *write_in_notebook(RIN_COUNTER_X),
         say("rin", "你有多久沒曬到太陽了？……那一成我會照樣給你，你不要把我的保單停掉。"),
