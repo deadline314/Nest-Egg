@@ -195,7 +195,7 @@ func _init(rig: CharacterRig) -> void:
 
 ## 有沒有在轉（畫出來的樣子和動畫器的姿勢不一樣）。
 func is_active() -> bool:
-	return _angle[Group.HEAD] > 0.0 or _angle[Group.CHEST] > 0.0 or _angle[Group.HIP] > 0.0 or _angle[Group.HAIR] > 0.0 or _leg_time < _leg_length or _lean != 0.0 or _tuck > 0.0
+	return _angle[Group.HEAD] != 0.0 or _angle[Group.CHEST] != 0.0 or _angle[Group.HIP] != 0.0 or _angle[Group.HAIR] != 0.0 or _leg_time < _leg_length or _lean != 0.0 or _tuck > 0.0
 
 
 ## 這一格的 present() 會改骨頭。
@@ -227,6 +227,25 @@ func snap_upper() -> void:
 	_drop = 0.0
 	_lean = 0.0
 	_tuck = 0.0
+
+
+## 招式裡自己轉身（NE-653）：每一組直接給角度，不照時間走。0＝側面；0→-π 先轉成背對鏡頭再朝後，π→0 從正面轉回來。
+## 兩隻腳照動作給的位置踩，不另外跨步。angles＝(骨盆, 胸口, 頭)；頭髮跟著胸口。骨架與武器都動完之後呼叫。
+func present_spin(input: RigInput, angles: Vector3) -> void:
+	restore()
+	_angle[Group.HIP] = angles.x
+	_angle[Group.CHEST] = angles.y
+	_angle[Group.HEAD] = angles.z
+	_angle[Group.HAIR] = angles.y
+	_starting = false
+	_leg_time = _leg_length
+	_drop = 0.0
+	_lean = 0.0
+	_tuck = 0.0
+	_brakes = false
+	_hip_side = 1.0
+	if is_active():
+		_project(input)
 
 
 ## 整個到位（衝刺、受傷、死亡、過場接手）。
@@ -401,7 +420,7 @@ func _project(input: RigInput) -> void:
 		if parent >= 0:
 			var along := flat.origin - _flat[parent].origin
 			at = _shown[parent].origin + Vector2(along.x * _cos[_groups[parent]] - _shift[i] + _shift[parent], along.y)
-		if _angle[group] <= 0.0:
+		if _angle[group] == 0.0:
 			_shown[i] = Transform2D(flat.x, flat.y, at)
 		else:
 			_shown[i] = _shortened(flat, _cos[group], at) if _lying and group == Group.HIP else _turned(flat, _cos[group], at)
@@ -412,7 +431,7 @@ func _project(input: RigInput) -> void:
 	for i in _bones.size():
 		_bones[i].transform = _shown[i] if _parents[i] < 0 else _shown[_parents[i]].affine_inverse() * _shown[i]
 	_project_weapon(origin)
-	var turned_past := _angle[Group.HIP] > PI * 0.5 and _legs.size() == 2 and not _brakes
+	var turned_past := absf(_angle[Group.HIP]) > PI * 0.5 and _legs.size() == 2 and not _brakes
 	# 髖換到腳那一側站開時，斜著看，後面那條腿離鏡頭比較近。
 	var swapped := turned_past != (_hip_side < 0.0 and not _brakes and sin(_angle[Group.HIP]) > LAYER_SWAP_FROM)
 	_move_layers(LEGS, swapped and _legs.size() == 2)
@@ -465,7 +484,7 @@ static func _shortened(flat: Transform2D, width: float, at: Vector2) -> Transfor
 
 ## 手臂朝鏡頭伸的時候在畫面上變短：長度跟著兩個關節在畫面上的距離。
 func _stretch_arms(input: RigInput) -> void:
-	if _angle[Group.CHEST] <= 0.0 and _tuck <= 0.0:
+	if _angle[Group.CHEST] == 0.0 and _tuck <= 0.0:
 		return
 	var across := _sin[Group.CHEST]
 	for arm in _arms:
@@ -528,7 +547,7 @@ static func _around(pivot: Vector2, angle: float) -> Transform2D:
 
 func _project_weapon(pivot: Vector2) -> void:
 	var weapon := _rig.weapon_root()
-	if (_angle[Group.CHEST] <= 0.0 and _lean == 0.0) or not weapon.visible:
+	if (_angle[Group.CHEST] == 0.0 and _lean == 0.0) or not weapon.visible:
 		return
 	var width := _cos[Group.CHEST]
 	var from_chest := _saved_weapon.origin - _flat[_chest].origin
@@ -629,7 +648,7 @@ func _leg_span(i: int) -> float:
 
 
 func _bend_legs() -> void:
-	if _lying or _legs.size() != 2 or (_leg_time >= _leg_length and _angle[Group.HIP] <= 0.0 and _lean == 0.0):
+	if _lying or _legs.size() != 2 or (_leg_time >= _leg_length and _angle[Group.HIP] == 0.0 and _lean == 0.0):
 		return
 	var width := _cos[Group.HIP]
 	for i in 2:
@@ -714,7 +733,7 @@ func _far_arm_in_front(input: RigInput) -> bool:
 
 ## -1＝側面原圖、0＝斜前方、1＝正面。
 func _art_index(angle: float) -> int:
-	var off_side := 90.0 - absf(rad_to_deg(angle) - 90.0)
+	var off_side := 90.0 - absf(rad_to_deg(absf(angle)) - 90.0)
 	if off_side >= float(_spec["front_from"]):
 		return 1
 	return 0 if off_side >= float(_spec["quarter_from"]) else -1

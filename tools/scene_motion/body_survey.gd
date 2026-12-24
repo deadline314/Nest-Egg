@@ -1,7 +1,7 @@
 extends Node
 ## 開發工具：把過場照正常的節奏從頭播到尾，逐格記下每個人身體的位置，也可以同時存連續畫面（NE-635）。
 ##   godot --headless --fixed-fps 60 --path . res://tools/scene_motion/body_survey.tscn -- --out=<資料夾> [--chapters=ch1_kasa,ch2_heron] [--scenes=a,b] [--part=0/3] [--pick=last]
-##   --film=<資料夾> --every=6：每 6 格存一張小圖，檔名是「場景_格數」，和紀錄的格數相同（要開視窗，經過 gpu_lock）。--span=場景:從:到,…：只存這幾段，每格都存。
+##   --film=<資料夾> --every=6：每 6 格存一張小圖，檔名是「場景_格數」，和紀錄的格數相同（要開視窗，經過 gpu_lock）。--span=場景:從:到,…：只存這幾段，每格都存，大小同視窗。
 ## 每場一個 .bin（float32，一列一個人的一格，欄位見 COLUMNS）與一個 .json（演員、步驟）。
 ## 分析：python tools/scene_motion/body_survey.py <資料夾>。只有開發工具用，不進遊戲。
 
@@ -88,7 +88,7 @@ func _make_picture() -> void:
 	rect.texture = get_window().get_texture()
 	rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_picture = SubViewport.new()
-	_picture.size = PICTURE if _spans.is_empty() else PICTURE * 2
+	_picture.size = PICTURE if _spans.is_empty() else get_window().size
 	rect.size = _picture.size
 	_picture.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	_picture.add_child(rect)
