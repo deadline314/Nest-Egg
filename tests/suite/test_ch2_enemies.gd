@@ -141,6 +141,8 @@ func _test_ledger() -> void:
 	EventBus.boss_cells_changed.disconnect(record)
 	check(yong.ledger.entries == 4 and cells.back() == 4.0, "four hits write four entries and the cells under the bar say so (%d, %s)" % [yong.ledger.entries, cells])
 	check(yong.health.current == yong.health.max_health and yong.part_ratio(&"ledger") == 1.0, "hits on his armour take nothing off him or the ledger")
+	await physics_frames(1)
+	check(yong.ledger.z_index == yong.z_index + YongLedger.LAYER and YongLedger.LAYER < yong.rig.hand_draw_z(&"front"), "the whole ledger shows in front of his leg and behind his hand (%d on layer %d)" % [yong.ledger.z_index, yong.z_index])
 	for i in 12:
 		await _strike(yong)
 	check(yong.ledger.entries == yong.ledger.cap, "a full ledger takes no more entries (%d)" % yong.ledger.entries)

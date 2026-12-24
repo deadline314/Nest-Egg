@@ -716,6 +716,10 @@ func _test_combat_blocks_talk() -> void:
 	var credits_before := Progression.credits
 	await _press_interact()
 	check(npc.talk_count == 0 and not get_tree_paused() and not Story.is_cinematic_active(), "pressing interact during combat does not start or pause anything")
+	HudRules.boss_fight = true
+	check(not prompt._player_near(), "during a boss fight nobody tells her to shake off the enemy")
+	HudRules.boss_fight = false
+	check(prompt._player_near(), "the explanation is back for ordinary enemies")
 	check(prompt.is_rejecting(), "the refused press gets feedback: the explanation shakes with a short deny sound")
 	# 劇情強制開始的對話不經過玩家的互動鍵，戰鬥中照常播出，獎勵照常給一次。
 	var forced: bool = await npc._talk()

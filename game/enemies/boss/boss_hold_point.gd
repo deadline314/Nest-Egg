@@ -8,9 +8,11 @@ extends Node2D
 signal completed
 signal interrupted
 
-const RING_RADIUS := 9.0
-## 進度環離地的高度（在玩家頭上方）。
-const RING_HEIGHT := 66.0
+const RING_RADIUS := 5.0
+## 進度環放在東西旁邊、玩家的另一側，不擋住臉：牆上的箱子離地多高、頭目身上的點往下多少。
+const RING_SIDE := 20.0
+const RING_BOX_HEIGHT := 26.0
+const RING_BODY_DROP := 6.0
 const INTERRUPTED_TEXT: Dictionary[String, String] = {
 	"ja": "途中で止まった。",
 	"en": "It got interrupted.",
@@ -19,7 +21,7 @@ const INTERRUPTED_TEXT: Dictionary[String, String] = {
 var hold := 1.5
 var reach := Vector2(26, 40)
 var prompt_text := ""
-## 外觀：box＝畫一個牆上的箱子（隔離箱）；none＝只有進度環（掛在頭目身上時）；prop＝場景裡已經有東西，進度環畫在它上面，不發光。
+## 外觀：box＝畫一個牆上的箱子（隔離箱）；none＝只有進度環（掛在頭目身上時）；prop＝場景裡已經有東西，進度環畫在它上面。進度環都不發光。
 const BOX_ART := "res://art/environment/scene_props/basement_door/basement_door__fuse_box.png"
 var _box_art: Texture2D
 var look := "box"
@@ -130,17 +132,18 @@ func _draw() -> void:
 			draw_texture_rect(_box_art, Rect2(Vector2(-10.5, -39.0), Vector2(21.0, 40.5)), false)
 		var lamp := Color(0.35, 0.35, 0.38) if done else (LightKit.glow(Palette.WHITE, 1.8) if enabled else LightKit.glow(Palette.CYAN, 1.2))
 		draw_circle(Vector2(-3.5, -31.5), 1.1, lamp)
-	if look == "prop":
-		if enabled and _progress > 0.0:
-			var above := Vector2(0, -reach.y - 1.0)
-			draw_arc(above, 6.0, 0.0, TAU, 24, Color(0.05, 0.08, 0.11, 0.8), 3.0)
-			draw_arc(above, 6.0, -PI * 0.5, -PI * 0.5 + TAU * progress(), 24, Color(0.75, 0.9, 0.95), 1.6)
-		return
 	if enabled and _progress > 0.0:
-		# 進度環畫在玩家頭上方（不被身體擋住），底下一圈淡色是總長。
-		var center := Vector2(0, -RING_HEIGHT) if look == "box" else Vector2(0, -RING_HEIGHT + 30.0)
-		draw_arc(center, RING_RADIUS, 0.0, TAU, 24, Color(1, 1, 1, 0.25), 2.0)
-		draw_arc(center, RING_RADIUS, -PI * 0.5, -PI * 0.5 + TAU * progress(), 24, LightKit.glow(Palette.WHITE, 2.0), 2.5)
-	elif enabled and look != "box":
+		var at := ring_at()
+		draw_arc(at, RING_RADIUS, 0.0, TAU, 24, Color(0.05, 0.08, 0.11, 0.8), 3.0)
+		draw_arc(at, RING_RADIUS, -PI * 0.5, -PI * 0.5 + TAU * progress(), 24, Color(0.62, 0.74, 0.78), 1.6)
+	elif enabled and look == "none":
 		var pulse := 0.5 + 0.5 * sin(float(Time.get_ticks_msec()) * 0.012)
 		draw_circle(Vector2.ZERO, 1.6 + pulse, Color(LightKit.glow(Palette.WARNING, 1.8), 0.8))
+
+
+## 進度環的位置（相對這個點）。
+func ring_at() -> Vector2:
+	if look == "prop":
+		return Vector2(0.0, -reach.y - 1.0)
+	var away := -1.0 if is_instance_valid(_player) and _player.global_position.x > global_position.x else 1.0
+	return Vector2(away * RING_SIDE, RING_BODY_DROP if look == "none" else -RING_BOX_HEIGHT)

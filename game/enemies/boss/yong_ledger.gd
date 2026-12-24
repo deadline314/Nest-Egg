@@ -15,6 +15,8 @@ const WRITE_REST := 0.05
 const RISE_HEIGHT := 58.0
 const RISE_GAP := Vector2(13.0, 12.0)
 const ROW := 5
+## 在身體和腿（到 3）前面、在前面那隻手（8）後面：掛在腰上看得到整本，不會只露出紙邊。
+const LAYER := 4
 const ART := {"closed": "res://art/props/yong/ledger.png", "open": "res://art/props/yong/ledger_open.png", "torn": "res://art/props/yong/ledger_torn.png"}
 const SLIP := preload("res://art/items/icons/doc_paid_slip_hd.png")
 ## 撕掉一半之後，紙飄到她身後多遠；那一邊沒有這麼寬就都留在他這邊（像素）。
@@ -45,7 +47,6 @@ func setup(boss: YongBoss, p_cap: int, p_page: ProjectileSpec) -> void:
 	for key: String in ART:
 		_art[key] = LitTextures.load_texture(ART[key], Vector2i(96, 112))
 	_boss = boss
-	z_index = 4  # 在身體和腿前面、在前面那隻手（8）後面，掛在腰上才看得到
 	cap = clampi(p_cap, 1, 20)
 	page = p_page
 	top_level = true
@@ -131,6 +132,7 @@ func _physics_process(delta: float) -> void:
 	_rest = maxf(0.0, _rest - delta)
 	_time += delta
 	visible = _boss != null and not _boss.is_dying()
+	z_index = _layer()
 	queue_redraw()
 
 
@@ -167,3 +169,8 @@ func _draw_book() -> void:
 		draw_line(from, top, PAGES.darkened(0.08 * (i % 3)), 0.8)
 		draw_line(top, top + up * 1.3, TAB, 0.8)  # 紙籤頭是紅的
 	draw_set_transform(Vector2.ZERO)
+
+
+## top_level 的節點不跟著阿勇的圖層走，要自己加上他現在的那一層。
+func _layer() -> int:
+	return clampi((_boss.z_index if _boss != null else 0) + LAYER, RenderingServer.CANVAS_ITEM_Z_MIN, RenderingServer.CANVAS_ITEM_Z_MAX)
