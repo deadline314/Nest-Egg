@@ -219,10 +219,18 @@ func _test_burning() -> void:
 		man.status_effects().clear()
 	check(pats.size() == 3 and is_equal_approx(pats[0], stops.stop_time) and pats[1] < pats[0] and pats[2] < pats[1], "拍火一次比一次短：%s" % [pats])
 
+	check(not RainLayer.falls_on(man._center()), "沒有雨就淋不到")
 	var rain := RainLayer.new()
-	RainLayer._falling = null
-	check(not RainLayer.falls_on(man.global_position), "沒有雨就淋不到")
-	rain.free()
+	rain.rain = 1.0
+	_level.add_child(rain)
+	check(RainLayer.falls_on(man._center()), "下雨時站在外面會淋到")
+	man.status_effects().clear()
+	_light(man, plain)
+	await physics_frames(roundi(plain.seconds * 60.0 / StatusEffects.RAIN_SPEED) + 3)
+	check(not man.status_effects().has(HitStatusData.Kind.BURN), "淋雨時火三倍快燒完")
+	rain.queue_free()
+	await physics_frames(2)
+	check(not RainLayer.falls_on(man._center()), "雨停了就淋不到")
 
 	var guarded := DamageInfo.create(1, Combat.Team.PLAYER, &"test", Vector2(100, 0))
 	guarded.status = dragon.at_level(3).status
