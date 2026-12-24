@@ -13,8 +13,12 @@ extends RefCounted
 ##             其他關鍵點速度連續地穿過去。
 ##   feet      踏步（選用）：{front: [開始, 結束, 前後位移], back: [...], settle: 開始收回站姿的進度}；進度 0～1，位移是世界像素（正＝往前），
 ##             踏步期間那隻腳抬起來畫一個弧，其餘時間踩地的腳鎖在地面上（身體被前衝帶走也不跟著滑）；settle 之後兩隻腳一步收回待機站位。
+##   spin      整個人轉一圈（選用，NE-653）：[{t, hip, chest, head 骨盆／胸口／頭轉多少弧度（0＝側面，往負的轉先背對鏡頭，-2π＝轉完一圈）,
+##             weapon 武器比胸口多轉多少}]，3～10 個關鍵點，從 0 開始、停在 0 或 ±2π。path 照「沒有轉身」來寫，畫的時候才一起轉過去。
+##             只有招式組的 flow 是 true 時有效。
 ##   whip_arc  鞭類（選用）：over 從頭頂甩（預設）、under 反手從下方甩。
-##   grip      hands 1＝單手、2＝雙手；選用 shaft_side -1＝桿尾、1＝前手前方，避免不相連握區換邊。
+##   grip      hands 1＝單手、2＝雙手；選用 shaft_side -1＝桿尾、1＝前手前方，避免不相連握區換邊；
+##             選用 free [從, 到]＝這段進度後手放開桿子、單手帶著武器走（兩頭各留一小段放開與抓回）。
 ##   feedback  命中回饋：reaction 敵人的反應輕重（light／heavy，要和 stagger 一致）、low 低頻的悶擊聲、high 高頻的切割或撞擊聲。
 ##
 ## 動作進度（角色姿勢與 path 的 t）：前搖 0～0.4、出招 0.4～0.7、收招 0.7～1（跟隨段在收招的最前面）。
@@ -23,6 +27,8 @@ const FIELDS: PackedStringArray = ["follow", "hits", "body", "path", "grip", "fe
 const REACTIONS: PackedStringArray = ["light", "heavy"]
 const MAX_HITS := 6
 const PATH_KEYS := Vector2i(4, 10)
+const SPIN_KEYS := Vector2i(3, 10)
+const SPIN_FIELDS: PackedStringArray = ["hip", "chest", "head", "weapon"]
 const BODY_LIMITS := {"step": Vector2(-16.0, 24.0), "drop": Vector2(-4.0, 14.0), "twist": Vector2(-0.8, 0.8)}
 const REACH_LIMITS := Vector2(2.0, 14.0)
 const TILT_LIMIT := PI
@@ -33,6 +39,8 @@ const POSES_PATH := "res://art/rigs/action_poses.json"
 const EPSILON := 0.0001
 ## 收回站姿那一步在動作進度的這裡踩回地面。
 const SETTLE_END := 0.95
+## 後手放開與抓回桿子各花多少進度。
+const FREE_BLEND := 0.06
 
 
 ## 跟隨段秒數；沒寫用收招的四成。
@@ -115,6 +123,32 @@ static func path_at(def: Dictionary, progress: float) -> PackedFloat32Array:
 			KeyCurve.sample(curve[1], curve[4], curve[5], progress)])
 
 
+## 轉身在這個動作進度的 (骨盆, 胸口, 頭, 武器比胸口多轉多少)；不轉身的招式是空的。
+static func spin_at(def: Dictionary, progress: float) -> PackedFloat32Array:
+	var spin: Variant = def.get("spin")
+	if not spin is Array or (spin as Array).size() < 2 or progress < 0.0:
+		return PackedFloat32Array()
+	var curve: Array = def.get("_spin_curve", [])
+	if curve.is_empty() or not is_same(curve[0], spin):
+		var times := PackedFloat64Array()
+		var stops := PackedByteArray()
+		curve = [spin]
+		for key: Dictionary in spin:
+			times.append(float(key["t"]))
+			stops.append(1 if bool(key.get("stop", false)) else 0)
+		for field in SPIN_FIELDS:
+			var values := PackedFloat64Array()
+			for key: Dictionary in spin:
+				values.append(float(key.get(field, 0.0)))
+			curve.append(values)
+		curve.append_array([times, stops])
+		def["_spin_curve"] = curve
+	var out := PackedFloat32Array()
+	for i in SPIN_FIELDS.size():
+		out.append(KeyCurve.sample(curve[5], curve[i + 1], curve[6], progress))
+	return out
+
+
 ## 預備姿勢在動作進度的哪裡（起點之後第一個停住的關鍵點）；連段接過來時從這裡開始演。
 static func windup_at(def: Dictionary) -> float:
 	var path: Variant = def.get("path")
@@ -191,6 +225,15 @@ static func hands(def: Dictionary) -> int:
 	return int((grip as Dictionary).get("hands", 1)) if grip is Dictionary else 1
 
 
+## 後手握著桿子幾成（1＝握著、0＝放開）；見 grip.free。
+static func second_hold(def: Dictionary, progress: float) -> float:
+	var grip: Variant = def.get("grip")
+	var free: Variant = (grip as Dictionary).get("free") if grip is Dictionary else null
+	if not free is Array:
+		return 1.0
+	return 1.0 - smoothstep(0.0, FREE_BLEND, minf(progress - float(free[0]), float(free[1]) - progress))
+
+
 static func shaft_side(def: Dictionary) -> int:
 	var grip: Variant = def.get("grip")
 	if not grip is Dictionary or hands(def) != 2:
@@ -240,6 +283,8 @@ static func problems(raw: Dictionary, source: String) -> PackedStringArray:
 		errors.append_array(_path_problems(raw.path, source + "/path"))
 	if raw.has("feet"):
 		errors.append_array(_feet_problems(raw.feet, source + "/feet"))
+	if raw.has("spin"):
+		errors.append_array(_spin_problems(raw.spin, source + "/spin"))
 	if raw.has("whip_arc") and raw.whip_arc not in ["over", "under"]:
 		errors.append(source + "/whip_arc must be over or under")
 	if raw.has("grip"):
@@ -248,10 +293,15 @@ static func problems(raw: Dictionary, source: String) -> PackedStringArray:
 			errors.append(source + "/grip/hands must be 1 or 2")
 		else:
 			for key: Variant in grip:
-				if key not in ["hands", "shaft_side"]:
+				if key not in ["hands", "shaft_side", "free"]:
 					errors.append(source + "/grip has unknown fields")
 			if grip.has("shaft_side") and (int(grip.hands) != 2 or not _number(grip.shaft_side) or float(grip.shaft_side) not in [-1.0, 1.0]):
 				errors.append(source + "/grip/shaft_side must be -1 (tail) or 1 (front) on a two-handed move")
+			if grip.has("free"):
+				var free: Variant = grip.free
+				if int(grip.hands) != 2 or not free is Array or (free as Array).size() != 2 or not _number(free[0]) or not _number(free[1]) \
+						or float(free[0]) < 0.0 or float(free[1]) > 1.0 or float(free[1]) - float(free[0]) < FREE_BLEND * 2.0:
+					errors.append(source + "/grip/free must be [from, to] inside 0-1 and at least %.2f long on a two-handed move" % (FREE_BLEND * 2.0))
 	if raw.has("feedback"):
 		errors.append_array(_feedback_problems(raw.feedback, raw, source + "/feedback"))
 	return errors
@@ -344,6 +394,35 @@ static func _path_problems(value: Variant, source: String) -> PackedStringArray:
 			errors.append(where + "/stop must be true or false")
 	if errors.is_empty() and (absf(float(value[0].t)) > EPSILON or absf(float(value[-1].t) - 1.0) > EPSILON):
 		errors.append(source + " must start at t 0 and end at t 1")
+	return errors
+
+
+static func _spin_problems(value: Variant, source: String) -> PackedStringArray:
+	var errors := PackedStringArray()
+	if not value is Array or (value as Array).size() < SPIN_KEYS.x or (value as Array).size() > SPIN_KEYS.y:
+		return PackedStringArray([source + " must have %d–%d keys" % [SPIN_KEYS.x, SPIN_KEYS.y]])
+	var previous := -1.0
+	for i in (value as Array).size():
+		var key: Variant = value[i]
+		var where := "%s/%d" % [source, i]
+		if not key is Dictionary or not _number(key.get("t")):
+			errors.append(where + " needs a numeric t")
+			continue
+		for field: Variant in key:
+			if field == "stop":
+				if not key.stop is bool:
+					errors.append(where + "/stop must be true or false")
+			elif field != "t" and field not in SPIN_FIELDS:
+				errors.append("%s/%s unknown field" % [where, field])
+			elif not _number(key[field]) or absf(float(key[field])) > TAU + EPSILON:
+				errors.append("%s/%s must be a number within ±2π" % [where, field])
+		if float(key.t) <= previous or float(key.t) < 0.0 or float(key.t) > 1.0:
+			errors.append(where + "/t must increase within 0–1")
+		previous = float(key.t)
+	if errors.is_empty():
+		for field in SPIN_FIELDS:
+			if absf(float(value[0].get(field, 0.0))) > EPSILON or absf(sin(float(value[-1].get(field, 0.0)) * 0.5)) > 0.001:
+				errors.append("%s/%s must start at 0 and end on a whole turn" % [source, field])
 	return errors
 
 

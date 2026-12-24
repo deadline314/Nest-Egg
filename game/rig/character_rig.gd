@@ -580,6 +580,13 @@ func present_turn(delta: float, input: RigInput, kind: StringName, lag := 0.0) -
 	_limbs_wait = false
 
 
+## 招式裡整個人轉一圈（RigTurn.present_spin）：骨架、兩隻手與武器都就位之後呼叫，取代這一格的 present_turn。
+func present_spin(input: RigInput, angles: Vector3) -> void:
+	turn.present_spin(input, angles)
+	refresh_limbs(true)
+	_limbs_wait = false
+
+
 ## 衣服與裝甲都還在身上（轉身的正面圖畫的是穿好的樣子）。
 func wears_everything() -> bool:
 	return _armor_visible == _armor.size()
@@ -601,12 +608,15 @@ func make_turn_art(definition: Variant, where: String) -> Dictionary:
 		return {}
 	var sprites: Array[Sprite2D] = []
 	var scales := PackedFloat32Array()
-	for view: String in ["quarter", "front"]:
+	var hidden: Array[Array] = []  # 每個角度各自藏起來的零件（背面的圖已經畫了馬尾）
+	for view: String in ["quarter", "front", "back"]:
+		hidden.append(hides.duplicate())
 		if not item.has(view):
 			sprites.append(null)
 			scales.append(0.0)
 			continue
 		var art: Dictionary = item[view] if item[view] is Dictionary else {}
+		hidden[-1].append_array(_parts.filter(func(part: CanvasItem) -> bool: return str(part.name) in art.get("hides", [])))
 		var file := where.get_base_dir().path_join(str(art.get("file", "")))
 		var art_scale := float(art.get("texture_scale", _texture_scale))
 		if not ResourceLoader.exists(file) or not is_finite(art_scale) or art_scale <= 0.0:
@@ -628,7 +638,7 @@ func make_turn_art(definition: Variant, where: String) -> Dictionary:
 	for sprite in sprites:
 		if sprite != null:
 			host.add_child(sprite)
-	return {"hides": hides, "sprites": sprites, "scales": scales, "needs_armor": bool(item.get("needs_armor", false)), "fixed": bool(item.get("fixed", false))}
+	return {"hides": hides, "hidden": hidden, "sprites": sprites, "scales": scales, "needs_armor": bool(item.get("needs_armor", false)), "fixed": bool(item.get("fixed", false))}
 
 
 ## 世界座標的手部接觸（ST-10）：包含鏡像、縮放與父節點旋轉；沒有握持變體時接觸點是手腕。

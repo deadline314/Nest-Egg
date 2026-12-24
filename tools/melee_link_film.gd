@@ -1,6 +1,6 @@
 extends ScenarioBase
 ## 近戰連段的連續畫面（NE-237），要 Forward+ 原生視窗：
-##   godot --path . res://tools/melee_link_film.tscn --fixed-fps 60 -- --out=<絕對資料夾> --weapon=blade
+##   godot --path . res://tools/melee_link_film.tscn --fixed-fps 60 -- --out=<絕對資料夾> --weapon=blade [--combo]（只拍一套連段就結束）
 ## 一段實際操作（真的按鍵事件，不直接改招式）：連段打完 → 閃避 → 閃避接攻擊再接連段 → 起跳空中招 → 命中後換槍開火。
 ## 每個物理步存一張 <武器>/f0000.jpg；每一格在做什麼（招式、階段、人在不在地上）寫進 <武器>/steps.json。
 
@@ -15,7 +15,12 @@ const BACKDROP := Color(0.62, 0.68, 0.74)
 const START_TILE := 26.0
 
 var _weapon_id := "blade"
+var _combo_only := false
 var _folder := ""
+## 只拍一套連段時鏡頭拉近幾倍、對準她前方哪裡。
+const COMBO_ZOOM := 1.5
+const COMBO_VIEW := Vector2(46.0, -66.0)
+
 var _frame := 0
 var _steps: Array[Dictionary] = []
 
@@ -26,6 +31,8 @@ func _ready() -> void:
 			out_dir = argument.trim_prefix("--out=").replace("\\", "/")
 		elif argument.begins_with("--weapon="):
 			_weapon_id = argument.trim_prefix("--weapon=")
+		elif argument == "--combo":
+			_combo_only = true
 	if not out_dir.is_absolute_path() or DisplayServer.get_name() == "headless" or not DISTANCES.has(_weapon_id):
 		push_error("[MeleeLinkFilm] 需要原生視窗、--out=<絕對資料夾> 與 --weapon=%s" % "|".join(DISTANCES.keys()))
 		get_tree().quit(2)
@@ -67,10 +74,24 @@ func _run() -> void:
 	enemy.data.move_speed = 0.0
 	enemy.health.setup(999, 0.0)
 	await settle(60)
+	if _combo_only:  # 鏡頭不動、靠近一點，才看得出腳有沒有滑
+		var camera := level.camera
+		camera.set_physics_process(false)
+		camera.zoom *= COMBO_ZOOM
+		camera.offset = Vector2.ZERO
+		camera.global_position = player.global_position + COMBO_VIEW
+		camera.reset_smoothing()
 	await _film(20)
 	for step in MeleeData.set_of(weapon).combo().size():
 		_tap(&"melee")
 		await _film_until_open()
+	if _combo_only:
+		await _film_until(func() -> bool: return not player.melee.is_active(), 90)
+		await _film(40)
+		_save_steps()
+		await finish()
+		get_tree().quit(0)
+		return
 	# 先退開，再閃避回來接攻擊。
 	var set := MeleeData.set_of(weapon)
 	# 閃避剩下的時間不超過前搖時出手，所以前搖越短衝得越遠。
@@ -153,7 +174,7 @@ func _film_until_open() -> void:
 	await _film_until(func() -> bool: return player.melee.phase == MeleeModule.Phase.WINDUP, 40)
 	await _film_until(func() -> bool:
 		return not player.melee.is_active() or (player.melee.phase == MeleeModule.Phase.RECOVERY
-				and player.melee.time >= float(player.melee.attack["cancel_after" if player.melee.landed else "recovery"]) - 0.05), 120)
+				and player.melee.time >= float(player.melee.attack["cancel_after" if player.melee.landed else "recovery"]) - (0.1 if _combo_only else 0.05)), 120)
 
 
 func _film_until(done: Callable, limit: int) -> void:

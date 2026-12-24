@@ -191,7 +191,9 @@ func path_of(def: Dictionary, progress: float) -> PackedFloat32Array:
 
 ## 已經按了下一下、收完就會接的那一招（跟隨段走完才算）；還沒按、連段到底或在空中是空的。只給畫面用。
 func coming_attack() -> Dictionary:
-	if phase != Phase.RECOVERY or commands.remaining() <= 0.0 or index >= chain.size() - 1 or time < MeleeMove.follow(attack) or _is_airborne():
+	# 按得太早、等不到可以接的那一刻就過期的不算，不然會先演下一刀的預備再退回來。
+	var wait := maxf(0.0, float(attack["cancel_after" if landed else "recovery"]) - time) if phase == Phase.RECOVERY else INF
+	if commands.remaining() <= wait or index >= chain.size() - 1 or time < MeleeMove.follow(attack) or _is_airborne():
 		return {}
 	return set_in_use.live_attack(str(chain[index + 1]))
 

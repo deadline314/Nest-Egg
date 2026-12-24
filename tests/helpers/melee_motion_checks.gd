@@ -49,7 +49,7 @@ static func sample(player: Player, phase: String, progress: float, origin: Vecto
 	var palm := rig.bone(&"hand_front").global_transform * rig.hand_grip_offset(&"hand_front")
 	frame["grip_gap"] = snappedf(palm.distance_to(held.hold().origin), 0.01)
 	frame["second_gap"] = -1.0
-	if player.melee.two_handed_now() and held.has_second_grip() and rig.has_bone(&"hand_back"):
+	if player.melee.two_handed_now() and MeleeMove.second_hold(player.melee.attack, player.melee_pose_progress()) >= 1.0 and held.has_second_grip() and rig.has_bone(&"hand_back"):
 		var back := rig.bone(&"hand_back").global_transform * rig.shaft_grip_offset(&"hand_back")
 		var shaft := held.hold()
 		var along := (back - shaft.origin).dot(shaft.x.normalized())
@@ -218,12 +218,18 @@ static func path_stops(attack: Dictionary) -> int:
 	var to := 0.6
 	var steps := 240
 	var speeds: Array[float] = []
-	var last := Vector2.INF
+	var last := Vector3.INF
 	for i in steps + 1:
 		var sample := MeleeMove.path_at(attack, lerpf(from, to, float(i) / steps))
 		var grip := Vector2.from_angle(sample[0]) * sample[1]
 		var tip := grip + Vector2.from_angle(sample[0] + sample[2]) * 10.0
-		var point := Vector2(grip.x + tip.x, grip.y + tip.y)
+		var turn := MeleeMove.spin_at(attack, lerpf(from, to, float(i) / steps))
+		var point := Vector3(grip.x + tip.x, grip.y + tip.y, 0.0)
+		if not turn.is_empty():  # 整圈轉身的招式，手是跟著身體繞過去的
+			var chest := turn[1]
+			var weapon := chest + turn[3]
+			point = Vector3(grip.x * 2.0 * cos(chest) + (tip.x - grip.x) * cos(weapon), grip.y + tip.y,
+					grip.x * 2.0 * sin(chest) + (tip.x - grip.x) * sin(weapon))
 		if last.is_finite():
 			speeds.append(point.distance_to(last))
 		last = point
@@ -265,7 +271,8 @@ static func problems(summary: Dictionary, hits: int, two_handed: bool, hit_range
 		out.append("hand path stops and restarts %d times between the windup apex and contact" % summary["path_stops"])
 	if float(rom.get("hip", 0.0)) < LIMITS["hip_rom"]:
 		out.append("pelvis turns only %.1f°" % float(rom.get("hip", 0.0)))
-	if float(rom.get("head", 0.0)) > float(rom.get("chest", 0.0)) + LIMITS["head_over_chest"]:
+	# 整圈轉身時骨頭在畫面上會左右翻面，角度量不出頭穩不穩（頭本來就要先轉過去找目標）
+	if not bool(summary.get("spins", false)) and float(rom.get("head", 0.0)) > float(rom.get("chest", 0.0)) + LIMITS["head_over_chest"]:
 		out.append("head turns %.1f° against chest %.1f°" % [float(rom.get("head", 0.0)), float(rom.get("chest", 0.0))])
 	if float(summary["slide"]) > LIMITS["slide"]:
 		out.append("planted feet slide %.1f px" % float(summary["slide"]))

@@ -166,6 +166,9 @@ const SECOND_ARM: Array[StringName] = [&"arm_back_upper", &"arm_back_lower", &"h
 const SECOND_RELEASE_SPEED := 10.0
 var _second_pose := PackedFloat32Array([0.0, 0.0, 0.0])
 var _second_hold := 0.0
+## 頭的零件與平常的圖層：手舉過頭時手臂要在頭後面，不擋臉（NE-653）。
+var _head: Node2D
+var _head_layer := 0
 ## 上一格還架著武器；_guard_link 是從架勢直接出的那一招，一律從現在的位置接過去，不先回持武姿勢。
 var _guarded := false
 var _guard_link: Dictionary = {}
@@ -249,7 +252,10 @@ func _ready() -> void:
 	_melee_held.name = "MeleeHeld"
 	_melee_held.setup(self)
 	var front_hand := rig.find_children("hand_front", "Sprite2D", true, false)
-	_melee_held.z_index = (front_hand[0] as CanvasItem).z_index if not front_hand.is_empty() else 10
+	_melee_held.layer = (front_hand[0] as CanvasItem).z_index if not front_hand.is_empty() else 10
+	var head := rig.find_children("head", "Sprite2D", true, false)
+	_head = head[0] if not head.is_empty() else null
+	_head_layer = _head.z_index if _head != null else 0
 	rig.add_child(_melee_held)
 	rig.move_child(_melee_held, 0)
 	for i in 2:
@@ -681,14 +687,18 @@ func _update_melee_path(delta: float) -> PackedFloat32Array:
 		if _input.melee_ready.is_finite():
 			var progress := _input.action_t if _input.melee_flow else player.melee_pose_progress()
 			# 招式路徑的起點與終點就是持武姿勢（NE-488），只在最前與最後一小段淡入淡出：前搖的預備要看得到，不能被淡入吃掉。
-			_input.melee_path_w = smoothstep(0.0, MELEE_PATH_IN, progress) * (1.0 - smoothstep(MELEE_PATH_OUT, 1.0, progress))
+			var opened := 1.0 if _input.melee_flow and _flow.is_linked() else smoothstep(0.0, MELEE_PATH_IN, progress)
+			_input.melee_path_w = opened * (1.0 - smoothstep(MELEE_PATH_OUT, 1.0, progress))
 			if _input.melee_flow:
 				_input.melee_path_w = maxf(_input.melee_path_w, held - delta * MELEE_FLOW_RELEASE)
 			_input.melee_clip_weight = _input.melee_path_w
 	if not path.is_empty():
 		_input.melee_path_angle = path[0]
 		_input.melee_path_reach = path[1]
-		_input.melee_path_weapon = path[0] + path[2]
+		_melee_held.turn = _flow.weapon_turn if _input.melee_flow else 0.0
+		# 手握著的角度照畫面上看到的：武器比胸口多轉了半圈，拳頭也要翻過去。
+		var flat := path[0] + path[2]
+		_input.melee_path_weapon = flat if _melee_held.turn == 0.0 else Vector2(cos(flat) * cos(_melee_held.turn), sin(flat)).angle()
 	_input.melee_body = player.melee.body_now() if player.holds_melee_weapon() and _input.action != &"" else Vector3.ZERO
 	return path
 
@@ -881,7 +891,8 @@ func _physics_process(delta: float) -> void:
 	var melee_path := _update_melee_path(delta)
 	_update_melee_feet(delta)
 	# 雙手武器：另一隻手握的點用上一格武器的位置（武器要等骨架動完才知道在哪）。
-	_input.melee_second = _input.melee_grip and _melee_held.has_second_grip()
+	var second_hold := _second_hand_hold()
+	_input.melee_second = _input.melee_grip and second_hold >= 1.0 and _melee_held.has_second_grip()
 	if _input.melee_second:
 		_input.melee_second_target = rig.to_local(_melee_held.second_grip())
 		_input.melee_second_angle = _melee_held.angle()
@@ -899,8 +910,6 @@ func _physics_process(delta: float) -> void:
 		_weapon_mechanism.hold(locked_back)
 		_weapon_mechanism.show_round(0.0 if _input.dead else charging, player.charged.round_tint())
 	_melee_held.update(delta, melee_path, _input.melee_path_w, _input.melee_ready.z)
-	_record_edge()
-	_record_heat()
 	if _input.melee_second and not _input.shield_forward and (player.melee.two_handed_now() or not player.melee.is_active()):
 		# 雙手招式：武器這一格的位置定了，後手才去握桿（每一格兩隻手都在武器上，不晚一格）。
 		# 長柄武器的後手可以沿著桿子滑：握在桿上離後肩最近、搆得到的那一點（手臂短，伸直刺擊時固定的握點會搆不到）。
@@ -909,8 +918,13 @@ func _physics_process(delta: float) -> void:
 		if rig.place_second_hand(grip, _melee_held.angle()):
 			_melee_held.remember_second_grip(grip)
 			_hold_second_pose()
+	elif second_hold < 1.0 and _input.melee_grip and not _input.shield_forward:
+		_reach_for_shaft(second_hold)
 	_release_second_hand(delta)
+	_keep_face_clear()
 	_present_turn(delta)
+	_record_edge()
+	_record_heat()
 	_input.clear_recoil()
 	_input.hurt = false
 	_input.jumped = false
@@ -920,14 +934,59 @@ func _physics_process(delta: float) -> void:
 	player.melee.after_visible_pose()
 
 
+## 這一格後手握著桿子幾成（招式的 grip.free）。
+func _second_hand_hold() -> float:
+	if not player.melee.is_active():
+		return 1.0
+	return MeleeMove.second_hold(_flow.move, _flow.progress) if _input.melee_flow else MeleeMove.second_hold(player.melee.attack, player.melee_pose_progress())
+
+
+## 後手正在放開或抓回桿子：從骨架自己的手臂往桿上的握點靠過去。
+func _reach_for_shaft(hold: float) -> void:
+	_second_hold = 0.0
+	if hold <= 0.0 or not rig.has_bone(&"hand_back"):
+		return
+	var free: Array[float] = []
+	for name in SECOND_ARM:
+		free.append(rig.bone(name).rotation)
+	var grip := second_grip(rig.bone(&"arm_back_upper").global_position)
+	if not rig.place_second_hand(grip, _melee_held.angle()):
+		return
+	_melee_held.remember_second_grip(grip)
+	for i in SECOND_ARM.size():
+		var bone := rig.bone(SECOND_ARM[i])
+		bone.rotation = lerp_angle(free[i], bone.rotation, hold)
+	rig.refresh_limbs()
+
+
+## 出招時手舉到脖子以上：頭畫在手臂與武器前面。
+func _keep_face_clear() -> void:
+	if _head == null:
+		return
+	var raised := _input.melee_grip and player.melee.is_active() and _flow.spin == Vector3.ZERO \
+			and rig.bone(&"hand_front").global_position.y < rig.bone(&"head").global_position.y
+	_head.z_index = _melee_held.layer + 1 if raised else _head_layer
+
+
 ## 轉身的樣子（NE-590）最後才畫：判定、瞄準與武器都已經在新的方向。
 func _present_turn(delta: float) -> void:
 	if rig.turn == null:
+		_melee_held.follow_turn(delta)
 		return
-	if player.melee.is_active():
-		rig.turn.snap_upper()  # 出招立刻接上，刀不會從轉到一半的手裡揮出去
-	rig.present_turn(delta, _input, _turn_kind(), drawn_offset().x)
+	if _input.melee_flow and _flow.spin != Vector3.ZERO:
+		rig.present_spin(_input, _flow.spin)
+	else:
+		if rig.turn.is_spinning():
+			rig.turn.finish()
+		if player.melee.is_active():
+			rig.turn.snap_upper()  # 出招立刻接上，刀不會從轉到一半的手裡揮出去
+		rig.present_turn(delta, _input, _turn_kind(), drawn_offset().x)
 	_melee_held.follow_turn(delta)
+	if rig.turn.is_spinning() and _input.melee_second:
+		var grip := _melee_held.remembered_second_grip()
+		if grip.is_finite():
+			rig.turn.hold_far_hand(grip)
+			rig.refresh_limbs(true)
 	if rig.turn.unblended:
 		_melee_held.reset_physics_interpolation()
 	elif _second_hold >= 1.0 and _melee_held.turned > SECOND_BLEND_TURN:

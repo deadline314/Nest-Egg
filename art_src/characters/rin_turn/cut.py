@@ -33,6 +33,9 @@ def polygon_mask(shape: tuple[int, int], points: list) -> np.ndarray:
 
 def cut(source: np.ndarray, spec: dict) -> tuple[np.ndarray, list[float]]:
     rgba = source.copy()
+    for patch in spec.get("paint", []):  # 被別的零件擋住的地方補上底色（馬尾後面的外套）
+        x, y = patch["like"]
+        rgba[polygon_mask(rgba.shape[:2], patch["polygon"]) > 127] = [*rgba[y, x, :3], 255]
     alpha = rgba[:, :, 3]
     alpha[alpha < ALPHA_FLOOR] = 0
     mask = polygon_mask(alpha.shape, spec["polygon"])
@@ -102,6 +105,8 @@ def main() -> None:
             name = f"turn_{spec['part']}_{view}"
             Image.fromarray(part).save(GAME / "parts" / f"{name}.png")
             made = {"file": f"parts/{name}.png", "size": [part.shape[1], part.shape[0]], "pivot": [round(p, 2) for p in pivot]}
+            if "hides" in spec:  # 只有這個角度要多藏的零件
+                made["hides"] = spec["hides"]
             if spec.get("flip"):
                 made["flip"] = True
             if spec.get("glow"):

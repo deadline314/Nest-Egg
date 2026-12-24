@@ -6,7 +6,7 @@ extends RefCounted
 
 const FIELDS: PackedStringArray = ["windup", "active", "recovery", "cancel_after", "damage", "range", "advance", "move_scale", "stagger", "impact", "knockback", "event", "trail", "sounds",
 		"shape", "height", "arc_degrees", "min_range", "aim_follow", "sweep", "hitstop", "pose", "impact_fx", "guard_cost",
-		"follow", "hits", "body", "path", "grip", "feedback", "feet", "whip_arc",
+		"follow", "hits", "body", "path", "grip", "feedback", "feet", "spin", "whip_arc", "contact_span",
 		"evade_after", "evade_windup", "lift", "plunge"]  # 最後一行是 NE-277 的完整招式欄位（feet 是 NE-488 的踏步，選用），說明見 MeleeMove；其後是取消與空中（見 _link_field_problems）
 ## Broad authoring bounds, preserving every existing attack's balance values.
 const COMBO_WINDOW_MAX := 2.0
@@ -130,9 +130,10 @@ func ready_pose() -> Vector3:
 
 ## Visible damaging portion along the weapon's local x axis, in world pixels from the grip.
 ## Optional for data-only/fallback weapons; a soft whip uses its actual whole rope instead.
-func contact_span() -> Vector2:
+## 招式可以自己寫一段（def）：錘從頭頂砸下來時，近身的人是被柄打到的。
+func contact_span(def: Dictionary = {}) -> Vector2:
 	_ensure_loaded()
-	var span: Variant = _data.get("contact_span")
+	var span: Variant = def.get("contact_span", _data.get("contact_span"))
 	return Vector2(float(span[0]), float(span[1])) if span != null else Vector2(-512.0, 512.0)
 
 
@@ -234,12 +235,7 @@ static func definition_problems(raw: Variant, source: String) -> PackedStringArr
 		var sounds: Variant = raw["guard_sounds"]
 		if not sounds is Dictionary or sounds.size() != 2 or not sounds.get("block") is String or not sounds.get("parry") is String:
 			errors.append(source + "/guard_sounds must have exactly block and parry as sound names")
-	if raw.has("contact_span"):
-		var span: Variant = raw["contact_span"]
-		if not span is Array or span.size() != 2 or not _number(span[0]) or not _number(span[1]):
-			errors.append(source + "/contact_span must contain two finite numbers")
-		elif float(span[0]) >= float(span[1]) or absf(float(span[0])) > 512.0 or absf(float(span[1])) > 512.0:
-			errors.append(source + "/contact_span must be increasing within [-512,512]")
+	errors.append_array(_span_problems(raw, source))
 	var attacks: Dictionary = raw.attacks
 	var combo: Variant = raw.get("combo")
 	if not combo is Array or combo.is_empty():
@@ -403,6 +399,17 @@ static func _number(value: Variant) -> bool:
 	return typeof(value) in [TYPE_INT, TYPE_FLOAT] and is_finite(float(value))
 
 
+static func _span_problems(raw: Dictionary, source: String) -> PackedStringArray:
+	var errors := PackedStringArray()
+	if raw.has("contact_span"):
+		var span: Variant = raw["contact_span"]
+		if not span is Array or span.size() != 2 or not _number(span[0]) or not _number(span[1]):
+			errors.append(source + "/contact_span must contain two finite numbers")
+		elif float(span[0]) >= float(span[1]) or absf(float(span[0])) > 512.0 or absf(float(span[1])) > 512.0:
+			errors.append(source + "/contact_span must be increasing within [-512,512]")
+	return errors
+
+
 static func _attack_problems(raw: Variant, source: String) -> PackedStringArray:
 	var errors := PackedStringArray()
 	if not raw is Dictionary:
@@ -410,6 +417,7 @@ static func _attack_problems(raw: Variant, source: String) -> PackedStringArray:
 	for key: Variant in raw:
 		if not key is String or (not FIELDS.has(key) and not key.begins_with("_")):
 			errors.append("%s/%s unknown field" % [source, key])
+	errors.append_array(_span_problems(raw, source))
 	var d := DEFAULT_ATTACK.duplicate(true)
 	d.merge(raw, true)
 	for field: String in ["windup", "active", "recovery", "cancel_after", "damage", "range", "advance", "move_scale", "stagger", "impact", "height", "arc_degrees", "min_range", "hitstop", "guard_cost"]:

@@ -13,6 +13,7 @@
  "flow": true,
  "combo": [
   "smash",
+  "whirl",
   "slam"
  ],
  "combo_window": 0.6,
@@ -107,8 +108,8 @@
    "recovery": 0.5,
    "cancel_after": 0.28,
    "damage": 6,
-   "range": 38,
-   "advance": 40,
+   "range": 42,
+   "advance": 180,
    "move_scale": 0.15,
    "stagger": 3,
    "impact": 12.0,
@@ -161,56 +162,193 @@
      "stop": true
     },
     {
+     "t": 0.16,
+     "angle": 1.6,
+     "reach": 4.6,
+     "tilt": -0.25
+    },
+    {
      "t": 0.29,
-     "angle": -1.2,
+     "angle": 2.3,
+     "reach": 13.0,
+     "tilt": 0.12,
+     "stop": true
+    },
+    {
+     "t": 0.385,
+     "angle": 2.05,
+     "reach": 11.5,
+     "tilt": 0.15
+    },
+    {
+     "t": 0.42,
+     "angle": 1.2,
      "reach": 8.5,
-     "tilt": -2.28,
-     "stop": true
+     "tilt": 0.3
     },
     {
-     "t": 0.345,
-     "angle": -1.3,
-     "reach": 8.7,
-     "tilt": -2.3,
-     "stop": true
+     "t": 0.47,
+     "angle": 0.35,
+     "reach": 9,
+     "tilt": -0.6
     },
     {
-     "t": 0.39,
+     "t": 0.6,
      "angle": -1.15,
-     "reach": 9.0,
-     "tilt": -1.6
-    },
-    {
-     "t": 0.415,
-     "angle": -1.0,
-     "reach": 9.0,
-     "tilt": -0.75
-    },
-    {
-     "t": 0.48,
-     "angle": 0.2,
      "reach": 8.6,
-     "tilt": 0.4
+     "tilt": -0.5
     },
     {
-     "t": 0.58,
-     "angle": 0.32,
-     "reach": 8.2,
-     "tilt": 0.88
-    },
-    {
-     "t": 0.78,
-     "angle": 0.4,
-     "reach": 10.6,
-     "tilt": 0.9,
+     "t": 0.84,
+     "angle": -1.35,
+     "reach": 11.8,
+     "tilt": -1.5,
      "stop": true
     },
     {
      "t": 0.92,
-     "angle": 1.24,
-     "reach": 12.2,
-     "tilt": -2.14,
+     "angle": 0.2,
+     "reach": 11.8,
+     "tilt": -1.7
+    },
+    {
+     "t": 1,
+     "angle": 1.326,
+     "reach": 12.37,
+     "tilt": -2.076,
      "stop": true
+    }
+   ],
+   "grip": {
+    "hands": 2,
+    "free": [
+     0.04,
+     0.44
+    ]
+   },
+   "feedback": {
+    "reaction": "heavy",
+    "low": "melee_low_heavy",
+    "high": "melee_maul_hit"
+   },
+   "feet": {
+    "front": [
+     0.08,
+     0.31,
+     11.0
+    ],
+    "settle": 0.88
+   },
+   "evade_after": 0.3
+  },
+  "whirl": {
+   "windup": 0.36,
+   "active": 0.14,
+   "recovery": 0.5,
+   "cancel_after": 0.3,
+   "damage": 7,
+   "range": 44,
+   "advance": 150,
+   "move_scale": 0.15,
+   "stagger": 3,
+   "impact": 12.0,
+   "knockback": [
+    220,
+    -90
+   ],
+   "event": "player_melee_heavy",
+   "shape": "box",
+   "height": 40,
+   "arc_degrees": 120,
+   "min_range": 0,
+   "aim_follow": false,
+   "sweep": true,
+   "hitstop": 0.08,
+   "pose": "hydraulic_maul_whirl",
+   "trail": {
+    "radius": 32,
+    "arc": 170,
+    "life": 0.1,
+    "width": 2.0,
+    "brightness": 1.0,
+    "afterimage": false,
+    "color": "#ffd24a",
+    "style": "arc"
+   },
+   "sounds": {
+    "swing": "melee_maul_swing_first",
+    "hit": "melee_maul_hit"
+   },
+   "impact_fx": "crush",
+   "follow": 0.2,
+   "hits": [
+    {
+     "at": 0.0,
+     "length": 0.14
+    }
+   ],
+   "body": {
+    "step": 0,
+    "drop": 0,
+    "twist": 0
+   },
+   "path": [
+    {
+     "t": 0,
+     "angle": 1.326,
+     "reach": 12.37,
+     "tilt": -2.076,
+     "stop": true
+    },
+    {
+     "t": 0.08,
+     "angle": -1.35,
+     "reach": 12.6,
+     "tilt": 0.96,
+     "stop": true
+    },
+    {
+     "t": 0.15,
+     "angle": -0.9,
+     "reach": 13.2,
+     "tilt": 0.65
+    },
+    {
+     "t": 0.22,
+     "angle": 0.1,
+     "reach": 13.4,
+     "tilt": -0.15
+    },
+    {
+     "t": 0.36,
+     "angle": 0.4,
+     "reach": 13.4,
+     "tilt": -0.2
+    },
+    {
+     "t": 0.44,
+     "angle": 0.35,
+     "reach": 9,
+     "tilt": -0.3
+    },
+    {
+     "t": 0.56,
+     "angle": 0.5,
+     "reach": 9.5,
+     "tilt": -0.2
+    },
+    {
+     "t": 0.76,
+     "angle": 0.95,
+     "reach": 10,
+     "tilt": 0.0,
+     "stop": true
+    },
+    {
+     "t": 0.9,
+     "angle": 1.1,
+     "reach": 12.6,
+     "tilt": -1.1
     },
     {
      "t": 1,
@@ -229,14 +367,88 @@
     "high": "melee_maul_hit"
    },
    "feet": {
-    "front": [
-     0.36,
-     0.5,
-     6.0
+    "back": [
+     0.1,
+     0.26,
+     10.0
     ],
-    "settle": 0.84
+    "front": [
+     0.28,
+     0.42,
+     5.0
+    ],
+    "settle": 0.88
    },
-   "evade_after": 0.3
+   "evade_after": 0.32,
+   "spin": [
+    {
+     "t": 0,
+     "hip": 0,
+     "chest": 0,
+     "head": 0,
+     "weapon": 0,
+     "stop": true
+    },
+    {
+     "t": 0.08,
+     "hip": 0,
+     "chest": 0,
+     "head": 0,
+     "weapon": -3.142,
+     "stop": true
+    },
+    {
+     "t": 0.16,
+     "hip": -0.5,
+     "chest": -0.6,
+     "head": -1.0,
+     "weapon": -2.5
+    },
+    {
+     "t": 0.24,
+     "hip": -1.7,
+     "chest": -1.5,
+     "head": -2.4,
+     "weapon": -1.6
+    },
+    {
+     "t": 0.33,
+     "hip": -3.3,
+     "chest": -3.0,
+     "head": -3.8,
+     "weapon": -0.3
+    },
+    {
+     "t": 0.4,
+     "hip": -4.6,
+     "chest": -4.2,
+     "head": -5.0,
+     "weapon": -0.25
+    },
+    {
+     "t": 0.46,
+     "hip": -5.9,
+     "chest": -5.75,
+     "head": -6.1,
+     "weapon": -0.2
+    },
+    {
+     "t": 0.52,
+     "hip": -6.283,
+     "chest": -6.283,
+     "head": -6.283,
+     "weapon": 0,
+     "stop": true
+    },
+    {
+     "t": 1,
+     "hip": -6.283,
+     "chest": -6.283,
+     "head": -6.283,
+     "weapon": 0,
+     "stop": true
+    }
+   ]
   },
   "slam": {
    "windup": 0.4,
@@ -244,8 +456,8 @@
    "recovery": 0.62,
    "cancel_after": 0.62,
    "damage": 8,
-   "range": 42,
-   "advance": 30,
+   "range": 46,
+   "advance": 155,
    "move_scale": 0.1,
    "stagger": 3,
    "impact": 14.0,
@@ -292,61 +504,61 @@
    "path": [
     {
      "t": 0,
-     "angle": 1.326,
+     "angle": -4.957,
      "reach": 12.37,
      "tilt": -2.076,
      "stop": true
     },
     {
-     "t": 0.28,
-     "angle": 1.22,
-     "reach": 8.2,
-     "tilt": 1.53,
+     "t": 0.04,
+     "angle": -5.2,
+     "reach": 13,
+     "tilt": 0.1,
      "stop": true
     },
     {
-     "t": 0.345,
-     "angle": 1.36,
-     "reach": 7.9,
-     "tilt": 1.74,
+     "t": 0.15,
+     "angle": -4.08,
+     "reach": 13,
+     "tilt": 0.58
+    },
+    {
+     "t": 0.22,
+     "angle": -3.7,
+     "reach": 13,
+     "tilt": 0.7
+    },
+    {
+     "t": 0.33,
+     "angle": -1.65,
+     "reach": 13.3,
+     "tilt": -0.75,
      "stop": true
     },
     {
-     "t": 0.39,
-     "angle": 1.3,
-     "reach": 7.6,
-     "tilt": 1.1
+     "t": 0.42,
+     "angle": -0.9,
+     "reach": 11.5,
+     "tilt": -0.45
     },
     {
-     "t": 0.415,
-     "angle": 1.2,
-     "reach": 7.8,
-     "tilt": 0.4
+     "t": 0.475,
+     "angle": 0.66,
+     "reach": 9,
+     "tilt": 0.34
     },
     {
-     "t": 0.47,
-     "angle": 0.4,
-     "reach": 12.5,
-     "tilt": -0.3
-    },
-    {
-     "t": 0.58,
-     "angle": -0.1,
-     "reach": 12.5,
-     "tilt": -0.4
+     "t": 0.54,
+     "angle": 0.62,
+     "reach": 9.5,
+     "tilt": 0.38,
+     "stop": true
     },
     {
      "t": 0.78,
-     "angle": -0.72,
-     "reach": 10.4,
-     "tilt": -0.93,
-     "stop": true
-    },
-    {
-     "t": 0.92,
-     "angle": 1.2,
-     "reach": 12.1,
-     "tilt": -1.8,
+     "angle": 0.62,
+     "reach": 9.5,
+     "tilt": 0.38,
      "stop": true
     },
     {
@@ -358,7 +570,11 @@
     }
    ],
    "grip": {
-    "hands": 2
+    "hands": 2,
+    "free": [
+     0.06,
+     0.43
+    ]
    },
    "feedback": {
     "reaction": "heavy",
@@ -366,14 +582,18 @@
     "high": "melee_maul_hit_heavy"
    },
    "feet": {
-    "back": [
-     0.4,
-     0.6,
-     5.0
+    "front": [
+     0.2,
+     0.43,
+     7.0
     ],
-    "settle": 0.84
+    "settle": 0.88
    },
-   "evade_after": 0.4
+   "evade_after": 0.4,
+   "contact_span": [
+    -10,
+    28
+   ]
   },
   "crush": {
    "windup": 0.52,

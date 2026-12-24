@@ -31,6 +31,8 @@ const DEFAULTS := {
 	## 離正側面幾度以上換斜前方的圖、幾度以上換正面的圖。
 	"quarter_from": 17.0,
 	"front_from": 60.0,
+	## 背對鏡頭轉過側面幾度以上換背面的圖；沒有背面圖就用側面圖收窄帶過。
+	"back_from": 40.0,
 	"foot_min_width": 0.5,
 	"weapon_min_length": 0.34,
 	## 沒有正面圖的角色：轉到正面時，頭與軀幹收窄到幾成、整個人暗到幾成（只有幾格，換邊那一格才不會跳）。
@@ -45,6 +47,9 @@ const LAYER_SWAP_FROM := 0.3
 const LEG_REACH := 0.985
 const LEGS := 0
 const FAR_HAND := 1
+const ARMS := 2
+## 背對鏡頭時，胸前的手臂與武器往後挪這麼多層，被身體擋住（兩條腿之間還看得到）。
+const BEHIND_BODY := 11
 const MAX_EXTRA_DROP := 5.0
 ## 正面的靴筒跟著小腿斜幾成、最多多斜（每高 1 往旁邊多少）。
 const BOOT_LEAN := 0.7
@@ -122,12 +127,14 @@ var _tuck := 0.0
 var _root_x := 0.0
 var _begin_root_x := 0.0
 var _facing := 0
+var _spinning := false
 
 ## 腿的圖層對調：前半圈，轉身後的前腿還在遠的那一側。[零件, 平常的 z, 對調的 z]
 var _leg_layers: Array[Array] = []
 var _far_hand_layers: Array[Array] = []
-## 這兩組圖層現在有沒有對調。
-var _moved := PackedByteArray([0, 0])
+var _arm_layers: Array[Array] = []
+## 這幾組圖層現在有沒有對調。
+var _moved := PackedByteArray([0, 0, 0])
 var _holster: Array[Node2D] = []
 var _holster_rest: Array[Transform2D] = []
 var _art: Array[Dictionary] = []
@@ -137,7 +144,8 @@ var _chest := -1
 var _hand_back := -1
 ## [上臂, 前臂, 手]，前後各一條。
 var _arms: Array[PackedInt32Array] = []
-## 沒有正面圖時要收窄的頭與軀幹；有圖的角色是空的。
+var _has_back := false
+## 沒有正面圖（或轉到背面卻沒有背面圖）時要收窄的頭與軀幹；圖都有的角色是空的。
 var _narrowed: Array[Vector2] = []
 
 
@@ -186,7 +194,8 @@ func _init(rig: CharacterRig) -> void:
 	_hand_back = _names.find(&"hand_back")
 	_collect_layers()
 	_load_art(path)
-	if _art.is_empty():
+	_has_back = _art.any(func(entry: Dictionary) -> bool: return (entry["sprites"] as Array).size() > 2 and entry["sprites"][2] != null)
+	if not _has_back:
 		var narrow: Dictionary = _spec["narrow"]
 		for i in _names.size():
 			if i == _hip or i == _chest or _groups[i] == Group.HEAD:
@@ -211,6 +220,20 @@ func upper_turning() -> bool:
 ## 上半身的畫面橫向比例（1＝已經朝向新的方向，-1＝還是原本的方向）；手上的近戰武器跟著它轉。
 func upper_width() -> float:
 	return cos(_angle[Group.CHEST]) if _applied else 1.0
+
+
+func upper_angle() -> float:
+	return _angle[Group.CHEST] if _applied else 0.0
+
+
+## 正在演招式裡的整圈轉身（present_spin）。
+func is_spinning() -> bool:
+	return _spinning and _applied
+
+
+## 招式裡轉到背對鏡頭：看得到背，胸前的手與武器被身體擋住。
+func faces_away() -> bool:
+	return is_spinning() and _art_index(_angle[Group.CHEST]) == 2
 
 
 ## 上半身往面向傾了幾弧度（急轉）；手上的近戰武器跟著它轉。
@@ -244,13 +267,37 @@ func present_spin(input: RigInput, angles: Vector3) -> void:
 	_tuck = 0.0
 	_brakes = false
 	_hip_side = 1.0
+	_spinning = true
 	if is_active():
 		_project(input)
+	# 零件左右翻面時座標變號，不能和上一格補間
+	_was_applied = true
+	unblended = true
+	_rig.reset_physics_interpolation()
+
+
+## 整圈轉身時，遠的那隻手握回桿子上的這一點（世界座標）：武器比胸口多轉的部分，投影時還不知道。present_spin 與武器都畫好之後呼叫。
+func hold_far_hand(point: Vector2) -> void:
+	if not is_spinning() or _arms.size() != 2 or _arms[1][2] != _hand_back:
+		return
+	var arm := _arms[1]
+	var shoulder := _shown[arm[0]].origin
+	var hand := _rig.to_local(point) - _shown[arm[2]].basis_xform(_rig.shaft_grip_offset(&"hand_back"))
+	var length := _spans[arm[1]] + _spans[arm[2]]
+	hand = shoulder + (hand - shoulder).limit_length(length)
+	var bend := sqrt(maxf(0.0, length * length - hand.distance_squared_to(shoulder))) * 0.5
+	_shown[arm[1]].origin = (shoulder + hand) * 0.5 + Vector2(0.0, bend * 0.6)  # 手肘朝下垂，另一部分彎曲朝著鏡頭
+	_shown[arm[2]].origin = hand
+	_aim_bone(arm[0], _shown[arm[1]].origin, _spans[arm[1]])
+	_aim_bone(arm[1], hand, _spans[arm[2]])
+	for i in arm:
+		_bones[i].transform = _shown[_parents[i]].affine_inverse() * _shown[i]
 
 
 ## 整個到位（衝刺、受傷、死亡、過場接手）。
 func finish() -> void:
 	restore()
+	_spinning = false
 	_starting = false
 	_angle.fill(0.0)
 	_leg_time = _leg_length
@@ -271,6 +318,7 @@ func restore() -> void:
 		_bones[_hip].modulate = Color.WHITE
 	_move_layers(LEGS, false)
 	_move_layers(FAR_HAND, false)
+	_move_layers(ARMS, false)
 	for i in _holster.size():
 		_holster[i].transform = _holster_rest[i]
 	for entry in _art:
@@ -441,17 +489,20 @@ func _project(input: RigInput) -> void:
 		else:
 			_holster[i].transform = _holster_rest[i]
 	_move_layers(FAR_HAND, _far_arm_in_front(input))
+	_move_layers(ARMS, faces_away())
 	for entry in _art:
 		_show_art(entry, _art_index(_angle[int(entry["group"])]))
 
 
 ## 沒有正面圖的頭與軀幹：越朝鏡頭越窄、越暗。
 func _narrow_trunk() -> void:
+	if not _art.is_empty() and _sin[Group.CHEST] >= 0.0:
+		return
 	for entry in _narrowed:
 		var i := int(entry.x)
 		_shown[i].x *= lerpf(entry.y, 1.0, absf(cos(_angle[_groups[i]])))
 	if not _narrowed.is_empty():
-		var light := lerpf(1.0, float(_spec["shade"]), sin(_angle[Group.CHEST]))
+		var light := lerpf(1.0, float(_spec["shade"]), absf(sin(_angle[Group.CHEST])))
 		_bones[_hip].modulate = Color(light, light, light)
 
 
@@ -686,6 +737,11 @@ func _collect_layers() -> void:
 	var back_top := -100
 	for i in _bones.size():
 		var name := String(_names[i])
+		if name.begins_with("arm_front") or name == "hand_front":
+			for child in _bones[i].get_children():
+				if child is Node2D and not child is Bone2D:
+					_arm_layers.append([child, child.z_index, child.z_index - BEHIND_BODY])
+			continue
 		if not (name.begins_with("leg_") or name.begins_with("foot_") or name == "arm_back_lower" or name == "hand_back"):
 			continue
 		for child in _bones[i].get_children():
@@ -714,7 +770,7 @@ func _move_layers(which: int, moved: bool) -> void:
 	if _moved[which] == int(moved):
 		return
 	_moved[which] = int(moved)
-	for entry in _leg_layers if which == LEGS else _far_hand_layers:
+	for entry in ([_leg_layers, _far_hand_layers, _arm_layers] as Array[Array])[which]:
 		(entry[0] as Node2D).z_index = int(entry[2] if moved else entry[1])
 
 
@@ -725,15 +781,17 @@ func _holds_with_far_hand(input: RigInput) -> bool:
 ## 遠的那隻手伸在胸前時，轉到正面會在身體前面。
 func _far_arm_in_front(input: RigInput) -> bool:
 	var a := _angle[Group.CHEST]
-	if a <= 0.0 or _hand_back < 0 or _chest < 0 or not _holds_with_far_hand(input):
+	if sin(a) <= 0.0 or _hand_back < 0 or _chest < 0 or not _holds_with_far_hand(input):
 		return false
 	var ahead := _flat[_hand_back].origin.x - _flat[_chest].origin.x
 	return ahead * sin(a) - absf(cos(a)) * float((_spec["depth"] as Dictionary)["shoulder"]) > FRONT_MARGIN
 
 
-## -1＝側面原圖、0＝斜前方、1＝正面。
+## -1＝側面原圖、0＝斜前方、1＝正面、2＝背面。
 func _art_index(angle: float) -> int:
-	var off_side := 90.0 - absf(rad_to_deg(absf(angle)) - 90.0)
+	var off_side := rad_to_deg(absf(asin(sin(angle))))
+	if sin(angle) < 0.0:  # 背對鏡頭（只有招式裡整圈的轉身會到）
+		return 2 if off_side >= float(_spec["back_from"]) else -1
 	if off_side >= float(_spec["front_from"]):
 		return 1
 	return 0 if off_side >= float(_spec["quarter_from"]) else -1
@@ -741,24 +799,25 @@ func _art_index(angle: float) -> int:
 
 func _show_art(entry: Dictionary, index: int) -> void:
 	var sprites: Array = entry["sprites"]
-	var chosen: Sprite2D = sprites[index] if index >= 0 else null
+	var chosen: Sprite2D = sprites[index] if index >= 0 and index < sprites.size() else null
 	if chosen != null and bool(entry["needs_armor"]) and not _rig.wears_everything():
 		chosen = null  # 衣服掉了或外套脫了：正面圖上的衣服不對，只用厚度位移
 	if chosen == entry["shown"]:
 		if chosen != null:
 			_match(entry, chosen, index)
 		return
-	var hides: Array = entry["hides"]
+	var was: Dictionary = entry["was"]
 	if entry["shown"] != null:
 		(entry["shown"] as Sprite2D).visible = false
-		for i in hides.size():
-			(hides[i] as CanvasItem).visible = bool(entry["was"][i])
+		for part: CanvasItem in was:
+			part.visible = was[part]
+		was.clear()
 	entry["shown"] = chosen
 	if chosen == null:
 		return
-	for i in hides.size():
-		entry["was"][i] = (hides[i] as CanvasItem).visible
-		(hides[i] as CanvasItem).visible = false
+	for part: CanvasItem in entry["hidden"][index]:
+		was[part] = part.visible
+		part.visible = false
 	chosen.visible = true
 	_match(entry, chosen, index)
 
@@ -772,7 +831,7 @@ func _match(entry: Dictionary, sprite: Sprite2D, index: int) -> void:
 	var bone := _shown[int(entry["bone"])]
 	var size := float(entry["scales"][index])
 	var side := signf(bone.determinant())  # 圖本身已經畫成轉過去的樣子，只決定左右，不再壓扁
-	if index == 1:
+	if index >= 1:
 		side = float(_facing) if entry["fixed"] else _hip_side
 	if entry["fixed"]:
 		sprite.scale.x = size * side * signf(bone.determinant()) / maxf(bone.x.length(), 0.01)
@@ -797,8 +856,7 @@ func _load_art(path: String) -> void:
 		# 骨盆的圖和軀幹同時換，腰上下才是同一個角度。
 		entry["group"] = Group.CHEST if entry["fixed"] and _groups[entry["bone"]] == Group.HIP else _groups[entry["bone"]]
 		entry["shown"] = null
-		entry["was"] = []
-		(entry["was"] as Array).resize((entry["hides"] as Array).size())
+		entry["was"] = {}
 		_art.append(entry)
 
 

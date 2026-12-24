@@ -105,7 +105,7 @@ static func _rin_emitters(s: TestSuite, rig: CharacterRig) -> void:
 			if glow != null and glow.texture.resource_path.contains("turn_%s_" % part):
 				turned += 1
 				s.check(is_equal_approx(glow.self_modulate.r, CharacterRig.GLOW_INTENSITY * float(gains[StringName("armor_" + part)])), "lighting: %s keeps the side view's glow while turning" % node.name)
-	s.check(turned == 4, "lighting: all four turned pictures of the torso and the hips are checked (%d)" % turned)
+	s.check(turned == 5, "lighting: all five glowing turned pictures of the torso and the hips are checked (%d)" % turned)
 	for invalid: Variant in ["1.2", INF, NAN, -1, 1.51]:
 		s.check(rig._texture_glow_gain(invalid, "test") == 1.0, "lighting: invalid glow gain retains the legacy default")
 

@@ -295,7 +295,9 @@ func _test_step_counts() -> void:
 		hardest = id if float(impact[id]) > float(impact[hardest]) else hardest
 	for id in WEAPONS:
 		check(int(steps[fastest]) >= int(steps[id]), "the fastest weapon (%s) has at least as many follow-ups as %s (%d vs %d)" % [fastest, id, steps[fastest], steps[id]])
-	check(int(steps[hardest]) < int(steps[fastest]), "the hardest-hitting weapon (%s) has fewer steps than the fastest (%d vs %d)" % [hardest, steps[hardest], steps[fastest]])
+	# 大錘是拖行上撩、整圈橫掃、翻身砸地三招再加尾招（NE-653），靠每一招的時間拉開節奏，不靠招數。
+	check(int(steps[hardest]) <= int(steps[fastest]), "the hardest-hitting weapon (%s) has no more steps than the fastest (%d vs %d)" % [hardest, steps[hardest], steps[fastest]])
+	check(float(windup[hardest]) >= float(windup[fastest]) * 3.0, "the hardest-hitting weapon (%s) winds up at least three times as long as the fastest (%.2f vs %.2f)" % [hardest, windup[hardest], windup[fastest]])
 
 
 ## 每一招（含付費尾招）都有自己的角色動作，關鍵格對齊招式三段：前搖結束（0.4）、出招結束（0.7）、收招結束（1.0），
@@ -811,7 +813,32 @@ func _test_combo_flow() -> void:
 	check(trace[0][0] == 2 and not trace[0][1], "熱刃連按三下，刀不回持刀姿勢就接下一刀：%s" % [trace[0]])
 	check(trace[1][0] == 0 and trace[1][1], "熱刃只按一下，收招會走完回到持刀姿勢：%s" % [trace[1]])
 	check(trace[0][2] < 0.9, "熱刃接刀的時候刀不跳格（一格最多轉 %.2f 弧度）" % trace[0][2])
+	_test_link_turns(_arm("melee_maul").melee)
 	await end_level(level)
+
+
+## 大錘接第三招前一刻才按：上一格剛換招、下一格又換一次，錘子不能多轉整圈。
+func _test_link_turns(melee: MeleeModule) -> void:
+	var moves := MeleeData.set_of(_weapon("melee_maul"))
+	var flow := MeleeFlow.new()
+	flow.move = moves.attack("whirl")
+	flow._offset = Vector3.ZERO
+	for i in 3:
+		flow.progress = 0.8 + i * 0.01
+		flow.path(melee, 1.0 / 60.0)
+	flow.move = moves.attack("slam")
+	flow._linked = true
+	var swept := 0.0
+	var last := flow._shown.x
+	for i in 25:
+		flow.progress = lerpf(0.0, 0.4, i / 24.0)
+		if i < 2:
+			flow._offset = Vector3.INF
+		flow.path(melee, 1.0 / 60.0)
+		if i > 0:
+			swept += absf(flow._shown.x - last)
+		last = flow._shown.x
+	check(swept < TAU, "大錘接第三招時手臂不多繞圈（共掃過 %.1f 弧度）" % swept)
 
 
 ## 熱刃砍在不同東西上（NE-597）：硬的把刀彈回來、軟的咬住，傷害與時間不變；刀光從蓄力的位置就看得到；砍到牆一招一次。
@@ -889,7 +916,7 @@ func _test_optional_tails() -> void:
 	var player := _arm("melee_maul")
 	Progression.add_credits(1000)
 	Progression.buy_upgrade(player.loadout.active_weapon(), Progression.find_upgrade(&"technique_maul"))
-	for step in 2:
+	for step in MeleeData.set_of(player.loadout.active_weapon()).combo().size():
 		player._try_melee()
 		await _finish_swing(player)
 	player.guard = 29.0
@@ -1799,6 +1826,7 @@ func _motion_trace(id: String, set: MeleeSet, move: String, facing: int, negativ
 	_aim(player, Vector2.RIGHT)
 	var summary := MeleeMotionChecks.summarize(frames)
 	summary["path_stops"] = MeleeMotionChecks.path_stops(attack)
+	summary["spins"] = attack.has("spin")
 	if attack.has("lift"):
 		summary["sink"] = 0.0  # 輕武器的空中招在這裡是站著量的，砍到腳下是本來的動作；落地才砸的招照樣檢查
 	return MeleeMotionChecks.problems(summary, MeleeMove.hits(attack).size(), MeleeMove.hands(attack) == 2, float(attack["range"]),

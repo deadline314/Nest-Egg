@@ -28,6 +28,21 @@
           70.0,
           232.0
         ]
+      },
+      "back": {
+        "file": "parts/turn_head_back.png",
+        "size": [
+          137,
+          379
+        ],
+        "pivot": [
+          70.0,
+          224.0
+        ],
+        "hides": [
+          "hair_back_1",
+          "hair_back_2"
+        ]
       }
     },
     {
@@ -64,6 +79,17 @@
         ],
         "glow": "parts/turn_torso_front_glow.png",
         "glow_gain": 0.69
+      },
+      "back": {
+        "file": "parts/turn_torso_back.png",
+        "size": [
+          281,
+          331
+        ],
+        "pivot": [
+          140.0,
+          348.74
+        ]
       }
     },
     {
@@ -98,6 +124,19 @@
         ],
         "glow": "parts/turn_pelvis_front_glow.png",
         "glow_gain": 0.89
+      },
+      "back": {
+        "file": "parts/turn_pelvis_back.png",
+        "size": [
+          279,
+          219
+        ],
+        "pivot": [
+          140.0,
+          167.0
+        ],
+        "glow": "parts/turn_pelvis_back_glow.png",
+        "glow_gain": 0.89
       }
     },
     {
@@ -130,6 +169,18 @@
           131.0
         ],
         "glow": "parts/turn_foot_front_glow.png"
+      },
+      "back": {
+        "file": "parts/turn_foot_back.png",
+        "size": [
+          96,
+          270
+        ],
+        "pivot": [
+          56.0,
+          112.2
+        ],
+        "glow": "parts/turn_foot_back_glow.png"
       }
     },
     {
@@ -163,6 +214,19 @@
         ],
         "flip": true,
         "glow": "parts/turn_foot_front_glow.png"
+      },
+      "back": {
+        "file": "parts/turn_foot_back.png",
+        "size": [
+          96,
+          270
+        ],
+        "pivot": [
+          56.0,
+          112.2
+        ],
+        "flip": true,
+        "glow": "parts/turn_foot_back_glow.png"
       }
     }
   ]

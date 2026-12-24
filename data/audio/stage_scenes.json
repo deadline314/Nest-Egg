@@ -1365,24 +1365,24 @@
    "group": "武器",
    "action": "melee",
    "params": {
-    "attacks": 2,
+    "attacks": 3,
     "target": false,
     "weapon": "melee/melee_maul",
     "gap": 0.8
    },
-   "tip": "液壓錘的 2 段連段打完，前面沒有敵人；最後一段最重"
+   "tip": "液壓錘的 3 段連段打完，前面沒有敵人；最後一段最重"
   },
   "wpn_maul_combo_hit": {
    "name": "液壓錘連段命中",
    "group": "武器",
    "action": "melee",
    "params": {
-    "attacks": 2,
+    "attacks": 3,
     "target": true,
     "weapon": "melee/melee_maul",
     "gap": 0.8
    },
-   "tip": "液壓錘的 2 段連段打在靶上，聽最後一段的重擊"
+   "tip": "液壓錘的 3 段連段打在靶上，聽最後一段的重擊"
   },
   "wpn_whip_light_miss": {
    "name": "單分子鞭揮空",

@@ -69,7 +69,7 @@ func contact(box: Hurtbox, from_fraction := 0.0, to_fraction := 1.0) -> Vector2:
 	var bounds := box.contact_bounds()
 	var has_bounds := bounds.has_area()
 	var far_edge := bounds.end
-	for i in range(0, current.size(), 3):
+	for i in range(current.size() - 3, -1, -3):  # 三角形從握把排到末端：倒著找，火花出在最靠近刃口、錘頭的地方
 		var a := previous[i].lerp(current[i], to_fraction)
 		var b := previous[i + 1].lerp(current[i + 1], to_fraction)
 		var c := previous[i + 2].lerp(current[i + 2], to_fraction)

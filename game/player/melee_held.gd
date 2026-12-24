@@ -17,6 +17,8 @@ extends Node2D
 const DEFAULT := {"carry": 0.5, "couple": 0.3, "freq": 8.0, "damp": 0.6, "lag": 0.5, "swing": 0.0, "second": 0.0}
 ## 尖端離地面至少留這麼多（世界像素）。
 const FLOOR_MARGIN := 1.5
+## 出招時武器最低的角最多陷進地面幾像素。
+const SWING_SINK := 2.0
 ## 彈簧每一小步最多走多少相位（弧度）。
 const SPRING_STEP := 0.25
 ## 進出招式時「拿法」與「跟著前臂」之間的過渡速度（每秒）。
@@ -63,11 +65,20 @@ const OUT_OF_REACH := 1000.0
 
 ## 這一個物理影格武器轉了多少（弧度）。
 var turned := 0.0
+## 招式裡自己轉身（NE-653）：武器比胸口多轉了多少（弧度）；角度照沒轉來算，畫的時候才收短。
+var turn := 0.0
+## 平常畫在哪一層（和前手同一層）。
+var layer := 0:
+	set(value):
+		layer = value
+		z_index = value
 var _contact_sweep = preload("res://core/melee_contact_sweep.gd").new()
 
 var _visual: PlayerVisual
 ## 轉身到正面時武器在畫面上至少還有這麼長（比例）。
 const TURN_MIN_LENGTH := 0.3
+const SPIN_LAYER_FROM := 0.3
+const SPIN_IN_FRONT := 6
 
 var _weapon: WeaponData
 var _spec: Dictionary = DEFAULT
@@ -174,14 +185,18 @@ func update(delta: float, path: PackedFloat32Array, path_weight := 1.0, ready_an
 		_speed = 0.0
 		_settled = true
 		_facing = facing
+	elif turn != 0.0:
+		_angle = wrapf(target, -PI, PI)
+		_speed = 0.0
 	else:
 		_follow(target, delta)
 	turned = absf(angle_difference(before, _angle))
 	_reach = -1.0
-	_shortened = 1.0
 	if _swing_blend < 1.0:
 		_keep_above_floor(player.global_position.y - FLOOR_MARGIN)
-	_direction = Vector2(cos(_angle) * facing, sin(_angle))
+	elif not _is_whip() and not player.melee.attack.get("aim_follow", false):  # 跟著準星的招式可以從平台往下打
+		_stop_at_floor(player.global_position.y + SWING_SINK)
+	_point(cos(turn))
 	_update_base()
 	if fresh:
 		_base_sprite.reset_physics_interpolation()  # 不從原圖大小內插過來，不然會閃一格巨大的武器
@@ -192,26 +207,49 @@ func update(delta: float, path: PackedFloat32Array, path_weight := 1.0, ready_an
 			_step_whip(delta, player, facing)
 	elif _whip != null:
 		_whip.clear()
-	if player.melee.is_active():
-		_contact_sweep.capture(weapon, draw_transform(), facing, _whip, global_transform, player.melee.set_in_use.contact_span())
-	else:
-		_contact_sweep.clear()
+	if turn == 0.0:
+		_capture_contact()
 	queue_redraw()
+
+
+## 照角度與橫向比例（轉身時收短，負的＝換邊）算出畫面上的指向與長度。
+func _point(width: float) -> void:
+	var seen := Vector2(cos(_angle) * width, sin(_angle))
+	_shortened = 1.0 if width == 1.0 else maxf(seen.length(), TURN_MIN_LENGTH)
+	_direction = (seen.normalized() if seen.length() > 0.05 else Vector2.DOWN) * Vector2(_facing, 1.0)
 
 
 ## 轉身途中（NE-590）武器跟著畫面上的手：指向依上半身的轉角收短、換邊。角度的紀錄不變，下一格照常算。
 func follow_turn(delta: float) -> void:
 	var rig := _visual.rig
-	if _shown and rig.turn != null and (rig.turn.upper_width() < 1.0 or rig.turn.upper_tilt() != 0.0):
+	if _shown and rig.turn != null and (rig.turn.upper_width() < 1.0 or rig.turn.upper_tilt() != 0.0 or turn != 0.0):
 		_origin = rig.bone(&"hand_front").global_transform * rig.hand_grip_offset(&"hand_front")
-		var seen := Vector2(_direction.x * rig.turn.upper_width(), _direction.y)
-		_shortened = maxf(seen.length(), TURN_MIN_LENGTH)
-		_direction = (seen.normalized() if seen.length() > 0.05 else Vector2.DOWN).rotated(rig.turn.upper_tilt() * rig.facing)
+		_point(cos(rig.turn.upper_angle() + turn))
+		_direction = _direction.rotated(rig.turn.upper_tilt() * rig.facing)
 		_update_base()
 		queue_redraw()
+	z_index = layer + _turned_layer(rig.turn)
 	if _whip_waits:
 		_whip_waits = false
 		_step_whip(delta, _visual.player, _facing)
+	if turn != 0.0:
+		_capture_contact()  # 招式裡整圈轉身：照轉完的樣子，看得到的武器掃到哪裡就打到哪裡
+
+
+func _capture_contact() -> void:
+	if _visual.player.melee.is_active():
+		_contact_sweep.capture(_weapon, draw_transform(), _facing, _whip, global_transform, _visual.player.melee.set_in_use.contact_span(_visual.player.melee.attack))
+	else:
+		_contact_sweep.clear()
+
+
+## 招式裡整圈轉身時，手在胸前：背對鏡頭就被身體擋住，正面就在身體前面。
+func _turned_layer(rig_turn: RigTurn) -> int:
+	if rig_turn == null or not rig_turn.is_spinning():
+		return 0
+	if rig_turn.faces_away():
+		return -RigTurn.BEHIND_BODY
+	return SPIN_IN_FRONT if sin(rig_turn.upper_angle()) > SPIN_LAYER_FROM else 0
 
 
 ## 這把武器的軟鞭身（不是鞭類或還沒拿出來時是 null 或還沒垂好）。
@@ -276,7 +314,7 @@ func has_second_grip() -> bool:
 func second_grip() -> Vector2:
 	if float(_spec["second"]) <= 0.0:
 		return _origin + _direction * SECOND_STACKED
-	return _origin + _direction * (_second_along if is_finite(_second_along) else float(_spec["second"]))
+	return _origin + _direction * _shortened * (_second_along if is_finite(_second_along) else float(_spec["second"]))
 
 
 ## 雙手招式時後手在桿上的握點：桿上離 shoulder（後肩）在 [near, far]（手臂搆得到）之內、距離最接近 ideal（手肘自然彎著）的一點；
@@ -297,14 +335,14 @@ func second_grip_near(shoulder: Vector2, ideal := 0.0, near := 0.0, far := INF, 
 		if remembered >= s and remembered <= second + 0.001 and absf(remembered) >= SECOND_MIN - 0.001 \
 				and (shaft_side == 0 or signf(remembered) == shaft_side) \
 				and absf(remembered - _second_along) <= SECOND_STEP * 0.1:
-			var point := _origin + _direction * remembered
+			var point := _origin + _direction * remembered * _shortened
 			var distance := shoulder.distance_to(point)
 			# A reachable point this close to the previous grip outranks its neighbours.
 			if distance >= near and distance <= far and absf(distance - ideal) < OUT_OF_REACH:
 				return point
 	while s <= second + 0.001:
 		if (shaft_side == 0 or signf(s) == shaft_side) and (absf(s) >= SECOND_MIN - 0.001 or s == minf(SECOND_MIN, second)):
-			var distance := shoulder.distance_to(_origin + _direction * s)
+			var distance := shoulder.distance_to(_origin + _direction * s * _shortened)
 			var outside := maxf(near - distance, distance - far)
 			var error := absf(distance - ideal) if outside <= 0.0 else OUT_OF_REACH + outside
 			if outside <= 0.0 and has_preference:
@@ -313,18 +351,18 @@ func second_grip_near(shoulder: Vector2, ideal := 0.0, near := 0.0, far := INF, 
 				best_error = error
 				best = s
 		s += SECOND_STEP
-	return _origin + _direction * best
+	return _origin + _direction * best * _shortened
 
 
 ## 上一格後手握著的桿上那一點（世界座標）；還沒握過、或握在 shaft_side 指定的另一側時回傳 Vector2.INF。
 func remembered_second_grip(shaft_side := 0) -> Vector2:
 	if not is_finite(_second_along) or (shaft_side != 0 and signf(_second_along) != shaft_side):
 		return Vector2.INF
-	return _origin + _direction * _second_along
+	return _origin + _direction * _second_along * _shortened
 
 
 func remember_second_grip(point: Vector2) -> void:
-	_second_along = (point - _origin).dot(_direction)
+	_second_along = (point - _origin).dot(_direction) / _shortened
 
 
 ## 武器最遠的一點（世界座標）：刃尖或錘頭；鞭子是鞭梢。量「畫面上的武器打得到多遠」用。
@@ -357,7 +395,7 @@ func hold() -> Transform2D:
 func draw_transform() -> Transform2D:
 	var inverse := global_transform.affine_inverse()
 	var along := inverse.basis_xform(_direction).normalized()
-	return global_transform * MeleeArt.draw_transform(inverse * _origin, along, not MeleeArt.art(_weapon).is_empty())
+	return global_transform * MeleeArt.draw_transform(inverse * _origin, along, not MeleeArt.art(_weapon).is_empty()) * Transform2D(0.0, Vector2(_shortened, 1.0), 0.0, Vector2.ZERO)
 
 
 func contact_sweep() -> RefCounted:
@@ -379,7 +417,7 @@ func lag_from(target_angle: float) -> float:
 
 
 func angle() -> float:
-	return _angle
+	return _angle if turn == 0.0 else Vector2(cos(_angle) * cos(turn), sin(_angle)).angle()
 
 
 func _adopt(weapon: WeaponData) -> void:
@@ -452,6 +490,15 @@ func _keep_above_floor(floor_y: float) -> void:
 		_speed = 0.0
 	if _weapon != null and _weapon.melee_shape == "whip" and sin(_angle) > 0.05:
 		_reach = clampf((floor_y - _origin.y - 1.0) / sin(_angle), _tip, _weapon.melee_length)
+
+
+## 出招時錘頭或刃尖碰到地面就停在地面上（照最低的那個角算），不穿進去。
+func _stop_at_floor(floor_y: float) -> void:
+	var room := (floor_y - _origin.y) / absf(global_transform.get_scale().y)
+	if room <= 0.0 or _tip * sin(_angle) + _half_width * absf(cos(_angle)) <= room:
+		return
+	var limit := asin(clampf(room / Vector2(_tip, _half_width).length(), -1.0, 1.0)) - atan2(_half_width, _tip)
+	_angle = limit if cos(_angle) >= 0.0 else PI - limit
 
 
 ## 這裡只畫軟鞭（握把是圖，鞭身自己畫）；其他武器的光在 Emission，刀身在 ReflectiveBase。

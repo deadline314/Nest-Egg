@@ -24,6 +24,10 @@ var early := false
 ## 骨架這一格多快追上姿勢（每秒）；0＝照動作資料。
 var pull := 0.0
 
+## 這一格整個人轉多少（骨盆、胸口、頭）與武器比胸口多轉多少（MeleeMove.spin）；不轉身是 0。
+var spin := Vector3.ZERO
+var weapon_turn := 0.0
+
 var _linked := false
 var _catch := CATCH_UP.y
 var _shown := Vector3.ZERO  # 握把方向、距離、武器角度
@@ -36,6 +40,8 @@ var _offset_rate := Vector3.ZERO
 func pick(melee: MeleeModule, weight: float) -> void:
 	early = false
 	if not melee.is_active():
+		spin = Vector3.ZERO
+		weapon_turn = 0.0
 		move = {}
 		progress = -1.0
 		return
@@ -52,6 +58,11 @@ func pick(melee: MeleeModule, weight: float) -> void:
 	if _linked:
 		progress = maxf(progress, ready)
 	pull = _catch if _linked and progress <= ready else 0.0
+
+
+## 正從上一招接過來：招式姿勢已經滿了，不用再淡入一次。
+func is_linked() -> bool:
+	return _linked
 
 
 ## 打到東西：刀往回退 kick 弧度，drag 秒內退到最遠再追上原本的路徑。只動畫面上的刀，出手與判定的時間不變。
@@ -88,12 +99,22 @@ func watch(path_now: PackedFloat32Array, delta: float) -> void:
 ## 刀現在的 (握把方向, 握把離肩膀的距離, 武器相對這個方向的傾角)。
 func path(melee: MeleeModule, delta: float) -> PackedFloat32Array:
 	var sample := melee.path_of(move, progress)
+	var turn := MeleeMove.spin_at(move, progress)
+	var turned := turn[3] if not turn.is_empty() else 0.0
+	if cos(turned) * cos(weapon_turn) < 0.0 and not _offset.is_finite():
+		# 同一個指向有兩種寫法：朝後（沒轉）＝朝前再轉半圈。換成新招用的那一種，刀才不會多掃半圈。
+		_shown.z = PI - _shown.z
+		_rate.z = -_rate.z
+	weapon_turn = turned
+	spin = Vector3(turn[0], turn[1], turn[2]) if not turn.is_empty() else Vector3.ZERO
 	if sample.is_empty():
 		return sample
 	var target := Vector3(sample[0], sample[1], sample[0] + sample[2])
 	if not _offset.is_finite():
 		_offset = _shown - target if _linked else Vector3.ZERO
+		_offset = Vector3(wrapf(_offset.x, -PI, PI), _offset.y, wrapf(_offset.z, -PI, PI))
 		_offset_rate = _rate if _linked else Vector3.ZERO
+		_shown = target + _offset  # 同一個角度可能差整圈：換成新招的寫法，不然下一格的速度會多算一整圈
 	var step := (_offset_rate + _offset * _catch) * delta
 	var decay := exp(-_catch * delta)
 	_offset = (_offset + step) * decay
