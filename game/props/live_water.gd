@@ -28,6 +28,9 @@ var hit_enemies: ContactHitbox
 var open_surface := false
 ## 一整片水的其中一格：兩端不收成弧、也不自己抖，和隔壁那格接得起來。
 var square_ends := false
+## 接成一片時，[左, 右] 隔壁那格沒有通電（或沒有隔壁）：亮光在那一側的 END_FADE 像素內淡回平靜的水色，不會切成一塊長方形。
+var dim_ends: Array[bool] = [false, false]
+const END_FADE := 16.0
 ## 還沒通電時水面有多不安（0～1）：兩端的水邊抖得多厲害。
 var unrest := 0.0
 
@@ -169,10 +172,14 @@ func _draw_open_surface(half: float, water: Color) -> void:
 		_edge[i] = Vector2(x, -0.6 - absf(shiver))
 		_fill[i] = _edge[i]
 		var thin := 1.0 if square_ends else smoothstep(0.0, minf(shore, half), from_end)
-		_shade[i] = Color(top, top.a * thin)
+		var shade := top
+		if square_ends and live:
+			var lit := minf(smoothstep(0.0, END_FADE, x + half) if dim_ends[0] else 1.0, smoothstep(0.0, END_FADE, half - x) if dim_ends[1] else 1.0)
+			shade = Color(WATER_COLOR, 0.95).darkened(0.25).lerp(top, lit)
+		_shade[i] = Color(shade, shade.a * thin)
 		# 底下：中間深、往兩側攤薄，越往下越看不清。
 		_fill[STEPS + 1 + i] = Vector2(x, 0.6 + DEPTH * (0.8 if square_ends else thin))
-		_shade[STEPS + 1 + i] = Color(top.darkened(0.45), 0.35 * thin)
+		_shade[STEPS + 1 + i] = Color(shade.darkened(0.45), (0.0 if square_ends else 0.35) * thin)
 		_rim[i] = Color(rim, rim.a * thin)
 	RenderingServer.canvas_item_add_triangle_array(get_canvas_item(), _faces, _fill, _shade)
 	for row in 3:

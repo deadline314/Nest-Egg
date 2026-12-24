@@ -248,6 +248,8 @@ func _tick_cells(delta: float) -> void:
 			if pool.global_position.x > cells[0].global_position.x - cells[0].width and not pool.is_live():
 				pool.visible = _flood < 1.0
 	for i in cells.size():
+		cells[i].dim_ends[0] = i == 0 or not cells[i - 1].is_live()
+		cells[i].dim_ends[1] = i == cells.size() - 1 or not cells[i + 1].is_live()
 		if _cell_in[i] == INF:
 			continue
 		_cell_in[i] -= delta
