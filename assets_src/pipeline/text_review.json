@@ -1986,6 +1986,7 @@
   "art/film/opening/s1_deep.webp": {"sha": "40a762857b7e8d94", "verdict": "none", "read": "whole"},
   "art/film/opening/s1_pipe.webp": {"sha": "fa16dee0ee8551eb", "verdict": "none", "read": "whole"},
   "art/film/opening/s1_tower.webp": {"sha": "1a82121edcec1d30", "verdict": "lines", "read": "marks", "text": "樓面上的短刻痕"},
+  "art/film/opening/s1_water.webp": {"sha": "6c9ede97920ee464", "verdict": "none", "read": "whole"},
   "art/film/opening/s1_well.webp": {"sha": "8277ba871b7c9a7e", "verdict": "none", "read": "whole"},
   "art/film/opening/s4_bg.webp": {"sha": "5c121bcfa33b98ae", "verdict": "none", "read": "whole"},
   "art/film/opening/s4_body.webp": {"sha": "086963395bf0e1c8", "verdict": "none", "read": "whole"},

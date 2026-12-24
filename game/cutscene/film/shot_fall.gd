@@ -5,8 +5,8 @@ const HOLE := Vector2(940.0, 690.0)      ## 井底：每一層都從這裡往外
 const NEAR_FULL := 26.0                  ## 放到這麼大就早就在畫面外，不用再畫
 ## 深度：鏡頭掉到這個深度就穿過去。enter：放到多大才從黑暗裡浮出來（0＝一開始就在）。
 const LAYERS := [
-	{"art": "s1_water", "depth": 5.0, "base": 0.62, "enter": [3.6, 6.4]},
 	{"art": "s1_deep", "depth": 4.7, "base": 0.515, "enter": []},
+	{"art": "s1_water", "depth": 5.0, "base": 0.168, "enter": [2.6, 4.2]},
 	{"art": "s1_well", "depth": 3.5, "base": 1.0, "enter": []},
 	{"art": "s1_wires", "depth": 3.95, "base": 0.62, "enter": [2.1, 3.0]},
 	{"art": "s1_pipe", "depth": 2.4, "base": 1.0, "enter": []},
@@ -37,6 +37,8 @@ func _build() -> void:
 		sprite.offset -= HOLE if layer["base"] == 1.0 or layer["art"] == "s1_cloud" else FRAME * 0.5
 		sprite.position = Vector2.ZERO
 		tune(sprite, {"blur_centre": -sprite.offset / FRAME})
+		if layer["art"] == "s1_water":
+			tune(sprite, {"water": Vector2(-2.0, -1.0), "water_sides": Vector2(500.0, 1370.0), "steam": Vector4(395.0, 760.0, 130.0, 90.0)})
 		_sprites.append(sprite)
 	sketch(self, _paint_rain)
 	_white = ColorRect.new()

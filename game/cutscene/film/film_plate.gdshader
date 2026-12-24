@@ -8,6 +8,7 @@ uniform vec2 nudge_by[NUDGES];      // 往哪裡推（貼圖像素）
 uniform int nudge_count = 0;
 uniform float clock = 0.0;
 uniform vec2 water = vec2(0.0);     // 水面從哪一列開始、到哪一列晃到最大（貼圖像素；0＝沒有水）
+uniform vec2 water_sides = vec2(0.0);   // 水只在這兩欄之間（0＝整個寬度）
 uniform float water_sway = 5.0;
 uniform vec4 steam = vec4(0.0);     // 蒸汽的中心與半徑（貼圖像素）
 uniform float blur = 0.0;           // 放射模糊：離中心多遠就拉多長
@@ -42,8 +43,9 @@ void fragment() {
 		from.y += (noise(vec2(at.x * 0.03 + 7.0, at.y * 0.02 + clock * 0.8)) - 0.5) * 18.0 * inside;
 	}
 	float shine = 1.0;
-	if (water.y > 0.0) {
+	if (water.y != 0.0) {
 		float deep = smoothstep(water.x, water.y, at.y);
+		if (water_sides.y > 0.0) deep *= smoothstep(water_sides.x, water_sides.x + 50.0, at.x) * smoothstep(water_sides.y, water_sides.y - 50.0, at.x);
 		float wave = noise(vec2(at.x * 0.006 + clock * 0.35, at.y * 0.11 - clock * 0.9)) + 0.5 * noise(vec2(at.x * 0.021 - clock * 0.5, at.y * 0.23 + clock * 0.7)) - 0.75;
 		from.x += wave * water_sway * 4.0 * deep;
 		from.y += wave * water_sway * 0.6 * deep;
