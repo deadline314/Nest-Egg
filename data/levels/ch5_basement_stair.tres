@@ -1,15 +1,16 @@
-[gd_resource type="Resource" script_class="LevelData" load_steps=11 format=3]
+[gd_resource type="Resource" script_class="LevelData" load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/level_data.gd" id="1_level_data"]
-[ext_resource type="Script" path="res://data/scripts/portal_data.gd" id="2_portal_data"]
-[ext_resource type="Resource" path="res://data/npcs/ch5_bian_coat.tres" id="3_ch5_bian_coat"]
-[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="4_lighting_zone"]
-[ext_resource type="Resource" path="res://data/lighting/basement_amber.tres" id="5_basement_amber"]
-[ext_resource type="Resource" path="res://data/environment/themes/ch5_basement_stair.tres" id="6_ch5_basement_stair"]
-[ext_resource type="Resource" path="res://data/encounters/ch5_stair_avoidance.tres" id="7_ch5_stair_avoidance"]
+[ext_resource type="Resource" path="res://data/props/suspended_crate_quiet.tres" id="2_suspended_crate_quiet"]
+[ext_resource type="Script" path="res://data/scripts/portal_data.gd" id="3_portal_data"]
+[ext_resource type="Resource" path="res://data/npcs/ch5_bian_coat.tres" id="4_ch5_bian_coat"]
+[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="5_lighting_zone"]
+[ext_resource type="Resource" path="res://data/lighting/alley_calm.tres" id="6_alley_calm"]
+[ext_resource type="Resource" path="res://data/lighting/alley_fog.tres" id="7_alley_fog"]
+[ext_resource type="Resource" path="res://data/environment/themes/ch5_basement_stair.tres" id="8_ch5_basement_stair"]
 
 [sub_resource type="Resource" id="Resource_0"]
-script = ExtResource("2_portal_data")
+script = ExtResource("3_portal_data")
 id = &"stair_basement"
 target_level = "res://data/levels/ch5_basement_archive.tres"
 target_portal = &"basement_stair"
@@ -23,7 +24,7 @@ height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_1"]
-script = ExtResource("2_portal_data")
+script = ExtResource("3_portal_data")
 id = &"stair_alley"
 target_level = "res://data/levels/ch5_back_alley.tres"
 target_portal = &"alley_stair"
@@ -34,32 +35,39 @@ height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_2"]
-script = ExtResource("4_lighting_zone")
+script = ExtResource("5_lighting_zone")
 start_tile = 0
 blend_tiles = 12
-profile = ExtResource("5_basement_amber")
+profile = ExtResource("6_alley_calm")
+
+[sub_resource type="Resource" id="Resource_3"]
+script = ExtResource("5_lighting_zone")
+start_tile = 112
+blend_tiles = 10
+profile = ExtResource("7_alley_fog")
 
 [resource]
 script = ExtResource("1_level_data")
 id = &"ch5_basement_stair"
-display_name = "地下室樓梯口"
-localized_names = Dictionary[String, String]({"en": "Basement Stairs", "ja": "地下室の階段口"})
+display_name = "地下室後巷"
+localized_names = Dictionary[String, String]({"en": "Alley Down to the Basement", "ja": "地下室へ下る路地"})
 tile_size = 16
-height = 24
+height = 42
 legend = Dictionary[String, Resource]({
+"‼": ExtResource("2_suspended_crate_quiet"),
 "⇘": SubResource("Resource_0"),
-"♧": ExtResource("3_ch5_bian_coat"),
+"♧": ExtResource("4_ch5_bian_coat"),
 "⤊": SubResource("Resource_1")
 })
 hints = PackedStringArray()
 chapter = &"ch5_paymaster"
 persistent_world = true
 show_chapter_card = false
-environment = ExtResource("6_ch5_basement_stair")
+environment = ExtResource("8_ch5_basement_stair")
 layout_path = "res://data/levels/ch5_basement_stair_map.json"
-lighting_zones = Array[ExtResource("4_lighting_zone")]([SubResource("Resource_2")])
-avoidance_encounter = ExtResource("7_ch5_stair_avoidance")
+lighting_zones = Array[ExtResource("5_lighting_zone")]([SubResource("Resource_2"), SubResource("Resource_3")])
 story_triggers = PackedStringArray()
 scenery_reacts = true
+haul = "res://data/encounters/ch5_haul.json"
 safe_resume_level = "res://data/levels/ch5_back_alley.tres"
 death_credit_cap = 250

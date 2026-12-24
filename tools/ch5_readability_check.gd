@@ -4,7 +4,7 @@ extends "res://tools/readability_check.gd"
 
 const PROBES := {
 	"ch5_basement_archive": [["搬運回單", 20, 20], ["錨椅", 33, 20], ["生活筆記", 48, 20]],
-	"ch5_basement_stair": [["入口", 12, 20]],
+	"ch5_basement_stair": [["第一段", 20, 16], ["第二段", 78, 22], ["地下室門口", 140, 28]],
 	"ch5_revival_lounge": [["吧台", 36, 20]],
 	"ch5_phone_alley": [["巷口", 10, 20], ["電話亭", 27, 20]],  # BG-123：雨夜光與暖燈電話亭
 }

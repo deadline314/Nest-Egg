@@ -28,6 +28,8 @@ var surface_heights := PackedFloat32Array()
 var covered_columns := PackedByteArray()
 ## 主要地面高度（各欄地表的中位數），霧氣與倒影使用。
 var ground_y := 0.0
+## 街道最低那一段的地面（前景欄杆畫在它下面；往下走的關卡用中間值會蓋住最底下那段的腳）。
+var low_ground_y := 0.0
 ## { "text": String, "position": Vector2 }
 var hints: Array[Dictionary] = []
 ## { "resource": Resource, "position": Vector2（腳底）, "cell": Vector2i（所在格）}

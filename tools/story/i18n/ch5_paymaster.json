@@ -175,17 +175,17 @@
   "ja": "ほかに誰が帳簿を探しているのか聞く。",
   "en": "Hear who else is looking for the ledger."
  },
- "繞過灰衣人，查看梯口的外套": {
-  "en": "Get past the man in the gray coat and look at the coat by the stairs",
-  "ja": "灰色のコートの男をかわして、階段の前の上着を調べる"
+ "繞過灰衣人，走到地下室": {
+  "en": "Get past the man in the gray coat and reach the basement",
+  "ja": "灰色のコートの男をかわして、地下室まで行く"
  },
- "走下面要閃開他，走上面的維修架可以從他頭上過去。": {
-  "en": "If you go low, you'll have to dodge him. If you take the catwalk, you can go right over his head.",
-  "ja": "下を行くなら、男の手をかわす。上の整備用の足場なら、頭の上を通り抜けられる。"
+ "灰衣人在後巷裡走來走去，看到我就想把我扛走。": {
+  "en": "The man in the gray coat is walking up and down the back alley. The second he sees me, he tries to carry me off.",
+  "ja": "灰色のコートの男が裏路地を歩き回っている。見つかると、担いで連れていこうとする。"
  },
- "躲開灰衣人，等他走了再看外套。": {
-  "en": "Dodge the man in the gray coat, then look at the coat when he's gone",
-  "ja": "灰色のコートの男をかわし、いなくなってから上着を調べる"
+ "走到後巷最底下的那扇門。": {
+  "en": "Walk to the door at the bottom of the alley.",
+  "ja": "裏路地のいちばん下にある扉まで行く。"
  },
  "這是當舖留底的搬運單，寫著第十七批次，送到復原終端。": {
   "ja": "質屋に残っていた運搬票の控え。17番の組、届け先は復元端末とある。",
@@ -546,6 +546,10 @@
  "外套裡面有縫名字，叫必安。……這個章，我在阿梨那邊看過。": {
   "ja": "上着の裏に名前が縫ってある。必安。……この判子、梨のところで見た。",
   "en": "There's a name sewn inside the coat. Bian. ...I've seen this stamp before, at Pear's."
+ },
+ "一路上要抓我，最後又把我放在門口，他到底想幹嘛啊。": {
+  "en": "He chases me the whole way, then sets me down at the door. What does he even want?",
+  "ja": "ずっと捕まえようとしてたくせに、最後は扉の前に下ろした。何がしたいの。"
  },
  "縫線跟我撿到的那塊灰布一模一樣。原來每次都是你載我。": {
   "ja": "縫い目が、拾った灰色の布とまったく同じだ。いつも運んでくれてたの、あんただったんだ。",

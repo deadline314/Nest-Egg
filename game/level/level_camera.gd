@@ -434,7 +434,9 @@ func _target_velocity_x() -> float:
 
 func _facing() -> float:
 	var player := target as Player
-	return float(player.facing) if player != null else 1.0
+	if player == null:
+		return 1.0
+	return float(player.shouldered if player.shouldered != 0 else player.facing)   # 被扛著走時看的是走的方向
 
 
 func _is_grounded() -> bool:

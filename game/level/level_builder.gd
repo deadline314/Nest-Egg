@@ -160,6 +160,7 @@ static func _compute_surfaces(layout: LevelLayout) -> void:
 			heights.append(street)
 	heights.sort()
 	layout.ground_y = heights[heights.size() / 2] if not heights.is_empty() else layout.pixel_size().y
+	layout.low_ground_y = heights[int(heights.size() * 0.95)] if not heights.is_empty() else layout.ground_y
 
 
 static func _add_hint(data: LevelData, layout: LevelLayout, c: String, x: int, y: int) -> void:

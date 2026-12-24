@@ -1,21 +1,22 @@
-[gd_resource type="Resource" script_class="EnvironmentTheme" load_steps=12 format=3]
+[gd_resource type="Resource" script_class="EnvironmentTheme" load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/environment_theme.gd" id="1_environment_theme"]
 [ext_resource type="Script" path="res://data/scripts/env_zone.gd" id="2_env_zone"]
 [ext_resource type="Script" path="res://data/scripts/backdrop_layer.gd" id="3_backdrop_layer"]
 [ext_resource type="Resource" path="res://data/environment/materials/concrete.tres" id="4_concrete"]
-[ext_resource type="Resource" path="res://data/environment/facades/facility_wall.tres" id="5_facility_wall"]
-[ext_resource type="Script" path="res://data/scripts/facade_data.gd" id="6_facade_data"]
+[ext_resource type="Resource" path="res://data/environment/facades/shutter_block.tres" id="5_shutter_block"]
+[ext_resource type="Resource" path="res://data/environment/facades/brick_block.tres" id="6_brick_block"]
+[ext_resource type="Script" path="res://data/scripts/facade_data.gd" id="7_facade_data"]
 
 [sub_resource type="Resource" id="Resource_0"]
 script = ExtResource("2_env_zone")
 from_tile = 0
 material = ExtResource("4_concrete")
-facades = Array[ExtResource("6_facade_data")]([ExtResource("5_facility_wall")])
-interior = "res://art/environment/materials/basement_brick_body.png"
-interior_scale = 8
+facades = Array[ExtResource("7_facade_data")]([ExtResource("5_shutter_block"), ExtResource("6_brick_block")])
+interior = "res://art/environment/materials/brick_body.png"
+interior_scale = 4
 hole_chance = 0.0
-label = "地下室樓梯口"
+label = "地下室後巷"
 
 [sub_resource type="Resource" id="Resource_1"]
 script = ExtResource("3_backdrop_layer")
@@ -57,4 +58,4 @@ script = ExtResource("1_environment_theme")
 zones = Array[ExtResource("2_env_zone")]([SubResource("Resource_0")])
 backdrop = Array[ExtResource("3_backdrop_layer")]([SubResource("Resource_1"), SubResource("Resource_2"), SubResource("Resource_3")])
 sky = SubResource("Resource_4")
-extra_prop_dirs = PackedStringArray("res://data/environment/scene_props/basement_door", "res://data/environment/scene_props/ch2_medic_transport")
+extra_prop_dirs = PackedStringArray("res://data/environment/scene_props/basement_door", "res://data/environment/scene_props/ch2_medic_transport", "res://data/environment/scene_props/rain_chase_alley", "res://data/environment/scene_props/harbor_street", "res://data/environment/scene_props/sluice_hall")

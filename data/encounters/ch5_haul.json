@@ -1,0 +1,63 @@
+{
+ "id": "ch5_haul",
+ "rig": "ch2_greycoat",
+ "npc": "ch5_bian_coat",
+ "prop": "basement_door__grey_coat_on_steps",
+ "identified": "ch5_bian_coat_identified",
+ "delivered": "ch5_haul_set_down_at_door",
+ "durability": {"umbrella": 40, "lantern": 12},
+ "stretches": [
+  {"from": 1, "entry": [9, 18], "end": 51, "detour": 7.5,
+   "thick": [[22, 26, 13]],
+   "exits": [
+    {"x": 12, "row": 18, "by": "door", "move": "grab"},
+    {"x": 31, "row": 18, "by": "door", "move": "grab"},
+    {"x": 34, "row": 13, "by": "roof", "move": "grab"},
+    {"x": 47, "row": 18, "by": "door", "move": "grab"}],
+   "blocks": [
+    {"id": "alley_poles", "kind": "poles", "cells": [27, 28, 14, 17], "use": [27, 18]},
+    {"id": "alley_water", "kind": "water", "cells": [43, 44, 11, 17], "use": [43, 18]},
+    {"id": "alley_ladder", "kind": "ladder", "cells": [27, 29, 13, 13], "use": [30, 13]},
+    {"id": "alley_gate", "kind": "lift", "cells": [50, 51, 15, 17], "use": [49, 18]}]},
+  {"from": 52, "entry": [58, 21], "end": 105, "detour": 7.0,
+   "thick": [[99, 100, 24]],
+   "exits": [
+    {"x": 67, "row": 24, "by": "door", "move": "grab"},
+    {"x": 68, "row": 18, "by": "door", "move": "grab"},
+    {"x": 86, "row": 24, "by": "door", "move": "rope"},
+    {"x": 86, "row": 18, "by": "door", "move": "grab"},
+    {"x": 95, "row": 24, "by": "door", "move": "rope"},
+    {"x": 99, "row": 18, "by": "roof", "move": "grab"},
+    {"x": 103, "row": 24, "by": "door", "move": "grab"}],
+   "blocks": [
+    {"id": "alley_cart", "kind": "cart", "cells": [83, 84, 20, 23], "use": [83, 24]},
+    {"id": "alley_shutter", "kind": "shutter", "cells": [88, 88, 19, 23], "use": [89, 24]},
+    {"id": "alley_bolt", "kind": "bolt", "cells": [78, 78, 13, 17], "use": [80, 18]},
+    {"id": "store_gate", "kind": "lift", "cells": [105, 105, 21, 23], "use": [104, 24]}]},
+  {"from": 106, "entry": [106, 25], "end": 158, "detour": 6.5, "helpers": [150, 153],
+   "exits": [
+    {"x": 110, "row": 27, "by": "fog", "move": "grab"},
+    {"x": 118, "row": 28, "by": "fog", "move": "smoke"},
+    {"x": 116, "row": 23, "by": "roof", "move": "grab"},
+    {"x": 134, "row": 32, "by": "fog", "move": "smoke"},
+    {"x": 139, "row": 28, "by": "roof", "move": "grab"},
+    {"x": 152, "row": 36, "by": "fog", "move": "grab"}],
+   "blocks": [
+    {"id": "stair_cart", "kind": "cart", "cells": [114, 115, 24, 27], "use": [116, 28]},
+    {"id": "stair_poles", "kind": "poles", "cells": [137, 138, 29, 31], "use": [139, 32]},
+    {"id": "stair_ladder", "kind": "ladder", "cells": [120, 121, 23, 23], "use": [122, 23]}]}
+ ],
+ "door": 162,
+ "coat": 160.6,
+ "words": {
+  "free": {"text": "{interact} 掙脫", "ja": "{interact} 振りほどく", "en": "{interact} Break free"},
+  "snatch": {"text": "{melee} 拿走他腰上的哨子", "ja": "{melee} 腰の笛を抜き取る", "en": "{melee} Take the whistle from his belt"},
+  "shutter": {"text": "{interact} 拉下鐵捲門", "ja": "{interact} シャッターを下ろす", "en": "{interact} Pull the shutter down"},
+  "poles": {"text": "{interact} 推倒竹竿", "ja": "{interact} 竹竿を倒す", "en": "{interact} Knock the bamboo poles over"},
+  "water": {"text": "{interact} 踢開雨棚的積水", "ja": "{interact} 日よけの水を蹴り落とす", "en": "{interact} Kick the water off the awning"},
+  "cart": {"text": "{interact} 把推車推出去", "ja": "{interact} 台車を押し出す", "en": "{interact} Push the cart away"},
+  "lift": {"text": "{interact} 抬起捲門", "ja": "{interact} シャッターを持ち上げる", "en": "{interact} Lift the shutter"},
+  "bolt": {"text": "{interact} 拉開門閂", "ja": "{interact} かんぬきを外す", "en": "{interact} Slide the bolt open"},
+  "ladder": {"text": "{interact} 放下摺梯", "ja": "{interact} はしごを下ろす", "en": "{interact} Lower the ladder"}
+ }
+}

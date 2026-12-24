@@ -189,7 +189,7 @@
       }
     },
     {
-      "id": "ch5_t_read_bian_coat",
+      "id": "ch5_t_read_bian_coat_set_down_with_cloth",
       "source": "res://data/story/ch5_paymaster.json",
       "npc": "res://data/npcs/ch5_bian_coat.tres",
       "levels": [
@@ -203,18 +203,60 @@
         "when": {
           "all": [
             {
-              "all": [
-                {
-                  "flag": "ch5_basement_voice_unlocked",
-                  "equals": true
-                },
-                {
-                  "not": {
-                    "flag": "ch5_bian_coat_identified",
-                    "equals": true
-                  }
-                }
-              ]
+              "flag": "ch5_basement_voice_unlocked",
+              "equals": true
+            },
+            {
+              "not": {
+                "flag": "ch5_bian_coat_identified",
+                "equals": true
+              }
+            },
+            {
+              "flag": "ch5_haul_set_down_at_door",
+              "equals": true
+            },
+            {
+              "item": "ch1_grey_cloth"
+            }
+          ]
+        },
+        "operations": [
+          {
+            "kind": "flag",
+            "id": "ch5_bian_coat_identified",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ch5_t_read_bian_coat_set_down",
+      "source": "res://data/story/ch5_paymaster.json",
+      "npc": "res://data/npcs/ch5_bian_coat.tres",
+      "levels": [
+        "res://data/levels/ch5_basement_stair.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "then": "",
+        "mode": "animated",
+        "when": {
+          "all": [
+            {
+              "flag": "ch5_basement_voice_unlocked",
+              "equals": true
+            },
+            {
+              "not": {
+                "flag": "ch5_bian_coat_identified",
+                "equals": true
+              }
+            },
+            {
+              "flag": "ch5_haul_set_down_at_door",
+              "equals": true
             },
             {
               "not": {
@@ -247,21 +289,69 @@
         "when": {
           "all": [
             {
-              "all": [
-                {
-                  "flag": "ch5_basement_voice_unlocked",
-                  "equals": true
-                },
-                {
-                  "not": {
-                    "flag": "ch5_bian_coat_identified",
-                    "equals": true
-                  }
-                }
-              ]
+              "flag": "ch5_basement_voice_unlocked",
+              "equals": true
+            },
+            {
+              "not": {
+                "flag": "ch5_bian_coat_identified",
+                "equals": true
+              }
+            },
+            {
+              "not": {
+                "flag": "ch5_haul_set_down_at_door",
+                "equals": true
+              }
             },
             {
               "item": "ch1_grey_cloth"
+            }
+          ]
+        },
+        "operations": [
+          {
+            "kind": "flag",
+            "id": "ch5_bian_coat_identified",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ch5_t_read_bian_coat",
+      "source": "res://data/story/ch5_paymaster.json",
+      "npc": "res://data/npcs/ch5_bian_coat.tres",
+      "levels": [
+        "res://data/levels/ch5_basement_stair.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "then": "",
+        "mode": "animated",
+        "when": {
+          "all": [
+            {
+              "flag": "ch5_basement_voice_unlocked",
+              "equals": true
+            },
+            {
+              "not": {
+                "flag": "ch5_bian_coat_identified",
+                "equals": true
+              }
+            },
+            {
+              "not": {
+                "flag": "ch5_haul_set_down_at_door",
+                "equals": true
+              }
+            },
+            {
+              "not": {
+                "item": "ch1_grey_cloth"
+              }
             }
           ]
         },

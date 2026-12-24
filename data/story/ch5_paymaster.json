@@ -221,32 +221,32 @@
   {
    "id": "ch5_basement_avoidance",
    "kind": "main",
-   "title": "繞過灰衣人，查看梯口的外套",
-   "background": "走下面要閃開他，走上面的維修架可以從他頭上過去。",
+   "title": "繞過灰衣人，走到地下室",
+   "background": "灰衣人在後巷裡走來走去，看到我就想把我扛走。",
    "reward": "",
    "complete_flag": "ch5_bian_coat_identified",
    "steps": [
     {
-     "title": "躲開灰衣人，等他走了再看外套。",
+     "title": "走到後巷最底下的那扇門。",
      "complete_flag": "ch5_bian_coat_identified",
      "location": {
       "level": "res://data/levels/ch5_basement_stair.tres",
       "cell": [
-       29,
-       19
+       145,
+       27
       ]
      },
-     "title_ja": "灰色のコートの男をかわし、いなくなってから上着を調べる",
-     "title_en": "Dodge the man in the gray coat, then look at the coat when he's gone"
+     "title_ja": "裏路地のいちばん下にある扉まで行く。",
+     "title_en": "Walk to the door at the bottom of the alley."
     }
    ],
    "visible_flags": [
     "ch5_basement_voice_unlocked"
    ],
-   "title_ja": "灰色のコートの男をかわして、階段の前の上着を調べる",
-   "title_en": "Get past the man in the gray coat and look at the coat by the stairs",
-   "background_ja": "下を行くなら、男の手をかわす。上の整備用の足場なら、頭の上を通り抜けられる。",
-   "background_en": "If you go low, you'll have to dodge him. If you take the catwalk, you can go right over his head."
+   "title_ja": "灰色のコートの男をかわして、地下室まで行く",
+   "title_en": "Get past the man in the gray coat and reach the basement",
+   "background_ja": "灰色のコートの男が裏路地を歩き回っている。見つかると、担いで連れていこうとする。",
+   "background_en": "The man in the gray coat is walking up and down the back alley. The second he sees me, he tries to carry me off."
   },
   {
    "id": "ch5_anchor_chair_record",
@@ -2575,9 +2575,84 @@
     "equals": true
    }
   },
-  "ch5_t_read_bian_coat": {
+  "ch5_t_read_bian_coat_set_down_with_cloth": {
    "mode": "animated",
    "steps": [
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "一路上要抓我，最後又把我放在門口，他到底想幹嘛啊。",
+     "ja": "ずっと捕まえようとしてたくせに、最後は扉の前に下ろした。何がしたいの。",
+     "en": "He chases me the whole way, then sets me down at the door. What does he even want?"
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "外套裡面有縫名字，叫必安。……這個章，我在阿梨那邊看過。",
+     "ja": "上着の裏に名前が縫ってある。必安。……この判子、梨のところで見た。",
+     "en": "There's a name sewn inside the coat. Bian. ...I've seen this stamp before, at Pear's."
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "單子上寫的日期不是今天。……那他今天來做什麼？",
+     "ja": "伝票の日付、今日じゃない。……じゃあ、今日は何しに来たんだ？",
+     "en": "The slip isn't for today. ...So what was he here for?"
+    },
+    {
+     "do": "wait",
+     "time": 0.35
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "縫線跟我撿到的那塊灰布一模一樣。原來每次都是你載我。",
+     "ja": "縫い目が、拾った灰色の布とまったく同じだ。いつも運んでくれてたの、あんただったんだ。",
+     "en": "The stitching's just like that piece of gray cloth I found. So it was you carrying me home every time."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch5_basement_voice_unlocked",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch5_bian_coat_identified",
+       "equals": true
+      }
+     },
+     {
+      "flag": "ch5_haul_set_down_at_door",
+      "equals": true
+     },
+     {
+      "item": "ch1_grey_cloth"
+     }
+    ]
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch5_bian_coat_identified",
+     "value": true
+    }
+   ],
+   "cancel_on_skip": true,
+   "completion_policy": "main_terminal_results_v1"
+  },
+  "ch5_t_read_bian_coat_set_down": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "一路上要抓我，最後又把我放在門口，他到底想幹嘛啊。",
+     "ja": "ずっと捕まえようとしてたくせに、最後は扉の前に下ろした。何がしたいの。",
+     "en": "He chases me the whole way, then sets me down at the door. What does he even want?"
+    },
     {
      "do": "say",
      "speaker": "rin",
@@ -2597,18 +2672,18 @@
    "when": {
     "all": [
      {
-      "all": [
-       {
-        "flag": "ch5_basement_voice_unlocked",
-        "equals": true
-       },
-       {
-        "not": {
-         "flag": "ch5_bian_coat_identified",
-         "equals": true
-        }
-       }
-      ]
+      "flag": "ch5_basement_voice_unlocked",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch5_bian_coat_identified",
+       "equals": true
+      }
+     },
+     {
+      "flag": "ch5_haul_set_down_at_door",
+      "equals": true
      },
      {
       "not": {
@@ -2656,21 +2731,77 @@
    "when": {
     "all": [
      {
-      "all": [
-       {
-        "flag": "ch5_basement_voice_unlocked",
-        "equals": true
-       },
-       {
-        "not": {
-         "flag": "ch5_bian_coat_identified",
-         "equals": true
-        }
-       }
-      ]
+      "flag": "ch5_basement_voice_unlocked",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch5_bian_coat_identified",
+       "equals": true
+      }
+     },
+     {
+      "not": {
+       "flag": "ch5_haul_set_down_at_door",
+       "equals": true
+      }
      },
      {
       "item": "ch1_grey_cloth"
+     }
+    ]
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch5_bian_coat_identified",
+     "value": true
+    }
+   ],
+   "cancel_on_skip": true,
+   "completion_policy": "main_terminal_results_v1"
+  },
+  "ch5_t_read_bian_coat": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "外套裡面有縫名字，叫必安。……這個章，我在阿梨那邊看過。",
+     "ja": "上着の裏に名前が縫ってある。必安。……この判子、梨のところで見た。",
+     "en": "There's a name sewn inside the coat. Bian. ...I've seen this stamp before, at Pear's."
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "單子上寫的日期不是今天。……那他今天來做什麼？",
+     "ja": "伝票の日付、今日じゃない。……じゃあ、今日は何しに来たんだ？",
+     "en": "The slip isn't for today. ...So what was he here for?"
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch5_basement_voice_unlocked",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch5_bian_coat_identified",
+       "equals": true
+      }
+     },
+     {
+      "not": {
+       "flag": "ch5_haul_set_down_at_door",
+       "equals": true
+      }
+     },
+     {
+      "not": {
+       "item": "ch1_grey_cloth"
+      }
      }
     ]
    },
@@ -7055,18 +7186,90 @@
        {
         "all": [
          {
-          "all": [
-           {
-            "flag": "ch5_basement_voice_unlocked",
-            "equals": true
-           },
-           {
-            "not": {
-             "flag": "ch5_bian_coat_identified",
-             "equals": true
-            }
-           }
-          ]
+          "flag": "ch5_basement_voice_unlocked",
+          "equals": true
+         },
+         {
+          "not": {
+           "flag": "ch5_bian_coat_identified",
+           "equals": true
+          }
+         },
+         {
+          "flag": "ch5_haul_set_down_at_door",
+          "equals": true
+         },
+         {
+          "item": "ch1_grey_cloth"
+         }
+        ]
+       },
+       {
+        "not": {
+         "flag": "ch5_bian_coat_identified",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch5_t_read_bian_coat_set_down_with_cloth"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "flag": "ch5_basement_voice_unlocked",
+          "equals": true
+         },
+         {
+          "not": {
+           "flag": "ch5_bian_coat_identified",
+           "equals": true
+          }
+         },
+         {
+          "flag": "ch5_haul_set_down_at_door",
+          "equals": true
+         },
+         {
+          "not": {
+           "item": "ch1_grey_cloth"
+          }
+         }
+        ]
+       },
+       {
+        "not": {
+         "flag": "ch5_bian_coat_identified",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch5_t_read_bian_coat_set_down"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "flag": "ch5_basement_voice_unlocked",
+          "equals": true
+         },
+         {
+          "not": {
+           "flag": "ch5_bian_coat_identified",
+           "equals": true
+          }
+         },
+         {
+          "not": {
+           "flag": "ch5_haul_set_down_at_door",
+           "equals": true
+          }
          },
          {
           "item": "ch1_grey_cloth"
@@ -7089,18 +7292,20 @@
        {
         "all": [
          {
-          "all": [
-           {
-            "flag": "ch5_basement_voice_unlocked",
-            "equals": true
-           },
-           {
-            "not": {
-             "flag": "ch5_bian_coat_identified",
-             "equals": true
-            }
-           }
-          ]
+          "flag": "ch5_basement_voice_unlocked",
+          "equals": true
+         },
+         {
+          "not": {
+           "flag": "ch5_bian_coat_identified",
+           "equals": true
+          }
+         },
+         {
+          "not": {
+           "flag": "ch5_haul_set_down_at_door",
+           "equals": true
+          }
          },
          {
           "not": {

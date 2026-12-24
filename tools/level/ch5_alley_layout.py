@@ -23,8 +23,6 @@ PORTALS = {
 THEMES = {
     "back_alley": ("concrete", ["shutter_block", "brick_block"], "brick", 0.0,
                   "sky_storm_steel", ["basement_door", "harbor_street", "rain_chase_alley"]),
-    "basement_stair": ("concrete", ["facility_wall"], "basement_brick", 0.0,
-                       "sky_storm_steel", ["basement_door"]),
 }
 
 
@@ -88,23 +86,4 @@ def build(kit):
         "loop": "後巷可通往當舖後門和港區街道。",
         "vertical": "抬高的維修架避開地面的積水，兩端都能下來。",
     }
-    stair = kit.Area("basement_stair", "地下室樓梯口", 36, GROUND, indoor=True)
-    stair.ceiling(1, 34, 5)
-    stair.zone(0, "basement_amber")   # 往檔案間的梯子，和底下同一種光（BG-140）
-    stair.stand(4, "⤊")
-    stair.stand(8, "P")
-    stair.prop("basement_door__concrete_steps", 17)   # 踩上維修架的台階，高的那一頭貼著架子
-    stair.prop("basement_door__storage_rack", 27)
-    stair.prop("basement_door__caged_bulb", 21, y=12, support="wall")
-    # 樓梯口的燈（NE-462）：雨巷底下的磚砌梯間（牆是暗磚）；頂上那盞寫明成籠燈，和牆上的籠燈同一類，不會輪到日光燈管。
-    stair.fixed_lamps({(21, 8): "cage_worklight"}, color="#ffc864")
-    # 往上的門口、維修架旁與另一頭的門各一盞，掛在鏡頭看得到的高度；中間那幾塊平台的底面才看得出來（BG-140）。
-    # 階梯和外套上方一盞籠燈：這一頭原本是全黑的，看不出階梯接到哪一塊平台。
-    stair.fixed_lamps({(29, 9): "cage_worklight"}, glow=0.8, color="#ffc864")
-    stair.fixed_lamps({(9, 14): "bulkhead_wall", (16, 13): "bulkhead_wall", (32, 13): "bulkhead_wall", (21, 17): "bulkhead_wall"}, glow=0.6)
-    # 地面剖面（NE-462）：混凝土地面本體和上緣一樣亮，入口的地面邊緣對比只有 0.36（門檻 1.00）。
-    # 和當舖室內那段一樣畫室內的地面剖面，走道下方壓暗、上緣下面一條陰影，地面的邊讀得出來。
-    stair.map_extra = getattr(stair, 'map_extra', {})
-    stair.map_extra['ground_section'] = {"style": "interior", "start": 14, "min_level": 0.15, "fade_depth": 260, "fade": 0.5, "lip_shadow": 0.95}
-    stair.features = {"landmark": "下行臺階和牆上的籠燈。", "loop": "沿原門返回後巷。"}
-    return alley, stair
+    return (alley,)

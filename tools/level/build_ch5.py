@@ -82,7 +82,7 @@ def main():
     areas = service_route.extend(kit, areas)
     targets = set(kit.RES) | set(kit.PORTALS)
     for room in areas:
-        marks = [(room.grid.at(x, GROUND - 1), (x, GROUND - 1)) for x in range(room.w)]
+        marks = [(room.grid.at(x, y), (x, y)) for y in range(room.h) for x in range(room.w)]
         start = next(cell for glyph, cell in marks if glyph == "P")
         goals = [(glyph, cell) for glyph, cell in marks if glyph in targets]
         issues = room.check() + kit.reachable(room, start, goals)

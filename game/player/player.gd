@@ -95,6 +95,8 @@ var pushing_cart := false
 ## 推著車挨近窗口時往哪邊走、走多快（-1～1）；NAN 是照玩家的操作。
 var cart_drive := NAN
 var _avoidance_held := false
+## 被人扛在肩上（NE-559）：扛的人朝哪一邊（0 是沒有）。位置由扛的人決定，她只剩手能動，可以瞄準開槍。
+var shouldered := 0
 ## 看頭目登場（NE-577）：不收輸入，但照常落地、站好，不會停在半空。
 var _watching := false
 var _watched: Node2D
@@ -481,6 +483,16 @@ func _physics_process(delta: float) -> void:
 	_tick_timers(delta)
 	_update_aim(delta)
 	_update_weapon_light(delta)
+	if shouldered != 0:
+		state = State.NORMAL
+		velocity = Vector2.ZERO
+		is_crouching = false
+		is_blocking = false
+		_dash_buffer_left = 0.0
+		_jump_buffer_left = 0.0
+		if not holds_melee_weapon():
+			charged.tick(delta, Input.is_action_pressed(&"shoot"))
+		return
 	if _watching and state in [State.NORMAL, State.DASH]:
 		state = State.NORMAL
 		velocity.x = move_toward(velocity.x, 0.0, tuning.ground_deceleration * delta)

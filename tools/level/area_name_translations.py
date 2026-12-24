@@ -10,7 +10,7 @@ AREA_NAMES = {
     "廣播站錄音室": {"en": "Recording Booth", "ja": "放送局の録音室"},
     "廣播站屋頂": {"en": "Broadcast Station Roof", "ja": "放送局の屋上"},
     '灰道換班廊': {"en":"Gray Road Shift Hallway", "ja":"灰の道・交代の廊下"},
-    '地下室樓梯口': {"en": "Basement Stairs", "ja": "地下室の階段口"},
+    '地下室後巷': {"en": "Alley Down to the Basement", "ja": "地下室へ下る路地"},
     '當舖後巷': {"en": "Alley Behind the Pawnshop", "ja": "質屋の裏路地"},
     '當舖（貨架盤點）': {"en": "Pawnshop (Checking the Shelves)", "ja": "質屋(棚の確認)"},
     "廠房回程梯與屋頂": {"en":"Factory Stairs and Roof","ja":"工場の帰り階段と屋上"},
