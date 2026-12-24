@@ -299,11 +299,18 @@ func _test_handoff_and_dark() -> void:
 	var overrides: Array[StringName] = []
 	var note := func(id: StringName, _profile: Resource, _fade: float) -> void: overrides.append(id)
 	EventBus.lighting_override_requested.connect(note)
+	var fighting := {}
+	var watch := func(id: StringName, _value: Variant) -> void: fighting[id] = HudRules.boss_fight
+	GameState.flag_changed.connect(watch)
+	check(HudRules.boss_fight, "nobody can be talked to while she is still fighting")
 	_boss._catch(4)
 	check(_boss.fsm.is_in(&"yanked"), "the last one is shown before anything else happens")
 	check(await _until(func() -> bool: return GameState.has_flag(AtroposBoss.MIDPOINT), 240), "then she stops and the talk at the railing may begin")
 	check(await _until(func() -> bool: return GameState.has_flag(AtroposBoss.DEPARTED) and _boss.phase == 1, 1200), "after Egret has gone the second half starts")
 	check(_boss.goods.is_empty() and overrides.has(AtroposBoss.DARK), "the lights go out and nothing is left to hide behind")
+	check(fighting.get(AtroposBoss.MIDPOINT) == false, "Egret can be spoken to again if the talk at the railing was put off")
+	check(HudRules.boss_fight, "the second half is a fight again")
+	GameState.flag_changed.disconnect(watch)
 	EventBus.lighting_override_requested.disconnect(note)
 	check(await wait_state(_boss, &"idle", 400) and _cells == [3.0, 3], "three exchanges are left (%s)" % [_cells])
 

@@ -223,6 +223,7 @@ func _on_arena_flag(id: StringName, value: Variant) -> void:
 			_apply_phase(1, false)
 		hurtbox.enabled = true
 		if _awake:
+			HudRules.boss_fight = true
 			_show_cells()
 			fsm.transition(&"intro")
 			_lights_out()
@@ -285,6 +286,7 @@ func _hold_tick(_delta: float) -> void:
 func _present_handoff() -> void:
 	if not is_inside_tree() or not _has_living_player() or not fsm.is_in(&"work_hold"):
 		return
+	HudRules.boss_fight = false  # 她停手了：取消對話以後還要能再找鷺說話，格子留著
 	GameState.set_flag(MIDPOINT, true)
 	var at := get_parent()
 	while at != null and not at is Level:
