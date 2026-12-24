@@ -3,6 +3,7 @@ extends RefCounted
 ## 影子的共用畫法（BG-141）：角色腳下（ContactShadow）、過場演員（CutsceneActor）、擺設（PropGrounding）
 ## 與平台下方、牆腳的暗處（Terrain、PlatformDeck）都用這裡的三種筆觸，深淺與邊緣才會一致。
 ##   patch  踩在地面上的一小片：只落在可以站的那一面（走道的亮邊），下緣就是地面的前緣，地板正面不畫。
+##   sole   踩著的鞋底：一片 patch，再往前緣下方柔柔地多帶幾像素，地面的亮線才不會從鞋底整條穿過去。
 ##   streak 從腳邊往背光那一側拖出去的影子：靠近腳的一端硬而深，越遠越淡。
 ##   pool   過場舞台的地板上的一片：最深的那條線貼著鞋底，前後左右四邊都是軟的；往前往後多遠由舞台的地板範圍決定。
 ##   shade  平台底下、牆腳的暗處：貼著遮住光的那條邊最深，往外散開。
@@ -15,6 +16,8 @@ const LIP := 1.0
 ## 一片影子的高（像素）：剛好蓋住亮邊，不超出地面的前緣。
 const HEIGHT := LIP * 2.0
 const SIZE := Vector2i(64, 16)
+## 鞋底的暗處往前緣下方多帶多少像素（越下面越淡）。
+const SOLE_DEPTH := 3.0
 ## 平台下方的暗處兩端各漸變多少像素。
 const SHADE_END := 14.0
 ## 一盞燈最遠把影子拖出多少像素，以及燈的亮度到多少算最深。
@@ -38,6 +41,12 @@ static func patch(canvas: CanvasItem, from: float, to: float, spans: PackedVecto
 	_across(canvas, contact_texture(), from, to, spans, alpha)
 
 
+## 踩著的鞋底：只有鞋子那麼寬的一小片，壓住鞋底下方的亮線。
+static func sole(canvas: CanvasItem, from: float, to: float, spans: PackedVector3Array, alpha: float) -> void:
+	patch(canvas, from, to, spans, alpha)
+	_across(canvas, _shade(), from, to, spans, alpha, LIP, SOLE_DEPTH)
+
+
 ## 往背光側拖出去的影子：near 是靠腳的一端，far 是遠的一端（可以在左邊）。
 static func streak(canvas: CanvasItem, near: float, far: float, spans: PackedVector3Array, alpha: float) -> void:
 	_across(canvas, _streak(), near, far, spans, alpha)
@@ -54,7 +63,7 @@ static func pool(canvas: CanvasItem, start: float, end: float, y: float, reach: 
 	canvas.draw_texture_rect_region(texture, Rect2(minf(start, end), y, end - start, reach.y), Rect2(0.0, middle, SIZE.x, middle), color)
 
 
-static func _across(canvas: CanvasItem, texture: Texture2D, start: float, end: float, spans: PackedVector3Array, alpha: float) -> void:
+static func _across(canvas: CanvasItem, texture: Texture2D, start: float, end: float, spans: PackedVector3Array, alpha: float, top := -LIP, height := HEIGHT) -> void:
 	var length := end - start
 	if absf(length) < 0.5 or alpha <= 0.004:
 		return
@@ -69,7 +78,7 @@ static func _across(canvas: CanvasItem, texture: Texture2D, start: float, end: f
 		# 從 start 這一端開始讀貼圖；往左拖的影子整張左右相反。負的寬度只翻轉貼圖、不移動位置，所以位置一律給左上角。
 		var u := ((left if length > 0.0 else right) - start) / length * SIZE.x
 		var width := (right - left) / absf(length) * SIZE.x
-		canvas.draw_texture_rect_region(texture, Rect2(left, span.z - LIP, (right - left) * signf(length), HEIGHT), Rect2(u, 0.0, width, SIZE.y), color)
+		canvas.draw_texture_rect_region(texture, Rect2(left, span.z + top, (right - left) * signf(length), height), Rect2(u, 0.0, width, SIZE.y), color)
 
 
 ## 貼著一條水平邊的暗處。edge 是那條邊（左、右、y），depth 往外多遠（負的往上）；只畫 clip 裡面的部分。

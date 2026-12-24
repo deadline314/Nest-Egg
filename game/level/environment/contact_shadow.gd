@@ -1,7 +1,7 @@
 class_name ContactShadow
 extends Node2D
 ## 角色腳下的影子（BG-29、BG-141）：往下找實際的支撐面（地面或單向平台），影子畫在那個面上。
-##   踩在地上：每隻腳底下一小片最深的影子（跟著骨架的腳走，抬起的那隻腳就淡掉），加上整個身體的一片淡影，
+##   踩在地上：每隻鞋底各一小片最深的影子（跟著骨架的腳走，抬起的那隻腳就淡掉；兩腳之間透得出地面，看得出哪隻腳踩著），加上整個身體的一片淡影，
 ##             再從腳邊往背光的那一側拖出一道，靠腳硬、越遠越淡。
 ##   離地：    影子留在底下的地面，越高越散越淡，但一直看得到自己會落在哪裡；MAX_DROP 以內沒有支撐面就不畫，不會浮在坑洞上，也不會穿到下一層。
 ##   台階：    每一階畫在自己的高度，剛好畫到那一階的邊；懸空的那一側不畫。
@@ -22,8 +22,9 @@ const SURFACE_TOLERANCE := 5.0
 const STEP_DROP := 20.0
 ## 腳底離支撐面不超過這麼多（像素）才算踩著。
 const STANDING := 1.0
-## 身體的淡影、腳底的深影與拖出去那一道的不透明度；沒有腳的生物（四足、機械）中間那一片用 BASE_ALPHA。
+## 倒在地上的身體、站著時身體的淡影、腳底的深影與拖出去那一道的不透明度；沒有腳的生物（四足、機械）中間那一片用 BASE_ALPHA。
 const BODY_ALPHA := 0.6
+const STANDING_ALPHA := 0.36
 const BASE_ALPHA := 0.94
 const LEAN_ALPHA := 0.74
 ## 離地最高時，影子比踩在地上寬多少；離地後還留多少深淺（最後一段才淡到沒有，走出 MAX_DROP 時不會突然消失）。
@@ -33,7 +34,9 @@ const FADE_FROM := 0.85
 ## 體型超過這個半寬（像素）的角色，腳底的深影跟著變寬，最多到 MAX_BULK 倍；整個身體的淡影也深一點。
 const NORMAL_HALF_WIDTH := 10.0
 const MAX_BULK := 1.8
-const BULK_ALPHA := 0.8
+const BULK_ALPHA := 0.5
+## 一隻鞋底深影的半寬（像素）：比鞋子長一點點，兩腳靠近時也不會連成一條。過場的地板有透視，用 ShadowPaint.FOOT_HALF。
+const FOOT_HALF := 9.0
 ## 找一階的邊在哪裡時對分幾次（最寬 STRIDE 像素，六次之後誤差不到半像素）。
 const EDGE_STEPS := 6
 const MAX_HEIGHT := ShadowPaint.HEIGHT
@@ -404,12 +407,12 @@ func _draw() -> void:
 	if _shift != 0.0 and grounded > 0.0:
 		ShadowPaint.streak(self, 0.0, signf(_shift) * half + _shift, _spans, LEAN_ALPHA * _shift_alpha * grounded)
 	var bulk := _bulk() if _has_feet else 1.0
-	var body_alpha := lerpf(BODY_ALPHA, BULK_ALPHA, (bulk - 1.0) / (MAX_BULK - 1.0))
+	var body_alpha := lerpf(STANDING_ALPHA, BULK_ALPHA, (bulk - 1.0) / (MAX_BULK - 1.0))
 	ShadowPaint.patch(self, -half, half, _spans, lerpf(BASE_ALPHA, body_alpha, grounded if _has_feet else 0.0) * _strength)
 	if _has_feet:
-		var foot_half := ShadowPaint.FOOT_HALF * bulk
+		var foot_half := FOOT_HALF * bulk
 		for foot in _feet:
-			ShadowPaint.patch(self, foot.x - foot_half, foot.x + foot_half, _spans,
+			ShadowPaint.sole(self, foot.x - foot_half, foot.x + foot_half, _spans,
 					BASE_ALPHA * grounded * ShadowPaint.foot_weight(foot.y))
 	elif grounded > 0.0:
 		ShadowPaint.patch(self, -half * CORE_WIDTH, half * CORE_WIDTH, _spans, BASE_ALPHA * grounded)

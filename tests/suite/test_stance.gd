@@ -145,6 +145,9 @@ func _test_edges_and_walls() -> void:
 		var shadow := open.get_node(^"ContactShadow") as ContactShadow
 		check(shadow.is_cast() and shadow._has_feet and minf(ShadowPaint.foot_weight(shadow._feet[0].y), ShadowPaint.foot_weight(shadow._feet[1].y)) > 0.95,
 				"%s has a dark shadow under each foot while standing" % id)
+		var sole := ContactShadow.FOOT_HALF * shadow._bulk()
+		var between := ShadowPaint._bell(clampf(0.5 - absf(shadow._feet[0].x - shadow._feet[1].x) * 0.25 / sole, 0.0, 1.0))
+		check(between < 0.5, "%s shows ground between the two feet instead of one long line (%.2f)" % [id, between])
 		var standing := shadow._surface
 		open.set_physics_process(false)
 		open.position.y -= 30.0
