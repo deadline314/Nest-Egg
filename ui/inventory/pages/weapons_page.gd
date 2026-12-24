@@ -3,6 +3,10 @@ extends CardListPage
 ## 武器與彈藥：每個武器欄一列（名稱、彈匣、備彈），可直接設為手上武器。
 
 
+func is_open() -> bool:
+	return Unlocks.has_page(&"weapons")
+
+
 func tab_title() -> String:
 	return Labels.get_text(&"weapons")
 

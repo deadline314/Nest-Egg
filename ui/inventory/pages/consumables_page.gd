@@ -25,6 +25,10 @@ func _text(key: String) -> String:
 	return TEXT.get(Story.language, TEXT[StoryLocale.SOURCE_LANGUAGE])[key]
 
 
+func is_open() -> bool:
+	return Unlocks.has_page(&"supplies")
+
+
 func tab_title() -> String:
 	return _text("title")
 

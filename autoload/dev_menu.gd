@@ -148,6 +148,25 @@ func choose(entry: Dictionary) -> bool:
 	return true
 
 
+## 這一輪「全部都有」與「照進度」互換（NE-636）。只在除錯版的 F5 選單裡，登記在 RELEASE_GATING.md。
+## 打開時把表上的武器放進空的武器欄；關掉只收回能力，武器留在身上。
+func toggle_unlocks() -> void:
+	var player := get_tree().get_first_node_in_group(&"player") as Player
+	if player == null:
+		_status.text = "進到關卡裡才能切換"
+		return
+	var everything := Unlocks.mode() != Unlocks.MODE_ALL
+	GameState.set_flag(Unlocks.MODE_FLAG, Unlocks.MODE_ALL if everything else Unlocks.MODE_STEPS, false)
+	if everything:
+		var held := player.loadout.active_slot
+		for id in Unlocks.rows():
+			var weapon := Unlocks.weapon_of(id)
+			if weapon != null and player.loadout.find_slot(weapon.id) < 0 and player.loadout.slot_count() < Loadout.slot_limit():
+				player.loadout.equip(weapon)
+		player.loadout.select(held)
+	_status.text = "現在全部都有" if everything else "現在照進度開放"
+
+
 func _change_scene(path: String) -> void:
 	get_tree().change_scene_to_file.call_deferred(path)
 
@@ -164,6 +183,7 @@ func _build() -> void:
 	box.add_child(_list)
 	for entry in entries:
 		_list.add_child(UiKit.button(str(entry["name"]), choose.bind(entry), str(entry.get("tip", ""))))
+	_list.add_child(UiKit.button("能力全部都有／照進度", toggle_unlocks, "切換這一輪的能力和武器；進到關卡裡才能按"))
 	_list.add_child(UiKit.button(str(BACK_TO_MENU_ENTRY["name"]), choose.bind(BACK_TO_MENU_ENTRY), str(BACK_TO_MENU_ENTRY["tip"])))
 	_status = UiKit.label("", 9, UiStyle.color(&"muted"))
 	box.add_child(_status)

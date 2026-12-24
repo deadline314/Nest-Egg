@@ -4,6 +4,10 @@ extends CardListPage
 ## 能力清單是資料（data/abilities/），這裡不寫死任何一項。
 
 
+func is_open() -> bool:
+	return Unlocks.has_page(&"implants")
+
+
 func tab_title() -> String:
 	return Labels.get_text(&"cyberware")
 

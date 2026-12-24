@@ -73,4 +73,4 @@ func _update_teaching(delta: float) -> void:
 		if _read >= HudRules.timing("board_taught_seconds"):
 			HudRules.mark_taught(teach_id())
 	# 正在讀的不中途收掉（戰鬥除外）；教過的下一次不再展開。
-	_prompt.enabled = not HudRules.in_combat() and (reading or _prompt.display_alpha() > 0.0 or not HudRules.taught(teach_id()))
+	_prompt.enabled = Unlocks.knows(text) and not HudRules.in_combat() and (reading or _prompt.display_alpha() > 0.0 or not HudRules.taught(teach_id()))

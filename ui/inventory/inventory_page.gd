@@ -25,6 +25,11 @@ func bind(p_context: InventoryContext) -> void:
 @abstract func tab_tooltip() -> String
 
 
+## 這一頁有沒有東西可以看；還沒有就不出現在分類裡（功能開放表的 page）。
+func is_open() -> bool:
+	return true
+
+
 ## 分頁標籤是否要顯示提醒點（例如有新取得的道具）。
 func tab_has_alert() -> bool:
 	return false

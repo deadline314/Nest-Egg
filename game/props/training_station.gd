@@ -119,6 +119,8 @@ func _physics_process(delta: float) -> void:
 		_poll = POLL_INTERVAL
 		var was_active := _active
 		_refresh()
+		if _active and not Unlocks.knows(data.prompt):
+			_pass_by()
 		if was_active != _active:
 			_phase = &"idle"
 			_pose_arms(&"rest")
@@ -244,6 +246,12 @@ func _complete() -> void:
 	_active = false
 	GameState.set_flag(data.done_flag)
 	publish_completion()
+
+
+## 還沒學會這一站教的動作（NE-636）：當作走過，不擋後面的路，也不播練完的話。
+func _pass_by() -> void:
+	GameState.set_flag(data.done_flag)
+	_refresh()
 
 
 func publish_completion() -> void:

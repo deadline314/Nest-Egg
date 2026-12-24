@@ -1552,6 +1552,8 @@ func _on_blocked(info: DamageInfo) -> void:
 
 ## 清場標點：幾秒內連殺數隻、場上沒有活著的敵人時播清場回饋（慢動作走白名單，有冷卻）。
 static var _recent_kills: Array[int] = []
+## 掉在地上、還沒被撿走的開放表武器。
+const UNLOCK_DROP := &"unlock_drops"
 const CLEAR_OUT_KILLS := 3
 const CLEAR_OUT_WINDOW_MSEC := 6000
 
@@ -1622,6 +1624,7 @@ func _on_died(info: DamageInfo) -> void:
 		_note_kill()
 		EventBus.enemy_killed.emit(data.id, by_finisher)
 		_try_drop(by_finisher)
+	_drop_unlock()
 	if info != null and info.environmental:
 		EventBus.enemy_killed_by_environment.emit(data.id, info.source_id)
 	_on_defeated(info)
@@ -1631,6 +1634,17 @@ func _on_died(info: DamageInfo) -> void:
 func _try_drop(by_finisher: bool) -> void:
 	_drop_credits()
 	_drop_supply(by_finisher)
+
+
+## 主角還沒有的武器就從他手上掉下來（功能開放表）；怎麼打倒的都掉，地上已經有一把就不再掉。
+func _drop_unlock() -> void:
+	var weapon := Unlocks.drop_of(data.id)
+	if weapon == null or get_parent() == null or get_tree().get_first_node_in_group(UNLOCK_DROP) != null:
+		return
+	var pickup := WeaponPickup.new()
+	pickup.configure(weapon)
+	pickup.add_to_group(UNLOCK_DROP)
+	Pickup.toss(get_parent(), pickup, _loot_point() + Vector2(0, -data.body_size.y * 0.5), 14.0 * -facing)
 
 
 func _drop_supply(by_finisher: bool) -> void:

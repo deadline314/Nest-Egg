@@ -14,6 +14,10 @@ var _arm_targets: Array[ArmShieldPartData] = []
 var _part_targets: Array[Dictionary] = []
 
 
+func is_open() -> bool:
+	return Unlocks.has_page(&"mods")
+
+
 func tab_title() -> String:
 	return Labels.get_text(&"mods")
 

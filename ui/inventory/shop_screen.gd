@@ -32,6 +32,11 @@ func _legend_template() -> String:
 	return Labels.get_text(key) % tabs_hint
 
 
+## 櫃台上的分頁由店家決定，不看背包開到哪裡。
+func _page_open(_index: int) -> bool:
+	return true
+
+
 ## 空櫃台沿用空貨架畫面，玩家仍可離開。
 func _build_pages() -> Array[InventoryPage]:
 	var pages: Array[InventoryPage] = []

@@ -40,6 +40,7 @@ func add(data: ConsumableData) -> bool:
 	if data == null or is_full(data):
 		return false
 	_counts[data.id] = count(data.id) + 1
+	Unlocks.take(&"supplies")
 	changed.emit()
 	return true
 

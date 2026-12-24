@@ -47,6 +47,9 @@ func queue_command(action: StringName = &"") -> void:
 		return
 	if action == &"shoot" and player.carry != null and (player.carry.is_holding() or player.carry.holds_back_shoot()):
 		return
+	if not player.can_melee():
+		player._missing_move(false)
+		return
 	_deadline_ms = _now_msec() + int(MeleeData.buffer_time() * 1000.0)
 
 

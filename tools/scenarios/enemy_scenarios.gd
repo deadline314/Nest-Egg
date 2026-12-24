@@ -57,6 +57,7 @@ const SCENARIOS := {
 	"hiding_spot": "res://tools/scenarios/hiding_spot_scenario.gd",
 	"latch_door": "res://tools/scenarios/latch_door_scenario.gd",
 	"combat_talk": "res://tools/scenarios/combat_talk_scenario.gd",
+	"unlocks": "res://tools/scenarios/unlocks_scenario.gd",
 	"weapon_grant": "res://tools/scenarios/weapon_grant_scenario.gd",
 	"weapon_grant_ch2": "res://tools/scenarios/weapon_grant_ch2_scenario.gd",
 	"weapon_grant_ch3": "res://tools/scenarios/weapon_grant_ch3_scenario.gd",

@@ -8,6 +8,9 @@ const PATH := "res://data/unlocks.json"
 const MODE_FLAG := &"unlock_mode"
 const MODE_STEPS := "steps"
 const MODE_ALL := "all"
+## 玩完一次的記號（和看過的過場記在一起，跨存檔）；有了才能選一開始就全部都有。
+const FINISHED_ONCE := &"campaign_finished"
+const RESTORED_TEXT: Dictionary[String, String] = {"ja": "進行に合わせて「%s」が戻りました。", "en": "%s is back in your bag."}
 
 static var _rows: Dictionary[StringName, Dictionary] = {}
 static var _loaded := false
@@ -39,6 +42,23 @@ static func has_page(page: StringName) -> bool:
 	return not listed
 
 
+## 這句提示寫到的按鍵是不是都已經有用；教還沒拿到的動作的提示不該出現。
+static func knows(template: String) -> bool:
+	for id in rows():
+		var action: String = rows()[id]["action"]
+		if not action.is_empty() and template.contains("{%s}" % action) and not has(id):
+			return false
+	return true
+
+
+## 打倒這種敵人會掉的武器；已經有了或沒有這一列就是 null。
+static func drop_of(enemy_id: StringName) -> WeaponData:
+	for id in rows():
+		if rows()[id]["dropped_by"] == enemy_id and not has(id):
+			return weapon_of(id)
+	return null
+
+
 static func mode() -> String:
 	return str(GameState.get_flag(MODE_FLAG, ""))
 
@@ -57,8 +77,15 @@ static func begin_run(everything: bool) -> void:
 ## 拿起武器時呼叫：記下它在表上的那一列。
 static func note_weapon(weapon: WeaponData) -> void:
 	for id in rows():
-		if weapon != null and rows()[id]["weapon"] == weapon.resource_path and not GameState.has_flag(rows()[id]["flag"]):
-			GameState.set_flag(rows()[id]["flag"])
+		if weapon != null and rows()[id]["weapon"] == weapon.resource_path:
+			take(id)
+
+
+## 拿到表上的一樣東西：寫下它的旗標（已經有了就不動）。
+static func take(id: StringName) -> void:
+	var flag := flag_of(id)
+	if flag != &"" and not GameState.has_flag(flag):
+		GameState.set_flag(flag)
 
 
 static func rows() -> Dictionary[StringName, Dictionary]:
@@ -119,7 +146,7 @@ static func catch_up(snapshot: Dictionary) -> PackedStringArray:
 					continue
 				owner[key] = Loadout.snapshot_with(owner[key], weapon, _primary())
 				if key == "loadout":
-					notices.append("已依故事進度補回「%s」。" % weapon.display_name)
+					notices.append(StoryLocale.optional_text(RESTORED_TEXT, Story.language, "已依故事進度補回「%s」。") % weapon.display_name_for(Story.language))
 	return notices
 
 
@@ -147,6 +174,7 @@ static func load_rows(path: String, report := true) -> Dictionary[StringName, Di
 		translations.assign(raw.get("translations", {}))
 		result[StringName(raw["id"])] = {"flag": StringName(raw["flag"]), "gated": raw.get("gated") == true, "always_earned": raw.get("always_earned") == true,
 			"passed": raw.get("passed", []), "page": StringName(raw.get("page", "")), "weapon": raw.get("weapon", ""),
+			"action": raw.get("action", ""), "dropped_by": StringName(raw.get("dropped_by", "")),
 			"hint": raw.get("hint", ""), "translations": translations}
 	return result
 
@@ -159,11 +187,11 @@ static func _problem(raw: Variant, known: Dictionary) -> String:
 			return "缺 %s" % key
 	if known.has(StringName(raw["id"])):
 		return "的 id 重複：%s" % raw["id"]
-	for key: String in ["page", "weapon", "hint"]:
+	for key: String in ["page", "weapon", "hint", "action", "dropped_by"]:
 		if not raw.get(key, "") is String:
 			return "（%s）的 %s 要是文字" % [raw["id"], key]
 	if not raw.get("passed", []) is Array or not raw.get("translations", {}) is Dictionary:
 		return "（%s）的 passed 要是清單、translations 要是物件" % raw["id"]
-	if raw.get("weapon", "") != "" and not (ResourceLoader.exists(raw["weapon"]) and load(raw["weapon"]) is WeaponData):
+	if raw.get("weapon", "") != "" and not ResourceLoader.exists(raw["weapon"]):
 		return "（%s）找不到武器 %s" % [raw["id"], raw["weapon"]]
 	return ""

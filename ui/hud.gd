@@ -443,7 +443,7 @@ static func controls_items() -> Array[PackedStringArray]:
 
 
 static func _controls_template() -> String:
-	var template := _hud_text("full_controls")
+	var template := "　".join(Array(_hud_text("full_controls").split("　", false)).filter(Unlocks.knows))
 	return template.replace("/1～4", "") if InputBindings.using_gamepad else template
 
 
@@ -451,7 +451,8 @@ static func _controls_template() -> String:
 static func hold_rules() -> String:
 	var lines := PackedStringArray()
 	for rule: String in HOLD_RULE_TRANSLATIONS.get(Story.language, HOLD_RULES):
-		lines.append(InputBindings.format(rule))
+		if Unlocks.knows(rule):
+			lines.append(InputBindings.format(rule))
 	return "\n".join(lines)
 
 

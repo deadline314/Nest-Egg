@@ -198,7 +198,7 @@ func _open_main_menu() -> void:
 	for issue in _run_store.issues:
 		push_warning("[RunSave] %s" % issue)
 	menu.continue_requested.connect(_on_continue_requested, CONNECT_DEFERRED)
-	menu.start_requested.connect(_on_start_requested, CONNECT_DEFERRED)
+	menu.start_requested.connect(func(difficulty: DifficultyData) -> void: _on_start_requested(difficulty, menu.everything), CONNECT_DEFERRED)
 	menu.quit_requested.connect(_quit, CONNECT_DEFERRED)
 	await _switch_to(menu, Transition.SYSTEM)
 
@@ -258,10 +258,10 @@ static func _edition_save_notice(edition: CampaignEdition, can_resume: bool) -> 
 			"這是「%s」的存檔，要用那個版本才能玩。存檔沒有變。") % title
 
 
-func _on_start_requested(difficulty: DifficultyData) -> void:
+func _on_start_requested(difficulty: DifficultyData, everything := false) -> void:
 	if _route_pending():
 		return
-	await _cover_route(Transition.SYSTEM, _start_run.bind(difficulty))
+	await _cover_route(Transition.SYSTEM, _start_run.bind(difficulty, everything))
 
 
 func _start_run(difficulty: DifficultyData, everything := false) -> void:
@@ -590,6 +590,7 @@ func _finish_chapter(data: LevelData, source: Level) -> void:
 		_show_destination_failure(_on_level_completed.bind(data, weakref(source)), false, "ending")
 		return
 	_chapter_complete = true
+	WatchedScenes.mark(Unlocks.FINISHED_ONCE)
 	await _show_victory(data.chapter)
 
 

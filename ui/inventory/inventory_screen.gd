@@ -92,9 +92,9 @@ func _input(event: InputEvent) -> void:
 	elif event.is_action_pressed(&"inventory") or event.is_action_pressed(&"pause"):
 		close()
 	elif event.is_action_pressed(&"inventory_prev_tab"):
-		select_tab(posmod(_current - 1, _pages.size()))
+		_step_tab(-1)
 	elif event.is_action_pressed(&"inventory_next_tab"):
-		select_tab(posmod(_current + 1, _pages.size()))
+		_step_tab(1)
 	elif event.is_action_pressed(&"ui_up", true):
 		_pages[_current].navigate(Vector2i(0, -1))
 	elif event.is_action_pressed(&"ui_down", true):
@@ -135,6 +135,8 @@ func open() -> void:
 	_title.visible = _pages.size() > 1  # 只有一頁時大字已經是同一句
 	for page in _pages:
 		page.visible = false
+	while not _page_open(_current):
+		_current = posmod(_current + 1, _pages.size())
 	_show_page(_current, false)
 	_refresh_tab_labels()
 	_refresh_legend()
@@ -166,8 +168,20 @@ func page_index(page_type: Script) -> int:
 	return -1
 
 
+## 還沒有內容的分頁不出現；最後一頁（角色狀態）一直都在。
+func _page_open(index: int) -> bool:
+	return _pages[index].is_open()
+
+
+func _step_tab(direction: int) -> void:
+	var index := posmod(_current + direction, _pages.size())
+	while not _page_open(index):
+		index = posmod(index + direction, _pages.size())
+	select_tab(index)
+
+
 func select_tab(index: int) -> void:
-	if index == _current or index < 0 or index >= _pages.size():
+	if index == _current or index < 0 or index >= _pages.size() or not _page_open(index):
 		return
 	_pages[_current].page_hidden()
 	_current = index
@@ -303,6 +317,7 @@ func _refresh_tab_labels() -> void:
 		var button := _tab_buttons[i]
 		var selected := i == _current
 		var alert := _pages[i].tab_has_alert() and not selected
+		button.visible = _page_open(i)
 		button.text = _pages[i].tab_title() + (" *" if alert else "")
 		button.tooltip_text = _pages[i].tab_tooltip()
 		button.material = _sweep if selected else UiStyle.scan_material()

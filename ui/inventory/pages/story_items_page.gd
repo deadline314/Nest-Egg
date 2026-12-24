@@ -19,6 +19,10 @@ func _ready() -> void:
 	_reader.visibility_changed.connect(func() -> void: _columns.visible = not _reader.visible)
 
 
+func is_open() -> bool:
+	return Unlocks.mode() != Unlocks.MODE_STEPS or not StoryItems.owned_items().is_empty()
+
+
 func tab_title() -> String:
 	return Labels.get_text(&"story")
 

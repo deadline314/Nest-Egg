@@ -836,6 +836,18 @@ func _dry_fire() -> void:
 	EventBus.dry_fired.emit()
 
 
+## 按了還沒拿到的動作（功能開放表）：身體動一小下、一聲沒電的空響，不跳字；連按有節流。
+func _missing_move(on_feet: bool) -> void:
+	if _dry_fire_left > 0.0:
+		return
+	_dry_fire_left = DRY_FIRE_INTERVAL
+	Sfx.play(&"empty_energy", -10.0)
+	if on_feet and is_on_floor():
+		_visual.notify_land(0.25)
+	else:
+		_visual.play_weapon_check()
+
+
 ## 換彈完成：槍口一個小閃光與準星提示（取消換彈時不會走到這裡）。
 func _on_reload_finished() -> void:
 	var weapon := loadout.active_weapon()
@@ -912,6 +924,9 @@ func _spit_fire(delta: float) -> void:
 
 
 func _try_dash(input_x: float) -> void:
+	if not Unlocks.has(&"dash"):
+		_missing_move(true)
+		return
 	if _dash_cooldown_left > 0.0 or (not is_on_floor() and _air_dash_used) or not melee.can_evade():
 		# 提前按：冷卻或收招結束的瞬間自動衝刺。
 		# 出招中提早按的閃避和近戰鍵記一樣久，重招收到一半按也接得到。
@@ -1013,6 +1028,11 @@ func visual_id_of_active_weapon() -> String:
 func holds_melee_weapon() -> bool:
 	var weapon := loadout.active_weapon()
 	return weapon != null and weapon.is_melee()
+
+
+## 能不能出近戰：手上拿著，或已經拿到第一把刀（之後拿著槍也能順手揮一刀）。
+func can_melee() -> bool:
+	return holds_melee_weapon() or Unlocks.has(&"melee")
 
 
 ## 近戰攻擊的播放、判定與回饋都在近戰模組（MeleeModule，NE-277）；下面是主角這一側的入口與相容的轉接。
@@ -1337,6 +1357,10 @@ func _update_blocking() -> void:
 	if _noncombat_room:
 		return
 	var pressed := Input.is_action_pressed(&"block") and _guard_lockout_left <= 0.0
+	if pressed and not Unlocks.has(&"block"):
+		pressed = false
+		if Input.is_action_just_pressed(&"block"):
+			_missing_move(false)
 	# 舉盾需要最低能量；已經舉著的盾可以一直撐到能量耗盡。
 	var wants := pressed and melee.can_guard(Input.is_action_just_pressed(&"block")) and (guard >= tuning.guard_min_to_raise if not is_blocking else guard > 0.0)
 	if wants and not is_blocking:

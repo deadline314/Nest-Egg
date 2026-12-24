@@ -47,6 +47,8 @@ const COPY := {
 	"difficulty_hint": ["開始以後不能換難度。", "始めた後は難易度を変えられません。", "You can't change the difficulty after you start."],
 	"confirm": ["出發", "出発", "Start"],
 	"confirm_hint": ["用這個難度開始序章", "この難易度で序章を始めます。", "Start the prologue on this difficulty."],
+	"everything": ["一開始就全部都有", "最初から全部そろえる", "Start with everything"],
+	"everything_hint": ["動作和武器從序章就全部能用", "動きも武器も、序章から全部使えます。", "Every move and weapon works from the prologue."],
 	"menu_controls": ["{ui_up}/{ui_down} 選擇　{ui_accept} 確認", "{ui_up}/{ui_down} 選択　{ui_accept} 決定", "{ui_up}/{ui_down} Move   {ui_accept} Select"],
 	"difficulty_controls": ["{ui_left}/{ui_right} 選難度　{ui_accept} 確認　{ui_cancel} 返回",
 		"{ui_left}/{ui_right} 難易度を選ぶ　{ui_accept} 決定　{ui_cancel} 戻る",
@@ -64,6 +66,8 @@ const COPY := {
 const DEV_BUTTON_MARGIN := Vector2(12, 8)
 
 var _selected: DifficultyData
+## 新的一輪要不要一開始就全部都有；玩完一次才有這個選項（NE-636）。
+var everything := false
 var _camera: Camera2D
 var _ui: Control
 var _main_page: Control
@@ -80,6 +84,7 @@ var _cards: Array[UiCard] = []
 var _time := 0.0
 var _menu_legend: KeyLegend
 var _difficulty_legend: KeyLegend
+var _everything_toggle: CheckButton
 
 
 func _ready() -> void:
@@ -325,6 +330,12 @@ func _build_difficulty_page() -> void:
 	_confirm_button = UiKit.button(_text("confirm"), _on_start, _text("confirm_hint"))
 	_confirm_button.custom_minimum_size = Vector2(150, 26)
 	buttons.add_child(_confirm_button)
+	if WatchedScenes.has(Unlocks.FINISHED_ONCE):
+		_everything_toggle = CheckButton.new()
+		_everything_toggle.text = _text("everything")
+		_everything_toggle.tooltip_text = _text("everything_hint")
+		_everything_toggle.toggled.connect(func(on: bool) -> void: everything = on)
+		buttons.add_child(_everything_toggle)
 	# 「返回」只在按鍵列出現一次（可以點），不再另放返回按鈕。
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
