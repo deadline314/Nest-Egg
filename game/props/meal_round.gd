@@ -24,18 +24,26 @@ const SCRAPE_SECONDS := 1.5
 ## 手從把手移到勺子、再移回去要多久；停手多久才移回去。
 const HANDS_MOVE := 0.24
 const HANDS_STAY := 0.5
-## 勺子的動作：[第幾成, 勺尖離鍋面或碗口多遠 x, y, 柄往後上方抬幾度, 勺口往前倒多少, 0 在鍋裡～1 在碗上]。
-## 在鍋裡柄是直的、手在鍋的上方；到碗邊柄放平，手才不會高過下巴。
-const GIVE := [[0.0, -2.5, 0.6, 72.0, 0.5, 0.0], [0.13, -0.6, 1.8, 63.0, 0.3, 0.0], [0.25, -0.6, -2.0, 42.0, 0.0, 0.0],
-	[0.45, -2.7, -2.4, 5.0, 0.0, 1.0], [0.53, -1.7, -2.2, 3.0, 0.1, 1.0], [0.66, -1.2, -2.2, 4.0, 1.25, 1.0],
-	[0.76, -2.4, -2.1, 8.0, 0.4, 1.0], [1.0, -2.5, 0.6, 72.0, 0.5, 0.0]]
-const TAKE_BACK := [[0.0, -2.5, 0.6, 72.0, 0.5, 0.0], [0.15, -1.0, -2.6, 48.0, 0.4, 0.0], [0.32, -1.6, -1.2, 7.0, 0.3, 1.0], [0.44, -0.8, 0.4, 9.0, 0.45, 1.0],
-	[0.56, -1.2, -1.6, 5.0, 0.0, 1.0], [0.76, -1.0, -3.4, 44.0, 0.1, 0.0], [0.87, -0.5, -3.0, 50.0, 1.2, 0.0], [1.0, -2.5, 0.6, 72.0, 0.5, 0.0]]
-const SCRAPE := [[0.0, -2.5, 0.6, 72.0, 0.5, 0.0], [0.16, 0.4, 4.6, 62.0, 0.2, 0.0], [0.32, -3.5, 5.0, 76.0, 0.5, 0.0], [0.46, 0.8, 4.8, 60.0, 0.2, 0.0],
-	[0.62, -2.0, -3.0, 34.0, 0.0, 0.0], [0.82, -2.0, -3.4, 30.0, 0.55, 0.0], [1.0, -2.5, 0.6, 72.0, 0.5, 0.0]]
-const LADLE := 9.5
-## 勺口的半徑：碗口的一半多一點，舀得進碗裡。
-const CUP := 1.25
+## 勺子的動作：[第幾成, 勺口中心離鍋面或碗口多遠 x, y, 柄往後上方抬幾度, 0 在鍋裡～1 在碗上]。
+## 勺子是一整支：柄抬 LADLE_REST 度時勺口是平的，再往上抬就往前倒。在鍋裡柄是直的；倒粥時手也不會高過下巴。
+const GIVE := [[0.0, -2.5, 0.6, 72.0, 0.0], [0.13, -0.6, 1.8, 50.0, 0.0], [0.25, -0.6, -2.2, 11.0, 0.0], [0.45, -2.7, -2.4, 7.0, 1.0],
+	[0.54, -2.7, -1.4, 11.0, 1.0], [0.66, -2.4, -0.3, 34.0, 1.0], [0.78, -2.8, -1.4, 18.0, 1.0], [1.0, -2.5, 0.6, 72.0, 0.0]]
+const TAKE_BACK := [[0.0, -2.5, 0.6, 72.0, 0.0], [0.15, -1.6, -3.4, 30.0, 0.0], [0.32, -0.9, -1.8, 18.0, 1.0], [0.44, -0.4, 0.2, 20.0, 1.0],
+	[0.56, -1.2, -1.9, 8.0, 1.0], [0.76, -1.0, -3.4, 12.0, 0.0], [0.87, -0.5, -3.0, 52.0, 0.0], [1.0, -2.5, 0.6, 72.0, 0.0]]
+const SCRAPE := [[0.0, -2.5, 0.6, 72.0, 0.0], [0.16, 0.4, 4.6, 62.0, 0.0], [0.32, -3.5, 5.0, 76.0, 0.0], [0.46, 0.8, 4.8, 60.0, 0.0],
+	[0.62, -2.0, -3.0, 16.0, 0.0], [0.82, -2.0, -3.4, 40.0, 0.0], [1.0, -2.5, 0.6, 72.0, 0.0]]
+## 勺子圖的範圍（世界像素，原點在勺口中心）、勺口的半徑；要和 paint_ladle.py 一致。
+const LADLE_BOX := Rect2(-12.6, -3.6, 14.5, 5.6)
+const LADLE_MOUTH := Vector2(1.26, 0.36)
+## 手握在離勺口多遠：[在鍋裡握柄尾, 到碗邊往前握一點，倒的時候手才不會太高]。
+const GRIP := [9.2, 6.8]
+const LADLE_REST := 11.5
+## 勺子伸進粥裡時，旁邊被擠開的一圈多寬、多高。
+const RIPPLE := Vector2(1.9, 0.5)
+## 鍋口前緣在鍋口中心下面多少。
+const POT_LIP := 1.3
+## 舀起來以後幾時從勺底滴下來（第幾成）。
+const DRIPS := [0.3, 0.37, 0.79]
 ## 離開窗口多久、下一盞燈才亮。
 const NEXT_LAMP := 0.7
 ## 窗口在她前面這個範圍內就搆得到；停下來會自己把車推到剛好的距離（鍋在前，碗在鍋的正上方）。
@@ -61,7 +69,7 @@ const POT_SIZE := Vector2(17.0, 13.0)
 ## 鍋底坐進檯面的圍邊裡。
 const POT_AT := Vector2(-3.0, 1.1)
 const PORRIDGE := Color("c4b48c")
-const STEEL := Color("9aa3ad")
+const METAL := Color(0.82, 0.85, 0.9)
 
 var player: Player
 var bowls := PackedInt32Array()
@@ -470,11 +478,11 @@ func _hold(delta: float) -> void:
 	var bar := Vector2(_handle_x() + 1.0, FLOOR_Y - CART_SIZE.y + 2.0)
 	var w := smoothstep(0.0, 1.0, _hands)
 	var pose := ladle_pose()
-	var up: float = pose[3]
+	var up: float = pose[2]
 	if w > 0.0:
 		rig.bow(lerpf(0.16, 0.07, up) * w, lerpf(0.22, 0.1, up) * w)
 	# 前手先放（搆不到就稍微前傾），後手跟著傾過的肩膀放
-	rig.place_hand(&"front", bar.lerp(_grip_of(pose), w), lerpf(0.0, lerpf(0.55, -0.3, up), w), 1.0, null, LEAN_FAR if w > 0.0 else LEAN)
+	rig.place_hand(&"front", bar.lerp(_grip_of(pose), w), (float(pose[1]) - 0.6) * 0.6 * w, 1.0, null, LEAN_FAR if w > 0.0 else LEAN)
 	rig.place_hand(&"back", (bar + Vector2(1.5, -0.6)).lerp(_pot_mouth() + Vector2(-7.4, 0.5), w), 0.0)
 
 
@@ -645,6 +653,15 @@ func _place_cart() -> void:
 	_ladle.queue_redraw()
 
 
+## 粥掉進鍋裡，看得到的最低處：鍋子快空時，後半段被鍋子前緣擋住。
+func _pot_end() -> float:
+	return _pot_mouth().y + minf((1.0 - pot_share()) * 6.0, POT_LIP)
+
+
+func _pot_is_deep() -> bool:
+	return (1.0 - pot_share()) * 6.0 > POT_LIP
+
+
 func _pot_mouth() -> Vector2:
 	return (_pot_layer.get_node("Pot") as Node2D).global_position + Vector2(0.0, -POT_SIZE.y * 0.837)
 
@@ -657,24 +674,27 @@ func _draw_porridge(on: Node2D) -> void:
 	MealWindow.draw_surface(on, Vector2(0.0, -POT_SIZE.y * 0.837), Vector2(POT_SIZE.x * 0.385, 1.75), pot_share(), 6.0, _slosh * 0.16)
 
 
-## 勺子現在的樣子：[勺尖位置, 柄的方向（弧度，0 往後、越大越直）, 勺口往前倒多少, 0 在鍋裡～1 在碗上]。
+## 勺子現在的樣子：[勺口中心, 柄往後上方抬幾弧度, 0 在鍋裡～1 在碗上]。
 func ladle_pose() -> Array:
+	return _pose_at(_scoop if _scooping != null else 0.0)
+
+
+func _pose_at(t: float) -> Array:
 	var keys: Array = SCRAPE if _scrape else TAKE_BACK if _back else GIVE
-	var t := _scoop if _scooping != null else 0.0
 	var k := 1
 	while k < keys.size() - 1 and t > float(keys[k][0]):
 		k += 1
 	var at: Array = [keys[maxi(k - 2, 0)], keys[k - 1], keys[k], keys[mini(k + 1, keys.size() - 1)]]
 	var u := (t - float(at[1][0])) / (float(at[2][0]) - float(at[1][0]))
 	var v := []
-	for n in range(1, 6):
+	for n in range(1, 5):
 		v.append(cubic_interpolate_in_time(float(at[1][n]), float(at[2][n]), float(at[0][n]), float(at[3][n]), u,
 			float(at[2][0]) - float(at[1][0]), float(at[0][0]) - float(at[1][0]), float(at[3][0]) - float(at[1][0])))
-	var over := clampf(v[4], 0.0, 1.0)
+	var over := clampf(v[3], 0.0, 1.0)
 	# 粥少了要伸得深一點
 	var from := _pot_mouth() + Vector2(0.0, 3.4 * (1.0 - pot_share()) if not _scrape else 0.0)
 	var to := _scooping.bowl_mouth() if _scooping != null else from
-	return [from.lerp(to, over) + Vector2(v[0], v[1]), deg_to_rad(v[2]), v[3], over]
+	return [from.lerp(to, over) + Vector2(v[0], v[1]), deg_to_rad(v[2]), over]
 
 
 func ladle_tip() -> Vector2:
@@ -682,14 +702,58 @@ func ladle_tip() -> Vector2:
 
 
 func _grip_of(pose: Array) -> Vector2:
-	return (pose[0] as Vector2) + Vector2.from_angle(PI + float(pose[1])) * LADLE
+	return (pose[0] as Vector2) + Vector2.from_angle(PI + float(pose[1])) * lerpf(GRIP[0], GRIP[1], float(pose[2]))
 
 
-## 勺子裡有沒有粥。
-func _loaded() -> bool:
+## 勺子裡還有幾成粥：舀起來是滿的，倒的時候流掉。
+func _load() -> float:
 	if _scooping == null or _scrape:
-		return false
-	return _scoop > TAKEN_BACK - 0.06 and _scoop < 0.92 if _back else _scoop > 0.18 and _scoop < POURED + 0.08
+		return 0.0
+	return smoothstep(0.93, 0.83, _scoop) if _back and _scoop > TAKEN_BACK - 0.08 else smoothstep(0.7, 0.57, _scoop) if not _back and _scoop > 0.14 else 0.0
+
+
+## 粥從勺口流下去的這一段：[開始, 結束]（第幾成）。
+func _pouring() -> Vector2:
+	return Vector2(0.83, 0.94) if _back else Vector2(0.57, 0.72)
+
+
+## 伸進鍋裡（或從碗裡舀回來）時，粥面在哪個高度把勺子蓋住。
+func _cover(pose: Array) -> float:
+	if float(pose[2]) < 0.5:
+		return _pot_mouth().y + (1.0 - pot_share()) * 6.0 + 0.4 if pot_share() > 0.0 else INF
+	if not _back or _scooping == null:
+		return INF
+	var sunk := smoothstep(0.36, 0.43, _scoop) * smoothstep(0.55, 0.47, _scoop)
+	return _scooping.bowl_mouth().y + lerpf(4.0, 0.5, sunk) if sunk > 0.0 else INF
+
+
+## 粥面貼著勺子的那條線：勺子是圓的，靠近看的人這一側低一點，切口才不會是一條直線。
+func _waterline(x: float, tip: float, cover: float) -> float:
+	var side := (x - tip) / RIPPLE.x
+	return cover + RIPPLE.y * sqrt(maxf(0.0, 1.0 - side * side))
+
+
+## 看得到勺子的範圍：粥面以上、鍋子前緣後面。
+func _open_area(pose: Array) -> PackedVector2Array:
+	var mouth := _pot_mouth()
+	var cover := minf(_cover(pose), mouth.y + 40.0)
+	var tip: Vector2 = pose[0]
+	var open := PackedVector2Array([mouth + Vector2(40.0, -60.0), mouth + Vector2(-40.0, -60.0)])
+	if float(pose[2]) >= 0.5:
+		open.append(Vector2(mouth.x - 40.0, cover))
+		for i in 13:
+			var x := tip.x + RIPPLE.x * (i / 6.0 - 1.0)
+			open.append(Vector2(x, _waterline(x, tip.x, cover)))
+		open.append(Vector2(mouth.x + 40.0, cover))
+		return open
+	var wide := POT_SIZE.x * 0.385
+	open.append(mouth + Vector2(-40.0, 0.0))
+	for i in 41:
+		var side := i / 20.0 - 1.0
+		var x := mouth.x + side * wide
+		open.append(Vector2(x, minf(mouth.y + sqrt(maxf(0.0, 1.0 - side * side)) * 1.75, _waterline(x, tip.x, cover))))
+	open.append(mouth + Vector2(40.0, 0.0))
+	return open
 
 
 func _draw_ladle() -> void:
@@ -697,50 +761,116 @@ func _draw_ladle() -> void:
 		return
 	var pose := ladle_pose()
 	var tip: Vector2 = pose[0]
-	var tilt: float = pose[2]
-	var back := Vector2.from_angle(PI + float(pose[1]))
-	var end := tip + back * (LADLE + 2.2)
-	# 鍋子的前緣與粥面擋住伸進去的那一段
-	var mouth := _pot_mouth()
-	var deep := mouth + Vector2(0.0, (1.0 - pot_share()) * 6.0)
-	var open := PackedVector2Array([mouth + Vector2(40.0, -40.0), mouth + Vector2(-40.0, -40.0), mouth + Vector2(-40.0, 0.0)])
-	if float(pose[3]) < 0.5:
-		var wide := POT_SIZE.x * 0.385
-		for i in 13:
-			var side := cos(PI - PI * i / 12.0)
-			var low := sqrt(maxf(0.0, 1.0 - side * side)) * 1.75
-			open.append(Vector2(mouth.x + side * wide, minf(mouth.y + low, deep.y + low if pot_share() > 0.0 else INF)))
-		open.append(mouth + Vector2(40.0, 0.0))
-	else:
-		open.append(mouth + Vector2(-40.0, 40.0))
-		open.append(mouth + Vector2(40.0, 40.0))
-	var cup := PackedVector2Array()
-	for i in 11:
-		cup.append(tip + (Vector2.from_angle(PI * i / 10.0) * Vector2(CUP, CUP * 0.92)).rotated(tilt))
-	for line: Array in [[1.2, STEEL.darkened(0.62)], [0.65, STEEL.darkened(0.05)]]:
-		for part in Geometry2D.intersect_polyline_with_polygon(PackedVector2Array([cup[10].lerp(tip, 0.2), end]), open):
-			_ladle.draw_polyline(part, line[1], line[0])   # 不柔邊：放大以後柔邊會糊成一片
-	for shape in Geometry2D.intersect_polygons(cup, open):
-		if Geometry2D.triangulate_polygon(shape).is_empty():
-			continue  # 只露出一條線那麼薄
-		_ladle.draw_colored_polygon(shape, STEEL.darkened(0.35))
-	if float(pose[3]) < 0.5 and tip.y > deep.y - 0.5:
+	var at := Transform2D(float(pose[1]) - deg_to_rad(LADLE_REST), tip)
+	var open := _open_area(pose)
+	var picture := MealWindow.art("ladle")
+	if picture != null:
+		var back := at.affine_inverse()
+		var corners := PackedVector2Array([LADLE_BOX.position, Vector2(LADLE_BOX.end.x, LADLE_BOX.position.y), LADLE_BOX.end, Vector2(LADLE_BOX.position.x, LADLE_BOX.end.y)])
+		for shape in Geometry2D.intersect_polygons(at * corners, open):
+			if Geometry2D.triangulate_polygon(shape).is_empty():
+				continue  # 只露出一條線那麼薄
+			var uv := PackedVector2Array()
+			for point in shape:
+				uv.append((back * point - LADLE_BOX.position) / LADLE_BOX.size)
+			_ladle.draw_colored_polygon(shape, METAL, uv, picture)
+	var amount := _load()
+	if amount > 0.02:
+		_draw_load(at, amount, open)
+	_draw_ripple(pose)
+	_draw_pour(at, amount)
+	_draw_drips()
+
+
+## 勺子伸進粥裡時，貼著勺子擠起來的一圈。
+func _draw_ripple(pose: Array) -> void:
+	var tip: Vector2 = pose[0]
+	var cover := _cover(pose)
+	if _scooping == null or tip.y + 1.6 < cover:
 		return
-	# 勺口：裝著粥是滿的，空的看得到裡面的暗處
+	var ring := PackedVector2Array()
+	for i in 13:
+		var x := tip.x + RIPPLE.x * (i / 6.0 - 1.0)
+		ring.append(Vector2(x, _waterline(x, tip.x, cover)))
+	for i in range(12, -1, -1):
+		var side := i / 6.0 - 1.0
+		ring.append(ring[i] + Vector2(0.0, 0.3 * (1.0 - side * side)))
+	var room := PackedVector2Array()   # 鍋口以外看不到
+	var mouth := _pot_mouth() if float(pose[2]) < 0.5 else _scooping.bowl_mouth()
+	for i in 28:
+		room.append(mouth + Vector2.from_angle(TAU * i / 28.0) * (Vector2(POT_SIZE.x * 0.385, 1.75) if float(pose[2]) < 0.5 else _scooping.bowl_radius()))
+	for shape in Geometry2D.intersect_polygons(ring, room):
+		MealWindow.fill(_ladle, shape, tip, Color(1.1, 1.1, 1.08))
+
+
+## 勺裡的粥：勺子歪了粥面還是平的，往低的那一邊聚；剛舀起來會晃幾下。
+func _draw_load(at: Transform2D, amount: float, open: PackedVector2Array) -> void:
 	var brim := PackedVector2Array()
-	for i in 14:
-		brim.append(tip + (Vector2.from_angle(TAU * i / 14.0) * Vector2(CUP * 0.96, CUP * 0.33)).rotated(tilt))
-	for shape in Geometry2D.intersect_polygons(brim, open):
-		if not Geometry2D.triangulate_polygon(shape).is_empty():
-			_ladle.draw_colored_polygon(shape, PORRIDGE if _loaded() else STEEL.darkened(0.6))
-	for part in Geometry2D.intersect_polyline_with_polygon(cup, open):
-		_ladle.draw_polyline(part, STEEL.lightened(0.15), 0.35)
-	if _loaded() and tilt > 0.5:
-		var over_bowl := float(pose[3]) > 0.5
-		var into := _scooping.bowl_mouth().y + 0.8 if over_bowl else minf(deep.y, mouth.y + 1.2)
-		_ladle.draw_line(cup[0], Vector2(cup[0].x + 0.3, into), PORRIDGE, 0.8, true)
-		if over_bowl:
-			_ladle.draw_circle(Vector2(cup[0].x + 0.3, into), 0.65, PORRIDGE)
+	var high := INF
+	var low := -INF
+	for i in 18:
+		var point := at * (Vector2.from_angle(TAU * i / 18.0) * LADLE_MOUTH)
+		brim.append(point)
+		high = minf(high, point.y)
+		low = maxf(low, point.y)
+	var since := maxf(0.0, _scoop - (0.56 if _back else 0.25))
+	var slope := sin(since * 42.0) * exp(-since * 9.0) * 0.3
+	var level := lerpf(low, high - 0.1, amount)
+	var below := PackedVector2Array([Vector2(at.origin.x - 9.0, level - slope * 9.0), Vector2(at.origin.x + 9.0, level + slope * 9.0), at.origin + Vector2(9.0, 20.0), at.origin + Vector2(-9.0, 20.0)])
+	for pool in Geometry2D.intersect_polygons(brim, below):
+		for shape in Geometry2D.intersect_polygons(pool, open):
+			MealWindow.fill(_ladle, shape, at.origin, Color(0.84, 0.84, 0.84))
+		for inner in Geometry2D.offset_polygon(pool, -0.13):   # 邊上一圈暗，中間才亮：看得出粥比勺緣低
+			for shape in Geometry2D.intersect_polygons(inner, open):
+				MealWindow.fill(_ladle, shape, at.origin)
+
+
+## 倒下去的那一道：從勺口最低的地方拉長、落下，越往下越細；落點攤開一小堆，最後斷掉。
+func _draw_pour(at: Transform2D, amount: float) -> void:
+	var span := _pouring()
+	if _scooping == null or _scrape or _scoop < span.x or _scoop > span.y + 0.05:
+		return
+	var lip := at * Vector2(LADLE_MOUTH.x + 0.1, 0.05)
+	var end := _pot_end() if _back else _scooping.bowl_mouth().y + 0.7
+	var head := lerpf(lip.y, end, smoothstep(span.x, span.x + 0.05, _scoop))
+	var top := lerpf(lip.y, end, smoothstep(span.y - 0.02, span.y + 0.05, _scoop))
+	if head - top < 0.15:
+		return
+	var left := PackedVector2Array()
+	var right := PackedVector2Array()
+	for i in 7:
+		var u := i / 6.0
+		var width := lerpf(0.5, 0.26, sqrt(u)) * lerpf(0.55, 1.0, amount) * (1.0 + 0.18 * sin(u * 9.0 - _scoop * 90.0))
+		var middle := Vector2(lip.x + 0.25 * sqrt(u), lerpf(top, head, u))
+		left.append(middle - Vector2(width, 0.0))
+		right.append(middle + Vector2(width, 0.0))
+	right.reverse()
+	left.append_array(right)
+	if head >= end - 0.05 and not (_back and _pot_is_deep()):   # 落點攤開的一小堆
+		var spread := smoothstep(span.x + 0.05, span.y, _scoop)
+		var heap := PackedVector2Array()
+		for i in 14:
+			heap.append(Vector2(lip.x + 0.25, end) + Vector2.from_angle(TAU * i / 14.0) * Vector2(0.55 + 0.5 * spread, 0.24 + 0.16 * spread))
+		MealWindow.fill(_ladle, heap, lip, Color(1.06, 1.06, 1.06))
+	MealWindow.fill(_ladle, left, lip, Color(0.94, 0.94, 0.94))
+
+
+## 勺底與勺口滴下來的幾滴。
+func _draw_drips() -> void:
+	if _scooping == null or _back or _scrape:
+		return
+	for born: float in DRIPS:
+		var age := _scoop - born
+		if age <= 0.0 or age > 0.16:
+			continue
+		var pose := _pose_at(born)
+		var at := Transform2D(float(pose[1]) - deg_to_rad(LADLE_REST), pose[0])
+		var from := at * (Vector2(LADLE_MOUTH.x, 0.2) if born > POURED else Vector2(0.2, 1.6))
+		var drop := from + Vector2(0.0, 420.0 * age * age)
+		var end := _scooping.bowl_mouth().y + 0.6 if born > POURED else _pot_end()
+		if drop.y < end:
+			_ladle.draw_circle(drop, 0.24, PORRIDGE)
+			_ladle.draw_circle(drop - Vector2(0.0, 0.26), 0.13, PORRIDGE)
 
 
 func _exit_tree() -> void:

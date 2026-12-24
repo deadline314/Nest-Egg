@@ -25,6 +25,9 @@ const MOUTHS := {
 	"bowl": [Vector2(0.497, 0.385), Vector2(0.43, 0.32), BOWL_WIDTH],
 }
 
+## 粥的圖一張鋪多寬（世界像素）；比最大的鍋口寬，貼圖才不用重複。
+const PORRIDGE_SPAN := 15.0
+
 static var _cache := {}
 
 var person: Dictionary = {}
@@ -55,26 +58,49 @@ static func art(id: String) -> Texture2D:
 	return _cache[id]
 
 
-## 粥面：share 是滿的程度，depth 是從滿到空往下沉多少；被容器前緣擋住的部分不畫。
-static func draw_surface(on: CanvasItem, mouth: Vector2, radius: Vector2, share: float, depth: float, tilt := 0.0) -> void:
-	var rim := PackedVector2Array()
-	var surface := PackedVector2Array()
-	var shrink := lerpf(0.72, 1.0, share)
-	for i in 20:
-		var dir := Vector2.from_angle(TAU * i / 20.0)
-		rim.append(mouth + dir * radius)
-		surface.append(mouth + Vector2(0.0, (1.0 - share) * depth) + (dir * radius * shrink).rotated(tilt))
+## 用粥的圖填滿一塊形狀；缺圖就填單色。origin 是圖的中心貼在哪裡（同一碗粥要用同一點，米粒才不會跳）。
+static func fill(on: CanvasItem, shape: PackedVector2Array, origin: Vector2, tone := Color.WHITE) -> void:
+	if shape.size() < 3 or Geometry2D.triangulate_polygon(shape).is_empty():
+		return
+	var picture := art("porridge")
+	if picture == null:
+		on.draw_colored_polygon(shape, MealRound.PORRIDGE * tone)
+		return
+	var uv := PackedVector2Array()
+	for point in shape:
+		uv.append((point - origin) / PORRIDGE_SPAN + Vector2(0.5, 0.5))
+	on.draw_colored_polygon(shape, tone, uv, picture)
+
+
+## 粥面：share 是滿的程度，depth 是從滿到空往下沉多少，least 是快空時還剩多寬；被容器前緣擋住的部分不畫。
+static func draw_surface(on: CanvasItem, mouth: Vector2, radius: Vector2, share: float, depth: float, tilt := 0.0, least := 0.72) -> void:
 	if share <= 0.0:
 		return
-	for shape in Geometry2D.intersect_polygons(rim, surface):
-		on.draw_colored_polygon(shape, MealRound.PORRIDGE)
+	var rim := PackedVector2Array()
+	var edge := PackedVector2Array()
+	var inner := PackedVector2Array()
+	var shrink := lerpf(least, 1.0, share)
+	var top := mouth + Vector2(0.0, (1.0 - share) * depth)
+	for i in 28:
+		var angle := TAU * i / 28.0
+		var dir := Vector2.from_angle(angle) * radius
+		var uneven := 1.0 + (0.035 * sin(angle * 3.0 + 1.0) + 0.025 * sin(angle * 5.0)) * (1.0 - share * 0.6)   # 濃粥的邊不是正圓
+		rim.append(mouth + dir)
+		edge.append(top + (dir * shrink * uneven).rotated(tilt))
+		inner.append(top + (dir * shrink * uneven * 0.92).rotated(tilt) + Vector2(0.0, radius.y * 0.05))
+	for shape in Geometry2D.intersect_polygons(rim, edge):   # 貼著容器的一圈在陰影裡
+		fill(on, shape, top, Color(0.7, 0.68, 0.64))
+	for shape in Geometry2D.intersect_polygons(rim, inner):
+		fill(on, shape, top)
+	edge.append(edge[0])
+	for line in Geometry2D.intersect_polyline_with_polygon(edge, rim):   # 邊緣柔一點，不要鋸齒
+		on.draw_polyline(line, MealRound.PORRIDGE * Color(0.7, 0.68, 0.64), radius.y * 0.05, true)
 	if share > 0.12:
-		var top := mouth + Vector2(0.0, (1.0 - share) * depth)
 		var shine := PackedVector2Array()
 		for i in 9:
-			shine.append(top + (Vector2.from_angle(lerpf(PI * 1.15, PI * 1.6, i / 8.0)) * radius * shrink * 0.55).rotated(tilt))
+			shine.append(top + (Vector2.from_angle(lerpf(PI * 1.15, PI * 1.5, i / 8.0)) * radius * shrink * 0.7).rotated(tilt))
 		for line in Geometry2D.intersect_polyline_with_polygon(shine, rim):  # 快見底時不能亮到鍋子外面
-			on.draw_polyline(line, Color(1, 1, 1, 0.45), radius.y * 0.2, true)
+			on.draw_polyline(line, Color(1, 1, 1, 0.16), radius.y * 0.12, true)
 
 
 func is_empty_room() -> bool:
@@ -93,6 +119,10 @@ func bowl_mouth() -> Vector2:
 	if bool(person.get("flip", false)):
 		at.x = -at.x
 	return _hands.global_position + at * size
+
+
+func bowl_radius() -> Vector2:
+	return ((MOUTHS.get(_art_id(), MOUTHS["bowl"]) as Array)[1] as Vector2) * _hands_size()
 
 
 func _art_id() -> String:
@@ -222,9 +252,8 @@ func _lit() -> bool:
 
 func _draw_front() -> void:
 	if _out > 0.0 and _hands.texture != null:
-		var id := _art_id()
-		var place: Array = MOUTHS[id]
-		draw_surface(_front, _front.to_local(bowl_mouth()), (place[1] as Vector2) * _hands_size(), amount / 8.0, 1.3)
+		var radius := bowl_radius()   # 碗口朝著看的人：粥是碗底的一圈，越多越靠近碗口
+		draw_surface(_front, _front.to_local(bowl_mouth()), radius, amount / 8.0, radius.y * 0.3, 0.0, 0.5)
 		if not is_empty_room():   # 手臂從窗裡的暗處伸出來
 			var hole := _hole()
 			var solid := _hands.position.y - _hands_size().y * 0.5 + 0.3
