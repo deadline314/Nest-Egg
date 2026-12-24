@@ -8,8 +8,12 @@ const KINDS: PackedStringArray = ["slash", "pierce", "crush"]
 
 
 ## 命中：at 是命中位置，direction 是揮擊方向，heavy 是重擊（硬直以上），share 是火花留幾成（砍進肉裡幾乎沒有火花）。
-static func hit(at: Vector2, direction: Vector2, color: Color, kind: StringName, heavy: bool, share := 1.0) -> void:
+## marked：這把武器另外留下自己的痕跡（MeleeMark），火花減半、不加星芒，讓痕跡看得清楚。
+static func hit(at: Vector2, direction: Vector2, color: Color, kind: StringName, heavy: bool, share := 1.0, marked := false) -> void:
 	var dir := direction.normalized() if direction.length_squared() > 0.0001 else Vector2.RIGHT
+	if marked:
+		Fx.sparks(at, color, ceili(3 * share), 280.0, 0.2, dir, 0.6 if kind == &"pierce" else 1.4, 240.0)
+		return
 	match kind:
 		&"crush":
 			Fx.sparks(at, color, ceili((11 if heavy else 8) * share), 260.0, 0.3, dir, 1.5, 320.0)

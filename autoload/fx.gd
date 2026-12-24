@@ -368,7 +368,7 @@ func kick(direction: Vector2, amount: float) -> void:
 ## 粒子數量：基準倍率乘上設定的粒子強度；設定為 0 時完全不產生，其他情況至少 1 顆。
 func particles(amount: int) -> int:
 	var scale := Settings.get_feel_scale("particles")
-	return 0 if scale <= 0.0 else maxi(1, roundi(float(amount) * PARTICLE_SCALE * scale))
+	return 0 if scale <= 0.0 or amount <= 0 else maxi(1, roundi(float(amount) * PARTICLE_SCALE * scale))
 
 
 ## 火花：沿速度拉長的亮線，頭是近乎白熱的亮色、尾巴漸成顏色再淡出；有阻力與重力。dir＝主要方向（ZERO＝四面八方），spread＝散開角度（弧度）。

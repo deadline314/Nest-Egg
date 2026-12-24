@@ -368,6 +368,11 @@ func contact_point(box: Hurtbox, from_fraction := 0.0, to_fraction := 1.0) -> Ve
 	return _contact_sweep.contact(box, from_fraction, to_fraction)
 
 
+## 刀身現在朝哪裡（世界座標，握把到刀尖）。
+func blade_direction() -> Vector2:
+	return _direction
+
+
 ## 武器現在比「該在的方向」落後多少（弧度，朝右空間；量測與測試用）。
 func lag_from(target_angle: float) -> float:
 	return angle_difference(target_angle, _angle)

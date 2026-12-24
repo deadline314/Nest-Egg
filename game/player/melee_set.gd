@@ -151,6 +151,12 @@ func guard() -> Dictionary:
 	return _guard
 
 
+## 打在人身上留下哪一種痕跡（MeleeMark.KINDS）；沒寫就只有火花。
+func mark() -> String:
+	_ensure_loaded()
+	return str(_data.get("mark", ""))
+
+
 ## 連段一刀接一刀，不回持刀姿勢（MeleeFlow）。
 func flows() -> bool:
 	_ensure_loaded()
@@ -218,8 +224,10 @@ static func definition_problems(raw: Variant, source: String) -> PackedStringArr
 	if not raw is Dictionary or not raw.get("attacks") is Dictionary:
 		return PackedStringArray([source + "/attacks must be an object"])
 	for key: Variant in raw:
-		if not key is String or (key not in ["combo", "combo_window", "attacks", "extension", "idle_sound", "guard_sounds", "hold", "contact_span", "ready", "links", "flow", "guard"] and not key.begins_with("_")):
+		if not key is String or (key not in ["combo", "combo_window", "attacks", "extension", "idle_sound", "guard_sounds", "hold", "contact_span", "ready", "links", "flow", "guard", "mark"] and not key.begins_with("_")):
 			errors.append("%s/%s unknown field" % [source, key])
+	if raw.has("mark") and (not raw["mark"] is String or not MeleeMark.KINDS.has(raw["mark"])):
+		errors.append("%s/mark must be one of %s" % [source, ", ".join(MeleeMark.KINDS)])
 	if raw.has("flow") and not raw["flow"] is bool:
 		errors.append(source + "/flow must be true or false")
 	if raw.has("guard_sounds"):

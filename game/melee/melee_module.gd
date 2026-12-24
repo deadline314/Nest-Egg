@@ -224,6 +224,11 @@ func aim_direction(def: Dictionary) -> Vector2:
 	return Vector2(cos(angle) * host.facing, sin(angle))
 
 
+## 刀身現在的方向；鞭子是軟的、還沒有畫面時用揮過去的方向。
+func held_direction(def: Dictionary) -> Vector2:
+	return direction(def) if set_in_use.mark() == "welt" or host._visual == null else host._visual.melee_held().blade_direction()
+
+
 ## 這一招的特效顏色（軌跡的 color，沒寫用青色）。
 static func color_of(def: Dictionary) -> Color:
 	var trail: Variant = def.get("trail")
@@ -793,8 +798,15 @@ func hit_pass() -> void:
 				first_grip = grip
 			var struck := target_hurtbox.root().get_parent() as Enemy
 			var shown := struck.spark_point(contact, Vector2(host.facing, 0.0), info.weak_hit) if struck != null else contact
-			MeleeFx.hit(shown, direction(def), color_of(def), StringName(str(def["impact_fx"])), heavy, float(grip.get("sparks", 1.0)))
-			HitFeedback.play(HitSurface.of(target_hurtbox, info), shown, Vector2(-host.facing, -0.2), Palette.CYAN, {"weak": info.weak_hit, "quiet_db": MATERIAL_UNDER_MELEE_DB})
+			var marks := struck != null and set_in_use.mark() != ""
+			var surface := HitSurface.of(target_hurtbox, info)
+			# 肉和布不噴火花，只有血或布屑
+			var share := float(grip.get("sparks", 1.0)) if struck == null or HitFeedback.throws_sparks(surface) else 0.0
+			MeleeFx.hit(shown, direction(def), color_of(def), StringName(str(def["impact_fx"])), heavy, share, marks)
+			var cloth := struck.skin_color(info) if struck != null and surface == HitFeedback.CLOTH else HitFeedback.PLAIN_CLOTH
+			if marks:
+				MeleeMark.leave(set_in_use.mark(), struck, contact, held_direction(def), direction(def), surface, color_of(def), cloth)
+			HitFeedback.play(surface, shown, Vector2(-host.facing, -0.2), Palette.CYAN, {"weak": info.weak_hit, "quiet_db": MATERIAL_UNDER_MELEE_DB, "cloth": cloth, "own_sparks": marks})
 	if landed_now and not feedback_done:
 		feedback_done = true
 		if host._visual != null:

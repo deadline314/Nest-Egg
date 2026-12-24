@@ -135,7 +135,7 @@ static func impact_event(style: StringName) -> StringName:
 
 ## 在 position 播放材質回饋。normal 是命中面朝外的方向；color 是攻擊方的顏色（材質設定成 projectile 時用）。
 ## flags：weak（弱點）、ricochet（跳彈／被擋）、impact（子彈外觀，疊上「什麼打中」層；不給就不疊）、
-## quiet_db（聲音再小幾分貝）、incoming（子彈的速度，火花順著彈開的方向飛）、cloth（那件衣服的顏色）、marks（打在不會動的牆上，留彈痕）。回傳實際使用的材質 id。
+## quiet_db（聲音再小幾分貝）、incoming（子彈的速度，火花順著彈開的方向飛）、cloth（那件衣服的顏色）、own_sparks（攻擊的人已經噴了自己的火花，材質的火花就不噴）、marks（打在不會動的牆上，留彈痕）。回傳實際使用的材質 id。
 static func play(material: StringName, position: Vector2, normal: Vector2, color: Color, flags: Dictionary = {}) -> StringName:
 	_ensure_loaded()
 	var materials: Dictionary = _data.get("materials", {})
@@ -151,6 +151,10 @@ static func play(material: StringName, position: Vector2, normal: Vector2, color
 		def = materials[String(id)]
 	if id == CLOTH:
 		color = flags.get("cloth", PLAIN_CLOTH)
+	var own_sparks := bool(flags.get("own_sparks", false))
+	if own_sparks and def.has("sparks"):
+		def = def.duplicate()
+		def.erase("sparks")
 	played_count += 1
 	FeelRecord.capture("material", String(id), {"x": snappedf(position.x, 0.1), "y": snappedf(position.y, 0.1), "weak": bool(flags.get("weak", false)), "ricochet": bool(flags.get("ricochet", false))})
 	Feel.record("材質", String(id) + (" 跳彈" if bool(flags.get("ricochet", false)) else (" 弱點" if bool(flags.get("weak", false)) else "")))
@@ -164,7 +168,7 @@ static func play(material: StringName, position: Vector2, normal: Vector2, color
 	_apply(def, position, normal, out, color, bool(flags.get("marks", false)), place)
 	if bool(flags.get("weak", false)) and not bool(flags.get("ricochet", false)):
 		var extra: Dictionary = _data.get("weak", {})
-		_apply(extra if throws_sparks(id) else {"sound": extra.get("sound", "")}, position, normal, out, color, false, place)
+		_apply(extra if throws_sparks(id) and not own_sparks else {"sound": extra.get("sound", "")}, position, normal, out, color, false, place)
 	if flags.has("impact") and not bool(flags.get("ricochet", false)):
 		var impact := impact_event(StringName(str(flags["impact"])))
 		if impact != &"":
