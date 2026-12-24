@@ -2,440 +2,443 @@
  "_doc": "由 python tools/story/vo_script.py ch3_clearwater 產生，不要手改。每一句：[音檔名, 中文, 日文, 英文, 語氣]（design/23-dialogue-voice §3）。",
  "scenes": {
   "ch3_t_c00_breakfast": [
-   ["ch3_t_c00_breakfast_01","妳先把早餐吃完再出門。昨天那碗飯，妳只吃兩口就去睡了喔。","朝飯を食ってから出かけろ。ゆうべの飯、二口で寝ちまっただろうが。","Eat your breakfast before you go. Last night you had two bites and went to bed.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c00_breakfast_02","我要去診所查一張表。","診療所に行ってくる。表を一枚見るだけ。","I'm going up to the clinic. Just to look at a sheet.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c00_breakfast_03","上面那邊……有什麼好去的。妳要查什麼，叫鷺幫妳去查就好了嘛。","上なんか……見るもんもないだろう。表なら鷺に取ってこさせろ。","Up there? ...What's there to see? If you want a sheet, have Egret get it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c00_breakfast_04","她禮拜天不工作的。","日曜は休みだって。","She doesn't work Sundays.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c00_breakfast_05","查完我想順便去晴岸看一下房子，看一下就好。","そのあと晴岸の部屋も見てくる。ちょっとだけ。","Then I'll go look at a place in Clearwater. Just a look.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c00_breakfast_06","人家拿東西叫妳簽，妳不要亂簽喔。","何かに署名したりするなよ。","Don't you go signing anything.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c00_breakfast_07","我只是去看看有沒有窗戶，不會簽名啦。","窓を見るのに署名はいらないよ。","You don't have to sign to look at a window.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c00_breakfast_01","妳先把早餐吃完再出門。昨天那碗飯，妳只吃兩口就去睡了喔。","朝飯を食ってから出かけろ。ゆうべの飯、二口食っただけで寝ちまっただろうが。","Eat your breakfast before you go. Last night you took two bites and went to bed.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c00_breakfast_02","我要去診所查一張表。","診療所に行って、表を一枚調べてくる。","I'm going to the clinic to look up a report.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c00_breakfast_03","上面那邊……有什麼好去的。妳要查什麼，叫鷺幫妳去查就好了嘛。","上なんか……行ったってしょうがないだろう。調べ物なら鷺に頼めばいい。","Up there? ...What do you want to go up there for? If you need something looked up, ask Egret.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c00_breakfast_04","她禮拜天不工作的。","鷺さん、日曜は仕事しないよ。","She doesn't work Sundays.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c00_breakfast_05","查完我想順便去晴岸看一下房子，看一下就好。","終わったら、晴岸の部屋もちょっと見てくる。見るだけだから。","After that I want to stop by the Far Shore and see the apartments. Just to look.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c00_breakfast_06","人家拿東西叫妳簽，妳不要亂簽喔。","書類を出されても、ほいほい署名するんじゃないぞ。","If they hand you something to sign, don't you go signing it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c00_breakfast_07","我只是去看看有沒有窗戶，不會簽名啦。","窓があるか見てくるだけだよ。署名なんかしない。","I'm only going to see if they have windows. I won't sign anything.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c00_choice": [
-   ["ch3_t_c00_choice_01","東西都有帶到嗎？妳要出門的時候跟我講一聲喔。","忘れ物はないか。出るときは声をかけろよ。","Got everything? Say something before you go.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c00_choice_01","東西都有帶到嗎？妳要出門的時候跟我講一聲喔。","忘れ物はないか。出るときは声をかけろよ。","Have you got everything? Tell me when you're leaving.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c00_ask": [
-   ["ch3_t_c00_ask_01","你有去過上面嗎？","上に行ったことある？","Have you ever been up there?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch3_t_c00_ask_02","我做生意的，什麼地方都去過啊。……妳先把蛋吃掉，不要又藏在碗底。","商売人だからな、どこへでも行ったさ。……卵、食え。底に残すな。","I'm in business. I've been everywhere. ...Eat your egg. Don't leave it at the bottom of the bowl.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c00_ask_01","你有去過上面嗎？","老Kは上に行ったことある？","Have you ever been up there?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c00_ask_02","我做生意的，什麼地方都去過啊。……妳先把蛋吃掉，不要又藏在碗底。","商売人だからな、どこへだって行ったさ。……先に卵を食え。また茶碗の底に隠すんじゃないぞ。","I run a business. I've been all over. ...Now eat your egg. Don't hide it at the bottom of the bowl again.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c00_go": [
-   ["ch3_t_c00_go_01","搭廣場那台貨梯就可以上去，可是它現在亮紅燈。妳先過來，我們再看看怎麼回事。","広場の荷物用エレベーターで上がれるよ。でも今、赤ランプがついてる。着いたら一緒に見よう。","The freight elevator in the plaza goes up there. It's showing a red light right now, though. We'll look when you get there.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c00_go_02","怎麼又壞掉了？","また故障？","It's broken again?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch3_t_c00_go_03","我今天一定要上去。","今日は絶対上がる。","I'm getting up there today.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c00_go_01","搭廣場那台貨梯就可以上去，可是它現在亮紅燈。妳先過來，我們再看看怎麼回事。","広場の貨物エレベーターで上がれるよ。でも今は赤ランプがついてる。こっちに来て、一緒に見てみよう。","You can take the freight elevator in the plaza, but it's showing a red light. Come on over and we'll see what's wrong.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c00_go_02","怎麼又壞掉了？","また壊れたの？","It's broken again?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c00_go_03","我今天一定要上去。","今日は絶対、上に行くから。","I'm getting up there today, no matter what.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c00_revisit": [
-   ["ch3_t_c00_revisit_01","要去就早一點去，不要太晚回來喔。","行くなら早く行け、早く帰ってこい。","If you're going, go. Come home early.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c00_revisit_01","要去就早一點去，不要太晚回來喔。","行くなら早く行け。あんまり遅くなるなよ。","If you're going, get going. Don't stay out too late.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_plaza_nurse": [
-   ["ch3_t_plaza_nurse_01","妳也在等貨梯嗎？它泡到水，不會動了。我早就應該去接班，都遲到四十分鐘了。","あなたも上へ？　待っても無駄、水に浸かって止まってる。私、交代にもう四十分遅刻してるの。","You going up too? Don't bother waiting. It flooded and quit. I'm forty minutes late for my shift.",{"emotion":"tense","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}],
-   ["ch3_t_plaza_nurse_02","不能走外梯上去嗎？","外階段は？","What about the outer ladder?",{"emotion":"tense","intensity":2,"volume":"normal","pace":"fast","contour":"question"}],
-   ["ch3_t_plaza_nurse_03","不行，外梯跟貨梯是鎖在一起的，水沒有退就打不開。","エレベーターと連動してて、水が引かないと開かないの。","It's locked to the elevator. It won't open till the water's down.",{"emotion":"tense","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}],
-   ["ch3_t_plaza_nurse_04","我剛剛還跑去泵室看，結果把識別證掉在上面那條橋了。沒有那張我又進不了診所，今天怎麼這麼倒楣。","さっきポンプ室まで見に行ったら、上の橋で職員証を落としちゃって。今日はもう……あれがないと中に入れないのに。","I even ran over to the pump room to look, and dropped my badge on the upper bridge. What a day... I can't get in the door without it.",{"emotion":"tense","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}]
+   ["ch3_t_plaza_nurse_01","妳也在等貨梯嗎？它泡到水，不會動了。我早就應該去接班，都遲到四十分鐘了。","あなたもエレベーター待ち？　水に浸かって動かないの。私、もう四十分も遅刻してるのに。","Are you waiting for the elevator too? It got flooded and won't move. I'm already forty minutes late for my shift.",{"emotion":"tense","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}],
+   ["ch3_t_plaza_nurse_02","不能走外梯上去嗎？","外のはしごで上がれないの？","Can't we take the outside ladder?",{"emotion":"tense","intensity":2,"volume":"normal","pace":"fast","contour":"question"}],
+   ["ch3_t_plaza_nurse_03","不行，外梯跟貨梯是鎖在一起的，水沒有退就打不開。","だめなの。エレベーターと一緒に鍵がかかってて、水が引かないと開かないのよ。","No, it's locked together with the elevator. It won't open until the water goes down.",{"emotion":"tense","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}],
+   ["ch3_t_plaza_nurse_04","我剛剛還跑去泵室看，結果把識別證掉在上面那條橋了。沒有那張我又進不了診所，今天怎麼這麼倒楣。","さっきポンプ室まで見に行って、上の橋で職員証を落としちゃった。あれがないと診療所に入れないのに。もう、今日はついてない。","I went to check the pump room and dropped my badge on the upper bridge. I can't get into the clinic without it. This just isn't my day.",{"emotion":"tense","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}]
   ],
   "ch3_t_plaza_nurse_revisit": [
-   ["ch3_t_plaza_nurse_revisit_01","泵室往右邊走，要從上面那條橋過去。以前每天都有人去轉排水輪，現在都沒有人管了。","ポンプ室は右、上の橋から。前は当番が回してたんだけど、今は誰もいないの。","Pump room's on the right, over the upper bridge. They used to have somebody on duty to turn it. Not anymore.",{"emotion":"tense","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}]
+   ["ch3_t_plaza_nurse_revisit_01","泵室往右邊走，要從上面那條橋過去。以前每天都有人去轉排水輪，現在都沒有人管了。","ポンプ室は右よ。上の橋を渡っていくの。前は毎日誰かが排水ハンドルを回してたのに、今は誰も見てないのよ。","The pump room's to the right. Take the upper bridge. Somebody used to turn the drain wheel every day. Now nobody looks after it.",{"emotion":"tense","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}]
   ],
   "ch3_t_plaza_nurse_ready": [
-   ["ch3_t_plaza_nurse_ready_01","貨梯會動了！是妳去修的嗎？謝謝妳，芷姐一個人顧了一整晚，我得趕快上去。","動いた！　あなたが回したの？　ありがとう、芷さんが一人で夜通しだったの。","It's running! Was that you? Thank you. Zhi's been on her own up there all night.",{"emotion":"tense","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}]
+   ["ch3_t_plaza_nurse_ready_01","貨梯會動了！是妳去修的嗎？謝謝妳，芷姐一個人顧了一整晚，我得趕快上去。","エレベーターが動いた！　あなたが直してくれたの？　ありがとう。芷さんが一晩中一人だったの、早く行かなきゃ。","The elevator's working! Did you fix it? Thank you. Zhi's been alone up there all night. I have to hurry.",{"emotion":"tense","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}]
   ],
   "ch3_t_sq9_badge": [
-   ["ch3_t_sq9_badge_01","照片拍得好兇，跟本人差好多。","写真のほうが怖い顔してる。","She looks meaner in the picture.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_sq9_badge_01","照片拍得好兇，跟本人差好多。","写真、すごい怖い顔。本人と全然違う。","She looks so angry in the photo. She's nothing like that.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_sq9_return": [
-   ["ch3_t_sq9_return_01","這張是妳的吧？我在橋的欄杆上撿到的。","あんたの。手すりに引っかかってた。","Yours. It was stuck on the railing.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_sq9_return_02","啊，是我的！重辦一張要等三天欸，我剛剛真的快哭了。","ああっ！　再発行って三日かかるの。泣きそうだった。","Oh! It takes three days to replace. I was about to cry.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_sq9_return_03","這個給妳。芷姐說有人幫忙就要謝謝人家，妳不要跟我客氣。","これ、受け取って。芷さんの決まりなの、ただ働きはさせないって。","Take this. It's Zhi's rule. Nobody runs errands for free.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_sq9_return_01","這張是妳的吧？我在橋的欄杆上撿到的。","これ、あんたのだよね？　橋の手すりにあった。","This is yours, right? It was on the bridge railing.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_sq9_return_02","啊，是我的！重辦一張要等三天欸，我剛剛真的快哭了。","あっ、私の！　作り直すと三日もかかるの。もう泣きそうだった。","Oh, that's mine! A new one takes three days. I was about to cry.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_sq9_return_03","這個給妳。芷姐說有人幫忙就要謝謝人家，妳不要跟我客氣。","これ、受け取って。手伝ってもらったらちゃんとお礼をしなさいって、芷さんに言われてるの。遠慮しないでね。","Here, take this. Zhi says when somebody helps you, you thank them properly. Please, I mean it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_blue_slippers_pickup": [
+   ["ch3_t_blue_slippers_pickup_01","拖鞋放在這裡，那這個人是穿什麼回去的？","スリッパがここにあるなら、この人、何を履いて帰ったの？","If the slippers are here, what did they wear home?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
   ],
   "ch3_t_sq9_after": [
-   ["ch3_t_sq9_after_01","我把它掛在脖子上了，這次不會再弄丟了。","首にかけた。もう落とさない。","It's around my neck now. Not going anywhere.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_sq9_after_01","我把它掛在脖子上了，這次不會再弄丟了。","首にかけたわ。これでもう落とさない。","It's around my neck now. I won't lose it again.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_laser_pickup": [
-   ["ch3_laser_pickup_01","這是拿來切管子的，拿來打人應該也可以。","配管を切るやつだ。他のも切れるだろ。","It's for cutting pipe. Probably cuts other things, too.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_laser_pickup_01","這是拿來切管子的，拿來打人應該也可以。","配管を切る道具だけど、武器にもなりそう。","It's for cutting pipes. It'd probably work in a fight, too.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_b_c02_upper_route": [
-   ["ch3_b_c02_upper_route_01","上面那條橋沒有泡到水，我跳得上去。","上の橋は乾いてる。跳べば届く。","That bridge up there's dry. I can make the jump.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_b_c02_upper_route_01","上面那條橋沒有泡到水，我跳得上去。","上の橋は水に浸かってない。跳べば届く。","The upper bridge isn't flooded. I can jump up there.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c01_box": [
-   ["ch3_t_c01_box_01","所以是因為底下泡到水，它才不動。","下が水に浸かってるせいか。","So it's flooded underneath.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c01_box_02","對。妳看旁邊有一支水尺，水要退到紅線下面，貨梯才會動。","そう、横に水位計があるでしょ。赤い線より下がらないと動いてくれない。","Yeah. See the gauge next to it? It won't run till the water's under the red line.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c01_box_01","所以是因為底下泡到水，它才不動。","下が水に浸かってるから動かないのか。","So it won't move because it's flooded down there.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c01_box_02","對。妳看旁邊有一支水尺，水要退到紅線下面，貨梯才會動。","うん。横に水位計があるでしょ。赤い線より下まで水が引けば動くよ。","Right. See the water gauge next to it? The water has to drop below the red line before it'll move.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c02_call": [
-   ["ch3_t_c02_call_01","好了，叫它下來。","よし、降りてこい。","All right. Come on down.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c02_call_02","來了來了，它下來了。欸，旁邊那個外梯的鎖也打開了。","来た来た。あ、横の外階段の鍵も開いたよ。","Here it comes. Oh, and the outside ladder's unlocked too.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c02_call_01","好了，叫它下來。","よし、呼ぼう。","Okay, let's call it down.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c02_call_02","來了來了，它下來了。欸，旁邊那個外梯的鎖也打開了。","来た来た、降りてきたよ。あ、横のはしごの鍵も開いたね。","Here it comes. Oh, the outside ladder unlocked too.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c01_gauge": [
-   ["ch3_t_c01_gauge_01","水還要再退一點才夠。","まだ足りない。","Not low enough.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c01_gauge_02","原來排水的輪子在對面。","ハンドルは向こう側か。","The wheel's on the other side.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c01_gauge_01","水還要再退一點才夠。","もう少し水が引かないとだめだ。","The water still has to go down a little more.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c01_gauge_02","原來排水的輪子在對面。","排水ハンドル、向こう側なんだ。","So the drain wheel's on the other side.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c02_ladder": [
-   ["ch3_t_c02_ladder_01","梯子先放下來，下次就不用再繞一圈了。","ここに下ろしとけば、次は回らなくていい。","I'll leave this down. No more going around.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c02_ladder_02","妳剛剛是不是笑了一下？","今ちょっと笑わなかった？","Did you just laugh a little?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+   ["ch3_t_c02_ladder_01","梯子先放下來，下次就不用再繞一圈了。","はしごを下ろしておこう。次は遠回りしなくて済む。","I'll put the ladder down. Then I won't have to go all the way around next time.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c02_ladder_02","妳剛剛是不是笑了一下？","ねえ、今ちょっと笑った？","Hey, did you just smile?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
   ],
   "ch3_t_c02_wheel": [
-   ["ch3_t_c02_wheel_01","妳把水放到旁邊那個蓄水槽，讓它退到低線就可以了。","横の貯水槽に水を流して。低い線まで下がればいい。","Send the water into the tank on the side. We just need it down to the low line.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c02_wheel_01","妳把水放到旁邊那個蓄水槽，讓它退到低線就可以了。","横の貯水槽に水を流して。低い線まで下がれば大丈夫だよ。","Send the water into the storage tank next to it. It just has to drop to the low line.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c02_drained": [
-   ["ch3_t_c02_drained_01","夠了夠了，水退下去了。接下來要去下面，把泡過水的那條支路關掉。","下がった。次は下、水に浸かった支線を切って。","That's it. Now go down below and shut off the branch line that got wet.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c02_drained_01","夠了夠了，水退下去了。接下來要去下面，把泡過水的那條支路關掉。","もういいよ、水が引いた。次は下に行って、水に浸かった線を切ろう。","That's enough, the water's down. Now go below and switch off the line that got wet.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c02_panel_wrong": [
-   ["ch3_t_c02_panel_wrong_01","啊，不是那條，那條是貨梯的電。妳快推回去，要關的是泡過水的那條。","あ、それエレベーターのほう。戻して戻して、切るのは水に浸かったほうだよ。","Ah, that's the elevator's. Push it back, push it back. You want the wet one.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c02_panel_wrong_01","啊，不是那條，那條是貨梯的電。妳快推回去，要關的是泡過水的那條。","あ、そっちはエレベーターの電源。すぐ戻して。切るのは水に浸かったほうだよ。","Ah, not that one, that's the elevator. Push it back in. You want the one that got wet.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c02_isolated": [
-   ["ch3_t_c02_isolated_01","對，就是那條。現在可以把主路打開了。","うん、それ。次は本線を入れて。","Yep, that one. Now switch on the main line.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c02_isolated_01","對，就是那條。現在可以把主路打開了。","そう、それ。次は主電源を入れて。","Yep, that's the one. Now you can turn on the main line.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c02_powered": [
-   ["ch3_t_c02_powered_01","有電了！我們回去廣場，叫貨梯下來吧。","電気が来た！　広場に戻って、エレベーターを呼んで。","We've got power! Head back to the plaza and call the elevator.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c02_powered_01","有電了！我們回去廣場，叫貨梯下來吧。","電気が来たよ！　広場に戻って、エレベーターを呼ぼう。","We've got power! Let's go back to the plaza and call the elevator.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_c03_arrive": [
-   ["ch3_c03_arrive_01","招牌怎麼裝在裡面？","看板、なんで内側向き？","Why's the sign facing in?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch3_c03_arrive_02","可能他們沒想過會有港區的人來吧。櫃檯在右邊。","港のほうから来る人は、客だと思ってないんじゃない。受付は右だよ。","Guess they weren't expecting anyone from the docks. The desk's on the right.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_c03_arrive_01","招牌怎麼裝在裡面？","なんで看板が内側についてるの？","Why is the sign on the inside?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_c03_arrive_02","可能他們沒想過會有港區的人來吧。櫃檯在右邊。","港区の人が来るなんて、思ってなかったんじゃないかな。受付は右だよ。","Maybe they never thought anyone from the harbor would come. The desk's on the right.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c03_notice_cut": [
-   ["ch3_t_c03_notice_cut_01","……阿勇跟小薇也有來過這裡。","……阿勇と小薇も、ここに来てたんだ。","...So Yong and Wei were here too.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c03_notice_cut_01","……阿勇跟小薇也有來過這裡。","……勇と小薇も、ここに来たんだ。","...Yong and Wei came here too.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c03_notice_keep": [
-   ["ch3_t_c03_notice_keep_01","……阿勇跟小薇也有來過這裡。","……阿勇と小薇も、ここに来てたんだ。","...So Yong and Wei were here too.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c03_notice_keep_01","……阿勇跟小薇也有來過這裡。","……勇と小薇も、ここに来たんだ。","...Yong and Wei came here too.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c04_counter": [
-   ["ch3_t_c04_counter_01","市集說他們是照妳們的月報十七在收錢，我想看一下那份月報。","市場の取り立ては、ここの月報十七号どおりなんだろ。見せて。","The market collects by your Report Seventeen. I want to see it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c04_counter_02","妳小聲一點，裡面有人在睡覺。大家都叫我芷姐。妳有帶查核證嗎？","声を落として、寝てる人がいるの。芷よ、芷さんでいい。照合証は？","Keep it down, people are sleeping. I'm Zhi. Audit pass?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch3_t_c04_counter_03","統計資料可以給妳看，上面只有編號。病歷真的不行，妳跟我吵也沒有用。","見せられるのは統計、番号だけのもの。カルテはだめ。揉めてもだめ。","You can see the statistics. Numbers only. No charts, and arguing with me won't change that.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c04_counter_04","我沒有要看病歷，看數字就好。","数字だけでいい。","I just need the numbers.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c04_counter_05","報表就在桌上，妳等一下自己看。可以先幫我一個忙嗎？早班的人還沒來，沒有人幫我送午飯。","報告書は机の上、自分で見て。でもその前に一つ手伝って。早番がまだ来なくて、お昼を配る人がいないの。","The report's on the desk, have a look. But do me a favor first. The morning shift isn't here and nobody's taken lunch round.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c04_counter_06","粥我已經放在裡面的推車上了。妳看哪一扇窗的燈亮了，就盛一碗放在那裡。","お粥は奥の台車にのせてある。窓の明かりがついたら、一杯よそって置いてあげて。","The porridge is on the cart inside. When a window's lamp comes on, fill a bowl and set it there.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c04_counter_01","市集說他們是照妳們的月報十七在收錢，我想看一下那份月報。","市場の人が、ここの月報17を見てお金を集めてるって言ってた。その月報を見せてほしい。","The market says they collect based on your Monthly Report 17. I'd like to see it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c04_counter_02","妳小聲一點，裡面有人在睡覺。大家都叫我芷姐。妳有帶查核證嗎？","もう少し小さい声でね、奥で寝てる人がいるから。私は芷。監査証は持ってきた？","Not so loud, people are sleeping back there. Everyone calls me Sister Zhi. Do you have an audit pass?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c04_counter_03","統計資料可以給妳看，上面只有編號。病歷真的不行，妳跟我吵也沒有用。","統計なら見せられるわ。番号しか載ってないから。カルテはだめ、いくら言ってもだめよ。","I can show you the statistics. They only have numbers on them. I can't show you charts, no matter how much you argue.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c04_counter_04","我沒有要看病歷，看數字就好。","カルテはいい。数字だけ見たい。","I don't need the charts. Just the numbers.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c04_counter_05","報表就在桌上，妳等一下自己看。可以先幫我一個忙嗎？早班的人還沒來，沒有人幫我送午飯。","報告書は机の上だから、後で見て。先に一つ頼んでいい？　早番が来なくて、昼ごはんを配る人がいないの。","The report's on the desk. But could you help me first? The morning nurse isn't here, and there's no one to take lunch around.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c04_counter_06","粥我已經放在裡面的推車上了。妳看哪一扇窗的燈亮了，就盛一碗放在那裡。","お粥は奥の台車にのせてあるわ。窓の明かりがついたら、一杯よそって置いてあげて。","The porridge is on the cart inside. When you see a light on in a window, fill a bowl and leave it there.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch3_t_c04_counter_07","裡面有幾個人？","中に何人いるの？","How many people are in there?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch3_t_c04_counter_08","報表寫三個人，廚房就只給我三人份。妳自己進去看就知道了。","厨房は報告書どおり三人分くれた。行けばわかるよ。","The kitchen went by the report and gave me three portions. Go and see for yourself.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c04_counter_08","報表寫三個人，廚房就只給我三人份。妳自己進去看就知道了。","報告書に三人って書いてあるから、厨房は三人分しかくれなかったの。入ってみればわかるわ。","The report says three, so the kitchen gave me three portions. Go in and you'll see.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c04_after": [
-   ["ch3_t_c04_after_01","有看不懂的地方再來問我。裡面那扇門今天不會開，妳不要去敲。","分からなければ聞いて。奥の扉は今日は開かないから、叩かないで。","Ask me if you can't make sense of it. That inner door stays shut today. Don't knock.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c04_after_01","有看不懂的地方再來問我。裡面那扇門今天不會開，妳不要去敲。","わからないところがあったら聞いて。奥の扉は今日は開かないから、叩かないでね。","If there's something you don't understand, come and ask me. That inner door won't be open today, so please don't knock.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c04_disease": [
-   ["ch3_t_c04_disease_01","「錨人耗損症」是什麼？會生病的是復原的那個人嗎？","「錨人消耗症」？　病気なのは起きるほう？","\"Anchor attrition\"? Is that the one who wakes up?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch3_t_c04_disease_02","是等他醒來的那個人。一開始會忘記鑰匙放在哪裡，後來連家裡有誰都不記得。","起きるのを待ってるほう。最初は鍵の置き場所を忘れて、そのうち家族のことも。","The one waiting for them to wake up. First they forget where the keys are. Then who's at home.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c04_disease_03","……總表在哪裡？","……その報告書、どこ？","...Where's that report?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+   ["ch3_t_c04_disease_01","「錨人耗損症」是什麼？會生病的是復原的那個人嗎？","「錨消耗症」って何？　復元された人がかかるの？","What's \"Anchor Attrition Syndrome\"? Does the person being restored get sick?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c04_disease_02","是等他醒來的那個人。一開始會忘記鑰匙放在哪裡，後來連家裡有誰都不記得。","かかるのは、目が覚めるのを待ってる人のほう。最初は鍵を置いた場所を忘れて、そのうち家に誰がいるのかもわからなくなるの。","No, the person waiting for them to wake up. First they forget where they put the keys. Later they can't remember who's in their own family.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c04_disease_03","……總表在哪裡？","……全部まとめた表はどこ？","...Where's the full report?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
   ],
   "ch3_t_c04_no_index": [
-   ["ch3_t_c04_no_index_01","沒有索引，我沒辦法幫妳找。北棟帳房的帳櫃裡有一份，妳先去拿過來。","索引がないと探せないの。北棟の帳場の棚にあるから、持ってきて。","I can't find it without the index. It's in the ledger cabinet in the north building. Bring it and we'll talk.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c04_no_index_01","沒有索引，我沒辦法幫妳找。北棟帳房的帳櫃裡有一份，妳先去拿過來。","番号がないと探せないの。北棟の帳場の棚に入ってるから、先に取ってきて。","I can't look it up without the number. It's in the ledger cabinet in the north building. Go get it first.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c04_revisit": [
-   ["ch3_t_c04_revisit_01","紙弄丟了可以再印，不要憑印象亂寫。","なくしたら刷り直して。勘で埋めないこと。","If you lose a page, print another. No guessing.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c04_revisit_01","紙弄丟了可以再印，不要憑印象亂寫。","紙はなくしても、また刷れるから。うろ覚えで書いちゃだめよ。","If you lose the paper, we can print another one. Don't write it down from memory.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c08_zhi_revisit": [
-   ["ch3_t_c08_zhi_revisit_01","上面還沒有回我們。那三張紙妳都要收好，少了一張，他們就會說是妳自己算錯。","上からはまだ返事なし。三枚とも取っておいて。一枚でも欠けたら、計算間違いだって言われるわよ。","Still nothing from upstairs. Hang on to all three pages. Lose one and they'll say you can't add.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c08_zhi_revisit_01","上面還沒有回我們。那三張紙妳都要收好，少了一張，他們就會說是妳自己算錯。","上からはまだ返事がないの。三枚とも取っておいてね。一枚でも足りないと、あなたの計算違いにされちゃうから。","We haven't heard back from upstairs. Keep all three pages. If one's missing, they'll say you counted wrong.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c05_report": [
-   ["ch3_t_c05_report_01","欸，妳看最下面那行，字印得好小。","ねえ、一番下見て。字ちっちゃ。","Hey, look at the very bottom. That's tiny.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c05_report_02","上面說只有三個人，結果下面還有八個。","上には三人、下に八人隠してある。","Three people up top. Eight more tucked away down here.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c05_report_03","那這八個人跑去哪裡了？","じゃあ、この八人はどこ行った？","So where'd those eight go?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+   ["ch3_t_c05_report_01","欸，妳看最下面那行，字印得好小。","ねえ、一番下の行見て。字がすごく小さい。","Hey, look at the bottom line. The print's so small.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c05_report_02","上面說只有三個人，結果下面還有八個。","上には三人って書いてあるのに、下にまだ八人いる。","It says three people up here, but there are eight more at the bottom.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c05_report_03","那這八個人跑去哪裡了？","じゃあ、この八人はどこに行ったの？","So where did these eight go?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
   ],
   "ch3_t_c05_lunch_ask": [
-   ["ch3_t_c05_lunch_ask_01","妳還在啊？來得正好。","まだいたの、ちょうどよかった。","Oh good, you're still here.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c05_lunch_ask_02","報表就在桌上，妳等一下自己看。可以先幫我一個忙嗎？早班的人還沒來，沒有人幫我送午飯。","報告書は机の上、自分で見て。でもその前に一つ手伝って。早番がまだ来なくて、お昼を配る人がいないの。","The report's on the desk, have a look. But do me a favor first. The morning shift isn't here and nobody's taken lunch round.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c05_lunch_ask_03","粥我已經放在裡面的推車上了。妳看哪一扇窗的燈亮了，就盛一碗放在那裡。","お粥は奥の台車にのせてある。窓の明かりがついたら、一杯よそって置いてあげて。","The porridge is on the cart inside. When a window's lamp comes on, fill a bowl and set it there.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c05_lunch_ask_01","妳還在啊？來得正好。","まだいたのね。ちょうどよかった。","You're still here? Good, I could use you.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c05_lunch_ask_02","報表就在桌上，妳等一下自己看。可以先幫我一個忙嗎？早班的人還沒來，沒有人幫我送午飯。","報告書は机の上だから、後で見て。先に一つ頼んでいい？　早番が来なくて、昼ごはんを配る人がいないの。","The report's on the desk. But could you help me first? The morning nurse isn't here, and there's no one to take lunch around.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c05_lunch_ask_03","粥我已經放在裡面的推車上了。妳看哪一扇窗的燈亮了，就盛一碗放在那裡。","お粥は奥の台車にのせてあるわ。窓の明かりがついたら、一杯よそって置いてあげて。","The porridge is on the cart inside. When you see a light on in a window, fill a bowl and leave it there.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch3_t_c05_lunch_ask_04","裡面有幾個人？","中に何人いるの？","How many people are in there?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch3_t_c05_lunch_ask_05","報表寫三個人，廚房就只給我三人份。妳自己進去看就知道了。","厨房は報告書どおり三人分くれた。行けばわかるよ。","The kitchen went by the report and gave me three portions. Go and see for yourself.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c05_lunch_ask_05","報表寫三個人，廚房就只給我三人份。妳自己進去看就知道了。","報告書に三人って書いてあるから、厨房は三人分しかくれなかったの。入ってみればわかるわ。","The report says three, so the kitchen gave me three portions. Go in and you'll see.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c05_lunch_wait": [
-   ["ch3_t_c05_lunch_wait_01","妳看燈還亮著，還有人在等飯吃。","明かりがついてるなら、まだお昼を待ってる人がいるってこと。","If a lamp's still on, somebody's still waiting for lunch.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c05_lunch_wait_01","妳看燈還亮著，還有人在等飯吃。","明かりがついてるでしょ。ごはんを待ってる人がまだいるのよ。","See, there's still a light on. Someone's waiting to eat.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_b_meal_start": [
-   ["ch3_b_meal_start_01","粥就只有這一鍋，一碗要盛多少，妳自己看著辦。","一杯にどれだけよそうかは任せる。お粥はこの鍋だけだからね。","How much goes in a bowl is up to you. This pot is all there is.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_b_meal_start_01","粥就只有這一鍋，一碗要盛多少，妳自己看著辦。","お粥はこの鍋の分しかないの。一杯にどのくらいよそうかは、あなたに任せるわ。","This one pot is all the porridge we have. You decide how much goes in each bowl.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_b_meal_fourth": [
-   ["ch3_b_meal_fourth_01","這是第四個人了。","これで四人目だよ。","That's the fourth person.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_b_meal_fourth_02","只有三個人，那是報表寫的。","三人っていうのは報告書の話。","Three is what the report says.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_b_meal_fourth_01","這是第四個人了。","これで四人目だ。","This is the fourth person.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_b_meal_fourth_02","只有三個人，那是報表寫的。","三人っていうのは、報告書の数字よ。","Three is just what the report says.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_b_meal_empty": [
-   ["ch3_b_meal_empty_01","粥已經沒有了，可是還有人沒吃到。","お粥がなくなった。まだ待ってる人がいるのに。","The porridge is gone, and there are still people waiting.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_b_meal_empty_01","粥已經沒有了，可是還有人沒吃到。","お粥がもうない。まだ食べてない人がいるのに。","The porridge is all gone, and there are people who haven't eaten.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_b_meal_lunch": [
-   ["ch3_b_meal_lunch_01","我的便當拿去分給他們，我晚一點再吃就好。","私のお弁当を分けてあげて。私はあとで食べるから。","Share my lunch out to them. I'll eat later.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_b_meal_lunch_01","我的便當拿去分給他們，我晚一點再吃就好。","私のお弁当を分けてあげて。私は後で食べるから。","Take my lunch and share it out. I'll eat later.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_b_meal_gives": [
-   ["ch3_b_meal_gives_01","她把碗推回來給我，說她吃不完。","自分でお椀を押し戻してきた。食べきれないって。","She pushed the bowl back out. She says she can't finish it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_b_meal_gives_01","她把碗推回來給我，說她吃不完。","お椀を返してくれた。食べきれないって。","She pushed the bowl back to me. She says she can't finish it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_b_meal_keeps": [
-   ["ch3_b_meal_keeps_01","他把碗抱得緊緊的，不想分給別人。","お椀を引っこめちゃった。分けたくないんだ。","He pulled his bowl back. He doesn't want to share.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_b_meal_keeps_01","他把碗抱得緊緊的，不想分給別人。","お椀を抱えて離さない。分けたくないんだ。","He's holding on tight to his bowl. He doesn't want to share.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_b_meal_nobody": [
-   ["ch3_b_meal_nobody_01","這扇窗沒有人來拿。","この窓、誰も取りに来ない。","Nobody's coming to take this one.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_b_meal_nobody_02","那是老賈的，他在外面顧門口。妳先幫他盛一碗。","それは老賈の分。外で入口に立ってるから、先によそっておいてあげて。","That's Old Jia's. He's outside standing at the door. Fill it for him anyway.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_b_meal_nobody_01","這扇窗沒有人來拿。","この窓、誰も取りに来ない。","Nobody's coming to this window.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_b_meal_nobody_02","那是老賈的，他在外面顧門口。妳先幫他盛一碗。","それは賈さんの分。外で入口に立ってるの。先に一杯よそっておいて。","That one's Old Jia's. He's out front, minding the door. Fill a bowl for him anyway.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c08_result": [
-   ["ch3_t_c08_result_01","飯都送完了，裡面一共有十一個人。","配り終わったよ。全部で十一人いた。","I'm done. There were eleven people.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c08_result_02","對不起，妳的便當也被我分完了。","芷さんのお弁当、全部配っちゃった。ごめん。","I gave away your whole lunch. Sorry.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c08_result_03","沒關係啦，我本來就沒什麼胃口。","いいの、どうせ食べられなかったから。","Don't worry, I couldn't have eaten anyway.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c08_result_04","妳有一碗裝太滿了，婆婆端不動，我等一下去餵她。","おばあさんのお椀、いっぱいに入れすぎ。重くて持てないから、あとで私が持ってあげないと。","You filled one old lady's bowl too full. She can't lift it, so I'll have to go in and hold it for her.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c08_result_05","手上貼膠布的那個先生，一次只吃得下半碗，吃不完的他都會藏在枕頭底下。","手にテープを貼ってる人、一度に半分しか食べられないの。残りは枕の下に隠しちゃう。","The one with the tape on his hand can only eat half a bowl at a time. He'll hide the rest under his pillow.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c08_result_06","戴手環的小姐一吃就停不下來，等一下又要喊肚子痛。","ブレスレットの子、もらった分だけ全部食べちゃうの。あとでまたお腹が痛くなるわ。","The girl with the bracelet eats whatever you give her. She'll have a stomachache again later.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c08_result_07","報表說另外那八個都轉走了，可是他們明明都還在這裡。我早上才幫其中一個人剪指甲。","報告書には三人って書いてあって、あとの八人は移ったことになってる。みんなまだここにいるのにね。今朝もその一人の爪を切ってあげたのよ。","The report says three people and lists the other eight as moved out. They're all still here. I cut one of their nails this morning.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c08_result_08","一百個人裡面明明有十一個，他們只寫三個。","百人のうち十一人なのに、三人としか書いてない。","Eleven out of a hundred, and they only wrote three.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c08_result_09","輪班表跟名冊都是我自己寫的，妳拿去。外面那張報表不是我寫的。","勤務表と名簿は私が書いたもの。持っていって。外のあの報告書は私が書いたんじゃない。","I wrote the shift schedule and the register. Take them. That report out there isn't mine.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c08_result_10","凜，三張都有了，這樣我們就可以去申請異議了。","凛、これで異議を申し立てられるよ。三枚そろった。","Rin, that's enough to file an objection. We have all three papers.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c08_result_11","那我要拿去給誰？","誰に出せばいい？","Who do I give it to?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch3_t_c08_result_12","這張證給妳，妳從側門出去搭邊緣電梯，拿到上面的接待廊去交。","この証を持って横の扉から端のエレベーターで上がって、受付の廊下に出して。","Take this pass through the side door, ride the edge elevator up, and hand it in at the reception corridor.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c08_result_13","這碗是老賈的，我已經蓋好了。妳等一下經過門口，幫我拿給他。","老賈の分は蓋をしておいたから、入口を通るときに渡してあげて。","I've covered Old Jia's bowl. Give it to him for me when you pass the door.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c08_result_01","飯都送完了，裡面一共有十一個人。","全部配ったよ。中に十一人いた。","I got lunch to everybody. There are eleven people in there.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c08_result_02","對不起，妳的便當也被我分完了。","ごめん、芷さんのお弁当も全部分けちゃった。","I'm sorry, I gave away your whole lunch too.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c08_result_03","沒關係啦，我本來就沒什麼胃口。","いいのよ。もともと食欲なかったから。","That's all right. I wasn't hungry anyway.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c08_result_04","妳有一碗裝太滿了，婆婆端不動，我等一下去餵她。","一つよそいすぎたお椀があったでしょ。おばあさんが持てないから、後で私が食べさせてくるわ。","You filled one of the bowls too full. The old lady can't lift it, so I'll go feed her in a bit.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c08_result_05","手上貼膠布的那個先生，一次只吃得下半碗，吃不完的他都會藏在枕頭底下。","手にテープを貼ってる人はね、一度に半分しか食べられないの。残すと、いつも枕の下に隠しちゃうのよ。","The man with the tape on his hand can only eat half a bowl at a time. He hides the rest under his pillow.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c08_result_06","戴手環的小姐一吃就停不下來，等一下又要喊肚子痛。","腕輪の子は、食べ始めると止まらないの。後でまたお腹が痛いって言うわよ。","The young lady with the bracelet can't stop once she starts. She'll be telling me her stomach hurts later.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c08_result_07","報表說另外那八個都轉走了，可是他們明明都還在這裡。我早上才幫其中一個人剪指甲。","報告書では、ほかの八人は移されたことになってる。でもみんなここにいるの。今朝だって、一人の爪を切ってあげたのよ。","The report says the other eight were moved out, but they're all still here. I clipped one man's nails this morning.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c08_result_08","一百個人裡面明明有十一個，他們只寫三個。","百人のうち十一人もいるのに、三人しか書いてない。","There are eleven out of a hundred, and they only wrote down three.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c08_result_09","輪班表跟名冊都是我自己寫的，妳拿去。外面那張報表不是我寫的。","当番表と名簿は私が自分で書いたの。持っていって。外の報告書は、私が書いたものじゃないわ。","I wrote the shift schedule and the roster myself. Take them. I didn't write that report out there.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c08_result_10","凜，三張都有了，這樣我們就可以去申請異議了。","凛、三枚そろったね。これで異議を出せるよ。","Rin, that's all three pages. Now we can file an objection.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c08_result_11","那我要拿去給誰？","誰に渡せばいいの？","Who do I give it to?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c08_result_12","這張證給妳，妳從側門出去搭邊緣電梯，拿到上面的接待廊去交。","この通行証を持っていって。横の扉を出て、端のエレベーターで上がったら、受付の廊下で渡してね。","Here's a pass. Go out the side door, take the edge elevator up, and hand the objection in at the reception hall.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c08_result_13","這碗是老賈的，我已經蓋好了。妳等一下經過門口，幫我拿給他。","これは賈さんの分。蓋をしておいたから、入口を通るときに渡してあげて。","This one's for Old Jia. I put a lid on it. Could you give it to him when you go past the door?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c08_eleven": [
-   ["ch3_t_c08_eleven_01","我叫廚房明天送十一份過來，他們居然問我，怎麼突然多了八個人。","明日は十一人分って厨房に電話したら、どうして八人増えたんだって聞かれた。","I called the kitchen to send eleven portions tomorrow. They asked me where the other eight came from.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c08_eleven_01","我叫廚房明天送十一份過來，他們居然問我，怎麼突然多了八個人。","明日は十一人分お願いって厨房に言ったら、なんで急に八人も増えたのって聞かれたわ。","I told the kitchen to send eleven portions tomorrow. They asked me why there were suddenly eight more people.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c09_drawer": [
-   ["ch3_t_c09_drawer_01","阿翰的這卷錄音，一直都沒有人來拿嗎？","この翰って人の、誰も取りに来ないの？","This Ahan. Nobody ever came for it?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch3_t_c09_drawer_02","他說家裡的人會過來拿。他也說過，前面那一段誰都可以聽。","家族が来るって言ってた。最初のところは、誰が聴いてもいいって。","He said family would come. He said anybody could listen to the first part.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c09_drawer_01","阿翰的這卷錄音，一直都沒有人來拿嗎？","この翰って人のテープ、ずっと誰も取りに来ないの？","Nobody ever came for Ahan's tape?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c09_drawer_02","他說家裡的人會過來拿。他也說過，前面那一段誰都可以聽。","家族が取りに来るって言ってたわ。初めのところは、誰が聞いてもいいって。","He said his family would come for it. He also said anyone could listen to the first part.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c09_play": [
-   ["ch3_t_c09_play_01","我是阿翰，是妳哥哥。妳想不起來也沒關係，坐著聽我講話就好。","もしもし、翰だよ、君の兄さん。思い出せなくてもいい、座って聴いてて。","Hey, it's Ahan, your brother. It's okay if you can't place me. Just sit and listen.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c09_play_02","妳小時候每天都要等我下播，燈都沒關，坐著坐著就睡著了。今天換我等妳，妳慢慢來。","小さい頃、僕の放送が終わるまで待っててくれたよね。明かりはつけたまま、本人は寝ちゃってて。今日は僕がつけとく。ゆっくりおいで。","When you were little you'd wait up till I went off the air. The light would be on, and you'd be asleep sitting up. I'll leave it on tonight. Take your time.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c09_play_03","……所以她真的忘記了？","……忘れちゃったの？","...She forgot him?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch3_t_c09_play_04","應該是吧，所以才一直沒有人來拿。……妳常常在外面跑，如果有遇到她，幫我拿給她好不好？","だから誰も来ない。……あなた、外を回ってるでしょう。もし会えたら、渡してあげて。","That's why nobody comes. ...You get around. If you ever run into her, give it to her for me.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+   ["ch3_t_c09_play_01","我是阿翰，是妳哥哥。妳想不起來也沒關係，坐著聽我講話就好。","翰だよ。君の兄さんだ。思い出せなくてもいい。座って、話を聞いてくれればいいから。","It's Ahan, your brother. It's okay if you don't remember me. Just sit and listen for a while.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c09_play_02","妳小時候每天都要等我下播，燈都沒關，坐著坐著就睡著了。今天換我等妳，妳慢慢來。","小さい頃、毎晩僕の放送が終わるのを待ってて、明かりをつけたまま座って寝てたよね。今日は僕が待ってる。ゆっくりでいいよ。","When you were little, you waited up every night for me to get off the air. You'd fall asleep sitting there with the light on. Today I'll wait for you. Take your time.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c09_play_03","……所以她真的忘記了？","……じゃあ、本当に忘れちゃったの？","...So she really forgot him?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c09_play_04","應該是吧，所以才一直沒有人來拿。……妳常常在外面跑，如果有遇到她，幫我拿給她好不好？","たぶんね。だから誰も取りに来ないのよ。……あなた、よく外を回ってるでしょ。その人に会ったら、渡してあげてくれない？","I think so. That's why no one's come for it. ...You're always out and about. If you ever meet her, would you give it to her?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
   ],
   "ch3_t_c09_lend": [
-   ["ch3_t_c09_lend_01","妳想帶走嗎？要的話，先幫我簽一張借出單。","持っていく？　貸出票に署名がいるけど。","Want to take it? You'd have to sign it out.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c09_lend_01","妳想帶走嗎？要的話，先幫我簽一張借出單。","持っていく？　それなら先に貸出票を書いてね。","Do you want to take it? You'll have to sign it out first.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c09_borrowed": [
-   ["ch3_t_c09_borrowed_01","我要簽在哪裡？","どこに書けばいい？","Where do I sign?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch3_t_c09_borrowed_02","簽這裡就好。我知道妳家是開當舖的，妳不要把它拿去當掉喔。","ここ。質に入れないでよ、おうちの商売は知ってるんだから。","Here. And don't pawn it. I know what kind of shop your family runs.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c09_borrowed_01","我要簽在哪裡？","どこに名前を書けばいい？","Where do I sign?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c09_borrowed_02","簽這裡就好。我知道妳家是開當舖的，妳不要把它拿去當掉喔。","ここにお願い。おうちが質屋なのは知ってるけど、これは質に入れないでね。","Right here. I know your family runs a pawnshop. Please don't pawn this.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c09_kept": [
-   ["ch3_t_c09_kept_01","先不要好了，我怕我會弄丟。","なくしそうで怖い。","I'm scared I'd lose it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c09_kept_02","好，那就先放在我這裡。它都在第三個抽屜，沒有人會去碰。","じゃあ、置いておきましょ。三段目、誰も触らないから。","Then leave it. Third drawer. Nobody touches it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c09_kept_01","先不要好了，我怕我會弄丟。","やめとく。なくしそうで怖い。","I'd better not. I'm afraid I'd lose it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c09_kept_02","好，那就先放在我這裡。它都在第三個抽屜，沒有人會去碰。","じゃあ、うちで預かっておくわ。ずっと三段目に入れてあるから。誰も触らないし。","All right, I'll hold on to it. It'll be in the third drawer. Nobody ever touches it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c09_lend_again": [
-   ["ch3_t_c09_lend_again_01","阿翰那卷錄音還在，妳想要帶走了嗎？","翰さんのテープ、まだあるわよ。気が変わった？","Ahan's tape is still here. Change your mind?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+   ["ch3_t_c09_lend_again_01","阿翰那卷錄音還在，妳想要帶走了嗎？","翰さんのテープ、まだあるわよ。持っていく気になった？","Ahan's tape is still here. Do you want to take it now?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
   ],
   "ch3_t_c10_scan": [
    ["ch3_t_c10_scan_01","您好，請問您有預約嗎？","いらっしゃいませ。ご予約はございますか？","Welcome. Do you have an appointment?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch3_t_c10_scan_02","有，護士有給我這張證。","ある。看護師にもらった。","Yes. The nurse gave me this.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c10_scan_03","老賈，讓她過去，那張是我開給她的。","賈さん、通してあげて。私が出したの。","Mr. Jia, let her through. I wrote it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c10_scan_04","對不起，我這邊找不到您的預約。不好意思，要請您先在這裡等一下。真的很對不起。","申し訳ございません、こちらではお名前が見つからなくて。恐れ入ります、お待ちください。申し訳ございません。","I'm so sorry, I can't find you here. Please don't leave just yet. I'm sorry.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c10_scan_05","他不記得今天已經有人來過了。是身上那個架子一直叫他擋人的。……妳不要打他，把架子關掉就好。","あの人は今日のことを覚えられないの。機械が止めろと言うから、ずっと止めてる。……本人は叩かないで、機械を止めて。","He can't hold on to today. That frame keeps telling him to stop people, so he keeps stopping them. ...Don't hurt him. Shut the frame down.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c10_scan_06","就當作是診所請妳幫忙，我付妳一百。拜託妳了。","診療所からの依頼ってことで、百。お願い。","Call it a job from the clinic. A hundred. Please.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c10_scan_07","他前面有盾，妳打不動的。等他手臂亮起來，妳就打手臂。背後那個通訊器會叫人過來，也要把它關掉。","正面は盾で効かない。腕が光ったら腕を狙って。背中の通信機が仲間を呼ぶから、それも止めて。","He's shielded in front. When the arm lights up, hit the arm. The radio on his back calls for help, so shut that off too.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c10_scan_08","我把證件放在這裡給你看，你不用再找了。","証明書、ここに置くよ。もう探さなくていい。","I'm leaving my pass right here. You can stop looking.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c10_scan_09","不好意思，要請您先退到等待線後面。","恐れ入ります、お待ちの線までお下がりください。","I'm very sorry. Please step back behind the waiting line.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c10_scan_02","有，護士有給我這張證。","あるよ。看護師さんがこれをくれた。","Yes. The nurse gave me this pass.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c10_scan_03","老賈，讓她過去，那張是我開給她的。","賈さん、通してあげて。それは私が出した通行証よ。","Old Jia, let her through. I wrote her that pass.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c10_scan_04","對不起，我這邊找不到您的預約。不好意思，要請您先在這裡等一下。真的很對不起。","申し訳ございません、ご予約が見つかりません。恐れ入りますが、こちらで少々お待ちください。本当に申し訳ございません。","I'm sorry, I can't find your appointment. I'll have to ask you to wait here for a moment. I'm so very sorry.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c10_scan_05","他不記得今天已經有人來過了。是身上那個架子一直叫他擋人的。……妳不要打他，把架子關掉就好。","今日もう人が来たことを、覚えていられないの。体につけた機械が、人を止めろって言い続けてるのよ。……あの人は叩かないで、機械だけ止めて。","He doesn't remember that anyone's been here today. That frame on him keeps telling him to stop people. ...Please don't hit him. Just shut off the frame.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c10_scan_06","就當作是診所請妳幫忙，我付妳一百。拜託妳了。","診療所からの仕事ってことにして、百払うわ。お願い。","Call it a job from the clinic. I'll pay you a hundred. Please.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c10_scan_07","他前面有盾，妳打不動的。等他手臂亮起來，妳就打手臂。背後那個通訊器會叫人過來，也要把它關掉。","前に盾があるから、正面からは効かないよ。腕が光ったら腕を狙って。背中の通信機は仲間を呼ぶから、それも止めてね。","He's got a shield in front, so you can't get through. When his arm lights up, hit the arm. The radio on his back calls for help, so shut that off too.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c10_scan_08","我把證件放在這裡給你看，你不用再找了。","証明書、ここに置いておくね。もう探さなくていいよ。","I'll put my pass right here where you can see it. You don't have to look anymore.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c10_scan_09","不好意思，要請您先退到等待線後面。","恐れ入りますが、線の後ろまでお下がりください。","I'm sorry, please step back behind the waiting line.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c10_hint": [
-   ["ch3_t_c10_hint_01","妳要打亮橘燈的地方。讓他撞空三次，盾就會裂開。通訊器在他背後。","オレンジに光ってるところを狙って。三回空振りさせれば盾が割れる。通信機は背中。","Hit whatever's lit up orange. Make him miss three times and the shield cracks. The radio's on his back.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c10_hint_01","妳要打亮橘燈的地方。讓他撞空三次，盾就會裂開。通訊器在他背後。","オレンジに光ったところを狙って。突進を三回空振りさせれば盾が割れる。通信機は背中だよ。","Hit the part that lights up orange. Make him charge and miss three times, and the shield will crack. The radio's on his back.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_c11_bark_sorry": [
-   ["ch3_c11_bark_sorry_01","對不起，我再幫您查一次。","申し訳ございません、もう一度お調べします。","I'm sorry. Let me check again.",{"emotion":"neutral","intensity":2,"volume":"shout","pace":"normal","contour":"statement"}]
+   ["ch3_c11_bark_sorry_01","對不起，我再幫您查一次。","申し訳ございません、もう一度お調べします。","I'm sorry. Let me look that up again.",{"emotion":"neutral","intensity":2,"volume":"shout","pace":"normal","contour":"statement"}]
   ],
   "ch3_c11_bark_repeat": [
-   ["ch3_c11_bark_repeat_01","你不要再跟我道歉了。","もう謝んな。","Quit apologizing.",{"emotion":"neutral","intensity":2,"volume":"shout","pace":"normal","contour":"statement"}]
+   ["ch3_c11_bark_repeat_01","你不要再跟我道歉了。","もう謝らなくていいから。","You can stop apologizing to me.",{"emotion":"neutral","intensity":2,"volume":"shout","pace":"normal","contour":"statement"}]
   ],
   "ch3_c11_defeat_hint": [
-   ["ch3_c11_defeat_hint_01","看到他的手臂亮橘燈，妳就打手臂，不要打到他的人。","腕がオレンジに光ったら腕を。本人は撃たないで。","When the arm goes orange, hit the arm. Not him.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_c11_defeat_hint_02","妳讓他撞空三次，盾就會裂開。背後的通訊器關掉之後，就不會再有人過來了。","三回空振りさせれば盾が割れる。背中の通信機を切れば仲間は来ない。","Three misses and the shield cracks. Kill the radio on his back and nobody else shows up.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_c11_defeat_hint_01","看到他的手臂亮橘燈，妳就打手臂，不要打到他的人。","腕がオレンジに光ったら、腕だけ狙って。","When his arm glows orange, hit only the arm.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_c11_defeat_hint_02","妳讓他撞空三次，盾就會裂開。背後的通訊器關掉之後，就不會再有人過來了。","三回空振りさせれば盾が割れるよ。背中の通信機を切れば、もう誰も来ない。","Make him miss three times and the shield will crack. Shut off the radio on his back and no one else will come.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c12_aftercare": [
-   ["ch3_t_c12_aftercare_01","謝謝光臨，歡迎您再來。","ご来店ありがとうございました、またお越しください。","Thank you for visiting, and please come again.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c12_aftercare_02","你先坐一下吧，門已經打開了。","座ってて。扉は開いたから。","Sit down a minute. The door's open.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c12_aftercare_03","老賈，你可以休息了。名牌我先幫你放在桌上。","賈さん、休憩よ。札は机に置いとくわね。","Break time, Mr. Jia. I'll put your sign on the desk.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c12_aftercare_01","謝謝光臨，歡迎您再來。","ご来店ありがとうございました。またお越しくださいませ。","Thank you for coming. Please visit us again.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c12_aftercare_02","你先坐一下吧，門已經打開了。","ちょっと座って。扉はもう開いたから。","Sit down for a bit. The door's open now.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c12_aftercare_03","老賈，你可以休息了。名牌我先幫你放在桌上。","賈さん、もう休んでいいわよ。名札は机に置いておくわね。","Old Jia, you can rest now. I'll put your name tag on the desk for you.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch3_t_c12_aftercare_04","請問您有預約嗎？","ご予約はございますか？","Do you have an appointment?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch3_t_c12_aftercare_05","有，她有預約。你坐著休息就好。","ええ、予約のお客様。座ってて。","Yes. She has an appointment. You sit.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c12_aftercare_06","妳先去吧，電梯在那邊。……他以前很厲害，每一個客人的名字都記得。","行って、エレベーターはあっち。……前はね、お客さん全員の名前を覚えてたのよ。","Go on, the elevator's over there. ...He used to know every visitor's name.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c12_aftercare_05","有，她有預約。你坐著休息就好。","ええ、予約してるわよ。座って休んでてね。","Yes, she has an appointment. You just sit and rest.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c12_aftercare_06","妳先去吧，電梯在那邊。……他以前很厲害，每一個客人的名字都記得。","もう行って。エレベーターはあっちよ。……昔はすごかったのよ。お客さんの名前を全員覚えてたの。","Go on ahead, the elevator's over there. ...He used to be so good at this. He knew every visitor by name.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c12_meal": [
-   ["ch3_t_c12_meal_01","這是你的午飯，芷姐叫我拿來的。還熱熱的，你快吃。","これ、お昼ごはん。芷さんに頼まれて持ってきたの。まだ温かいよ。","This is your lunch. Sister Zhi asked me to bring it. It's still hot.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c12_meal_02","不好意思，我現在在值班，不能吃東西。","申し訳ございません、勤務中ですので、食事はできません。","I'm sorry, I'm on duty. I'm not allowed to eat.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c12_meal_03","老賈，你今天不用上班，先吃飯。","老賈、今日はお休みよ。先にごはんを食べて。","Old Jia, you're off today. Eat first.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c12_meal_04","……謝謝妳們。湯匙放在我右邊就好。","……ありがとう。スプーンは右側に置いてください。","...Thank you. Just put the spoon on the right for me.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c12_meal_01","這是你的午飯，芷姐叫我拿來的。還熱熱的，你快吃。","これ、お昼ごはん。芷さんに頼まれたんだ。まだ温かいから、早く食べて。","Here's your lunch. Sister Zhi asked me to bring it. It's still warm, so eat up.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c12_meal_02","不好意思，我現在在值班，不能吃東西。","申し訳ございません、ただいま勤務中ですので、食事はいただけません。","I'm sorry, I'm on duty right now. I can't eat.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c12_meal_03","老賈，你今天不用上班，先吃飯。","賈さん、今日はお仕事お休みよ。先にごはんにして。","Old Jia, you're off work today. Eat your lunch first.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c12_meal_04","……謝謝妳們。湯匙放在我右邊就好。","……ありがとうございます。スプーンは右側に置いてください。","...Thank you both. You can put the spoon on my right.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c12_revisit": [
    ["ch3_t_c12_revisit_01","您好，請問您有預約嗎？","いらっしゃいませ。ご予約はございますか？","Welcome. Do you have an appointment?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch3_t_c12_revisit_02","有啦，她有預約。你先喝點水。","はいはい、予約あり。お水飲んで。","Yes, yes, she's got one. Have some water.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c12_revisit_02","有啦，她有預約。你先喝點水。","はいはい、予約してるわよ。お水を飲んでね。","Yes, yes, she has an appointment. Here, drink some water.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_m3_record": [
-   ["ch3_t_m3_record_01","……我講價的時候會敲桌子？","……値切るとき、机を叩いてる？　私が？","...I tap the table when I haggle?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+   ["ch3_t_m3_record_01","……我講價的時候會敲桌子？","……私、値切るとき机を叩いてるの？","...I tap the table when I haggle?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
   ],
   "ch3_c13_arrive": [
-   ["ch3_c13_arrive_01","地板居然是熱的。","床が温かかった。","The floor was warm.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_c13_arrive_02","因為妳站在太陽下面啊。","凛、日なたに立ってるよ。","You're standing in the sun.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_c13_arrive_01","地板居然是熱的。","床が温かい。","The floor's warm.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_c13_arrive_02","因為妳站在太陽下面啊。","日なたに立ってるからだよ。","That's because you're standing in the sun.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c13_pause": [
-   ["ch3_t_c13_pause_01","你看，我有影子欸。","影がある。","I've got a shadow.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c13_pause_02","妳就多站一下啦，紙晚一點再交又沒關係。","もうちょっといなよ。書類は逃げないし。","Stay a little longer. The papers aren't going anywhere.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c13_pause_01","你看，我有影子欸。","ねえ、影ができてる。","Look, I have a shadow.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c13_pause_02","妳就多站一下啦，紙晚一點再交又沒關係。","もう少しここにいなよ。書類は後で出したって平気だよ。","Stay a little longer. It's fine if the papers go in late.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c13_revisit": [
-   ["ch3_t_c13_revisit_01","我想再多站五分鐘。","あと五分。","Five more minutes.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c13_revisit_01","我想再多站五分鐘。","あと五分だけ、ここにいたい。","I want to stand here five more minutes.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c14_view": [
-   ["ch3_t_c14_view_01","又沒有下雨，她幹嘛要撐傘？","雨でもないのに、なんで傘？","It's not raining. What's the umbrella for?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch3_t_c14_view_02","應該是怕曬黑吧？上面的人好奇怪。……接待桌就在門裡面。","日焼けが嫌とか？　上の人って変わってるね。……受付は扉の中だよ。","So she won't tan? People up here are weird. ...The reception desk's through that door.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c14_view_01","又沒有下雨，她幹嘛要撐傘？","雨も降ってないのに、なんで傘さしてるの？","It's not even raining. Why does she have an umbrella?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c14_view_02","應該是怕曬黑吧？上面的人好奇怪。……接待桌就在門裡面。","日焼けしたくないんじゃない？　上の人って変わってるね。……受付は扉を入ってすぐだよ。","Maybe she doesn't want to get a tan? People up here are strange. ...The desk is just inside the door.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c15_welcome": [
-   ["ch3_t_c15_welcome_01","不好意思，您的……頭髮都濕了。要不要我拿一條毛巾給您？","恐れ入ります、あの……お髪が濡れておりますので。タオルをお持ちしましょうか？","Excuse me, you're... your hair is wet. May I bring you a towel?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch3_t_c15_welcome_02","不用了，我是來看房子的。","いい。部屋を見に来た。","No. I'm here to see a place.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c15_welcome_03","好的，我姓林。這三間樣品房都可以進去看，椅子也可以坐，您慢慢參觀。","かしこまりました、林と申します。お部屋は三つとも開いております。ご自由にどうぞ、椅子にもお掛けください。","Of course. I'm Ms. Lin. All three show units are open. Look as long as you like. You may sit in the chairs.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c15_welcome_04","真的可以坐嗎？","ほんとに座っていいの？","I can really sit in them?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch3_t_c15_welcome_05","啊，還有這一張，是要交給隔壁天穹的。","あ、あとこれ、隣の天穹に出すやつ。","Oh, and this. It goes to Skydome, next door.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c15_welcome_01","不好意思，您的……頭髮都濕了。要不要我拿一條毛巾給您？","恐れ入ります、お客様……髪が濡れていらっしゃいますね。タオルをお持ちしましょうか？","Excuse me, miss... your hair's all wet. Would you like me to get you a towel?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c15_welcome_02","不用了，我是來看房子的。","大丈夫。部屋を見に来たんだ。","No, thanks. I'm here to see the apartments.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c15_welcome_03","好的，我姓林。這三間樣品房都可以進去看，椅子也可以坐，您慢慢參觀。","かしこまりました。林と申します。三部屋ともお入りいただけます。椅子にもどうぞお掛けになって、ごゆっくりご覧ください。","Of course. I'm Ms. Lin. You're welcome to go into all three model apartments and sit in the chairs. Please take your time.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c15_welcome_04","真的可以坐嗎？","本当に座っていいの？","I can really sit in them?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c15_welcome_05","啊，還有這一張，是要交給隔壁天穹的。","あ、あとこれ。隣の天穹に出すやつなんだけど。","Oh, and there's this. It's for Skydome, next door.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c15_posted": [
-   ["ch3_t_c15_posted_01","好的，我們下午會幫您送過去。您放心，這個跟看房子沒有關係，也不用先付訂金。","午後にお届けします。ご見学とは関係ございませんし、手付金もいりません。ご安心ください。","It will be sent over this afternoon. It has nothing to do with your viewing, and there's no deposit. Please don't worry.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c15_posted_02","三間都是四十八萬？那差別在哪裡？","三つとも四十八万？　何が違うの？","All three are four hundred eighty thousand? What's the difference?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch3_t_c15_posted_03","差別在窗戶。一間早上有太陽，一間下午有太陽，還有一間很安靜。","窓でございます。朝に日が入るお部屋、午後に入るお部屋、それから、とても静かなお部屋。","The windows. One gets the morning sun, one gets the afternoon, and one is very quiet.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c15_posted_04","您是自己住嗎？","お一人でお住まいですか？","Would you be living alone?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch3_t_c15_posted_05","是要給我爸住的。……我們店裡很暗，他看個單子都要拿到燈泡下面看。","父が。……店じゃ、伝票を電球にくっつけて読んでる。","It's for my dad. ...At the shop he has to hold the tickets right up to the bulb.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c15_posted_01","好的，我們下午會幫您送過去。您放心，這個跟看房子沒有關係，也不用先付訂金。","承知しました。午後にお届けいたします。ご見学とは関係ございませんし、手付金も必要ございませんので、ご安心ください。","Certainly. We'll send it over this afternoon. It won't affect your visit, and you don't need to put down a deposit, so please don't worry.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c15_posted_02","三間都是四十八萬？那差別在哪裡？","三部屋とも四十八万？　何が違うの？","They're all four hundred and eighty thousand? What's the difference?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c15_posted_03","差別在窗戶。一間早上有太陽，一間下午有太陽，還有一間很安靜。","窓が違います。朝に日が入るお部屋と、午後に日が入るお部屋、それからとても静かなお部屋がございます。","It's the windows. One gets sun in the morning, one gets it in the afternoon, and one is very quiet.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c15_posted_04","您是自己住嗎？","お一人でお住まいになりますか？","Is it just for you?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c15_posted_05","是要給我爸住的。……我們店裡很暗，他看個單子都要拿到燈泡下面看。","うちの親父が住むんだ。……店の中が暗くてさ、伝票読むのにも電球の下まで持っていくから。","It's for my dad. ...Our shop's so dark, he has to hold every ticket under the light bulb to read it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c15_hub": [
-   ["ch3_t_c15_hub_01","您看得怎麼樣？不用急，可以慢慢看。","いかがでしたか？　ごゆっくりどうぞ。","How are you finding them? There's no rush.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c15_hub_01","您看得怎麼樣？不用急，可以慢慢看。","いかがですか？　お急ぎにならず、ごゆっくりご覧くださいね。","What do you think so far? There's no rush. Take your time.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c16_morning": [
-   ["ch3_t_c16_morning_01","他每天五點就起床了，坐在這裡曬太陽剛剛好。","あいつ五時には起きるから、ここに座ればちょうどいい。","He's up at five. He could sit right here.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c16_morning_02","他吃完早餐，碗還可以放在窗臺上。","窓台に茶碗も置ける。","There's room on the sill for a bowl.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c16_morning_03","八點到十點是最亮的時候。下午就不會有太陽了，很適合睡午覺。","八時から十時が一番明るくて、午後は日陰になります。お昼寝にちょうどよろしいかと。","It's brightest from eight to ten. It's shady in the afternoon. Good for a nap.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c16_morning_01","他每天五點就起床了，坐在這裡曬太陽剛剛好。","老K、毎朝五時に起きるんだ。ここに座って日に当たったら、ちょうどいいだろうな。","He's up at five every morning. He could sit right here in the sun.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c16_morning_02","他吃完早餐，碗還可以放在窗臺上。","朝ごはんの後、茶碗を窓台に置いておける。","He could leave his bowl on the windowsill after breakfast.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c16_morning_03","八點到十點是最亮的時候。下午就不會有太陽了，很適合睡午覺。","八時から十時までが一番明るいお時間です。午後は日が入りませんので、お昼寝にぴったりですよ。","It's brightest from eight to ten. There's no sun in the afternoon, so it's perfect for a nap.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c16_quiet": [
    ["ch3_t_c16_quiet_01","好安靜。","静かだな。","It's so quiet.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c16_quiet_02","太陽不會直接照進來。有的客人很喜歡，也有客人說太安靜了，會睡不著。","直射日光は入りません。お好きな方はとても。静かすぎて眠れないとおっしゃる方もいます。","You don't get direct sun. Some people love it. Some say it's so quiet they can't sleep.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c16_quiet_03","他耳朵很好，哪個水龍頭在滴水他都聽得出來。","どの蛇口が垂れてるか、音で当てるんだよ、あいつ。","He can tell which faucet's dripping by the sound.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c16_quiet_04","這裡太安靜了，他會坐不住，一直找東西來修。","静かすぎたら、直すもの探しに行くな。","If it's too quiet he'll go find something to fix.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c16_quiet_02","太陽不會直接照進來。有的客人很喜歡，也有客人說太安靜了，會睡不著。","直射日光は入りません。とても気に入られるお客様もいらっしゃいますし、静かすぎて眠れないとおっしゃる方もいらっしゃいます。","It doesn't get direct sun. Some people love this one, and some tell us it's so quiet they couldn't sleep.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c16_quiet_03","他耳朵很好，哪個水龍頭在滴水他都聽得出來。","老Kは耳がいいんだ。どの蛇口から水が垂れてるか、音だけでわかる。","He's got good ears. He can tell which faucet is dripping just by listening.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c16_quiet_04","這裡太安靜了，他會坐不住，一直找東西來修。","ここは静かすぎて落ち着かないだろうな。ずっと直すものを探してそう。","It's too quiet for him here. He'd get restless and keep looking for things to fix.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c16_late": [
-   ["ch3_t_c16_late_01","這間下午才有太陽，可是他下午都在睡覺。","日が入るのは午後か。昼は寝てるんだよな。","Sun's in the afternoon. That's when he naps.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c16_late_02","椅子要放進來一點，不然會照到眼睛。","椅子、もうちょっと奥だな。まぶしくないように。","Move the chair back a bit, so it won't be in his eyes.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c16_late_03","您父親……知道您今天來看房子嗎？","お父様は……今日いらしていること、ご存じですか？","Does your father... know you're here today?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch3_t_c16_late_04","知道啊，他叫我不要亂簽名。","署名するなって言われた。","He told me not to sign anything.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c16_late_01","這間下午才有太陽，可是他下午都在睡覺。","日が入るのは午後か。でも午後はいつも寝てるんだよな。","This one gets sun in the afternoon, but that's when he sleeps.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c16_late_02","椅子要放進來一點，不然會照到眼睛。","椅子はもう少し奥に置かないと、目に日が当たる。","The chair needs to go back a little, or the sun will be in his eyes.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c16_late_03","您父親……知道您今天來看房子嗎？","お父様は……今日ご覧になっていること、ご存じなんですか？","Does your father... know you're here looking today?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c16_late_04","知道啊，他叫我不要亂簽名。","知ってるよ。ほいほい署名するなって言われた。","Yeah. He told me not to go signing anything.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c16_proposed": [
-   ["ch3_t_c16_proposed_01","那就先寫這間好了。","ここ。とりあえず、ここで。","This one. Put down this one, for now.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c16_proposed_02","好的，我幫您寫在卡片上。這個不是預訂，您想改隨時都可以改。","カードにお書きしておきます。ご予約ではございませんので、いつでも変えられます。","I'll write it on your card. It isn't a reservation. You can change it anytime.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c16_proposed_01","那就先寫這間好了。","じゃあ、とりあえずこの部屋にしておく。","Put this one down for now, then.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c16_proposed_02","好的，我幫您寫在卡片上。這個不是預訂，您想改隨時都可以改。","かしこまりました。カードにお書きしておきます。ご予約ではございませんので、いつでもお変えいただけますよ。","Of course. I'll write it on your card. It's not a reservation, so you can change it whenever you like.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c16_reproposed": [
-   ["ch3_t_c16_reproposed_01","好的，已經幫您改好了。沒關係，大家都會改好幾次。","はい、書き換えました。皆さん、何度も変えられますよ。","There, it's changed. Everyone changes their mind a few times.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c16_reproposed_01","好的，已經幫您改好了。沒關係，大家都會改好幾次。","はい、お直ししました。どうぞお気になさらず。皆様、何度も変えられますから。","There, I've changed it. Don't worry, everyone changes their mind a few times.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c16_none": [
-   ["ch3_t_c16_none_01","我選不出來。","選べない。","I can't pick.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c16_none_02","那您下次帶他一起來坐坐看吧。椅子我會幫您留在這個位子。","では、お父様とご一緒に。椅子はこのままにしておきます。","Then bring him, and let him sit. I'll leave the chairs just as they are.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c16_none_01","我選不出來。","私には選べない。","I can't decide.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c16_none_02","那您下次帶他一起來坐坐看吧。椅子我會幫您留在這個位子。","でしたら、次はお父様とご一緒に、座り比べてみてください。椅子はこの場所に置いておきますね。","Then bring him with you next time and let him try them. I'll keep the chair right here for you.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c17_ask": [
-   ["ch3_t_c17_ask_01","妳也住在這裡嗎？","あんたもここに住んでんの？","Do you live here?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch3_t_c17_ask_02","我？沒有、沒有，我也住港區，每天搭第一班貨梯來上班。……這些椅子，我一次都沒有坐過。","私ですか？　いえ、とんでもない。港のほうから、始発で上がってきます。……ここの椅子には、一度も座ったことがなくて。","Me? Oh, no. I live down by the docks. I take the first lift up. ...I've never sat in any of these chairs.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c17_ask_03","現在又沒有別人，妳坐一下啊。","今、誰もいないよ。","There's nobody here right now.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c17_ask_04","不好意思，我真的不可以坐。……窗邊那張，坐起來很軟嗎？","申し訳ございません、本当に。……窓際のあれ、柔らかいですか？","I'm sorry, I really can't. ...The one by the window. Is it soft?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+   ["ch3_t_c17_ask_01","妳也住在這裡嗎？","あんたもここに住んでるの？","Do you live here too?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c17_ask_02","我？沒有、沒有，我也住港區，每天搭第一班貨梯來上班。……這些椅子，我一次都沒有坐過。","私ですか？　いえいえ、私も港区です。毎朝、一番の貨物エレベーターで上がってきます。……ここの椅子には、一度も座ったことがないんです。","Me? Oh, no, no. I live in the harbor district too. I take the first freight elevator up every morning. ...I've never once sat in these chairs.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c17_ask_03","現在又沒有別人，妳坐一下啊。","今は誰もいないよ。座ってみなよ。","There's nobody else here now. Go ahead, sit down.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c17_ask_04","不好意思，我真的不可以坐。……窗邊那張，坐起來很軟嗎？","申し訳ございません、本当にいけないんです。……窓際の椅子、座り心地は柔らかかったですか？","I'm sorry, I'm really not allowed to. ...The one by the window. Is it soft?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
   ],
   "ch3_t_c17_leave": [
-   ["ch3_t_c17_leave_01","不好意思，您的回執已經送到候梯廊了，就放在取件格裡。您要回去的話，從那邊搭電梯也比較近。","恐れ入ります、受領書がエレベーター前の受け取り棚に届いております。お帰りもそちらが近いです。","Excuse me, your receipt's been sent to the elevator lobby. It's in the pickup slot. That's the shorter way back, too.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c17_leave_02","好，謝謝。……那張椅子很軟。","うん。……椅子、柔らかかった。","Okay. ...The chair was soft.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c17_leave_01","不好意思，您的回執已經送到候梯廊了，就放在取件格裡。您要回去的話，從那邊搭電梯也比較近。","恐れ入ります、受領証がエレベーターホールに届きました。受け取り棚に入っております。お帰りも、そちらのエレベーターが近いですよ。","Excuse me, your receipt is in the elevator hall now, in the pickup slot. If you're heading home, that elevator's closer too.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c17_leave_02","好，謝謝。……那張椅子很軟。","うん、ありがとう。……あの椅子、柔らかかったよ。","Okay, thanks. ...That chair's really soft.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c17_revisit": [
-   ["ch3_t_c17_revisit_01","您的回執在候梯廊那邊。您還想再看一下房子的話，也可以慢慢看。","受領書はエレベーター前に。お部屋はどれもそのままですので、もう一度ご覧になっても。","Your receipt's in the elevator lobby. The rooms are all still here, if you'd like another look.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c17_revisit_01","您的回執在候梯廊那邊。您還想再看一下房子的話，也可以慢慢看。","受領証はエレベーターホールにございます。もう一度お部屋をご覧になりたければ、ごゆっくりどうぞ。","Your receipt is in the elevator hall. If you'd like another look at the apartments, please take your time.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c18_box": [
-   ["ch3_t_c18_box_01","……老K？他怎麼會在這裡？","……老K？他怎麼會在這裡？","...Old K?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"rhetorical"}],
-   ["ch3_t_c18_box_02","欸？他不是應該在顧店嗎？","え？　店番してるんじゃないの？","Huh? Isn't he watching the shop?",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"rhetorical"}]
+   ["ch3_t_c18_box_01","……老K？他怎麼會在這裡？","……老K？　なんでここにいるの？","...Old K? What's he doing here?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"rhetorical"}],
+   ["ch3_t_c18_box_02","欸？他不是應該在顧店嗎？","え？　店番してるはずだよね？","Huh? Isn't he supposed to be minding the shop?",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"rhetorical"}]
   ],
   "ch3_t_c19_watch": [
-   ["ch3_t_c19_watch_01","她在手上寫什麼？","手に何書いてるんだ？","What's she writing on her hand?",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"question"}],
-   ["ch3_t_c19_watch_02","我也不知道。她每次開會之前，都會先在手上寫字。","さあ。会議の前は、いつも書いてるよ。","Dunno. She does it before every meeting.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}]
+   ["ch3_t_c19_watch_01","她在手上寫什麼？","手に何書いてるの？","What's she writing on her hand?",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"question"}],
+   ["ch3_t_c19_watch_02","我也不知道。她每次開會之前，都會先在手上寫字。","僕も知らない。会議の前は、いつも手に何か書いてるんだ。","I don't know. She always writes on her hand before a meeting.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c19_read_tape": [
-   ["ch3_t_c19_read_tape_01","「他叫阿翰。」……這種事要寫在手上才記得住嗎？","「彼の名前は翰」……手に書かないと覚えてられないの？","\"His name is Ahan.\" ...She has to write it on her hand to remember?",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"question"}],
-   ["ch3_t_c19_read_tape_02","診所抽屜裡那卷錄音，也是阿翰的。","引き出しのあのテープも、翰だ。","The tape in that drawer. That was Ahan, too.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
+   ["ch3_t_c19_read_tape_01","「他叫阿翰。」……這種事要寫在手上才記得住嗎？","「彼の名前は翰」。……こんなことまで、手に書かないと覚えていられないの？","\"His name is Ahan.\" ...Does she have to write that on her hand to remember it?",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"question"}],
+   ["ch3_t_c19_read_tape_02","診所抽屜裡那卷錄音，也是阿翰的。","診療所の引き出しにあったテープも、翰って人のだった。","The tape in the clinic drawer was Ahan's too.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c19_read_new": [
-   ["ch3_t_c19_read_new_01","「他叫阿翰。」……這種事要寫在手上才記得住嗎？","「彼の名前は翰」……手に書かないと覚えてられないの？","\"His name is Ahan.\" ...She has to write it on her hand to remember?",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"question"}],
-   ["ch3_t_c19_read_new_02","阿翰是誰啊？","誰なんだろ。","Who is he?",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"question"}]
+   ["ch3_t_c19_read_new_01","「他叫阿翰。」……這種事要寫在手上才記得住嗎？","「彼の名前は翰」。……こんなことまで、手に書かないと覚えていられないの？","\"His name is Ahan.\" ...Does she have to write that on her hand to remember it?",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"question"}],
+   ["ch3_t_c19_read_new_02","阿翰是誰啊？","翰って誰？","Who's Ahan?",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"question"}]
   ],
   "ch3_t_c20_trade": [
-   ["ch3_t_c20_trade_01","備份我早就已經給妳了，我今天不是要來再賣一次的。","バックアップは渡した。二度売りに来たんじゃない。","I gave you the backup. I'm not here to sell it twice.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}],
-   ["ch3_t_c20_trade_02","資料是你交給我們的，現在由天穹保管。這件事到現在都沒有變。","資料は天穹が保管しています。引き渡したのはあなたです。その点は変わりません。","The data is in Skydome's custody. You delivered it. That has not changed.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}],
-   ["ch3_t_c20_trade_03","妳那時候答應我她會好好的。她這個月死了幾次，妳那邊都有紀錄，妳自己唸給我聽。","あの子は無事だと約束したな。今月何回死んだ。そっちに数字があるだろう、読んでみろ。","You promised me she'd be all right. How many times has she died this month? You've got the number. Read it to me.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}],
-   ["ch3_t_c20_trade_04","……樣本要活著，我們的研究才有意義。清理區的工作，我可以不要再派給她。她在街上會遇到什麼事，我沒有辦法保證。","……サンプルは生きていてこそ意味があります。清掃区画の派遣は取り消せます。街のことまでは、保証できません。","...The sample has to be alive for the research to mean anything. I can pull the clearance zone jobs. I cannot guarantee the streets.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}],
-   ["ch3_t_c20_trade_05","她不知道備份是我給妳的。妳千萬不要跟她講。","あの子は、わしが渡したことを知らん。言わんでくれ。","She doesn't know it was me. Don't tell her.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}]
+   ["ch3_t_c20_trade_01","備份我早就已經給妳了，我今天不是要來再賣一次的。","バックアップならもう渡しただろう。今日はまた売りに来たんじゃない。","I already gave you the backup. I didn't come here today to sell it again.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}],
+   ["ch3_t_c20_trade_02","資料是你交給我們的，現在由天穹保管。這件事到現在都沒有變。","資料はあなたからお預かりし、今は天穹で保管しています。その点は、今も変わっていません。","You handed the data over to us, and Skydome keeps it now. None of that has changed.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}],
+   ["ch3_t_c20_trade_03","妳那時候答應我她會好好的。她這個月死了幾次，妳那邊都有紀錄，妳自己唸給我聽。","あのとき、あの子は無事に暮らせると約束しただろう。今月、何回死んだ。記録があるんだろう、読んで聞かせてくれ。","You promised me she'd be all right. You've got it written down how many times she's died this month. Read it to me.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}],
+   ["ch3_t_c20_trade_04","……樣本要活著，我們的研究才有意義。清理區的工作，我可以不要再派給她。她在街上會遇到什麼事，我沒有辦法保證。","……サンプルが生きていなければ、研究の意味がありません。清掃区域の仕事は、もうあの方に回さないようにできます。街で何が起きるかまでは、保証できません。","...Our research means nothing if the sample isn't alive. I can stop giving her jobs in the clearance zone. I can't guarantee what happens to her on the streets.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}],
+   ["ch3_t_c20_trade_05","她不知道備份是我給妳的。妳千萬不要跟她講。","あの子は、わしがバックアップを渡したことを知らん。絶対に言わんでくれ。","She doesn't know I gave you the backup. Whatever you do, don't tell her.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c20_middle": [
-   ["ch3_t_c20_middle_01","……我的備份，是老K給他們的。","……あいつが、渡したんだ。","...He gave it to them.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c20_middle_01","……我的備份，是老K給他們的。","……私のバックアップ、老Kが渡したんだ。","...Old K gave them my backup.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c20_hold": [
-   ["ch3_t_c20_hold_01","凜，妳先等一下。妳現在進去的話，他就什麼都不會講了。","凛。凛、待って。入ったら、もう喋ってくれないよ。","Rin. Rin, wait. If you go in there, he'll stop talking.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}],
-   ["ch3_t_c20_hold_02","……我知道。","……分かってる。","...I know.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
+   ["ch3_t_c20_hold_01","凜，妳先等一下。妳現在進去的話，他就什麼都不會講了。","凛、ちょっと待って。今入ったら、老K、もう何も話してくれなくなるよ。","Rin, wait. If you go in now, he won't say another word.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}],
+   ["ch3_t_c20_hold_02","……我知道。","……わかってる。","...I know.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c20_rest": [
-   ["ch3_t_c20_rest_01","你開的條件，我們都有做到。她本人沒有同意過，這件事紀錄裡也有寫。","あなたの条件は、こちらで履行しました。ご本人の同意がないことも、記録に残っています。","We carried out your terms. She never consented. That is also on the record.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}],
-   ["ch3_t_c20_rest_02","我知道啦。單子是我自己一個人簽的，我沒有讓她知道。","分かっとる。書類はわしが勝手に署名した。あの子には見せとらん。","I know, I know. I signed it myself. I never showed her.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}],
-   ["ch3_t_c20_rest_03","她怕忘記一個人，還寫在自己手上。講到我，就只是樣本。","手の甲には忘れたくない人の名前を書いているのに、私のことは「サンプル」としか言わない。","She keeps the person she wants to remember written on her hand, but when she talks about me, I'm only a sample.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c20_rest_04","那就照我們原本講好的。只要你不說，就不會有人告訴她。","でしたら、協議は今のままで。あなたが触れなければ、記録の側でも誰も触れません。","Then the agreement stands as it is. If you don't bring it up, nobody on our side of the record will.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}],
-   ["ch3_t_c20_rest_05","妳們不要再叫她去那種會死人的地方了。……算我求妳。","もうあの子を、死ぬような場所に行かせんでくれ。……頼む。","Don't send her anywhere she'll die. Not again. ...I'm begging you.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}],
-   ["ch3_t_c20_rest_06","剛剛有人送來一份月報的異議，內容寫得很仔細。是她寫的嗎？","先ほど、月報への異議が届きました。とても丁寧に書かれています。あの方が？","A dispute over the monthly report just came in. It's very thorough. Is it hers?",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"question"}],
-   ["ch3_t_c20_rest_07","對，她寫字都是這樣，一筆一筆慢慢寫。……她有來過這裡？","あの子の字だ、一画ずつ書く。……ここに来たのか？","That's how she writes. One stroke at a time. ...She was here?",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"question"}],
-   ["ch3_t_c20_rest_08","才送來沒多久，她說不定還在樓上看房子。","届いたばかりです。まだ上で、お部屋をご覧かもしれません。","It only just came in. She may still be upstairs, looking at rooms.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}]
+   ["ch3_t_c20_rest_01","你開的條件，我們都有做到。她本人沒有同意過，這件事紀錄裡也有寫。","あなたの出した条件は、すべて守っています。ご本人が同意していないことも、記録に書いてあります。","We've done everything you asked for. She never agreed to this herself, and our records say so.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}],
+   ["ch3_t_c20_rest_02","我知道啦。單子是我自己一個人簽的，我沒有讓她知道。","わかっとる。あの書類は、わしが一人で署名した。あの子には言っとらん。","I know. I signed the papers on my own. I never told her.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}],
+   ["ch3_t_c20_rest_03","她怕忘記一個人，還寫在自己手上。講到我，就只是樣本。","一人のことを忘れたくなくて、手に書いてるくせに。私のことは、ただのサンプルなんだ。","She's so scared of forgetting one person that she writes his name on her hand. But when it's me, I'm just a sample.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c20_rest_04","那就照我們原本講好的。只要你不說，就不會有人告訴她。","では、初めのお約束どおりに。あなたが言わなければ、あの方に伝える人はいません。","Then we'll keep to what we agreed. As long as you don't tell her, nobody will.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}],
+   ["ch3_t_c20_rest_05","妳們不要再叫她去那種會死人的地方了。……算我求妳。","もうあの子を、人が死ぬような所に行かせんでくれ。……このとおりだ、頼む。","Don't send her to places where people get killed anymore. ...I'm begging you.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}],
+   ["ch3_t_c20_rest_06","剛剛有人送來一份月報的異議，內容寫得很仔細。是她寫的嗎？","先ほど、月報への異議が一件届きました。とても丁寧に書かれています。あの方が書いたのですか？","Someone just sent us an objection to the monthly report. It's very carefully written. Is it hers?",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"question"}],
+   ["ch3_t_c20_rest_07","對，她寫字都是這樣，一筆一筆慢慢寫。……她有來過這裡？","ああ、あの子の字だ。いつも一画ずつ、ゆっくり書く。……ここに来たのか？","Yes, that's how she writes. Slowly, one stroke at a time. ...She was here?",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"question"}],
+   ["ch3_t_c20_rest_08","才送來沒多久，她說不定還在樓上看房子。","届いたばかりです。まだ上の階で、お部屋を見ているかもしれません。","It only came in a little while ago. She might still be upstairs looking at apartments.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c20_react": [
-   ["ch3_t_c20_react_01","他今天早上還叫我把蛋吃掉。","今朝、卵食えって言ってたくせに。","This morning he was telling me to eat my egg.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c20_react_02","……凜，他沒有說他為什麼要這樣做。","……凛。どうしてかは、言ってなかったよ。","...Rin. He didn't say why.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c20_react_03","嗯。……你有筆嗎？啊，我自己有帶。","うん。……ペン貸して。あ、持ってた。","Yeah. ...Give me a pen. Oh. I have one.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c20_react_01","他今天早上還叫我把蛋吃掉。","今朝だって、卵を食えって言ってたのに。","Just this morning he was telling me to eat my egg.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c20_react_02","……凜，他沒有說他為什麼要這樣做。","……凛。なんでそんなことをしたのかは、言ってなかったよ。","...Rin, he didn't say why he did it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c20_react_03","嗯。……你有筆嗎？啊，我自己有帶。","うん。……ペン持ってる？　あ、自分のがあった。","Yeah. ...Do you have a pen? Oh, I've got one.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c20_recorded": [
-   ["ch3_t_c20_recorded_01","我們走吧。他要是比我先到家，會到處找我。","行こう。あいつが先に帰ったら、私を探す。","Let's go. If he gets home first, he'll be looking for me.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c20_recorded_01","我們走吧。他要是比我先到家，會到處找我。","行こう。老Kのほうが先に帰ったら、私のこと探し回るから。","Let's go. If he gets home before me, he'll go out looking for me.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c21_route": [
-   ["ch3_t_c21_route_01","從這邊搭邊緣電梯，下去就是廣場了。……妳還好嗎？","端のエレベーターを降りたら広場だよ。……大丈夫？","Take the edge elevator down and you're at the plaza. ...Are you okay?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch3_t_c21_route_02","那八個人的名冊，我有帶在身上吧？","あの八人の表、ちゃんと私が持ってるよね？","I've still got the sheet with those eight people on it, right?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch3_t_c21_route_03","有，妳有帶。……我們先回去吃飯吧，他應該煮好了。","あるよ。……帰ってご飯にしよう。もうできてると思う。","You've got it. ...Let's go home and eat. He's probably got dinner ready.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c21_route_01","從這邊搭邊緣電梯，下去就是廣場了。……妳還好嗎？","ここから端のエレベーターで下りれば広場だよ。……大丈夫？","Take the edge elevator down from here and you'll be at the plaza. ...Are you okay?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c21_route_02","那八個人的名冊，我有帶在身上吧？","あの八人の名簿、ちゃんと持ってるよね？","I've got the roster with those eight people on it, right?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c21_route_03","有，妳有帶。……我們先回去吃飯吧，他應該煮好了。","うん、持ってるよ。……先に帰ってごはんにしよう。もうできてるはずだよ。","Yeah, you've got it. ...Let's go home and eat first. He should have dinner ready by now.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c22_door": [
-   ["ch3_t_c22_door_01","回來啦？帶傘了嗎？","帰ったか。傘は持ってったか？","You're back? Did you take an umbrella?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch3_t_c22_door_02","我忘了帶，有淋到一點雨。","持ってない。ちょっと濡れた。","No. I got a little wet.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c22_door_03","……你今天寫的字怎麼抖成這樣。","……今日の字、震えてる。","...Your writing's shaky today.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c22_door_04","那是紙受潮了啦。快點過來坐，今天有煮魚喔。","紙が湿気ってるんだ。ほら座れ、今日は魚だぞ。","The paper's damp. Come on, sit. We've got fish.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c22_door_05","上面……好玩嗎？","上は……面白かったか？","Was it... nice up there?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch3_t_c22_door_06","地板居然是熱的。","床が温かかった。","The floor was warm.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c22_door_07","這樣喔。然後呢？","ほう。それから？","Oh yeah? What else?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch3_t_c22_door_08","就這樣啊。我沒有亂簽名。","それだけ。署名はしてない。","That's it. I didn't sign anything.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c22_door_01","回來啦？帶傘了嗎？","帰ったか。傘は持ったか？","You're home? Did you bring an umbrella?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c22_door_02","我忘了帶，有淋到一點雨。","忘れた。ちょっと濡れちゃった。","I forgot. I got a little wet.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c22_door_03","……你今天寫的字怎麼抖成這樣。","……今日の字、すごく震えてるね。","...Your handwriting's so shaky today.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c22_door_04","那是紙受潮了啦。快點過來坐，今天有煮魚喔。","紙が湿気ってただけだ。ほら、早く座れ。今日は煮魚だぞ。","The paper got damp, that's all. Come on, sit down. I made fish today.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c22_door_05","上面……好玩嗎？","上は……楽しかったか？","Did you... have a good time up there?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c22_door_06","地板居然是熱的。","床が温かい。","The floor's warm.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c22_door_07","這樣喔。然後呢？","そうか。それから？","I see. What else?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c22_door_08","就這樣啊。我沒有亂簽名。","それだけ。何も署名してないよ。","That's all. I didn't sign anything.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c22_room_set": [
-   ["ch3_t_c22_room_set_01","我有看到一間有太陽的，你下次要不要跟我去坐坐看？","一つ見てきた、日の入る部屋。一回座ってみない？","I found one with sun. Want to come sit in it sometime?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch3_t_c22_room_set_02","等我有空再說啦。妳快吃，魚要趁熱吃。","暇ができたらな。魚が冷めるぞ。","When I've got time. Eat your fish while it's hot.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c22_room_set_01","我有看到一間有太陽的，你下次要不要跟我去坐坐看？","日の入る部屋があったんだ。今度一緒に行って、座ってみない？","I saw an apartment that gets sun. Do you want to come and sit in it with me sometime?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c22_room_set_02","等我有空再說啦。妳快吃，魚要趁熱吃。","暇ができたらな。早く食え、魚は熱いうちがうまいんだ。","When I have time. Now eat up. The fish is best while it's hot.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c22_room_unset": [
-   ["ch3_t_c22_room_unset_01","有三間，我不知道要選哪一間。你下次要不要自己去看看？","……さっきも聞いたよ。持ってなかった。","...You just asked me that. I didn't have one.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch3_t_c22_room_unset_02","等我有空再說啦。妳快吃，魚要趁熱吃。","暇ができたらな。魚が冷めるぞ。","When I've got time. Eat your fish while it's hot.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c22_room_unset_01","有三間，我不知道要選哪一間。你下次要不要自己去看看？","三部屋あって、どれがいいか決められなかった。今度自分で見に行ってみない？","There were three, and I couldn't decide. Do you want to go see them yourself sometime?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c22_room_unset_02","等我有空再說啦。妳快吃，魚要趁熱吃。","暇ができたらな。早く食え、魚は熱いうちがうまいんだ。","When I have time. Now eat up. The fish is best while it's hot.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c22_second": [
-   ["ch3_t_c22_second_01","帶傘了嗎？","傘、持った？","Did you bring an umbrella?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c22_second_01","帶傘了嗎？","傘は持ったか？","Did you bring an umbrella?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
    ["ch3_t_c22_second_02","……沒帶。","……持ってない。","...No.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c22_second_03","你自己也快點吃啦。","食べなよ、老K。","You eat too.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c22_second_04","好好好，我有在吃啦。……妳等一下頭髮要擦乾喔。","ああ、ああ。……髪、拭いとけよ。","All right, all right. ...Go dry your hair.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c22_second_03","你自己也快點吃啦。","老Kも早く食べなよ。","You should eat too.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c22_second_04","好好好，我有在吃啦。……妳等一下頭髮要擦乾喔。","わかった、わかった、食ってるよ。……後でちゃんと髪を乾かせよ。","All right, all right, I'm eating. ...Dry your hair properly after this, okay?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_lunch_plate": [
-   ["ch3_t_lunch_plate_01","……他以前不會寫這種牌子。","……前はこんなの書いてなかった。","...He never used to label it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_lunch_plate_01","……他以前不會寫這種牌子。","……前は、こんな札書かなかったのに。","...He never used to write cards like this.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c22_done": [
-   ["ch3_t_c22_done_01","……今天的飯很好吃。","……ご飯、おいしい。","...It's good. The food.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c22_done_01","……今天的飯很好吃。","……今日のごはん、おいしい。","...Dinner's really good today.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c22_revisit": [
-   ["ch3_t_c22_revisit_01","碗放著就好，等一下我來洗。妳今天怎麼都不太講話啊。","茶碗は置いとけ、わしが洗う。今日はやけに静かだな。","Leave the bowls, I'll wash. You're awfully quiet today.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c22_revisit_01","碗放著就好，等一下我來洗。妳今天怎麼都不太講話啊。","茶碗は置いとけ、後でわしが洗う。今日はどうした、あまりしゃべらんな。","Leave the bowls, I'll wash them later. You've hardly said a word today.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c23_call": [
-   ["ch3_t_c23_call_01","小鬼，我今天放假，所以我只問妳一件事。那張表妳查到了嗎？","お嬢、今日は休みだからね。一つだけ聞くよ、見つかったかい？","Kid, I'm off today, remember. Just one question. Did you find it?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch3_t_c23_call_02","查到了。一百個人裡面有十一個要人家照顧，可是他們只寫三個。","百人のうち十一人が、世話が要る。あいつらは三人って書いてる。","Eleven out of a hundred need somebody taking care of them. They wrote three.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c23_call_03","剩下那八個人，他們寫成「轉存」。","残りの八人は「移管」だって。","The other eight, they call \"transferred.\"",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c23_call_04","……講什麼轉存，又不是在存錢。他們一定把那八個人記在另外一本帳上，我們去把那本找出來。","……移管ねえ。金でも預けるみたいに言うじゃないか。その八人の帳簿は別の場所だ、それを探すよ。","...Transferred. Like money in a bank. The book on those eight is somewhere else. That's the one we want.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c23_call_05","那本帳在哪裡？","どこに？","Where?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+   ["ch3_t_c23_call_01","小鬼，我今天放假，所以我只問妳一件事。那張表妳查到了嗎？","お嬢、今日は休みだからね、聞くのは一つだけだよ。あの表、見つかったかい？","Kid, it's my day off, so I've only got one question. Did you find that report?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c23_call_02","查到了。一百個人裡面有十一個要人家照顧，可是他們只寫三個。","見つけた。百人のうち十一人が世話してもらってるのに、三人としか書いてない。","I found it. Eleven out of a hundred people need care, but they only wrote down three.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c23_call_03","剩下那八個人，他們寫成「轉存」。","残りの八人は「移管」って書いてある。","They put the other eight down as \"transferred.\"",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c23_call_04","……講什麼轉存，又不是在存錢。他們一定把那八個人記在另外一本帳上，我們去把那本找出來。","……何が移管だい、荷物じゃあるまいし。その八人は、きっと別の帳簿に載ってるんだ。そいつを探しに行くよ。","...\"Transferred\"? They're people, not money. I'll bet those eight are in a different ledger. Let's go find it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c23_call_05","那本帳在哪裡？","その帳簿はどこにあるの？","Where's that ledger?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
   ],
   "ch3_t_c23_tell": [
-   ["ch3_t_c23_tell_01","鷺姐，我今天在上面看到老K。他把我的備份交給天穹的人了。","鷺さん、老Kも今日、上にいた。私のバックアップを、天穹のやつに渡してた。","Egret, Old K was up there today, too. He gave my backup to Skydome.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c23_tell_02","他還叫他們不要跟我講。","私には言うなって。","He told them not to let me find out.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c23_tell_03","……妳先不要跟他吵架，他說什麼也先不要相信。等我回去，我陪妳一起去問他。","……まだ怒鳴るんじゃない、信じるのもなしだ。あたしが戻ったら、一緒に聞きに行こう。","...Don't yell at him yet. Don't believe him yet, either. Wait till I'm back. We'll go ask him together.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c23_tell_01","鷺姐，我今天在上面看到老K。他把我的備份交給天穹的人了。","鷺さん、今日、上で老Kを見た。私のバックアップを、天穹の人に渡してたんだ。","Egret, I saw Old K up there today. He gave my backup to Skydome.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c23_tell_02","他還叫他們不要跟我講。","私には言うなって頼んでた。","He asked them not to tell me.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c23_tell_03","……妳先不要跟他吵架，他說什麼也先不要相信。等我回去，我陪妳一起去問他。","……まだ喧嘩するんじゃないよ。何を言われても、まだ信じちゃだめだ。あたしが戻ったら、一緒に聞きに行こう。","...Don't fight with him yet, and don't believe anything he says yet, either. Wait till I'm back and we'll go ask him together.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c23_report": [
-   ["ch3_t_c23_report_01","妳聲音聽起來怪怪的。……沒關係，等妳想講的時候再跟我講。","なんか声が変だよ。……いいよ、話したくなったら話して。","You sound off. ...That's all right. Tell me when you feel like it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c23_report_01","妳聲音聽起來怪怪的。……沒關係，等妳想講的時候再跟我講。","声がなんだか変だよ。……いいさ、話したくなったら話しな。","You sound a little off. ...It's all right. Tell me when you feel like it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c23_invite": [
-   ["ch3_t_c23_invite_01","下禮拜天妳來夾層找我，我在病房外面的櫃檯等妳。那三張紙也要記得帶來。","来週の日曜、中層の病棟の前の受付においで。あの三枚も持ってね。","Next Sunday, meet me at the desk outside the mezzanine ward. Bring those three pages.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c23_invite_02","妳禮拜天不是都有事嗎？","日曜は用事があるんじゃないの？","I thought you had plans on Sundays.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"rhetorical"}],
-   ["ch3_t_c23_invite_03","我要看的人就在那裡。……我也想帶妳去給她看看。","あの人がいるのは、そこなんだ。……あんたを見せに連れてくよ。","That's where she is. ...I want her to get a look at you.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c23_invite_01","下禮拜天妳來夾層找我，我在病房外面的櫃檯等妳。那三張紙也要記得帶來。","来週の日曜、中層においで。病室の外の受付で待ってるよ。あの三枚の紙も忘れずにね。","Come find me on the mezzanine next Sunday. I'll be at the desk outside the ward. Don't forget those three pages.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c23_invite_02","妳禮拜天不是都有事嗎？","日曜はいつも用事があるんじゃないの？","Aren't you always busy on Sundays?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"rhetorical"}],
+   ["ch3_t_c23_invite_03","我要看的人就在那裡。……我也想帶妳去給她看看。","会いに行く相手が、そこにいるんだ。……あんたのことも、会わせたくてね。","The person I go to see is there. ...I'd like her to meet you, too.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c23_agreed": [
-   ["ch3_t_c23_agreed_01","那我要穿什麼？","何着てけばいい？","What should I wear?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch3_t_c23_agreed_02","穿什麼都好，不要濕濕的就好。","乾いたやつ。","Something dry.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c23_agreed_03","下禮拜天，在病房外面的櫃檯。我幫妳記起來了。","来週の日曜、病棟の前の受付。メモしといたよ。","Next Sunday, the desk outside the ward. Got it written down.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c23_agreed_01","那我要穿什麼？","じゃあ、何着ていけばいい？","What should I wear?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c23_agreed_02","穿什麼都好，不要濕濕的就好。","何だっていいよ、びしょ濡れじゃなけりゃね。","Anything you like, as long as it isn't soaking wet.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c23_agreed_03","下禮拜天，在病房外面的櫃檯。我幫妳記起來了。","来週の日曜、病室の外の受付。僕が覚えておくね。","Next Sunday, at the desk outside the ward. I wrote it down for you.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "death_sequences": [
-   ["death_sequences_01","再來一次，沒關係。","もう一度でいい。大丈夫。","Try again, it's fine.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}],
-   ["death_sequences_02","歡迎回來。……沒事，妳在亭子裡。","おかえり。……大丈夫、電話ボックスの中だよ。","Welcome back. ...You're okay. You're in the booth.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}],
-   ["death_sequences_03","歡迎回來。路我幫妳記著。","おかえり。道は僕が覚えてる。","Welcome back. I've got your route.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}],
-   ["death_sequences_04","好，再來一次。","よし、もう一回。","Okay. Again.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}]
+   ["death_sequences_01","再來一次，沒關係。","もう一回。大丈夫だよ。","One more time. It's okay.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}],
+   ["death_sequences_02","歡迎回來。……沒事，妳在亭子裡。","おかえり。……大丈夫、電話ボックスの中だよ。","Welcome back. ...It's okay, you're in the booth.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}],
+   ["death_sequences_03","歡迎回來。路我幫妳記著。","おかえり。道は僕が覚えてるから。","Welcome back. I kept track of the way for you.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}],
+   ["death_sequences_04","好，再來一次。","うん、もう一回やろう。","Okay, let's try again.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}]
   ]
  }
 }

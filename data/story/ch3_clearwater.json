@@ -13,12 +13,12 @@
   ],
   "title_ja": "第三章　晴岸",
   "title_en": "Chapter 3: The Far Shore",
-  "subtitle_ja": "中層診療所・ガラスの縁",
-  "subtitle_en": "Mezzanine Clinic: Glass Edge",
+  "subtitle_ja": "中層の診療所・ガラスの縁",
+  "subtitle_en": "Mezzanine Clinic · Glass Edge",
   "end_title_ja": "第三章　晴岸　完",
-  "end_title_en": "Chapter 3: The Far Shore Complete",
-  "teaser_ja": "鷺は凛を、ある人に会わせたいと言った。来週の日曜、彼女はそこで待っている。",
-  "teaser_en": "Egret wants Rin to meet someone. Next Sunday, she'll be there waiting.",
+  "end_title_en": "Chapter 3: The Far Shore, Complete",
+  "teaser_ja": "鷺が凛に会わせたい人がいる。来週の日曜、その人はそこにいるはずだ。",
+  "teaser_en": "Egret wants to take Rin to meet someone. Next Sunday, she should be there.",
   "release_note_ja": "進行状況を保存しました。",
   "release_note_en": "Progress saved."
  },
@@ -62,7 +62,7 @@
    "name": "守門人",
    "color": "#c8b8a0",
    "portrait": "res://art/portraits/janus.png",
-   "name_ja": "守衛（門番）",
+   "name_ja": "門番",
    "name_en": "The Gatekeeper"
   },
   "lin": {
@@ -84,7 +84,7 @@
    "color": "#c8c0e8",
    "portrait": "res://art/portraits/system.png",
    "formal": true,
-   "name_ja": "阿翰の録音",
+   "name_ja": "翰の録音",
    "name_en": "Ahan's Recording"
   },
   "panel": {
@@ -101,7 +101,7 @@
    "portrait": "res://art/portraits/system.png",
    "formal": true,
    "name_ja": "説明",
-   "name_en": "Instructions"
+   "name_en": "Notes"
   },
   "shift_nurse": {
    "name": "早班護理員",
@@ -213,8 +213,8 @@
        19
       ]
      },
-     "title_ja": "老Kと朝食を済ませ、出発を確認する。",
-     "title_en": "Finish breakfast and tell Old K you're leaving."
+     "title_ja": "老Kと朝ごはんを食べてから出かける",
+     "title_en": "Finish breakfast with Old K, then head out"
     },
     {
      "title": "看廣場的貨梯控制箱。",
@@ -226,8 +226,8 @@
        35
       ]
      },
-     "title_ja": "広場の貨物エレベーターの制御盤を確認する。",
-     "title_en": "Inspect the plaza freight lift's Control Box."
+     "title_ja": "広場で貨物エレベーターの制御盤を見る",
+     "title_en": "Look at the freight elevator's control box in the plaza"
     },
     {
      "title": "到泵室上橋轉排水輪，把水排到低線。",
@@ -239,8 +239,8 @@
        28
       ]
      },
-     "title_ja": "上橋の排水輪で水位を下限線まで下げる。",
-     "title_en": "Drain to the low mark at the upper bridge wheel."
+     "title_ja": "ポンプ室の上の橋で排水ハンドルを回し、水を低い線まで下げる",
+     "title_en": "Turn the drain wheel on the pump room's upper bridge until the water drops to the low line"
     },
     {
      "title": "到泵室配電盤關掉泡水的線路，接通主線路。",
@@ -252,8 +252,8 @@
        35
       ]
      },
-     "title_ja": "ポンプ室で浸水回路を切り、主回路をつなぐ。",
-     "title_en": "Cut the flooded line. Restore the main circuit."
+     "title_ja": "ポンプ室の配電盤で、水に浸かった線を切り、主電源をつなぐ",
+     "title_en": "At the pump room's switchboard, cut the flooded line and connect the main one"
     },
     {
      "title": "回控制箱把貨梯叫下來。",
@@ -265,8 +265,8 @@
        35
       ]
      },
-     "title_ja": "制御盤で貨物エレベーターを呼び下ろす。",
-     "title_en": "Call the freight lift down at the Control Box."
+     "title_ja": "制御盤に戻って、貨物エレベーターを呼ぶ",
+     "title_en": "Go back to the control box and call the freight elevator down"
     },
     {
      "title": "到診所櫃檯，給芷姐看月報十七的編號。",
@@ -278,16 +278,16 @@
        19
       ]
      },
-     "title_ja": "診療所の受付で月報17の索引を提示する。",
-     "title_en": "Show the Monthly Report 17 index at intake."
+     "title_ja": "診療所の受付で、芷さんに月報17の番号を見せる",
+     "title_en": "Show Sister Zhi the number for Monthly Report 17 at the clinic desk"
     }
    ],
-   "title_ja": "中層診療所で月報17を調べる。",
-   "title_en": "Audit Monthly Report 17 at the mezzanine clinic.",
-   "background_ja": "北棟の帳場の原簿には索引しかない。月報十七の元の表は中二階の診療所にある。",
-   "background_en": "The original ledger in the north building only had an index. The original Report Seventeen is at the mezzanine clinic.",
-   "reward_ja": "公開閲覧番号Q17。",
-   "reward_en": "Public review number Q17."
+   "title_ja": "中層の診療所で月報17を調べる",
+   "title_en": "Check Monthly Report 17 at the mezzanine clinic",
+   "background_ja": "帳場の原簿には番号しかなかった。月報17の元の表は、中層の診療所にある。",
+   "background_en": "The original ledger only gave a number. The actual Monthly Report 17 is at the mezzanine clinic.",
+   "reward_ja": "閲覧番号Q17。これで公開資料を見られる。",
+   "reward_en": "Viewing number Q17. You can look at the public records now."
   },
   {
    "id": "ch3_reconcile",
@@ -307,8 +307,8 @@
        19
       ]
      },
-     "title_ja": "奥の廊下で配膳車を押し、明かりのついた窓に全部配る。",
-     "title_en": "Push the meal cart and serve every lit window."
+     "title_ja": "奥の廊下で台車を押し、明かりのついた窓に全部配る",
+     "title_en": "Push the cart down the inner hallway and serve every window with a light on"
     },
     {
      "title": "跟芷姐說午飯送完了。",
@@ -320,19 +320,19 @@
        19
       ]
      },
-     "title_ja": "昼食を配り終えたと芷さんに伝える。",
-     "title_en": "Tell Sister Zhi the lunches are done."
+     "title_ja": "昼ごはんを配り終えたと芷さんに伝える",
+     "title_en": "Tell Sister Zhi that lunch is done"
     }
    ],
    "visible_flags": [
     "ch3_meal_started"
    ],
    "completion_requires_steps": true,
-   "title_ja": "芷さんの昼食配り",
-   "title_en": "Lunch Round for Sister Zhi",
-   "background_ja": "早番の職員がまだ来ず、芷さんは一人で手が離せない。厨房は報告書のとおり、お粥を三人分しか寄こさなかった。",
-   "background_en": "The morning aide hasn't shown up and Sister Zhi can't leave the desk. The kitchen went by the report and sent three portions of porridge.",
-   "reward_ja": "異議の受領書と180クレジット。",
+   "title_ja": "芷さんの代わりに昼ごはんを配る",
+   "title_en": "Take lunch around for Sister Zhi",
+   "background_ja": "早番の看護師がまだ来ず、芷さんは一人で受付を離れられない。厨房は報告書どおり、お粥を三人分しかくれなかった。",
+   "background_en": "The morning nurse hasn't come in, and Sister Zhi can't leave the desk. The kitchen went by the report and sent only three portions of porridge.",
+   "reward_ja": "異議の受領証と180クレジット。",
    "reward_en": "The objection receipt and 180 credits."
   },
   {
@@ -353,8 +353,8 @@
        19
       ]
      },
-     "title_ja": "入室ホールで中層証をスキャンする。",
-     "title_en": "Scan your mezzanine pass in the access hall."
+     "title_ja": "入口のホールで中層の通行証をかざす",
+     "title_en": "Scan your mezzanine pass in the entrance hall"
     },
     {
      "title": "讓門禁工作架停下來，扶守門人回櫃檯坐。",
@@ -366,19 +366,19 @@
        19
       ]
      },
-     "title_ja": "装置を止め、門番が受付に座るのを助ける。",
-     "title_en": "Stop the rack. Seat the Gatekeeper at reception."
+     "title_ja": "機械を止めて、門番を受付の椅子に座らせる",
+     "title_en": "Shut down the machine and help the Gatekeeper back to his seat at the desk"
     }
    ],
    "visible_flags": [
     "ch3_report_reconciled"
    ],
-   "title_ja": "診療所の入室制御装置を解除する。",
-   "title_en": "Disable the clinic's access control unit.",
-   "background_ja": "証明書は有効なのに、古い門の作業架はまだ通してくれない。",
-   "background_en": "The pass is valid, but the old gate frame still won't let you through.",
-   "reward_ja": "ラックを停止する（報酬100クレジット）。",
-   "reward_en": "Shut down the rack for 100 credits."
+   "title_ja": "診療所の入口の機械を止める",
+   "title_en": "Shut down the machine at the clinic entrance",
+   "background_ja": "証明書に問題はないのに、入口の古い機械が人を通してくれない。",
+   "background_en": "There's nothing wrong with the pass, but the old machine at the entrance won't let anyone through.",
+   "reward_ja": "100クレジット。",
+   "reward_en": "100 credits."
   },
   {
    "id": "ch3_petition",
@@ -398,8 +398,8 @@
        19
       ]
      },
-     "title_ja": "晴岸の受付台で異議受領票を提出する。",
-     "title_en": "Take the objection receipt to Far Shore's desk."
+     "title_ja": "晴岸の受付で異議を出す",
+     "title_en": "Hand in the objection at the Far Shore desk"
     },
     {
      "title": "看一扇樣品房的窗，再跟林小姐說看完了。",
@@ -411,8 +411,8 @@
        19
       ]
      },
-     "title_ja": "展示を1つ見て、林さんに終了を伝える。",
-     "title_en": "See an exhibit. Tell Ms. Lin you're done."
+     "title_ja": "モデルルームの窓を一つ見て、見終わったと林さんに伝える",
+     "title_en": "Look at a window in one of the model apartments, then tell Ms. Lin you're done"
     },
     {
      "title": "到候梯迴廊的取件格拿回執。",
@@ -424,17 +424,17 @@
        19
       ]
      },
-     "title_ja": "リフト通路のロッカーで受領票を取る。",
-     "title_en": "Get the receipt from the lift hall locker."
+     "title_ja": "エレベーターホールの受け取り棚から受領証を取る",
+     "title_en": "Get the receipt from the pickup slot in the elevator hall"
     }
    ],
    "visible_flags": [
     "ch3_janus_aftercare_done"
    ],
-   "title_ja": "晴岸の展示フロアで異議を提出する。",
-   "title_en": "Submit the objection on the Far Shore show floor.",
-   "background_ja": "リスク管理の受付は、ガラスの縁の展示フロアの脇にいる。",
-   "background_en": "Risk Control reception is beside the show floor at the glass edge."
+   "title_ja": "晴岸の展示フロアに異議を届ける",
+   "title_en": "Take the objection to the Far Shore showroom",
+   "background_ja": "リスク管理の受付は、ガラスの縁、展示フロアの隣にある。",
+   "background_en": "The Risk Control desk is at the Glass Edge, next to the showroom."
   },
   {
    "id": "ch3_k_office",
@@ -454,8 +454,8 @@
        19
       ]
      },
-     "title_ja": "待機台で、葉が手の甲に書く癖を見る。",
-     "title_en": "Watch Ye's hand at the waiting bench."
+     "title_ja": "待合スペースから、葉が手の甲に何を書いているか見る",
+     "title_en": "From the waiting area, see what Ye is writing on her hand"
     },
     {
      "title": "聽完門裡的人講話，記進筆記。",
@@ -467,17 +467,17 @@
        19
       ]
      },
-     "title_ja": "扉越しの話を最後まで聞いて記録する。",
-     "title_en": "Hear the talk through the door and note it."
+     "title_ja": "扉の向こうの話を最後まで聞いて、手帳に書く",
+     "title_en": "Listen to the whole conversation behind the door and write it in your notes"
     }
    ],
    "visible_flags": [
     "ch3_k_at_office_seen"
    ],
-   "title_ja": "老Kが事務廊下で何をしているか確かめる。",
-   "title_en": "Find out what Old K is doing in the office corridor.",
-   "background_ja": "受領票を取りに行く途中、老Kが葉の事務室に入るのを見かける。",
-   "background_en": "On your way to get the receipt, you see Old K walk into Ye's office."
+   "title_ja": "老Kが事務室で何をしているのか確かめる",
+   "title_en": "Find out what Old K is doing in the offices",
+   "background_ja": "受領証を取りに行く途中で、老Kが葉の事務室に入るのを見た。",
+   "background_en": "On the way to get the receipt, you saw Old K walk into Ye's office."
   },
   {
    "id": "ch3_home",
@@ -497,8 +497,8 @@
        19
       ]
      },
-     "title_ja": "質屋の台所で取っておいた食事を食べる。",
-     "title_en": "Eat the saved meal in the pawnshop kitchen."
+     "title_ja": "質屋の台所で、老Kが取っておいたごはんを食べる",
+     "title_en": "Eat the dinner Old K saved you in the pawnshop kitchen"
     },
     {
      "title": "在店裡接鷺的電話，約下個禮拜天。",
@@ -510,17 +510,17 @@
        19
       ]
      },
-     "title_ja": "店で鷺の連絡を受け、次の日曜を確認する。",
-     "title_en": "Take Egret's call. Confirm next Sunday."
+     "title_ja": "店で鷺の電話に出て、来週の日曜の約束をする",
+     "title_en": "Take Egret's call in the shop and make plans for next Sunday"
     }
    ],
    "visible_flags": [
     "ch3_trade_overheard"
    ],
-   "title_ja": "家に戻って写しをしまい、次の日曜を確認する。",
-   "title_en": "Go home, put away the copy, and confirm next Sunday.",
-   "background_ja": "公開の月報だけでは、帳簿の全体は見つからない。",
-   "background_en": "The public report alone isn't enough to find the full accounts."
+   "title_ja": "家に写しをしまい、鷺と来週の日曜の約束をする",
+   "title_en": "Put the copy away at home and make plans with Egret for next Sunday",
+   "background_ja": "公開されている月報だけでは、帳簿の全部は見えない。",
+   "background_en": "The public report doesn't show you all of the books."
   },
   {
    "id": "sq3_room_proposal",
@@ -540,17 +540,17 @@
        19
       ]
      },
-     "title_ja": "窓を1枚測り、林さんに間取り案を出す。",
-     "title_en": "File your measured room plan with Ms. Lin."
+     "title_ja": "窓を一つ測って、どの部屋がいいか林さんに伝える",
+     "title_en": "Measure a window, then tell Ms. Lin which apartment you'd like"
     }
    ],
    "visible_flags": [
     "ch3_clearwater_tour_started"
    ],
-   "title_ja": "モデルルームの窓を比べる。",
-   "title_en": "Compare the windows in the show flat.",
-   "background_ja": "三室とも480,000。違いは向き、日照時間、静けさだ。",
-   "background_en": "All three cost 480,000. They differ in orientation, sunlight hours, and quietness.",
+   "title_ja": "モデルルームの窓を見る",
+   "title_en": "Look at the windows in the model apartments",
+   "background_ja": "三部屋とも480,000クレジット。違うのは窓の向き、日の入る時間、静かさ。",
+   "background_en": "All three cost 480,000. What's different is which way they face, when they get sun, and how noisy they are.",
    "reward_ja": "20クレジット。",
    "reward_en": "20 credits."
   },
@@ -572,17 +572,17 @@
        19
       ]
      },
-     "title_ja": "保管ロッカーで冒頭を聞き、貸出を登録する。",
-     "title_en": "Hear the locker intro and register the loan."
+     "title_ja": "預かり棚で初めの部分を聞いて、貸出票を書く",
+     "title_en": "Listen to the first part at the deposit cabinet and sign it out"
     }
    ],
    "visible_flags": [
     "ch3_clinic_access"
    ],
-   "title_ja": "三段目の引き出しから録音を借りる",
-   "title_en": "Borrow the third drawer's recording.",
-   "background_ja": "預かり棚に、兄が妹に残した録音がある。はじめの部分は誰が聞いてもいい。",
-   "background_en": "There's a recording in the deposit drawer, left by a brother for his sister. Anyone may listen to the opening.",
+   "title_ja": "三段目の引き出しの録音を借りる",
+   "title_en": "Borrow the recording in the third drawer",
+   "background_ja": "預かり棚に、兄が妹に残した録音が一本ある。初めの部分は誰が聞いてもいい。",
+   "background_en": "There's a tape in the deposit cabinet that a brother left for his sister. Anyone can listen to the first part.",
    "reward_ja": "20クレジット。",
    "reward_en": "20 credits."
   },
@@ -604,8 +604,8 @@
        28
       ]
      },
-     "title_ja": "ポンプ室の上の橋で身分証を見つける。",
-     "title_en": "Find the ID badge on the pump room's upper bridge."
+     "title_ja": "ポンプ室の上の橋で職員証を探す",
+     "title_en": "Look for the badge on the pump room's upper bridge"
     },
     {
      "title": "把識別證還給廣場的護理員。",
@@ -617,17 +617,17 @@
        35
       ]
      },
-     "title_ja": "身分証を広場の看護師に返す。",
-     "title_en": "Return the badge to the nurse in the plaza."
+     "title_ja": "広場の看護師に職員証を返す",
+     "title_en": "Give the badge back to the nurse in the plaza"
     }
    ],
    "visible_flags": [
     "sq9_badge_asked"
    ],
-   "title_ja": "看護師の身分証を取り戻す",
+   "title_ja": "看護師の職員証を見つける",
    "title_en": "Find the nurse's ID badge",
-   "background_ja": "広場で貨物エレベーターを待つ早番の看護師が、ポンプ室で身分証を落とした。それがないと看護区画の内扉に入れない。",
-   "background_en": "The morning-shift nurse waiting for the plaza freight lift dropped her ID badge in the pump room. Without it she can't get through the inner ward door.",
+   "background_ja": "広場で貨物エレベーターを待つ早番の看護師が、ポンプ室に職員証を落とした。あれがないと病棟の扉を通れない。",
+   "background_en": "The morning-shift nurse waiting in the plaza dropped her ID badge in the pump room. She can't get into the ward without it.",
    "reward_ja": "40クレジット。",
    "reward_en": "40 credits."
   },
@@ -649,17 +649,17 @@
        19
       ]
      },
-     "title_ja": "待機台で、手の甲のその一行をはっきり見る。",
-     "title_en": "Read the line on Ye's hand at the bench."
+     "title_ja": "待合スペースから、手の甲の一行を読む",
+     "title_en": "Read the line on the back of her hand from the waiting area"
     }
    ],
    "visible_flags": [
     "ye_handwriting_seen"
    ],
-   "title_ja": "葉の書いた名前をはっきり見る。",
-   "title_en": "Make out the name Ye wrote.",
-   "background_ja": "葉は話す前に、手の甲に一行書き足していた。",
-   "background_en": "Before the talk, Ye added a line on the back of her hand.",
+   "title_ja": "葉が書いた名前を読む",
+   "title_en": "Read the name Ye wrote",
+   "background_ja": "葉は話を始める前に、手の甲に一行書いた。",
+   "background_en": "Before she started talking, Ye wrote a line on the back of her hand.",
    "reward_ja": "20クレジット。",
    "reward_en": "20 credits."
   }
@@ -788,8 +788,8 @@
      "do": "say",
      "speaker": "old_k",
      "text": "妳先把早餐吃完再出門。昨天那碗飯，妳只吃兩口就去睡了喔。",
-     "ja": "朝飯を食ってから出かけろ。ゆうべの飯、二口で寝ちまっただろうが。",
-     "en": "Eat your breakfast before you go. Last night you had two bites and went to bed."
+     "ja": "朝飯を食ってから出かけろ。ゆうべの飯、二口食っただけで寝ちまっただろうが。",
+     "en": "Eat your breakfast before you go. Last night you took two bites and went to bed."
     },
     {
      "do": "move",
@@ -884,21 +884,21 @@
      "do": "say",
      "speaker": "rin",
      "text": "我要去診所查一張表。",
-     "ja": "診療所に行ってくる。表を一枚見るだけ。",
-     "en": "I'm going up to the clinic. Just to look at a sheet."
+     "ja": "診療所に行って、表を一枚調べてくる。",
+     "en": "I'm going to the clinic to look up a report."
     },
     {
      "do": "say",
      "speaker": "old_k",
      "text": "上面那邊……有什麼好去的。妳要查什麼，叫鷺幫妳去查就好了嘛。",
-     "ja": "上なんか……見るもんもないだろう。表なら鷺に取ってこさせろ。",
-     "en": "Up there? ...What's there to see? If you want a sheet, have Egret get it."
+     "ja": "上なんか……行ったってしょうがないだろう。調べ物なら鷺に頼めばいい。",
+     "en": "Up there? ...What do you want to go up there for? If you need something looked up, ask Egret."
     },
     {
      "do": "say",
      "speaker": "rin",
      "text": "她禮拜天不工作的。",
-     "ja": "日曜は休みだって。",
+     "ja": "鷺さん、日曜は仕事しないよ。",
      "en": "She doesn't work Sundays."
     },
     {
@@ -909,22 +909,22 @@
      "do": "say",
      "speaker": "rin",
      "text": "查完我想順便去晴岸看一下房子，看一下就好。",
-     "ja": "そのあと晴岸の部屋も見てくる。ちょっとだけ。",
-     "en": "Then I'll go look at a place in Clearwater. Just a look."
+     "ja": "終わったら、晴岸の部屋もちょっと見てくる。見るだけだから。",
+     "en": "After that I want to stop by the Far Shore and see the apartments. Just to look."
     },
     {
      "do": "say",
      "speaker": "old_k",
      "text": "人家拿東西叫妳簽，妳不要亂簽喔。",
-     "ja": "何かに署名したりするなよ。",
-     "en": "Don't you go signing anything."
+     "ja": "書類を出されても、ほいほい署名するんじゃないぞ。",
+     "en": "If they hand you something to sign, don't you go signing it."
     },
     {
      "do": "say",
      "speaker": "rin",
      "text": "我只是去看看有沒有窗戶，不會簽名啦。",
-     "ja": "窓を見るのに署名はいらないよ。",
-     "en": "You don't have to sign to look at a window."
+     "ja": "窓があるか見てくるだけだよ。署名なんかしない。",
+     "en": "I'm only going to see if they have windows. I won't sign anything."
     }
    ],
    "pose_policy": "supported",
@@ -1022,7 +1022,7 @@
      "speaker": "old_k",
      "text": "東西都有帶到嗎？妳要出門的時候跟我講一聲喔。",
      "ja": "忘れ物はないか。出るときは声をかけろよ。",
-     "en": "Got everything? Say something before you go."
+     "en": "Have you got everything? Tell me when you're leaving."
     },
     {
      "do": "choice",
@@ -1034,33 +1034,33 @@
        "text": "問老K去過上面沒有。",
        "explanation": "不問也沒關係，主線照樣走。",
        "target": "ch3_t_c00_ask",
-       "ja": "老Kに上に行ったことがあるか聞く。",
-       "en": "Ask Old K whether he's ever been up there.",
-       "explanation_ja": "任意の追加質問。",
-       "explanation_en": "Optional follow-up."
+       "ja": "老Kに、上へ行ったことがあるか聞く",
+       "en": "Ask Old K if he's ever been up there",
+       "explanation_ja": "聞かなくても本筋には影響しない。",
+       "explanation_en": "You don't have to ask. It won't affect the main story."
       },
       {
        "id": "go",
        "text": "出門，去廣場搭貨梯。",
        "explanation": "燈會先說貨梯怎麼了。",
        "target": "ch3_t_c00_go",
-       "ja": "出発して広場の貨物エレベーターへ向かうことを確認する。",
-       "en": "Confirm you're heading to the plaza freight lift.",
-       "explanation_ja": "灯がまず貨物エレベーターの状況を話す。",
-       "explanation_en": "Wick will first explain the freight lift's situation."
+       "ja": "出かける。広場の貨物エレベーターに乗る",
+       "en": "Head out and take the freight elevator in the plaza",
+       "explanation_ja": "貨物エレベーターがどうなっているか、灯が先に教えてくれる。",
+       "explanation_en": "Wick will tell you what's going on with the elevator first."
       },
       {
        "id": "later",
        "text": "先在店裡看看。",
        "explanation": "要出門再找老K。",
-       "ja": "まず店の中を見てみる。",
-       "en": "Look around the shop first.",
-       "explanation_ja": "後で老Kを探して、出発を確認する。",
-       "explanation_en": "Find Old K later and confirm you're heading out."
+       "ja": "先に店の中を見て回る",
+       "en": "Look around the shop first",
+       "explanation_ja": "出かけるときは、また老Kに話しかける。",
+       "explanation_en": "Talk to Old K again when you're ready to leave."
       }
      ],
      "ja": "忘れ物はないか。出るときは声をかけろよ。",
-     "en": "Got everything? Say something before you go."
+     "en": "Have you got everything? Tell me when you're leaving."
     }
    ],
    "pose_policy": "supported",
@@ -1142,7 +1142,7 @@
      "do": "say",
      "speaker": "rin",
      "text": "你有去過上面嗎？",
-     "ja": "上に行ったことある？",
+     "ja": "老Kは上に行ったことある？",
      "en": "Have you ever been up there?"
     },
     {
@@ -1179,8 +1179,8 @@
      "do": "say",
      "speaker": "old_k",
      "text": "我做生意的，什麼地方都去過啊。……妳先把蛋吃掉，不要又藏在碗底。",
-     "ja": "商売人だからな、どこへでも行ったさ。……卵、食え。底に残すな。",
-     "en": "I'm in business. I've been everywhere. ...Eat your egg. Don't leave it at the bottom of the bowl."
+     "ja": "商売人だからな、どこへだって行ったさ。……先に卵を食え。また茶碗の底に隠すんじゃないぞ。",
+     "en": "I run a business. I've been all over. ...Now eat your egg. Don't hide it at the bottom of the bowl again."
     }
    ],
    "pose_policy": "supported",
@@ -1260,8 +1260,8 @@
      "do": "say",
      "speaker": "lamp",
      "text": "搭廣場那台貨梯就可以上去，可是它現在亮紅燈。妳先過來，我們再看看怎麼回事。",
-     "ja": "広場の荷物用エレベーターで上がれるよ。でも今、赤ランプがついてる。着いたら一緒に見よう。",
-     "en": "The freight elevator in the plaza goes up there. It's showing a red light right now, though. We'll look when you get there."
+     "ja": "広場の貨物エレベーターで上がれるよ。でも今は赤ランプがついてる。こっちに来て、一緒に見てみよう。",
+     "en": "You can take the freight elevator in the plaza, but it's showing a red light. Come on over and we'll see what's wrong."
     },
     {
      "do": "pose",
@@ -1276,7 +1276,7 @@
      "do": "say",
      "speaker": "rin",
      "text": "怎麼又壞掉了？",
-     "ja": "また故障？",
+     "ja": "また壊れたの？",
      "en": "It's broken again?"
     },
     {
@@ -1314,8 +1314,8 @@
      "do": "say",
      "speaker": "rin",
      "text": "我今天一定要上去。",
-     "ja": "今日は絶対上がる。",
-     "en": "I'm getting up there today."
+     "ja": "今日は絶対、上に行くから。",
+     "en": "I'm getting up there today, no matter what."
     }
    ],
    "pose_policy": "supported",
@@ -1341,8 +1341,8 @@
      "do": "say",
      "speaker": "old_k",
      "text": "要去就早一點去，不要太晚回來喔。",
-     "ja": "行くなら早く行け、早く帰ってこい。",
-     "en": "If you're going, go. Come home early."
+     "ja": "行くなら早く行け。あんまり遅くなるなよ。",
+     "en": "If you're going, get going. Don't stay out too late."
     }
    ],
    "when": {
@@ -1356,26 +1356,26 @@
     {
      "speaker": "shift_nurse",
      "text": "妳也在等貨梯嗎？它泡到水，不會動了。我早就應該去接班，都遲到四十分鐘了。",
-     "ja": "あなたも上へ？　待っても無駄、水に浸かって止まってる。私、交代にもう四十分遅刻してるの。",
-     "en": "You going up too? Don't bother waiting. It flooded and quit. I'm forty minutes late for my shift."
+     "ja": "あなたもエレベーター待ち？　水に浸かって動かないの。私、もう四十分も遅刻してるのに。",
+     "en": "Are you waiting for the elevator too? It got flooded and won't move. I'm already forty minutes late for my shift."
     },
     {
      "speaker": "rin",
      "text": "不能走外梯上去嗎？",
-     "ja": "外階段は？",
-     "en": "What about the outer ladder?"
+     "ja": "外のはしごで上がれないの？",
+     "en": "Can't we take the outside ladder?"
     },
     {
      "speaker": "shift_nurse",
      "text": "不行，外梯跟貨梯是鎖在一起的，水沒有退就打不開。",
-     "ja": "エレベーターと連動してて、水が引かないと開かないの。",
-     "en": "It's locked to the elevator. It won't open till the water's down."
+     "ja": "だめなの。エレベーターと一緒に鍵がかかってて、水が引かないと開かないのよ。",
+     "en": "No, it's locked together with the elevator. It won't open until the water goes down."
     },
     {
      "speaker": "shift_nurse",
      "text": "我剛剛還跑去泵室看，結果把識別證掉在上面那條橋了。沒有那張我又進不了診所，今天怎麼這麼倒楣。",
-     "ja": "さっきポンプ室まで見に行ったら、上の橋で職員証を落としちゃって。今日はもう……あれがないと中に入れないのに。",
-     "en": "I even ran over to the pump room to look, and dropped my badge on the upper bridge. What a day... I can't get in the door without it."
+     "ja": "さっきポンプ室まで見に行って、上の橋で職員証を落としちゃった。あれがないと診療所に入れないのに。もう、今日はついてない。",
+     "en": "I went to check the pump room and dropped my badge on the upper bridge. I can't get into the clinic without it. This just isn't my day."
     }
    ],
    "when": {
@@ -1400,8 +1400,8 @@
      "do": "say",
      "speaker": "shift_nurse",
      "text": "泵室往右邊走，要從上面那條橋過去。以前每天都有人去轉排水輪，現在都沒有人管了。",
-     "ja": "ポンプ室は右、上の橋から。前は当番が回してたんだけど、今は誰もいないの。",
-     "en": "Pump room's on the right, over the upper bridge. They used to have somebody on duty to turn it. Not anymore."
+     "ja": "ポンプ室は右よ。上の橋を渡っていくの。前は毎日誰かが排水ハンドルを回してたのに、今は誰も見てないのよ。",
+     "en": "The pump room's to the right. Take the upper bridge. Somebody used to turn the drain wheel every day. Now nobody looks after it."
     }
    ],
    "when": {
@@ -1419,8 +1419,8 @@
      "do": "say",
      "speaker": "shift_nurse",
      "text": "貨梯會動了！是妳去修的嗎？謝謝妳，芷姐一個人顧了一整晚，我得趕快上去。",
-     "ja": "動いた！　あなたが回したの？　ありがとう、芷さんが一人で夜通しだったの。",
-     "en": "It's running! Was that you? Thank you. Zhi's been on her own up there all night."
+     "ja": "エレベーターが動いた！　あなたが直してくれたの？　ありがとう。芷さんが一晩中一人だったの、早く行かなきゃ。",
+     "en": "The elevator's working! Did you fix it? Thank you. Zhi's been alone up there all night. I have to hurry."
     }
    ],
    "when": {
@@ -1436,15 +1436,15 @@
      "do": "say",
      "speaker": "label",
      "text": "上橋的欄杆卡著一張識別證，照片是廣場那個早班護理員。",
-     "ja": "上の橋の手すりの際に身分証が挟まっている。写真は広場にいた早番の看護師だ。",
-     "en": "An ID badge is wedged by the upper bridge's railing. The photo is the morning-shift nurse from the plaza."
+     "ja": "上の橋の手すりに職員証が引っかかっている。写真は広場にいた早番の看護師だ。",
+     "en": "An ID badge is caught in the railing of the upper bridge. The photo is the morning-shift nurse from the plaza."
     },
     {
      "do": "say",
      "speaker": "rin",
      "text": "照片拍得好兇，跟本人差好多。",
-     "ja": "写真のほうが怖い顔してる。",
-     "en": "She looks meaner in the picture."
+     "ja": "写真、すごい怖い顔。本人と全然違う。",
+     "en": "She looks so angry in the photo. She's nothing like that."
     }
    ],
    "when": {
@@ -1467,20 +1467,20 @@
     {
      "speaker": "rin",
      "text": "這張是妳的吧？我在橋的欄杆上撿到的。",
-     "ja": "あんたの。手すりに引っかかってた。",
-     "en": "Yours. It was stuck on the railing."
+     "ja": "これ、あんたのだよね？　橋の手すりにあった。",
+     "en": "This is yours, right? It was on the bridge railing."
     },
     {
      "speaker": "shift_nurse",
      "text": "啊，是我的！重辦一張要等三天欸，我剛剛真的快哭了。",
-     "ja": "ああっ！　再発行って三日かかるの。泣きそうだった。",
-     "en": "Oh! It takes three days to replace. I was about to cry."
+     "ja": "あっ、私の！　作り直すと三日もかかるの。もう泣きそうだった。",
+     "en": "Oh, that's mine! A new one takes three days. I was about to cry."
     },
     {
      "speaker": "shift_nurse",
      "text": "這個給妳。芷姐說有人幫忙就要謝謝人家，妳不要跟我客氣。",
-     "ja": "これ、受け取って。芷さんの決まりなの、ただ働きはさせないって。",
-     "en": "Take this. It's Zhi's rule. Nobody runs errands for free."
+     "ja": "これ、受け取って。手伝ってもらったらちゃんとお礼をしなさいって、芷さんに言われてるの。遠慮しないでね。",
+     "en": "Here, take this. Zhi says when somebody helps you, you thank them properly. Please, I mean it."
     }
    ],
    "when": {
@@ -1516,15 +1516,15 @@
      "do": "say",
      "speaker": "label",
      "text": "備品櫃最下面那層沒有零件，只有一雙拖鞋，排得很整齊。",
-     "ja": "部品棚の一番下に部品はなく、サンダルが一足、きちんとそろえてある。",
-     "en": "No parts on the bottom shelf. Just a pair of slippers, set neatly side by side."
+     "ja": "備品棚の一番下に部品はない。スリッパが一足、きちんとそろえて置いてある。",
+     "en": "There are no parts on the bottom shelf of the supply cabinet. There's just a pair of slippers, lined up neatly."
     },
     {
      "do": "say",
      "speaker": "rin",
      "text": "拖鞋放在這裡，那這個人是穿什麼回去的？",
-     "ja": "これ置いてって、何履いて帰ったの。",
-     "en": "So what did they wear home?"
+     "ja": "スリッパがここにあるなら、この人、何を履いて帰ったの？",
+     "en": "If the slippers are here, what did they wear home?"
     }
    ],
    "overlay": true
@@ -1536,8 +1536,8 @@
      "do": "say",
      "speaker": "shift_nurse",
      "text": "我把它掛在脖子上了，這次不會再弄丟了。",
-     "ja": "首にかけた。もう落とさない。",
-     "en": "It's around my neck now. Not going anywhere."
+     "ja": "首にかけたわ。これでもう落とさない。",
+     "en": "It's around my neck now. I won't lose it again."
     }
    ],
    "overlay": true,
@@ -1554,15 +1554,15 @@
      "do": "say",
      "speaker": "label",
      "text": "廣場公告：集水槽夜間漲水，貨梯的安全聯鎖已啟動，暫停載運。",
-     "ja": "広場のお知らせ：夜間に集水槽が増水したため、貨物エレベーターの安全インターロックが作動し、運行を停止しています。",
-     "en": "Plaza notice: The catchment tank flooded overnight. The freight lift's safety interlock has engaged and service is suspended."
+     "ja": "広場のお知らせ：夜のうちに排水槽の水位が上がり、安全装置が働きました。貨物エレベーターは運転を見合わせています。",
+     "en": "Plaza notice: The drainage tank rose overnight and set off the safety lock. The freight elevator is out of service."
     },
     {
      "do": "say",
      "speaker": "label",
      "text": "下面釘著一張手寫的紙：泵室改成手動以後，誰有空誰去轉一下排水輪。",
-     "ja": "その下に手書きの紙が留めてある。「ポンプ室が手動になったので、手の空いた人が排水輪を回してください」",
-     "en": "A handwritten note is pinned below: Since the pump room went manual, whoever has time, please go turn the drain wheel."
+     "ja": "下に手書きの紙が留めてある。「ポンプ室は手動になりました。手の空いた人が排水ハンドルを回してください」",
+     "en": "A handwritten note is pinned underneath: \"The pump room is on manual now. If you have a minute, please go turn the drain wheel.\""
     }
    ],
    "when": {
@@ -1580,8 +1580,8 @@
      "do": "say",
      "speaker": "label",
      "text": "公告下面多了一行鉛筆字：貨梯通了，不知道是誰轉的輪子。",
-     "ja": "お知らせの下に鉛筆で一行増えている。「エレベーターが動いた。誰が輪を回したのかは知らない」",
-     "en": "A new pencil line under the notice: The lift's running. No idea who turned the wheel."
+     "ja": "お知らせの下に鉛筆の字が一行増えている。「エレベーター、動きました。誰が回してくれたんだろう」",
+     "en": "Someone has added a line in pencil: \"The elevator's working again. Who turned the wheel?\""
     }
    ],
    "when": {
@@ -1597,15 +1597,15 @@
      "do": "say",
      "speaker": "label",
      "text": "櫃門上貼著值班表，最後一個簽名是兩週前，之後的格子都空著。",
-     "ja": "扉に当番表が貼ってある。最後の署名は二週間前で、その後の欄は空いたままだ。",
-     "en": "A duty roster is taped to the locker door. The last signature is from two weeks ago; every box after that is empty."
+     "ja": "扉に当番表が貼ってある。最後の署名は二週間前で、その後は空いたままだ。",
+     "en": "There's a duty roster on the locker door. The last signature is from two weeks ago. Every box after that is empty."
     },
     {
      "do": "say",
      "speaker": "label",
      "text": "旁邊的通知寫著：泵室改由巡檢器巡視，值班人員調往廣場站。",
-     "ja": "横の通知にはこうある。「ポンプ室は巡回機による巡視に切り替え、当番要員は広場ステーションへ配置換え」",
-     "en": "The notice beside it reads: The pump room is now patrolled by inspection drones; duty staff are reassigned to the plaza station."
+     "ja": "隣にお知らせがある。「ポンプ室の見回りは巡回機が行います。当番の職員は広場の駅へ異動になりました」",
+     "en": "The notice next to it says, \"Drones now patrol the pump room. Duty staff have been moved to the plaza station.\""
     }
    ],
    "when": {
@@ -1623,8 +1623,8 @@
      "do": "say",
      "speaker": "label",
      "text": "值班表最後一格多了今天的日期，旁邊沒有簽名。",
-     "ja": "当番表の最後の欄に今日の日付が増えている。署名はない。",
-     "en": "Today's date has been added to the last box on the roster. There's no signature."
+     "ja": "当番表の最後の欄に今日の日付が入っている。署名はない。",
+     "en": "Someone has filled in today's date in the last box of the roster. There's no signature next to it."
     }
    ],
    "when": {
@@ -1640,15 +1640,15 @@
      "do": "say",
      "speaker": "label",
      "text": "備品間的床邊櫃裡排著一列保溫杯，每個都貼著編號，沒有名字。",
-     "ja": "備品室のベッドサイド棚に保温カップが一列並んでいる。どれも番号が貼ってあって、名前はない。",
-     "en": "A row of insulated cups sits in the storeroom's bedside cabinet. Each has a number taped on it, and no name."
+     "ja": "備品室の床頭台に、保温カップが一列に並んでいる。番号だけが貼ってあり、名前はない。",
+     "en": "A row of thermal cups sits in the bedside cabinet in the storeroom. Each one has a number on it, but no name."
     },
     {
      "do": "say",
      "speaker": "label",
      "text": "櫃門內側夾著一張紙：R17 那幾格，家屬還沒來領，先不要丟。",
-     "ja": "扉の内側に紙が挟んである。「R17の数段、家族がまだ受け取りに来ていない。捨てないこと」",
-     "en": "A note is tucked inside the door: The R17 slots haven't been collected by family yet. Don't throw them out."
+     "ja": "扉の内側に紙が挟んである。「R17の段は、ご家族がまだ取りに来ていません。捨てないでください」",
+     "en": "There's a note inside the door: \"The families haven't come for the R17 shelf yet. Please don't throw anything out.\""
     }
    ],
    "when": {
@@ -1666,8 +1666,8 @@
      "do": "say",
      "speaker": "label",
      "text": "紙條下面多了一行：月報有人對出來了，這幾格再留一個月。",
-     "ja": "メモの下に一行増えている。「月報を突き合わせた人がいた。この段はもう一か月残す」",
-     "en": "A new line under the note: Someone checked the monthly report. Keep these slots one more month."
+     "ja": "メモの下に一行増えている。「月報の数を確かめてくれた人がいました。この段はもう一か月残します」",
+     "en": "A line has been added to the note: \"Someone checked the monthly report. We'll keep this shelf another month.\""
     }
    ],
    "when": {
@@ -1683,15 +1683,15 @@
      "do": "say",
      "speaker": "label",
      "text": "維修口貼著一張工作單：辦公內門上方的出風口太吵，請改成靜音。",
-     "ja": "点検口に作業票が貼ってある。「事務室の内扉の上の吹き出し口がうるさい。静音にしてほしい」",
-     "en": "A work order is taped to the service hatch: The vent above the inner office door is too loud. Please make it quiet."
+     "ja": "点検口に作業票が貼ってある。「事務室の扉の上の吹き出し口がうるさい。静かなものに替えてください」",
+     "en": "There's a work order on the hatch: \"The vent over the inner office door is too loud. Please replace it with a quiet one.\""
     },
     {
      "do": "say",
      "speaker": "label",
      "text": "下面有人用鉛筆補了一句：改好以後太安靜了，門縫裡的話聽得一清二楚。",
-     "ja": "その下に鉛筆で一言。「直したら静かすぎて、扉の隙間の話がはっきり聞こえる」",
-     "en": "Someone added in pencil underneath: Now it's too quiet. You can hear every word through the gap in the door."
+     "ja": "下に鉛筆の書き足しがある。「静かになりすぎて、扉の隙間から話が全部聞こえます」",
+     "en": "Someone has written underneath in pencil: \"Now it's too quiet. You can hear every word through the gap in the door.\""
     }
    ]
   },
@@ -1701,8 +1701,8 @@
     {
      "speaker": "rin",
      "text": "這是拿來切管子的，拿來打人應該也可以。",
-     "ja": "配管を切るやつだ。他のも切れるだろ。",
-     "en": "It's for cutting pipe. Probably cuts other things, too."
+     "ja": "配管を切る道具だけど、武器にもなりそう。",
+     "en": "It's for cutting pipes. It'd probably work in a fight, too."
     }
    ]
   },
@@ -1712,8 +1712,8 @@
     {
      "speaker": "rin",
      "text": "上面那條橋沒有泡到水，我跳得上去。",
-     "ja": "上の橋は乾いてる。跳べば届く。",
-     "en": "That bridge up there's dry. I can make the jump."
+     "ja": "上の橋は水に浸かってない。跳べば届く。",
+     "en": "The upper bridge isn't flooded. I can jump up there."
     }
    ],
    "when": {
@@ -1730,22 +1730,22 @@
      "do": "say",
      "speaker": "panel",
      "text": "集水槽水位過高，貨梯安全聯鎖未解除。沿右側上橋去排水泵室。",
-     "ja": "集水槽が満水で、貨物エレベーターの安全連動は未解除。右の橋から排水ポンプ室へ行く。",
-     "en": "Sump water level is too high and the freight lift's safety interlock is still on. Follow the right side up the bridge to the drainage pump room."
+     "ja": "排水槽の水位が高すぎるため、エレベーターの安全装置を解除できません。右の橋を渡り、ポンプ室で排水してください。",
+     "en": "The drainage tank is too full to release the elevator's safety lock. Cross the bridge on the right and drain it from the pump room."
     },
     {
      "do": "say",
      "speaker": "rin",
      "text": "所以是因為底下泡到水，它才不動。",
-     "ja": "下が水に浸かってるせいか。",
-     "en": "So it's flooded underneath."
+     "ja": "下が水に浸かってるから動かないのか。",
+     "en": "So it won't move because it's flooded down there."
     },
     {
      "do": "say",
      "speaker": "lamp",
      "text": "對。妳看旁邊有一支水尺，水要退到紅線下面，貨梯才會動。",
-     "ja": "そう、横に水位計があるでしょ。赤い線より下がらないと動いてくれない。",
-     "en": "Yeah. See the gauge next to it? It won't run till the water's under the red line."
+     "ja": "うん。横に水位計があるでしょ。赤い線より下まで水が引けば動くよ。",
+     "en": "Right. See the water gauge next to it? The water has to drop below the red line before it'll move."
     }
    ],
    "overlay": true,
@@ -1771,8 +1771,8 @@
      "do": "say",
      "speaker": "panel",
      "text": "水位尚未到安全線，請先排水，再關閉浸水支路。",
-     "ja": "水位はまだ安全線に達していない。先に排水し、それから浸水回路を切って。",
-     "en": "The water level hasn't reached the safe line. Drain it first, then shut off the flooded branch."
+     "ja": "水位がまだ高すぎます。先に排水してから、水に浸かった線を切ってください。",
+     "en": "The water is still too high. Drain it first, then switch off the flooded line."
     }
    ],
    "when": {
@@ -1809,15 +1809,15 @@
      "do": "say",
      "speaker": "rin",
      "text": "好了，叫它下來。",
-     "ja": "よし、降りてこい。",
-     "en": "All right. Come on down."
+     "ja": "よし、呼ぼう。",
+     "en": "Okay, let's call it down."
     },
     {
      "do": "say",
      "speaker": "lamp",
      "text": "來了來了，它下來了。欸，旁邊那個外梯的鎖也打開了。",
-     "ja": "来た来た。あ、横の外階段の鍵も開いたよ。",
-     "en": "Here it comes. Oh, and the outside ladder's unlocked too."
+     "ja": "来た来た、降りてきたよ。あ、横のはしごの鍵も開いたね。",
+     "en": "Here it comes. Oh, the outside ladder unlocked too."
     }
    ],
    "overlay": true,
@@ -1859,8 +1859,8 @@
      "do": "say",
      "speaker": "panel",
      "text": "貨梯已接通，可以搭乘到夾層。",
-     "ja": "貨物エレベーターは接続された。中層まで乗ることができる。",
-     "en": "The freight lift is connected and can take you up to the mezzanine."
+     "ja": "貨物エレベーターは動いています。中層まで上がれます。",
+     "en": "The freight elevator is running. You can take it up to the mezzanine."
     }
    ],
    "when": {
@@ -1876,15 +1876,15 @@
      "do": "say",
      "speaker": "rin",
      "text": "水還要再退一點才夠。",
-     "ja": "まだ足りない。",
-     "en": "Not low enough."
+     "ja": "もう少し水が引かないとだめだ。",
+     "en": "The water still has to go down a little more."
     },
     {
      "do": "say",
      "speaker": "rin",
      "text": "原來排水的輪子在對面。",
-     "ja": "ハンドルは向こう側か。",
-     "en": "The wheel's on the other side."
+     "ja": "排水ハンドル、向こう側なんだ。",
+     "en": "So the drain wheel's on the other side."
     }
    ],
    "when": {
@@ -1902,8 +1902,8 @@
      "do": "say",
      "speaker": "label",
      "text": "水退到低線了，浮標停在綠色刻度上。",
-     "ja": "水位はすでに低線まで下がり、フロートは緑の目盛りで止まっている。",
-     "en": "The water has dropped to the low mark, and the float sits on the green scale."
+     "ja": "水が低い線まで引いた。浮きは緑の目盛りで止まっている。",
+     "en": "The water is down to the low line. The float is resting on the green mark."
     }
    ],
    "when": {
@@ -1919,8 +1919,8 @@
      "do": "say",
      "speaker": "label",
      "text": "外梯跟貨梯鎖在一起，貨梯停好才放得下來。",
-     "ja": "外のはしごの留め金は連動につながり、かごが止まってから下ろせる。",
-     "en": "The outer ladder's latch is still linked to the freight lift interlock, so it only drops once the car stops."
+     "ja": "外のはしごは貨物エレベーターと一緒に鍵がかかっている。エレベーターが止まれば下ろせる。",
+     "en": "The outside ladder is locked together with the freight elevator. You can lower it once the elevator is in place."
     }
    ],
    "when": {
@@ -1937,15 +1937,15 @@
      "do": "say",
      "speaker": "rin",
      "text": "梯子先放下來，下次就不用再繞一圈了。",
-     "ja": "ここに下ろしとけば、次は回らなくていい。",
-     "en": "I'll leave this down. No more going around."
+     "ja": "はしごを下ろしておこう。次は遠回りしなくて済む。",
+     "en": "I'll put the ladder down. Then I won't have to go all the way around next time."
     },
     {
      "do": "say",
      "speaker": "lamp",
      "text": "妳剛剛是不是笑了一下？",
-     "ja": "今ちょっと笑わなかった？",
-     "en": "Did you just laugh a little?"
+     "ja": "ねえ、今ちょっと笑った？",
+     "en": "Hey, did you just smile?"
     }
    ],
    "overlay": true,
@@ -1979,8 +1979,8 @@
      "do": "say",
      "speaker": "label",
      "text": "外梯放下來了，可以直接走到泵室的上橋。",
-     "ja": "外のはしごは両端が平台につながり、ポンプ室の上橋へ直接行ける。",
-     "en": "Both ends of the outer ladder connect to the platform, so you can walk straight to the pump room's upper bridge."
+     "ja": "外のはしごが下りている。ポンプ室の上の橋へまっすぐ行ける。",
+     "en": "The outside ladder is down. You can go straight to the pump room's upper bridge."
     }
    ],
    "when": {
@@ -1995,8 +1995,8 @@
      "do": "say",
      "speaker": "lamp",
      "text": "妳把水放到旁邊那個蓄水槽，讓它退到低線就可以了。",
-     "ja": "横の貯水槽に水を流して。低い線まで下がればいい。",
-     "en": "Send the water into the tank on the side. We just need it down to the low line."
+     "ja": "横の貯水槽に水を流して。低い線まで下がれば大丈夫だよ。",
+     "en": "Send the water into the storage tank next to it. It just has to drop to the low line."
     },
     {
      "do": "choice",
@@ -2008,33 +2008,33 @@
        "text": "把輪子轉向蓄水槽那邊。",
        "explanation": "水會流進蓄水槽。",
        "target": "ch3_t_c02_drained",
-       "ja": "ホイールを貯水槽側へ回す。",
-       "en": "Turn the wheel toward the storage tank side.",
-       "explanation_ja": "水は貯水槽へ迂回して流れ込む。",
-       "explanation_en": "The water will be rerouted into the storage tank."
+       "ja": "ハンドルを貯水槽の側に回す",
+       "en": "Turn the wheel toward the storage tank",
+       "explanation_ja": "水が貯水槽に流れる。",
+       "explanation_en": "The water will flow into the storage tank."
       },
       {
        "id": "back",
        "text": "把輪子轉向主槽那邊。",
        "explanation": "主槽已經滿了。",
        "target": "ch3_t_c02_wheel_wrong",
-       "ja": "ホイールを主槽側へ回す。",
-       "en": "Turn the wheel toward the main tank side.",
-       "explanation_ja": "主槽はもう満杯だ。",
+       "ja": "ハンドルを主槽の側に回す",
+       "en": "Turn the wheel toward the main tank",
+       "explanation_ja": "主槽はもういっぱいだ。",
        "explanation_en": "The main tank is already full."
       },
       {
        "id": "leave",
        "text": "先不轉。",
        "explanation": "之後可以再來。",
-       "ja": "まず排水ホイールから離れる。",
-       "en": "Step away from the drain wheel first.",
-       "explanation_ja": "後でまた来ればいい。",
+       "ja": "今は回さない",
+       "en": "Leave the wheel alone for now",
+       "explanation_ja": "後でまた来られる。",
        "explanation_en": "You can come back later."
       }
      ],
-     "ja": "横の貯水槽に水を流して。低い線まで下がればいい。",
-     "en": "Send the water into the tank on the side. We just need it down to the low line."
+     "ja": "横の貯水槽に水を流して。低い線まで下がれば大丈夫だよ。",
+     "en": "Send the water into the storage tank next to it. It just has to drop to the low line."
     }
    ],
    "overlay": true,
@@ -2056,8 +2056,8 @@
      "do": "say",
      "speaker": "label",
      "text": "輪子轉不動，水位也沒變。要轉向蓄水槽那邊。",
-     "ja": "バルブが引っかかり、水位は動かない。ホイールを貯水槽側へ回して、もう一度試して。",
-     "en": "The valve is jammed and the water level is stuck. Turn the wheel toward the storage tank side, then try again."
+     "ja": "ハンドルが動かず、水位も変わらない。貯水槽の側に回す。",
+     "en": "The wheel won't budge, and the water hasn't moved. Turn it toward the storage tank."
     }
    ],
    "overlay": true,
@@ -2074,15 +2074,15 @@
      "do": "say",
      "speaker": "label",
      "text": "水流進蓄水槽，主槽的水退到低線，下面的燈亮了。",
-     "ja": "水は貯水槽へ迂回した。主槽のフロートは低線まで下がり、下槽の照明が点いた。",
-     "en": "The water has been diverted into the storage tank, the main tank's float has dropped to the low mark, and the lower tank's lights came on."
+     "ja": "水が貯水槽に流れて、主槽の水位が低い線まで下がった。下の明かりがついた。",
+     "en": "The water ran into the storage tank, and the main tank dropped to the low line. The lights below came on."
     },
     {
      "do": "say",
      "speaker": "lamp",
      "text": "夠了夠了，水退下去了。接下來要去下面，把泡過水的那條支路關掉。",
-     "ja": "下がった。次は下、水に浸かった支線を切って。",
-     "en": "That's it. Now go down below and shut off the branch line that got wet."
+     "ja": "もういいよ、水が引いた。次は下に行って、水に浸かった線を切ろう。",
+     "en": "That's enough, the water's down. Now go below and switch off the line that got wet."
     }
    ],
    "overlay": true,
@@ -2102,8 +2102,8 @@
      "do": "say",
      "speaker": "label",
      "text": "排水輪停在蓄水槽那邊，主槽的水沒有再漲。",
-     "ja": "排水ホイールは貯水槽側に固定され、主槽は低水位を保っている。",
-     "en": "The drain wheel is locked on the storage tank side, keeping the main tank at a low level."
+     "ja": "排水ハンドルは貯水槽の側で止まっている。主槽の水は増えていない。",
+     "en": "The drain wheel is set to the storage tank. The main tank isn't filling up again."
     }
    ],
    "when": {
@@ -2119,8 +2119,8 @@
      "do": "say",
      "speaker": "label",
      "text": "配電盤前面還泡著水，先去上橋把水排掉。",
-     "ja": "配電盤の前はまだ水の中だ。先に上橋で排水してから来て。",
-     "en": "Water still covers the area in front of the switchboard. Drain it from the upper bridge first, then come back."
+     "ja": "配電盤の前がまだ水に浸かっている。先に上の橋で排水する。",
+     "en": "The floor in front of the switchboard is still flooded. Drain it from the upper bridge first."
     }
    ],
    "when": {
@@ -2137,8 +2137,8 @@
      "do": "say",
      "speaker": "label",
      "text": "先關掉泡水的支路，再接貨梯的主路。",
-     "ja": "浸水回路を切り、それから貨物エレベーターの主回路をつなぐ。",
-     "en": "Shut off the flooded branch, then reconnect the freight lift's main circuit."
+     "ja": "先に水に浸かった線を切って、それから貨物エレベーターの主電源をつなぐ。",
+     "en": "Switch off the flooded line first, then connect the elevator's main line."
     },
     {
      "do": "choice",
@@ -2150,33 +2150,33 @@
        "text": "關掉標著浸水支路的開關。",
        "explanation": "只關泡過水的那一條。",
        "target": "ch3_t_c02_isolated",
-       "ja": "「浸水支路」と書かれたスイッチを切る。",
-       "en": "Switch off the switch labeled Flooded Branch.",
-       "explanation_ja": "水に浸かったものだけを切る。",
-       "explanation_en": "Only switch off the one that got wet."
+       "ja": "「浸水」と書かれたスイッチを切る",
+       "en": "Turn off the switch marked Flooded Line",
+       "explanation_ja": "水に浸かった線だけを切る。",
+       "explanation_en": "This only cuts the line that got wet."
       },
       {
        "id": "main",
        "text": "關掉標著主路的開關。",
        "explanation": "主路接的是貨梯。",
        "target": "ch3_t_c02_panel_wrong",
-       "ja": "「主路」と書かれたスイッチを切る。",
-       "en": "Switch off the switch labeled Main Circuit.",
-       "explanation_ja": "主回路は貨物エレベーターにつながっている。",
-       "explanation_en": "The main circuit feeds the freight lift."
+       "ja": "「主電源」と書かれたスイッチを切る",
+       "en": "Turn off the switch marked Main Line",
+       "explanation_ja": "主電源は貨物エレベーターにつながっている。",
+       "explanation_en": "The main line runs the freight elevator."
       },
       {
        "id": "leave",
        "text": "先不動配電盤。",
        "explanation": "之後可以再來。",
-       "ja": "今は配電盤に触らない。",
-       "en": "Leave the switchboard alone for now.",
-       "explanation_ja": "後でまた来ればいい。",
+       "ja": "今は配電盤に触らない",
+       "en": "Leave the switchboard alone for now",
+       "explanation_ja": "後でまた来られる。",
        "explanation_en": "You can come back later."
       }
      ],
-     "ja": "浸水回路を切り、それから貨物エレベーターの主回路をつなぐ。",
-     "en": "Shut off the flooded branch, then reconnect the freight lift's main circuit."
+     "ja": "先に水に浸かった線を切って、それから貨物エレベーターの主電源をつなぐ。",
+     "en": "Switch off the flooded line first, then connect the elevator's main line."
     }
    ],
    "overlay": true,
@@ -2202,8 +2202,8 @@
      "do": "say",
      "speaker": "lamp",
      "text": "啊，不是那條，那條是貨梯的電。妳快推回去，要關的是泡過水的那條。",
-     "ja": "あ、それエレベーターのほう。戻して戻して、切るのは水に浸かったほうだよ。",
-     "en": "Ah, that's the elevator's. Push it back, push it back. You want the wet one."
+     "ja": "あ、そっちはエレベーターの電源。すぐ戻して。切るのは水に浸かったほうだよ。",
+     "en": "Ah, not that one, that's the elevator. Push it back in. You want the one that got wet."
     }
    ],
    "overlay": true,
@@ -2216,8 +2216,8 @@
      "do": "say",
      "speaker": "lamp",
      "text": "對，就是那條。現在可以把主路打開了。",
-     "ja": "うん、それ。次は本線を入れて。",
-     "en": "Yep, that one. Now switch on the main line."
+     "ja": "そう、それ。次は主電源を入れて。",
+     "en": "Yep, that's the one. Now you can turn on the main line."
     }
    ],
    "overlay": true,
@@ -2237,8 +2237,8 @@
      "do": "say",
      "speaker": "label",
      "text": "泡水的支路關掉了，再來接貨梯的主路。",
-     "ja": "支路は隔離済みです。貨物エレベーターの主路をつないだら、制御盤からかごを呼べます。",
-     "en": "Branch isolated. Call the car from the Control Box once the lift main is on."
+     "ja": "水に浸かった線は切れた。次は貨物エレベーターの主電源をつなぐ。",
+     "en": "The flooded line is off. Now connect the elevator's main line."
     },
     {
      "do": "choice",
@@ -2250,23 +2250,23 @@
        "text": "接上貨梯的主路。",
        "explanation": "主路有電，貨梯才叫得下來。",
        "target": "ch3_t_c02_powered",
-       "ja": "貨物エレベーターの主路をつなぐ。",
-       "en": "Connect the freight lift main.",
-       "explanation_ja": "主路に通電すれば、かごを呼び下ろせます。",
-       "explanation_en": "The main has power, so the car can come down."
+       "ja": "貨物エレベーターの主電源をつなぐ",
+       "en": "Connect the elevator's main line",
+       "explanation_ja": "主電源が入れば、エレベーターを呼べる。",
+       "explanation_en": "You can call the elevator once the main line has power."
       },
       {
        "id": "leave",
        "text": "等一下再接。",
        "explanation": "之後可以再來。",
-       "ja": "少ししてからつないで。",
-       "en": "Connect in a moment.",
-       "explanation_ja": "後でまた来ればいい。",
+       "ja": "後でつなぐ",
+       "en": "Connect it later",
+       "explanation_ja": "後でまた来られる。",
        "explanation_en": "You can come back later."
       }
      ],
-     "ja": "支路は隔離済みです。貨物エレベーターの主路をつないだら、制御盤からかごを呼べます。",
-     "en": "Branch isolated. Call the car from the Control Box once the lift main is on."
+     "ja": "水に浸かった線は切れた。次は貨物エレベーターの主電源をつなぐ。",
+     "en": "The flooded line is off. Now connect the elevator's main line."
     }
    ],
    "overlay": true,
@@ -2292,8 +2292,8 @@
      "do": "say",
      "speaker": "lamp",
      "text": "有電了！我們回去廣場，叫貨梯下來吧。",
-     "ja": "電気が来た！　広場に戻って、エレベーターを呼んで。",
-     "en": "We've got power! Head back to the plaza and call the elevator."
+     "ja": "電気が来たよ！　広場に戻って、エレベーターを呼ぼう。",
+     "en": "We've got power! Let's go back to the plaza and call the elevator."
     }
    ],
    "overlay": true,
@@ -2313,8 +2313,8 @@
      "do": "say",
      "speaker": "label",
      "text": "泡水的支路關著，貨梯的主路有電。",
-     "ja": "浸水した支路は切ったまま、貨物エレベーターの主路は通電中。",
-     "en": "Flooded branch stays off. Freight lift main is live."
+     "ja": "水に浸かった線は切ってある。貨物エレベーターの主電源は入っている。",
+     "en": "The flooded line is off. The elevator's main line has power."
     }
    ],
    "when": {
@@ -2328,14 +2328,14 @@
     {
      "speaker": "rin",
      "text": "招牌怎麼裝在裡面？",
-     "ja": "看板、なんで内側向き？",
-     "en": "Why's the sign facing in?"
+     "ja": "なんで看板が内側についてるの？",
+     "en": "Why is the sign on the inside?"
     },
     {
      "speaker": "lamp",
      "text": "可能他們沒想過會有港區的人來吧。櫃檯在右邊。",
-     "ja": "港のほうから来る人は、客だと思ってないんじゃない。受付は右だよ。",
-     "en": "Guess they weren't expecting anyone from the docks. The desk's on the right."
+     "ja": "港区の人が来るなんて、思ってなかったんじゃないかな。受付は右だよ。",
+     "en": "Maybe they never thought anyone from the harbor would come. The desk's on the right."
     }
    ],
    "results": [
@@ -2353,15 +2353,15 @@
      "do": "say",
      "speaker": "label",
      "text": "市場收款批號轉介回執：父女連結已撤銷，兩人都已離場，沒有讀取記憶。",
-     "ja": "市場収納バッチ紹介受領票：親子の連結は取消済み。二名は安全に退場済み。未読取。",
-     "en": "Market batch referral receipt: father-daughter link revoked. Both completed safe exit. Not read."
+     "ja": "市場から診療所への紹介状：父と娘の接続は解除済み。二人とも帰った。記憶は読み取っていない。",
+     "en": "Referral slip from the market: The link between father and daughter has been cut. Both have gone home. No memories were read."
     },
     {
      "do": "say",
      "speaker": "rin",
      "text": "……阿勇跟小薇也有來過這裡。",
-     "ja": "……阿勇と小薇も、ここに来てたんだ。",
-     "en": "...So Yong and Wei were here too."
+     "ja": "……勇と小薇も、ここに来たんだ。",
+     "en": "...Yong and Wei came here too."
     }
    ],
    "overlay": true,
@@ -2377,15 +2377,15 @@
      "do": "say",
      "speaker": "label",
      "text": "市場收款批號轉介回執：連結暫停維修，兩人都已離場。先前讀取過一次，記憶沒有恢復。",
-     "ja": "市場収納バッチ紹介受領票：リンク保守のため一時停止。二名は安全に退場済み。既存の読取は一回、未復旧。",
-     "en": "Market batch referral receipt: link maintenance paused. Both completed safe exit. One prior read, not restored."
+     "ja": "市場から診療所への紹介状：接続は点検のため停止中。二人とも帰った。以前に一度読み取りがあり、その記憶は戻っていない。",
+     "en": "Referral slip from the market: The link is paused for maintenance. Both have gone home. It was read once before, and those memories have not come back."
     },
     {
      "do": "say",
      "speaker": "rin",
      "text": "……阿勇跟小薇也有來過這裡。",
-     "ja": "……阿勇と小薇も、ここに来てたんだ。",
-     "en": "...So Yong and Wei were here too."
+     "ja": "……勇と小薇も、ここに来たんだ。",
+     "en": "...Yong and Wei came here too."
     }
    ],
    "overlay": true,
@@ -2443,22 +2443,22 @@
      "do": "say",
      "speaker": "rin",
      "text": "市集說他們是照妳們的月報十七在收錢，我想看一下那份月報。",
-     "ja": "市場の取り立ては、ここの月報十七号どおりなんだろ。見せて。",
-     "en": "The market collects by your Report Seventeen. I want to see it."
+     "ja": "市場の人が、ここの月報17を見てお金を集めてるって言ってた。その月報を見せてほしい。",
+     "en": "The market says they collect based on your Monthly Report 17. I'd like to see it."
     },
     {
      "do": "say",
      "speaker": "zhi",
      "text": "妳小聲一點，裡面有人在睡覺。大家都叫我芷姐。妳有帶查核證嗎？",
-     "ja": "声を落として、寝てる人がいるの。芷よ、芷さんでいい。照合証は？",
-     "en": "Keep it down, people are sleeping. I'm Zhi. Audit pass?"
+     "ja": "もう少し小さい声でね、奥で寝てる人がいるから。私は芷。監査証は持ってきた？",
+     "en": "Not so loud, people are sleeping back there. Everyone calls me Sister Zhi. Do you have an audit pass?"
     },
     {
      "do": "say",
      "speaker": "zhi",
      "text": "統計資料可以給妳看，上面只有編號。病歷真的不行，妳跟我吵也沒有用。",
-     "ja": "見せられるのは統計、番号だけのもの。カルテはだめ。揉めてもだめ。",
-     "en": "You can see the statistics. Numbers only. No charts, and arguing with me won't change that."
+     "ja": "統計なら見せられるわ。番号しか載ってないから。カルテはだめ、いくら言ってもだめよ。",
+     "en": "I can show you the statistics. They only have numbers on them. I can't show you charts, no matter how much you argue."
     },
     {
      "do": "wait",
@@ -2468,8 +2468,8 @@
      "do": "say",
      "speaker": "rin",
      "text": "我沒有要看病歷，看數字就好。",
-     "ja": "数字だけでいい。",
-     "en": "I just need the numbers."
+     "ja": "カルテはいい。数字だけ見たい。",
+     "en": "I don't need the charts. Just the numbers."
     },
     {
      "do": "move",
@@ -2619,15 +2619,15 @@
      "do": "say",
      "speaker": "zhi",
      "text": "報表就在桌上，妳等一下自己看。可以先幫我一個忙嗎？早班的人還沒來，沒有人幫我送午飯。",
-     "ja": "報告書は机の上、自分で見て。でもその前に一つ手伝って。早番がまだ来なくて、お昼を配る人がいないの。",
-     "en": "The report's on the desk, have a look. But do me a favor first. The morning shift isn't here and nobody's taken lunch round."
+     "ja": "報告書は机の上だから、後で見て。先に一つ頼んでいい？　早番が来なくて、昼ごはんを配る人がいないの。",
+     "en": "The report's on the desk. But could you help me first? The morning nurse isn't here, and there's no one to take lunch around."
     },
     {
      "do": "say",
      "speaker": "zhi",
      "text": "粥我已經放在裡面的推車上了。妳看哪一扇窗的燈亮了，就盛一碗放在那裡。",
-     "ja": "お粥は奥の台車にのせてある。窓の明かりがついたら、一杯よそって置いてあげて。",
-     "en": "The porridge is on the cart inside. When a window's lamp comes on, fill a bowl and set it there."
+     "ja": "お粥は奥の台車にのせてあるわ。窓の明かりがついたら、一杯よそって置いてあげて。",
+     "en": "The porridge is on the cart inside. When you see a light on in a window, fill a bowl and leave it there."
     },
     {
      "do": "say",
@@ -2644,8 +2644,8 @@
      "do": "say",
      "speaker": "zhi",
      "text": "報表寫三個人，廚房就只給我三人份。妳自己進去看就知道了。",
-     "ja": "厨房は報告書どおり三人分くれた。行けばわかるよ。",
-     "en": "The kitchen went by the report and gave me three portions. Go and see for yourself."
+     "ja": "報告書に三人って書いてあるから、厨房は三人分しかくれなかったの。入ってみればわかるわ。",
+     "en": "The report says three, so the kitchen gave me three portions. Go in and you'll see."
     }
    ],
    "pose_policy": "supported",
@@ -2727,8 +2727,8 @@
      "do": "say",
      "speaker": "zhi",
      "text": "有看不懂的地方再來問我。裡面那扇門今天不會開，妳不要去敲。",
-     "ja": "分からなければ聞いて。奥の扉は今日は開かないから、叩かないで。",
-     "en": "Ask me if you can't make sense of it. That inner door stays shut today. Don't knock."
+     "ja": "わからないところがあったら聞いて。奥の扉は今日は開かないから、叩かないでね。",
+     "en": "If there's something you don't understand, come and ask me. That inner door won't be open today, so please don't knock."
     },
     {
      "do": "choice",
@@ -2740,23 +2740,23 @@
        "text": "問她「錨人耗損症」是什麼。",
        "explanation": "不問也沒關係，主線照樣走。",
        "target": "ch3_t_c04_disease",
-       "ja": "ファイル見出しの「錨人（アンカー）消耗症」について聞く。",
-       "en": "Ask about 'Anchor Attrition Syndrome.'",
-       "explanation_ja": "任意の追加質問。",
-       "explanation_en": "Optional follow-up."
+       "ja": "「錨消耗症」とは何か聞く",
+       "en": "Ask what Anchor Attrition Syndrome is",
+       "explanation_ja": "聞かなくても本筋には影響しない。",
+       "explanation_en": "You don't have to ask. It won't affect the main story."
       },
       {
        "id": "go",
        "text": "先去送飯。",
        "explanation": "推車在裡面的走廊。",
-       "ja": "先にお昼を配る。",
-       "en": "Take the lunches first.",
+       "ja": "先に昼ごはんを配る",
+       "en": "Take lunch around first",
        "explanation_ja": "台車は奥の廊下にある。",
-       "explanation_en": "The cart is in the inner corridor."
+       "explanation_en": "The cart is in the inner hallway."
       }
      ],
-     "ja": "分からなければ聞いて。奥の扉は今日は開かないから、叩かないで。",
-     "en": "Ask me if you can't make sense of it. That inner door stays shut today. Don't knock."
+     "ja": "わからないところがあったら聞いて。奥の扉は今日は開かないから、叩かないでね。",
+     "en": "If there's something you don't understand, come and ask me. That inner door won't be open today, so please don't knock."
     }
    ],
    "pose_policy": "supported"
@@ -2808,22 +2808,22 @@
      "do": "say",
      "speaker": "rin",
      "text": "「錨人耗損症」是什麼？會生病的是復原的那個人嗎？",
-     "ja": "「錨人消耗症」？　病気なのは起きるほう？",
-     "en": "\"Anchor attrition\"? Is that the one who wakes up?"
+     "ja": "「錨消耗症」って何？　復元された人がかかるの？",
+     "en": "What's \"Anchor Attrition Syndrome\"? Does the person being restored get sick?"
     },
     {
      "do": "say",
      "speaker": "zhi",
      "text": "是等他醒來的那個人。一開始會忘記鑰匙放在哪裡，後來連家裡有誰都不記得。",
-     "ja": "起きるのを待ってるほう。最初は鍵の置き場所を忘れて、そのうち家族のことも。",
-     "en": "The one waiting for them to wake up. First they forget where the keys are. Then who's at home."
+     "ja": "かかるのは、目が覚めるのを待ってる人のほう。最初は鍵を置いた場所を忘れて、そのうち家に誰がいるのかもわからなくなるの。",
+     "en": "No, the person waiting for them to wake up. First they forget where they put the keys. Later they can't remember who's in their own family."
     },
     {
      "do": "say",
      "speaker": "rin",
      "text": "……總表在哪裡？",
-     "ja": "……その報告書、どこ？",
-     "en": "...Where's that report?"
+     "ja": "……全部まとめた表はどこ？",
+     "en": "...Where's the full report?"
     }
    ],
    "pose_policy": "supported"
@@ -2836,8 +2836,8 @@
      "do": "say",
      "speaker": "zhi",
      "text": "沒有索引，我沒辦法幫妳找。北棟帳房的帳櫃裡有一份，妳先去拿過來。",
-     "ja": "索引がないと探せないの。北棟の帳場の棚にあるから、持ってきて。",
-     "en": "I can't find it without the index. It's in the ledger cabinet in the north building. Bring it and we'll talk."
+     "ja": "番号がないと探せないの。北棟の帳場の棚に入ってるから、先に取ってきて。",
+     "en": "I can't look it up without the number. It's in the ledger cabinet in the north building. Go get it first."
     }
    ],
    "when": {
@@ -2864,8 +2864,8 @@
      "do": "say",
      "speaker": "zhi",
      "text": "紙弄丟了可以再印，不要憑印象亂寫。",
-     "ja": "なくしたら刷り直して。勘で埋めないこと。",
-     "en": "If you lose a page, print another. No guessing."
+     "ja": "紙はなくしても、また刷れるから。うろ覚えで書いちゃだめよ。",
+     "en": "If you lose the paper, we can print another one. Don't write it down from memory."
     }
    ],
    "when": {
@@ -2881,8 +2881,8 @@
      "do": "say",
      "speaker": "zhi",
      "text": "上面還沒有回我們。那三張紙妳都要收好，少了一張，他們就會說是妳自己算錯。",
-     "ja": "上からはまだ返事なし。三枚とも取っておいて。一枚でも欠けたら、計算間違いだって言われるわよ。",
-     "en": "Still nothing from upstairs. Hang on to all three pages. Lose one and they'll say you can't add."
+     "ja": "上からはまだ返事がないの。三枚とも取っておいてね。一枚でも足りないと、あなたの計算違いにされちゃうから。",
+     "en": "We haven't heard back from upstairs. Keep all three pages. If one's missing, they'll say you counted wrong."
     }
    ],
    "when": {
@@ -2898,8 +2898,8 @@
      "do": "say",
      "speaker": "label",
      "text": "要看資料，先去櫃檯找芷姐登記。",
-     "ja": "閲覧の前に、芷さんの窓口で閲覧番号を取ってください。",
-     "en": "Get a review number at Sister Zhi's desk before viewing."
+     "ja": "資料を見るなら、先に受付で芷さんに登録してもらう。",
+     "en": "To see the records, sign in with Sister Zhi at the desk first."
     }
    ],
    "when": {
@@ -2916,22 +2916,22 @@
      "do": "say",
      "speaker": "label",
      "text": "月報十七：觀察期一到三十日，同批錨人100名，編號R17-001到R17-100。",
-     "ja": "月報17。観察期は1日から30日まで。同一バッチのアンカー100名、番号はR17-001からR17-100。",
-     "en": "Monthly Report 17. Observation period: the 1st to the 30th. 100 anchors in one batch, numbered R17-001 to R17-100."
+     "ja": "月報17：観察期間は1日から30日まで。同じ組の錨は100名、番号はR17-001からR17-100。",
+     "en": "Monthly Report 17: Observation period, days 1 to 30. 100 anchors in the batch, numbered R17-001 to R17-100."
     },
     {
      "do": "say",
      "speaker": "label",
      "text": "公開結論：需要持續護理的有三名，耗損比例百分之三。",
-     "ja": "公開結論：持続看護基準を満たしたのは三名、公開の消耗率は3%。",
-     "en": "Public conclusion: three met the continuing-care standard. Public attrition: 3%."
+     "ja": "公表された結論：継続して看護が必要な人は3名。消耗率は3パーセント。",
+     "en": "Published finding: 3 people need ongoing care. The attrition rate is 3 percent."
     },
     {
      "do": "say",
      "speaker": "lamp",
      "text": "欸，妳看最下面那行，字印得好小。",
-     "ja": "ねえ、一番下見て。字ちっちゃ。",
-     "en": "Hey, look at the very bottom. That's tiny."
+     "ja": "ねえ、一番下の行見て。字がすごく小さい。",
+     "en": "Hey, look at the bottom line. The print's so small."
     },
     {
      "do": "wait",
@@ -2941,22 +2941,22 @@
      "do": "say",
      "speaker": "label",
      "text": "頁尾註記：另有八個編號列為轉存，不計入護理人數。",
-     "ja": "末尾の注記：ほかに八つの番号が転送扱いで、看護人数には数えられていません。",
-     "en": "Footer note: eight more numbers are marked transferred, not counted in nursing headcount."
+     "ja": "欄外の注：このほか8つの番号は「移管」とし、看護の人数には入れない。",
+     "en": "Footnote: Eight other numbers are listed as transferred and are not included in the care count."
     },
     {
      "do": "say",
      "speaker": "label",
      "text": "這八個轉去了帳房，後續要看護理表。上面沒寫他們治好了。",
-     "ja": "転送先は帳房と書かれ、追跡状況は看護表にあります。治療完了の証明はありません。",
-     "en": "The transfer goes to the ledger office. Tracking status is in the nursing table. No proof of completed treatment."
+     "ja": "この八人は帳場に移されている。その後のことは看護表を見ないとわからない。治ったとはどこにも書いていない。",
+     "en": "These eight were transferred to the ledger office. You'd have to check the nursing log to see what happened next. It doesn't say they got better."
     },
     {
      "do": "say",
      "speaker": "rin",
      "text": "上面說只有三個人，結果下面還有八個。",
-     "ja": "上には三人、下に八人隠してある。",
-     "en": "Three people up top. Eight more tucked away down here."
+     "ja": "上には三人って書いてあるのに、下にまだ八人いる。",
+     "en": "It says three people up here, but there are eight more at the bottom."
     },
     {
      "do": "wait",
@@ -2966,8 +2966,8 @@
      "do": "say",
      "speaker": "rin",
      "text": "那這八個人跑去哪裡了？",
-     "ja": "じゃあ、この八人はどこ行った？",
-     "en": "So where'd those eight go?"
+     "ja": "じゃあ、この八人はどこに行ったの？",
+     "en": "So where did these eight go?"
     }
    ],
    "overlay": true,
@@ -3005,8 +3005,8 @@
      "do": "say",
      "speaker": "label",
      "text": "公開報表P17：100個人只寫了3個，另外8個寫成轉存。副本在筆記裡。",
-     "ja": "公開報表P17：同一バッチ100名、公開3名、8つの番号が転送扱い。写し保存済み。",
-     "en": "Public report P17: 100 in the same batch, 3 public, 8 numbers marked transferred. Copy saved."
+     "ja": "公開報告P17：100人のうち、載っているのは3人だけ。あとの8人は「移管」とある。写しは手帳に入っている。",
+     "en": "Public Report P17: Out of 100 people, it lists only 3. Another 8 are marked as transferred. You have a copy in your notes."
     }
    ],
    "when": {
@@ -3021,22 +3021,22 @@
      "do": "say",
      "speaker": "zhi",
      "text": "妳還在啊？來得正好。",
-     "ja": "まだいたの、ちょうどよかった。",
-     "en": "Oh good, you're still here."
+     "ja": "まだいたのね。ちょうどよかった。",
+     "en": "You're still here? Good, I could use you."
     },
     {
      "do": "say",
      "speaker": "zhi",
      "text": "報表就在桌上，妳等一下自己看。可以先幫我一個忙嗎？早班的人還沒來，沒有人幫我送午飯。",
-     "ja": "報告書は机の上、自分で見て。でもその前に一つ手伝って。早番がまだ来なくて、お昼を配る人がいないの。",
-     "en": "The report's on the desk, have a look. But do me a favor first. The morning shift isn't here and nobody's taken lunch round."
+     "ja": "報告書は机の上だから、後で見て。先に一つ頼んでいい？　早番が来なくて、昼ごはんを配る人がいないの。",
+     "en": "The report's on the desk. But could you help me first? The morning nurse isn't here, and there's no one to take lunch around."
     },
     {
      "do": "say",
      "speaker": "zhi",
      "text": "粥我已經放在裡面的推車上了。妳看哪一扇窗的燈亮了，就盛一碗放在那裡。",
-     "ja": "お粥は奥の台車にのせてある。窓の明かりがついたら、一杯よそって置いてあげて。",
-     "en": "The porridge is on the cart inside. When a window's lamp comes on, fill a bowl and set it there."
+     "ja": "お粥は奥の台車にのせてあるわ。窓の明かりがついたら、一杯よそって置いてあげて。",
+     "en": "The porridge is on the cart inside. When you see a light on in a window, fill a bowl and leave it there."
     },
     {
      "do": "wait",
@@ -3053,8 +3053,8 @@
      "do": "say",
      "speaker": "zhi",
      "text": "報表寫三個人，廚房就只給我三人份。妳自己進去看就知道了。",
-     "ja": "厨房は報告書どおり三人分くれた。行けばわかるよ。",
-     "en": "The kitchen went by the report and gave me three portions. Go and see for yourself."
+     "ja": "報告書に三人って書いてあるから、厨房は三人分しかくれなかったの。入ってみればわかるわ。",
+     "en": "The report says three, so the kitchen gave me three portions. Go in and you'll see."
     }
    ],
    "overlay": true,
@@ -3098,8 +3098,8 @@
      "do": "say",
      "speaker": "zhi",
      "text": "妳看燈還亮著，還有人在等飯吃。",
-     "ja": "明かりがついてるなら、まだお昼を待ってる人がいるってこと。",
-     "en": "If a lamp's still on, somebody's still waiting for lunch."
+     "ja": "明かりがついてるでしょ。ごはんを待ってる人がまだいるのよ。",
+     "en": "See, there's still a light on. Someone's waiting to eat."
     }
    ],
    "when": {
@@ -3137,8 +3137,8 @@
     {
      "speaker": "zhi",
      "text": "粥就只有這一鍋，一碗要盛多少，妳自己看著辦。",
-     "ja": "一杯にどれだけよそうかは任せる。お粥はこの鍋だけだからね。",
-     "en": "How much goes in a bowl is up to you. This pot is all there is."
+     "ja": "お粥はこの鍋の分しかないの。一杯にどのくらいよそうかは、あなたに任せるわ。",
+     "en": "This one pot is all the porridge we have. You decide how much goes in each bowl."
     }
    ]
   },
@@ -3148,14 +3148,14 @@
     {
      "speaker": "rin",
      "text": "這是第四個人了。",
-     "ja": "これで四人目だよ。",
-     "en": "That's the fourth person."
+     "ja": "これで四人目だ。",
+     "en": "This is the fourth person."
     },
     {
      "speaker": "zhi",
      "text": "只有三個人，那是報表寫的。",
-     "ja": "三人っていうのは報告書の話。",
-     "en": "Three is what the report says."
+     "ja": "三人っていうのは、報告書の数字よ。",
+     "en": "Three is just what the report says."
     }
    ]
   },
@@ -3165,8 +3165,8 @@
     {
      "speaker": "rin",
      "text": "粥已經沒有了，可是還有人沒吃到。",
-     "ja": "お粥がなくなった。まだ待ってる人がいるのに。",
-     "en": "The porridge is gone, and there are still people waiting."
+     "ja": "お粥がもうない。まだ食べてない人がいるのに。",
+     "en": "The porridge is all gone, and there are people who haven't eaten."
     }
    ]
   },
@@ -3176,8 +3176,8 @@
     {
      "speaker": "zhi",
      "text": "我的便當拿去分給他們，我晚一點再吃就好。",
-     "ja": "私のお弁当を分けてあげて。私はあとで食べるから。",
-     "en": "Share my lunch out to them. I'll eat later."
+     "ja": "私のお弁当を分けてあげて。私は後で食べるから。",
+     "en": "Take my lunch and share it out. I'll eat later."
     }
    ]
   },
@@ -3187,8 +3187,8 @@
     {
      "speaker": "rin",
      "text": "她把碗推回來給我，說她吃不完。",
-     "ja": "自分でお椀を押し戻してきた。食べきれないって。",
-     "en": "She pushed the bowl back out. She says she can't finish it."
+     "ja": "お椀を返してくれた。食べきれないって。",
+     "en": "She pushed the bowl back to me. She says she can't finish it."
     }
    ]
   },
@@ -3198,8 +3198,8 @@
     {
      "speaker": "rin",
      "text": "他把碗抱得緊緊的，不想分給別人。",
-     "ja": "お椀を引っこめちゃった。分けたくないんだ。",
-     "en": "He pulled his bowl back. He doesn't want to share."
+     "ja": "お椀を抱えて離さない。分けたくないんだ。",
+     "en": "He's holding on tight to his bowl. He doesn't want to share."
     }
    ]
   },
@@ -3210,13 +3210,13 @@
      "speaker": "rin",
      "text": "這扇窗沒有人來拿。",
      "ja": "この窓、誰も取りに来ない。",
-     "en": "Nobody's coming to take this one."
+     "en": "Nobody's coming to this window."
     },
     {
      "speaker": "zhi",
      "text": "那是老賈的，他在外面顧門口。妳先幫他盛一碗。",
-     "ja": "それは老賈の分。外で入口に立ってるから、先によそっておいてあげて。",
-     "en": "That's Old Jia's. He's outside standing at the door. Fill it for him anyway."
+     "ja": "それは賈さんの分。外で入口に立ってるの。先に一杯よそっておいて。",
+     "en": "That one's Old Jia's. He's out front, minding the door. Fill a bowl for him anyway."
     }
    ]
   },
@@ -3227,8 +3227,8 @@
      "do": "say",
      "speaker": "rin",
      "text": "飯都送完了，裡面一共有十一個人。",
-     "ja": "配り終わったよ。全部で十一人いた。",
-     "en": "I'm done. There were eleven people."
+     "ja": "全部配ったよ。中に十一人いた。",
+     "en": "I got lunch to everybody. There are eleven people in there."
     },
     {
      "do": "branch",
@@ -3241,15 +3241,15 @@
        "do": "say",
        "speaker": "rin",
        "text": "對不起，妳的便當也被我分完了。",
-       "ja": "芷さんのお弁当、全部配っちゃった。ごめん。",
-       "en": "I gave away your whole lunch. Sorry."
+       "ja": "ごめん、芷さんのお弁当も全部分けちゃった。",
+       "en": "I'm sorry, I gave away your whole lunch too."
       },
       {
        "do": "say",
        "speaker": "zhi",
        "text": "沒關係啦，我本來就沒什麼胃口。",
-       "ja": "いいの、どうせ食べられなかったから。",
-       "en": "Don't worry, I couldn't have eaten anyway."
+       "ja": "いいのよ。もともと食欲なかったから。",
+       "en": "That's all right. I wasn't hungry anyway."
       }
      ]
     },
@@ -3268,8 +3268,8 @@
        "do": "say",
        "speaker": "zhi",
        "text": "妳有一碗裝太滿了，婆婆端不動，我等一下去餵她。",
-       "ja": "おばあさんのお椀、いっぱいに入れすぎ。重くて持てないから、あとで私が持ってあげないと。",
-       "en": "You filled one old lady's bowl too full. She can't lift it, so I'll have to go in and hold it for her."
+       "ja": "一つよそいすぎたお椀があったでしょ。おばあさんが持てないから、後で私が食べさせてくるわ。",
+       "en": "You filled one of the bowls too full. The old lady can't lift it, so I'll go feed her in a bit."
       }
      ]
     },
@@ -3284,8 +3284,8 @@
        "do": "say",
        "speaker": "zhi",
        "text": "手上貼膠布的那個先生，一次只吃得下半碗，吃不完的他都會藏在枕頭底下。",
-       "ja": "手にテープを貼ってる人、一度に半分しか食べられないの。残りは枕の下に隠しちゃう。",
-       "en": "The one with the tape on his hand can only eat half a bowl at a time. He'll hide the rest under his pillow."
+       "ja": "手にテープを貼ってる人はね、一度に半分しか食べられないの。残すと、いつも枕の下に隠しちゃうのよ。",
+       "en": "The man with the tape on his hand can only eat half a bowl at a time. He hides the rest under his pillow."
       }
      ]
     },
@@ -3300,8 +3300,8 @@
        "do": "say",
        "speaker": "zhi",
        "text": "戴手環的小姐一吃就停不下來，等一下又要喊肚子痛。",
-       "ja": "ブレスレットの子、もらった分だけ全部食べちゃうの。あとでまたお腹が痛くなるわ。",
-       "en": "The girl with the bracelet eats whatever you give her. She'll have a stomachache again later."
+       "ja": "腕輪の子は、食べ始めると止まらないの。後でまたお腹が痛いって言うわよ。",
+       "en": "The young lady with the bracelet can't stop once she starts. She'll be telling me her stomach hurts later."
       }
      ]
     },
@@ -3313,15 +3313,15 @@
      "do": "say",
      "speaker": "zhi",
      "text": "報表說另外那八個都轉走了，可是他們明明都還在這裡。我早上才幫其中一個人剪指甲。",
-     "ja": "報告書には三人って書いてあって、あとの八人は移ったことになってる。みんなまだここにいるのにね。今朝もその一人の爪を切ってあげたのよ。",
-     "en": "The report says three people and lists the other eight as moved out. They're all still here. I cut one of their nails this morning."
+     "ja": "報告書では、ほかの八人は移されたことになってる。でもみんなここにいるの。今朝だって、一人の爪を切ってあげたのよ。",
+     "en": "The report says the other eight were moved out, but they're all still here. I clipped one man's nails this morning."
     },
     {
      "do": "say",
      "speaker": "rin",
      "text": "一百個人裡面明明有十一個，他們只寫三個。",
-     "ja": "百人のうち十一人なのに、三人としか書いてない。",
-     "en": "Eleven out of a hundred, and they only wrote three."
+     "ja": "百人のうち十一人もいるのに、三人しか書いてない。",
+     "en": "There are eleven out of a hundred, and they only wrote down three."
     },
     {
      "do": "wait",
@@ -3331,21 +3331,21 @@
      "do": "say",
      "speaker": "zhi",
      "text": "輪班表跟名冊都是我自己寫的，妳拿去。外面那張報表不是我寫的。",
-     "ja": "勤務表と名簿は私が書いたもの。持っていって。外のあの報告書は私が書いたんじゃない。",
-     "en": "I wrote the shift schedule and the register. Take them. That report out there isn't mine."
+     "ja": "当番表と名簿は私が自分で書いたの。持っていって。外の報告書は、私が書いたものじゃないわ。",
+     "en": "I wrote the shift schedule and the roster myself. Take them. I didn't write that report out there."
     },
     {
      "do": "say",
      "speaker": "lamp",
      "text": "凜，三張都有了，這樣我們就可以去申請異議了。",
-     "ja": "凛、これで異議を申し立てられるよ。三枚そろった。",
-     "en": "Rin, that's enough to file an objection. We have all three papers."
+     "ja": "凛、三枚そろったね。これで異議を出せるよ。",
+     "en": "Rin, that's all three pages. Now we can file an objection."
     },
     {
      "do": "say",
      "speaker": "rin",
      "text": "那我要拿去給誰？",
-     "ja": "誰に出せばいい？",
+     "ja": "誰に渡せばいいの？",
      "en": "Who do I give it to?"
     },
     {
@@ -3356,22 +3356,22 @@
      "do": "say",
      "speaker": "label",
      "text": "異議回執：公開報表寫3%，名冊追蹤的是11%，已要求發布單位回覆。",
-     "ja": "異議受領票：三点の照合は一致。公開の3%と追跡の11%が一致せず、原発行元に回答を求めました。",
-     "en": "Objection receipt: all three checks agree. The public 3% and tracked 11% don't match, and the original publisher has been asked to reply."
+     "ja": "異議の受領証：公開の報告は3%、名簿で確かめた数は11%。発行元に回答を求めた。",
+     "en": "Objection receipt: The public report says 3%. The roster shows 11%. The publisher has been asked to respond."
     },
     {
      "do": "say",
      "speaker": "zhi",
      "text": "這張證給妳，妳從側門出去搭邊緣電梯，拿到上面的接待廊去交。",
-     "ja": "この証を持って横の扉から端のエレベーターで上がって、受付の廊下に出して。",
-     "en": "Take this pass through the side door, ride the edge elevator up, and hand it in at the reception corridor."
+     "ja": "この通行証を持っていって。横の扉を出て、端のエレベーターで上がったら、受付の廊下で渡してね。",
+     "en": "Here's a pass. Go out the side door, take the edge elevator up, and hand the objection in at the reception hall."
     },
     {
      "do": "say",
      "speaker": "zhi",
      "text": "這碗是老賈的，我已經蓋好了。妳等一下經過門口，幫我拿給他。",
-     "ja": "老賈の分は蓋をしておいたから、入口を通るときに渡してあげて。",
-     "en": "I've covered Old Jia's bowl. Give it to him for me when you pass the door."
+     "ja": "これは賈さんの分。蓋をしておいたから、入口を通るときに渡してあげて。",
+     "en": "This one's for Old Jia. I put a lid on it. Could you give it to him when you go past the door?"
     }
    ],
    "overlay": true,
@@ -3456,8 +3456,8 @@
      "do": "say",
      "speaker": "zhi",
      "text": "我叫廚房明天送十一份過來，他們居然問我，怎麼突然多了八個人。",
-     "ja": "明日は十一人分って厨房に電話したら、どうして八人増えたんだって聞かれた。",
-     "en": "I called the kitchen to send eleven portions tomorrow. They asked me where the other eight came from."
+     "ja": "明日は十一人分お願いって厨房に言ったら、なんで急に八人も増えたのって聞かれたわ。",
+     "en": "I told the kitchen to send eleven portions tomorrow. They asked me why there were suddenly eight more people."
     }
    ],
    "when": {
@@ -3480,22 +3480,22 @@
      "do": "say",
      "speaker": "label",
      "text": "第三個抽屜有一卷帶子，標籤寫著：阿翰寄放，給家人的錄音。片頭可以聽，帶走要登記。",
-     "ja": "三段目の引き出しの録音テープの箱にはこうあります：阿翰（アハン）の録音、寄託。家族の人探し用録音。冒頭は再生可、持ち出しには登録が必要。",
-     "en": "The tape box in the third drawer reads: Ahan's Recording, deposited. Family search. The intro can be played. Taking it out requires registration."
+     "ja": "三段目の引き出しにテープが一本ある。札には「翰より、家族への録音」。初めの部分は聞いてよく、持ち出すには登録がいる。",
+     "en": "There's a tape in the third drawer. The label says, \"From Ahan, for his family.\" You can listen to the first part, but you have to sign it out to take it."
     },
     {
      "do": "say",
      "speaker": "rin",
      "text": "阿翰的這卷錄音，一直都沒有人來拿嗎？",
-     "ja": "この翰って人の、誰も取りに来ないの？",
-     "en": "This Ahan. Nobody ever came for it?"
+     "ja": "この翰って人のテープ、ずっと誰も取りに来ないの？",
+     "en": "Nobody ever came for Ahan's tape?"
     },
     {
      "do": "say",
      "speaker": "zhi",
      "text": "他說家裡的人會過來拿。他也說過，前面那一段誰都可以聽。",
-     "ja": "家族が来るって言ってた。最初のところは、誰が聴いてもいいって。",
-     "en": "He said family would come. He said anybody could listen to the first part."
+     "ja": "家族が取りに来るって言ってたわ。初めのところは、誰が聞いてもいいって。",
+     "en": "He said his family would come for it. He also said anyone could listen to the first part."
     },
     {
      "do": "choice",
@@ -3507,23 +3507,23 @@
        "text": "播放片頭。",
        "explanation": "聽完可以決定借不借。",
        "target": "ch3_t_c09_play",
-       "ja": "冒頭を再生",
-       "en": "Play intro",
-       "explanation_ja": "聴き終えたら、借りるかどうか決められます。",
-       "explanation_en": "After listening, you can decide whether to borrow it."
+       "ja": "初めの部分を聞く",
+       "en": "Play the first part",
+       "explanation_ja": "聞いてから、借りるかどうか決められる。",
+       "explanation_en": "You can decide whether to borrow it afterward."
       },
       {
        "id": "leave",
        "text": "把抽屜關上。",
        "explanation": "之後可以再來。",
-       "ja": "引き出しを閉める。",
-       "en": "Close the drawer.",
-       "explanation_ja": "後でまた来ればいい。",
+       "ja": "引き出しを閉める",
+       "en": "Close the drawer",
+       "explanation_ja": "後でまた来られる。",
        "explanation_en": "You can come back later."
       }
      ],
-     "ja": "家族が来るって言ってた。最初のところは、誰が聴いてもいいって。",
-     "en": "He said family would come. He said anybody could listen to the first part."
+     "ja": "家族が取りに来るって言ってたわ。初めのところは、誰が聞いてもいいって。",
+     "en": "He said his family would come for it. He also said anyone could listen to the first part."
     }
    ],
    "overlay": true,
@@ -3549,22 +3549,22 @@
      "do": "say",
      "speaker": "ahan",
      "text": "我是阿翰，是妳哥哥。妳想不起來也沒關係，坐著聽我講話就好。",
-     "ja": "もしもし、翰だよ、君の兄さん。思い出せなくてもいい、座って聴いてて。",
-     "en": "Hey, it's Ahan, your brother. It's okay if you can't place me. Just sit and listen."
+     "ja": "翰だよ。君の兄さんだ。思い出せなくてもいい。座って、話を聞いてくれればいいから。",
+     "en": "It's Ahan, your brother. It's okay if you don't remember me. Just sit and listen for a while."
     },
     {
      "do": "say",
      "speaker": "ahan",
      "text": "妳小時候每天都要等我下播，燈都沒關，坐著坐著就睡著了。今天換我等妳，妳慢慢來。",
-     "ja": "小さい頃、僕の放送が終わるまで待っててくれたよね。明かりはつけたまま、本人は寝ちゃってて。今日は僕がつけとく。ゆっくりおいで。",
-     "en": "When you were little you'd wait up till I went off the air. The light would be on, and you'd be asleep sitting up. I'll leave it on tonight. Take your time."
+     "ja": "小さい頃、毎晩僕の放送が終わるのを待ってて、明かりをつけたまま座って寝てたよね。今日は僕が待ってる。ゆっくりでいいよ。",
+     "en": "When you were little, you waited up every night for me to get off the air. You'd fall asleep sitting there with the light on. Today I'll wait for you. Take your time."
     },
     {
      "do": "say",
      "speaker": "rin",
      "text": "……所以她真的忘記了？",
-     "ja": "……忘れちゃったの？",
-     "en": "...She forgot him?"
+     "ja": "……じゃあ、本当に忘れちゃったの？",
+     "en": "...So she really forgot him?"
     },
     {
      "do": "wait",
@@ -3574,8 +3574,8 @@
      "do": "say",
      "speaker": "zhi",
      "text": "應該是吧，所以才一直沒有人來拿。……妳常常在外面跑，如果有遇到她，幫我拿給她好不好？",
-     "ja": "だから誰も来ない。……あなた、外を回ってるでしょう。もし会えたら、渡してあげて。",
-     "en": "That's why nobody comes. ...You get around. If you ever run into her, give it to her for me."
+     "ja": "たぶんね。だから誰も取りに来ないのよ。……あなた、よく外を回ってるでしょ。その人に会ったら、渡してあげてくれない？",
+     "en": "I think so. That's why no one's come for it. ...You're always out and about. If you ever meet her, would you give it to her?"
     }
    ],
    "overlay": true,
@@ -3595,8 +3595,8 @@
      "do": "say",
      "speaker": "zhi",
      "text": "妳想帶走嗎？要的話，先幫我簽一張借出單。",
-     "ja": "持っていく？　貸出票に署名がいるけど。",
-     "en": "Want to take it? You'd have to sign it out."
+     "ja": "持っていく？　それなら先に貸出票を書いてね。",
+     "en": "Do you want to take it? You'll have to sign it out first."
     },
     {
      "do": "choice",
@@ -3608,24 +3608,24 @@
        "text": "登記借出這卷錄音。",
        "explanation": "找到收件人再歸還，不能賣也不能當。",
        "target": "ch3_t_c09_borrowed",
-       "ja": "この録音を貸出として登録する。",
-       "en": "Register this Recording as borrowed.",
-       "explanation_ja": "受取人に会えたら返却し、売ったり質入れしたりはできません。",
-       "explanation_en": "Return it once you find the recipient; it cannot be sold or pawned."
+       "ja": "録音を借りる",
+       "en": "Sign out the tape",
+       "explanation_ja": "受取人が見つかったら渡す。売ることも質に入れることもできない。",
+       "explanation_en": "Give it to the person it's for when you find her. You can't sell or pawn it."
       },
       {
        "id": "keep",
        "text": "先留在第三個抽屜。",
        "explanation": "下次想借再找芷姐。",
        "target": "ch3_t_c09_kept",
-       "ja": "まずは三番目の引き出しに残しておく。",
-       "en": "Keep it in the third drawer for now.",
-       "explanation_ja": "次に借りたくなったら、芷さんに聞いてください。",
-       "explanation_en": "If you want to borrow it next time, ask Sister Zhi."
+       "ja": "三段目の引き出しに置いておく",
+       "en": "Leave it in the third drawer",
+       "explanation_ja": "借りたくなったら、また芷さんに言う。",
+       "explanation_en": "If you want to borrow it later, ask Sister Zhi."
       }
      ],
-     "ja": "持っていく？　貸出票に署名がいるけど。",
-     "en": "Want to take it? You'd have to sign it out."
+     "ja": "持っていく？　それなら先に貸出票を書いてね。",
+     "en": "Do you want to take it? You'll have to sign it out first."
     }
    ],
    "overlay": true
@@ -3637,15 +3637,15 @@
      "do": "say",
      "speaker": "rin",
      "text": "我要簽在哪裡？",
-     "ja": "どこに書けばいい？",
+     "ja": "どこに名前を書けばいい？",
      "en": "Where do I sign?"
     },
     {
      "do": "say",
      "speaker": "zhi",
      "text": "簽這裡就好。我知道妳家是開當舖的，妳不要把它拿去當掉喔。",
-     "ja": "ここ。質に入れないでよ、おうちの商売は知ってるんだから。",
-     "en": "Here. And don't pawn it. I know what kind of shop your family runs."
+     "ja": "ここにお願い。おうちが質屋なのは知ってるけど、これは質に入れないでね。",
+     "en": "Right here. I know your family runs a pawnshop. Please don't pawn this."
     }
    ],
    "overlay": true,
@@ -3672,15 +3672,15 @@
      "do": "say",
      "speaker": "rin",
      "text": "先不要好了，我怕我會弄丟。",
-     "ja": "なくしそうで怖い。",
-     "en": "I'm scared I'd lose it."
+     "ja": "やめとく。なくしそうで怖い。",
+     "en": "I'd better not. I'm afraid I'd lose it."
     },
     {
      "do": "say",
      "speaker": "zhi",
      "text": "好，那就先放在我這裡。它都在第三個抽屜，沒有人會去碰。",
-     "ja": "じゃあ、置いておきましょ。三段目、誰も触らないから。",
-     "en": "Then leave it. Third drawer. Nobody touches it."
+     "ja": "じゃあ、うちで預かっておくわ。ずっと三段目に入れてあるから。誰も触らないし。",
+     "en": "All right, I'll hold on to it. It'll be in the third drawer. Nobody ever touches it."
     }
    ],
    "overlay": true
@@ -3692,8 +3692,8 @@
      "do": "say",
      "speaker": "zhi",
      "text": "阿翰那卷錄音還在，妳想要帶走了嗎？",
-     "ja": "翰さんのテープ、まだあるわよ。気が変わった？",
-     "en": "Ahan's tape is still here. Change your mind?"
+     "ja": "翰さんのテープ、まだあるわよ。持っていく気になった？",
+     "en": "Ahan's tape is still here. Do you want to take it now?"
     },
     {
      "do": "choice",
@@ -3705,23 +3705,23 @@
        "text": "登記借出這卷錄音。",
        "explanation": "找到收件人再歸還。",
        "target": "ch3_t_c09_borrowed",
-       "ja": "この録音を貸出として登録する。",
-       "en": "Register this Recording as borrowed.",
-       "explanation_ja": "受取人に会えたら返却してください。",
-       "explanation_en": "Return it once you find the recipient."
+       "ja": "録音を借りる",
+       "en": "Sign out the tape",
+       "explanation_ja": "受取人が見つかったら渡す。",
+       "explanation_en": "Give it to the person it's for when you find her."
       },
       {
        "id": "keep",
        "text": "還是先留著。",
        "explanation": "抽屜關上。",
-       "ja": "今は残しておく。",
-       "en": "Keep it for now.",
+       "ja": "やっぱり置いておく",
+       "en": "Leave it here",
        "explanation_ja": "引き出しを閉める。",
-       "explanation_en": "Close the drawer."
+       "explanation_en": "Closes the drawer."
       }
      ],
-     "ja": "翰さんのテープ、まだあるわよ。気が変わった？",
-     "en": "Ahan's tape is still here. Change your mind?"
+     "ja": "翰さんのテープ、まだあるわよ。持っていく気になった？",
+     "en": "Ahan's tape is still here. Do you want to take it now?"
     }
    ],
    "overlay": true,
@@ -3748,8 +3748,8 @@
      "do": "say",
      "speaker": "label",
      "text": "第三個抽屜是空的，借出單寫著凜的名字。",
-     "ja": "三番目の引き出しは空で、貸出票には凛の名前が書かれています。",
-     "en": "The third drawer is empty, and the loan slip has Rin's name on it."
+     "ja": "三段目の引き出しは空だ。貸出票に凛の名前がある。",
+     "en": "The third drawer is empty. Rin's name is on the sign-out sheet."
     }
    ],
    "when": {
@@ -3771,15 +3771,15 @@
      "do": "say",
      "speaker": "rin",
      "text": "有，護士有給我這張證。",
-     "ja": "ある。看護師にもらった。",
-     "en": "Yes. The nurse gave me this."
+     "ja": "あるよ。看護師さんがこれをくれた。",
+     "en": "Yes. The nurse gave me this pass."
     },
     {
      "do": "say",
      "speaker": "zhi",
      "text": "老賈，讓她過去，那張是我開給她的。",
-     "ja": "賈さん、通してあげて。私が出したの。",
-     "en": "Mr. Jia, let her through. I wrote it."
+     "ja": "賈さん、通してあげて。それは私が出した通行証よ。",
+     "en": "Old Jia, let her through. I wrote her that pass."
     },
     {
      "do": "wait",
@@ -3789,22 +3789,22 @@
      "do": "say",
      "speaker": "janus",
      "text": "對不起，我這邊找不到您的預約。不好意思，要請您先在這裡等一下。真的很對不起。",
-     "ja": "申し訳ございません、こちらではお名前が見つからなくて。恐れ入ります、お待ちください。申し訳ございません。",
-     "en": "I'm so sorry, I can't find you here. Please don't leave just yet. I'm sorry."
+     "ja": "申し訳ございません、ご予約が見つかりません。恐れ入りますが、こちらで少々お待ちください。本当に申し訳ございません。",
+     "en": "I'm sorry, I can't find your appointment. I'll have to ask you to wait here for a moment. I'm so very sorry."
     },
     {
      "do": "say",
      "speaker": "label",
      "text": "工作架的螢幕一直停在昨天的日程，上面找不到Q17。閘門夾起來了。",
-     "ja": "作業架の画面が繰り返し表示：昨日の日程、Q17なし。機械式ゲートが閉じた。",
-     "en": "The work rack's screen keeps showing: Yesterday's schedule, Q17 not found. The mechanical clamp gate has shut."
+     "ja": "機械の画面は昨日の予定のままで、Q17が見つからない。入口が閉まった。",
+     "en": "The machine's screen is stuck on yesterday's schedule. It can't find Q17. The gate clamps shut."
     },
     {
      "do": "say",
      "speaker": "zhi",
      "text": "他不記得今天已經有人來過了。是身上那個架子一直叫他擋人的。……妳不要打他，把架子關掉就好。",
-     "ja": "あの人は今日のことを覚えられないの。機械が止めろと言うから、ずっと止めてる。……本人は叩かないで、機械を止めて。",
-     "en": "He can't hold on to today. That frame keeps telling him to stop people, so he keeps stopping them. ...Don't hurt him. Shut the frame down."
+     "ja": "今日もう人が来たことを、覚えていられないの。体につけた機械が、人を止めろって言い続けてるのよ。……あの人は叩かないで、機械だけ止めて。",
+     "en": "He doesn't remember that anyone's been here today. That frame on him keeps telling him to stop people. ...Please don't hit him. Just shut off the frame."
     },
     {
      "do": "wait",
@@ -3814,22 +3814,22 @@
      "do": "say",
      "speaker": "zhi",
      "text": "就當作是診所請妳幫忙，我付妳一百。拜託妳了。",
-     "ja": "診療所からの依頼ってことで、百。お願い。",
-     "en": "Call it a job from the clinic. A hundred. Please."
+     "ja": "診療所からの仕事ってことにして、百払うわ。お願い。",
+     "en": "Call it a job from the clinic. I'll pay you a hundred. Please."
     },
     {
      "do": "say",
      "speaker": "lamp",
      "text": "他前面有盾，妳打不動的。等他手臂亮起來，妳就打手臂。背後那個通訊器會叫人過來，也要把它關掉。",
-     "ja": "正面は盾で効かない。腕が光ったら腕を狙って。背中の通信機が仲間を呼ぶから、それも止めて。",
-     "en": "He's shielded in front. When the arm lights up, hit the arm. The radio on his back calls for help, so shut that off too."
+     "ja": "前に盾があるから、正面からは効かないよ。腕が光ったら腕を狙って。背中の通信機は仲間を呼ぶから、それも止めてね。",
+     "en": "He's got a shield in front, so you can't get through. When his arm lights up, hit the arm. The radio on his back calls for help, so shut that off too."
     },
     {
      "do": "say",
      "speaker": "rin",
      "text": "我把證件放在這裡給你看，你不用再找了。",
-     "ja": "証明書、ここに置くよ。もう探さなくていい。",
-     "en": "I'm leaving my pass right here. You can stop looking."
+     "ja": "証明書、ここに置いておくね。もう探さなくていいよ。",
+     "en": "I'll put my pass right here where you can see it. You don't have to look anymore."
     },
     {
      "do": "wait",
@@ -3839,8 +3839,8 @@
      "do": "say",
      "speaker": "janus",
      "text": "不好意思，要請您先退到等待線後面。",
-     "ja": "恐れ入ります、お待ちの線までお下がりください。",
-     "en": "I'm very sorry. Please step back behind the waiting line."
+     "ja": "恐れ入りますが、線の後ろまでお下がりください。",
+     "en": "I'm sorry, please step back behind the waiting line."
     }
    ],
    "overlay": true,
@@ -3866,8 +3866,8 @@
      "do": "say",
      "speaker": "lamp",
      "text": "妳要打亮橘燈的地方。讓他撞空三次，盾就會裂開。通訊器在他背後。",
-     "ja": "オレンジに光ってるところを狙って。三回空振りさせれば盾が割れる。通信機は背中。",
-     "en": "Hit whatever's lit up orange. Make him miss three times and the shield cracks. The radio's on his back."
+     "ja": "オレンジに光ったところを狙って。突進を三回空振りさせれば盾が割れる。通信機は背中だよ。",
+     "en": "Hit the part that lights up orange. Make him charge and miss three times, and the shield will crack. The radio's on his back."
     }
    ],
    "when": {
@@ -3893,8 +3893,8 @@
      "do": "say",
      "speaker": "label",
      "text": "門禁已經斷電了，綠燈還亮著，閘門也開著。",
-     "ja": "門の制御ゲートは停電し、緑のランプが点いたままで、ゲートは開いています。",
-     "en": "The access gate has lost power, so the green light stays on and the gate stands open."
+     "ja": "入口の機械は電源が切れている。緑のランプはついたままで、入口は開いている。",
+     "en": "The machine at the entrance has no power. The green light is still on, and the gate is open."
     }
    ],
    "when": {
@@ -3909,7 +3909,7 @@
      "speaker": "janus",
      "text": "對不起，我再幫您查一次。",
      "ja": "申し訳ございません、もう一度お調べします。",
-     "en": "I'm sorry. Let me check again."
+     "en": "I'm sorry. Let me look that up again."
     }
    ]
   },
@@ -3919,8 +3919,8 @@
     {
      "speaker": "rin",
      "text": "你不要再跟我道歉了。",
-     "ja": "もう謝んな。",
-     "en": "Quit apologizing."
+     "ja": "もう謝らなくていいから。",
+     "en": "You can stop apologizing to me."
     }
    ]
   },
@@ -3930,14 +3930,14 @@
     {
      "speaker": "lamp",
      "text": "看到他的手臂亮橘燈，妳就打手臂，不要打到他的人。",
-     "ja": "腕がオレンジに光ったら腕を。本人は撃たないで。",
-     "en": "When the arm goes orange, hit the arm. Not him."
+     "ja": "腕がオレンジに光ったら、腕だけ狙って。",
+     "en": "When his arm glows orange, hit only the arm."
     },
     {
      "speaker": "lamp",
      "text": "妳讓他撞空三次，盾就會裂開。背後的通訊器關掉之後，就不會再有人過來了。",
-     "ja": "三回空振りさせれば盾が割れる。背中の通信機を切れば仲間は来ない。",
-     "en": "Three misses and the shield cracks. Kill the radio on his back and nobody else shows up."
+     "ja": "三回空振りさせれば盾が割れるよ。背中の通信機を切れば、もう誰も来ない。",
+     "en": "Make him miss three times and the shield will crack. Shut off the radio on his back and no one else will come."
     }
    ],
    "freeze": true
@@ -3949,15 +3949,15 @@
      "do": "say",
      "speaker": "janus",
      "text": "謝謝光臨，歡迎您再來。",
-     "ja": "ご来店ありがとうございました、またお越しください。",
-     "en": "Thank you for visiting, and please come again."
+     "ja": "ご来店ありがとうございました。またお越しくださいませ。",
+     "en": "Thank you for coming. Please visit us again."
     },
     {
      "do": "say",
      "speaker": "rin",
      "text": "你先坐一下吧，門已經打開了。",
-     "ja": "座ってて。扉は開いたから。",
-     "en": "Sit down a minute. The door's open."
+     "ja": "ちょっと座って。扉はもう開いたから。",
+     "en": "Sit down for a bit. The door's open now."
     },
     {
      "do": "world_action",
@@ -3967,8 +3967,8 @@
      "do": "say",
      "speaker": "zhi",
      "text": "老賈，你可以休息了。名牌我先幫你放在桌上。",
-     "ja": "賈さん、休憩よ。札は机に置いとくわね。",
-     "en": "Break time, Mr. Jia. I'll put your sign on the desk."
+     "ja": "賈さん、もう休んでいいわよ。名札は机に置いておくわね。",
+     "en": "Old Jia, you can rest now. I'll put your name tag on the desk for you."
     },
     {
      "do": "say",
@@ -3981,8 +3981,8 @@
      "do": "say",
      "speaker": "zhi",
      "text": "有，她有預約。你坐著休息就好。",
-     "ja": "ええ、予約のお客様。座ってて。",
-     "en": "Yes. She has an appointment. You sit."
+     "ja": "ええ、予約してるわよ。座って休んでてね。",
+     "en": "Yes, she has an appointment. You just sit and rest."
     },
     {
      "do": "wait",
@@ -3992,8 +3992,8 @@
      "do": "say",
      "speaker": "zhi",
      "text": "妳先去吧，電梯在那邊。……他以前很厲害，每一個客人的名字都記得。",
-     "ja": "行って、エレベーターはあっち。……前はね、お客さん全員の名前を覚えてたのよ。",
-     "en": "Go on, the elevator's over there. ...He used to know every visitor's name."
+     "ja": "もう行って。エレベーターはあっちよ。……昔はすごかったのよ。お客さんの名前を全員覚えてたの。",
+     "en": "Go on ahead, the elevator's over there. ...He used to be so good at this. He knew every visitor by name."
     }
    ],
    "overlay": true,
@@ -4044,22 +4044,22 @@
      "do": "say",
      "speaker": "rin",
      "text": "這是你的午飯，芷姐叫我拿來的。還熱熱的，你快吃。",
-     "ja": "これ、お昼ごはん。芷さんに頼まれて持ってきたの。まだ温かいよ。",
-     "en": "This is your lunch. Sister Zhi asked me to bring it. It's still hot."
+     "ja": "これ、お昼ごはん。芷さんに頼まれたんだ。まだ温かいから、早く食べて。",
+     "en": "Here's your lunch. Sister Zhi asked me to bring it. It's still warm, so eat up."
     },
     {
      "do": "say",
      "speaker": "janus",
      "text": "不好意思，我現在在值班，不能吃東西。",
-     "ja": "申し訳ございません、勤務中ですので、食事はできません。",
-     "en": "I'm sorry, I'm on duty. I'm not allowed to eat."
+     "ja": "申し訳ございません、ただいま勤務中ですので、食事はいただけません。",
+     "en": "I'm sorry, I'm on duty right now. I can't eat."
     },
     {
      "do": "say",
      "speaker": "zhi",
      "text": "老賈，你今天不用上班，先吃飯。",
-     "ja": "老賈、今日はお休みよ。先にごはんを食べて。",
-     "en": "Old Jia, you're off today. Eat first."
+     "ja": "賈さん、今日はお仕事お休みよ。先にごはんにして。",
+     "en": "Old Jia, you're off work today. Eat your lunch first."
     },
     {
      "do": "wait",
@@ -4069,8 +4069,8 @@
      "do": "say",
      "speaker": "janus",
      "text": "……謝謝妳們。湯匙放在我右邊就好。",
-     "ja": "……ありがとう。スプーンは右側に置いてください。",
-     "en": "...Thank you. Just put the spoon on the right for me."
+     "ja": "……ありがとうございます。スプーンは右側に置いてください。",
+     "en": "...Thank you both. You can put the spoon on my right."
     }
    ],
    "overlay": true,
@@ -4117,8 +4117,8 @@
      "do": "say",
      "speaker": "zhi",
      "text": "有啦，她有預約。你先喝點水。",
-     "ja": "はいはい、予約あり。お水飲んで。",
-     "en": "Yes, yes, she's got one. Have some water."
+     "ja": "はいはい、予約してるわよ。お水を飲んでね。",
+     "en": "Yes, yes, she has an appointment. Here, drink some water."
     }
    ],
    "overlay": true,
@@ -4134,14 +4134,14 @@
      "do": "say",
      "speaker": "label",
      "text": "她講價的時候，手指都會在桌邊敲三下。我提醒過她，她說這樣才記得住數字。",
-     "ja": "値段の交渉中、彼女は指先で机の端を三回叩いた。やめるよう言うと、数字を頭に留めるにはこれが一番だと言った。",
-     "en": "When she haggled over prices, her fingertips tapped the edge of the table three times. I told her to stop, but she said it helps her keep the numbers steady."
+     "ja": "彼女は値段の話をするとき、いつも指で机の端を三回叩く。注意したら、こうすると数字を忘れないのだと言う。",
+     "en": "She always taps the edge of the table three times when she's haggling. I pointed it out once. She says it helps her remember the numbers."
     },
     {
      "do": "say",
      "speaker": "rin",
      "text": "……我講價的時候會敲桌子？",
-     "ja": "……値切るとき、机を叩いてる？　私が？",
+     "ja": "……私、値切るとき机を叩いてるの？",
      "en": "...I tap the table when I haggle?"
     }
    ],
@@ -4176,8 +4176,8 @@
      "do": "say",
      "speaker": "label",
      "text": "那張沒署名的紙夾回貨架上了，紙角摺過。",
-     "ja": "署名のない記録ファイルは棚に戻し、紙の角には折れ目があります。",
-     "en": "The unsigned record folder goes back on the shelf, and one paper corner has a fold."
+     "ja": "署名のない紙は棚に戻した。角に折り目がある。",
+     "en": "The unsigned page is back on the shelf. One corner has been folded."
     }
    ],
    "when": {
@@ -4191,14 +4191,14 @@
     {
      "speaker": "rin",
      "text": "地板居然是熱的。",
-     "ja": "床が温かかった。",
-     "en": "The floor was warm."
+     "ja": "床が温かい。",
+     "en": "The floor's warm."
     },
     {
      "speaker": "lamp",
      "text": "因為妳站在太陽下面啊。",
-     "ja": "凛、日なたに立ってるよ。",
-     "en": "You're standing in the sun."
+     "ja": "日なたに立ってるからだよ。",
+     "en": "That's because you're standing in the sun."
     }
    ],
    "results": [
@@ -4216,15 +4216,15 @@
      "do": "say",
      "speaker": "rin",
      "text": "你看，我有影子欸。",
-     "ja": "影がある。",
-     "en": "I've got a shadow."
+     "ja": "ねえ、影ができてる。",
+     "en": "Look, I have a shadow."
     },
     {
      "do": "say",
      "speaker": "lamp",
      "text": "妳就多站一下啦，紙晚一點再交又沒關係。",
-     "ja": "もうちょっといなよ。書類は逃げないし。",
-     "en": "Stay a little longer. The papers aren't going anywhere."
+     "ja": "もう少しここにいなよ。書類は後で出したって平気だよ。",
+     "en": "Stay a little longer. It's fine if the papers go in late."
     }
    ],
    "overlay": true,
@@ -4250,8 +4250,8 @@
      "do": "say",
      "speaker": "rin",
      "text": "我想再多站五分鐘。",
-     "ja": "あと五分。",
-     "en": "Five more minutes."
+     "ja": "あと五分だけ、ここにいたい。",
+     "en": "I want to stand here five more minutes."
     }
    ],
    "when": {
@@ -4266,22 +4266,22 @@
      "do": "say",
      "speaker": "label",
      "text": "遠遠看得到塔頂花園。一個白頭髮的老太太撐著白傘在顧盆栽，旁邊的椅子被葉子擋住。",
-     "ja": "塔頂の庭の遠景：白髪の年配の女性が白い傘をさし、鉢植えの世話をしている。隣の椅子は植栽に隠れている。",
-     "en": "Distant view of the rooftop garden: an elderly woman with white hair holds a white umbrella while tending potted plants. The chair beside her is hidden behind the plants."
+     "ja": "塔の上の庭が遠くに見える。白髪のおばあさんが白い傘をさして、鉢植えの世話をしている。隣の椅子は葉に隠れている。",
+     "en": "You can see the rooftop garden in the distance. An old woman with white hair is tending her plants under a white umbrella. The chair beside her is hidden by leaves."
     },
     {
      "do": "say",
      "speaker": "rin",
      "text": "又沒有下雨，她幹嘛要撐傘？",
-     "ja": "雨でもないのに、なんで傘？",
-     "en": "It's not raining. What's the umbrella for?"
+     "ja": "雨も降ってないのに、なんで傘さしてるの？",
+     "en": "It's not even raining. Why does she have an umbrella?"
     },
     {
      "do": "say",
      "speaker": "lamp",
      "text": "應該是怕曬黑吧？上面的人好奇怪。……接待桌就在門裡面。",
-     "ja": "日焼けが嫌とか？　上の人って変わってるね。……受付は扉の中だよ。",
-     "en": "So she won't tan? People up here are weird. ...The reception desk's through that door."
+     "ja": "日焼けしたくないんじゃない？　上の人って変わってるね。……受付は扉を入ってすぐだよ。",
+     "en": "Maybe she doesn't want to get a tan? People up here are strange. ...The desk is just inside the door."
     }
    ],
    "overlay": true
@@ -4293,22 +4293,22 @@
      "do": "say",
      "speaker": "lin",
      "text": "不好意思，您的……頭髮都濕了。要不要我拿一條毛巾給您？",
-     "ja": "恐れ入ります、あの……お髪が濡れておりますので。タオルをお持ちしましょうか？",
-     "en": "Excuse me, you're... your hair is wet. May I bring you a towel?"
+     "ja": "恐れ入ります、お客様……髪が濡れていらっしゃいますね。タオルをお持ちしましょうか？",
+     "en": "Excuse me, miss... your hair's all wet. Would you like me to get you a towel?"
     },
     {
      "do": "say",
      "speaker": "rin",
      "text": "不用了，我是來看房子的。",
-     "ja": "いい。部屋を見に来た。",
-     "en": "No. I'm here to see a place."
+     "ja": "大丈夫。部屋を見に来たんだ。",
+     "en": "No, thanks. I'm here to see the apartments."
     },
     {
      "do": "say",
      "speaker": "lin",
      "text": "好的，我姓林。這三間樣品房都可以進去看，椅子也可以坐，您慢慢參觀。",
-     "ja": "かしこまりました、林と申します。お部屋は三つとも開いております。ご自由にどうぞ、椅子にもお掛けください。",
-     "en": "Of course. I'm Ms. Lin. All three show units are open. Look as long as you like. You may sit in the chairs."
+     "ja": "かしこまりました。林と申します。三部屋ともお入りいただけます。椅子にもどうぞお掛けになって、ごゆっくりご覧ください。",
+     "en": "Of course. I'm Ms. Lin. You're welcome to go into all three model apartments and sit in the chairs. Please take your time."
     },
     {
      "do": "wait",
@@ -4318,15 +4318,15 @@
      "do": "say",
      "speaker": "rin",
      "text": "真的可以坐嗎？",
-     "ja": "ほんとに座っていいの？",
+     "ja": "本当に座っていいの？",
      "en": "I can really sit in them?"
     },
     {
      "do": "say",
      "speaker": "rin",
      "text": "啊，還有這一張，是要交給隔壁天穹的。",
-     "ja": "あ、あとこれ、隣の天穹に出すやつ。",
-     "en": "Oh, and this. It goes to Skydome, next door."
+     "ja": "あ、あとこれ。隣の天穹に出すやつなんだけど。",
+     "en": "Oh, and there's this. It's for Skydome, next door."
     },
     {
      "do": "choice",
@@ -4338,23 +4338,23 @@
        "text": "把異議回執放進公文格。",
        "explanation": "林小姐會蓋收件章，看房不用訂金。",
        "target": "ch3_t_c15_posted",
-       "ja": "異議受領票を書類受けに入れて投函する。",
-       "en": "Submit the objection receipt to the document tray.",
-       "explanation_ja": "林さんが受領印を押し、内覧に手付金は不要です。",
-       "explanation_en": "Ms. Lin stamps it as received, and viewing a flat does not require a deposit."
+       "ja": "異議の受領証を書類受けに入れる",
+       "en": "Put the objection receipt in the document tray",
+       "explanation_ja": "林さんが受付印を押す。部屋を見るのに手付金はいらない。",
+       "explanation_en": "Ms. Lin will stamp it as received. You don't need a deposit to see the apartments."
       },
       {
        "id": "later",
        "text": "先不交。",
        "explanation": "之後可以再來。",
-       "ja": "今は投函しない。",
-       "en": "Do not submit yet.",
-       "explanation_ja": "後でまた来ればいい。",
+       "ja": "今は出さない",
+       "en": "Don't hand it in yet",
+       "explanation_ja": "後でまた来られる。",
        "explanation_en": "You can come back later."
       }
      ],
-     "ja": "あ、あとこれ、隣の天穹に出すやつ。",
-     "en": "Oh, and this. It goes to Skydome, next door."
+     "ja": "あ、あとこれ。隣の天穹に出すやつなんだけど。",
+     "en": "Oh, and there's this. It's for Skydome, next door."
     }
    ],
    "overlay": true,
@@ -4529,22 +4529,22 @@
      "do": "say",
      "speaker": "lin",
      "text": "好的，我們下午會幫您送過去。您放心，這個跟看房子沒有關係，也不用先付訂金。",
-     "ja": "午後にお届けします。ご見学とは関係ございませんし、手付金もいりません。ご安心ください。",
-     "en": "It will be sent over this afternoon. It has nothing to do with your viewing, and there's no deposit. Please don't worry."
+     "ja": "承知しました。午後にお届けいたします。ご見学とは関係ございませんし、手付金も必要ございませんので、ご安心ください。",
+     "en": "Certainly. We'll send it over this afternoon. It won't affect your visit, and you don't need to put down a deposit, so please don't worry."
     },
     {
      "do": "say",
      "speaker": "rin",
      "text": "三間都是四十八萬？那差別在哪裡？",
-     "ja": "三つとも四十八万？　何が違うの？",
-     "en": "All three are four hundred eighty thousand? What's the difference?"
+     "ja": "三部屋とも四十八万？　何が違うの？",
+     "en": "They're all four hundred and eighty thousand? What's the difference?"
     },
     {
      "do": "say",
      "speaker": "lin",
      "text": "差別在窗戶。一間早上有太陽，一間下午有太陽，還有一間很安靜。",
-     "ja": "窓でございます。朝に日が入るお部屋、午後に入るお部屋、それから、とても静かなお部屋。",
-     "en": "The windows. One gets the morning sun, one gets the afternoon, and one is very quiet."
+     "ja": "窓が違います。朝に日が入るお部屋と、午後に日が入るお部屋、それからとても静かなお部屋がございます。",
+     "en": "It's the windows. One gets sun in the morning, one gets it in the afternoon, and one is very quiet."
     },
     {
      "do": "pose",
@@ -4559,15 +4559,15 @@
      "do": "say",
      "speaker": "lin",
      "text": "您是自己住嗎？",
-     "ja": "お一人でお住まいですか？",
-     "en": "Would you be living alone?"
+     "ja": "お一人でお住まいになりますか？",
+     "en": "Is it just for you?"
     },
     {
      "do": "say",
      "speaker": "rin",
      "text": "是要給我爸住的。……我們店裡很暗，他看個單子都要拿到燈泡下面看。",
-     "ja": "父が。……店じゃ、伝票を電球にくっつけて読んでる。",
-     "en": "It's for my dad. ...At the shop he has to hold the tickets right up to the bulb."
+     "ja": "うちの親父が住むんだ。……店の中が暗くてさ、伝票読むのにも電球の下まで持っていくから。",
+     "en": "It's for my dad. ...Our shop's so dark, he has to hold every ticket under the light bulb to read it."
     }
    ],
    "pose_policy": "supported",
@@ -4590,8 +4590,8 @@
      "do": "say",
      "speaker": "lin",
      "text": "您看得怎麼樣？不用急，可以慢慢看。",
-     "ja": "いかがでしたか？　ごゆっくりどうぞ。",
-     "en": "How are you finding them? There's no rush."
+     "ja": "いかがですか？　お急ぎにならず、ごゆっくりご覧くださいね。",
+     "en": "What do you think so far? There's no rush. Take your time."
     },
     {
      "do": "choice",
@@ -4619,10 +4619,10 @@
         ]
        },
        "target": "ch3_dispatch_proposal",
-       "ja": "見た部屋を一つ、部屋の提案として記録する。",
-       "en": "Record a viewed room as a room proposal.",
-       "explanation_ja": "提案として記録するだけで、契約も引き落としもありません。",
-       "explanation_en": "Only record the proposal, with no contract and no charge."
+       "ja": "部屋を一つ選んで、書いてもらう",
+       "en": "Choose an apartment and have her write it down",
+       "explanation_ja": "書いておくだけで、契約はしない。お金もかからない。",
+       "explanation_en": "She'll just make a note of it. You won't sign or pay anything."
       },
       {
        "id": "ask",
@@ -4635,10 +4635,10 @@
         }
        },
        "target": "ch3_t_c17_ask",
-       "ja": "林さんに、ここでの毎日の仕事について聞く。",
-       "en": "Ask Ms. Lin about her daily work here.",
-       "explanation_ja": "任意の詳しい質問。",
-       "explanation_en": "Optional follow-up."
+       "ja": "林さんに、ここに住んでいるのか聞く",
+       "en": "Ask Ms. Lin if she lives here",
+       "explanation_ja": "聞かなくても本筋には影響しない。",
+       "explanation_en": "You don't have to ask. It won't affect the main story."
       },
       {
        "id": "finish",
@@ -4661,23 +4661,23 @@
         ]
        },
        "target": "ch3_t_c17_leave",
-       "ja": "見終えて、異議受領票を受け取りに行く。",
-       "en": "Finish viewing and collect the objection receipt.",
-       "explanation_ja": "内覧カードと書類は分けて収める。",
-       "explanation_en": "Keep the viewing card and the documents separate."
+       "ja": "見終わったので、異議の受領証を取りに行く",
+       "en": "Finish up and go get the objection receipt",
+       "explanation_ja": "受領証は内覧カードとは別の紙。",
+       "explanation_en": "The receipt is separate from your viewing card."
       },
       {
        "id": "leave",
        "text": "先去看窗。",
        "explanation": "三扇窗先看哪一扇都可以。",
-       "ja": "先に窓を見に行く。",
-       "en": "Look at the windows first.",
-       "explanation_ja": "三つの窓は、どの順番で測っても構いません。",
-       "explanation_en": "You can measure the three windows in any order."
+       "ja": "先に窓を見に行く",
+       "en": "Go look at the windows first",
+       "explanation_ja": "三つの窓は、どれから見てもいい。",
+       "explanation_en": "You can look at the three windows in any order."
       }
      ],
-     "ja": "いかがでしたか？　ごゆっくりどうぞ。",
-     "en": "How are you finding them? There's no rush."
+     "ja": "いかがですか？　お急ぎにならず、ごゆっくりご覧くださいね。",
+     "en": "What do you think so far? There's no rush. Take your time."
     }
    ],
    "overlay": true,
@@ -4704,8 +4704,8 @@
      "do": "say",
      "speaker": "label",
      "text": "要看房，先去接待桌找林小姐。",
-     "ja": "まず林さんが、受付カウンターで内覧の登録をお願いしています。",
-     "en": "Ms. Lin asks you to register for the viewing at the reception desk first."
+     "ja": "部屋を見るなら、先に受付の林さんに声をかける。",
+     "en": "To see the apartments, talk to Ms. Lin at the front desk first."
     }
    ],
    "when": {
@@ -4744,8 +4744,8 @@
      "do": "say",
      "speaker": "rin",
      "text": "他每天五點就起床了，坐在這裡曬太陽剛剛好。",
-     "ja": "あいつ五時には起きるから、ここに座ればちょうどいい。",
-     "en": "He's up at five. He could sit right here."
+     "ja": "老K、毎朝五時に起きるんだ。ここに座って日に当たったら、ちょうどいいだろうな。",
+     "en": "He's up at five every morning. He could sit right here in the sun."
     },
     {
      "do": "pose",
@@ -4802,8 +4802,8 @@
      "do": "say",
      "speaker": "rin",
      "text": "他吃完早餐，碗還可以放在窗臺上。",
-     "ja": "窓台に茶碗も置ける。",
-     "en": "There's room on the sill for a bowl."
+     "ja": "朝ごはんの後、茶碗を窓台に置いておける。",
+     "en": "He could leave his bowl on the windowsill after breakfast."
     },
     {
      "do": "reach",
@@ -4852,8 +4852,8 @@
      "do": "say",
      "speaker": "lin",
      "text": "八點到十點是最亮的時候。下午就不會有太陽了，很適合睡午覺。",
-     "ja": "八時から十時が一番明るくて、午後は日陰になります。お昼寝にちょうどよろしいかと。",
-     "en": "It's brightest from eight to ten. It's shady in the afternoon. Good for a nap."
+     "ja": "八時から十時までが一番明るいお時間です。午後は日が入りませんので、お昼寝にぴったりですよ。",
+     "en": "It's brightest from eight to ten. There's no sun in the afternoon, so it's perfect for a nap."
     },
     {
      "do": "move",
@@ -4923,8 +4923,8 @@
      "do": "say",
      "speaker": "label",
      "text": "A 晨窗已經量過了，早上最亮，下午就會陰下來。",
-     "ja": "A晨窓、測定済み：朝が最も明るく、午後は日陰になります。",
-     "en": "Window A, the morning window, has been measured: brightest in the morning, shaded in the afternoon."
+     "ja": "A「朝の窓」を測った。朝が一番明るく、午後は日陰になる。",
+     "en": "You've measured Window A, Morning. It's brightest early in the day and shady in the afternoon."
     }
    ],
    "when": {
@@ -4946,15 +4946,15 @@
      "do": "say",
      "speaker": "lin",
      "text": "太陽不會直接照進來。有的客人很喜歡，也有客人說太安靜了，會睡不著。",
-     "ja": "直射日光は入りません。お好きな方はとても。静かすぎて眠れないとおっしゃる方もいます。",
-     "en": "You don't get direct sun. Some people love it. Some say it's so quiet they can't sleep."
+     "ja": "直射日光は入りません。とても気に入られるお客様もいらっしゃいますし、静かすぎて眠れないとおっしゃる方もいらっしゃいます。",
+     "en": "It doesn't get direct sun. Some people love this one, and some tell us it's so quiet they couldn't sleep."
     },
     {
      "do": "say",
      "speaker": "rin",
      "text": "他耳朵很好，哪個水龍頭在滴水他都聽得出來。",
-     "ja": "どの蛇口が垂れてるか、音で当てるんだよ、あいつ。",
-     "en": "He can tell which faucet's dripping by the sound."
+     "ja": "老Kは耳がいいんだ。どの蛇口から水が垂れてるか、音だけでわかる。",
+     "en": "He's got good ears. He can tell which faucet is dripping just by listening."
     },
     {
      "do": "wait",
@@ -4964,8 +4964,8 @@
      "do": "say",
      "speaker": "rin",
      "text": "這裡太安靜了，他會坐不住，一直找東西來修。",
-     "ja": "静かすぎたら、直すもの探しに行くな。",
-     "en": "If it's too quiet he'll go find something to fix."
+     "ja": "ここは静かすぎて落ち着かないだろうな。ずっと直すものを探してそう。",
+     "en": "It's too quiet for him here. He'd get restless and keep looking for things to fix."
     }
    ],
    "overlay": true,
@@ -4999,8 +4999,8 @@
      "do": "say",
      "speaker": "label",
      "text": "B 靜窗量過了，太陽不會直接照進來，外面也比較安靜。",
-     "ja": "B静窓、測定済み：直射日光は少なく、道路の音も比較的低めです。",
-     "en": "Window B, the quiet window, has been measured: little direct sunlight, and street noise is also lower."
+     "ja": "B「静かな窓」を測った。直射日光は入らず、外の音も小さい。",
+     "en": "You've measured Window B, Quiet. There's no direct sun, and it's quieter outside."
     }
    ],
    "when": {
@@ -5049,15 +5049,15 @@
      "do": "say",
      "speaker": "rin",
      "text": "這間下午才有太陽，可是他下午都在睡覺。",
-     "ja": "日が入るのは午後か。昼は寝てるんだよな。",
-     "en": "Sun's in the afternoon. That's when he naps."
+     "ja": "日が入るのは午後か。でも午後はいつも寝てるんだよな。",
+     "en": "This one gets sun in the afternoon, but that's when he sleeps."
     },
     {
      "do": "say",
      "speaker": "rin",
      "text": "椅子要放進來一點，不然會照到眼睛。",
-     "ja": "椅子、もうちょっと奥だな。まぶしくないように。",
-     "en": "Move the chair back a bit, so it won't be in his eyes."
+     "ja": "椅子はもう少し奥に置かないと、目に日が当たる。",
+     "en": "The chair needs to go back a little, or the sun will be in his eyes."
     },
     {
      "do": "reach",
@@ -5154,8 +5154,8 @@
      "do": "say",
      "speaker": "lin",
      "text": "您父親……知道您今天來看房子嗎？",
-     "ja": "お父様は……今日いらしていること、ご存じですか？",
-     "en": "Does your father... know you're here today?"
+     "ja": "お父様は……今日ご覧になっていること、ご存じなんですか？",
+     "en": "Does your father... know you're here looking today?"
     },
     {
      "do": "wait",
@@ -5165,8 +5165,8 @@
      "do": "say",
      "speaker": "rin",
      "text": "知道啊，他叫我不要亂簽名。",
-     "ja": "署名するなって言われた。",
-     "en": "He told me not to sign anything."
+     "ja": "知ってるよ。ほいほい署名するなって言われた。",
+     "en": "Yeah. He told me not to go signing anything."
     }
    ],
    "pose_policy": "supported",
@@ -5200,8 +5200,8 @@
      "do": "say",
      "speaker": "label",
      "text": "C 晚窗量過了，下午最亮，夏天要放遮陽板。",
-     "ja": "C晩窓、測定済み：この部屋は午後が一番明るく、夏は遮光板が必要です。",
-     "en": "Window C, the evening window, has been measured: brightest in the afternoon, and summer needs a sunshade."
+     "ja": "C「夕方の窓」を測った。午後が一番明るい。夏は日よけがいる。",
+     "en": "You've measured Window C, Evening. It's brightest in the afternoon. You'd need a sunshade in summer."
     }
    ],
    "when": {
@@ -5216,8 +5216,8 @@
      "do": "say",
      "speaker": "label",
      "text": "只是記下來，不簽約也不扣錢。老K之後可以自己改。",
-     "ja": "部屋の提案だけを記録し、契約も引き落としもありません。老Kは自分で選び直すこともできます。",
-     "en": "Only the room proposal is recorded, with no contract and no charge. Old K can still change the choice himself."
+     "ja": "書いておくだけで、契約はしない。お金もかからない。老Kが後で変えてもいい。",
+     "en": "She'll just make a note of it. You won't sign or pay anything. Old K can change it later."
     },
     {
      "do": "choice",
@@ -5236,10 +5236,10 @@
         "room_choice": "morning"
        },
        "target": "ch3_t_c16_proposed",
-       "ja": "A晨窓を提案として記録する。",
-       "en": "Record Window A as the proposal.",
-       "explanation_ja": "林さんが内覧カードに提案を書く。部屋の予約にはならない。",
-       "explanation_en": "Ms. Lin writes the proposal on your viewing card. It doesn't reserve the room."
+       "ja": "A「朝の窓」にする",
+       "en": "Choose Window A, Morning",
+       "explanation_ja": "林さんが内覧カードに書いてくれる。予約にはならない。",
+       "explanation_en": "Ms. Lin will write it on your viewing card. It isn't a reservation."
       },
       {
        "id": "quiet",
@@ -5253,10 +5253,10 @@
         "room_choice": "quiet"
        },
        "target": "ch3_t_c16_proposed",
-       "ja": "B静窓を提案として記録する。",
-       "en": "Record Window B as the proposal.",
-       "explanation_ja": "林さんが内覧カードに提案を書く。部屋の予約にはならない。",
-       "explanation_en": "Ms. Lin writes the proposal on your viewing card. It doesn't reserve the room."
+       "ja": "B「静かな窓」にする",
+       "en": "Choose Window B, Quiet",
+       "explanation_ja": "林さんが内覧カードに書いてくれる。予約にはならない。",
+       "explanation_en": "Ms. Lin will write it on your viewing card. It isn't a reservation."
       },
       {
        "id": "late",
@@ -5270,24 +5270,24 @@
         "room_choice": "late"
        },
        "target": "ch3_t_c16_proposed",
-       "ja": "C晩窓を提案として記録する。",
-       "en": "Record Window C as the proposal.",
-       "explanation_ja": "林さんが内覧カードに提案を書く。部屋の予約にはならない。",
-       "explanation_en": "Ms. Lin writes the proposal on your viewing card. It doesn't reserve the room."
+       "ja": "C「夕方の窓」にする",
+       "en": "Choose Window C, Evening",
+       "explanation_ja": "林さんが内覧カードに書いてくれる。予約にはならない。",
+       "explanation_en": "Ms. Lin will write it on your viewing card. It isn't a reservation."
       },
       {
        "id": "none",
        "text": "今天先不選。",
        "explanation": "看房卡先空著。",
        "target": "ch3_t_c16_none",
-       "ja": "三部屋の違いだけ先に記録して、今日は部屋を埋めません。",
-       "en": "I will note the differences among the three for now and leave the room blank today.",
-       "explanation_ja": "部屋の提案は空欄のままにする。",
-       "explanation_en": "Leave the room proposal blank."
+       "ja": "今日は決めない",
+       "en": "Don't choose today",
+       "explanation_ja": "内覧カードは空けておく。",
+       "explanation_en": "Leave the viewing card blank."
       }
      ],
-     "ja": "部屋の提案だけを記録し、契約も引き落としもありません。老Kは自分で選び直すこともできます。",
-     "en": "Only the room proposal is recorded, with no contract and no charge. Old K can still change the choice himself."
+     "ja": "書いておくだけで、契約はしない。お金もかからない。老Kが後で変えてもいい。",
+     "en": "She'll just make a note of it. You won't sign or pay anything. Old K can change it later."
     }
    ],
    "overlay": true,
@@ -5305,15 +5305,15 @@
      "do": "say",
      "speaker": "rin",
      "text": "那就先寫這間好了。",
-     "ja": "ここ。とりあえず、ここで。",
-     "en": "This one. Put down this one, for now."
+     "ja": "じゃあ、とりあえずこの部屋にしておく。",
+     "en": "Put this one down for now, then."
     },
     {
      "do": "say",
      "speaker": "lin",
      "text": "好的，我幫您寫在卡片上。這個不是預訂，您想改隨時都可以改。",
-     "ja": "カードにお書きしておきます。ご予約ではございませんので、いつでも変えられます。",
-     "en": "I'll write it on your card. It isn't a reservation. You can change it anytime."
+     "ja": "かしこまりました。カードにお書きしておきます。ご予約ではございませんので、いつでもお変えいただけますよ。",
+     "en": "Of course. I'll write it on your card. It's not a reservation, so you can change it whenever you like."
     }
    ],
    "overlay": true,
@@ -5336,8 +5336,8 @@
      "do": "say",
      "speaker": "label",
      "text": "換一間也可以，她會改看房卡上的房名。",
-     "ja": "提案の変更は内覧カードの部屋名を差し替えるだけで、新しい報酬はありません。",
-     "en": "Changing the proposal only swaps the room name on the viewing card, and there is no new reward."
+     "ja": "ほかの部屋に変えてもいい。林さんがカードの部屋名を書き直す。",
+     "en": "You can switch to a different one. Ms. Lin will change the name on your viewing card."
     },
     {
      "do": "choice",
@@ -5356,10 +5356,10 @@
         "room_choice": "morning"
        },
        "target": "ch3_t_c16_reproposed",
-       "ja": "A晨窓を提案として記録する。",
-       "en": "Record Window A as the proposal.",
-       "explanation_ja": "カードの部屋名だけを差し替える。",
-       "explanation_en": "Only swap the room name on the card."
+       "ja": "A「朝の窓」にする",
+       "en": "Choose Window A, Morning",
+       "explanation_ja": "カードの部屋名だけを変える。",
+       "explanation_en": "Only the name on the card will change."
       },
       {
        "id": "quiet",
@@ -5373,10 +5373,10 @@
         "room_choice": "quiet"
        },
        "target": "ch3_t_c16_reproposed",
-       "ja": "B静窓を提案として記録する。",
-       "en": "Record Window B as the proposal.",
-       "explanation_ja": "カードの部屋名だけを差し替える。",
-       "explanation_en": "Only swap the room name on the card."
+       "ja": "B「静かな窓」にする",
+       "en": "Choose Window B, Quiet",
+       "explanation_ja": "カードの部屋名だけを変える。",
+       "explanation_en": "Only the name on the card will change."
       },
       {
        "id": "late",
@@ -5390,23 +5390,23 @@
         "room_choice": "late"
        },
        "target": "ch3_t_c16_reproposed",
-       "ja": "C晩窓を提案として記録する。",
-       "en": "Record Window C as the proposal.",
-       "explanation_ja": "カードの部屋名だけを差し替える。",
-       "explanation_en": "Only swap the room name on the card."
+       "ja": "C「夕方の窓」にする",
+       "en": "Choose Window C, Evening",
+       "explanation_ja": "カードの部屋名だけを変える。",
+       "explanation_en": "Only the name on the card will change."
       },
       {
        "id": "keep",
        "text": "不改了。",
        "explanation": "看房卡不變。",
-       "ja": "変更しない。",
-       "en": "Don't change it.",
-       "explanation_ja": "提案はそのままにする。",
-       "explanation_en": "Keep the proposal as it is."
+       "ja": "変えない",
+       "en": "Leave it as it is",
+       "explanation_ja": "内覧カードはそのまま。",
+       "explanation_en": "The viewing card stays the same."
       }
      ],
-     "ja": "提案の変更は内覧カードの部屋名を差し替えるだけで、新しい報酬はありません。",
-     "en": "Changing the proposal only swaps the room name on the viewing card, and there is no new reward."
+     "ja": "ほかの部屋に変えてもいい。林さんがカードの部屋名を書き直す。",
+     "en": "You can switch to a different one. Ms. Lin will change the name on your viewing card."
     }
    ],
    "overlay": true,
@@ -5422,8 +5422,8 @@
      "do": "say",
      "speaker": "lin",
      "text": "好的，已經幫您改好了。沒關係，大家都會改好幾次。",
-     "ja": "はい、書き換えました。皆さん、何度も変えられますよ。",
-     "en": "There, it's changed. Everyone changes their mind a few times."
+     "ja": "はい、お直ししました。どうぞお気になさらず。皆様、何度も変えられますから。",
+     "en": "There, I've changed it. Don't worry, everyone changes their mind a few times."
     }
    ],
    "overlay": true
@@ -5435,15 +5435,15 @@
      "do": "say",
      "speaker": "rin",
      "text": "我選不出來。",
-     "ja": "選べない。",
-     "en": "I can't pick."
+     "ja": "私には選べない。",
+     "en": "I can't decide."
     },
     {
      "do": "say",
      "speaker": "lin",
      "text": "那您下次帶他一起來坐坐看吧。椅子我會幫您留在這個位子。",
-     "ja": "では、お父様とご一緒に。椅子はこのままにしておきます。",
-     "en": "Then bring him, and let him sit. I'll leave the chairs just as they are."
+     "ja": "でしたら、次はお父様とご一緒に、座り比べてみてください。椅子はこの場所に置いておきますね。",
+     "en": "Then bring him with you next time and let him try them. I'll keep the chair right here for you."
     }
    ],
    "overlay": true
@@ -5455,22 +5455,22 @@
      "do": "say",
      "speaker": "rin",
      "text": "妳也住在這裡嗎？",
-     "ja": "あんたもここに住んでんの？",
-     "en": "Do you live here?"
+     "ja": "あんたもここに住んでるの？",
+     "en": "Do you live here too?"
     },
     {
      "do": "say",
      "speaker": "lin",
      "text": "我？沒有、沒有，我也住港區，每天搭第一班貨梯來上班。……這些椅子，我一次都沒有坐過。",
-     "ja": "私ですか？　いえ、とんでもない。港のほうから、始発で上がってきます。……ここの椅子には、一度も座ったことがなくて。",
-     "en": "Me? Oh, no. I live down by the docks. I take the first lift up. ...I've never sat in any of these chairs."
+     "ja": "私ですか？　いえいえ、私も港区です。毎朝、一番の貨物エレベーターで上がってきます。……ここの椅子には、一度も座ったことがないんです。",
+     "en": "Me? Oh, no, no. I live in the harbor district too. I take the first freight elevator up every morning. ...I've never once sat in these chairs."
     },
     {
      "do": "say",
      "speaker": "rin",
      "text": "現在又沒有別人，妳坐一下啊。",
-     "ja": "今、誰もいないよ。",
-     "en": "There's nobody here right now."
+     "ja": "今は誰もいないよ。座ってみなよ。",
+     "en": "There's nobody else here now. Go ahead, sit down."
     },
     {
      "do": "wait",
@@ -5480,8 +5480,8 @@
      "do": "say",
      "speaker": "lin",
      "text": "不好意思，我真的不可以坐。……窗邊那張，坐起來很軟嗎？",
-     "ja": "申し訳ございません、本当に。……窓際のあれ、柔らかいですか？",
-     "en": "I'm sorry, I really can't. ...The one by the window. Is it soft?"
+     "ja": "申し訳ございません、本当にいけないんです。……窓際の椅子、座り心地は柔らかかったですか？",
+     "en": "I'm sorry, I'm really not allowed to. ...The one by the window. Is it soft?"
     }
    ],
    "overlay": true,
@@ -5500,15 +5500,15 @@
      "do": "say",
      "speaker": "lin",
      "text": "不好意思，您的回執已經送到候梯廊了，就放在取件格裡。您要回去的話，從那邊搭電梯也比較近。",
-     "ja": "恐れ入ります、受領書がエレベーター前の受け取り棚に届いております。お帰りもそちらが近いです。",
-     "en": "Excuse me, your receipt's been sent to the elevator lobby. It's in the pickup slot. That's the shorter way back, too."
+     "ja": "恐れ入ります、受領証がエレベーターホールに届きました。受け取り棚に入っております。お帰りも、そちらのエレベーターが近いですよ。",
+     "en": "Excuse me, your receipt is in the elevator hall now, in the pickup slot. If you're heading home, that elevator's closer too."
     },
     {
      "do": "say",
      "speaker": "rin",
      "text": "好，謝謝。……那張椅子很軟。",
-     "ja": "うん。……椅子、柔らかかった。",
-     "en": "Okay. ...The chair was soft."
+     "ja": "うん、ありがとう。……あの椅子、柔らかかったよ。",
+     "en": "Okay, thanks. ...That chair's really soft."
     }
    ],
    "overlay": true,
@@ -5527,8 +5527,8 @@
      "do": "say",
      "speaker": "lin",
      "text": "您的回執在候梯廊那邊。您還想再看一下房子的話，也可以慢慢看。",
-     "ja": "受領書はエレベーター前に。お部屋はどれもそのままですので、もう一度ご覧になっても。",
-     "en": "Your receipt's in the elevator lobby. The rooms are all still here, if you'd like another look."
+     "ja": "受領証はエレベーターホールにございます。もう一度お部屋をご覧になりたければ、ごゆっくりどうぞ。",
+     "en": "Your receipt is in the elevator hall. If you'd like another look at the apartments, please take your time."
     },
     {
      "do": "choice",
@@ -5556,23 +5556,23 @@
         ]
        },
        "target": "ch3_dispatch_proposal",
-       "ja": "部屋の提案を調整する。",
-       "en": "Adjust the flat proposal.",
-       "explanation_ja": "提案だけ記録する（契約しない）",
-       "explanation_en": "Record the proposal only, don't sign."
+       "ja": "別の部屋に変える",
+       "en": "Switch to a different apartment",
+       "explanation_ja": "内覧カードを書き直すだけで、契約はしない。",
+       "explanation_en": "This only changes the viewing card. You won't sign anything."
       },
       {
        "id": "leave",
        "text": "先這樣。",
        "explanation": "結束對話。",
-       "ja": "今はここまで。",
-       "en": "For now, that's it.",
-       "explanation_ja": "会話を終える。",
+       "ja": "今はこれでいい",
+       "en": "That's all for now",
+       "explanation_ja": "話を終える。",
        "explanation_en": "End the conversation."
       }
      ],
-     "ja": "受領書はエレベーター前に。お部屋はどれもそのままですので、もう一度ご覧になっても。",
-     "en": "Your receipt's in the elevator lobby. The rooms are all still here, if you'd like another look."
+     "ja": "受領証はエレベーターホールにございます。もう一度お部屋をご覧になりたければ、ごゆっくりどうぞ。",
+     "en": "Your receipt is in the elevator hall. If you'd like another look at the apartments, please take your time."
     }
    ],
    "overlay": true,
@@ -5636,8 +5636,8 @@
      "do": "say",
      "speaker": "label",
      "text": "取件格裡的回執寫著：月報17的異議，風控接待已收件。",
-     "ja": "受け取り棚の受付票にはこうあった：リスク管理窓口受理、月報17 査核件。",
-     "en": "The receipt in the pickup slot reads: Risk Control desk received, Monthly Report 17 audit file."
+     "ja": "受け取り棚の受領証に「月報17への異議、リスク管理受付にて受領」とある。",
+     "en": "The receipt in the pickup slot says, \"Objection to Monthly Report 17, received by the Risk Control desk.\""
     },
     {
      "do": "actor",
@@ -5667,8 +5667,8 @@
      "do": "say",
      "speaker": "label",
      "text": "側門開了一道縫，老K把來客卡收起來，走到葉的桌前。",
-     "ja": "側扉が少し開き、老Kは来客カードをしまって葉の机へ向かった。",
-     "en": "The side door opened a crack. Old K pocketed his visitor card and walked to Ye's desk."
+     "ja": "横の扉が少し開いている。老Kが来客カードをしまい、葉の机の前へ歩いていく。",
+     "en": "The side door is open a crack. Old K puts away his visitor card and walks up to Ye's desk."
     },
     {
      "do": "camera",
@@ -5684,8 +5684,8 @@
      "do": "say",
      "speaker": "rin",
      "text": "……老K？他怎麼會在這裡？",
-     "ja": "……老K？他怎麼會在這裡？",
-     "en": "...Old K?"
+     "ja": "……老K？　なんでここにいるの？",
+     "en": "...Old K? What's he doing here?"
     },
     {
      "do": "pose",
@@ -5697,8 +5697,8 @@
      "speaker": "lamp",
      "text": "欸？他不是應該在顧店嗎？",
      "style": "whisper",
-     "ja": "え？　店番してるんじゃないの？",
-     "en": "Huh? Isn't he watching the shop?"
+     "ja": "え？　店番してるはずだよね？",
+     "en": "Huh? Isn't he supposed to be minding the shop?"
     }
    ],
    "pose_policy": "supported",
@@ -5734,8 +5734,8 @@
      "do": "say",
      "speaker": "label",
      "text": "取件格空了，回執已經收在筆記裡。",
-     "ja": "受け取り棚は空になり、受付票はもうノートにしまってあります。",
-     "en": "The pickup slot is empty. The receipt is already in my notes."
+     "ja": "受け取り棚は空だ。受領証は手帳にしまってある。",
+     "en": "The pickup slot is empty. The receipt is in your notes."
     }
    ],
    "when": {
@@ -5751,8 +5751,8 @@
      "do": "say",
      "speaker": "label",
      "text": "這裡是候梯迴廊的等候臺，公文取件格在左邊。",
-     "ja": "待機廊下の待合台。書類の受け取り棚は左側です。",
-     "en": "The waiting platform in the lift corridor. The document pickup slot is on the left."
+     "ja": "エレベーターホールの待合スペース。書類の受け取り棚は左にある。",
+     "en": "This is the waiting area in the elevator hall. The pickup slot is to the left."
     }
    ],
    "when": {
@@ -5832,8 +5832,8 @@
      "do": "say",
      "speaker": "label",
      "text": "葉把透明傘掛在桌邊，看了一下自己的手背，補上一行字，才翻開檔案。",
-     "ja": "葉は透明な傘を机脇に掛け、ペンを止めて手の甲を自分へ向け、一行書き足してからファイルを開いた。",
-     "en": "Ye hung a clear umbrella by the desk, stopped writing, turned the back of her hand toward herself, and wrote one more line before opening the file."
+     "ja": "葉は透明な傘を机の横に掛けた。手の甲をちらりと見て、一行書き足してからファイルを開いた。",
+     "en": "Ye hangs a clear umbrella on the side of her desk. She glances at the back of her hand, adds a line, and then opens the file."
     },
     {
      "do": "pose",
@@ -5902,7 +5902,7 @@
      "do": "say",
      "speaker": "rin",
      "text": "她在手上寫什麼？",
-     "ja": "手に何書いてるんだ？",
+     "ja": "手に何書いてるの？",
      "en": "What's she writing on her hand?"
     },
     {
@@ -5910,8 +5910,8 @@
      "speaker": "lamp",
      "text": "我也不知道。她每次開會之前，都會先在手上寫字。",
      "style": "whisper",
-     "ja": "さあ。会議の前は、いつも書いてるよ。",
-     "en": "Dunno. She does it before every meeting."
+     "ja": "僕も知らない。会議の前は、いつも手に何か書いてるんだ。",
+     "en": "I don't know. She always writes on her hand before a meeting."
     }
    ],
    "pose_policy": "supported",
@@ -5998,8 +5998,8 @@
      "do": "say",
      "speaker": "label",
      "text": "門縫裡的話聽得很清楚。站在等候臺這邊，他們看不到。",
-     "ja": "扉の隙間から話が聞こえる。待機台は壁際なので、ここで止まれる。",
-     "en": "You can hear the talk through the door gap. The waiting platform sits against a solid wall, so you can stop here."
+     "ja": "扉の隙間から話がはっきり聞こえる。待合スペースにいれば、向こうからは見えない。",
+     "en": "You can hear every word through the gap in the door. They can't see you from the waiting area."
     },
     {
      "do": "choice",
@@ -6017,33 +6017,33 @@
         }
        },
        "target": "ch3_dispatch_c19_read",
-       "ja": "葉の手の甲の一行をよく見る。",
-       "en": "Read the line on Ye's hand clearly.",
-       "explanation_ja": "任意。はっきり見えたら、この名前を記録する。",
-       "explanation_en": "Optional. If you read it clearly, note this name."
+       "ja": "葉の手の甲に何が書いてあるか見る",
+       "en": "See what's written on Ye's hand",
+       "explanation_ja": "見なくてもいい。見れば、そこにある名前を手帳に書く。",
+       "explanation_en": "You don't have to look. If you do, you'll write down the name you see."
       },
       {
        "id": "listen",
        "text": "留下來聽完。",
        "explanation": "他們不會發現你。聽完記得寫進筆記。",
        "target": "ch3_t_c20_trade",
-       "ja": "残って、この話を最後まで聞く。",
-       "en": "Stay and listen to the whole conversation.",
-       "explanation_ja": "見つかることはない。聞き終えたら自分で記録を残す。",
-       "explanation_en": "They won't spot you. Once you've heard it, you have to save the record yourself."
+       "ja": "最後まで聞く",
+       "en": "Stay and listen to the end",
+       "explanation_ja": "二人には気づかれない。聞き終わったら手帳に書く。",
+       "explanation_en": "They won't notice you. Write it in your notes when you've heard it all."
       },
       {
        "id": "leave",
        "text": "先退回樣品房。",
        "explanation": "之後可以再來。",
-       "ja": "先にモデルルームへ戻る。",
-       "en": "Go back to the show flat first.",
-       "explanation_ja": "後でまた来ればいい。",
+       "ja": "先にモデルルームへ戻る",
+       "en": "Go back to the model apartments first",
+       "explanation_ja": "後でまた来られる。",
        "explanation_en": "You can come back later."
       }
      ],
-     "ja": "扉の隙間から話が聞こえる。待機台は壁際なので、ここで止まれる。",
-     "en": "You can hear the talk through the door gap. The waiting platform sits against a solid wall, so you can stop here."
+     "ja": "扉の隙間から話がはっきり聞こえる。待合スペースにいれば、向こうからは見えない。",
+     "en": "You can hear every word through the gap in the door. They can't see you from the waiting area."
     }
    ],
    "pose_policy": "supported",
@@ -6079,8 +6079,8 @@
      "do": "say",
      "speaker": "label",
      "text": "葉的手背上寫著一行字：「他叫阿翰。你愛他。」",
-     "ja": "葉の手の甲に一行：「彼は阿翰（アハン）。あなたは彼を愛している。」",
-     "en": "Ye's hand bore one line: 'His name is Ahan. You love him.'"
+     "ja": "葉の手の甲に一行ある。「彼の名前は翰。あなたは彼を愛している」",
+     "en": "There's a line on the back of Ye's hand: \"His name is Ahan. You love him.\""
     },
     {
      "do": "scene",
@@ -6139,15 +6139,15 @@
      "do": "say",
      "speaker": "rin",
      "text": "「他叫阿翰。」……這種事要寫在手上才記得住嗎？",
-     "ja": "「彼の名前は翰」……手に書かないと覚えてられないの？",
-     "en": "\"His name is Ahan.\" ...She has to write it on her hand to remember?"
+     "ja": "「彼の名前は翰」。……こんなことまで、手に書かないと覚えていられないの？",
+     "en": "\"His name is Ahan.\" ...Does she have to write that on her hand to remember it?"
     },
     {
      "do": "say",
      "speaker": "rin",
      "text": "診所抽屜裡那卷錄音，也是阿翰的。",
-     "ja": "引き出しのあのテープも、翰だ。",
-     "en": "The tape in that drawer. That was Ahan, too."
+     "ja": "診療所の引き出しにあったテープも、翰って人のだった。",
+     "en": "The tape in the clinic drawer was Ahan's too."
     }
    ],
    "pose_policy": "supported",
@@ -6195,8 +6195,8 @@
      "do": "say",
      "speaker": "label",
      "text": "葉的手背上寫著一行字：「他叫阿翰。你愛他。」",
-     "ja": "葉の手の甲に一行：「彼は阿翰（アハン）。あなたは彼を愛している。」",
-     "en": "Ye's hand bore one line: 'His name is Ahan. You love him.'"
+     "ja": "葉の手の甲に一行ある。「彼の名前は翰。あなたは彼を愛している」",
+     "en": "There's a line on the back of Ye's hand: \"His name is Ahan. You love him.\""
     },
     {
      "do": "scene",
@@ -6255,15 +6255,15 @@
      "do": "say",
      "speaker": "rin",
      "text": "「他叫阿翰。」……這種事要寫在手上才記得住嗎？",
-     "ja": "「彼の名前は翰」……手に書かないと覚えてられないの？",
-     "en": "\"His name is Ahan.\" ...She has to write it on her hand to remember?"
+     "ja": "「彼の名前は翰」。……こんなことまで、手に書かないと覚えていられないの？",
+     "en": "\"His name is Ahan.\" ...Does she have to write that on her hand to remember it?"
     },
     {
      "do": "say",
      "speaker": "rin",
      "text": "阿翰是誰啊？",
-     "ja": "誰なんだろ。",
-     "en": "Who is he?"
+     "ja": "翰って誰？",
+     "en": "Who's Ahan?"
     }
    ],
    "pose_policy": "supported",
@@ -6357,16 +6357,16 @@
      "speaker": "old_k",
      "text": "備份我早就已經給妳了，我今天不是要來再賣一次的。",
      "style": "whisper",
-     "ja": "バックアップは渡した。二度売りに来たんじゃない。",
-     "en": "I gave you the backup. I'm not here to sell it twice."
+     "ja": "バックアップならもう渡しただろう。今日はまた売りに来たんじゃない。",
+     "en": "I already gave you the backup. I didn't come here today to sell it again."
     },
     {
      "do": "say",
      "speaker": "ye",
      "text": "資料是你交給我們的，現在由天穹保管。這件事到現在都沒有變。",
      "style": "whisper",
-     "ja": "資料は天穹が保管しています。引き渡したのはあなたです。その点は変わりません。",
-     "en": "The data is in Skydome's custody. You delivered it. That has not changed."
+     "ja": "資料はあなたからお預かりし、今は天穹で保管しています。その点は、今も変わっていません。",
+     "en": "You handed the data over to us, and Skydome keeps it now. None of that has changed."
     },
     {
      "do": "scene",
@@ -6483,16 +6483,16 @@
      "speaker": "old_k",
      "text": "妳那時候答應我她會好好的。她這個月死了幾次，妳那邊都有紀錄，妳自己唸給我聽。",
      "style": "whisper",
-     "ja": "あの子は無事だと約束したな。今月何回死んだ。そっちに数字があるだろう、読んでみろ。",
-     "en": "You promised me she'd be all right. How many times has she died this month? You've got the number. Read it to me."
+     "ja": "あのとき、あの子は無事に暮らせると約束しただろう。今月、何回死んだ。記録があるんだろう、読んで聞かせてくれ。",
+     "en": "You promised me she'd be all right. You've got it written down how many times she's died this month. Read it to me."
     },
     {
      "do": "say",
      "speaker": "ye",
      "text": "……樣本要活著，我們的研究才有意義。清理區的工作，我可以不要再派給她。她在街上會遇到什麼事，我沒有辦法保證。",
      "style": "whisper",
-     "ja": "……サンプルは生きていてこそ意味があります。清掃区画の派遣は取り消せます。街のことまでは、保証できません。",
-     "en": "...The sample has to be alive for the research to mean anything. I can pull the clearance zone jobs. I cannot guarantee the streets."
+     "ja": "……サンプルが生きていなければ、研究の意味がありません。清掃区域の仕事は、もうあの方に回さないようにできます。街で何が起きるかまでは、保証できません。",
+     "en": "...Our research means nothing if the sample isn't alive. I can stop giving her jobs in the clearance zone. I can't guarantee what happens to her on the streets."
     },
     {
      "do": "camera",
@@ -6512,8 +6512,8 @@
      "speaker": "old_k",
      "text": "她不知道備份是我給妳的。妳千萬不要跟她講。",
      "style": "whisper",
-     "ja": "あの子は、わしが渡したことを知らん。言わんでくれ。",
-     "en": "She doesn't know it was me. Don't tell her."
+     "ja": "あの子は、わしがバックアップを渡したことを知らん。絶対に言わんでくれ。",
+     "en": "She doesn't know I gave you the backup. Whatever you do, don't tell her."
     },
     {
      "do": "scene",
@@ -6655,8 +6655,8 @@
      "do": "say",
      "speaker": "rin",
      "text": "……我的備份，是老K給他們的。",
-     "ja": "……あいつが、渡したんだ。",
-     "en": "...He gave it to them."
+     "ja": "……私のバックアップ、老Kが渡したんだ。",
+     "en": "...Old K gave them my backup."
     },
     {
      "do": "choice",
@@ -6668,33 +6668,33 @@
        "text": "忍住，聽他們說完。",
        "explanation": "躲在等候臺，他們不會發現你。",
        "target": "ch3_t_c20_rest",
-       "ja": "こらえて、最後まで聞く。",
-       "en": "Hold back and hear them out.",
-       "explanation_ja": "安全な場面。二人には気づかれない。",
-       "explanation_en": "Safe scene. They won't notice you."
+       "ja": "こらえて、最後まで聞く",
+       "en": "Hold back and hear them out",
+       "explanation_ja": "待合スペースに隠れていれば、気づかれない。",
+       "explanation_en": "They won't notice you in the waiting area."
       },
       {
        "id": "door",
        "text": "伸手推門。",
        "explanation": "進去當面問他們。",
        "target": "ch3_t_c20_hold",
-       "ja": "扉に手をかける。",
-       "en": "Reach for the door.",
-       "explanation_ja": "中に入って直接問いただしたい。灯が先に呼び止める。",
-       "explanation_en": "You want to go in and ask them to their face. Wick will stop you first."
+       "ja": "扉を開けようとする",
+       "en": "Reach out to open the door",
+       "explanation_ja": "中に入って、二人に直接聞く。",
+       "explanation_en": "Go in and ask them face to face."
       },
       {
        "id": "leave",
        "text": "先退開，晚點再回來聽。",
        "explanation": "之後回等候臺，從這裡接著聽。",
-       "ja": "いったん離れて、後で聞きに戻る。",
-       "en": "Step away for now and come back to listen later.",
-       "explanation_ja": "後で待機台に戻れば、ここから続きを聞ける。",
-       "explanation_en": "Return to the waiting bench later to pick up from here."
+       "ja": "いったん離れて、後でまた聞きに来る",
+       "en": "Step away for now and come back to listen later",
+       "explanation_ja": "待合スペースに戻ると、ここから続きを聞ける。",
+       "explanation_en": "Come back to the waiting area to pick up from here."
       }
      ],
-     "ja": "……あいつが、渡したんだ。",
-     "en": "...He gave it to them."
+     "ja": "……私のバックアップ、老Kが渡したんだ。",
+     "en": "...Old K gave them my backup."
     }
    ],
    "pose_policy": "supported",
@@ -6773,8 +6773,8 @@
      "speaker": "lamp",
      "text": "凜，妳先等一下。妳現在進去的話，他就什麼都不會講了。",
      "style": "whisper",
-     "ja": "凛。凛、待って。入ったら、もう喋ってくれないよ。",
-     "en": "Rin. Rin, wait. If you go in there, he'll stop talking."
+     "ja": "凛、ちょっと待って。今入ったら、老K、もう何も話してくれなくなるよ。",
+     "en": "Rin, wait. If you go in now, he won't say another word."
     },
     {
      "do": "pose",
@@ -6785,7 +6785,7 @@
      "do": "say",
      "speaker": "rin",
      "text": "……我知道。",
-     "ja": "……分かってる。",
+     "ja": "……わかってる。",
      "en": "...I know."
     }
    ],
@@ -6867,16 +6867,16 @@
      "speaker": "ye",
      "text": "你開的條件，我們都有做到。她本人沒有同意過，這件事紀錄裡也有寫。",
      "style": "whisper",
-     "ja": "あなたの条件は、こちらで履行しました。ご本人の同意がないことも、記録に残っています。",
-     "en": "We carried out your terms. She never consented. That is also on the record."
+     "ja": "あなたの出した条件は、すべて守っています。ご本人が同意していないことも、記録に書いてあります。",
+     "en": "We've done everything you asked for. She never agreed to this herself, and our records say so."
     },
     {
      "do": "say",
      "speaker": "old_k",
      "text": "我知道啦。單子是我自己一個人簽的，我沒有讓她知道。",
      "style": "whisper",
-     "ja": "分かっとる。書類はわしが勝手に署名した。あの子には見せとらん。",
-     "en": "I know, I know. I signed it myself. I never showed her."
+     "ja": "わかっとる。あの書類は、わしが一人で署名した。あの子には言っとらん。",
+     "en": "I know. I signed the papers on my own. I never told her."
     },
     {
      "do": "scene",
@@ -6943,8 +6943,8 @@
        "do": "say",
        "speaker": "rin",
        "text": "她怕忘記一個人，還寫在自己手上。講到我，就只是樣本。",
-       "ja": "手の甲には忘れたくない人の名前を書いているのに、私のことは「サンプル」としか言わない。",
-       "en": "She keeps the person she wants to remember written on her hand, but when she talks about me, I'm only a sample."
+       "ja": "一人のことを忘れたくなくて、手に書いてるくせに。私のことは、ただのサンプルなんだ。",
+       "en": "She's so scared of forgetting one person that she writes his name on her hand. But when it's me, I'm just a sample."
       }
      ],
      "else_steps": []
@@ -7007,16 +7007,16 @@
      "speaker": "ye",
      "text": "那就照我們原本講好的。只要你不說，就不會有人告訴她。",
      "style": "whisper",
-     "ja": "でしたら、協議は今のままで。あなたが触れなければ、記録の側でも誰も触れません。",
-     "en": "Then the agreement stands as it is. If you don't bring it up, nobody on our side of the record will."
+     "ja": "では、初めのお約束どおりに。あなたが言わなければ、あの方に伝える人はいません。",
+     "en": "Then we'll keep to what we agreed. As long as you don't tell her, nobody will."
     },
     {
      "do": "say",
      "speaker": "old_k",
      "text": "妳們不要再叫她去那種會死人的地方了。……算我求妳。",
      "style": "whisper",
-     "ja": "もうあの子を、死ぬような場所に行かせんでくれ。……頼む。",
-     "en": "Don't send her anywhere she'll die. Not again. ...I'm begging you."
+     "ja": "もうあの子を、人が死ぬような所に行かせんでくれ。……このとおりだ、頼む。",
+     "en": "Don't send her to places where people get killed anymore. ...I'm begging you."
     },
     {
      "do": "camera",
@@ -7036,8 +7036,8 @@
      "speaker": "ye",
      "text": "剛剛有人送來一份月報的異議，內容寫得很仔細。是她寫的嗎？",
      "style": "whisper",
-     "ja": "先ほど、月報への異議が届きました。とても丁寧に書かれています。あの方が？",
-     "en": "A dispute over the monthly report just came in. It's very thorough. Is it hers?"
+     "ja": "先ほど、月報への異議が一件届きました。とても丁寧に書かれています。あの方が書いたのですか？",
+     "en": "Someone just sent us an objection to the monthly report. It's very carefully written. Is it hers?"
     },
     {
      "do": "scene",
@@ -7101,8 +7101,8 @@
      "speaker": "old_k",
      "text": "對，她寫字都是這樣，一筆一筆慢慢寫。……她有來過這裡？",
      "style": "whisper",
-     "ja": "あの子の字だ、一画ずつ書く。……ここに来たのか？",
-     "en": "That's how she writes. One stroke at a time. ...She was here?"
+     "ja": "ああ、あの子の字だ。いつも一画ずつ、ゆっくり書く。……ここに来たのか？",
+     "en": "Yes, that's how she writes. Slowly, one stroke at a time. ...She was here?"
     },
     {
      "do": "move",
@@ -7139,8 +7139,8 @@
      "speaker": "ye",
      "text": "才送來沒多久，她說不定還在樓上看房子。",
      "style": "whisper",
-     "ja": "届いたばかりです。まだ上で、お部屋をご覧かもしれません。",
-     "en": "It only just came in. She may still be upstairs, looking at rooms."
+     "ja": "届いたばかりです。まだ上の階で、お部屋を見ているかもしれません。",
+     "en": "It only came in a little while ago. She might still be upstairs looking at apartments."
     },
     {
      "do": "face",
@@ -7231,22 +7231,22 @@
      "do": "say",
      "speaker": "rin",
      "text": "他今天早上還叫我把蛋吃掉。",
-     "ja": "今朝、卵食えって言ってたくせに。",
-     "en": "This morning he was telling me to eat my egg."
+     "ja": "今朝だって、卵を食えって言ってたのに。",
+     "en": "Just this morning he was telling me to eat my egg."
     },
     {
      "do": "say",
      "speaker": "lamp",
      "text": "……凜，他沒有說他為什麼要這樣做。",
-     "ja": "……凛。どうしてかは、言ってなかったよ。",
-     "en": "...Rin. He didn't say why."
+     "ja": "……凛。なんでそんなことをしたのかは、言ってなかったよ。",
+     "en": "...Rin, he didn't say why he did it."
     },
     {
      "do": "say",
      "speaker": "rin",
      "text": "嗯。……你有筆嗎？啊，我自己有帶。",
-     "ja": "うん。……ペン貸して。あ、持ってた。",
-     "en": "Yeah. ...Give me a pen. Oh. I have one."
+     "ja": "うん。……ペン持ってる？　あ、自分のがあった。",
+     "en": "Yeah. ...Do you have a pen? Oh, I've got one."
     },
     {
      "do": "choice",
@@ -7258,23 +7258,23 @@
        "text": "把剛剛聽到的寫進筆記。",
        "explanation": "只寫今天聽到的。",
        "target": "ch3_t_c20_recorded",
-       "ja": "聞いた話をノートに記録する。",
-       "en": "Record the conversation in your notes.",
-       "explanation_ja": "今日聞いたことだけ記録し、オフィスには踏み込まない。",
-       "explanation_en": "Note only what you heard today. Don't go into the office."
+       "ja": "聞いたことを手帳に書く",
+       "en": "Write down what you heard in your notes",
+       "explanation_ja": "今日聞いたことだけを書く。",
+       "explanation_en": "Write only what you heard today."
       },
       {
        "id": "later",
        "text": "先站一下，等等再寫。",
        "explanation": "之後回等候臺再寫。",
-       "ja": "少し間を置いてから記録する。",
-       "en": "Pause a moment, then record.",
-       "explanation_ja": "後で待機台に戻り、記録を確認する。",
-       "explanation_en": "Later, return to the waiting platform to confirm the record."
+       "ja": "少し立ち止まって、後で書く",
+       "en": "Stand here for a moment and write it later",
+       "explanation_ja": "後で待合スペースに戻って書く。",
+       "explanation_en": "Come back to the waiting area later to write it down."
       }
      ],
-     "ja": "うん。……ペン貸して。あ、持ってた。",
-     "en": "Yeah. ...Give me a pen. Oh. I have one."
+     "ja": "うん。……ペン持ってる？　あ、自分のがあった。",
+     "en": "Yeah. ...Do you have a pen? Oh, I've got one."
     }
    ],
    "pose_policy": "supported",
@@ -7338,8 +7338,8 @@
      "do": "say",
      "speaker": "rin",
      "text": "我們走吧。他要是比我先到家，會到處找我。",
-     "ja": "行こう。あいつが先に帰ったら、私を探す。",
-     "en": "Let's go. If he gets home first, he'll be looking for me."
+     "ja": "行こう。老Kのほうが先に帰ったら、私のこと探し回るから。",
+     "en": "Let's go. If he gets home before me, he'll go out looking for me."
     },
     {
      "do": "pose",
@@ -7421,8 +7421,8 @@
      "do": "say",
      "speaker": "label",
      "text": "辦公室的門關著，裡面沒有人在講話了。",
-     "ja": "事務所の内扉は閉まっており、中からもう話し声はしない。",
-     "en": "The inner office door is shut. No more voices come from inside."
+     "ja": "事務室の扉は閉まっている。もう話し声は聞こえない。",
+     "en": "The office door is closed. No one's talking in there anymore."
     },
     {
      "do": "choice",
@@ -7440,23 +7440,23 @@
         }
        },
        "target": "ch3_dispatch_c19_read",
-       "ja": "葉が手の甲に残した一行をよく見る。",
-       "en": "Read the line Ye left on her hand.",
-       "explanation_ja": "任意。さっきよく見えなかった場合。",
-       "explanation_en": "Optional. If you didn't read it clearly earlier."
+       "ja": "葉の手の甲の字をもう一度見る",
+       "en": "Look at the writing on Ye's hand again",
+       "explanation_ja": "さっき読めなかったなら、もう一度見られる。",
+       "explanation_en": "If you couldn't read it before, you can look again."
       },
       {
        "id": "leave",
        "text": "從候梯迴廊回去。",
        "explanation": "回當舖吃飯。",
-       "ja": "待機廊下を通って戻る。",
-       "en": "Head back through the lift corridor.",
-       "explanation_ja": "質屋に戻って夕食にする。",
-       "explanation_en": "Go back to the pawnshop for dinner."
+       "ja": "エレベーターホールから帰る",
+       "en": "Go back through the elevator hall",
+       "explanation_ja": "質屋に帰ってごはんを食べる。",
+       "explanation_en": "Go home to the pawnshop and eat."
       }
      ],
-     "ja": "事務所の内扉は閉まっており、中からもう話し声はしない。",
-     "en": "The inner office door is shut. No more voices come from inside."
+     "ja": "事務室の扉は閉まっている。もう話し声は聞こえない。",
+     "en": "The office door is closed. No one's talking in there anymore."
     }
    ],
    "pose_policy": "supported",
@@ -7472,22 +7472,22 @@
      "do": "say",
      "speaker": "lamp",
      "text": "從這邊搭邊緣電梯，下去就是廣場了。……妳還好嗎？",
-     "ja": "端のエレベーターを降りたら広場だよ。……大丈夫？",
-     "en": "Take the edge elevator down and you're at the plaza. ...Are you okay?"
+     "ja": "ここから端のエレベーターで下りれば広場だよ。……大丈夫？",
+     "en": "Take the edge elevator down from here and you'll be at the plaza. ...Are you okay?"
     },
     {
      "do": "say",
      "speaker": "rin",
      "text": "那八個人的名冊，我有帶在身上吧？",
-     "ja": "あの八人の表、ちゃんと私が持ってるよね？",
-     "en": "I've still got the sheet with those eight people on it, right?"
+     "ja": "あの八人の名簿、ちゃんと持ってるよね？",
+     "en": "I've got the roster with those eight people on it, right?"
     },
     {
      "do": "say",
      "speaker": "lamp",
      "text": "有，妳有帶。……我們先回去吃飯吧，他應該煮好了。",
-     "ja": "あるよ。……帰ってご飯にしよう。もうできてると思う。",
-     "en": "You've got it. ...Let's go home and eat. He's probably got dinner ready."
+     "ja": "うん、持ってるよ。……先に帰ってごはんにしよう。もうできてるはずだよ。",
+     "en": "Yeah, you've got it. ...Let's go home and eat first. He should have dinner ready by now."
     }
    ],
    "overlay": true,
@@ -7634,15 +7634,15 @@
      "do": "say",
      "speaker": "old_k",
      "text": "回來啦？帶傘了嗎？",
-     "ja": "帰ったか。傘は持ってったか？",
-     "en": "You're back? Did you take an umbrella?"
+     "ja": "帰ったか。傘は持ったか？",
+     "en": "You're home? Did you bring an umbrella?"
     },
     {
      "do": "say",
      "speaker": "rin",
      "text": "我忘了帶，有淋到一點雨。",
-     "ja": "持ってない。ちょっと濡れた。",
-     "en": "No. I got a little wet."
+     "ja": "忘れた。ちょっと濡れちゃった。",
+     "en": "I forgot. I got a little wet."
     },
     {
      "do": "face",
@@ -7683,15 +7683,15 @@
      "do": "say",
      "speaker": "rin",
      "text": "……你今天寫的字怎麼抖成這樣。",
-     "ja": "……今日の字、震えてる。",
-     "en": "...Your writing's shaky today."
+     "ja": "……今日の字、すごく震えてるね。",
+     "en": "...Your handwriting's so shaky today."
     },
     {
      "do": "say",
      "speaker": "old_k",
      "text": "那是紙受潮了啦。快點過來坐，今天有煮魚喔。",
-     "ja": "紙が湿気ってるんだ。ほら座れ、今日は魚だぞ。",
-     "en": "The paper's damp. Come on, sit. We've got fish."
+     "ja": "紙が湿気ってただけだ。ほら、早く座れ。今日は煮魚だぞ。",
+     "en": "The paper got damp, that's all. Come on, sit down. I made fish today."
     },
     {
      "do": "pose",
@@ -7866,22 +7866,22 @@
      "do": "say",
      "speaker": "old_k",
      "text": "上面……好玩嗎？",
-     "ja": "上は……面白かったか？",
-     "en": "Was it... nice up there?"
+     "ja": "上は……楽しかったか？",
+     "en": "Did you... have a good time up there?"
     },
     {
      "do": "say",
      "speaker": "rin",
      "text": "地板居然是熱的。",
-     "ja": "床が温かかった。",
-     "en": "The floor was warm."
+     "ja": "床が温かい。",
+     "en": "The floor's warm."
     },
     {
      "do": "say",
      "speaker": "old_k",
      "text": "這樣喔。然後呢？",
-     "ja": "ほう。それから？",
-     "en": "Oh yeah? What else?"
+     "ja": "そうか。それから？",
+     "en": "I see. What else?"
     },
     {
      "do": "wait",
@@ -7891,8 +7891,8 @@
      "do": "say",
      "speaker": "rin",
      "text": "就這樣啊。我沒有亂簽名。",
-     "ja": "それだけ。署名はしてない。",
-     "en": "That's it. I didn't sign anything."
+     "ja": "それだけ。何も署名してないよ。",
+     "en": "That's all. I didn't sign anything."
     }
    ],
    "pose_policy": "supported",
@@ -7983,15 +7983,15 @@
      "do": "say",
      "speaker": "rin",
      "text": "我有看到一間有太陽的，你下次要不要跟我去坐坐看？",
-     "ja": "一つ見てきた、日の入る部屋。一回座ってみない？",
-     "en": "I found one with sun. Want to come sit in it sometime?"
+     "ja": "日の入る部屋があったんだ。今度一緒に行って、座ってみない？",
+     "en": "I saw an apartment that gets sun. Do you want to come and sit in it with me sometime?"
     },
     {
      "do": "say",
      "speaker": "old_k",
      "text": "等我有空再說啦。妳快吃，魚要趁熱吃。",
-     "ja": "暇ができたらな。魚が冷めるぞ。",
-     "en": "When I've got time. Eat your fish while it's hot."
+     "ja": "暇ができたらな。早く食え、魚は熱いうちがうまいんだ。",
+     "en": "When I have time. Now eat up. The fish is best while it's hot."
     }
    ],
    "pose_policy": "supported",
@@ -8068,15 +8068,15 @@
      "do": "say",
      "speaker": "rin",
      "text": "有三間，我不知道要選哪一間。你下次要不要自己去看看？",
-     "ja": "……さっきも聞いたよ。持ってなかった。",
-     "en": "...You just asked me that. I didn't have one."
+     "ja": "三部屋あって、どれがいいか決められなかった。今度自分で見に行ってみない？",
+     "en": "There were three, and I couldn't decide. Do you want to go see them yourself sometime?"
     },
     {
      "do": "say",
      "speaker": "old_k",
      "text": "等我有空再說啦。妳快吃，魚要趁熱吃。",
-     "ja": "暇ができたらな。魚が冷めるぞ。",
-     "en": "When I've got time. Eat your fish while it's hot."
+     "ja": "暇ができたらな。早く食え、魚は熱いうちがうまいんだ。",
+     "en": "When I have time. Now eat up. The fish is best while it's hot."
     }
    ],
    "pose_policy": "supported",
@@ -8204,7 +8204,7 @@
      "do": "say",
      "speaker": "old_k",
      "text": "帶傘了嗎？",
-     "ja": "傘、持った？",
+     "ja": "傘は持ったか？",
      "en": "Did you bring an umbrella?"
     },
     {
@@ -8218,8 +8218,8 @@
      "do": "say",
      "speaker": "rin",
      "text": "你自己也快點吃啦。",
-     "ja": "食べなよ、老K。",
-     "en": "You eat too."
+     "ja": "老Kも早く食べなよ。",
+     "en": "You should eat too."
     },
     {
      "do": "face",
@@ -8246,8 +8246,8 @@
      "do": "say",
      "speaker": "old_k",
      "text": "好好好，我有在吃啦。……妳等一下頭髮要擦乾喔。",
-     "ja": "ああ、ああ。……髪、拭いとけよ。",
-     "en": "All right, all right. ...Go dry your hair."
+     "ja": "わかった、わかった、食ってるよ。……後でちゃんと髪を乾かせよ。",
+     "en": "All right, all right, I'm eating. ...Dry your hair properly after this, okay?"
     },
     {
      "do": "reach",
@@ -8343,8 +8343,8 @@
      "do": "say",
      "speaker": "label",
      "text": "那筆交易還夾在筆記裡。",
-     "ja": "取引の記録はまだノートの内側に挟まっている。",
-     "en": "The trade record is still tucked inside my notebook."
+     "ja": "あの取引を書いたページが、手帳に挟んである。",
+     "en": "The page about the deal is still in your notes."
     },
     {
      "do": "choice",
@@ -8356,23 +8356,23 @@
        "text": "先把那一頁收好。",
        "explanation": "吃飯的時候不講這件事。",
        "target": "ch3_t_c22_done",
-       "ja": "取引記録を先にノートの内側へしまう。",
-       "en": "Tuck the trade record inside the notebook first.",
-       "explanation_ja": "食卓でオフィス廊下の話はしない。",
-       "explanation_en": "Don't bring up the office corridor at the table."
+       "ja": "先にそのページをしまう",
+       "en": "Put that page away first",
+       "explanation_ja": "食事中は、この話をしない。",
+       "explanation_en": "Don't bring it up over dinner."
       },
       {
        "id": "wait",
        "text": "先吃飯，等一下再收。",
        "explanation": "之後再找老K。",
-       "ja": "まず食べて、後で片付ける。",
-       "en": "Eat first, put it away later.",
-       "explanation_ja": "後で老Kを探す。",
-       "explanation_en": "Look for Old K later."
+       "ja": "先に食べて、後でしまう",
+       "en": "Eat first and put it away later",
+       "explanation_ja": "後で老Kに話しかける。",
+       "explanation_en": "Talk to Old K later."
       }
      ],
-     "ja": "取引の記録はまだノートの内側に挟まっている。",
-     "en": "The trade record is still tucked inside my notebook."
+     "ja": "あの取引を書いたページが、手帳に挟んである。",
+     "en": "The page about the deal is still in your notes."
     }
    ],
    "pose_policy": "supported",
@@ -8399,14 +8399,14 @@
      "speaker": "label",
      "text": "盤子旁邊立著一張紙牌：「今天的」。",
      "ja": "皿の横に札が立ててある。「今日の」。",
-     "en": "A little card stands beside the plate: \"Today's.\""
+     "en": "There's a card next to the plate: \"Today's.\""
     },
     {
      "do": "say",
      "speaker": "rin",
      "text": "……他以前不會寫這種牌子。",
-     "ja": "……前はこんなの書いてなかった。",
-     "en": "...He never used to label it."
+     "ja": "……前は、こんな札書かなかったのに。",
+     "en": "...He never used to write cards like this."
     }
    ],
    "overlay": true
@@ -8418,8 +8418,8 @@
      "do": "say",
      "speaker": "rin",
      "text": "……今天的飯很好吃。",
-     "ja": "……ご飯、おいしい。",
-     "en": "...It's good. The food."
+     "ja": "……今日のごはん、おいしい。",
+     "en": "...Dinner's really good today."
     }
    ],
    "overlay": true,
@@ -8439,8 +8439,8 @@
      "do": "say",
      "speaker": "old_k",
      "text": "碗放著就好，等一下我來洗。妳今天怎麼都不太講話啊。",
-     "ja": "茶碗は置いとけ、わしが洗う。今日はやけに静かだな。",
-     "en": "Leave the bowls, I'll wash. You're awfully quiet today."
+     "ja": "茶碗は置いとけ、後でわしが洗う。今日はどうした、あまりしゃべらんな。",
+     "en": "Leave the bowls, I'll wash them later. You've hardly said a word today."
     }
    ],
    "when": {
@@ -8456,8 +8456,8 @@
      "do": "say",
      "speaker": "label",
      "text": "鷺今天不工作，傍晚才會打來。先回家吃飯。",
-     "ja": "鷺は今日は案件なし、夕方に連絡すると言っていた。先に帰って食事を。",
-     "en": "Egret said there are no jobs today and she'll reach out in the evening. Go home and eat first."
+     "ja": "鷺は今日は休みで、電話は夕方になる。先に家に帰ってごはんを食べる。",
+     "en": "Egret's off today and won't call until evening. Go home and eat first."
     }
    ],
    "when": {
@@ -8474,22 +8474,22 @@
      "do": "say",
      "speaker": "egret",
      "text": "小鬼，我今天放假，所以我只問妳一件事。那張表妳查到了嗎？",
-     "ja": "お嬢、今日は休みだからね。一つだけ聞くよ、見つかったかい？",
-     "en": "Kid, I'm off today, remember. Just one question. Did you find it?"
+     "ja": "お嬢、今日は休みだからね、聞くのは一つだけだよ。あの表、見つかったかい？",
+     "en": "Kid, it's my day off, so I've only got one question. Did you find that report?"
     },
     {
      "do": "say",
      "speaker": "rin",
      "text": "查到了。一百個人裡面有十一個要人家照顧，可是他們只寫三個。",
-     "ja": "百人のうち十一人が、世話が要る。あいつらは三人って書いてる。",
-     "en": "Eleven out of a hundred need somebody taking care of them. They wrote three."
+     "ja": "見つけた。百人のうち十一人が世話してもらってるのに、三人としか書いてない。",
+     "en": "I found it. Eleven out of a hundred people need care, but they only wrote down three."
     },
     {
      "do": "say",
      "speaker": "rin",
      "text": "剩下那八個人，他們寫成「轉存」。",
-     "ja": "残りの八人は「移管」だって。",
-     "en": "The other eight, they call \"transferred.\""
+     "ja": "残りの八人は「移管」って書いてある。",
+     "en": "They put the other eight down as \"transferred.\""
     },
     {
      "do": "wait",
@@ -8499,15 +8499,15 @@
      "do": "say",
      "speaker": "egret",
      "text": "……講什麼轉存，又不是在存錢。他們一定把那八個人記在另外一本帳上，我們去把那本找出來。",
-     "ja": "……移管ねえ。金でも預けるみたいに言うじゃないか。その八人の帳簿は別の場所だ、それを探すよ。",
-     "en": "...Transferred. Like money in a bank. The book on those eight is somewhere else. That's the one we want."
+     "ja": "……何が移管だい、荷物じゃあるまいし。その八人は、きっと別の帳簿に載ってるんだ。そいつを探しに行くよ。",
+     "en": "...\"Transferred\"? They're people, not money. I'll bet those eight are in a different ledger. Let's go find it."
     },
     {
      "do": "say",
      "speaker": "rin",
      "text": "那本帳在哪裡？",
-     "ja": "どこに？",
-     "en": "Where?"
+     "ja": "その帳簿はどこにあるの？",
+     "en": "Where's that ledger?"
     },
     {
      "do": "choice",
@@ -8519,33 +8519,33 @@
        "text": "跟鷺說老K把備份給了天穹。",
        "explanation": "把今天聽到的告訴她。",
        "target": "ch3_t_c23_tell",
-       "ja": "鷺に、老Kがバックアップを渡していたと伝える。",
-       "en": "Tell Egret that Old K handed over a backup.",
-       "explanation_ja": "今日オフィス廊下で聞いたことを話す。",
-       "explanation_en": "Say what you heard in the office corridor today."
+       "ja": "老Kがバックアップを天穹に渡したことを話す",
+       "en": "Tell Egret that Old K gave your backup to Skydome",
+       "explanation_ja": "今日聞いたことを話す。",
+       "explanation_en": "Tell her what you heard today."
       },
       {
        "id": "report",
        "text": "只講報表的事。",
        "explanation": "老K的事先不說。",
        "target": "ch3_t_c23_report",
-       "ja": "まずは報表の話だけ。",
-       "en": "Only talk about the report for now.",
-       "explanation_ja": "オフィス廊下の件は、ひとまずノートに残しておく。",
-       "explanation_en": "Keep the office corridor matter in your notes for now."
+       "ja": "報告書のことだけ話す",
+       "en": "Only talk about the report",
+       "explanation_ja": "老Kのことはまだ話さない。",
+       "explanation_en": "Don't bring up Old K for now."
       },
       {
        "id": "later",
        "text": "等一下再回鷺。",
        "explanation": "之後可以再打給她。",
-       "ja": "後で鷺に返信する。",
-       "en": "Reply to Egret later.",
-       "explanation_ja": "後で通信をつなげばいい。",
-       "explanation_en": "You can connect comms later."
+       "ja": "後で返事する",
+       "en": "Answer Egret later",
+       "explanation_ja": "後でまた電話できる。",
+       "explanation_en": "You can call her back later."
       }
      ],
-     "ja": "どこに？",
-     "en": "Where?"
+     "ja": "その帳簿はどこにあるの？",
+     "en": "Where's that ledger?"
     }
    ],
    "overlay": true,
@@ -8571,22 +8571,22 @@
      "do": "say",
      "speaker": "rin",
      "text": "鷺姐，我今天在上面看到老K。他把我的備份交給天穹的人了。",
-     "ja": "鷺さん、老Kも今日、上にいた。私のバックアップを、天穹のやつに渡してた。",
-     "en": "Egret, Old K was up there today, too. He gave my backup to Skydome."
+     "ja": "鷺さん、今日、上で老Kを見た。私のバックアップを、天穹の人に渡してたんだ。",
+     "en": "Egret, I saw Old K up there today. He gave my backup to Skydome."
     },
     {
      "do": "say",
      "speaker": "rin",
      "text": "他還叫他們不要跟我講。",
-     "ja": "私には言うなって。",
-     "en": "He told them not to let me find out."
+     "ja": "私には言うなって頼んでた。",
+     "en": "He asked them not to tell me."
     },
     {
      "do": "say",
      "speaker": "egret",
      "text": "……妳先不要跟他吵架，他說什麼也先不要相信。等我回去，我陪妳一起去問他。",
-     "ja": "……まだ怒鳴るんじゃない、信じるのもなしだ。あたしが戻ったら、一緒に聞きに行こう。",
-     "en": "...Don't yell at him yet. Don't believe him yet, either. Wait till I'm back. We'll go ask him together."
+     "ja": "……まだ喧嘩するんじゃないよ。何を言われても、まだ信じちゃだめだ。あたしが戻ったら、一緒に聞きに行こう。",
+     "en": "...Don't fight with him yet, and don't believe anything he says yet, either. Wait till I'm back and we'll go ask him together."
     }
    ],
    "overlay": true,
@@ -8611,8 +8611,8 @@
      "do": "say",
      "speaker": "egret",
      "text": "妳聲音聽起來怪怪的。……沒關係，等妳想講的時候再跟我講。",
-     "ja": "なんか声が変だよ。……いいよ、話したくなったら話して。",
-     "en": "You sound off. ...That's all right. Tell me when you feel like it."
+     "ja": "声がなんだか変だよ。……いいさ、話したくなったら話しな。",
+     "en": "You sound a little off. ...It's all right. Tell me when you feel like it."
     }
    ],
    "overlay": true,
@@ -8632,22 +8632,22 @@
      "do": "say",
      "speaker": "egret",
      "text": "下禮拜天妳來夾層找我，我在病房外面的櫃檯等妳。那三張紙也要記得帶來。",
-     "ja": "来週の日曜、中層の病棟の前の受付においで。あの三枚も持ってね。",
-     "en": "Next Sunday, meet me at the desk outside the mezzanine ward. Bring those three pages."
+     "ja": "来週の日曜、中層においで。病室の外の受付で待ってるよ。あの三枚の紙も忘れずにね。",
+     "en": "Come find me on the mezzanine next Sunday. I'll be at the desk outside the ward. Don't forget those three pages."
     },
     {
      "do": "say",
      "speaker": "rin",
      "text": "妳禮拜天不是都有事嗎？",
-     "ja": "日曜は用事があるんじゃないの？",
-     "en": "I thought you had plans on Sundays."
+     "ja": "日曜はいつも用事があるんじゃないの？",
+     "en": "Aren't you always busy on Sundays?"
     },
     {
      "do": "say",
      "speaker": "egret",
      "text": "我要看的人就在那裡。……我也想帶妳去給她看看。",
-     "ja": "あの人がいるのは、そこなんだ。……あんたを見せに連れてくよ。",
-     "en": "That's where she is. ...I want her to get a look at you."
+     "ja": "会いに行く相手が、そこにいるんだ。……あんたのことも、会わせたくてね。",
+     "en": "The person I go to see is there. ...I'd like her to meet you, too."
     },
     {
      "do": "choice",
@@ -8659,23 +8659,23 @@
        "text": "好，下禮拜天去病房找她。",
        "explanation": "確認後本章結束。",
        "target": "ch3_t_c23_agreed",
-       "ja": "次の日曜、まず病棟の外のカウンターへ行き、紹介を照合する。",
-       "en": "Next Sunday, first go to the ward's outer counter and check the referral.",
-       "explanation_ja": "確認後、本章は終わる。",
-       "explanation_en": "The chapter ends after you confirm."
+       "ja": "うん、来週の日曜に病室へ行く",
+       "en": "Okay, go see her at the ward next Sunday",
+       "explanation_ja": "返事をすると、この章は終わる。",
+       "explanation_en": "The chapter ends after you say yes."
       },
       {
        "id": "later",
        "text": "先等等，晚點再回她。",
        "explanation": "要答應的時候再打給她。",
-       "ja": "今はしまっておいて、後で確認する。",
-       "en": "Put it away for now and check back later.",
-       "explanation_ja": "後で通信をつないで確認できる。",
-       "explanation_en": "You can reconnect comms to confirm later."
+       "ja": "もう少し待って、後で返事する",
+       "en": "Not yet. Answer her later",
+       "explanation_ja": "約束する気になったら、また電話する。",
+       "explanation_en": "Call her again when you're ready to say yes."
       }
      ],
-     "ja": "あの人がいるのは、そこなんだ。……あんたを見せに連れてくよ。",
-     "en": "That's where she is. ...I want her to get a look at you."
+     "ja": "会いに行く相手が、そこにいるんだ。……あんたのことも、会わせたくてね。",
+     "en": "The person I go to see is there. ...I'd like her to meet you, too."
     }
    ],
    "overlay": true,
@@ -8701,22 +8701,22 @@
      "do": "say",
      "speaker": "rin",
      "text": "那我要穿什麼？",
-     "ja": "何着てけばいい？",
+     "ja": "じゃあ、何着ていけばいい？",
      "en": "What should I wear?"
     },
     {
      "do": "say",
      "speaker": "egret",
      "text": "穿什麼都好，不要濕濕的就好。",
-     "ja": "乾いたやつ。",
-     "en": "Something dry."
+     "ja": "何だっていいよ、びしょ濡れじゃなけりゃね。",
+     "en": "Anything you like, as long as it isn't soaking wet."
     },
     {
      "do": "say",
      "speaker": "lamp",
      "text": "下禮拜天，在病房外面的櫃檯。我幫妳記起來了。",
-     "ja": "来週の日曜、病棟の前の受付。メモしといたよ。",
-     "en": "Next Sunday, the desk outside the ward. Got it written down."
+     "ja": "来週の日曜、病室の外の受付。僕が覚えておくね。",
+     "en": "Next Sunday, at the desk outside the ward. I wrote it down for you."
     }
    ],
    "overlay": true,
@@ -8741,8 +8741,8 @@
      "do": "say",
      "speaker": "label",
      "text": "通訊器上記著：下禮拜天，夾層病房外面的櫃檯。",
-     "ja": "通信機の日付は次の日曜として記録：中層病棟の外カウンター。",
-     "en": "The comm's date is set to next Sunday: the mezzanine ward's outside counter."
+     "ja": "通信機に「来週の日曜、中層の病室の外の受付」と控えてある。",
+     "en": "There's a note on your comm: \"Next Sunday, the desk outside the mezzanine ward.\""
     }
    ],
    "when": {
@@ -10541,8 +10541,8 @@
      "speaker": "voice",
      "text": "再來一次，沒關係。",
      "time": 2.2,
-     "ja": "もう一度でいい。大丈夫。",
-     "en": "Try again, it's fine."
+     "ja": "もう一回。大丈夫だよ。",
+     "en": "One more time. It's okay."
     },
     {
      "kind": "line",
@@ -10550,14 +10550,14 @@
      "text": "歡迎回來。……沒事，妳在亭子裡。",
      "time": 1.8,
      "ja": "おかえり。……大丈夫、電話ボックスの中だよ。",
-     "en": "Welcome back. ...You're okay. You're in the booth."
+     "en": "Welcome back. ...It's okay, you're in the booth."
     },
     {
      "kind": "status",
      "text": "復原完成，復原費已從身上的信用點扣除。",
      "time": 1.6,
-     "ja": "復元完了。復元費用はクレジットから差し引かれました。",
-     "en": "Restoration complete. The restoration fee has been deducted from your credits."
+     "ja": "復元が完了しました。費用は手持ちのクレジットから引き落とされました。",
+     "en": "Restoration complete. The fee was taken from the credits you had on you."
     },
     {
      "kind": "card",
@@ -10574,15 +10574,15 @@
      "speaker": "lamp",
      "text": "歡迎回來。路我幫妳記著。",
      "time": 1.2,
-     "ja": "おかえり。道は僕が覚えてる。",
-     "en": "Welcome back. I've got your route."
+     "ja": "おかえり。道は僕が覚えてるから。",
+     "en": "Welcome back. I kept track of the way for you."
     },
     {
      "kind": "status",
      "text": "復原完成，復原費已結算。",
      "time": 1.0,
-     "ja": "復元完了。復元費用は精算済みです。",
-     "en": "Restoration complete. The restoration fee has been settled."
+     "ja": "復元が完了しました。費用は精算済みです。",
+     "en": "Restoration complete. The fee has been settled."
     },
     {
      "kind": "card",
@@ -10599,8 +10599,8 @@
      "speaker": "lamp",
      "text": "好，再來一次。",
      "time": 0.9,
-     "ja": "よし、もう一回。",
-     "en": "Okay. Again."
+     "ja": "うん、もう一回やろう。",
+     "en": "Okay, let's try again."
     },
     {
      "kind": "card",
