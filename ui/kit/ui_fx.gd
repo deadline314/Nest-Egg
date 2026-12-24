@@ -33,7 +33,7 @@ static func flowing() -> bool:
 	return on() and not calm() and Settings.get_light_quality() > LightQuality.Tier.LOW
 
 
-## 把一整頁換成目前的樣式：底換成會動的背景，選到的那一列由選取列畫。舊螢幕綠時什麼都不改。
+## 把一整頁換成目前的樣式：底換成會動的背景，選到的那一列由選取列畫。樣式是 green（舊螢幕綠）時什麼都不改。
 ## shade 是這一頁最底下那塊（page 的子節點）；opens 為 true 時順便播通電（不是經由 UiOverlay 打開的頁面）；wires 為 false 時不畫走線（地圖自己就是線，疊在一起會看錯路）。
 static func dress(page: Control, shade: ColorRect, opens := false, scene_blur := true, wires := true) -> UiSelector:
 	if not on():

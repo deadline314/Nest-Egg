@@ -1,6 +1,6 @@
 class_name UiStyle
 extends RefCounted
-## 介面的設計語言（NE-592，design/22-living-scenes/UI_SYSTEM.md）：舊螢幕綠、沒有框、層級靠字的大小。資料在 data/ui/ui_style.json。
+## 介面的設計語言（NE-592，design/22-living-scenes/UI_SYSTEM.md）：螢幕綠的字、紅紫漸層的選取（NE-611）、沒有框、層級靠字的大小。資料在 data/ui/ui_style.json。
 ## 檔案缺或欄位錯時記錄「檔案 位置：原因」並用下面的內建預設，遊戲照常運作。
 ## 全部介面共用的三種底也在這裡：暗暈（shade，壓在遊戲畫面上的字後面）、反白塊（block，選到的那一列與按鍵）、細線（line_box，分隔）。
 

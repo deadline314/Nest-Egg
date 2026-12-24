@@ -36,7 +36,7 @@ func _test_data() -> void:
 	var file: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(UiStyle.PATH))
 	var written := [Color(file["colors"]["accent"])]
 	for look: Dictionary in (file["looks"] as Dictionary).values():
-		written.append(Color((look["colors"] as Dictionary).get("accent", file["colors"]["accent"])))
+		written.append(Color((look.get("colors", {}) as Dictionary).get("accent", file["colors"]["accent"])))
 	check(UiStyle.color(&"accent") in written and UiStyle.color(&"danger") == Color("ff3a2f"), "the style file provides the main colour and the danger red")
 	UiStyle.override({"colors": {"accent": "not-a-colour", "ink": 7}, "shade": {"feather": -2, "alpha": 0.5}, "_origin": "test_ui_style_bad"})
 	check(UiStyle.color(&"accent") == Color("a8ffc8") and UiStyle.color(&"ink") == Color("eafff2"), "broken colours fall back to the built-in roles")
@@ -59,6 +59,8 @@ func _test_contrast() -> void:
 func _test_looks() -> void:
 	var looks: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(UiStyle.PATH))["looks"]
 	for look: String in looks:
+		if look == "green":
+			continue  # 沒有漸層；基本的對比由 _test_contrast 與共用主題檢查驗
 		UiStyle.override_look(look)
 		var menu := Typography.blend(UiStyle.color(&"panel").darkened(0.5), UiStyle.value("shade", "menu"), Color.WHITE)
 		for role: StringName in [&"ink", &"accent", &"muted", &"data"]:
@@ -74,6 +76,9 @@ func _test_looks() -> void:
 		check(Typography.contrast_ratio(UiStyle.color(&"panel"), UiStyle.color(&"accent")) >= Typography.MIN_CONTRAST, "%s: dark text reads on a key" % look)
 		_test_contrast()  # 戰鬥畫面上的字也用這套的顏色
 		check(UiStyle.color(&"danger") == Color("ff3a2f") and UiFx.on(), "%s keeps the danger red and turns the motion on" % look)
+	UiStyle.override_look("green")
+	_test_contrast()
+	check(UiStyle.color(&"accent") == Color("a8ffc8") and not UiFx.on(), "the old green can still be picked by name")
 	UiStyle.override_look("no_such_look")
 	check(UiStyle.color(&"accent") == Color("a8ffc8") and not UiFx.on(), "an unknown look falls back to the green")
 	UiStyle.override({})

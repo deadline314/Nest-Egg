@@ -1,7 +1,7 @@
 extends ScenarioBase
 ## 一次拍完所有選單（NE-611），看一套樣式是不是到處都一樣：暫停、背包、改裝、地圖、設定、商店、死亡、存檔，再加任務、圖鑑、結算、難度。
-## 用法：godot --path . res://tools/screenshot.tscn -- --out=<絕對資料夾> --scenario=ui_overview --ui-look=duet [--calm] [--low]
-## --calm 是「減少閃爍」開啟，--low 是低光影品質。
+## 用法：godot --path . res://tools/screenshot.tscn -- --out=<絕對資料夾> --scenario=ui_overview --ui-look=duet [--calm] [--low] [--big] [--language=en]
+## --calm 是「減少閃爍」開啟，--low 是低光影品質，--big 是文字放到最大。
 
 const LEVEL := "res://data/levels/ch1_street.tres"
 
@@ -12,6 +12,10 @@ func run() -> void:
 	Settings.set_reduce_flashes("--calm" in arguments)
 	if "--low" in arguments:
 		Settings.set_light_quality(LightQuality.Tier.LOW)
+	Settings.set_ui_text_scale(1.2 if "--big" in arguments else 1.0)
+	for argument in arguments:
+		if argument.begins_with("--language="):
+			Story.set_language(argument.trim_prefix("--language="))
 	GameState.start_new_run(GameState.difficulties[1])
 	Story.auto_skip = true
 	for flag: StringName in [&"ch1_prologue_exit", &"ch1_dinner_done", &"ch1_heard_brief"]:
@@ -32,7 +36,7 @@ func run() -> void:
 	await _shop()
 	await _prompts()
 	var death := DeathScreen.new()
-	death.setup(DefeatCodex.unlock(&"grunt_shot"), true)
+	death.setup(DefeatCodex.unlock(&"grunt_shot", Story.language), true)
 	await _shot(death, "death", 1.2)
 	level.queue_free()
 	await settle(4)
@@ -56,10 +60,10 @@ func _pause_pages() -> void:
 		pause._navigation.go_back()
 		await wait(0.2)
 	pause._open_settings()
-	for i in 6:
+	for i in 4:
 		await wait(0.6)
 		capture("settings_%d" % i)
-		if i < 5:
+		if i < 3:
 			pause._settings._tabs.current_tab = i + 1
 	pause._settings.close()
 	await wait(0.2)

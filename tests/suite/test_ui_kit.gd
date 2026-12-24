@@ -263,10 +263,10 @@ func _test_widgets() -> void:
 
 ## 每一套樣式的共用主題（NE-611）：選到的一列沒有框、字和底分得開；平常只有字；換樣式後主題跟著重建。
 func _test_theme() -> void:
-	for look: String in ["", "neon", "signal", "duet"]:
+	for look: String in ["green", "neon", "signal", "duet"]:
 		UiStyle.override_look(look)
 		var theme := UiKit.theme()
-		var what := look if look != "" else "舊螢幕綠"
+		var what := look
 		var chosen := theme.get_stylebox(&"focus", &"Button")
 		check(theme.get_color(&"font_focus_color", &"Button") == UiStyle.color(&"on") and theme.get_color(&"font_color", &"Button") == UiStyle.color(&"ink"), "%s：按鈕的字用這套樣式的顏色" % what)
 		var bar := chosen as StyleBoxFlat

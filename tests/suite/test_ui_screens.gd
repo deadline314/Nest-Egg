@@ -10,6 +10,7 @@ func frames(count: int) -> void:
 
 
 func run() -> void:
+	_test_volume_names()
 	await _test_game_boots_to_menu()
 	await _test_main_menu()
 	await _test_title_mixed_input()
@@ -374,6 +375,13 @@ func _test_codex() -> void:
 	DefeatCodex.restore_unlocked(previous_unlocks)
 	await frames(2)
 	Settings.set_ui_text_scale(previous_scale)
+
+
+## 每個音量滑桿的名稱與說明都要有三種語言（介面音量曾經漏翻，英文選單裡冒出中文）。
+func _test_volume_names() -> void:
+	for entry in Settings.AUDIO_BUSES:
+		var bus := String(entry["bus"]).to_lower()
+		check(SettingsScreen.COPY.has("audio_%s_label" % bus) and SettingsScreen.COPY.has("audio_%s_hint" % bus), "%s 音量有三種語言的名稱與說明" % bus)
 
 
 func _test_pause_info() -> void:
