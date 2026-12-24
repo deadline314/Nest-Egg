@@ -19,8 +19,8 @@ func run() -> void:
 	_place = _at
 	var layer := CanvasLayer.new(); layer.layer = 120; add_child(layer)
 	_veil.color = Color.BLACK; _veil.set_anchors_preset(Control.PRESET_FULL_RECT); layer.add_child(_veil)
-	_note.position = Vector2(36, 652); _note.add_theme_font_size_override(&"font_size", 20)
-	_note.add_theme_color_override(&"font_outline_color", Color(0.05, 0.02, 0.04)); _note.add_theme_constant_override(&"outline_size", 5)
+	_note.position = Vector2(24, 318); _note.add_theme_font_size_override(&"font_size", 12)
+	_note.add_theme_color_override(&"font_outline_color", Color(0.05, 0.02, 0.04)); _note.add_theme_constant_override(&"outline_size", 4)
 	layer.add_child(_note)
 	await _enter()
 	Progression.reset_run()
@@ -36,12 +36,14 @@ func run() -> void:
 	await _bag(&"buy")
 	_say("裝上龍息口")
 	a = _put("grunt", 5.0)
-	await wait(0.35); await _shoot(a); await wait(2.4); a.queue_free()
-	await _bag(&"upgrade")
-	await _bag(&"upgrade")
-	_say("第三級：會停下來拍火，盾擋不住火")
-	a = _put("grunt", 4.5); var b := _put("collector_shield", 6.6)
-	await wait(0.35); await _shoot(a); await wait(0.45); await _shoot(b); await wait(1.9); a.queue_free(); b.queue_free()
+	await wait(0.35); await _shoot(a); await wait(1.8); a.queue_free()
+	await _bag(&"upgrade", 2)
+	_say("第三級：會停下來拍火")
+	a = _put("grunt", 5.0)
+	await wait(0.3); await _shoot(a); await wait(2.0); a.queue_free()
+	_say("第三級：盾擋不住火")
+	a = _put("collector_shield", 5.0)
+	await wait(0.3); await _shoot(a); await wait(1.6); a.queue_free()
 	await _bag(&"refund")
 	_say("存檔、離開")
 	var file := FileAccess.open(SAVE, FileAccess.WRITE)
@@ -59,7 +61,7 @@ func run() -> void:
 	_say("讀檔回來，還裝著")
 	await _fade(0.0)
 	a = _put("grunt", 5.0)
-	await wait(0.35); await _shoot(a); await wait(1.8)
+	await wait(0.35); await _shoot(a); await wait(1.5)
 	await _fade(1.0)
 	print("REEL end %d credits=%d" % [Engine.get_process_frames(), Progression.credits])
 	AimInput.set_virtual_gamepad(player, false)
@@ -107,7 +109,7 @@ func _shoot(foe: Enemy) -> void:
 
 
 ## 打開背包，走到零件那一列，按下去，關上。
-func _bag(act: StringName) -> void:
+func _bag(act: StringName, times := 1) -> void:
 	_note.text = ""
 	Music.set_process(false)
 	for e in get_tree().get_nodes_in_group(&"enemies"): e.queue_free()
@@ -117,15 +119,16 @@ func _bag(act: StringName) -> void:
 	bag.open()
 	bag.select_tab(bag.page_index(UpgradesPage))
 	var page: UpgradesPage = bag._pages[bag.page_index(UpgradesPage)]
+	await wait(0.15)
 	for i in page._entries.size():
 		if page._entries[i].id == StringName("part:%s:%s" % [DRAGON, act]): page._select(i)
-	await wait(0.8)
-	print("REEL %s swap=%s before=%d" % [act, PartShop.swap_block(player), Progression.credits])
-	Input.action_press(&"ui_accept"); var press := InputEventAction.new(); press.action = &"ui_accept"; press.pressed = true
-	Input.parse_input_event(press)
-	await settle(3)
-	Input.action_release(&"ui_accept")
+	for i in times:
+		await wait(0.55)
+		var press := InputEventAction.new(); press.action = &"ui_accept"; press.pressed = true
+		Input.parse_input_event(press)
+		await settle(2)
+		Input.action_release(&"ui_accept")
 	await wait(0.6)
-	print("REEL %s after=%d level=%d" % [act, Progression.credits, Progression.parts.level(DRAGON)])
+	print("REEL %s credits=%d level=%d" % [act, Progression.credits, Progression.parts.level(DRAGON)])
 	bag.close(); level.hud.visible = false
 	await wait(0.25)

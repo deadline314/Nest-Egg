@@ -12,6 +12,8 @@ const STOP_SCALE: Array[float] = [1.0, 0.5, 0.25, 0.0]
 const FORGET := 6.0
 ## 最後這幾秒火越燒越小。
 const FADE := 1.0
+## 身上的火多大：看得到人在做什麼。
+const FLAME := 0.45
 const MACHINE_MATERIALS: Array[StringName] = [&"metal", &"glass"]
 
 ## 不會停下來（頭目）。
@@ -75,7 +77,7 @@ func tick(delta: float) -> void:
 		if kind == HitStatusData.Kind.BURN:
 			if _fire == null:
 				_fire = FireFx.attach(_host)
-			_fire.cling(_box.contact_bounds(), _host.get(&"velocity"), clampf(now["left"] / FADE, 0.0, 1.0), _rig)
+			_fire.cling(_box.contact_bounds(), _host.get(&"velocity"), FLAME * clampf(now["left"] / FADE, 0.0, 1.0), _rig)
 		if now["left"] <= 0.0:
 			_kinds.erase(kind)
 		if now["due"] >= 0.999:

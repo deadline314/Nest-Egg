@@ -90,14 +90,17 @@ func _part_entry_for(weapon: WeaponData, part: PartData, act: StringName) -> Inv
 	match act:
 		&"buy":
 			entry.action_label = Labels.get_text(&"part_buy")
+			entry.subtitle = "¥%d" % shown.credits
 			entry.action_hint = _price_text(shown.price())
 		&"upgrade":
 			entry.action_label = Labels.get_text(&"part_upgrade") % (level + 1)
+			entry.subtitle = entry.action_label
 			entry.action_hint = _price_text(shown.price())
 		&"fit":
 			entry.action_label = Labels.get_text(&"part_remove" if worn else &"part_fit")
 		&"refund":
 			entry.action_label = Labels.get_text(&"part_refund")
+			entry.subtitle = entry.action_label
 			entry.action_hint = Labels.get_text(&"part_back") % _price_text(parts.paid(part.id, 1))
 	if not reason.is_empty():
 		entry.action_hint = reason

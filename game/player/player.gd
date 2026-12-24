@@ -140,7 +140,7 @@ var _dash_cooldown_left := 0.0
 var _air_dash_used := false
 var _air_jump_used := false
 var _fire_cooldown_left := 0.0
-const SPIT_TIME := 0.12
+const SPIT_TIME := 0.07
 const SPIT_REACH := 58.0
 var _spit_left := 0.0
 var _spit: FireFx

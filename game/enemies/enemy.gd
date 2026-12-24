@@ -156,6 +156,11 @@ var _status: StatusEffects
 ## 著火停下來拍火：還剩幾秒、總共幾秒，以及那個動作。
 var _pat_left := 0.0
 var _pat_time := 1.0
+## 還沒開始的停頓：幾秒、站穩後再等多久、是不是拍火。
+var _stop_due := 0.0
+var _stop_wait := 0.0
+var _stop_pats := false
+const STOP_DELAY := 0.25
 const PAT_POSE := &"burning.pat"
 var hurtbox: Hurtbox
 var contact: ContactHitbox
@@ -989,6 +994,10 @@ func _physics_process(delta: float) -> void:
 		_status.tick(delta)
 		if _dying:
 			return
+	if _stop_due > 0.0 and _stun_left <= 0.0 and not _flight.active:
+		_stop_wait -= delta
+		if _stop_wait <= 0.0 and _flinch_left <= 0.0:
+			_begin_stop()
 	_flight.tick(delta)
 	if data.uses_gravity and not is_on_floor():
 		velocity.y = minf(velocity.y + _gravity * delta, MAX_FALL_SPEED)
@@ -1344,14 +1353,20 @@ func status_effects() -> StatusEffects:
 	return _status
 
 
-## 停下來：手上的動作暫停幾秒，之後從原處繼續（和畏縮同一種停）；著火的人這段時間在拍火。
+## 停下來：中彈的反應做完、站穩了才開始（_begin_stop）。
 func _on_status_stop(kind: HitStatusData.Kind, seconds: float) -> void:
-	if _flight.active or _stun_left > 0.0:
-		return
-	_flinch_left = maxf(_flinch_left, seconds)
-	if kind == HitStatusData.Kind.BURN and rig != null:
-		_pat_time = seconds
-		_pat_left = seconds
+	_stop_due = seconds
+	_stop_wait = STOP_DELAY
+	_stop_pats = kind == HitStatusData.Kind.BURN and rig != null
+
+
+## 手上的動作暫停幾秒，之後從原處繼續（和畏縮同一種停）；著火的人這段時間在拍火。
+func _begin_stop() -> void:
+	_flinch_left = _stop_due
+	if _stop_pats:
+		_pat_time = _stop_due
+		_pat_left = _stop_due
+	_stop_due = 0.0
 
 
 ## 反應接手之前：手上的動作收掉、停頓歸零。回傳原本還要站不穩幾秒，由反應接著演完。
