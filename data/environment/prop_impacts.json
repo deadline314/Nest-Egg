@@ -1,7 +1,7 @@
 {
  "_說明": "擺設打起來會怎樣（BG-146，PropImpact）。擺設資料的 impacts 寫是哪幾種，這裡寫每一種全遊戲共用的樣子。hits：打幾下破；hole：每一下破的洞多大（世界像素，0＝不破洞）；pile：打破以後腳邊留下哪一堆；chips：掉幾塊；colors：碎塊顏色；noise：聲響多大（附近的居民會轉頭）；lure_*：附近沒察覺的敵人走過來看幾秒；cooldown：幾秒內不重複；idle：平常自己動，兩次之間最短與最長幾秒（PropLife 一次只挑一件）；dent：布凹多深。",
  "kinds": {
-  "arc": {"sound": "arc_discharge", "volume": -9, "idle_volume": -21, "cooldown": 0.7, "idle": [2.6, 7.5], "reach": 70, "light": 3.2, "light_radius": 135},
+  "arc": {"sound": "arc_discharge", "volume": -9, "idle_volume": -21, "cooldown": 1.2, "idle": [2.6, 7.5], "reach": 70, "light": 3.2, "light_radius": 135},
   "cloth": {"sound": "brush_cloth", "volume": -7, "hole": 1.1, "dent": 5.0},
   "swing": {"sound": "brush_chain", "volume": -13, "cooldown": 0.5, "idle": [5, 12]},
   "screen": {"sound": "ch2_radio_static", "break_sound": "glass_break", "volume": -12, "hits": 2, "hole": 6.5, "idle": [6, 16]},

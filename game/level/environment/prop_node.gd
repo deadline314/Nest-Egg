@@ -445,7 +445,7 @@ func lit_by_arc(strength: float) -> void:
 		_arc_tween.kill()
 	_sprite.self_modulate = Color.WHITE.lerp(ARC_LIT, strength)
 	_arc_tween = create_tween()
-	_arc_tween.tween_property(_sprite, ^"self_modulate", Color.WHITE, 0.16).set_ease(Tween.EASE_OUT)
+	_arc_tween.tween_property(_sprite, ^"self_modulate", Color.WHITE, 0.26).set_ease(Tween.EASE_OUT)
 
 
 ## 第幾台螢幕花掉多少（0～1，負的＝黑掉），以及哪幾台已經壞了（位元）。
@@ -463,6 +463,15 @@ func flutter(depth: float, seconds: float) -> void:
 	_surge_tween = create_tween()
 	for step: Array in [[1.0 - depth, 0.12], [0.9, 0.2], [1.0 - depth * 0.6, 0.18], [1.0, 0.5]]:
 		_surge_tween.tween_property(self, ^"_surge", step[0], seconds * float(step[1]))
+
+
+## 電被打掉了：全暗 hold 秒，再花 back 秒慢慢亮回來。
+func go_dark(hold: float, back: float) -> void:
+	if _surge_tween != null:
+		_surge_tween.kill()
+	_surge = 0.0
+	_surge_tween = create_tween()
+	_surge_tween.tween_property(self, ^"_surge", 1.0, back).set_delay(hold)
 
 
 ## 吊繩斷了（PropImpact）：不再隨風擺動。

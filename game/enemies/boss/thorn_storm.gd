@@ -48,6 +48,11 @@ var _time := -1.0
 var _done := true
 var _throw_t := 0.0
 var _anim := 0.0
+## 線圈塔下一次跳電還有幾秒：召雷時從一秒兩下愈跳愈密。
+var _crackle := 0.0
+const CRACKLE := Vector2(0.55, 0.1)
+## 減少閃光時不變密，固定隔這麼久慢慢亮一次。
+const CALM_CRACKLE := 1.1
 var _keys_velocity := Vector2.ZERO
 var _keys_falling := false
 
@@ -282,6 +287,7 @@ func _process(delta: float) -> void:
 			lamp.supply = 0.0 if lamp in _dead_lamps else _lamp_supply()
 	if is_instance_valid(_coil):
 		_coil.supply = 0.0 if blackout else 1.0 + 0.7 * _dim
+	_crackle_coil(delta)
 	_update_hum()
 	_move_keys(delta)
 	queue_redraw()
@@ -298,6 +304,19 @@ func cut_farthest_lamp(x: float) -> Vector2:
 		return Vector2.INF
 	_dead_lamps.append(farthest)
 	return farthest.to_global(farthest.data.size * Vector2(0.5, 0.1))
+
+
+func _crackle_coil(delta: float) -> void:
+	if not _dimming or blackout or not is_instance_valid(_coil):
+		return
+	_crackle -= delta
+	if _crackle > 0.0:
+		return
+	var urge := clampf(_time / _seconds, 0.0, 1.0) if _time >= 0.0 else 0.0
+	_crackle = CALM_CRACKLE if Settings.get_reduce_flashes() else lerpf(CRACKLE.x, CRACKLE.y, urge) * randf_range(0.7, 1.3)
+	var impact := _coil.get_node_or_null(^"PropImpact") as PropImpact
+	if impact != null:
+		impact.crackle()
 
 
 func _lamp_supply() -> float:

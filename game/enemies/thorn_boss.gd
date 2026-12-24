@@ -926,6 +926,7 @@ func _roof_goes_dark() -> void:
 	if dark.active:
 		return
 	storm.blackout = true
+	antennas.live = false
 	dark.begin()
 
 
@@ -1353,6 +1354,7 @@ func _light_the_roof() -> void:
 	dark.finish()
 	if storm != null:
 		storm.blackout = false
+		antennas.live = true
 
 
 func _report() -> void:

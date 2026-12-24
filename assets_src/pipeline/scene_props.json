@@ -7692,34 +7692,21 @@
    "scene": "broadcast_roof",
    "seed": 2955,
    "fit": "meters",
-   "glow": [
-    {
-     "hue": [
-      190,
-      260
-     ],
-     "smin": 0.1,
-     "vmin": 0.85,
-     "soft": 1.5
-    }
-   ],
    "data": {
-    "flicker": 0.4,
-    "glow_life": true,
     "light_color": "Color(0.7, 0.85, 1.0, 1)",
-    "light_radius": 56,
-    "light_energy": 0.8
+    "light_radius": 30,
+    "light_energy": 0.45
    },
    "texture_scale": 10,
-   "prompt": "A grey outdoor electrical junction box on a post seen from the front: its door half torn off and hanging by one hinge, inside a tangle of wires with a bright blue-white electric spark crackling, burnt black marks, a warning sticker with a lightning bolt, rain drops, proportions about four wide to five tall.",
+   "prompt": "A grey outdoor electrical junction box on a post seen from the front: its door half torn off and hanging by one hinge, inside a tangle of dark cut wires with bare copper ends and small black terminal blocks (no sparks: the game draws them), burnt black marks, a warning sticker with a lightning bolt, rain drops, proportions about four wide to five tall.",
    "anchor": {
     "size": [
      28.8,
      36.0
     ],
     "light_offset": [
-     15.8,
-     16.2
+     18.4,
+     11.0
     ]
    },
    "height_m": 1.2,

@@ -168,6 +168,10 @@ static func _check_living(suite: TestSuite, level: Level) -> void:
 	mast.stir()
 	suite.check(arcs.alive_count() > before and not mast.can_stir(Rect2(at, Vector2(10.0, 10.0))), "the live metal arcs by itself, then rests for a while")
 	mast._stir_at = 0
+	before = arcs.alive_count()
+	mast.struck(at, ALONG, true, true)
+	suite.check(arcs.alive_count() > before and mast._prop._surge == 0.0 and not mast.can_stir(Rect2(at, Vector2(10.0, 10.0))), "cutting it lets the charge out: it goes dark and stays quiet for a moment")
+	mast._stir_at = 0
 	mast._prop.supply = 0.0
 	suite.check(not mast.can_stir(Rect2(at, Vector2(10.0, 10.0))), "nothing arcs while the power is out")
 	mast._prop.free()

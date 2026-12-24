@@ -17,6 +17,7 @@ var has_key := false
 var box: BossHoldPoint
 
 var _boss: ThornBoss
+var _place: PropNode
 var _locked: WorldPrompt
 ## 屋頂停電了：箱子不再冒火花，手伸得進去。
 var _dead := false
@@ -42,6 +43,7 @@ func setup(boss: ThornBoss, hooks: Dictionary) -> bool:
 	if place == null:
 		push_warning("[ThornDisconnect] 這裡沒有 data/bosses/%s.json 的 hooks.box_prop「%s」，不能用斷線結束這一場" % [boss.data.id, prop_id])  # 試招用的空場地
 		return false
+	_place = place
 	global_position = Vector2(place.to_global(place.data.size * 0.5).x, _boss.spawn_floor())
 	box = BossHoldPoint.new()
 	box.setup(float(hooks.get("box_hold", 1.5)), _text("open"), "prop")
@@ -66,6 +68,8 @@ func setup(boss: ThornBoss, hooks: Dictionary) -> bool:
 
 func set_dead(dead: bool) -> void:
 	_dead = dead
+	if is_instance_valid(_place):
+		_place.supply = 0.0 if dead else 1.0
 	_lamps.queue_redraw()
 
 

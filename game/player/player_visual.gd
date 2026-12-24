@@ -433,6 +433,13 @@ func notify_melee_swing(trail: Dictionary, swing_facing: int, direction := Vecto
 		_combat_fx().show_now()
 
 
+## 正在揮的那把武器現在在哪：[看得到的刃尖, 柄尾]（世界座標）；沒在揮就是空的。電往刀上跳用。
+func swinging_blade() -> PackedVector2Array:
+	if _melee_held == null or not player.melee.is_swinging():
+		return PackedVector2Array()
+	return PackedVector2Array([_melee_held.drawn_tip(), _melee_held.guard_from()])
+
+
 ## 刀打到東西（NE-597）：grip 是命中材質的 melee 設定。硬的把刀彈回來，軟的咬住刀、拖一下才劃過去。
 func notify_melee_struck(grip: Dictionary) -> void:
 	if _input.melee_flow:

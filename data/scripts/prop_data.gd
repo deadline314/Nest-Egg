@@ -114,6 +114,8 @@ const DRIP_HEIGHT_MAX := 8.0
 @export var arc_from: Vector2 = Vector2(0.5, 0.0)
 ## 電弧平常會落在自己身上的哪幾點（貼圖上的比例）；空的就沿著桿子往下跳一小段。
 @export var arc_to := PackedVector2Array()
+## 跳電時照亮四周與自己多少（1＝照深色的鋼架）；淺色的箱子要調低，不然整件變成一片白。
+@export_range(0.0, 1.0) var arc_light := 1.0
 ## 哪一塊是玻璃（impacts 有 glass；貼圖 0～1 的範圍）：打在上面裂開，打在外面的是框。預設整張。
 @export var glass_region: Rect2 = Rect2(0.0, 0.0, 1.0, 1.0)
 ## 一台一台的螢幕（impacts 有 screen；貼圖 0～1 的範圍，最多 8 台）：打到哪一台就壞哪一台。不寫＝整張是一台。

@@ -241,8 +241,8 @@ static func paint_beam(item: CanvasItem, from: Vector2, to: Vector2, tint: Color
 		item.draw_primitive(_paint_quad, _paint_tint, _paint_uv)
 
 
-## 給自己管理電弧壽命的節點用（Fx 的電弧池）；規則同 paint_beam，amount 是亮度 0～1。
-static func paint_arc(item: CanvasItem, from: Vector2, to: Vector2, amount: float, color: Color, spread := ARC_HALF) -> void:
+## 給自己管理電弧壽命的節點用（Fx 的電弧池）；規則同 paint_beam，amount 是亮度 0～1。shape 大於 0 就固定成那一種形狀，0 是自己一直換。
+static func paint_arc(item: CanvasItem, from: Vector2, to: Vector2, amount: float, color: Color, spread := ARC_HALF, shape := 0) -> void:
 	var length := from.distance_to(to)
 	if length < 1.0 or amount <= 0.0:
 		return
@@ -251,10 +251,11 @@ static func paint_arc(item: CanvasItem, from: Vector2, to: Vector2, amount: floa
 	_paint_quad[1] = to + side
 	_paint_quad[2] = to - side
 	_paint_quad[3] = from - side
-	_paint_uv[0] = Vector2(ARC_BASE, -1.0)
-	_paint_uv[1] = Vector2(ARC_BASE + length, -1.0)
-	_paint_uv[2] = Vector2(ARC_BASE + length, 1.0)
-	_paint_uv[3] = Vector2(ARC_BASE, 1.0)
+	var pin := shape * 4.0
+	_paint_uv[0] = Vector2(ARC_BASE, pin - 1.0)
+	_paint_uv[1] = Vector2(ARC_BASE + length, pin - 1.0)
+	_paint_uv[2] = Vector2(ARC_BASE + length, pin + 1.0)
+	_paint_uv[3] = Vector2(ARC_BASE, pin + 1.0)
 	_paint_tint[0] = Color(color, floorf(length) + clampf(amount, 0.0, 0.99))
 	item.draw_primitive(_paint_quad, _paint_tint, _paint_uv)
 

@@ -4,7 +4,7 @@ render_mode unshaded, blend_premul_alpha;
 // 每一塊用 UV.x 的範圍分種類（TelegraphFx 寫入）：0～8000 光束（x＝離槍口的像素，y＝-1～1）、
 // 10000 附近是槍口充能、17000 附近是雷射落點、20000 附近是反光（都減掉基準後是 -1～1 的局部座標）。COLOR.rgb 是顏色，COLOR.a 是鎖定的程度 0～1；
 // 光束的 COLOR.a 加 2 表示會傷人的高能光束。
-// 30000 起是電弧、40000 起是地面、50000 起是火焰：減掉基準後 x＝離起點的像素；COLOR.a 的整數部分是全長（像素），小數是強度。
+// 30000 起是電弧、40000 起是地面、50000 起是火焰：減掉基準後 x＝離起點的像素；COLOR.a 的整數部分是全長（像素），小數是強度。電弧的 UV.y 可以加上 4 的倍數，指定固定的形狀（TelegraphFx.paint_arc 的 shape）。
 // 60000 附近是刀光、70000 附近是震波、80000 附近是能量護罩：減掉基準再除以 1000 是 -1～1 的局部座標（放大才不會損失精度）。
 
 const float DOT = 10000.0;
@@ -163,13 +163,15 @@ void fragment() {
 		float total = max(1.0, floor(tint.a));
 		float amount = fract(tint.a);
 		if (UV.x < 35000.0) {
-			// 電弧：每秒換 18 次路徑，兩端釘住；越強分岔越多。
+			// 電弧：每秒換 18 次路徑（指定形狀的不換），兩端釘住；越強分岔越多，弱到只剩餘光時不再白熱。
 			float x = UV.x - ARC;
 			float u = clamp(x / total, 0.0, 1.0);
 			float ends = min(x, total - x);
 			float pin = min(1.0, ends / min(14.0, total * 0.35));
 			float taper = smoothstep(0.0, min(5.0, total * 0.3), ends);
-			float beat = floor(TIME * 18.0);
+			float shape = round(UV.y * 0.25);
+			float y = UV.y - shape * 4.0;
+			float beat = shape > 0.5 ? shape : floor(TIME * 18.0);
 			vec4 glow = vec4(0.0);
 			for (int i = 0; i < 3; i++) {
 				float fi = float(i);
@@ -181,14 +183,14 @@ void fragment() {
 				// 長的（落雷）另外有大的轉折，不會從天上直直一條下來。
 				path += (noise(vec2(x * 0.026, seed + 21.0)) - 0.5) * 1.3 * smoothstep(110.0, 220.0, total);
 				path = clamp(path, -0.85, 0.85);
-				float d = abs(UV.y - path * pin * (0.75 + 0.25 * fi)) * 13.0;
+				float d = abs(y - path * pin * (0.75 + 0.25 * fi)) * 13.0;
 				float gap = fi < 0.5 ? 1.0 : smoothstep(0.45, 0.6, noise(vec2(x * 0.05, seed + 8.0)));
 				// 每一段粗細亮暗都不同：電流擠過去的地方才白熱，其他只剩一絲，看起來才不是一條發光的管子。
 				float surge = 0.25 + 1.1 * smoothstep(0.3, 0.75, noise(vec2(x * 0.14 + 3.0, seed + 12.0)));
 				glow.a += exp(-d * d * mix(9.0, 3.6, surge * 0.75) / (0.15 + 0.85 * taper)) * taper * gap * surge * (fi < 0.5 ? 1.0 : 0.4);
 				glow.r += exp(-d * d * 0.22) * taper * gap * surge * (fi < 0.5 ? 0.2 : 0.07);
 			}
-			light = (color * (glow.a * 1.1 + glow.r) + vec3(0.9, 0.97, 1.0) * glow.a * 0.55 * flash) * (0.25 + 0.95 * amount);
+			light = (color * (glow.a * 1.1 + glow.r) + vec3(0.9, 0.97, 1.0) * glow.a * 0.55 * flash * smoothstep(0.05, 0.4, amount)) * (0.25 * smoothstep(0.0, 0.35, amount) + 0.95 * amount);
 			cover = clamp(glow.a * 0.5 * amount, 0.0, 1.0);
 		} else if (UV.x < 45000.0) {
 			// 地面：打擊會落到的範圍先震起來。碎石一跳一跳，薄薄一層灰貼著地面翻滾；兩端的碎石最密、裂縫最亮，範圍一眼看得到。y＝0 在地面、1 在頂。

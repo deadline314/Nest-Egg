@@ -21,6 +21,9 @@ const FALL_TIME := 0.22
 const LATCH_GLOW := Color(1.15, 0.56, 0.16)
 ## 立著的那支招電：桿身上隔幾秒自己跳一下，只是看的（BG-151）。
 const CRACKLE := Vector2(1.3, 3.4)
+## 縮著的只有尖端偶爾跳一小下；被打到以後靜幾秒。
+const IDLE_CRACKLE := Vector2(3.0, 8.0)
+const QUIET := 1.4
 
 var _feet := PackedVector2Array()
 var _raised: Array[bool] = []
@@ -29,6 +32,8 @@ var _shake := PackedFloat32Array()
 var _crackle := PackedFloat32Array()
 var _latches: Array[Hurtbox] = []
 var _anim := 0.0
+## 屋頂還有電（ThornBoss 停電時關掉）。
+var live := true
 var _fx: TelegraphFx
 
 
@@ -56,8 +61,12 @@ func setup(boss: ThornBoss, hooks: Dictionary, floor_y: float) -> void:
 		add_child(own)
 		own.setup(1000, 0.0)
 		own.floor_health = 1
-		own.damaged.connect(func(_info: DamageInfo) -> void:
+		own.damaged.connect(func(info: DamageInfo) -> void:
 			own.heal(own.max_health)
+			if info.environmental:   # 旁邊排氣口的蒸汽會一直燙到卡榫，天線會自己升升降降
+				return
+			PropImpact.shed(self, latch_point(index), info.knockback.normalized() if info.knockback != Vector2.ZERO else Vector2.UP)
+			_crackle[index] = QUIET
 			set_raised(index, not _raised[index]))
 		var latch := Hurtbox.new()
 		add_child(latch)
@@ -130,12 +139,13 @@ func _process(delta: float) -> void:
 				_shake[i] = 1.0
 				Sfx.play(&"parry" if _raised[i] else &"land_metal", -6.0, 0.0, 0, 0.8)
 		_shake[i] = move_toward(_shake[i], 0.0, delta * 2.2)
-		if _raised[i] and _extend[i] >= 1.0:
+		if live and is_equal_approx(_extend[i], goal):
 			_crackle[i] -= delta
 			if _crackle[i] <= 0.0:
-				_crackle[i] = randf_range(CRACKLE.x, CRACKLE.y)
-				var at := tip(i).lerp(latch_point(i), randf() * 0.8)   # 尖端常在畫面外
-				PropImpact.strike(at, PropImpact.down_the_pole(at), 0.6)
+				var gap := CRACKLE if _raised[i] else IDLE_CRACKLE
+				_crackle[i] = randf_range(gap.x, gap.y)
+				var at := tip(i).lerp(latch_point(i), randf() * 0.8) if _raised[i] else tip(i)   # 立著的尖端常在畫面外
+				PropImpact.strike(at, PropImpact.down_the_pole(at), 0.6 if _raised[i] else 0.35)
 	queue_redraw()
 
 

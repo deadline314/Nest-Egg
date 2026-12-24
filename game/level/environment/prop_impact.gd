@@ -25,6 +25,11 @@ const MARK_APART := 7.0
 const ARC_COLOR := Color(0.62, 0.8, 1.0)
 const ARC_HOME := 0.55
 const ARC_AGAIN := 0.09
+## 被打到以後暗多久、多久才恢復；刀離帶電的地方多遠以內電會跳上去（像素）。
+const ARC_DARK := 0.5
+const ARC_BACK := 0.7
+const BLADE_REACH := 36.0
+const BLADE_AGAIN := 0.035
 ## 同時有別種反應的擺設（有燈的攤車），子彈離燈這麼近才算打中燈。
 const LIGHT_REACH := 13.0
 ## 掉在地上的碎片最多幾塊。
@@ -181,7 +186,11 @@ func struck(at: Vector2, along: Vector2, by_player := true, wide := false) -> vo
 			&"steam": _vent(at)
 			&"hang": _drop(along)
 			&"puddle": pass
-			&"arc": _discharge(true)
+			&"arc":
+				if _discharge(true):
+					shed(_prop, _prop.to_global(data.arc_from * data.size) if not wide else at.clamp(_prop.global_position, _prop.global_position + data.size), along)
+					_prop.go_dark(ARC_DARK, ARC_BACK)
+					_stir_at = Time.get_ticks_msec() + int((ARC_DARK + ARC_BACK) * 1000.0)
 			&"cloth": _dent(at, along)
 			&"swing": _creak()
 			&"screen": _scramble(at)
@@ -479,32 +488,44 @@ func stir() -> void:
 					_play_glitch(screen, [[0.7, 0.05], [0.0, 0.12]])
 
 
-## 跳一次電。平常多半跳回自己身上，偶爾跳到旁邊的金屬；被打到就提早放電，一定往旁邊跳。
-func _discharge(struck_now: bool) -> void:
+## 跳一次電。平常多半跳回自己身上，偶爾跳到旁邊的金屬；被打到就提早放電，一定往旁邊跳。有沒有真的跳。
+func _discharge(struck_now: bool) -> bool:
 	if _prop.supply <= 0.0 or (struck_now and not _take(&"arc")):
-		return  # 停電了就沒有電可以跳
+		return false  # 停電了就沒有電可以跳
 	var s := spec(&"arc")
 	var tip := _prop.to_global(data.arc_from * data.size)
 	Sfx.play_named(StringName(str(s.get("sound", "zap"))), float(s.get("volume", -8.0)) if struck_now else _faint(tip, float(s.get("idle_volume", -20.0))))
 	var next := _jump(tip, struck_now or randf() > ARC_HOME, 1.0)
 	if Settings.get_reduce_flashes():
-		return
-	# 真的電弧會在同一條路附近再打一兩下，每一下形狀都不同。
+		return true
+	# 真的電弧會在同一條路附近再打一兩下，每一下形狀都不同；光只在第一下亮，畫面才不會連閃。
 	var tween := create_tween()
 	for i in 2 if struck_now else 1:
 		tween.tween_interval(ARC_AGAIN * randf_range(0.7, 1.5))
-		tween.tween_callback(_strike_lit.bind(tip, next, 0.6))
+		tween.tween_callback(strike.bind(tip, next, 0.0))
+	return true
 
 
 func _jump(tip: Vector2, outward: bool, strength: float) -> Vector2:
 	var to := _nearest_metal(tip) if outward else Vector2.INF
 	if not to.is_finite():
-		to = down_the_pole(tip) if data.arc_to.is_empty() else _prop.to_global(data.arc_to[randi() % data.arc_to.size()] * data.size)
+		to = _own_metal(tip)
 	_strike_lit(tip, to, strength)
 	return to
 
 
+func _own_metal(tip: Vector2) -> Vector2:
+	return down_the_pole(tip) if data.arc_to.is_empty() else _prop.to_global(data.arc_to[randi() % data.arc_to.size()] * data.size)
+
+
+## 快要放電了：在自己身上小小跳一下，由召雷的人愈叫愈密。這麼密的時候不打光，免得整片畫面跟著閃。
+func crackle() -> void:
+	var tip := _prop.to_global(data.arc_from * data.size)
+	Fx.arc(tip, _own_metal(tip), ARC_COLOR, 0.1, 2.0, 0.2, 2)
+
+
 func _strike_lit(tip: Vector2, to: Vector2, strength: float) -> void:
+	strength *= data.arc_light
 	strike(tip, to, strength)
 	_prop.lit_by_arc(strength)
 
@@ -514,15 +535,43 @@ static func down_the_pole(tip: Vector2) -> Vector2:
 	return tip + Vector2(randf_range(-5.0, 5.0), randf_range(11.0, 22.0))
 
 
-## 一下電弧，照亮四周；棘的天線也用這個。
+## 帶電的東西被打到：火花往打的方向噴；近戰的話，刀掃過旁邊的那幾格電跳到刀上、順著刀跑到柄。棘的天線也用這個。
+## 判定比刀先到，所以要等刀過來才跳；減少閃光時電弧會停在原地慢慢退，刀早就走了，所以不跳。
+static func shed(from: Node2D, at: Vector2, along: Vector2) -> void:
+	Fx.sparks(at, ARC_COLOR, 7, 190.0, 0.4, along, 0.7)
+	var player := from.get_tree().get_first_node_in_group(&"player") as Player
+	if player == null or Settings.get_reduce_flashes():
+		return
+	_onto_blade(player, at)
+	var tween := player.create_tween()
+	for i in 3:
+		tween.tween_interval(BLADE_AGAIN)
+		tween.tween_callback(_onto_blade.bind(player, at))
+
+
+static func _onto_blade(player: Player, at: Vector2) -> void:
+	var blade: PackedVector2Array = player._visual.swinging_blade()
+	if blade.is_empty():
+		return
+	var near := Geometry2D.get_closest_point_to_segment(at, blade[0], blade[1])
+	# 最近的是柄那一頭，表示刀還沒掃過來或已經過去，電會畫在她身上。
+	if near.distance_to(at) > BLADE_REACH or near.is_equal_approx(blade[1]):
+		return
+	Fx.arc(at, near, ARC_COLOR, 0.07, 1.2, 0.2, 1)
+	Fx.arc(near, blade[1], ARC_COLOR, 0.07, 0.9, 0.12, 0)
+
+
+## 一下電弧，照亮四周（strength 是 0 就不照）；棘的天線也用這個。
 static func strike(from: Vector2, to: Vector2, strength: float) -> void:
 	var s := spec(&"arc")
 	Fx.arc(from, to, ARC_COLOR, 0.1, 1.2, 0.16, 1)
 	Fx.arc(from, from + Vector2.from_angle(randf_range(-2.6, -0.5)) * randf_range(6.0, 12.0), ARC_COLOR, 0.07, 0.9, 0.2, 0)
 	if from.distance_to(to) > 24.0:
 		Fx.sparks(to, ARC_COLOR, 3, 90.0, 0.25, (from - to).normalized() + Vector2.UP * 0.5, 1.6)
+	if strength <= 0.0:
+		return
 	var soft := 0.4 if Settings.get_reduce_flashes() else 1.0
-	Fx.flash_light(from.lerp(to, 0.35), ARC_COLOR, float(s.get("light_radius", 90.0)), float(s.get("light", 1.0)) * strength * soft, 0.13)
+	Fx.flash_light(from.lerp(to, 0.35), ARC_COLOR, float(s.get("light_radius", 90.0)), float(s.get("light", 1.0)) * strength * soft, 0.24)
 
 
 ## 夠近的另一件金屬或通電的擺設上，離尖端最近的一點。

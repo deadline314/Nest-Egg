@@ -1249,7 +1249,7 @@
   "art/environment/scene_props/broadcast_roof/broadcast_roof__puddle_warm.png": {"sha": "622074d38cae5f3b", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/broadcast_roof/broadcast_roof__roof_dish.png": {"sha": "3ae15f8094b0ec4b", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/broadcast_roof/broadcast_roof__roof_railing.png": {"sha": "2b87dfa6d788f2ab", "verdict": "lines", "read": "marks"},
-  "art/environment/scene_props/broadcast_roof/broadcast_roof__sparking_box.png": {"sha": "cd919f5d4d9bd7a8", "verdict": "none", "read": "whole"},
+  "art/environment/scene_props/broadcast_roof/broadcast_roof__sparking_box.png": {"sha": "d3d0034a5b5df2ab", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/broadcast_roof/broadcast_roof__storm_shelter.png": {"sha": "4f9b4358e59582f3", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__breaker_lever.png": {"sha": "09315ea49d213b79", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__broken_umbrella.png": {"sha": "220fd305ac8d6fb2", "verdict": "none", "read": "whole"},

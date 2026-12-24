@@ -134,6 +134,31 @@ func _test_vfx2_pieces() -> void:
 	await frames(1)
 	arcs.emit_arc(Vector2.ZERO, Vector2(60, 10), Color.CYAN, 0.2, 1.5, 0.15, 2)
 	check(arcs.alive_count() == 1, "an arc can be emitted")
+	var calm_before := Settings.get_reduce_flashes()
+	arcs.set_process(false)
+	var first := arcs._seed[0]
+	arcs._process(0.1)
+	var lit := arcs._brightness(0)
+	check(arcs._seed[0] != first and lit > 0.5, "while it strikes, an arc keeps changing shape")
+	arcs._process(0.12)
+	var last := arcs._seed[0]
+	arcs._process(0.12)
+	check(arcs._seed[0] == last and arcs.alive_count() == 1 and arcs._brightness(0) < ArcField.EMBER_LEVEL, "then its last shape glows on and fades")
+	arcs._process(0.3)
+	Settings.set_reduce_flashes(true)
+	arcs.emit_arc(Vector2.ZERO, Vector2(60, 10), Color.CYAN, 0.2)
+	first = arcs._seed[1]
+	var brightest := 0.0
+	var step := 0.0
+	for i in 40:
+		var was := arcs._brightness(1) if arcs._life[1] > 0.0 else 0.0
+		arcs._process(1.0 / 60.0)
+		var now := arcs._brightness(1) if arcs._life[1] > 0.0 else 0.0
+		brightest = maxf(brightest, now)
+		step = maxf(step, absf(now - was))
+	Settings.set_reduce_flashes(calm_before)
+	check(arcs._seed[1] == first and brightest <= ArcField.CALM_LEVEL and step < 0.04, "with reduced flashes it keeps one shape and swells slowly (%.2f, %.3f a frame)" % [brightest, step])
+	arcs.set_process(true)
 	await frames(3)
 	arcs.queue_free()
 	# 骨架的燒融：套上 shader，進度與邊緣色可以改，沒有零件時回傳 false。

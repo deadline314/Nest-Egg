@@ -139,6 +139,10 @@ func _test_borrowed_bolt() -> void:
 	check(storm.highest()[0] == &"mast", "up there his mast is the highest thing on the roof (%s)" % [storm.highest()])
 	var near := _boss._last_perch
 	var latch := _boss.antennas._latches[near]
+	var scald := DamageInfo.create(1, Combat.Team.PLAYER, &"steam_burst")
+	scald.environmental = true
+	latch.receive(scald)
+	check(not _boss.antennas.is_raised(near), "steam from the vent next to it leaves the antenna alone")
 	latch.receive(DamageInfo.create(1, Combat.Team.PLAYER, &"test_shot"))
 	await physics_frames(25)
 	check(_boss.antennas.is_raised(near) and storm.highest()[0] == &"antenna", "a hit on the latch sends the antenna up past him")

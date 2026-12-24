@@ -105,6 +105,7 @@ const SCENARIOS := {
 	"watchdog_head_aim": "res://tools/scenarios/watchdog_head_aim_scenario.gd",
 	"yong_fight": "res://tools/scenarios/yong_fight_scenario.gd",
 	"thorn_fight": "res://tools/scenarios/thorn_fight_scenario.gd",
+	"live_arcs": "res://tools/scenarios/live_arcs_scenario.gd",
 	"thorn_loop": "res://tools/scenarios/thorn_loop_scenario.gd",
 	"atropos_loop": "res://tools/scenarios/atropos_loop_scenario.gd",
 	"boss_shared_rules": "res://tools/scenarios/boss_shared_rules_scenario.gd",
