@@ -268,6 +268,7 @@ var _land_v := 0.0
 ## 待機：腳固定在地上（重心轉移）時兩腳的固定位置（骨架空間 x，前腳與後腳）、這一格是不是待機、固定的權重。
 var _idle_on := false
 var _action_plants := false  ## 這段動作寫了 plant：站定時兩腳踩在原地，身體壓低就是屈膝
+var _back_foot_width := 1.0  ## 後腳的鞋現在畫多長（1＝原樣）
 var _idle_pin_w := 0.0
 var _steps_in := false  ## 動作資料 idle.step_in：停步時兩腳輪流踏到站姿（NE-627）
 var _kneel_w := 0.0
@@ -1996,11 +1997,16 @@ func _plant_feet() -> void:
 
 
 ## 站著時後腳朝外開：側面看到的鞋子變短。走起來就轉回來朝前。
+## 只把圖畫短，骨頭只轉動與移動：骨頭一縮放，掛在上面的東西、接點與檢查全部跟著變形。
 func _turn_out_back_foot() -> void:
 	var foot := _rig.bone(&"foot_back")
 	var width := lerpf(1.0, float((_motion["idle"] as Dictionary)["turn_out"]), _idle_pin_w * (1.0 - _gait_w))
-	if foot != null and not is_equal_approx(foot.scale.x, width):
-		foot.scale.x = width
+	if foot == null or is_equal_approx(_back_foot_width, width):
+		return
+	_back_foot_width = width
+	for part in foot.get_children():
+		if part is Sprite2D:
+			(part as Sprite2D).set_instance_shader_parameter(&"turned_width", width)
 
 
 ## 姿勢角度、疊上去的動作與擺動先加好，每根骨頭只寫一次：寫一次就要通知底下所有的骨頭與零件（NE-581）。

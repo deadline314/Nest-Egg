@@ -1,5 +1,6 @@
 class_name HeavyGunnerArtDeliverySuite
 extends EnemySuiteBase
+# changed-test-inputs: art/motion/*.json art/shaders/character_light.gdshader game/rig/humanoid_animator.gd game/rig/stance_audit.gd
 ## NE-80 CPU contracts only: no pixel, anatomy, lighting or gameplay-feel acceptance.
 
 const DATA_PATH := "res://data/enemies/heavy_gunner.tres"
@@ -105,7 +106,7 @@ func _errors(rig: CharacterRig, input: RigInput, ratio: float) -> PackedStringAr
 		if not bone.position.is_finite() or not bone.global_position.is_finite() or not bone.transform.x.is_finite() or not bone.transform.y.is_finite():
 			errors.append("finite:" + str(name))
 			continue
-		if not StanceAudit.is_rigid(rig, name, 0.0001):
+		if absf(bone.transform.determinant() - 1.0) > 0.0001:
 			errors.append("bone-basis:" + str(name))
 		if not bone.rest.origin.is_finite() or bone.rest.origin.distance_to(authored) > 0.0001 or bone.get_length() <= 0.0 or not is_finite(bone.get_length()):
 			errors.append("bind:" + str(name))

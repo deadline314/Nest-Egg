@@ -16,6 +16,8 @@ instance uniform vec2 sway_b_shape = vec2(0.0);
 instance uniform float sway_padding = 24.0;
 // 每個區域是否只彎根部到末端這一段（1＝超過末端逐漸回到不動；0＝末端之後整片跟著轉，衣襬、頭髮用）。
 instance uniform vec2 sway_bounds = vec2(0.0);
+// 這一片朝外或朝內轉開時，側面看到的長度（1＝原樣）：以接點為準左右縮短，只改畫面，骨頭與零件的變換不動（NE-627）。
+instance uniform float turned_width = 1.0;
 // 受傷無敵的提亮（NE-596）：越暗的地方放大越多倍，最亮的地方維持原樣（分母就是上限），才不會過曝；用乘的才留得住對比，不會灰成一片。0＝不提亮。
 uniform float safe_lift = 0.0;
 // 命中的那一下（NE-595）：只提亮朝著命中那一側的邊緣，不是整個人塗白。xy＝命中從哪一側來（世界方向），z＝多強；0＝沒有。
@@ -51,6 +53,7 @@ void vertex() {
 		UV += corner * sway_padding * TEXTURE_PIXEL_SIZE;
 	}
 	normal_surface_position = VERTEX;
+	VERTEX.x *= turned_width;
 	part_axes = vec4(normalize(MODEL_MATRIX[0].xy), normalize(MODEL_MATRIX[1].xy));
 }
 

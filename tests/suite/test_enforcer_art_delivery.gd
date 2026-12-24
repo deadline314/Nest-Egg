@@ -1,5 +1,6 @@
 class_name EnforcerArtDeliverySuite
 extends TestSuite
+# changed-test-inputs: art/motion/*.json art/shaders/character_light.gdshader game/rig/humanoid_animator.gd game/rig/stance_audit.gd
 ## NE-79 CPU contracts only. Does not accept source anatomy, alpha seams, rendering or feel.
 ## General input cases use the shipped enforcer motion profile; FSM cases use Enemy's registered action routing.
 
@@ -142,7 +143,7 @@ func _issues(rig: CharacterRig, snapshot: Dictionary, dead: bool) -> PackedStrin
 		# Hip translation is the authored root motion/ground correction; child offsets never change.
 		if b.rest != saved[1] or b.get_parent() != saved[2] or rig.rest(name) != saved[3] or rig.parent_of(name) != saved[4] or (name != &"hip" and not b.position.is_equal_approx(saved[0])):
 			errors.append("bone bind/parent/local offset: " + str(name))
-		if not b.transform.origin.is_finite() or not b.transform.x.is_finite() or not b.transform.y.is_finite() or absf(b.rotation) > TAU or not StanceAudit.is_rigid(rig, name, 0.001):
+		if not b.transform.origin.is_finite() or not b.transform.x.is_finite() or not b.transform.y.is_finite() or absf(b.rotation) > TAU or absf(b.transform.determinant() - 1.0) > 0.001:
 			errors.append("nonfinite or nonrigid bone transform: " + str(name))
 		if not b.global_position.is_finite() or b.global_position.distance_to(rig.global_position) > RigLibrary.standing_height("enforcer") * 2.0:
 			errors.append("bone outside finite two-body-height envelope: " + str(name))

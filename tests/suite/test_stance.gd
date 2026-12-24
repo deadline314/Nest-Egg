@@ -1,5 +1,6 @@
 class_name StanceSuite
 extends EnemySuiteBase
+# changed-test-inputs: art/motion/*.json art/shaders/character_light.gdshader game/rig/humanoid_animator.gd game/rig/stance_audit.gd
 ## 敵人站得穩不穩（NE-627）：每一份有腳的敵人資料、每一種站著的樣子，量鞋底、兩腳張開、重心與膝蓋；
 ## 站久了腳不滑、身體在呼吸；站在平台邊、牆邊腳不踩空；重的站得寬、低的真的低。
 
@@ -28,6 +29,12 @@ func _test_every_stance() -> void:
 			StanceAudit.stand(rig, data, pose)
 			var problems := StanceAudit.problems(StanceAudit.measure(rig, data.rig_weapon), rig)
 			check(problems.is_empty(), "%s stands firmly while %s: %s" % [data.id, pose, ", ".join(problems)])
+			var bent := rig.bone_order().filter(func(bone: StringName) -> bool: return absf(rig.bone(bone).transform.determinant() - 1.0) > 0.0001)
+			check(bent.is_empty(), "%s only turns and moves his bones while %s, never scales them: %s" % [data.id, pose, bent])
+			if pose == "calm":
+				var turned := float((rig.animator._motion["idle"] as Dictionary)["turn_out"])
+				var drawn: Variant = (rig.body_items().filter(func(item: Array) -> bool: return item[1] == &"foot_back")[0][0] as CanvasItem).get_instance_shader_parameter(&"turned_width")
+				check(is_equal_approx(1.0 if drawn == null else float(drawn), turned), "%s has his back foot drawn turned out (%s, wanted %.2f)" % [data.id, drawn, turned])
 			rig.queue_free()
 
 

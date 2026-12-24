@@ -81,15 +81,6 @@ static func center_of_mass(rig: CharacterRig, weapon := "") -> Vector2:
 	return sum / maxf(0.001, mass)
 
 
-## 骨頭只能轉、不能縮放；只有後腳例外：朝外站時側面看到的鞋變短，最多短到資料寫的 turn_out。
-static func is_rigid(rig: CharacterRig, bone: StringName, slack: float) -> bool:
-	var size := rig.bone(bone).transform.determinant()
-	var least := 1.0
-	if bone == &"foot_back":
-		least = float((rig.animator._motion["idle"] as Dictionary)["turn_out"])
-	return size >= least - slack and size <= 1.0 + slack
-
-
 ## 一隻腳鞋底的輪廓：每一直排最低的不透明像素，換到骨架座標（面向右，y＝0 是地面）。
 static func sole_points(rig: CharacterRig, foot: StringName) -> PackedVector2Array:
 	var out := PackedVector2Array()
@@ -99,8 +90,10 @@ static func sole_points(rig: CharacterRig, foot: StringName) -> PackedVector2Arr
 			continue
 		var to_rig := rig.global_transform.affine_inverse() * sprite.global_transform
 		var rect := sprite.get_rect()
+		var turned: Variant = sprite.get_instance_shader_parameter(&"turned_width")  # 朝外站的鞋只在畫面上變短
+		var width := Vector2(1.0 if turned == null else float(turned), 1.0)
 		for point in _sole_of(sprite.texture):
-			out.append(to_rig * (rect.position + point) * rig.body_scale())
+			out.append(to_rig * ((rect.position + point) * width) * rig.body_scale())
 	return out
 
 
