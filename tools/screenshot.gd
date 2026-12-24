@@ -2469,13 +2469,24 @@ func _run_place() -> void:
 ## 場景擺設總檢（NE-462）：--scenario=dressing:關卡id:標籤——依手擺擺設的位置分成幾個鏡頭（相近的擺設同一格），
 ## 主角站在每一格的地上當身高比例尺，清掉敵人、藏起介面，逐格拍 dress_<關卡>_<序號>_<標籤>.png。
 ## 鏡頭位置存在 <輸出資料夾>/dress_<關卡>_windows.json：檔案已經在就照它拍（修前修後同一格），沒有才依目前的擺設算。
+## 一次拍好幾關、直接指定鏡頭中心（單位是格）：dressing:ch2_loading@20,26/56,26+ch2_ali_home@20,11:標籤。
 func _run_dressing() -> void:
 	var parts := _scenario.split(":")
 	if parts.size() < 3:
 		push_error("[screenshot] dressing 需要 dressing:關卡id:標籤")
 		return
-	var level_id := parts[1]
-	var tag := parts[2]
+	for entry: String in parts[1].split("+", false):
+		var level_id := entry.get_slice("@", 0)
+		if not ResourceLoader.exists("res://data/levels/%s.tres" % level_id):
+			push_error("[screenshot] dressing 找不到關卡：%s" % level_id)
+			continue
+		var centres: Array = []
+		for spot: String in (entry.get_slice("@", 1).split("/", false) if entry.contains("@") else PackedStringArray()):
+			centres.append({"x": float(spot.get_slice(",", 0)) * 16.0, "y": float(spot.get_slice(",", 1)) * 16.0})
+		await _dress_level(level_id, parts[2], centres)
+
+
+func _dress_level(level_id: String, tag: String, centres: Array) -> void:
 	GameState.start_new_run(GameState.difficulties[1])
 	for flag: String in _flags:
 		GameState.set_flag(StringName(flag), true, false)
@@ -2504,8 +2515,10 @@ func _run_dressing() -> void:
 		var node := lamp as Lamp
 		print("[dressing] lamp @%s fixture=%s dead=%s" % [Vector2i(node.global_position / layout.tile_size), node.fixture_id, node.dead])
 	var windows_path := _out_dir.path_join("dress_%s_windows.json" % level_id)
-	var windows: Array = []
-	if FileAccess.file_exists(windows_path):
+	var windows: Array = centres
+	if not windows.is_empty():
+		pass
+	elif FileAccess.file_exists(windows_path):
 		windows = JSON.parse_string(FileAccess.get_file_as_string(windows_path))
 	else:
 		windows = _dressing_windows(level, layout)
