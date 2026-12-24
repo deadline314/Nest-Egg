@@ -548,8 +548,21 @@ func add_world_node(node: Node2D) -> bool:
 	if _container == null:
 		node.queue_free()
 		return false
-	_container.add_child.call_deferred(node)
+	_place_world_node.call_deferred(node, _container.get_instance_id())
 	return true
+
+
+## 排隊到真正放進場景之間關卡可能已經收掉：沒有地方放就釋放，不留下沒人管的節點，也把佔用的名額還回去。
+func _place_world_node(node: Variant, container_id: int) -> void:
+	if not is_instance_valid(node):
+		return
+	var container := instance_from_id(container_id) as Node2D
+	if container != null and not container.is_queued_for_deletion():
+		container.add_child(node)
+		return
+	if node is RigDebris:
+		(node as RigDebris).cancel()
+	node.queue_free()
 
 
 ## 雨滴落地的小水花。
