@@ -18,8 +18,9 @@ from ch6_roof_story import END
 COAT, HELD, DRAPED, SPREAD, FOLDED = "rin_coat", "default", "draped", "spread", "folded"
 FLOOR, SCALE = counter.FLOOR, counter.SCALE
 K_X = counter.K_DOWN
-RIN_STOP, RIN_NEAR, RIN_BESIDE = 420.0, 356.0, 386.0     # 她先停在他面前，靠過去蓋外套；之後坐在他旁邊，比他離鏡頭遠一點
+RIN_STOP, RIN_NEAR, RIN_BESIDE = 420.0, 357.0, 386.0     # 她先停在他面前，靠過去蓋外套；之後坐在他旁邊，比他離鏡頭遠一點
 LIFTED = [340.0, 226.0]                 # 她雙膝跪著，把外套提在兩個人中間
+TOWARD_HIM = 2.2                        # 手掌朝他、略往下；不寫方向會變成朝她自己背後，手腕轉不過去
 SHOULDER = [324.0, 239.0]               # 外套蓋上去時她的手到的地方
 CHEST = [336.0, 241.0]                  # 他把外套拿到胸前。他坐著時肩膀在 (308, 244)，手只伸得到前面 35 單位
 LAP = [336.0, 250.0]                    # 腿上，摺好的外套
@@ -80,9 +81,9 @@ def coat_steps() -> tuple[dict, ...]:
         move("rin", RIN_STOP, FLOOR, t=2.0), wait(0.6),
         # 蓋上去
         *_seated(SHOT_COVER), _kneeling(RIN_NEAR), *_show(HELD, LIFTED),
-        dict(do="reach", id="rin", hand="front", space="prop", prop=COAT, to=counter.COAT_GRIPS[HELD], time=0.0, wait=True, contact=counter.RIN_PALM),
+        dict(do="reach", id="rin", hand="front", space="prop", prop=COAT, to=counter.COAT_GRIPS[HELD], time=0.0, wait=True, angle=TOWARD_HIM, contact=counter.RIN_PALM),
         _hold("rin", HELD), wait(0.5),
-        counter._reach("rin", SHOULDER, 0.9), dict(do="prop_release", id=COAT), *_coat(DRAPED, counter.COAT_ON_BACK),
+        counter._reach("rin", SHOULDER, 0.9, angle=TOWARD_HIM), dict(do="prop_release", id=COAT), *_coat(DRAPED, counter.COAT_ON_BACK),
         sfx("brush_cloth", -18), wait(0.3), counter._let_go("rin", 0.6), wait(0.9),
         # 他摸到袖子，把外套拿下來，拍掉灰
         counter._reach("k", CHEST, 0.9), wait(0.9),
