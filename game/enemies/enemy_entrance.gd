@@ -26,6 +26,8 @@ const TOO_CLOSE := 44.0
 ## 場上有敵人挨打後的這麼多物理影格算正在交手：還在等登場的直接上，登場留到下次遇見（NE-595）。
 const FIGHT_FRAMES := 90
 const SAFE_TAIL := 0.8
+## 往玩家衝的時候，身體前緣離她至少這麼遠（像素）。
+const ARM_LENGTH := 40.0
 ## 頭目登場時，這個距離內的其他敵人停手；結束後再等這麼久。
 const HUSH_RANGE := 640.0
 const HUSH_TAIL := 0.6
@@ -45,6 +47,9 @@ var playing := false
 var time := 0.0
 
 var _post := Vector2.INF
+## 演的時候往哪邊走（玩家那一邊），開始時決定，中途玩家跳過去也不會折返。
+var _toward := 1
+var _stride := 1.0
 var _done := {}
 var _pose: StringName = &""
 var _pose_at := 0.0
@@ -144,7 +149,7 @@ func tick(delta: float) -> bool:
 	if _post == Vector2.INF:
 		# 從別處進來的（path 第一格不是 0），還沒露面就先等在那裡。
 		_post = _own_post()
-		enemy.global_position = _post + offset_at(spec.get("path", []), 0.0) * Vector2(1.0 if _player_x() >= _post.x else -1.0, 1.0)
+		enemy.global_position = _post + offset_at(spec.get("path", []), _begin_at(false)) * Vector2(_side_of_player(), 1.0)
 	if _grace_left > 0.0:
 		_grace_left -= delta
 		_stand()
@@ -162,8 +167,13 @@ func tick(delta: float) -> bool:
 func begin(hurried := false) -> bool:
 	if playing or _grace_left > 0.0:
 		return true
-	_start(float(spec["short"]) if hurried or seen(enemy.data.id) else 0.0)
+	_start(_begin_at(hurried))
 	return true
+
+
+## 從第幾秒開始演：頭目被打醒或看過的只播短版。
+func _begin_at(hurried: bool) -> float:
+	return float(spec["short"]) if spec["kind"] == "boss" and (hurried or seen(enemy.data.id)) else 0.0
 
 
 ## 被打到：一般敵人立刻收掉演出開打，這一下照算。
@@ -238,6 +248,10 @@ func _start(from: float) -> void:
 	time = from
 	if _post == Vector2.INF:
 		_post = _own_post()
+	# 從他現在站的地方開始走：玩家繞到另一邊、或被提早打醒時，不會先瞬移過去。
+	_toward = _side_of_player()
+	_post.x = enemy.global_position.x - offset_at(spec.get("path", []), from).x * _toward
+	_stride = _stride_for(absf(_player_x() - _post.x))
 	_on_stage = weakref(self)
 	if spec["kind"] == "boss":
 		var player := enemy._target() as Player
@@ -281,13 +295,13 @@ func _play(delta: float) -> void:
 	for row: Array in spec.get("face", []):
 		if time >= float(row[0]):
 			away = row[1] == "away"
-	var toward := 1 if _player_x() >= _post.x else -1
+	var toward := _side_of_player()
 	enemy.facing = -toward if away else toward
 	_read_rows("sounds", func(row: Array) -> void: Sfx.play(StringName(str(row[1])), float(row[2])))
-	_read_rows("shakes", func(row: Array) -> void: EventBus.screen_shake.emit(float(row[1]), float(row[2]), Vector2.ZERO, enemy.global_position))
+	_read_rows("shakes", func(row: Array) -> void: Feel.shake(float(row[1]), float(row[2]), Vector2.ZERO, enemy.global_position))  # 經過「畫面震動」設定
 	if _board != null:
 		_board.time = time
-	_move(delta, toward)
+	_move(delta)
 	enemy._act_out(_pose, pose_time(), delta)
 	_aim_camera()
 	if time >= float(spec["length"]):
@@ -302,12 +316,22 @@ func _read_rows(track: String, use: Callable) -> void:
 
 
 ## 位移走敵人自己的速度，腳步、撞牆與落地都照平常。
-func _move(delta: float, toward: int) -> void:
-	var goal := _post + offset_at(spec.get("path", []), time) * Vector2(toward, 1.0)
+func _move(delta: float) -> void:
+	var goal := _post + offset_at(spec.get("path", []), time) * Vector2(_toward * _stride, 1.0)
 	var step := (goal - enemy.global_position) / maxf(delta, 0.0001)
 	enemy.velocity.x = step.x
 	if not enemy.data.uses_gravity:
 		enemy.velocity.y = step.y
+	elif step.x * enemy.facing > 0.0 and enemy.is_on_floor() and enemy._is_ledge_ahead():
+		enemy.velocity.x = 0.0  # 走到平台邊就停在那裡開打
+
+
+## 往玩家衝的那一段最多衝到她面前：她站得近，整段路就按比例縮短，不會穿過她。
+func _stride_for(gap: float) -> float:
+	var farthest := 0.0
+	for row: Array in spec.get("path", []):
+		farthest = maxf(farthest, float(row[1]))
+	return clampf((gap - enemy.data.body_size.x * 0.5 - ARM_LENGTH) / farthest, 0.0, 1.0) if farthest > 0.0 else 1.0
 
 
 static func offset_at(path: Array, at: float) -> Vector2:
@@ -401,6 +425,10 @@ func _camera() -> LevelCamera:
 func _player_x() -> float:
 	var target := enemy._target()
 	return target.global_position.x if target != null else enemy.global_position.x
+
+
+func _side_of_player() -> int:
+	return 1 if _player_x() >= _post.x else -1
 
 
 func _show_hint() -> void:

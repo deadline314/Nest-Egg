@@ -16,6 +16,8 @@ func run() -> void:
 	await _test_one_after_another()
 	await _test_boss()
 	await _test_boss_poses()
+	await _test_shake_setting()
+	await _test_from_behind()
 	await _test_gives_way()
 	await _test_minions_step_aside()
 	await _test_not_on_the_edge()
@@ -176,6 +178,56 @@ func _test_boss_poses() -> void:
 		check(await _wait_playing(boss, true, 90), "%s makes an entrance" % id)
 		await physics_frames(12)
 		check(boss.entrance != null and boss._rig_input.action == boss.entrance.pose() and boss.entrance.pose() != &"", "%s acts out its entrance (%s)" % [id, boss._rig_input.action])
+		await end_level(level)
+
+
+## 「畫面震動」關掉以後，登場的重擊也不晃。
+func _test_shake_setting() -> void:
+	var felt := [0.0]
+	var watch := func(px: float, _time: float, _direction: Vector2, _origin: Vector2) -> void: felt[0] = maxf(felt[0], px)
+	EventBus.screen_shake.connect(watch)
+	for scale: float in [1.0, 0.0]:
+		Settings.set_feel_scale("shake", scale)
+		await open_level(10.0)
+		level.camera.snap_to_target()
+		GameState.set_flag(&"met_enemy_yong")
+		var boss := _meet("res://data/enemies/yong.tres", 20.0) as PatternBoss
+		felt[0] = 0.0
+		boss.entrance.begin()
+		boss.entrance._done["shakes"] = 0  # 短版不補播前面的，這裡要看到那一下
+		await _wait_playing(boss, false, 120)
+		check((felt[0] > 0.0) == (scale > 0.0), "an entrance shakes the screen only as much as the setting allows (%.1f at %.0f)" % [felt[0], scale])
+		await end_level(level)
+	Settings.set_feel_scale("shake", 1.0)
+	EventBus.screen_shake.disconnect(watch)
+
+
+## 從背後繞進來也一樣：轉過來對著她演完，站在開打的位置，她能動。
+func _test_from_behind() -> void:
+	for id: String in ["watchdog", "yong", "janus", "atropos", "thorn"]:
+		await open_level(26.5)
+		level.camera.snap_to_target()
+		var boss := _meet("res://data/enemies/%s.tres" % id, 20.0) as PatternBoss
+		await physics_frames(2)
+		boss._meet()
+		check(await _wait_playing(boss, true, 90), "%s: coming from behind starts the entrance" % id)
+		var leap := 0.0
+		var last := boss.global_position.x
+		var nearest := INF
+		for i in 480:
+			await physics_frames(1)
+			leap = maxf(leap, absf(boss.global_position.x - last))
+			last = boss.global_position.x
+			nearest = minf(nearest, level.player.global_position.x - last)
+			if boss.entrance == null or not boss.entrance.playing:
+				break
+		check(boss.entrance != null and not boss.entrance.playing, "%s: it plays to its end" % id)
+		check(nearest > boss.data.body_size.x * 0.5 + 30.0, "%s: he stops in front of her, not through her (%.0f)" % [id, nearest])
+		check(leap < 12.0, "%s: he never jumps from one spot to another (%.1f)" % [id, leap])
+		check(boss.facing == 1 and boss.global_position.x < level.player.global_position.x - 40.0, "%s: he ends up facing her, not on top of her (%d, %.0f)" % [id, boss.facing, level.player.global_position.x - boss.global_position.x])
+		check(not level.player.is_watching() and level.camera._presentation_owner == null, "%s: she can move again" % id)
+		await physics_frames(60)
+		check(boss.is_awake(), "%s: the fight starts" % id)
 		await end_level(level)
 
 

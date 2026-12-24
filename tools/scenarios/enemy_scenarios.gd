@@ -103,6 +103,7 @@ const SCENARIOS := {
 	"thorn_loop": "res://tools/scenarios/thorn_loop_scenario.gd",
 	"atropos_loop": "res://tools/scenarios/atropos_loop_scenario.gd",
 	"boss_shared_rules": "res://tools/scenarios/boss_shared_rules_scenario.gd",
+	"boss_entrances": "res://tools/scenarios/boss_entrances_scenario.gd",
 	"ch2_market_enemies": "res://tools/scenarios/ch2_market_enemies_scenario.gd",
 	"throwables": "res://tools/scenarios/throwables_scenario.gd",
 	"throwables_ch1": "res://tools/scenarios/throwables_ch1_scenario.gd",
