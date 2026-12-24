@@ -83,18 +83,6 @@
   },
   {
    "kind": "sprite",
-   "path": "res://art/environment/scene_props/broadcast_outside/broadcast_outside__glue_pot.png",
-   "pos": [
-    -188.0,
-    276.8
-   ],
-   "scale": 0.25,
-   "filter": "linear",
-   "source_width": 56,
-   "support": "放在地面上，和關卡同一個位置"
-  },
-  {
-   "kind": "sprite",
    "id": "booth_handset",
    "path": "res://art/environment/scene_props/ch5_call/ch5_call__handset.png",
    "pos": [
