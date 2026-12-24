@@ -164,7 +164,7 @@ static func problem_in(data: Dictionary, id: StringName) -> String:
 	for name: String in data["steps"]:
 		var steps: Variant = data["steps"][name]
 		if not steps is Array or steps.any(func(step: Variant) -> bool: return not step is Array or step.size() != 4 or not step.all(_is_number) or float(step[2]) <= 0.0):
-			return "steps.%s 每一步要是 [腳, 起步, 格數, 像素]" % name
+			return "steps.%s 每一步要是 [腳、起步、格數、像素]" % name
 	return ""
 
 

@@ -4,16 +4,30 @@ extends EnemySuiteBase
 ## 爆炸、丟東西與碰撞傷害，都要真的碰到身體才算。
 
 const Checks := preload("res://tests/helpers/hit_outline_checks.gd")
+const Builder := preload("res://tools/art/build_hit_shapes.gd")
 const MAX_OUTSIDE := 0.03  ## 離身體 1.5 像素以上還打得中的面積，占身體的比例
 const MAX_INSIDE := 0.05  ## 身體上打不中的面積
 const BATCH := 12
 
 
 func run() -> void:
+	_test_shapes_are_fresh()
 	await _test_every_enemy()
 	await _test_near_misses()
 	await _test_fast_shot()
 	await _test_blast_and_contact()
+
+
+## 換過零件圖卻忘了重跑產生工具時，判定還停在舊圖上：逐片重算一次比對。
+func _test_shapes_are_fresh() -> void:
+	var saved := RigLibrary.load_json(BodyOutline.SHAPES)
+	var wanted := Builder.textures()
+	var stale := PackedStringArray()
+	for path: String in wanted:
+		var entry: Dictionary = saved.get(path.trim_prefix("res://"), {})
+		if entry.get("shapes") != JSON.parse_string(JSON.stringify(Builder._shapes(path, wanted[path]))):
+			stale.append(path)
+	check(wanted.size() > 100 and stale.is_empty(), "the hit shapes match the current art (run tools/art/build_hit_shapes.tscn): %s" % ", ".join(stale))
 
 
 func _test_every_enemy() -> void:

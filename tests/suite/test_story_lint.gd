@@ -402,6 +402,7 @@ func _test_readability() -> void:
 	check(_has_rule(StoryLint.readability("字".repeat(31), "fixture", "bubbles"), "氣泡長度", StoryLint.Level.WARNING), "31 character bubble warns")
 	check(StoryLint.readability("字".repeat(16), "fixture", "bubbles", true).is_empty(), "16 character bark passes")
 	check(_has_rule(StoryLint.readability("字".repeat(17), "fixture", "bubbles", true), "氣泡長度", StoryLint.Level.WARNING), "17 character bark warns")
+	check(StoryLint.readability("沒有算進去的編號是 R17-012, 018, 024, 037。", "fixture").is_empty(), "a list of numbers is not a row of short sentences")
 	check(not _unit([_say("system", "地點，倉庫。目標，盤。")]).is_empty(), "formal speakers cannot bypass readability")
 	check(StoryLint.readability("前往%s的區域地圖。%s%s", "fixture").is_empty(), "format substitutions are not independent one-letter speech")
 	check(not StoryLint.readability("費用是%s。嗯。", "fixture").is_empty(), "format substitutions cannot exempt fragmented literal prose")
@@ -433,6 +434,10 @@ func _test_player_text_catalog() -> void:
 	var button := 'UiKit.button(str(option.get("text", "繼續。")), handler, "提示要完整。")'
 	check(PlayerTextAudit._button_caption(button, button.find("繼續")), "nested default text is a button caption")
 	check(not PlayerTextAudit._button_caption(button, button.find("提示")), "button tooltip is still prose")
+	var noted: Array[Dictionary] = []
+	PlayerTextAudit._json({"description": "開發說明。短。短。", "item": {"description": "玩家看得到。", "en": {"body": "Eight numbers: 1, 2, 3."}}}, "res://fixture.json", "", noted)
+	check(noted.size() == 2, "a file's own description is a developer note, the ones inside it are still read")
+	check(PlayerTextAudit._language_of("res://fixture.json/item/en/body") == "en" and PlayerTextAudit._language_of("res://fixture.json/item/description") == "zh", "a translation kept under en is read as English")
 	var quest_entries: Array[Dictionary] = []
 	PlayerTextAudit._json({"quests": [{"title": "去。", "background": "上面。下面。", "reward": "獎勵十信用點。", "blocked_reason": "閘門尚未開啟。", "suggestion": "先去找老K。", "steps": [{"title": "走。"}]}]}, "fixture", "", quest_entries)
 	check(quest_entries.size() == 6, "future quest descriptions, rewards, blockers, suggestions and step titles are catalogued")

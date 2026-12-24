@@ -455,8 +455,10 @@ func _build_hurt_parts() -> void:
 		_parts.append({"box": part, "bone": bone, "offset": offset, "size": size, "mult": mult})
 
 
-## 受擊範圍改用看得見的身體（NE-599）；一片外形都讀不到時記錄下來，維持長方形。
+## 受擊範圍改用看得見的身體（NE-599）；一片外形都讀不到時記錄下來，維持長方形。資料沒寫外觀的（測試的替身）本來就是長方形。
 func _build_outline() -> void:
+	if data.rig_skin.is_empty() and data.creature_skin.is_empty():
+		return
 	var outline := BodyOutline.new()
 	if not _fill_outline(outline):
 		RigLibrary.report_once("outline:" + data.id, "[Enemy] %s 沒有外形資料，受擊範圍維持長方形（重跑 tools/art/build_hit_shapes.tscn）" % data.id)

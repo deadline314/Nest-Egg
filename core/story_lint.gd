@@ -393,7 +393,7 @@ static func _clauses(text: String) -> PackedStringArray:
 	var separated := _clause_regex.sub(text, "\n", true)
 	var result := PackedStringArray()
 	for clause in separated.split("\n", false):
-		if _readable_length(clause) > 0:
+		if _readable_length(clause) > 0 and not clause.strip_edges().is_valid_int():  # 一串編號不是一串短句
 			result.append(clause)
 	return result
 

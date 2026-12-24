@@ -61,11 +61,13 @@ static func _with_line(id: String, text: String) -> String:
 	return id
 
 
-## 譯文欄位（ST-2）：路徑最後一段是 ja／en 或 <欄位>_ja／<欄位>_en。
+## 譯文欄位（ST-2）：路徑最後一段是 ja／en 或 <欄位>_ja／<欄位>_en；整份譯文放在 ja／en 底下的（道具的 <id>/en/body）看上一層。
 static func _language_of(id: String) -> String:
-	var last := id.get_slice("/", id.get_slice_count("/") - 1)
+	var count := id.get_slice_count("/")
+	var last := id.get_slice("/", count - 1)
+	var parent := id.get_slice("/", count - 2)
 	for language in ["ja", "en"]:
-		if last == language or last.ends_with("_" + language):
+		if last == language or parent == language or last.ends_with("_" + language):
 			return language
 	return "zh"
 
@@ -79,6 +81,8 @@ static func _json(value: Variant, path: String, key: String, entries: Array[Dict
 		for field: String in value:
 			var item: Variant = value[field]
 			var location := path + "/" + field
+			if field == "description" and path.ends_with(".json"):
+				continue  # 檔案最外層的 description 是給開發者看的檔案說明，遊戲裡看不到
 			if item is String and (TEXT_FIELDS.has(field) or LABEL_FIELDS.has(field)):
 				# Quest/step titles are action objectives, unlike chapter/item names.
 				var quest_title := field == "title" and path.contains("/quests/")
