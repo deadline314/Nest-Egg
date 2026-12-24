@@ -63,7 +63,7 @@ NPCS = {
                              'requires_flag': 'ch2_ali_home_visit', 'unless_flag': 'sq1_soup_practice_done',
                          })]),
     'ch2_collection_book': dict(name='代收簿', speaker='label', kind=O, prompt='{interact} 翻裝卸間的代收簿', talks=[('ch2_dispatch_collection_book', 0)]),
-    'ch2_guard': dict(name='靠著牆的守衛', speaker='label', kind=O, rig='ch2_patroller', pose='rest',
+    'ch2_guard': dict(name='靠著牆的守衛', speaker='label', kind=O, rig='ch2_patroller', pose='rest', figure='ch2_guard_asleep',
                       prompt='{interact} 看靠著牆的守衛', talks=[('ch2_dispatch_guard', 0)]),
     'ch2_sc1_lever': dict(name='橋梯拉桿', speaker='label', kind=O, prompt='{interact} 放下通往代收處的橋梯', talks=[('ch2_dispatch_sc1', 0)]),
     'ch2_drying_desk': dict(name='乾燥作業桌', speaker='label', kind=O, prompt='{interact} 看晾著的單子', talks=[('ch2_dispatch_reconcile', 0)]),

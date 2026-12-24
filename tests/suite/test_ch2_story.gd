@@ -199,26 +199,34 @@ func _test_loading_guard() -> void:
 	if guard == null:
 		await end_level(level)
 		return
-	check(guard._actor != null and guard._actor.rig != null and guard._actor.pose == &"rest",
-			"the guard displays an authored breathing pose instead of the object marker")
-	if guard._actor != null and guard._actor.rig != null:
-		var rig := guard._actor.rig
-		var front := rig.bone(&"foot_front")
-		var back := rig.bone(&"foot_back")
-		var ribs := rig.bone(SoftBody.RIBS)
-		for step in 36:
-			guard._actor._process(1.0 / 60.0)
-		var feet := [front.global_position, back.global_position]
-		var initial_breath := ribs.position
-		level.player.global_position = guard.global_position + Vector2(-28, 0)
-		guard._face_player()
-		for step in 80:
-			guard._actor._process(1.0 / 60.0)
-		check(guard._actor.facing == guard.data.facing and guard.awareness == null,
-				"a resting guard does not greet, turn or react to the player")
-		check(ribs.position.distance_to(initial_breath) > 0.0001
-				and front.global_position.distance_to(feet[0]) < 0.01 and back.global_position.distance_to(feet[1]) < 0.01,
-				"the chest breathes while both boots stay planted")
+	var figure := guard._figure
+	check(figure != null and guard._actor == null and not guard._shows_object_marker(),
+			"the guard is the picture drawn for this pose, not a bent standing rig or the object marker")
+	if figure != null:
+		check(guard.awareness == null, "a sleeping guard does not greet, turn or react to the player")
+		var knees := -1
+		var chest := -1
+		for i in figure._lifts.size():
+			var at := figure._body.position + figure._body_rest[i]
+			if at.x > 14.0 and knees < 0:
+				knees = i
+			if figure._lifts[i] > 0.9:
+				chest = i
+		var most := 0.0
+		var turned := 0.0
+		var legs := 0.0
+		for step in 1200:
+			figure._process(1.0 / 60.0)
+			most = maxf(most, figure._body_rest[chest].y - figure._body.polygon[chest].y)
+			legs = maxf(legs, absf(figure._body_rest[knees].y - figure._body.polygon[knees].y))
+			turned = maxf(turned, rad_to_deg(figure._head.rotation))
+		check(most > 0.2 and legs == 0.0, "his chest breathes while his legs lie still (%.2f, %.2f)" % [most, legs])
+		check(turned > 3.0 and turned < 8.0, "his head nods as he sleeps (%.1f degrees)" % turned)
+	var missing := StillFigure.new()
+	Engine.print_error_messages = false
+	check(not missing.setup("no_such_figure"), "a missing picture is reported and falls back to the rig")
+	Engine.print_error_messages = true
+	missing.free()
 	var supported := false
 	for prop in level.find_children("*", "PropNode", true, false):
 		if prop.data.id == &"dock_warehouse__wrapped_pallets" and absf(prop.position.x - guard.position.x) < 52.0:

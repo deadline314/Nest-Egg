@@ -6226,7 +6226,7 @@ digests = Dictionary[String, String]({
 "res://data/npcs/ch2_drying_desk.tres": "d619b28315d03db23e48ea2a7fb885aff77df596715d2770b6a1423604bc5806",
 "res://data/npcs/ch2_egret.tres": "ccaec5829f3aee761d8e53ac10f10a9a7c0614b6725dfcab592e6e573d8529ff",
 "res://data/npcs/ch2_egret_booth.tres": "d8c48c5a06bfbde9003bf1e83fd51ee2620115ebed34ff906bcd419ccc6fbafc",
-"res://data/npcs/ch2_guard.tres": "123f1ed4146b6ce2dc962481456e7e49e63ebb55123e190c7ea53485003d9ac3",
+"res://data/npcs/ch2_guard.tres": "9b06510f7ef797ab3f445f38df815d373f91f31a5b1c6514d4238ef815d54bea",
 "res://data/npcs/ch2_guest_entry.tres": "2908c4123815ae16f0d2474aeb3d98e5ffc1832c49a7504435780379481dfa89",
 "res://data/npcs/ch2_hawker.tres": "d5c817c0fcfae906b6b1e1d8a19b9e021030f4d647fcff52bf6984e98d1ec713",
 "res://data/npcs/ch2_isolation_diagram.tres": "3e26ee77cd02ebc63627e363abb2d8e96edcde9ad420720944284e67d5a28bb4",
@@ -6484,5 +6484,5 @@ digests = Dictionary[String, String]({
 "res://data/weapons/railgun.tres": "589bdde47498cb9a40128eb4cc18ef95f34e967aa351a820cc82a0f9f9c39be5",
 "res://data/weapons/rifle.tres": "d1c301d0d475bff27888c8b636d5d56694316dbd4e47e9d6c419b265be2082bc",
 "res://data/weapons/smg.tres": "6fd044507f52bf6d39e917d7b49557c566389bb08bedfa6ecfd38d3b66e1688e",
-"res://data/weapons/spread.tres": "9c224fc883e91a925035c957b374831c16d3a8461f5a3846c7a4cf0f45bd1ad5"
+"res://data/weapons/spread.tres": "4832f1ee71f04319e683ca9d450f1a6b922a6b0f695557e68ca96b6ef827aa9a"
 })

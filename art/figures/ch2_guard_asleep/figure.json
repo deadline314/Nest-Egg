@@ -1,0 +1,73 @@
+{
+ "description": "專門畫的坐姿圖，分片疊起來，只做呼吸與點頭（StillFigure）。單位是世界像素，原點在地面、背的前方 7.1。由 art_src/characters/ch2_guard_asleep/build.py 產生。",
+ "top": 29.867,
+ "back": -7.1,
+ "front": 28.25,
+ "breath": {
+  "seconds": 4.6,
+  "rise": 0.42,
+  "from_y": -5.409,
+  "to_y": -20.562,
+  "from_x": 11.3,
+  "to_x": 5.3
+ },
+ "nod": {
+  "every": [
+   7.0,
+   12.0
+  ],
+  "degrees": 5.0
+ },
+ "parts": [
+  {
+   "file": "collar",
+   "at": [
+    -0.6,
+    -23.517
+   ],
+   "size": [
+    3.0,
+    2.8
+   ]
+  },
+  {
+   "file": "head",
+   "at": [
+    -4.55,
+    -29.867
+   ],
+   "size": [
+    9.2,
+    8.05
+   ],
+   "turns_at": [
+    -3.131,
+    -24.079
+   ]
+  },
+  {
+   "file": "body",
+   "at": [
+    -7.1,
+    -24.817
+   ],
+   "size": [
+    35.35,
+    25.1
+   ],
+   "breathes": true
+  },
+  {
+   "file": "clipboard",
+   "at": [
+    9.323,
+    -0.75
+   ],
+   "size": [
+    11.55,
+    1.5
+   ],
+   "still": true
+  }
+ ]
+}

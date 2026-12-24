@@ -59,6 +59,8 @@ var talk_count := 0
 var claimed: Dictionary[int, bool] = {}
 
 var _actor: CutsceneActor
+## 專門畫的姿勢圖（NpcData.figure）；有它就沒有 _actor。
+var _figure: StillFigure
 var _prompt: WorldPrompt
 var _bubble_pos := BUBBLE_POS
 ## 頭上的對話泡泡畫在自己的節點上：它是提示不是身體，不能跟著人在牆上投影（BG-141）。
@@ -124,7 +126,10 @@ func _ready() -> void:
 	body_exited.connect(_on_body_exited)
 	if data.kind == NpcData.Kind.PERSON or not data.rig_id.is_empty():
 		_build_visual()
-		if data.kind == NpcData.Kind.PERSON or _actor != null:
+		if _figure != null:
+			_shadow = ContactShadow.attach(_figure, (_figure.front - _figure.back) * 0.5)
+			_shadow.position.x = (_figure.front + _figure.back) * 0.5
+		elif data.kind == NpcData.Kind.PERSON or _actor != null:
 			_shadow = ContactShadow.attach(self, FIGURE_HALF_WIDTH)
 	_bubble = Node2D.new()
 	_bubble.add_to_group(WallShadows.SKIPPED_GROUP)
@@ -147,7 +152,9 @@ func _ready() -> void:
 	add_to_group(WorldState.GROUP)
 	add_to_group(GROUP)
 	Story.framing.register_target(self)
-	if _actor != null and _actor.rig != null:
+	if _figure != null:
+		_place_cues(_figure.top)
+	elif _actor != null and _actor.rig != null:
 		_fit_to_figure()
 	_local_available = not data.start_locked_locally
 	_present = _local_available and data.should_spawn()
@@ -360,8 +367,11 @@ func _fit_to_figure() -> void:
 		return
 	var above_pivot := RigLibrary.vec2(head_def.get("pivot")).y * float(skin.get("texture_scale", 0.25)) * float(skin.get("scale", 1.0))
 	var head_top := -to_local(_actor.rig.bone(&"head").global_position).y + above_pivot
-	if head_top <= 0.0:
-		return
+	if head_top > 0.0:
+		_place_cues(head_top)
+
+
+func _place_cues(head_top: float) -> void:
 	_bubble_pos = Vector2(0.0, -(head_top + BUBBLE_GAP) - BUBBLE_SIZE.y * 0.2)
 	var bubble_top := _bubble_pos.y - BUBBLE_SIZE.y * 0.8 - BUBBLE_BOB
 	_prompt.offset = Vector2(0.0, bubble_top - LABEL_GAP - WorldPrompt.PADDING.y)
@@ -377,6 +387,14 @@ func prompt_obstacle_rect() -> Rect2:
 
 ## 有骨架外觀就用骨架，沒有就用講者的頭像做剪影（兩者都沒有時只畫一個記號）。
 func _build_visual() -> void:
+	if not data.figure.is_empty():
+		_figure = StillFigure.new()
+		if _figure.setup(data.figure):
+			_figure.scale.x = data.facing
+			add_child(_figure)
+			return
+		_figure.free()
+		_figure = null
 	var rig_id := data.rig_id if ResourceLoader.exists(RigLibrary.CHARACTER_PATH % data.rig_id) else ""
 	if data.kind == NpcData.Kind.OBJECT and rig_id.is_empty():
 		push_warning("[NpcActor] %s 格 %s 的調查外觀無法載入：%s" % [data.id, cell, data.rig_id])
@@ -800,7 +818,7 @@ func _marks_visible() -> bool:
 
 
 func _shows_object_marker() -> bool:
-	return data.kind == NpcData.Kind.OBJECT and (_actor == null or _actor.rig == null)
+	return data.kind == NpcData.Kind.OBJECT and _figure == null and (_actor == null or _actor.rig == null)
 
 
 func _draw() -> void:

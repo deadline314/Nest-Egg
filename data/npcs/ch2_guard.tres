@@ -13,6 +13,7 @@ id = &"ch2_guard"
 display_name = "靠著牆的守衛"
 speaker = "label"
 rig_id = "ch2_patroller"
+figure = "ch2_guard_asleep"
 kind = 1
 pose = &"rest"
 loop = &""

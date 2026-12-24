@@ -1494,6 +1494,8 @@ def write_npc_files():
             reaction_subs.append(w.sub(body))
         lines = [f'script = ExtResource("{w.script_id}")', f'id = &"{ident}"', f'display_name = {json.dumps(n["name"], ensure_ascii=False)}',
                  f'speaker = "{n["speaker"]}"', f'rig_id = "{n["rig"]}"']
+        if n.get('figure'):  # 專門畫的坐姿圖，代替骨架
+            lines.append(f'figure = "{n["figure"]}"')
         if n.get('kind'):
             lines.append(f'kind = {n["kind"]}')
         for field in ('spawn_requires_flag', 'spawn_unless_flag'):

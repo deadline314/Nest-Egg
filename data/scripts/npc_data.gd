@@ -21,6 +21,8 @@ const MAX_OFFSET := 8.0
 @export var speaker: String = ""
 ## 骨架外觀 id（art/characters/<id>/）。找不到時自動退回頭像剪影。
 @export var rig_id: String = ""
+## 專門畫的姿勢圖 id（art/figures/<id>/，見 StillFigure）：站姿的零件彎不出來的坐姿用它代替骨架；讀不到時退回 rig_id。
+@export var figure: String = ""
 ## A live room controller must authorize this interaction after validating its state.
 @export var start_locked_locally := false
 ## 站姿（CutsceneActor.POSES 之一），例如受傷的人用 crouch。
