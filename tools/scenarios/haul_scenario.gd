@@ -141,6 +141,10 @@ func _one_run(index: int) -> Dictionary:
 					player.global_position.x / 16.0, player.global_position.y / 16.0, _haul._x() / 16.0, _haul.porter.actor.position.y / 16.0])
 		_play(delta)
 	_release()
+	if _haul.phase not in [HaulEncounter.Phase.FAREWELL, HaulEncounter.Phase.GONE]:
+		print("[Haul] 沒跑完：在 (%.1f, %.1f)，要去 %s，%s，鎖定 %s，樹暫停 %s，狀態 %s" % [player.global_position.x / 16.0, player.global_position.y / 16.0, _route[_next],
+				HaulEncounter.Phase.keys()[_haul.phase], GameplayLock.is_locked(), get_tree().paused, Player.State.keys()[player.state]])
+		print("\n".join(_log.slice(maxi(0, _log.size() - 25))))
 	return {"grabs": grabs, "seconds": spent, "closest": closest if closest < INF else -1.0, "hurt": health - player.health.current,
 			"done": _haul.phase in [HaulEncounter.Phase.FAREWELL, HaulEncounter.Phase.GONE]}
 
