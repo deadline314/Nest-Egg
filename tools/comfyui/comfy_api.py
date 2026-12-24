@@ -111,7 +111,7 @@ def run(graph, name, retries=None):
     while len(reasons) <= retries:
         comfy_guard.wait_for_neighbour()
         try:
-            with comfy_guard.server_lock():
+            with comfy_guard.server_lock("picture"):
                 while len(reasons) <= retries:
                     if restart:
                         comfy_guard.restart_server(restart)

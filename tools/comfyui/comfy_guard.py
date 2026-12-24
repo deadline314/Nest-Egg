@@ -104,28 +104,41 @@ def _owner() -> str:
 _lock_held = False  # by this process: while it is true nothing may sit and wait for the neighbour
 
 
-@contextlib.contextmanager
-def server_lock():
-    """One generation client at a time. Two clients on one server restart it under each other (seen in the first selftest)
-    and double the memory pressure. The OS releases the lock when the process dies."""
-    global _lock_held
-    LOCK_PATH.parent.mkdir(parents=True, exist_ok=True)
-    f = open(LOCK_PATH, "a+b")
-    announced = 0.0
-    while True:
+def _my_turn(ticket: Path) -> bool:
+    """First come, first served, but pictures and everything else (screenshots, films) take turns: with sixteen films
+    waiting a picture had one chance in twenty minutes. A ticket is a file named <time>-<pid>-<kind>."""
+    waiting = []
+    for other in ticket.parent.glob("*-*-*"):
         try:
-            f.seek(0)
-            if os.name == "nt":
-                msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+            _, pid, kind = other.name.split("-")
+            if _pid_alive(int(pid)):
+                waiting.append((kind, other.name))
             else:
-                fcntl.flock(f.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
-            break
-        except OSError:
-            if time.time() - announced >= 300:  # 一開始說一次，之後每 5 分鐘再說一次誰拿著、拿了多久
-                print(f"  [comfy] another GPU job is running ({_owner()}); waiting for it to finish", flush=True)
-                announced = time.time()
-            time.sleep(3)
+                other.unlink(missing_ok=True)
+        except (OSError, ValueError):
+            continue  # 剛好被它的主人刪掉，或不是排隊的檔案
     try:
+        last = (ticket.parent / "last").read_text(encoding="utf-8")
+    except OSError:
+        last = ""
+    return ticket.name == min(waiting, key=lambda w: (w[0] == last, w[1]), default=("", ticket.name))[1]
+
+
+@contextlib.contextmanager
+def server_lock(kind: str = "screen"):
+    """One generation client at a time. Two clients on one server restart it under each other (seen in the first selftest)
+    and double the memory pressure. The OS releases the lock when the process dies. kind: "picture" or "screen"."""
+    global _lock_held
+    queue = LOCK_PATH.with_name("comfy_queue")
+    queue.mkdir(parents=True, exist_ok=True)
+    ticket = queue / f"{time.time_ns():020d}-{os.getpid()}-{kind}"
+    ticket.touch()
+    try:
+        f = _take_lock(ticket)
+    finally:
+        ticket.unlink(missing_ok=True)
+    try:
+        (queue / "last").write_text(kind, encoding="utf-8")
         OWNER_PATH.write_text(json.dumps({"pid": os.getpid(), "since": time.time(), "cmd": " ".join(os.sys.argv)[:300]}), encoding="utf-8")
     except OSError:
         pass
@@ -144,6 +157,27 @@ def server_lock():
         else:
             fcntl.flock(f.fileno(), fcntl.LOCK_UN)
         f.close()
+
+
+def _take_lock(ticket: Path):
+    """Waits for our turn and for the lock; returns the locked file."""
+    f = open(LOCK_PATH, "a+b")
+    announced = 0.0
+    while True:
+        try:
+            if not _my_turn(ticket):
+                raise BlockingIOError
+            f.seek(0)
+            if os.name == "nt":
+                msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                fcntl.flock(f.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+            return f
+        except OSError:
+            if time.time() - announced >= 300:  # 一開始說一次，之後每 5 分鐘再說一次誰拿著、拿了多久
+                print(f"  [comfy] another GPU job is running ({_owner()}); waiting for it to finish", flush=True)
+                announced = time.time()
+            time.sleep(1)
 
 
 class ComfyStalled(RuntimeError):

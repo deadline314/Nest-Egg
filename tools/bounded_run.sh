@@ -51,7 +51,11 @@ run_bounded() {
 	local log="$1"
 	shift
 	local max_bytes=$((BOUNDED_LOG_MB * 1024 * 1024))
-	nice -n 10 "$@" > "$log" 2>&1 &   # 讓出 CPU 給正在用這台電腦的人；Windows 上子程序也會是低於一般的優先權
+	# 讓出 CPU 給正在用這台電腦的人；Windows 上子程序也會是低於一般的優先權。外面已經降過就不再加：疊到 19 會變成
+	# 「閒置」優先權，CPU 一忙就完全不動（2026-12-24 一批測試 12 分鐘只跑了 1 秒，還佔著全部人共用的測試鎖）。
+	local level
+	level="$(nice)"
+	nice -n $((level < 10 ? 10 - level : 0)) "$@" > "$log" 2>&1 &
 	local pid=$!
 	BOUNDED_PIDS+=("$pid")
 	local waited=0 reason=""
