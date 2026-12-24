@@ -13,6 +13,7 @@ func run() -> void:
 	await _test_volley_shares_one_light()
 	await _test_blast_shape()
 	await _test_rolling_fire()
+	await _test_shotgun_muzzles()
 	_test_exposure_budget()
 	_test_source_literals()
 	await _test_gunfire()
@@ -857,6 +858,49 @@ func _test_rolling_fire() -> void:
 	await physics_frames(180)
 	check(not fire.is_burning() and not fire.is_physics_processing() and not shared.is_burning() and not shared.is_physics_processing(), "every fire burns out and stops ticking")
 	await end_level(level)
+
+
+## 霰彈槍的三個槍口（NE-641）：龍息口的火不沉到地下、餘火不擠掉真正的油火；電叉口的鐵砂之間有電弧，換一槍不會連到上一槍；半空中的小爆炸不掉到地下。
+func _test_shotgun_muzzles() -> void:
+	FireFx.style = &"puffs"
+	await open_level(10.0)
+	level.player.health.setup(999, 0.0)
+	await physics_frames(2)
+	var feet := level.player.global_position
+	var fire := Fx._fire as FirePuffs
+	var spread := (load("res://data/weapons/spread.tres") as WeaponData).duplicate(true) as WeaponData
+	spread.projectile = spread.projectile.duplicate() as ProjectileSpec
+	var muzzle := feet + Vector2(10, -26)
+	Fx.burn_ground(feet + Vector2(120, 0), 15.0, 9.0)
+	var lowest := -INF
+	var most := 0
+	for shot in 4:
+		spread.projectile.gunfire = &"shotgun_fire"
+		WeaponSystem.fire(spread, muzzle, Vector2.RIGHT.rotated(0.2), Combat.Team.PLAYER)
+		WeaponSystem.muzzle_feedback(spread, muzzle, Vector2.RIGHT.rotated(0.2))
+		Fx.explosion(feet + Vector2(70, -34), 34.0, 0, Combat.Team.PLAYER, &"test_small_blast")
+		for frame in 30:
+			await physics_frames(1)
+			most = maxi(most, fire._pools.size())
+			for i in FirePuffs.MAX_PUFFS:
+				if fire._life[i] > 0.0:
+					lowest = maxf(lowest, fire._pos[i].y)
+	check(lowest <= feet.y + 0.5, "the dragon muzzle and a blast at waist height never burn below the ground (%.1f vs %.1f)" % [lowest, feet.y])
+	check(most > 1 and most <= FirePuffs.MAX_POOLS and fire._pools.any(func(spot: Array) -> bool: return float(spot[1]) == 15.0), "embers glow on the ground without pushing out burning oil (%d places)" % most)
+	spread.projectile.gunfire = &"shotgun_arc"
+	var arcs := 0
+	for shot in 2:
+		WeaponSystem.fire(spread, muzzle, Vector2.RIGHT, Combat.Team.PLAYER)
+		var flying := level.find_children("*", "Projectile", true, false).filter(func(node: Projectile) -> bool: return node.active and node.spec == spread.projectile and node._flown == 0.0)
+		var linked := flying.filter(func(node: Projectile) -> bool: return node._mate != null)
+		check(flying.size() == spread.pellets and linked.size() == spread.pellets - 1 and linked.all(func(node: Projectile) -> bool: return node._mate in flying),
+				"each charged pellet is tied to the one before it in the same shot (%d of %d)" % [linked.size(), flying.size()])
+		for frame in 12:
+			await physics_frames(1)
+			arcs = maxi(arcs, Fx._arcs.alive_count())
+	check(arcs > 0 and arcs <= ArcField.CAPACITY / 2, "electricity jumps between the pellets without filling the arc field (%d)" % arcs)
+	await end_level(level)
+	FireFx.style = &""
 
 
 ## 貼地的爆炸只往上炸開、火球不沉到地板底下；半空中的爆炸四面炸開。用換回手繪火舌時的火球量。

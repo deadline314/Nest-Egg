@@ -19,6 +19,8 @@ const SMOKE_LAYERS := 2
 ## 爆炸的火團不和別團連成一片：最後一層一團一團疊上去，每團自己有暗邊與亮的裡側。
 const LUMP := VARIANTS * 2
 const LIGHT_COLOR := Color(1.0, 0.5, 0.16)
+## 半徑到這麼大，火團才用全速散開（油桶、燃料罐）。
+const FULL_BLAST := 62.0
 ## 每一檔畫質：多久噴一團、火團放大多少（團少的時候補滿）、變成煙的機會倍率。
 const BUDGET: Dictionary[int, Vector3] = {
 	LightQuality.Tier.LOW: Vector3(0.03, 1.22, 0.5), LightQuality.Tier.MEDIUM: Vector3(0.021, 1.08, 0.8), LightQuality.Tier.HIGH: Vector3(0.016, 1.0, 1.0),
@@ -34,6 +36,8 @@ const SOAK_TIME := 0.35
 const POOL_TIME := 1.8
 const POOL_HALF := 15.0
 const MAX_POOLS := 4
+## 比這個窄的是幾點餘火：火團少、也矮，滿了就不加，不會把真正的油火擠掉。
+const POOL_FULL := 8.0
 ## 撞牆後往兩側滑開的比例、往上的機會、往外捲的力道（弧度／秒）。
 const WALL_SPREAD := 0.62
 const WALL_UP := 0.68
@@ -162,31 +166,52 @@ func flare(from: Vector2, to: Vector2, amount: float, half := 4.0) -> void:
 	_puff(Kind.SMALL, from, along.rotated(randf_range(-0.2, 0.2)) * DRAG * 0.9 / (1.0 - exp(-DRAG * life)), life, Vector2(half * 1.3, half * 3.2) * lerpf(0.6, 1.0, amount), 0.5, 0.1, INF, along.angle())
 
 
-func pool(at: Vector2, half: float, seconds: float) -> void:
+func pool(at: Vector2, half: float, seconds: float, delay := 0.0) -> void:
 	for spot in _pools:
 		if (spot[0] as Vector2).distance_to(at) < half + float(spot[1]):  # 同一灘：續燒，不疊第二層
 			spot[2] = maxf(spot[2], seconds)
 			spot[3] = maxf(spot[3], seconds)
 			return
 	if _pools.size() >= MAX_POOLS:
+		if half < POOL_FULL:
+			return
 		_pools.remove_at(0)
-	_pools.append([at, half, seconds, seconds, 0.0])
+	_pools.append([at, half, seconds + delay, seconds + delay, delay])
 	set_physics_process(true)
+
+
+func gust(from: Vector2, direction: Vector2, reach: float, spread: float, count: int, size: float, stop := INF, floor_y := INF) -> bool:
+	var budget := BUDGET[LightQuality.tier()]
+	if LightQuality.tier() == LightQuality.Tier.LOW:
+		count = ceili(count * 0.6)
+	for i in count:
+		var lean := lerpf(-spread, spread, (i + randf()) / count)
+		var dir := direction.rotated(lean)
+		var life := randf_range(0.2, 0.34)
+		# 中間噴得遠、兩側短；前方有牆就停在牆前，靠浮力往上捲。每一團停在不同的深度，近的小、遠的大，火才從槍口一路連出去。
+		var depth := fposmod(i * 0.618, 1.0)
+		var far := reach * lerpf(0.08, 1.0, depth) * (1.0 - 0.45 * absf(lean) / maxf(spread, 0.01))
+		var to := size * lerpf(0.55, 1.25, depth) * randf_range(0.9, 1.1) * budget.y
+		far = clampf(far, 0.0, maxf(0.0, stop - to * 0.45))
+		_puff(Kind.SMALL, from + dir * 2.0, dir * far * JET_DRAG / (1.0 - exp(-JET_DRAG * life)), life, Vector2(size * 0.35, to), JET_LIFT, 0.3, floor_y, dir.angle(), 0.5 * depth + randf_range(0.0, 0.2))  # 越外面越暗紅，才看得出一團一團
+	return true
 
 
 func burst(at: Vector2, radius: float, floor_y := INF) -> bool:
 	var grounded := floor_y < INF
 	var budget := BUDGET[LightQuality.tier()]
-	var count := roundi(clampf(radius * 0.36, 8.0, 22.0) * (0.65 if LightQuality.tier() == LightQuality.Tier.LOW else 1.0))
+	var tight := clampf(radius / FULL_BLAST, 0.5, 1.0)  # 小爆炸的火團要擠在一起，散太開就只剩幾塊各飄各的
+	var ground := floor_y if grounded else Fx.floor_y_below(at, radius * 2.5)  # 在空中炸開，往下的火也只能落到地面
+	var count := roundi(clampf(radius * 0.36, 15.0, 22.0) * (0.65 if LightQuality.tier() == LightQuality.Tier.LOW else 1.0))
 	var outer := count - roundi(count * 0.42)
 	for i in count:
 		var middle := i >= outer  # 四成留在中間，散開後底下才不會空一塊；後畫，亮的疊在暗的上面。小一點，才不會一大團光滑的蓋住其他的
 		var share := (float(i - outer) if middle else float(i)) + randf_range(-0.2, 1.2)
 		var angle := (-PI if grounded else 0.0) + (PI if grounded else TAU) * share / float(count - outer if middle else outer)
 		var out := Vector2.from_angle(angle)
-		var speed := radius * (randf_range(0.6, 1.6) if middle else randf_range(1.9, 4.6))
+		var speed := radius * tight * (randf_range(0.6, 1.6) if middle else randf_range(1.9, 4.6))
 		_puff(Kind.SMALL, at + out * radius * randf_range(0.05, 0.25), out * speed, randf_range(0.42, 0.72), Vector2(0.42, 0.75) * radius * (randf_range(0.55, 0.9) if middle else randf_range(0.65, 1.25)) * budget.y,
-				0.7, 0.6, floor_y, angle, randf_range(0.0, 0.3) if middle else randf_range(0.42, 0.85), true)
+				0.7 * tight, 0.6 * tight, ground, angle, randf_range(0.0, 0.3) if middle else randf_range(0.42, 0.85), true)
 	return true
 
 
@@ -302,10 +327,11 @@ func _feed_pools(delta: float, budget: Vector3) -> void:
 		if float(spot[4]) > 0.0:
 			continue
 		var left := sqrt(float(spot[2]) / float(spot[3]))
-		spot[4] = budget.x * 1.6 / left
+		var full := minf(1.0, float(spot[1]) / POOL_FULL)
+		spot[4] = budget.x * 1.6 / (left * full)
 		var centre: Vector2 = spot[0]
 		_puff(Kind.SMALL, centre + Vector2(randf_range(-1.0, 1.0) * float(spot[1]) * left, -2.0), Vector2(randf_range(-10.0, 10.0), -14.0), randf_range(0.3, 0.48),
-				Vector2(7.0, 14.0) * lerpf(0.5, 1.0, left), 0.4, 0.2, centre.y, -PI * 0.5, randf_range(0.0, 0.35))
+				Vector2(7.0, 14.0) * lerpf(0.5, 1.0, left) * lerpf(0.35, 1.0, full), 0.4, 0.2, centre.y, -PI * 0.5, randf_range(0.0, 0.35))
 
 
 ## 現在的手腳在哪裡；回傳有幾段，沒有骨架是 0。

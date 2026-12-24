@@ -212,6 +212,15 @@ BURSTS = {
     "flash_rifle": {"jet": 0.92, "spread": 0.15, "sides": [(0.62, 0.42, 0.17), (1.15, 0.26, 0.16)], "count": 8},
     "flash_small": {"jet": 0.8, "spread": 0.24, "sides": [(0.75, 0.3, 0.2)], "count": 8},
     "flash_shotgun": {"jet": 0.94, "spread": 0.3, "sides": [(0.5, 0.7, 0.16)], "count": 6},
+    # The shotgun's three muzzles (NE-641) are cut in flat steps like the rolling fire: name them with "tones".
+    "flash_breath": {"jet": 0.72, "spread": 0.5, "sides": [(0.62, 0.7, 0.24), (1.1, 0.42, 0.2)], "count": 5, "tones": "fire"},
+    "flash_choke": {"jet": 0.97, "spread": 0.1, "sides": [(0.13, 0.5, 0.05)], "count": 5, "tones": "fire", "size": (208, 48), "calm": 0.32},
+    "flash_arc": {"jet": 0.62, "spread": 0.2, "sides": [(0.42, 0.55, 0.1)], "count": 5, "tones": "cold"},
+}
+# (heat where the step begins, its colour), from the torn rim to the core.
+TONES = {
+    "fire": ((0.05, (0.33, 0.06, 0.03)), (0.15, (0.80, 0.21, 0.05)), (0.32, (1.0, 0.48, 0.11)), (0.56, (1.0, 0.80, 0.42))),
+    "cold": ((0.05, (0.30, 0.08, 0.05)), (0.14, (0.86, 0.34, 0.12)), (0.30, (0.62, 0.74, 0.92)), (0.55, (0.88, 0.95, 1.0))),
 }
 
 
@@ -220,13 +229,15 @@ def burst(name: str, seed: int) -> tuple[Image.Image, tuple[float, float]]:
     A forward jet and a few side jets of random length, so that no two shots look alike. The anchor is the middle of the muzzle."""
     spec = BURSTS[name]
     rng = np.random.default_rng(seed)
-    w, h, ss = 128, 88, 3
+    w, h = spec.get("size", (128, 88))
+    ss = 3
     y, x = np.mgrid[0:h * ss, 0:w * ss].astype(np.float32) / (w * ss)
     ax, ay = 0.09, h / w / 2
     dx, dy = x - ax, y - ay
     warp = lambda s, k: (noise(w * ss, h * ss, s, s, seed * 7 + k) - 0.5)
-    dx = dx + warp(16, 1) * 0.10 + warp(6, 2) * 0.045
-    dy = dy + warp(16, 3) * 0.12 + warp(6, 4) * 0.05
+    calm = spec.get("calm", 1.0)  # a long thin flash wanders less and starts from a smaller ball of gas
+    dx = dx + calm * warp(16, 1) * 0.10 + calm * warp(6, 2) * 0.045
+    dy = dy + calm * warp(16, 3) * 0.12 + calm * warp(6, 4) * 0.05
     r = np.hypot(dx, dy) + 1e-4
     angle = np.arctan2(dy, dx)
     lobes = [(rng.uniform(-0.09, 0.09), spec["jet"] * rng.uniform(0.72, 1.0), spec["spread"] * rng.uniform(0.8, 1.25))]
@@ -239,10 +250,20 @@ def burst(name: str, seed: int) -> tuple[Image.Image, tuple[float, float]]:
         reach = length * (1 - ax) * np.exp(-((angle - tilt) / half) ** 2)
         density = np.maximum(density, 1 - r / np.maximum(reach, 1e-3))
     r = np.hypot(np.where(dx < 0, dx * 3.2, dx), dy)  # rounded at the back: the gas starts inside the barrel
-    density = np.maximum(density, 0.9 - r / 0.12)  # the ball of gas at the muzzle itself
+    density = np.maximum(density, 0.9 - r / (0.12 * calm ** 0.6))  # the ball of gas at the muzzle itself
     grain = noise(w * ss, h * ss, 5, 3, seed * 7 + 5)
     density = density + (grain - 0.55) * 0.5 * smooth(r, 0.05, 0.5) * smooth(density, -0.12, 0.05)
     heat = np.clip(density, 0, 1)
+    if "tones" in spec:
+        heat *= np.clip((x * w - 6) / 3, 0, 1) * edge_fade(heat.shape, 14)
+        blobs, count = ndimage.label(heat > 0.05)  # keep the flame and the few big torn pieces; the rest would be specks
+        sizes = ndimage.sum_labels(np.ones_like(heat), blobs, np.arange(count + 1))
+        heat *= np.isin(blobs, [k for k in np.argsort(-sizes[1:])[:5] + 1 if sizes[k] > 260])
+        rgb = np.zeros((*heat.shape, 3), np.float32)
+        for start, colour in TONES[spec["tones"]]:
+            step = smooth(heat, start, start + 0.02)[..., None]
+            rgb = rgb * (1 - step) + np.array(colour) * step
+        return shrink(premultiplied(rgb, smooth(heat, 0.05, 0.07) * 0.9), (w, h)), (ax, 0.5)
     rgb = np.zeros((*heat.shape, 3), np.float32)
     for lo, hi, colour in ((0.0, 0.2, (0.42, 0.13, 0.03)), (0.1, 0.42, (0.46, 0.4, 0.17)), (0.3, 0.72, (0.16, 0.46, 0.7))):
         rgb += smooth(heat, lo, hi)[..., None] * np.array(colour)

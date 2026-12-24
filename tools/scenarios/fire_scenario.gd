@@ -1,6 +1,6 @@
 extends "res://tools/scenarios/combat_reel_scenario.gd"
 ## 火（NE-601）：噴到人、噴到牆、油桶引信到爆炸後的油火，同一個地方連續拍。給人看的用引擎的 --write-movie 錄：
-##   --scenario=fire [--style=puffs|tongues] [--beats=body,wall,barrel,bosses] [--view=2.4] [--low|--medium] [--reduce-flashes] [--place=關卡檔:牆的欄:列]
+##   --scenario=fire [--style=puffs|tongues] [--beats=body,wall,barrel,launcher,bosses] [--view=2.4] [--low|--medium] [--reduce-flashes] [--place=關卡檔:牆的欄:列]
 ##   --cost：不拍，量兩把噴火槍加身上、地上的火每格花多少（處理器、顯示卡，開關輪流相減）。
 
 ## 倒下時身上會爆的頭目；棘倒下沒有爆炸，看門狗另外有飛彈。
@@ -111,6 +111,25 @@ func _beat_barrel() -> void:
 	barrel._fuse_left = barrel.data.fuse
 	_mark("barrel")
 	await wait(barrel.data.fuse + 3.0)
+
+
+## 榴彈：用真的射擊鍵打一發，拍出膛、拖煙、爆炸到煙散。
+func _beat_launcher() -> void:
+	await clear_enemies()
+	await _stand()
+	player.loadout.select(player.loadout.equip(load("res://data/weapons/launcher.tres") as WeaponData))
+	player.loadout.refill_all()
+	var foe := spawn_enemy("res://data/enemies/collector_heavy.tres", _x / TILE + 7.0, _floor)
+	foe.health.setup(999, 0.0)
+	foe.facing = -1
+	foe.set_physics_process(false)
+	_look(_x + 58.0)
+	await wait(0.6)
+	_mark("launcher")
+	_hold(&"shoot", true)
+	await wait(0.1)
+	_hold(&"shoot", false)
+	await wait(3.0)
 
 
 ## 頭目身上的火一個一個看：站著不動直接播倒下的連環爆炸；看門狗先挨著炸三發飛彈，最後是打壞零件的小爆炸。

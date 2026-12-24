@@ -91,9 +91,14 @@ func cling(bounds: Rect2, velocity: Vector2, strength: float, rig: CharacterRig 
 	set_physics_process(true)
 
 
-## 地上的一片油火：at 是地面上的中心，half 是半寬，燒 seconds 秒，越燒越小。只是畫面，不傷人。
-func pool(_at: Vector2, _half: float, _seconds: float) -> void:
+## 地上的一片油火：at 是地面上的中心，half 是半寬，燒 seconds 秒，越燒越小；delay 秒後才燒起來。只是畫面，不傷人。
+func pool(_at: Vector2, _half: float, _seconds: float, _delay := 0.0) -> void:
 	pass
+
+
+## 一口就噴完的火（龍息口）：spread 是往兩側散開的弧度，stop 是前方多遠有牆。這種畫法沒有做就回傳 false。
+func gust(_from: Vector2, _direction: Vector2, _reach: float, _spread: float, _count: int, _size: float, _stop := INF, _floor_y := INF) -> bool:
+	return false
 
 
 ## 炸開的一團火與煙。這種畫法沒有做就回傳 false，由呼叫端改用原本的。

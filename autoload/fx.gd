@@ -26,6 +26,9 @@ const MARK_CAPACITY := 96
 ## 特效克制係數：粒子數量、閃光與衝擊波的整體強度。想整體加強或減弱特效，只動這幾個數字（1.0＝原本設計的量）。
 const PARTICLE_SCALE := 0.5
 const FLARE_SCALE := 0.7
+## 身上帶電：每個物理格冒一道電弧的機會（強度 1 時）。
+const SHOCK_RATE := 0.22
+const SHOCK_COLOR := Color(0.56, 0.77, 1.0)
 ## 同一瞬間、這個距離內的命中閃光只畫一個（像素）。
 const FLARE_MERGE := 40.0
 const SHOCK_PUFFS := 12
@@ -743,9 +746,33 @@ func fireball(position: Vector2, radius: float, color: Color, floor_y := INF) ->
 
 
 ## 地上留一片油火，越燒越小；at 是地面上的點。只是畫面，不傷人。
-func burn_ground(at: Vector2, half: float, seconds: float) -> void:
+func burn_ground(at: Vector2, half: float, seconds: float, delay := 0.0) -> void:
 	if _fire != null:
-		_fire.pool(at, half, seconds)
+		_fire.pool(at, half, seconds, delay)
+
+
+## 一口就噴完的火：碰到牆停在牆前，貼著地的不會穿過地面（FireFx.gust）。
+func gust(from: Vector2, direction: Vector2, reach: float, spread: float, count: int, size: float) -> void:
+	if _fire == null or _container == null:
+		return
+	_floor_query.from = from
+	_floor_query.to = from + direction * reach
+	var hit := _container.get_world_2d().direct_space_state.intersect_ray(_floor_query)
+	_fire.gust(from, direction, reach, spread, count, size, from.distance_to(hit["position"]) if not hit.is_empty() else INF, floor_y_below(from, 60.0))
+
+
+## 身上帶電：短電弧沿著手腳竄，強度 1 → 0 越來越稀疏。每個物理格呼叫一次，停止呼叫就沒了。沒有骨架就在 bounds 裡竄。
+func shock_body(bounds: Rect2, strength: float, rig: CharacterRig = null) -> void:
+	if randf() > strength * SHOCK_RATE:
+		return
+	var a := bounds.position + bounds.size * Vector2(randf(), randf())
+	var b := bounds.position + bounds.size * Vector2(randf(), randf())
+	var limb: Array = FirePuffs.LIMBS[randi_range(1, FirePuffs.LIMBS.size() - 1)]
+	if is_instance_valid(rig) and rig.is_valid() and rig.has_bone(limb[0]) and rig.has_bone(limb[1]):
+		var side := (randf_range(-1.5, 1.5)) * float(limb[2])
+		a = rig.bone(limb[0]).global_position + Vector2(side, 0.0)
+		b = rig.bone(limb[1]).global_position - Vector2(side, 0.0)
+	arc(a, b, SHOCK_COLOR, 0.07)
 
 
 ## 裝油的東西炸開後，正下方的地面留一片油火；底下沒有地面就沒有。

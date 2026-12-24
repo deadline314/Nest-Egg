@@ -20,6 +20,17 @@ const WAKE_STEP := 46.0
 const WAKE_LIFE := 0.2
 ## 彈痕留在牆上幾秒、往牆裡陷多少。
 const MARK_LIFE := 14.0
+## 電弧在相鄰兩顆鐵砂之間：太近看不出來、太遠不連；每一格有這個機會拉一道。
+const ARC_GAP := Vector2(3.0, 40.0)
+const ARC_CHANCE := 0.1
+const ARC_JUMP := Vector2(15.0, 26.0)
+## 鐵砂飛這麼遠掉一點火星；落地的餘火多寬、燒幾秒。
+const EMBER_STEP := 13.0
+const EMBER_HALF := 3.5
+const EMBER_LIFE := Vector2(0.9, 1.7)
+const EMBER_GRAVITY := 620.0
+const RESIDUES: Array[StringName] = [&"ember", &"arc"]
+const CONDUCTORS: Array[StringName] = [&"metal", &"armor", &"energy"]
 const MARK_DEPTH := 1.4
 
 static var _looks: Dictionary = {}
@@ -76,6 +87,15 @@ static func validate() -> PackedStringArray:
 			errors.append("%s 的 %s.frames 要在 1～3 格（太久槍會顯得慢）" % [PATH, id])
 		if float(look.get("glow", 0.0)) > LightKit.HDR_PEAK_MAX:
 			errors.append("%s 的 %s.glow 超過發光上限" % [PATH, id])
+		if look.has("residue") and not StringName(str(look["residue"])) in RESIDUES:
+			errors.append("%s 的 %s.residue 只能是 %s" % [PATH, id, RESIDUES])
+		if look.has("color") and not Color.html_is_valid(str(look["color"])):
+			errors.append("%s 的 %s.color 不是顏色" % [PATH, id])
+		if look.has("gust"):
+			var gust: Dictionary = look["gust"] if look["gust"] is Dictionary else {}
+			for field in ["reach", "spread", "count", "size"]:
+				if not (gust.get(field) is float or gust.get(field) is int) or float(gust[field]) <= 0.0:
+					errors.append("%s 的 %s.gust.%s 要是大於 0 的數字" % [PATH, id, field])
 	for style: String in _styles:
 		if not _looks.has(str(_styles[style])):
 			errors.append("%s 的 styles.%s 指到不存在的「%s」" % [PATH, style, _styles[style]])
@@ -84,7 +104,14 @@ static func validate() -> PackedStringArray:
 
 ## 開火那一瞬照亮四周的顏色與時間：火藥是暖橘色，電能武器才是武器自己的顏色。
 static func light_color(look: Dictionary, color: Color) -> Color:
+	if look.has("color"):
+		return shot_color(look, color)
 	return POWDER_LIGHT.lerp(color, float(look.get("tint", 1.0)))
+
+
+## 這種彈自己的顏色；沒寫就用武器或子彈的。
+static func shot_color(look: Dictionary, color: Color) -> Color:
+	return Color.from_string(str(look["color"]), color) if look.has("color") else color
 
 
 static func light_time(look: Dictionary) -> float:
@@ -110,6 +137,13 @@ static func fire(look: Dictionary, muzzle: Vector2, direction: Vector2, color: C
 		if not field.emit(flash, muzzle, Vector2.ZERO, life, length, length * FLAME_SHRINK, SpriteField.premultiplied(tint, flash_scale, glow),
 				SpriteField.premultiplied(tint, 0.3 * flash_scale, glow * 0.8), dir.angle(), 0.0, 0.0, 0.0, 0.0, INF, randf() < 0.5, 1.0, follow):
 			Fx.flare(muzzle, color, length * 0.6, 0.05)
+	color = shot_color(look, color)
+	if look.has("gust"):
+		var gust: Dictionary = look["gust"]
+		Fx.gust(muzzle, dir, float(gust["reach"]) * strength, float(gust["spread"]), int(gust["count"]), float(gust["size"]) * strength)
+	if str(look.get("residue", "")) == "arc":
+		for side: float in [-1.0, 1.0]:
+			Fx.arc(muzzle + dir.orthogonal() * side * 2.5, muzzle + dir.rotated(side * randf_range(0.1, 0.5)) * randf_range(12.0, 22.0), color, 0.06)
 	if LightQuality.tier() == LightQuality.Tier.LOW:
 		return
 	var grains := sparks if sparks >= 0 else int(look["sparks"])
@@ -164,6 +198,44 @@ static func wake(look: Dictionary, from: Vector2, to: Vector2, color: Color) -> 
 	field.emit(StringName(str(look["wake"])), (from + to) * 0.5, Vector2(0.0, -5.0), WAKE_LIFE, length * 1.5, length * 1.5,
 			SpriteField.premultiplied(Color.WHITE.lerp(color, 0.55), 0.8 * Settings.flash_scale(), 1.1), SpriteField.premultiplied(color, 0.0),
 			(to - from).angle(), 0.0, 0.0, 0.0, 0.0, INF, randf() < 0.5)
+
+
+## 帶火或帶電的鐵砂飛過的路上。mate 是同一槍裡的上一顆；flown 是到這一格為止飛了多遠。
+static func residue_trail(look: Dictionary, from: Vector2, at: Vector2, flown: float, mate: Vector2) -> void:
+	if look["residue"] == "arc":
+		var gap := at.distance_to(mate) if mate.is_finite() else 0.0
+		if gap > ARC_GAP.x and gap < ARC_GAP.y and randf() < ARC_CHANCE:
+			Fx.arc(at, mate, shot_color(look, Color.WHITE), 0.05)
+	elif int(flown / EMBER_STEP) != int((flown - from.distance_to(at)) / EMBER_STEP) and LightQuality.tier() != LightQuality.Tier.LOW:
+		Fx.sparks(at, shot_color(look, Color.WHITE), 1, 60.0, 0.3, from - at, 1.2, 260.0)
+
+
+## 鐵砂飛完了。hit 是打到什麼材質，空的＝在空中熄掉。
+static func residue_end(look: Dictionary, at: Vector2, normal: Vector2, hit: StringName) -> void:
+	var color := shot_color(look, Color.WHITE)
+	if look["residue"] == "arc":
+		if hit == &"":
+			return
+		var along := normal.orthogonal() * (1.0 if randf() < 0.5 else -1.0)
+		if not hit in CONDUCTORS:
+			Fx.arc(at, at + along * randf_range(5.0, 9.0) + normal * 2.0, color, 0.07)
+			return
+		var land := at + along * randf_range(ARC_JUMP.x, ARC_JUMP.y) + normal * 2.0
+		Fx.arc(at, land, color, 0.13)
+		Fx.sparks(land, color, 2, 150.0, 0.16, normal, 1.4, 380.0)
+		return
+	if hit != &"":
+		Fx.gust(at + normal * 2.0, normal, 9.0, 0.9, 2, 9.0)
+	var floor_y := Fx.floor_y_below(at, 90.0)
+	var field := Fx.sprites()
+	if field == null or is_inf(floor_y) or randf() < 0.4:
+		return
+	var speed := Vector2(normal.x * randf_range(10.0, 45.0), randf_range(-40.0, 0.0))
+	var fall := (-speed.y + sqrt(speed.y * speed.y + 2.0 * EMBER_GRAVITY * maxf(0.0, floor_y - at.y))) / EMBER_GRAVITY
+	var life := randf_range(EMBER_LIFE.x, EMBER_LIFE.y)
+	field.emit(&"chip", at, speed, fall + life, 2.0, 1.4, SpriteField.premultiplied(Color(1.0, 0.56, 0.16), 1.0, 1.5), SpriteField.premultiplied(Color(0.2, 0.03, 0.01), 0.8),
+			randf() * TAU, randf_range(-12.0, 12.0), EMBER_GRAVITY, 0.0, 0.35, floor_y)
+	Fx.burn_ground(Vector2(at.x + speed.x * fall, floor_y), EMBER_HALF, life * 0.8, fall)
 
 
 ## 命中面噴出來的一團東西（塵土、水花、電光）。資料：cell、length、life、alpha、tint，light＝自己發光（不跟著環境變暗）、

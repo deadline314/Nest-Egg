@@ -140,10 +140,6 @@ var _dash_cooldown_left := 0.0
 var _air_dash_used := false
 var _air_jump_used := false
 var _fire_cooldown_left := 0.0
-const SPIT_TIME := 0.16
-const SPIT_REACH := 52.0
-var _spit_left := 0.0
-var _spit: TelegraphFx
 enum MeleePhase { NONE, WINDUP, ACTIVE, RECOVERY }
 ## 近戰模組（NE-277）。下面的 _melee_* 是舊名稱的轉接（測試與工具沿用），資料都在模組裡。
 var melee := MeleeModule.new(self)
@@ -592,7 +588,6 @@ func _tick_timers(delta: float) -> void:
 	_jump_buffer_left = maxf(0.0, _jump_buffer_left - delta)
 	_dash_cooldown_left = maxf(0.0, _dash_cooldown_left - delta)
 	_fire_cooldown_left = maxf(0.0, _fire_cooldown_left - delta)
-	_spit_fire(delta)
 	_tick_melee(delta)
 	_tick_pull(delta)
 	_remount_cooldown_left = maxf(0.0, _remount_cooldown_left - delta)
@@ -897,8 +892,6 @@ func _try_fire(shot: WeaponData = null) -> bool:
 	# 射擊手感：槍口閃光 + 光源 + 鏡頭反向後座 + 彈殼 + 音效。
 	var look := GunFx.look_for(weapon.projectile)
 	WeaponSystem.muzzle_feedback(weapon, muzzle, direction, drawn_muzzle)
-	if weapon.projectile.status != null and weapon.projectile.status.kind == HitStatusData.Kind.BURN:
-		_spit_left = SPIT_TIME
 	_weapon_light.fired()
 	if weapon.ejects_casing:
 		Fx.casing(muzzle - direction * CASING_PORT, facing, look)
@@ -911,17 +904,6 @@ func _try_fire(shot: WeaponData = null) -> bool:
 	_visual.notify_fired(look)
 	InputBindings.vibrate(0.18, 0.08, 0.05)
 	return true
-
-
-## 會燒人的槍口：開槍後噴一小口火，隨即熄掉。戰鬥線的「dragon」開火樣子做好後由它接手。
-func _spit_fire(delta: float) -> void:
-	if _spit_left <= 0.0:
-		return
-	_spit_left -= delta
-	if _spit == null:
-		_spit = TelegraphFx.attach(self)
-	var burning := clampf(_spit_left / SPIT_TIME, 0.0, 1.0)
-	_spit.flame(drawn_muzzle(), drawn_muzzle() + aim_dir * SPIT_REACH * burning, burning, 9.0)
 
 
 func _try_dash(input_x: float) -> void:

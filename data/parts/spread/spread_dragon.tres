@@ -31,6 +31,7 @@ credits = 180
 note = "打中的人會著火。"
 localized_notes = Dictionary[String, String]({"en": "Sets whoever you hit on fire.", "ja": "撃った相手に火がつく。"})
 status = SubResource("burn_1")
+gunfire = &"shotgun_fire"
 
 [sub_resource type="Resource" id="level_2"]
 script = ExtResource("2_level")

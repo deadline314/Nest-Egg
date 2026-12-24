@@ -52,8 +52,14 @@ var _ahead: Array[Array] = []
 var _streak := 0.0
 var _flown := 0.0
 var _look := {}
+## 同一槍裡的上一顆鐵砂（電弧拉在兩顆之間）；不帶電就沒有。
+var _mate: Projectile
+static var _latest: Projectile
+static var _latest_frame := -1
 var _wake_from := Vector2.INF
 var _contact_normal := Vector2.ZERO
+## 最後打到什麼材質；空的＝還沒打到東西。
+var _landed := &""
 var _smoke_left := 0.0
 
 
@@ -93,9 +99,16 @@ func activate(p_spec: ProjectileSpec, origin: Vector2, direction: Vector2, p_tea
 	_smoke_left = 0.0
 	_damage_scale = 1.0
 	_contact_normal = Vector2.ZERO
-	_color = spec.color
+	_landed = &""
 	_shape.radius = maxf(1.0, spec.radius)
 	_look = GunFx.look_for(spec)
+	_color = GunFx.shot_color(_look, spec.color)
+	_mate = null
+	if _look.has("residue"):
+		if _latest_frame == Engine.get_physics_frames() and is_instance_valid(_latest) and is_same(_latest._look, _look):
+			_mate = _latest
+		_latest = self
+		_latest_frame = Engine.get_physics_frames()
 	_wake_from = origin if str(_look.get("wake", "")) != "" else Vector2.INF
 	_update_mask()
 	active = true
@@ -238,6 +251,8 @@ func _leave_traces(from: Vector2, delta: float) -> void:
 	if _wake_from.is_finite() and (not active or _wake_from.distance_to(at) >= GunFx.WAKE_STEP):
 		GunFx.wake(_look, _wake_from, at, _color)
 		_wake_from = at
+	if _look.has("residue"):
+		GunFx.residue_trail(_look, from, at, _flown, _mate.global_position if is_instance_valid(_mate) and _mate.active else Vector2.INF)
 	if spec.visual_style in ProjectileArt.GROUND_WAVES:
 		SlamFx.travel(from, at, _flown, spec.visual_style == "quake")
 	if not active:
@@ -288,7 +303,7 @@ func _strike(hurtbox: Hurtbox, bone: StringName = &"", part: Hurtbox = null) -> 
 			var flags := {"weak": info.weak_hit, "impact": StringName(spec.visual_style)} if team == Combat.Team.PLAYER else {"weak": info.weak_hit}
 			flags["incoming"] = velocity
 			var struck := hurtbox.root().get_parent() as Enemy
-			HitFeedback.play(hurtbox.material_id(), struck.spark_point(impact, velocity, info.weak_hit) if struck != null else impact, -velocity.normalized(), spec.color, flags)
+			_landed = HitFeedback.play(hurtbox.material_id(), struck.spark_point(impact, velocity, info.weak_hit) if struck != null else impact, -velocity.normalized(), spec.color, flags)
 			if team == Combat.Team.PLAYER:
 				EventBus.hit_confirmed.emit(impact, hurtbox.health.is_dead)
 				EventBus.hit_marker.emit(&"kill" if hurtbox.health.is_dead else (&"weak" if info.weak_hit else &"hit"))
@@ -303,7 +318,7 @@ func _strike(hurtbox: Hurtbox, bone: StringName = &"", part: Hurtbox = null) -> 
 		Hurtbox.Result.BLOCKED:
 			# 被格擋：火花反彈、子彈直接消失（即使可貫穿）。擁有者自己播格擋回饋時（玩家的盾）不重複播。
 			if not hurtbox.presents_own_guard_feedback:
-				HitFeedback.play(hurtbox.material_id(), impact, -velocity.normalized(), Palette.WHITE, {"ricochet": true, "incoming": velocity})
+				_landed = HitFeedback.play(hurtbox.material_id(), impact, -velocity.normalized(), Palette.WHITE, {"ricochet": true, "incoming": velocity})
 				Sfx.play(&"enemy_guard_block", -4.0)
 			if team == Combat.Team.PLAYER:
 				EventBus.hit_marker.emit(&"blocked")
@@ -380,7 +395,7 @@ func _on_body_entered(body: Node2D) -> void:
 				return
 	var normal := _surface_normal()
 	var contact := global_position - normal * _shape.radius
-	HitFeedback.play(HitFeedback.surface_at(get_tree(), contact - normal * 4.0), contact, normal, _color.darkened(0.2), {"incoming": velocity, "marks": not body.has_method(&"hit_by_projectile") and (body is StaticBody2D or body is TileMapLayer)})
+	_landed = HitFeedback.play(HitFeedback.surface_at(get_tree(), contact - normal * 4.0), contact, normal, _color.darkened(0.2), {"incoming": velocity, "marks": not body.has_method(&"hit_by_projectile") and (body is StaticBody2D or body is TileMapLayer)})
 	if team == Combat.Team.PLAYER:
 		EventBus.world_noise.emit(contact, WALL_NOISE)
 	_finish(true)
@@ -424,6 +439,8 @@ func _collision_mask() -> int:
 func _finish(impact: bool) -> void:
 	if spec.explosion_radius > 0.0 and (impact or spec.explode_on_expire):
 		Fx.explosion(global_position, spec.explosion_radius, roundi(spec.explosion_damage * _damage_scale), team, spec.source_id, _color)
+	if _look.has("residue"):
+		GunFx.residue_end(_look, global_position, _surface_normal(), _landed)
 	deactivate()
 
 
