@@ -369,8 +369,10 @@ func _test_choice_panel_layout() -> void:
 func _test_stage_lighting_is_independent() -> void:
 	var old_fill := LightKit.character_fill
 	var old_cap := LightKit.character_light_cap
+	var old_ambient := LightKit.ambient_luma
 	LightKit.character_fill = 4.0
 	LightKit.character_light_cap = 0.5
+	LightKit.ambient_luma = 0.05  # 環境光加補光留得出整盞燈的額度，上限才不會再被往下壓（NE-595）
 	var actor := CutsceneActor.new()
 	runner.add_child(actor)
 	check(actor.setup(&"lighting_probe", "rin", "", 2.5, "rifle"), "stage lighting actor builds")
@@ -380,6 +382,7 @@ func _test_stage_lighting_is_independent() -> void:
 	check(is_equal_approx(actor.rig._light_cap, LightKit.character_light_cap_for(1.0, 1.0)), "stage light cap uses its own canvas")
 	var level_rig := CharacterRig.new()
 	runner.add_child(level_rig)
+	level_rig.position = Vector2(-9000.0, -9000.0)  # 離前面測試留下的燈遠一點
 	check(level_rig.setup("rin"), "level lighting control builds")
 	level_rig.animate(1.0 / 60.0, RigInput.new())
 	check(is_equal_approx(level_rig._fill, 4.0) and is_equal_approx(level_rig._light_cap, 0.5), "level characters retain their level lighting")
@@ -388,6 +391,7 @@ func _test_stage_lighting_is_independent() -> void:
 	level_rig.free()
 	LightKit.character_fill = old_fill
 	LightKit.character_light_cap = old_cap
+	LightKit.ambient_luma = old_ambient
 
 
 func _test_walk_matches_stage_motion() -> void:

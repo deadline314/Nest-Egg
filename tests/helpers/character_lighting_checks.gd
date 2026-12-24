@@ -122,8 +122,11 @@ static func npc_context(s: TestSuite) -> void:
 		"lighting: independent stage does not inherit world fill")
 	var old_fill := LightKit.character_fill
 	var old_cap := LightKit.character_light_cap
+	var old_ambient := LightKit.ambient_luma
 	LightKit.character_fill = 3.1
 	LightKit.character_light_cap = 0.43
+	LightKit.ambient_luma = 0.05  # 環境光加補光留得出整盞燈的額度，上限才不會再被往下壓（NE-595）
+	npc.global_position = Vector2(-9000.0, -9000.0)  # 離前面測試留下的燈遠一點
 	npc._actor.rig.animate(0.0, RigInput.new())
 	stage.rig.animate(0.0, RigInput.new())
 	s.check(is_equal_approx(npc._actor.rig._fill, 3.1) and is_equal_approx(npc._actor.rig._light_cap, 0.43)
@@ -136,6 +139,7 @@ static func npc_context(s: TestSuite) -> void:
 	s.check(is_equal_approx(stage.rig._light_cap, LightKit.character_light_cap_for(1.0, 1.0)), "lighting: white stage default restores the published cap")
 	LightKit.character_fill = old_fill
 	LightKit.character_light_cap = old_cap
+	LightKit.ambient_luma = old_ambient
 	npc.free()
 	stage.free()
 

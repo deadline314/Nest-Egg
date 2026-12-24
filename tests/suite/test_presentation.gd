@@ -426,14 +426,14 @@ func _test_banner_takes_the_floor() -> void:
 	TextTraffic.release(self)
 	check(TextTraffic.claim(key, TextTraffic.Voice.INTERACTION), "話講完，按鍵提示就回來")
 	TextTraffic.release(key)
-	# 停留 0.4 秒結束、開始滑出時就讓出發言（等著的說明邊淡入邊接上）。
+	# 停留 0.4 秒結束、完全淡掉後才讓出發言，下一則說明不會疊在還沒淡完的公告上（NE-605 改）。
 	var released := false
 	for i in 240:
 		await _process_frames(1)
 		if TextTraffic.claim(hint, TextTraffic.Voice.OBJECT_HINT):
 			released = true
 			break
-	check(released and banner.is_showing(), "公告開始滑出時說明就拿到發言（公告還在淡出：%s）" % banner.is_showing())
+	check(released and not banner.is_showing(), "公告淡完，說明才拿到發言（拿到：%s，公告還看得到：%s）" % [released, banner.is_showing()])
 	TextTraffic.release(hint)
 	banner.show_text("取得 繃帶", UiBanner.Kind.ITEM, 0.4)
 	await _process_frames(2)

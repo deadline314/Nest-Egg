@@ -456,7 +456,7 @@ func _test_items() -> void:
 	var small := 0
 	var large := 0
 	var docs := 0
-	var disk := 0
+	var key_items: PackedStringArray = []
 	var weapons := 0
 	for id in IDS:
 		if id == "pawnshop_dawn":
@@ -478,7 +478,7 @@ func _test_items() -> void:
 					docs += 1
 					check((res as StoryItemData).chapter == _datas[id].chapter, "%s: the document belongs to this chapter (%s)" % [id, (res as StoryItemData).id])
 				else:
-					disk += 1
+					key_items.append(String((res as StoryItemData).id))
 			elif res is WeaponData:
 				weapons += 1
 				check(ALLOWED_WEAPONS.has((res as WeaponData).id), "%s: only the dagger lies around in chapter 1 (%s)" % [id, (res as WeaponData).id])
@@ -492,7 +492,8 @@ func _test_items() -> void:
 		if item.is_collectible() and item.chapter == _datas["pawnshop"].chapter and item.trigger == StoryItemData.Trigger.MANUAL:
 			placeable += 1
 	check(docs > 0 and docs == placeable, "every chapter-one document picked up in the world is placed once (%d placed, %d in the catalog)" % [docs, placeable])
-	check(disk == 1, "one key item: the data disk (%d)" % disk)
+	key_items.sort()
+	check(key_items == PackedStringArray(["ch1_data_disk", "ch1_dock_hook"]), "two things with an owner lie around: the data disk and the dock hook (%s)" % [key_items])
 	check(weapons == 1, "one optional weapon: the dagger (%d)" % weapons)
 
 
