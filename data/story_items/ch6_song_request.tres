@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="StoryItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/story_item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"ch6_song_request"
+display_name = "點歌單"
+description = "夾在點歌簿裡的單子，歌名是《借傘謠》。"
+color = Color(0.78, 0.86, 0.92, 1.0)
+category = 0
+order = 601
+chapter = &"ch6_unmooring"
+body = "點歌人寫的是守衛室，點的是《借傘謠》，希望電台在禮拜五晚上九點播。想說的話那一欄寫了又塗掉，只看得出一個「媽」字。"
+trigger = 3
+source_actor = &"ch6_request_book"
+icon = "doc_stub"

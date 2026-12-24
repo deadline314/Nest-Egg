@@ -9,6 +9,7 @@ const TURNS := 2.0
 const SPIN_RADIUS := Vector2(19.0, 6.0)
 const FLIGHT := 0.22
 const ARCH := 34.0
+const SCRAPE := Color(1.0, 0.78, 0.45)
 
 var cable: ThornCable
 ## 落點（世界座標，地面上）。
@@ -21,6 +22,7 @@ var _reach := 230.0
 var _t := 0.0
 var _shut := 0.0
 var _heard := 0
+var _spark_at := 0.0
 var _showing := false
 var _fx: TelegraphFx
 var _ray := PhysicsRayQueryParameters2D.new()
@@ -44,30 +46,36 @@ func begin(radius: float, reach: float) -> void:
 	_t = 0.0
 	_shut = 0.0
 	_heard = 0
+	_spark_at = 0.0
 	locked = false
 	_showing = true
 	cable.take(true)
 
 
-## 預兆的進度 0～1。前一半跟著 target，後一半不動。
-func spin(t: float, target: Node2D) -> void:
+## 預兆的進度 0～1。前一半跟著 aim（世界座標），後一半不動。停電時纜頭刮著屋頂的鐵件，一路冒火花，看得到也聽得到。
+func spin(t: float, aim: Vector2) -> void:
 	_t = t
 	if _heard < int(t * TURNS) + 1 and _heard < int(TURNS):
 		_heard += 1
 		Sfx.play(&"melee_swing_heavy", -5.0 + _heard, 0.0, 1, 0.62 + 0.1 * _heard)
-	if t < 0.5 and target != null:
-		mark = _landing(target)
+	if t < 0.5:
+		mark = _landing(aim)
 	elif not locked:
 		locked = true
 		Sfx.play(&"latch_bolt", -3.0, 0.0, 1, 1.5)
 	cable.spin(t * TURNS * _boss.facing, SPIN_RADIUS)
+	if _boss.dark.active and t >= _spark_at:
+		_spark_at = t + 0.16
+		Fx.sparks(cable.at, Palette.WARNING, 5, 120.0, 0.35, Vector2.DOWN, 1.2)
+		Fx.flash_light(cable.at, SCRAPE, 90.0, 0.45, 0.22)
+		Sfx.play(&"land_metal", -9.0, 0.15, 0, 1.6)
 
 
-## 目標腳下的地面；太遠就落在構得到的最遠處，不越過護欄。
-func _landing(target: Node2D) -> Vector2:
-	var x := clampf(target.global_position.x, _boss.global_position.x - _reach, _boss.global_position.x + _reach)
+## aim 腳下的地面；太遠就落在構得到的最遠處，不越過護欄。
+func _landing(aim: Vector2) -> Vector2:
+	var x := clampf(aim.x, _boss.global_position.x - _reach, _boss.global_position.x + _reach)
 	x = minf(x, _boss.far_limit())
-	_ray.from = Vector2(x, target.global_position.y - 6.0)
+	_ray.from = Vector2(x, aim.y - 6.0)
 	_ray.to = _ray.from + Vector2(0.0, 200.0)
 	_ray.collision_mask = Layers.SOLID
 	var hit := get_world_2d().direct_space_state.intersect_ray(_ray)
@@ -84,10 +92,12 @@ func release() -> void:
 func land() -> void:
 	_showing = false
 	cable.lie(mark + Vector2(0.0, -1.0))
-	cable.live = true
-	Fx.sparks(mark + Vector2(0.0, -2.0), ThornCable.LIVE_COLOR, 5, 130.0, 0.25, Vector2.UP, 1.4)
+	var powered := not _boss.dark.active
+	cable.live = powered
+	Fx.sparks(mark + Vector2(0.0, -2.0), ThornCable.LIVE_COLOR if powered else SCRAPE, 5 if powered else 10, 130.0, 0.25, Vector2.UP, 1.4)
 	Sfx.play(&"land_metal", -1.0, 0.05, 1, 0.9)
-	Sfx.play(&"zap", -7.0, 0.05, 0)
+	if powered:
+		Sfx.play(&"zap", -7.0, 0.05, 0)
 	Feel.shake_strength(1.6, 0.1)
 
 

@@ -28,21 +28,21 @@
   "phase_sets": {
     "revived": [
       {"until": 0.0, "moves": ["slam", "slam_combo", "paper_fan"], "speed": 0.8, "damage_bonus": 1, "recover_scale": 1.5,
-        "enter_toast": "他又站起來了，動作慢了，可是棍子更重。", "enter_toast_ja": "また立ち上がった。動きは遅いけど、一撃が重い。", "enter_toast_en": "He's up again. Slower now, but every swing hits harder."}
+        "enter_toast": "他又站起來了。", "enter_toast_ja": "また立ち上がった。", "enter_toast_en": "He's up again."}
     ],
     "subdue": [
       {"until": 0.0, "moves": ["slam", "slam_combo", "paper_fan", "rush_pad"], "speed": 1.0,
-        "enter_toast": "先打斷他棍柄上發橙光的鎖扣。", "enter_toast_ja": "まず棍の柄にあるオレンジ色の留め具を壊す。", "enter_toast_en": "Break the orange latch on the baton grip."}
+        "enter_toast": "他把棍柄的鎖扣扣上了。", "enter_toast_ja": "棍の柄の留め具がかかった。", "enter_toast_en": "He snapped the latch on the baton grip shut."}
     ],
     "subdue_revived": [
       {"until": 0.0, "moves": ["slam", "slam_combo", "paper_fan"], "speed": 0.8, "damage_bonus": 1, "recover_scale": 1.5,
-        "enter_toast": "先打斷他棍柄上發橙光的鎖扣。", "enter_toast_ja": "まず棍の柄にあるオレンジ色の留め具を壊す。", "enter_toast_en": "Break the orange latch on the baton grip."}
+        "enter_toast": "他把棍柄的鎖扣扣上了。", "enter_toast_ja": "棍の柄の留め具がかかった。", "enter_toast_en": "He snapped the latch on the baton grip shut."}
     ],
     "disarmed": [
-      {"until": 0.0, "moves": ["jab"], "speed": 1.0, "enter_toast": "棍子掉了，等他短拳打空，拔儲能匣。", "enter_toast_ja": "短い突きが空振りしたら、蓄電カートリッジを抜く。", "enter_toast_en": "When his jab misses, pull the power cell."}
+      {"until": 0.0, "moves": ["jab"], "speed": 1.0, "enter_toast": "棍子掉了。", "enter_toast_ja": "棍が落ちた。", "enter_toast_en": "He dropped the baton."}
     ],
     "disarmed_revived": [
-      {"until": 0.0, "moves": ["jab"], "speed": 0.8, "damage_bonus": 1, "recover_scale": 1.5, "enter_toast": "棍子掉了，等他短拳打空，拔儲能匣。", "enter_toast_ja": "短い突きが空振りしたら、蓄電カートリッジを抜く。", "enter_toast_en": "When his jab misses, pull the power cell."}
+      {"until": 0.0, "moves": ["jab"], "speed": 0.8, "damage_bonus": 1, "recover_scale": 1.5, "enter_toast": "棍子掉了。", "enter_toast_ja": "棍が落ちた。", "enter_toast_en": "He dropped the baton."}
     ]
   },
   "habits": {
@@ -58,7 +58,7 @@
   },
   "mark": {
     "label": "利息", "pad_label": "結帳", "max": 5, "per_stack": 0.1, "decay": 6.0, "lit_time": 6.0, "dark_time": 2.0,
-    "first_hint": "踩亮著的地墊，清掉身上的利息標記。", "first_scene": "ch2_s12_bark_mark",
+    "first_hint": "亮著的地墊可以清掉利息標記。", "first_scene": "ch2_s12_bark_mark",
     "pads": [{"tile": 12}, {"tile": 24, "row": 15}, {"tile": 46}]
   },
   "parts": {
@@ -95,9 +95,9 @@
     "pull_prompt": "{interact} 按住：拔出儲能匣",
     "pull_prompt_ja": "{interact} 長押し：電源セルを抜く",
     "pull_prompt_en": "Hold {interact} to remove the power cell",
-    "lock_retry_toast": "先打斷棍柄的鎖扣",
-    "lock_retry_toast_ja": "先に棍棒の留め金を壊す。",
-    "lock_retry_toast_en": "Break the baton latch first.",
+    "lock_retry_toast": "棍柄的鎖扣還扣著。",
+    "lock_retry_toast_ja": "棍の留め具がまだかかっている。",
+    "lock_retry_toast_en": "The baton latch is still shut.",
     "subdued_toast": "儲能匣拔出來，裝甲停了。",
     "subdued_toast_ja": "電源セルを抜いて、装甲を止めた。",
     "subdued_toast_en": "Power cell removed. Armor shut down.",

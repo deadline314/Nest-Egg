@@ -2122,5 +2122,13 @@
  "芷姐給的只讀核閱號。可以看公開資料，不是通行證。": {
   "ja": "芷さんがくれた閲覧専用の番号。公開資料を見られるが、通行証ではない。",
   "en": "A read-only review number from Sister Zhi. It opens public records; it is not a pass."
+ },
+ "備品櫃最下面那層沒有零件，只有一雙拖鞋，排得很整齊。": {
+  "ja": "部品棚の一番下に部品はなく、サンダルが一足、きちんとそろえてある。",
+  "en": "No parts on the bottom shelf. Just a pair of slippers, set neatly side by side."
+ },
+ "拖鞋放在這裡，那這個人是穿什麼回去的？": {
+  "ja": "これ置いてって、何履いて帰ったの。",
+  "en": "So what did they wear home?"
  }
 }

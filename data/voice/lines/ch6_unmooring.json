@@ -82,9 +82,6 @@
   "ch6_t_roof_refuse": [
    ["ch6_t_roof_refuse_01","媽，這次我自己來按。妳坐著就好。","母さん、今度は自分で押すよ。座ってて。","Ma, I'll press it myself this time. You stay seated.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
-  "ch6_t_roof_rise": [
-   ["ch6_t_roof_rise_01","……他爬得起來，是因為椅子拿走了他媽媽的一段記憶。","……立てたのは、あの椅子がお母さんの記憶を持っていったからだ。","...He only got up because that chair took one of his mother's memories.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
-  ],
   "ch6_t_roof_mother_1": [
    ["ch6_t_roof_mother_1_01","你今天怎麼這麼早就回來了？肚子餓不餓？","今日はずいぶん早いのねえ。お腹、空いてない？","You're home so early today. Are you hungry?",{"emotion":"afraid","intensity":2,"volume":"normal","pace":"slow","contour":"question"}]
   ],

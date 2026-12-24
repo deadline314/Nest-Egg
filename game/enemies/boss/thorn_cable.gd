@@ -5,8 +5,10 @@ extends Node2D
 ## 電弧與火花走 Fx 的物件池，線的頂點是固定長度的陣列。
 
 signal broken
+## 卡在排水孔裡的纜頭被打飛，落回他腳邊了。
+signal came_back
 
-enum State { STOWED, HAND, FLYING, BITING, LOOSE, REELING, SPINNING, LYING }
+enum State { STOWED, HAND, FLYING, BITING, LOOSE, REELING, SPINNING, LYING, STUCK, FLUNG }
 
 ## 銅纜畫出來的粗細（像素）。
 const THICKNESS := 2.4
@@ -19,6 +21,7 @@ const CLAMP_SIZE := Vector2(18.0, 18.0)
 const REEL_SPEED := 170.0
 ## 攤在地上時離他腳邊多遠開始貼地。
 const SLOPE := 22.0
+const FLUNG_TIME := 0.26
 
 var state: State = State.STOWED
 ## 夾在哪一側的端子：-1 左、1 右。
@@ -44,6 +47,7 @@ var _arc_in := 0.0
 var _reel_in := 0.0
 ## 甩纜時整條線從手上出去；夾端子時從桿尾出去。
 var _held := false
+var _flung := 0.0
 var _ray := PhysicsRayQueryParameters2D.new()
 ## 夾子的橙光與線上的亮點要在所有人前面。
 var _front: Node2D
@@ -134,6 +138,26 @@ func lie(point: Vector2) -> void:
 	_lay_down()
 
 
+## 纜頭卡在排水孔裡：打得到，一打就整條彈回他腳邊。
+func stick() -> void:
+	state = State.STUCK
+	live = true
+	hurtbox.global_position = at
+	hurtbox.enabled = true
+	Sfx.play(&"latch_bolt", -1.0, 0.0, 1, 0.75)
+
+
+## 纜頭飛回他腳邊。
+func fling() -> void:
+	state = State.FLUNG
+	hurtbox.enabled = false
+	live = true
+	_flung = 0.0
+	_from = at
+	Fx.sparks(at, LIVE_COLOR, 8, 200.0, 0.3, Vector2.UP, 1.6)
+	Sfx.play(&"parry", 1.0, 0.0, 2, 1.1)
+
+
 ## 主雷沿著線跑一趟，從桿子到夾子。
 func run_pulse() -> void:
 	_pulse_run = 0.0
@@ -156,6 +180,8 @@ func reel(delay := 0.0) -> void:
 func _on_hit(_info: DamageInfo) -> void:
 	_shake = 1.0
 	Fx.sparks(at, Palette.WARNING, 3, 130.0, 0.2)
+	if state == State.STUCK:
+		fling()
 
 
 func _break_off() -> void:
@@ -221,7 +247,7 @@ func _process(delta: float) -> void:
 		visible = false
 		return
 	visible = true
-	if state != State.LYING:
+	if state != State.LYING and state != State.STUCK:
 		_hang()
 	elif live:
 		_crackle(delta)
@@ -241,8 +267,16 @@ func _move(delta: float) -> void:
 			if at.distance_to(home) < 3.0:
 				state = State.STOWED
 				_held = false
+		State.FLUNG:
+			_flung = minf(1.0, _flung + delta / FLUNG_TIME)
+			at = _from.lerp(_boss.global_position + Vector2(0.0, -4.0), _flung) + Vector2(0.0, -20.0 * sin(_flung * PI))
+			if _flung >= 1.0:
+				live = false
+				state = State.LOOSE
+				_velocity = Vector2.ZERO
+				came_back.emit()
 		State.LOOSE:
-			var floor_y := _boss.global_position.y - 3.0
+			var floor_y := _boss.spawn_floor() - 3.0
 			if at.y < floor_y or _velocity.y < 0.0:
 				_velocity.y += 700.0 * delta
 				at += _velocity * delta
@@ -268,7 +302,7 @@ func _hang() -> void:
 	var from := _boss.hand_point() if _held else _boss.cable_root()
 	var reach := absf(at.x - from.x)
 	var sag := clampf(22.0 - reach * 0.16, 4.0, 18.0) if state != State.SPINNING else 0.0
-	var floor_y := _boss.global_position.y - 1.0
+	var floor_y := (_boss.spawn_floor() if state in [State.LOOSE, State.BITING] else _boss.global_position.y) - 1.0
 	for i in POINTS:
 		var t := float(i) / (POINTS - 1)
 		var point := from.lerp(at, t) + Vector2(0.0, sag * 4.0 * t * (1.0 - t))
@@ -291,11 +325,11 @@ func _draw_clamp() -> void:
 	match state:
 		State.BITING, State.HAND:
 			angle = PI if facing > 0.0 else 0.0
-		State.FLYING:
+		State.FLYING, State.FLUNG:
 			angle = _anim * 9.0
 		State.SPINNING:
 			angle = (at - _boss.hand_point()).angle()
-		State.LYING:
+		State.LYING, State.STUCK:
 			angle = 0.0 if at.x >= _boss.global_position.x else PI
 	var center := at + (Vector2(facing * 4.0, sin(_anim * 70.0) * _shake * 1.2) if state == State.BITING or state == State.HAND else Vector2.ZERO)
 	for jaw: float in [-1.0, 1.0]:
@@ -311,7 +345,7 @@ func _draw_front() -> void:
 
 ## 夾子咬著而且打得斷：接點過熱發紅、往外跳電。
 func _physics_process(_delta: float) -> void:
-	if state != State.BITING or not hurtbox.enabled:
+	if state not in [State.BITING, State.STUCK] or not hurtbox.enabled:
 		return
 	if _fx == null:
 		_fx = TelegraphFx.attach(self)

@@ -65,6 +65,7 @@ PEOPLE["shift_nurse"] = ("早班護理員", "shift_nurse", "glance")
 STATIONS.update({"counter_note": "櫃台上的便條", "lost_box": "失物招領箱"})
 GLYPHS.update({"counter_note": "♦", "shift_nurse": "♪", "lost_box": "♫"})
 # 兩處秘密空間的收藏文件（要爬上去才拿得到）：字元 -> 文件。
+WARD_LIST = {"⚘": "res://data/story_items/ch4_ward_list.tres"}   # 夾在接線廊的輸送帶上
 SECRET_DOCS = {"♠": "res://data/story_items/doc_ward_handover.tres", "♣": "res://data/story_items/doc_cooling_card.tres"}
 
 
@@ -201,7 +202,7 @@ def _configure():
                     "X": "res://data/props/ch1_secret_wall.tres", "q": "res://data/props/credits_large.tres"})
     kit.NPCS["ch4_egret"].update(spawn_unless_flag="ch4_egret_departed")
     kit.NPCS["ch4_shift_nurse"].update(rig="nurse")   # 講者是 shift_nurse，外觀用護理員的骨架
-    kit.RES.update(SECRET_DOCS)
+    kit.RES.update({**SECRET_DOCS, **WARD_LIST})
     kit.NPCS["ch4_egret_at_rail"].update(spawn_requires_flag="ch4_atropos_midpoint_ready", spawn_unless_flag="ch4_egret_departed")
     kit.NPCS["ch4_office_release"].update(spawn_requires_flag="ch4_atropos_retreat_ready", spawn_unless_flag="ch4_office_access")
     kit.RES.update({
@@ -425,13 +426,14 @@ def _factory_relay():
     area.encounter("出口看守", 84, 92, [(85, "b")])
     # 出口前的積水與斷電纜（NE-451）：把切割者引到水裡再射斷電纜，不用和牠硬拚；背後是積水時牠也翻不過來。
     area.stand(88, "φ")
-    area.stand(13, "Ω")   # 輸送帶（NE-407）：入口段往右帶，射馬達反轉
+    # 輸送帶（NE-407）：往右帶，射馬達反轉。帶子上夾著病房的單子（NE-613）：追上去拿，或讓它轉回來。
+    area.stand(13, "Ω")
+    area.stand(14, "⚘")
     area.stand(32, "φ")   # 斷電纜（NE-407）：下層巡查的重裝機槍手站在積水裡
     # 吊掛貨箱（NE-456）：正面打重裝機槍手的掩護。用短鏈吊在維修架底下（架下只有 5 格高）、積水左邊；
     # 射斷吊鏈，貨箱落在輸送帶上（帶子只帶得動人，貨箱不會被帶走），之後一直擋在玩家與牠之間：
     # 牠看不到就不轉管，躲在箱後等牠散熱再上前。
     area.stand(25, "¡")
-    area.challenges = ["res://data/challenges/ch4_factory_relay_timed.tres"]   # 限時抵達（NE-418）
     # 上層換成狙擊手（NE-451）：雷射掃過下層的長路，站到走道底下就斷線。
     area.encounter("高處探頭", 58, 73, [(63, "d", 10), (70, "Ф", 13)])
     area.prop("abandoned_factory__broken_conveyor", 39, y=GROUND - 1)

@@ -5,10 +5,10 @@ extends RefCounted
 
 const CONFIG_KEY := "gatekeeper"
 const SOURCE_HINTS: Dictionary[String, String] = {
-	"shield_cracked": "盾架裂開了——正面也打得動了",
-	"comms_broken": "通訊器壞了，不會再叫增援",
-	"protected": "人物是保護區——只打橙色的外部部件",
-	"halted": "工作架停住了——到他背後拔維修插銷",
+	"shield_cracked": "盾架裂開了。",
+	"comms_broken": "通訊器壞了。",
+	"protected": "子彈傷不到他本人。",
+	"halted": "工作架停住了。",
 	"pull_pin": "{interact} 拔維修插銷",
 }
 const EMPTY_HINT_TRANSLATIONS: Dictionary[String, String] = {}

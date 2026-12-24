@@ -27,6 +27,13 @@ LIST = {
     "common__splinter_pile": ("碎木板", 6.0, "pillow", ""),
     "common__glass_pile": ("碎玻璃", 2.4, "pillow", ""),
     "common__crushed_boxes": ("壓扁的紙箱", 11.5, "pillow", ""),
+    # 上屋頂之前的三處提示（NE-605）
+    "broadcast_outside__ladders_down": ("放倒的梯子", 12.75, "flat", 'wall_shadow = true\nimpacts = PackedStringArray("metal")\n'),
+    "broadcast_outside__burnt_ladder": ("燒剩半支的梯子", 7.5, "flat", 'wall_shadow = true\nimpacts = PackedStringArray("metal")\n'),
+    "broadcast_outside__boot_hooks": ("門邊的兩個掛鉤", 26.6, "pillow", 'wall_shadow = true\n'),
+    "broadcast_outside__glue_pot": ("補膠罐", 7.6, "pillow", ""),
+    "recording_booth__request_book": ("點歌簿", 10.1, "flat", ""),
+    "recording_booth__request_slips": ("夾好的點歌單", 6.4, "flat", ""),
 }
 TRES = """[gd_resource type="Resource" script_class="PropData" format=3]
 

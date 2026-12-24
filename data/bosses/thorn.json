@@ -1,5 +1,5 @@
 {
-  "_doc": "守衛長棘（第六章廣播站屋頂，NE-560）的打法。設計見 design/15-combat-feel/BOSS_THORN.md；hooks 的欄號對應 ch6_broadcast_roof 的地圖，速度是每秒像素。",
+  "_doc": "守衛長棘（第六章廣播站屋頂，NE-560、NE-605）的打法：搶高低 → 積水通電 → 停電，三段都由玩家做到的事結束。設計見 design/15-combat-feel/BOSS_REDESIGN.md 3.1；hooks 的欄號對應 ch6_broadcast_roof 的地圖，速度是每秒像素。",
   "bar_name": "守衛長　棘",
   "bar_name_en": "THORN",
   "bar_name_ja": "守衛長　棘",
@@ -9,39 +9,31 @@
     "crash": "thorn.kneel",
     "whiff": "thorn.shove_miss",
     "flinch": "thorn.flinch",
+    "wince": "thorn.wince",
     "hop_ready": "thorn.hop_ready",
     "push": "thorn.guide",
     "listen": "thorn.listen",
     "rise": "thorn.rise",
     "refuse": "thorn.refuse",
     "sit": "thorn.sit",
-    "shock": "thorn.shock"
+    "shock": "thorn.shock",
+    "part_broken": "thorn.kneel"
   },
-  "custom_kinds": [
-    "storm",
-    "whip",
-    "discharge",
-    "guards"
-  ],
+  "custom_kinds": ["storm", "kick", "surge", "whip", "discharge"],
   "moves": {
     "storm": {
       "kind": "storm",
-      "telegraph": 0.6,
+      "telegraph": 1.0,
       "recover": 1.0,
       "weight": 1.0,
       "repeat": true,
       "pose_windup": "thorn.clamp",
       "pose_act": "thorn.call",
       "params": {
-        "rings": 3,
-        "rings_late": 5,
-        "spacing": 40,
-        "radius": 20,
-        "ring_gap": 0.4,
-        "fuse": 1.2,
+        "call": 3.4,
         "damage": 2,
-        "guard_damage": 4,
-        "shock_share": 0.1,
+        "wear_loose": 25,
+        "wear_antenna": 30,
         "shock_stagger": 2.2,
         "source": "thorn_bolt"
       }
@@ -59,7 +51,8 @@
         "max_distance": 150,
         "until_wall": true,
         "damage": 1,
-        "knockback": 220, "push_time": 0.25,
+        "knockback": 220,
+        "push_time": 0.25,
         "follow": 24,
         "crash_stagger": 1.4,
         "whiff_stagger": 1.0,
@@ -84,6 +77,25 @@
         "reach": 230,
         "live": 0.5,
         "damage": 1,
+        "source": "thorn_whip",
+        "stuck": 2.0
+      }
+    },
+    "lash": {
+      "kind": "whip",
+      "telegraph": 1.3,
+      "recover": 1.4,
+      "weight": 1.0,
+      "repeat": true,
+      "pose_windup": "thorn.whip",
+      "pose_act": "thorn.whip_throw",
+      "pose_recover": "thorn.whip_drag",
+      "params": {
+        "radius": 22,
+        "near": 40,
+        "reach": 200,
+        "live": 0.35,
+        "damage": 1,
         "source": "thorn_whip"
       }
     },
@@ -105,80 +117,54 @@
         "source": "thorn_discharge"
       }
     },
-    "guards": {
-      "kind": "guards",
-      "telegraph": 1.2,
-      "recover": 0.4,
+    "kick": {
+      "kind": "kick",
+      "telegraph": 0.45,
+      "recover": 0.35,
       "weight": 1.0,
-      "repeat": false,
-      "pose_windup": "thorn.guards",
-      "pose_act": "thorn.guards",
+      "repeat": true,
+      "pose_windup": "thorn.shove_ready",
+      "pose_act": "thorn.shove",
+      "params": {}
+    },
+    "surge": {
+      "kind": "surge",
+      "telegraph": 1.0,
+      "recover": 0.6,
+      "weight": 1.0,
+      "repeat": true,
+      "pose_windup": "thorn.clamp",
+      "pose_act": "thorn.call",
       "params": {
-        "gap": 1.4
+        "hold": 1.3
       }
     }
   },
   "phases": [
     {
-      "until": 0.55,
-      "moves": [
-        "storm",
-        "shove",
-        "whip",
-        "discharge"
-      ],
+      "ends_on": "mast_broken",
+      "moves": ["storm", "kick", "shove", "whip", "discharge"],
+      "speed": 1.0
+    },
+    {
+      "ends_on": "burnout",
+      "moves": ["surge", "shove", "whip", "discharge"],
       "speed": 1.0
     },
     {
       "until": 0.0,
-      "event": "call_guards",
-      "moves": [
-        "storm",
-        "shove",
-        "whip",
-        "discharge",
-        "guards"
-      ],
+      "moves": ["shove", "lash"],
       "speed": 1.0
     }
   ],
-  "phase_sets": {
-    "second": [
-      {
-        "until": 0.0,
-        "moves": [
-          "storm",
-          "shove",
-          "whip",
-          "discharge"
-        ],
-        "speed": 1.0
-      }
-    ]
-  },
   "habits": {
     "close_range": 40,
     "far_range": 200,
-    "close": [
-      "storm",
-      "shove"
-    ],
-    "mid": [
-      "storm",
-      "shove",
-      "whip"
-    ],
-    "far": [
-      "storm",
-      "shove",
-      "whip"
-    ],
-    "hugged": [
-      "discharge"
-    ],
-    "after_stagger": [
-      "whip"
-    ]
+    "close": ["shove", "lash"],
+    "mid": ["shove", "whip", "lash"],
+    "far": ["shove", "whip", "lash"],
+    "hugged": ["discharge"],
+    "after_stagger": ["whip"]
   },
   "parts": {
     "head": {
@@ -189,29 +175,41 @@
       "open": "tag:kneeling",
       "closed": "hidden",
       "marker": 0.35
+    },
+    "mast": {
+      "open": "phase:1",
+      "closed": "hidden",
+      "health": 80,
+      "off": ["storm"],
+      "hide": ["mast_tip", "mast_insulators"]
+    },
+    "boots": {
+      "open": "phase:2",
+      "closed": "hidden",
+      "health": 14,
+      "off": ["surge"]
+    },
+    "gloves": {
+      "open": "phase:2",
+      "closed": "hidden",
+      "health": 10,
+      "off": ["whip"]
+    },
+    "keys": {
+      "open": "always",
+      "closed": "hidden",
+      "health": 6
     }
   },
   "hooks": {
-    "ground_tiles": [
-      22,
-      46
-    ],
-    "limit_tiles": [
-      15,
-      59
-    ],
+    "ground_tiles": [22, 46],
+    "limit_tiles": [15, 59],
     "walk": 46,
     "run": 92,
     "run_from": 144,
     "reach": 110,
-    "storm_tiles": [
-      12,
-      47
-    ],
-    "storm_first": 10,
-    "storm_every": 14,
-    "storm_stand_left": 26,
-    "storm_stand_right": 22,
+    "storm_first": 5,
+    "storm_every": 9,
     "coil_prop": "broadcast_roof__magnet_coil",
     "lamp_prop": "broadcast_roof__flood_mast",
     "terminals": [
@@ -225,23 +223,12 @@
       [35, 39],
       [44, 46]
     ],
-    "guard_prop": "broadcast_roof__reinforcement_stairs",
-    "guard_lamp": [51.5, -3],
-    "guard_routes": [
-      [[56.6, -30, "climb"], [56.6, 58, "climb"], [56.2, 82, "over"], [54.9, 5, "stair"], [54.5, 0, "walk"], [53.5, 16, "hop"], [52.3, 32, "hop"], [48.2, 32, "walk"], [46.8, 0, "hop"]],
-      [[56.6, -30, "climb"], [56.6, 58, "climb"], [56.2, 82, "over"], [54.9, 5, "stair"], [54.5, 0, "walk"], [53.5, 16, "hop"], [52.3, 32, "hop"], [50.6, 32, "walk"]]
-    ],
     "rail": 61,
     "porch": 12,
     "box_prop": "broadcast_roof__sparking_box",
-    "box_hold": 1.5,
+    "box_hold": 1.8,
+    "box_levers": 3,
     "chair_prop": "broadcast_roof__glass_dome_chair",
-    "second_share": 0.6,
-    "second_walk": 40,
-    "listen": 0.8,
-    "listen_answered": 1.4,
-    "answer_gap": 6,
-    "listen_poise": 2,
     "read_at": [2.2, 1.4],
     "rise_at": [3.4, 1.8],
     "rise_time": 2.2,
@@ -251,6 +238,18 @@
     "seat": 65.3,
     "aside": 57.5,
     "water_live": 1.2,
-    "water_damage": 2
-  }
+    "water_damage": 2,
+    "antenna_tiles": [33, 39, 45],
+    "flood_tiles": [27, 47],
+    "deck_tiles": [31, 46, 15],
+    "power_prop": "broadcast_roof__generator_unit",
+    "surge_every": 7,
+    "wild_every": 9,
+    "burnout_shocks": 3,
+    "dark_patrol": [49, 79],
+    "dark_flash_every": 3.4,
+    "dark_voice_every": 9,
+    "dark_limit": 80
+  },
+  "quiet": true
 }

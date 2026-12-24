@@ -73,6 +73,9 @@ var parts_close_in_stagger: Dictionary = {}
 var parts_marker: Dictionary = {}
 ## 部位 id → 從第幾階段起不存在（例如槍臂被打壞後藏起來、打不到）；0＝一直都在。
 var parts_gone_from: Dictionary = {}
+## 打得壞的部位（NE-605）：部位 id → {health, off, add, hide}。有自己的耐久，壞了就打不到、招式組跟著換（off 不能再用、add 換上來），
+## 外觀藏起 hide 的零件，頭目掛上標籤「<id>_broken」。沒有寫 health 的部位照舊和身體共用體力。
+var parts_break: Dictionary[StringName, Dictionary] = {}
 ## 環境機關（吊掛貨箱、通電纜線等 DamageInfo.environmental 的傷害）打中時的硬直秒數；0＝不硬直（只受傷）。
 var environment_stagger := 0.0
 ## 第一次被環境機關打倒在地時的提示（空白＝不提示）。
@@ -182,6 +185,8 @@ func _apply(source: Dictionary, where: String) -> void:
 			parts_closed[StringName(str(id))] = closed
 			parts_close_in_stagger[StringName(str(id))] = entry is Dictionary and bool((entry as Dictionary).get("close_in_stagger", false))
 			parts_gone_from[StringName(str(id))] = maxi(0, int((entry as Dictionary).get("gone_from_phase", 0))) if entry is Dictionary else 0
+			if entry is Dictionary and (entry as Dictionary).has("health"):
+				_read_breakable(StringName(str(id)), entry, where)
 			parts_marker[StringName(str(id))] = clampf(float((entry as Dictionary).get("marker", 1.0)), 0.2, 1.0) if entry is Dictionary else 1.0
 	var poses: Variant = source.get("poses", {})
 	if poses is Dictionary:
@@ -256,6 +261,8 @@ func _read_phase_list(source: Variant, where: String, label: String) -> Array[Di
 				hidden.append(str(part))
 			list.append({
 				"until": clampf(float((entry as Dictionary).get("until", 0.0)), 0.0, 1.0),
+				# 由事件結束的階段（NE-605）：玩家做到某件事（PatternBoss.finish_phase）才換下一段，打掉多少體力都不會換。
+				"ends_on": StringName(str((entry as Dictionary).get("ends_on", ""))),
 				"moves": listed,
 				"speed": clampf(float((entry as Dictionary).get("speed", 1.0)), 0.5, 2.0),
 				"armored": bool((entry as Dictionary).get("armored", false)),
@@ -280,7 +287,7 @@ func _read_phase_list(source: Variant, where: String, label: String) -> Array[Di
 				"summon": _read_summon((entry as Dictionary).get("summon", {}), where, "%s[%d].summon" % [label, i]),
 			})
 	if list.is_empty():
-		list.append({"until": 0.0, "moves": _all_moves(), "speed": 1.0, "armored": false, "leashed": false, "weapon": null,
+		list.append({"until": 0.0, "ends_on": &"", "moves": _all_moves(), "speed": 1.0, "armored": false, "leashed": false, "weapon": null,
 				"hide_parts": PackedStringArray(), "enter_toast": "", "enter_toast_translations": EMPTY_TRANSLATIONS, "enter_scene": &"", "event": "", "damage_bonus": 0, "recover_scale": 1.0,
 				"cooldown_scale": 1.0, "shift_time": DEFAULT_SHIFT_TIME, "shift_pose": &"", "shift_blast": "", "summon": {}})
 	for i in list.size():
@@ -289,6 +296,25 @@ func _read_phase_list(source: Variant, where: String, label: String) -> Array[Di
 			list[i]["moves"] = _all_moves()
 	list[list.size() - 1]["until"] = 0.0
 	return list
+
+
+func _read_breakable(id: StringName, entry: Dictionary, where: String) -> void:
+	var durability: Variant = entry["health"]
+	if not (durability is float or durability is int) or float(durability) < 1.0:
+		_error(where, "parts.%s.health 要是大於 0 的整數（目前 %s），這個部位打不壞" % [id, durability])
+		return
+	var swap := {"health": int(durability), "off": [] as Array[StringName], "add": [] as Array[StringName]}
+	for key: String in ["off", "add"]:
+		for move: Variant in entry.get(key, []):
+			if moves.has(StringName(str(move))):
+				(swap[key] as Array[StringName]).append(StringName(str(move)))
+			else:
+				_error(where, "parts.%s.%s 的「%s」不是已知招式，略過" % [id, key, move])
+	var hidden := PackedStringArray()
+	for part: Variant in entry.get("hide", []):
+		hidden.append(str(part))
+	swap["hide"] = hidden
+	parts_break[id] = swap
 
 
 ## 階段的增援：每 every 秒補一隻 EnemyData.summon，同時最多 max_alive 隻，整場最多 total 隻；spawn_tiles 是出現的欄。
@@ -341,11 +367,11 @@ func phase_list(set_name := DEFAULT_SET) -> Array[Dictionary]:
 	return phases
 
 
-## 血量比例對應的階段（0 起算）：第一個 until 小於目前比例的階段。
-func phase_for(ratio: float, set_name := DEFAULT_SET) -> int:
+## 血量比例對應的階段（0 起算）：從 from 開始，第一個 until 小於目前比例的階段；由事件結束的階段不看血量，停在那裡。
+func phase_for(ratio: float, set_name := DEFAULT_SET, from := 0) -> int:
 	var list := phase_list(set_name)
-	for i in list.size():
-		if ratio > float(list[i]["until"]):
+	for i in range(clampi(from, 0, list.size() - 1), list.size()):
+		if list[i]["ends_on"] != &"" or ratio > float(list[i]["until"]):
 			return i
 	return list.size() - 1
 
@@ -391,6 +417,8 @@ func health_phase_marks(set_name := DEFAULT_SET) -> PackedFloat64Array:
 	var previous := 1.0
 	for phase_data in phase_list(set_name):
 		var threshold := float(phase_data["until"])
+		if phase_data["ends_on"] != &"":
+			continue
 		if threshold <= 0.0:
 			break
 		if threshold < previous:

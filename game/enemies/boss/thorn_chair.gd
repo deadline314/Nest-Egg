@@ -18,6 +18,7 @@ var voice: Node2D
 
 var _chair: PropNode
 var _reading := 0.0
+var _murmur := false
 
 
 func _init() -> void:
@@ -67,10 +68,21 @@ func _place_voice() -> void:
 ## 讀走一格：玻璃罩亮一下再暗回來，最右邊那一盞閃兩下熄掉。
 func read_once() -> void:
 	lit = maxi(0, lit - 1)
+	_murmur = false
 	if _chair == null:
 		return
 	_reading = READ_TIME
 	Sfx.play(&"power_down", -3.0, 0.0, 1, 0.8)
+	set_process(true)
+
+
+## 她在停電時開口：玻璃罩亮一下。燈一盞都不少。
+func murmur() -> void:
+	if _chair == null:
+		return
+	_reading = READ_TIME
+	_murmur = true
+	Sfx.play(&"lamp_buzz", -4.0, 0.0, 0, 0.8)
 	set_process(true)
 
 
@@ -89,7 +101,7 @@ func _draw() -> void:
 	for i in LAMPS:
 		var at := Vector2((i - (LAMPS - 1) * 0.5) * GAP, 0.0)
 		var on := i < lit
-		if i == lit and _reading > 0.0:
+		if i == lit and _reading > 0.0 and not _murmur:
 			var t := 1.0 - _reading / READ_TIME
 			on = t < 0.25 or (t > 0.35 and t < 0.45 and not Settings.get_reduce_flashes())
 		draw_circle(at, 2.4, Color(0.05, 0.07, 0.09))

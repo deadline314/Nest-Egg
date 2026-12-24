@@ -2704,7 +2704,8 @@ const SPOTS := {
 	"ch1_booth_alley": [["rain", 20]],
 	"ch2_harbor_street": [["rain", 20]],
 	"ch6_harbor_plaza": [["rain", 20]],
-	"ch6_broadcast_outside": [["rain", 20]],
+	"ch6_broadcast_outside": [["rain", 20], ["boots", 8], ["ladders", 19, 20]],
+	"ch6_recording_booth": [["book", 14], ["slips", 28]],
 }
 
 

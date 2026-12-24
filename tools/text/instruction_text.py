@@ -174,7 +174,6 @@ def collect() -> list[dict]:
             + _level_boards()
             + _tres(["levels"], "tutorial", ["skip_note"])
             + _quests()
-            + _tres(["challenges"], "quest_step", ["goal", "start_text", "clear_text", "fail_repeat_text"])
             + _json_fields("data/ui/ui_hints.json", "ui_copy", "zh")
             + _tres(["difficulty"], "settings_help", ["description"])
             + _ui_copy())

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="LevelData" load_steps=23 format=3]
+[gd_resource type="Resource" script_class="LevelData" load_steps=21 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/level_data.gd" id="1_level_data"]
 [ext_resource type="Resource" path="res://data/throwables/crate_small.tres" id="2_crate_small"]
@@ -14,8 +14,6 @@
 [ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="12_lighting_zone"]
 [ext_resource type="Resource" path="res://data/lighting/market_day_rain.tres" id="13_market_day_rain"]
 [ext_resource type="Resource" path="res://data/environment/themes/ch2_market_gate.tres" id="14_ch2_market_gate"]
-[ext_resource type="Script" path="res://data/scripts/area_challenge_data.gd" id="15_area_challenge_data"]
-[ext_resource type="Resource" path="res://data/challenges/ch2_market_gate_environment.tres" id="16_ch2_market_gate_environment"]
 
 [sub_resource type="Resource" id="Resource_0"]
 script = ExtResource("7_portal_data")
@@ -115,5 +113,4 @@ environment = ExtResource("14_ch2_market_gate")
 layout_path = "res://data/levels/ch2_market_gate_map.json"
 lighting_zones = Array[ExtResource("12_lighting_zone")]([SubResource("Resource_5")])
 story_triggers = PackedStringArray("ch2_b_caller_seen", "ch2_b_booth_b3")
-challenges = Array[ExtResource("15_area_challenge_data")]([ExtResource("16_ch2_market_gate_environment")])
 death_credit_cap = 250

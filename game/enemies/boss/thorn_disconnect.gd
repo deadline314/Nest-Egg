@@ -1,17 +1,16 @@
 class_name ThornDisconnect
 extends Node2D
 ## 護欄外的斷線箱與它的鑰匙（NE-560 第 5 步）：鑰匙從棘腰上掉下來後，走過去就撿起；有鑰匙才按得了箱子，
-## 按住一段時間斷開他的復原連線。這裡只回報「斷開了」，怎麼結束由 ThornBoss 決定；撿到鑰匙不存檔。
+## 按住一段時間拉下一個開關，全部拉下就斷開他的復原連線。這裡只回報「斷開了」，怎麼結束由 ThornBoss 決定；撿到鑰匙不存檔。
 
 signal opened
 
 const PICK_REACH := Vector2(16.0, 26.0)
+const LAMP := Color(1.0, 0.72, 0.36)
 const BOX_REACH := Vector2(26.0, 44.0)
 const TEXTS := {
-	"open": {"zh": "{interact} 按住：斷開棘的復原連線", "en": "{interact} Hold: cut Thorn's revival link", "ja": "{interact} 長押し：棘の復元接続を切る"},
-	"on_belt": {"zh": "斷線箱上了鎖，鑰匙掛在守衛長的腰上。", "en": "The cut-off box is locked. The keys hang from the guard captain's belt.", "ja": "切断箱には鍵がかかっている。鍵は守衛長の腰にある。"},
-	"on_roof": {"zh": "斷線箱上了鎖，鑰匙掉在屋頂上。", "en": "The cut-off box is locked. The keys fell somewhere on the roof.", "ja": "切断箱には鍵がかかっている。鍵は屋上に落ちている。"},
-	"picked": {"zh": "斷線箱的鑰匙", "en": "Keys to the cut-off box", "ja": "切断箱の鍵"},
+	"open": {"zh": "{interact} 打開斷線箱", "en": "{interact} Open the cut-off box", "ja": "{interact} 切断箱を開ける"},
+	"shut": {"zh": "斷線箱上了鎖。", "en": "The cut-off box is locked.", "ja": "切断箱には鍵がかかっている。"},
 }
 
 var has_key := false
@@ -19,7 +18,12 @@ var box: BossHoldPoint
 
 var _boss: ThornBoss
 var _locked: WorldPrompt
-var _knocked := false
+## 屋頂停電了：箱子不再冒火花，手伸得進去。
+var _dead := false
+## 箱子裡有幾個開關、拉下幾個了：拉下的不會彈回去，所以可以先讓開再回來。
+var levers := 3
+var pulled := 0
+var _lamps: Node2D
 
 
 func _init() -> void:
@@ -42,15 +46,57 @@ func setup(boss: ThornBoss, hooks: Dictionary) -> bool:
 	box = BossHoldPoint.new()
 	box.setup(float(hooks.get("box_hold", 1.5)), _text("open"), "prop")
 	box.reach = BOX_REACH
-	box.completed.connect(func() -> void: opened.emit())
+	box.completed.connect(_on_held)
 	add_child(box)
+	var count: Variant = hooks.get("box_levers", levers)
+	levers = clampi(int(count), 1, 6) if count is float or count is int else levers
+	_lamps = Node2D.new()
+	LightKit.mark_emissive(_lamps)
+	_lamps.position = Vector2(0.0, -place.data.size.y - 5.0)
+	_lamps.draw.connect(_draw_lamps)
+	add_child(_lamps)
 	_locked = WorldPrompt.new()
-	_locked.text = _text("on_belt")
+	_locked.text = _text("shut")
 	_locked.radius = 64.0
 	_locked.reach_check = _at_box
 	_locked.offset = Vector2(0.0, -BOX_REACH.y - 10.0)
 	add_child(_locked)
 	return true
+
+
+func set_dead(dead: bool) -> void:
+	_dead = dead
+	_lamps.queue_redraw()
+
+
+## 箱蓋上一個開關一盞小燈，拉下就滅；停電之後，這是屋頂那一頭唯一亮著的東西。
+func _draw_lamps() -> void:
+	for i in levers:
+		var at := Vector2((i - (levers - 1) * 0.5) * 6.0, 0.0)
+		_lamps.draw_circle(at, 2.1, Color(0.05, 0.06, 0.08))
+		_lamps.draw_circle(at, 1.3, LightKit.glow(LAMP, 1.35) if _dead and i >= pulled else Color(0.2, 0.17, 0.14))
+
+
+## 屋頂還有電的時候箱子裡都是火花，手伸進去只會被電開。
+func _on_held() -> void:
+	if _dead:
+		pulled += 1
+		Sfx.play(&"latch_bolt", 1.0, 0.0, 1, 0.7)
+		Feel.shake_strength(1.6, 0.1)
+		_lamps.queue_redraw()
+		if pulled >= levers:
+			opened.emit()
+			return
+	box.done = false
+	box.enabled = true
+	if _dead:
+		return
+	var player := get_tree().get_first_node_in_group(&"player") as Player
+	Fx.lightning(global_position + Vector2(0.0, -24.0), ThornStorm.BOLT_COLOR, 6, 34.0, 0.25)
+	Sfx.play(&"zap", 0.0)
+	Feel.shake_strength(3.0, 0.15)
+	if player != null:
+		player.hurtbox.receive(DamageInfo.create(1, Combat.Team.ENEMY, ThornWater.SOURCE, Vector2(-160.0, -60.0)))
 
 
 ## 這一場結束：箱子不再出提示。
@@ -68,6 +114,8 @@ func _physics_process(_delta: float) -> void:
 		return
 	if not has_key:
 		_look_for_keys(player)
+	if _dead and box.progress() > 0.0:
+		_boss.dark.hear_dull(player.global_position.x)  # 拉開關的聲音他聽得到
 	if has_key or not _at_box() or GameplayLock.is_locked():
 		return
 	# 沒有鑰匙：鎖打不開，箱門響一聲，提示晃一下。
@@ -80,7 +128,6 @@ func _look_for_keys(player: Player) -> void:
 	var at := _boss.dropped_keys()
 	if at == Vector2.INF:
 		return
-	_locked.text = _text("on_roof")
 	var offset := player.global_position - at
 	if absf(offset.x) > PICK_REACH.x or absf(offset.y) > PICK_REACH.y:
 		return
@@ -89,7 +136,6 @@ func _look_for_keys(player: Player) -> void:
 	_locked.enabled = false
 	box.enabled = true
 	Sfx.play(&"rattle", -1.0, 0.0, 1, 1.3)
-	EventBus.pickup_notice_requested.emit(_text("picked"))
 
 
 func _at_box() -> bool:

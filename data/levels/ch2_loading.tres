@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="LevelData" load_steps=25 format=3]
+[gd_resource type="Resource" script_class="LevelData" load_steps=23 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/level_data.gd" id="1_level_data"]
 [ext_resource type="Resource" path="res://data/props/suspended_crate.tres" id="2_suspended_crate"]
@@ -16,8 +16,6 @@
 [ext_resource type="Resource" path="res://data/lighting/market.tres" id="14_market"]
 [ext_resource type="Resource" path="res://data/lighting/hangar.tres" id="15_hangar"]
 [ext_resource type="Resource" path="res://data/environment/themes/ch2_loading.tres" id="16_ch2_loading"]
-[ext_resource type="Script" path="res://data/scripts/area_challenge_data.gd" id="17_area_challenge_data"]
-[ext_resource type="Resource" path="res://data/challenges/ch2_loading_unseen.tres" id="18_ch2_loading_unseen"]
 
 [sub_resource type="Resource" id="Resource_0"]
 script = ExtResource("4_portal_data")
@@ -116,6 +114,5 @@ layout_path = "res://data/levels/ch2_loading_map.json"
 lighting_zones = Array[ExtResource("13_lighting_zone")]([SubResource("Resource_4"), SubResource("Resource_5")])
 collector_round = "res://data/collector_round/loading.json"
 story_triggers = PackedStringArray("ch2_s09_wire", "ch2_s09_hawker")
-challenges = Array[ExtResource("17_area_challenge_data")]([ExtResource("18_ch2_loading_unseen")])
 shootable_lamps = true
 death_credit_cap = 250

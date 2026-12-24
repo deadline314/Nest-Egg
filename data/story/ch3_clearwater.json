@@ -1509,6 +1509,26 @@
     }
    ]
   },
+  "ch3_t_blue_slippers_pickup": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "備品櫃最下面那層沒有零件，只有一雙拖鞋，排得很整齊。",
+     "ja": "部品棚の一番下に部品はなく、サンダルが一足、きちんとそろえてある。",
+     "en": "No parts on the bottom shelf. Just a pair of slippers, set neatly side by side."
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "拖鞋放在這裡，那這個人是穿什麼回去的？",
+     "ja": "これ置いてって、何履いて帰ったの。",
+     "en": "So what did they wear home?"
+    }
+   ],
+   "overlay": true
+  },
   "ch3_t_sq9_after": {
    "mode": "animated",
    "steps": [

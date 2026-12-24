@@ -267,6 +267,18 @@ func _test_bad_variant_data() -> void:
 	joined = "\n".join(problems)
 	check(problems.size() - before >= 4 and joined.contains("test_chapter") and joined.contains("重生通訊") and joined.contains("死亡畫面小字"), "broken respawn scenes and notes are reported: %s" % joined)
 	check(Story.respawn_scene_ids(&"test_chapter", 99).size() <= 1 and Story.death_note(99) == "紀錄已寫入。", "broken entries never reach the player")
+	Story._respawn_scenes[&"test_chapter"] = [{"scene": "ch6_t_roof_open", "min_deaths": 3, "counter": "test_losses", "when": {"not": {"flag": "ali_call_relayed", "equals": true}}}]
+	Story._cause_counters[&"test_chapter"] = {"thorn_": "test_losses"}
+	GameState.set_flag(&"test_losses", 0)
+	for cause: StringName in [&"thorn_bolt", &"pistol_shot", &"thorn_whip"]:
+		Story.count_restoration(&"test_chapter", cause)
+	check(Story.respawn_scene_ids(&"test_chapter", 99).is_empty(), "two losses to the same boss are not three, however often she died elsewhere")
+	Story.count_restoration(&"test_chapter", &"thorn_shove")
+	check(Story.respawn_scene_ids(&"test_chapter", 0) == [&"ch6_t_roof_open"], "the third loss to him brings the call")
+	GameState.set_flag(&"ali_call_relayed")
+	check(Story.respawn_scene_ids(&"test_chapter", 0).is_empty(), "and not once he has been dealt with")
+	GameState.set_flag(&"ali_call_relayed", false, false)
+	Story._cause_counters.erase(&"test_chapter")
 	Story._respawn_scenes.erase(&"test_chapter")
 	Story._death_notes.pop_back()
 	check(Story.validate().size() == before, "validation is back to normal")

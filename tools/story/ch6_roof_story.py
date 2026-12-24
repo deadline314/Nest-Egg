@@ -1,6 +1,6 @@
 """6.06 棘的兩條命（NE-567）：上屋頂的條件、開打前的三句、他自己按掉復原那一句、打完從檢修梯回站。
 
-打的過程在 data/bosses/thorn.json 與 game/enemies/thorn_boss.gd；頭目只寫 END（怎麼結束），存成一筆的是檢修梯這一場：
+打的過程（NE-605 搶雷）在 data/bosses/thorn.json 與 game/enemies/thorn_boss.gd；頭目只寫 END（怎麼結束），存成一筆的是檢修梯這一場：
 凜從內側打開檢修梯，結束方式、棘後續在場、母親被讀過沒有、檢修梯已開，連同 ROOF 一次寫入。中途離開什麼都不寫，梯子還在那裡等。
 母親的名字與外觀還沒定（BOSS_THORN.md），她說的話從椅子那裡傳出來；護理員接她走的那一段等她有外觀再放。
 """
@@ -18,7 +18,6 @@ THORN = "ch6_thorn_present"         # 棘後續在場
 READ = "ch6_mother_read"            # 母親這一場被讀走過一次
 LADDER = "ch6_roof_ladder_open"
 LATCH = "roof_latch"
-RISING = "ch6_t_roof_rise"          # 椅子讀了她、他爬起來時凜說的
 MOTHER = "thorn_mother"             # 名字與外觀還沒定（BOSS_THORN.md），只有地圖上的氣泡用得到
 OPENING, REFUSE = "ch6_t_roof_open", "ch6_t_roof_refuse"
 ENDS = {"cut_before": False, "cut_after": True, "refused": True}    # 結束方式 → 母親被讀過沒有
@@ -37,13 +36,21 @@ def add_roof(source, dispatch):
     source.add(REFUSE, "6.06", (("thorn", "媽，這次我自己來按。妳坐著就好。"),), mode="bubbles")
     source.speakers[MOTHER] = {"name": "棘的母親", "name_en": "Thorn's Mother", "name_ja": "棘の母", "color": "#d8c7b4",
                                "portrait": "res://art/portraits/system.png"}
-    source.add(RISING, "6.06", (("rin", "……他爬得起來，是因為椅子拿走了他媽媽的一段記憶。"),), mode="bubbles")
     for number, answer in enumerate((
         "你今天怎麼這麼早就回來了？肚子餓不餓？",
         "先生不好意思，我在等我兒子，他下班就會來接我了。",
         "請問你是哪位？是來修燈的嗎？",
     ), 1):
         source.add(f"ch6_t_roof_mother_{number}", "6.06", ((MOTHER, answer),), mode="bubbles")
+    # 停電那一段，她還認得兒子的時候說的話；第 4 句接停電（thorn_boss.gd 的 KNOWS 決定順序）
+    for number, words in enumerate((
+        "你頭髮都濕了，等一下要記得擦乾。",
+        "鍋子裡還有湯，你自己熱來喝。",
+        "你那雙襪子我補好了，放在床上。",
+        "怎麼那麼暗？你去看一下是不是又跳電了。",
+        "你站一整天了，過來坐一下啦。",
+    ), 1):
+        source.add(f"ch6_b_mother_knows_{number}", "6.06", ((MOTHER, words),), mode="bubbles")
     source.add("ch6_t_roof_mother_cut", "6.06", ((MOTHER, "你擋到門了，讓我看一下外面。我兒子應該快回來了。"),), mode="bubbles")
     dispatch[LATCH] = []
     for end, read in ENDS.items():
@@ -57,7 +64,7 @@ def add_roof(source, dispatch):
     source.quests.append(Quest(
         "ch6_roof", "main", "上廣播站的屋頂",
         "通往屋頂的檢修梯從上面鎖著，站裡的人上不去。", "", ROOF,
-        (QuestStep("通過屋頂，決定要不要斷開棘的復原連線。", ROOF, LATCH),),
+        (QuestStep("上屋頂，把檢修梯打開。", ROOF, LATCH),),
         visible_flags=(DECIDED,), requires_flags=(READY,),
         blocked_reason="轉給凜的那通電話還沒處理完。", suggestion="沿市集外街找到阿梨家的門廊。",
         completion_requires_steps=True,

@@ -430,11 +430,6 @@
   "en": "She's my mother. Please step back outside the door.",
   "note": "6.06 棘：回答凜問的人，再請她離開"
  },
- "……他爬得起來，是因為椅子拿走了他媽媽的一段記憶。": {
-  "ja": "……立てたのは、あの椅子がお母さんの記憶を持っていったからだ。",
-  "en": "...He only got up because that chair took one of his mother's memories.",
-  "note": "6.06 棘第一次倒下後爬起來，凜看懂了"
- },
  "你今天怎麼這麼早就回來了？肚子餓不餓？": {
   "ja": "今日はずいぶん早いのねえ。お腹、空いてない？",
   "en": "You're home so early today. Are you hungry?",
@@ -520,9 +515,9 @@
   "en": "You're blocking the door. Let me have a look outside.",
   "note": "6.06 棘的母親（先斷線時）：不知道擋在前面的是兒子，語氣平常"
  },
- "通過屋頂，決定要不要斷開棘的復原連線。": {
-  "ja": "屋上を抜ける。棘の復元リンクを切るかどうか決める。",
-  "en": "Get across the roof. Decide whether to cut Thorn's restoration link.",
+ "上屋頂，把檢修梯打開。": {
+  "ja": "屋上へ上がって、点検はしごを開ける。",
+  "en": "Go up to the roof and open the service ladder.",
   "note": "6.06 目標"
  },
  "斷開棘的復原連線": {
@@ -549,11 +544,6 @@
   "ja": "椅子が母親を一度読み取ったら、あいつが立ち上がった。",
   "en": "The chair read her once, and he got back up.",
   "note": "6.06 凜（BOSS_THORN.md 第 6 節）：看見棘第一次倒下後爬起來"
- },
- "他把電導到那個夾子上。": {
-  "ja": "あのクランプに電気を流してる。",
-  "en": "He's running the current into that clamp.",
-  "note": "6.06 凜（BOSS_THORN.md 第 10 節）：兩次召雷都沒打掉夾子時的提示"
  },
  "播出中斷，待續": {
   "ja": "放送中断・続きあり",
@@ -1325,5 +1315,125 @@
   "ja": "今は誰も探してない。",
   "en": "I'm not looking for anyone right now.",
   "note": "NE-574；譯文未經母語者審稿"
+ },
+ "你頭髮都濕了，等一下要記得擦乾。": {
+  "ja": "髪、びしょ濡れじゃない。あとでちゃんと拭くのよ。",
+  "en": "Your hair's soaked. Dry it off when you get a minute.",
+  "note": "6.06 棘的母親：還認得兒子，頭髮濕了"
+ },
+ "鍋子裡還有湯，你自己熱來喝。": {
+  "ja": "お鍋にお汁が残ってるから、温めて飲みなさいね。",
+  "en": "There's still soup in the pot. Heat it up for yourself.",
+  "note": "6.06 棘的母親：還認得兒子，鍋裡有湯"
+ },
+ "你那雙襪子我補好了，放在床上。": {
+  "ja": "あの靴下、繕っといたわよ。ベッドの上に置いてあるから。",
+  "en": "I mended those socks of yours. They're on your bed.",
+  "note": "6.06 棘的母親：還認得兒子，補好的襪子"
+ },
+ "怎麼那麼暗？你去看一下是不是又跳電了。": {
+  "ja": "ずいぶん暗いわねえ。またブレーカーが落ちたのかしら。見てきてくれる？",
+  "en": "Why's it so dark? Go see if the breaker tripped again.",
+  "note": "6.06 棘的母親：還認得兒子，停電之後的第一句"
+ },
+ "你站一整天了，過來坐一下啦。": {
+  "ja": "一日中立ちっぱなしでしょう。こっち来て座りなさい。",
+  "en": "You've been on your feet all day. Come sit down.",
+  "note": "6.06 棘的母親：還認得兒子，叫他坐下"
+ },
+ "一打雷，梯子就全部都要放倒。我今天又白來了。": {
+  "ja": "雷が鳴ったら、はしごは全部寝かせる。今日も無駄足だよ。",
+  "en": "Thunder starts, and every ladder gets laid flat. Another wasted trip.",
+  "note": "NE-605 ch6_t_yard_rigger"
+ },
+ "上次新來的忘了放，人跑去吃飯，回來梯子只剩半支。": {
+  "ja": "この前、新入りが寝かせ忘れて飯に行ってさ。戻ったら、はしごが半分になってた。",
+  "en": "Last time the new guy forgot and went to lunch. Came back to half a ladder.",
+  "note": "NE-605 ch6_t_yard_rigger"
+ },
+ "他有賠嗎？": {
+  "ja": "弁償したの？",
+  "en": "Did he pay for it?",
+  "note": "NE-605 ch6_t_yard_rigger"
+ },
+ "他說要分三個月還。那半支還在那邊，都沒有人要搬。": {
+  "ja": "三か月の分割だって。残った半分、まだそこにあるよ。誰も片づけない。",
+  "en": "Over three months, he says. That half's still over there. Nobody wants to move it.",
+  "note": "NE-605 ch6_t_yard_rigger"
+ },
+ "妳有看到我的便當嗎？我剛剛明明放在這裡。": {
+  "ja": "俺の弁当、見なかった？　さっきここに置いたんだけど。",
+  "en": "Have you seen my lunch? I put it right here a minute ago.",
+  "note": "NE-605 ch6_t_yard_rigger_revisit"
+ },
+ "兩個掛鉤，一個空著，另一個掛著一雙橡膠靴。鞋底剛補過，膠水還沒乾。": {
+  "ja": "フックは二つ。一つは空で、もう一つにゴム長靴が掛かっている。靴底は直したばかりで、接着剤がまだ乾いていない。",
+  "en": "Two hooks. One is empty, and a pair of rubber boots hangs on the other. The soles were just patched, and the glue is still wet.",
+  "note": "NE-605 ch6_t_stair_boots"
+ },
+ "靴子和旁邊的厚手套上都印著 20kV。": {
+  "ja": "長靴にも、横の厚い手袋にも「20kV」と書いてある。",
+  "en": "The boots and the thick gloves beside them are both marked 20 kV.",
+  "note": "NE-605 ch6_t_stair_boots"
+ },
+ "……好大一雙。": {
+  "ja": "……大きい。",
+  "en": "...Big feet.",
+  "note": "NE-605 ch6_t_stair_boots"
+ },
+ "點歌簿翻在這個月。每個禮拜五都有人點《借傘謠》，點歌人都寫守衛室。": {
+  "ja": "リクエスト帳は今月のページが開いている。毎週金曜、『傘貸しうた』。リクエストした人の欄は、どれも「守衛室」。",
+  "en": "The request book is open to this month. Every Friday, someone asks for \"The Umbrella Song.\" The name is always \"Security Office.\"",
+  "note": "NE-605 ch6_t_request_book"
+ },
+ "妳先坐一下啦，喘口氣。": {
+  "ja": "ちょっと座って。ひと息ついてよ。",
+  "en": "Sit down for a second. Catch your breath.",
+  "note": "NE-605 ch6_t_roof_third_loss_kept"
+ },
+ "我媽的病房禮拜五晚上會放點歌節目，平常很吵，那時候都好安靜。": {
+  "ja": "母さんの病室、金曜の夜はリクエスト番組をかけるんだ。いつもうるさいのに、その時だけみんな静かでさ。",
+  "en": "My mom's ward plays the request show on Friday nights. It's always so loud in there, but then everybody goes quiet.",
+  "note": "NE-605 ch6_t_roof_third_loss_kept"
+ },
+ "前庭又進水了，我先把點歌的帶子搬到高一點的地方。": {
+  "ja": "前庭にまた水が入りました。リクエストのテープを高い所へ移します。",
+  "en": "The yard's taking on water again. I'm moving the request tapes somewhere higher.",
+  "note": "NE-605 ch6_t_roof_third_loss_forwarded"
+ },
+ "守衛室點的那首，每個禮拜五都要放。": {
+  "ja": "守衛室からの一曲は、毎週金曜に流すので。",
+  "en": "The security office's song goes out every Friday.",
+  "note": "NE-605 ch6_t_roof_third_loss_forwarded"
+ },
+ "播放台旁邊夾著三張點歌單，都還沒有放。": {
+  "ja": "放送卓の横に、リクエスト票が三枚挟んである。どれもまだ流れていない。",
+  "en": "Three request slips are tucked beside the playback desk. None of them have been played yet.",
+  "note": "NE-605 ch6_t_song_console_empty"
+ },
+ "前面還有三張，要排隊喔。": {
+  "ja": "先に三枚もある。順番待ちか。",
+  "en": "Three ahead of it. Guess there's a line.",
+  "note": "NE-605 ch6_t_song_console_placed"
+ },
+ "點歌單夾在最下面，上面還有三張。": {
+  "ja": "リクエスト票は一番下。上にまだ三枚ある。",
+  "en": "The request slip is at the bottom, with three more on top of it.",
+  "note": "NE-605 ch6_t_song_console_revisit"
+ },
+ "點歌單": {
+  "ja": "リクエスト票",
+  "en": "Song Request Slip",
+  "note": "NE-605 點歌單"
+ },
+ "夾在點歌簿裡的單子，歌名是《借傘謠》。": {
+  "ja": "リクエスト帳に挟まっていた一枚。曲名は『傘貸しうた』。",
+  "en": "A slip tucked into the request book. The song is \"The Umbrella Song.\"",
+  "note": "NE-605 點歌單"
+ },
+ "歌名：《借傘謠》。點歌人：守衛室。播出時間：禮拜五晚上九點。想說的話那一欄寫了又塗掉，只看得出一個「媽」字。": {
+  "ja": "曲名：『傘貸しうた』。リクエストした人：守衛室。放送：金曜 夜九時。メッセージ欄は書いてから塗りつぶされていて、「母」の一字だけ読める。",
+  "en": "Song: \"The Umbrella Song.\" Requested by: Security Office. Airs: Friday, 9 p.m. The message was written and then scribbled out. Only the word \"Mom\" can be made out.",
+  "note": "NE-605 點歌單"
  }
 }

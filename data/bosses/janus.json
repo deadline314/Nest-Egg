@@ -27,7 +27,7 @@
   "phases": [
     {"until": 0.5, "moves": ["shield_bash", "scan_low", "scan_high", "call_backup"], "speed": 1.0, "armored": true},
     {"until": 0.0, "moves": ["shield_bash", "scan_wide_low", "scan_wide_high", "scan_rewind", "call_backup"], "speed": 1.0, "armored": true,
-      "enter_toast": "掃描線會倒帶，低的掃出去，高的掃回來。", "enter_toast_ja": "走査が巻き戻り始めた。低い線が出て、高い線が戻る。", "enter_toast_en": "The scan now rewinds. Low line out, high line back."}
+      "enter_toast": "掃描線開始倒帶了。", "enter_toast_ja": "走査が巻き戻り始めた。", "enter_toast_en": "The scan has started to rewind."}
   ],
   "habits": {
     "close_range": 56,
@@ -62,10 +62,10 @@
     "comm_hits": 6,
     "pin_offset": [-12, -22],
     "hints": {
-      "shield_cracked": {"ja": "盾枠が割れた。正面からも攻撃が通る。", "en": "Shield frame cracked. Front hits can land."},
-      "comms_broken": {"ja": "通信機が壊れた。もう増援は来ない。", "en": "Comms destroyed. No more reinforcements."},
-      "protected": {"ja": "本人は保護対象。オレンジ色の外部部品を狙う。", "en": "The man is protected. Aim at orange outer parts."},
-      "halted": {"ja": "作業架台が止まった。背後から整備ピンを抜く。", "en": "The frame stopped. Pull the service pin from behind."},
+      "shield_cracked": {"ja": "盾枠が割れた。", "en": "Shield frame cracked."},
+      "comms_broken": {"ja": "通信機が壊れた。", "en": "Comms destroyed."},
+      "protected": {"ja": "本人に弾は効かない。", "en": "Bullets don't hurt the man himself."},
+      "halted": {"ja": "作業架台が止まった。", "en": "The frame stopped."},
       "pull_pin": {"ja": "{interact} 整備ピンを抜く", "en": "{interact} Pull the service pin"}
     }
   }

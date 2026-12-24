@@ -95,6 +95,13 @@
    "name_ja": "当番の介護員",
    "color": "#a8d0c8",
    "portrait": "res://art/portraits/nurse.png"
+  },
+  "yard_rigger": {
+   "name": "天線師傅",
+   "name_en": "Antenna Rigger",
+   "name_ja": "アンテナ技師",
+   "color": "#c9b48a",
+   "portrait": "res://art/portraits/night_worker.png"
   }
  },
  "flag_defaults": {
@@ -103,6 +110,7 @@
   "ch6_bath_care_done": false,
   "ch6_counter_care_done": false,
   "ch6_restorations": 0,
+  "ch6_thorn_losses": 0,
   "ch6_su_approach_confirmed": false,
   "ch6_yard_gauge_read": false,
   "ch6_relay_water_diverted": false,
@@ -136,13 +144,17 @@
   "ch6_su_hat_asked": false,
   "ch6_su_hat_told": false,
   "ch6_su_hat_found": false,
+  "ch6_yard_rigger_met": false,
+  "ch6_song_slip_taken": false,
+  "ch6_roof_song": false,
   "ch6_roof_ready": false,
   "ch6_bath_ready": false,
   "ch6_bath_waiting": false,
   "ch6_notebook_half_written": false,
   "ch6_notebook_once_more": false,
   "ch6_notebook_second_try": false,
-  "ch6_notebook_full_page": false
+  "ch6_notebook_full_page": false,
+  "ch6_song_slip_in_hand": false
  },
  "transactions": {
   "ch6.lamp.bed_transfer": {
@@ -238,6 +250,20 @@
      "not": {
       "flag": "ch6_restorations",
       "equals": 2
+     }
+    }
+   ]
+  },
+  "ch6_song_slip_in_hand": {
+   "all": [
+    {
+     "flag": "ch6_song_slip_taken",
+     "equals": true
+    },
+    {
+     "not": {
+      "flag": "ch6_roof_song",
+      "equals": true
      }
     }
    ]
@@ -469,7 +495,7 @@
    "complete_flag": "ch6_roof_resolved",
    "steps": [
     {
-     "title": "通過屋頂，決定要不要斷開棘的復原連線。",
+     "title": "上屋頂，把檢修梯打開。",
      "complete_flag": "ch6_roof_resolved",
      "location": {
       "level": "res://data/levels/ch6_broadcast_roof.tres",
@@ -478,8 +504,8 @@
        19
       ]
      },
-     "title_ja": "屋上を抜ける。棘の復元リンクを切るかどうか決める。",
-     "title_en": "Get across the roof. Decide whether to cut Thorn's restoration link."
+     "title_ja": "屋上へ上がって、点検はしごを開ける。",
+     "title_en": "Go up to the roof and open the service ladder."
     }
    ],
    "visible_flags": [
@@ -3532,17 +3558,6 @@
     }
    ]
   },
-  "ch6_t_roof_rise": {
-   "mode": "bubbles",
-   "lines": [
-    {
-     "speaker": "rin",
-     "text": "……他爬得起來，是因為椅子拿走了他媽媽的一段記憶。",
-     "ja": "……立てたのは、あの椅子がお母さんの記憶を持っていったからだ。",
-     "en": "...He only got up because that chair took one of his mother's memories."
-    }
-   ]
-  },
   "ch6_t_roof_mother_1": {
    "mode": "bubbles",
    "lines": [
@@ -3573,6 +3588,61 @@
      "text": "請問你是哪位？是來修燈的嗎？",
      "ja": "あの、どちらさま？　電気を直しに来た方？",
      "en": "I'm sorry, who are you? Are you here to fix the light?"
+    }
+   ]
+  },
+  "ch6_b_mother_knows_1": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "thorn_mother",
+     "text": "你頭髮都濕了，等一下要記得擦乾。",
+     "ja": "髪、びしょ濡れじゃない。あとでちゃんと拭くのよ。",
+     "en": "Your hair's soaked. Dry it off when you get a minute."
+    }
+   ]
+  },
+  "ch6_b_mother_knows_2": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "thorn_mother",
+     "text": "鍋子裡還有湯，你自己熱來喝。",
+     "ja": "お鍋にお汁が残ってるから、温めて飲みなさいね。",
+     "en": "There's still soup in the pot. Heat it up for yourself."
+    }
+   ]
+  },
+  "ch6_b_mother_knows_3": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "thorn_mother",
+     "text": "你那雙襪子我補好了，放在床上。",
+     "ja": "あの靴下、繕っといたわよ。ベッドの上に置いてあるから。",
+     "en": "I mended those socks of yours. They're on your bed."
+    }
+   ]
+  },
+  "ch6_b_mother_knows_4": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "thorn_mother",
+     "text": "怎麼那麼暗？你去看一下是不是又跳電了。",
+     "ja": "ずいぶん暗いわねえ。またブレーカーが落ちたのかしら。見てきてくれる？",
+     "en": "Why's it so dark? Go see if the breaker tripped again."
+    }
+   ]
+  },
+  "ch6_b_mother_knows_5": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "thorn_mother",
+     "text": "你站一整天了，過來坐一下啦。",
+     "ja": "一日中立ちっぱなしでしょう。こっち来て座りなさい。",
+     "en": "You've been on your feet all day. Come sit down."
     }
    ]
   },
@@ -10534,6 +10604,243 @@
     }
    }
   },
+  "ch6_t_yard_rigger": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "yard_rigger",
+     "text": "一打雷，梯子就全部都要放倒。我今天又白來了。",
+     "ja": "雷が鳴ったら、はしごは全部寝かせる。今日も無駄足だよ。",
+     "en": "Thunder starts, and every ladder gets laid flat. Another wasted trip."
+    },
+    {
+     "do": "say",
+     "speaker": "yard_rigger",
+     "text": "上次新來的忘了放，人跑去吃飯，回來梯子只剩半支。",
+     "ja": "この前、新入りが寝かせ忘れて飯に行ってさ。戻ったら、はしごが半分になってた。",
+     "en": "Last time the new guy forgot and went to lunch. Came back to half a ladder."
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "他有賠嗎？",
+     "ja": "弁償したの？",
+     "en": "Did he pay for it?"
+    },
+    {
+     "do": "wait",
+     "time": 0.35
+    },
+    {
+     "do": "say",
+     "speaker": "yard_rigger",
+     "text": "他說要分三個月還。那半支還在那邊，都沒有人要搬。",
+     "ja": "三か月の分割だって。残った半分、まだそこにあるよ。誰も片づけない。",
+     "en": "Over three months, he says. That half's still over there. Nobody wants to move it."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "not": {
+     "flag": "ch6_yard_rigger_met",
+     "equals": true
+    }
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch6_yard_rigger_met",
+     "value": true
+    }
+   ],
+   "completion_policy": "main_terminal_results_v1"
+  },
+  "ch6_t_yard_rigger_revisit": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "yard_rigger",
+     "text": "妳有看到我的便當嗎？我剛剛明明放在這裡。",
+     "ja": "俺の弁当、見なかった？　さっきここに置いたんだけど。",
+     "en": "Have you seen my lunch? I put it right here a minute ago."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "flag": "ch6_yard_rigger_met",
+    "equals": true
+   }
+  },
+  "ch6_t_stair_boots": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "兩個掛鉤，一個空著，另一個掛著一雙橡膠靴。鞋底剛補過，膠水還沒乾。",
+     "ja": "フックは二つ。一つは空で、もう一つにゴム長靴が掛かっている。靴底は直したばかりで、接着剤がまだ乾いていない。",
+     "en": "Two hooks. One is empty, and a pair of rubber boots hangs on the other. The soles were just patched, and the glue is still wet."
+    },
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "靴子和旁邊的厚手套上都印著 20kV。",
+     "ja": "長靴にも、横の厚い手袋にも「20kV」と書いてある。",
+     "en": "The boots and the thick gloves beside them are both marked 20 kV."
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "……好大一雙。",
+     "ja": "……大きい。",
+     "en": "...Big feet."
+    }
+   ],
+   "overlay": true
+  },
+  "ch6_t_request_book": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "點歌簿翻在這個月。每個禮拜五都有人點《借傘謠》，點歌人都寫守衛室。",
+     "ja": "リクエスト帳は今月のページが開いている。毎週金曜、『傘貸しうた』。リクエストした人の欄は、どれも「守衛室」。",
+     "en": "The request book is open to this month. Every Friday, someone asks for \"The Umbrella Song.\" The name is always \"Security Office.\""
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "not": {
+     "flag": "ch6_song_slip_taken",
+     "equals": true
+    }
+   },
+   "results": [
+    {
+     "kind": "item_acquire",
+     "id": "ch6_song_request"
+    },
+    {
+     "kind": "flag",
+     "id": "ch6_song_slip_taken",
+     "value": true
+    }
+   ],
+   "completion_policy": "main_terminal_results_v1"
+  },
+  "ch6_t_song_console_empty": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "播放台旁邊夾著三張點歌單，都還沒有放。",
+     "ja": "放送卓の横に、リクエスト票が三枚挟んである。どれもまだ流れていない。",
+     "en": "Three request slips are tucked beside the playback desk. None of them have been played yet."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "not": {
+     "flag": "ch6_roof_song",
+     "equals": true
+    }
+   }
+  },
+  "ch6_t_song_console_revisit": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "點歌單夾在最下面，上面還有三張。",
+     "ja": "リクエスト票は一番下。上にまだ三枚ある。",
+     "en": "The request slip is at the bottom, with three more on top of it."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "flag": "ch6_roof_song",
+    "equals": true
+   }
+  },
+  "ch6_t_song_console_placed": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "前面還有三張，要排隊喔。",
+     "ja": "先に三枚もある。順番待ちか。",
+     "en": "Three ahead of it. Guess there's a line."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_song_slip_taken",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch6_roof_song",
+       "equals": true
+      }
+     }
+    ]
+   },
+   "results": [
+    {
+     "kind": "item_transfer",
+     "id": "ch6_song_request",
+     "destination": "ch6_song_console"
+    },
+    {
+     "kind": "flag",
+     "id": "ch6_roof_song",
+     "value": true
+    }
+   ],
+   "completion_policy": "main_terminal_results_v1"
+  },
+  "ch6_t_roof_third_loss_kept": {
+   "mode": "radio",
+   "lines": [
+    {
+     "speaker": "lamp",
+     "text": "妳先坐一下啦，喘口氣。",
+     "ja": "ちょっと座って。ひと息ついてよ。",
+     "en": "Sit down for a second. Catch your breath."
+    },
+    {
+     "speaker": "lamp",
+     "text": "我媽的病房禮拜五晚上會放點歌節目，平常很吵，那時候都好安靜。",
+     "ja": "母さんの病室、金曜の夜はリクエスト番組をかけるんだ。いつもうるさいのに、その時だけみんな静かでさ。",
+     "en": "My mom's ward plays the request show on Friday nights. It's always so loud in there, but then everybody goes quiet."
+    }
+   ]
+  },
+  "ch6_t_roof_third_loss_forwarded": {
+   "mode": "radio",
+   "lines": [
+    {
+     "speaker": "su",
+     "text": "前庭又進水了，我先把點歌的帶子搬到高一點的地方。",
+     "ja": "前庭にまた水が入りました。リクエストのテープを高い所へ移します。",
+     "en": "The yard's taking on water again. I'm moving the request tapes somewhere higher."
+    },
+    {
+     "speaker": "su",
+     "text": "守衛室點的那首，每個禮拜五都要放。",
+     "ja": "守衛室からの一曲は、毎週金曜に流すので。",
+     "en": "The security office's song goes out every Friday."
+    }
+   ]
+  },
   "ch6_dispatch_plaza_intercom": {
    "mode": "dispatch",
    "routes": [
@@ -12815,7 +13122,169 @@
      "target": "ch6_t_register_closed"
     }
    ]
+  },
+  "ch6_dispatch_yard_rigger": {
+   "mode": "dispatch",
+   "routes": [
+    {
+     "when": {
+      "all": [
+       {
+        "not": {
+         "flag": "ch6_yard_rigger_met",
+         "equals": true
+        }
+       },
+       {
+        "not": {
+         "flag": "ch6_yard_rigger_met",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_yard_rigger"
+    },
+    {
+     "when": {
+      "flag": "ch6_yard_rigger_met",
+      "equals": true
+     },
+     "target": "ch6_t_yard_rigger_revisit"
+    }
+   ]
+  },
+  "ch6_dispatch_stair_boots": {
+   "mode": "dispatch",
+   "routes": [
+    {
+     "when": {},
+     "target": "ch6_t_stair_boots"
+    }
+   ]
+  },
+  "ch6_dispatch_request_book": {
+   "mode": "dispatch",
+   "routes": [
+    {
+     "when": {
+      "all": [
+       {
+        "not": {
+         "flag": "ch6_song_slip_taken",
+         "equals": true
+        }
+       },
+       {
+        "not": {
+         "flag": "ch6_song_slip_taken",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_request_book"
+    }
+   ]
+  },
+  "ch6_dispatch_song_console": {
+   "mode": "dispatch",
+   "routes": [
+    {
+     "when": {
+      "flag": "ch6_roof_song",
+      "equals": true
+     },
+     "target": "ch6_t_song_console_revisit"
+    },
+    {
+     "when": {
+      "not": {
+       "flag": "ch6_roof_song",
+       "equals": true
+      }
+     },
+     "target": "ch6_t_song_console_empty"
+    }
+   ]
+  },
+  "ch6_dispatch_song_console_place": {
+   "mode": "dispatch",
+   "routes": [
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "flag": "ch6_song_slip_taken",
+          "equals": true
+         },
+         {
+          "not": {
+           "flag": "ch6_roof_song",
+           "equals": true
+          }
+         }
+        ]
+       },
+       {
+        "not": {
+         "flag": "ch6_roof_song",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_song_console_placed"
+    }
+   ]
   }
  },
- "restoration_counter": "ch6_restorations"
+ "restoration_counter": "ch6_restorations",
+ "respawn_scenes": [
+  {
+   "scene": "ch6_t_roof_third_loss_kept",
+   "min_deaths": 3,
+   "counter": "ch6_thorn_losses",
+   "when": {
+    "all": [
+     {
+      "not": {
+       "flag": "ali_call_relayed",
+       "equals": true
+      }
+     },
+     {
+      "not": {
+       "flag": "ch6_roof_resolved",
+       "equals": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "scene": "ch6_t_roof_third_loss_forwarded",
+   "min_deaths": 3,
+   "counter": "ch6_thorn_losses",
+   "when": {
+    "all": [
+     {
+      "flag": "ali_call_relayed",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch6_roof_resolved",
+       "equals": true
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "cause_counters": {
+  "thorn_": "ch6_thorn_losses"
+ }
 }

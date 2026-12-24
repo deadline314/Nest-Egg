@@ -40,8 +40,8 @@ const INTERRUPT_TEXT: Dictionary[String, String] = {
 	"en": "That attack got cut off.",
 }
 const ARMOR_TEXT: Dictionary[String, String] = {
-	"ja": "装甲で弾かれる。橙色に光る所を狙って。",
-	"en": "The armor's stopping it. Hit the glowing orange parts.",
+	"ja": "装甲で弾かれる。",
+	"en": "The armor's stopping it.",
 }
 ## 蓄力重擊：出招（往前踏、判定）最長的時間。
 const SLAM_MAX_TIME := 0.6
@@ -54,6 +54,8 @@ const WRECK_REST := 3.0
 const WRECK_FADE := 0.8
 ## 衝向地點：最長時間（撞牆或到不了就停）。
 const RUSH_MAX_TIME := 1.6
+## 正用著的部位被打壞：這一招停掉，硬直這麼久（秒）。
+const PART_BREAK_STAGGER := 1.2
 
 var pattern: BossPattern
 var phase := 0
@@ -119,6 +121,8 @@ var _pending_shift := false
 ## 這次轉換要不要演出鍊子繃斷，以及斷了沒。
 var _shift_snaps_chain := false
 var _chain_snapped := false
+## 打壞了的部位（資料 parts.<id>.health）。
+var _broken: Dictionary[StringName, bool] = {}
 var _crash_hinted := false
 var _environment_hinted := false
 
@@ -156,6 +160,7 @@ func _setup_states() -> void:
 		_parts_by_id[part.part_id] = part
 		part.hit_blocked.connect(_on_blocked)
 		part.hit_received.connect(_on_part_hit)
+	_give_parts_health()
 	health.health_changed.connect(_on_health_changed)
 	fsm.add(&"dormant", _dormant_tick)
 	fsm.add(&"intro", _intro_tick)
@@ -200,6 +205,95 @@ func use_phase_set(set_name: String, perform := true) -> void:
 		EventBus.boss_phase_marks_changed.emit(_boss_bar_phase_marks())
 
 
+## 這一段由事件結束（資料 phases[].ends_on）：玩家做到了就換下一段。不是現在這一段等的事、或已經是最後一段，回傳 false。
+func finish_phase(event: StringName, perform := true) -> bool:
+	if event == &"" or StringName(current_phase()["ends_on"]) != event or phase >= pattern.phase_list(phase_set).size() - 1:
+		return false
+	_apply_phase(phase + 1, perform)
+	if _awake:
+		EventBus.boss_phase_marks_changed.emit(_boss_bar_phase_marks())
+	return true
+
+
+## 打得壞的部位各有自己的耐久，打它不扣身體的體力。
+func _give_parts_health() -> void:
+	for id in pattern.parts_break:
+		if not _parts_by_id.has(id):
+			push_error("[PatternBoss] data/bosses/%s.json 的 parts.%s 有 health，但 EnemyData.hurt_parts 沒有這個部位，打不壞" % [data.id, id])
+			continue
+		var own := HealthComponent.new()
+		add_child(own)
+		own.setup(int(pattern.parts_break[id]["health"]), 0.0)
+		own.damaged.connect(_on_part_worn.bind(id))
+		own.died.connect(func(_info: DamageInfo) -> void: break_part(id))
+		_parts_by_id[id].health = own
+
+
+## 部位還剩多少耐久（0～1）；沒有自己耐久的部位是 1，壞了是 0。
+func part_ratio(id: StringName) -> float:
+	if is_part_broken(id):
+		return 0.0
+	return _parts_by_id[id].health.ratio() if pattern.parts_break.has(id) and _parts_by_id.has(id) else 1.0
+
+
+func is_part_broken(id: StringName) -> bool:
+	return _broken.has(id)
+
+
+## 不是子彈造成的耗損（被雷劈、被電燒）：照樣算進部位的耐久。
+func wear_part(id: StringName, amount: int, source: StringName) -> void:
+	if pattern.parts_break.has(id) and _parts_by_id.has(id) and not is_part_broken(id):
+		_parts_by_id[id].health.take_damage(DamageInfo.create(amount, Combat.Team.PLAYER, source))
+
+
+## 部位壞掉：打不到了、外觀的零件拿掉、招式組換過；正在用那個部位出招就被打斷。
+func break_part(id: StringName) -> void:
+	if is_part_broken(id) or not pattern.parts_break.has(id):
+		return
+	_broken[id] = true
+	var swap := pattern.parts_break[id]
+	if rig != null:
+		for part_name: String in swap["hide"]:
+			for node: Node in rig.find_children(part_name, "CanvasItem", true, false):
+				(node as CanvasItem).visible = false
+	set_tag("%s_broken" % id, true)
+	Feel.shake_strength(4.0, 0.2)
+	if (fsm.is_in(&"windup") or fsm.is_in(&"act")) and (swap["off"] as Array).has(_move_id):
+		_queue_stagger(PART_BREAK_STAGGER, &"part_broken")
+	_on_part_broken(id)
+
+
+## 部位被打到但還沒壞：閃一下、噴火花。
+func _on_part_worn(_info: DamageInfo, id: StringName) -> void:
+	_flash_left = FLASH_TIME
+	if rig != null:
+		rig.flash(0.5)
+	Fx.sparks(_parts_by_id[id].center(), Palette.WARNING, 3, 130.0, 0.2)
+	if not _awake and not _dying:
+		_meet(true)
+
+
+## 部位壞掉的那一刻：子類別加上自己的反應。
+func _on_part_broken(_id: StringName) -> void:
+	pass
+
+
+## 現在用得上的招式：這一段的招式扣掉壞掉的部位帶走的，加上換上來的。
+func available_moves() -> Array[StringName]:
+	var listed: Array[StringName] = current_phase()["moves"]
+	if _broken.is_empty():
+		return listed
+	var result: Array[StringName] = listed.duplicate()
+	for id in _broken:
+		for move: StringName in pattern.parts_break[id]["add"]:
+			if not result.has(move):
+				result.append(move)
+	for id in _broken:
+		for move: StringName in pattern.parts_break[id]["off"]:
+			result.erase(move)
+	return result
+
+
 func has_tag(tag: String) -> bool:
 	return tags.has(tag)
 
@@ -226,6 +320,11 @@ func anchor() -> Vector2:
 
 func is_awake() -> bool:
 	return _awake
+
+
+## 這一刻鏡頭至少要看得到多高（世界 y）；INF＝照平常取景。
+func view_ceiling() -> float:
+	return INF
 
 
 # ---------------------------------------------------------------------------
@@ -350,7 +449,7 @@ func idle_cooldown() -> float:
 
 ## 依攻擊習慣選招：被鍊子扯過就先換招；否則看距離帶（太近、地盤內、地盤外）。不連續用同一招（招式標 repeat 的例外）。
 func choose_move() -> StringName:
-	var available: Array[StringName] = current_phase()["moves"]
+	var available := available_moves()
 	var candidates: Array[StringName] = []
 	for band in habit_bands():
 		candidates = _filter_moves(pattern.habits.get(band, []), available)
@@ -909,7 +1008,7 @@ func _on_health_changed(current: int, maximum: int) -> void:
 		EventBus.boss_health_changed.emit(current, maximum)
 	if current <= 0 or _dying:
 		return
-	var next := pattern.phase_for(_health_ratio(), phase_set)
+	var next := pattern.phase_for(_health_ratio(), phase_set, phase)
 	if next > phase:
 		_apply_phase(next, _awake)
 
@@ -1052,8 +1151,8 @@ func _refresh_parts() -> void:
 	_parts_key = _parts_state_key(move)
 	for id: StringName in _parts_by_id:
 		var part := _parts_by_id[id]
-		var open := pattern.part_open(id, phase, _staggered, move, tags)
-		part.enabled = open or pattern.part_armored_when_closed(id, phase, _staggered)
+		var open := pattern.part_open(id, phase, _staggered, move, tags) and not is_part_broken(id)
+		part.enabled = open or (pattern.part_armored_when_closed(id, phase, _staggered) and not is_part_broken(id))
 		part.guard = Callable() if open else _armored_part_guard
 		_part_open[id] = open
 
@@ -1170,7 +1269,7 @@ func _on_blocked(info: DamageInfo) -> void:
 	super._on_blocked(info)
 	if not _armor_hinted:
 		_armor_hinted = true
-		EventBus.toast_requested.emit(StoryLocale.optional_text(ARMOR_TEXT, Story.language, "裝甲打不穿，打發橙光的地方。"))
+		EventBus.toast_requested.emit(StoryLocale.optional_text(ARMOR_TEXT, Story.language, "裝甲打不穿。"))
 
 
 

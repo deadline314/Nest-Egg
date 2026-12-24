@@ -288,6 +288,11 @@ def _freight(source: ProductionSource):
         ("shift_nurse", "啊，是我的！重辦一張要等三天欸，我剛剛真的快哭了。"),
         ("shift_nurse", "這個給妳。芷姐說有人幫忙就要謝謝人家，妳不要跟我客氣。")),
         when=all_of(badge_found, negate(badge_back)), completion=(set_flag("sq9_badge_returned"), transaction("ch3.sq9_badge")))
+    # 維修備品室的櫃子裡（NE-613）。
+    source.add("ch3_t_blue_slippers_pickup", "C03", (
+        ("label", "備品櫃最下面那層沒有零件，只有一雙拖鞋，排得很整齊。"),
+        ("rin", "拖鞋放在這裡，那這個人是穿什麼回去的？"),
+    ), mode="animated")
     source.add("ch3_t_sq9_after", "C01", (("shift_nurse", "我把它掛在脖子上了，這次不會再弄丟了。"),), when=badge_back, mode="animated")
     source.add("ch3_t_plaza_notice", "C01", (
         ("label", "廣場公告：集水槽夜間漲水，貨梯的安全聯鎖已啟動，暫停載運。"),

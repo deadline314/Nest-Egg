@@ -777,7 +777,7 @@ func _on_vehicle_health_changed(current: int, maximum: int) -> void:
 
 func _on_boss_started(display_name: String, max_health: int) -> void:
 	boss_bar.set_phase_marks(BossBar.DEFAULT_PHASE_MARKS)
-	boss_bar.open(display_name, 1.0 if max_health > 0 else 0.0)
+	boss_bar.open(display_name, 1.0 if max_health > 0 else 0.0, max_health > 0)
 
 
 func _on_boss_health_changed(current: int, maximum: int) -> void:

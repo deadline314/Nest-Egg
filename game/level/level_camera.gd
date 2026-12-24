@@ -42,6 +42,9 @@ const RESTRAINED_THREAT_RANGE := 300.0
 const MIN_VIEW_SCALE := 0.4
 const MAX_VIEW_SCALE := 1.5
 const VIEW_SCALE_SPEED := 4.0
+## 頭目要玩家看到多高的地方時（PatternBoss.view_ceiling），最多拉遠到這個倍率；主角腳下留這麼多。
+const CEILING_MIN_SCALE := 0.7
+const CEILING_FOOT := 16.0
 
 var tuning: CameraTuning = CameraTuning.profile()
 var _shake_reader := Callable()
@@ -69,6 +72,11 @@ var _peek_goal := 0.0
 ## 頭目站在比主角低的地方時，鏡頭至少要往下看的量（_floor_look 平滑追 _floor_goal）；負值＝還可以往上抬這麼多。
 var _floor_goal := 0.0
 var _floor_look := 0.0
+## 要看得到的最高處（INF＝沒有）、這一刻往那個構圖靠了多少（0..1）。
+var _ceiling := INF
+var _ceiling_center := 0.0
+var _ceiling_scale := 1.0
+var _ceiling_blend := 0.0
 var _peek := 0.0
 var _still_time := 0.0
 var _ledge_ray := PhysicsRayQueryParameters2D.new()
@@ -226,6 +234,7 @@ func _physics_process(delta: float) -> void:
 		_look = next_look
 		_update_fall_look(delta)
 		_lean = lerpf(_lean, _lean_goal, 1.0 - exp(-LEAN_SPEED * delta))
+		_update_ceiling(delta)
 		global_position = _desired_position()
 	_kick = _kick.lerp(Vector2.ZERO, minf(1.0, KICK_RECOVERY * delta))
 	_noise_time += delta * 60.0
@@ -235,7 +244,7 @@ func _physics_process(delta: float) -> void:
 	offset = (_kick + shake_offset) * screen_scale
 	rotation = SHAKE_ROTATION_PER_PX * shake_offset.length() * _noise.get_noise_2d(_noise_time, 100.0) * 2.0
 	position_smoothing_speed = tuning.smoothing_speed
-	_view_scale = lerpf(_view_scale, 1.0, 1.0 - exp(-VIEW_SCALE_SPEED * maxf(0.0, delta)))
+	_view_scale = lerpf(_view_scale, _ceiling_scale if _ceiling != INF else 1.0, 1.0 - exp(-VIEW_SCALE_SPEED * maxf(0.0, delta)))
 	zoom = Vector2.ONE * tuning.zoom * _view_scale * (1.0 + _pulse_amount(delta))
 
 
@@ -290,7 +299,17 @@ func _desired_position() -> Vector2:
 	var ahead := _look + _aim_look.x
 	var room := get_viewport_rect().size.x * 0.5 / tuning.zoom - LEAN_KEEP
 	var lean := clampf(_lean, minf(0.0, -room - ahead), maxf(0.0, room - ahead))
-	return Vector2(target.global_position.x + ahead + lean + _retreat_follow_x(), _anchor_y + tuning.vertical_offset + look - _lift)
+	var y := lerpf(_anchor_y + tuning.vertical_offset + look - _lift, _ceiling_center, _ceiling_blend)
+	return Vector2(target.global_position.x + ahead + lean + _retreat_follow_x(), y)
+
+
+## 從要看到的最高處到主角腳下都放進畫面：先算要拉多遠，再把那一段放在正中間。
+func _update_ceiling(delta: float) -> void:
+	if _ceiling != INF:
+		var height := get_viewport_rect().size.y / tuning.zoom
+		_ceiling_scale = clampf(height / maxf(1.0, _anchor_y + CEILING_FOOT - _ceiling), CEILING_MIN_SCALE, 1.0)
+		_ceiling_center = _anchor_y + CEILING_FOOT - height * 0.5 / _ceiling_scale
+	_ceiling_blend = lerpf(_ceiling_blend, 1.0 if _ceiling != INF else 0.0, 1.0 - exp(-VIEW_SCALE_SPEED * delta))
 
 
 ## 速度除以平滑速率是鏡頭追蹤的位移延遲。後退時補回一部分，讓落點較早入鏡。
@@ -365,6 +384,7 @@ func _scan_threats() -> void:
 	_rear_room = 0.0
 	_lift_goal = 0.0
 	_engaged_nearby = false
+	_ceiling = INF
 	# 沒有這種頭目時，等於往上瞄到底也不受限。
 	var floor_goal := -0.5 * tuning.aim_look
 	if not is_instance_valid(target) or not is_inside_tree():
@@ -390,6 +410,8 @@ func _scan_threats() -> void:
 			var height := enemy.data.body_size.y if enemy.data != null else 0.0
 			_lift_goal = maxf(_lift_goal, rise + height + tuning.above_margin - above_visible)
 		var boss := enemy as PatternBoss
+		if boss != null and boss.is_awake():
+			_ceiling = minf(_ceiling, boss.view_ceiling())
 		if tuning.below_watch_range > 0.0 and boss != null and boss.is_awake() and absf(delta.x) <= view.x + tuning.look_ahead:
 			var drop := boss.global_position.y - _anchor_y
 			if not boss.is_on_floor() or not _is_grounded():

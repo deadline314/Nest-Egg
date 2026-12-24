@@ -43,6 +43,16 @@
     "volume_db": -8
    }
   ],
+  "roof_dark": [
+   {
+    "sound": "amb_rain",
+    "volume_db": -6
+   },
+   {
+    "sound": "amb_wind",
+    "volume_db": -8
+   }
+  ],
   "market_day_rain": [
    {
     "sound": "amb_rain",

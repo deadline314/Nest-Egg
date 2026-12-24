@@ -118,15 +118,14 @@ func run() -> void:
 	await settle(2)
 	Input.action_release(&"interact")
 	await wait(0.8)
-	var injectors := player.consumables.count(&"med_injector")
 	Input.action_press(&"move_right")
 	await wait(0.7)
 	Input.action_release(&"move_right")
 	await wait(0.6)
 	capture("NE-563-3-storeroom")
-	print("STOREROOM solved=%s flag=%s injectors %d->%d player=(%.1f,%.1f)" % [room.is_solved, GameState.get_flag(&"ch3_mezz_storeroom_open"), injectors, player.consumables.count(&"med_injector"), player.global_position.x / TILE, player.global_position.y / TILE])
+	print("STOREROOM solved=%s flag=%s slippers=%s player=(%.1f,%.1f)" % [room.is_solved, GameState.get_flag(&"ch3_mezz_storeroom_open"), StoryItems.owns(&"ch3_blue_slippers"), player.global_position.x / TILE, player.global_position.y / TILE])
 	_expect(room.is_solved and GameState.get_flag(&"ch3_mezz_storeroom_open") == true, "拉開櫃門才算解開，亮燈旗標成立")
-	_expect(player.consumables.count(&"med_injector") > injectors, "櫃裡拿得到醫療針")
+	_expect(StoryItems.owns(&"ch3_blue_slippers"), "櫃裡拿得到那雙拖鞋")
 
 	# 回訪：恢復電力、離開再回來，從夾層地面看得到天花板上亮著的備品室。
 	_shoot(breaker)

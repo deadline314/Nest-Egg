@@ -1,12 +1,12 @@
 class_name ThornBoss
 extends PatternBoss
-## 廣播站屋頂的守衛長棘（NE-560，設計見 design/15-combat-feel/BOSS_THORN.md）。招式、時間與數值在 data/bosses/thorn.json；
-## 這裡只有他自己的習慣：站在出場的位置守著身後的椅子，只用走與跑兩段速度，跨得上兩格以內的東西，肩撞把人往門的方向推，
-## 每隔一段時間離開中段去線圈塔召雷（場上的圈與燈在 ThornStorm，積水在 ThornWater）；離得遠就甩纜（ThornWhip），貼著他太久就放電（ThornDischarge）；
-## 體力剩一半多一點時叫兩名保全從樓梯上來（ThornGuards），只叫一次；
-## 玩家過了護欄或退回門外他就停手，斷線箱被打開（ThornDisconnect）這一場就結束。
-## 他有兩條命：第一次倒下時椅子讀了母親一次（ThornChair），他自己爬起來；第二條命每次出手前先停下來聽她說話，這時一打就斷；
-## 第二次倒下他自己按掉復原，走到椅座邊坐下。
+## 廣播站屋頂的守衛長棘（NE-560；NE-605 改成三段，設計見 design/15-combat-feel/BOSS_REDESIGN.md 3.1 與 BOSS_THORN.md）。
+## 招式、部位、時間與數值在 data/bosses/thorn.json，這裡是他自己的習慣：
+## 第一段搶高低：他跳上側道，讓自己的桿子當屋頂最高的東西，把雷借進來；旁邊有天線彈起來，雷就打天線、再跳到他身上。桿子斷了換下一段。
+## 第二段漏電：屋頂中段淹水，他把銅纜接到變壓箱，穿著橡膠靴走在通電的水裡。讓他自己觸電三次，箱子就燒掉。
+## 第三段停電：他看不到，靠聲音找她；母親說話時他會停下來聽。拿到他腰上的鑰匙、走到斷線箱，這一場就結束（ThornDisconnect）。
+## 只打身體的話，他每倒下一次，椅子就讀他母親一次（ThornChair），他自己爬起來，這一段照舊；第三次倒下他自己按掉復原，走到椅座邊坐下。
+## 名字下面的紅線是場上的進度（桿子、觸電、鑰匙與開關各佔一段），再下面三格是椅子的三盞燈，打身體會慢慢耗掉它們。
 
 const TILE := 16.0
 ## 起跳多留的高度，與離東西多遠就起跳（跑步時跳到兩格高要 0.17 秒，太晚跳會先貼到牆上）。
@@ -21,6 +21,7 @@ const ARRIVE := 6.0
 const STORM_ARRIVE := 2.0
 ## 鑰匙聲：走路每步一點，被打中一聲。
 const KEYS_STEP_DB := -24.0
+const KEYS_DARK_DB := -9.0
 const KEYS_HIT_DB := -13.0
 const KEYS_HIT_REST := 0.22
 ## 沒有招可用、又不能連用同一招時，多等這麼久就放寬。
@@ -30,6 +31,25 @@ const TRUCE_GRACE := 0.6
 const PUSH_SPEED := 92.0
 const PUSH_NEAR := 34.0
 const PUSH_LOSE := 58.0
+## 他跳上側道用的高度：腳底高過這麼多就算站在側道上。
+const DECK_HEIGHT := 60.0
+const DECK_CLIMB := 82.0
+## 召雷時身邊的天線多近算「就在他旁邊」；彈起來多久之後他才來得及踢倒它、離落雷剩這麼久就來不及。
+const BESIDE := 60.0
+const KICK_AFTER := 1.0
+const KICK_LATEST := 0.45
+const KICK_TIME := 0.4
+## 站在地上踢天線、接變壓箱時離它多遠。
+const KICK_REACH := 17.0
+const PLUG_REACH := 10.0
+## 自己打中變壓箱，箱子把電全放進水裡；多久才能再一次。
+const DUMP_REST := 5.0
+## 停電後他聽母親說話多久；那時候走到他身後這麼近就拿得到鑰匙。
+const HARK := 2.6
+const KEYS_NEAR := 26.0
+## 跪著的時候被打中背後的電源：縮一下，多久才能再縮。
+const WINCE := 0.24
+const WINCE_REST := 0.36
 const STOOD_DOWN := [&"dormant", &"truce", &"released"]
 ## 倒下、按掉復原的這兩段：打不到他，保全也停手。
 const FALLEN := [&"down", &"refuse"]
@@ -41,17 +61,21 @@ const OUTCOMES := [&"cut_before", &"cut_after", &"refused"]
 ## 開打前他背對著她說的三句，與按掉復原時那一句。看過就不再說；說話時她走到這麼近，他就直接轉身。
 const OPENING := &"ch6_t_roof_open"
 const REFUSING := &"ch6_t_roof_refuse"
-## 椅子讀了她、他爬起來的時候，凜說的那一句（看過就不再說）；第二條命他停下來等的時候，她的三句回話，一句比一句不認得他。
-const RISING := &"ch6_t_roof_rise"
+## 召雷時，最高的天線上方還要看得到這麼多天空（世界像素）。
+const SKY_VIEW := 34.0
+## 她說的話，一句比一句不認得他：第幾句看椅子讀過她幾次。
 const ANSWERS := ["ch6_t_roof_mother_1", "ch6_t_roof_mother_2", "ch6_t_roof_mother_3"]
+## 三盞燈都亮著、她還認得他的時候說的話；第一句接停電，其餘順序隨便，同一場不重複。
+const KNOWS := ["ch6_b_mother_knows_4", "ch6_b_mother_knows_1", "ch6_b_mother_knows_2", "ch6_b_mother_knows_3", "ch6_b_mother_knows_5", "ch6_t_roof_mother_1"]
+const BAR_STEPS := 300
 ## 斷線箱打開、他停手之後，她說的那一句。
 const CUT_ANSWER := &"ch6_t_roof_mother_cut"
 const OPENING_NEAR := 112.0
 const OPENING_MAX := 16.0
-const CELLS_TEXT := "母親的記憶"
-const CELLS_TRANSLATIONS: Dictionary[String, String] = {"en": "Mother's memory", "ja": "母の記憶"}
+## 控制室排了那首歌：停電之後站裡的喇叭會放。
+const SONG_FLAG := &"ch6_roof_song"
 
-## 這一場怎麼結束（cut_before 沒倒下過就斷線、cut_after 倒下過一次才斷線、refused 他自己按掉復原），與母親被讀了幾次。存檔由關卡處理。
+## 這一場怎麼結束（cut_before 沒倒下過就斷線、cut_after 倒下過才斷線、refused 他自己按掉復原），與母親被讀了幾次。存檔由關卡處理。
 signal resolved(outcome: StringName, reads: int)
 
 ## 守的範圍與最遠會走到的範圍（世界座標的左右界）。
@@ -72,14 +96,14 @@ var _shove: StringName = &""
 var _keys_rest := 0.0
 var _step_left := 0.0
 var _fall_speed := 0.0
-## 胸口打得到時的橙光。他身體寬，畫在骨架後面會整個被蓋住，所以另外畫在身體前面。
 var _step_ray := PhysicsRayQueryParameters2D.new()
 var storm: ThornStorm
 var cable: ThornCable
 var water: ThornWater
 var whip: ThornWhip
 var discharge: ThornDischarge
-var guards: ThornGuards
+var antennas: ThornAntennas
+var dark: ThornDark
 var cut_box: ThornDisconnect
 var reads := 0
 var chair: ThornChair
@@ -92,22 +116,19 @@ var _read_at := Vector2(2.2, 1.4)
 var _rise_at := Vector2(3.4, 1.8)
 var _rise_look := Vector2(1.2, 0.4)
 var _rise_time := 2.2
-var _second_share := 0.6
-var _second_walk := 40.0
-var _listen := 0.8
-## 她開口的那幾次他聽得比較久；兩句回話至少隔這麼久，其餘的等待只有動作。
-var _listen_answered := 1.4
-var _answer_gap := 6.0
-var _answer_rest := 0.0
-var _answered := 0
-var _listen_for := 0.8
-var _listen_poise := 2.0
 var _refuse_press := 3.7
 var _refuse_time := 5.4
 var _seat := 0.0
 ## 斷線之後站的地方：離檢修梯的門閂兩格多，凜開門時兩個人不會疊在一起。
 var _aside := 0.0
 var _rising := false
+var _read_this_time := false
+var _heard_her := false
+var _said: Dictionary[String, bool] = {}
+var _shown_left := -1
+var _shown_cells := -1.0
+var _wince_left := 0.0
+var _wince_rest := 0.0
 ## 倒著的時候斷線箱被打開：等他站起來再結束。
 var _cut_late := false
 static var _seen_fall := false
@@ -117,9 +138,31 @@ var _rail := 0.0
 var _porch := 0.0
 var _escorting := false
 var _pushing := false
-## 該叫人了（換到後段時設定，叫過就清掉）；找不到樓梯或路線時一直是 false。
-var _call_due := false
-var _guards_ready := false
+## 要跳上哪一支天線旁邊召雷（第幾支）；人在側道上、或正在跳上去。
+var _perch := -1
+var _last_perch := -1
+var _climbing := false
+var _kicks := 0
+var _kick_left := 0.0
+var _raised_for := 0.0
+## 淹水之後：多久接一次變壓箱、變壓箱在哪裡、他觸電幾次了。
+var _box_at := Vector2.INF
+var _surge_wait := 2.5
+var _surge_every := 8.0
+var _wild_wait := 5.0
+var _wild_every := 9.0
+var _shocks := 0
+var _dump_rest := 0.0
+var _dump_box: Hurtbox
+var _power: PropNode
+## 停電後他追得到多遠（過了護欄，到斷線箱前面）。
+var _dark_limit := 0.0
+## 屋脊前面乾的那一段。
+var _dry_x := 0.0
+## 停電後沒聽到聲音時走去哪裡。
+var _patrol_to := 0.0
+var _dark_walk := Vector2.ZERO
+var _burnout_shocks := 3
 ## 玩家貼著他站了多久。
 var _hug := 0.0
 ## 剛觸電完站起來：先甩纜把距離拉開。
@@ -128,15 +171,9 @@ var _whip_time := 0.0
 var _whip_hit := false
 ## 場地的東西找得到才召雷。
 var _storm_ready := false
-var _radio_in := 0.0
 var _storm_wait := 10.0
 var _storm_every := 14.0
-var _storm_side := 1
-var _storms := 0
 var _storm_late := 0.0
-var _storm_tiles := Vector2.ZERO
-## 召雷時站在線圈塔左邊與右邊各離塔心多遠：左邊不踩上天線座，右邊桿頂不伸到側道底下。
-var _stand_off := Vector2(26.0, 22.0)
 
 
 func _setup_states() -> void:
@@ -144,12 +181,16 @@ func _setup_states() -> void:
 	Story.scene_finished.connect(_on_story_finished)
 	facing = 1  # 開打前背對樓梯間，看著椅子；醒了才轉身
 	_ground = _hook_span("ground_tiles", 10.0)
+	_dry_x = _ground.y + 6.0
 	_limit = _hook_span("limit_tiles", 20.0)
 	_walk = _hook_number("walk", _walk)
 	_run = _hook_number("run", _run)
 	_run_from = _hook_number("run_from", _run_from)
 	_reach = _hook_number("reach", _reach)
 	_rail = _hook_number("rail", 0.0) * TILE
+	_dark_walk = _hook_span("dark_patrol", 10.0)
+	_burnout_shocks = int(_hook_number("burnout_shocks", _burnout_shocks))
+	_dark_limit = _hook_number("dark_limit", 80.0) * TILE
 	_porch = _hook_number("porch", 0.0) * TILE
 	fsm.add(&"truce", _truce_tick, _truce_enter, _truce_exit)
 	fsm.add(&"released", _released_tick, _released_enter)
@@ -157,25 +198,21 @@ func _setup_states() -> void:
 	_rise_at = _hook_pair("rise_at", _rise_at)
 	_rise_look = _hook_pair("rise_look", _rise_look)
 	_rise_time = _hook_number("rise_time", _rise_time)
-	_second_share = _hook_number("second_share", _second_share)
-	_second_walk = _hook_number("second_walk", _second_walk)
-	_listen = _hook_number("listen", _listen)
-	_listen_poise = _hook_number("listen_poise", _listen_poise)
-	_listen_answered = _hook_number("listen_answered", _listen_answered)
-	_answer_gap = _hook_number("answer_gap", _answer_gap)
 	_refuse_press = _hook_number("refuse_press", _refuse_press)
 	_refuse_time = _hook_number("refuse_time", _refuse_time)
 	_seat = _hook_number("seat", 0.0) * TILE
 	_aside = _hook_number("aside", 0.0) * TILE
-	health.floor_health = 1  # 兩條命都是倒下，不是死
+	health.floor_health = 1  # 每一次都是倒下，不是死
+	_hinted_back = true  # 哪裡打得穿從他身上看，不跳提示字
+	_armor_hinted = true
 	fsm.add(&"down", _down_tick, _down_enter, _fallen_exit)
 	fsm.add(&"listen", _listen_tick, _listen_enter)
 	fsm.add(&"refuse", _refuse_tick, _refuse_enter, _fallen_exit)
 	if _knows_storm():
-		_storm_tiles = _hook_span("storm_tiles", 10.0)
 		_storm_wait = _hook_number("storm_first", _storm_wait)
 		_storm_every = _hook_number("storm_every", _storm_every)
-		_stand_off = Vector2(_hook_number("storm_stand_left", _stand_off.x), _hook_number("storm_stand_right", _stand_off.y))
+		_surge_every = _hook_number("surge_every", _surge_every)
+		_wild_every = _hook_number("wild_every", _wild_every)
 
 
 ## 資料 hooks 的兩個欄號換成世界座標；缺漏或反了就記錯誤，改用出場點左右 half 欄，這一場照樣打得下去。
@@ -220,8 +257,13 @@ func _goal_x(target: Node2D) -> float:
 		return _aside if fsm.is_in(&"released") and _aside > 0.0 else _limit.y
 	if target == null:
 		return _anchor.x
-	if storm_due():
-		return _storm_stand(target)
+	if dark.active:
+		return _dark_goal()
+	if _climbing:
+		return global_position.x
+	var standing := _standing_goal()
+	if standing != INF:
+		return standing
 	var x := target.global_position.x
 	if x < _ground.x or x > _limit.y:
 		return _anchor.x
@@ -229,7 +271,38 @@ func _goal_x(target: Node2D) -> float:
 	var stand := x + (side if side != 0.0 else 1.0) * _reach
 	if absf(global_position.x - x) <= _reach:
 		stand = global_position.x if _path_clear(x) else x  # 中間隔著一階就先跨上去
-	return clampf(stand, _ground.x, _limit.y if x > _ground.y else _ground.y)
+	stand = clampf(stand, _ground.x, _limit.y if x > _ground.y else _ground.y)
+	# 靴子破了：他不敢站在水裡，守在屋脊前面乾的那一段，她靠得夠近才會下來。
+	return _dry_x if phase == 1 and is_part_broken(&"boots") else stand
+
+
+## 這一段他有事要做的地方：去踢倒立起來的天線、去側道底下準備召雷、去變壓箱旁邊。沒有就是 INF。
+func _standing_goal() -> float:
+	if phase == 0 and _storm_ready:
+		var up := antennas.any_raised()
+		if up >= 0 and _kicks < 2:
+			return antennas.foot(up).x + KICK_REACH * (1.0 if global_position.x > antennas.foot(up).x else -1.0)
+		if storm_due():
+			return _perch_x()
+	elif phase == 1 and _surge_due():
+		return _box_at.x + PLUG_REACH * (1.0 if global_position.x > _box_at.x else -1.0)
+	return INF
+
+
+## 停電之後：聽到什麼就往那裡去，沒聽到就在屋脊與斷線箱之間來回走，擋在她要去的路上。
+func _dark_goal() -> float:
+	if dark.heard_x != INF:
+		if absf(dark.heard_x - global_position.x) < 14.0 and _on_floor_for_good():
+			dark.forget()
+		else:
+			return clampf(dark.heard_x, _ground.x, far_limit())
+	if absf(_patrol_to - global_position.x) < 10.0 or _patrol_to == 0.0:
+		_patrol_to = _dark_walk.y if global_position.x < (_dark_walk.x + _dark_walk.y) * 0.5 else _dark_walk.x
+	return _patrol_to
+
+
+func _on_floor_for_good() -> bool:
+	return is_on_floor() and _hop_prep <= 0.0
 
 
 ## 走或跑，中間的速度不停留（每秒 55～75 像素時膝蓋一直彎著，看起來像蹲著走）；階段與難度的倍率都不乘進來。
@@ -240,11 +313,13 @@ func _idle_speed(target: Node2D) -> float:
 	if _hop_prep > 0.0 or _land_rest > 0.0:
 		return 0.0
 	var gap := _goal_x(target) - global_position.x
-	if absf(gap) <= (STORM_ARRIVE if storm_due() or _outcome == &"refused" else ARRIVE):
+	if absf(gap) <= (STORM_ARRIVE if _outcome == &"refused" or _standing_goal() != INF else ARRIVE):
 		_running = false
 		return 0.0
 	var chasing := not _standing_by() and target != null and target.global_position.x > _ground.y and target.global_position.x <= _limit.y
-	if not _running:
+	if dark.active and dark.heard_x != INF:
+		_running = dark.hurry
+	elif not _running:
 		_running = chasing or (absf(gap) > _run_from and _outcome != &"refused")
 	if _running:
 		facing = int(signf(gap))
@@ -279,6 +354,25 @@ func _hop_over(direction: float) -> bool:
 	return true
 
 
+## 沉一下，跳上頭頂的側道：上升時穿得過踏板，落下來才踩住。
+func _climb() -> void:
+	_climbing = true
+	_hop_height = DECK_CLIMB
+	_hop_prep = HOP_PREP * 2.0
+	_hop_side = 0.0
+	collision_mask |= Layers.PLATFORM
+
+
+## 從側道下來：踏板不再接住他。
+func _drop_down() -> void:
+	_climbing = false
+	collision_mask &= ~Layers.PLATFORM
+
+
+func on_deck() -> bool:
+	return is_on_floor() and _anchor.y - global_position.y > DECK_HEIGHT
+
+
 func _tick_hop(delta: float) -> void:
 	_land_rest = maxf(0.0, _land_rest - delta)
 	if _hop_prep <= 0.0:
@@ -295,17 +389,26 @@ func _idle_tick(delta: float) -> void:
 	super._idle_tick(delta)
 	if not fsm.is_in(&"idle"):
 		return
+	if phase == 0 and storm_due() and not _climbing and _hop_prep <= 0.0 and _on_floor_for_good() and (antennas.any_raised() < 0 or _kicks >= 2) and absf(_perch_x() - global_position.x) <= STORM_ARRIVE + 1.0:
+		_climb()
 	_tick_hop(delta)
 	_tick_storm_late(delta)
 	_tick_steps(delta)
+	if dark.active and dark.voice_due():
+		fsm.transition(&"listen")
 
 
 func _tick_steps(delta: float) -> void:
 	_step_left -= absf(velocity.x) * delta
 	if _step_left <= 0.0 and is_on_floor() and absf(velocity.x) > 8.0:
 		_step_left = data.body_size.x * (1.6 if _running else 1.1)
+		if dark.active:
+			dark.step_sound()
+			Fx.splash(global_position + Vector2(facing * 7.0, -1.0))
 		if _has_keys():
-			Sfx.play(&"rattle", KEYS_STEP_DB, 0.12)
+			Sfx.play(&"rattle", KEYS_DARK_DB if dark.active else KEYS_STEP_DB, 0.12)
+			if dark.active:
+				_glint_keys()
 
 
 # ---------------------------------------------------------------------------
@@ -323,10 +426,12 @@ func _move_usable(id: StringName) -> bool:
 		return false
 	if StringName(pattern.moves[id]["kind"]) != &"lunge":
 		return true
-	if storm_due():
-		return false  # 決定要召雷就先走到線圈塔
+	if dark.active and (dark.heard_x == INF or absf(dark.heard_x - target.global_position.x) > 56.0):
+		return false  # 看不到，只撲向聽到聲音的地方
+	if not dark.active and _standing_goal() != INF:
+		return false  # 決定要做的事先做完
 	var dx := target.global_position.x - global_position.x
-	if not is_on_floor() or absf(dx) > _reach + 10.0 or target.global_position.x < _ground.x - TILE or target.global_position.x > _limit.y:
+	if not is_on_floor() or absf(dx) > _reach + 10.0 or target.global_position.x < _ground.x - TILE or target.global_position.x > far_limit():
 		return false
 	return _path_clear(target.global_position.x)
 
@@ -334,8 +439,8 @@ func _move_usable(id: StringName) -> bool:
 ## 撞到底也不越過護欄。
 func _plan_lunge() -> void:
 	super._plan_lunge()
-	if _lunge_end_x > _limit.y:
-		_lunge_end_x = maxf(global_position.x, _limit.y)
+	if _lunge_end_x > far_limit():
+		_lunge_end_x = maxf(global_position.x, far_limit())
 		_lunge_crashes = false
 
 
@@ -391,7 +496,7 @@ func _yanked_exit() -> void:
 # ---------------------------------------------------------------------------
 
 func _implements_kind(kind: StringName) -> bool:
-	return kind in [&"storm", &"whip", &"discharge", &"guards"]
+	return kind in [&"storm", &"kick", &"surge", &"whip", &"discharge"]
 
 
 ## 開打前先背對著她把話說完；打完才讀檔回來的，直接是戰後的樣子。
@@ -430,7 +535,7 @@ func _stay_after_fight() -> void:
 		push_warning("[ThornBoss] 旗標 %s 的「%s」不是他結束的方式，這一場重新打" % [END_FLAG, end])
 		return
 	_outcome = end
-	reads = 0 if end == &"cut_before" else 1
+	reads = 0 if end == &"cut_before" else ThornChair.LAMPS if end == &"refused" else 1  # 斷線前滅了幾盞沒有存，算一盞
 	chair.lit = ThornChair.LAMPS - reads
 	chair.queue_redraw()
 	cut_box.close()
@@ -446,15 +551,9 @@ func _wake() -> void:
 	super._wake()
 
 
-## 存檔接回來的這一場從頭打：第幾條命、燈與鑰匙都沒有存，只接回體力會對不上；上一場叫來的保全也不留。
+## 存檔接回來的這一場從頭打：打到第幾段、燈與鑰匙都沒有存，只接回體力會對不上。
 func restore_lost_health(_lost: int) -> void:
-	_send_old_guards_home.call_deferred()  # 存檔裡的保全排在他後面才放回場上
-
-
-func _send_old_guards_home() -> void:
-	for node in get_parent().get_children():
-		if node is Enemy and data.summon != null and node.data == data.summon:
-			node.queue_free()
+	pass
 
 
 ## 他用得到的東西一次放好，之後戰鬥中不再建立節點。
@@ -468,10 +567,9 @@ func _set_the_roof() -> void:
 	whip = ThornWhip.new()
 	add_child(whip)
 	whip.setup(self, cable)
-	if _move_of(&"guards") != &"":
-		guards = ThornGuards.new()
-		add_child(guards)
-		_guards_ready = guards.setup(self, pattern.hooks, _anchor.y)
+	dark = ThornDark.new()
+	add_child(dark)
+	dark.setup(self, pattern.hooks)
 	chair = ThornChair.new()
 	add_child(chair)
 	chair.setup(data.id, pattern.hooks)
@@ -485,11 +583,44 @@ func _set_the_roof() -> void:
 	add_child(storm)
 	_storm_ready = storm.setup(self, cable, pattern.hooks)
 	storm.struck.connect(_on_bolt)
-	storm.main_struck.connect(_on_main_bolt)
+	antennas = ThornAntennas.new()
+	add_child(antennas)
+	antennas.setup(self, pattern.hooks, _anchor.y)
+	antennas.changed.connect(func(_index: int, raised: bool) -> void: _raised_for = 0.0 if raised else _raised_for)
+	storm.antennas = antennas
 	water = ThornWater.new()
 	add_child(water)
 	if _storm_ready:
 		water.setup(self, pattern.hooks, _anchor.y)
+	cable.came_back.connect(_on_cable_back)
+	_find_the_box()
+
+
+## 變壓箱：他把銅纜接在這裡；她打得到它，一打它就把電全放進水裡。
+func _find_the_box() -> void:
+	var prop_id := StringName(str(pattern.hooks.get("power_prop", "")))
+	for node: Node in get_tree().get_nodes_in_group(PropNode.GROUP):
+		var prop := node as PropNode
+		if prop.data != null and prop.data.id == prop_id:
+			_power = prop
+	if _power == null:
+		push_warning("[ThornBoss] 這裡沒有 data/bosses/%s.json 的 hooks.power_prop「%s」，第二段沒有變壓箱" % [data.id, prop_id])
+		return
+	_box_at = _power.to_global(_power.data.size * Vector2(0.5, 0.35))
+	var own := HealthComponent.new()
+	add_child(own)
+	own.setup(1000, 0.0)
+	own.floor_health = 1
+	own.damaged.connect(func(_info: DamageInfo) -> void:
+		own.heal(own.max_health)
+		_dump_power())
+	_dump_box = Hurtbox.new()
+	_dump_box.top_level = true
+	add_child(_dump_box)
+	_dump_box.setup(Combat.Team.ENEMY, own, _power.data.size * 0.72)
+	_dump_box.hit_material = &"metal"
+	_dump_box.global_position = _power.to_global(_power.data.size * 0.5)
+	_dump_box.enabled = false
 
 
 func _knows_storm() -> bool:
@@ -508,28 +639,43 @@ func _in_storm() -> bool:
 	return StringName(_move().get("kind", &"")) == &"storm" and (fsm.is_in(&"windup") or fsm.is_in(&"act"))
 
 
-## 該召雷了：間隔到了，而且玩家在離椅子夠遠的這一側（過了 storm_tiles 的右界他不離開椅子）。
+## 該召雷了：第一段、間隔到了、桿子還在。
 func storm_due() -> bool:
-	if not _storm_ready or _storm_wait > 0.0:
-		return false
-	var target := _target()
-	return target != null and target.global_position.x >= _storm_tiles.x and target.global_position.x <= _storm_tiles.y
+	return _storm_ready and phase == 0 and _storm_wait <= 0.0 and not is_part_broken(&"mast") and antennas.count() > 0
 
 
-## 站在線圈塔的哪一邊：平常站在塔和玩家之間，夾子拋到另一側，玩家得越過他；第一次反過來，夾子夾在玩家那一側，讓玩家先看懂。
-## 玩家在塔附近來回時不跟著換邊。
-func _storm_stand(target: Node2D) -> float:
-	var offset := target.global_position.x - storm.coil_x()
-	if absf(offset) > 24.0 and _storm_late < 2.5:
-		_storm_side = int(signf(offset)) * (-1 if _storms == 0 else 1)
-	return storm.coil_x() + (_stand_off.y if _storm_side > 0 else -_stand_off.x)
+func _surge_due() -> bool:
+	return phase == 1 and _box_at != Vector2.INF and _surge_wait <= 0.0 and available_moves().has(_move_of(&"surge"))
 
 
-## 該召雷卻一直走不到線圈塔：這次不召，不讓他卡在路上。
+## 雷就快要挑目標了，最高的東西要看得出來。
+func view_ceiling() -> float:
+	return antennas.highest_reach() - SKY_VIEW if antennas != null and _outcome == &"" and (_climbing or _in_storm()) else INF
+
+
+func shows_the_highest() -> bool:
+	return _awake and _outcome == &"" and (phase == 0 or storm.wild)
+
+
+## 跳上側道的位置：離她最近的那支天線旁邊，不連續兩次同一支。
+func _perch_x() -> float:
+	if _perch < 0:
+		var target := _target()
+		var x := target.global_position.x if target != null else global_position.x
+		var best := INF
+		for i in antennas.count():
+			var gap := absf(antennas.foot(i).x - x)
+			if i != _last_perch and gap < best:
+				best = gap
+				_perch = i
+	return antennas.foot(_perch).x - KICK_REACH
+
+
+## 該召雷卻一直走不到：這次不召，不讓他卡在路上。
 func _tick_storm_late(delta: float) -> void:
-	_storm_late = _storm_late + delta if storm_due() else 0.0
-	if _storm_late > 8.0:
-		push_warning("[ThornBoss] 8 秒走不到線圈塔（人在 %s），這次不召雷" % global_position)
+	_storm_late = _storm_late + delta if storm_due() and not _climbing and antennas.any_raised() < 0 else 0.0
+	if _storm_late > 10.0:
+		push_warning("[ThornBoss] 10 秒走不到側道底下（人在 %s），這次不召雷" % global_position)
 		_storm_late = 0.0
 		_storm_wait = 6.0
 
@@ -537,37 +683,46 @@ func _tick_storm_late(delta: float) -> void:
 func _custom_move_usable(id: StringName, kind: StringName) -> bool:
 	var target := _target()
 	match kind:
-		&"guards":
-			return _call_due and is_on_floor()
+		&"kick":
+			var up := antennas.any_raised() if antennas != null else -1
+			return phase == 0 and up >= 0 and _kicks < 2 and _on_floor_for_good() and not on_deck() and absf(absf(antennas.foot(up).x - global_position.x) - KICK_REACH) <= STORM_ARRIVE + 2.0
+		&"surge":
+			return _surge_due() and _on_floor_for_good() and absf(absf(_box_at.x - global_position.x) - PLUG_REACH) <= STORM_ARRIVE + 1.0
 		&"whip":
-			return target != null and not storm_due() and _whip_reaches(target, pattern.moves[id]["params"])
+			if dark.active:
+				return is_on_floor() and target != null and dark.lash_due(target)
+			return target != null and _standing_goal() == INF and not _climbing and _whip_reaches(target, pattern.moves[id]["params"])
 		&"discharge":
 			# 該召雷了就先召雷，貼著他的人在召雷途中照樣會被電開；不然玩家一直貼著，雷就永遠召不出來。
-			return is_on_floor() and not storm_due() and _hug >= float((pattern.moves[id]["params"] as Dictionary).get("hold", 1.2))
-	return target != null and storm_due() and is_on_floor() and absf(_storm_stand(target) - global_position.x) <= STORM_ARRIVE + 1.0
+			return is_on_floor() and not dark.active and _standing_goal() == INF and not _climbing and _hug >= float((pattern.moves[id]["params"] as Dictionary).get("hold", 1.2))
+	return target != null and storm_due() and on_deck()
 
 
 func _custom_windup_enter(kind: StringName) -> void:
 	_running = false
 	if kind == &"whip":
 		whip.begin(_param("radius", 18.0), _param("reach", 230.0))
+		dark.lashed()
 		return
 	if kind == &"discharge":
 		discharge.begin(telegraph_seconds(_move_id), _param("radius", 52.0))
 		return
-	if kind == &"guards":
-		facing = 1 if guards.global_position.x >= global_position.x else -1  # 轉頭看樓梯口，背對玩家
-		guards.light_up()
-		_radio_in = 0.4
+	if kind == &"kick":
+		facing = 1 if antennas.foot(maxi(0, antennas.any_raised())).x >= global_position.x else -1
+		return
+	if kind == &"surge":
+		facing = 1 if _box_at.x >= global_position.x else -1
+		cable.side = facing
+		cable.take()
 		return
 	_storm_late = 0.0
-	facing = -_storm_side
-	storm.begin(-_storm_side)
+	facing = -1 if storm.coil_x() < global_position.x else 1
+	storm.begin(1)  # 他在線圈塔右邊的側道上，夾靠他這一側的端子
 
 
 func _custom_windup_tick(kind: StringName, delta: float) -> void:
 	if kind == &"whip":
-		whip.spin(_windup_progress(), _target())
+		whip.spin(_windup_progress(), dark.guess() if dark.active else _target().global_position)
 		if not whip.locked:
 			facing = 1 if whip.mark.x >= global_position.x else -1
 		return
@@ -576,12 +731,14 @@ func _custom_windup_tick(kind: StringName, delta: float) -> void:
 			_discharge_strike()
 			fsm.transition(&"act")
 		return
-	if kind == &"guards":
-		if _radio_in > 0.0 and _windup_progress() >= _radio_in:
-			_radio_in = 0.0
-			Sfx.play(&"ch2_radio_static", -3.0, 0.0, 1, 1.15)
+	if kind == &"kick":
 		return
-	facing = -_storm_side
+	if kind == &"surge":
+		cable.at = hand_point().lerp(_box_at, smoothstep(0.35, 0.9, _windup_progress()))
+		if _windup_progress() >= 0.35 and cable.state == ThornCable.State.HAND:
+			cable.throw(_box_at, 10.0)
+		cable.fly(smoothstep(0.35, 0.9, _windup_progress()))
+		return
 	storm.throw_progress(_windup_progress())
 
 
@@ -589,7 +746,6 @@ func _windup_progress() -> float:
 	return clampf(1.0 - _telegraph_left / maxf(0.01, telegraph_seconds(_move_id)), 0.0, 1.0)
 
 
-## 圈的間隔與引信跟著同一個難度倍率。
 func _custom_act_enter(kind: StringName) -> void:
 	if kind == &"whip":
 		_whip_time = 0.0
@@ -601,15 +757,17 @@ func _custom_act_enter(kind: StringName) -> void:
 			discharge.advance(10.0)
 			_discharge_strike()
 		return
-	if kind == &"guards":
-		_call_due = false
-		guards.send(_param("gap", 1.4))
+	if kind == &"kick":
+		_kick_down(antennas.any_raised())
+		_kicks += 1
+		return
+	if kind == &"surge":
+		_plug_in()
 		return
 	storm.throw_progress(1.0)
-	var ease_factor := telegraph_seconds(_move_id) / maxf(0.01, float(_move()["telegraph"]))
-	var target := _target()
-	storm.call_down(target.global_position if target != null else global_position, int(_param("rings_late", 5) if phase > 0 or reads > 0 else _param("rings", 3)), _param("spacing", 40.0),
-			_param("radius", 20.0), _param("ring_gap", 0.4) * ease_factor, _param("fuse", 1.2) * ease_factor)
+	_raised_for = 0.0
+	_last_perch = _perch
+	storm.call_down(_param("call", 3.4) * telegraph_seconds(_move_id) / maxf(0.01, float(_move()["telegraph"])))
 
 
 func _custom_act_tick(kind: StringName, delta: float) -> void:
@@ -617,12 +775,166 @@ func _custom_act_tick(kind: StringName, delta: float) -> void:
 	match kind:
 		&"whip":
 			_whip_tick(delta)
-		&"discharge", &"guards":
+		&"kick":
+			if fsm.time_in_state >= KICK_TIME:
+				fsm.transition(&"recover")
+		&"surge":
+			if fsm.time_in_state >= _param("hold", 1.3):
+				cable.reel()
+				fsm.transition(&"recover")
+		&"discharge":
 			if fsm.time_in_state >= 0.12:
 				fsm.transition(&"recover")
 		_:
-			_shock_the_hugger(delta)
+			_mind_the_antenna(delta)
 			storm.advance(delta)
+
+
+## 召雷時身邊的天線彈起來，他愣一下就去踢倒它；雷快下來了才彈起來的，他來不及。
+func _mind_the_antenna(delta: float) -> void:
+	_kick_left = maxf(0.0, _kick_left - delta)
+	var up := _beside()
+	if up < 0:
+		_raised_for = 0.0
+		return
+	_raised_for += delta
+	if _raised_for >= KICK_AFTER and storm.strike_in() > KICK_LATEST:
+		_raised_for = 0.0
+		_kick_left = KICK_TIME
+		facing = 1 if antennas.foot(up).x >= global_position.x else -1
+		_kick_down(up)
+
+
+## 就在他旁邊、立著的那支天線；沒有是 -1。
+func _beside() -> int:
+	for i in antennas.count():
+		if antennas.is_raised(i) and absf(antennas.foot(i).x - global_position.x) <= BESIDE:
+			return i
+	return -1
+
+
+func _kick_down(index: int) -> void:
+	if index < 0:
+		return
+	Fx.impact(antennas.latch_point(index), Vector2(-facing, 0.0), Palette.WARNING, 4)
+	Feel.shake_strength(2.0, 0.12)
+	antennas.set_raised(index, false)
+
+
+# ---------------------------------------------------------------------------
+# 積水通電
+# ---------------------------------------------------------------------------
+
+## 夾子接上變壓箱：電從他腳下一格一格往外跑。手套破了，他自己也被電到。
+func _plug_in() -> void:
+	_surge_wait = _surge_every
+	cable.at = _box_at
+	cable.live = true
+	cable.run_pulse()
+	_power.supply = 1.8
+	Fx.sparks(_box_at, ThornCable.LIVE_COLOR, 8, 170.0, 0.35)
+	Sfx.play(&"zap", 0.0)
+	water.surge(_box_at.x)
+	if is_part_broken(&"gloves"):
+		_electrocuted()
+
+
+## 她打中變壓箱：箱子把電全放進水裡，誰站在水裡誰倒楣。
+func _dump_power() -> void:
+	if phase != 1 or _dump_rest > 0.0 or water.is_surging():
+		return
+	_dump_rest = DUMP_REST
+	Fx.sparks(_box_at, Palette.WARNING, 10, 200.0, 0.4)
+	Sfx.play(&"power_down", -4.0, 0.0, 1, 1.3)
+	water.surge(_box_at.x)
+
+
+## 桿子斷了，雷沒有人管：隔一陣子就打屋頂上最高的東西。站在側道上的人比探照燈還高。
+func _tick_wild_bolts(delta: float) -> void:
+	if not _storm_ready:
+		return
+	if storm.wild:
+		storm.advance(delta)
+		return
+	_wild_wait -= delta
+	if _wild_wait <= 0.0:
+		_wild_wait = _wild_every
+		storm.fall_by_itself(1.3)
+
+
+## 站在通電的水裡，靴子又破了。
+func _tick_wet_feet() -> void:
+	if phase == 1 and is_part_broken(&"boots") and is_on_floor() and not fsm.is_in(&"yanked") and not fsm.current in FALLEN and water.is_live_at(global_position.x):
+		_electrocuted()
+
+
+## 甩出去卡住的纜頭被打回他腳邊：靴子或手套破了就觸電，不然他一腳踩住。
+func _on_cable_back() -> void:
+	if phase == 1 and (is_part_broken(&"boots") or is_part_broken(&"gloves")):
+		_electrocuted()
+	elif phase == 1:
+		Sfx.play(&"land_metal", -2.0, 0.05, 1, 0.8)
+		_queue_stagger(0.6, &"whiff")
+
+
+## 他被自己的電電到，變壓箱跟著冒煙；次數夠了，箱子撐不住。
+func _electrocuted() -> void:
+	if fsm.is_in(&"yanked") or phase != 1:
+		return
+	_shocks += 1
+	water.stop()
+	_shocked()
+	Fx.smoke(_box_at, 2 + _shocks * 2, 12.0, 1.2, 10.0 + 3.0 * _shocks)
+	Fx.sparks(_box_at, Palette.WARNING, 6, 180.0, 0.4)
+	if _shocks >= _burnout_shocks:
+		_burn_out()
+
+
+## 變壓箱燒掉，整個屋頂停電。
+func _burn_out() -> void:
+	if not finish_phase(&"burnout", false):
+		return
+	Fx.fire(_box_at, 14.0, Color(1.0, 0.55, 0.2), 8, 0.7)
+	Fx.smoke(_box_at, 8, 16.0, 1.8, 20.0)
+	Fx.flash_light(_box_at, Color(1.0, 0.6, 0.3), 150.0, 0.5 if Settings.get_reduce_flashes() else 1.1, 0.5)
+	Feel.shake_strength(6.0, 0.4)
+	Sfx.play(&"power_down", 2.0, 0.0, 2, 0.7)
+	_power.supply = 0.0
+	_dump_box.enabled = false
+	storm.blackout = true
+	water.drain()
+	dark.begin()
+	cut_box.set_dead(true)
+
+
+## 部位壞掉那一刻：桿子斷了換第二段；靴子手套破了，皮跟著掉下來；鑰匙被打掉。
+func _on_part_broken(id: StringName) -> void:
+	match id:
+		&"mast":
+			Fx.shards(mast_tip(), Color(0.55, 0.36, 0.24), 6, 180.0, 1.1, 6.0)
+			Sfx.play(&"parry", 3.0, 0.0, 2, 0.6)
+			Sfx.play(&"land_metal", 0.0, 0.0, 1, 0.7)
+			_climbing = false
+			if finish_phase(&"mast_broken", false):
+				water.flood()
+				if _dump_box != null:
+					_dump_box.enabled = true
+				_queue_stagger(PART_BREAK_STAGGER, &"part_broken")
+		&"boots", &"gloves":
+			var point := _parts_by_id[id].center()
+			Fx.shards(point, Color(0.09, 0.09, 0.1), 5, 130.0, 0.9, 5.0)
+			Sfx.play(&"land_wet", 0.0, 0.05, 1, 1.4)
+			_darken(["foot_front", "foot_back"] if id == &"boots" else ["hand_front", "hand_back"])
+		&"keys":
+			_drop_keys()
+
+
+## 破掉的靴子與手套：等新圖之前先壓暗，看得出和剛才不一樣。
+func _darken(part_names: Array) -> void:
+	for part_name: String in part_names:
+		var part := rig.contact_part(StringName(part_name)) if rig != null else null
+		if part != null:
+			part.self_modulate = Color(0.5, 0.42, 0.4)
 
 
 # ---------------------------------------------------------------------------
@@ -632,13 +944,14 @@ func _custom_act_tick(kind: StringName, delta: float) -> void:
 ## 中遠距離才甩；護欄外的人不管，側道上的人打得到。
 func _whip_reaches(target: Node2D, params: Dictionary) -> bool:
 	var dx := absf(target.global_position.x - global_position.x)
-	return is_on_floor() and dx >= float(params.get("near", 56.0)) and dx <= float(params.get("reach", 230.0)) \
+	var above := global_position.y - target.global_position.y > 24.0  # 站在踏板或側道上的人，再近也甩得到
+	return is_on_floor() and (above or dx >= float(params.get("near", 56.0))) and dx <= float(params.get("reach", 230.0)) \
 			and target.global_position.x <= _limit.y and absf(target.global_position.y - global_position.y) <= 100.0
 
 
 ## 甩纜與肩撞都不越過護欄。
 func far_limit() -> float:
-	return _limit.y
+	return _dark_limit if dark != null and dark.active else _limit.y
 
 
 ## 飛過去、落地打一下，躺在地上的線帶電一小段時間（跳過去就沒事），再拖回來。
@@ -651,11 +964,16 @@ func _whip_tick(delta: float) -> void:
 		whip.land()
 		_whip_strike(Rect2(whip.mark - Vector2(_param("radius", 18.0), 26.0), Vector2(_param("radius", 18.0) * 2.0, 28.0)), 120.0)
 		return
-	if _whip_time >= ThornWhip.FLIGHT + _param("live", 0.5):
+	if phase == 1 and cable.state == ThornCable.State.LYING and _whip_time >= ThornWhip.FLIGHT + 0.25:
+		cable.stick()
+	if cable.state in [ThornCable.State.FLUNG, ThornCable.State.LOOSE]:
+		return
+	if _whip_time >= ThornWhip.FLIGHT + (_param("stuck", 2.0) if phase == 1 else _param("live", 0.5)):
 		whip.finish()
 		fsm.transition(&"recover")
 		return
-	_whip_strike(cable.ground_run(), 60.0)
+	if not dark.active:  # 停電之後線上沒有電，只有砸下來那一下會痛
+		_whip_strike(cable.ground_run(), 60.0)
 
 
 func _whip_strike(area: Rect2, knock: float) -> void:
@@ -679,20 +997,6 @@ func _tick_hug(delta: float) -> void:
 	_hug = _hug + delta if absf(away.x) <= near and absf(away.y) <= 56.0 else 0.0
 
 
-## 召雷時他舉著手不能換招，但貼著他太久照樣放電。
-func _shock_the_hugger(delta: float) -> void:
-	if discharge.is_warning():
-		if discharge.advance(delta):
-			_discharge_strike()
-		return
-	var id := _move_of(&"discharge")
-	if id == &"":
-		return
-	var seconds := telegraph_seconds(id)
-	if _hug >= float((pattern.moves[id]["params"] as Dictionary).get("hold", 1.2)) and storm.main_in() > seconds + 0.15:
-		discharge.begin(seconds, float((pattern.moves[id]["params"] as Dictionary).get("radius", 52.0)))
-
-
 func _discharge_strike() -> void:
 	_hug = 0.0
 	var params: Dictionary = pattern.moves[_move_of(&"discharge")]["params"]
@@ -705,48 +1009,8 @@ func body_center() -> Vector2:
 	return _center()
 
 
-# ---------------------------------------------------------------------------
-# 叫人上樓
-# ---------------------------------------------------------------------------
-
-## 換到後段：下一招就是叫人。不停下來演換階段，他一直在打。
-func _on_phase_event(event: StringName) -> bool:
-	if event != &"call_guards":
-		return false
-	_call_due = _guards_ready
-	return true
-
-
 func _phase_burst() -> void:
-	pass  # 他沒有零件爆開；換段看得出來的是叫人
-
-
-## 樓梯上來一名保全（ThornGuards 排時間）。
-func add_guard(route: Array[Dictionary]) -> void:
-	if _dying:
-		return
-	var guard := _make_summon(route[0]["to"])
-	if guard != null and guard.has_method(&"enter_by"):
-		guard.call(&"enter_by", route)
-
-
-## 到場的保全知道玩家在哪：走到離她 stand_off 的地方開槍，不會自己走開。
-func point_guards(stand_off: float, seconds: float) -> void:
-	var target := _target()
-	if _summons.is_empty() or target == null or _dying:
-		return
-	var calm := _standing_by() or fsm.current in FALLEN
-	for ref in _summons:
-		var guard := ref.get_ref() as Enemy
-		if guard == null or not guard.is_inside_tree() or guard.call(&"is_entering"):
-			continue
-		guard.call(&"stand_down", calm)
-		if calm:
-			if _outcome != &"" and not _on_screen(guard.global_position):
-				guard.queue_free()  # 事情結束了，他們自己下樓
-			continue
-		var side := signf(guard.global_position.x - target.global_position.x)
-		guard.raise_alert(target.global_position + Vector2(side * stand_off, 0.0), seconds)
+	pass  # 他沒有零件爆開；換段看得出來的是桿子斷掉、屋頂淹水、停電
 
 
 # ---------------------------------------------------------------------------
@@ -767,7 +1031,7 @@ func _standing_by() -> bool:
 
 func _past_rail() -> bool:
 	var target := _target()
-	return _rail > 0.0 and target != null and target.global_position.x > _rail
+	return _rail > 0.0 and target != null and not dark.active and target.global_position.x > _rail
 
 
 func _on_porch() -> bool:
@@ -783,14 +1047,44 @@ func _show_boss_bar(_display_name: String) -> void:
 func _keep_bar() -> void:
 	var due := _awake and not _dying and _outcome == &"" and not (_on_porch() and (fsm.is_in(&"truce") or fsm.is_in(&"intro") or not _bar_open))
 	if due == _bar_open:
+		if due:
+			_show_progress()
 		return
 	_bar_open = due
 	if not due:
 		EventBus.boss_bar_closed.emit()
 		return
-	super._show_boss_bar(pattern.bar_name_for(Story.language, data.display_name_for(Story.language)))
-	if reads > 0:
-		_show_cells(reads)
+	_shown_left = -1
+	_shown_cells = -1.0
+	EventBus.boss_started.emit(pattern.bar_name_for(Story.language, data.display_name_for(Story.language)), BAR_STEPS)
+	EventBus.boss_phase_marks_changed.emit(PackedFloat64Array([2.0 / 3.0, 1.0 / 3.0]))
+	_show_progress()
+
+
+## 有變才送：紅線是這一場還剩多少，格子是三盞燈還剩多少（倒下之前的那一點傷也算進去）。
+func _show_progress() -> void:
+	var left := roundi(fight_left() * BAR_STEPS)
+	if left != _shown_left:
+		_shown_left = left
+		EventBus.boss_health_changed.emit(left, BAR_STEPS)
+	var worn := 0.0 if fsm.current in FALLEN and _read_this_time else 1.0 - health.ratio()
+	var cells := maxf(0.0, snappedf(ThornChair.LAMPS - reads - worn, 0.02))
+	if cells != _shown_cells:
+		_shown_cells = cells
+		EventBus.boss_cells_changed.emit(cells, ThornChair.LAMPS, "")
+
+
+## 照場地的打法還剩多少（0～1）：三段各佔三分之一，每做對一次就少一截。
+func fight_left() -> float:
+	var done := 0.0
+	match phase:
+		0:
+			done = 1.0 - part_ratio(&"mast")
+		1:
+			done = (1.0 - part_ratio(&"boots") + _shocks) / (1.0 + _burnout_shocks)
+		_:
+			done = (float(not _has_keys()) + cut_box.pulled) / (1.0 + cut_box.levers)
+	return clampf(1.0 - (minf(phase, 2.0) + clampf(done, 0.0, 1.0)) / 3.0, 0.0, 1.0)
 
 
 ## 手上的招做完才停手；往椅子那邊去時召雷不做完，圈直接收掉。退回門外也停手，兩邊都打不到對方。
@@ -808,7 +1102,6 @@ func _truce_enter() -> void:
 	_pushing = false
 	health.floor_health = health.current  # 爆炸擋不住，但也傷不了他
 	hurtbox.presents_own_guard_feedback = true
-	point_guards(0.0, 0.0)
 
 
 func _truce_exit() -> void:
@@ -871,6 +1164,14 @@ func _end_fight(outcome: StringName) -> void:
 	_report()
 	Story.drop_bubbles(ANSWERS)
 	chair.say(CUT_ANSWER)
+	_light_the_roof()
+
+
+## 這一場結束，屋頂的燈慢慢亮回來。
+func _light_the_roof() -> void:
+	dark.finish()
+	if storm != null:
+		storm.blackout = false
 
 
 func _report() -> void:
@@ -883,7 +1184,6 @@ func _released_enter() -> void:
 	hurtbox.enabled = false
 	_refresh_parts()
 	AttackTokens.enemy_release(self)
-	point_guards(0.0, 0.0)
 	_keep_bar()
 	EventBus.mechanism_toggled.emit(FIGHT_CHANNEL, false)
 
@@ -899,28 +1199,26 @@ func _is_seated() -> bool:
 
 
 # ---------------------------------------------------------------------------
-# 兩條命
+# 倒下與爬起來
 # ---------------------------------------------------------------------------
 
-func _on_health_changed(current: int, maximum: int) -> void:
-	super._on_health_changed(current, maximum)
+## 血條不是他的體力（_show_progress），所以不走共用的那一段。
+func _on_health_changed(current: int, _maximum: int) -> void:
 	if is_fighting() and current <= 1 and not _standing_by() and not fsm.is_in(&"down"):
-		fsm.transition(&"refuse" if reads > 0 else &"down")
+		fsm.transition(&"refuse" if reads >= ThornChair.LAMPS - 1 else &"down")
 
 
-## 手上的事全部停掉：打不到他，雷、線、電都收掉（_physics_process 看到不在出招就收），保全停手。
+## 手上的事全部停掉：打不到他，雷、線、電都收掉（_physics_process 看到不在出招就收）。
 func _fall() -> void:
 	velocity.x = 0.0
 	_running = false
-	_call_due = false
+	_drop_down()
 	_queued_stagger = 0.0
 	_stun_left = 0.0
 	_flinch_left = 0.0
 	hurtbox.enabled = false
 	_refresh_parts()
 	AttackTokens.enemy_release(self)
-	point_guards(0.0, 0.0)
-	EventBus.boss_health_changed.emit(0, health.max_health)
 	Feel.play(&"boss_phase_shift")
 
 
@@ -940,27 +1238,28 @@ func _down_enter() -> void:
 	_rising = false
 	_cut_late = false
 	_fall()
+	_read_this_time = false
+	_heard_her = false
 	CharacterSounds.play(data.id, &"death")
-	_drop_keys()
 
 
 ## 往前趴下；椅子讀了母親一次；他撐著地爬起來，轉頭看椅子，再繼續打。
 func _down_tick(delta: float) -> void:
 	velocity.x = move_toward(velocity.x, 0.0, LUNGE_BRAKE * delta)
 	var t := fsm.time_in_state
-	if reads == 0 and t >= _first_or_again(_read_at):
+	if not _read_this_time and t >= _first_or_again(_read_at):
 		_read_mother()
 	if not _rising:
 		if t >= _first_or_again(_rise_at):
 			_rising = true
-			_walk = _second_walk
-			use_phase_set("second", false)
-			health.current = clampi(roundi(health.max_health * _second_share), 2, health.max_health)
-			EventBus.boss_health_changed.emit(health.current, health.max_health)
+			health.current = health.max_health
 		return
 	if _rise_left() > 0.0:
 		return
 	facing = 1
+	if _read_this_time and not _heard_her:
+		_heard_her = true
+		chair.say(_next_words())
 	if _rise_left() > -_first_or_again(_rise_look):
 		return
 	_seen_fall = true
@@ -978,57 +1277,41 @@ func _rise_left() -> float:
 	return _first_or_again(_rise_at) + _rise_time - fsm.time_in_state
 
 
-func _show_cells(read: int) -> void:
-	EventBus.boss_cells_changed.emit(ThornChair.LAMPS - read, ThornChair.LAMPS, StoryLocale.optional_text(CELLS_TRANSLATIONS, Story.language, CELLS_TEXT))
+## 她這次要說的話；這一場說過的不再說，沒有新的話就是空的。
+func _next_words() -> StringName:
+	for line: String in KNOWS if reads == 0 else [ANSWERS[mini(reads, ANSWERS.size() - 1)]]:
+		if not _said.has(line):
+			_said[line] = true
+			return StringName(line)
+	return &""
 
 
 func _read_mother() -> void:
-	_show_cells(0)
-	reads = 1
+	_read_this_time = true
+	reads += 1
 	chair.read_once()
-	_show_cells(reads)
-	Story.play(RISING)
-	var level := _level()
-	if level != null and level.strike_lightning():
+	var here := level()
+	if here != null and here.strike_lightning():
 		Sfx.play(&"thunder_near", -5.0, 0.04, 2)
 
 
-## 第二條命每次出手前：手停在半空，轉向椅子，等母親說話。
-func _start_move() -> void:
-	if reads > 0:
-		fsm.transition(&"listen")
-	else:
-		super._start_move()
-
-
+## 停電之後她開口，他停下來轉向椅子聽。排了那首歌的話，他會一直聽，直到有東西發出聲音。
 func _listen_enter() -> void:
 	_running = false
-	_poise_load = 0.0
 	_storm_late = 0.0
 	facing = 1
-	_listen_for = _listen
-	if _answered < ANSWERS.size() and _answer_rest <= 0.0 and chair.say(StringName(str(ANSWERS[_answered]))):
-		_answered += 1
-		_answer_rest = _answer_gap
-		_listen_for = _listen_answered
+	dark.forget()
+	dark.speak(_next_words())
 
 
 func _listen_tick(delta: float) -> void:
 	velocity.x = move_toward(velocity.x, 0.0, LUNGE_BRAKE * delta)
-	if fsm.time_in_state < _listen_for:
-		return
-	# 聽的時候玩家可能走開了：原本那一招用不上就換一招
-	if not _move_usable(_move_id):
-		_move_id = choose_move()
-	fsm.transition(&"windup" if _move_id != &"" else &"idle")
-
-
-## 聽的時候沒有防備：一兩下就打斷，這次不出手。
-func _resolve_hit_tier(info: DamageInfo) -> HitTier:
-	if not fsm.is_in(&"listen"):
-		return super._resolve_hit_tier(info)
-	_poise_load += info.get_impact()
-	return HitTier.FLINCH if _poise_load >= _listen_poise else HitTier.LIGHT
+	var target := _target()
+	if _has_keys() and target != null and absf(target.global_position.x - global_position.x) <= KEYS_NEAR and absf(target.global_position.y - global_position.y) < 30.0:
+		break_part(&"keys")
+		dark.hear_loud(target.global_position.x)
+	if dark.heard_x != INF and dark.loud or fsm.time_in_state >= HARK and not GameState.has_flag(SONG_FLAG):
+		fsm.transition(&"idle")
 
 
 func _refuse_enter() -> void:
@@ -1043,7 +1326,10 @@ func _refuse_enter() -> void:
 func _refuse_tick(delta: float) -> void:
 	velocity.x = move_toward(velocity.x, 0.0, LUNGE_BRAKE * delta)
 	facing = 1
+	if reads < ThornChair.LAMPS and fsm.time_in_state >= 1.2:
+		_read_mother()
 	if _outcome == &"" and fsm.time_in_state >= _refuse_press:
+		_light_the_roof()
 		_outcome = &"refused"
 		Sfx.play(&"switch", -2.0, 0.0, 1, 0.85)
 		_keep_bar()
@@ -1069,54 +1355,91 @@ func spawn_floor() -> float:
 	return _anchor.y
 
 
-## 落雷打在圈裡，從圈的地面一直到天上都算；格擋擋不住。站在圈裡的保全一樣被打到。
-func _on_bolt(point: Vector2) -> void:
-	var height := ThornStorm.SKY
-	var size := Vector2(_param("radius", 20.0) * 2.0 - 6.0, height)
-	var source := StringName(str(_params().get("source", "thorn_bolt")))
-	_strike_player(point + Vector2(0.0, -height * 0.5), size, int(_param("damage", 2)), source, 90.0, true)
-	var column := Rect2(point - Vector2(size.x * 0.5, height), size)
-	for ref in _summons:
-		var guard := ref.get_ref() as Enemy
-		if guard != null and not guard.is_dying() and guard.hurtbox.enabled and column.intersects(Rect2(guard.global_position - Vector2(guard.data.body_size.x * 0.5, guard.data.body_size.y), guard.data.body_size)):
-			var info := DamageInfo.create(int(_param("guard_damage", 4)), Combat.Team.PLAYER, source)
-			info.bypass_guard = true
-			info.origin = point + Vector2(0.0, -height)
-			guard.hurtbox.receive(info)
-
-
-## 主雷：夾子還在，電從銅纜進了屋頂，他收纜；夾子掉了，電出不去，留在他身上。
-func _on_main_bolt(grounded: bool) -> void:
-	_storms += 1
+## 雷打下來了，打在那時候最高的東西上。
+func _on_bolt(target: StringName, index: int, point: Vector2) -> void:
+	if storm.wild:
+		_on_wild_bolt(target, index, point)
+		return
 	_storm_wait = _storm_every
-	if grounded:
-		Sfx.play(&"thunder_near", -7.0, 0.04, 2)
+	_perch = -1
+	_kicks = 0
+	Sfx.play(&"thunder_near", -5.0, 0.04, 2)
+	_strike_player(Vector2(point.x, point.y - 30.0), Vector2(26.0, 90.0), int(_param("damage", 2)), _bolt_source(), 90.0, true)
+	if target == &"mast" and storm.holds():
 		water.ground(cable.at, 0.2)  # 電沿著銅纜跑 0.2 秒，從夾子進屋頂
 		storm.finish(0.35)
-		fsm.transition(&"recover")
+		if on_deck():
+			_strike_deck()
+	elif target == &"mast":  # 夾子掉了，電出不去，留在他身上
+		wear_part(&"mast", int(_param("wear_loose", 25)), &"thorn_own_bolt")
+		_shocked()
 		return
-	# 整個屋頂亮一下只留給第一次觸電
-	var level := _level()
-	if storm.keys_at != Vector2.INF or level == null or not level.strike_lightning():
-		Sfx.play(&"thunder_near", -4.0, 0.04, 2)
-	_shocked()
+	elif target == &"antenna":
+		antennas.set_raised(index, false)
+		if absf(antennas.foot(index).x - global_position.x) <= BESIDE:
+			Fx.arc(point, mast_tip(), ThornStorm.BOLT_COLOR, 0.35, 2.6, 0.16, 2)
+			wear_part(&"mast", int(_param("wear_antenna", 40)), &"thorn_own_bolt")
+			_shocked()
+			return
+		_strike_player(antennas.foot(index) - Vector2(0.0, 20.0), Vector2(44.0, 40.0), 1, _bolt_source(), 120.0, true)
+		Fx.lightning(antennas.foot(index) - Vector2(0.0, 6.0), ThornStorm.BOLT_COLOR, 4, 30.0, 0.25)
+		storm.finish()
+	else:
+		storm.finish()
+	fsm.transition(&"recover")
 
 
+func _on_wild_bolt(target: StringName, index: int, point: Vector2) -> void:
+	Sfx.play(&"thunder_near", -7.0, 0.05, 1)
+	if target == &"antenna" and index >= 0:
+		antennas.set_raised(index, false)
+	elif target == &"player":
+		_strike_player(Vector2(point.x, point.y + 10.0), Vector2(26.0, 60.0), 2, _bolt_source(), 90.0, true)
+
+
+func _bolt_source() -> StringName:
+	return StringName(str((pattern.moves[_move_of(&"storm")]["params"] as Dictionary).get("source", "thorn_bolt")))
+
+
+## 他站在側道上接雷：整條鋼側道帶電。
+func _strike_deck() -> void:
+	var player := _target() as Player
+	if player != null and player.is_on_floor() and absf(player.global_position.y - global_position.y) <= 8.0:
+		_shock_player_feet()
+
+
+## 站在帶電的鋼側道上（跳起來就沒事）。
+func shock_on_deck(deck: Rect2) -> void:
+	var player := _target() as Player
+	if player != null and player.is_on_floor() and deck.has_point(player.global_position + Vector2(0.0, -2.0)):
+		_shock_player_feet()
+
+
+func _shock_player_feet() -> void:
+	var player := _target() as Player
+	if _strike_player(player.global_position - Vector2(0.0, 20.0), Vector2(24.0, 40.0), 1, ThornWater.SOURCE, 140.0, true) == &"hit":
+		Fx.lightning(player.global_position - Vector2(0.0, 4.0), ThornStorm.BOLT_COLOR, 4, 26.0, 0.25)
+
+
+## 電留在他身上：線收掉、冒煙、跪下來。這不扣體力，椅子也不會因此讀她。
 func _shocked() -> void:
-	storm.finish()
+	if storm != null:
+		storm.finish()
+	whip.finish()
 	_after_stagger = true
 	Fx.arc(mast_tip(), global_position + Vector2(facing * 3.0, -2.0), ThornStorm.BOLT_COLOR, 0.3, 1.8, 0.12, 0)
+	Fx.lightning(_center(), ThornStorm.BOLT_COLOR, 5, 34.0, 0.3)
 	Fx.smoke(hand_point(), 3, 4.0, 0.8, 8.0)
-	_drop_keys()
-	var info := DamageInfo.create(maxi(1, roundi(health.max_health * _param("shock_share", 0.1))), Combat.Team.PLAYER, &"thorn_own_bolt")
-	info.bypass_guard = true
-	info.origin = mast_tip()
-	hurtbox.receive(info)
+	Feel.shake_strength(4.0, 0.25)
+	CharacterSounds.play(data.id, &"hurt", -1.0)
+	if rig != null:
+		rig.flash(1.0)
+	_drop_down()
 	if not _dying and not fsm.current in FALLEN:
-		_queue_stagger(_param("shock_stagger", 2.2), &"shock")
+		_queue_stagger(float((pattern.moves[_move_of(&"storm")]["params"] as Dictionary).get("shock_stagger", 2.2)), &"shock")
 
 
-## 第一次觸電時腰上的鑰匙掉到地上，之後走路就沒有鑰匙聲。
+## 腰上的鑰匙掉到地上，之後走路就沒有鑰匙聲。
 func _drop_keys() -> void:
 	if storm == null or storm.keys_at != Vector2.INF:
 		return
@@ -1131,7 +1454,7 @@ func _has_keys() -> bool:
 	return storm == null or storm.keys_at == Vector2.INF
 
 
-func _level() -> Level:
+func level() -> Level:
 	var node := get_parent()
 	while node != null and not node is Level:
 		node = node.get_parent()
@@ -1154,6 +1477,13 @@ func cable_root() -> Vector2:
 	return bone.to_global(Vector2(0.0, 8.0)) if bone != null else _center()
 
 
+## 停電之後鑰匙晃一下、反一點光。
+func _glint_keys() -> void:
+	var waist := anchor_node(&"keys")
+	if waist != null:
+		Fx.flash_light(waist.global_position, Color(1.0, 0.9, 0.7), 26.0, 0.35, 0.25)
+
+
 ## 預兆照進度走；舉起手之後在最後兩個關鍵姿勢之間來回，看得出一直在用力撐。
 func _storm_pose_t() -> float:
 	if fsm.is_in(&"windup"):
@@ -1168,7 +1498,9 @@ func _storm_pose_t() -> float:
 
 func _physics_process(delta: float) -> void:
 	_keys_rest = maxf(0.0, _keys_rest - delta)
-	_answer_rest = maxf(0.0, _answer_rest - delta)
+	_wince_left = maxf(0.0, _wince_left - delta)
+	_wince_rest = maxf(0.0, _wince_rest - delta)
+	_dump_rest = maxf(0.0, _dump_rest - delta)
 	_fall_speed = velocity.y if not is_on_floor() else 0.0
 	super._physics_process(delta)
 	_check_rail()
@@ -1177,20 +1509,28 @@ func _physics_process(delta: float) -> void:
 		_landed()
 	if not fsm.is_in(&"idle") and not _standing_by():
 		_hop_prep = 0.0
-	if storm != null and storm.is_calling() and not _in_storm():
+	if storm != null and storm.is_calling() and not _in_storm() and not storm.wild:
 		storm.finish()  # 倒下、被打斷：燈亮回來，圈與夾子收掉
 	if cable != null:
 		_clear_loose_ends(delta)
-	if _awake and not _in_storm():
+	if _climbing and not _in_storm() and not fsm.is_in(&"idle"):
+		_drop_down()
+	if _awake and phase == 1 and _outcome == &"" and not _standing_by():
+		_tick_wet_feet()
+		_tick_wild_bolts(delta)
+	elif storm != null and storm.wild:
+		storm.finish()
+	if _awake and not _in_storm() and not _standing_by():
 		_storm_wait = maxf(0.0, _storm_wait - delta)
+		_surge_wait = maxf(0.0, _surge_wait - delta) if phase == 1 else _surge_wait
 
 
 ## 招式中途離開（倒下、被打斷）時，甩到一半的線與放到一半的電都收掉。
 func _clear_loose_ends(delta: float) -> void:
 	var kind := StringName(_move().get("kind", &"")) if fsm.is_in(&"windup") or fsm.is_in(&"act") else &""
-	if kind != &"whip" and (whip.is_showing() or cable.state == ThornCable.State.SPINNING or cable.state == ThornCable.State.LYING):
+	if kind != &"whip" and (whip.is_showing() or cable.state in [ThornCable.State.SPINNING, ThornCable.State.LYING, ThornCable.State.STUCK, ThornCable.State.LOOSE] and kind != &"storm"):
 		whip.finish()
-	if kind != &"discharge" and kind != &"storm":
+	if kind != &"discharge":
 		discharge.cancel()
 	_tick_hug(delta)
 
@@ -1205,9 +1545,12 @@ func habit_bands() -> PackedStringArray:
 
 
 func choose_move() -> StringName:
-	var call_id := _move_of(&"guards")
-	if _call_due and call_id != &"" and _move_usable(call_id):
-		return call_id  # 叫人排在所有招式前面，包括輪到的召雷
+	for kind: StringName in [&"kick", &"surge", &"storm"]:  # 走到定位要做的事排在前面
+		var id := _move_of(kind)
+		if id != &"" and available_moves().has(id) and _move_usable(id):
+			return id
+	if _climbing or dark.active and fsm.time_in_state < 0.4:
+		return &""
 	var choice := super.choose_move()
 	if choice != &"":
 		_after_stagger = false
@@ -1219,9 +1562,25 @@ func choose_move() -> StringName:
 func _on_damaged(info: DamageInfo) -> void:
 	super._on_damaged(info)
 	_escorting = _escorting or fsm.is_in(&"truce")
-	if fsm.is_in(&"listen") and _flinch_left > 0.0:
-		fsm.transition(&"idle")
 	_jingle(KEYS_HIT_DB)
+	if fsm.is_in(&"yanked"):
+		_wince(info)
+
+
+## 跪著的時候中槍：整個人縮一下。打中背後的電源再噴火花、冒一點煙。
+func _wince(info: DamageInfo) -> void:
+	if _wince_rest > 0.0:
+		return
+	_wince_left = WINCE
+	_wince_rest = WINCE_REST
+	Feel.shake_strength(1.6, 0.1, info.knockback.normalized())
+	if info.part != &"chest":
+		return
+	var at := _parts_by_id[&"chest"].center() + Vector2(-facing * 7.0, -1.0)
+	Fx.sparks(at, ThornStorm.BOLT_COLOR, 7, 190.0, 0.32, Vector2(-facing, -0.5).normalized(), 1.0)
+	Fx.smoke(at, 1, 4.0, 0.7, 12.0)
+	Fx.flash_light(at, ThornStorm.BOLT_COLOR, 60.0, 0.5, 0.16)
+	Sfx.play(&"zap", -9.0, 0.12, 0, 1.3)
 
 
 ## 落地：鑰匙一聲、腳邊幾滴水、停一拍才邁步。
@@ -1246,7 +1605,10 @@ func _update_rig_action() -> void:
 	super._update_rig_action()
 	if entrance != null and entrance.playing and entrance.pose() != &"":
 		return
-	if _flinch_left > 0.0 and pattern.state_poses.has(&"flinch"):
+	if _wince_left > 0.0 and fsm.is_in(&"yanked") and pattern.state_poses.has(&"wince"):
+		_rig_input.action = pattern.state_poses[&"wince"]
+		_rig_input.action_t = 1.0 - _wince_left / WINCE
+	elif _flinch_left > 0.0 and pattern.state_poses.has(&"flinch"):
 		_rig_input.action = pattern.state_poses[&"flinch"]
 		_rig_input.action_t = clampf(1.0 - _flinch_left / maxf(0.01, data.flinch_time), 0.0, 1.0)
 	elif _hop_prep > 0.0 and pattern.state_poses.has(&"hop_ready"):
@@ -1263,6 +1625,9 @@ func _update_rig_action() -> void:
 	elif _is_seated() and pattern.state_poses.has(&"sit"):
 		_rig_input.action = pattern.state_poses[&"sit"]
 		_rig_input.action_t = 0.5 - 0.5 * cos(_anim_time * 1.6)
+	elif _in_storm() and _kick_left > 0.0:
+		_rig_input.action = &"thorn.shove"
+		_rig_input.action_t = 1.0 - _kick_left / KICK_TIME
 	elif _in_storm():
 		_rig_input.action_t = _storm_pose_t()
 	elif fsm.is_in(&"windup") and StringName(_move().get("kind", &"")) == &"whip":
@@ -1292,7 +1657,7 @@ func _put_away() -> void:
 		discharge.cancel()
 	if water != null:
 		water.stop()
-	if guards != null:
-		guards.stop()
+	if dark != null:
+		_light_the_roof()
 	if cut_box != null:
 		cut_box.close()

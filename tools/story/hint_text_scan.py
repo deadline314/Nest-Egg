@@ -2,14 +2,13 @@
 """List every hint and tutorial sentence the player reads, and count manual-style patterns (ST-66).
 
 Hints are text nobody voices but everybody reads: map tutorial boards, the reason a
-path is locked, boss phase toasts, defeat-card tips, gadget hints, challenge texts and
+path is locked, boss phase toasts, defeat-card tips, gadget hints and
 the shared system prompts. The guide (design/13-story-v2/VOICE_SCRIPT_GUIDE.md §3.8)
 asks them to sound like a person giving a quick heads-up, not a rule from a manual.
 
 Reads only these files (no recursive search):
   data/levels/*.tres        hints, locked_text, skip_note
   data/props/*.tres         hint, latch_blocked_text
-  data/challenges/*.tres    goal, start_text, clear_text, fail_repeat_text
   data/bosses/*.json        enter_toast, first_hint, box_hint, box_done_toast, lock_retry_toast, subdued_toast, unlock_text
   data/codex/defeat_cards.json  hint
   data/scripts/npc_data.gd  COMBAT_PROMPT
@@ -33,7 +32,6 @@ ROOT = Path(__file__).resolve().parents[2]
 TRES_FIELDS = {
     "data/levels/*.tres": ("hints", "locked_text", "skip_note"),
     "data/props/*.tres": ("hint", "latch_blocked_text"),
-    "data/challenges/*.tres": ("goal", "start_text", "clear_text", "fail_repeat_text"),
 }
 BOSS_FIELDS = ("enter_toast", "first_hint", "box_hint", "box_done_toast", "lock_retry_toast", "subdued_toast", "unlock_text")
 CJK = re.compile(r"[一-鿿]")

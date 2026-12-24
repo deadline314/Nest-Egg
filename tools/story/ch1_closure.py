@@ -245,6 +245,7 @@ def _bindings(source):
         "watchdog": ("mechanism", "level owner", "warehouse watchdog_gate", location("warehouse", 58, 48), "channel event to flag"),
         "flood": ("mechanism", "level owner", "warehouse flood_c", location("warehouse", 123, 54), "persistent mechanism state to flag"),
         "disk_pickup": ("pickup", "ST-9/level owner", "vault legend y -> ch1_data_disk.tres", location("vault", 40, 28), "acquire history+world producer"),
+        "dock_hook": ("pickup", "NE-613", "vault store room -> ch1_dock_hook.tres", location("vault", 121, 48), "acquire once"),
         "cabinet": ("object", "NE-178/ST-9", "lounge new exterior handoff cabinet", location("handoff", 18, 19), "exterior/staging/object absent"),
         "ali_lounge": ("npc", "ST-9/ST-22", "lounge Y -> ali talks", location("lounge", 30, 19), "conditions and explicit menu"),
         "ali_stall": ("npc", "ST-9/ST-22", "stall Q -> ali talks", location("stall", 21, 19), "explicit route and account result"),
@@ -355,6 +356,11 @@ def _opening(source):
         staging="紙角由茶杯壓住，鷺畫回程線後收筆。茶與傘不交凜。")
     source.add("ch1_t_egret_brief_revisit", "F01", (("egret", "妳剛剛是不是都沒在聽？拿到盤就從樓上出去，放進交接櫃，記得要拿回執。"),),
         binding="brief", when=flag("ch1_heard_brief"))
+    # 倉庫深處的儲物間（NE-613）。
+    source.add("ch1_t_dock_hook_pickup", "F02", (
+        ("label", "鉤子上綁著倉庫的單子：摔壞一箱貨，工具先扣著，賠完再領回去。"),
+        ("rin", "鉤子都被扣走了，他要拿什麼去賠？"),
+    ), binding="dock_hook", mode="animated")
     source.add("ch1_g10_disk_unclaimed", "F02", (("lamp", "欸，盤還在保險箱裡。"),),
         binding="disk_pickup", mode="radio", when=all_of(flag("ch1_flood_gate_open"), negate(flag("ledger_disk_obtained"))))
     source.add("ch1_g10_disk", "F02", (("rin", "上面是收帳人的徽章。"),

@@ -1,7 +1,8 @@
 {
- "description": "第二章「不被記名」（NE-583）：市集入口的聯絡員每講完一通電話就記一筆（依序寫進 flags），帳房門口就照筆數多幾個人等著。calls 是聯絡員拿起話筒說的話、cut 是被打斷時說的，hint 是她第一眼看到他時說的，scenes 依序是第一筆、第二筆她的反應；at 是門口的格子（腳踩的那一列）；進前室走到 x 時依有沒有被記名說一句。until 這個旗標成立後門口就不再加人。",
+ "description": "第二章「不被記名」（NE-583）：市集入口的聯絡員每講完一通電話就記一筆（依序寫進 flags），帳房門口就照筆數多幾個人等著。calls 是聯絡員拿起話筒說的話、cut 是被打斷時說的，hint 是她第一眼看到他時說的，scenes 依序是第一筆、第二筆她的反應；at 是門口的格子（腳踩的那一列）；進前室走到 x 時依有沒有被記名說一句。unseen：在 level 從 from 欄走到 to 欄都沒有人發現她，就寫 flag、說 scene，門口少一個人；門口少了人的時候說 door/fewer。until 這個旗標成立後門口就不再加人。",
  "flags": ["ch2_named_1", "ch2_named_2"],
  "report": {"level": "ch2_market_gate", "calls": ["ch2_b_call_1", "ch2_b_call_2"], "cut": "ch2_b_call_cut", "hint": "ch2_b_caller_seen", "scenes": ["ch2_b_named_1", "ch2_b_named_2"]},
+ "unseen": {"level": "ch2_loading", "from": 13, "to": 73, "flag": "ch2_loading_unseen", "scene": "ch2_c_unseen_done"},
  "door": {
   "level": "ch2_ledger_front",
   "enemy": "res://data/enemies/ch2_escort.tres",
@@ -9,6 +10,7 @@
   "x": 11,
   "named": "ch2_b_door_named",
   "quiet": "ch2_b_door_quiet",
+  "fewer": "ch2_b_door_fewer",
   "until": "ch2_yong_intro_seen"
  }
 }

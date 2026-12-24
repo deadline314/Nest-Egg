@@ -49,6 +49,7 @@ func run() -> void:
 	await _test_shootable_lamp()
 	await _test_live_cable()
 	await _test_conveyor()
+	await _test_belt_cargo()
 	await _test_decoy_radio()
 	await _test_crumbling_walkway()
 	await _test_hiding_spot()
@@ -65,10 +66,7 @@ func run() -> void:
 	_test_mechanic_placements()
 	await _test_hazard_avoidance()
 	await _test_steam_blocks_sight()
-	await _test_area_challenge()
-	await _test_unseen_challenge()
 	await _test_crate_cover()
-	await _test_timed_challenge()
 	await _test_staged_entrance()
 
 
@@ -846,7 +844,9 @@ func _test_live_cable() -> void:
 
 ## 輸送帶（NE-401）：站在上面的人被帶走、撞牆不穿；射馬達反轉、有冷卻、敵人打不轉；方向跟著檢查點。
 func _test_conveyor() -> void:
-	var belt_data := load(CONVEYOR_PATH) as ConveyorData
+	var belt_data := (load(CONVEYOR_PATH) as ConveyorData).duplicate() as ConveyorData
+	belt_data.speed = -absf(belt_data.speed)
+	belt_data.cargo = &""
 	check(belt_data != null and belt_data.validate().is_empty(), "the conveyor data is valid: %s" % [belt_data.validate() if belt_data != null else ["missing"]])
 	if belt_data == null:
 		return
@@ -896,6 +896,39 @@ func _test_conveyor() -> void:
 	await physics_frames(3)
 	check(absf(player.global_position.x - air_x) < 1.0, "a player in the air is not carried")
 	await end_level(level)
+
+
+## 夾在輸送帶上的單子（NE-613）：跟著帶子走、從底下繞回來；射馬達讓它往回走；追上就拿到，之後帶子空著轉。
+func _test_belt_cargo() -> void:
+	StoryItems.reset_run()
+	var level := await start_level(load("res://data/levels/ch4_factory_relay.tres") as LevelData)
+	for enemy in runner.get_tree().get_nodes_in_group(&"enemies"):
+		enemy.queue_free()
+	await physics_frames(3)
+	var belt := _find_all(level, Conveyor)[0] as Conveyor
+	var list := belt._cargo
+	check(is_instance_valid(list) and list.item.id == &"ch4_ward_list", "the ward list rides on the belt")
+	var from := list.global_position.x
+	await physics_frames(30)
+	check(list.global_position.x > from + 10.0, "it is carried away from the way in: %.0f -> %.0f" % [from, list.global_position.x])
+	belt._cargo_at = belt.length + 5.0
+	await physics_frames(2)
+	check(not list.visible and not list.monitoring, "under the belt it can be neither seen nor taken")
+	belt._cargo_at = belt.length + Conveyor.UNDER - 1.0
+	await physics_frames(4)
+	check(list.visible and list.global_position.x < belt.global_position.x + 8.0, "it comes round at the start again")
+	belt._cargo_at = belt.length * 0.5
+	belt.hurtbox.receive(DamageInfo.create(1, Combat.Team.PLAYER, &"test_player_shot"))
+	await physics_frames(2)
+	from = list.global_position.x
+	await physics_frames(20)
+	check(list.global_position.x < from, "with the motor shot it comes back")
+	level.player.global_position = list.global_position
+	level.player.velocity = Vector2.ZERO
+	await physics_frames(8)
+	check(StoryItems.owns(&"ch4_ward_list") and not is_instance_valid(belt._cargo), "catching up with it is enough to take it")
+	await end_level(level)
+	StoryItems.reset_run()
 
 
 ## 會塌的走道：站上去的那一片抖一下就掉、一路跑過去就不會掉；敵人站上去也一樣；空出來之後補回（有人在上方時先不補）；
@@ -2047,6 +2080,9 @@ func _test_mechanic_placements() -> void:
 		["res://data/levels/ch3_mezzanine.tres", "res://data/props/live_cable.tres", Vector2i(63, 35)],
 		["res://data/levels/ch4_factory_relay.tres", "res://data/props/conveyor.tres", Vector2i(13, 19)],
 		["res://data/levels/ch4_factory_relay.tres", "res://data/props/live_cable.tres", Vector2i(32, 19)],
+		["res://data/levels/ch4_factory_relay.tres", "res://data/story_items/ch4_ward_list.tres", Vector2i(14, 19)],
+		["res://data/levels/ch1_vault.tres", "res://data/story_items/ch1_dock_hook.tres", Vector2i(121, 48)],   # 開了儲物間才拿得到（NE-613）
+		["res://data/levels/ch3_mezzanine.tres", "res://data/story_items/ch3_blue_slippers.tres", Vector2i(34, 21)],
 		["res://data/levels/ch1_rooftop.tres", "res://data/props/crumbling_walkway.tres", Vector2i(16, 44)],
 		["res://data/levels/ch2_loading.tres", "res://data/props/hiding_spot.tres", Vector2i(7, 35)],
 		["res://data/levels/ch3_office_hall.tres", "res://data/props/latch_door.tres", Vector2i(32, 19)],
@@ -2059,12 +2095,12 @@ func _test_mechanic_placements() -> void:
 				var res: Resource = spawn["resource"]
 				found = found or (res.resource_path == entry[1] and spawn["cell"] == entry[2])
 		check(found, "%s has %s at %s" % [entry[0].get_file(), entry[1].get_file(), entry[2]])
-	# 第四章中繼區的組合（NE-407）：輸送帶反轉後把人送到馬達那一端，那一端要落在電纜積水裡。
+	# 第四章中繼區的組合（NE-407）：輸送帶把人送到馬達那一端，那一端要落在電纜積水裡。
 	var belt := load(CONVEYOR_PATH) as ConveyorData
 	var cable := load(CABLE_PATH) as LiveCableData
 	var belt_end := (13.0 + belt.length_tiles) * 16.0
 	var puddle_center := (32.0 + 0.5) * 16.0
-	check(absf(belt_end - puddle_center) < cable.water_width * 0.5 - 8.0, "the reversed belt delivers riders into the relay puddle: end %.0f, puddle %.0f±%.0f" % [belt_end, puddle_center, cable.water_width * 0.5])
+	check(absf(belt_end - puddle_center) < cable.water_width * 0.5 - 8.0, "the belt delivers riders into the relay puddle: end %.0f, puddle %.0f±%.0f" % [belt_end, puddle_center, cable.water_width * 0.5])
 
 
 ## 敵人避開通電的積水（NE-408）：預警與通電期間巡邏的敵人走到水邊就回頭、不會踩進去；水用完之後範圍撤掉。
@@ -2148,137 +2184,6 @@ func _test_steam_blocks_sight() -> void:
 	await end_level(level)
 
 
-## 區域可選小挑戰（NE-410）：只有環境機關的擊倒算數；達成給一次信用點、不會重複；進度跟著檢查點狀態。
-func _test_area_challenge() -> void:
-	var gate := load("res://data/levels/ch2_market_gate.tres") as LevelData
-	check(gate != null and gate.challenges.size() == 1 and gate.challenges[0].validate().is_empty(), "the market gate has one valid area challenge")
-	if gate != null and not gate.challenges.is_empty():
-		check(not gate.challenges[0].goal_for("en").is_empty() and not gate.challenges[0].goal_for("ja").is_empty(), "the challenge goal is available in all three languages")
-	var bad := AreaChallengeData.new()
-	check(bad.validate().size() >= 2, "a challenge without id, goal or translations is reported")
-	# 完成時的一句反應（ST-64）：三個正式挑戰都指向存在的場景；寫錯場景 id 會被回報。
-	for path in ["res://data/challenges/ch2_market_gate_environment.tres", "res://data/challenges/ch2_loading_unseen.tres", "res://data/challenges/ch4_factory_relay_timed.tres"]:
-		var real := load(path) as AreaChallengeData
-		check(real != null and real.done_scene != &"" and Story.has_scene(real.done_scene) and real.validate().is_empty(), "%s plays a one-line reaction when done" % path.get_file())
-	var missing_reaction := (load("res://data/challenges/ch2_market_gate_environment.tres") as AreaChallengeData).duplicate() as AreaChallengeData
-	missing_reaction.done_scene = &"no_such_scene"
-	check(missing_reaction.validate().size() == 1, "a reaction scene that does not exist is reported")
-
-	var challenge_data := AreaChallengeData.new()
-	challenge_data.id = &"test_environment"
-	challenge_data.target = 1
-	challenge_data.reward_credits = 25
-	challenge_data.goal = "測試"
-	challenge_data.localized_goals = {"en": "test", "ja": "テスト"}
-	var data := LevelData.new()
-	data.id = &"area_challenge_test"
-	data.layout_path = CABLE_MAP
-	data.legend = {"K": load(CABLE_PATH), "g": load(GRUNT_PATH)}
-	data.challenges = [challenge_data]
-	var level := await start_level(data)
-	var challenges := runner.get_tree().get_nodes_in_group(AreaChallenge.GROUP)
-	check(challenges.size() == 1, "the level spawns its area challenge")
-	var cables := _find_all(level, LiveCable)
-	var enemy: Enemy
-	for node in runner.get_tree().get_nodes_in_group(&"enemies"):
-		enemy = node as Enemy
-	if challenges.is_empty() or cables.is_empty() or enemy == null:
-		await end_level(level)
-		return
-	var challenge := challenges[0] as AreaChallenge
-	var player := level.player
-	player.set_physics_process(false)
-	player.global_position = enemy.global_position + Vector2(0.0, -400.0)
-	# 一般的擊倒不算。
-	var other := level._create_enemy(load(GRUNT_PATH) as EnemyData)
-	other.position = player.global_position + Vector2(200.0, 0.0)
-	level._entities.add_child(other)
-	await physics_frames(2)
-	other.health.take_damage(DamageInfo.create(999, Combat.Team.PLAYER, &"test_gun"))
-	await physics_frames(2)
-	check(challenge.progress == 0 and not challenge.done, "an ordinary kill does not count toward the challenge")
-	var credits_before := Progression.credits
-	enemy.set_physics_process(false)
-	enemy.health.setup(1, 0.0)
-	(cables[0] as LiveCable).hurtbox.receive(DamageInfo.create(1, Combat.Team.PLAYER, &"test_player_shot"))
-	await runner.get_tree().create_timer((load(CABLE_PATH) as LiveCableData).warning_seconds + 0.4).timeout
-	check(challenge.done and challenge.progress == 1, "a kill by the electrified water completes the challenge")
-	check(Progression.credits == credits_before + 25, "completing the challenge pays its reward once: %d -> %d" % [credits_before, Progression.credits])
-	check(not challenge.add_progress(1) and Progression.credits == credits_before + 25, "a finished challenge does not pay again")
-	var saved: Variant = challenge.capture_state()
-	challenge.restore_state({"progress": 0, "done": false})
-	check(not challenge.done, "restoring an earlier checkpoint rolls the challenge back")
-	challenge.restore_state(saved)
-	check(challenge.done and challenge.state_key() == "challenge@test_environment", "the challenge state round-trips under a stable key")
-	# 存檔的世界狀態清理（RunSnapshot）要收得下挑戰的物件狀態，不能讓比較出錯（NE-414）。
-	var cleaned := RunSnapshot._world(WorldState.capture(runner.get_tree()))
-	check(cleaned.get("challenge@test_environment") == {"progress": 1, "done": true, "failed": false}, "the run save keeps the challenge state: %s" % [cleaned.get("challenge@test_environment")])
-	var broken := RunSnapshot._world({"challenge@x": "bad", "gate@1,2": {"open": true}, "lamp@3,4": true})
-	check(broken["challenge@x"] == {"progress": 0, "done": false, "failed": false} and broken["gate@1,2"] == false and broken["lamp@3,4"] == true, "a damaged world state falls back to safe defaults: %s" % broken)
-	challenge.restore_state(cleaned["challenge@test_environment"])
-	check(challenge.done, "a saved challenge state restores after the save round-trip")
-	await end_level(level)
-
-
-## 「不被發現」挑戰（NE-411）：走到終點前沒被發現就完成；終點附近的敵人一進入戰鬥就失敗、不給獎勵；失敗跟著檢查點重置。
-func _test_unseen_challenge() -> void:
-	var loading := load("res://data/levels/ch2_loading.tres") as LevelData
-	check(loading != null and loading.challenges.size() == 1 and loading.challenges[0].kind == AreaChallengeData.Kind.UNSEEN_PASS and loading.challenges[0].validate().is_empty(), "the loading bay has a valid unseen-pass challenge")
-	var no_finish := AreaChallengeData.new()
-	no_finish.kind = AreaChallengeData.Kind.UNSEEN_PASS
-	check("".join(no_finish.validate()).contains("終點"), "an unseen-pass challenge without a finish cell is reported")
-	for spotted: bool in [false, true]:
-		var challenge_data := AreaChallengeData.new()
-		challenge_data.id = &"test_unseen"
-		challenge_data.kind = AreaChallengeData.Kind.UNSEEN_PASS
-		challenge_data.target = 1
-		challenge_data.reward_credits = 30
-		challenge_data.finish_cell_x = 20
-		challenge_data.start_cell_x = 1
-		challenge_data.goal = "測試"
-		challenge_data.localized_goals = {"en": "test", "ja": "テスト"}
-		var data := LevelData.new()
-		data.id = &"unseen_challenge_test"
-		data.layout_path = CABLE_MAP
-		data.legend = {"g": load(GRUNT_PATH)}
-		data.challenges = [challenge_data]
-		var level := await start_level(data)
-		var challenge := runner.get_tree().get_nodes_in_group(AreaChallenge.GROUP)[0] as AreaChallenge
-		var enemy: Enemy
-		for node in runner.get_tree().get_nodes_in_group(&"enemies"):
-			enemy = node as Enemy
-		var player := level.player
-		player.set_physics_process(false)
-		var credits_before := Progression.credits
-		player.global_position += Vector2(0.0, -200.0)
-		if spotted:
-			var entry := player.global_position
-			enemy.raise_alert(entry, 60.0)
-			player.global_position = Vector2(8.0, entry.y)
-			await runner.get_tree().create_timer(AreaChallenge.WATCH_EVERY * 2.0).timeout
-			check(not challenge.failed, "being seen before leaving the entrance does not count")
-			player.global_position = entry
-		await runner.get_tree().create_timer(AreaChallenge.WATCH_EVERY * 2.0).timeout
-		# 終點在敵人頭上：玩家從上方越過，地面的敵人看不到（高度差超過視野）。
-		player.global_position = Vector2(21.0 * 16.0, player.global_position.y - 200.0)
-		await runner.get_tree().create_timer(AreaChallenge.WATCH_EVERY * 2.0).timeout
-		if spotted:
-			check(challenge.failed and not challenge.done and Progression.credits == credits_before, "being spotted fails the challenge and pays nothing")
-			player.global_position = Vector2(8.0, player.global_position.y)
-			await physics_frames(3)
-			check(challenge.failed, "going back while someone is still after her does not restart it")
-			enemy._alert_left = 0.0
-			enemy.fsm.transition(StringName(enemy.data.relaxed_states[0]))
-			await physics_frames(2)
-			check(not challenge.failed and not challenge.done, "shaking them off and going back to the entrance restarts it")
-			challenge.fail()
-			challenge.restore_state({"progress": 0, "done": false, "failed": false})
-			check(not challenge.failed and challenge.is_physics_processing(), "an earlier checkpoint resets a failed challenge")
-		else:
-			check(challenge.done and Progression.credits == credits_before + 30, "reaching the finish unseen completes the challenge and pays once")
-		await end_level(level)
-
-
 ## 落地的貨箱當掩護（NE-415）：清掃兵跑到貨箱後面蹲下（身體判定剛好到箱頂、子彈打不到），冷卻好了站起來越過箱頂開槍；
 ## 玩家繞到同一側就離開掩體；貨箱被移除就不再登記。
 func _test_crate_cover() -> void:
@@ -2354,67 +2259,6 @@ func _test_crate_cover() -> void:
 	await physics_frames(2)
 	check(CoverSpots.is_empty(), "a removed crate no longer counts as cover")
 	await end_level(level)
-
-
-## 「限時抵達」挑戰（NE-418）：越過起點才開始倒數，頭頂出現倒數；時間內到終點就完成並給一次獎勵，時間到就失敗、不給獎勵；
-## 回到檢查點就回到還沒開始。
-func _test_timed_challenge() -> void:
-	var relay := load("res://data/levels/ch4_factory_relay.tres") as LevelData
-	check(relay != null and relay.challenges.size() == 1 and relay.challenges[0].kind == AreaChallengeData.Kind.TIMED_REACH and relay.challenges[0].validate().is_empty(),
-			"the chapter 4 relay has a valid timed challenge")
-	var backwards := AreaChallengeData.new()
-	backwards.kind = AreaChallengeData.Kind.TIMED_REACH
-	backwards.start_cell_x = 20
-	backwards.finish_cell_x = 10
-	check("".join(backwards.validate()).contains("起點"), "a timed challenge whose finish is not past its start is reported")
-	for in_time: bool in [true, false]:
-		var challenge_data := AreaChallengeData.new()
-		challenge_data.id = &"test_timed"
-		challenge_data.kind = AreaChallengeData.Kind.TIMED_REACH
-		challenge_data.reward_credits = 20
-		challenge_data.start_cell_x = 6
-		challenge_data.finish_cell_x = 24
-		challenge_data.time_limit = 5.0
-		challenge_data.goal = "測試"
-		challenge_data.localized_goals = {"en": "test", "ja": "テスト"}
-		var data := LevelData.new()
-		data.id = &"timed_challenge_test"
-		data.layout_path = SUSPENDED_MAP
-		data.challenges = [challenge_data]
-		var level := await start_level(data)
-		var challenge := runner.get_tree().get_nodes_in_group(AreaChallenge.GROUP)[0] as AreaChallenge
-		var player := level.player
-		player.set_physics_process(false)
-		var credits_before := Progression.credits
-		var y := player.global_position.y
-		player.global_position = Vector2(3.0 * 16.0, y)
-		await physics_frames(10)
-		check(challenge.time_left < 0.0 and challenge._clock == null, "the clock does not run before the start line")
-		player.global_position = Vector2(8.0 * 16.0, y)
-		await physics_frames(3)
-		check(challenge.time_left > 4.5 and challenge.time_left <= 5.0 and challenge._clock != null and challenge._clock.text.contains("5"),
-				"crossing the start line starts the countdown above the player (%.2f s, %s)" % [challenge.time_left, challenge._clock.text if challenge._clock != null else "no clock"])
-		if in_time:
-			player.global_position = Vector2(25.0 * 16.0, y)
-			await physics_frames(3)
-			check(challenge.done and Progression.credits == credits_before + 20, "reaching the finish in time completes the challenge and pays once")
-			await physics_frames(2)
-			check(challenge._clock == null, "the clock is removed once the challenge is done")
-		else:
-			await runner.get_tree().create_timer(challenge_data.time_limit + 0.3).timeout
-			player.global_position = Vector2(25.0 * 16.0, y)
-			await physics_frames(3)
-			check(challenge.failed and not challenge.done and Progression.credits == credits_before and challenge._clock == null,
-					"running out of time fails the challenge, pays nothing and removes the clock")
-			player.global_position = Vector2(3.0 * 16.0, y)
-			await physics_frames(3)
-			player.global_position = Vector2(8.0 * 16.0, y)
-			await physics_frames(3)
-			check(not challenge.failed and challenge.time_left > 4.5, "walking back behind the start line starts a new run")
-			challenge.fail()
-			challenge.restore_state({"progress": 0, "done": false, "failed": false})
-			check(not challenge.failed and challenge.time_left < 0.0 and challenge.is_physics_processing(), "an earlier checkpoint resets the timer to not started")
-		await end_level(level)
 
 
 ## 劇情旗標成立後才登場的敵人（NE-457）：第四章裝卸帶的擲彈兵在清掃示範完成之前不在；示範在這一趟完成、

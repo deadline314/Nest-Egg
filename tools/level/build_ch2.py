@@ -560,10 +560,9 @@ def build_market_gate():
     a = kit._v2_area(_build_market_gate_v1())
     a.backdrop = MARKET_BACKDROP
     a.daytime = True
-    # 斷電纜（NE-405）與「只用環境擊倒」挑戰（NE-410）。
+    # 斷電纜（NE-405）。
     a.put(40, 35, MECH_LIVE_CABLE)
     a.put(65, 35, MECH_LIVE_CABLE_QUIET)   # 「射斷電纜」只在第一條（第 40 欄）講一次（NE-462）
-    a.challenges = ['res://data/challenges/ch2_market_gate_environment.tres']
     a.put(38, 35, 'x')   # 聯絡員前面的貨箱（掩護）；打破會掉一點零錢
     # 不被記名（NE-583）：看到第一個聯絡員之前先說他在做什麼；第二個聯絡員前面有一只丟得出去的木箱。
     a.trigger(27, 'ch2_b_caller_seen')
@@ -608,7 +607,7 @@ def build_loading():
     # 裝卸間（第 104 欄起，有天花板的室內）原本沒有室內牆，背後一片黑；換成倉庫的機庫牆（NE-462）。
     a.interior_zones = [(0, None), (104, 'hangar_wall')]
     a.hole_zones = [(0, 0.22), (104, 0.0)]   # 裝卸間的牆是完整的室內牆，不鏤空
-    # 門簾凹室（NE-426）、吊掛貨箱（NE-405）、可射暗的燈（NE-399）與「不被發現」挑戰（NE-411）。
+    # 門簾凹室（NE-426）、吊掛貨箱（NE-405）、可射暗的燈（NE-399）。一路沒被看到，帳房門口就少一個人（data/named_watch/ch2.json，NE-613）。
     # 這裡留下的東西（BG-140）：棚下晾著港邊收來的漁網；裝卸間裡一台電池被拆走的堆高機、垂著的吊鏈。
     a.prop('night_harbor__fishing_nets_pile', 23, y=35)
     a.prop('dock_warehouse__hoist_chain', 117, y=26)
@@ -622,7 +621,6 @@ def build_loading():
     kit.RES['⇉'] = 'res://data/weapon_grants/ch2_shotgun.tres'
     a.put(12, 35, '⇉')
     a.level_options = {'shootable_lamps': 'true', 'collector_round': 'res://data/collector_round/loading.json'}
-    a.challenges = ['res://data/challenges/ch2_loading_unseen.tres']
     a.features.update(loop='下層貨道、雨棚上層與公眾攤道雨棚成環', reward='電線橋上方第 20 列信用點：空中再躍',
                       vertical='地面、雨棚與高處三層')
     return a

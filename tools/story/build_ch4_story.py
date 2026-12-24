@@ -111,8 +111,8 @@ def _living(source, dispatch):
     source.add("ch4_t_nurse_signed", "02", (
         ("shift_nurse", "妳可以進去了。她如果沒有馬上回答，妳就再等她一下。"),
     ), when=flag(SIGNED), mode="animated")
-    # 接線廊限時挑戰完成時燈的一句（ST-64）。
-    source.add("ch4_c_timed_done", "08", (("lamp", "只差幾秒就來不及了欸！妳下次不要這樣嚇我，拜託。"),), mode="radio")
+    # 從輸送帶上拿到病房的單子（NE-613）；拿到以後怎麼處理由 NE-614 接。
+    source.add("ch4_t_list_pickup", "08", (("rin", "這是病房的單子，怎麼會丟在這裡？"),), mode="animated")
     dispatch["lost_box"] = ["ch4_t_lost_box"]
     source.add("ch4_t_lost_box", "07", (
         ("label", "失物招領箱裡有一隻左手手套、一副耳機，還有一張寫著「明天見」的電影票根。"),

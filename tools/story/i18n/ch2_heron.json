@@ -1587,10 +1587,6 @@
   "ja": "あの子の父親、起きたの。最初の一言が、晩飯なに、だって。",
   "en": "He's awake. First thing out of his mouth was what's for dinner."
  },
- "妳連一槍都沒開欸。那個巡帳員醒來之後，報告是要怎麼寫啊。": {
-  "ja": "一発も撃ってないよ。あの見回り、起きたらなんて報告書書くんだろ。",
-  "en": "You didn't fire a single shot. What's that guard going to put in his report when he wakes up?"
- },
  "呼。……我可以呼吸了嗎？": {
   "ja": "ふう。……もう息していい？",
   "en": "Phew. ...Can I breathe now?"
@@ -2382,5 +2378,9 @@
  "妳拿幾張影印的紙來，就想叫我不要收錢？": {
   "ja": "写しを何枚か持ってきて、金を取るなってか？",
   "en": "You bring me a few photocopies and tell me not to collect?"
+ },
+ "門口的人比我想的少，他們應該不知道我是走貨道過來的。": {
+  "ja": "入口の人数、思ったより少ない。荷物用の通路から来たの、気づかれてないみたい。",
+  "en": "Fewer people at the door than I expected. They must not know I came through the lane."
  }
 }

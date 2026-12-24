@@ -211,7 +211,7 @@ func _draw_lamp() -> void:
 		_lamp.draw_circle(Vector2.ZERO, 1.7, Color("15181d"))
 		_lamp.draw_circle(Vector2.ZERO, 1.2, Color("3a342c"))
 		return
-	_lamp.draw_texture_rect(LightKit.soft_texture(), Rect2(-15.0, -15.0, 30.0, 30.0), false, Color(LAMP_LIT, 0.2))
+	_lamp.draw_texture_rect(LightKit.soft_texture(), Rect2(-32.0, -32.0, 64.0, 64.0), false, Color(LAMP_LIT, 0.13))
 	_lamp.draw_circle(Vector2.ZERO, 1.7, LAMP_LIT.darkened(0.25))
 	_lamp.draw_circle(Vector2(0.0, -0.2), 1.1, LAMP_LIT.lightened(0.45))
 

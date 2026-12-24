@@ -21,6 +21,7 @@ import ch6_home_papers  # noqa: E402
 import ch6_lamp_bed  # noqa: E402
 import ch6_shen_call  # noqa: E402
 import ch6_su_hat  # noqa: E402
+import ch6_song_story  # noqa: E402
 from ch6_studio_trial import PEOPLE  # noqa: E402
 from ch6_studio_trial_story import add_studio_trial  # noqa: E402
 import ch6_plaza_speaker  # noqa: E402
@@ -111,10 +112,12 @@ def build_spec():
     ch6_b10_line.add_b10_line(source, dispatch)
     ch6_lamp_bed.add_lamp_bed(source, dispatch)
     ch6_su_hat.add_su_hat(source, dispatch)
+    ch6_song_story.add_thorn_hints(source, dispatch)
     return ChapterSpec(CHAPTER_INFO, source, "ch6", dispatch, {**POINTS, **ch6_shen_call.POINTS},
-                       flag_defaults={**ch6_roof_story.FLAG_DEFAULTS, **ch6_bath_care.FLAG_DEFAULTS, **ch6_home_papers.FLAG_DEFAULTS},
-                       derived_flags={**ch6_roof_story.DERIVED, **ch6_bath_care.DERIVED, **ch6_home_papers.DERIVED},
-                       restoration_counter=ch6_home_papers.DEATHS)
+                       flag_defaults={**ch6_roof_story.FLAG_DEFAULTS, **ch6_bath_care.FLAG_DEFAULTS, **ch6_home_papers.FLAG_DEFAULTS, **ch6_song_story.FLAG_DEFAULTS},
+                       derived_flags={**ch6_roof_story.DERIVED, **ch6_bath_care.DERIVED, **ch6_home_papers.DERIVED, **ch6_song_story.DERIVED},
+                       restoration_counter=ch6_home_papers.DEATHS,
+                       respawn_scenes=ch6_song_story.RESPAWN, cause_counters={ch6_song_story.CAUSE: ch6_song_story.LOSSES})
 
 
 if __name__ == "__main__":

@@ -2118,6 +2118,104 @@
           }
         ]
       }
+    },
+    {
+      "id": "ch6_t_yard_rigger",
+      "source": "res://data/story/ch6_unmooring.json",
+      "npc": "res://data/npcs/ch6_yard_rigger.tres",
+      "levels": [
+        "res://data/levels/ch6_broadcast_outside.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "mode": "animated",
+        "then": "",
+        "when": {
+          "not": {
+            "flag": "ch6_yard_rigger_met",
+            "equals": true
+          }
+        },
+        "operations": [
+          {
+            "kind": "flag",
+            "id": "ch6_yard_rigger_met",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ch6_t_request_book",
+      "source": "res://data/story/ch6_unmooring.json",
+      "npc": "res://data/npcs/ch6_request_book.tres",
+      "levels": [
+        "res://data/levels/ch6_recording_booth.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "mode": "animated",
+        "then": "",
+        "when": {
+          "not": {
+            "flag": "ch6_song_slip_taken",
+            "equals": true
+          }
+        },
+        "operations": [
+          {
+            "kind": "item_acquire",
+            "id": "ch6_song_request"
+          },
+          {
+            "kind": "flag",
+            "id": "ch6_song_slip_taken",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ch6_t_song_console_placed",
+      "source": "res://data/story/ch6_unmooring.json",
+      "npc": "res://data/npcs/ch6_song_console_place.tres",
+      "levels": [
+        "res://data/levels/ch6_recording_booth.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "mode": "animated",
+        "then": "",
+        "when": {
+          "all": [
+            {
+              "flag": "ch6_song_slip_taken",
+              "equals": true
+            },
+            {
+              "not": {
+                "flag": "ch6_roof_song",
+                "equals": true
+              }
+            }
+          ]
+        },
+        "operations": [
+          {
+            "kind": "item_transfer",
+            "id": "ch6_song_request",
+            "destination": "ch6_song_console"
+          },
+          {
+            "kind": "flag",
+            "id": "ch6_roof_song",
+            "value": true
+          }
+        ]
+      }
     }
   ]
 }

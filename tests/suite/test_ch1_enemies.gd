@@ -192,7 +192,7 @@ func _test_boss_combat_notices() -> void:
 		warden._phase_shift_enter()
 		reclaimer._phase_shift_enter()
 		EventBus.toast_requested.disconnect(record)
-		var expected := {"zh": "發橙光的地方", "ja": "橙色に光る所", "en": "glowing orange parts"}
+		var expected := {"zh": "裝甲打不穿", "ja": "装甲で弾かれる", "en": "armor's stopping it"}
 		check(notices.size() == 3 and notices[0].contains(expected[language]),
 				"%s emits a usable armor hint exactly once" % language)
 		check(notices.size() == 3 and notices[1].begins_with(warden.data.display_name_for(language))
@@ -226,13 +226,13 @@ func _test_boss_display_language() -> void:
 	check(BossPattern.phase_message_for(watchdog.phases[1], "en").contains("shoulder missiles")
 			and BossPattern.phase_message_for(watchdog.phases[2], "ja").contains("鎖が切れた"),
 			"the two watchdog transitions explain their new attacks in the active language")
-	check(BossPattern.phase_message_for(janus.phases[1], "en").contains("rewinds")
+	check(BossPattern.phase_message_for(janus.phases[1], "en").contains("rewind")
 			and BossPattern.phase_message_for(janus.phases[1], "ja").contains("巻き戻"),
 			"the gatekeeper's second stage names its new rewind scan in the active language")
 	var yong := BossPattern.load_for(&"yong")
-	check(BossPattern.phase_message_for(yong.phase_list("subdue")[0], "en").contains("orange latch")
-			and BossPattern.phase_message_for(yong.phase_list("disarmed")[0], "ja").contains("蓄電カートリッジ"),
-			"both of Yong's subdue stages describe the actual interaction")
+	check(BossPattern.phase_message_for(yong.phase_list("subdue")[0], "en").contains("latch")
+			and BossPattern.phase_message_for(yong.phase_list("disarmed")[0], "ja").contains("棍が落ちた"),
+			"both of Yong's subdue stages say what just happened")
 	check(BossPattern.phase_message_for(watchdog.phases[0], "en").is_empty()
 			and BossPattern.phase_message_for(watchdog.phases[1], "zh") == watchdog.phases[1]["enter_toast"],
 			"quiet phases stay quiet and Traditional Chinese keeps the authored warning")

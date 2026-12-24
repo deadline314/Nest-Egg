@@ -134,11 +134,15 @@ func run() -> void:
 	player.global_position = Vector2(112.0 * TILE, floor_y)
 	player.velocity = Vector2.ZERO
 	await wait(0.3)
+	capture("NE-613-hook")
 	Input.action_press(&"move_right")
-	await wait(0.9)
+	await wait(1.2)
 	Input.action_release(&"move_right")
 	await wait(0.5)
 	capture("NE-473-puzzle-5-cache")
+	if not StoryItems.owns(&"ch1_dock_hook"):
+		failures += 1
+		push_error("[PuzzleRoomScenario] 儲物間裡應該拿得到被扣下來的手鉤")
 	print("PUZZLE cache: med injectors %d -> %d" % [cells_before, player.consumables.count(&"med_injector")])
 	if player.consumables.count(&"med_injector") <= cells_before:
 		failures += 1

@@ -118,7 +118,7 @@ func _area(data: LevelData, layout: LevelLayout) -> Dictionary:
 			"width": w, "enemies": 0, "enemy_kinds": {}, "boss": not layout.boss_spawn.is_empty(), "locked_fights": 0, "npcs": 0, "objects": 0,
 			"shops": 0, "credits": 0, "elevated_credits": 0, "pickups": 0, "secret_walls": 0,
 			"ladders": 0, "lifts": 0, "exits": 0, "locked_exits": 0, "mechanisms": {}, "hazards": {}, "stealth": [],
-			"timed": [], "challenges": [], "training": 0}
+			"timed": [], "training": 0}
 	# 每欄一份標記，給「只有戰鬥的畫面」用。
 	var credit_cells: Array[Vector2i] = []
 	var enemy_cols := PackedByteArray()
@@ -221,9 +221,6 @@ func _area(data: LevelData, layout: LevelLayout) -> Dictionary:
 		(area["stealth"] as Array).append("避開遭遇")
 	if data.traversal_trial != null:
 		(area["timed"] as Array).append("移動試煉")
-	for challenge: AreaChallengeData in data.challenges:
-		if challenge != null:
-			(area["challenges"] as Array).append(AreaChallengeData.Kind.keys()[challenge.kind])
 	# 嚴格版：只看會互動的東西，不把上下兩層的地形當成另一種玩法。
 	area["strict_combat_screens"] = _combat_screens(enemy_cols, other_cols.duplicate())
 	area["screens"] = ceili(w / float(SCREEN_TILES))
@@ -312,11 +309,11 @@ func _kinds(a: Dictionary) -> PackedStringArray:
 		kinds.append("移動／高低差")
 	if not (a["mechanisms"] as Dictionary).is_empty() or not (a["hazards"] as Dictionary).is_empty():
 		kinds.append("機關或危險地形")
-	if not (a["stealth"] as Array).is_empty() or (a["challenges"] as Array).has("UNSEEN_PASS"):
+	if not (a["stealth"] as Array).is_empty():
 		kinds.append("潛行／繞路")
 	if not (a["timed"] as Array).is_empty():
 		kinds.append("追逐／限時")
-	if a["secret_walls"] > 0 or a["elevated_credits"] > 0 or a["climb_credits"] > 0 or not (a["challenges"] as Array).is_empty():
+	if a["secret_walls"] > 0 or a["elevated_credits"] > 0 or a["climb_credits"] > 0:
 		kinds.append("秘密／可選")
 	if a["npcs"] > 0 or a["objects"] > 0:
 		kinds.append("對話／調查")
@@ -486,8 +483,6 @@ func _markdown(chapters: Array[Dictionary]) -> String:
 				secret.append("要空中再躍的信用點×%d" % a["elevated_credits"])
 			if a["climb_credits"] > 0:
 				secret.append("要爬上去的信用點×%d" % a["climb_credits"])
-			for c: String in a["challenges"]:
-				secret.append({"ENVIRONMENT_KILLS": "挑戰：環境擊倒", "UNSEEN_PASS": "挑戰：不被發現"}.get(c, c))
 			var kinds := ", ".join(a["kinds"]) if not (a["kinds"] as PackedStringArray).is_empty() else ("**只有戰鬥**" if a["enemies"] > 0 else "只有走路")
 			for run: Dictionary in a["combat_screens"]:
 				kinds += "；第 %d–%d 欄連續 %d 個畫面只有戰鬥" % [run["from"], run["to"], run["screens"]]

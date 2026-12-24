@@ -5,6 +5,7 @@ extends RefCounted
 ##   場景的 variants：[{ "min_deaths": N, "lines": [...] }]，累計死亡達到 N 次時改用這組台詞（取達到的最高一組）。
 ##   章節的 death_notes：[{ "min_deaths": N, "text": "..." }]，死亡畫面多一行小字（取達到的最高一則）。
 ##   章節的 respawn_scenes：[{ "scene": id, "min_deaths": N, "max_deaths": M（可選）, "repeat": bool }]，死亡重生後（在復原點）播出的通訊。
+##     counter（可選）：次數改看這個旗標，不看累計死亡（章節的 cause_counters 記每個對手贏過幾次）；when（可選）：還要成立的條件。
 ##   章節的 death_scenes：死亡「之後、重生之前」要播的特殊過場（第一次死亡的診間）。依資料順序取第一個符合的，所以特殊場景排在前面：
 ##     { "scene": id, "min_deaths": N（預設 1）, "cause": 死因（可選）, "unless_flag": 旗標（已設就不播）, "requires_flag": 旗標（沒設就不播）,
 ##       "free": true（不扣復原費）, "register_checkpoint": true（播完在最近的電話亭登記復原點） }
@@ -69,12 +70,15 @@ static func pick_note(notes: Array, deaths: int) -> String:
 
 
 ## 這個次數下要播的重生通訊（依資料順序）。max_deaths（可選）讓前幾次與之後幾次用不同的句子。
-static func eligible_respawns(entries: Array, deaths: int) -> Array[Dictionary]:
+static func eligible_respawns(entries: Array, deaths: int, count_of := Callable(), holds := Callable()) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	for entry: Variant in entries:
-		if typeof(entry) == TYPE_DICTIONARY and threshold(entry) >= 1 and threshold(entry) <= deaths \
-				and deaths <= max_deaths(entry) and not str((entry as Dictionary).get("scene", "")).is_empty():
-			result.append(entry)
+		if typeof(entry) != TYPE_DICTIONARY or threshold(entry) < 1 or str((entry as Dictionary).get("scene", "")).is_empty():
+			continue
+		var data := entry as Dictionary
+		var count := int(count_of.call(str(data["counter"]))) if data.has("counter") and count_of.is_valid() else deaths
+		if threshold(data) <= count and count <= max_deaths(data) and (not data.has("when") or not holds.is_valid() or bool(holds.call(data["when"]))):
+			result.append(data)
 	return result
 
 

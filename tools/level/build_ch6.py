@@ -12,6 +12,7 @@ import ch6_plaza_queue as queue
 import ch6_relay_water as water
 import ch6_rain_route as rain
 import ch6_studio_trial as studio
+import ch6_thorn_hints as hints
 import ch6_ward_night as ward
 from npc_prompt_translations import TRANSLATIONS
 from portal_translations import LOCKS, PROMPTS
@@ -74,6 +75,7 @@ OBJECTS = (
     *home.OBJECTS,
     *b10.OBJECTS,
     *ward.OBJECTS,
+    *hints.OBJECTS,
 )
 POINTS = {name: (room, x, row) for _, name, _, room, x, row, _ in OBJECTS}
 THEMES = {
@@ -144,6 +146,7 @@ def configure():
         kit.NPCS[key].update(home.STATES.get(name, {}))
         kit.NPCS[key].update(b10.STATES.get(name, {}))
         kit.NPCS[key].update(ward.STATES.get(name, {}))
+        kit.NPCS[key].update(hints.STATES.get(name, {}))
         kit.RES[glyph] = f"res://data/npcs/{key}.tres"
     return queue.register(kit, PREFIX)
 
@@ -227,7 +230,6 @@ def roof():
     room.block(22, 26, 19, 19)
     room.region(22, 26, 19, 19, "steel_plate")       # 天線座是鋼板墊座
     room.prop("broadcast_roof__guy_mast", 23, y=18, support="ground")
-    room.prop("broadcast_roof__lightning_mast", 26, y=18, support="ground")
     room.prop("broadcast_roof__magnet_coil", 28)          # 天線節點：磁吸引雷（NE-560）
     # 中段檢修通道：棘守在維修台（發電機組）旁；低處是乾踏板，上面一條側道。
     room.platform(31, 34, 18)
@@ -358,6 +360,8 @@ def main():
     rain.extend_yard(yard)
     studio.extend_booth(booth)
     control.extend_booth(booth)
+    hints.dress_yard(yard)
+    hints.dress_booth(booth)
     areas = [plaza(people), overpass(), yard, booth, rain.rain_alley(kit, GROUND), rain.porch(kit, GROUND), roof(),
              home.pawnshop(kit), home.bathroom(kit), ward.reception(kit, GROUND)]
     for area in areas:

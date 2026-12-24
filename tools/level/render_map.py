@@ -46,7 +46,7 @@ def kind_of(path):
         return 'secret'
     if 'credits' in path or '/items/' in path or '/consumables/' in path or '/weapons/' in path:
         return 'pickup'
-    if '/props/' in path or '/encounters/' in path or '/challenges/' in path or '/throwables/' in path:
+    if '/props/' in path or '/encounters/' in path or '/throwables/' in path:
         return 'mechanism'
     return 'other'
 

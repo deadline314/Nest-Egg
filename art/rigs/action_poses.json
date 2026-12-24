@@ -5798,6 +5798,98 @@
         }
       ]
     },
+    "thorn.wince": {
+      "duration": 0.24,
+      "skip_ik": true,
+      "blend": 40,
+      "sharpness": 45,
+      "keys": [
+        {
+          "t": 0,
+          "bones": {
+            "leg_front_upper": -1.442,
+            "leg_front_lower": 1.747,
+            "foot_front": -0.305,
+            "leg_back_upper": -0.115,
+            "leg_back_lower": 1.843,
+            "foot_back": -0.308,
+            "chest": 0.32,
+            "neck": 0.048,
+            "head": 0.072,
+            "arm_front_upper": -0.191,
+            "arm_front_lower": -1.536,
+            "arm_back_upper": -0.15,
+            "arm_back_lower": -0.4,
+            "mast": 0.15
+          },
+          "hip_y": 12.9,
+          "hip_x": -0.6
+        },
+        {
+          "t": 0.2,
+          "bones": {
+            "leg_front_upper": -1.442,
+            "leg_front_lower": 1.747,
+            "foot_front": -0.305,
+            "leg_back_upper": -0.115,
+            "leg_back_lower": 1.843,
+            "foot_back": -0.308,
+            "chest": -0.02,
+            "neck": -0.112,
+            "head": -0.228,
+            "arm_front_upper": 0.309,
+            "arm_front_lower": -1.186,
+            "arm_back_upper": 0.3,
+            "arm_back_lower": -0.4,
+            "mast": 0.31
+          },
+          "hip_y": 12.5,
+          "hip_x": 1.6
+        },
+        {
+          "t": 0.55,
+          "bones": {
+            "leg_front_upper": -1.442,
+            "leg_front_lower": 1.747,
+            "foot_front": -0.305,
+            "leg_back_upper": -0.115,
+            "leg_back_lower": 1.843,
+            "foot_back": -0.308,
+            "chest": 0.62,
+            "neck": 0.248,
+            "head": 0.412,
+            "arm_front_upper": -0.541,
+            "arm_front_lower": -1.886,
+            "arm_back_upper": -0.65,
+            "arm_back_lower": -1.2,
+            "mast": 0.05
+          },
+          "hip_y": 14.3,
+          "hip_x": 0.0
+        },
+        {
+          "t": 1,
+          "bones": {
+            "leg_front_upper": -1.442,
+            "leg_front_lower": 1.747,
+            "foot_front": -0.305,
+            "leg_back_upper": -0.115,
+            "leg_back_lower": 1.843,
+            "foot_back": -0.308,
+            "chest": 0.32,
+            "neck": 0.048,
+            "head": 0.072,
+            "arm_front_upper": -0.191,
+            "arm_front_lower": -1.536,
+            "arm_back_upper": -0.15,
+            "arm_back_lower": -0.4,
+            "mast": 0.15
+          },
+          "hip_y": 12.9,
+          "hip_x": -0.6
+        }
+      ]
+    },
     "thorn.shock": {
       "duration": 2.2,
       "skip_ik": true,

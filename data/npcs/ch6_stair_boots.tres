@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/npc_data.gd" id="1_npc_data"]
+[ext_resource type="Script" path="res://data/scripts/npc_talk.gd" id="2_npc_talk"]
+
+[sub_resource type="Resource" id="Resource_0"]
+script = ExtResource("2_npc_talk")
+scene = &"ch6_dispatch_stair_boots"
+
+[resource]
+script = ExtResource("1_npc_data")
+id = &"ch6_stair_boots"
+display_name = "門邊的掛鉤"
+speaker = "label"
+rig_id = ""
+kind = 1
+loop = &""
+facing = 1
+prompt = "{interact} 看門邊的掛鉤"
+localized_prompts = Dictionary[String, String]({"en": "{interact} Look at the hooks by the door", "ja": "{interact} ドア横のフックを見る"})
+talks = Array[ExtResource("2_npc_talk")]([SubResource("Resource_0")])

@@ -578,6 +578,7 @@ def build_pump():
     a.trigger(7, "ch3_b_c02_upper_route")
     a.put(37, 35, DECOY_RADIO)   # 誘餌收音機（NE-406）：引開下槽的巡檢，再從上橋繞過
     # 第三章的維修切割光束（玩法線 NE-433）：上橋的維修推車，乾的那一層，排水前就拿得到。字元只在這裡用（MAP_GLYPHS.md）。
+    kit.RES['⚘'] = 'res://data/story_items/ch3_blue_slippers.tres'
     kit.RES['⥤'] = 'res://data/weapon_grants/ch3_laser.tres'
     a.put(40, 28, '⥤')
     # 排水輪與油壓柱的電從這裡出來（BG-140）——泵室的總配電盤，指示燈還亮著，
@@ -644,7 +645,7 @@ def _storeroom_puzzle(a):
     a.put(27, 21, STOREROOM_DOOR)       # 門口的電磁鎖門：有電鎖著、斷電就開（逃生門常見的斷電即開）
     a.put(30, 21, STOREROOM_CABINET)    # 備品櫃的開關
     a.put(33, 21, STOREROOM_CABINET_DOOR)
-    a.put(34, 21, 'i')                  # 櫃裡的醫療針（第三章沒有收支比例的檢查；和第一章的儲物間同一種獎勵）
+    a.put(34, 21, '⚘')                  # 晴岸的林小姐以前換鞋放在這裡的藍白拖（NE-613）
     a.puzzle_rooms = ['res://data/puzzles/ch3_mezz_storeroom.tres']
     # 備品室的燈：拉開櫃門之前是暗的，之後一直亮著，從夾層地面看得到天花板上多了一格亮窗。
     a.fixed_lamps({(31, 18): 'tube_batten'}, glow=0.6, energy=0.8, flag='ch3_mezz_storeroom_open')

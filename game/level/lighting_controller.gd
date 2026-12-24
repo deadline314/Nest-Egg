@@ -44,6 +44,7 @@ var _flash_decay := 0.0
 var _lightning_gap := 0.0
 var _near_gap := 0.0
 var _bolt := LightningBolt.new()
+var _bolt_reach := 1.0
 var _bolt_time := -1.0
 var _lightning_rng := RandomNumberGenerator.new()
 ## 最近一次對外宣告的區段 id（環境音與背景音樂靠 EventBus.zone_changed 切換）。
@@ -187,11 +188,14 @@ func flash_level() -> float:
 ## （環境光有上限、輪廓光從天空那一側打來）。雷聲依距離延遲，太遠的聽不到。
 ## 距離上次閃電太近（或近閃距離上次近閃太近）時回傳 false，什麼都不做。「減少閃光」時一律是單峰、較暗的遠閃。
 ## 第六章屋頂的落雷由頭目戰呼叫 strike(LightningBolt.Kind.NEAR)，間隔與上限照樣適用。
-func strike(kind: LightningBolt.Kind = LightningBolt.Kind.FAR) -> bool:
-	if _lightning_gap > 0.0 or (kind == LightningBolt.Kind.NEAR and _near_gap > 0.0):
+## gap：和上次閃電至少隔幾秒。停電後只剩閃電照得到人的那一段可以比天氣密，但只准遠閃。reach：天空亮的範圍與亮度的倍數。
+func strike(kind: LightningBolt.Kind = LightningBolt.Kind.FAR, gap := LIGHTNING_MIN_GAP, reach := 1.0) -> bool:
+	var since := LIGHTNING_MIN_GAP - _lightning_gap
+	if (_lightning_gap > 0.0 and (kind == LightningBolt.Kind.NEAR or since < gap)) or (kind == LightningBolt.Kind.NEAR and _near_gap > 0.0):
 		return false
 	_bolt.plan(_lightning_rng, kind, Settings.get_reduce_flashes())
 	_bolt_time = 0.0
+	_bolt_reach = reach
 	_lightning_gap = LIGHTNING_MIN_GAP
 	if _bolt.kind == LightningBolt.Kind.NEAR:
 		_near_gap = NEAR_LIGHTNING_MIN_GAP
@@ -339,7 +343,7 @@ func _apply() -> void:
 			_background.call(&"set_window_level", current.lamp_power)
 			_background.call(&"set_haze_color", current.fog_color)
 		if _background.has_method(&"set_lightning"):
-			_background.call(&"set_lightning", lightning_level(), _bolt.sky_x)
+			_background.call(&"set_lightning", lightning_level(), _bolt.sky_x, _bolt_reach)
 	if is_instance_valid(facade_haze):
 		facade_haze.set_tint(current.fog_color)
 	if is_instance_valid(_fog):

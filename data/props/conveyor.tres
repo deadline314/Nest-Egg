@@ -9,5 +9,6 @@ display_name = "輸送帶"
 hint = "輸送帶的馬達可以射。"
 localized_hints = Dictionary[String, String]({"en": "Shoot the belt motor.", "ja": "ベルトのモーターは撃てる。"})
 length_tiles = 18
-speed = -55.0
+speed = 60.0
+cargo = &"ch4_ward_list"
 reverse_cooldown = 1.0

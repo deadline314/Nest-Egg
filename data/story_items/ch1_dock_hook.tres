@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="StoryItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/story_item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"ch1_dock_hook"
+display_name = "搬貨的手鉤"
+description = "碼頭工人搬箱子用的鐵鉤。木柄磨得很亮，纏著黃綠色的反光膠帶。"
+color = Color(1.0, 0.76, 0.29, 1.0)
+category = 0
+order = 36
+play_scene = &"ch1_t_dock_hook_pickup"
+trigger = 3
+icon = "dock_hook"

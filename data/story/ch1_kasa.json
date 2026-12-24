@@ -2094,6 +2094,26 @@
    },
    "then": "ch1_hub_brief"
   },
+  "ch1_t_dock_hook_pickup": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "鉤子上綁著倉庫的單子：摔壞一箱貨，工具先扣著，賠完再領回去。",
+     "ja": "鉤に倉庫の札が結んである。「荷を一箱破損。弁償が済むまで道具は預かる」",
+     "en": "A warehouse slip is tied to the hook: \"One crate broken. Tool held until it's paid for.\""
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "鉤子都被扣走了，他要拿什麼去賠？",
+     "ja": "これ取られたら、どうやって稼いで返すの。",
+     "en": "How's he supposed to pay them back without this?"
+    }
+   ],
+   "overlay": true
+  },
   "ch1_g10_disk_unclaimed": {
    "mode": "radio",
    "lines": [

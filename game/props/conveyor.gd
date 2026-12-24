@@ -31,6 +31,8 @@ const LAMP_FORWARD := Color(0.35, 0.95, 1.0)
 const LAMP_BACK := Color(1.0, 0.55, 0.2)
 ## 玩家離帶子兩端多遠以內顯示提示（像素）。
 const PROMPT_MARGIN := 48.0
+## 夾在帶子上的東西從底下繞回來要走多遠（像素）：不到兩秒就再出現。
+const UNDER := 90.0
 
 var data: ConveyorData
 var cell := Vector2i.ZERO
@@ -40,6 +42,9 @@ var length := 256.0
 var health: HealthComponent
 var hurtbox: Hurtbox
 
+## 夾在帶子上的東西離左端多遠；超過長度的那一段是從帶子底下繞回去。
+var _cargo_at := 0.0
+var _cargo: CollectiblePickup
 ## 帶子現在真正跑多快：反轉後往 speed 靠過去。
 var _pace := 0.0
 var _scroll := 0.0
@@ -74,6 +79,9 @@ func _ready() -> void:
 	add_to_group(GROUP)
 	add_to_group(WorldState.GROUP)
 	position.x -= _half_tile  # 關卡把生成物放在格子中央；帶子從格子左緣開始
+	if data.cargo != &"":
+		_cargo_at = length * 0.2  # 進門時已經走了一段，要跑才追得上
+		_find_cargo.call_deferred()  # 等這一區的東西都放好
 	_build_picture()
 	# 只用來找出帶面上方的人；不擋任何東西。
 	_sensor = Area2D.new()
@@ -157,6 +165,7 @@ func _physics_process(delta: float) -> void:
 	_cooldown = maxf(0.0, _cooldown - delta)
 	_pace = move_toward(_pace, speed, absf(data.speed) * 2.0 / TURN_TIME * delta)
 	var push := Vector2(_pace * delta, 0.0)
+	_carry_cargo(delta)
 	for body in _sensor.get_overlapping_bodies():
 		var mover := body as CharacterBody2D
 		if mover == null or not mover.is_on_floor():
@@ -165,6 +174,22 @@ func _physics_process(delta: float) -> void:
 		if feet.x < global_position.x or feet.x > global_position.x + length or feet.y < global_position.y - STAND_BAND:
 			continue
 		mover.move_and_collide(push)
+
+
+## 帶子帶著夾在上面的東西走；在底下的那一段看不到、也撿不到。撿走之後帶子空著轉。
+func _carry_cargo(delta: float) -> void:
+	if not is_instance_valid(_cargo) or _cargo.is_queued_for_deletion():
+		return
+	_cargo_at = fposmod(_cargo_at + _pace * delta, length + UNDER)
+	_cargo.global_position = global_position + Vector2(minf(_cargo_at, length), -BELT_HEIGHT)
+	_cargo.visible = _cargo_at <= length
+	_cargo.monitoring = _cargo.visible
+
+
+func _find_cargo() -> void:
+	for node in get_parent().get_children():
+		if node is CollectiblePickup and (node as CollectiblePickup).item.id == data.cargo:
+			_cargo = node
 
 
 func _process(delta: float) -> void:

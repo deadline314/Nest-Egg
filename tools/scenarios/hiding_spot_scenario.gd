@@ -1,7 +1,7 @@
 class_name HidingSpotScenario
 extends ScenarioBase
 ## 可躲藏的門簾凹室：第二章裝卸間入口段。連拍：走近時的提示 → 蹲進簾子裡 → 巡邏的敵人從面前走過 → 轉身回來又經過、背對著走遠 → 站起來跟在後面。
-## 印出敵人經過時的距離與有沒有進入戰鬥、「不被發現」挑戰有沒有失敗；被發現或挑戰失敗就記錯誤。
+## 印出敵人經過時的距離與有沒有進入戰鬥；被發現就記錯誤。
 ## 用法（原生 Forward+）：godot --path . res://tools/screenshot.tscn -- --out=<絕對資料夾> --scenario=hiding_spot
 
 const LEVEL := "res://data/levels/ch2_loading.tres"
@@ -106,12 +106,8 @@ func run() -> void:
 	capture("hiding-5-follow")
 	if is_instance_valid(guard):
 		engaged = engaged or guard.is_engaged()
-	var challenge_failed := false
-	for node in level.get_children():
-		if node is AreaChallenge:
-			challenge_failed = challenge_failed or (node as AreaChallenge).failed
-	print("HIDING closest=%.1f passes=%d engaged=%s challenge_failed=%s" % [closest, passes, engaged, challenge_failed])
-	if engaged or challenge_failed or closest > 16.0 or passes < 2:
+	print("HIDING closest=%.1f passes=%d engaged=%s" % [closest, passes, engaged])
+	if engaged or closest > 16.0 or passes < 2:
 		failures += 1
 		push_error("[HidingSpotScenario] 敵人應該從面前走過去、沒有發現蹲在簾子後的主角")
 	if framed:

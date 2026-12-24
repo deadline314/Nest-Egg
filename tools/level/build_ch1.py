@@ -1871,12 +1871,6 @@ def write_level(area, theme_key=None, level_id=None, map_name=None, persist=True
     triggers = [scene for _, scene in sorted(area.triggers)]
     # 天亮的當舖與當舖共用地圖：& 標記還在，晚飯場景已經看過，不會重播。
     res.append('story_triggers = PackedStringArray(' + ', '.join(json.dumps(t) for t in triggers) + ')')
-    # 區域可選挑戰（NE-410）：area.challenges 是 data/challenges/ 底下的資源路徑。
-    challenges = getattr(area, 'challenges', [])
-    if challenges:
-        script = w.ext('res://data/scripts/area_challenge_data.gd', 'Script')
-        refs = ', '.join(f'ExtResource("{w.ext(path)}")' for path in challenges)
-        res.append(f'challenges = Array[ExtResource("{script}")]([{refs}])')
     # 謎題房（NE-473）：area.puzzle_rooms 是 data/puzzles/ 底下的資源路徑。
     puzzle_rooms = getattr(area, 'puzzle_rooms', [])
     if puzzle_rooms:
@@ -2294,7 +2288,7 @@ def _vault_cache_puzzle(back):
     儲物間的開關在離地 7 格的平台上（徒手最多跳 5.5 格），要先射斷吊鏈讓貨箱落地、踩著貨箱（2 格）跳上去；
     拉下開關，平台底下儲物間的閘門打開，裡面是一支醫療針。平台頭上蓋一層樓板，從上層走道或資料盤後的
     窄台跳下來只會落在樓板上，碰不到開關。拿到資料盤後的空中再躍搆得到平台，算另一種解法。"""
-    RES.update({'⊶': 'res://data/props/puzzle_vault_lever.tres', '⊷': 'res://data/props/puzzle_vault_gate.tres'})
+    RES.update({'⚘': 'res://data/story_items/ch1_dock_hook.tres', '⊶': 'res://data/props/puzzle_vault_lever.tres', '⊷': 'res://data/props/puzzle_vault_gate.tres'})
     for (x, y) in ((x, y) for y in (36, 37, 38, 39, 40, 41, 42) for x in range(104, 123)):
         assert back.grid.at(x, y) in ('.', '*'), f'vault puzzle: cell {x},{y} is {back.grid.at(x, y)!r}'
     back.block(104, 122, 36, 36)        # 樓板：擋住從上面跳下來的路
@@ -2302,6 +2296,7 @@ def _vault_cache_puzzle(back):
     back.put(116, 41, '⊶')              # 儲物間開關
     back.put(113, 48, '⊷')              # 儲物間閘門（6 格高，封住平台底下）
     back.put(119, 48, 'i')              # 儲物間裡的醫療針（不放信用點：第一章收支比例已經算好；護盾電池全章只放一個，NE-473）
+    back.put(121, 48, '⚘')              # 夜班工人被倉庫扣下來的手鉤（NE-613）
     back.put(110, 48, '‼')              # 吊在樓板下的貨箱：落地後當墊腳
     back.puzzle_rooms = ['res://data/puzzles/ch1_vault_cache.tres']
     # 樓板正下方原本就有一盞燈（第 106 欄）：寫明燈具、不壞不閃，吊著的貨箱和平台才看得清楚。

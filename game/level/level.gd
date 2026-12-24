@@ -363,7 +363,7 @@ func _build_entry() -> void:
 	await _spawn_avoidance_activity()
 	player_textures.clear()
 	await _entry_checkpoint()
-	_spawn_challenges()
+	_spawn_puzzle_rooms()
 	# 從檢查點重生：還原被打破的箱子、開關、閘門與電力（要在光影設定之前，事件才會正確）。
 	WorldState.restore(get_tree(), _resume.get("world", {}) if not _resume.is_empty() else (_area.get("world", {}) if _persistent else GameState.checkpoint_world))
 	_rebuild_lighting_events()
@@ -483,8 +483,8 @@ func _build_entry() -> void:
 
 
 ## 讓天氣打一次閃電（頭目戰的主雷用）；間隔與亮度上限照天氣的規則，太近就回傳 false、什麼都不做。
-func strike_lightning(kind := LightningBolt.Kind.NEAR) -> bool:
-	return _lighting != null and _lighting.strike(kind)
+func strike_lightning(kind := LightningBolt.Kind.NEAR, gap := LightingController.LIGHTNING_MIN_GAP, reach := 1.0) -> bool:
+	return _lighting != null and _lighting.strike(kind, gap, reach)
 
 
 func _process(delta: float) -> void:
@@ -1312,21 +1312,8 @@ const MAX_THROWABLES := 24
 var _throwables_placed := 0
 
 
-## 這一區的可選小挑戰（NE-410）：要在還原檢查點狀態之前加進場景，進度才會跟著存檔回來。
-func _spawn_challenges() -> void:
-	for challenge_data in data.challenges:
-		if challenge_data == null:
-			push_error("[Level] %s 的區域挑戰有空項目，已略過" % data.id)
-			continue
-		var problems := challenge_data.validate()
-		for problem in problems:
-			push_error("[Level] %s：%s" % [data.id, problem])
-		if not problems.is_empty():
-			continue
-		var challenge := AreaChallenge.new()
-		challenge.configure(challenge_data, _layout.tile_size)
-		add_child(challenge)
-	# 謎題房（NE-473）：一樣要在還原檢查點之前加進來，解開的狀態才會跟著存檔回來。
+## 要在還原檢查點狀態之前加進場景，解開的狀態才會跟著存檔回來。
+func _spawn_puzzle_rooms() -> void:
 	var switch_channels := {}
 	var mechanism_channels := {}
 	if not data.puzzle_rooms.is_empty():
@@ -1852,7 +1839,7 @@ func _on_player_died(cause: StringName) -> void:
 	_close_menus()
 	var card := DefeatCodex.unlock(cause, Story.language)
 	var can_continue := GameState.register_death()
-	Story.count_restoration(data.chapter)
+	Story.count_restoration(data.chapter, cause)
 	_death_can_continue = can_continue
 	# 特殊的死亡場景（第一次死亡的診間）：不扣復原費（劇情必死）、不經過死亡畫面，直接播完再重生。
 	var scene_entry := Story.death_scene_entry(data.chapter, cause) if can_continue else {}

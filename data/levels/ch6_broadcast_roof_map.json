@@ -60,7 +60,6 @@
     {"id": "broadcast_roof__flood_mast", "x": 13, "ground": true},
     {"id": "broadcast_roof__flood_mast", "x": 57, "ground": true},
     {"id": "broadcast_roof__guy_mast", "x": 23, "y": 18, "support": "ground"},
-    {"id": "broadcast_roof__lightning_mast", "x": 26, "y": 18, "support": "ground"},
     {"id": "broadcast_roof__magnet_coil", "x": 28, "ground": true},
     {"id": "broadcast_roof__puddle_red", "x": 35, "y": 19, "support": "ground"},
     {"id": "broadcast_roof__generator_unit", "x": 36, "y": 19, "support": "ground"},

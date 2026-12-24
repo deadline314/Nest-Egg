@@ -1,41 +1,34 @@
 class_name ThornStorm
 extends Node2D
-## 棘召雷時在屋頂上的東西（NE-560 第 2 步）：線圈塔兩側的端子、依序亮起的雷圈、落雷、主雷，以及跟著變暗的探照燈、往上升的低鳴
-## 與掉在地上的鑰匙；夾子與銅纜是 ThornCable，電進了屋頂之後是 ThornWater。什麼時候召、打中誰、他自己觸電，由 ThornBoss 決定，這裡只通知。
-## 整場共用這一個節點：雷圈是固定長度的陣列，電弧、火花與閃光走 Fx 的物件池，戰鬥中不建立節點。
+## 棘召雷時在屋頂上的東西（NE-560；NE-605 改成搶高低）：拋到線圈塔端子上的夾子、桿頂越來越亮的電暈、落下來的那一道雷，
+## 以及跟著變暗的探照燈、往上升的低鳴與掉在地上的鑰匙。雷只打最高的東西：他的桿子、立起來的天線、探照燈，或是跳得太高的人。
+## 什麼時候召、打中之後怎麼樣，由 ThornBoss 決定，這裡只通知。整場共用這一個節點，電弧與閃光走 Fx 的物件池。
 
-## 一個圈打下來了（point 是那裡的地面）。
-signal struck(point: Vector2)
-## 主雷打在桿頂；grounded＝夾子還夾著，電從銅纜進了屋頂。
-signal main_struck(grounded: bool)
+## 雷打下來了。target：mast（他的桿子）、antenna（index 是第幾支）、lamp、player。
+signal struck(target: StringName, index: int, point: Vector2)
 
-const MAX_RINGS := 5
-## 落下前從水面往上爬的細電最高到哪裡。
-const LEADER_HEIGHT := 46.0
-## 雷從多高的地方下來，與從多高往下找最上面的地面（側道、天線座、屋頂）。
+## 雷從多高的地方下來。
 const SKY := 230.0
-## 屋頂是濕的：揚不起灰，只有水面跟著震。
-const SHEEN_TIME := 0.5
-## 雷打在濕屋頂上濺起的水。
-const STRIKE_SPLASH := {"cell": "splash", "length": 34.0, "life": 0.42, "alpha": 0.85, "tint": "#d6e8f4", "upright": true}
-const STEAM_COLOR := Color(0.62, 0.68, 0.74, 0.3)  # 雷打在水上冒的蒸氣
+const HEAD_HEIGHT := 46.0
 const BOLT_COLOR := Color(0.62, 0.86, 1.0)
 ## 拋出的時間點（佔預兆的比例）：手擺到前面時離手，到 BITE 時咬上端子。
 const RELEASE := 0.45
 const BITE := 0.8
-## 每個圈的短音比前一個高三個半音；閉著眼也數得出第幾個。
-const TONE := &"telegraph"
-const TONE_BASE := 2.0
-const TONE_STEP := 1.189
 const HUM := &"amb_generator"
 const HUM_DB := -13.0
 
 ## 桿尾的銅纜與夾子；和甩纜共用同一條。
 var cable: ThornCable
+## 雷會找上的天線；資料沒寫就沒有。
+var antennas: ThornAntennas
 ## 鑰匙掉在地上的位置；還在他身上時是 Vector2.INF。
 var keys_at := Vector2.INF
 ## 被撿走了：地上不再畫。
 var keys_taken := false
+## 沒有人召的雷：桿子斷了之後，雷自己找最高的東西打。
+var wild := false
+## 停電：探照燈全滅，召雷也不會再亮回來。
+var blackout := false
 
 var _boss: ThornBoss
 var _coil: PropNode
@@ -45,17 +38,9 @@ var _lamp_low := 0.4
 var _dim := 0.0
 var _dimming := false
 
-var _rings := PackedVector2Array()
-var _count := 0
-var _gap := 0.4
-var _fuse := 1.2
-var _radius := 20.0
+var _seconds := 2.0
 var _time := -1.0
-var _lit := 0
-var _landed := 0
-var _main_done := true
-var _sheen := PackedFloat32Array()
-
+var _done := true
 var _throw_t := 0.0
 var _anim := 0.0
 var _keys_velocity := Vector2.ZERO
@@ -63,7 +48,7 @@ var _keys_falling := false
 
 var _fx: TelegraphFx
 var _ray := PhysicsRayQueryParameters2D.new()
-## 不受光的那一層：雷圈、水痕、鑰匙的反光。
+## 不受光的那一層：鑰匙的反光。
 var _glow: Node2D
 var _hum: AudioStreamPlayer
 
@@ -72,8 +57,6 @@ func _init() -> void:
 	name = "Storm"
 	top_level = true
 	z_index = WorldLayers.CHARACTERS_BOTTOM - 1
-	_rings.resize(MAX_RINGS)
-	_sheen.resize(MAX_RINGS)
 
 
 ## 找出線圈塔、兩側的端子與探照燈。少了線圈塔或端子就記錄是哪個欄位並回傳 false：這一場照打，只是他不召雷。
@@ -139,24 +122,35 @@ func terminal(side: int) -> Vector2:
 
 
 func is_calling() -> bool:
-	return not _main_done
+	return not _done
 
 
-## 離主雷還有幾秒（沒有在召雷是 0）。
-func main_in() -> float:
-	return maxf(0.0, _main_time() - _time) if is_calling() and _time >= 0.0 else 0.0
+## 離雷打下來還有幾秒（沒有在召雷是 0）。
+func strike_in() -> float:
+	return maxf(0.0, _seconds - _time) if is_calling() and _time >= 0.0 else 0.0
 
 
-func ring_points() -> PackedVector2Array:
-	return _rings.slice(0, _count)
-
-
-func lit_rings() -> int:
-	return _lit
-
-
-func _main_time() -> float:
-	return (_count - 1) * _gap + _fuse * 2.0
+## 屋頂上現在最高的東西：[種類, 第幾支天線, 頂端]。高的就是會被打的，誰也不例外。
+func highest() -> Array:
+	var best: Array = [&"lamp", -1, Vector2(coil_x(), _boss.global_position.y)]
+	if not _boss.is_part_broken(&"mast"):
+		best = [&"mast", -1, _boss.mast_tip()]
+	for lamp in _lamps:
+		if not is_instance_valid(lamp):
+			continue
+		var top := lamp.to_global(Vector2(lamp.data.size.x * 0.5, 0.0))
+		if top.y < (best[2] as Vector2).y:
+			best = [&"lamp", -1, top]
+	if antennas != null:
+		for i in antennas.count():
+			if antennas.tip(i).y < (best[2] as Vector2).y:
+				best = [&"antenna", i, antennas.tip(i)]
+	var player := get_tree().get_first_node_in_group(&"player") as Player
+	if player != null and not player.is_dead():
+		var head := player.global_position + Vector2(0.0, -HEAD_HEIGHT)
+		if head.y < (best[2] as Vector2).y:
+			best = [&"player", -1, head]
+	return best
 
 
 # ---------------------------------------------------------------------------
@@ -169,11 +163,8 @@ func begin(side: int) -> void:
 	cable.take()
 	_throw_t = 0.0
 	_dimming = true
-	_main_done = false
+	_done = false
 	_time = -1.0
-	_count = 0
-	_lit = 0
-	_landed = 0
 
 
 ## 預兆的進度 0～1：手擺到前面時離手，飛過線圈塔前面，咬上另一側的端子。
@@ -188,35 +179,17 @@ func throw_progress(t: float) -> void:
 			cable.bite(terminal(cable.side))
 
 
-## 圈從 from（玩家腳下）往夾子排過去，每 gap 秒亮一個，亮起 fuse 秒後落雷；最後一個打完再 fuse 秒是主雷。
-func call_down(from: Vector2, count: int, spacing: float, radius: float, gap: float, fuse: float) -> void:
-	_count = clampi(count, 1, MAX_RINGS)
-	_gap = maxf(0.1, gap)
-	_fuse = maxf(0.3, fuse)
-	_radius = radius
-	var direction := signf(terminal(cable.side).x - from.x)
-	if direction == 0.0:
-		direction = -float(cable.side)
-	var x := _open_x(from, direction)
-	for i in _count:
-		_rings[i] = _surface(x + direction * spacing * i, from.y)
-		_sheen[i] = 0.0
+## 舉起手：seconds 秒後雷打在那時候最高的東西上。
+func call_down(seconds: float) -> void:
+	_seconds = maxf(0.3, seconds)
 	_time = 0.0
-	_lit = 0
-	_landed = 0
 
 
-## 頭上有側道就從側道的邊緣開始排：雷打最高的東西，打不到下面。
-func _open_x(from: Vector2, direction: float) -> float:
-	var x := from.x
-	for i in 40:
-		_ray.from = Vector2(x, from.y - 8.0)
-		_ray.to = _ray.from + Vector2(0.0, -120.0)
-		_ray.collision_mask = Layers.SOLID
-		if get_world_2d().direct_space_state.intersect_ray(_ray).is_empty():
-			return x if i == 0 else x + direction * _radius
-		x += direction * 8.0
-	return from.x
+## 沒有人指揮的雷：不亮銅纜、不暗燈，只看得到最高的東西頂端越來越亮。
+func fall_by_itself(seconds: float) -> void:
+	wild = true
+	_done = false
+	call_down(seconds)
 
 
 ## 這個位置最上面的地面。
@@ -230,61 +203,48 @@ func _surface(x: float, near_y: float) -> Vector2:
 
 ## 召雷中由頭目每物理影格呼叫。
 func advance(delta: float) -> void:
-	if _main_done or _time < 0.0:
+	if _done or _time < 0.0:
 		return
 	_time += delta
-	while _lit < _count and _time >= _lit * _gap:
-		Sfx.play(TONE, -3.0, 0.0, 1, TONE_BASE * pow(TONE_STEP, _lit))
-		_lit += 1
-	while _landed < _count and _time >= _landed * _gap + _fuse:
-		_land_bolt(_landed)
-		_landed += 1
-	if _time >= _main_time():
-		_main_done = true
-		_main_bolt()
+	if _time >= _seconds:
+		_strike()
 
 
-func _land_bolt(index: int) -> void:
-	var at := _rings[index]
-	_sheen[index] = SHEEN_TIME
-	if Settings.get_reduce_flashes():
-		Fx.arc(at + Vector2(6.0, -SKY), at, Color(BOLT_COLOR, 0.5), 0.25, 1.0, 0.02, 0)
-	else:
-		Fx.arc(at + Vector2(randf_range(-24.0, 24.0), -SKY), at, BOLT_COLOR, 0.12, 2.0, 0.06, 1)
-		Fx.flash_light(at + Vector2(0.0, -10.0), BOLT_COLOR, 60.0, 0.8, 0.14)
-	Fx.sparks(at + Vector2(0.0, -1.0), Color(0.8, 0.92, 1.0), 4, 120.0, 0.22, Vector2.UP, 1.6)
-	GunFx.puff(STRIKE_SPLASH, at, Vector2.UP, BOLT_COLOR)
-	Fx.smoke(at + Vector2(0.0, -3.0), 1, 4.0, 0.8, 9.0, STEAM_COLOR)
-	Sfx.play(&"zap", -1.0, 0.05, 1)
-	Feel.shake_strength(1.6, 0.1)
-	struck.emit(at)
-
-
-func _main_bolt() -> void:
-	var tip := _boss.mast_tip()
-	var grounded := holds()
+func _strike() -> void:
+	var found := highest()
+	var point: Vector2 = found[2]
+	_done = true
 	_dimming = false
-	cable.hurtbox.enabled = false
-	if Settings.get_reduce_flashes():
-		Fx.arc(tip + Vector2(8.0, -SKY), tip, Color(BOLT_COLOR, 0.6), 0.25, 2.0, 0.02, 0)
-	else:
-		Fx.arc(tip + Vector2(14.0, -SKY), tip, BOLT_COLOR, 0.16, 2.2, 0.05, 1)
-		Fx.flash_light(tip, BOLT_COLOR, 80.0, 0.7, 0.18)
-	Feel.shake_strength(3.5, 0.2)
-	if grounded:
+	if not wild:
+		cable.hurtbox.enabled = false
+	bolt(point)
+	Feel.shake_strength(4.0, 0.22)
+	if found[0] == &"mast" and holds():
 		cable.run_pulse()
-	main_struck.emit(grounded)
+	struck.emit(found[0], found[1], point)
+	wild = false
 
 
-## 收掉這一次（收招、被打斷、倒下都會走到這裡）：燈亮回來、圈不再打。
+## 一道雷從天上打到 point。
+func bolt(point: Vector2) -> void:
+	if Settings.get_reduce_flashes():
+		Fx.arc(point + Vector2(8.0, -SKY), point, Color(BOLT_COLOR, 0.6), 0.25, 2.0, 0.02, 0)
+	else:
+		Fx.arc(point + Vector2(14.0, -SKY), point, BOLT_COLOR, 0.18, 2.4, 0.05, 1)
+		Fx.flash_light(point, BOLT_COLOR, 110.0, 0.8, 0.2)
+	Fx.sparks(point, Color(0.8, 0.92, 1.0), 6, 170.0, 0.3, Vector2.UP, 2.4)
+
+
+## 收掉這一次（收招、被打斷、倒下都會走到這裡）：燈亮回來，雷不再下來。
 func finish(reel_delay := 0.0) -> void:
 	_dimming = false
-	_main_done = true
-	_count = 0
+	wild = false
+	_done = true
+	_time = -1.0
 	cable.reel(reel_delay)
 
 
-## 夾子還夾著：主雷會從銅纜進屋頂。
+## 夾子還夾著：雷打在桿子上會從銅纜進屋頂。
 func holds() -> bool:
 	return cable.state == ThornCable.State.BITING
 
@@ -314,15 +274,17 @@ func _process(delta: float) -> void:
 	_dim = move_toward(_dim, 1.0 if _dimming else 0.0, delta / (1.6 if _dimming else 0.7))
 	for lamp in _lamps:
 		if is_instance_valid(lamp):
-			lamp.supply = lerpf(1.0, _lamp_low, _dim)
+			lamp.supply = _lamp_supply()
 	if is_instance_valid(_coil):
-		_coil.supply = 1.0 + 0.7 * _dim
+		_coil.supply = 0.0 if blackout else 1.0 + 0.7 * _dim
 	_update_hum()
-	for i in MAX_RINGS:
-		_sheen[i] = maxf(0.0, _sheen[i] - delta)
 	_move_keys(delta)
 	queue_redraw()
 	_glow.queue_redraw()
+
+
+func _lamp_supply() -> float:
+	return 0.0 if blackout else lerpf(1.0, _lamp_low, _dim)
 
 
 func _update_hum() -> void:
@@ -334,7 +296,7 @@ func _update_hum() -> void:
 			_hum.stop()
 		return
 	_hum.volume_db = HUM_DB + linear_to_db(level)
-	var rise := clampf(_time / _main_time(), 0.0, 1.0) if _time >= 0.0 and not _main_done else 0.0
+	var rise := clampf(_time / _seconds, 0.0, 1.0) if _time >= 0.0 and not _done else 0.0
 	_hum.pitch_scale = 0.8 + 0.25 * _dim + 0.75 * rise
 	if not _hum.playing:
 		_hum.play()
@@ -379,31 +341,25 @@ func _draw_keys() -> void:
 
 
 func _draw_glow() -> void:
-	for i in MAX_RINGS:
-		if _sheen[i] > 0.0:
-			var fade := _sheen[i] / SHEEN_TIME
-			_glow.draw_texture_rect(LightKit.soft_texture(), Rect2(_rings[i] + Vector2(-_radius, -3.0), Vector2(_radius * 2.0, 6.0)), false, Color(BOLT_COLOR, 0.35 * fade))
-	if _time < 0.0:
-		return
-	if keys_at != Vector2.INF and not _keys_falling:
-		var glint := pow(maxf(0.0, sin(_anim * 1.9)), 24.0)
-		_glow.draw_texture_rect(LightKit.soft_texture(), Rect2(keys_at + Vector2(-3.9, -5.1), Vector2(5.0, 5.0)), false, Color(1.0, 0.95, 0.8, glint))
+	if keys_at != Vector2.INF and not keys_taken and not _keys_falling:
+		var glint := pow(maxf(0.0, sin(_anim * 2.6)), 10.0)
+		var size := Vector2(9.0, 9.0) * (0.6 + 0.4 * glint)
+		_glow.draw_texture_rect(LightKit.soft_texture(), Rect2(keys_at + Vector2(-1.4, -2.6) - size * 0.5, size), false, Color(1.0, 0.93, 0.75, 0.25 + 0.75 * glint))
 
 
-## 還沒落下的雷：地上的水面先竄電，寬度就是會被打到的範圍；越接近落下越亮，細的電開始往上爬。
+## 還沒落下的雷：現在最高的那個尖端上冒出電暈，越接近落下越亮、細的電往天上爬。最高的東西一換，光就跟著換地方。
 func _physics_process(_delta: float) -> void:
-	if _time < 0.0 or _landed >= _lit:
+	if _boss == null or blackout or not _boss.shows_the_highest():
 		return
 	if _fx == null:
 		_fx = TelegraphFx.attach(self)
-	var side := Vector2(_radius, 0.0)
-	for i in range(_landed, _lit):
-		var at := _rings[i]
-		var t := clampf((_time - i * _gap) / _fuse, 0.0, 1.0)
-		_fx.ground(at - side, at + side, 0.35 + 0.6 * t, Palette.DANGER)
-		_fx.arc(at - side + Vector2(0.0, -1.5), at + side + Vector2(0.0, -1.5), 0.4 + 0.5 * t, BOLT_COLOR, 5.0)
-		if t > 0.45:
-			_fx.arc(at, at + Vector2(0.0, -LEADER_HEIGHT * t), t * 0.7, BOLT_COLOR, 6.0)
+	var tip: Vector2 = highest()[2]
+	var t := clampf(_time / _seconds, 0.0, 1.0) if is_calling() and _time >= 0.0 else 0.0
+	_fx.charge(tip, 0.25 + 0.1 * sin(_anim * 7.0) + 0.6 * t, BOLT_COLOR, 6.0 + 8.0 * t)
+	if t <= 0.0:
+		return
+	for side: float in [-1.0, 1.0]:
+		_fx.arc(tip, tip + Vector2(side * (4.0 + 7.0 * t), -8.0 - 26.0 * t), 0.35 + 0.6 * t, BOLT_COLOR, 6.0)
 
 
 func _exit_tree() -> void:

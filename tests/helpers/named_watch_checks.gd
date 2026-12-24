@@ -2,6 +2,7 @@ extends RefCounted
 ## NE-583：聯絡員講完電話記一筆，帳房門口照筆數多人；沒被記名就沒有人；叫來的增援不讓場上超過三名；資料寫錯會指出位置。
 
 const FLAGS: Array[StringName] = [&"ch2_named_1", &"ch2_named_2"]
+const UNSEEN := &"ch2_loading_unseen"
 
 
 static func run(s: TestSuite) -> void:
@@ -15,7 +16,7 @@ static func run(s: TestSuite) -> void:
 	for flag: String in spec["flags"]:
 		s.check(GameState.flag_defaults.has(StringName(flag)) or GameState.flag_defaults.has(flag), "%s is declared, so a save can hold it" % flag)
 	var kept := {}
-	for flag: StringName in [FLAGS[0], FLAGS[1], &"ch2_yong_intro_seen"]:
+	for flag: StringName in [FLAGS[0], FLAGS[1], UNSEEN, &"ch2_yong_intro_seen"]:
 		kept[flag] = GameState.get_flag(flag)
 		GameState.set_flag(flag, false, false)
 	s.check(await _at_door(s) == 0, "nobody extra waits when she was never reported")
@@ -45,6 +46,13 @@ static func run(s: TestSuite) -> void:
 	s.check(await _at_door(s) == 2, "two calls put two men at the door of the ledger office")
 	_leave_and_come_back()
 	s.check(await _at_door(s) == 2, "the same two are there after leaving and loading the save")
+	for seen: bool in [true, false]:
+		await _walk_the_lane(s, seen)
+		s.check(GameState.has_flag(UNSEEN) != seen, "walking the freight lane %s" % ["with somebody after her changes nothing" if seen else "unseen is remembered"])
+		s.check(await _at_door(s) == (2 if seen else 1), "%d men wait at the door after that" % [2 if seen else 1])
+	var old := RunSnapshot._world({"challenge@ch2_loading_unseen": {"progress": 1, "done": true, "failed": false}})
+	s.check(old["challenge@ch2_loading_unseen"]["done"], "a save from before still loads with its finished challenge")
+	GameState.set_flag(UNSEEN, false, false)
 	GameState.set_flag(FLAGS[1], false, false)
 	_leave_and_come_back()
 	s.check(await _at_door(s) == 1, "one call puts one man there, also after loading the save")
@@ -80,6 +88,25 @@ static func _open(s: TestSuite, id: String) -> Level:
 static func _close(s: TestSuite, level: Level) -> void:
 	level.queue_free()
 	await s.frames(3)
+
+
+## 從貨道入口走到吊著的貨箱：人都在，seen 時有一個人發現了她。
+static func _walk_the_lane(s: TestSuite, seen: bool) -> void:
+	var level := await _open(s, "ch2_loading")
+	level.player.health.setup(999, 0.0)
+	var watch := level.get_node("NamedWatch") as NamedWatch
+	watch.set_physics_process(false)
+	for enemy: Enemy in level.get_tree().get_nodes_in_group(&"enemies"):
+		enemy.set_physics_process(false)
+	watch._watch_the_lane()
+	for column: int in [20, 60, 74]:
+		level.player.global_position.x = column * 16.0
+		if seen and column == 60:
+			var near := level.get_tree().get_nodes_in_group(&"enemies").reduce(func(a: Enemy, b: Enemy) -> Enemy: return a if a.global_position.x < b.global_position.x else b) as Enemy
+			near._alert_left = 5.0
+			s.check(near.is_engaged(), "somebody on the lane has seen her")
+		watch._watch_the_lane()
+	await _close(s, level)
 
 
 static func _at_door(s: TestSuite) -> int:

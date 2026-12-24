@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="LightingProfile" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/lighting_profile.gd" id="1_script"]
+[ext_resource type="Script" path="res://data/scripts/lamp_style.gd" id="2_lamp"]
+
+[sub_resource type="Resource" id="LampStyle_1"]
+script = ExtResource("2_lamp")
+colors = PackedColorArray(0.6,0.75,1.0,1)
+energy = 0.0
+radius = 200.0
+flicker_chance = 0.0
+dead_chance = 1.0
+pulse_hz = 0.0
+fixtures = PackedStringArray("bulkhead_wall", "street_head")
+
+[resource]
+script = ExtResource("1_script")
+id = &"roof_dark"
+ambient_color = Color(0.16,0.2,0.29,1)
+background_tint = Color(1.2,1.28,1.42,1)
+fog_color = Color(0.25,0.32,0.44,1)
+fog_density = 0.5
+glow_threshold = 1.1
+glow_intensity = 0.9
+saturation = 0.55
+contrast = 1.04
+shadow_tint = Color(0.88,0.95,1.15,1)
+highlight_tint = Color(1.0,1.0,1.0,1)
+vignette = 0.35
+grain = 0.0
+lamp_style = SubResource("LampStyle_1")
+neon_colors = PackedColorArray(0.5,0.8,1.0,1)
+neon_energy = 0.0
+character_floor = 0.22
+rim_color = Color(0.6,0.75,1.0,1)
+rim_energy = 0.5
+lightning_rate = 0.0

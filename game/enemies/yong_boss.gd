@@ -250,7 +250,7 @@ func _on_route_health(current: int, _maximum: int) -> void:
 		_play_latch()
 	elif stage == "subdue" and current <= 1 and not _disarmed and not _exhaust_hinted:
 		_exhaust_hinted = true
-		EventBus.toast_requested.emit(_hook_text("lock_retry_toast", "先打斷棍柄的鎖扣"))
+		EventBus.toast_requested.emit(_hook_text("lock_retry_toast", "棍柄的鎖扣還扣著。"))
 
 
 ## 保留路：真正倒下（不是普通擊敗），播復原，回來時是第二階段。
@@ -369,7 +369,7 @@ func _subdued_enter() -> void:
 	Feel.play(&"boss_death")
 	_drop_story_reward()
 	EventBus.boss_bar_closed.emit()
-	EventBus.toast_requested.emit(_hook_text("subdued_toast", "制伏了——儲能匣拔出來，裝甲停了"))
+	EventBus.toast_requested.emit(_hook_text("subdued_toast", "儲能匣拔出來，裝甲停了。"))
 	var channel := StringName(str(_hook("done_channel")))
 	if channel != &"":
 		EventBus.mechanism_toggled.emit(channel, true)

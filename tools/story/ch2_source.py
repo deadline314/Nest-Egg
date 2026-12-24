@@ -384,6 +384,7 @@ def _gate(source: ProductionSource):
     source.add("ch2_b_named_2", "S05", (("rin", "他又講了一次，帳房那邊知道我要過去了。"),), mode="bubbles")
     source.add("ch2_b_door_named", "S11", (("rin", "門口多了好幾個人，是因為市場那通電話吧。"),), mode="bubbles")
     source.add("ch2_b_door_quiet", "S11", (("rin", "門口的人沒有變多，他們還不知道我來了。"),), mode="bubbles")
+    source.add("ch2_b_door_fewer", "S11", (("rin", "門口的人比我想的少，他們應該不知道我是走貨道過來的。"),), mode="bubbles")
     source.add("ch2_b_booth_b3", "S05", (("lamp", "這邊也有電話亭，妳順便進去按一下啦。"),), mode="radio")
 
 
@@ -496,8 +497,7 @@ def _collection_office(source: ProductionSource):
     source.add("ch2_t_street_news", "S05", (
         ("label", "早報頭版：天穹週年慶，創辦人沈望今晚在市集螢幕演說。"),
         ("label", "社會版只有一小格：港區昨夜降雨偏多，復原館今早排隊的人比平常多。")))
-    # 區域挑戰完成時的一句反應（ST-64）：讀挑戰自己的完成狀態，不寫旗標。
-    source.add("ch2_c_env_done", "S05", (("lamp", "妳連一槍都沒開欸。那個巡帳員醒來之後，報告是要怎麼寫啊。"),), mode="radio")
+    # 貨道上一路沒被看到（NE-613）。
     source.add("ch2_c_unseen_done", "S09", (("lamp", "呼。……我可以呼吸了嗎？"),), mode="radio")
     # 北棟二樓前室裂縫牆後的暗櫃（ST-64）：劇本沒有寫是誰的，內容不指向任何人。
     source.add("ch2_t_unsent_notices", "S11", (
@@ -1143,6 +1143,8 @@ def build_source() -> ProductionSource:
                             "ch2_roof_combo_practiced": False,
                             # 市集入口的聯絡員講完幾通電話（NE-583）。
                             "ch2_named_1": False, "ch2_named_2": False,
+                            # 貨道上一路沒被看到（NE-613）：帳房門口少一個人。
+                            "ch2_loading_unseen": False,
                             **ch2_collector_round.DEFAULTS,
                             # 早上的櫃台（NE-562）的結果：taken／returned；沒接櫃台就一直是 unset。
                             "appraisal_watch": "unset", "appraisal_camera": "unset", "appraisal_ring": "unset"}

@@ -2014,5 +2014,13 @@
  "他們的人還站在路口，你從後面繞過去啦。": {
   "ja": "まだ角に立ってるぞ。裏から回んな。",
   "en": "They're still standing on the corner. Go round the back."
+ },
+ "鉤子上綁著倉庫的單子：摔壞一箱貨，工具先扣著，賠完再領回去。": {
+  "ja": "鉤に倉庫の札が結んである。「荷を一箱破損。弁償が済むまで道具は預かる」",
+  "en": "A warehouse slip is tied to the hook: \"One crate broken. Tool held until it's paid for.\""
+ },
+ "鉤子都被扣走了，他要拿什麼去賠？": {
+  "ja": "これ取られたら、どうやって稼いで返すの。",
+  "en": "How's he supposed to pay them back without this?"
  }
 }

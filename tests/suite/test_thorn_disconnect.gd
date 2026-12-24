@@ -5,7 +5,6 @@ extends ThornSuite
 const BOX := 83.0
 
 var _ended: Array = []
-var _guard_textures: Array[Texture2D] = []
 
 
 func run() -> void:
@@ -17,8 +16,6 @@ func run() -> void:
 	check(GameState.get_flag(ThornBoss.END_FLAG) == "cut_before", "how it ended is written down for the ladder")
 	await _test_after()
 	await end_level(_level)
-	await frames(240)
-	check(not _guard_textures.is_empty(), "leaving the roof early does not strand the loading of the guards")
 	_test_gate()
 	await _open()
 	await _test_no_box()
@@ -67,7 +64,7 @@ func _test_truce() -> void:
 	_place(64.0)
 	check(await wait_state(_boss, &"truce", 60), "he stops as soon as she is past the rail")
 	await physics_frames(5)
-	check(not _boss.storm.is_calling() and not _boss.is_engaged(), "the rings are gone and it no longer counts as fighting")
+	check(not _boss.storm.is_calling() and not _boss.is_engaged(), "the storm is over and it no longer counts as fighting")
 	var health := _level.player.health.current
 	var moved := false
 	for i in 1200:
@@ -99,7 +96,6 @@ func _test_after() -> void:
 	await end_level(_level)
 	_level = await spawn_level(roof)
 	_boss = _thorns()[0] as ThornBoss
-	_guard_textures = _boss.guards._textures
 	await physics_frames(6)
 	check(_boss.fsm.is_in(&"released") and not _boss.is_awake() and _boss.chair.lit == 3, "loading after the fight finds him beside the chair (%s, %d lamps)" % [_boss.fsm.current, _boss.chair.lit])
 	check(absf(_boss.global_position.x - 60.5 * TILE) >= 40.0 and _boss.facing == 1, "and he leaves the ladder latch free, facing the chair (%s)" % _boss.global_position)
@@ -138,10 +134,16 @@ func _test_box() -> void:
 	_level.player.teleport_to(Vector2(keys.x, FLOOR))
 	await physics_frames(4)
 	check(box.has_key and _boss.dropped_keys() == Vector2.INF and box.box.enabled, "walking over them picks them up and unlocks the box")
-	var level_guard := spawn(GRUNT_PATH, 45.0) if level != null else null
-	if level_guard != null:
-		_boss._summons.append(weakref(level_guard))
+	_level.player.health.setup(50, 0.1)
 	await _hold_at_box()
+	check(_ended.is_empty() and _level.player.health.current == 49 and box.box.enabled, "while the roof has power the box only gives her a shock")
+	_boss._apply_phase(2, false)
+	_boss.dark.begin()
+	box.set_dead(true)
+	await physics_frames(4)
+	for i in 3:
+		check(_ended.is_empty() and box.pulled == i, "lever %d is still up" % (i + 1))
+		await _hold_at_box()
 	check(_ended == [[&"cut_before", 0]], "holding the box ends the fight before anything was read (%s)" % [_ended])
 	check(_boss.fsm.is_in(&"released") and not _boss.is_dying() and not _boss.is_engaged() and not _boss.is_fighting(), "he is alive and no longer fights")
 	check((_level._portals[&"roof_relay"] as Portal).is_open(), "and the stairwell door opens again")
@@ -156,7 +158,7 @@ func _hold_at_box() -> void:
 	_level.player.teleport_to(Vector2(_boss.cut_box.global_position.x, FLOOR))
 	await physics_frames(6)
 	Input.action_press(&"interact")
-	await physics_frames(110)
+	await physics_frames(125)
 	Input.action_release(&"interact")
 	await physics_frames(2)
 
@@ -170,10 +172,8 @@ func _test_no_box() -> void:
 	lost.queue_free()
 
 
-## 存檔接回打到一半的這一場：從頭打，上一場叫來的保全不留。
+## 存檔接回打到一半的這一場：從頭打。
 func _test_resume() -> void:
-	var guard: Enemy = _level._create_enemy(_boss.data.summon)
-	_level._entities.add_child(guard)
-	_boss.restore_lost_health(120)
+	_boss.restore_lost_health(60)
 	await physics_frames(2)
-	check(_boss.health.current == _boss.health.max_health and not is_instance_valid(guard), "a saved fight starts over without the old guards")
+	check(_boss.health.current == _boss.health.max_health and _boss.phase == 0, "a saved fight starts over")

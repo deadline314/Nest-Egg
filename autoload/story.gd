@@ -120,6 +120,8 @@ var outcomes := StoryOutcomes.new()
 var _restoration_flags: Dictionary[StringName, StringName] = {}
 ## 章節 → 在這一章死過幾次的旗標（restoration_counter）。
 var _restoration_counters: Dictionary[StringName, StringName] = {}
+## 章節 → {死因開頭: 旗標}：被同一個對手打倒幾次（cause_counters）。
+var _cause_counters: Dictionary[StringName, Dictionary] = {}
 ## 帶情境事實的演出鏈所屬請求；請求結束或取消時清除情境事實。
 var _context_request := 0
 var framing: CinematicFraming
@@ -258,6 +260,7 @@ func load_all() -> void:
 	_restoration_states.clear()
 	_restoration_flags.clear()
 	_restoration_counters.clear()
+	_cause_counters.clear()
 	outcomes.clear()
 	GameState.flag_defaults.clear()
 	GameState.register_flag_defaults(EnemyEntrance.flag_defaults(), EnemyEntrance.DIR)
@@ -312,6 +315,10 @@ func load_chapter(path: String) -> bool:
 		_restoration_flags[chapter_id] = StringName(data["restoration_flag"])
 	if data.get("restoration_counter") is String:
 		_restoration_counters[chapter_id] = StringName(data["restoration_counter"])
+	if data.get("cause_counters") is Dictionary:
+		_cause_counters[chapter_id] = data["cause_counters"]
+	elif data.has("cause_counters"):
+		push_error("[Story] %s 的 cause_counters 必須是 {死因開頭: 旗標}" % path)
 	return true
 
 
@@ -752,9 +759,15 @@ func respawn_scene_ids(chapter: StringName, deaths := -1) -> Array[StringName]:
 	var entries: Variant = _respawn_scenes.get(chapter, [])
 	if typeof(entries) != TYPE_ARRAY:
 		return ids
-	for entry in StoryReactions.eligible_respawns(entries, GameState.deaths if deaths < 0 else deaths):
+	for entry in _respawns_now(entries, deaths):
 		ids.append(StringName(str(entry["scene"])))
 	return ids
+
+
+## 現在該播的重生通訊：寫了 counter 的看那個旗標的次數，寫了 when 的還要條件成立。
+func _respawns_now(entries: Array, deaths: int) -> Array[Dictionary]:
+	return StoryReactions.eligible_respawns(entries, GameState.deaths if deaths < 0 else deaths,
+			func(counter: String) -> int: return int(GameState.get_flag(StringName(counter), 0)), StoryRules.holds)
 
 
 ## 這個章節在這次死亡（死因 cause）後、重生前要播的特殊過場（例如第一次死亡的診間）；沒有符合的回傳空字典。
@@ -785,7 +798,7 @@ func play_respawn_reactions(chapter: StringName, deaths := -1) -> int:
 	var entries: Variant = _respawn_scenes.get(chapter, [])
 	if typeof(entries) != TYPE_ARRAY:
 		return started
-	for entry in StoryReactions.eligible_respawns(entries, GameState.deaths if deaths < 0 else deaths):
+	for entry in _respawns_now(entries, deaths):
 		if play(StringName(str(entry["scene"])), not bool(entry.get("repeat", false))):
 			started += 1
 	return started
@@ -1694,8 +1707,12 @@ func restoration_state() -> Dictionary:
 
 
 ## 每次死亡記一次：這一章死了幾次（章節有登記才記），以及進入目前的狀態以後死了幾次（話越說越少要靠它，不能用總次數）。
-func count_restoration(chapter: StringName = &"") -> void:
+func count_restoration(chapter: StringName = &"", cause: StringName = &"") -> void:
 	_add_one(_restoration_counters.get(chapter, &""))
+	var causes: Dictionary = _cause_counters.get(chapter, {})
+	for prefix: Variant in causes:
+		if String(cause).begins_with(str(prefix)):
+			_add_one(StringName(str(causes[prefix])))
 	var state := restoration_state()
 	if not state.is_empty():
 		_add_one(StringName(str(state["counter"])))

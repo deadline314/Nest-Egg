@@ -81,7 +81,7 @@ func show_text(text: String, kind: Kind = Kind.INFO, hold: float = 2.0, p_voice:
 	_tween.tween_method(_set_slide_offset, -_travel, 0.0, UiStyle.duration("enter")).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
 	_tween.tween_property(self, "modulate:a", 1.0, UiStyle.duration("enter"))
 	_tween.chain().tween_interval(hold)
-	_tween.chain().tween_callback(_stop_speaking)
+	_tween.chain().tween_callback(func() -> void: _speaking = false)  # 淡完才讓出發言（_process），下一則提示不會疊著冒出來
 	_tween.chain().tween_method(_set_slide_offset, 0.0, _travel, UiStyle.duration("exit")).set_ease(Tween.EASE_IN)
 	_tween.parallel().tween_property(self, "modulate:a", 0.0, UiStyle.duration("exit"))
 	_tween.finished.connect(expired.emit)
@@ -95,8 +95,8 @@ func _announces() -> bool:
 
 
 func _process(_delta: float) -> void:
-	if _speaking and (_tween != null and _tween.is_valid() and _tween.is_running()):
-		if not TextTraffic.claim(self, voice):
+	if _tween != null and _tween.is_valid() and _tween.is_running():
+		if not TextTraffic.claim(self, voice) and _speaking:
 			_give_way()
 	else:
 		_stop_speaking()

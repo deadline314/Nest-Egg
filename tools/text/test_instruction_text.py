@@ -31,7 +31,7 @@ class InstructionTextTest(unittest.TestCase):
         sources = {e["source"] for e in instruction_text.collect()}
         for expected in ["data/ui/ui_hints.json", "data/bosses/yong.json", "data/encounters/ch5_stair_avoidance_text.json",
                          "data/weapons/melee/melee_dagger.tres", "data/melee/mono_dagger.json", "data/levels/ch1_street.tres",
-                         "data/levels/ch1_prologue.tres", "data/challenges/ch2_loading_unseen.tres", "data/difficulty/assist.tres",
+                         "data/levels/ch1_prologue.tres", "data/difficulty/assist.tres",
                          "data/minigames/ch2_pawnshop_appraisal.tres", "data/props/ch1_training_trainer.tres"]:
             self.assertIn(expected, sources)
         self.assertNotIn("data/levels/level_01.tres", {e["source"] for e in instruction_text.collect() if e["category"] == "tutorial"})

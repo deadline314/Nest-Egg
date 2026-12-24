@@ -87,7 +87,7 @@
 			"height": 56.0,
 			"id": "ch1_vault",
 			"layout_path": "res://data/levels/ch1_vault_map.json",
-			"sha256": "cfd329e91d7dd027ace1ef4a95dfc5f8678b55a50574cd471255a7908f3014b3",
+			"sha256": "b4a2e7023597147372d9f583618abea3f39398401803ba50018e706a19ea9d21",
 			"tile_size": 16.0
 		},
 		{
@@ -141,7 +141,7 @@
 			"height": 40.0,
 			"id": "ch2_loading",
 			"layout_path": "res://data/levels/ch2_loading_map.json",
-			"sha256": "44d52c54520b6c99a287c07bfa27fbda44e11a90732ef79b225f152d478417a2",
+			"sha256": "239aa9cdf2c85a3a9cb0737874a6553e650c56538db4ede9ee4f20ba1903d419",
 			"tile_size": 16.0
 		},
 		{
@@ -168,7 +168,7 @@
 			"height": 40.0,
 			"id": "ch2_market_gate",
 			"layout_path": "res://data/levels/ch2_market_gate_map.json",
-			"sha256": "626845e59fda4b4f66815d895b57023dea77f22a3826624dcd954323c4cbfa95",
+			"sha256": "d42d7a6e8aa02cf4505b4ae74a889e81fb75f75c1dc26bd4e427527523fef131",
 			"tile_size": 16.0
 		},
 		{
@@ -222,7 +222,7 @@
 			"height": 40.0,
 			"id": "ch3_mezzanine",
 			"layout_path": "res://data/levels/ch3_mezzanine_map.json",
-			"sha256": "b9019ff11cbe1627fdc6805f10064835a806da0724e3cd526250c00e89255c92",
+			"sha256": "522776f165313b2e8af61fb503fb2af1d42932a3ea6d35cd8ade4c3cf5172f67",
 			"tile_size": 16.0
 		},
 		{
@@ -312,7 +312,7 @@
 			"height": 24.0,
 			"id": "ch4_factory_relay",
 			"layout_path": "res://data/levels/ch4_factory_relay_map.json",
-			"sha256": "b6d2a9a770356ba2cd51d34ee753a11ab40706e3ec478c9555d237f8e8f547ff",
+			"sha256": "ff477449f001c94c6eabd9d6872a44e8f1ae69906a8c9671075b4c32f1fcb3f4",
 			"tile_size": 16.0
 		},
 		{
@@ -474,7 +474,7 @@
 			"height": 24.0,
 			"id": "ch6_broadcast_outside",
 			"layout_path": "res://data/levels/ch6_broadcast_outside_map.json",
-			"sha256": "a92720cb41868d04cf85e8a523b2232a404875e5a1bd4ce3a2c22a5b58df3e29",
+			"sha256": "8d4931a4ea6e9685ae5c88989adf75a93438e0e85370b3d31b838cd8ac2e9f3a",
 			"tile_size": 16.0
 		},
 		{
@@ -537,7 +537,7 @@
 			"height": 24.0,
 			"id": "ch6_recording_booth",
 			"layout_path": "res://data/levels/ch6_recording_booth_map.json",
-			"sha256": "f9438f37552d6b2a1ebb0ea27be06e2daebfe9303dded2319cc04f31299dee22",
+			"sha256": "b9158ef640a7e75ddd5d44ca6646f2bc903be74dd2377881879af114109bb2a5",
 			"tile_size": 16.0
 		},
 		{

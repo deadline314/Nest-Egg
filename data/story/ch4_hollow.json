@@ -1272,16 +1272,18 @@
     "equals": true
    }
   },
-  "ch4_c_timed_done": {
-   "mode": "radio",
-   "lines": [
+  "ch4_t_list_pickup": {
+   "mode": "animated",
+   "steps": [
     {
-     "speaker": "lamp",
-     "text": "只差幾秒就來不及了欸！妳下次不要這樣嚇我，拜託。",
-     "ja": "あと何秒かだったよ！　お願いだから、もうああいうのやめて。",
-     "en": "That was a few seconds! Please, please don't do that again."
+     "do": "say",
+     "speaker": "rin",
+     "text": "這是病房的單子，怎麼會丟在這裡？",
+     "ja": "病棟の紙だ。なんでこんな所に捨ててあるの？",
+     "en": "This is from the ward. What's it doing in the trash here?"
     }
-   ]
+   ],
+   "overlay": true
   },
   "ch4_t_lost_box": {
    "mode": "animated",

@@ -1,6 +1,6 @@
 class_name ThornTwoLivesSuite
 extends ThornSuite
-## 棘的兩條命（NE-560 第 6 步）：倒下、讀母親、爬起來、出手前的等待、自己按掉復原。
+## 只打身體時的棘（NE-605）：倒下、椅子讀母親、爬起來、同一段接著打；第三次自己按掉復原。
 
 var _ended: Array = []
 var _cells: Array = []
@@ -13,8 +13,7 @@ func run() -> void:
 	await _open()
 	_boss.resolved.connect(func(outcome: StringName, reads: int) -> void: _ended.append([outcome, reads]))
 	await _test_first_fall()
-	await _test_wait()
-	await _test_answers()
+	await _test_second_fall()
 	await _test_refuse()
 	await end_level(_level)
 	await _open()
@@ -31,7 +30,7 @@ func _on_said(id: StringName, _mode: StringName) -> void:
 	_said.append(String(id))
 
 
-func _on_cells(left: int, total: int, _label: String) -> void:
+func _on_cells(left: float, total: int, _label: String) -> void:
 	_cells.append([left, total])
 
 
@@ -39,7 +38,7 @@ func _hit(amount: int) -> void:
 	_boss.hurtbox.receive(DamageInfo.create(amount, Combat.Team.PLAYER, &"test_shot"))
 
 
-## 召雷到一半被打倒：不會死，雷收掉，鑰匙掉下來，椅子滅一盞燈，他爬起來剩六成體力。
+## 召雷到一半被打倒：不會死，雷收掉，鑰匙還在他身上，椅子滅一盞燈，他爬起來，這一段沒有前進。
 func _test_first_fall() -> void:
 	_boss.data.attack_cooldown = 0.2
 	_boss._storm_wait = 0.0
@@ -48,71 +47,54 @@ func _test_first_fall() -> void:
 		await physics_frames(1)
 		if _boss._in_storm() and _boss.fsm.is_in(&"act"):
 			break
-	_place(46.0)  # 離他遠一點，不會一掉就踩到鑰匙
+	_place(46.0)
+	_hit(40)
+	await physics_frames(3)
+	var worn := _boss.health.ratio()
+	check(worn < 1.0 and is_equal_approx(_cells.back()[0], snappedf(2.0 + worn, 0.02)) and is_equal_approx(_boss.fight_left(), 1.0), "shooting his body wears down the first lamp and nothing else (%s, %.2f)" % [_cells.back(), _boss.fight_left()])
 	_hit(500)
 	check(_boss.fsm.is_in(&"down") and not _boss.is_dying(), "the first time his health runs out he falls but does not die")
-	await physics_frames(40)  # 重擊的停頓過了，鑰匙也落地了
-	check(not _boss.storm.is_calling() and _boss.dropped_keys() != Vector2.INF, "the rings are gone and the keys lie on the roof")
+	await physics_frames(40)  # 重擊的停頓過了，人也落地了
+	check(not _boss.storm.is_calling() and _boss._has_keys() and _boss.global_position.y > FLOOR - 8.0, "the storm is over, he lies on the roof and still has his keys")
 	var health := _boss.health.current
 	_hit(5)
 	for part in _boss.hurtbox.parts:
 		check(not part.enabled, "%s cannot be hit while he is down" % part.part_id)
-	check(_boss.health.current == health and _boss.chair.lit == 3 and _cells.is_empty(), "nothing hurts him on the ground and the chair has not read her yet")
+	check(_boss.health.current == health and _boss.chair.lit == 3, "nothing hurts him on the ground and the chair has not read her yet")
 	await physics_frames(int(_boss._read_at.x * 60.0) + 10)
-	check(_boss.reads == 1 and _boss.chair.lit == 2 and _cells == [[3, 3], [2, 3]], "the chair reads his mother once: one lamp and one cell go out")
-	check(_said.has(String(ThornBoss.RISING)), "the heroine says once what the chair did")
+	check(_boss.reads == 1 and _boss.chair.lit == 2 and is_equal_approx(_cells.back()[0], 2.0), "the chair reads his mother once: one lamp and one cell go out")
 	check(await wait_state(_boss, &"idle", 600), "he gets up by himself")
-	check(_boss.health.current == roundi(_boss.health.max_health * 0.6) and _boss.phase_set == "second" and is_equal_approx(_boss._walk, 40.0), "he goes on with six tenths of his health and walks slower")
+	check(await _hears(1), "his mother no longer knows who he is when he looks at her")
+	check(_boss.health.current == _boss.health.max_health and _boss.phase == 0 and not _boss.is_part_broken(&"mast"), "he goes on where he was, with all his health")
 
 
-## 出手前先停下來轉向椅子；這時打他就不出手；沒打他就照常出手。不再叫人。
-func _test_wait() -> void:
-	_boss._storm_wait = 1000.0
-	_place(33.0)
-	check(await wait_state(_boss, &"listen", 900), "before a move he stops to listen")
-	check(_boss.facing == 1 and not _boss._is_armored(), "he faces the chair and has no armour")
-	for i in 2:
-		_boss.hurtbox.receive(DamageInfo.create(1, Combat.Team.PLAYER, &"test_shot", Vector2(45.0, 0.0)))
-		await physics_frames(10)
-	check(_boss.fsm.is_in(&"idle"), "two pistol shots in the wait cancel the move")
-	check(await wait_state(_boss, &"listen", 900), "he tries again")
-	var waited := 0
-	while _boss.fsm.is_in(&"listen") and waited < 120:
-		waited += 1
+## 她那一句話說出來了沒有（第幾句看讀過幾次）。
+func _hears(line: int) -> bool:
+	for i in 120:
+		if _said.has(ThornBoss.ANSWERS[line]):
+			return true
 		await physics_frames(1)
-	check(_boss.fsm.is_in(&"windup") and absi(waited - 48) <= 2, "left alone he waits 0.8 seconds and then attacks (%d)" % waited)
-	_boss.health.current = 4
-	_hit(1)
-	await physics_frames(30)
-	check(not _boss._call_due, "he does not call anybody in the second life")
+	return false
 
 
-## 他等的時候她回話：三句，照順序，隔一陣子才有下一句；她開口的那次他聽得比較久。椅子在畫面外時，話從畫面邊緣傳來。
-func _test_answers() -> void:
-	check(_boss._answered == 1 and _said.has(ThornBoss.ANSWERS[0]) and not _said.has(ThornBoss.ANSWERS[1]), "his mother answers the first wait and stays quiet for the next one")
-	for i in [1, 2]:
-		await wait_state(_boss, &"idle", 600)
-		_boss._answer_rest = 0.0
-		_place(33.0)
-		check(await wait_state(_boss, &"listen", 900), "he stops again")
-		check(_boss._answered == i + 1 and _said.back() == ThornBoss.ANSWERS[i] and is_equal_approx(_boss._listen_for, 1.4), "answer %d comes and he listens longer (%s)" % [i + 1, _said])
-		var voice := _boss.chair.voice
-		var view := voice.get_viewport().get_canvas_transform().affine_inverse() * voice.get_viewport_rect()
-		check(view.has_point(voice.global_position) and _level._bubble_anchor(String(ThornChair.SPEAKER)) == voice and int(voice.get_meta(MapBubbles.VOICE_SIDE)) == 1, "her words come from the side of the screen she is on (%s in %s)" % [voice.global_position, view])
-	await wait_state(_boss, &"idle", 600)
-	_boss._answer_rest = 0.0
-	check(await wait_state(_boss, &"listen", 900) and _boss._answered == 3 and is_equal_approx(_boss._listen_for, 0.8), "after three answers he waits and hears nothing")
+func _test_second_fall() -> void:
+	_boss.data.attack_cooldown = 1000.0
+	_boss._storm_wait = 1000.0
+	_hit(500)
+	check(_boss.fsm.is_in(&"down"), "the second time he falls as well")
+	check(await wait_state(_boss, &"idle", 700) and _boss.reads == 2 and _boss.chair.lit == 1, "and one lamp is left")
+	check(_said.has(ThornBoss.ANSWERS[2]), "she takes him for somebody else (%s)" % [_said])
 
 
-## 第二次倒下：單膝跪著自己按掉，只回報一次，椅子的燈不再減少，走到椅座邊坐下。
+## 第三次倒下：最後一盞燈也滅了，單膝跪著自己按掉，只回報一次，走到椅座邊坐下。
 func _test_refuse() -> void:
 	_boss.data.attack_cooldown = 1000.0
 	_ended.clear()
 	_place(30.0)
 	_hit(500)
-	check(_boss.fsm.is_in(&"refuse") and not _boss.is_dying() and not _boss.is_fighting(), "the second time he kneels and the fight is over")
+	check(_boss.fsm.is_in(&"refuse") and not _boss.is_dying() and not _boss.is_fighting(), "the third time he kneels and the fight is over")
 	await physics_frames(int(_boss._refuse_press * 60.0) + 10)
-	check(_ended == [[&"refused", 1]] and _boss.chair.lit == 2, "he switches the revival off himself and she is not read again (%s)" % [_ended])
+	check(_ended == [[&"refused", 3]] and _boss.chair.lit == 0, "the last lamp goes out and he switches the revival off himself (%s)" % [_ended])
 	for i in 2400:
 		await physics_frames(1)
 		if _boss._is_seated():
@@ -144,7 +126,7 @@ func _test_defeat_cards() -> void:
 		var source := str((_boss.pattern.moves[id]["params"] as Dictionary).get("source", ""))
 		if source != "":
 			sources.append(StringName(source))
-	check(sources.size() == 5 and sources.all(DefeatCodex.has_card), "every way he can kill has its own card (%s)" % [sources])
+	check(sources.size() == 6 and sources.all(DefeatCodex.has_card), "every way he can kill has its own card (%s)" % [sources])
 
 
 ## 找不到椅子：記下來，讀取照樣算，只是沒有燈。

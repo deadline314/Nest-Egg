@@ -83,8 +83,9 @@ func ratio() -> float:
 	return _ratio
 
 
-## 頭目登場：淡入。
-func open(display_name: String, start_ratio := 1.0) -> void:
+## 頭目登場：淡入。with_bar 關掉時只有名字與下面的短格（不靠血量決定勝負的頭目）。
+func open(display_name: String, start_ratio := 1.0, with_bar := true) -> void:
+	_bar.visible = with_bar
 	_name = display_name
 	_ratio = clampf(start_ratio, 0.0, 1.0)
 	_bar.set_ratio(1.0)
@@ -105,12 +106,13 @@ func open(display_name: String, start_ratio := 1.0) -> void:
 	queue_redraw()
 
 
-## 血條下的短格：第一次出現時是滿的，之後每少一格先變白再淡掉。
-func set_cells(left: int, total: int, label: String) -> void:
+## 血條下的短格：第一次出現時是滿的，之後少掉的部分先變白再淡掉；left 可以是半格。
+func set_cells(left: float, total: int, label: String) -> void:
 	_cells_label = label
 	_cells.segments = total
 	_cells.size = Vector2(total * 17.0, 4.0)
-	_cells.set_ratio(float(left) / maxf(1.0, total), _cells.visible and not _quiet_feedback())
+	_cells.position.x = 0.0 if _bar.visible or not label.is_empty() else roundf((SIZE.x - _cells.size.x) * 0.5)
+	_cells.set_ratio(left / maxf(1.0, total), _cells.visible and not _quiet_feedback())
 	_cells.visible = true
 	queue_redraw()
 
@@ -184,8 +186,9 @@ func _draw() -> void:
 	UiStyle.shade(self, Rect2(Vector2.ZERO, Vector2(SIZE.x, SIZE.y if _cells.visible else BAR_TOP + BAR_HEIGHT)))
 	PixelText.draw(self, Vector2((SIZE.x - PixelText.width(_name, NAME_SIZE)) * 0.5, BAR_TOP - 5.0), _name, NAME_SIZE, UiStyle.color(&"ink"))
 	# 滿血的長度只留一條細線。
-	draw_rect(Rect2(0, BAR_TOP + 1.0, SIZE.x, 1.0), Color(UiStyle.color(&"danger"), 0.6))
-	for mark in phase_marks:
+	if _bar.visible:
+		draw_rect(Rect2(0, BAR_TOP + 1.0, SIZE.x, 1.0), Color(UiStyle.color(&"danger"), 0.6))
+	for mark in phase_marks if _bar.visible else PackedFloat64Array():
 		draw_rect(Rect2(roundf(SIZE.x * mark), BAR_TOP - 2.0, 1.0, BAR_HEIGHT + 4.0), Color(UiStyle.color(&"ink"), 0.4 if _ratio <= mark else 1.0))
 	if _cells.visible:
 		PixelText.draw(self, Vector2(_cells.size.x + 7.0, _cells.position.y + 7.0), _cells_label, NAME_SIZE, UiStyle.color(&"ink"))

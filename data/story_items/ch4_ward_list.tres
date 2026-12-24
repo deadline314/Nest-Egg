@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="StoryItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/story_item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"ch4_ward_list"
+display_name = "病房寄放物品清單"
+description = "病房替人保管東西的單子，前面幾格被擦掉了。"
+color = Color(1.0, 0.76, 0.29, 1.0)
+category = 0
+order = 405
+play_scene = &"ch4_t_list_pickup"
+trigger = 3
+icon = "ward_list"

@@ -765,6 +765,48 @@
   "kind": "still",
   "why": "上夾層的樓梯"
  },
+ "broadcast_outside__ladders_down": {
+  "m": 0.37,
+  "kind": "still",
+  "why": "天線架的梯子，一打雷就先放倒",
+  "who": "天線師傅",
+  "use": "修天線時爬上去；打雷前放倒，免得引雷"
+ },
+ "broadcast_outside__burnt_ladder": {
+  "m": 0.22,
+  "kind": "still",
+  "why": "上次打雷忘了放倒的那一支，燒掉半截",
+  "who": "天線師傅",
+  "use": "丟在旁邊沒人收"
+ },
+ "broadcast_outside__boot_hooks": {
+  "m": 0.78,
+  "kind": "still",
+  "why": "廣播站門邊掛膠鞋和手套的地方",
+  "who": "棘和天線師傅",
+  "use": "進機房前換上的膠鞋與絕緣手套"
+ },
+ "broadcast_outside__glue_pot": {
+  "m": 0.22,
+  "kind": "still",
+  "why": "膠鞋破了要先補",
+  "who": "天線師傅",
+  "use": "補膠鞋的膠，刷子還插在裡面"
+ },
+ "recording_booth__request_book": {
+  "m": 0.3,
+  "kind": "still",
+  "why": "聽眾打來點的歌都記在這本",
+  "who": "播音員",
+  "use": "主持時照著念"
+ },
+ "recording_booth__request_slips": {
+  "m": 0.19,
+  "kind": "still",
+  "why": "還沒播的點歌單，夾在一起",
+  "who": "播音員",
+  "use": "播完一張抽掉一張"
+ },
  "broadcast_outside__cable_reel": {
   "m": 0.88,
   "kind": "still",

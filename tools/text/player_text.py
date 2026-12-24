@@ -50,7 +50,6 @@ VISIBLE = [
     ("data/npcs/*.tres", "*", "prompt"),
     ("data/props/*.tres", "*", "prompt"),
     ("data/puzzles/*.tres", "hint", "prompt"),
-    ("data/challenges/*.tres", "*", "prompt"),
     ("data/encounters/*.json", "text", "prompt"),
     ("data/lamp_search/*.json", "zh", "minigame"),
     ("data/meal_round/*.json", "zh", "minigame"),
@@ -83,7 +82,7 @@ VISIBLE = [
 for _path in ("autoload/settings.gd", "autoload/input_bindings.gd", "autoload/progression.gd", "autoload/story_items.gd",
               "autoload/game_state.gd", "autoload/defeat_codex.gd",
               "game/main.gd", "game/npc/npc_actor.gd", "game/level/checkpoint.gd",
-              "game/level/area_challenge.gd", "game/level/level.gd", "game/pickups/*.gd", "game/player/cyber_system.gd",
+              "game/level/level.gd", "game/pickups/*.gd", "game/player/cyber_system.gd",
               "game/player/loadout.gd", "game/player/player.gd", "game/player/player_carry.gd", "game/props/*.gd",
               "game/enemies/boss/boss_hold_point.gd", "game/enemies/boss/boss_mark.gd", "game/enemies/*_boss.gd",
               "game/story_result_completion.gd", "game/vehicles/vehicle.gd", "game/fx/damage_numbers.gd"):

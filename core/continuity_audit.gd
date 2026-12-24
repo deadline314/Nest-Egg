@@ -143,6 +143,16 @@ static func _add_chapter_rules(table: Dictionary, path: String, text: String) ->
 		_add(table, str(data["restoration_flag"]), "writes", "%s 的一般復原" % path)
 	if (data as Dictionary).get("restoration_counter") is String:
 		_add(table, str(data["restoration_counter"]), "writes", "%s 的死亡計次" % path)
+	var causes: Variant = (data as Dictionary).get("cause_counters", {})
+	for prefix: Variant in (causes as Dictionary if causes is Dictionary else {}):
+		_add(table, str(causes[prefix]), "writes", "%s 的敗北計次 %s" % [path, prefix])
+	var respawns: Variant = (data as Dictionary).get("respawn_scenes", [])
+	for entry: Variant in (respawns as Array if respawns is Array else []):
+		if entry is Dictionary and entry.has("counter"):
+			_add(table, str(entry["counter"]), "reads", "%s 的重生通訊 %s" % [path, entry.get("scene", "")])
+		if entry is Dictionary:
+			for flag in condition_flags(entry.get("when", {})):
+				_add(table, flag, "reads", "%s 的重生通訊 %s" % [path, entry.get("scene", "")])
 
 
 ## 條件樹裡讀到的旗標名稱（all／any／not 遞迴）。

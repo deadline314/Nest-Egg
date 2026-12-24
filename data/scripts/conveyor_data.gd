@@ -14,6 +14,8 @@ extends Resource
 @export_range(-160.0, 160.0) var speed: float = -55.0
 ## 反轉後多久才能再反轉（秒），避免一陣連射讓它來回抖。
 @export_range(0.2, 5.0) var reverse_cooldown: float = 1.0
+## 夾在帶子上跟著走的東西（同一關裡的 StoryItemData id）；空白＝沒有。走到一端從底下繞回另一端。
+@export var cargo: StringName = &""
 
 
 func hint_for(language: String) -> String:

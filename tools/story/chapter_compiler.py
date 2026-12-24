@@ -48,6 +48,8 @@ class ChapterSpec:
     death_sequences: list = field(default_factory=list)
     restoration_states: list = field(default_factory=list)
     restoration_counter: str = ""   # 在這一章死過幾次，記在哪個旗標
+    respawn_scenes: list = field(default_factory=list)      # 死亡重生後的通訊（core/story_reactions.gd）
+    cause_counters: dict = field(default_factory=dict)      # 死因開頭 → 記在哪個旗標
     unpublished_quests: set[str] = field(default_factory=set)
     completion_policies: dict[str, str] = field(default_factory=dict)
     dismissible_radio: set[str] = field(default_factory=set)
@@ -301,6 +303,10 @@ def compile_chapter(spec: ChapterSpec) -> dict:
         document["restoration_states"] = copy.deepcopy(spec.restoration_states)
     if spec.restoration_counter:
         document["restoration_counter"] = spec.restoration_counter
+    if spec.respawn_scenes:
+        document["respawn_scenes"] = copy.deepcopy(spec.respawn_scenes)
+    if spec.cause_counters:
+        document["cause_counters"] = dict(spec.cause_counters)
     return document
 
 

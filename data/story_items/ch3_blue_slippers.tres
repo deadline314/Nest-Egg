@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="StoryItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/story_item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"ch3_blue_slippers"
+display_name = "藍白拖"
+description = "一雙穿舊的藍白拖，鞋跟都磨平了。左腳裡面放著半盒OK繃。"
+color = Color(1.0, 0.76, 0.29, 1.0)
+category = 0
+order = 312
+play_scene = &"ch3_t_blue_slippers_pickup"
+trigger = 3
+icon = "blue_slippers"

@@ -551,10 +551,6 @@
   "ja": "どうぞ中へ。返事がなくても、少し待ってあげて。",
   "en": "Go on in. If she doesn't answer, just give her a minute."
  },
- "只差幾秒就來不及了欸！妳下次不要這樣嚇我，拜託。": {
-  "ja": "あと何秒かだったよ！　お願いだから、もうああいうのやめて。",
-  "en": "That was a few seconds! Please, please don't do that again."
- },
  "妳好，我是鷺。": {
   "ja": "初めまして、鷺です。",
   "en": "Hello. I'm Egret."
@@ -930,5 +926,9 @@
  "……我在。": {
   "ja": "……ここにいるよ。",
   "en": "...I'm here."
+ },
+ "這是病房的單子，怎麼會丟在這裡？": {
+  "ja": "病棟の紙だ。なんでこんな所に捨ててあるの？",
+  "en": "This is from the ward. What's it doing in the trash here?"
  }
 }

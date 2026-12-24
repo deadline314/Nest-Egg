@@ -165,6 +165,18 @@
   "blue_slippers": {
    "seed": 1,
    "prompt": "One pair of cheap old rubber flip-flops side by side: worn thin white soles, blue rubber straps, scuffed edges, grey dirt in the footprints, a half used small paper box of sticking plasters pushed under the strap of the left one. The box is plain white with one red stripe."
+  },
+  "dock_hook_world": {
+   "seed": 1,
+   "prompt": "The picture of dock_hook turned on its side: how it lies on the floor."
+  },
+  "blue_slippers_world": {
+   "seed": 24021,
+   "prompt": "The pair seen from the side, standing on the floor (art_src/props/requests/draw.py)."
+  },
+  "ward_list": {
+   "seed": 24061,
+   "prompt": "A ward list on a clipboard, the lines are only strokes (art_src/props/requests/draw.py)."
   }
  }
 }

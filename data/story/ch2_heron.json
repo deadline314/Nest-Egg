@@ -235,6 +235,7 @@
   "ch2_roof_combo_practiced": false,
   "ch2_named_1": false,
   "ch2_named_2": false,
+  "ch2_loading_unseen": false,
   "ch2_round_window": false,
   "ch2_round_banyan": false,
   "ch2_round_hawker": false,
@@ -4293,6 +4294,17 @@
     }
    ]
   },
+  "ch2_b_door_fewer": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "rin",
+     "text": "門口的人比我想的少，他們應該不知道我是走貨道過來的。",
+     "ja": "入口の人数、思ったより少ない。荷物用の通路から来たの、気づかれてないみたい。",
+     "en": "Fewer people at the door than I expected. They must not know I came through the lane."
+    }
+   ]
+  },
   "ch2_b_booth_b3": {
    "mode": "radio",
    "lines": [
@@ -6223,17 +6235,6 @@
      "text": "社會版只有一小格：港區昨夜降雨偏多，復原館今早排隊的人比平常多。",
      "ja": "社会面には小さな記事が一つだけ。港区はゆうべ雨が多く、今朝の復元館は普段より列が長い。",
      "en": "Only a small item on the local page: heavy rain in the harbor district last night, and a longer line than usual at the restoration house this morning."
-    }
-   ]
-  },
-  "ch2_c_env_done": {
-   "mode": "radio",
-   "lines": [
-    {
-     "speaker": "lamp",
-     "text": "妳連一槍都沒開欸。那個巡帳員醒來之後，報告是要怎麼寫啊。",
-     "ja": "一発も撃ってないよ。あの見回り、起きたらなんて報告書書くんだろ。",
-     "en": "You didn't fire a single shot. What's that guard going to put in his report when he wakes up?"
     }
    ]
   },

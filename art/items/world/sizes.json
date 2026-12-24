@@ -17,6 +17,9 @@
   "doc_news": 0.6,
   "doc_notice": 0.55,
   "doc_stub": 0.45,
-  "document": 0.6
+  "document": 0.6,
+  "dock_hook": 0.46,
+  "blue_slippers": 0.8,
+  "ward_list": 0.45
  }
 }

@@ -20,7 +20,7 @@
       "#.........................................ⓟ.ⅷ.....",
       "#............................ⓓ..........=========.",
       "#...........................====...ⓡ.===..........",
-      "#...ⅴ...P..⇑.⌸.....C⌹.⌖.ⓖ.==......===...........⤈.",
+      "#...ⅴ...P⚑.⇑.⌸...⚐.C⌹.⌖.ⓖ.==......===...........⤈.",
       "##################################################",
       "##################################################",
       "##################################################",
@@ -62,7 +62,11 @@
     {"id": "harbor_plaza__notice_board_plaza", "x": 12, "dx": 8, "ground": true},
     {"id": "broadcast_outside__cooling_valve", "x": 28, "y": 19, "support": "ground", "react": "ch6_diversion_wheel"},
     {"id": "sluice_hall__release_console", "x": 35, "y": 18, "support": "ground", "react": "ch6_drain_indicator"},
-    {"id": "abandoned_factory__power_panel", "x": 41, "y": 16, "support": "ground", "react": "ch6_backup_indicator"}
+    {"id": "abandoned_factory__power_panel", "x": 41, "y": 16, "support": "ground", "react": "ch6_backup_indicator"},
+    {"id": "broadcast_outside__boot_hooks", "x": 8, "y": 17, "dx": 4, "support": "wall"},
+    {"id": "broadcast_outside__glue_pot", "x": 8, "dx": 10, "ground": true},
+    {"id": "broadcast_outside__ladders_down", "x": 21, "y": 19, "dx": 10, "support": "ground"},
+    {"id": "broadcast_outside__burnt_ladder", "x": 14, "y": 19, "dx": -6, "support": "ground"}
   ],
   "ground_section": {"style": "masonry", "start": 14, "min_level": 0.18, "fade_depth": 260, "fade": 0.6, "under_deck": 1.0, "lip_shadow": 0.7},
   "lamp_fixtures": {"19,14": {"fixture": "gooseneck_sign", "glow": 0.3, "energy": 0.2}, "36,13": {"fixture": "street_head", "glow": 0.4, "energy": 1.0, "color": "#dfe8f2"}, "53,15": {"fixture": "cage_worklight", "glow": 0.45, "energy": 1.0}},

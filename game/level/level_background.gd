@@ -17,6 +17,9 @@ const HAZE_COLOR := Color(1.1, 0.6, 1.5)
 ## 遠閃（BG-102）：天空最多往閃電色加亮這麼多（WEATHER.md 3.5：45%），閃電色同光影控制器。
 const SKY_FLASH_PEAK := 0.45
 const CLIP_MARGIN := 8.0
+## 整片天空亮的時候，光在地平線附近，人的高度最亮。
+const SKY_FLASH_LOW := 0.5
+const SKY_FLASH_RADIUS := Vector2(0.34, 0.26)
 const SKY_FLASH_SHADER := preload("res://game/level/environment/sky_flash.gdshader")
 
 
@@ -495,7 +498,8 @@ func set_haze_color(color: Color) -> void:
 
 ## 遠閃（BG-102，由光影控制器每影格呼叫）：level 0～1 是這一格閃電的天空亮度，x 是天空上亮起的位置（畫面左到右 0～1）。
 ## 只亮天空：遠景樓群畫在它前面，輪廓會從亮起的雲前面浮出來；走道、角色、敵人不受影響。0 時隱藏，不花成本。
-func set_lightning(level: float, x: float) -> void:
+## reach：照亮的範圍與亮度的倍數；屋頂停電時整片天空一起亮，前面的人與城市變成剪影（NE-605）。
+func set_lightning(level: float, x: float, reach := 1.0) -> void:
 	level = clampf(level, 0.0, 1.0) if is_finite(level) else 0.0
 	if level == _sky_flash_level or _sky_flash == null:
 		return
@@ -503,8 +507,9 @@ func set_lightning(level: float, x: float) -> void:
 	_sky_flash.visible = level > 0.0
 	if level > 0.0:
 		var material := _sky_flash.material as ShaderMaterial
-		material.set_shader_parameter(&"level", level * SKY_FLASH_PEAK)
-		material.set_shader_parameter(&"center", Vector2(clampf(x, 0.0, 1.0), 0.12))
+		material.set_shader_parameter(&"level", level * SKY_FLASH_PEAK * reach * reach)
+		material.set_shader_parameter(&"radius", SKY_FLASH_RADIUS * Vector2(reach, 1.0))
+		material.set_shader_parameter(&"center", Vector2(clampf(x, 0.0, 1.0), 0.12 if reach <= 1.0 else SKY_FLASH_LOW))
 
 
 ## 目前遠閃的天空亮度（0～1），測試用。

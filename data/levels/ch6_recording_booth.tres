@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="LevelData" load_steps=12 format=3]
+[gd_resource type="Resource" script_class="LevelData" load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/level_data.gd" id="1_level_data"]
 [ext_resource type="Script" path="res://data/scripts/portal_data.gd" id="2_portal_data"]
@@ -6,9 +6,12 @@
 [ext_resource type="Resource" path="res://data/npcs/ch6_control_link.tres" id="4_ch6_control_link"]
 [ext_resource type="Resource" path="res://data/npcs/ch6_trial_monitor.tres" id="5_ch6_trial_monitor"]
 [ext_resource type="Resource" path="res://data/npcs/ch6_su_booth.tres" id="6_ch6_su_booth"]
-[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="7_lighting_zone"]
-[ext_resource type="Resource" path="res://data/lighting/ch6_studio_light.tres" id="8_ch6_studio_light"]
-[ext_resource type="Resource" path="res://data/environment/themes/ch6_recording_booth.tres" id="9_ch6_recording_booth"]
+[ext_resource type="Resource" path="res://data/npcs/ch6_song_console_place.tres" id="7_ch6_song_console_place"]
+[ext_resource type="Resource" path="res://data/npcs/ch6_request_book.tres" id="8_ch6_request_book"]
+[ext_resource type="Resource" path="res://data/npcs/ch6_song_console.tres" id="9_ch6_song_console"]
+[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="10_lighting_zone"]
+[ext_resource type="Resource" path="res://data/lighting/ch6_studio_light.tres" id="11_ch6_studio_light"]
+[ext_resource type="Resource" path="res://data/environment/themes/ch6_recording_booth.tres" id="12_ch6_recording_booth"]
 
 [sub_resource type="Resource" id="Resource_0"]
 script = ExtResource("2_portal_data")
@@ -22,10 +25,10 @@ height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_1"]
-script = ExtResource("7_lighting_zone")
+script = ExtResource("10_lighting_zone")
 start_tile = 0
 blend_tiles = 5
-profile = ExtResource("8_ch6_studio_light")
+profile = ExtResource("11_ch6_studio_light")
 
 [resource]
 script = ExtResource("1_level_data")
@@ -39,14 +42,17 @@ legend = Dictionary[String, Resource]({
 "ⓗ": ExtResource("3_ch6_su_hat"),
 "ⓛ": ExtResource("4_ch6_control_link"),
 "ⓜ": ExtResource("5_ch6_trial_monitor"),
-"ⓣ": ExtResource("6_ch6_su_booth")
+"ⓣ": ExtResource("6_ch6_su_booth"),
+"♜": ExtResource("7_ch6_song_console_place"),
+"⚒": ExtResource("8_ch6_request_book"),
+"⚓": ExtResource("9_ch6_song_console")
 })
 hints = PackedStringArray()
 chapter = &"ch6_unmooring"
 persistent_world = true
 show_chapter_card = false
-environment = ExtResource("9_ch6_recording_booth")
+environment = ExtResource("12_ch6_recording_booth")
 layout_path = "res://data/levels/ch6_recording_booth_map.json"
-lighting_zones = Array[ExtResource("7_lighting_zone")]([SubResource("Resource_1")])
+lighting_zones = Array[ExtResource("10_lighting_zone")]([SubResource("Resource_1")])
 story_triggers = PackedStringArray()
 death_credit_cap = 250

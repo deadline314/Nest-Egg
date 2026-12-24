@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="LevelData" load_steps=20 format=3]
+[gd_resource type="Resource" script_class="LevelData" load_steps=22 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/level_data.gd" id="1_level_data"]
 [ext_resource type="Script" path="res://data/scripts/portal_data.gd" id="2_portal_data"]
@@ -9,9 +9,11 @@
 [ext_resource type="Resource" path="res://data/npcs/ch6_relay_backup.tres" id="7_ch6_relay_backup"]
 [ext_resource type="Resource" path="res://data/npcs/ch6_relay_drain.tres" id="8_ch6_relay_drain"]
 [ext_resource type="Resource" path="res://data/npcs/ch6_su_canopy.tres" id="9_ch6_su_canopy"]
-[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="10_lighting_zone"]
-[ext_resource type="Resource" path="res://data/lighting/ch6_studio_light.tres" id="11_ch6_studio_light"]
-[ext_resource type="Resource" path="res://data/environment/themes/ch6_broadcast_outside.tres" id="12_ch6_broadcast_outside"]
+[ext_resource type="Resource" path="res://data/npcs/ch6_yard_rigger.tres" id="10_ch6_yard_rigger"]
+[ext_resource type="Resource" path="res://data/npcs/ch6_stair_boots.tres" id="11_ch6_stair_boots"]
+[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="12_lighting_zone"]
+[ext_resource type="Resource" path="res://data/lighting/ch6_studio_light.tres" id="13_ch6_studio_light"]
+[ext_resource type="Resource" path="res://data/environment/themes/ch6_broadcast_outside.tres" id="14_ch6_broadcast_outside"]
 
 [sub_resource type="Resource" id="Resource_0"]
 script = ExtResource("2_portal_data")
@@ -94,10 +96,10 @@ height = 152
 style = "ladder"
 
 [sub_resource type="Resource" id="Resource_6"]
-script = ExtResource("10_lighting_zone")
+script = ExtResource("12_lighting_zone")
 start_tile = 49
 blend_tiles = 5
-profile = ExtResource("11_ch6_studio_light")
+profile = ExtResource("13_ch6_studio_light")
 
 [resource]
 script = ExtResource("1_level_data")
@@ -119,14 +121,16 @@ legend = Dictionary[String, Resource]({
 "ⓟ": ExtResource("7_ch6_relay_backup"),
 "ⓡ": ExtResource("8_ch6_relay_drain"),
 "ⓢ": ExtResource("9_ch6_su_canopy"),
+"⚐": ExtResource("10_ch6_yard_rigger"),
+"⚑": ExtResource("11_ch6_stair_boots"),
 "⤈": SubResource("Resource_5")
 })
 hints = PackedStringArray()
 chapter = &"ch6_unmooring"
 persistent_world = true
 show_chapter_card = false
-environment = ExtResource("12_ch6_broadcast_outside")
+environment = ExtResource("14_ch6_broadcast_outside")
 layout_path = "res://data/levels/ch6_broadcast_outside_map.json"
-lighting_zones = Array[ExtResource("10_lighting_zone")]([SubResource("Resource_6")])
+lighting_zones = Array[ExtResource("12_lighting_zone")]([SubResource("Resource_6")])
 story_triggers = PackedStringArray()
 death_credit_cap = 250

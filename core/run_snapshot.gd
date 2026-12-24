@@ -426,7 +426,7 @@ static func _world(raw: Dictionary) -> Dictionary:
 				if invalid:
 					push_warning("[RunSave] world/%s/reacted invalid reaction indices omitted" % key.left(192))
 		elif key.begins_with("challenge@"):
-			# 區域挑戰（AreaChallenge）存 {progress, done, failed}；格式不對就退回未開始。
+			# 拿掉的區域挑戰（NE-613）：舊存檔裡還有 {progress, done, failed}，讀得進來、沒有人再用。
 			var saved: Dictionary = value if value is Dictionary else {}
 			result[key] = {"progress": int(RunSaveCodec.number(saved.get("progress"), 0, 0, 1000)),
 				"done": saved.get("done") is bool and saved["done"],

@@ -23,6 +23,8 @@ var hit_players: ContactHitbox
 var hit_enemies: ContactHitbox
 ## 大片的水面：畫出清楚的水線、看得進去的水色與漂動的倒影，不靠光暈暗示範圍。
 var open_surface := false
+## 一整片水的其中一格：兩端不收成弧、也不自己抖，和隔壁那格接得起來。
+var square_ends := false
 ## 還沒通電時水面有多不安（0～1）：兩端的水邊抖得多厲害。
 var unrest := 0.0
 
@@ -148,7 +150,7 @@ func _draw_open_surface(half: float, water: Color) -> void:
 	var top := Color(water, 0.95).darkened(0.0 if live else 0.25)
 	for i in STEPS + 1:
 		var x := lerpf(-half, half, float(i) / STEPS)
-		var from_end := half - absf(x)
+		var from_end := 0.0 if square_ends else half - absf(x)
 		var shiver := unrest * maxf(0.0, 1.0 - from_end / 30.0) * sin(_time * 38.0 + x * 1.7) * 1.6
 		if live:
 			shiver = sin(_time * 46.0 + x * 0.9) * (0.3 if calm_flashes else 0.9)
@@ -156,7 +158,7 @@ func _draw_open_surface(half: float, water: Color) -> void:
 		_fill[i] = _edge[i]
 		_shade[i] = top
 		# 底下的弧：中間深、兩端淺，越往下越看不清。
-		_fill[(STEPS + 1) * 2 - 1 - i] = Vector2(x, 0.6 + DEPTH * sqrt(maxf(0.0, 1.0 - pow(x / half, 2.0))))
+		_fill[(STEPS + 1) * 2 - 1 - i] = Vector2(x, 0.6 + DEPTH * (0.8 if square_ends else sqrt(maxf(0.0, 1.0 - pow(x / half, 2.0)))))
 		_shade[(STEPS + 1) * 2 - 1 - i] = Color(top.darkened(0.45), 0.35)
 	draw_polygon(_fill, _shade)
 	for row in 3:
