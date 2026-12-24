@@ -58,7 +58,8 @@ func _test_data() -> void:
 			var pose := str(spec.get("pose", ""))
 			if pose.is_empty():
 				continue  # 沒有專屬動作的（機器照平常走路、無人機整台打轉）
-			for wanted: String in ([pose] if "." in pose else [pose + ".disarmed", pose + ".scoop", pose + ".draw"]):
+			var needs := ["cart_hold", "cart_ready", "cart_push", "startle"] if spec["kind"] == "ram_cart" else ["disarmed", "scoop", "draw"]
+			for wanted: String in ([pose] if "." in pose else needs.map(func(part: String) -> String: return pose + "." + part)):
 				check(actions.has(wanted), "%s.%s has the pose %s" % [id, part, wanted])
 	check(reactions >= 3, "at least three enemies have a reaction of their own (%d)" % reactions)
 
@@ -569,6 +570,7 @@ func _test_cart_ram() -> void:
 	_hit_part(escort, &"hand_front", 3, escort.facing)
 	check(escort.reaction != null and bool(escort.get(&"_disarmed")), "the baton is knocked out of his hand")
 	var grunt := spawn(GRUNT_PATH, 29.0)
+	grunt.set_physics_process(false)  # 只站在路上，不開槍
 	var life := grunt.health.current
 	var unhurt := level.player.health.current
 	var fastest := 0.0
@@ -607,7 +609,7 @@ func _test_shield_throw() -> void:
 	var shots := 0
 	while rusher.reaction == null and shots < 20:
 		shots += 1
-		_hit_part(rusher, &"chest", 1, rusher.facing)
+		rusher.hurtbox.receive(hit(1, false, rusher.global_position + Vector2(60.0 * rusher.facing, -20.0)))
 		if shots == 7:
 			check(rusher.get(&"_carried").texture != whole, "the shield cracks before it gives")
 		await physics_frames(1)
