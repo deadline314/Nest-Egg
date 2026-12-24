@@ -581,11 +581,11 @@ func in_combat_nearby() -> bool:
 	return _player_in_range and Music.engaged_enemies() > 0
 
 
-## 提示的顯示條件：平常就是能不能交談；戰鬥中換成說明，但旁邊有拾取物或門佔用互動鍵時讓給它們。
+## 提示的顯示條件：平常就是能不能交談；戰鬥中換成說明，但旁邊有拾取物或門佔用互動鍵時讓給它們；打頭目時不出字。
 func _prompt_reach() -> bool:
 	if not _prompt_available():
 		return false
-	return not _combat_prompt_shown or Story.framing.interaction_prompt_target() == null
+	return not _combat_prompt_shown or not HudRules.boss_fight and Story.framing.interaction_prompt_target() == null
 
 
 ## 戰鬥中按了互動鍵：一聲短的拒絕音，說明輕晃一下，讓玩家不用讀字也知道「現在不行」。

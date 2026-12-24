@@ -6,6 +6,7 @@ extends WatchdogFightScenario
 ##   stay 一直站在梁上，看牠跳回來時鍊子鬆開
 ##   leg 同 wrap，但牠的前腳一開始就壞了（第一下撲不上橫梁）
 ##   early 同 wrap，但鐵捲門一到就射下來，再去拉回來
+##   camp 賴在梁上不停開槍，兩段都是（看牠怎麼把她弄下來）
 ##   whistle 蹲著走過睡著的牠，拿桌上的哨子，吹了之後關電源箱
 ##   booth 帶著第三段的進度在電話亭醒來，站著不動（看鏡頭先看一眼牠的樣子）
 ## --seconds= 最長秒數。扣血、圈數與換段寫到 events.csv。
@@ -14,6 +15,8 @@ var _style := "wrap"
 var _seconds := 90.0
 ## 打到第幾段開始就停（1＝頸圈扯掉為止）。
 var _until := 3
+## 從第幾段開始（0＝第一段）。
+var _from := 0
 var _shoot_wait := 0.0
 ## 看過牠在底座前面煞住。
 var _braked := false
@@ -26,6 +29,8 @@ func run() -> void:
 			_style = arg.trim_prefix("--play=")
 		elif arg.begins_with("--seconds="):
 			_seconds = float(arg.trim_prefix("--seconds="))
+		elif arg.begins_with("--from="):
+			_from = int(arg.trim_prefix("--from="))
 		elif arg.begins_with("--until="):
 			_until = int(arg.trim_prefix("--until="))
 	seed(_seed)
@@ -38,7 +43,7 @@ func run() -> void:
 	player = level.player
 	player.health.setup(200, 0.6)
 	player.loadout.refill_all()
-	player.global_position.x = (START_TILE if _style in ["wrap", "stay", "leg", "early"] else 20.0) * 16.0
+	player.global_position.x = (START_TILE if _style in ["wrap", "stay", "leg", "early", "camp"] else 20.0) * 16.0
 	snap_camera()
 	AimInput.set_virtual_gamepad(player, true)
 	for node in get_tree().get_nodes_in_group(&"enemies"):
@@ -58,6 +63,8 @@ func run() -> void:
 		player.global_position.x = 5.5 * 16.0
 		snap_camera()
 		dog.restore_state({"phase": 1, "broken": ["collar", "gun_arm"], "dock": 1, "sees": false, "spared": false})
+	elif _from > 0:
+		dog.restore_state({"phase": _from, "broken": ["collar"], "dock": 2 if _from > 1 else 0, "sees": false, "spared": false})
 	dog.chain.tightened.connect(func(n: int) -> void: _mark("tight", n))
 	dog.chain.slipped.connect(func(n: int) -> void: _mark("slip", n))
 	player.health.damaged.connect(func(info: DamageInfo) -> void: _mark("hurt:%s" % info.source_id, player.health.current))
@@ -95,6 +102,9 @@ func _mark(what: String, value: int) -> void:
 
 
 func _play_fight(dog: Watchdog) -> void:
+	if _style == "camp" and dog.phase < 2:
+		_play_camp(dog)
+		return
 	match dog.phase:
 		0: _play_wrap(dog)
 		1: _play_quiet(dog)
@@ -158,6 +168,20 @@ func _play_wrap(dog: Watchdog) -> void:
 	_aim_collar(dog)
 
 
+func _play_camp(dog: Watchdog) -> void:
+	var left := dog.chain.beam_x() - player.global_position.x
+	var up := player.global_position.y < dog.chain.beam_top() + 6.0
+	if dog.chain.is_swinging() or not up and dog.fsm.is_in(&"act"):
+		# 掉下來了：跑開，等橫梁停下來再爬回去。
+		_set_action(&"jump", false)
+		_set_action(&"shoot", false)
+		_press_move(dog.chain.beam_x() - 130.0 - player.global_position.x, false)
+		return
+	_press_move(left if absf(left) > 6.0 else 0.0, false)
+	_set_action(&"jump", not up and absf(left) < 54.0 and (player.is_on_floor() or player.velocity.y < 0.0))
+	_aim(dog.dock.center() if dog.phase == 1 else dog.global_position + Vector2(0, -30), up and player.is_on_floor() and fmod(_elapsed, 0.5) < 0.1)
+
+
 func _play_quiet(dog: Watchdog) -> void:
 	var beam := dog.chain.beam_x()
 	var px := player.global_position.x
@@ -177,6 +201,9 @@ func _play_quiet(dog: Watchdog) -> void:
 
 
 func _play_run(dog: Watchdog) -> void:
+	if dog.fsm.is_in(&"dormant"):
+		_press_move(dog.global_position.x - player.global_position.x, false)  # 先走近讓牠醒
+		return
 	_set_action(&"move_down", false)
 	var door := dog.shutter
 	var px := player.global_position.x

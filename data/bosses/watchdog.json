@@ -1,7 +1,7 @@
 {
   "_doc": "看門狗 CERBERUS 的打法（NE-253，NE-483 改節奏、轉換與環境）。格式見 design/15-combat-feel/BOSS_FIGHTS.md 第 5 節；部位大小與骨頭在 data/enemies/watchdog.tres 的 hurt_parts。",
   "wake_range": 260,
-  "custom_kinds": ["over", "under", "seek", "chase", "dart"],
+  "custom_kinds": ["over", "under", "seek", "chase", "dart", "beam"],
   "hooks": {"_doc": "home_tile：底座在哪一欄；beam_prop：放低的橫梁；chain_per_turn：每繞一圈少走多少像素；shutter_tile：門口的鐵捲門。", "home_tile": 63, "beam_prop": "dock_warehouse__crane_beam", "chain_per_turn": 24, "shutter_tile": 10},
   "leash": {"length": 226, "retreat": 1.0, "front": 58, "runup": 36},
   "poses": {"yanked": "yanked", "crash": "crash", "environment": "knocked", "landing": "landing", "caught": "caught", "dying": "dying", "pinned": "pinned", "sit": "sit", "asleep": "dormant", "bite": "bark", "phase_shift": "phase_shift", "intro": "intro"},
@@ -19,6 +19,7 @@
     "missiles": {"kind": "missiles", "telegraph": 1.0, "recover": 0.6, "weight": 1.0, "pose_windup": "fan_windup", "pose_act": "burst", "pose_recover": "missile_recoil",
       "params": {"count": 3, "spacing": 40, "radius": 22, "damage": 1, "source": "watchdog_missile", "drop": ["watchdog_missile", 0.62, 1.0]}},
     "seek": {"kind": "seek", "telegraph": 0.62, "recover": 0.7, "weight": 1.0, "repeat": true, "pose_windup": "idle", "pose_act": "run", "params": {"speed": 400}},
+    "beam": {"kind": "beam", "telegraph": 0.8, "recover": 0.6, "weight": 1.0, "repeat": true, "pose_windup": "leap_windup", "pose_act": "run", "params": {"speed": 330}},
     "dart": {"kind": "dart", "telegraph": 0.55, "recover": 0.1, "weight": 1.0, "repeat": true, "pose_windup": "leap_windup", "pose_act": "leap", "params": {"speed": 380, "lift": 210}},
     "chase": {"kind": "chase", "telegraph": 0.5, "recover": 0.3, "weight": 1.0, "repeat": true, "pose_windup": "leap_windup", "pose_act": "run", "params": {"speed": 190, "limp": 0.84, "seeing": 1.18}}
   },

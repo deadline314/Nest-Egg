@@ -105,6 +105,15 @@ func slip(quietly := false) -> void:
 	EventBus.world_noise.emit(global_position + Vector2(0.0, -_lift), 1.2)
 
 
+## 牠一步一步跑近：掛著的門片抖一下，近了才掉灰。
+func tremble(strength: float) -> void:
+	if state != State.HANGING:
+		return
+	_swing = maxf(_swing, strength * 0.7)
+	if strength > 0.4:
+		Fx.dust(global_position + Vector2(randf_range(-HOOK_AT, HOOK_AT), -_lift), 2, 14.0)
+
+
 func _cut_hook(index: int) -> void:
 	_cut[index] = true
 	Fx.sparks(_hooks[index].global_position, Palette.WARNING, 10, 180.0, 0.4, Vector2.UP, 1.4, 300.0)

@@ -101,6 +101,14 @@ const LOOK_TIME := 1.6
 ## 秒數只在牠站著聽的時候算；已經動手的那一招一定對著聲音做完，才回頭找凜。
 const HEARS_FOR := 3.5
 const HEARS_EVERY := 9.0
+## 站在橫梁上連開幾槍牠就去撞橫梁；隔多久沒開槍就不算；同一陣連發最快隔多久算一槍。
+const BEAM_SHOTS := 3
+const BEAM_MEMORY := 2.5
+const BEAM_SHOT_GAP := 0.18
+const BEAM_HOP := 24.0
+## 第三段：每跑多遠踩一步、多遠以內聽得到、門片跟著震。
+const STRIDE := 46.0
+const STEPS_REACH := 620.0
 
 ## 這裡沒有橫梁（試招用的空場地）就是 null，照原本的鍊子打。
 var chain: WatchdogChain
@@ -141,6 +149,11 @@ var _deaf_left := 0.0
 var _striking_sound := false
 ## 聽到的時候已經在撲凜：那一招不算，做完才輪到聲音。
 var _was_striking := false
+var _beam_shots := 0
+var _beam_heard := 0.0
+var _beam_hit := false
+var _stride_left := 0.0
+var _eye: Sprite2D
 
 
 func _setup_states() -> void:
@@ -156,6 +169,7 @@ func _setup_states() -> void:
 	ears.setup(self)
 	ears.active = true  # 睡著的時候也聽得到
 	EventBus.world_noise.connect(_on_noise)
+	EventBus.player_shot.connect(_on_player_shot)
 	if contact != null:
 		contact.struck.connect(func(_hurtbox: Hurtbox) -> void: _on_bite())
 	var home := Vector2((float(pattern.hooks.get("home_tile", global_position.x / TILE)) + 0.5) * TILE, global_position.y)
@@ -212,12 +226,14 @@ func _physics_process(delta: float) -> void:
 	if chain == null or _dying:
 		return
 	if contact != null:
-		contact.active = not HARMLESS.has(fsm.current)
+		# 撞橫梁的那一跳不咬人：隔著鋼梁碰不到上面的她。
+		contact.active = not HARMLESS.has(fsm.current) and not (_move_id == &"beam" and fsm.is_in(&"act"))
 	if _look_left > 0.0:
 		_look_back(delta)
 	if _spared:
 		return
 	ears.tick(delta, _player())
+	_beam_heard = maxf(0.0, _beam_heard - delta)
 	if phase > 0:
 		_follow_dock(delta)
 		return
@@ -346,7 +362,7 @@ func _within_leash(x: float) -> bool:
 
 
 func _implements_kind(kind: StringName) -> bool:
-	return kind in [&"over", &"under", &"seek", &"chase", &"dart"]
+	return kind in [&"over", &"under", &"seek", &"chase", &"dart", &"beam"]
 
 
 ## 這兩招只由 _chain_move 選。
@@ -357,6 +373,11 @@ func _custom_move_usable(_id: StringName, _kind: StringName) -> bool:
 func _custom_windup_enter(kind: StringName) -> void:
 	if kind == &"seek":
 		_seek_enter()
+		return
+	if kind == &"beam":
+		_beam_shots = 0
+		facing = 1 if chain.beam_x() > global_position.x else -1
+		Sfx.play(&"growl", -4.0)
 		return
 	if kind == &"chase" or kind == &"dart":
 		velocity.x = 0.0
@@ -394,6 +415,7 @@ func _custom_act_enter(kind: StringName) -> void:
 	Sfx.play(&"dash", -4.0)
 	_seek_from = global_position.x
 	_braking = false
+	_beam_hit = false
 	if kind == &"chase" and contact != null:
 		contact.knockback_override = BITE_THROW
 	if kind == &"dart":
@@ -412,6 +434,9 @@ func _custom_act_tick(kind: StringName, delta: float) -> void:
 		return
 	if kind == &"chase":
 		_chase_tick(delta)
+		return
+	if kind == &"beam":
+		_beam_tick()
 		return
 	if kind == &"dart":
 		if fsm.time_in_state >= POUNCE_MIN_AIR and is_on_floor() and (global_position.x - shutter.global_position.x) * facing > DART_PAST or is_on_wall() or fsm.time_in_state > 1.2:
@@ -436,6 +461,40 @@ func _custom_act_tick(kind: StringName, delta: float) -> void:
 			fsm.transition(&"recover")
 		return
 	velocity.x = signf(left) * minf(_param("speed", 340.0) * _speed(), absf(left) / maxf(delta, 0.0001))
+
+
+## 她站在橫梁上連開好幾槍：衝過去用頭把橫梁撞開，站在上面的人就掉下來。
+func _on_player_shot(_muzzle_at: Vector2) -> void:
+	var player := _player()
+	if chain == null or phase == LOOSE or player == null or chain.is_swinging() or not _on_beam(player) or _beam_heard > BEAM_MEMORY - BEAM_SHOT_GAP:
+		return
+	_beam_shots = _beam_shots + 1 if _beam_heard > 0.0 else 1
+	_beam_heard = BEAM_MEMORY
+
+
+func _wants_beam() -> bool:
+	var player := _player()
+	return _beam_shots >= BEAM_SHOTS and _beam_heard > 0.0 and not chain.is_swinging() and player != null and _on_beam(player)
+
+
+func _beam_tick() -> void:
+	var left := (chain.beam_x() - global_position.x) * facing - NECK.x
+	if _beam_hit:
+		if is_on_floor():
+			fsm.transition(&"recover")
+		return
+	if is_on_floor():
+		if left > chain.beam_half() + BEAM_HOP and fsm.time_in_state < 1.4 and not is_on_wall():
+			velocity.x = facing * _param("speed", 330.0)
+			return
+		velocity = Vector2(facing * _param("speed", 330.0) * 0.6 if left > 0.0 else 0.0, -sqrt(2.0 * _gravity * BEAM_HOP))
+	if left <= chain.beam_half() - 4.0 or fsm.time_in_state > 1.8:
+		_beam_hit = true
+		velocity.x = -facing * 110.0
+		chain.knock(facing)
+		var player := _player()
+		if player != null and _on_beam(player):
+			player.velocity.y = minf(player.velocity.y, -70.0)
 
 
 ## 衝到鍊子盡頭：頸圈被扯住，露出來一下。
@@ -548,6 +607,11 @@ func _face_target() -> void:
 
 ## 聽到聲音才動；平常在鍊子的範圍裡慢慢走，走一段停一下。
 func _idle_tick(delta: float) -> void:
+	if chain != null and phase != LOOSE and _wants_beam():
+		_move_id = &"beam"
+		_last_move = _move_id
+		_start_move()
+		return
 	if not _is_blind():
 		super._idle_tick(delta)
 		return
@@ -584,6 +648,10 @@ func _seek_enter() -> void:
 ## 耳朵先轉、頭歪過去，身體最後才轉；這中間又有聲音就改聽新的。
 func _seek_listen() -> void:
 	velocity.x = 0.0
+	if _wants_beam():
+		_move_id = &"beam"  # 不用再聽了，就在頭上
+		_start_move()
+		return
 	if ears.fresh:
 		ears.fresh = false
 		_heard_side = 1 if ears.at.x > global_position.x else -1
@@ -733,6 +801,10 @@ func _chase_tick(delta: float) -> void:
 	velocity.x = move_toward(velocity.x, facing * pace, CHASE_ACCEL * delta)
 	if not is_on_floor():
 		return
+	_stride_left -= absf(velocity.x) * delta
+	if _stride_left <= 0.0:
+		_stride_left = STRIDE
+		_heavy_step(absf(away))
 	var door := (shutter.global_position.x - global_position.x) * facing
 	if _wary and shutter.is_hanging() and door > DOOR_STOP.x and door < DOOR_STOP.y and absf(away) > door:
 		_move_id = &"dart"
@@ -744,6 +816,15 @@ func _chase_tick(delta: float) -> void:
 		_hop(_height_of(wall + facing * 3.0) + HOP_MARGIN)
 	elif above > 30.0 and absf(away) < 70.0:
 		_hop(above + HOP_MARGIN)
+
+
+## 還在暗處就先聽到腳步：越近越重，掛著的門片跟著抖、掉灰。
+func _heavy_step(distance: float) -> void:
+	var near := 1.0 - clampf(distance / STEPS_REACH, 0.0, 1.0)
+	if near <= 0.0:
+		return
+	Sfx.play(&"step_metal", lerpf(-22.0, -3.0, near), 0.05, 0, 0.62)
+	shutter.tremble(near)
 
 
 ## 前面那個東西的頂端離腳底多高。
@@ -1057,6 +1138,12 @@ func _drive_creature(delta: float) -> void:
 	super._drive_creature(delta)
 	if creature == null:
 		return
+	_light_eye()
+	if _move_id == &"beam" and fsm.is_in(&"windup"):
+		_ear_angle = lerpf(_ear_angle, EAR_TURN, minf(1.0, delta * 22.0))
+		_head_angle = lerpf(_head_angle, -HEAD_TILT, minf(1.0, delta * 12.0))
+		_turn_ears()
+		return
 	if is_stirring():
 		_ear_angle = lerpf(_ear_angle, -EAR_TURN, minf(1.0, delta * 20.0))
 		_head_angle = lerpf(_head_angle, -STIR_LIFT, minf(1.0, delta * 7.0))
@@ -1074,6 +1161,25 @@ func _drive_creature(delta: float) -> void:
 	_ear_angle = lerpf(_ear_angle, EAR_TURN * behind if listening else 0.12 * sin(_anim_time * 1.7) if _is_blind() else 0.0, minf(1.0, delta * 22.0))
 	_head_angle = lerpf(_head_angle, -HEAD_TILT * behind if listening and since > EAR_LEAD else 0.0, minf(1.0, delta * 14.0))
 	_turn_ears()
+
+
+## 第三段又看得到了：扯開的眼窩裡亮起一點紅光，在暗處比身體先看到。
+func _light_eye() -> void:
+	var lit := phase == LOOSE and is_part_broken(COLLAR) and not _dying and not fsm.is_in(&"dormant") and not _spared
+	if _eye == null:
+		if not lit:
+			return
+		_eye = Sprite2D.new()
+		_eye.top_level = true
+		_eye.texture = LightKit.soft_texture()
+		_eye.material = LightKit.additive_emissive_material()
+		_eye.scale = Vector2.ONE * 5.0 / _eye.texture.get_width()
+		_eye.modulate = LightKit.glow(Palette.DANGER, 0.9)
+		_eye.z_index = WorldLayers.CHARACTERS_TOP
+		add_child(_eye)
+	_eye.visible = lit
+	if lit:
+		_eye.global_position = creature.eye_global()
 
 
 func _turn_ears() -> void:

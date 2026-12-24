@@ -19,6 +19,11 @@ const BAND_GAP := 7.0
 const DIP := 0.45
 const SPRING := 190.0
 const DAMP := 7.0
+## 被牠撞開之後整根盪出去：盪多開、多快、多久停，停下來才又站得上去。
+const KNOCK := 1.5
+const SWING_PULL := 13.0
+const SWING_DAMP := 1.25
+const SWING_REST := 0.05
 const LOOP_FALL := 620.0
 const LOOP_TIME := 0.7
 
@@ -28,6 +33,8 @@ var taut := false
 
 var _beam: Node2D
 var _beam_home := Vector2.ZERO
+var _deck: StaticBody2D
+var _swinging := false
 var _pivot := Vector2.ZERO
 ## 橫梁的本體（世界座標）。
 var _bar := Rect2()
@@ -66,9 +73,10 @@ func setup(boss: PatternBoss, home: Vector2, hooks: Dictionary) -> bool:
 		var prop := node as PropNode
 		if prop != null and prop.data != null and prop.data.id == id:
 			for child in prop.get_children():
-				if child is Sprite2D:
+				if _beam == null and child is Sprite2D:
 					_beam = child  # 只動圖，站得上去的那一面不動：跟著彈會把上面的人漏下去
-					break
+				elif child is StaticBody2D:
+					_deck = child
 			var deck := prop.data.platform
 			_bar = Rect2(prop.global_position + deck.position, Vector2(deck.size.x, prop.data.size.y - deck.position.y))
 			_pivot = Vector2(prop.data.size.x * 0.5, 0.0)
@@ -148,6 +156,35 @@ func shake_loose() -> void:
 	slipped.emit(half_turns)
 
 
+## 被牠用頭撞開：整根往 direction 盪出去，盪完之前站不上去。
+func knock(direction: int) -> void:
+	_swinging = true
+	_tilt_speed = -direction * KNOCK
+	if _deck != null:
+		_deck.set_deferred(&"collision_layer", 0)
+	var at := Vector2(beam_x() - direction * beam_half(), _bar.get_center().y)
+	Fx.sparks(at, Palette.WARNING, 12, 190.0, 0.4, Vector2(-direction, -0.6), 1.2, 300.0)
+	Fx.dust(_hang() + Vector2(-beam_half(), 6.0), 5, 24.0)
+	Fx.dust(_hang() + Vector2(beam_half(), 6.0), 5, 24.0)
+	Feel.shake_strength(5.0, 0.3)
+	Sfx.play(&"walkway_fall", -2.0)
+	Sfx.play(&"chain_wrap", 0.0)
+
+
+func is_swinging() -> bool:
+	return _swinging
+
+
+## 橫梁掛在天花板上的那一點（世界座標）。
+func _hang() -> Vector2:
+	return (_beam.get_parent() as Node2D).to_global(_beam_home + _pivot)
+
+
+## 橫梁不動時的一點，跟著它現在的擺動與下沉移到哪裡。
+func _with_beam(point: Vector2) -> Vector2:
+	return _hang() + (point - _hang()).rotated(_tilt) + Vector2(0.0, _dip)
+
+
 ## 鍊子扯到底：橫梁往那一邊一沉。
 func jerk(feet: Vector2) -> void:
 	_pull(0.6, feet)
@@ -174,6 +211,8 @@ func tie(ring: Vector2, neck: Vector2, dragging: bool) -> void:
 func cut_free() -> void:
 	_neck = Vector2(_bar.end.x - 4.0, minf(_floor_y - 6.0, _bar.end.y + 34.0))
 	set_physics_process(false)
+	if _deck != null:
+		_deck.collision_layer = Layers.PLATFORM
 	_front.queue_redraw()
 
 
@@ -205,9 +244,13 @@ func _physics_process(delta: float) -> void:
 	_dip_speed += (DIP * half_turns - _dip) * SPRING * delta
 	_dip_speed *= exp(-DAMP * delta)
 	_dip += _dip_speed * delta
-	_tilt_speed += -_tilt * SPRING * delta
-	_tilt_speed *= exp(-DAMP * delta)
+	_tilt_speed += -_tilt * (SWING_PULL if _swinging else SPRING) * delta
+	_tilt_speed *= exp(-(SWING_DAMP if _swinging else DAMP) * delta)
 	_tilt += _tilt_speed * delta
+	if _swinging and absf(_tilt) < SWING_REST and absf(_tilt_speed) < SWING_REST * 4.0:
+		_swinging = false
+		if _deck != null:
+			_deck.collision_layer = Layers.PLATFORM
 	_beam.rotation = _tilt
 	_beam.position = _beam_home + _pivot - _pivot.rotated(_tilt) + Vector2(0.0, _dip)
 	_slack = maxf(0.0, _slack - delta * 1.4)
@@ -234,19 +277,19 @@ func _strain() -> float:
 func _draw() -> void:
 	if _beam == null:
 		return
-	var down := Vector2(0.0, _dip)
 	var tint := Color(1.5, 1.05, 0.7) if _strain() > 0.0 else Color.WHITE
 	if half_turns == 0:
 		_draw_slack(_ring, _neck, _length - _ring.distance_to(_neck), tint)
 	else:
 		var bands := ceili(half_turns * 0.5)
-		var first := Vector2(beam_x() + (bands - 1) * BAND_GAP * 0.5, _bar.end.y + 1.0) + down
+		var first := Vector2(beam_x() + (bands - 1) * BAND_GAP * 0.5, _bar.end.y + 1.0)
 		var last := Vector2(beam_x() - (bands - 1) * BAND_GAP * 0.5, 0.0)
-		last.y = (_bar.position.y - 1.0 if _neck.y < _bar.get_center().y else _bar.end.y + 1.0) + _dip
-		GearArt.draw_chain(self, _ring, first, 3.0)
+		last.y = _bar.position.y - 1.0 if _neck.y < _bar.get_center().y else _bar.end.y + 1.0
+		last = _with_beam(last)
+		GearArt.draw_chain(self, _ring, _with_beam(first), 3.0)
 		for i in bands:
 			var x := first.x - i * BAND_GAP
-			GearArt.draw_chain(self, Vector2(x - 1.5, _bar.position.y - 1.5 + _dip), Vector2(x + 1.5, _bar.end.y + 1.5 + _dip), 0.0)
+			GearArt.draw_chain(self, _with_beam(Vector2(x - 1.5, _bar.position.y - 1.5)), _with_beam(Vector2(x + 1.5, _bar.end.y + 1.5)), 0.0)
 		if is_caught():
 			GearArt.draw_chain(self, last, _edge(), 0.0, tint)
 		else:
@@ -264,7 +307,7 @@ func _draw() -> void:
 
 ## 吊住的那一側，橫梁上緣的角。
 func _edge() -> Vector2:
-	return Vector2(beam_x() + side_of(_neck.x) * (beam_half() - 3.0), _bar.position.y - 1.0 + _dip)
+	return _with_beam(Vector2(beam_x() + side_of(_neck.x) * (beam_half() - 3.0), _bar.position.y - 1.0))
 
 
 func _draw_front() -> void:

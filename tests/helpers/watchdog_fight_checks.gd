@@ -11,6 +11,7 @@ static func run(suite: EnemySuiteBase) -> void:
 	await _comes_back(suite, saved)
 	await _whistle(suite)
 	await _learns(suite)
+	await _beam_is_no_perch(suite)
 
 
 static func _open(suite: EnemySuiteBase) -> Watchdog:
@@ -163,6 +164,50 @@ static func _whistle(suite: EnemySuiteBase) -> void:
 	await suite.end_level(suite.level)
 
 
+## 站在橫梁上連開三槍，牠就把橫梁撞開：她掉下來、一時站不上去，盪完又站得上去。開一槍不會。第一、二段都一樣。
+static func _beam_is_no_perch(suite: EnemySuiteBase) -> void:
+	for blind: bool in [false, true]:
+		var dog := await _open(suite)
+		var player := suite.level.player
+		player.global_position = Vector2(dog.chain.beam_x(), dog.chain.beam_top() - 1.0)
+		player.velocity = Vector2.ZERO
+		dog._awake = true
+		if blind:
+			dog.chain.half_turns = WatchdogChain.CAUGHT
+			dog.break_part(Watchdog.COLLAR)
+			dog._pending_shift = false
+		dog.fsm.transition(&"idle")
+		await suite.physics_frames(4)
+		var label := "blind" if blind else "chained"
+		dog._on_player_shot(player.global_position)
+		suite.check(not dog._wants_beam() and dog._on_beam(player), "%s: one shot from the beam is let go" % label)
+		for i in 2:
+			dog._beam_heard = 1.0
+			dog._on_player_shot(player.global_position)
+		suite.check(dog._wants_beam(), "%s: the third shot in a row is not" % label)
+		dog.fsm.transition(&"idle")
+		if blind:
+			dog.ears.hear(dog.dock.center(), 1.0)  # 正在聽別的聲音也一樣
+		var swung := -1
+		var down := false
+		for i in 60 * 5:
+			await suite.physics_frames(1)
+			if swung < 0 and dog.chain.is_swinging():
+				swung = i
+			down = down or player.global_position.y > dog.chain.beam_top() + 50.0
+			if down:
+				break
+		suite.check(swung >= 40, "%s: it warns before it rams the beam (%d frames)" % [label, swung])
+		suite.check(down, "%s: she drops off the beam (y %.0f, top %.0f)" % [label, player.global_position.y, dog.chain.beam_top()])
+		dog.set_physics_process(false)
+		for i in 60 * 6:
+			if not dog.chain.is_swinging():
+				break
+			await suite.physics_frames(1)
+		suite.check(not dog.chain.is_swinging() and dog.chain._deck.collision_layer == Layers.PLATFORM, "%s: the beam settles and can be stood on again" % label)
+		await suite.end_level(suite.level)
+
+
 ## 撞歪過底座就認得它：聲音在底座上時煞住，聲音在後面才撞；看過門怎麼動，就先伏低再竄過去。打頭目時電話亭不能撥。
 static func _learns(suite: EnemySuiteBase) -> void:
 	var dog := await _open(suite)
@@ -170,6 +215,13 @@ static func _learns(suite: EnemySuiteBase) -> void:
 	dog._awake = true
 	dog._show_boss_bar("看門狗")
 	suite.check(HudRules.boss_fight and HudRules.hud_combat(), "the booth, talks and notices wait while the boss bar is up")
+	for node in suite.level.get_tree().get_nodes_in_group(NpcActor.GROUP):
+		var npc := node as NpcActor
+		if npc != null:
+			npc._combat_prompt_shown = true
+			npc._player_in_range = true
+			npc._prompt_player = suite.level.player
+			suite.check(not npc._prompt_reach(), "%s does not explain why it cannot talk during a boss fight" % npc.data.id)
 	dog.chain.half_turns = WatchdogChain.CAUGHT
 	dog.break_part(Watchdog.COLLAR)
 	dog.dock.restore(WatchdogDock.State.LOOSE)

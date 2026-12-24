@@ -49,6 +49,8 @@ signal mechanism_toggled(channel: StringName, active: bool)
 signal world_noise(world_position: Vector2, loudness: float)
 ## 主角的一步踩在地上（腳底的位置、0～1 的輕重）：濕的地面濺起水花（BG-113）。
 signal footfall(world_position: Vector2, loudness: float)
+## 主角開了一槍（槍口的位置）。
+signal player_shot(muzzle: Vector2)
 signal checkpoint_reached(position: Vector2)
 signal lives_changed(lives: int)
 signal codex_card_unlocked(card_id: StringName, is_new: bool)
