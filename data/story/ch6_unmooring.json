@@ -8785,7 +8785,7 @@
      "do": "scene",
      "id": "ch6_plaza_speaker",
      "pos": [
-      147,
+      196,
       259.2
      ],
      "zoom": 1.35,
@@ -9019,7 +9019,7 @@
      "do": "move",
      "id": "queue_worker",
      "to": [
-      28.0,
+      38.0,
       296
      ],
      "time": 0.9,
@@ -9131,8 +9131,8 @@
      "id": "queue_hawker",
      "hand": "front",
      "to": [
-      283.0,
-      176.0
+      266.0,
+      195.0
      ],
      "time": 0.5,
      "wait": true,
@@ -9154,8 +9154,8 @@
        "id": "queue_hawker",
        "hand": "front",
        "to": [
-        285.0,
-        206.0
+        266.0,
+        213.0
        ],
        "time": 1.6,
        "wait": true,
@@ -9179,8 +9179,8 @@
        "id": "queue_hawker",
        "hand": "front",
        "to": [
-        283.0,
-        240.0
+        266.0,
+        231.0
        ],
        "time": 2.4,
        "wait": true,
@@ -9235,7 +9235,7 @@
      "do": "scene",
      "id": "ch6_plaza_speaker",
      "pos": [
-      147,
+      196,
       259.2
      ],
      "zoom": 1.35,
@@ -9597,6 +9597,20 @@
      "layer": 2
     },
     {
+     "do": "prop_move",
+     "id": "chen_raincoat",
+     "to": [
+      382.5,
+      222.5
+     ],
+     "time": 0
+    },
+    {
+     "do": "prop_visible",
+     "id": "chen_raincoat",
+     "visible": true
+    },
+    {
      "do": "reach",
      "id": "queue_last",
      "hand": "front",
@@ -9667,6 +9681,20 @@
      "weapon": "",
      "phase": 4.2,
      "layer": 0
+    },
+    {
+     "do": "prop_move",
+     "id": "watcher_black_umbrella",
+     "to": [
+      122.4,
+      154.9
+     ],
+     "time": 0
+    },
+    {
+     "do": "prop_visible",
+     "id": "watcher_black_umbrella",
+     "visible": true
     },
     {
      "do": "reach",
@@ -9753,7 +9781,7 @@
      "do": "scene",
      "id": "ch6_plaza_speaker",
      "pos": [
-      107,
+      196,
       259.2
      ],
      "zoom": 1.35,

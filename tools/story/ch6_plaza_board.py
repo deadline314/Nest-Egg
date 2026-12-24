@@ -22,6 +22,7 @@ LATER = {"harbor_plaza__screen_pages_2_3.png": "screen_later_pages", "harbor_pla
 SET = LevelSet(STAGE_ID, floor=FLOOR, scale=SCALE, anchor=SCREEN, anchor_x=240.0)
 HAWKER, MACHINE = "queue_hawker", "plaza_kiosk"
 UMBRELLA = plaza.UMBRELLA
+PROP_SCALES = {plaza.UMBRELLA: plaza.UMBRELLA_SCALE, plaza.COAT: plaza.COAT_SCALE}
 
 
 def _placed(layer: dict) -> dict:
@@ -38,9 +39,9 @@ STAGE = Stage(
             *(layer for layer in plaza.STAGE.layers if layer.get("id") in (plaza.UMBRELLA, plaza.COAT)),
             {"kind": "rain", "depth": "front", "opacity": 0.38, "rain": 0.95, "wind": 0.3, "floor": FLOOR}))
 
-SHOT_QUEUE = dict(x=147, y=237, zoom=1.35)       # 申請機、隊頭到蹲著的女人
+SHOT_QUEUE = dict(x=196, y=237, zoom=1.35)       # 申請機、隊頭到蹲著的女人
 FINDER_X = 246.0                                 # 站在第一頁左邊，伸手摸得到
-FIRST_LINE, MIDDLE, LAST_LINE = [283.0, 176.0], [285.0, 206.0], [283.0, 240.0]
+FIRST_LINE, MIDDLE, LAST_LINE = [266.0, 195.0], [266.0, 213.0], [266.0, 231.0]   # 第一頁三列編號的左邊，肩膀到腰的高度
 # 後面來的人：站在螢幕前面各看各的，不排成一直線。（誰, 站哪裡, 面向）
 CROWD = (("queue_worker", 338.0, 1), (NURSE, 196.0, 1), ("queue_last", 404.0, -1), ("queue_umbrella", 140.0, 1))
 ALI_X = 466.0
@@ -72,11 +73,18 @@ def _hawker(x: float, facing: int) -> dict:
 
 
 def _standing(who: str, x: float, facing: int, layer: int) -> list[dict]:
+    """排隊時的那個人換個地方站；手上的東西先搬到他手邊，面向另一邊時手也跟著換邊。"""
     person = next(p for p in plaza.QUEUE if p["ident"] == who)
     steps = plaza._person(layer, {**{k: v for k, v in person.items() if k not in ("pose", "pose_reason", "pose_support", "loop")},
                                   "x": x, "hands": {} if who == NURSE else person.get("hands", {})})
-    return _named([{**step, "facing": facing} if step["do"] == "actor" else
-                   {**step, "to": [step["to"][0] * -facing, step["to"][1]]} if step.get("space") == "actor" else step for step in steps])
+    steps = _named([{**step, "facing": facing} if step["do"] == "actor" else
+                    {**step, "to": [step["to"][0] * -facing, step["to"][1]]} if step.get("space") == "actor" else step for step in steps])
+    if "holds" not in person:
+        return steps
+    prop, grip, hand = person["holds"]
+    scale = PROP_SCALES[prop]
+    at = [round(x - facing * hand[0] - grip[0] * scale, 1), round(FLOOR + hand[1] - grip[1] * scale, 1)]
+    return [steps[0], dict(do="prop_move", id=prop, to=at, time=0), dict(do="prop_visible", id=prop, visible=True), *steps[1:]]
 
 
 def plaza_steps() -> tuple[dict, ...]:
@@ -85,7 +93,7 @@ def plaza_steps() -> tuple[dict, ...]:
         fade(1.0, 0.0), *_queue(plaza.SHOT_WIDE), letterbox(), fade(0.0, 1.2), wait(1.6),
         *_queue(SHOT_QUEUE), wait(0.6),
         say(MACHINE, "下一位。"),
-        move("queue_worker", 28.0, FLOOR, t=0.9), sfx("ch2_radio_static", -26.0), wait(0.5),
+        move("queue_worker", 38.0, FLOOR, t=0.9), sfx("ch2_radio_static", -26.0), wait(0.5),
         # 喇叭在念名字；小販聽到，走出隊伍
         sfx("phone_voice", -16.0), wait(0.4), face(HAWKER, 1), wait(0.9),
         dict(move(HAWKER, 330.0, FLOOR + 4, t=2.6), layer=3), wait(0.2),
@@ -112,6 +120,6 @@ def plaza_steps() -> tuple[dict, ...]:
             {**actor("ali", "ali", ALI_X, FLOOR, facing=-1, scale=SCALE), "layer": 1, "hands_still": True}]),
         wait(2.6),
         # 申請機前面沒有人了
-        stage(plaza.STAGE_ID, SHOT_QUEUE["x"] - 40, SHOT_QUEUE["y"], zoom=SHOT_QUEUE["zoom"], fade_in=0.0, feet=FLOOR), wait(0.8),
+        stage(plaza.STAGE_ID, SHOT_QUEUE["x"], SHOT_QUEUE["y"], zoom=SHOT_QUEUE["zoom"], fade_in=0.0, feet=FLOOR), wait(0.8),
         say(MACHINE, "下一位。"), wait(2.2), fade(1.0, 1.2),
     )
