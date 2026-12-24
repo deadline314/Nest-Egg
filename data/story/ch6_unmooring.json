@@ -9120,7 +9120,7 @@
      "do": "move",
      "id": "queue_hawker",
      "to": [
-      233.0,
+      258.0,
       296
      ],
      "time": 1.3,
@@ -9131,7 +9131,7 @@
      "id": "queue_hawker",
      "hand": "front",
      "to": [
-      266.0,
+      272.0,
       195.0
      ],
      "time": 0.5,
@@ -9154,7 +9154,7 @@
        "id": "queue_hawker",
        "hand": "front",
        "to": [
-        266.0,
+        272.0,
         213.0
        ],
        "time": 1.6,
@@ -9179,7 +9179,7 @@
        "id": "queue_hawker",
        "hand": "front",
        "to": [
-        266.0,
+        272.0,
         231.0
        ],
        "time": 2.4,
@@ -9543,7 +9543,7 @@
      "id": "queue_hawker",
      "kind": "ch2_hawker",
      "pos": [
-      233.0,
+      258.0,
       296
      ],
      "facing": 1,
