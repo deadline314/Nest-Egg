@@ -95,7 +95,7 @@ func _test_locale_narration() -> void:
 	var expected_seen := Story._seen.duplicate(true)
 	var expected_completed := Story._completed.duplicate(true)
 	var expected_flags := GameState.world_flags.duplicate(true)
-	var narration := {"zh": "沉港市的下層港區，雨沒有停過，水位每晚都在漲。", "ja": "沈港市の下層の港湾区では、雨が降りやまず、水位は毎晩上がり続けている。", "en": "In Sinkport's lower docks, the rain never stops, and the water rises every night."}
+	var narration := {"zh": "沉港市的下層港區，雨沒有停過，水位每晚都在漲。", "ja": "沈港市の下層港区。雨がやんだことはなく、水位は毎晩上がっていく。", "en": "In the Lower Harbor of Sinkport, the rain has never stopped, and the water climbs every night."}
 	var subtitles := {"zh": "巢蛋當舖", "ja": "巣卵質店", "en": "Nest Egg Pawnshop"}
 	for language: String in ["ja", "en", "zh"]:
 		check(Story.set_language(language), "the prologue supports %s" % language)

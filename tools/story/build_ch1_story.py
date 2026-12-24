@@ -608,7 +608,7 @@ def build():
         say('rin', "這間診所我沒登記過。"),
         say('lamp', "這裡用天穹的技術復原身體，第一次來要先建檔。"),
         say('lamp', "建檔後就登記電話亭，下次會在備份的亭子醒來。"),
-        say('rin', "你聲音跟電話亭那個好像。", ja="電話ボックスの声、お前に似てるな。", en="You sound like the phone booth."),
+        say('rin', "你聲音跟電話亭那個好像。", ja="お前の声、電話ボックスのやつに似てるな。", en="You sound like the one in the phone booth."),
         say('lamp', "港區的男生聲音聽起來都差不多啦。"),
         wait(0.9),
         say('rin', "復原也要收費吧？"),

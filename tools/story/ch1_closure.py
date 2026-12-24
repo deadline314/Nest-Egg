@@ -622,7 +622,7 @@ def _clinic_and_home(source):
         # 推近到凜的臉：她坐在檢查台上，鏡頭中心夠高才不會把頭與馬尾推進 21:9 黑邊（ST-22）。
         {"do": "camera", "pos": [316, 198], "zoom": 1.55, "time": 1.0},
         say("lamp", "建好之後，妳下次會在按過的那個電話亭醒來，不用再麻煩別人載妳了。"),
-        {**say("rin", "你聲音跟電話亭那個好像。"), "ja": "電話ボックスの声、お前に似てるな。", "en": "You sound like the phone booth.", "transcreate": True},
+        {**say("rin", "你聲音跟電話亭那個好像。"), "ja": "お前の声、電話ボックスのやつに似てるな。", "en": "You sound like the one in the phone booth.", "transcreate": True},
         say("lamp", "港區的男生聲音聽起來都差不多啦。"),
         {"do": "camera", "pos": [316, 205], "zoom": 1.4, "time": 1.0},
         say("lamp", "第一次建檔不用錢，下次就要扣錢了。還有……妳可能會忘掉一些事情。"),
