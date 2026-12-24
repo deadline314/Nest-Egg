@@ -73,6 +73,7 @@ var _thunder_pitch := 1.0
 var _noise: ColorRect
 var _center_text: Label
 var _center_sub: Label
+var _narration: Label
 var _skip_hint: Label
 ## 「Escape 跳過」平常不顯示：按了任何鍵、手把鍵或滑鼠鍵之後才淡入，停一會兒再淡出（電影化過場的慣例，畫面上不常駐操作字）。
 const SKIP_HINT_HOLD := 3.0
@@ -413,7 +414,7 @@ func _build_ui() -> void:
 	_noise = _make_noise_rect()
 	_initial_cover_pending = not _overlay_mode
 	_fade = _overlay(Color(0, 0, 0, 1.0 if _initial_cover_pending else 0.0))
-	# 置中旁白（時間跳躍、地點）用時刻標題的字體（NE-422）；字級照原本的設定。
+	# 章名與地點用時刻標題的字體（NE-422）。
 	_center_text = UiKit.with_role_font(UiKit.label("", UiKit.FS_DISPLAY, UiStyle.color(&"ink"), HORIZONTAL_ALIGNMENT_CENTER), &"display") as Label
 	_center_text.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_center_text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -424,13 +425,20 @@ func _build_ui() -> void:
 	_root.add_child(_center_text)
 	# 副標用亮字加一圈淡淡的暗邊：夜景與霧裡都讀得出來，不加黑底（BG-116）
 	_center_sub = UiKit.heavy(UiKit.label("", UiKit.FS_BODY, UiStyle.color(&"ink"), HORIZONTAL_ALIGNMENT_CENTER))
-	_center_sub.add_theme_color_override(&"font_outline_color", Color(0.02, 0.02, 0.06, 0.65))
-	_center_sub.add_theme_constant_override(&"outline_size", 4)
+	_add_dark_rim(_center_sub)
 	_center_sub.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_center_sub.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_center_sub.offset_top = 36
 	_center_sub.modulate.a = 0.0
 	_root.add_child(_center_sub)
+	# 旁白是要讀的句子，自己一個內文標籤：和章名共用的話，像素大字會把內文字級蓋掉（ST-89）
+	_narration = UiKit.label("", UiKit.FS_BODY)
+	_narration.add_theme_font_override(&"font", UiStyle.strong_font())
+	_add_dark_rim(_narration)
+	_narration.language = Story.language
+	_narration.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_narration.modulate.a = 0.0
+	_root.add_child(_narration)
 	_dialogue = CutsceneDialogue.new()
 	_root.add_child(_dialogue)
 	_skip_hint = UiKit.label("", UiKit.FS_BODY, UiStyle.color(&"muted"), HORIZONTAL_ALIGNMENT_RIGHT)
@@ -1200,20 +1208,36 @@ func _do_narrate(step: Dictionary) -> void:
 	var lines: Array = step.get("lines", [])
 	var hold := float(step.get("time", 2.2))
 	var text := "\n".join(PackedStringArray(lines.map(func(l: Variant) -> String: return str(l))))
-	_center_text.add_theme_font_override(&"font", UiStyle.strong_font())
-	_center_text.add_theme_font_size_override(&"font_size", UiKit.FS_BODY)
-	_center_text.add_theme_color_override(&"font_color", StageLayers.color_of(step.get("color", "#9fd6e4")))
-	_center_text.text = text
-	_center_text.visible_ratio = 0.0
-	_center_text.modulate.a = 1.0
+	_place_narration(step.get("at", []))
+	_narration.add_theme_color_override(&"font_color", StageLayers.color_of(step.get("color", "#9fd6e4")))
+	_narration.text = UiKit.keep_phrases(text)
+	_narration.visible_ratio = 0.0
+	_narration.modulate.a = 1.0
 	var type_time := maxf(0.4, float(text.length()) * 0.05)
 	var tween := _new_tween()
-	tween.tween_property(_center_text, "visible_ratio", 1.0, type_time)
+	tween.tween_property(_narration, "visible_ratio", 1.0, type_time)
 	await _wait_tween(tween)
 	await _wait_time(hold)
 	var out := _new_tween()
-	out.tween_property(_center_text, "modulate:a", 0.0, 0.4)
+	out.tween_property(_narration, "modulate:a", 0.0, 0.4)
 	await _wait_tween(out)
+
+
+## at：[左緣, 上緣, 最寬]，畫面像素，靠左排；沒寫就放在畫面正中央。
+func _place_narration(at: Array) -> void:
+	_narration.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var placed := at.size() == 3
+	_narration.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if placed else HORIZONTAL_ALIGNMENT_CENTER
+	_narration.vertical_alignment = VERTICAL_ALIGNMENT_TOP if placed else VERTICAL_ALIGNMENT_CENTER
+	if placed:
+		_narration.offset_left = float(at[0])
+		_narration.offset_top = float(at[1])
+		_narration.offset_right = float(at[0]) + float(at[2]) - SCREEN.x
+
+
+static func _add_dark_rim(label: Label) -> void:
+	label.add_theme_color_override(&"font_outline_color", Color(0.02, 0.02, 0.06, 0.65))
+	label.add_theme_constant_override(&"outline_size", 4)
 
 
 func _do_title(step: Dictionary) -> void:

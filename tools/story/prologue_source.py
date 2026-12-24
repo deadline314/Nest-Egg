@@ -34,10 +34,15 @@ def done(*flags):
 import shop_staging  # noqa: E402
 
 
+NARRATION_BOX = [44, 214, 240]  # 開場旁白：左邊的水面，當舖的牆從畫面 x 305 開始
+
+
 def _p01():
     steps = [
         {"do": "scene", "id": "rainy_harbor", "pos": [320, 330], "fade": 1.0},
-        legacy.narrate(["沉港市的下層港區，雨沒有停過，水位每晚都在漲。", "在這座城市，人死了還可以再來一次。"], 2.6),
+        # 一次一句，放在左邊的海面上，不壓到當舖的招牌（ST-89）
+        legacy.narrate(["沉港市的下層港區，雨沒有停過，水位每晚都在漲。"], 2.0, at=NARRATION_BOX),
+        legacy.narrate(["在這座城市，人死了還可以再來一次。"], 2.2, at=NARRATION_BOX),
         # 標題移到左邊的水面與霧上方，不壓到右邊當舖的牆與掛燈（BG-116）
         legacy.title("序章　雨裡的燈", "巢蛋當舖", 1.8, x=-110.0),
         # 21:9 遮幅（ST-22）：腳底在對話框頂（y≈232）之上、頭頂在上黑邊（y≈43）之下，人在畫面上約 3 倍。

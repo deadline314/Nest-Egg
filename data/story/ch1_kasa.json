@@ -9437,16 +9437,36 @@
     {
      "do": "narrate",
      "lines": [
-      "沉港市的下層港區，雨沒有停過，水位每晚都在漲。",
+      "沉港市的下層港區，雨沒有停過，水位每晚都在漲。"
+     ],
+     "time": 2.0,
+     "at": [
+      44,
+      214,
+      240
+     ],
+     "lines_ja": [
+      "沈港市の下層港区。雨がやんだことはなく、水位は毎晩上がっていく。"
+     ],
+     "lines_en": [
+      "In the Lower Harbor of Sinkport, the rain has never stopped, and the water climbs every night."
+     ]
+    },
+    {
+     "do": "narrate",
+     "lines": [
       "在這座城市，人死了還可以再來一次。"
      ],
-     "time": 2.6,
+     "time": 2.2,
+     "at": [
+      44,
+      214,
+      240
+     ],
      "lines_ja": [
-      "沈港市の下層港区。雨がやんだことはなく、水位は毎晩上がっていく。",
       "この街では、人は死んでも、もう一度やり直せる。"
      ],
      "lines_en": [
-      "In the Lower Harbor of Sinkport, the rain has never stopped, and the water climbs every night.",
       "In this city, you can die and get another try."
      ]
     },

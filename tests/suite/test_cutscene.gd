@@ -88,6 +88,7 @@ func run() -> void:
 	await _test_initial_stage_fade()
 	await _test_gallery_initial_stage_fade()
 	await _test_play_all_steps()
+	await _test_narration_is_read_not_shouted()
 	await _test_skip()
 	await _test_broken_data()
 	await _test_missing_stage()
@@ -842,6 +843,36 @@ func _test_play_all_steps() -> void:
 	await frames(2)
 	check(not is_instance_valid(player), "演出結束後播放器釋放")
 	check(not runner.get_tree().paused, "演出結束後還原成未暫停")
+
+
+## 旁白是內文字級，放在指定的框裡，只在標點後換行；前一個章名的像素大字不會留在它身上（ST-89）。
+func _test_narration_is_read_not_shouted() -> void:
+	_finished_ids.clear()
+	var box := [44, 214, 240]
+	var player := _play(&"test_narration", {"steps": [
+		{"do": "title", "text": "章名", "sub": "", "time": 0.05},
+		{"do": "narrate", "lines": ["沉港市的下層港區，雨沒有停過，水位每晚都在漲。"], "time": 30.0, "at": box},
+	]}, 1.0)
+	var label: Label = player._narration
+	var waited := 0
+	while label.visible_ratio < 1.0 or label.text.is_empty():
+		await frames(5)
+		waited += 5
+		if waited > 1200:
+			break
+	check(label.get_theme_font_size(&"font_size") == UiKit.scaled_size(UiKit.FS_BODY) and label.get_theme_font(&"font") == UiStyle.strong_font(), "旁白是內文字級與內文字體")
+	check(Rect2(box[0], box[1], box[2], 100).encloses(label.get_global_rect().intersection(Rect2(0, 0, 640, box[1] + 60))), "旁白在指定的框裡 %s" % label.get_global_rect())
+	var starts := PackedStringArray()
+	var line_y := -1.0
+	for i in label.text.length():
+		var at := label.get_character_bounds(i)
+		if at.size.x > 0.0 and at.position.y > line_y + 2.0:
+			line_y = at.position.y
+			starts.append(label.text.substr(maxi(0, i - 1), 1))
+	check(starts.size() == 2 and UiKit.PHRASE_ENDS.contains(starts[1]), "旁白在標點後換行，不切開詞 %s" % [starts])
+	player.skip()
+	check(await _wait_finished(&"test_narration", 120), "旁白可以跳過")
+	check(not CutsceneChecker.validate("box", {"steps": [{"do": "scene", "id": "test_room"}, {"do": "narrate", "lines": ["雨。"], "at": [500, 214, 240]}]}, _speakers()).is_empty(), "超出畫面的旁白位置會被檢查擋下")
 
 
 func _test_skip() -> void:

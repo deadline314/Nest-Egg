@@ -366,8 +366,12 @@ def stage(stage_id, x=320, y=180, zoom=1.0, fade_in=1.2, feet=None):
     return {"do": "scene", "id": stage_id, "pos": [x, clamp_camera_y(y, zoom)], "zoom": zoom, "fade": fade_in}
 
 
-def narrate(lines, t=2.4):
-    return {"do": "narrate", "lines": lines, "time": t}
+def narrate(lines, t=2.4, at=None):
+    """at：[左緣, 上緣, 最寬]，畫面像素；不給就放在畫面正中央。"""
+    step = {"do": "narrate", "lines": lines, "time": t}
+    if at:
+        step["at"] = at
+    return step
 
 
 def title(text, sub, t=2.6, color="#35e0ff", x=0.0):

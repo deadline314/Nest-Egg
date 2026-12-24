@@ -6,6 +6,7 @@ extends TestSuite
 func run() -> void:
 	_test_font()
 	_test_font_switch_keeps_shaped_glyphs_alive()
+	_test_phrases_stay_whole()
 	_test_sizes()
 	_test_small_heavy_text()
 	await _test_kept_tail()
@@ -182,6 +183,12 @@ func _test_kept_tail() -> void:
 		check(shortest >= UiKit.TAIL_CHARS and shortest < 99, "the last line of 「%s」 keeps at least %d characters (%d)" % [text, UiKit.TAIL_CHARS, shortest])
 		label.free()
 	check(UiKit.keep_tail("Stay with him for a while.") == "Stay with him for a while." and UiKit.keep_tail("短句。") == "短句。", "Latin and short lines are left alone")
+
+
+func _test_phrases_stay_whole() -> void:
+	var joined := UiKit.keep_phrases("水位漲了，走。")
+	check(joined.replace(UiKit.WORD_JOINER, "") == "水位漲了，走。" and joined.contains("，走") and joined.contains("水" + UiKit.WORD_JOINER + "位"), "Chinese breaks only after punctuation")
+	check(UiKit.keep_phrases("The rain, again.") == "The rain, again.", "Latin text is left alone")
 
 
 func _test_sizes() -> void:

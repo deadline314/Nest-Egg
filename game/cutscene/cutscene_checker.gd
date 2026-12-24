@@ -736,7 +736,15 @@ static func _check_step(where: String, kind: String, step: Dictionary, defined: 
 			var lines: Variant = step.get("lines", [])
 			if typeof(lines) != TYPE_ARRAY or (lines as Array).is_empty() or (lines as Array).size() > 3:
 				problems.append("%s 的旁白要有 1 到 3 行" % where)
+			if step.has("at") and not _is_text_box(step["at"]):
+				problems.append("%s 的 at 要是畫面內的 [左緣, 上緣, 最寬]" % where)
 	return problems
+
+
+static func _is_text_box(value: Variant) -> bool:
+	if not value is Array or (value as Array).size() != 3 or (value as Array).any(func(n: Variant) -> bool: return not (n is float or n is int)):
+		return false
+	return value[0] >= 0.0 and value[1] >= 0.0 and value[2] > 0.0 and value[0] + value[2] <= STAGE_SIZE.x and value[1] < STAGE_SIZE.y
 
 
 static func _expanded_steps(raw: Array) -> Array:

@@ -25,6 +25,8 @@ const FS_TITLE := 22
 const SCREEN_TITLE_SIZE := 36
 const FS_DISPLAY := 33
 const SENTENCE_ENDS := "。！？.!?"
+## 中日文可以換行的標點。
+const PHRASE_ENDS := "，。、；：！？」』）　"
 ## 句尾要黏在一起的字數（含句號）、零寬的不可斷行字元、中日文字與全形標點的起點。
 const TAIL_CHARS := 5
 const WORD_JOINER := "\u2060"
@@ -288,6 +290,16 @@ static func _join_tail(paragraph: String) -> String:
 		if paragraph.unicode_at(i) < CJK_START:
 			return paragraph
 	return paragraph.left(start) + WORD_JOINER.join(paragraph.substr(start).split(""))
+
+
+## 中日文只在標點後面換行，不把一個詞切成兩半（ST-89）；一段比框還寬時引擎才會從中間斷。西文照單字換行。
+static func keep_phrases(text: String) -> String:
+	var out := ""
+	for i in text.length():
+		out += text[i]
+		if i + 1 < text.length() and text.unicode_at(i) >= CJK_START and text.unicode_at(i + 1) >= CJK_START and not PHRASE_ENDS.contains(text[i]):
+			out += WORD_JOINER
+	return out
 
 
 ## 段落標題標籤：一頁只給主角（例如選中任務的名稱、目前區域）。
