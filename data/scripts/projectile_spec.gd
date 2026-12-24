@@ -32,6 +32,8 @@ const INTEGER_LIMITS := {"damage": 10000, "stagger": 1000, "pierce": 512, "guard
 @export var passes_walls: bool = false
 ## 打中的人整個飛出去（NE-593）；空的＝一般擊退。
 @export var launch: LaunchData
+## 打中的人沾上什麼（燒、電）；空的＝沒有。
+@export var status: HitStatusData
 @export var explosion_radius: float = 0.0
 @export var explosion_damage: int = 0
 @export var explode_on_expire: bool = false
@@ -59,6 +61,8 @@ func validate() -> PackedStringArray:
 		errors.append("visual_style unknown style: " + visual_style)
 	if launch != null:
 		errors.append_array(launch.validate())
+	if status != null:
+		errors.append_array(status.validate())
 	if gunfire != &"" and not GunFx.look_ids().has(String(gunfire)):
 		errors.append("gunfire unknown look: " + String(gunfire))
 	return errors

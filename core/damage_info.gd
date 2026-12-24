@@ -35,6 +35,9 @@ var swing := 0.0
 ## 打中的部位（受擊框的部位 id，空字串＝整體）；打中傷害倍率大於 1 的部位（弱點）時 weak_hit 為 true。
 var part: StringName = &""
 var weak_hit := false
+## 打中之後沾上的狀態（燒、電）；null＝沒有。over_time＝這一下是狀態慢慢扣的，被打的人不做受擊反應。
+var status: HitStatusData = null
+var over_time := false
 ## 打中的那一片掛在哪根骨頭或哪個零件（NE-599）；沒有外形資料的目標是空的。
 var bone: StringName = &""
 ## 攻擊實際碰到的點（世界座標，NE-268）；INF＝不知道，受擊方改用自己的身體中心。

@@ -128,6 +128,20 @@ var _quality := 1.0
 var _volumetrics := true
 
 
+## 現在場景裡的雨（沒有下雨的地方是 null）。
+static var _falling: RainLayer
+
+
+## 這一點現在淋得到雨嗎：有在下、頭上沒有屋頂與擋雨面。
+static func falls_on(point: Vector2) -> bool:
+	return is_instance_valid(_falling) and _falling.current_rain() > 0.0 and _falling._surface_at(point.x) >= point.y \
+			and RainShelter.roof_above(point.x, point.y) == INF
+
+
+func _enter_tree() -> void:
+	_falling = self
+
+
 func _ready() -> void:
 	_build_surfaces()
 	_build_layers()
@@ -535,6 +549,8 @@ static func _hash01(n: int) -> float:
 
 
 func _exit_tree() -> void:
+	if _falling == self:
+		_falling = null
 	PropNode.set_puddle_rain(0.0)
 	WindowRain.reset_level()
 

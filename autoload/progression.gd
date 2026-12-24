@@ -15,7 +15,7 @@ const ABILITY_DIR := "res://data/abilities"
 ## 臂盾零件（NE-269）。存檔裡只有買過零件才會出現 arm_shield 欄位，沒買時存檔內容和以前完全一樣。
 const ARM_SHIELD_DIR := "res://data/arm_shield"
 const SNAPSHOT_VERSION := 1
-const MAX_CREDITS := 99999
+const MAX_CREDITS := PartLedger.MAX_CREDITS
 
 enum UpgradeBlock { NONE, MISSING, INCOMPATIBLE, OWNED, SHORT_CREDITS }
 enum PawnBlock { NONE, NOT_ACCEPTED, TICKET_LIMIT, WALLET_FULL, NO_TICKET, SHORT_CREDITS }
@@ -43,6 +43,8 @@ var _arm_shield_catalog: Array[ArmShieldPartData] = []
 var _arm_shield_catalog_loaded := false
 ## 已裝的臂盾零件 id（依購買順序）。
 var _arm_shield_parts: Array[StringName] = []
+## 武器零件與配置（NE-641）；買賣與換上走 PartShop。
+var parts := PartLedger.new()
 
 ## Opaque owner state: only the synchronous install bundle may hand this back.
 class PreparedInstall extends RefCounted:
@@ -52,6 +54,7 @@ class PreparedInstall extends RefCounted:
 	var equipped: StringName = &""
 	var pawned: Dictionary[StringName, int] = {}
 	var arm_shield: Array[StringName] = []
+	var parts: PartLedger
 	var ledger: StoryTransactionLedger
 
 
@@ -76,7 +79,7 @@ func prepare_install(raw: Variant, catalog: InstallCatalog = null) -> Dictionary
 		if raw["version"] != SNAPSHOT_VERSION:
 			return {"error": "install/progression/version unsupported", "unknown_version": true}
 	for key: Variant in raw:
-		if not key is String or key not in ["version", "credits", "upgrades", "abilities", "equipped", "pawned", "story_transactions", "arm_shield"]:
+		if not key is String or key not in ["version", "credits", "upgrades", "abilities", "equipped", "pawned", "story_transactions", "arm_shield", "parts"]:
 			return {"error": "install/progression unknown field: %s" % key}
 	if not StoryTransactionData.integer_in(raw.get("credits"), 0, MAX_CREDITS):
 		return {"error": "install/progression/credits invalid"}
@@ -131,6 +134,10 @@ func prepare_install(raw: Variant, catalog: InstallCatalog = null) -> Dictionary
 		if not id is String or find_arm_shield_part(StringName(id)) == null or prepared.arm_shield.has(StringName(id)):
 			return {"error": "install/progression/arm_shield unknown or repeated part: %s" % [id]}
 		prepared.arm_shield.append(StringName(id))
+	var part_issues := PackedStringArray()
+	prepared.parts = PartLedger.parse(raw.get("parts", {}), part_issues)
+	if not part_issues.is_empty():
+		return {"error": "install/progression/" + part_issues[0]}
 	var ledger: Variant = raw.get("story_transactions", {"version": StoryTransactionLedger.VERSION, "receipts": {}})
 	var checked := StoryTransactionLedger.validate_snapshot(ledger)
 	if not checked["valid"]:
@@ -160,6 +167,7 @@ func _install_prepared(prepared: PreparedInstall) -> void:
 	_equipped_ability = prepared.equipped
 	_pawned = prepared.pawned
 	_arm_shield_parts = prepared.arm_shield
+	parts = prepared.parts
 	_story_transactions = prepared.ledger
 
 
@@ -356,7 +364,7 @@ func upgrades_for(weapon: WeaponData) -> Array[WeaponUpgradeData]:
 	var result: Array[WeaponUpgradeData] = []
 	var base := WeaponTuning.base_of(weapon)
 	for upgrade in upgrade_catalog():
-		if upgrade.applies_to(base):
+		if upgrade.applies_to(base) and not _by_parts(base, upgrade):
 			result.append(upgrade)
 	return result
 
@@ -382,7 +390,7 @@ func owned_upgrades(weapon: WeaponData) -> Array[WeaponUpgradeData]:
 func upgrade_block(weapon: WeaponData, upgrade: WeaponUpgradeData) -> UpgradeBlock:
 	if weapon == null or upgrade == null:
 		return UpgradeBlock.MISSING
-	if not upgrade.applies_to(WeaponTuning.base_of(weapon)):
+	if not upgrade.applies_to(WeaponTuning.base_of(weapon)) or _by_parts(weapon, upgrade):
 		return UpgradeBlock.INCOMPATIBLE
 	if has_upgrade(weapon, upgrade.id):
 		return UpgradeBlock.OWNED
@@ -415,11 +423,17 @@ func buy_upgrade(weapon: WeaponData, upgrade: WeaponUpgradeData) -> bool:
 	return true
 
 
-## 改裝後的武器（沒有改裝就是原物件）。武器欄用它計算實際數值。
+## 這項改裝已經由零件取代（NE-641），不再賣。
+func _by_parts(weapon: WeaponData, upgrade: WeaponUpgradeData) -> bool:
+	var id := WeaponTuning.base_of(weapon).id
+	return PartCatalog.replacing(id, upgrade.id) != null or PartCatalog.is_complete(id)
+
+
+## 改裝與換過零件的武器（都沒有就是原物件）。武器欄用它計算實際數值。
 func tuned(base: WeaponData) -> WeaponData:
-	if base == null or not _upgrades.has(base.id):
+	if base == null:
 		return base
-	return WeaponTuning.apply(base, owned_upgrades(base))
+	return WeaponTuning.apply(base, owned_upgrades(base), parts.fitted_levels(base.id))
 
 
 # ---------------------------------------------------------------------------
@@ -560,6 +574,7 @@ func reset_run() -> void:
 	_equipped_ability = &""
 	_pawned.clear()
 	_arm_shield_parts.clear()
+	parts = PartLedger.new()
 	credits_changed.emit(credits, 0)
 	upgrades_changed.emit()
 	abilities_changed.emit()
@@ -579,13 +594,22 @@ func snapshot() -> Dictionary:
 	var result := {"version": SNAPSHOT_VERSION, "credits": credits, "upgrades": upgrades, "abilities": abilities, "equipped": String(_equipped_ability), "pawned": pawned, "story_transactions": _story_transactions.snapshot()}
 	if not _arm_shield_parts.is_empty():
 		result["arm_shield"] = _arm_shield_parts.map(func(id: StringName) -> String: return String(id))
+	var part_state := parts.to_dict()
+	if not part_state.is_empty():
+		result["parts"] = part_state
 	return result
 
 
 ## 從快照還原；資料損毀、型別不符或引用到已不存在的改裝時略過該部分，保證不崩潰。
 func restore(data: Dictionary, notify := true) -> void:
 	_story_transactions.restore(data.get("story_transactions"), data.has("story_transactions"))
-	credits = int(RunSaveCodec.number(data.get("credits"), 0, 0, MAX_CREDITS))
+	data = data.duplicate(true)
+	data["credits"] = int(RunSaveCodec.number(data.get("credits"), 0, 0, MAX_CREDITS))
+	if not data.get("upgrades") is Dictionary:
+		data["upgrades"] = {}
+	PartLedger.tidy(data)
+	parts = PartLedger.parse(data.get("parts", {}), PackedStringArray())
+	credits = data["credits"]
 	_upgrades.clear()
 	var raw: Variant = data.get("upgrades", {})
 	if typeof(raw) == TYPE_DICTIONARY:

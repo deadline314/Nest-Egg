@@ -360,6 +360,7 @@ static func _progression(raw: Dictionary) -> Dictionary:
 			result["arm_shield"] = result["arm_shield"].filter(func(id: Variant) -> bool: return id is String)
 		else:
 			result.erase("arm_shield")
+	PartLedger.tidy(result)
 	return result
 
 

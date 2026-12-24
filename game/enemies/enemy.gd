@@ -152,6 +152,11 @@ const ALERT_VOICE_REARM := 8.0  ## 放鬆多少秒之後，再進入戰鬥才再
 
 var data: EnemyData
 var health: HealthComponent
+var _status: StatusEffects
+## 著火停下來拍火：還剩幾秒、總共幾秒，以及那個動作。
+var _pat_left := 0.0
+var _pat_time := 1.0
+const PAT_POSE := &"burning.pat"
 var hurtbox: Hurtbox
 var contact: ContactHitbox
 ## 判定框目前朝向（hit_offset 有前後位移時跟著面向翻）。
@@ -788,6 +793,10 @@ func _update_rig_action() -> void:
 		_rig_input.action = _flight.pose()
 		_rig_input.action_t = _flight.pose_progress()
 		return
+	if _pat_left > 0.0 and _stun_left <= 0.0:
+		_rig_input.action = PAT_POSE
+		_rig_input.action_t = 1.0 - _pat_left / _pat_time
+		return
 	if reaction != null:
 		_rig_input.action = reaction.pose
 		_rig_input.action_t = reaction.pose_progress()
@@ -975,6 +984,11 @@ func _physics_process(delta: float) -> void:
 	_poise_load = maxf(0.0, _poise_load - POISE_RECOVER * delta)
 	_reaction_grace_left = maxf(0.0, _reaction_grace_left - delta)
 	_shove_left = maxf(0.0, _shove_left - delta)
+	_pat_left = maxf(0.0, _pat_left - delta)
+	if _status != null:
+		_status.tick(delta)
+		if _dying:
+			return
 	_flight.tick(delta)
 	if data.uses_gravity and not is_on_floor():
 		velocity.y = minf(velocity.y + _gravity * delta, MAX_FALL_SPEED)
@@ -1259,6 +1273,13 @@ func stun(seconds: float) -> void:
 
 
 func _on_damaged(info: DamageInfo) -> void:
+	if info.over_time:
+		_flash_left = FLASH_TIME * 0.5
+		_update_damage_stage()
+		_check_finishable()
+		return
+	if info.status != null and health.current > 0:
+		status_effects().take(info.status, info)
 	_lure_left = 0.0
 	EnemyEntrance.note_fight()
 	if entrance != null:
@@ -1292,12 +1313,7 @@ func _on_damaged(info: DamageInfo) -> void:
 		_rig_input.hurt_hold = HURT_HOLD[tier]
 	if info.knockback != Vector2.ZERO and data.knockback_scale > 0.0:
 		velocity += info.knockback * data.knockback_scale
-	if not _is_finishable and data.finish_health_ratio > 0.0 and health.current > 0 \
-			and health.current <= ceili(health.max_health * data.finish_health_ratio):
-		_is_finishable = true
-		stun(data.stagger_duration)
-		Fx.burst(_center(), Palette.CYAN, 8, 90.0)
-	elif health.current > 0:
+	if not _check_finishable() and health.current > 0:
 		_apply_hit_tier(tier, info)
 	if health.current > 0 and not data.is_boss and not info.environmental and not is_engaged() and _target() != null:
 		raise_alert(_target().global_position, HIT_ALERT_SECONDS)
@@ -1306,6 +1322,36 @@ func _on_damaged(info: DamageInfo) -> void:
 	_on_hit(info)
 	if _wear != null and health.current > 0 and _parts_can_break():
 		_wear_part(info)
+
+
+## 血剩得夠少就露出可以終結的樣子；回傳是不是這一下才變成這樣。
+func _check_finishable() -> bool:
+	if _is_finishable or data.finish_health_ratio <= 0.0 or health.current <= 0 \
+			or health.current > ceili(health.max_health * data.finish_health_ratio):
+		return false
+	_is_finishable = true
+	stun(data.stagger_duration)
+	Fx.burst(_center(), Palette.CYAN, 8, 90.0)
+	return true
+
+
+## 沾在身上的燒和電（NE-641）；第一次用到才建。
+func status_effects() -> StatusEffects:
+	if _status == null:
+		_status = StatusEffects.new(self, hurtbox, rig)
+		_status.steady = data.is_boss
+		_status.stopped.connect(_on_status_stop)
+	return _status
+
+
+## 停下來：手上的動作暫停幾秒，之後從原處繼續（和畏縮同一種停）；著火的人這段時間在拍火。
+func _on_status_stop(kind: HitStatusData.Kind, seconds: float) -> void:
+	if _flight.active or _stun_left > 0.0:
+		return
+	_flinch_left = maxf(_flinch_left, seconds)
+	if kind == HitStatusData.Kind.BURN and rig != null:
+		_pat_time = seconds
+		_pat_left = seconds
 
 
 ## 反應接手之前：手上的動作收掉、停頓歸零。回傳原本還要站不穩幾秒，由反應接著演完。
@@ -1495,6 +1541,8 @@ func _apply_hit_tier(tier: HitTier, info: DamageInfo) -> void:
 
 
 func _on_blocked(info: DamageInfo) -> void:
+	if info.status != null and info.status.through_guard > 0.0 and health.current > 0:
+		status_effects().take(info.status, info, info.status.through_guard)
 	_flash_left = FLASH_TIME * 0.5
 	if rig != null and rig.animator.reaction.feels_blocked():
 		_feel_hit(info, HitTier.LIGHT, true)

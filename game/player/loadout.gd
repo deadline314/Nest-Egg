@@ -90,7 +90,7 @@ func equip(weapon: WeaponData) -> int:
 		return -1
 	var slot := find_slot(weapon.id)
 	if slot >= 0:
-		_reserve[slot] = weapon.max_reserve
+		_reserve[slot] = maxi(_reserve[slot], weapon.max_reserve)
 		if not weapon.has_magazine():
 			_mag[slot] = 0
 	elif _weapons.size() < slot_limit():
@@ -133,16 +133,15 @@ func can_select(slot: int) -> bool:
 	return slot != active_slot and _is_usable(slot)
 
 
-## 改裝變動後重新計算每把武器的實際數值。彈匣變大時，多出來的子彈直接補進彈匣。
+## 改裝、零件或配置變動後重新計算每把武器的實際數值。換零件不會多出子彈：彈匣變大不補，變小時放不下的退回備彈。
 func retune() -> void:
 	for i in _weapons.size():
-		var before := _weapons[i]
 		var after := _effective(_bases[i])
-		if after.magazine_size > before.magazine_size:
-			_mag[i] += after.magazine_size - before.magazine_size
 		_weapons[i] = after
-		if after.has_magazine():
-			_mag[i] = mini(_mag[i], after.magazine_size)
+		if after.has_magazine() and _mag[i] > after.magazine_size:
+			if not _reserve_is_infinite(i):
+				_reserve[i] += _mag[i] - after.magazine_size
+			_mag[i] = after.magazine_size
 	changed.emit()
 
 
@@ -223,7 +222,7 @@ func refill_slot(slot: int, ratio: float) -> int:
 	if ratio <= 0.0 or slot < 0 or _reserve_is_infinite(slot):
 		return 0
 	var before := _reserve[slot]
-	_reserve[slot] = mini(_weapons[slot].max_reserve, before + ceili(_weapons[slot].max_reserve * ratio))
+	_reserve[slot] = maxi(before, mini(_weapons[slot].max_reserve, before + ceili(_weapons[slot].max_reserve * ratio)))
 	if _reserve[slot] != before:
 		changed.emit()
 	return _reserve[slot] - before
@@ -254,7 +253,7 @@ func refill_all() -> void:
 		if weapon.has_magazine():
 			_mag[i] = weapon.magazine_size
 		if not _reserve_is_infinite(i):
-			_reserve[i] = weapon.max_reserve
+			_reserve[i] = maxi(_reserve[i], weapon.max_reserve)
 	_cancel_reload()
 	changed.emit()
 
@@ -327,7 +326,8 @@ func restore(data: Dictionary, default_primary: WeaponData) -> void:
 			if i < mags.size():
 				_mag[slot] = clampi(int(mags[i]), 0, _weapons[slot].magazine_size)
 			if i < reserves.size():
-				_reserve[slot] = -1 if weapon.has_infinite_reserve() else clampi(int(reserves[i]), 0, weapon.max_reserve)
+				# 換小彈匣退回來的子彈會讓備彈暫時多出不到一個彈匣。
+				_reserve[slot] = -1 if weapon.has_infinite_reserve() else clampi(int(reserves[i]), 0, weapon.max_reserve + _weapons[slot].magazine_size)
 	if _weapons.is_empty() and default_primary == null:
 		default_primary = load(FALLBACK_PRIMARY) as WeaponData if ResourceLoader.exists(FALLBACK_PRIMARY) else null
 		var recovery := "先空著手（讀不到 %s）" % FALLBACK_PRIMARY if default_primary == null else "改用 %s" % FALLBACK_PRIMARY

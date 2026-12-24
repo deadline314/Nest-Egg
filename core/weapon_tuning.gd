@@ -7,15 +7,21 @@ const META_BASE := &"tuning_base"
 const META_PARTS := &"tuning_visual_parts"
 
 
-## upgrades：該武器已有的 WeaponUpgradeData。
-static func apply(base: WeaponData, upgrades: Array[WeaponUpgradeData]) -> WeaponData:
+## 零件能改的數字（PartLevelData.stats）。比例是 0.1＝多一成。
+const STATS: Array[StringName] = [&"damage", &"fire_rate", &"pellets", &"magazine", &"reload", &"spread", &"range", &"recoil"]
+const MAX_DAMAGE := 0.35  # 彈丸數也算在裡面
+const MAX_FIRE_RATE := 0.2
+
+
+## upgrades：該武器已有的 WeaponUpgradeData；parts：裝著的零件現在這一級的樣子。
+static func apply(base: WeaponData, upgrades: Array[WeaponUpgradeData], parts: Array[PartLevelData] = []) -> WeaponData:
 	if base == null:
 		return null
 	var effective: Array[WeaponUpgradeData] = []
 	for upgrade in upgrades:
 		if upgrade != null and upgrade.applies_to(base):
 			effective.append(upgrade)
-	if effective.is_empty():
+	if effective.is_empty() and parts.is_empty():
 		return base
 	var tuned := base.duplicate() as WeaponData
 	tuned.set_meta(META_BASE, base)
@@ -32,7 +38,50 @@ static func apply(base: WeaponData, upgrades: Array[WeaponUpgradeData]) -> Weapo
 			WeaponUpgradeData.Effect.RELOAD:
 				tuned.reload_time = maxf(0.2, base.reload_time * (1.0 - upgrade.amount))
 	tuned.set_meta(META_PARTS, visual_parts)
+	if not parts.is_empty():
+		_add_parts(tuned, parts)
 	return tuned
+
+
+## 所有零件先加總、再套一次，所以順序不影響結果。子彈與重招另外複製，原本的資料不動。
+static func _add_parts(tuned: WeaponData, parts: Array[PartLevelData]) -> void:
+	var sum: Dictionary[StringName, float] = {}
+	for stat in STATS:
+		sum[stat] = 0.0
+	var status: HitStatusData = null
+	var gunfire := &""
+	for level in parts:
+		for stat in level.stats:
+			sum[stat] += level.stats[stat]
+		status = level.status if level.status != null else status
+		gunfire = level.gunfire if level.gunfire != &"" else gunfire
+		tuned.charged = level.charged if level.charged != null else tuned.charged
+	if tuned.has_magazine():
+		tuned.magazine_size = maxi(tuned.ammo_per_shot, tuned.magazine_size + roundi(sum[&"magazine"]))
+	tuned.reload_time = maxf(0.2, tuned.reload_time * (1.0 + sum[&"reload"]))
+	tuned.fire_interval /= maxf(0.1, 1.0 + minf(MAX_FIRE_RATE, sum[&"fire_rate"]))
+	_change_shot(tuned, sum, status, gunfire)
+	if tuned.charged != null:
+		tuned.charged = tuned.charged.duplicate() as ChargedShotData
+		tuned.charged.shot = tuned.charged.shot.duplicate() as WeaponData
+		sum[&"pellets"] = 0.0  # 重招自己決定打幾顆
+		_change_shot(tuned.charged.shot, sum, status, &"")
+
+
+static func _change_shot(weapon: WeaponData, sum: Dictionary[StringName, float], status: HitStatusData, gunfire: StringName) -> void:
+	weapon.spread_degrees *= maxf(0.0, 1.0 + sum[&"spread"])
+	weapon.random_spread_degrees *= maxf(0.0, 1.0 + sum[&"spread"])
+	weapon.recoil *= maxf(0.0, 1.0 + sum[&"recoil"])
+	if weapon.projectile == null:
+		return
+	var shot := weapon.projectile.duplicate() as ProjectileSpec
+	var most := weapon.projectile.damage * weapon.pellets * (1.0 + MAX_DAMAGE)
+	shot.damage = clampi(roundi(shot.damage * (1.0 + sum[&"damage"])), 1, maxi(1, floori(shot.damage * (1.0 + MAX_DAMAGE))))
+	weapon.pellets = clampi(weapon.pellets + roundi(sum[&"pellets"]), 1, maxi(1, floori(most / shot.damage)))
+	shot.lifetime *= maxf(0.1, 1.0 + sum[&"range"])
+	shot.status = status if status != null else shot.status
+	shot.gunfire = gunfire if gunfire != &"" else shot.gunfire
+	weapon.projectile = shot
 
 
 ## 改裝後武器的原始資料；沒被改裝過的武器就是它自己。

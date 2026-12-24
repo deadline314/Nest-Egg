@@ -1,0 +1,95 @@
+class_name StatusEffects
+extends RefCounted
+## 沾在一個人身上的燒和電（NE-641），誰都能用：帶著受擊框的主人建一個，在自己的物理格呼叫 tick，被打中時呼叫 take。
+## 同一種再沾一次只把時間補滿。停下來的效果對同一個人越用越短（STOP_SCALE），過了 FORGET 秒沒再發生才恢復。
+
+## 要停下來時通知主人：stop(種類, 幾秒)。
+signal stopped(kind: HitStatusData.Kind, seconds: float)
+
+const RAIN_SPEED := 3.0
+const MACHINE_BURN := 0.4
+const STOP_SCALE: Array[float] = [1.0, 0.5, 0.25, 0.0]
+const FORGET := 6.0
+## 最後這幾秒火越燒越小。
+const FADE := 1.0
+const MACHINE_MATERIALS: Array[StringName] = [&"metal", &"glass"]
+
+## 不會停下來（頭目）。
+var steady := false
+
+var _host: Node2D
+var _box: Hurtbox
+var _rig: CharacterRig
+var _kinds: Dictionary[HitStatusData.Kind, Dictionary] = {}
+var _stops := 0
+var _calm := 0.0
+var _fire: FireFx
+
+
+func _init(host: Node2D, box: Hurtbox, rig: CharacterRig = null) -> void:
+	_host = host
+	_box = box
+	_rig = rig
+
+
+func has(kind: HitStatusData.Kind) -> bool:
+	return left(kind) > 0.0
+
+
+func left(kind: HitStatusData.Kind) -> float:
+	return _kinds[kind]["left"] if _kinds.has(kind) else 0.0
+
+
+## share 是還剩幾成時間（被盾擋下時）。
+func take(status: HitStatusData, info: DamageInfo, share := 1.0) -> void:
+	var seconds := status.seconds * share
+	if status.kind == HitStatusData.Kind.BURN and _box.material_id() in MACHINE_MATERIALS:
+		seconds *= MACHINE_BURN
+	if seconds <= 0.0:
+		return
+	var fresh := not has(status.kind)
+	var due := 0.0 if fresh else float(_kinds[status.kind]["due"])
+	_kinds[status.kind] = {"left": maxf(seconds, left(status.kind)), "data": status, "due": due, "team": info.team, "source": info.source_id}
+	if fresh and status.stop_time > 0.0 and not steady:
+		var scale := STOP_SCALE[mini(_stops, STOP_SCALE.size() - 1)]
+		_stops += 1
+		_calm = 0.0
+		if scale > 0.0:
+			stopped.emit(status.kind, status.stop_time * scale)
+
+
+func clear() -> void:
+	_kinds.clear()
+
+
+func tick(delta: float) -> void:
+	_calm += delta
+	if _calm >= FORGET:
+		_stops = 0
+	for kind: HitStatusData.Kind in _kinds.keys():
+		var now := _kinds[kind]
+		var data: HitStatusData = now["data"]
+		var speed := RAIN_SPEED if kind == HitStatusData.Kind.BURN and RainLayer.falls_on(_box.center()) else 1.0
+		now["due"] += data.damage / data.seconds * minf(delta, now["left"] / speed)
+		now["left"] -= delta * speed
+		if kind == HitStatusData.Kind.BURN:
+			if _fire == null:
+				_fire = FireFx.attach(_host)
+			_fire.cling(_box.contact_bounds(), _host.get(&"velocity"), clampf(now["left"] / FADE, 0.0, 1.0), _rig)
+		if now["left"] <= 0.0:
+			_kinds.erase(kind)
+		if now["due"] >= 0.999:
+			now["due"] -= 1.0
+			_hurt(now)
+			if _box.health.is_dead:
+				_kinds.clear()
+				return
+
+
+func _hurt(now: Dictionary) -> void:
+	var info := DamageInfo.create(1, now["team"], now["source"])
+	info.origin = _host.global_position
+	info.contact_point = _box.center()
+	info.impact = 0.0
+	info.over_time = true
+	_box.health.take_damage(info)

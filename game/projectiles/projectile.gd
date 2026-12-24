@@ -346,6 +346,8 @@ func _make_damage() -> DamageInfo:
 	info.is_projectile = true
 	info.guard_pierce = spec.guard_pierce
 	info.launch = spec.launch
+	if spec.status != null and (spec.status.reach <= 0.0 or _flown <= spec.status.reach):
+		info.status = spec.status
 	if _damage_scale > 1.0:
 		info.impact = REFLECT_IMPACT  # 反彈回去的子彈是重擊
 	return info

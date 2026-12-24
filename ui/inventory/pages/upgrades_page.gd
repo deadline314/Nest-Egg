@@ -10,6 +10,8 @@ const ARM_SHIELD_ICON := "shield_cell"
 var _targets: Array[Dictionary] = []
 ## 接在武器改裝後面的臂盾零件（_entries 的後段，索引 = _targets.size() + i）。
 var _arm_targets: Array[ArmShieldPartData] = []
+## 最後面：武器零件能做的事 { "id", "act": buy / upgrade / fit / refund }。新選單（NE-645）做好前先用這一頁。
+var _part_targets: Array[Dictionary] = []
 
 
 func tab_title() -> String:
@@ -28,6 +30,7 @@ func _build_entries() -> Array[InventoryEntry]:
 	var entries: Array[InventoryEntry] = []
 	_targets.clear()
 	_arm_targets.clear()
+	_part_targets.clear()
 	if context == null or not context.is_valid():
 		return entries
 	var loadout := context.player.loadout
@@ -41,7 +44,116 @@ func _build_entries() -> Array[InventoryEntry]:
 	for part in Progression.arm_shield_catalog():
 		_arm_targets.append(part)
 		entries.append(_arm_entry_for(part))
+	for slot in Loadout.slot_limit():
+		var weapon := WeaponTuning.base_of(loadout.weapon_in(slot))
+		if weapon != null:
+			_add_part_entries(entries, weapon)
 	return entries
+
+
+func _add_part_entries(entries: Array[InventoryEntry], weapon: WeaponData) -> void:
+	for slot in PartCatalog.slots_of(weapon):
+		for part in PartCatalog.for_slot(weapon.id, slot):
+			var acts: Array[StringName] = [&"buy"]
+			if Progression.parts.owns(part.id):
+				acts = [&"fit", &"refund"] if Progression.parts.level(part.id) >= part.levels.size() else [&"fit", &"upgrade", &"refund"]
+			for act in acts:
+				if act == &"refund" and Progression.parts.level(part.id) < 2:
+					continue
+				_part_targets.append({"id": part.id, "act": act})
+				entries.append(_part_entry_for(weapon, part, act))
+
+
+func _part_entry_for(weapon: WeaponData, part: PartData, act: StringName) -> InventoryEntry:
+	var parts := Progression.parts
+	var level := parts.level(part.id)
+	var worn := parts.fitted(weapon.id, part.slot) == part.id
+	var shown := part.at_level(level + 1 if act == &"upgrade" else level)
+	var reason := _part_reason(part, act)
+	var entry := InventoryEntry.new()
+	entry.id = StringName("part:%s:%s" % [part.id, act])
+	entry.title = Labels.get_text(&"mods_name") % [weapon.short_name_for(Story.language), part.display_name_for(Story.language)]
+	entry.icon = ItemIcons.for_weapon(weapon)
+	entry.detail_icon = ItemIcons.for_weapon_hd(weapon)
+	entry.subtitle = Labels.get_text(&"part_worn") if worn else ""
+	entry.detail_tag = Labels.get_text(&"part_level") % maxi(1, level)
+	entry.detail_stats = PackedStringArray([part.good_for(Story.language), part.bad_for(Story.language)])
+	entry.detail_body = shown.note_for(Story.language)
+	entry.hint = entry.detail_body
+	match act:
+		&"buy":
+			entry.action_label = Labels.get_text(&"part_buy")
+			entry.action_hint = _price_text(shown.price())
+		&"upgrade":
+			entry.action_label = Labels.get_text(&"part_upgrade") % (level + 1)
+			entry.action_hint = _price_text(shown.price())
+		&"fit":
+			entry.action_label = Labels.get_text(&"part_remove" if worn else &"part_fit")
+		&"refund":
+			entry.action_label = Labels.get_text(&"part_refund")
+			entry.action_hint = Labels.get_text(&"part_back") % _price_text(parts.paid(part.id, 1))
+	if not reason.is_empty():
+		entry.action_hint = reason
+	entry.action_enabled = reason.is_empty()
+	return entry
+
+
+static func _price_text(price: Vector3i) -> String:
+	return "¥%d" % price.x if price.y == 0 and price.z == 0 else Labels.get_text(&"part_price") % [price.x, price.y, price.z]
+
+
+func _part_reason(part: PartData, act: StringName) -> String:
+	var block := PartShop.Block.NONE
+	match act:
+		&"buy":
+			block = PartShop.buy_block(part.id)
+		&"upgrade":
+			block = PartShop.upgrade_block(part.id)
+		&"refund":
+			block = PartShop.refund_block(part.id)
+	match block:
+		PartShop.Block.NONE:
+			pass
+		PartShop.Block.SHORT_CREDITS:
+			return Labels.get_text(&"part_short_credits")
+		PartShop.Block.SHORT_SCRAP, PartShop.Block.SHORT_FACTORY:
+			return Labels.get_text(&"part_short_material")
+		PartShop.Block.WALLET_FULL:
+			return Labels.get_text(&"part_wallet_full")
+		_:
+			return Labels.get_text(&"part_scene")
+	match PartShop.swap_block(context.player):
+		&"":
+			return ""
+		&"fight", &"boss":
+			return Labels.get_text(&"part_fight")
+	return Labels.get_text(&"part_scene")
+
+
+func _activate_part(target: Dictionary) -> bool:
+	var part := PartCatalog.find(target["id"])
+	var reason := _part_reason(part, target["act"])
+	if not reason.is_empty():
+		context.say(reason, true)
+		UiCue.fire(&"ui_denied")
+		return false
+	var said := Labels.get_text(&"part_buy")
+	match target["act"]:
+		&"buy":
+			PartShop.buy(part.id)
+		&"upgrade":
+			PartShop.upgrade(part.id)
+			said = Labels.get_text(&"part_level") % Progression.parts.level(part.id)
+		&"refund":
+			PartShop.refund(part.id)
+			said = Labels.get_text(&"part_refund")
+		&"fit":
+			var worn := Progression.parts.fitted(part.owner, part.slot) == part.id
+			PartShop.fit(part.owner, part.slot, &"" if worn else part.id)
+			said = Labels.get_text(&"part_remove" if worn else &"part_fit")
+	UiCue.fire(&"ui_confirm")
+	context.say(Labels.get_text(&"part_done") % [part.display_name_for(Story.language), said])
+	return true
 
 
 func _arm_entry_for(part: ArmShieldPartData) -> InventoryEntry:
@@ -191,7 +303,10 @@ func _activate_entry(index: int) -> bool:
 		return false
 	if index >= _targets.size():
 		var arm_index := index - _targets.size()
-		return arm_index < _arm_targets.size() and _activate_arm(_arm_targets[arm_index])
+		if arm_index < _arm_targets.size():
+			return _activate_arm(_arm_targets[arm_index])
+		var part_index := arm_index - _arm_targets.size()
+		return part_index < _part_targets.size() and _activate_part(_part_targets[part_index])
 	var target := _targets[index]
 	var weapon: WeaponData = target["weapon"]
 	var upgrade: WeaponUpgradeData = target["upgrade"]

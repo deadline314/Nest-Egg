@@ -481,7 +481,7 @@ func _test_loadout_tuning() -> void:
 	Progression.upgrades_changed.connect(loadout.retune)
 	Progression.buy_upgrade(rifle, _upgrade(MAG_ID))
 	var tuned_size := loadout.weapon_in(slot).magazine_size
-	check(tuned_size > 30 and loadout.mag_in(slot) == tuned_size, "a bigger magazine is filled immediately (%d/%d)" % [loadout.mag_in(slot), tuned_size])
+	check(tuned_size > 30 and loadout.mag_in(slot) == 30, "a bigger magazine gives no free rounds (%d/%d)" % [loadout.mag_in(slot), tuned_size])
 	check(changed[0] >= 1, "loadout announces the retune")
 	# 快照只存原始資料路徑；還原後重新套用改裝。
 	var snapshot := loadout.snapshot()

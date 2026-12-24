@@ -1,0 +1,81 @@
+class_name PartData
+extends Resource
+## 一個零件（NE-641）。加零件只在 data/parts/<武器 id>/ 加檔案；格式見 design/29-builds/DATA.md。
+
+enum Rarity { USED, FACTORY, MILITARY, UNIQUE }
+const MAX_LEVELS: Array[int] = [2, 3, 4, 5]
+const GUN_SLOTS: Array[StringName] = [&"muzzle", &"action", &"magazine", &"stock"]
+const MELEE_SLOTS: Array[StringName] = [&"blade", &"core", &"grip"]
+const SCHOOLS: Array[StringName] = [&"", &"burn", &"shock", &"dismantle", &"brawl", &"dark", &"credit"]
+
+@export var id: StringName = &""
+## 裝在哪把武器上（武器 id）。
+@export var owner: StringName = &""
+@export var slot: StringName = &""
+@export var order: int = 0
+@export var display_name: String = ""
+@export var localized_names: Dictionary[String, String] = {}
+## 好處、代價各一句。
+@export var good: String = ""
+@export var localized_goods: Dictionary[String, String] = {}
+@export var bad: String = ""
+@export var localized_bads: Dictionary[String, String] = {}
+@export var school: StringName = &""
+@export var rarity: Rarity = Rarity.USED
+@export var levels: Array[PartLevelData] = []
+## 是哪個零件的改良版；拿到時舊的收走、投資全退。
+@export var improves: StringName = &""
+
+@export_group("Old saves")
+## 舊存檔的哪一項改裝換成它、當初付多少。
+@export var replaces_upgrade: StringName = &""
+@export var replaces_price: int = 0
+
+@export_group("Look")
+## 蓋在槍身上的圖；at 是圖的左上角在槍身圖上的位置，cut 是槍身要拿掉的那一塊（都是槍身圖的像素）。
+@export var art: Texture2D
+@export var art_at := Vector2.ZERO
+@export var art_cut := Rect2()
+
+
+func display_name_for(language: String) -> String:
+	return StoryLocale.optional_text(localized_names, language, display_name)
+
+
+func good_for(language: String) -> String:
+	return StoryLocale.optional_text(localized_goods, language, good)
+
+
+func bad_for(language: String) -> String:
+	return StoryLocale.optional_text(localized_bads, language, bad)
+
+
+## 第幾級（從 1 算）的樣子；超出範圍就取最接近的一級。
+func at_level(level: int) -> PartLevelData:
+	return levels[clampi(level, 1, levels.size()) - 1]
+
+
+func validate() -> PackedStringArray:
+	var errors := PackedStringArray()
+	if id == &"" or owner == &"":
+		errors.append("id/owner missing")
+	if slot not in GUN_SLOTS and slot not in MELEE_SLOTS:
+		errors.append("slot unknown: %s" % slot)
+	if school not in SCHOOLS:
+		errors.append("school unknown: %s" % school)
+	for field: String in ["display_name", "good", "bad"]:
+		if str(get(field)).strip_edges().is_empty():
+			errors.append(field + " missing")
+	if rarity < Rarity.USED or rarity > Rarity.UNIQUE:
+		errors.append("rarity unknown")
+	elif levels.is_empty() or levels.size() > MAX_LEVELS[rarity]:
+		errors.append("levels must be 1–%d for this rarity" % MAX_LEVELS[rarity])
+	for i in levels.size():
+		if levels[i] == null:
+			errors.append("levels/%d missing" % (i + 1))
+			continue
+		for problem in levels[i].validate():
+			errors.append("levels/%d/%s" % [i + 1, problem])
+	if replaces_price < 0 or replaces_price > PartLedger.MAX_CREDITS:
+		errors.append("replaces_price outside 0–%d" % PartLedger.MAX_CREDITS)
+	return errors
