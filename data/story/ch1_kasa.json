@@ -7745,7 +7745,7 @@
      "hand": "front",
      "to": [
       -109.8,
-      211.6
+      213.3
      ],
      "time": 0.24,
      "wait": true,
@@ -7757,7 +7757,7 @@
      "hand": "front",
      "to": [
       -111.5,
-      213.1
+      214.8
      ],
      "time": 0.24,
      "wait": true,
@@ -9432,7 +9432,7 @@
   "ch1_p01_door": {
    "mode": "animated",
    "pose_policy": "supported",
-   "budget": 40.0,
+   "budget": 44.0,
    "steps": [
     {
      "do": "scene",
@@ -9664,7 +9664,7 @@
      "hand": "front",
      "to": [
       298.2,
-      211.6
+      213.3
      ],
      "time": 0.24,
      "wait": true,
@@ -9676,7 +9676,7 @@
      "hand": "front",
      "to": [
       296.5,
-      213.1
+      214.8
      ],
      "time": 0.24,
      "wait": true,
@@ -9732,7 +9732,7 @@
      "hand": "front",
      "to": [
       296.5,
-      213.1
+      214.8
      ],
      "time": 0.24,
      "wait": true,
@@ -9744,7 +9744,7 @@
      "hand": "front",
      "to": [
       298.2,
-      211.6
+      213.3
      ],
      "time": 0.24,
      "wait": true,
@@ -9904,7 +9904,7 @@
      "hand": "front",
      "to": [
       298.2,
-      211.6
+      213.3
      ],
      "time": 0.24,
      "wait": true,
@@ -9916,7 +9916,7 @@
      "hand": "front",
      "to": [
       296.5,
-      213.1
+      214.8
      ],
      "time": 0.24,
      "wait": true,

@@ -51,7 +51,8 @@ def _p01():
         # 走位照 CH01_STAGING_REQUESTS.md（NE-500，shop_staging.prologue_shop）：老K在櫃台後擦手、凜進門甩雨、掏本子寫數字、「保單」之後老K停手。
         *shop_staging.prologue_shop(say, legacy.wait, legacy.fade),
     ]
-    return {"mode": "animated", "pose_policy": "supported", "budget": 40.0, "steps": legacy.spaced(steps)}
+    # 44 秒：旁白一次一句、存錢本近景停一下，各多一秒多（ST-89、ST-94）
+    return {"mode": "animated", "pose_policy": "supported", "budget": 44.0, "steps": legacy.spaced(steps)}
 
 
 def build():
