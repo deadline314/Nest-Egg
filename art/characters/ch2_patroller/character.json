@@ -10,15 +10,13 @@
       "file": "parts/pelvis.png",
       "size": [
         282,
-        372
+        246
       ],
       "pivot": [
         138.87,
         174.12
       ],
-      "touched_up": true,
-      "hip_fitted": true,
-      "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
+      "note": "由 art_src/characters/ch2_patroller/long_coat/install.py 裝上"
     },
     "torso": {
       "file": "parts/torso.png",
@@ -57,7 +55,7 @@
       ],
       "hip_fitted": true,
       "joint_edges": [-2.88, -3.02, -3.24, -3.2, -3.17, -3.37, -3.22],
-      "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
+      "note": "由 art_src/characters/ch2_patroller/long_coat/install.py 裝上"
     },
     "leg_lower": {
       "file": "parts/leg_lower.png",
@@ -122,6 +120,30 @@
         39.05
       ],
       "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
+    },
+    "coat_tail": {
+      "file": "parts/coat_tail.png",
+      "size": [
+        282,
+        209
+      ],
+      "pivot": [
+        130.47,
+        19.12
+      ],
+      "note": "由 art_src/characters/ch2_patroller/long_coat/install.py 裝上"
+    },
+    "hip_pouch": {
+      "file": "parts/hip_pouch.png",
+      "size": [
+        80,
+        168
+      ],
+      "pivot": [
+        136.87,
+        108.12
+      ],
+      "note": "由 art_src/characters/ch2_patroller/long_coat/install.py 裝上"
     }
   },
   "parts": [
@@ -222,6 +244,20 @@
       "texture": "hand",
       "bone": "hand_front",
       "z": 9
+    },
+    {
+      "name": "coat_tail",
+      "texture": "coat_tail",
+      "bone": "coat_1",
+      "z": 4,
+      "root_attach": true,
+      "bend_partner": "coat_2"
+    },
+    {
+      "name": "hip_pouch",
+      "texture": "hip_pouch",
+      "bone": "hip",
+      "z": 5
     }
   ]
 }

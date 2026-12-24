@@ -129,29 +129,45 @@
         0.0,
         12.59
       ]
+    },
+    {
+      "name": "coat_1",
+      "parent": "hip",
+      "pos": [
+        -0.42,
+        0.4
+      ]
+    },
+    {
+      "name": "coat_2",
+      "parent": "coat_1",
+      "pos": [
+        0.0,
+        4.7
+      ]
     }
   ],
   "springs": [
     {
-      "id": "coat_hem",
-      "warp": {
-        "part": "pelvis",
-        "from": [
-          138.9,
-          194.1
-        ],
-        "to": [
-          144.9,
-          364.0
-        ],
-        "width": 282.0,
-        "pad": 72
-      },
-      "gain": 0.35,
-      "stiffness": 90,
-      "damping": 11,
-      "min": -0.14,
-      "max": 0.2
+      "bone": "coat_1",
+      "rest": 0.0,
+      "gain": 0.3,
+      "stiffness": 110,
+      "damping": 14,
+      "min": -0.12,
+      "max": 0.22,
+      "drape": "leg_front_upper",
+      "drape_gain": 0.8,
+      "drape_tip": "coat_2"
+    },
+    {
+      "bone": "coat_2",
+      "rest": 0.0,
+      "gain": 0.22,
+      "stiffness": 100,
+      "damping": 12,
+      "min": -0.1,
+      "max": 0.18
     }
   ],
   "weapon_anchor": {

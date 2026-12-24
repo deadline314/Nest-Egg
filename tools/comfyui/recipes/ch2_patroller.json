@@ -5,7 +5,7 @@
       {"paint": [[13, 322], [52, 322], [52, 356], [13, 356]], "like": [62, 340], "around_ink": true}
     ]
   },
-  "description": "巡帳員（ch2_patroller）的建置配方。功能姿勢文生圖，seed 24101；原始來源與提示保持，分件及後續步驟另驗。",
+  "description": "巡帳員（ch2_patroller）的建置配方。功能姿勢文生圖，seed 24101；原始來源與提示保持，分件及後續步驟另驗。大衣下襬與腰側袋子另外成件：重切零件後要再跑 art_src/characters/ch2_patroller/long_coat/install.py，再補法線。",
   "id": "ch2_patroller",
   "name": "巡帳員",
   "spec": "tools/comfyui/specs/ch2_patroller_side.json",
