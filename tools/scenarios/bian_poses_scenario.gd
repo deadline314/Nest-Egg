@@ -10,7 +10,7 @@ const SHOTS := [["stand", "bian"], ["over", "bian"], ["carry", "bian"], ["give",
 func run() -> void:
 	Story.auto_skip = true
 	GameState.start_new_run(GameState.difficulties[1])
-	var data := (load("res://data/levels/ch5_back_alley.tres") as LevelData).duplicate()
+	var data := (load("res://data/levels/ch5_basement_stair.tres") as LevelData).duplicate()
 	data.intro_scene = &""
 	data.show_chapter_card = false
 	level = Level.new()
@@ -24,6 +24,8 @@ func run() -> void:
 		if prompt is WorldPrompt:
 			prompt.hide()
 	await clear_enemies()
+	for haul in level.find_children("*", "HaulEncounter", true, false):
+		haul.free()
 	await wait(1.0)
 	var ground := player.global_position
 	var camera := Camera2D.new()

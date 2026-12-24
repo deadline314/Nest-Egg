@@ -4,6 +4,12 @@
   "rig": "res://art/rigs/bian.json",
   "texture_scale": 0.05,
   "scale": 1.0,
+  "eye_states": {
+    "part": "head",
+    "half_texture": "head_half",
+    "closed_texture": "head_closed",
+    "timing": {}
+  },
   "description": "外觀（skin）定義：textures 是零件圖片的尺寸與支點；parts 是把圖片掛到骨頭上的方式。由 tools/comfyui/cut_layers.py 依分件圖層切出。",
   "textures": {
     "pelvis": {
@@ -179,6 +185,30 @@
       "pivot": [
         9.43,
         40.74
+      ],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "head_half": {
+      "file": "parts/head_half.png",
+      "size": [
+        135,
+        151
+      ],
+      "pivot": [
+        32.76,
+        181.04
+      ],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "head_closed": {
+      "file": "parts/head_closed.png",
+      "size": [
+        135,
+        151
+      ],
+      "pivot": [
+        32.76,
+        181.04
       ],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },

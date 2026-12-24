@@ -38,9 +38,9 @@ const LANTERN_AT := Vector2(-2.0, -30.0)
 const HANDLE_FROM := 0.845   ## 傘圖從這裡以下是握把
 const LANTERN_WIDTH := 5.45
 const LANTERN_COLOR := Color(1.0, 0.7, 0.36)
-const LANTERN_ENERGY := 4.0
+const LANTERN_ENERGY := 2.6
 ## 燈籠紙的亮度：不要亮成一顆黃球。
-const LANTERN_TINT := Color(0.4, 0.35, 0.33)
+const LANTERN_TINT := Color(0.62, 0.55, 0.5)
 const CANOPY_REACH := 31.0   ## 傘面中心離握把多遠
 const TURN_SPEED := 9.0
 const BARE_TINT := Color(0.46, 0.47, 0.5)
