@@ -40,6 +40,9 @@ const ROOT_WIDTH := 0.95
 const TIP_WIDTH := 0.5  ## 再細就不到一個螢幕像素，線會斷
 const INK := Color(0.05, 0.03, 0.08, 0.4)
 const INK_WIDTH := 0.4  # 描邊比鞭身寬多少（兩側合計）
+## 轉圈格擋時留下的殘影：前幾格的鞭身各畫一次，越舊越淡，看起來才是一圈而不是一條彎線。
+const GHOSTS := 5
+const GHOST_ALPHA := 0.3
 const BODY_DARKEN := 0.45  # 鞭身比武器色暗多少，只讓中間那條細線亮
 
 ## 節點不會低於這條線（世界座標 y）：鞭子拖在地上，不鑽進地板。
@@ -54,6 +57,9 @@ var _prediction := PackedVector2Array()
 var _points := PackedVector2Array()
 var _length := 0.0
 var _laid := false
+var _ghosts: Array[PackedVector2Array] = []
+var _ghost_next := 0
+var _ghost_count := 0
 
 
 func _init() -> void:
@@ -62,6 +68,10 @@ func _init() -> void:
 	_shown_from.resize(NODES)
 	_prediction.resize(NODES)
 	_points.resize(NODES)
+	for i in GHOSTS:
+		var ghost := PackedVector2Array()
+		ghost.resize(NODES)
+		_ghosts.append(ghost)
 
 
 func is_laid() -> bool:
@@ -71,6 +81,18 @@ func is_laid() -> bool:
 ## 收起來（換掉武器）：下次拿出來重新垂好，不從舊位置彈過來。
 func clear() -> void:
 	_laid = false
+	_ghost_count = 0
+
+
+## 每個物理影格在 step 之前呼叫：spinning 時記下現在的樣子當殘影，停下來就一格少一條。
+func smear(spinning: bool) -> void:
+	if not spinning or not _laid:
+		_ghost_count = maxi(0, _ghost_count - 1)
+		return
+	for i in NODES:
+		_ghosts[_ghost_next][i] = _pos[i]
+	_ghost_next = (_ghost_next + 1) % GHOSTS
+	_ghost_count = mini(_ghost_count + 1, GHOSTS)
 
 
 func length() -> float:
@@ -104,7 +126,7 @@ func zigzags() -> int:
 
 ## 每個物理影格呼叫一次。root 出線口（世界座標）、handle_dir 握把的方向、length_target 鞭身現在該多長、
 ## tip_target 與 pull 是鞭梢的目標點與拉力（pull 為 0 就是完全自由）。
-func step(delta: float, root: Vector2, handle_dir: Vector2, length_target: float, tip_target: Vector2, pull: float) -> void:
+func step(delta: float, root: Vector2, handle_dir: Vector2, length_target: float, tip_target: Vector2, pull: float, drag := 0.0) -> void:
 	if not _laid:
 		_lay(root, length_target)
 	for i in NODES:
@@ -114,7 +136,7 @@ func step(delta: float, root: Vector2, handle_dir: Vector2, length_target: float
 	var dt := delta / float(SUBSTEPS)
 	var gravity_step := Vector2(0.0, GRAVITY * dt * dt)
 	var pulled := pull > 0.0
-	var keep := pow(KEEP_PER_SECOND if pulled else KEEP_PER_SECOND_FREE, dt)
+	var keep := pow(KEEP_PER_SECOND if pulled else KEEP_PER_SECOND_FREE, dt) * (1.0 - drag)  # drag：甩直之後吃掉慣性，鞭身停在打到的地方
 	var bend := not pulled and dt > 0.0
 	var iterations := PULLED_ITERATIONS if pulled else FREE_ITERATIONS
 	var frequency_step := TAU * BEND_HERTZ * dt
@@ -228,6 +250,12 @@ func draw(canvas: CanvasItem, to_local: Transform2D, tint: Color, glow: float, f
 	for i in NODES:
 		_points[i] = to_local * _shown_from[i].lerp(_pos[i], fraction)
 	var body := LightKit.glow(tint.darkened(BODY_DARKEN), glow)
+	if _ghost_count > 0:
+		canvas.draw_set_transform_matrix(to_local)
+		for age in _ghost_count:
+			var ghost := _ghosts[posmod(_ghost_next - 1 - age, GHOSTS)]
+			canvas.draw_polyline(ghost, Color(tint, GHOST_ALPHA * (1.0 - float(age) / float(GHOSTS))), ROOT_WIDTH)
+		canvas.draw_set_transform_matrix(Transform2D.IDENTITY)
 	# 芯只比鞭身亮一點：鞭身會甩過頭頂，芯太白會被算成頭髮過曝。
 	var core := LightKit.glow(tint.lerp(Color.WHITE, 0.3), glow)
 	for i in range(1, NODES):

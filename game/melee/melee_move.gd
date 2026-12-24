@@ -150,6 +150,16 @@ static func feet_at(def: Dictionary, progress: float) -> Vector4:
 	return Vector4(front.x, front.y, back.x, back.y)
 
 
+## 這一招最早在動作進度的哪裡踏出第一步；沒有踏步的招式是 0。
+static func first_step(def: Dictionary) -> float:
+	var out := INF
+	for foot: String in ["front", "back"]:
+		var step: Variant = (def.get("feet", {}) as Dictionary).get(foot)
+		if step is Array and not (step as Array).is_empty():
+			out = minf(out, float(step[0]))
+	return out if is_finite(out) else 0.0
+
+
 ## 收回站姿的權重（0＝還在招式的腳位，1＝回到待機站位）；沒寫 feet 時是 1（腳一直在待機站位）。
 static func feet_settle(def: Dictionary, progress: float) -> float:
 	var feet: Variant = def.get("feet")

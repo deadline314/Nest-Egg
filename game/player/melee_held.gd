@@ -43,7 +43,14 @@ const WHIP_ARRIVE := 0.9
 ## 招式進度裡「往後帶」結束、開始甩出去的時間點（前搖佔 0～0.4，出招 0.4～0.7）。
 const WHIP_THROW_AT := 0.16
 const WHIP_ACTIVE_FROM := 0.4
+## 用鞭子格擋：鞭梢繞著握把轉圈的半徑、每秒幾弧度、拉力；完美格擋的反擊圈放大幾倍。
+const WHIP_SPIN_RADIUS := 15.0
+const WHIP_SPIN_SPEED := 26.0
+const WHIP_SPIN_PULL := 0.5
+const WHIP_SPIN_COUNTER := 1.6
 const WHIP_ACTIVE_TO := 0.7
+const WHIP_HOLD_FROM := 0.45  # 甩到底之後鞭身停一拍（吃掉慣性），鞭梢才不會彈回來像又甩了一次
+const WHIP_HOLD_DRAG := 0.3
 ## 雙手招式時後手離前手至少多遠（世界像素，一個拳頭）。
 const SECOND_MIN := 5.0
 ## 後手握在桿尾那一段時，離桿的末端至少留多少（世界像素）。
@@ -54,6 +61,8 @@ const SECOND_STEP := 0.5
 ## 搆不到的點的懲罰（比任何搆得到的點都差）。
 const OUT_OF_REACH := 1000.0
 
+## 這一個物理影格武器轉了多少（弧度）。
+var turned := 0.0
 var _contact_sweep = preload("res://core/melee_contact_sweep.gd").new()
 
 var _visual: PlayerVisual
@@ -79,6 +88,7 @@ var _reach := -1.0
 ## 轉身途中武器朝鏡頭，畫面上變短的比例。
 var _shortened := 1.0
 var _whip_waits := false
+var _whip_spin := 0.0
 var _shown := false
 var _whip: SoftWhip
 var _base_sprite: ReflectiveBase
@@ -156,6 +166,7 @@ func update(delta: float, path: PackedFloat32Array, path_weight := 1.0, ready_an
 		carry = ready_angle
 	var target := lerp_angle(carry, swing_direction + float(_spec["swing"]), smoothstep(0.0, 1.0, _swing_blend))
 	var fresh := not _settled  # 剛拿出來或換了一把
+	var before := _angle
 	if fresh or facing != _facing:
 		_second_along = NAN
 		# 剛拿出來、或轉身：直接到位，不要掃過半圈。
@@ -165,6 +176,7 @@ func update(delta: float, path: PackedFloat32Array, path_weight := 1.0, ready_an
 		_facing = facing
 	else:
 		_follow(target, delta)
+	turned = absf(angle_difference(before, _angle))
 	_reach = -1.0
 	_shortened = 1.0
 	if _swing_blend < 1.0:
@@ -217,6 +229,14 @@ func _step_whip(delta: float, player: Player, facing: int) -> void:
 	var target := nozzle
 	var pull := 0.0
 	var rope := idle_length
+	var guard := player.melee.guard
+	var spinning := guard.is_shown() and guard.part != MeleeGuard.Part.LOWER
+	_whip.smear(spinning)
+	if spinning:
+		_whip_spin = wrapf(_whip_spin + WHIP_SPIN_SPEED * delta, -PI, PI)
+		var ring := WHIP_SPIN_RADIUS * (WHIP_SPIN_COUNTER if guard.part == MeleeGuard.Part.COUNTER else 1.0)
+		_whip.step(delta, nozzle, _direction, ring * 1.3, nozzle + Vector2(cos(_whip_spin) * facing, sin(_whip_spin)) * ring, WHIP_SPIN_PULL)
+		return
 	var progress := player.melee_pose_progress() if not player.melee_pose().is_empty() else -1.0
 	if progress >= 0.0 and progress < WHIP_ACTIVE_TO:
 		var attack: Dictionary = player._melee_attack
@@ -244,7 +264,8 @@ func _step_whip(delta: float, player: Player, facing: int) -> void:
 			pull = WHIP_PULL_BACK if u < WHIP_THROW_AT / WHIP_ACTIVE_FROM else lerpf(WHIP_PULL_BACK, WHIP_PULL_THROW,
 					smoothstep(WHIP_THROW_AT / WHIP_ACTIVE_FROM, 1.0, u))
 		rope = maxf(idle_length, nozzle.distance_to(target) * WHIP_SLACK)
-	_whip.step(delta, nozzle, _direction, rope, target, pull)
+	var held := progress >= WHIP_HOLD_FROM and progress < WHIP_ACTIVE_TO
+	_whip.step(delta, nozzle, _direction, rope, target, pull, WHIP_HOLD_DRAG if held else 0.0)
 
 
 ## 雙手武器另一隻手要握的地方（世界座標）；現在沒有在畫、或單手武器不在做雙手招式時回傳 false。
@@ -316,6 +337,15 @@ func tip_point() -> Vector2:
 ## 畫面上看到的刃尖（世界座標）。tip_point 是算打得到多遠用的，比圖長一成多；火花、擋子彈要貼著看得到的刀身。
 func drawn_tip() -> Vector2:
 	return _origin + _direction * _tip * _shortened
+
+
+## 架著的時候擋得到子彈的那一段（世界座標）：整支武器從柄尾到刃尖；鞭子是轉出來的那一圈，從上緣到下緣。
+func guard_from() -> Vector2:
+	return drawn_tip() + Vector2.UP * WHIP_SPIN_RADIUS if _is_whip() else _origin - _direction * _butt * _shortened
+
+
+func guard_to() -> Vector2:
+	return drawn_tip() + Vector2.DOWN * WHIP_SPIN_RADIUS if _is_whip() else drawn_tip()
 
 
 ## 握把的位置與刃尖的方向（世界座標）：origin 是掌心，x 軸指向刃尖。
@@ -429,8 +459,12 @@ func _draw() -> void:
 	_whip.draw(self, inverse, _weapon.color, minf(_glow(), WHIP_GLOW_MAX), _visual.drawn_fraction())
 
 
+func _is_whip() -> bool:
+	return _weapon != null and _weapon.melee_shape == "whip"
+
+
 func _draws_whip() -> bool:
-	return _weapon.melee_shape == "whip" and _whip != null and _whip.is_laid()
+	return _is_whip() and _whip != null and _whip.is_laid()
 
 
 func _glow() -> float:

@@ -1235,7 +1235,7 @@ func _test_melee_guard_clearance() -> void:
 			var weapon := load("res://data/weapons/melee/" + file) as WeaponData
 			if weapon != null and weapon.is_melee() and MeleeData.set_of(weapon).guard().is_empty():  # 用武器擋的不出臂盾（MeleeWeaponsSuite）
 				weapons.append(weapon)
-	check(weapons.size() >= 4, "every melee weapon that still uses the shield and the empty-hand guard are covered")
+	check(weapons.size() == 1, "every melee weapon guards with itself, only empty hands raise the shield (%d)" % weapons.size())
 	var failures: Array[String] = []
 	for weapon in weapons:
 		player.loadout.reset(weapon)

@@ -78,6 +78,8 @@ const MELEE_RELEASE_BLEND := 8.0
 const MELEE_PATH_OUT := 0.9
 ## 連段接不成時（按了但過期），招式姿勢每秒最多放掉幾成。
 const MELEE_FLOW_RELEASE := 12.0
+## 雙手握的武器一個物理影格轉超過這麼多（弧度）就不在兩格之間補間：手臂各關節各自補間，補到一半時後手會離開桿子。
+const SECOND_BLEND_TURN := 0.5
 ## 近戰踏步（NE-488）：招式被打斷時兩隻腳回到待機站位的速度（骨架單位／秒），以及腳離待機站位最多多遠。
 const MELEE_FEET_RETURN := 60.0
 const MELEE_FEET_LIMIT := 20.0
@@ -594,7 +596,7 @@ func second_grip(shoulder: Vector2) -> Vector2:
 	var reach := second_hand_reach()
 	# A move may author which side of the front hand the rear hand occupies.
 	# The two shaft intervals are disconnected; nearest-distance selection cannot slide between them.
-	var shaft_side := MeleeMove.shaft_side(player.melee.attack) if player.melee.is_active() else 0
+	var shaft_side := MeleeMove.shaft_side(player.melee.attack if player.melee.is_active() else player.melee.guard.move)
 	# 上一格握著的那一點只要手還搆得到就不換（NE-489）：搆不到才沿桿滑，手不會無故在桿上跳。
 	var kept := _melee_held.remembered_second_grip(shaft_side)
 	if kept.is_finite():
@@ -659,7 +661,9 @@ func _update_melee_path(delta: float) -> PackedFloat32Array:
 func _update_melee_feet(delta: float) -> void:
 	var active := player.holds_melee_weapon() and player.melee.is_active() and _phone_t < 0.0 and player.is_on_floor() and _input.action != &""
 	_input.melee_stance = active
-	if _input.melee_flow and active and (_flow.early or MeleeMove.feet_settle(player.melee.attack, player.melee_pose_progress()) <= 0.0):
+	# 接下一招時上一招的腳可能還在走回站位：走到下一招要踏步為止，兩腳的間距才不會越接越怪。
+	var walking := active and _feet_home > 0.0 and player.melee_pose_progress() < MeleeMove.first_step(player.melee.attack)
+	if _input.melee_flow and active and not walking and MeleeMove.feet_settle(player.melee.attack, player.melee_pose_progress()) <= 0.0:
 		_feet_home = 0.0
 	elif _feet_home >= 0.0 and player.is_on_floor():
 		_walk_feet_home(delta)
@@ -690,6 +694,9 @@ func _update_melee_feet(delta: float) -> void:
 	var lift_front := plan.y / scale_y + (clampf(absf(front) * 0.5, 2.0, 3.0) if absf(front) > 0.5 else 0.0) * arc
 	var lift_back := plan.w / scale_y + (clampf(absf(back) * 0.5, 2.0, 3.0) if absf(back) > 0.5 else 0.0) * arc
 	_feet_now = Vector2(clampf(front * (1.0 - settle), -MELEE_FEET_LIMIT, MELEE_FEET_LIMIT), clampf(back * (1.0 - settle), -MELEE_FEET_LIMIT, MELEE_FEET_LIMIT))
+	if _input.melee_flow:  # 上一招的腳還沒走回站位就接招：抬著的腳放下來，不一格砸回地面
+		lift_front = maxf(lift_front, _feet_lift.x - delta * MELEE_FEET_RETURN)
+		lift_back = maxf(lift_back, _feet_lift.y - delta * MELEE_FEET_RETURN)
 	_feet_lift = Vector2(lift_front, lift_back)
 	_input.melee_feet = Vector4(_feet_now.x, lift_front, _feet_now.y, lift_back)
 
@@ -876,6 +883,9 @@ func _present_turn(delta: float) -> void:
 	rig.present_turn(delta, _input, _turn_kind(), drawn_offset().x)
 	_melee_held.follow_turn(delta)
 	if rig.turn.unblended:
+		_melee_held.reset_physics_interpolation()
+	elif _second_hold >= 1.0 and _melee_held.turned > SECOND_BLEND_TURN:
+		rig.reset_physics_interpolation()
 		_melee_held.reset_physics_interpolation()
 
 
@@ -1257,10 +1267,10 @@ func _guard_forearm(wrist: Vector2) -> Vector2:
 ## shot 是子彈打到的點、incoming 是它來的方向：用武器擋時取刀身上離彈道最近的地方。
 func guard_impact_world(at: Vector2, shot := Vector2.INF, incoming := Vector2.ZERO) -> Vector2:
 	if guards_with_weapon():
-		var hilt := _melee_held.hold().origin
+		var butt := _melee_held.guard_from()
 		if shot.is_finite():
-			return Geometry2D.get_closest_points_between_segments(hilt, _melee_held.drawn_tip(), shot, shot + incoming.normalized() * GUARD_PATH)[0]
-		return Geometry2D.get_closest_point_to_segment(at, hilt, _melee_held.drawn_tip())
+			return Geometry2D.get_closest_points_between_segments(butt, _melee_held.guard_to(), shot, shot + incoming.normalized() * GUARD_PATH)[0]
+		return Geometry2D.get_closest_point_to_segment(at, butt, _melee_held.guard_to())
 	var wrist := shield_wrist_local()
 	var contact := _shield.position_on_surface(to_local(at), wrist, _guard_forearm(wrist), player.facing,
 			Settings.get_feel_scale("shake"))
@@ -1271,7 +1281,7 @@ func guard_impact_world(at: Vector2, shot := Vector2.INF, incoming := Vector2.ZE
 func guard_weapon_crossing(from: Vector2, to: Vector2) -> Vector2:
 	if not player.melee.guard.is_shown():
 		return Vector2.INF
-	var at: Variant = Geometry2D.segment_intersects_segment(from, to, _melee_held.hold().origin, _melee_held.drawn_tip())
+	var at: Variant = Geometry2D.segment_intersects_segment(from, to, _melee_held.guard_from(), _melee_held.guard_to())
 	return at if at is Vector2 else Vector2.INF
 
 

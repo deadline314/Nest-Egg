@@ -1,5 +1,9 @@
 {
- "ready": [5.7, 10.2, -0.34],
+ "ready": [
+  5.7,
+  10.2,
+  -0.34
+ ],
  "contact_span": [
   3,
   15
@@ -12,7 +16,89 @@
  ],
  "combo_window": 0.4,
  "idle_sound": "melee_dagger_idle",
- "guard_sounds": {"block": "melee_dagger_block", "parry": "melee_dagger_parry"},
+ "guard_sounds": {
+  "block": "melee_dagger_block",
+  "parry": "melee_dagger_parry"
+ },
+ "guard": {
+  "pose": "mono_dagger_guard",
+  "move": 1.0,
+  "push": 1.0,
+  "aim": 0.5,
+  "times": [
+   0.07,
+   0.16,
+   0.26,
+   0.12
+  ],
+  "path": [
+   {
+    "t": 0,
+    "angle": 1.06,
+    "reach": 11.7,
+    "tilt": -1.4,
+    "stop": true
+   },
+   {
+    "t": 0.2,
+    "angle": 0.8,
+    "reach": 11.2,
+    "tilt": -1.8,
+    "stop": true
+   },
+   {
+    "t": 0.26,
+    "angle": 0.42,
+    "reach": 11.6,
+    "tilt": -2.17,
+    "stop": true
+   },
+   {
+    "t": 0.4,
+    "angle": 0.8,
+    "reach": 11.2,
+    "tilt": -1.8,
+    "stop": true
+   },
+   {
+    "t": 0.45,
+    "angle": 1.05,
+    "reach": 8.6,
+    "tilt": -1.65,
+    "stop": true
+   },
+   {
+    "t": 0.52,
+    "angle": 0.2,
+    "reach": 12.6,
+    "tilt": -0.35
+   },
+   {
+    "t": 0.6,
+    "angle": 0.05,
+    "reach": 12.9,
+    "tilt": -0.25,
+    "stop": true
+   },
+   {
+    "t": 0.7,
+    "angle": 0.8,
+    "reach": 11.2,
+    "tilt": -1.8,
+    "stop": true
+   },
+   {
+    "t": 1,
+    "angle": 1.06,
+    "reach": 11.7,
+    "tilt": -1.4,
+    "stop": true
+   }
+  ],
+  "grip": {
+   "hands": 1
+  }
+ },
  "attacks": {
   "stab_1": {
    "windup": 0.03,

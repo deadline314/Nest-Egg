@@ -5,7 +5,89 @@
  ],
  "combo_window": 0.4,
  "idle_sound": "melee_whip_idle",
- "guard_sounds": {"block": "melee_whip_block", "parry": "melee_whip_parry"},
+ "guard_sounds": {
+  "block": "melee_whip_block",
+  "parry": "melee_whip_parry"
+ },
+ "guard": {
+  "pose": "mono_whip_guard",
+  "move": 1.0,
+  "push": 1.0,
+  "aim": 0.5,
+  "times": [
+   0.1,
+   0.18,
+   0.34,
+   0.16
+  ],
+  "path": [
+   {
+    "t": 0,
+    "angle": 1.297,
+    "reach": 12.98,
+    "tilt": -0.047,
+    "stop": true
+   },
+   {
+    "t": 0.2,
+    "angle": 0.42,
+    "reach": 12.2,
+    "tilt": -0.52,
+    "stop": true
+   },
+   {
+    "t": 0.26,
+    "angle": 0.62,
+    "reach": 10.2,
+    "tilt": -1.02,
+    "stop": true
+   },
+   {
+    "t": 0.4,
+    "angle": 0.42,
+    "reach": 12.2,
+    "tilt": -0.52,
+    "stop": true
+   },
+   {
+    "t": 0.45,
+    "angle": 0.6,
+    "reach": 9.8,
+    "tilt": -1.1,
+    "stop": true
+   },
+   {
+    "t": 0.52,
+    "angle": 0.35,
+    "reach": 13.0,
+    "tilt": -0.25
+   },
+   {
+    "t": 0.6,
+    "angle": 0.3,
+    "reach": 13.2,
+    "tilt": -0.15,
+    "stop": true
+   },
+   {
+    "t": 0.7,
+    "angle": 0.42,
+    "reach": 12.2,
+    "tilt": -0.52,
+    "stop": true
+   },
+   {
+    "t": 1,
+    "angle": 1.297,
+    "reach": 12.98,
+    "tilt": -0.047,
+    "stop": true
+   }
+  ],
+  "grip": {
+   "hands": 1
+  }
+ },
  "attacks": {
   "lash": {
    "windup": 0.17,
@@ -578,7 +660,11 @@
   "loop": true,
   "hint": "按住，鞭子會一直甩"
  },
- "ready": [3.5, 12.5, 1.25],
+ "ready": [
+  3.5,
+  12.5,
+  1.25
+ ],
  "links": {
   "dash": "hook_lash",
   "air": "air_lash"

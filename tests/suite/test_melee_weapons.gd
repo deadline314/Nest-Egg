@@ -1284,8 +1284,8 @@ func _test_guard_with_weapon() -> void:
 			await physics_frames(5)
 			check(player._guard(hit) == Hurtbox.Guard.REFLECT and player.melee.guard.part == MeleeGuard.Part.COUNTER, label + " 完美格擋有反擊的動作")
 			var from := player.hurtbox.reflect_from
-			var hilt := blade.hold().origin
-			var tip := blade.drawn_tip()
+			var hilt := blade.guard_from()
+			var tip := blade.guard_to()
 			var held := true
 			for i in 30:
 				await physics_frames(1)
@@ -1297,14 +1297,14 @@ func _test_guard_with_weapon() -> void:
 					label + " 子彈從武器上彈出去：%s" % [from])
 			# 真的飛一發過來：停在武器上，不是飛到身上才消失；離身體還有一段時，完美格擋照飛到身上的時間算。
 			await physics_frames(50)
-			var middle := blade.hold().origin.lerp(blade.drawn_tip(), 0.6)
+			var middle := blade.guard_from().lerp(blade.guard_to(), 0.7)
 			var shot := ProjectilePool.spawn(load("res://data/projectiles/grunt_shot.tres") as ProjectileSpec, middle + Vector2(face * 40.0, 0.0), Vector2(-face, 0.0), Combat.Team.ENEMY)
 			energy = player.guard
 			for i in 40:
 				if not shot.active:
 					break
 				await physics_frames(1)
-			check(not shot.active and player.guard < energy and Geometry2D.get_closest_point_to_segment(shot.global_position, blade.hold().origin, blade.drawn_tip()).distance_to(shot.global_position) < 2.0,
+			check(not shot.active and player.guard < energy and Geometry2D.get_closest_point_to_segment(shot.global_position, blade.guard_from(), blade.guard_to()).distance_to(shot.global_position) < 2.0,
 					label + " 子彈停在武器上：%s" % [shot.global_position - middle])
 			check(player._cover(player.global_position + Vector2(-face * 60.0, -20.0), Vector2(face * 100.0, 0.0)) == Vector2.INF, label + " 背後來的不算碰到武器")
 			player._block_time = player.parry_window_length() - 0.01
@@ -1314,6 +1314,9 @@ func _test_guard_with_weapon() -> void:
 			Input.action_release(&"block")
 			await physics_frames(50)
 			# 連段：收招能閃避的那一刻就能架，擋完接第二刀。
+			if MeleeData.set_of(_weapon(id)).combo(false).size() < 2:  # 鞭子買了延伸招才有第二下
+				Progression.add_credits(1000)
+				Progression.buy_upgrade(_weapon(id), Progression.find_upgrade(MeleeData.set_of(_weapon(id)).extension_upgrade()))
 			player._try_melee()
 			Input.action_press(&"block")
 			var early := false
