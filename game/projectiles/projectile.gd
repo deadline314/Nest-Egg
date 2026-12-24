@@ -210,8 +210,9 @@ func body_reach() -> float:
 ## 這一格飛過的路上留下的東西：曳光的長度、火箭的煙、軌道砲的電離痕跡、穿過水面的水花。命中而停下的那一格也要算。
 func _leave_traces(from: Vector2, delta: float) -> void:
 	var at := global_position
+	var muzzle := is_zero_approx(_flown)
 	_flown += from.distance_to(at)
-	SwayKick.graze(get_world_2d().direct_space_state, from, at, team == Combat.Team.PLAYER)
+	SwayKick.graze(get_world_2d().direct_space_state, from, at, team == Combat.Team.PLAYER, muzzle)
 	if not WaterSurfaces.is_empty():
 		var splash := WaterSurfaces.crossing(from, at)
 		if splash.is_finite():

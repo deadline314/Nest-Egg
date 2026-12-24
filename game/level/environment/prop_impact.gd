@@ -4,14 +4,27 @@ extends Area2D
 ## 每一種的次數、聲音、範圍、碎塊寫在 data/environment/prop_impacts.json。
 ##   light 打得壞，那一塊真的變暗，沒察覺的敵人看不遠；bell 會響，附近沒察覺的敵人走過去看；power 冒火花，電會傳到附近的水裡；
 ##   puddle 會導電的積水；water 水管打破漏水，地上積成一灘；steam 噴一陣蒸汽，擋視線也擋子彈，站進去會燙；hang 射斷掉下來砸人；
-##   glass、wood、box、paper、metal、stone 掉碎塊、破一個洞，碎的留在地上。軟的東西由 SwayKick 負責（sway、nudge）。
+##   glass、wood、box、paper、metal、stone 掉碎塊、留下洞或裂紋，碎的留在地上。軟的東西由 SwayKick 負責（sway、nudge）。
+##   只改樣子、不影響打鬥的四種（BG-151）：arc 露在外面的電，平常偶爾跳到旁邊的金屬，跳的那一刻照亮四周；cloth 打到的地方凹一下彈回來；
+##   swing 吊著的整件晃，燈跟著晃；screen 打到哪一台就花掉哪一台，再打就黑了。平常自己動由 PropLife 一次挑一件（stir）。
 ## 只給子彈飛過、近戰揮過、爆炸震到時查詢，不擋子彈、不擋人；沒被打到時不跑每影格更新。
 ## 敵人的子彈只會打出碎塊，不會替玩家打壞燈或引爆機關。壞掉的（light、hang、破洞）跟著 WorldState 存下來。
 
 const TABLE_PATH := "res://data/environment/prop_impacts.json"
 const GROUP := &"prop_impact"
-## 只掉碎塊的幾種：敵人的子彈也打得到。
-const CHIPS: Array[StringName] = [&"glass", &"wood", &"box", &"paper", &"metal", &"stone"]
+## 平常會自己動的（資料有 idle），PropLife 從這裡挑。
+const LIVELY := &"prop_lively"
+## 不影響打鬥、每一張地圖都有的幾種；其他的要地圖開了 scenery_reacts 才有。
+const LIVING: Array[StringName] = [&"arc", &"cloth", &"swing", &"screen", &"glass"]
+## 敵人的子彈也打得到的幾種。
+const HARMLESS: Array[StringName] = [&"glass", &"wood", &"box", &"paper", &"metal", &"stone", &"arc", &"cloth", &"swing", &"screen"]
+## 一件最多留下幾個痕跡；離舊的痕跡這麼近就打在同一個上，讓它變大。
+const MARKS_MAX := 3
+const MARK_APART := 7.0
+## 電弧：顏色、跳回自己身上的比例、兩下之間隔幾秒。
+const ARC_COLOR := Color(0.62, 0.8, 1.0)
+const ARC_HOME := 0.55
+const ARC_AGAIN := 0.09
 ## 同時有別種反應的擺設（有燈的攤車），子彈離燈這麼近才算打中燈。
 const LIGHT_REACH := 13.0
 ## 掉在地上的碎片最多幾塊。
@@ -23,6 +36,8 @@ const TOPPLE_RATIO := 1.3
 const TOPPLE_SECONDS := 0.28
 const CONDUCT_DELAY := 0.35
 const CHIP_GAP_MS := 70
+## 電弧會跳過去的東西。
+const CONDUCTS: Array[String] = ["metal", "arc", "power"]
 
 static var _table: Dictionary = {}
 static var _loaded := false
@@ -38,7 +53,12 @@ var _ready_at: Dictionary[StringName, int] = {}
 static var _chip_ready_at := 0
 var _litter: Array[Dictionary] = []
 var _pile: Sprite2D
-var _hole := Vector2(0.5, 0.5)
+var _marks: Array[Vector3] = []
+var _stir_at := 0
+## 每一台螢幕被打了幾下。
+var _screen_hits := PackedInt32Array()
+var _dead_screens := 0
+var _effect: Tween
 
 
 ## 一種反應的設定；沒有這一種回傳空的並記錄。
@@ -61,7 +81,8 @@ static func problem(prop: PropData) -> String:
 	return ""
 
 
-static func attach(prop: PropNode) -> PropImpact:
+## all：地圖開了 scenery_reacts；沒開的只有不影響打鬥的那幾種。
+static func attach(prop: PropNode, all := true) -> PropImpact:
 	var issue := problem(prop.data)
 	if not issue.is_empty():
 		push_error("[PropImpact] 擺設 %s：%s，打了不會有反應" % [prop.data.id, issue])
@@ -71,7 +92,11 @@ static func attach(prop: PropNode) -> PropImpact:
 	node.data = prop.data
 	node._prop = prop
 	for kind in prop.data.impacts:
-		node._kinds.append(StringName(kind))
+		if all or LIVING.has(StringName(kind)):
+			node._kinds.append(StringName(kind))
+	if node._kinds.is_empty():
+		node.free()
+		return null
 	var shape := RectangleShape2D.new()
 	shape.size = prop.data.size
 	var collision := CollisionShape2D.new()
@@ -92,6 +117,9 @@ func _init() -> void:
 func _ready() -> void:
 	add_to_group(GROUP)   # 爆炸對整個群組呼叫 blast
 	add_to_group(WorldState.GROUP)
+	if _kinds.any(func(kind: StringName) -> bool: return spec(kind).has("idle")):
+		add_to_group(LIVELY)
+	_screen_hits.resize(maxi(data.screens.size(), 1))
 	if _kinds.has(&"puddle"):
 		var water := LiveWater.new()
 		water.position = Vector2(data.size.x * 0.5, data.size.y * 0.6)
@@ -134,15 +162,16 @@ func blast(world_position: Vector2, radius: float) -> void:
 ## 打在 at（世界座標），來的方向 along。wide：近戰與爆炸，整件都算打到；子彈要離燈夠近才算打中燈。
 func struck(at: Vector2, along: Vector2, by_player := true, wide := false) -> void:
 	along = along.normalized() if along.length_squared() > 0.0001 else Vector2.RIGHT
-	if not CHIPS.any(func(kind: StringName) -> bool: return _kinds.has(kind)) and not by_player:
+	if not HARMLESS.any(func(kind: StringName) -> bool: return _kinds.has(kind)) and not by_player:
 		return
 	_hits += 1
 	for kind in _kinds:
-		if not by_player and not CHIPS.has(kind):
+		if not by_player and not HARMLESS.has(kind):
 			continue
 		match kind:
 			&"light":
-				if wide or _kinds.size() == 1 or _passes(at, along, light_point(), LIGHT_REACH):
+				var reach := data.size.y * 0.3 if _kinds.has(&"swing") else LIGHT_REACH # 吊著的燈：打到掛鉤那頭只會晃
+				if wide or _kinds.size() == 1 or _passes(at, along, light_point(), reach):
 					_put_out(true)
 			&"bell": _ring()
 			&"power": _short(light_point() if data.light_radius > 0.0 else at)
@@ -150,6 +179,13 @@ func struck(at: Vector2, along: Vector2, by_player := true, wide := false) -> vo
 			&"steam": _vent(at)
 			&"hang": _drop(along)
 			&"puddle": pass
+			&"arc": _discharge(true)
+			&"cloth": _dent(at, along)
+			&"swing": _creak()
+			&"screen": _scramble(at)
+			&"glass":
+				if _kinds.size() == 1 or data.glass_region.has_point(_on_picture(at)):
+					_chip(kind, at, along)
 			_: _chip(kind, at, along)
 
 
@@ -358,14 +394,10 @@ func _chip(kind: StringName, at: Vector2, along: Vector2) -> void:
 		_sound(kind)
 		_throw(kind, at + along * 6.0, along, int(s.get("chips", 3)))
 	var grow := float(s.get("hole", 0.0))
-	if grow <= 0.0:
-		return
-	if not is_broken(kind):
-		# 第一個洞的位置：子彈穿進去的地方，往裡面收，不貼著邊。
-		var local := _prop.to_local(at + along * data.size.x * 0.3) / data.size
-		_hole = local.clamp(Vector2(0.22, 0.2), Vector2(0.78, 0.8))
+	if grow <= 0.0 or (kind == &"glass" and not data.glass_region.has_point(_on_picture(at))):
+		return  # 玻璃早就掉光的格子只掉碎片，不會多一道裂紋
 	_broken[kind] = true
-	_open_hole(minf(grow * (1.0 + 0.45 * mini(_hits - 1, 4)), minf(data.size.x, data.size.y) * 0.3))
+	_mark(at, grow, data.glass_region if kind == &"glass" else Rect2(0.0, 0.0, 1.0, 1.0))
 	if _hits == int(s.get("hits", 3)):
 		_sound(kind, "break_sound")
 		EventBus.world_noise.emit(at, float(s.get("noise", 0.5)))
@@ -374,9 +406,247 @@ func _chip(kind: StringName, at: Vector2, along: Vector2) -> void:
 	_drop_litter(kind, at, along)
 
 
-func _open_hole(radius: float) -> void:
-	var uv := Vector2(1.0 - _hole.x, _hole.y) if _prop.flip else _hole
-	_prop.open_hole(Vector3(uv.x, uv.y, radius))
+## 在 at 留下一個痕跡；離舊的很近、或已經滿了，就讓最近的那個變大。
+## within：痕跡一定落在這一塊的中間（衣服、螢幕），不會打在旁邊的空隙或機殼上。
+func _mark(at: Vector2, radius: float, within := Rect2(0.0, 0.0, 1.0, 1.0)) -> void:
+	var edge := (within.size * 0.28).min(Vector2(8.0, 8.0) / data.size)
+	var middle := within.grow_individual(-edge.x, -edge.y, -edge.x, -edge.y) if within.size.x < 1.0 else within
+	var uv := _on_picture(at).clamp(middle.position, middle.end).clamp(Vector2(0.06, 0.06), Vector2(0.94, 0.94))
+	var most := minf(data.size.x, data.size.y) * 0.3
+	var nearest := -1
+	var gap := INF
+	for i in _marks.size():
+		var away := ((Vector2(_marks[i].x, _marks[i].y) - uv) * data.size).length()
+		if away < gap:
+			gap = away
+			nearest = i
+	if nearest >= 0 and (gap < MARK_APART or _marks.size() >= MARKS_MAX):
+		_marks[nearest].z = minf(maxf(_marks[nearest].z, radius) * 1.22, minf(radius * 2.2, most))
+	else:
+		_marks.append(Vector3(uv.x, uv.y, minf(radius, most)))
+	_prop.show_marks(_marks)
+
+
+## 世界座標換成貼圖上的位置（0～1），鏡像的擺設也對得上。
+func _on_picture(at: Vector2) -> Vector2:
+	var uv := _prop.to_local(at) / data.size
+	return Vector2(1.0 - uv.x, uv.y) if _prop.flip else uv
+
+
+## 子彈從邊邊飛進來，實際打在這件東西的哪裡：準星指著它就是準星底下那一點，不然是路徑上靠中間的某一點。
+static func landing(area: Node2D, entry: Vector2, along: Vector2, by_player: bool) -> Vector2:
+	var prop := area.get_parent() as PropNode if area != null else null
+	if prop == null or prop.data == null or along.is_zero_approx():
+		return entry
+	var dir := along.normalized()
+	# 還要飛多遠才離開這件東西。
+	var local := prop.to_local(entry)
+	var across := INF
+	for axis in 2:
+		if absf(dir[axis]) > 0.01:
+			across = minf(across, maxf(((prop.data.size[axis] if dir[axis] > 0.0 else 0.0) - local[axis]) / dir[axis], 0.0))
+	var inside := randf_range(0.2, 0.75) * across
+	var player := area.get_tree().get_first_node_in_group(&"player") as Player if by_player else null
+	# 手把的準星固定在人前方，只代表方向，不是指著的那一點。
+	if player != null and not AimInput.uses_gamepad(player) and Rect2(Vector2.ZERO, prop.data.size).has_point(prop.to_local(player.aim_point)):
+		inside = (player.aim_point - entry).dot(dir)
+	var at := prop.to_local(entry + dir * clampf(inside, 0.0, across))
+	return prop.to_global(at.clamp(Vector2.ZERO, prop.data.size))
+
+
+# --- 電弧、布、吊著的、螢幕（只改樣子，BG-151） ------------------------------
+
+## PropLife 問：現在看得到、也隔夠久了嗎。
+func can_stir(view: Rect2) -> bool:
+	return Time.get_ticks_msec() >= _stir_at and _prop.supply > 0.0 and _prop.is_visible_in_tree() and view.intersects(Rect2(_prop.global_position, data.size))
+
+
+## 平常自己動一下。
+func stir() -> void:
+	for kind in _kinds:
+		var idle: Array = spec(kind).get("idle", [])
+		if idle.size() != 2:
+			continue
+		_stir_at = Time.get_ticks_msec() + int(randf_range(float(idle[0]), float(idle[1])) * 1000.0)
+		match kind:
+			&"arc": _discharge(false)
+			&"swing": _sway_kick().push(randf_range(0.12, 0.24) * (1.0 if randf() < 0.5 else -1.0))
+			&"screen":
+				var screen := randi() % _screen_hits.size()
+				if _dead_screens >> screen & 1 == 0:
+					_play_glitch(screen, [[0.7, 0.05], [0.0, 0.12]])
+
+
+## 跳一次電。平常多半跳回自己身上，偶爾跳到旁邊的金屬；被打到就提早放電，一定往旁邊跳。
+func _discharge(struck_now: bool) -> void:
+	if _prop.supply <= 0.0 or (struck_now and not _take(&"arc")):
+		return  # 停電了就沒有電可以跳
+	var s := spec(&"arc")
+	var tip := _prop.to_global(data.arc_from * data.size)
+	Sfx.play_named(StringName(str(s.get("sound", "zap"))), float(s.get("volume", -8.0)) if struck_now else _faint(tip, float(s.get("idle_volume", -20.0))))
+	var next := _jump(tip, struck_now or randf() > ARC_HOME, 1.0)
+	if Settings.get_reduce_flashes():
+		return
+	# 真的電弧會在同一條路附近再打一兩下，每一下形狀都不同。
+	var tween := create_tween()
+	for i in 2 if struck_now else 1:
+		tween.tween_interval(ARC_AGAIN * randf_range(0.7, 1.5))
+		tween.tween_callback(_strike_lit.bind(tip, next, 0.6))
+
+
+func _jump(tip: Vector2, outward: bool, strength: float) -> Vector2:
+	var to := _nearest_metal(tip) if outward else Vector2.INF
+	if not to.is_finite():
+		to = down_the_pole(tip) if data.arc_to.is_empty() else _prop.to_global(data.arc_to[randi() % data.arc_to.size()] * data.size)
+	_strike_lit(tip, to, strength)
+	return to
+
+
+func _strike_lit(tip: Vector2, to: Vector2, strength: float) -> void:
+	strike(tip, to, strength)
+	_prop.lit_by_arc(strength)
+
+
+## 沿著自己的桿子往下一小段。
+static func down_the_pole(tip: Vector2) -> Vector2:
+	return tip + Vector2(randf_range(-5.0, 5.0), randf_range(11.0, 22.0))
+
+
+## 一下電弧，照亮四周；棘的天線也用這個。
+static func strike(from: Vector2, to: Vector2, strength: float) -> void:
+	var s := spec(&"arc")
+	Fx.arc(from, to, ARC_COLOR, 0.1, 1.2, 0.16, 1)
+	Fx.arc(from, from + Vector2.from_angle(randf_range(-2.6, -0.5)) * randf_range(6.0, 12.0), ARC_COLOR, 0.07, 0.9, 0.2, 0)
+	if from.distance_to(to) > 24.0:
+		Fx.sparks(to, ARC_COLOR, 3, 90.0, 0.25, (from - to).normalized() + Vector2.UP * 0.5, 1.6)
+	var soft := 0.4 if Settings.get_reduce_flashes() else 1.0
+	Fx.flash_light(from.lerp(to, 0.35), ARC_COLOR, float(s.get("light_radius", 90.0)), float(s.get("light", 1.0)) * strength * soft, 0.13)
+
+
+## 夠近的另一件金屬或通電的擺設上，離尖端最近的一點。
+func _nearest_metal(from: Vector2) -> Vector2:
+	var best := Vector2.INF
+	var reach := float(spec(&"arc").get("reach", 80.0))
+	for node in get_tree().get_nodes_in_group(PropNode.GROUP):
+		var other := node as PropNode
+		if other == null or other == _prop or not other.is_visible_in_tree() or not CONDUCTS.any(func(kind: String) -> bool: return other.data.impacts.has(kind)):
+			continue
+		var body := Rect2(other.global_position, other.data.size)
+		# 圖的邊緣多半是空的，往裡面收一點才打在東西上。
+		var at := from.clamp(body.position + body.size * Vector2(0.4, 0.06), body.position + body.size * Vector2(0.6, 0.94)) + Vector2(0.0, randf_range(-6.0, 8.0))
+		if from.distance_to(at) < minf(reach, from.distance_to(best) if best.is_finite() else INF):
+			best = at
+	return best
+
+
+## 平常的聲音離主角越遠越小。
+func _faint(at: Vector2, volume: float) -> float:
+	var player := get_tree().get_first_node_in_group(&"player") as Node2D
+	return volume - (at.distance_to(player.global_position) / 24.0 if player != null else 0.0)
+
+
+func _sway_kick() -> SwayKick:
+	return _prop.get_node_or_null(^"SwayKick") as SwayKick
+
+
+## 布：打到的地方往子彈的方向凹，彈回來，留下一個小破洞。整塊晃動由 SwayKick 負責。
+func _dent(at: Vector2, along: Vector2) -> void:
+	var s := spec(&"cloth")
+	_sound(&"cloth")
+	_broken[&"cloth"] = true
+	_mark(at, float(s.get("hole", 1.2)), _garment_at(at))
+	if Settings.get_reduce_ui_motion():
+		return
+	var uv := _on_picture(at)
+	var push := Vector2(along.x * (-1.0 if _prop.flip else 1.0), along.y) * float(s.get("dent", 5.0))
+	_restart_effect()
+	_effect.tween_method(func(amount: float) -> void: _prop.dent(uv, push * amount), 0.0, 1.0, 0.05).set_ease(Tween.EASE_OUT)
+	_effect.tween_method(func(amount: float) -> void: _prop.dent(uv, push * amount), 1.0, 0.0, 0.6).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+
+
+## 打到哪一件衣服；整塊布沒有分件就是整張圖。
+func _garment_at(at: Vector2) -> Rect2:
+	var x := _on_picture(at).x
+	var best := Rect2(0.0, 0.0, 1.0, 1.0)
+	var gap := INF
+	for part in data.sway_parts:
+		var away := absf(part.get_center().x - x)
+		if away < gap:
+			gap = away
+			best = part
+	return best
+
+
+func _creak() -> void:
+	if not _take(&"swing"):
+		return
+	_sound(&"swing")
+	if data.light_radius > 0.0:
+		_prop.flutter(0.55, 0.45)
+
+
+## 螢幕：打到的那一台花掉、黑一下再亮，玻璃裂開；再打就不亮了，那一台的光也跟著少掉。
+func _scramble(at: Vector2) -> void:
+	var screen := _screen_at(at)
+	if _dead_screens >> screen & 1:
+		return
+	var s := spec(&"screen")
+	_screen_hits[screen] += 1
+	_broken[&"screen"] = true
+	_mark(at, float(s.get("hole", 3.0)), data.screens[screen] if not data.screens.is_empty() else Rect2(0.0, 0.0, 1.0, 1.0))
+	if _screen_hits[screen] < int(s.get("hits", 2)):
+		_sound(&"screen")
+		_play_glitch(screen, [[1.0, 0.04], [0.8, 0.26], [-1.0, 0.02], [-1.0, 0.14], [0.6, 0.02], [0.0, 0.3]])
+		_prop.flutter(0.4, 0.5)
+		return
+	_sound(&"screen", "break_sound")
+	Fx.sparks(at, ARC_COLOR, 6, 120.0, 0.3)
+	Fx.flash_light(at, ARC_COLOR, 60.0, 0.8, 0.14)
+	_throw(&"glass", at, Vector2.DOWN, 4)
+	_kill_screen(screen)
+
+
+func _kill_screen(screen: int) -> void:
+	_dead_screens |= 1 << screen
+	_prop.lit_share = 1.0 - float(_count_dead()) / _screen_hits.size()
+	if _effect != null:
+		_effect.kill()
+	_prop.show_screens(-1, 0.0, _dead_screens)
+
+
+func _count_dead() -> int:
+	var count := 0
+	for i in _screen_hits.size():
+		count += _dead_screens >> i & 1
+	return count
+
+
+## 打到哪一台：在裡面的那一台，都不在就最近的。
+func _screen_at(at: Vector2) -> int:
+	var uv := _on_picture(at)
+	var best := 0
+	var gap := INF
+	for i in data.screens.size():
+		var away := ((uv - uv.clamp(data.screens[i].position, data.screens[i].end)) * data.size).length_squared()
+		if away < gap:
+			gap = away
+			best = i
+	return best
+
+
+## steps：[多花, 幾秒]，一段接一段。
+func _play_glitch(screen: int, steps: Array) -> void:
+	_restart_effect()
+	var from := 0.0
+	for step: Array in steps:
+		_effect.tween_method(func(amount: float) -> void: _prop.show_screens(screen, amount, _dead_screens), from, float(step[0]), float(step[1]))
+		from = float(step[0])
+
+
+func _restart_effect() -> void:
+	if _effect != null:
+		_effect.kill()
+	_effect = create_tween()
 
 
 func _throw(kind: StringName, at: Vector2, along: Vector2, count: int) -> void:
@@ -388,7 +658,7 @@ func _throw(kind: StringName, at: Vector2, along: Vector2, count: int) -> void:
 		return
 	var colors := _colors(kind)
 	for i in count:
-		pool.spawn(at, Vector2(along.x * randf_range(20.0, 90.0) + randf_range(-30.0, 30.0), randf_range(-110.0, -30.0)), floor_y, randf_range(1.8, 4.2), colors[i % colors.size()])
+		pool.spawn(at, Vector2(along.x * randf_range(20.0, 90.0) + randf_range(-30.0, 30.0), randf_range(-110.0, -30.0)), floor_y, randf_range(1.8, 4.2), colors[i % colors.size()], kind == &"glass")
 
 
 func _colors(kind: StringName) -> Array[Color]:
@@ -451,11 +721,25 @@ func capture_state() -> Variant:
 	var names := PackedStringArray()
 	for kind: StringName in _broken:
 		names.append(String(kind))
-	return ",".join(names)
+	var marks := PackedStringArray()
+	for mark in _marks:
+		marks.append("%.3f %.3f %.2f" % [mark.x, mark.y, mark.z])
+	return "%s|%s|%d" % [",".join(names), ",".join(marks), _dead_screens]
 
 
 func restore_state(saved: Variant) -> void:
-	for part in str(saved).split(",", false):
+	# 舊存檔只有種類，沒有痕跡的位置。
+	var fields := str(saved).split("|")
+	if fields.size() == 3:
+		for text in fields[1].split(",", false):
+			var mark := text.split_floats(" ")
+			if mark.size() == 3 and _marks.size() < MARKS_MAX:
+				_marks.append(Vector3(clampf(mark[0], 0.0, 1.0), clampf(mark[1], 0.0, 1.0), clampf(mark[2], 0.0, 40.0)))
+		_prop.show_marks(_marks)
+		for screen in _screen_hits.size():
+			if fields[2].to_int() >> screen & 1:
+				_kill_screen(screen)
+	for part in fields[0].split(",", false):
 		var kind := StringName(part)
 		if not _kinds.has(kind) or is_broken(kind):
 			continue
@@ -466,7 +750,8 @@ func restore_state(saved: Variant) -> void:
 				_broken[kind] = true
 				_hits = maxi(_hits, 3)
 				_show_pile(kind)
-				_open_hole(minf(float(spec(kind).get("hole", 0.0)) * 1.9, minf(data.size.x, data.size.y) * 0.3))
+				if fields.size() == 1:
+					_mark(_prop.to_global(data.size * 0.5), float(spec(kind).get("hole", 0.0)) * 1.9)
 
 
 func _lie_down() -> void:

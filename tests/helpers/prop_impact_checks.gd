@@ -27,6 +27,7 @@ static func run(suite: TestSuite) -> void:
 		await _check_power_and_water(suite, level, enemy)
 		await _check_hang(suite, level, enemy)
 		await _check_chips(suite, level, enemy)
+		await _check_living(suite, level)
 	await suite.end_level(level)
 	for id: String in REACTING:
 		await _check_area(suite, id)
@@ -51,6 +52,7 @@ static func _place(level: Level, prop: PropData, at: Vector2) -> PropImpact:
 
 
 static func _check_data(suite: TestSuite) -> void:
+	_check_every_prop_is_sorted(suite)
 	var broken := _prop(PackedStringArray(["test_missing_kind"]))
 	broken.id = &"test_missing_prop_impact"
 	suite.check(not broken.validate().is_empty(), "an unknown reaction is reported by the data check")
@@ -136,6 +138,80 @@ static func _check_chips(suite: TestSuite, level: Level, enemy: Enemy) -> void:
 	var hole: Vector3 = box._prop._sprite.get_instance_shader_parameter(&"bite")
 	suite.check(hole.z > 2.0 and hole.z <= 24.0 * 0.3 + 0.01 and box._litter.size() <= PropImpact.LITTER_MAX, "boxes get a hole that stops growing and leave a few scraps (%.1f px)" % hole.z)
 	box._prop.free()
+
+
+## 每一件擺設都寫了是什麼做的（BG-151）：反應照這個鋪，漏了一件就沒有反應。
+static func _check_every_prop_is_sorted(suite: TestSuite) -> void:
+	var truths: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/environment/prop_reality.json"))
+	var missing: Dictionary[String, String] = {}
+	for file in DirAccess.get_files_at("res://data/levels"):
+		if not file.begins_with("ch") or not file.ends_with("_map.json"):
+			continue
+		var map: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/levels/" + file))
+		for entry: Dictionary in map.get("props", []):
+			if (truths.get(entry["id"], {}) as Dictionary).get("made_of", []).is_empty():
+				missing[entry["id"]] = file
+	suite.check(missing.is_empty(), "every object on the maps says what it is made of %s" % missing)
+
+
+## 只改樣子的幾種：跳電、布、吊著的、螢幕、玻璃；平常自己動、被打到都有，而且不影響敵人。
+static func _check_living(suite: TestSuite, level: Level) -> void:
+	var at := level.player.global_position + Vector2(-40.0, -80.0)
+	var arcs := Fx._arcs as ArcField
+	var mast := _place(level, _prop(PackedStringArray(["arc", "light"]), Vector2(8.0, 60.0)), at)
+	mast._prop.remove_child(mast)
+	mast.free()
+	mast = PropImpact.attach(level.get_child(level.get_child_count() - 1) as PropNode, false)
+	suite.check(mast._kinds == ([&"arc"] as Array[StringName]), "where scenery does not react, only the harmless kinds are there")
+	var before := arcs.alive_count()
+	suite.check(mast.can_stir(Rect2(at, Vector2(10.0, 10.0))) and not mast.can_stir(Rect2(at + Vector2(900.0, 0.0), Vector2(10.0, 10.0))), "only what is on screen moves on its own")
+	mast.stir()
+	suite.check(arcs.alive_count() > before and not mast.can_stir(Rect2(at, Vector2(10.0, 10.0))), "the live metal arcs by itself, then rests for a while")
+	mast._stir_at = 0
+	mast._prop.supply = 0.0
+	suite.check(not mast.can_stir(Rect2(at, Vector2(10.0, 10.0))), "nothing arcs while the power is out")
+	mast._prop.free()
+
+	var lamp_data := (load("res://data/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__hanging_lantern.tres") as PropData)
+	var lamp := _place(level, lamp_data, at)
+	var hook := lamp._prop.to_global(Vector2(lamp_data.size.x * 0.5, 0.0))
+	var light := lamp._prop._light.global_position
+	lamp.struck(hook, ALONG)
+	SwayKick.touch(lamp, hook, ALONG, true, false)
+	await suite.runner.get_tree().create_timer(0.35).timeout
+	suite.check(absf(lamp._prop.rotation) > 0.05 and lamp._prop.to_global(Vector2(lamp_data.size.x * 0.5, 0.0)).distance_to(hook) < 0.1
+			and lamp._prop._light.global_position.distance_to(light) > 1.0, "a hit lantern swings from its hook and its light swings with it (%.2f)" % lamp._prop.rotation)
+	suite.check(not lamp.is_broken(&"light"), "a hit by the hook leaves the lantern lit")
+	lamp.struck(lamp.light_point(), ALONG)
+	suite.check(lamp.is_broken(&"light"), "a hit in the middle puts the lantern out")
+	lamp._prop.free()
+
+	var tv := _place(level, load("res://data/environment/scene_props/neon_market/neon_market__tv_stack_stall.tres"), at)
+	var first := tv._prop.to_global(tv.data.screens[5].get_center() * tv.data.size)
+	tv.struck(first, ALONG)
+	suite.check(tv._dead_screens == 0 and tv._marks.size() == 1, "the first shot cracks a screen but it comes back")
+	tv.struck(first, ALONG)
+	suite.check(tv._dead_screens == 1 << 5 and tv._prop.lit_share < 1.0, "the second kills only that one, and its share of the light")
+	var again := _place(level, tv.data, tv._prop.home)
+	again.restore_state(tv.capture_state())
+	suite.check(again._dead_screens == tv._dead_screens and again._marks.size() == 1 and again._marks[0].distance_to(tv._marks[0]) < 0.02, "after coming back the same screen is dark and the crack is where it was")
+	tv._prop.free()
+	again._prop.free()
+
+	var window := _place(level, _prop(PackedStringArray(["glass"]), Vector2(60.0, 40.0)), at)
+	for i in 5:
+		window.struck(window._prop.to_global(Vector2(8.0 + 11.0 * i, 20.0)), ALONG, false)
+	suite.check(window._marks.size() == PropImpact.MARKS_MAX, "glass keeps a few separate cracks and no more")
+	window._prop.free()
+
+	var front := _place(level, _prop(PackedStringArray(["glass"]), Vector2(40.0, 40.0)), at)
+	var behind := _place(level, _prop(PackedStringArray(["metal"]), Vector2(60.0, 60.0)), at - Vector2(10.0, 10.0))
+	await suite.physics_frames(2)
+	var hits := behind._hits
+	SwayKick.graze(level.get_world_2d().direct_space_state, at + Vector2(-60.0, 20.0), at + Vector2(120.0, 20.0))
+	suite.check(front._marks.size() == 1 and behind._hits > hits, "one bullet marks both things that hang in front of each other")
+	front._prop.free()
+	behind._prop.free()
 
 
 ## 真的地圖：每一件會反應的擺設都掛上了，而且一路上都留著打不壞的燈。

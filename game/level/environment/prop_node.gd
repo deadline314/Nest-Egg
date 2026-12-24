@@ -10,18 +10,21 @@ const SWAY_ADD_SHADER := preload("res://game/level/environment/sway_add.gdshader
 const GLOW_SCAN_SHADER := preload("res://game/level/environment/glow_scan.gdshader")
 const RIPPLE_SHADER := preload("res://game/level/environment/puddle_ripple.gdshader")
 const BLEND_SHADER := preload("res://game/level/environment/prop_blend.gdshader")
+const SCREEN_SHADER := preload("res://game/level/environment/screen.gdshader")
 ## 外框寬（世界像素）：角色的描線在遊戲裡約一個像素。
+const ARC_LIT := Color(2.2, 2.5, 3.0)
 const RIM := 1.1
 ## 鮮豔的顏色往這一區的空氣色收多少。
 const SETTLE := 0.3
 const STEAM_INTERVAL := 0.3
 const GROUP := &"world_props"
+const MARK_PARAMS: Array[StringName] = [&"bite", &"bite_b", &"bite_c"]
 const LOCAL_FLOW := preload("res://game/level/environment/local_water_flow.gd")
 
 ## 搖動（幅度、是否懸掛、是否自發光）→ 共用材質（同設定的道具共用同一份，數量再多也只有幾份）。
 static var _sway_materials: Dictionary[Vector3, ShaderMaterial] = {}
-## 螢幕掃描強度 → 共用材質。
-static var _scan_materials: Dictionary[float, ShaderMaterial] = {}
+## 螢幕掃描強度 → 共用材質；有一台一台螢幕的每種擺設各一份。
+static var _scan_materials: Dictionary[String, ShaderMaterial] = {}
 static var _ripple_material: ShaderMaterial
 ## 「減少動態」要停住的材質（呼吸、局部擺動），每種擺設各一份：鍵是擺設 id 加用途。
 static var _motion_materials: Dictionary[String, ShaderMaterial] = {}
@@ -43,6 +46,11 @@ var _caption: PropCaption
 var _light: PointLight2D
 ## 供電倍率：別的東西搶電時調低（NE-560：線圈召雷時，屋頂的探照燈慢慢暗到四成）；1＝平常。燈光與發光層一起變。
 var supply := 1.0
+## 被打到、訊號不良時暗一下（flutter），壞掉幾台螢幕就少幾分光；1＝平常。
+var _surge := 1.0
+var lit_share := 1.0
+var _surge_tween: Tween
+var _arc_tween: Tween
 var _time := 0.0
 var _steam_timer := 0.0
 var _steam_spread := 2.0
@@ -129,7 +137,9 @@ func _ready() -> void:
 		var swaying: Array[CanvasItem] = [sprite]
 		if _glow_sprite != null:
 			swaying.append(_glow_sprite)
-		SwayKick.attach(self, swaying, Rect2(Vector2.ZERO, data.size), kicked, data.id)
+		var kick := SwayKick.attach(self, swaying, Rect2(Vector2.ZERO, data.size), kicked, data.id)
+		if kick != null and data.impacts.has("swing"):
+			kick.swing_from(self, Vector2(data.size.x * 0.5, 0.0), data.size.y)
 	set_process(data.has_glow or data.light_radius > 0.0 or (data.steam and data.steam_wisps.is_empty()))
 	_time = randf() * 10.0
 
@@ -172,13 +182,25 @@ static func puddle_rain() -> float:
 	return _puddle_rain
 
 
-static func _scan_material(strength: float) -> ShaderMaterial:
-	if not _scan_materials.has(strength):
+static func _scan_material(prop: PropData) -> ShaderMaterial:
+	var strength := prop.glow_scan
+	var key := str(strength) if prop.screens.is_empty() else String(prop.id)
+	if not _scan_materials.has(key):
 		var material := ShaderMaterial.new()
 		material.shader = GLOW_SCAN_SHADER
 		material.set_shader_parameter(&"strength", strength)
-		_scan_materials[strength] = material
-	return _scan_materials[strength]
+		_scan_materials[key] = material
+		_set_screens(material, prop)
+	return _scan_materials[key]
+
+
+static func _set_screens(material: ShaderMaterial, prop: PropData) -> void:
+	var rects := PackedVector4Array()
+	for r in prop.screens:
+		rects.append(Vector4(r.position.x, r.position.y, r.size.x, r.size.y))
+	material.set_shader_parameter(&"screen_count", rects.size())
+	rects.resize(8)
+	material.set_shader_parameter(&"screens", rects)
 
 
 ## 本體的材質（BG-124）：每種擺設一份，會動的用自己的著色器，不會動的用 prop_blend；全部都有同一套融入場景的處理
@@ -186,15 +208,22 @@ static func _scan_material(strength: float) -> ShaderMaterial:
 static func body_material(prop: PropData, tex: Texture2D) -> ShaderMaterial:
 	var material: ShaderMaterial = null
 	if prop.sway > 0.0 or (prop.nudge > 0.0 and prop.sway_parts.is_empty()):  # 只有 nudge：沒有風，只有被擦過的位移
-		material = motion_material("%s:sway:%s:%s" % [prop.id, prop.sway, prop.sway_hang], SWAY_SHADER, {&"amplitude": prop.sway, &"hang": prop.sway_hang})
+		# 吊著整個晃的（swing）由 SwayKick 轉整件，圖本身不歪；燈才會跟著走。
+		var wind := 0.0 if prop.impacts.has("swing") else prop.sway
+		material = motion_material("%s:sway:%s:%s" % [prop.id, wind, prop.sway_hang], SWAY_SHADER, {&"amplitude": wind, &"hang": prop.sway_hang})
 	elif not prop.sway_parts.is_empty():
 		material = part_sway_material(prop)
 	elif prop.breathe_region.size.x > 0.0:
 		material = breathe_material(prop)
 	elif prop.spin_region.size.x > 0.0:
 		material = spin_material(prop)
+	elif not prop.screens.is_empty():
+		material = motion_material("%s:screen" % prop.id, SCREEN_SHADER, {})
+		_set_screens(material, prop)
 	if material == null:
 		material = motion_material("%s:still" % prop.id, BLEND_SHADER, {})
+	if prop.impacts.has("glass"):
+		material.set_shader_parameter(&"glass", Vector4(prop.glass_region.position.x, prop.glass_region.position.y, prop.glass_region.size.x, prop.glass_region.size.y))
 	material.set_shader_parameter(&"density", tex.get_width() / maxf(prop.size.x, 1.0))
 	material.set_shader_parameter(&"foot", 1.0 - ScenerySupport.ground_offset(prop.id, prop.size.y) / maxf(prop.size.y, 1.0))
 	material.set_shader_parameter(&"settle", SETTLE)
@@ -252,7 +281,11 @@ static func part_sway_material(prop: PropData, draw := ArtMotion.Draw.LIT) -> Sh
 	var parts := PackedVector4Array()
 	for r in prop.sway_parts:
 		parts.append(Vector4(r.position.x, r.position.y, r.size.x, r.size.y))
-	return ArtMotion.parts_material(String(prop.id), parts, prop.part_sway, prop.size.x, draw)
+	var material := ArtMotion.parts_material(String(prop.id), parts, prop.part_sway, prop.size.x, draw)
+	if material != null:
+		material.set_shader_parameter(&"tall", prop.size.y / maxf(prop.size.x, 1.0))
+		material.set_shader_parameter(&"loose", 1.0 if prop.sway_loose else 0.0)
+	return material
 
 
 static func motion_material(key: String, shader: Shader, parameters: Dictionary) -> ShaderMaterial:
@@ -311,7 +344,7 @@ func _add_glow() -> void:
 	_apply_flip(_glow_sprite)
 	if data.sway > 0.0:
 		# 自發光層跟著本體一起搖（窗光生命與螢幕掃描在搖動的道具上不使用）
-		_glow_sprite.material = sway_material(data.sway, data.sway_hang, true)
+		_glow_sprite.material = sway_material(0.0 if data.impacts.has("swing") else data.sway, data.sway_hang, true)
 	elif not data.sway_parts.is_empty() and data.sway_parts_problem().is_empty():
 		_glow_sprite.material = part_sway_material(data, ArtMotion.Draw.UNSHADED)
 	elif data.nudge > 0.0:
@@ -321,7 +354,7 @@ func _add_glow() -> void:
 	elif data.glow_life:
 		_glow_sprite.material = LightKit.window_life_material()
 	elif data.glow_scan > 0.0:
-		_glow_sprite.material = _scan_material(data.glow_scan)
+		_glow_sprite.material = _scan_material(data)
 	else:
 		LightKit.mark_emissive(_glow_sprite)
 	_glow_sprite.self_modulate = LightKit.glow(Color.WHITE, data.glow_intensity)
@@ -365,10 +398,46 @@ func put_out() -> void:
 	set_process(data.steam and data.steam_wisps.is_empty())
 
 
-## 打破的洞（PropImpact）：xy 是洞在貼圖上的位置（0～1），z 是半徑（世界像素）。
-func open_hole(hole: Vector3) -> void:
+## 留下的痕跡（PropImpact，最多三個）：xy 是在貼圖上的位置（0～1），z 是半徑（世界像素）。
+func show_marks(marks: Array[Vector3]) -> void:
 	if _sprite != null:
-		_sprite.set_instance_shader_parameter(&"bite", hole)
+		for i in marks.size():
+			_sprite.set_instance_shader_parameter(MARK_PARAMS[i], marks[i])
+
+
+## 布被打到的地方凹下去：at 是貼圖上的位置，push 是往哪裡凹（世界像素）；0 就是平的。只有局部擺動的擺設看得到。
+func dent(at: Vector2, push: Vector2) -> void:
+	for sprite: Sprite2D in [_sprite, _glow_sprite]:
+		if sprite != null:
+			sprite.set_instance_shader_parameter(&"dent", Vector4(at.x, at.y, push.x, push.y))
+
+
+## 電弧從自己身上跳出去的那一瞬間，黑漆漆的鋼架也看得到（光只加在旁邊，深色的東西照了等於沒照）。
+func lit_by_arc(strength: float) -> void:
+	if _sprite == null or Settings.get_reduce_flashes():
+		return
+	if _arc_tween != null:
+		_arc_tween.kill()
+	_sprite.self_modulate = Color.WHITE.lerp(ARC_LIT, strength)
+	_arc_tween = create_tween()
+	_arc_tween.tween_property(_sprite, ^"self_modulate", Color.WHITE, 0.16).set_ease(Tween.EASE_OUT)
+
+
+## 第幾台螢幕花掉多少（0～1，負的＝黑掉），以及哪幾台已經壞了（位元）。
+func show_screens(index: int, amount: float, dead: int) -> void:
+	for sprite: Sprite2D in [_sprite, _glow_sprite]:
+		if sprite != null:
+			sprite.set_instance_shader_parameter(&"glitch", Vector2(index, amount))
+			sprite.set_instance_shader_parameter(&"dead_screens", dead)
+
+
+## 電不穩：光與發光層暗一下、再亮、再暗一點點，然後恢復。depth 是最暗時少掉幾成。
+func flutter(depth: float, seconds: float) -> void:
+	if _surge_tween != null:
+		_surge_tween.kill()
+	_surge_tween = create_tween()
+	for step: Array in [[1.0 - depth, 0.12], [0.9, 0.2], [1.0 - depth * 0.6, 0.18], [1.0, 0.5]]:
+		_surge_tween.tween_property(self, ^"_surge", step[0], seconds * float(step[1]))
 
 
 ## 吊繩斷了（PropImpact）：不再隨風擺動。
@@ -405,7 +474,7 @@ func _process(delta: float) -> void:
 	var gate := 1.0
 	if data.light_radius > 0.0:
 		gate = LightKit.emissive_scale * (1.0 if data.own_power else LightKit.power_gate(LightKit.lamp_power, _power_threshold))
-	var flick := supply
+	var flick := supply * _surge * lit_share
 	if data.flicker > 0.0:
 		flick *= 1.0 - data.flicker * (0.5 + 0.5 * sin(_time * 29.0) * sin(_time * 6.7))
 	if _light != null:

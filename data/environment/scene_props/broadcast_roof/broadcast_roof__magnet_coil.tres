@@ -16,4 +16,7 @@ light_offset = Vector2(21.4, 8.4)
 has_glow = true
 glow_intensity = 1.0
 size = Vector2(42.8, 84)
+arc_from = Vector2(0.5, 0.086)
+arc_to = PackedVector2Array(0.2, 0.205, 0.8, 0.205, 0.13, 0.28, 0.87, 0.28)
+impacts = PackedStringArray("arc", "metal")
 category = &"scene"

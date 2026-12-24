@@ -444,7 +444,7 @@ func _test_prop_animation() -> void:
 	var scan := 0
 	var steam := 0
 	for prop in PropLibrary.all():
-		hanging += 1 if prop.sway_hang else 0
+		hanging += 1 if prop.sway_hang or prop.sway_loose else 0
 		life += 1 if prop.glow_life else 0
 		scan += 1 if prop.glow_scan > 0.0 else 0
 		steam += 1 if prop.steam else 0

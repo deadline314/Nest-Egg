@@ -15,4 +15,5 @@ light_color = Color(0.5, 0.9, 1, 1)
 light_radius = 44.0
 light_energy = 0.6
 light_offset = Vector2(17.7, 29.5)
+glass_region = Rect2(0.088, 0.15, 0.785, 0.395)
 impacts = PackedStringArray("light", "glass", "bell")

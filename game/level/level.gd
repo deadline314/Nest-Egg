@@ -273,6 +273,7 @@ func _build_entry() -> void:
 	_world = Node2D.new()
 	_world.name = "World"
 	add_child(_world)
+	add_child(PropLife.new())
 
 	var back_wall := BackWall.new()
 	back_wall.name = "BackWall"
@@ -1066,8 +1067,8 @@ func _place_prop(prop: PropData, top_left: Vector2, flip: bool, standing: bool) 
 	var node := PropNode.new()
 	node.setup(prop, top_left, flip, standing)
 	_world.add_child(node)
-	if data.scenery_reacts and not prop.impacts.is_empty():
-		PropImpact.attach(node)
+	if not prop.impacts.is_empty():
+		PropImpact.attach(node, data.scenery_reacts)
 	return node
 
 

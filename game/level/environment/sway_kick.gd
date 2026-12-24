@@ -26,11 +26,28 @@ const BLAST_REACH := 3.0
 const BLAST_SCALE := 1.6
 ## 一發子彈飛過給幾倍的滿推力。
 const SHOT_PUSH := 0.45
+## 吊著的整件晃，同一發要盪得更開才看得出來。
+const SHOT_PUSH_HUNG := 0.9
+## 子彈一格裡最多看幾個範圍。
+const SHOT_THROUGH := 6
 ## 位移與速度都小於這個值就算停下。
 const REST_OFFSET := 0.05
 const REST_SPEED := 1.0
+## 整件吊著晃（swing）：重力加速度（世界像素／秒²，58 像素＝1.7 公尺）、阻尼比、最多擺幾弧度、滿推力擺幾弧度。
+const SWING_GRAVITY := 334.0
+const SWING_DAMPING := 0.075
+const SWING_MAX := 0.55
+const SWING_PUSH := 0.5
 
 static var _shot_ray: PhysicsRayQueryParameters2D
+
+var _frequency := FREQUENCY
+var _damping := DAMPING
+var _limit := MAX_OFFSET
+## 整件繞著掛點轉的擺設（swing_from）；空的＝只有圖在搖。
+var _hung: Node2D
+var _pivot := Vector2.ZERO
+var _length := 1.0
 
 var _targets: Array[CanvasItem] = []
 var _push := MIN_PUSH
@@ -62,6 +79,17 @@ static func attach(prop: Node2D, targets: Array[CanvasItem], area: Rect2, amplit
 	kick.add_child(collision)
 	prop.add_child(kick)
 	return kick
+
+
+## 改成整件繞著掛點晃：長度決定快慢（越長越慢），燈和影子跟著走。
+func swing_from(prop: Node2D, pivot: Vector2, length: float) -> void:
+	_hung = prop
+	_pivot = pivot
+	_length = maxf(length, 6.0)
+	_frequency = sqrt(SWING_GRAVITY / _length)
+	_damping = SWING_DAMPING
+	_limit = _length * SWING_MAX
+	_push = _length * SWING_PUSH
 
 
 func _init() -> void:
@@ -118,16 +146,21 @@ func brush_event() -> StringName:
 
 
 ## 給一次推力：strength 是滿推力的倍數，正值往右。連續觸發會疊加，但位移永遠夾在上限內。
-func push(strength: float) -> void:
+## at_x：從哪裡推的（貼圖 0～1）；一排衣服只有那一件動得多，-1＝整件一起。
+func push(strength: float, at_x := -1.0) -> void:
 	if not is_finite(strength) or is_zero_approx(strength) or Settings.get_reduce_ui_motion():
 		return
 	# 推力換成初速：無阻尼時位移的峰值會剛好是 strength × _push。
-	_velocity = clampf(_velocity + strength * _push * FREQUENCY, -MAX_OFFSET * FREQUENCY, MAX_OFFSET * FREQUENCY)
+	_velocity = clampf(_velocity + strength * _push * _frequency, -_limit * _frequency, _limit * _frequency)
+	if _hung == null:
+		for target in _targets:
+			target.set_instance_shader_parameter(&"kick_x", at_x)
 	set_process(true)
 
 
 ## 子彈這一格從 from 飛到 to：碰到會晃的擺設就推它一下。射線從擺設裡面出發時不算，所以一發子彈穿過一件只推一次。
-static func graze(space: PhysicsDirectSpaceState2D, from: Vector2, to: Vector2, by_player := true) -> void:
+## muzzle：剛離開槍口的那一格，人就站在那件東西前面也算打到，但只有樣子的反應（和敵人的子彈一樣）。
+static func graze(space: PhysicsDirectSpaceState2D, from: Vector2, to: Vector2, by_player := true, muzzle := false) -> void:
 	if from.is_equal_approx(to):
 		return
 	if _shot_ray == null:
@@ -135,11 +168,24 @@ static func graze(space: PhysicsDirectSpaceState2D, from: Vector2, to: Vector2, 
 		_shot_ray.collision_mask = Layers.SWAYING
 		_shot_ray.collide_with_areas = true
 		_shot_ray.collide_with_bodies = false
+	_shot_ray.hit_from_inside = muzzle
 	_shot_ray.from = from
 	_shot_ray.to = to
-	var hit := space.intersect_ray(_shot_ray)
-	if not hit.is_empty():
-		touch(hit["collider"] as Node, hit["position"], to - from, by_player, false)
+	# 擺設會前後疊（燈籠掛在攤車前面），一條線上的都算；同一件有兩個範圍，只算一次。
+	var passed: Array[RID] = []
+	var touched: Array[Node] = []
+	for i in SHOT_THROUGH:
+		_shot_ray.exclude = passed
+		var hit := space.intersect_ray(_shot_ray)
+		if hit.is_empty():
+			break
+		passed.append(hit["rid"])
+		var area := hit["collider"] as Node2D
+		if area == null or touched.has(area.get_parent()):
+			continue
+		touched.append(area.get_parent())
+		var inside := muzzle and from.is_equal_approx(hit["position"])
+		touch(area, PropImpact.landing(area, hit["position"], to - from, by_player), to - from, by_player and not inside, false)
 
 
 ## 一件擺設被打到（子彈、近戰）：會晃的晃一下，有反應的照資料反應（PropImpact）。兩個元件範圍相同，碰到哪一個都算同一件。
@@ -149,9 +195,9 @@ static func touch(area: Node, at: Vector2, along: Vector2, by_player: bool, wide
 	var prop := area.get_parent()
 	var kick := area as SwayKick if area is SwayKick else prop.get_node_or_null(^"SwayKick") as SwayKick
 	if kick != null:
-		var strength := SHOT_PUSH * (1.0 if along.x >= 0.0 else -1.0)
+		var strength := (SHOT_PUSH if kick._hung == null else SHOT_PUSH_HUNG) * (1.0 if along.x >= 0.0 else -1.0)
 		kick.brush(strength)
-		kick.push(strength)
+		kick.push(strength, clampf(area.to_local(at).x / maxf((kick.get_child(0) as CollisionShape2D).position.x * 2.0, 1.0), 0.0, 1.0) if kick._hung == null else -1.0)
 	var impact := area as PropImpact if area is PropImpact else prop.get_node_or_null(^"PropImpact") as PropImpact
 	if impact != null:
 		impact.struck(at, along, by_player, wide)
@@ -197,8 +243,8 @@ func _center() -> Vector2:
 func _process(delta: float) -> void:
 	# 有阻尼的彈簧（半隱式積分，影格時間再長也不會發散）。
 	var step := minf(delta, 1.0 / 30.0)
-	_velocity += (-FREQUENCY * FREQUENCY * _offset - 2.0 * DAMPING * FREQUENCY * _velocity) * step
-	_offset = clampf(_offset + _velocity * step, -MAX_OFFSET, MAX_OFFSET)
+	_velocity += (-_frequency * _frequency * _offset - 2.0 * _damping * _frequency * _velocity) * step
+	_offset = clampf(_offset + _velocity * step, -_limit, _limit)
 	if absf(_offset) < REST_OFFSET and absf(_velocity) < REST_SPEED:
 		_offset = 0.0
 		_velocity = 0.0
@@ -207,6 +253,10 @@ func _process(delta: float) -> void:
 
 
 func _apply() -> void:
+	if _hung != null:
+		_hung.rotation = -_offset / _length
+		_hung.position = (_hung as PropNode).home + _pivot - _pivot.rotated(_hung.rotation)
+		return
 	for target in _targets:
 		if is_instance_valid(target):
 			target.set_instance_shader_parameter(KICK_PARAM, _offset)

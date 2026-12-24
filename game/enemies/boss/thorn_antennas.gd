@@ -19,11 +19,14 @@ const LATCH := Vector2(13.0, 13.0)
 const RISE_TIME := 0.32
 const FALL_TIME := 0.22
 const LATCH_GLOW := Color(1.15, 0.56, 0.16)
+## 立著的那支招電：桿身上隔幾秒自己跳一下，只是看的（BG-151）。
+const CRACKLE := Vector2(1.3, 3.4)
 
 var _feet := PackedVector2Array()
 var _raised: Array[bool] = []
 var _extend := PackedFloat32Array()
 var _shake := PackedFloat32Array()
+var _crackle := PackedFloat32Array()
 var _latches: Array[Hurtbox] = []
 var _anim := 0.0
 var _fx: TelegraphFx
@@ -48,6 +51,7 @@ func setup(boss: ThornBoss, hooks: Dictionary, floor_y: float) -> void:
 		_raised.append(false)
 		_extend.append(0.0)
 		_shake.append(0.0)
+		_crackle.append(randf_range(CRACKLE.x, CRACKLE.y))
 		var own := HealthComponent.new()
 		add_child(own)
 		own.setup(1000, 0.0)
@@ -126,6 +130,12 @@ func _process(delta: float) -> void:
 				_shake[i] = 1.0
 				Sfx.play(&"parry" if _raised[i] else &"land_metal", -6.0, 0.0, 0, 0.8)
 		_shake[i] = move_toward(_shake[i], 0.0, delta * 2.2)
+		if _raised[i] and _extend[i] >= 1.0:
+			_crackle[i] -= delta
+			if _crackle[i] <= 0.0:
+				_crackle[i] = randf_range(CRACKLE.x, CRACKLE.y)
+				var at := tip(i).lerp(latch_point(i), randf() * 0.8)   # 尖端常在畫面外
+				PropImpact.strike(at, PropImpact.down_the_pole(at), 0.6)
 	queue_redraw()
 
 

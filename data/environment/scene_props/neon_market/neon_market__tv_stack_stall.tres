@@ -16,4 +16,5 @@ light_offset = Vector2(16, 21.6)
 has_glow = true
 size = Vector2(40, 54)
 category = &"scene"
-impacts = PackedStringArray("light", "glass")
+screens = Array[Rect2]([Rect2(0.1986, 0.1307, 0.2056, 0.1163), Rect2(0.5417, 0.1543, 0.1667, 0.1008), Rect2(0.1819, 0.3416, 0.2097, 0.1183), Rect2(0.5597, 0.3591, 0.1764, 0.1008), Rect2(0.1792, 0.5432, 0.2083, 0.1152), Rect2(0.5556, 0.5576, 0.1792, 0.107), Rect2(0.1569, 0.7562, 0.2111, 0.1265), Rect2(0.5903, 0.7881, 0.1542, 0.0813)])
+impacts = PackedStringArray("screen")

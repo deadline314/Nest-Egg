@@ -10,3 +10,5 @@ texture = "res://art/environment/scene_props/abandoned_factory/abandoned_factory
 has_glow = true
 size = Vector2(164, 69)
 category = &"scene"
+glass_region = Rect2(0.532, 0.575, 0.054, 0.35)
+impacts = PackedStringArray("glass")

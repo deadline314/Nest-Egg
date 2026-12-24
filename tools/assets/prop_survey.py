@@ -27,7 +27,11 @@ METRES = 1.7 / STAND
 REALITY = ROOT / "data/environment/prop_reality.json"  # 每一種的真實高度、為什麼在這裡、動靜（人工判斷）
 SIZE_SLACK = 0.15
 IMPACTS = {"light": "打得壞、變暗", "bell": "會響、引人來看", "power": "冒火花、通到水裡", "puddle": "會導電", "water": "漏水", "steam": "噴蒸汽", "hang": "射斷掉下來",
-           "glass": "玻璃碎", "wood": "木板破", "box": "紙箱破", "paper": "紙飛", "metal": "鐵皮凹、掉屑", "stone": "掉石屑"}
+           "glass": "玻璃碎", "wood": "木板破", "box": "紙箱破", "paper": "紙飛", "metal": "鐵皮凹、掉屑", "stone": "掉石屑",
+           "arc": "提早放電、照亮旁邊", "cloth": "凹一下彈回來、留個小洞", "swing": "整件晃、燈跟著晃", "screen": "那一台花掉，再打就黑"}
+# 是什麼做的（BG-151，prop_reality.json 的 made_of，一件可以有兩種）：反應照這個鋪，每一種擺設都要寫。none＝印在牆上地上的痕跡，或坐著的人。
+MADE_OF = {"power": "通電", "glass": "玻璃", "metal": "金屬", "wood": "木頭", "cloth": "布", "paper": "紙", "water": "水", "steam": "蒸氣", "hot": "會發熱", "hanging": "吊掛",
+           "loose": "鬆動的小東西", "screen": "螢幕", "liquid": "液體容器", "plant": "植物", "stone": "石頭水泥", "none": "沒有反應"}
 KINDS = {"moves": "自己會動", "reacts": "碰到有反應", "used": "可以互動", "still": "靜止"}
 
 
@@ -161,6 +165,11 @@ def problems(row: dict, truth: dict) -> list[tuple[int, str]]:
     return found
 
 
+def unclassified(truths: dict, ids) -> list[str]:
+    """沒有寫是什麼做的，或寫了不認得的種類。"""
+    return [i for i in ids if not (kinds := truths.get(i, {}).get("made_of")) or not set(kinds) <= set(MADE_OF)]
+
+
 def table(rows: list[dict], truths: dict) -> str:
     judged = [(row, problems(row, truths[row["id"]])) for row in rows]
     ranked = sorted(((sum(p[0] for p in found) * row["count"], row, found) for row, found in judged), key=lambda t: -t[0])
@@ -173,12 +182,12 @@ def table(rows: list[dict], truths: dict) -> str:
            f"該動沒動 {sum(1 for t in ranked if any(p[1].startswith('該動') for p in t[2]))}。動靜分類："
            + "、".join(f"{label} {sum(1 for r in rows if truths[r['id']]['kind'] == key)}" for key, label in KINDS.items()) + "。", "",
            "「誰放的、平常拿來做什麼、打起來會怎樣」三欄（BG-147）目前填完第一章的街道與倉庫，其他章整理到的時候填；答不出誰放的就拿掉。", "",
-           "| 分數 | 擺設 | 次數（章） | 問題 | 真實高度 | 為什麼在這裡 | 動靜 | 誰放的 | 平常拿來做什麼 | 打起來會怎樣 |", "|---|---|---|---|---|---|---|---|---|---|"]
+           "| 分數 | 擺設 | 次數（章） | 問題 | 真實高度 | 為什麼在這裡 | 動靜 | 是什麼做的 | 誰放的 | 平常拿來做什麼 | 打起來會怎樣 |", "|---|---|---|---|---|---|---|---|---|---|---|"]
     for score, row, found in ranked:
         truth = truths[row["id"]]
         out.append(f"| {score or '—'} | {row['name']} `{row['id']}` | {row['count']}（{'、'.join(row['chapters'])}） | {'；'.join(p[1] for p in found) or '—'} | "
                    f"{truth['m']} | {truth['why']} | {KINDS[truth['kind']]}{'：' + truth['note'] if 'note' in truth else ''} | "
-                   f"{truth.get('who', '')} | {truth.get('use', '')} | {'、'.join(IMPACTS[k] for k in row['impacts']) or truth.get('no_impact', '')} |")
+                   f"{'、'.join(MADE_OF[k] for k in truth['made_of'])} | {truth.get('who', '')} | {truth.get('use', '')} | {'、'.join(IMPACTS[k] for k in row['impacts']) or truth.get('no_impact', '')} |")
     return "\n".join(out) + "\n"
 
 
@@ -206,6 +215,9 @@ def main() -> int:
         missing = [r["id"] for r in rows if r["id"] not in truths]
         if missing:
             print(f"[prop_survey] {REALITY.name} 還沒有寫：{'、'.join(missing)}", file=sys.stderr)
+            return 1
+        if unsorted := unclassified(truths, [r["id"] for r in rows]):
+            print(f"[prop_survey] {REALITY.name} 的 made_of 要寫是什麼做的（{'、'.join(MADE_OF)}）：{'、'.join(unsorted)}", file=sys.stderr)
             return 1
         (ROOT / args.table).write_text(table(rows, truths), encoding="utf-8", newline="\n")
     print(f"[prop_survey] {len(rows)} 種、{sum(r['count'] for r in rows)} 件")

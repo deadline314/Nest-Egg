@@ -1918,27 +1918,12 @@
    "scene": "broadcast_roof",
    "seed": 1845,
    "fit": "meters",
-   "glow": [
-    {
-     "hue": [
-      190,
-      260
-     ],
-     "smin": 0.1,
-     "vmin": 0.85,
-     "soft": 1.5
-    }
-   ],
-   "data": {
-    "glow_life": true,
-    "flicker": 0.25
-   },
    "texture_scale": 8,
    "normal": {
     "profile": "cylinder"
    },
    "alpha_floor": 0.12,
-   "prompt": "A tall slim steel lightning rod mast seen from the front: a galvanised pole with thin stay wires, an ornate copper spike at the top with bright blue-white electric sparks crackling around its tip, ceramic insulators on the way down, a thick grounding cable at the bottom with a clamp, rain drops, proportions about one wide to twelve tall.",
+   "prompt": "A tall slim steel lightning rod mast seen from the front: a galvanised pole with thin stay wires, an ornate copper spike at the top (no sparks: the game draws them), ceramic insulators on the way down, a thick grounding cable at the bottom with a clamp, rain drops, proportions about one wide to twelve tall.",
    "anchor": {
     "size": [
      11.2,
@@ -7815,7 +7800,7 @@
    "normal": {
     "profile": "cylinder"
    },
-   "prompt": "A big electromagnet coil tower seen from the front: a thick cylinder wound with copper wire in neat coils inside a black steel cage, a round iron pole piece on top with a crackling blue-white arc of electricity jumping off it, insulator feet, thick cables to the base, a yellow high voltage warning plate, proportions about three wide to five tall.",
+   "prompt": "A big electromagnet coil tower seen from the front: a thick cylinder wound with copper wire in neat coils inside a black steel cage, a round cracked iron pole piece on top (no sparks: the game draws them), insulator feet, thick cables to the base, a yellow high voltage warning plate, proportions about three wide to five tall.",
    "anchor": {
     "size": [
      50.4,

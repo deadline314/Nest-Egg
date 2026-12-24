@@ -79,10 +79,12 @@ const DRIP_HEIGHT_MAX := 8.0
 @export var spin_region: Rect2 = Rect2()
 @export_range(2, 12) var spin_blades: int = 7
 @export_range(0.1, 3.0) var spin_speed: float = 0.6
-## 只有一小塊會被風吹、被碰到會晃（BG-113）：攤車上的布、燈泡、雨棚的垂邊。最多 4 塊，貼圖 0～1 的範圍，上緣是固定的那一端；
+## 只有一小塊會被風吹、被碰到會晃（BG-113）：攤車上的布、燈泡、雨棚的垂邊。最多 8 塊，貼圖 0～1 的範圍，上緣是固定的那一端；
 ## part_sway 是下緣的位移（世界像素）；室內沒有風的寫 0，再寫 nudge：只有被碰到才動。和整件一起搖的 sway 擇一。
 @export var sway_parts: Array[Rect2] = []
 @export_range(0.0, 6.0) var part_sway: float = 1.2
+## sway_parts 的每一塊旁邊都是空的（一件一件掛著的衣服）：整件一起移動，邊緣不固定。
+@export var sway_loose: bool = false
 ## 被擦過會晃一下再停（疊起來的椅子）：沒有風、平常不動。數字是晃動的輕重，和 sway 同一個刻度。
 ## 整件晃：底端固定，sway_hang 為真時頂端固定（掛鍋架）；有 sway_parts 時只有那幾塊晃。
 @export_range(0.0, 6.0) var nudge: float = 0.0
@@ -103,8 +105,16 @@ const DRIP_HEIGHT_MAX := 8.0
 ## 裝飾分類（預覽與檢查用）。
 @export var category: StringName = &"street"
 ## 打起來會怎樣（BG-146，PropImpact）：light 打得壞、bell 引得到人、power 通電、puddle 導電的積水、water 水管漏水、steam 噴蒸汽、hang 射斷掉下來、
-## glass／wood／box／paper／metal／stone 掉碎塊破洞。可以寫好幾種；每一種的樣子在 data/environment/prop_impacts.json。
+## glass／wood／box／paper／metal／stone 掉碎塊破洞、arc 跳電、cloth 凹一下再彈回來、swing 吊著的晃、screen 螢幕花掉（BG-151）。可以寫好幾種；每一種的樣子在 data/environment/prop_impacts.json。
 @export var impacts: PackedStringArray = PackedStringArray()
+## 露在外面會跳電的那一點（impacts 有 arc；貼圖 0～1 的位置），例如避雷針的尖端。
+@export var arc_from: Vector2 = Vector2(0.5, 0.0)
+## 電弧平常會落在自己身上的哪幾點（貼圖上的比例）；空的就沿著桿子往下跳一小段。
+@export var arc_to := PackedVector2Array()
+## 哪一塊是玻璃（impacts 有 glass；貼圖 0～1 的範圍）：打在上面裂開，打在外面的是框。預設整張。
+@export var glass_region: Rect2 = Rect2(0.0, 0.0, 1.0, 1.0)
+## 一台一台的螢幕（impacts 有 screen；貼圖 0～1 的範圍，最多 8 台）：打到哪一台就壞哪一台。不寫＝整張是一台。
+@export var screens: Array[Rect2] = []
 
 
 func validate() -> PackedStringArray:
@@ -123,6 +133,8 @@ func validate() -> PackedStringArray:
 		problems.append("道具 %s 局部水流 UV 無效" % id)
 	if not impacts.is_empty() and not PropImpact.problem(self).is_empty():
 		problems.append("道具 %s 的反應有問題：%s" % [id, PropImpact.problem(self)])
+	if screens.size() > 8 or not screens.all(func(r: Rect2) -> bool: return r.has_area() and Rect2(Vector2.ZERO, Vector2.ONE).encloses(r)):
+		problems.append("道具 %s 的 screens 最多 8 台，都要在貼圖 0～1 之內" % id)
 	if not caption.is_empty() and not caption_problem().is_empty():
 		problems.append("道具 %s 的看板字有問題：%s" % [id, caption_problem()])
 	for check: Array in [["熱氣", steam_wisps_problem() if not steam_wisps.is_empty() else ""], ["呼吸", breathe_problem() if breathe_region.size.x > 0.0 else ""],
@@ -149,8 +161,8 @@ func critter_problem() -> String:
 
 ## 局部擺動的資料哪裡不對；沒問題回傳空字串。
 func sway_parts_problem() -> String:
-	if sway_parts.size() > 4:
-		return "sway_parts 最多 4 塊（%d）" % sway_parts.size()
+	if sway_parts.size() > 8:
+		return "sway_parts 最多 8 塊（%d）" % sway_parts.size()
 	for part in sway_parts:
 		if not part.position.is_finite() or not part.size.is_finite() or part.size.x <= 0.0 or part.size.y <= 0.0 \
 				or not Rect2(Vector2.ZERO, Vector2.ONE).encloses(part):

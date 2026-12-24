@@ -14,6 +14,8 @@ const REST_SPEED := 22.0
 ## 停住後留在地上幾秒再淡出、淡出幾秒。
 const REST_TIME := 0.9
 const FADE_TIME := 0.5
+## 玻璃片：尖的三角形，透得過去，轉到某個角度才反一下光。
+const SHARD_ALPHA := 0.42
 const GROUP := &"debris_pool"
 
 var _pos := PackedVector2Array()
@@ -26,6 +28,7 @@ var _angle := PackedFloat32Array()
 var _rest := PackedFloat32Array()
 var _color := PackedColorArray()
 var _alive := PackedByteArray()
+var _shard := PackedByteArray()
 var _next := 0
 var _active := 0
 var _shape := PackedVector2Array()
@@ -57,12 +60,13 @@ func _init() -> void:
 	_rest.resize(CAPACITY)
 	_color.resize(CAPACITY)
 	_alive.resize(CAPACITY)
+	_shard.resize(CAPACITY)
 	_shape.resize(4)
 	set_process(false)
 
 
 ## 放出一塊碎塊（世界座標）；floor_y 是它會落在的地面高度。回傳用到的格位。
-func spawn(at: Vector2, velocity: Vector2, floor_y: float, size: float, color: Color) -> int:
+func spawn(at: Vector2, velocity: Vector2, floor_y: float, size: float, color: Color, shard := false) -> int:
 	var i := _next
 	_next = (_next + 1) % CAPACITY
 	if _alive[i] == 0:
@@ -76,6 +80,7 @@ func spawn(at: Vector2, velocity: Vector2, floor_y: float, size: float, color: C
 	_angle[i] = float(i) * 0.7
 	_rest[i] = -1.0
 	_color[i] = color
+	_shard[i] = 1 if shard else 0
 	set_process(true)
 	return i
 
@@ -122,6 +127,9 @@ func _draw() -> void:
 		if _rest[i] > REST_TIME:
 			fade = 1.0 - (_rest[i] - REST_TIME) / FADE_TIME
 		var half := _size[i] * 0.5
+		if _shard[i] == 1:
+			_draw_shard(i, half, fade)
+			continue
 		# 不規則的四邊形（每塊依格位固定形狀），左上亮、其餘是本色，底下一條暗邊當影子。
 		var rot := Transform2D(_angle[i], _pos[i])
 		var k := float(i % 5) * 0.12
@@ -133,3 +141,14 @@ func _draw() -> void:
 		draw_colored_polygon(_shape, Color(base, fade))
 		draw_line(_shape[0], _shape[1], Color(base.lightened(0.25), fade), 1.0)
 		draw_line(_shape[2], _shape[3], Color(base.darkened(0.5), fade), 1.0)
+
+
+func _draw_shard(i: int, half: float, fade: float) -> void:
+	var rot := Transform2D(_angle[i], _pos[i])
+	var k := float(i % 5) * 0.14
+	var a := rot * Vector2(-half * (1.5 - k), half * 0.35)
+	var b := rot * Vector2(half * (0.5 + k), -half * 0.8)
+	var c := rot * Vector2(half * 0.9, half * (0.2 + k))
+	draw_primitive(PackedVector2Array([a, b, c]), PackedColorArray([Color(_color[i], fade * SHARD_ALPHA)]), PackedVector2Array())
+	var glint := maxf(sin(_angle[i] * 2.0 + k), 0.0)
+	draw_line(a, b, Color(_color[i].lightened(0.3), fade * (0.25 + 0.55 * glint * glint)), 0.6)
