@@ -1,13 +1,14 @@
-[gd_resource type="Resource" script_class="LevelData" load_steps=13 format=3]
+[gd_resource type="Resource" script_class="LevelData" load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/level_data.gd" id="1_level_data"]
 [ext_resource type="Resource" path="res://data/enemies/janus.tres" id="2_janus"]
 [ext_resource type="Script" path="res://data/scripts/portal_data.gd" id="3_portal_data"]
 [ext_resource type="Resource" path="res://data/npcs/ch3_scanner_gate.tres" id="4_ch3_scanner_gate"]
 [ext_resource type="Resource" path="res://data/npcs/ch3_gatekeeper.tres" id="5_ch3_gatekeeper"]
-[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="6_lighting_zone"]
-[ext_resource type="Resource" path="res://data/lighting/facility.tres" id="7_facility"]
-[ext_resource type="Resource" path="res://data/environment/themes/ch3_gate_hall.tres" id="8_ch3_gate_hall"]
+[ext_resource type="Resource" path="res://data/npcs/ch3_jia_roster.tres" id="6_ch3_jia_roster"]
+[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="7_lighting_zone"]
+[ext_resource type="Resource" path="res://data/lighting/facility.tres" id="8_facility"]
+[ext_resource type="Resource" path="res://data/environment/themes/ch3_gate_hall.tres" id="9_ch3_gate_hall"]
 
 [sub_resource type="Resource" id="Resource_0"]
 script = ExtResource("3_portal_data")
@@ -49,10 +50,10 @@ height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_3"]
-script = ExtResource("6_lighting_zone")
+script = ExtResource("7_lighting_zone")
 start_tile = 0
 blend_tiles = 12
-profile = ExtResource("7_facility")
+profile = ExtResource("8_facility")
 
 [resource]
 script = ExtResource("1_level_data")
@@ -67,15 +68,16 @@ legend = Dictionary[String, Resource]({
 "ⅱ": SubResource("Resource_1"),
 "ⅲ": SubResource("Resource_2"),
 "Ⓖ": ExtResource("4_ch3_scanner_gate"),
-"ⓙ": ExtResource("5_ch3_gatekeeper")
+"ⓙ": ExtResource("5_ch3_gatekeeper"),
+"⚔": ExtResource("6_ch3_jia_roster")
 })
 hints = PackedStringArray()
 chapter = &"ch3_clearwater"
 persistent_world = true
 show_chapter_card = false
-environment = ExtResource("8_ch3_gate_hall")
+environment = ExtResource("9_ch3_gate_hall")
 layout_path = "res://data/levels/ch3_gate_hall_map.json"
-lighting_zones = Array[ExtResource("6_lighting_zone")]([SubResource("Resource_3")])
+lighting_zones = Array[ExtResource("7_lighting_zone")]([SubResource("Resource_3")])
 durable_channel_results = true
 channel_done_flags = Dictionary[StringName, StringName]({&"ch3_janus_down": &"ch3_janus_disabled"})
 story_triggers = PackedStringArray()

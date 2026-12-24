@@ -775,7 +775,7 @@ func _update_weapon_light(delta: float) -> void:
 		_lit_weapon = weapon
 		_weapon_light.configure(weapon)
 	_weapon_light.set_active(state != State.DEAD and state != State.MOUNTED and state != State.PHONE
-			and not _noncombat_room and carry.phase == PlayerCarry.Phase.NONE and not interaction.active)
+			and not _noncombat_room and carry.pose() == &"" and not interaction.active)
 	var interval := weapon.fire_interval / cyber.fire_rate_scale() if weapon != null else 1.0
 	_weapon_light.aim(aim_origin().lerp(muzzle_position(), WEAPON_LIGHT_ORIGIN), aim_dir, 1.0 - _fire_cooldown_left / maxf(0.01, interval), delta)
 	var radius := SELF_GLOW_RADIUS if _weapon_light.is_lit() else SELF_GLOW_RADIUS_UNARMED
@@ -801,6 +801,8 @@ func _update_aim(delta: float) -> void:
 		aim_point = AimInput.target_point(self, origin, aim_dir)
 	if melee.is_active():
 		facing = melee.swing_facing
+	elif carry.is_bracing():
+		facing = carry.brace_facing
 	elif absf(aim_dir.x) > 0.05 and state != State.DASH and state != State.MOUNTED and state != State.PHONE:
 		facing = 1 if aim_dir.x > 0.0 else -1
 

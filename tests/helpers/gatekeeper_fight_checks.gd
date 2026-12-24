@@ -1,0 +1,228 @@
+class_name GatekeeperFightChecks
+extends RefCounted
+## 守門人在正式門禁大廳裡的三段（NE-608）：照規矩站好才露出螺栓、同一步打斷兩次才卡住、頂住夾臂讓他自己出來、舊存檔接得上。
+
+const HALL := "res://data/levels/ch3_gate_hall.tres"
+const FLAGS: Array[StringName] = [&"ch3_janus_intro_seen", &"ch3_janus_disabled", &"ch3_janus_shield_misses",
+		&"ch3_janus_comm_broken", &"ch3_janus_device_stability", &"ch3_janus_lost_once", &"ch3_janus_lunch_break"]
+
+
+static func run(suite: EnemySuiteBase) -> void:
+	await _queue(suite)
+	await _forget(suite)
+	await _stuck_call(suite)
+	await _lunch(suite)
+	await _closing(suite)
+	await _old_saves(suite)
+
+
+static func clear_flags() -> void:
+	for flag in FLAGS:
+		GameState.world_flags.erase(String(flag))
+
+
+static func open(suite: EnemySuiteBase, flags := {}) -> JanusBoss:
+	clear_flags()
+	GameState.start_new_run(GameState.difficulties[1])
+	GameState.set_flag(&"ch3_janus_intro_seen", true, false)
+	for flag: StringName in flags:
+		GameState.set_flag(flag, flags[flag], false)
+	suite.level = await suite.spawn_level(load(HALL) as LevelData)
+	suite.level.player.health.setup(999, 0.0)
+	await suite.physics_frames(3)
+	for node in suite.level.get_tree().get_nodes_in_group(&"enemies"):
+		if node is JanusBoss:
+			return node
+	return null
+
+
+static func close(suite: EnemySuiteBase) -> void:
+	Input.action_release(&"interact")
+	clear_flags()
+	await suite.end_level(suite.level)
+
+
+static func _stand(suite: EnemySuiteBase, boss: JanusBoss, dx: float) -> void:
+	var player := suite.level.player
+	player.set_physics_process(false)
+	player.global_position = boss.anchor() + Vector2(dx, 0.0)
+	player.velocity = Vector2.ZERO
+
+
+static func _until(suite: EnemySuiteBase, done: Callable, frames: int) -> bool:
+	for i in frames:
+		if done.call():
+			return true
+		await suite.physics_frames(1)
+	return done.call()
+
+
+static func _doing(boss: JanusBoss, step: StringName) -> bool:
+	return boss._kind_of(boss.current_move()) == step and (boss.fsm.is_in(&"windup") or boss.fsm.is_in(&"act"))
+
+
+static func _hit(boss: JanusBoss, part: StringName, amount: int) -> void:
+	var info := DamageInfo.create(amount, Combat.Team.PLAYER, &"test")
+	info.ignore_invulnerability = true
+	info.is_projectile = true
+	(boss._parts_by_id[part] as Hurtbox).receive(info)
+
+
+## 站在線內：被推回去，螺栓不露出來。站在線後：橫桿抬起來、底下走得過去、螺栓打得到，一次一根。
+static func _queue(suite: EnemySuiteBase) -> void:
+	var boss := await open(suite)
+	suite.check(boss != null and boss.gantry != null and boss.rig != null, "the gate hall has the gatekeeper in his gantry")
+	if boss == null:
+		await close(suite)
+		return
+	_stand(suite, boss, -100.0)
+	suite.check(await _until(suite, func() -> bool: return _doing(boss, &"shove"), 600), "standing inside the line gets her pushed back (%s %s)" % [boss.fsm.current, boss.current_move()])
+	suite.check(boss.gantry.lift < 0.1 and not boss.is_part_open(&"bolt_low"), "the bolts stay covered meanwhile")
+	_stand(suite, boss, -170.0)
+	var health := suite.level.player.health.current
+	for i in 2:
+		var bolt: StringName = JanusBoss.BOLTS[i]
+		suite.check(await _until(suite, func() -> bool: return boss.is_part_open(bolt), 900), "waiting behind the line opens the hatch over %s" % bolt)
+		suite.check(not boss.gantry.is_blocking(), "the raised bar lets her pass underneath")
+		_hit(boss, bolt, 99)
+		await suite.physics_frames(2)
+		suite.check(boss.bolts_left == 1 - i and int(GameState.get_flag(&"ch3_janus_shield_misses", 0)) == 2 + i, "the bolt is gone and kept (%d left)" % boss.bolts_left)
+		suite.check(i == 1 or not boss.is_part_open(JanusBoss.BOLTS[1]), "one bolt per pass")
+	suite.check(suite.level.player.health.current == health, "the scan stops at the line, so a polite visitor is not hurt")
+	suite.check(boss.phase == JanusBoss.FORGET and boss.gantry.shield_down, "without its bolts the shield falls and the next stage begins")
+	await close(suite)
+
+
+## 不同步各打斷一次不會卡住；同一步兩次才會。卡住時頂上的通訊器搆得到，扯掉就進第三段。
+static func _forget(suite: EnemySuiteBase) -> void:
+	var boss := await open(suite, {&"ch3_janus_shield_misses": 3})
+	suite.check(boss.phase == JanusBoss.FORGET, "an old save with the cracked shield starts at the second stage")
+	_stand(suite, boss, -150.0)
+	for step: Array in [[&"call", &"comm"], [&"scan", &"scanner"], [&"scan", &"scanner"]]:
+		var again: bool = boss._broken_count > 0 and boss._broken_step == step[0]
+		suite.check(await _until(suite, func() -> bool: return _doing(boss, step[0]) and boss.fsm.is_in(&"windup") and boss.is_part_open(step[1]), 900), "%s can be interrupted" % step[0])
+		suite.check(boss.stuck_on == &"", "he is not stuck yet")
+		suite.check((boss._hesitate > 0.0) == again, "he falters only at the step that was interrupted before")
+		for i in 3:
+			_hit(boss, step[1], 1)
+		await suite.physics_frames(3)
+	suite.check(await _until(suite, func() -> bool: return boss.stuck_on == &"scan", 60), "two interruptions of the same step make him repeat it")
+	var steps := boss._steps
+	suite.check(steps._decks[&"arm"].collision_layer != 0 and steps._decks[&"bar"].collision_layer == 0, "stuck on the scan, only the arm can be climbed")
+	var player := suite.level.player
+	player.global_position = boss.gantry.comm_point()
+	Input.action_press(&"interact")
+	suite.check(await _until(suite, func() -> bool: return boss.gantry.comm_gone, 180), "holding on at the top tears the comms off")
+	Input.action_release(&"interact")
+	suite.check(boss.phase == JanusBoss.CLOSING and GameState.has_flag(&"ch3_janus_comm_broken"), "that starts the last stage and is kept")
+	await close(suite)
+
+
+## 卡在叫號時沒有東西可以踩：他滑回櫃檯那一頭，從旁邊的高台跳得到門架頂；增援整場有上限。
+static func _stuck_call(suite: EnemySuiteBase) -> void:
+	var boss := await open(suite, {&"ch3_janus_shield_misses": 3})
+	_stand(suite, boss, -260.0)
+	await _until(suite, func() -> bool: return boss.is_awake() and not boss.fsm.is_in(&"intro"), 300)
+	var rail: Array = boss.config["rail"]
+	boss.global_position.x = boss.anchor().x + float(rail[0])
+	boss._broken_step = &"call"
+	boss.fsm.transition(&"stuck")
+	await suite.physics_frames(60 * 5)
+	suite.check(boss.stuck_on == &"call" and absf(boss.global_position.x - boss.anchor().x - float(rail[1])) < 2.0, "stuck on the call he slides back to the desk end")
+	# 高台：門禁大廳第 43 欄、離地 64 像素。
+	var player := suite.level.player
+	var ledge := Vector2(43 * 16.0, boss.anchor().y - 64.0)
+	var rise := JanusGantry.TOP - 64.0
+	var gap := ledge.x - (boss.global_position.x + JanusGantry.HALF)
+	var speed := player.tuning.jump_velocity
+	var g := player.tuning.gravity
+	var top := speed * speed / (2.0 * g)
+	var air := speed / g + sqrt(maxf(0.0, 2.0 * (top - rise) / g))
+	suite.check(top > rise + 8.0 and player.tuning.run_speed * air > gap + 16.0, "the jump from the ledge has room to spare (rise %.0f of %.0f, gap %.0f of %.0f)" % [rise, top, gap, player.tuning.run_speed * air])
+	for i in 20:
+		for ref in boss._backups:
+			var enemy := ref.get_ref() as Enemy
+			if enemy != null:
+				enemy.queue_free()
+		await suite.physics_frames(2)
+		boss._call_backup()
+	suite.check(boss._backups.size() == int(boss.config["backup_total"]), "only so many inspectors ever come (%d)" % boss._backups.size())
+	await close(suite)
+
+
+## 大鐘打三下就十二點：他去吃飯，螺栓不用等放行就打得到；整場只有一次，死掉重來也不會再有。
+static func _lunch(suite: EnemySuiteBase) -> void:
+	var boss := await open(suite)
+	_stand(suite, boss, -170.0)
+	await _until(suite, func() -> bool: return boss.is_awake() and not boss.fsm.is_in(&"intro"), 300)
+	for i in JanusHall.HITS:
+		var info := DamageInfo.create(1, Combat.Team.PLAYER, &"test")
+		boss.hall._clock.receive(info)
+		await suite.physics_frames(12)
+	suite.check(await _until(suite, func() -> bool: return boss.is_resting(), 900), "at twelve he goes to lunch (%s)" % boss.fsm.current)
+	await suite.physics_frames(30)
+	suite.check(boss.is_part_open(&"bolt_low") and not boss.gantry.is_blocking(), "while he eats the bolts are bare and nothing stops her")
+	suite.check(await _until(suite, func() -> bool: return not boss.fsm.is_in(&"lunch"), 60 * 12) and boss.gantry.powered, "after lunch he carries on")
+	suite.check(bool((boss.capture_state() as Dictionary)["lunched"]) and boss.hall.clock_hits == JanusHall.HITS, "there is only one lunch, and it is kept")
+	await close(suite)
+
+
+## 沒人頂著夾臂就收起來、彈開、少掉這一條的進度，但不會結束；頂住三條的時間他就出來了。
+static func _closing(suite: EnemySuiteBase) -> void:
+	var boss := await open(suite, {&"ch3_janus_shield_misses": 3, &"ch3_janus_comm_broken": true})
+	var opened: Array[StringName] = []
+	var on_toggle := func(channel: StringName, active: bool) -> void:
+		if active:
+			opened.append(channel)
+	EventBus.mechanism_toggled.connect(on_toggle)
+	boss.gantry.scanner_gone = true
+	_stand(suite, boss, -150.0)
+	suite.check(await _until(suite, func() -> bool: return boss.closing.active, 600), "without the comms the gantry starts to close")
+	await suite.physics_frames(60)
+	suite.check(boss.closing.closed[0] > 0.05 and boss.straps_left == 3, "left alone the arm closes and nothing is undone")
+	_stand(suite, boss, boss.global_position.x - boss.anchor().x - JanusClosing.SIDE_AT)  # 他把機器倒退到窗口前了
+	suite.level.player.set_physics_process(true)
+	await suite.physics_frames(4)
+	Input.action_press(&"interact")
+	await suite.physics_frames(20)
+	suite.check(suite.level.player.carry.pose() == PlayerCarry.POSE_BRACE and suite.level.player.facing == -1, "she has both hands on the arm, pushing it outward")
+	suite.check(await _until(suite, func() -> bool: return boss.closing.pushing == 1, 60 * 5) and boss.straps_left == 3, "halfway through a strap the other arm takes over")
+	await suite.physics_frames(60)
+	suite.check(boss.straps_left == 3 and not boss.closing.is_propping() and boss.closing.closed[1] > 0.05, "holding on at the old side does nothing any more")
+	suite.check(not suite.level.player.carry.is_bracing(), "her hands are free as soon as the arm lets go")
+	var follow := func() -> bool:
+		if is_instance_valid(boss) and boss.closing.active:
+			suite.level.player.global_position.x = boss.global_position.x + (JanusClosing.SIDE_AT if boss.closing.pushing == 1 else -JanusClosing.SIDE_AT)
+		return boss.straps_left == 2
+	suite.check(await _until(suite, follow, 60 * 7), "changing sides gives him time for one strap")
+	suite.check(opened.is_empty() and not boss.halted, "the gate stays shut until he is out")
+	var out := func() -> bool:
+		if not is_instance_valid(boss) or boss.pin_pulled:
+			return true
+		follow.call()
+		return false
+	suite.check(await _until(suite, out, 60 * 16), "three straps, he climbs down and walks back to his desk")
+	Input.action_release(&"interact")
+	suite.check(opened.has(&"ch3_janus_down"), "the gate opens")
+	await suite.physics_frames(4)
+	suite.check(GameState.has_flag(&"ch3_janus_disabled"), "the hall records that the gantry stopped")
+	EventBus.mechanism_toggled.disconnect(on_toggle)
+	if Story.is_cinematic_active():
+		Story.skip_cinematic()
+	await close(suite)
+
+
+static func _old_saves(suite: EnemySuiteBase) -> void:
+	var boss := await open(suite, {&"ch3_janus_shield_misses": 2, &"ch3_janus_device_stability": 60})
+	suite.check(boss.bolts_left == 1 and boss.phase == JanusBoss.QUEUE, "two old misses count as one bolt")
+	boss.restore_state({"scanner": true, "bar": false, "glass": true})
+	suite.check(boss.gantry.scanner_gone and boss.is_part_broken(&"scanner") and not boss.gantry.bar_gone, "broken parts come back broken")
+	await close(suite)
+	boss = await open(suite, {&"ch3_janus_device_stability": 0})
+	suite.check(boss.phase == JanusBoss.CLOSING and not boss.halted, "an old save that only had the pin left resumes at the last stage")
+	await close(suite)
+	boss = await open(suite, {&"ch3_janus_disabled": true})
+	suite.check(boss == null or boss.is_queued_for_deletion(), "once stopped he never fights again")
+	suite.check(suite.level.find_children("Hall", "JanusHall", true, false).size() == 1, "the clock stays on the wall")
+	suite.check(suite.level.find_children("ParkedGantry", "", true, false).size() == 1, "the dead gantry stays where it stopped")
+	await close(suite)

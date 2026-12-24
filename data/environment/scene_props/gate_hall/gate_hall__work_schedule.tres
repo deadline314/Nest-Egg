@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PropData" format=3]
+
+[ext_resource type="Script" path="res://data/scripts/prop_data.gd" id="1_prop"]
+
+[resource]
+script = ExtResource("1_prop")
+id = &"gate_hall__work_schedule"
+display_name = "守門人的作息表"
+texture = "res://art/environment/scene_props/gate_hall/gate_hall__work_schedule.png"
+size = Vector2(18, 14)
+category = &"scene"
+impacts = PackedStringArray("paper")

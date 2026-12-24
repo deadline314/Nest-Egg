@@ -195,7 +195,7 @@
 			"height": 24.0,
 			"id": "ch3_clinic",
 			"layout_path": "res://data/levels/ch3_clinic_map.json",
-			"sha256": "6260954e61f05f529963ff888bad11b24d21b8de547dc74cf54f04ca5a6f85a9",
+			"sha256": "5a10942282306ff2397a07be09447342e95e2c6dcd08076e957d025f3eabffb2",
 			"tile_size": 16.0
 		},
 		{
@@ -204,7 +204,7 @@
 			"height": 24.0,
 			"id": "ch3_gate_hall",
 			"layout_path": "res://data/levels/ch3_gate_hall_map.json",
-			"sha256": "8b6ef6952e6ab19c2406c8d42ab7dde2becc5ac54bcd0a84603ec7ff68f5e667",
+			"sha256": "fab0db78b65f78c907393ea71778632817fd9dd62fc4788dd4bafc9004a7e22e",
 			"tile_size": 16.0
 		},
 		{

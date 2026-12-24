@@ -35,10 +35,6 @@ const OPEN_POWER_TEXT: Dictionary[String, String] = {
 	"ja": "背中の電源が見えた。",
 	"en": "You can see the power unit on its back.",
 }
-const INTERRUPT_TEXT: Dictionary[String, String] = {
-	"ja": "攻撃を止めた。",
-	"en": "You stopped the attack.",
-}
 const ARMOR_TEXT: Dictionary[String, String] = {
 	"ja": "装甲に弾かれた。",
 	"en": "The armor blocked it.",
@@ -1217,7 +1213,6 @@ func _on_part_hit(info: DamageInfo) -> void:
 	_break_hits = 0
 	_telegraph_left = 0.0
 	_interrupted = true
-	EventBus.toast_requested.emit(StoryLocale.optional_text(INTERRUPT_TEXT, Story.language, "這招被打斷了。"))
 	Feel.shake_strength(3.0, 0.2)
 	fsm.transition(&"yanked")
 
@@ -1393,9 +1388,12 @@ func _update_rig_action() -> void:
 		return
 	var actions: Variant = RigLibrary.load_json(HumanoidAnimator.ACTIONS_PATH).get("actions", {})
 	var duration := 0.5
+	var loops := false
 	if typeof(actions) == TYPE_DICTIONARY and (actions as Dictionary).has(String(action)):
 		duration = maxf(0.05, float(((actions as Dictionary)[String(action)] as Dictionary).get("duration", 0.5)))
-	_rig_input.action_t = clampf(fsm.time_in_state / duration, 0.0, 1.0)
+		loops = bool(((actions as Dictionary)[String(action)] as Dictionary).get("loop", false))
+	var t := fsm.time_in_state / duration
+	_rig_input.action_t = fposmod(t, 1.0) if loops else clampf(t, 0.0, 1.0)
 
 
 func _draw_overlay() -> void:

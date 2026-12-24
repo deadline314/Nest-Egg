@@ -21,6 +21,7 @@ const HINT_SECONDS := 2.6
 const POSE_LIFT := &"rin.carry_lift"
 const POSE_HOLD := &"rin.carry_hold"
 const POSE_THROW := &"rin.carry_throw"
+const POSE_BRACE := &"rin.brace_arm"
 const PICKUP_HINTS: Dictionary[String, String] = {
 	"ja": "{shoot} 狙った方へ投げる　{interact} 置く",
 	"en": "{shoot} Throw where you aim　{interact} Put down",
@@ -43,6 +44,9 @@ var _preview_collision := KinematicCollision2D.new()
 var _pickup_ray := PhysicsRayQueryParameters2D.new()
 var _pickup_target: Throwable
 var _pickup_frame := -1
+## 兩手撐住東西（守門人的夾臂）：由那個東西每格叫一次，不叫就放手。
+var brace_facing := 1
+var _brace_frame := -10
 
 
 func _ready() -> void:
@@ -60,6 +64,18 @@ func is_holding() -> bool:
 
 func interaction_available() -> bool:
 	return player.state == Player.State.NORMAL and is_holding()
+
+
+## 兩手撐著、臉朝 facing；這段時間不走動、不開槍。
+func brace(facing: int) -> void:
+	if not is_bracing():
+		player.melee.interrupt(true)
+	brace_facing = facing
+	_brace_frame = Engine.get_physics_frames()
+
+
+func is_bracing() -> bool:
+	return phase == Phase.NONE and Engine.get_physics_frames() - _brace_frame <= 1
 
 
 ## 「放下」的提示：第一次舉起來時先讓教怎麼丟的那一句說完。
@@ -80,6 +96,8 @@ func holds_back_shoot() -> bool:
 
 ## 拿著東西時的移動速度倍率。
 func speed_scale() -> float:
+	if is_bracing():
+		return 0.0
 	return held.data.carry_speed_scale if is_holding() else 1.0
 
 
@@ -87,6 +105,8 @@ func speed_scale() -> float:
 func handle_input() -> bool:
 	if _throw_press_held and not Input.is_action_pressed(&"shoot"):
 		_throw_press_held = false
+	if is_bracing():
+		return not Input.is_action_just_pressed(&"dash")
 	if phase != Phase.NONE and not is_instance_valid(held) and phase != Phase.THROWING:
 		_reset()
 	if phase == Phase.NONE or phase == Phase.THROWING:
@@ -230,6 +250,8 @@ func pose() -> StringName:
 			return POSE_HOLD
 		Phase.THROWING:
 			return POSE_THROW
+		Phase.NONE when is_bracing():
+			return POSE_BRACE
 	return &""
 
 
@@ -239,6 +261,8 @@ func pose_progress() -> float:
 			return clampf(_phase_t / maxf(0.01, held.data.lift_time), 0.0, 1.0) if is_instance_valid(held) else 1.0
 		Phase.THROWING:
 			return clampf(_phase_t / THROW_POSE_TIME, 0.0, 1.0)
+		Phase.NONE when is_bracing():
+			return 0.5 - 0.5 * cos(Engine.get_physics_frames() * 0.09)  # 使力時身體一沉一頂
 	return 0.0
 
 

@@ -27,6 +27,8 @@ LIST = {
     "dock_warehouse__dog_power_box": ("狗屋的配電箱", 40.0, "pillow", 'wall_shadow = true\nimpacts = PackedStringArray("power", "metal")\n'),
     "dock_warehouse__crane_beam": ("放低的吊車橫梁", 150.0, "flat", 'platform = Rect2(0, 136, 72, 6)\nimpacts = PackedStringArray("metal")\n'),
     "dock_warehouse__duty_roster": ("守衛的值班表", 14.0, "flat", 'impacts = PackedStringArray("paper")\n'),
+    "gate_hall__work_schedule": ("守門人的作息表", 14.0, "flat", 'impacts = PackedStringArray("paper")\n'),   # 中午那一格被紅筆圈起來（NE-608）
+    "clinic__lunchbox": ("老賈的便當盒", 10.0, "pillow", 'impacts = PackedStringArray("metal")\n'),   # 用橡皮筋綁好，放在報表櫃上（NE-608）
     "yong_hideout__notched_desk": ("砸出溝的大桌", 29.8157, "pillow", 'light_energy = 0.6\nlight_radius = 50.0\nlight_color = Color(1.0, 0.8, 0.4, 1)\nflicker = 0.05\nlight_offset = Vector2(16.9, 10.8)\nwall_shadow = true\nimpacts = PackedStringArray("wood")\n'),   # 帳房大桌改畫：桌緣的溝裡卡著半截鐵棍（NE-607）
     "factory_office__safe_closed": ("關著的保險箱", 45.0, "pillow", 'wall_shadow = true\nimpacts = PackedStringArray("metal", "bell")\n'),
     "dock_warehouse__pallet_rack": ("倉庫貨架", 104.0, "flat", 'impacts = PackedStringArray("metal", "box")\n'),

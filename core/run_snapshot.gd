@@ -4,6 +4,10 @@ extends RefCounted
 
 const ENCOUNTER_SNAPSHOT = preload("res://game/level/encounter_snapshot.gd")
 const SCALARS := ["lives_left", "deaths", "kills", "finishers", "run_time", "last_death_clock", "respawn_pending", "checkpoint_notice_pending", "has_checkpoint", "checkpoint_level_path", "current_level_path", "carried_health"]
+## 頭目存部位進度用的 key 開頭（WorldState）。
+const BOSS_KEY := "boss:"
+const MAX_BOSS_FIELDS := 32
+const MAX_IMPACT_TEXT := 4096
 const DICTIONARIES := ["area_states", "checkpoint_world", "checkpoint_progress", "level_start_progress", "level_start_loadout", "checkpoint_loadout"]
 const MAX_NPC_REACTIONS := 1024
 
@@ -400,6 +404,25 @@ static func _vector_array(value: Vector2) -> Array:
 	return [value.x, value.y]
 
 
+## 頭目打到一半的進度：壞了哪些部位、第幾段。只收開關、整數與部位名稱，其他的拿掉並記錄是哪一格。
+static func _boss_state(key: String, value: Variant) -> Dictionary:
+	var result: Dictionary = {}
+	if not value is Dictionary or value.size() > MAX_BOSS_FIELDS:
+		push_warning("[RunSave] world/%s 不是頭目進度，當作還沒打過" % key.left(64))
+		return result
+	for field: Variant in value:
+		var item: Variant = value[field]
+		if field is String and item is bool:
+			result[field] = item
+		elif field is String and StoryTransactionData.integer_in(item, 0, 1000):
+			result[field] = int(item)
+		elif field is String and item is Array and item.size() <= MAX_BOSS_FIELDS and item.all(func(id: Variant) -> bool: return id is String and id.length() <= 64):
+			result[field] = item.duplicate()
+		else:
+			push_warning("[RunSave] world/%s/%s 的內容不對，拿掉這一格" % [key.left(64), str(field).left(64)])
+	return result
+
+
 static func _world(raw: Dictionary) -> Dictionary:
 	var result: Dictionary = {}
 	for key: String in raw:
@@ -431,6 +454,10 @@ static func _world(raw: Dictionary) -> Dictionary:
 			result[key] = {"progress": int(RunSaveCodec.number(saved.get("progress"), 0, 0, 1000)),
 				"done": saved.get("done") is bool and saved["done"],
 				"failed": saved.get("failed") is bool and saved["failed"]}
+		elif key.begins_with(BOSS_KEY):
+			result[key] = _boss_state(key, value)
+		elif key.begins_with("impact:"):
+			result[key] = value if value is String and value.length() <= MAX_IMPACT_TEXT else ""  # 擺設上的彈痕與壞掉的地方
 		else:
 			# 其餘世界狀態只存開關；非布林（含物件）一律當 false，不讓比較出錯中斷整份存檔。
 			result[key] = value is bool and value

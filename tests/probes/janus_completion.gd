@@ -37,8 +37,8 @@ func _run() -> void:
 	_actor = _janus()
 	_check(_actor != null and not GameState.has_flag(RESULT), "real Main owns the original uncompleted third-chapter boss")
 	if _actor == null: await _done(); return
-	_prepare_opening()
-	_check(_actor.halted and _actor.pin_reachable() and not _actor.pin_pulled, "declared original frame exhaustion exposes its real maintenance pin")
+	await _prepare_opening()
+	_check(_actor.closing.active and not _actor.halted and not _actor.pin_pulled, "declared last strap leaves only the real bracing action")
 	_main.call("_save_run")
 	_before = FileAccess.get_file_as_bytes(store.path)
 	FileAccess.open(_save_dir.path_join("original-primary.json"), FileAccess.WRITE).store_buffer(_before)
@@ -57,15 +57,17 @@ func _run() -> void:
 		await _frames(2)
 		_check(not GameState.has_flag(RESULT) and _prompt() == null, "a raw nonlethal channel cannot authorize an unfinished original action")
 	Input.action_press(&"interact")
-	for i in 120:
+	for i in 900:
 		if _actor.pin_pulled: break
+		if _actor.closing.active:  # 一條安全帶解到一半機器換邊，人也要換
+			_player().global_position.x = _actor.global_position.x + (1.0 if _actor.closing.pushing == 1 else -1.0) * JanusClosing.SIDE_AT
 		await _frames(1)
 	Input.action_release(&"interact")
 	# The channel owner commits in idle after the original physics emission.
 	for i in 120:
 		if _prompt() != null: break
 		await get_tree().process_frame
-	_check(_actor.pin_pulled and _actor.halted and not _actor.is_dying(), "actual pressed interaction completes the original maintenance pin without killing the boss")
+	_check(_actor.pin_pulled and _actor.halted and not _actor.is_dying(), "actual pressed interaction frees the original man without killing the boss")
 	_check(_prompt() != null and get_tree().paused and _level().channel_result_pending, "refused nonlethal result holds the original world with its retry prompt")
 	_check(not GameState.has_flag(RESULT) and _observations.is_empty(), "refused nonlethal result cannot publish its story flag")
 	_check(FileAccess.get_file_as_bytes(store.path) == _before, "refused original action retains exact whole primary bytes")
@@ -110,11 +112,17 @@ func _run() -> void:
 	await _done()
 
 func _prepare_opening() -> void:
-	# Explicit device-exhaustion/position fixture; actual pin input follows.
-	_actor.health.kill(DamageInfo.create(_actor.health.current, Combat.Team.PLAYER, &"probe_frame_stability"))
-	_player().global_position = _actor.global_position + Vector2(_actor.call("_pin_local").x, 0)
+	# Explicit last-strap/position fixture; actual bracing input follows.
+	_actor.straps_left = 1
+	_actor.gantry.scanner_gone = true
+	_actor._apply_phase(JanusBoss.CLOSING, false)
+	_actor.fsm.transition(&"closing")
+	_player().global_position = _actor.anchor() + Vector2(-JanusBoss.CLOSE_BACK - JanusClosing.SIDE_AT, 0)
 	_player().velocity = Vector2.ZERO
 	_player().set_physics_process(false)
+	for i in 240:  # 他先把機器倒退到窗口前
+		if _actor.closing.active: break
+		await _frames(1)
 
 func _janus() -> Node:
 	for node: Node in _level().channel_sources:

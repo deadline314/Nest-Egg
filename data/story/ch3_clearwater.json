@@ -109,6 +109,20 @@
    "portrait": "res://art/portraits/nurse.png",
    "name_ja": "早番の看護師",
    "name_en": "Morning-Shift Nurse"
+  },
+  "clinic_waiter": {
+   "name": "候診的人",
+   "name_en": "Waiting Patient",
+   "name_ja": "待合の人",
+   "portrait": "res://art/portraits/resident.png",
+   "color": "#c0a080"
+  },
+  "clinic_waiter_b": {
+   "name": "旁邊的候診人",
+   "name_en": "Neighboring Patient",
+   "name_ja": "隣の待合の人",
+   "portrait": "res://art/portraits/resident.png",
+   "color": "#9fb0c8"
   }
  },
  "flag_defaults": {
@@ -123,6 +137,9 @@
   "ch3_lunch_shared": false,
   "ch3_meal_bowls": "unset",
   "ch3_meal_fullest": "unset",
+  "ch3_janus_lunch_break": false,
+  "ch3_608_note_taken": false,
+  "ch3_608_lunch_thanked": false,
   "ch3_breakfast_heard": false,
   "ch3_departure_done": false,
   "sq9_badge_asked": false,
@@ -3889,9 +3906,9 @@
     {
      "do": "say",
      "speaker": "lamp",
-     "text": "他前面有盾，妳打不動的。等他手臂亮起來，妳就打手臂。背後那個通訊器會叫人過來，也要把它關掉。",
-     "ja": "前に盾があるから、正面からは効かないよ。腕が光ったら腕を狙って。背中の通信機は仲間を呼ぶから、それも止めてね。",
-     "en": "He's got a shield in front, so you can't get through. When his arm lights up, hit the arm. The radio on his back calls for help, so shut that off too."
+     "text": "他整個人都被綁在裡面欸。……妳輕一點，他年紀很大了。",
+     "ja": "あの人、体ごと中に縛られてるよ。……そっとやってあげて。けっこうな年だよ。",
+     "en": "He's strapped inside that thing. ...Go easy. He's an old man."
     },
     {
      "do": "say",
@@ -3934,9 +3951,16 @@
     {
      "do": "say",
      "speaker": "lamp",
-     "text": "妳要打亮橘燈的地方。讓他撞空三次，盾就會裂開。通訊器在他背後。",
-     "ja": "オレンジに光ったところを狙って。突進を三回空振りさせれば盾が割れる。通信機は背中だよ。",
-     "en": "Hit the part that lights up orange. Make him charge and miss three times, and the shield will crack. The radio's on his back."
+     "text": "他請妳等一下，還先跟妳說不好意思欸。",
+     "ja": "待ってくださいって言う前に、まず謝るんだね、あの人。",
+     "en": "He says sorry before he even asks you to wait."
+    },
+    {
+     "do": "say",
+     "speaker": "lamp",
+     "text": "我上次去掛號，人家都是用吼的。",
+     "ja": "僕がこの前受付に行ったときなんか、怒鳴られたよ。",
+     "en": "Last time I went to check in somewhere, they just yelled at me."
     }
    ],
    "when": {
@@ -3998,15 +4022,15 @@
    "lines": [
     {
      "speaker": "lamp",
-     "text": "看到他的手臂亮橘燈，妳就打手臂，不要打到他的人。",
-     "ja": "腕がオレンジに光ったら、腕だけ狙って。",
-     "en": "When his arm glows orange, hit only the arm."
+     "text": "我剛剛問芷姐，她說他以前叫號從來沒有叫錯過。",
+     "ja": "さっき芷さんに聞いたら、昔から番号を呼び間違えたことがないんだって。",
+     "en": "I just asked Zhi. She says he never once called the wrong number."
     },
     {
      "speaker": "lamp",
-     "text": "妳讓他撞空三次，盾就會裂開。背後的通訊器關掉之後，就不會再有人過來了。",
-     "ja": "三回空振りさせれば盾が割れるよ。背中の通信機を切れば、もう誰も来ない。",
-     "en": "Make him miss three times and the shield will crack. Shut off the radio on his back and no one else will come."
+     "text": "有人插隊的話，他就從一號重新叫，叫到大家都排好。",
+     "ja": "割り込む人がいると、一番から呼び直すんだって。みんなが並ぶまで。",
+     "en": "If somebody cut in line, he'd start over from number one until everyone was lined up."
     }
    ],
    "freeze": true
@@ -4195,6 +4219,262 @@
     "flag": "ch3_janus_aftercare_done",
     "equals": true
    }
+  },
+  "ch3_608_overheard_noon": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "clinic_waiter",
+     "text": "我上次中午來，站在門口都沒有人理我。",
+     "ja": "この前、昼に来たら、入口に立ってても誰も相手してくれなくてさ。",
+     "en": "Last time I came at noon, I stood at the door and nobody paid me any attention."
+    },
+    {
+     "speaker": "clinic_waiter_b",
+     "text": "老賈在吃便當啦。你坐一下，他吃完就會叫你了。",
+     "ja": "賈さん、弁当食べてるんだよ。座ってな、食べ終わったら呼んでくれるから。",
+     "en": "Mr. Jia's having his lunch. Take a seat. He'll call you when he's done."
+    }
+   ],
+   "when": {
+    "not": {
+     "flag": "ch3_janus_disabled",
+     "equals": true
+    }
+   }
+  },
+  "ch3_608_lunchbox": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "鐵便當盒用橡皮筋綁得緊緊的，蓋子上貼了一張紙：「十二點」。",
+     "ja": "弁当箱は輪ゴムできつく留めてある。ふたに紙が貼ってあり、「十二時」と書いてある。",
+     "en": "The metal lunchbox is held shut with a tight rubber band. A note on the lid says \"12:00.\""
+    }
+   ],
+   "overlay": true
+  },
+  "ch3_608_roster": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "作息表貼在員工門上，中午那一格被紅筆畫了一個很大的圈。",
+     "ja": "職員用の扉に時間割が貼ってある。昼の欄だけ、赤ペンで大きく丸がつけてある。",
+     "en": "A daily schedule is taped to the staff door. The noon slot has a big red circle around it."
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "圈畫這麼大，是有多餓啊。",
+     "ja": "こんな大きな丸つけて、どんだけ腹減ってるんだ。",
+     "en": "That's a big circle. How hungry is this person?"
+    }
+   ],
+   "overlay": true
+  },
+  "ch3_608_note_pickup": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "勾打這麼多次，他到底做了幾遍？",
+     "ja": "こんなに印つけて、何回やったんだ、これ。",
+     "en": "That's a lot of check marks. How many times did he do this?"
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "not": {
+     "flag": "ch3_608_note_taken",
+     "equals": true
+    }
+   },
+   "results": [
+    {
+     "kind": "item_acquire",
+     "id": "ch3_608_note"
+    },
+    {
+     "kind": "flag",
+     "id": "ch3_608_note_taken",
+     "value": true
+    }
+   ]
+  },
+  "ch3_608_stutter_call": {
+   "mode": "radio",
+   "lines": [
+    {
+     "speaker": "janus",
+     "text": "下一位……下、下一位……",
+     "ja": "次の方……つ、次の方……",
+     "en": "Next... N-next..."
+    }
+   ]
+  },
+  "ch3_608_stutter_scan": {
+   "mode": "radio",
+   "lines": [
+    {
+     "speaker": "janus",
+     "text": "我再幫您……再幫您……",
+     "ja": "もう一度……もう、一度……",
+     "en": "Let me check... let me..."
+    }
+   ]
+  },
+  "ch3_608_stutter_pass": {
+   "mode": "radio",
+   "lines": [
+    {
+     "speaker": "janus",
+     "text": "可以了……可、可以了……",
+     "ja": "はい、どう……どうぞ……",
+     "en": "All set... a-all set..."
+    }
+   ]
+  },
+  "ch3_608_stuck_call": {
+   "mode": "radio",
+   "lines": [
+    {
+     "speaker": "janus",
+     "text": "下一位請到門口。……下一位請到門口。",
+     "ja": "次の方、入口へどうぞ。……次の方、入口へどうぞ。",
+     "en": "Next, please come to the door. ...Next, please come to the door."
+    }
+   ]
+  },
+  "ch3_608_stuck_scan": {
+   "mode": "radio",
+   "lines": [
+    {
+     "speaker": "janus",
+     "text": "我再幫您查一次。……我再幫您查一次。",
+     "ja": "もう一度お調べします。……もう一度お調べします。",
+     "en": "Let me check that again. ...Let me check that again."
+    }
+   ]
+  },
+  "ch3_608_stuck_pass": {
+   "mode": "radio",
+   "lines": [
+    {
+     "speaker": "janus",
+     "text": "可以了，您請進。……可以了，您請進。",
+     "ja": "はい、どうぞお入りください。……はい、どうぞお入りください。",
+     "en": "All set, go right in. ...All set, go right in."
+    }
+   ]
+  },
+  "ch3_608_noon": {
+   "mode": "radio",
+   "lines": [
+    {
+     "speaker": "janus",
+     "text": "十二點了，不好意思，我去吃個飯。",
+     "ja": "十二時ですね。恐れ入ります、食事に行ってまいります。",
+     "en": "It's twelve o'clock. Excuse me, I'm going to have my lunch."
+    }
+   ]
+  },
+  "ch3_608_back": {
+   "mode": "radio",
+   "lines": [
+    {
+     "speaker": "janus",
+     "text": "讓您久等了。請問您有預約嗎？",
+     "ja": "お待たせいたしました。ご予約はございますか。",
+     "en": "Thank you for waiting. Do you have an appointment?"
+    }
+   ]
+  },
+  "ch3_608_closing": {
+   "mode": "radio",
+   "lines": [
+    {
+     "speaker": "janus",
+     "text": "要關門了，請您往後站一點，小心夾到手。",
+     "ja": "扉が閉まります。少しお下がりください、手を挟まないように。",
+     "en": "The door is closing. Please step back a little and mind your hands."
+    }
+   ]
+  },
+  "ch3_608_strap_1": {
+   "mode": "radio",
+   "lines": [
+    {
+     "speaker": "janus",
+     "text": "不好意思，要麻煩您再等我一下。",
+     "ja": "恐れ入ります、もう少々お待ちいただけますか。",
+     "en": "I'm sorry, could I trouble you to wait a moment longer?"
+    }
+   ]
+  },
+  "ch3_608_strap_2": {
+   "mode": "radio",
+   "lines": [
+    {
+     "speaker": "janus",
+     "text": "這條好緊喔……我年紀大了，手沒什麼力氣。",
+     "ja": "これは固いな……年だから、手に力が入らなくてね。",
+     "en": "This one's tight... I'm getting old. There's not much strength in these hands."
+    }
+   ]
+  },
+  "ch3_608_strap_3": {
+   "mode": "radio",
+   "lines": [
+    {
+     "speaker": "janus",
+     "text": "小姐，妳撐很久了，手會不會痠？",
+     "ja": "お嬢さん、ずっと支えてて、腕がだるくないかい。",
+     "en": "You've been holding that a long time, miss. Aren't your arms sore?"
+    }
+   ]
+  },
+  "ch3_608_noon_after": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "janus",
+     "text": "今天中午有人等我把飯吃完。……那個人是妳嗎？",
+     "ja": "今日の昼、食べ終わるまで待っててくれた人がいてね。……あれは、あんたかい。",
+     "en": "Somebody waited for me to finish my lunch today. ...Was that you?"
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch3_janus_aftercare_done",
+      "equals": true
+     },
+     {
+      "flag": "ch3_janus_lunch_break",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch3_608_lunch_thanked",
+       "equals": true
+      }
+     }
+    ]
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch3_608_lunch_thanked",
+     "value": true
+    }
+   ]
   },
   "ch3_t_m3_record": {
    "mode": "animated",
@@ -9987,6 +10267,37 @@
     },
     {
      "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "flag": "ch3_janus_aftercare_done",
+          "equals": true
+         },
+         {
+          "flag": "ch3_janus_lunch_break",
+          "equals": true
+         },
+         {
+          "not": {
+           "flag": "ch3_608_lunch_thanked",
+           "equals": true
+          }
+         }
+        ]
+       },
+       {
+        "not": {
+         "flag": "ch3_608_lunch_thanked",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch3_608_noon_after"
+    },
+    {
+     "when": {
       "flag": "ch3_janus_aftercare_done",
       "equals": true
      },
@@ -10433,6 +10744,48 @@
       ]
      },
      "target": "ch3_t_c19_read_new"
+    }
+   ]
+  },
+  "ch3_dispatch_jia_lunchbox": {
+   "mode": "dispatch",
+   "routes": [
+    {
+     "when": {},
+     "target": "ch3_608_lunchbox"
+    }
+   ]
+  },
+  "ch3_dispatch_jia_roster": {
+   "mode": "dispatch",
+   "routes": [
+    {
+     "when": {},
+     "target": "ch3_608_roster"
+    }
+   ]
+  },
+  "ch3_dispatch_jia_note": {
+   "mode": "dispatch",
+   "routes": [
+    {
+     "when": {
+      "all": [
+       {
+        "not": {
+         "flag": "ch3_608_note_taken",
+         "equals": true
+        }
+       },
+       {
+        "not": {
+         "flag": "ch3_608_note_taken",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch3_608_note_pickup"
     }
    ]
   },

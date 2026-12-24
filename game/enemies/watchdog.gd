@@ -930,7 +930,7 @@ func completed_channel() -> StringName:
 # ---------------------------------------------------------------------------
 
 func state_key() -> String:
-	return "watchdog"
+	return RunSnapshot.BOSS_KEY + "watchdog"
 
 
 func capture_state() -> Variant:

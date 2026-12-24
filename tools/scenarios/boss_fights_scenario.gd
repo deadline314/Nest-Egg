@@ -104,11 +104,6 @@ func _answer() -> void:
 	var acting := _foe.fsm.is_in(&"act")
 	var kind := StringName(boss._move().get("kind", &"")) if boss != null and (acting or boss.fsm.is_in(&"windup")) else &""
 	var duck := false
-	if boss != null and boss.get(&"halted") == true:
-		_walk(boss.global_position.x + boss.facing * -26.0)
-		_hold(&"interact", gap < 60.0 and Engine.get_physics_frames() % 40 < 10)
-		_hold(&"shoot", false)
-		return
 	if boss != null:
 		_aim_at_part(boss)
 	if boss == null:
@@ -121,7 +116,7 @@ func _answer() -> void:
 			&"lunge":
 				if acting and gap < 110.0:
 					_hop()
-			&"shield_bash":  # 推不遠：預兆時退開；背後沒路就等他衝出來再衝刺穿過去
+			&"shove":  # 推不遠：預兆時退開；背後沒路就等他衝出來再衝刺穿過去
 				if not _wall_ahead(-to):
 					_walk(boss.global_position.x - signf(to) * 170.0)
 				elif acting:
@@ -133,8 +128,8 @@ func _answer() -> void:
 					_hop()
 			&"missiles":
 				_walk(_clear_spot(boss._marks))
-			&"scan_sweep", &"scan_rewind":
-				if float(boss.get(&"_scan_height")) > 20.0:
+			&"scan":
+				if (boss as JanusBoss).gantry.scan_height > 20.0:
 					duck = acting
 				elif acting and float(boss.get(&"_scan_extent")) > gap - 60.0:
 					_hop()

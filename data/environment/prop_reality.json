@@ -843,6 +843,23 @@
   "use": "抽掉坑裡的濕氣",
   "made_of": ["metal", "power"]
  },
+ "gate_hall__work_schedule": {
+  "m": 0.41,
+  "kind": "reacts",
+  "why": "進大廳的第一面牆，上班的人先看它",
+  "who": "守門人自己",
+  "use": "寫著幾點上工、幾點吃飯，中午那一格畫了一個大圈",
+  "made_of": ["paper"]
+ },
+ "common__register_note": {
+  "m": 0.26,
+  "kind": "still",
+  "why": "貼在掛號窗口旁邊，守門人上工前會先看一遍",
+  "who": "守門人自己",
+  "use": "寫著三個步驟，做完就打勾；凜拿走之後就不在牆上",
+  "made_of": ["paper"],
+  "no_impact": "一張紙，撿得走"
+ },
  "gate_hall__waiting_bench": {
   "m": 0.79,
   "kind": "reacts",
@@ -1904,6 +1921,15 @@
   "made_of": ["glass", "metal"],
   "who": "蓋樓的人",
   "use": "樓梯間的天窗"
+ },
+ "clinic__lunchbox": {
+  "m": 0.29,
+  "kind": "still",
+  "why": "老賈的午飯",
+  "made_of": ["metal"],
+  "who": "老賈",
+  "use": "中午吃的便當，每天放在同一個地方",
+  "no_impact": "別人的飯，等人來拿"
  },
  "clinic__report_cabinet": {
   "m": 1.67,

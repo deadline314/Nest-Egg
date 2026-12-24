@@ -214,16 +214,12 @@ func _test_boss_display_language() -> void:
 			"the original watchdog notice follows the active locale")
 	check(janus.unlock_message_for("en").contains("The gate is open.") and janus.unlock_message_for("ja").contains("ゲートが開いた"),
 			"Janus's completed repair pin uses the gate notice in both locales")
-	check(BossPattern.phase_message_for(janus.phases[1], "en").contains("rewind")
-			and BossPattern.phase_message_for(janus.phases[1], "ja").contains("戻り始めた"),
-			"the gatekeeper's second stage names its new rewind scan in the active language")
 	var yong := BossPattern.load_for(&"yong")
 	check(BossPattern.phase_message_for(yong.phase_list("subdue")[0], "en").is_empty()
 			and BossPattern.phase_message_for(yong.phase_list("revived")[0], "ja").contains("立ち上がった"),
 			"Yong's stages say what just happened and never what to do")
-	check(BossPattern.phase_message_for(watchdog.phases[1], "en").is_empty()
-			and BossPattern.phase_message_for(janus.phases[1], "zh") == janus.phases[1]["enter_toast"],
-			"quiet phases stay quiet and Traditional Chinese keeps the authored warning")
+	check(BossPattern.phase_message_for(watchdog.phases[1], "en").is_empty() and BossPattern.phase_message_for(janus.phases[1], "zh").is_empty(),
+			"stages that show their change on the body stay quiet")
 	var damaged := BossPattern.parse({"bar_name": "原名", "bar_name_ja": 3, "bar_name_en": "Fallback"}, "boss-language-fixture", true)
 	check(damaged.bar_name_for("ja", "") == "Fallback" and damaged.errors[0].contains("bar_name_ja"),
 			"invalid optional translations report their field and keep a readable fallback")
@@ -558,7 +554,8 @@ func _test_spoken_boss_hint() -> void:
 		EventBus.toast_requested.connect(on_toast)
 		Story.scene_started.connect(on_scene)
 		phase["enter_scene"] = scene
-		boss.hurtbox.receive(hit(int(boss.health.max_health * 0.6), true))
+		phase["enter_toast"] = "測試用的一句話。"
+		boss._apply_phase(1, true)
 		await physics_frames(2)
 		var message := BossPattern.phase_message_for(phase, Story.language)
 		if scene == SCENE:
@@ -566,6 +563,7 @@ func _test_spoken_boss_hint() -> void:
 		else:
 			check(not message.is_empty() and toasts.has(message), "a missing hint scene falls back to the toast (%s)" % [toasts])
 		phase["enter_scene"] = original
+		phase["enter_toast"] = ""
 		EventBus.toast_requested.disconnect(on_toast)
 		Story.scene_started.disconnect(on_scene)
 		await end_level(level)

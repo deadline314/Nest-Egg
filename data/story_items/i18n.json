@@ -809,5 +809,17 @@
    "display_name": "Broken Cassette Player",
    "description": "The antenna is broken off, but the tape is still turning. There's a piece of tape stuck on the back."
   }
+ },
+ "ch3_608_note": {
+  "ja": {
+   "display_name": "受付の手順メモ",
+   "description": "カウンターの脇に貼ってあったメモ。三つの手順が書いてある。",
+   "body": "番号を呼ぶ、スキャンする、お通しする、と順番に書いてある。どの項目の後ろにも印がいくつもついていて、紙の端まで埋まりそうだ。いちばん下にもう一行。「さっきやったっけ？」"
+  },
+  "en": {
+   "display_name": "Door Desk Crib Note",
+   "description": "A slip of paper that was taped up beside the counter. Three steps are written on it.",
+   "body": "It lists calling the number, scanning, and letting people through, in that order. Each step has several check marks after it, running almost to the edge of the paper. One more line at the bottom: \"Did I just do this?\""
+  }
  }
 }

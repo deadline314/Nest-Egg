@@ -725,6 +725,8 @@
   "puddle": "small_item",
   "dock_warehouse__crane_beam": "structure",
   "dock_warehouse__duty_roster": "wall_decor",
+  "gate_hall__work_schedule": "wall_decor",
+  "clinic__lunchbox": "small_item",
   "dock_warehouse__dog_power_box": "machine",
   "dock_warehouse__guard_table": "table",
   "dock_warehouse__guard_chair": "seat",

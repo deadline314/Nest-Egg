@@ -17,6 +17,7 @@ from ch1_closure import (Option, ProductionSource, Quest, QuestStep, all_of, any
                          negate, set_flag, transaction)
 import showroom_stamp_staging
 import showroom_late_window
+import ch3_gate_hints
 import ch3_kitchen
 import ch3_meal_round
 
@@ -486,20 +487,21 @@ def _gate_hall(source: ProductionSource):
         ("label", "工作架的螢幕一直停在昨天的日程，上面找不到Q17。閘門夾起來了。"),
         ("zhi", "他不記得今天已經有人來過了。是身上那個架子一直叫他擋人的。……妳不要打他，把架子關掉就好。"),
         ("zhi", "就當作是診所請妳幫忙，我付妳一百。拜託妳了。"),
-        ("lamp", "他前面有盾，妳打不動的。等他手臂亮起來，妳就打手臂。背後那個通訊器會叫人過來，也要把它關掉。"),
+        ("lamp", "他整個人都被綁在裡面欸。……妳輕一點，他年紀很大了。"),
         ("rin", "我把證件放在這裡給你看，你不用再找了。"),
         ("janus", "不好意思，要請您先退到等待線後面。")),
         when=negate(intro), mode="animated", completion=(set_flag("ch3_janus_intro_seen"),))
     source.add("ch3_t_c10_hint", "C10", (
-        ("lamp", "妳要打亮橘燈的地方。讓他撞空三次，盾就會裂開。通訊器在他背後。"),),
+        ("lamp", "他請妳等一下，還先跟妳說不好意思欸。"),
+        ("lamp", "我上次去掛號，人家都是用吼的。")),
         when=all_of(intro, negate(disabled)))
     source.add("ch3_t_c10_revisit", "C10", (("label", "門禁已經斷電了，綠燈還亮著，閘門也開著。"),), when=disabled)
     # 戰鬥中的短句與首次敗北提示（戰鬥組在對應時機播放）。
     source.add("ch3_c11_bark_sorry", "C11", (("janus", "對不起，我再幫您查一次。"),), mode="radio")
     source.add("ch3_c11_bark_repeat", "C11", (("rin", "你不要再跟我道歉了。"),), mode="radio")
     source.add("ch3_c11_defeat_hint", "C11", (
-        ("lamp", "看到他的手臂亮橘燈，妳就打手臂，不要打到他的人。"),
-        ("lamp", "妳讓他撞空三次，盾就會裂開。背後的通訊器關掉之後，就不會再有人過來了。"),), mode="radio")
+        ("lamp", "我剛剛問芷姐，她說他以前叫號從來沒有叫錯過。"),
+        ("lamp", "有人插隊的話，他就從一號重新叫，叫到大家都排好。")), mode="radio")
 
     # 扶椅是凜自己的動作（WorldPropAction 的 support）：說完「你先坐」，手扶住守門人的肩膀，他坐回櫃檯旁的凳子時手跟著下來。
     source.add("ch3_t_c12_aftercare", "C12", steps=[*beats(
@@ -516,6 +518,7 @@ def _gate_hall(source: ProductionSource):
     ch3_meal_round.install_gatekeeper(source, DISPATCH, item)
     source.add("ch3_t_c12_revisit", "C12", (("janus", "您好，請問您有預約嗎？"), ("zhi", "有啦，她有預約。你先喝點水。")),
                when=aftercare, mode="animated")
+    ch3_gate_hints.install(source, DISPATCH)
 
 
 # ---------------------------------------------------------------------------
@@ -1128,7 +1131,8 @@ def build_source() -> ProductionSource:
     # 前章的結果只讀不重置；本章的初值只對新輪。room_choice 是可逆的提案值，unset 代表沒有提案。
     source.flag_defaults = {"room_choice": "unset", "ch3_janus_disabled": False,
                             "ch3_janus_device_stability": 100, "ch3_janus_shield_misses": 0,
-                            "ch3_janus_comm_broken": False, "ch3_janus_lost_once": False, **ch3_meal_round.DEFAULTS}
+                            "ch3_janus_comm_broken": False, "ch3_janus_lost_once": False,
+                            **ch3_meal_round.DEFAULTS, **ch3_gate_hints.FLAG_DEFAULTS}
     _documents_and_transactions(source)
     _morning(source)
     _freight(source)

@@ -444,6 +444,11 @@
    "show_flag": "sq8_soup_delivered"
   }
  },
+ "gate_note_taken": {
+  "presence": {
+   "hide_flag": "ch3_608_note_taken"
+  }
+ },
  "staff_badge_found": {
   "presence": {
    "show_flag": "sq9_badge_asked",

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="LevelData" load_steps=17 format=3]
+[gd_resource type="Resource" script_class="LevelData" load_steps=21 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/level_data.gd" id="1_level_data"]
 [ext_resource type="Script" path="res://data/scripts/portal_data.gd" id="2_portal_data"]
@@ -10,9 +10,13 @@
 [ext_resource type="Resource" path="res://data/npcs/ch3_public_report.tres" id="8_ch3_public_report"]
 [ext_resource type="Resource" path="res://data/npcs/ch3_zhi.tres" id="9_ch3_zhi"]
 [ext_resource type="Resource" path="res://data/props/ch3_clinic_cracked_partition.tres" id="10_ch3_clinic_cracked_partition"]
-[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="11_lighting_zone"]
-[ext_resource type="Resource" path="res://data/lighting/clinic_ward.tres" id="12_clinic_ward"]
-[ext_resource type="Resource" path="res://data/environment/themes/ch3_clinic.tres" id="13_ch3_clinic"]
+[ext_resource type="Resource" path="res://data/npcs/ch3_waiter.tres" id="11_ch3_waiter"]
+[ext_resource type="Resource" path="res://data/npcs/ch3_waiter_b.tres" id="12_ch3_waiter_b"]
+[ext_resource type="Resource" path="res://data/npcs/ch3_jia_lunchbox.tres" id="13_ch3_jia_lunchbox"]
+[ext_resource type="Resource" path="res://data/npcs/ch3_jia_note.tres" id="14_ch3_jia_note"]
+[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="15_lighting_zone"]
+[ext_resource type="Resource" path="res://data/lighting/clinic_ward.tres" id="16_clinic_ward"]
+[ext_resource type="Resource" path="res://data/environment/themes/ch3_clinic.tres" id="17_ch3_clinic"]
 
 [sub_resource type="Resource" id="Resource_0"]
 script = ExtResource("2_portal_data")
@@ -40,10 +44,10 @@ height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_2"]
-script = ExtResource("11_lighting_zone")
+script = ExtResource("15_lighting_zone")
 start_tile = 0
 blend_tiles = 12
-profile = ExtResource("12_clinic_ward")
+profile = ExtResource("16_clinic_ward")
 
 [resource]
 script = ExtResource("1_level_data")
@@ -62,17 +66,21 @@ legend = Dictionary[String, Resource]({
 "ⓔ": ExtResource("7_ch3_zhi_round"),
 "ⓟ": ExtResource("8_ch3_public_report"),
 "ⓩ": ExtResource("9_ch3_zhi"),
-"▦": ExtResource("10_ch3_clinic_cracked_partition")
+"▦": ExtResource("10_ch3_clinic_cracked_partition"),
+"⚐": ExtResource("11_ch3_waiter"),
+"⚑": ExtResource("12_ch3_waiter_b"),
+"⚒": ExtResource("13_ch3_jia_lunchbox"),
+"⚓": ExtResource("14_ch3_jia_note")
 })
 hints = PackedStringArray()
 chapter = &"ch3_clearwater"
 persistent_world = true
 show_chapter_card = false
-environment = ExtResource("13_ch3_clinic")
+environment = ExtResource("17_ch3_clinic")
 layout_path = "res://data/levels/ch3_clinic_map.json"
-lighting_zones = Array[ExtResource("11_lighting_zone")]([SubResource("Resource_2")])
+lighting_zones = Array[ExtResource("15_lighting_zone")]([SubResource("Resource_2")])
 meal_round = "res://data/meal_round/clinic.json"
-story_triggers = PackedStringArray()
+story_triggers = PackedStringArray("ch3_608_overheard_noon")
 scenery_reacts = true
 unarmed = true
 unarmed_to = 1500.0

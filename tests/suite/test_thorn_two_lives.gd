@@ -93,7 +93,11 @@ func _test_refuse() -> void:
 	_place(30.0)
 	_hit(500)
 	check(_boss.fsm.is_in(&"refuse") and not _boss.is_dying() and not _boss.is_fighting(), "the third time he kneels and the fight is over")
-	await physics_frames(int(_boss._refuse_press * 60.0) + 10)
+	# 倒下時有慢動作，影格數對不上秒數：等到他按下去，最多四倍的時間。
+	for i in int(_boss._refuse_press * 240.0):
+		if not _ended.is_empty():
+			break
+		await physics_frames(1)
 	check(_ended == [[&"refused", 3]] and _boss.chair.lit == 0, "the last lamp goes out and he switches the revival off himself (%s)" % [_ended])
 	for i in 2400:
 		await physics_frames(1)

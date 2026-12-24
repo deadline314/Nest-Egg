@@ -61,6 +61,8 @@ NPC_CHARS = {
     'ⓧ': 'ch3_petition_box', 'Ⓦ': 'ch3_waiting_bench',
     # ST-61：廣場與泵室的街坊與告示，兩處秘密空間的紙條。
     '㊍': 'ch3_lunch_plate', 'Ⓝ': 'ch3_plaza_nurse', 'Ⓧ': 'ch3_plaza_notice', 'Ⓨ': 'ch3_pump_locker', 'Ⓩ': 'ch3_clinic_cups', 'Ⓥ': 'ch3_office_vent',
+    # NE-608：候診的兩個人與便當盒、小抄在診所，作息表在門禁大廳入口。
+    '⚐': 'ch3_waiter', '⚑': 'ch3_waiter_b', '⚒': 'ch3_jia_lunchbox', '⚓': 'ch3_jia_note', '⚔': 'ch3_jia_roster',
     '☘': 'ch3_lost_badge',   # 小委託：卡在泵室上橋的識別證（ST-65）
 }
 
@@ -112,6 +114,13 @@ NPCS = {
     'ch3_clinic_cups': dict(name='舊備品櫃', speaker='label', kind=O, prompt='{interact} 打開舊備品櫃', talks=[('ch3_dispatch_clinic_cups', 0)]),
     'ch3_lost_badge': dict(name='卡在欄杆邊的識別證', speaker='label', kind=O, prompt='{interact} 撿起識別證', talks=[('ch3_dispatch_lost_badge', 0)],
                            spawn_requires_flag='sq9_badge_asked', spawn_unless_flag='sq9_badge_found'),
+    'ch3_waiter': dict(name='候診的人', speaker='clinic_waiter', rig='resident', loop='glance', facing=1, prompt='', talks=[],
+                       bystander=True, spawn_unless_flag='ch3_janus_disabled'),
+    'ch3_waiter_b': dict(name='旁邊的候診人', speaker='clinic_waiter_b', rig='resident', loop='yawn', facing=-1, prompt='', talks=[],
+                         bystander=True, start_phase=1.7, spawn_unless_flag='ch3_janus_disabled'),
+    'ch3_jia_lunchbox': dict(name='綁著橡皮筋的便當盒', speaker='label', kind=O, prompt='{interact} 看綁著橡皮筋的便當盒', talks=[('ch3_dispatch_jia_lunchbox', 0)]),
+    'ch3_jia_note': dict(name='牆上的小抄', speaker='label', kind=O, prompt='{interact} 拿下牆上的紙條', talks=[('ch3_dispatch_jia_note', 0)], spawn_unless_flag='ch3_608_note_taken'),
+    'ch3_jia_roster': dict(name='守門人的作息表', speaker='label', kind=O, prompt='{interact} 看牆上的作息表', talks=[('ch3_dispatch_jia_roster', 0)]),
     'ch3_office_vent': dict(name='空調維修口', speaker='label', kind=O, prompt='{interact} 看維修口的工作單', talks=[('ch3_dispatch_office_vent', 0)]),
 }
 
@@ -352,8 +361,15 @@ def build_clinic():
     a.stand(6, 'P')
     a.prop('clinic__fern_pot', 9)
     a.prop('clinic__report_cabinet', 13, dx=2)   # 第 12 欄是柱子
+    a.prop('clinic__lunchbox', 13, dx=2, dy=-57, support='prop', support_id='clinic__report_cabinet', support_x=13)
+    a.stand(13, '⚒')   # 櫃子上的便當盒（NE-608）
     a.prop('clinic__water_dispenser', 15, dx=2)
     a.prop('clinic__waiting_chairs', 18)
+    a.stand(16, '⚐')
+    a.stand(20, '⚑')
+    a.trigger(11, 'ch3_608_overheard_noon')
+    a.prop('common__register_note', 30, y=16, support='wall', react='gate_note_taken')   # 守門人的小抄，撿走就沒有了（NE-608）
+    a.stand(30, '⚓')
     a.stand(24, 'ⓩ')
     a.prop('clinic__reception_window', 26)
     a.prop('clinic__queue_number_display', 22, y=12, support='wall')
@@ -405,6 +421,8 @@ def build_gate_hall():
     a.stand(10, 'C')
     # 門禁大廳自己的東西（BG-39）：排隊的紅龍柱引到門禁閘，閘後是檢查桌與換證機；守門人的櫃台後面是崗亭。
     # 崗亭放在右側平台後面，不擋守門人站的位置。
+    a.prop('gate_hall__work_schedule', 7, y=15, support='wall')   # 作息表（NE-608）
+    a.stand(7, '⚔')
     a.prop('gate_hall__queue_stanchions', 12)
     a.prop('gate_hall__scanner_gate', 17)
     a.stand(18, 'Ⓖ')

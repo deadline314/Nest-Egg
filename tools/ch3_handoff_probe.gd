@@ -65,8 +65,8 @@ func _run() -> void:
 	_main.call("_quit", 1 if _failures > 0 else 0)
 
 
-## 正式 Main 的門禁大廳啟用持久結果：直接送頻道不算數，要真的按住互動鍵拔下維修插銷。
-## 工作架的穩定度用盡與主角站到插銷前是明示的樣本（同 tests/probes/janus_completion.gd），不代表打完整場頭目戰。
+## 正式 Main 的門禁大廳啟用持久結果：直接送頻道不算數，要真的按住互動鍵頂住夾臂。
+## 只剩一條安全帶與主角站到夾臂底下是明示的樣本（同 tests/probes/janus_completion.gd），不代表打完整場頭目戰。
 func _stop_gatekeeper() -> void:
 	var janus: JanusBoss = null
 	for node: Node in _level.channel_sources:
@@ -75,19 +75,23 @@ func _stop_gatekeeper() -> void:
 	_check(janus != null, "the gate hall has the original gatekeeper rack")
 	if janus == null:
 		return
-	janus.health.kill(DamageInfo.create(janus.health.current, Combat.Team.PLAYER, &"probe_frame_stability"))
-	await _settle(10)
+	janus.straps_left = 1
+	janus.gantry.scanner_gone = true
+	janus._apply_phase(JanusBoss.CLOSING, false)
+	janus.fsm.transition(&"closing")
 	var player := _level.player
-	player.global_position = janus.global_position + Vector2(janus.call("_pin_local").x, 0)
+	player.global_position = janus.anchor() + Vector2(-JanusBoss.CLOSE_BACK - JanusClosing.SIDE_AT, 0)
 	player.velocity = Vector2.ZERO
 	player.set_physics_process(false)
 	await _settle(4)
 	Input.action_press(&"interact")
-	for i in 240:
+	for i in 900:
 		if janus.pin_pulled:
 			break
+		if janus.closing.active:  # 一條安全帶解到一半機器換邊，人也要換
+			player.global_position.x = janus.global_position.x + (1.0 if janus.closing.pushing == 1 else -1.0) * JanusClosing.SIDE_AT
 		await _settle(1)
 	Input.action_release(&"interact")
 	player.set_physics_process(true)
-	_check(janus.pin_pulled and not janus.is_dying(), "holding interact pulls the real maintenance pin without killing the gatekeeper")
+	_check(janus.pin_pulled and not janus.is_dying(), "holding interact braces the arm until the gatekeeper is out")
 	await _wait_flag(&"ch3_janus_disabled", 240)
