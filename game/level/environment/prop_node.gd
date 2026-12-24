@@ -13,6 +13,7 @@ const BLEND_SHADER := preload("res://game/level/environment/prop_blend.gdshader"
 const SCREEN_SHADER := preload("res://game/level/environment/screen.gdshader")
 ## 外框寬（世界像素）：角色的描線在遊戲裡約一個像素。
 const ARC_LIT := Color(2.2, 2.5, 3.0)
+const OUT_GLOW := Color(0.2, 0.2, 0.2) # 打壞的燈，發光層變成暗的蓋在底圖上
 const RIM := 1.1
 ## 鮮豔的顏色往這一區的空氣色收多少。
 const SETTLE := 0.3
@@ -49,6 +50,7 @@ var supply := 1.0
 ## 被打到、訊號不良時暗一下（flutter），壞掉幾台螢幕就少幾分光；1＝平常。
 var _surge := 1.0
 var lit_share := 1.0
+var _out := false
 var _surge_tween: Tween
 var _arc_tween: Tween
 var _time := 0.0
@@ -395,13 +397,16 @@ func _add_body(rect: Rect2, layer: int, one_way: bool) -> void:
 	add_child(body)
 
 
-## 燈被打壞（PropImpact）：光與發光層都熄掉，不再亮。
+## 燈被打壞（PropImpact）：光熄掉，不再亮。底圖畫的是亮著的樣子，所以發光層不能只是藏起來：留著蓋一層暗的，底圖最亮的地方也一起壓暗。
 func put_out() -> void:
 	supply = 0.0
+	_out = true
+	if _sprite != null:
+		_sprite.set_instance_shader_parameter(&"unlit", 1.0)
 	if _light != null:
 		_light.enabled = false
 	if _glow_sprite != null:
-		_glow_sprite.hide()
+		_glow_sprite.self_modulate = OUT_GLOW
 	if _caption != null:
 		_caption.modulate.a = 0.25  # 字還在板子上，只是不亮了
 	set_process(data.steam and data.steam_wisps.is_empty())
@@ -489,7 +494,7 @@ func _process(delta: float) -> void:
 	if _light != null:
 		_light.enabled = gate > 0.0
 		_light.energy = data.light_energy * flick * gate
-	if _glow_sprite != null:
+	if _glow_sprite != null and not _out:
 		var k := flick * gate if data.light_radius > 0.0 else flick
 		_glow_sprite.self_modulate = LightKit.glow(Color(1, 1, 1, clampf(k, 0.0, 1.0)), data.glow_intensity)
 		if _caption != null:  # 字和畫面用同一路電：停電一起暗，閃的時候一起閃

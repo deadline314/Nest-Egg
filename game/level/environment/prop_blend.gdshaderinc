@@ -10,6 +10,7 @@ instance uniform float stand_px = 0.0; // 站在地上的擺設：圖有多高�
 instance uniform vec3 bite = vec3(0.0);
 instance uniform vec3 bite_b = vec3(0.0);
 instance uniform vec3 bite_c = vec3(0.0);
+instance uniform float unlit = 0.0; // 1＝燈打壞了：畫成亮著的地方壓暗
 uniform vec4 glass = vec4(0.0);     // 哪一塊是玻璃（UV：x, y, 寬, 高）；寬 0＝沒有玻璃
 uniform float foot = 1.0;           // 腳底在圖上的 V
 uniform vec3 air : source_color = vec3(0.5, 0.55, 0.62); // 這一區空氣的顏色
@@ -22,6 +23,7 @@ vec2 prop_inward(vec4 sides) {
 
 vec3 prop_blend(vec4 color, vec4 sides, vec4 inner, vec2 uv, vec3 tint, float across) {
 	vec3 rgb = color.rgb;
+	rgb *= 1.0 - 0.94 * unlit * smoothstep(0.45, 0.88, dot(rgb / max(tint, vec3(0.01)), vec3(0.2126, 0.7152, 0.0722))); // 整層染暗的擺設也要看圖原本多亮
 	float edge = 1.0 - min(min(sides.x, sides.y), min(sides.z, sides.w));
 	if (edge > 0.05) {
 		float sure = smoothstep(0.2, 0.7, length(prop_inward(sides))); // 細線找不到裡面，保留原色

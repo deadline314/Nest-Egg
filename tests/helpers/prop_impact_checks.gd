@@ -183,7 +183,8 @@ static func _check_living(suite: TestSuite, level: Level) -> void:
 			and lamp._prop._light.global_position.distance_to(light) > 1.0, "a hit lantern swings from its hook and its light swings with it (%.2f)" % lamp._prop.rotation)
 	suite.check(not lamp.is_broken(&"light"), "a hit by the hook leaves the lantern lit")
 	lamp.struck(lamp.light_point(), ALONG)
-	suite.check(lamp.is_broken(&"light"), "a hit in the middle puts the lantern out")
+	suite.check(lamp.is_broken(&"light") and lamp._prop._glow_sprite.self_modulate.get_luminance() < 0.3 and lamp._prop._sprite.get_instance_shader_parameter(&"unlit") == 1.0,
+			"a hit in the middle puts the lantern out, and it looks out")
 	lamp._prop.free()
 
 	var tv := _place(level, load("res://data/environment/scene_props/neon_market/neon_market__tv_stack_stall.tres"), at)
