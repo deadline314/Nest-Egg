@@ -1106,6 +1106,13 @@
   "who": "老K",
   "use": "地下室濕冷，手放在上面烤"
  },
+ "abandoned_factory__footprints_return": {
+  "m": 0.1,
+  "kind": "still",
+  "why": "有人在貨架與門口之間來回走過（NE-609）",
+  "no_impact": "地上的灰",
+  "made_of": ["none"]
+ },
  "abandoned_factory__cut_shelf": {
   "m": 1.64,
   "kind": "reacts",

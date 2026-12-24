@@ -404,13 +404,15 @@ def _factory_loading():
     area.prop("abandoned_factory__press_machine", 13)
     area.prop("abandoned_factory__cleaner_gear_case", 59)
     area.prop("abandoned_factory__cut_shelf", 63)   # 有人切到一半、又走回來看的貨架（NE-609）
+    for x in (66, 73):
+        area.prop("abandoned_factory__footprints_return", x, y=GROUND - 1, dy=0.9)   # 從貨架到門口，來回好幾趟
     # 廢掉的貨場（BG-144）：破掉的高窗、牆上的破洞、被撞歪的貨門；都放在兩根柱子之間，不壓到平台上的門與砲位。
     area.prop("abandoned_factory__sash_window_bank", 13, y=12, support="wall")
     area.prop("abandoned_factory__sash_window_bank", 61, y=12, support="wall")
     area.prop("abandoned_factory__ruin_view_brick", 50, y=12, support="wall")
     area.prop("abandoned_factory__dock_shutter_bent", 38, y=GROUND - 1, support="wall")
     area.prop("abandoned_factory__scrap_pile", 67)
-    area.prop("abandoned_factory__power_panel", 64, y=18, support="wall")   # 手搆得到的高度
+    area.prop("abandoned_factory__power_panel", 73, y=18, dx=-2, support="wall")   # 手搆得到的高度，在柱子與掛衣桿之間；第 64 欄會蓋住只剩一截的貨架（NE-609）
     for x in (10, 25, 45, 58, 72):
         area.lamp(x, 5)
     area.features = {"landmark": "入口可見的鏽蝕沖壓機。", "loop": "維修棘輪通往外廊上層。",

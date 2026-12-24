@@ -13,7 +13,14 @@ const FLY_TIME := 0.2
 ## 只有釘子本身那麼高：站著平射從上面過，要瞄低、蹲下打或用踢的。
 const BOX := Vector2(12.0, 18.0)
 const FRICTION := 900.0
-const ROD_COLOR := Color(0.62, 0.66, 0.72)
+## 上半是滑輪、夾子與細桿，下半是套管與釘身；細桿往套管裡縮，不拉長（tools/assets/place_atropos_art.py）。
+const ART := preload("res://art/bosses/atropos/nail.png")
+const TEXELS := 10.0
+const ROD_ROWS := 398.0
+const AXIS := 4.7
+## 滑輪中心離圖的上緣多遠：線從那裡過。
+const WHEEL := 1.8
+const SLEEVE := 18.0
 
 var state := State.STOWED
 var hurtbox: Hurtbox
@@ -135,15 +142,19 @@ func _physics_process(delta: float) -> void:
 func _draw() -> void:
 	match state:
 		State.FLYING:
-			GearArt.draw(self, &"stake", Vector2(0.0, -HEIGHT * 0.5), (_to - _from).angle() - PI * 0.5)
+			draw_set_transform(Vector2(0.0, -HEIGHT * 0.5), (_to - _from).angle() - PI * 0.5)
+			_draw_sleeve(-SLEEVE * 0.5, (ART.get_height() - ROD_ROWS) / TEXELS)
+			draw_set_transform(Vector2.ZERO)
 		State.SET, State.DROPPED:
 			var height := rod() if state == State.SET else rod_height * maxf(0.0, 1.0 - _t / 0.08)
-			if height > HEIGHT:
-				var foot := Vector2(0.0, -HEIGHT + 3.0)
-				var tip := Vector2(_tilt * rod_height, -height)
-				draw_line(foot, tip, ROD_COLOR.darkened(0.45), 1.4, true)
-				draw_line(foot + Vector2(-0.35, 0.0), tip + Vector2(-0.35, 0.0), ROD_COLOR.darkened(0.12), 0.55, true)
-			var piece := Rect2(-2.4, -HEIGHT, 4.8, HEIGHT + 1.5)
 			draw_set_transform(Vector2.ZERO, _tilt)
-			GearArt.fit(self, &"stake", piece)
+			var shown := minf(height + WHEEL - SLEEVE, ROD_ROWS / TEXELS)
+			if shown > 0.0:
+				draw_texture_rect_region(ART, Rect2(-AXIS, -height - WHEEL, ART.get_width() / TEXELS, shown), Rect2(0.0, 0.0, ART.get_width(), shown * TEXELS))
+			_draw_sleeve(-SLEEVE, SLEEVE + 1.0)
 			draw_set_transform(Vector2.ZERO)
+
+
+## 套管與釘身，從 top 往下畫 length；釘進地裡的那一截不畫。
+func _draw_sleeve(top_y: float, length: float) -> void:
+	draw_texture_rect_region(ART, Rect2(-AXIS, top_y, ART.get_width() / TEXELS, length), Rect2(0.0, ROD_ROWS, ART.get_width(), length * TEXELS))

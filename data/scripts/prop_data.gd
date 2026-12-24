@@ -5,7 +5,7 @@ extends Resource
 ##
 ## 貼圖的左上角對齊 size 的左上角，logical size 是遊戲裡的大小（貼圖會縮成 size）。
 
-enum Layer { BACK, FRONT }
+enum Layer { BACK, FRONT, FLOOR }
 
 const TEXTURE_SCALE := 4
 
@@ -15,6 +15,7 @@ const TEXTURE_SCALE := 4
 ## 遊戲中的大小（邏輯像素）。
 @export var size: Vector2 = Vector2(16, 16)
 ## BACK：在角色後面；FRONT：在所有角色、子彈、霧與雨的前面，不透明（NE-402）。
+## FLOOR：貼在地板頂面上的痕跡（腳印），畫在地形上面、所有角色的腳底下；擺的時候用 dy 往下移到那條邊上。
 ## 前景擺設只能放在不擋戰鬥判讀的位置（畫面上緣、走道外緣），不靠半透明解決。
 @export var layer: Layer = Layer.BACK
 ## 有同名 `_glow.png` 時自動疊上自發光層。

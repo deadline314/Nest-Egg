@@ -3833,7 +3833,7 @@
 		"res://data/levels/ch4_factory_loading.tres": {
 			"layout": "res://data/levels/ch4_factory_loading_map.json",
 			"level_sha256": "ba2b0b00aae5a1b4cb45435870f338f07b22412c76e7238f67a6aa9a22bcd990",
-			"layout_sha256": "dec49c487163ddec15471f0a9d38a061032136624e05ef18ca981513ab803461",
+			"layout_sha256": "0f5b40fe2ea78dddb8de692304ea48708b5e43d727f8395f2ebbac4b80bc2546",
 			"paths": {
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__press_machine.png": true,
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__press_machine_n.png": false,
@@ -3844,6 +3844,9 @@
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__cut_shelf.png": true,
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__cut_shelf_n.png": false,
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__cut_shelf_glow.png": false,
+				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__footprints_return.png": true,
+				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__footprints_return_n.png": false,
+				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__footprints_return_glow.png": false,
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__sash_window_bank.png": true,
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__sash_window_bank_n.png": false,
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__sash_window_bank_glow.png": false,

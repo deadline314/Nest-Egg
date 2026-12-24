@@ -17,7 +17,7 @@ const RETREAT_SPEED_SCALE := 1.9
 const SHUTTER_DEPTH := 16.0
 const CAUGHT_EVENT := &"caught"
 const RULER := &"ruler"
-const RULER_GRIP := Vector2(-100.0, 0.0)  # 握把中心離圖中心多遠（圖的像素）
+const RULER_GRIP := Vector2(-70.0, 0.0)  # 握在哪裡，離圖中心多遠（圖的像素）；靠近刻度那端，黑握把才不會露一截在黑手套前面
 const VISOR := &"visor"
 const DARK := &"atropos_duel"
 const DARK_PROFILE := preload("res://data/lighting/atropos_dark.tres")
@@ -140,8 +140,15 @@ func _stock_goods() -> void:
 
 ## 左手的尺與臉上的面罩：掛在骨頭上，壞了換成斷的那一張。
 func _dress() -> void:
-	_ruler = _wear_piece(&"hand_back", &"ruler", Vector2(2.5, 0.0), 1.25, RULER_GRIP, -7)
+	_ruler = _wear_piece(&"hand_back", &"ruler", _back_palm(), 1.25, RULER_GRIP, -7)
 	_visor = _wear_piece(&"head", &"visor", Vector2(2.9, -5.2), 0.0)
+
+
+## 後手的掌心（手骨的本地座標）；讀不到手的圖就用手腕前面一點。
+func _back_palm() -> Vector2:
+	var hand := rig.contact_part(&"hand_back") if rig != null else null
+	var at := rig.hand_source_point(&"back", hand.texture.get_size() * PALM) if hand != null and hand.texture != null else Vector2.INF
+	return at if at.is_finite() else Vector2(2.5, 0.0)
 
 
 func _wear_piece(bone_name: StringName, art: StringName, at: Vector2, angle: float, grip := Vector2.ZERO, depth := 6) -> Sprite2D:

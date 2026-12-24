@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PropData" format=3]
+
+[ext_resource type="Script" path="res://data/scripts/prop_data.gd" id="1_prop"]
+
+[resource]
+script = ExtResource("1_prop")
+id = &"abandoned_factory__footprints_return"
+display_name = "來回走的腳印"
+texture = "res://art/environment/scene_props/abandoned_factory/abandoned_factory__footprints_return.png"
+size = Vector2(112.1, 1.6)
+category = &"scene"
+layer = 2
+ground_shadow = false

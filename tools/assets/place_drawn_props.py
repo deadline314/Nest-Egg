@@ -36,7 +36,8 @@ LIST = {
     "pawnshop_front__used_targets": ("打過的靶紙", 33.0, "flat", 'nudge = 1.8\nimpacts = PackedStringArray("paper")\n'),
     "common__splinter_pile": ("碎木板", 6.0, "pillow", ""),
     "common__glass_pile": ("碎玻璃", 2.4, "pillow", ""),
-    "abandoned_factory__cut_shelf": ("只剩一截的貨架", 56.0, "pillow", 'wall_shadow = true\nimpacts = PackedStringArray("metal")\n'),   # 暫代：現有貨架切一刀，正式的圖在 NE-609 的美術清單
+    "abandoned_factory__cut_shelf": ("只剩一截的貨架", 56.0, "pillow", 'wall_shadow = true\nimpacts = PackedStringArray("metal")\n'),
+    "abandoned_factory__footprints_return": ("來回走的腳印", 1.6, "flat", "layer = 2\nground_shadow = false\n"),   # 由 place_atropos_art.py 壓成地面的角度
     "common__crushed_boxes": ("壓扁的紙箱", 11.5, "pillow", ""),
     # 上屋頂之前的三處提示（NE-605）
     "broadcast_outside__ladders_down": ("放倒的梯子", 12.75, "flat", 'wall_shadow = true\nimpacts = PackedStringArray("metal")\n'),

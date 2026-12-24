@@ -162,7 +162,7 @@
           44,
           34
         ],
-        "texture": "res://art/environment/props/pallet_stack.png"
+        "texture": "res://art/bosses/atropos/goods_a.png"
       },
       {
         "x": 1000,
@@ -170,13 +170,7 @@
           62,
           26
         ],
-        "texture": "res://art/environment/scene_props/dock_warehouse/dock_warehouse__wrapped_pallets.png",
-        "region": [
-          0,
-          188,
-          353,
-          148
-        ]
+        "texture": "res://art/bosses/atropos/goods_b.png"
       },
       {
         "x": 1130,
@@ -184,7 +178,7 @@
           44,
           34
         ],
-        "texture": "res://art/environment/props/pallet_stack.png"
+        "texture": "res://art/bosses/atropos/goods_a.png"
       },
       {
         "x": 1262,
@@ -192,13 +186,7 @@
           62,
           26
         ],
-        "texture": "res://art/environment/scene_props/dock_warehouse/dock_warehouse__wrapped_pallets.png",
-        "region": [
-          0,
-          188,
-          353,
-          148
-        ]
+        "texture": "res://art/bosses/atropos/goods_b.png"
       }
     ]
   },

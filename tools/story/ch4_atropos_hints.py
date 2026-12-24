@@ -46,7 +46,7 @@ def install(source, dispatch) -> None:
     source.documents[PAPER] = {
         "name": "劃掉三次的點貨單", "description": "同一行寫了三次，也劃掉了三次。",
         "body": "三號貨架已經清完。（這行劃掉了）三號貨架已經清完。（這行劃掉了）三號貨架已經清完。（這行劃掉了）最後一格擦過好多遍，紙都快破了。最下面寫著：線裡面的都算，不用問是誰的。",
-        "icon": "doc_stub", "source_actor": f"ch4_{LIST}",
+        "icon": "doc_recount", "source_actor": f"ch4_{LIST}",
     }
     source.add("ch4_t_recount_list", "09", (("rin", "所以到底是清完了沒？"),), when=negate(flag(TAKEN)), mode="animated",
                completion=(grant(PAPER), set_flag(TAKEN)))

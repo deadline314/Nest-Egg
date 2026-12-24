@@ -96,6 +96,8 @@ func _ready() -> void:
 	add_child(sprite)
 	if data.layer == PropData.Layer.FRONT:
 		z_index = WorldLayers.FRONT_PROPS
+	elif data.layer == PropData.Layer.FLOOR:
+		z_index = WorldLayers.TERRAIN + 1
 	if data.has_glow:
 		_add_glow()
 	if data.keep_clear:

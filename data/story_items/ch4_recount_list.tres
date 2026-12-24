@@ -14,4 +14,4 @@ chapter = &"ch4_hollow"
 body = "三號貨架已經清完。（這行劃掉了）三號貨架已經清完。（這行劃掉了）三號貨架已經清完。（這行劃掉了）最後一格擦過好多遍，紙都快破了。最下面寫著：線裡面的都算，不用問是誰的。"
 trigger = 3
 source_actor = &"ch4_recount_list"
-icon = "doc_stub"
+icon = "doc_recount"

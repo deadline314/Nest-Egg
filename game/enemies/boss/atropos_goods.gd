@@ -14,11 +14,10 @@ var spans: Array[Vector2] = []
 var revisited := false
 
 var _texture: Texture2D
-var _region := Rect2()
 var _body: StaticBody2D
 
 
-## entry：x（世界座標的中心）、size、texture、region（沒寫＝整張）。資料不對就記錯誤並回傳 false。
+## entry：x（世界座標的中心）、size、texture。資料不對就記錯誤並回傳 false。
 func setup(entry: Dictionary, floor_y: float, where: String) -> bool:
 	var path := str(entry.get("texture", ""))
 	var extent: Variant = entry.get("size", [])
@@ -27,8 +26,6 @@ func setup(entry: Dictionary, floor_y: float, where: String) -> bool:
 		return false
 	_texture = load(path) as Texture2D
 	size = Vector2(extent[0], extent[1]).max(Vector2(8.0, 8.0))
-	var region: Variant = entry.get("region", [])
-	_region = Rect2(region[0], region[1], region[2], region[3]) if region is Array and (region as Array).size() == 4 else Rect2(Vector2.ZERO, _texture.get_size())
 	top_level = true
 	z_index = WorldLayers.CHARACTERS_BOTTOM - 2
 	global_position = Vector2(float(entry.get("x", 0.0)) - size.x * 0.5, floor_y)
@@ -109,8 +106,8 @@ func _rebuild() -> void:
 
 func _draw() -> void:
 	for span in spans:
-		var u := span.x / size.x
-		var part := Rect2(_region.position + Vector2(u * _region.size.x, 0.0), Vector2((span.y - span.x) / size.x * _region.size.x, _region.size.y))
+		var texels := _texture.get_width() / size.x
+		var part := Rect2(span.x * texels, 0.0, (span.y - span.x) * texels, _texture.get_height())
 		draw_texture_rect_region(_texture, Rect2(span.x, -size.y + 1.0, span.y - span.x, size.y), part)
 		# 切口：剛切開的斷面比較亮。
 		for edge: float in [span.x, span.y]:
