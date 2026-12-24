@@ -1,6 +1,6 @@
 """燈的控制室過場用的螢幕牆與求救面板（BG-120）。
 
-- 螢幕牆：中間的紅色警示不動，其他八格的畫面收成同一個暗青色，一眼先看到警示。
+- 螢幕牆：中間的紅色警示不動，其他八格的畫面收成同一個暗青色，一眼先看到警示；兩格清單上像字的亂點換成橫線。
 - 求救面板：紅燈的燈罩壓暗，亮的部分交給舞台上一閃一閃的光團，看得出亮滅。
 - 面板的小螢幕：清空後畫一支響著的聽筒（關卡裡的面板只有它）；過場副本的聽筒往上靠，下面那行字由遊戲照語言寫（ch6_control_station.py）。
 螢幕牆的原圖不動，過場專用的寫成 `_stage` 副本。可以重複跑。
@@ -24,6 +24,11 @@ LAMP_TOP = 120  # 求救面板上半部才是紅燈（下面的綠燈不動）
 LAMP_DIM = 0.42
 SCREEN = (41, 98, 79, 121)       # 求救面板小螢幕的亮面（原圖像素）
 BLANK_ROWS = (103, 116)          # 圖示只畫在這幾列裡；上下兩列沒有畫過東西，清空時從它們內插
+LISTS = (  # 兩格通訊清單：範圍（x0, y0, x1, y1）、各列中線、各欄（x、最長幾格）。原圖的字是一團亂點，讀不出來又像字
+    ((451, 180, 580, 249), (189, 198, 207, 215, 222, 230, 238, 245), ((457, 2), (471, 7), (506, 9), (560, 9))),
+    ((256, 297, 387, 361), (304, 311, 319, 327, 335, 342, 350, 358), ((260, 5), (269, 2), (284, 8), (326, 8), (369, 11))),
+)
+LIST_INK = (74, 128, 138)
 HANDSET = (32, 30, 38)
 HANDSET_SIZE = 12
 
@@ -45,6 +50,14 @@ def monitor_wall():
     screen[y0:y1, x0:x1] = False
     out = image.copy()
     out[..., :3] = np.where(screen[..., None], _rgb(np.full_like(h, SCREEN_HUE), np.minimum(s, SCREEN_SAT), v * SCREEN_DIM), image[..., :3])
+    for (left, top, right, bottom), rows, columns in LISTS:
+        patch = out[top:bottom, left:right, :3]
+        quiet = np.median(patch, axis=1, keepdims=True)  # 每一列自己的底色：格線留著，亂點蓋掉
+        patch[:] = np.where((patch - quiet).max(axis=2, keepdims=True) > 7, quiet, patch)
+        for row, y in enumerate(rows):
+            for column, (x, longest) in enumerate(columns):
+                length = longest if longest < 4 else longest - (row * 3 + column * 2) % 4  # 長短不一才像清單
+                out[y:y + 2, x:x + length, :3] = LIST_INK
     Image.fromarray(out.round().clip(0, 255).astype(np.uint8), "RGBA").save(ART / "control_room__monitor_wall_stage.png")
     return int(screen.sum())
 

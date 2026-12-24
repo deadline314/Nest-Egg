@@ -1,7 +1,7 @@
 """把部件貼圖上的假字清掉（BG-139）：用 Qwen 的遮罩編輯在原圖上只改字的範圍，遮罩外逐位元組不變。
 
 用法（ComfyUI 的 Python，GPU 鎖由 comfy_api 自己拿，不要再包 gpu_lock）：
-    COMFYUI_DIR=D:/ComfyUI D:/ComfyUI/.venv/Scripts/python.exe tools/assets/clean_art_text.py <貼圖 id> [--step 名稱] [--preview 資料夾]
+    COMFYUI_DIR=D:/ComfyUI D:/ComfyUI/.venv/Scripts/python.exe tools/assets/clean_art_text.py <貼圖 id> [更多 id…] [--step 名稱] [--preview 資料夾]
 
 配方：assets_src/pipeline/text_cleanup.json。每張貼圖記原圖的雜湊與所在的 commit（原圖從 git 取，不另存一份），
 steps 依序做：polys 是貼圖座標，加上 seed、prompt（模型重畫）、
@@ -10,7 +10,8 @@ smooth（素面上的小字，用周圍的顏色補平）、fill（小牌子整�
 --preview 只把結果放進資料夾，不寫貼圖；--step 做到那一步為止（一次看一張）。
 法線照原本的產生方式（配方的 profile，沒寫是 pillow）重算，只換掉有變的像素；normal_of 是和另一張共用法線；
 unlit 把同一塊自發光關掉（原本的漆或章會發光，清掉之後不該還亮著）；
-normal_drift 給當時參數略有不同的舊法線，只加上前後的差；遮罩壓到自發光就停下來。
+只換顏色的配方（全部是 regrade 或 rim）法線照用原本的；同一張圖之後又要修，另開一筆，source_commit 寫已經修過的那個 commit；
+normal_drift 給當時參數略有不同的舊法線，只加上前後的差；遮罩壓到自發光就停下來（glow_kept：只清掉霓虹燈後面那層霧，光本來就該留著，不用停）。
 """
 from __future__ import annotations
 
@@ -303,22 +304,16 @@ def rebuilt_normal(before: np.ndarray, after: np.ndarray, stored: np.ndarray, la
     return result
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("id")
-    parser.add_argument("--step")
-    parser.add_argument("--preview", type=Path)
-    args = parser.parse_args()
-    recipes = json.loads(RECIPES.read_text(encoding="utf-8"))
-    entry = recipes["textures"].get(args.id)
+def clean_one(recipes: dict, name: str, args: argparse.Namespace) -> None:
+    entry = recipes["textures"].get(name)
     if entry is None:
-        raise SystemExit(f"[text_cleanup] no recipe for {args.id!r}; known: {', '.join(recipes['textures'])}")
+        raise SystemExit(f"[text_cleanup] no recipe for {name!r}; known: {', '.join(recipes['textures'])}")
     if args.step and args.step not in [step["name"] for step in entry["steps"]]:
-        raise SystemExit(f"[text_cleanup] {args.id} has no step {args.step!r}")
+        raise SystemExit(f"[text_cleanup] {name} has no step {args.step!r}")
     work = Path(os.environ.get("OUT_DIR", ROOT / "tools/comfyui/out")) / "text_cleanup"
     texture = ROOT / entry["texture"]
     before = rgba(source_bytes(entry))
-    glow = texture.with_name(texture.stem + "_glow.png")
+    glow = texture.with_name(f"{texture.stem}_glow{texture.suffix}")  # 過場背景的自發光也是 webp
     glow_before = rgba(committed(entry, glow)) if glow.exists() else None
     picture, shine = before, glow_before
     for step in entry["steps"]:
@@ -351,14 +346,14 @@ def main() -> int:
             if step.get("glow"):
                 shine = clean(shine, dict(step))
         else:
-            picture = edit(picture, step, entry["scale"], f"{args.id}_{step['name']}", work)
+            picture = edit(picture, step, entry["scale"], f"{name}_{step['name']}", work)
         if step.get("unlit"):  # 原本會發光的漆或章清掉之後不再發光：自發光同一塊變透明
             shine = shine.copy()
             shine[area_of(step["polys"], shine.shape[:2])] = 0
         if step["name"] == args.step:
             break
     touched = (before != picture).any(axis=2)
-    if shine is glow_before and glow.exists() and (glow_before[..., 3][touched] > GLOW_FLOOR).any():
+    if shine is glow_before and glow.exists() and not entry.get("glow_kept") and (glow_before[..., 3][touched] > GLOW_FLOOR).any():
         raise SystemExit(f"[text_cleanup] {glow.name} shines where the picture changed: the glow map has to be cleaned too")
     made = {texture: picture}
     if shine is not glow_before:
@@ -369,14 +364,16 @@ def main() -> int:
     elif entry["texture"].startswith("art/characters/"):  # 角色零件的法線由引擎的工具產生
         character = entry["texture"].split("/")[2]
         print(f"[text_cleanup] then: godot --headless --path . res://tools/art/paint_normals.tscn -- --only={character}")
-    elif normal.exists() and all(step.get("paint", {}).get("kind") == "regrade" for step in entry["steps"]):  # 只換顏色，形狀沒變
+    elif normal.exists() and all(step.get("paint", {}).get("kind") in ("regrade", "rim") for step in entry["steps"]):  # 只換顏色，形狀沒變
         made[normal] = rgba(committed(entry, normal))
     elif normal.exists():  # 從原本那張算起，重跑幾次結果都一樣
-        made[normal] = rebuilt_normal(before, picture, rgba(committed(entry, normal)), args.id,
+        made[normal] = rebuilt_normal(before, picture, rgba(committed(entry, normal)), name,
                                      entry.get("profile", "pillow"), entry.get("normal_drift", False))
     folder = args.preview or texture.parent
     folder.mkdir(parents=True, exist_ok=True)
     for path, layer in made.items():
+        if not args.preview and np.array_equal(rgba(path.read_bytes()), layer):
+            continue  # 像素沒變就不重存，免得只有壓縮方式不同也算一次改動
         if path.suffix == ".webp":  # 過場背景是有損的 webp：重存的品質比原本高，沒改到的地方看不出差別
             Image.fromarray(layer).convert("RGBA" if (layer[..., 3] < 255).any() else "RGB").save(folder / path.name, quality=95, method=6)
         else:
@@ -385,8 +382,20 @@ def main() -> int:
         if args.step:
             print("[text_cleanup] warning: --step without --preview wrote a partly cleaned texture")
         entry["result_sha256"] = {path.name: sha(path.read_bytes()) for path in made}
-        RECIPES.write_text(json.dumps(recipes, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
-    print(f"[text_cleanup] {args.id}: {int((before != picture).any(axis=2).sum())} pixels changed -> {folder}")
+    print(f"[text_cleanup] {name}: {int((before != picture).any(axis=2).sum())} pixels changed -> {folder}")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("ids", nargs="+", metavar="id")
+    parser.add_argument("--step")
+    parser.add_argument("--preview", type=Path)
+    args = parser.parse_args()
+    recipes = json.loads(RECIPES.read_text(encoding="utf-8"))
+    for name in args.ids:
+        clean_one(recipes, name, args)
+        if not args.preview:  # 每做完一張就存，中途停下來也不會有圖改了、紀錄沒改
+            RECIPES.write_text(json.dumps(recipes, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     return 0
 
 

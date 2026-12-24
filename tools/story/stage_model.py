@@ -76,11 +76,13 @@ def prop_art(scene: str, prop_id: str) -> str:
     return match[1] if match else PROP_ART % (scene, prop_id)
 
 
-def prop_layer(scene: str, prop_id: str, x: float, floor: float, scale: float, *, front: bool = False, glow: bool = False) -> dict:
-    """關卡擺設貼在舞台上：左緣 x、底邊落在 floor；縮放＝演員縮放 × 世界寬 ÷ 貼圖寬（StageFitAudit 依此核對）。"""
+def prop_layer(scene: str, prop_id: str, x: float, floor: float, scale: float, *, front: bool = False, glow: bool = False,
+               canvas: int | None = None) -> dict:
+    """關卡擺設貼在舞台上：左緣 x、底邊落在 floor；縮放＝演員縮放 × 世界寬 ÷ 貼圖寬（StageFitAudit 依此核對）。
+    canvas：貼圖換成更細的解析度之後，座標仍照原本的寬。"""
     width, height = prop_size(scene, prop_id)
     path = prop_art(scene, prop_id)
-    tex_w = png_width(_res_path(path))
+    tex_w = canvas or png_width(_res_path(path))
     layer = {"kind": "sprite", "path": path, "pos": [round(x, 1), round(floor - height * scale, 1)],
              "scale": round(scale * width / tex_w, 4), "filter": "linear", "source_width": tex_w}
     if glow:

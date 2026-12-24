@@ -131,7 +131,7 @@
     {"id": "neon_market__cut_lock_gate", "x": 22, "ground": false, "y": 35, "dy": 0.0},
     {"id": "neon_market__tv_stack_stall", "x": 35, "ground": false, "y": 35, "dy": 0.0},
     {"id": "rain_chase_alley__pallet_pile", "x": 53, "y": 35},
-    {"id": "neon_market__produce_stall", "x": 62, "ground": false, "y": 35, "dy": 0.0},
+    {"id": "neon_market__produce_stall", "x": 62, "ground": false, "y": 35, "dy": 0.16666650000000002},
     {"id": "anchor_phone_booth__restore_arrow_sign", "x": 90, "ground": false, "y": 35, "dy": 0.0},
     {"id": "night_harbor__harbor_bench_wet", "x": 93, "dx": 11.5, "ground": false, "y": 35, "dy": 0.0},
     {"id": "harbor_street__tide_gauge", "x": 112, "ground": false, "y": 35, "dy": 0.0},

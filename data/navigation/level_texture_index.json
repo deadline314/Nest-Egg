@@ -2197,7 +2197,7 @@
 		"res://data/levels/ch2_market.tres": {
 			"layout": "res://data/levels/ch2_market_map.json",
 			"level_sha256": "f9c060669aa7b8a5065bd5f8ef5ddac44e332dbe10f12df408a5a07f940198a3",
-			"layout_sha256": "7f27162b6c95aedf3096e46de61f09321298c6fa69b283be2388ccc2b7a25f50",
+			"layout_sha256": "88ad0018e3e59c20f7451463dc1da83ca2f127ec6a47123addeacbfeda88af44",
 			"paths": {
 				"res://art/environment/scene_props/neon_market/neon_market__debt_desk.png": true,
 				"res://art/environment/scene_props/neon_market/neon_market__debt_desk_n.png": false,
@@ -2273,7 +2273,7 @@
 		"res://data/levels/ch2_market_gate.tres": {
 			"layout": "res://data/levels/ch2_market_gate_map.json",
 			"level_sha256": "6d8e472010e869e9baf7d3774bea8a27467a51d3604b07eb5c9f8d7e9376d3cd",
-			"layout_sha256": "7e44883f7a4cfb47bad2424736fa25fe4560107b7f10a72eb4039374203c905e",
+			"layout_sha256": "a8bf1d066527e3f5b6589cf785f1d1cc3282656dbf577a008502a1996a295065",
 			"paths": {
 				"res://art/environment/scene_props/neon_market/neon_market__cut_lock_gate.png": true,
 				"res://art/environment/scene_props/neon_market/neon_market__cut_lock_gate_n.png": false,

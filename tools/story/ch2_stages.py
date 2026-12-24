@@ -43,7 +43,7 @@ _XIAOWEI_PLATFORM = 223.0
 _XIAOWEI_FOOTREST = 219.4
 _XIAOWEI_CHAIR_X = 451.0
 _XIAOWEI_CHAIR = prop_layer("yong_hideout", "yong_hideout__xiaowei_chair_umbrella",
-                            _XIAOWEI_CHAIR_X, _XIAOWEI_PLATFORM, LEDGER.scale)
+                            _XIAOWEI_CHAIR_X, _XIAOWEI_PLATFORM, LEDGER.scale, canvas=128)
 _XIAOWEI_CHAIR["support_rect"] = [411, _XIAOWEI_PLATFORM, 103, 4]
 _XIAOWEI_CHAIR_SCALE = _XIAOWEI_CHAIR["scale"]
 _XIAOWEI_SEAT_Y = _XIAOWEI_CHAIR["pos"][1] + 63.5 * _XIAOWEI_CHAIR_SCALE
