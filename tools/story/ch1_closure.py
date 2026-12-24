@@ -469,11 +469,10 @@ def _evening(source):
     for ordered in (True, False):
         suffix = "ordered" if ordered else "sit"
         question = "這湯怎麼是甜的？" if ordered else "怎麼聞起來有梨子的味道？"
-        response = "那妳怎麼還坐在這裡？" if ordered else "那妳怎麼還坐在這裡？"
         source.add(f"ch1_t_ali_2_{suffix}", "F05", (
             ("rin", question), ("ali", "因為我放了梨子。以前有個人都這樣煮給我喝。"),
             ("rin", "都這麼晚了，還會有客人來嗎？"), ("ali", "我半小時前就下班了。"),
-            ("rin", response)), binding="ali_lounge", when=all_of(waiting, negate(flag("ch1_ali_evening_talk_done")), account("open200" if ordered else "none")),
+            ("rin", "那妳怎麼還在這裡？")), binding="ali_lounge", when=all_of(waiting, negate(flag("ch1_ali_evening_talk_done")), account("open200" if ordered else "none")),
             completion=(set_flag("ch1_ali_evening_talk_done"),), next_scene="ch1_t_ali_evening_close", staging="阿梨把胸牌放櫃邊；點餐者喝真正湯，未點者只看收鍋。")
     source.add("ch1_t_ali_evening_close", "F05", (
         ("ali", "我在等我的麵啊，外面那攤每天都會幫我留一碗。妳要不要一起吃？"),

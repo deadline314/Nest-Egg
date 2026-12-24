@@ -3813,7 +3813,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "那妳怎麼還坐在這裡？",
+     "text": "那妳怎麼還在這裡？",
      "ja": "じゃあ、なんでまだここに？",
      "en": "Then why are you still here?"
     }
@@ -3987,7 +3987,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "那妳怎麼還坐在這裡？",
+     "text": "那妳怎麼還在這裡？",
      "ja": "じゃあ、なんでまだここに？",
      "en": "Then why are you still here?"
     }

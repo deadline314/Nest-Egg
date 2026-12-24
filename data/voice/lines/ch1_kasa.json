@@ -261,14 +261,14 @@
    ["ch1_t_ali_2_ordered_02","因為我放了梨子。以前有個人都這樣煮給我喝。","梨を入れてるの。昔、こうやって煮てくれた人がいてね。","There's pear in it. Somebody used to make it for me like this.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"講到「以前」時慢一點"}],
    ["ch1_t_ali_2_ordered_03","都這麼晚了，還會有客人來嗎？","こんな遅くに、客なんか来る？","You get customers this late?",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"question","note":"好奇"}],
    ["ch1_t_ali_2_ordered_04","我半小時前就下班了。","三十分前に上がったよ。","I got off half an hour ago.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement","note":"理所當然"}],
-   ["ch1_t_ali_2_ordered_05","那妳怎麼還坐在這裡？","じゃあ、なんでまだここに？","Then why are you still here?",{"emotion":"tease","intensity":1,"volume":"normal","pace":"normal","contour":"question","note":"抓到她了"}]
+   ["ch1_t_ali_2_ordered_05","那妳怎麼還在這裡？","じゃあ、なんでまだここに？","Then why are you still here?",{"emotion":"tease","intensity":1,"volume":"normal","pace":"normal","contour":"question","note":"抓到她了"}]
   ],
   "ch1_t_ali_2_sit": [
    ["ch1_t_ali_2_sit_01","怎麼聞起來有梨子的味道？","鍋から梨の匂いがする。","Why's that pot smell like pears?",{"emotion":"surprised","intensity":1,"volume":"normal","pace":"normal","contour":"question","note":"好奇"}],
    ["ch1_t_ali_2_sit_02","因為我放了梨子。以前有個人都這樣煮給我喝。","梨を入れてるの。昔、こうやって煮てくれた人がいてね。","There's pear in it. Somebody used to make it for me like this.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"講到「以前」時慢一點"}],
    ["ch1_t_ali_2_sit_03","都這麼晚了，還會有客人來嗎？","こんな遅くに、客なんか来る？","You get customers this late?",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"question","note":"好奇"}],
    ["ch1_t_ali_2_sit_04","我半小時前就下班了。","三十分前に上がったよ。","I got off half an hour ago.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement","note":"理所當然"}],
-   ["ch1_t_ali_2_sit_05","那妳怎麼還坐在這裡？","じゃあ、なんでまだここに？","Then why are you still here?",{"emotion":"tease","intensity":1,"volume":"normal","pace":"normal","contour":"question","note":"抓到她了"}]
+   ["ch1_t_ali_2_sit_05","那妳怎麼還在這裡？","じゃあ、なんでまだここに？","Then why are you still here?",{"emotion":"tease","intensity":1,"volume":"normal","pace":"normal","contour":"question","note":"抓到她了"}]
   ],
   "ch1_t_ali_evening_close": [
    ["ch1_t_ali_evening_close_01","我在等我的麵啊，外面那攤每天都會幫我留一碗。妳要不要一起吃？","麺を待ってるの。外の屋台が毎日一杯取っといてくれるから。一緒にどう？","I'm waiting for my noodles. The stall outside saves me a bowl every night. Want to share?",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"question","note":"邀請，不勉強"}],
