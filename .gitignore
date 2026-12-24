@@ -29,3 +29,15 @@ __pycache__/
 
 # Local assistant tool state; never part of the project.
 .omc/
+
+# 驗證用的原始輸出（壓縮包、紀錄、影片）留在本機的證據目錄，不進版本庫。見 EVIDENCE_RETENTION.md
+/pm/**/*.zip
+/pm/**/*.7z
+/pm/**/*.tar
+/pm/**/*.gz
+/pm/**/*.xz
+/pm/**/*.log
+/pm/**/*.wav
+/pm/**/*.mp4
+/art_src/**/*.xz
+/art_src/**/*.zip
