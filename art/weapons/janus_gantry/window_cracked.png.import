@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cdcpymbeq4jxc"
-path="res://.godot/imported/glass_cracked.png-8e06932ff6b639a817d15a5d848bd557.ctex"
+uid="uid://chuisxnvjy2c7"
+path="res://.godot/imported/window_cracked.png-a171c84df2f3c823e7cf82ee7c006536.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/weapons/janus_gantry/glass_cracked.png"
-dest_files=["res://.godot/imported/glass_cracked.png-8e06932ff6b639a817d15a5d848bd557.ctex"]
+source_file="res://art/weapons/janus_gantry/window_cracked.png"
+dest_files=["res://.godot/imported/window_cracked.png-a171c84df2f3c823e7cf82ee7c006536.ctex"]
 
 [params]
 

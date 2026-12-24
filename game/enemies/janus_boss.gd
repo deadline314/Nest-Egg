@@ -56,6 +56,7 @@ const BACK_SCENE := &"ch3_608_back"
 
 var config: Dictionary = {}
 var gantry: JanusGantry
+var works: JanusWorks
 var closing: JanusClosing
 var hall: JanusHall
 ## 吃過飯了：整場只有一次。
@@ -108,8 +109,10 @@ func _setup_states() -> void:
 	gantry = JanusGantry.new()
 	gantry.name = "Gantry"
 	add_child(gantry)
-	if rig != null:
-		rig.position = gantry.mirror(JanusGantry.SEAT)
+	_seat_him()
+	works = JanusWorks.new()
+	add_child(works)
+	works.setup(self)
 	_steps = JanusFootholds.new()
 	add_child(_steps)
 	_steps.setup(self)
@@ -482,6 +485,8 @@ func _lift_goal() -> float:
 		return 0.0
 	if stuck_on == &"pass":
 		return _steps.lift_goal()
+	if works.holds_bar_up():
+		return 1.0
 	return 1.0 if fsm.is_in(&"act") and _kind_of(_move_id) == &"pass" and _open_left > 0.0 else 0.0
 
 
@@ -491,8 +496,8 @@ func _physics_process(delta: float) -> void:
 		return
 	_hurry_left = maxf(0.0, _hurry_left - delta)
 	gantry.facing = facing
-	if rig != null:
-		rig.position = gantry.mirror(JanusGantry.SEAT)
+	works.tick(delta)
+	_seat_him()
 	var goal := _lift_goal()
 	var was := gantry.lift
 	gantry.lift = move_toward(gantry.lift, goal, delta * (2.4 if goal > gantry.lift else 4.2))
@@ -513,6 +518,15 @@ func _physics_process(delta: float) -> void:
 	_show_progress()
 
 
+## 他綁在椅子上：車身前後晃，人跟著晃。
+func _seat_him() -> void:
+	if rig == null:
+		return
+	var seat := gantry.seat_transform()
+	rig.position = seat.origin
+	rig.rotation = seat.get_rotation()
+
+
 ## 第一段推完人就沿著軌道退回原位。
 func _roll_home(delta: float) -> void:
 	if phase == QUEUE and _awake and not fsm.is_in(&"act") and not fsm.is_in(&"lunch") and absf(global_position.x - _anchor.x) > 0.5:
@@ -522,13 +536,13 @@ func _roll_home(delta: float) -> void:
 ## 蓋板掀開了才打得到，一次只露一根。
 func _open_bolts() -> void:
 	var resting := is_resting()
-	var open := phase == QUEUE and (gantry.lift > 0.6 or resting) and bolts_left > 0
+	var open := _awake and phase == QUEUE and (gantry.lift > 0.6 or resting) and bolts_left > 0
 	for i in 2:
 		var tag := "%s_out" % BOLTS[i]
 		var on := open and bolts_left == 2 - i
 		if has_tag(tag) != on:
 			set_tag(tag, on)
-	var up := gantry.lift > 0.6 and not gantry.bar_gone
+	var up := _awake and gantry.lift > 0.6 and not gantry.bar_gone
 	if has_tag("bar_up") != up:
 		set_tag("bar_up", up)
 
@@ -549,6 +563,8 @@ func _update_hurt_parts() -> void:
 			offset = JanusGantry.BAR_PIVOT + Vector2.from_angle(gantry.bar_angle()) * JanusGantry.BAR_LENGTH * 0.45
 		elif gantry != null and box.part_id == SCANNER:
 			offset = gantry.arm_point(0.8)
+		elif gantry != null and box.part_id == GLASS:
+			offset = gantry.window_point()
 		hurtbox.move_part(box, Vector2(offset.x * facing, offset.y))
 
 
@@ -562,7 +578,7 @@ func _on_part_hit(info: DamageInfo) -> void:
 ## 玻璃：打它沒有好處，裂了只會讓他害怕、機器趕起來。
 func _hit_glass() -> void:
 	_glass_hits += 1
-	Fx.sparks(gantry.global_position + gantry.mirror(Vector2(6.0, -60.0)), Palette.WHITE, 3, 90.0, 0.2)
+	Fx.sparks(gantry.global_position + gantry.mirror(gantry.window_point() + Vector2(6.0, 0.0)), Palette.WHITE, 3, 90.0, 0.2)
 	if _glass_hits % GLASS_HITS != 0:
 		return
 	gantry.glass_cracked = true
@@ -809,6 +825,8 @@ func _set_free() -> void:
 	_show_way_out(true)
 	hall.stay_behind()
 	gantry.stay_behind(_anchor.x)
+	if rig != null:
+		rig.rotation = 0.0
 	_strike.disarm()
 	velocity = Vector2.ZERO
 	AttackTokens.enemy_release(self)

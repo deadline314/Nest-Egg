@@ -2,7 +2,8 @@ class_name JanusGantry
 extends Node2D
 ## 守門人的門禁門架（NE-608）：罩住他的那台機器。這裡管它長什麼樣子、橫桿與盾架抬到哪裡、擋不擋人；
 ## 什麼時候抬、部位壞了會怎樣由 JanusBoss 決定。原點是他腳下的地面，面向右為準，翻面由 facing 決定。
-## 後面那層（柱子、座位）畫在他身後，前面那層（盾架、橫桿、掃描臂、玻璃）畫在他身前。
+## 後面那層（柱子、座位、底盤）畫在他身後，前面那層（防護窗、盾架、橫桿、掃描臂）畫在他身前。
+## 防護窗的圖由 art_src/weapons/janus_gantry/build_window.py 產生（NE-640）。
 
 const ART := "res://art/weapons/janus_gantry/%s.png"
 ## 圖的密度：每個世界像素八個圖像素。
@@ -27,6 +28,25 @@ const COMM_AT := Vector2(-6.0, -TOP)
 const LIFT := 62.0
 const ARM_SPEED := 90.0
 const SAG := 0.13
+## 門架圖從這一列分成兩截：上面是柱子與頂梁，起步煞車時整個前後晃；下面是底盤，一直貼著軌道。
+const SPLIT := 790.0
+const OVERLAP := 16.0
+const PITCH_PIVOT := Vector2(0.0, -17.0)
+const WHEELS: Array[float] = [-25.2, -12.1, 11.75, 24.9]
+const WHEEL_Y := -5.2
+const WHEEL_RADIUS := 4.8
+## 防護窗扣在兩根直軌上，整片可以往上推這麼高。
+const WINDOW_AT := Vector2(0.5, -60.0)
+const WINDOW_TRAVEL := 15.0
+const WINDOW_SPEED := 1.4
+const RAILS: Array[float] = [-20.5, 21.5]
+## 底盤前後那兩塊橘色是燈：前、後各一。
+const LAMPS: Array[Vector2] = [Vector2(35.2, -11.2), Vector2(-35.2, -11.2)]
+const LAMP_REACH: Array[float] = [120.0, 70.0]
+const LAMP_COLOR := Color("ffb060")
+const LAMP_ENERGY := 0.55
+const LAMP_CONE := 30.0
+const SCAN_LAMP := Color("ff9a3c")
 const STEEL := Color("4a4f57")
 const DARK := Color("1c2026")
 
@@ -48,6 +68,14 @@ var comm_gone := false
 var glass_cracked := false
 var powered := true
 var shake := 0.0
+## 上半截往前傾多少（弧度）、輪子轉了多少、前後兩盞燈各亮多少；由 JanusWorks 每格算。
+var pitch := 0.0
+var wheel_turn := 0.0
+var lamps: Array[float] = [1.0, 1.0]
+## 防護窗往上推了多少（0 擋在他前面，1 推到頂）。
+var window := 0.0
+## 掃描臂的馬達正在出力多少：抖動與轉軸上的燈跟著它。
+var motor := 0.0
 
 var _back: Node2D
 var _barrier: StaticBody2D
@@ -56,6 +84,10 @@ var _textures: Dictionary[String, Texture2D] = {}
 var _time := 0.0
 var _swing := 0.0
 var _last_lift := 0.0
+var _glow: Node2D
+var _lights: Node2D
+var _shafts: Array[LightShaft] = []
+var _bulbs: Array[PointLight2D] = []
 
 
 func _ready() -> void:
@@ -79,6 +111,64 @@ func _ready() -> void:
 	_barrier.add_child(_barrier_shape)
 	add_child(_barrier)
 	(get_parent() as CollisionObject2D).add_collision_exception_with(_barrier)
+	_build_lights()
+
+
+func _build_lights() -> void:
+	_lights = Node2D.new()
+	_lights.name = "Lights"
+	add_child(_lights)
+	for i in LAMPS.size():
+		var aim := Vector2.RIGHT if i == 0 else Vector2.LEFT
+		var bulb := LightKit.create_point_light(LAMP_COLOR, LAMP_REACH[i], LAMP_ENERGY)
+		bulb.position = LAMPS[i]
+		_lights.add_child(bulb)
+		_bulbs.append(bulb)
+		var shaft := LightShaft.new()
+		shaft.position = LAMPS[i]
+		shaft.color = LAMP_COLOR
+		shaft.length = LAMP_REACH[i] * 0.8
+		shaft.half_width = shaft.length * tan(deg_to_rad(LAMP_CONE * 0.5))
+		shaft.source_half_width = 3.0
+		shaft.halo_radius = 9.0
+		shaft.crisp = false
+		shaft.direction = aim
+		_lights.add_child(shaft)
+		_shafts.append(shaft)
+	# 燈面自己是亮的，不吃房間的光。
+	_glow = Node2D.new()
+	_glow.name = "Glow"
+	var material_add := CanvasItemMaterial.new()
+	material_add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	material_add.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	_glow.material = material_add
+	_glow.draw.connect(_draw_glow)
+	add_child(_glow)
+	_place_lights()
+
+
+func _place_lights() -> void:
+	_lights.scale.x = facing
+	for i in LAMPS.size():
+		var level := lamps[i] if powered else 0.0
+		_bulbs[i].energy = LAMP_ENERGY * level
+		_bulbs[i].enabled = level > 0.01
+		_shafts[i].intensity = level
+	_glow.queue_redraw()
+
+
+func _draw_glow() -> void:
+	if not powered:
+		return
+	for i in LAMPS.size():
+		_shine(LAMPS[i], Vector2(9.0, 13.0), Color(LAMP_COLOR, 0.75 * lamps[i]))
+	if not scanner_gone:
+		_shine(_tilted(arm_point(0.0)), Vector2(13.0, 13.0), Color(SCAN_LAMP, 0.9 * motor))
+
+
+func _shine(at: Vector2, size: Vector2, color: Color) -> void:
+	if color.a > 0.01:
+		_glow.draw_texture_rect(LightKit.soft_texture(), Rect2(mirror(at) - size * 0.5, size), false, color)
 
 
 ## 現在擋不擋人；裡面還有人的時候先不擋，不把人夾在機器裡。
@@ -109,8 +199,11 @@ func stay_behind(home_x := NAN) -> void:
 	stand.create_tween().tween_property(stand, "position:x", home_x, ROLL_HOME_TIME).set_delay(ROLL_HOME_WAIT).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 
+## 橫桿抬起來，防護窗也推上去：他要從這裡出來。
 func _set_lift(value: float) -> void:
 	lift = value
+	window = maxf(window, value)
+	_place_lights()
 	queue_redraw()
 	_back.queue_redraw()
 
@@ -130,7 +223,11 @@ func tick(delta: float) -> void:
 	var speed := (lift - _last_lift) / maxf(delta, 0.0001)
 	_last_lift = lift
 	_swing = lerpf(_swing, clampf(speed * 0.03, -0.12, 0.12), minf(1.0, delta * 9.0))
+	var arm_was := arm_height
 	arm_height = move_toward(arm_height, ARM_HOME if scanner_gone else scan_height, ARM_SPEED * delta)
+	motor = move_toward(motor, 1.0 if arm_height != arm_was and powered else 0.0, delta * (12.0 if arm_height != arm_was else 1.6))
+	window = move_toward(window, 1.0 if lunchbox else 0.0, WINDOW_SPEED * delta)
+	_place_lights()
 	arm = lerpf(arm, 1.2 if scanner_gone else 0.0, minf(1.0, delta * 8.0))
 	queue_redraw()
 	_back.queue_redraw()
@@ -153,6 +250,11 @@ func comm_point() -> Vector2:
 	return global_position + mirror(COMM_AT)
 
 
+## 防護窗的中心。
+func window_point() -> Vector2:
+	return WINDOW_AT + Vector2(0.0, -WINDOW_TRAVEL * window)
+
+
 func bar_angle() -> float:
 	return -lift * PI * 0.47 + _swing
 
@@ -163,9 +265,27 @@ func _texture(id: String) -> Texture2D:
 	return _textures[id]
 
 
-## 一個零件：at 是圖上 grip 那一點（0～1）落在哪裡；沒有圖就用同樣大小的鋼片頂著。
+## 上半截上的一點現在在哪裡（跟著前後晃）。
+func _tilted(at: Vector2) -> Vector2:
+	return _frame() * at
+
+
+func _frame() -> Transform2D:
+	return Transform2D(pitch, PITCH_PIVOT) * Transform2D(0.0, -PITCH_PIVOT)
+
+
+func _mirrored() -> Transform2D:
+	return Transform2D(Vector2(facing, 0.0), Vector2.DOWN, Vector2(sin(_time * 61.0) * shake, 0.0))
+
+
+## 他坐的位置與跟著車身傾的角度（已經照面向翻好）。
+func seat_transform() -> Transform2D:
+	return Transform2D(pitch * facing, mirror(_tilted(SEAT)))
+
+
+## 掛在上半截的一個零件：at 是圖上 grip 那一點（0～1）落在哪裡；沒有圖就用同樣大小的鋼片頂著。
 func _piece(canvas: CanvasItem, id: String, at: Vector2, size: Vector2, grip: Vector2, angle := 0.0, tint := Color.WHITE) -> void:
-	canvas.draw_set_transform(mirror(at) + Vector2(sin(_time * 61.0) * shake, 0.0), angle * facing, Vector2(facing, 1.0))
+	canvas.draw_set_transform_matrix(_mirrored() * _frame() * Transform2D(angle, at))
 	var texture := _texture(id)
 	if texture != null:
 		var real := texture.get_size() * DENSITY
@@ -174,7 +294,7 @@ func _piece(canvas: CanvasItem, id: String, at: Vector2, size: Vector2, grip: Ve
 		var box := Rect2(-size * grip, size)
 		canvas.draw_rect(box, STEEL * tint)
 		canvas.draw_rect(box.grow(-1.0), DARK * tint, false, 1.0)
-	canvas.draw_set_transform(Vector2.ZERO)
+	canvas.draw_set_transform_matrix(Transform2D.IDENTITY)
 
 
 func _dim() -> Color:
@@ -182,14 +302,37 @@ func _dim() -> Color:
 
 
 func _draw_back() -> void:
-	_piece(_back, "gantry", Vector2.ZERO, Vector2(76.0, TOP), Vector2(0.5, 1.0), 0.0, _dim())
+	var dim := _dim()
+	var texture := _texture("gantry")
+	if texture == null:
+		_piece(_back, "gantry", Vector2.ZERO, Vector2(76.0, TOP), Vector2(0.5, 1.0), 0.0, dim)
+		return
+	var size := texture.get_size()
+	var upper := Rect2(0.0, 0.0, size.x, SPLIT + OVERLAP)
+	var base := Rect2(0.0, SPLIT, size.x, size.y - SPLIT)
+	var corner := Vector2(-size.x * 0.5, -size.y) * DENSITY
+	_back.draw_set_transform_matrix(_mirrored() * _frame())
+	_back.draw_texture_rect_region(texture, Rect2(corner, upper.size * DENSITY), upper, dim)
+	_back.draw_set_transform_matrix(_mirrored())
+	_back.draw_texture_rect_region(texture, Rect2(corner + Vector2(0.0, SPLIT * DENSITY), base.size * DENSITY), base, dim)
+	var wheel := _texture("wheel")
+	if wheel != null:
+		var round_size := wheel.get_size() * DENSITY
+		for x in WHEELS:
+			_back.draw_set_transform_matrix(_mirrored() * Transform2D(wheel_turn, Vector2(x, WHEEL_Y)))
+			_back.draw_texture_rect(wheel, Rect2(-round_size * 0.5, round_size), false, dim)
+	_back.draw_set_transform_matrix(Transform2D.IDENTITY)
 
 
 func _draw() -> void:
 	var dim := _dim()
 	if not comm_gone:
 		_piece(self, "comm", COMM_AT, Vector2(20.0, 18.0), Vector2(0.5, 1.0), 0.0, dim)
-	_piece(self, "glass_cracked" if glass_cracked else "glass", Vector2(2.0, -60.0), Vector2(34.0, 44.0), Vector2(0.5, 0.5), 0.0, Color(dim, 0.9))
+	for x in RAILS:
+		_piece(self, "window_rail", Vector2(x, -60.0), Vector2(3.0, 80.0), Vector2(0.5, 0.5), 0.0, dim)
+	# 車子一震，窗子在軌道裡跟著喀喀響。
+	var rattle := sin(_time * 47.0) * minf(shake, 1.0) * 0.5
+	_piece(self, "window_cracked" if glass_cracked else "window", window_point() + Vector2(0.0, rattle), Vector2(43.0, 48.0), Vector2(0.5, 0.5), 0.0, dim)
 	if lunchbox:
 		_piece(self, "lunchbox", LUNCH_AT, Vector2(13.0, 8.0), Vector2(0.5, 1.0))
 	# 背後：螺栓在蓋板底下，蓋板跟著橫桿掀開。
@@ -203,7 +346,8 @@ func _draw() -> void:
 		_piece(self, "shield", SHIELD_AT + Vector2(0.0, -LIFT * lift), Vector2(14.0, 52.0), Vector2(0.5, 1.0), sag, dim)
 	if not bar_gone:
 		_piece(self, "bar", BAR_PIVOT, Vector2(BAR_LENGTH, 8.0), Vector2(0.051, 0.5), bar_angle(), dim)
-	_piece(self, "scanner_broken" if scanner_gone else "scanner", arm_point(0.0), Vector2(40.0, 12.0), Vector2(0.128, 0.5), arm, dim)
+	var buzz := Vector2(sin(_time * 90.0), cos(_time * 73.0)) * 0.35 * motor
+	_piece(self, "scanner_broken" if scanner_gone else "scanner", arm_point(0.0) + buzz, Vector2(40.0, 12.0), Vector2(0.128, 0.5), arm, dim)
 
 
 static func bolt_at(index: int) -> Vector2:
