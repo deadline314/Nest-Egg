@@ -15,6 +15,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+import numpy as np
 from PIL import Image
 
 import texture_import
@@ -24,29 +25,27 @@ BOOTH = ROOT / "art/environment/scene_props/anchor_phone_booth/anchor_phone_boot
 B10 = BOOTH.with_name("anchor_phone_booth__phone_booth.png")
 OUT = ROOT / "art/environment/scene_props/ch5_call"
 HANDSET_BOX = (54, 190, 73, 237)   # 話筒在亭子貼圖裡的範圍（左邊掛著的那支；右邊是掛鉤與話機，下面是玻璃的橫框）
-DARK = 150                         # 補空位用的寬範圍：話筒、它的邊緣和落在背板上的影子，一起補掉才不留輪廓
 BODY = 36                          # 拿在手上的只有話筒本身；影子和背板都比它亮，切進來手上會多一塊方形的牆
+SPOT = (54, 190, 73, 240)          # 摘下話筒後要補的範圍，比話筒多三列：玻璃橫框上緣還留著話筒口的黑線
 HIDDEN = 6                         # 話筒口下面被玻璃的橫框擋住的幾列，照話筒口最寬的那一列補回來
 MOUTH_ROW = 44
 ROUNDED = {0: 2, 1: 1}             # 補完的下端最下面兩列，左右各收幾個像素
 
 
-def _is_handset(pixel: tuple[int, int, int, int], limit: int = DARK) -> bool:
+def _is_handset(pixel: tuple[int, int, int, int], limit: int = BODY) -> bool:
     r, g, b, a = pixel
     return a > 200 and (r * 299 + g * 587 + b * 114) // 1000 < limit
 
 
-def _lifted(image: Image.Image, booth: Image.Image, whole: bool = False) -> Image.Image:
-    """摘掉話筒的空位：話筒加外面一圈像素都補成左邊的背板，不留輪廓。image 是亭子本身或它的發光層。
-    whole：整塊都補（青色的亭子，話筒邊緣有亮光，只看深色會留下一小條）。"""
-    x0, y0, x1, y1 = HANDSET_BOX
-    out = image.copy()
-    src, dst, seen = image.load(), out.load(), booth.load()
-    for y in range(y0, y1):
-        for x in range(x0, x1):
-            if whole or any(_is_handset(seen[nx, y]) for nx in (x - 1, x, x + 1) if x0 <= nx < x1):
-                dst[x, y] = src[x0 - 1, y]
-    return out
+def _lifted(image: Image.Image) -> Image.Image:
+    """摘掉話筒的空位補成背板：每一列用左邊背板的顏色，直的筆觸接著空位上面那幾列，不會變成一條一條的橫紋。
+    image 是亭子本身或它的發光層。"""
+    x0, y0, x1, y1 = SPOT
+    out = np.asarray(image).astype(float)
+    left = out[y0:y1, x0 - 4:x0].mean(axis=1, keepdims=True)
+    above = out[y0 - 6:y0, x0:x1].mean(axis=0) / np.maximum(out[y0 - 6:y0, x0 - 4:x0].mean(axis=(0, 1)), 1.0)
+    out[y0:y1, x0:x1] = left * above
+    return Image.fromarray(out.clip(0, 255).round().astype(np.uint8))
 
 
 def build(booth: Image.Image) -> tuple[Image.Image, Image.Image]:
@@ -60,21 +59,21 @@ def build(booth: Image.Image) -> tuple[Image.Image, Image.Image]:
     pixels = handset.load()
     for y in range(handset.height):
         # 從中線往兩側連著的才是話筒，旁邊零星的深色是影子
-        dark = "".join("x" if _is_handset(pixels[x, y], BODY) else " " for x in range(handset.width))
+        dark = "".join("x" if _is_handset(pixels[x, y]) else " " for x in range(handset.width))
         middle = handset.width // 2
         body = list(range(len(dark[:middle].rstrip("x")), middle + len(dark[middle:].split(" ")[0]))) if dark[middle] == "x" else []
         cut = ROUNDED.get(handset.height - 1 - y, 0)
         for x in range(handset.width):
             if x not in body[cut:len(body) - cut]:
                 pixels[x, y] = (0, 0, 0, 0)
-    return handset, _lifted(booth, booth)
+    return handset, _lifted(booth)
 
 
-def _save_off_hook(source: Path, booth: Image.Image, off_hook: Image.Image, name: str, whole: bool = False) -> None:
+def _save_off_hook(source: Path, booth: Image.Image, off_hook: Image.Image, name: str) -> None:
     """亭子的窗光（發光層）也要有摘下話筒的一張，不然一拿起話筒窗子就暗下來。"""
     off_hook.save(OUT / f"ch5_call__{name}.png")
     glow = Image.open(source.with_name(source.stem + "_glow.png")).convert("RGBA").resize(booth.size, Image.LANCZOS)
-    _lifted(glow, booth, whole).save(OUT / f"ch5_call__{name}_glow.png")
+    _lifted(glow).save(OUT / f"ch5_call__{name}_glow.png")
 
 
 def main() -> int:
@@ -91,7 +90,7 @@ def main() -> int:
     _save_off_hook(BOOTH, booth, off_hook, "booth_off_hook")
     if B10.exists():
         other = Image.open(B10).convert("RGBA")
-        _save_off_hook(B10, other, _lifted(other, other, whole=True), "b10_off_hook", whole=True)
+        _save_off_hook(B10, other, _lifted(other), "b10_off_hook")
     print(f"wrote handset {handset.getbbox()} and off-hook booth to {OUT.relative_to(ROOT).as_posix()}")
     return 0
 

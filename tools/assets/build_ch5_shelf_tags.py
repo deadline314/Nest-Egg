@@ -1,14 +1,13 @@
 """Draw the hanging shelf tags Rin turns over in the chapter five opening (ST-71 CH5-1).
 
 Old K's tags are paper tags tied to the shelf edge with string. Three faces, all wordless so there is nothing to
-translate: the back (plain paper, how they hang), a written front (printed grid lines with his handwriting across
-them) and a blank front (the printed grid only, the handwriting gone: the chapter's "blank label").
+translate: the back (plain paper, how they hang), a written front (printed grid lines with plain ink strokes for his
+handwriting) and a blank front (the printed grid only, the handwriting gone: the chapter's "blank label").
 
 Usage: python tools/assets/build_ch5_shelf_tags.py
 """
 from __future__ import annotations
 
-import random
 import sys
 from pathlib import Path
 
@@ -27,6 +26,7 @@ STRING = (150, 128, 96, 255)
 GRID = (150, 140, 118, 255)
 INK = (40, 36, 44, 255)
 GRID_ROWS = (56, 70, 84, 98)
+WRITING = (((16, 27), (31, 46)), ((16, 38),), ((16, 22), (26, 42)))   # x from, x to of each stroke, one entry per row
 
 
 def _tag(face: tuple[int, int, int, int]) -> Image.Image:
@@ -46,19 +46,12 @@ def _grid(image: Image.Image) -> None:
         draw.line([(TAG[0] + 6, y), (TAG[2] - 6, y)], fill=GRID, width=1)
 
 
-def _handwriting(image: Image.Image, seed: int) -> None:
-    """Scribbled strokes sitting on the grid rows: reads as handwriting at game size, no real characters."""
+def _handwriting(image: Image.Image) -> None:
+    """Plain ink strokes above the grid rows. Jagged scribbles read as broken letters when enlarged (BG-139)."""
     draw = ImageDraw.Draw(image)
-    rng = random.Random(seed)
-    for row in GRID_ROWS[:3]:
-        x = TAG[0] + 8
-        end = TAG[2] - rng.randint(8, 18)
-        while x < end:
-            w = rng.randint(4, 8)
-            top = row - rng.randint(6, 10)
-            points = [(x, row - 1), (x + w * 0.3, top), (x + w * 0.6, row - 2), (x + w, top + rng.randint(0, 4))]
-            draw.line(points, fill=INK, width=2, joint="curve")
-            x += w + rng.randint(1, 3)
+    for row, strokes in zip(GRID_ROWS, WRITING):
+        for x0, x1 in strokes:
+            draw.line([(x0, row - 5), (x1, row - 5)], fill=INK, width=3)
 
 
 def main() -> int:
@@ -66,7 +59,7 @@ def main() -> int:
     back = _tag(BACK)
     written = _tag(PAPER)
     _grid(written)
-    _handwriting(written, 417)
+    _handwriting(written)
     blank = _tag(PAPER)
     _grid(blank)
     for name, image in (("back", back), ("written", written), ("blank", blank)):

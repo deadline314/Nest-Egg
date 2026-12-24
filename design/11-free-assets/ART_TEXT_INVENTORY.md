@@ -8,6 +8,8 @@
 
 第五輪起改用固定倍率（做法見 ART_TEXT.md 的「讀圖的倍率」），登記檔每一列記著有沒有這樣讀過。**沒有這樣讀過的列，「沒有字」「只有線條」還不能當真**；張數由 `python tools/assets/text_review.py` 印出，每一輪往下減，這張票結束時必須是零。
 
+BG-152 把「線條」的標準改嚴：登記成線條的 175 張全部重讀，歪扭或糊成一團的筆劃換成直的橫線或圖案，儀表與鐘面上糊掉的數字換成刻度。沒有用到的圖不重畫，見第五節。
+
 沒列在這裡的圖登記為沒有字：人物立繪與其他角色部件、敵人、建築立面、地形材質、遠景天空、武器彈藥、道具圖示、小遊戲物件、程式圖示。
 
 ## 一、要修，依建議順序
@@ -119,7 +121,7 @@
 | `art/environment/scene_props/night_harbor/night_harbor__mooring_bollards.png` | 水泥座殘字 |
 | `art/environment/scene_props/nursing_ward/nursing_ward__sunday_calendar.png` | 星期假英文、日期亂跳、紅圈裡是「驚」 |
 | `art/environment/scene_props/radio_workbench/radio_workbench__parts_drawers.png` | 抽屜標籤多半拼錯 |
-| `art/environment/scene_props/radio_workbench/radio_workbench__radio_shelf.png` | 小收音機上一排假字母 |
+| `art/environment/scene_props/radio_workbench/radio_workbench__radio_shelf.png` | 線條 |
 | `art/environment/scene_props/radio_workbench/radio_workbench__wire_spool_rack.png` | 掛單約 12 行假字 |
 | `art/environment/scene_props/recording_booth/recording_booth__name_wall.png` | 一百多張名條全是假字，且同樣幾個字重複 |
 | `art/environment/scene_props/revival_room/revival_room__restore_control_panel.png` | 滑桿上方與小牌子的假字 |
@@ -429,6 +431,12 @@
 | `art/environment/scene_props/mezzanine/mezzanine__service_door.png` | 「夾層維修 非工作人員 禁止進入」對；門上綠燈牌像缺筆的「5」 | 假字，沒有用到 |
 | `art/environment/scene_props/nightmare_arena/nightmare_arena__crooked_tree.png` | 樹上掛的紙條寫滿假字 | 假字，沒有用到 |
 | `art/environment/scene_props/school_terminal/school_terminal__child_umbrella_pegs.png` | 傘上名牌的假字 | 假字，沒有用到 |
+| `art/environment/scenes/ali_kitchen.webp` | 牆上紙張 | 歪扭的筆劃沒重畫，沒有用到 |
+| `art/environment/scenes/basement.webp` | 告示板便條 | 歪扭的筆劃沒重畫，沒有用到 |
+| `art/environment/scenes/control_room.webp` | 螢幕、燈號 | 歪扭的筆劃沒重畫，沒有用到 |
+| `art/environment/scenes/market_rent_window.webp` | 牆上公告 | 歪扭的筆劃沒重畫，沒有用到 |
+| `art/environment/scenes/recording_booth.webp` | 標示線 | 歪扭的筆劃沒重畫，沒有用到 |
+| `art/environment/scenes/school_terminal.webp` | 海報 | 歪扭的筆劃沒重畫，沒有用到 |
 | `art/environment/scenes/dawn_noodle_stall.webp` | 招牌假字 | 假字，沒有用到 |
 | `art/environment/scenes/dock_warehouse.webp` | 貨櫃上的假字 | 假字，沒有用到 |
 | `art/environment/scenes/flood_street.webp` | 兩側約 10 塊招牌假字 | 假字，沒有用到 |

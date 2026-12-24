@@ -173,14 +173,14 @@ def pen(points: np.ndarray, width: float, shape: tuple[int, int]) -> np.ndarray:
 
 
 def strokes(picture: np.ndarray, step: dict) -> np.ndarray:
-    """清乾淨之後變空的紙：照原來的行，補上不成字的淡線。lines 是每一段的起訖點，直的、斜的都可以；width 是粗細，strength 是濃淡，wave 是起伏的幅度。"""
-    options = {"width": 1.0, "strength": 0.5, "wave": 0.4, **step["strokes"]}
+    """清乾淨之後變空的紙：照原來的行，補上不成字的淡線。lines 是每一段的起訖點，直的、斜的都可以；width 是粗細，strength 是濃淡，wave 是起伏的幅度（預設 0：直線，有起伏的線縮小看像糊掉的字）。"""
+    options = {"width": 1.0, "strength": 0.5, "wave": 0.0, **step["strokes"]}
     soft = np.zeros(picture.shape[:2], np.float32)
     for x0, y0, x1, y1 in options["lines"]:
         length = float(np.hypot(x1 - x0, y1 - y0))
         if length < 1.0:
             raise SystemExit(f"[text_cleanup] {step['name']}: line {[x0, y0, x1, y1]} has no length")
-        along = np.arange(0.0, length + 0.5, 0.5)
+        along = np.arange(0.0, length + 0.5, 0.5) if options["wave"] else np.array([0.0, length])
         wave = (np.sin(along * 0.83 + x0) + 0.7 * np.sin(along * 1.47 + y0) + 0.8 * np.sin(along * 0.31 + x1)) * options["wave"]
         ux, uy = (x1 - x0) / length, (y1 - y0) / length
         points = np.stack([x0 + ux * along - uy * wave, y0 + uy * along + ux * wave], axis=1)
@@ -228,11 +228,8 @@ def scribble(picture: np.ndarray, step: dict) -> np.ndarray:
         ys, xs = np.nonzero((labels == i) & (ink > 0))
         shade = np.percentile(rgb[ys, xs], 75 if options["light"] else 25, axis=0)
         x0, x1, middle, height = xs.min(), xs.max(), (ys.min() + ys.max()) / 2.0, ys.max() - ys.min() + 1
-        spine = [ys[np.abs(xs - x) <= 6].mean() if (np.abs(xs - x) <= 6).any() else middle for x in np.arange(x0, x1 + 1)]
-        spine = cv2.blur(np.array(spine, np.float32).reshape(1, -1), (15, 1), borderType=cv2.BORDER_REPLICATE).ravel()
-        along = np.arange(x1 - x0 + 1)
-        wave = (np.sin(along * 0.83 + x0) + 0.7 * np.sin(along * 1.47 + ys.min()) + 0.8 * np.sin(along * 0.31 + x1)) * min(height * 0.045, 0.45)
-        points = np.stack([np.arange(x0, x1 + 1) + 0.5, spine + wave + 0.5], axis=1)
+        tilt, middle = np.polyfit(xs, ys, 1) if x1 - x0 > 2 * height else (0.0, middle)  # 跟著紙的斜度，畫成一條直線
+        points = np.array([[x, tilt * x + middle + 0.5] for x in (x0 + 0.5, x1 + 0.5)], np.float32)
         stroke = pen(points, height * 0.12, area.shape)
         new = stroke > soft
         soft[new], colour[new] = stroke[new], shade
