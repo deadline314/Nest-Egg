@@ -241,7 +241,7 @@ func _lights_out() -> void:
 	goods.clear()
 	_unfinished = null
 	EventBus.lighting_override_requested.emit(DARK, DARK_PROFILE, 0.35)
-	Sfx.play(&"power_down", -2.0, 0.0, 2)
+	Sfx.play(&"gate_power_down", 0.0, 0.0, 2)
 	Feel.play(&"boss_phase_shift")
 
 

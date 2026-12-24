@@ -937,14 +937,14 @@
   "en": "Loader",
   "note": "NE-609"
  },
- "我們那班有一個人，看到東西做一半就受不了。": {
-  "ja": "うちの班に一人、やりかけのものを見ると我慢できない人がいるんだよ。",
-  "en": "There's somebody on our shift who can't stand to see a job left half done.",
+ "上次我剩半箱沒搬，想說明天再弄就好。": {
+  "ja": "この前、箱を半分だけ残してさ、明日やればいいやと思ったんだよ。",
+  "en": "Last time I left half a crate. I figured I'd get to it tomorrow.",
   "note": "NE-609"
  },
- "上次我剩半箱還沒搬，她都走到門口了，又自己跑回來弄。": {
-  "ja": "この前、箱を半分残しといたらさ、もう出口まで行ってたのに、わざわざ戻ってきて片づけたんだ。",
-  "en": "Last time I had half a crate left. She was already at the door, and she came all the way back to finish it.",
+ "結果我們隊長都下班了，半夜又自己跑回來把它弄完。": {
+  "ja": "そしたら隊長、もう上がってたのに、夜中に一人で戻ってきて片付けてた。",
+  "en": "Our captain was already off shift. She came back in the middle of the night and finished it herself.",
   "note": "NE-609"
  },
  "那不是很好嗎？有人幫你做完。": {
@@ -967,54 +967,59 @@
   "en": "The shelves have been cut off partway along. The cut is perfectly flat, and only the last section is still standing.",
   "note": "NE-609"
  },
- "地上有一排腳印走到門口，又走回來。": {
-  "ja": "床の足跡が、出口まで行って、また戻ってきている。",
-  "en": "A line of footprints goes to the door and then comes back.",
+ "地上的腳印走到門口，又走回貨架前面，來回好幾趟。": {
+  "ja": "床の足跡は出口まで行っては棚の前へ戻り、何度も往復している。",
+  "en": "The footprints go to the door and back to the shelf, over and over.",
   "note": "NE-609"
  },
- "……都要走了，還回來看它。": {
-  "ja": "……帰るところだったのに、わざわざ見に戻ったんだ。",
-  "en": "...They were on their way out, and they still came back to look at it.",
+ "前面都切得好整齊，這邊怎麼只剩一半？": {
+  "ja": "ほかはきれいに切ってあるのに、なんでここだけ半分残ってるんだ。",
+  "en": "The rest is cut so clean. Why is there still half of this one?",
   "note": "NE-609"
  },
- "抄了三遍的點貨單": {
-  "ja": "三回書き写した点検表",
-  "en": "Checklist, Copied Three Times",
+ "劃掉三次的點貨單": {
+  "ja": "三回消された点検票",
+  "en": "Tally Sheet, Crossed Out Three Times",
   "note": "NE-609"
  },
- "同一張單子抄了三遍，前兩遍都劃掉了。": {
-  "ja": "同じ表を三回書き写してある。初めの二回は線で消してある。",
-  "en": "The same list, copied three times. The first two are crossed out.",
+ "同一行寫了三次，也劃掉了三次。": {
+  "ja": "同じ行が三回書かれ、三回とも消してある。",
+  "en": "The same line written three times and crossed out three times.",
   "note": "NE-609"
  },
- "第一遍少抄一行，整張劃掉。第二遍寫到一半，也劃掉。第三遍每一行都打了勾。最下面寫著：線裡面的都算，不用問是誰的。": {
-  "ja": "一回目は一行抜けていて、全部消してある。二回目は途中まで書いて、これも消してある。三回目はどの行にも印がついている。一番下に「線の中の物は全部入れる。誰の物かは聞かなくていい」とある。",
-  "en": "The first copy missed a line, so the whole page is crossed out. The second stops halfway and is crossed out, too. On the third, every line is checked. At the bottom it says, \"Everything inside the line counts. No need to ask whose it is.\"",
+ "三號貨架已經清完。（這行劃掉了）三號貨架已經清完。（這行劃掉了）三號貨架已經清完。（這行劃掉了）最後一格擦過好多遍，紙都快破了。最下面寫著：線裡面的都算，不用問是誰的。": {
+  "ja": "三番棚、片付け完了。（線で消してある）三番棚、片付け完了。（線で消してある）三番棚、片付け完了。（線で消してある）最後の欄は何度も消した跡があり、紙が破れかけている。いちばん下に「線の中のものは全部。誰の物かは聞かなくていい」とある。",
+  "en": "Shelf 3, cleared. (crossed out) Shelf 3, cleared. (crossed out) Shelf 3, cleared. (crossed out) The last box has been erased so often the paper is nearly worn through. At the bottom: \"Everything inside the wire counts. No need to ask whose it is.\"",
   "note": "NE-609"
  },
- "同一張單子，抄了三遍……": {
-  "ja": "同じ紙を、三回も書き写してる……",
-  "en": "They copied the same list three times...",
+ "所以到底是清完了沒？": {
+  "ja": "で、結局片付いたのか？",
+  "en": "So did it get cleared or not?",
   "note": "NE-609"
  },
- "……還剩一截。": {
-  "ja": "……まだ、ひと切れ残っている。",
-  "en": "...There's still one piece left.",
+ "那邊還有一半沒清完。": {
+  "ja": "あちらがまだ半分残っています。",
+  "en": "Half of that still isn't cleared.",
   "note": "NE-609"
  },
- "小鬼，先坐一下。帳本又不會長腳。": {
-  "ja": "お嬢、ちょっと座りな。帳簿は逃げやしないよ。",
-  "en": "Sit down a minute, kid. The ledger isn't going anywhere.",
+ "小鬼，妳先坐一下，喘口氣再上去。": {
+  "ja": "お嬢、ちょっと座りな。ひと息ついてから上がればいい。",
+  "en": "Sit down a minute, kid. Catch your breath before you go up.",
   "note": "NE-609"
  },
- "棠以前切蘿蔔也是這樣，剩一小塊她就睡不著。": {
-  "ja": "棠も昔、大根を切るときはそうだったよ。ひとかけでも残ると、眠れないんだ。",
-  "en": "Linden used to be like that when she cut radishes. If one little piece was left, she couldn't sleep.",
+ "棠以前切蘿蔔，剩一小塊沒切完，她半夜還會爬起來切。": {
+  "ja": "棠は昔、大根をひとかけ切り残すと、夜中に起きてまで切ってたよ。",
+  "en": "Linden used to leave one little piece of radish uncut, then get up in the middle of the night to finish it.",
   "note": "NE-609"
  },
- "妳先坐下來，把鞋子裡的水倒掉。我在這裡。": {
-  "ja": "まず座って、靴の水を出しなよ。僕はここにいるから。",
-  "en": "Sit down first and pour the water out of your shoes. I'm right here.",
+ "妳先坐一下，不要急著站起來。": {
+  "ja": "まず座って。急いで立たなくていいから。",
+  "en": "Sit down first. Don't rush to get up.",
+  "note": "NE-609"
+ },
+ "鷺姐早上傳了一句話給我，只打到一半。……我本來想等她回來再問的。": {
+  "ja": "鷺さんが今朝くれたメッセージ、途中で切れてるんだ。……帰ってきたら聞こうと思ってた。",
+  "en": "Egret sent me a message this morning. It stops halfway. ...I was going to ask her when she got back.",
   "note": "NE-609"
  },
  "……嗯。": {

@@ -770,14 +770,14 @@
  },
  "ch4_recount_list": {
   "ja": {
-   "display_name": "三回書き写した点検表",
-   "description": "同じ表を三回書き写してある。初めの二回は線で消してある。",
-   "body": "一回目は一行抜けていて、全部消してある。二回目は途中まで書いて、これも消してある。三回目はどの行にも印がついている。一番下に「線の中の物は全部入れる。誰の物かは聞かなくていい」とある。"
+   "display_name": "三回消された点検票",
+   "description": "同じ行が三回書かれ、三回とも消してある。",
+   "body": "三番棚、片付け完了。（線で消してある）三番棚、片付け完了。（線で消してある）三番棚、片付け完了。（線で消してある）最後の欄は何度も消した跡があり、紙が破れかけている。いちばん下に「線の中のものは全部。誰の物かは聞かなくていい」とある。"
   },
   "en": {
-   "display_name": "Checklist, Copied Three Times",
-   "description": "The same list, copied three times. The first two are crossed out.",
-   "body": "The first copy missed a line, so the whole page is crossed out. The second stops halfway and is crossed out, too. On the third, every line is checked. At the bottom it says, \"Everything inside the line counts. No need to ask whose it is.\""
+   "display_name": "Tally Sheet, Crossed Out Three Times",
+   "description": "The same line written three times and crossed out three times.",
+   "body": "Shelf 3, cleared. (crossed out) Shelf 3, cleared. (crossed out) Shelf 3, cleared. (crossed out) The last box has been erased so often the paper is nearly worn through. At the bottom: \"Everything inside the wire counts. No need to ask whose it is.\""
   }
  },
  "ch4_ward_list": {

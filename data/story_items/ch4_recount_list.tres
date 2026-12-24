@@ -5,13 +5,13 @@
 [resource]
 script = ExtResource("1_script")
 id = &"ch4_recount_list"
-display_name = "抄了三遍的點貨單"
-description = "同一張單子抄了三遍，前兩遍都劃掉了。"
+display_name = "劃掉三次的點貨單"
+description = "同一行寫了三次，也劃掉了三次。"
 color = Color(0.78, 0.86, 0.92, 1.0)
 category = 0
 order = 405
 chapter = &"ch4_hollow"
-body = "第一遍少抄一行，整張劃掉。第二遍寫到一半，也劃掉。第三遍每一行都打了勾。最下面寫著：線裡面的都算，不用問是誰的。"
+body = "三號貨架已經清完。（這行劃掉了）三號貨架已經清完。（這行劃掉了）三號貨架已經清完。（這行劃掉了）最後一格擦過好多遍，紙都快破了。最下面寫著：線裡面的都算，不用問是誰的。"
 trigger = 3
 source_actor = &"ch4_recount_list"
 icon = "doc_stub"
