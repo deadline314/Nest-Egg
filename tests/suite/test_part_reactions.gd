@@ -27,6 +27,7 @@ func run() -> void:
 	await _test_cash_kept()
 	await _test_chain()
 	await _test_cart()
+	await _test_cart_spares_owner()
 	await _test_shot_through()
 	await _test_rotor()
 	await _test_shock_reaches_the_pack()
@@ -521,6 +522,32 @@ func _test_cart() -> void:
 	check(not is_instance_valid(grunt) or grunt.is_dying() or grunt.health.current < life, "it runs down whoever is in the way")
 	await physics_frames(240)
 	check(escort.reaction == null and absf(cart.velocity.x) < 1.0, "in the end it stands still and he fights on")
+	await end_level(level)
+
+
+## 車往主人那邊滑，也不會把他自己撞飛。
+func _test_cart_spares_owner() -> void:
+	await open_level(4.0)
+	var escort := spawn("res://data/enemies/ch2_escort.tres", 34.0)
+	escort.facing = 1
+	await physics_frames(10)
+	var cart: HandCart = escort.get(&"cart")
+	check(cart != null, "his handcart stands next to him")
+	if cart == null:
+		await end_level(level)
+		return
+	escort.global_position.x = cart.global_position.x - 50.0
+	var unhurt := escort.health.current
+	var info := hit(1, true, cart.global_position + Vector2(60.0, -8.0))
+	info.contact_point = cart.brake_point()
+	info.knockback = Vector2(-100.0, 0.0)
+	cart._hurtbox.receive(info)
+	var thrown := false
+	for i in 60:
+		await physics_frames(1)
+		thrown = thrown or escort._flight.active
+	check(cart.rolling and cart.global_position.x < escort.global_position.x + 20.0, "the cart rolls to where he stands")
+	check(not thrown and escort.health.current == unhurt, "his own cart does not run him down")
 	await end_level(level)
 
 

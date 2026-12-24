@@ -37,6 +37,7 @@ func run() -> void:
 	check(Progression.buy_upgrade(_weapon, Progression.find_upgrade(_weapon.charged.upgrade)), "重彈可以買")
 	await _test_hold_and_release()
 	await _test_cancels()
+	await _test_weaker_push()
 	await _test_wall()
 	await _test_corpse_by_wall()
 	await _test_pallets()
@@ -145,9 +146,25 @@ func _test_cancels() -> void:
 		check(_ammo() == 5, "%s 不扣重彈的子彈（剩 %d 發）" % [how, _ammo()])
 
 
+## 被重彈轟飛的人，再被後面較弱的一撞不會慢下來。
+func _test_weaker_push() -> void:
+	await _reset(136.0)
+	var enemy := _spawn("grunt", 230.0, TOUGH)
+	await physics_frames(2)
+	enemy._take_launch(_launch_hit())
+	await physics_frames(3)
+	var speed := enemy.velocity.x
+	var weak := _launch_hit()
+	weak.launch.speed = 170.0
+	enemy._take_launch(weak)
+	check(enemy._flight.active and enemy.velocity.x == speed and speed > 300.0, "較弱的一撞不讓他慢下來（%.0f → %.0f）" % [speed, enemy.velocity.x])
+	enemy.queue_free()
+
+
 func _test_wall() -> void:
 	await _reset(BLOCK_X - 160.0)
 	var enemy := _spawn("ch2_escort", BLOCK_X - 80.0, TOUGH)
+	enemy.set(&"_cart_tried", true)  # 不放推車：第一槍可能打鬆它，他彎腰去抓，重彈就從頭上飛過（推車由 PartReactionSuite 檢查）
 	await _hold(1.3)
 	var slammed := false
 	for i in 60:

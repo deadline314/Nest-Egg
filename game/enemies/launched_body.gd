@@ -48,6 +48,12 @@ static func can_throw(data: EnemyData) -> bool:
 
 ## power 是相對於 LaunchData.speed 的力道（被撞到的人比直接被打中的飛得慢）。
 func begin(launch: LaunchData, direction: Vector2, power := 1.0) -> void:
+	var way := direction.normalized() if direction.length_squared() > 0.0001 else Vector2(-_body.facing, 0.0)
+	if absf(way.x) < MIN_ACROSS:
+		way.x = MIN_ACROSS * (signf(way.x) if way.x != 0.0 else -float(_body.facing))
+	# 已經往同一邊飛得更快的人，被後面較弱的一撞（追上來的推車）不會慢下來。
+	if active and _body.velocity.x * signf(way.x) >= absf(way.x) * launch.speed * power:
+		return
 	_launch = launch
 	if not active:
 		origin = _body.global_position
@@ -57,9 +63,6 @@ func begin(launch: LaunchData, direction: Vector2, power := 1.0) -> void:
 	_slammed = false
 	_top = _body.global_position.y
 	_pose_time = 0.0
-	var way := direction.normalized() if direction.length_squared() > 0.0001 else Vector2(-_body.facing, 0.0)
-	if absf(way.x) < MIN_ACROSS:
-		way.x = MIN_ACROSS * (signf(way.x) if way.x != 0.0 else -float(_body.facing))
 	_pose = &"thrown.back" if way.x * _body.facing < 0.0 else &"thrown.front"
 	_body.velocity = Vector2(way.x, way.y * 0.5) * launch.speed * power
 	if _body.data.uses_gravity:

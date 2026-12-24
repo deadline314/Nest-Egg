@@ -35,7 +35,7 @@ var _hurtbox := Hurtbox.new()
 var _ram := ContactHitbox.new()
 var _shake := 0.0
 var _held := false
-var _beside: Array[Hurtbox] = []  # 煞車斷的時候就站在車邊的人，車不撞他
+var _beside: Array[Hurtbox] = []  # 車的主人，和煞車斷的時候就站在車邊的人：車不撞他們
 
 
 ## 在 beside 前方找一塊放得下的平地停車；沒有地方就不放，回傳 null。
@@ -46,6 +46,7 @@ static func park(beside: Enemy) -> HandCart:
 		if _fits(space, at):
 			var cart := HandCart.new()
 			cart.side = way
+			cart._beside.append(beside.hurtbox)
 			cart.position = (beside.get_parent() as Node2D).to_local(at) if beside.get_parent() is Node2D else at
 			return cart
 	return null
