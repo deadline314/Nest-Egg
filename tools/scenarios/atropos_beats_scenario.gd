@@ -31,6 +31,7 @@ func run() -> void:
 		GameState.set_flag(StringName(BossBeat.SAW % ["atropos", BossPattern.DEFAULT_SET, 1]))
 	boss.global_position.x = 1130.0
 	player.teleport_to(Vector2(960.0, 320.0))
+	Input.action_press(&"aim_right")   # 她面對頭目，不然會照著滑鼠停的地方背對過去
 	boss.call(&"_wake")
 	await _record("idle", boss, 2.4)
 	EnemyEntrance.enabled = true
@@ -39,5 +40,6 @@ func run() -> void:
 	GameState.set_flag(AtroposBoss.MIDPOINT, true)
 	GameState.set_flag(AtroposBoss.DEPARTED, true)
 	await _record("dark", boss, 0.0)
+	Input.action_release(&"aim_right")
 	Story.auto_skip = false
 	await finish()
