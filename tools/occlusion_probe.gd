@@ -358,6 +358,7 @@ func _capture_beat(player: CutscenePlayer, scene_id: String, index: int, kind: S
 		overlay.free()
 	var frame := await IdPass.frame(viewport)
 	var pass_ := IdPass.new()
+	player._dialogue.modulate.a = 0.0  # 量到一半下一句台詞可能跳出來（show_line 會自己顯示），不能蓋掉演員
 	# 只留舞台：對話、黑邊、淡入淡出、其他畫布層都藏起來。
 	for child in player._root.get_children():
 		if child != player._stage_holder:
@@ -437,6 +438,7 @@ func _capture_beat(player: CutscenePlayer, scene_id: String, index: int, kind: S
 	for actor in actors:
 		actor.visible = true
 	pass_.restore()
+	player._dialogue.modulate.a = 1.0
 	Engine.time_scale = TRAVEL_SCALE
 	var name := "%s-s%02d" % [scene_id, index]
 	for record in beat:

@@ -207,16 +207,6 @@
   {
    "scene": "ch2_t_s13_fall",
    "actor": "rin",
-   "code": "contact_gap",
-   "step": 56,
-   "occluder": "自己的地面線",
-   "reason": "NE-531：凜跪在鷺頭側、鷺說話的那一步，量測當下兩個人的下緣同時少了一截；畫面上膝蓋最低點 y=462、地面線 462.5，膝蓋貼地，前後各步量到的也貼地。",
-   "ticket": "NE-531",
-   "fingerprint": "3fe71e8178da"
-  },
-  {
-   "scene": "ch2_t_s13_fall",
-   "actor": "rin",
    "code": "limb_cut",
    "occluder": "id=transport_cot",
    "reason": "NE-501：擔架放低到地上的那一下橫過站在後面的凜的小腿（同上，她離鏡頭比擔架遠）。",
