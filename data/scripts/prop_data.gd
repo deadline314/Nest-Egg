@@ -105,7 +105,7 @@ const DRIP_HEIGHT_MAX := 8.0
 ## 裝飾分類（預覽與檢查用）。
 @export var category: StringName = &"street"
 ## 打起來會怎樣（BG-146，PropImpact）：light 打得壞、bell 引得到人、power 通電、puddle 導電的積水、water 水管漏水、steam 噴蒸汽、hang 射斷掉下來、
-## glass／wood／box／paper／metal／stone 掉碎塊破洞、arc 跳電、cloth 凹一下再彈回來、swing 吊著的晃、screen 螢幕花掉（BG-151）。可以寫好幾種；每一種的樣子在 data/environment/prop_impacts.json。
+## glass／wood／box／paper／metal／stone／sand 掉碎塊破洞、arc 跳電、cloth 凹一下再彈回來、swing 吊著的晃、screen 螢幕花掉（BG-151）。可以寫好幾種；每一種的樣子在 data/environment/prop_impacts.json。
 @export var impacts: PackedStringArray = PackedStringArray()
 ## 露在外面會跳電的那一點（impacts 有 arc；貼圖 0～1 的位置），例如避雷針的尖端。
 @export var arc_from: Vector2 = Vector2(0.5, 0.0)

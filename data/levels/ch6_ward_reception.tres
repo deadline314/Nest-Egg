@@ -87,4 +87,5 @@ environment = ExtResource("8_ch6_ward_reception")
 layout_path = "res://data/levels/ch6_ward_reception_map.json"
 lighting_zones = Array[ExtResource("6_lighting_zone")]([SubResource("Resource_5")])
 story_triggers = PackedStringArray()
+scenery_reacts = true
 death_credit_cap = 250

@@ -55,4 +55,5 @@ environment = ExtResource("12_ch6_recording_booth")
 layout_path = "res://data/levels/ch6_recording_booth_map.json"
 lighting_zones = Array[ExtResource("10_lighting_zone")]([SubResource("Resource_1")])
 story_triggers = PackedStringArray()
+scenery_reacts = true
 death_credit_cap = 250

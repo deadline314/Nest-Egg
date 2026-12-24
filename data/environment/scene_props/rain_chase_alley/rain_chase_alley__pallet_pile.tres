@@ -10,3 +10,4 @@ texture = "res://art/environment/scene_props/rain_chase_alley/rain_chase_alley__
 size = Vector2(43.2, 36)
 category = &"scene"
 impacts = PackedStringArray("wood")
+nudge = 0.6

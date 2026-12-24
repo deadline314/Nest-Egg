@@ -92,7 +92,7 @@ def main():
     kit.write_design(areas)
     for room in areas:
         room.grid.write(room.id, (kit.LEVEL_DIR, f"ch5_{room.id}_map.json"), kit._map_extra(room))
-        kit.write_level(room, show_card=room.id == "pawnshop",
+        kit.write_level(room, show_card=room.id == "pawnshop", scenery_reacts="true",   # 擺設打了有反應（BG-124）
                         lamp_search=LAMP_SEARCH if room.id == "pawnshop" else "",
                         **(JACKET_TAKEN if room.id == "back_alley" else {}), **stair.options(room.id))
 

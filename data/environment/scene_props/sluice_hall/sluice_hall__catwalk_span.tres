@@ -9,3 +9,4 @@ display_name = "檢修走道直段"
 texture = "res://data/environment/atlases/ch6_overpass_span.tres"
 size = Vector2(72, 48)
 category = &"scene"
+impacts = PackedStringArray("metal")

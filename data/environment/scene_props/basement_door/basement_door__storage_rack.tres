@@ -7,5 +7,6 @@ script = ExtResource("1_prop")
 id = &"basement_door__storage_rack"
 display_name = "鐵架雜物"
 texture = "res://art/environment/scene_props/basement_door/basement_door__storage_rack.png"
-size = Vector2(27.3, 45)
+size = Vector2(37, 61)
 category = &"scene"
+impacts = PackedStringArray("metal")

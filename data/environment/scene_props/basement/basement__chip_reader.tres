@@ -10,5 +10,5 @@ texture = "res://art/environment/scene_props/basement/basement__chip_reader.png"
 flicker = 0.1
 glow_scan = 0.2
 has_glow = true
-size = Vector2(20.7, 21)
+size = Vector2(13.8, 14)
 category = &"scene"

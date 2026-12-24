@@ -89,4 +89,5 @@ layout_path = "res://data/levels/ch6_rain_chase_alley_map.json"
 lighting_zones = Array[ExtResource("5_lighting_zone")]([SubResource("Resource_4")])
 traversal_trial = ExtResource("8_ch6_rain_time_trial")
 story_triggers = PackedStringArray()
+scenery_reacts = true
 death_credit_cap = 250

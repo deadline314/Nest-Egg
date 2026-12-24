@@ -102,7 +102,6 @@
   "m": 1.27,
   "kind": "reacts",
   "why": "試槍的擋彈牆",
-  "todo": "子彈打到會噴沙",
   "who": "老K自己堆的沙袋",
   "use": "擋住子彈，不讓它打穿後牆",
   "made_of": ["cloth", "stone"]
@@ -119,7 +118,9 @@
   "m": 2.2,
   "kind": "moves",
   "why": "錨點電話，玩家在這裡復活",
-  "made_of": ["glass", "power"]
+  "made_of": ["glass", "power"],
+  "who": "醫院留給家屬用的",
+  "use": "打電話回家"
  },
  "pawnshop_front__fare_jar": {
   "m": 0.29,
@@ -347,7 +348,9 @@
   "m": 1.41,
   "kind": "still",
   "why": "閘門上方的檢修走道",
-  "made_of": ["metal"]
+  "made_of": ["metal"],
+  "who": "水利局",
+  "use": "沿著高處巡水閘"
  },
  "anchor_phone_booth__leaning_bicycle": {
   "m": 0.97,
@@ -418,7 +421,6 @@
   "m": 1.32,
   "kind": "reacts",
   "why": "賣報紙的架子",
-  "todo": "報紙邊會被帶起來",
   "who": "巷口賣報的人",
   "use": "晚上蓋塑膠布，明早接著賣",
   "made_of": ["paper", "metal"]
@@ -427,7 +429,9 @@
   "m": 2.99,
   "kind": "moves",
   "why": "路燈，快壞了",
-  "made_of": ["power", "metal"]
+  "made_of": ["power", "metal"],
+  "who": "市政府，壞了沒人修",
+  "use": "照著路口，讓人看得到腳下"
  },
  "revival_lounge__jukebox": {
   "m": 1.41,
@@ -589,7 +593,6 @@
   "m": 1.7,
   "kind": "reacts",
   "why": "廣場的公告欄",
-  "later": true,
   "made_of": ["paper"],
   "who": "廣場的管理員",
   "use": "貼給排隊的人看"
@@ -638,7 +641,6 @@
   "m": 2.0,
   "kind": "used",
   "why": "病床的隔簾",
-  "later": true,
   "made_of": ["cloth"],
   "who": "護理師",
   "use": "換藥時拉上",
@@ -656,21 +658,25 @@
   "m": 0.35,
   "kind": "moves",
   "why": "地下室樓梯口的燈",
-  "later": true,
-  "made_of": ["power", "hanging"]
+  "made_of": ["power", "hanging"],
+  "who": "房東裝的",
+  "use": "樓梯和後門的燈，外面罩鐵籠怕撞破"
  },
  "basement__notebook_desk": {
   "m": 1.35,
   "kind": "moves",
   "why": "老K在地下室寫字的桌子",
-  "later": true,
-  "made_of": ["wood", "paper"]
+  "made_of": ["wood", "paper"],
+  "who": "老K",
+  "use": "坐著寫筆記，桌面到大腿"
  },
  "sluice_hall__catwalk_section": {
   "m": 1.41,
   "kind": "still",
   "why": "走道的一段，接樓梯",
-  "made_of": ["metal"]
+  "made_of": ["metal"],
+  "who": "水利局",
+  "use": "沿著高處巡水閘"
  },
  "anchor_phone_booth__restore_arrow_sign": {
   "m": 2.1,
@@ -899,10 +905,9 @@
   "m": 0.97,
   "kind": "reacts",
   "why": "舊電表",
-  "todo": "電表轉盤在轉",
   "made_of": ["power", "metal"],
-  "who": "夾層的水電工",
-  "use": "夾層的舊電表"
+  "who": "維修班",
+  "use": "哪一段沒電就來這裡扳開關"
  },
  "harbor_plaza__loudspeaker_pole": {
   "m": 3.17,
@@ -997,7 +1002,6 @@
   "m": 0.95,
   "kind": "reacts",
   "why": "剛拖過地",
-  "later": true,
   "made_of": ["loose", "water"],
   "who": "清潔的人",
   "use": "剛拖過，叫人慢慢走"
@@ -1081,7 +1085,9 @@
   "m": 0.66,
   "kind": "moves",
   "why": "地下室取暖",
-  "made_of": ["hot", "metal"]
+  "made_of": ["hot", "metal"],
+  "who": "老K",
+  "use": "地下室濕冷，手放在上面烤"
  },
  "abandoned_factory__cut_shelf": {
   "m": 1.64,
@@ -1095,21 +1101,26 @@
   "m": 1.8,
   "kind": "still",
   "why": "放雜物",
-  "later": true,
-  "made_of": ["metal", "loose"]
+  "made_of": ["metal", "loose"],
+  "who": "老K",
+  "use": "放用不到又丟不掉的東西，最上層要伸手拿"
  },
  "recording_booth__script_sheets": {
   "m": 0.2,
   "kind": "still",
   "why": "播音員的稿子",
-  "later": true,
-  "made_of": ["paper", "liquid"]
+  "made_of": ["paper", "liquid"],
+  "who": "播音員",
+  "use": "照著念，念錯的圈起來",
+  "no_impact": "凜要看清楚的稿子"
  },
  "mezzanine__grating_stairs": {
   "m": 2.46,
   "kind": "still",
   "why": "上夾層的樓梯",
-  "made_of": ["metal"]
+  "made_of": ["metal"],
+  "who": "蓋房子時就有",
+  "use": "上下兩層走的鐵梯"
  },
  "broadcast_outside__ladders_down": {
   "m": 0.37,
@@ -1129,11 +1140,12 @@
  },
  "broadcast_outside__boot_hooks": {
   "m": 0.78,
-  "kind": "still",
+  "kind": "reacts",
   "why": "廣播站門邊掛膠鞋和手套的地方",
   "who": "棘和天線師傅",
   "use": "進機房前換上的膠鞋與絕緣手套",
-  "made_of": ["hanging", "loose"]
+  "made_of": ["hanging", "loose"],
+  "no_impact": "掛著的膠鞋會晃"
  },
  "broadcast_outside__glue_pot": {
   "m": 0.22,
@@ -1148,8 +1160,9 @@
   "kind": "still",
   "why": "聽眾打來點的歌都記在這本",
   "who": "播音員",
-  "use": "主持時照著念",
-  "made_of": ["paper"]
+  "use": "聽眾打電話來點歌，一筆一筆記",
+  "made_of": ["paper"],
+  "no_impact": "凜要翻開的點歌簿"
  },
  "recording_booth__request_slips": {
   "m": 0.19,
@@ -1157,26 +1170,32 @@
   "why": "還沒播的點歌單，夾在一起",
   "who": "播音員",
   "use": "播完一張抽掉一張",
-  "made_of": ["paper"]
+  "made_of": ["paper"],
+  "no_impact": "凜要收集的點歌單"
  },
  "broadcast_outside__cable_reel": {
   "m": 0.88,
   "kind": "still",
   "why": "拉到廣播站的臨時電纜",
-  "made_of": ["wood"]
+  "made_of": ["wood"],
+  "who": "天線師傅",
+  "use": "拉臨時電纜，用完滾到旁邊"
  },
  "broadcast_roof__stairwell_hut": {
   "m": 3.1,
   "kind": "moves",
   "why": "廣播站上屋頂的門",
-  "later": true,
-  "made_of": ["stone", "metal"]
+  "made_of": ["stone", "metal"],
+  "who": "廣播站",
+  "use": "上下屋頂走的門"
  },
  "broadcast_roof__flood_mast": {
   "m": 3.52,
   "kind": "moves",
   "why": "照整片屋面",
-  "made_of": ["power", "metal"]
+  "made_of": ["power", "metal"],
+  "who": "廣播站",
+  "use": "晚上修天線要靠它照著屋頂"
  },
  "anchor_phone_booth__shutter_graffiti": {
   "m": 1.93,
@@ -2448,464 +2467,617 @@
   "m": 1.14,
   "kind": "moves",
   "why": "地下室漏水",
-  "made_of": ["water", "metal"]
+  "made_of": ["water", "metal"],
+  "who": "房子的老水管",
+  "use": "送水到當舖樓上，接頭一直在漏"
  },
  "basement_door__voice_lock": {
   "m": 0.3,
   "kind": "used",
   "why": "聲音鎖",
-  "later": true,
-  "made_of": ["screen", "power"]
+  "made_of": ["screen", "power"],
+  "who": "老K自己裝的",
+  "use": "對著它說話開門，裝在嘴巴的高度",
+  "no_impact": "故事要用的鎖，打壞就進不去"
  },
  "basement__army_cot": {
   "m": 0.53,
   "kind": "still",
   "why": "老K睡的",
-  "made_of": ["cloth"]
+  "made_of": ["cloth"],
+  "who": "老K自己搬下來",
+  "use": "等人醒過來的晚上睡這裡",
+  "no_impact": "老K睡覺的地方，凜不會打它"
  },
  "basement__cash_envelopes": {
   "m": 0.14,
   "kind": "still",
   "why": "給凜的錢",
-  "made_of": ["paper"]
+  "made_of": ["paper"],
+  "who": "老K，一個月一封",
+  "use": "裝要付的錢",
+  "no_impact": "凜要看清楚的東西"
  },
  "basement__name_list_board": {
   "m": 1.14,
   "kind": "still",
   "why": "收屍人名單",
-  "made_of": ["paper"]
+  "made_of": ["paper"],
+  "who": "老K",
+  "use": "記下來過這張椅子的人"
  },
  "basement__anchor_chair": {
   "m": 1.14,
   "kind": "moves",
   "why": "錨椅",
-  "made_of": ["cloth", "metal"]
+  "made_of": ["cloth", "metal"],
+  "who": "復原館搬來給老K的",
+  "use": "坐著讀記憶的人頭靠在這裡"
  },
  "basement__anchor_helmet": {
   "m": 0.88,
   "kind": "moves",
   "why": "讀取頭盔",
-  "made_of": ["metal", "power"]
+  "made_of": ["metal", "power"],
+  "who": "復原館，和錨椅一套",
+  "use": "戴在頭上讀記憶",
+  "no_impact": "故事要用的東西，凜不會打它"
  },
  "basement__chip_reader": {
   "m": 0.4,
   "kind": "moves",
   "why": "讀記憶晶片",
-  "later": true,
-  "made_of": ["screen", "power"]
+  "made_of": ["screen", "power"],
+  "who": "復原館留下的",
+  "use": "插晶片看裡面記了什麼",
+  "no_impact": "故事要用的東西，凜不會打它"
  },
  "basement__fee_ledger": {
   "m": 0.22,
   "kind": "still",
   "why": "帳本",
-  "later": true,
-  "made_of": ["paper"]
+  "made_of": ["paper"],
+  "who": "老K",
+  "use": "一筆一筆記誰付了錢",
+  "no_impact": "凜要翻開的帳本"
  },
  "basement_door__concrete_steps": {
   "m": 0.62,
   "kind": "still",
   "why": "下地下室",
-  "made_of": ["stone"]
+  "made_of": ["stone"],
+  "who": "蓋房子時就有",
+  "use": "往地下室的台階"
  },
  "ch2_medic_transport__stretcher": {
   "m": 0.97,
   "kind": "still",
   "why": "送傷患",
-  "made_of": ["cloth", "metal"]
+  "made_of": ["cloth", "metal"],
+  "who": "收屍人推來停在這裡",
+  "use": "把人抬上抬下，兩個人各握一頭"
  },
  "basement_door__grey_coat_on_steps": {
   "m": 0.88,
   "kind": "still",
   "why": "灰外套鋪在樓梯上",
-  "made_of": ["cloth"]
+  "made_of": ["cloth"],
+  "who": "老K",
+  "use": "鋪在濕台階上給人躺",
+  "no_impact": "人躺過的外套，留在原地"
  },
  "revival_room__steel_locker": {
   "m": 1.58,
   "kind": "still",
   "why": "放私人物品",
-  "made_of": ["metal"]
+  "made_of": ["metal"],
+  "who": "收屍人一人一格",
+  "use": "上工前把自己的東西鎖起來"
  },
  "basement_door__coat_rail": {
   "m": 1.67,
   "kind": "moves",
   "why": "剛從雨裡回來的外套",
-  "made_of": ["cloth", "hanging"]
+  "made_of": ["cloth", "hanging"],
+  "who": "下班的收屍人",
+  "use": "進門先把濕外套掛起來"
  },
  "harbor_street__fish_cart": {
   "m": 2.1,
   "kind": "moves",
   "why": "魚販的攤車",
-  "later": true,
-  "made_of": ["wood", "liquid"]
+  "made_of": ["wood", "liquid"],
+  "who": "魚販，天天停在同一格",
+  "use": "養魚、切魚；棚子高過頭，人站在後面"
  },
  "pawnshop_front__fee_ledger_flat": {
   "m": 0.13,
   "kind": "still",
   "why": "帳本",
-  "made_of": ["paper"]
+  "made_of": ["paper"],
+  "who": "老K",
+  "use": "攤在櫃台上，付一筆記一筆",
+  "no_impact": "凜要翻開的帳本"
  },
  "pawnshop_front__door_notice": {
   "m": 0.21,
   "kind": "used",
   "why": "查驗通知",
-  "made_of": ["paper"]
+  "made_of": ["paper"],
+  "who": "老K",
+  "use": "寫著什麼時候開門"
  },
  "anchor_phone_booth__phone_booth_warm": {
   "m": 2.2,
   "kind": "used",
   "why": "錨點電話",
-  "made_of": ["glass", "power"]
+  "made_of": ["glass", "power"],
+  "who": "電信局，巷口本來就有",
+  "use": "投幣打電話；凜在這裡記下回來的地方"
  },
  "rain_chase_alley__ali_window": {
   "m": 1.14,
   "kind": "moves",
   "why": "阿梨在家",
-  "made_of": ["glass"]
+  "made_of": ["glass"],
+  "who": "阿梨家",
+  "use": "晚上燈亮著就是有人在家",
+  "no_impact": "有人在家，凜不會朝這裡開槍"
  },
  "harbor_plaza__fallen_umbrellas": {
   "m": 0.53,
   "kind": "reacts",
   "why": "人群散掉時掉的傘",
-  "todo": "風吹會晃",
-  "made_of": ["cloth", "loose"]
+  "made_of": ["cloth", "loose"],
+  "who": "排隊的人散掉時掉的",
+  "use": "沒人回來撿",
+  "no_impact": "碰到會滾一下"
  },
  "broadcast_outside__antenna_tower": {
   "m": 6.16,
   "kind": "moves",
   "why": "廣播站天線",
-  "made_of": ["metal"]
+  "made_of": ["metal"],
+  "who": "廣播站",
+  "use": "把節目送到全港區"
  },
  "broadcast_outside__pond_gauge_pole": {
   "m": 2.11,
   "kind": "used",
   "why": "看水位",
-  "made_of": ["metal"]
+  "made_of": ["metal"],
+  "who": "水利局",
+  "use": "看池水漲到哪一格"
  },
  "broadcast_outside__pump_hut": {
   "m": 3.5,
   "kind": "moves",
   "why": "抽水小屋",
-  "later": true,
-  "made_of": ["metal", "water"]
+  "made_of": ["metal", "water"],
+  "who": "廣播站",
+  "use": "裡面是抽冷卻水的馬達，人從門進去修"
  },
  "broadcast_outside__studio_door": {
   "m": 2.65,
   "kind": "used",
   "why": "進錄音室的門",
-  "later": true,
-  "made_of": ["metal"]
+  "made_of": ["metal"],
+  "who": "廣播站",
+  "use": "進錄音室的隔音門"
  },
  "broadcast_outside__cooling_valve": {
   "m": 1.58,
   "kind": "used",
   "why": "冷卻閥",
-  "made_of": ["metal", "steam"]
+  "made_of": ["metal", "steam"],
+  "who": "廣播站",
+  "use": "轉開讓冷卻水進機房"
  },
  "broadcast_outside__sandbag_barrier": {
   "m": 0.79,
   "kind": "still",
   "why": "擋水",
-  "made_of": ["cloth", "stone"]
+  "made_of": ["cloth", "stone"],
+  "who": "廣播站的人漲水前堆的",
+  "use": "擋住橋面流下來的水"
  },
  "broadcast_roof__storm_shelter": {
   "m": 2.2,
   "kind": "moves",
   "why": "屋頂值班的人避雨",
-  "made_of": ["cloth"]
+  "made_of": ["cloth"],
+  "who": "值班的人用油布搭的",
+  "use": "下雨時站在底下等"
  },
  "broadcast_roof__puddle_warm": {
   "m": 0.08,
   "kind": "moves",
   "why": "積水",
-  "made_of": ["water"]
+  "made_of": ["water"],
+  "who": "雨",
+  "use": "屋脊根部的水流到帆布棚邊"
  },
  "broadcast_roof__guy_mast": {
   "m": 3.69,
   "kind": "moves",
   "why": "天線桿",
-  "made_of": ["metal"]
+  "made_of": ["metal"],
+  "who": "天線師傅",
+  "use": "拉住天線的鋼索綁在這支桿上"
  },
  "broadcast_roof__magnet_coil": {
   "m": 2.46,
   "kind": "moves",
   "why": "磁吸線圈",
-  "made_of": ["power", "metal"]
+  "made_of": ["power", "metal"],
+  "who": "廣播站",
+  "use": "拉住天線座，也把雷引過來"
  },
  "broadcast_roof__puddle_red": {
   "m": 0.08,
   "kind": "moves",
   "why": "積水",
-  "made_of": ["water"]
+  "made_of": ["water"],
+  "who": "雨",
+  "use": "踏板之間的低處積了水"
  },
  "broadcast_roof__exhaust_vent": {
   "m": 1.32,
   "kind": "moves",
   "why": "排氣",
-  "made_of": ["metal", "steam"]
+  "made_of": ["metal", "steam"],
+  "who": "廣播站",
+  "use": "機房的熱氣從這裡排出去"
  },
  "broadcast_roof__roof_dish": {
   "m": 2.64,
   "kind": "still",
   "why": "廢棄的大碟",
-  "todo": "裂片會晃",
-  "made_of": ["metal"]
- },
- "broadcast_roof__reinforcement_stairs": {
-  "m": 2.46,
-  "kind": "still",
-  "why": "上屋頂的樓梯",
-  "made_of": ["metal"]
+  "made_of": ["metal"],
+  "who": "廣播站，壞了沒人拆",
+  "use": "以前收別的城市的訊號"
  },
  "broadcast_roof__ladder_head": {
   "m": 1.32,
   "kind": "used",
   "why": "收起的檢修梯",
-  "made_of": ["metal"]
+  "made_of": ["metal"],
+  "who": "廣播站",
+  "use": "放下來就能爬下屋頂"
  },
  "broadcast_roof__puddle_door": {
   "m": 0.08,
   "kind": "moves",
   "why": "積水",
-  "made_of": ["water"]
+  "made_of": ["water"],
+  "who": "雨",
+  "use": "照護出口前面地勢低，水排不掉"
  },
  "broadcast_roof__glass_dome_chair": {
   "m": 1.49,
   "kind": "moves",
   "why": "錨椅",
-  "made_of": ["glass"]
+  "made_of": ["glass"],
+  "who": "棘",
+  "use": "坐在裡面一直播同一段",
+  "no_impact": "頭目戰的中心，打壞會改變結果"
  },
  "broadcast_roof__sparking_box": {
   "m": 1.06,
   "kind": "moves",
   "why": "淋雨短路",
-  "made_of": ["power", "metal"]
+  "made_of": ["power", "metal"],
+  "who": "廣播站",
+  "use": "屋頂的電從這裡分出去，淋雨短路了"
  },
  "harbor_plaza__apply_kiosk": {
   "m": 1.93,
   "kind": "moves",
   "why": "申請復原",
-  "made_of": ["screen", "power"]
+  "made_of": ["screen", "power"],
+  "who": "復原館",
+  "use": "站著按螢幕申請復原"
  },
  "harbor_plaza__hot_drink_kiosk": {
   "m": 2.4,
   "kind": "moves",
   "why": "收攤的熱飲亭",
-  "later": true,
-  "made_of": ["metal", "wood"]
+  "made_of": ["metal", "wood"],
+  "who": "賣熱飲的攤販，已經收攤",
+  "use": "排隊的人買一杯暖手，櫃台到腰"
  },
  "harbor_plaza__notice_sheet": {
-  "m": 0.56,
+  "m": 0.77,
   "kind": "still",
   "why": "公告",
-  "made_of": ["paper"]
+  "made_of": ["paper"],
+  "who": "港務局",
+  "use": "貼給排隊的人看",
+  "no_impact": "凜要看清楚的公告"
  },
  "harbor_plaza__notice_page_1": {
-  "m": 0.56,
+  "m": 0.77,
   "kind": "used",
   "why": "公告",
-  "made_of": ["paper"]
+  "made_of": ["paper"],
+  "who": "港務局",
+  "use": "貼給排隊的人看",
+  "no_impact": "凜要看清楚的公告"
  },
  "harbor_plaza__notice_pages_2_3": {
-  "m": 0.56,
+  "m": 0.77,
   "kind": "used",
   "why": "公告",
-  "made_of": ["paper"]
+  "made_of": ["paper"],
+  "who": "港務局",
+  "use": "貼給排隊的人看",
+  "no_impact": "凜要看清楚的公告"
  },
  "harbor_plaza__plaza_screen": {
   "m": 2.46,
   "kind": "moves",
   "why": "廣播",
-  "made_of": ["screen", "power"]
+  "made_of": ["screen", "power"],
+  "who": "市政府",
+  "use": "整個廣場都看得到的公告"
  },
  "harbor_plaza__screen_panes": {
   "m": 1.64,
   "kind": "still",
   "why": "大螢幕的面板",
-  "made_of": ["screen"]
+  "made_of": ["screen"],
+  "who": "港務局",
+  "use": "大螢幕上的格子",
+  "no_impact": "凜要看清楚的公告"
  },
  "harbor_plaza__screen_page_1": {
   "m": 1.64,
   "kind": "used",
   "why": "大螢幕的內容",
-  "made_of": ["screen"]
+  "made_of": ["screen"],
+  "who": "港務局",
+  "use": "大螢幕上的字",
+  "no_impact": "凜要看清楚的公告"
  },
  "harbor_plaza__screen_pages_2_3": {
   "m": 1.64,
   "kind": "used",
   "why": "大螢幕的內容",
-  "made_of": ["screen"]
+  "made_of": ["screen"],
+  "who": "港務局",
+  "use": "大螢幕上的字",
+  "no_impact": "凜要看清楚的公告"
  },
  "pawnshop_bathroom__slippers_mat": {
   "m": 0.25,
   "kind": "still",
   "why": "老K和凜的拖鞋",
-  "later": true,
-  "made_of": ["cloth", "loose"]
+  "made_of": ["cloth", "loose"],
+  "who": "老K和凜",
+  "use": "洗完澡踩乾腳、換拖鞋",
+  "no_impact": "布和拖鞋，子彈打進去不響也不破"
  },
  "pawnshop_bathroom__laundry_basket": {
   "m": 0.57,
   "kind": "still",
   "why": "洗衣籃",
-  "made_of": ["cloth", "loose"]
+  "made_of": ["cloth", "loose"],
+  "who": "老K",
+  "use": "換下來的衣服丟這裡",
+  "no_impact": "軟的衣服，子彈打進去不響也不破"
  },
  "guest_book_room__folding_screen": {
   "m": 1.58,
-  "kind": "still",
+  "kind": "reacts",
   "why": "隔開客房",
-  "made_of": ["paper", "wood"]
+  "made_of": ["paper", "wood"],
+  "who": "老K",
+  "use": "換衣服時擋一下"
  },
  "pawnshop_bathroom__sink_mirror": {
   "m": 1.49,
   "kind": "still",
   "why": "洗手台",
-  "made_of": ["glass", "water"]
+  "made_of": ["glass", "water"],
+  "who": "老K",
+  "use": "洗臉、刮鬍子，鏡子對著站著的臉"
  },
  "pawnshop_bathroom__shaving_shelf": {
   "m": 0.35,
   "kind": "still",
   "why": "刮鬍用品",
-  "later": true,
-  "made_of": ["loose", "glass"]
+  "made_of": ["loose", "glass"],
+  "who": "老K",
+  "use": "每天早上站在鏡子前刮鬍子，層板到胸口"
  },
  "pawnshop_bathroom__heat_lamp_rack": {
   "m": 1.49,
   "kind": "used",
   "why": "烘毛巾",
-  "made_of": ["cloth", "power"]
+  "made_of": ["cloth", "power"],
+  "who": "老K",
+  "use": "毛巾掛在暖燈底下烘乾"
  },
  "pawnshop_bathroom__grab_bar": {
   "m": 0.15,
   "kind": "still",
   "why": "老K站起來時扶的",
-  "made_of": ["metal"]
+  "made_of": ["metal"],
+  "who": "老K",
+  "use": "凜剛回來站不穩，進浴缸時抓著"
  },
  "pawnshop_bathroom__bath_stool_basin": {
   "m": 0.53,
   "kind": "used",
   "why": "洗澡坐的",
-  "made_of": ["loose", "liquid"]
+  "made_of": ["loose", "liquid"],
+  "who": "老K",
+  "use": "坐著沖水，腳邊放一盆熱水"
  },
  "pawnshop_bathroom__clawfoot_tub": {
   "m": 0.75,
   "kind": "moves",
   "why": "放熱水",
-  "made_of": ["liquid", "metal"]
+  "made_of": ["liquid", "metal"],
+  "who": "老K從拆掉的旅館搬回來",
+  "use": "泡澡，浴缸邊到大腿"
  },
  "pawnshop_bathroom__frosted_bath_window": {
   "m": 0.79,
   "kind": "moves",
   "why": "浴室的窗",
-  "made_of": ["glass"]
+  "made_of": ["glass"],
+  "who": "蓋樓的人",
+  "use": "透光，外面看不到裡面"
  },
  "pawnshop_bathroom__gas_heater": {
   "m": 0.88,
   "kind": "moves",
   "why": "燒熱水",
-  "made_of": ["hot", "metal"]
+  "made_of": ["hot", "metal"],
+  "who": "老K修好的",
+  "use": "掛在牆上燒熱水"
  },
  "radio_workbench__worn_stool_alone": {
   "m": 0.62,
-  "kind": "used",
+  "kind": "reacts",
   "why": "老K的凳子",
-  "made_of": ["wood"]
+  "made_of": ["wood"],
+  "who": "老K",
+  "use": "修收音機時坐著"
  },
  "pawnshop_front__open_notebook": {
   "m": 0.16,
   "kind": "still",
   "why": "筆記本",
-  "made_of": ["paper"]
+  "made_of": ["paper"],
+  "who": "老K",
+  "use": "寫到一半，怕忘記",
+  "no_impact": "凜要看清楚的東西"
  },
  "basement_door__seal_strips": {
   "m": 0.51,
   "kind": "still",
   "why": "封條",
-  "made_of": ["paper"]
+  "made_of": ["paper"],
+  "who": "復原館貼的",
+  "use": "貼住門縫，撕開就知道有人進去過",
+  "no_impact": "故事裡要由凜親手撕"
  },
  "pawnshop_kitchen__carrot_board": {
   "m": 0.31,
   "kind": "still",
   "why": "切菜",
-  "made_of": ["wood", "loose"]
+  "made_of": ["wood", "loose"],
+  "who": "老K",
+  "use": "切到一半的菜"
  },
  "rain_chase_alley__alley_neon_noodle": {
   "m": 1.06,
   "kind": "moves",
   "why": "麵店招牌",
-  "made_of": ["power", "glass"]
+  "made_of": ["power", "glass"],
+  "who": "麵店老闆",
+  "use": "讓人在巷口就看得到麵店"
  },
  "rain_chase_alley__chalk_arrow_wall": {
-  "m": 0.88,
+  "m": 0.82,
   "kind": "still",
   "why": "指近路",
-  "made_of": ["none"]
+  "made_of": ["none"],
+  "who": "跑腿的小孩用粉筆畫的",
+  "use": "指近路往哪裡鑽"
  },
  "rain_chase_alley__hanging_fire_ladder": {
   "m": 2.64,
   "kind": "reacts",
   "why": "放到一半的逃生梯",
-  "made_of": ["metal", "hanging"]
+  "made_of": ["metal", "hanging"],
+  "who": "房東",
+  "use": "失火時放下來逃"
  },
  "rain_chase_alley__alley_dumpster": {
   "m": 1.14,
   "kind": "still",
   "why": "巷子的垃圾箱",
-  "made_of": ["metal"]
+  "made_of": ["metal"],
+  "who": "市集的攤販",
+  "use": "收攤後丟垃圾，蓋子到胸口"
  },
  "rain_chase_alley__shortcut_gate": {
   "m": 2.1,
-  "kind": "still",
+  "kind": "reacts",
   "why": "近路的門",
-  "todo": "門會輕晃",
-  "later": true,
-  "made_of": ["metal"]
+  "made_of": ["metal"],
+  "who": "房東，常常忘了鎖",
+  "use": "走近路要推的鐵門"
  },
  "recording_booth__mixing_console": {
   "m": 0.88,
   "kind": "moves",
   "why": "調音",
-  "made_of": ["power"]
+  "made_of": ["power"],
+  "who": "播音員",
+  "use": "推桿控制誰的聲音大"
  },
  "recording_booth__booth_stool": {
   "m": 0.7,
   "kind": "still",
   "why": "播音員坐的",
-  "made_of": ["loose"]
+  "made_of": ["loose"],
+  "who": "播音員",
+  "use": "坐著播音，腳踩在橫桿上"
  },
  "recording_booth__glass_window": {
   "m": 1.06,
   "kind": "moves",
   "why": "看錄音室",
-  "made_of": ["glass"]
+  "made_of": ["glass"],
+  "who": "蓋錄音室的人裝的",
+  "use": "外面的人隔著玻璃打手勢"
  },
  "recording_booth__foam_panels": {
   "m": 1.58,
   "kind": "still",
   "why": "吸音",
-  "made_of": ["cloth"]
+  "made_of": ["cloth"],
+  "who": "蓋錄音室的人貼的",
+  "use": "讓聲音不會彈回來"
  },
  "recording_booth__recording_desk_lamp": {
   "m": 0.66,
   "kind": "moves",
   "why": "看稿子的燈",
-  "made_of": ["power", "loose"]
+  "made_of": ["power", "loose"],
+  "who": "播音員",
+  "use": "照稿子"
  },
  "recording_booth__desk_microphone": {
-  "m": 0.94,
+  "m": 0.5,
   "kind": "still",
   "why": "播音用",
-  "made_of": ["power", "loose"]
+  "made_of": ["power", "loose"],
+  "who": "播音員",
+  "use": "坐下來嘴巴剛好對著它",
+  "no_impact": "故事要用的東西，凜不會打它"
  },
  "control_room__sos_panel": {
   "m": 0.44,
   "kind": "moves",
   "why": "求救通話",
-  "made_of": ["screen", "power"]
+  "made_of": ["screen", "power"],
+  "who": "廣播站",
+  "use": "接別人打來的求救",
+  "no_impact": "故事要用的東西，凜不會打它"
  },
  "nursing_ward__heart_monitor_stand": {
   "m": 1.67,
   "kind": "used",
   "why": "點滴",
-  "made_of": ["screen", "hanging"]
+  "made_of": ["screen", "hanging"],
+  "who": "護理站",
+  "use": "看床上的人心跳還在不在",
+  "no_impact": "接在病人身上，凜不會打它"
  },
  "puddle": {
   "m": 0.12,

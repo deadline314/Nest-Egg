@@ -39,7 +39,7 @@ def furnish(areas):
     room.prop("pawnshop_front__crate_pile", 17)
     room.prop("basement__cash_envelopes", 17, dx=5, dy=-32, support="prop",
               support_id="pawnshop_front__crate_pile", support_x=17, support_dy=1)
-    room.prop("basement__name_list_board", 24, y=14, support="wall")
+    room.prop("basement__name_list_board", 24, y=17, support="wall")
     room.prop("basement__anchor_chair", 34)
     room.prop("basement__anchor_helmet", 37)
     room.prop("basement__kerosene_heater", 41)

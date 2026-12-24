@@ -640,7 +640,10 @@
    "exempt": "散開的紙堆，貼圖高度含上面的打字機（約 0.31H）；照關卡同一個大小"
   },
   "recording_booth__script_sheets": {
-   "kind": "low_table"
+   "kind": "notebook"
+  },
+  "broadcast_outside__glue_pot": {
+   "kind": "bottle"
   },
   "anchor_phone_booth__restore_arrow_sign": {
    "kind": "wall_decor",

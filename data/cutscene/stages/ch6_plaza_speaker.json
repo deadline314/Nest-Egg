@@ -81,9 +81,9 @@
    "path": "res://art/environment/scene_props/harbor_plaza/harbor_plaza__hot_drink_kiosk.png",
    "pos": [
     576.0,
-    158.0
+    132.0
    ],
-   "scale": 0.3335,
+   "scale": 0.3966,
    "filter": "linear",
    "source_width": 349,
    "glow": true,

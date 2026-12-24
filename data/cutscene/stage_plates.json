@@ -10,7 +10,7 @@
     216
    ],
    "path": "res://art/environment/stages/ch6_harbor_plaza.webp",
-   "source": "bd1e83e7f524f528"
+   "source": "123cb9a337364755"
   },
   "ch5_phone_alley": {
    "level": "ch5_phone_alley",
@@ -21,7 +21,7 @@
     288
    ],
    "path": "res://art/environment/stages/ch5_phone_alley.webp",
-   "source": "ea1f09c8660d083d"
+   "source": "1ef743e202adc198"
   },
   "ch5_basement_archive": {
    "level": "ch5_basement_archive",
@@ -32,7 +32,7 @@
     216
    ],
    "path": "res://art/environment/stages/ch5_basement_archive.webp",
-   "source": "ebb220011fedf4bc"
+   "source": "76d256057a8e6663"
   },
   "ch6_pawnshop_bath": {
    "level": "ch6_pawnshop_bath",
@@ -75,7 +75,7 @@
     252
    ],
    "path": "res://art/environment/stages/ch6_broadcast_outside.webp",
-   "source": "8ebafa5d2b9d0b60"
+   "source": "2d399b31c598a3b7"
   },
   "ch4_pawnshop_counter": {
    "level": "ch4_pawnshop",
@@ -229,7 +229,7 @@
     288
    ],
    "path": "res://art/environment/stages/ch5_basement_reader.webp",
-   "source": "ebb220011fedf4bc"
+   "source": "76d256057a8e6663"
   },
   "ch5_flood_blackout": {
    "level": "ch5_harbor_street",

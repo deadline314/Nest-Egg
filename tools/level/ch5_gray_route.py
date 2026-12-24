@@ -82,13 +82,13 @@ def extend(kit, prior):
     gray.stand(8, "P")
     gray.stand(51, "Ⅹ")
     gray.prop("basement_door__storage_rack", 14)
-    gray.prop("revival_room__steel_locker", 22)   # 換班的人放灰衣的鐵櫃，有一扇沒關（BG-140）
+    gray.prop("revival_room__steel_locker", 20)   # 換班的人放灰衣的鐵櫃，有一扇沒關（BG-140）
     # 換班的牆（BG-140）：外勤回來的灰衣掛在這裡滴水，底下一個接水盤，走過會碰到衣擺；空著的那個鉤子是還沒回來的人。
     gray.prop("basement_door__coat_rail", 25, dx=3)
     gray.fixed_lamps({(28, 11): "cage_worklight"}, glow=0.5, energy=0.8, color="#e6dccb", radius=0.55)
     gray.prop("basement_door__fuse_box", 40, y=17, support="wall")
     gray.prop("basement__notebook_desk", 32)
-    gray.prop("basement__kerosene_heater", 34)   # 靠在桌邊、暖燈底下（NE-462：離燈三格時在暗磚前看不見）
+    gray.prop("basement__kerosene_heater", 35)   # 靠在桌邊、暖燈底下（NE-462：離燈三格時在暗磚前看不見）
     gray.prop("dock_warehouse__bridge_lever", 46, y=17, support="wall")
     # 燈具與燈色寫明（NE-462）。換班小桌上方一盞暖燈（設計：「小桌留一盞暖燈」），
     # 滑扣那頭一盞中性的籠燈；原本兩盞都是輪到的日光燈管、青與洋紅色，天花板一大片過曝。
@@ -105,6 +105,8 @@ def extend(kit, prior):
     phone.stand(ward.ALLEY_COL, ward.ALLEY_GLYPH)   # 陪老K坐過以後才出現（NE-573）
     phone.stand(b10.ALLEY_COL, b10.ALLEY_GLYPH)   # 登記過 B10 以後才出現（NE-572）
     phone.prop("mezzanine__grating_stairs", 51, dx=11.2)
+    phone.platform(55, 57, 15)                      # 樓梯頂端的鋼平台，從這裡走上廣場（BG-124）
+    phone.region(55, 57, 15, 15, "steel_plate")
     phone.prop("anchor_phone_booth__flicker_lamp_post", 17)  # 站在捲門與鐵窗之間的空牆前（BG-124）
     # 那場雨延續下來的晚上（SCRIPT_CH06 5 行，BG-123）：和第一章同一條電話亭巷的雨夜光；沒有區段時是預設的亮紫天空。
     phone.zone(0, "alley_calm")

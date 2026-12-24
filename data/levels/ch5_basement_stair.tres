@@ -60,5 +60,6 @@ layout_path = "res://data/levels/ch5_basement_stair_map.json"
 lighting_zones = Array[ExtResource("4_lighting_zone")]([SubResource("Resource_2")])
 avoidance_encounter = ExtResource("7_ch5_stair_avoidance")
 story_triggers = PackedStringArray()
+scenery_reacts = true
 safe_resume_level = "res://data/levels/ch5_back_alley.tres"
 death_credit_cap = 250

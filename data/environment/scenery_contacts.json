@@ -2433,21 +2433,6 @@
       1.0
     ]
   },
-  "broadcast_roof__reinforcement_stairs": {
-    "spans": [
-      [
-        0.35549,
-        0.53757
-      ]
-    ],
-    "bottom_margin": 0.0,
-    "bounds": [
-      0.0,
-      0.0,
-      1.0,
-      1.0
-    ]
-  },
   "broadcast_roof__flood_mast": {
     "spans": [
       [

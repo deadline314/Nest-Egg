@@ -11,3 +11,4 @@ ripple = true
 has_glow = true
 size = Vector2(26.2, 39)
 category = &"scene"
+impacts = PackedStringArray("water")

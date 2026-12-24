@@ -61,7 +61,7 @@
     {"id": "sluice_hall__catwalk_span", "x": 31, "y": 16, "dx": 13.4, "dy": 7, "support": "wall"},
     {"id": "sluice_hall__catwalk_span", "x": 36, "y": 16, "dx": 5.4, "dy": 7, "support": "wall"},
     {"id": "sluice_hall__catwalk_span", "x": 40, "y": 16, "dx": 13.4, "dy": 7, "support": "wall"},
-    {"id": "harbor_plaza__lift_control_box", "x": 34, "y": 14, "dx": 3.7, "support": "wall"},
+    {"id": "harbor_plaza__lift_control_box", "x": 34, "y": 15, "dx": 3.7, "support": "ground"},
     {"id": "broadcast_outside__cable_reel", "x": 36, "y": 19, "support": "ground"},
     {"id": "broadcast_outside__sandbag_barrier", "x": 52, "y": 19, "support": "ground"}
   ],

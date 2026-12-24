@@ -37,5 +37,5 @@ def furnish(room):
     x = POINTS[APPENDIX][1]
     room.prop("basement__notebook_desk", x)
     # Land the book on the tabletop below the desk sprite's raised lamp.
-    room.prop("basement__fee_ledger", x, dy=-16, support="prop",
-              support_id="basement__notebook_desk", support_x=x, support_dy=9.5)
+    room.prop("basement__fee_ledger", x, dx=8, dy=-24, support="prop",
+              support_id="basement__notebook_desk", support_x=x, support_dy=22)

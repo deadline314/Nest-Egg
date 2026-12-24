@@ -9,5 +9,5 @@ display_name = "床簾"
 texture = "res://art/environment/scene_props/nursing_ward/nursing_ward__bed_curtain.png"
 sway_hang = true
 sway = 0.8
-size = Vector2(36.4, 57)
+size = Vector2(43.5, 68)
 category = &"scene"

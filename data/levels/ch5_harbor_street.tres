@@ -96,4 +96,5 @@ environment = ExtResource("5_ch5_harbor_street")
 layout_path = "res://data/levels/ch5_harbor_street_map.json"
 lighting_zones = Array[ExtResource("3_lighting_zone")]([SubResource("Resource_5")])
 story_triggers = PackedStringArray()
+scenery_reacts = true
 death_credit_cap = 250

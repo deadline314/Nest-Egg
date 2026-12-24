@@ -47,8 +47,8 @@ def extend_booth(room):
     # BG-123：吊燈原本在 24 欄（吸音板上方），蘇站在 22 欄、在光錐外，說話時臉是暗的；吊燈移到她頭上。
     room.grid.put(24, 13, ".")
     room.lamp(BOOTH_SU_X, 13)
-    room.prop("recording_booth__glass_window", 8, y=15, support="wall")
-    room.prop("recording_booth__foam_panels", 24, y=17, support="wall")
+    room.prop("recording_booth__glass_window", 9, y=16, support="wall")
+    room.prop("recording_booth__foam_panels", 20, y=15, support="wall")
     console = dict(y=18, dy=-10, support="prop",
                    support_id="recording_booth__mixing_console", support_x=17, support_dy=4)
     room.prop("recording_booth__recording_desk_lamp", 17, dx=6, **console)

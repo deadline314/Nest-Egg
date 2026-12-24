@@ -34,7 +34,7 @@ CHAIR_BACK = [222.0, 226.0]        # 椅背上緣（貼圖約 (25, 5)）
 
 SET = LevelSet(LEVEL_ID, floor=FLOOR, scale=SCALE, anchor="basement__anchor_chair", anchor_x=CHAIR_X)
 TABLE_X = SET.at("basement__notebook_desk", 44)    # 放附頁的小桌子左緣
-TABLE_TOP = FLOOR - 16 * SCALE                     # 桌面離地 16（ch5_anchor_layout：貼圖上半是桌燈）
+TABLE_TOP = FLOOR - 29 * SCALE                     # 桌面後緣離地 29（ch5_anchor_layout：貼圖上半是桌燈）
 K_TABLE_X = TABLE_X - 20.0         # 彎腰時手搆得到附頁的範圍 591～638，靠左站才不擋住它
 PAPER_WIDTH = 38.0                 # 附頁立在桌面上、靠著翻開的帳本（帳本 45.5×31.2）；下緣蓋住桌面前半的筆記
 PAPER_POS = [round(TABLE_X + 1.5, 1), round(TABLE_TOP - 27.0, 1)]

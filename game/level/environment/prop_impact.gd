@@ -4,7 +4,7 @@ extends Area2D
 ## 每一種的次數、聲音、範圍、碎塊寫在 data/environment/prop_impacts.json。
 ##   light 打得壞，那一塊真的變暗，沒察覺的敵人看不遠；bell 會響，附近沒察覺的敵人走過去看；power 冒火花，電會傳到附近的水裡；
 ##   puddle 會導電的積水；water 水管打破漏水，地上積成一灘；steam 噴一陣蒸汽，擋視線也擋子彈，站進去會燙；hang 射斷掉下來砸人；
-##   glass、wood、box、paper、metal、stone 掉碎塊、留下洞或裂紋，碎的留在地上。軟的東西由 SwayKick 負責（sway、nudge）。
+##   glass、wood、box、paper、metal、stone、sand（沙包漏沙）掉碎塊、留下洞或裂紋，碎的留在地上。軟的東西由 SwayKick 負責（sway、nudge）。
 ##   只改樣子、不影響打鬥的四種（BG-151）：arc 露在外面的電，平常偶爾跳到旁邊的金屬，跳的那一刻照亮四周；cloth 打到的地方凹一下彈回來；
 ##   swing 吊著的整件晃，燈跟著晃；screen 打到哪一台就花掉哪一台，再打就黑了。平常自己動由 PropLife 一次挑一件（stir）。
 ## 只給子彈飛過、近戰揮過、爆炸震到時查詢，不擋子彈、不擋人；沒被打到時不跑每影格更新。
@@ -17,7 +17,7 @@ const LIVELY := &"prop_lively"
 ## 不影響打鬥、每一張地圖都有的幾種；其他的要地圖開了 scenery_reacts 才有。
 const LIVING: Array[StringName] = [&"arc", &"cloth", &"swing", &"screen", &"glass"]
 ## 敵人的子彈也打得到的幾種。
-const HARMLESS: Array[StringName] = [&"glass", &"wood", &"box", &"paper", &"metal", &"stone", &"arc", &"cloth", &"swing", &"screen"]
+const HARMLESS: Array[StringName] = [&"glass", &"wood", &"box", &"paper", &"metal", &"stone", &"sand", &"arc", &"cloth", &"swing", &"screen"]
 ## 一件最多留下幾個痕跡；離舊的痕跡這麼近就打在同一個上，讓它變大。
 const MARKS_MAX := 3
 const MARK_APART := 7.0

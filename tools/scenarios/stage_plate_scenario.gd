@@ -59,7 +59,8 @@ func _shoot(id: String, entry: Dictionary) -> void:
 				(light as Node2D).visible = light.position.x < float(entry["dark_from"])
 	for lamp in level.find_children("*", "LampSearch", true, false):
 		(lamp as LampSearch).hide()   # 掛在哪裡由玩家決定，照下來就會永遠掛在那裡
-	for node: CanvasItem in [level._rain, level._wet_ground]:
+	# 前景剪影：本體在畫面外，照下來只剩兩根線尾從天空垂下來。
+	for node: CanvasItem in [level._rain, level._wet_ground, level._foreground]:
 		if is_instance_valid(node):
 			node.hide()
 	for node in level.find_children("*", "CanvasLayer", true, false):

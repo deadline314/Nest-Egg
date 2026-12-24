@@ -85,7 +85,8 @@ THEMES = {
     ward.ROOM: ward.THEME,
     # 阿梨家門廊（NE-462）：原本沒有室內牆、畫成引擎預設的紫灰面板。紅磚在這裡會比人還搶眼，
     # 用壓低明度與彩度的磚（basement_brick），暖色的門廊燈在上面才看得出來。
-    "ali_homefront": (rain.THEME[0], rain.THEME[1], "basement_brick", *rain.THEME[3:]),
+    "ali_homefront": (rain.THEME[0], rain.THEME[1], "basement_brick", *rain.THEME[3:-1],
+                      [*rain.THEME[-1], "anchor_phone_booth", "harbor_street"]),
     # 錄音室（NE-462）：原本是病房的櫃板牆；廣播站的錄音室用木板牆（隔音棉另有道具）。擺設對牆的對比量過，都在門檻以上。
     "recording_booth": (water.THEME[0], water.THEME[1], "wood_panel", *water.THEME[3:-1], [*water.THEME[-1], "control_room"]),
     "harbor_plaza": ("asphalt", ["shopfront", "shutter_block"], None, 0.14, "sky_storm_steel",
@@ -165,7 +166,9 @@ def plaza(people):
     room.stand(8, "P")
     room.stand(11, "⌂")   # 回當舖（BG-137）：樓梯旁，和下樓回電話亭巷同一側
     room.stand(62, "ⅱ")
-    room.prop("mezzanine__grating_stairs", 2, dx=11.2, flip=True)
+    room.prop("mezzanine__grating_stairs", 2, dx=11.2, y=GROUND - 1, support="ground", flip=True)
+    room.platform(0, 2, 15)                          # 樓梯頂端的鋼平台（BG-124）
+    room.region(0, 2, 15, 15, "steel_plate")
     # 復原隊伍（NE-568）：和 CH6-1 過場同一側、同一批人。從樓梯走過來先看到「復原申請排隊 →」的牌子，
     # 再是申請亭、往右排的五個人，隊尾之後是路燈和喇叭桿；圍欄在人的後面。
     room.prop("harbor_plaza__queue_barriers", 15, dx=5)   # 柱腳落在人與人之間
@@ -179,8 +182,8 @@ def plaza(people):
     # 廣播牌（NE-568）：沿用廣場大螢幕，面板先熄著，播出去的頁才亮（data/environment/prop_reactions.json）；旁邊的公告欄釘公共稿。
     room.prop("harbor_plaza__notice_board_plaza", 47, dx=4)
     for name, react in (("notice_sheet", None), ("notice_page_1", "ch6_board_page_1"), ("notice_pages_2_3", "ch6_board_pages_2_3")):
-        room.prop(f"harbor_plaza__{name}", 47, dx=7.25, dy=-17, ground=True, support="prop",
-                  support_id="harbor_plaza__notice_board_plaza", support_x=47, support_dy=25, **({"react": react} if react else {}))
+        room.prop(f"harbor_plaza__{name}", 47, dx=8.5, dy=-23.5, ground=True, support="prop",
+                  support_id="harbor_plaza__notice_board_plaza", support_x=47, support_dy=34.5, **({"react": react} if react else {}))
     room.prop("harbor_plaza__plaza_screen", BOARD_COL)
     for name, dx, react in (("screen_panes", 14.2, None), ("screen_page_1", 14.2, "ch6_board_page_1"),
                             ("screen_pages_2_3", 43.2, "ch6_board_pages_2_3")):
@@ -190,6 +193,8 @@ def plaza(people):
     # 雨夜（SCRIPT_CH06 5、34 行，BG-123）：沒有區段時是預設的亮紫天空。和樓下電話亭巷同一場雨、同一套夜光；
     # 廣播站那套暴雨光（broadcast_storm）壓得太暗，牆和排隊的人都看不見。
     room.zone(0, "alley_calm")
+    # 樓梯、長椅與貨梯前各一盞路燈（BG-124）：原本只有排隊那段有燈，這三處都融進黑裡。
+    room.fixed_lamps({(6, 12): "street_head", (43, 12): "street_head", (60, 12): "street_head"}, glow=0.4, energy=0.8)
     # 混合版（BG-124）：廣場上沒有開在牆上的門，樓梯、貨梯和廣播喇叭都是獨立的擺設，
     # 所以整圈是海邊防潮矮牆後、隔一條水道的街邊店面與鐵捲門街屋（這裡原本的兩種樓），只露出上面兩層，
     # 上面照舊露出暴雨的天空；粉紅亮窗只在最上層。
@@ -224,7 +229,7 @@ def roof():
     room.region(15, 19, 18, 19, "poured_concrete")
     room.region(15, 16, 18, 19, "poured_concrete_warm")
     room.prop("broadcast_roof__puddle_warm", 12)      # 屋脊根部、帆布棚燈下的積水
-    # 屋頂的探照燈柱（前庭同款的燈桿，照得遠一點的冷光）：門外一支、增援樓梯旁一支，照出屋脊的側面與地面輪廓。
+    # 屋頂的探照燈柱（前庭同款的燈桿，照得遠一點的冷光）：門外一支、戰區右端一支，照出屋脊的側面與地面輪廓。
     room.prop("broadcast_roof__flood_mast", 13)
     room.prop("broadcast_roof__flood_mast", 57)
     room.block(22, 26, 19, 19)
@@ -245,8 +250,6 @@ def roof():
     room.block(53, 53, 19, 19)
     room.region(48, 53, 18, 19, "poured_concrete")
     room.prop("broadcast_roof__roof_dish", 48, y=17, support="ground")
-    # 增援的樓梯：從屋頂邊緣看得見地爬上來。
-    room.prop("broadcast_roof__reinforcement_stairs", 54)
     # 戰後從內側打開的檢修梯，下到廣播站前庭（NE-567）。
     room.stand(59, "⤉")
     room.prop("broadcast_roof__ladder_head", 59, dx=4.8, react="ch6_roof_ladder")   # 屋頂這一側收起、上鎖的檢修梯；燈由琥珀轉白＝打開了（prop_reactions.json）
@@ -261,10 +264,10 @@ def roof():
     room.prop("broadcast_roof__sparking_box", 83)
     room.zone(0, "alley_calm")
     room.map_extra = getattr(room, "map_extra", {})
-    # 給 NE-560／NE-567 的掛點（欄、列）：戰區、棘、增援進場、天線節點、母親、照護出口、斷線站點。
+    # 給 NE-560／NE-567 的掛點（欄、列）：戰區、棘、天線節點、母親、照護出口、斷線站點。
     room.map_extra["roof_anchors"] = {
         "retry": [6, GROUND - 1], "arena": [12, 58], "ji_post": [37, GROUND - 1],
-        "reinforcement_stair": [55, GROUND - 1], "antenna_node": [29, GROUND - 1],
+        "antenna_node": [29, GROUND - 1],
         "mother_chair": [69, 18], "care_exit": [75, GROUND - 1], "disconnect_station": [83, GROUND - 1],
     }
     room.features = {"landmark": "角落玻璃罩下的錨椅與拉線桅桿", "loop": "屋頂門下樓回前庭；戰後檢修梯直通前庭。",
@@ -296,7 +299,7 @@ def overpass():
         col = int(left // kit.TILE)
         room.prop("sluice_hall__catwalk_span", col, y=16, dx=round(left - col * kit.TILE, 2), dy=7,
                   support="wall")
-    room.prop("harbor_plaza__lift_control_box", 34, y=14, dx=3.7, support="wall")
+    room.prop("harbor_plaza__lift_control_box", 34, y=15, dx=3.7, support="ground")   # 立在走道上，手按得到（BG-124：原本飄在欄杆上面）
     # The maintenance floor runs underneath the optional upper route.
     # 電纜捲從第 15 欄挪到第 36 欄、維修道那盞壁燈旁（NE-462）：原本塞在第 18 列那段低平台正下方（上緣只差 2 像素），
     # 整個在陰影裡看不見（擺設對牆 0.40）。
@@ -327,9 +330,9 @@ def relay():
     room.prop("broadcast_outside__antenna_tower", 15)
     room.prop("broadcast_outside__pond_gauge_pole", 24, dx=-3.25, react="ch6_cooling_gauge")
     # 泵房在退水盒後面：台詞說的「泵房第一階」就是那一階（BG-144）。右邊乾台上已經有備援電箱、雨路的門與檢修梯，後面不再塞東西。
-    room.prop("broadcast_outside__pump_hut", 32, y=GROUND - 1, support="ground")
+    room.prop("broadcast_outside__pump_hut", 30, y=GROUND - 1, support="ground")
     room.prop("broadcast_outside__cable_reel", 44, y=GROUND - 1, support="ground")
-    room.prop("broadcast_outside__studio_door", 50, react="ch6_recording_door")
+    room.prop("broadcast_outside__studio_door", 50, dx=-5, react="ch6_recording_door")
     # 外牆（BG-140）：線燈多半壞了，還亮的只在泵房旁與錄音室門上方；其餘是補釘、鏽水和拆掉機器留下的痕跡，光讓給電話亭、門與公告。
     room.buildings = [(0, "station_wall", "31000023", ["01302041"], "00010000"),
                       (32, "station_wall", "300140", ["200350", "104102"], "010001")]
@@ -339,7 +342,7 @@ def relay():
     # 頭上一盞鵝頸告示燈；和前幾章同一座亭子。門與機櫃門都要完整露出來；這段牆比亭子窄一點，亭子讓開機櫃門、右緣蓋到通風百葉的邊。
     # 公告欄放不進同一段牆，立在上屋頂的樓梯門旁邊（不擋門），遮到一部分通風百葉。
     # 接線、試話、登記以後的檢查點與出入口在 ch6_b10_booth.py（NE-572）。
-    room.fixed_lamps({(19, 14): "gooseneck_sign"}, glow=0.3, energy=0.2)   # 告示燈：照著亭門
+    room.fixed_lamps({(19, 14): "gooseneck_sign"}, glow=0.3, energy=0.9, radius=0.5, color="#ffe2b8")   # 告示燈：光柱只到亭頂，不蓋住亭裡的話機
     room.prop("harbor_plaza__notice_board_plaza", 12, dx=8)
     room.map_extra["b10_anchors"] = {"booth": [19, 19], "notice_lamp": [19, 14], "notice_board": [12, 19],
                                      "checkpoint": [b10.BOOTH_COL, 19]}
@@ -382,7 +385,9 @@ def main():
     kit.write_design(areas)
     for room in areas:
         room.grid.write(room.id, (kit.LEVEL_DIR, f"{PREFIX}_{room.id}_map.json"), kit._map_extra(room))
-        activity = {"traversal_resource": rain.SPEC} if room.id == "rain_chase_alley" else {}
+        activity = {"scenery_reacts": "true"}   # 擺設打了有反應（BG-124）
+        if room.id == "rain_chase_alley":
+            activity["traversal_resource"] = rain.SPEC
         if room.id == "harbor_plaza":
             # 隊伍到喇叭桿這一段鏡頭少往前看：凜面向喇叭時隊尾仍在畫面裡，過場結束回來的第一格就看得到（NE-568）。
             activity["restrained_view_columns"] = "Vector2i(14, 36)"

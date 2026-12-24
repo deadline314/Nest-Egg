@@ -7,5 +7,6 @@ script = ExtResource("1_prop")
 id = &"rain_chase_alley__chalk_arrow_wall"
 display_name = "牆上的粉筆箭頭"
 texture = "res://art/environment/scene_props/rain_chase_alley/rain_chase_alley__chalk_arrow_wall.png"
-size = Vector2(18.7, 30)
+size = Vector2(13, 28)
 category = &"scene"
+impacts = PackedStringArray("stone")

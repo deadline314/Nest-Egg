@@ -78,6 +78,7 @@ def rain_alley(kit, ground):
     room.prop("rain_chase_alley__hanging_fire_ladder", 23, y=15, support="wall")
     room.prop("rain_chase_alley__alley_dumpster", 42, y=19, support="ground")
     room.prop("rain_chase_alley__shortcut_gate", 67, y=14, support="ground")
+    room.prop("rain_chase_alley__pallet_pile", 56, y=19, support="ground")   # 外街送貨的卸在便門底下
     # 外街的燈（NE-462）：燈具與燈色寫明、發光壓低（原本燈具一片全白）。設計：「走路燈亮著的外街」。
     room.fixed_lamps({(59, 11): "tube_batten"}, glow=0.4, color="#e9e1d2")
     room.fixed_lamps({(73, 14): "street_head"}, glow=0.4, color="#ffc27a")
@@ -105,9 +106,12 @@ def porch(kit, ground):
     room.stand(10, "P")
     room.stand(28, "◇")
     room.prop("rain_chase_alley__ali_window", 16, y=17, support="wall")   # 窗台到腰，和門一樣是真的尺寸（BG-144）
-    room.prop("harbor_plaza__fallen_umbrellas", 21)
+    room.prop("harbor_plaza__fallen_umbrellas", 23, dx=8)
+    room.prop("anchor_phone_booth__leaning_bicycle", 12)     # 阿梨家的腳踏車，靠在窗邊（BG-124：門廊原本只有一扇窗）
+    room.prop("harbor_street__umbrella_stand", 26, dx=8)            # 門邊放濕傘
     # 「亮門廊」的兩盞燈（NE-462）：原本是兩支日光燈管、整片過曝；換成門廊頂下垂著的暖色燈泡，發光壓低。
-    room.fixed_lamps({(14, 14): "tin_shade_bulb", (25, 14): "tin_shade_bulb"}, glow=0.45, color="#ffc878")
+    room.fixed_lamps({(14, 14): "tin_shade_bulb"}, glow=0.45, color="#ffc878")
+    room.fixed_lamps({(25, 14): "tin_shade_bulb"}, glow=0.45, energy=1.2, radius=1.4, color="#ffc878")   # 照得到地上的雨傘（BG-124）
     room.features = {"landmark": "屋號與留傘的亮門廊。", "loop": "後門往市集路口，前門接外街及屋簷。"}
     return room
 

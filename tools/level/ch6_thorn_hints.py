@@ -37,7 +37,9 @@ def dress_yard(room) -> None:
 
 
 def dress_booth(room) -> None:
-    """點歌簿攤在調音台左邊的窗台下；夾好的點歌單在盤帶機上面。"""
-    room.prop("recording_booth__request_book", 15, y=17, support="wall")
-    room.prop("recording_booth__request_slips", 26, dx=7, y=18, dy=0.5, support_dy=2.5, support="prop",
+    """點歌簿攤在調音台左邊的檔案櫃上，站著就能翻；夾好的點歌單在盤帶機上面。"""
+    room.prop("factory_office__filing_cabinet", 14, dx=8)
+    room.prop("recording_booth__request_book", 14, y=19, dx=9.75, dy=-42, support="prop",
+              support_id="factory_office__filing_cabinet", support_x=14, support_dy=0)
+    room.prop("recording_booth__request_slips", 26, dx=7, y=16, dy=-9.5, support_dy=2.5, support="prop",
               support_id="recording_booth__reel_recorder", support_x=26)

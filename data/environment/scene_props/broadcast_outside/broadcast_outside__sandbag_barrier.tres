@@ -9,3 +9,4 @@ display_name = "沙袋與擋水板"
 texture = "res://art/environment/scene_props/broadcast_outside/broadcast_outside__sandbag_barrier.png"
 size = Vector2(60.6, 27)
 category = &"scene"
+impacts = PackedStringArray("sand")

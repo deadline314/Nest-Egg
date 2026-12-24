@@ -10,4 +10,4 @@ texture = "res://art/environment/scene_props/harbor_plaza/harbor_plaza__lift_con
 has_glow = true
 size = Vector2(8.6, 39)
 category = &"scene"
-impacts = PackedStringArray("power")
+impacts = PackedStringArray("power", "metal")

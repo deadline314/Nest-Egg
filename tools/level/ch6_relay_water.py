@@ -22,7 +22,7 @@ LOCK_TEXT = PORTALS[0][6]
 LOCK_COPY = ("Connect the backup power on the upper level first.",
              "先に、上の段の予備電源をつなぐ。")
 THEME = ("facility_floor", ["facility_wall"], "maintenance_wall", 0.0, "sky_storm_steel",
-         ["recording_booth", "broadcast_outside"])
+         ["recording_booth", "broadcast_outside", "factory_office"])
 
 
 def extend_forecourt(room):
@@ -46,7 +46,9 @@ def recording_booth(kit, ground):
     room.stand(8, "P")
     room.prop("recording_booth__mixing_console", 17)
     room.prop("recording_booth__booth_stool", 23)
-    room.prop("recording_booth__reel_recorder", 26)
+    room.prop("factory_office__filing_cabinet", 26, dx=2)
+    room.prop("recording_booth__reel_recorder", 26, y=19, dy=-42, support="prop",   # 盤帶機放在櫃子上，站著伸手就能換帶（BG-124：原本放在地上）
+              support_id="factory_office__filing_cabinet", support_x=26, support_dy=0)
     room.lamp(13, 13)
     room.lamp(24, 13)
     room.features = {"landmark": "窗後的調音台與錄音機。", "loop": "從原門回廣播站前庭。"}

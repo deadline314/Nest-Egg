@@ -27,7 +27,7 @@ METRES = 1.7 / STAND
 REALITY = ROOT / "data/environment/prop_reality.json"  # 每一種的真實高度、為什麼在這裡、動靜（人工判斷）
 SIZE_SLACK = 0.15
 IMPACTS = {"light": "打得壞、變暗", "bell": "會響、引人來看", "power": "冒火花、通到水裡", "puddle": "會導電", "water": "漏水", "steam": "噴蒸汽", "hang": "射斷掉下來",
-           "glass": "玻璃碎", "wood": "木板破", "box": "紙箱破", "paper": "紙飛", "metal": "鐵皮凹、掉屑", "stone": "掉石屑",
+           "glass": "玻璃碎", "wood": "木板破", "box": "紙箱破", "paper": "紙飛", "metal": "鐵皮凹、掉屑", "stone": "掉石屑", "sand": "漏沙",
            "arc": "提早放電、照亮旁邊", "cloth": "凹一下彈回來、留個小洞", "swing": "整件晃、燈跟著晃", "screen": "那一台花掉，再打就黑"}
 # 是什麼做的（BG-151，prop_reality.json 的 made_of，一件可以有兩種）：反應照這個鋪，每一種擺設都要寫。none＝印在牆上地上的痕跡，或坐著的人。
 MADE_OF = {"power": "通電", "glass": "玻璃", "metal": "金屬", "wood": "木頭", "cloth": "布", "paper": "紙", "water": "水", "steam": "蒸氣", "hot": "會發熱", "hanging": "吊掛",

@@ -81,9 +81,11 @@ def _hall(ground):
     area.prop("revival_lounge__round_table_stools", 16)
     area.prop("revival_lounge__jukebox", 22)
     area.prop("revival_lounge__bar_counter", 30)
-    area.prop("revival_lounge__bottle_wall_shelf", 31, y=14, support="wall")
-    area.prop("revival_lounge__menu_board", 44, y=14, support="wall")
-    area.prop("revival_lounge__hat_coat_rack", 51)
+    area.prop("revival_lounge__bottle_wall_shelf", 31, y=15, dy=2, support="wall")   # 吧台後面伸手拿得到的高度（BG-124）
+    area.prop("revival_lounge__menu_board", 41, y=16, support="wall")   # 站在吧台邊看得到的高度
+    area.prop("revival_lounge__hat_coat_rack", 6, dx=1)      # 進門先掛外套
+    area.prop("revival_lounge__booth_sofa", 52)
+    area.prop("revival_lounge__round_table_stools", 43, dx=8, flip=True)
     for x in (10, 24, 40, 53):
         area.lamp(x, 11)
     # 第 40 欄的霓虹燈管一整塊白（NE-462，同第四章）：發光壓到看得出燈管；後面第 53 欄照原款寫明，不會換款。

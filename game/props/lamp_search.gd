@@ -514,13 +514,27 @@ func _draw() -> void:
 	_draw_rim()
 
 
+## 鎖在牆上的鐵掛鉤：切角的鐵片、上下兩顆螺絲，鉤從鐵片往前彎上來；燈的提把落在鉤的最低點。
 func _draw_hook(top: Vector2) -> void:
 	var iron := Color("8d8f96")
-	var stem := top.x - 1.7
-	draw_line(Vector2(stem, top.y - 8.0), Vector2(stem, top.y - 4.4), iron.darkened(0.45), 2.2, true)   # 釘在牆上的鐵片
-	draw_line(Vector2(stem, top.y - 6.4), Vector2(stem, top.y - 1.0), iron, 0.9, true)
-	draw_arc(top + Vector2(0.0, -1.0), 1.7, PI, 0.0, 10, iron, 0.9, true)   # 往前彎上來的鉤，燈的提把落在最低點
-	draw_line(top + Vector2(1.7, -1.0), top + Vector2(1.9, -2.6), iron, 0.9, true)
+	var ink := Color("15181d")
+	var plate := top + Vector2(-1.7, -6.6)
+	var outline := PackedVector2Array([plate + Vector2(-1.5, -4.0), plate + Vector2(1.5, -4.0), plate + Vector2(2.4, -3.1),
+		plate + Vector2(2.4, 3.1), plate + Vector2(1.5, 4.0), plate + Vector2(-1.5, 4.0), plate + Vector2(-2.4, 3.1), plate + Vector2(-2.4, -3.1)])
+	draw_colored_polygon(outline, iron.darkened(0.42))
+	draw_line(outline[0], outline[1], iron.lightened(0.15), 0.6, true)
+	draw_line(outline[7], outline[6], iron.darkened(0.1), 0.5, true)
+	outline.append(outline[0])
+	draw_polyline(outline, ink, 0.5, true)
+	for y: float in [-2.7, 2.7]:
+		draw_circle(plate + Vector2(0.0, y), 0.75, ink)
+		draw_circle(plate + Vector2(0.0, y), 0.5, iron.lightened(0.1))
+	var hook := PackedVector2Array([plate + Vector2(0.0, -1.2)])
+	for step in 9:
+		hook.append(top + Vector2(0.0, -1.0) + Vector2.from_angle(PI - PI * step / 8.0) * 1.7)
+	hook.append(top + Vector2(1.9, -2.6))
+	draw_polyline(hook, ink, 1.8, true)
+	draw_polyline(hook, iron, 1.0, true)
 
 
 func _draw_tag(at: Vector2) -> void:

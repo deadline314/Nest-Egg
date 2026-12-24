@@ -10,3 +10,6 @@ texture = "res://art/environment/scene_props/basement_door/basement_door__fuse_b
 size = Vector2(17.1, 33)
 category = &"scene"
 impacts = PackedStringArray("power")
+spin_region = Rect2(0.2, 0.3, 0.35, 0.21)
+spin_blades = 2
+spin_speed = 0.12

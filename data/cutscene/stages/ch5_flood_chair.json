@@ -95,9 +95,9 @@
    "path": "res://art/environment/scene_props/basement/basement__chip_reader.png",
    "pos": [
     1286.8,
-    164.0
+    182.2
    ],
-   "scale": 0.1621,
+   "scale": 0.1081,
    "filter": "linear",
    "source_width": 332,
    "glow": true,
@@ -108,9 +108,9 @@
    "path": "res://art/environment/scene_props/basement/basement__notebook_desk.png",
    "pos": [
     746.0,
-    253.7
+    200.4
    ],
-   "scale": 0.26,
+   "scale": 0.4695,
    "filter": "linear",
    "source_width": 206,
    "glow": true,
@@ -120,10 +120,10 @@
    "kind": "sprite",
    "path": "res://art/environment/scene_props/basement/basement__fee_ledger.png",
    "pos": [
-    746.0,
-    247.2
+    766.8,
+    236.8
    ],
-   "scale": 0.1631,
+   "scale": 0.109,
    "filter": "linear",
    "source_width": 279,
    "support": "放在那張桌子上，和關卡同一個位置"

@@ -165,9 +165,9 @@
    "path": "res://art/environment/scene_props/recording_booth/recording_booth__script_sheets.png",
    "pos": [
     410.0,
-    236.0
+    246.0
    ],
-   "scale": 0.1249,
+   "scale": 0.073,
    "filter": "linear",
    "source_width": 285,
    "support": "放在那張桌子上，和關卡同一個位置"

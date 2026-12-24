@@ -13,3 +13,4 @@ glow_intensity = 0.7
 ground_shadow = false
 size = Vector2(34, 2.8)
 category = &"scene"
+impacts = PackedStringArray("puddle")

@@ -9,3 +9,4 @@ display_name = "收屍人名單"
 texture = "res://art/environment/scene_props/basement/basement__name_list_board.png"
 size = Vector2(17.4, 39)
 category = &"scene"
+impacts = PackedStringArray("paper")

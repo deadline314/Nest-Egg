@@ -74,9 +74,9 @@
    "path": "res://art/environment/scene_props/harbor_plaza/harbor_plaza__notice_board_plaza.png",
    "pos": [
     -64.0,
-    208.0
+    176.0
    ],
-   "scale": 0.2496,
+   "scale": 0.345,
    "filter": "linear",
    "source_width": 262,
    "support": "放在地面上，和關卡同一個位置"

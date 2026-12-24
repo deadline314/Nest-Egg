@@ -48,8 +48,8 @@ def extend(kit, rooms):
             prop.pop("ground", None)
             prop["y"] = stair.ground - 1
         if prop["id"] == "basement_door__storage_rack":
-            prop["x"] = 12
-    stair.prop("ch2_medic_transport__stretcher", 8)
+            prop["x"] = 6   # 門邊伸手拿得到的地方；維修架底下放不下一整座架子
+    stair.prop("ch2_medic_transport__stretcher", 9)
     stair.prop("basement_door__grey_coat_on_steps", 29, y=stair.ground - 1)
     stair.features.update({"loop": "穿過下層或跳上維修架，都能抵達梯口並返回後巷。",
                            "vertical": "維修架越過地面的繩圈和圍堵。"})

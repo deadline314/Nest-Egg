@@ -9,3 +9,4 @@ display_name = "屋頂這一側收起鎖著的檢修梯"
 texture = "res://art/environment/scene_props/harbor_plaza/harbor_plaza__outer_ladder_up.png"
 size = Vector2(10.3, 45)
 category = &"scene"
+impacts = PackedStringArray("metal")

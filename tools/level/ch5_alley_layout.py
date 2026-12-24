@@ -66,15 +66,15 @@ def build(kit):
     alley.zone(0, "alley_calm")   # 和外面的街同一場雨（BG-140）
     for segment in ((12, 16, 18), (18, 22, 16), (23, 29, 14), (31, 35, 16), (37, 40, 18)):
         alley.platform(*segment)
-    alley.prop("basement_door__leaking_pipe", 20, y=16, support="wall")
+    alley.prop("basement_door__leaking_pipe", 20, y=19, support="ground")   # 從地面冒出來的水管，接頭漏水、底下放桶子接（BG-124：原本懸在半空的維修架上）
     alley.prop("rain_chase_alley__pallet_pile", 24, y=19)   # 漏水的牆管旁沒人收的棧板（BG-140）
-    alley.prop("basement_door__wet_floor_sign", 36)
+    alley.prop("basement_door__wet_floor_sign", 18, y=19, support="ground")   # 漏水的水管前面
     alley.prop("basement_door__voice_lock", POINT[1], y=16, support="wall",
               react="ch5_voice_lock_status")
     alley.prop("basement_door__caged_bulb", 43, y=14, support="wall")
     # 整條後巷原本沒有燈，平台底面、鐵捲門和牆都糊在黑裡（BG-140）。燈只裝在有人要用的地方，環境光不動：
     # 漏水管上方的壁燈、維修架底下照著棧板的壁燈、第二面鐵捲門邊與回街道那扇門邊各一盞壁燈。濕地面會映出它們。
-    alley.fixed_lamps({(22, 15): "bulkhead_wall", (26, 16): "bulkhead_wall", (37, 15): "bulkhead_wall", (8, 15): "bulkhead_wall"}, glow=0.7)
+    alley.fixed_lamps({(22, 15): "bulkhead_wall", (29, 16): "bulkhead_wall", (37, 15): "bulkhead_wall", (8, 15): "bulkhead_wall"}, glow=0.7)
     # 混合版（BG-124）：後巷窄，維修架的托架、漏水管、聲音鎖和籠燈都掛在牆上，所以整條是正常大小的平房牆，
     # 上面照舊看得到天空。用當舖後面那兩棟鄰樓（紅磚樓、灰藍灰泥樓）和一面鐵捲門灰牆：
     # 門前都是空牆（往港區街道第 4 欄、當舖後門第 30 欄、地下室樓梯第 47 欄），聲音鎖掛在空牆上。
@@ -93,7 +93,7 @@ def build(kit):
     stair.zone(0, "basement_amber")   # 往檔案間的梯子，和底下同一種光（BG-140）
     stair.stand(4, "⤊")
     stair.stand(8, "P")
-    stair.prop("basement_door__concrete_steps", 17)
+    stair.prop("basement_door__concrete_steps", 17)   # 踩上維修架的台階，高的那一頭貼著架子
     stair.prop("basement_door__storage_rack", 27)
     stair.prop("basement_door__caged_bulb", 21, y=12, support="wall")
     # 樓梯口的燈（NE-462）：雨巷底下的磚砌梯間（牆是暗磚）；頂上那盞寫明成籠燈，和牆上的籠燈同一類，不會輪到日光燈管。

@@ -30,9 +30,9 @@
    "path": "res://art/environment/scene_props/pawnshop_bathroom/pawnshop_bathroom__slippers_mat.png",
    "pos": [
     0.0,
-    259.0
+    274.0
    ],
-   "scale": 0.1803,
+   "scale": 0.0982,
    "filter": "linear",
    "source_width": 1024,
    "support": "放在地面上，和關卡同一個位置"
@@ -80,9 +80,9 @@
    "path": "res://art/environment/scene_props/pawnshop_bathroom/pawnshop_bathroom__shaving_shelf.png",
    "pos": [
     128.0,
-    122.0
+    140.0
    ],
-   "scale": 0.1431,
+   "scale": 0.0818,
    "filter": "linear",
    "source_width": 685,
    "support": "釘在牆上，和關卡同一個位置"

@@ -9,3 +9,4 @@ display_name = "播音高腳凳"
 texture = "res://art/environment/scene_props/recording_booth/recording_booth__booth_stool.png"
 size = Vector2(11.6, 24)
 category = &"scene"
+impacts = PackedStringArray("metal")

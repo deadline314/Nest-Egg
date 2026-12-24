@@ -76,4 +76,5 @@ lighting_zones = Array[ExtResource("7_lighting_zone")]([SubResource("Resource_2"
 lamp_search = "res://data/lamp_search/pawnshop.json"
 intro_scene = &"ch5_t_shop_search"
 story_triggers = PackedStringArray()
+scenery_reacts = true
 death_credit_cap = 250

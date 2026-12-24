@@ -55,9 +55,9 @@
    "path": "res://art/environment/scene_props/harbor_street/harbor_street__fish_cart.png",
    "pos": [
     598.4,
-    201.0
+    141.6
    ],
-   "scale": 0.3669,
+   "scale": 0.5869,
    "filter": "linear",
    "source_width": 268,
    "glow": true,

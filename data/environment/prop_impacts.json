@@ -17,6 +17,7 @@
   "box": {"pile": "common__crushed_boxes", "sound": "prop_box_hit", "break_sound": "prop_box_break", "volume": -8, "hits": 3, "hole": 3.2, "chips": 4, "noise": 0.4, "colors": ["#8d7350", "#a88d64", "#9fb0b8"]},
   "paper": {"sound": "foley_paper", "volume": -6, "hits": 2, "chips": 5, "noise": 0.2, "colors": ["#b9b19c", "#8f8a7c"]},
   "metal": {"sound": "mat_metal", "volume": -8, "chips": 2, "noise": 0.3, "colors": ["#5d6672", "#7c8792"]},
-  "stone": {"sound": "mat_concrete", "volume": -10, "hole": 2.2, "chips": 3, "noise": 0.3, "colors": ["#7d7f82", "#5f6266", "#94958f"]}
+  "stone": {"sound": "mat_concrete", "volume": -10, "hole": 2.2, "chips": 3, "noise": 0.3, "colors": ["#7d7f82", "#5f6266", "#94958f"]},
+  "sand": {"sound": "mat_dirt", "volume": -7, "chips": 6, "noise": 0.2, "colors": ["#8a7a58", "#6f6247", "#a39270"]}
  }
 }
