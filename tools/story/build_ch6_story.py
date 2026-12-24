@@ -17,6 +17,7 @@ from ch6_rain_route_story import add_rain_route  # noqa: E402
 import ch6_b10_line  # noqa: E402
 import ch6_bath_care  # noqa: E402
 import ch6_counter_fall  # noqa: E402
+import ch6_ending  # noqa: E402
 import ch6_home_papers  # noqa: E402
 import ch6_lamp_bed  # noqa: E402
 import ch6_shen_call  # noqa: E402
@@ -107,6 +108,7 @@ def build_spec():
     ch6_shen_call.add_shen_call(source, dispatch, CHAPTER)
     ch6_bath_care.add_bath_care(source, dispatch)
     ch6_counter_fall.add_counter_fall(source, dispatch)
+    ch6_ending.add_ending(source)
     ch6_home_papers.add_notebook(source, dispatch)   # 老K的筆記本（ST-78）
     ch6_home_papers.add_seal(source, dispatch)       # 地下室的封條（ST-79）
     ch6_b10_line.add_b10_line(source, dispatch)

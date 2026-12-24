@@ -138,7 +138,7 @@ func _test_chapter_exit_goal() -> void:
 
 ## 第四、五、六章的章末畫面 (ST-85、ST-86)：播一次、不結束關卡；播到一半離開的補播，早就走到下一章的不補。
 func _test_chapter_cards_stay_in_the_world() -> void:
-	for entry: Array in [["ch4_pawnshop", &"ch4_pawnshop_homecoming_seen", &""], ["ch5_phone_alley", &"ch5_ledger_broadcast_requested", &""]]:
+	for entry: Array in [["ch4_pawnshop", &"ch4_pawnshop_homecoming_seen", &""], ["ch5_phone_alley", &"ch5_ledger_broadcast_requested", &""], ["ch6_pawnshop", GOAL, &"ch6_t_ending"]]:
 		var data := load("res://data/levels/%s.tres" % entry[0]) as LevelData
 		var seen := StringName("%s_card_seen" % data.chapter)
 		check(data.chapter_card_flag == entry[1] and data.outro_scene == entry[2] and data.complete_on_flag == &"", "%s ends its chapter without leaving the level" % entry[0])

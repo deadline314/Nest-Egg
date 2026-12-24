@@ -191,6 +191,34 @@
   "ch6_t_carrot": [
    ["ch6_t_carrot_01","我們家那個不吃紅蘿蔔喔。我都已經切得很細了，她還是可以全部挑出來。","うちの子はにんじんを食わんのだ。細かく切っておいても、全部よけちまう。","Our girl won't eat carrots. I cut them up as small as I can, and she still picks out every one.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
+  "ch6_t_ending": [
+   ["ch6_t_ending_01","剛剛有念到我太太欸。","さっき、うちのやつの名前が呼ばれたよ。","They just read my wife's name.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}],
+   ["ch6_t_ending_02","那你怎麼還在這裡排？","じゃあ、なんでまだ並んでるの？","Then why are you still in line?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"question"}],
+   ["ch6_t_ending_03","名字有念到，人又還沒有還給我。","名前は呼ばれたけど、本人はまだ返してもらってないからな。","They read her name. They haven't given her back.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}],
+   ["ch6_t_ending_04","後面兩頁什麼時候才要念？我太太還沒有念到。","残りの二ページ、いつ読んでくれるんだ？　うちのやつの名前がまだなんだよ。","When are they reading the other two pages? They haven't gotten to my wife yet.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}],
+   ["ch6_t_ending_05","她說會再找時間。你要不要先回家等？","また日を改めるって言ってたよ。先に帰って待ってたら？","She said she'd find another time. Why don't you go home and wait?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"question"}],
+   ["ch6_t_ending_06","我在這裡等就好，反正都要排。","ここで待つよ。どうせ並ぶんだし。","I'll wait here. I have to stand in line anyway.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}],
+   ["ch6_t_ending_07","燈，我還在路口這邊。這裡比較亮，我想再坐一下。","灯くん、まだ角のところにいるの。ここのほうが明るいから、もう少し座ってる。","Wick, I'm still at the corner. It's brighter here. I want to sit a little longer.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}],
+   ["ch6_t_ending_08","好啊，線我幫妳開著。妳想講話再叫我。","いいよ、回線は開けとく。話したくなったら呼んで。","Sure. I'll keep the line open. Call me if you want to talk.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}],
+   ["ch6_t_ending_09","阿梨，我是燈。凜有去找妳，妳的傘先放在鄰居那裡。","梨、灯だよ。凛がそっちに行ったんだ。傘はお隣さんが預かってくれてる。","Pear, it's Wick. Rin came looking for you. Your neighbor has your umbrella.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}],
+   ["ch6_t_ending_10","妳現在不想講話也沒關係，線我幫妳開著。","今は話したくなくてもいいよ。回線は開けとくから。","It's okay if you don't want to talk now. I'll keep the line open.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}],
+   ["ch6_t_ending_11","阿梨，我是燈。那時候線只有一條，我留給蘇了，沒有幫妳轉給凜。","梨、灯だよ。あのとき回線は一本しかなくて、蘇さんに残したんだ。凛には回さなかった。","Pear, it's Wick. There was only one line, and I left it for Wake. I didn't put you through to Rin.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}],
+   ["ch6_t_ending_12","對不起。妳聽到的話再打給我，幾點都可以。","ごめん。これを聞いたら電話して。何時でもいいから。","I'm sorry. Call me when you hear this. Any time at all.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}]
+  ],
+  "ch6_t_ending_shop": [
+   ["ch6_t_ending_shop_01","妳今天都跑去哪裡玩？","今日はどこで遊んでたんだ？","So where did you go to play today?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"question"}],
+   ["ch6_t_ending_shop_02","我去陪一個朋友走路。她家外面有人，她會怕。","友だちと一緒に歩いてきた。家の外に人がいて、怖がってたから。","I went for a walk with a friend. There was someone outside her place, and she was scared.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}],
+   ["ch6_t_ending_shop_03","我去找一個朋友，可是我到的時候她已經出門了。","友だちのところに行ったんだけど、着いたらもう出かけてた。","I went to see a friend, but she'd already gone out when I got there.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}],
+   ["ch6_t_ending_shop_04","我去聽人家念名字，念了三頁。","人の名前を読むのを聞いてきた。三ページ分。","I went to hear someone read names. Three pages of them.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}],
+   ["ch6_t_ending_shop_05","後來我在屋頂上遇到一個阿姨，她在等她兒子下班。","そのあと、屋上でおばさんに会ったよ。息子さんの仕事が終わるのを待ってた。","Then I met a lady up on a roof. She was waiting for her son to get off work.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}],
+   ["ch6_t_ending_shop_06","那她兒子來了沒有？","で、息子は来たのか？","Did her son come?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"question"}],
+   ["ch6_t_ending_shop_07","有，他早就來了，就坐在她旁邊。","来たよ。とっくに来て、隣に座ってる。","He did. He's been there a while, sitting right next to her.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}],
+   ["ch6_t_ending_shop_08","有，他就坐在她旁邊。可是她還在問他，她兒子什麼時候下班。","来たよ、隣に座ってる。でも、息子の仕事はいつ終わるのって、その人に聞いてる。","He did. He's sitting next to her. But she keeps asking him when her son gets off work.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}],
+   ["ch6_t_ending_shop_09","有。他把自己的機器按掉，坐在她旁邊。可是她還在等他下班。","来たよ。自分の機械を止めて、隣に座ってる。でも、まだ仕事が終わるのを待ってる。","He did. He shut off his own machine and sat next to her. But she's still waiting for him.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}],
+   ["ch6_t_ending_shop_10","那就陪她等一下啊。","だったら、一緒に待ってやればいい。","Then wait with her a while.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}],
+   ["ch6_t_ending_shop_11","門妳先不要鎖喔。我們家那個還沒有回來。","戸はまだ閉めないでくれよ。うちの子が帰ってきてないんだ。","Don't lock the door yet. Our girl isn't home.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}],
+   ["ch6_t_ending_shop_12","好，我不鎖。","うん、閉めない。","Okay. I won't.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}]
+  ],
   "ch6_t_basement_seal_early": [
    ["ch6_t_basement_seal_early_01","……他們不是說星期三才會來嗎？","……水曜日に来るって言ってなかった？","...Didn't they say they were coming on Wednesday?",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"rhetorical"}]
   ],

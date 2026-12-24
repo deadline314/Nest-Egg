@@ -74,6 +74,13 @@
    "portrait": "res://art/portraits/system.png",
    "formal": true
   },
+  "queue_hawker": {
+   "name": "排隊的小販",
+   "name_en": "Vendor in Line",
+   "name_ja": "列に並ぶ屋台の人",
+   "color": "#c8b090",
+   "portrait": "res://art/portraits/ch2_hawker.png"
+  },
   "delivery_notice": {
    "name": "送達確認",
    "name_en": "Delivery Notice",
@@ -8427,6 +8434,1053 @@
     }
    ],
    "overlay": true,
+   "when": {
+    "flag": "ch6_counter_care_done",
+    "equals": true
+   }
+  },
+  "ch6_t_ending": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 0.0
+    },
+    {
+     "do": "scene",
+     "id": "ch6_plaza_speaker",
+     "pos": [
+      321,
+      239.2
+     ],
+     "zoom": 0.875,
+     "fade": 0.0,
+     "props": {
+      "watcher_black_umbrella": {
+       "visible": true
+      },
+      "chen_raincoat": {
+       "visible": true
+      }
+     }
+    },
+    {
+     "do": "actor",
+     "id": "queue_worker",
+     "kind": "night_worker",
+     "pos": [
+      49,
+      296
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "loop": "yawn",
+     "phase": 1.0,
+     "layer": 0
+    },
+    {
+     "do": "actor",
+     "id": "queue_hawker",
+     "kind": "ch2_hawker",
+     "pos": [
+      92,
+      296
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "phase": 5.6,
+     "layer": 1,
+     "expression": "somber",
+     "speaker": "queue_hawker"
+    },
+    {
+     "do": "actor",
+     "id": "queue_nurse",
+     "kind": "nurse",
+     "pos": [
+      151,
+      296
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "pose": "squat",
+     "pose_reason": "值完夜班來排，隊伍半天沒動，蹲下來歇腳。",
+     "pose_support": "兩腳踩在廣場地磚上，後面的人把傘撐在她頭上。",
+     "phase": 2.9,
+     "layer": 2,
+     "speaker": "queue_woman"
+    },
+    {
+     "do": "reach",
+     "id": "queue_nurse",
+     "hand": "front",
+     "space": "actor",
+     "to": [
+      -13.0,
+      -33.0
+     ],
+     "time": 0.0,
+     "wait": true
+    },
+    {
+     "do": "reach",
+     "id": "queue_nurse",
+     "hand": "back",
+     "space": "actor",
+     "to": [
+      -16.0,
+      -34.0
+     ],
+     "time": 0.0,
+     "wait": true
+    },
+    {
+     "do": "actor",
+     "id": "queue_umbrella",
+     "kind": "resident",
+     "pos": [
+      206,
+      296
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "phase": 4.2,
+     "layer": 0
+    },
+    {
+     "do": "reach",
+     "id": "queue_umbrella",
+     "hand": "front",
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "space": "prop",
+     "prop": "watcher_black_umbrella",
+     "to": [
+      177.0,
+      226.0
+     ],
+     "angle": 1.5707963267948966
+    },
+    {
+     "do": "prop_hold",
+     "id": "watcher_black_umbrella",
+     "actor": "queue_umbrella",
+     "hand": "front",
+     "point": [
+      177.0,
+      226.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "reach",
+     "id": "queue_umbrella",
+     "hand": "front",
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "space": "actor",
+     "to": [
+      -24.0,
+      -88.0
+     ],
+     "angle": 1.5707963267948966
+    },
+    {
+     "do": "actor",
+     "id": "queue_last",
+     "kind": "harbor_lamplighter_demo",
+     "pos": [
+      254,
+      296
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "phase": 3.5,
+     "layer": 1
+    },
+    {
+     "do": "reach",
+     "id": "queue_last",
+     "hand": "front",
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "space": "prop",
+     "prop": "chen_raincoat",
+     "to": [
+      41.0,
+      34.0
+     ],
+     "angle": 1.5707963267948966
+    },
+    {
+     "do": "prop_hold",
+     "id": "chen_raincoat",
+     "actor": "queue_last",
+     "hand": "front",
+     "point": [
+      41.0,
+      34.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "reach",
+     "id": "queue_last",
+     "hand": "front",
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "space": "actor",
+     "to": [
+      -10.0,
+      -64.0
+     ],
+     "angle": 1.5707963267948966
+    },
+    {
+     "do": "reach",
+     "id": "queue_last",
+     "hand": "back",
+     "space": "actor",
+     "to": [
+      -3.0,
+      -62.0
+     ],
+     "time": 0.0,
+     "wait": true
+    },
+    {
+     "do": "letterbox",
+     "on": true,
+     "time": 0.6
+    },
+    {
+     "do": "fade",
+     "to": 0.0,
+     "time": 1.2
+    },
+    {
+     "do": "wait",
+     "time": 2.0
+    },
+    {
+     "do": "scene",
+     "id": "ch6_plaza_speaker",
+     "pos": [
+      147,
+      237
+     ],
+     "zoom": 2.0,
+     "fade": 0.6,
+     "props": {
+      "watcher_black_umbrella": {
+       "visible": true
+      },
+      "chen_raincoat": {
+       "visible": true
+      }
+     }
+    },
+    {
+     "do": "actor",
+     "id": "queue_worker",
+     "kind": "night_worker",
+     "pos": [
+      49,
+      296
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "loop": "yawn",
+     "phase": 1.0,
+     "layer": 0
+    },
+    {
+     "do": "actor",
+     "id": "queue_hawker",
+     "kind": "ch2_hawker",
+     "pos": [
+      92,
+      296
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "phase": 5.6,
+     "layer": 1,
+     "expression": "somber",
+     "speaker": "queue_hawker"
+    },
+    {
+     "do": "actor",
+     "id": "queue_nurse",
+     "kind": "nurse",
+     "pos": [
+      151,
+      296
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "pose": "squat",
+     "pose_reason": "值完夜班來排，隊伍半天沒動，蹲下來歇腳。",
+     "pose_support": "兩腳踩在廣場地磚上，後面的人把傘撐在她頭上。",
+     "phase": 2.9,
+     "layer": 2,
+     "speaker": "queue_woman"
+    },
+    {
+     "do": "reach",
+     "id": "queue_nurse",
+     "hand": "front",
+     "space": "actor",
+     "to": [
+      -13.0,
+      -33.0
+     ],
+     "time": 0.0,
+     "wait": true
+    },
+    {
+     "do": "reach",
+     "id": "queue_nurse",
+     "hand": "back",
+     "space": "actor",
+     "to": [
+      -16.0,
+      -34.0
+     ],
+     "time": 0.0,
+     "wait": true
+    },
+    {
+     "do": "actor",
+     "id": "queue_umbrella",
+     "kind": "resident",
+     "pos": [
+      206,
+      296
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "phase": 4.2,
+     "layer": 0
+    },
+    {
+     "do": "reach",
+     "id": "queue_umbrella",
+     "hand": "front",
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "space": "prop",
+     "prop": "watcher_black_umbrella",
+     "to": [
+      177.0,
+      226.0
+     ],
+     "angle": 1.5707963267948966
+    },
+    {
+     "do": "prop_hold",
+     "id": "watcher_black_umbrella",
+     "actor": "queue_umbrella",
+     "hand": "front",
+     "point": [
+      177.0,
+      226.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "reach",
+     "id": "queue_umbrella",
+     "hand": "front",
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "space": "actor",
+     "to": [
+      -24.0,
+      -88.0
+     ],
+     "angle": 1.5707963267948966
+    },
+    {
+     "do": "actor",
+     "id": "queue_last",
+     "kind": "harbor_lamplighter_demo",
+     "pos": [
+      254,
+      296
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "phase": 3.5,
+     "layer": 1
+    },
+    {
+     "do": "reach",
+     "id": "queue_last",
+     "hand": "front",
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "space": "prop",
+     "prop": "chen_raincoat",
+     "to": [
+      41.0,
+      34.0
+     ],
+     "angle": 1.5707963267948966
+    },
+    {
+     "do": "prop_hold",
+     "id": "chen_raincoat",
+     "actor": "queue_last",
+     "hand": "front",
+     "point": [
+      41.0,
+      34.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "reach",
+     "id": "queue_last",
+     "hand": "front",
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "space": "actor",
+     "to": [
+      -10.0,
+      -64.0
+     ],
+     "angle": 1.5707963267948966
+    },
+    {
+     "do": "reach",
+     "id": "queue_last",
+     "hand": "back",
+     "space": "actor",
+     "to": [
+      -3.0,
+      -62.0
+     ],
+     "time": 0.0,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 0.6
+    },
+    {
+     "do": "face",
+     "id": "queue_hawker",
+     "dir": 1
+    },
+    {
+     "do": "wait",
+     "time": 0.3
+    },
+    {
+     "do": "branch",
+     "when": {
+      "flag": "ch6_broadcast_complete",
+      "equals": true
+     },
+     "steps": [
+      {
+       "do": "wait",
+       "time": 0.3
+      },
+      {
+       "do": "say",
+       "speaker": "queue_hawker",
+       "text": "剛剛有念到我太太欸。",
+       "ja": "さっき、うちのやつの名前が呼ばれたよ。",
+       "en": "They just read my wife's name."
+      },
+      {
+       "do": "say",
+       "speaker": "queue_woman",
+       "text": "那你怎麼還在這裡排？",
+       "ja": "じゃあ、なんでまだ並んでるの？",
+       "en": "Then why are you still in line?"
+      },
+      {
+       "do": "say",
+       "speaker": "queue_hawker",
+       "text": "名字有念到，人又還沒有還給我。",
+       "ja": "名前は呼ばれたけど、本人はまだ返してもらってないからな。",
+       "en": "They read her name. They haven't given her back."
+      }
+     ],
+     "else_steps": [
+      {
+       "do": "wait",
+       "time": 0.3
+      },
+      {
+       "do": "say",
+       "speaker": "queue_hawker",
+       "text": "後面兩頁什麼時候才要念？我太太還沒有念到。",
+       "ja": "残りの二ページ、いつ読んでくれるんだ？　うちのやつの名前がまだなんだよ。",
+       "en": "When are they reading the other two pages? They haven't gotten to my wife yet."
+      },
+      {
+       "do": "say",
+       "speaker": "queue_woman",
+       "text": "她說會再找時間。你要不要先回家等？",
+       "ja": "また日を改めるって言ってたよ。先に帰って待ってたら？",
+       "en": "She said she'd find another time. Why don't you go home and wait?"
+      },
+      {
+       "do": "say",
+       "speaker": "queue_hawker",
+       "text": "我在這裡等就好，反正都要排。",
+       "ja": "ここで待つよ。どうせ並ぶんだし。",
+       "en": "I'll wait here. I have to stand in line anyway."
+      }
+     ]
+    },
+    {
+     "do": "face",
+     "id": "queue_hawker",
+     "dir": -1
+    },
+    {
+     "do": "wait",
+     "time": 1.4
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 1.0
+    },
+    {
+     "do": "scene",
+     "id": "ch6_lamp_control_room",
+     "props": {
+      "relay_dim": {
+       "visible": false
+      },
+      "relay_active": {
+       "visible": true
+      },
+      "noisy_display": {
+       "visible": false
+      },
+      "clear_display": {
+       "visible": true
+      }
+     },
+     "pos": [
+      320.0,
+      180.0
+     ],
+     "zoom": 1.0,
+     "fade": 0.0
+    },
+    {
+     "do": "fade",
+     "to": 0.0,
+     "time": 1.0
+    },
+    {
+     "do": "wait",
+     "time": 1.2
+    },
+    {
+     "do": "camera",
+     "pos": [
+      315.0,
+      236.0
+     ],
+     "zoom": 2.0,
+     "time": 2.4,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
+     "do": "branch",
+     "when": {
+      "flag": "ali_call_relayed",
+      "equals": true
+     },
+     "steps": [
+      {
+       "do": "wait",
+       "time": 0.3
+      },
+      {
+       "do": "branch",
+       "when": {
+        "flag": "ch6_ali_rain_arrived_on_time",
+        "equals": true
+       },
+       "steps": [
+        {
+         "do": "wait",
+         "time": 0.3
+        },
+        {
+         "do": "say",
+         "speaker": "ali",
+         "text": "燈，我還在路口這邊。這裡比較亮，我想再坐一下。",
+         "ja": "灯くん、まだ角のところにいるの。ここのほうが明るいから、もう少し座ってる。",
+         "en": "Wick, I'm still at the corner. It's brighter here. I want to sit a little longer."
+        },
+        {
+         "do": "say",
+         "speaker": "lamp",
+         "text": "好啊，線我幫妳開著。妳想講話再叫我。",
+         "ja": "いいよ、回線は開けとく。話したくなったら呼んで。",
+         "en": "Sure. I'll keep the line open. Call me if you want to talk."
+        }
+       ],
+       "else_steps": [
+        {
+         "do": "wait",
+         "time": 0.3
+        },
+        {
+         "do": "say",
+         "speaker": "lamp",
+         "text": "阿梨，我是燈。凜有去找妳，妳的傘先放在鄰居那裡。",
+         "ja": "梨、灯だよ。凛がそっちに行ったんだ。傘はお隣さんが預かってくれてる。",
+         "en": "Pear, it's Wick. Rin came looking for you. Your neighbor has your umbrella."
+        },
+        {
+         "do": "say",
+         "speaker": "lamp",
+         "text": "妳現在不想講話也沒關係，線我幫妳開著。",
+         "ja": "今は話したくなくてもいいよ。回線は開けとくから。",
+         "en": "It's okay if you don't want to talk now. I'll keep the line open."
+        }
+       ]
+      }
+     ],
+     "else_steps": [
+      {
+       "do": "wait",
+       "time": 0.3
+      },
+      {
+       "do": "say",
+       "speaker": "lamp",
+       "text": "阿梨，我是燈。那時候線只有一條，我留給蘇了，沒有幫妳轉給凜。",
+       "ja": "梨、灯だよ。あのとき回線は一本しかなくて、蘇さんに残したんだ。凛には回さなかった。",
+       "en": "Pear, it's Wick. There was only one line, and I left it for Wake. I didn't put you through to Rin."
+      },
+      {
+       "do": "say",
+       "speaker": "lamp",
+       "text": "對不起。妳聽到的話再打給我，幾點都可以。",
+       "ja": "ごめん。これを聞いたら電話して。何時でもいいから。",
+       "en": "I'm sorry. Call me when you hear this. Any time at all."
+      }
+     ]
+    },
+    {
+     "do": "wait",
+     "time": 1.4
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 1.0
+    }
+   ],
+   "pose_policy": "supported",
+   "when": {
+    "flag": "ch6_counter_care_done",
+    "equals": true
+   },
+   "then": "ch6_t_ending_shop"
+  },
+  "ch6_t_ending_shop": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 0.0
+    },
+    {
+     "do": "scene",
+     "id": "ch6_pawnshop_counter",
+     "pos": [
+      366.0,
+      226.0
+     ],
+     "zoom": 2.0,
+     "fade": 0.0
+    },
+    {
+     "do": "prop_move",
+     "id": "counter_stool",
+     "to": [
+      486.0,
+      250.0
+     ],
+     "time": 0.0,
+     "wait": false
+    },
+    {
+     "do": "prop",
+     "id": "counter_rag",
+     "state": "used"
+    },
+    {
+     "do": "prop_move",
+     "id": "counter_rag",
+     "to": [
+      312.0,
+      289.1
+     ],
+     "time": 0.0,
+     "wait": false
+    },
+    {
+     "do": "actor",
+     "id": "k",
+     "kind": "old_k_robe",
+     "pos": [
+      337.0,
+      292
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "speaker": "old_k",
+     "hands_still": true,
+     "pose": "slump",
+     "pose_reason": "站不住，扶著桌沿滑坐下來。",
+     "pose_support": "坐在店裡的地板上，背靠櫃台右端。"
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      374.0,
+      292
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "hands_still": true,
+     "jacket_off_flag": "ch6_jacket_hung",
+     "pose": "kneel_both",
+     "pose_reason": "跪到老K跟前，看著他。",
+     "pose_support": "兩膝與腳背在店裡的地板上，臀部坐在腳跟上。"
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      343.0,
+      257.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "angle": 2.45,
+     "contact": [
+      73,
+      40
+     ]
+    },
+    {
+     "do": "letterbox",
+     "on": true,
+     "time": 0.6
+    },
+    {
+     "do": "fade",
+     "to": 0.0,
+     "time": 1.2
+    },
+    {
+     "do": "wait",
+     "time": 1.4
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "妳今天都跑去哪裡玩？",
+     "ja": "今日はどこで遊んでたんだ？",
+     "en": "So where did you go to play today?"
+    },
+    {
+     "do": "wait",
+     "time": 0.6
+    },
+    {
+     "do": "branch",
+     "when": {
+      "flag": "ali_call_relayed",
+      "equals": true
+     },
+     "steps": [
+      {
+       "do": "wait",
+       "time": 0.3
+      },
+      {
+       "do": "branch",
+       "when": {
+        "flag": "ch6_ali_rain_arrived_on_time",
+        "equals": true
+       },
+       "steps": [
+        {
+         "do": "wait",
+         "time": 0.3
+        },
+        {
+         "do": "say",
+         "speaker": "rin",
+         "text": "我去陪一個朋友走路。她家外面有人，她會怕。",
+         "ja": "友だちと一緒に歩いてきた。家の外に人がいて、怖がってたから。",
+         "en": "I went for a walk with a friend. There was someone outside her place, and she was scared."
+        }
+       ],
+       "else_steps": [
+        {
+         "do": "wait",
+         "time": 0.3
+        },
+        {
+         "do": "say",
+         "speaker": "rin",
+         "text": "我去找一個朋友，可是我到的時候她已經出門了。",
+         "ja": "友だちのところに行ったんだけど、着いたらもう出かけてた。",
+         "en": "I went to see a friend, but she'd already gone out when I got there."
+        }
+       ]
+      }
+     ],
+     "else_steps": [
+      {
+       "do": "wait",
+       "time": 0.3
+      },
+      {
+       "do": "say",
+       "speaker": "rin",
+       "text": "我去聽人家念名字，念了三頁。",
+       "ja": "人の名前を読むのを聞いてきた。三ページ分。",
+       "en": "I went to hear someone read names. Three pages of them."
+      }
+     ]
+    },
+    {
+     "do": "wait",
+     "time": 0.6
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "後來我在屋頂上遇到一個阿姨，她在等她兒子下班。",
+     "ja": "そのあと、屋上でおばさんに会ったよ。息子さんの仕事が終わるのを待ってた。",
+     "en": "Then I met a lady up on a roof. She was waiting for her son to get off work."
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "那她兒子來了沒有？",
+     "ja": "で、息子は来たのか？",
+     "en": "Did her son come?"
+    },
+    {
+     "do": "wait",
+     "time": 0.8
+    },
+    {
+     "do": "branch",
+     "when": {
+      "flag": "ch6_roof_end",
+      "equals": "cut_before"
+     },
+     "steps": [
+      {
+       "do": "wait",
+       "time": 0.3
+      },
+      {
+       "do": "say",
+       "speaker": "rin",
+       "text": "有，他早就來了，就坐在她旁邊。",
+       "ja": "来たよ。とっくに来て、隣に座ってる。",
+       "en": "He did. He's been there a while, sitting right next to her."
+      }
+     ]
+    },
+    {
+     "do": "branch",
+     "when": {
+      "flag": "ch6_roof_end",
+      "equals": "cut_after"
+     },
+     "steps": [
+      {
+       "do": "wait",
+       "time": 0.3
+      },
+      {
+       "do": "say",
+       "speaker": "rin",
+       "text": "有，他就坐在她旁邊。可是她還在問他，她兒子什麼時候下班。",
+       "ja": "来たよ、隣に座ってる。でも、息子の仕事はいつ終わるのって、その人に聞いてる。",
+       "en": "He did. He's sitting next to her. But she keeps asking him when her son gets off work."
+      }
+     ]
+    },
+    {
+     "do": "branch",
+     "when": {
+      "flag": "ch6_roof_end",
+      "equals": "refused"
+     },
+     "steps": [
+      {
+       "do": "wait",
+       "time": 0.3
+      },
+      {
+       "do": "say",
+       "speaker": "rin",
+       "text": "有。他把自己的機器按掉，坐在她旁邊。可是她還在等他下班。",
+       "ja": "来たよ。自分の機械を止めて、隣に座ってる。でも、まだ仕事が終わるのを待ってる。",
+       "en": "He did. He shut off his own machine and sat next to her. But she's still waiting for him."
+      }
+     ]
+    },
+    {
+     "do": "wait",
+     "time": 0.8
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "那就陪她等一下啊。",
+     "ja": "だったら、一緒に待ってやればいい。",
+     "en": "Then wait with her a while."
+    },
+    {
+     "do": "wait",
+     "time": 1.2
+    },
+    {
+     "do": "camera",
+     "pos": [
+      400.0,
+      214.0
+     ],
+     "zoom": 1.5,
+     "time": 2.6
+    },
+    {
+     "do": "wait",
+     "time": 1.6
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "門妳先不要鎖喔。我們家那個還沒有回來。",
+     "ja": "戸はまだ閉めないでくれよ。うちの子が帰ってきてないんだ。",
+     "en": "Don't lock the door yet. Our girl isn't home."
+    },
+    {
+     "do": "wait",
+     "time": 1.0
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "release": true,
+     "time": 0.3,
+     "wait": true
+    },
+    {
+     "do": "face",
+     "id": "rin",
+     "dir": 1
+    },
+    {
+     "do": "wait",
+     "time": 0.8
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "好，我不鎖。",
+     "ja": "うん、閉めない。",
+     "en": "Okay. I won't."
+    },
+    {
+     "do": "wait",
+     "time": 3.2
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 1.8
+    },
+    {
+     "do": "sfx",
+     "id": "amb_drip",
+     "volume": -24
+    },
+    {
+     "do": "wait",
+     "time": 0.4
+    }
+   ],
+   "pose_policy": "supported",
    "when": {
     "flag": "ch6_counter_care_done",
     "equals": true

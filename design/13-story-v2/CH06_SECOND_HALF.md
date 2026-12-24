@@ -6,7 +6,7 @@
 
 2026-12-23 對照遊戲資料：
 
-- 6.06～6.12 都玩得到，主線在 6.10 結束（第七章開工時讀 `ch6_counter_care_done`）。還沒做的只有護理員扶棘的母親離開那一段（NE-567，等 NE-566 的外觀）。
+- 6.06～6.12 都玩得到，主線在 6.10 結束，接著播結尾和章末畫面，再回到店裡（ST-86；第七章開工時讀 `ch6_counter_care_done`）。還沒做的只有護理員扶棘的母親離開那一段（NE-567，等 NE-566 的外觀）。
 - `tools/ch6_ending_probe.tscn` 用同一份存檔從廣場公告走到最後一座電話亭：兩種播出結果各走一次，每寫入一個主線結果就回主選單再繼續，全程只有一個主線目標；最後把看過的過場重播一遍，存檔不變。
 - 四場過場 CH6-1～CH6-4 都做完（ST-72）。第七章還沒有資料，章末目前停在當舖。
 - 已有、可以沿用的：
@@ -179,7 +179,7 @@
    - 依據二：人在花錢時想的是「這筆錢本來還能買什麼」，所以選單同時列出價錢和身上的信用點，讓玩家當場比較（[Irrational Play and Design: The Psychology of Money](https://gamedeveloper.com/design/irrational-play-and-design-the-psychology-of-money)，只看過搜尋摘要，沒有讀全文）。
    - 錢不夠不會卡住：她留在原處，有人照看，之後隨時可以回來。
 7. **M6 的記憶**（6.10 之後可選）：用什麼形式給（記憶片、物品、對話）。**暫定、可推翻（2026-12-22，NE-571）：用物品給。** 陪老 K 坐過以後，廚房矮桌的砧板上有切好的紅蘿蔔，凜去看才會想起，不看也不影響任何進度。理由：這段記憶講的就是切紅蘿蔔，東西在眼前比多做一種收藏介面清楚；《Gone Home》《What Remains of Edith Finch》也是讓玩家自己走過去看東西，才帶出一段往事（[Gone Home 的設計限制](https://www.gamedeveloper.com/design/how-i-gone-home-i-s-design-constraints-lead-to-a-powerful-story)、[Edith Finch 的分析](https://dl.digra.org/index.php/dl/article/download/2943/2927/2986)）。這兩篇談的是整體做法，沒有直接比較「物品」和「收藏品」哪個好。M1～M5 還沒有共用的記憶收藏；日後要做的話，這一段可以搬過去。
-8. **章末條件**：第六章在 6.10 當舖收束就結束，還是要等 6.12 B10 登記；劇本說玩家可以留在當舖、下次經過廣播站再登記。**暫定、可推翻（2026-12-22，NE-572）：主線在 6.10 結束，B10 登記是可做可不做的支線。** 理由：劇本自己寫了可以留在當舖、下次再登記；6.10 是這一章情緒的收尾，後面再要玩家跑一趟廣播站會把它沖淡。支線不急、錯過不罰，也是常見的節奏做法（[支線的節奏](https://pulsegeek.com/articles/pace-side-quests-without-derailing-the-plot)、[不能回頭的點對設計的影響](https://www.gamedeveloper.com/design/points-of-no-returns-and-their-impact-on-game-design)）。程式裡目前沒有「第六章結束」的標記，第七章開工時讀 `ch6_counter_care_done`。
+8. **章末條件**：第六章在 6.10 當舖收束就結束，還是要等 6.12 B10 登記；劇本說玩家可以留在當舖、下次經過廣播站再登記。**暫定、可推翻（2026-12-22，NE-572）：主線在 6.10 結束，B10 登記是可做可不做的支線。** 理由：劇本自己寫了可以留在當舖、下次再登記；6.10 是這一章情緒的收尾，後面再要玩家跑一趟廣播站會把它沖淡。支線不急、錯過不罰，也是常見的節奏做法（[支線的節奏](https://pulsegeek.com/articles/pace-side-quests-without-derailing-the-plot)、[不能回頭的點對設計的影響](https://www.gamedeveloper.com/design/points-of-no-returns-and-their-impact-on-game-design)）。主線負責人 2026-12-24 定案：6.10 做完播結尾和章末畫面，之後回到世界，支線照樣能做（ST-86）。第七章開工時讀 `ch6_counter_care_done`。
 9. **棘的母親**：劇本沒有名字與外觀。卡住 NE-566 的母親部分。
 
 ## 台詞的場景編號與說話者

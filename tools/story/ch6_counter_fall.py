@@ -151,16 +151,23 @@ def _look_up(who: str = "k") -> dict:
     return dict(do="gesture", id=who, name="look_up_slow")
 
 
-def talk_steps() -> tuple[dict, ...]:
-    """三句對答，最後停在他摸索抹布的手。略過前一段的人從這裡開始看，所以每個人都先擺好。"""
-    grope = [K_DOWN - 38.0, FLOOR - 8.0]      # 指尖碰到地板；抹布就在右邊，他沒有摸到
+def seated_steps(shot: dict) -> tuple[dict, ...]:
+    """他靠著櫃台坐在地上，她跪在他跟前、手放在他膝上；凳子和抹布都在跌倒之後的位置。"""
     return (
-        stage(STAGE_ID, SHOT_TALK["x"], SHOT_TALK["y"], zoom=SHOT_TALK["zoom"], fade_in=0.0, feet=FEET),
+        stage(STAGE_ID, shot["x"], shot["y"], zoom=shot["zoom"], fade_in=0.0, feet=FEET),
         _stool(), *_rag(rag_art.USED, RAG_FLOOR),
         _k(K_DOWN, 1, pose="slump", pose_reason=SIT_REASON, pose_support=SIT_SUPPORT),
         _rin(RIN_KNEEL, -1, pose="kneel_both", pose_reason="跪到老K跟前，看著他。", pose_support="兩膝與腳背在店裡的地板上，臀部坐在腳跟上。"),
         _reach("rin", KNEE, 0.0, angle=RIN_ON_KNEE),
-        letterbox(), wait(0.8),
+        letterbox(),
+    )
+
+
+def talk_steps() -> tuple[dict, ...]:
+    """三句對答，最後停在他摸索抹布的手。略過前一段的人從這裡開始看，所以每個人都先擺好。"""
+    grope = [K_DOWN - 38.0, FLOOR - 8.0]      # 指尖碰到地板；抹布就在右邊，他沒有摸到
+    return (
+        *seated_steps(SHOT_TALK), wait(0.8),
         _look_up(), wait(1.2),
         say("old_k", "小朋友，妳是誰家的孩子啊？"), wait(1.0),
         say("rin", "……我住在隔壁，我常常來你這裡玩。"), wait(0.6),

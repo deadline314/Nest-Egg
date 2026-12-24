@@ -6160,7 +6160,7 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch6_broadcast_overpass.tres": "f3761bef2f9c6ff3b85f579ecb4d2c4c7de1c70a33e7a79ea21b235b0d3ef7df",
 "res://data/levels/ch6_broadcast_roof.tres": "e3943619bcd8cc308ce10da39ec160d9dfed02a0b7394fb6f0c48bde06c90c71",
 "res://data/levels/ch6_harbor_plaza.tres": "cb4c492406854431c8689b6957763fd7bce97e3c7a579529bc76a668b152ff0f",
-"res://data/levels/ch6_pawnshop.tres": "5722b865acf78e802d34b112749ab6af52d7ed1d9b8873acfa6ba941f30c6bc0",
+"res://data/levels/ch6_pawnshop.tres": "269536c0cf2ec7d7636a6f4f4ab551b093ef72c3ce493590e1299cf485f49eae",
 "res://data/levels/ch6_pawnshop_bath.tres": "7d7420772e9ce5421ba64a9a68d0550e4857d147933e0654f1bace83dd67d0f9",
 "res://data/levels/ch6_rain_chase_alley.tres": "dfb7c090051c248db9701bd09c9e8a9cfd09ef0e11868df9af1199a5c82c30c7",
 "res://data/levels/ch6_recording_booth.tres": "23f7002e8168114b1813e4326565dac81cbc2b82fd6acb6ef3b7e0da5e3cedef",

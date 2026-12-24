@@ -6203,7 +6203,7 @@
 		},
 		"res://data/levels/ch6_pawnshop.tres": {
 			"layout": "res://data/levels/ch6_pawnshop_map.json",
-			"level_sha256": "5722b865acf78e802d34b112749ab6af52d7ed1d9b8873acfa6ba941f30c6bc0",
+			"level_sha256": "269536c0cf2ec7d7636a6f4f4ab551b093ef72c3ce493590e1299cf485f49eae",
 			"layout_sha256": "0b00fbee040606bec3dfb92d925bcac91d302bfa6ab770c483a0dcaf60272051",
 			"paths": {
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_wall.png": true,
