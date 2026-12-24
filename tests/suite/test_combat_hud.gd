@@ -634,6 +634,10 @@ func _test_banner_below_radio() -> void:
 	check(radio.has_area() and banner.is_showing(), "通訊框與橫幅同時在畫面上")
 	check(not radio.intersects(box), "橫幅排在通訊框下方、不重疊（通訊 %s，橫幅 %s）" % [radio, box])
 	check(box.end.y < 233.0, "排下來的橫幅仍在畫面上半部、不進對話框的位置")
+	var spoken_at := layer._radio_root.position
+	layer._radio_root.position.y = 320.0
+	check(DialogueLayer.radio_rect().position.y > 300.0 and hud._free_toast_row() + banner.size.y <= 360.0, "話說在畫面最底下時，橫幅不會被擠出畫面")
+	layer._radio_root.position = spoken_at
 	Story._scenes.erase("test_radio_banner")
 	for i in 400:
 		await runner.get_tree().physics_frame

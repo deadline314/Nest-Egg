@@ -84,9 +84,7 @@ static func area(data: LevelData, layout: LevelLayout, scene_lines: Callable, en
 				if scene != &"":
 					result["talk"] += float(scene_lines.call(scene)) * TALK_LINE_SECONDS
 		elif res is NpcData:
-			for talk in (res as NpcData).talks:
-				if talk != null:
-					result["talk"] += float(scene_lines.call(talk.scene)) * TALK_LINE_SECONDS
+			result["talk"] += _npc_seconds(res as NpcData, scene_lines)
 	if not layout.boss_spawn.is_empty() and layout.boss_spawn["resource"] is EnemyData:
 		enemy_cells.append({"x": (layout.boss_spawn["cell"] as Vector2i).x, "health": (layout.boss_spawn["resource"] as EnemyData).max_health})
 	for id in data.story_triggers:
@@ -130,6 +128,22 @@ static func chapter(areas: Array, cutscene_seconds: float) -> Dictionary:
 	var minutes := first_time / 60.0
 	return {"seconds": play + cutscene_seconds, "first_time_minutes": minutes, "encounters": encounters,
 			"encounters_per_minute": float(encounters) / maxf(0.1, minutes), "cutscene_share": cutscene_seconds / maxf(1.0, first_time)}
+
+
+## 同一個人的對話：沒有條件的每段都算；有條件的是互相替代的版本（同一趟只會聽到一種），只算最長的一段。
+## 物件上的字（告示、開關）看一眼就走，算氣泡的速度。
+static func _npc_seconds(npc: NpcData, scene_lines: Callable) -> float:
+	var lines := 0.0
+	var variant := 0.0
+	for talk in npc.talks:
+		if talk == null:
+			continue
+		var count := float(scene_lines.call(talk.scene))
+		if talk.requires_flag == &"" and talk.unless_flag == &"" and talk.after_scene == &"" and talk.min_talks == 0 and talk.min_deaths == 0 and talk.requires_item == &"" and talk.custody_conditions().is_empty():
+			lines += count
+		else:
+			variant = maxf(variant, count)
+	return (lines + variant) * (BUBBLE_LINE_SECONDS if npc.kind == NpcData.Kind.OBJECT else TALK_LINE_SECONDS)
 
 
 static func _kill_seconds(health: int) -> float:

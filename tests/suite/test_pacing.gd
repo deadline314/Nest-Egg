@@ -49,6 +49,16 @@ func _test_algorithm() -> void:
 	check(is_equal_approx(float(estimate["combat"]), kills), "combat time adds up from enemy health (%.1f vs %.1f)" % [float(estimate["combat"]), kills])
 	var given := PacingEstimate.area(LevelData.new(), layout, none, [Vector2(30, 50), Vector2(90, 110), Vector2(150, 160)] as Array[Vector2])
 	check(int(given["encounters"]) == 3, "encounter ranges from the design data override the enemy clustering")
+	var npc := NpcData.new()
+	for flag: StringName in [&"", &"returned", &"pawned"]:
+		var talk := NpcTalk.new()
+		talk.scene = &"talk"
+		talk.requires_flag = flag
+		npc.talks.append(talk)
+	var three := func(_id: StringName) -> int: return 3
+	check(is_equal_approx(PacingEstimate._npc_seconds(npc, three), 6.0 * PacingEstimate.TALK_LINE_SECONDS), "talks that replace one another are heard once")
+	npc.kind = NpcData.Kind.OBJECT
+	check(is_equal_approx(PacingEstimate._npc_seconds(npc, three), 6.0 * PacingEstimate.BUBBLE_LINE_SECONDS), "a notice is read in passing")
 	var chapter := PacingEstimate.chapter([{"total": 600.0, "encounters": 10}, {"total": 300.0, "encounters": 4}], 100.0)
 	var expected := 900.0 * PacingEstimate.FIRST_TIME_FACTOR + float(PacingEstimate.EXPECTED_DEATHS) * PacingEstimate.RETRY_SECONDS + 100.0
 	check(is_equal_approx(float(chapter["first_time_minutes"]) * 60.0, expected), "a first playthrough is the skilled time times the factor, plus deaths, plus cutscenes")

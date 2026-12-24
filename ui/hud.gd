@@ -657,8 +657,9 @@ func _update_toast(delta: float) -> void:
 func _free_toast_row() -> float:
 	var rows := HudRules.banner_rows().duplicate()
 	var radio := DialogueLayer.radio_rect()
-	if radio.has_area():
-		rows.insert(1, radio.end.y + TOAST_GAP)
+	var below := radio.end.y + TOAST_GAP
+	if radio.has_area() and below + toast_banner.size.y <= get_viewport().get_visible_rect().size.y:  # 話說在畫面最底下時，它的下面沒有位置
+		rows.insert(1, below)
 	var best: float = rows[0]
 	var least := INF
 	for y: float in rows:
