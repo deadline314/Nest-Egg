@@ -499,8 +499,8 @@ def build_lounge_front():
     a.stand(44, 'ⓠ')
     a.stand(53, '↰')
     # 客人簿（BG-40）：攤開的客人簿放在矮桌上，旁邊一盞落地紙燈，互動點就在桌前。
+    a.prop('guest_book_room__paper_floor_lamp', 47)  # 先排，椅子畫在燈桿前面
     a.prop('guest_book_room__guest_book_table', 43)
-    a.prop('guest_book_room__paper_floor_lamp', 47)
     a.prop('revival_lounge__booth_sofa', 48)
     a.lamp(16, 14)
     a.lamp(34, 14)

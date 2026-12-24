@@ -370,7 +370,7 @@
    "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__tarp_folded.png",
    "pos": [
     236.0,
-    202.84603174603174
+    224.84603174603174
    ],
    "scale": 0.3198412698412698,
    "source_width": 126,
@@ -379,7 +379,7 @@
    "visible": true,
    "depth": "back",
    "lighting": "physical",
-   "support": "帳桌桌面 y215"
+   "support": "帳桌桌面 y237"
   },
   {
    "kind": "sprite",
@@ -733,12 +733,12 @@
  "furniture": [
   {
    "id": "ledger_desk",
-   "kind": "counter",
+   "kind": "table",
    "rect": [
-    217,
-    215,
-    165,
-    69
+    218,
+    237.0,
+    162,
+    47
    ]
   },
   {

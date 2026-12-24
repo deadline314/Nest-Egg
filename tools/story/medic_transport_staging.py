@@ -1,7 +1,7 @@
 """S13「帳櫃開了，她卻沒有站起來」的舞台與演出（導演稿 design/13-story-v2/CH02_S13_DIRECTION.md；NE-507、NE-508）。
 
 舞台（地面 y=296，演員縮放 1.9，凜約 111 高 ≈ 65 舞台像素／公尺），由左到右：
-書架 → 帳桌 x217～382（桌上摺好的防水油布）→ 粉紅小房間 x400～500（鷺倒下時在她身後）→
+書架 → 帳桌 x218～380（桌上摺好的防水油布）→ 粉紅小房間 x400～500（鷺倒下時在她身後）→
 裝卸機 x495～592（長臂樞紐在機身左上角，約胸口高；紅色斷電桿在左側板）→ 黑色牆柱 x591～611（沒有人在它後面）→
 家屬出口鐵柵門 x612～698（拉開時滑到左邊靠著牆柱，鍊子勾在柱上的掛鉤）。通風窗在裝卸機上方，冷白的光斜落到鷺倒下的地方。
 
@@ -20,6 +20,7 @@ import struct
 from pathlib import Path
 
 from build_ch1_story import actor
+from ledger_dispute_staging import DESK_TOP
 
 ART = 'res://art/environment/scene_props/ch2_medic_transport/'
 PREFIX = 'ch2_medic_transport__'
@@ -115,7 +116,7 @@ CHAIR_SEAT = {'id': 'restraint_chair_seat', 'kind': 'seat',
 
 # --- 防水油布 ------------------------------------------------------------------------------------------
 TARP_F_SCALE = 0.62 * M / png_size('tarp_folded')[0]
-TARP_F_POS = [236.0, 215.0 - png_size('tarp_folded')[1] * TARP_F_SCALE]
+TARP_F_POS = [236.0, DESK_TOP - png_size('tarp_folded')[1] * TARP_F_SCALE]
 TARP_F_GRIP = src('tarp_folded', (129, 39), [64.0, 6.0])
 TARP_F_MASS = src('tarp_folded', (129, 39), [64.0, 30.0])
 TARP_D_SCALE = 74.0 / 352.0   # 從肩蓋到膝（約 1.15 公尺）
@@ -224,7 +225,7 @@ WIDTHS = {'closed_umbrella': 109, 'yellow_umbrella': 56, 'stretcher': 545, 'rest
 SUPPORT = {'pause_box': '帳房右側實牆支架', 'pause_lock': '牆上隔離箱暫停閂', 'maintenance_key': '醫護掌心/制服腰袋',
            'restraint': '擔架床框的固定束帶', 'strap_over': '擔架側欄上的固定扣', 'equipment_bag': '擔架側框的掛鉤', 'exit_panel': '固定門框內滑門導軌',
            'loader_body': '四個實心輪落在帳房地板 y296', 'loader_arm': '機身左上角的軸座', 'breaker_lever': '機身左側板的斷電桿槽',
-           'tarp_folded': '帳桌桌面 y215', 'cot_legs': '四個腳輪落在地板 y296', 'cot_legs_folded': '四個腳輪落在地板 y296', 'chain_hook': '牆柱上的掛鉤',
+           'tarp_folded': '帳桌桌面 y237', 'cot_legs': '四個腳輪落在地板 y296', 'cot_legs_folded': '四個腳輪落在地板 y296', 'chain_hook': '牆柱上的掛鉤',
            'vent_window': '右牆高處的窗框', 'restraint_chair': '四隻椅腳落在地板 y296'}
 
 
@@ -650,7 +651,7 @@ def fall_clear():
         reach('rin', 'rin', hand='back', release=True, time=.5), camera(442 + FALL_DX * .5, 262, 1.3, time=1.2), wait(.6),
         pose('rin', 'idle'), wait(.6),
         # 拍 8：到帳桌拿防水油布，回來從肩蓋到膝（臉露在外）
-        # 站在油布右邊（油布在桌上 x 236～276）拿：站在它前面時，桌上的油布會疊在她的肩上（NE-551）；帳桌和她胸口一樣高，不用彎腰
+        # 站在油布右邊（油布在桌上 x 236～276）拿：站在它前面時，桌上的油布會疊在她的肩上（NE-551）；桌面在她腰的高度，不用彎腰
         move('rin', [TARP_PICK_X, FLOOR], 2.1),
         dict(do='face', id='rin', dir=-1), wait(.3),
         reach('rin', 'rin', prop=TARP_FOLDED, to=TARP_F_GRIP, time=.4, angle=3.14),

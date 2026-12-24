@@ -5,12 +5,12 @@
 [resource]
 script = ExtResource("1_prop")
 id = &"neon_market__rent_window"
-display_name = "租攤視窗"
+display_name = "租攤窗口"
 texture = "res://art/environment/scene_props/neon_market/neon_market__rent_window.png"
 light_energy = 0.6
-light_radius = 60
+light_radius = 50
 light_color = Color(1, 0.86, 0.62, 1)
-light_offset = Vector2(19.3, 13.3)
+light_offset = Vector2(12.8, 26.2)
 has_glow = true
-size = Vector2(38.4, 63)
+size = Vector2(49.1, 63)
 category = &"scene"

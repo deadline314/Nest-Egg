@@ -163,12 +163,12 @@
  "furniture": [
   {
    "id": "ledger_desk",
-   "kind": "counter",
+   "kind": "table",
    "rect": [
-    217,
-    215,
-    165,
-    69
+    218,
+    237.0,
+    162,
+    47
    ]
   }
  ]

@@ -2403,7 +2403,7 @@
      "do": "scene",
      "id": "ch3_clinic_counter",
      "pos": [
-      440,
+      372,
       262.2
      ],
      "zoom": 1.25,
@@ -2414,28 +2414,30 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      420,
+      315,
       302
      ],
      "facing": 1,
      "scale": 2.14,
      "weapon": "",
      "speaker": "rin",
-     "ground": 302
+     "ground": 302,
+     "layer": 2
     },
     {
      "do": "actor",
      "id": "zhi",
      "kind": "zhi",
      "pos": [
-      510,
+      405,
       276
      ],
      "facing": -1,
      "scale": 2.0,
      "weapon": "",
      "speaker": "zhi",
-     "ground": 276
+     "ground": 276,
+     "layer": 0
     },
     {
      "do": "say",
@@ -2473,7 +2475,7 @@
      "do": "move",
      "id": "rin",
      "to": [
-      435,
+      330,
       302
      ],
      "time": 0.65,
@@ -2483,7 +2485,7 @@
      "do": "move",
      "id": "zhi",
      "to": [
-      501,
+      396,
       276
      ],
      "time": 0.95,
@@ -2533,7 +2535,7 @@
      "angle": 2.34,
      "wait": true,
      "to": [
-      472.2,
+      367.2,
       205
      ],
      "time": 0.36
@@ -2586,7 +2588,7 @@
      "angle": 0.0,
      "wait": true,
      "to": [
-      449,
+      344,
       215
      ],
      "time": 0.4,
@@ -2685,7 +2687,7 @@
      "do": "scene",
      "id": "ch3_clinic_counter",
      "pos": [
-      440,
+      372,
       262.2
      ],
      "zoom": 1.25,
@@ -2696,28 +2698,30 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      420,
+      315,
       302
      ],
      "facing": 1,
      "scale": 2.14,
      "weapon": "",
      "speaker": "rin",
-     "ground": 302
+     "ground": 302,
+     "layer": 2
     },
     {
      "do": "actor",
      "id": "zhi",
      "kind": "zhi",
      "pos": [
-      510,
+      405,
       276
      ],
      "facing": -1,
      "scale": 2.0,
      "weapon": "",
      "speaker": "zhi",
-     "ground": 276
+     "ground": 276,
+     "layer": 0
     },
     {
      "do": "say",
@@ -2764,7 +2768,7 @@
      "do": "scene",
      "id": "ch3_clinic_counter",
      "pos": [
-      440,
+      372,
       262.2
      ],
      "zoom": 1.25,
@@ -2775,28 +2779,30 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      420,
+      315,
       302
      ],
      "facing": 1,
      "scale": 2.14,
      "weapon": "",
      "speaker": "rin",
-     "ground": 302
+     "ground": 302,
+     "layer": 2
     },
     {
      "do": "actor",
      "id": "zhi",
      "kind": "zhi",
      "pos": [
-      510,
+      405,
       276
      ],
      "facing": -1,
      "scale": 2.0,
      "weapon": "",
      "speaker": "zhi",
-     "ground": 276
+     "ground": 276,
+     "layer": 0
     },
     {
      "do": "say",

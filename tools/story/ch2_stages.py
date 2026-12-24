@@ -12,6 +12,7 @@ from dataclasses import replace
 
 import rent_window_staging
 import ledger_dispute_staging
+from ledger_dispute_staging import DESK_TOP as LEDGER_DESK_TOP
 import medic_transport_staging
 import booth_return_staging
 import collection_receipt_staging
@@ -24,15 +25,15 @@ from build_ch1_story import actor as stage_actor
 from stage_model import PROP_ART, ROOT, STAGE_DATA, Cast, Stage, _res_path, background, floor_extension, png_width, prop_layer, prop_size  # noqa: F401  其他章的舞台檔也從這裡取
 
 # --- 帳房（S13）：art/environment/scenes/yong_hideout.webp ---------------------------------------------
-# 量自立繪：辦公桌正面 x 217～382、桌面 y≈215、桌腳落地 y≈284（高 69）；木地板前緣 y≈311，演員站在 296。
-# 縮放照桌高定：桌高 69 是身高的 0.63（高辦公桌，比例表 counter 0.6～0.64）→ 58 × 1.9 ≈ 110。
+# 辦公桌是地圖那張大桌（BG-150，tools/assets/build_matched_scenes.py 畫進立繪）：正面 x 218～380、桌面 y≈237、桌腳落地 y≈284（高 47）；木地板前緣 y≈311，演員站在 296。
+# 縮放 1.9：58 × 1.9 ≈ 110，桌高 47 是身高的 0.43（比例表 table 0.41～0.45）。
 LEDGER = Stage(
     "ch2_ledger_office", floor=296, scale=1.9, shot=(320, 200, 1.2),
     layers=({"kind": "gradient", "top": "#120808", "bottom": "#2a1410", "parallax": 0.0},
             background("yong_hideout"),
             {"kind": "glow", "pos": [310, 160], "radius": 150, "color": "#ffd08a", "intensity": 0.6, "additive": True, "alpha": 0.3,
              "pulse": 0.05, "pulse_depth": 0.2}),
-    furniture=({"id": "ledger_desk", "kind": "counter", "rect": [217, 215, 165, 69]},))
+    furniture=({"id": "ledger_desk", "kind": "table", "rect": [218, LEDGER_DESK_TOP, 162, 47]},))
 
 LEDGER_DISPUTE = replace(LEDGER, ident="ch2_ledger_dispute", shot=(300, 216, 1.22),
                          layers=LEDGER.layers + ledger_dispute_staging.layers())

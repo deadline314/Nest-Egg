@@ -1,7 +1,7 @@
 {
  "camera": {
   "pos": [
-   440,
+   372,
    196
   ],
   "zoom": 1.25
@@ -15,11 +15,12 @@
    "id": "clinic_counter",
    "kind": "counter",
    "rect": [
-    460,
-    213,
-    244,
-    77
-   ]
+    294,
+    229,
+    241,
+    62
+   ],
+   "exempt": "和地圖的掛號窗口同一座，檯面在腰的高度"
   }
  ],
  "layers": [
@@ -66,39 +67,20 @@
    "kind": "sprite",
    "path": "res://art/environment/scenes/clinic.webp",
    "pos": [
-    460.0,
-    217.5
+    294.0,
+    218.0
    ],
    "scale": 0.5,
    "filter": "linear",
    "source_width": 1536,
    "modulate": "#d2d8dc",
    "region": [
-    1048,
-    507,
-    164,
-    253
+    716,
+    508,
+    481,
+    148
    ],
-   "depth": "front"
-  },
-  {
-   "kind": "sprite",
-   "path": "res://art/environment/scenes/clinic.webp",
-   "pos": [
-    542.0,
-    211.0
-   ],
-   "scale": 0.5,
-   "filter": "linear",
-   "source_width": 1536,
-   "modulate": "#d2d8dc",
-   "region": [
-    1212,
-    494,
-    324,
-    266
-   ],
-   "depth": "front"
+   "actor_slot": 1
   },
   {
    "kind": "sprite",
@@ -106,7 +88,7 @@
    "path": "res://art/items/world/document.png",
    "source_width": 96,
    "pos": [
-    480,
+    375,
     190
    ],
    "scale": 0.14,

@@ -1,24 +1,24 @@
 {
   "generation": "none；原圖分件、相鄰原像素底層與既有字型印記",
   "sources": {
-    "art/environment/scene_props/neon_market/neon_market__rent_window.png": "4ce31f98278f0269f3fd16e008b8487e2ca5d56830b0238d865618fba55ac9a4",
-    "art/environment/scene_props/neon_market/neon_market__rent_window_n.png": "dc10eedda08df5e19a5b064156f897a1d098791e46f722258096bf5f88ffa68c",
-    "art/environment/scene_props/neon_market/neon_market__rent_window_glow.png": "a4c8426e4bff07e5daa627579c3a89448f57ab8d3c02a5bc9d40161fc752a0c0",
+    "assets_src/generated/rent_window_source/rent_window.png": "4ce31f98278f0269f3fd16e008b8487e2ca5d56830b0238d865618fba55ac9a4",
+    "assets_src/generated/rent_window_source/rent_window_n.png": "dc10eedda08df5e19a5b064156f897a1d098791e46f722258096bf5f88ffa68c",
+    "assets_src/generated/rent_window_source/rent_window_glow.png": "a4c8426e4bff07e5daa627579c3a89448f57ab8d3c02a5bc9d40161fc752a0c0",
     "art/environment/scene_props/guest_book_contacts/zheng_slip_lay_8.png": "01eee475e8b8a237cd09bc321e995ef11ee6e85b95d06cdb103c3ba19166c07a",
     "art/fonts/NotoSansTC-Regular-subset.ttf": "93f5ef2809589884549ca6c76265e51849a09be4337b2599526a911808a1a21b"
   },
   "config": {
     "description": "S08既有窗口/印章受限分件與文件印記；沒有模型生成或原圖修改。",
     "sources": {
-      "art/environment/scene_props/neon_market/neon_market__rent_window.png": "4ce31f98278f0269f3fd16e008b8487e2ca5d56830b0238d865618fba55ac9a4",
-      "art/environment/scene_props/neon_market/neon_market__rent_window_n.png": "dc10eedda08df5e19a5b064156f897a1d098791e46f722258096bf5f88ffa68c",
-      "art/environment/scene_props/neon_market/neon_market__rent_window_glow.png": "a4c8426e4bff07e5daa627579c3a89448f57ab8d3c02a5bc9d40161fc752a0c0",
+      "assets_src/generated/rent_window_source/rent_window.png": "4ce31f98278f0269f3fd16e008b8487e2ca5d56830b0238d865618fba55ac9a4",
+      "assets_src/generated/rent_window_source/rent_window_n.png": "dc10eedda08df5e19a5b064156f897a1d098791e46f722258096bf5f88ffa68c",
+      "assets_src/generated/rent_window_source/rent_window_glow.png": "a4c8426e4bff07e5daa627579c3a89448f57ab8d3c02a5bc9d40161fc752a0c0",
       "art/environment/scene_props/guest_book_contacts/zheng_slip_lay_8.png": "01eee475e8b8a237cd09bc321e995ef11ee6e85b95d06cdb103c3ba19166c07a",
       "art/fonts/NotoSansTC-Regular-subset.ttf": "93f5ef2809589884549ca6c76265e51849a09be4337b2599526a911808a1a21b"
     },
-    "window": "art/environment/scene_props/neon_market/neon_market__rent_window.png",
-    "normal": "art/environment/scene_props/neon_market/neon_market__rent_window_n.png",
-    "glow": "art/environment/scene_props/neon_market/neon_market__rent_window_glow.png",
+    "window": "assets_src/generated/rent_window_source/rent_window.png",
+    "normal": "assets_src/generated/rent_window_source/rent_window_n.png",
+    "glow": "assets_src/generated/rent_window_source/rent_window_glow.png",
     "paper": "art/environment/scene_props/guest_book_contacts/zheng_slip_lay_8.png",
     "font": "art/fonts/NotoSansTC-Regular-subset.ttf",
     "window_canvas": [

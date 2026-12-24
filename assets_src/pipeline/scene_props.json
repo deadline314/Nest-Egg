@@ -693,38 +693,6 @@
    }
   },
   {
-   "id": "dawn_noodle_stall__ali_noodle_cart",
-   "scene": "dawn_noodle_stall",
-   "seed": 7697,
-   "fit": "meters",
-   "glow": "warm",
-   "data": {
-    "steam": true,
-    "steam_offset": "Vector2(26, 14)",
-    "flicker": 0.06,
-    "light_color": "Color(1.0, 0.75, 0.35, 1)",
-    "light_radius": 50,
-    "light_energy": 0.6
-   },
-   "texture_scale": 6,
-   "prompt": "A small wooden noodle vendor cart seen from the front: a green-painted wooden counter on two bicycle wheels with a big steaming aluminium pot, stacked white bowls, bottles of sauces, jars of chopsticks, a corrugated tin roof canopy with a single warm yellow bare bulb, a blank white shop sign board hanging at the front, a little cloth curtain, proportions about eight wide to seven tall.",
-   "anchor": {
-    "size": [
-     75.4,
-     66.0
-    ],
-    "light_offset": [
-     37.7,
-     13.2
-    ]
-   },
-   "height_m": 2.2,
-   "new": {
-    "display_name": "阿梨的小麵攤車",
-    "category": "scene"
-   }
-  },
-  {
    "id": "dawn_noodle_stall__hanging_lantern",
    "scene": "dawn_noodle_stall",
    "seed": 6801,
@@ -1073,66 +1041,6 @@
    "height_m": 0.7,
    "new": {
     "display_name": "示波器",
-    "category": "scene"
-   }
-  },
-  {
-   "id": "guest_book_room__guest_book_table",
-   "scene": "guest_book_room",
-   "seed": 7414,
-   "fit": "meters",
-   "glow": "warm",
-   "data": {
-    "flicker": 0.06,
-    "light_color": "Color(1.0, 0.7, 0.4, 1)",
-    "light_radius": 30,
-    "light_energy": 0.4
-   },
-   "texture_scale": 10,
-   "prompt": "A low round lacquered table seen from the side with two flat floor cushions, on the table a large open guest book with handwritten notes and small sketches, a fountain pen, a teapot with two little cups, a small candle in a glass, rain-darkened wood, proportions about nine wide to five tall.",
-   "anchor": {
-    "size": [
-     40.5,
-     22.5
-    ],
-    "light_offset": [
-     22.3,
-     6.8
-    ]
-   },
-   "height_m": 0.75,
-   "new": {
-    "display_name": "客人簿與矮桌",
-    "category": "scene"
-   }
-  },
-  {
-   "id": "guest_book_room__paper_floor_lamp",
-   "scene": "guest_book_room",
-   "seed": 5616,
-   "fit": "meters",
-   "glow": "bulb",
-   "data": {
-    "flicker": 0.06,
-    "light_color": "Color(1.0, 0.7, 0.35, 1)",
-    "light_radius": 50,
-    "light_energy": 0.6
-   },
-   "texture_scale": 8,
-   "prompt": "A tall Japanese-style paper floor lamp seen from the front: a slim dark wooden frame with warm glowing orange-yellow rice-paper panels and a thin wooden base, subtle paper texture, a small tassel at the top, proportions about two wide to three tall.",
-   "anchor": {
-    "size": [
-     30.0,
-     45.0
-    ],
-    "light_offset": [
-     15.0,
-     20.2
-    ]
-   },
-   "height_m": 1.5,
-   "new": {
-    "display_name": "落地紙燈",
     "category": "scene"
    }
   },
@@ -11985,35 +11893,6 @@
     "display_name": "檢查桌與置物籃",
     "category": "scene"
    }
-  },
-  {
-   "id": "neon_market__rent_window",
-   "scene": "neon_market",
-   "seed": 7301,
-   "fit": "meters",
-   "height_m": 2.1,
-   "texture_scale": 8,
-   "normal": {
-    "profile": "pillow"
-   },
-   "prompt": "A stall-rental service hatch set in a market wall seen straight from the front: a steel-framed window with a half-lowered roller shutter, a brass speaking grille, a worn wooden counter ledge with a rubber stamp, an ink pad and a spike of paper receipts, a ticket number roll dispenser on the right, a small glowing amber lamp above the frame, proportions about two wide to three tall.",
-   "anchor": {
-    "size": [
-     42.0,
-     63.0
-    ]
-   },
-   "new": {
-    "display_name": "租攤視窗",
-    "category": "scene"
-   },
-   "glow": "warm",
-   "data": {
-    "light_color": "Color(1, 0.86, 0.62, 1)",
-    "light_radius": 60,
-    "light_energy": 0.6
-   },
-   "light_from_glow": true
   },
   {
    "id": "dock_warehouse__collection_book_stand",

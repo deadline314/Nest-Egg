@@ -146,17 +146,17 @@ DISPATCH = {
 
 
 # 夾層診所的公開櫃檯（C04，ST-21）：舞台用 art/environment/scenes/clinic.webp（1536×864 縮 0.5，鋪滿 -64..704 × -36..396）。
-# 量自立繪：接待櫃檯正面左緣 x≈460、頂面 y≈213、左下角落地 y≈290（正面高約 77）；後牆踢腳線 y≈276。
-# 櫃檯正面切成一塊畫在演員前面（depth front），芷姐站在櫃檯後只露出上半身；凜站在櫃檯左前方的地板上。
-# 縮放照櫃檯高度定：櫃檯正面高 77 是身高的 0.62（stage_proportions 的 counter 0.6～0.64）→ 凜 58 × 2.14 ≈ 124；芷姐在後面一點，縮放 2.0。
+# 掛號窗口是地圖那座（BG-150，tools/assets/build_matched_scenes.py 畫進立繪）：x 294～535、檯面後緣 y≈218、前緣 y≈229、落地 y≈291；窗洞 x 328～502、y 153～218。後牆踢腳線 y≈276。
+# 檯面以下切成一塊，畫在芷姐前面、凜後面（actor_slot 1）：芷姐站在窗裡露出上半身，凜站在窗外。
+# 凜 58 × 2.14 ≈ 124，檯面在她腰的高度；芷姐在窗裡、離鏡頭遠一點，縮放 2.0，頭頂在窗洞上緣以內。
 CLINIC_STAGE = "ch3_clinic_counter"
 CLINIC_FLOOR = 302
 CLINIC_BEHIND = 276
-# 芷姐站在電話座與螢幕之間（x 480～540 的空檔；原本在 584 被螢幕擋住腰與手，NE-502），凜站到櫃檯左端前。
-CLINIC_CAST = (("rin", "rin", 420, CLINIC_FLOOR, 1, 2.14), ("zhi", "zhi", 510, CLINIC_BEHIND, -1, 2.0))
-CLINIC_SHOT = (440, 196, 1.25)  # 鏡頭右緣停在立繪右緣（704）以內
-# 櫃檯左端檯面低於右側。分兩塊，讓移到遞單位置的芷姐被檯面遮住腰部。
-CLINIC_COUNTER_REGIONS = ([1048, 507, 164, 253], [1212, 494, 324, 266])
+# 芷姐站在椅子前、螢幕左邊；凜站在窗洞左緣外，兩人之間留給遞單子的手。
+CLINIC_CAST = (("rin", "rin", 315, CLINIC_FLOOR, 1, 2.14, 2), ("zhi", "zhi", 405, CLINIC_BEHIND, -1, 2.0, 0))
+CLINIC_SHOT = (372, 196, 1.25)
+# 立繪像素：檯面後緣以下、整座窗口的寬度。
+CLINIC_COUNTER_REGION = [716, 508, 481, 148]
 CLINIC_SLIP = "clinic_review_slip"
 CLINIC_SLIP_ZHI = [73, 45]
 CLINIC_SLIP_RIN = [19, 45]
@@ -166,19 +166,20 @@ def clinic_stage() -> dict:
     """診所公開櫃檯的舞台（data/cutscene/stages/ch3_clinic_counter.json 由 build_ch3_story.py 寫出）。"""
     background = {"kind": "sprite", "path": "res://art/environment/scenes/clinic.webp", "pos": [-64, -36.0], "scale": 0.5,
                   "filter": "linear", "source_width": 1536, "modulate": "#d2d8dc"}
-    counter_front = [dict(background, pos=[-64 + region[0] * 0.5, -36.0 + region[1] * 0.5],
-                          region=region, depth="front") for region in CLINIC_COUNTER_REGIONS]
+    region = CLINIC_COUNTER_REGION
+    counter_front = dict(background, pos=[-64 + region[0] * 0.5, -36.0 + region[1] * 0.5], region=region, actor_slot=1)
     layers = [
         {"kind": "gradient", "top": "#1a2026", "bottom": "#2a3238", "parallax": 0.0},
         {"kind": "rect", "rect": [-200, 392, 1040, 160], "color": "#9aa0a6"},
         background,
         # 白色診間壓暗一點，凜的白髮與芷姐的淺色制服才不會糊進牆面（同 NE-251）。
         {"kind": "glow", "pos": [470, 120], "radius": 300, "color": "#0c1218", "intensity": 1.0, "alpha": 0.25},
-        *counter_front,
+        counter_front,
         dict(kind="sprite", id=CLINIC_SLIP, path="res://art/items/world/document.png", source_width=96,
-             pos=[480, 190], scale=0.14, depth="front", filter="linear", visible=False, glow=False),
+             pos=[375, 190], scale=0.14, depth="front", filter="linear", visible=False, glow=False),
     ]
-    furniture = [{"id": "clinic_counter", "kind": "counter", "rect": [460, 213, 244, 77]}]
+    furniture = [{"id": "clinic_counter", "kind": "counter", "rect": [294, 229, 241, 62],
+                  "exempt": "和地圖的掛號窗口同一座，檯面在腰的高度"}]
     return {"camera": {"pos": list(CLINIC_SHOT[:2]), "zoom": CLINIC_SHOT[2]}, "floor": CLINIC_FLOOR,
             "floors": [CLINIC_BEHIND], "furniture": furniture, "layers": layers}
 
@@ -186,8 +187,8 @@ def clinic_stage() -> dict:
 def _clinic_staged(lines: tuple, opening: bool = False) -> list[dict]:
     x, y, zoom = CLINIC_SHOT
     steps = [stage_scene(CLINIC_STAGE, x=x, y=y, zoom=zoom, fade_in=0.8 if opening else 0.25, feet=CLINIC_FLOOR)]
-    for ident, kind, ax, ay, facing, scale in CLINIC_CAST:
-        steps.append(dict(stage_actor(ident, kind, ax, ay, facing=facing, scale=scale, speaker=kind, weapon=""), ground=ay))
+    for ident, kind, ax, ay, facing, scale, layer in CLINIC_CAST:
+        steps.append(dict(stage_actor(ident, kind, ax, ay, facing=facing, scale=scale, speaker=kind, weapon=""), ground=ay, layer=layer))
     return steps + beats(*lines)
 
 
@@ -195,18 +196,18 @@ def _clinic_review_handoff() -> list[dict]:
     zhi = dict(do="reach", id="zhi", hand="front", contact=[99.5, 16.5], angle=2.34, wait=True)
     rin = dict(do="reach", id="rin", hand="front", contact=[96.5, 37.5], angle=0.0, wait=True)
     return [
-        dict(stage_move("rin", 435, CLINIC_FLOOR, t=0.65), wait=False),
-        stage_move("zhi", 501, CLINIC_BEHIND, t=0.95),
+        dict(stage_move("rin", 330, CLINIC_FLOOR, t=0.65), wait=False),
+        stage_move("zhi", 396, CLINIC_BEHIND, t=0.95),
         dict(zhi, space="prop", prop=CLINIC_SLIP, to=CLINIC_SLIP_ZHI, time=0.28),
         dict(do="prop_visible", id=CLINIC_SLIP, visible=True),
         dict(do="prop_hold", id=CLINIC_SLIP, actor="zhi", hand="front", point=CLINIC_SLIP_ZHI),
-        dict(zhi, to=[472.2, 205], time=0.36),
+        dict(zhi, to=[367.2, 205], time=0.36),
         dict(rin, space="prop", prop=CLINIC_SLIP, to=CLINIC_SLIP_RIN, time=0.35),
         stage_wait(0.2),
         dict(do="prop_release", id=CLINIC_SLIP),
         dict(do="prop_hold", id=CLINIC_SLIP, actor="rin", hand="front", point=CLINIC_SLIP_RIN),
         dict(do="reach", id="zhi", hand="front", release=True, time=0.28, wait=False),
-        dict(rin, to=[449, 215], time=0.4),
+        dict(rin, to=[344, 215], time=0.4),
         stage_wait(0.18),
         dict(do="prop_visible", id=CLINIC_SLIP, visible=False),
         dict(do="prop_release", id=CLINIC_SLIP),

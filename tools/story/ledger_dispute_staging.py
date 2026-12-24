@@ -5,7 +5,7 @@ from guest_ticket_staging import PAPER_FIT, PATH, SOURCE_WIDTH, STATES
 from market_pass_staging import RIN_HAND
 
 
-DESK_TOP = 215.0
+DESK_TOP = 237.0
 RIN_X = 210.0
 PAPER_SCALE = 0.20 * PAPER_FIT
 PAPER_POINT = [14, 42]  # 紙靠凜這一側的邊緣：拳頭捏著邊，不擋字

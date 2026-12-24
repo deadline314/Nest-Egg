@@ -4,7 +4,7 @@
     python tools/assets/place_drawn_props.py [id ...]
 
 Sources: assets_src/generated/drawn_props/<id>.png (transparent, larger than needed). The picture is cut to its outline, scaled to
-`TEXELS` texture pixels per world pixel at the real height in LIST, given a normal map, and its .tres is created or resized.
+`TEXELS` texture pixels per world pixel at the real height in LIST, given a normal map (and an emissive layer when GLOW names it), and its .tres is created or resized.
 """
 from __future__ import annotations
 
@@ -15,6 +15,7 @@ from PIL import Image
 
 from build_props import ROOT, fmt, set_field
 from depth_normals import depth_normal_map
+from qwen_matte import glow_mask
 
 TEXELS = 8.0
 # id: (display name, world height in px (58 px = 1.7 m), normal profile, extra fields of a new .tres)
@@ -34,6 +35,15 @@ LIST = {
     "broadcast_outside__glue_pot": ("補膠罐", 7.6, "pillow", ""),
     "recording_booth__request_book": ("點歌簿", 10.1, "flat", ""),
     "recording_booth__request_slips": ("夾好的點歌單", 6.4, "flat", ""),
+    "dawn_noodle_stall__ali_noodle_cart": ("阿梨的小麵攤車", 66.0, "flat", ""),   # 這四件照過場背景重畫（BG-150），過場和地圖才是同一件
+    "guest_book_room__guest_book_table": ("客人簿桌椅", 31.5, "pillow", ""),   # 桌面 0.43 個人高，椅面 0.28
+    "guest_book_room__paper_floor_lamp": ("布罩落地燈", 45.0, "pillow", ""),
+    "neon_market__rent_window": ("租攤窗口", 63.0, "flat", ""),
+}
+# id -> rules of the emissive layer (qwen_matte.glow_mask): what is already lit in the drawing.
+GLOW = {
+    "guest_book_room__paper_floor_lamp": [{"hue": [15, 65], "smin": 0.2, "vmin": 0.85, "soft": 1.5}],
+    "neon_market__rent_window": [{"hue": [15, 70], "smin": 0.06, "vmin": 0.78, "soft": 1.2}],
 }
 TRES = """[gd_resource type="Resource" script_class="PropData" format=3]
 
@@ -67,6 +77,15 @@ def place(ident: str) -> None:
     Image.fromarray((depth_normal_map(out, profile) * 255.0 + 0.5).astype(np.uint8), "RGBA").save(art.with_name(f"{ident}_n.png"))
     tres = ROOT / f"data/environment/scene_props/{scene}/{ident}.tres"
     text = tres.read_text(encoding="utf-8") if tres.exists() else TRES.format(id=ident, name=name, art=art.relative_to(ROOT).as_posix(), extra=extra)
+    text = set_field(text, "display_name", f'"{name}"')
+    glow, glow_art = glow_mask(out, GLOW[ident]) if ident in GLOW else None, art.with_name(f"{ident}_glow.png")
+    if glow is not None:
+        Image.fromarray((glow * 255.0 + 0.5).astype(np.uint8), "RGBA").save(glow_art)
+        text = set_field(text, "has_glow", "true")
+    elif glow_art.exists():
+        glow_art.unlink()
+        glow_art.with_name(glow_art.name + ".import").unlink(missing_ok=True)
+        text = set_field(text, "has_glow", "false")
     text = set_field(text, "size", f"Vector2({fmt(size[0] / TEXELS)}, {fmt(size[1] / TEXELS)})")
     tres.write_text(text, encoding="utf-8", newline="\n")
     print(ident, size[0] / TEXELS, size[1] / TEXELS)
