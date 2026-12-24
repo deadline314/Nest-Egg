@@ -463,8 +463,8 @@ func _test_impact_and_character_sounds() -> void:
 		for layer: Dictionary in Sfx._events[String(sound)]["layers"]:
 			for name: String in layer["sounds"]:
 				for path in Sfx.bank().files_of(StringName(name)):
-					check(not material_files.has(path) or material_files[path] == material, "material sounds do not share files between materials: %s" % path)
-					material_files[path] = material
+					check(not material_files.has(path) or material_files[path] == sound, "different material sounds do not share files: %s" % path)
+					material_files[path] = sound
 	for key in ["ricochet", "weak"]:
 		_check_event_from_files(StringName(str(HitFeedback._data[key]["sound"])), key)
 	for event in [&"impact_bullet", &"impact_pellet", &"impact_laser", &"impact_rail", &"kill_enemy", &"death_humanoid", &"death_machine", &"death_creature",

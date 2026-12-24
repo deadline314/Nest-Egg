@@ -3,8 +3,10 @@
  "surfaces": {"concrete": "concrete", "metal": "metal", "wet": "wet", "wood": "wood", "dirt": "dirt"},
  "materials": {
   "generic":  {"sparks": {"count": 4, "speed": 240, "life": 0.2, "color": "projectile"}, "puff": {"cell": "dust", "length": 14, "life": 0.3, "alpha": 0.4, "tint": "#8d8f96"}, "sound": "mat_generic"},
-  "flesh":    {"puff": {"cell": "dust", "length": 15, "life": 0.26, "alpha": 0.7, "tint": "#6b1216"}, "chips": {"count": 4, "size": 1.3, "speed": 130, "color": "#5a0c10"}, "sound": "mat_flesh", "melee": {"kick": 0.12, "drag": 0.1, "freeze": 1.25, "sparks": 0.25}},
-  "armor":    {"sparks": {"count": 8, "speed": 280, "life": 0.2, "color": "#ffc46a"}, "puff": {"cell": "dust", "length": 12, "life": 0.24, "alpha": 0.45, "tint": "#a8a49c"}, "chips": {"count": 2, "size": 1.6, "speed": 150, "color": "#565c66"}, "flare": 8, "sound": "mat_armor", "melee": {"kick": 0.3, "drag": 0.045, "freeze": 0.85, "sparks": 1}},
+  "flesh":    {"puff": {"cell": "dust", "length": 13, "life": 0.24, "alpha": 0.75, "tint": "#6b1216", "gain": 2.5}, "chips": {"count": 6, "size": 1.3, "speed": 135, "color": "#5a0c10", "gain": 2.2}, "sound": "mat_flesh", "melee": {"kick": 0.12, "drag": 0.1, "freeze": 1.25, "sparks": 0.25}},
+  "cloth":    {"puff": {"cell": "smoke", "length": 9, "life": 0.45, "alpha": 0.45, "tint": "#a39c8e", "gain": 2.8}, "chips": {"count": 5, "size": 2.4, "speed": 62, "color": "#6a655b", "flat": 0.22, "gain": 3.0}, "sound": "mat_flesh", "melee": {"kick": 0.12, "drag": 0.1, "freeze": 1.25, "sparks": 0.25}},
+  "armor":    {"sparks": {"count": 6, "speed": 290, "life": 0.18, "color": "#ffc46a"}, "puff": {"cell": "dust", "length": 9, "life": 0.2, "alpha": 0.4, "tint": "#a8a49c", "gain": 2.5}, "chips": {"count": 5, "size": 1.9, "speed": 165, "color": "#8b8f99", "gain": 2.2}, "sound": "mat_armor", "melee": {"kick": 0.3, "drag": 0.045, "freeze": 0.85, "sparks": 1}},
+  "machine":  {"sparks": {"count": 4, "speed": 240, "life": 0.3, "color": "#ffd9a0"}, "puff": {"cell": "smoke", "length": 13, "life": 0.55, "alpha": 0.5, "tint": "#55585f", "gain": 2.4}, "chips": {"count": 3, "size": 1.7, "speed": 150, "color": "#2c2f36", "gain": 1.6}, "sound": "mat_metal", "melee": {"kick": 0.38, "drag": 0.045, "freeze": 0.85, "sparks": 1}},
   "metal":    {"sparks": {"count": 11, "speed": 360, "life": 0.26, "color": "#ffbe66"}, "puff": {"cell": "smoke", "length": 9, "life": 0.4, "alpha": 0.22, "tint": "#b9bcc4"}, "mark": {"cell": "scar_metal", "size": 5.5}, "flare": 9, "sound": "mat_metal", "melee": {"kick": 0.38, "drag": 0.045, "freeze": 0.85, "sparks": 1}},
   "glass":    {"chips": {"count": 9, "size": 1.7, "speed": 170, "color": "#bfe6ee"}, "puff": {"cell": "dust", "length": 16, "life": 0.22, "alpha": 0.4, "tint": "#d4eef2"}, "sound": "mat_glass", "melee": {"kick": 0.08, "drag": 0.05, "freeze": 0.9, "sparks": 0.4}},
   "wood":     {"chips": {"count": 6, "size": 2.2, "speed": 150, "color": "#a5855a"}, "puff": {"cell": "dust", "length": 17, "life": 0.36, "alpha": 0.55, "tint": "#b09a78"}, "mark": {"cell": "scar_wood", "size": 7.0}, "sound": "mat_wood", "melee": {"kick": 0.16, "drag": 0.08, "freeze": 1, "sparks": 0.3}},
@@ -14,7 +16,7 @@
   "water":    {"puff": {"cell": "splash", "length": 20, "life": 0.38, "alpha": 0.9, "tint": "#cfe0ea", "upright": true}, "sound": "mat_water"},
   "canopy":   {"puff": {"cell": "splash", "length": 13, "life": 0.3, "alpha": 0.6, "tint": "#aebccb"}, "sound": "umbrella_hit", "melee": {"kick": 0.08, "drag": 0.06, "freeze": 0.8, "sparks": 0.1}},
   "paper":    {"puff": {"cell": "dust", "length": 8, "life": 0.24, "alpha": 0.3, "tint": "#b0a283"}, "sound": "mat_paper", "melee": {"kick": 0.02, "drag": 0.03, "freeze": 0.4, "sparks": 0}},
-  "energy":   {"puff": {"cell": "flash_energy_short", "length": 18, "life": 0.12, "alpha": 0.9, "tint": "#58dcff", "light": true}, "sparks": {"count": 6, "speed": 280, "life": 0.24, "color": "#44e8ff"}, "flare": 12, "sound": "mat_energy", "melee": {"kick": 0.26, "drag": 0.045, "freeze": 0.9, "sparks": 1}},
+  "energy":   {"puff": {"cell": "flash_energy_short", "length": 14, "life": 0.12, "alpha": 0.9, "tint": "#58dcff", "light": true}, "sparks": {"count": 6, "speed": 280, "life": 0.24, "color": "#44e8ff"}, "sound": "mat_energy", "melee": {"kick": 0.26, "drag": 0.045, "freeze": 0.9, "sparks": 1}},
   "player":   {"puff": {"cell": "dust", "length": 14, "life": 0.24, "alpha": 0.6, "tint": "#6b1216"}, "sparks": {"count": 4, "speed": 240, "life": 0.2, "color": "projectile"}, "sound": ""}
  },
  "impacts": {
@@ -22,7 +24,7 @@
   "styles": {"round": "impact_bullet", "rifle": "impact_bullet", "compact": "impact_bullet", "shell": "impact_bullet", "slug": "impact_bullet", "pellet": "impact_pellet",
              "energy": "impact_laser", "wave": "impact_laser", "quake": "", "rail": "impact_rail", "grenade": "", "organic": "", "paper": ""}
  },
- "ricochet": {"sparks": {"count": 9, "speed": 400, "life": 0.24, "color": "#ffe0ac"}, "flare": 12, "sound": "ricochet"},
- "weak": {"sparks": {"count": 6, "speed": 300, "life": 0.3, "color": "#ffffff"}, "flare": 20, "sound": "hit_weak"},
+ "ricochet": {"sparks": {"count": 9, "speed": 400, "life": 0.24, "color": "#ffe0ac"}, "sound": "ricochet"},
+ "weak": {"sparks": {"count": 6, "speed": 300, "life": 0.3, "color": "#ffffff"}, "sound": "hit_weak"},
  "budget": {"capacity": 60, "refill_per_second": 240}
 }

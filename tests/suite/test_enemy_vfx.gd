@@ -60,7 +60,7 @@ func _test_playback() -> void:
 		var vfx := EnemyVfx.load_for(id)
 		check(not vfx.is_empty(), "%s vfx loads" % id)
 		var at := Vector2(100, 100)
-		vfx.play_hit(at, Vector2.UP)
+		vfx.play_hit(at)
 		vfx.play_death(at, at + Vector2(0, 20))
 		for state in vfx.state_names():
 			vfx.play_state(StringName(state), at, at, at)
@@ -73,7 +73,7 @@ func _test_playback() -> void:
 func _test_missing_file_is_safe() -> void:
 	var vfx := EnemyVfx.load_for("test_no_such_enemy")
 	check(vfx.is_empty(), "a missing vfx file gives an empty vfx")
-	vfx.play_hit(Vector2.ZERO, Vector2.UP)
+	vfx.play_hit(Vector2.ZERO)
 	vfx.play_death(Vector2.ZERO, Vector2.ZERO)
 	vfx.tick_step(Vector2.ZERO, Vector2.ZERO, true)
 	check(true, "an empty vfx can be played safely")
@@ -174,4 +174,3 @@ func _test_vfx2_pieces() -> void:
 	var empty := CharacterRig.new()
 	check(not empty.set_dissolve(0.5), "a rig without parts reports it cannot dissolve")
 	empty.free()
-

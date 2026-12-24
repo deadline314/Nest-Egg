@@ -5,7 +5,7 @@ extends RefCounted
 ##
 ## 檔案格式（所有欄位都可省略）：
 ##   step    {every: 腳步間隔（像素）, dust: 急停與落地時的塵土量（重得會震動地面的才每步都有）, spread: 塵土散開, shake: 每步鏡頭震動, spark: 腳底火花數量, spark_color}
-##   hit     {color: 火花色, amount: 數量, speed: 速度, light: 受擊閃光強度, kind: spark|arc|smoke|steam}
+##   hit     {kind: smoke|steam, amount: 數量, speed: 速度}（挨打時漏出來的煙或蒸汽；沒寫就沒有）
 ##   death   {bursts: [{kind, color, amount, speed, life}], light: {color, radius, energy, time}, shake, hitstop, shock: {radius, strength}, flare, extras: [smoke|steam|arc|embers|coolant|dust|fire|shards|lightning],
 ##            dissolve: {time, color, rise, edge, delay}（燒融：零件逐塊燒掉、邊緣發光、沿著身體噴餘燼）, sound}
 ##   burst 的 kind：spark（預設，火花）、ember、smoke、fire（火球）、shard、flare、arc（電弧簇）；amount、speed、life 的意義依 kind 而定。
@@ -75,25 +75,14 @@ func tick_step(position: Vector2, velocity: Vector2, on_floor: bool) -> void:
 		Feel.shake_strength(float(step["shake"]), 0.08)
 
 
-func play_hit(at: Vector2, from_direction: Vector2) -> void:
+## 這個敵人挨打時自己會漏出來的東西；火花與碎屑看打在什麼上面（HitSurface、HitFeedback）。
+func play_hit(at: Vector2) -> void:
 	var hit: Dictionary = _data.get("hit", {})
-	if hit.is_empty():
-		return
-	var color := _color(hit.get("color", "#ffffff"))
-	var amount := int(hit.get("amount", 6))
-	match str(hit.get("kind", "spark")):
+	match str(hit.get("kind", "")):
 		"smoke":
-			Fx.dust(at, amount, float(hit.get("speed", 40.0)))
+			Fx.dust(at, int(hit.get("amount", 6)), float(hit.get("speed", 40.0)))
 		"steam":
 			Fx.steam(at)
-			Fx.impact(at, from_direction, color, maxi(2, amount / 2))
-		"arc":
-			Fx.burst(at, color, amount, float(hit.get("speed", 160.0)), 0.18)
-			Fx.impact(at, from_direction, color, 3)
-		_:
-			Fx.impact(at, from_direction, color, amount)
-	if float(hit.get("light", 0.0)) > 0.0:
-		Fx.flash_light(at, color, 36.0, float(hit["light"]), 0.06)
 
 
 func play_death(center: Vector2, feet: Vector2, host: Node = null, rig: CharacterRig = null) -> void:
@@ -120,10 +109,13 @@ func play_death(center: Vector2, feet: Vector2, host: Node = null, rig: Characte
 			"steam":
 				for i in 5:
 					Fx.steam(center + Vector2(randf_range(-8.0, 8.0), randf_range(-6.0, 6.0)))
-			"arc":
-				Fx.lightning(center, Color("35e0ff"), 6, 34.0, 0.22)
-			"lightning":
-				Fx.lightning(center, accent, 8, 44.0, 0.3)
+			"arc", "lightning":
+				var color := Fx.SHOCK_COLOR if str(extra) == "arc" else accent
+				if host is Enemy:
+					for i in 3:
+						ArcCrawl.run((host as Enemy).edges(), center, 4, color)
+				else:
+					Fx.lightning(center, color, 6, 34.0, 0.22)
 			"embers":
 				Fx.embers(center + Vector2(0, -4), Color("ff8a2a"), 12, 80.0, 1.2, 14.0)
 			"fire":

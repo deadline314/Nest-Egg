@@ -194,6 +194,7 @@ var held_weapon := ""
 ## 身上的錢比賞金多或少了多少（NE-610）：腰包破了先掉出去的、撿了同伴的；倒下時只掉剩下的，總數不變。
 var credits_moved := 0
 var vfx: EnemyVfx
+var _broken_gear: BrokenGear  ## 腰上的電器壞掉的樣子；還沒壞是 null
 var _vfx_state: StringName = &""
 
 var _gravity: float = 900.0
@@ -836,7 +837,7 @@ func _guard_with_shield(info: DamageInfo) -> Hurtbox.Guard:
 		return _burst_guard(info)
 	if shield > 0:
 		shield -= 1
-		Fx.impact(_center(), Vector2(-signf(info.knockback.x) if info.knockback.x != 0.0 else -facing, -0.3), Palette.CYAN, 6)
+		_show_shield_hit(info)
 		Sfx.play(&"enemy_shield_break" if shield == 0 else &"enemy_shield_absorb", -6.0 if shield == 0 else -4.0)
 		return Hurtbox.Guard.BLOCK
 	return _guard(info)
@@ -1329,8 +1330,7 @@ func _on_damaged(info: DamageInfo) -> void:
 		queue_redraw()  # 頓幀凍結期間不會跑主迴圈，要先要求重畫，受擊的第一格才看得到反應
 	_update_damage_stage()
 	_flash_left = FLASH_TIME
-	if vfx != null:
-		vfx.play_hit(spark_point(info.contact_point, info.knockback, info.weak_hit) if info.contact_point.is_finite() else _center(), -info.knockback.normalized() if info.knockback != Vector2.ZERO else Vector2.UP)
+	_show_hit(info)
 	if rig != null:
 		rig.flash(0.5 if tier == HitTier.LIGHT else 1.0, Color.WHITE, _struck_from(info))
 		rig.set_armor_ratio(health.ratio())
@@ -1444,6 +1444,35 @@ func _shed_pieces(info: DamageInfo) -> void:
 	var at := info.contact_point if info.contact_point.is_finite() else _center()
 	GunFx.chips(PIECES, 9, at, info.knockback.normalized() if info.knockback != Vector2.ZERO else Vector2(-facing, 0.0), PIECES_COLOR)
 	HitFeedback.play(&"metal", at, -info.knockback.normalized(), PIECES_COLOR)
+
+
+## 挨打時身上看得到的：自己漏的煙或蒸汽、機器竄一下電、腰上的電器打壞一次。
+func _show_hit(info: DamageInfo) -> void:
+	var at := spark_point(info.contact_point, info.knockback, info.weak_hit) if info.contact_point.is_finite() else _center()
+	if vfx != null:
+		vfx.play_hit(at)
+	if _broken_gear == null and shield <= 0 and BrokenGear.struck(self, info):
+		_break_gear(info)
+	elif HitSurface.of(hurtbox, info) == HitSurface.MACHINE:
+		ArcCrawl.run(edges(), at, 2)
+
+
+func _break_gear(info: DamageInfo) -> void:
+	if _broken_gear == null:
+		_broken_gear = BrokenGear.blow(self, -info.knockback.normalized() if info.knockback != Vector2.ZERO else Vector2(facing, -0.3))
+
+
+## 護盾擋下：電從打中的地方沿著身上的邊散掉；擋完最後一下，腰上那件電器就壞了。
+func _show_shield_hit(info: DamageInfo) -> void:
+	var at := info.contact_point if info.contact_point.is_finite() else _center()
+	ArcCrawl.run(edges(), at, 4)
+	if shield == 0:
+		_break_gear(info)
+
+
+## 身上每一片現在的外形，電沿著它的邊走；沒有外形資料就用受擊框。
+func edges() -> Array[PackedVector2Array]:
+	return hurtbox.outline.shapes() if hurtbox.outline != null else [hurtbox.corners()] as Array[PackedVector2Array]
 
 
 ## 命中的火花放在哪裡：往子彈來的那一側退一點、不高過肩膀，不蓋住臉。打中頭（弱點）時留在頭的高度，只退開。

@@ -1,11 +1,5 @@
 {
  "description": "swarm_bee 的專屬特效（EnemyVfx 讀取）。小小的橘色火星，一隻一點點、群體才熱鬧；每個敵人自己一份。",
- "hit": {
-  "color": "#ffc233",
-  "amount": 3,
-  "speed": 110,
-  "light": 0.35
- },
  "death": {
   "bursts": [
    {

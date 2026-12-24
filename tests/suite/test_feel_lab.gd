@@ -69,6 +69,7 @@ func _test_lab_runs() -> void:
 	check(not is_equal_approx(mover.position.x, start_x), "the moving target moves")
 	# 預兆靶：預兆期間閃紅，之後朝玩家開火。
 	var shooter := lab.spawn_material_target(&"metal", false, true)
+	shooter.position.x = lab.player.global_position.x + 240.0  # 站遠一點，檢查時子彈還在飛
 	shooter._attack_cooldown = 0.01
 	var before_projectiles := ProjectilePool.active_count()
 	await physics_frames(5)

@@ -1,12 +1,5 @@
 {
  "description": "drone 的專屬特效（EnemyVfx 讀取；欄位說明見 game/enemies/enemy_vfx.gd）。每個敵人自己一份，死亡演出彼此不同。",
- "hit": {
-  "color": "#ff4060",
-  "amount": 5,
-  "speed": 160,
-  "kind": "arc",
-  "light": 0.8
- },
  "death": {
   "bursts": [
    {

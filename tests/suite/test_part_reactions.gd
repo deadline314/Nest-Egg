@@ -40,6 +40,7 @@ func run() -> void:
 	await _test_gecko_falls()
 	await _test_worm_sac()
 	await _test_serpent_beached()
+	await _test_waist_gear()
 
 
 ## 每一筆都要真的演得出來：反應存在、動作存在而且是他自己的。
@@ -925,3 +926,40 @@ func _test_serpent_beached() -> void:
 	check(serpent.worm.joint_position(0).y - serpent.worm.joint_position(4).y > -1.0, "its head lies down with the rest of it (%.1f above the neck)" % (serpent.worm.joint_position(4).y - serpent.worm.joint_position(0).y))
 	check(await wait_state(serpent, &"lurk", 200) and not serpent.hurtbox.enabled, "then it digs itself in again")
 	await end_level(level)
+
+
+## 同一個守衛身上，手套、褲子、肩甲噴的不一樣；腰上的電器只壞一次，打在肩膀上不會壞（NE-658）。
+func _test_waist_gear() -> void:
+	var errors := HitSurface.validate()
+	check(errors.is_empty(), "hit surfaces have no errors: %s" % ", ".join(errors))
+	await open_level(10.0)
+	var guard := spawn("res://data/enemies/grunt.tres", 20.0)
+	guard.health.setup(99, 0.0)
+	guard.facing = -1
+	await physics_frames(20)
+	for entry: Array in [[&"hand_front", &"cloth"], [&"arm_front_upper", &"armor"], [&"leg_front_upper", &"cloth"], [&"leg_front_lower", &"armor"]]:
+		var info := hit(1, true, guard.global_position)
+		info.bone = entry[0]
+		check(HitSurface.of(guard.hurtbox, info) == entry[1], "%s is %s" % entry)
+	_strike_at(guard, guard.global_position - Vector2(0.0, 36.0))
+	check(guard._broken_gear == null, "a hit on the shoulder leaves the gear on his waist alone")
+	var item := HitSurface.gear(guard.data.rig_skin)
+	var host := guard.rig.contact_surface(StringName(str(item["part"])))
+	var waist := BrokenGear.spot(host, item)
+	var arcs := Fx._arcs.alive_count()
+	_strike_at(guard, waist)
+	var broken := guard._broken_gear
+	check(broken != null and broken.global_position.distance_to(waist) < 3.0, "a hit on the gear breaks it open where it sits")
+	await frames(2)
+	check(Fx._arcs.alive_count() > arcs, "electricity crawls out of it")
+	_strike_at(guard, waist)
+	check(guard._broken_gear == broken and guard.find_children("*", "BrokenGear", true, false).size() == 1, "a second hit does not break it again")
+	guard.queue_free()
+	await frames(1)
+
+
+func _strike_at(guard: Enemy, at: Vector2) -> void:
+	var info := hit(1, true, at + Vector2(60.0, 0.0))
+	info.contact_point = at
+	info.knockback = Vector2(-20.0, 0.0)
+	guard.hurtbox.receive(info)

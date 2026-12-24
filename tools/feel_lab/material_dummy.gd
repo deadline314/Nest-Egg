@@ -5,7 +5,7 @@ extends Node2D
 
 const SIZE := Vector2(18.0, 40.0)
 const MATERIAL_COLORS := {
-	&"flesh": Color("b0454f"), &"armor": Color("a48a4a"), &"metal": Color("8d97ab"), &"glass": Color("6fb8cc"),
+	&"flesh": Color("b0454f"), &"cloth": Color("7d776a"), &"armor": Color("a48a4a"), &"machine": Color("5c6470"), &"metal": Color("8d97ab"), &"glass": Color("6fb8cc"),
 	&"wood": Color("8b6b43"), &"concrete": Color("7c8494"), &"energy": Color("3fc4d8"), &"generic": Color("9aa0aa"),
 }
 

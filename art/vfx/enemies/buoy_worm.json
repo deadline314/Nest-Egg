@@ -6,12 +6,6 @@
   "spread": 6,
   "shake": 0.0
  },
- "hit": {
-  "color": "#b6ff26",
-  "amount": 5,
-  "speed": 130,
-  "light": 0.5
- },
  "death": {
   "bursts": [
    {

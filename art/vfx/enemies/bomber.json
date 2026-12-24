@@ -8,12 +8,6 @@
   "spark": 1,
   "spark_color": "#ffd23f"
  },
- "hit": {
-  "color": "#ffd23f",
-  "amount": 5,
-  "speed": 170,
-  "light": 0.7
- },
  "death": {
   "bursts": [
    {

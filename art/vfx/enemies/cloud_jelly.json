@@ -1,12 +1,5 @@
 {
  "description": "cloud_jelly 的專屬特效（EnemyVfx 讀取）。青色電弧與玻璃碎片；每個敵人自己一份。",
- "hit": {
-  "color": "#5cf2ff",
-  "amount": 5,
-  "speed": 140,
-  "light": 0.6,
-  "kind": "arc"
- },
  "death": {
   "bursts": [
    {

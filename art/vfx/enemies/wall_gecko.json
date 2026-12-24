@@ -1,11 +1,5 @@
 {
  "description": "wall_gecko 的專屬特效（EnemyVfx 讀取）。洋紅吸附趾墊的火花與落地的塵土；每個敵人自己一份。",
- "hit": {
-  "color": "#ff4fd8",
-  "amount": 4,
-  "speed": 130,
-  "light": 0.5
- },
  "death": {
   "bursts": [
    {

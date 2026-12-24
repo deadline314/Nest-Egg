@@ -10,12 +10,14 @@ var _arc_left := 0.0
 func _begin(_info: DamageInfo) -> void:
 	Sfx.play(&"zap", -2.0, 0.08)
 	var from := enemy._center()
-	Fx.lightning(from, Palette.CYAN, 4, 26.0, 0.2)
+	ArcCrawl.run(enemy.edges(), from)
+	ArcCrawl.run(enemy.edges(), from)
 	for node in enemy.get_tree().get_nodes_in_group(&"enemies"):
 		var other := node as Enemy
 		if other == null or other == enemy or other.is_dying() or other._center().distance_to(from) > float(rule.get("radius", 80.0)):
 			continue
-		Fx.arc(from, other._center(), Palette.CYAN, 0.22)
+		Fx.arc(from, other._center(), Fx.SHOCK_COLOR, 0.16)
+		ArcCrawl.run(other.edges(), other._center())
 		var shock := DamageInfo.create(int(rule.get("damage", 1)), Combat.Team.PLAYER, &"short_out")
 		shock.origin = from
 		other.hurtbox.receive(shock)
@@ -29,8 +31,6 @@ func _tick(delta: float) -> void:
 	_arc_left -= delta
 	if _arc_left <= 0.0:
 		_arc_left = ARC_EVERY * randf_range(0.7, 1.5)
-		var half := enemy.data.body_size * 0.5
-		var at := enemy._center()
-		Fx.arc(at + Vector2(-half.x, randf_range(-half.y, half.y)), at + Vector2(half.x, randf_range(-half.y, half.y)), Palette.CYAN, 0.1)
+		ArcCrawl.run(enemy.edges(), enemy._center() + enemy.data.body_size * Vector2(randf_range(-0.4, 0.4), randf_range(-0.4, 0.4)), 3)
 	if _time >= _pose_seconds:
 		_finish()

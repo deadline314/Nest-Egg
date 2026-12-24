@@ -1,11 +1,5 @@
 {
  "description": "cloud_serpent 的專屬特效（EnemyVfx 讀取）。碎石、泥土與雲氣；每個敵人自己一份。",
- "hit": {
-  "color": "#8fd0ff",
-  "amount": 5,
-  "speed": 150,
-  "light": 0.6
- },
  "death": {
   "bursts": [
    {

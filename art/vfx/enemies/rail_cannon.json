@@ -1,11 +1,5 @@
 {
  "description": "rail_cannon 的專屬特效（EnemyVfx 讀取）。軌道火花與砲口閃光；每個敵人自己一份。",
- "hit": {
-  "color": "#ff7a45",
-  "amount": 5,
-  "speed": 170,
-  "light": 0.7
- },
  "death": {
   "bursts": [
    {

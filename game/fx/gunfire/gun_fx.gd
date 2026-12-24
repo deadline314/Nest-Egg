@@ -30,7 +30,7 @@ const EMBER_HALF := 3.5
 const EMBER_LIFE := Vector2(0.9, 1.7)
 const EMBER_GRAVITY := 620.0
 const RESIDUES: Array[StringName] = [&"ember", &"arc"]
-const CONDUCTORS: Array[StringName] = [&"metal", &"armor", &"energy"]
+const CONDUCTORS: Array[StringName] = [&"metal", &"machine", &"armor", &"energy"]
 const MARK_DEPTH := 1.4
 const MOLTEN := Color(1.0, 0.56, 0.2)
 const BORE_CHIPS := {"speed": 260.0, "size": 3.4, "flat": 0.6}
@@ -256,7 +256,7 @@ static func puff(def: Dictionary, position: Vector2, out: Vector2, color: Color)
 	var size := float(def["length"]) * randf_range(0.8, 1.2)
 	var life := float(def["life"]) * randf_range(0.85, 1.2)
 	var opacity := float(def["alpha"])
-	var tint := color if str(def.get("tint", "projectile")) == "projectile" else Color.html(str(def["tint"]))
+	var tint := (color if str(def.get("tint", "projectile")) == "projectile" else Color.html(str(def["tint"]))) * float(def.get("gain", 1.0))
 	var upright := bool(def.get("upright", false))
 	var first: Color
 	if bool(def.get("light", false)):
@@ -267,13 +267,13 @@ static func puff(def: Dictionary, position: Vector2, out: Vector2, color: Color)
 			randf_range(-0.12, 0.12) if upright else out.angle() + randf_range(-0.2, 0.2), 0.0, 0.0, 2.0, 0.15, INF, not upright and randf() < 0.5)
 
 
-## 打下來的碎塊：沿 out 方向飛出、翻滾、落地彈一下。def 的 flat 是壓扁的倍率，沒寫就是原形；start 是離 position 多遠開始飛。
+## 打下來的碎塊：沿 out 方向飛出、翻滾、落地彈一下。def 的 flat 是壓扁的倍率，沒寫就是原形；gain 是提亮的倍率（圖集的灰在 HDR 畫面會再暗一次）；start 是離 position 多遠開始飛。
 static func chips(def: Dictionary, count: int, position: Vector2, out: Vector2, color: Color, start := 1.0) -> void:
 	var field := Fx.sprites()
 	if field == null or count <= 0:
 		return
 	var floor_y := Fx.floor_y_below(position, 90.0)
-	var tint := color if str(def.get("color", "projectile")) == "projectile" else Color.html(str(def["color"]))
+	var tint := (color if str(def.get("color", "projectile")) == "projectile" else Color.html(str(def["color"]))) * float(def.get("gain", 1.0))
 	var first := SpriteField.premultiplied(tint * maxf(0.5, ambient_shade()), 1.0)
 	for i in count:
 		var velocity := out.rotated(randf_range(-0.8, 0.8)) * float(def["speed"]) * randf_range(0.35, 1.0) + Vector2(0.0, -30.0)

@@ -1,11 +1,5 @@
 {
  "description": "pump_inspector 的專屬特效（EnemyVfx 讀取）。排水機：受擊濺出水花般的青灰碎片，壞掉時冒蒸氣；每個敵人自己一份。",
- "hit": {
-  "color": "#9fd6e0",
-  "amount": 5,
-  "speed": 160,
-  "light": 0.6
- },
  "death": {
   "bursts": [
    {

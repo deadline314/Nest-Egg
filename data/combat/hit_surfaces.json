@@ -1,0 +1,23 @@
+{
+ "description": "打在敵人身上哪裡、那裡是什麼做的（HitSurface 讀取，NE-658）。skins.<外觀>：default 是沒特別寫的地方；bones 是骨頭名的開頭對到材質，寫得長的優先；材質名在 data/feel/materials.json。沒列的外觀照敵人資料的 hit_material，其中 metal 一律當成機器（machine）。gear 是身上會被打壞的電器：part 是零件名，rect 是它在那張圖上的位置 [x, y, 寬, 高]（像素）。",
+ "skins": {
+  "warden": {"default": "armor", "bones": {"hand_": "cloth"}, "gear": {"part": "armor_belt", "rect": [298, 34, 90, 100]}},
+  "trooper": {"default": "armor", "bones": {"hand_": "cloth", "hip": "cloth", "leg_front_upper": "cloth", "leg_back_upper": "cloth", "foot_": "cloth"}, "gear": {"part": "torso", "rect": [146, 276, 56, 30]}},
+  "trooper_elite": {"default": "armor", "bones": {"hand_": "cloth", "hip": "cloth", "leg_front_upper": "cloth", "leg_back_upper": "cloth", "foot_": "cloth"}, "gear": {"part": "torso", "rect": [146, 298, 58, 32]}},
+  "enforcer": {"default": "armor", "bones": {"hip": "cloth"}, "gear": {"part": "torso", "rect": [202, 316, 52, 36]}},
+  "flamer": {"default": "cloth", "bones": {"head": "armor", "chest": "armor", "arm_front_lower": "armor", "arm_back_lower": "armor"}, "gear": {"part": "torso", "rect": [262, 346, 76, 30]}},
+  "heavy_gunner": {"default": "armor", "bones": {"hip": "cloth", "hand_": "cloth"}},
+  "grenadier": {"default": "cloth", "bones": {"head": "armor", "arm_front_upper": "armor", "arm_back_upper": "armor"}},
+  "sniper": {"default": "cloth", "bones": {"head": "armor", "chest": "armor"}},
+  "sweeper": {"default": "cloth", "bones": {"head": "armor"}},
+  "slasher": {"default": "cloth", "bones": {"head": "armor"}},
+  "stalker": {"default": "cloth", "bones": {"head": "armor"}},
+  "collector_brute": {"default": "cloth", "bones": {"head": "flesh", "hand_": "flesh"}},
+  "collector_gunner": {"default": "cloth", "bones": {"head": "flesh", "hand_": "flesh"}},
+  "ch2_bill_thrower": {"default": "cloth", "bones": {"head": "flesh", "hand_": "flesh"}},
+  "ch2_escort": {"default": "cloth", "bones": {"head": "flesh", "arm_front_lower": "flesh", "arm_back_lower": "flesh"}},
+  "atropos": {"default": "cloth", "bones": {"head": "flesh"}},
+  "thorn": {"default": "cloth", "bones": {"head": "flesh"}},
+  "yong": {"default": "cloth", "bones": {"head": "flesh", "arm_front_lower": "flesh", "arm_back_lower": "flesh"}}
+ }
+}

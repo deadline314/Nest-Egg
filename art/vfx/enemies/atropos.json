@@ -1,16 +1,9 @@
 {
-  "description": "裁的特殊裝備在受擊時冒出低亮的銅色電弧。",
+  "description": "裁的專屬特效（欄位說明見 game/enemies/enemy_vfx.gd）。",
   "step": {
     "every": 38,
     "dust": 1,
     "spread": 12
-  },
-  "hit": {
-    "color": "#d3a369",
-    "amount": 4,
-    "speed": 150,
-    "kind": "arc",
-    "light": 0.15
   },
   "states": {
     "work_retreat": {

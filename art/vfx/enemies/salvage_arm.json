@@ -7,12 +7,6 @@
   "shake": 0.6,
   "spark": 0
  },
- "hit": {
-  "color": "#ffb347",
-  "amount": 5,
-  "speed": 150,
-  "light": 0.6
- },
  "death": {
   "bursts": [
    {
