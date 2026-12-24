@@ -1819,11 +1819,6 @@
   "kind": "moves",
   "why": "天線桿"
  },
- "broadcast_roof__lightning_mast": {
-  "m": 3.96,
-  "kind": "moves",
-  "why": "避雷"
- },
  "broadcast_roof__magnet_coil": {
   "m": 2.46,
   "kind": "moves",
