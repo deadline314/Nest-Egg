@@ -29,6 +29,9 @@ const FOOT_DEPTH := 14.0
 const FOOT_ALPHA := 0.4
 const CEILING_DEPTH := 26.0
 const CEILING_ALPHA := 0.5
+## 子彈打穿牆時每隔多遠看一格、最多看多遠（像素）。
+const BORE_STEP := 2.0
+const BORE_MOST := 280.0
 
 
 func build(layout: LevelLayout, theme: EnvironmentTheme = null, regions: Array[Dictionary] = []) -> void:
@@ -98,6 +101,32 @@ func material_at(position: Vector2) -> TerrainMaterialData:
 ## 這一格是不是實心地形（可破壞的牆判斷有沒有接到天花板、左右有沒有貼著牆）。
 func is_solid_cell(cell: Vector2i) -> bool:
 	return _layout != null and _is_solid(cell.x, cell.y)
+
+
+## 從牆面上的 from 沿 direction 打穿實心地形，回傳穿出去的那一點。
+## 材質沒有准許（shot_depth）、太厚、或後面通到地圖外面就是 INF。
+func bore(from: Vector2, direction: Vector2) -> Vector2:
+	if _layout == null:
+		return Vector2.INF
+	var room := Rect2(Vector2.ZERO, _layout.pixel_size())
+	var allowed := INF
+	var entered := -1.0
+	var gone := 0.0
+	while gone <= minf(allowed + maxf(entered, 0.0), BORE_MOST):
+		var at := from + direction * gone
+		if not room.has_point(at):
+			return Vector2.INF
+		if is_solid_cell(Vector2i((at / _tile).floor())):
+			if entered < 0.0:
+				entered = gone
+			var material := material_at(at)
+			allowed = minf(allowed, material.shot_depth if material != null else 0.0)
+		elif entered >= 0.0:
+			return at
+		elif gone > _tile:
+			return Vector2.INF
+		gone += BORE_STEP
+	return Vector2.INF
 
 
 ## 地形材質本體貼圖（和地形畫的是同一張、同一份快取）；畫的節點要自己留著這個參考（BG-32）。

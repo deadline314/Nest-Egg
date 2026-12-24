@@ -140,7 +140,7 @@ func support_hand(fraction: float) -> Vector2:
 
 
 ## 手上那顆彈：只在從腰側到推進槍機這一段看得到。
-func show_round(fraction: float) -> void:
+func show_round(fraction: float, tint := Color.WHITE) -> void:
 	var shown := visible and fraction > ROUND_FROM and fraction < ROUND_TO
 	if _round == null:
 		if not shown:
@@ -151,6 +151,7 @@ func show_round(fraction: float) -> void:
 		add_child(_round)
 	_round.visible = shown
 	if shown:
+		_round.modulate = tint
 		_round.position = (_port() + ROUND_OFFSET - HAND_UNDER).lerp(_port(), _push(fraction))
 
 

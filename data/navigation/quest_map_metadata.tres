@@ -6481,8 +6481,8 @@ digests = Dictionary[String, String]({
 "res://data/weapons/melee/melee_glaive.tres": "ed3bb49907f5b4de0d27f263c09de9da7e7e8aa3cdc59046894d55a0ecb933eb",
 "res://data/weapons/melee/melee_maul.tres": "003d34e65b1420e94048047f299c3eb476fa2091c07253b99353dc79ffd68db9",
 "res://data/weapons/melee/melee_whip.tres": "a1c193f450da8b0f2a8f1375e2d99540dd75d039181994a39b7f6c076aec8ab9",
-"res://data/weapons/railgun.tres": "86cab73c41e94f8c9bc406248dff4439665ccfd8c84079cbacb780ae398fcfba",
-"res://data/weapons/rifle.tres": "4f6305e1088500baf17ae64caba2740fd8a1c90e559f60eca6a9ff72ed44d966",
+"res://data/weapons/railgun.tres": "589bdde47498cb9a40128eb4cc18ef95f34e967aa351a820cc82a0f9f9c39be5",
+"res://data/weapons/rifle.tres": "d1c301d0d475bff27888c8b636d5d56694316dbd4e47e9d6c419b265be2082bc",
 "res://data/weapons/smg.tres": "6fd044507f52bf6d39e917d7b49557c566389bb08bedfa6ecfd38d3b66e1688e",
 "res://data/weapons/spread.tres": "9c224fc883e91a925035c957b374831c16d3a8461f5a3846c7a4cf0f45bd1ad5"
 })

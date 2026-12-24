@@ -42,6 +42,14 @@ func setup(hits: int, blast: ProjectileSpec) -> void:
 	hurtbox = Hurtbox.new()
 	add_child(hurtbox)
 	hurtbox.setup(Combat.Team.ENEMY, health, SIZE, Vector2.ZERO)
+	hurtbox.guard = _vent
+
+
+## 專打部位的長彈只會把罐子打破、噴氣，不會一發就炸（NE-648）。
+func _vent(info: DamageInfo) -> Hurtbox.Guard:
+	if info.breaks_parts and health.current > 1:
+		info.amount = mini(info.amount, health.current - 1)
+	return Hurtbox.Guard.NONE
 
 
 func _process(delta: float) -> void:

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ProjectileSpec" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/projectile_spec.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+source_id = &"player_rifle"
+speed = 1150.0
+lifetime = 0.55
+damage = 3
+breaks_parts = true
+knockback = 130.0
+radius = 2.0
+length = 20.0
+color = Color(1.0, 0.93, 0.7, 1.0)
+
+visual_style = "rifle"
+trail_distance = 40.0
+gunfire = &"rifle_long"

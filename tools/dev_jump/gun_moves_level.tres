@@ -1,0 +1,70 @@
+[gd_resource type="Resource" script_class="LevelData" load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/level_data.gd" id="1_script"]
+[ext_resource type="Resource" path="res://data/enemies/grunt.tres" id="2_grunt"]
+[ext_resource type="Resource" path="res://data/enemies/flamer.tres" id="3_shield"]
+[ext_resource type="Resource" path="res://data/enemies/sniper.tres" id="4_escort"]
+[ext_resource type="Resource" path="res://data/enemies/heavy_gunner.tres" id="6_heavy"]
+[ext_resource type="Resource" path="res://data/environment/themes/ch1_warehouse.tres" id="7_theme"]
+[ext_resource type="Script" path="res://data/scripts/lighting_profile.gd" id="8_light"]
+[ext_resource type="Script" path="res://data/scripts/lamp_style.gd" id="10_lamp"]
+[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="9_zone"]
+
+[sub_resource type="Resource" id="lamp"]
+script = ExtResource("10_lamp")
+colors = PackedColorArray(1.0,0.66,0.28,1)
+energy = 1.15
+radius = 185.0
+flicker_chance = 0.0
+dead_chance = 0.0
+pulse_hz = 0.0
+fixtures = PackedStringArray("highbay_pendant")
+supply = &"stable"
+
+[sub_resource type="Resource" id="light"]
+script = ExtResource("8_light")
+id = &"dev_gun_moves"
+ambient_color = Color(0.14,0.12,0.11,1)
+background_tint = Color(0.5,0.52,0.6,1)
+fog_color = Color(0.44,0.37,0.3,1)
+fog_density = 1.0
+glow_threshold = 1.15
+glow_intensity = 0.8
+saturation = 0.65
+contrast = 1.08
+shadow_tint = Color(0.97,0.98,1.0,1)
+highlight_tint = Color(1.1,1.0,0.88,1)
+vignette = 0.45
+grain = 0.0
+lamp_style = SubResource("lamp")
+neon_colors = PackedColorArray(1.0,0.70,0.30,1, 1.0,0.45,0.20,1)
+neon_energy = 0.55
+character_floor = 0.36
+enemy_fill_scale = 1.25
+creature_floor = 0.6
+lightning_rate = 2.0
+rim_color = Color(1.0,0.65,0.3,1)
+rim_energy = 0.15
+
+[sub_resource type="Resource" id="zone"]
+script = ExtResource("9_zone")
+start_tile = 0
+blend_tiles = 12
+profile = SubResource("light")
+
+[resource]
+script = ExtResource("1_script")
+id = &"dev_gun_moves"
+display_name = "步槍與軌道槍的重招試玩"
+height = 30
+legend = Dictionary[String, Resource]({
+"g": ExtResource("2_grunt"),
+"f": ExtResource("3_shield"),
+"s": ExtResource("4_escort"),
+"h": ExtResource("6_heavy")
+})
+chapter = &"ch2_heron"
+show_chapter_card = false
+environment = ExtResource("7_theme")
+lighting_zones = Array[ExtResource("9_zone")]([SubResource("zone")])
+layout_path = "res://tools/dev_jump/gun_moves_map.json"

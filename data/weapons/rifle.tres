@@ -1,7 +1,38 @@
-[gd_resource type="Resource" script_class="WeaponData" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="WeaponData" load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/weapon_data.gd" id="1_script"]
 [ext_resource type="Resource" path="res://data/projectiles/rifle_shot.tres" id="2_proj"]
+[ext_resource type="Script" path="res://data/scripts/charged_shot_data.gd" id="3_charged"]
+[ext_resource type="Resource" path="res://data/projectiles/rifle_long.tres" id="4_long"]
+
+[sub_resource type="Resource" id="long"]
+script = ExtResource("1_script")
+id = &"rifle_long"
+projectile = ExtResource("4_long")
+display_name = "拆件"
+color = Color(1.0, 0.86, 0.6, 1.0)
+fire_interval = 0.35
+ammo_per_shot = 5
+fire_sound = &"shot_rifle"
+screen_shake = 2.0
+screen_shake_time = 0.12
+camera_kick = 7.0
+recoil = 120.0
+muzzle_flare_size = 34.0
+muzzle_spark_count = 5
+muzzle_light_radius = 90.0
+muzzle_light_energy = 1.5
+bloom_per_shot = 0.3
+visual_id = "rifle"
+ammo_icon = &"rifle"
+
+[sub_resource type="Resource" id="charged"]
+script = ExtResource("3_charged")
+shot = SubResource("long")
+hold_time = 0.6
+move_scale = 0.4
+after_tap = true
+round_tint = Color(0.3, 0.28, 0.26, 1)
 
 [resource]
 script = ExtResource("1_script")
@@ -36,5 +67,6 @@ muzzle_light_energy = 1.1
 ejects_casing = true
 bloom_per_shot = 0.15
 short_name = "K-7"
+charged = SubResource("charged")
 visual_id = "rifle"
 ammo_icon = &"rifle"

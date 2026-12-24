@@ -1,11 +1,31 @@
 {
- "_說明": "霰彈槍重彈試玩（NE-593）：一塊只給開發用的場地，左邊有貨櫃、中間有平台邊緣、右邊有牆。",
+ "_說明": "重招試玩（NE-593、NE-648）。weapon：拿哪把槍；column：站在第幾格；hint：怎麼用，一句。",
  "fights": [
   {
    "id": "heavy_shot",
-   "name": "霰彈槍重彈試玩",
+   "name": "霰彈槍：重彈",
    "level": "res://tools/dev_jump/heavy_shot_level.tres",
-   "place": "場地"
+   "place": "場地",
+   "weapon": "res://data/weapons/spread.tres",
+   "hint": "按住，放開打出重彈 {shoot}"
+  },
+  {
+   "id": "rifle_long",
+   "name": "步槍：拆件",
+   "level": "res://tools/dev_jump/gun_moves_level.tres",
+   "place": "場地",
+   "weapon": "res://data/weapons/rifle.tres",
+   "column": 10,
+   "hint": "點一下，馬上再按住，放開打壞他身上的東西 {shoot}"
+  },
+  {
+   "id": "rail_bore",
+   "name": "軌道槍：穿牆",
+   "level": "res://tools/dev_jump/gun_moves_level.tres",
+   "place": "場地",
+   "weapon": "res://data/weapons/railgun.tres",
+   "column": 58,
+   "hint": "站著按住，放開打穿貨櫃 {shoot}"
   }
  ]
 }

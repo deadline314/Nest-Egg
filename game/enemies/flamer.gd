@@ -97,6 +97,18 @@ func _on_defeated(_info: DamageInfo) -> void:
 		tank.visible = false
 
 
+## 長彈穿過身體打到背後的罐子（NE-648）。
+func _on_hit(info: DamageInfo) -> void:
+	if not info.breaks_parts or not has_tank() or not info.contact_point.is_finite():
+		return
+	var end := info.contact_point + info.knockback.normalized() * THROUGH_BODY
+	if Geometry2D.segment_intersects_circle(info.contact_point, end, tank.world_center(), FuelTank.SIZE.y * 0.5) >= 0.0:
+		var pierced := DamageInfo.create(1, info.team, info.source_id, info.knockback)
+		pierced.breaks_parts = true
+		pierced.contact_point = tank.world_center()
+		tank.hurtbox.receive(pierced)
+
+
 ## 罐子挨了一下還沒爆：管線破了（part_breaks.json 的 tank，NE-610）。
 func _on_tank_hit(info: DamageInfo) -> void:
 	if _wear == null or is_dying() or tank.health.current <= 0:

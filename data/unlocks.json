@@ -8,13 +8,15 @@
   {"id": "supplies", "flag": "supplies_found", "source": "第一瓶藥水或第一個急救包", "gated": true, "passed": ["ch1_street_route_open"], "page": "supplies"},
   {"id": "block", "action": "block", "flag": "ability_block", "source": "倉庫門口，守衛櫃裡的前臂護板", "gated": false, "passed": ["watchdog_defeated"],
    "hint": "用前臂擋住 {block}", "translations": {"en": "Block with your forearm {block}", "ja": "前腕で受ける {block}"}},
-  {"id": "rifle", "flag": "weapon_rifle_taken", "weapon": "res://data/weapons/rifle.tres", "source": "金庫的槍架", "gated": true, "passed": ["ch1_disk_delivered"], "page": "weapons"},
+  {"id": "rifle", "flag": "weapon_rifle_taken", "weapon": "res://data/weapons/rifle.tres", "source": "金庫的槍架", "gated": true, "passed": ["ch1_disk_delivered"], "page": "weapons",
+   "hint": "點一下，馬上再按住，放開打出長彈 {shoot}", "translations": {"en": "Tap, hold right after, release for a long round {shoot}", "ja": "軽く撃ってすぐ長押し、離すと長弾 {shoot}"}},
   {"id": "air_jump", "flag": "ledger_disk_obtained", "source": "金庫的保險箱", "gated": true, "always_earned": true,
    "hint": "空中再按一次 {jump}", "translations": {"en": "Press again in midair {jump}", "ja": "空中でもう一度 {jump}"}},
   {"id": "mods", "flag": "mods_opened", "source": "第二章早上，禾的工具間（還沒做，先維持一開始就有）", "gated": false, "passed": ["ch2_heron_closed"], "page": "mods"},
   {"id": "shotgun", "flag": "weapon_spread_taken", "weapon": "res://data/weapons/spread.tres", "source": "第二章裝卸場的櫃子", "gated": true, "passed": ["ch2_heron_closed"], "page": "weapons"},
   {"id": "implants", "flag": "implants_opened", "source": "第三章泵室前的義體（還沒做，先維持一開始就有）", "gated": false, "passed": ["ch3_shore_closed"], "page": "implants"},
   {"id": "laser", "flag": "weapon_laser_taken", "weapon": "res://data/weapons/laser.tres", "source": "第三章泵室的推車", "gated": true, "passed": ["ch3_shore_closed"], "page": "weapons"},
-  {"id": "railgun", "flag": "weapon_railgun_taken", "weapon": "res://data/weapons/railgun.tres", "source": "第四章舊廠", "gated": true, "passed": ["ch4_office_access"], "page": "weapons"}
+  {"id": "railgun", "flag": "weapon_railgun_taken", "weapon": "res://data/weapons/railgun.tres", "source": "第四章舊廠", "gated": true, "passed": ["ch4_office_access"], "page": "weapons",
+   "hint": "站著按住，放開打穿貨櫃 {shoot}", "translations": {"en": "Stand still, hold, release to shoot through a container {shoot}", "ja": "立ち止まって長押し、離すとコンテナを撃ち抜く {shoot}"}}
  ]
 }

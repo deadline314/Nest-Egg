@@ -34,6 +34,10 @@ const INTEGER_LIMITS := {"damage": 10000, "stagger": 1000, "pierce": 512, "guard
 @export var launch: LaunchData
 ## 打中的人沾上什麼（燒、電）；空的＝沒有。
 @export var status: HitStatusData
+## 打中會壞的部位時直接打壞（NE-648）；頭目的部位只算挨了一下。
+@export var breaks_parts: bool = false
+## 打得穿材質准許的牆（TerrainMaterialData.shot_depth），只穿一道，之後打中第一個東西就停（NE-648）。
+@export var pierces_wall: bool = false
 @export var explosion_radius: float = 0.0
 @export var explosion_damage: int = 0
 @export var explode_on_expire: bool = false

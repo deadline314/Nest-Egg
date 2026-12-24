@@ -30,6 +30,10 @@ var impact := -1.0
 ## 把人轟飛的力道（NE-593，霰彈槍重彈）；null＝一般攻擊。power 是相對力道，被飛過來的人撞到時小於 1。
 var launch: LaunchData = null
 var launch_power := 1.0
+## 重招打出來的（NE-648）：轟不飛的人與頭目隔一段時間才會再被重招打得站不穩。
+var heavy := false
+## 打中會壞的部位時直接打壞。
+var breaks_parts := false
 ## 揮砍的方向：1＝由上往下劈、-1＝由下往上撩、0＝直刺、子彈、爆炸。只給被打的人做姿勢。
 var swing := 0.0
 ## 打中的部位（受擊框的部位 id，空字串＝整體）；打中傷害倍率大於 1 的部位（弱點）時 weak_hit 為 true。

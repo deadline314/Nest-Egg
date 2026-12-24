@@ -41,12 +41,12 @@ static func for_enemy(id: StringName, max_health: int) -> PartWear:
 	return wear if not wear._parts.is_empty() else null
 
 
-## 打在 hit_bone 上 amount 點。一次最多說一件事：直接打壞就只說壞掉。
-func take(hit_bone: StringName, amount: int, from_behind := false) -> Change:
+## 打在 hit_bone 上 amount 點；outright＝不管剩多少直接打壞。一次最多說一件事：直接打壞就只說壞掉。
+func take(hit_bone: StringName, amount: int, from_behind := false, outright := false) -> Change:
 	for entry in _parts:
 		if int(entry["left"]) <= 0 or entry["behind"] and not from_behind or not _covers(entry["bones"], hit_bone):
 			continue
-		entry["left"] = int(entry["left"]) - amount
+		entry["left"] = 0 if outright else int(entry["left"]) - amount
 		part = entry["id"]
 		bone = hit_bone
 		reaction = entry["reaction"]
@@ -59,13 +59,18 @@ func take(hit_bone: StringName, amount: int, from_behind := false) -> Change:
 	return Change.NONE
 
 
-## 被身體擋住、但子彈穿過去也算打中的部位（資料的 through）：還沒壞的那些的骨頭名開頭。
-func through_bones() -> PackedStringArray:
+## 被身體擋住、但子彈穿過去也算打中的部位（資料的 through；every＝全部都算）：還沒壞的那些的骨頭名開頭。
+func through_bones(every := false) -> PackedStringArray:
 	var result := PackedStringArray()
 	for entry in _parts:
-		if entry["through"] and int(entry["left"]) > 0:
+		if (every or entry["through"]) and int(entry["left"]) > 0:
 			result.append_array(entry["bones"])
 	return result
+
+
+## 這根骨頭上有還沒壞的部位。
+func covers(hit_bone: StringName) -> bool:
+	return _parts.any(func(entry: Dictionary) -> bool: return int(entry["left"]) > 0 and _covers(entry["bones"], hit_bone))
 
 
 ## 畫在武器上的部位（瞄準鏡）。

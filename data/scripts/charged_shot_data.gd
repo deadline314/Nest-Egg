@@ -1,25 +1,38 @@
 class_name ChargedShotData
 extends Resource
-## 槍的「按住再放開」那一發（NE-593）。WeaponData.charged 有填、而且玩家買了 upgrade 這項技巧才會生效。
+## 槍的「按住再放開」那一發（NE-593、NE-648）。WeaponData.charged 有填就有這一招；upgrade 有寫的要先買那項技巧。
 ## 蓄力那一發本身也是一份 WeaponData（子彈、耗彈、後座、槍口、震動、間隔），開火走同一條路。
 
-## 解鎖它的技巧（data/upgrades 的 id，效果是 GUN_TECHNIQUE）。
+## 解鎖它的技巧（data/upgrades 的 id，效果是 GUN_TECHNIQUE）；空的＝拿到槍就會。
 @export var upgrade: StringName = &""
 @export var shot: WeaponData
 ## 按住多久才算蓄好（秒）。不能比這把槍的射擊間隔短，不然放開時上一發的間隔還沒過、打不出去。
 @export var hold_time: float = 0.56
 ## 蓄好之後走路的速度倍率。
-@export_range(0.1, 1.0) var move_scale: float = 0.55
+@export_range(0.0, 1.0) var move_scale: float = 0.55
+## 按住本來是連發的槍：要先點一下、馬上再按住才算蓄力，單純按住照舊連發。
+@export var after_tap := false
+## 要站定：一開始蓄就走不動，離開地面就取消。
+@export var braced := false
+## 打完之後幾秒內不能再用這一招（電容重新充）；0＝不用等。
+@export var recharge: float = 0.0
+## 蓄力時手上有沒有換上一顆彈，以及那顆彈的顏色。
+@export var loads_round := true
+@export var round_tint := Color.WHITE
+## 蓄力時越叫越高的聲音（音效名稱），蓄好就停；空的＝不出聲。
+@export var whine: StringName = &""
 
 
 func validate() -> PackedStringArray:
 	var errors := PackedStringArray()
-	if upgrade == &"":
-		errors.append("charged/upgrade missing")
 	if not is_finite(hold_time) or hold_time < 0.1 or hold_time > 5.0:
 		errors.append("charged/hold_time must be finite in 0.1–5")
-	if not is_finite(move_scale) or move_scale < 0.1 or move_scale > 1.0:
-		errors.append("charged/move_scale outside 0.1–1")
+	if not is_finite(move_scale) or move_scale < 0.0 or move_scale > 1.0:
+		errors.append("charged/move_scale outside 0–1")
+	if not is_finite(recharge) or recharge < 0.0 or recharge > 60.0:
+		errors.append("charged/recharge must be finite in 0–60")
+	if whine != &"" and not Sfx.has_named(whine):
+		errors.append("charged/whine unknown sound: " + String(whine))
 	if shot == null:
 		errors.append("charged/shot missing")
 	elif shot.charged != null or shot.is_melee():

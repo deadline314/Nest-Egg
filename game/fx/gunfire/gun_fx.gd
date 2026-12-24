@@ -32,6 +32,8 @@ const EMBER_GRAVITY := 620.0
 const RESIDUES: Array[StringName] = [&"ember", &"arc"]
 const CONDUCTORS: Array[StringName] = [&"metal", &"armor", &"energy"]
 const MARK_DEPTH := 1.4
+const MOLTEN := Color(1.0, 0.56, 0.2)
+const BORE_CHIPS := {"speed": 260.0, "size": 3.4, "flat": 0.6}
 
 static var _looks: Dictionary = {}
 static var _styles: Dictionary = {}
@@ -282,6 +284,21 @@ static func mark(def: Dictionary, position: Vector2, normal: Vector2) -> void:
 	var shade := maxf(0.45, ambient_shade())
 	field.emit(StringName(str(def["cell"])), position - normal * MARK_DEPTH, Vector2.ZERO, MARK_LIFE, size, size, SpriteField.premultiplied(Color(shade, shade, shade), 0.95),
 			Color(0.0, 0.0, 0.0, 0.0), normal.angle() + PI * 0.5, 0.0, 0.0, 0.0, 0.75, INF, randf() < 0.5, 0.55)
+
+
+## 子彈打穿牆（NE-648）：射進去那一邊濺回來一點，穿出去那一邊整片金屬往外噴，兩邊留下熔掉的洞。
+static func bore(from: Vector2, to: Vector2, material: StringName, color: Color) -> void:
+	var along := (to - from).normalized()
+	HitFeedback.play(material, from, -along, color)
+	HitFeedback.play(material, to, along, MOLTEN)
+	Fx.sparks(to, MOLTEN, 14, 330.0, 0.5, along, 0.9, 620.0)
+	chips(BORE_CHIPS, 8, to, along, Color(0.5, 0.47, 0.44), 4.0)
+	if LightQuality.tier() != LightQuality.Tier.LOW:
+		Fx.smoke(to + along * 5.0, 3, 5.0, 0.9, 16.0, Color(0.5, 0.46, 0.44, 0.3))
+	Fx.flash_light(to, MOLTEN, 84.0, 1.3, 0.22)
+	var marks := Fx.wall_bore()
+	if marks != null:
+		marks.punch(from, to)
 
 
 ## 不發光的東西在目前環境裡的明暗（0～1）。

@@ -11,3 +11,4 @@ body = "res://art/environment/materials/container_blue_body.png"
 top = "res://art/environment/materials/container_blue_top.png"
 side = "res://art/environment/materials/container_blue_side.png"
 edge_color = Color(0.54901963, 0.78431374, 1, 0.6)
+shot_depth = 112.0

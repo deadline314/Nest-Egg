@@ -1,6 +1,7 @@
 class_name ChargedShotSuite
 extends TestSuite
 ## 霰彈槍重彈（NE-593）：操作（按下立刻打出、按住換重彈、太早放開不算、取消不扣彈）、沒學會時維持連發，
+## 步槍的拆件（點一下再按住、一發打壞部位）與軌道槍的穿牆（站定、只穿准許的牆、打完要充電），重招共用的規則（NE-648）。
 ## 以及被轟飛的人：撞牆、撞到別人、掉下平台、掉出地圖、盾擋不住；轟不飛的人只後退一步，而且有間隔。
 
 const LEVEL := "res://tools/dev_jump/heavy_shot_level.tres"
@@ -45,6 +46,10 @@ func run() -> void:
 	await _test_ledge_and_pit()
 	await _test_shield()
 	await _test_heavy()
+	await _test_rifle()
+	await _test_part_breaker()
+	await _test_railgun()
+	await _test_shared_interval()
 	PadInput.release(&"shoot")
 	AimInput.set_virtual_gamepad(_player, false)
 	await end_level(_level)
@@ -280,4 +285,124 @@ func _test_heavy() -> void:
 	enemy._stun_left = 0.0
 	enemy._on_damaged(_launch_hit())
 	check(enemy._stun_left <= 0.0, "間隔內不會再被打斷")
+	enemy.queue_free()
+
+
+## 換成另一把槍站好，彈匣補滿。
+func _take(id: String, x: float) -> WeaponData:
+	await _reset(x)
+	var weapon := load("res://data/weapons/%s.tres" % id) as WeaponData
+	check(weapon.validate().is_empty(), "%s 的資料合理：%s" % [id, weapon.validate()])
+	var move := weapon.charged
+	check(move.upgrade == &"" and move.shot.projectile.damage < move.shot.ammo_per_shot * weapon.projectile.damage,
+			"%s 的重招拿到槍就會，而且傷害比同樣的子彈照平常打低" % id)
+	_player.loadout.select(_player.loadout.equip(weapon))
+	_player.loadout.set_ammo(_player.loadout.active_slot, weapon.magazine_size, weapon.max_reserve)
+	_player._fire_cooldown_left = 0.0
+	await physics_frames(3)
+	return weapon
+
+
+func _mag() -> int:
+	return _player.loadout.mag_in(_player.loadout.active_slot)
+
+
+func _test_rifle() -> void:
+	await _take("rifle", 136.0)
+	await _hold(0.7)
+	check(_mag() < 26 and _player.charged.progress() == 0.0, "步槍單純按住照舊連發（剩 %d 發）" % _mag())
+	_player.loadout.set_ammo(_player.loadout.active_slot, 30, 30)
+	await physics_frames(30)
+	await _hold(0.05)
+	await physics_frames(4)
+	PadInput.press(&"shoot")
+	await physics_frames(45)
+	check(_mag() == 28 and _player.charged.is_ready(), "點一下、馬上再按住是蓄力，不連發（剩 %d 發、蓄 %.2f）" % [_mag(), _player.charged.progress()])
+	PadInput.release(&"shoot")
+	await physics_frames(3)
+	check(_mag() == 23, "放開打出長彈、用掉五發（剩 %d 發）" % _mag())
+
+
+func _part_hit(bone: StringName, amount := 1) -> DamageInfo:
+	var info := DamageInfo.create(amount, Combat.Team.PLAYER, &"player_rifle", Vector2(130, 0))
+	info.is_projectile = true
+	info.bone = bone
+	info.heavy = true
+	info.breaks_parts = true
+	return info
+
+
+func _test_part_breaker() -> void:
+	await _reset(136.0)
+	var enemy := _spawn("grunt", 260.0, TOUGH)
+	await physics_frames(2)
+	enemy.hurtbox.receive(_part_hit(&"hand_front"))
+	check(enemy.reaction != null, "長彈打中拿槍的手，一發就讓槍飛出去")
+	enemy.queue_free()
+	var flamer := _spawn("flamer", 260.0, TOUGH) as Flamer
+	await physics_frames(2)
+	flamer.tank.hurtbox.receive(_part_hit(&"", 3))
+	check(not flamer.tank.is_exploded and flamer.reaction != null, "長彈打中燃料罐是破掉噴氣，不是馬上炸")
+	flamer.queue_free()
+	flamer = _spawn("flamer", 260.0, TOUGH) as Flamer
+	flamer.facing = -1
+	await physics_frames(3)
+	var front := _part_hit(&"chest", 3)
+	front.contact_point = Vector2(flamer.global_position.x - 8.0, flamer.tank.world_center().y)
+	flamer.hurtbox.receive(front)
+	check(flamer.reaction != null and not flamer.tank.is_exploded, "從正面打，長彈穿過身體打破背後的罐子")
+	flamer.queue_free()
+	var boss := _spawn("reclaimer", 300.0)
+	await physics_frames(2)
+	boss._wear_part(_part_hit(&"head"))
+	check(int(boss._wear._parts.filter(func(entry: Dictionary) -> bool: return entry["id"] == &"head")[0]["left"]) > 0, "頭目的部位不會被一發打壞")
+	boss.queue_free()
+	await physics_frames(2)
+
+
+func _test_railgun() -> void:
+	var terrain := runner.get_tree().get_first_node_in_group(&"terrain") as Terrain
+	check(terrain.bore(Vector2(BLOCK_X, FLOOR - 24.0), Vector2.RIGHT).is_finite(), "貨櫃打得穿")
+	check(not terrain.bore(Vector2(1568.0, FLOOR - 40.0), Vector2.RIGHT).is_finite(), "太厚的打不穿")
+	check(not terrain.bore(Vector2(16.0, FLOOR - 40.0), Vector2.LEFT).is_finite(), "外牆打不穿")
+	check(not terrain.bore(Vector2(300.0, FLOOR), Vector2.DOWN).is_finite(), "地板打不穿")
+	var rail := await _take("railgun", BLOCK_X - 90.0)
+	var behind := _spawn("grunt", BLOCK_X + 130.0, TOUGH)
+	behind.set_physics_process(false)
+	PadInput.press(&"shoot")
+	await physics_frames(100)
+	check(_mag() == 2 and _player.charged.is_ready(), "軌道槍先打一發，再蓄滿（剩 %d 發、蓄 %.2f）" % [_mag(), _player.charged.progress()])
+	check(_player.charged.move_scale() == 0.0, "蓄力時走不動")
+	check(Fx.wall_bore().heat() > 0.9, "瞄準的貨櫃先燒紅")
+	check(behind.health.current == TOUGH, "普通的一發被貨櫃擋住")
+	PadInput.release(&"shoot")
+	await physics_frames(20)
+	check(_mag() == 0, "剩下的一次用完（剩 %d 發）" % _mag())
+	check(behind.health.current <= TOUGH - rail.charged.shot.projectile.damage and behind._stun_left > 0.0, "穿過貨櫃打中後面的人（剩 %d）" % behind.health.current)
+	check(Fx.wall_bore().holes() == 2, "貨櫃兩邊各留一個洞")
+	check(absf(_player.global_position.x - (BLOCK_X - 90.0)) > 8.0, "後座讓人往後滑一步（%.0f 像素）" % (_player.global_position.x - (BLOCK_X - 90.0)))
+	behind.queue_free()
+	_player.loadout.set_ammo(_player.loadout.active_slot, 3, 9)
+	_player.loadout.cancel_reload()
+	PadInput.press(&"shoot")
+	await physics_frames(90)
+	check(_player.charged.progress() == 0.0 and _player.charged.is_recharging(rail), "電容還沒充好，不能再蓄")
+	PadInput.release(&"shoot")
+	await physics_frames(2)
+
+
+## 頭目與重裝被任何一把槍的重招打得站不穩之後，六秒內其他重招也不行。
+func _test_shared_interval() -> void:
+	await _reset(136.0)
+	var enemy := _spawn("collector_heavy", 230.0, TOUGH)
+	await physics_frames(5)
+	var hit := _part_hit(&"", 8)
+	hit.breaks_parts = false
+	hit.impact = 60.0
+	enemy._on_damaged(hit)
+	check(enemy._stun_left > 0.0, "重招打得重裝站不穩")
+	enemy._stun_left = 0.0
+	enemy._on_damaged(hit)
+	enemy._on_damaged(_launch_hit())
+	check(enemy._stun_left <= 0.0, "接著換別的重招也不會再站不穩")
 	enemy.queue_free()

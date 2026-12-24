@@ -120,6 +120,8 @@ const SCENARIOS := {
 	"shield_film": "res://tools/scenarios/shield_film_scenario.gd",
 	"melee_contact": "res://tools/scenarios/melee_contact_scenario.gd",
 	"gun_balance": "res://tools/scenarios/gun_balance_scenario.gd",
+	"gun_walk": "res://tools/scenarios/gun_walk_scenario.gd",
+	"gun_moves": "res://tools/scenarios/gun_moves_scenario.gd",
 	"heavy_shot_compare": "res://tools/scenarios/heavy_shot_compare_scenario.gd",
 	"creature_combat": "res://tools/scenarios/creature_combat_scenario.gd",
 	"exotic_enemies": "res://tools/scenarios/exotic_enemies_scenario.gd",

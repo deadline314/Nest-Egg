@@ -65,6 +65,7 @@ var _arcs: ArcField
 var _sprites: SpriteField
 var _marks: SpriteField
 var _numbers: DamageNumbers
+var _bore: WallBore
 var _fire: FireFx  # 不屬於任何人的火：炸開的火球、地上的油火
 var _last_blast_msec := -1000
 var _last_blast_position := Vector2.INF
@@ -109,6 +110,10 @@ func bind_container(container: Node2D) -> void:
 	_marks.z_as_relative = false
 	_marks.z_index = WorldLayers.TERRAIN + 1  # 彈痕在牆面上、所有角色後面
 	container.add_child(_marks)
+	_bore = WallBore.new()
+	_bore.z_as_relative = false
+	_bore.z_index = WorldLayers.TERRAIN + 1
+	container.add_child(_bore)
 	_sprites = SpriteField.new(SPRITE_CAPACITY)
 	_sprites.z_index = 5
 	container.add_child(_sprites)
@@ -215,6 +220,10 @@ func particle_count() -> int:
 
 
 ## 有貼圖的特效場與牆上的彈痕（GunFx 使用）；沒有綁定關卡時為 null。
+func wall_bore() -> WallBore:
+	return _bore if is_instance_valid(_bore) else null
+
+
 func sprites() -> SpriteField:
 	return _sprites
 

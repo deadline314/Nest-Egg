@@ -1,7 +1,41 @@
-[gd_resource type="Resource" script_class="WeaponData" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="WeaponData" load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/weapon_data.gd" id="1_script"]
 [ext_resource type="Resource" path="res://data/projectiles/rail_slug.tres" id="2_proj"]
+[ext_resource type="Script" path="res://data/scripts/charged_shot_data.gd" id="3_charged"]
+[ext_resource type="Resource" path="res://data/projectiles/rail_bore.tres" id="4_bore"]
+
+[sub_resource type="Resource" id="bore"]
+script = ExtResource("1_script")
+id = &"railgun_bore"
+projectile = ExtResource("4_bore")
+display_name = "穿牆"
+color = Color(0.45, 0.95, 1.0, 1.0)
+fire_interval = 1.1
+ammo_per_shot = 2
+fire_sound = &"shot_railgun"
+screen_shake = 4.5
+screen_shake_time = 0.26
+camera_kick = 14.0
+recoil = 900.0
+muzzle_flare_size = 78.0
+muzzle_spark_count = 12
+muzzle_light_radius = 130.0
+muzzle_light_energy = 2.4
+ejects_casing = false
+is_energy = true
+visual_id = "railgun"
+ammo_icon = &"rail"
+
+[sub_resource type="Resource" id="charged"]
+script = ExtResource("3_charged")
+shot = SubResource("bore")
+hold_time = 1.1
+move_scale = 0.0
+braced = true
+recharge = 6.0
+loads_round = false
+whine = &"mat_energy"
 
 [resource]
 script = ExtResource("1_script")
@@ -38,5 +72,6 @@ ejects_casing = false
 is_energy = true
 bloom_per_shot = 0.0
 short_name = "RG"
+charged = SubResource("charged")
 visual_id = "railgun"
 ammo_icon = &"rail"

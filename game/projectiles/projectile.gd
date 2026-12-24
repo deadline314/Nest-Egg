@@ -57,6 +57,9 @@ var _mate: Projectile
 static var _latest: Projectile
 static var _latest_frame := -1
 var _wake_from := Vector2.INF
+## 已經穿過一道牆；剛穿過的那一格到這裡為止，下一格從牆的另一邊繼續飛。
+var _bored := false
+var _bored_now := false
 var _contact_normal := Vector2.ZERO
 ## 最後打到什麼材質；空的＝還沒打到東西。
 var _landed := &""
@@ -104,6 +107,8 @@ func activate(p_spec: ProjectileSpec, origin: Vector2, direction: Vector2, p_tea
 	_look = GunFx.look_for(spec)
 	_color = GunFx.shot_color(_look, spec.color)
 	_mate = null
+	_bored = false
+	_bored_now = false
 	if _look.has("residue"):
 		if _latest_frame == Engine.get_physics_frames() and is_instance_valid(_latest) and is_same(_latest._look, _look):
 			_mate = _latest
@@ -197,6 +202,9 @@ func _move_swept(delta: float) -> void:
 			_on_area_entered(collider)
 		elif collider != null:
 			_on_body_entered(collider)
+			if _bored_now:
+				_bored_now = false
+				return
 	# Dense overlap cannot turn into unbounded query work or a head passing through walls.
 	deactivate()
 
@@ -363,6 +371,8 @@ func _make_damage() -> DamageInfo:
 	info.launch = spec.launch
 	if spec.status != null and (spec.status.reach <= 0.0 or _flown <= spec.status.reach):
 		info.status = spec.status
+	info.heavy = spec.breaks_parts or spec.pierces_wall
+	info.breaks_parts = spec.breaks_parts
 	if _damage_scale > 1.0:
 		info.impact = REFLECT_IMPACT  # 反彈回去的子彈是重擊
 	return info
@@ -395,10 +405,30 @@ func _on_body_entered(body: Node2D) -> void:
 				return
 	var normal := _surface_normal()
 	var contact := global_position - normal * _shape.radius
+	if spec.pierces_wall and not _bored and _bore_through(body.get_parent() as Terrain, contact):
+		return
 	_landed = HitFeedback.play(HitFeedback.surface_at(get_tree(), contact - normal * 4.0), contact, normal, _color.darkened(0.2), {"incoming": velocity, "marks": not body.has_method(&"hit_by_projectile") and (body is StaticBody2D or body is TileMapLayer)})
 	if team == Combat.Team.PLAYER:
 		EventBus.world_noise.emit(contact, WALL_NOISE)
 	_finish(true)
+
+
+## 打穿材質准許的牆（NE-648）：從另一邊繼續飛，之後打中第一個東西就停。
+func _bore_through(terrain: Terrain, contact: Vector2) -> bool:
+	var along := velocity.normalized()
+	var out := terrain.bore(contact, along) if terrain != null else Vector2.INF
+	if not out.is_finite():
+		return false
+	_bored = true
+	_bored_now = true
+	_pierce_left = 0
+	if _wake_from.is_finite():
+		GunFx.wake(_look, _wake_from, contact, _color)
+		_wake_from = out
+	GunFx.bore(contact, out, HitFeedback.surface_at(get_tree(), contact + along * 4.0), _color)
+	global_position = out + along * (_shape.radius + 1.0)
+	reset_physics_interpolation()
+	return true
 
 
 ## 撞到的面朝外的方向；物理沒給（重疊開始）時用來的方向的反向。

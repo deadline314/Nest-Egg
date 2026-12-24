@@ -844,6 +844,10 @@ func _physics_process(delta: float) -> void:
 		# 換上重彈：槍機動一輪，槍口壓低再抬回來，瞄準照舊。
 		progress = player.charged.progress()
 		charging = progress
+		var round_in := player.charged.loads_round()
+		if not round_in:
+			progress = 0.0
+			charging = 0.0
 		aim = aim.rotated(player.facing * CHARGE_DIP * smoothstep(0.02, 0.2, progress) * (1.0 - smoothstep(0.82, 0.99, progress)))
 	_input.support_hand = _weapon_mechanism.support_hand(charging) if charging > 0.0 and _weapon_mechanism != null else Vector2.ZERO
 	_sync_aim_pose(aim)
@@ -875,7 +879,7 @@ func _physics_process(delta: float) -> void:
 				part.reset_physics_interpolation()
 	if _weapon_mechanism != null:
 		_weapon_mechanism.update_reload(0.0 if _input.dead else progress)
-		_weapon_mechanism.show_round(0.0 if _input.dead else charging)
+		_weapon_mechanism.show_round(0.0 if _input.dead else charging, player.charged.round_tint())
 	_melee_held.update(delta, melee_path, _input.melee_path_w, _input.melee_ready.z)
 	_record_edge()
 	_record_heat()

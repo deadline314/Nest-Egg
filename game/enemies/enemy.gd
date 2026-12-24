@@ -216,6 +216,10 @@ var _corpse_rest := CorpseRest.new()
 ## 被重彈轟飛的那段時間（NE-593）；轟不飛的人隔 _shove_left 秒才會再被打斷一次。
 var _flight := LaunchedBody.new(self)
 var _shove_left := 0.0
+## 轟不飛的人被任何一把槍的重招打得站不穩之後，隔這麼久才會再來一次（NE-648）。
+const HEAVY_INTERVAL := 6.0
+const PIECES := {"speed": 210.0, "size": 3.6, "flat": 0.7}
+const PIECES_COLOR := Color(0.62, 0.6, 0.56)
 var _enabler: VisibleOnScreenEnabler2D
 var _loot_at := Vector2.INF
 ## 機械類敵人（沒有骨架）的受擊身體反應：0~1 隨時間衰減，方向是被推的方向；損傷階段與冒煙計時。
@@ -1398,18 +1402,30 @@ func _wear_part(info: DamageInfo) -> void:
 		for part: StringName in _wear.on_weapon():
 			if _shot_through(part, info):
 				info.bone = part
-	var through := _wear.through_bones()
+	# 長彈（NE-648）穿得過身體：路上任何一個會壞的部位都算，背在後面的東西從正面也打得到；直接打中的部位優先。
+	var through := _wear.through_bones(info.breaks_parts)
+	if info.breaks_parts and _wear.covers(info.bone):
+		through.clear()
 	if info.is_projectile and not through.is_empty() and hurtbox.outline != null and info.contact_point.is_finite():
 		var crossed := hurtbox.outline.crosses(through, info.contact_point, info.knockback.normalized() * THROUGH_BODY)
 		if crossed != &"":
 			info.bone = crossed
 	# 有自己判定框的部位（雲蛇的頭）不掛在骨頭上，用部位的名稱。
-	match _wear.take(info.bone if info.bone != &"" else info.part, info.amount, _came_from_behind(info)):
+	match _wear.take(info.bone if info.bone != &"" else info.part, info.amount, info.breaks_parts or _came_from_behind(info), info.breaks_parts and not data.is_boss):
 		PartWear.Change.WORN:
 			_on_limb_worn(_wear.part, _wear.bone)
 		PartWear.Change.BROKEN:
+			if info.breaks_parts:
+				_shed_pieces(info)
 			if _wear.reaction.is_empty() or PartReaction.start(self, _wear.reaction, info) == null:
 				_on_limb_broken(_wear.part, _wear.bone, info)
+
+
+## 被長彈一發打壞（NE-648）：那個東西的碎片順著子彈的方向飛出去。
+func _shed_pieces(info: DamageInfo) -> void:
+	var at := info.contact_point if info.contact_point.is_finite() else _center()
+	GunFx.chips(PIECES, 9, at, info.knockback.normalized() if info.knockback != Vector2.ZERO else Vector2(-facing, 0.0), PIECES_COLOR)
+	HitFeedback.play(&"metal", at, -info.knockback.normalized(), PIECES_COLOR)
 
 
 ## 命中的火花放在哪裡：往子彈來的那一側退一點、不高過肩膀，不蓋住臉。打中頭（弱點）時留在頭的高度，只退開。
@@ -1516,6 +1532,11 @@ func _is_armored() -> bool:
 
 ## 這一擊造成哪一層反應：單次重擊 → 硬直；累積夠了 → 畏縮；其餘只有閃白。反應後有保護時間，不會被連續射擊鎖死。
 func _resolve_hit_tier(info: DamageInfo) -> HitTier:
+	if (info.heavy or info.launch != null) and not LaunchedBody.can_throw(data):
+		if _shove_left > 0.0:
+			return HitTier.LIGHT
+		if info.launch == null:
+			_shove_left = HEAVY_INTERVAL
 	var impact := info.get_impact()
 	var poise := maxf(0.1, data.poise)
 	var armored := _is_armored()
