@@ -1864,11 +1864,30 @@ func _test_wall_shadows() -> void:
 	prompt.text = "投影測試"
 	level.player.add_child(prompt)
 	shadows._flagged.erase(level.player.get_instance_id())
-	shadows._flag_casters()
+	shadows._flag_casters(level.player.global_position)
 	check((prompt.visibility_layer & WallShadows.CASTER_LAYER) == 0
 			and (prompt._leader.visibility_layer & WallShadows.CASTER_LAYER) == 0,
 			"人物身上的互動提示與指示線不會被投到背牆")
 	prompt.queue_free()
+	# 人多的時候只有離畫面中央最近的幾個投影；人散開之後每個人的影子都回來。
+	var crowd: Array[Enemy] = []
+	for index in WallShadows.MAX_PEOPLE + 3:
+		var extra := level._create_enemy(load("res://data/enemies/sweeper.tres") as EnemyData)
+		extra.position = level.player.position + Vector2(2000.0 + index * 100.0, 0.0)
+		level._entities.add_child(extra)
+		crowd.append(extra)
+	shadows._flag_casters(level.player.global_position)
+	var casting := 0
+	for node: Node in runner.get_tree().get_nodes_in_group(WallShadows.CASTER_GROUP):
+		casting += int(node is CollisionObject2D and ((node as CanvasItem).visibility_layer & WallShadows.CASTER_LAYER) != 0)
+	check(casting == WallShadows.MAX_PEOPLE and (level.player.visibility_layer & WallShadows.CASTER_LAYER) != 0
+			and (crowd[-1].visibility_layer & WallShadows.CASTER_LAYER) == 0, "人多時只有最近的 %d 個投影（%d 個）" % [WallShadows.MAX_PEOPLE, casting])
+	shadows._flag_casters(crowd[-1].global_position)
+	check((crowd[-1].visibility_layer & WallShadows.CASTER_LAYER) != 0 and (level.player.visibility_layer & WallShadows.CASTER_LAYER) == 0,
+			"鏡頭移過去之後，換成那裡的人投影")
+	for extra in crowd:
+		extra.free()
+	shadows._flag_casters(level.player.global_position)
 	var stray := 0
 	for node: Node in level.find_children("*", "Node2D", true, false):
 		if (node is Lamp or node is BackWall) and ((node as CanvasItem).visibility_layer & WallShadows.CASTER_LAYER) != 0:
@@ -1878,14 +1897,15 @@ func _test_wall_shadows() -> void:
 	var silhouette := shadows.silhouette()
 	check(silhouette != null and silhouette.get_size().x > 0.0 and silhouette.get_size().x <= runner.get_viewport().size.x * WallShadows.RESOLUTION + 1.0,
 			"輪廓圖是低解析度的")
-	var held_stamp := Time.get_ticks_usec() + 1000000
-	shadows._last_draw_usec = held_stamp
-	shadows._frame = WallShadows.REDRAW_EVERY - 1
-	shadows._process(0.001)
-	check(shadows._last_draw_usec == held_stamp, "極短影格不重畫同一張輪廓圖")
-	shadows._frame = WallShadows.REDRAW_EVERY - 1
-	shadows._process(0.0)
-	check(shadows._last_draw_usec != held_stamp, "保持時間的攝影同步仍會立即更新輪廓圖")
+	# 影子每一格都跟著人（NE-657）：有燈在投影時，不管影格多短，每一格都要求重畫輪廓圖，用的是這一格的鏡頭。
+	var redrawn := 0
+	for step in 6:
+		shadows._viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		shadows._process(0.001)
+		redrawn += int(shadows._viewport.render_target_update_mode == SubViewport.UPDATE_ONCE)
+	var view := shadows.get_viewport()
+	var drawn_at := Transform2D(0.0, Vector2.ONE * WallShadows.RESOLUTION, 0.0, Vector2.ZERO) * view.get_final_transform() * view.get_canvas_transform()
+	check(shadows.active_lights() > 0 and redrawn == 6 and shadows._viewport.canvas_transform.is_equal_approx(drawn_at), "牆上的影子每一格都重畫，不跳格（6 格畫了 %d 格）" % redrawn)
 	# 燈熄滅（停電）：熄滅的燈不再投影。
 	var lit_before := shadows.active_lights()
 	LightKit.lamp_power = 0.0
@@ -1933,7 +1953,7 @@ func _test_wall_shadows() -> void:
 	check(self_shaded.is_empty(), "擺設不掛遮光體，不會把自己和背後的牆蓋黑（%s）" % ", ".join(self_shaded))
 	# 暫停：不畫影子，輪廓圖也不更新。
 	shadows.suspended = true
-	await frames(WallShadows.REDRAW_EVERY + 1)
+	await frames(2)
 	check(not shadows.visible and not shadows.is_processing() and shadows._viewport.render_target_update_mode == SubViewport.UPDATE_DISABLED,
 			"暫停時不畫影子、輪廓圖不更新")
 	shadows.suspended = false

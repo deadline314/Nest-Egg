@@ -93,6 +93,7 @@ func _run() -> void:
 	beam.aim(moved_origin, Vector2.RIGHT, 1.0, 0.0)
 	_check(beam.global_position == moved_origin and is_equal_approx(beam._level, 1.0), "zero-time real owner aim synchronizes beam without advancing fade")
 	beam.queue_free()
+	Settings.use_storage("user://bg55-controls-settings.cfg")  # 不碰玩家的設定檔
 	var quality_before := Settings.get_light_quality()
 	Settings.set_light_quality(LightQuality.Tier.HIGH)
 	var viewport := SubViewport.new()
@@ -124,7 +125,7 @@ func _run() -> void:
 	_check(not lamps[0].visible and lamps[1].visible and budget.active_lights == 1, "owner sync selects lights at the new camera")
 	var expected := Transform2D(0.0, Vector2.ONE * WallShadows.RESOLUTION, 0.0, Vector2.ZERO) * viewport.get_final_transform() * viewport.canvas_transform
 	_check(wall._viewport.canvas_transform.is_equal_approx(expected), "actual silhouette owner adopts the new camera transform")
-	_check(wall._since_scan == 0.0 and wall._frame == WallShadows.REDRAW_EVERY, "real owner rescan and redraw execute without advancing time")
+	_check(wall._since_scan == 0.0, "real owner rescan executes without advancing time")
 	Settings.set_light_quality(LightQuality.Tier.LOW)
 	_check(not wall.is_enabled(), "authored low quality disables wall silhouettes")
 	Held.sync_owners(budget, [wall])

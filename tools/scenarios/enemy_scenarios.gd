@@ -125,6 +125,7 @@ const SCENARIOS := {
 	"melee_contact": "res://tools/scenarios/melee_contact_scenario.gd",
 	"gun_balance": "res://tools/scenarios/gun_balance_scenario.gd",
 	"gun_walk": "res://tools/scenarios/gun_walk_scenario.gd",
+	"wall_shadow_walk": "res://tools/scenarios/wall_shadow_walk_scenario.gd",
 	"gun_moves": "res://tools/scenarios/gun_moves_scenario.gd",
 	"heavy_shot_compare": "res://tools/scenarios/heavy_shot_compare_scenario.gd",
 	"creature_combat": "res://tools/scenarios/creature_combat_scenario.gd",

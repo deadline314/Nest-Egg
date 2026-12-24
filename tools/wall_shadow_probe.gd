@@ -82,6 +82,7 @@ func _settle(frames: int) -> void:
 func _run() -> void:
 	if get_viewport().find_world_3d().environment == null:
 		add_child(LightKit.create_environment())
+	Settings.use_storage("user://wall-shadow-probe-settings.cfg")  # 不碰玩家的設定檔
 	var quality_before := Settings.get_light_quality()
 	if QUALITY.has(_quality):
 		Settings.set_light_quality(QUALITY[_quality])

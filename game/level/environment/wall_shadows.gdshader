@@ -41,8 +41,8 @@ uniform float max_dark = 0.72;
 uniform float own_radius = 16.0;
 // 輪廓圖一個像素的大小（柔邊取樣用）。
 uniform vec2 texel = vec2(0.002, 0.003);
-// 輪廓圖不是每一格都重畫：鏡頭在它畫完之後又移動了多少（畫面比例），取樣時補回來，影子才不會跟著鏡頭抖。
-uniform vec2 shift = vec2(0.0);
+// 柔邊的寬度（輪廓圖像素）：x＝貼著人的影子、y＝離人最遠的影子。
+uniform vec2 blur = vec2(0.47, 1.73);
 
 varying vec2 world;
 
@@ -107,7 +107,7 @@ void fragment() {
 		// 離人越遠的影子越淡、邊緣越柔。
 		float away = clamp(length(push) / max_offset, 0.0, 1.0);
 		strength *= mix(1.0, 0.7, away);
-		dark += covered(SCREEN_UV - push * to_uv - shift, mix(0.7, 2.6, away)) * strength;
+		dark += covered(SCREEN_UV - push * to_uv, mix(blur.x, blur.y, away)) * strength;
 	}
 	COLOR = vec4(vec3(1.0 - min(dark, max_dark)), 1.0);
 }

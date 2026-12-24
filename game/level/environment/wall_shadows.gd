@@ -12,6 +12,7 @@ extends Node2D
 ##
 ## 誰會投影：加入 CASTER_GROUP 的節點（ContactShadow.attach 會自動加：有接觸陰影的角色就有牆上的影子）。
 ## 光影品質決定最多幾盞燈投影（LightQuality.wall_shadow_lights）；低品質是 0，整個關掉、輪廓圖也不畫。
+## 輪廓圖每一格都重畫，影子才跟得上人（NE-657：隔幾格才畫，走路的影子會一卡一卡）。沒有燈在投影時不畫。要省時間就降 RESOLUTION 或 MAX_PEOPLE，不要跳格。
 ## 沒有每影格配置：燈的候選清單每隔 RESCAN 秒整理一次，每影格只更新被選中的那幾盞的位置與亮度。
 
 const SHADER := preload("res://game/level/environment/wall_shadows.gdshader")
@@ -19,8 +20,14 @@ const CASTER_GROUP := &"wall_shadow_casters"
 ## 輪廓圖只畫這個顯示層上的東西（第 10 層；其他東西都在預設的第 1 層）。
 const CASTER_LAYER := 1 << 9
 const MAX_LIGHTS := 4
-## 輪廓圖相對於畫面的解析度。影子本來就是柔的，不需要全解析度。
-const RESOLUTION := 0.5
+## 輪廓圖相對於畫面的解析度。影子本來就是柔的，不需要全解析度。改這個值時，著色器的柔邊寬度（blur）會跟著換算。
+const RESOLUTION := 1.0 / 3.0
+## 柔邊的寬度（畫面像素）：人貼著牆的影子、離人最遠的影子。
+const BLUR := Vector2(1.4, 5.2)
+## 同時最多幾個人投影，取離畫面中央最近的。每格要把他們再畫一遍，送圖的時間跟人數成正比；其他人只有腳下的影子。
+const MAX_PEOPLE := 6
+## 已經在投影的人算近一點（像素）：兩個人距離差不多時，影子不會輪流出現又消失。
+const KEEP_BIAS := 48.0
 const UNLIT_LAYER := 1
 ## 角色離牆多遠，相對於燈離角色多遠（影子以燈為中心放大 1 + DEPTH 倍）。垂直方向放大得少：頭頂的燈照理把影子推到地板上，
 ## 那一部分已經有腳下的接觸陰影；牆上留的是往旁邊偏的部分。
@@ -41,11 +48,6 @@ const FULL_ENERGY := 1.2
 const MIN_ENERGY := 0.08
 ## 多久重新整理一次候選的燈與會投影的東西（秒）。
 const RESCAN := 0.25
-## 輪廓圖每幾格重畫一次。把角色再畫一遍是這個功能最花時間的部分；影子是柔的，慢一格看不出來。
-## 鏡頭在兩次重畫之間的移動由著色器補回來（shift）。
-const REDRAW_EVERY := 3
-## 超高 FPS 不重畫螢幕用不到的輪廓；一般幀率仍維持每三格一次。
-const MIN_REDRAW_USEC := 8333
 ## 不會投影的子節點：接觸陰影、光錐、火花與介面元件不是「身體」。
 const SKIPPED_GROUP := &"no_wall_shadow"
 ## 燈上有這個標記就不投牆上的影子（地圖逐盞關：裝在牆上、緊貼走道的燈，影子會離人很遠、放得很大）。
@@ -71,14 +73,11 @@ var _chosen: Array[PointLight2D] = []
 var _scores := PackedFloat32Array()
 var _since_scan := RESCAN
 var _count := -1
-var _frame := 0
-var _last_draw_usec := 0
-## 輪廓圖上次重畫時鏡頭的位置與倍率。
-var _drawn_origin := Vector2.ZERO
-var _drawn_scale := Vector2.ZERO
 var _ambient := -1.0
 var _limit := -1
 var _flagged: Dictionary[int, int] = {}
+## 上次整理時人數超過 MAX_PEOPLE：有人的標記被拿掉了，人變少時要還回去。
+var _crowded := false
 
 
 ## walls＝背牆實際蓋住的範圍（世界座標，BackWallGeometry.support_rects）。沒有背牆的關卡不會有任何影子。
@@ -101,6 +100,7 @@ func _ready() -> void:
 	_material.set_shader_parameter(&"light_dark", LIGHT_DARK)
 	_material.set_shader_parameter(&"max_offset", MAX_OFFSET)
 	_material.set_shader_parameter(&"own_radius", OWN_RADIUS)
+	_material.set_shader_parameter(&"blur", BLUR * RESOLUTION)
 	_material.set_shader_parameter(&"tile", float(_layout.tile_size) if _layout != null else 16.0)
 	_material.set_shader_parameter(&"floors", floor_map(_layout))
 	material = _material
@@ -177,9 +177,8 @@ func _refresh_state() -> void:
 	visible = active
 	set_process(active)
 	if _viewport != null:
-		# 重畫由 _process 每隔幾格要求一次；停用時不再重畫。
+		# 重畫由 _process 每格要求一次；停用時不再重畫。
 		_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
-		_drawn_scale = Vector2.ZERO
 
 
 func _draw() -> void:
@@ -198,22 +197,11 @@ func _process(delta: float) -> void:
 	if _viewport.size != size:
 		_viewport.size = size
 		_material.set_shader_parameter(&"texel", Vector2.ONE / Vector2(size))
-	_frame += 1
-	var now := Time.get_ticks_usec()
-	# delta 為零是保持畫面時的同步要求；相機縮放改變也必須立即重畫。
-	if (_frame % REDRAW_EVERY == 0 and (now - _last_draw_usec >= MIN_REDRAW_USEC or delta == 0.0)) \
-			or not to_screen.get_scale().is_equal_approx(_drawn_scale):
-		_viewport.canvas_transform = Transform2D(0.0, Vector2(RESOLUTION, RESOLUTION), 0.0, Vector2.ZERO) * to_screen
-		_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
-		_drawn_origin = to_screen.origin
-		_drawn_scale = to_screen.get_scale()
-		_last_draw_usec = now
-	_material.set_shader_parameter(&"shift", (to_screen.origin - _drawn_origin) / screen)
 	_material.set_shader_parameter(&"to_uv", to_screen.get_scale() / screen)
 	_since_scan += delta
 	if _since_scan >= RESCAN:
 		_since_scan = 0.0
-		_flag_casters()
+		_flag_casters(to_screen.affine_inverse() * (screen * 0.5))
 		_choose_lights(to_screen, screen)
 	# 閃光只亮幾格，等不到下一次整理：每一格都看，有的話佔最後一個名額。
 	var flash := LightKit.brightest_flash(get_tree())
@@ -235,6 +223,8 @@ func _process(delta: float) -> void:
 		else:
 			_material.set_shader_parameter(CONE_PARAMS[count], OMNI)
 		count += 1
+	_viewport.canvas_transform = Transform2D(0.0, Vector2(RESOLUTION, RESOLUTION), 0.0, Vector2.ZERO) * to_screen
+	_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE if count > 0 else SubViewport.UPDATE_DISABLED
 	if count != _count:
 		_count = count
 		_material.set_shader_parameter(&"light_count", count)
@@ -280,11 +270,14 @@ func _offer(light: PointLight2D, score: float) -> void:
 
 ## 讓會投影的東西出現在輪廓圖裡：它自己、它的上層節點與它底下的身體都要在 CASTER_LAYER 上。
 ## 角色的零件可能在生成之後才換（換外觀、換武器），所以定期重看一次；子節點數沒變的就不重做。
-func _flag_casters() -> void:
+func _flag_casters(centre: Vector2) -> void:
+	var people: Array[Node2D] = []
 	for node: Node in get_tree().get_nodes_in_group(CASTER_GROUP):
 		var caster := node as CanvasItem
 		if caster == null:
 			continue
+		if caster is CollisionObject2D:
+			people.append(caster as Node2D)
 		var id := caster.get_instance_id()
 		var count := _descendant_count(caster)
 		if _flagged.get(id, -1) == count:
@@ -296,11 +289,30 @@ func _flag_casters() -> void:
 				(parent as CanvasItem).visibility_layer |= CASTER_LAYER
 			parent = parent.get_parent()
 		_flag_branch(caster)
+	if people.size() > MAX_PEOPLE:
+		_keep_nearest(people, centre)
+	elif _crowded:
+		for person in people:
+			person.visibility_layer |= CASTER_LAYER
+	_crowded = people.size() > MAX_PEOPLE
 	if _flagged.size() > 256:
 		# 離開關卡的角色不留紀錄。
 		for id: int in _flagged.keys():
 			if not is_instance_id_valid(id):
 				_flagged.erase(id)
+
+
+## 只留最近的幾個人在輪廓圖裡。拿掉最上層的標記，底下的零件就整個人都不畫。
+func _keep_nearest(people: Array[Node2D], centre: Vector2) -> void:
+	var gaps: Dictionary[Node2D, float] = {}
+	for person in people:
+		gaps[person] = person.global_position.distance_to(centre) - (KEEP_BIAS if person.visibility_layer & CASTER_LAYER else 0.0)
+	people.sort_custom(func(a: Node2D, b: Node2D) -> bool: return gaps[a] < gaps[b])
+	for index in people.size():
+		if index < MAX_PEOPLE:
+			people[index].visibility_layer |= CASTER_LAYER
+		else:
+			people[index].visibility_layer &= ~CASTER_LAYER
 
 
 func _flag_branch(item: CanvasItem) -> void:

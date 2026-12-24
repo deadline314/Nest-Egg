@@ -33,9 +33,8 @@ static func sync_owners(budget: LightBudget, walls: Array[WallShadows]) -> void:
 		if not wall.is_enabled() or wall.suspended:
 			continue
 		# Request the owner's ordinary rescan and silhouette render, now rather
-		# than after its time/frame interval (which cannot elapse while held).
+		# than after its rescan interval (which cannot elapse while held).
 		wall._since_scan = WallShadows.RESCAN
-		wall._frame = WallShadows.REDRAW_EVERY - 1
 		wall._process(0.0)
 
 
@@ -74,9 +73,8 @@ static func snapshot(level: Level) -> Dictionary:
 			"chosen": chosen, "camera_synchronized": synchronized,
 			"caster_transform": str(node._viewport.canvas_transform) if node.is_enabled() else "disabled by quality",
 			"caster_transform_values": transform_values(node._viewport.canvas_transform) if node.is_enabled() else [],
-			"expected_transform": str(expected), "drawn_origin": str(node._drawn_origin),
-			"expected_transform_values": transform_values(expected),
-			"drawn_scale": str(node._drawn_scale), "flagged_casters": node._flagged.size()})
+			"expected_transform": str(expected),
+			"expected_transform_values": transform_values(expected), "flagged_casters": node._flagged.size()})
 	var parallax: Array[Dictionary] = []
 	for node in level.find_children("*", "Parallax2D", true, false):
 		# Camera2D notifies its viewport camera group directly even when the

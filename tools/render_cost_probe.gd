@@ -46,6 +46,8 @@ var _boom_every := 1.0
 var _telegraph := false
 var _kills := false
 var _warnings: Array[TelegraphFx] = []
+## 牆影的輪廓圖重畫一次的顯示卡時間（上一段的中位數）。
+var _silhouette_ms := 0.0
 var _enemies := 0
 var _spawned := 0
 var _hidden: Array[CanvasItem] = []
@@ -174,7 +176,8 @@ func _measure_spot(tier: String, level_id: String, column: int, enemies: int, br
 		await get_tree().process_frame
 	var base := await _sample(60)
 	var costs := {}
-	var result := {"quality": tier, "level": level_id, "column": column, "enemies": enemies,
+	print("  SILHOUETTE GPU %.3f ms" % _silhouette_ms)
+	var result := {"silhouette_gpu_ms": _silhouette_ms, "quality": tier, "level": level_id, "column": column, "enemies": enemies,
 			"gpu_ms": base.x, "frame_ms": base.y, "render_cpu_ms": base.z,
 			"draw_calls": int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)),
 			"video_mb": snappedf(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0, 0.1),
@@ -211,12 +214,19 @@ func _sample(count: int) -> Vector3:
 	for i in SKIP:
 		await get_tree().process_frame
 	var viewports: Array[RID] = [get_viewport().get_viewport_rid()]
+	var drawn_silhouette := RID()
 	for node: Node in _level.find_children("*", "SubViewport", true, false):
+		# 停用的牆影還留著上一次的時間，不能再算一次。
+		if node.get_parent() is WallShadows and (node.get_parent() as WallShadows).suspended:
+			continue
 		RenderingServer.viewport_set_measure_render_time((node as SubViewport).get_viewport_rid(), true)
 		viewports.append((node as SubViewport).get_viewport_rid())
+		if node.get_parent() is WallShadows:
+			drawn_silhouette = (node as SubViewport).get_viewport_rid()
 	var gpu := PackedFloat32Array()
 	var frame := PackedFloat32Array()
 	var cpu := PackedFloat32Array()
+	var silhouette := PackedFloat32Array()
 	var last := Time.get_ticks_usec()
 	for i in count:
 		await get_tree().process_frame
@@ -228,8 +238,10 @@ func _sample(count: int) -> Vector3:
 		for rid in viewports:
 			gpu_total += RenderingServer.viewport_get_measured_render_time_gpu(rid)
 			cpu_total += RenderingServer.viewport_get_measured_render_time_cpu(rid)
+		silhouette.append(RenderingServer.viewport_get_measured_render_time_gpu(drawn_silhouette) if drawn_silhouette.is_valid() else 0.0)
 		gpu.append(gpu_total)
 		cpu.append(cpu_total)
+	_silhouette_ms = _median(silhouette)
 	return Vector3(_median(gpu), _median(frame), _median(cpu))
 
 
