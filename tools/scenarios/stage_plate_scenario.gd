@@ -45,6 +45,8 @@ func _shoot(id: String, entry: Dictionary) -> void:
 	level = Level.new()
 	level.configure(_in_light(data, str(entry.get("lighting", ""))))
 	add_child(level)
+	for life in level.find_children("*", "PropLife", true, false):
+		life.queue_free()   # 擺設自己跳的電弧、搖晃的燈（BG-151）照下來會停在那一瞬間
 	await settle(30)
 	level._lighting._lightning_gap = 1.0e9
 	await wait(TITLE_CARD_TIME)
