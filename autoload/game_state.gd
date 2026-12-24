@@ -35,6 +35,10 @@ var checkpoint_level_path := ""
 var current_level_path := ""
 ## 下一次建立區域時，玩家要出現的出入口 id；空白＝不是穿過出入口進來的（用檢查點或起點）。
 var pending_portal: StringName = &""
+## 下一次建立區域時，玩家要從哪一座電話亭走出來 (NE-646)；NO_BOOTH＝不是從電話線過來的。
+## 和 pending_portal 一樣只在換區途中有值；存檔裡寫的是目的地那座亭子的復原點，所以這一欄不進存檔。
+const NO_BOOTH := Vector2.INF
+var pending_booth := NO_BOOTH
 ## 穿過出入口時帶過去的生命值（-1＝沒有，用滿血）。
 var carried_health := -1
 ## 本輪各區域的世界狀態（只有 LevelData.persistent_world 的區域使用），以區域 id 為鍵：
@@ -226,6 +230,7 @@ func _install_prepared(prepared: PreparedInstall) -> void:
 	checkpoint_loadout = prepared.checkpoint_loadout
 	checkpoint_position = prepared.position
 	pending_portal = prepared.portal
+	pending_booth = NO_BOOTH
 	difficulty = prepared.difficulty
 	_carried_loadout = prepared.carried_loadout
 	world_flags = prepared.flags
@@ -272,6 +277,7 @@ func start_new_run(p_difficulty: DifficultyData) -> void:
 	checkpoint_level_path = ""
 	current_level_path = ""
 	pending_portal = &""
+	pending_booth = NO_BOOTH
 	carried_health = -1
 	area_states = {}
 	world_flags = flag_defaults.duplicate(true)
@@ -298,6 +304,24 @@ func set_checkpoint(position: Vector2, loadout_snapshot: Dictionary, world_snaps
 	checkpoint_progress = progress_snapshot.duplicate(true)
 	EventBus.checkpoint_reached.emit(position)
 	request_story_save()
+
+
+## 沿電話線走到另一座亭子時，存檔裡復原點要改成的樣子 (NE-646)；欄位名稱和 set_checkpoint 寫的那幾欄一樣。
+func booth_checkpoint_fields(level_path: String, position: Vector2) -> Dictionary:
+	return {"has_checkpoint": true, "checkpoint_level_path": level_path, "checkpoint_position": [position.x, position.y],
+		"checkpoint_world": {}, "checkpoint_progress": Progression.snapshot()}
+
+
+## 復原點跟著人搬到走出來的那座亭子 (NE-646)。沒有撥號，所以不發 checkpoint_reached (那會播「第一次備份」的劇情)，
+## 也不給補給；補給是在哪一座拿的記在導覽狀態裡，走回去再撥不會再補一次血。
+func move_checkpoint(level_path: String, position: Vector2) -> void:
+	if has_checkpoint:
+		QuestMapState.for_run().keep_supply(checkpoint_level_path, checkpoint_position)
+	has_checkpoint = true
+	checkpoint_level_path = level_path
+	checkpoint_position = position
+	checkpoint_world = {}
+	checkpoint_progress = Progression.snapshot()
 
 
 ## 撿到的武器是長久的取得（NE-433）：加進檢查點與本區起點的裝備快照。持久區域裡撿過的道具不會再出現，
@@ -329,6 +353,13 @@ func take_pending_portal() -> StringName:
 	var portal := pending_portal
 	pending_portal = &""
 	return portal
+
+
+## 取出並清除「要從哪一座電話亭走出來」（Level 建立時呼叫一次）。
+func take_pending_booth() -> Vector2:
+	var booth := pending_booth
+	pending_booth = NO_BOOTH
+	return booth
 
 
 ## 某個區域本輪的世界狀態（沒有就建立空的）。回傳的是參考，修改會直接寫回。

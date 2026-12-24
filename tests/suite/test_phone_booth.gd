@@ -22,6 +22,7 @@ func run() -> void:
 	await _test_cannot_dial_in_the_air()
 	await _test_nearest_interaction()
 	await _test_action_audit()
+	await preload("res://tests/helpers/phone_line_checks.gd").run(self)
 
 
 func _booth(level_node: Level, x_tile := BOOTH_TILE) -> Checkpoint:
@@ -41,7 +42,7 @@ func _test_data() -> void:
 	check(weapons.has("handset") and FileAccess.file_exists("res://art/weapons/%s" % HANDSET_FILE), "the handset exists as a hand-held visual")
 	var actions: Dictionary = RigLibrary.load_json(HumanoidAnimator.ACTIONS_PATH).get("actions", {})
 	check(actions.has("rin.phone_call") and absf(float(actions["rin.phone_call"]["duration"]) - Player.PHONE_DURATION) < 0.01, "the phone call action matches the call duration")
-	for id in [&"phone_pickup", &"phone_dial", &"phone_voice", &"phone_hangup", &"phone_ring"]:
+	for id in [&"phone_pickup", &"phone_dial", &"phone_voice", &"phone_hangup", &"phone_ring", &"phone_busy"]:
 		check(Sfx.SOUNDS.has(id), "sound exists: %s" % id)
 	var last := 0.0
 	for t in [Checkpoint.T_PICKUP, Checkpoint.T_DIAL, Checkpoint.T_VOICE, Checkpoint.T_HANGUP, Checkpoint.T_DONE]:
@@ -97,7 +98,7 @@ func _test_hand_reaches_the_handset() -> void:
 		for i in 90:
 			await physics_frames(1)
 			if booth.is_calling() and not booth._picked:
-				nearest = minf(nearest, player._visual.rig.bone(&"hand_front").global_position.distance_to(booth.to_global(Checkpoint.HANDSET)))
+				nearest = minf(nearest, player._visual.rig.bone(&"hand_front").global_position.distance_to(booth.to_global(booth._look["handset"])))
 			away = away or (booth._handset_out and not booth._handset.visible)
 		check(nearest < 6.0, "from side %d her hand reaches the handset on its hook (%.1f px)" % [side, nearest])
 		check(away and booth._handset.visible, "the handset leaves the hook and is back after the call")

@@ -1,0 +1,124 @@
+{
+	"version": 1,
+	"lines": {
+		"ch1_kasa": {
+			"open_flag": "ch1_supper_done"
+		},
+		"ch2_heron": {
+			"open_flag": ""
+		},
+		"ch3_clearwater": {
+			"open_flag": "ch3_trade_overheard"
+		},
+		"ch4_hollow": {
+			"open_flag": ""
+		},
+		"ch6_unmooring": {
+			"open_flag": "ch6_b10_registered"
+		}
+	},
+	"booths": [
+		{
+			"level": "res://data/levels/ch1_booth_alley.tres",
+			"cell": [26, 19],
+			"look": "harbor_glass"
+		},
+		{
+			"level": "res://data/levels/ch1_warehouse.tres",
+			"cell": [5, 48],
+			"look": "warehouse_drum",
+			"spot": {
+				"zh": "入口",
+				"ja": "入口",
+				"en": "entrance"
+			}
+		},
+		{
+			"level": "res://data/levels/ch1_warehouse.tres",
+			"cell": [77, 48],
+			"look": "warehouse_drum",
+			"spot": {
+				"zh": "閘門廳",
+				"ja": "ゲートホール",
+				"en": "gate hall"
+			}
+		},
+		{
+			"level": "res://data/levels/ch1_vault.tres",
+			"cell": [7, 48],
+			"look": "warehouse_drum"
+		},
+		{
+			"level": "res://data/levels/ch2_harbor_street.tres",
+			"cell": [30, 35],
+			"look": "harbor_glass"
+		},
+		{
+			"level": "res://data/levels/ch2_ledger_front.tres",
+			"cell": [16, 19],
+			"look": "wall_intercom"
+		},
+		{
+			"level": "res://data/levels/ch2_market_gate.tres",
+			"cell": [92, 35],
+			"look": "market_coin"
+		},
+		{
+			"level": "res://data/levels/ch3_gate_hall.tres",
+			"cell": [10, 19],
+			"look": "wall_intercom"
+		},
+		{
+			"level": "res://data/levels/ch3_glass_edge.tres",
+			"cell": [12, 19],
+			"look": "sunlit_glass"
+		},
+		{
+			"level": "res://data/levels/ch3_mezzanine.tres",
+			"cell": [22, 35],
+			"look": "plaza_triple"
+		},
+		{
+			"level": "res://data/levels/ch4_factory_loading.tres",
+			"cell": [12, 19],
+			"look": "factory_blast"
+		},
+		{
+			"level": "res://data/levels/ch4_factory_safety.tres",
+			"cell": [18, 19],
+			"look": "factory_blast"
+		},
+		{
+			"level": "res://data/levels/ch4_factory_work.tres",
+			"cell": [42, 19],
+			"look": "factory_blast"
+		},
+		{
+			"level": "res://data/levels/ch4_factory_cleaning.tres",
+			"cell": [14, 19],
+			"look": "factory_blast"
+		},
+		{
+			"level": "res://data/levels/ch6_broadcast_outside.tres",
+			"cell": [19, 19],
+			"look": "station_switchboard"
+		},
+		{
+			"level": "res://data/levels/ch6_broadcast_roof.tres",
+			"cell": [6, 19],
+			"look": "station_switchboard"
+		}
+	],
+	"stay": [
+		{
+			"level": "res://data/levels/ch2_market_gate.tres",
+			"after": "ch2_egret_transport_done",
+			"until": "ch2_egret_returned",
+			"reason": {
+				"zh": "鷺還沒回來，先在這裡等一下。",
+				"ja": "鷺がまだ戻っていません。ここで少し待ちましょう。",
+				"en": "Egret isn't back yet. Wait here for now."
+			}
+		}
+	]
+}

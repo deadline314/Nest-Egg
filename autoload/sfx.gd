@@ -258,6 +258,11 @@ const SOUNDS := {
 		{"wave": "noise", "time": 0.05, "volume": 0.22, "lowpass": 0.3, "decay": 3.0},
 		{"wave": "sine", "from": 220.0, "to": 120.0, "time": 0.08, "volume": 0.18, "decay": 2.0},
 	],
+	# 占線聲 (NE-646)：電話線現在不能走時響幾下；一下一下的間隔由電話亭控制。
+	&"phone_busy": [
+		{"wave": "sine", "from": 480.0, "to": 480.0, "time": 0.22, "volume": 0.09, "decay": 0.3, "attack": 0.01},
+		{"wave": "sine", "from": 620.0, "to": 620.0, "time": 0.22, "volume": 0.09, "decay": 0.3, "attack": 0.01},
+	],
 	&"phone_ring": [
 		{"wave": "sine", "from": 440.0, "to": 440.0, "time": 0.3, "volume": 0.08, "decay": 0.5},
 		{"wave": "sine", "from": 480.0, "to": 480.0, "time": 0.3, "volume": 0.08, "decay": 0.5},

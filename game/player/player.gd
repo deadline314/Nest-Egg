@@ -1112,15 +1112,36 @@ func begin_phone_call(face: int) -> bool:
 		return false
 	_interrupt_melee(true)
 	carry.drop()
+	_hold_phone(face, 0.0)
+	return true
+
+
+## 從電話線的這一頭走出來 (NE-646)：已經拿著話筒，只剩掛上。剛放到地上還沒跑過物理，先往下貼一次才知道踩在地上。
+func end_phone_call_from(face: int, progress: float) -> void:
+	_hold_phone(face, progress)
+	velocity = Vector2(0.0, tuning.gravity * 0.1)
+	move_and_slide()
+	velocity = Vector2.ZERO
+	teleport_to(global_position)
+	_visual.settle_phone()
+
+
+## 撥號動作跳到後面的進度 (不打了，直接掛上)；只能往後。
+func skip_phone_call(progress: float) -> void:
+	if state == State.PHONE and progress > phone_progress():
+		_phone_left = PHONE_DURATION * (1.0 - progress)
+		_visual.begin_phone(progress)
+
+
+func _hold_phone(face: int, progress: float) -> void:
 	state = State.PHONE
-	_phone_left = PHONE_DURATION
+	_phone_left = PHONE_DURATION * (1.0 - progress)
 	velocity = Vector2.ZERO
 	facing = face
 	is_crouching = false
 	is_blocking = false
-	health.grant_invulnerability(PHONE_DURATION + 0.15)
-	_visual.begin_phone()
-	return true
+	health.grant_invulnerability(_phone_left + 0.15)
+	_visual.begin_phone(progress)
 
 
 func is_on_phone() -> bool:

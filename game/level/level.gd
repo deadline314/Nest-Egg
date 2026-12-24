@@ -37,6 +37,8 @@ const LAMP_POLE_MAX := 150.0
 const BOSS_LIGHTING_FADE := 1.5
 ## 重生後多久播出「死亡次數的反應」通訊（等轉場揭開、玩家看清楚畫面）。
 const RESPAWN_REACTION_DELAY := 1.2
+## 沿電話線走時，雜訊完全蓋住畫面後至少停多久 (NE-646)：加上蓋住與揭開，整段一秒左右。
+const LINE_HOLD := 0.35
 ## 第一次登記復原點後，重生時的提示。
 
 var data: LevelData
@@ -102,6 +104,8 @@ var _revisit := false
 var _chapter_card_playing := false
 ## 這次建立是不是從檢查點重生（沒有穿過出入口、且檢查點在這個區域）。
 var _from_checkpoint := false
+## 從電話線的這一頭走出來 (NE-646)：站在復原點那座亭子旁邊、手上拿著話筒；生命與彈藥照原本帶過來，不是重生。
+var _by_phone := false
 ## 頭目倒下前不能用的電話亭：{腳底座標: 旗標}（地圖 JSON 的 locked_checkpoints，NE-461）。
 var _checkpoint_locks := {}
 ## 本區域這一輪的狀態（GameState.area_state 的參考；非持久世界為空字典）。
@@ -229,7 +233,8 @@ func _build_entry() -> void:
 			menu_requested.emit.call_deferred()
 			return
 		pending_area = migrated_area["data"]
-		if previous_area.get("layout_revision", 1) != _layout_revision and GameState.checkpoint_applies(data.resource_path):
+		# 沿電話線過來時，復原點已經是現在這一版地圖的位置，不再換算。
+		if previous_area.get("layout_revision", 1) != _layout_revision and GameState.checkpoint_applies(data.resource_path) and GameState.pending_booth == GameState.NO_BOOTH:
 			restored_checkpoint = MapLayoutMigration.checkpoint(GameState.checkpoint_world, GameState.checkpoint_position, definition, _layout)
 			if restored_checkpoint.has("error"):
 				push_warning("[Level] %s %s；原存檔保留。" % [data.resource_path, restored_checkpoint["error"]])
@@ -251,6 +256,7 @@ func _build_entry() -> void:
 	_revisit = QuestMapState.for_run().explored.has(data.resource_path)
 	_entry_portal = GameState.take_pending_portal()
 	_from_checkpoint = _entry_portal == &"" and GameState.checkpoint_applies(data.resource_path)
+	_by_phone = GameState.take_pending_booth() != GameState.NO_BOOTH and _from_checkpoint
 	if _persistent:
 		_area = GameState.area_state(data.id)
 		_area.merge(pending_area, true)
@@ -531,6 +537,8 @@ func _begin_intro() -> void:
 	if not _resume.is_empty() and _announces_location():
 		_show_location()
 	if _from_checkpoint:
+		if _by_phone and _announces_location():
+			_show_location()
 		return
 	if data.intro_scene != &"" and not Story.was_seen(data.intro_scene):
 		if not await _play_flow_scene(data.intro_scene):
@@ -736,6 +744,9 @@ func _spawn_static_entities() -> void:
 		var checkpoint := Checkpoint.new()
 		checkpoint.position = pos
 		checkpoint.requires_flag = _checkpoint_locks.get(pos, &"")
+		checkpoint.host = self
+		checkpoint.look_id = PhoneLine.look_id(data.resource_path, PhoneLine.cell_at(pos, _layout.tile_size))
+		checkpoint.travel_requested.connect(_on_phone_travel)
 		_entities.add_child(checkpoint)
 	for pos in _layout.health_pickups:
 		var key := "health@%d,%d" % [int(pos.x), int(pos.y)]
@@ -1736,10 +1747,12 @@ func _spawn_player() -> void:
 	if GameState.respawn_pending and _from_checkpoint:
 		player.play_respawn_fx()
 	# 穿過出入口時帶著上一個區域的生命值（不會因為換個房間就補滿）。
-	if GameState.carried_health > 0 and _entry_portal != &"" and player.health != null:
+	if GameState.carried_health > 0 and (_entry_portal != &"" or _by_phone) and player.health != null:
 		player.health.current = clampi(GameState.carried_health, 1, player.health.max_health)
 		player.health.health_changed.emit(player.health.current, player.health.max_health)
 	GameState.carried_health = -1
+	if _by_phone:
+		_step_out_of_booth(_booth_at(GameState.checkpoint_position))
 	var entry: Portal = _portals.get(_entry_portal)
 	if entry != null:
 		entry.disarm()
@@ -2053,7 +2066,12 @@ func _on_portal_used(portal: Portal) -> void:
 		_report_invalid_portal(target, portal.data)
 		return
 	# Resolving an uncached destination belongs to Main's covered route.
-	_area_route_before = {"portal": portal.data, "pending_portal": GameState.pending_portal,
+	_leave_area(target, portal.data)
+
+
+## 存下這一區、記好要從哪裡出現，請 Main 換區。portal 是空的就是沿電話線走，從 booth 那座亭子出來。
+func _leave_area(target: String, portal: PortalData, booth := GameState.NO_BOOTH) -> void:
+	_area_route_before = {"portal": portal, "pending_portal": GameState.pending_portal,
 		"carried_health": GameState.carried_health, "checkpoint_loadout": GameState.checkpoint_loadout}
 	_finished = true
 	_area_route_controls.clear()
@@ -2063,13 +2081,72 @@ func _on_portal_used(portal: Portal) -> void:
 	_save_area_state(0.0)
 	if _persistent:
 		GameState.checkpoint_loadout = player.checkpoint_snapshot()
-	GameState.pending_portal = portal.data.target_portal
+	GameState.pending_portal = portal.target_portal if portal != null else &""
+	GameState.pending_booth = booth
 	GameState.carried_health = player.health.current if player.health != null else -1
 	area_requested.emit(target)
 
 
+## 電話亭選好要去的地方 (NE-646)。別區走一般換區流程；同一張地圖的另一座亭子直接過去，不重建地圖，打到一半的敵人、
+## 掉在地上的錢都照原樣。
+func _on_phone_travel(place: Dictionary) -> void:
+	if channel_result_pending or _finished or not is_instance_valid(player) or player.is_dead():
+		return
+	var position: Vector2 = place["position"]
+	if place["level"] != data.resource_path:
+		_leave_area(place["level"], null, position)
+		return
+	var booth := _booth_at(position)
+	if booth == null:
+		push_error("[Level] %s 的 %s 沒有電話亭，留在原地" % [data.resource_path, position])
+		return
+	await Transition.play(Transition.PHONE, _cross_to_booth.bind(booth), -1.0, Vector2(0.5, 0.5), place["name"], LINE_HOLD)
+
+
+func _cross_to_booth(booth: Checkpoint) -> void:
+	if not is_instance_valid(booth) or not is_instance_valid(player) or player.is_dead() or _finished:
+		return
+	for node in _entities.get_children():
+		if node is Checkpoint:
+			(node as Checkpoint).drop_call()
+	GameState.checkpoint_loadout = player.checkpoint_snapshot()
+	GameState.move_checkpoint(data.resource_path, booth.position)
+	_step_out_of_booth(booth)
+	booth.mark_current()
+	camera.snap_to_target()
+	_update_lighting_events(0.0)
+	_lighting.snap()
+	GameState.request_story_save()
+
+
+## 站到亭子旁邊、手上拿著話筒，之後自己掛上。兩邊都站得下時站左邊 (面向右)。
+func _step_out_of_booth(booth: Checkpoint) -> void:
+	if booth == null:
+		push_error("[Level] %s 的 %s 沒有電話亭，從復原點直接出現" % [data.resource_path, GameState.checkpoint_position])
+		return
+	for face: int in [1, -1]:
+		var side := booth.standing_point(face)
+		if _layout.fits_body(side, Player.BODY_SIZE) and not _layout.fits_body(side + Vector2(0, 4), Player.BODY_SIZE):
+			player.position = side
+			player.teleport_to(player.global_position)
+			booth.receive_call(player, face)
+			return
+	booth.receive_call(player, 1)
+
+
+## 戰場已經鎖上、頭目還沒出來的那幾秒 (NE-646：這時不能從電話亭去別的地方)。
+func is_boss_pending() -> bool:
+	return _arena_triggered and not _boss_spawned and not _layout.boss_spawn.is_empty()
+
+
+## 這一區目前的東西 (敵人、機關、出入口、電話亭)。
+func entities() -> Array[Node]:
+	return _entities.get_children()
+
+
 ## A refused destination can stay in its original live area without losing menus.
 func cancel_area_route() -> void:
+	GameState.pending_booth = GameState.NO_BOOTH
 	if died or not is_instance_valid(player) or player.is_dead(): return
 	_finished = false
 	for entry: Dictionary in _area_route_controls:

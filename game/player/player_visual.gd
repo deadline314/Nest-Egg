@@ -68,6 +68,8 @@ const PHONE_ACTION := &"rin.phone_call"
 const HANDSET_VISUAL := "handset"
 const HANDSET_IN := 0.26
 const HANDSET_OUT := 0.9
+## 沿電話線走出來時先跑幾格，讓身體在畫面揭開以前就擺好拿話筒的姿勢 (NE-646)。
+const PHONE_SETTLE_TICKS := 20
 const MELEE_ACTION_PREFIX := "rin.melee_"
 ## 招式結束後武器路徑的權重每秒減少多少（約 0.05 秒放回平常的姿勢）。
 const MELEE_PATH_BLEND := 20.0
@@ -527,11 +529,20 @@ func begin_materialize() -> void:
 	_materialize_left = MATERIALIZE_TIME
 
 
-## 開始撥號：先收起手上的武器（空手），動作進行到拿起話筒時換成話筒。
-func begin_phone() -> void:
-	_phone_t = 0.0
+## 開始撥號：先收起手上的武器（空手），動作進行到拿起話筒時換成話筒。progress 不是 0 時從動作中途開始 (沿電話線走出來，NE-646)。
+func begin_phone(progress := 0.0) -> void:
+	_phone_t = progress * Player.PHONE_DURATION
 	_phone_weapon = ""
 	set_weapon_visual("")
+
+
+## 一出現就已經拿著話筒：揭開畫面時遊戲還停著，不先擺好會看到她空手站著一瞬間才舉起手。
+func settle_phone() -> void:
+	var from := _phone_t
+	var step := 1.0 / float(Engine.physics_ticks_per_second)
+	for i in PHONE_SETTLE_TICKS:
+		_phone_t = from - step
+		_physics_process(step)
 
 
 ## 撥號結束：放回原本的武器。

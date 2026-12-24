@@ -198,6 +198,11 @@ func is_open() -> bool:
 	return data.can_travel(GameState.get_flag(data.requires_flag, false))
 
 
+## 正被機關關住 (打鬥中的門)。
+func is_shut() -> bool:
+	return _shut
+
+
 func preview_available() -> bool:
 	return _preview_valid and _armed and is_open() and not Story.was_seen(data.cinematic_preview_scene)
 

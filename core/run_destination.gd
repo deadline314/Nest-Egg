@@ -28,7 +28,8 @@ static func prepare(original: Dictionary, path: String, state_changes: Dictionar
 		return migrated
 	var checkpoint_here: bool = state["has_checkpoint"] and (str(state["checkpoint_level_path"]).is_empty() or state["checkpoint_level_path"] == path)
 	var checkpoint_migrated := false
-	if checkpoint_here and prior.get("layout_revision", 1) != definition["revision"]:
+	# A checkpoint handed in with the route (NE-646 phone line) is already in the present layout.
+	if checkpoint_here and not state_changes.has("checkpoint_position") and prior.get("layout_revision", 1) != definition["revision"]:
 		checkpoint_migrated = true
 		var checkpoint := MapLayoutMigration.checkpoint(state["checkpoint_world"], RunSaveCodec.vector(state["checkpoint_position"]), definition, LevelBuilder.parse(destination))
 		if checkpoint.has("error"):

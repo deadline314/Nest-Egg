@@ -103,6 +103,11 @@ func _physics_process(delta: float) -> void:
 		_show("running", seconds)
 
 
+## 正在限時趕路：電話亭這時不能傳送 (NE-646)。
+func holds_player() -> bool:
+	return _phase == Phase.RUNNING
+
+
 func _available() -> bool:
 	return GameState.get_flag(_data.gate_flag, false) == true and not GameState.has_flag(_data.resolved_flag)
 

@@ -486,7 +486,7 @@ func _world_map() -> void:
 		var tooltip := _text(["開啟%s的地圖。", "%sの地図を開きます。", "Open the map of %s."]) % area_name if shown \
 			else _text(["還沒去過的區域。", "まだ行っていないエリアです。", "You haven't been here yet."])
 		if activated_here:
-			tooltip += _text([" 這裡是復原點，不能直接傳送過去。", " チェックポイントです。ここへ直接は飛べません。", " This is a checkpoint. You can't travel straight to it."])
+			tooltip += _text([" 這裡有拿過話筒的電話亭。", " 受話器を取ったことのある電話ボックスがあります。", " There's a phone booth here you've already used."])
 		var accent := UiStyle.color(&"accent") if target or current or known else UiStyle.color(&"muted")
 		if _wrap_names and UiKit.font().get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.caption_size()).x + 26.0 > node.x:
 			label = label.replace("（", "\n（")  # 要折行時折在括號前，不把括號裡的字拆開

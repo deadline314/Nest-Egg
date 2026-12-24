@@ -13,6 +13,8 @@ uniform vec4 accent : source_color = vec4(0.21, 0.88, 1.0, 1.0);
 uniform float time_s = 0.0;
 uniform float aspect = 1.7778;
 uniform float seed = 1.0;
+// 1 = 減少閃光／減少動態：雜訊幾乎不動、明暗差很小。
+uniform float calm = 0.0;
 
 float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(127.1, 311.7)) + seed * 7.31) * 43758.5453);
@@ -100,6 +102,24 @@ void fragment() {
 		col = vec4(mix(cool, tint.rgb, covered), 1.0);
 		float rim = smoothstep(0.006, 0.0, abs(y - edge)) * step(0.001, p) * step(p, 0.999);
 		col.rgb += accent.rgb * rim * 0.35;
+	} else if (kind == 8) {
+		// 話筒雜訊 (NE-646)：畫面一排一排錯開、被灰藍色的細點蓋滿；蓋住時細點與緩慢往下的亮帶一直在動。
+		// 最暗也是深灰藍，不會變成黑畫面；中間留一條暗帶讓地名讀得清楚。
+		float tick = floor(time_s * mix(20.0, 3.0, calm));
+		float row = floor(uv.y * 90.0);
+		float tear = (hash(vec2(row, tick)) - 0.5) * 0.09 * p * (1.0 - calm);
+		vec3 src = textureLod(screen_tex, SCREEN_UV + vec2(tear, 0.0), 0.0).rgb;
+		vec2 grain = floor(uv * vec2(320.0 * aspect / 1.7778, 180.0));
+		float n = hash(grain + vec2(tick * 1.37, tick * 0.73));
+		n = mix(n * n, 0.3 + n * 0.12, calm);
+		vec3 snow = mix(vec3(0.10, 0.13, 0.17), vec3(0.50, 0.58, 0.64), n);
+		float roll = fract(uv.y * 1.4 - time_s * 0.7);
+		snow *= 0.82 + 0.30 * smoothstep(0.0, 0.12, roll) * smoothstep(0.4, 0.12, roll) * (1.0 - calm);
+		snow *= 0.90 + 0.10 * step(0.5, fract(uv.y * 180.0));
+		snow = mix(snow, snow * 0.38 + vec3(0.02, 0.03, 0.04), smoothstep(0.13, 0.05, abs(uv.y - 0.5)) * smoothstep(0.7, 1.0, p));
+		float gate = mix(hash(vec2(row * 1.9, 5.0)), hash(grain * 0.5 + 11.0), 0.6);
+		float covered = smoothstep(gate - 0.08, gate + 0.08, p * 1.2 - 0.1);
+		col.rgb = mix(src, snow, covered);
 	} else {
 		// 百葉：橫向葉片依序闔上。
 		float bars = 14.0;

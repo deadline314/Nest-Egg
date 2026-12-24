@@ -485,8 +485,17 @@ func _retry_run(level: Level, kind: Transition.Kind, caption: String, hold: floa
 
 ## 穿過出入口：載入目標區域（玩家出現在 GameState.pending_portal 指定的出入口）。
 func _on_area_requested(level_path: String) -> void:
-	if is_instance_valid(_channel_completion) and _channel_completion.defer_area(level_path): return
+	if is_instance_valid(_channel_completion) and _channel_completion.defer_area(level_path):
+		# 等著存的結果只接得上出入口；電話線這一趟直接取消，留在原地掛上話筒。
+		if GameState.pending_booth != GameState.NO_BOOTH and _screen is Level:
+			(_screen as Level).cancel_area_route()
+		return
 	if _route_pending():
+		return
+	if GameState.pending_booth != GameState.NO_BOOTH:
+		# 電話線 (NE-646)：同一條換區流程，只差轉場是話筒雜訊、蓋住時寫的是要去的地名。
+		await _cover_route(Transition.PHONE, _commit_area_route.bind(level_path),
+				PlaceNames.place(PlaceNames.level_data(level_path), Story.language), Level.LINE_HOLD)
 		return
 	await _cover_route(Transition.WORLD, _commit_area_route.bind(level_path))
 
@@ -522,12 +531,16 @@ func _commit_area_route(level_path: String) -> void:
 	# 保存目標入口而不是舊區位置；切換中關閉也能進新區。
 	var runtime := (_screen as Level).run_snapshot() if _screen is Level else {}
 	runtime["position"] = [-1, -1]
-	if not _save_destination(runtime, level_path):
+	var booth := GameState.pending_booth
+	var by_phone := booth != GameState.NO_BOOTH
+	if not _save_destination(runtime, level_path, GameState.booth_checkpoint_fields(level_path, booth) if by_phone else {}):
 		GameState.pending_portal = &""
 		_show_destination_failure(func() -> void:
 			GameState.pending_portal = portal
 			_on_area_requested(level_path), true, "area")
 		return
+	if by_phone:
+		GameState.move_checkpoint(level_path, booth)
 	if await _route_frame():
 		await _load_level(Transition.WORLD)
 
@@ -540,6 +553,7 @@ func _abandon_route_after_death() -> bool:
 		return false
 	level.cancel_area_route()
 	GameState.pending_portal = &""
+	GameState.pending_booth = GameState.NO_BOOTH
 	return true
 
 

@@ -175,8 +175,18 @@ func edges(path: String, flags: Dictionary = GameState.world_flags) -> Array[Dic
 	return result
 
 
+## 從 from 到 to 現在走不走得到 (只走打開的門)。
+func has_open_route(from: String, to: String, flags: Dictionary) -> bool:
+	return from == to or not _first_exit(from, to, flags, false).is_empty()
+
+
 ## 優先走可通行路線；若沒有則指出第一個鎖住的出口，讓玩家看得到原因。
 func next_exit(from: String, to: String, flags: Dictionary, allow_locked := false) -> Dictionary:
+	var exit := _first_exit(from, to, flags, allow_locked)
+	return exit if allow_locked or not exit.is_empty() else _first_exit(from, to, flags, true)
+
+
+func _first_exit(from: String, to: String, flags: Dictionary, allow_locked: bool) -> Dictionary:
 	if from == to or not areas.has(from) or not areas.has(to):
 		return {}
 	var queue: Array[String] = [from]
@@ -193,7 +203,7 @@ func next_exit(from: String, to: String, flags: Dictionary, allow_locked := fals
 			if portal.target_level == to:
 				return first[to]
 			queue.append(portal.target_level)
-	return next_exit(from, to, flags, true) if not allow_locked else {}
+	return {}
 
 
 static func portal_is_open(portal: PortalData, flags: Dictionary) -> bool:

@@ -30,7 +30,7 @@ description: 新增或驗證任務、地圖標記、探索狀態、釘選及 HUD
 
 區域、連接與標記來自 LevelData / LevelBuilder。出入口提示沿用 `PortalData.locked_text`；閘門提示沿用 `MechanismData.hint`，原因與取得方式須在原始產生器補完整，保持遊戲內與地圖一致。
 
-探索以可見格子保存；實心地形與未破壞的秘密牆遮擋視線。圖形依探索版本快取，不在每影格重建。傳送尚未由遊戲提供時只標示已啟用復原點，不做不能實際執行的傳送按鈕。
+探索以可見格子保存；實心地形與未破壞的秘密牆遮擋視線。圖形依探索版本快取，不在每影格重建。地圖只標示拿過話筒的電話亭；傳送由亭子的話筒選單執行，只通同一章、線路已接上、走得到的亭子 (NE-646)，地圖上不做傳送按鈕。新增電話亭時，在 `data/navigation/phone_booths.json` 補一筆位置與樣子；樣子的圖列在 `data/environment/phone_booth_looks.json`。
 
 主流程把 `QuestMapState.for_run().snapshot()` 放進正式存檔的 `navigation`；還原故事／區域狀態之後才呼叫 `restore(raw, catalog, index)`。不要另建獨立的導覽存檔而與故事存檔不同步。損毀測試要核對警告中具體欄位、有效資料保留和安全預設；快照往返不能代替真正退出遊戲再讀檔。跨程序驗收用 `tools/quest_resume_probe.tscn -- --mode=write|continue|corrupt --save-dir=<絕對路徑>`：三個模式各自是獨立程序，依序跑（write 釘選、探索、死亡重來、換章後退出；continue 真正重開讀檔；corrupt 改壞導覽欄位後讀檔）。
 

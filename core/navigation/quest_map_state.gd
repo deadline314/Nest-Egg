@@ -10,6 +10,8 @@ static var _run_areas: Dictionary
 var pinned_id := ""
 var explored: Dictionary = {}
 var activated: Dictionary = {}
+## 沿電話線離開以前，最後一次撥號拿補給的那座亭子 (NE-646)；空字串＝沒有。走回去再撥不會再補一次血。
+var supplied := ""
 var revision := 0
 ## 地形只依各區探索變化失效；釘選與復原點不會改變地形。
 var _exploration_revisions: Dictionary = {}
@@ -118,12 +120,32 @@ func used_checkpoint(path: String, position: Vector2, tile: int) -> bool:
 	return activated.get(_checkpoint_key(path, position, tile), false) == true
 
 
+## 復原點被傳送搬走時記下補給是在哪裡拿的；連續傳送只記第一座 (中間的亭子沒有給補給)。
+func keep_supply(path: String, position: Vector2) -> void:
+	if supplied.is_empty():
+		supplied = _supply_key(path, position)
+
+
+## 在這座亭子撥號可不可以補血：剛拿過補給、只是傳送出去又走回來的不行。可以的話就清掉紀錄。
+func take_supply(path: String, position: Vector2) -> bool:
+	if supplied == _supply_key(path, position):
+		return false
+	supplied = ""
+	return true
+
+
+static func _supply_key(path: String, position: Vector2) -> String:
+	return "%s@%d,%d" % [path, int(position.x), int(position.y)]
+
+
 static func _checkpoint_key(path: String, position: Vector2, tile: int) -> String:
 	return "%s@%d,%d" % [path, int(position.x / tile), int(position.y / tile)]
 
 
 func snapshot() -> Dictionary:
 	var result := {"version": VERSION, "pinned_id": pinned_id, "explored": explored.duplicate(true), "activated": activated.duplicate(true)}
+	if not supplied.is_empty():
+		result["supplied"] = supplied
 	var versions: Dictionary = {}
 	for path: String in _visited_paths():
 		if not _layout_revisions.has(path):
@@ -155,6 +177,7 @@ func restore_checkpoint(checkpoint: Dictionary) -> void:
 	pinned_id = checkpoint["pinned_id"]
 	explored = checkpoint["explored"]
 	activated = checkpoint["activated"]
+	supplied = str(checkpoint.get("supplied", ""))
 	# The in-memory entry already recorded the revisions of this layout.
 	var versions: Dictionary = checkpoint.get("layout_revisions", {})
 	for path: String in _visited_paths():
@@ -173,6 +196,7 @@ func restore(raw: Variant, catalog: QuestCatalog, maps: QuestMapIndex, notify :=
 	# 讀檔可把探索倒退；即使格數一樣也必須失效。
 	_invalidate_exploration()
 	pinned_id = ""
+	supplied = ""
 	explored.clear()
 	activated.clear()
 	issues.clear()
@@ -184,6 +208,10 @@ func restore(raw: Variant, catalog: QuestCatalog, maps: QuestMapIndex, notify :=
 			pinned_id = id
 		else:
 			issues.append("navigation.pinned_id: 找不到任務，改為追蹤主線。")
+		if raw.get("supplied", "") is String:
+			supplied = raw.get("supplied", "")
+		else:
+			issues.append("navigation.supplied: 必須是文字，當成沒有拿過補給。")
 		var versions: Variant = raw.get("layout_revisions", {})
 		var valid_versions := versions is Dictionary
 		if not valid_versions:

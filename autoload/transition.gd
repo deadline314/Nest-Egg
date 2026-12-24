@@ -4,16 +4,18 @@ extends Node
 ## 轉場期間遊戲暫停、輸入鎖定；按任意鍵可加速。同時只會有一個轉場，重複呼叫時直接執行內容切換。
 ## 無頭模式（測試）預設瞬間完成；測試轉場本身時把 instant 設為 false。
 
-enum Kind { FADE, FADE_WHITE, IRIS, SCAN, GLITCH, ELEVATOR, BLINDS, REWIND }
+enum Kind { FADE, FADE_WHITE, IRIS, SCAN, GLITCH, ELEVATOR, BLINDS, REWIND, LINE }
 
 ## 轉場的用途（NE-426）：遊戲流程只用這三種，同一件事永遠是同一種轉場。
 ## WORLD＝在世界裡換地方（區域之間、讀取、換章、到結算），很短的黑色淡出，玩家幾乎不會注意到；
 ## SYSTEM＝選單與系統畫面之間（主選單、開始、繼續），青色掃描線；RETRY＝死亡重來：NEST 回溯（NE-472），
 ## 畫面褪成冷色、幾條錄影帶追蹤線往上捲、暗部從下往上蓋住，沒有色塊與閃光。
+## PHONE＝從一座電話亭撥到另一座 (NE-646)：話筒裡的雜訊蓋滿畫面，蓋住的時候也一直在動，不會停在黑畫面。
 ## 其餘種類只留給過場資料裡有意義的時刻（例如真的在搭電梯）。
 const WORLD := Kind.FADE
 const SYSTEM := Kind.SCAN
 const RETRY := Kind.REWIND
+const PHONE := Kind.LINE
 
 signal covered
 signal finished
@@ -23,6 +25,7 @@ const LAYER := UiLayers.TRANSITION
 const DEFAULT_TIME: Dictionary[int, float] = {
 	Kind.FADE: 0.3, Kind.FADE_WHITE: 0.35, Kind.IRIS: 0.5, Kind.SCAN: 0.5,
 	Kind.GLITCH: 0.35, Kind.ELEVATOR: 0.7, Kind.BLINDS: 0.45, Kind.REWIND: 0.28,
+	Kind.LINE: 0.3,
 }
 const SKIP_SPEED := 4.0
 const CAPTION_FADE := 0.15
@@ -34,6 +37,8 @@ var _caption: Label
 var _material: ShaderMaterial
 var _active := false
 var _speed := 1.0
+## 完全蓋住時還要繼續動的轉場 (LINE)：蓋住之後過了多久 (秒)。
+var _covered_time := 0.0
 var _lock_token := 0
 ## abort 後舊的 await 不能繼續改畫面或結束新轉場。
 var _generation := 0
@@ -67,6 +72,7 @@ func _ready() -> void:
 	_caption.modulate.a = 0.0
 	_rect.add_child(_caption)
 	set_process_input(false)
+	set_process(false)
 
 
 ## 以名稱（fade、iris、scan…）取得轉場種類；不存在回傳 -1（資料檔指定轉場時用）。
@@ -180,9 +186,16 @@ func _end() -> void:
 	_active = false
 	_rect.visible = false
 	set_process_input(false)
+	set_process(false)
 	GameplayLock.release(_lock_token)
 	_lock_token = 0
 	finished.emit()
+
+
+## 只有蓋住還要動的轉場 (LINE) 會開：換地方要讀檔時，雜訊不會停住。
+func _process(delta: float) -> void:
+	_covered_time += delta
+	_set_progress(1.0, _covered_time)
 
 
 func _run(callback: Callable) -> void:
@@ -202,6 +215,7 @@ func _resolve_kind(kind: Kind) -> Kind:
 
 func _sweep(kind: Kind, seconds: float, center: Vector2, closing: bool) -> void:
 	var generation := _generation
+	set_process(false)
 	_configure(kind, center, closing)
 	var from := 0.0 if closing else 1.0
 	var to := 1.0 if closing else 0.0
@@ -216,6 +230,8 @@ func _sweep(kind: Kind, seconds: float, center: Vector2, closing: bool) -> void:
 		if not is_inside_tree() or generation != _generation:
 			return
 	_set_progress(to, elapsed)
+	_covered_time = elapsed
+	set_process(closing and kind == Kind.LINE)
 
 
 func _wait(seconds: float) -> void:
@@ -244,6 +260,8 @@ func _configure(kind: Kind, center: Vector2, closing: bool) -> void:
 	var tint := Color.WHITE if kind == Kind.FADE_WHITE else Color.BLACK
 	_material.set_shader_parameter(&"tint", tint)
 	_material.set_shader_parameter(&"accent", UiStyle.color(&"accent"))
+	# 減少閃光或減少動態時，話筒雜訊換成幾乎不動、明暗差很小的細點。
+	_material.set_shader_parameter(&"calm", 1.0 if Settings.get_reduce_flashes() or Settings.get_reduce_ui_motion() else 0.0)
 	var size := _rect.get_viewport_rect().size
 	_material.set_shader_parameter(&"aspect", size.x / maxf(size.y, 1.0))
 

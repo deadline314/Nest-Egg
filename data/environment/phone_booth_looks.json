@@ -1,0 +1,69 @@
+{
+	"default": "harbor_glass",
+	"looks": {
+		"harbor_glass": {
+			"art": "res://art/props/phone_booth/%s.png",
+			"height": 75.0,
+			"handset": [-3.8, -47.6],
+			"cord_from": [-2.8, -39.0],
+			"sign": [-7.2, -70.6, 14.4, 3.0],
+			"lamp": [0.0, -60.0]
+		},
+		"warehouse_drum": {
+			"art": "res://art/props/phone_booth/%s.png",
+			"height": 75.0,
+			"handset": [-3.8, -47.6],
+			"cord_from": [-2.8, -39.0],
+			"sign": [-7.2, -70.6, 14.4, 3.0],
+			"lamp": [0.0, -60.0]
+		},
+		"market_coin": {
+			"art": "res://art/props/phone_booth/%s.png",
+			"height": 75.0,
+			"handset": [-3.8, -47.6],
+			"cord_from": [-2.8, -39.0],
+			"sign": [-7.2, -70.6, 14.4, 3.0],
+			"lamp": [0.0, -60.0]
+		},
+		"plaza_triple": {
+			"art": "res://art/props/phone_booth/%s.png",
+			"height": 75.0,
+			"handset": [-3.8, -47.6],
+			"cord_from": [-2.8, -39.0],
+			"sign": [-7.2, -70.6, 14.4, 3.0],
+			"lamp": [0.0, -60.0]
+		},
+		"wall_intercom": {
+			"art": "res://art/props/phone_booth/%s.png",
+			"height": 75.0,
+			"handset": [-3.8, -47.6],
+			"cord_from": [-2.8, -39.0],
+			"sign": [-7.2, -70.6, 14.4, 3.0],
+			"lamp": [0.0, -60.0]
+		},
+		"sunlit_glass": {
+			"art": "res://art/props/phone_booth/%s.png",
+			"height": 75.0,
+			"handset": [-3.8, -47.6],
+			"cord_from": [-2.8, -39.0],
+			"sign": [-7.2, -70.6, 14.4, 3.0],
+			"lamp": [0.0, -60.0]
+		},
+		"factory_blast": {
+			"art": "res://art/props/phone_booth/%s.png",
+			"height": 75.0,
+			"handset": [-3.8, -47.6],
+			"cord_from": [-2.8, -39.0],
+			"sign": [-7.2, -70.6, 14.4, 3.0],
+			"lamp": [0.0, -60.0]
+		},
+		"station_switchboard": {
+			"art": "res://art/props/phone_booth/%s.png",
+			"height": 75.0,
+			"handset": [-3.8, -47.6],
+			"cord_from": [-2.8, -39.0],
+			"sign": [-7.2, -70.6, 14.4, 3.0],
+			"lamp": [0.0, -60.0]
+		}
+	}
+}
