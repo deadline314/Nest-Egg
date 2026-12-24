@@ -602,6 +602,8 @@ def main():
     for area in areas:
         area.grid.write(area.id, (kit.LEVEL_DIR, f"ch4_{area.id}_map.json"), kit._map_extra(area))
         options = {"safe_resume_level": '"res://data/levels/ch4_factory_safety.tres"'} if area.id in ("factory_cleaning", "factory_safety") else {}
+        if area.id == "pawnshop":
+            options["chapter_card_flag"] = '&"ch4_pawnshop_homecoming_seen"'   # 跟老K說完就是章末，人留在店裡（ST-85）
         kit.write_level(area, show_card=area.id == "pawnshop", scenery_reacts="true", **options)
 
 

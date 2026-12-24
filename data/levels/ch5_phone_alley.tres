@@ -102,4 +102,5 @@ layout_path = "res://data/levels/ch5_phone_alley_map.json"
 lighting_zones = Array[ExtResource("4_lighting_zone")]([SubResource("Resource_5")])
 story_triggers = PackedStringArray()
 scenery_reacts = true
+chapter_card_flag = &"ch5_ledger_broadcast_requested"
 death_credit_cap = 250

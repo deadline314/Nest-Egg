@@ -94,6 +94,7 @@ def main():
         room.grid.write(room.id, (kit.LEVEL_DIR, f"ch5_{room.id}_map.json"), kit._map_extra(room))
         kit.write_level(room, show_card=room.id == "pawnshop", scenery_reacts="true",   # 擺設打了有反應（BG-124）
                         lamp_search=LAMP_SEARCH if room.id == "pawnshop" else "",
+                        **({"chapter_card_flag": f'&"{service_route.BROADCAST_REQUEST}"'} if room.id == "phone_alley" else {}),   # 掛上電話就是章末（ST-85）
                         **(JACKET_TAKEN if room.id == "back_alley" else {}), **stair.options(room.id))
 
 

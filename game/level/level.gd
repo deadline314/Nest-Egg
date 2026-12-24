@@ -96,6 +96,8 @@ var _persistent := false
 var _entry_portal: StringName = &""
 ## 這一輪之前到過這個區域（地點標示用短版）。
 var _revisit := false
+## 結尾過場或章末畫面正在播（chapter_card_flag）。
+var _chapter_card_playing := false
 ## 這次建立是不是從檢查點重生（沒有穿過出入口、且檢查點在這個區域）。
 var _from_checkpoint := false
 ## 頭目倒下前不能用的電話亭：{腳底座標: 旗標}（地圖 JSON 的 locked_checkpoints，NE-461）。
@@ -458,6 +460,9 @@ func _build_entry() -> void:
 		GameState.flag_changed.connect(_on_completion_flag)
 		if GameState.has_flag(data.complete_on_flag):
 			_on_completion_flag.call_deferred(data.complete_on_flag, true)
+	if data.chapter_card_flag != &"":
+		GameState.flag_changed.connect(_on_chapter_card_flag)
+		_catch_up_chapter_card()
 	if data.jacket_off_flag != &"":
 		GameState.flag_changed.connect(_on_jacket_flag)
 		player.wear_jacket(not GameState.has_flag(data.jacket_off_flag))
@@ -619,8 +624,9 @@ func _show_location() -> LocationMarker:
 
 
 ## 章末畫面：全片少數保留的章節卡（章名在這裡第一次正式出現）。
-func _end_card(info: Dictionary) -> ChapterCard:
+func _end_card(info: Dictionary, returns_to_world := false) -> ChapterCard:
 	var card := ChapterCard.new()
+	card.returns_to_world = returns_to_world
 	var parts := ChapterCard.split_end_title(str(info.get("title", "")), str(info["end_title"]))
 	card.title = str(info["end_title"])
 	card.chapter_number = parts[0]
@@ -1957,6 +1963,42 @@ func _on_completion_flag(flag: StringName, value: Variant) -> void:
 	await _run_ending()
 
 
+## chapter_card_flag 成立：等寫旗標的那一段收完再播，趕在這一格畫面之前，中間不會閃出關卡。
+func _on_chapter_card_flag(flag: StringName, value: Variant) -> void:
+	if flag == data.chapter_card_flag and bool(value):
+		_play_chapter_card.call_deferred()
+
+
+## 進場時旗標已經成立、章末畫面還沒播過：上次播到一半離開，或是還沒有這個畫面時的存檔，補播一次。
+## 只有章末卡的區域，從門走進來代表早就往下一章去了，不再補。
+func _catch_up_chapter_card() -> void:
+	if not GameState.has_flag(data.chapter_card_flag) or GameState.has_flag(_chapter_card_seen()):
+		return
+	if data.outro_scene == &"" and _entry_portal != &"":
+		GameState.set_flag(_chapter_card_seen())
+	elif str(_resume.get("cinematic", "")) == "":
+		_play_chapter_card.call_deferred()   # 停在過場裡的存檔由 _resume_cinematic 播完再接
+
+
+func _chapter_card_seen() -> StringName:
+	return StringName("%s_card_seen" % data.chapter)
+
+
+## 結尾過場和章末畫面，播完留在原地；播完才記，所以只會看到一次。
+func _play_chapter_card() -> void:
+	if _chapter_card_playing or _finished or died or not is_inside_tree() or GameState.has_flag(_chapter_card_seen()):
+		return
+	var info := Story.chapter_info(data.chapter)
+	if not info.has("end_title"):
+		push_warning("[Level] %s 沒有章末文字，不播章末畫面" % data.chapter)
+		return
+	_chapter_card_playing = true
+	if await _play_flow_scene(data.outro_scene) and is_inside_tree():
+		await _end_card(info, true).finished
+		GameState.set_flag(_chapter_card_seen())
+	_chapter_card_playing = false
+
+
 ## 結尾：結尾過場、章末卡、帶走裝備，然後通關（頭目戰勝利與「進場後結束」的區域共用）。
 func _run_ending() -> void:
 	if not is_inside_tree():
@@ -2247,6 +2289,8 @@ func _resume_cinematic() -> void:
 		_finished = true
 		_close_menus()
 		await _run_ending()
+	elif data.chapter_card_flag != &"" and GameState.has_flag(data.chapter_card_flag):
+		await _play_chapter_card()
 
 
 ## 取消演出只還原物品／世界暫定資料，不套玩家health、state、位置或死亡原因。

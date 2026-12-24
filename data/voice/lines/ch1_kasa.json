@@ -114,6 +114,19 @@
    ["ch1_g07_dog_01","看門狗在大廳最裡面，好像在睡覺。","番犬はホールの一番奥。寝てるっぽい。","The Watchdog's at the far end of the hall. Looks like it's asleep.",{"emotion":"tense","intensity":1,"volume":"soft","pace":"normal","contour":"statement","note":"壓低聲音報位置"}],
    ["ch1_g07_dog_02","牠有多大隻？","どのくらいでかい？","How big is it?",{"emotion":"tense","intensity":1,"volume":"soft","pace":"normal","contour":"question","note":"警覺，問得直接"}]
   ],
+  "ch1_b_hall_guards_shoes": [
+   ["ch1_b_hall_guards_shoes_01","等一下換我們巡了，鞋子記得脫喔。","次の見回り、俺らだぞ。靴、脱いどけよ。","We're up next. Don't forget to take your shoes off.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
+   ["ch1_b_hall_guards_shoes_02","地板很冰欸。老高昨天踩到釘子，咬著袖子走完一整圈。","床、冷てえんだよな。高さん、昨日釘踏んでさ、袖くわえたまま一周したって。","It's freezing. Gao stepped on a nail last night and bit his sleeve the whole round.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
+   ["ch1_b_hall_guards_shoes_03","他後來有去看醫生嗎？","あのあと医者行ったのか？","Did he get it looked at?",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"question"}],
+   ["ch1_b_hall_guards_shoes_04","有啊，回來就跟老闆要錢買厚襪子。","行った行った。で、帰ってきて社長に厚い靴下代せびってた。","Yeah. Then he came back and hit the boss up for thick socks.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
+  ],
+  "ch1_b_vault_guards_dog_asleep": [
+   ["ch1_b_vault_guards_dog_asleep_01","狗今天睡得很熟欸。","犬、今日はぐっすりだな。","The dog's out cold tonight.",{"emotion":"afraid","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
+   ["ch1_b_vault_guards_dog_asleep_02","你小聲一點。上次把牠吵醒，我的便當被牠踩成一片。","声でかいって。この前起こしたとき、俺の弁当ぺちゃんこに踏まれたんだぞ。","Keep it down. Last time we woke it, it stomped my lunch flat.",{"emotion":"afraid","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
+  ],
+  "ch1_g07_third_loss": [
+   ["ch1_g07_third_loss_01","這麼晚了，巷口那隻黃狗還坐在店門口等妳。我叫牠回去，牠都不走喔。","こんな時間だってのに、路地の黄色い犬がまだ店の前でお前を待っとるぞ。帰れと言っても動きゃせん。","It's late, and that yellow dog from the alley's still at our door waiting for you. I tell it to go home. It won't budge.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
   "ch1_c11_watchdog": [
    ["ch1_c11_watchdog_01","還好，只有一個頭。我看過三個頭的。","よかった、頭は一つだ。三つあるやつを見たことある。","Oh good, it's only got one head. I've seen one with three.",{"emotion":"tease","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"冷笑話，自己覺得好笑"}],
    ["ch1_c11_watchdog_02","你平常都在看什麼？","普段なに見てんの？","What do you even watch all day?",{"emotion":"cold","intensity":1,"volume":"normal","pace":"normal","contour":"question","note":"不買帳"}]

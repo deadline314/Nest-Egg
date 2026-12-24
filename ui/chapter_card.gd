@@ -44,6 +44,8 @@ var hold := 2.8
 var chapter_number := ""
 var chapter_name := ""
 var seal_text := SEAL_TEXT
+## 播完回到原地（第四到六章，ST-85）：接在淡出成黑的過場後面，黑底一開始就蓋著；收尾時黑底淡掉才放開操作。
+var returns_to_world := false
 
 var _root: Control
 var _content: Control
@@ -85,7 +87,7 @@ func _build() -> void:
 	shade.color = Color.BLACK
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	shade.modulate.a = 0.0
+	shade.modulate.a = 1.0 if returns_to_world else 0.0
 	_root.add_child(shade)
 	_content = Control.new()
 	_content.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -203,6 +205,15 @@ func _input(event: InputEvent) -> void:
 
 
 func _done() -> void:
+	if returns_to_world:
+		await _fade_out(OUT_TIME)
+		if not is_inside_tree():
+			return
+		GameplayLock.release(_lock_token)
+		_lock_token = 0
+		finished.emit()
+		queue_free()
+		return
 	GameplayLock.release(_lock_token)
 	_lock_token = 0
 	finished.emit()
@@ -213,10 +224,16 @@ func _done() -> void:
 	await get_tree().create_timer(HANDOFF_WAIT, true, false, true).timeout
 	if not is_inside_tree() or is_queued_for_deletion():
 		return
+	await _fade_out(HANDOFF_FADE)
+	queue_free()
+
+
+## 黑底連同內容淡掉。
+func _fade_out(time: float) -> void:
 	var release := create_tween()
 	release.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-	release.tween_property(_root, "modulate:a", 0.0, HANDOFF_FADE)
-	release.tween_callback(queue_free)
+	release.tween_property(_root, "modulate:a", 0.0, time)
+	await release.finished
 
 
 ## 「完」印：反白的方塊與深色像素字；蓋下去時從稍大壓到原大小。

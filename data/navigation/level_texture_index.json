@@ -4505,7 +4505,7 @@
 		},
 		"res://data/levels/ch4_pawnshop.tres": {
 			"layout": "res://data/levels/ch4_pawnshop_map.json",
-			"level_sha256": "6ce0c37eec8af868793076b530969ec0ffae0209c13b9edb8c7ee691fae2c80e",
+			"level_sha256": "1f0e4256f2388826f1b0bf5cd063e91feb41477b75be879be014350ea6110083",
 			"layout_sha256": "5e8afb8350c5c9d65823c2667c2ba36aa1ad5353c26fda02623ed540a908c6c2",
 			"paths": {
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_wall.png": true,
@@ -5522,7 +5522,7 @@
 		},
 		"res://data/levels/ch5_phone_alley.tres": {
 			"layout": "res://data/levels/ch5_phone_alley_map.json",
-			"level_sha256": "222e30c0f910d8aa4fe27ab983cfc20dacd06edbf89e674268db134e16ebbd6d",
+			"level_sha256": "125779f2963431289b627da3fbf438c59dfe2b2db52a6c03df2cf3d023ae2df3",
 			"layout_sha256": "978a8b52e6a56d3f95b9c93484eaf33feecd989e566193c9f638e2ebfd1980de",
 			"paths": {
 				"res://art/environment/scene_props/mezzanine/mezzanine__grating_stairs.png": true,

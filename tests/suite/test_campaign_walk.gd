@@ -21,6 +21,7 @@ func run() -> void:
 	_test_dispatch_order()
 	_test_papers_can_be_read_again()
 	_test_chapter_exit_goal()
+	await _test_chapter_cards_stay_in_the_world()
 	_test_weapons_reach_a_workbench()
 	_test_shop_doors_agree()
 	for entry in WANDERS:
@@ -133,6 +134,60 @@ func _test_chapter_exit_goal() -> void:
 		check(step.get("location", {}).get("level", "") == entry[2] and not str(step.get("title", "")).is_empty() and not str(step.get("title", "")).contains("{"),
 				"the end of %s points to the way on: %s" % [entry[0], step])
 		check(ChapterExitGoal.find(maps, String(entry[0]), {}).is_empty(), "the way on from %s stays unmentioned until it is open" % entry[0])
+
+
+## 第四、五、六章的章末畫面 (ST-85、ST-86)：播一次、不結束關卡；播到一半離開的補播，早就走到下一章的不補。
+func _test_chapter_cards_stay_in_the_world() -> void:
+	for entry: Array in [["ch4_pawnshop", &"ch4_pawnshop_homecoming_seen", &""], ["ch5_phone_alley", &"ch5_ledger_broadcast_requested", &""]]:
+		var data := load("res://data/levels/%s.tres" % entry[0]) as LevelData
+		var seen := StringName("%s_card_seen" % data.chapter)
+		check(data.chapter_card_flag == entry[1] and data.outro_scene == entry[2] and data.complete_on_flag == &"", "%s ends its chapter without leaving the level" % entry[0])
+		check(Story.chapter_info(data.chapter).has("end_title"), "%s has the words for its end card" % data.chapter)
+		GameState.start_new_run(GameState.difficulties[1])
+		Story.reset_progress()
+		if data.intro_scene != &"":
+			Story._seen[data.intro_scene] = true
+		var level := await spawn_level(data)
+		var completed := [false]
+		level.completed.connect(func() -> void: completed[0] = true)
+		check(await _chapter_card(level) == null, "no end card in %s before the last step" % entry[0])
+		GameState.set_flag(entry[1])
+		var card := await _chapter_card(level)
+		check(card != null and card._lock_token != 0 and not GameState.has_flag(seen), "the last step in %s brings up the end card" % entry[0])
+		check(entry[2] == &"" or (Story.was_seen(entry[2]) and Story.was_seen(&"ch6_t_ending_shop")), "the ending plays to its last scene before the card")
+		var door: StringName = level._portals.keys()[0]
+		await end_level(level)
+
+		level = await spawn_level(data)
+		card = await _chapter_card(level)
+		check(card != null, "leaving %s in the middle of the card shows it again" % entry[0])
+		if card != null:
+			card._elapsed = ChapterCard.SKIP_AFTER
+			card.hold = 0.0
+			card._tween.kill()
+			card._done()
+			await card.finished
+		await frames(3)
+		check(GameState.has_flag(seen) and not completed[0] and not level._finished and not runner.get_tree().paused, "after the card the player is back in %s" % entry[0])
+		await end_level(level)
+		level = await spawn_level(data)
+		check(await _chapter_card(level) == null, "the end card of %s comes only once" % entry[0])
+		await end_level(level)
+
+		GameState.clear_flag(seen)
+		GameState.pending_portal = door
+		level = await spawn_level(data)
+		card = await _chapter_card(level)
+		check((card != null) == (entry[2] != &""), "an old save that walks back into %s only makes up for a missing ending" % entry[0])
+		await end_level(level)
+
+
+func _chapter_card(level: Level) -> ChapterCard:
+	await frames(12)
+	for node in level.get_children():
+		if node is ChapterCard:
+			return node
+	return null
 
 
 ## 拿得到的槍都改得到：每一把章節武器，同一章或之後都還有櫃台可以買補給和改裝 (原本第三章起整個遊戲沒有商店)。
