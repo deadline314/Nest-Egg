@@ -395,8 +395,20 @@ func _test_burnout() -> void:
 		await wait_state(_boss, &"idle", 400)
 		_boss.global_position = Vector2(38.0 * TILE, FLOOR)
 		_boss._dump_rest = 0.0
+		EnemyEntrance.enabled = count == 3  # 最後一次照演
 		_boss._dump_box.receive(DamageInfo.create(1, Combat.Team.PLAYER, &"test_shot"))
-		check(await wait_state(_boss, &"yanked", 120) and _boss._shocks == count, "shooting the power box shocks him, time %d" % count)
+		check(await wait_state(_boss, &"yanked" if count < 3 else &"phase_shift", 120) and _boss._shocks == count, "shooting the power box shocks him, time %d" % count)
+	check(_boss.beat() != null and not _boss.dark.active, "the burnt box is acted out, and the roof is not dark at once")
+	var side := signf(_boss.global_position.x - _level.player.global_position.x)
+	var shown := 0
+	while _boss.beat() != null and shown < 400:
+		await physics_frames(1)
+		shown += 1
+	EnemyEntrance.enabled = false
+	check(shown < 300 and signf(_boss.global_position.x - _level.player.global_position.x) == -side and _boss.is_on_floor(), "when the flash comes he is on her other side (%d frames, %s)" % [shown, _boss.global_position])
+	check(_boss.is_opening() and _boss._opening == &"lash" and _boss.cable.state in [ThornCable.State.STOWED, ThornCable.State.REELING], "his first move in the dark is the blind lash")
+	_boss._opening = &""
+	_boss._opening_slow = 1.0
 	check(is_equal_approx(_boss.fight_left(), 1.0 / 3.0) and _boss.phase == 2 and _boss.dark.active and _boss.storm.blackout, "the third time the box burns out and the roof goes dark")
 	await wait_state(_boss, &"idle", 400)
 

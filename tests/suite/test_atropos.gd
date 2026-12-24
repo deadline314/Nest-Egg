@@ -303,10 +303,16 @@ func _test_handoff_and_dark() -> void:
 	var watch := func(id: StringName, _value: Variant) -> void: fighting[id] = HudRules.boss_fight
 	GameState.flag_changed.connect(watch)
 	check(HudRules.boss_fight, "nobody can be talked to while she is still fighting")
+	EnemyEntrance.enabled = true
 	_boss._catch(4)
 	check(_boss.fsm.is_in(&"yanked"), "the last one is shown before anything else happens")
 	check(await _until(func() -> bool: return GameState.has_flag(AtroposBoss.MIDPOINT), 240), "then she stops and the talk at the railing may begin")
 	check(await _until(func() -> bool: return GameState.has_flag(AtroposBoss.DEPARTED) and _boss.phase == 1, 1200), "after Egret has gone the second half starts")
+	check(await _until(func() -> bool: return _boss.beat() != null, 300) and not _boss._dark, "she cuts the lamps before it goes dark")
+	check(await _until(func() -> bool: return _boss.beat() == null, 400) and _boss._opening == &"duel" and not _boss.line.active, "then she strings the wire, and the duel is her first move")
+	EnemyEntrance.enabled = false
+	_boss._opening = &""
+	_boss._opening_slow = 1.0
 	check(_boss.goods.is_empty() and overrides.has(AtroposBoss.DARK), "the lights go out and nothing is left to hide behind")
 	check(fighting.get(AtroposBoss.MIDPOINT) == false, "Egret can be spoken to again if the talk at the railing was put off")
 	check(HudRules.boss_fight, "the second half is a fight again")
