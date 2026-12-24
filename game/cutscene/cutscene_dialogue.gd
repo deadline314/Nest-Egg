@@ -91,7 +91,7 @@ func _build() -> void:
 ## voice 是說話聲用的資訊（speaker id、chapter、vo、tone，見 LineSpeech.say），沒有就不出聲。
 func show_line(speaker: Dictionary, text: String, style := "normal", voice := {}) -> void:
 	_style = style if STYLES.has(style) else "normal"
-	var key := str(speaker.get("name", "")) + str(speaker.get("portrait", ""))
+	var key := str(voice.get("speaker", speaker.get("name", "")))   # 同一個人換一張臉不重新滑進來
 	var changed := key != _speaker_key
 	_speaker_key = key
 	visible = true

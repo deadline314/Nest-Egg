@@ -9,6 +9,7 @@ const VO_ROOT := "user://test_audio_voice_vo"
 
 func run() -> void:
 	VoiceBank.synchronous = true
+	_test_faces()
 	_test_every_speaker_has_a_voice()
 	_test_bad_voice_data_falls_back()
 	_test_tone_fields()
@@ -22,6 +23,15 @@ func run() -> void:
 	_test_reveal_cost()
 	await _test_dialogue_layer_voice()
 	VoiceBank.synchronous = false
+
+
+## 每句可以指定一張臉（ST-95）；那張圖不在就用原本的，劇本照樣能播。
+func _test_faces() -> void:
+	check(Story.portrait_for("res://art/portraits/guest.png", "chen") == "res://art/portraits/guest_chen.png", "a line can ask for another picture of the speaker")
+	check(Story.portrait_for("res://art/portraits/rin.png", "no_such_face") == "res://art/portraits/rin.png", "a missing face falls back to the usual one")
+	check(Story.portrait_for("", "relaxed") == "" and Story.speaker("rin", "no_such_face") == Story.speaker("rin"), "someone without a picture, or with a missing one, still talks")
+	var lines := Story._resolve_lines([{"speaker": "rin", "text": "……", "mood": "no_such_face"}])
+	check(lines.size() == 1 and lines[0]["portrait"] == Story.speaker("rin")["portrait"], "the dialogue box gets a picture for every line")
 
 
 ## 每個有台詞的講者都拿得到聲音設定：設定檔裡的用設定、沒有的依名字算穩定預設、不唸的沒有聲音。

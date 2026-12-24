@@ -806,8 +806,30 @@ func play_respawn_reactions(chapter: StringName, deaths := -1) -> int:
 	return started
 
 
-func speaker(id: String) -> Dictionary:
-	return _speakers.get(id, {"name": id, "color": "#ffffff", "portrait": ""})
+## mood：這一句用哪張臉（ST-95，劇本每句的 mood：relaxed 放鬆、troubled 難受），沒寫就是平常那張。
+func speaker(id: String, mood := "") -> Dictionary:
+	var info: Dictionary = _speakers.get(id, {"name": id, "color": "#ffffff", "portrait": ""})
+	if mood.is_empty():
+		return info
+	info = info.duplicate()
+	info["portrait"] = portrait_for(str(info.get("portrait", "")), mood)
+	return info
+
+
+## 換臉的圖放在原本那張旁邊，檔名加 _<mood>（rin.png → rin_relaxed.png）；沒有那張就用原本的，每張只記一次。
+static func portrait_for(portrait: String, mood: String) -> String:
+	var face := "%s_%s.%s" % [portrait.get_basename(), mood, portrait.get_extension()]
+	if portrait.is_empty():
+		return ""
+	if ResourceLoader.exists(face):
+		return face
+	if not _missing_faces.has(face):
+		_missing_faces[face] = true
+		push_warning("[Story] 沒有 %s，這幾句用 %s" % [face, portrait])
+	return portrait
+
+
+static var _missing_faces: Dictionary[String, bool] = {}
 
 
 func speaker_ids() -> Array:
@@ -1598,7 +1620,7 @@ func _resolve_lines(raw: Variant, scene_id: StringName = &"") -> Array[Dictionar
 	for entry: Variant in raw:
 		if typeof(entry) != TYPE_DICTIONARY:
 			continue
-		var info := speaker(str(entry.get("speaker", "")))
+		var info := speaker(str(entry.get("speaker", "")), str(entry.get("mood", "")))
 		var resolved := {
 			"speaker": str(entry.get("speaker", "")),
 			"name": str(info.get("name", "")),

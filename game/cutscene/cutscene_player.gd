@@ -1175,7 +1175,7 @@ func _voice_of(step: Dictionary, speaker: Dictionary) -> Dictionary:
 
 
 func _do_say(step: Dictionary) -> void:
-	var speaker := Story.speaker(str(step.get("speaker", "")))
+	var speaker := Story.speaker(str(step.get("speaker", "")), str(step.get("mood", "")))
 	_set_talkers(StringName(str(step.get("speaker", ""))))
 	_advance_requested = false
 	_dialogue.show_line(speaker, str(step.get("text", "")), str(step.get("style", "normal")), _voice_of(step, speaker))
@@ -1667,7 +1667,7 @@ func add_hud(node: Control) -> void:
 ## 邊走邊說的台詞：不等玩家按鍵，出完字由叫的人決定什麼時候收（hush）。
 func speak(step: Dictionary) -> void:
 	var id := str(step.get("speaker", ""))
-	var speaker := Story.speaker(id)
+	var speaker := Story.speaker(id, str(step.get("mood", "")))
 	_set_talkers(StringName(id))
 	_dialogue.waits = false
 	_dialogue.show_line(speaker, str(step.get("text", "")), str(step.get("style", "normal")), _voice_of(step, speaker))
