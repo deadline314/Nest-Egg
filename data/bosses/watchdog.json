@@ -36,15 +36,16 @@
         "shakes": [[2.43, 2.0, 0.2]],
         "camera": [[0.0, "boss", 1.25], [0.8, "boss", 1.35], [1.2, "boss+can", 1.6], [1.75, "boss+can", 1.6], [2.2, "boss", 1.45], [2.95, "boss", 1.35], [3.5, "rin", 1.0]]}},
     {"until": 0.0, "moves": ["chase"], "speed": 1.0, "cooldown_scale": 0.2, "armored": true, "leashed": false, "shift_time": 2.4, "shift_pose": "knocked",
-      "beat": {"_doc": "底座連地板被拔起來，牠走一步後面拖一聲；鏡頭順著鍊子到底座，再到門口：鐵捲門又掉一截，漏進外面的光。",
-        "length": 3.9, "short": 3.1, "first": "chase", "slow": 2.0, "toward": ["shutter", 60.0],
+      "beat": {"_doc": "底座連地板被拔起來，牠走一步後面拖一聲；鏡頭順著鍊子到底座，再到門口：鐵捲門又掉一截，漏進外面的光。整間倉庫黑掉，黑裡先亮起牠的兩隻紅眼，燈回來才看到凜。",
+        "length": 4.4, "short": 3.6, "first": "chase", "slow": 2.0, "toward": ["shutter", 60.0],
         "poses": [[0.0, "crash"], [0.5, "strain"], [1.3, "idle"]],
         "path": [[0.6, 0.0, 0.0], [1.25, 62.0, 0.0]],
         "face": [[0.0, "keep"], [0.5, "subject"]],
-        "cues": [[2.4, "door_sags"]],
+        "cues": [[0.0, "eyes_shut"], [2.0, "door_sags"], [3.0, "eyes_open"]],
+        "lights": [[2.6, "presentation/pitch_dark", 0.15], [3.65, "", 0.35]],
         "sounds": [[0.6, "dock_drag", 0.0]],
         "shakes": [[1.2, 2.0, 0.15]],
-        "camera": [[0.0, "boss", 1.15], [0.7, "boss+dock", 1.15], [1.35, "dock", 1.25], [1.6, "dock", 1.25], [2.25, "shutter", 1.0], [2.9, "shutter", 1.0], [3.65, "rin", 1.0]]}}
+        "camera": [[0.0, "boss", 1.15], [0.7, "boss+dock", 1.15], [1.3, "dock", 1.25], [1.4, "dock", 1.25], [1.95, "shutter", 1.0], [2.7, "shutter", 1.0], [2.85, "boss", 1.35], [3.6, "boss", 1.4], [4.15, "rin", 1.0]]}}
   ],
   "habits": {"close_range": 72, "far_range": 300, "close": ["bark"], "mid": ["lunge"], "far": ["burst", "missiles"], "after_yank": ["burst", "missiles", "bark"]},
   "parts": {

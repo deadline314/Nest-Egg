@@ -160,6 +160,8 @@ var _beam_heard := 0.0
 var _beam_hit := false
 var _stride_left := 0.0
 var _eye: Sprite2D
+## 演到一片黑的時候先閉著。
+var _eye_shut := false
 ## 換階段那一小段（NE-650）：會被吹倒的空罐、臉上兩盞燈各還剩多亮、罐子響了多久。
 var _cans: Array[WatchdogCan] = []
 var _can: WatchdogCan
@@ -1196,7 +1198,7 @@ func _light_eye() -> void:
 		if not lit:
 			return
 		_eye = _new_lamp()
-	_eye.visible = lit
+	_eye.visible = lit and not _eye_shut
 	if lit:
 		_eye.global_position = creature.eye_global()
 
@@ -1250,6 +1252,7 @@ func _on_beat_ended(told: Dictionary) -> void:
 	ears.forget()  # 演的時候聽到的不算
 	_roam_x = global_position.x  # 先站著聽，不馬上走開
 	_roam_wait = ROAM_PAUSE.y
+	_eye_shut = false
 	for lamp in _lamps:
 		lamp.visible = false
 
@@ -1258,6 +1261,13 @@ func _beat_cue(cue: StringName, settled: bool) -> void:
 	match cue:
 		&"lamps":
 			_lamps_lit = [not settled, not settled]
+		&"eyes_shut":
+			_eye_shut = not settled
+		&"eyes_open":
+			_eye_shut = false
+			if not settled:
+				_lamps_lit[0] = true
+				Sfx.play(&"switch", -6.0, 0.0, 0, 0.6)
 		&"lamp_small_out", &"lamp_eye_out":
 			_lamps_lit[0 if cue == &"lamp_small_out" else 1] = false
 			if not settled:

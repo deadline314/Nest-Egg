@@ -6,6 +6,7 @@ extends EnemyEntrance
 ##   toward  ["名稱", 差幾像素]：path 的正方向朝著哪個東西，最遠只走到它前面幾像素；沒寫就是朝主角
 ##   camera  [[秒, 對象, 倍率], …]：關鍵格之間平順移動。對象是 rin、boss、頭目自己取的名字（PatternBoss.beat_point），或用 + 連兩個取中間
 ##   cues    [[秒, 名稱], …]：場上跟著發生的事（PatternBoss._beat_cue）。跳過或演短版時，沒演到的直接變成最後的樣子
+##   lights  [[秒, 燈光, 淡入幾秒], …]：換成 data/lighting 的那一份，空字串＝還原；演完一定還原
 ##   first   演完的第一招；slow 是這一招的預兆放慢幾倍（預設 2）
 
 const SAW := "saw_beat_%s_%s_%d"
@@ -13,9 +14,13 @@ const MAX_LENGTH := 5.0
 const FIRST_SLOW := 2.0
 const RIN := "rin"
 const BOSS := "boss"
+const LIGHTING := "res://data/lighting/%s.tres"
+const LIGHTS_ID := &"boss_beat"
+const LIGHTS_BACK := 0.5
 
 var _flag: StringName
 var _whole := true
+var _dimmed := false
 
 
 ## 開始演。這個階段沒有演出、或主角不在場就回傳 null，照原本的停頓換階段。
@@ -80,7 +85,7 @@ static func beat_problem(raw: Variant, moves: Array) -> String:
 	if problem != "":
 		return problem
 	var length: float = raw["length"]
-	for row: Array in [["path", 3], ["cues", 2], ["camera", 3]]:
+	for row: Array in [["path", 3], ["cues", 2], ["camera", 3], ["lights", 3]]:
 		problem = rows_problem(raw, row[0], row[1], length)
 		if problem != "":
 			return problem
@@ -90,6 +95,9 @@ static func beat_problem(raw: Variant, moves: Array) -> String:
 	for row: Array in camera:
 		if not row[1] is String or not row[2] is float or row[2] <= 0.0:
 			return "camera 的每一筆要依序寫秒數與對象與倍率"
+	for row: Array in raw.get("lights", []):
+		if not row[1] is String or not row[2] is float or row[1] != "" and not ResourceLoader.exists(LIGHTING % row[1]):
+			return "lights 的每一筆要依序寫秒數與 data/lighting 裡有的燈光與淡入秒數"
 	var toward: Variant = raw.get("toward", ["", 0.0])
 	if not toward is Array or toward.size() != 2 or not toward[0] is String or not toward[1] is float:
 		return "toward 要是 [名稱, 像素]"
@@ -116,7 +124,10 @@ func _boss() -> PatternBoss:
 func _start(from: float) -> void:
 	_whole = from <= 0.0
 	super._start(from)
-	if not _whole:
+	_done["lights"] = 0
+	if _whole:
+		EventBus.boss_bar_set_aside.emit(true)
+	else:
 		_settle_cues()
 
 
@@ -157,6 +168,24 @@ func _play(delta: float) -> void:
 	super._play(delta)
 	if playing:
 		_read_rows("cues", func(row: Array) -> void: _boss()._beat_cue(StringName(str(row[1])), false))
+		if _whole:
+			_read_rows("lights", func(row: Array) -> void: _light(row[1], row[2]))
+
+
+func _light(profile: String, fade: float) -> void:
+	_dimmed = profile != ""
+	if _dimmed:
+		EventBus.lighting_override_requested.emit(LIGHTS_ID, load(LIGHTING % profile), fade)
+	else:
+		EventBus.lighting_override_cleared.emit(LIGHTS_ID, fade)
+
+
+func _release() -> void:
+	super._release()
+	if _dimmed:
+		_light("", LIGHTS_BACK)
+	if _whole:
+		EventBus.boss_bar_set_aside.emit(false)
 
 
 func _aim_camera() -> void:

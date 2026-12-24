@@ -45,7 +45,7 @@ static func _data(suite: EnemySuiteBase) -> void:
 				suite.check(bank.has(row[1]), "%s uses a sound that exists: %s" % [file, row[1]])
 	var good := {"length": 3.0, "short": 2.2, "first": "bite", "camera": [[0.0, "boss", 1.0], [2.5, "rin", 1.0]]}
 	suite.check(BossBeat.beat_problem(good, [&"bite"]) == "", "the smallest beat is a camera and a first move")
-	for change: Array in [["length", 9.0], ["first", "bark"], ["camera", [[0.0, "boss", 1.0]]], ["slow", 0.5], ["cues", [[0.5]]]]:
+	for change: Array in [["length", 9.0], ["first", "bark"], ["camera", [[0.0, "boss", 1.0]]], ["slow", 0.5], ["cues", [[0.5]]], ["lights", [[0.5, "no_such_light", 0.2]]]]:
 		var bad := good.duplicate(true)
 		bad[change[0]] = change[1]
 		suite.check(BossBeat.beat_problem(bad, [&"bite"]).contains(change[0]), "a wrong %s is named" % change[0])
@@ -78,6 +78,11 @@ static func _first_time(suite: EnemySuiteBase, dog: Watchdog) -> void:
 	suite.check(dog.beat() != null and dog.beat().playing and player.is_watching(), "losing the collar is shown, and the player watches")
 	var camera := suite.level.camera
 	suite.check(not camera.acquire_presentation_focus(suite, Vector2.ZERO), "the beat holds the camera")
+	var bar := BossBar.new()
+	suite.add_child(bar)
+	EventBus.boss_bar_set_aside.connect(bar.set_aside)
+	bar.open("test")
+	bar.set_aside(true)
 	var before := player.health.current
 	player.health.take_damage(DamageInfo.create(1, Combat.Team.ENEMY, &"test_beat"))
 	var leg := dog._parts_by_id[&"front_leg"].health
@@ -92,6 +97,9 @@ static func _first_time(suite: EnemySuiteBase, dog: Watchdog) -> void:
 	suite.check(dog._can.state != WatchdogCan.State.STANDING, "the can is bitten flat")
 	suite.check(camera.acquire_presentation_focus(suite, camera.global_position), "the camera is free again")
 	camera.release_presentation_focus(suite)
+	await suite.physics_frames(40)
+	suite.check(bar.is_open() and is_equal_approx(bar.modulate.a, 1.0), "the health bar steps aside while it plays and comes back after (%.2f)" % bar.modulate.a)
+	bar.queue_free()
 	suite.check(not player.is_watching() and dog.is_opening() and not dog.contact.active, "she can move again, and touching it is harmless until it strikes")
 	suite.check(absf(dog.global_position.x - player.global_position.x) > dog.data.body_size.x * 0.5 + 10.0, "it does not end up standing on her")
 	var waited := dog.global_position.x

@@ -248,6 +248,7 @@ func _ready() -> void:
 	EventBus.boss_bar_closed.connect(_on_boss_defeated)
 	HudRules.boss_fight = false
 	EventBus.boss_cells_changed.connect(boss_bar.set_cells)
+	EventBus.boss_bar_set_aside.connect(boss_bar.set_aside)
 	EventBus.weapon_acquired.connect(weapon_bar.announce)
 	EventBus.lives_changed.connect(_on_lives_changed)
 	# 剛打中敵人、剛受傷也算交戰（HudRules.hud_combat），非戰鬥資訊先讓位。

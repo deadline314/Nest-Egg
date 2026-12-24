@@ -33,6 +33,7 @@ var _ratio := 1.0
 var _flash := 0.0
 var _crossed: Dictionary[int, bool] = {}
 var _tween: Tween
+var _closing := false
 
 
 func _init() -> void:
@@ -96,6 +97,7 @@ func open(display_name: String, start_ratio := 1.0, with_bar := true) -> void:
 	_cells.visible = false
 	set_process(false)
 	visible = true
+	_closing = false
 	_kill_tween()
 	if Settings.get_reduce_ui_motion():
 		modulate.a = 1.0
@@ -120,6 +122,7 @@ func set_cells(left: float, total: int, label: String) -> void:
 func close() -> void:
 	if not visible:
 		return
+	_closing = true
 	_kill_tween()
 	if Settings.get_reduce_ui_motion():
 		hide()
@@ -127,6 +130,19 @@ func close() -> void:
 	_tween = create_tween()
 	UiStyle.ease_tween(_tween.tween_property(self, "modulate:a", 0.0, UiStyle.duration("exit")), &"in")
 	_tween.tween_callback(func() -> void: visible = false)
+
+
+## 演出時整條先淡掉，演完再淡回來；頭目還在，所以仍然算開著。
+func set_aside(aside: bool) -> void:
+	if not visible or _closing:
+		return
+	_kill_tween()
+	var shown := 0.0 if aside else 1.0
+	if Settings.get_reduce_ui_motion():
+		modulate.a = shown
+		return
+	_tween = create_tween()
+	UiStyle.ease_tween(_tween.tween_property(self, "modulate:a", shown, UiStyle.duration("exit" if aside else "emphasis")), &"in" if aside else &"out")
 
 
 func set_phase_marks(marks: PackedFloat64Array) -> void:
