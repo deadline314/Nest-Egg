@@ -6,10 +6,13 @@
 uniform float density = 8.0;        // 一個世界像素有幾個貼圖像素
 uniform float rim = 0.0;            // 外框寬（世界像素）；0＝不處理外框
 instance uniform float stand_px = 0.0; // 站在地上的擺設：圖有多高（世界像素）；0＝掛著的，沒有髒污。同一種可能有的站有的掛，所以每件各一個
-// 打在這件東西上留下的三個痕跡（PropImpact）：xy 是位置（UV），z 是半徑（世界像素），0＝沒有。玻璃是裂紋，其他是洞。
-instance uniform vec3 bite = vec3(0.0);
-instance uniform vec3 bite_b = vec3(0.0);
-instance uniform vec3 bite_c = vec3(0.0);
+// 打在這件東西上留下的六個痕跡（PropImpact）：xy 是位置（UV），z 是大小（世界像素），0＝沒有；w 是哪一種（見 prop_marks）。
+instance uniform vec4 mark_a = vec4(0.0);
+instance uniform vec4 mark_b = vec4(0.0);
+instance uniform vec4 mark_c = vec4(0.0);
+instance uniform vec4 mark_d = vec4(0.0);
+instance uniform vec4 mark_e = vec4(0.0);
+instance uniform vec4 mark_f = vec4(0.0);
 instance uniform float unlit = 0.0; // 1＝燈打壞了：畫成亮著的地方壓暗
 uniform vec4 glass = vec4(0.0);     // 哪一塊是玻璃（UV：x, y, 寬, 高）；寬 0＝沒有玻璃
 uniform float foot = 1.0;           // 腳底在圖上的 V
@@ -41,17 +44,108 @@ vec3 prop_blend(vec4 color, vec4 sides, vec4 inner, vec2 uv, vec3 tint, float ac
 	return rgb;
 }
 
-// 打破的洞：參差的邊，裡面是暗的，右下緣有一道露出的斷面。from 是離洞中心幾個世界像素。
-vec3 prop_bite(vec3 rgb, vec2 from, vec3 mark) {
-	float angle = atan(from.y, from.x);
-	float edge = mark.z * (1.0 + 0.24 * sin(angle * 5.0 + mark.x * 40.0) + 0.16 * sin(angle * 9.0 + mark.y * 60.0));
-	float inside = edge - length(from);
-	vec3 broken = rgb * 1.5 + 0.05;
-	return mix(rgb, mix(broken, vec3(0.018, 0.02, 0.026), smoothstep(0.5, 0.9, inside + 0.5 * step(from.x + from.y, 0.0))), smoothstep(-0.25, 0.25, inside));
+const vec3 MARK_DARK = vec3(0.012, 0.012, 0.015);
+
+float mark_noise(vec2 at) {
+	vec2 cell = floor(at);
+	vec2 f = fract(at);
+	f = f * f * (3.0 - 2.0 * f);
+	vec4 n = fract(sin(vec4(dot(cell, vec2(12.9898, 78.233)), dot(cell + vec2(1.0, 0.0), vec2(12.9898, 78.233)),
+			dot(cell + vec2(0.0, 1.0), vec2(12.9898, 78.233)), dot(cell + vec2(1.0), vec2(12.9898, 78.233)))) * 43758.5453);
+	return mix(mix(n.x, n.y, f.x), mix(n.z, n.w, f.x), f.y);
+}
+
+// 一條折來折去、越遠越細的縫：along 沿著縫、aside 離縫多遠、reach 多長、wide 起點多粗。
+float mark_split(float along, float aside, float reach, float wide, float seed) {
+	float bend = (mark_noise(vec2(along * 0.9, seed)) - 0.5) * 0.9 * smoothstep(0.0, 1.2, along);
+	float thick = wide * (1.0 - along / reach);
+	return step(0.0, along) * step(along, reach) * (1.0 - smoothstep(thick * 0.5, thick + 0.1, abs(aside - bend)));
+}
+
+// 打中的地方，照材質。洞本身都只有子彈那麼大（一個世界像素左右），看得出材質的是旁邊的裂痕、掉漆、毛邊；沒有整圈的亮邊。
+// from 是離中心幾個世界像素，size 是裂痕或掉漆有多大。
+vec3 prop_hole(vec3 rgb, vec2 from, float size, int kind, float seed) {
+	float turn = (fract(seed * 13.7) - 0.5) * (kind == 1 ? 0.3 : 2.4); // 木紋是橫的，其他材質朝哪邊裂都可以
+	vec2 at = vec2(from.x * cos(turn) + from.y * sin(turn), from.y * cos(turn) - from.x * sin(turn));
+	vec2 rough = at * 1.9 + seed * 71.0;
+	float jag = mark_noise(rough) - 0.5;
+	float side = fract(seed * 7.3) < 0.5 ? -1.0 : 1.0;
+	float light = dot(rgb, vec3(0.2126, 0.7152, 0.0722));
+	if (kind == 1) { // 木頭：順著木紋裂開，裂痕一側的皮掀掉，露出裡面淺色的木頭
+		float left = size * (1.2 - 0.6 * seed);
+		float right = size * (0.6 + 0.6 * seed);
+		float bare = max(mark_split(at.x + 0.3, at.y - 0.42 * side, right * 0.8, 0.5, seed * 31.0), mark_split(-at.x + 0.3, at.y - 0.3 * side, left * 0.6, 0.42, seed * 57.0));
+		bare = max(bare, mark_split(at.x * side - 0.3, at.y + 0.75 * side, 1.9, 0.26, seed * 13.0));
+		rgb = mix(rgb, vec3(0.27, 0.165, 0.08) * (0.75 + 0.5 * mark_noise(vec2(at.x * 1.2, at.y * 7.0) + seed * 40.0)), bare * 0.9);
+		rgb = mix(rgb, rgb * 0.14, max(mark_split(at.x, at.y, right, 0.2, seed * 31.0), mark_split(-at.x, at.y, left, 0.2, seed * 57.0)));
+		return mix(rgb, MARK_DARK, 1.0 - smoothstep(0.42, 0.68, length(at * vec2(0.85, 1.1)) + jag * 0.5));
+	}
+	if (kind == 2) { // 鐵：往裡面凹的小點，旁邊掉一塊漆露出灰的底
+		float far = length(from);
+		float chip = 1.0 - smoothstep(0.0, 0.22, far + (mark_noise(rough * 0.8) - 0.5) * 2.0 - size * 0.72);
+		rgb = mix(rgb, vec3(light) * vec3(0.66, 0.68, 0.72) + 0.012, chip * 0.75);
+		float bowl = 1.0 - smoothstep(0.7, 1.45, far);
+		rgb *= 1.0 + bowl * (from.y > 0.0 ? 0.45 : 0.7) * dot(from / max(far, 0.2), vec2(0.35, 0.94));
+		return mix(rgb, MARK_DARK, 0.92 * (1.0 - smoothstep(0.42, 0.72, far + jag * 0.3)));
+	}
+	if (kind == 3) { // 布：小破洞，順著布紋扯開一道短口，掛著兩三根線，周圍有一點皺
+		float far = length(at);
+		float fold = smoothstep(0.35, 1.0, sin(atan(at.y, at.x) * 3.0 + seed * 40.0 + jag));
+		rgb *= 1.0 - 0.28 * fold * smoothstep(0.4, 1.0, far) * (1.0 - smoothstep(1.0, size * 2.8, far));
+		float thread = max(mark_split(at.x * side, at.y - 0.3, 1.7, 0.1, seed * 21.0), mark_split(-at.y, at.x + 0.25, 1.4, 0.1, seed * 43.0));
+		rgb = mix(rgb, rgb * 0.45, thread);
+		float open = length(at * vec2(1.25 - 0.45 * seed, 0.8 + 0.45 * seed)) + jag * 0.75 - size * 0.42;
+		open = min(open, abs(at.y + jag * 0.3) - 0.3 * (1.0 - at.x * side / (size * 1.5)) + step(at.x * side, 0.0) * 9.0);
+		return mix(rgb, rgb * 0.1, 1.0 - smoothstep(0.0, 0.2, open));
+	}
+	if (kind == 4) { // 紙箱：撕開的一道口，一側的紙皮往外翻，露出裡層；翻起來的那片在下面留一點陰影
+		float along = at.x / size;
+		float open = abs(at.y + jag * 0.45) - 0.4 * (1.0 - along * along);
+		float high = (1.15 + 0.5 * seed) * max(1.0 - abs(along - 0.25 * side) * 1.25, 0.0);
+		float up = at.y * side + jag * 0.5;
+		float near = step(0.0, up) * smoothstep(0.0, 0.25, high); // 兩頭收掉，不然會拖出一條長線
+		float flap = near * (1.0 - smoothstep(high - 0.1, high + 0.1, up));
+		float under = near * (1.0 - smoothstep(high + 0.1, high + 0.55, up));
+		rgb *= 1.0 - 0.45 * under;
+		rgb = mix(rgb, vec3(0.25, 0.165, 0.095) * (0.8 + 0.35 * step(0.5, fract(at.x * 1.6 + seed))), flap * 0.9);
+		rgb = mix(rgb, rgb * 0.45, mark_split(abs(at.x) - size * 0.8, at.y, size * 0.6, 0.16, seed * 23.0));
+		return mix(rgb, MARK_DARK + rgb * 0.05, 1.0 - smoothstep(-0.05, 0.15, open));
+	}
+	if (kind == 5) { // 石頭、水泥：崩掉一小片，斷面比較亮，上緣有陰影，再幾條短裂
+		float far = length(from * vec2(0.9, 1.1));
+		float spall = 1.0 - smoothstep(0.0, 0.25, far + (mark_noise(rough * 0.7) - 0.5) * 2.2 - size * 0.75);
+		rgb = mix(rgb, rgb * (1.28 + 0.5 * clamp(from.y / size, -1.0, 1.0)) + 0.008, spall);
+		rgb = mix(rgb, rgb * 0.35, max(mark_split(at.x, at.y, size * 1.5, 0.22, seed * 11.0), mark_split(-at.y * side, at.x, size * 1.2, 0.2, seed * 29.0)));
+		return mix(rgb, MARK_DARK, 0.85 * (1.0 - smoothstep(0.4, 0.75, far + jag * 0.5)));
+	}
+	if (kind == 6) { // 紙：小洞，一邊裂開一小道，裂口邊的紙翹起來
+		float tear = mark_split(at.x * side, at.y, size * 1.3, 0.22, seed * 17.0);
+		float edge = mark_split(at.x * side - 0.2, at.y - 0.42, size, 0.34, seed * 17.0);
+		rgb = mix(rgb, rgb * 0.62, edge * 0.8);
+		return mix(rgb, rgb * 0.08, max(tear, 1.0 - smoothstep(0.45, 0.7, length(at) + jag * 0.5)));
+	}
+	// 沙包：小洞，沙子從下面漏出一道
+	float run = (1.0 - smoothstep(0.25, 0.55 + 0.05 * from.y, abs(from.x + jag * 0.5))) * step(0.0, from.y) * (1.0 - smoothstep(size * 2.5, size * 4.5, from.y));
+	rgb = mix(rgb, vec3(0.30, 0.23, 0.13) * (0.4 + 1.6 * light), run * 0.75);
+	return mix(rgb, MARK_DARK, 1.0 - smoothstep(0.5, 0.8, length(from) + jag * 0.5));
+}
+
+// 刀砍的：一道斜的長口，中間深、兩頭淺，下緣露出一點材質本身的顏色。
+vec3 prop_cut(vec3 rgb, vec2 from, float size, int kind, float seed) {
+	float turn = mix(-1.0, -0.45, seed);
+	vec2 at = vec2(from.x * cos(turn) + from.y * sin(turn), from.y * cos(turn) - from.x * sin(turn));
+	float reach = 5.0 + size;
+	float thick = (kind == 2 ? 0.2 : 0.34) * (1.0 - pow(min(abs(at.x) / reach, 1.0), 2.0));
+	float aside = at.y + (mark_noise(vec2(at.x * 0.7, seed * 40.0)) - 0.5) * (kind == 2 ? 0.15 : 0.5);
+	float light = dot(rgb, vec3(0.2126, 0.7152, 0.0722));
+	vec3 raw = kind == 1 || kind == 4 ? vec3(0.34, 0.2, 0.1) * (0.35 + 1.6 * light) : mix(rgb, vec3(0.12) * (0.4 + 2.2 * light), 0.7);
+	float inside = step(abs(at.x), reach);
+	rgb = mix(rgb, raw, inside * 0.8 * (1.0 - smoothstep(thick * 0.8, thick * 1.6 + 0.08, abs(aside - thick))));
+	return mix(rgb, MARK_DARK + rgb * 0.08, inside * (1.0 - smoothstep(thick * 0.6, thick + 0.08, abs(aside))));
 }
 
 // 玻璃的裂紋：中間一個小洞，幾條長短不一的裂痕往外、旁邊幾段斷掉的弧。
-vec3 prop_crack(vec3 rgb, vec2 from, vec3 mark) {
+vec3 prop_crack(vec3 rgb, vec2 from, vec4 mark) {
 	float dist = length(from);
 	if (dist > mark.z) {
 		return rgb;
@@ -91,12 +185,23 @@ vec3 prop_sheen(vec3 rgb, vec2 screen) {
 	return rgb + vec3(0.05, 0.06, 0.07) * lit * (smoothstep(0.30, 0.36, band) * (1.0 - smoothstep(0.46, 0.5, band)) + 0.6 * smoothstep(0.53, 0.55, band) * (1.0 - smoothstep(0.57, 0.59, band)));
 }
 
+// w：0 玻璃的裂紋、1 木頭、2 鐵、3 布、4 紙箱、5 石頭、6 紙、7 沙包；加 10 是刀砍的（PropImpact.SCARS）。
 vec3 prop_marks(vec3 rgb, vec2 uv, vec2 to_world) {
-	vec3 marks[3] = {bite, bite_b, bite_c};
-	for (int i = 0; i < 3; i++) {
-		if (marks[i].z > 0.0) {
-			vec2 from = (uv - marks[i].xy) / to_world;
-			rgb = prop_is_glass(marks[i].xy) ? (prop_is_glass(uv) ? prop_crack(rgb, from, marks[i]) : rgb) : prop_bite(rgb, from, marks[i]);
+	vec4 marks[6] = {mark_a, mark_b, mark_c, mark_d, mark_e, mark_f};
+	for (int i = 0; i < 6; i++) {
+		vec4 mark = marks[i];
+		vec2 from = (uv - mark.xy) / to_world;
+		if (mark.z <= 0.0 || dot(from, from) > 260.0) {
+			continue;
+		}
+		int kind = int(mark.w + 0.5);
+		float seed = fract(mark.x * 37.31 + mark.y * 91.17);
+		if (kind == 0) {
+			rgb = prop_is_glass(uv) ? prop_crack(rgb, from, mark) : rgb;
+		} else if (kind >= 10) {
+			rgb = prop_cut(rgb, from, mark.z, kind - 10, seed);
+		} else {
+			rgb = prop_hole(rgb, from, mark.z, kind, seed);
 		}
 	}
 	return rgb;
@@ -119,6 +224,6 @@ vec3 prop_marks(vec3 rgb, vec2 uv, vec2 to_world) {
 	if (prop_is_glass(at)) { \
 		COLOR.rgb = prop_sheen(COLOR.rgb, SCREEN_UV); \
 	} \
-	if (bite.z > 0.0) { \
+	if (mark_a.z > 0.0) { \
 		COLOR.rgb = prop_marks(COLOR.rgb, at, TEXTURE_PIXEL_SIZE * density); \
 	}

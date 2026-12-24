@@ -36,6 +36,8 @@ var _prompt: WorldPrompt
 var _look: BreakableLook
 var _body_art: Sprite2D
 var _body_id: StringName
+## 打在本體圖上的痕跡（和擺設同一套，PropImpact）。
+var _scars: Array[Vector4] = []
 var _sweep_finished := false
 ## 牆所在位置的地形材質與本體貼圖（畫的時候要留著參考，BG-32）、補法、和周圍接在哪裡、碎屑與碎塊的顏色。
 var _material: TerrainMaterialData
@@ -45,6 +47,7 @@ var _joins: Dictionary = {}
 var _base_color := Color(0.3, 0.34, 0.4)
 static var _patches: Dictionary = {}
 static var _average_colors: Dictionary = {}
+static var _scar_materials: Dictionary[BreakableData.Look, ShaderMaterial] = {}
 
 
 func configure(p_data: BreakableData, p_cell: Vector2i, tile_size: int) -> void:
@@ -71,6 +74,7 @@ func _ready() -> void:
 		_body_id = FixtureArt.breakable_body(data.look)
 		if _body_id != &"":
 			_body_art = FixtureArt.attach(self, _body_id, Vector2(-size_px.x * 0.5, -size_px.y), size_px)
+			_mark_as_breakable()
 	_base_color = data.color
 	if _is_wall():
 		_resolve_surroundings()
@@ -151,8 +155,48 @@ func world_center() -> Vector2:
 	return global_position + Vector2(0, -size_px.y * 0.5)
 
 
-func _on_damaged(_info: DamageInfo) -> void:
+## 完好的時候就有一道舊裂痕，看得出打得破。
+func _mark_as_breakable() -> void:
+	if _body_art == null or not is_player_breakable():
+		return
+	_body_art.material = _scar_material(data.look, _body_art.texture.get_width() / size_px.x)
+	var spot := hash(cell)
+	_add_scar(Vector2(0.3 + 0.4 * float(spot % 97) / 97.0, 0.35 + 0.3 * float(spot % 61) / 61.0))
+
+
+## 打在哪裡就留在哪裡：子彈從旁邊來，落點往裡面移一段；不知道打在哪裡的（爆炸）不留。
+func _scar_from(info: DamageInfo) -> void:
+	if _body_art == null or not info.contact_point.is_finite():
+		return
+	var uv := (to_local(info.contact_point) + Vector2(size_px.x * 0.5, size_px.y)) / size_px
+	var inward := randf_range(0.12, 0.6)
+	_add_scar(Vector2(inward if uv.x < 0.5 else 1.0 - inward, clampf(uv.y + randf_range(-0.04, 0.04), 0.12, 0.9)), not info.is_projectile)
+
+
+func _add_scar(uv: Vector2, blade := false) -> void:
+	if _scars.size() >= PropImpact.MARKS_MAX:
+		return
+	var kind: StringName = MATERIAL_BY_LOOK.get(data.look, &"wood")
+	var style := PropImpact.SCARS.find(kind)
+	_scars.append(Vector4(uv.x, uv.y, float(PropImpact.spec(kind).get("hole", 2.0)), style + (PropImpact.BLADE if blade and kind != &"glass" else 0)))
+	PropNode.paint_marks(_body_art, _scars)
+
+
+## 只用共用著色器的痕跡那一段，不另外處理外框和顏色；每一種外觀共用一份。
+static func _scar_material(look: BreakableData.Look, density: float) -> ShaderMaterial:
+	if not _scar_materials.has(look):
+		var material := ShaderMaterial.new()
+		material.shader = PropNode.BLEND_SHADER
+		material.set_shader_parameter(&"density", density)
+		if look == BreakableData.Look.GLASS:
+			material.set_shader_parameter(&"glass", Vector4(0.0, 0.0, 1.0, 1.0))
+		_scar_materials[look] = material
+	return _scar_materials[look]
+
+
+func _on_damaged(info: DamageInfo) -> void:
 	_flash = FLASH_TIME
+	_scar_from(info)
 	FixtureArt.damage(_body_art, _body_id, health.ratio(), size_px)
 	Fx.impact(world_center(), Vector2.UP, data.color.lightened(0.3), 4)
 	Sfx.play(&"hit", -8.0)
@@ -512,6 +556,9 @@ static func _shade(base: Color, amount: float) -> Color:
 ## 快破時掉下的小塊，與腳邊的碎屑。
 func _draw_marks() -> void:
 	if _look == null:
+		return
+	if _body_art != null:
+		_draw_crumbs()  # 破角與破洞已經畫在圖上，痕跡由著色器畫在輪廓裡，不再疊一層
 		return
 	var glass := data.look == BreakableData.Look.GLASS
 	var dark := Color(0.03, 0.03, 0.05, 0.92) if not glass else Color(1, 1, 1, 0.7)

@@ -26,6 +26,8 @@ STAND = 58.0  # 主角站立身高（世界像素）
 METRES = 1.7 / STAND
 REALITY = ROOT / "data/environment/prop_reality.json"  # 每一種的真實高度、為什麼在這裡、動靜（人工判斷）
 SIZE_SLACK = 0.15
+SHAPES = ROOT / "data/environment/prop_shapes.json"  # 每一種擺設哪裡是實心的：彈孔只留在這上面（PropImpact），跟著總表一起產生
+SHAPE_CELLS = 24
 IMPACTS = {"light": "打得壞、變暗", "bell": "會響、引人來看", "power": "冒火花、通到水裡", "puddle": "會導電", "water": "漏水", "steam": "噴蒸汽", "hang": "射斷掉下來",
            "glass": "玻璃碎", "wood": "木板破", "box": "紙箱破", "paper": "紙飛", "metal": "鐵皮凹、掉屑", "stone": "掉石屑", "sand": "漏沙",
            "arc": "提早放電、照亮旁邊", "cloth": "凹一下彈回來、留個小洞", "swing": "整件晃、燈跟著晃", "screen": "那一台花掉，再打就黑"}
@@ -117,6 +119,17 @@ def measure(texture: str, size: list[float]) -> dict:
             "sat": round(float(sat[solid & (lum > 0.05)].mean()) if (solid & (lum > 0.05)).any() else 0, 2),
             "bright_edge": round(float((lum[ring] > max(0.45, body * 1.8)).mean()), 3), "purple_edge": round(float(purple.sum() / ring.sum()), 3),
             "cut": [k for k, v in cut.items() if v > 0.6]}
+
+
+def shape(texture: str) -> str:
+    """切成 24×24 格，每一列一個 6 位的十六進位數（最左邊是最高位）；一格裡八成五以上不透明才算實心。"""
+    alpha = np.asarray(picture(texture).getchannel("A")).astype(np.float32) / 255
+    rows, cols = (np.linspace(0, n, SHAPE_CELLS + 1).round().astype(int) for n in alpha.shape)
+    bits = ""
+    for y in range(SHAPE_CELLS):
+        cells = (alpha[rows[y]:max(rows[y + 1], rows[y] + 1), cols[x]:max(cols[x + 1], cols[x] + 1)] for x in range(SHAPE_CELLS))
+        bits += f"{int(''.join('1' if (cell > 0.5).mean() >= 0.85 else '0' for cell in cells), 2):06x}"
+    return bits
 
 
 def sheets(rows: list[dict], folder: Path, scale: int = 3, page: int = 1860) -> None:
@@ -220,6 +233,8 @@ def main() -> int:
             print(f"[prop_survey] {REALITY.name} 的 made_of 要寫是什麼做的（{'、'.join(MADE_OF)}）：{'、'.join(unsorted)}", file=sys.stderr)
             return 1
         (ROOT / args.table).write_text(table(rows, truths), encoding="utf-8", newline="\n")
+        shapes = {i: shape(entry["texture"]) for i, entry in sorted(data.items()) if entry["impacts"] and (ROOT / entry["texture"]).exists()}
+        SHAPES.write_text(json.dumps(shapes, indent=0) + "\n", encoding="utf-8", newline="\n")
     print(f"[prop_survey] {len(rows)} 種、{sum(r['count'] for r in rows)} 件")
     return 0
 

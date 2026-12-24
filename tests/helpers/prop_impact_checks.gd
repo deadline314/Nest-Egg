@@ -131,12 +131,43 @@ static func _check_hang(suite: TestSuite, level: Level, enemy: Enemy) -> void:
 
 
 static func _check_chips(suite: TestSuite, level: Level, enemy: Enemy) -> void:
-	var box := _place(level, _prop(PackedStringArray(["box"])), enemy.global_position + Vector2(-60.0, -30.0))
+	var solid := _prop(PackedStringArray(["box"]))
+	solid.id = &"dock_warehouse__wrapped_pallets"  # 借一件整張都是實心的外形：彈孔只留在輪廓裡
+	var box := _place(level, solid, enemy.global_position + Vector2(-60.0, -30.0))
 	await suite.physics_frames(2)
 	for i in 12:
-		box.struck(box.global_position + Vector2(0.0, 14.0), ALONG, false)
-	var hole: Vector3 = box._prop._sprite.get_instance_shader_parameter(&"bite")
-	suite.check(hole.z > 2.0 and hole.z <= 24.0 * 0.3 + 0.01 and box._litter.size() <= PropImpact.LITTER_MAX, "boxes get a hole that stops growing and leave a few scraps (%.1f px)" % hole.z)
+		box.struck(box.global_position + Vector2(12.0, 14.0), ALONG, false)
+	var hole: Vector4 = box._prop._sprite.get_instance_shader_parameter(&"mark_a")
+	suite.check(box._marks.size() == 1 and hole.z <= float(PropImpact.spec(&"box")["hole"]) * PropImpact.MARK_GROWS + 0.01 and box._litter.size() <= PropImpact.LITTER_MAX,
+			"shooting one spot tears it a little wider, it never becomes a big black hole (%.1f px)" % hole.z)
+	for i in 12:
+		box.struck(box.global_position + Vector2(3.0 + i * 1.6, 24.0), ALONG, false)
+	suite.check(box._marks.size() == PropImpact.MARKS_MAX, "a box keeps a few separate marks and no more")
+	var kinds := {}
+	for kind: StringName in [&"wood", &"metal", &"box", &"stone", &"paper", &"sand"]:
+		var thing := _place(level, _prop(PackedStringArray([kind])), enemy.global_position + Vector2(-60.0, -30.0))
+		thing.struck(thing.global_position + Vector2(12.0, 14.0), ALONG, false)
+		thing.struck(thing.global_position + Vector2(12.0, 22.0), ALONG, true, true, true)
+		thing.blast(thing.global_position, 60.0)
+		suite.check(thing._marks.size() == 2 and roundi(thing._marks[1].w) == roundi(thing._marks[0].w) + PropImpact.BLADE, "%s: a shot leaves a hole, a blade leaves a cut, a blast leaves neither" % kind)
+		kinds[roundi(thing._marks[0].w)] = true
+		var again := _place(level, thing.data, thing._prop.home)
+		again.restore_state(thing.capture_state())
+		suite.check(again._marks.size() == 2 and again._marks[1].distance_to(thing._marks[1]) < 0.02, "%s: the marks come back as they were" % kind)
+		thing._prop.free()
+		again._prop.free()
+	suite.check(kinds.size() == 6, "every material is marked in its own way")
+	# 攤車的棚子和檯面之間是空的：從那裡飛過的子彈不會在空中留下洞。
+	var cart := _place(level, load("res://data/environment/scene_props/harbor_street/harbor_street__fish_cart.tres"), enemy.global_position + Vector2(-60.0, -80.0))
+	for y in range(5, 100, 5):
+		for x in [20, 45, 70]:
+			cart._marks.clear()
+			cart.struck(cart._prop.to_global(Vector2(x, y) * 0.01 * cart.data.size), ALONG, false)
+			for mark in cart._marks:
+				suite.check(PropImpact.is_solid(cart.data.id, Vector2(mark.x, mark.y)), "a mark at %.2f, %.2f sits on the cart itself" % [mark.x, mark.y])
+	cart._marks.clear()
+	cart.struck(cart._prop.to_global(Vector2(0.5, 0.33) * cart.data.size), ALONG, false)
+	suite.check(cart._marks.is_empty(), "a shot through the open middle of the cart leaves no hole in the air")
 	box._prop.free()
 
 
@@ -204,8 +235,8 @@ static func _check_living(suite: TestSuite, level: Level) -> void:
 	again._prop.free()
 
 	var window := _place(level, _prop(PackedStringArray(["glass"]), Vector2(60.0, 40.0)), at)
-	for i in 5:
-		window.struck(window._prop.to_global(Vector2(8.0 + 11.0 * i, 20.0)), ALONG, false)
+	for i in 9:
+		window.struck(window._prop.to_global(Vector2(6.0 + 24.0 * (i % 3), 5.0 + 14.0 * (i / 3))), ALONG, false)
 	suite.check(window._marks.size() == PropImpact.MARKS_MAX, "glass keeps a few separate cracks and no more")
 	window._prop.free()
 

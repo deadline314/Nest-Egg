@@ -200,7 +200,7 @@ static func touch(area: Node, at: Vector2, along: Vector2, by_player: bool, wide
 		kick.push(strength, clampf(area.to_local(at).x / maxf((kick.get_child(0) as CollisionShape2D).position.x * 2.0, 1.0), 0.0, 1.0) if kick._hung == null else -1.0)
 	var impact := area as PropImpact if area is PropImpact else prop.get_node_or_null(^"PropImpact") as PropImpact
 	if impact != null:
-		impact.struck(at, along, by_player, wide)
+		impact.struck(at, along, by_player, wide, wide)  # 會碰到整件的只有近戰；爆炸走 PropImpact.blast
 	if prop.has_method(&"grazed"):
 		prop.call(&"grazed", at, along)
 

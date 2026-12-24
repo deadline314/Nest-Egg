@@ -367,7 +367,9 @@ func _on_body_entered(body: Node2D) -> void:
 		if _hit_ids.has(id):
 			return
 		_hit_ids[id] = true
-		var result: int = body.call(&"hit_by_projectile", _make_damage())
+		var info := _make_damage()
+		info.contact_point = global_position
+		var result: int = body.call(&"hit_by_projectile", info)
 		if result == Hurtbox.Result.DAMAGED:
 			var box: Variant = body.get(&"hurtbox")
 			HitFeedback.play((box as Hurtbox).material_id() if box is Hurtbox else &"", global_position, _surface_normal(), spec.color, {"incoming": velocity})
@@ -378,7 +380,7 @@ func _on_body_entered(body: Node2D) -> void:
 				return
 	var normal := _surface_normal()
 	var contact := global_position - normal * _shape.radius
-	HitFeedback.play(HitFeedback.surface_at(get_tree(), contact - normal * 4.0), contact, normal, _color.darkened(0.2), {"incoming": velocity, "marks": body is StaticBody2D or body is TileMapLayer})
+	HitFeedback.play(HitFeedback.surface_at(get_tree(), contact - normal * 4.0), contact, normal, _color.darkened(0.2), {"incoming": velocity, "marks": not body.has_method(&"hit_by_projectile") and (body is StaticBody2D or body is TileMapLayer)})
 	if team == Combat.Team.PLAYER:
 		EventBus.world_noise.emit(contact, WALL_NOISE)
 	_finish(true)

@@ -1,8 +1,8 @@
 {
- "_說明": "擺設打起來會怎樣（BG-146，PropImpact）。擺設資料的 impacts 寫是哪幾種，這裡寫每一種全遊戲共用的樣子。hits：打幾下破；hole：每一下破的洞多大（世界像素，0＝不破洞）；pile：打破以後腳邊留下哪一堆；chips：掉幾塊；colors：碎塊顏色；noise：聲響多大（附近的居民會轉頭）；lure_*：附近沒察覺的敵人走過來看幾秒；cooldown：幾秒內不重複；idle：平常自己動，兩次之間最短與最長幾秒（PropLife 一次只挑一件）；dent：布凹多深。",
+ "_說明": "擺設打起來會怎樣（BG-146，PropImpact）。擺設資料的 impacts 寫是哪幾種，這裡寫每一種全遊戲共用的樣子。hits：打幾下破；hole：痕跡的裂痕、掉漆或撕口多大（世界像素，0＝不留；中間的洞固定是子彈大小）；pile：打破以後腳邊留下哪一堆；chips：掉幾塊；litter：false＝地上不留小碎片；colors：碎塊顏色；noise：聲響多大（附近的居民會轉頭）；lure_*：附近沒察覺的敵人走過來看幾秒；cooldown：幾秒內不重複；idle：平常自己動，兩次之間最短與最長幾秒（PropLife 一次只挑一件）；dent：布凹多深。",
  "kinds": {
   "arc": {"sound": "arc_discharge", "volume": -9, "idle_volume": -21, "cooldown": 1.2, "idle": [2.6, 7.5], "reach": 70, "light": 3.2, "light_radius": 135},
-  "cloth": {"sound": "brush_cloth", "volume": -7, "hole": 1.1, "dent": 5.0},
+  "cloth": {"sound": "brush_cloth", "volume": -7, "hole": 1.3, "dent": 5.0},
   "swing": {"sound": "brush_chain", "volume": -13, "cooldown": 0.5, "idle": [5, 12]},
   "screen": {"sound": "ch2_radio_static", "break_sound": "glass_break", "volume": -12, "hits": 2, "hole": 6.5, "idle": [6, 16]},
   "light": {"sound": "glass_break", "volume": -9, "noise": 0.4, "lure_radius": 200, "lure_height": 110, "lure_seconds": 2.6},
@@ -13,11 +13,11 @@
   "steam": {"sound": "steam_burst", "volume": -3, "noise": 0.7, "cooldown": 7.0, "seconds": 3.2, "width": 34, "height": 74, "damage": 1},
   "hang": {"sound": "chain_snap", "land_sound": "load_land", "volume": -3, "noise": 0.9, "damage": 3, "radius": 26, "lure_radius": 220, "lure_height": 130, "lure_seconds": 3.0},
   "glass": {"pile": "common__glass_pile", "sound": "mat_glass", "break_sound": "glass_break", "volume": -5, "hits": 2, "hole": 7.5, "chips": 5, "noise": 0.6, "colors": ["#9fb8c4", "#6f8a98", "#c9dbe2"]},
-  "wood": {"pile": "common__splinter_pile", "sound": "mat_wood", "break_sound": "crate_break", "volume": -6, "hits": 3, "hole": 2.8, "chips": 4, "noise": 0.5, "colors": ["#6e5038", "#8a6847", "#4a3526"]},
-  "box": {"pile": "common__crushed_boxes", "sound": "prop_box_hit", "break_sound": "prop_box_break", "volume": -8, "hits": 3, "hole": 3.2, "chips": 4, "noise": 0.4, "colors": ["#8d7350", "#a88d64", "#9fb0b8"]},
-  "paper": {"sound": "foley_paper", "volume": -6, "hits": 2, "chips": 5, "noise": 0.2, "colors": ["#b9b19c", "#8f8a7c"]},
-  "metal": {"sound": "mat_metal", "volume": -8, "chips": 2, "noise": 0.3, "colors": ["#5d6672", "#7c8792"]},
+  "wood": {"pile": "common__splinter_pile", "sound": "mat_wood", "break_sound": "crate_break", "volume": -6, "hits": 3, "hole": 3.4, "chips": 4, "noise": 0.5, "colors": ["#6e5038", "#8a6847", "#4a3526"]},
+  "box": {"pile": "common__crushed_boxes", "sound": "prop_box_hit", "break_sound": "prop_box_break", "volume": -8, "hits": 3, "hole": 2.3, "chips": 4, "noise": 0.4, "colors": ["#8d7350", "#a88d64", "#9fb0b8"]},
+  "paper": {"sound": "foley_paper", "volume": -6, "hole": 1.3, "litter": false, "hits": 2, "chips": 5, "noise": 0.2, "colors": ["#b9b19c", "#8f8a7c"]},
+  "metal": {"sound": "mat_metal", "volume": -8, "hole": 2.1, "litter": false, "chips": 2, "noise": 0.3, "colors": ["#5d6672", "#7c8792"]},
   "stone": {"sound": "mat_concrete", "volume": -10, "hole": 2.2, "chips": 3, "noise": 0.3, "colors": ["#7d7f82", "#5f6266", "#94958f"]},
-  "sand": {"sound": "mat_dirt", "volume": -7, "chips": 6, "noise": 0.2, "colors": ["#8a7a58", "#6f6247", "#a39270"]}
+  "sand": {"sound": "mat_dirt", "volume": -7, "hole": 1.4, "litter": false, "chips": 6, "noise": 0.2, "colors": ["#8a7a58", "#6f6247", "#a39270"]}
  }
 }

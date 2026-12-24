@@ -19,7 +19,7 @@ const RIM := 1.1
 const SETTLE := 0.3
 const STEAM_INTERVAL := 0.3
 const GROUP := &"world_props"
-const MARK_PARAMS: Array[StringName] = [&"bite", &"bite_b", &"bite_c"]
+const MARK_PARAMS: Array[StringName] = [&"mark_a", &"mark_b", &"mark_c", &"mark_d", &"mark_e", &"mark_f"]
 const LOCAL_FLOW := preload("res://game/level/environment/local_water_flow.gd")
 
 ## 搖動（幅度、是否懸掛、是否自發光）→ 共用材質（同設定的道具共用同一份，數量再多也只有幾份）。
@@ -423,11 +423,16 @@ func show_broken(path: String) -> void:
 	_sprite.scale = _scale_for(_sprite.texture)
 
 
-## 留下的痕跡（PropImpact，最多三個）：xy 是在貼圖上的位置（0～1），z 是半徑（世界像素）。
-func show_marks(marks: Array[Vector3]) -> void:
-	if _sprite != null:
-		for i in marks.size():
-			_sprite.set_instance_shader_parameter(MARK_PARAMS[i], marks[i])
+## 留下的痕跡（PropImpact，最多六個）：xy 是在貼圖上的位置（0～1），z 是大小（世界像素），w 是哪一種。
+func show_marks(marks: Array[Vector4]) -> void:
+	paint_marks(_sprite, marks)
+
+
+## 任何用 prop_blend 的圖都可以留痕跡（打得破的木箱也用這個）。
+static func paint_marks(sprite: Sprite2D, marks: Array[Vector4]) -> void:
+	if sprite != null:
+		for i in mini(marks.size(), MARK_PARAMS.size()):
+			sprite.set_instance_shader_parameter(MARK_PARAMS[i], marks[i])
 
 
 ## 布被打到的地方凹下去：at 是貼圖上的位置，push 是往哪裡凹（世界像素）；0 就是平的。只有局部擺動的擺設看得到。

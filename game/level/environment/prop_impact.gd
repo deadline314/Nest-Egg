@@ -18,9 +18,19 @@ const LIVELY := &"prop_lively"
 const LIVING: Array[StringName] = [&"arc", &"cloth", &"swing", &"screen", &"glass"]
 ## 敵人的子彈也打得到的幾種。
 const HARMLESS: Array[StringName] = [&"glass", &"wood", &"box", &"paper", &"metal", &"stone", &"sand", &"arc", &"cloth", &"swing", &"screen"]
-## 一件最多留下幾個痕跡；離舊的痕跡這麼近就打在同一個上，讓它變大。
-const MARKS_MAX := 3
-const MARK_APART := 7.0
+## 一件最多留下幾個痕跡。離舊的這麼近就算打在同一個上，它的裂痕或掉漆變大一點，中間的洞不變大，疊在一起才不會連成一片黑。
+const MARKS_MAX := 6
+const MARK_APART := 2.4
+const CRACK_APART := 7.0
+const MARK_GROWS := 1.45
+## 痕跡的樣子依材質（順序和 prop_blend.gdshaderinc 的 prop_mark 一致）；近戰砍的加 BLADE，是一道刀痕。
+const SCARS: Array[StringName] = [&"glass", &"wood", &"metal", &"cloth", &"box", &"stone", &"paper", &"sand"]
+const BLADE := 10
+## 每一種擺設哪裡是實心的（tools/assets/prop_survey.py 產生，24×24 格）：痕跡只留在上面。
+const SHAPES_PATH := "res://data/environment/prop_shapes.json"
+const SHAPE_CELLS := 24
+## 打在空的地方時，離實心的地方超過這麼遠就不留痕跡。
+const SOLID_REACH := 5.0
 ## 電弧：顏色、跳回自己身上的比例、兩下之間隔幾秒。
 const ARC_COLOR := Color(0.62, 0.8, 1.0)
 const ARC_HOME := 0.55
@@ -46,6 +56,7 @@ const CONDUCTS: Array[String] = ["metal", "arc", "power"]
 
 static var _table: Dictionary = {}
 static var _loaded := false
+static var _shapes: Dictionary = {}
 static var _probe: PhysicsShapeQueryParameters2D
 
 var data: PropData
@@ -60,7 +71,8 @@ var _ready_at: Dictionary[StringName, int] = {}
 static var _chip_ready_at := 0
 var _litter: Array[Dictionary] = []
 var _pile: Sprite2D
-var _marks: Array[Vector3] = []
+## 每個痕跡：xy 貼圖上的位置（0～1），z 大小（世界像素），w 樣子（SCARS 的第幾種，刀痕加 BLADE）。
+var _marks: Array[Vector4] = []
 var _stir_at := 0
 ## 每一台螢幕被打了幾下。
 var _screen_hits := PackedInt32Array()
@@ -166,12 +178,31 @@ func blast(world_position: Vector2, radius: float) -> void:
 		struck(center, center - world_position, true, true)
 
 
+## 這一點（貼圖上的位置）是不是實心的；沒有輪廓資料的當成整塊都是。
+static func is_solid(id: StringName, uv: Vector2) -> bool:
+	if _shapes.is_empty():
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(SHAPES_PATH))
+		_shapes = parsed if parsed is Dictionary else {"": ""}
+		if _shapes.size() < 2:
+			push_error("[PropImpact] 讀不到 %s，彈孔可能留在空的地方" % SHAPES_PATH)
+	var rows := str(_shapes.get(String(id), ""))
+	if rows.length() != SHAPE_CELLS * 6:
+		return true
+	var column := clampi(int(uv.x * SHAPE_CELLS), 0, SHAPE_CELLS - 1)
+	var row := clampi(int(uv.y * SHAPE_CELLS), 0, SHAPE_CELLS - 1)
+	return rows.substr(row * 6, 6).hex_to_int() >> (SHAPE_CELLS - 1 - column) & 1 == 1
+
+
 ## 打在 at（世界座標），來的方向 along。wide：近戰與爆炸，整件都算打到；子彈要離燈夠近才算打中燈。
-func struck(at: Vector2, along: Vector2, by_player := true, wide := false) -> void:
+## blade：近戰砍的，留下的是一道刀痕，不是彈孔；爆炸不留彈孔，只震裂玻璃。
+func struck(at: Vector2, along: Vector2, by_player := true, wide := false, blade := false) -> void:
 	along = along.normalized() if along.length_squared() > 0.0001 else Vector2.RIGHT
 	if not HARMLESS.any(func(kind: StringName) -> bool: return _kinds.has(kind)) and not by_player:
 		return
 	_hits += 1
+	var scar := _scar_kind(_on_picture(at))
+	if not scar.is_empty() and (blade or not wide or scar == &"glass"):
+		_mark(at, scar, blade)
 	for kind in _kinds:
 		if not by_player and not HARMLESS.has(kind):
 			continue
@@ -404,26 +435,44 @@ func _chip(kind: StringName, at: Vector2, along: Vector2) -> void:
 		_chip_ready_at = Time.get_ticks_msec() + CHIP_GAP_MS
 		_sound(kind)
 		_throw(kind, at + along * 6.0, along, int(s.get("chips", 3)))
-	var grow := float(s.get("hole", 0.0))
-	if grow <= 0.0 or carried or (kind == &"glass" and not data.glass_region.has_point(_on_picture(at))):
-		return  # 玻璃早就掉光的格子只掉碎片，不會多一道裂紋
+	if float(s.get("hole", 0.0)) <= 0.0 or carried:
+		return
 	_broken[kind] = true
-	_mark(at, grow, data.glass_region if kind == &"glass" else Rect2(0.0, 0.0, 1.0, 1.0))
 	if _hits == int(s.get("hits", 3)):
 		_sound(kind, "break_sound")
 		EventBus.world_noise.emit(at, float(s.get("noise", 0.5)))
 		_throw(kind, at, along, 4)
 		_show_pile(kind)
-	_drop_litter(kind, at, along)
+	if bool(s.get("litter", true)):
+		_drop_litter(kind, at, along)
 
 
-## 在 at 留下一個痕跡；離舊的很近、或已經滿了，就讓最近的那個變大。
-## within：痕跡一定落在這一塊的中間（衣服、螢幕），不會打在旁邊的空隙或機殼上。
-func _mark(at: Vector2, radius: float, within := Rect2(0.0, 0.0, 1.0, 1.0)) -> void:
+## 打在這裡留下哪一種痕跡：玻璃的範圍裡是裂紋，螢幕與布各自留（_scramble、_dent），其他是資料裡的第一種材質。
+func _scar_kind(uv: Vector2) -> StringName:
+	if carried:
+		return &""
+	if _kinds.has(&"glass") and data.glass_region.has_point(uv):
+		return &"glass"
+	for kind in _kinds:
+		if kind != &"glass" and kind != &"cloth" and SCARS.has(kind) and float(spec(kind).get("hole", 0.0)) > 0.0:
+			return kind
+	return &""
+
+
+## 在 at 留下一個痕跡；和舊的是同一個地方、或已經滿了，就讓最近的那個變大一點。
+## within：痕跡一定落在這一塊的中間（衣服、螢幕、玻璃），不會打在旁邊的空隙或機殼上；打在空的地方就移到旁邊實心的，太遠就不留。
+func _mark(at: Vector2, kind: StringName, blade := false, within := Rect2(0.0, 0.0, 1.0, 1.0)) -> void:
+	if kind == &"glass" and within.size.x >= 1.0:
+		within = data.glass_region
 	var edge := (within.size * 0.28).min(Vector2(8.0, 8.0) / data.size)
 	var middle := within.grow_individual(-edge.x, -edge.y, -edge.x, -edge.y) if within.size.x < 1.0 else within
 	var uv := _on_picture(at).clamp(middle.position, middle.end).clamp(Vector2(0.06, 0.06), Vector2(0.94, 0.94))
-	var most := minf(data.size.x, data.size.y) * 0.3
+	if kind != &"glass":
+		uv = _nearest_solid(uv)
+		if not uv.is_finite():
+			return
+	var style := SCARS.find(kind) + (BLADE if blade and kind != &"glass" else 0)
+	var radius := minf(float(spec(&"screen" if _kinds.has(&"screen") else kind).get("hole", 1.5)), minf(data.size.x, data.size.y) * 0.3)
 	var nearest := -1
 	var gap := INF
 	for i in _marks.size():
@@ -431,11 +480,30 @@ func _mark(at: Vector2, radius: float, within := Rect2(0.0, 0.0, 1.0, 1.0)) -> v
 		if away < gap:
 			gap = away
 			nearest = i
-	if nearest >= 0 and (gap < MARK_APART or _marks.size() >= MARKS_MAX):
-		_marks[nearest].z = minf(maxf(_marks[nearest].z, radius) * 1.22, minf(radius * 2.2, most))
+	if nearest >= 0 and (gap < (CRACK_APART if kind == &"glass" else MARK_APART) or _marks.size() >= MARKS_MAX):
+		_marks[nearest].z = minf(_marks[nearest].z * 1.15, _mark_limit(roundi(_marks[nearest].w)))
 	else:
-		_marks.append(Vector3(uv.x, uv.y, minf(radius, most)))
+		_marks.append(Vector4(uv.x, uv.y, radius, style))
 	_prop.show_marks(_marks)
+
+
+## 這一種痕跡最大到多大（世界像素）。
+func _mark_limit(style: int) -> float:
+	var kind := SCARS[clampi(style % BLADE, 0, SCARS.size() - 1)]
+	var hole := float(spec(&"screen" if _kinds.has(&"screen") else kind).get("hole", 1.5))
+	return minf(hole * (2.0 if kind == &"glass" else MARK_GROWS), minf(data.size.x, data.size.y) * 0.3)
+
+
+## 離 uv 最近、實心的一點；附近都是空的回傳 INF。
+func _nearest_solid(uv: Vector2) -> Vector2:
+	if is_solid(data.id, uv):
+		return uv
+	for reach: float in [1.7, 3.3, SOLID_REACH]:
+		for i in 8:
+			var at := uv + Vector2.from_angle(TAU * i / 8.0) * reach / data.size
+			if Rect2(0.0, 0.0, 1.0, 1.0).has_point(at) and is_solid(data.id, at):
+				return at
+	return Vector2.INF
 
 
 ## 世界座標換成貼圖上的位置（0～1），鏡像的擺設也對得上。
@@ -461,8 +529,20 @@ static func landing(area: Node2D, entry: Vector2, along: Vector2, by_player: boo
 	# 手把的準星固定在人前方，只代表方向，不是指著的那一點。
 	if player != null and not AimInput.uses_gamepad(player) and Rect2(Vector2.ZERO, prop.data.size).has_point(prop.to_local(player.aim_point)):
 		inside = (player.aim_point - entry).dot(dir)
-	var at := prop.to_local(entry + dir * clampf(inside, 0.0, across))
-	return prop.to_global(at.clamp(Vector2.ZERO, prop.data.size))
+	inside = clampf(inside, 0.0, across)
+	# 想打的那一點是空的（攤車的棚子和檯面之間）：沿著彈道找最近的實心。
+	var best := inside
+	var gap := INF
+	for step in ceili(across / 3.0) + 1:
+		for far: float in [inside + step * 3.0, inside - step * 3.0]:
+			if far >= 0.0 and far <= across and absf(far - inside) < gap:
+				var uv := (prop.to_local(entry + dir * far) / prop.data.size).clamp(Vector2.ZERO, Vector2.ONE)
+				if is_solid(prop.data.id, Vector2(1.0 - uv.x, uv.y) if prop.flip else uv):
+					best = far
+					gap = absf(far - inside)
+		if is_finite(gap):
+			break
+	return prop.to_global(prop.to_local(entry + dir * best).clamp(Vector2.ZERO, prop.data.size))
 
 
 # --- 電弧、布、吊著的、螢幕（只改樣子，BG-151） ------------------------------
@@ -605,7 +685,7 @@ func _dent(at: Vector2, along: Vector2) -> void:
 	var s := spec(&"cloth")
 	_sound(&"cloth")
 	_broken[&"cloth"] = true
-	_mark(at, float(s.get("hole", 1.2)), _garment_at(at))
+	_mark(at, &"cloth", false, _garment_at(at))
 	if Settings.get_reduce_ui_motion():
 		return
 	var uv := _on_picture(at)
@@ -644,7 +724,7 @@ func _scramble(at: Vector2) -> void:
 	var s := spec(&"screen")
 	_screen_hits[screen] += 1
 	_broken[&"screen"] = true
-	_mark(at, float(s.get("hole", 3.0)), data.screens[screen] if not data.screens.is_empty() else Rect2(0.0, 0.0, 1.0, 1.0))
+	_mark(at, &"glass", false, data.screens[screen] if not data.screens.is_empty() else Rect2(0.0, 0.0, 1.0, 1.0))
 	if _screen_hits[screen] < int(s.get("hits", 2)):
 		_sound(&"screen")
 		_play_glitch(screen, [[1.0, 0.04], [0.8, 0.26], [-1.0, 0.02], [-1.0, 0.14], [0.6, 0.02], [0.0, 0.3]])
@@ -728,7 +808,7 @@ func _drop_litter(kind: StringName, at: Vector2, along: Vector2) -> void:
 		return
 	var colors := _colors(kind)
 	for i in 2:
-		_litter.append({"at": Vector2(at.x + along.x * randf_range(4.0, 26.0) + randf_range(-8.0, 8.0), floor_y - 0.8), "size": randf_range(2.0, 4.5), "color": colors[i % colors.size()]})
+		_litter.append({"at": Vector2(at.x + along.x * randf_range(4.0, 26.0) + randf_range(-8.0, 8.0), floor_y - 0.8), "size": randf_range(1.0, 2.3), "color": colors[i % colors.size()].darkened(0.35)})
 	queue_redraw()
 
 
@@ -774,7 +854,7 @@ func capture_state() -> Variant:
 		names.append(String(kind))
 	var marks := PackedStringArray()
 	for mark in _marks:
-		marks.append("%.3f %.3f %.2f" % [mark.x, mark.y, mark.z])
+		marks.append("%.3f %.3f %.2f %d" % [mark.x, mark.y, mark.z, roundi(mark.w)])
 	return "%s|%s|%d" % [",".join(names), ",".join(marks), _dead_screens]
 
 
@@ -784,8 +864,13 @@ func restore_state(saved: Variant) -> void:
 	if fields.size() == 3:
 		for text in fields[1].split(",", false):
 			var mark := text.split_floats(" ")
-			if mark.size() == 3 and _marks.size() < MARKS_MAX:
-				_marks.append(Vector3(clampf(mark[0], 0.0, 1.0), clampf(mark[1], 0.0, 1.0), clampf(mark[2], 0.0, 40.0)))
+			if mark.size() < 3 or _marks.size() >= MARKS_MAX:
+				continue
+			var at := Vector2(clampf(mark[0], 0.0, 1.0), clampf(mark[1], 0.0, 1.0))
+			# 以前的存檔沒有寫是哪一種，照打在哪裡判斷。
+			var style := int(mark[3]) if mark.size() > 3 else maxi(SCARS.find(_scar_kind(at)), 0)
+			if SCARS.size() > style % BLADE and style >= 0:
+				_marks.append(Vector4(at.x, at.y, clampf(mark[2], 0.5, _mark_limit(style)), style))
 		_prop.show_marks(_marks)
 		for screen in _screen_hits.size():
 			if fields[2].to_int() >> screen & 1:
@@ -801,8 +886,8 @@ func restore_state(saved: Variant) -> void:
 				_broken[kind] = true
 				_hits = maxi(_hits, 3)
 				_show_pile(kind)
-				if fields.size() == 1:
-					_mark(_prop.to_global(data.size * 0.5), float(spec(kind).get("hole", 0.0)) * 1.9)
+				if fields.size() == 1 and SCARS.has(kind) and float(spec(kind).get("hole", 0.0)) > 0.0:
+					_mark(_prop.to_global(data.size * 0.5), kind)
 
 
 func _lie_down() -> void:
