@@ -1,0 +1,326 @@
+{
+  "suite_jobs": 3,
+  "checks": [
+    {
+      "name": "Local evidence retention",
+      "job": "static",
+      "minutes": 5,
+      "commands": [
+        "python3 -B -m unittest discover -s tools -p test_evidence_retention.py"
+      ]
+    },
+    {
+      "name": "Voice line tone tags",
+      "job": "static",
+      "minutes": 5,
+      "commands": [
+        "python3 -B tools/story/test_vo_script.py"
+      ]
+    },
+    {
+      "name": "Writing on every picture has been read",
+      "job": "static",
+      "minutes": 5,
+      "commands": [
+        "python3 -B tools/assets/test_text_review.py",
+        "python3 -B tools/assets/text_review.py"
+      ]
+    },
+    {
+      "name": "Story, release and asset tools",
+      "job": "static",
+      "minutes": 10,
+      "commands": [
+        "python3 -B tools/audio/test_apply_placements.py",
+        "python3 -B tools/assets/test_fetch_kenney.py",
+        "python3 -B tools/comfyui/test_runtime_probe.py",
+        "python3 -B tools/level/test_ch2_layout.py",
+        "python3 -B tools/release/test_campaign_release.py",
+        "python3 -B tools/level/test_ch3_layout.py",
+        "python3 -B tools/release/test_chapter_gate.py",
+        "python3 -B tools/story/test_ch2_guest_cast.py",
+        "python3 -B tools/story/test_dialogue_scan.py",
+        "python3 -B tools/story/test_stage_weather.py",
+        "python3 -B tools/story/test_story_i18n.py",
+        "python3 -B tools/test_remote_run.py",
+        "python3 -B tools/ci/test_ci.py"
+      ]
+    },
+    {
+      "name": "Engine build and test selection tools",
+      "job": "static",
+      "minutes": 10,
+      "commands": [
+        "python3 tools/godot_audio/test_build.py",
+        "python3 tools/test_select_tests.py",
+        "python3 tools/test_runtime_probe.py",
+        "python3 tools/test_dummy_texture_exit.py"
+      ]
+    },
+    {
+      "name": "Adopted item icons",
+      "job": "static",
+      "minutes": 5,
+      "commands": [
+        "{icon_python} -B tools/test_bg49_evidence.py",
+        "{icon_python} -B tools/assets/test_prop_line_endings.py",
+        "{icon_python} -B tools/assets/prop_sizes.py --check",
+        "{icon_python} -B tools/assets/test_stage_extension.py",
+        "{icon_python} -B tools/assets/test_story_staging_art.py",
+        "{icon_python} -B tools/assets/test_texture_import.py",
+        "{icon_python} -B tools/audio/test_music_metadata.py"
+      ]
+    },
+    {
+      "name": "Story completion policies and contracts",
+      "job": "static",
+      "minutes": 5,
+      "commands": [
+        "python3 tools/story/test_chapter_completion_policies.py",
+        "python3 tools/story/test_story_contracts.py",
+        "python3 tools/text/test_instruction_text.py",
+        "python3 tools/story/test_ch2_rent_window_staging.py",
+        "python3 tools/story/test_completion_policies.py",
+        "python3 tools/story/test_ch1_world_maintenance.py"
+      ]
+    },
+    {
+      "name": "Level kit and generators",
+      "job": "static",
+      "minutes": 10,
+      "commands": [
+        "python3 tools/level/test_level_kit.py",
+        "python3 tools/level/check_channel_generation.py",
+        "python3 tools/level/check_generators.py"
+      ]
+    },
+    {
+      "name": "Original tutorial counter results and cold reads",
+      "job": "prologue-and-training",
+      "minutes": 30,
+      "commands": [
+        "python3 tools/run_prologue_completion.py --godot {godot} --output {out}/prologue-completion"
+      ]
+    },
+    {
+      "name": "Actual training results, refused writes and cold reads",
+      "job": "prologue-and-training",
+      "minutes": 45,
+      "commands": [
+        "python3 tools/run_training_completion.py --godot {godot} --output {out}/training-completion"
+      ]
+    },
+    {
+      "name": "Durable prologue skip routes and original cold reads",
+      "job": "prologue-and-training",
+      "minutes": 15,
+      "commands": [
+        "python3 tools/run_skip_completion.py --godot {godot} --output {out}/skip-completion"
+      ]
+    },
+    {
+      "name": "Durable handoff NPC completion and cold read",
+      "job": "prologue-and-training",
+      "minutes": 10,
+      "commands": [
+        "python3 tools/run_handoff_completion.py --godot {godot} --output {out}/handoff-completion"
+      ]
+    },
+    {
+      "name": "Original supper results and pending-primary cold reads",
+      "job": "chapter-1",
+      "minutes": 20,
+      "commands": [
+        "python3 tools/run_supper_completion.py --godot {godot} --output {out}/supper-completion"
+      ]
+    },
+    {
+      "name": "Original supper repeat",
+      "job": "chapter-1",
+      "minutes": 5,
+      "commands": [
+        "python3 tools/run_supper_repeat.py --godot {godot} --output {out}/supper-repeat"
+      ]
+    },
+    {
+      "name": "First-clinic results and original pending cold reads",
+      "job": "chapter-1",
+      "minutes": 20,
+      "commands": [
+        "python3 tools/run_clinic_completion.py --godot {godot} --output {out}/clinic-completion"
+      ]
+    },
+    {
+      "name": "First-clinic actions",
+      "job": "chapter-1",
+      "minutes": 20,
+      "commands": [
+        "python3 tools/run_clinic_actions.py --godot {godot} --output {out}/clinic-actions"
+      ]
+    },
+    {
+      "name": "Voice continuation and original pending-primary cold reads",
+      "job": "chapter-1",
+      "minutes": 20,
+      "commands": [
+        "python3 tools/run_voice_completion.py --godot {godot} --output {out}/voice-completion"
+      ]
+    },
+    {
+      "name": "Ali results and original pending-primary cold reads",
+      "job": "chapter-1",
+      "minutes": 20,
+      "commands": [
+        "python3 tools/run_ali_completion.py --godot {godot} --output {out}/ali-completion"
+      ]
+    },
+    {
+      "name": "Original reception results and pending-name cold reads",
+      "job": "chapter-1",
+      "minutes": 20,
+      "commands": [
+        "python3 tools/run_reception_completion.py --godot {godot} --output {out}/reception-completion"
+      ]
+    },
+    {
+      "name": "Optional Sunday choice and cold continuation",
+      "job": "chapter-1",
+      "minutes": 15,
+      "commands": [
+        "python3 tools/run_sunday_choice.py --godot {godot} --output {out}/sunday-choice"
+      ]
+    },
+    {
+      "name": "Original greeting source after authored NPC departure",
+      "job": "chapter-1",
+      "minutes": 5,
+      "commands": [
+        "python3 tools/run_bubble_source.py --godot {godot} --output {out}/bubble-source"
+      ]
+    },
+    {
+      "name": "Original greeting state after committed supper",
+      "job": "chapter-1",
+      "minutes": 5,
+      "commands": [
+        "python3 tools/run_bubble_state.py --godot {godot} --output {out}/bubble-state"
+      ]
+    },
+    {
+      "name": "Chapter-two patroller results and cold reads",
+      "job": "chapters-2-to-4",
+      "minutes": 20,
+      "commands": [
+        "python3 tools/run_patroller_completion.py --godot {godot} --output {out}/patroller-completion"
+      ]
+    },
+    {
+      "name": "Chapter-two evidence items and original cold reads",
+      "job": "chapters-2-to-4",
+      "minutes": 35,
+      "commands": [
+        "python3 tools/run_ch2_evidence_completion.py --godot {godot} --output {out}/ch2-evidence-completion"
+      ]
+    },
+    {
+      "name": "Original chapter-two reading and bridge completion",
+      "job": "chapters-2-to-4",
+      "minutes": 45,
+      "commands": [
+        "python3 tools/run_ch2_reading_completion.py --godot {godot} --output {out}/ch2-reading-completion"
+      ]
+    },
+    {
+      "name": "Chapter-four save chain and its cold continue",
+      "job": "chapters-2-to-4",
+      "minutes": 45,
+      "commands": [
+        "python3 tools/run_ch4_save_chain.py --godot {godot} --output {out}/ch4-save-chain"
+      ]
+    },
+    {
+      "name": "Original nonlethal actions and exact cold reads",
+      "job": "chapters-2-to-4",
+      "minutes": 20,
+      "commands": [
+        "python3 tools/run_nonlethal_completion.py --godot {godot} --output {out}/nonlethal-completion",
+        "python3 tools/run_nonlethal_completion.py --boss janus --godot {godot} --output {out}/janus-completion",
+        "python3 tools/run_nonlethal_completion.py --action isolation --godot {godot} --output {out}/isolation-completion"
+      ]
+    },
+    {
+      "name": "Finite story ownership and damaged-metadata recovery",
+      "job": "shared-flows",
+      "minutes": 45,
+      "commands": [
+        "python3 tools/run_story_marker_completion.py --godot {godot} --output {out}/story-marker-completion"
+      ]
+    },
+    {
+      "name": "Original terminal home ownership and cold chapter completion",
+      "job": "shared-flows",
+      "minutes": 25,
+      "commands": [
+        "python3 tools/run_home_completion.py --godot {godot} --output {out}/home-completion"
+      ]
+    },
+    {
+      "name": "Actual checkpoint recording ownership and cold redial",
+      "job": "shared-flows",
+      "minutes": 30,
+      "commands": [
+        "python3 tools/run_recording_completion.py --godot {godot} --output {out}/recording-completion"
+      ]
+    },
+    {
+      "name": "Original world-channel results and interrupted cold reads",
+      "job": "shared-flows",
+      "minutes": 30,
+      "commands": [
+        "python3 tools/run_channel_completion.py --godot {godot} --output {out}/channel-completion"
+      ]
+    },
+    {
+      "name": "Independent single and concurrent texture allocations",
+      "job": "shared-flows",
+      "minutes": 5,
+      "commands": [
+        "python3 tools/run_texture_threads.py --godot {godot} --output {out}/texture-workers"
+      ]
+    },
+    {
+      "name": "Controller probe storage isolation with an existing save",
+      "job": "shared-flows",
+      "minutes": 5,
+      "commands": [
+        "python3 tools/run_controller_storage.py --godot {godot} --output {out}/controller-storage"
+      ]
+    },
+    {
+      "name": "Actual positional audio mixing",
+      "job": "shared-flows",
+      "minutes": 3,
+      "commands": [
+        "python3 tools/godot_audio/run_audio_load.py --engine {godot} --output {out}/audio-load --cases 8 --seconds 12"
+      ],
+      "alone": true
+    },
+    {
+      "name": "Terminal audio admission and delayed playback",
+      "job": "shared-flows",
+      "minutes": 5,
+      "commands": [
+        "python3 tools/run_audio_shutdown.py --godot {godot} --output {out}/audio-shutdown"
+      ]
+    },
+    {
+      "name": "A stuck suite stops itself and names itself",
+      "job": "shared-flows",
+      "minutes": 5,
+      "commands": [
+        "python3 tools/test_suite_watchdog.py --godot {godot}"
+      ],
+      "alone": true
+    }
+  ]
+}

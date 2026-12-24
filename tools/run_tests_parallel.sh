@@ -128,6 +128,7 @@ for ((i = 0; i < SHARDS; i++)); do
 	done < <(grep -E '^FAIL: ' "$LOG")
 	if has_unexpected_errors "$LOG"; then
 		echo "Detected script errors in output of process $i: $LOG" >&2
+		unexpected_errors "$LOG" | sed 's/^/  script error: /' >&2
 		STATUS=1
 	fi
 	sed -n 's/^SUITE_TIME //p' "$LOG" >> "$TIMES_FILE.new"

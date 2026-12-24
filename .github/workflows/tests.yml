@@ -2,6 +2,7 @@ name: tests
 
 # 完整測試放在 CI：每次推送到 main、每個 PR、以及每小時一次（只在程式有更動、距離上次成功的測試之後才真的跑）。
 # 平常開發只跑有更動到的範圍：tools/run_tests_changed.sh。
+# 要跑哪些檢查寫在 tools/ci/checks.json，新的檢查加在那裡，不用改這個檔案；說明在 tools/README.md。
 on:
   push:
     branches: [main]
@@ -20,32 +21,33 @@ on:
     - cron: "17 * * * *"   # 每小時（錯開整點，避免和別人一起擠）
   workflow_dispatch:
 
-# 同一個分支有新的推送時，正在跑的那一次跑完；排隊中的由最新的推送取代。
+# 整個流程一次只有一輪在跑（最多 8 台機器）：正在跑的那一輪跑完，排隊中的由最新的推送取代。
 concurrency:
-  group: tests-${{ github.ref }}-${{ github.event_name == 'schedule' && 'schedule' || 'change' }}
+  group: tests
   cancel-in-progress: false
+
+permissions:
+  contents: read
 
 env:
   GODOT_VERSION: "4.7.2-stable"
 
 jobs:
-  full:
+  # 排程觸發時，如果這個提交已經有成功的測試，就不用再跑一次。
+  gate:
+    if: github.event_name == 'schedule'
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 5
     permissions:
-      contents: read
       actions: read
+    outputs:
+      skip: ${{ steps.gate.outputs.skip }}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          sparse-checkout: .github
-
-      # 排程觸發時，如果這個提交已經有成功的測試，就不用再跑一次。
       - name: Skip when nothing changed since the last green run
         id: gate
-        if: github.event_name == 'schedule'
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           last="$(gh run list --workflow tests.yml --branch "${GITHUB_REF_NAME}" --status success --limit 1 --json headSha --jq '.[0].headSha // ""')"
           if [ "$last" = "$GITHUB_SHA" ]; then
@@ -53,358 +55,222 @@ jobs:
             echo "Nothing changed since the last green run ($last)."
           fi
 
-      # 票據附件由 Git 保存。測試只展開遊戲、素材和工具所在的目錄。
-      - name: Check out test sources
-        if: steps.gate.outputs.skip != 'true'
-        shell: bash
+  # 不用引擎的檢查：和「準備引擎」同時跑，引擎或匯入壞了也照樣有結果。
+  static:
+    name: Checks without the engine
+    needs: gate
+    if: ${{ !cancelled() && needs.gate.outputs.skip != 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      # 票的附件與美術原始圖很大，遊戲和測試都不讀，不下載。art_src 裡的 json 記錄接點位置，故事產生器會讀，要留著。
+      - &checkout
+        name: Check out the game
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/pm/
+            !/art_src/**/*.png
+
+      - name: Set up Python for the item icon check
+        id: icon-python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          update-environment: false
+
+      - name: Install the picture libraries
+        env:
+          PYTHON: ${{ steps.icon-python.outputs.python-path }}
         run: |
-          git ls-tree -d --name-only HEAD | sed '/^pm$/d' | git sparse-checkout set --cone --stdin
+          "$PYTHON" -m venv "$RUNNER_TEMP/item-icon-check"
+          echo "ICON_PYTHON=$RUNNER_TEMP/item-icon-check/bin/python" >> "$GITHUB_ENV"
+          "$RUNNER_TEMP/item-icon-check/bin/python" -m pip install --only-binary=:all: "Pillow==12.2.0" numpy scipy opencv-python-headless
 
-      - name: Test local evidence retention
-        if: steps.gate.outputs.skip != 'true'
-        run: python3 -B -m unittest discover -s tools -p test_evidence_retention.py
+      # 套件裝不起來時，其他檢查照樣要跑完。
+      - name: Run the checks
+        if: ${{ !cancelled() }}
+        run: python3 tools/ci/run_job.py --job static --out "$RUNNER_TEMP/out"
 
-      # NE-541：配音清單的語氣標記（改字後列待重看、錯的值與對不到的音檔名被指出、推定的句型）。
-      - name: Test voice line tone tags
-        if: steps.gate.outputs.skip != 'true'
-        run: python3 -B tools/story/test_vo_script.py
+      - &upload-result
+        name: Hand over the result
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: result-${{ matrix.job || 'static' }}
+          path: ${{ runner.temp }}/out/result.json
+          retention-days: 7
 
-      # BG-139：新圖或改過的圖要有人放大讀過字並登記；沒用到的假字圖不能直接放進關卡。
-      - name: Check that the writing on every picture has been read
-        if: steps.gate.outputs.skip != 'true'
-        run: |
-          python3 -B tools/assets/test_text_review.py
-          python3 -B tools/assets/text_review.py
+      - &upload-logs
+        name: Upload the test logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs-${{ matrix.job || 'static' }}
+          path: |
+            ${{ runner.temp }}/out/**/*.log
+            ${{ runner.temp }}/out/**/*.json
+            work/godot-audio-safe/dist/receipt.json
+          retention-days: 7
 
-      # 不用引擎、也不用另外裝套件的小檢查，每支都在幾秒內。新的加在這裡。
-      - name: Quick checks of the story, release and asset tools
-        if: steps.gate.outputs.skip != 'true'
-        run: |
-          python3 -B tools/audio/test_apply_placements.py
-          python3 -B tools/assets/test_fetch_kenney.py
-          python3 -B tools/comfyui/test_runtime_probe.py
-          python3 -B tools/level/test_ch2_layout.py
-          python3 -B tools/release/test_campaign_release.py
-          python3 -B tools/level/test_ch3_layout.py
-          python3 -B tools/release/test_chapter_gate.py
-          python3 -B tools/story/test_ch2_guest_cast.py
-          python3 -B tools/story/test_dialogue_scan.py
-          python3 -B tools/story/test_stage_weather.py
-          python3 -B tools/story/test_story_i18n.py
-          python3 -B tools/test_remote_run.py
+  # 引擎與匯入只做一次，再分給其他機器。
+  prepare:
+    name: Engine, import and plan
+    needs: gate
+    if: ${{ !cancelled() && needs.gate.outputs.skip != 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    outputs:
+      plan: ${{ steps.plan.outputs.plan }}
+      jobs: ${{ steps.plan.outputs.jobs }}
+    steps:
+      - *checkout
 
       # NE-280: retain audio, Wayland, accessibility and both renderers.
       # Save a verified engine before game tests so cancellation does not lose a build.
-      - name: Restore the repaired Godot editor
+      - &restore-engine
+        name: Restore the repaired Godot editor
         id: engine-cache
-        if: steps.gate.outputs.skip != 'true'
         uses: actions/cache/restore@v4
         with:
           path: work/godot-audio-safe/dist
           key: godot-audio-linux-x86_64-ubuntu24-${{ hashFiles('tools/godot_audio/manifest.json', 'tools/godot_audio/*.patch', 'tools/godot_audio/build.py') }}
 
       - name: Install engine build dependencies
-        if: steps.gate.outputs.skip != 'true' && steps.engine-cache.outputs.cache-hit != 'true'
+        if: steps.engine-cache.outputs.cache-hit != 'true'
         run: |
           sudo apt-get update
           sudo apt-get install -y build-essential python3-venv pkg-config libwayland-bin
 
       - name: Build or verify the repaired editor
-        if: steps.gate.outputs.skip != 'true'
         timeout-minutes: 90
         run: |
-          python3 tools/godot_audio/test_build.py
-          python3 tools/test_select_tests.py
-          python3 tools/test_runtime_probe.py
-          python3 tools/test_dummy_texture_exit.py
           python3 tools/godot_audio/build.py --jobs 3 --github-env "$GITHUB_ENV"
           cat work/godot-audio-safe/dist/receipt.json
 
       - name: Cache the verified editor
-        if: steps.gate.outputs.skip != 'true' && steps.engine-cache.outputs.cache-hit != 'true'
+        if: steps.engine-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: work/godot-audio-safe/dist
           key: ${{ steps.engine-cache.outputs.cache-primary-key }}
 
-      - name: Set up Python for the item icon check
-        id: icon-python
-        if: steps.gate.outputs.skip != 'true'
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-          update-environment: false
-
-      - name: Check adopted item icons
-        if: steps.gate.outputs.skip != 'true'
-        timeout-minutes: 5
-        env:
-          ICON_PYTHON: ${{ steps.icon-python.outputs.python-path }}
-        run: |
-          "$ICON_PYTHON" -m venv "$RUNNER_TEMP/item-icon-check"
-          icon_python="$RUNNER_TEMP/item-icon-check/bin/python"
-          "$icon_python" -m pip install --only-binary=:all: "Pillow==12.2.0" numpy scipy opencv-python-headless
-          "$icon_python" -B tools/test_bg49_evidence.py
-          "$icon_python" -B tools/assets/test_prop_line_endings.py
-          "$icon_python" -B tools/assets/prop_sizes.py --check
-          "$icon_python" -B tools/assets/test_stage_extension.py
-          "$icon_python" -B tools/assets/test_story_staging_art.py
-          "$icon_python" -B tools/assets/test_texture_import.py
-          "$icon_python" -B tools/audio/test_music_metadata.py
-
-      # 匯入快取（貼圖、音訊）：內容沒變就沿用，省下幾分鐘。
+      # 匯入快取（貼圖、音訊）：內容沒變就沿用，省下幾分鐘。remote-run.yml 也用這一份。
       - name: Cache the import folder
-        if: steps.gate.outputs.skip != 'true'
         uses: actions/cache@v4
         with:
           path: .godot
           key: godot-import-${{ env.GODOT_VERSION }}-${{ hashFiles('project.godot', '**/*.import') }}
           restore-keys: godot-import-${{ env.GODOT_VERSION }}-
 
-      # 匯入成功後，每一項檢查都要跑完：前面一項失敗不能把後面的失敗蓋住。
+      # 第一次匯入可能還不認得新的類別，所以做兩次。
       - name: Import the project
-        id: import
-        if: steps.gate.outputs.skip != 'true'
         run: |
-          "$GODOT" --headless --editor --quit || true
-          "$GODOT" --headless --editor --quit || true
+          "$GODOT" --headless --import || true
+          "$GODOT" --headless --import || true
 
-      - name: Check independent single and concurrent texture allocations
-        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
-        timeout-minutes: 5
-        run: python3 tools/run_texture_threads.py --godot "$GODOT" --output "${{ runner.temp }}/texture-workers"
+      - name: Restore how long everything took last time
+        uses: actions/cache/restore@v4
+        with:
+          path: ci-times.json
+          key: ci-times-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ci-times-
 
-      - name: Check controller probe storage isolation with an existing save
-        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
-        timeout-minutes: 5
-        run: python3 tools/run_controller_storage.py --godot "$GODOT" --output "${{ runner.temp }}/controller-storage"
-
-      - name: Check actual positional audio mixing
-        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
-        timeout-minutes: 3
+      # 列不出套件（例如腳本壞了）時，其他檢查照樣排進去，最後由彙整判定不通過。
+      - name: Split the work
+        id: plan
         run: |
-          python3 tools/godot_audio/run_audio_load.py --engine "$GODOT" --output "${{ runner.temp }}/audio-load" --cases 8 --seconds 12
+          timeout 300 "$GODOT" --headless res://tests/smoke_test.tscn -- --only=list > "$RUNNER_TEMP/list.log" 2>&1 || true
+          python3 tools/ci/plan.py --suites-log "$RUNNER_TEMP/list.log" --times ci-times.json
 
-      - name: Check durable handoff NPC completion and cold read
-        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
-        timeout-minutes: 10
+      # 匯入時在素材旁邊產生的 .import／.uid 也要一起給，其他機器才對得上。
+      - name: Pack the import
         run: |
-          python3 tools/run_handoff_completion.py --godot "$GODOT" --output "${{ runner.temp }}/handoff-completion"
+          { printf '.godot\0'; git ls-files -z --modified --others --exclude-standard -- '*.import' '*.uid'; } |
+            tar --create --null --files-from=- --file="$RUNNER_TEMP/import.tar"
 
-      - name: Check the chapter-four save chain and its cold continue
-        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
-        timeout-minutes: 45
-        run: |
-          python3 tools/run_ch4_save_chain.py --godot "$GODOT" --output "${{ runner.temp }}/ch4-save-chain"
-
-      - name: Check chapter-two patroller results and cold reads
-        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
-        timeout-minutes: 20
-        run: |
-          python3 tools/story/test_chapter_completion_policies.py
-          python3 tools/story/test_story_contracts.py
-          python3 tools/text/test_instruction_text.py
-          python3 tools/run_patroller_completion.py --godot "$GODOT" --output "${{ runner.temp }}/patroller-completion"
-
-      - name: Check chapter-two evidence items and original cold reads
-        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
-        timeout-minutes: 35
-        run: |
-          python3 tools/story/test_ch2_rent_window_staging.py
-          python3 tools/run_ch2_evidence_completion.py --godot "$GODOT" --output "${{ runner.temp }}/ch2-evidence-completion"
-
-      - name: Check original chapter-two reading and bridge completion
-        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
-        timeout-minutes: 45
-        run: |
-          python3 tools/run_ch2_reading_completion.py --godot "$GODOT" --output "${{ runner.temp }}/ch2-reading-completion"
-
-      - name: Check finite story ownership and damaged-metadata recovery
-        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
-        timeout-minutes: 45
-        run: |
-          python3 tools/run_story_marker_completion.py --godot "$GODOT" --output "${{ runner.temp }}/story-marker-completion"
-
-      - name: Check original terminal home ownership and cold chapter completion
-        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
-        timeout-minutes: 25
-        run: |
-          python3 tools/run_home_completion.py --godot "$GODOT" --output "${{ runner.temp }}/home-completion"
-
-      - name: Check actual checkpoint recording ownership and cold redial
-        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
-        timeout-minutes: 30
-        run: |
-          python3 tools/run_recording_completion.py --godot "$GODOT" --output "${{ runner.temp }}/recording-completion"
-
-      - name: Check optional Sunday choice and cold continuation
-        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
-        timeout-minutes: 15
-        run: |
-          python3 tools/test_runtime_probe.py
-          python3 tools/run_sunday_choice.py --godot "$GODOT" --output "${{ runner.temp }}/sunday-choice"
-
-      - name: Check voice continuation and original pending-primary cold reads
-        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
-        timeout-minutes: 20
-        run: |
-          python3 tools/run_voice_completion.py --godot "$GODOT" --output "${{ runner.temp }}/voice-completion"
-
-      - name: Check Ali results and original pending-primary cold reads
-        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
-        timeout-minutes: 20
-        run: |
-          python3 tools/run_ali_completion.py --godot "$GODOT" --output "${{ runner.temp }}/ali-completion"
-
-      - name: Check original greeting source after authored NPC departure
-        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
-        timeout-minutes: 5
-        run: |
-          python3 tools/run_bubble_source.py --godot "$GODOT" --output "${{ runner.temp }}/bubble-source"
-
-      - name: Check original reception results and pending-name cold reads
-        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
-        timeout-minutes: 20
-        run: |
-          python3 tools/run_reception_completion.py --godot "$GODOT" --output "${{ runner.temp }}/reception-completion"
-
-      - name: Check original supper results and pending-primary cold reads
-        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
-        timeout-minutes: 20
-        run: |
-          python3 tools/run_supper_completion.py --godot "$GODOT" --output "${{ runner.temp }}/supper-completion"
-          python3 tools/run_supper_repeat.py --godot "$GODOT" --output "${{ runner.temp }}/supper-repeat"
-
-      - name: Check original greeting state after committed supper
-        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
-        timeout-minutes: 5
-        run: python3 tools/run_bubble_state.py --godot "$GODOT" --output "${{ runner.temp }}/bubble-state"
-
-      - name: Check first-clinic results and original pending cold reads
-        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
-        timeout-minutes: 30
-        run: |
-          python3 tools/run_clinic_completion.py --godot "$GODOT" --output "${{ runner.temp }}/clinic-completion"
-          python3 tools/run_clinic_actions.py --godot "$GODOT" --output "${{ runner.temp }}/clinic-actions"
-
-      - name: Check original tutorial counter results and cold reads
-        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
-        timeout-minutes: 30
-        run: |
-          python3 tools/story/test_completion_policies.py
-          python3 tools/story/test_ch1_world_maintenance.py
-          python3 tools/run_prologue_completion.py --godot "$GODOT" --output "${{ runner.temp }}/prologue-completion"
-
-      - name: Check actual training results, refused writes and cold reads
-        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
-        timeout-minutes: 45
-        run: python3 tools/run_training_completion.py --godot "$GODOT" --output "${{ runner.temp }}/training-completion"
-
-      - name: Check durable prologue skip routes and original cold reads
-        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
-        timeout-minutes: 15
-        run: python3 tools/run_skip_completion.py --godot "$GODOT" --output "${{ runner.temp }}/skip-completion"
-
-      - name: Check original world-channel results and interrupted cold reads
-        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
-        timeout-minutes: 30
-        run: python3 tools/run_channel_completion.py --godot "$GODOT" --output "${{ runner.temp }}/channel-completion"
-
-      - name: Check original nonlethal actions and exact cold reads
-        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
-        timeout-minutes: 20
-        run: |
-          python3 tools/level/test_level_kit.py
-          python3 tools/level/check_channel_generation.py
-          python3 tools/level/check_generators.py
-          python3 tools/run_nonlethal_completion.py --godot "$GODOT" --output "${{ runner.temp }}/nonlethal-completion"
-          python3 tools/run_nonlethal_completion.py --boss janus --godot "$GODOT" --output "${{ runner.temp }}/janus-completion"
-          python3 tools/run_nonlethal_completion.py --action isolation --godot "$GODOT" --output "${{ runner.temp }}/isolation-completion"
-
-      - name: Check terminal audio admission and delayed playback
-        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
-        timeout-minutes: 5
-        run: python3 tools/run_audio_shutdown.py --godot "$GODOT" --output "${{ runner.temp }}/audio-shutdown"
-
-      - name: Check that a stuck suite stops itself and names itself
-        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
-        timeout-minutes: 5
-        run: python3 tools/test_suite_watchdog.py --godot "$GODOT"
-
-      - name: Run all tests (parallel)
-        timeout-minutes: 45
-        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
-        env:
-          LOG_DIR: ${{ runner.temp }}/test-logs
-        run: |
-          mkdir -p "$LOG_DIR"
-          tools/run_tests_parallel.sh
-
-      - name: Reject DummyTexture exit leaks in complete game logs
-        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
-        run: python3 tools/check_dummy_texture_exit.py "${{ runner.temp }}/test-logs"
-
-      - name: Upload the test logs
-        if: failure()
+      - name: Hand over the import
         uses: actions/upload-artifact@v4
         with:
-          name: test-logs
-          path: |
-            ${{ runner.temp }}/texture-workers/**/*.log
-            ${{ runner.temp }}/texture-workers/**/*.json
-            ${{ runner.temp }}/test-logs/*.log
-            ${{ runner.temp }}/controller-storage/**/*.log
-            ${{ runner.temp }}/controller-storage/**/*.json
-            ${{ runner.temp }}/audio-load/*.log
-            ${{ runner.temp }}/audio-load/*.json
-            ${{ runner.temp }}/handoff-completion/**/*.log
-            ${{ runner.temp }}/handoff-completion/**/*.json
-            ${{ runner.temp }}/ch4-save-chain/**/*.json
-            ${{ runner.temp }}/ch4-save-chain/**/*.log
-            ${{ runner.temp }}/patroller-completion/**/*.json
-            ${{ runner.temp }}/patroller-completion/**/*.log
-            ${{ runner.temp }}/ch2-evidence-completion/**/*.json
-            ${{ runner.temp }}/ch2-evidence-completion/**/*.log
-            ${{ runner.temp }}/ch2-reading-completion/**/*.json
-            ${{ runner.temp }}/ch2-reading-completion/**/*.log
-            ${{ runner.temp }}/story-marker-completion/**/*.json
-            ${{ runner.temp }}/story-marker-completion/**/*.log
-            ${{ runner.temp }}/home-completion/**/*.json
-            ${{ runner.temp }}/home-completion/**/*.log
-            ${{ runner.temp }}/recording-completion/**/*.json
-            ${{ runner.temp }}/recording-completion/**/*.log
-            ${{ runner.temp }}/sunday-choice/**/*.log
-            ${{ runner.temp }}/sunday-choice/**/*.json
-            ${{ runner.temp }}/voice-completion/**/*.log
-            ${{ runner.temp }}/voice-completion/**/*.json
-            ${{ runner.temp }}/ali-completion/**/*.log
-            ${{ runner.temp }}/ali-completion/**/*.json
-            ${{ runner.temp }}/bubble-source/**/*.log
-            ${{ runner.temp }}/bubble-source/**/*.json
-            ${{ runner.temp }}/bubble-state/**/*.log
-            ${{ runner.temp }}/bubble-state/**/*.json
-            ${{ runner.temp }}/reception-completion/**/*.log
-            ${{ runner.temp }}/reception-completion/**/*.json
-            ${{ runner.temp }}/supper-completion/**/*.log
-            ${{ runner.temp }}/supper-completion/**/*.json
-            ${{ runner.temp }}/supper-repeat/**/*.log
-            ${{ runner.temp }}/supper-repeat/**/*.json
-            ${{ runner.temp }}/prologue-completion/**/*.log
-            ${{ runner.temp }}/prologue-completion/receipt.json
-            ${{ runner.temp }}/prologue-completion/**/result.json
-            ${{ runner.temp }}/training-completion/**/*.log
-            ${{ runner.temp }}/training-completion/**/*.json
-            ${{ runner.temp }}/skip-completion/**/*.log
-            ${{ runner.temp }}/skip-completion/**/*.json
-            ${{ runner.temp }}/channel-completion/**/*.log
-            ${{ runner.temp }}/channel-completion/**/*.json
-            ${{ runner.temp }}/nonlethal-completion/**/*.log
-            ${{ runner.temp }}/nonlethal-completion/**/*.json
-            ${{ runner.temp }}/janus-completion/**/*.log
-            ${{ runner.temp }}/janus-completion/**/*.json
-            ${{ runner.temp }}/isolation-completion/**/*.log
-            ${{ runner.temp }}/isolation-completion/**/*.json
-            ${{ runner.temp }}/audio-shutdown/**/*.log
-            ${{ runner.temp }}/audio-shutdown/**/*.json
-            work/godot-audio-safe/dist/receipt.json
-          retention-days: 7
+          name: import
+          path: ${{ runner.temp }}/import.tar
+          compression-level: 0
+          retention-days: 1
+
+  # 一台機器一組，每組裡的檢查各自獨立；一項失敗不影響其他項，也不影響其他機器。
+  checks:
+    name: ${{ matrix.job }}
+    needs: prepare
+    if: ${{ !cancelled() && needs.prepare.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJSON(needs.prepare.outputs.jobs) }}
+    steps:
+      - *checkout
+      - *restore-engine
+
+      - name: Verify the repaired Godot editor
+        run: python3 tools/godot_audio/build.py --verify-only --github-env "$GITHUB_ENV"
+
+      - name: Fetch the import
+        uses: actions/download-artifact@v4
+        with:
+          name: import
+          path: ${{ runner.temp }}
+
+      - name: Run the checks
+        env:
+          PLAN: ${{ needs.prepare.outputs.plan }}
+          JOB: ${{ matrix.job }}
+        run: |
+          tar --extract --file="$RUNNER_TEMP/import.tar"
+          printf '%s' "$PLAN" > "$RUNNER_TEMP/plan.json"
+          python3 tools/ci/run_job.py --job "$JOB" --plan "$RUNNER_TEMP/plan.json" --out "$RUNNER_TEMP/out"
+
+      - *upload-result
+      - *upload-logs
+
+  # 看這一台就好：任何一項失敗、沒跑到或沒跑完都會紅，並一次列出全部失敗。
+  result:
+    name: All results
+    needs: [gate, static, prepare, checks]
+    if: ${{ !cancelled() && needs.gate.outputs.skip != 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout: tools/ci
+
+      - name: Collect the results
+        id: collect
+        continue-on-error: true   # 一份都沒有時，由下一步列出全部沒跑到的檢查
+        uses: actions/download-artifact@v4
+        with:
+          pattern: result-*
+          path: ${{ runner.temp }}/results
+
+      - name: List every failure
+        env:
+          PLAN: ${{ needs.prepare.outputs.plan }}
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/results"
+          printf '%s' "$PLAN" > "$RUNNER_TEMP/plan.json"
+          python3 tools/ci/report.py --results "$RUNNER_TEMP/results" --plan "$RUNNER_TEMP/plan.json" --times-out ci-times.json
+
+      - name: Remember how long everything took
+        if: ${{ !cancelled() }}
+        uses: actions/cache/save@v4
+        with:
+          path: ci-times.json
+          key: ci-times-${{ github.run_id }}-${{ github.run_attempt }}

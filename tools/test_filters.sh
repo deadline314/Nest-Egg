@@ -12,9 +12,14 @@ ENGINE_BUILD_NOTES="compiled without fontconfig"
 
 EXIT_DIAGNOSTICS="resources still in use at exit|RID allocations of type .* were leaked at exit"
 
+# 列出輸出裡非預期的腳本錯誤（最多 $2 行，預設 10）。
+unexpected_errors() {
+	grep -aE "SCRIPT ERROR|^ERROR:|Parse Error" "$1" | grep -avE "$EXIT_DIAGNOSTICS" | grep -avE "$ENGINE_BUILD_NOTES" | grep -avE "$EXPECTED_ERRORS" | head -n "${2:-10}" | cut -c1-400
+}
+
 # 輸出裡有沒有非預期的腳本錯誤：有就回傳 0（成功），沒有回傳 1。
 has_unexpected_errors() {
-	grep -E "SCRIPT ERROR|^ERROR:|Parse Error" "$1" | grep -vE "$EXIT_DIAGNOSTICS" | grep -vE "$ENGINE_BUILD_NOTES" | grep -vqE "$EXPECTED_ERRORS"
+	[ -n "$(unexpected_errors "$1" 1)" ]
 }
 
 # 已知失敗清單（tests/known_failures.txt）：回傳 0 代表這個失敗訊息在清單裡。
