@@ -32,7 +32,7 @@
 
 - Blocks：NE-10
 - Blocked by：NE-5
-- Related：無、NE-629
+- Related：NE-629
 
 ---
 
