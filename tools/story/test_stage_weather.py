@@ -33,6 +33,7 @@ WEATHER_STAGES = OUTDOOR_RAIN_STAGES | {
     "ch5_flood_street",  # ST-83：洪水那一夜的港區街道，整段露天
     "ch6_b10_booth",  # ST-72：廣播站外的電話亭，露天
     "ch6_plaza_speaker",  # ST-72：港區廣場夜裡的雨，整片露天
+    "ch6_plaza_board",  # ST-92：同一個廣場的大螢幕前面，整片露天
 }
 
 
