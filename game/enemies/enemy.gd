@@ -48,7 +48,7 @@ const ALERT_FLASH_TIME := 0.4
 const FLASH_TIME := 0.08
 ## 命中火花離身體前緣幾像素（打中身體／打中頭），以及最高到身高的幾成。
 const SPARK_CLEAR := 1.0
-const SPARK_CLEAR_HEAD := 6.0
+const SPARK_CLEAR_HEAD := 2.0
 const SPARK_TOP := 0.66
 ## 同一隻敵人兩次受擊叫聲之間至少隔幾秒。
 const HURT_VOICE_INTERVAL := 0.45
@@ -1475,7 +1475,7 @@ func edges() -> Array[PackedVector2Array]:
 	return hurtbox.outline.shapes() if hurtbox.outline != null else [hurtbox.corners()] as Array[PackedVector2Array]
 
 
-## 命中的火花放在哪裡：往子彈來的那一側退一點、不高過肩膀，不蓋住臉。打中頭（弱點）時留在頭的高度，只退開。
+## 命中的火花放在哪裡：真正碰到身體的地方，往子彈來的那一側退一點。落在畫出來的頭上時退到頭的外緣，不蓋住臉；只有長方形可以判定時，另外不高過肩膀。
 func spark_point(contact: Vector2, travel: Vector2, weak: bool) -> Vector2:
 	if rig == null or creature != null:
 		return contact
@@ -1485,8 +1485,13 @@ func spark_point(contact: Vector2, travel: Vector2, weak: bool) -> Vector2:
 	if hurtbox.outline == null:
 		# 只有長方形可以判定時，子彈會停在離身體還有一段的地方：火花最遠只到身體前緣，不飄在空中。
 		out = minf(out, data.body_size.x * 0.5 + clear)
+	else:
+		var head := rig.contact_part(&"head")
+		var face := head.global_transform * head.get_rect() if head != null else Rect2()
+		if face.has_point(contact):
+			out = maxf(out, ((face.end.x if side > 0.0 else face.position.x) - global_position.x) * side + clear)
 	var at := Vector2(global_position.x + side * out, contact.y)
-	if not weak:
+	if not weak and hurtbox.outline == null:
 		at.y = maxf(at.y, global_position.y - data.body_size.y * SPARK_TOP)
 	return at
 

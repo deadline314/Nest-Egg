@@ -143,12 +143,13 @@ func move_part(part: Hurtbox, offset: Vector2) -> void:
 		part._shape_node.position = offset
 
 
-## 攻擊命中的位置落在哪個部位：依 parts 順序找第一個包含該點（四周放寬 margin，補償子彈有大小）的部位，找不到就是整體。
+## 攻擊命中的位置落在哪個部位：依 parts 順序找第一個包含該點的部位；都沒有才四周放寬 margin 再找一次（補償子彈有大小），還是沒有就是整體。
 func resolve_at(point: Vector2, margin := 3.0) -> Hurtbox:
 	var owner_box := root()
-	for part in owner_box.parts:
-		if part.enabled and part.contains_point(point, margin):
-			return part
+	for room: float in [0.0, margin]:
+		for part in owner_box.parts:
+			if part.enabled and part.contains_point(point, room):
+				return part
 	return owner_box
 
 

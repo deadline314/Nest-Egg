@@ -791,8 +791,10 @@ func hit_pass() -> void:
 			var grip := HitFeedback.melee_grip(target_hurtbox.material_id()) if set_in_use.flows() else {}
 			if not landed_now or first_grip.is_empty():
 				first_grip = grip
-			MeleeFx.hit(contact, direction(def), color_of(def), StringName(str(def["impact_fx"])), heavy, float(grip.get("sparks", 1.0)))
-			HitFeedback.play(HitSurface.of(target_hurtbox, info), contact, Vector2(-host.facing, -0.2), Palette.CYAN, {"weak": info.weak_hit, "quiet_db": MATERIAL_UNDER_MELEE_DB})
+			var struck := target_hurtbox.root().get_parent() as Enemy
+			var shown := struck.spark_point(contact, Vector2(host.facing, 0.0), info.weak_hit) if struck != null else contact
+			MeleeFx.hit(shown, direction(def), color_of(def), StringName(str(def["impact_fx"])), heavy, float(grip.get("sparks", 1.0)))
+			HitFeedback.play(HitSurface.of(target_hurtbox, info), shown, Vector2(-host.facing, -0.2), Palette.CYAN, {"weak": info.weak_hit, "quiet_db": MATERIAL_UNDER_MELEE_DB})
 	if landed_now and not feedback_done:
 		feedback_done = true
 		if host._visual != null:

@@ -148,6 +148,33 @@ func closest_point(point: Vector2, within := INF) -> Vector2:
 	return best
 
 
+## 離 point 最近的是哪一片圖、在那張圖上的哪裡：{node, pixel, color}（color 是那片圖的平均色）；bone 有寫就只找掛在那根骨頭上的。沒有是空的。
+func skin_at(point: Vector2, bone: StringName = &"") -> Dictionary:
+	var nearest: Part
+	var best := INF
+	for part in _parts:
+		if part.node == null or bone != &"" and part.bone != bone or not part.node.is_visible_in_tree():
+			continue
+		for shape in part.world():
+			var away := _gap(shape, point)
+			if away < best:
+				best = away
+				nearest = part
+	if nearest == null:
+		return {}
+	return {"node": nearest.node, "pixel": pixel_at(nearest.node, point), "color": color_of(_source_of(nearest.texture))}
+
+
+## 世界座標的一點在這片圖上的哪個像素；會彎的圖跟著網格現在的樣子換算。
+static func pixel_at(node: CanvasItem, point: Vector2) -> Vector2:
+	var local := node.get_global_transform().affine_inverse() * point
+	var mesh := node as Polygon2D
+	if mesh == null:
+		return local - (node as Sprite2D).offset
+	var at := _bind(mesh, PackedVector2Array([local]), RigPartMesh.drawn_points(mesh))
+	return mesh.uv[int(at[0])] * at[3] + mesh.uv[int(at[1])] * at[4] + mesh.uv[int(at[2])] * (1.0 - at[3] - at[4])
+
+
 ## 一塊凸多邊形（刀刃掃過的三角形、玩家的身體）有沒有碰到身體；回傳碰到的點，沒有就是 INF。
 func contact(shape: PackedVector2Array) -> Vector2:
 	var center := Vector2.ZERO
@@ -235,13 +262,43 @@ static func _segment_enters(shape: PackedVector2Array, from: Vector2, motion: Ve
 			leave_at = minf(leave_at, at)
 		if enter_at > leave_at:
 			return -1.0
-	return enter_at
+	if reach <= 0.0:
+		return enter_at
+	# 上面把尖角往外推會推出去好幾倍遠，只能拿來快速排除。真正碰到的是：邊往外推 reach，每個角一個半徑 reach 的圓，取最早的。
+	if _gap(shape, from) <= reach:
+		return 0.0
+	var first := INF
+	var length := motion.length_squared()
+	for i in shape.size():
+		var a := shape[i - 1]
+		var b := shape[i]
+		var out := (b - a).normalized().orthogonal() * side
+		var speed := out.dot(motion)
+		if speed < 0.0:
+			var at := (reach - out.dot(from - a)) / speed
+			var along := (from + motion * at - a).dot(b - a)
+			if at >= 0.0 and along >= 0.0 and along <= a.distance_squared_to(b):
+				first = minf(first, at)
+		var toward := (from - b).dot(motion)
+		var inside := toward * toward - length * ((from - b).length_squared() - reach * reach)
+		if length > 0.0 and inside >= 0.0 and toward < 0.0:
+			first = minf(first, (-toward - sqrt(inside)) / length)
+	return first if first <= 1.0 else -1.0
+
+
+## 點離一塊凸多邊形多遠；在裡面是 0。
+static func _gap(shape: PackedVector2Array, point: Vector2) -> float:
+	if Geometry2D.is_point_in_polygon(point, shape):
+		return 0.0
+	var gap := INF
+	for i in shape.size():
+		gap = minf(gap, Geometry2D.get_closest_point_to_segment(point, shape[i - 1], shape[i]).distance_to(point))
+	return gap
 
 
 func _read(part: Part) -> bool:
 	var texture: Texture2D = part.node.get(&"texture")
-	var source := (texture as CanvasTexture).diffuse_texture if texture is CanvasTexture else texture
-	var shapes := shapes_of(source.resource_path if source != null else "")
+	var shapes := shapes_of(_source_of(texture))
 	part.texture = texture
 	if shapes.is_empty():
 		return not part.shapes.is_empty()
@@ -267,6 +324,11 @@ func _read(part: Part) -> bool:
 	return true
 
 
+static func _source_of(texture: Texture2D) -> String:
+	var source := (texture as CanvasTexture).diffuse_texture if texture is CanvasTexture else texture
+	return source.resource_path if source != null else ""
+
+
 ## 會彎的圖，邊太長就在中間多放點：膝蓋彎起來往前撐開時，外形才跟得上。
 static func _split_long_edges(shape: PackedVector2Array, limit: float) -> PackedVector2Array:
 	var result := PackedVector2Array()
@@ -280,15 +342,16 @@ static func _split_long_edges(shape: PackedVector2Array, limit: float) -> Packed
 
 
 ## 外形的每個點落在網格的哪個三角形：[頂點 a, b, c, a 的比重, b 的比重]。之後網格怎麼彎，外形就怎麼彎。
-static func _bind(mesh: Polygon2D, shape: PackedVector2Array) -> PackedFloat32Array:
+## corners 是用哪一份頂點去找：貼圖座標（預設），或網格現在的頂點。
+static func _bind(mesh: Polygon2D, shape: PackedVector2Array, corners := mesh.uv) -> PackedFloat32Array:
 	var result := PackedFloat32Array()
 	for point in shape:
 		var best := INF
 		var found := [0, 0, 0, 1.0, 0.0]
 		for triangle: PackedInt32Array in mesh.polygons:
-			var a := mesh.uv[triangle[0]]
-			var b := mesh.uv[triangle[1]]
-			var c := mesh.uv[triangle[2]]
+			var a := corners[triangle[0]]
+			var b := corners[triangle[1]]
+			var c := corners[triangle[2]]
 			var whole := (b - a).cross(c - a)
 			if is_zero_approx(whole):
 				continue
@@ -302,6 +365,12 @@ static func _bind(mesh: Polygon2D, shape: PackedVector2Array) -> PackedFloat32Ar
 					break
 		result.append_array(PackedFloat32Array(found))
 	return result
+
+
+## 一張貼圖的平均色；沒有資料是灰的。
+static func color_of(path: String) -> Color:
+	var entry: Variant = RigLibrary.load_json(SHAPES).get(path.trim_prefix("res://"))
+	return Color.from_string(str((entry as Dictionary).get("color", "")), Color.GRAY) if entry is Dictionary else Color.GRAY
 
 
 ## 一張貼圖的外形（貼圖像素）；沒有資料是空的。

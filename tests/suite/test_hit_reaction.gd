@@ -240,7 +240,7 @@ func _test_reduced_rig_flashes() -> void:
 		# 命中的火花退到子彈來的那一側、不高過肩膀，不蓋住臉；打中頭時留在頭的高度。
 		var face := heavy.global_position - Vector2(0.0, heavy.data.body_size.y * 0.9)
 		var shot := heavy.spark_point(face, Vector2.RIGHT, false)
-		check(shot.x < face.x and shot.y > face.y + 5.0, "body hit sparks stay on the shooter's side and below the face (%s)" % reduced)
+		check(shot.x < face.x and shot.y == face.y, "hit sparks start where the bullet touched him, on the shooter's side (%s)" % reduced)
 		# 高速的子彈：命中點是牠真的碰到身體的地方，火花就在旁邊，不飄在空中。
 		var from := heavy.global_position - Vector2(200.0, heavy.data.body_size.y * 0.6)
 		var entered := heavy.hurtbox.outline.enter(from, Vector2(400.0, 0.0))
