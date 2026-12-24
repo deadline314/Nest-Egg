@@ -695,6 +695,7 @@ func _react(delta: float, input: RigInput) -> void:
 			_idle_pin_w = 1.0
 			_gait_w = 0.0
 	reaction.advance(delta + input.frozen, input, travel, input.frozen > 0.0)
+	reaction.shake_plates(_rig, delta + input.frozen)
 	if not input.staggered and absf(input.velocity.x) > input.run_speed * WALK_AWAY:
 		reaction.walk_away(input)
 

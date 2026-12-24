@@ -2,7 +2,7 @@ class_name HitReactionFilmScenario
 extends ScenarioBase
 ## 中招反應的逐格近照（NE-598）：每個敵人依序被打頭、胸、腿、背後、連續三下，每格存一張。停頓改用格數算，拍得慢也不會跳格。
 ## 用法：godot --fixed-fps 60 res://tools/screenshot.tscn -- --out=<資料夾> --scenario=hit_reaction_film [--enemies=grunt,heavy_gunner] [--cases=head,body] [--legacy]
-## --clip：不存逐格圖，照正常速度演完每一種，配 --write-movie <檔案.avi> 錄成短片。
+## --clip：不存逐格圖，照正常速度演完每一種，配 --write-movie <檔案.avi> 錄成短片；--zoom= 鏡頭拉多近。
 ## --legacy：用原本的反應（新舊對照）。檔名 <敵人>_<情況>_<第幾格>.png；圖拼成一張用 tools/scenarios/hit_reaction_sheet.py。
 
 const LEVEL := "res://tools/dev_jump/heavy_shot_level.tres"
@@ -20,6 +20,8 @@ const CASES := {
 	"body": [[0, 0.62, true, 6.0, 180.0, 0.0]],
 	"leg": [[0, 0.2, true, 6.0, 180.0, 0.0]],
 	"back": [[0, 0.62, false, 6.0, 180.0, 0.0]],
+	"slash": [[0, 0.62, true, 4.5, 180.0, 1.0]],
+	"blocked": [[0, 0.62, true, 4.5, 180.0, 1.0]],
 	"combo": [[0, 0.62, true, 6.0, 180.0, 1.0], [13, 0.62, true, 6.0, 180.0, -1.0], [28, 0.62, true, 7.5, 260.0, 1.0]],
 }
 ## 被霰彈槍重彈轟到貨箱上：從離貨箱這麼遠的地方起飛。
@@ -93,7 +95,7 @@ func _film(id: String, name: String, legacy: bool, clip: bool) -> void:
 		enemy._rig_input.hit_profile = &""
 	_camera.global_position = enemy.global_position + Vector2(26.0 if wall else 6.0, -30.0 - maxf(0.0, enemy.data.body_size.y - 46.0))
 	if clip:
-		_camera.zoom = Vector2.ONE * CLIP_ZOOM
+		_camera.zoom = Vector2.ONE * float(_list("--zoom=", str(CLIP_ZOOM))[0])
 	for i in 20 if clip else 42:
 		await get_tree().process_frame
 	var hits: Array = CASES.get(name, [])
@@ -108,7 +110,7 @@ func _film(id: String, name: String, legacy: bool, clip: bool) -> void:
 			_launch(enemy)
 		for hit: Array in hits:
 			if hit[0] == frame:
-				_strike(enemy, hit)
+				_strike(enemy, hit, name != "blocked")
 		if OS.is_stdout_verbose() or OS.get_cmdline_user_args().has("--trace"):
 			print("TRACE %s f%d stun %.3f t %.1f out %.1f floor %s frozen %s y %.1f" % [name, frame, enemy._stun_left, enemy.rig.animator.reaction._t, enemy.rig.animator.reaction._out, enemy.is_on_floor(), Fx._frozen.has(enemy), enemy.global_position.y])
 		if shots.has(frame) and not clip:
@@ -128,14 +130,14 @@ func _shot() -> Image:
 	return image.get_region(Rect2i(at, size))
 
 
-func _strike(enemy: Enemy, hit: Array) -> void:
+func _strike(enemy: Enemy, hit: Array, pierce: bool) -> void:
 	var way := -float(enemy.facing) * (1.0 if hit[2] else -1.0)
 	var info := DamageInfo.create(1, Combat.Team.PLAYER, &"scenario", Vector2(way * float(hit[4]), -60.0))
 	info.impact = hit[3]
 	info.swing = hit[5]
 	info.ignore_invulnerability = true
 	info.contact_point = enemy.global_position + Vector2(-way * enemy.data.body_size.x * 0.5, -enemy.data.body_size.y * float(hit[1]))
-	info.bypass_guard = true  # 重裝正面有裝甲，不破甲看不到反應
+	info.bypass_guard = pierce  # 重裝正面有裝甲，不破甲看到的是被擋下的樣子
 	enemy.hurtbox.receive(info)
 	Feel.play(&"player_melee_hit", {"targets": [enemy], "dir": Vector2(way, 0.0), "origin": info.contact_point})
 

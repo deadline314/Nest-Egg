@@ -586,7 +586,9 @@ func _drive_rig(delta: float) -> void:
 		return
 	_rig_input.velocity = velocity
 	_rig_input.grounded = is_on_floor() or not data.uses_gravity
-	_rig_input.on_floor = _rig_input.grounded or (rig.animator.reaction.hopping() and not _flight.active)
+	# 站著挨打被頂起兩三像素，腳還算踩著；剛挨打那一格反應還沒開始，看上一格是不是站著。
+	var hopping := rig.animator.reaction.hopping() or (_rig_input.hurt and _rig_input.on_floor and rig.animator.reaction.has_profile())
+	_rig_input.on_floor = _rig_input.grounded or (hopping and not _flight.active)
 	_rig_input.thrown = _flight.pose() != &""
 	_rig_input.facing = facing
 	_rig_input.foot_room = _standing_room(delta)
@@ -1230,13 +1232,9 @@ func _on_damaged(info: DamageInfo) -> void:
 	if rig != null:
 		rig.flash(0.5 if tier == HitTier.LIGHT else 1.0, Color.WHITE, _struck_from(info))
 		rig.set_armor_ratio(health.ratio())
-		_rig_input.hurt = true
+		_feel_hit(info, tier, false)
 		_rig_input.hurt_scale = [LIGHT_HURT_SCALE, FLINCH_HURT_SCALE, STAGGER_HURT_SCALE][tier] * clampf(HURT_POISE / maxf(0.1, data.poise), HURT_LEAST, 1.0)
 		_rig_input.hurt_hold = HURT_HOLD[tier]
-		_rig_input.hurt_swing = info.swing
-		_rig_input.hurt_dir = 1.0 if _hit_from_front(info) else -1.0
-		_rig_input.hit_tier = tier
-		_rig_input.hit_zone = HitReaction.zone_of(info, global_position.y, data.body_size.y)
 	if info.knockback != Vector2.ZERO and data.knockback_scale > 0.0:
 		velocity += info.knockback * data.knockback_scale
 	if not _is_finishable and data.finish_health_ratio > 0.0 and health.current > 0 \
@@ -1454,6 +1452,17 @@ func _on_died(info: DamageInfo) -> void:
 	if _dying:
 		return
 	_dying = true
+## 告訴骨架這一下打在哪裡、從哪邊、多重（NE-598）；只影響畫面。
+func _feel_hit(info: DamageInfo, tier: HitTier, blocked: bool) -> void:
+	_rig_input.hurt = true
+	_rig_input.hurt_swing = info.swing
+	_rig_input.hurt_dir = 1.0 if _hit_from_front(info) else -1.0
+	_rig_input.hit_tier = tier
+	_rig_input.hit_zone = HitReaction.zone_of(info, global_position.y, data.body_size.y)
+	_rig_input.hit_impact = info.get_impact()
+	_rig_input.hit_blocked = blocked
+
+
 	if rig != null and rig.turn != null:  # 倒下的動作不演轉身：轉到一半的就當場接回來
 		rig.turn.finish()
 		rig.turn = null
@@ -1470,6 +1479,8 @@ func _on_died(info: DamageInfo) -> void:
 	var force := _rig_input.death_force
 	# 倒下時順著最後一擊的方向被推走，越重推得越遠（頭目不被推）。
 	if _flight.active:
+	if rig != null and rig.animator.reaction.feels_blocked():
+		_feel_hit(info, HitTier.LIGHT, true)
 		pass  # 被轟飛的照原來的方向繼續飛
 	elif rig == null or info == null or data.knockback_scale <= 0.0:
 		velocity = Vector2.ZERO

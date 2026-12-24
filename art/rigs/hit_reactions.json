@@ -8,6 +8,7 @@
 	},
 	"steps": {
 		"half": [[0, 2, 8, 6], [0, 17, 10, 0]],
+		"brace": [[1, 2, 11, 8], [1, 30, 14, 0]],
 		"two": [[0, 2, 7, 6], [1, 9, 8, 6], [0, 20, 8, 1], [1, 27, 8, 0]],
 		"knee": [[0, 1, 4, 2], [1, 5, 8, 8], [1, 20, 9, 1], [0, 26, 6, 0]]
 	},
@@ -45,13 +46,16 @@
 	"profiles": {
 		"person": {},
 		"heavy": {"upper_only": true, "amount": 1.1, "gun": 0.4, "arms": 0.0},
+		"armored": {"amount": 0.85, "gun": 1.6, "gun_up": 0.65, "arms": 0.0, "recover": 1.5, "feels": 3.0, "blocked": 0.48,
+			"steps": {"light": "", "flinch": "brace", "stagger": "two"},
+			"plates": {"armor_shoulder": 0.3, "armor_shoulder_back": 0.3, "armor_forearm": 0.1}},
 		"machine": {"upper_only": true, "amount": 0.35, "arms": 0.0, "joints": 0.2}
 	},
 	"skins": {
 		"trooper": "person", "trooper_elite": "person", "sweeper": "person", "grenadier": "person", "enforcer": "person",
 		"collector_gunner": "person", "collector_brute": "person", "ch2_escort": "person", "ch2_bill_thrower": "person",
 		"sniper": "person", "slasher": "person", "stalker": "person", "flamer": "person",
-		"heavy_gunner": "heavy", "thorn": "heavy", "yong": "heavy", "atropos": "heavy",
+		"heavy_gunner": "armored", "thorn": "heavy", "yong": "heavy", "atropos": "heavy",
 		"warden": "machine", "janus": "machine", "reclaimer": "machine"
 	}
 }

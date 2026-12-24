@@ -21,8 +21,10 @@ func run() -> void:
 	_test_alternates()
 	_test_ends_where_it_started()
 	_test_heavies_stay()
+	_test_armour_feels_it()
 	_test_falls_back()
 	await _test_frozen()
+	await _test_light_hop()
 
 
 func _test_data() -> void:
@@ -158,7 +160,7 @@ func _test_ends_where_it_started() -> void:
 
 
 func _test_heavies_stay() -> void:
-	for skin: String in ["heavy_gunner", "warden", "thorn"]:
+	for skin: String in ["warden", "thorn"]:
 		var body := _body(skin)
 		var before := _pose(body)
 		_strike(body, &"body", 1.0, 2)
@@ -166,6 +168,43 @@ func _test_heavies_stay() -> void:
 			_tick(body, true)
 		check(not body.rig.animator.reaction.planted() and _difference(before, _pose(body)) > 0.02, "%s reacts with the upper body and does not step back" % skin)
 		_free(body)
+
+
+## 穿重甲的人：一刀（輕擊，沒被打斷）就看得出來，槍口偏、裝甲抖、踏半步站穩；被裝甲擋下只抖一下；抖完零件回原位。
+func _test_armour_feels_it() -> void:
+	var soft := _armoured(1.0, false)
+	var cut := _armoured(4.5, false)
+	var blocked := _armoured(4.5, true)
+	check(cut["gun"] > 0.25 and cut["steps"] == 2, "one cut knocks a heavy's gun aside and makes him step to hold his weight (%.2f, %d steps)" % [cut["gun"], cut["steps"]])
+	check(cut["body"] > soft["body"] * 1.4 and soft["steps"] == 0, "a single bullet moves him less than a cut (%.2f, %.2f)" % [soft["body"], cut["body"]])
+	check(soft["body"] >= blocked["body"] * 0.99, "a bullet that lands never shows less than a cut the armour stops (%.2f, %.2f)" % [soft["body"], blocked["body"]])
+	check(blocked["gun"] > 0.05 and blocked["gun"] < cut["gun"] * 0.75 and blocked["steps"] == 0, "a blocked cut still jolts the gun, but he stays put (%.2f)" % blocked["gun"])
+	for result: Dictionary in [soft, cut, blocked]:
+		check(result["plate"] > 0.1 and result["rest"] < 0.0001, "the shoulder plate rattles and settles exactly where it was (%.2f, %.4f)" % [result["plate"], result["rest"]])
+
+
+func _armoured(impact: float, blocked: bool) -> Dictionary:
+	var body := _body("heavy_gunner")
+	var plate := body.rig.contact_surface(&"armor_shoulder")
+	var home := plate.transform
+	var before := _pose(body)
+	body.input.hit_impact = impact
+	body.input.hit_blocked = blocked
+	_strike(body, &"body", 1.0, 0)
+	var result := {"gun": 0.0, "body": 0.0, "plate": 0.0, "steps": 0}
+	var lifted := false
+	for i in 80:
+		_tick(body, i < 4)
+		var reaction := body.rig.animator.reaction
+		result["gun"] = maxf(result["gun"], absf(reaction.gun()))
+		result["body"] = maxf(result["body"], _difference(before, _pose(body)))
+		result["plate"] = maxf(result["plate"], absf(plate.rotation - home.get_rotation()))
+		var up := maxf(reaction._lift[0], reaction._lift[1]) > 0.05
+		result["steps"] += 1 if up and not lifted else 0
+		lifted = up
+	result["rest"] = plate.position.distance_to(home.origin) + absf(plate.rotation - home.get_rotation())
+	_free(body)
+	return result
 
 
 func _test_falls_back() -> void:
@@ -205,6 +244,37 @@ func _test_frozen() -> void:
 		check(shaken >= 4 and absf(angle_difference(chest, enemy.rig.bone(&"chest").global_rotation)) > 0.03, "%s: the picture already reacts and shakes during the pause (%d frames, chest %.2f)" % [enemy.data.id, shaken, angle_difference(chest, enemy.rig.bone(&"chest").global_rotation)])
 		check(is_equal_approx(enemy._stun_left, stun), "%s: the pause does not use up the stun" % enemy.data.id)
 		Fx.thaw_all()
+		enemy.queue_free()
+		await physics_frames(2)
+	await end_level(level)
+
+
+## 輕擊把人頂起兩三像素：腿不能換成空中的姿勢再換回來。
+func _test_light_hop() -> void:
+	await open_level(10.0)
+	for path: String in [GRUNT_PATH, HEAVY_PATH]:
+		var enemy := spawn(path, 60.0)
+		enemy.data = enemy.data.duplicate()
+		enemy.data.detect_range = 0.0
+		enemy.data.knockback_scale = 1.0
+		enemy.data.move_speed = 0.01
+		enemy.health.setup(999, 0.0)
+		await physics_frames(60)
+		var info := hit(1)
+		info.knockback = Vector2(0.0, -60.0)
+		info.impact = 0.5
+		info.bypass_guard = true
+		enemy.hurtbox.receive(info)
+		var worst := 0.0
+		var before := enemy.rig.bone(&"foot_back").global_position - enemy.global_position
+		var left_floor := false
+		for i in 20:
+			await physics_frames(1)
+			var after := enemy.rig.bone(&"foot_back").global_position - enemy.global_position
+			worst = maxf(worst, before.distance_to(after))
+			before = after
+			left_floor = left_floor or not enemy.is_on_floor()
+		check(left_floor and worst < 1.5, "%s: a light hit that lifts him a little does not swap his legs for a frame (%.2f px)" % [enemy.data.id, worst])
 		enemy.queue_free()
 		await physics_frames(2)
 	await end_level(level)

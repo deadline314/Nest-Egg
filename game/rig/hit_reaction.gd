@@ -10,6 +10,8 @@ extends RefCounted
 ##   poses：「部位.方向」（head／body／leg、front／back）各兩個，連續挨打輪流用。骨頭是弧度（正＝往前彎），hip_x 沿受力方向、hip_y 往下（像素），
 ##          gun 槍口打偏的弧度，arm_front／arm_back 手脫開時 [上臂, 前臂] 的角度，gun_down 單手垂著時槍口朝下的弧度，step 指定腳步。
 ##   profiles：一種人的差異：amount、gun（槍偏多少的比例）、upper_only（只動上半身，不退步）、arms、joints（機械：關節錯位的弧度）；skins 指定外觀用哪一套。
+##             重裝另外有：gun_up 槍往上彈時再乘多少（不蓋住臉）、recover 收回慢幾倍、steps 每一級改用哪種腳步、
+##             feels 力道到多少就算「頓一下」的樣子（人其實沒被打斷）、blocked 被裝甲擋下時的幅度（真的打中不會比這個小）、plates 每片裝甲抖幾弧度。
 ## hit_zone：命中框寫著頭就是頭，不然看命中點在身體的多高。
 ##   parts：零件拼成的敵人（PartCreature）受擊時各關節錯開幾弧度、幾格停下；living 列出活的，其他都是機械。
 ## 沒有登記的外觀、資料壞掉時沒有這一層，動畫器退回原本的胸口後仰。
@@ -34,6 +36,9 @@ const FORGET := 60.0       ## 隔這麼多格沒再挨打，就不管上次用�
 const WHIP := 0.3          ## 手到位之後再晃幾弧度
 const JOINT_BEAT := 2.0    ## 機械的關節每幾格換一邊
 const JOINT_TIME := 16.0
+const PLATE_TIME := 26.0   ## 裝甲抖幾格停下、每幾格一個來回、往受力方向移幾像素
+const PLATE_BEAT := 7.0
+const PLATE_KICK := 1.2
 
 ## 停頓中身體的小抖（骨架像素）；只有畫面。
 var shake := Vector2.ZERO
@@ -51,6 +56,8 @@ var _tier := 0
 var _variant := 0
 var _push := -1.0          ## 骨架空間的受力方向：-1 往後、+1 往前
 var _joints := 0.0
+var _plates: Array = []    ## [零件, 原本的角度, 原本的位置, 抖幾弧度]
+var _plate_t := INF
 var _shake_t := INF
 var _now := PackedFloat32Array()
 var _from := PackedFloat32Array()
@@ -172,6 +179,41 @@ static func _is_number(value: Variant) -> bool:
 	return typeof(value) in [TYPE_INT, TYPE_FLOAT] and is_finite(float(value))
 
 
+## 被裝甲擋下也看得出挨了一下的人。
+func feels_blocked() -> bool:
+	return float(_profile.get("blocked", 0.0)) > 0.0
+
+
+## 裝甲片被打得抖起來，抖完回到原位；掉了的不管。
+func shake_plates(rig: CharacterRig, delta: float) -> void:
+	if is_inf(_plate_t):
+		return
+	if _plates.is_empty():
+		for name: String in _profile["plates"]:
+			var part := rig.contact_surface(StringName(name))
+			if part != null:
+				_plates.append([part, part.rotation, part.position, float(_profile["plates"][name])])
+	_plate_t += delta * FPS
+	var left := maxf(0.0, 1.0 - _plate_t / PLATE_TIME)
+	left *= left
+	for i in _plates.size():
+		var plate: Array = _plates[i]
+		if is_instance_valid(plate[0]):
+			plate[0].rotation = plate[1] + plate[3] * left * sin((_plate_t + i * 1.5) * TAU / PLATE_BEAT)
+			plate[0].position = plate[2] + Vector2(0.0, -PLATE_KICK * left * absf(cos(_plate_t * PI / PLATE_BEAT)))
+	if left <= 0.0:
+		_rest_plates()
+
+
+func _rest_plates() -> void:
+	for plate: Array in _plates:
+		if is_instance_valid(plate[0]):
+			plate[0].rotation = plate[1]
+			plate[0].position = plate[2]
+	_plates.clear()
+	_plate_t = INF
+
+
 func has_profile() -> bool:
 	return _known
 
@@ -214,6 +256,7 @@ func clear() -> void:
 	_now.fill(0.0)
 	drop_feet()
 	_foot.fill(0.0)
+	_rest_plates()
 
 
 ## 腳交還給步態；剩下的位移跟著淡掉。
@@ -243,7 +286,7 @@ func turn_around() -> void:
 
 ## 剛被頂起來一點點：腳還算踩著。
 func hopping() -> bool:
-	return _walks and _air < HOP
+	return (_walks or active()) and _air < HOP
 
 
 ## 剛被打中。ankles 是兩腳現在相對站姿的位置（x 前後、y 抬高），sag 是現在的身體下沉量。
@@ -253,7 +296,11 @@ func begin(input: RigInput, ankles: Array[Vector2], body_sag: float) -> void:
 	_shake_t = 0.0
 	if input.thrown:
 		return
+	if _profile.has("plates"):
+		_plate_t = 0.0
 	var tier := clampi(input.hit_tier, 0, TIERS.size() - 1)
+	if tier == 0 and not input.hit_blocked and input.hit_impact >= float(_profile.get("feels", INF)):
+		tier = 1
 	if active() and tier < _tier and is_inf(_out):
 		return  # 還抱著肚子，輕的一下只多抖幾格
 	var data := RigLibrary.load_json(PATH)
@@ -266,7 +313,8 @@ func begin(input: RigInput, ankles: Array[Vector2], body_sag: float) -> void:
 	_variant = 1 - _variant if again else wanted
 	var pose: Dictionary = list[_variant]
 	var upper_only: bool = _profile.get("upper_only", false)
-	var amount := float(rules["amount"]) * float(_profile.get("amount", 1.0))
+	var blocked := float(_profile.get("blocked", 0.0))
+	var amount := blocked if input.hit_blocked else maxf(float(rules["amount"]) * float(_profile.get("amount", 1.0)), blocked)
 	var leads := {"head": HEAD, "body": CHEST, "leg": HIP_Y}
 	_push = -signf(input.hurt_dir) if input.hurt_dir != 0.0 else -1.0
 	for i in KEYS.size():
@@ -280,6 +328,8 @@ func begin(input: RigInput, ankles: Array[Vector2], body_sag: float) -> void:
 	_peak[HIP_X] *= _push
 	if absf(input.hurt_swing) > 0.25:
 		_peak[GUN] = absf(_peak[GUN]) * signf(input.hurt_swing)  # 槍口跟著刀走
+	if _peak[GUN] < 0.0:
+		_peak[GUN] *= float(_profile.get("gun_up", 1.0))
 	var loose := float(rules["arms"]) * float(_profile.get("arms", 1.0))
 	_peak[ARM_BACK] = minf(1.0, loose)
 	_peak[ARM_FRONT] = minf(1.0, loose) if tier == TIERS.size() - 1 else 0.0
@@ -294,13 +344,15 @@ func begin(input: RigInput, ankles: Array[Vector2], body_sag: float) -> void:
 		_from[i] = _now[i]
 	_joints = float(_profile.get("joints", 0.0)) * float(rules["amount"])
 	_hold = float(timing["rise"]) + float(rules["hold"])
-	_recover = maxf(1.0, float(rules["recover"]))
+	_recover = maxf(1.0, float(rules["recover"]) * float(_profile.get("recover", 1.0)))
 	_over = float(rules["over"])
 	_tier = tier
 	_t = 0.0
 	_out = INF
 	_end = INF
-	var steps: Array = data["steps"].get(str(pose.get("step", rules.get("steps", ""))) if tier > 0 else str(rules.get("steps", "")), [])
+	var own: Dictionary = _profile.get("steps", {})
+	var step_name := str(own.get(TIERS[tier], pose.get("step", rules.get("steps", "")) if tier > 0 else rules.get("steps", "")))
+	var steps: Array = data["steps"].get(step_name, [])
 	if upper_only or steps.is_empty() or not input.on_floor or input.crouching:
 		return
 	if not _walks:
