@@ -9,3 +9,4 @@ display_name = "貼在櫃門上的值班表"
 texture = "res://art/environment/scene_props/common/common__taped_duty_roster.png"
 size = Vector2(10.9, 14.1)
 category = &"scene"
+impacts = PackedStringArray("paper")

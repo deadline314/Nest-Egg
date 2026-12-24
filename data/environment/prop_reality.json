@@ -81,7 +81,9 @@
  "abandoned_factory__power_panel": {
   "m": 1.49,
   "kind": "used",
-  "why": "這一區的配電盤，管線接到牆上"
+  "why": "這一區的配電盤，管線接到牆上",
+  "who": "電工",
+  "use": "保險箱這一間的燈和門鎖"
  },
  "anchor_phone_booth__phone_booth": {
   "m": 2.2,
@@ -268,8 +270,10 @@
  },
  "facility_pipes": {
   "m": 0.45,
-  "kind": "still",
-  "why": "設施的主管線，兩端接進牆"
+  "kind": "reacts",
+  "why": "設施的主管線，兩端接進牆",
+  "who": "蓋倉庫的人",
+  "use": "整條走道的消防水，從這頭接到那頭"
  },
  "common__mark_screen": {
   "m": 1.23,
@@ -520,8 +524,10 @@
  },
  "dock_warehouse__open_container": {
   "m": 2.37,
-  "kind": "still",
-  "why": "正在卸貨的貨櫃"
+  "kind": "reacts",
+  "why": "正在卸貨的貨櫃",
+  "who": "貨主租的，守衛撬開來翻過",
+  "use": "裝整批的貨，門開到人能走進去"
  },
  "dock_warehouse__searchlight_post": {
   "m": 2.11,
@@ -539,8 +545,10 @@
  },
  "sluice_hall__maintenance_locker": {
   "m": 1.67,
-  "kind": "still",
-  "why": "維修工的櫃子"
+  "kind": "reacts",
+  "why": "維修工的櫃子",
+  "who": "搬運工，一人一格",
+  "use": "換衣服、放飯盒，櫃頂跟人差不多高"
  },
  "abandoned_factory__hook_chain": {
   "m": 2.64,
@@ -558,8 +566,10 @@
  },
  "common__taped_duty_roster": {
   "m": 0.41,
-  "kind": "still",
-  "why": "值班表"
+  "kind": "reacts",
+  "why": "值班表",
+  "who": "夜班守衛",
+  "use": "貼在推車旁邊，看今天誰值班"
  },
  "dock_warehouse__float_drum_crate": {
   "m": 0.88,
@@ -1031,7 +1041,9 @@
   "m": 6.0,
   "kind": "moves",
   "why": "碼頭吊貨櫃",
-  "later": true
+  "later": true,
+  "who": "倉庫自己搭的小龍門吊",
+  "use": "把一板貨吊上推車，不是吊貨櫃用的"
  },
  "dock_warehouse__watchdog_dock": {
   "m": 1.76,

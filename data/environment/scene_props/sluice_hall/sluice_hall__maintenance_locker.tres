@@ -9,3 +9,4 @@ display_name = "維修備料櫃"
 texture = "res://art/environment/scene_props/revival_room/revival_room__steel_locker.png"
 size = Vector2(34.5, 57)
 category = &"scene"
+impacts = PackedStringArray("metal", "bell")

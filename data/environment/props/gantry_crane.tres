@@ -16,3 +16,4 @@ light_radius = 60.0
 light_energy = 0.5
 light_offset = Vector2(20, 70)
 category = &"hangar"
+impacts = PackedStringArray("metal", "bell")

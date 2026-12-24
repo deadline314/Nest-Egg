@@ -1069,8 +1069,6 @@ def build_warehouse_full():
     a.prop('dock_warehouse__open_container', 143)
     # 倉庫深處原本只有一個貨櫃：補上倉庫自己的物件（棧板、警示燈、探照燈），都貼地、放在戰鬥落點之外。
     a.prop('dock_warehouse__wrapped_pallets', 153)
-    a.prop('dock_warehouse__rotating_beacon', 166)
-    a.prop('dock_warehouse__searchlight_post', 182)
     # 上層走道：階梯平台通往右側的高處走道
     a.platform(168, 171, 14)
     a.platform(173, 176, 12)
@@ -1647,7 +1645,7 @@ THEMES = {
     'street': ('asphalt', ['shopfront', 'apartment', 'shutter_block'], None, 0.22, 'sky_storm_steel', ['harbor_street', 'neon_market', 'night_harbor', 'pawnshop_front', 'rooftop', 'dawn_noodle_stall', 'door_parts']),
     'booth_alley': ('asphalt', ['shutter_block', 'apartment'], None, 0.22, 'sky_storm_steel', ['anchor_phone_booth', 'rain_chase_alley']),
     'warehouse': ('concrete', ['warehouse'], 'hangar_wall', 0.0, 'sky_storm_steel', ['dock_warehouse', 'abandoned_factory', 'mezzanine', 'sluice_hall', 'door_parts']),
-    'vault': ('concrete', ['warehouse'], 'hangar_wall', 0.0, 'sky_storm_steel', ['dock_warehouse', 'abandoned_factory', 'mezzanine', 'sluice_hall']),
+    'vault': ('concrete', ['warehouse'], 'hangar_wall', 0.0, 'sky_storm_steel', ['dock_warehouse', 'abandoned_factory', 'mezzanine', 'sluice_hall', 'factory_office']),
     'lounge': ('facility_floor', ['facility_wall'], 'lounge_wall', 0.0, 'sky_storm_steel', ['revival_lounge']),   # 牆照過場舞台：暖色木牆（NE-462）
     'prologue': ('prologue_concrete', ['shopfront', 'brick_block'], 'brick', 0.0, 'sky_storm_steel', ['pawnshop_front', 'pawnshop_kitchen', 'harbor_street', 'radio_workbench', 'revival_lounge', 'weapon_racks']),
     'handoff': ('asphalt', ['facility_wall', 'shutter_block'], None, 0.22, 'sky_storm_steel', ['clinic', 'revival_lounge', 'harbor_street', 'handoff']),
@@ -2194,12 +2192,13 @@ def build_warehouse_pair():
     front.prop('dock_warehouse__hoist_chain', 44, y=36)   # 「吊車下」：貨櫃上方垂著的吊鏈
     for x in (88, 140):   # 警示燈只立在會動的東西旁邊（BG-140）：水泵與第一道閘門、第三道閘門；看門狗的狗屋旁另有一盞
         front.prop('dock_warehouse__rotating_beacon', x)
-    for i, x in enumerate((14, 54, 74, 94, 114)):
-        back.prop('dock_warehouse__wrapped_pallets', x, flip=i % 2 == 0)
+    # 倉庫深處（BG-148）：貨板三落各有去處——門口等著送走、剛從橘色貨櫃卸下來、小龍門吊正要吊起來的那一落。
+    for x, flip in ((14, True), (78, False), (86, True)):
+        back.prop('dock_warehouse__wrapped_pallets', x, flip=flip)
+    back.prop('factory_office__wall_safe', 39, y=28, dx=4)   # 劇情說的保險箱：資料盤就在它前面
+    back.prop('forklift', 57, y=48)                             # 停在貨櫃門口前，正在卸貨
     back.prop('dock_warehouse__hoist_chain', 30, y=30)    # 保險箱平台底下
-    back.prop('dock_warehouse__hoist_chain', 88, y=14)    # 上層走道底下，爬上去的路上看得到
-    for x in (12, 76, 97, 120):
-        back.prop('dock_warehouse__rotating_beacon', x)
+    back.prop('dock_warehouse__rotating_beacon', 112, y=48)   # 儲物間的閘門要動之前先亮
     # 倉庫是貨與搬運的地方（BG-124）：牆不再是一整片同樣的板子——高處開氣窗（外面在下雨、會閃電）、沿牆走水管、
     # 立柱漆著淹水刻度；貨靠牆堆（棧板、箱、桶、貨櫃），搬運的設備停在貨旁（手推車、堆高機、吊鉤、門式吊車、輸送帶）。
     # 全部在背景層，不動碰撞與打鬥的動線。
@@ -2225,12 +2224,9 @@ def build_warehouse_pair():
     back.prop('container_back', 100)
     back.prop('crates_stack', 31)
     back.prop('barrels', 36)
-    back.prop('pallet_stack', 108)
-    back.prop('abandoned_factory__broken_conveyor', 21)
     back.prop('gantry_crane', 82)
     back.prop('abandoned_factory__power_panel', 44, support='wall', dy=-15)   # 掛在牆上、手搆得到的高度；站在地上像一扇門（BG-144）
     back.prop('sluice_hall__maintenance_locker', 18)
-    back.prop('abandoned_factory__hook_chain', 70, y=14, support='ceiling')   # 上層走道底下
     # 上層走道與中段平台也是一個畫面寬：各要一件會動、一件碰得到的（避開敵人出生點）
     back.prop('dock_warehouse__wrapped_pallets', 106, y=12)               # 走道東段堆上來的貨
     back.prop('dock_warehouse__wrapped_pallets', 93, y=12, flip=True)
@@ -2240,12 +2236,11 @@ def build_warehouse_pair():
     back.prop('mezzanine__hanging_cables', 112, y=4, support='ceiling')    # 走道兩段之間的缺口上方，不壓到門燈
     back.prop('mezzanine__hanging_cables', 49, y=22, support='ceiling')    # 垂到頭頂，走過會擦到
     front.prop('mezzanine__hanging_cables', 108, y=36, support='ceiling')  # 開關平台頭上，走過會擦到
-    for x in (66, 70, 100, 104):
+    # 管線都接得到東西（BG-148）：上層走道天花板下的消防主管從隔牆一路接到右邊外牆；保險箱旁那個蒸氣閥的管子從地面一路上來。
+    for x in range(58, 122, 4):
         back.prop('facility_pipes', x, y=4)
-    for x in (8, 12, 30, 34, 38, 88, 92):
-        for y in (40, 41):
-            back.prop('pipe_horizontal', x, y=y, support='wall')
-    pipe_ends(back, ((8, 16), (30, 42), (88, 96)), 41)
+    for y in (48, 44, 40, 36, 32):
+        back.prop('pipe_vertical', 32, y=y, dx=5, support='wall')
     front.features.update(vertical='保留水位閘門，通過後爬升至貨道頂部')
     # 補光（NE-462）：四處暗到看不見牆與地形輪廓的地方，各放一盞說得通的燈（燈具照倉庫的燈風格挑：吊燈、日光燈、工作燈、壁燈、警示燈），
     # 亮度和其他燈一樣，不調整區的亮度。前廳第 40 欄的吊燈是壞的（燈風格的壞燈機率），綠色貨櫃上留一盞工人的燈；
@@ -2265,8 +2260,8 @@ def build_warehouse_pair():
     # 保險箱天花板下一盞日光燈、走道後牆三盞壁燈；燈具寫明、不壞不閃（見 Level._lamp_fixture_overrides）。
     # 保險箱平台往上層走道爬的那一段（第 46～66 欄、第 13～28 列）兩邊的燈都照不到，站位與平台邊緣看不見（BG-124）：隔牆兩側的牆上各補一盞。
     CLIMB_LAMP = {'fixture': 'bulkhead_wall', 'glow': 0.8, 'energy': 0.6, 'wall_shadow': False}   # 壓暗；貼著隔牆，不投放大的牆影
-    vault_lamps = {(36, 22): 'tube_batten', (76, 7): 'bulkhead_wall', (97, 7): 'bulkhead_wall', (117, 7): 'bulkhead_wall', (56, 16): CLIMB_LAMP, (62, 15): CLIMB_LAMP,
-                   (107, 9): {'fixture': 'bulkhead_wall', 'glow': 0.8, 'energy': 1.0, 'radius': 0.6, 'wall_shadow': False}}   # 走道西段堆貨處的工作燈：光池縮小，貨的頂面照亮、往下漸暗
+    vault_lamps = {(36, 22): 'tube_batten', (76, 7): 'gooseneck_sign', (97, 7): 'bulkhead_wall', (117, 7): 'bulkhead_wall', (56, 16): CLIMB_LAMP, (62, 15): dict(CLIMB_LAMP, fixture='gooseneck_sign'),
+                   (107, 9): {'fixture': 'gooseneck_sign', 'glow': 0.8, 'energy': 1.0, 'radius': 0.6, 'wall_shadow': False}}   # 走道西段堆貨處的工作燈：光池縮小，貨的頂面照亮、往下漸暗
     for (x, y) in vault_lamps:
         assert back.grid.at(x, y) == '.', f'vault: lamp cell {x},{y} is {back.grid.at(x, y)!r}'
         back.lamp(x, y)
@@ -2303,7 +2298,7 @@ def _vault_cache_puzzle(back):
     back.put(110, 48, '‼')              # 吊在樓板下的貨箱：落地後當墊腳
     back.puzzle_rooms = ['res://data/puzzles/ch1_vault_cache.tres']
     # 樓板正下方原本就有一盞燈（第 106 欄）：寫明燈具、不壞不閃，吊著的貨箱和平台才看得清楚。
-    back.fixed_lamps({(106, 37): 'tube_batten'}, existing=True)
+    back.fixed_lamps({(106, 37): 'tube_batten', (52, 37): 'cage_worklight', (80, 37): 'highbay_pendant'}, existing=True)   # 大廳中段留一盞打不壞的（BG-148）
 
 
 def _v2_route_checks(area):
@@ -2482,7 +2477,7 @@ def main():
     write_level(by_id['street'], scenery_reacts='true')
     write_level(by_id['booth_alley'])
     write_level(by_id['warehouse'], restrained_view_columns='Vector2i(3, 19)', scenery_reacts='true')
-    write_level(by_id['vault'])
+    write_level(by_id['vault'], scenery_reacts='true')
     write_level(by_id['handoff'])
     write_level(by_id['lounge'])
     write_level(by_id['stall'])

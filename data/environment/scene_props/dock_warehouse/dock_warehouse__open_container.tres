@@ -9,3 +9,4 @@ display_name = "開著門的貨櫃"
 texture = "res://art/environment/scene_props/dock_warehouse/dock_warehouse__open_container.png"
 size = Vector2(184.9, 81)
 category = &"scene"
+impacts = PackedStringArray("metal", "bell")
