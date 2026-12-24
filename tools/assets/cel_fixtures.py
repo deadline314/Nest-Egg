@@ -117,22 +117,6 @@ def ladder():
     return s
 
 
-def hint_sign():
-    """提示牌：底座、立柱、有邊框的螢幕。螢幕上的驚嘆號由遊戲用自發光畫。"""
-    s = Sheet(16, 24)
-    s.panel(3, 22, 13, 24, STEEL_DARK, STEEL, INK, ink=0.4, bevel=0.4)       # 底座
-    s.rect(7, 12, 9, 22, INK)                                                 # 立柱
-    s.rect(7.4, 12, 8.6, 22, STEEL_LIGHT)
-    s.rect(7.4, 12, 7.9, 22, STEEL_PALE)
-    s.polygon([(5.5, 22), (7, 19.5), (7, 22)], INK)                           # 斜撐
-    s.polygon([(10.5, 22), (9, 19.5), (9, 22)], INK)
-    s.panel(0.5, 1, 15.5, 12.5, STEEL, STEEL_LIGHT, STEEL_DARK, bevel=0.6)   # 外框
-    s.panel(2, 2.5, 14, 11, SCREEN, SCREEN, SCREEN, ink=0.4, bevel=0.0)      # 螢幕
-    s.rivet(1.4, 1.9)
-    s.rivet(14.6, 1.9)
-    return s
-
-
 def switch_box(on):
     """地面的開關箱：箱體、拉桿（開在左、關在右，和遊戲原本的方向一致）、接進地面的管線。指示燈的位置在箱體正面中央。"""
     s = Sheet(20, 20)
@@ -297,7 +281,6 @@ def power_switch(on):
 FIXTURES = {
     "door_steel": door,
     "ladder_segment": ladder,
-    "hint_sign": hint_sign,
     "switch_box_off": lambda: switch_box(False),
     "switch_box_on": lambda: switch_box(True),
     "breakable_wall": breakable_wall,

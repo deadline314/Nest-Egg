@@ -7,6 +7,8 @@ const PROMPT_RADIUS := 70.0
 
 var data: ShopData
 var cell := Vector2i.ZERO
+## 櫃台的反光畫在哪裡（相對補給點）；關卡依擺設給。
+var mark_at := NpcActor.GLINT_AT
 
 var _player_in_range := false
 var _time := 0.0
@@ -97,7 +99,7 @@ func _on_body_exited(body: Node2D) -> void:
 func _draw() -> void:
 	if data.style == &"counter":
 		# 櫃台／工作檯：場景裡已經有擺設，只畫和其他可用物件一樣的記號。
-		NpcActor.draw_marker(self, _time)
+		NpcActor.draw_marker(self, _time, mark_at)
 		return
 	# 補給櫃：金屬櫃身、發光的螢幕與十字標誌。
 	draw_rect(Rect2(-12, -30, 24, 30), Palette.TERRAIN_FILL)

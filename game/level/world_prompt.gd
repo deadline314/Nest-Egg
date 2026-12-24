@@ -420,15 +420,18 @@ func _draw() -> void:
 		draw_string(_font, origin, segment["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, _font_size, Color(UiStyle.color(&"ink"), _alpha))
 
 
-## 被推開的提示：從文字框下緣拉一條細線到自己原本位置下方的小圓點（物件上方），一眼看出它屬於誰。
+## 被推開的提示：從文字框邊緣拉一條細線到自己原本位置下方的小圓點（物件上方），一眼看出它屬於誰。
 func _draw_leader() -> void:
-	if voice == TextTraffic.Voice.NONE:
-		return  # 跟著主角的讀數（挑戰倒數）不用指回去
+	if voice == TextTraffic.Voice.NONE or voice == TextTraffic.Voice.BOARD:
+		return  # 跟著主角的讀數（挑戰倒數）與教學提示不屬於哪個物件，不用指回去
 	if not _layout_allowed or _alpha <= 0.0 or _nudge.length() < 1.0 or _presentation_blocked():
 		return
 	var nudge := _local_nudge()
-	var from := Vector2(nudge.x, _box.end.y + nudge.y)
 	var to := Vector2(0.0, _box.end.y + LEADER_STEM)
+	# 從文字框離目標最近的邊出發，線才不會橫過自己的字；目標被字蓋住就不畫。
+	var from := to.clamp(_box.position + nudge, _box.end + nudge)
+	if from == to:
+		return
 	var color := Color(UiStyle.color(&"accent"), 0.7 * _alpha)
 	# Clip in the real leader Node's world frame. Frobenius norm bounds a
 	# transformed half-pixel stroke, including nonuniform scale/skew.

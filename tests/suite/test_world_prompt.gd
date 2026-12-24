@@ -19,6 +19,7 @@ func _run_all() -> void:
 	_test_leader_geometry()
 	_test_chapter_one_hint_language()
 	await _test_hint_sign()
+	_test_object_glint()
 	await _test_leader_world_transform()
 	await _test_toast_reading_space()
 	await _test_motion_safety()
@@ -68,19 +69,27 @@ func _test_far_prompt_rests() -> void:
 	await frames(2)
 
 
-## 看板螢幕（NE-390）：離開畫面不重畫。
+## 教學提示只有字（NE-622）：不在街上立一台螢幕，字在站著的人頭頂上面。
 func _test_hint_sign() -> void:
 	var sign := HintSign.new()
 	sign.text = "{jump} 跳躍"
 	runner.add_child(sign)
-	sign.position = Vector2(-9000.0, -9000.0)
 	await frames(2)
-	var gated := false
-	for child in sign.get_children():
-		gated = gated or child is VisibleOnScreenNotifier2D
-	check(gated and not sign.is_processing(), "a hint sign off screen does not redraw its screen")
+	check(sign.get_child_count() == 1 and sign.get_child(0) is WorldPrompt, "a hint is only its text, without a stand")
+	check(sign._prompt.offset.y <= -60.0, "the text of a hint sits above a standing person")
 	sign.queue_free()
 	await frames(1)
+
+
+## 互動點的反光落在它說的那件擺設上（NE-622）。
+func _test_object_glint() -> void:
+	var desk := Rect2(0, 60, 90, 40)
+	var box := Rect2(20, 40, 30, 20)
+	var on_wall := Rect2(200, 10, 80, 50)
+	var props: Array[Rect2] = [desk, box, on_wall]
+	check(NpcActor.mark_point(Vector2(30, 100), props) == box.get_center() - Vector2(30, 100), "the glint picks the box on the desk before the desk")
+	check(NpcActor.mark_point(Vector2(240, 100), props) == on_wall.get_center() - Vector2(240, 100), "the glint rises to a thing on the wall")
+	check(NpcActor.mark_point(Vector2(500, 100), props) == NpcActor.GLINT_AT, "without furniture the glint keeps its usual height")
 
 
 func _test_chapter_one_hint_language() -> void:

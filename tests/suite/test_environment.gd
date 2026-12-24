@@ -1123,10 +1123,10 @@ func _shadow_floor(parent: Node2D, rect: Rect2) -> StaticBody2D:
 	return floor_body
 
 
-## 關卡固定物件的貼圖（BG-21）：七張都讀得到、依世界尺寸縮放或平鋪；缺圖時回傳 null 讓物件退回簡單畫法。
+## 關卡固定物件的貼圖（BG-21）：六張都讀得到、依世界尺寸縮放或平鋪；缺圖時回傳 null 讓物件退回簡單畫法。
 func _test_fixture_art() -> void:
 	FixtureArt.clear_cache()
-	for id: StringName in [&"door_steel", &"ladder_segment", &"hint_sign", &"switch_box_on", &"switch_box_off", &"breakable_wall", &"gate_shutter"]:
+	for id: StringName in [&"door_steel", &"ladder_segment", &"switch_box_on", &"switch_box_off", &"breakable_wall", &"gate_shutter"]:
 		check(FixtureArt.texture(id) != null, "fixture texture loads: " + String(id))
 	var holder := Node2D.new()
 	runner.add_child(holder)

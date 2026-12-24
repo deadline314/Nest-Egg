@@ -922,7 +922,6 @@
   "art/environment/fixtures/breakable_wall.png": {"sha": "6eddb05fd848ba3d", "verdict": "none", "read": "whole"},
   "art/environment/fixtures/door_steel.png": {"sha": "983037c67b266fb4", "verdict": "none", "read": "whole"},
   "art/environment/fixtures/gate_shutter.png": {"sha": "fc5db9c9f9071592", "verdict": "none", "read": "whole"},
-  "art/environment/fixtures/hint_sign.png": {"sha": "85d6551a6128e371", "verdict": "none", "read": "whole"},
   "art/environment/fixtures/ladder_segment.png": {"sha": "1514efe37c9e9480", "verdict": "none", "read": "whole"},
   "art/environment/fixtures/lift_deck.png": {"sha": "60294472bac6febd", "verdict": "none", "read": "whole"},
   "art/environment/fixtures/lift_rail.png": {"sha": "8373209275b8c868", "verdict": "none", "read": "whole"},

@@ -68,6 +68,8 @@ var _background: LevelBackground
 var _scenery_walls: BackWallGeometry
 ## 站在地上的擺設的接地陰影（BG-63）；擺設擺完後一次畫好。
 var _prop_grounding: PropGrounding
+## 地圖上手擺的道具佔的範圍：互動點的反光要落在它說的那件東西上。
+var _prop_rects: Array[Rect2] = []
 var _fog: FogLayer
 ## 這一關的雨（不下雨時是 null）。
 var _rain: RainLayer
@@ -1011,6 +1013,7 @@ func _spawn_props() -> void:
 		# 依劇情旗標換樣子的擺設（NE-240）：地圖的道具項目寫 "react": "<反應 id>"。
 		if entry.has("react"):
 			PropReaction.attach(node, str(entry["react"]), prop.size, bool(placed["flip"]))
+	_prop_rects = taken.duplicate()
 	await _spawn_midground(dirs, entries, taken)
 
 
@@ -1475,6 +1478,7 @@ func _create_prop(spawn: Dictionary) -> Node2D:
 	if resource is NpcData:
 		var npc := NpcActor.new()
 		npc.configure(resource as NpcData, cell)
+		npc.mark_at = NpcActor.mark_point(spawn["position"], _prop_rects)
 		return npc
 	if resource is TrainingData:
 		var station := TrainingStation.new()
@@ -1487,6 +1491,7 @@ func _create_prop(spawn: Dictionary) -> Node2D:
 			push_error("[Level] %s" % problem)
 		var station := ShopStation.new()
 		station.configure(shop, cell)
+		station.mark_at = NpcActor.mark_point(spawn["position"], _prop_rects)
 		return station
 	if resource is CreditPileData:
 		var pile := resource as CreditPileData

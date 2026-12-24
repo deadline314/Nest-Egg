@@ -29,9 +29,16 @@ static var _bubble_shape := PackedVector2Array([
 	Vector2(16, 7), Vector2(14, 9), Vector2(9, 9), Vector2(6, 11),
 	Vector2(6, 9), Vector2(2, 9), Vector2(0, 7),
 ])
-static var _object_marker_shape := PackedVector2Array([
-	Vector2(0, -22), Vector2(5, -17), Vector2(0, -12), Vector2(-5, -17), Vector2(0, -22),
+## 物件上的反光：四個尖角的小光點（單位大小，畫的時候才縮放），離底邊多高、多久亮一次、暗的時候與最亮的時候多大。
+static var _glint_shape := PackedVector2Array([
+	Vector2(0, -1), Vector2(0.14, -0.14), Vector2(1, 0), Vector2(0.14, 0.14),
+	Vector2(0, 1), Vector2(-0.14, 0.14), Vector2(-1, 0), Vector2(-0.14, -0.14),
 ])
+const GLINT_AT := Vector2(0.0, -17.0)
+## 反光最多離互動點多遠：再遠就看不出是同一件事。
+const GLINT_REACH := Vector2(26.0, 72.0)
+const GLINT_SECONDS := 2.6
+const GLINT_SIZE := Vector2(1.6, 4.5)
 ## 其他提示文字要避開的人物範圍的半寬（高度到對話泡泡頂為止）。
 const FIGURE_HALF_WIDTH := 12.0
 const BUBBLE_BOB := 1.5
@@ -43,6 +50,8 @@ const TALK_FLOOR_PROBE := 6.0
 const SILHOUETTE_SCALE := 0.6
 
 var data: NpcData
+## 反光畫在哪裡（相對互動點）；關卡依擺設給。
+var mark_at := GLINT_AT
 var cell := Vector2i.ZERO
 ## 這個人物已經談過幾次。
 var talk_count := 0
@@ -814,14 +823,33 @@ func _draw_bubble() -> void:
 
 
 func _draw_object_marker() -> void:
-	draw_marker(self, _time)
+	draw_marker(self, _time, mark_at)
 
 
-## 可以調查或使用的東西：一個緩緩呼吸的菱形記號（櫃台也用同一個）。
-static func draw_marker(canvas: CanvasItem, time: float) -> void:
-	var glow := Color(UiStyle.color(&"accent"), 0.8 + 0.2 * sin(time * 3.0))
-	canvas.draw_polyline(_object_marker_shape, glow, 1.0)
-	canvas.draw_circle(Vector2(0, -17), 1.2, glow)
+## 互動點說的是哪一件擺設：同一欄裡最小的那一件（桌上的箱子優先於桌子），反光落在它的正中間；沒有擺設就用預設高度。
+static func mark_point(feet: Vector2, props: Array[Rect2]) -> Vector2:
+	var best := Rect2()
+	for rect in props:
+		var middle := feet.y - rect.get_center().y
+		if feet.x < rect.position.x or feet.x > rect.end.x or middle < 0.0 or middle > GLINT_REACH.y:
+			continue
+		if not best.has_area() or rect.get_area() < best.get_area():
+			best = rect
+	if not best.has_area():
+		return GLINT_AT
+	var offset := best.get_center() - feet
+	return Vector2(clampf(offset.x, -GLINT_REACH.x, GLINT_REACH.x), offset.y)
+
+
+## 可以調查或使用的東西：東西上面一小點反光，隔幾秒亮一下（櫃台也用同一個）。亮青色菱形留給敵人的終結技（NE-622）。
+static func draw_marker(canvas: CanvasItem, time: float, center := GLINT_AT) -> void:
+	var beat := 0.5 if Settings.get_reduce_flashes() else pow(0.5 + 0.5 * sin(time * TAU / GLINT_SECONDS), 4.0)
+	var color := UiStyle.color(&"accent").lerp(Color.WHITE, 0.6)
+	var size := lerpf(GLINT_SIZE.x, GLINT_SIZE.y, beat)
+	canvas.draw_texture_rect(LightKit.soft_texture(), Rect2(center - Vector2.ONE * size * 1.8, Vector2.ONE * size * 3.6), false, Color(color, 0.12 + 0.28 * beat))
+	canvas.draw_set_transform(center, 0.0, Vector2.ONE * size)
+	canvas.draw_colored_polygon(_glint_shape, Color(color, 0.55 + 0.45 * beat))
+	canvas.draw_set_transform(Vector2.ZERO)
 
 
 # ---------------------------------------------------------------------------
