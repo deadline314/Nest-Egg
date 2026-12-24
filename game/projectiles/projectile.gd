@@ -311,7 +311,10 @@ func _rests_on(point: Vector2) -> bool:
 	_path_ray.collide_with_areas = true
 	_path_ray.collide_with_bodies = false
 	_path_ray.exclude = []
-	return get_world_2d().direct_space_state.intersect_ray(_path_ray).is_empty()
+	_path_ray.hit_from_inside = true  # 擺設就在敵人身後：子彈已經進了他的範圍，不能停
+	var clear := get_world_2d().direct_space_state.intersect_ray(_path_ray).is_empty()
+	_path_ray.hit_from_inside = false
+	return clear
 
 
 func _on_area_entered(area: Area2D) -> void:

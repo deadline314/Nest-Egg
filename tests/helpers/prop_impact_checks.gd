@@ -299,6 +299,18 @@ static func _check_outline(suite: TestSuite, level: Level) -> void:
 			suite.check(box._marks.size() == 1 and box._prop.to_global(Vector2(box._marks[0].x, box._marks[0].y) * box.data.size).distance_to(spot) < 3.0, "and its mark is where the crosshair is")
 		bullet.free()
 		box._prop.free()
+	var behind := Hurtbox.new()
+	level.add_child(behind)
+	behind.global_position = at + Vector2(20.0, 20.0)
+	behind.setup(Combat.Team.ENEMY, null, Vector2(60.0, 60.0))
+	var shot := Projectile.new()
+	level.add_child(shot)
+	shot.activate(spec, at + Vector2(-60.0, 20.0), Vector2.RIGHT, Combat.Team.PLAYER)
+	level.player.aim_point = behind.global_position
+	await suite.physics_frames(1)
+	suite.check(not shot._rests_on(behind.global_position), "a bullet never stops on scenery that an enemy is standing in front of")
+	shot.free()
+	behind.free()
 
 
 ## NE-662：櫃子打久了才慢慢倒、旁邊是牆就不倒；招牌先掉一邊掛著，再打才落地；都不震畫面，存檔後還是倒著。
