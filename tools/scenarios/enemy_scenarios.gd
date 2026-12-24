@@ -23,6 +23,7 @@ const SCENARIOS := {
 	"near_foreground": "res://tools/scenarios/near_foreground_scenario.gd",
 	"sky_behind": "res://tools/scenarios/sky_behind_scenario.gd",
 	"color_script": "res://tools/scenarios/color_script_scenario.gd",
+	"opening_film": "res://tools/scenarios/opening_film_scenario.gd",
 	"gameplay_colors": "res://tools/scenarios/gameplay_colors_scenario.gd",
 	"key_light_readability": "res://tools/scenarios/key_light_readability_scenario.gd",
 	"story_props": "res://tools/scenarios/story_props_scenario.gd",
