@@ -1109,6 +1109,12 @@ func reset_active_presentation(reason: StringName = &"leave") -> void:
 	presentation_reset.emit(reason)
 
 
+## 說話的東西壞了：還沒說完的通訊直接收掉（見 DialogueLayer.cut_radio）。
+func cut_radio() -> void:
+	if is_instance_valid(_layer):
+		_layer.cut_radio()
+
+
 ## 播放場景。once = true 時同一輪只播一次。回傳是否有開始（或排入佇列）。
 ## 登記或清除氣泡宿主（Level 進入關卡時登記自己的 MapBubbles；宿主離開場景樹時自動清除）。
 func set_bubble_host(host: MapBubbles) -> void:

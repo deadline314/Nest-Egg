@@ -202,6 +202,14 @@ func cancel_radio() -> void:
 		_radio_slide.kill()
 
 
+## 說話的東西壞了：還沒說完的通訊直接收掉，等它說完的照常收到結束。要按確認的不收。
+func cut_radio() -> void:
+	for i in _radio_queue.size():
+		if _radio_queue.is_empty() or _front_freezes():
+			return
+		_finish_radio_entry()
+
+
 func _show_line() -> void:
 	var line := _cinematic_lines[_cinematic_index]
 	_name.text = _reading_title if not _reading_title.is_empty() else str(line["name"])

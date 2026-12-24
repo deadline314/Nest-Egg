@@ -41,6 +41,8 @@ const STEP_DOWN_TIME := 0.4
 const STEP_REST := 0.15
 const WALK_SPEED := 62.0
 const STOOL_AT := -66.0
+## 扯掉通訊器時被甩下來的初速：落在他面前的橫桿外面。
+const SHAKE_OFF := Vector2(360.0, -150.0)
 ## 玻璃裂開之後，他縮起來，機器自己趕。
 const HURRY := 1.35
 ## 第一輪放慢，讓人看完整套；被打斷過一次的那一步，下一次走到時手停在半空這麼久。
@@ -697,9 +699,18 @@ func _tear_comm() -> void:
 	_burst_at(gantry.comm_point())
 	Feel.shake_strength(4.0, 0.25)
 	stuck_on = &""
+	if _steps.is_occupied():
+		_shake_off(_target())
+	Story.cut_radio()
 	_steps.stop()
 	finish_phase(COMM_EVENT)
 	_save_progress("comm_flag", true)
+
+
+## 扯掉的那一下門架猛地一抽，把站在頂上的人甩到他面前的地上：接下來要看他拍玻璃，不能擋在中間。
+func _shake_off(player: Player) -> void:
+	player.velocity = Vector2(facing * SHAKE_OFF.x, SHAKE_OFF.y)
+	gantry.shake = 1.4
 
 
 func _call_backup() -> void:
@@ -749,7 +760,7 @@ func beat_point(what: StringName) -> Vector2:
 		&"hatch":
 			return gantry.global_position + gantry.mirror(JanusGantry.HATCH_AT + Vector2(0.0, 14.0))
 		&"seat":
-			return gantry.global_position + gantry.mirror(JanusGantry.WINDOW_AT + Vector2(0.0, 6.0))
+			return gantry.global_position + gantry.mirror(JanusGantry.WINDOW_AT + Vector2(0.0, 34.0))  # 底下留出字幕的位置，不然字幕會被底盤擠到旁邊
 		&"comm":
 			return gantry.comm_point() + Vector2(0.0, 14.0)
 	return Vector2.INF

@@ -115,6 +115,10 @@ static func _forget(suite: EnemySuiteBase) -> void:
 	suite.check(await _until(suite, func() -> bool: return boss.gantry.comm_gone, 180), "holding on at the top tears the comms off")
 	PadInput.release(&"interact")
 	suite.check(boss.phase == JanusBoss.CLOSING and GameState.has_flag(&"ch3_janus_comm_broken"), "that starts the last stage and is kept")
+	var front := boss.facing
+	await _until(suite, func() -> bool: return player.is_on_floor(), 120)
+	var aside := (player.global_position.x - boss.global_position.x) * front
+	suite.check(aside > 60.0, "the jerk throws her down in front of the gate, not between the viewer and the man behind the glass (%.0f)" % aside)
 	await close(suite)
 
 

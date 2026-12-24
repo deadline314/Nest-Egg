@@ -85,6 +85,8 @@ static func _check_dismissible_radio(s: TestSuite, layer: DialogueLayer, lines: 
 		and layer._radio_queue.front()["id"] == &"other", "skipping a notice finishes it once and preserves the next transmission")
 	_send_action(&"pause")
 	s.check(finished == [&"notice"] and layer._radio_active and not layer._radio_continue.visible, "ordinary transmissions ignore the notice shortcut")
+	layer.cut_radio()
+	s.check(finished == [&"notice", &"other"] and layer._radio_queue.is_empty() and not layer._radio_active, "cutting a transmission short still finishes it once")
 	layer.cancel_radio()
 	var safe := {"mode": "radio", "dismissible": true}
 	s.check(Story._can_dismiss_radio(safe) and not Story._can_dismiss_radio({"mode": "radio", "dismissible": "true"}),
