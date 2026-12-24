@@ -298,7 +298,7 @@ func step(delta: float, context: Dictionary) -> Dictionary:
 		"head_cover": clampf(float(_hands_out.get(HEAD_COVER_CHANNEL, 0.0)), 0.0, 1.0)}
 
 
-## 從 section（beat／fidget）的 vocab 依權重挑一個這個姿勢能用的手勢並開始播放；連續兩次盡量不同。回傳有沒有開始。
+## 從 section（beat／fidget）的 vocab 依權重挑一個這個姿勢能用的手勢並開始播放；說話的手勢盡量不連續重複，小動作一定不連續重複（除非只有一個能用）。回傳有沒有開始。
 func _play(player: NpcGesture, section: String, posture: StringName, carry: Dictionary) -> bool:
 	var cfg := _section(section)
 	var vocab: Variant = cfg.get("vocab", {})
@@ -307,6 +307,7 @@ func _play(player: NpcGesture, section: String, posture: StringName, carry: Dict
 	var names: Array[StringName] = []
 	var weights: Array[float] = []
 	var total := 0.0
+	var again := 0.35 if section == "beat" else 0.00001
 	for key: Variant in (vocab as Dictionary).keys():
 		var gesture_name := StringName(str(key))
 		var def := _gesture_def(gesture_name)
@@ -314,7 +315,7 @@ func _play(player: NpcGesture, section: String, posture: StringName, carry: Dict
 		if def.is_empty() or typeof(weight) not in [TYPE_INT, TYPE_FLOAT] or float(weight) <= 0.0 or not _allows(def, posture) \
 				or (_close and bool(def.get("far", false))):
 			continue
-		var w := float(weight) * (0.35 if gesture_name == _last_gesture and (vocab as Dictionary).size() > 1 else 1.0)
+		var w := float(weight) * (again if gesture_name == _last_gesture and (vocab as Dictionary).size() > 1 else 1.0)
 		names.append(gesture_name)
 		weights.append(w)
 		total += w
@@ -407,6 +408,12 @@ func follow_pose(pose: Dictionary, delta: float) -> void:
 func release_cue() -> void:
 	if cue_active():
 		_hands.release()
+
+
+## 不管是自己的小動作還是指定的手勢，都在 within 秒內放下，接著幾秒也不會自己再做（選單：玩家一操作就讓開）。
+func drop(within: float) -> void:
+	_hands.release(within)
+	_fidget_next = maxf(_fidget_next, _time + 4.0)
 
 
 ## 正在播放指定的手勢（過場指定、走近反應、聽到聲響）：NPC 動畫器會先把工作循環淡出，手不會同時做兩件事。

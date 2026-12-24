@@ -86,8 +86,11 @@ func past_stroke() -> bool:
 
 
 ## 提早收回（例如說話結束）：從目前的樣子緩緩回到原位（用 retract 的秒數），不跳格；已在收回就不動。
-func release() -> void:
-	if _t < 0.0 or _released or (not _hold_until_release and _t >= _t_wind + _t_prep + _t_stroke + _t_hold):
+## within 大於 0 是「立刻放下」：不管做到哪裡，都在這幾秒內回到原位（玩家一操作就要讓開）。
+func release(within := 0.0) -> void:
+	if _t < 0.0 or (_released and (within <= 0.0 or within >= _t_prep)):
+		return
+	if within <= 0.0 and not _hold_until_release and _t >= _t_wind + _t_prep + _t_stroke + _t_hold:
 		return
 	_carry = _last_out.duplicate()
 	_carry_v = _last_v.duplicate()
@@ -99,7 +102,7 @@ func release() -> void:
 	_wiggle = []
 	_t = 0.0
 	_t_wind = 0.0
-	_t_prep = _t_retract
+	_t_prep = within if within > 0.0 else _t_retract
 	_t_stroke = 0.0
 	_t_hold = 0.0
 	_t_retract = 0.01

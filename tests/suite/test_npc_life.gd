@@ -18,6 +18,7 @@ func run() -> void:
 	_test_gesture_phases()
 	_test_gesture_bad_data()
 	_test_listen_and_fidget()
+	_test_fidgets_vary_and_drop()
 	_test_personality()
 	await _test_talk_is_not_a_loop()
 
@@ -343,6 +344,33 @@ func _test_listen_and_fidget() -> void:
 		for i in int(30.0 / DT):
 			talker.step(DT, {"posture": &"stand", "talking": true})
 		check(talker.fidgets == 0 and talker.beats >= 8, "%s gestures instead of fidgeting while talking (%d beats)" % [skin, talker.beats])
+
+
+## 選單的小動作（NE-665）：不連續做同一個；玩家一操作就在 0.2 秒內放下，途中不跳。
+func _test_fidgets_vary_and_drop() -> void:
+	var life := NpcLife.new()
+	life.setup("rin", _defaults(), _motion_life("rin"), _gestures())
+	var seen: Array[StringName] = []
+	var count := 0
+	for i in int(400.0 / DT):
+		life.step(DT, {"posture": &"stand"})
+		if life.fidgets > count:
+			count = life.fidgets
+			seen.append(life._last_gesture)
+	var twice := range(1, seen.size()).any(func(i: int) -> bool: return seen[i] == seen[i - 1])
+	check(seen.size() > 20 and not twice, "her small actions never repeat back to back (%s)" % [seen])
+	for wanted: StringName in [&"stretch", &"hair_sweep", &"wrist_turn", &"weapon_check"]:
+		check(seen.has(wanted), "%s comes round" % wanted)
+	for i in int(40.0 / DT):
+		life.step(DT, {"posture": &"stand"})
+		if life._hands.active():
+			break
+	for i in int(0.5 / DT):
+		life.step(DT, {"posture": &"stand"})
+	life.drop(0.18)
+	for i in ceili(0.2 / DT):
+		life.step(DT, {"posture": &"stand"})
+	check(not life._hands.active(), "a key press puts her hands down at once")
 
 
 ## 個性：同樣說 30 秒話，每個角色挑的手勢組合與次數不同。

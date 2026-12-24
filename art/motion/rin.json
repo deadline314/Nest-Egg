@@ -434,9 +434,11 @@
     "every": [6.0, 11.0],
     "vocab": {
      "hair_sweep": 2,
-     "think": 2,
-     "adjust_collar": 1,
-     "stretch_back": 0.6
+     "wrist_turn": 2,
+     "weapon_check": 1.5,
+     "stretch": 1.2,
+     "think": 1,
+     "adjust_collar": 1
     }
    }
   }

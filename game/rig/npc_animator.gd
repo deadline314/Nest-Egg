@@ -442,6 +442,12 @@ func release_gesture() -> void:
 		_life.release_cue()
 
 
+## 手上的動作立刻放下（選單裡玩家一操作就呼叫）；小動作也算。
+func drop_gesture(within := 0.18) -> void:
+	if _life != null:
+		_life.drop(within)
+
+
 ## 用走的最快多快（骨架自己的像素／秒）；再快就要用跑的。
 func walk_speed() -> float:
 	return float(_walk.tune["fastest"]) * _leg_length
