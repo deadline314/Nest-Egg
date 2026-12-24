@@ -63,11 +63,11 @@ static func report(host: Node, creature_id: String, state: StringName) -> String
 	return "%-14s 最低腳掌 %.1f～%.1f  |  %s" % [state, lowest.x, lowest.y, "、".join(parts)]
 
 
-## 每個腳掌零件的底緣（每一欄最低的不透明像素，貼圖座標）。
-static func _paw_edges(creature: PartCreature) -> Dictionary:
+## 每個腳掌零件的底緣（每一欄最低的不透明像素，貼圖座標）；suffix 換成空字串就量全部零件。
+static func _paw_edges(creature: PartCreature, suffix := "paw") -> Dictionary:
 	var edges: Dictionary = {}
 	for name in creature.part_names():
-		if not name.ends_with("paw"):
+		if not name.ends_with(suffix):
 			continue
 		var joint := creature.joint_of(name)
 		var sprite := joint.get_child(0) as Sprite2D if joint != null and joint.get_child_count() > 0 else null
@@ -82,9 +82,10 @@ static func _paw_edges(creature: PartCreature) -> Dictionary:
 		if image.is_compressed():
 			image.decompress()
 		var points := PackedVector2Array()
-		for x in image.get_width():
+		var wide := image.get_width() / sprite.hframes  # 翻身圖一列有好幾格，只看現在這一格
+		for x in wide:
 			for y in range(image.get_height() - 1, -1, -1):
-				if image.get_pixel(x, y).a > 0.5:
+				if image.get_pixel(x + wide * sprite.frame, y).a > 0.5:
 					points.append(Vector2(x + 0.5, y + 1.0))
 					break
 		edges[sprite] = points
@@ -98,3 +99,13 @@ static func _lift(creature: PartCreature, sprite: Sprite2D, points: PackedVector
 	for point in points:
 		bottom = maxf(bottom, (to_creature * (point + sprite.offset)).y)
 	return -bottom
+
+
+## 整隻現在最低的地方離地多高（正＝離地）：躺著、翻身的時候用。
+static func lowest_now(creature: PartCreature) -> float:
+	var edges := _paw_edges(creature, "")
+	var low := INF
+	for sprite: Sprite2D in edges:
+		if sprite.is_visible_in_tree():
+			low = minf(low, _lift(creature, sprite, edges[sprite]))
+	return low

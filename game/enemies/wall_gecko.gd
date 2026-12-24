@@ -18,9 +18,11 @@ const ROLL_SPEED := 9.0
 ## 肚子朝上時左右晃多少（弧度）、翻回來時頭比身體早轉多少、身體彈起多高。
 const ROCK := 0.24
 const TWIST := 1.0
-const ROLL_HOP := 3.0
+const ROLL_HOP := 1.5
 ## 圖上的腳底離貼著的表面還差多少。
 const SEAT := 2.2
+## 躺著時背比肚子厚，往上抬這麼多，背才貼在地上而不是陷進去。
+const LIE := 2.4
 const CORPSE_LIES := 1.1
 
 var _surface := SurfaceWalker.new()
@@ -254,10 +256,11 @@ func _drive_creature(delta: float) -> void:
 	if fsm.is_in(&"flipped") and not _dying:
 		creature.roll += ROCK * sin(fsm.time_in_state * 6.0) * (1.0 - smoothstep(0.0, 0.12, righting))
 	creature.roll_twist = TWIST * sin(PI * righting)
+	var lying := _roll / PI * (1.0 - turned) if _dying or fsm.is_in(&"flipped") else 0.0
 	var angle := (_surface.angle() if _attached else 0.0) + _spin
 	var params := _body_kick_params()
 	creature.extra_rotation = angle * float(facing) + float(params[1])
-	creature.extra_position = params[0] + Vector2(0.0, SEAT - ROLL_HOP * sin(PI * turned)).rotated(angle * float(facing))
+	creature.extra_position = params[0] + Vector2(0.0, SEAT - LIE * lying - ROLL_HOP * sin(PI * turned)).rotated(angle * float(facing))
 	creature.extra_scale = params[2]
 	if fsm.is_in(&"windup"):
 		creature.extra_position -= Vector2.RIGHT.rotated(angle) * float(facing) * WINDUP_PULL * telegraph_progress()

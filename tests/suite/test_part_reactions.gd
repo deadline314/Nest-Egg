@@ -832,10 +832,12 @@ func _test_mimic_jams() -> void:
 
 ## 在天花板上被打到鬆手：掉到地上、肚子朝上躺著，之後翻回來照常爬。
 func _test_gecko_falls() -> void:
+	const PoseReport := preload("res://tools/creature_pose_report.gd")
 	await open_level(4.0)
 	var gecko := spawn("res://data/enemies/wall_gecko.tres", 38.0, FLOOR_Y - 5.0)
 	gecko.health.setup(50, 0.0)
 	await physics_frames(20)
+	var stands := PoseReport.lowest_now(gecko.creature)
 	gecko.global_position.y -= 70.0
 	(gecko.get("_surface") as SurfaceWalker).normal = Vector2.DOWN
 	_hit_part(gecko, &"body", 2)
@@ -845,6 +847,15 @@ func _test_gecko_falls() -> void:
 	await physics_frames(60)
 	check(absf(gecko.creature.roll - PI) < 0.4 and absf(wrapf(gecko.creature.extra_rotation, -PI, PI)) < 0.2, "belly up, rolled about its spine and not the picture turned (%.2f, %.2f)" % [gecko.creature.roll, gecko.creature.extra_rotation])
 	check(gecko.creature.joint_of("leg_near_front").scale.y < 0.0, "its legs point up")
+	var off := Vector2(INF, -INF)
+	for i in 120:
+		if not gecko.fsm.is_in(&"flipped"):
+			break
+		if i % 4 == 0:
+			var gap := PoseReport.lowest_now(gecko.creature) - stands
+			off = Vector2(minf(off.x, gap), maxf(off.y, gap))
+		await physics_frames(1)
+	check(off.x > -2.0 and off.y < 3.0, "on its back and rolling over it stays on the floor, not in it (%.1f to %.1f px)" % [off.x, off.y])
 	check(await wait_state(gecko, &"patrol", 120), "it gets back on its feet")
 	await physics_frames(30)
 	check(gecko.creature.roll == 0.0 and gecko.creature.joint_of("leg_near_front").scale.y > 0.0 and gecko.contact.active, "and crawls on as before")
