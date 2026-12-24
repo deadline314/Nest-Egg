@@ -27,6 +27,10 @@ on:
         description: 每段錄影的秒數（1～60）
         type: string
         default: "5"
+      renders:
+        description: 由 tools/remote_run.py 填；手動觸發時留空
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -39,42 +43,34 @@ env:
   GODOT_VERSION: "4.7.2-stable"
 
 jobs:
+  # 在網頁上手動觸發時，把一行一組的文字整理成清單。tools/remote_run.py 直接給清單，不用多排一次隊。
   plan:
+    if: inputs.renders == '' && (inputs.shots != '' || inputs.movie != '')
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
       renders: ${{ steps.plan.outputs.renders }}
     steps:
-      - name: Check the inputs and list the pictures
+      - name: List the pictures
         id: plan
         env:
-          SUITES: ${{ inputs.suites }}
           SHOTS: ${{ inputs.shots }}
           MOVIE: ${{ inputs.movie }}
-          SECONDS_WANTED: ${{ inputs.seconds }}
         run: |
           python3 - <<'PY'
-          import json, os, re, shlex, sys
-          suites = os.environ["SUITES"].strip()
-          if suites and not re.fullmatch(r"[A-Za-z0-9_]+(,[A-Za-z0-9_]+)*", suites):
-              sys.exit("suites must be suite names separated by commas")
-          if not re.fullmatch(r"[1-9]|[1-5][0-9]|60", os.environ["SECONDS_WANTED"].strip()):
-              sys.exit("seconds must be a whole number from 1 to 60")
+          import json, os, shlex
           renders = []
           for kind, text in (("shot", os.environ["SHOTS"]), ("movie", os.environ["MOVIE"])):
               lines = [line.strip() for line in text.splitlines() if line.strip()]
               for number, line in enumerate(lines, 1):
                   shlex.split(line)  # 引號沒有成對時在這裡就停下來
                   renders.append({"name": f"{kind}-{number}", "kind": kind, "args": line})
-          if not suites and not renders:
-              sys.exit("nothing to do: give suites, shots or movie")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
               output.write("renders=" + json.dumps(renders) + "\n")
           PY
 
   tests:
     if: inputs.suites != ''
-    needs: plan
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -132,6 +128,7 @@ jobs:
           LOG_DIR: ${{ runner.temp }}/test-logs
         run: |
           set -o pipefail
+          [[ "$SUITES" =~ ^[A-Za-z0-9_]+(,[A-Za-z0-9_]+)*$ ]] || { echo "::error::suites must be suite names separated by commas"; exit 1; }
           mkdir -p "$LOG_DIR"
           status=0
           tools/run_tests_parallel.sh --only="$SUITES" 2>&1 | tee "$LOG_DIR/summary.log" || status=$?
@@ -153,16 +150,17 @@ jobs:
           retention-days: 3
 
   render:
-    if: needs.plan.outputs.renders != '[]'
+    # plan 被略過（清單已經給了）時照樣要跑；plan 失敗就不跑。
+    if: ${{ !cancelled() && (inputs.renders != '' || needs.plan.result == 'success') }}
     needs: plan
-    name: ${{ matrix.render.name }}
+    name: ${{ matrix.render.name || 'render' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     strategy:
       fail-fast: false
       max-parallel: 8
       matrix:
-        render: ${{ fromJSON(needs.plan.outputs.renders) }}
+        render: ${{ fromJSON(inputs.renders || needs.plan.outputs.renders) }}
     steps:
       - *checkout
       - *restore-engine
@@ -190,6 +188,7 @@ jobs:
           XDG_DATA_HOME: ${{ runner.temp }}/user-data
         run: |
           set -o pipefail
+          [[ "$SECONDS_WANTED" =~ ^([1-9]|[1-5][0-9]|60)$ ]] || { echo "::error::seconds must be a whole number from 1 to 60"; exit 1; }
           mkdir -p "$OUT" "$XDG_DATA_HOME"
           log="$OUT/godot.log"
           VK_DRIVER_FILES="$(ls /usr/share/vulkan/icd.d/lvp_icd*.json | head -1)"

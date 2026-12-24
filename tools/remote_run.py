@@ -67,10 +67,11 @@ def parse(arguments: list[str]) -> dict:
             raise RemoteRunError("tests 後面要接套件名稱，用逗號分隔，例如 tests MeleeSuite,NpcSuite")
         inputs = {"suites": suites}
     else:
-        lines = [shlex.join(group) for group in groups if group]
-        if not lines:
+        renders = [{"name": f"{kind}-{number}", "kind": kind, "args": shlex.join(group)}
+                   for number, group in enumerate(filter(None, groups), 1)]
+        if not renders:
             raise RemoteRunError(f"{kind} 後面要接截圖工具的參數，例如 {kind} --scenario=hud")
-        inputs = {"shots" if kind == "shot" else "movie": "\n".join(lines), "seconds": options["seconds"]}
+        inputs = {"renders": json.dumps(renders), "seconds": options["seconds"]}
     return {"inputs": inputs, "out": options["out"]}
 
 
@@ -117,7 +118,7 @@ def wait_for(run_id: str) -> dict:
             continue
         for job in state["jobs"]:
             now = job["conclusion"] or job["status"]
-            if seen.get(job["name"]) != now:
+            if now != "skipped" and seen.get(job["name"]) != now:
                 seen[job["name"]] = now
                 print(f"  {job['name']}: {now}{duration(job)}", flush=True)
         if state["status"] == "completed":

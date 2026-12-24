@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """tools/remote_run.py 與 remote-run.yml 的自檢（不連網路）：python tools/test_remote_run.py"""
+import json
 import re
 import shlex
 import tempfile
@@ -16,9 +17,12 @@ class RemoteRunTest(unittest.TestCase):
         self.assertEqual(remote_run.parse(["tests", "A,B"])["inputs"], {"suites": "A,B"})
         shot = remote_run.parse(["shot", "--scenario=place:x y", "--size=1920x1080", "--", "--scenario=hud", "--out=D:/x"])
         self.assertEqual(shot["out"], "D:/x")
-        lines = shot["inputs"]["shots"].splitlines()
-        self.assertEqual([shlex.split(line) for line in lines], [["--scenario=place:x y", "--size=1920x1080"], ["--scenario=hud"]])
-        self.assertEqual(remote_run.parse(["movie", "--scenario=hud", "--seconds=8"])["inputs"], {"movie": "--scenario=hud", "seconds": "8"})
+        renders = json.loads(shot["inputs"]["renders"])
+        self.assertEqual([entry["name"] for entry in renders], ["shot-1", "shot-2"])
+        self.assertEqual([shlex.split(entry["args"]) for entry in renders], [["--scenario=place:x y", "--size=1920x1080"], ["--scenario=hud"]])
+        movie = remote_run.parse(["movie", "--scenario=hud", "--seconds=8"])["inputs"]
+        self.assertEqual(movie["seconds"], "8")
+        self.assertEqual(json.loads(movie["renders"]), [{"name": "movie-1", "kind": "movie", "args": "--scenario=hud"}])
         for wrong in ([], ["push"], ["tests"], ["tests", "A;B"], ["shot"], ["movie", "--scenario=a", "--seconds=90"], ["shot", "--out", "x"]):
             with self.assertRaises(remote_run.RemoteRunError):
                 remote_run.parse(wrong)
