@@ -68,11 +68,13 @@ func follow(from: Vector2, charge: float) -> void:
 func show_sweep() -> void:
 	_sweep = 0.0
 	_pluck = 1.0
+	z_index = WorldLayers.IN_THE_DARK
 
 
 func stow() -> void:
 	active = false
 	_sweep = -1.0
+	z_index = WorldLayers.ABOVE_CHARACTERS
 	nail.stow()
 	queue_redraw()
 

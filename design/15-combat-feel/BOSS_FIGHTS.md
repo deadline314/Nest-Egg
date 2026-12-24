@@ -156,8 +156,9 @@
   | `face` | `[秒, player／away／keep／subject]`；`subject` 是 `toward` 的東西 |
   | `camera` | `[秒, 看誰, 倍率]`，最後一筆一定是 `rin`。看的對象是 `rin`、`boss` 或頭目自己取的名字，`boss+can` 是兩個的中間 |
   | `cues` | `[秒, 名稱]`，場上跟著發生的事 |
+  | `dark` | `[秒, 多黑（0～1）, 淡入幾秒]`：整個場景蓋成黑的，只剩畫在 `WorldLayers.IN_THE_DARK` 的東西（眼睛、線）；演完一定亮回來 |
 
-  頭目的程式只要覆寫兩個函式：`beat_point(名稱)` 回傳鏡頭要看的東西在哪裡；`_beat_cue(名稱, 直接到最後)` 做那件事，第二個參數是真的時不要播動畫與聲音，直接變成演完的樣子。看門狗是範例；看畫面用 `--scenario=watchdog_beats --every=0.2`，加 `--again` 看短版、`--skip=1` 看跳過。
+  頭目的程式只要覆寫兩個函式：`beat_point(名稱)` 回傳鏡頭要看的東西在哪裡；`_beat_cue(名稱, 直接到最後)` 做那件事，第二個參數是真的時不要播動畫與聲音，直接變成演完的樣子。演的時候血條和名字先淡掉，演完淡回來。不走 `finish_phase` 停頓的頭目（棘、裁）自己呼叫 `act_out_phase()`，回傳假就照原本的方式換階段。看門狗是範例；看畫面用 `--scenario=watchdog_beats`、`thorn_beats`、`atropos_beats`，加 `--every=0.2` 存圖、加 `--again` 看短版、`--skip=1` 看跳過。
 - 提示由角色開口（NE-485）：階段的 `enter_scene`、`environment.scene`（第一次被環境機關打倒）、`environment.crash_scene`（第一次撞暈）填故事場景 id，有填就播那段場景（說話者在地圖上用氣泡、不在用通訊框，不鎖操作，整輪只講一次），沒填用對應的 `enter_toast`／`toast`／`crash_toast` 提示條。
 - `leash.front`：身體中心到最前端（口鼻）的距離，撲咬停下時最前端剛好在黃黑線上；沒寫用身體寬度的一半。
 - `leash.runup`：待機時離鍊子盡頭至少留多少助跑距離。沒留的話牠會慢慢走到盡頭，撲不出去，玩家就等不到「撲咬、扯回、露出背部」。

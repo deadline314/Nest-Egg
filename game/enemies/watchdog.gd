@@ -1253,6 +1253,8 @@ func _on_beat_ended(told: Dictionary) -> void:
 	_roam_x = global_position.x  # 先站著聽，不馬上走開
 	_roam_wait = ROAM_PAUSE.y
 	_eye_shut = false
+	if _eye != null:
+		_eye.z_index = WorldLayers.CHARACTERS_TOP
 	for lamp in _lamps:
 		lamp.visible = false
 
@@ -1267,6 +1269,7 @@ func _beat_cue(cue: StringName, settled: bool) -> void:
 			_eye_shut = false
 			if not settled:
 				_lamps_lit[0] = true
+				_eye.z_index = WorldLayers.IN_THE_DARK
 				Sfx.play(&"switch", -6.0, 0.0, 0, 0.6)
 		&"lamp_small_out", &"lamp_eye_out":
 			_lamps_lit[0 if cue == &"lamp_small_out" else 1] = false
@@ -1330,6 +1333,7 @@ func _show_lamps(delta: float) -> void:
 			_lamps.append(_new_lamp())
 		var lamp := _lamps[i]
 		lamp.visible = true
+		lamp.z_index = WorldLayers.IN_THE_DARK if phase == LOOSE else WorldLayers.CHARACTERS_TOP
 		lamp.global_position = head.to_global(LAMPS[i])
 		# 滅之前先閃一下：亮度往下掉，中間抖。
 		lamp.modulate.a = 1.0 if _lamps_lit[i] else maxf(0.0, lamp.modulate.a - delta * 3.2 * randf_range(0.0, 2.0))

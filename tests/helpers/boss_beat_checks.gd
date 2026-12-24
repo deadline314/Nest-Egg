@@ -45,7 +45,7 @@ static func _data(suite: EnemySuiteBase) -> void:
 				suite.check(bank.has(row[1]), "%s uses a sound that exists: %s" % [file, row[1]])
 	var good := {"length": 3.0, "short": 2.2, "first": "bite", "camera": [[0.0, "boss", 1.0], [2.5, "rin", 1.0]]}
 	suite.check(BossBeat.beat_problem(good, [&"bite"]) == "", "the smallest beat is a camera and a first move")
-	for change: Array in [["length", 9.0], ["first", "bark"], ["camera", [[0.0, "boss", 1.0]]], ["slow", 0.5], ["cues", [[0.5]]], ["lights", [[0.5, "no_such_light", 0.2]]]]:
+	for change: Array in [["length", 9.0], ["first", "bark"], ["camera", [[0.0, "boss", 1.0]]], ["slow", 0.5], ["cues", [[0.5]]], ["dark", [[0.5, 2.0, 0.2]]]]:
 		var bad := good.duplicate(true)
 		bad[change[0]] = change[1]
 		suite.check(BossBeat.beat_problem(bad, [&"bite"]).contains(change[0]), "a wrong %s is named" % change[0])
