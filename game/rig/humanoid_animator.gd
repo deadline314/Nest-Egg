@@ -678,7 +678,7 @@ func foot_contact_depth(foot: StringName) -> float:
 		return -INF
 	if _dash_sole.is_empty():
 		# 走路時腳跟會抬起來、腳尖還踩著：量鞋底最低的地方，不是腳踝
-		return _global_pos[foot].y - _ground_y + (_slow.sole_drop(_global_angle[foot], _leg_length, -_ground_y) if _slow != null and _slow_w > 0.0 else 0.0)
+		return _global_pos[foot].y - _ground_y + _sole_drop(_global_angle[foot])
 	return _global_pos[foot].y + _painted_sole_offset(_global_angle[foot]) - _dash_floor
 
 
@@ -1141,6 +1141,8 @@ func _step_legs(stage_grounded: bool) -> void:
 			angles[i] *= gait
 		reach = lerpf(float((_motion["idle"] as Dictionary)["pin_reach"]), reach, gait)
 		floor_sag *= gait
+	if not _gait_on:
+		floor_sag += _land_airborne_feet(offsets, angles) * planted * planted * planted  # 腿漸漸交還給站姿，落下的量要收得更快，鞋底才不會陷進地面
 	# 只在移動時落腳的角色，起停時骨盆也要一起淡入淡出，鞋底才不會短暫陷入地面。
 	var blend_shift := not bool(_motion["grounding"])
 	var drop_offsets: Array[Vector2] = []
@@ -1161,6 +1163,23 @@ func _step_legs(stage_grounded: bool) -> void:
 			_ground_shift = shift
 			_rig.bone(&"hip").position.y += change
 			_forward_kinematics()
+
+
+## 騰空那一刻停下：比較低的那隻鞋底馬上踩到地，不會懸著慢慢落下。
+## 回傳要落下多少；骨盆跟著降一樣多，整個人一起落地，膝蓋才不會一格內伸直。
+func _land_airborne_feet(offsets: Array[Vector2], angles: Array[float]) -> float:
+	var gap := INF
+	for i in offsets.size():
+		gap = minf(gap, offsets[i].y - _sole_drop(angles[i]))
+	gap = maxf(0.0, gap)
+	for i in offsets.size():
+		offsets[i].y -= gap
+	return gap
+
+
+## 腳掌轉了 angle 時鞋底最低處比放平時低多少；沒有走路步態的時候當成平的。
+func _sole_drop(angle: float) -> float:
+	return _slow.sole_drop(angle, _leg_length, -_ground_y) if _slow != null and _slow_w > 0.0 else 0.0
 
 
 ## 待機時第 i 隻腳相對髖關節的目標（x 前後、y 抬高）；收窄站距時一隻腳先踏、另一隻再踏。
@@ -1719,9 +1738,9 @@ func _fit_duty(duty: float, _speed_x: float) -> float:
 	return duty
 
 
-## 跑步騰空：兩隻腳都在往前擺，本來就沒有腳踩地（停步收腳的那幾格也算）。
+## 跑步騰空：兩隻腳都在往前擺，本來就沒有腳踩地。只有還在跑的時候算，停步那幾格腳要落地。
 func in_flight() -> bool:
-	return _gait_w > 0.0 and _has_grounded_gait() and not _was_stance[0] and not _was_stance[1]
+	return _gait_on and _has_grounded_gait() and not _was_stance[0] and not _was_stance[1]
 
 
 ## 子類別自己有走路步態（過場的人）就不用這裡的。
