@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ThrowableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/throwable_data.gd" id="1_throwable"]
+
+[resource]
+script = ExtResource("1_throwable")
+id = &"ch1_recorder"
+display_name = "錄音機"
+look = 4
+hint = "{interact} 收起錄音機"
+localized_hints = Dictionary[String, String]({"en": "{interact} Take the recorder back", "ja": "{interact} ラジカセをしまう"})
+size = Vector2(22, 9)
+color = Color(0.78, 0.12, 0.11, 1)
+throw_speed = 380.0
+gravity = 760.0
+lift_time = 0.16
+carry_speed_scale = 0.95
+bounce = 0.2
+damage = 0
+knockback = 40.0
+impact = 0.0

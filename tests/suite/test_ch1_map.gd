@@ -615,7 +615,8 @@ func _test_street_residents() -> void:
 	for npc: NpcData in people.values():
 		check(npc.kind == NpcData.Kind.PERSON and npc.speaker != "", "%s is a person who can speak in bubbles" % npc.id)
 		var no_flag := func(_flag: StringName) -> bool: return false
-		var route_open := func(flag: StringName) -> bool: return flag == &"ch1_street_route_open"
+		# 撿走錄音機的人才聽到原本那句；沒撿的人，她會提還在棚子上的錄音機（NE-612）。
+		var route_open := func(flag: StringName) -> bool: return flag in [&"ch1_street_route_open", &"ch1_recorder_taken"]
 		var first := npc.pick_talk(0, seen, 0, no_flag)
 		var again := npc.pick_talk(1, seen, 0, no_flag)
 		var died := npc.pick_talk(1, seen, 1, no_flag)
@@ -626,6 +627,9 @@ func _test_street_residents() -> void:
 		for talk in npc.talks:
 			check(str(Story._scenes.get(String(talk.scene), {}).get("mode", "")) in ["dialogue", "animated"] and not Story._scenes[String(talk.scene)].has("set_flags"),
 					"%s: %s is a plain talk that writes no story flag" % [npc.id, talk.scene])
+	var flyer: NpcData = people.get(&"ch1_street_flyer")
+	var left := flyer.pick_talk(1, seen, 0, func(flag: StringName) -> bool: return flag == &"ch1_street_route_open")
+	check(flyer.talks[left].scene == &"ch1_t_rec_flyer_never", "she mentions the recorder nobody picked up")
 	var chatter := &"ch1_b_street_chatter"
 	check(Array(_datas["street"].story_triggers).has(String(chatter)) and str(Story._scenes[String(chatter)].get("mode", "")) == "bubbles", "walking past the pair plays their chatter as map bubbles")
 	for line: Dictionary in Story._scenes[String(chatter)]["lines"]:

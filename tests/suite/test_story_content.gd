@@ -177,7 +177,9 @@ func _test_scene_shapes() -> void:
 			"cinematic":
 				check(lines.size() >= 3 and lines.size() <= 6, "a cinematic has three to six lines: %s (%d)" % [id, lines.size()])
 			"dialogue":
-				check(lines.size() >= 3 and lines.size() <= 8, "a conversation has three to eight lines: %s (%d)" % [id, lines.size()])
+				# 錄音機那一圈（NE-612）的對話被玩家的動作隔開：翻面、倒帶、選完，各講一兩句就輪到手上的事。
+				var least := 1 if id.begins_with("ch1_t_rec_") else 3
+				check(lines.size() >= least and lines.size() <= 8, "a conversation has three to eight lines: %s (%d)" % [id, lines.size()])
 		for entry: Variant in lines:
 			check(Story.speaker_ids().has(str((entry as Dictionary).get("speaker", ""))), "scene %s uses a defined speaker" % id)
 			check(not str((entry as Dictionary).get("text", "")).strip_edges().is_empty(), "scene %s has no empty line" % id)

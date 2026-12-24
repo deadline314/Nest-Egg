@@ -20,6 +20,8 @@ var _notes: Dictionary[Button, String] = {}
 var _safe_rect := Rect2()
 ## 用哪一個候選（每 4 個一組：右上、左上、右下、左下；第一組原本寬度，之後是較窄的寬度，NE-492）：由播放器挑不蓋住演員的那個。
 var corner := 0
+## 放在畫面上方正中間：兩個人站在左右、中間是空牆的時候（選擇步驟寫 "middle": true）。
+var middle := false
 ## 較窄的寬度（0＝照原本的規則）。
 var width_override := 0.0
 ## 原本寬度時的大小（候選的基準，換成較窄寬度時不變）。
@@ -141,6 +143,9 @@ func _fit() -> void:
 		_base_size = _panel_size
 	size = _panel_size
 	var rects := candidate_rects()
+	if middle:
+		position = Vector2(roundf(_safe_rect.get_center().x - _panel_size.x * 0.5), rects[0].position.y)
+		return
 	position = rects[clampi(corner, 0, rects.size() - 1)].position
 
 

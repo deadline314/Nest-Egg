@@ -293,7 +293,7 @@
   ],
   "props": [
     {"id": "harbor_street__chained_stall", "x": 14, "ground": false, "y": 51, "dy": 0.0},
-    {"id": "harbor_street__restore_queue_sign", "x": 28, "ground": false, "y": 51, "dy": 0.0},
+    {"id": "harbor_street__restore_queue_sign", "x": 23, "ground": false, "y": 51, "dy": 0.0},
     {"id": "harbor_street__fish_cart_street", "x": 39, "ground": false, "y": 51, "dy": 0.0},
     {"id": "harbor_street__pole_wire_knot", "x": 54, "ground": false, "y": 51, "dy": 0.0},
     {"id": "harbor_street__rebirth_billboard", "x": 102, "ground": false, "y": 31, "dy": 0.0},

@@ -1,0 +1,30 @@
+{
+ "_doc": "第一章的紅色錄音機（NE-612，design/27-one-loop 第 7 節）。座標是世界像素；玩法在 game/level/recorder_loop.gd 與 game/props/recorder_counter.gd。",
+ "chapter": "ch1_kasa",
+ "street": {
+  "level": "ch1_street", "shelf": [1550, 480], "floor_y": 512, "near": 250, "bump": 16, "wait": 3.0,
+  "props": [
+   {"prop": "pawnshop_front/pawnshop_front__crate_pile", "x": 1552, "scale": 1.0}
+  ],
+  "lit": {"at": [1552, 452], "radius": 110, "energy": 1.0, "prop": "pawnshop_front/pawnshop_front__hanging_bulb", "top": 438}, "sheltering": {"npc": "ch1_street_worker", "x": 1522}
+ },
+ "shop": {
+  "level": "ch1_pawnshop", "keeper": "ch1_old_k", "keeper_x": 836, "stand": [922, 946],
+  "at": [880, 302], "camera": [884, 282], "zoom": 2.5, "near_camera": [884, 297], "near_zoom": 4.0
+ },
+ "warehouse": {
+  "level": "ch1_warehouse", "floor_y": 784, "guard_x": 616, "desk_x": 640, "recorder_y": 751,
+  "props": [{"prop": "pawnshop_front/pawnshop_front__crate_pile", "x": 640, "scale": 1.0}],
+  "bowl": [290, 736], "hears": 170
+ },
+ "pawn_credits": 80,
+ "cover": {"zh": "爸爸的。紅色不要按，會蓋掉。", "ja": "パパの。赤は押さないで。消えちゃう。", "en": "DAD'S. DON'T PRESS RED. IT ERASES."},
+ "prompts": {
+  "place": {"zh": "{interact} 給老K看錄音機", "ja": "{interact} 老Kにラジカセを見せる", "en": "{interact} Show Old K the recorder"},
+  "turn": {"zh": "{interact} 翻到背面", "ja": "{interact} 裏返す", "en": "{interact} Turn it over"},
+  "light": {"zh": "把燈放低", "ja": "ランプを下げる", "en": "Lower the lamp"},
+  "rewind": {"zh": "按住 {interact} 倒帶", "ja": "{interact} 長押しで巻き戻す", "en": "Hold {interact} to rewind"},
+  "play": {"zh": "{interact} 播放", "ja": "{interact} 再生", "en": "{interact} Play"},
+  "take_out": {"zh": "{move_down}＋{interact} 拿出錄音機", "ja": "{move_down}＋{interact} ラジカセを出す", "en": "{move_down} + {interact} Take out the recorder"}
+ }
+}

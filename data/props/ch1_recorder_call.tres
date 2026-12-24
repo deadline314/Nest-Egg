@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="DecoyRadioData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/decoy_radio_data.gd" id="1_radio"]
+
+[resource]
+script = ExtResource("1_radio")
+id = &"ch1_recorder_call"
+display_name = "錄音機"
+lure_radius = 240.0
+lure_height = 96.0
+play_seconds = 6.0
+linger_seconds = 2.5

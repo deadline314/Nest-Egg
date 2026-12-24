@@ -1425,6 +1425,7 @@ func _do_choice(step: Dictionary) -> void:
 		return
 	_chosen = -1
 	_choice = ChoicePanel.new(str(step.get("text", "請選擇接下來的行動。")), Story.language)
+	_choice.middle = step.get("middle", false) == true
 	_choice.z_index = EFFECT_Z + 20
 	_root.add_child(_choice)
 	for i in _choice_options.size():

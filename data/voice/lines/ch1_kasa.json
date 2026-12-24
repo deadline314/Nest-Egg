@@ -602,6 +602,94 @@
   "ch1_p_k_after": [
    ["ch1_p_k_after_01","飯在廚房，從旁邊那扇門進去就是了。妳吃完再上屋頂喔。","飯は台所だ、横の戸から入れ。食ってから屋上に行くんだぞ。","Food's in the kitchen, through that side door. Eat before you go up on the roof.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"像吩咐家裡人"}]
   ],
+  "ch1_t_rec_counter": [
+   ["ch1_t_rec_counter_01","這個哪裡撿的？","どこで拾った？","Where'd you find this?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch1_t_rec_counter_02","街上。收帳的撞到棚子，它就掉下來了。","通りで。取り立て屋が屋台にぶつかって、落ちてきた。","On the street. A debt collector hit the stall, and it fell off.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_t_rec_counter_03","燈拿過來一點。……天線斷掉了，裡面沒有壞喔。","明かりをもう少しこっちへ。……アンテナは折れてるが、中は無事だぞ。","Bring the lamp closer. ...The antenna's snapped, but the inside's fine.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch1_t_rec_hand_flyer": [
+   ["ch1_t_rec_hand_flyer_01","這個字跟傳單背面的一樣。","この字、ビラの裏のと同じだ。","Same writing as the back of that flyer.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
+   ["ch1_t_rec_hand_flyer_02","那就是她兒子寫的啊，他寫字都會寫到格子外面。","そりゃあそこの坊主の字だ。いつも枠からはみ出す。","Then it's her boy's. He never keeps his letters inside the lines.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
+  ],
+  "ch1_t_rec_hand": [
+   ["ch1_t_rec_hand_01","這是誰家小孩寫的？","どこの子の字？","Whose kid wrote this?",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"question"}],
+   ["ch1_t_rec_hand_02","發傳單那個太太的兒子啦，他在我門口也寫過。","ビラ配りの奥さんとこの坊主だ。うちの戸にも書いていきやがった。","The flyer lady's boy. He's written on my door, too.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
+  ],
+  "ch1_t_rec_rewind": [
+   ["ch1_t_rec_rewind_01","帶子轉到底了，先倒回去喔。","テープが終わっとる。巻き戻してみろ。","Tape's run out. Wind it back first.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch1_t_rec_after": [
+   ["ch1_t_rec_after_01","後面沒有了。","ここで終わってる。","That's all there is.",{"emotion":"tease","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_t_rec_after_02","妳是不敢吃紅蘿蔔喔。","お前はにんじんだな。","With you, it's carrots.",{"emotion":"tease","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_t_rec_after_03","又沒有人問你。","誰も聞いてない。","Nobody asked you.",{"emotion":"tease","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch1_t_rec_return": [
+   ["ch1_t_rec_return_01","我拿去還她。","返してくる。","I'll take it back to her.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_t_rec_return_02","天線我接好了。棚子那邊會漏水，叫她放裡面一點喔。","アンテナはつないどいた。あの屋台は雨が漏る。もっと奥に置けと言っとけ。","I fixed the antenna. That stall leaks, so tell her to set it farther in.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch1_t_rec_pawn": [
+   ["ch1_t_rec_pawn_01","這台可以當多少？","これ、いくらになる？","What'll you give me for it?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch1_t_rec_pawn_02","人家的東西，我就先收著喔。錢妳拿去，她來拿的時候我不會跟她收。","人様のもんだ、預かっとくぞ。金は持ってけ。持ち主が来ても、金は取らん。","It's somebody else's, so I'll just hold on to it. Take the money. I won't charge her when she comes for it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch1_t_rec_keep": [
+   ["ch1_t_rec_keep_01","我先借用一下。","ちょっと借りる。","I'm borrowing it for a bit.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_t_rec_keep_02","妳有跟人家講嗎？","持ち主には言ったのか？","Did you tell her that?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch1_t_rec_keep_03","……我等一下遇到再講。","……会ったら言う。","...I'll tell her when I see her.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch1_t_rec_flyer_return": [
+   ["ch1_t_rec_flyer_return_01","這台怎麼會在妳那裡？收帳的一來我就先跑了，來不及拿。","それ、なんであんたが？　取り立て屋が来たから、持ってくる暇がなかったの。","How'd you end up with that? The collectors showed up, and I ran before I could grab it.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_t_rec_flyer_return_02","剛剛有人撞到棚子，它摔下來了。天線是老K接的。","さっき人が屋台にぶつかって、落ちたの。アンテナは老Kが直した。","Somebody hit the stall, and it fell. Old K fixed the antenna.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_t_rec_flyer_return_03","裡面那段還在嗎？我兒子每天都問他爸一樣的問題，答錯了就洗掉重錄。","中の録音、残ってる？　息子が毎日、父親に同じことを聞くの。間違えたら消して、また録るのよ。","Is the recording still there? My son asks his dad the same thing every day. If he gets it wrong, he erases it and starts over.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_t_rec_flyer_return_04","有答對過嗎？","当たったことあるの？","Has he ever gotten it right?",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch1_t_rec_flyer_return_05","有啊，上禮拜對了一次，他高興到半夜都不睡覺。","あるよ。先週一回だけ。あの子、嬉しくて夜中まで寝なかった。","Once, last week. My son was so happy he stayed up half the night.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch1_t_rec_flyer_soup": [
+   ["ch1_t_rec_flyer_soup_01","發完這疊就有湯了，我要拿去倉庫給我先生喝。","これを配り終わったらスープがもらえるの。倉庫にいる旦那に持ってく。","Once I hand these out, I get my soup. I'm taking it to my husband at the warehouse.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_t_rec_flyer_soup_02","他們會讓妳進去？","中に入れてくれるの？","They let you in?",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch1_t_rec_flyer_soup_03","後門那個人很愛吃麵啊。外面一敲碗他就跑出去，我湯都送完了，他還在加辣椒。","裏口の人、麺が大好きでね。外でお椀を叩く音がすると、すぐ飛び出してくの。私がスープを届け終わっても、まだ唐辛子をかけてる。","The man on the back door loves his noodles. Somebody taps a bowl outside, and off he runs. I'm done dropping off the soup, and he's still adding chili.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch1_t_rec_flyer_pawned": [
+   ["ch1_t_rec_flyer_pawned_01","妳有看到一台錄音機嗎？我放在上面那個棚子，剛剛去拿就不見了。","ラジカセ見なかった？　上の屋台に置いといたのに、取りに行ったらなくて。","Have you seen a cassette player? I left it at the stall up there. I went back, and it's gone.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_t_rec_flyer_pawned_02","……妳去巢蛋當舖問問看。","……巣卵質店で聞いてみて。","...Try asking at the Nest Egg.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_t_rec_flyer_pawned_03","當舖？我又沒有拿去當。","質屋？　質に入れた覚えはないけど。","The pawnshop? I never pawned it.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch1_t_rec_shelf_empty": [
+   ["ch1_t_rec_shelf_empty_01","剛剛那台呢？","さっきのは？","Where'd it go?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch1_t_rec_shelf_empty_02","倉庫的人進來躲雨，說晚上顧門很無聊，我就借他聽一晚喔。","倉庫のやつが雨宿りに来てな。夜の番は退屈だと言うから、一晩貸してやった。","A fellow from the warehouse came in out of the rain. Said the night shift gets dull, so I lent it to him till morning.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch1_t_rec_flyer_kept": [
+   ["ch1_t_rec_flyer_kept_01","妳有看到一台錄音機嗎？背面有我兒子寫的字。","ラジカセ見なかった？　裏に息子の字が書いてあるの。","Have you seen a cassette player? It's got my son's writing on the back.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_t_rec_flyer_kept_02","……什麼顏色的？","……何色の？","...What color was it?",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch1_t_rec_flyer_kept_03","紅的啊。算了，我再去上面找一次。","赤いの。……いいや、もう一回上を見てくる。","Red. Never mind, I'll go look up there again.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch1_t_rec_ledger_return": [
+   ["ch1_t_rec_ledger_return_01","錄音機一台　凜拿去還　天線接好，沒收錢","ラジカセ一台　凛が返しに行った　アンテナ修理、代金なし","Cassette player ×1. Rin took it back. Antenna fixed, no charge.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch1_t_rec_ledger_pawn": [
+   ["ch1_t_rec_ledger_pawn_01","錄音機一台　凜拿來的　給她 80，等人家來拿","ラジカセ一台　凛が持ってきた　80渡した、持ち主待ち","Cassette player ×1. Brought in by Rin. Gave her 80. Waiting for the owner.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch1_t_rec_ledger_keep": [
+   ["ch1_t_rec_ledger_keep_01","錄音機一台　凜帶走了　天線還沒接","ラジカセ一台　凛が持っていった　アンテナはまだ","Cassette player ×1. Rin took it with her. Antenna still broken.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch1_t_rec_flyer_never": [
+   ["ch1_t_rec_flyer_never_01","我的錄音機還在上面那個棚子，等那些人走了我再去拿。","私のラジカセ、まだ上の屋台なの。あの連中がいなくなったら取りに行く。","My cassette player's still at the stall up there. I'll get it once those men are gone.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch1_t_rec_pickup": [
+   ["ch1_t_rec_pickup_01","還在轉欸。","まだ回ってる。","It's still running.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch1_b_rec_tape": [
+   ["ch1_b_rec_tape_01","爸，我最不敢吃的是什麼？","パパ、ぼくが一番苦手な食べ物、なに？","Dad, what food do I hate the most?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch1_b_rec_tape_02","這個喔……你等一下，我想一下。","それはな……ちょっと待って、今考えるから。","Oh, that's... Hang on, let me think.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch1_b_rec_decoy": [
+   ["ch1_b_rec_decoy_01","爸，我最不敢吃的是什麼？","パパ、ぼくが一番苦手な食べ物、なに？","Dad, what food do I hate the most?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+  ],
+  "ch1_b_rec_stall_lit": [
+   ["ch1_b_rec_stall_lit_01","這首我會唱。妳轉大聲一點，雨吵死了。","この歌、知ってる。もうちょっと大きくして。雨がうるさくてさ。","I know this one. Turn it up a little, the rain's so loud.",{"emotion":"neutral","intensity":2,"volume":"shout","pace":"normal","contour":"statement"}]
+  ],
+  "ch1_b_rec_guard": [
+   ["ch1_b_rec_guard_01","所以他到底不敢吃什麼啊？怎麼沒有錄完。","で、結局なにが苦手なんだよ。なんで途中で終わってんだ。","So what is it he hates? Why does it just stop there?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
   "ch1_hub_brief": [
    ["ch1_hub_brief_01","又怎麼啦？禮拜天我不去，妳問幾次都一樣。","今度は何？日曜は行かないよ。何回聞いても同じ。","What now? I'm not coming Sunday. Ask all you like.",{"emotion":"tease","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"揮手趕人"}]
   ],

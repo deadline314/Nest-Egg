@@ -721,5 +721,15 @@
    "display_name": "Ward Safekeeping List",
    "description": "The ward's list of things left in its care. The first few rows have been rubbed out."
   }
+ },
+ "ch1_recorder": {
+  "ja": {
+   "display_name": "落ちたラジカセ",
+   "description": "アンテナが折れている。テープはまだ回っている。裏に粘着テープが貼ってある。"
+  },
+  "en": {
+   "display_name": "Dropped Cassette Player",
+   "description": "The antenna's snapped. The tape is still turning. There's a strip of tape on the back."
+  }
  }
 }

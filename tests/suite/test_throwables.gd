@@ -53,6 +53,8 @@ func _test_pickup_prompt_target() -> void:
 	await _press(&"interact")
 	await _clear_notice()
 	check(level.player.carry.held == other and not near._prompt._player_near(), "the real interact key picks the advertised object and suppresses other pickup invitations")
+	check(not other._prompt._player_near(), "the drop hint waits while she is still being shown how to throw")
+	await _finish_throw_hint()
 	check(other._prompt._player_near() and other._prompt.text == "{interact} 放下", "the held object offers the drop action")
 	await end_level(level)
 
@@ -68,6 +70,12 @@ func _wait_for_prompt_frame() -> void:
 func _clear_notice() -> void:
 	level.hud._dismiss_toast(level.hud.toast_banner.shown_text())
 	await _wait_for_prompt_frame()
+	await _wait_for_prompt_frame()
+
+
+## 「往準星丟出」說完以後才提示放下（NE-612）。
+func _finish_throw_hint() -> void:
+	level.player.carry._phase_t = PlayerCarry.HINT_SECONDS + 0.1
 	await _wait_for_prompt_frame()
 
 
@@ -127,6 +135,8 @@ func _test_drop_near_vehicle() -> void:
 	await _aim(Vector2.LEFT)
 	await physics_frames(6)
 	await _clear_notice()
+	check(not crate._prompt._player_near(), "one hint at a time: how to throw comes before how to drop")
+	level.player.carry._phase_t = PlayerCarry.HINT_SECONDS + 0.1
 	check(crate._prompt._player_near() and not vehicle._prompt._player_near(), "the drop affordance supersedes boarding")
 	await _press(&"interact")
 	check(crate.state == Throwable.State.REST and vehicle.driver == null, "dropping the crate never boards the vehicle")
@@ -169,6 +179,7 @@ func _test_drop_near_phone() -> void:
 	await _aim(Vector2.RIGHT)
 	await physics_frames(6)
 	await _clear_notice()
+	await _finish_throw_hint()
 	check(booth.interaction_available() and crate._prompt._player_near() and not booth._prompt._player_near(),
 		"the held crate owns the prompt beside the reachable phone")
 	await _press(&"interact")

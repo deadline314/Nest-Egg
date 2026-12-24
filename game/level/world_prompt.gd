@@ -387,6 +387,9 @@ func _player_near() -> bool:
 	# 站著看頭目登場時不能操作，也不提示操作。
 	if player != null and player.has_method(&"is_watching") and player.call(&"is_watching"):
 		return false
+	# 手上舉著東西時只教怎麼丟；地上東西的說明等手空了再出（NE-612）。
+	if text_kind == &"pickup" and player is Player and (player as Player).carry.held != null:
+		return false
 	var in_reach: bool = reach_check.call() if reach_check.is_valid() \
 			else player != null and player.global_position.distance_to(global_position - offset) <= radius
 	var wants := in_reach and (not is_instance_valid(interaction_owner) or Story.framing.is_interaction_prompt_target(interaction_owner))

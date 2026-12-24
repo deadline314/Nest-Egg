@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="StoryItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/story_item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"ch1_recorder"
+display_name = "摔壞的錄音機"
+description = "天線斷了，帶子還在轉。背面貼著膠布。"
+color = Color(0.86, 0.16, 0.14, 1.0)
+category = 0
+order = 25
+chapter = &"ch1_kasa"
+trigger = 3
+acquire_flag = &"ch1_recorder_taken"
+icon = "ch1_recorder"

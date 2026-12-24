@@ -92,6 +92,9 @@ static func flag_table(scenes: Dictionary, death_tables: Dictionary, text_files:
 		if path.contains("/meal_round/"):
 			for flag in MealRound.flags():
 				_add(table, flag, "writes", "%s 送完的飯" % path)
+		if path == RecorderLoop.PATH:
+			for flag in RecorderLoop.flags():
+				_add(table, flag, "writes", "%s 的錄音機" % path)
 		if path.contains("/collector_round/"):
 			for flag in CollectorRound.flags(path):
 				_add(table, flag, "writes", "%s 收完的攤子" % path)
@@ -440,6 +443,10 @@ static func level_model(datas: Dictionary, layouts: Dictionary, scenes: Dictiona
 			for id in MealRound.scene_ids(data.meal_round):
 				scene_entries.append({"id": id, "after": ""})
 			level_flags.append_array(MealRound.flags())
+		if RecorderLoop.belongs(data):
+			for id in RecorderLoop.scene_ids():
+				scene_entries.append({"id": id, "after": ""})
+			level_flags.append_array(RecorderLoop.flags())
 		if not data.collector_round.is_empty() and data.chapter == CollectorRound.CHAPTER:
 			for id in CollectorRound.scene_ids(data.collector_round):
 				scene_entries.append({"id": id, "after": ""})

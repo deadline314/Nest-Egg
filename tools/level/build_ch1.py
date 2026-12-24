@@ -909,7 +909,7 @@ def _build_street_v1():
     # 往裡是收攤前的魚販推車（自己有燈）；沒有燈的擺設放在街燈下，暗處的東西一眼認不出來。
     # 戰鬥段一畫面最多兩件：電線桿、重生看板（地標）、冒蒸汽的人孔、排水線的水位尺（每晚漲水），路障上是收帳人的收帳桌；碼頭路倉庫門口一座拖上岸修的浮標燈（自己有燈；錨試過，暗處只剩一團輪廓）。
     a.prop('harbor_street__chained_stall', 14)
-    a.prop('harbor_street__restore_queue_sign', 28)
+    a.prop('harbor_street__restore_queue_sign', 23)
     a.prop('harbor_street__fish_cart_street', 39)   # 等比放大到棚子高過頭（BG-124），寬到門邊為止
     a.prop('harbor_street__pole_wire_knot', 54)
     a.prop('harbor_street__rebirth_billboard', 102, y=8)

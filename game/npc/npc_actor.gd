@@ -312,6 +312,13 @@ func give(item: Sprite2D, hand: StringName) -> void:
 	_actor.rig.bind_attachment(item)
 
 
+## 把一直拿在手上的東西收起來（空出手接別的東西）。
+func stow_held(hand: StringName) -> void:
+	var bone := _actor.rig.bone(StringName("hand_%s" % hand)) if _actor != null and _actor.rig != null else null
+	if bone != null and bone.has_node("Held_%s" % hand):
+		(bone.get_node("Held_%s" % hand) as CanvasItem).hide()
+
+
 ## 掌心現在在哪裡（世界座標）；沒有骨架時是 INF。
 func palm(hand: StringName) -> Vector2:
 	return _actor.hand_contact_global(hand) if _actor != null else Vector2.INF
@@ -779,7 +786,7 @@ var _marks_shown := true
 ## 頭上的記號只在主角走近時畫、戰鬥中不畫（精簡模式，NE-510）：遠處的泡泡與菱形只是雜訊，走近才需要知道能互動。
 ## 人正在走、主角推著車騰不出手、或地圖上的字幕還在說話時也不畫。
 func _marks_visible() -> bool:
-	if _entering != 0.0 or is_strolling() or (data.kind == NpcData.Kind.PERSON and Story.bubbles_showing()):
+	if _entering != 0.0 or is_strolling() or Story.framing.scope_count() > 0 or (data.kind == NpcData.Kind.PERSON and Story.bubbles_showing()):
 		return false
 	var player := get_tree().get_first_node_in_group(&"player") as Node2D
 	if player is Player and (player as Player).pushing_cart:

@@ -98,6 +98,8 @@ func _on_body_exited(body: Node2D) -> void:
 
 func _draw() -> void:
 	if data.style == &"counter":
+		if Story.framing.scope_count() > 0:
+			return   # 鏡頭靠近櫃台時不留記號
 		# 櫃台／工作檯：場景裡已經有擺設，只畫和其他可用物件一樣的記號。
 		NpcActor.draw_marker(self, _time, mark_at)
 		return

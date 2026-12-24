@@ -31,6 +31,7 @@ import hand_grips  # noqa: E402
 import story_i18n  # noqa: E402
 from ch1_closure import build_source, choice_ui_fields, validate_source  # noqa: E402
 import prologue_source  # noqa: E402
+import ch1_recorder  # noqa: E402
 
 OUT = ROOT / "data/story/ch1_kasa.json"
 BUBBLE_MAX_CHARS = 30
@@ -736,6 +737,7 @@ def compile_document():
     scenes[BOOTH_RECORDING] = copy.deepcopy(BOOTH_RECORDING_SCENE)
     prologue_scenes, prologue_quests, prologue_defaults, prologue_derived = prologue_source.build()
     scenes.update(prologue_scenes)
+    scenes.update(ch1_recorder.scenes())
     _first_clinic(scenes)
     dispatch_phases = copy.deepcopy(DISPATCH_PHASES)
     _attach_topics(source, scenes, dispatch_phases)
@@ -755,6 +757,7 @@ def compile_document():
     speakers = copy.deepcopy(legacy.SPEAKERS)
     speakers.update(copy.deepcopy(source.speakers))
     speakers.update(copy.deepcopy(prologue_source.SPEAKERS))
+    speakers.update(copy.deepcopy(ch1_recorder.SPEAKERS))
     # 凜與老K的名牌原本只寫在舊稿（chapter_01.json）；正式第一章自己帶，三語名牌才有地方放（ST-2）。
     speakers.setdefault("rin", {"name": "凜", "color": "#ff3fa4", "portrait": "res://art/portraits/rin.png"})
     speakers.setdefault("old_k", {"name": "老K", "color": "#ffd23f", "portrait": "res://art/portraits/old_k.png"})

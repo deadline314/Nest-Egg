@@ -95,7 +95,7 @@ func play() -> bool:
 	if _prompt != null:
 		_prompt.enabled = false
 	Sfx.play(&"beep", -4.0)
-	_call_enemies()  # 立刻叫一次：命中的頓格（hitstop）期間 _process 的 delta 是 0
+	call_enemies(self, data, _left + data.linger_seconds)  # 立刻叫一次：命中的頓格（hitstop）期間 _process 的 delta 是 0
 	started.emit(self)
 	set_process(true)
 	return true
@@ -110,7 +110,7 @@ func _process(delta: float) -> void:
 	_static_in -= delta
 	if _call_in <= 0.0:
 		_call_in = CALL_EVERY
-		_call_enemies()
+		call_enemies(self, data, maxf(_left, 0.0) + data.linger_seconds)
 	if _static_in <= 0.0:
 		_static_in = STATIC_EVERY
 		Sfx.play(&"ch2_radio_static", -6.0)
@@ -120,16 +120,15 @@ func _process(delta: float) -> void:
 	_glow.queue_redraw()
 
 
-## 叫範圍內的敵人過來；盯著的時間算到播完再多 linger_seconds 秒。
-func _call_enemies() -> void:
-	var seconds := maxf(_left, 0.0) + data.linger_seconds
-	for node in get_tree().get_nodes_in_group(&"enemies"):
+## 叫 source 附近的敵人過來盯 seconds 秒。會響的東西都用這一條（帶在身上的錄音機也是）。
+static func call_enemies(source: Node2D, call_data: DecoyRadioData, seconds: float) -> void:
+	for node in source.get_tree().get_nodes_in_group(&"enemies"):
 		var enemy := node as Enemy
 		if enemy == null:
 			continue
-		var offset := enemy.global_position - global_position
-		if absf(offset.x) <= data.lure_radius and absf(offset.y) <= data.lure_height:
-			enemy.lure_to(global_position, seconds)
+		var offset := enemy.global_position - source.global_position
+		if absf(offset.x) <= call_data.lure_radius and absf(offset.y) <= call_data.lure_height:
+			enemy.lure_to(source.global_position, seconds)
 
 
 func _spend() -> void:

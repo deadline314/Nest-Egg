@@ -10,10 +10,14 @@ const PICK_RANGE_X := 22.0
 const PICK_RANGE_Y := 28.0
 ## 舉在頭上的高度（相對腳底）；拋物線預覽的步長、最長時間。
 const HOLD_HEIGHT := 50.0
+## 比她的頭窄的東西（碗、碎塊）要再舉高，不然整個躲在頭後面。
+const HEAD_WIDTH := 12.0
+const HEAD_CLEAR := 10.0
 const PREVIEW_STEP := 0.04
 const PREVIEW_TIME := 1.6
 const PREVIEW_DOTS := 40
 const THROW_POSE_TIME := 0.25
+const HINT_SECONDS := 2.6
 const POSE_LIFT := &"rin.carry_lift"
 const POSE_HOLD := &"rin.carry_hold"
 const POSE_THROW := &"rin.carry_throw"
@@ -58,6 +62,11 @@ func interaction_available() -> bool:
 	return player.state == Player.State.NORMAL and is_holding()
 
 
+## 「放下」的提示：第一次舉起來時先讓教怎麼丟的那一句說完。
+func drop_prompt_available() -> bool:
+	return interaction_available() and (_pickup_hint.is_empty() or _phase_t > HINT_SECONDS)
+
+
 func available_pickup() -> Throwable:
 	if player.state != Player.State.NORMAL or (phase != Phase.NONE and phase != Phase.THROWING):
 		return null
@@ -84,7 +93,8 @@ func handle_input() -> bool:
 		# Refresh in physics; rendered prompts read the same target without querying a locked space.
 		var target := nearest_pickable()
 		if target != null and Input.is_action_just_pressed(&"interact") and Story.framing.is_interaction_target(target):
-			pick(target)
+			if not target.stow():
+				pick(target)
 			return true
 		return false
 	# 拿著：衝刺、近戰、格擋會先放下（不吃掉輸入，讓那個動作照常發生）。
@@ -203,6 +213,8 @@ func _dismiss_pickup_hint() -> void:
 ## 舉在頭上的位置（撿起時從腳前抬上來）。
 func hold_point() -> Vector2:
 	var overhead := player.global_position + Vector2(player.facing * 2.0, -HOLD_HEIGHT)
+	if is_instance_valid(held) and held.data.size.x < HEAD_WIDTH:
+		overhead.y -= HEAD_CLEAR
 	if phase == Phase.LIFTING and is_instance_valid(held):
 		var t := clampf(_phase_t / maxf(0.01, held.data.lift_time), 0.0, 1.0)
 		return (player.global_position + _lift_offset).lerp(overhead, ease(t, -2.0))

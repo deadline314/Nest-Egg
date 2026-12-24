@@ -13,6 +13,8 @@ enum Look {
 	PIPE,
 	## 水泥塊：小、重、不會碎。
 	CHUNK,
+	## 腳本自己畫外觀（例如錄音機）。
+	OWN,
 }
 
 @export var id: StringName = &"throwable"

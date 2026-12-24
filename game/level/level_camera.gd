@@ -40,7 +40,7 @@ const RESTRAINED_THREAT_RANGE := 300.0
 ## 目前用的構圖數值；換一組（例如依情境）直接指定即可，下一個物理影格生效。
 ## 演出拉遠視野：最多拉到平常的幾倍，與平滑速度。
 const MIN_VIEW_SCALE := 0.4
-const MAX_VIEW_SCALE := 1.5
+const MAX_VIEW_SCALE := 4.0
 const VIEW_SCALE_SPEED := 4.0
 ## 頭目要玩家看到多高的地方時（PatternBoss.view_ceiling），最多拉遠到這個倍率；主角腳下留這麼多。
 const CEILING_MIN_SCALE := 0.7

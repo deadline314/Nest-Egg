@@ -39,6 +39,10 @@ var _sweep_shape := RectangleShape2D.new()
 var _terrain_collision := KinematicCollision2D.new()
 var _contact_ray := PhysicsRayQueryParameters2D.new()
 var _prompt: WorldPrompt
+## 靠近時的提示；空白就用資料裡的那一句。
+var pickup_hint := ""
+## 有人拿過或撞飛過：會響的東西只在這之後落地才響，擺在那裡的不會自己叫。
+var touched := false
 var _flash := 0.0
 var _emission: _Emission
 var _body_art: Sprite2D
@@ -80,7 +84,8 @@ func _ready() -> void:
 		add_child(hurtbox)
 		hurtbox.setup(Combat.Team.ENEMY, health, data.size + Vector2(4, 4), Vector2(0, -data.size.y * 0.5))
 		hurtbox.hit_material = &"metal" if data.look in [ThrowableData.Look.BARREL, ThrowableData.Look.PIPE] else &"wood"
-	var pickup_hint := data.hint_for(Story.language)
+	if pickup_hint.is_empty():
+		pickup_hint = data.hint_for(Story.language)
 	if not pickup_hint.is_empty():
 		_prompt = WorldPrompt.new()
 		_prompt.text = pickup_hint
@@ -98,6 +103,11 @@ func _ready() -> void:
 	_body_id = FixtureArt.throwable_body(data.look)
 	if _body_id != &"":
 		_body_art = FixtureArt.attach(self, _body_id, Vector2(-data.size.x * 0.5, -data.size.y), data.size)
+
+
+## 能收進身上的東西改寫這裡：收好回傳 true，就不舉起來。
+func stow() -> bool:
+	return false
 
 
 func can_pick_up() -> bool:
@@ -132,6 +142,7 @@ func center_at(pose: Transform2D) -> Vector2:
 
 func pick_up(carrier: PlayerCarry = null) -> void:
 	state = State.HELD
+	touched = true
 	velocity = Vector2.ZERO
 	_set_targetable(false)
 	if _prompt != null:
@@ -139,7 +150,7 @@ func pick_up(carrier: PlayerCarry = null) -> void:
 		_prompt.interaction_owner = carrier
 		if carrier != null:
 			_prompt.text = StoryLocale.optional_text(DROP_HINTS, Story.language, "{interact} 放下")
-			_prompt.reach_check = carrier.interaction_available
+			_prompt.reach_check = carrier.drop_prompt_available
 
 
 ## 拿著時跟著玩家的手（世界座標，底邊中點）。
@@ -161,6 +172,7 @@ func launch(origin: Vector2, launch_velocity: Vector2, p_team: Combat.Team) -> v
 	velocity = launch_velocity
 	team = p_team
 	state = State.FLYING
+	touched = true
 	_flight_time = 0.0
 	_spin = signf(launch_velocity.x) * (6.0 if data.look != ThrowableData.Look.BARREL else 3.0)
 	_hit_ids.clear()
@@ -222,6 +234,8 @@ func _fly(delta: float) -> void:
 
 ## 沿這一步的路徑找第一個打得到的受擊框（掃掠，不會穿過）。回傳 {fraction, hurtbox} 或空字典。
 func _sweep_targets(motion: Vector2) -> Dictionary:
+	if data.damage <= 0 and not data.is_explosive():
+		return {}   # 拿來引人、不是拿來砸人的東西，從敵人旁邊飛過去
 	_sweep.collision_mask = Combat.bullet_mask_against(team)
 	var pose := global_transform
 	pose.origin = center_at(pose)
@@ -336,7 +350,7 @@ func _to_rest() -> void:
 	_spin = 0.0
 	_set_targetable(true)
 	if _prompt != null:
-		_prompt.text = data.hint_for(Story.language)
+		_prompt.text = pickup_hint
 		_prompt.reach_check = _pickup_prompt_reachable
 		_prompt.interaction_owner = self
 		_prompt.enabled = true
@@ -501,7 +515,7 @@ class _Emission:
 		if prop.data.look == ThrowableData.Look.BARREL:
 			draw_rect(Rect2(Vector2(-1.5, rect.position.y - 2.0), Vector2(3, 2)), LightKit.glow(Palette.DANGER, prop.fuse_light_energy()))
 		# 可撿的提示：上緣一條細亮線（與可破壞物的語言一致）。
-		if prop.state == State.REST and prop.data.look != ThrowableData.Look.PIPE:   # 圓管自己畫亮面，不再壓一條直線
+		if prop.state == State.REST and prop.data.look not in [ThrowableData.Look.PIPE, ThrowableData.Look.OWN]:   # 圓管自己畫亮面，不再壓一條直線
 			draw_line(rect.position, Vector2(rect.end.x, rect.position.y), Color(Palette.TERRAIN_TOP, 0.8), 1.0)
 		if prop._flash > 0.0:
 			draw_rect(rect, Color(1, 1, 1, 0.5))

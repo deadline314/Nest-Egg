@@ -121,7 +121,7 @@ func _process(delta: float) -> void:
 		_time = 0
 		sample_exploration()
 		_refresh_target()
-	_row.visible = _enabled("quest_objective") and not _target.is_empty() and not radio
+	_row.visible = _enabled("quest_objective") and not _target.is_empty() and Story.framing.scope_count() == 0 and not radio
 	if radio:
 		_arrow.hide()
 		_set_pointer_covered(true)
@@ -166,7 +166,7 @@ func _on_radio_visibility_changed() -> void:
 	if _row == null or not is_inside_tree():
 		return
 	var covered := DialogueLayer.radio_visible()
-	_row.visible = not covered and not get_tree().paused and _enabled("quest_objective") and not _target.is_empty() and not Story.is_cinematic_active()
+	_row.visible = not covered and not get_tree().paused and _enabled("quest_objective") and not _target.is_empty() and Story.framing.scope_count() == 0 and not Story.is_cinematic_active()
 	if covered:
 		yielding = true
 		_arrow.hide()
