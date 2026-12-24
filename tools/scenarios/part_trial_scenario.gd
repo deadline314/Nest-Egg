@@ -20,7 +20,7 @@ func run() -> void:
 	var layer := CanvasLayer.new(); layer.layer = 120; add_child(layer)
 	_veil.color = Color.BLACK; _veil.set_anchors_preset(Control.PRESET_FULL_RECT); layer.add_child(_veil)
 	_note.add_theme_font_override(&"font", Typography.font(&"body"))
-	_note.position = Vector2(150, 10); _note.add_theme_font_size_override(&"font_size", 12)
+	_note.position = Vector2(250, 10); _note.add_theme_font_size_override(&"font_size", 12)
 	_note.add_theme_color_override(&"font_outline_color", Color(0.05, 0.02, 0.04)); _note.add_theme_constant_override(&"outline_size", 4)
 	layer.add_child(_note)
 	await _enter()
