@@ -75,12 +75,12 @@
    ["ch6_t_ali_protective_arrival_02","那傘就先放在妳這裡。……她回來的話，妳跟她說我有來過。","じゃあ、傘はそのまま預かってて。……帰ってきたら、私が来たって伝えて。","Then hold on to the umbrella for now. ...When she gets back, tell her I came by.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_roof_open": [
-   ["ch6_t_roof_open_01","我是這裡的守衛長。請先離開樓梯，天線旁邊沒有欄杆，會掉下去。","ここの守衛長です。先に階段から離れてください。アンテナの横は手すりがないので、落ちますよ。","I'm head of security. Please get away from the stairs. There's no railing. You could fall.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_roof_open_01","我是這裡的守衛長。請先離開樓梯，天線旁邊沒有欄杆，會掉下去。","ここの守衛長です。先に階段から離れてください。アンテナの横は手すりがないので、落ちますよ。","I'm head of security. Please leave the stairs. No railing by the antenna, you could fall.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch6_t_roof_open_02","坐在椅子上的那位是誰？","椅子に座ってる人は誰？","Who's that sitting in the chair?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
    ["ch6_t_roof_open_03","她是我母親。請妳退到門外面去。","私の母です。扉の外まで下がってください。","She's my mother. Please go back outside the door.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_roof_refuse": [
-   ["ch6_t_roof_refuse_01","媽，這次我自己來按。妳坐著就好。","母さん、今度は俺が自分で押すよ。座ってて。","Mom, I'll press it myself this time. You just stay there.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch6_t_roof_refuse_01","媽，這次我自己來按。妳坐著就好。","母さん、今度は俺が自分で押すよ。座ってて。","Mom, I'll press it myself this time. You just sit.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_roof_mother_1": [
    ["ch6_t_roof_mother_1_01","你今天怎麼這麼早就回來了？肚子餓不餓？","今日はどうしてこんなに早く帰ってきたの？　お腹すいてない？","How come you're home so early today? Are you hungry?",{"emotion":"afraid","intensity":2,"volume":"normal","pace":"slow","contour":"question"}]
@@ -123,14 +123,14 @@
   ],
   "ch6_t_broadcast_result_interrupted": [
    ["ch6_t_broadcast_result_interrupted_01","剛才訊號斷掉了，後面兩頁沒有播出去。我會再找時間重新播一次。","先ほど信号が途切れて、残りの二ページは流れませんでした。日を改めて、もう一度放送します。","We lost the signal, and the last two pages didn't go out. I'll find another time to broadcast them.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch6_t_broadcast_result_interrupted_02","第一頁我再念一次，有名字、復原費，還有是誰幫他付的。","一ページ目をもう一度読みます。お名前、復元費、それから、誰が代わりに払ったのか。","I'm going to read the first page again. It has the names, the restoration fees, and who paid them.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch6_t_broadcast_result_interrupted_02","第一頁我再念一次，有名字、復原費，還有是誰幫他付的。","一ページ目をもう一度読みます。お名前、復元費、それから、誰が代わりに払ったのか。","I'm going to read the first page again. It has the names, the restoration fees, and who paid for them.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_broadcast_result_complete_again": [
    ["ch6_t_broadcast_result_complete_again_01","三頁我都念完了。如果想知道自己的那一筆，可以到廣場來問我。","三ページとも読み終わりました。ご自分の記録を知りたい方は、広場に来て、私に聞いてください。","I've read all three pages. If you want to know about your own entry, come ask me in the plaza.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_broadcast_result_interrupted_again": [
    ["ch6_t_broadcast_result_interrupted_again_01","剛才訊號斷掉了，後面兩頁沒有播出去。我會再找時間重新播一次。","先ほど信号が途切れて、残りの二ページは流れませんでした。日を改めて、もう一度放送します。","We lost the signal, and the last two pages didn't go out. I'll find another time to broadcast them.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch6_t_broadcast_result_interrupted_again_02","第一頁我再念一次，有名字、復原費，還有是誰幫他付的。","一ページ目をもう一度読みます。お名前、復元費、それから、誰が代わりに払ったのか。","I'm going to read the first page again. It has the names, the restoration fees, and who paid them.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch6_t_broadcast_result_interrupted_again_02","第一頁我再念一次，有名字、復原費，還有是誰幫他付的。","一ページ目をもう一度読みます。お名前、復元費、それから、誰が代わりに払ったのか。","I'm going to read the first page again. It has the names, the restoration fees, and who paid for them.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_broadcast_result_queue": [
    ["ch6_t_broadcast_result_queue_01","妳剛剛有聽到廣播嗎？……這樣妳還要排？","さっきの放送、聞いた？　……それでもまだ並ぶの？","Did you hear the broadcast? ...And you're still going to wait in line?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
@@ -195,7 +195,7 @@
    ["ch6_t_basement_seal_early_01","……他們不是說星期三才會來嗎？","……水曜日に来るって言ってなかった？","...Didn't they say they were coming on Wednesday?",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"rhetorical"}]
   ],
   "ch6_t_basement_seal": [
-   ["ch6_t_basement_seal_01","……他們已經來過了。","……もう来たんだ。","...They've already been here.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
+   ["ch6_t_basement_seal_01","……他們已經來過了。","……もう来てたんだ。","...They've already been here.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_b10_notice_kept": [
    ["ch6_t_b10_notice_kept_01","廣播站外面那支電話可以打了。","放送局の外の電話、使えるようになったよ。","The phone outside the broadcast station works now.",{"emotion":"warm","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],

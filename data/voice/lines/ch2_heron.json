@@ -503,8 +503,8 @@
    ["ch2_s12_bark_egret_01","小心，他還有一棍！","気をつけな、もう一発来るよ！","Watch out, he's got one more swing!",{"emotion":"tense","intensity":2,"volume":"shout","pace":"fast","contour":"exclaim"}]
   ],
   "ch2_t_s12_keep_revival": [
-   ["ch2_t_s12_keep_revival_01","爸爸，你說你回來就要一起吃飯。","パパ、ご飯を食べに戻るって言ったでしょ。","Dad, you said when you came back we'd eat together.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch2_t_s12_keep_revival_02","爸爸回來了，爸爸在這裡。小薇，妳看著我。","パパだ、ここにいるぞ。小薇、こっちを見ろ。","Dad's back. I'm right here. Wei, look at me.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_s12_keep_revival_01","爸爸，你說你回來就要一起吃飯。","パパ、帰ったら一緒にご飯食べるって言ったでしょ。","Dad, you said when you came back we'd eat together.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_s12_keep_revival_02","爸爸回來了，爸爸在這裡。小薇，妳看著我。","帰ってきたぞ。パパはここだ。小薇、こっちを見ろ。","Dad's back. I'm right here. Wei, look at me.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch2_t_s12_keep_revival_03","這把傘是誰的？","この傘、誰の？","Whose umbrella is this?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
   ],
   "ch2_t_s12_keep_pause": [

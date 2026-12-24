@@ -194,11 +194,13 @@ func _test_call_timeline_and_weapon_swap() -> void:
 
 func _test_checkpoint_language() -> void:
 	var old_language := Story.language
-	for words: Array in [
-			["en", "{interact} Dial to back up", "{interact} Dial again (refills ammo)",
-					"One more time. It's okay.", "Backed up", "Backed up and ammo refilled"],
-			["ja", "{interact} 電話をかけてバックアップする", "{interact} もう一度かける(弾薬を補充)",
-					"もう一回。大丈夫だよ。", "バックアップしました", "バックアップして、弾薬を補充しました"]]:
+	# 字從亭子自己的翻譯資料取（COPY 依序是中、日、英），改譯文時不用改這裡。
+	for column: Array in [["ja", 1], ["en", 2]]:
+		var words: Array = [column[0]]
+		for key: String in ["first", "again", "voice", "set", "refilled"]:
+			var copy: Array = Checkpoint.COPY[key]
+			words.append(copy[column[1]])
+			check(str(copy[column[1]]) not in ["", copy[0]], "the phone line %s is translated in %s" % [key, column[0]])
 		Story.language = words[0]
 		await open_level(10.0)
 		_clear_enemies()

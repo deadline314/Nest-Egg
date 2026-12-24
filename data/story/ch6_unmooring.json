@@ -3531,7 +3531,7 @@
      "speaker": "thorn",
      "text": "我是這裡的守衛長。請先離開樓梯，天線旁邊沒有欄杆，會掉下去。",
      "ja": "ここの守衛長です。先に階段から離れてください。アンテナの横は手すりがないので、落ちますよ。",
-     "en": "I'm head of security. Please get away from the stairs. There's no railing. You could fall."
+     "en": "I'm head of security. Please leave the stairs. No railing by the antenna, you could fall."
     },
     {
      "speaker": "rin",
@@ -3554,7 +3554,7 @@
      "speaker": "thorn",
      "text": "媽，這次我自己來按。妳坐著就好。",
      "ja": "母さん、今度は俺が自分で押すよ。座ってて。",
-     "en": "Mom, I'll press it myself this time. You just stay there."
+     "en": "Mom, I'll press it myself this time. You just sit."
     }
    ]
   },
@@ -4349,7 +4349,7 @@
      "speaker": "su",
      "text": "第一頁我再念一次，有名字、復原費，還有是誰幫他付的。",
      "ja": "一ページ目をもう一度読みます。お名前、復元費、それから、誰が代わりに払ったのか。",
-     "en": "I'm going to read the first page again. It has the names, the restoration fees, and who paid them."
+     "en": "I'm going to read the first page again. It has the names, the restoration fees, and who paid for them."
     },
     {
      "do": "sfx",
@@ -5122,7 +5122,7 @@
      "speaker": "su",
      "text": "第一頁我再念一次，有名字、復原費，還有是誰幫他付的。",
      "ja": "一ページ目をもう一度読みます。お名前、復元費、それから、誰が代わりに払ったのか。",
-     "en": "I'm going to read the first page again. It has the names, the restoration fees, and who paid them."
+     "en": "I'm going to read the first page again. It has the names, the restoration fees, and who paid for them."
     },
     {
      "do": "sfx",
@@ -8734,7 +8734,7 @@
      "do": "say",
      "speaker": "rin",
      "text": "……他們已經來過了。",
-     "ja": "……もう来たんだ。",
+     "ja": "……もう来てたんだ。",
      "en": "...They've already been here."
     }
    ],

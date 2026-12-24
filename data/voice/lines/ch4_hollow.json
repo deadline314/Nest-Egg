@@ -270,11 +270,11 @@
    ["ch4_t_recount_list_01","所以到底是清完了沒？","で、結局片付いたのか？","So did it get cleared or not?",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"question"}]
   ],
   "ch4_atropos_unfinished": [
-   ["ch4_atropos_unfinished_01","那邊還有一半沒清完。","あちらがまだ半分残っています。","Half of that still isn't cleared.",{"emotion":"angry","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch4_atropos_unfinished_01","那邊還有一半沒清完。","あちらは、まだ半分片付いていません。","There's still half left to clear over there.",{"emotion":"angry","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch4_t_arena_third_loss": [
    ["ch4_t_arena_third_loss_01","小鬼，妳先坐一下，喘口氣再上去。","お嬢、ちょっと座りな。ひと息ついてから上がればいい。","Sit down a minute, kid. Catch your breath before you go up.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch4_t_arena_third_loss_02","棠以前切蘿蔔，剩一小塊沒切完，她半夜還會爬起來切。","棠は昔、大根をひとかけ切り残すと、夜中に起きてまで切ってたよ。","Linden used to leave one little piece of radish uncut, then get up in the middle of the night to finish it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch4_t_arena_third_loss_02","棠以前切蘿蔔，剩一小塊沒切完，她半夜還會爬起來切。","棠は昔、大根をひとかけ切り残すと、夜中に起きてまで切ってたよ。","When Linden cut radishes, if there was one little piece left, she'd get up in the middle of the night to finish it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch4_t_arena_third_loss_alone": [
    ["ch4_t_arena_third_loss_alone_01","妳先坐一下，不要急著站起來。","まず座って。急いで立たなくていいから。","Sit down first. Don't rush to get up.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
