@@ -32,6 +32,7 @@ func run() -> void:
 	await _test_grounded_characters()
 	await _test_walking_posture()
 	await _test_step_rate()
+	await _test_even_steps()
 	await _test_protagonist_jog_control()
 	await _test_crouch_walk()
 
@@ -57,12 +58,12 @@ func _test_grounded_handoffs() -> void:
 			await frames(1)
 
 
-func _make() -> CharacterRig:
+func _make(skin := SKIN) -> CharacterRig:
 	var holder := Node2D.new()
 	runner.add_child(holder)
 	var rig := CharacterRig.new()
 	holder.add_child(rig)
-	check(rig.setup(SKIN), "rig builds: %s" % SKIN)
+	check(rig.setup(skin), "rig builds: %s" % skin)
 	return rig
 
 
@@ -244,6 +245,42 @@ func _test_step_rate() -> void:
 	check(airborne == 0, "a slow walk always has a foot on the ground")
 	_free(rig)
 	await frames(1)
+
+
+## 每種走法每一步都一樣久（NE-615）：戰鬥時走、過場裡走、提著重物走、凜蹲著走；過場與蹲走也不能換腳太快。
+func _test_even_steps() -> void:
+	var speeds := GaitLimits.walk_speeds()
+	for file in DirAccess.get_files_at("res://art/motion"):
+		if not file.ends_with(".json"):
+			continue
+		var skin := file.get_basename()
+		if (speeds.has(skin) or skin == SKIN) and not GaitLimits.NEVER_WALKS_IN_COMBAT.has(skin):
+			var fighter := _make(skin)
+			var pace: Array = GaitLimits.pace_for(skin, speeds)
+			_check_steps("%s in combat" % skin, LocomotionAudit.measure(fighter, float(pace[0]), float(pace[1])), float(pace[0]))
+			_free(fighter)
+		var holder := Node2D.new()
+		runner.add_child(holder)
+		var actor := CharacterRig.new()
+		holder.add_child(actor)
+		if actor.setup(skin, "npc"):
+			for leg_speed: float in [GaitLimits.STROLL, GaitLimits.BRISK]:
+				var speed := leg_speed * actor.animator._leg_length
+				for load: Vector2 in [Vector2.ZERO, Vector2.RIGHT, Vector2.DOWN, Vector2.ONE]:
+					_check_steps("%s in a scene, carrying %s" % [skin, load], LocomotionAudit.measure(actor, speed, GaitLimits.ACTOR_RUN, false, false, load), speed)
+		holder.queue_free()
+		await frames(1)
+	var rig := _make()
+	for speed: float in [20.0, 40.0, 60.0]:
+		_check_steps("%s crouched" % SKIN, LocomotionAudit.measure(rig, speed, RUN_SPEED, true), speed)
+	_free(rig)
+	check(LocomotionAudit.unevenness(PackedFloat32Array([0, 21, 48, 69, 96])) > GaitLimits.MAX_STEP_UNEVEN, "a walk with one quick and one slow step is rejected")
+	check(LocomotionAudit.unevenness(PackedFloat32Array([0, 24, 47, 71, 95])) <= GaitLimits.MAX_STEP_UNEVEN, "a walk that is one frame off is accepted")
+
+
+func _check_steps(label: String, r: Dictionary, speed: float) -> void:
+	check(float(r["step_uneven"]) <= GaitLimits.MAX_STEP_UNEVEN, "%s at %.0f px/s: steps differ by %.0f%% (limit %.0f%%)" % [label, speed, 100.0 * float(r["step_uneven"]), 100.0 * GaitLimits.MAX_STEP_UNEVEN])
+	check(float(r["step_rate"]) <= GaitLimits.MAX_WALK_STEP_RATE, "%s at %.0f px/s: %.2f steps a second (limit %.1f)" % [label, speed, r["step_rate"], GaitLimits.MAX_WALK_STEP_RATE])
 
 
 ## 主角（NE-481）：慢走不低於她自己的持槍站姿；90～120 的小跑骨盆不低於滿速跑。

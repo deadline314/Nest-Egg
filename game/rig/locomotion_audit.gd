@@ -11,6 +11,8 @@ const DT := 1.0 / 60.0
 const WARMUP := 1.5
 const SECONDS := 6.0
 ## 腳底離地不到這麼多像素就算踩地（骨架空間）。
+## 腳對地的速度降到身體速度的這個比例以下，就算踩住了（算每步間隔用）。
+const LANDED_PACE := 0.3
 const CONTACT_TOLERANCE := 0.2
 ## 速度的低通：連續幾格取平均（過濾像素級的雜訊，只看看得見的上下反轉）。
 const SMOOTH_FRAMES := 5
@@ -32,10 +34,12 @@ const SMOOTH_FRAMES := 5
 ##   foot_spread_l 一個週期裡兩腳前後分開的最大距離（以 L 計；太小就是併腳碎步）
 ##   back_lean     上身往後仰的最大角度（度，胸口到頭相對垂直線；負值是前傾）
 ##   step_rate  每秒換幾步（由步態的相位算，沒有上下起伏也量得到）
+##   step_uneven  每一步相隔的時間，最長和最短差平均的幾成（看畫面上腳停住的時刻，不看相位）
 ##   samples    取樣格數
-## crouch 為真時量蹲走（NE-534）；kneel 為真時停下來是單膝跪（持槍），和遊戲的輸入一致。
-static func measure(rig: CharacterRig, speed: float, run_speed: float, crouch := false, kneel := false) -> Dictionary:
+## carry 是兩手提著多重（RigInput.carry，過場的人才有）；crouch 為真時量蹲走（NE-534）；kneel 為真時停下來是單膝跪（持槍），和遊戲的輸入一致。
+static func measure(rig: CharacterRig, speed: float, run_speed: float, crouch := false, kneel := false, carry := Vector2.ZERO) -> Dictionary:
 	var input := RigInput.new()
+	input.carry = carry
 	input.facing = 1
 	input.on_floor = true
 	input.crouching = crouch
@@ -64,6 +68,10 @@ static func measure(rig: CharacterRig, speed: float, run_speed: float, crouch :=
 	var chains: Array = [[&"leg_front_upper", &"leg_front_lower", &"foot_front"], [&"leg_back_upper", &"leg_back_lower", &"foot_back"]]
 	var count := int(SECONDS / DT)
 	var phase := animator._phase
+	var landings := PackedFloat32Array()
+	var foot_was := [animator.bone_pos(&"foot_front").x, animator.bone_pos(&"foot_back").x]
+	var pace_was := [0.0, 0.0]
+	var swinging := [false, false]
 	for i in count:
 		rig.animate(DT, input)
 		body_x += speed * DT
@@ -89,6 +97,15 @@ static func measure(rig: CharacterRig, speed: float, run_speed: float, crouch :=
 			var foot := animator.bone_pos(feet[f])
 			var world_x := body_x + foot.x
 			var on_ground := absf(foot.y - ground) <= CONTACT_TOLERANCE
+			var pace := (foot.x - float(foot_was[f])) / DT + speed  # 腳對地的速度：前擺時比身體快，踩住時是 0
+			if pace > speed:
+				swinging[f] = true
+			elif swinging[f] and pace <= LANDED_PACE * speed:
+				swinging[f] = false
+				var before := float(pace_was[f])
+				landings.append(i - (LANDED_PACE * speed - pace) / maxf(0.001, before - pace))  # 兩格之間停住的，按比例算
+			foot_was[f] = foot.x
+			pace_was[f] = pace
 			var state: Dictionary = contacts[f]
 			if on_ground and not state["on"]:
 				state["min"] = world_x
@@ -104,6 +121,7 @@ static func measure(rig: CharacterRig, speed: float, run_speed: float, crouch :=
 	result["leg"] = leg
 	result["pp_l"] = float(result["pp"]) / maxf(0.001, leg)
 	result["step_rate"] = absf(animator._phase - phase) / PI / SECONDS
+	result["step_uneven"] = unevenness(landings)
 	result["slide"] = slide
 	result["slide_l"] = slide / maxf(0.001, leg)
 	result["samples"] = hips.size()
@@ -146,6 +164,19 @@ static func crouch_handoff(rig: CharacterRig, speed: float, run_speed: float, kn
 	for i in range(stop_at, mini(hips.size(), stop_at + 12)):
 		bump = maxf(bump, hips[i] - hips[stop_at - 1])
 	return {"step": step, "jerk": jerk, "bump": bump}
+
+
+## 每一步相隔多久（從一隻腳停在地上，到另一隻腳停在地上）：最長和最短差平均的幾成。0 是完全平均；沒走到三步回傳 INF。
+static func unevenness(landings: PackedFloat32Array) -> float:
+	if landings.size() < 4:
+		return INF
+	landings.sort()
+	var low := INF
+	var high := 0.0
+	for i in range(1, landings.size()):
+		low = minf(low, landings[i] - landings[i - 1])
+		high = maxf(high, landings[i] - landings[i - 1])
+	return (high - low) * (landings.size() - 1) / (landings[landings.size() - 1] - landings[0])
 
 
 static func _peak_to_peak(values: PackedFloat32Array) -> float:

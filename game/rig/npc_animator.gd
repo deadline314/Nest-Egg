@@ -300,7 +300,9 @@ func _moving_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -
 	_walking = _gait_on and not input.crouching and _walk.is_walk(v.x, _leg_length)
 	if _walking:
 		_step_open = move_toward(_step_open, 1.0, delta / STEP_OPEN_TIME)
-		_walk_stride = _walk.stride(v.x, _leg_length, maxf(_load.x, _load.y), _step_open)
+		# 提著重物步子會變小，但換腳不快過上限，不然看起來是碎步（起步那一步照樣從小步張開）
+		var least := 2.0 * absf(v.x) / MAX_WALK_STEPS * lerpf(float(_walk.tune["open"]), 1.0, _step_open)
+		_walk_stride = maxf(_walk.stride(v.x, _leg_length, maxf(_load.x, _load.y), _step_open), least)
 		_phase = phase + v.x * TAU / _walk_stride * delta
 		var swing := cos(_phase)
 		pose[&"chest"] = float(pose[&"chest"]) + float(_walk.tune["lean"])

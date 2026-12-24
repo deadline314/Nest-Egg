@@ -63,6 +63,12 @@ const ACTOR_RUN := 150.0
 ## 每秒最多換幾步（NE-615）：慢走、全速跑。超過就是碎步，看起來一頓一頓的。
 const MAX_WALK_STEP_RATE := 2.4
 const MAX_RUN_STEP_RATE := 3.5
+## 每一步相隔的時間，最長和最短最多差平均的幾成；超過就是一腳快一腳慢，看起來一頓一頓（NE-615）。
+const MAX_STEP_UNEVEN := 0.15
+## 有敵人資料、但戰鬥時不走路的外觀（原因寫在這裡）；他們在過場裡走路照樣要檢查。
+const NEVER_WALKS_IN_COMBAT := {"janus": "守門人只站著打或整個人衝撞，不用腳走過去"}
+## 過場裡走得快一點的速度（腿長／秒）。
+const BRISK := 2.2
 ## 不戰鬥的人慢走的速度（腿長／秒，約是人散步的速度）；腿短的小孩用同一個比例。
 const STROLL := 1.7
 

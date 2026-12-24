@@ -904,12 +904,14 @@ func _body_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -> 
 func _crouch_walk(delta: float, pose: Dictionary, walk: Dictionary, v: Vector2, speed_ratio: float) -> void:
 	pose[&"_hip_y"] = _finite_or(walk.get("hip_drop"), pose[&"_hip_y"])
 	pose[&"chest"] = _finite_or(walk.get("chest"), pose[&"chest"])
-	var stride := maxf(8.0, _finite_or(walk.get("stride"), 40.0))
+	var authored := maxf(8.0, _finite_or(walk.get("stride"), 40.0))
+	var stride := maxf(authored, 2.0 * absf(v.x) / MAX_WALK_STEPS)
 	_phase += v.x * TAU / stride * delta
 	_gait_on = true
 	_gait_duty = clampf(_finite_or(walk.get("duty"), 0.6), 0.3, 0.8)
+	_gait_duty = maxf(minf(0.45, _gait_duty), _gait_duty * authored / stride)  # 步子加大時踩地短一點，兩腳不會拉太開把骨盆拖低，停下時才不會往上彈
 	_gait_amp = minf(stride * _gait_duty * 0.5, _leg_length * 0.75)
-	_gait_lift = maxf(0.0, _finite_or(walk.get("lift"), 2.0))
+	_gait_lift = maxf(0.0, _finite_or(walk.get("lift"), 2.0)) * minf(1.5, stride / authored)
 	_gait_reach = clampf(_finite_or(walk.get("reach"), float((_motion["move"] as Dictionary)["reach"])), 0.7, 1.0)
 	_gait_speed_ratio = speed_ratio
 	_cycle = fposmod(_phase / TAU, 1.0)
