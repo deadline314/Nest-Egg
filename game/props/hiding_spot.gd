@@ -14,33 +14,28 @@ const FRONT_REACH := 15.0
 const TUCK_SPEED := 45.0
 ## 腳底離地面多近才算蹲在地上。
 const FLOOR_BAND := 4.0
-const STRIP_WIDTH := 5.0
-## 條簾互相重疊 1 像素（像真的塑膠條門簾），重疊處自然比較不透明。
-const STRIP_GAP := -1.0
+const ART := "res://art/props/drawn_fixtures/"
+## 十條塑膠條在圖上的分界（圖寬的幾分之幾）。
+const STRIP_EDGES: Array[float] = [0.052, 0.154, 0.25, 0.345, 0.428, 0.49, 0.578, 0.669, 0.763, 0.853, 0.948]
 ## 條簾晃動：人穿過時依速度給一個擺幅，之後慢慢停下（像素、每秒衰減、擺動頻率）。
 const SWAY_MAX := 3.0
 const SWAY_DECAY := 2.5
 const SWAY_RATE := 9.0
+## 平常有一點穿堂風：下緣慢慢擺幾像素。子彈穿過、爆炸震到時給多大的擺幅，爆炸的影響範圍是半徑的幾倍。
+const DRAFT_PIXELS := 0.7
+const DRAFT_RATE := 1.1
+const SHOT_SWAY := 2.4
+const BLAST_REACH := 3.0
 const PROMPT_MARGIN := 40.0
 const CURTAIN_SOUND := &"brush_plastic"
 const ENTER_DB := -8.0
 const EXIT_DB := -12.0
 
-const RECESS_TOP := Color("07090d")
-const RECESS_BOTTOM := Color("141a22")
-const FRAME_COLOR := Color("39434f")
-const FRAME_LIT := Color("6d7d8e")
-const STRIP_COLOR := Color(0.7, 0.84, 0.88, 0.16)
-const STRIP_HIDDEN := Color(0.6, 0.72, 0.76, 0.34)
+## 沒有人躲的時候簾子比較透，藏好了比較密。
+const STRIP_TINT := Color(0.86, 1.0, 1.1, 0.6)
+const STRIP_HIDDEN := Color(0.76, 0.88, 0.97, 0.92)
 ## 藏好時蓋在凹室上的陰影：簾子後面的人變暗，一眼看得出「藏住了」。
 const HIDDEN_SHADE := Color(0.02, 0.03, 0.05, 0.45)
-## 塑膠條的反光：每條左緣一道細亮線，只畫上面七成（越往下越髒、越不反光）。
-const STRIP_EDGE := Color(0.88, 0.97, 1.0, 0.4)
-## 下襬被摸髒、磨霧的一段。
-const STRIP_HEM := Color(0.32, 0.38, 0.4, 0.3)
-const HEM_HEIGHT := 6.0
-const CLAMP_COLOR := Color("59636e")
-const RAIL_COLOR := Color("2a3038")
 
 static var _spots: Array[HidingSpot] = []
 
@@ -52,8 +47,12 @@ var height := 48.0
 var _half_tile := 8.0
 var _sway := 0.0
 var _sway_time := 0.0
+var _time := 0.0
+var _on_screen := false
 var _hidden := false
 var _curtain: _Curtain
+var _alcove: Texture2D
+var _strips: Texture2D
 var _prompt: WorldPrompt
 var _player_ref := PlayerRef.new()
 
@@ -84,9 +83,18 @@ func _ready() -> void:
 		return
 	add_to_group(GROUP)
 	position.x -= _half_tile
+	_alcove = LitTextures.load_texture(ART + "alcove.png", Vector2i(384, 384))
+	_strips = LitTextures.load_texture(ART + "strips.png", Vector2i(384, 384))
 	_curtain = _Curtain.new()
 	_curtain.host = self
 	add_child(_curtain)
+	add_to_group(SwayKick.GROUP)  # 爆炸對整個群組呼叫 blast
+	SwayKick.listen(self, Rect2(0.0, -height, width, height))
+	var notifier := VisibleOnScreenNotifier2D.new()
+	notifier.rect = Rect2(0.0, -height, width, height)
+	notifier.screen_entered.connect(func() -> void: _on_screen = true)
+	notifier.screen_exited.connect(func() -> void: _on_screen = false)
+	add_child(notifier)
 	var hint := data.hint_for(Story.language)
 	if not hint.is_empty():
 		_prompt = WorldPrompt.new()
@@ -111,6 +119,25 @@ func _exit_tree() -> void:
 func contains_feet(feet: Vector2) -> bool:
 	var at := feet - global_position
 	return at.x >= EDGE_MARGIN and at.x <= width - EDGE_MARGIN and absf(at.y) <= FLOOR_BAND
+
+
+## 子彈或刀穿過簾子：條簾往那一邊甩一下，窸窣一聲。
+func grazed(_at: Vector2, along: Vector2) -> void:
+	_swing(SHOT_SWAY if along.x >= 0.0 else -SHOT_SWAY)
+
+
+func blast(world_position: Vector2, radius: float) -> void:
+	var away := global_position.x + width * 0.5 - world_position.x
+	if absf(away) < radius * BLAST_REACH and absf(global_position.y - world_position.y) < radius * BLAST_REACH:
+		_swing(SWAY_MAX if away >= 0.0 else -SWAY_MAX)
+
+
+func _swing(amount: float) -> void:
+	if absf(_sway) < 0.5:
+		Sfx.play(CURTAIN_SOUND, EXIT_DB, 0.08)
+	if not Settings.get_reduce_ui_motion():
+		_sway = amount
+		_sway_time = 0.0
 
 
 func is_hiding_player() -> bool:
@@ -146,37 +173,25 @@ func _physics_process(delta: float) -> void:
 	if not is_zero_approx(_sway):
 		_sway_time += delta
 		_sway = move_toward(_sway, 0.0, SWAY_DECAY * delta)
-		changed = true
-	if changed:
+	_time += delta
+	if changed or (_on_screen and not Settings.get_reduce_ui_motion()):
 		_curtain.queue_redraw()
 
 
 ## 某一條簾在底部偏移多少（像素）：越靠近中間擺得越大，相鄰兩條不同步。
 func strip_offset(index: int) -> float:
-	if is_zero_approx(_sway) or Settings.get_reduce_ui_motion():
+	if Settings.get_reduce_ui_motion():
 		return 0.0
-	return _sway * sin(_sway_time * SWAY_RATE + float(index) * 0.9)
+	return _sway * sin(_sway_time * SWAY_RATE + float(index) * 0.9) + DRAFT_PIXELS * sin(_time * DRAFT_RATE + float(index) * 0.55)
 
 
 # ---------------------------------------------------------------------------
-# 外觀：凹室在角色後面（門框、往裡變暗的凹洞、頂上的橫樑）；條簾在角色前面。
+# 外觀（手繪）：凹室與門框在角色後面，一條一條的舊塑膠簾在角色前面。
 # ---------------------------------------------------------------------------
 
 func _draw() -> void:
-	if data == null:
-		return
-	var top := -height
-	# 凹洞：上暗下略亮的漸層，四角往內收一點，不是一個方塊。
-	var inset := 2.0
-	var recess := PackedVector2Array([Vector2(inset, 0.0), Vector2(inset, top + 4.0), Vector2(inset + 3.0, top + 1.0),
-			Vector2(width - inset - 3.0, top + 1.0), Vector2(width - inset, top + 4.0), Vector2(width - inset, 0.0)])
-	var colors := PackedColorArray([RECESS_BOTTOM, RECESS_TOP, RECESS_TOP, RECESS_TOP, RECESS_TOP, RECESS_BOTTOM])
-	draw_polygon(recess, colors)
-	# 門框：兩側的柱子與頂上的橫樑，受光的一側亮一點。
-	draw_line(Vector2(1.0, 0.0), Vector2(1.0, top + 2.0), FRAME_COLOR, 2.0)
-	draw_line(Vector2(width - 1.0, 0.0), Vector2(width - 1.0, top + 2.0), FRAME_COLOR, 2.0)
-	draw_line(Vector2(0.0, top + 0.5), Vector2(width, top + 0.5), FRAME_LIT, 1.0)
-	draw_line(Vector2(0.0, top + 2.0), Vector2(width, top + 2.0), FRAME_COLOR, 2.0)
+	if data != null:
+		draw_texture_rect(_alcove, Rect2(0.0, -height, width, height), false)
 
 
 class _Curtain:
@@ -191,29 +206,16 @@ class _Curtain:
 	func _draw() -> void:
 		if host == null or host.data == null:
 			return
-		var top := -host.height + 3.0
-		var bottom := -1.0
-		draw_line(Vector2(0.0, top), Vector2(host.width, top), HidingSpot.RAIL_COLOR, 2.0)
 		if host._hidden:
-			var shade := PackedVector2Array([Vector2(1.0, top), Vector2(host.width - 1.0, top), Vector2(host.width - 1.0, bottom), Vector2(1.0, bottom)])
 			var clear := Color(HidingSpot.HIDDEN_SHADE, 0.0)
-			draw_polygon(shade, PackedColorArray([HidingSpot.HIDDEN_SHADE, HidingSpot.HIDDEN_SHADE, clear, clear]))
-		var fill := HidingSpot.STRIP_HIDDEN if host._hidden else HidingSpot.STRIP_COLOR
-		var step := HidingSpot.STRIP_WIDTH + HidingSpot.STRIP_GAP
-		var x := 1.0
-		var index := 0
-		while x + HidingSpot.STRIP_WIDTH <= host.width:
-			var drift := host.strip_offset(index)
-			# 每條長度差一兩像素，下緣不會切成一直線。
-			var end := bottom - float((index * 7 + host.cell.x) % 3)
-			var strip := PackedVector2Array([Vector2(x, top + 1.0), Vector2(x + HidingSpot.STRIP_WIDTH, top + 1.0),
-					Vector2(x + HidingSpot.STRIP_WIDTH + drift, end), Vector2(x + drift, end)])
-			draw_colored_polygon(strip, fill)
-			var hem := end - HidingSpot.HEM_HEIGHT
-			draw_colored_polygon(PackedVector2Array([Vector2(x + drift * 0.8, hem), Vector2(x + HidingSpot.STRIP_WIDTH + drift * 0.8, hem),
-					Vector2(x + HidingSpot.STRIP_WIDTH + drift, end), Vector2(x + drift, end)]), HidingSpot.STRIP_HEM)
-			var shine := top + 1.0 + (end - top) * 0.7
-			draw_line(Vector2(x + 0.5, top + 2.0), Vector2(x + 0.5 + drift * 0.7, shine), HidingSpot.STRIP_EDGE, 1.0)
-			draw_rect(Rect2(x + 1.0, top - 1.0, 2.0, 3.0), HidingSpot.CLAMP_COLOR)  # 夾在橫桿上的夾扣
-			x += step
-			index += 1
+			draw_polygon(PackedVector2Array([Vector2(4.0, 3.0 - host.height), Vector2(host.width - 4.0, 3.0 - host.height), Vector2(host.width - 4.0, -1.0), Vector2(4.0, -1.0)]),
+					PackedColorArray([HidingSpot.HIDDEN_SHADE, HidingSpot.HIDDEN_SHADE, clear, clear]))
+		# 每條上端夾在橫桿上不動，下端跟著晃。
+		var tint := PackedColorArray([HidingSpot.STRIP_HIDDEN if host._hidden else HidingSpot.STRIP_TINT])
+		for i in HidingSpot.STRIP_EDGES.size() - 1:
+			var left := HidingSpot.STRIP_EDGES[i]
+			var right := HidingSpot.STRIP_EDGES[i + 1]
+			var drift := host.strip_offset(i)
+			draw_polygon(PackedVector2Array([Vector2(left * host.width, -host.height), Vector2(right * host.width, -host.height),
+					Vector2(right * host.width + drift, 0.0), Vector2(left * host.width + drift, 0.0)]), tint,
+					PackedVector2Array([Vector2(left, 0.0), Vector2(right, 0.0), Vector2(right, 1.0), Vector2(left, 1.0)]), host._strips)

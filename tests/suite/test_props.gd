@@ -583,8 +583,19 @@ func _test_suspended_load() -> void:
 	# 敵方的子彈打不動它。
 	crate.hurtbox.receive(DamageInfo.create(3, Combat.Team.ENEMY, &"test_enemy_shot"))
 	check(crate.is_hanging(), "enemy fire does not release the crate")
-	crate.hurtbox.receive(DamageInfo.create(1, Combat.Team.PLAYER, &"test_player_shot"))
-	check(crate.state == SuspendedLoad.State.FALLING and not crate.hurtbox.enabled, "a player hit releases the chain")
+	# 鏈條與橘色扣環也打得到（NE-623）：真的子彈飛過貨箱上面的鏈條，沒有碰到貨箱。
+	var chain := crate.hurtbox.parts[0]
+	check(crate._shackle.visible and crate.hurtbox.parts.size() == 1, "the chain has an orange shackle and can be hit on its own")
+	chain.receive(DamageInfo.create(3, Combat.Team.ENEMY, &"test_enemy_shot"))
+	check(crate.is_hanging(), "enemy fire on the chain does not release the crate either")
+	var pistol := load("res://data/weapons/pistol.tres") as WeaponData
+	WeaponSystem.fire(pistol, crate._shackle.global_position + Vector2(-60.0, 0.0), Vector2.RIGHT, Combat.Team.PLAYER)
+	for i in 20:
+		if not crate.is_hanging():
+			break
+		await physics_frames(1)
+	check(crate.state == SuspendedLoad.State.FALLING and not crate.hurtbox.enabled and not chain.enabled, "a player bullet through the shackle drops the crate")
+	check(not crate._shackle.visible, "the shackle is gone once it is shot off")
 	for i in 180:
 		if crate.state == SuspendedLoad.State.LANDED:
 			break
@@ -799,9 +810,10 @@ func _test_live_cable() -> void:
 	player.health.setup(20, 0.0)
 	var enemy_before := enemy.health.current
 	cable.hurtbox.receive(DamageInfo.create(1, Combat.Team.ENEMY, &"test_enemy_shot"))
-	check(cable.state == LiveCable.State.HANGING, "enemy fire cannot cut the cable")
+	check(cable.state == LiveCable.State.HANGING and cable._shackle.visible, "enemy fire cannot cut the cable")
 	cable.hurtbox.receive(DamageInfo.create(1, Combat.Team.PLAYER, &"test_player_shot"))
 	check(cable.state == LiveCable.State.WARNING and not cable._hit_players.active, "a player hit cuts the cable and the water warns before going live")
+	check(not cable._shackle.visible, "the orange shackle comes off with the cable")
 	await runner.get_tree().create_timer(cable_data.warning_seconds + 0.25).timeout
 	await physics_frames(3)
 	check(cable.is_live(), "after the warning the water is live")
@@ -962,6 +974,10 @@ func _test_crumbling_walkway() -> void:
 	var first := walkway.segment_rect(0)
 	check(is_equal_approx(first.position.x, 10.0 * 16.0) and is_equal_approx(walkway.deck_top(), 15.0 * 16.0), "the deck starts at the left edge of its cell, level with the top of that cell: %s" % first)
 	var top := walkway.deck_top()
+	await physics_frames(2)
+	SwayKick.graze(level.get_world_2d().direct_space_state, Vector2(first.get_center().x, top - 20.0), Vector2(first.get_center().x, top + 20.0))
+	check(walkway._knock[0] > 0.0 and is_zero_approx(walkway._knock[1]) and walkway.segment_state(0) == CrumblingWalkway.Piece.INTACT,
+			"a bullet knocks the piece it hits, and that piece still holds")
 
 	# 站著不動：那一片先預警（還站得住），過了預警時間掉下去，人跟著掉。
 	var stand := walkway.segment_rect(3)
@@ -1082,6 +1098,10 @@ func _test_hiding_spot() -> void:
 	var floor_y := spot.global_position.y
 	var inside_x := spot.global_position.x + spot.width * 0.5
 	check(is_equal_approx(spot.global_position.x, 20.0 * 16.0), "the alcove starts at the left edge of its cell: %.1f" % spot.global_position.x)
+	await physics_frames(2)
+	var mid := Vector2(inside_x, floor_y - 20.0)
+	SwayKick.graze(level.get_world_2d().direct_space_state, mid + Vector2(-60.0, 0.0), mid + Vector2(60.0, 0.0))
+	check(spot._sway > 0.5, "a bullet through the curtain makes the strips swing the way it flew")
 
 	# 站在簾子裡：還藏不住。蹲下：藏好了。
 	player.global_position = Vector2(inside_x, floor_y)
@@ -2040,7 +2060,7 @@ func _test_decoy_radio() -> void:
 	radio.hurtbox.receive(DamageInfo.create(1, Combat.Team.ENEMY, &"test_enemy_shot"))
 	check(not radio.is_playing(), "enemy fire does not start the radio")
 	radio.hurtbox.receive(DamageInfo.create(1, Combat.Team.PLAYER, &"test_player_shot"))
-	check(radio.is_playing(), "a player hit starts the radio")
+	check(radio.is_playing() and radio._hop > 0.0, "a player hit starts the radio and makes it jump")
 	await frames(3)
 	check(enemy.is_lured(), "an unaware enemy in range is drawn to the radio")
 	var start_gap := absf(radio.global_position.x - enemy.global_position.x)

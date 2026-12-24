@@ -155,6 +155,25 @@ static func touch(area: Node, at: Vector2, along: Vector2, by_player: bool, wide
 	var impact := area as PropImpact if area is PropImpact else prop.get_node_or_null(^"PropImpact") as PropImpact
 	if impact != null:
 		impact.struck(at, along, by_player, wide)
+	if prop.has_method(&"grazed"):
+		prop.call(&"grazed", at, along)
+
+
+## 自己畫、自己動的機關（門簾、走道、收音機）用：子彈飛過、近戰揮過 area 時呼叫它的 grazed(at, along)。不擋子彈。
+static func listen(owner_node: Node2D, area: Rect2) -> void:
+	var shape := RectangleShape2D.new()
+	shape.size = area.size
+	var collision := CollisionShape2D.new()
+	collision.shape = shape
+	collision.position = area.get_center()
+	var listener := Area2D.new()
+	listener.name = "HitArea"
+	listener.collision_layer = Layers.SWAYING
+	listener.collision_mask = 0
+	listener.monitoring = false
+	listener.input_pickable = false
+	listener.add_child(collision)
+	owner_node.add_child(listener)
 
 
 ## 爆炸（Fx.explosion 對整個群組呼叫）：範圍內的擺設往遠離爆炸的方向擺，越近越大。

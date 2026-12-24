@@ -43,6 +43,8 @@ const FRAME_PIN := Rect2(112, 194, 16, 24)
 const DEFAULTS := JanusConfig.DEFAULTS
 
 ## 弱點鎖扣（NE-564）的鋼色：和閘門門框同一套。
+const GLINT_PERIOD := 3.2
+const GLINT_ALPHA := 0.7
 const CLASP_STEEL := Color("3a414b")
 const CLASP_EDGE := Color("66707c")
 const CLASP_DARK := Color("1c2026")
@@ -760,7 +762,7 @@ func _show_open_parts() -> void:
 
 
 ## 弱點的鎖扣（NE-564）：倒角的鋼片、上面一個鎖環、中間一個鎖孔，和框架同一套鋼色，不是平塗的方塊。
-## 打不到時就是框架的一部分；打得到時鎖環亮起警示色，並和吊箱最弱的一環同一個節奏反光（減少閃爍時只亮不閃）。
+## 打不到時就是框架的一部分；打得到時鎖環亮起警示色，並慢慢反光（減少閃爍時只亮不閃）。
 func _draw_clasp(id: StringName, center: Vector2, size: Vector2) -> void:
 	var open := is_part_open(id) and not halted
 	var steel := CLASP_STEEL.darkened(0.45) if halted else CLASP_STEEL
@@ -781,15 +783,15 @@ func _draw_clasp(id: StringName, center: Vector2, size: Vector2) -> void:
 	draw_circle(center + Vector2(0.0, -0.6), 0.9, CLASP_DARK)
 	draw_line(center + Vector2(0.0, -0.2), center + Vector2(0.0, hh * 0.55), CLASP_DARK, 0.7)
 	if open:
-		var glow := SuspendedLoad.GLINT_ALPHA * _clasp_glint()
+		var glow := GLINT_ALPHA * _clasp_glint()
 		draw_line(center + Vector2(hw * 0.45, -hh + 0.8), center + Vector2(hw * 0.45, hh - 0.8), Color(1.0, 0.9, 0.68, glow), 1.0)
 
 
-## 鎖扣反光的亮度（0～1）：和吊箱最弱一環同一條曲線與週期；減少閃爍時固定在中間亮度。
+## 鎖扣反光的亮度（0～1）；減少閃爍時固定在中間亮度。
 func _clasp_glint() -> float:
 	if Settings.get_reduce_flashes():
 		return 0.6
-	var wave := 0.5 + 0.5 * sin(_anim_time * TAU / SuspendedLoad.GLINT_PERIOD)
+	var wave := 0.5 + 0.5 * sin(_anim_time * TAU / GLINT_PERIOD)
 	return wave * wave
 
 

@@ -14,13 +14,21 @@ const GROUP := &"live_cables"
 const CABLE_MAX := 72.0
 ## 吊著的下端至少離地這麼高：在人的頭頂上，朝人平射不會誤打到（NE-595）。
 const CLEAR_HEIGHT := 50.0
-## 露出來的銅線長度與粗細、吊點的絕緣子高度。
-const BARE_LENGTH := 9.0
-const BARE_THICKNESS := 2.2
+## 撕開的那一頭（外皮裂開、銅線散開）：圖上每單位的像素、電纜接進來的地方。
+const TORN_ART := "res://art/props/drawn_fixtures/torn_cable.png"
+const TORN_DENSITY := 12.0
+const TORN_GRIP := Vector2(6.0, 37.0)
+## 吊點的絕緣子高度。
 const MOUNT_LENGTH := 11.0
-const CABLE_COLOR := Color("1b2028")
-const CABLE_EDGE := Color("48525f")
-const CONDUIT_COLOR := Color("4a5361")
+## 電纜的外皮（沿長度重複）與粗細、上面那段固定導管的粗細。
+const SHEATH_ART := "res://art/props/drawn_fixtures/cable.png"
+const THICKNESS := 2.4
+const CONDUIT_THICKNESS := 3.0
+## 多出來的電纜折三折、用橘色扣環綁住：綁在電纜的哪一段（0＝上、1＝下）、折起來的一半多高、股與股隔多遠。射斷扣環，折起來的那段鬆開垂進水裡。
+const FOLD_AT := 0.4
+const FOLD_HALF := 9.0
+const FOLD_GAP := 1.9
+const POINTS := 14
 ## 吊著時偶爾冒火花的間隔（秒）。
 const SPARK_EVERY := Vector2(0.6, 1.6)
 const ARC_EVERY := LiveWater.ARC_EVERY
@@ -30,8 +38,9 @@ const HURTBOX_WIDTH := 10.0
 const PROMPT_REACH := 150.0
 
 var _curve := PackedVector2Array()
-var _curve_edge := PackedVector2Array()
-var _bare := PackedVector2Array([Vector2.ZERO, Vector2.ZERO])
+var _sheath: Line2D
+var _shackle: ReleaseShackle
+var _torn: Texture2D
 var data: LiveCableData
 var cell := Vector2i.ZERO
 var state: State = State.HANGING
@@ -62,13 +71,13 @@ func configure(p_data: LiveCableData, p_cell: Vector2i, anchor_height: float) ->
 
 
 func _ready() -> void:
-	_curve.resize(9)
-	_curve_edge.resize(9)
+	_curve.resize(POINTS)
 	if data == null:
 		push_error("[LiveCable] 未指定 LiveCableData，已移除。")
 		queue_free()
 		return
 	add_to_group(GROUP)
+	_torn = LitTextures.load_texture(TORN_ART, Vector2i(96, 64))
 	health = HealthComponent.new()
 	add_child(health)
 	health.setup(1, 0.0)
@@ -85,6 +94,17 @@ func _ready() -> void:
 	water.open_surface = true
 	add_child(water)
 	water.setup(data.water_width, data.damage, data.source_id)
+	_sheath = Line2D.new()
+	_sheath.show_behind_parent = true
+	_sheath.texture = LitTextures.load_texture(SHEATH_ART, Vector2i(256, 32))
+	_sheath.texture_mode = Line2D.LINE_TEXTURE_TILE
+	_sheath.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	_sheath.width = THICKNESS
+	_sheath.joint_mode = Line2D.LINE_JOINT_ROUND
+	add_child(_sheath)
+	_shackle = ReleaseShackle.new(false)
+	_shackle.rotation = -PI * 0.5  # 橫著夾住那三股
+	add_child(_shackle)
 	var hint := data.hint_for(Story.language)
 	if not hint.is_empty():
 		_prompt = WorldPrompt.new()
@@ -93,6 +113,7 @@ func _ready() -> void:
 		_prompt.offset = Vector2(0.0, -_cable_bottom() - 20.0)
 		_prompt.reach_check = _prompt_in_reach
 		add_child(_prompt)
+	_lay_cable()
 	_spark_in = randf_range(SPARK_EVERY.x, SPARK_EVERY.y)
 
 
@@ -131,8 +152,9 @@ func cut() -> bool:
 	hurtbox.enabled = false
 	if _prompt != null:
 		_prompt.enabled = false
-	Fx.sparks(global_position + Vector2(0.0, -_anchor_height + 4.0), LIVE_COLOR, 8, 160.0, 0.35)
-	Sfx.play(&"zap", -6.0)
+	_shackle.snap_off()
+	Fx.sparks(global_position + Vector2(0.0, -_cable_bottom()), LIVE_COLOR, 6, 160.0, 0.35)
+	Sfx.play(&"cable_cut")
 	EventBus.world_noise.emit(global_position, 0.6)
 	water.warn()
 	return true
@@ -157,6 +179,7 @@ func _process(delta: float) -> void:
 				state = State.SPENT
 		State.SPENT:
 			set_process(false)
+	_lay_cable()
 	queue_redraw()
 
 
@@ -165,37 +188,60 @@ func _go_live() -> void:
 	_drop = 1.0
 	water.go_live(data.live_seconds)
 	Fx.flash_light(global_position + Vector2(0.0, -8.0), LIVE_COLOR, data.water_width * 0.8, 1.2, data.live_seconds, data.live_seconds * 0.6)
-	Sfx.play(&"zap", -1.0)
+	Sfx.play(&"arc_discharge")
 	electrified.emit(self)
 
 
 func _draw() -> void:
 	if data == null:
 		return
-	# 電纜：吊點固定，下端在吊著時輕輕晃，斷了之後落到水面並蜷在水裡。
+	# 吊點更高時上面先接一段固定的導管。
 	var top := Vector2(0.0, -_mount_height())
 	if _mount_height() < _anchor_height:
-		draw_line(Vector2(0.0, -_anchor_height), top, CONDUIT_COLOR, 2.0)
-		draw_line(Vector2(-0.8, -_anchor_height), top + Vector2(-0.8, 0.0), CABLE_EDGE, 0.5)
-	var start := top + Vector2(0.0, MOUNT_LENGTH)
-	var sway := 0.0 if Settings.get_reduce_ui_motion() else sin(_time * 1.7) * 2.0
-	var hanging_end := Vector2(sway, -_cable_bottom())
-	var fallen_end := Vector2(10.0, -1.0)
-	var end := hanging_end.lerp(fallen_end, _drop) if state != State.HANGING else hanging_end
-	# 垂著是重力拉直的一條，斷了之後中段鬆垂、尾端在水裡彎起來。
-	var belly := start.lerp(end, 0.62) + Vector2(3.5 + 6.0 * _drop, 0.0)
-	for i in _curve.size():
-		var t := float(i) / (_curve.size() - 1)
-		_curve[i] = start.lerp(belly, t).lerp(belly.lerp(end, t), t)
-		_curve_edge[i] = _curve[i] + Vector2(-0.7, 0.0)
-	draw_polyline(_curve, CABLE_COLOR, 2.4, true)
-	draw_polyline(_curve_edge, CABLE_EDGE, 0.7, true)  # 受光的一側
-	# 斷口：外皮剝開，露出一截銅線；吊點是一顆絕緣子。
-	_bare[0] = end
-	_bare[1] = end + _curve[-2].direction_to(end) * BARE_LENGTH
-	GearArt.draw_cable(self, &"copper_cable", _bare, BARE_THICKNESS)
+		draw_set_transform(Vector2(0.0, -_anchor_height), PI * 0.5)
+		GearArt.draw_rail(self, 0.0, _anchor_height - _mount_height(), 0.0, CONDUIT_THICKNESS)
+		draw_set_transform(Vector2.ZERO)
+	var end := _curve[-1]
 	if state == State.HANGING:
 		# 斷口還帶電：一小團忽明忽暗的光，遠遠就看得出來。
 		var flicker := 0.5 if Settings.get_reduce_flashes() else 0.5 + 0.3 * sin(_time * 11.0) * sin(_time * 4.3)
 		draw_texture_rect(LightKit.soft_texture(), Rect2(end - Vector2(7.0, 5.0), Vector2(14.0, 14.0)), false, Color(LIVE_COLOR, flicker))
-	GearArt.draw(self, &"insulator", start, PI * 0.5)
+	# 斷口：外皮剝開，露出一截銅線；吊點是一顆絕緣子。
+	draw_set_transform(end, _curve[-2].direction_to(end).angle(), Vector2.ONE / TORN_DENSITY)
+	draw_texture(_torn, -TORN_GRIP)
+	draw_set_transform(Vector2.ZERO)
+	GearArt.draw(self, &"insulator", _curve[0], PI * 0.5)
+
+
+## 電纜走過的點：吊著時中段折三折綁在扣環裡、下端輕輕晃；斷了之後折起來的那段拉直，尾端落進水裡彎起來。
+func _lay_cable() -> void:
+	var start := Vector2(0.0, MOUNT_LENGTH - _mount_height())
+	var sway := 0.0 if Settings.get_reduce_ui_motion() else sin(_time * 1.7) * 2.0
+	var end := Vector2(sway, -_cable_bottom())
+	var span := end.y - start.y
+	var middle := start.y + span * FOLD_AT
+	var half := minf(FOLD_HALF, span * 0.2)
+	var shift := sway * FOLD_AT * 0.5
+	var left := shift - FOLD_GAP
+	var right := shift + FOLD_GAP
+	_curve[0] = start
+	_curve[1] = Vector2(left * 0.6, middle - half - 3.0)
+	_curve[2] = Vector2(left, middle - half)
+	_curve[3] = Vector2(left, middle + half - 1.0)
+	_curve[4] = Vector2((left + shift) * 0.5, middle + half)
+	_curve[5] = Vector2(shift, middle + half - 1.0)
+	_curve[6] = Vector2(shift, middle - half + 1.0)
+	_curve[7] = Vector2((right + shift) * 0.5, middle - half)
+	_curve[8] = Vector2(right, middle - half + 1.0)
+	_curve[9] = Vector2(right, middle + half)
+	for i in range(10, POINTS):
+		var t := float(i - 9) / (POINTS - 10)
+		_curve[i] = Vector2(lerpf(right, end.x, smoothstep(0.0, 1.0, t)), lerpf(middle + half, end.y, t))
+	_shackle.position = Vector2(shift, middle)
+	if _drop > 0.0:
+		var fallen := Vector2(10.0, -1.0)
+		var belly := start.lerp(fallen, 0.62) + Vector2(9.5, 0.0)
+		for i in POINTS:
+			var t := float(i) / (POINTS - 1)
+			_curve[i] = _curve[i].lerp(start.lerp(belly, t).lerp(belly.lerp(fallen, t), t), _drop * _drop)
+	_sheath.points = _curve

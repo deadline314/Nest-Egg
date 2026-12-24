@@ -27,12 +27,15 @@ const SHAKE_RATE := 70.0
 const PROMPT_MARGIN := 56.0
 const PROMPT_HEIGHT := 80.0
 
-const DECK_COLOR := Color("2c333d")
+const ART := "res://art/props/drawn_fixtures/walkway.png"
+## 圖上每一像素的世界距離是幾分之一；圖的最上緣（格柵的齒）比走道面高多少。
+const ART_DENSITY := 6.0
+const ART_LIFT := 0.8
+## 屋頂的夜光很弱：圖提亮到和旁邊的平台同一階，走道面留一條濕亮的邊，看得出哪裡能踩。
+const ART_TONE := Color(1.75, 1.75, 1.8)
 const DECK_EDGE := Color("71859a")
-const STRINGER_COLOR := Color("4a3b33")
-const TRUSS_COLOR := Color("262b33")
-const RUST_COLOR := Color(0.55, 0.3, 0.16, 0.6)
-const HOLE_COLOR := Color("161a20")
+## 斷口撕開的缺角往下到側樑的底。
+const TEAR_DEPTH := 13.0
 ## 裂開的缺口露出底下的黑，斷口是剛撕開、還沒生鏽的亮鐵。
 const GAP_COLOR := Color("07080b")
 const TORN_COLOR := Color("b9a48c")
@@ -40,6 +43,12 @@ const TORN_COLOR := Color("b9a48c")
 const SAG_PIXELS := 5.0
 const SAG_ANGLE := 0.16
 const CRUMB_EVERY := 0.09
+## 平常隔幾秒自己掉一點鏽（秒）；被子彈擦到時那一片彈一下（像素、秒），鐵聲最短隔多久再響。
+const FLAKE_EVERY := Vector2(2.5, 6.0)
+const KNOCK_PIXELS := 1.6
+const KNOCK_SECONDS := 0.35
+const KNOCK_RATE := 46.0
+const KNOCK_SOUND_GAP_MS := 120
 const FLAKES := {"color": "#c08a5e", "speed": 40.0, "size": 2.2}
 
 var data: CrumblingWalkwayData
@@ -58,6 +67,10 @@ var _drop_speed := PackedFloat32Array()
 var _shapes: Array[CollisionShape2D] = []
 var _sensor: Area2D
 var _prompt: WorldPrompt
+var _art: Texture2D
+var _knock := PackedFloat32Array()
+var _knock_sound_at := 0
+var _flake_in := 1.0
 var _on_screen := true
 var _animating := false
 var _time := 0.0
@@ -84,6 +97,8 @@ func configure(p_data: CrumblingWalkwayData, p_cell: Vector2i, tile_size: int) -
 	_drop.fill(0.0)
 	_drop_speed.resize(_starts.size())
 	_drop_speed.fill(0.0)
+	_knock.resize(_starts.size())
+	_knock.fill(0.0)
 
 
 func _ready() -> void:
@@ -92,6 +107,7 @@ func _ready() -> void:
 		queue_free()
 		return
 	add_to_group(GROUP)
+	_art = LitTextures.load_texture(ART, Vector2i(1344, 150))
 	position.x -= _tile * 0.5  # 關卡把生成物放在格子中央；走道從格子左緣開始
 	var body := StaticBody2D.new()
 	body.name = "Deck"
@@ -128,6 +144,7 @@ func _ready() -> void:
 		_prompt.position = Vector2(minf(48.0, length * 0.5), _top)
 		_prompt.offset = Vector2(0.0, -34.0)
 		add_child(_prompt)
+	SwayKick.listen(self, Rect2(0.0, _top, length, _art.get_height() / ART_DENSITY - ART_LIFT))
 	var notifier := VisibleOnScreenNotifier2D.new()
 	notifier.rect = Rect2(Vector2(-8.0, _top - 8.0), Vector2(length + 16.0, 40.0))
 	notifier.screen_entered.connect(_on_screen_entered)
@@ -225,6 +242,14 @@ func _physics_process(delta: float) -> void:
 					_state[i] = Piece.INTACT
 					_timer[i] = 0.0
 				any_moving = true
+		if _knock[i] > 0.0:
+			_knock[i] = move_toward(_knock[i], 0.0, delta / KNOCK_SECONDS)
+			any_moving = true
+	if _on_screen:
+		_flake_in -= delta
+		if _flake_in <= 0.0:
+			_flake_in = randf_range(FLAKE_EVERY.x, FLAKE_EVERY.y)
+			_shed(randi() % _state.size())
 	if any_moving or _animating:
 		_animating = any_moving
 		if _on_screen:
@@ -262,14 +287,33 @@ func _crowded_segments() -> int:
 	return mask
 
 
+## 子彈或刀擦過：那一片彈一下、掉幾片鏽。只是回應，不會讓它提早塌。
+func grazed(at: Vector2, _along: Vector2) -> void:
+	var index := segment_at(at.x)
+	if index < 0 or not is_solid(index):
+		return
+	if not Settings.get_reduce_ui_motion():
+		_knock[index] = 1.0
+	GunFx.chips(FLAKES, Fx.particles(3), at, Vector2.DOWN, Color.WHITE)
+	var now := Time.get_ticks_msec()
+	if now >= _knock_sound_at:
+		_knock_sound_at = now + KNOCK_SOUND_GAP_MS
+		Sfx.play(&"mat_metal", -12.0, 0.1)
+
+
+## 平常自己掉下來的一點鏽。
+func _shed(index: int) -> void:
+	if _state[index] == Piece.INTACT:
+		GunFx.chips(FLAKES, 1, global_position + Vector2(_starts[index] + randf() * _widths[index], _top + 12.0), Vector2.DOWN, Color.WHITE)
+
+
 func _warn(index: int) -> void:
 	_state[index] = Piece.WARNING
 	_timer[index] = data.warn_seconds
 	var rect := segment_rect(index)
 	Fx.dust(Vector2(rect.get_center().x, rect.end.y), 3, rect.size.x * 0.8)
 	Fx.sparks(Vector2(global_position.x + _starts[index] + _split(index), rect.position.y + 3.0), Palette.WARNING, 5, 110.0, 0.3, Vector2.DOWN, 1.8, 500.0)
-	Sfx.play(&"rattle", -9.0, 0.12)
-	Sfx.play(&"mat_metal", -7.0, 0.08, 0, 1.35)  # 一聲短而高的金屬聲：腳下這片要掉了
+	Sfx.play(&"walkway_creak")
 	segment_warned.emit(index)
 
 
@@ -281,22 +325,20 @@ func _fall(index: int) -> void:
 	_shapes[index].set_deferred(&"disabled", true)
 	var rect := segment_rect(index)
 	Fx.dust(Vector2(rect.get_center().x, rect.position.y), 5, rect.size.x)
-	Sfx.play(&"mat_metal", -5.0, 0.1)
+	Sfx.play(&"walkway_fall")
 	segment_fell.emit(index)
 
 
 # ---------------------------------------------------------------------------
-# 外觀：鋼格柵走道面、生鏽的側樑、底下的三角桁架；兩端有斜撐。不是一塊平板。
+# 外觀：一整條手繪的鋼走道（格柵面、生鏽的側樑、底下的桁架），每片取自己那一段。
 # ---------------------------------------------------------------------------
 
 func _draw() -> void:
 	if data == null:
 		return
-	_draw_strut(Vector2(0.0, _top + 5.0), -1.0)
-	_draw_strut(Vector2(length, _top + 5.0), 1.0)
 	for i in _starts.size():
 		var alpha := 1.0
-		var offset := Vector2(shake_offset(i), 0.0)
+		var offset := Vector2(shake_offset(i), sin(_knock[i] * KNOCK_SECONDS * KNOCK_RATE) * KNOCK_PIXELS * _knock[i])
 		var angle := 0.0
 		match _state[i]:
 			Piece.FALLEN:
@@ -337,13 +379,13 @@ func _draw_breaking(index: int, offset: Vector2) -> void:
 		var w := split if side == 0 else _widths[index] - split
 		var hinge := Vector2(_starts[index] + (0.0 if side == 0 else _widths[index]), _top)
 		draw_set_transform(hinge + offset, minf(SAG_ANGLE, SAG_PIXELS / maxf(w, 1.0)) * sag * (1.0 if side == 0 else -1.0))
-		_draw_segment(index, 0.0 if side == 0 else -w, w, 1.0)
+		_draw_segment(index, 0.0 if side == 0 else -w, w, 1.0, 0.0 if side == 0 else split)
 		# 斷口：參差的缺角，邊上一點亮鐵。
 		var x := w if side == 0 else -w
 		var into := -1.0 if side == 0 else 1.0
 		var bite := into * lerpf(1.5, 4.0, grow)
-		draw_colored_polygon(PackedVector2Array([Vector2(x - into, -0.5), Vector2(x + bite, -0.5), Vector2(x + bite * 0.35, 2.2), Vector2(x + bite * 0.8, 3.6), Vector2(x, 5.6), Vector2(x - into, 5.6)]), GAP_COLOR)
-		draw_line(Vector2(x + bite, 0.0), Vector2(x + bite * 0.35, 2.2), TORN_COLOR, 0.8)
+		draw_colored_polygon(PackedVector2Array([Vector2(x - into, -0.5), Vector2(x + bite, -0.5), Vector2(x + bite * 0.35, TEAR_DEPTH * 0.4), Vector2(x + bite * 0.8, TEAR_DEPTH * 0.65), Vector2(x, TEAR_DEPTH), Vector2(x - into, TEAR_DEPTH)]), GAP_COLOR)
+		draw_line(Vector2(x + bite, 0.0), Vector2(x + bite * 0.35, TEAR_DEPTH * 0.4), TORN_COLOR, 0.8)
 
 
 ## 裂縫裡掉下來的鐵鏽與灰。
@@ -352,34 +394,10 @@ func _crumble(index: int) -> void:
 	GunFx.chips(FLAKES, Fx.particles(2), at, Vector2.DOWN, Color.WHITE)
 
 
-## 一片走道，以走道面中點為原點：x0 是左緣，w 是寬度。
-func _draw_segment(index: int, x0: float, w: float, alpha: float) -> void:
-	var x1 := x0 + w - 1.0  # 片與片之間留 1 像素的縫
-	# 桁架：上下弦加 V 字腹桿。
-	draw_line(Vector2(x0 + 1.0, 11.0), Vector2(x1 - 1.0, 11.0), Color(TRUSS_COLOR, alpha), 1.0)
-	var x := x0 + 1.0
-	var up := true
-	while x < x1 - 1.0:
-		var nx := minf(x + 4.0, x1 - 1.0)
-		draw_line(Vector2(x, 5.0 if up else 11.0), Vector2(nx, 11.0 if up else 5.0), Color(TRUSS_COLOR, alpha), 1.0)
-		x = nx
-		up = not up
-	# 側樑（生鏽的槽鋼）與走道面。
-	draw_rect(Rect2(x0, 3.0, x1 - x0, 2.0), Color(STRINGER_COLOR, alpha))
-	draw_rect(Rect2(x0, 0.0, x1 - x0, 3.0), Color(DECK_COLOR, alpha))
-	var hole := x0 + 2.0
-	while hole < x1 - 1.0:
-		draw_rect(Rect2(hole, 1.0, 1.0, 1.0), Color(HOLE_COLOR, alpha))
-		hole += 3.0
-	# 鏽斑位置跟著片號固定，每片不一樣。
-	var seed := (index * 37 + cell.x * 11) % 17
-	draw_rect(Rect2(x0 + 2.0 + float(seed % 7) * w / 9.0, 2.0, 4.0, 3.0), Color(RUST_COLOR, RUST_COLOR.a * alpha))
-	draw_line(Vector2(x0, 0.5), Vector2(x1, 0.5), Color(DECK_EDGE, alpha), 1.0)
-	# 接縫處的連接板。
-	draw_rect(Rect2(x1 - 2.0, 1.0, 2.0, 4.0), Color(TRUSS_COLOR, alpha))
-
-
-## 走道端點的斜撐：從走道底下斜斜插進兩側的牆或平台。
-func _draw_strut(anchor: Vector2, side: float) -> void:
-	draw_line(anchor, anchor + Vector2(7.0 * side, 9.0), TRUSS_COLOR, 2.0)
-	draw_line(anchor + Vector2(0.0, -1.0), anchor + Vector2(3.0 * side, -1.0), STRINGER_COLOR, 2.0)
+## 一片走道，以走道面為 y＝0：x0 是左緣，w 是寬度，from 是從這一片的哪裡開始（斷成兩半時用）。圖是整條畫的，每片取自己那一段。
+func _draw_segment(index: int, x0: float, w: float, alpha: float, from := 0.0) -> void:
+	var size := _art.get_size() / ART_DENSITY
+	var source := fposmod(_starts[index] + from, size.x)
+	var shown := minf(w, size.x - source)
+	draw_texture_rect_region(_art, Rect2(x0, -ART_LIFT, shown, size.y), Rect2(source * ART_DENSITY, 0.0, shown * ART_DENSITY, _art.get_height()), Color(ART_TONE, alpha))
+	draw_line(Vector2(x0, 0.3), Vector2(x0 + shown, 0.3), Color(DECK_EDGE, alpha), 0.7)

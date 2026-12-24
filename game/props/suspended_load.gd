@@ -1,6 +1,7 @@
 class_name SuspendedLoad
 extends StaticBody2D
-## 吊掛貨物（NE-397）：鏈條吊著的貨箱，兩條吊帶繞過貨箱、在上面的吊環扣在鉤子上（NE-473）。被玩家的子彈、近戰或爆炸打到就鬆開，垂直砸下去：
+## 吊掛貨物（NE-397）：鏈條吊著的貨箱，兩條吊帶繞過貨箱、在上面的吊環扣在鉤子上（NE-473）。鏈條最弱的一環是橘色扣環。
+## 玩家的子彈、近戰或爆炸打到貨箱、鏈條或扣環就鬆開，垂直砸下去：
 ## 落地時傷害正下方的敵人（不傷害玩家），之後留在原地當掩體（擋路也擋子彈），遠程敵人也會躲到它後面（CoverSpots，NE-415）。
 ## 吊著的時候不擋路、不擋子彈，角色可以從底下走過；地上有一塊淡影標出它會砸在哪裡。
 ## 原點在落地那一格的底邊中點。外觀、高度與傷害來自 SuspendedLoadData。狀態（掉下來了沒）跟著檢查點保存。
@@ -11,11 +12,14 @@ enum State { HANGING, FALLING, LANDED }
 
 const GROUP := &"suspended_loads"
 const CHAIN_TEXTURE := "res://art/environment/scene_props/dock_warehouse/dock_warehouse__hoist_chain.png"
-## 鏈條貼圖在遊戲裡的寬度與最長長度（世界像素）；吊點比這個高時鏈條從貼圖的長度往下掛，上面接一條細纜。
+## 鏈條貼圖在遊戲裡的寬度與最長長度（世界像素）；最上面是起重滑車，吊點比這個高時中間的鏈節重複接上去。
 const CHAIN_WIDTH := 11.0
 const CHAIN_MAX_LENGTH := 96.0
 ## 鏈條貼圖最下面是旋轉座與吊鉤（從貼圖高度的這個比例往下），上面一環是最弱的那一環；斷的是它，鉤子、吊環與吊帶跟著貨箱掉下去。
 ## 用比例不用像素列：匯入時貼圖可能被縮小。
+const LINKS_FROM := 120.0 / 768.0
+## 八對鏈節剛好重複一次的長度。
+const LINKS_LOOP := 402.5 / 768.0
 const HOOK_FROM := 604.0 / 768.0
 const WEAK_LINK_FROM := 556.0 / 768.0
 const HOOK_PIXELS := CHAIN_MAX_LENGTH * (1.0 - HOOK_FROM)
@@ -38,17 +42,22 @@ const SWAY_RATE := 1.3
 const SNAP_SWING := 0.35
 const SNAP_RATE := 3.4
 const SNAP_SECONDS := 2.6
-## 謎題房卡住時的第一層提示（nudge）：多晃幾像素、鏈條響一下、最弱那一環反光，持續秒數。
+## 謎題房卡住時的第一層提示（nudge）：多晃幾像素、鏈條響一下、扣環亮一下，持續秒數。
 const NUDGE_PIXELS := 3.0
 const NUDGE_SECONDS := 2.2
-## 最弱那一環（貨箱上方第一環）的磨損反光：週期與亮度（克制，0 過曝）。
-const GLINT_PERIOD := 3.2
-const GLINT_ALPHA := 0.7
-## 反光最亮的那一刻，那一環鬆動一下：鉤子連貨箱往下沉幾像素又回來（看得出「就是這裡會斷」）。
+## 中彈那一下整條鏈抖動：幅度（像素；斷掉後留下的那截用弧度）、抖的快慢、多久停。
+const RATTLE_PIXELS := 1.6
+const RATTLE_ANGLE := 0.07
+const RATTLE_RATE := 52.0
+const RATTLE_SECONDS := 0.45
+## 隔一陣子扣環吃重鬆動一下：鉤子連貨箱往下沉幾像素又回來（看得出「就是這裡會斷」）。
+const JOLT_PERIOD := 3.2
 const JOLT_PIXELS := 1.5
 const JOLT_SECONDS := 0.24
 const PROMPT_REACH := 96.0
 const HURTBOX_PADDING := 3.0
+## 鏈條的受擊範圍多寬：鏈節加扣環的外形。
+const CHAIN_HIT_WIDTH := 8.0
 const SHADOW_ALPHA := 0.34
 ## 落地時把正下方的角色推到貨箱邊緣外多遠（像素），以及腳底在貨箱頂上方多少以內才算在底下。
 const SHOVE_MARGIN := 9.0
@@ -69,10 +78,12 @@ var _fall_speed := 0.0
 var _time := 0.0
 var _snap := 0.0
 var _nudge := 0.0
+var _rattle := 0.0
 var _cargo: Node2D
 var _shape_node: CollisionShape2D
 var _chain: _Chain
 var _sling: _Sling
+var _shackle: ReleaseShackle
 var _shadow: _Shadow
 var _prompt: WorldPrompt
 var _player_ref := PlayerRef.new()
@@ -126,15 +137,23 @@ func _ready() -> void:
 	_sling = _Sling.new()
 	_sling.owner_load = self
 	_cargo.add_child(_sling)
+	_shackle = ReleaseShackle.new()
+	_shackle.z_index = 1
+	_cargo.add_child(_shackle)
 
 	health = HealthComponent.new()
 	add_child(health)
 	health.setup(data.release_health, 0.0)
+	health.damaged.connect(_on_chain_hit)
 	health.died.connect(_on_released)
 	hurtbox = Hurtbox.new()
 	_cargo.add_child(hurtbox)
 	hurtbox.setup(Combat.Team.ENEMY, health, size_px + Vector2.ONE * HURTBOX_PADDING, Vector2(0, -size_px.y * 0.5))
 	hurtbox.hit_material = &"metal"
+	# 鏈條與扣環和貨箱共用同一份生命：從貨箱頂一路到吊點都打得到。
+	var chain_length := _anchor_height - _hang_height - size_px.y
+	hurtbox.add_part(&"chain", Vector2(CHAIN_HIT_WIDTH, chain_length), Vector2(0.0, -size_px.y - chain_length * 0.5), 1.0)
+	hurtbox.parts_take_melee = true
 
 	var hint := data.hint_for(Story.language)
 	if not hint.is_empty():
@@ -173,12 +192,17 @@ func cargo_center() -> Vector2:
 	return global_position + Vector2(0.0, -_drop - size_px.y * 0.5)
 
 
+func _on_chain_hit(_info: DamageInfo) -> void:
+	_rattle = 1.0
+	if health.current > 0:
+		Sfx.play(&"chain_hit")
+
+
 func _on_released(_info: DamageInfo) -> void:
 	release()
 
 
-## 鬆開鏈條開始往下掉。已經掉了就不做事。
-## 謎題房卡住時的第一層提示（不出字）：多晃一下、鏈條響、最弱那一環亮一下。只在還吊著時有用。
+## 謎題房卡住時的第一層提示（不出字）：多晃一下、鏈條響、扣環亮一下。只在還吊著時有用。
 func nudge() -> void:
 	if state != State.HANGING:
 		return
@@ -186,18 +210,26 @@ func nudge() -> void:
 	Sfx.play(&"brush_chain", -4.0)
 
 
+## 鬆開鏈條開始往下掉。已經掉了就不做事。
 func release() -> void:
 	if state != State.HANGING:
 		return
 	state = State.FALLING
 	_fall_speed = 0.0
 	_snap = 1.0
-	hurtbox.enabled = false
+	_rattle = 1.0
+	_stop_hits()
+	_shackle.snap_off()
 	if _prompt != null:
 		_prompt.enabled = false
-	Fx.impact(global_position + Vector2(0.0, -_drop - size_px.y), Vector2.UP, Palette.WARNING, 6)
-	Sfx.play(&"rattle", -3.0)
+	Sfx.play(&"chain_snap", -3.0)
 	EventBus.world_noise.emit(cargo_center(), 0.6)
+
+
+func _stop_hits() -> void:
+	hurtbox.enabled = false
+	for part in hurtbox.parts:
+		part.enabled = false
 
 
 func _physics_process(delta: float) -> void:
@@ -215,6 +247,9 @@ func _process(delta: float) -> void:
 	_time += delta
 	if _nudge > 0.0:
 		_nudge = move_toward(_nudge, 0.0, delta / NUDGE_SECONDS)
+		_shackle.shine(_nudge)
+	if _rattle > 0.0:
+		_rattle = move_toward(_rattle, 0.0, delta / RATTLE_SECONDS)
 	if _snap > 0.0:
 		_snap = move_toward(_snap, 0.0, delta / SNAP_SECONDS)
 		_chain.queue_redraw()
@@ -227,28 +262,23 @@ func _process(delta: float) -> void:
 func _place_cargo() -> void:
 	var sway := 0.0
 	if state == State.HANGING and not Settings.get_reduce_ui_motion():
-		sway = sin(_time * SWAY_RATE + float(cell.x)) * (SWAY_PIXELS + _nudge * NUDGE_PIXELS)
-	_cargo.position = Vector2(sway, -_drop + jolt())
+		sway = sin(_time * SWAY_RATE + float(cell.x)) * (SWAY_PIXELS + _nudge * NUDGE_PIXELS) + sin(_time * RATTLE_RATE) * RATTLE_PIXELS * _rattle
+	var sink := jolt()
+	_cargo.position = Vector2(sway, -_drop + sink)
+	_shackle.position = Vector2(0.0, -size_px.y - hook_bottom_above_cargo() - HOOK_PIXELS - (WEAK_LINK_PIXELS + sink) * 0.5)
 	_chain.queue_redraw()
 	_sling.queue_redraw()
 	_shadow.queue_redraw()
 
 
-## 最弱那一環反光到最亮時鬆動一下的下沉量（像素）；卡住提示時沉得多一點。「減少動態」時不動。
+## 扣環鬆動一下的下沉量（像素）；卡住提示時沉得多一點。「減少動態」時不動。
 func jolt() -> float:
 	if state != State.HANGING or Settings.get_reduce_ui_motion():
 		return 0.0
-	var peak := GLINT_PERIOD * 0.25   # 與 glint() 的最亮點同一刻
-	var since := fposmod(_time - peak + JOLT_SECONDS * 0.5, GLINT_PERIOD)
+	var since := fposmod(_time, JOLT_PERIOD)
 	if since > JOLT_SECONDS:
 		return 0.0
 	return sin(since / JOLT_SECONDS * PI) * (JOLT_PIXELS + _nudge * 1.5)
-
-
-## 最弱那一環的反光亮度（0～1）：慢慢亮起再暗下去，卡住提示時亮一下。
-func glint() -> float:
-	var wave := 0.5 + 0.5 * sin(_time * TAU / GLINT_PERIOD)
-	return minf(1.0, wave * wave + _nudge * 0.6)
 
 
 ## 吊鉤底邊（吊著時鏈條加鉤子的最下端）相對於貨箱頂多高：吊環在開口裡，吊帶從吊環往下繞貨箱。
@@ -261,8 +291,9 @@ func _land(with_effects: bool) -> void:
 	state = State.LANDED
 	_drop = 0.0
 	_shape_node.set_deferred(&"disabled", false)
+	_shackle.hide()
 	CoverSpots.register(self, Rect2(global_position - Vector2(size_px.x * 0.5, size_px.y), size_px))
-	hurtbox.enabled = false
+	_stop_hits()
 	if _prompt != null:
 		_prompt.enabled = false
 	if not with_effects:
@@ -282,8 +313,7 @@ func _land(with_effects: bool) -> void:
 	Fx.impact(global_position, Vector2.UP, Palette.TERRAIN_TOP, 8)
 	Feel.shake_strength(4.0, 0.22, Vector2.DOWN, global_position)
 	# 貨箱沒有破：木頭砸地的重響，不是打碎的聲音。
-	Sfx.play(&"mat_wood", 2.0)
-	Sfx.play(&"land_concrete", -2.0)
+	Sfx.play(&"load_land", -1.0)
 	EventBus.world_noise.emit(global_position, 1.0)
 	landed.emit(self)
 
@@ -342,39 +372,44 @@ class _Chain:
 		var top := -host._anchor_height
 		var hanging := host.state == SuspendedLoad.State.HANGING
 		var hook_px := SuspendedLoad.HOOK_PIXELS
-		var link_px := SuspendedLoad.WEAK_LINK_PIXELS
-		# 吊著：鏈條接到鉤子頂（鉤子、吊環、吊帶跟著貨箱畫）；鬆動那一下鏈條不跟著沉，最弱那一環下面露出一道縫。
-		# 鬆開後：斷的是最弱那一環，鏈條留在原處，少了那一環與下面的鉤子。
+		# 吊著：鏈條接到鉤子頂（鉤子、吊環、吊帶跟著貨箱畫）；鬆動那一下鏈條不跟著沉，扣環下面露出一道縫。
+		# 鬆開後：斷的是扣環，鏈條留在原處，少了那一環與下面的鉤子。
 		var cargo_top := -host._drop - host.size_px.y if hanging else -host._hang_height - host.size_px.y
 		var bottom := cargo_top - host.hook_bottom_above_cargo() - hook_px
 		if not hanging:
-			bottom -= link_px
+			bottom -= SuspendedLoad.WEAK_LINK_PIXELS
 		var length := bottom - top
 		if length <= 1.0:
 			return
 		# 吊著：鏈條下端跟著貨箱的輕微擺動；鬆開後：留下的那一截甩幾下。
 		var angle := -atan2(host._cargo.position.x, length) if hanging else sin(host._time * SuspendedLoad.SNAP_RATE) * SuspendedLoad.SNAP_SWING * host._snap
+		if not hanging and not Settings.get_reduce_ui_motion():
+			angle += sin(host._time * SuspendedLoad.RATTLE_RATE) * SuspendedLoad.RATTLE_ANGLE * host._rattle
 		draw_set_transform(Vector2(0.0, top), angle)
 		var end_at := SuspendedLoad.HOOK_FROM if hanging else SuspendedLoad.WEAK_LINK_FROM
-		var chain_length := minf(length, SuspendedLoad.CHAIN_MAX_LENGTH * end_at)
-		var cable := length - chain_length
-		if cable > 0.0:
-			# 吊點比鏈條貼圖長：上面先接一段細纜。
-			draw_line(Vector2.ZERO, Vector2(0.0, cable), Color("2a3340"), 1.5)
 		if texture != null:
-			var texels := texture.get_size()
-			var per_pixel := texels.y / SuspendedLoad.CHAIN_MAX_LENGTH
-			var source := Rect2(0.0, texels.y * end_at - chain_length * per_pixel, texels.x, chain_length * per_pixel)
-			draw_texture_rect_region(texture, Rect2(-SuspendedLoad.CHAIN_WIDTH * 0.5, cable, SuspendedLoad.CHAIN_WIDTH, chain_length), source)
+			_draw_links(length, end_at)
 		else:
-			draw_line(Vector2(0.0, cable), Vector2(0.0, length), Color("3d4a5a"), 2.0)
-		if hanging:
-			# 最弱的那一環：磨亮的那一側一道反光、整環一圈淡淡的亮邊，慢慢閃；卡住提示時亮一下。
-			var glow := SuspendedLoad.GLINT_ALPHA * host.glint()
-			var center := Vector2(0.0, length - link_px * 0.5)
-			draw_arc(center, link_px * 0.5, 0.0, TAU, 16, Color(1.0, 0.86, 0.6, glow * 0.45), 1.0, true)
-			draw_line(center + Vector2(1.6, -2.2), center + Vector2(1.6, 2.2), Color(1.0, 0.9, 0.68, glow), 1.5)
+			draw_line(Vector2.ZERO, Vector2(0.0, length), Color("3d4a5a"), 2.0)
 		draw_set_transform(Vector2.ZERO)
+
+	## 從下端往上接鏈節，貼圖的長度不夠就重複接，最上面蓋上起重滑車。
+	func _draw_links(length: float, end_at: float) -> void:
+		var full := SuspendedLoad.CHAIN_MAX_LENGTH
+		var y := length
+		var until := end_at
+		while y > 0.0:
+			var piece := minf(y, (until - SuspendedLoad.LINKS_FROM) * full)
+			_draw_slice(y - piece, until - piece / full, until)
+			y -= piece
+			until = SuspendedLoad.LINKS_FROM + SuspendedLoad.LINKS_LOOP
+		_draw_slice(0.0, maxf(0.0, SuspendedLoad.LINKS_FROM - length / full), SuspendedLoad.LINKS_FROM)
+
+	## 貼圖從 from 到 to（高度的比例）那一段，上緣畫在 y。
+	func _draw_slice(y: float, from: float, to: float) -> void:
+		var texels := texture.get_size()
+		draw_texture_rect_region(texture, Rect2(-SuspendedLoad.CHAIN_WIDTH * 0.5, y, SuspendedLoad.CHAIN_WIDTH, (to - from) * SuspendedLoad.CHAIN_MAX_LENGTH),
+				Rect2(0.0, texels.y * from, texels.x, texels.y * (to - from)))
 
 
 ## 鉤子、吊環與兩條吊帶：畫在貨箱上（跟著它晃、跟著它掉）。吊著時吊環扣在鉤子開口裡、吊帶繃直；落地後鉤子倒在貨箱頂、吊帶鬆下來。

@@ -1,6 +1,7 @@
 """Cuts the drawn fixtures (NE-623) into game textures with normals. usage: D:/ComfyUI/.venv/Scripts/python.exe cut.py [out folder]
 walkway: the whole span, taken piece by piece by the game. radio: with handle and antenna. alcove: the frame around the dark hole.
-strips: the strips alone, a little see-through. torn_cable: the split end, pointing right."""
+strips: the strips alone, a little see-through. torn_cable: the split end, pointing right. cable: its sheath straightened, repeats along x.
+release_shackle: the orange link that marks everything a shot can cut loose; already cut out, only gets a normal."""
 import sys
 from pathlib import Path
 
@@ -80,3 +81,22 @@ rgb = cv2.warpAffine(rgb, turn, rgb.shape[1::-1], flags=cv2.INTER_AREA)
 alpha = cv2.warpAffine(alpha, turn, alpha.shape[1::-1], flags=cv2.INTER_AREA)
 box = (slice(668 - 80, 668 + 80), slice(582 - 60, 582 + 180))
 save("torn_cable", rgb[box], alpha[box], (96, 64))
+
+# the sheath above the tape, read across the bend; mirrored at the end so it repeats without a seam
+rgb, alpha = cut("cable")
+rows = np.arange(20, 262)
+solid = alpha[rows] > 0.5
+middle = np.array([np.where(row)[0].mean() for row in solid])
+middle = np.polyval(np.polyfit(rows, middle, 3), rows)
+slope = np.gradient(middle)
+across = np.linspace(-1.0, 1.0, 40)
+half = np.median(solid.sum(axis=1)) * 0.5 * np.cos(np.arctan(slope)).mean() - 1.0
+turn = 1.0 / np.hypot(1.0, slope)
+xs = (middle[None, :] - across[:, None] * half * turn[None, :]).astype(np.float32)
+ys = (rows[None, :] + across[:, None] * half * (slope * turn)[None, :]).astype(np.float32)
+sheath = cv2.remap(rgb, xs, ys, cv2.INTER_LINEAR)
+sheath = np.concatenate([sheath, sheath[:, ::-1]], axis=1)
+save("cable", sheath, np.ones(sheath.shape[:2], np.float32), (256, 32))
+
+picture = np.array(Image.open(HERE / "release_shackle.png").convert("RGBA")).astype(np.float32)
+save("release_shackle", picture[..., :3], picture[..., 3] / 255, (picture.shape[1], picture.shape[0]))

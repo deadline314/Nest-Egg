@@ -12,15 +12,26 @@ const GROUP := &"decoy_radios"
 const BODY_SIZE := Vector2(18.0, 11.0)
 ## 播放中多久叫一次附近的敵人、多久響一聲雜訊（秒）。
 const CALL_EVERY := 0.4
-const STATIC_EVERY := 0.9
-## 機身用和場景裡的機械一樣偏亮的米褐色：暗場只靠主角的自發光照到，太深的顏色會整台消失。
-const BODY_COLOR := Color("a28b6c")
-const EDGE_COLOR := Color("dcc7a3")
-const GRILLE_COLOR := Color("2c2723")
+const STATIC_EVERY := 1.4
+const ART := "res://art/props/drawn_fixtures/radio.png"
+## 圖上每單位的像素、兩個喇叭與刻度窗在圖上的範圍（像素）、待機燈的位置。
+const ART_DENSITY := 8.0
+## 深色機身在暗處會糊成一塊：提亮到看得出喇叭與把手；播完就暗掉。
+const ART_TONE := Color(1.9, 1.9, 1.9)
+const SPENT_TONE := Color(0.9, 0.9, 0.9)
+const SPEAKERS: Array[Rect2] = [Rect2(7, 37, 46, 46), Rect2(98, 37, 46, 46)]
+const DIAL := Rect2(62, 29, 23, 7)
+const LED := Vector2(57, 40)
 const DIAL_COLOR := Color(1.0, 0.78, 0.4)
 ## 待機燈：暗處也找得到它（播完就熄）。
 const STANDBY_COLOR := Color(0.45, 1.0, 0.6)
 const WAVE_COLOR := Color(1.0, 0.82, 0.5, 0.55)
+## 被打到時跳一下：跳多高（像素）、多久落回來（秒）、歪多少（弧度）。
+const HOP_PIXELS := 3.0
+const HOP_SECONDS := 0.28
+const HOP_TILT := 0.16
+## 待機燈慢慢亮、慢慢暗的週期（秒）。
+const STANDBY_PERIOD := 2.6
 const PROMPT_REACH := 240.0
 
 var data: DecoyRadioData
@@ -36,6 +47,9 @@ var _time := 0.0
 var _prompt: WorldPrompt
 var _player_ref := PlayerRef.new()
 var _glow: _Glow
+var _art: Texture2D
+var _hop := 0.0
+var _hop_side := 1.0
 
 
 func configure(p_data: DecoyRadioData, p_cell: Vector2i) -> void:
@@ -49,6 +63,7 @@ func _ready() -> void:
 		queue_free()
 		return
 	add_to_group(GROUP)
+	_art = LitTextures.load_texture(ART, Vector2i(152, 89))
 	_glow = _Glow.new()
 	_glow.radio = self
 	LightKit.mark_emissive(_glow)
@@ -56,7 +71,7 @@ func _ready() -> void:
 	health = HealthComponent.new()
 	add_child(health)
 	health.setup(1, 0.0)
-	health.died.connect(func(_info: DamageInfo) -> void: play())
+	health.died.connect(_on_hit)
 	hurtbox = Hurtbox.new()
 	add_child(hurtbox)
 	hurtbox.setup(Combat.Team.ENEMY, health, BODY_SIZE + Vector2(4.0, 6.0), Vector2(0.0, -BODY_SIZE.y * 0.5 - 2.0))
@@ -69,7 +84,7 @@ func _ready() -> void:
 		_prompt.offset = Vector2(0.0, -BODY_SIZE.y - 22.0)
 		_prompt.reach_check = _prompt_in_reach
 		add_child(_prompt)
-	set_process(false)
+	SwayKick.listen(self, Rect2(-BODY_SIZE.x * 0.5, -BODY_SIZE.y, BODY_SIZE.x, BODY_SIZE.y))
 
 
 func _prompt_in_reach() -> bool:
@@ -77,6 +92,20 @@ func _prompt_in_reach() -> bool:
 		return false
 	var player := _player_ref.get_player(get_tree())
 	return player != null and player.global_position.distance_to(global_position) <= PROMPT_REACH
+
+
+func _on_hit(info: DamageInfo) -> void:
+	grazed(global_position, info.knockback)
+	play()
+
+
+## 被子彈或刀打到：整台跳一下再落回原地。
+func grazed(_at: Vector2, along: Vector2) -> void:
+	if Settings.get_reduce_ui_motion():
+		return
+	_hop = 1.0
+	_hop_side = -1.0 if along.x < 0.0 else 1.0
+	set_process(true)
 
 
 func is_playing() -> bool:
@@ -94,7 +123,7 @@ func play() -> bool:
 	hurtbox.enabled = false
 	if _prompt != null:
 		_prompt.enabled = false
-	Sfx.play(&"beep", -4.0)
+	Sfx.play(&"radio_on")
 	call_enemies(self, data, _left + data.linger_seconds)  # 立刻叫一次：命中的頓格（hitstop）期間 _process 的 delta 是 0
 	started.emit(self)
 	set_process(true)
@@ -103,6 +132,12 @@ func play() -> bool:
 
 func _process(delta: float) -> void:
 	_time += delta
+	_glow.queue_redraw()
+	if _hop > 0.0:
+		_hop = move_toward(_hop, 0.0, delta / HOP_SECONDS)
+		queue_redraw()
+	elif state == State.SPENT:
+		set_process(false)
 	if state != State.PLAYING:
 		return
 	_left -= delta
@@ -113,11 +148,10 @@ func _process(delta: float) -> void:
 		call_enemies(self, data, maxf(_left, 0.0) + data.linger_seconds)
 	if _static_in <= 0.0:
 		_static_in = STATIC_EVERY
-		Sfx.play(&"ch2_radio_static", -6.0)
+		Sfx.play(&"radio_playing")
 	if _left <= 0.0:
 		_spend()
 	queue_redraw()
-	_glow.queue_redraw()
 
 
 ## 叫 source 附近的敵人過來盯 seconds 秒。會響的東西都用這一條（帶在身上的錄音機也是）。
@@ -134,7 +168,6 @@ static func call_enemies(source: Node2D, call_data: DecoyRadioData, seconds: flo
 func _spend() -> void:
 	state = State.SPENT
 	Fx.sparks(global_position + Vector2(0.0, -BODY_SIZE.y), DIAL_COLOR, 4, 80.0, 0.3)
-	set_process(false)
 	queue_redraw()
 	_glow.queue_redraw()
 
@@ -142,49 +175,38 @@ func _spend() -> void:
 func _draw() -> void:
 	if data == null:
 		return
-	var w := BODY_SIZE.x
-	var h := BODY_SIZE.y
 	var playing := state == State.PLAYING
-	# 播放中機身隨低音輕輕震（減少介面動態時不震）。
-	var shake := 0.0
-	if playing and not Settings.get_reduce_ui_motion():
-		shake = sin(_time * 38.0) * 0.4
-	var o := Vector2(-w * 0.5 + shake, -h)
-	# 提把：機身上方的弧形把手。
-	draw_arc(o + Vector2(w * 0.5, 1.0), w * 0.32, PI, TAU, 10, EDGE_COLOR, 1.2)
-	# 機身：切角的箱體，上緣受光。
-	var c := 2.5
-	var body := PackedVector2Array([o + Vector2(0.0, c), o + Vector2(c, 0.0), o + Vector2(w - c, 0.0), o + Vector2(w, c),
-			o + Vector2(w, h), o + Vector2(0.0, h)])
-	draw_colored_polygon(body, BODY_COLOR if state != State.SPENT else BODY_COLOR.darkened(0.4))
-	draw_polyline(PackedVector2Array([body[0], body[1], body[2], body[3]]), EDGE_COLOR, 1.0)
-	# 兩個喇叭與中間的刻度窗：播放中喇叭隨節奏鼓動、刻度窗亮起。
-	var pulse := 0.0
-	if playing:
-		pulse = 0.5 + 0.5 * sin(_time * 12.0) if not Settings.get_reduce_ui_motion() else 0.5
-	for side: float in [0.27, 0.73]:
-		var center := o + Vector2(w * side, h * 0.58)
-		draw_circle(center, 3.2 + pulse * 0.5, GRILLE_COLOR)
-		draw_arc(center, 3.2 + pulse * 0.5, 0.0, TAU, 12, EDGE_COLOR, 0.8)
-	if state != State.PLAYING:
-		draw_rect(Rect2(o + Vector2(w * 0.42, h * 0.3), Vector2(w * 0.16, 2.0)), GRILLE_COLOR)
+	var still := Settings.get_reduce_ui_motion()
+	# 播放中機身隨低音輕輕震，喇叭跟著鼓動（減少介面動態時都不動）；被打到時跳一下。
+	var tilt := sin(_hop * PI) * HOP_TILT * _hop_side
+	var at := Vector2(sin(_time * 38.0) * 0.4 if playing and not still else 0.0, -sin(_hop * PI) * HOP_PIXELS)
+	draw_set_transform(at + _corner().rotated(tilt), tilt, Vector2.ONE / ART_DENSITY)
+	draw_texture(_art, Vector2.ZERO, ART_TONE if state != State.SPENT else SPENT_TONE)
+	if playing and not still:
+		for speaker in SPEAKERS:
+			draw_texture_rect_region(_art, speaker.grow(2.5 * (0.5 + 0.5 * sin(_time * 12.0))), speaker, ART_TONE)
+	draw_set_transform(Vector2.ZERO)
+
+
+## 圖的左上角：機身底邊中點在原點。
+func _corner() -> Vector2:
+	return Vector2(-_art.get_width() * 0.5, -_art.get_height()) / ART_DENSITY
 
 
 ## 會發光的部分（待機燈、刻度窗、聲波）畫在自發光的子節點上：暗場裡也看得見，不被場景光影壓暗。
 func _draw_glow(canvas: CanvasItem) -> void:
 	if data == null:
 		return
-	var w := BODY_SIZE.x
-	var h := BODY_SIZE.y
-	var o := Vector2(-w * 0.5, -h)
+	var o := _corner() + Vector2(0.0, -sin(_hop * PI) * HOP_PIXELS)
 	if state == State.IDLE:
-		var led := o + Vector2(w - 3.0, 2.8)
-		canvas.draw_texture_rect(LightKit.soft_texture(), Rect2(led - Vector2(5.0, 5.0), Vector2(10.0, 10.0)), false, Color(STANDBY_COLOR, 0.35))
-		canvas.draw_circle(led, 1.2, LightKit.glow(STANDBY_COLOR, 1.6))
+		var breath := 1.0 if Settings.get_reduce_flashes() else 0.65 + 0.35 * sin(_time * TAU / STANDBY_PERIOD)
+		var led := o + LED / ART_DENSITY
+		canvas.draw_texture_rect(LightKit.soft_texture(), Rect2(led - Vector2(3.0, 3.0), Vector2(6.0, 6.0)), false, Color(STANDBY_COLOR, 0.35 * breath))
+		canvas.draw_circle(led, 0.45, LightKit.glow(STANDBY_COLOR, 1.6 * breath))
 	elif state == State.PLAYING:
-		canvas.draw_rect(Rect2(o + Vector2(w * 0.42, h * 0.3), Vector2(w * 0.16, 2.0)), LightKit.glow(DIAL_COLOR, 1.3))
+		canvas.draw_rect(Rect2(o + DIAL.position / ART_DENSITY, DIAL.size / ART_DENSITY), LightKit.glow(DIAL_COLOR, 1.3))
 		# 聲波：兩側各兩道往外擴、逐漸淡掉的弧線（少量、克制）。
-		var mid := o + Vector2(w * 0.5, h * 0.5)
+		var mid := Vector2(0.0, -BODY_SIZE.y * 0.4)
 		for i in 2:
 			var t := fposmod(_time * 1.6 + i * 0.5, 1.0)
 			var r := 8.0 + t * 14.0
