@@ -9,3 +9,4 @@ display_name = "壓扁的紙箱"
 texture = "res://art/environment/scene_props/common/common__crushed_boxes.png"
 size = Vector2(33.9, 11.5)
 category = &"scene"
+impacts = PackedStringArray("paper", "loose")

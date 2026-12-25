@@ -183,7 +183,9 @@ func _test_gestures() -> void:
 	page._stage.look_at_body(&"")
 	await runner.get_tree().create_timer(0.3, true).timeout
 	check(page._stage.portrait().play_gesture(&"stretch"), "自己伸懶腰")
-	await runner.get_tree().create_timer(0.5, true).timeout
+	var waited := Time.get_ticks_msec()  # 慢的電腦半秒內跑不了幾格：等到鏡頭上去為止，最多兩秒
+	while (page._stage.looking_up() <= 0.5 or page._arm_lines > 0.0) and Time.get_ticks_msec() - waited < 2000:
+		await frames(1)
 	check(page._stage.looking_up() > 0.5 and page._arm_lines == 0.0, "手舉過頭時鏡頭跟著往上，牽到手上的線淡掉")
 	Input.action_press(&"ui_right")
 	await frames(2)

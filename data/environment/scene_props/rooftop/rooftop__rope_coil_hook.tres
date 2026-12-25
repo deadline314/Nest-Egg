@@ -9,3 +9,4 @@ display_name = "繩圈與鐵鉤"
 texture = "res://art/environment/scene_props/rooftop/rooftop__rope_coil_hook.png"
 size = Vector2(36.6, 14)
 category = &"scene"
+impacts = PackedStringArray("cloth", "loose")

@@ -771,7 +771,7 @@
  },
  "rooftop__rope_coil_hook": {
   "m": 0.41,
-  "kind": "moves",
+  "kind": "reacts",
   "why": "住戶把東西吊上頂樓用的繩子",
   "who": "頂樓那戶",
   "use": "從巷子吊水桶和瓦斯",
@@ -830,14 +830,6 @@
   "who": "夜班守衛",
   "use": "照進貨口，換燈泡要爬梯子",
   "made_of": ["power", "metal"]
- },
- "pallet_stack": {
-  "m": 1.32,
-  "kind": "still",
-  "why": "空棧板疊在牆邊",
-  "who": "搬運工收在門口",
-  "use": "空的棧板等下一批貨",
-  "made_of": ["wood"]
  },
  "sluice_hall__maintenance_locker": {
   "m": 1.67,
