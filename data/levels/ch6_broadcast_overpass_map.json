@@ -40,7 +40,7 @@
       "................#",
       "................#",
       "................#",
-      ".......*........#",
+      ".........*......#",
       "................#",
       "................#",
       "................#",
@@ -67,6 +67,5 @@
     {"id": "common__guard_door", "x": 58, "y": 19, "support": "ground"}
   ],
   "ground_section": {"style": "steel", "start": 14, "min_level": 0.16, "fade_depth": 260, "under_deck": 1.0, "fade": 0.6, "piles": [56, 104], "pipes": 0.5, "lip_shadow": 0.7},
-  "lamp_fixtures": {"31,14": {"fixture": "bulkhead_wall", "glow": 0.45, "energy": 1.0, "color": "#e9e1d2"}, "38,18": {"fixture": "bulkhead_wall", "glow": 0.45, "energy": 1.0, "color": "#e9e1d2"}, "57,13": {"fixture": "street_head", "glow": 0.4, "energy": 1.0, "color": "#ffc27a"}},
-  "street_acts": ["res://data/street_acts/ch6_hot_door.json"]
+  "lamp_fixtures": {"31,14": {"fixture": "bulkhead_wall", "glow": 0.45, "energy": 1.0, "color": "#e9e1d2"}, "38,18": {"fixture": "bulkhead_wall", "glow": 0.45, "energy": 1.0, "color": "#e9e1d2"}, "59,13": {"fixture": "street_head", "glow": 0.4, "energy": 1.0, "color": "#ffc27a"}}
 }

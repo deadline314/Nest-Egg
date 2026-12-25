@@ -5836,7 +5836,7 @@
 		"res://data/levels/ch6_broadcast_overpass.tres": {
 			"layout": "res://data/levels/ch6_broadcast_overpass_map.json",
 			"level_sha256": "f3761bef2f9c6ff3b85f579ecb4d2c4c7de1c70a33e7a79ea21b235b0d3ef7df",
-			"layout_sha256": "eef7c85ed583305f1cabfa8e3784169274daa08569462b6a664c30d5c7aaeff3",
+			"layout_sha256": "e622730d6bbd00287cc921ed440c32c4f4e23ece6e4414edc30492b8b4367867",
 			"paths": {
 				"res://art/environment/scene_props/harbor_plaza/harbor_plaza__freight_lift.png": true,
 				"res://art/environment/scene_props/harbor_plaza/harbor_plaza__freight_lift_n.png": false,
