@@ -17,8 +17,9 @@ const FADE_TIME := 0.5
 ## 玻璃片：尖的三角形，透得過去，轉到某個角度才反一下光。
 const SHARD_ALPHA := 0.42
 const GROUP := &"debris_pool"
-## 碎塊的樣子：塊、玻璃片、一張紙、一片葉子、一滴水。紙和葉子輕，左右飄著慢慢落；水滴落地就沒了。
-enum Look {CHUNK, SHARD, SHEET, LEAF, DROP}
+## 碎塊的樣子：石塊、玻璃片、一張紙、一片葉子、一滴水、木刺、紙皮、鏽片。紙和葉子輕，左右飄著慢慢落；水滴落地就沒了。
+enum Look {CHUNK, SHARD, SHEET, LEAF, DROP, SPLINTER, CARD, FLAKE}
+const CRUMB := {Look.CHUNK: Crumbs.Kind.STONE, Look.SPLINTER: Crumbs.Kind.WOOD, Look.CARD: Crumbs.Kind.CARD, Look.FLAKE: Crumbs.Kind.FLAKE}
 ## 紙與葉子最快落多快、左右飄多遠（像素／秒）、多久飄一個來回（弧度／秒）。
 const DRIFT_FALL := {Look.SHEET: 42.0, Look.LEAF: 34.0}
 const DRIFT_SIDE := 26.0
@@ -73,6 +74,11 @@ func _init() -> void:
 	_age.resize(CAPACITY)
 	_shape.resize(4)
 	set_process(false)
+
+
+## 這種材質掉哪一種碎塊。
+static func look_of(material: StringName) -> Look:
+	return {&"wood": Look.SPLINTER, &"glass": Look.SHARD, &"box": Look.CARD, &"metal": Look.FLAKE}.get(material, Look.CHUNK)
 
 
 ## 放出一塊碎塊（世界座標）；floor_y 是它會落在的地面高度。回傳用到的格位。
@@ -173,18 +179,10 @@ func _draw() -> void:
 			Look.DROP:
 				draw_line(_pos[i], _pos[i] - _vel[i].normalized() * clampf(_vel[i].length() * 0.022, 1.2, 3.4), Color(_color[i], 0.8), _size[i], true)
 				continue
-		# 扁而長短不一的四邊形（每塊依格位固定形狀；接近正方形的看起來像方塊），左上亮、其餘是本色，底下一條暗邊當影子。
-		var rot := Transform2D(_angle[i], _pos[i])
-		var k := float(i % 5) * 0.12
-		var tall := half * (0.34 + float(i % 4) * 0.12)
-		_shape[0] = rot * Vector2(-half, -tall * (0.6 + k))
-		_shape[1] = rot * Vector2(half * (0.8 - k), -tall)
-		_shape[2] = rot * Vector2(half, tall * (0.7 + k))
-		_shape[3] = rot * Vector2(-half * (0.9 - k), tall)
-		var base := _color[i]
-		draw_colored_polygon(_shape, Color(base, fade))
-		draw_line(_shape[0], _shape[1], Color(base.lightened(0.25), fade), 1.0)
-		draw_line(_shape[2], _shape[3], Color(base.darkened(0.5), fade), 1.0)
+		# 停住就平躺在地上，飛的時候照自己的角度轉。
+		draw_set_transform(_pos[i], 0.0 if _rest[i] >= 0.0 else _angle[i])
+		Crumbs.draw(self, CRUMB[_look[i]], i, Vector2(0.0, half), _size[i], Color(_color[i], fade))
+		draw_set_transform(Vector2.ZERO)
 
 
 ## 飄著的時候一直翻面，看得到正面與背面；躺在地上時只剩薄薄一片。

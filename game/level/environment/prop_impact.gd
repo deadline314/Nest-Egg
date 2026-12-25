@@ -1061,7 +1061,7 @@ func _throw(kind: StringName, at: Vector2, along: Vector2, count: int) -> void:
 		return
 	var colors := _colors(kind)
 	for i in count:
-		pool.spawn(at, Vector2(along.x * randf_range(20.0, 90.0) + randf_range(-30.0, 30.0), randf_range(-110.0, -30.0)), floor_y, randf_range(1.8, 4.2), colors[i % colors.size()], DebrisPool.Look.SHARD if kind == &"glass" else DebrisPool.Look.CHUNK)
+		pool.spawn(at, Vector2(along.x * randf_range(20.0, 90.0) + randf_range(-30.0, 30.0), randf_range(-110.0, -30.0)), floor_y, randf_range(1.8, 4.2), colors[i % colors.size()], DebrisPool.look_of(kind))
 
 
 func _colors(kind: StringName) -> Array[Color]:
@@ -1080,7 +1080,7 @@ func _drop_litter(kind: StringName, at: Vector2, along: Vector2) -> void:
 		return
 	var colors := _colors(kind)
 	for i in 2:
-		_litter.append({"at": Vector2(at.x + along.x * randf_range(4.0, 26.0) + randf_range(-8.0, 8.0), floor_y - 0.8), "size": randf_range(1.0, 2.3), "color": colors[i % colors.size()].darkened(0.35)})
+		_litter.append({"at": Vector2(at.x + along.x * randf_range(4.0, 26.0) + randf_range(-8.0, 8.0), floor_y), "size": randf_range(1.2, 3.0), "color": colors[i % colors.size()].darkened(0.2), "kind": Crumbs.of(kind), "which": randi() % 16})
 	queue_redraw()
 
 
@@ -1107,11 +1107,7 @@ func _show_pile(kind: StringName) -> void:
 
 func _draw() -> void:
 	for piece in _litter:
-		var p := to_local(piece["at"])
-		var s: float = piece["size"]
-		var c: Color = piece["color"]
-		draw_colored_polygon(PackedVector2Array([p + Vector2(-s, 0.8), p + Vector2(-s * 0.3, -s * 0.45), p + Vector2(s * 0.7, -s * 0.25), p + Vector2(s, 0.8)]), c)
-		draw_line(p + Vector2(-s * 0.3, -s * 0.45), p + Vector2(s * 0.7, -s * 0.25), c.lightened(0.25), 0.7)
+		Crumbs.draw(self, piece["kind"], piece["which"], to_local(piece["at"]), piece["size"], piece["color"])
 
 
 # --- 存檔（WorldState）------------------------------------------------------

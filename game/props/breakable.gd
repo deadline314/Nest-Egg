@@ -33,6 +33,7 @@ var size_px := Vector2(32, 32)
 var health: HealthComponent
 var hurtbox: Hurtbox
 ## 外觀對應的命中材質。
+const WOOD_CHIP := Color("7d5c40")
 const MATERIAL_BY_LOOK := {BreakableData.Look.CRATE: &"wood", BreakableData.Look.BARREL: &"metal", BreakableData.Look.GLASS: &"glass", BreakableData.Look.WALL: &"concrete"}
 
 var _flash := 0.0
@@ -422,12 +423,13 @@ func _throw_debris(count: int, speed: float) -> void:
 		return
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(cell) + Time.get_ticks_msec()
-	var base := _base_color if _is_wall() else data.color.darkened(0.1)
+	var base := _debris_color()
+	var look := DebrisPool.look_of(MATERIAL_BY_LOOK.get(data.look, &""))
 	for i in count:
 		var at := global_position + Vector2(rng.randf_range(-0.5, 0.5) * size_px.x, -rng.randf_range(0.25, 0.95) * size_px.y)
 		var velocity := Vector2(rng.randf_range(-1.0, 1.0) * speed, -rng.randf_range(0.4, 1.0) * speed)
 		pool.spawn(at, velocity, global_position.y, rng.randf_range(1.5, 3.5) if _is_wall() else rng.randf_range(1.2, 2.6),
-			base.lightened(rng.randf_range(-0.1, 0.2)))
+			base.lightened(rng.randf_range(-0.1, 0.2)), look)
 
 
 func _build_look(stage: int) -> BreakableLook:
@@ -680,13 +682,18 @@ func _fill_star(polygon: PackedVector2Array, color: Color) -> void:
 func _draw_crumbs() -> void:
 	if _look == null:
 		return
-	var base := _base_color if _is_wall() else data.color.darkened(0.15)
-	for crumb: Dictionary in _look.crumbs:
-		var at: Vector2 = crumb["at"]
-		var s: float = crumb["size"]
-		var face := _shade(base, float(crumb["shade"]))
-		draw_colored_polygon(PackedVector2Array([at + Vector2(-s * 0.5, s * 0.5), at + Vector2(-s * 0.3, -s * 0.5), at + Vector2(s * 0.4, -s * 0.35), at + Vector2(s * 0.5, s * 0.5)]), face)
-		draw_line(at + Vector2(-s * 0.5, s * 0.5), at + Vector2(s * 0.5, s * 0.5), face.darkened(0.5), 0.6)
+	var kind := Crumbs.of(MATERIAL_BY_LOOK.get(data.look, &""))
+	var base := _debris_color().darkened(0.15)
+	for i in _look.crumbs.size():
+		var crumb: Dictionary = _look.crumbs[i]
+		Crumbs.draw(self, kind, hash(cell) + i * 5, crumb["at"], crumb["size"], _shade(base, float(crumb["shade"])))
+
+
+## 碎屑的顏色：牆是牆的材質，木頭是斷開的木頭，其他是東西自己的顏色。
+func _debris_color() -> Color:
+	if _is_wall():
+		return _base_color
+	return WOOD_CHIP if data.look == BreakableData.Look.CRATE else data.color
 
 
 func _draw_crate(rect: Rect2) -> void:
