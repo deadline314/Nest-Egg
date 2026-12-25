@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from math import cos, sin
 
-from build_ch1_story import cam, face, fade, letterbox, move, pose, sfx, stage, wait
+from build_ch1_story import cam, face, fade, letterbox, move, sfx, stage, wait
 from ch1_closure import flag, say
 import ch6_counter_fall as counter
 from ch6_pawnshop_night import COUNTER_DONE
@@ -18,19 +18,21 @@ from ch6_roof_story import END
 COAT, HELD, DRAPED, SPREAD, FOLDED = "rin_coat", "default", "draped", "spread", "folded"
 FLOOR, SCALE = counter.FLOOR, counter.SCALE
 K_X = counter.K_DOWN
-RIN_STOP, RIN_NEAR, RIN_BESIDE = 420.0, 354.0, 386.0     # 她先停在他面前，靠過去蓋外套；之後坐在他旁邊，比他離鏡頭遠一點
+RIN_STOP, RIN_NEAR, RIN_BESIDE = 420.0, 354.0, 384.0     # 她先停在他面前，靠過去蓋外套；之後坐在他旁邊，比他離鏡頭遠一點
 LIFTED = [336.0, 228.0]                 # 她雙膝跪著，把外套提在兩個人中間
 TOWARD_HIM = 2.2                        # 手掌朝他、略往下；不寫方向會變成朝她自己背後，手腕轉不過去
-SHOULDER = [327.0, 237.0]               # 外套蓋上去時她的手到的地方
-CHEST = [336.0, 241.0]                  # 他把外套拿到胸前。他坐著時肩膀在 (308, 244)，手只伸得到前面 35 單位
+ON_BACK = [counter.COAT_ON_BACK[0] - 3.0, counter.COAT_ON_BACK[1] + 8.0]   # 領口在脖子下面，不擋他的嘴
+SHOULDER = [325.0, 243.0]               # 外套蓋上去時她的手到的地方
+CHEST = [334.0, 248.0]                  # 他把外套拿到胸前。他坐著時肩膀在 (308, 244)，手只伸得到前面 35 單位
 LAP = [336.0, 250.0]                    # 腿上，摺好的外套
 AWAY = [330.0, 248.0]                   # 推遠：往自己懷裡收
-SHARED, SLOPE = [362.0, 260.0], 0.2      # 一頭在他膝上，一頭垂到她腿上
+SHARED, SLOPE = [368.0, 262.0], 0.2      # 一頭在他膝上，一頭垂到她腿上
 SHOT_COVER = dict(x=372.0, y=226.0, zoom=2.1)
+SHOT_SLEEVE = dict(x=340.0, y=244.0, zoom=3.0)
 SHOT_LAP = dict(x=340.0, y=262.0, zoom=4.6)
 SHOT_BESIDE = dict(x=372.0, y=226.0, zoom=1.9)
 SHOT_DOOR = dict(x=590.0, y=189.0, zoom=1.08)     # 下緣剛好到店面照片的邊
-RIN_SIT = dict(pose_reason="在老K旁邊的地板上坐下來，陪他等。", pose_support="坐在店裡的地板上，靠著他和櫃台右端。")
+RIN_SIT = dict(pose_reason="在老K旁邊的地板上坐下來，陪他等。", pose_support="跪坐在店裡的地板上，兩膝與腳背著地，臀部坐在腳跟上。")
 ROOF_WORDS = {
     "cut_before": "後來她兒子有來。",
     "cut_after": "她兒子就坐在旁邊，她還在問他幾點下班。",
@@ -83,9 +85,10 @@ def coat_steps() -> tuple[dict, ...]:
         *_seated(SHOT_COVER), _kneeling(RIN_NEAR), *_show(HELD, LIFTED),
         dict(do="reach", id="rin", hand="front", space="prop", prop=COAT, to=counter.COAT_GRIPS[HELD], time=0.0, wait=True, angle=TOWARD_HIM, contact=counter.RIN_PALM),
         _hold("rin", HELD), wait(0.5),
-        counter._reach("rin", SHOULDER, 0.9, angle=TOWARD_HIM), dict(do="prop_release", id=COAT), *_coat(DRAPED, counter.COAT_ON_BACK),
+        counter._reach("rin", SHOULDER, 0.9, angle=TOWARD_HIM), dict(do="prop_release", id=COAT), *_coat(DRAPED, ON_BACK),
         sfx("brush_cloth", -18), wait(0.3), counter._let_go("rin", 0.6), wait(0.9),
-        # 他摸到袖子，把外套拿下來，拍掉灰
+        # 他摸到袖子，把外套拿下來，拍掉灰。她已經退回去跪好，不然他的手會伸到她臉上
+        *_seated(SHOT_SLEEVE), _kneeling(), *_show(DRAPED, ON_BACK), wait(0.5),
         counter._reach("k", CHEST, 0.9), wait(0.9),
         *_coat(HELD, CHEST), _hold("k", HELD), sfx("brush_cloth", -16),
         counter._reach("k", [CHEST[0] + 4.0, CHEST[1] - 4.0], 0.5), wait(0.4),
@@ -109,10 +112,9 @@ def coat_steps() -> tuple[dict, ...]:
 
 def stay_steps() -> tuple[dict, ...]:
     return (
-        # 她在他旁邊坐下，兩個人都看著前門
+        # 她已經坐到他旁邊，兩個人都看著前門
         *_seated(SHOT_BESIDE), *_show(FOLDED, AWAY), counter._reach("k", [AWAY[0], AWAY[1] - 4.0], 0.0),
-        _rin(RIN_BESIDE, 1, layer=0, pose="squat", pose_reason="正要在老K旁邊坐下。", pose_support="兩腳踩著店裡的地板。"), wait(0.4),
-        pose("rin", "slump", **RIN_SIT), wait(1.8),
+        _rin(RIN_BESIDE, 1, layer=0, pose="kneel_both", **RIN_SIT), wait(2.0),
         say("old_k", "妳不用回家嗎？"), wait(0.8),
         say("rin", "不用，我在這裡陪你等。"), wait(1.0),
         say("old_k", "她今天怎麼這麼晚。"), wait(1.0),

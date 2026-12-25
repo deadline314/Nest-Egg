@@ -10046,8 +10046,8 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      327.0,
-      237.0
+      325.0,
+      243.0
      ],
      "time": 0.9,
      "wait": true,
@@ -10067,8 +10067,8 @@
      "do": "prop_move",
      "id": "rin_coat",
      "to": [
-      295.2,
-      233.2
+      292.2,
+      241.2
      ],
      "angle": 0.0,
      "time": 0.0,
@@ -10096,12 +10096,108 @@
      "time": 0.9
     },
     {
+     "do": "scene",
+     "id": "ch6_pawnshop_counter",
+     "pos": [
+      340.0,
+      244.0
+     ],
+     "zoom": 3.0,
+     "fade": 0.0
+    },
+    {
+     "do": "prop_move",
+     "id": "counter_stool",
+     "to": [
+      486.0,
+      250.0
+     ],
+     "time": 0.0,
+     "wait": false
+    },
+    {
+     "do": "prop",
+     "id": "counter_rag",
+     "state": "used"
+    },
+    {
+     "do": "prop_move",
+     "id": "counter_rag",
+     "to": [
+      312.0,
+      288.1
+     ],
+     "time": 0.0,
+     "wait": false
+    },
+    {
+     "do": "actor",
+     "id": "k",
+     "kind": "old_k_robe",
+     "pos": [
+      337.0,
+      292
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "speaker": "old_k",
+     "hands_still": true,
+     "pose": "slump",
+     "pose_reason": "站不住，扶著桌沿滑坐下來。",
+     "pose_support": "坐在店裡的地板上，背靠櫃台右端。",
+     "layer": 1
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      374.0,
+      292
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "hands_still": true,
+     "jacket_off_flag": "ch6_counter_care_done",
+     "layer": 0,
+     "pose": "kneel_both",
+     "pose_reason": "跪到老K跟前，幫他蓋外套。",
+     "pose_support": "兩膝與腳背在店裡的地板上，臀部坐在腳跟上。"
+    },
+    {
+     "do": "prop_visible",
+     "id": "rin_coat",
+     "visible": true
+    },
+    {
+     "do": "prop",
+     "id": "rin_coat",
+     "state": "draped"
+    },
+    {
+     "do": "prop_move",
+     "id": "rin_coat",
+     "to": [
+      292.2,
+      241.2
+     ],
+     "angle": 0.0,
+     "time": 0.0,
+     "wait": false
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
      "do": "reach",
      "id": "k",
      "hand": "front",
      "to": [
-      336.0,
-      241.0
+      334.0,
+      248.0
      ],
      "time": 0.9,
      "wait": true
@@ -10119,8 +10215,8 @@
      "do": "prop_move",
      "id": "rin_coat",
      "to": [
-      328.5,
-      238.5
+      326.5,
+      245.5
      ],
      "angle": 0.0,
      "time": 0.0,
@@ -10147,8 +10243,8 @@
      "id": "k",
      "hand": "front",
      "to": [
-      340.0,
-      237.0
+      338.0,
+      244.0
      ],
      "time": 0.5,
      "wait": true
@@ -10162,8 +10258,8 @@
      "id": "k",
      "hand": "back",
      "to": [
-      338.0,
-      255.0
+      336.0,
+      262.0
      ],
      "time": 0.22,
      "wait": true
@@ -10178,8 +10274,8 @@
      "id": "k",
      "hand": "back",
      "to": [
-      332.0,
-      247.0
+      330.0,
+      254.0
      ],
      "time": 0.22,
      "wait": true
@@ -10189,8 +10285,8 @@
      "id": "k",
      "hand": "back",
      "to": [
-      338.0,
-      255.0
+      336.0,
+      262.0
      ],
      "time": 0.22,
      "wait": true
@@ -10205,8 +10301,8 @@
      "id": "k",
      "hand": "back",
      "to": [
-      332.0,
-      247.0
+      330.0,
+      254.0
      ],
      "time": 0.22,
      "wait": true
@@ -10645,7 +10741,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      386.0,
+      384.0,
       292
      ],
      "facing": 1,
@@ -10654,24 +10750,13 @@
      "hands_still": true,
      "jacket_off_flag": "ch6_counter_care_done",
      "layer": 0,
-     "pose": "squat",
-     "pose_reason": "正要在老K旁邊坐下。",
-     "pose_support": "兩腳踩著店裡的地板。"
-    },
-    {
-     "do": "wait",
-     "time": 0.4
-    },
-    {
-     "do": "pose",
-     "id": "rin",
-     "pose": "slump",
+     "pose": "kneel_both",
      "pose_reason": "在老K旁邊的地板上坐下來，陪他等。",
-     "pose_support": "坐在店裡的地板上，靠著他和櫃台右端。"
+     "pose_support": "跪坐在店裡的地板上，兩膝與腳背著地，臀部坐在腳跟上。"
     },
     {
      "do": "wait",
-     "time": 1.8
+     "time": 2.0
     },
     {
      "do": "say",
@@ -10829,8 +10914,8 @@
      "do": "prop_move",
      "id": "rin_coat",
      "to": [
-      336.2,
-      248.8
+      342.2,
+      250.8
      ],
      "angle": 0.2,
      "time": 1.0,
