@@ -288,6 +288,8 @@ static func _check_outline(suite: TestSuite, level: Level) -> void:
 
 	var spec := ProjectileSpec.new()
 	spec.speed = 900.0
+	var was_gamepad := AimInput.using_gamepad
+	AimInput.using_gamepad = false  # 有準星才停得住；前面的套件可能留著手把
 	for aimed: bool in [true, false]:
 		var box := _place(level, _prop(PackedStringArray(["metal"]), Vector2(40.0, 40.0)), at)
 		var spot := at + Vector2(20.0, 20.0)
@@ -313,6 +315,7 @@ static func _check_outline(suite: TestSuite, level: Level) -> void:
 	suite.check(not shot._rests_on(behind.global_position), "a bullet never stops on scenery that an enemy is standing in front of")
 	shot.free()
 	behind.free()
+	AimInput.using_gamepad = was_gamepad
 
 
 ## NE-662：櫃子打久了才慢慢倒、旁邊是牆就不倒；招牌先掉一邊掛著，再打才落地；都不震畫面，存檔後還是倒著。
