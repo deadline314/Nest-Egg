@@ -22,6 +22,7 @@ func run() -> void:
 	_test_ends_where_it_started()
 	_test_heavies_stay()
 	_test_armour_feels_it()
+	_test_every_cut_shows()
 	_test_falls_back()
 	await _test_frozen()
 	await _test_light_hop()
@@ -207,6 +208,68 @@ func _armoured(impact: float, blocked: bool) -> Dictionary:
 	return result
 
 
+## 每一種人形敵人，邊開槍邊連挨三下最輕的匕首（NE-676）：每一下的下一格就看得出來、之後慢慢回去不跳格，
+## 腳不滑、握槍的手不離開槍。沒挨打的雙胞胎用同樣的動作當對照。
+func _test_every_cut_shows() -> void:
+	var dagger: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/melee/mono_dagger.json"))["attacks"]["stab_1"]
+	var bullet := DamageInfo.create(1, Combat.Team.PLAYER, &"t", Vector2(40.0, 0.0)).get_impact()
+	var feels := float(RigLibrary.load_json(HitReaction.PATH)["tiers"][HitReaction.CUT]["feels"])
+	check(bullet < feels and float(dagger["impact"]) >= feels, "the lightest stab is felt, a single bullet is not (%.1f, %.1f, %.1f)" % [bullet, feels, dagger["impact"]])
+	var seen := {}
+	for path: String in DirAccess.get_files_at("res://data/enemies"):
+		var enemy := load("res://data/enemies/" + path.trim_suffix(".remap")) as EnemyData
+		if enemy == null or enemy.rig_skin == "" or seen.has(enemy.rig_skin + enemy.rig_weapon):
+			continue
+		seen[enemy.rig_skin + enemy.rig_weapon] = true
+		var body := _body(enemy.rig_skin, enemy.rig_weapon)
+		var twin := _body(enemy.rig_skin, enemy.rig_weapon)
+		body.input.hit_impact = float(dagger["impact"])
+		var machine := body.input.hit_profile == &"machine"
+		var least := INF
+		var jump := 0.0
+		var slid := 0.0
+		var grip := 0.0
+		var gun := 0.0
+		for blow in 3:
+			var before := _apart(body, twin)
+			_strike(body, &"body", 1.0, 0)
+			_tick(twin, true)
+			least = minf(least, absf(_apart(body, twin) - before))
+			var last := _apart(body, twin)
+			for i in 40 if blow == 2 else 14:
+				var held := i < 4
+				for one: Body in [body, twin]:
+					one.input.recoil = 1.0 if i % 5 == 4 else 0.0
+					_tick(one, held)
+				var now := _apart(body, twin)
+				if i > 4:
+					jump = maxf(jump, absf(now - last))
+				last = now
+				gun = maxf(gun, absf(body.rig.animator.reaction.gun()))
+				for foot in 2:
+					slid = maxf(slid, absf(_soles(body)[foot].x - _soles(twin)[foot].x)) if body.rig.animator.reaction._lift[foot] <= 0.0 and not body.rig.animator.reaction.planted() else slid
+				if enemy.rig_weapon != "":
+					grip = maxf(grip, absf(_grip(body) - _grip(twin)))
+		var who := "%s (%s)" % [enemy.id, enemy.rig_skin]
+		check(least > (0.03 if machine else 0.1), "%s: each of three stabs shows on the very next frame (%.3f)" % [who, least])
+		check(jump < 0.12, "%s: he eases back, no jump (%.3f in a frame)" % [who, jump])
+		check(slid < 1.0, "%s: the feet stay where they were (%.2f px)" % [who, slid])
+		if enemy.rig_weapon != "":
+			check(gun > 0.05 and grip < 1.0, "%s: the gun is knocked aside while he fires, and the hand stays on it (%.2f, %.2f px)" % [who, gun, grip])
+		_free(body)
+		_free(twin)
+	check(seen.size() > 15, "every humanoid enemy is tried (%d)" % seen.size())
+
+
+## 挨打的人和沒挨打的雙胞胎現在差多少（胸口，弧度）。
+func _apart(body: Body, twin: Body) -> float:
+	return body.rig.bone(&"chest").rotation - twin.rig.bone(&"chest").rotation
+
+
+func _grip(body: Body) -> float:
+	return body.rig.bone(&"hand_front").global_position.distance_to(body.rig.weapon_root().global_position)
+
+
 func _test_falls_back() -> void:
 	var body := _body(SKIN)
 	body.input.hit_profile = &""
@@ -289,10 +352,12 @@ class Body:
 	var input := RigInput.new()
 
 
-func _body(skin: String) -> Body:
+func _body(skin: String, weapon := "") -> Body:
 	var body := Body.new()
 	body.rig = CharacterRig.new()
 	body.rig.setup(skin)
+	if weapon != "":
+		body.rig.set_weapon(weapon)
 	runner.add_child(body.rig)
 	body.input.on_floor = true
 	body.input.facing = 1

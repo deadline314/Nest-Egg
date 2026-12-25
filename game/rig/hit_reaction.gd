@@ -6,18 +6,20 @@ extends RefCounted
 ##   timing：rise 被打的部位幾格到位；late_hip、late_limb 骨盆與手腳晚幾格；limb_rise 手腳幾格到位；shake、shake_time 停頓中抖幾像素、幾格停下。
 ##   tiers：light／flinch／stagger 各自的 amount 幅度、hold 到位後停幾格、recover 幾格收回、over 收回時略過頭的比例、
 ##          arms 手脫開的程度（0～1）、steps 用哪一種腳步。
+##         另有 cut：沒把人打斷、但力道到了 feels 的一下（每一刀都算，子彈不算），上半身和槍照樣偏開，手不離開槍、腳不動（NE-676）。
 ##   steps：每一步是 [哪隻腳（0＝先動的那隻）, 第幾格起步, 走幾格, 落在站姿往受力方向幾像素]；踩著的腳固定在地上，人移動腳不跟著滑。
 ##   poses：「部位.方向」（head／body／leg、front／back）各兩個，連續挨打輪流用。骨頭是弧度（正＝往前彎），hip_x 沿受力方向、hip_y 往下（像素），
 ##          gun 槍口打偏的弧度，arm_front／arm_back 手脫開時 [上臂, 前臂] 的角度，gun_down 單手垂著時槍口朝下的弧度，step 指定腳步。
 ##   profiles：一種人的差異：amount、gun（槍偏多少的比例）、upper_only（只動上半身，不退步）、arms、joints（機械：關節錯位的弧度）；skins 指定外觀用哪一套。
 ##             重裝另外有：gun_up 槍往上彈時再乘多少（不蓋住臉）、recover 收回慢幾倍、steps 每一級改用哪種腳步、
-##             feels 力道到多少就算「頓一下」的樣子（人其實沒被打斷）、blocked 被裝甲擋下時的幅度（真的打中不會比這個小）、plates 每片裝甲抖幾弧度。
+##             blocked 被裝甲擋下時的幅度（真的打中不會比這個小）、plates 每片裝甲抖幾弧度。
 ## hit_zone：命中框寫著頭就是頭，不然看命中點在身體的多高。
 ##   parts：零件拼成的敵人（PartCreature）受擊時各關節錯開幾弧度、幾格停下；living 列出活的，其他都是機械。
 ## 沒有登記的外觀、資料壞掉時沒有這一層，動畫器退回原本的胸口後仰。
 
 const PATH := "res://art/rigs/hit_reactions.json"
 const TIERS: Array[String] = ["light", "flinch", "stagger"]
+const CUT := "cut"
 const BONES: Array[StringName] = [&"hip", &"chest", &"neck", &"head"]
 enum { HIP, CHEST, NECK, HEAD, HIP_X, HIP_Y, GUN, ARM_FRONT, ARM_BACK, CHANNELS }
 const KEYS: Array[String] = ["hip", "chest", "neck", "head", "hip_x", "hip_y", "gun"]
@@ -27,6 +29,7 @@ const HEAD_FROM := 0.84
 const STEP_LIFT := 3.0
 const HOME := 1.2          ## 腳離站姿不到這麼多像素就算站回來了
 const HOP := 0.22          ## 被刀頂離地不到這麼多秒，腳仍當成踩在地上（只有兩三像素高）
+const GUN_BACK := 7.0      ## 挨了一刀還在開槍：槍口偏到底之後幾格轉回來
 const LET_GO := 4.0        ## 被轟飛時幾格讓給飛行的姿勢
 const TIRED := 0.28        ## 硬直久了，姿勢慢慢鬆掉幾成
 const TIRED_TIME := 26.0
@@ -54,6 +57,7 @@ var _risen := 0.0          ## 到第幾格全身都到位了
 var _recover := 12.0
 var _over := 0.0
 var _tier := 0
+var _name := ""            ## 這一下用 tiers 的哪一套
 var _variant := 0
 var _push := -1.0          ## 骨架空間的受力方向：-1 往後、+1 往前
 var _joints := 0.0
@@ -68,6 +72,8 @@ var _rise := PackedFloat32Array()
 var _arms: Array[Vector2] = [Vector2.ZERO, Vector2.ZERO]
 var _gun_down := 0.0
 var _gun_free := true      ## 手還沒拿回槍；開火那一刻就是已經拿回來了
+var _gun_left := 1.0       ## 挨刀時手沒離開槍，開火之後槍口慢慢轉回來，不是一格跳回去
+var _gun_returns := false
 
 var _walks := false        ## 腳由這裡放
 var _steps: Array = []
@@ -151,12 +157,14 @@ static func problem_in(data: Dictionary, id: StringName) -> String:
 	for key: String in ["rise", "late_hip", "late_limb", "limb_rise", "shake", "shake_time"]:
 		if not _is_number(data["timing"].get(key)):
 			return "timing.%s 要是數字" % key
-	for tier in TIERS:
+	for tier: String in TIERS + [CUT]:
 		if not data["tiers"].get(tier) is Dictionary:
 			return "tiers 少了 %s" % tier
 		for key: String in ["amount", "hold", "recover", "over", "arms"]:
 			if not _is_number(data["tiers"][tier].get(key)):
 				return "tiers.%s.%s 要是數字" % [tier, key]
+	if not _is_number(data["tiers"][CUT].get("feels")):
+		return "tiers.cut.feels 要是數字"
 	for zone: String in ["head", "body", "leg"]:
 		for side: String in ["front", "back"]:
 			var list: Variant = data["poses"].get("%s.%s" % [zone, side])
@@ -234,7 +242,7 @@ func gun_off() -> bool:
 
 
 func gun() -> float:
-	return _now[GUN] if _gun_free else 0.0
+	return _now[GUN] * _gun_left if _gun_free else 0.0
 
 
 func sag() -> float:
@@ -269,9 +277,12 @@ func drop_feet() -> void:
 	_rest_from.fill(-1.0)
 
 
-## 開火、出招：手馬上拿回來。
+## 開火、出招：手馬上拿回來；手本來就沒離開槍的，槍口偏到底再轉回來。
 func free_hands() -> void:
-	_gun_free = false
+	if _name == CUT:
+		_gun_returns = true
+	else:
+		_gun_free = false
 
 
 ## 轉身：受力方向與兩腳的前後跟著反過來。
@@ -300,13 +311,18 @@ func begin(input: RigInput, ankles: Array[Vector2], body_sag: float) -> void:
 	if _profile.has("plates"):
 		_plate_t = 0.0
 	var tier := clampi(input.hit_tier, 0, TIERS.size() - 1)
-	if tier == 0 and not input.hit_blocked and input.hit_impact >= float(_profile.get("feels", INF)):
-		tier = 1
-	if active() and tier < _tier and is_inf(_out):
-		return  # 還抱著肚子，輕的一下只多抖幾格
 	var data := RigLibrary.load_json(PATH)
 	var timing: Dictionary = data["timing"]
-	var rules: Dictionary = data["tiers"][TIERS[tier]]
+	var cut := tier == 0 and not input.hit_blocked and input.hit_impact >= float(data["tiers"][CUT]["feels"])
+	if cut:
+		tier = 1
+	if active() and tier < _tier and is_inf(_out):
+		if not cut:
+			return  # 還抱著肚子，輕的一下只多抖幾格
+		tier = _tier  # 站都站不穩又挨一刀：換另一個姿勢再甩一次
+		cut = false
+	_name = CUT if cut else TIERS[tier]
+	var rules: Dictionary = data["tiers"][_name]
 	var list: Array = data["poses"]["%s.%s" % [input.hit_zone, "front" if input.hurt_dir >= 0.0 else "back"]]
 	var again := _t < FORGET
 	# 往下劈用第二個姿勢、往上撩用第一個；直的一下用標了 straight 的（沒標就第一個）。
@@ -341,6 +357,8 @@ func begin(input: RigInput, ankles: Array[Vector2], body_sag: float) -> void:
 	_arms[1] = Vector2(pose["arm_back"][0], pose["arm_back"][1])
 	_gun_down = float(pose.get("gun_down", 0.9))
 	_gun_free = true
+	_gun_left = 1.0
+	_gun_returns = false
 	_risen = 0.0
 	for i in CHANNELS:
 		_from[i] = _now[i]
@@ -354,7 +372,7 @@ func begin(input: RigInput, ankles: Array[Vector2], body_sag: float) -> void:
 	_out = INF
 	_end = INF
 	var own: Dictionary = _profile.get("steps", {})
-	var step_name := str(own.get(TIERS[tier], pose.get("step", rules.get("steps", "")) if tier > 0 else rules.get("steps", "")))
+	var step_name := str(own.get(_name, pose.get("step", rules.get("steps", "")) if tier > 0 and not cut else rules.get("steps", "")))
 	var steps: Array = data["steps"].get(step_name, [])
 	if upper_only or steps.is_empty() or not input.on_floor or input.crouching:
 		return
@@ -383,6 +401,8 @@ func advance(delta: float, input: RigInput, travel: float, frozen: bool) -> void
 			_out = _t
 			_end = _t + _recover + maxf(_late[HIP], _late[ARM_BACK])
 		_sample()
+		if _gun_returns and _t > _risen:
+			_gun_left = move_toward(_gun_left, 0.0, delta * FPS / GUN_BACK)
 	elif _now[HIP] != 0.0 or _end > 0.0:
 		_now.fill(0.0)
 		_end = 0.0
