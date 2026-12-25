@@ -88,6 +88,8 @@ def main() -> int:
     data = json.loads(LOOKS.read_text(encoding="utf-8"))
     bad = 0
     for look_id, spec in data["looks"].items():
+        if "leaf" not in spec or "/door_parts/" not in spec["frame"]:  # a ladder or the goods lift has no doorway; the see-through gate posts are measured by hand
+            continue
         frame = ROOT / spec["frame"].replace("res://", "")
         box = opening_box(frame)
         old = spec.get("opening")

@@ -3,10 +3,14 @@ extends RefCounted
 ## 出入口門的外觀（BG-84）：每一種門有門框、門板兩張圖（本機生成、和場景擺設同一種畫法），門洞在門框圖裡的位置、
 ## 門框上狀態燈的位置、開門方式（swing 往裡推開、slide 側滑進牆）、門軸在哪一側與開關門的聲音（sounds）。每個區域用哪一種寫在 areas
 ## （區域 id 含有那段字就用那一種，由上往下找第一個），沒寫到的用 default。全部在 data/environment/door_looks.json。
+## 出口長得要像它的名字，兩頭是同一個東西（BG-165）：exits 寫每個出口（「區域.出口」）用哪一種，兩頭寫同一種；兩頭看到的裡面不同時（往下的樓梯、往上的樓梯）各寫一種。
+## 窗、電梯、檢修口、樓梯、巷口、梯子也是外觀，多出來的欄位：size 畫多大（世界像素，沒寫就跟出入口一樣大）、lift 離地多高（窗台）、
+## inside 門洞裡看得到的畫面、rest 走得過去時平常開幾成、shut_frame 還不能走時換成哪張圖；沒有門板的（梯子、柵門貨梯）只寫 frame。
 ## 資料或圖缺了：記錄是哪一種、哪個檔，回傳空字典，門退回舊的簡單畫法，不會讓關卡壞掉。
 
 const PATH := "res://data/environment/door_looks.json"
-const MOTIONS := ["swing", "slide"]
+## swing 往裡推開、out 往外推開、slide 側滑、part 兩片往兩邊開。
+const MOTIONS := ["swing", "out", "slide", "part"]
 
 static var _data: Dictionary = {}
 static var _loaded := false
@@ -23,6 +27,19 @@ static func for_area(area_id: String) -> Dictionary:
 	return look(look_id)
 
 
+## 這個出口的外觀：exits 有寫就用，沒寫的跟著區域。
+static func for_exit(area_id: String, portal_id: StringName) -> Dictionary:
+	_load()
+	var found := look(str(exits().get("%s.%s" % [area_id, portal_id], "")))
+	return found if not found.is_empty() else for_area(area_id)
+
+
+## 出口名字和外觀的對照表：{「區域.出口」: 外觀}。
+static func exits() -> Dictionary:
+	_load()
+	return _data["exits"] if _data.get("exits") is Dictionary else {}
+
+
 static func look(look_id: String) -> Dictionary:
 	_load()
 	var entry: Variant = (_data.get("looks", {}) as Dictionary).get(look_id)
@@ -32,12 +49,13 @@ static func look(look_id: String) -> Dictionary:
 		return {}
 	var spec := entry as Dictionary
 	var frame := _texture(spec, "frame", look_id)
-	var leaf := _texture(spec, "leaf", look_id)
-	var opening: Array = spec.get("opening", [])
+	var leaf := _texture(spec, "leaf", look_id) if spec.has("leaf") else null
+	var opening: Array = spec.get("opening", [0.0, 0.0, 1.0, 1.0] if not spec.has("leaf") else [])
+	var size: Array = spec.get("size", [0.0, 0.0])
 	var lamp: Array = spec.get("lamp", [0.5, 0.05])
-	if frame == null or leaf == null or opening.size() != 4 or lamp.size() != 2:
-		if frame != null and leaf != null:
-			push_error("[DoorLooks] %s 的門「%s」門洞或燈的位置寫錯（opening 要 4 個比例、lamp 要 2 個）。" % [PATH, look_id])
+	if frame == null or (leaf == null and spec.has("leaf")) or opening.size() != 4 or lamp.size() != 2 or size.size() != 2:
+		if frame != null and (leaf != null or not spec.has("leaf")):
+			push_error("[DoorLooks] %s 的門「%s」門洞、燈或大小寫錯（opening 要 4 個比例、lamp 要 2 個、size 要寬和高）。" % [PATH, look_id])
 		return {}
 	var motion := str(spec.get("motion", "swing"))
 	if not MOTIONS.has(motion):
@@ -45,8 +63,11 @@ static func look(look_id: String) -> Dictionary:
 		motion = "swing"
 	return {
 		"id": look_id, "frame": frame, "leaf": leaf, "motion": motion,
+		"inside": _texture(spec, "inside", look_id) if spec.has("inside") else null,
+		"shut_frame": _texture(spec, "shut_frame", look_id) if spec.has("shut_frame") else null,
+		"size": Vector2(float(size[0]), float(size[1])), "lift": float(spec.get("lift", 0.0)), "rest": clampf(float(spec.get("rest", 0.0)), 0.0, 1.0),
 		"opening": Rect2(float(opening[0]), float(opening[1]), float(opening[2]) - float(opening[0]), float(opening[3]) - float(opening[1])),
-		"lamp": Vector2(float(lamp[0]), float(lamp[1])),
+		"lamp": Vector2(float(lamp[0]), float(lamp[1])), "has_lamp": spec.has("lamp"),
 		"hinge": -1 if str(spec.get("hinge", "left")) == "left" else 1,
 		"sounds": spec.get("sounds", {}) if spec.get("sounds") is Dictionary else {},
 	}

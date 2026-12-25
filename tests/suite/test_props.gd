@@ -2353,6 +2353,34 @@ func _test_staged_entrance() -> void:
 	check(broken.is_empty(), "malformed staged entries are skipped so the enemy spawns as usual")
 
 
+## 出口的樣子（BG-165）：表上每個出口都真的存在、畫得出來；兩頭都是門的，用同一張框和同一片門板（同一扇窗、同一座電梯）。
+func _test_exit_looks() -> void:
+	var exits := DoorLooks.exits()
+	check(exits.size() > 50, "the exits table is loaded (%d)" % exits.size())
+	for key: String in exits:
+		var here := _exit_portal(key)
+		check(here != null and here.style == "door" and not DoorLooks.look(exits[key]).is_empty(), "exit %s exists, is drawn as an exit and has the look %s" % [key, exits[key]])
+		if here == null:
+			continue
+		var there_key := "%s.%s" % [here.target_level.get_file().get_basename(), here.target_portal]
+		var there := _exit_portal(there_key)
+		if there == null or there.style != "door":
+			continue   # 另一頭是畫在牆上或擺設裡的出入口
+		var a := DoorLooks.for_exit(key.get_slice(".", 0), here.id)
+		var b := DoorLooks.for_exit(there_key.get_slice(".", 0), there.id)
+		check(a["frame"] == b["frame"] and a["leaf"] == b["leaf"], "%s and %s are the two sides of one thing: %s, %s" % [key, there_key, a["id"], b["id"]])
+
+
+func _exit_portal(key: String) -> PortalData:
+	var path := "res://data/levels/%s.tres" % key.get_slice(".", 0)
+	if not ResourceLoader.exists(path):
+		return null
+	for entry: Variant in (load(path) as LevelData).legend.values():
+		if entry is PortalData and (entry as PortalData).id == StringName(key.get_slice(".", 1)):
+			return entry
+	return null
+
+
 ## BG-84：每一種門的外觀讀得到、每個有門的區域都分得到一種；三種狀態各有一個只有它有的形狀記號；
 ## 門板開關給別的系統用（開、關、開度、訊號），「減少動態」時直接到位；閘門與門閂門也一樣。
 func _test_doors() -> void:
@@ -2363,11 +2391,12 @@ func _test_doors() -> void:
 		if look.is_empty():
 			continue
 		var opening: Rect2 = look["opening"]
-		check(opening.position.x > 0.0 and opening.position.y > 0.0 and opening.end.x < 1.0 and opening.end.y <= 1.0 and opening.size.x > 0.3 and opening.size.y > 0.5,
+		check(look["leaf"] == null or opening.position.x > 0.0 and opening.position.y > 0.0 and opening.end.x < 1.0 and opening.end.y <= 1.0 and opening.size.x > 0.3 and opening.size.y > 0.5,
 			"door look %s has its doorway inside the frame: %s" % [look_id, opening])
 		for key in ["open", "close", "locked"]:
 			var sound: StringName = DoorLooks.sound(look["sounds"], key, &"")
 			check(sound != &"" and Sfx.has_sound(sound), "door look %s has its own %s sound: %s" % [look_id, key, sound])
+	_test_exit_looks()
 	check(DoorLooks.look("wood")["sounds"].get("open") != DoorLooks.look("steel")["sounds"].get("open"), "wood and steel doors sound different")
 	for part_id in ["shutter", "bulkhead"]:
 		check(not DoorLooks.part(part_id).is_empty(), "gate parts %s load" % part_id)

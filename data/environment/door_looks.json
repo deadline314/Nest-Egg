@@ -70,6 +70,71 @@
       "factory"
     ]
   ],
+  "exits": {
+    "ch1_street.street_home": "wood",
+    "ch1_pawnshop.pawn_front": "wood",
+    "ch1_handoff.handoff_lounge": "office",
+    "ch1_lounge.lounge_handoff": "office",
+    "ch1_vault.vault_street": "stairs_up",
+    "ch1_vault.wh_upper": "lane",
+    "ch2_harbor_street.street_home": "wood",
+    "ch2_pawnshop.pawn_front": "wood",
+    "ch2_market.market_roof": "window_in",
+    "ch2_ali_home.home_roof": "window_out",
+    "ch2_market.market_stairs": "stairs_up",
+    "ch2_ali_home.home_stairs": "stairs_down",
+    "ch2_market.market_sc1": "bridge_ladder",
+    "ch2_loading.loading_ledger": "steel",
+    "ch2_ledger_front.front_loading": "steel",
+    "ch2_ledger_front.front_office": "stairs_up",
+    "ch2_ledger_office.office_front": "stairs_down",
+    "ch2_ledger_office.office_family": "iron_gate",
+    "ch2_market_gate.gate_family": "iron_gate",
+    "ch3_plaza.plaza_street": "wood",
+    "ch3_pawnshop.pawn_front": "wood",
+    "ch3_mezzanine.mezz_lift": "goods_lift",
+    "ch3_gate_hall.gate_lift": "lift",
+    "ch3_glass_edge.edge_lift": "lift",
+    "ch3_mezzanine.mezz_shaft": "hatch",
+    "ch3_pump.pump_shaft": "hatch",
+    "ch3_pump.pump_ladder": "outer_ladder",
+    "ch3_mezzanine.mezz_care": "office",
+    "ch3_gate_hall.gate_care": "office",
+    "ch3_clinic.clinic_gate": "office",
+    "ch3_gate_hall.gate_clinic": "office",
+    "ch4_factory_cleaning.arena_office": "stairs_up",
+    "ch4_factory_office.office_arena": "stairs_down",
+    "ch4_factory_office.office_roof": "stairs_up",
+    "ch4_factory_safety.safety_roof": "stairs_up",
+    "ch4_ward_reception.reception_lounge": "office",
+    "ch4_revival_lounge.lounge_reception": "office",
+    "ch4_revival_lounge.lounge_factory": "office",
+    "ch4_factory_approach.approach_lounge": "office",
+    "ch5_harbor_street.street_pawn": "wood",
+    "ch5_pawnshop.pawn_street": "wood",
+    "ch5_harbor_street.street_back": "lane",
+    "ch5_back_alley.alley_street": "lane",
+    "ch5_harbor_street.street_hall": "office",
+    "ch5_revival_lounge.hall_street": "office",
+    "ch5_harbor_street.street_phone": "lane",
+    "ch5_phone_alley.phone_street": "lane",
+    "ch5_back_alley.alley_pawnshop": "wood",
+    "ch5_pawnshop.pawnshop_back": "wood",
+    "ch5_back_alley.alley_stair": "stairs_down",
+    "ch5_basement_stair.stair_alley": "stairs_up",
+    "ch5_basement_stair.stair_basement": "stairs_down",
+    "ch5_basement_archive.basement_stair": "stairs_up",
+    "ch6_broadcast_overpass.overpass_relay": "yard_in",
+    "ch6_broadcast_outside.relay_overpass": "yard_out",
+    "ch6_broadcast_outside.relay_roof": "stairs_up",
+    "ch6_broadcast_outside.relay_rain": "lane",
+    "ch6_rain_chase_alley.rain_relay": "lane",
+    "ch6_rain_chase_alley.rain_market": "wood",
+    "ch6_ali_homefront.porch_market": "wood",
+    "ch6_rain_chase_alley.rain_public_porch": "wood",
+    "ch6_ali_homefront.porch_public_rain": "wood",
+    "ch6_recording_booth.recording_relay": "studio"
+  },
   "looks": {
     "steel": {
       "frame": "res://art/environment/scene_props/door_parts/door_parts__steel_frame.png",
@@ -170,6 +235,289 @@
       ],
       "motion": "slide",
       "hinge": "left",
+      "sounds": {
+        "open": "door_steel_open",
+        "close": "door_steel_close",
+        "locked": "door_locked"
+      }
+    },
+    "window_in": {
+      "frame": "res://art/environment/scene_props/door_parts/door_parts__window_frame.png",
+      "leaf": "res://art/environment/scene_props/door_parts/door_parts__window_sash.png",
+      "inside": "res://art/environment/scene_props/door_parts/door_parts__window_kitchen.png",
+      "opening": [
+        0.1562,
+        0.0994,
+        0.85,
+        0.8892
+      ],
+      "motion": "out",
+      "hinge": "left",
+      "rest": 0.75,
+      "size": [
+        40,
+        44
+      ],
+      "lift": 14,
+      "sounds": {
+        "open": "door_wood_open",
+        "close": "door_wood_close",
+        "locked": "door_locked"
+      }
+    },
+    "window_out": {
+      "frame": "res://art/environment/scene_props/door_parts/door_parts__window_frame.png",
+      "leaf": "res://art/environment/scene_props/door_parts/door_parts__window_sash.png",
+      "inside": "res://art/environment/scene_props/door_parts/door_parts__window_roofs.png",
+      "opening": [
+        0.1562,
+        0.0994,
+        0.85,
+        0.8892
+      ],
+      "motion": "out",
+      "hinge": "left",
+      "rest": 0.75,
+      "size": [
+        40,
+        44
+      ],
+      "lift": 14,
+      "sounds": {
+        "open": "door_wood_open",
+        "close": "door_wood_close",
+        "locked": "door_locked"
+      }
+    },
+    "lift": {
+      "frame": "res://art/environment/scene_props/door_parts/door_parts__lift_frame.png",
+      "leaf": "res://art/environment/scene_props/door_parts/door_parts__lift_leaf.png",
+      "inside": "res://art/environment/scene_props/door_parts/door_parts__lift_cab.png",
+      "opening": [
+        0.1463,
+        0.1146,
+        0.7669,
+        0.9646
+      ],
+      "lamp": [
+        0.4607,
+        0.053
+      ],
+      "motion": "part",
+      "hinge": "left",
+      "size": [
+        57,
+        74
+      ],
+      "sounds": {
+        "open": "door_slide",
+        "close": "door_slide",
+        "locked": "door_locked"
+      }
+    },
+    "goods_lift": {
+      "frame": "res://art/environment/scene_props/harbor_plaza/harbor_plaza__freight_lift.png",
+      "size": [
+        41,
+        81
+      ],
+      "sounds": {
+        "open": "door_steel_open",
+        "close": "door_steel_close",
+        "locked": "door_locked"
+      }
+    },
+    "stairs_down": {
+      "frame": "res://art/environment/scene_props/door_parts/door_parts__steel_frame.png",
+      "leaf": "res://art/environment/scene_props/door_parts/door_parts__bar_gate.png",
+      "inside": "res://art/environment/scene_props/door_parts/door_parts__stairs_down.png",
+      "opening": [
+        0.1187,
+        0.0574,
+        0.8406,
+        0.9471
+      ],
+      "lamp": [
+        0.5,
+        0.06
+      ],
+      "motion": "swing",
+      "hinge": "left",
+      "rest": 1.0,
+      "size": [
+        38,
+        68
+      ],
+      "sounds": {
+        "open": "door_steel_open",
+        "close": "door_steel_close",
+        "locked": "door_locked"
+      }
+    },
+    "stairs_up": {
+      "frame": "res://art/environment/scene_props/door_parts/door_parts__steel_frame.png",
+      "leaf": "res://art/environment/scene_props/door_parts/door_parts__bar_gate.png",
+      "inside": "res://art/environment/scene_props/door_parts/door_parts__stairs_up.png",
+      "opening": [
+        0.1187,
+        0.0574,
+        0.8406,
+        0.9471
+      ],
+      "lamp": [
+        0.5,
+        0.06
+      ],
+      "motion": "swing",
+      "hinge": "left",
+      "rest": 1.0,
+      "size": [
+        38,
+        68
+      ],
+      "sounds": {
+        "open": "door_steel_open",
+        "close": "door_steel_close",
+        "locked": "door_locked"
+      }
+    },
+    "hatch": {
+      "frame": "res://art/environment/scene_props/door_parts/door_parts__hatch_frame.png",
+      "leaf": "res://art/environment/scene_props/door_parts/door_parts__hatch_cover.png",
+      "inside": "res://art/environment/scene_props/door_parts/door_parts__shaft_view.png",
+      "opening": [
+        0.125,
+        0.125,
+        0.8562,
+        0.875
+      ],
+      "lamp": [
+        0.5,
+        0.04
+      ],
+      "motion": "out",
+      "hinge": "left",
+      "rest": 0.85,
+      "size": [
+        40,
+        60
+      ],
+      "lift": 5,
+      "sounds": {
+        "open": "door_steel_open",
+        "close": "door_steel_close",
+        "locked": "door_locked"
+      }
+    },
+    "lane": {
+      "frame": "res://art/environment/scene_props/door_parts/door_parts__lane_frame.png",
+      "leaf": "res://art/environment/scene_props/door_parts/door_parts__lane_gate.png",
+      "inside": "res://art/environment/scene_props/door_parts/door_parts__lane_view.png",
+      "opening": [
+        0.2361,
+        0.076,
+        0.8139,
+        0.9461
+      ],
+      "motion": "swing",
+      "hinge": "left",
+      "rest": 1.0,
+      "size": [
+        60,
+        68
+      ],
+      "sounds": {
+        "open": "door_steel_open",
+        "close": "door_steel_close",
+        "locked": "door_locked"
+      }
+    },
+    "outer_ladder": {
+      "frame": "res://art/environment/scene_props/harbor_plaza/harbor_plaza__outer_ladder_down.png",
+      "shut_frame": "res://art/environment/scene_props/harbor_plaza/harbor_plaza__outer_ladder_up.png",
+      "size": [
+        9.1,
+        90
+      ],
+      "sounds": {
+        "open": "door_steel_open",
+        "close": "door_steel_close",
+        "locked": "door_locked"
+      }
+    },
+    "bridge_ladder": {
+      "frame": "res://art/environment/scene_props/dock_warehouse/dock_warehouse__bridge_ladder_down.png",
+      "shut_frame": "res://art/environment/scene_props/dock_warehouse/dock_warehouse__bridge_ladder_up.png",
+      "size": [
+        37.4,
+        78
+      ],
+      "sounds": {
+        "open": "door_steel_open",
+        "close": "door_steel_close",
+        "locked": "door_locked"
+      }
+    },
+    "studio": {
+      "frame": "res://art/environment/scene_props/broadcast_outside/broadcast_outside__studio_door.png",
+      "size": [
+        43,
+        66
+      ],
+      "sounds": {
+        "open": "door_steel_open",
+        "close": "door_steel_close",
+        "locked": "door_locked"
+      }
+    },
+    "yard_in": {
+      "frame": "res://art/environment/scene_props/door_parts/door_parts__factory_frame.png",
+      "leaf": "res://art/environment/scene_props/door_parts/door_parts__bar_gate.png",
+      "inside": "res://art/environment/scene_props/door_parts/door_parts__yard_view.png",
+      "opening": [
+        0.1187,
+        0.0574,
+        0.8406,
+        0.9471
+      ],
+      "lamp": [
+        0.5,
+        0.06
+      ],
+      "motion": "swing",
+      "hinge": "left",
+      "rest": 1.0,
+      "size": [
+        40,
+        68
+      ],
+      "sounds": {
+        "open": "door_steel_open",
+        "close": "door_steel_close",
+        "locked": "door_locked"
+      }
+    },
+    "yard_out": {
+      "frame": "res://art/environment/scene_props/door_parts/door_parts__factory_frame.png",
+      "leaf": "res://art/environment/scene_props/door_parts/door_parts__bar_gate.png",
+      "inside": "res://art/environment/scene_props/door_parts/door_parts__overpass_view.png",
+      "opening": [
+        0.1187,
+        0.0574,
+        0.8406,
+        0.9471
+      ],
+      "lamp": [
+        0.5,
+        0.06
+      ],
+      "motion": "swing",
+      "hinge": "left",
+      "rest": 1.0,
+      "size": [
+        40,
+        68
+      ],
       "sounds": {
         "open": "door_steel_open",
         "close": "door_steel_close",

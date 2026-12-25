@@ -223,6 +223,389 @@
     "display_name": "門閂",
     "category": "scene"
    }
+  },
+  {
+   "id": "door_parts__window_frame",
+   "scene": "door_parts",
+   "seed": 8431,
+   "fit": "keep",
+   "texture_scale": 8,
+   "normal": {
+    "profile": "pillow"
+   },
+   "prompt": "An empty old wooden window frame built into a house wall, seen straight from the front, big enough for a person to climb through: chunky wooden jambs and lintel with dark green paint peeling to bare brown wood, a deep worn wooden window sill sticking out at the bottom with a few scuff marks, two small iron hinges on the left jamb, the whole inside of the frame is one single completely empty opening filled with flat pitch black darkness, there is no glass and no sash at all, proportions about ten wide to eleven tall. All surfaces plain and unmarked, no text, no letters, no numbers.",
+   "anchor": {
+    "size": [
+     40.0,
+     44.0
+    ]
+   },
+   "new": {
+    "display_name": "推窗窗框",
+    "category": "scene"
+   },
+   "alpha_floor": 0.3
+  },
+  {
+   "id": "door_parts__window_sash",
+   "scene": "door_parts",
+   "seed": 8432,
+   "fit": "keep",
+   "texture_scale": 8,
+   "normal": {
+    "profile": "pillow"
+   },
+   "prompt": "A single old wooden window sash on its own, seen straight from the front, with no wall and no outer frame around it: dark green painted wooden stiles with peeling paint, divided by one vertical and one horizontal wooden bar into four panes of dirty dark blue-grey glass with a soft diagonal reflection and a few dried rain streaks, a small iron latch on the right side, flat rectangular slab, proportions about nine wide to ten tall. All surfaces plain and unmarked, no text, no letters, no numbers.",
+   "anchor": {
+    "size": [
+     30.0,
+     34.0
+    ]
+   },
+   "new": {
+    "display_name": "推窗窗扇",
+    "category": "scene"
+   },
+   "alpha_floor": 0.3
+  },
+  {
+   "id": "door_parts__window_kitchen",
+   "scene": "door_parts",
+   "seed": 8433,
+   "fit": "keep",
+   "texture_scale": 8,
+   "normal": {
+    "profile": "flat"
+   },
+   "prompt": "View through a window straight into a small warm old kitchen at night: a plain cream tiled wall, a shelf with a few bowls and jars, a hanging pan, a simple bare light bulb glowing warm yellow near the top, steam rising from a pot at the lower edge, soft warm orange light everywhere, the picture is completely filled from edge to edge, no window frame, nobody is present. All surfaces plain and unmarked, no text, no letters, no numbers.",
+   "anchor": {
+    "size": [
+     30.0,
+     34.0
+    ]
+   },
+   "new": {
+    "display_name": "窗裡的廚房",
+    "category": "scene"
+   },
+   "native_alpha": false,
+   "tol": 0.0,
+   "soft": 0.001,
+   "crop": [
+    0.175,
+    0.1,
+    0.85,
+    0.815
+   ]
+  },
+  {
+   "id": "door_parts__window_roofs",
+   "scene": "door_parts",
+   "seed": 8454,
+   "fit": "keep",
+   "texture_scale": 8,
+   "normal": {
+    "profile": "flat"
+   },
+   "prompt": "Looking out over empty city rooftops on a rainy night: the wet sloping dark green canvas of one big awning with a narrow wooden plank walkway on it fills the lower half, behind it a few dark tin roofs with a water tank, a chimney pipe and an antenna against a deep teal rainy sky with thin rain streaks, one small warm roof lamp on the right, muted dark colours, only roofs and sky are visible, the picture is completely filled from edge to edge, the rooftops are deserted. All surfaces plain and unmarked, no text, no letters, no numbers.",
+   "anchor": {
+    "size": [
+     30.0,
+     34.0
+    ]
+   },
+   "new": {
+    "display_name": "窗外的雨棚",
+    "category": "scene"
+   },
+   "native_alpha": false,
+   "tol": 0.0,
+   "soft": 0.001
+  },
+  {
+   "id": "door_parts__stairs_up",
+   "scene": "door_parts",
+   "seed": 8436,
+   "fit": "keep",
+   "texture_scale": 8,
+   "normal": {
+    "profile": "flat"
+   },
+   "prompt": "View through a tall narrow doorway onto a steep concrete staircase that climbs up and away from the viewer to a higher floor: the first worn step with a thin yellow stripe is at the lower edge of the picture, each following step is higher and smaller, an iron handrail runs up along the right wall, bare stained concrete side walls, at the top a small landing lit by one warm caged bulb, the picture is completely filled from edge to edge, tall narrow picture about one wide to two tall, nobody is present. All surfaces plain and unmarked, no text, no letters, no numbers.",
+   "anchor": {
+    "size": [
+     28.0,
+     60.0
+    ]
+   },
+   "new": {
+    "display_name": "往上的樓梯",
+    "category": "scene"
+   },
+   "native_alpha": false,
+   "tol": 0.0,
+   "soft": 0.001,
+   "crop": [
+    0.195,
+    0.0,
+    0.87,
+    1.0
+   ]
+  },
+  {
+   "id": "door_parts__bar_gate",
+   "scene": "door_parts",
+   "seed": 8437,
+   "fit": "keep",
+   "texture_scale": 8,
+   "normal": {
+    "profile": "flat"
+   },
+   "prompt": "A single closed iron bar gate leaf on its own, seen straight from the front, with no wall and no posts around it: a rectangular dark iron frame with six thin vertical round bars and two horizontal flat bars, a lock box with a lever handle on the right side, two hinges on the left side, chipped dark grey-green paint and rust, the gaps between the bars are completely empty and see-through, flat rectangular gate, tall and narrow, proportions about one wide to two tall. All surfaces plain and unmarked, no text, no letters, no numbers.",
+   "anchor": {
+    "size": [
+     28.0,
+     60.0
+    ]
+   },
+   "new": {
+    "display_name": "鐵柵門板",
+    "category": "scene"
+   },
+   "alpha_floor": 0.3
+  },
+  {
+   "id": "door_parts__hatch_frame",
+   "scene": "door_parts",
+   "seed": 8438,
+   "fit": "keep",
+   "texture_scale": 8,
+   "normal": {
+    "profile": "pillow"
+   },
+   "prompt": "An empty heavy steel maintenance hatch frame bolted onto a concrete wall, seen straight from the front: a thick rounded-corner rectangular steel rim with many bolts, chipped yellow and black hazard stripes only along the top edge, a small caged work lamp housing on the top, rust streaks, the inside of the rim is one single completely empty opening filled with flat pitch black darkness, there is no cover at all, proportions about two wide to three tall. All surfaces plain and unmarked, no text, no letters, no numbers.",
+   "anchor": {
+    "size": [
+     40.0,
+     60.0
+    ]
+   },
+   "new": {
+    "display_name": "檢修口外框",
+    "category": "scene"
+   },
+   "alpha_floor": 0.3
+  },
+  {
+   "id": "door_parts__hatch_cover",
+   "scene": "door_parts",
+   "seed": 8439,
+   "fit": "keep",
+   "texture_scale": 8,
+   "normal": {
+    "profile": "pillow"
+   },
+   "prompt": "A single heavy steel maintenance hatch cover plate on its own, seen straight from the front, with no wall and no frame around it: a rectangular dented dark grey steel plate with rounded corners, a cross-shaped stiffener rib, a round hand wheel in the middle, two big hinges on the left side, scuffed dark yellow paint worn to the metal, rust at the edges, proportions about five wide to eight tall. All surfaces plain and unmarked, no text, no letters, no numbers.",
+   "anchor": {
+    "size": [
+     30.0,
+     48.0
+    ]
+   },
+   "new": {
+    "display_name": "檢修口蓋板",
+    "category": "scene"
+   },
+   "alpha_floor": 0.3
+  },
+  {
+   "id": "door_parts__shaft_view",
+   "scene": "door_parts",
+   "seed": 8440,
+   "fit": "keep",
+   "texture_scale": 8,
+   "normal": {
+    "profile": "flat"
+   },
+   "prompt": "View through a hatch into a narrow vertical concrete maintenance shaft: a steel rung ladder fixed to the back wall runs straight through the picture from the lower edge to the upper edge exactly in the middle, bundles of dark cables and two pipes on both sides, a small caged work lamp on the side wall gives cold white light, the shaft is dark above and below, the picture is completely filled from edge to edge, nobody is present. All surfaces plain and unmarked, no text, no letters, no numbers.",
+   "anchor": {
+    "size": [
+     30.0,
+     48.0
+    ]
+   },
+   "new": {
+    "display_name": "豎井裡的爬梯",
+    "category": "scene"
+   },
+   "native_alpha": false,
+   "tol": 0.0,
+   "soft": 0.001,
+   "crop": [
+    0.22,
+    0.06,
+    0.78,
+    0.72
+   ]
+  },
+  {
+   "id": "door_parts__lift_cab",
+   "scene": "door_parts",
+   "seed": 8441,
+   "fit": "keep",
+   "texture_scale": 8,
+   "normal": {
+    "profile": "flat"
+   },
+   "prompt": "View straight into the empty cabin of an old city elevator with its doors open: brushed steel back wall in two panels with scratches, a horizontal handrail at hip height, a button panel on the right side wall, one flat white light panel in the ceiling, scuffed dark rubber floor, cool neutral light, the picture is completely filled from edge to edge, nobody is present. All surfaces plain and unmarked, no text, no letters, no numbers.",
+   "anchor": {
+    "size": [
+     40.0,
+     60.0
+    ]
+   },
+   "new": {
+    "display_name": "電梯車廂",
+    "category": "scene"
+   },
+   "native_alpha": false,
+   "tol": 0.0,
+   "soft": 0.001,
+   "crop": [
+    0.165,
+    0.115,
+    0.835,
+    0.89
+   ],
+   "note": "按鈕板上一塊像字的貼紙另外塗掉了；重跑之後要再塗一次"
+  },
+  {
+   "id": "door_parts__lane_frame",
+   "scene": "door_parts",
+   "seed": 8442,
+   "fit": "keep",
+   "texture_scale": 6,
+   "normal": {
+    "profile": "pillow"
+   },
+   "prompt": "An empty narrow alley entrance between two old city buildings, seen straight from the front: two thick bare dark grey concrete wall ends as side posts, chipped at the edges with a little exposed brick, water stains and grime near the ground, a plain worn concrete lintel beam across the top with a thin rusty pipe under it, the whole inside is one single completely empty opening filled with flat pitch black darkness, there is no door, no gate and no wood, proportions about nine wide to ten tall. All surfaces plain and unmarked, no text, no letters, no numbers.",
+   "anchor": {
+    "size": [
+     60.0,
+     68.0
+    ]
+   },
+   "new": {
+    "display_name": "巷口",
+    "category": "scene"
+   },
+   "alpha_floor": 0.3
+  },
+  {
+   "id": "door_parts__lane_view",
+   "scene": "door_parts",
+   "seed": 8443,
+   "fit": "keep",
+   "texture_scale": 8,
+   "normal": {
+    "profile": "flat"
+   },
+   "prompt": "View straight into a narrow back alley between two tall dark brick buildings on a rainy night: wet uneven ground with a thin puddle reflecting light runs away from the viewer in the middle, pipes and an air conditioner on the walls, cables overhead, far away at the end of the alley one street lamp glows warm yellow, muted dark blue grey and brown colours, the picture is completely filled from edge to edge, nobody is present. All surfaces plain and unmarked, no text, no letters, no numbers.",
+   "anchor": {
+    "size": [
+     44.0,
+     60.0
+    ]
+   },
+   "new": {
+    "display_name": "巷子深處",
+    "category": "scene"
+   },
+   "native_alpha": false,
+   "tol": 0.0,
+   "soft": 0.001
+  },
+  {
+   "id": "door_parts__lane_gate",
+   "scene": "door_parts",
+   "seed": 8444,
+   "fit": "keep",
+   "texture_scale": 8,
+   "normal": {
+    "profile": "flat"
+   },
+   "prompt": "A single closed galvanised chain-link fence gate on its own, seen straight from the front, with no wall and no posts around it: a rectangular steel tube frame with one tube across the middle, diamond wire mesh, a heavy chain with one brass padlock in the middle of the right side, light rust, the gaps in the mesh are completely empty and see-through, flat rectangular gate, proportions about three wide to four tall. All surfaces plain and unmarked, no text, no letters, no numbers.",
+   "anchor": {
+    "size": [
+     44.0,
+     60.0
+    ]
+   },
+   "new": {
+    "display_name": "巷口鐵網門",
+    "category": "scene"
+   },
+   "alpha_floor": 0.3
+  },
+  {
+   "id": "door_parts__yard_view",
+   "scene": "door_parts",
+   "seed": 8445,
+   "fit": "keep",
+   "texture_scale": 8,
+   "normal": {
+    "profile": "flat"
+   },
+   "prompt": "View through a tall narrow gateway into the wet concrete forecourt of an old radio broadcasting station at night: puddles on cracked paving run away from the viewer, a low grey station building with one warm lit doorway lamp in the distance, a tall steel lattice antenna mast rising behind it with one small red light on top, dark rainy sky, muted dark blue grey colours, the picture is completely filled from edge to edge, tall narrow picture about one wide to two tall, the yard is deserted. All surfaces plain and unmarked, no text, no letters, no numbers.",
+   "anchor": {
+    "size": [
+     28.0,
+     60.0
+    ]
+   },
+   "new": {
+    "display_name": "前庭",
+    "category": "scene"
+   },
+   "native_alpha": false,
+   "tol": 0.0,
+   "soft": 0.001,
+   "crop": [
+    0.245,
+    0.24,
+    0.755,
+    0.79
+   ]
+  },
+  {
+   "id": "door_parts__overpass_view",
+   "scene": "door_parts",
+   "seed": 8446,
+   "fit": "keep",
+   "texture_scale": 8,
+   "normal": {
+    "profile": "flat"
+   },
+   "prompt": "View through a tall narrow gateway along the wet road under an old concrete highway overpass at night: thick round concrete pillars stand in a row and get smaller into the distance, the dark underside of the bridge deck above with pipes, one cold white work lamp on the second pillar, a thin puddle on cracked asphalt, muted dark blue grey colours, the picture is completely filled from edge to edge, tall narrow picture about one wide to two tall, the road is deserted. All surfaces plain and unmarked, no text, no letters, no numbers.",
+   "anchor": {
+    "size": [
+     28.0,
+     60.0
+    ]
+   },
+   "new": {
+    "display_name": "高架橋下",
+    "category": "scene"
+   },
+   "native_alpha": false,
+   "tol": 0.0,
+   "soft": 0.001,
+   "crop": [
+    0.2,
+    0.15,
+    0.82,
+    0.77
+   ]
   }
  ]
 }

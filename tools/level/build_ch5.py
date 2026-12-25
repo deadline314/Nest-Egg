@@ -66,6 +66,8 @@ def main():
     _configure()
     area = kit.Area("pawnshop", "當舖（貨架盤點）", 112, GROUND, indoor=True)
     kit.pawnshop_shell(area)
+    # 停電時還亮著的緊急照明燈，兩扇通往外面的門上各一盞：看得出自己在哪、門在哪（BG-165）。
+    area.fixed_lamps({(23, 14): 'bulkhead_wall', (77, 14): 'bulkhead_wall'}, energy=0.7, emergency=True)
     spawn = (41, GROUND - 1)
     area.stand(spawn[0], "P")
     for glyph, x, _, _ in OBJECTS.values():

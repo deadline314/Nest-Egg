@@ -37,6 +37,8 @@ const LEAK := Color("ffca85")
 const DOOR_TIME := 0.38
 const SWING_MIN_WIDTH := 0.22
 const SWING_SHADE := 0.62
+## 往外推的窗扇與蓋板最多轉幾度（弧度）。
+const OUT_ANGLE := deg_to_rad(125.0)
 const STATE_OPEN := &"open"
 const STATE_LOCKED := &"locked"
 const STATE_STORY := &"story"
@@ -83,6 +85,10 @@ var _swing: _SwingLeaf
 var _inside: _DoorInside
 var _decor: _DoorDecor
 var _opening := Rect2()
+## 門框（或整座梯子、電梯）畫在哪裡；走得過去時門板平常開幾成（窗、柵門）；兩片門的另一片。
+var _frame := Rect2()
+var _rest := 0.0
+var _leaf_pair: Sprite2D
 var _door_open := 0.0
 var _door_target := 0.0
 
@@ -138,26 +144,28 @@ func _ready() -> void:
 	if data.mode == PortalData.Mode.INTERACT or _preview_valid:
 		Story.framing.register_target(self)
 	var frame_top_left := Vector2(-data.width * 0.5, -float(data.height))
+	_frame = Rect2(frame_top_left, Vector2(data.width, data.height))
 	if data.style == "ladder":
 		_art = FixtureArt.attach(self, &"ladder_segment", frame_top_left, Vector2(data.width, data.height), true)
 		_react(Rect2(frame_top_left, Vector2(data.width, data.height)), &"metal", null, [_art])
 	elif data.style == "door":
-		_build_door(frame_top_left)
+		_build_door()
+		_prompt.offset.y = minf(_prompt.offset.y, _frame.position.y - 6.0)
 	elif data.style == "road":
 		_build_exit_sign()
 	elif data.style != "hidden":
 		_art = FixtureArt.attach(self, &"door_steel", frame_top_left, Vector2(data.width, data.height))
 	if data.style != "road":
-		_art_origin = frame_top_left
+		_art_origin = _frame.position
 	if data.style != "road" and data.style != "hidden":
 		var radius := 70.0
 		var energy := 0.5
 		var at := Vector2(0, -data.height * 0.5)
 		if not _look.is_empty():
 			# 門楣的燈往下照在門板上緣（暗處也讀得出門板），劇情還沒到的熄燈只留很淡的環境光。
-			radius = data.height * 0.62
+			radius = _frame.size.y * 0.62
 			energy = 0.25 if door_state() == STATE_STORY else 0.65
-			at = Vector2(-data.width * 0.5, -float(data.height)) + (_look["lamp"] as Vector2) * Vector2(data.width, data.height) + Vector2(0, 3.0)
+			at = _frame.position + (_look["lamp"] as Vector2) * _frame.size + Vector2(0, 3.0)
 		var light := LightKit.create_point_light(_accent(), radius, energy, false)
 		light.position = at
 		add_child(light)
@@ -281,8 +289,10 @@ func _on_local_replay_closed() -> void:
 
 ## 門板的動畫是純外觀，跟著畫面更新走（不靠物理影格）。
 func _process(delta: float) -> void:
-	if not is_equal_approx(_door_open, _door_target):
+	var rest: float = _rest_target()
+	if not is_equal_approx(_door_open, _door_target) or not is_equal_approx(_rest, rest):
 		_door_open = move_toward(_door_open, _door_target, delta / DOOR_TIME)
+		_rest = move_toward(_rest, rest, delta / DOOR_TIME)
 		_place_leaf()
 
 
@@ -327,16 +337,26 @@ func _rattle_offset() -> float:
 # ---------------------------------------------------------------------------
 
 ## 門框墊在最後面（門洞在圖裡畫成暗的），門板蓋在門洞上，橫閂與封條在門板前面；狀態燈由自己（自發光）畫。
-func _build_door(top_left: Vector2) -> void:
+func _build_door() -> void:
 	_look = DoorLooks.look(String(data.look)) if data.look != &"" else {}
 	if _look.is_empty():
 		if data.look != &"":
 			push_error("[Portal] %s 的門 %s 指定的外觀「%s」不能用，改用這一區的外觀。" % [area_id, data.id, data.look])
-		_look = DoorLooks.for_area(area_id)
+		_look = DoorLooks.for_exit(area_id, data.id)
 	if _look.is_empty():
-		_art = FixtureArt.attach(self, &"door_steel", top_left, Vector2(data.width, data.height))
+		_art = FixtureArt.attach(self, &"door_steel", _frame.position, _frame.size)
 		return
-	var size := Vector2(data.width, data.height)
+	if _look["size"] != Vector2.ZERO:
+		_frame = Rect2(Vector2(-_look["size"].x * 0.5, -_look["size"].y - _look["lift"]), _look["size"])
+	var top_left := _frame.position
+	var size := _frame.size
+	if _look["leaf"] == null:
+		# 梯子、柵門貨梯：整座就是一張圖，沒有門板。
+		_opening = _frame
+		_art = _sprite(_look["frame"], _frame, "DoorFrame")
+		_react(_frame, &"metal", null, [_art])
+		_place_leaf()
+		return
 	var shadow := _DoorShadow.new()
 	shadow.rect = Rect2(top_left, size)
 	shadow.show_behind_parent = true
@@ -344,15 +364,22 @@ func _build_door(top_left: Vector2) -> void:
 	_art = _sprite(_look["frame"], Rect2(top_left, size), "DoorFrame")
 	var opening: Rect2 = _look["opening"]
 	_opening = Rect2(top_left + opening.position * size, opening.size * size)
-	# 門洞裡面（門框圖的門洞是平的黑）：往內漸暗的牆、往裡延伸的地板、另一側漏出目的地區域的光色。
-	_inside = _DoorInside.new()
-	_inside.owner_portal = self
-	# 只漏「一點」那一區的光：往灰色收一半，飽和的霓虹色才不會把門洞塗成一片色塊。
-	_inside.tint = _destination_tint().lerp(Color(0.78, 0.78, 0.8), 0.5)
-	_inside.show_behind_parent = true
-	LightKit.mark_emissive(_inside)
-	add_child(_inside)
+	if _look["inside"] != null:
+		# 樓梯、井道、廚房、巷子深處：門洞裡看得到的畫面，自己帶光。
+		LightKit.mark_emissive(_sprite(_look["inside"], _opening, "DoorInside"))
+	else:
+		# 門洞裡面（門框圖的門洞是平的黑）：往內漸暗的牆、往裡延伸的地板、另一側漏出目的地區域的光色。
+		_inside = _DoorInside.new()
+		_inside.owner_portal = self
+		# 只漏「一點」那一區的光：往灰色收一半，飽和的霓虹色才不會把門洞塗成一片色塊。
+		_inside.tint = _destination_tint().lerp(Color(0.78, 0.78, 0.8), 0.5)
+		_inside.show_behind_parent = true
+		LightKit.mark_emissive(_inside)
+		add_child(_inside)
 	_leaf = _sprite(_look["leaf"], _opening, "DoorLeaf")
+	if _look["motion"] == "part":
+		_leaf_pair = _sprite(_look["leaf"], _opening, "DoorLeafPair")
+	_rest = _rest_target()
 	_swing = _SwingLeaf.new()
 	_swing.owner_portal = self
 	_swing.show_behind_parent = true
@@ -420,6 +447,16 @@ func door_openness() -> float:
 	return _door_open
 
 
+## 走得過去時平常就開著的幾成（窗扇推著、柵門掛在一邊）；還不能走就關好。
+func _rest_target() -> float:
+	return float(_look.get("rest", 0.0)) if not _look.is_empty() and is_open() else 0.0
+
+
+## 畫面上門板開幾成。
+func _shown_open() -> float:
+	return smoothstep(0.0, 1.0, maxf(_door_open, _rest))
+
+
 func is_door_open() -> bool:
 	return _door_target >= 1.0
 
@@ -440,11 +477,26 @@ func _move_door(target: float, instant: bool) -> void:
 ## 門板的位置：推開是往門軸那一側收窄並變暗（轉進門裡），側滑是整片滑進門軸那一側的牆裡（門洞外的部分裁掉）。
 func _place_leaf() -> void:
 	if _leaf == null:
+		if _art != null and _look.get("shut_frame") != null:
+			_art.texture = _look["frame"] if is_open() else _look["shut_frame"]
 		return
-	var t := smoothstep(0.0, 1.0, _door_open)
+	var t := _shown_open()
 	var hinge: int = _look.get("hinge", -1)
 	var base := _opening.size / _leaf.texture.get_size()
-	if _look.get("motion") == "slide":
+	if _leaf_pair != null:
+		# 兩片往兩邊滑進門框：各露出靠中間的那一段。
+		var texture_size := _leaf.texture.get_size()
+		var shown := maxf(0.01, _opening.size.x * 0.5 * (1.0 - t))
+		var texels := shown * texture_size.x / _opening.size.x
+		for half: Sprite2D in [_leaf, _leaf_pair]:
+			half.region_enabled = true
+			half.scale = base
+			half.visible = shown > 0.2
+		_leaf.region_rect = Rect2(texture_size.x * 0.5 - texels, 0.0, texels, texture_size.y)
+		_leaf.position = _opening.position
+		_leaf_pair.region_rect = Rect2(texture_size.x * 0.5, 0.0, texels, texture_size.y)
+		_leaf_pair.position = Vector2(_opening.end.x - shown, _opening.position.y)
+	elif _look.get("motion") == "slide":
 		var shift := _opening.size.x * t
 		var visible_w := _opening.size.x - shift
 		_leaf.region_enabled = true
@@ -471,10 +523,18 @@ func _place_leaf() -> void:
 
 ## 推開的門板四個角（本地座標；門軸那一側的邊不動，自由邊往裡轉，透視上變短、往門軸靠）。
 func swing_quad() -> PackedVector2Array:
-	var t := smoothstep(0.0, 1.0, _door_open)
+	var t := _shown_open()
 	var hinge: int = _look.get("hinge", -1)
 	var o := _opening
 	var hinge_x := o.position.x if hinge < 0 else o.end.x
+	if _look.get("motion") == "out":
+		# 往外推開：自由邊朝鏡頭過來（變高），推過九十度就靠在門軸外側的牆上。
+		var angle := t * OUT_ANGLE
+		var tip := hinge_x - hinge * o.size.x * cos(angle)
+		var grow := o.size.y * 0.1 * sin(angle)
+		if hinge < 0:
+			return PackedVector2Array([o.position, Vector2(tip, o.position.y - grow), Vector2(tip, o.end.y + grow * 0.5), Vector2(o.position.x, o.end.y)])
+		return PackedVector2Array([Vector2(tip, o.position.y - grow), Vector2(o.end.x, o.position.y), o.end, Vector2(tip, o.end.y + grow * 0.5)])
 	var free_x := lerpf(o.end.x if hinge < 0 else o.position.x, hinge_x - hinge * o.size.x * SWING_MIN_WIDTH, t)
 	var shrink := o.size.y * 0.09 * t
 	if hinge < 0:
@@ -486,23 +546,22 @@ func swing_quad() -> PackedVector2Array:
 func state_marks() -> Dictionary:
 	var state := door_state()
 	return {"lamp_lit": state != STATE_STORY, "lamp_red": state == STATE_LOCKED, "arrow": state == STATE_OPEN,
-		"lamp_leak": state == STATE_OPEN and _door_open < 0.01,
+		"lamp_leak": state == STATE_OPEN and _shown_open() < 0.01 and (_look.is_empty() or _look["leaf"] != null),
 		"bar": state == STATE_LOCKED and _door_target < 0.5, "seal": state == STATE_STORY and _door_target < 0.5}
 
 
 ## 門框上的狀態燈與箭頭（自發光）。
 func _draw_door_state(shake: float) -> void:
-	var size := Vector2(data.width, data.height)
-	var lamp: Vector2 = Vector2(-data.width * 0.5, -float(data.height)) + (_look["lamp"] as Vector2) * size
+	var lamp: Vector2 = _frame.position + (_look["lamp"] as Vector2) * _frame.size
 	var marks := state_marks()
 	var r := maxf(1.4, data.width * 0.055)
-	if marks["lamp_lit"]:
-		var color := Palette.DANGER.darkened(0.1) if marks["lamp_red"] else open_color
-		draw_rect(Rect2(lamp - Vector2(r * 1.4, r * 0.7), Vector2(r * 2.8, r * 1.4)), LightKit.glow(color, mark_glow))
-		if marks["lamp_leak"]:
-			_draw_door_leak()
-	else:
-		draw_rect(Rect2(lamp - Vector2(r * 1.4, r * 0.7), Vector2(r * 2.8, r * 1.4)), Color(0.16, 0.16, 0.18, 0.9))
+	if marks["lamp_leak"]:
+		_draw_door_leak()
+	if _look["has_lamp"]:   # 窗、巷口、梯子上沒有燈座：看得到裡面就是能走
+		var color := Color(0.16, 0.16, 0.18, 0.9)
+		if marks["lamp_lit"]:
+			color = LightKit.glow(Palette.DANGER.darkened(0.1) if marks["lamp_red"] else open_color, mark_glow)
+		draw_rect(Rect2(lamp - Vector2(r * 1.4, r * 0.7), Vector2(r * 2.8, r * 1.4)), color)
 	if marks["arrow"] and show_arrow:
 		# 燈下一個往下指的小箭頭（往門裡走），慢慢起伏、不閃。
 		var bob := 0.0 if Settings.get_reduce_ui_motion() else 0.8 * sin(_time * 2.2)
@@ -714,12 +773,12 @@ class _SwingLeaf:
 	func _draw() -> void:
 		if owner_portal == null or owner_portal._leaf == null:
 			return
-		var t := smoothstep(0.0, 1.0, owner_portal._door_open)
+		var t := owner_portal._shown_open()
 		if t <= 0.001:
 			return
 		var quad := owner_portal.swing_quad()
 		var hinge: int = owner_portal._look.get("hinge", -1)
-		var shade := lerpf(1.0, SWING_SHADE, t)
+		var shade := lerpf(1.0, SWING_SHADE, t) if owner_portal._look.get("motion") != "out" else 0.86
 		var c := Color(shade, shade, shade * 1.04)
 		var uvs := PackedVector2Array([Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)])
 		draw_polygon(quad, PackedColorArray([c, c, c, c]), uvs, owner_portal._leaf.texture)

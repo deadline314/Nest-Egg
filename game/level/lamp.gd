@@ -473,7 +473,7 @@ func _process(delta: float) -> void:
 	_time += delta
 	var gate := LightKit.power_gate(LightKit.lamp_power, _power_threshold)
 	if emergency:
-		gate = 0.0 if PowerGrid.is_powered(self) else 1.0
+		gate = 0.0 if PowerGrid.is_powered(self) and LightKit.lamp_power > 0.0 else 1.0   # 整區跳電的光影設定（lamp_power 0）也算沒電
 	if lit_flag != &"" and not GameState.has_flag(lit_flag):
 		gate = 0.0
 	if cut:
