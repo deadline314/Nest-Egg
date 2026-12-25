@@ -415,6 +415,7 @@ func _test_banner_kinds() -> void:
 	check(level.hud.toast_banner.is_showing(), "提示用橫幅顯示")
 	check(absf(level.hud.toast_banner.position.x + level.hud.toast_banner.size.x * 0.5 - 320.0) < 3.0, "橫幅水平置中")
 	await _check_pickup_feed(level.hud)
+	await _check_pickup_kinds(level.hud)
 	await _check_first_document_hint(level.hud)
 	await end_level(level)
 
@@ -454,6 +455,45 @@ func _check_pickup_feed(hud: Hud) -> void:
 	check(latest.visible and latest.modulate.a > 0.0 and latest.modulate.a < 1.0, "停留結束後仍顯示淡出中的拾取文字")
 	feed._process(PickupFeed.FADE)
 	check(feed.lines().is_empty() and not feed.is_processing(), "時間到後全部淡出，閒置時不再每影格更新")
+
+
+## 拾取紀錄每一行前面是七類之一的小圖示：每樣道具都有分類，只有一句話的通知也認得出是什麼。
+func _check_pickup_kinds(hud: Hud) -> void:
+	for item in StoryItems.catalog():
+		check(PickupKind.of_story_item(item) in PickupKind.ALL, "%s 有分類（圖示 %s）" % [item.id, item.icon])
+	for item in ConsumableBag.catalog():
+		check(PickupKind.of_icon(item.icon) in PickupKind.ALL, "%s 有分類（圖示 %s）" % [item.id, item.icon])
+	var pass_card := StoryItems.find(&"maintenance_pass")
+	var recording := StoryItems.find(&"rec_old_k_voicemail")
+	for pair: Array in [[StoryItems.acquire_message(pass_card), PickupKind.KEY], [StoryItems.acquire_message(recording), PickupKind.ELECTRONIC],
+			[NoticeText.of(&"credits_up") % 30, PickupKind.MONEY], ["取得 沒有這樣東西", &""]]:
+		hud.show_toast(pair[0])
+		await frames(1)
+		var row := hud.pickup_feed.get_child(hud.pickup_feed.get_child_count() - 1) as PickupFeed._Row
+		check(row.base_text == pair[0] and row.glyph.kind == pair[1] and row.glyph.visible == (pair[1] != &""),
+				"「%s」的圖示是「%s」（%s）" % [pair[0], pair[1], row.glyph.kind])
+	var spoken := Story.language
+	var widest := ["", 0.0]
+	for language in ["zh", "ja", "en"]:
+		Story.language = language
+		for item in StoryItems.catalog():
+			var line := StoryItems.acquire_message(item)
+			hud.show_toast(line)
+			var row := hud.pickup_feed.get_child(hud.pickup_feed.get_child_count() - 1) as PickupFeed._Row
+			var width := row.get_combined_minimum_size().x
+			if width > widest[1]:
+				widest = [line, width]
+	Story.language = spoken
+	hud.pickup_feed._process(PickupFeed.HOLD + 0.1)
+	await frames(2)
+	hud.show_toast(widest[0])
+	await frames(2)
+	var longest := (hud.pickup_feed.get_child(hud.pickup_feed.get_child_count() - 1) as Control).get_global_rect()
+	check(longest.position.x >= 160.0 and longest.end.x <= 640.0, "三種語言最長的一行也在畫面裡（%s，%s）" % [widest[0], longest])
+	EventBus.pickup_notice_requested.emit("取得 K-7 的彈藥 +6", PickupKind.AMMO)
+	await frames(1)
+	check((hud.pickup_feed.get_child(hud.pickup_feed.get_child_count() - 1) as PickupFeed._Row).glyph.kind == PickupKind.AMMO, "撿到的東西自己說是哪一類")
+	hud.pickup_feed._process(PickupFeed.HOLD + 0.1)
 
 
 func _test_localized_pickups() -> void:

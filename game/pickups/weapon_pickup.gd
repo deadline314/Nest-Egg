@@ -29,8 +29,12 @@ func _ready() -> void:
 func _apply(player: Player) -> bool:
 	player.loadout.equip(weapon)
 	GameState.keep_weapon(weapon, player.loadout.weapon_in(Loadout.PRIMARY))
-	EventBus.pickup_notice_requested.emit(_pickup_text("picked") % weapon.display_name_for(Story.language))
+	EventBus.pickup_notice_requested.emit(_pickup_text("picked") % weapon.display_name_for(Story.language), kind())
 	return true
+
+
+func kind() -> StringName:
+	return PickupKind.IRON
 
 
 func _fx_color() -> Color:

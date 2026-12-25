@@ -11,8 +11,12 @@ func _apply(player: Player) -> bool:
 	if gained <= 0:
 		return false
 	EventBus.pickup_notice_requested.emit(_pickup_text("picked") % (StoryLocale.optional_text(COPY, Story.language, "%s的彈藥 +%d")
-			% [player.loadout.weapon_in(slot).display_name_for(Story.language), gained]))
+			% [player.loadout.weapon_in(slot).display_name_for(Story.language), gained]), kind())
 	return true
+
+
+func kind() -> StringName:
+	return PickupKind.AMMO
 
 
 func _wanted(player: Player) -> bool:

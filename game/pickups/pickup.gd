@@ -343,6 +343,11 @@ func complete_collection() -> void:
 	_consume()
 
 
+## 這樣東西屬於哪一類（PickupKind）：拾取紀錄的圖示與撿起來的聲音看它。
+func kind() -> StringName:
+	return &""
+
+
 ## 撿起後的處理（預設移除）。需要保留節點的道具（例如要存進檢查點）可以覆寫。
 func _consume() -> void:
 	queue_free()

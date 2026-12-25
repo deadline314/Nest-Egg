@@ -53,6 +53,8 @@ const SCENARIOS := {
 	"ui_overview": "res://tools/scenarios/ui_overview_scenario.gd",
 	"pad_prompts": "res://tools/scenarios/pad_prompts_scenario.gd",
 	"loadout": "res://tools/scenarios/loadout_scenario.gd",
+	"loadout_idle": "res://tools/scenarios/loadout_idle_scenario.gd",
+	"pickup_kinds": "res://tools/scenarios/pickup_kinds_scenario.gd",
 	"hud_yield": "res://tools/scenarios/hud_yield_scenario.gd",
 	"reload_hint": "res://tools/scenarios/reload_hint_scenario.gd",
 	"hint_order": "res://tools/scenarios/hint_order_scenario.gd",

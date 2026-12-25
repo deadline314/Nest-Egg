@@ -125,7 +125,7 @@ func take(player: Player) -> bool:
 	if player._visual != null:
 		player._visual.play_weapon_check()
 	WeaponSounds.play(weapon, &"reload_done", -3.0)
-	EventBus.pickup_notice_requested.emit(Pickup._pickup_text("picked") % weapon.display_name_for(Story.language))
+	EventBus.pickup_notice_requested.emit(Pickup._pickup_text("picked") % weapon.display_name_for(Story.language), PickupKind.IRON)
 	EventBus.weapon_acquired.emit(slot, grant.hint_for(Story.language))
 	if grant.pickup_scene != &"" and Story.has_scene(grant.pickup_scene):
 		Story.play(grant.pickup_scene, true)

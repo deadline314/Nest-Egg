@@ -598,7 +598,7 @@ func _process(delta: float) -> void:
 func show_toast(text: String, voice: int = TextTraffic.Voice.ANNOUNCE) -> void:
 	var kind := _toast_kind(text)
 	if kind == UiBanner.Kind.ITEM:
-		_show_pickup_notice(text)
+		_show_pickup_notice(text, PickupKind.named_in(text))
 		return
 	if voice != TextTraffic.Voice.ANNOUNCE:
 		_notices.add(text, voice)
@@ -684,9 +684,9 @@ func _is_watching(level: Level) -> bool:
 	return level != null and is_instance_valid(level.player) and level.player.is_watching()
 
 
-func _show_pickup_notice(text: String) -> void:
+func _show_pickup_notice(text: String, kind := &"") -> void:
 	if pickup_feed != null:
-		pickup_feed.push(text)
+		pickup_feed.push(text, kind)
 	else:
 		toast_banner.show_text(text, UiBanner.Kind.ITEM, TOAST_TIME)
 

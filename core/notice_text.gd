@@ -38,7 +38,14 @@ static func of(key: StringName) -> String:
 	return row[maxi(0, ["zh", "ja", "en"].find(Story.language))]
 
 
+## 「信用點 +30」這種撿到錢的句子。
+static func is_credits_up(text: String) -> bool:
+	return text.contains(of(&"credits_up").trim_suffix("%d"))
+
+
 static func is_item(text: String) -> bool:
+	if is_credits_up(text):
+		return true
 	for word in ITEM_STARTS:
 		if text.begins_with(word):
 			return true

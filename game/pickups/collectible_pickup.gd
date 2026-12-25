@@ -39,6 +39,10 @@ func _apply(_player: Player) -> bool:
 	return true
 
 
+func kind() -> StringName:
+	return PickupKind.of_story_item(item)
+
+
 func _fx_color() -> Color:
 	return item.color if item != null else Palette.CYAN
 

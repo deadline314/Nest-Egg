@@ -58,6 +58,10 @@ func _consume() -> void:
 	set_deferred(&"monitoring", false)
 
 
+func kind() -> StringName:
+	return PickupKind.MONEY
+
+
 func _wanted(_player: Player) -> bool:
 	return paid_by == &"" or _homing
 

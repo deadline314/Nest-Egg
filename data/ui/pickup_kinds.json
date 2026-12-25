@@ -1,0 +1,15 @@
+{
+	"_doc": "撿到的東西分七類：money 錢、ammo 彈藥、supply 藥品食物、iron 鐵零件、electronic 電子零件、paper 紙（和布）、key 鑰匙。拾取紀錄的圖示與撿起來的聲音都看這張表。鍵是道具的圖示檔名（art/items/icons），items 用道具 id 蓋過圖示的分類。新道具用既有圖示就不必加；測試會指出哪個圖示還沒分類。",
+	"icons": {
+		"credits_small": "money", "credits_large": "money", "boat_coin": "money",
+		"ammo_box": "ammo",
+		"med_injector": "supply", "repair_pack": "supply",
+		"dock_hook": "iron", "dog_whistle": "iron",
+		"shield_cell": "electronic", "recording": "electronic", "ch1_recorder": "electronic", "ch1_data_disk": "electronic", "nest07_shard": "electronic", "nest_egg_chip": "electronic", "wataru_wristband": "electronic",
+		"document": "paper", "doc_stub": "paper", "doc_notice": "paper", "doc_log": "paper", "doc_flyer": "paper", "doc_news": "paper", "doc_paid_slip": "paper", "doc_recount": "paper", "ward_list": "paper", "nest_roster": "paper", "old_k_order": "paper", "wataru_photo": "paper", "ch1_grey_cloth": "paper", "blue_slippers": "paper",
+		"maintenance_pass": "key"
+	},
+	"items": {
+		"ch3_jia_bowl": "supply"
+	}
+}

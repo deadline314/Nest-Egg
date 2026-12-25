@@ -15,6 +15,7 @@ var _serial := 0
 
 class _Row extends PanelContainer:
 	var label: Label
+	var glyph := PickupGlyph.new()
 	var base_text := ""
 	var repeats := 1
 	var left := 0.0
@@ -26,6 +27,7 @@ class _Row extends PanelContainer:
 func _init() -> void:
 	name = &"PickupFeed"
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	grow_horizontal = Control.GROW_DIRECTION_BEGIN  # 比欄寬長的一行往左長，不會從螢幕右邊切掉
 	add_theme_constant_override(&"separation", 2)
 	for i in MAX_ROWS:
 		var row := _Row.new()
@@ -35,7 +37,12 @@ func _init() -> void:
 		row.add_theme_stylebox_override(&"panel", UiStyle.shade_box(-1.0, Vector4(6, 0, 0, 0)))
 		row.label = UiKit.label("", UiKit.FS_BODY, UiStyle.color(&"ink"))
 		row.label.draw.connect(KeyLegend.draw_key.bind(row.label, &"inventory"))  # 「Tab 打開背包」的按鍵也是鍵帽
-		row.add_child(row.label)
+		var line := HBoxContainer.new()
+		line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		line.add_theme_constant_override(&"separation", 4)
+		line.add_child(row.glyph)
+		line.add_child(row.label)
+		row.add_child(line)
 		row.hide()
 		add_child(row)
 		_rows.append(row)
@@ -61,8 +68,8 @@ func prompt_obstacle_rect() -> Rect2:
 	return (get_viewport().get_canvas_transform().affine_inverse() * get_global_transform_with_canvas()) * Rect2(Vector2.ZERO, size.max(get_minimum_size()))
 
 
-## 加一行；顯示中已有同一句就刷新時間並顯示次數。
-func push(text: String) -> void:
+## 加一行，kind 是前面的小圖示（PickupKind，空的＝不畫）；顯示中已有同一句就刷新時間並顯示次數。
+func push(text: String, kind := &"") -> void:
 	text = text.strip_edges()
 	if text.is_empty():
 		return
@@ -82,6 +89,7 @@ func push(text: String) -> void:
 	row.base_text = text
 	row.repeats = 1
 	row.label.text = text
+	row.glyph.kind = kind
 	row.left = HOLD
 	row.age = 0.0
 	_serial += 1

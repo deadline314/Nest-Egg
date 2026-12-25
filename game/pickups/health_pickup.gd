@@ -14,8 +14,12 @@ func _apply(player: Player) -> bool:
 	var gained := player.health.heal(HEAL_AMOUNT)
 	if gained <= 0:
 		return false
-	EventBus.pickup_notice_requested.emit(StoryLocale.optional_text(COPY, Story.language, "修復裝甲 +%d") % gained)
+	EventBus.pickup_notice_requested.emit(StoryLocale.optional_text(COPY, Story.language, "修復裝甲 +%d") % gained, kind())
 	return true
+
+
+func kind() -> StringName:
+	return PickupKind.SUPPLY
 
 
 func _wanted(player: Player) -> bool:

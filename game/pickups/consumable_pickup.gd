@@ -32,12 +32,16 @@ func _apply(player: Player) -> bool:
 	if player.consumables.add(item):
 		var gained := _pickup_text("picked") % item.display_name_for(Story.language)
 		var count := _pickup_text("count") % [player.consumables.count(item.id), item.max_carry]
-		EventBus.pickup_notice_requested.emit(gained + count)
+		EventBus.pickup_notice_requested.emit(gained + count, kind())
 		return true
 	if not _full_notified:
 		_full_notified = true
 		_refuse(_pickup_text("full") % [item.display_name_for(Story.language), item.limit_text(Story.language)])
 	return false
+
+
+func kind() -> StringName:
+	return PickupKind.of_icon(item.icon)
 
 
 func _wanted(player: Player) -> bool:
