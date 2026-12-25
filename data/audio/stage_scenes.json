@@ -2802,6 +2802,31 @@
     "gap": 0.8
    },
    "tip": "撿起斷桿、兩盞燈熄掉、全暗"
+  },
+  "music_boss_inspector": {
+   "name": "交戰：督察",
+   "group": "音樂",
+   "action": "zone",
+   "params": {
+    "zone": "street_market",
+    "state": "combat",
+    "enemy": "ch1_inspector",
+    "seconds": 5
+   },
+   "tip": "督察發現主角開打，音樂換成他的曲子"
+  },
+  "music_boss_inspector_2": {
+   "name": "後段：督察",
+   "group": "音樂",
+   "action": "zone",
+   "params": {
+    "zone": "street_market",
+    "state": "combat",
+    "enemy": "ch1_inspector",
+    "phase": 2,
+    "seconds": 5
+   },
+   "tip": "打三秒之後督察剩一半生命，音樂在拍點上換到第二段"
   }
  },
  "slots": {
@@ -4005,6 +4030,12 @@
   ],
   "P-ENV-178": [
    "thorn_dark"
+  ],
+  "P-BGM-036": [
+   "music_boss_inspector"
+  ],
+  "P-BGM-037": [
+   "music_boss_inspector_2"
   ]
  }
 }

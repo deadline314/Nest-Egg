@@ -504,7 +504,7 @@
     "EXP-0120",
     "EXP-0116"
    ],
-   "match_db": -2.5
+   "match_db": -1.9
   },
   "explosion_small": {
    "files": [
@@ -545,7 +545,7 @@
    "assets": [
     "AMB-0314"
    ],
-   "match_db": 2.8
+   "match_db": 3.7
   },
   "foley_paper": {
    "files": [
@@ -595,7 +595,7 @@
     "VOX-0293",
     "VOX-0292"
    ],
-   "match_db": -0.1
+   "match_db": 1.2
   },
   "guard_break": {
    "files": [
@@ -619,24 +619,6 @@
     "IMP-0424"
    ],
    "match_db": -4.2
-  },
-  "hit_bullet": {
-   "files": [
-    "hit_bullet_01.ogg",
-    "hit_bullet_02.ogg",
-    "hit_bullet_03.ogg",
-    "hit_bullet_04.ogg",
-    "hit_bullet_05.ogg"
-   ],
-   "assets": [
-    "IMP-0904",
-    "IMP-0461",
-    "IMP-0905",
-    "IMP-0906",
-    "IMP-0907",
-    "IMP-0908"
-   ],
-   "match_db": -2.9
   },
   "hit_laser": {
    "files": [
@@ -774,7 +756,7 @@
    "assets": [
     "RLD-0086"
    ],
-   "match_db": 9.5
+   "match_db": 11.1
   },
   "ink_stamp": {
    "files": [
@@ -970,26 +952,6 @@
    ],
    "match_db": 2.0
   },
-  "mat_flesh": {
-   "files": [
-    "mat_flesh_01.ogg",
-    "mat_flesh_02.ogg",
-    "mat_flesh_03.ogg",
-    "mat_flesh_04.ogg",
-    "mat_flesh_05.ogg"
-   ],
-   "assets": [
-    "IMP-0909",
-    "IMP-0526",
-    "IMP-0910",
-    "IMP-0894",
-    "IMP-0911",
-    "IMP-0912",
-    "IMP-0548",
-    "IMP-0913"
-   ],
-   "match_db": 0.3
-  },
   "mat_generic": {
    "files": [
     "mat_generic_01.ogg",
@@ -1018,7 +980,7 @@
     "IMP-0196",
     "IMP-0195"
    ],
-   "match_db": -0.0
+   "match_db": 2.2
   },
   "mat_metal": {
    "files": [
@@ -1055,7 +1017,7 @@
     "IMP-0461",
     "IMP-0469"
    ],
-   "match_db": 0.1
+   "match_db": 3.5
   },
   "mat_wet": {
    "files": [
@@ -1085,7 +1047,7 @@
     "IMP-0099",
     "IMP-0100"
    ],
-   "match_db": 2.4
+   "match_db": 4.3
   },
   "melee_blade_hit": {
    "files": [
@@ -1535,7 +1497,7 @@
    "assets": [
     "MEC-0010"
    ],
-   "match_db": 0.7
+   "match_db": 1.8
   },
   "phone_ring": {
    "files": [
@@ -1544,7 +1506,7 @@
    "assets": [
     "MEC-0672"
    ],
-   "match_db": -2.8
+   "match_db": -0.6
   },
   "phone_voice": {
    "files": [

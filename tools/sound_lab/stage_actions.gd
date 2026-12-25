@@ -943,8 +943,13 @@ func act_zone(params: Dictionary) -> void:
 		Music.enter_level(StringName(_text(params, "level", "")))
 	match _text(params, "state", "calm"):
 		"combat":
-			for i in 3:
-				arena.spawn_enemy("grunt", 5.0 + float(i) * 1.5)
+			var rival: Enemy = null
+			for i in 1 if params.has("enemy") else 3:
+				rival = arena.spawn_enemy(_text(params, "enemy", "grunt"), 5.0 + float(i) * 1.5)
+			if int(params.get("phase", 1)) > 1:
+				if not await _wait(3.0):
+					return
+				rival.health.current = rival.health.max_health / 2
 		"boss":
 			EventBus.boss_started.emit("實驗室頭目", 100)
 			for i in int(params.get("phase", 1)) - 1:

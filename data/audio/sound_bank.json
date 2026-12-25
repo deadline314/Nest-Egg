@@ -55,25 +55,30 @@
   "shot_rifle": {
    "files": [
     "res://audio/sfx/shot_rifle_01.ogg",
-    "res://audio/sfx/shot_rifle_02.ogg"
+    "res://audio/sfx/shot_rifle_02.ogg",
+    "res://audio/sfx/shot_rifle_03.ogg"
    ],
-   "pack": "clips_sfx",
+   "pack": "oga_the-free-firearm-sound-library",
    "choke_ms": 70.0,
    "speed_files": {
     "1.25": [
      "res://audio/sfx/shot_rifle_01_x125.ogg",
-     "res://audio/sfx/shot_rifle_02_x125.ogg"
+     "res://audio/sfx/shot_rifle_02_x125.ogg",
+     "res://audio/sfx/shot_rifle_03_x125.ogg"
     ],
     "1.5": [
      "res://audio/sfx/shot_rifle_01_x150.ogg",
-     "res://audio/sfx/shot_rifle_02_x150.ogg"
+     "res://audio/sfx/shot_rifle_02_x150.ogg",
+     "res://audio/sfx/shot_rifle_03_x150.ogg"
     ],
     "2.0": [
      "res://audio/sfx/shot_rifle_01_x200.ogg",
-     "res://audio/sfx/shot_rifle_02_x200.ogg"
+     "res://audio/sfx/shot_rifle_02_x200.ogg",
+     "res://audio/sfx/shot_rifle_03_x200.ogg"
     ]
    },
-   "volume_db": 6.0
+   "volume_db": 5.6,
+   "note": "使用者選 C：舊的那把槍，尾音留長加低音"
   },
   "shot_smg": {
    "files": [
@@ -644,14 +649,15 @@
     "res://audio/sfx/mat_flesh_02.ogg",
     "res://audio/sfx/mat_flesh_03.ogg",
     "res://audio/sfx/mat_flesh_04.ogg",
-    "res://audio/sfx/mat_flesh_05.ogg",
-    "res://audio/sfx/mat_flesh_06.ogg"
+    "res://audio/sfx/mat_flesh_05.ogg"
    ],
    "pack": [
-    "ia_red-library-fights",
-    "oga_40-wet-towel-clubpoundhitattack-sounds"
+    "fs_cc0-kill-burst",
+    "oga_impact",
+    "oga_punch",
+    "synth_hits"
    ],
-   "volume_db": -0.7,
+   "volume_db": -0.5,
    "note": "NE-600：打在肉上：悶撞加濕布",
    "bus": "HitNear"
   },
@@ -721,11 +727,8 @@
     "res://audio/sfx/mat_glass_05.ogg",
     "res://audio/sfx/mat_glass_06.ogg"
    ],
-   "pack": [
-    "fs_cc0-glass-break",
-    "oga_75-cc0-breaking-falling-hit-sfx"
-   ],
-   "volume_db": -2.5,
+   "pack": "fs_cc0-glass-break",
+   "volume_db": -3.4,
    "note": "NE-600：打在玻璃上：裂開，後面碎片落下",
    "bus": "HitNear"
   },
@@ -739,14 +742,10 @@
     "res://audio/sfx/mat_wood_06.ogg"
    ],
    "pack": [
-    "fs_cc0-crate-break",
-    "ia_red-library-foley-props-5",
-    "oga_100-cc0-metal-and-wood-sfx",
-    "oga_100-cc0-sfx-2",
-    "oga_35-wooden-crackshitsdestructions",
-    "oga_75-cc0-breaking-falling-hit-sfx"
+    "ia_red-library-impacts",
+    "oga_35-wooden-crackshitsdestructions"
    ],
-   "volume_db": -1.2,
+   "volume_db": -3.5,
    "note": "NE-600：打在木頭上：敲木頭加木頭裂開",
    "bus": "HitNear"
   },
@@ -852,14 +851,13 @@
     "res://audio/sfx/explosion_03.ogg"
    ],
    "pack": [
-    "oga_25-cc0-bang-firework-sfx",
+    "ia_red-library-doors",
+    "ia_red-library-impacts",
+    "oga_100-cc0-metal-and-wood-sfx",
     "oga_75-cc0-breaking-falling-hit-sfx",
-    "oga_battle-at-sea",
-    "oga_chunky-explosion",
-    "oga_explosions-4",
-    "oga_sci-fi-sounds"
+    "oga_cannon-fire"
    ],
-   "volume_db": -2.5,
+   "volume_db": -3.1,
    "note": "NE-576：陸地爆炸分三層：真的爆裂、火球往外推、碎片落地；拿掉兩個水面爆炸，小 2 分貝，不頂到上限"
   },
   "explosion_small": {
@@ -1312,10 +1310,10 @@
     "res://audio/sfx/flame_03.ogg"
    ],
    "pack": [
-    "oga_synthesized-fire-sound-effect",
-    "synth_devices"
+    "ia_red-library-machines-2",
+    "oga_fire-crackling"
    ],
-   "volume_db": -2.8,
+   "volume_db": -5.9,
    "note": "NE-576：點著、燒、收掉；中頻是火焰翻動，不是推進器的低頻"
   },
   "ignite": {
@@ -1324,8 +1322,8 @@
     "res://audio/sfx/ignite_02.ogg",
     "res://audio/sfx/ignite_03.ogg"
    ],
-   "pack": "synth_devices",
-   "volume_db": -1.6,
+   "pack": "oga_flare-ignition",
+   "volume_db": -3.2,
    "note": "NE-576：程式合成；見 tools/audio/synth_devices.py"
   },
   "spin": {
@@ -1359,10 +1357,10 @@
     "res://audio/sfx/growl_03.ogg"
    ],
    "pack": [
-    "oga_dog-snarl-grunt-grumble",
-    "synth_hits"
+    "oga_monster-snarls",
+    "oga_steam-release-sounds"
    ],
-   "volume_db": -1.9,
+   "volume_db": -2.5,
    "bus": "SFXEnemy",
    "note": "NE-576：同一隻狗的低吼，放低；三段一樣強，拿掉狂吠，帶一點點漏電的劈啪"
   },
@@ -1420,13 +1418,14 @@
   },
   "phone_pickup": {
    "files": [
-    "res://audio/sfx/phone_pickup_01.ogg"
+    "res://audio/sfx/phone_pickup_01.ogg",
+    "res://audio/sfx/phone_pickup_02.ogg"
    ],
    "pack": [
-    "fs_cc0-phone-handset",
-    "oga_87-clickety-clips"
+    "ia_red-library-foley-props-1",
+    "oga_mechanical-sounds"
    ],
-   "volume_db": -0.7,
+   "volume_db": -2.0,
    "note": "NE-576：很重的老話筒離開掛勾，掛勾彈起來；和掛上是同一支電話"
   },
   "phone_hangup": {
@@ -1442,7 +1441,7 @@
     "res://audio/sfx/phone_ring_01.ogg"
    ],
    "pack": "fs_cc0-phone-ring",
-   "volume_db": 2.8,
+   "volume_db": 0.6,
    "note": "NE-576：老話機的電子鈴，響兩次；最尖的部分切掉，加一點鐵殼裡的悶響"
   },
   "phone_voice": {
@@ -2217,11 +2216,13 @@
     "res://audio/sfx/hit_bullet_02.ogg",
     "res://audio/sfx/hit_bullet_03.ogg",
     "res://audio/sfx/hit_bullet_04.ogg",
-    "res://audio/sfx/hit_bullet_05.ogg",
-    "res://audio/sfx/hit_bullet_06.ogg"
+    "res://audio/sfx/hit_bullet_05.ogg"
    ],
-   "pack": "oga_40-wet-towel-clubpoundhitattack-sounds",
-   "volume_db": -1.1,
+   "pack": [
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "synth_hits"
+   ],
+   "volume_db": -5.6,
    "note": "NE-600：全部用真實錄音重做，不含合成音與卡通拳擊素材",
    "bus": "HitNear"
   },
@@ -2768,11 +2769,8 @@
     "res://audio/sfx/mat_water_05.ogg",
     "res://audio/sfx/mat_water_06.ogg"
    ],
-   "pack": [
-    "oga_12-wet-towel-hittingfallingpunching-floor-sounds",
-    "oga_40-cc0-water-splash-slime-sfx"
-   ],
-   "volume_db": -1.6,
+   "pack": "oga_40-cc0-water-splash-slime-sfx",
+   "volume_db": -4.3,
    "note": "NE-600：打在水面上：短水花",
    "bus": "HitNear"
   },
@@ -2947,12 +2945,8 @@
     "res://audio/sfx/chain_hit_04.ogg",
     "res://audio/sfx/chain_hit_05.ogg"
    ],
-   "pack": [
-    "oga_100-cc0-metal-and-wood-sfx",
-    "oga_68-workshop-sounds",
-    "oga_chain-winch-sounds"
-   ],
-   "volume_db": -2.7,
+   "pack": "oga_80-cc0-rpg-sfx",
+   "volume_db": -6.3,
    "note": "NE-627：子彈打在繃緊的鐵鍊上：一節鏗一下，上面幾節跟著響"
   },
   "chain_snap": {
@@ -3292,14 +3286,10 @@
     "res://audio/sfx/melee_dagger_block_01.ogg",
     "res://audio/sfx/melee_dagger_block_02.ogg",
     "res://audio/sfx/melee_dagger_block_03.ogg",
-    "res://audio/sfx/melee_dagger_block_04.ogg",
-    "res://audio/sfx/melee_dagger_block_05.ogg"
+    "res://audio/sfx/melee_dagger_block_04.ogg"
    ],
-   "pack": [
-    "ia_red-library-fights",
-    "oga_fantasy-weapons-and-apparel-sfx-library"
-   ],
-   "volume_db": -8.0,
+   "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+   "volume_db": -5.8,
    "note": "NE-629：短刀撥開：很短很亮的一下"
   },
   "yong_ledger_write": {
@@ -3321,11 +3311,11 @@
     "res://audio/sfx/yong_ledger_slam_03.ogg"
    ],
    "pack": [
-    "ia_red-library-impacts",
+    "ia_red-library-fights",
     "oga_80-cc0-rpg-sfx",
     "oga_sound-effects-pack"
    ],
-   "volume_db": 3.2,
+   "volume_db": -0.3,
    "note": "NE-629：阿勇把帳本用力闔上：厚書悶悶拍一聲，紙裡的風跟著出來"
   },
   "yong_ledger_page": {
@@ -3653,10 +3643,11 @@
    "pack": [
     "ia_red-library-doors",
     "ia_red-library-impacts",
-    "oga_31-pings-and-metal-filing-sounds",
-    "oga_68-workshop-sounds"
+    "oga_100-cc0-sfx-2",
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "oga_chain-winch-sounds"
    ],
-   "volume_db": 2.0,
+   "volume_db": 1.1,
    "note": "NE-629：橫桿砸下來：鐵桿打在托座上，整座門架跟著響"
   },
   "gate_bolt_out": {
@@ -3761,14 +3752,8 @@
     "res://audio/sfx/melee_blade_block_03.ogg",
     "res://audio/sfx/melee_blade_block_04.ogg"
    ],
-   "pack": [
-    "ia_red-library-fights",
-    "ia_red-library-machines-2",
-    "ia_red-library-weapons-swords",
-    "oga_fantasy-weapons-and-apparel-sfx-library",
-    "oga_steam-release-sounds"
-   ],
-   "volume_db": -9.6,
+   "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+   "volume_db": -4.9,
    "note": "NE-629：熱刃橫著擋：刀身接住，滑一小段，燙得嘶一下"
   },
   "melee_blade_parry": {
@@ -3778,13 +3763,8 @@
     "res://audio/sfx/melee_blade_parry_03.ogg",
     "res://audio/sfx/melee_blade_parry_04.ogg"
    ],
-   "pack": [
-    "ia_red-library-fights",
-    "ia_red-library-machines-2",
-    "ia_red-library-weapons-swords",
-    "oga_steam-release-sounds"
-   ],
-   "volume_db": -7.0,
+   "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+   "volume_db": -10.2,
    "note": "NE-629：熱刃完美格擋：刀身彈開，火花嘶地噴一下"
   },
   "melee_dagger_parry": {
@@ -3792,15 +3772,10 @@
     "res://audio/sfx/melee_dagger_parry_01.ogg",
     "res://audio/sfx/melee_dagger_parry_02.ogg",
     "res://audio/sfx/melee_dagger_parry_03.ogg",
-    "res://audio/sfx/melee_dagger_parry_04.ogg",
-    "res://audio/sfx/melee_dagger_parry_05.ogg"
+    "res://audio/sfx/melee_dagger_parry_04.ogg"
    ],
-   "pack": [
-    "ia_red-library-weapons-swords",
-    "oga_fantasy-weapons-and-apparel-sfx-library",
-    "oga_swish-bamboo-stick-weapon-swhoshes"
-   ],
-   "volume_db": -6.5,
+   "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+   "volume_db": -7.3,
    "note": "NE-629：短刀完美格擋：叮一下撥掉，刀鋒順勢劃出去"
   },
   "melee_glaive_block": {
@@ -3811,11 +3786,10 @@
     "res://audio/sfx/melee_glaive_block_04.ogg"
    ],
    "pack": [
-    "ia_red-library-fights",
-    "oga_31-pings-and-metal-filing-sounds",
-    "oga_68-workshop-sounds"
+    "oga_68-workshop-sounds",
+    "oga_fantasy-weapons-and-apparel-sfx-library"
    ],
-   "volume_db": -7.6,
+   "volume_db": -8.0,
    "note": "NE-629：長戟橫桿擋：鐵桿中段接住，整支桿子嗡嗡抖"
   },
   "melee_glaive_parry": {
@@ -3826,12 +3800,10 @@
     "res://audio/sfx/melee_glaive_parry_04.ogg"
    ],
    "pack": [
-    "ia_red-library-weapons-swords",
-    "oga_31-pings-and-metal-filing-sounds",
     "oga_68-workshop-sounds",
-    "oga_swish-bamboo-stick-weapon-swhoshes"
+    "oga_fantasy-weapons-and-apparel-sfx-library"
    ],
-   "volume_db": -6.4,
+   "volume_db": -8.8,
    "note": "NE-629：長戟完美格擋：桿子一轉把東西帶開，響得比較久"
   },
   "melee_maul_block": {
@@ -3842,29 +3814,30 @@
     "res://audio/sfx/melee_maul_block_04.ogg"
    ],
    "pack": [
-    "ia_red-library-doors",
     "ia_red-library-fights",
-    "ia_red-library-impacts",
-    "oga_68-workshop-sounds",
-    "oga_metal-clang-sounds"
+    "oga_27-metal-audio-samples-sfx",
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "oga_fantasy-weapons-and-apparel-sfx-library"
    ],
-   "volume_db": -6.7,
+   "volume_db": -7.9,
    "note": "NE-629：大錘用錘頭硬吃：悶而重，幾乎沒有餘音"
   },
   "melee_maul_parry": {
    "files": [
     "res://audio/sfx/melee_maul_parry_01.ogg",
     "res://audio/sfx/melee_maul_parry_02.ogg",
-    "res://audio/sfx/melee_maul_parry_03.ogg"
+    "res://audio/sfx/melee_maul_parry_03.ogg",
+    "res://audio/sfx/melee_maul_parry_04.ogg"
    ],
    "pack": [
-    "ia_red-library-doors",
+    "ia_red-library-fights",
     "ia_red-library-impacts",
-    "ia_red-library-weapons-swords",
-    "oga_68-workshop-sounds",
-    "oga_metal-clang-sounds"
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_27-metal-audio-samples-sfx",
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "oga_fantasy-weapons-and-apparel-sfx-library"
    ],
-   "volume_db": -6.1,
+   "volume_db": -6.5,
    "note": "NE-629：大錘完美格擋：錘頭把東西撞回去，鐵塊噹一聲"
   },
   "melee_whip_block": {
@@ -3875,11 +3848,11 @@
     "res://audio/sfx/melee_whip_block_04.ogg"
    ],
    "pack": [
-    "ia_red-library-fights",
-    "ia_red-library-weapons-misc",
-    "oga_swish-bamboo-stick-weapon-swhoshes"
+    "ia_red-library-foley-props-1",
+    "oga_80-cc0-rpg-sfx",
+    "oga_fantasy-weapons-and-apparel-sfx-library"
    ],
-   "volume_db": -6.3,
+   "volume_db": -9.6,
    "note": "NE-629：兩手把鞭繩繃直擋：繩子啪地繃緊，勒著吱一聲"
   },
   "melee_whip_parry": {
@@ -3890,12 +3863,10 @@
     "res://audio/sfx/melee_whip_parry_04.ogg"
    ],
    "pack": [
-    "ia_red-library-fights",
-    "ia_red-library-weapons-misc",
-    "ia_red-library-weapons-swords",
-    "oga_swish-bamboo-stick-weapon-swhoshes"
+    "oga_80-cc0-rpg-sfx",
+    "oga_fantasy-weapons-and-apparel-sfx-library"
    ],
-   "volume_db": -6.0,
+   "volume_db": -8.4,
    "note": "NE-629：鞭子完美格擋：鞭繩一抖，脆響一聲把東西抽開"
   },
   "umbrella_open": {

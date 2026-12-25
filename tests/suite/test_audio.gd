@@ -4,6 +4,8 @@ extends EnemySuiteBase
 ## 缺檔測試用的路徑與 id 含 test_audio_missing，執行器會忽略它的錯誤輸出。
 
 ## 受擊類不准用的素材包：卡通拳擊與打架音效。
+## 使用者 2026-12-25 聽過新舊對照後親自選回的舊聲音（打中人），保留原本的素材。
+const CHOSEN_OLD_HITS: Array[String] = ["mat_flesh", "hit_bullet"]
 const BANNED_HIT_PACKS: PackedStringArray = ["oga_punch", "oga_impact", "oga_37-hitspunches", "oga_bub-block-sound-effects", "oga_hit-sounds", "oga_thwack-sounds"]
 const FIXTURES := "res://tests/fixtures/audio/"
 const SOURCE_DIRS: PackedStringArray = ["res://game", "res://ui", "res://autoload", "res://core"]
@@ -504,7 +506,9 @@ func _test_hit_space() -> void:
 		for variant: Dictionary in clips[id]["variants"]:
 			for layer: Dictionary in variant.get("layers", [variant]):
 				var pack := str(layer["pack"])
-				check(not pack.begins_with("synth_") and not BANNED_HIT_PACKS.has(pack), "%s uses a recording, not %s" % [id, pack])
+				check(CHOSEN_OLD_HITS.has(id) or not pack.begins_with("synth_") and not BANNED_HIT_PACKS.has(pack), "%s uses a recording, not %s" % [id, pack])
+	for id in CHOSEN_OLD_HITS:
+		check(clips.has(id), "%s is still the sound the user picked" % id)
 	check(checked >= 40, "every hit sound is covered (%d)" % checked)
 	for error in HitSpace.validate():
 		check(false, error)

@@ -22,6 +22,7 @@ func run() -> void:
 	_test_beat_math()
 	await _test_beat_switch()
 	await _test_boss_phases()
+	await _test_rival_music()
 	_test_hit_duck()
 	await _test_recording_clock()
 	_test_music_bus()
@@ -318,9 +319,31 @@ func _test_beat_switch() -> void:
 	Music.stop(0.0)
 
 
+## 督察不是頭目，但和他交戰時有自己的曲子：剩一半生命以下換第二段，他倒下、旁邊還有別人就回到一般戰鬥曲。
+func _test_rival_music() -> void:
+	Music.load_data(Music.PATH, true)
+	await open_level(10.0)
+	var grunt := spawn(GRUNT_PATH, 34.0)
+	var inspector := spawn("res://data/enemies/ch1_inspector.tres", 30.0)
+	await physics_frames(2)
+	grunt.raise_alert(level.player.global_position, 30.0)
+	_tick_music()
+	check(Music.current_cue() == &"combat_alleys", "a thug alone gets the ordinary fight music (%s)" % Music.current_cue())
+	inspector.raise_alert(level.player.global_position, 30.0)
+	_tick_music()
+	check(Music.current_state() == &"combat" and Music.current_cue() == &"boss_inspector", "the inspector joining in brings his own music (%s)" % Music.current_cue())
+	inspector.health.current = inspector.health.max_health / 2
+	_tick_music()
+	check(Music.current_cue() == &"boss_inspector_2", "his music changes at half health (%s)" % Music.current_cue())
+	inspector.health.current = 0
+	_tick_music()
+	check(Music.current_cue() == &"combat_alleys", "with him down, the thugs are back to the ordinary fight music (%s)" % Music.current_cue())
+	await end_level(level)
+
+
 func _test_boss_phases() -> void:
 	Music.load_data(Music.PATH, true)
-	for boss in ["watchdog", "yong", "janus", "atropos", "thorn", "warden", "reclaimer"]:
+	for boss in ["inspector", "watchdog", "yong", "janus", "atropos", "thorn", "warden", "reclaimer"]:
 		var first := Music.track_def(StringName("boss_" + boss))
 		var second := Music.track_def(StringName("boss_%s_2" % boss))
 		check(not first.is_empty() and not second.is_empty() and first.get("pack") == second.get("pack") and first.get("bpm") == second.get("bpm"),

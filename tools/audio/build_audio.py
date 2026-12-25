@@ -378,6 +378,9 @@ def render_music(path: Path, spec: dict) -> np.ndarray:
     x = x[first:last]
     if float(spec["loop_blend_ms"]) > 0:
         x = lib.loop_blend(x, blend_ms=float(spec["loop_blend_ms"]))
+    if spec.get("enter"):
+        # 迴圈從 start 之後的第幾秒開始放：檔案的頭尾是連續的，接點移到曲子中間最像的地方。
+        x = np.roll(x, -int(float(spec["enter"]) * lib.SR), axis=0)
     x = lib.fade(x, fade_in_ms=float(spec["fade_in_ms"]), fade_out_ms=float(spec["fade_out_ms"]))
     return lib.normalize_lufs(x, float(spec["target_lufs"]), float(spec["peak_db"]))
 

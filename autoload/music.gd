@@ -5,6 +5,7 @@ extends Node
 ## 某個狀態的值可以是一個 cue 或一串 cue：一串時每次進入該狀態輪流使用（戰鬥曲不會每次都一樣）。
 ## 安全：玩家在電話亭或場景人物旁（沒有戰鬥時）播安靜的曲子。
 ## 戰鬥：玩家附近有進入戰鬥的敵人就切過去，附近都沒有之後再過一陣子才退回，避免來回跳。
+## 有自己曲子的敵人（map.enemies，例如督察）：和他交戰時播他的曲子，剩一半生命以下換第二段；他倒下後回到一般戰鬥曲。
 ## 頭目換階段：boss_2、boss_3…是各階段的 cue，沒寫就沿用前一階段；換階段由 Feel 的 boss_phase_shift 事件通知。
 ## 拍點：曲目寫了 bpm（與 downbeat 第一個重拍的秒數）時，換曲等到目前這首的下一拍，新曲從小節開頭接上。
 ## 同一首歌的不同強度：曲目寫相同的 song，互換時沿用播放位置，只換強度。
@@ -51,6 +52,8 @@ var _zone_id: StringName = &""
 var _state: StringName = &"calm"
 var _boss := false
 var _boss_phase := 1
+var _rival: Enemy  # 正在交戰、有自己曲子的敵人（map.enemies）
+var _rival_cue: StringName = &""  # 他現在該播的 cue；沒有就是空字串
 var _cue: StringName = &""
 var _positions: Dictionary = {}
 var _check_left := 0.0
@@ -116,6 +119,8 @@ func enter_level(level_id: StringName) -> void:
 	_state = &"calm"
 	_boss = false
 	_boss_phase = 1
+	_rival = null
+	_rival_cue = &""
 	_no_enemy_time = 0.0
 	_refresh_level_cue()
 
@@ -243,7 +248,22 @@ func _play_screen(screen: StringName) -> void:
 
 func _refresh_level_cue(advance := false) -> void:
 	if _context == Context.LEVEL:
-		_switch_to(resolve_cue(_level_id, _zone_id, _boss_state() if _boss else _state, advance))
+		_switch_to(_rival_cue if _rival_cue != &"" and not _boss else resolve_cue(_level_id, _zone_id, _boss_state() if _boss else _state, advance))
+
+
+## 有自己曲子的敵人現在該播哪個 cue：剩一半生命以下用清單的最後一個。找到之後認定同一個人，直到他倒下。
+func _find_rival_cue() -> StringName:
+	if not is_instance_valid(_rival) or _rival.health.current <= 0:
+		_rival = _find_rival()
+	if _rival == null:
+		return &""
+	var list := _enemy_cues(_rival)
+	return list[-1] if _rival.health.current * 2 <= _rival.health.max_health else list[0]
+
+
+func _enemy_cues(enemy: Enemy) -> Array[StringName]:
+	var table: Variant = _map.get("enemies", {})
+	return _cue_list((table as Dictionary).get(String(enemy.data.id), [])) if typeof(table) == TYPE_DICTIONARY else ([] as Array[StringName])
 
 
 func _boss_state() -> StringName:
@@ -415,9 +435,18 @@ func _process(delta: float) -> void:
 		wanted = &"combat"
 	else:
 		wanted = &"safe" if _has_safe_source() else &"calm"
-	if wanted != _state:
+	# 附近沒有敵人、還在等著退回平靜的那幾秒，沿用同一首，不要換一下又停。
+	var own := _rival_cue
+	if engaged > 0:
+		own = _find_rival_cue()
+	elif wanted != &"combat":
+		own = &""
+		_rival = null
+	if wanted != _state or own != _rival_cue:
+		var entering := wanted != _state
 		_state = wanted
-		_refresh_level_cue(true)
+		_rival_cue = own
+		_refresh_level_cue(entering)
 
 
 ## 玩家進出安全區（電話亭、場景人物旁）。來源被釋放時自動視為離開。
@@ -452,6 +481,16 @@ func engaged_enemies() -> int:
 		if enemy != null and enemy.is_engaged() and enemy.global_position.distance_to(player.global_position) <= COMBAT_RANGE:
 			count += 1
 	return count
+
+
+## 玩家附近交戰中、有自己曲子的敵人；沒有就是 null。
+func _find_rival() -> Enemy:
+	var player := get_tree().get_first_node_in_group(&"player") as Node2D
+	for node in get_tree().get_nodes_in_group(&"enemies"):
+		var enemy := node as Enemy
+		if player != null and enemy != null and enemy.is_engaged() and enemy.global_position.distance_to(player.global_position) <= COMBAT_RANGE and not _enemy_cues(enemy).is_empty():
+			return enemy
+	return null
 
 
 func _setup_pause_filters() -> void:
@@ -536,6 +575,12 @@ func validate(path := "") -> PackedStringArray:
 		for key: String in (table as Dictionary).keys():
 			_check_states("%s.%s" % [group, key], (table as Dictionary)[key], errors, where)
 	_check_states("default", _map.get("default", {}), errors, where)
+	var enemies: Variant = _map.get("enemies", {})
+	if typeof(enemies) != TYPE_DICTIONARY:
+		errors.append("%s 的 map.enemies 要是字典" % where)
+	else:
+		for key: String in (enemies as Dictionary).keys():
+			_check_states("enemies.%s" % key, {"combat": (enemies as Dictionary)[key]}, errors, where)
 	var screens: Variant = _map.get("screens", {})
 	if typeof(screens) == TYPE_DICTIONARY:
 		for key: String in (screens as Dictionary).keys():

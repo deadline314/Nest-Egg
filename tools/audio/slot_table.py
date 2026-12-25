@@ -415,6 +415,8 @@ MUSIC = [
     ("safe_clinic", "安全區：診所", "診所區段（clinic_ward）整段", {"use": ["safe"]}),
     ("safe_pawnshop", "安全區：當鋪", "老K舖子與當鋪區段（pawnshop_warm）整段", {"use": ["safe"]}),
     ("combat_alleys", "戰鬥", "玩家附近有敵人進入戰鬥（全遊戲同一首）", {"use": ["combat"]}),
+    ("boss_inspector", "小頭目：督察", "第一章街道與金庫，和收帳人·督察交戰時", {"use": ["boss", "combat"]}),
+    ("boss_inspector_2", "小頭目後段：督察", "督察剩一半生命以下（同一首的另一段）", {"use": ["boss", "combat"]}),
     ("boss_warden", "頭目：監管者", "第一章機庫的監管者頭目戰", {"use": ["boss", "combat"]}),
     ("boss_reclaimer", "頭目：回收員", "第二章回收員頭目戰", {"use": ["boss", "combat"]}),
     ("boss_watchdog", "頭目：看門狗", "第一章倉庫的看門狗頭目戰", {"use": ["boss", "combat"]}),

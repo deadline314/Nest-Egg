@@ -169,7 +169,7 @@ static func play(material: StringName, position: Vector2, normal: Vector2, color
 	if bool(flags.get("weak", false)) and not bool(flags.get("ricochet", false)):
 		var extra: Dictionary = _data.get("weak", {})
 		_apply(extra if throws_sparks(id) and not own_sparks else {"sound": extra.get("sound", "")}, position, normal, out, color, false, place)
-	if flags.has("impact") and not bool(flags.get("ricochet", false)):
+	if flags.has("impact") and not bool(flags.get("ricochet", false)) and not bool(def.get("sound_alone", false)):
 		var impact := impact_event(StringName(str(flags["impact"])))
 		if impact != &"":
 			Sfx.play_event(impact, place)
