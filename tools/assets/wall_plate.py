@@ -275,7 +275,7 @@ def lit(info: dict, shape: tuple[int, int]) -> np.ndarray:
     return found
 
 
-def paint(folder: Path, level: str, area: list[int], seed: int, limit: int) -> int:
+def paint(folder: Path, level: str, area: list[int], seed: int, limit: int, redo: list[int] | None = None) -> int:
     info = json.loads((folder / f"{level}.json").read_text(encoding="utf-8"))
     px = info["px"]
     moods = json.loads(MOODS.read_text(encoding="utf-8"))
@@ -287,6 +287,10 @@ def paint(folder: Path, level: str, area: list[int], seed: int, limit: int) -> i
     canvas = np.asarray(Image.open(finished).convert("RGBA")).copy() if finished.exists() else source.copy()
     done_path = folder / f"{level}_done.png"
     done = np.asarray(Image.open(done_path)).copy() if done_path.exists() else np.zeros(source.shape[:2], np.uint8)
+    if redo:
+        left, top, right, bottom = [v * px for v in redo]
+        done[top:bottom, left:right] = 0
+        canvas[top:bottom, left:right, :3] = source[top:bottom, left:right, :3]
     kept = lit(info, source.shape[:2])
     canvas[kept, :3] = source[kept, :3]
     made = 0
@@ -400,7 +404,9 @@ def main() -> int:
     parser.add_argument("level")
     parser.add_argument("--picture", type=Path)
     parser.add_argument("--old", type=Path)
-    parser.add_argument("--area", type=lambda text: [int(v) for v in text.split(",")])
+    box = lambda text: [int(v) for v in text.split(",")]  # noqa: E731
+    parser.add_argument("--area", type=box)
+    parser.add_argument("--redo", type=box, help="這一小塊（世界像素）丟掉重畫，配合 --area 指定用哪一格、--seed 換種子")
     parser.add_argument("--seed", type=int, default=412)
     parser.add_argument("--limit", type=int, default=99)
     args = parser.parse_args()
@@ -412,7 +418,7 @@ def main() -> int:
         return match_props(args.folder, args.level)
     layout = json.loads((args.folder / f"{args.level}.json").read_text(encoding="utf-8"))
     for area in [args.area] if args.area else areas(load(args.folder, f"{args.level}_wall.png"), layout["px"]):
-        paint(args.folder, args.level, area, args.seed, args.limit)
+        paint(args.folder, args.level, area, args.seed, args.limit, args.redo)
     return 0
 
 
