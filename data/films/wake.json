@@ -1,0 +1,17 @@
+{
+ "about": "第一次死掉再醒來（ST-99 第二部）。全程是凜眼睛看到的。改了長度要告訴配聲音的人。",
+ "sound": "res://audio/film/wake.ogg",
+ "sound_from": ["res://audio/sfx/amb_rain_heavy_01.ogg", "res://audio/sfx/amb_rain_roof_01.ogg", "res://audio/sfx/amb_ventilation_01.ogg", "res://audio/sfx/bed_roll_away_01.ogg", "res://audio/sfx/brush_cloth_01.ogg", "res://audio/sfx/brush_cloth_02.ogg", "res://audio/sfx/brush_cloth_03.ogg", "res://audio/sfx/brush_cloth_04.ogg", "res://audio/sfx/cart_engine_01.ogg", "res://audio/sfx/cart_tailgate_01.ogg", "res://audio/sfx/cart_tailgate_02.ogg", "res://audio/sfx/cart_tailgate_03.ogg", "res://audio/sfx/dock_drag_01.ogg", "res://audio/sfx/dock_drag_02.ogg", "res://audio/sfx/door_slide_01.ogg", "res://audio/sfx/door_slide_02.ogg", "res://audio/sfx/film_wade_step_01.ogg", "res://audio/sfx/film_wade_step_02.ogg", "res://audio/sfx/film_wade_step_03.ogg", "res://audio/sfx/film_wade_step_04.ogg", "res://audio/sfx/foley_paper_01.ogg", "res://audio/sfx/foley_paper_02.ogg", "res://audio/sfx/foley_paper_03.ogg", "res://audio/sfx/foley_paper_04.ogg", "res://audio/sfx/gate_counterweight_01.ogg", "res://audio/sfx/gate_counterweight_02.ogg", "res://audio/sfx/gate_counterweight_03.ogg", "res://audio/sfx/haul_set_down_01.ogg", "res://audio/sfx/haul_set_down_02.ogg", "res://audio/sfx/haul_set_down_03.ogg", "res://audio/sfx/haul_set_down_04.ogg", "res://audio/sfx/ink_stamp_01.ogg", "res://audio/sfx/ink_stamp_02.ogg", "res://audio/sfx/janus_sheet_01.ogg", "res://audio/sfx/janus_sheet_02.ogg", "res://audio/sfx/janus_sheet_03.ogg", "res://audio/sfx/lamp_buzz_01.ogg", "res://audio/sfx/load_land_01.ogg", "res://audio/sfx/load_land_02.ogg", "res://audio/sfx/load_land_03.ogg", "res://audio/sfx/low_health_01.ogg", "res://audio/sfx/prop_loop_gutter_01.ogg", "res://audio/sfx/switch_01.ogg", "res://audio/sfx/switch_02.ogg", "res://audio/sfx/switch_03.ogg", "res://audio/sfx/walkway_creak_01.ogg", "res://audio/sfx/walkway_creak_02.ogg", "res://audio/sfx/walkway_creak_03.ogg", "res://audio/sfx/yong_ledger_page_01.ogg", "res://audio/sfx/yong_ledger_page_02.ogg", "res://audio/sfx/yong_ledger_page_03.ogg", "res://audio/sfx/yong_ledger_page_04.ogg", "res://audio/sfx/yong_ledger_page_05.ogg", "res://audio/sfx/yong_ledger_write_01.ogg", "res://audio/sfx/yong_ledger_write_02.ogg", "res://audio/sfx/yong_ledger_write_03.ogg", "res://audio/sfx/yong_ledger_write_04.ogg", "res://audio/sfx/yong_ledger_write_05.ogg", "res://audio/sfx/yong_page_pick_01.ogg", "res://audio/sfx/yong_page_pick_02.ogg", "res://audio/sfx/yong_page_pick_03.ogg"],
+ "bar": 60,
+ "leave": 0,
+ "shots": [
+  {"id": "wake_hand", "seconds": 11.0, "art": ["wake/hand"]},
+  {"id": "wake_truck", "seconds": 9.0, "art": ["wake/street", "wake/truck", "wake/man", "wake/cloth"]},
+  {"id": "wake_ceiling", "seconds": 6.0, "art": ["wake/ceiling"]},
+  {"id": "wake_nurse", "seconds": 7.0, "art": ["wake/ward", "wake/nurse_talk", "wake/page", "wake/stamp", "wake/nurse_far", "wake/nurse_fist", "wake/nurse_arm"]},
+  {"id": "wake_tray", "seconds": 3.0, "art": ["wake/tray"]}
+ ],
+ "captions": [
+  {"shot": "wake_nurse", "at": 0.8, "for": 3.6, "zh": "醒了喔？先躺一下，等等會有人跟妳說。", "ja": "起きた？　まだ横になってて。あとで誰かが話しに来るから。", "en": "You're up? Stay down a bit. Someone will come and talk to you."}
+ ]
+}
