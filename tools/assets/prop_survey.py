@@ -30,7 +30,7 @@ SIZE_SLACK = 0.15
 SHAPES = ROOT / "data/environment/prop_shapes.json"  # 每一種擺設哪裡是實心的：子彈、刀只打得到這上面（PropImpact），跟著總表一起產生
 SHAPE_MOST = 200  # 一邊最多幾格
 IMPACTS = {"light": "打得壞、變暗", "bell": "會響、引人來看", "power": "冒火花、通到水裡", "puddle": "會導電", "water": "漏水", "steam": "噴蒸汽", "hang": "射斷掉下來",
-           "glass": "玻璃碎", "wood": "木板破", "box": "紙箱破", "paper": "飛起一張紙", "metal": "鐵皮凹、掉屑", "stone": "掉石屑", "sand": "漏沙",
+           "glass": "玻璃碎", "wood": "木板破", "box": "紙箱破", "paper": "飛起一張紙", "metal": "鐵皮凹、掉屑", "stone": "掉石屑", "brick": "磚頭掉角", "tile": "磁磚破", "sand": "漏沙",
            "arc": "提早放電、照亮旁邊", "cloth": "凹一下彈回來、留個小洞", "swing": "整件晃、燈跟著晃", "screen": "那一台花掉，再打就黑",
            "vapor": "冒一口熱氣", "hot": "火星跳、火光晃", "loose": "跳一下、小東西掉下來", "liquid": "濺出來、流一小段", "oil": "漏一小段油", "plant": "掉葉子", "surge": "冒火花、暗一下再亮",
            "tip": "打久了慢慢傾斜、倒下", "unhook": "先掉一邊掛著晃，再打才落地"}

@@ -2281,8 +2281,9 @@ def build_street():
     area.prop('harbor_street__umbrella_stand', 8, y=51, dx=2)                    # 門邊的傘架，走過會晃
     # 每個畫面寬至少一件自己會動的東西（BG-124），只用現成的：公寓外牆垂下的電線、小店門口吊著的燈泡，風一吹就晃。
     area.prop('clothesline', 74, y=31, dx=8)                                         # 市集高台二樓住戶晾的衣服；右邊的牆面留空，再過去是矮牆前的棚子
-    area.prop('pawnshop_front__hanging_bulb', 88, y=27, dy=-1, dx=8, support='wall')  # 開著燈的小店門口
-    area.prop('pawnshop_front__hanging_bulb', 132, y=47, dy=-1, dx=8, support='wall') # 低街平房的門口
+    # 封死的門前面不掛燈，亮著的門才進得去（BG-165）。
+    area.prop('pawnshop_front__hanging_bulb', 100, y=27, dy=-1, support='wall')       # 小店旁邊那堆貨的上面
+    area.prop('pawnshop_front__hanging_bulb', 139, y=49, dy=-8, dx=-2, support='wall')  # 低街平台的底下
     area.prop('harbor_street__pole_wire_knot', 148, y=51)                            # 低街盡頭的電線桿，電線在這裡打結
     area.prop('harbor_street__fallen_awning', 65, y=31, dx=-8)                       # 倒掉的攤子留下的雨棚，一邊的架子斷了
     area.prop('harbor_street__broken_sign_frame', 46, y=45, dy=2, support='roof')    # 食堂屋頂的招牌鋼架，風災後只剩兩片板
@@ -2293,9 +2294,9 @@ def build_street():
     area.prop('dawn_noodle_stall__stool_stack', 19, y=51, dx=8)
     area.prop('harbor_street__tin_shelter', 84, y=31, dx=-8)
     # 裂縫牆這個角落只留兩個看點（BG-157）：第一眼是裂牆，第二眼是往右的路。歪電線桿、垃圾桶、冒煙的麵桌、近前景的欄杆都拿掉了，不要再往第 183～190 欄加東西。
-    # 倉庫後門：守衛進出的小門，門縫透出裡面的燈（ST-90）。
+    # 倉庫後門：守衛自己的小門，夜裡拉下鐵捲門，看得出她進不去（BG-165）；底下的縫透出裡面的燈（ST-90）。
     area.prop('door_parts__steel_frame', 191, y=51, support='wall')
-    area.prop('door_parts__steel_leaf', 191, y=51, dx=5, support='wall')
+    area.prop('door_parts__shutter', 191, y=51, dx=5, support='wall')
     # 大滑門裡面關著看門狗：狗和前面的鐵網由 data/street_acts/ch1_dog_wound_up.json 擺。
     # 吃麵的守衛（NE-682）：自己找這張桌子坐下，被驚動才站起來。桌子靠著後門，和門共用一片雨遮；再往右離倉庫的出入口太近，她一出來就會被看到，
     # 再往左就擠到裂牆（BG-157）。護盾電池（ch1_layout_v2.json 的 188,19）讓開一格，站著撿不會撞到他。
@@ -2431,7 +2432,7 @@ def build_warehouse_pair():
     front.prop('dock_warehouse__guard_table', 67, y=48, dx=-12)
     front.prop('dock_warehouse__guard_chair', 68, y=48, dx=6)
     front.prop('door_parts__steel_frame', 70, y=48, support='wall')
-    front.prop('door_parts__steel_leaf', 70, y=48, dx=5, support='wall')
+    front.prop('door_parts__shutter', 70, y=48, dx=5, support='wall')
     front.prop('mezzanine__abandoned_cart', 112)
     front.prop('forklift', 143)
     front.prop('abandoned_factory__hook_chain', 126, y=36, support='ceiling')   # 卸貨坑上方的吊鉤

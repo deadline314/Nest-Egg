@@ -12,5 +12,4 @@ cap = PackedStringArray("res://art/environment/facades/street_brick_cap0.png", "
 ground_height = 88.0
 body_height = 72.0
 cap_height = 24.0
-lights = {"street_brick_g0": Vector3(30, 42, 1)}
-light_color = Color(1, 0.72, 0.35, 1)
+barred = {"street_brick_g0": Vector2(30, 30)}

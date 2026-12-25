@@ -317,39 +317,71 @@ def counter(c: Canvas, p: dict, rng: random.Random, cx, w: float, h: float, sill
     c.rect(x0 - post, y0 - post, x1 + post, ground, p["frame"], 155, p["ink"], 0.35 * u, 70)
     c.rect(x0 - post, y0 - post, x1 + post, y0 - post + 0.7 * u, p["frame_light"], 195)
     c.rect(x0 - post, y0 - post, x0 - post + 0.6 * u, ground, p["frame_light"], 185)
-    warm = mul(lit, 0.62)
-    c.rect(x0, y0, x1, y1, mix(p["glass"], lit, 0.34), 60, p["ink"], 0.28 * u, 60, glow=warm + (225,))
+    c.rect(x0, y0, x1, y1, mul(lit, 0.26), 60, p["ink"], 0.28 * u, 60, glow=mul(lit, 0.26) + (225,))
     with c.clip([(x0, y0), (x1, y0), (x1, y1), (x0, y1)]):
-        step = 4.0 * u  # wall tiles: faint grout lines
-        grout = mul(lit, 0.5)
-        for i in range(1, int(w / step) + 1):
-            c.line([(x0 + i * step, y0), (x0 + i * step, y1)], mix(p["glass"], lit, 0.26), 0.3 * u, None, glow=grout + (225,))
-        for i in range(1, int(h / step) + 1):
-            c.line([(x0, y0 + i * step), (x1, y0 + i * step)], mix(p["glass"], lit, 0.26), 0.3 * u, None, glow=grout + (225,))
-        for f in (0.18, 0.52, 0.86):  # the pool under each lamp
-            lx = x0 + w * f
-            c.poly([(lx - 3 * u, y0 + 13.5 * u), (lx + 3 * u, y0 + 13.5 * u), (lx + 12 * u, y1), (lx - 12 * u, y1)], mix(p["glass"], lit, 0.5), None, glow=mul(lit, 0.82) + (225,))
-        dark = mul(lit, 0.2)
-        hood = x0 + w * 0.34  # cooker hood with its duct
-        c.poly([(hood - 12 * u, y0 + 19 * u), (hood + 12 * u, y0 + 19 * u), (hood + 7 * u, y0 + 11 * u), (hood - 7 * u, y0 + 11 * u)], dark, None, glow=mul(lit, 0.24) + (235,))
-        c.rect(hood - 3 * u, y0, hood + 3 * u, y0 + 11 * u, dark, None, glow=mul(lit, 0.2) + (235,))
-        c.rect(hood - 12 * u, y0 + 18.4 * u, hood + 12 * u, y0 + 19.2 * u, mul(lit, 0.5), None, glow=mul(lit, 0.5) + (235,))
-        for f, pw, ph in ((0.27, 5.2, 6.5), (0.41, 4.2, 4.6)):  # stock pots on the stove
-            px = x0 + w * f
-            c.rect(px - pw * u, y1 - ph * u, px + pw * u, y1, mul(lit, 0.32), None, glow=mul(lit, 0.32) + (235,))
-            c.rect(px - pw * u, y1 - ph * u, px - (pw - 1.2) * u, y1, mul(lit, 0.55), None, glow=mul(lit, 0.55) + (235,))
-            c.rect(px - (pw + 0.8) * u, y1 - (ph + 0.9) * u, px + (pw + 0.8) * u, y1 - ph * u, dark, None, glow=mul(lit, 0.2) + (235,))
-        shelf = y1 - 11.0 * u  # a shelf of bowls on the right
-        c.rect(x0 + w * 0.58, shelf, x1, shelf + 0.8 * u, dark, None, glow=mul(lit, 0.22) + (235,))
-        x = x0 + w * 0.61
-        while x < x1 - 5 * u:
-            n = rng.randint(2, 4)
-            for k in range(n):
-                y = shelf - (k + 1) * 1.5 * u
-                c.poly([(x, y), (x + 5 * u, y), (x + 4 * u, y + 1.4 * u), (x + 1 * u, y + 1.4 * u)], mul(lit, 0.4 + 0.1 * (k % 2)), None, glow=mul(lit, 0.4 + 0.12 * (k % 2)) + (235,))
-            x += rng.uniform(6.5, 9.0) * u
-        for f in (0.18, 0.52, 0.86):
-            lx = x0 + w * f
+        def put(pts: list, tone: float) -> None:  # things in the kitchen: only as bright as the lamps make them
+            c.poly(pts, mul(lit, tone * 2.1), None, glow=mul(lit, tone * 2.1) + (235,))
+
+        def box(ax: float, ay: float, bx: float, by: float, tone: float) -> None:
+            put([(ax, ay), (bx, ay), (bx, by), (ax, by)], tone)
+
+        lamps = [x0 + w * f for f in (0.18, 0.52, 0.86)]
+        hood = x0 + w * 0.34
+        step = 4.0 * u  # tiled wall: each tile as bright as its distance to the lamps, greasy above the stove, a few gone
+        for row in range(int(h / step) + 1):
+            for col in range(int(w / step) + 1):
+                tx, ty = x0 + col * step, y0 + row * step
+                mid = (tx + step / 2, ty + step / 2)
+                near = min(math.hypot((mid[0] - lx) / 15.0, (mid[1] - y0 - 21 * u) / 17.0) / u for lx in lamps)
+                tone = 0.17 + 0.24 * max(0.0, 1.0 - near) + rng.uniform(-0.012, 0.012)
+                if abs(mid[0] - hood) < 11 * u and mid[1] > y0 + 18 * u:
+                    tone *= 0.72
+                if rng.random() < 0.035:
+                    tone *= 0.55
+                box(tx + 0.15 * u, ty + 0.15 * u, tx + step - 0.15 * u, ty + step - 0.15 * u, tone)
+        for k in range(5):  # grease that ran down below the hood
+            gx = hood + (k - 2) * 3.6 * u + rng.uniform(-1, 1) * u
+            box(gx, y0 + 19 * u, gx + rng.uniform(0.5, 1.1) * u, y0 + rng.uniform(23, 32) * u, 0.13)
+        put([(hood - 12 * u, y0 + 19 * u), (hood + 12 * u, y0 + 19 * u), (hood + 7 * u, y0 + 11 * u), (hood - 7 * u, y0 + 11 * u)], 0.2)  # cooker hood with its duct
+        put([(hood + 3 * u, y0 + 11 * u), (hood + 7 * u, y0 + 11 * u), (hood + 12 * u, y0 + 19 * u), (hood + 5 * u, y0 + 19 * u)], 0.31)
+        box(hood - 3 * u, y0, hood + 3 * u, y0 + 11 * u, 0.17)
+        box(hood + 1.6 * u, y0, hood + 3 * u, y0 + 11 * u, 0.27)
+        box(hood - 12 * u, y0 + 18.2 * u, hood + 12 * u, y0 + 19.2 * u, 0.48)
+        rail = y0 + 16.0 * u  # ladles and a strainer on a rail between the hood and the shelf
+        box(x0 + w * 0.47, rail, x0 + w * 0.60, rail + 0.5 * u, 0.42)
+        for k, (length, bowl) in enumerate(((6.5, 1.5), (8.0, 1.1), (5.6, 1.9))):
+            hx = x0 + w * 0.485 + k * 5.0 * u
+            box(hx - 0.25 * u, rail, hx + 0.25 * u, rail + length * u, 0.4)
+            c.ellipse(hx, rail + (length + bowl * 0.6) * u, bowl * u, bowl * 0.8 * u, mul(lit, 0.7), None, glow=mul(lit, 0.7) + (235,))
+        for f, pw, ph in ((0.27, 5.2, 7.5), (0.41, 4.2, 5.4)):  # stock pots on the stove: lit from the left, dented, a lid with a knob
+            px, top = x0 + w * f, y1 - ph * u
+            box(px - pw * u, top, px + pw * u, y1, 0.27)
+            box(px - pw * u, top, px - (pw - 0.7) * u, y1, 0.36)
+            box(px - (pw - 1.1) * u, top, px - (pw - 2.3) * u, y1, 0.62)
+            box(px + (pw - 2.0) * u, top, px + pw * u, y1, 0.17)
+            box(px - pw * u, top + 1.7 * u, px + pw * u, top + 2.1 * u, 0.18)
+            box(px - (pw + 0.8) * u, top - 0.9 * u, px + (pw + 0.8) * u, top, 0.36)
+            box(px - (pw + 0.8) * u, top - 0.9 * u, px + (pw - 2.0) * u, top - 0.5 * u, 0.62)
+            box(px - 0.8 * u, top - 1.9 * u, px + 0.8 * u, top - 0.9 * u, 0.3)
+        for shelf, first in ((y1 - 11.0 * u, 0.58), (y1 - 20.0 * u, 0.66)):  # two shelves on the right: bowls below, tins above
+            box(x0 + w * first, shelf + 0.9 * u, x1, shelf + 2.6 * u, 0.12)
+            box(x0 + w * first, shelf, x1, shelf + 0.9 * u, 0.44)
+            x = x0 + w * (first + 0.03)
+            while x < x1 - 5 * u:
+                if first < 0.6:
+                    for k in range(rng.randint(2, 4)):
+                        y = shelf - (k + 1) * 1.5 * u
+                        put([(x, y), (x + 5 * u, y), (x + 4 * u, y + 1.5 * u), (x + 1 * u, y + 1.5 * u)], 0.36)
+                        put([(x + 3.4 * u, y), (x + 5 * u, y), (x + 4 * u, y + 1.5 * u), (x + 3.0 * u, y + 1.5 * u)], 0.22)
+                        box(x, y, x + 5 * u, y + 0.4 * u, 0.68)
+                    x += rng.uniform(6.5, 9.0) * u
+                else:
+                    tw, th, tone = rng.uniform(2.6, 4.4) * u, rng.uniform(3.4, 5.6) * u, rng.uniform(0.26, 0.4)
+                    box(x, shelf - th, x + tw, shelf, tone)
+                    box(x + tw * 0.68, shelf - th, x + tw, shelf, tone * 0.6)
+                    box(x, shelf - th, x + tw, shelf - th + 0.5 * u, tone * 1.7)
+                    x += tw + rng.choice((0.5, 0.9, 3.2)) * u
+        for lx in lamps:
             c.line([(lx, y0), (lx, y0 + 10.5 * u)], p["ink"], 0.4 * u, 90, glow=DARK)
             c.poly([(lx - 1.2 * u, y0 + 10.2 * u), (lx + 1.2 * u, y0 + 10.2 * u), (lx + 3.6 * u, y0 + 13.0 * u), (lx - 3.6 * u, y0 + 13.0 * u)], p["ink"], 110, glow=mul(lit, 0.18) + (235,))
             c.ellipse(lx, y0 + 13.3 * u, 2.2 * u, 0.9 * u, mix(lit, WHITE, 0.35), 150, glow=mix(lit, WHITE, 0.2) + (240,))
@@ -362,6 +394,11 @@ def counter(c: Canvas, p: dict, rng: random.Random, cx, w: float, h: float, sill
         c.poly(strip, cloth, 165, p["ink"], 0.22 * u, 80, glow=mul(cloth, 0.30) + (225,))
         c.poly([(b - 1.6 * u, y0), (b, y0), (b + sway, low), (b - 1.6 * u + sway, low)], mul(cloth, 0.66), 150, glow=mul(cloth, 0.18) + (225,))
         c.rect(a, y0, b, y0 + 0.7 * u, mix(cloth, WHITE, 0.3), 185, glow=mul(cloth, 0.3) + (225,))
+        for f in (0.28, 0.55):  # folds, and a hem that years of steam and hands have darkened
+            fx = a + (b - a) * f
+            c.poly([(fx, y0 + 0.7 * u), (fx + 0.5 * u, y0 + 0.7 * u), (fx + 0.9 * u + sway, low), (fx + 0.1 * u + sway, low)], mul(cloth, 0.8), 158, glow=mul(cloth, 0.23) + (225,))
+        rag = [(a + sway * 0.8, low - 1.6 * u), (a + (b - a) * 0.3 + sway * 0.8, low - 2.3 * u), (a + (b - a) * 0.7 + sway * 0.8, low - 1.3 * u), (b + sway * 0.8, low - 2.0 * u), (b + sway, low), (a + sway, low)]
+        c.poly(rag, mul(cloth, 0.55), 158, glow=mul(cloth, 0.15) + (225,))
     c.rect(x0 - post - 1.0 * u, y0 - 1.0 * u, x1 + post + 1.0 * u, y0 + 0.3 * u, p["metal_dark"], 180, p["ink"], 0.22 * u, 80)  # the pole it hangs on
     c.rect(x0 - post, y1 + 1.6 * u, x1 + post, ground, mul(p["frame"], 0.9), 140, p["ink"], 0.25 * u, 70)  # counter front
     n = max(3, int(round(w / (9.0 * u))))

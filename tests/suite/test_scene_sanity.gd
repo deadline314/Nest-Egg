@@ -264,6 +264,16 @@ func _test_ladders() -> void:
 	bare.environment.buildings = [] as Array[FacadeBuilding]
 	var bare_codes := _codes(SceneAudit.audit(bare, LevelBuilder.parse(bare)))
 	check(bare_codes.has("door_no_wall") and bare_codes.has("door_far_wall"), "doors without a wall or in front of a far building are reported (%s)" % [bare_codes])
+	# 進得去的出入口不能開在釘死的門前面（BG-165）：把街道的當舖門搬到第一扇釘死的門前。
+	var street := load("res://data/levels/ch1_street.tres") as LevelData
+	var moved := LevelBuilder.parse(street)
+	var walls := BackWallGeometry.new()
+	walls.setup(moved, hash(street.id), street.environment)
+	check(not walls.barred_doors.is_empty(), "the street has doors nobody can open")
+	for spawn in moved.spawns:
+		if spawn["resource"] is PortalData and (spawn["resource"] as PortalData).id == &"street_home" and not walls.barred_doors.is_empty():
+			spawn["position"] = Vector2(walls.barred_doors[0].get_center().x, walls.barred_doors[0].end.y)
+	check(_codes(SceneAudit.audit(street, moved)).has("door_barred"), "a way in painted over a barred door is reported")
 
 
 # ---------------------------------------------------------------------------

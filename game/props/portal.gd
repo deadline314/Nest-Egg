@@ -31,6 +31,8 @@ const CINEMATIC_PREVIEW_COPY := {
 const DOOR_LAMP := Rect2(0.0, 0.5 / 48.0, 4.0 / 28.0, 2.0 / 48.0)
 ## 梯子貼圖上扶手外緣的位置（占梯寬的比例）：對應 cel_fixtures.py 的 ladder()。
 const LADDER_RAIL_EDGE := 2.5 / 20.0
+## 從門縫漏出來的屋裡燈光。
+const LEAK := Color("ffca85")
 ## 門板開或關要幾秒（緩入緩出）；推開時門板最後剩幾成寬、暗到幾成（轉進門裡、背光）。
 const DOOR_TIME := 0.38
 const SWING_MIN_WIDTH := 0.22
@@ -484,6 +486,7 @@ func swing_quad() -> PackedVector2Array:
 func state_marks() -> Dictionary:
 	var state := door_state()
 	return {"lamp_lit": state != STATE_STORY, "lamp_red": state == STATE_LOCKED, "arrow": state == STATE_OPEN,
+		"lamp_leak": state == STATE_OPEN and _door_open < 0.01,
 		"bar": state == STATE_LOCKED and _door_target < 0.5, "seal": state == STATE_STORY and _door_target < 0.5}
 
 
@@ -496,6 +499,8 @@ func _draw_door_state(shake: float) -> void:
 	if marks["lamp_lit"]:
 		var color := Palette.DANGER.darkened(0.1) if marks["lamp_red"] else open_color
 		draw_rect(Rect2(lamp - Vector2(r * 1.4, r * 0.7), Vector2(r * 2.8, r * 1.4)), LightKit.glow(color, mark_glow))
+		if marks["lamp_leak"]:
+			_draw_door_leak()
 	else:
 		draw_rect(Rect2(lamp - Vector2(r * 1.4, r * 0.7), Vector2(r * 2.8, r * 1.4)), Color(0.16, 0.16, 0.18, 0.9))
 	if marks["arrow"] and show_arrow:
@@ -504,6 +509,21 @@ func _draw_door_state(shake: float) -> void:
 		var y := lamp.y + r * 1.6 + bob
 		draw_polyline(PackedVector2Array([Vector2(lamp.x - r * 1.3, y), Vector2(lamp.x, y + r * 1.2), Vector2(lamp.x + r * 1.3, y)]),
 			Color(LightKit.glow(UiStyle.color(&"accent"), minf(1.2, mark_glow)), 0.8), 0.8)
+
+
+## 能進去的門從縫裡漏光（BG-165）：底下一條亮縫、門把那一側一條細的，門前地上一小片。遠遠就分得出哪扇是活的。
+func _draw_door_leak() -> void:
+	var warm := LightKit.glow(LEAK, minf(1.1, mark_glow))
+	var left := _opening.position.x + 0.8
+	var right := _opening.end.x - 0.8
+	var bottom := _opening.end.y
+	draw_rect(Rect2(left, bottom - 1.1, right - left, 1.1), warm)
+	var free_edge := right if int(_look.get("hinge", -1)) < 0 else left - 0.6
+	draw_rect(Rect2(free_edge, _opening.position.y + 1.0, 0.6, _opening.size.y - 1.0), Color(warm, 0.7))
+	# 正中間最亮，往兩邊和往前淡掉。
+	var gone := Color(LEAK, 0.0)
+	draw_polygon(PackedVector2Array([Vector2(left - 5.0, bottom), Vector2((left + right) * 0.5, bottom), Vector2(right + 5.0, bottom), Vector2(right + 9.0, bottom + 9.0), Vector2(left - 9.0, bottom + 9.0)]),
+		PackedColorArray([gone, Color(LEAK, 0.5), gone, gone, gone]))
 
 
 func _accent() -> Color:

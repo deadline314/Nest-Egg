@@ -5,6 +5,7 @@ scattered: rust runs down from iron, plaster falls off where water gets in, a pl
   {"t": "rust", "x", "y", "w", "h"}                               run-off below something made of iron; y = where it starts
   {"t": "plate", "cx", "y", "w", "h"}                             steel sheet bolted over a hole; y = its middle
   {"t": "boards", "cx", "y", "w", "h"}                            planks over a dead window; y = the lower edge of the glass
+  {"t": "lockbar", "cx", "y", "w"}                                iron bar with a padlock across a door nobody can open (BG-165)
   {"t": "smash", "cx", "y", "w", "h"}                             broken panes in a dark window of the same place and size
   {"t": "damp", "h"}                                              rising damp along the foot of the wall (wraps around the module)
   {"t": "bite", "pts": [[x, y], ...], "under"}                    a piece of the wall or parapet is gone: open sky above the line; y is
@@ -214,6 +215,26 @@ def damp(c: Canvas, p: dict, rng: random.Random, ground: float, h: float) -> Non
         c.rect(sx, sy, sx + sw, sy + 0.45 * u, mix(p["base"], p["light"], 0.45), None)
 
 
+def lockbar(c: Canvas, p: dict, rng: random.Random, cx: float, y: float, w: float) -> None:
+    u, half = c.u, w * c.u / 2
+    iron, tilt = mix(p["metal_dark"], RUST, 0.35), rng.uniform(-0.6, 0.6) * u
+    bar = [(cx - half, y - 1.7 * u - tilt), (cx + half, y - 1.7 * u + tilt), (cx + half, y + 1.7 * u + tilt), (cx - half, y + 1.7 * u - tilt)]
+    c.poly([(x + 1.0 * u, yy + 1.4 * u) for x, yy in bar], p["ink"], 90)
+    c.poly(bar, iron, 178, p["ink"], 0.32 * u, 80)
+    c.line([bar[0], bar[1]], mix(iron, WHITE, 0.3), 0.5 * u, 196)
+    for side in (-1, 1):  # brackets screwed to the frame
+        x, yy = cx + side * (half - 2.2 * u), y + side * tilt
+        c.rect(x - 1.5 * u, yy - 3.4 * u, x + 1.5 * u, yy + 3.4 * u, p["metal_dark"], 192, p["ink"], 0.3 * u, 80)
+        for f in (-1, 1):
+            c.ellipse(x, yy + f * 2.3 * u, 0.45 * u, 0.45 * u, p["frame_light"], 205)
+    lx, ly = cx + half * 0.36, y + 2.2 * u  # the padlock hangs from a staple in the bar
+    c.line([(lx - 1.7 * u, ly + 2 * u), (lx - 1.7 * u, ly - 1.2 * u), (lx + 1.7 * u, ly - 1.2 * u), (lx + 1.7 * u, ly + 2 * u)], p["frame_light"], 0.9 * u, 200)
+    brass = hexc("#7a6a3e")
+    c.rect(lx - 2.8 * u, ly + 1.6 * u, lx + 2.8 * u, ly + 6.4 * u, brass, 200, p["ink"], 0.32 * u, 80)
+    c.rect(lx - 2.8 * u, ly + 1.6 * u, lx + 2.8 * u, ly + 2.3 * u, mix(brass, WHITE, 0.3), 206)
+    c.ellipse(lx, ly + 4.1 * u, 0.6 * u, 0.6 * u, p["ink"], 110)
+
+
 def brace(c: Canvas, p: dict, x: float, w: float, h: float, ground: float) -> None:
     u = c.u
     foot, head = (x, ground - 1.0 * u), (x + w * u, ground - h * u)
@@ -271,6 +292,8 @@ def paint(c: Canvas, p: dict, rng: random.Random, it: dict, ground: float, lit: 
         plate(c, p, rng, cx, y, w, h)
     elif t == "boards":
         boards(c, p, rng, cx, y, w, h)
+    elif t == "lockbar":
+        lockbar(c, p, rng, cx, y, w)
     elif t == "smash":
         smash(c, p, rng, cx, y, w, h)
     elif t == "damp":

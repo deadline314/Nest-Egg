@@ -312,6 +312,17 @@ def light_table(e: dict, ground: list[str]) -> str:
     return "{%s}\nlight_color = Color(%s, 1)" % (", ".join(rows), color) if rows else ""
 
 
+def barred_table(e: dict, ground: list[str]) -> str:
+    """Doors nobody can open (BG-165), so the level check can tell when a real exit ends up in front of one: "module file name": [x, width]."""
+    rows, first = [], 0
+    for v in e["ground"]:
+        items = v.get("items", [])
+        if any(it["t"] in ("boards", "lockbar") for it in items):
+            rows += [f'"{ground[first + int(it["cx"] // MODULE_W)]}": Vector2({it["cx"] % MODULE_W:g}, {it["w"]:g})' for it in items if it["t"] == "door"]
+        first += int(v.get("span", 1))
+    return "{%s}" % ", ".join(rows) if rows else ""
+
+
 def set_field(text: str, name: str, value: str) -> str:
     """Write one `name = value` line of the resource (empty value removes it)."""
     text = re.sub(rf"^{name} = .*\n(light_color = .*\n)?", "", text, flags=re.M) if name == "lights" else re.sub(rf"^{name} = .*\n", "", text, flags=re.M)
@@ -332,6 +343,7 @@ def patch_tres(e: dict, names: dict[str, list[str]]) -> None:
     if "below" in e:  # which body modules go under the street (no windows down there)
         text = set_field(text, "below", "PackedStringArray(%s)" % ", ".join(f'"res://art/environment/facades/{names["body"][i]}.png"' for i in e["below"]))
     text = set_field(text, "lights", light_table(e, names["ground"]))
+    text = set_field(text, "barred", barred_table(e, names["ground"]))
     path.write_bytes(text.replace("\n", eol).encode("utf-8"))
 
 

@@ -28,6 +28,8 @@ var bare_sides: Array[Dictionary] = []
 var visible_roof := PackedFloat32Array()
 ## 立面上真的會照到街上的光源：{"at": Vector2, "strength": float, "color": Color}（亮著的店面、門燈）。
 var street_lights: Array[Dictionary] = []
+## 一樓畫成打不開的門（世界矩形，BG-165）。
+var barred_doors: Array[Rect2] = []
 
 func setup(layout: LevelLayout, seed_value: int, theme: EnvironmentTheme) -> void:
 	var tile := layout.tile_size
@@ -123,6 +125,9 @@ func setup(layout: LevelLayout, seed_value: int, theme: EnvironmentTheme) -> voi
 			var lamp: Vector3 = facade.lights.get(str(parts[0]["path"]).get_file().get_basename(), Vector3.ZERO)
 			if lamp.z > 0.0:
 				street_lights.append({"at": Vector2(left + lamp.x, ground[col] - lamp.y), "strength": lamp.z, "color": facade.light_color})
+			var barred: Vector2 = facade.barred.get(str(parts[0]["path"]).get_file().get_basename(), Vector2.ZERO)
+			if barred.y > 0.0:
+				barred_doors.append(Rect2(left + barred.x - barred.y * 0.5, ground[col] - facade.ground_height, barred.y, facade.ground_height))
 			y -= facade.cap_height
 			parts.append({"rect": Rect2(left, y, panel, facade.cap_height), "path": FacadeData.pick(facade.cap, building.cap[at] if building != null else key + spread)})
 			if building != null:

@@ -37,6 +37,8 @@ const CAP_HEIGHT := 8.0
 ## 一樓會照到街上的東西（亮著的店面、門燈）：模組檔名 → (離模組左緣, 離地高度, 強度)，顏色是這棟樓的窗光。由立面工具寫入。
 @export var lights: Dictionary[String, Vector3] = {}
 @export var light_color := Color(1, 0.9, 0.7)
+## 一樓打不開的門（釘木板、上鎖，BG-165）：模組檔名 → (門中央離模組左緣, 門寬)。由立面工具寫入；真的出入口不能開在這裡。
+@export var barred: Dictionary[String, Vector2] = {}
 
 
 func validate() -> PackedStringArray:

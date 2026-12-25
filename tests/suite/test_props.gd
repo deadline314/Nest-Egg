@@ -2434,6 +2434,7 @@ func _test_doors() -> void:
 		check(portal.door_state() == state and portal._leaf != null and portal._art != null, "door %s builds a frame and a leaf and reports its state" % state)
 		marks[state] = portal.state_marks()
 	check(_door_marks_distinct(marks), "each door state has a shape only it carries: %s" % [marks])
+	check(marks[Portal.STATE_OPEN]["lamp_leak"] and not marks[Portal.STATE_LOCKED]["lamp_leak"] and not marks[Portal.STATE_STORY]["lamp_leak"], "only a door you can go through lets light out under it")
 	var stripped := marks.duplicate(true)
 	stripped[Portal.STATE_LOCKED]["bar"] = false
 	check(not _door_marks_distinct(stripped), "a locked door without its bar fails the state check")
@@ -2523,18 +2524,19 @@ func _test_patched_umbrella() -> void:
 	umbrella.free()
 
 
-## 這一關自己的擺設圖比共用原圖小，改過之後在畫面上還是一樣大、改的位置也一樣（BG-156）。
-func _test_redrawn_size() -> void:
+## 牆整張重畫過的關卡，擺設用同一組數字調色（BG-156）：換圖、壞掉之後還是同一個樣子，離開那一關就照原圖。
+func _test_wall_tone() -> void:
 	var prop := PropNode.new()
-	prop.level_id = "ch1_street"
 	prop.setup(PropLibrary.find_in(DrinkMachine.PROP, PackedStringArray([PropLibrary.DEFAULT_DIR])), Vector2.ZERO, false)
 	runner.add_child(prop)
-	var own := WallPlate.prop_texture("ch1_street", prop.data.texture)
-	var seen: Array[Vector2i] = []
-	prop.redraw_art("#size_test", func(image: Image) -> void: seen.append(image.get_size()))
-	var drawn := prop._sprite.texture.get_size() * prop._sprite.scale
-	check(own != prop.data.texture and seen[0] == Vector2i(RigLibrary.texture_size(prop.data.texture)) and drawn.is_equal_approx(prop.data.size),
-			"a redrawn prop keeps its size on a painted wall: %s, edited at %s" % [drawn, seen])
+	var toned := func() -> Vector4: return (prop._sprite.material as ShaderMaterial).get_shader_parameter(&"wall_tone")
+	PropNode.set_tone({"top": 0.8, "colour": 0.6, "dirt": 1.0, "keep": {String(DrinkMachine.PROP): 0.5}})
+	prop.redraw_art("#tone_test", func(_image: Image) -> void: pass)
+	check((toned.call() as Vector4).is_equal_approx(Vector4(0.8, 0.6, 1.0, 0.5)), "a redrawn prop keeps the tone of a painted wall: %s" % toned.call())
+	prop.hang_loose()
+	check((toned.call() as Vector4).x > 0.0, "a prop shot off its rope keeps the tone")
+	PropNode.set_tone({})
+	check((toned.call() as Vector4).x == 0.0, "a level with small wall pictures shows props as they are drawn")
 	prop.free()
 
 
@@ -2563,7 +2565,7 @@ func _test_drink_machine() -> void:
 	var listen := func(id: StringName) -> void: heard.append(id)
 	Sfx.sound_played.connect(listen)
 	check(machine.buy(player), "with money she buys one")
-	_test_redrawn_size()
+	_test_wall_tone()
 	await runner.get_tree().create_timer(DrinkMachine.DONE + DrinkMachine.WALK_MAX + 0.6).timeout
 	check(not machine.buying() and machine.left == full - 1 and Progression.credits == price * (full - 1) and player.health.current == 1 + int(table["heal"]),
 			"one can, one payment, one cell of health: left %d, credits %d, health %d" % [machine.left, Progression.credits, player.health.current])

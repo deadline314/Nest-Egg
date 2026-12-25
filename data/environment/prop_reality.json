@@ -3264,13 +3264,12 @@
   "no_impact": "牆上的門，現在鎖著",
   "made_of": ["metal"]
  },
- "door_parts__steel_leaf": {
-  "m": 1.61,
-  "kind": "still",
-  "why": "倉庫後門",
-  "who": "蓋倉庫的人",
-  "use": "門把到腰，鎖著",
-  "no_impact": "牆上的門，現在鎖著",
+ "door_parts__shutter": {
+  "m": 1.82,
+  "kind": "reacts",
+  "why": "守衛自己的小門，夜裡拉下來",
+  "who": "倉庫的守衛",
+  "use": "拉下鎖住，外人進不去",
   "made_of": ["metal"]
  },
  "factory_office__blinds_rain_window": {

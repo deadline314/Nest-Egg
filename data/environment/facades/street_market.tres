@@ -12,5 +12,6 @@ cap = PackedStringArray("res://art/environment/facades/street_market_cap0.png", 
 ground_height = 88.0
 body_height = 72.0
 cap_height = 24.0
-lights = {"street_market_g0": Vector3(30, 42, 1), "street_market_g3": Vector3(0, 42, 1.625), "street_market_g7": Vector3(0, 42, 1.625)}
+lights = {"street_market_g3": Vector3(0, 42, 1.625), "street_market_g7": Vector3(0, 42, 1.625)}
 light_color = Color(1, 0.68, 0.36, 1)
+barred = {"street_market_g0": Vector2(30, 30)}

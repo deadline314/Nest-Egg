@@ -7,5 +7,6 @@ script = ExtResource("1_prop")
 id = &"door_parts__shutter"
 display_name = "捲門門簾"
 texture = "res://art/environment/scene_props/door_parts/door_parts__shutter.png"
-size = Vector2(16, 48)
+size = Vector2(22, 62)
 category = &"scene"
+impacts = PackedStringArray("metal")

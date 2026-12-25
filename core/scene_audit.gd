@@ -421,14 +421,19 @@ static func _check_doors(data: LevelData, layout: LevelLayout, issues: Array[Dic
 	var walls: BackWallGeometry = null
 	for spawn in layout.spawns:
 		var portal := spawn["resource"] as PortalData
-		if portal == null or portal.style != "door":
+		if portal == null or portal.style == "road":
 			continue
 		if walls == null:
 			walls = BackWallGeometry.new()
 			walls.setup(layout, hash(data.id), data.environment)
 		var feet: Vector2 = spawn["position"]
 		var where := "%s %s" % [data.id, _cell_text(spawn["cell"])]
-		if not walls.covers(Rect2(feet.x - portal.width * 0.5, feet.y - portal.height, portal.width, portal.height)):
+		var drawn := Rect2(feet.x - portal.width * 0.5, feet.y - portal.height, portal.width, portal.height)
+		if not portal.is_locked_door() and walls.barred_doors.any(func(door: Rect2) -> bool: return door.intersects(drawn)):
+			_add(issues, ERROR, "door_barred", where, "出入口 %s 走得進去，後面的牆卻畫著一扇釘死的門：換一塊沒有門的一樓" % portal.id)
+		if portal.style != "door":
+			continue
+		if not walls.covers(drawn):
 			_add(issues, ERROR, "door_no_wall", where, "門 %s 後面沒有牆，看起來獨自立著：接到樓上，或改用畫了門的小屋（style hidden）" % portal.id)
 			continue
 		for x: float in [feet.x - portal.width * 0.5, feet.x + portal.width * 0.5 - 1.0]:
