@@ -296,7 +296,8 @@ func _draw_piece(canvas: CanvasItem, material: TerrainMaterialData, piece: Rect2
 		var dest := Rect2(piece.position.x, run.x, side_w, run.y - run.x)
 		canvas.draw_texture_rect_region(side_tex, dest, Rect2(0.0, dest.position.y * scale_factor, side_w * scale_factor, dest.size.y * scale_factor))
 	for run in _exposed_runs_y(piece, full, false):
-		var dest := Rect2(piece.end.x, run.x, -side_w, run.y - run.x)
+		# 寬度給負的只會左右翻，位置不會跟著移：從邊緣往內一條的寬度開始畫，才不會跑到牆外面（BG-161）。
+		var dest := Rect2(piece.end.x - side_w, run.x, -side_w, run.y - run.x)
 		canvas.draw_texture_rect_region(side_tex, dest, Rect2(0.0, run.x * scale_factor, side_w * scale_factor, (run.y - run.x) * scale_factor))
 
 

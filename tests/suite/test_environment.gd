@@ -13,6 +13,7 @@ func run() -> void:
 	_test_theme()
 	_test_platform_deck_structure()
 	_test_deck_looks()
+	_test_container_boxes()
 	_test_missing_texture()
 	_test_sky()
 	_test_backdrop_depth()
@@ -2574,6 +2575,27 @@ func _test_deck_looks() -> void:
 			if prop.kind == Terrain.PlatformDeck.SupportKind.POST and prop.end - prop.top <= look.stand_tiles * layout.tile_size:
 				check(not look.hides_opening(Rect2(prop.x - 5.0, prop.top, 10.0, prop.end - prop.top), walls) or not walls.covers(Rect2(prop.x - 2.0, prop.top, 4.0, 16.0)),
 						"the post at %d in %s does not stand in front of a door or a window" % [prop.x, id])
+
+
+## 貨櫃（BG-161）：任何長短都剛好拼滿、沒有一塊被拉長；同一張地圖的兩個同色貨櫃不一樣；太窄的不畫成貨櫃。
+func _test_container_boxes() -> void:
+	for size: Vector2 in [Vector2(96, 48), Vector2(64, 80), Vector2(48, 48), Vector2(64, 48), Vector2(48, 80), Vector2(96, 32)]:
+		var box := ContainerBox.create(Rect2(Vector2(32, 16), size), &"container_red", 0)
+		var other := ContainerBox.create(Rect2(Vector2(32, 16), size), &"container_red", 1)
+		check(box != null and other != null, "a %s container can be drawn" % size)
+		if box == null or other == null:
+			continue
+		var x := 0.0
+		var on_sheet := true
+		for column in box.columns():
+			check(is_equal_approx(column.x, x), "the parts of a %s container meet at %.1f" % [size, x])
+			on_sheet = on_sheet and column.y >= 0.0 and (column.y + column.z) * ContainerBox.PX <= box._paint.get_width()
+			x += column.z
+		check(is_equal_approx(x, size.x) and on_sheet, "the parts fill a %s container without stretching" % size)
+		check(box._flip != other._flip and box._color != other._color, "two containers on one map differ")
+		box.free()
+		other.free()
+	check(ContainerBox.create(Rect2(0, 0, 16, 288), &"container_rust", 0) == null, "a one-tile column stays plain sheet metal")
 
 
 ## 主光（BG-67）：資料壞掉時不加主光；遮住程度變化夠慢；兩個狀態看得出差別；光暈在角色後面、漫射在前面且不加亮；

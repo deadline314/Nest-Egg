@@ -322,6 +322,7 @@ func _build_entry() -> void:
 	terrain.has_ground_section = data.load_layout_value("ground_section") != null
 	terrain.build(_layout, data.environment, data.load_regions())
 	_spawn_ground_section()
+	_spawn_containers()
 	_world.add_child(_prop_grounding)
 	_prop_grounding.build_chunks(Rect2(Vector2.ZERO, _layout.pixel_size()))
 	if not _layout.ghost_rects.is_empty():
@@ -1129,6 +1130,20 @@ func _scripted_zones() -> Array[LightingZone]:
 		_lighting_zones_ready = true
 		_lighting_zones = ColorScript.apply_zones(data.id, data.lighting_zones)
 	return _lighting_zones
+
+
+## 貨櫃蓋在覆蓋區原本的鐵皮上面（BG-161）；畫不成貨櫃的（太窄、太高）維持鐵皮。
+func _spawn_containers() -> void:
+	var serial := 0
+	for region in data.load_regions():
+		var cells := Rect2i(int(region.get("x0", 0)), int(region.get("y0", 0)), 0, 0)
+		cells.end = Vector2i(int(region.get("x1", -1)) + 1, int(region.get("y1", -1)) + 1)
+		var box := ContainerBox.create(Rect2(cells.position * _layout.tile_size, cells.size * _layout.tile_size), StringName(str(region.get("material", ""))), serial)
+		if box == null:
+			continue
+		serial += 1
+		box.z_index = WorldLayers.TERRAIN
+		_world.add_child(box)
 
 
 func _spawn_ground_section() -> void:
