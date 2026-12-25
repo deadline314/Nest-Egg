@@ -221,10 +221,18 @@ func _test_staged_cut_short() -> void:
 ## 後面是牆：不演推車那段，只播最後一小段，車照平常停在旁邊。
 func _test_staged_without_room() -> void:
 	await open_level(10.0)
+	# 她朝哪邊由這裡決定，不看前面的套件留下的是滑鼠還是手把：鏡頭看她的前方，朝右時站在左邊的他在畫面外。
+	var last_direction := AimInput._last_stick_dir
+	AimInput.set_virtual_gamepad(level.player, true)
+	AimInput.restore_direction(Vector2.RIGHT)
+	await physics_frames(2)
 	level.camera.snap_to_target()
 	var foe := _meet(ESCORT, 5.0)
 	foe.entrance.spec["stage"]["sees"] = 0.0
-	check(await _wait_playing(foe, true, 90), "he still makes an entrance in front of a wall (%s)" % ("gone" if foe.entrance == null else "in view %s, free %s, at %s, she %s" % [foe.entrance._in_view(), foe.entrance._stage_free(), foe.global_position, level.player.global_position]))
+	check(not await _wait_playing(foe, true, 40) and foe.entrance != null, "he waits while he is out of the picture behind her")
+	AimInput.restore_direction(Vector2.LEFT)
+	check(await _wait_playing(foe, true, 90), "she turns round and he still makes an entrance in front of a wall (%s)" % ("gone" if foe.entrance == null else "in view %s, free %s, at %s, she %s facing %d" % [foe.entrance._in_view(), foe.entrance._stage_free(), foe.global_position, level.player.global_position, level.player.facing]))
+	AimInput.restore_direction(last_direction)
 	check(foe.entrance.time > 6.0 and _porter() == null, "only the end of it")
 	await physics_frames(5)
 	check(foe.get(&"cart") != null, "and his own cart stands next to him")
