@@ -103,7 +103,7 @@
 | AMB-0093 | 1.4 | oga_dark-ambiences／dark_ambiences/ambience-4.wav |  |  |
 | AMB-0094 | 3.4 | oga_dark-ambiences／dark_ambiences/ambience-5.wav |  |  |
 | AMB-0095 | 3.0 | oga_defect-motor-loop／fan_interval.wav |  | P-ENV-039 |
-| AMB-0096 | 20.1 | oga_dripping-water-loop／atmosbasement.mp3_.flac |  | P-ENV-135、P-AMB-008 |
+| AMB-0096 | 20.1 | oga_dripping-water-loop／atmosbasement.mp3_.flac |  | P-ENV-145、P-ENV-135、P-AMB-008 |
 | AMB-0097 | 0.5 | oga_electricity-game-sound-pack／crackleelectricityloop.wav | electric loop |  |
 | AMB-0098 | 1.0 | oga_electricity-game-sound-pack／shieldloop.wav | electric loop |  |
 | AMB-0099 | 4.9 | oga_electricity-game-sound-pack／snaploop.wav | electric loop |  |
@@ -3235,9 +3235,9 @@
 | MEC-0545 | 0.5 | oga_fantasy-sound-effects-tinysized-sfx／sfx-cc0/seax-unsheathe-01.wav |  |  |
 | MEC-0546 | 0.5 | oga_fantasy-sound-effects-tinysized-sfx／sfx-cc0/seax-unsheathe-02.wav |  |  |
 | MEC-0547 | 0.9 | oga_fantasy-sound-effects-tinysized-sfx／sfx-cc0/sheath-squeeze-01.wav |  |  |
-| MEC-0548 | 0.3 | oga_fantasy-sound-effects-tinysized-sfx／sfx-cc0/water-drop-01.wav |  |  |
-| MEC-0549 | 0.4 | oga_fantasy-sound-effects-tinysized-sfx／sfx-cc0/water-drop-02.wav |  |  |
-| MEC-0550 | 0.6 | oga_fantasy-sound-effects-tinysized-sfx／sfx-cc0/water-drop-03.wav |  |  |
+| MEC-0548 | 0.3 | oga_fantasy-sound-effects-tinysized-sfx／sfx-cc0/water-drop-01.wav |  | P-ENV-146 |
+| MEC-0549 | 0.4 | oga_fantasy-sound-effects-tinysized-sfx／sfx-cc0/water-drop-02.wav |  | P-ENV-146 |
+| MEC-0550 | 0.6 | oga_fantasy-sound-effects-tinysized-sfx／sfx-cc0/water-drop-03.wav |  | P-ENV-146 |
 | MEC-0551 | 1.6 | oga_fantasy-sound-effects-tinysized-sfx／sfx-cc0/water-pour-01.wav |  |  |
 | MEC-0552 | 2.3 | oga_fantasy-sound-effects-tinysized-sfx／sfx-cc0/water-vial-fill-01.wav |  |  |
 | MEC-0553 | 125.0 | oga_fantasy-weapons-and-apparel-sfx-library／preview.ogg |  |  |

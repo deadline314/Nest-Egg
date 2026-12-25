@@ -311,6 +311,9 @@ SFX = [
     ("yong_cell_out", "ENV", "阿勇：電池被拔出來", "拔掉他背後的電池那一刻，卡榫彈開帶火花", "ELC", ["MEC"], {"kw": ["spark", "click"], "dur": [0.05, 6.0]}),
     ("yong_cell_land", "ENV", "阿勇：電池掉在地上", "電池和鬆掉的裝甲片落在木地板上", "IMP", ["MEC"], {"kw": ["metal", "drop", "thud"], "dur": [0.05, 6.0]}),
     ("yong_knees", "ENV", "阿勇：膝蓋撞地", "電池拔掉以後，兩個膝蓋先後撞在木地板上", "IMP", ["MOV"], {"kw": ["thud", "wood", "body"], "dur": [0.05, 6.0]}),
+    # 第一章最後一晚的滴水（NE-685）
+    ("basement_drip", "ENV", "地下室的一滴水", "隔著鐵門從地下室傳上來，一滴播一次，停下來就代表水停了", "OTH", ["AMB"], {"kw": ["water", "drip", "drop"], "dur": [0.05, 6.0]}),
+    ("door_drip", "ENV", "門邊水窪的一滴", "地下室門邊的小水窪，畫面上滴一滴播一次", "OTH", ["AMB"], {"kw": ["water", "drip", "drop"], "dur": [0.05, 6.0]}),
     # 開場動畫（ST-89）
     ("film_fall", "ENV", "開場動畫：從雲上往下掉", "鏡 1，整段 12 秒，風聲換成雨聲", "AMB", ["MOV"], {"kw": ["wind", "rain"], "dur": [0.05, 6.0]}),
     ("film_wade_step", "ENV", "開場動畫：扛著人涉水", "鏡 4，每走一步播一次", "MOV", ["IMP"], {"kw": ["water", "splash", "footstep"], "dur": [0.05, 6.0]}),

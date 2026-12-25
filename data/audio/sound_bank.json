@@ -4488,6 +4488,28 @@
    ],
    "volume_db": 0.4,
    "note": "NE-651：裝甲沒了力氣，兩個膝蓋先後撞在木地板上"
+  },
+  "basement_drip": {
+   "files": [
+    "res://audio/sfx/basement_drip_01.ogg",
+    "res://audio/sfx/basement_drip_02.ogg",
+    "res://audio/sfx/basement_drip_03.ogg",
+    "res://audio/sfx/basement_drip_04.ogg",
+    "res://audio/sfx/basement_drip_05.ogg"
+   ],
+   "pack": "oga_dripping-water-loop",
+   "volume_db": -11.7,
+   "note": "NE-685：地下室的一滴水，隔著鐵門傳上來：悶，帶一點地下室的空間。一滴一播，由程式決定間隔與距離音量"
+  },
+  "door_drip": {
+   "files": [
+    "res://audio/sfx/door_drip_01.ogg",
+    "res://audio/sfx/door_drip_02.ogg",
+    "res://audio/sfx/door_drip_03.ogg"
+   ],
+   "pack": "oga_fantasy-sound-effects-tinysized-sfx",
+   "volume_db": -8.0,
+   "note": "NE-685：門邊小水窪的一滴：很輕、很近，沒有回音，對準畫面上的那一滴"
   }
  }
 }

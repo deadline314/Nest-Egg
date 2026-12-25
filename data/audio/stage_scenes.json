@@ -2645,6 +2645,22 @@
     "gap": 0.6
    },
    "tip": "依序：電池拔出來、落地、膝蓋撞地"
+  },
+  "basement_drip": {
+   "name": "地下室在滴水",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "basement_drip",
+     "basement_drip",
+     "basement_drip",
+     "door_drip",
+     "basement_drip"
+    ],
+    "gap": 1.4
+   },
+   "tip": "依序：地下室三滴、門邊一滴、地下室一滴"
   }
  },
  "slots": {
@@ -3746,6 +3762,12 @@
   ],
   "P-ENV-144": [
    "yong_cell_pulled"
+  ],
+  "P-ENV-145": [
+   "basement_drip"
+  ],
+  "P-ENV-146": [
+   "basement_drip"
   ]
  }
 }

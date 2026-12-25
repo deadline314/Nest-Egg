@@ -2927,6 +2927,11 @@
   ],
   "outputs": [
    "res://audio/sfx/amb_drip_01.ogg",
+   "res://audio/sfx/basement_drip_01.ogg",
+   "res://audio/sfx/basement_drip_02.ogg",
+   "res://audio/sfx/basement_drip_03.ogg",
+   "res://audio/sfx/basement_drip_04.ogg",
+   "res://audio/sfx/basement_drip_05.ogg",
    "res://audio/sfx/film_fall_01.ogg"
   ]
  },
@@ -3078,12 +3083,18 @@
    "sfx-cc0/metal-hammer-hit-02.wav",
    "sfx-cc0/plastic-bag-drop-02.wav",
    "sfx-cc0/plastic-bag-pickup-01.wav",
-   "sfx-cc0/plastic-bag-pickup-02.wav"
+   "sfx-cc0/plastic-bag-pickup-02.wav",
+   "sfx-cc0/water-drop-01.wav",
+   "sfx-cc0/water-drop-02.wav",
+   "sfx-cc0/water-drop-03.wav"
   ],
   "outputs": [
    "res://audio/sfx/brush_plastic_01.ogg",
    "res://audio/sfx/brush_plastic_02.ogg",
    "res://audio/sfx/brush_plastic_03.ogg",
+   "res://audio/sfx/door_drip_01.ogg",
+   "res://audio/sfx/door_drip_02.ogg",
+   "res://audio/sfx/door_drip_03.ogg",
    "res://audio/sfx/drawer_pull_01.ogg",
    "res://audio/sfx/drawer_pull_02.ogg",
    "res://audio/sfx/drawer_pull_03.ogg",

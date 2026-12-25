@@ -36845,6 +36845,156 @@
      "drive_db": 2
     }
    ]
+  },
+  "basement_drip": {
+   "category": "foley",
+   "volume_db": -11.7,
+   "note": "NE-685：地下室的一滴水，隔著鐵門傳上來：悶，帶一點地下室的空間。一滴一播，由程式決定間隔與距離音量",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_dripping-water-loop",
+       "file": "atmosbasement.mp3_.flac",
+       "mode": "raw",
+       "start": 1.555,
+       "fade_in_ms": 2,
+       "max_len": 0.64,
+       "fade_out_ms": 448,
+       "gain_db": 0,
+       "lowpass": 1700,
+       "highpass": 220,
+       "rate": 0.86
+      }
+     ]
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_dripping-water-loop",
+       "file": "atmosbasement.mp3_.flac",
+       "mode": "raw",
+       "start": 2.285,
+       "fade_in_ms": 2,
+       "max_len": 0.4,
+       "fade_out_ms": 280,
+       "gain_db": 0,
+       "lowpass": 1700,
+       "highpass": 220,
+       "rate": 0.92
+      }
+     ]
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_dripping-water-loop",
+       "file": "atmosbasement.mp3_.flac",
+       "mode": "raw",
+       "start": 5.545,
+       "fade_in_ms": 2,
+       "max_len": 0.7,
+       "fade_out_ms": 489,
+       "gain_db": 0,
+       "lowpass": 1700,
+       "highpass": 220,
+       "rate": 0.84
+      }
+     ]
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_dripping-water-loop",
+       "file": "atmosbasement.mp3_.flac",
+       "mode": "raw",
+       "start": 8.445,
+       "fade_in_ms": 2,
+       "max_len": 0.64,
+       "fade_out_ms": 448,
+       "gain_db": 0,
+       "lowpass": 1700,
+       "highpass": 220,
+       "rate": 0.88
+      }
+     ]
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_dripping-water-loop",
+       "file": "atmosbasement.mp3_.flac",
+       "mode": "raw",
+       "start": 19.03,
+       "fade_in_ms": 2,
+       "max_len": 0.43,
+       "fade_out_ms": 301,
+       "gain_db": 0,
+       "lowpass": 1700,
+       "highpass": 220,
+       "rate": 0.95
+      }
+     ]
+    }
+   ]
+  },
+  "door_drip": {
+   "category": "foley",
+   "volume_db": -8.0,
+   "note": "NE-685：門邊小水窪的一滴：很輕、很近，沒有回音，對準畫面上的那一滴",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_fantasy-sound-effects-tinysized-sfx",
+       "file": "sfx-cc0/water-drop-01.wav",
+       "mode": "raw",
+       "start": 0.012,
+       "fade_in_ms": 1,
+       "max_len": 0.15,
+       "fade_out_ms": 110,
+       "gain_db": 0,
+       "lowpass": 6500,
+       "highpass": 350,
+       "rate": 1.12
+      }
+     ]
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_fantasy-sound-effects-tinysized-sfx",
+       "file": "sfx-cc0/water-drop-02.wav",
+       "mode": "raw",
+       "start": 0.028,
+       "fade_in_ms": 1,
+       "max_len": 0.13,
+       "fade_out_ms": 95,
+       "gain_db": 0,
+       "lowpass": 6500,
+       "highpass": 350,
+       "rate": 1.2
+      }
+     ]
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_fantasy-sound-effects-tinysized-sfx",
+       "file": "sfx-cc0/water-drop-03.wav",
+       "mode": "raw",
+       "start": 0.03,
+       "fade_in_ms": 1,
+       "max_len": 0.12,
+       "fade_out_ms": 85,
+       "gain_db": 0,
+       "lowpass": 6500,
+       "highpass": 350,
+       "rate": 1.15
+      }
+     ]
+    }
+   ]
   }
  },
  "music": {
