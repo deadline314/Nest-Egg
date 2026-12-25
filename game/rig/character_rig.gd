@@ -1706,7 +1706,7 @@ func _build_pose_parts(skin: Dictionary) -> void:
 				tint = float(alternative["tint"])
 			var pending_item := {"slot": slot_name, "base": base_part, "texture": lit_texture, "glow": glow_texture,
 				"size": size, "pivot": pivot, "offset": offset, "rotation": rotation, "texture_scale": pose_texture_scale, "z": int(pose_z_value), "tint": tint,
-				"joint_edges": _joint_edges(texture_def)}
+				"joint_edges": _joint_edges(texture_def), "rigid": alternative.get("rigid", false) == true}
 			if is_mesh:
 				var mesh_data: Dictionary = {}
 				var mesh_error := _parse_pose_mesh(alternative["mesh"], size, mesh_data)
@@ -1746,7 +1746,8 @@ func _build_pose_parts(skin: Dictionary) -> void:
 					alternate = _make_body_mesh(StringName(_host_bone(base_part).name), String(slot_name), item["texture"], item["glow"], Vector2(item["size"]), item["pivot"],
 							Transform2D(float(item["rotation"]), Vector2.ONE * float(item["texture_scale"]), 0.0, item["offset"]), float(item["tint"]))
 				# 這個姿勢專用的大腿一樣要在膝蓋彎；髖部本來就照彎好的樣子畫，不再彎一次。
-				if alternate == null and str(_host_bone(base_part).name).begins_with("leg_") and is_zero_approx(float(item["rotation"])) and not force_rigid_limbs:
+				# rigid：膝蓋也照這個姿勢畫好了，連膝蓋都不再彎。
+				if alternate == null and not item["rigid"] and str(_host_bone(base_part).name).begins_with("leg_") and is_zero_approx(float(item["rotation"])) and not force_rigid_limbs:
 					alternate = _make_limb_mesh(StringName(_host_bone(base_part).name), item["texture"], item["glow"], Vector2(item["size"]), item["pivot"], item["offset"], float(item["tint"]), false, &"",
 							float(item["texture_scale"]), true, item["joint_edges"])
 					if alternate != null:

@@ -70,8 +70,28 @@ Rin's seated hip and thigh (`art_src/characters/rin_sit/`).
 character leaves NPC poses; a skin without that set keeps its base parts (`CharacterRig.has_pose_parts`). Player states (the rifle
 kneel) do not select pose sets yet. `tools/comfyui/rig_reference.gd` draws only the piece the rig selected.
 
+A pose drawn as a whole picture (someone who always sits, NE-566) uses three more forms: a list item may be
+`{"part": "hand", "picture": "hand_far", "slots": ["hand_back"]}` when the near and the far copy are drawn differently; `"rigid": true`
+on the pose keeps the drawn bend of knees and elbows (no joint mesh, no shared joint disc); and a picture may be larger than the base
+canvas. The cutter stops when a piece does not reach its own joint. Example: `art_src/characters/thorn_mother/02_seated/register.py`.
+
 ## Pose-local draw order
 
 An optional numeric integral `z` on an alternative entry defaults to its base slot's order. It is finite and bounded by the existing `WorldLayers.CHARACTER_MIN_Z..CHARACTER_MAX_Z` actor span; it cannot expand the actor group or change another character's layers. The whole set is rejected before construction if any entry is invalid. Clearing the pose restores the unchanged original base slot. Sprite and mesh alternatives use the same validation.
 
 The cutter accepts `pose_parts.<pose>.slot_z` keyed by logical slot, within that skin's existing source range. It clones aliased pose entries before applying overrides, preserving the source pose and inherited defaults. This permits a seated near trouser thigh to pass under its shirt without changing its standing order. It does not fix duplicate source ownership: Ali also needs a sit-specific pelvis without the standing trouser cap. See [Ali source and native evidence](../../pm/Nest-Egg/attachments/NE-218-ali-seated/README.md).
+
+## 坐、蹲、跪的屁股和大腿：整塊重畫（NE-661）
+
+大腿轉過約 60 度，站姿的大腿就沒有屁股、像一根管子；調權重、補洞、加圓蓋都救不回來。改成在角色自己的姿勢圖上，用遮罩只重畫骨盆和兩條大腿，再切回骨架。工具是 `tools/comfyui/pose_redraw.py`，參數寫在檔頭；每個姿勢的設定、草圖、定稿放在 `art_src/characters/<id>/poses/<姿勢>/`。
+
+1. 輸出姿勢：`rig_reference.tscn -- --skin=<id> --pose=kneel --zoom=20 --out=<資料夾>`（一次可以給好幾個角色、好幾個姿勢）。
+2. `pose_redraw.py base` 拼出沒有手臂的底圖；在 `redraw.json` 寫遮罩和草圖，`draw --seed -1` 先看草圖再排隊畫。
+3. 遮罩開到褲管底，不要停在小腿中間，布的明暗才接得上；護膝、腰帶、靴子放在 `keep` 或遮罩外面。
+4. 畫完放大看，小地方用 `retouch` 修，墨線太粗用 `thin` 收到和身上其他線一樣，接痕用 `draw --again` 再畫一次。
+5. `pieces` 沿墨線描輪廓。膝蓋兩件都留完整的圓；被前腿遮住的地方用 `under` 往裡長，換姿勢的途中才不會露空。
+6. `build_character.py` 的 textures 步驟結束前會自動重切；之後重做法線、匯入，看引擎裡的放大圖和塗黑輪廓。
+
+- 重畫的零件標 `"rigid": true`：膝蓋已經畫成彎的，執行時不再加彎曲網格；`"tint": 1`：遠側的暗度已經畫進去。
+- 跪著時膝蓋陷進地面，先量骨架再改角色的 `npc.body.kneel`（`knee_radius`、`toe_lift`），不要移動貼圖。
+- 每個人照自己的體型畫，不共用。檢查：`python tools/comfyui/test_pose_redraw.py`。

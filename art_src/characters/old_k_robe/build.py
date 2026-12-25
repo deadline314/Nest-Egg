@@ -22,8 +22,7 @@ from cut_layers import NOTE, part_transform, render_part  # noqa: E402
 
 OUT = ROOT / "art/characters/old_k_robe"
 SHARED = "../old_k/"            # 沒換的零件用老 K 原本的檔案
-COLLAR = 133                    # 以上只剩頭髮的毛邊
-CHIN, NECK_UNDERLAP = 200, 14
+NECK_WINDOW = (250, 60, 570, 380)  # neck.png 在立繪上的位置：重畫的脖子與領口（NE-661，neck.py）
 HEM = 896                       # 睡袍下襬
 ELBOW, CUFF_STRETCH = 425, 1.17  # 袖口拉長一點，蓋住手腕的切口
 OVERLAP = 12
@@ -89,16 +88,11 @@ def without_dark_patches(image: Image.Image, size: int) -> Image.Image:
     return Image.fromarray(data)
 
 
-def neck_under_head(torso: Image.Image, head: np.ndarray) -> Image.Image:
-    """脖子往頭的底下多長一截（照相鄰的膚色補），低頭時頭和衣領之間不露縫。"""
-    data = np.array(torso)
-    solid = (data[..., 3] > 200).astype("uint8")
-    rows = np.mgrid[0:data.shape[0], 0:data.shape[1]][0]
-    grown = cv2.dilate(solid, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (NECK_UNDERLAP * 2 + 1,) * 2)) > 0
-    fill = grown & (solid == 0) & cv2.dilate(head.astype("uint8"), np.ones((5, 5))).astype(bool) & (rows > COLLAR) & (rows < CHIN)
-    data[..., :3] = np.where(fill[..., None], cv2.inpaint(data[..., :3].copy(), (solid == 0).astype("uint8") * 255, 3, cv2.INPAINT_TELEA), data[..., :3])
-    data[fill, 3] = 255
-    return Image.fromarray(data)
+def with_neck(body: Image.Image) -> Image.Image:
+    """換上重畫的脖子與領口；脖子一路畫到頭髮底下，抬頭低頭都露得出完整的後頸。"""
+    out = body.copy()
+    out.paste(Image.open(HERE / "neck.png").convert("RGBA"), NECK_WINDOW[:2])
+    return keep(out, np.mgrid[0:body.height, 0:body.width][0] >= NECK_WINDOW[1])
 
 
 def seated_lap() -> tuple[Image.Image, list[float]]:
@@ -154,10 +148,9 @@ def main() -> None:
     body = Image.open(HERE / "body.png").convert("RGBA")
     sleeve, sleeve_joints = straight_sleeve(stretch_cuff(Image.open(HERE / "sleeve.png").convert("RGBA")), spec["joints"])
     y = np.mgrid[0:body.height, 0:body.width][0]
-    head = np.array(Image.open(refined / "head.png").convert("RGBA"))[..., 3] > 40
     pelvis = np.array(Image.open(refined / "pelvis.png").convert("RGBA"))[..., 3] > 40
     layers = {
-        "torso": neck_under_head(keep(body, (y >= COLLAR) & (y < 492) & ~head), head),
+        "torso": keep(with_neck(body), y < 492),
         "pelvis": keep(body, pelvis | ((y >= 472) & (y < 610))),
         "coat_tail": keep(body, (y >= 590) & (y < HEM)),
         "arm_upper": keep(sleeve, y < ELBOW + OVERLAP),

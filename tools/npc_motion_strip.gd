@@ -29,7 +29,7 @@ const SCRIPTS := {
 	"fall": {"length": 4.0, "step": 0.12, "from": 0.95, "segments": [[0.0, "idle"], [1.0, "pose:lie"]]},
 	"carry": {"length": 6.5, "step": 0.3, "from": 0.6, "segments": [[0.0, "pose:lie"], [1.0, "pose:carried"], [3.6, "pose:lie"]]},
 	"lift": {"length": 6.5, "step": 0.3, "from": 0.6, "segments": [[0.0, "squat"], [1.0, "pose:half_squat"], [3.6, "squat"]]},
-	"kneel_cycle": {"length": 6.0, "step": 0.25, "from": 0.6, "segments": [[0.0, "idle"], [1.0, "kneel"], [3.5, "idle"]]},
+	"kneel_cycle": {"length": 6.0, "step": 0.25, "from": 0.6, "segments": [[0.0, "idle"], [1.0, "pose:kneel"], [3.5, "idle"]]},
 	"kneel_both_cycle": {"length": 6.0, "step": 0.3, "from": 0.6, "segments": [[0.0, "idle"], [1.0, "pose:kneel_both"], [3.8, "idle"]]},
 	"low_kneel_lift": {"length": 8.0, "step": 0.35, "from": 0.6, "segments": [[0.0, "idle"], [1.0, "pose:low_kneel"], [3.0, "pose:half_squat"], [5.2, "pose:low_kneel"], [7.0, "idle"]]},
 }

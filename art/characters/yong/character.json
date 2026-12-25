@@ -64,7 +64,15 @@
         111.61
       ],
       "hip_fitted": true,
-      "joint_edges": [-3.96, -4.07, -4.12, -4.14, -4.16, -4.24, -4.11],
+      "joint_edges": [
+        -3.96,
+        -4.07,
+        -4.12,
+        -4.14,
+        -4.16,
+        -4.24,
+        -4.11
+      ],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "leg_lower": {
@@ -77,7 +85,15 @@
         82.31,
         12.03
       ],
-      "joint_edges": [-3.96, -4.07, -4.12, -4.14, -4.16, -4.24, -4.11],
+      "joint_edges": [
+        -3.96,
+        -4.07,
+        -4.12,
+        -4.14,
+        -4.16,
+        -4.24,
+        -4.11
+      ],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "foot": {
@@ -103,7 +119,15 @@
         74.29,
         69.06
       ],
-      "joint_edges": [3.26, 3.09, 3.09, 3.03, 2.96, 2.93, 2.72],
+      "joint_edges": [
+        3.26,
+        3.09,
+        3.09,
+        3.03,
+        2.96,
+        2.93,
+        2.72
+      ],
       "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "arm_lower": {
@@ -116,7 +140,15 @@
         74.29,
         58.16
       ],
-      "joint_edges": [3.26, 3.09, 3.09, 3.03, 2.96, 2.93, 2.72],
+      "joint_edges": [
+        3.26,
+        3.09,
+        3.09,
+        3.03,
+        2.96,
+        2.93,
+        2.72
+      ],
       "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "hand": {
@@ -166,6 +198,186 @@
         174.0
       ],
       "note": "由 art_src/characters/yong/build.py 從 head 改出"
+    },
+    "pelvis_kneel": {
+      "file": "parts/pelvis_kneel.png",
+      "size": [
+        302,
+        242
+      ],
+      "pivot": [
+        155.0,
+        130.0
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
+    },
+    "leg_back_upper_kneel": {
+      "file": "parts/leg_back_upper_kneel.png",
+      "size": [
+        185,
+        339
+      ],
+      "pivot": [
+        102.96,
+        29.61
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
+    },
+    "leg_back_lower_kneel": {
+      "file": "parts/leg_back_lower_kneel.png",
+      "size": [
+        151,
+        345
+      ],
+      "pivot": [
+        92.31,
+        68.03
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
+    },
+    "leg_front_upper_kneel": {
+      "file": "parts/leg_front_upper_kneel.png",
+      "size": [
+        173,
+        431
+      ],
+      "pivot": [
+        92.96,
+        124.61
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
+    },
+    "leg_front_lower_kneel": {
+      "file": "parts/leg_front_lower_kneel.png",
+      "size": [
+        141,
+        351
+      ],
+      "pivot": [
+        80.31,
+        67.03
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
+    },
+    "pelvis_sit": {
+      "file": "parts/pelvis_sit.png",
+      "size": [
+        302,
+        242
+      ],
+      "pivot": [
+        155.0,
+        130.0
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
+    },
+    "leg_back_upper_sit": {
+      "file": "parts/leg_back_upper_sit.png",
+      "size": [
+        151,
+        297
+      ],
+      "pivot": [
+        91.96,
+        21.61
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
+    },
+    "leg_back_lower_sit": {
+      "file": "parts/leg_back_lower_sit.png",
+      "size": [
+        148,
+        330
+      ],
+      "pivot": [
+        80.31,
+        33.03
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
+    },
+    "leg_front_upper_sit": {
+      "file": "parts/leg_front_upper_sit.png",
+      "size": [
+        184,
+        434
+      ],
+      "pivot": [
+        102.96,
+        128.61
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
+    },
+    "leg_front_lower_sit": {
+      "file": "parts/leg_front_lower_sit.png",
+      "size": [
+        138,
+        361
+      ],
+      "pivot": [
+        82.31,
+        73.03
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
+    },
+    "pelvis_crouch": {
+      "file": "parts/pelvis_crouch.png",
+      "size": [
+        302,
+        242
+      ],
+      "pivot": [
+        155.0,
+        130.0
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
+    },
+    "leg_back_upper_crouch": {
+      "file": "parts/leg_back_upper_crouch.png",
+      "size": [
+        140,
+        285
+      ],
+      "pivot": [
+        100.96,
+        17.61
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
+    },
+    "leg_back_lower_crouch": {
+      "file": "parts/leg_back_lower_crouch.png",
+      "size": [
+        117,
+        391
+      ],
+      "pivot": [
+        55.31,
+        75.03
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
+    },
+    "leg_front_upper_crouch": {
+      "file": "parts/leg_front_upper_crouch.png",
+      "size": [
+        200,
+        442
+      ],
+      "pivot": [
+        122.96,
+        126.61
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
+    },
+    "leg_front_lower_crouch": {
+      "file": "parts/leg_front_lower_crouch.png",
+      "size": [
+        134,
+        373
+      ],
+      "pivot": [
+        75.31,
+        72.03
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
     }
   },
   "parts": [
@@ -265,5 +477,136 @@
       "bone": "hand_front",
       "z": 10
     }
-  ]
+  ],
+  "pose_parts": {
+    "kneel": {
+      "switch": 0.85,
+      "parts": [
+        {
+          "slot": "pelvis",
+          "texture": "pelvis_kneel",
+          "bone": "hip"
+        },
+        {
+          "slot": "leg_back_upper",
+          "texture": "leg_back_upper_kneel",
+          "bone": "leg_back_upper",
+          "tint": 1.0,
+          "rigid": true
+        },
+        {
+          "slot": "leg_back_lower",
+          "texture": "leg_back_lower_kneel",
+          "bone": "leg_back_lower",
+          "tint": 1.0,
+          "rigid": true
+        },
+        {
+          "slot": "foot_back",
+          "texture": "foot",
+          "bone": "foot_back"
+        },
+        {
+          "slot": "leg_front_upper",
+          "texture": "leg_front_upper_kneel",
+          "bone": "leg_front_upper",
+          "tint": 1.0,
+          "rigid": true
+        },
+        {
+          "slot": "leg_front_lower",
+          "texture": "leg_front_lower_kneel",
+          "bone": "leg_front_lower",
+          "tint": 1.0,
+          "rigid": true
+        }
+      ]
+    },
+    "sit": {
+      "switch": 0.85,
+      "parts": [
+        {
+          "slot": "pelvis",
+          "texture": "pelvis_sit",
+          "bone": "hip"
+        },
+        {
+          "slot": "leg_back_upper",
+          "texture": "leg_back_upper_sit",
+          "bone": "leg_back_upper",
+          "tint": 1.0,
+          "rigid": true
+        },
+        {
+          "slot": "leg_back_lower",
+          "texture": "leg_back_lower_sit",
+          "bone": "leg_back_lower",
+          "tint": 1.0,
+          "rigid": true
+        },
+        {
+          "slot": "foot_back",
+          "texture": "foot",
+          "bone": "foot_back"
+        },
+        {
+          "slot": "leg_front_upper",
+          "texture": "leg_front_upper_sit",
+          "bone": "leg_front_upper",
+          "tint": 1.0,
+          "rigid": true
+        },
+        {
+          "slot": "leg_front_lower",
+          "texture": "leg_front_lower_sit",
+          "bone": "leg_front_lower",
+          "tint": 1.0,
+          "rigid": true
+        }
+      ]
+    },
+    "crouch": {
+      "switch": 0.85,
+      "parts": [
+        {
+          "slot": "pelvis",
+          "texture": "pelvis_crouch",
+          "bone": "hip"
+        },
+        {
+          "slot": "leg_back_upper",
+          "texture": "leg_back_upper_crouch",
+          "bone": "leg_back_upper",
+          "tint": 1.0,
+          "rigid": true
+        },
+        {
+          "slot": "leg_back_lower",
+          "texture": "leg_back_lower_crouch",
+          "bone": "leg_back_lower",
+          "tint": 1.0,
+          "rigid": true
+        },
+        {
+          "slot": "foot_back",
+          "texture": "foot",
+          "bone": "foot_back"
+        },
+        {
+          "slot": "leg_front_upper",
+          "texture": "leg_front_upper_crouch",
+          "bone": "leg_front_upper",
+          "tint": 1.0,
+          "rigid": true
+        },
+        {
+          "slot": "leg_front_lower",
+          "texture": "leg_front_lower_crouch",
+          "bone": "leg_front_lower",
+          "tint": 1.0,
+          "rigid": true
+        }
+      ]
+    }
+  }
 }

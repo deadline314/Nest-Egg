@@ -4,6 +4,8 @@ extends Node
 ## 輸出：body.png（不含裝甲）、armor.png（含裝甲），以及同名 .json：每個零件的貼圖、繪製順序、
 ##       與「零件貼圖像素 → 輸出圖像素」的仿射轉換（切零件時反轉回零件畫布用）。
 ## 後側手腳隱藏（前後共用同一張貼圖，只需要前側）。
+## --pose=npc_animations.json 裡的姿勢名稱：擺成那個姿勢、前後手腳都畫；加 --headless 只寫 json，不用顯示卡。
+## --skin 與 --pose 都可以用逗號列好幾個，輸出到 <out>/<角色>/<姿勢>/。
 
 ## 預設輸出尺寸與腳底位置；用 --zoom=倍率 放大時等比放大。
 const BASE_SIZE := Vector2i(832, 1216)
@@ -33,17 +35,26 @@ func _ready() -> void:
 			_zoom = maxf(1.0, float(arg.trim_prefix("--zoom=")))
 		elif arg.begins_with("--pose="):
 			_pose = arg.trim_prefix("--pose=")
-	if _pose not in ["reference", "stand", "sit", "crouch", "lean"]:
-		push_error("[rig_reference] unsupported pose: %s" % _pose)
-		get_tree().quit(1)
-		return
+	var poses: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://art/rigs/npc_animations.json"))["poses"]
 	if _out.is_empty():
 		push_error("[rig_reference] 需要 --out=資料夾")
 		get_tree().quit(1)
 		return
-	DirAccess.make_dir_recursive_absolute(_out)
-	await _render_pass("body", false)
-	await _render_pass("armor", true)
+	var skins := _skin.split(",", false)
+	var wanted := _pose.split(",", false)
+	var out := _out
+	for skin in skins:
+		for pose in wanted:
+			if pose != "reference" and not poses.has(pose):
+				push_error("[rig_reference] unsupported pose: %s" % pose)
+				get_tree().quit(1)
+				return
+			_skin = skin
+			_pose = pose
+			_out = out.path_join(skin).path_join(pose) if skins.size() * wanted.size() > 1 else out
+			DirAccess.make_dir_recursive_absolute(_out)
+			await _render_pass("body", false)
+			await _render_pass("armor", true)
 	get_tree().quit()
 
 
@@ -76,7 +87,7 @@ func _render_pass(pass_name: String, with_armor: bool) -> void:
 			rig.animate(1.0 / 60.0, input)
 		assert((rig.animator as NpcAnimator)._use_npc, "requested NPC pose must actually be active")
 	for bone_name in rig.bone_order():
-		if bone_name != &"hip":
+		if String(bone_name).ends_with("_lower") or String(bone_name).begins_with("foot_") or String(bone_name).begins_with("hand_"):  # 胸、頸、肩胛會跟著脊椎移動
 			assert(rig.bone(bone_name).position.distance_to(rig.rest(bone_name)) < 0.001, "pose reference cannot change bone lengths")
 	rig.refresh_limbs()
 	var sprites: Array[CanvasItem] = []
@@ -88,7 +99,7 @@ func _render_pass(pass_name: String, with_armor: bool) -> void:
 		for child in sprite.get_children():
 			if child is CanvasItem:
 				(child as CanvasItem).visible = false
-		var parent_name := str(sprite.get_parent().name)
+		var parent_name := str((sprite as RigBodyMesh).host.name if sprite is RigBodyMesh else sprite.get_parent().name)
 		var hidden := _pose == "reference" and HIDDEN_PREFIXES.any(func(p: String) -> bool: return sprite.name.begins_with(p) or parent_name.begins_with(p))
 		if sprite.name.begins_with("armor_") and not with_armor:
 			hidden = true
@@ -109,12 +120,13 @@ func _render_pass(pass_name: String, with_armor: bool) -> void:
 		sprite.visible = not hidden
 		if hidden:
 			continue
-		parts.append({"name": String(sprite.name), "tree_index": i, "z": sprite.z_index,
+		parts.append({"name": String(sprite.name), "tree_index": i, "z": sprite.z_index, "tint": sprite.self_modulate.r,
 				"bone": parent_name})
 	rig.refresh_limbs()
 	await get_tree().process_frame
 	await get_tree().process_frame
-	await RenderingServer.frame_post_draw
+	if DisplayServer.get_name() != "headless":
+		await RenderingServer.frame_post_draw
 	for part in parts:
 		var sprite := sprites[part["tree_index"]]
 		part.merge(geometry(sprite))
@@ -126,8 +138,8 @@ func _render_pass(pass_name: String, with_armor: bool) -> void:
 			"position": [bone.global_position.x, bone.global_position.y],
 			"rotation": bone.global_rotation, "rest": [rig.rest(bone_name).x, rig.rest(bone_name).y],
 			"xform": [xf.x.x, xf.x.y, xf.y.x, xf.y.y, xf.origin.x, xf.origin.y]})
-	var image := viewport.get_texture().get_image()
-	assert(image.save_png(_out.path_join(pass_name + ".png")) == OK)
+	if DisplayServer.get_name() != "headless":  # 無頭執行只寫 json（骨頭與零件的位置），pose_redraw.py 自己拼圖
+		assert(viewport.get_texture().get_image().save_png(_out.path_join(pass_name + ".png")) == OK)
 	var file := FileAccess.open(_out.path_join(pass_name + ".json"), FileAccess.WRITE)
 	assert(file != null)
 	file.store_string(JSON.stringify({"version": 2, "skin": _skin, "pose": _pose, "size": [viewport.size.x, viewport.size.y], "zoom": _zoom, "texture_scale": rig._texture_scale, "body_scale": rig.body_scale(), "bones": bones, "parts": parts}, "  "))
@@ -168,6 +180,6 @@ static func geometry(part: CanvasItem) -> Dictionary:
 
 func _collect(node: Node, out: Array[CanvasItem]) -> void:
 	for child in node.get_children():
-		if (child is Sprite2D or child is RigPartMesh) and child.get_parent() is Bone2D:
+		if (child is Sprite2D or child is RigPartMesh) and (child.get_parent() is Bone2D or child is RigBodyMesh):
 			out.append(child)
 		_collect(child, out)

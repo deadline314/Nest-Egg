@@ -222,6 +222,9 @@ class Build:
         from ink_back import ink_character  # the back behind the arm gets its outline
         for line in ink_character(self.char_dir, rig_path=self.rig):
             log(f"  joint {line}")
+        if any(self.work.glob("poses/*/redraw.json")):  # hip and thighs redrawn for one pose (sit, crouch, kneel)
+            from pose_redraw import cut_character
+            cut_character(self.id, self.work)
         outs = [self.char_dir / "character.json", self.rig, self.char_dir / "parts"]
         from check_parts import check_character  # the usual cutting mistakes (holes, detached fragments, empty glow layers), with their place
         for problem in check_character(self.id):

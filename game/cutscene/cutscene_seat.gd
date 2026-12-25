@@ -33,13 +33,26 @@ static func measure(actor: CutsceneActor, holder: Node2D) -> Dictionary:
 	if actor == null or actor.rig == null:
 		return {"ok": false}
 	# 骨盆可能有坐姿專用的零件（pelvis_sit）、外加的裝甲（armor_pelvis）或受損版本，取所有看得到、名稱含 pelvis 的零件裡最低的點。
+	# 重畫的坐姿把屁股畫在大腿那一片（Pose_sit__leg_*_upper，NE-661）：骨盆那一片蓋不到髖關節以下時，改量大腿片在髖關節後面的那一段。
+	var hip := actor.rig.bone(&"hip")
+	var joint := holder.to_local(hip.global_position) if hip != null else Vector2(NAN, NAN)
 	var contact := Vector2(0.0, -INF)
+	var seat := Vector2(0.0, -INF)
 	var parts: Variant = actor.rig.get("_parts")
 	for part: Variant in parts if parts is Array else []:
-		if part is Node2D and (part as Node2D).is_visible_in_tree() and String((part as Node2D).name).contains("pelvis"):
+		if not (part is Node2D and (part as Node2D).is_visible_in_tree()):
+			continue
+		var name := String((part as Node2D).name)
+		if name.contains("pelvis"):
 			for point in _visible_points(part as Node2D, holder):
 				if point.y > contact.y:
 					contact = point
+		elif name.begins_with("Pose_") and name.contains("__leg_") and name.ends_with("_upper"):
+			for point in _visible_points(part as Node2D, holder):
+				if point.y > seat.y and (point.x - joint.x) * actor.facing <= 0.0:
+					seat = point
+	if seat.y > contact.y and contact.y < joint.y:
+		contact = seat
 	if contact.y == -INF:
 		return {"ok": false}
 	# 臀部的後緣：骨盆零件在背對那一側最外面的點（有椅背的座位要靠到椅背）。
@@ -60,9 +73,7 @@ static func measure(actor: CutsceneActor, holder: Node2D) -> Dictionary:
 		var bone := actor.rig.bone(bone_name)
 		if bone != null:
 			bend = maxf(bend, absf(bone.rotation))
-	var hip := actor.rig.bone(&"hip")
-	var hip_x := holder.to_local(hip.global_position).x if hip != null else contact.x
-	return {"ok": true, "contact": contact, "rear_x": rear, "hip_x": hip_x, "facing": actor.facing, "sole_y": sole.y, "thigh_bend": bend, "scale": absf(actor.scale.y),
+	return {"ok": true, "contact": contact, "rear_x": rear, "hip_x": joint.x if is_finite(joint.x) else contact.x, "facing": actor.facing, "sole_y": sole.y, "thigh_bend": bend, "scale": absf(actor.scale.y),
 		"legs": leg_rects(actor, holder)}
 
 

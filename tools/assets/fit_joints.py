@@ -116,7 +116,7 @@ def pairs(character: dict, rig: dict) -> list[dict]:
         for group in character.get("pose_parts", {}).values():
             for item in group.get("parts", []):
                 if item.get("slot") in slots and item.get("bone") == bone and item["texture"] in character["textures"] \
-                        and item["texture"] != name and not item.get("rotation"):
+                        and item["texture"] != name and not item.get("rotation") and not item.get("rigid"):   # rigid: drawn bent, with its own knee
                     poses[item["texture"]] = (item.get("offset", [0, 0]), group.get("texture_scale", character["texture_scale"]))
         found[name] = {"upper": name, "lower": other, "poses": poses, "bone": bone, "joint": bones[child]["pos"], "offsets": (part.get("offset", [0, 0]), mate.get("offset", [0, 0]))}
     return list(found.values())

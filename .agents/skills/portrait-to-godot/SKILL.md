@@ -119,6 +119,7 @@ python tools/comfyui/gpu_lock.py -- <godot> --path . res://tools/rig_preview.tsc
   3. 規格寫 `"pose_parts": {"sit": {"parts": ["leg_upper", "leg_upper_dmg"]}, "crouch": {"same_as": "sit"}, "kneel": {"same_as": "sit", "slots": ["armor_thigh", "thigh_dmg"]}}`，重跑 `--from textures --to import`。`same_as` 沿用另一個姿勢的零件；`slots` 只換其中幾個位置（單膝跪只有前腿的髖是折起來的，後大腿維持站姿那一塊）。
   4. NPC 與過場演員換到那個姿勢、過渡過半時會自動換上（時間點可用那一組的 `"switch": 0～1` 調；離開時用 1 − switch。長外套這類專屬零件和站姿外觀幾乎一樣的，設 0.1：一彎腰就換、站直前才換回，NE-507）；動作資料有 `crouch.kneel` 的角色，蹲下（單膝跪）過半時換上 `kneel` 那一組。沒有那一組的角色不受影響。跪姿看 `rig_preview --closeup --crouch --weapon=rifle --zoom=5`（加 `--left`）。
   5. 坐著時被外套或手臂蓋住的髖部摺痕線，跪下時會露出來變成一小撮雜線：在對位腳本裡把零件內部的細深色線重畫掉（輪廓線不動）。看 `rig_preview --npc` 與 `npc_motion_strip --script=sit_cycle --zoom=3.4`（加 `--facing=-1` 看朝左）。
+- 坐、蹲、跪的屁股像方盒子、大腿像管子：不要調權重或補洞，用 `tools/comfyui/pose_redraw.py` 在角色自己的姿勢圖上重畫骨盆和兩條大腿再切回骨架；步驟在 `design/12-cast-redraw/POSE_PART_ATTACHMENTS.md` 最後一節（NE-661）。
 - 坐下時骨盆露出直線下緣：用 `caps` 處理。上層零件的圓盤較大並柔邊，下層較小、硬邊。（細節：character-art-pipeline「關節圓蓋 `parts.<名稱>.caps`」；球狀臀腿的驗收見 rig-animation「蹲姿臀腿輪廓（NE-222）」）
 - 肩、腕甩出去：支點沒在圖的轉動中心，量該高度的左右邊界取中心。
 - 無袖底層圖的袖窿露出膚色或暗塊：`refine.inpaint`。

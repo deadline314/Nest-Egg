@@ -980,7 +980,7 @@ _COLLECTION_WORK_TO_RIN = (_COLLECTION_WORK_CAST[0], replace(_COLLECTION_WORK_CA
 _LEDGER_CAST = (Cast("rin", 250, 1), Cast("yong", 440, -1), Cast("xiaowei", 490, -1))
 # S13 的演員圖層（最多 4 組）：凜 0（和救護員共用，兩人不會重疊）、阿勇 1、鷺 2、小薇 3（從鷺前面走過）。
 _S13_KEEP_CAST = (Cast("rin", 250, 1, layer=0), Cast("yong", 440, -1, layer=1, breath="tense"), Cast("xiaowei", 490, -1, layer=3))
-_S13_CUT_CAST = (Cast("rin", 250, -1, layer=0), Cast("yong", medic_transport_staging.YONG_CHAIR_X, 1, pose="sit", layer=1, seat_sag=0.407, breath="tense",
+_S13_CUT_CAST = (Cast("rin", 250, -1, layer=0), Cast("yong", medic_transport_staging.YONG_CHAIR_X, 1, pose="sit", layer=1, seat_sag=0.391, breath="tense",
                                               pose_reason=medic_transport_staging.REASONS["sit"][0],
                                               pose_support=medic_transport_staging.REASONS["sit"][1]),
                  Cast("xiaowei", 430, -1, layer=3))

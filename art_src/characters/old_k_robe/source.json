@@ -39,6 +39,16 @@
       "note": "以 seat_a 為底，補後面那個膝蓋上的布、腰帶下的接痕、布的前緣；採用",
       "seed": 6201,
       "prompt": "Edit image 1 inside the masked areas only. An old man sits on the floor with both knees drawn up under a plain pale straw-yellow cotton bathrobe. Behind the near knee a second rounded peak of the same robe cloth covers his far knee, a step darker, exactly along the outline already in the picture, with two or three soft folds pulling from its top down toward the lap. Just under the belt the cloth is one continuous piece: soft folds run from the belt down into the folds below, with no seam and no patch. The front edge of the near side is one clean dark brown outline against the trousers. Same pale yellow colour, hard-edged two-tone shading, same line weight and same anime cel-shaded style as the rest of the robe. Everything else unchanged. No hands, no feet, no trousers on the far knee, no lettering, no pattern. Transparent background."
+    },
+    {
+      "step": "neck",
+      "note": "NE-661：重畫脖子與領口。原本的後頸沒有輪廓、領口的切邊露出來。neck.py 畫草圖、重畫、手修；build.py 貼回 body.png",
+      "seed": 1,
+      "prompt": "Finish the rough sketch inside this picture of a man in a yellow bathrobe whose head is cut away. A sturdy older man's neck rises out of the middle of the shoulders: tanned skin with a clean dark outline down the nape and down the throat, one long neck muscle line, shadow on the front half. The robe's soft rolled collar wraps closely around the base of the neck like a ring, a little higher at the back, with a dark inside edge behind the nape and one fold line below the roll. Same yellow cloth, same brown ink outline and flat two-tone cel shading. The top of the neck is cut off flat. No head, no hair, no necklace, no shirt. Keep everything else unchanged.",
+      "outputs": {
+        "neck_s1_large.png": "975c2840ee9c651461e978256947d25c8b4a7bec6e0aa4a25311e43216438833",
+        "neck.png": "2fd47431538cd460f9b867d21a75f3889c2a784778208587c6235e3a400c766c"
+      }
     }
   ],
   "cleaned": "下襬缺口、雜點與脖子底下的空隙在輸出後用原圖鄰近顏色補上；脖子底層由 build.py 補；seated.png 只取腰帶以下的布，接痕、後面膝蓋的明暗由 build.py 處理",

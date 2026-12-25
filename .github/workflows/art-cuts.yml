@@ -40,6 +40,7 @@ jobs:
           python tools/comfyui/test_source_alpha.py
           python tools/comfyui/test_refine_fill.py
           python tools/comfyui/test_joint_caps.py
+          python tools/comfyui/test_pose_redraw.py
           python tools/comfyui/test_neck_trim.py
           python tools/comfyui/test_mask_delivery.py
           python tools/comfyui/test_point_mask_cache.py

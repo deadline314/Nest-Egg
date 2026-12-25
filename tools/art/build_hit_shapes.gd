@@ -46,7 +46,10 @@ static func textures() -> Dictionary:
 		if not enemy.rig_skin.is_empty():
 			var skin := RigLibrary.character(enemy.rig_skin)
 			var art: Dictionary = skin.get("textures", {})
-			for part: Dictionary in skin.get("parts", []) + (skin.get("broken", {}) as Dictionary).values():
+			var posed: Array = []  # 坐、蹲、跪專用的那幾片（NE-661）
+			for pose: Dictionary in (skin.get("pose_parts", {}) as Dictionary).values():
+				posed.append_array(pose.get("parts", []))
+			for part: Dictionary in skin.get("parts", []) + (skin.get("broken", {}) as Dictionary).values() + posed:
 				for key: String in ["texture", "grip_texture", "stump"]:
 					var entry: Dictionary = art.get(str(part.get(key, "")), {})
 					if not entry.is_empty():
