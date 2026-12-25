@@ -47,7 +47,7 @@ PROMPT = (
 MOODS = ROOT / "assets_src/pipeline/wall_moods.json"  # 每張地圖是什麼地方、什麼氣氛、髒在哪裡；沒寫的不能重畫，免得全部長成同一種鏽
 SKY = (24, 32, 48)
 GROUND = (30, 30, 34)
-DRIFT = 3.0  # 重畫後門窗最多可以移幾個貼圖像素（不到一個世界像素）
+DRIFT = 4.0  # 推回原位之後，任何一塊的門窗最多還能差幾個貼圖像素（一個世界像素）
 
 
 def load(folder: Path, name: str) -> np.ndarray:
@@ -188,11 +188,13 @@ def surround(rgba: np.ndarray) -> np.ndarray:
     return rgba[..., :3] * share + around * (1 - share)
 
 
+def lines(picture: np.ndarray) -> np.ndarray:
+    gray = cv2.cvtColor(picture.astype(np.uint8), cv2.COLOR_RGB2GRAY).astype(np.float32)
+    return cv2.GaussianBlur(np.hypot(cv2.Sobel(gray, cv2.CV_32F, 1, 0), cv2.Sobel(gray, cv2.CV_32F, 0, 1)), (0, 0), 1.5)
+
+
 def drift(before: np.ndarray, after: np.ndarray, area: np.ndarray) -> float:
     """線條最多移了多少（貼圖像素）：分成幾塊各量一次，取最大的。"""
-    def lines(picture: np.ndarray) -> np.ndarray:
-        gray = cv2.cvtColor(picture.astype(np.uint8), cv2.COLOR_RGB2GRAY).astype(np.float32)
-        return cv2.GaussianBlur(np.hypot(cv2.Sobel(gray, cv2.CV_32F, 1, 0), cv2.Sobel(gray, cv2.CV_32F, 0, 1)), (0, 0), 1.5)
     old, new, size, worst = lines(before), lines(after), 320, 0.0
     for y in range(0, before.shape[0] - size + 1, size // 2):
         for x in range(0, before.shape[1] - size + 1, size // 2):
@@ -205,6 +207,17 @@ def drift(before: np.ndarray, after: np.ndarray, area: np.ndarray) -> float:
     return worst
 
 
+def align(before: np.ndarray, after: np.ndarray, area: np.ndarray) -> np.ndarray:
+    """模型常把整張放大或挪動幾個像素：整張對一次位，推回原位。對不起來就原樣交回去，由 drift 決定要不要。"""
+    stop = (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 80, 1e-5)
+    try:
+        _, back = cv2.findTransformECC(lines(before), lines(after), np.eye(2, 3, dtype=np.float32), cv2.MOTION_AFFINE, stop, area.astype(np.uint8), 9)
+    except cv2.error:
+        return after
+    moved = cv2.warpAffine(after, back, after.shape[1::-1], flags=cv2.INTER_CUBIC | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
+    return moved if drift(before, moved, area) < drift(before, after, area) else after
+
+
 def repaint(prompt: str, name: str, work: Path, view: np.ndarray, mask: np.ndarray, seed: int) -> np.ndarray | None:
     """重畫 mask 白色的部分；門窗移位了就換種子再畫，三次都不行就不採用（回傳 None，那一格留著原圖）。"""
     from comfy_api import qwen
@@ -214,8 +227,10 @@ def repaint(prompt: str, name: str, work: Path, view: np.ndarray, mask: np.ndarr
     for turn in range(3):
         result = qwen(prompt, images=[work / f"{name}_in.png"], mask=work / f"{name}_mask.png", resolution=0, seed=seed + turn, steps=25, prefix=f"{name}_s{seed + turn}")
         new = np.asarray(Image.open(result[0]).convert("RGB"))
+        first = drift(view, new, mask > 0)
+        new = align(view, new, mask > 0)
         moved = drift(view, new, mask > 0)
-        print(f"{name} 種子 {seed + turn}：最多移位 {moved:.1f} 像素", flush=True)
+        print(f"{name} 種子 {seed + turn}：最多移位 {first:.1f} 像素，推回之後 {moved:.1f}", flush=True)
         if moved <= DRIFT:
             return new
     print(f"{name}：三個種子都移位，沒有採用，留著原圖（圖在 OUT_DIR）", flush=True)
