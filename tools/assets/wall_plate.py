@@ -446,10 +446,13 @@ def match_props(folder: Path, level: str) -> int:
     out.mkdir(parents=True, exist_ok=True)
     for old in out.glob("*.png"):
         old.unlink()
+    register = json.loads((ROOT / "assets_src/pipeline/text_review.json").read_text(encoding="utf-8"))["images"]
     for prop in {p["texture"]: p for p in layout["props"] if p["texture"].endswith(".png") and p["rect"][3] >= 8}.values():
         name = prop["texture"].rsplit("/", 1)[-1]
-        art, relief, _, _ = placed({**prop, "flip": False}, layout["px"])
-        Image.fromarray(bleed(match_wall(art, bright, layout["px"], zlib.crc32(name.encode())))).save(out / name)
+        lettered = register.get(prop["texture"].removeprefix("res://"), {}).get("verdict") == "ok"  # 上面有要讀的字，縮成和牆一樣密會糊掉
+        px = layout["px"] * (2 if lettered else 1)
+        art, relief, _, _ = placed({**prop, "flip": False}, px)
+        Image.fromarray(bleed(match_wall(art, bright, px, zlib.crc32(name.encode())))).save(out / name)
         if relief is not None:
             Image.fromarray(relief).save(out / name.replace(".png", "_n.png"))
     print(f"{level}: 牆最亮 {bright:.0f}，調好 {len(list(out.glob('*.png')))} 張擺設圖")
