@@ -48,5 +48,50 @@
   "place": "interior wall deep inside a warehouse, horizontal corrugated steel in warm grey between dark steel posts",
   "style": "Silent, guarded, very tall cyberpunk storage hall",
   "wear": "Cleaner than the rest of the warehouse: long faint drips from the roof, dust settled on the ribs high up, oil stains near the floor; hardly any rust; wide calm stretches, no repeated pattern."
+ },
+ "ch2_ali_home": {
+  "place": "interior back wall of a small kitchen, pale rose brick between dark steel posts",
+  "style": "Small, poor but loved cyberpunk home kitchen",
+  "wear": "Whitewash worn thin over the brick, a warm cooking haze high up, a scrubbed clean band at hand height, a few bricks repointed by an amateur; dry and clean, no rust, no moss, no cracks, no repeated pattern."
+ },
+ "ch2_harbor_street": {
+  "place": "row of teal, brown and grey house fronts with far apartment blocks behind a red brick parapet",
+  "style": "Overcast daytime in a wet cyberpunk harbour street",
+  "wear": "Rain streaks under every ledge and a damp foot that runs on from house to house; rust only below pipes and letter boxes; the far blocks are hazier and plainer than the near houses."
+ },
+ "ch2_ledger_front": {
+  "place": "interior back wall of an upstairs corridor, dark brown-red brick between dark steel posts",
+  "style": "Hushed cyberpunk back corridor outside a loan office",
+  "wear": "Paint and hand grease rubbed smooth at shoulder height, paler squares where notices were taken down, soot around the lamps; dry, no rust, no moss, wide calm stretches, no repeated pattern."
+ },
+ "ch2_ledger_office": {
+  "place": "interior back wall of a high office, dark brown-red brick between dark steel posts",
+  "style": "Heavy, smoke-stained cyberpunk loan office",
+  "wear": "Old tobacco haze deepening towards the ceiling, a few chipped bricks and scrape marks from heavy machines low on the wall; dry, no moss, wide calm stretches, no repeated pattern."
+ },
+ "ch2_loading": {
+  "place": "row of depot fronts, yard walls and roller doors that ends in an indoor bay of warm grey corrugated steel",
+  "style": "Working cyberpunk loading yard behind a market",
+  "wear": "Tyre rubber, forklift scrapes and grease low on the walls, water runs under the gutters, dents around the doors; rust stays at hinges and broken edges; the indoor bay is drier and plainer than the yard."
+ },
+ "ch2_lounge_front": {
+  "place": "concrete dock building beside a tall smooth wall of dark grey panels",
+  "style": "Sober, well-kept cyberpunk clinic entrance",
+  "wear": "The dark panels are clean with only fine water marks below the joints; the concrete building next to them is stained by rain; the change between the two is soft; no moss."
+ },
+ "ch2_market_gate": {
+  "place": "row of market stalls with striped awnings between green plaster and red brick houses",
+  "style": "Lived-in cyberpunk street market where people wipe their counters every day",
+  "wear": "Stalls are clean, their awnings patched and faded a little differently each; splashes and wet marks near the ground; soot above the cooking stalls; old plaster only on the houses in between; stalls of the same kind do not look like copies of each other."
+ },
+ "ch2_market": {
+  "place": "long row of market stalls with striped awnings between green plaster houses and one tall blue house",
+  "style": "Lived-in, crowded cyberpunk covered market where people work every day",
+  "wear": "Stalls are clean and cared for, awnings patched and faded a little differently each; wet floor splashes at the foot, soot above the cooking stalls; stalls of the same kind do not look like copies of each other; the houses in between are older and damper."
+ },
+ "ch2_rooftop": {
+  "place": "red brick rooftop walls with grey and red apartment blocks behind",
+  "style": "Airy, quiet cyberpunk rooftop tea garden by day",
+  "wear": "Rain-washed brick, pale lime runs under the copings, tar patches at the foot; the far blocks are hazier and plainer than the near brick; no rust streaks, no vines."
  }
 }
