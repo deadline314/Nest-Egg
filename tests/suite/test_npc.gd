@@ -43,6 +43,7 @@ func run() -> void:
 	_test_reaction_selection()
 	await _test_awareness()
 	await preload("res://tests/helpers/plaza_queue_checks.gd").run(self)
+	await preload("res://tests/helpers/walk_companion_checks.gd").run(self)
 	_remove_test_scenes()
 	Story.auto_skip = true
 

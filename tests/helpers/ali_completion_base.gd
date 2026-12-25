@@ -95,11 +95,10 @@ func _drive() -> void:
 			player._advance_requested = true
 		elif Story._layer.is_cinematic_active():
 			Story._layer.advance()
-		if not faulted and not _actor()._talking and GameState.has_flag(&"ch1_met_ali") and not started_evening:
-			_check(_actor().talk_count == 1, "first genuine original meeting settles once before starting the evening encounter")
+		if not faulted and GameState.has_flag(&"ch1_met_ali") and not started_evening:
+			_check(_actor()._talking, "the first meeting goes straight on to the evening talk without another press")
 			_check(Progression.credits == 235, "original reception does not charge the unpaid 200 order")
 			started_evening = true
-			_actor()._talk()
 		await _frames(1)
 	_check(false, "authored encounter reaches its refused boundary within bounded time")
 

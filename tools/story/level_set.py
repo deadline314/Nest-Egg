@@ -12,7 +12,7 @@ from pathlib import Path
 from stage_model import ROOT, _res_path, prop_art, prop_layer, prop_size
 
 TILE = 16
-HUNG = {"wall": "釘在牆上", "ceiling": "吊在天花板上"}
+HUNG = {"wall": "釘在牆上", "ceiling": "吊在天花板上", "hang_prop": "掛在擺設底下"}
 PLATE_WIDTH = 1536.0     # 舞台裡照片的登記寬度（同場景立繪）
 
 

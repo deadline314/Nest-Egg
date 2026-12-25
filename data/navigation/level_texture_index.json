@@ -102,7 +102,7 @@
 		"res://data/levels/ch1_lounge.tres": {
 			"layout": "res://data/levels/ch1_lounge_map.json",
 			"level_sha256": "72f909b440249370b710b881526a87e46f163944f2867ad564dfc11c0bd0a78e",
-			"layout_sha256": "f9084b3cb329e38dc544399e5f3ece3744376ce9b5874dbd91eb8530328fe3a3",
+			"layout_sha256": "50984add29f9e6f1d6f64558a709c3f1dbfcecdb48c208bf311365f1fe4f70a4",
 			"paths": {
 				"res://art/environment/scene_props/revival_lounge/revival_lounge__booth_sofa.png": true,
 				"res://art/environment/scene_props/revival_lounge/revival_lounge__booth_sofa_n.png": false,
@@ -649,8 +649,8 @@
 		},
 		"res://data/levels/ch1_stall.tres": {
 			"layout": "res://data/levels/ch1_stall_map.json",
-			"level_sha256": "9ee19822d705a383c8dd02cc07a07ba2dc72e1b3ff0556b5c35a48e55961fa11",
-			"layout_sha256": "3bc38bcab3f1ec4af51a37e65b26873a6e5200e1a3f48741322e88107b3bb9e6",
+			"level_sha256": "1cb19b1945bc4fd926dff23349f85876a00b8c14555ebffe6b4b0a79b64f04a7",
+			"layout_sha256": "a36881f259177d0e7aa5b2bcc2f542ad7c4b9038a9aa3b210cd9c67374bfb3b4",
 			"paths": {
 				"res://art/environment/scene_props/common/common__chipped_bowl.png": true,
 				"res://art/environment/scene_props/common/common__chipped_bowl_n.png": false,

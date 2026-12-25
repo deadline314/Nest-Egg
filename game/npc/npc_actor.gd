@@ -205,7 +205,7 @@ func _apply_presence(animate: bool) -> void:
 		_start_entering()
 		return
 	_finish_entering()
-	_set_reachable(_present)
+	_set_reachable(_present and not occupied)
 	if not animate or walks or not is_inside_tree():
 		visible = _present
 		modulate.a = 1.0
@@ -292,6 +292,11 @@ func _step_stroll(delta: float) -> void:
 		halt()
 
 
+## 用走的最快多快；再快就變成小跑。
+func walk_speed() -> float:
+	return _actor.walk_speed() if _actor != null else INF
+
+
 ## 現在朝哪邊（-1 左、1 右）。
 func looks() -> int:
 	return _actor.facing if _actor != null else data.facing
@@ -359,6 +364,19 @@ func act(gesture: StringName, loop: StringName = &"") -> void:
 		_actor.release_gesture()
 	else:
 		_actor.play_gesture(gesture, true)
+
+
+## 放下手邊的事，自然站著（跟人走路的時候）。
+func stand_easy() -> void:
+	if _actor != null:
+		_actor.set_loop(&"")
+		_actor.release_gesture()
+
+
+## 穿上或拿掉身上的一件東西（例如下班脫圍裙）；沒有這塊零件就不動。
+func show_part(part_name: StringName, on: bool) -> void:
+	if _actor != null and _actor.rig != null:
+		_actor.rig.show_part(part_name, on)
 
 
 func is_strolling() -> bool:
@@ -669,7 +687,12 @@ func _talk() -> bool:
 	if talk.resume_scene != &"" and Story.cancels_on_skip(talk.resume_scene) and Story.scene_available(talk.resume_scene) \
 			and can_resume_presentation(talk.resume_scene, index):
 		return await _present_talk(index, talk.resume_scene, false)
-	return await _present_talk(index, talk.scene, talk.once)
+	var flag := data.keep_talking_flag
+	var waiting := flag != &"" and not GameState.has_flag(flag)
+	var completed := await _present_talk(index, talk.scene, talk.once)
+	if completed and waiting and GameState.has_flag(flag) and is_inside_tree():
+		_talk.call_deferred()   # 這一刻結果還在存，馬上開口會被擋掉；同一格的最後再接，畫面不會跳回店裡
+	return completed
 
 
 func _present_talk(index: int, scene: StringName, once: bool) -> bool:
@@ -838,9 +861,9 @@ var _marks_shown := true
 
 
 ## 頭上的記號只在主角走近時畫、戰鬥中不畫（精簡模式，NE-510）：遠處的泡泡與菱形只是雜訊，走近才需要知道能互動。
-## 人正在走、主角推著車騰不出手、或地圖上的字幕還在說話時也不畫。
+## 人正在走或在忙別的事（不能搭話）、主角推著車騰不出手、或地圖上的字幕還在說話時也不畫。
 func _marks_visible() -> bool:
-	if _entering != 0.0 or is_strolling() or Story.framing.scope_count() > 0 or (data.kind == NpcData.Kind.PERSON and Story.bubbles_showing()):
+	if _entering != 0.0 or occupied or is_strolling() or Story.framing.scope_count() > 0 or (data.kind == NpcData.Kind.PERSON and Story.bubbles_showing()):
 		return false
 	var player := get_tree().get_first_node_in_group(&"player") as Node2D
 	if player is Player and (player as Player).pushing_cart:

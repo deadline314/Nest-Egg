@@ -14,7 +14,7 @@ SCENE_ART = "res://art/environment/scenes/%s.webp"
 PROP_ART = "res://art/environment/scene_props/%s/%s.png"
 PROP_DATA = ROOT / "data/environment/scene_props"
 STAGE_DATA = ROOT / "data/cutscene/stages"
-_SIZE = re.compile(r"size\s*=\s*Vector2\(\s*([-\d.]+)\s*,\s*([-\d.]+)\s*\)")
+_SIZE = re.compile(r"^size\s*=\s*Vector2\(\s*([-\d.]+)\s*,\s*([-\d.]+)\s*\)", re.M)   # 行首：不要抓到 steam_wisp_size
 
 
 def _res_path(path: str) -> Path:

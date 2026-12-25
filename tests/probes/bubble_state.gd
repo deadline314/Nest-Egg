@@ -1,5 +1,5 @@
 extends "res://tests/probes/supper_completion.gd"
-const GREETING := &"ch1_b_stall"
+const GREETING := &"ch1_b_walk_answer_ordered"
 
 func _capture(name: String) -> void:
 	if name != "accepted":

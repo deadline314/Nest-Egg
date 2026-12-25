@@ -99,6 +99,7 @@ func _shoot(id: String, entry: Dictionary) -> void:
 	if image.save_webp(ProjectSettings.globalize_path(entry["path"]), true, WEBP_QUALITY) != OK:
 		failures += 1
 		push_error("[StagePlate] 存不了 %s" % entry["path"])
+	image.save_png(out_dir.path_join(id + ".png"))   # 在遠端拍的時候，結果只會帶回輸出資料夾：拿這張轉 webp、照紀錄填 source
 	entry["source"] = StagePlates.fingerprint(data)
 	print("STAGE_PLATE %s %s %s" % [id, image.get_size(), entry["source"]])
 	await finish()

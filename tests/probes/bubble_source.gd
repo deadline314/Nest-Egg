@@ -11,7 +11,7 @@ func _exit() -> void:
 	for entry: Dictionary in host._queue:
 		if entry["id"] == &"ch1_b_lounge":
 			queued.append(entry["line"].duplicate(true))
-	_check(GameState.has_flag(&"ch1_lounge_evening_done") and not _actor().is_present(), "real original closing has actually retired the authored lounge speaker")
+	_check(GameState.has_flag(&"ch1_lounge_evening_done") and _actor().is_present() == (not GameState.has_flag(&"ch1_ali_walked_out")), "after the real original closing the lounge speaker stays until she has walked out")
 	_check(active.is_empty() and queued.is_empty(), "departed lounge Ali cannot retain or queue the original invitation greeting")
 	_check(not Story.scene_available(&"ch1_b_lounge"), "departed Ali greeting is no longer eligible on a later room entry")
 	_check(not Story.play(&"ch1_b_lounge", false), "departed greeting cannot return through a radio fallback")

@@ -90,8 +90,8 @@ EXTRA_DERIVED = {
     "ch2_previous_job_settled": {"receipt": "ch1.commission.settled", "status": "recorded"},
 }
 # 真實世界事件的旗標由產生它的資料寫入：關卡的機關頻道（tools/level/build_ch1.py 的 STORY channels_done／channels_cleared）
-# 與物品的 acquire_flag（ch1_data_disk → ledger_disk_obtained）。這裡只登記預設值。
-WORLD_FLAGS = ("ch1_street_route_open", "watchdog_defeated", "ch1_flood_gate_open", "ledger_disk_obtained")
+# 與物品的 acquire_flag（ch1_data_disk → ledger_disk_obtained），一起走路的人走出門時也寫一個（地圖的 walk_along）。這裡只登記預設值。
+WORLD_FLAGS = ("ch1_street_route_open", "watchdog_defeated", "ch1_flood_gate_open", "ledger_disk_obtained", "ch1_ali_walked_out")
 # 章節資訊：章末卡的下一步提示，與結算畫面說明這一版收錄到哪裡（進度已保存，不偽裝成已有第二章）。
 CHAPTER_EXTRA = {
     "teaser": "老K說要下樓看漏水。水聲停了很久，他還沒上來。",
@@ -126,7 +126,7 @@ UNPUBLISHED_QUESTS = {"ch1_next_morning", "sq6_ch1_cloth"}
 QUEST_LOCATIONS = {
     "dinner": ("pawnshop", 82, 19), "brief": ("rooftop", 54, 49), "street_clear": ("street", 167, 36),
     "watchdog": ("warehouse", 58, 48), "flood": ("warehouse", 123, 54), "disk_pickup": ("vault", 40, 28),
-    "cabinet": ("handoff", 18, 19), "ali_lounge": ("lounge", 30, 19), "ali_stall": ("stall", 21, 19),
+    "cabinet": ("handoff", 18, 19), "ali_lounge": ("lounge", 30, 19), "ali_stall": ("stall", 20, 19),
     "home": ("pawnshop_dawn", 74, 19), "voice": ("booth_alley", 29, 19),
     "label_watch": ("pawnshop", 34, 19), "label_guitar": ("pawnshop", 48, 19),
     "label_raincoat": ("pawnshop", 36, 19), "label_fare": ("pawnshop", 38, 19),
@@ -473,7 +473,7 @@ STAGED_TALKS = {
     },
     "lounge": {
         # 鏡頭 1.3（ST-10）：演員縮放從 2.4 改成照吧台量的 2.0，鏡頭推近讓人在畫面上一樣大。
-        "stage": "ch1_revival_lounge", "camera": (252, 226, 1.3),
+        "stage": "ch1_revival_lounge", "camera": (252, 218, 1.3),
         # NE-500：凜坐在吧台凳上（劇本 C1-12「凜走進來，坐下」），阿梨站在吧台邊、面向她；湯碗、湯鍋與杯子都在兩人之間的檯面上。
         "cast": (("ali", "ali", 316, -1), ("rin", "rin", 247, 1)),
         "scenes": LOUNGE_SCENES,
@@ -481,12 +481,13 @@ STAGED_TALKS = {
         "seated": {"from": LOUNGE_SCENES, "x": 247, "seat_y": 203, "feet_y": 249,
                    "seat_sag": 0.224,  # seat_contact_scan --solve（腳踩 y=249）
                    "reason": "深夜在阿梨的店裡歇腳，坐在吧台凳上和她說話。",
-                   "support": "復原館第四張吧台凳座面：舞台 x=232～257、y=203（舞台 furniture 的 bar_stool_4）；腳踩在凳子底座那一層的地面。"},
+                   "support": "復原館中間那張吧台凳座面：舞台 x=231～259、y=203（舞台 furniture 的 bar_stool_3）；腳踩在凳子底座那一層的地面。"},
     },
     "stall": {
         "stage": "ch1_dawn_noodle_stall", "camera": (360, 262, 1.3),
-        # NE-500：阿梨原本站在 425，頭剛好在攤車燈籠的光暈前面，像頂著光圈；往右站開。
-        "cast": (("ali", "ali", 446, -1), ("rin", "rin", 270, 1)),
+        # 阿梨站在攤車前面，和地圖上走到的位置一樣（NE-687）。
+        "off": {"ali": ("apron",)},   # 走出店門就脫了圍裙
+        "cast": (("ali", "ali", 466, -1), ("rin", "rin", 270, 1)),
         "scenes": ("ch1_t_supper_choice_ordered", "ch1_t_supper_choice_none", "ch1_t_supper_leave_options",
                    "ch1_t_supper_pay", "ch1_t_supper_paid_goodbye", "ch1_t_supper_insufficient", "ch1_t_supper_tab_confirm",
                    "ch1_t_supper_tab", "ch1_t_supper_tab_goodbye", "ch1_t_supper_leave_none", "ch1_t_supper_return",
@@ -496,14 +497,14 @@ STAGED_TALKS = {
         "actions": {
             "ch1_t_supper_pay": (("move", "rin", 392, 1.6), ("sfx", "pickup"), ("wait", 0.4), ("move", "rin", 270, 1.6), ("face", "rin", 1)),
             "ch1_t_supper_tab": (("move", "rin", 392, 1.6), ("sfx", "pickup"), ("wait", 0.4), ("move", "rin", 270, 1.6), ("face", "rin", 1)),
-            "ch1_t_supper_stay_host": (("move", "ali", 366, 0.9), ("sfx", "pickup"), ("wait", 0.3), ("move", "ali", 446, 0.9), ("face", "ali", -1)),
-            "ch1_t_supper_stay_host_none": (("move", "ali", 366, 0.9), ("sfx", "pickup"), ("wait", 0.3), ("move", "ali", 446, 0.9), ("face", "ali", -1)),
+            "ch1_t_supper_stay_host": (("move", "ali", 366, 0.9), ("sfx", "pickup"), ("wait", 0.3), ("move", "ali", 466, 0.9), ("face", "ali", -1)),
+            "ch1_t_supper_stay_host_none": (("move", "ali", 366, 0.9), ("sfx", "pickup"), ("wait", 0.3), ("move", "ali", 466, 0.9), ("face", "ali", -1)),
         },
         # Same measured bench and table geometry as the stage builder.
         "seated": {"from": ("ch1_t_supper_stay_meal", "ch1_t_supper_stay_address"), "x": meal_staging.RIN_X, "seat_y": meal_staging.SEAT_Y,
                    "seat_sag": 0.642,  # NE-530：臀部落在長凳座面上（seat_contact_scan --solve 量測）
-                   "reason": "留下來吃阿梨請的麵，坐在攤前的長凳上。",
-                   "support": f"麵攤長凳座面：舞台 x={meal_staging.BENCH_X}～{meal_staging.BENCH_X + meal_staging.BENCH_WIDTH}、y={meal_staging.SEAT_Y}（舞台 furniture 的 stool）；腳底由 sit_y 量測。"},
+                   "reason": "留下來吃阿梨請的麵，坐在攤前的塑膠凳上。",
+                   "support": f"麵攤塑膠凳座面：舞台 x={meal_staging.BENCH_X}～{meal_staging.BENCH_X + meal_staging.BENCH_WIDTH}、y={meal_staging.SEAT_Y}（舞台 furniture 的 stool）；腳底由 sit_y 量測。"},
     },
 }
 # 圖鑑裡可以重看的過場（ST-16）與它們的名稱；看過才會出現，重看不改進度（Story.replay）。
@@ -594,6 +595,8 @@ def _stage_talks(scenes):
                         cast[-1]["ground"] = feet  # 接地陰影與站起來落回的地面：凳子底座那一層
                 else:
                     cast.append(legacy.actor(actor_id, kind, ax, floor, facing, scale=scale, speaker=actor_id))
+                if actor_id in spec.get("off", {}):
+                    cast[-1]["off"] = list(spec["off"][actor_id])
             # 動作接在台詞之後、選擇之前：先把話說完再遞東西，做完回到原位，接續的段落站位一致。
             actions = _stage_actions(spec.get("actions", {}).get(ident, ()), floor)
             choice_at = next((i for i, step in enumerate(body) if step.get("do") == "choice"), len(body))

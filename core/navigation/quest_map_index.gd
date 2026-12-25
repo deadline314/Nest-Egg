@@ -224,7 +224,7 @@ func marker_text(marker: Dictionary, flags: Dictionary, language := StoryLocale.
 			return portal.locked_text_for(language)
 		var target: LevelData = areas.get(portal.target_level, {}).get("data")
 		if target != null:
-			return _marker_copy(["從這裡去%s。", "ここから%sへ行けます。", "This leads to %s."], language) % target.display_name_for(language)
+			return _marker_copy(["從這裡去%s。", "ここから%sへ行けます。", "This leads to %s."], language) % PlaceNames.place(target, language)
 		return InputBindings.format(portal.default_prompt(language))
 	if resource is ShopData:
 		return _marker_copy(["可以在%s買補給、改裝武器。", "%sで補給品を買ったり、武器を改造したりできます。", "Buy supplies and upgrade weapons at %s."], language) % resource.display_name_for(language)

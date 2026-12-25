@@ -582,8 +582,7 @@
    "exempt": "前庭水位尺；照關卡同一個大小"
   },
   "broadcast_outside__glue_pot": {
-   "kind": "crate",
-   "exempt": "貼公告用的膠水罐；照關卡同一個大小"
+   "kind": "bottle"
   },
   "broadcast_outside__cable_reel": {
    "kind": "crate",
@@ -693,12 +692,49 @@
   "recording_booth__script_sheets": {
    "kind": "notebook"
   },
-  "broadcast_outside__glue_pot": {
-   "kind": "bottle"
-  },
   "anchor_phone_booth__restore_arrow_sign": {
    "kind": "wall_decor",
    "exempt": "立在路邊的箭頭牌，沒有通用尺寸；照關卡同一個大小"
+  },
+  "dawn_noodle_stall__dawn_string_lights": {
+   "kind": "wall_decor",
+   "exempt": "釘在牆上的一串小燈，連著垂下來的電線；照關卡同一個大小"
+  },
+  "dawn_noodle_stall__cat_box_bed": {
+   "kind": "crate",
+   "exempt": "貓窩的紙箱（約 0.24H）；照關卡同一個大小"
+  },
+  "dawn_noodle_stall__shop_shutter_dawn": {
+   "kind": "door",
+   "exempt": "拉下鐵門的整間小店；照關卡同一個大小"
+  },
+  "revival_lounge__jukebox": {
+   "kind": "vending",
+   "exempt": "點唱機；照關卡同一個大小"
+  },
+  "revival_lounge__bar_counter": {
+   "kind": "counter",
+   "exempt": "吧台連著前面的吧台凳；照關卡同一個大小"
+  },
+  "revival_lounge__bottle_wall_shelf": {
+   "kind": "shelf",
+   "exempt": "掛在牆上的酒架；照關卡同一個大小"
+  },
+  "revival_lounge__menu_board": {
+   "kind": "wall_decor",
+   "exempt": "牆上的菜單燈箱；照關卡同一個大小"
+  },
+  "revival_lounge__corner_plant_string_lights": {
+   "kind": "shelf",
+   "exempt": "繞著小燈的盆栽；照關卡同一個大小"
+  },
+  "revival_lounge__round_table_stools": {
+   "kind": "table",
+   "exempt": "小圓桌連著兩張高凳；照關卡同一個大小"
+  },
+  "factory_office__blinds_rain_window": {
+   "kind": "residential_window",
+   "exempt": "有百葉簾的窗；照關卡同一個大小"
   }
  }
 }

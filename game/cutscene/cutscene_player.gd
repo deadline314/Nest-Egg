@@ -991,6 +991,9 @@ func _do_actor(step: Dictionary) -> void:
 			actor.wear_by_health(player.health.ratio())
 	if step.has("soles_lit") and actor.rig != null:
 		actor.rig.set_soles_lit(step["soles_lit"] == true)
+	if actor.rig != null:
+		for part: String in step.get("off", []):   # 這一場已經脫掉的（阿梨走出店門就沒穿圍裙）
+			actor.rig.show_part(part, false)
 	actor.speaker_id = StringName(str(step.get("speaker", id)))
 	actor.ground_y = float(step["ground"]) if step.has("ground") else _stage.floor_y
 	var slot := _actor_slot(id, step)

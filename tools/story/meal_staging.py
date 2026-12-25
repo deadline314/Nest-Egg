@@ -5,8 +5,8 @@ items, money and completion; rebuilding a stage always restores resting props.
 """
 from math import cos, sin
 
-BENCH_X = 307
-BENCH_WIDTH = 30
+BENCH_X = 312
+BENCH_WIDTH = 20
 RIN_X = BENCH_X + BENCH_WIDTH / 2
 SEAT_Y = 276.4
 TABLE_X = 330
@@ -29,6 +29,16 @@ def pickup(floor, actor_scale):
     table_scale = round(actor_scale * TABLE_WIDTH / TABLE_SOURCE_WIDTH, 4)
     return [TABLE_X + BOWL[0] * table_scale - TIP_OFFSET[0],
             table_y + BOWL[1] * table_scale - TIP_OFFSET[1]]
+
+
+def stools(floor, actor_scale, path):
+    """矮桌那件擺設（地圖上的同一張圖）左右的塑膠凳：右邊照原位，左邊拉出來給凜坐，縮到座面高剛好是她坐下的髖高。"""
+    px = TABLE_WIDTH * actor_scale / 1370
+    left = (floor - SEAT_Y) / (1072 - 562)      # 來源圖裡：座面中間 y=562、凳腳 y=1072
+    return [dict(kind="sprite", id="stool_right", path=path, pos=[round(TABLE_X + 995 * px, 2), round(floor, 2)], region=[995, 540, 375, 560],
+                 pivot=[0, 552], scale=round(px, 5), source_width=1370, filter="linear", support="放在地面上，和關卡同一個位置"),
+            dict(kind="sprite", id="stool_left", path=path, pos=[round(RIN_X, 2), round(floor, 2)], region=[0, 510, 396, 566],
+                 pivot=[182, 562], scale=round(left, 5), source_width=1370, filter="linear", support="放在地面上，從桌邊拉出來")]
 
 
 def layers(floor, actor_scale):

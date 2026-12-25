@@ -251,7 +251,7 @@ def _bindings(source):
         "dock_hook": ("pickup", "NE-613", "vault store room -> ch1_dock_hook.tres", location("vault", 121, 48), "acquire once"),
         "cabinet": ("object", "NE-178/ST-9", "lounge new exterior handoff cabinet", location("handoff", 18, 19), "exterior/staging/object absent"),
         "ali_lounge": ("npc", "ST-9/ST-22", "lounge Y -> ali talks", location("lounge", 30, 19), "conditions and explicit menu"),
-        "ali_stall": ("npc", "ST-9/ST-22", "stall Q -> ali talks", location("stall", 21, 19), "explicit route and account result"),
+        "ali_stall": ("npc", "ST-9/ST-22", "stall Q -> ali talks", location("stall", 20, 19), "explicit route and account result"),
         "home": ("map_scene", "ST-9/ST-22", "pawnshop_dawn entry ch1_c14_home", location("pawnshop_dawn", 74, 19), "home gate reads supper_done"),
         "first_clinic": ("stage_interaction", "ST-9/ST-22", "ch1_c09_wake first real death stage", None, "no playable clinic level; stage menu backend"),
         "voice": ("object", "ST-9/level owner", "booth_alley C recording interaction", location("booth_alley", 29, 19), "actual recording heard event and safe interaction"),
@@ -494,13 +494,18 @@ def _evening(source):
 
 def _supper_choice(source):
     undecided = all_of(flag("ch1_lounge_evening_done"), negate(flag("ch1_supper_done")), flag("ch1_supper_choice", "unset"))
-    source.add("ch1_b_stall", "F06", (("ali", "現在還是熱的，要坐嗎？"),), binding="ali_stall", mode="bubbles", when=undecided)
+    # NE-687：原本站在攤子前講的前三句，改成走去麵攤的路上講；喊人的兩段只有走太快才會聽到。
+    for binding, ident in (("ali_lounge", "ch1_b_walk_wait"), ("ali_stall", "ch1_b_walk_wait_road")):
+        source.add(ident, "F06", (("ali", "欸，妳等我一下啦。"),), binding=binding, mode="bubbles", when=undecided)
     for ordered in (True, False):
         suffix = "ordered" if ordered else "none"
         account_line = ("妳留下來陪我吃，那兩百就不用給了。一個人吃麵很無聊欸。" if ordered
                         else "我知道啊。所以我才問妳餓不餓。")
-        lines = [("ali", "妳要回去了嗎？還是吃一碗麵再走？麵我請妳。"),
-                 ("rin", "那剛剛那兩百呢？" if ordered else "我剛剛什麼都沒點。"), ("ali", account_line)]
+        walking = all_of(undecided, account("open200" if ordered else "none"))
+        source.add(f"ch1_b_walk_ask_{suffix}", "F06", (("ali", "妳要回去了嗎？還是吃一碗麵再走？麵我請妳。"),
+            ("rin", "那剛剛那兩百呢？" if ordered else "我剛剛什麼都沒點。")), binding="ali_lounge", mode="bubbles", when=walking)
+        source.add(f"ch1_b_walk_answer_{suffix}", "F06", (("ali", account_line),), binding="ali_stall", mode="bubbles", when=walking)
+        lines = [("ali", "現在還是熱的，要坐嗎？")]
         if ordered:
             lines.append(("ali", "如果妳要先走，就現在付給我。錢不夠的話，先欠著也可以。"))
         source.add(f"ch1_t_supper_choice_{suffix}", "F06", lines, binding="ali_stall",

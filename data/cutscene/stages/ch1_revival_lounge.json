@@ -6,20 +6,20 @@
   ],
   "zoom": 1.0
  },
- "floor": 262,
+ "floor": 254,
  "layers": [
   {
    "kind": "gradient",
-   "top": "#160812",
-   "bottom": "#2a1022",
+   "top": "#07090d",
+   "bottom": "#07090d",
    "parallax": 0.0
   },
   {
    "kind": "sprite",
-   "path": "res://art/environment/scenes/revival_lounge.webp",
+   "path": "res://art/environment/stages/ch1_lounge_bar.webp",
    "pos": [
-    -64,
-    -36.0
+    -33.0,
+    -62.0
    ],
    "scale": 0.5,
    "filter": "linear",
@@ -27,11 +27,102 @@
   },
   {
    "kind": "sprite",
+   "path": "res://art/environment/scene_props/revival_lounge/revival_lounge__jukebox.png",
+   "pos": [
+    -65.0,
+    158.0
+   ],
+   "scale": 0.2502,
+   "filter": "linear",
+   "source_width": 235,
+   "glow": true,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/revival_lounge/revival_lounge__bar_counter.png",
+   "pos": [
+    127.0,
+    140.0
+   ],
+   "scale": 0.3332,
+   "filter": "linear",
+   "source_width": 749,
+   "glow": true,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/revival_lounge/revival_lounge__bottle_wall_shelf.png",
+   "pos": [
+    159.0,
+    4.0
+   ],
+   "scale": 0.3327,
+   "filter": "linear",
+   "source_width": 321,
+   "glow": true,
+   "support": "釘在牆上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/revival_lounge/revival_lounge__menu_board.png",
+   "pos": [
+    479.0,
+    22.0
+   ],
+   "scale": 0.2497,
+   "filter": "linear",
+   "source_width": 189,
+   "glow": true,
+   "support": "釘在牆上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/revival_lounge/revival_lounge__corner_plant_string_lights.png",
+   "pos": [
+    543.0,
+    152.0
+   ],
+   "scale": 0.2498,
+   "filter": "linear",
+   "source_width": 265,
+   "glow": true,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/revival_lounge/revival_lounge__round_table_stools.png",
+   "pos": [
+    383.0,
+    194.0
+   ],
+   "scale": 0.2497,
+   "filter": "linear",
+   "source_width": 302,
+   "glow": true,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/factory_office/factory_office__blinds_rain_window.png",
+   "pos": [
+    639.0,
+    24.0
+   ],
+   "scale": 0.25,
+   "filter": "linear",
+   "source_width": 384,
+   "glow": true,
+   "support": "釘在牆上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
    "id": "ali_lounge_paper_umbrella",
    "path": "res://art/environment/scene_props/ali_kitchen/ali_kitchen__patched_umbrella.png",
    "pos": [
-    48,
-    248
+    119,
+    252
    ],
    "region": [
     18,
@@ -487,20 +578,6 @@
    "furniture_ref": "ali_lounge_closing_cup"
   },
   {
-   "kind": "glow",
-   "pos": [
-    320,
-    120
-   ],
-   "radius": 240,
-   "color": "#ff3fa4",
-   "intensity": 0.7,
-   "additive": true,
-   "alpha": 0.35,
-   "pulse": 0.06,
-   "pulse_depth": 0.2
-  },
-  {
    "kind": "motes",
    "count": 24,
    "color": "#cfe0ff",
@@ -524,80 +601,60 @@
    "id": "bar_counter",
    "kind": "counter",
    "rect": [
-    56,
+    127,
     178,
-    372,
-    72
+    249,
+    76
    ]
   },
   {
    "id": "bar_stool_1",
    "kind": "bar_stool",
    "rect": [
-    69,
+    142,
     203,
-    25,
-    49
+    28,
+    51
    ]
   },
   {
    "id": "bar_stool_2",
    "kind": "bar_stool",
    "rect": [
-    123,
+    186,
     203,
-    25,
-    49
+    28,
+    51
    ]
   },
   {
    "id": "bar_stool_3",
    "kind": "bar_stool",
    "rect": [
-    178,
+    231,
     203,
-    25,
-    49
+    28,
+    51
    ]
   },
   {
    "id": "bar_stool_4",
    "kind": "bar_stool",
    "rect": [
-    232,
+    276,
     203,
-    25,
-    49
+    28,
+    51
    ]
   },
   {
    "id": "bar_stool_5",
    "kind": "bar_stool",
    "rect": [
-    286,
+    320,
     203,
-    25,
-    49
-   ]
-  },
-  {
-   "id": "bar_stool_6",
-   "kind": "bar_stool",
-   "rect": [
-    329,
-    203,
-    25,
-    49
-   ]
-  },
-  {
-   "id": "bar_stool_7",
-   "kind": "bar_stool",
-   "rect": [
-    373,
-    203,
-    25,
-    49
+    28,
+    51
    ]
   },
   {

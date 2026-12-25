@@ -1305,16 +1305,7 @@
   "contour": "statement",
   "note": "不勉強"
  },
- "ch1_b_stall_01": {
-  "text": "現在還是熱的，要坐嗎？",
-  "emotion": "warm",
-  "intensity": 1,
-  "volume": "normal",
-  "pace": "normal",
-  "contour": "question",
-  "note": "招呼"
- },
- "ch1_t_supper_choice_ordered_01": {
+ "ch1_b_walk_ask_ordered_01": {
   "text": "妳要回去了嗎？還是吃一碗麵再走？麵我請妳。",
   "emotion": "warm",
   "intensity": 1,
@@ -1323,7 +1314,7 @@
   "contour": "statement",
   "note": "把選擇交回給她"
  },
- "ch1_t_supper_choice_ordered_02": {
+ "ch1_b_walk_ask_ordered_02": {
   "text": "那剛剛那兩百呢？",
   "emotion": "neutral",
   "intensity": 1,
@@ -1332,7 +1323,7 @@
   "contour": "statement",
   "note": "先問清楚才肯坐"
  },
- "ch1_t_supper_choice_ordered_03": {
+ "ch1_b_walk_answer_ordered_01": {
   "text": "妳留下來陪我吃，那兩百就不用給了。一個人吃麵很無聊欸。",
   "emotion": "warm",
   "intensity": 1,
@@ -1341,16 +1332,16 @@
   "contour": "statement",
   "note": "講得像在拜託她"
  },
- "ch1_t_supper_choice_ordered_04": {
-  "text": "如果妳要先走，就現在付給我。錢不夠的話，先欠著也可以。",
+ "ch1_t_supper_choice_ordered_01": {
+  "text": "現在還是熱的，要坐嗎？",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
   "pace": "normal",
-  "contour": "statement",
-  "note": "不勉強"
+  "contour": "question",
+  "note": "招呼"
  },
- "ch1_t_supper_choice_none_01": {
+ "ch1_b_walk_ask_none_01": {
   "text": "妳要回去了嗎？還是吃一碗麵再走？麵我請妳。",
   "emotion": "warm",
   "intensity": 1,
@@ -1359,7 +1350,7 @@
   "contour": "statement",
   "note": "把選擇交回給她"
  },
- "ch1_t_supper_choice_none_02": {
+ "ch1_b_walk_ask_none_02": {
   "text": "我剛剛什麼都沒點。",
   "emotion": "neutral",
   "intensity": 1,
@@ -1368,7 +1359,7 @@
   "contour": "statement",
   "note": "怕她算錯"
  },
- "ch1_t_supper_choice_none_03": {
+ "ch1_b_walk_answer_none_01": {
   "text": "我知道啊。所以我才問妳餓不餓。",
   "emotion": "warm",
   "intensity": 1,
@@ -1376,6 +1367,42 @@
   "pace": "normal",
   "contour": "statement",
   "note": "笑出來"
+ },
+ "ch1_t_supper_choice_none_01": {
+  "text": "現在還是熱的，要坐嗎？",
+  "emotion": "warm",
+  "intensity": 1,
+  "volume": "normal",
+  "pace": "normal",
+  "contour": "question",
+  "note": "招呼"
+ },
+ "ch1_t_supper_choice_ordered_02": {
+  "text": "如果妳要先走，就現在付給我。錢不夠的話，先欠著也可以。",
+  "emotion": "warm",
+  "intensity": 1,
+  "volume": "normal",
+  "pace": "normal",
+  "contour": "statement",
+  "note": "不勉強"
+ },
+ "ch1_b_walk_wait_01": {
+  "text": "欸，妳等我一下啦。",
+  "emotion": "warm",
+  "intensity": 1,
+  "volume": "normal",
+  "pace": "normal",
+  "contour": "statement",
+  "note": "在後面喊，帶笑"
+ },
+ "ch1_b_walk_wait_road_01": {
+  "text": "欸，妳等我一下啦。",
+  "emotion": "warm",
+  "intensity": 1,
+  "volume": "normal",
+  "pace": "normal",
+  "contour": "statement",
+  "note": "在後面喊，帶笑"
  },
  "ch1_t_supper_leave_options_01": {
   "text": "麵不用了，家裡有人在等我。",

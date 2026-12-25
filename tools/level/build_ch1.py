@@ -1255,6 +1255,10 @@ def build_lounge():
     for x in (14, 43):
         a.prop('factory_office__blinds_rain_window', x, y=15, support='wall')
     a.zone(0, 'lounge_safe')  # 復原館是安全區：亮級，進來明顯比街上亮
+    # 聊完阿梨脫下圍裙，帶玩家走到門口、先出門（NE-687）；麵攤那邊她在門外等，接著一起走到攤子。
+    a.map_extra = {**getattr(a, 'map_extra', {}), 'walk_along': dict(npc='res://data/npcs/ch1_ali_lounge.tres', after='ch1_lounge_evening_done',
+                   unless='ch1_ali_walked_out', to=51, speed=50, call='ch1_b_walk_wait',
+                   say=['ch1_b_walk_ask_ordered', 'ch1_b_walk_ask_none'], out='ch1_ali_walked_out', off=['apron'])}
     return a
 
 
@@ -1469,8 +1473,7 @@ def build_stall():
     a = Area('stall', '宵夜麵攤', 48, 20)
     a.stand(4, 'P')
     a.stand(44, 'Z')
-    a.trigger(12, 'ch1_b_stall')
-    a.stand(21, 'Q')
+    a.stand(20, 'Q')
     # 雨棚上的路（地圖線 NE-450）：凳子堆旁踩上矮雨棚，再上出口頂上的鐵皮棚，盡頭是野貓藏東西的角落；
     # 從棚子右端落回巷口。章末連續三區都是平地對話，這裡給一段可以爬的路。
     a.platform(30, 35, 16)
@@ -1482,14 +1485,15 @@ def build_stall():
     # 故事小擺設（畫面線 BG-80，scene_props/common；位置照 tools/scenarios/story_props_scenario.gd 的 PLACEMENTS）
     a.prop('common__chipped_bowl', 41, y=12)
     a.prop('dawn_noodle_stall__ali_noodle_cart', 18)
-    a.prop('dawn_noodle_stall__noodle_bowls_table', 26, react='noodle_meal')
+    # 矮桌貼著攤車左邊、貓窩在攤車右邊（NE-687）：過場就在這裡演，背景是這一區照下來的，桌子、攤車、人的相對位置要一樣。
+    a.prop('dawn_noodle_stall__noodle_bowls_table', 15, dx=8, react='noodle_meal')
     a.prop('dawn_noodle_stall__stool_stack', 32, y=19)   # 頭上有雨棚：寫明站在地上
     # 燈籠掛在攤車屋簷的左端底下（NE-462）：原本在第 22 欄、懸空擋住鍋子與鍋上的熱氣；過場舞台的燈籠也在鍋子左邊。
     a.prop('dawn_noodle_stall__hanging_lantern', 18, y=17, dx=2, dy=-8, support='hang_prop', support_id='dawn_noodle_stall__ali_noodle_cart', support_x=18, support_dy=0)
-    # 小燈串釘在攤車與雨棚之間的牆上（BG-113）：矮桌這一段原本只有一片暗牆，燈串在風裡晃、跳起來碰到會盪，也照亮兩碗麵。
+    # 小燈串釘在攤車與雨棚之間的牆上（BG-113）：這一段原本只有一片暗牆，燈串在風裡晃、跳起來碰到會盪，也照亮底下的貓。
     a.prop('dawn_noodle_stall__dawn_string_lights', 20, y=14, dx=-4, dy=14, support='wall')
-    # 貓窩挪到攤車左邊（BG-113，原本在右端暗處看不見貓）：挨著爐火與燈籠取暖，走進來先看到牠抬頭。
-    a.prop('dawn_noodle_stall__cat_box_bed', 15)
+    # 貓窩挨著攤車取暖（BG-113，原本在右端暗處看不見貓），上面有燈串的光。
+    a.prop('dawn_noodle_stall__cat_box_bed', 23)
     a.prop('dawn_noodle_stall__shop_shutter_dawn', 4)
     # 麵攤背後的樓一棟一棟排（BG-114/BG-124，和街道同一套牆）：打烊的店側門亮著門燈、樓上兩扇暗窗；貓窩上面一段矮牆露出天空；
     # 攤車與矮桌背後是一棟只有樓上一戶亮燈的公寓（燈串釘在它的牆上）；雨棚背後是窄樓與一層的平房，上面看得到天空。
@@ -1501,6 +1505,9 @@ def build_stall():
     a.lamp(20, 12)
     # 巷口那扇門上一盞壓暗的鵝頸燈（BG-124）：雨棚下那段牆原本只靠彩色小窗撐亮度，現在是門燈照在門、牆與地上。
     a.fixed_lamps({(44, 15): 'gooseneck_sign'}, glow=0.7, energy=0.45)
+    a.map_extra = {**getattr(a, 'map_extra', {}), 'walk_along': dict(npc='res://data/npcs/ch1_ali_stall.tres', after='ch1_lounge_evening_done',
+                   unless='ch1_supper_done', **{'from': 7}, to=20, through='ch1_ali_walked_out', speed=50, call='ch1_b_walk_wait_road',
+                   say=['ch1_b_walk_answer_ordered', 'ch1_b_walk_answer_none'], off=['apron'])}
     a.zone(0, 'alley_calm')  # 露天的麵攤：和街道同一片夜色（一般級），亮的是攤車自己的燈
     return a
 
@@ -1541,7 +1548,7 @@ NPCS = {
                       talks=[('ch1_dispatch_brief', 0)]),
     # 阿梨說完今晚的話就收店去門外麵攤：館內與麵攤不會同時有兩個阿梨。
     'ch1_ali_lounge': dict(name='阿梨', speaker='ali', rig='ali', loop='wipe_hands', facing=-1, prompt='{interact} 和阿梨說話',
-                           talks=[('ch1_dispatch_ali_lounge', 0)], spawn_unless_flag='ch1_lounge_evening_done'),
+                           talks=[('ch1_dispatch_ali_lounge', 0)], spawn_unless_flag='ch1_ali_walked_out', keep_talking_flag='ch1_met_ali'),
     'ch1_ali_stall': dict(name='阿梨', speaker='ali', rig='ali', loop='stir', facing=-1, prompt='{interact} 和阿梨說話',
                           talks=[('ch1_dispatch_ali_stall', 0)], spawn_requires_flag='ch1_lounge_evening_done'),
     # 物件（kind=1）：玩家按互動鍵讀或使用，台詞由分派場景依進度挑選。
@@ -1656,7 +1663,7 @@ def write_npc_files():
             lines.append(f'figure = "{n["figure"]}"')
         if n.get('kind'):
             lines.append(f'kind = {n["kind"]}')
-        for field in ('spawn_requires_flag', 'spawn_unless_flag'):
+        for field in ('spawn_requires_flag', 'spawn_unless_flag', 'keep_talking_flag'):
             if n.get(field):
                 lines.append(f'{field} = &"{n[field]}"')
         if n.get('start_locked_locally'):

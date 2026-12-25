@@ -78,7 +78,7 @@
 			"height": 24.0,
 			"id": "ch1_stall",
 			"layout_path": "res://data/levels/ch1_stall_map.json",
-			"sha256": "9ee19822d705a383c8dd02cc07a07ba2dc72e1b3ff0556b5c35a48e55961fa11",
+			"sha256": "1cb19b1945bc4fd926dff23349f85876a00b8c14555ebffe6b4b0a79b64f04a7",
 			"tile_size": 16.0
 		},
 		{

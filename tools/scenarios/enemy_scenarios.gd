@@ -39,6 +39,7 @@ const SCENARIOS := {
 	"npc_look": "res://tools/scenarios/npc_look_scenario.gd",
 	"street_walk": "res://tools/scenarios/street_walk_scenario.gd",
 	"handoff_walk": "res://tools/scenarios/handoff_walk_scenario.gd",
+	"ali_walk": "res://tools/scenarios/ali_walk_scenario.gd",
 	"plaza_queue": "res://tools/scenarios/plaza_queue_scenario.gd",
 	"stage_plate": "res://tools/scenarios/stage_plate_scenario.gd",
 	"wall_plate": "res://tools/scenarios/wall_plate_scenario.gd",

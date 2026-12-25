@@ -446,6 +446,7 @@ func _build_entry() -> void:
 	OpeningErrand.attach(self)
 	HomeMeal.attach(self)
 	StreetAct.attach(self, _layout, _entities)
+	WalkCompanion.attach(self, _layout)
 	await _entry_checkpoint()
 
 	_tokens = AttackTokens.new(data.attack_caps)

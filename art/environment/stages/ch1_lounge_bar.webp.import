@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ws7ab7dnb0vm"
-path="res://.godot/imported/dawn_noodle_stall_set.webp-2f0c9077e42834772993ff700c036212.ctex"
+uid="uid://ddmas7yfls5ud"
+path="res://.godot/imported/ch1_lounge_bar.webp-6b35a6bbf3a0ab939d39fdecf6a2a02c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/environment/scenes/dawn_noodle_stall_set.webp"
-dest_files=["res://.godot/imported/dawn_noodle_stall_set.webp-2f0c9077e42834772993ff700c036212.ctex"]
+source_file="res://art/environment/stages/ch1_lounge_bar.webp"
+dest_files=["res://.godot/imported/ch1_lounge_bar.webp-6b35a6bbf3a0ab939d39fdecf6a2a02c.ctex"]
 
 [params]
 

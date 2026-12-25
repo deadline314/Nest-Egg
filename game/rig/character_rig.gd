@@ -1259,6 +1259,12 @@ func is_outer_layer_worn() -> bool:
 	return _outer_layer != OuterLayer.OFF
 
 
+## 穿著或拿掉一件（例如圍裙）。
+func show_part(part_name: StringName, on: bool) -> void:
+	for part: CanvasItem in find_children(String(part_name), "CanvasItem", true, false):
+		part.visible = on
+
+
 ## 鞋底的光亮著還是熄了（凜的電池，NE-637）：熄掉時發光層藏起來，鞋子跟著暗一階。
 func set_soles_lit(lit: bool) -> void:
 	if lit == _soles_lit:

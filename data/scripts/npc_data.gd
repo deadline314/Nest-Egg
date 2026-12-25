@@ -48,6 +48,8 @@ const MAX_OFFSET := 8.0
 @export var spawn_requires_flag: StringName = &""
 ## 消失條件：這個旗標成立就不在地圖上（空白＝不限）；例如阿梨收店後館內就沒有她。
 @export var spawn_unless_flag: StringName = &""
+## 談話中這個旗標剛成立時不起身，直接接著談下一段（空白＝不接）；例如剛認識阿梨，坐著就繼續聊。
+@export var keep_talking_flag: StringName = &""
 ## 有自己的位置與事情、不找人說話的路人（NE-568：排隊的人）。沒有可說的話時沒有提示與對話泡泡，也不轉身面向玩家，
 ## 只做走近的短反應；對話清單可以是空的，也可以等旗標成立後才開口。
 @export var bystander := false

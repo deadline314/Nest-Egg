@@ -26,7 +26,7 @@ def coherent(mode, data):
     cancel = mode == "cancel"
     expected_flags = [True, False, False] if name else [True, True, False] if cancel else [True] * 3
     if (data.get("flags") != expected_flags or data.get("talks") != (1 if name or cancel else 2)
-            or data.get("present") is not (name or cancel)
+            or data.get("present") is not True
             or data.get("wallet") != (233 if mode in ["evening_sit", "evening_ordered"] else 234)):
         return False
     if mode.endswith("read"):

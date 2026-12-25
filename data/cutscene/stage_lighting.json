@@ -2,38 +2,38 @@
  "_note": "過場舞台的環境光與主光（NE-503）。ambient 是演員身上的環境光（舞台背景圖本身不受影響）；source 是畫裡的主光源，key 的方向與顏色要和它一致；fill／rim／practical 是其他光。舞台檔自己寫 ambient／lights 時以舞台檔為準。floor_range 是可以站的那一面的後緣與前緣（舞台 y），地板窄的舞台才寫：人的影子只畫在這裡面。",
  "stages": {
   "ch1_dawn_noodle_stall": {
-   "ambient": "#9ea7b6",
+   "ambient": "#6f7682",
    "source": {
     "pos": [
-     300,
-     90
+     410,
+     215
     ],
-    "color": "#dfe4ee",
-    "what": "街底起霧的晨光"
+    "color": "#ffc88a",
+    "what": "攤車棚下的紙燈籠"
    },
    "lights": [
     {
      "pos": [
-      300,
-      90
+      410,
+      215
      ],
-     "color": "#dfe4ee",
-     "radius": 520,
-     "energy": 0.3,
+     "color": "#ffc88a",
+     "radius": 260,
+     "energy": 0.5,
      "role": "key"
     },
     {
      "pos": [
-      370.5,
-      203.7
+      500,
+      150
      ],
-     "color": "#ffc86a",
-     "radius": 120,
-     "energy": 0.45,
+     "color": "#ffdba8",
+     "radius": 220,
+     "energy": 0.3,
      "role": "practical"
     }
    ],
-   "note": "天亮前起霧，光從街底的天空散下來；攤車棚下的紙燈籠是唯一的暖光（BG-117）。",
+   "note": "深夜的巷口（NE-687）：亮的只有攤車的燈籠和右邊牆上的小燈串。背景照片裡已經有光，這裡只照演員。",
    "floor_range": [
     296,
     304.5
@@ -144,48 +144,38 @@
    ]
   },
   "ch1_revival_lounge": {
-   "ambient": "#9c6a76",
+   "ambient": "#858b95",
    "source": {
     "pos": [
-     330,
-     95
+     340,
+     20
     ],
-    "color": "#ffb36b",
-    "what": "吧台上方一排吊燈"
+    "color": "#ffd9a0",
+    "what": "吧台右上方的鐵皮罩吊燈"
    },
    "lights": [
     {
      "pos": [
-      330,
-      95
+      340,
+      20
      ],
-     "color": "#ffb36b",
+     "color": "#ffd9a0",
      "radius": 420,
-     "energy": 0.4,
+     "energy": 0.5,
      "role": "key"
     },
     {
      "pos": [
-      224,
-      124
+      250,
+      150
      ],
-     "color": "#ff4fb0",
-     "radius": 200,
-     "energy": 0.3,
-     "role": "rim"
-    },
-    {
-     "pos": [
-      528,
-      124
-     ],
-     "color": "#3fe0e8",
-     "radius": 200,
-     "energy": 0.3,
-     "role": "rim"
+     "color": "#ffb36b",
+     "radius": 150,
+     "energy": 0.25,
+     "role": "practical"
     }
    ],
-   "note": "打烊後的酒吧，吧台吊燈是暖光；牆上一左一右是洋紅與青色的霓虹字。"
+   "note": "和走進去的復原館同一區（NE-687）：冷灰的牆、頭上一盞吊燈、酒架透出一點暖光。背景照片裡已經有光，這裡只照演員。"
   },
   "ch1_revival_room": {
    "ambient": "#e2eaed",

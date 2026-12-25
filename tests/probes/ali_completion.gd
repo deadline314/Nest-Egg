@@ -3,6 +3,7 @@ extends "res://tests/helpers/ali_completion_base.gd"
 var publications: Array = []
 var starts := {}
 var finishing := false
+var lounge_ali: NpcData = load("res://data/npcs/ch1_ali_lounge.tres")
 
 func _ready() -> void:
 	GameState.flag_changed.connect(_observe)
@@ -10,6 +11,8 @@ func _ready() -> void:
 	super._ready()
 
 func _run() -> void:
+	if _mode.begins_with("name"):
+		lounge_ali.keep_talking_flag = &""   # this mode settles the name alone; the other modes check that she goes on talking
 	if _mode.ends_with("read"):
 		await _cold()
 	else:
@@ -60,7 +63,7 @@ func _finish() -> void:
 	if target == NAME:
 		_check(GameState.has_flag(&"ch1_met_ali") and not GameState.has_flag(&"ch1_lounge_evening_done") and _actor().is_present(), "name completion does not invent the evening or remove the lounge source")
 	else:
-		_check(GameState.has_flag(&"ch1_ali_evening_talk_done") and GameState.has_flag(&"ch1_lounge_evening_done") and not _actor().is_present(), "only the accepted real closing hides lounge Ali and satisfies the original exit flag")
+		_check(GameState.has_flag(&"ch1_ali_evening_talk_done") and GameState.has_flag(&"ch1_lounge_evening_done") and _actor().is_present() == (not GameState.has_flag(&"ch1_ali_walked_out")), "after the accepted real closing lounge Ali stays until she has walked out, and the original exit flag is set")
 	_check(publications.size() == (2 if target in [ORDERED, SIT] else 1), "each newly accepted actual result publishes once")
 	_check(Progression.credits == 235 - publications.size(), "ordinary notification spending remains live without proposal overwrite")
 	_main.call("_save_run") # Verify the actual primary below; this API returns void.
@@ -136,7 +139,7 @@ func _cold() -> void:
 	_check(GameState.has_flag(&"ch1_met_ali"), "cold process preserves the actual completed original meeting")
 	_check(_actor().talk_count == previous + (1 if completes_closing else 0) and not _actor()._talking, "cold original NPC settles only a genuinely remaining closing once")
 	_check(Progression.credits == wallet, "cold process keeps actual saved observer spending without replaying it")
-	_check(_actor().is_present() == (not GameState.has_flag(&"ch1_lounge_evening_done")), "cold source presence matches its real authored ending flag")
+	_check(_actor().is_present() == (not GameState.has_flag(&"ch1_ali_walked_out")), "cold source presence matches whether she has walked out")
 	_check(_prompt() == null and not GameplayLock.is_locked() and not get_tree().paused, "cold source has no stale retry or pause")
 	await _capture("cold")
 	await _exit()

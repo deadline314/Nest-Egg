@@ -306,19 +306,32 @@
   "ch1_t_ali_evening_revisit": [
    ["ch1_t_ali_evening_revisit_01","我鍋子洗好了。走吧，麵攤就在外面而已。","鍋は洗ったよ。屋台はすぐ外。","Pot's washed. The noodle stall's right outside.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"不勉強"}]
   ],
-  "ch1_b_stall": [
-   ["ch1_b_stall_01","現在還是熱的，要坐嗎？","まだ熱いよ。座る？","It's still hot. Want to sit?",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"question","note":"招呼"}]
+  "ch1_b_walk_wait": [
+   ["ch1_b_walk_wait_01","欸，妳等我一下啦。","ねえ、ちょっと待ってよ。","Hey, wait up a second!",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"在後面喊，帶笑"}]
+  ],
+  "ch1_b_walk_wait_road": [
+   ["ch1_b_walk_wait_road_01","欸，妳等我一下啦。","ねえ、ちょっと待ってよ。","Hey, wait up a second!",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"在後面喊，帶笑"}]
+  ],
+  "ch1_b_walk_ask_ordered": [
+   ["ch1_b_walk_ask_ordered_01","妳要回去了嗎？還是吃一碗麵再走？麵我請妳。","もう帰る？　それとも一杯食べてく？　麺はおごり。","Heading home? Or do you want a bowl of noodles first? They're on me.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"把選擇交回給她"}],
+   ["ch1_b_walk_ask_ordered_02","那剛剛那兩百呢？","さっきの二百は？","What about the two hundred?",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"先問清楚才肯坐"}]
+  ],
+  "ch1_b_walk_answer_ordered": [
+   ["ch1_b_walk_answer_ordered_01","妳留下來陪我吃，那兩百就不用給了。一個人吃麵很無聊欸。","残ってくれたら、その二百も私が持つ。一人で麺すするの、つまらないの。","Stay, and the two hundred's on me too. Eating noodles alone is boring.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"講得像在拜託她"}]
   ],
   "ch1_t_supper_choice_ordered": [
-   ["ch1_t_supper_choice_ordered_01","妳要回去了嗎？還是吃一碗麵再走？麵我請妳。","もう帰る？　それとも一杯食べてく？　麺はおごり。","Heading home? Or do you want a bowl of noodles first? They're on me.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"把選擇交回給她"}],
-   ["ch1_t_supper_choice_ordered_02","那剛剛那兩百呢？","さっきの二百は？","What about the two hundred?",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"先問清楚才肯坐"}],
-   ["ch1_t_supper_choice_ordered_03","妳留下來陪我吃，那兩百就不用給了。一個人吃麵很無聊欸。","残ってくれたら、その二百も私が持つ。一人で麺すするの、つまらないの。","Stay, and the two hundred's on me too. Eating noodles alone is boring.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"講得像在拜託她"}],
-   ["ch1_t_supper_choice_ordered_04","如果妳要先走，就現在付給我。錢不夠的話，先欠著也可以。","帰るなら今払って。足りなければつけでもいいよ。","If you're leaving, pay now. If you're short, you can owe me.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"不勉強"}]
+   ["ch1_t_supper_choice_ordered_01","現在還是熱的，要坐嗎？","まだ熱いよ。座る？","It's still hot. Want to sit?",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"question","note":"招呼"}],
+   ["ch1_t_supper_choice_ordered_02","如果妳要先走，就現在付給我。錢不夠的話，先欠著也可以。","帰るなら今払って。足りなければつけでもいいよ。","If you're leaving, pay now. If you're short, you can owe me.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"不勉強"}]
+  ],
+  "ch1_b_walk_ask_none": [
+   ["ch1_b_walk_ask_none_01","妳要回去了嗎？還是吃一碗麵再走？麵我請妳。","もう帰る？　それとも一杯食べてく？　麺はおごり。","Heading home? Or do you want a bowl of noodles first? They're on me.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"把選擇交回給她"}],
+   ["ch1_b_walk_ask_none_02","我剛剛什麼都沒點。","さっき何も頼んでない。","I didn't order anything.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"怕她算錯"}]
+  ],
+  "ch1_b_walk_answer_none": [
+   ["ch1_b_walk_answer_none_01","我知道啊。所以我才問妳餓不餓。","知ってる。だからお腹すいてないか聞いてるの。","I know. That's why I'm asking if you're hungry.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"笑出來"}]
   ],
   "ch1_t_supper_choice_none": [
-   ["ch1_t_supper_choice_none_01","妳要回去了嗎？還是吃一碗麵再走？麵我請妳。","もう帰る？　それとも一杯食べてく？　麺はおごり。","Heading home? Or do you want a bowl of noodles first? They're on me.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"把選擇交回給她"}],
-   ["ch1_t_supper_choice_none_02","我剛剛什麼都沒點。","さっき何も頼んでない。","I didn't order anything.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"怕她算錯"}],
-   ["ch1_t_supper_choice_none_03","我知道啊。所以我才問妳餓不餓。","知ってる。だからお腹すいてないか聞いてるの。","I know. That's why I'm asking if you're hungry.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"笑出來"}]
+   ["ch1_t_supper_choice_none_01","現在還是熱的，要坐嗎？","まだ熱いよ。座る？","It's still hot. Want to sit?",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"question","note":"招呼"}]
   ],
   "ch1_t_supper_leave_options": [
    ["ch1_t_supper_leave_options_01","麵不用了，家裡有人在等我。","麺はいい。家で待ってる人がいるから。","I'll skip the noodles. Somebody's waiting for me at home.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"有點不自在"}],

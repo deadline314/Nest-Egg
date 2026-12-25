@@ -10,35 +10,128 @@
  "layers": [
   {
    "kind": "gradient",
-   "top": "#1a2230",
-   "bottom": "#3a4658",
+   "top": "#07090d",
+   "bottom": "#07090d",
    "parallax": 0.0
   },
   {
    "kind": "sprite",
-   "path": "res://art/environment/scenes/dawn_noodle_stall_set.webp",
+   "path": "res://art/environment/stages/ch1_stall_night.webp",
    "pos": [
-    63.1,
-    -1.0
+    -37.2,
+    -11.099999999999966
    ],
-   "scale": 0.43,
+   "scale": 0.4781,
    "filter": "linear",
-   "source_width": 1536,
-   "modulate": "#bcc6dc"
+   "source_width": 1536
   },
   {
-   "kind": "glow",
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__ali_noodle_cart.png",
    "pos": [
-    330,
-    140
+    398.0,
+    187.8
    ],
-   "radius": 220,
-   "color": "#cfe0ff",
-   "intensity": 0.7,
-   "additive": true,
-   "alpha": 0.18,
-   "pulse": 0.06,
-   "pulse_depth": 0.2
+   "scale": 0.2125,
+   "filter": "linear",
+   "source_width": 548,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__hanging_lantern.png",
+   "pos": [
+    401.4,
+    191.2
+   ],
+   "scale": 0.1237,
+   "filter": "linear",
+   "source_width": 169,
+   "glow": false,
+   "support": "掛在擺設底下，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__dawn_string_lights.png",
+   "pos": [
+    445.6,
+    126.6
+   ],
+   "scale": 0.2582,
+   "filter": "linear",
+   "source_width": 1024,
+   "glow": true,
+   "support": "釘在牆上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__cat_box_bed.png",
+   "pos": [
+    534.0,
+    276.2
+   ],
+   "scale": 0.1136,
+   "filter": "linear",
+   "source_width": 368,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__shop_shutter_dawn.png",
+   "pos": [
+    17.2,
+    56.9
+   ],
+   "scale": 0.5868,
+   "filter": "linear",
+   "source_width": 394,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "id": "stool_right",
+   "path": "res://art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__noodle_bowls_table.png",
+   "pos": [
+    379.39,
+    300
+   ],
+   "region": [
+    995,
+    540,
+    375,
+    560
+   ],
+   "pivot": [
+    0,
+    552
+   ],
+   "scale": 0.04964,
+   "source_width": 1370,
+   "filter": "linear",
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "id": "stool_left",
+   "path": "res://art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__noodle_bowls_table.png",
+   "pos": [
+    322.0,
+    300
+   ],
+   "region": [
+    0,
+    510,
+    396,
+    566
+   ],
+   "pivot": [
+    182,
+    562
+   ],
+   "scale": 0.04627,
+   "source_width": 1370,
+   "filter": "linear",
+   "support": "放在地面上，從桌邊拉出來"
   },
   {
    "kind": "sprite",
@@ -49,6 +142,7 @@
     243.0
    ],
    "scale": 0.2237,
+   "level_prop": "dawn_noodle_stall__noodle_bowls_table",
    "filter": "linear",
    "glow": false,
    "source_width": 304,
@@ -57,33 +151,6 @@
      "path": "res://art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__noodle_table_empty_stage.png"
     }
    }
-  },
-  {
-   "kind": "glow",
-   "id": "stall_lantern_light",
-   "pos": [
-    370.5,
-    203.7
-   ],
-   "radius": 24,
-   "color": "#ffb070",
-   "intensity": 0.55,
-   "alpha": 0.3,
-   "additive": true,
-   "flicker": 0.2
-  },
-  {
-   "kind": "steam",
-   "id": "stall_pot_steam",
-   "pos": [
-    413.5,
-    233.0
-   ],
-   "size": [
-    14,
-    34
-   ],
-   "strength": 0.6
   },
   {
    "kind": "sprite",
@@ -146,10 +213,10 @@
    "shelters": [
     {
      "x": [
-      359.8,
-      493.1
+      398,
+      508
      ],
-     "top": 177.5,
+     "top": 190,
      "drip": "edge"
     }
    ]
@@ -178,9 +245,9 @@
    "id": "stool",
    "kind": "seat",
    "rect": [
-    307,
+    312,
     276.4,
-    30,
+    20,
     23.6
    ],
    "plane": "actor"

@@ -35,8 +35,8 @@ static func run(s: TestSuite) -> void:
 	changed[menu]["steps"].back()["options"][2].erase("when")
 	s.check(Sources.choice_step(menu, changed, locations).is_empty(), "rechoose cannot remove its irreversibility condition")
 	changed = scenes.duplicate(true)
-	changed[root]["steps"][6]["time"] = 99.0
-	s.check(Sources.choice_step(root, changed, locations).is_empty(), "the one registered short authored pause cannot become unbounded waiting")
+	changed[root]["steps"].insert(4, {"do": "wait", "time": 99.0})
+	s.check(Sources.choice_step(root, changed, locations).is_empty(), "a pause nobody registered cannot be slipped in before the choice")
 	s.check(Sources.failure("ch1_t_supper_pay", "insufficient_credits", scenes, locations) == &"ch1_t_supper_insufficient", "actual insufficient money keeps the original unpaid options")
 	for reason: String in ["io_error", "already_completed", "invalid_definition"]:
 		s.check(Sources.failure("ch1_t_supper_pay", reason, scenes, locations) == &"", "no other failure can masquerade as insufficient money: " + reason)

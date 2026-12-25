@@ -69,5 +69,6 @@
     {"id": "factory_office__blinds_rain_window", "x": 43, "y": 15, "support": "wall"}
   ],
   "ground_section": {"style": "interior", "start": 14, "min_level": 0.15, "fade_depth": 260, "fade": 0.5, "lip_shadow": 0.7},
-  "lamp_fixtures": {"8,11": "tin_shade_bulb", "22,11": "tin_shade_bulb", "35,11": "tin_shade_bulb", "50,13": "bulkhead_wall"}
+  "lamp_fixtures": {"8,11": "tin_shade_bulb", "22,11": "tin_shade_bulb", "35,11": "tin_shade_bulb", "50,13": "bulkhead_wall"},
+  "walk_along": {"npc": "res://data/npcs/ch1_ali_lounge.tres", "after": "ch1_lounge_evening_done", "unless": "ch1_ali_walked_out", "to": 51, "speed": 50, "call": "ch1_b_walk_wait", "say": ["ch1_b_walk_ask_ordered", "ch1_b_walk_ask_none"], "out": "ch1_ali_walked_out", "off": ["apron"]}
 }

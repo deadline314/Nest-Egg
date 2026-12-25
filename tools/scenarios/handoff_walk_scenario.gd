@@ -94,6 +94,19 @@ func _read_through() -> void:
 				scene._advance_requested = true
 
 
+## 換區的黑幕完全打開前按的鍵會被清掉，等開鎖才走。
+func _go(x: float) -> void:
+	await _unlocked()
+	await super._go(x)
+
+
+func _unlocked() -> void:
+	for i in 600:
+		if not GameplayLock.is_locked():
+			return
+		await get_tree().process_frame
+
+
 func _room(path: String) -> void:
 	for i in 3600:
 		var current := _main.get("_screen") as Level

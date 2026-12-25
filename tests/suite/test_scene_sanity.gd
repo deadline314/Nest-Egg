@@ -569,13 +569,13 @@ func _test_real_stages() -> void:
 	# 燈籠與攤車畫在立繪裡（BG-117），舞台上補的擺設只剩桌子：拿它驗「畫太大」。
 	var oversized := stall.duplicate(true)
 	for layer: Dictionary in oversized["layers"]:
-		if str(layer.get("path", "")).contains("noodle_bowls_table"):
+		if layer.get("id") == "noodle_table":
 			layer["scale"] = float(layer["scale"]) * 2.5
 	var oversized_issues := SceneAudit.stage_prop_issues("ch1_dawn_noodle_stall", oversized, 1.7)
 	check(oversized_issues.size() >= 1 and oversized_issues[0]["code"] == "stage_prop_scale", "a table drawn 2.5 times too large is reported: %s" % [oversized_issues])
 	var lifted := stall.duplicate(true)
 	for layer: Dictionary in lifted["layers"]:
-		if str(layer.get("path", "")).contains("noodle_bowls_table"):
+		if layer.get("id") == "noodle_table":
 			(layer["pos"] as Array)[1] = float(layer["pos"][1]) - 40.0
 	var lifted_issues := SceneAudit.stage_prop_issues("ch1_dawn_noodle_stall", lifted, 1.7)
 	check(lifted_issues.size() == 1 and lifted_issues[0]["code"] == "stage_prop_floating", "a table hovering above the stage floor is reported: %s" % [lifted_issues])

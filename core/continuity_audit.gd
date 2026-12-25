@@ -110,6 +110,10 @@ static func flag_table(scenes: Dictionary, death_tables: Dictionary, text_files:
 				_add(table, flag, "writes", "%s 收完的攤子" % path)
 		if path.ends_with(".json"):
 			_add_chapter_rules(table, path, text)
+			if text.contains("\"walk_along\""):
+				var walk: Dictionary = JSON.parse_string(text)["walk_along"]
+				for key: String in ["out", "through"]:
+					_add(table, str(walk.get(key, "")), "writes", "%s 一起走出門" % path)
 		if path.ends_with(".gd"):
 			_add_script_flags(table, path, text)
 	return table
@@ -469,6 +473,12 @@ static func level_model(datas: Dictionary, layouts: Dictionary, scenes: Dictiona
 			for id in CollectorRound.scene_ids(data.collector_round):
 				scene_entries.append({"id": id, "after": ""})
 			level_flags.append_array(CollectorRound.flags(data.collector_round))
+		var walk: Variant = data.load_layout_value("walk_along")
+		if walk is Dictionary:
+			for id: String in walk.get("say", []) + [str(walk.get("call", ""))]:
+				scene_entries.append({"id": id, "after": ""})
+			for key: String in ["out", "through"]:
+				level_flags.append(str(walk.get(key, "")))
 		levels[path] = {"scenes": scene_entries, "portals": portals, "flags": level_flags}
 	return {"levels": levels, "scenes": scenes, "always": always, "code_flags": code_flags, "derived": Story.outcomes.derived_flags}
 

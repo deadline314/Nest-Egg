@@ -784,7 +784,6 @@ sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch1_kasa"
 skip_flags = PackedStringArray()
-story_triggers = PackedStringArray("ch1_b_stall")
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch1_stall_map.json"
 
@@ -6640,7 +6639,7 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch1_pawnshop_dawn.tres": "6a94d1fad6e5a2c3f38dee2c14cd897ca85306ebdf35169bae14094d8a00ee61",
 "res://data/levels/ch1_prologue.tres": "c073d50b7c6d757dd32361b9301f144e50a837df498b7f4ec11d9190ab83d943",
 "res://data/levels/ch1_rooftop.tres": "ead36b42efaafa9909c119d0bceb70b82fac9054e8e1ddf49a8d0e4286a23527",
-"res://data/levels/ch1_stall.tres": "9ee19822d705a383c8dd02cc07a07ba2dc72e1b3ff0556b5c35a48e55961fa11",
+"res://data/levels/ch1_stall.tres": "1cb19b1945bc4fd926dff23349f85876a00b8c14555ebffe6b4b0a79b64f04a7",
 "res://data/levels/ch1_street.tres": "8a5350950db4afc1116b3a51dfb6276432a73c6460ee192f410a79c145eb76b1",
 "res://data/levels/ch1_vault.tres": "797f835b53b3dfc4eb8e43c5d135e26b240396da49fa93060f987679c44ad086",
 "res://data/levels/ch1_warehouse.tres": "5a6ecd66fa156175bef55037b024b5faaaae179ccbc25cd2bbb01ae4ee67a825",
@@ -6698,7 +6697,7 @@ digests = Dictionary[String, String]({
 "res://data/levels/level_02.tres": "2da0dc7eda51fc00c6ea11ca9da6af34fddb8c330759c960ce3ae1f6c55c132a",
 "res://data/minigames/ch2_pawnshop_appraisal.tres": "1f65ca40f21b7f05b1ced3eff03be144865336372188eb6ffbc2af87fc035e7d",
 "res://data/npcs/ah_po.tres": "4e86904ec5159aa0ad2df99b382d61064b64d3e7dbc524bfabe0d5e9231374ee",
-"res://data/npcs/ch1_ali_lounge.tres": "1e22efdd50ea25d1bf741f8054d669c0686233c57547f443c26a4e70709db973",
+"res://data/npcs/ch1_ali_lounge.tres": "9646f6f94985715285e43923390b03189cecaa373004355cbc6a8a6ae07c7b93",
 "res://data/npcs/ch1_ali_stall.tres": "eb9610a14f0b7e06ad2b92bc001dac4bdb438995cb2d44fb5a4e9160bb211002",
 "res://data/npcs/ch1_duty_roster.tres": "4c1f5d2f67e05c7482f3e8b69954891df5f137d897a123f74450fe4d11aca290",
 "res://data/npcs/ch1_egret.tres": "40ad55fe538e4599e9be466831831436dc105cafd004e65d1d3cfbc4e25122fd",

@@ -32,6 +32,7 @@ func run() -> void:
 
 func _test_names() -> void:
 	check(LocationMarker.split_note("當舖（天亮）") == PackedStringArray(["當舖", "天亮"]), "括號註記拆成地名與小字")
+	check(PlaceNames.place(load("res://data/levels/ch1_pawnshop_dawn.tres") as LevelData, "zh") == "當舖", "路標只寫地名，不寫時段")
 	check(LocationMarker.split_note("港區街道") == PackedStringArray(["港區街道", ""]), "沒有註記時地名不變")
 	var pawnshop := load(PAWNSHOP) as LevelData
 	var zh := LocationMarker.for_level(pawnshop, "zh", false)

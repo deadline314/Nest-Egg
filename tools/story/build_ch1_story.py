@@ -18,9 +18,11 @@ import sys
 
 try:
     from . import meal_staging
+    from .level_set import TILE, LevelSet
     from .ch1_closure import ProductionNotReady, build_source, compile_production, source_report
 except ImportError:
     import meal_staging
+    from level_set import TILE, LevelSet
     from ch1_closure import ProductionNotReady, build_source, compile_production, source_report
 
 ROOT = os.path.join(os.path.dirname(__file__), '..', '..')
@@ -60,23 +62,21 @@ SPEAKERS = {
 # 坐姿以量到的座位高度算：y = 座面 + (坐姿髖高 - 骨盆半高) × 縮放（髖高是各骨架坐著時髖部離腳底的高度）。
 # 舞台座標除了立繪還有：腳底的地面線、各演員的縮放、預設的鏡頭（對話框在畫面下緣約 22%，所以腳底要落在畫面約 70% 以上）。
 STAGES = {
-    # 舞台 id: (場景立繪, 底色上, 底色下, 雨, 光暈, 額外圖層)
+    # 舞台 id: (場景立繪, 底色上, 底色下, 雨, 光暈, 額外圖層)；背景是關卡照片的（LEVEL_SETS）沒有立繪與光暈。
     'ch1_rooftop': ('rooftop', '#06101f', '#0c1c33', True, [560, 40, 200, '#ffd77a'], []),
     'ch1_revival_room': ('revival_room', '#d8e4ee', '#f4f8fb', False, [320, 60, 260, '#8fd8ff'], []),
-    'ch1_revival_lounge': ('revival_lounge', '#160812', '#2a1022', False, [320, 120, 240, '#ff3fa4'], []),
-    'ch1_dawn_noodle_stall': ('dawn_noodle_stall', '#1a2230', '#3a4658', True, [330, 140, 220, '#cfe0ff'], 'stall'),
+    'ch1_revival_lounge': (None, '#07090d', '#07090d', False, None, []),
+    'ch1_dawn_noodle_stall': (None, '#07090d', '#07090d', True, None, 'stall'),
 }
 # 立繪的色調與光暈強度（沒列的用原圖與預設光暈）。全白的房間要把背景壓到比白髮暗一階並改用冷色光暈，
 # 頭髮與臉才不會和窗糊成一片（NE-251；量測：tools/ne251_wake_probe.tscn 的 washed 要低於 5%）。
 STAGE_TONE = {
     'ch1_revival_room': {'modulate': '#b4c6d4', 'glow_alpha': 0.22},
-    # 麵攤（BG-117）：立繪是起霧的淺灰，壓成天亮前的灰藍，攤車燈籠才是唯一的暖光。
-    'ch1_dawn_noodle_stall': {'modulate': '#bcc6dc', 'glow_alpha': 0.18},
 }
 # 地面線（腳底 y）與座位（座面 y；沒有就是 None）。
 FLOOR = {
     'ch1_rooftop': 262,
-    'ch1_revival_room': 280, 'ch1_revival_lounge': 262, 'ch1_dawn_noodle_stall': 300,
+    'ch1_revival_room': 280, 'ch1_revival_lounge': 254, 'ch1_dawn_noodle_stall': 300,
 }
 # 立繪裡畫好的家具（ST-10）：讓場景檢查知道坐的地方、家具大小與是否落地（規則與比例表見 data/cutscene/stage_proportions.json）。
 # rect＝[x, 頂面 y, 寬, 高]（舞台座標，量自立繪）；plane＝actor 時站著的演員不能和它重疊。
@@ -84,8 +84,10 @@ FLOOR = {
 RAIN_LAYER = {
     'ch1_rooftop': {'opacity': 0.45},
     'ch1_dawn_noodle_stall': {'opacity': 0.55, 'rain': 0.3, 'color': '#56677f', 'wind': -0.1,
-                              'shelters': [{'x': [359.8, 493.1], 'top': 177.5, 'drip': 'edge'}]},  # 攤車的鐵皮棚
+                              'shelters': [{'x': [398, 508], 'top': 190, 'drip': 'edge'}]},  # 攤車的鐵皮棚
 }
+STALL_TABLE = 'dawn_noodle_stall__noodle_bowls_table'
+BAR_X = 127   # 吧台左緣：中間那張凳子剛好在凜坐的位置
 FURNITURE = {
     # 屋頂：水塔左邊那個電箱（頂面 y≈200、底邊 y≈232，NE-500 疊格線量）。劇本 C1-03 鷺坐在水塔邊，坐的就是它。
     'ch1_rooftop': [{"id": "roof_utility_box", "kind": "seat", "rect": [520, 203, 42, 29], "support": "立在女兒牆前的碎石屋頂上（背景那一層，比演員的地面線遠 30 像素）"}],
@@ -93,17 +95,16 @@ FURNITURE = {
     # high：檢查台比小腿高，坐著腳懸空是正常的（NE-530 的坐姿檢查不要求腳踩地，但要是彎膝的坐姿）。
     'ch1_revival_room': [{"id": "exam_table", "kind": "treatment_bed", "rect": [243, 194, 145, 86], "high": True}],
     # 量自立繪（ST-10，2026-10-12；把立繪縮成舞台座標後疊格線量）。演員的縮放要讓家具落在比例表內。
-    # 復原館：吧台（檯面 y≈178、底邊 y≈250）與七張吧台凳（座面 y≈203、底座 y≈252；BG-150 換成地圖那座吧台，數字照新圖量）。都在演員後面那一層。
-    # 凜坐第四張（x 232～257），面向站在吧台邊的阿梨（劇本 C1-12：凜走進來，坐下）。
-    'ch1_revival_lounge': [{"id": "bar_counter", "kind": "counter", "rect": [56, 178, 372, 72]},
-                           *({"id": f"bar_stool_{i}", "kind": "bar_stool", "rect": [x, 203, 25, 49]}
-                             for i, x in enumerate((69, 123, 178, 232, 286, 329, 373), 1))],
+    # 復原館：關卡那座吧台放大兩倍（NE-687；檯面 y≈178、五張吧台凳座面 y≈203），左緣在 BAR_X。都在演員後面那一層。
+    # 凜坐中間那張（x 233～259），面向站在吧台邊的阿梨（劇本 C1-12：凜走進來，坐下）。
+    'ch1_revival_lounge': [{"id": "bar_counter", "kind": "counter", "rect": [BAR_X, 178, 249, 76]},
+                           *({"id": f"bar_stool_{i}", "kind": "bar_stool", "rect": [round(BAR_X + x), 203, 28, 51]}
+                             for i, x in enumerate((15, 59, 104, 149, 193), 1))],
 }
-# 個別舞台的來源畫布與縮放。
-STAGE_ART = {
-    # BG-117：街、攤車、棚子、燈籠、油紙傘、板凳畫在同一張（tools/assets/build_noodle_stall_set.py）。
-    # 縮放 0.43 讓畫裡矮凳的座面高（55 像素）等於凜坐下的髖高；矮凳座面正好落在 meal_staging 的 BENCH_X、SEAT_Y。
-    'ch1_dawn_noodle_stall': dict(path='dawn_noodle_stall_set.webp', pos=[63.1, -1.0], width=1536, scale=.43),
+# 演在關卡裡的地方：背景是那一區照下來的，擺設照地圖的位置（NE-687）。(照片, 對齊用的擺設, 它的左緣, 關卡像素放大幾倍＝凜的縮放)
+LEVEL_SETS = {
+    'ch1_revival_lounge': ('ch1_lounge_bar', 'revival_lounge__bar_counter', BAR_X, 2.0),
+    'ch1_dawn_noodle_stall': ('ch1_stall_night', STALL_TABLE, meal_staging.TABLE_X, 1.7),
 }
 # 吧台檯面在立繪裡是 y 178～184 的一條；東西放在中間，不放在後緣（放後緣看起來像浮在檯面後面）。
 COUNTER_Y = 181.5
@@ -160,7 +161,7 @@ LOUNGE_SHADOWS = [
 LOUNGE_UMBRELLA = {
     "kind": "sprite", "id": "ali_lounge_paper_umbrella",
     "path": "res://art/environment/scene_props/ali_kitchen/ali_kitchen__patched_umbrella.png",
-    "pos": [48, 248], "region": [18, 0, 108, 276], "pivot": [38, 274], "angle": 0.2,
+    "pos": [119, 252], "region": [18, 0, 108, 276], "pivot": [38, 274], "angle": 0.2,
     "scale": 0.195, "source_width": 152, "filter": "linear", "modulate": "#93706a",
     "support": "斜靠在吧台左端",
 }
@@ -189,40 +190,47 @@ def sit_y(stage_id, kind, seat_y):
 
 
 def stall_layers(scale):
-    """宵夜麵攤：街、攤車、燈籠、傘、板凳都在整張畫裡（BG-117）；這裡只補會動、會被拿的東西。
-    桌子與碗筷照 meal_staging 的量測（吃麵的手勢對著碗），用拿掉塑膠凳的那份（凳子由立繪裡的木凳負責）；
-    燈籠的暖光微微晃、湯鍋冒一縷熱氣。"""
+    """宵夜麵攤的矮桌：地圖那一件拆成桌子和兩張塑膠凳，凜坐的那張從桌邊拉出來。
+    桌子與碗筷照 meal_staging 的量測（吃麵的手勢對著碗）；攤車、燈籠、貓由關卡的擺設負責。"""
     d = 'res://art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__%s.png'
     floor = FLOOR['ch1_dawn_noodle_stall']
     table = {"kind": "sprite", "id": "noodle_table", "path": d % 'noodle_bowls_table_stage',
              "pos": [meal_staging.TABLE_X, round(floor - meal_staging.TABLE_HEIGHT * scale, 1)],
-             "scale": round(scale * meal_staging.TABLE_WIDTH / meal_staging.TABLE_SOURCE_WIDTH, 4),
+             "scale": round(scale * meal_staging.TABLE_WIDTH / meal_staging.TABLE_SOURCE_WIDTH, 4), "level_prop": STALL_TABLE,
              "filter": "linear", "glow": False, "source_width": meal_staging.TABLE_SOURCE_WIDTH,
              # Bowl contacts stay in the frozen 304px source canvas after import/resize.
              "states": {"eaten": {"path": d % 'noodle_table_empty_stage'}}}
-    lantern = {"kind": "glow", "id": "stall_lantern_light", "pos": [370.5, 203.7], "radius": 24, "color": "#ffb070",
-               "intensity": 0.55, "alpha": 0.3, "additive": True, "flicker": 0.2}
-    steam = {"kind": "steam", "id": "stall_pot_steam", "pos": [413.5, 233.0], "size": [14, 34], "strength": 0.6}
-    return [table, lantern, steam] + meal_staging.layers(floor, scale)
+    return meal_staging.stools(floor, scale, d % 'noodle_bowls_table') + [table] + meal_staging.layers(floor, scale)
+
+
+def level_layers(stage_id):
+    """背景照片和照片範圍裡的擺設；麵攤的矮桌由 stall_layers 拆開來放。"""
+    plate, anchor, x, scale = LEVEL_SETS[stage_id]
+    level = LevelSet(plate, floor=FLOOR[stage_id], scale=scale, anchor=anchor, anchor_x=x)
+    top = FLOOR[stage_id] - (20 * TILE - level.plate["rect"][1]) * scale
+    layers = [layer for layer in level.layers(top, walls=True) if not layer["path"].endswith(f"/{STALL_TABLE}.png")]
+    for layer in layers:
+        if layer["path"].endswith("__hanging_lantern.png"):   # 關卡裡它的光只開六成；舞台沒有這個設定，疊上去會變成一顆白球
+            layer["glow"] = False
+    return layers
 
 
 def write_stage(stage_id, scene, top, bottom, rain, glow, extra):
     tone = STAGE_TONE.get(stage_id, {})
     furniture = [dict(item) for item in FURNITURE.get(stage_id, [])]
-    art = STAGE_ART.get(stage_id, dict(path=scene + '.webp', pos=[-64, -36.0], width=1536, scale=.5))
-    layers = [
-        {"kind": "gradient", "top": top, "bottom": bottom, "parallax": 0.0},
-        {"kind": "sprite", "path": f"res://art/environment/scenes/{art['path']}", "pos": art["pos"], "scale": art["scale"],
-         "filter": "linear", "source_width": art["width"]},  # 原設計寬度；保留縮圖快取下的舞台比例。不能開 life。
+    layers = [{"kind": "gradient", "top": top, "bottom": bottom, "parallax": 0.0}]
+    layers += level_layers(stage_id) if stage_id in LEVEL_SETS else [
+        {"kind": "sprite", "path": f"res://art/environment/scenes/{scene}.webp", "pos": [-64, -36.0], "scale": .5,
+         "filter": "linear", "source_width": 1536},  # 原設計寬度；保留縮圖快取下的舞台比例。不能開 life。
         {"kind": "glow", "pos": [glow[0], glow[1]], "radius": glow[2], "color": glow[3], "intensity": 0.7, "additive": True,
          "alpha": tone.get('glow_alpha', 0.35), "pulse": 0.06, "pulse_depth": 0.2},
     ]
     if 'modulate' in tone:
         layers[1]["modulate"] = tone['modulate']
     if stage_id == 'ch1_revival_lounge':
-        layers[2:2] = [dict(LOUNGE_UMBRELLA)] + [dict(shadow) for shadow in LOUNGE_SHADOWS]
-        for index, (prop, kind) in enumerate(((LOUNGE_POT, "soup_pot"), (LOUNGE_BOWL, "cup"), (LOUNGE_CUP, "cup")), start=3 + len(LOUNGE_SHADOWS)):
-            layers.insert(index, dict(prop, furniture_ref=prop["id"]))
+        layers += [dict(LOUNGE_UMBRELLA)] + [dict(shadow) for shadow in LOUNGE_SHADOWS]
+        for prop, kind in ((LOUNGE_POT, "soup_pot"), (LOUNGE_BOWL, "cup"), (LOUNGE_CUP, "cup")):
+            layers.append(dict(prop, furniture_ref=prop["id"]))
             x, y = prop["pos"]
             width, height = prop["region"][2:]
             px, py = prop["pivot"]
@@ -241,7 +249,7 @@ def write_stage(stage_id, scene, top, bottom, rain, glow, extra):
     if extra == 'stall':
         scale = SCALE[stage_id]['rin']
         layers.extend(stall_layers(scale))
-        # 麵攤旁的矮凳畫在立繪裡；座面在骨盆下方（坐姿的髖高決定它的高度），這裡只登記坐的位置。
+        # 座面在骨盆下方（坐姿的髖高決定它的高度）。
         seat = meal_staging.SEAT_Y
         bx = meal_staging.BENCH_X
         furniture.append({"id": "stool", "kind": "seat", "rect": [bx, round(seat, 1), meal_staging.BENCH_WIDTH, round(FLOOR[stage_id] - seat, 1)], "plane": "actor"})
@@ -678,7 +686,6 @@ def build():
         ('rin', "這份要多少錢？"),
         ('ali', "放著吧。"),
     ])
-    lines_scene('ch1_b_stall', 'bubbles', [('ali', "先吃一碗熱麵吧。")])
     lines_scene('ch1_t_ali_4', 'dialogue', [('ali', "吃完再走。"), ('rin', "兩下，再一下。"), ('ali', "天快亮了。")])
     lines_scene('ch1_t_ali_3', 'dialogue', [
         ('rin', "這份要多少錢？"),

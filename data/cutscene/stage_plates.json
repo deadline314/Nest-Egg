@@ -310,6 +310,28 @@
     "street_pawn"
    ],
    "source": "b4d5d41adbc96cde"
+  },
+  "ch1_lounge_bar": {
+   "level": "ch1_lounge",
+   "rect": [
+    352,
+    162,
+    384,
+    216
+   ],
+   "path": "res://art/environment/stages/ch1_lounge_bar.webp",
+   "source": "752b76b77558e88f"
+  },
+  "ch1_stall_night": {
+   "level": "ch1_stall",
+   "rect": [
+    32,
+    137,
+    432,
+    243
+   ],
+   "path": "res://art/environment/stages/ch1_stall_night.webp",
+   "source": "e54379e179233493"
   }
  }
 }

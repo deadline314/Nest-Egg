@@ -43,6 +43,7 @@ func _open_source() -> NpcActor:
 	_main.call("_on_continue_requested")
 	await _until(func() -> bool: return _main.get("_screen") is Level and not _main.call("_route_pending"))
 	_check(GameState.has_flag(&"ch1_lounge_evening_done") and not GameState.has_flag(&"ch1_supper_done") and not GameState.has_flag(&"knows_ali_address") and Progression.credits == 233, "actual evening producer has no arranged supper result or target wallet")
+	GameState.set_flag(&"ch1_ali_walked_out")  # 她已經一起走出復原館，在攤子等著
 	_main.call("_on_area_requested", ROOM)
 	await _until(func() -> bool: return _main.get("_level_path") == ROOM and _main.get("_screen") is Level and (_main.get("_screen") as Level).is_initialized() and not _main.call("_route_pending"))
 	await _frames(8)

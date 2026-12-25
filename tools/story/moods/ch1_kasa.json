@@ -13,11 +13,11 @@
   "……不想。": "troubled"
  },
  "ch1_t_supper_choice_ordered": {
-  "妳留下來陪我吃，那兩百就不用給了。一個人吃麵很無聊欸。": "relaxed",
+  "現在還是熱的，要坐嗎？": "relaxed",
   "如果妳要先走，就現在付給我。錢不夠的話，先欠著也可以。": "relaxed"
  },
  "ch1_t_supper_choice_none": {
-  "我知道啊。所以我才問妳餓不餓。": "relaxed"
+  "現在還是熱的，要坐嗎？": "relaxed"
  },
  "ch1_t_supper_leave_options": {
   "好啊，那我就一個人吃兩人份。": "relaxed"

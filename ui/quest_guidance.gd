@@ -331,7 +331,7 @@ func _place_arrow() -> bool:
 			return false
 		position = exit["position"]
 		var target: LevelData = maps.areas[path]["data"]
-		caption = _text("route") % target.display_name_for(Story.language)
+		caption = _text("route") % PlaceNames.place(target, Story.language)   # 不帶「（天亮）」這種註記
 		hint = maps.marker_text(exit, GameState.world_flags, Story.language)
 	var screen := level.get_viewport().get_canvas_transform() * position
 	var bounds := Rect2(Vector2(18, 88), Vector2(604, 244))
