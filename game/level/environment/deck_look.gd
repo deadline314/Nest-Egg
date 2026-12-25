@@ -25,8 +25,6 @@ const SHADOW_OFFSET := Vector2(3.0, 4.0)
 
 static var _data: Dictionary = {}
 
-## 離地幾格以內改用自己站著的柱子（0＝能鎖牆就鎖牆）。
-var stand_tiles := 0
 var _path := ""
 var _texture: Texture2D
 
@@ -37,35 +35,19 @@ static func for_theme(theme: EnvironmentTheme) -> DeckLook:
 		return null
 	if _data.is_empty():
 		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(PATH))
-		if typeof(parsed) != TYPE_DICTIONARY or typeof(parsed.get("maps")) != TYPE_DICTIONARY or typeof(parsed.get("looks")) != TYPE_DICTIONARY:
-			push_error("[DeckLook] %s 讀不到 maps 與 looks，架子都用原本的鋼架" % PATH)
-			parsed = {"maps": {}, "looks": {}}
+		if typeof(parsed) != TYPE_DICTIONARY or typeof(parsed.get("maps")) != TYPE_DICTIONARY:
+			push_error("[DeckLook] %s 讀不到 maps，架子都用原本的鋼架" % PATH)
+			parsed = {"maps": {}}
 		_data = parsed
 	var id := str(_data["maps"].get(theme.resource_path.get_file().get_basename(), ""))
 	if id.is_empty():
 		return null
-	var entry: Variant = _data["looks"].get(id)
-	if typeof(entry) != TYPE_DICTIONARY or not ResourceLoader.exists(ART % id):
-		push_error("[DeckLook] %s 的架子外觀「%s」沒有資料或沒有圖（%s），改用鋼架" % [theme.resource_path, id, ART % id])
+	if not ResourceLoader.exists(ART % id):
+		push_error("[DeckLook] %s 的架子外觀「%s」沒有圖（%s），改用鋼架" % [theme.resource_path, id, ART % id])
 		return null
 	var look := DeckLook.new()
 	look._path = ART % id
-	look.stand_tiles = int((entry as Dictionary).get("stand_tiles", 0))
 	return look
-
-
-## 這根柱子（世界座標的外框）會不會擋在立面的門窗前面。
-func hides_opening(post: Rect2, walls: BackWallGeometry) -> bool:
-	if walls == null:
-		return false
-	var openings: Dictionary = _data.get("openings", {})
-	for side: float in [post.position.x, post.end.x]:
-		for module: Dictionary in walls.modules_at(side):
-			var rect: Rect2 = module["rect"]
-			var span: Array = openings.get(str(module["path"]).get_file().get_basename(), [])
-			if span.size() == 2 and post.intersects(Rect2(rect.position.x + float(span[0]), rect.position.y, float(span[1]) - float(span[0]), rect.size.y)):
-				return true
-	return false
 
 
 ## 貼圖由地形的快取給（和其他地形材質一樣），這裡留著一份才不會被放掉（BG-32）。
@@ -103,13 +85,13 @@ func draw_brace(canvas: CanvasItem, at: Vector2, side: float, stain: float) -> v
 	canvas.draw_set_transform(Vector2.ZERO)
 
 
-## 站在地上的柱子：柱頭托住梁，柱腳落在 bottom。
-func draw_post(canvas: CanvasItem, x: float, top: float, bottom: float) -> void:
+## 站著的柱子：柱頭托住梁，柱腳落在 bottom；foot＝false 是下半截被樓擋住。
+func draw_post(canvas: CanvasItem, x: float, top: float, bottom: float, foot: bool) -> void:
 	for pass_: Array in [[SHADOW_OFFSET, SHADOW], [Vector2.ZERO, Color.WHITE]]:
 		var shift: Vector2 = pass_[0]
 		_column(canvas, POST, Vector2(x + shift.x, top), bottom, pass_[1])
 	_piece(canvas, CAP, Vector2(x - CAP.size.x * 0.5, top))
-	if bottom - top > FOOT.size.y:
+	if foot and bottom - top > FOOT.size.y:
 		_piece(canvas, FOOT, Vector2(x - FOOT.size.x * 0.5, bottom - FOOT.size.y))
 
 

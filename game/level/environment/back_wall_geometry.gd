@@ -232,11 +232,6 @@ func is_near(x: float) -> bool:
 	return storey_height(x) >= NEAR_STOREY
 
 
-## 這個 x 所在的那一欄由哪些立面圖疊成；沒有立面回傳空的。
-func modules_at(x: float) -> Array:
-	var column := floori(x / _panel)
-	return modules[column] if column >= 0 and column < modules.size() else []
-
 func covers(rect: Rect2) -> bool:
 	var uncovered: Array[Rect2] = [rect]
 	for support in support_rects:
