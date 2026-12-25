@@ -61,12 +61,12 @@
   ],
   "kneel": {
    "back_thigh": -0.156,
-   "back_shin": 2.03,
-   "back_foot": -0.1,
-   "knee_radius": 1.23,
+   "back_shin": 2.07,
+   "back_foot": -0.26,
+   "knee_radius": 0.62,
    "front_foot_x": 0.92
   },
-  "squat": {"hip": 0.224, "chest": 0.2, "hip_drop": 15.3, "legs": [-2.01, 2.319, -1.594, 2.398], "arms": [-0.557, -1.281, 0.076, -1.556, 0.9, 0.76]},
+  "squat": {"hip": 0.224, "chest": 0.2, "hip_drop": 15.3, "legs": [-2.01, 2.319, -1.594, 2.398], "arms": [-0.557, -1.281, 0.075, -2.025, 0.9, 1.0]},
   "walk": {
    "hip_drop": 6.0,
    "chest": 0.22,
