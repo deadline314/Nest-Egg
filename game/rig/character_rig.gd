@@ -1468,6 +1468,7 @@ func _build_parts(skin: Dictionary) -> void:
 					"grip_texture": LitTextures.load_texture(grip_path, Vector2i(RigLibrary.vec2(grip_def.get("size")))),
 					"grip_pivot": RigLibrary.vec2(grip_def.get("pivot")), "open_scale": (part as Sprite2D).scale,
 					"grip_scale": Vector2.ONE * float(grip_scale), "offset": offset, "shaft": shaft if shaft.is_finite() else Vector2.ZERO, "closed": false})
+				_load_grip_shapes(_hand_grips[-1], entry.get("grip_shapes", {}), textures, base_dir)
 		(_skeleton if part is RigBodyMesh else target_bone).add_child(part)
 		if part is RigPartMesh:
 			_limb_art[part as RigPartMesh] = str(entry.get("texture", ""))
@@ -2371,6 +2372,45 @@ func _update_hand_grips(input: RigInput) -> void:
 			closed = closed or (second_hand_on_weapon and input.melee_second and not input.dead and (input.action == &"" or input.melee_grip))
 			closed = closed or (input.hand_grip_back and not input.dead)
 		_set_hand_closed(entry, closed)
+
+
+## 握拳以外的握法（character.json 的 grip_shapes：名稱→貼圖、接觸點 offset、手腕最多彎幾度 bend），例如拿筷子、托碗。壞掉的那一種記警告後略過。
+func _load_grip_shapes(entry: Dictionary, shapes: Variant, textures: Dictionary, base_dir: String) -> void:
+	entry["shapes"] = {&"": {"grip_texture": entry["grip_texture"], "grip_pivot": entry["grip_pivot"], "grip_scale": entry["grip_scale"], "offset": entry["offset"], "bend": -1.0}}
+	entry["bend"] = -1.0
+	for shape_name: String in (shapes if shapes is Dictionary else {}):
+		var shape: Dictionary = shapes[shape_name] if shapes[shape_name] is Dictionary else {}
+		var def: Dictionary = textures.get(str(shape.get("texture", "")), {})
+		var path := base_dir.path_join(str(def.get("file", "")))
+		var offset := RigLibrary.vec2(shape.get("offset"))
+		if def.is_empty() or not ResourceLoader.exists(path) or not offset.is_finite():
+			push_warning("[CharacterRig] %s/%s 的握法 %s 缺貼圖或接觸點，略過" % [skin_id, entry["bone"], shape_name])
+			continue
+		entry["shapes"][StringName(shape_name)] = {"grip_texture": LitTextures.load_texture(path, Vector2i(RigLibrary.vec2(def.get("size")))), "grip_pivot": RigLibrary.vec2(def.get("pivot")),
+			"grip_scale": Vector2.ONE * float(def.get("texture_scale", _texture_scale)), "offset": offset, "bend": deg_to_rad(clampf(float(shape.get("bend", 50.0)), 0.0, 90.0))}
+
+
+## 手合起來時用哪一種握法（空字串＝握拳）。沒有這種握法時回傳 false，維持原本的。
+func set_hand_shape(which: StringName, shape: StringName) -> bool:
+	for entry in _hand_grips:
+		if entry["bone"] != (&"hand_front" if which == &"front" else &"hand_back"):
+			continue
+		if not entry["shapes"].has(shape):
+			return false
+		entry.merge(entry["shapes"][shape], true)
+		if entry["closed"]:
+			entry["closed"] = false
+			_set_hand_closed(entry, true)
+		return true
+	return shape == &""
+
+
+## 這種握法手腕最多彎多少（弧度）；負的＝照握拳的上限。
+func grip_bend(hand: StringName) -> float:
+	for entry in _hand_grips:
+		if entry["bone"] == hand:
+			return entry["bend"]
+	return -1.0
 
 
 func _set_hand_closed(entry: Dictionary, closed: bool) -> void:

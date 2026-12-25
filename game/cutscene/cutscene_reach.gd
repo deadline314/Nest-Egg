@@ -63,6 +63,8 @@ static func problem(step: Dictionary) -> String:
 			return "release retains its grip until the hand returns"
 		if step["grip"] and step.has("contact"):
 			return "closed grip uses its registered palm point, not a resting-hand source pixel"
+	if step.has("shape") and (not step["shape"] is String or not step.get("grip", false)):
+		return "reach shape names a way of gripping and requires grip: true"
 	if step.get("space", "stage") not in ["stage", "actor", "prop", "part", "carry"]:
 		return "reach space must be stage, actor, prop, part or carry"
 	if step.get("space", "stage") == "prop" and (not step.get("prop") is String or not String(step["prop"]).is_valid_identifier()):

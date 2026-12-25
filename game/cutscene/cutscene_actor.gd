@@ -240,6 +240,8 @@ func set_hand_target(step: Dictionary, binding: StagePropBinding = null) -> bool
 		return false
 	if step.get("space", "stage") in ["prop", "part"] and binding == null and not step.get("release", false):
 		return false
+	if step.get("grip", false) and not rig.set_hand_shape(StringName(step["hand"]), StringName(str(step.get("shape", "")))):
+		return false
 	var resolved := step
 	var angle_offset := float(step.get("angle", 0.0))
 	if step.get("space", "stage") in ["prop", "part"] and not step.get("release", false):

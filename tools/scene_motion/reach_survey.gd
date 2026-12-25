@@ -88,7 +88,7 @@ func _measure(id: StringName, steps: Array, player: CutscenePlayer) -> void:
 			var wrist := rad_to_deg(wrapf(actor.rig.bone(chain[2]).rotation - PI * 0.5, -PI, PI))
 			var key := "%s|%d" % [id, index]
 			var limits := SoftBody.tuning("arms", actor.rig.skin_id)
-			var excess := maxf(absf(wrist) - (_wrist_limit if _wrist_limit > 0.0 else float(limits["fist" if reach.closing() and actor.rig.has_hand_grip(reach.hand) else "wrist"])), float(limits["elbow"]) - elbow)
+			var excess := maxf(absf(wrist) - (_wrist_limit if _wrist_limit > 0.0 else _wrist_max(actor.rig, reach, limits)), float(limits["elbow"]) - elbow)
 			var back := _lean_back(actor) if steps[index].get("space", "stage") != "carry" else 0.0
 			excess = maxf(excess, back - float(limits["lean_back"]))
 			var row: Dictionary = _found.get(key, {"scene": id, "step": index, "who": who, "hand": reach.hand, "pose": actor.pose, "wrist": 0.0, "elbow": 180.0, "back": 0.0, "excess": -INF, "missed": false, "space": steps[index].get("space", "stage")})
@@ -137,3 +137,11 @@ func _report(played: int, top: int) -> void:
 		if bad or i < top:
 			print("%s %s step %d %s/%s %s %s wrist %.0f elbow %.0f back %.0f%s" % ["REACH_OVER" if bad else "REACH", row["scene"], row["step"], row["who"], row["hand"], row["pose"], row["space"], row["wrist"], row["elbow"], row["back"], " 搆不到" if row["missed"] else ""])
 	print("REACH_SURVEY_DONE scenes=%d reaches=%d over=%d" % [played, rows.size(), over])
+
+
+## 這隻手現在最多能彎多少：張著、握拳照 body_model.json；拿筷子、托碗照外觀資料那一種握法的 bend。
+static func _wrist_max(rig: CharacterRig, reach: CutsceneReach, limits: Dictionary) -> float:
+	if not reach.closing() or not rig.has_hand_grip(reach.hand):
+		return float(limits["wrist"])
+	var bend := rig.grip_bend(&"hand_front" if reach.hand == &"front" else &"hand_back")
+	return float(limits["fist"]) if bend < 0.0 else rad_to_deg(bend)

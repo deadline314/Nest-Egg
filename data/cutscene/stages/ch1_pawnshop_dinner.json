@@ -249,7 +249,7 @@
     56,
     80
    ],
-   "scale": 0.1191,
+   "scale": 0.08337,
    "source_width": 112,
    "filter": "linear",
    "support": "放在餐桌上",
@@ -273,7 +273,7 @@
    "support": "擱在飯碗的碗緣上",
    "pos": [
     236.68,
-    237.78
+    239.21
    ],
    "region": [
     40,
@@ -293,29 +293,6 @@
   },
   {
    "kind": "sprite",
-   "id": "rin_bite",
-   "path": "res://art/environment/scene_props/pawnshop_kitchen_contacts/rice_bite.png",
-   "pos": [
-    0,
-    0
-   ],
-   "pivot": [
-    14,
-    9
-   ],
-   "scale": 0.1191,
-   "source_width": 28,
-   "filter": "linear",
-   "parent_prop": "meal_chopsticks",
-   "anchor": [
-    1110,
-    503
-   ],
-   "visible": false,
-   "actor_slot": 2
-  },
-  {
-   "kind": "sprite",
    "id": "k_bowl",
    "path": "res://art/environment/scene_props/pawnshop_kitchen_contacts/rice_bowl_full.png",
    "pos": [
@@ -326,7 +303,7 @@
     56,
     80
    ],
-   "scale": 0.1191,
+   "scale": 0.08337,
    "source_width": 112,
    "filter": "linear",
    "support": "放在餐桌上",
@@ -350,7 +327,7 @@
    "support": "擱在飯碗的碗緣上",
    "pos": [
     274.32,
-    237.78
+    239.21
    ],
    "region": [
     40,
@@ -380,7 +357,7 @@
     14,
     9
    ],
-   "scale": 0.1191,
+   "scale": 0.08337,
    "source_width": 28,
    "filter": "linear",
    "parent_prop": "k_chopsticks",

@@ -2293,7 +2293,7 @@
      "hand": "front",
      "to": [
       291.61,
-      231.17
+      232.6
      ],
      "time": 0,
      "angle": 2.642,
@@ -2329,11 +2329,12 @@
       72
      ],
      "time": 0.4,
-     "angle": 0.0,
+     "angle": -0.489,
      "wait": false,
      "space": "prop",
      "prop": "rin_bowl",
-     "grip": true
+     "grip": true,
+     "shape": "bowl"
     },
     {
      "do": "reach",
@@ -2359,8 +2360,7 @@
       87,
       72
      ],
-     "follow_rotation": false,
-     "over_hand": true
+     "follow_rotation": false
     },
     {
      "do": "prop_hold",
@@ -2375,8 +2375,8 @@
     },
     {
      "do": "prop_move",
-     "id": "meal_chopsticks",
-     "angle": 2.522,
+     "id": "rin_bowl",
+     "angle": -0.349,
      "time": 0.4,
      "wait": false
     },
@@ -2389,16 +2389,24 @@
       145
      ],
      "time": 0.4,
-     "angle": -0.15,
+     "angle": -1.047,
      "wait": false,
      "space": "part",
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      13.19,
-      9.81
+      14.74,
+      5.02
      ],
-     "grip": true
+     "grip": true,
+     "shape": "bowl"
+    },
+    {
+     "do": "prop_move",
+     "id": "meal_chopsticks",
+     "angle": 2.817,
+     "time": 0.4,
+     "wait": false
     },
     {
      "do": "reach",
@@ -2409,15 +2417,42 @@
       145
      ],
      "time": 0.4,
-     "angle": -1.0,
+     "angle": -0.6,
      "wait": true,
      "space": "part",
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      19.08,
-      -1.84
-     ]
+      18.35,
+      -0.15
+     ],
+     "grip": true
+    },
+    {
+     "do": "prop_visible",
+     "id": "meal_chopsticks",
+     "visible": false
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0,
+     "angle": -2.199,
+     "wait": true,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      7.2,
+      3.6
+     ],
+     "grip": true,
+     "shape": "chopsticks"
     },
     {
      "do": "say",
@@ -2476,7 +2511,7 @@
      "hand": "front",
      "to": [
       291.61,
-      231.17
+      232.6
      ],
      "time": 0.5,
      "angle": 2.642,
@@ -2504,21 +2539,9 @@
      "volume": 0
     },
     {
-     "do": "prop_visible",
-     "id": "rin_bite",
-     "visible": true
-    },
-    {
      "do": "prop",
      "id": "rin_bowl",
      "state": "half"
-    },
-    {
-     "do": "prop_move",
-     "id": "meal_chopsticks",
-     "angle": 2.842,
-     "time": 0.28,
-     "wait": false
     },
     {
      "do": "reach",
@@ -2528,76 +2551,30 @@
       152,
       145
      ],
-     "time": 0.28,
-     "angle": -0.15,
+     "time": 0.3,
+     "angle": -1.047,
      "wait": false,
      "space": "part",
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      10.19,
-      4.31
+      15.34,
+      5.22
      ],
-     "grip": true
-    },
-    {
-     "do": "reach",
-     "id": "rin",
-     "hand": "front",
-     "to": [
-      152,
-      145
-     ],
-     "time": 0.28,
-     "angle": -1.0,
-     "wait": true,
-     "space": "part",
-     "target_actor": "rin",
-     "part": "head",
-     "offset": [
-      11.24,
-      -3.48
-     ]
-    },
-    {
-     "do": "wait",
-     "time": 0.12
-    },
-    {
-     "do": "prop_visible",
-     "id": "rin_bite",
-     "visible": false
+     "grip": true,
+     "shape": "bowl"
     },
     {
      "do": "wait",
      "time": 0.1
     },
     {
-     "do": "prop_move",
-     "id": "meal_chopsticks",
-     "angle": 2.522,
-     "time": 0.28,
-     "wait": false
-    },
-    {
-     "do": "reach",
+     "do": "pose",
      "id": "rin",
-     "hand": "back",
-     "to": [
-      152,
-      145
-     ],
-     "time": 0.28,
-     "angle": -0.15,
-     "wait": false,
-     "space": "part",
-     "target_actor": "rin",
-     "part": "head",
-     "offset": [
-      13.19,
-      9.81
-     ],
-     "grip": true
+     "pose": "sit",
+     "expression": "bite",
+     "pose_reason": "回家吃晚飯，坐在有靠背的餐椅上。",
+     "pose_support": "左邊那張餐椅的椅面，背靠椅背；雙腳落在廚房地板。"
     },
     {
      "do": "reach",
@@ -2607,16 +2584,153 @@
       152,
       145
      ],
-     "time": 0.28,
-     "angle": -1.0,
+     "time": 0.3,
+     "angle": -2.199,
      "wait": true,
      "space": "part",
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      19.08,
-      -1.84
-     ]
+      0.6,
+      0.4
+     ],
+     "grip": true,
+     "shape": "chopsticks_rice"
+    },
+    {
+     "do": "wait",
+     "time": 0.14
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "sit",
+     "expression": "chew",
+     "pose_reason": "回家吃晚飯，坐在有靠背的餐椅上。",
+     "pose_support": "左邊那張餐椅的椅面，背靠椅背；雙腳落在廚房地板。"
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0,
+     "angle": -2.199,
+     "wait": true,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      0.6,
+      0.4
+     ],
+     "grip": true,
+     "shape": "chopsticks"
+    },
+    {
+     "do": "wait",
+     "time": 0.12
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0.3,
+     "angle": -1.047,
+     "wait": false,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      14.74,
+      5.02
+     ],
+     "grip": true,
+     "shape": "bowl"
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0.3,
+     "angle": -2.199,
+     "wait": false,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      7.2,
+      3.6
+     ],
+     "grip": true,
+     "shape": "chopsticks"
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "sit",
+     "expression": "",
+     "pose_reason": "回家吃晚飯，坐在有靠背的餐椅上。",
+     "pose_support": "左邊那張餐椅的椅面，背靠椅背；雙腳落在廚房地板。"
+    },
+    {
+     "do": "wait",
+     "time": 0.15
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "sit",
+     "expression": "chew",
+     "pose_reason": "回家吃晚飯，坐在有靠背的餐椅上。",
+     "pose_support": "左邊那張餐椅的椅面，背靠椅背；雙腳落在廚房地板。"
+    },
+    {
+     "do": "wait",
+     "time": 0.17
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "sit",
+     "expression": "",
+     "pose_reason": "回家吃晚飯，坐在有靠背的餐椅上。",
+     "pose_support": "左邊那張餐椅的椅面，背靠椅背；雙腳落在廚房地板。"
+    },
+    {
+     "do": "wait",
+     "time": 0.15
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "sit",
+     "expression": "chew",
+     "pose_reason": "回家吃晚飯，坐在有靠背的餐椅上。",
+     "pose_support": "左邊那張餐椅的椅面，背靠椅背；雙腳落在廚房地板。"
+    },
+    {
+     "do": "wait",
+     "time": 0.17
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "sit",
+     "expression": "",
+     "pose_reason": "回家吃晚飯，坐在有靠背的餐椅上。",
+     "pose_support": "左邊那張餐椅的椅面，背靠椅背；雙腳落在廚房地板。"
     },
     {
      "do": "say",
@@ -2626,21 +2740,9 @@
      "en": "I can still see them."
     },
     {
-     "do": "prop_visible",
-     "id": "rin_bite",
-     "visible": true
-    },
-    {
      "do": "prop",
      "id": "rin_bowl",
      "state": "half"
-    },
-    {
-     "do": "prop_move",
-     "id": "meal_chopsticks",
-     "angle": 2.842,
-     "time": 0.28,
-     "wait": false
     },
     {
      "do": "reach",
@@ -2650,76 +2752,30 @@
       152,
       145
      ],
-     "time": 0.28,
-     "angle": -0.15,
+     "time": 0.3,
+     "angle": -1.047,
      "wait": false,
      "space": "part",
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      10.19,
-      4.31
+      15.34,
+      5.22
      ],
-     "grip": true
-    },
-    {
-     "do": "reach",
-     "id": "rin",
-     "hand": "front",
-     "to": [
-      152,
-      145
-     ],
-     "time": 0.28,
-     "angle": -1.0,
-     "wait": true,
-     "space": "part",
-     "target_actor": "rin",
-     "part": "head",
-     "offset": [
-      11.24,
-      -3.48
-     ]
-    },
-    {
-     "do": "wait",
-     "time": 0.12
-    },
-    {
-     "do": "prop_visible",
-     "id": "rin_bite",
-     "visible": false
+     "grip": true,
+     "shape": "bowl"
     },
     {
      "do": "wait",
      "time": 0.1
     },
     {
-     "do": "prop_move",
-     "id": "meal_chopsticks",
-     "angle": 2.522,
-     "time": 0.28,
-     "wait": false
-    },
-    {
-     "do": "reach",
+     "do": "pose",
      "id": "rin",
-     "hand": "back",
-     "to": [
-      152,
-      145
-     ],
-     "time": 0.28,
-     "angle": -0.15,
-     "wait": false,
-     "space": "part",
-     "target_actor": "rin",
-     "part": "head",
-     "offset": [
-      13.19,
-      9.81
-     ],
-     "grip": true
+     "pose": "sit",
+     "expression": "bite",
+     "pose_reason": "回家吃晚飯，坐在有靠背的餐椅上。",
+     "pose_support": "左邊那張餐椅的椅面，背靠椅背；雙腳落在廚房地板。"
     },
     {
      "do": "reach",
@@ -2729,16 +2785,185 @@
       152,
       145
      ],
-     "time": 0.28,
-     "angle": -1.0,
+     "time": 0.3,
+     "angle": -2.199,
      "wait": true,
      "space": "part",
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      19.08,
-      -1.84
-     ]
+      0.6,
+      0.4
+     ],
+     "grip": true,
+     "shape": "chopsticks_rice"
+    },
+    {
+     "do": "wait",
+     "time": 0.14
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "sit",
+     "expression": "chew",
+     "pose_reason": "回家吃晚飯，坐在有靠背的餐椅上。",
+     "pose_support": "左邊那張餐椅的椅面，背靠椅背；雙腳落在廚房地板。"
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0,
+     "angle": -2.199,
+     "wait": true,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      0.6,
+      0.4
+     ],
+     "grip": true,
+     "shape": "chopsticks"
+    },
+    {
+     "do": "wait",
+     "time": 0.12
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0.3,
+     "angle": -1.047,
+     "wait": false,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      14.74,
+      5.02
+     ],
+     "grip": true,
+     "shape": "bowl"
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0.3,
+     "angle": -2.199,
+     "wait": false,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      7.2,
+      3.6
+     ],
+     "grip": true,
+     "shape": "chopsticks"
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "sit",
+     "expression": "",
+     "pose_reason": "回家吃晚飯，坐在有靠背的餐椅上。",
+     "pose_support": "左邊那張餐椅的椅面，背靠椅背；雙腳落在廚房地板。"
+    },
+    {
+     "do": "wait",
+     "time": 0.15
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "sit",
+     "expression": "chew",
+     "pose_reason": "回家吃晚飯，坐在有靠背的餐椅上。",
+     "pose_support": "左邊那張餐椅的椅面，背靠椅背；雙腳落在廚房地板。"
+    },
+    {
+     "do": "wait",
+     "time": 0.17
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "sit",
+     "expression": "",
+     "pose_reason": "回家吃晚飯，坐在有靠背的餐椅上。",
+     "pose_support": "左邊那張餐椅的椅面，背靠椅背；雙腳落在廚房地板。"
+    },
+    {
+     "do": "wait",
+     "time": 0.15
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "sit",
+     "expression": "chew",
+     "pose_reason": "回家吃晚飯，坐在有靠背的餐椅上。",
+     "pose_support": "左邊那張餐椅的椅面，背靠椅背；雙腳落在廚房地板。"
+    },
+    {
+     "do": "wait",
+     "time": 0.17
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "sit",
+     "expression": "",
+     "pose_reason": "回家吃晚飯，坐在有靠背的餐椅上。",
+     "pose_support": "左邊那張餐椅的椅面，背靠椅背；雙腳落在廚房地板。"
+    },
+    {
+     "do": "prop_move",
+     "id": "meal_chopsticks",
+     "angle": 2.817,
+     "time": 0,
+     "wait": false
+    },
+    {
+     "do": "prop_visible",
+     "id": "meal_chopsticks",
+     "visible": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0,
+     "angle": -0.6,
+     "wait": true,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      18.35,
+      -0.15
+     ],
+     "grip": true
     },
     {
      "do": "prop_move",
@@ -2748,17 +2973,25 @@
      "wait": false
     },
     {
+     "do": "prop_move",
+     "id": "rin_bowl",
+     "angle": 0,
+     "time": 0.4,
+     "wait": false
+    },
+    {
      "do": "reach",
      "id": "rin",
      "hand": "back",
      "to": [
-      231.69,
-      244.0
+      230.58,
+      244.28
      ],
      "time": 0.4,
-     "angle": -0.15,
+     "angle": -0.489,
      "wait": false,
-     "grip": true
+     "grip": true,
+     "shape": "bowl"
     },
     {
      "do": "reach",
@@ -2766,11 +2999,12 @@
      "hand": "front",
      "to": [
       236.68,
-      237.78
+      239.21
      ],
      "time": 0.4,
      "angle": -0.3,
-     "wait": true
+     "wait": true,
+     "grip": true
     },
     {
      "do": "sfx",
@@ -3023,7 +3257,7 @@
      "hand": "front",
      "to": [
       291.61,
-      231.17
+      232.6
      ],
      "time": 0.45,
      "angle": 2.642,
@@ -3263,7 +3497,7 @@
      "hand": "front",
      "to": [
       291.61,
-      231.17
+      232.6
      ],
      "time": 0,
      "angle": 2.642,
@@ -3396,7 +3630,7 @@
      "hand": "front",
      "to": [
       291.61,
-      231.17
+      232.6
      ],
      "time": 0.45,
      "angle": 2.642,
@@ -3529,7 +3763,7 @@
      "hand": "front",
      "to": [
       291.61,
-      231.17
+      232.6
      ],
      "time": 0.4,
      "angle": 2.642,
@@ -3561,11 +3795,12 @@
       72
      ],
      "time": 0.4,
-     "angle": 0.0,
+     "angle": -0.489,
      "wait": false,
      "space": "prop",
      "prop": "rin_bowl",
-     "grip": true
+     "grip": true,
+     "shape": "bowl"
     },
     {
      "do": "reach",
@@ -3591,8 +3826,7 @@
       87,
       72
      ],
-     "follow_rotation": false,
-     "over_hand": true
+     "follow_rotation": false
     },
     {
      "do": "prop_hold",
@@ -3607,8 +3841,8 @@
     },
     {
      "do": "prop_move",
-     "id": "meal_chopsticks",
-     "angle": 2.522,
+     "id": "rin_bowl",
+     "angle": -0.349,
      "time": 0.4,
      "wait": false
     },
@@ -3621,16 +3855,24 @@
       145
      ],
      "time": 0.4,
-     "angle": -0.15,
+     "angle": -1.047,
      "wait": false,
      "space": "part",
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      13.19,
-      9.81
+      14.74,
+      5.02
      ],
-     "grip": true
+     "grip": true,
+     "shape": "bowl"
+    },
+    {
+     "do": "prop_move",
+     "id": "meal_chopsticks",
+     "angle": 2.817,
+     "time": 0.4,
+     "wait": false
     },
     {
      "do": "reach",
@@ -3641,15 +3883,42 @@
       145
      ],
      "time": 0.4,
-     "angle": -1.0,
+     "angle": -0.6,
      "wait": true,
      "space": "part",
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      19.08,
-      -1.84
-     ]
+      18.35,
+      -0.15
+     ],
+     "grip": true
+    },
+    {
+     "do": "prop_visible",
+     "id": "meal_chopsticks",
+     "visible": false
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0,
+     "angle": -2.199,
+     "wait": true,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      7.2,
+      3.6
+     ],
+     "grip": true,
+     "shape": "chopsticks"
     },
     {
      "do": "sfx",
@@ -3657,21 +3926,9 @@
      "volume": 0
     },
     {
-     "do": "prop_visible",
-     "id": "rin_bite",
-     "visible": true
-    },
-    {
      "do": "prop",
      "id": "rin_bowl",
      "state": "low"
-    },
-    {
-     "do": "prop_move",
-     "id": "meal_chopsticks",
-     "angle": 2.842,
-     "time": 0.28,
-     "wait": false
     },
     {
      "do": "reach",
@@ -3681,76 +3938,30 @@
       152,
       145
      ],
-     "time": 0.28,
-     "angle": -0.15,
+     "time": 0.3,
+     "angle": -1.047,
      "wait": false,
      "space": "part",
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      10.19,
-      4.31
+      15.34,
+      5.22
      ],
-     "grip": true
-    },
-    {
-     "do": "reach",
-     "id": "rin",
-     "hand": "front",
-     "to": [
-      152,
-      145
-     ],
-     "time": 0.28,
-     "angle": -1.0,
-     "wait": true,
-     "space": "part",
-     "target_actor": "rin",
-     "part": "head",
-     "offset": [
-      11.24,
-      -3.48
-     ]
-    },
-    {
-     "do": "wait",
-     "time": 0.12
-    },
-    {
-     "do": "prop_visible",
-     "id": "rin_bite",
-     "visible": false
+     "grip": true,
+     "shape": "bowl"
     },
     {
      "do": "wait",
      "time": 0.1
     },
     {
-     "do": "prop_move",
-     "id": "meal_chopsticks",
-     "angle": 2.522,
-     "time": 0.28,
-     "wait": false
-    },
-    {
-     "do": "reach",
+     "do": "pose",
      "id": "rin",
-     "hand": "back",
-     "to": [
-      152,
-      145
-     ],
-     "time": 0.28,
-     "angle": -0.15,
-     "wait": false,
-     "space": "part",
-     "target_actor": "rin",
-     "part": "head",
-     "offset": [
-      13.19,
-      9.81
-     ],
-     "grip": true
+     "pose": "sit",
+     "expression": "bite",
+     "pose_reason": "回家吃晚飯，坐在有靠背的餐椅上。",
+     "pose_support": "左邊那張餐椅的椅面，背靠椅背；雙腳落在廚房地板。"
     },
     {
      "do": "reach",
@@ -3760,21 +3971,153 @@
       152,
       145
      ],
-     "time": 0.28,
-     "angle": -1.0,
+     "time": 0.3,
+     "angle": -2.199,
      "wait": true,
      "space": "part",
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      19.08,
-      -1.84
-     ]
+      0.6,
+      0.4
+     ],
+     "grip": true,
+     "shape": "chopsticks_rice"
     },
     {
-     "do": "prop_visible",
-     "id": "rin_bite",
-     "visible": true
+     "do": "wait",
+     "time": 0.14
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "sit",
+     "expression": "chew",
+     "pose_reason": "回家吃晚飯，坐在有靠背的餐椅上。",
+     "pose_support": "左邊那張餐椅的椅面，背靠椅背；雙腳落在廚房地板。"
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0,
+     "angle": -2.199,
+     "wait": true,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      0.6,
+      0.4
+     ],
+     "grip": true,
+     "shape": "chopsticks"
+    },
+    {
+     "do": "wait",
+     "time": 0.12
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0.3,
+     "angle": -1.047,
+     "wait": false,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      14.74,
+      5.02
+     ],
+     "grip": true,
+     "shape": "bowl"
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0.3,
+     "angle": -2.199,
+     "wait": false,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      7.2,
+      3.6
+     ],
+     "grip": true,
+     "shape": "chopsticks"
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "sit",
+     "expression": "",
+     "pose_reason": "回家吃晚飯，坐在有靠背的餐椅上。",
+     "pose_support": "左邊那張餐椅的椅面，背靠椅背；雙腳落在廚房地板。"
+    },
+    {
+     "do": "wait",
+     "time": 0.15
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "sit",
+     "expression": "chew",
+     "pose_reason": "回家吃晚飯，坐在有靠背的餐椅上。",
+     "pose_support": "左邊那張餐椅的椅面，背靠椅背；雙腳落在廚房地板。"
+    },
+    {
+     "do": "wait",
+     "time": 0.17
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "sit",
+     "expression": "",
+     "pose_reason": "回家吃晚飯，坐在有靠背的餐椅上。",
+     "pose_support": "左邊那張餐椅的椅面，背靠椅背；雙腳落在廚房地板。"
+    },
+    {
+     "do": "wait",
+     "time": 0.15
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "sit",
+     "expression": "chew",
+     "pose_reason": "回家吃晚飯，坐在有靠背的餐椅上。",
+     "pose_support": "左邊那張餐椅的椅面，背靠椅背；雙腳落在廚房地板。"
+    },
+    {
+     "do": "wait",
+     "time": 0.17
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "sit",
+     "expression": "",
+     "pose_reason": "回家吃晚飯，坐在有靠背的餐椅上。",
+     "pose_support": "左邊那張餐椅的椅面，背靠椅背；雙腳落在廚房地板。"
     },
     {
      "do": "prop",
@@ -3782,13 +4125,6 @@
      "state": "empty"
     },
     {
-     "do": "prop_move",
-     "id": "meal_chopsticks",
-     "angle": 2.842,
-     "time": 0.28,
-     "wait": false
-    },
-    {
      "do": "reach",
      "id": "rin",
      "hand": "back",
@@ -3796,76 +4132,30 @@
       152,
       145
      ],
-     "time": 0.28,
-     "angle": -0.15,
+     "time": 0.3,
+     "angle": -1.047,
      "wait": false,
      "space": "part",
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      10.19,
-      4.31
+      15.34,
+      5.22
      ],
-     "grip": true
-    },
-    {
-     "do": "reach",
-     "id": "rin",
-     "hand": "front",
-     "to": [
-      152,
-      145
-     ],
-     "time": 0.28,
-     "angle": -1.0,
-     "wait": true,
-     "space": "part",
-     "target_actor": "rin",
-     "part": "head",
-     "offset": [
-      11.24,
-      -3.48
-     ]
-    },
-    {
-     "do": "wait",
-     "time": 0.12
-    },
-    {
-     "do": "prop_visible",
-     "id": "rin_bite",
-     "visible": false
+     "grip": true,
+     "shape": "bowl"
     },
     {
      "do": "wait",
      "time": 0.1
     },
     {
-     "do": "prop_move",
-     "id": "meal_chopsticks",
-     "angle": 2.522,
-     "time": 0.28,
-     "wait": false
-    },
-    {
-     "do": "reach",
+     "do": "pose",
      "id": "rin",
-     "hand": "back",
-     "to": [
-      152,
-      145
-     ],
-     "time": 0.28,
-     "angle": -0.15,
-     "wait": false,
-     "space": "part",
-     "target_actor": "rin",
-     "part": "head",
-     "offset": [
-      13.19,
-      9.81
-     ],
-     "grip": true
+     "pose": "sit",
+     "expression": "bite",
+     "pose_reason": "回家吃晚飯，坐在有靠背的餐椅上。",
+     "pose_support": "左邊那張餐椅的椅面，背靠椅背；雙腳落在廚房地板。"
     },
     {
      "do": "reach",
@@ -3875,16 +4165,185 @@
       152,
       145
      ],
-     "time": 0.28,
-     "angle": -1.0,
+     "time": 0.3,
+     "angle": -2.199,
      "wait": true,
      "space": "part",
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      19.08,
-      -1.84
-     ]
+      0.6,
+      0.4
+     ],
+     "grip": true,
+     "shape": "chopsticks_rice"
+    },
+    {
+     "do": "wait",
+     "time": 0.14
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "sit",
+     "expression": "chew",
+     "pose_reason": "回家吃晚飯，坐在有靠背的餐椅上。",
+     "pose_support": "左邊那張餐椅的椅面，背靠椅背；雙腳落在廚房地板。"
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0,
+     "angle": -2.199,
+     "wait": true,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      0.6,
+      0.4
+     ],
+     "grip": true,
+     "shape": "chopsticks"
+    },
+    {
+     "do": "wait",
+     "time": 0.12
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0.3,
+     "angle": -1.047,
+     "wait": false,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      14.74,
+      5.02
+     ],
+     "grip": true,
+     "shape": "bowl"
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0.3,
+     "angle": -2.199,
+     "wait": false,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      7.2,
+      3.6
+     ],
+     "grip": true,
+     "shape": "chopsticks"
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "sit",
+     "expression": "",
+     "pose_reason": "回家吃晚飯，坐在有靠背的餐椅上。",
+     "pose_support": "左邊那張餐椅的椅面，背靠椅背；雙腳落在廚房地板。"
+    },
+    {
+     "do": "wait",
+     "time": 0.15
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "sit",
+     "expression": "chew",
+     "pose_reason": "回家吃晚飯，坐在有靠背的餐椅上。",
+     "pose_support": "左邊那張餐椅的椅面，背靠椅背；雙腳落在廚房地板。"
+    },
+    {
+     "do": "wait",
+     "time": 0.17
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "sit",
+     "expression": "",
+     "pose_reason": "回家吃晚飯，坐在有靠背的餐椅上。",
+     "pose_support": "左邊那張餐椅的椅面，背靠椅背；雙腳落在廚房地板。"
+    },
+    {
+     "do": "wait",
+     "time": 0.15
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "sit",
+     "expression": "chew",
+     "pose_reason": "回家吃晚飯，坐在有靠背的餐椅上。",
+     "pose_support": "左邊那張餐椅的椅面，背靠椅背；雙腳落在廚房地板。"
+    },
+    {
+     "do": "wait",
+     "time": 0.17
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "sit",
+     "expression": "",
+     "pose_reason": "回家吃晚飯，坐在有靠背的餐椅上。",
+     "pose_support": "左邊那張餐椅的椅面，背靠椅背；雙腳落在廚房地板。"
+    },
+    {
+     "do": "prop_move",
+     "id": "meal_chopsticks",
+     "angle": 2.817,
+     "time": 0,
+     "wait": false
+    },
+    {
+     "do": "prop_visible",
+     "id": "meal_chopsticks",
+     "visible": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0,
+     "angle": -0.6,
+     "wait": true,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      18.35,
+      -0.15
+     ],
+     "grip": true
     },
     {
      "do": "prop_move",
@@ -3894,17 +4353,25 @@
      "wait": false
     },
     {
+     "do": "prop_move",
+     "id": "rin_bowl",
+     "angle": 0,
+     "time": 0.4,
+     "wait": false
+    },
+    {
      "do": "reach",
      "id": "rin",
      "hand": "back",
      "to": [
-      231.69,
-      244.0
+      230.58,
+      244.28
      ],
      "time": 0.4,
-     "angle": -0.15,
+     "angle": -0.489,
      "wait": false,
-     "grip": true
+     "grip": true,
+     "shape": "bowl"
     },
     {
      "do": "reach",
@@ -3912,11 +4379,12 @@
      "hand": "front",
      "to": [
       236.68,
-      237.78
+      239.21
      ],
      "time": 0.4,
      "angle": -0.3,
-     "wait": true
+     "wait": true,
+     "grip": true
     },
     {
      "do": "sfx",

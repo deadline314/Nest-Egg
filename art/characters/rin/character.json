@@ -9,10 +9,16 @@
     "part": "head",
     "half_texture": "head_half",
     "closed_texture": "head_closed",
-    "timing": {}
+    "timing": {},
+    "expressions": { "bite": "head_bite", "chew": "head_chew" }
   },
   "description": "外觀（skin）定義：textures 是零件圖片的尺寸與支點；parts 是把圖片掛到骨頭上的方式。由 tools/comfyui/cut_layers.py 依分件圖層切出。",
   "textures": {
+    "head_bite": { "file": "parts/head_bite.png", "size": [168, 199], "pivot": [71.0, 189.0], "note": "art_src/characters/rin_eating/build.py" },
+    "head_chew": { "file": "parts/head_chew.png", "size": [168, 199], "pivot": [71.0, 189.0], "note": "art_src/characters/rin_eating/build.py" },
+    "hand_chopsticks": { "file": "parts/hand_chopsticks.png", "size": [163, 201], "pivot": [8.0, 122.0], "texture_scale": 0.02625, "note": "art_src/characters/rin_eating/build.py" },
+    "hand_chopsticks_rice": { "file": "parts/hand_chopsticks_rice.png", "size": [163, 206], "pivot": [8.0, 127.0], "texture_scale": 0.02625, "note": "art_src/characters/rin_eating/build.py" },
+    "hand_bowl": { "file": "parts/hand_bowl.png", "size": [210, 108], "pivot": [5.0, 71.0], "texture_scale": 0.02625, "note": "art_src/characters/rin_eating/build.py" },
     "hair_back_2": {
       "file": "parts/hair_back_2.png",
       "size": [
@@ -456,6 +462,7 @@
       "z": -6,
       "tint": 1.0,
       "grip_texture": "hand_left_grip",
+      "grip_shapes": { "bowl": { "texture": "hand_bowl", "offset": [4.87, 0.217], "bend": 60 } },
       "grip_offset": [
         1.67496,
         -0.01335
@@ -645,6 +652,7 @@
       "bone": "hand_front",
       "z": 10,
       "grip_texture": "hand_grip",
+      "grip_shapes": { "chopsticks": { "texture": "hand_chopsticks", "offset": [3.597, -3.12], "bend": 90 }, "chopsticks_rice": { "texture": "hand_chopsticks_rice", "offset": [3.597, -3.12], "bend": 90 } },
       "grip_offset": [
         1.15497,
         0.22769

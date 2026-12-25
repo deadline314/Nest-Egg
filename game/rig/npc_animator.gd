@@ -1302,7 +1302,8 @@ func _swing_arms(input: RigInput) -> void:
 func _palm_angle(chain: Array, target: Vector2, offset: Vector2, hand_angle: float) -> float:
 	if _wrist_limit >= PI:
 		return hand_angle
-	var limit := lerpf(_wrist_limit, _fist_limit, _fist[ARM_CHAINS.find(chain)])
+	var held := _rig.grip_bend(chain[2])
+	var limit := lerpf(_wrist_limit, _fist_limit if held < 0.0 else held, _fist[ARM_CHAINS.find(chain)])
 	var shoulder: Vector2 = _global_pos[chain[0]]
 	var upper := _rig.rest(chain[1]).length()
 	var lower := _rig.rest(chain[2]).length()

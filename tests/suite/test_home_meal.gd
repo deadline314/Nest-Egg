@@ -38,7 +38,7 @@ func _tray(level: Level) -> PropNode:
 	return null
 
 
-## 一整頓：碗裡的飯和桌上的菜都變少，碗蓋住托著它的手。
+## 一整頓：碗裡的飯和桌上的菜都變少；她吃飯時換成托碗和拿筷子的手，那兩種握法外觀資料裡都要有。
 func _test_dinner_on_stage() -> void:
 	var steps: Array = Story._scenes[String(DINNER)]["steps"]
 	var states := {}
@@ -46,7 +46,16 @@ func _test_dinner_on_stage() -> void:
 		if step["do"] == "prop":
 			states[step["id"]] = step["state"]
 	check(states.get("rin_bowl") == "empty" and states.get("k_bowl") == "half" and states.get("dining_table") == "little", "her bowl ends empty and the dishes are nearly gone")
-	check(steps.any(func(step: Dictionary) -> bool: return step["do"] == "prop_hold" and step["id"] == "rin_bowl" and step.get("over_hand", false)), "the bowl is drawn over the hand that holds it")
+	var rig := CharacterRig.new()
+	runner.add_child(rig)
+	rig.setup(PlayerVisual.SKIN_ID, "npc")
+	var shapes := {}
+	for step: Dictionary in steps:
+		if step["do"] == "reach" and step.has("shape"):
+			shapes[step["shape"]] = rig.set_hand_shape(StringName(step["hand"]), StringName(step["shape"]))
+	check(shapes.size() == 3 and shapes.values().all(func(ok: bool) -> bool: return ok), "she eats with a hand made for the bowl and one made for chopsticks: %s" % shapes)
+	check(not rig.set_hand_shape(&"front", &"no_such_shape") and rig.set_hand_shape(&"front", &"") and rig.grip_bend(&"hand_front") < 0.0, "an unknown shape is refused and the fist comes back")
+	rig.queue_free()
 	check(CutsceneChecker.estimate_seconds(Story._scenes[String(DINNER)]) + CutsceneChecker.estimate_seconds(Story._scenes["ch1_b_dinner"]) <= 60.0, "the whole dinner stays under a minute")
 
 

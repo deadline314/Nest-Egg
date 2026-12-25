@@ -7,7 +7,7 @@
 """
 from __future__ import annotations
 
-from math import cos, pi, sin
+from math import cos, pi, radians, sin
 
 from kitchen_level import BOWL_SCALE, FLOOR, PARTS, SCALE, TABLE_SLOT, TABLE_TOP, Kitchen, kitchen_stage, table_point
 from meal_staging import ATLAS, GRIP, LIPS, TIP
@@ -25,12 +25,11 @@ SEATED = {
     "k": dict(pose="sit", pose_reason="和凜隔著餐桌一起吃。", pose_support="右邊那張餐椅的椅面，背靠椅背；雙腳落在廚房地板。"),
 }
 # 飯碗的貼圖像素（paint_rice_bowl.py）
-BOWL_PX = BOWL_SCALE / 2
+BOWL_PX = BOWL_SCALE / 2 * .7                   # 一隻手托得住的飯碗，碗口約 12 公分
 BOWL_FOOT, BOWL_MOUTH, BOWL_HELD = (56, 80), (56, 40), (87, 72)
 RIN_BOWL, K_BOWL = [228.0, TABLE_TOP + 1], [283.0, TABLE_TOP + 1]
 STICKS_PX = .0125 * SCALE / 1.7
 STICKS = (TIP[0] - GRIP[0]) * STICKS_PX           # 手握的地方到筷子尖
-EAT, DIP = pi - .3, pi - .62                      # 筷子尖在嘴邊、在碗裡時筷子的方向
 K_DIP = pi - .75
 
 
@@ -78,7 +77,7 @@ def _place(who, bowl, side):
     """一個人的碗、筷子和筷子上的那一口。side：筷子擱向哪一邊。"""
     x, y = _mouth(bowl)
     sticks = "meal_chopsticks" if who == "rin" else "k_chopsticks"
-    return _bowl(f"{who}_bowl", bowl), _sticks(sticks, (x + 3 * side, y - 1), pi - .12 if side < 0 else .12), _bite(f"{who}_bite", sticks)
+    return _bowl(f"{who}_bowl", bowl), _sticks(sticks, (x + 3 * side, y - 1), pi - .12 if side < 0 else .12), *([_bite("k_bite", sticks)] if who == "k" else [])      # 凜那一口畫在她的手上
 
 
 # 坐著看的本子：斜斜朝著她攤開，鏡頭看到的是封面和一點頁邊；頁上寫什麼交給特寫（paint_notebook_reading.py）
@@ -139,44 +138,67 @@ def _pause(time):
 
 
 # ---------------------------------------------------------------- 凜：端碗、撥飯
-BOWL_AT, BOWL_LIPS = (9.5, 6.0), (6.5, .5)    # 碗口中間離嘴多遠：端著的時候、碗緣靠到嘴邊的時候
+# 手的圖在 art_src/characters/rin_eating：拿筷子的手接觸點是筷子尖，所以目標直接寫筷子尖要到哪裡；托碗的手接觸點是碗身的 BOWL_HELD。
+BOWL_AT, BOWL_LIPS = (11.4, 3.4), (12.0, 3.6)      # 碗口中間離嘴多遠：端在下巴前；送飯進嘴時碗讓開一點
+PALM = radians(-28)                              # 碗平平托在手上時手的方向
+TILT = radians(-20)                              # 端起來以後碗口往嘴邊斜，手跟著斜
+CUP = radians(-60)                               # 端著碗時手的方向：手腕在碗的下面，手肘才垂在身體旁邊，不會翹到背後
+FEED, SCOOP = radians(-126), radians(-126)       # 筷子尖在嘴邊、在碗裡時手的方向（圖裡是 -144，轉不超過 20 度）
+IN_MOUTH = (.6, .4)
+IN_HAND = pi - radians(18.6)                      # 手在碗邊時筷子的方向：桌上那雙和手裡那雙在這裡交換，看不出換過
 
 
-def _under(bowl):
-    """碗口在 bowl 時，托著碗底的手離嘴多遠。"""
-    return tuple(bowl[i] + (BOWL_HELD[i] - BOWL_MOUTH[i]) * BOWL_PX for i in (0, 1))
+def _bowl_at(mouth, time, wait=False):
+    """端著碗，碗口離嘴 mouth。"""
+    x, y = ((BOWL_HELD[i] - BOWL_MOUTH[i]) * BOWL_PX for i in (0, 1))
+    offset = mouth[0] + x * cos(TILT) - y * sin(TILT), mouth[1] + x * sin(TILT) + y * cos(TILT)
+    return _at_lips(offset, hand="back", time=time, angle=CUP, wait=wait, grip=True, shape="bowl")
 
 
-PALM_UP = -.15            # 手掌朝上托著碗
-EAT_HAND = (-STICKS * cos(EAT), -STICKS * sin(EAT))
-DIP_HAND = (BOWL_AT[0] - STICKS * cos(DIP), BOWL_AT[1] - 1 - STICKS * sin(DIP))
+def _tip_at(offset, time, angle, shape="chopsticks", wait=True):
+    """拿著筷子，筷子尖離嘴 offset。"""
+    return _at_lips(offset, time=time, angle=angle, grip=True, shape=shape, wait=wait)
+
+
+def _in_bowl(mouth):
+    return mouth[0] - 4.2, mouth[1] + .2
+
+
+def _face(expression):
+    return dict(do="pose", id="rin", pose="sit", expression=expression, pose_reason=SEATED["rin"]["pose_reason"], pose_support=SEATED["rin"]["pose_support"])
+
+
+def _fist_by_bowl(time):
+    """握著桌上那雙筷子，筷子尖就在碗裡。"""
+    tip = _in_bowl(BOWL_AT)
+    return _at_lips((tip[0] - STICKS * cos(IN_HAND), tip[1] - STICKS * sin(IN_HAND)), time=time, angle=-.6, grip=True)
 
 
 def lift_bowl(time=.4):
     """遠的那隻手端碗，近的那隻手拿起筷子。"""
     return [
-        _reach("rin", BOWL_HELD, hand="back", space="prop", prop="rin_bowl", time=time, wait=False),
+        _reach("rin", BOWL_HELD, hand="back", space="prop", prop="rin_bowl", time=time, angle=PALM, wait=False, grip=True, shape="bowl"),
         _reach("rin", GRIP, space="prop", prop="meal_chopsticks", time=time, grip=True),
-        dict(_hold("rin", "rin_bowl", BOWL_HELD, "back"), over_hand=True), _hold("rin", "meal_chopsticks", GRIP),
-        _turn("meal_chopsticks", DIP, time),
-        _at_lips(_under(BOWL_AT), hand="back", time=time, angle=PALM_UP, wait=False), _at_lips(DIP_HAND, time=time, angle=-1.0),
+        _hold("rin", "rin_bowl", BOWL_HELD, "back"), _hold("rin", "meal_chopsticks", GRIP),
+        _turn("rin_bowl", TILT, time), _bowl_at(BOWL_AT, time), _turn("meal_chopsticks", IN_HAND, time), _fist_by_bowl(time),
+        _show("meal_chopsticks", False), _tip_at(_in_bowl(BOWL_AT), 0, SCOOP),
     ]
 
 
-def bite(left, time=.28, clink=False):
-    """從碗裡撥一口飯到嘴裡；left 是吃完這口剩多少；clink：筷子碰到碗，兩三口才響一次。"""
-    return [*([_sound("dinner_chopsticks")] if clink else []), _show("rin_bite"), _state("rin_bowl", left), _turn("meal_chopsticks", EAT, time),
-            _at_lips(_under(BOWL_LIPS), hand="back", time=time, angle=PALM_UP, wait=False), _at_lips(EAT_HAND, time=time, angle=-1.0),
-            _pause(.12), _show("rin_bite", False), _pause(.1), _turn("meal_chopsticks", DIP, time),
-            _at_lips(_under(BOWL_AT), hand="back", time=time, angle=PALM_UP, wait=False), _at_lips(DIP_HAND, time=time, angle=-1.0)]
+def bite(left, time=.3, clink=False):
+    """從碗裡撥一口飯到嘴裡，手停一下再放下來嚼；left 是吃完這口剩多少；clink：筷子碰到碗，兩三口才響一次。"""
+    return [*([_sound("dinner_chopsticks")] if clink else []), _state("rin_bowl", left), _bowl_at(BOWL_LIPS, time), _pause(.1), _face("bite"),
+            _tip_at(IN_MOUTH, time, FEED, "chopsticks_rice"), _pause(.14), _face("chew"), _tip_at(IN_MOUTH, 0, FEED), _pause(.12),
+            _bowl_at(BOWL_AT, time), _tip_at(_in_bowl(BOWL_AT), time, SCOOP, wait=False),
+            *(step for _ in range(2) for step in (_face(""), _pause(.15), _face("chew"), _pause(.17))), _face("")]
 
 
 def put_down_bowl(time=.4):
     """碗和筷子放回原來的地方。"""
     foot = [RIN_BOWL[i] + (BOWL_HELD[i] - BOWL_FOOT[i]) * BOWL_PX for i in (0, 1)]
     mouth = _mouth(RIN_BOWL)
-    return [_turn("meal_chopsticks", pi - .12, time), _reach("rin", foot, hand="back", time=time, angle=PALM_UP, wait=False),
-            _reach("rin", _grip_at((mouth[0] - 3, mouth[1] - 1), pi - .12), time=time, angle=-.3),
+    return [_turn("meal_chopsticks", IN_HAND, 0), _show("meal_chopsticks"), _fist_by_bowl(0), _turn("meal_chopsticks", pi - .12, time), _turn("rin_bowl", 0, time), _reach("rin", foot, hand="back", time=time, angle=PALM, wait=False, grip=True, shape="bowl"),
+            _reach("rin", _grip_at((mouth[0] - 3, mouth[1] - 1), pi - .12), time=time, angle=-.3, grip=True),
             _sound("dinner_bowl_down"), dict(do="prop_release", id="rin_bowl"), dict(do="prop_release", id="meal_chopsticks")]
 
 
