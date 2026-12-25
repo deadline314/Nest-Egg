@@ -17,6 +17,7 @@ func run() -> void:
 	await _test_cyber_motion()
 	await _test_reload_prompt_clearance()
 	await _test_corner_instrument_obstacles()
+	await _test_yield()
 	await _test_ammo_and_pulse()
 	await _test_aim_feedback_accessibility()
 	await _test_localized_hud_help()
@@ -29,6 +30,31 @@ func run() -> void:
 	await _test_radio_tall_clearance(false)
 	await _test_radio_tall_clearance(true)
 	await _test_radio_crowded_gutter()
+
+
+## 有人在數字後面就變淡（NE-670）：離開才恢復，在邊緣來回走不閃，紅色警示留得比較亮。
+func _test_yield() -> void:
+	var level := await start_level(PropsSuite.level_data(), 2)
+	var player := level.player
+	var fade := HudYield.new()
+	fade.weapon.rect = Rect2(500, 280, 120, 62)
+	var at := func(x: float) -> Transform2D: return Transform2D(0.0, Vector2(x, 330) - player.global_position)
+	for i in 30:
+		fade.update(1.0 / 60.0, player, at.call(560.0))
+	check(is_equal_approx(fade.weapon.alpha, HudYield.FADED) and fade.boss.alpha == 1.0, "the numbers she stands behind fade, the others stay")
+	var lowest := 0.0
+	for i in 120:
+		fade.update(1.0 / 60.0, player, at.call(500.0 - 14.0 - (6.0 if i % 8 < 4 else 0.0)))
+		lowest = maxf(lowest, fade.weapon.alpha)
+	check(lowest <= HudYield.FADED + 0.001, "stepping back and forth at the edge does not flicker (%.2f)" % lowest)
+	fade.weapon.warning = true
+	for i in 30:
+		fade.update(1.0 / 60.0, player, at.call(560.0))
+	check(is_equal_approx(fade.weapon.alpha, HudYield.FADED_WARNING), "a red warning keeps more of its light")
+	for i in 60:
+		fade.update(1.0 / 60.0, player, at.call(300.0))
+	check(is_equal_approx(fade.weapon.alpha, 1.0), "the numbers come back when she leaves")
+	await end_level(level)
 
 
 func _test_reload_prompt_clearance() -> void:
@@ -496,9 +522,9 @@ func _test_localized_hud_help() -> void:
 		"en": ["right before it hits", "Your guard broke."],
 	}
 	var locales := {
-		"zh": ["開啟操作說明", "剩 3 條命", "使用", "背包", "充滿後"],
-		"ja": ["操作説明を開く", "残機 ×3", "使う", "所持品", "溜まったら"],
-		"en": ["Show controls", "Lives ×3", "Use", "Bag", "when it's full"],
+		"zh": ["暫停，按鍵在設定裡看", "剩 3 條命", "使用", "背包", "充滿後"],
+		"ja": ["ポーズ。キーは設定で確認", "残機 ×3", "使う", "所持品", "溜まったら"],
+		"en": ["Pause. Keys are in Settings", "Lives ×3", "Use", "Bag", "when it's full"],
 	}
 	var legacy := ConsumableData.new()
 	legacy.display_name = "原名"

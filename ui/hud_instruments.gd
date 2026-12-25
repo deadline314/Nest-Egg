@@ -25,6 +25,8 @@ const KICK_TIME := 0.09
 const KICK := 3.0
 
 var presence := HudPresence.new()
+## 有人在後面時的讓位（NE-670）；頭目血條那一塊由 HUD 填。
+var yielding := HudYield.new()
 ## 手上能不能用槍（1 → 0 淡出）。
 var _armed := 1.0
 var health := -1
@@ -138,6 +140,7 @@ func _process(delta: float) -> void:
 	var hold := HudRules.hud_combat() or is_low() or reloading or (mag_size > 0 and mag == 0)
 	var hidden := (health <= 0 and max_health > 0) or (is_instance_valid(player) and player.is_watching())  # 頭目登場時站著看，不能操作，也不擋住人
 	var always := not HudRules.is_minimal() or not Settings.get_hud_auto_hide()
+	animating = _update_yield(delta, player) or animating
 	var before := presence.alpha
 	presence.update(delta, hold, not always, hidden)
 	animating = animating or presence.alpha != before
@@ -157,6 +160,17 @@ func _process(delta: float) -> void:
 		queue_redraw()
 
 
+## 主角或在打的敵人走到數字後面就變淡。回傳透明度有沒有變。
+func _update_yield(delta: float, player: Player) -> bool:
+	var before := yielding.vitals.alpha + yielding.weapon.alpha
+	yielding.vitals.rect = _vitals_rect()
+	yielding.vitals.warning = is_low()
+	yielding.weapon.rect = _weapon_rect() if weapon != null else Rect2()
+	yielding.weapon.warning = is_ammo_low()
+	yielding.update(delta, player, get_viewport().get_canvas_transform())
+	return yielding.vitals.alpha + yielding.weapon.alpha != before
+
+
 func _draw() -> void:
 	var alpha := _weapon_alpha()
 	_fill.visible = false
@@ -171,12 +185,12 @@ func _draw() -> void:
 # ---------------------------------------------------------------------------
 
 func _weapon_alpha() -> float:
-	return presence.alpha * _armed
+	return presence.alpha * _armed * yielding.weapon.alpha
 
 
 ## 戰鬥外淡掉；沒滿血時不會完全消失。
 func _vitals_alpha() -> float:
-	return maxf(presence.alpha, _rest)
+	return maxf(presence.alpha, _rest) * yielding.vitals.alpha
 
 
 func _vitals_rect() -> Rect2:
