@@ -1056,6 +1056,7 @@
   "art/environment/facades/street_tower_g2.png": {"sha": "047f409c7ca46f15", "verdict": "none", "read": "whole"},
   "art/environment/facades/street_tower_g3.png": {"sha": "3f42a9f3725cf461", "verdict": "none", "read": "whole"},
   "art/environment/facades/street_tower_g4.png": {"sha": "ed8b75b94dc5d686", "verdict": "none", "read": "whole"},
+  "art/environment/facades/street_tower_g5.png": {"sha": "304c2730190a3147", "verdict": "none", "read": "whole"},
   "art/environment/facades/street_wall_b0.png": {"sha": "19c90d59fd8e62c9", "verdict": "none", "read": "whole"},
   "art/environment/facades/street_wall_cap0.png": {"sha": "520698bfec711260", "verdict": "none", "read": "whole"},
   "art/environment/facades/street_wall_cap1.png": {"sha": "699015584e633a7a", "verdict": "none", "read": "whole"},

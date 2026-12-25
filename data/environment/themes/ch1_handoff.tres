@@ -22,7 +22,7 @@ label = "復原館外交接櫃"
 script = ExtResource("8_facade_building")
 from_tile = 0
 facade = ExtResource("9_street_tower")
-ground = PackedInt32Array(4, 4, 3, 4)
+ground = PackedInt32Array(4, 5, 3, 4)
 floors = Array[PackedInt32Array]([PackedInt32Array(1, 4, 0, 1)])
 cap = PackedInt32Array(0, 1, 2, 0)
 

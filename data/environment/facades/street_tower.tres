@@ -6,12 +6,12 @@
 script = ExtResource("1_h6sku")
 id = &"street_tower"
 display_name = "鐵籠窗的大樓（冷色燈）"
-ground = PackedStringArray("res://art/environment/facades/street_tower_g0.png", "res://art/environment/facades/street_tower_g1.png", "res://art/environment/facades/street_tower_g2.png", "res://art/environment/facades/street_tower_g3.png", "res://art/environment/facades/street_tower_g4.png")
+ground = PackedStringArray("res://art/environment/facades/street_tower_g0.png", "res://art/environment/facades/street_tower_g1.png", "res://art/environment/facades/street_tower_g2.png", "res://art/environment/facades/street_tower_g3.png", "res://art/environment/facades/street_tower_g4.png", "res://art/environment/facades/street_tower_g5.png")
 body = PackedStringArray("res://art/environment/facades/street_tower_b0.png", "res://art/environment/facades/street_tower_b1.png", "res://art/environment/facades/street_tower_b2.png", "res://art/environment/facades/street_tower_b3.png", "res://art/environment/facades/street_tower_b4.png")
 cap = PackedStringArray("res://art/environment/facades/street_tower_cap0.png", "res://art/environment/facades/street_tower_cap1.png", "res://art/environment/facades/street_tower_cap2.png")
 ground_height = 88.0
 body_height = 72.0
 cap_height = 24.0
-lights = {"street_tower_g2": Vector3(0, 38, 1.4375)}
+lights = {"street_tower_g2": Vector3(0, 38, 1.4375), "street_tower_g5": Vector3(38, 13.8, 0.5625)}
 light_color = Color(0.72, 0.92, 0.95, 1)
 barred = {"street_tower_g0": Vector2(34, 30)}
