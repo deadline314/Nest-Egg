@@ -222,17 +222,26 @@ def smooth(a: np.ndarray, lo: float, hi: float) -> np.ndarray:
 # Photographed fire read as a flamethrower at sixteen pixels, so the flashes are drawn.
 # Gas leaving a barrel: name -> [forward jet length, its half angle, side jets (angle, length, half angle), variants]. Lengths are fractions of the cell.
 BURSTS = {
-    "flash_rifle": {"jet": 0.92, "spread": 0.15, "sides": [(0.62, 0.42, 0.17), (1.15, 0.26, 0.16)], "count": 8},
-    "flash_small": {"jet": 0.8, "spread": 0.24, "sides": [(0.75, 0.3, 0.2)], "count": 8},
+    # The rifle's brake throws most of the gas out to both sides; "sure" means no jet is ever left out.
+    "flash_rifle": {"jet": 0.62, "spread": 0.2, "sides": [(1.12, 0.5, 0.27), (0.7, 0.26, 0.16)], "count": 8, "tones": "fire", "size": (104, 104), "calm": 0.6, "rags": 3, "sure": True},
+    # The smg: one short jet that leans another way every shot.
+    "flash_small": {"jet": 0.9, "spread": 0.22, "sides": [(0.95, 0.34, 0.2)], "count": 8, "tones": "fire", "size": (96, 80), "lean": 0.42, "rags": 2},
     "flash_shotgun": {"jet": 0.94, "spread": 0.3, "sides": [(0.5, 0.7, 0.16)], "count": 6},
     # The shotgun's three muzzles (NE-641) are cut in flat steps like the rolling fire: name them with "tones".
     "flash_breath": {"jet": 0.72, "spread": 0.5, "sides": [(0.62, 0.7, 0.24), (1.1, 0.42, 0.2)], "count": 5, "tones": "fire"},
     "flash_choke": {"jet": 0.97, "spread": 0.1, "sides": [(0.13, 0.5, 0.05)], "count": 5, "tones": "fire", "size": (208, 48), "calm": 0.32},
     "flash_arc": {"jet": 0.62, "spread": 0.2, "sides": [(0.42, 0.55, 0.1)], "count": 5, "tones": "cold"},
+    # The pistol: a short round ball with a few torn tongues.
+    "flash_pistol": {"jet": 0.92, "spread": 0.5, "sides": [(0.8, 0.62, 0.3), (1.4, 0.4, 0.26)], "count": 6, "tones": "fire", "size": (96, 88), "rags": 2},
+    # The railgun: a thin torn arc of gas along the barrel and two short vents, no star at the muzzle (it read as an arrowhead).
+    "flash_rail": {"jet": 0.98, "spread": 0.07, "sides": [(1.25, 0.2, 0.12), (0.2, 0.5, 0.05)], "count": 5, "tones": "cold", "size": (208, 64), "calm": 0.4},
+    # Not a muzzle: metal struck so hard that it glows, torn to all sides.
+    "hot_spot": {"jet": 1.0, "spread": 0.3, "sides": [(0.95, 0.95, 0.24), (2.35, 0.7, 0.28)], "count": 4, "tones": "hot", "size": (72, 72), "rags": 1, "centre": True, "sure": True, "calm": 0.8},
 }
 # (heat where the step begins, its colour), from the torn rim to the core.
 TONES = {
     "fire": ((0.05, (0.33, 0.06, 0.03)), (0.15, (0.80, 0.21, 0.05)), (0.32, (1.0, 0.48, 0.11)), (0.56, (1.0, 0.80, 0.42))),
+    "hot": ((0.05, (0.62, 0.13, 0.03)), (0.16, (1.0, 0.45, 0.10)), (0.34, (1.0, 0.86, 0.62))),
     "cold": ((0.05, (0.30, 0.08, 0.05)), (0.14, (0.86, 0.34, 0.12)), (0.30, (0.62, 0.74, 0.92)), (0.55, (0.88, 0.95, 1.0))),
 }
 
@@ -245,7 +254,7 @@ def burst(name: str, seed: int) -> tuple[Image.Image, tuple[float, float]]:
     w, h = spec.get("size", (128, 88))
     ss = 3
     y, x = np.mgrid[0:h * ss, 0:w * ss].astype(np.float32) / (w * ss)
-    ax, ay = 0.09, h / w / 2
+    ax, ay = 0.5 if spec.get("centre") else 0.09, h / w / 2
     dx, dy = x - ax, y - ay
     warp = lambda s, k: (noise(w * ss, h * ss, s, s, seed * 7 + k) - 0.5)
     calm = spec.get("calm", 1.0)  # a long thin flash wanders less and starts from a smaller ball of gas
@@ -253,16 +262,17 @@ def burst(name: str, seed: int) -> tuple[Image.Image, tuple[float, float]]:
     dy = dy + calm * warp(16, 3) * 0.12 + calm * warp(6, 4) * 0.05
     r = np.hypot(dx, dy) + 1e-4
     angle = np.arctan2(dy, dx)
-    lobes = [(rng.uniform(-0.09, 0.09), spec["jet"] * rng.uniform(0.72, 1.0), spec["spread"] * rng.uniform(0.8, 1.25))]
+    lean = spec.get("lean", 0.09)
+    lobes = [(rng.uniform(-lean, lean), spec["jet"] * rng.uniform(0.72, 1.0), spec["spread"] * rng.uniform(0.8, 1.25))]
     for tilt, length, half in spec["sides"]:
         for side in (-1, 1):
-            if rng.random() < 0.8:
+            if rng.random() < 0.8 or spec.get("sure"):
                 lobes.append((side * tilt * rng.uniform(0.75, 1.25), length * rng.uniform(0.45, 1.15), half * rng.uniform(0.8, 1.3)))
     density = np.zeros_like(r)
     for tilt, length, half in lobes:
         reach = length * (1 - ax) * np.exp(-((angle - tilt) / half) ** 2)
         density = np.maximum(density, 1 - r / np.maximum(reach, 1e-3))
-    r = np.hypot(np.where(dx < 0, dx * 3.2, dx), dy)  # rounded at the back: the gas starts inside the barrel
+    r = np.hypot(np.where(dx < 0, dx * (1 if spec.get("centre") else 3.2), dx), dy)  # rounded at the back: the gas starts inside the barrel
     density = np.maximum(density, 0.9 - r / (0.12 * calm ** 0.6))  # the ball of gas at the muzzle itself
     grain = noise(w * ss, h * ss, 5, 3, seed * 7 + 5)
     density = density + (grain - 0.55) * 0.5 * smooth(r, 0.05, 0.5) * smooth(density, -0.12, 0.05)
@@ -271,7 +281,7 @@ def burst(name: str, seed: int) -> tuple[Image.Image, tuple[float, float]]:
         heat *= np.clip((x * w - 6) / 3, 0, 1) * edge_fade(heat.shape, 14)
         blobs, count = ndimage.label(heat > 0.05)  # keep the flame and the few big torn pieces; the rest would be specks
         sizes = ndimage.sum_labels(np.ones_like(heat), blobs, np.arange(count + 1))
-        heat *= np.isin(blobs, [k for k in np.argsort(-sizes[1:])[:5] + 1 if sizes[k] > 260])
+        heat *= np.isin(blobs, [k for k in np.argsort(-sizes[1:])[:spec.get("rags", 5)] + 1 if sizes[k] > 260])
         rgb = np.zeros((*heat.shape, 3), np.float32)
         for start, colour in TONES[spec["tones"]]:
             step = smooth(heat, start, start + 0.02)[..., None]
@@ -406,6 +416,94 @@ def tracer_rows() -> Image.Image:
     return out
 
 
+# The player's own guns: a thin hard-edged streak in flat steps, bright only at the very front. name: head length, half width, tail width at the head, how much of the tail is torn off.
+HARD_ROUNDS = {"pistol": (1.25, 0.25, 0.19, 0.5), "compact": (0.95, 0.2, 0.15, 0.75), "rifle": (1.6, 0.2, 0.17, 0.3), "laser": (1.6, 0.19, 0.18, 0.05)}
+
+
+def hard_rounds() -> Image.Image:
+    """Same layout as tracer_rows (tail, head, core tail, core head) but without any glow: every edge is a cut."""
+    size, ss = 64, 4
+    out = Image.new("RGBA", (size * 8, size * len(HARD_ROUNDS)), (255, 255, 255, 0))
+    u = np.linspace(0, 1, size * 2 * ss)[None, :]
+    v = np.linspace(-1.6, 1.6, size * ss)[:, None]
+    hx = np.linspace(-1.6, 1.6, size * ss)[None, :]
+    for row, (length, width, tail_w, torn) in enumerate(HARD_ROUNDS.values()):
+        n = noise(size * 2 * ss, size * ss, 26, 5, 300 + row)
+        cut = lambda half, y: smooth(half - np.abs(y), -0.012, 0.012)
+        half = tail_w * u ** 0.75
+        step = u - np.abs(v) * 0.55 + (n - 0.5) * 0.3  # the steps end in a torn point, not in a straight cut
+        tail = cut(half, v) * np.where(n > torn * (1 - u / 0.7) + 0.12, 1.0, 0.0) * np.select([step > 0.66, step > 0.36], [0.85, 0.5], 0.24)
+        tail_core = cut(tail_w * 0.62 * np.clip((u - 0.68) / 0.32, 0, 1), v)
+        front = np.clip(hx / length, 0, 1)
+        back = np.clip((hx + 1.6) / 1.6, 0, 1)
+        nose = np.where(hx < 0, tail_w + (width - tail_w) * back ** 1.4, width * np.sqrt(np.clip(1 - front ** 1.6, 0, 1)))
+        head = cut(nose, v) * (hx < length)
+        head_core = cut(np.where(hx < 0, tail_w * 0.62 + (width - tail_w) * 0.62 * back, nose - width * 0.34), v) * (hx < length * 0.86)
+        for i, alpha in enumerate([tail, head, tail_core, head_core]):
+            wide = np.broadcast_to(alpha, (size * ss, alpha.shape[1])).astype(np.float32)
+            small = Image.fromarray((np.clip(wide, 0, 1) * 255).astype(np.uint8)).resize((wide.shape[1] // ss, size), Image.BOX)
+            cell = Image.new("RGBA", small.size, (255, 255, 255, 0))
+            cell.putalpha(small)
+            out.paste(cell, ([0, 128, 192, 320][i], row * size))
+    return out
+
+
+def slit(seed: int) -> Image.Image:
+    """The cut a torch leaves, seen on the wall: a thin ragged slit, white so that the game colours it from white-hot to burnt."""
+    w, h, ss = 96, 24, 4
+    y, x = np.mgrid[0:h * ss, 0:w * ss].astype(np.float32) / ss
+    wander = (noise(w * ss, h * ss, 26, 90, 800 + seed) - 0.5) * 9
+    edge = (noise(w * ss, h * ss, 5, 3, 810 + seed) - 0.5) * 3.5
+    half = 4.2 * np.clip(1 - np.abs(x / w * 2 - 1) ** 2.4, 0, 1) ** 0.6
+    inside = (np.abs(y - h / 2 + wander) < half + edge * (half > 1.2)).astype(np.float32) * (half > 0.4)
+    return shrink(premultiplied(np.repeat(inside[..., None], 3, axis=2), inside), (w, h))
+
+
+def puff(seed: int) -> Image.Image:
+    """A small ball of powder smoke for a launcher or a shell: a few curling lobes in three flat greys (the big blast cloud turns to wire wool at this size)."""
+    size, ss = 96, 3
+    n = size * ss
+    rng = np.random.default_rng(seed)
+    y, x = np.mgrid[0:n, 0:n].astype(np.float32) / n * 2 - 1
+    x = x + (noise(n, n, 14, 14, seed + 1) - 0.5) * 0.16  # curls the edges of the lobes
+    y = y + (noise(n, n, 14, 14, seed + 2) - 0.5) * 0.16
+    grey, alpha = np.zeros((n, n), np.float32), np.zeros((n, n), np.float32)
+    for k in range(13):
+        turn, out = k * 2.4 + rng.uniform(-0.4, 0.4), 0.62 * (1 - k / 12) ** 0.6
+        cx, cy, r = np.cos(turn) * out, np.sin(turn) * out * 0.85, rng.uniform(0.2, 0.32)
+        inside = np.hypot(x - cx, y - cy) < r
+        lit = np.hypot(x - cx + r * 0.3, y - cy + r * 0.38) / r
+        grey = np.where(inside, np.select([lit < 0.7, lit < 1.08], [1.0, 0.86], 0.68), grey)
+        alpha = np.where(inside, 1.0, alpha)
+    alpha *= noise(n, n, 10, 10, seed + 3) > np.hypot(x, y) * 0.75 - 0.2  # torn only around the rim
+    return shrink(premultiplied(np.repeat((grey * 0.8 * alpha)[..., None], 3, axis=2), alpha), (size, size))
+
+
+def shell_flames() -> Image.Image:
+    """Three tail flames of a cannon shell, cut in the same flat steps as the muzzle fire. The nozzle is the right edge, middle."""
+    w, h, ss = 128, 64, 3
+    out = Image.new("RGBA", (w * 3, h), (255, 255, 255, 0))
+    y, x = np.mgrid[0:h * ss, 0:w * ss].astype(np.float32) / ss
+    for k in range(3):
+        back = (w - 1 - x) / w  # 0 at the nozzle, 1 at the tip
+        sway = (noise(w * ss, h * ss, 22, 60, 640 + k) - 0.5) * 26 * back
+        lick = noise(w * ss, h * ss, 20, 4, 650 + k)
+        half = 13 * (1 - back) ** 0.7 * smooth(back, -0.12, 0.06) + 0.01
+        heat = np.clip(1.05 - np.abs(y - h / 2 + sway) / half, 0, 1) * (1.15 - back) - smooth(back, 0.15, 0.9) * (lick - 0.25) * 1.1
+        heat = np.where(back > 0.97, 0, np.clip(heat, 0, 1))
+        blobs, count = ndimage.label(heat > 0.05)
+        sizes = ndimage.sum_labels(heat > 0.05, blobs, range(1, count + 1))
+        heat[~np.isin(blobs, 1 + np.argsort(sizes)[-4:])] = 0
+        rgb, alpha = np.zeros(heat.shape + (3,), np.float32), (heat > 0.05).astype(np.float32)
+        for start, colour in TONES["fire"]:
+            rgb[heat > start] = colour
+        rgba = (np.dstack([rgb * alpha[..., None], alpha]) * 255).astype(np.uint8)
+        small = np.asarray(Image.fromarray(rgba, "RGBA").resize((w, h), Image.BOX)).astype(np.float32)
+        small[..., :3] = np.where(small[..., 3:] > 0, small[..., :3] * 255 / np.maximum(small[..., 3:], 1), 0)  # the sheet is not premultiplied
+        out.paste(Image.fromarray(np.clip(small, 0, 255).astype(np.uint8), "RGBA"), (k * w, 0))
+    return out
+
+
 def solid_rounds() -> Image.Image:
     """The two rounds that are slow enough to be seen as objects: a 40 mm grenade and a cannon shell, nose to the right."""
     s, w, h = 4, 96, 64
@@ -490,10 +588,12 @@ def main() -> None:
                 image = shrink(image, (max(1, round(image.width * scale)), max(1, round(image.height * scale))))
             cells.append((cut.get("name", group["name"]), image, anchor))
     cells += [("brass", casing("brass"), (0.5, 0.5)), ("hull", casing("hull"), (0.5, 0.5))]
-    cells += [(name, *burst(name, 100 * i + k)) for i, (name, look) in enumerate(BURSTS.items(), 1) for k in range(look["count"])]
+    cells += [(name, *burst(name, 100 * (i + 1) + k)) for i, (name, look) in enumerate(BURSTS.items()) for k in range(look["count"])]
+    cells += [("cut", slit(i), (0.5, 0.5)) for i in range(3)]
     clouds = spec["clouds"]
     source = Image.open(HERE / clouds["image"])
     lumps = [cut_cloud(source, cut, clouds["scale"]) for cut in clouds["cuts"]]
+    cells += [("puff", puff(700 + i * 10), (0.5, 0.5)) for i in range(4)]
     cells += [("blast_smoke", smoke, (0.5, 0.5)) for smoke, _ in lumps] + [("blast_fire", fire, (0.5, 0.5)) for _, fire in lumps]
     cells += [(name + "_cold", cold(image), anchor) for name, image, anchor in cells if name == "blast_fire"]
     cells += [("wake", ion_wake(), (0.5, 0.5))]
@@ -508,6 +608,12 @@ def main() -> None:
     tracers = tracer_rows()
     tracers.paste(solid_rounds(), (384, 0))
     tracers.paste(soft_rounds(), (384, 128))
+    hard = hard_rounds()
+    sheet = Image.new("RGBA", (tracers.width, tracers.height + 64 * (len(HARD_ROUNDS) + 1)), (255, 255, 255, 0))
+    sheet.paste(tracers, (0, 0))
+    sheet.paste(hard, (0, tracers.height))
+    sheet.paste(shell_flames(), (0, sheet.height - 64))
+    tracers = sheet
     tracers.save(ROOT / "art/projectiles/tracers.png", optimize=True)
     print(atlas.size, {name: len(items) for name, items in table.items()})
     if args.sheet:

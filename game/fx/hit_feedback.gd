@@ -10,6 +10,10 @@ const FALLBACK := &"generic"
 ## 碎屑與火花往子彈彈開的方向偏多少：斜著打的牆，火花會順著彈道飛出去。
 const BOUNCE_LEAN := 0.9
 const CLOTH := &"cloth"
+## 重的命中：碎片放大多少、白熱的點多寬（像素）。
+const HEAVY_CHIP := 1.6
+const HEAVY_PUFF := 1.8
+const HEAVY_SPOT := 15.0
 const PLAIN_CLOTH := Color("8a8378")  ## 不知道是哪件衣服時的布色
 
 static var _data: Dictionary = {}
@@ -147,7 +151,8 @@ static func impact_event(style: StringName) -> StringName:
 
 ## 在 position 播放材質回饋。normal 是命中面朝外的方向；color 是攻擊方的顏色（材質設定成 projectile 時用）。
 ## flags：weak（弱點）、ricochet（跳彈／被擋）、impact（子彈外觀，疊上「什麼打中」層；不給就不疊）、
-## quiet_db（聲音再小幾分貝）、incoming（子彈的速度，火花順著彈開的方向飛）、cloth（那件衣服的顏色）、own_sparks（攻擊的人已經噴了自己的火花，材質的火花就不噴）、marks（打在不會動的牆上，留彈痕）。回傳實際使用的材質 id。
+## quiet_db（聲音再小幾分貝）、incoming（子彈的速度，火花順著彈開的方向飛）、cloth（那件衣服的顏色）、own_sparks（攻擊的人已經噴了自己的火花，材質的火花就不噴）、marks（打在不會動的牆上，留彈痕）、heavy（軌道槍、砲彈、重彈：碎片多一倍也大一號，金屬有一塊白熱的點，牆上的彈痕大一號、邊緣燒黑）、
+## through（子彈從背後穿出去的那一點，順著彈道再噴一次）、cut（切割光束：燒紅的切口與往下滴的鐵水）。回傳實際使用的材質 id。
 static func play(material: StringName, position: Vector2, normal: Vector2, color: Color, flags: Dictionary = {}) -> StringName:
 	_ensure_loaded()
 	var materials: Dictionary = _data.get("materials", {})
@@ -177,7 +182,21 @@ static func play(material: StringName, position: Vector2, normal: Vector2, color
 	# 帶著子彈外觀的是玩家自己的子彈：聲音接在槍聲後面；近戰招式自己有命中聲，材質聲墊在底下（quiet_db）。
 	var place := HitSpace.at(position, flags.has("impact"))
 	place["volume_db"] += float(flags.get("quiet_db", 0.0))
-	_apply(def, position, normal, out, color, bool(flags.get("marks", false)), place)
+	_apply(def, position, normal, out, color, bool(flags.get("marks", false)), place, bool(flags.get("heavy", false)))
+	if bool(flags.get("cut", false)):
+		GunFx.cut(position, normal, bool(flags.get("marks", false)))
+	elif bool(flags.get("heavy", false)):
+		var chips: Variant = def.get("chips")
+		if typeof(chips) == TYPE_DICTIONARY and LightQuality.tier() != LightQuality.Tier.LOW:
+			GunFx.chips(chips, _spend(int((chips as Dictionary)["count"])), position, out, color, 1.0, HEAVY_CHIP)
+		if throws_sparks(id):
+			GunFx.hot_spot(position, HEAVY_SPOT)
+	var through: Vector2 = flags.get("through", Vector2.INF)
+	if through.is_finite() and incoming != Vector2.ZERO:
+		var away := incoming.normalized()
+		var again := def.duplicate()
+		again.erase("sound")
+		_apply(again, through, away, away, color, false, place, bool(flags.get("heavy", false)))
 	if bool(flags.get("weak", false)) and not bool(flags.get("ricochet", false)):
 		var extra: Dictionary = _data.get("weak", {})
 		_apply(extra if throws_sparks(id) and not own_sparks else {"sound": extra.get("sound", "")}, position, normal, out, color, false, place)
@@ -189,15 +208,15 @@ static func play(material: StringName, position: Vector2, normal: Vector2, color
 
 
 ## 只噴這種材質的碎屑，不出聲（近戰武器自己的痕跡用）；沒有碎屑的材質就什麼都不噴。
-static func spill(material: StringName, position: Vector2, out: Vector2, count: int, cloth := PLAIN_CLOTH) -> void:
+static func spill(material: StringName, position: Vector2, out: Vector2, count: int, cloth := PLAIN_CLOTH, grown := 1.0) -> void:
 	_ensure_loaded()
 	var chips: Variant = (_data.get("materials", {}) as Dictionary).get(String(material), {}).get("chips")
 	if typeof(chips) == TYPE_DICTIONARY:
-		GunFx.chips(chips, _spend(count), position, out, cloth)
+		GunFx.chips(chips, _spend(count), position, out, cloth, 1.0, grown)
 
 
 ## out 是東西噴出去的方向（介於牆面朝外與子彈彈開的方向之間）；marks＝牆不會動，可以留彈痕。
-static func _apply(def: Dictionary, position: Vector2, normal: Vector2, out: Vector2, color: Color, marks: bool, place: Dictionary) -> void:
+static func _apply(def: Dictionary, position: Vector2, normal: Vector2, out: Vector2, color: Color, marks: bool, place: Dictionary, heavy := false) -> void:
 	if def.is_empty():
 		return
 	var sparks: Variant = def.get("sparks")
@@ -208,12 +227,12 @@ static func _apply(def: Dictionary, position: Vector2, normal: Vector2, out: Vec
 			Fx.sparks(position, _color_of(s.get("color"), color), count, float(s.get("speed", 240.0)), float(s.get("life", 0.25)), out, 1.3, 420.0)
 	var puff: Variant = def.get("puff")
 	if typeof(puff) == TYPE_DICTIONARY and _spend(1) > 0:
-		GunFx.puff(puff, position, out, color)
+		GunFx.puff(puff, position, out, color, HEAVY_PUFF if heavy else 1.0)
 	var chips: Variant = def.get("chips")
 	if typeof(chips) == TYPE_DICTIONARY and LightQuality.tier() != LightQuality.Tier.LOW:
 		GunFx.chips(chips, _spend(roundi(float((chips as Dictionary)["count"]) * Settings.get_feel_scale("particles"))), position, out, color)
 	if marks and typeof(def.get("mark")) == TYPE_DICTIONARY:
-		GunFx.mark(def["mark"], position, normal)
+		GunFx.mark(def["mark"], position, normal, heavy)
 	var flare := float(def.get("flare", 0.0))
 	if flare > 0.0 and _spend(1) > 0:
 		Fx.flare(position, _color_of(null, color), flare, 0.07)

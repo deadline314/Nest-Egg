@@ -16,6 +16,9 @@ const POINT_BLANK := 90.0
 const HOSTILE_EXPOSURE := 0.085
 ## 長度差不到這麼多（像素）就不重畫。
 const STREAK_STEP := 0.4
+const HEAVY_STYLES: PackedStringArray = ["rail", "shell", "slug"]
+## 打不穿的牆，厚度在這以內背面會震下碎塊（像素）。
+const SPALL_DEPTH := 48.0
 const SMOKE_INTERVAL := 0.045
 ## 傷害數字只在重擊（衝擊力達此值）或弱點時顯示。
 const HEAVY_NUMBER_IMPACT := 6.0
@@ -324,7 +327,8 @@ func _leave_traces(from: Vector2, delta: float) -> void:
 		_smoke_left -= delta
 		if _smoke_left <= 0.0:
 			_smoke_left = SMOKE_INTERVAL
-			Fx.smoke(at, 1, 3.0, 0.7, 7.0, Color(0.78, 0.72, 0.66, 0.35))
+			GunFx.trail_smoke(at)
+			queue_redraw()  # 尾焰換一張
 	var limit := minf(spec.trail_distance, velocity.length() * (HOSTILE_EXPOSURE if team == Combat.Team.ENEMY else EXPOSURE) * Engine.time_scale)
 	var streak := clampf(_flown - spec.radius, 0.0, limit)
 	if absf(streak - _streak) > STREAK_STEP:
@@ -403,7 +407,14 @@ func _strike(hurtbox: Hurtbox, bone: StringName = &"", part: Hurtbox = null) -> 
 			# 玩家的子彈多疊一層「什麼打中」（子彈、雷射、磁軌…依外觀），敵人的子彈打到玩家由玩家自己的受傷聲負責。
 			var flags := {"weak": info.weak_hit, "impact": StringName(spec.visual_style)} if team == Combat.Team.PLAYER else {"weak": info.weak_hit}
 			flags["incoming"] = velocity
+			flags["heavy"] = _is_heavy()
+			flags["cut"] = _cuts()
 			var struck := hurtbox.root().get_parent() as Enemy
+			if _pierce_left > 0 and struck != null and not hurtbox.lets_bullets_through:
+				# 穿出去的那一點在背後：受擊框比身體寬的大個子要從身體中心算，不然噴在他自己身上看不到。
+				var along := velocity.normalized()
+				var width := struck.data.body_size.x
+				flags["through"] = impact + along * maxf(width, (struck.global_position.x - impact.x) * along.x + width * 0.55)
 			var surface := HitSurface.of(hurtbox, info)
 			if struck != null and surface == HitFeedback.CLOTH:
 				flags["cloth"] = struck.skin_color(info)
@@ -460,6 +471,16 @@ func _is_path_blocked(from: Vector2, to: Vector2) -> bool:
 	return not get_world_2d().direct_space_state.intersect_ray(_path_ray).is_empty()
 
 
+## 命中看起來重不重：軌道槍、砲彈、重彈，還有會打掉部位的。
+func _is_heavy() -> bool:
+	return spec.breaks_parts or spec.visual_style in HEAVY_STYLES
+
+
+## 維修用的切割光束：燒出切口，不是打出彈孔。
+func _cuts() -> bool:
+	return spec.visual_style == "energy" and team == Combat.Team.PLAYER
+
+
 func _make_damage() -> DamageInfo:
 	var info := DamageInfo.create(maxi(1, roundi(spec.damage * _damage_scale)), team, spec.source_id, velocity.normalized() * spec.knockback)
 	info.stagger = spec.stagger
@@ -507,10 +528,14 @@ func _on_body_entered(body: Node2D) -> void:
 	var contact := global_position - normal * _shape.radius
 	if spec.pierces_wall and not _bored and _bore_through(body.get_parent() as Terrain, contact):
 		return
+	if spec.pierces_wall and not _bored and body.get_parent() is Terrain:
+		var back := (body.get_parent() as Terrain).bore(contact, velocity.normalized(), SPALL_DEPTH)
+		if back.is_finite():
+			GunFx.spall(back, velocity.normalized(), HitFeedback.surface_at(get_tree(), contact - normal * 4.0))
 	var look := body.get_node_or_null(^"StruckLook") as StruckLook   # 閘門：是鐵的，不是旁邊的牆
 	if look != null:
 		look.react(contact, velocity)
-	_landed = HitFeedback.play(look.kind if look != null else HitFeedback.surface_at(get_tree(), contact - normal * 4.0), contact, normal, _color.darkened(0.2), {"incoming": velocity, "marks": not body.has_method(&"hit_by_projectile") and (body is StaticBody2D or body is TileMapLayer)})
+	_landed = HitFeedback.play(look.kind if look != null else HitFeedback.surface_at(get_tree(), contact - normal * 4.0), contact, normal, _color.darkened(0.2), {"incoming": velocity, "marks": not body.has_method(&"hit_by_projectile") and (body is StaticBody2D or body is TileMapLayer), "heavy": _is_heavy(), "cut": _cuts()})
 	if team == Combat.Team.PLAYER:
 		EventBus.world_noise.emit(contact, WALL_NOISE)
 	_finish(true)

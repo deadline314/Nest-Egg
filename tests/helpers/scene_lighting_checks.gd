@@ -25,7 +25,7 @@ static func run(suite: TestSuite) -> void:
 	vehicle.configure(load("res://data/vehicles/bulwark.tres") as VehicleData)
 	suite.runner.add_child(vehicle)
 	vehicle.set_physics_process(false)
-	_check_surfaces(suite, vehicle, "legacy vehicle")
+	_check_surfaces(suite, vehicle, "legacy vehicle", CharacterRig.LIGHT_SHADER)  # 和人物一樣有單盞光上限，車身才不會洗白
 	suite.check(vehicle.can_mount() and vehicle.health != null and vehicle.hurtbox != null, "legacy vehicle retains mounting, health and hurtbox")
 	vehicle.free()
 	_test_stage_textures(suite)
@@ -34,8 +34,9 @@ static func run(suite: TestSuite) -> void:
 	await _test_stage_ui(suite)
 
 
-static func _check_surfaces(suite: TestSuite, body: Node2D, label: String) -> void:
-	suite.check(body.material == null and not body.use_parent_material, label + " reflective body uses ordinary canvas lighting")
+static func _check_surfaces(suite: TestSuite, body: Node2D, label: String, shader: Shader = null) -> void:
+	var paint := body.material as ShaderMaterial
+	suite.check((body.material == null if shader == null else paint != null and paint.shader == shader) and not body.use_parent_material, label + " reflective body takes the light it should")
 	var emission := body.get_node_or_null("Emission") as CanvasItem
 	suite.check(emission != null and emission.material == LightKit.emissive_material() and not emission.use_parent_material, label + " warnings and glow use a distinct unshaded canvas")
 

@@ -38,6 +38,7 @@ var _fall_speed := 0.0
 var _light: PointLight2D
 var _prompt: WorldPrompt
 var _emission: _Emission
+var _paint: ShaderMaterial
 
 
 func configure(p_data: VehicleData) -> void:
@@ -56,6 +57,10 @@ func _ready() -> void:
 	LightKit.mark_emissive(_emission)
 	add_child(_emission)
 	add_to_group(&"vehicles")
+	_paint = ShaderMaterial.new()
+	_paint.shader = CharacterRig.LIGHT_SHADER
+	material = _paint
+	_follow_light()
 	collision_layer = Layers.VEHICLE
 	collision_mask = Layers.SOLID
 	var size := data.body_size
@@ -116,7 +121,7 @@ func mount(player: Player) -> void:
 	collision_layer = Layers.PLAYER
 	hurtbox.enabled = true
 	_prompt.enabled = false
-	_light.energy = 0.7
+	_light.energy = 0.35
 	EventBus.vehicle_mounted.emit(self)
 	EventBus.vehicle_health_changed.emit(health.current, health.max_health)
 	EventBus.toast_requested.emit(_interaction_text("mounted"))
@@ -161,8 +166,17 @@ func _physics_process(delta: float) -> void:
 	_check_landing()
 	if global_position.y > fall_limit_y and not destroyed:
 		health.kill(DamageInfo.create(health.current, Combat.Team.ENEMY, &"pit"))
+	_follow_light()
 	queue_redraw()
 	_emission.queue_redraw()
+
+
+## 和人物用同一套補光與單盞光上限：不然自己的光加上路燈，車身會洗成一塊白。
+func _follow_light() -> void:
+	var fill := LightKit.character_fill
+	self_modulate = Color(fill, fill, fill)
+	_paint.set_shader_parameter(&"fill", fill)
+	_paint.set_shader_parameter(&"light_cap", LightKit.shared_light_cap(get_tree(), global_position + Vector2(0.0, -data.body_size.y * 0.5), LightKit.character_light_cap, LightKit.ambient_luma * fill))
 
 
 func _drive(delta: float) -> void:
@@ -265,7 +279,7 @@ func _draw_body(canvas: Node2D, flash: bool) -> void:
 	var w := data.body_size.x
 	var h := data.body_size.y
 	var f := float(facing)
-	var base := data.color.darkened(0.55) if destroyed else data.color
+	var base := data.color.darkened(0.7 if destroyed else 0.4)
 	if flash:
 		base = LightKit.glow(Palette.WHITE, 2.0)
 	var walking := is_on_floor() and absf(velocity.x) > 10.0
@@ -298,6 +312,6 @@ class _Emission:
 		if vehicle._flash_left > 0.0:
 			vehicle._draw_body(self, true)
 		if vehicle.driver != null and not vehicle.destroyed:
-			draw_rect(Rect2(float(vehicle.facing) * w * 0.05 - 4, -h * 0.8, 8, 6), LightKit.glow(Palette.CYAN, 2.0))
+			draw_rect(Rect2(float(vehicle.facing) * w * 0.05 - 4, -h * 0.8, 8, 6), LightKit.glow(Palette.CYAN, 1.0))
 		if vehicle.destroyed and int(vehicle._anim_time * 8.0) % 3 == 0:
 			draw_circle(Vector2(randf_range(-w, w) * 0.3, -h * randf_range(0.4, 0.8)), 1.5, LightKit.glow(Palette.WARNING, 2.5))

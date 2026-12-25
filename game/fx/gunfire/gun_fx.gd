@@ -12,9 +12,17 @@ const POWDER_LIGHT := Color(1.0, 0.72, 0.42)
 const SMOKE_COLOR := Color(0.72, 0.72, 0.75)
 ## 剛噴出來的煙被火焰照成暖色。
 const LIT_SMOKE := Color(1.0, 0.82, 0.62)
+const CURL_SMOKE := Color(0.84, 0.8, 0.76)  # 捲煙：暖色太重會像土塊
 const CASING_LIFE := 2.6
 ## 火焰最後縮回槍口的長度（倍率）：前端先燒完，根部一直貼著槍口。
 const FLAME_SHRINK := 0.55
+const HEAVY_MARK := 1.8
+## 切割光束：接觸點多寬、切痕多長、多久冷掉（秒）。
+const CUT_SPOT := 9.0
+const CUT_LENGTH := 9.5
+const CUT_COOL := 1.1
+const SPALL_CHIP := 2.0
+const BURNT := Color(0.05, 0.04, 0.04)
 ## 電離痕跡每一段多長、留多久（秒）。
 const WAKE_STEP := 46.0
 const WAKE_LIFE := 0.2
@@ -85,6 +93,9 @@ static func validate() -> PackedStringArray:
 			var cell := StringName(str(look.get(field, "")))
 			if cell != &"" and not GunfireAtlas.has(cell):
 				errors.append("%s 的 %s.%s 指到圖集沒有的「%s」" % [PATH, id, field, cell])
+		var smoke_cell := StringName(str((look.get("smoke", {}) as Dictionary).get("cell", "smoke")))
+		if not GunfireAtlas.has(smoke_cell):
+			errors.append("%s 的 %s.smoke.cell 指到圖集沒有的「%s」" % [PATH, id, smoke_cell])
 		if float(look.get("frames", 0)) < 1.0 or float(look.get("frames", 0)) > 3.0:
 			errors.append("%s 的 %s.frames 要在 1～3 格（太久槍會顯得慢）" % [PATH, id])
 		if float(look.get("glow", 0.0)) > LightKit.HDR_PEAK_MAX:
@@ -142,9 +153,10 @@ static func fire(look: Dictionary, muzzle: Vector2, direction: Vector2, color: C
 		var tint := Color.WHITE.lerp(color, float(look["tint"]))
 		var glow := float(look["glow"]) * lerpf(0.75, 1.0, strength)
 		var life := float(look["frames"]) * FRAME - 0.001
+		var flip := randf() < 0.5
 		# 上下翻轉是同一張圖的第二種樣子，連射時不會每發都一樣。
 		if not field.emit(flash, muzzle, Vector2.ZERO, life, length, length * FLAME_SHRINK, SpriteField.premultiplied(tint, flash_scale, glow),
-				SpriteField.premultiplied(tint, 0.3 * flash_scale, glow * 0.8), dir.angle(), 0.0, 0.0, 0.0, 0.0, INF, randf() < 0.5, 1.0, follow):
+				SpriteField.premultiplied(tint, 0.3 * flash_scale, glow * 0.8), dir.angle(), 0.0, 0.0, 0.0, 0.0, INF, flip, 1.0, follow):
 			Fx.flare(muzzle, color, length * 0.6, 0.05)
 	color = shot_color(look, color)
 	if look.has("gust"):
@@ -157,7 +169,13 @@ static func fire(look: Dictionary, muzzle: Vector2, direction: Vector2, color: C
 		return
 	var grains := sparks if sparks >= 0 else int(look["sparks"])
 	if grains > 0 and strength > 0.5:
-		Fx.sparks(muzzle + dir * 3.0, color.lerp(Color(1.0, 0.62, 0.24), 0.6 - float(look["tint"]) * 0.6), grains, 300.0, 0.13, dir, 0.55, 260.0)
+		var ember := color.lerp(Color(1.0, 0.62, 0.24), 0.6 - float(look["tint"]) * 0.6)
+		if look.has("spark_spread"):  # 一顆一顆從槍口各處噴，長短不一；同一點同時噴會排成箭頭
+			for i in grains:
+				var from := muzzle + dir * randf_range(-3.0, 9.0) + dir.orthogonal() * randf_range(-2.5, 2.5)
+				Fx.sparks(from, ember, 1, randf_range(90.0, 340.0), randf_range(0.08, 0.26), dir, float(look["spark_spread"]), 260.0)
+		else:
+			Fx.sparks(muzzle + dir * 3.0, ember, grains, 300.0, 0.13, dir, 0.55, 260.0)
 	_muzzle_smoke(field, look["smoke"], muzzle, dir, strength)
 
 
@@ -167,11 +185,19 @@ static func _muzzle_smoke(field: SpriteField, smoke: Dictionary, muzzle: Vector2
 		var speed := float(smoke["speed"]) * randf_range(0.55, 1.2) * (1.0 - 0.25 * i)
 		var velocity := dir.rotated(randf_range(-0.3, 0.3)) * speed + Vector2(0.0, -8.0)
 		var alpha := float(smoke["alpha"]) * strength
-		var lit := LIT_SMOKE * shade
+		var lit := (CURL_SMOKE if smoke.has("cell") else LIT_SMOKE) * shade
 		var cold := SMOKE_COLOR * shade * 0.85
-		field.emit(&"smoke", muzzle + dir * (4.0 + 5.0 * i), velocity, float(smoke["life"]) * randf_range(0.75, 1.2), float(smoke["size"]) * strength,
+		field.emit(StringName(str(smoke.get("cell", "smoke"))), muzzle + dir * (4.0 + 5.0 * i), velocity, float(smoke["life"]) * randf_range(0.75, 1.2), float(smoke["size"]) * strength,
 				float(smoke["grow"]) * strength * randf_range(0.8, 1.2), SpriteField.premultiplied(lit, alpha), SpriteField.premultiplied(cold, 0.0),
 				randf() * TAU, randf_range(-1.2, 1.2), -16.0, 3.4)
+
+
+## 榴彈與砲彈飛過留下的一小團捲煙，呼叫端每隔一段時間放一團。
+static func trail_smoke(at: Vector2) -> void:
+	var field := Fx.sprites()
+	if field != null:
+		field.emit(&"puff", at, Vector2(randf_range(-5.0, 5.0), randf_range(-14.0, -5.0)), randf_range(0.5, 0.85), 3.5, randf_range(9.0, 13.0),
+				SpriteField.premultiplied(CURL_SMOKE * ambient_shade(), 0.6), Color(0.0, 0.0, 0.0, 0.0), randf() * TAU, randf_range(-1.0, 1.0), -8.0, 1.6)
 
 
 ## 拋殼：從槍身往後上方飛出、翻滾、落地彈一下再躺著。floor_y 由呼叫端查一次（INF＝掉出畫面外）。
@@ -183,7 +209,9 @@ static func eject(look: Dictionary, at: Vector2, facing: int, floor_y: float) ->
 	var shade := maxf(ambient_shade(), 0.8)
 	var color := SpriteField.premultiplied(Color(shade, shade, shade), 1.0)
 	var size := float(look["casing_size"])
-	var velocity := Vector2(-facing * randf_range(34.0, 78.0), randf_range(-150.0, -96.0))
+	# casing_back 往後飛多少（1＝照舊）：手槍舉在臉前面，往後拋會掃過臉，改成往前上方。
+	var back := float(look.get("casing_back", 1.0))
+	var velocity := Vector2(-facing * randf_range(34.0, 78.0) * back, randf_range(-150.0, -96.0) * lerpf(1.25, 1.0, back))
 	return field.emit(cell, at, velocity, CASING_LIFE * randf_range(0.8, 1.1), size, size, color, SpriteField.premultiplied(Color.BLACK, 0.0),
 			randf() * TAU, randf_range(16.0, 30.0) * -facing, 640.0, 0.3, 0.86, floor_y)
 
@@ -249,11 +277,11 @@ static func residue_end(look: Dictionary, at: Vector2, normal: Vector2, hit: Str
 
 ## 命中面噴出來的一團東西（塵土、水花、電光）。資料：cell、length、life、alpha、tint，light＝自己發光（不跟著環境變暗）、
 ## upright＝永遠朝上（水花），其他的沿 out 方向噴。
-static func puff(def: Dictionary, position: Vector2, out: Vector2, color: Color) -> void:
+static func puff(def: Dictionary, position: Vector2, out: Vector2, color: Color, grown := 1.0) -> void:
 	var field := Fx.sprites()
 	if field == null:
 		return
-	var size := float(def["length"]) * randf_range(0.8, 1.2)
+	var size := float(def["length"]) * randf_range(0.8, 1.2) * grown
 	var life := float(def["life"]) * randf_range(0.85, 1.2)
 	var opacity := float(def["alpha"])
 	var tint := (color if str(def.get("tint", "projectile")) == "projectile" else Color.html(str(def["tint"]))) * float(def.get("gain", 1.0))
@@ -268,7 +296,7 @@ static func puff(def: Dictionary, position: Vector2, out: Vector2, color: Color)
 
 
 ## 打下來的碎塊：沿 out 方向飛出、翻滾、落地彈一下。def 的 flat 是壓扁的倍率，沒寫就是原形；gain 是提亮的倍率（圖集的灰在 HDR 畫面會再暗一次）；start 是離 position 多遠開始飛。
-static func chips(def: Dictionary, count: int, position: Vector2, out: Vector2, color: Color, start := 1.0) -> void:
+static func chips(def: Dictionary, count: int, position: Vector2, out: Vector2, color: Color, start := 1.0, grown := 1.0) -> void:
 	var field := Fx.sprites()
 	if field == null or count <= 0:
 		return
@@ -277,18 +305,59 @@ static func chips(def: Dictionary, count: int, position: Vector2, out: Vector2, 
 	var first := SpriteField.premultiplied(tint * maxf(0.5, ambient_shade()), 1.0)
 	for i in count:
 		var velocity := out.rotated(randf_range(-0.8, 0.8)) * float(def["speed"]) * randf_range(0.35, 1.0) + Vector2(0.0, -30.0)
-		var size := float(def["size"]) * randf_range(0.6, 1.35)
-		field.emit(&"chip", position + velocity.normalized() * start, velocity, randf_range(0.55, 1.1), size, size, first, Color(0.0, 0.0, 0.0, 0.0),
+		var size := float(def["size"]) * randf_range(0.6, 1.35) * grown
+		field.emit(&"chip", position + velocity.normalized() * start, velocity, randf_range(0.55, 1.1) * float(def.get("life", 1.0)), size, size, first, Color(0.0, 0.0, 0.0, 0.0),
 				randf() * TAU, randf_range(-22.0, 22.0), 620.0, 0.8, 0.7, floor_y, false, float(def.get("flat", 1.0)))
 
 
-## 牆面上留下的彈痕：側面看牆，痕跡沿著牆面壓扁，慢慢淡掉。
-static func mark(def: Dictionary, position: Vector2, normal: Vector2) -> void:
+## 被打到發白的那一點：三格就沒了。
+static func hot_spot(at: Vector2, size: float) -> void:
+	var field := Fx.sprites()
+	if field != null:
+		size *= randf_range(0.85, 1.15)
+		field.emit(&"hot_spot", at, Vector2.ZERO, 3.0 * FRAME - 0.001, size, size * 0.6, SpriteField.premultiplied(Color.WHITE, Settings.flash_scale(), 1.15),
+				SpriteField.premultiplied(Color(1.0, 0.7, 0.5), 0.6 * Settings.flash_scale()), randf() * TAU, 0.0, 0.0, 0.0, 0.0, INF, randf() < 0.5)
+
+
+## 切割光束打到東西：接觸點白熱、鐵水往下滴；marks＝牆不會動，留一道慢慢變暗的切痕。
+static func cut(at: Vector2, normal: Vector2, marks: bool) -> void:
+	var field := Fx.sprites()
+	if field == null:
+		return
+	hot_spot(at, CUT_SPOT)
+	var melted := SpriteField.premultiplied(MOLTEN, 1.0, 1.5)
+	if LightQuality.tier() != LightQuality.Tier.LOW:
+		var floor_y := Fx.floor_y_below(at, 90.0)
+		for i in 3:
+			field.emit(&"chip", at + normal * 1.5, Vector2(normal.x * randf_range(8.0, 42.0) + randf_range(-10.0, 10.0), randf_range(-24.0, 16.0)), randf_range(0.5, 0.95), randf_range(1.3, 2.0), 0.9,
+					melted, SpriteField.premultiplied(BURNT, 1.0), randf() * TAU, 0.0, 560.0, 0.3, 0.12, floor_y)
+	if not marks or Fx.marks() == null:
+		return
+	var turn := normal.angle() + PI * 0.5 + randf_range(-0.06, 0.06)
+	var flip := randf() < 0.5
+	var pick := randi()
+	Fx.marks().emit(&"cut", at - normal * MARK_DEPTH, Vector2.ZERO, MARK_LIFE, CUT_LENGTH, CUT_LENGTH, SpriteField.premultiplied(BURNT, 0.95), Color(0.0, 0.0, 0.0, 0.0),
+			turn, 0.0, 0.0, 0.0, 0.0, INF, flip, 1.15, Callable(), pick)
+	field.emit(&"cut", at - normal * MARK_DEPTH, Vector2.ZERO, CUT_COOL, CUT_LENGTH * 0.8, CUT_LENGTH * 0.45, melted, SpriteField.premultiplied(Color(0.5, 0.06, 0.02), 0.0),
+			turn, 0.0, 0.0, 0.0, 0.0, INF, flip, 0.45, Callable(), pick)
+
+
+## 牆沒有打穿，但震到背面：out 是背面那一點，混凝土一塊一塊掉下來。
+static func spall(out: Vector2, along: Vector2, material: StringName) -> void:
+	HitFeedback.spill(material, out, along, 9, HitFeedback.PLAIN_CLOTH, SPALL_CHIP)
+	Fx.smoke(out + along * 3.0, 2, 5.0, 0.7, 14.0, Color(0.5, 0.49, 0.47, 0.35))
+
+
+## 牆面上留下的彈痕：側面看牆，痕跡沿著牆面壓扁，慢慢淡掉。heavy＝軌道槍與砲彈：大一號，外面一圈燒黑。
+static func mark(def: Dictionary, position: Vector2, normal: Vector2, heavy := false) -> void:
 	var field := Fx.marks()
 	if field == null:
 		return
-	var size := float(def["size"]) * randf_range(0.8, 1.25)
+	var size := float(def["size"]) * randf_range(0.8, 1.25) * (HEAVY_MARK if heavy else 1.0)
 	var shade := maxf(0.45, ambient_shade())
+	if heavy:
+		field.emit(&"blast_smoke", position - normal * MARK_DEPTH, Vector2.ZERO, MARK_LIFE, size * 1.7, size * 1.7, SpriteField.premultiplied(BURNT, 0.8),
+				Color(0.0, 0.0, 0.0, 0.0), normal.angle() + PI * 0.5, 0.0, 0.0, 0.0, 0.75, INF, randf() < 0.5, 0.4)
 	field.emit(StringName(str(def["cell"])), position - normal * MARK_DEPTH, Vector2.ZERO, MARK_LIFE, size, size, SpriteField.premultiplied(Color(shade, shade, shade), 0.95),
 			Color(0.0, 0.0, 0.0, 0.0), normal.angle() + PI * 0.5, 0.0, 0.0, 0.0, 0.75, INF, randf() < 0.5, 0.55)
 

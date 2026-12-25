@@ -7025,7 +7025,7 @@ digests = Dictionary[String, String]({
 "res://data/weapon_grants/ch2_shotgun.tres": "f4f99cd5c706f7e97bb8dc77745abf3e6e532f57167c2fd468f99d8953a38d54",
 "res://data/weapon_grants/ch3_laser.tres": "4b98617e2cc0082c9b61efa145d282fd7e8d59d8f2af812b58332e87a322b90e",
 "res://data/weapon_grants/ch4_railgun.tres": "4a89b9180e6ac4b8f0273092d855049ffac7df2d56c65593b3cb2969b4cfec88",
-"res://data/weapons/laser.tres": "103d5ef39c9eeb421e95f79ff4035fad15529c992584eac73091d999da7ba09a",
+"res://data/weapons/laser.tres": "fbf734c4c5281fd9762ce28a22cc2c3a23aa73145901ec80f2e9e153f79c692c",
 "res://data/weapons/launcher.tres": "2d867deb3afd164cded932000501bda23596693ca9959ffeb1ec4888457f2b16",
 "res://data/weapons/melee/melee_blade.tres": "88650966f606668d21ad086fad80b032dade9e5bfc0e120c3df60dab6f3c0b67",
 "res://data/weapons/melee/melee_dagger.tres": "f9aca963b5a5d1d4e684a40a437a1ed5716cb2e5f42bec51351fac0acc9fed1f",
@@ -7033,7 +7033,7 @@ digests = Dictionary[String, String]({
 "res://data/weapons/melee/melee_maul.tres": "cd80f48e9f64c7f422e0510d64d49b906c6f454f2f259800760115fa1104b3d0",
 "res://data/weapons/melee/melee_whip.tres": "aa5c594466dfecc098ee203a748409e054dcb488cbf8e968c0db63b9fbfe92b1",
 "res://data/weapons/railgun.tres": "cd3a804ca9a5b1588f2b779cfcfcfd9df0ba5ec7d767c9c669a810fd345a53c6",
-"res://data/weapons/rifle.tres": "b359b73832c100d2305333844829f701400ea3aade49d2b6a5c03b8fb5e61eb5",
-"res://data/weapons/smg.tres": "b2510280785611478f69749e21b2aa243b64362f2b516f210f8fb88e22a34671",
+"res://data/weapons/rifle.tres": "440c7065f2cefb2a99fcd689316442772f384054039169b712508bd43862fa83",
+"res://data/weapons/smg.tres": "aa943cf5e69843070b0f67b02bf2937882aa80e020b4d6f53957bccb27c88e75",
 "res://data/weapons/spread.tres": "70655ad78ed79845c45947b7fca1b9bb4f41938b16eab8d7556c2931902e7d46"
 })
