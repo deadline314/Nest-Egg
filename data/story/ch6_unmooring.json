@@ -10372,48 +10372,6 @@
     {
      "do": "prop",
      "id": "rin_coat",
-     "state": "spread"
-    },
-    {
-     "do": "prop_move",
-     "id": "rin_coat",
-     "to": [
-      308.5,
-      244.2
-     ],
-     "angle": 0.0,
-     "time": 0.0,
-     "wait": false
-    },
-    {
-     "do": "reach",
-     "id": "k",
-     "hand": "front",
-     "to": [
-      342.0,
-      250.0
-     ],
-     "time": 0.0,
-     "wait": true
-    },
-    {
-     "do": "wait",
-     "time": 0.5
-    },
-    {
-     "do": "reach",
-     "id": "k",
-     "hand": "front",
-     "to": [
-      334.0,
-      247.0
-     ],
-     "time": 0.8,
-     "wait": true
-    },
-    {
-     "do": "prop",
-     "id": "rin_coat",
      "state": "folded"
     },
     {
@@ -10428,13 +10386,24 @@
      "wait": false
     },
     {
-     "do": "sfx",
-     "id": "brush_cloth",
-     "volume": -18
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      330.0,
+      245.0
+     ],
+     "time": 0.0,
+     "wait": true
     },
     {
      "do": "wait",
-     "time": 0.3
+     "time": 0.4
+    },
+    {
+     "do": "sfx",
+     "id": "brush_cloth",
+     "volume": -18
     },
     {
      "do": "reach",
@@ -10874,20 +10843,111 @@
      "time": 1.6
     },
     {
+     "do": "scene",
+     "id": "ch6_pawnshop_counter",
+     "pos": [
+      340.0,
+      262.0
+     ],
+     "zoom": 4.6,
+     "fade": 0.0
+    },
+    {
+     "do": "prop_move",
+     "id": "counter_stool",
+     "to": [
+      486.0,
+      250.0
+     ],
+     "time": 0.0,
+     "wait": false
+    },
+    {
+     "do": "prop",
+     "id": "counter_rag",
+     "state": "used"
+    },
+    {
+     "do": "prop_move",
+     "id": "counter_rag",
+     "to": [
+      312.0,
+      288.1
+     ],
+     "time": 0.0,
+     "wait": false
+    },
+    {
+     "do": "actor",
+     "id": "k",
+     "kind": "old_k_robe",
+     "pos": [
+      337.0,
+      292
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "speaker": "old_k",
+     "hands_still": true,
+     "pose": "slump",
+     "pose_reason": "站不住，扶著桌沿滑坐下來。",
+     "pose_support": "坐在店裡的地板上，背靠櫃台右端。",
+     "layer": 1
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      371.0,
+      292
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "hands_still": true,
+     "jacket_off_flag": "ch6_counter_care_done",
+     "layer": 0,
+     "pose": "kneel_both",
+     "pose_reason": "在老K旁邊的地板上坐下來，陪他等。",
+     "pose_support": "跪坐在店裡的地板上，兩膝與腳背著地，臀部坐在腳跟上。"
+    },
+    {
+     "do": "prop_visible",
+     "id": "rin_coat",
+     "visible": true
+    },
+    {
      "do": "prop",
      "id": "rin_coat",
-     "state": "spread"
+     "state": "folded"
     },
     {
      "do": "prop_move",
      "id": "rin_coat",
      "to": [
-      308.5,
-      244.2
+      319.2,
+      240.5
      ],
      "angle": 0.0,
      "time": 0.0,
      "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      330.0,
+      244.0
+     ],
+     "time": 0.0,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 0.6
     },
     {
      "do": "sfx",
@@ -10899,39 +10959,175 @@
      "id": "k",
      "hand": "front",
      "to": [
-      342.0,
-      252.0
+      340.0,
+      248.0
      ],
-     "time": 1.0,
+     "time": 0.9,
      "wait": false
     },
     {
      "do": "prop",
      "id": "rin_coat",
-     "state": "spread"
+     "state": "folded"
     },
     {
      "do": "prop_move",
      "id": "rin_coat",
      "to": [
-      343.7,
-      249.8
+      329.2,
+      244.5
      ],
-     "angle": 0.24,
-     "time": 1.0,
+     "angle": 0.0,
+     "time": 0.9,
      "wait": true
     },
     {
      "do": "wait",
-     "time": 0.8
+     "time": 0.3
+    },
+    {
+     "do": "scene",
+     "id": "ch6_pawnshop_counter",
+     "pos": [
+      372.0,
+      226.0
+     ],
+     "zoom": 1.9,
+     "fade": 0.0
+    },
+    {
+     "do": "prop_move",
+     "id": "counter_stool",
+     "to": [
+      486.0,
+      250.0
+     ],
+     "time": 0.0,
+     "wait": false
+    },
+    {
+     "do": "prop",
+     "id": "counter_rag",
+     "state": "used"
+    },
+    {
+     "do": "prop_move",
+     "id": "counter_rag",
+     "to": [
+      312.0,
+      288.1
+     ],
+     "time": 0.0,
+     "wait": false
+    },
+    {
+     "do": "actor",
+     "id": "k",
+     "kind": "old_k_robe",
+     "pos": [
+      337.0,
+      292
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "speaker": "old_k",
+     "hands_still": true,
+     "pose": "slump",
+     "pose_reason": "站不住，扶著桌沿滑坐下來。",
+     "pose_support": "坐在店裡的地板上，背靠櫃台右端。",
+     "layer": 1
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      371.0,
+      292
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "hands_still": true,
+     "jacket_off_flag": "ch6_counter_care_done",
+     "layer": 0,
+     "pose": "kneel_both",
+     "pose_reason": "在老K旁邊的地板上坐下來，陪他等。",
+     "pose_support": "跪坐在店裡的地板上，兩膝與腳背著地，臀部坐在腳跟上。"
+    },
+    {
+     "do": "prop_visible",
+     "id": "rin_coat",
+     "visible": true
+    },
+    {
+     "do": "prop",
+     "id": "rin_coat",
+     "state": "shared"
+    },
+    {
+     "do": "prop_move",
+     "id": "rin_coat",
+     "to": [
+      340.2,
+      251.7
+     ],
+     "angle": 0.0,
+     "time": 0.0,
+     "wait": false
     },
     {
      "do": "reach",
      "id": "k",
      "hand": "front",
-     "release": true,
-     "time": 0.8,
+     "to": [
+      342.0,
+      255.0
+     ],
+     "time": 0.0,
      "wait": true
+    },
+    {
+     "do": "prop_hold",
+     "id": "rin_coat",
+     "actor": "k",
+     "hand": "front",
+     "point": [
+      22,
+      40
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "part_layer",
+     "id": "rin",
+     "parts": [
+      "arm_front_upper",
+      "arm_front_lower",
+      "hand_front"
+     ],
+     "over": "k"
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      383.0,
+      262.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "angle": 0.7,
+     "contact": [
+      73,
+      40
+     ]
+    },
+    {
+     "do": "wait",
+     "time": 1.2
     },
     {
      "do": "say",

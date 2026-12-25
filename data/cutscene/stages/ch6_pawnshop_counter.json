@@ -223,11 +223,11 @@
     "draped": {
      "path": "res://art/environment/scene_props/ch6_ending/rin_coat_draped.png"
     },
-    "spread": {
-     "path": "res://art/environment/scene_props/ch6_ending/rin_coat_spread.png"
-    },
     "folded": {
      "path": "res://art/environment/scene_props/ch6_ending/rin_coat_folded.png"
+    },
+    "shared": {
+     "path": "res://art/environment/scene_props/ch6_ending/rin_coat_shared.png"
     }
    },
    "visible": false,

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cf1vuelix000m"
-path="res://.godot/imported/rin_coat_spread.png-308cf078e6936f730a8d908c69e646e5.ctex"
+uid="uid://jmcp35r7cous"
+path="res://.godot/imported/rin_coat_shared.png-275fe4e0a9b82ddc578a6db339a87074.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/environment/scene_props/ch6_ending/rin_coat_spread.png"
-dest_files=["res://.godot/imported/rin_coat_spread.png-308cf078e6936f730a8d908c69e646e5.ctex"]
+source_file="res://art/environment/scene_props/ch6_ending/rin_coat_shared.png"
+dest_files=["res://.godot/imported/rin_coat_shared.png-275fe4e0a9b82ddc578a6db339a87074.ctex"]
 
 [params]
 
@@ -23,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
