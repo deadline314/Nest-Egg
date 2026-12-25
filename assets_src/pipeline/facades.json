@@ -2694,6 +2694,43 @@
        "h": 9
       }
      ]
+    },
+    {
+     "items": [
+      {
+       "t": "damp",
+       "h": 11
+      },
+      {
+       "t": "passage",
+       "cx": 30,
+       "w": 36,
+       "h": 45,
+       "lit": true,
+       "gain": 1.0
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "t": "damp",
+       "h": 11
+      },
+      {
+       "t": "passage",
+       "cx": 30,
+       "w": 36,
+       "h": 45,
+       "gate": true
+      },
+      {
+       "t": "lockbar",
+       "cx": 25,
+       "y": 33,
+       "w": 22
+      }
+     ]
     }
    ],
    "body": [
@@ -2736,7 +2773,8 @@
     }
    ],
    "texture_scale": 4,
-   "map_scale": 1
+   "map_scale": 1,
+   "light_gain": 0.8
   },
   {
    "id": "street_parapet",

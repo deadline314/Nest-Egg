@@ -42,7 +42,8 @@ static func _check_level(s: TestSuite, id: String) -> void:
 		var seen := Rect2(Vector2(x, walls._layout.pixel_size().y * 0.7), view.size)
 		s.check(plate._cells.all(func(cell: WallPlate._Cell) -> bool: return cell.texture != null or not cell.rect.intersects(seen)), "%s: everything on screen at x %d is there" % [id, x])
 		most = maxi(most, plate.held())
-	s.check(most < plate._cells.size(), "%s: only the pieces near the camera are kept (%d of %d)" % [id, most, plate._cells.size()])
+	var wide := float(listed["size"][0]) > view.size.x + 2.0 * WallPlate.KEEP + 320.0  # 小地圖整張都在鏡頭附近
+	s.check(most < plate._cells.size() or not wide, "%s: only the pieces near the camera are kept (%d of %d)" % [id, most, plate._cells.size()])
 	view.queue_free()
 	var moved := _walls(data, "")
 	moved.geometry.modules[0][0]["rect"] = Rect2(1, 1, 64, 64)

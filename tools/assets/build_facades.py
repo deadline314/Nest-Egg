@@ -146,6 +146,8 @@ def place_items(e: dict, p: dict, c: cf.Canvas, v: dict, rng: random.Random, gro
             sf.slider(c, p, cx, w, h, ground, rng)
         elif t == "pen":
             sf.pen(c, p, cx, w, h, ground, lit)
+        elif t == "passage":
+            sf.passage(c, p, cx, w, h, ground, lit, bool(it.get("gate")))
         elif t == "strip":
             sf.strip_windows(c, p, cx - w * k / 2, cx + w * k / 2, y, h, lit)
         elif t == "cage":
@@ -301,6 +303,8 @@ def light_table(e: dict, ground: list[str]) -> str:
             x, y, strength = 0.0, 0.0, 0.0
             if it["t"] in ("shop", "counter") and it.get("lit"):
                 x, y, strength = it["cx"], it["sill"] + it["h"] * 0.5, it["w"] / 64.0
+            elif it["t"] == "passage" and it.get("lit"):
+                x, y, strength = it["cx"], it["h"] * 0.3, it["w"] / 64.0
             elif it["t"] == "lamp":
                 x, y, strength = it["x"], it["y"] - LAMP_DROP, LAMP_REACH
             elif it["t"] == "door" and it.get("lamp"):

@@ -53,6 +53,15 @@ class Align(unittest.TestCase):
         self.assertGreater(wall_plate.hue(brown, np.full_like(brown, (44, 52, 60)), area), wall_plate.HUE)
         self.assertLess(wall_plate.hue(brown, np.full_like(brown, (60, 54, 47)), area), wall_plate.HUE)
 
+    def test_one_house_that_changed_colour_is_noticed(self):
+        """一塊裡有兩棟，只有一棟變色：整塊平均看不出來。"""
+        brown = np.full((832, 1280, 3), (62, 52, 50), np.uint8)
+        painted, area = brown.copy(), np.ones(brown.shape[:2], bool)
+        self.assertLess(wall_plate.patch_hue(brown, painted, area), 0.01)
+        painted[:, :384] = (44, 52, 64)
+        self.assertLess(wall_plate.hue(brown, painted, area), wall_plate.HUE)
+        self.assertGreater(wall_plate.patch_hue(brown, painted, area), wall_plate.PATCH_HUE)
+
     def test_loose_bricks_are_cut_apart_instead_of_mixed(self):
         old, new = np.full((300, 400, 3), 40, np.uint8), np.full((300, 400, 3), 200, np.uint8)
         weight = np.tile(np.clip(np.arange(400) / wall_plate.OVERLAP, 0, 1).astype(np.float32), (300, 1))

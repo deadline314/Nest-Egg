@@ -566,6 +566,68 @@ def pen(c: Canvas, p: dict, cx, w: float, h: float, ground, lit) -> None:
     c.rect(x0 - 8.0 * u, y0 - 4.0 * u, x1 + 8.0 * u, y0 - 3.6 * u, p["frame_light"], 190)
 
 
+def passage(c: Canvas, p: dict, cx, w: float, h: float, ground, lit, gate: bool = False) -> None:
+    """A lane between two buildings, seen straight in (BG-165): brick sides running back, a wet floor, and at the far end either a lit
+    street (`lit`: she can walk through) or darkness. `gate`: a wire gate chained shut across the mouth, so it shows what is in the way."""
+    u = c.u
+    x0, x1, y0 = cx - w * u / 2, cx + w * u / 2, ground - h * u
+    ex0, ex1 = cx - w * u * 0.17, cx + w * u * 0.13  # the far end, a little off centre
+    ey0, ey1 = ground - h * u * 0.80, ground - 9.0 * u
+    c.reserve(x0 - 3 * u, y0 - 4 * u, x1 + 3 * u, ground)
+    c.rect(x0, y0, x1, ground, mul(p["dark"], 0.35), 40, p["ink"], 0.6 * u, 40)
+    left, right = [(x0, y0), (ex0, ey0), (ex0, ey1), (x0, ground)], [(x1, y0), (ex1, ey0), (ex1, ey1), (x1, ground)]
+    c.poly(left, mul(p["base"], 0.42), 60)
+    c.poly(right, mul(p["base"], 0.60), 60)
+    for side, tone in ((left, 0.30), (right, 0.42)):  # courses of brick, closer together further in
+        for i in range(1, 9):
+            f = i / 9
+            c.line([(side[0][0], y0 + (ground - y0) * f), (side[1][0], ey0 + (ey1 - ey0) * f)], mul(p["base"], tone), 0.35 * u, 50)
+    floor = [(x0, ground), (ex0, ey1), (ex1, ey1), (x1, ground)]
+    c.poly(floor, mul(p["base"], 0.34), 70)
+    if lit:
+        fw, fh = ex1 - ex0, ey1 - ey0
+        for i in range(6):  # haze over the street at the end, brightest near its lamps
+            tone = mul(lit, 0.46 + 0.10 * i)
+            c.rect(ex0, ey0 + fh * i / 6, ex1, ey0 + fh * (i + 1) / 6, tone, None, glow=tone + (235,))
+        tone = mul(lit, 0.20)  # houses against it, one near and one further off, and a cable between them
+        c.poly([(ex0 + fw * x, ey0 + fh * y) for x, y in ((0, 0.18), (0.30, 0.24), (0.30, 0.34), (0.38, 0.34), (0.38, 1), (0, 1))], tone, None, glow=tone + (235,))
+        c.poly([(ex0 + fw * x, ey0 + fh * y) for x, y in ((0.72, 0.42), (0.86, 0.36), (1, 0.40), (1, 1), (0.72, 1))], mul(lit, 0.27), None, glow=mul(lit, 0.27) + (235,))
+        c.line([(ex0 + fw * x, ey0 + fh * y) for x, y in ((0.30, 0.27), (0.5, 0.36), (0.72, 0.42))], tone, 0.3 * u, None)
+        c.rect(ex0 + fw * 0.10, ey0 + fh * 0.48, ex0 + fw * 0.24, ey0 + fh * 0.60, mul(lit, 0.85), None, glow=mul(lit, 0.85) + (255,))  # someone is in
+        c.rect(ex0 + fw * 0.54, ey0 + fh * 0.52, ex0 + fw * 0.57, ey1, tone, None, glow=tone + (235,))  # a street lamp
+        c.ellipse(ex0 + fw * 0.555, ey0 + fh * 0.50, 0.9 * u, 0.7 * u, lit, None, glow=lit + (255,))
+        mid = (ex0 + ex1) / 2
+        for half, level in ((0.46, 0.30), (0.24, 0.52)):  # its light on the wet floor
+            c.poly([(ex0, ey1), (ex1, ey1), (mid + w * u * half, ground), (mid - w * u * half, ground)], mul(lit, level), None, glow=mul(lit, level) + (200,))
+        for x, far in ((ex0, x0), (ex1, x1)):  # and on the edges of the walls next to it
+            c.poly([(x, ey0), (x + (far - x) * 0.16, ey0 + (y0 - ey0) * 0.16), (x + (far - x) * 0.16, ey1 + (ground - ey1) * 0.16), (x, ey1)], mul(lit, 0.46), None, glow=mul(lit, 0.46) + (200,))
+    else:
+        c.rect(ex0, ey0, ex1, ey1, mul(p["dark"], 0.5), 40)
+    px = x1 - w * u * 0.10  # a downpipe inside, on the lit side
+    c.rect(px - 0.9 * u, y0, px + 0.9 * u, ground - 1.5 * u, mul(p["metal"], 0.6), 90, p["ink"], 0.25 * u, 60)
+    for x in (x0, x1):  # corner stones of the two walls
+        c.rect(x - 1.6 * u, y0 - 0.5 * u, x + 1.6 * u, ground, p["base"], 158, p["ink"], 0.3 * u, 70)
+        c.rect(x - 1.6 * u, y0, x - 1.0 * u, ground, p["light"], 180)
+    c.rect(x0 - 3.0 * u, y0 - 3.6 * u, x1 + 3.0 * u, y0, p["metal_dark"], 165, p["ink"], 0.3 * u, 70)  # the beam between them
+    c.rect(x0 - 3.0 * u, y0 - 3.6 * u, x1 + 3.0 * u, y0 - 3.0 * u, p["frame_light"], 190)
+    if not gate:
+        return
+    gx0, gx1, gy0, gy1 = x0 + 1.8 * u, x1 - 1.8 * u, ground - h * u * 0.86, ground - 2.0 * u
+    step, wire = 3.4 * u, mul(p["frame_light"], 0.62)
+    x = gx0 - (gy1 - gy0)
+    while x < gx1:  # chain link, clipped to the frame
+        for a, b in (((x, gy1), (x + gy1 - gy0, gy0)), ((x, gy0), (x + gy1 - gy0, gy1))):
+            t0, t1 = max(0.0, (gx0 - a[0]) / (gy1 - gy0)), min(1.0, (gx1 - a[0]) / (gy1 - gy0))
+            if t0 < t1:
+                c.line([(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t) for t in (t0, t1)], wire, 0.34 * u, 150)
+        x += step
+    mid = (gx0 + gx1) / 2
+    for a, b in ((gx0, mid - 0.4 * u), (mid + 0.4 * u, gx1)):  # two leaves
+        for r in ((a, gy0, a + 1.6 * u, gy1), (b - 1.6 * u, gy0, b, gy1), (a, gy0, b, gy0 + 1.6 * u), (a, gy1 - 1.6 * u, b, gy1), (a, gy0 + 15 * u, b, gy0 + 16.2 * u)):
+            c.rect(*r, p["metal"], 175, p["ink"], 0.25 * u, 80)
+            c.rect(r[0], r[1], r[0] + 0.5 * u, r[3], p["frame_light"], 195)
+
+
 def vent(c: Canvas, p: dict, x0, y0, w: float, h: float) -> None:
     u = c.u
     x1, y1 = x0 + w * u, y0 + h * u

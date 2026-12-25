@@ -56,6 +56,7 @@ HALO_REACH = ((5.0, 0.55), (18.0, 0.9))  # 光往外散多少世界像素、多�
 WORTH = 0.03         # 小塊裡還沒畫的牆至少要占多少才值得畫一次
 TONE = 0.3  # 整面牆最多可以變亮或變暗多少（log；暗褐色的磚被畫成淡粉色是 1.2）
 HUE = 0.09  # 顏色最多可以偏多少（log；好的圖在 0.05 以內，褐色的屋子被畫成藍的是 0.14）
+PATCH_HUE = 0.14  # 一塊裡只有一棟變色時整塊平均看不出來：每 64 世界像素一格再量一次（好的圖最多 0.113，變色的 0.16 以上）
 DRIFT = 4.0  # 推回原位之後，任何一塊的門窗最多還能差幾個貼圖像素（一個世界像素）
 
 
@@ -263,6 +264,17 @@ def hue(before: np.ndarray, after: np.ndarray, area: np.ndarray) -> float:
     return float(np.abs(change - change.mean()).max())
 
 
+def patch_hue(before: np.ndarray, after: np.ndarray, area: np.ndarray, size: int = 256) -> float:
+    """偏得最多的那一格偏了多少。"""
+    found = [0.0]
+    for y in range(0, area.shape[0] - size + 1, size // 2):
+        for x in range(0, area.shape[1] - size + 1, size // 2):
+            part = np.s_[y:y + size, x:x + size]
+            if area[part].mean() > 0.4:
+                found.append(hue(before[part], after[part], area[part]))
+    return max(found)
+
+
 def mend(before: np.ndarray, after: np.ndarray, area: np.ndarray) -> tuple[np.ndarray, float]:
     """把整塊變亮或變暗的地方（窗被畫成門、牆上多一個洞）用原圖補回去，回傳補好的圖和補了多大一塊。
     好的圖最多差 0.35，窗變成門是 0.5 以上。"""
@@ -305,10 +317,11 @@ def repaint(prompt: str, name: str, work: Path, view: np.ndarray, mask: np.ndarr
         moved = drift(view, new, fixed)
         same, lost = agree(view, new, fixed)
         shade = tone(view, new, mask > 0)
-        tint = hue(view, new, mask > 0)
+        toned = keep_tone(new, view, mask > 0)  # 放進遊戲前會校色，校得回來的不算偏
+        tint, spot = hue(view, toned, mask > 0), patch_hue(view, toned, mask > 0)
         new, mended = mend(view, new, mask > 0)
-        print(f"{name} 種子 {seed + turn}：最多移位 {first:.1f} 像素，推回之後 {moved:.1f}；線條對得上 {same:.2f}，{lost:.0%} 的格子對不上，用原圖補回 {mended:.0%}，亮度差 {shade:.2f}，顏色偏 {tint:.2f}", flush=True)
-        if shade <= TONE and tint <= HUE and moved <= DRIFT and same >= 0.5 and lost <= 0.1 and mended <= 0.08:
+        print(f"{name} 種子 {seed + turn}：最多移位 {first:.1f} 像素，推回之後 {moved:.1f}；線條對得上 {same:.2f}，{lost:.0%} 的格子對不上，用原圖補回 {mended:.0%}，亮度差 {shade:.2f}，顏色偏 {tint:.2f}（最多的一格 {spot:.2f}）", flush=True)
+        if shade <= TONE and tint <= HUE and spot <= PATCH_HUE and moved <= DRIFT and same >= 0.5 and lost <= 0.1 and mended <= 0.08:
             return new
     print(f"{name}：三個種子都不合格，沒有採用，留著原圖（圖在 OUT_DIR）", flush=True)
     return None

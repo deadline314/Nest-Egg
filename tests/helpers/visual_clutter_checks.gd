@@ -113,15 +113,17 @@ static func count_windows(data: LevelData, layout: LevelLayout, theme: Environme
 		var run := 0
 		for col in range(from / PANEL, ceili(float(to) / PANEL)):
 			var here := 0
+			var bright: Array[Vector2] = []
 			for part: Dictionary in (walls.modules[col] if col < walls.modules.size() else []):
 				if float((part["rect"] as Rect2).position.y) >= walls.ground[col]:
 					continue  # 地面以下，走道上看不到
 				var lights := _lights_in(FacadeData.glow_path(str(part["path"])))
 				here += int(lights["count"])
 				hues.merge(lights["hues"])
+				bright.append_array(lights["spans"])
 			lit += here
 			for x in range(maxi(from, col * PANEL), mini(to, (col + 1) * PANEL)):
-				var empty := here == 0 and not occupied.any(func(span: Vector2i) -> bool: return span.x <= x and span.y > x)
+				var empty := not bright.any(func(span: Vector2) -> bool: return span.x * PANEL < x + 1 - col * PANEL and span.y * PANEL > x - col * PANEL) and not occupied.any(func(span: Vector2i) -> bool: return span.x <= x and span.y > x)
 				run = run + 1 if empty else 0
 				quiet = maxi(quiet, run)
 		var alive := 0
@@ -149,11 +151,11 @@ static func _moves(prop: PropData) -> bool:
 	return prop.sway > 0.0 or prop.steam or not prop.steam_wisps.is_empty() or (not prop.sway_parts.is_empty() and prop.part_sway > 0.0) or prop.flow_region.has_area()
 
 
-## 一張發光圖裡有幾個亮塊、分屬哪些色相（12 等分；很淡的光不算顏色）。{"count": int, "hues": {色相: true}}
+## 一張發光圖裡有幾個亮塊、分屬哪些色相（12 等分；很淡的光不算顏色）。{"count": int, "hues": {色相: true}, "spans": 每一塊從左到右占圖寬的哪一段（0～1）}
 static func _lights_in(path: String) -> Dictionary:
 	if _lights.has(path):
 		return _lights[path]
-	var result := {"count": 0, "hues": {}}
+	var result := {"count": 0, "hues": {}, "spans": [] as Array[Vector2]}
 	if ResourceLoader.exists(path):
 		var image := (load(path) as Texture2D).get_image()
 		if image.is_compressed():
@@ -171,6 +173,7 @@ static func _lights_in(path: String) -> Dictionary:
 					continue
 				var sum := Vector3.ZERO
 				var count := 0
+				var span := Vector2(x, x + 1)
 				var queue: Array[Vector2i] = [Vector2i(x, y)]
 				seen[y * size.x + x] = 1
 				while not queue.is_empty():
@@ -178,6 +181,7 @@ static func _lights_in(path: String) -> Dictionary:
 					var pixel := image.get_pixelv(at)
 					sum += Vector3(pixel.r, pixel.g, pixel.b)
 					count += 1
+					span = Vector2(minf(span.x, at.x), maxf(span.y, at.x + 1))
 					for step: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
 						var next := at + step
 						if next.x >= 0 and next.y >= 0 and next.x < size.x and next.y < size.y and seen[next.y * size.x + next.x] == 0 and _lit(image.get_pixelv(next)):
@@ -185,6 +189,7 @@ static func _lights_in(path: String) -> Dictionary:
 							queue.append(next)
 				if count >= (2 if wide else MIN_PIXELS):
 					result["count"] += 1
+					result["spans"].append(span / size.x)
 					var colour := Color(sum.x / count, sum.y / count, sum.z / count)
 					if colour.s > VIVID:
 						result["hues"][int(colour.h * 12.0)] = true
