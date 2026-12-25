@@ -37,8 +37,9 @@ const SCENES := {
 	"collector_brute": {"at": 9.0, "facing": -1, "hit": &"cash_pouch", "gang": {"collector_gunner": 11.5, "collector_brute": 13.5}, "after": 4.4, "ready": 0.05},
 	"collector_gunner": {"at": 9.0, "facing": -1, "hit": &"neck_chain", "after": 2.6},
 	"ch2_escort": {"at": 4.0, "facing": 1, "hit": &"brake", "friends": [9.5], "after": 4.2, "ready": 0.35},
-	"escort_ram": {"id": "ch2_escort", "at": 11.0, "facing": -1, "hit": &"hand_front", "friends": [6.0], "after": 9.0, "life": 50},
-	"shield_throw": {"id": "shield_rusher", "at": 11.0, "facing": -1, "hit": &"chest", "friends": [5.0], "after": 7.5, "life": 50},
+	"escort_ram": {"id": "ch2_escort", "at": 11.0, "facing": -1, "hit": &"hand_front", "after": 9.0, "life": 50},
+	"shield_throw": {"id": "shield_rusher", "at": 11.0, "facing": -1, "hit": &"chest", "after": 7.5, "life": 50},
+	"collector_throw": {"id": "collector_shield", "at": 11.0, "facing": -1, "hit": &"chest", "after": 7.5, "life": 50},
 	"ch2_bill_thrower": {"at": 9.0, "facing": -1, "hit": &"hand_front", "after": 3.4},
 }
 ## 沒有反應元件、用自己的狀態演的。
