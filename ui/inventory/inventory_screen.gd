@@ -65,6 +65,19 @@ func _ready() -> void:
 	InputBindings.bindings_changed.connect(_refresh_legend)
 	Progression.credits_changed.connect(_on_credits_changed)
 	_set_open_state(false)
+	_warm_up()
+
+
+## 選單大圖的著色器第一次畫要編譯，新玩家會頓一秒以上；關卡載入時先畫一點，畫完就拿掉。
+func _warm_up() -> void:
+	var dot := ColorRect.new()
+	dot.size = Vector2.ONE * 0.5
+	dot.color = Color(0, 0, 0, 0.01)
+	dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	dot.material = ShaderMaterial.new()
+	(dot.material as ShaderMaterial).shader = LoadoutGun.RIM
+	add_child(dot)
+	RenderingServer.frame_post_draw.connect(dot.queue_free, CONNECT_ONE_SHOT)
 
 
 func is_open() -> bool:
