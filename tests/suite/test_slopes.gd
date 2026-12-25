@@ -187,8 +187,7 @@ func _test_stairs() -> void:
 		player.teleport_to(Vector2(way[0] * TILE, way[1] * TILE))
 		await physics_frames(15)
 		for leg: Array in way[2]:
-			for enemy in runner.get_tree().get_nodes_in_group(&"enemies"):   # 路障那一場的人會把她打離地
-				enemy.queue_free()
+			_clear_enemies()
 			var off := await _walk_to(player, leg[0] * TILE)
 			check(absf(player.global_position.x - leg[0] * TILE) < 8.0 and absf(player.global_position.y - leg[1] * TILE) < 6.0 and off == 0,
 					"she walks %s: column %.1f row %d (at %.1f, %.2f; %d frames off the ground)" % [way[3], leg[0], leg[1], player.global_position.x / TILE, player.global_position.y / TILE, off])
@@ -218,16 +217,16 @@ func _test_stairs() -> void:
 	Input.action_release(&"jump")
 	await physics_frames(50)
 	check(player.is_on_floor() and player.global_position.y < 41.0 * TILE, "a jump from the lower flight lands on the upper one (row %.1f)" % (player.global_position.y / TILE))
+	_clear_enemies()
 	player.teleport_to(Vector2(124.0 * TILE, 37.0 * TILE))
 	await physics_frames(15)
 	Input.action_press(&"move_right")
-	while player.global_position.x < 126.5 * TILE:
-		await physics_frames(1)
+	check(await _until(func() -> bool: return player.global_position.x >= 126.5 * TILE),
+			"she reaches the end of the high street (column %.1f row %.1f, %s)" % [player.global_position.x / TILE, player.global_position.y / TILE, Player.State.find_key(player.state)])
 	Input.action_press(&"jump")
 	await physics_frames(40)
 	Input.action_release(&"jump")
-	while not player.is_on_floor():
-		await physics_frames(1)
+	check(await _until(player.is_on_floor), "she comes down again")
 	Input.action_release(&"move_right")
 	check(absf(player.global_position.y - 41.0 * TILE) < 1.0, "a jump from the high street reaches the roof of the flats (column %.1f row %.1f)" % [player.global_position.x / TILE, player.global_position.y / TILE])
 	await end_level(_level)
@@ -260,6 +259,21 @@ func _test_treads(player: Player) -> void:
 						"column %.1f facing %d: foot %d stands flat on its step (%.1f px, %.1f on flat ground, turned %.2f)" % [column, face, i, here[i].x, flat[i].x, angle_difference(here[i].y, flat[i].y)])
 		Input.action_release(aim)
 	AimInput.set_virtual_gamepad(player, false)
+
+
+## 路障那一場的人會把她打離地，也會擋在路上。
+func _clear_enemies() -> void:
+	for enemy in runner.get_tree().get_nodes_in_group(&"enemies"):
+		enemy.queue_free()
+
+
+## 等到條件成立；最多等 frames 格，等不到就回傳 false（被擋住時測試要失敗，不能永遠跑下去）。
+func _until(done: Callable, frames := 300) -> bool:
+	for i in frames:
+		if done.call():
+			return true
+		await physics_frames(1)
+	return done.call()
 
 
 ## 按著方向走到 x；回傳有幾格離地。
