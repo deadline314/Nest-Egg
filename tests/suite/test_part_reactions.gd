@@ -588,6 +588,7 @@ func _test_cart_ram() -> void:
 			apart = maxf(apart, absf(cart.handle_point().x - escort.global_position.x))
 		if level.player.health.current < unhurt:
 			break
+	check(cart._hurtbox.health.current == HandCart.TOUGH, "pushing the cart does not damage the cart itself")
 	check(fastest > 120.0 and not cart.rolling, "he runs at her behind the cart (%.0f px/s)" % fastest)
 	check(apart < 20.0, "his hands stay on the handle (%.1f px)" % apart)
 	check(level.player.health.current < unhurt, "the cart hits her")
@@ -844,7 +845,12 @@ func _test_gecko_falls() -> void:
 	check(gecko.fsm.is_in(&"fall"), "it loses its grip")
 	check(await wait_state(gecko, &"flipped", 90) and gecko.global_position.y > FLOOR_Y - 12.0, "it lands on the floor")
 	check(not gecko.contact.active, "lying on its back it hurts nobody")
-	await physics_frames(60)
+	var landing := INF
+	for i in 60:
+		if i % 4 == 0:
+			landing = minf(landing, PoseReport.lowest_now(gecko.creature) - stands)
+		await physics_frames(1)
+	check(landing > -2.0, "it lands on the floor and not in it (%.1f px)" % landing)
 	check(absf(gecko.creature.roll - PI) < 0.4 and absf(wrapf(gecko.creature.extra_rotation, -PI, PI)) < 0.2, "belly up, rolled about its spine and not the picture turned (%.2f, %.2f)" % [gecko.creature.roll, gecko.creature.extra_rotation])
 	check(gecko.creature.joint_of("leg_near_front").scale.y < 0.0, "its legs point up")
 	var off := Vector2(INF, -INF)
