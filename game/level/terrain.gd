@@ -157,7 +157,7 @@ func _make_occluder(rect: Rect2) -> LightOccluder2D:
 
 func _draw_chunk(canvas: CanvasItem, area: Rect2) -> void:
 	_shade_room_edges(canvas, area)
-	_platform_decks.draw_supports(canvas, area)
+	_platform_decks.draw_supports(canvas, area, _material_texture)
 	if _theme != null and not _theme.zones.is_empty():
 		_draw_themed_chunk(canvas, area)
 		_platform_decks.draw_decks(canvas, area, _material_texture)

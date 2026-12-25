@@ -39,6 +39,8 @@ class Support:
 	var end: float
 	var reach: float
 	var kind: SupportKind
+	## 固定點下面的牆有多長可以流鏽水（像素）。
+	var stain: float
 
 
 var _decks_by_chunk: Dictionary[int, Array] = {}
@@ -50,6 +52,8 @@ var _theme: EnvironmentTheme
 var _material_boundaries := PackedFloat32Array()
 ## 地圖的材質覆蓋區（格子範圍與材質）：走道落在裡面就整塊用那個材質，例如木踏板。
 var _regions: Array[Dictionary] = []
+## 這張地圖自己的架子（BG-160）；null＝原本的鋼架。
+var _look: DeckLook
 
 
 func build(layout: LevelLayout, theme: EnvironmentTheme, walls: BackWallGeometry, decks: Array[Rect2], regions: Array[Dictionary] = []) -> void:
@@ -57,6 +61,7 @@ func build(layout: LevelLayout, theme: EnvironmentTheme, walls: BackWallGeometry
 	_walls = walls
 	_tile = layout.tile_size
 	_theme = theme
+	_look = DeckLook.for_theme(theme)
 	_material_boundaries.clear()
 	if _theme != null:
 		for zone in _theme.zones:
@@ -78,8 +83,19 @@ func build(layout: LevelLayout, theme: EnvironmentTheme, walls: BackWallGeometry
 		_add_supports(deck, walls)
 
 
-func draw_supports(canvas: CanvasItem, area: Rect2) -> void:
+func draw_supports(canvas: CanvasItem, area: Rect2, texture_for: Callable) -> void:
 	_shade_under(canvas, area)
+	if _look != null:
+		_look.load_art(texture_for)
+		for support: Support in _supports_by_chunk.get(_chunk_at(area.position.x), []):
+			match support.kind:
+				SupportKind.WALL:
+					_look.draw_brace(canvas, Vector2(support.x, support.top), signf(support.reach), support.stain)
+				SupportKind.HANGER:
+					_look.draw_hanger(canvas, support.x, minf(support.top, support.end), maxf(support.top, support.end))
+				SupportKind.POST:
+					_look.draw_post(canvas, support.x, support.top, support.end)
+		return
 	for support: Support in _supports_by_chunk.get(_chunk_at(area.position.x), []):
 		match support.kind:
 			SupportKind.WALL:
@@ -107,6 +123,11 @@ func draw_decks(canvas: CanvasItem, area: Rect2, texture_for: Callable) -> void:
 		var left := maxf(area.position.x, full.position.x)
 		var right := minf(area.end.x, full.end.x)
 		var y := full.position.y
+		if _look != null and _region_material(Vector2i(floori(left / _tile), floori(y / _tile))) == null:
+			var deck_row := floori(y / _tile)
+			_look.draw_deck(canvas, full, left, right, _layout.cell(floori(full.position.x / _tile) - 1, deck_row) == LevelBuilder.SOLID,
+					_layout.cell(floori(full.end.x / _tile), deck_row) == LevelBuilder.SOLID)
+			continue
 		_band(canvas, left, y, right - left, BEAM_DEPTH, OUTLINE)
 		_draw_material_faces(canvas, left, right, y, texture_for)
 		var first_module := maxi(1, ceili((left - full.position.x - 1.0) / MODULE_SPACING))
@@ -196,16 +217,23 @@ func _add_supports(deck: Rect2, walls: BackWallGeometry) -> void:
 		var direction := 1.0 if ratio <= 0.5 else -1.0
 		support.reach = direction * minf(MOUNT_REACH, deck.size.x - inset)
 		var mount := Rect2(support.x - 2.0, support.top, 4.0, 16.0)
-		if walls != null and walls.covers(mount) and walls.is_near(support.x):
+		if _look != null and _stands_near(support, deck):
+			support.kind = SupportKind.POST
+		elif walls != null and walls.covers(mount) and walls.is_near(support.x):
 			support.kind = SupportKind.WALL
 			support.end = mount.end.y
+			support.stain = _wall_below(mount.end.y, support.x, walls)
 		elif not _resolve_open_support(support, floori(deck.position.y / _tile)):
 			continue
-		if support.kind == SupportKind.POST and not _clear_post_spot(support, deck):
+		# 上下沒有別的地方可撐時，寧可站在窗前也不讓架子浮著。
+		if support.kind == SupportKind.POST and not _clear_post_spot(support, deck) and not _clear_post_spot(support, deck, false):
 			continue
 		if support.kind == SupportKind.POST:
 			var is_end := i == 0 or i == count - 1
 			if not is_end and support.x - last_post < POST_SPACING:
+				continue
+			# 為了避開門窗挪到隔壁那根旁邊：兩根擠在一起像畫錯，留一根就好。
+			if _look != null and support.x - last_post < _tile:
 				continue
 			last_post = support.x
 		var chunk := _chunk_at(support.x)
@@ -214,11 +242,33 @@ func _add_supports(deck: Rect2, walls: BackWallGeometry) -> void:
 		_supports_by_chunk[chunk].append(support)
 
 
+## 離地夠近、這種外觀又是自己站著的：算好柱腳落在哪裡。
+## 為了避開東西挪過位置的要重新量，不然會變成一根從高處落到地面、擋在窗前的長柱；太高就回到原位鎖牆。
+func _stands_near(support: Support, deck: Rect2) -> bool:
+	var origin := support.x
+	if _look.stand_tiles > 0 and _stand_on_floor(support, floori(deck.position.y / _tile)) and _clear_post_spot(support, deck) \
+			and support.end - support.top <= _look.stand_tiles * _tile:
+		return true
+	support.x = origin
+	return false
+
+
+## 固定點往下還有多長的牆（最多一塊鏽水的長度），鏽水不流到地上或露天的地方。
+func _wall_below(top: float, x: float, walls: BackWallGeometry) -> float:
+	var length := 0.0
+	while length < DeckLook.STAIN.size.y and walls.covers(Rect2(x - 4.0, top + length, 8.0, 4.0)) \
+			and _layout.cell(floori(x / _tile), floori((top + length + 4.0) / _tile)) != LevelBuilder.SOLID:
+		length += 4.0
+	return length
+
+
 ## 落地柱碰到地圖上放的東西時，沿著走道往左右各挪一格、兩格……找空位（重新找落點）；都不行回傳 false。
-func _clear_post_spot(support: Support, deck: Rect2) -> bool:
-	if not _post_blocked(support):
+## clear_openings：這種外觀的柱子也避開立面的門窗。
+func _clear_post_spot(support: Support, deck: Rect2, clear_openings := true) -> bool:
+	if not _post_blocked(support, clear_openings):
 		return true
 	var origin := support.x
+	var origin_end := support.end
 	var deck_row := floori(deck.position.y / _tile)
 	for step in range(1, 6):
 		for sign_x: float in [1.0, -1.0]:
@@ -226,13 +276,15 @@ func _clear_post_spot(support: Support, deck: Rect2) -> bool:
 			if x < deck.position.x + 3.0 or x > deck.end.x - 3.0:
 				continue
 			support.x = x
-			if _resolve_open_support(support, deck_row) and support.kind == SupportKind.POST and not _post_blocked(support):
+			if _resolve_open_support(support, deck_row) and support.kind == SupportKind.POST and not _post_blocked(support, clear_openings):
 				return true
 	support.x = origin
+	support.end = origin_end
+	support.kind = SupportKind.POST
 	return false
 
 
-func _post_blocked(support: Support) -> bool:
+func _post_blocked(support: Support, clear_openings: bool) -> bool:
 	var column := floori(support.x / _tile)
 	if _theme != null and _theme.clear_fronts.any(func(span: Vector2i) -> bool: return column >= span.x and column <= span.y):
 		return true
@@ -243,6 +295,8 @@ func _post_blocked(support: Support) -> bool:
 	for lamp in _layout.lamps:
 		if absf(lamp.x - support.x) < POST_LAMP_CLEAR and lamp.y >= support.top - 4.0 and lamp.y <= support.end + 4.0:
 			return true
+	if clear_openings and _look != null and _look.hides_opening(Rect2(support.x - DeckLook.POST.size.x * 0.5, support.top, DeckLook.POST.size.x, support.end - support.top), _walls):
+		return true
 	# 下面的小平台就吊在這條走道上：柱子踩在它上面等於自己撐自己（BG-144）。
 	var landing := floori(support.end / _tile)
 	if landing < _layout.height and _layout.cell(column, landing) == LevelBuilder.PLATFORM and support.end - support.top <= MAX_HANG_TILES * _tile:
@@ -262,6 +316,13 @@ func _resolve_open_support(support: Support, deck_row: int) -> bool:
 				support.kind = SupportKind.HANGER
 				support.end = minf(support.top - 1.0, row * _tile + BEAM_DEPTH - 1.0)
 				return true
+	# 上方近處沒有可以吊的東西、下方也沒有地面（NE-462）：不畫支撐（甲板本身的鋼梁就夠），
+	# 不再畫一根吊到畫面外的細黑桿——室外那幾根從畫面頂端垂到地面的黑線就是它。
+	return _stand_on_floor(support, deck_row)
+
+
+func _stand_on_floor(support: Support, deck_row: int) -> bool:
+	var column := floori(support.x / _tile)
 	for row in range(deck_row + 1, _layout.height):
 		match _layout.cell(column, row):
 			LevelBuilder.SOLID, LevelBuilder.PLATFORM:
@@ -269,8 +330,6 @@ func _resolve_open_support(support: Support, deck_row: int) -> bool:
 				support.kind = SupportKind.POST
 				support.end = float(row * _tile)
 				return support.end > support.top
-	# 上方近處沒有可以吊的東西、下方也沒有地面（NE-462）：不畫支撐（甲板本身的鋼梁就夠），
-	# 不再畫一根吊到畫面外的細黑桿——室外那幾根從畫面頂端垂到地面的黑線就是它。
 	return false
 
 

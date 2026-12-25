@@ -12,6 +12,7 @@ func run() -> void:
 	_test_backdrop()
 	_test_theme()
 	_test_platform_deck_structure()
+	_test_deck_looks()
 	_test_missing_texture()
 	_test_sky()
 	_test_backdrop_depth()
@@ -2535,6 +2536,44 @@ func _test_platform_deck_structure() -> void:
 		for mount: Variant in right_mounts:
 			check(not (mount.kind == support_kind.HANGER and mount.end == 0.0), "a span with no visible structure gets no rod running out of frame")
 	terrain.free()
+
+
+## 每種地方自己的架子（BG-160）：資料裡寫的主題和圖都在；沒寫的用鋼架。
+func _test_deck_looks() -> void:
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DeckLook.PATH))
+	for id: String in data["maps"]:
+		var theme := load("res://data/environment/themes/%s.tres" % id) as EnvironmentTheme
+		var look := DeckLook.for_theme(theme)
+		check(look != null, "the racks of %s have their own look" % id)
+		if look != null:
+			look.load_art(func(path: String) -> Texture2D: return LitTextures.load_texture(path, Vector2i(64, 64)))
+			var size := look._texture.get_size() / DeckLook.PX
+			for piece: Rect2 in [DeckLook.RUN, DeckLook.LEFT, DeckLook.RIGHT, DeckLook.BRACE, DeckLook.FOOT, DeckLook.CAP, DeckLook.POST, DeckLook.HANGER, DeckLook.STAIN]:
+				check(Rect2(Vector2.ZERO, size).encloses(piece), "rack piece %s is on the picture of %s" % [piece, id])
+	check(DeckLook.for_theme(null) == null, "a place without its own racks keeps the steel ones")
+	# 柱子不立在門窗前；為了避開東西挪開的柱子也不會變成一根從高處落到地面的長柱。
+	for id: String in data["maps"]:
+		var level := load("res://data/levels/%s.tres" % id) as LevelData
+		var layout := LevelBuilder.parse(level)
+		var walls := BackWallGeometry.new()
+		walls.setup(layout, hash(level.id), level.environment)
+		var racks: Array[Rect2] = []
+		for cells in layout.platform_rects:
+			racks.append(layout.cells_to_pixels(cells))
+		var look := DeckLook.for_theme(level.environment)
+		var deck := Terrain.PlatformDeck.new()
+		deck.build(layout, level.environment, walls, racks)
+		var steel := Terrain.PlatformDeck.new()
+		steel.build(layout, null, walls, racks)
+		var props: Array = deck._supports_by_chunk.values().reduce(func(all: Array, some: Array) -> Array: return all + some, [])
+		var steel_props: Array = steel._supports_by_chunk.values().reduce(func(all: Array, some: Array) -> Array: return all + some, [])
+		for rack in racks:
+			var under := func(prop: Variant) -> bool: return is_equal_approx(prop.top, rack.position.y + Terrain.PlatformDeck.BEAM_DEPTH - 1.0) and prop.x >= rack.position.x and prop.x <= rack.end.x
+			check(props.any(under) or not steel_props.any(under), "the rack at %s in %s is still held up" % [rack.position, id])
+		for prop: Variant in props:
+			if prop.kind == Terrain.PlatformDeck.SupportKind.POST and prop.end - prop.top <= look.stand_tiles * layout.tile_size:
+				check(not look.hides_opening(Rect2(prop.x - 5.0, prop.top, 10.0, prop.end - prop.top), walls) or not walls.covers(Rect2(prop.x - 2.0, prop.top, 4.0, 16.0)),
+						"the post at %d in %s does not stand in front of a door or a window" % [prop.x, id])
 
 
 ## 主光（BG-67）：資料壞掉時不加主光；遮住程度變化夠慢；兩個狀態看得出差別；光暈在角色後面、漫射在前面且不加亮；

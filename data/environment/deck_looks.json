@@ -1,0 +1,28 @@
+{
+ "_": "站得上去的架子長什麼樣子（BG-160）。maps＝環境主題（data/environment/themes 的檔名）用哪一種外觀，沒寫的用原本的鋼架。looks＝每種外觀：圖在 art/environment/decks/<名稱>.png（tools/assets/build_decks.py 畫的）；stand_tiles＝離地幾格以內改成自己站著的柱子，不鎖在牆上（0＝能鎖牆就鎖牆）。openings＝立面圖上的門窗佔哪一段寬度（一塊寬 64，[左, 右]），柱子不立在它前面。大小、頂端亮邊與踩的位置不受影響。",
+ "looks": {
+  "stall": {"stand_tiles": 8}
+ },
+ "openings": {
+  "street_flat_b0": [7, 58],
+  "street_flat_b1": [5, 57],
+  "street_flat_b2": [7, 30],
+  "street_flat_b3": [7, 30],
+  "street_flat_b4": [7, 58],
+  "street_flat_b5": [35, 57],
+  "street_flat_g0": [14, 52],
+  "street_flat_g3": [19, 46],
+  "street_slate_b0": [6, 58],
+  "street_slate_b1": [19, 47],
+  "street_slate_g0": [12, 47],
+  "street_slate_g1": [19, 47],
+  "street_stall_b0": [17, 55],
+  "street_stall_b1": [16, 52],
+  "street_stall_b2": [32, 64],
+  "street_stall_b3": [0, 17]
+ },
+ "maps": {
+  "ch2_market": "stall",
+  "ch2_market_gate": "stall"
+ }
+}
