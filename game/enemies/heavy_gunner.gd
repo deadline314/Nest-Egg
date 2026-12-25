@@ -74,6 +74,19 @@ func _on_stunned() -> void:
 		fsm.transition(&"vent")
 
 
+## 目標貼上來：自己停火，槍管沒有過熱，不打開裝甲（NE-678）；被完美格擋才會露出空檔。
+func _put_up_gun() -> void:
+	_cooldown = _scaled_cooldown(data.attack_cooldown)
+	_spin = 0.0
+	if not fsm.is_in(&"patrol"):
+		fsm.transition(&"patrol")
+
+
+## 槍管過熱、裝甲打開的時候顧不到推人：那是她的機會。
+func _can_shove() -> bool:
+	return super._can_shove() and not fsm.is_in(&"vent")
+
+
 ## 正面裝甲：面向側來的攻擊被擋下（資料可關掉）；槍管過熱、暈眩時裝甲打開。爆炸與終結技本來就無視（bypass_guard）。
 func _guard(info: DamageInfo) -> Hurtbox.Guard:
 	# 沒穿裝甲的變體（例如收帳人·重槍手，behavior_params.front_armor = false）正面也打得進去。

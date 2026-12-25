@@ -174,8 +174,9 @@ const STANCE_TRAVEL := Vector3(1.16, 0.92, 1.42)
 const YAW_DEPTH := Vector2(2.2, 4.1)
 const YAW_JOINTS: Array[Array] = [[&"leg_front_upper", &"leg_back_upper"], [&"arm_front_upper", &"arm_back_upper"]]
 ## 動作資料裡不是骨頭角度的欄位，與它們在姿勢裡的名字。
-const BODY_FIELDS: Array[String] = ["hip_x", "hip_y", "yaw_hip", "yaw_chest", "weapon_angle"]
-const BODY_KEYS: Array[StringName] = [&"_hip_x", &"_hip_y", &"_yaw_hip", &"_yaw_chest", &"_weapon_angle"]
+const TUCK_SPEED := 9.0  # 長槍收到胸前、放下來，每秒幾成
+const BODY_FIELDS: Array[String] = ["hip_x", "hip_y", "yaw_hip", "yaw_chest", "weapon_angle", "gun_x", "gun_y", "gun_angle"]
+const BODY_KEYS: Array[StringName] = [&"_hip_x", &"_hip_y", &"_yaw_hip", &"_yaw_chest", &"_weapon_angle", &"_gun_x", &"_gun_y", &"_gun_angle"]
 ## 揮刀時頭往前衝多快，頭髮與衣襬就往後甩多少；後腳離髖多遠（腿長比例）腳跟開始踮、踮滿，與踮多高（弧度）。
 const WHIP_HAIR := 0.55
 const HEEL_FROM := 0.35
@@ -316,6 +317,7 @@ var _action_skip_ik := false
 var _action_air_legs := false
 var _action_land_kick := 0.0
 var _air_legs_w := 0.0
+var _tuck_w := 0.0  # 長槍收到胸前幾成
 var _action_weapon_angle := NAN  # 動作指定的武器角度（NAN＝跟著手轉）
 var _springs: Array[Dictionary] = []
 var _spring_tunes: Array[SpringTune] = []
@@ -686,6 +688,7 @@ func update(delta: float, input: RigInput) -> void:
 	_later = 0
 	_drape_hems()
 	if not input.dead:
+		_tuck_w = move_toward(_tuck_w, 1.0 if input.gun_tucked else 0.0, TUCK_SPEED * delta)
 		_solve_arms(input, aim_angle)
 		reaction.write_arms(self)
 		_solve_melee_path(input)
@@ -2380,6 +2383,13 @@ func _solve_arms(input: RigInput, aim_angle: float) -> void:
 			var stowed := pelvis + RigLibrary.vec2(_guard_firearm_stow["grip"])
 			gun_angle = lerp_angle(aim_angle, float(_guard_firearm_stow["angle"]), firearm_weight)
 			gun_grip = _fit_guard_grip(grip.lerp(stowed, firearm_weight), gun_angle)
+		# 槍拿在哪裡（從前肩算起的握把位置與槍口角度，NE-678）：先收在胸前，動作自己有寫就照動作；兩隻手照樣用 IK 握著槍。
+		if _tuck_w > 0.0:
+			gun_angle = lerp_angle(gun_angle, input.gun_tuck.z + _hurt_gun(), smoothstep(0.0, 1.0, _tuck_w))
+			gun_grip = _held_at(gun_grip, input.gun_tuck.x, input.gun_tuck.y, _tuck_w, gun_angle)
+		if _action_w > 0.0 and _action_pose.has(&"_gun_x"):
+			gun_angle = lerp_angle(gun_angle, float(_action_pose[&"_gun_angle"]) + _hurt_gun(), smoothstep(0.0, 1.0, _action_w))
+			gun_grip = _held_at(gun_grip, float(_action_pose[&"_gun_x"]), float(_action_pose[&"_gun_y"]), _action_w, gun_angle)
 		weapon_root.visible = true
 		weapon_root.position = gun_grip
 		weapon_root.rotation = gun_angle
@@ -2440,6 +2450,12 @@ func _solve_arms(input: RigInput, aim_angle: float) -> void:
 			_rig.bone(bone_name).rotation = lerp_angle(_rig.bone(bone_name).rotation, float(action_arms[bone_name]), w)
 		weapon_root.position = weapon_root.position.lerp(action_hand, w)
 		weapon_root.rotation = lerp_angle(weapon_root.rotation, action_weapon_angle, w)
+
+
+## 握把從 grip 移到離前肩 (x, y) 的地方，weight 是移了幾成；手搆不到就停在搆得到的地方。
+func _held_at(grip: Vector2, x: float, y: float, weight: float, angle: float) -> Vector2:
+	var shoulder: Vector2 = _global_pos.get(&"arm_front_upper", grip)
+	return _fit_guard_grip(grip.lerp(shoulder + Vector2(x, y), smoothstep(0.0, 1.0, weight)), angle)
 
 
 ## Keep the firearm on the actual palm even when an extreme pose reaches the

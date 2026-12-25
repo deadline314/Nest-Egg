@@ -71,12 +71,12 @@ func _test_lock_time() -> void:
 	check(not rushed.validate().is_empty(), "a trooper too quick to answer is rejected")
 
 
-## 最緊的情形：精銳保全貼到兩格，槍口幾乎頂到人。站著不動一定中（槍不會對著地面亂晃）；
+## 最緊的情形：精銳保全還會開槍的最近距離，再近就收槍推人（NE-678）。站著不動一定中（槍不會對著地面亂晃）；
 ## 看到鎖定、過了 0.25 秒的反應時間才按衝刺，再慢一格也還躲得掉。
 func _test_dodge_after_lock() -> void:
 	var react := roundi(EnemyData.MIN_LOCK_TIME * 60.0) + 1
 	for reaction: int in [-1, react]:
-		for gap: float in [1.5, 2.0]:
+		for gap: float in [2.75, 3.25]:
 			await open_level(10.0)
 			level.player.health.setup(99, 0.0)
 			var elite := spawn("res://data/enemies/elite_grunt.tres", 10.0 + gap)
@@ -90,7 +90,7 @@ func _test_dodge_after_lock() -> void:
 				if since > react + 20:
 					break
 			var hurt := level.player.health.current < 99
-			check(since > react and hurt == (reaction < 0), "an elite %.1f tiles away %s (aim %s)" % [gap,
+			check(since > react and hurt == (reaction < 0), "an elite %.2f tiles away %s (aim %s)" % [gap,
 					"hits a player who stands still" if reaction < 0 else "misses a player who dashes %d frames after the lock" % reaction, elite._aim])
 			await end_level(level)
 
@@ -324,6 +324,7 @@ func _test_sniper_dodge_and_cover() -> void:
 	check(not swept, "a sniper without a line of sight does not sweep")
 	# 掃描途中失去視線：放棄並回到待命。
 	place_player(36.0)
+	sniper.global_position.x = level.player.global_position.x + 120.0  # 他巡邏時會走過來；貼在身上他會推人，不會瞄準（NE-678）
 	var started := await wait_state(sniper, &"sweep", 60 * 3)
 	check(started, "stepping out of cover gets the sniper's attention")
 	place_player(26.0)

@@ -31,7 +31,9 @@ static func start(on: Enemy, spec: Dictionary, info: DamageInfo) -> PartReaction
 	var reaction: PartReaction = (load(path) as GDScript).new()
 	reaction.enemy = on
 	reaction.rule = spec
-	reaction._dazed = on.take_over()
+	if on.reaction != null:
+		on.reaction.stop()
+	reaction._dazed = on.lower_gun() if bool(spec.get("calm", false)) else on.take_over()
 	on.reaction = reaction
 	reaction._begin(info)
 	reaction._change_looks()
@@ -75,6 +77,11 @@ func aim() -> Vector2:
 ## 會飛的敵人整隻往哪邊斜（弧度，正＝往右倒）。
 func lean() -> float:
 	return 0.0
+
+
+## 演到一半被打到站不穩；大部分的反應只是停著，站穩了接著演。
+func stunned() -> void:
+	pass
 
 
 ## 敵人倒下或離開時收尾（關掉火、聲音）。

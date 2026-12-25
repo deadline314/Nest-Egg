@@ -204,6 +204,8 @@ var _hushed := false
 var _give_way := 0
 ## 畏縮剩餘秒數、累積的衝擊力（韌性條），以及剛反應完不再被打斷的保護時間。
 var _flinch_left := 0.0
+## 目標貼到槍口前面時怎麼用槍身推開（GunShove）；空的＝沒有長槍。
+var _shove_rule: Dictionary = {}
 var _death_tween: Tween
 var _corpse_ledge := CorpseLedge.new()
 ## 上一次量到的站立空間（_standing_room）。
@@ -369,6 +371,9 @@ func _build_components() -> void:
 	_build_hurt_parts()
 	_update_hurt_parts()  # 還沒走過第一格就先歸位，頭的受擊框不會留在腳底
 	_wear = PartWear.for_enemy(data.id, data.max_health)
+	_shove_rule = GunShove.rule_for(data.id)
+	if not _shove_rule.is_empty():
+		_rig_input.gun_tuck = Vector3(_shove_rule["tuck"][0], _shove_rule["tuck"][1], _shove_rule["tuck"][2])
 	_build_outline()
 	# 自帶光源的敵人（資料的 Light 群組有設定才會有）。
 	EnemyGlow.attach(self)
@@ -667,6 +672,7 @@ func _drive_rig(delta: float) -> void:
 	if reaction != null and reaction.aim().is_finite():
 		_rig_input.aim_dir = reaction.aim()
 	_rig_input.staggered = _stun_left > 0.0 and not _hushed
+	_rig_input.gun_tucked = not _shove_rule.is_empty() and GunShove.too_close(self, _shove_rule, GunShove.LET_OFF if _rig_input.gun_tucked else 0.0)
 	_rig_input.stagger_left = maxf(0.0, _stun_left) if _rig_input.staggered else 0.0
 	_rig_input.relaxed = _alert_left <= 0.0 and data.relaxed_states.has(String(fsm.current))
 	_rig_input.ready_yields = is_telegraphing()  # 開始瞄準就把手讓出來，預警的雷射不會跟著晃
@@ -1027,6 +1033,8 @@ func _physics_process(delta: float) -> void:
 		if rig != null and rig.animator != null and rig.animator.is_gun_knocked():
 			rig.refresh_weapon_aim(_rig_input)  # 槍被打開只是畫面：瞄準與開火照沒被打開的槍口算
 		if entrance == null or not entrance.tick(delta):
+			if reaction == null and not _shove_rule.is_empty() and _can_shove() and GunShove.too_close(self, _shove_rule):
+				PartReaction.start(self, _shove_rule, null)
 			if reaction != null:
 				reaction.tick(delta)
 			else:
@@ -1295,6 +1303,8 @@ func stun(seconds: float) -> void:
 	_stun_left = maxf(_stun_left, seconds)
 	_hushed = false
 	_telegraph_left = 0.0
+	if reaction != null:
+		reaction.stunned()
 	_on_stunned()
 
 
@@ -1387,12 +1397,31 @@ func _begin_stop() -> void:
 
 ## 反應接手之前：手上的動作收掉、停頓歸零。回傳原本還要站不穩幾秒，由反應接著演完。
 func take_over() -> float:
+	return _hand_over(_on_stunned)
+
+
+## 不是被打斷，是他自己收手（NE-678）：槍好好收起來，其他和 take_over 一樣。
+func lower_gun() -> float:
+	return _hand_over(_put_up_gun)
+
+
+func _hand_over(how: Callable) -> float:
 	var dazed := maxf(_stun_left, _flinch_left)
 	_telegraph_left = 0.0
-	_on_stunned()
+	how.call()
 	_stun_left = 0.0
 	_flinch_left = 0.0
 	return dazed
+
+
+## 現在騰得出手推人嗎；騰不出手時只把槍收著。
+func _can_shove() -> bool:
+	return is_on_floor() and _parts_can_break()
+
+
+## 自己把槍收起來：預設和被打斷時一樣停下手上的招。
+func _put_up_gun() -> void:
+	_on_stunned()
 
 
 ## 這一下是不是從背後來的（背上的氣瓶只有從背後打得到）。

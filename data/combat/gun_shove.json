@@ -1,0 +1,13 @@
+{
+ "description": "長槍的人被貼到槍口前面時，收槍再用槍身推開（GunShove 讀取，NE-678）。enemies.<敵人 id>：pose 是 action_poses.json 的動作；tuck 是槍收在胸前的哪裡（從前肩算起的 x、y，槍口角度），貼近時不管在做什麼都收著；near 是目標在幾像素以內算貼到槍口前（要比槍口伸出去的長度多半個人）；windup、push、recover 是收槍蓄力、推出去、收回來各幾秒；wait 是還貼著時隔幾秒再推一次；damage、knock 是傷害和把人推多快；back 是收著槍往後退多快。沒寫的敵人貼身時照原本的樣子打。",
+ "enemies": {
+  "collector_heavy": {"pose": "collector_heavy.shove", "tuck": [6.0, 12.0, -1.2], "near": 46, "windup": 0.62, "push": 0.17, "recover": 0.55, "wait": 0.7, "damage": 1, "knock": 250, "back": 16},
+  "heavy_gunner": {"pose": "heavy_gunner.shove", "tuck": [6.0, 12.0, -1.2], "near": 50, "windup": 0.7, "push": 0.19, "recover": 0.65, "wait": 0.8, "damage": 1, "knock": 280, "back": 10},
+  "grunt": {"pose": "grunt.shove", "tuck": [5.0, 10.0, -1.2], "near": 36, "windup": 0.5, "push": 0.14, "recover": 0.45, "wait": 0.8, "damage": 1, "knock": 190, "back": 34},
+  "elite_grunt": {"pose": "elite_grunt.shove", "tuck": [5.0, 10.0, -1.25], "near": 40, "windup": 0.45, "push": 0.13, "recover": 0.4, "wait": 0.7, "damage": 1, "knock": 210, "back": 38},
+  "sniper": {"pose": "sniper.shove", "tuck": [5.0, 11.0, -1.3], "near": 50, "windup": 0.55, "push": 0.16, "recover": 0.55, "wait": 0.9, "damage": 1, "knock": 200, "back": 44},
+  "mortar": {"pose": "mortar.shove", "tuck": [6.0, 11.0, -1.2], "near": 42, "windup": 0.6, "push": 0.16, "recover": 0.55, "wait": 0.8, "damage": 1, "knock": 220, "back": 30},
+  "stalker": {"pose": "stalker.shove", "tuck": [5.0, 9.0, -1.3], "near": 40, "windup": 0.45, "push": 0.13, "recover": 0.4, "wait": 0.7, "damage": 1, "knock": 200, "back": 46},
+  "flamer": {"pose": "flamer.shove", "tuck": [6.0, 11.0, -1.15], "near": 40, "windup": 0.6, "push": 0.17, "recover": 0.55, "wait": 0.8, "damage": 1, "knock": 230, "back": 20}
+ }
+}
