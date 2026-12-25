@@ -483,6 +483,9 @@ func _test_camera_rear_threat() -> void:
 ## NE-669：打鬥時看主角與對手的中間，不隨面向擺；好幾個對手先顧近的；要往下看時照舊；打完等一下才回到前瞻。
 func _test_camera_fight() -> void:
 	HudRules.combat_override = 1
+	var original := Settings.storage_path()
+	Settings.use_storage("user://test_fight_camera.cfg")
+	check(not Settings.get_fight_camera(), "the fight camera is off until it is switched on")
 	var camera := LevelCamera.new()
 	runner.get_tree().root.add_child(camera)
 	var player := Player.new()
@@ -499,6 +502,20 @@ func _test_camera_fight() -> void:
 		foe.raise_alert(player.position, 60.0)
 		foes.append(foe)
 	var half := camera.get_viewport_rect().size * 0.5 / camera.tuning.zoom
+	player.facing = -1
+	player.aim_dir = Vector2.LEFT
+	camera.snap_to_target()
+	for i in 120:
+		camera._physics_process(1.0 / 60.0)
+	var walking := camera._look_goal() + camera.tuning.aim_look
+	check(not camera._in_fight() and absf(camera._look + camera._aim_look.x + walking) < 1.0, "switched off, a fight looks the way she faces like any other time (%.1f)" % (camera._look + camera._aim_look.x))
+	Settings.set_fight_camera(true)
+	var fastest_on := 0.0
+	for i in 120:
+		var was := camera._look + camera._aim_look.x
+		camera._physics_process(1.0 / 60.0)
+		fastest_on = maxf(fastest_on, absf(camera._look + camera._aim_look.x - was))
+	check(camera._in_fight() and fastest_on <= camera.tuning.pan_max_speed / 60.0 + 0.01, "switching it on in a fight moves over without a jump (%.1f px a frame)" % fastest_on)
 	for facing: int in [1, -1]:
 		player.facing = facing
 		player.aim_dir = Vector2(facing, 0.35).normalized()  # 準星打在對手身上，稍微朝下
@@ -585,6 +602,10 @@ func _test_camera_fight() -> void:
 			check(camera._in_fight(), "the framing stays a moment after the last one falls")
 	check(absf(camera._look - camera.tuning.look_ahead) < 1.0, "then it returns to the walking view (%.1f)" % camera._look)
 	check(fastest <= camera.tuning.pan_max_speed / 60.0 + 0.01, "without a jump (%.1f px a frame)" % fastest)
+	Settings.reset_gameplay()
+	check(not Settings.get_fight_camera(), "reset switches the fight camera back off")
+	Settings.use_storage(original)
+	DirAccess.remove_absolute("user://test_fight_camera.cfg")
 	HudRules.combat_override = -1
 	camera.free()
 	player.free()
@@ -1201,7 +1222,7 @@ func _test_damage_numbers() -> void:
 	numbers._process(DamageNumbers.LIFETIME + 0.1)
 	numbers._process(0.0)
 	check(numbers.alive_count() == 0, "numbers disappear after their lifetime")
-	Settings.reset_display()
+	Settings.reset_gameplay()
 	check(not Settings.get_damage_numbers(), "reset turns the numbers back off")
 	await physics_frames(3)
 	await end_level(level)

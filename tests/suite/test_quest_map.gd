@@ -1238,8 +1238,8 @@ func _test_display_defaults() -> void:
 	Settings.set_value(Settings.DISPLAY_SECTION, "quest_objective", false)
 	Settings.set_value(Settings.DISPLAY_SECTION, "quest_arrows", true)
 	check(Settings.get_value(Settings.DISPLAY_SECTION, "quest_objective") == false and Settings.get_value(Settings.DISPLAY_SECTION, "quest_arrows") == true, "objective row and direction arrow can be disabled independently")
-	Settings.reset_display()
-	check(Settings.get_value(Settings.DISPLAY_SECTION, "quest_objective") == true and Settings.get_value(Settings.DISPLAY_SECTION, "quest_arrows") == true, "reset display restores both navigation switches")
+	Settings.reset_gameplay()
+	check(Settings.get_value(Settings.DISPLAY_SECTION, "quest_objective") == true and Settings.get_value(Settings.DISPLAY_SECTION, "quest_arrows") == true, "reset gameplay restores both navigation switches")
 	Settings.set_value(Settings.DISPLAY_SECTION, "quest_objective", old_objective)
 	Settings.set_value(Settings.DISPLAY_SECTION, "quest_arrows", old_arrows)
 

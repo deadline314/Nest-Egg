@@ -2,7 +2,7 @@ class_name LevelCamera
 extends Camera2D
 ## 平台射擊遊戲鏡頭（依業界常見做法）：
 ##   - 前瞻：鏡頭偏向角色面向，讓玩家看得到前方敵人
-##   - 打鬥：改看主角與對手的中間，腳底下少留一點（NE-669）
+##   - 打鬥：設定打開時改看主角與對手的中間（NE-669，預設關）
 ##   - 垂直死區：空中小跳躍不晃鏡頭，落地或離開死區才跟隨
 ##   - trauma 震動：強度平方衰減 + 噪聲，比純隨機震動自然
 ##   - 射擊後座：方向性位移，快速回彈
@@ -486,7 +486,7 @@ func _aims_at_nearest(aim: Vector2) -> bool:
 ## 從近的開始收，收到兩端放不進畫面為止；對手太遠時偏移有上限，主角不會被推出去。
 func _frame_fight(offsets: Array[float], drop: float) -> void:
 	var player := target as Player
-	if offsets.is_empty() or not HudRules.in_combat() or (player != null and is_instance_valid(player.mounted_vehicle)):
+	if offsets.is_empty() or not Settings.get_fight_camera() or not HudRules.in_combat() or (player != null and is_instance_valid(player.mounted_vehicle)):
 		return
 	offsets.sort_custom(func(a: float, b: float) -> bool: return absf(a) < absf(b))
 	_fight_nearest = offsets[0]

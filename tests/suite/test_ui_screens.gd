@@ -668,6 +668,12 @@ func _test_fullscreen_setting() -> void:
 	Settings.save_now()
 	Settings.use_storage(test_path)
 	check(Settings.get_fullscreen(), "全螢幕設定存檔後重新讀取仍然保留")
+	screen._tabs.current_tab = 4
+	screen._fight_camera.button_pressed = true
+	screen._damage_numbers.button_pressed = true
+	check(Settings.get_fight_camera() and Settings.get_damage_numbers(), "遊戲玩法分頁的開關會存起來")
+	screen._reset_current_tab()
+	check(not Settings.get_fight_camera() and not screen._fight_camera.button_pressed and not screen._damage_numbers.button_pressed and Settings.get_fullscreen(), "恢復預設只重設遊戲玩法這一頁")
 	screen._tabs.current_tab = 2
 	screen._reset_current_tab()
 	check(not Settings.get_fullscreen() and not screen._fullscreen.button_pressed, "恢復預設回到視窗模式")

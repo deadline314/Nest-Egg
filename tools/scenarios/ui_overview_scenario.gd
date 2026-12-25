@@ -60,10 +60,11 @@ func _pause_pages() -> void:
 		pause._navigation.go_back()
 		await wait(0.2)
 	pause._open_settings()
-	for i in 4:
+	var pages := pause._settings._tabs.get_tab_count()
+	for i in pages:
 		await wait(0.6)
 		capture("settings_%d" % i)
-		if i < 3:
+		if i < pages - 1:
 			pause._settings._tabs.current_tab = i + 1
 	pause._settings.close()
 	await wait(0.2)

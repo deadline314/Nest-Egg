@@ -233,6 +233,17 @@ func get_torn_clothes() -> bool:
 	return value if typeof(value) == TYPE_BOOL else true
 
 
+## 打鬥時鏡頭看主角與對手的中間（NE-669）；關閉時跟平常一樣往面向的那邊看。
+func get_fight_camera() -> bool:
+	var value: Variant = get_value(DISPLAY_SECTION, "fight_camera", false)
+	return value if typeof(value) == TYPE_BOOL else false
+
+
+func set_fight_camera(enabled: bool) -> void:
+	set_value(DISPLAY_SECTION, "fight_camera", enabled)
+	display_changed.emit()
+
+
 func set_reduce_flashes(enabled: bool) -> void:
 	set_value(DISPLAY_SECTION, "reduce_flashes", enabled)
 	display_changed.emit()
@@ -370,14 +381,10 @@ func set_story_language(language: String) -> bool:
 func reset_display() -> void:
 	if _config.has_section_key(DISPLAY_SECTION, STORY_LANGUAGE_KEY):
 		_config.erase_section_key(DISPLAY_SECTION, STORY_LANGUAGE_KEY)
-	set_value(DISPLAY_SECTION, "quest_objective", true)
 	set_value(DISPLAY_SECTION, "torn_clothes", true)
-	set_value(DISPLAY_SECTION, "quest_arrows", true)
 	for key: String in FEEL_KEYS:
 		set_feel_scale(key, 1.0)
 	set_zoom_pulse(true)
-	set_damage_numbers(false)
-	set_skip_cutscenes(false)
 	set_ui_font(UiKit.DEFAULT_FONT_STYLE)
 	set_ui_text_scale(1.0)
 	set_reduce_flashes(false)
@@ -391,6 +398,14 @@ func reset_display() -> void:
 	set_brightness(BRIGHTNESS_DEFAULT)
 	set_light_quality(LightQuality.DEFAULT_TIER)
 	_config.erase_section_key(DISPLAY_SECTION, "light_quality")  # 恢復預設＝下次進關卡重新依這台電腦挑
+
+
+func reset_gameplay() -> void:
+	set_value(DISPLAY_SECTION, "quest_objective", true)
+	set_value(DISPLAY_SECTION, "quest_arrows", true)
+	set_fight_camera(false)
+	set_damage_numbers(false)
+	set_skip_cutscenes(false)
 
 
 func _default_volume(bus: StringName) -> float:

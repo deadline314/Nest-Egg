@@ -42,6 +42,8 @@ const COPY := {
 	"hud_full_hint": ["關閉時，任務、信用點和武器只在需要時顯示。", "オフのとき、目標、クレジット、武器は必要なときだけ表示します。", "When off, quests, credits, and weapons appear only when needed."],
 	"torn_clothes": ["衣服破損", "服の破れ", "Torn clothes"],
 	"torn_clothes_hint": ["凜受傷時，衣服會破。", "凛が傷つくと、服が破れます。", "Rin's clothes tear when she is hurt."],
+	"fight_camera": ["打鬥時鏡頭照顧對手", "戦闘中は相手も映す", "Keep opponents in view"],
+	"fight_camera_hint": ["打鬥時，鏡頭對準凜和對手的中間。", "戦闘中、凛と相手の真ん中を映します。", "In fights, the camera centers between Rin and her opponent."],
 	"quest_objective": ["顯示任務目標列", "現在の目標を表示", "Show quest objective"],
 	"quest_objective_hint": ["顯示目前的任務目標。", "今の目標を表示します。", "Shows the current objective."],
 	"quest_arrows": ["顯示目標方向箭頭", "目標の方向に矢印を出す", "Show goal arrows"],
@@ -83,6 +85,7 @@ const COPY := {
 	"reset_audio": ["已恢復預設音量。", "音量を初期設定に戻しました。", "Sound reset to default."],
 	"reset_bindings": ["已恢復預設按鍵。", "キーを初期設定に戻しました。", "Keys reset to default."],
 	"reset_display": ["已恢復預設顯示設定。", "画面の設定を初期設定に戻しました。", "Display reset to default."],
+	"reset_gameplay": ["已恢復預設遊戲玩法。", "ゲームプレイを初期設定に戻しました。", "Gameplay reset to default."],
 	"reset_controller": ["已恢復預設手把設定。", "コントローラーを初期設定に戻しました。", "Controller reset to default."],
 	"settings": ["設定", "設定", "Settings"],
 	"audio": ["音量", "音量", "Sound"],
@@ -95,10 +98,12 @@ const COPY := {
 		"{inventory_prev_tab}/{inventory_next_tab} Tabs   {ui_cancel} Back"],
 	"saved": ["變更會自動儲存。語言在重新啟動後生效。", "変更は自動で保存されます。言語は再起動すると変わります。", "Changes save automatically. Language changes after a restart."],
 	"keys": ["按鍵", "キー", "Keys"],
+	"gameplay": ["遊戲玩法", "ゲームプレイ", "Gameplay"],
+	"gameplay_tab_hint": ["打鬥的鏡頭、任務指引和過場。", "戦闘のカメラ、目標の案内、ムービーの設定です。", "Fight camera, quest guidance, and cutscenes."],
 	"controller": ["手把", "コントローラー", "Controller"],
 	"audio_tab_hint": ["分別調整各種聲音的音量。", "音の種類ごとに音量を変えます。", "Set the volume of each kind of sound."],
 	"keys_tab_hint": ["更改鍵盤和手把的按鍵。", "キーボードとコントローラーのボタンを変えます。", "Change keyboard and controller buttons."],
-	"display_tab_hint": ["畫面、文字、戰鬥資訊和動態效果。", "画面、文字、戦闘の表示、動きの設定です。", "Screen, text, combat info, and motion."],
+	"display_tab_hint": ["畫面、文字、介面和動態效果。", "画面、文字、メニュー、動きの設定です。", "Screen, text, interface, and motion."],
 	"controller_tab_hint": ["搖桿死區、反轉和震動。", "スティックの遊び、反転、振動の設定です。", "Stick deadzone, inversion, and vibration."],
 	"hold": ["按住與連按", "長押しと連打", "Hold and tap"],
 	"aim_deadzone": ["瞄準死區", "照準の遊び", "Aim deadzone"],
@@ -150,6 +155,8 @@ var _text_speed_option: OptionButton
 var _story_language_option: OptionButton
 var _zoom_pulse: CheckButton
 var _damage_numbers: CheckButton
+var _fight_camera: CheckButton
+var _torn_clothes: CheckButton
 var _feel_sliders: Dictionary[String, HSlider] = {}
 var _feel_values: Dictionary[String, Label] = {}
 var _quest_toggles: Dictionary[String, CheckButton] = {}
@@ -227,8 +234,9 @@ func _ready() -> void:
 	_tabs.add_child(_build_bindings_tab())
 	_tabs.add_child(_build_display_tab())
 	_tabs.add_child(_build_controller_tab())
+	_tabs.add_child(_build_gameplay_tab())
 	for index in _tabs.get_tab_count():
-		var key: String = ["audio", "keys", "display", "controller"][index]
+		var key: String = ["audio", "keys", "display", "controller", "gameplay"][index]
 		_tabs.set_tab_title(index, _text(key))
 		_tabs.set_tab_tooltip(index, _text(key + "_tab_hint"))
 
@@ -383,17 +391,8 @@ func _build_display_tab() -> Control:
 		Settings.set_hud_density(HudRules.FULL if on else HudRules.MINIMAL)
 		UiCue.fire(&"ui_confirm"))
 	box.add_child(_hud_full)
-	for key: String in ["quest_objective", "quest_arrows", "torn_clothes"]:
-		var toggle := CheckButton.new()
-		toggle.text = _text(key)
-		toggle.tooltip_text = _text(key + "_hint")
-		var raw: Variant = Settings.get_value(Settings.DISPLAY_SECTION, key, true)
-		toggle.button_pressed = raw if raw is bool else true
-		toggle.toggled.connect(func(on: bool) -> void:
-			Settings.set_value(Settings.DISPLAY_SECTION, key, on)
-			Settings.display_changed.emit())
-		box.add_child(toggle)
-		_quest_toggles[key] = toggle
+	_torn_clothes = _saved_toggle("torn_clothes")
+	box.add_child(_torn_clothes)
 	box.add_child(_build_brightness_row())
 	box.add_child(_build_quality_row())
 	_reduce_flashes = CheckButton.new()
@@ -462,15 +461,6 @@ func _build_display_tab() -> Control:
 		Settings.set_text_speed(index))
 	speed_row.add_child(_text_speed_option)
 	box.add_child(speed_row)
-	_skip_cutscenes = CheckButton.new()
-	_skip_cutscenes.text = _text("skip_scenes")
-	_skip_cutscenes.tooltip_text = _text("skip_scenes_hint")
-	_skip_cutscenes.focus_mode = Control.FOCUS_ALL
-	_skip_cutscenes.button_pressed = Settings.get_skip_cutscenes()
-	_skip_cutscenes.toggled.connect(func(on: bool) -> void:
-		Settings.set_skip_cutscenes(on)
-		UiCue.fire(&"ui_confirm"))
-	box.add_child(_skip_cutscenes)
 	for entry: Array in FEEL_ROWS:
 		var copy_key := "feel_" + String(entry[0])
 		if COPY.has(copy_key):
@@ -486,6 +476,31 @@ func _build_display_tab() -> Control:
 		Settings.set_zoom_pulse(on)
 		UiCue.fire(&"ui_confirm"))
 	box.add_child(_zoom_pulse)
+	ScrollCue.attach(scroll)
+	return scroll
+
+
+func _build_gameplay_tab() -> Control:
+	var scroll := ScrollContainer.new()
+	scroll.name = "遊戲玩法"
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.follow_focus = true
+	var box := VBoxContainer.new()
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	box.add_theme_constant_override(&"separation", 4)
+	scroll.add_child(box)
+	_fight_camera = CheckButton.new()
+	_fight_camera.text = _text("fight_camera")
+	_fight_camera.tooltip_text = _text("fight_camera_hint")
+	_fight_camera.focus_mode = Control.FOCUS_ALL
+	_fight_camera.button_pressed = Settings.get_fight_camera()
+	_fight_camera.toggled.connect(func(on: bool) -> void:
+		Settings.set_fight_camera(on)
+		UiCue.fire(&"ui_confirm"))
+	box.add_child(_fight_camera)
+	for key: String in ["quest_objective", "quest_arrows"]:
+		_quest_toggles[key] = _saved_toggle(key)
+		box.add_child(_quest_toggles[key])
 	_damage_numbers = CheckButton.new()
 	_damage_numbers.text = _text("damage_numbers")
 	_damage_numbers.tooltip_text = _text("damage_numbers_hint")
@@ -495,8 +510,30 @@ func _build_display_tab() -> Control:
 		Settings.set_damage_numbers(on)
 		UiCue.fire(&"ui_confirm"))
 	box.add_child(_damage_numbers)
+	_skip_cutscenes = CheckButton.new()
+	_skip_cutscenes.text = _text("skip_scenes")
+	_skip_cutscenes.tooltip_text = _text("skip_scenes_hint")
+	_skip_cutscenes.focus_mode = Control.FOCUS_ALL
+	_skip_cutscenes.button_pressed = Settings.get_skip_cutscenes()
+	_skip_cutscenes.toggled.connect(func(on: bool) -> void:
+		Settings.set_skip_cutscenes(on)
+		UiCue.fire(&"ui_confirm"))
+	box.add_child(_skip_cutscenes)
 	ScrollCue.attach(scroll)
 	return scroll
+
+
+## 預設開、直接照鍵名存的開關。
+func _saved_toggle(key: String) -> CheckButton:
+	var toggle := CheckButton.new()
+	toggle.text = _text(key)
+	toggle.tooltip_text = _text(key + "_hint")
+	var raw: Variant = Settings.get_value(Settings.DISPLAY_SECTION, key, true)
+	toggle.button_pressed = raw if raw is bool else true
+	toggle.toggled.connect(func(on: bool) -> void:
+		Settings.set_value(Settings.DISPLAY_SECTION, key, on)
+		Settings.display_changed.emit())
+	return toggle
 
 
 ## F11 或「恢復預設」改了全螢幕時，勾選框跟著更新（不重複觸發設定）。
@@ -962,11 +999,18 @@ func _reset_current_tab() -> void:
 		InputBindings.set_invert_aim_y(false)
 		InputBindings.set_vibration_strength(1.0)
 		_set_status(_text("reset_controller"), UiStyle.color(&"accent"))
-	else:
-		Settings.reset_display()
-		_sync_story_language_selection()
+	elif _tabs.current_tab == 4:
+		Settings.reset_gameplay()
+		_fight_camera.set_pressed_no_signal(false)
 		for key: String in _quest_toggles:
 			_quest_toggles[key].set_pressed_no_signal(true)
+		_skip_cutscenes.set_pressed_no_signal(Settings.get_skip_cutscenes())
+		_damage_numbers.set_pressed_no_signal(Settings.get_damage_numbers())
+		_set_status(_text("reset_gameplay"), UiStyle.color(&"accent"))
+	else:
+		Settings.reset_display()
+		_torn_clothes.set_pressed_no_signal(true)
+		_sync_story_language_selection()
 		_hud_auto_hide.set_pressed_no_signal(Settings.get_hud_auto_hide())
 		_hud_full.set_pressed_no_signal(Settings.get_hud_density() == HudRules.FULL)
 		_sync_fullscreen()
@@ -976,12 +1020,10 @@ func _reset_current_tab() -> void:
 		_reduce_flashes.set_pressed_no_signal(Settings.get_reduce_flashes())
 		_reduce_ui_motion.set_pressed_no_signal(Settings.get_reduce_ui_motion())
 		_sync_dash_silhouettes()
-		_skip_cutscenes.set_pressed_no_signal(Settings.get_skip_cutscenes())
 		_smooth_font.set_pressed_no_signal(Settings.get_ui_font() == "smooth")
 		_text_scale_option.select(1 if Settings.get_ui_text_scale() > 1.1 else 0)
 		_text_speed_option.select(Settings.get_text_speed())
 		_zoom_pulse.set_pressed_no_signal(Settings.get_zoom_pulse())
-		_damage_numbers.set_pressed_no_signal(Settings.get_damage_numbers())
 		for key: String in _feel_sliders.keys():
 			_feel_sliders[key].set_value_no_signal(roundf(Settings.get_feel_scale(key) * 100.0))
 			_update_feel_label(key)
