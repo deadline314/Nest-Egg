@@ -3,7 +3,7 @@ extends Control
 ## 靜態地圖貼圖按探索版本快取；標記是可聚焦按鈕，手把也能閱讀說明。
 ## 區域地圖：只畫已探索地形的邊（亮）與實心（暗），空中不填色；寬而矮的區域依高度放大並以主角（或目標）為中心，
 ## 底部附整區縮圖與目前視窗框；畫面外的出口與目標貼邊標出名稱。
-## 世界地圖：有城市示意圖的章節（CityMap）照圖擺，去過的是實線方塊、沒去過的是虛線；其他章節依出入口在區域裡的方向（左右上下）排出相對位置，連線走直角。
+## 世界地圖：有城市示意圖的章節（CityMap）照圖擺，去過的是實線方塊、只知道有的是虛線、不知道的不畫；其他章節依出入口在區域裡的方向（左右上下）排出相對位置，連線走直角。
 
 signal marker_selected(text: String)
 signal area_selected(path: String)
@@ -89,6 +89,7 @@ var _overview := Rect2()
 var _city: CityMap
 var _city_rect := Rect2()
 var _city_visited: Array[int] = []
+var _city_shown: Array[int] = []
 var _city_view: QuestMapCityView
 var world_kinds: Dictionary[String, bool] = {}
 var _lines: Array[PackedVector2Array] = []
@@ -482,29 +483,32 @@ func blocked_reasons(level_path: String) -> PackedStringArray:
 	return reasons
 
 
-## 城市示意圖：去過的地方是實線方塊；看過門的寫上淡淡的名字；其他只有虛線方塊，不寫字也不能選。
+## 城市示意圖：去過的地方是實線方塊；看過門的是虛線、名字淡淡的；完全不知道的不畫。
 func _city_map() -> void:
 	var factor := minf(size.x / _city.size.x, size.y / _city.size.y)
 	_city_rect = Rect2((size - _city.size * factor) * 0.5, _city.size * factor)
 	_city_visited.clear()
+	_city_shown.clear()
 	var centers: Dictionary = {}
 	for level_path: String in maps.areas:
 		centers[level_path] = Vector2.ZERO
 	var states := _world_connection_states(centers)
 	var named := named_neighbors(states, state.explored, player_path)
+	for index in _city.places.size():
+		_city_place(index, factor, named)
 	for link in _city.links:
+		if not link["a"] in _city_shown or not link["b"] in _city_shown:
+			continue
 		var color := _city_link_color(link, states)
 		var line := PackedVector2Array()
 		for point: Vector2 in link["line"]:
 			line.append(_city_rect.position + point * factor)
 		_lines.append(line)
 		_line_colors.append(color)
-	for index in _city.places.size():
-		_city_place(index, factor, named)
 	if _city_view == null:
 		_city_view = QuestMapCityView.new()
 		add_child(_city_view)
-	_city_view.show_city(_city, _city_rect, _city_visited.duplicate(), _city.place_of(player_path), _first_visits())
+	_city_view.show_city(_city, _city_rect, _city_shown.duplicate(), _city_visited.duplicate(), _city.place_of(player_path), _first_visits())
 
 
 ## 這次才第一次在地圖上畫成去過的地方；看過就記住，存檔讀回來不會再演一次。
@@ -559,6 +563,7 @@ func _city_place(index: int, factor: float, named: Dictionary) -> void:
 		_city_visited.append(index)
 	elif not shown:
 		return
+	_city_shown.append(index)
 	var data: LevelData = maps.areas.get(place["named_by"], maps.areas.get(opens, {})).get("data")
 	var area_name := data.display_name_for(language) if data != null else ""
 	var tooltip := _text(["開啟%s的地圖。", "%sの地図を開きます。", "Open the map of %s."]) % area_name
@@ -571,9 +576,18 @@ func _city_place(index: int, factor: float, named: Dictionary) -> void:
 	caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	caption.add_theme_constant_override(&"line_spacing", -3)
 	caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	var marks := ("▲" if current else "") + ("◎" if target else "") + ("◆" if activated else "")
+	# 中文、日文放不下一行時，兩行平均分，不留一個字在第二行。
+	var glyph := float(UiKit.caption_size())
+	var rows := ceilf(area_name.length() * glyph / rect.size.x)
+	if rows > 1.0 and not " " in area_name:
+		var side := maxf(0.0, (rect.size.x - ceilf(area_name.length() / rows) * glyph - 1.0) * 0.5)
+		caption.offset_left = side
+		caption.offset_right = -side
+	if current:
+		_here_label(rect, place["here_above"])
+	var marks := ("◎" if target else "") + ("◆" if activated else "")
 	if not marks.is_empty():
-		var mark := _city_label(button, UiKit.heading(marks), HERE if current else UiStyle.color(&"accent"))
+		var mark := _city_label(button, UiKit.heading(marks), UiStyle.color(&"accent"))
 		mark.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 		mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		mark.offset_left = 3.0
@@ -582,6 +596,13 @@ func _city_place(index: int, factor: float, named: Dictionary) -> void:
 	button.focus_entered.connect(area_focused.emit.bind(opens))
 	button.mouse_entered.connect(area_focused.emit.bind(opens))
 	button.pressed.connect(area_selected.emit.bind(opens))
+
+
+## 方塊外面的「你在這裡」；上下哪一邊有空寫在資料裡。
+func _here_label(rect: Rect2, above: bool) -> void:
+	var label := _label(_text(["▲ 你在這裡", "▲ 今いる所", "▲ You are here"]), Vector2.ZERO, HERE)
+	var extent := label.get_minimum_size()
+	label.position = Vector2(clampf(rect.get_center().x - extent.x * 0.5, 0.0, size.x - extent.x), rect.position.y - extent.y - 1.0 if above else rect.end.y + 1.0)
 
 
 func _city_view_choose(index: int) -> void:

@@ -13,7 +13,7 @@ var size := Vector2.ZERO
 ## 地面線與水面：左、右、高度；空的＝沒有。
 var ground := PackedFloat32Array()
 var water := PackedFloat32Array()
-## {id, levels: PackedStringArray, named_by: 用哪一關的名字, rect: Rect2, shape: 方塊的頂}
+## {id, levels: PackedStringArray, named_by: 用哪一關的名字, rect: Rect2, shape: 方塊的頂, here_above:「你在這裡」寫在上面}
 var places: Array[Dictionary] = []
 ## {a, b: 兩個地方在 places 的位置, line: PackedVector2Array}
 var links: Array[Dictionary] = []
@@ -90,7 +90,7 @@ func _read(raw: Dictionary) -> String:
 			levels.append(LEVELS % level)
 		ids.append(id)
 		places.append({"id": id, "levels": levels, "named_by": LEVELS % entry.get("named_by", names[0]),
-			"rect": rect, "shape": shape})
+			"rect": rect, "shape": shape, "here_above": entry.get("here_above") == true})
 	var raw_links: Variant = raw.get("links", [])
 	if not raw_links is Array:
 		return "links 要是陣列"

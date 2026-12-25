@@ -1,12 +1,12 @@
 {
-  "_說明": "世界地圖的城市示意圖（NE-673，CityMap 讀取）。size 是示意圖的範圍，畫面會照比例放大。places：levels 是同一個地方的關卡（由先到後），named_by 用哪一關的名字（不寫＝第一關），rect 是左、上、寬、高，shape 是方塊的頂：flat 平、gable 斜屋頂、step 右邊高一階。ground 是地面線 [左, 右, 高度]，water 是水面 [左, 右, 高度]，都可以不寫。links：between 是哪兩個地方，line 是線經過的點（端點在方塊邊上，兩條線交叉時繞一個小半圓）；通不通照關卡的出入口算。",
+  "_說明": "世界地圖的城市示意圖（NE-673，CityMap 讀取）。size 是示意圖的範圍，畫面會照比例放大。places：levels 是同一個地方的關卡（由先到後），named_by 用哪一關的名字（不寫＝第一關），rect 是左、上、寬、高，shape 是方塊的頂：flat 平、gable 斜屋頂、step 右邊高一階；here_above 是把「你在這裡」寫在方塊上面（不寫＝下面）。ground 是地面線 [左, 右, 高度]，water 是水面 [左, 右, 高度]，都可以不寫。links：between 是哪兩個地方，line 是線經過的點（端點在方塊邊上，兩條線交叉時繞一個小半圓）；通不通照關卡的出入口算。",
   "chapters": {
     "ch1_kasa": {
       "size": [482, 288],
       "ground": [6, 312, 225],
-      "water": [312.5, 465, 237],
+      "water": [312.5, 465, 244],
       "places": [
-        {"id": "rooftop", "levels": ["ch1_rooftop"], "rect": [15, 42, 75, 39], "shape": "step"},
+        {"id": "rooftop", "levels": ["ch1_rooftop"], "rect": [15, 42, 75, 39], "shape": "step", "here_above": true},
         {"id": "pawnshop", "levels": ["ch1_prologue", "ch1_pawnshop", "ch1_pawnshop_dawn"], "named_by": "ch1_pawnshop", "rect": [15, 100, 75, 125], "shape": "flat"},
         {"id": "booth_alley", "levels": ["ch1_booth_alley"], "rect": [115, 167, 46, 37], "shape": "flat"},
         {"id": "street", "levels": ["ch1_street"], "rect": [181, 178, 114, 47], "shape": "flat"},

@@ -1560,7 +1560,7 @@ func _test_city_map() -> void:
 	canvas.size = Vector2(482, 288)
 	runner.get_tree().root.add_child(canvas)
 	canvas.refresh()
-	check(canvas._markers.size() == 1 and canvas._city_visited.size() == 1 and canvas.world_kinds.has("unknown") and not canvas.world_kinds.has("open"), "before any door is seen only the place she stands in has a name")
+	check(canvas._markers.size() == 1 and canvas._city_visited.size() == 1 and canvas._city_shown.size() == 1 and canvas._lines.is_empty(), "before any door is seen only the place she stands in is on the map")
 	var cells: Array[Vector2i] = []
 	for edge in maps.edges(street, {}):
 		cells.append(edge["cell"])
