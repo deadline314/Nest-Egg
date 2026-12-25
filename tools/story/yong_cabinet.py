@@ -4,7 +4,7 @@ from __future__ import annotations
 from stage_model import Stage, prop_layer, standing_shot
 
 CABINET = "yong_cabinet"
-FRONT_X, SWEPT_X, WALL_X = 352.0, 395.0, 556.0   # 櫃子左緣：擋在兩人中間 → 手放開的地方 → 牆邊
+FRONT_X, SWEPT_X, WALL_X = 352.0, 395.0, 567.0   # 櫃子左緣：擋在兩人中間 → 手放開的地方 → 牆邊（對話鏡頭的右緣是 562，再近就會露出一條黑邊）
 GRAB = [150, 37]                                  # 前手扣住的地方（貼圖座標）：靠他那一側的上緣。他手短，低於腰就搆不到
 RAILS = (291.5, 296.0)                            # 後腳、前腳在地上刮出的兩道
 MARKS = ("cabinet_scrape_near", "cabinet_scrape_mid", "cabinet_scrape_far")

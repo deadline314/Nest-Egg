@@ -7966,7 +7966,7 @@
      "do": "prop_move",
      "id": "yong_cabinet",
      "to": [
-      475.5,
+      481.0,
       216.2
      ],
      "time": 0.2,
@@ -7982,7 +7982,7 @@
      "do": "prop_move",
      "id": "yong_cabinet",
      "to": [
-      556.0,
+      567.0,
       216.2
      ],
      "time": 0.24,
