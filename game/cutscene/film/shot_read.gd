@@ -3,9 +3,9 @@ extends FilmShot
 
 const AT := Vector2(470.0, 40.0)           ## 手的圖左上角放在畫面哪裡
 const SIZE := 0.86
-const PAPER := Vector2(540.0, 480.0)       ## 紙的中心，在手的圖裡的位置
-const PAPER_TILT := 0.0
-const PAPER_FIT := 1.0                     ## 字要縮放多少才跟圖裡的紙一樣大
+const PAPER := Vector2(558.0, 482.0)       ## 字的中心，在手的圖裡的位置；大拇指壓在紙的下段，字排在上段
+const PAPER_TILT := 0.038                   ## 紙往右歪一點
+const PAPER_FIT := 0.95                     ## 字要縮放多少才跟圖裡的紙一樣大
 
 var _street: Sprite2D
 var _shaft: Sprite2D
