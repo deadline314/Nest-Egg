@@ -61,13 +61,36 @@ func run() -> void:
 			await _whole_alley()
 		await finish()
 		return
+	if args["play"] == "acts":
+		await _acts()
+		await finish()
+		return
 	await count(args["skill"], int(args["runs"]), int(args["seed"]), int(args["from"]))
 	for pair: Array in [["runs.csv", rows], ["events.csv", _log]]:
 		var file := FileAccess.open(out_dir.path_join(pair[0]), FileAccess.WRITE)
 		if file != null:
 			file.store_string("\n".join(pair[1] as PackedStringArray))
+	if OS.has_feature("movie"):
+		await wait(5.0)   # 錄影時把他道別那一段也錄完
 	await capture("last")
 	await finish()
+
+
+## --play=acts：只演兩段換段，每半秒拍一張。
+func _acts() -> void:
+	await _enter(0)
+	for at: Array in [["door", 52.6, 18.0], ["coat", 106.6, 24.0]]:
+		EnemyEntrance.enabled = false
+		_haul._vanish()
+		_haul._set_phase(HaulEncounter.Phase.GONE)
+		player.teleport_to(Vector2(at[1], at[2]) * 16.0)
+		await wait(0.8)
+		_haul._rest = 9.0
+		_haul._set_phase(HaulEncounter.Phase.AWAY)
+		EnemyEntrance.enabled = true
+		for i in 25:
+			await wait(0.5)
+			await capture("act_%s_%02d" % [at[0], i])
 
 
 ## 跑幾次，回傳每一段平均被抓幾次；HaulPlaySuite 也用這個。
@@ -312,6 +335,10 @@ func _play(delta: float) -> void:
 			_wait_left = _dice.randf_range(0.3, 1.1)
 		goal = _route[_next]
 		dx = float(goal[0]) + 0.5 - at.x
+	if _haul.stretch == 1 and row == 18 and column >= 72 and column < 78 and _solid(78, 17):   # 門閂在另一邊閂著：從艙口下去走下面
+		_choose(false)
+		goal = [75, 24]
+		dx = 75.5 - at.x
 	var way := 1 if dx > 0.0 else -1
 	_wait_left -= delta
 	var go := absf(dx) > 0.3 and (_wait_left <= 0.0 or not player.is_on_floor())
@@ -322,13 +349,10 @@ func _play(delta: float) -> void:
 		var edge := not _stands(column + way, row) and not _stands(column + way, row + 1) and not _stands(column + way, row - 1)
 		var step := _solid(column + way, row - 1) and not _solid(column + way, row - 4)
 		jump = above >= 2 and absf(dx) < 4.2 and not _solid(column, row - 4) or edge and int(goal[1]) <= row + 1 or step
-		if int(goal[1]) > row + 1 and absf(dx) < 1.2 and _haul._cell(Vector2i(column, row)) == "=":
+		if int(goal[1]) > row + 1 and absf(dx) < 0.7 and _haul._cell(Vector2i(column, row)) == "=":
 			crouch = true
 			jump = true
 	crouch = crouch or _solid(column, row - 3) or _solid(column + way, row - 3) and not _solid(column + way, row - 2)
-	# 門閂在另一邊閂著：從艙口下去走下面
-	if _high and _haul.stretch == 1 and row == 18 and column >= 74 and column < 78 and _solid(78, 17):
-		_choose(false)
 	if _haul.phase in [P.TELL, P.LUNGE] and _reacts and _react_in <= 0.0 and near and absf(his) < 104.0:
 		jump = true
 		_reacts = false

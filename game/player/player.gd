@@ -103,6 +103,9 @@ var cart_drive := NAN
 var _avoidance_held := false
 ## 被人扛在肩上（NE-559）：扛的人朝哪一邊（0 是沒有）。位置由扛的人決定，她只剩手能動，可以瞄準開槍。
 var shouldered := 0
+## 被扛著時她垂在他背後，按下射擊才撐起上身、把槍拿出來；放開這麼久之後又垂回去。
+const SHOULDER_DRAW := 1.0
+var shoulder_draw := 0.0
 ## 看頭目登場（NE-577）：不收輸入，但照常落地、站好，不會停在半空。
 var _watching := false
 var _watched: Node2D
@@ -503,7 +506,12 @@ func _physics_process(delta: float) -> void:
 	_tick_timers(delta)
 	_update_aim(delta)
 	_update_weapon_light(delta)
-	if shouldered != 0:
+	if shouldered == 0:
+		shoulder_draw = 0.0
+	else:
+		shoulder_draw = SHOULDER_DRAW if Input.is_action_pressed(&"shoot") else maxf(0.0, shoulder_draw - delta)
+		if shoulder_draw <= 0.0:
+			facing = -shouldered
 		state = State.NORMAL
 		velocity = Vector2.ZERO
 		is_crouching = false
@@ -1344,7 +1352,10 @@ func _is_standing_on_platform() -> bool:
 		var collider := collision.get_collider() as CollisionObject2D
 		if collider != null and collision.get_normal().y < -0.5 and (collider.collision_layer & Layers.PLATFORM) != 0:
 			return true
-	return false
+	# 貼著地面走的那幾格沒有碰撞紀錄（只有吸附）：直接往下探
+	var below := move_and_collide(Vector2(0.0, 2.0), true) if get_slide_collision_count() == 0 else null
+	var under := below.get_collider() as CollisionObject2D if below != null else null
+	return under != null and (under.collision_layer & Layers.PLATFORM) != 0
 
 
 func _start_drop_through() -> void:

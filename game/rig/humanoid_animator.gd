@@ -23,7 +23,7 @@ const SPRING_DAMPING := 11.0
 ## events（選填）：只對列出的一次性事件反應，值是該事件注入的角速度（取代 impulse × gain）；例如胸口只在起跳、落地、急停跟一下，走路與站著不動（NE-257）。
 ##   事件：jump 起跳、land 落地、dash 衝刺、hurt 受擊、stop 跑動中急停。
 ## droop（選填）：低頭或彎腰時往下垂的比例（NE-570）。頭往前傾超過 DROOP_FROM 的部分乘上這個比例，頭髮往回轉，才不會跟著頭橫在空中。
-##   只在人物姿勢（過場與 NPC）作用，戰鬥動作不變；一束頭髮各節的 droop 加起來約等於 1。
+##   只在人物姿勢（過場與 NPC）與寫了 "droop": {骨頭: 比例} 的動作作用，其他戰鬥動作不變；一束頭髮各節的 droop 加起來約等於 1。
 const DROOP_FROM := 0.35
 ## 微風：共用的節奏（弧度／秒）與幅度；陣風的節奏是它的幾倍（不成整數比，疊起來才不會固定週期重複）。
 const WIND_RATE := 3.1
@@ -326,6 +326,8 @@ var _action_w := 0.0
 var _action_sharpness := POSE_SHARPNESS
 var _input_melee_feet := Vector4.ZERO
 var _action_skip_ik := false
+var _action_droop := {}  ## 這個動作整個人倒掛或趴著：哪幾節頭髮往下垂多少（取代 springs 的 droop）
+var _snap_action := false  ## 下一格直接擺成專屬動作，不從原本的姿勢轉過去
 var _action_air_legs := false
 var _action_land_kick := 0.0
 var _air_legs_w := 0.0
@@ -612,6 +614,7 @@ func update(delta: float, input: RigInput) -> void:
 		_last_facing = input.facing
 	elif jumped:
 		reset_springs()
+		_snap_action = _snap_action or not _action_droop.is_empty()  # 倒掛著被換位置：頭髮留在垂好的樣子
 	_detect_stop(input, local_velocity)
 	if delta > 0.0:
 		_lean = _inertia.update(delta, local_velocity.x, _motion["inertia"]) if not input.dead else 0.0
@@ -654,7 +657,7 @@ func update(delta: float, input: RigInput) -> void:
 	_apply_action(delta, input, target)
 	_apply_melee_body(input, target)
 	# 專屬動作可以要求更快追上關鍵姿勢（sharpness，NE-488：3 格的出招段才到得了出手姿勢）；依動作權重淡入淡出。
-	var blend := 1.0 - exp(-lerpf(POSE_SHARPNESS, _action_sharpness, _action_w) * delta)
+	var blend := 1.0 if _snap_action else 1.0 - exp(-lerpf(POSE_SHARPNESS, _action_sharpness, _action_w) * delta)
 	for bone_name: StringName in target:
 		if BODY_KEYS.has(bone_name):
 			continue
@@ -663,6 +666,7 @@ func update(delta: float, input: RigInput) -> void:
 	_turn_body(Vector2(target.get(&"_yaw_hip", 0.0), target.get(&"_yaw_chest", 0.0)), blend)
 
 	_update_springs(delta, local_velocity + Vector2(_head_rush(delta, input), 0.0), input)
+	_snap_action = false
 	_update_torso_follow(delta)
 	var floor_pose := input.on_floor and not input.dead and not input.dashing and not is_lying()
 	var ground_idle := bool(_motion["grounding"]) or bool((_motion["idle"] as Dictionary)["pin_feet"]) or _action_plants  # 平常不固定腳的外觀，跪下時也要踩在地上
@@ -2317,6 +2321,11 @@ func _chain_kinematics(links: PackedInt32Array) -> void:
 # 3. 手臂 IK 與武器
 # ---------------------------------------------------------------------------
 
+## 下一格直接擺成專屬動作的樣子，頭髮和衣襬也從垂好的位置開始（被扛上肩的那一刻，NE-559）。
+func snap_to_action() -> void:
+	_snap_action = true
+
+
 ## 立刻放掉還在淡出的專屬動作，手臂馬上歸瞄準管；身體照常平順地回來。
 func drop_action() -> void:
 	_action_w = 0.0
@@ -3168,6 +3177,7 @@ func _apply_action(delta: float, input: RigInput, target: Dictionary) -> void:
 		_action_w = 0.0
 		_action_pose.clear()
 		_action_skip_ik = false
+		_action_droop = {}
 		_action_weapon_angle = NAN
 		return
 	var def: Dictionary = {}
@@ -3179,10 +3189,13 @@ func _apply_action(delta: float, input: RigInput, target: Dictionary) -> void:
 			RigLibrary.report_once("action:" + str(input.action), "[HumanoidAnimator] %s 沒有專屬動作「%s」" % [ACTIONS_PATH, input.action])
 	if def.is_empty():
 		_action_plants = false
+		if not _action_droop.is_empty():
+			_action_droop = {}
 		# 近戰被打斷：和招式路徑同一個權重淡出（NE-488）；其他動作照舊每秒 10 淡出。
 		_action_w = minf(_action_w, input.melee_clip_weight) if input.melee_clip_weight >= 0.0 else move_toward(_action_w, 0.0, 10.0 * delta)
 	else:
 		_action_skip_ik = bool(def.get("skip_ik", false))
+		_action_droop = def.get("droop", {})
 		_action_air_legs = bool(def.get("air_legs", false))
 		_action_lying = bool(def.get("lying", false))
 		_action_plants = bool(def.get("plant", false))
@@ -3194,7 +3207,7 @@ func _apply_action(delta: float, input: RigInput, target: Dictionary) -> void:
 		if input.melee_clip_weight >= 0.0:
 			_action_w = input.melee_clip_weight
 		else:
-			_action_w = move_toward(_action_w, 1.0, float(def.get("blend", 12.0)) * delta)
+			_action_w = 1.0 if _snap_action else move_toward(_action_w, 1.0, float(def.get("blend", 12.0)) * delta)
 		_action_pose = _sample_action(def, clampf(input.action_t, 0.0, 1.0), input.action)
 		if _action_pose.has(&"_weapon_angle"):  # 武器的角度也寫在 key 裡：撿起來、拔出來時跟著轉
 			_action_weapon_angle = _action_pose[&"_weapon_angle"]
@@ -3347,7 +3360,12 @@ func _update_springs(delta: float, v: Vector2, input: RigInput) -> void:
 	var wind := sin(_time * WIND_RATE) * WIND_AMOUNT
 	var steps := maxi(1, ceili(delta / (1.0 / 120.0)))
 	var dt := delta / steps
-	var pitch := maxf(0.0, float(_global_angle.get(&"head", 0.0)) - DROOP_FROM) if posture_active() and not input.dead else 0.0
+	var pitch := maxf(0.0, float(_global_angle.get(&"head", 0.0)) - DROOP_FROM) if (posture_active() or not _action_droop.is_empty()) and not input.dead else 0.0
+	if _snap_action:  # 骨頭還沒擺，頭朝哪裡先從這一格的角度加出來
+		var head := 0.0
+		for part: StringName in [&"hip", &"chest", &"neck", &"head"]:
+			head += float(_angles.get(part, 0.0))
+		pitch = maxf(0.0, head - DROOP_FROM)
 	for spring in _spring_tunes:
 		var bone_name := spring.key
 		var breeze := wind
@@ -3358,14 +3376,14 @@ func _update_springs(delta: float, v: Vector2, input: RigInput) -> void:
 		if input.dead:
 			base = 0.6
 		var target := spring.rest + base * spring.gain
-		var droop := pitch * spring.droop
+		var droop := pitch * (spring.droop if _action_droop.is_empty() else float(_action_droop.get(str(bone_name), 0.0)))
 		target -= droop
 		var stiffness := spring.stiffness
 		var damping := spring.damping
 		var low := spring.low - droop
 		var high := spring.high
-		var velocity: float = _spring_velocity[bone_name]
-		var angle: float = _spring_angle[bone_name]
+		var velocity: float = 0.0 if _snap_action else _spring_velocity[bone_name]
+		var angle: float = clampf(target, low, high) if _snap_action else _spring_angle[bone_name]
 		for i in steps:
 			velocity += ((target - angle) * stiffness - velocity * damping) * dt
 			angle += velocity * dt

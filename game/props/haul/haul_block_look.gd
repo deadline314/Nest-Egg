@@ -134,13 +134,15 @@ static func _water(canvas: HaulBlock, area: Rect2, moved: float) -> void:
 	canvas.draw_line(Vector2(middle - 17.0, area.end.y - 0.8), Vector2(middle + 17.0, area.end.y - 0.8), WATER, 1.6)
 
 
-static func _cart(canvas: HaulBlock, area: Rect2, moved: float) -> void:
-	var there := Vector2(area.get_center().x, area.end.y)
-	var at := canvas.rest.lerp(there, minf(moved, 1.0))
-	canvas.aim(at, canvas.rest_tilt * (1.0 - minf(moved, 1.0)))
+static func _cart(canvas: HaulBlock, _area: Rect2, moved: float) -> void:
+	var at := canvas.cart_at()
+	var turn := canvas.cart_turn()
+	canvas.aim(at, turn)
 	_put(canvas, CART % "cart", Rect2(-20.0, -44.0, 40.0, 44.0), Color(0.8, 0.8, 0.82))
 	for x: float in [-13.5, 14.0]:
-		_put(canvas, CART % "wheel", Rect2(x - 4.5, -9.0, 9.0, 9.0), Color(0.8, 0.8, 0.82))
+		canvas.aim(at + Vector2(x, -4.5).rotated(turn), turn + canvas.wheel_turn())
+		_put(canvas, CART % "wheel", Rect2(-4.5, -4.5, 9.0, 9.0), Color(0.8, 0.8, 0.82))
+	canvas.aim(at, turn)
 	if moved < 0.05 and canvas.rest_tilt != 0.0:   # 停在坡上：輪子前面塞一塊木頭
 		canvas.draw_colored_polygon(PackedVector2Array([Vector2(18.0, 0.0), Vector2(18.0, -4.5), Vector2(25.0, 0.0)]), CANE_NODE)
 	canvas.aim(Vector2.ZERO)

@@ -6,14 +6,18 @@ extends Node2D
 ## 出來之前燈籠的光先照到那裡的牆上。放下她之後 SAFE_SECONDS 內不再抓。
 ## 出口、過不去的布、可以擋他的東西與數字在 data/encounters/ch5_haul.json，由 LevelData.haul 指定。
 
-enum Phase { AWAY, GLOW, ARRIVE, STALK, TELL, LUNGE, MISS, SWING, ROPE, PULL, SMOKE, CIRCLE, CALL, CARRY, LOWER, ACT, LEAVE, UNCOAT, FADE, FAREWELL, GONE }
+enum Phase { AWAY, GLOW, ARRIVE, STALK, TELL, LUNGE, MISS, SWING, ROPE, PULL, SMOKE, CIRCLE, CALL, CARRY, LOWER, ACT, LEAVE, WATCH, FADE, FAREWELL, GONE }
 
-const KEYS: Array[String] = ["id", "rig", "npc", "prop", "identified", "delivered", "durability", "stretches", "door", "coat", "words"]
+const KEYS: Array[String] = ["id", "rig", "bare_rig", "helper_rig", "npc", "prop", "identified", "delivered", "durability", "stretches", "door", "coat", "words"]
 const TILE := 16.0
 ## 他站著要有這麼多格的高度才過得去（凜蹲下只要兩格）。
 const HEADROOM := 4
 ## 燈籠的光比人早這麼久到。
 const GLOW_SECONDS := 1.8
+const GLOW_ENERGY := 1.7
+const HALO := 0.26
+## 鋪在梯口的外套和他身上那件是同一件：原圖偏米色，調成一樣的藍灰。
+const LAID_COAT_TINT := Color(0.74, 0.8, 0.93)
 ## 放下她之後這麼久之內不會再抓第二次。
 const SAFE_SECONDS := 15.0
 ## 出來的地方離她幾格：太近看不到光，太遠看不到人。
@@ -68,7 +72,12 @@ const BREAK_FREE_HOLD := 1.6
 const BREAK_FREE_TAPS := 7
 const LOWER_SECONDS := 0.45
 const FADE_SECONDS := 0.4
-const UNCOAT_SECONDS := 1.8
+## 她跑進下一段的時候，他正在做這些事才會停下來演一段（抱著人、撲出去的那一下不停）。
+const CAN_PAUSE: Array[Phase] = [Phase.AWAY, Phase.GLOW, Phase.ARRIVE, Phase.STALK, Phase.TELL, Phase.MISS, Phase.SWING, Phase.SMOKE, Phase.CIRCLE, Phase.CALL, Phase.LEAVE]
+## 演完之後的第一招：預兆慢這麼多倍。
+const FIRST_SLOW := 2.0
+## 演的時候已經亮到這裡，接著他就出來。
+const GLOW_HEAD_START := 0.75
 ## 她到了之後：彎腰鋪外套多久、直起身看她到什麼時候才轉身走。
 const LAY_SECONDS := 0.7
 const FAREWELL_SECONDS := 2.0
@@ -76,6 +85,7 @@ const FAREWELL_SECONDS := 2.0
 const ACTS := [[&"tend", 1.7], [&"cover", 2.1], [&"give", 1.8]]
 const ACT_HOLDS_HER := 0.9
 const SET_DOWN_X := 18.0
+const KNEEL_X := 31.0    ## 他要跪下來還鑰匙的那一次：放遠一點，才不會被她的腿擋住
 const DROPPED_X := 8.0
 ## 傘壞了之後，他抱住人時會把外套罩在她頭上，一開始看不到往哪裡走。
 const COAT_OVER_EYES := 0.9
@@ -83,6 +93,7 @@ const HIP := Vector2(0.0, 28.0)
 const ROPE_COLOR := Color("8f7452")
 const ROPE_SHADE := Color("2e241b")
 const DOOR_LIGHT := Color(1.0, 0.74, 0.42)
+const RAIL_COAT_WIDTH := 17.0
 const DROPPED := "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__maintenance_key.png"
 
 var phase := Phase.AWAY
@@ -90,7 +101,11 @@ var porter: HaulPorter
 var player: Player
 var stretch := 0
 var carried := 0
-var whistle := true
+var whistle := true:
+	set(value):
+		whistle = value
+		if porter != null:
+			porter.has_whistle = value
 var coat_on := true
 
 var _spec: Dictionary
@@ -121,6 +136,7 @@ var _shade := 0.0
 var _shade_at := Vector2.ZERO
 var _rope_tip := 0.0
 var _door_light: PointLight2D
+var _door_halo: Sprite2D
 var _dropped: Sprite2D
 var _handed_back := false
 var _helpers: Array[HaulPorter] = []
@@ -129,6 +145,12 @@ var _called := false
 var _brought := false
 var _curtain: ColorRect
 var _drawn := false
+var _doors: Array[HaulDoor] = []
+var _booked := {}        ## 演出已經說好他下一次從哪裡出來
+var _slow := 1.0
+var door_opens := INF    ## 演出裡他正要走進去的那扇門（世界 x）
+var _rail_coat: Sprite2D
+var _loop: Texture2D
 
 
 static func read(path: String) -> Dictionary:
@@ -142,6 +164,10 @@ static func read(path: String) -> Dictionary:
 		if not part.has_all(["from", "entry", "end", "detour", "exits", "blocks"]) or (part["exits"] as Array).is_empty():
 			push_error("[HaulEncounter] %s：第 %d 段缺少範圍、入口或他出來的地方" % [path, i])
 			return {}
+		var act: String = HaulAct.problem(part["act"]) if part.has("act") else ""
+		if act != "":
+			push_error("[HaulEncounter] %s：第 %d 段的 act：%s" % [path, i, act])
+			return {}
 		for place: Dictionary in part["exits"]:
 			if not str(place.get("by")) in ["roof", "door", "fog"] or not str(place.get("move")) in ["grab", "rope", "smoke"] \
 					or not place.has("row") or float(place.get("x", 0)) <= float(part["from"]) or float(place["x"]) > float(part["end"]):
@@ -154,8 +180,15 @@ static func read(path: String) -> Dictionary:
 	return parsed
 
 
-static func skin(path: String) -> String:
-	return "" if path.is_empty() else str(read(path).get("rig", ""))
+## 這條巷子會出現的外觀，進關卡前先載好。
+static func skins(path: String) -> Array[String]:
+	var names: Array[String] = []
+	if not path.is_empty():
+		var spec := read(path)
+		for key: String in ["rig", "bare_rig", "helper_rig"]:
+			if spec.has(key):
+				names.append(str(spec[key]))
+	return names
 
 
 func configure(spec: Dictionary, layout: LevelLayout, p_player: Player, coat: NpcActor, coat_prop: PropNode) -> bool:
@@ -172,13 +205,23 @@ func configure(spec: Dictionary, layout: LevelLayout, p_player: Player, coat: Np
 		phase = Phase.GONE   # 外套看過了：這條巷子只剩雨
 		set_physics_process(false)
 		return true
-	porter = _person(5, spec["durability"])
+	porter = _person(5, str(spec["rig"]), spec["durability"], str(spec["bare_rig"]))
 	if porter == null:
 		return false
 	porter.flinched.connect(_on_flinched)
 	porter.umbrella_broken.connect(func() -> void: _step_left = 0.0)
 	_door_light = LightKit.create_point_light(DOOR_LIGHT, 86.0, 0.0)
 	add_child(_door_light)
+	# 牆是一整張大圖，照著它的燈太多時引擎會略過新的光：光暈另外畫一層，一定看得到。
+	_door_halo = Sprite2D.new()
+	_door_halo.texture = _door_light.texture
+	_door_halo.scale = Vector2.ONE * _door_light.texture_scale
+	_door_halo.z_index = WorldLayers.ENTITY_BEHIND - 2
+	var glow := CanvasItemMaterial.new()
+	glow.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	glow.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	_door_halo.material = glow
+	_door_light.add_child(_door_halo)
 	_dropped = Sprite2D.new()
 	_dropped.texture = LitTextures.load_texture(DROPPED)
 	if _dropped.texture != null:
@@ -187,6 +230,17 @@ func configure(spec: Dictionary, layout: LevelLayout, p_player: Player, coat: Np
 	_dropped.z_index = WorldLayers.level_actor_z(8)
 	_dropped.hide()
 	add_child(_dropped)
+	_loop = LitTextures.load_texture(HaulPorter.CARRY_ART % "rope_loop")
+	_rail_coat = Sprite2D.new()
+	_rail_coat.texture = LitTextures.load_texture(HaulPorter.CARRY_ART % "coat_on_rail")
+	_rail_coat.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	if _rail_coat.texture != null:
+		_rail_coat.scale = Vector2.ONE * (RAIL_COAT_WIDTH / _rail_coat.texture.get_width())
+		_rail_coat.offset.y = _rail_coat.texture.get_height() * 0.5
+	_rail_coat.z_index = WorldLayers.ENTITY_BEHIND
+	_rail_coat.modulate = HaulPorter.COAT_TINT.lightened(0.3)
+	_rail_coat.hide()
+	add_child(_rail_coat)
 	_add_prompt("free", Vector2(0, -98), func() -> bool: return phase == Phase.CARRY and not _to_door)
 	_add_prompt("snatch", Vector2(0, -114), func() -> bool: return phase == Phase.CARRY and whistle and carried > 0 and not _to_door)
 	var layer := CanvasLayer.new()
@@ -198,6 +252,12 @@ func configure(spec: Dictionary, layout: LevelLayout, p_player: Player, coat: Np
 	_curtain.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(_curtain)
 	for part: Dictionary in spec["stretches"]:
+		for place: Dictionary in part["exits"]:
+			if place["by"] == "door" and not place.get("drawn", false):   # drawn：地圖上已經有一扇
+				var door := HaulDoor.new()
+				door.position = Vector2(_px(float(place["x"])), float(place["row"]) * TILE)
+				add_child(door)
+				_doors.append(door)
 		for thing: Dictionary in part["blocks"]:
 			var block := HaulBlock.new()
 			add_child(block)
@@ -210,11 +270,11 @@ func configure(spec: Dictionary, layout: LevelLayout, p_player: Player, coat: Np
 	return true
 
 
-func _person(slot: int, durability := {}) -> HaulPorter:
+func _person(slot: int, look: String, durability := {}, bare := "") -> HaulPorter:
 	var body := HaulPorter.new()
 	body.z_index = WorldLayers.level_actor_z(slot)
 	add_child(body)
-	if body.setup(str(_spec["rig"]), durability):
+	if body.setup(look, durability, bare):
 		return body
 	body.queue_free()
 	return null
@@ -376,7 +436,14 @@ func _physics_process(delta: float) -> void:
 	_use_blocks(delta)
 	_tick_smoke(delta)
 	_tick_helpers(delta)
-	_door_light.energy = move_toward(_door_light.energy, 0.0, delta * 1.2)
+	if phase == Phase.WATCH:
+		_tick_doors()
+		return
+	_door_light.energy = move_toward(_door_light.energy, 0.0, delta * 1.2 * GLOW_ENERGY)
+	_tick_doors()
+	if _acts_next() and phase in CAN_PAUSE and player.is_on_floor() and player.state == Player.State.NORMAL:
+		_begin_act()
+		return
 	match phase:
 		Phase.AWAY: _wait_for_her(delta)
 		Phase.GLOW: _glow()
@@ -394,14 +461,18 @@ func _physics_process(delta: float) -> void:
 		Phase.SWING:
 			_side = _toward_player()
 			porter.face(_side)
-			if _time >= SWING_SECONDS:
+			if _slow > 1.0 and _time >= SWING_SECONDS and _time - get_physics_process_delta_time() < SWING_SECONDS:
+				Sfx.play(&"rope_swing")
+			if _time >= SWING_SECONDS * _slow:
+				_slow = 1.0
 				_rope_tip = _x()
 				Sfx.play(&"rope_throw")
 				_set_phase(Phase.ROPE)
 		Phase.ROPE: _throw_rope()
 		Phase.PULL: _pull()
 		Phase.SMOKE:
-			if _time >= SWING_SECONDS:
+			if _time >= SWING_SECONDS * _slow:
+				_slow = 1.0
 				_release_smoke()
 		Phase.CIRCLE: _circle()
 		Phase.CALL:
@@ -411,7 +482,6 @@ func _physics_process(delta: float) -> void:
 		Phase.LOWER: _lower()
 		Phase.ACT: _finish_act()
 		Phase.LEAVE: _leave(delta)
-		Phase.UNCOAT: _uncoat()
 		Phase.FADE: _fade(delta)
 		Phase.FAREWELL: _farewell(delta)
 	if phase in [Phase.GLOW, Phase.ARRIVE, Phase.STALK, Phase.TELL, Phase.LUNGE, Phase.MISS, Phase.SMOKE, Phase.CIRCLE, Phase.CALL, Phase.LEAVE] and _at_the_door():
@@ -420,6 +490,16 @@ func _physics_process(delta: float) -> void:
 	if draws or _drawn:
 		queue_redraw()
 	_drawn = draws
+
+
+## 光漏出來的那扇門開一條縫，他要出來了就整扇打開，人走開就關上。
+func _tick_doors() -> void:
+	_door_halo.modulate = Color(DOOR_LIGHT, HALO * _door_light.energy / GLOW_ENERGY)
+	for door in _doors:
+		var here := absf(door.position.x - _door_light.position.x) < 60.0 and absf(door.position.y - 40.0 - _door_light.position.y) < 4.0
+		door.glow = clampf(_door_light.energy / GLOW_ENERGY, 0.0, 1.0) if here else 0.0
+		var out := here and porter.visible and porter.actor.position.distance_to(door.position) < 26.0 and porter.shown > 0.0
+		door.goal = 1.0 if out or absf(door_opens - door.position.x) < 1.0 else (HaulDoor.AJAR if door.glow > 0.15 else 0.0)
 
 
 func _at_the_door() -> bool:
@@ -436,6 +516,9 @@ func _vanish() -> void:
 
 
 func _use_blocks(delta: float) -> void:
+	for block in _blocks:
+		if block.is_sliding() and block.cart_at().distance_to(porter.actor.position) < 20.0:
+			_on_flinched()   # 推車從坡上撞到他
 	if phase in [Phase.CARRY, Phase.LOWER, Phase.FADE] or not Input.is_action_pressed(&"interact"):
 		return
 	for block in _blocks:
@@ -451,17 +534,28 @@ func _use_blocks(delta: float) -> void:
 
 func _wait_for_her(delta: float) -> void:
 	_rest -= delta
-	var stretches: Array = _spec["stretches"]
-	while stretch + 1 < stretches.size() and player.global_position.x >= float(stretches[stretch + 1]["from"]) * TILE:
+	if _acts_next():
+		return   # 等她站穩
+	while _crossed():
 		stretch += 1
-		_behind = false
-		_rest = minf(_rest, 0.8)   # 換一段：他已經在那裡等了，光先亮
+		_settle_stretch()
 	if _at_the_door():
 		_begin_farewell()
 		return
-	if maxf(_rest, _safe - GLOW_SECONDS) > 0.0:
+	var place := _booked
+	var ahead := float(place.get("x", 0.0)) - _col(player.global_position.x)
+	if ahead > 0.0:
+		_shine_for(place, 1.0)   # 他在前面等，光一直亮著
+	if maxf(_rest, _safe - GLOW_SECONDS) > 0.0 or ahead > EXIT_FAR:
 		return
-	var place := _next_exit()
+	if ahead > 0.0:
+		_booked = {}
+		_begin_arrive(place)
+		_time = GLOW_SECONDS * GLOW_HEAD_START
+		_slow = FIRST_SLOW
+		return
+	_booked = {}
+	place = _next_exit()
 	if place.is_empty():
 		_rest = 0.4
 	else:
@@ -509,14 +603,10 @@ func _begin_arrive(place: Dictionary) -> void:
 ## 光先到：從他要出來的那一側慢慢照過去，越來越亮。
 func _glow() -> void:
 	var out := minf(1.0, _time / GLOW_SECONDS)
-	_door_light.position = _from + Vector2(-_side * 46.0 * (1.0 - out), -40.0)
-	_door_light.energy = (0.95 if porter.lantern_whole else 0.0) * smoothstep(0.0, 1.0, out)
+	_shine(_from.x - _side * 46.0 * (1.0 - out), _from.y, GLOW_ENERGY * smoothstep(0.0, 1.0, out))
 	if not porter.lantern_whole and fmod(_time, 0.42) < 0.017:
 		Sfx.play(&"step_wet", -6.0)
 	if out < 1.0:
-		return
-	if _part().has("helpers") and coat_on:
-		_begin_uncoat()
 		return
 	match str(_exit["by"]):
 		"roof":
@@ -533,6 +623,18 @@ func _glow() -> void:
 		"fog":
 			porter.take(&"over", 0.0)
 	_set_phase(Phase.ARRIVE)
+
+
+func _shine(x: float, floor_y: float, energy: float) -> void:
+	_door_light.position = Vector2(x, floor_y - 40.0)
+	_door_light.energy = energy if porter.lantern_whole else 0.0
+
+
+## 演出裡先亮起來的那道光，和他真的要出來時同一個位置。
+func _shine_for(place: Dictionary, out: float) -> void:
+	var reach := minf(out, GLOW_HEAD_START)
+	var x := _px(float(place["x"]))
+	_shine(x - signf(player.global_position.x - x) * 46.0 * (1.0 - reach), float(place["row"]) * TILE, GLOW_ENERGY * smoothstep(0.0, 1.0, reach))
 
 
 func _arrive() -> void:
@@ -561,7 +663,7 @@ func _arrive() -> void:
 				Sfx.play(&"land_wet", 0.0)
 				_land()
 		"door":
-			_door_light.energy = 1.1
+			_door_light.energy = GLOW_ENERGY
 			_step_out(_time - DOOR_SECONDS)
 		"fog":
 			porter.show_lantern(smoothstep(0.0, 0.5, _time))
@@ -588,7 +690,7 @@ func _land() -> void:
 		"rope":
 			_begin_swing()
 		"smoke":
-			porter.take(&"swing")
+			porter.take(&"toss")
 			_set_phase(Phase.SMOKE)
 		_:
 			_begin_stalk()
@@ -661,7 +763,7 @@ func _after_miss() -> void:
 
 
 func _on_flinched() -> void:
-	if phase in [Phase.STALK, Phase.TELL, Phase.SWING]:
+	if phase in [Phase.STALK, Phase.TELL, Phase.SWING, Phase.SMOKE]:
 		porter.take(&"bent", 0.1)
 		_set_phase(Phase.MISS)
 
@@ -741,7 +843,7 @@ func _circle() -> void:
 
 func _call_helpers() -> void:
 	while _helpers.size() < 2:
-		var body := _person(6 + _helpers.size())
+		var body := _person(6 + _helpers.size(), str(_spec["helper_rig"]))
 		if body == null:
 			return
 		body.break_umbrella(true)
@@ -753,7 +855,7 @@ func _call_helpers() -> void:
 		_helpers[i].actor.position = Vector2(_px(float(_part()["helpers"][i])), _layout.floor_below(int(_part()["helpers"][i]), int(_part()["entry"][1])))
 		_helpers[i].reachable(false)
 		_helpers[i].face(-1)
-		_helpers[i].take(&"block", 0.3)
+		_helpers[i].take([&"block", &"wave_off"][i], 0.3)
 		_helpers[i].visible = true
 
 
@@ -903,9 +1005,13 @@ func _begin_lower() -> void:
 	_set_phase(Phase.LOWER)
 
 
+func _set_down_x() -> float:
+	return KNEEL_X if _act == 2 else SET_DOWN_X
+
+
 func _lower() -> void:
 	var out := smoothstep(0.0, 1.0, minf(1.0, _time / LOWER_SECONDS))
-	player.global_position = _from.lerp(_beside(_side * SET_DOWN_X), out)
+	player.global_position = _from.lerp(_beside(_side * _set_down_x()), out)
 	if out < 1.0:
 		return
 	player.teleport_to(player.global_position)
@@ -922,7 +1028,7 @@ func _lower() -> void:
 func _finish_act() -> void:
 	if _act == 2 and _time > 0.7 and not _handed_back:
 		_handed_back = true
-		create_tween().tween_property(_dropped, "position:x", _x() + _side * SET_DOWN_X, 0.3).set_trans(Tween.TRANS_SINE)
+		create_tween().tween_property(_dropped, "position:x", _x() + _side * _set_down_x(), 0.3).set_trans(Tween.TRANS_SINE)
 		Sfx.play(&"key_set")
 	if _time >= ACT_HOLDS_HER and _safe <= 0.0:
 		player.set_avoidance_held(false)
@@ -973,23 +1079,59 @@ func _leave(delta: float) -> void:
 		_set_phase(Phase.AWAY)
 
 
-## 第三段第一次遇到：他在前面把外套脫下來才動手；那件外套最後鋪在地下室門口的台階上。
-func _begin_uncoat() -> void:
-	coat_on = false
-	porter.visible = true
-	porter.take(&"undress", 0.0)
-	Sfx.play(&"coat_wet_off")
-	_set_phase(Phase.UNCOAT)
+# --- 換一段 -----------------------------------------------------------------
+
+func _crossed() -> bool:
+	var stretches: Array = _spec["stretches"]
+	return stretch + 1 < stretches.size() and player.global_position.x >= float(stretches[stretch + 1]["from"]) * TILE
 
 
-func _uncoat() -> void:
-	var out := _time / UNCOAT_SECONDS
-	porter.bare = smoothstep(0.35, 0.8, out)
-	porter.show_body(clampf(out * 5.0, 0.0, 1.0))
-	porter.show_lantern(porter.shown)
-	if out >= 1.0 or _time > 0.4 and absf(player.global_position.x - _x()) < TELL_REACH:
-		porter.bare = 1.0
-		_land()
+func _acts_next() -> bool:
+	return EnemyEntrance.enabled and _crossed() and (_spec["stretches"][stretch + 1] as Dictionary).has("act")
+
+
+func _begin_act() -> void:
+	stretch += 1
+	_smoke_left = 0.0
+	_shade = 0.0
+	_set_phase(Phase.WATCH)
+	HaulAct.play(self, _part()["act"])
+
+
+## 演完或跳過：他不在場，下一次從說好的地方出來。
+func settle_act(act: Dictionary) -> void:
+	door_opens = INF
+	_settle_stretch()
+	_booked = act["next"]
+	_shine_for(_booked, 1.0)
+	_rest = 0.0
+	_set_phase(Phase.AWAY)
+
+
+## 這一段開始時該有的樣子；演出、跳過、讀檔都走這裡。
+func _settle_stretch() -> void:
+	_behind = false
+	_rest = minf(_rest, 0.8)   # 換一段：他已經在那裡等了，光先亮
+	_vanish()
+	var act: Dictionary = _part().get("act", {})
+	if act.get("kind") == "coat":
+		coat_on = false
+		porter.wear_coat(false)
+		show_rail_coat(false)   # 鏡頭已經離開陽台：他把外套收走了，最後鋪在梯口的就是這一件
+		for column: int in act["lamps"]:
+			cut_lamp(column)
+
+
+func show_rail_coat(on: bool) -> void:
+	if on:
+		for part: Dictionary in _spec["stretches"]:
+			if part.has("act") and part["act"].has("rail"):
+				_rail_coat.position = Vector2(float(part["act"]["rail"][0]), float(part["act"]["rail"][1])) * TILE
+	_rail_coat.visible = on
+
+
+func cut_lamp(column: int) -> void:
+	Lamp.cut_farthest(0.0, column * TILE, (column + 1) * TILE)
 
 
 ## 她到了。自己跑到的話，他已經在台階旁邊彎著腰把外套鋪好；是他送到的，走回去時順手鋪上。鋪好就走進暗處，不再回來。
@@ -1001,7 +1143,9 @@ func _begin_farewell(here := false) -> void:
 	else:
 		_place(_px(float(_spec["coat"])), roundi(_layout.floor_below(int(_spec["coat"]), int(_last()["entry"][1])) / TILE))
 		porter.visible = true
-		porter.show_body(1.0)
+		porter.wear_coat(false)
+		show_rail_coat(false)
+		porter.show_body(0.0)
 		_look(-1)
 		porter.take(&"lay", 0.0)
 		porter.show_lantern(1.0)
@@ -1010,6 +1154,7 @@ func _begin_farewell(here := false) -> void:
 
 func _farewell(delta: float) -> void:
 	if _time < LAY_SECONDS:
+		porter.show_body(1.0 if _brought else minf(1.0, _time / 0.3))
 		return
 	if not _coat_prop.visible and (not _brought or _x() <= _px(float(_spec["coat"]))):
 		_lay_coat()
@@ -1032,6 +1177,9 @@ func _farewell(delta: float) -> void:
 func _lay_coat() -> void:
 	if not _coat_prop.visible:
 		Sfx.play(&"brush_cloth", -2.0)
+	porter.wear_coat(false)
+	show_rail_coat(false)
+	_coat_prop.modulate = LAID_COAT_TINT
 	_coat_prop.show()
 	_coat.set_local_available(true)
 
@@ -1051,7 +1199,7 @@ func _draw() -> void:
 	if phase not in [Phase.SWING, Phase.ROPE, Phase.PULL]:
 		return
 	var hand := porter.actor.position + porter.actor.hand_contact_local(&"front")
-	var tip := Vector2(_rope_tip, _ground() - 2.0)
+	var tip := Vector2(_rope_tip, _floor(_rope_tip) - 2.0)
 	var loop := Vector2(12.0, 3.0)
 	if phase == Phase.SWING:
 		tip = hand + Vector2(cos(_time * 15.0) * 15.0, -13.0 + sin(_time * 15.0) * 3.0)
@@ -1060,12 +1208,13 @@ func _draw() -> void:
 	for i in 13:
 		var t := i / 12.0
 		line.append(hand.lerp(tip, t) + Vector2(0, sin(t * PI) * (2.0 if phase == Phase.PULL else 9.0)))
-	var knot := ((hand - tip) / loop).angle()   # 繩圈從靠手那一側開始繞，繩子才不會橫過圈裡
-	line[-1] = tip + Vector2.from_angle(knot) * loop
-	for i in range(1, 17):
-		line.append(tip + Vector2.from_angle(knot + i / 16.0 * TAU) * loop)
+	var near := 1.0 if hand.x > tip.x else -1.0   # 繩結朝著他的手
+	line[-1] = tip + loop * Vector2(0.86 * near, 0.1)
 	draw_polyline(line, ROPE_SHADE, 1.8, true)
 	draw_polyline(line, ROPE_COLOR, 0.9, true)
+	if _loop != null:
+		draw_set_transform(tip, 0.0, Vector2(near, 1.0))
+		draw_texture_rect(_loop, Rect2(-loop, loop * 2.0), false)
 
 
 # --- 存檔 -------------------------------------------------------------------
@@ -1095,7 +1244,8 @@ func restore_state(value: Variant) -> void:
 	carried = clampi(int(value.get("carried", 0)), 0, 2)
 	whistle = bool(value.get("whistle", true))
 	coat_on = bool(value.get("coat", true))
-	porter.bare = 0.0 if coat_on else 1.0
+	if not coat_on:
+		_settle_stretch()
 	for block in _blocks:
 		if block.id in value.get("used", []):
 			block.restore()

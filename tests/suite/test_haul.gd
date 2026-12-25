@@ -15,6 +15,7 @@ func run() -> void:
 	await _test_kitchen()
 	await _test_where_he_can_walk()
 	await _test_through_the_hole()
+	await _test_down_the_hatch()
 	await _test_light_first()
 	await _test_things_in_his_way()
 	await _test_left_alone()
@@ -26,13 +27,15 @@ func run() -> void:
 	await _test_near_the_door()
 	await _test_resume()
 	await _test_running_past()
+	await _test_acts_between()
+	await _test_cart_slides()
 
 
 func _test_data() -> void:
 	var data := load(ALLEY) as LevelData
 	var spec := HaulEncounter.read(data.haul)
 	check(not spec.is_empty(), "the alley's data loads")
-	check(HaulEncounter.skin(data.haul) == str(spec["rig"]), "the look is known before entering, so it can be loaded ahead")
+	check(HaulEncounter.skins(data.haul) == ["bian", "bian_uncoated", "ch2_greycoat"], "the look is known before entering, so it can be loaded ahead")
 
 
 ## 拿傘的那隻手真的到了該在的位置：以前後手被拒絕也沒人發現，傘就掛在腰上。
@@ -173,6 +176,35 @@ func _test_through_the_hole() -> void:
 	await end_level(_level)
 
 
+## 樓上的格柵：停著或邊走邊按「下＋跳」都掉得下去，不會變成往上跳（以前走動中讀不到腳下是薄平台）。
+func _test_down_the_hatch() -> void:
+	await _open(74.6)
+	var player := _level.player
+	for walks: bool in [false, true]:
+		_stand(74.6, 18)
+		player.set_physics_process(true)
+		await physics_frames(20)
+		if walks:
+			Input.action_press(&"move_right")
+			await physics_frames(4)
+		Input.action_press(&"move_down")
+		Input.action_press(&"jump")
+		await physics_frames(3)
+		for action: StringName in [&"jump", &"move_down", &"move_right"]:
+			Input.action_release(action)
+		var highest := player.global_position.y
+		for i in 40:
+			await physics_frames(1)
+			highest = minf(highest, player.global_position.y)
+		check(player.global_position.y > 23.0 * TILE and highest > 17.9 * TILE, "down and jump goes through the grate (walking: %s, at row %.1f)" % [walks, player.global_position.y / TILE])
+	_stand(74.6, 18)
+	player.global_position.y -= 0.076   # 跑上來時腳底停在這個高度，引擎當下沒有碰撞紀錄
+	player.velocity = Vector2(96.0, 0.0)
+	player.move_and_slide()
+	check(player.get_slide_collision_count() == 0 and player._is_standing_on_platform(), "the grate is felt even on a step that leaves no collision record")
+	await end_level(_level)
+
+
 ## 光先到牆上，人至少一秒半之後才看得到。
 func _test_light_first() -> void:
 	await _open(14.0)
@@ -247,7 +279,13 @@ func _test_arms() -> void:
 	_put(0, 30.0 * TILE)
 	check(await _until([HaulEncounter.Phase.TELL]), "he opens his arms before grabbing")
 	check(await _until([HaulEncounter.Phase.CARRY]), "standing still in front of him ends on his shoulder")
-	await physics_frames(20)
+	await physics_frames(3)
+	var body: HumanoidAnimator = _level.player._visual.rig.animator
+	var head: float = body._global_angle[&"head"]
+	var hair: float = body._spring_angle[&"hair_1"]
+	check(head > 2.3, "she already hangs down his back when she lands on his shoulder: %.2f" % head)
+	await physics_frames(17)
+	check(absf(float(body._spring_angle[&"hair_1"]) - hair) < 0.5, "her hair starts out hanging instead of dropping: %.2f -> %.2f" % [hair, body._spring_angle[&"hair_1"]])
 	check(_level.player.global_position.distance_to(_haul._seat()) < 6.0, "she rides on his shoulder")
 	check(await _until([HaulEncounter.Phase.ACT], 12.0), "he sets her down")
 	check(absf(_level.player.global_position.y - _haul._ground()) < 2.0, "her feet are on the ground after being set down")
@@ -378,4 +416,68 @@ func _test_running_past() -> void:
 	_level = await spawn_level(load(ALLEY) as LevelData)
 	_haul = _level.get_node_or_null(^"Haul") as HaulEncounter
 	check(_haul != null and _haul.porter == null, "once the coat has been read he does not come back")
+	await end_level(_level)
+
+
+## 換段的兩段演出：她站著看、不受傷、演完他不在旁邊、第一招預兆慢一倍；跳過的結果一樣。
+func _test_acts_between() -> void:
+	EnemyEntrance.enabled = true
+	for skipped: bool in [false, true]:
+		await _open(49.0)
+		_block("alley_gate").restore()
+		_put(0, 47.0 * TILE, 18)
+		_level.player.set_physics_process(true)
+		_level.player.teleport_to(Vector2(52.6, 18.0) * TILE)
+		check(await _until([HaulEncounter.Phase.WATCH], 2.0) and _level.player.is_watching(), "past the shutter he stops chasing, and she watches")
+		var seconds := await _watch_act(skipped)
+		check(seconds < 0.2 if skipped else seconds > 6.0 and seconds < 9.0, "the first act takes %.1f s (skipped: %s)" % [seconds, skipped])
+		check(_haul.stretch == 1 and _haul.porter.shown == 0.0 and _haul.coat_on and not _level.player.is_watching(), "he is gone and she can move")
+		check(await _until([HaulEncounter.Phase.SWING], 3.0) and _haul._slow > 1.0, "he comes out where the light was and swings the rope slowly")
+		_haul._vanish()
+		_haul._set_phase(HaulEncounter.Phase.AWAY)
+		_haul._rest = 9.0
+		_level.player.teleport_to(Vector2(106.6, 24.0) * TILE)
+		check(await _until([HaulEncounter.Phase.WATCH], 2.0), "the last stretch starts with the second act")
+		seconds = await _watch_act(skipped)
+		check(seconds < 0.2 if skipped else seconds > 6.0 and seconds < 9.0, "the second act takes %.1f s (skipped: %s)" % [seconds, skipped])
+		check(not _haul.coat_on and not _haul._rail_coat.visible and _haul.porter.actor.rig.skin_id == "bian_uncoated", "his coat is off, and he has taken it from the rail with him")
+		check(Lamp.cut_farthest(0.0, 110.0 * TILE, 144.0 * TILE) == null, "the lamps on the way down are out")
+		check(_haul._booked.is_empty() or str(_haul._booked["move"]) == "smoke", "smoke comes next")
+		await end_level(_level)
+	EnemyEntrance.enabled = false
+
+
+func _watch_act(skipped: bool) -> float:
+	var health := _level.player.health.current
+	var steps := 0
+	while _haul.phase == HaulEncounter.Phase.WATCH and steps < 900:
+		if skipped and steps == 5:
+			var cancel := InputEventAction.new()
+			cancel.action = &"ui_cancel"
+			cancel.pressed = true
+			(_haul.get_node(^"Act") as HaulAct)._input(cancel)
+		_level.player.health.take_damage(DamageInfo.create(1, Combat.Team.ENEMY, &"test_act"))
+		await physics_frames(1)
+		steps += 1
+	check(_level.player.health.current == health, "nothing hurts her while she watches")
+	return steps / 60.0
+
+
+## 坡上的推車滑下去：貼著坡、到底才擋人。
+func _test_cart_slides() -> void:
+	await _open(107.0)
+	var cart := _block("stair_cart")
+	check(cart.try_use(cart.position), "the cart can be pushed off")
+	var off := 0.0
+	var steps := 0
+	while cart.is_sliding() and steps < 200:
+		var at := cart.cart_at()
+		if at.x < 113.5 * TILE:
+			off = maxf(off, absf(at.y - _level._layout.slope_height(at.x, at.y)))
+		if steps == 20:
+			check(cart.tile() == "", "it does not block the way before it is there")
+		await physics_frames(1)
+		steps += 1
+	check(steps > 40 and steps < 80 and off < 2.0, "it rolls down the slope in %.1f s and stays on it (%.1f px off)" % [steps / 60.0, off])
+	check(cart.tile() == "#" and is_zero_approx(cart.cart_turn()), "at the bottom it stands level and blocks him")
 	await end_level(_level)

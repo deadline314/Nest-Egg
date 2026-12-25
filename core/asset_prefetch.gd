@@ -702,8 +702,7 @@ static func level_texture_candidates(data: LevelData) -> Dictionary[String, bool
 	for resource in data.legend.values():
 		if resource is EnemyData and not (resource as EnemyData).rig_skin.is_empty():
 			skins[(resource as EnemyData).rig_skin] = true
-	var haul_skin := HaulEncounter.skin(data.haul)
-	if not haul_skin.is_empty():
+	for haul_skin in HaulEncounter.skins(data.haul):
 		skins[haul_skin] = true
 	for skin in skins:
 		var dir := RigLibrary.character_dir(skin).path_join("parts")

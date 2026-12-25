@@ -21,6 +21,10 @@ const KINDS := {
 const LIFT_SECONDS := 1.5
 ## 從原本的樣子變成用過的樣子要幾秒。
 const MOVE_SECONDS := 0.3
+## 停在坡上的推車自己滑下去：越滑越快，到坡底才擋得住人。
+const SLIDE_SECONDS := 0.95
+const LEVELS_OUT := 14.0
+const WHEEL := 4.5
 
 signal changed
 
@@ -124,7 +128,28 @@ func tile() -> String:
 		return "." if used else "#"
 	if kind == &"ladder":
 		return "=" if used else "."
-	return "#" if _left > 0.0 else ""
+	return "#" if _left > 0.0 and not is_sliding() else ""
+
+
+func is_sliding() -> bool:
+	return rest_tilt != 0.0 and used and moved < 1.0
+
+
+## 推車現在在哪裡、車身斜幾弧度、輪子轉了幾弧度。
+func cart_at() -> Vector2:
+	var there := Vector2(area.get_center().x, area.end.y)
+	var out := minf(moved, 1.0)
+	var x := lerpf(rest.x, there.x, out * out if rest_tilt != 0.0 else out)
+	return Vector2(x, minf(there.y, rest.y + (x - rest.x) * tan(rest_tilt)))
+
+
+func cart_turn() -> float:
+	var bottom := rest.x + (area.end.y - rest.y) / tan(rest_tilt) if rest_tilt != 0.0 else rest.x
+	return rest_tilt * (1.0 - smoothstep(bottom - LEVELS_OUT, bottom + LEVELS_OUT, cart_at().x))
+
+
+func wheel_turn() -> float:
+	return (cart_at().x - rest.x) / WHEEL
 
 
 func _apply() -> void:
@@ -141,7 +166,12 @@ func _move(delta: float) -> void:
 			&"shutter": goal = 0.0
 			&"poles": goal = 2.0
 	if not is_equal_approx(moved, goal):
-		moved = move_toward(moved, goal, delta / MOVE_SECONDS)
+		var sliding := is_sliding()
+		moved = move_toward(moved, goal, delta / (SLIDE_SECONDS if sliding else MOVE_SECONDS))
+		if sliding and not is_sliding():
+			Fx.dust(cart_at(), 6, 80.0)
+			Sfx.play(&"haul_set_down", 2.0)
+			_apply()
 		queue_redraw()
 	elif kind == &"water" and _left > 0.0:
 		queue_redraw()

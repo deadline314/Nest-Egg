@@ -127,6 +127,10 @@ var _lamp_shows_ammo := false
 var _weapon_mechanism: FirearmMechanism
 
 var _carry_hid_weapon := false
+const SHOULDER_STEP := 1.1   ## 扛她的人走兩步的時間
+var _shoulder_sway := 0.0
+var _on_shoulder := false
+var _lifted := false   ## 這一格剛被扛上肩
 ## 近戰武器平時的發光亮度、出招瞬間的亮度（有上限，HDR 泛光下不過曝）。
 const MELEE_GLOW := 1.3
 const MELEE_GLOW_SWING := 2.0
@@ -641,11 +645,25 @@ func _update_phone(delta: float) -> void:
 
 ## 近戰武器揮擊時播放對應的揮砍動作（資料的 pose → art/rigs/action_poses.json 的 rin.melee_<pose>）；撥號中不覆蓋。
 func _update_melee_pose(delta: float) -> void:
+	_lifted = false
 	if _phone_t >= 0.0:
 		return
-	if player.shouldered != 0:
-		_input.action = &"rin.shouldered_up" if player.facing == player.shouldered else &"rin.shouldered_back"
-		_input.action_t = 1.0
+	_lifted = player.shouldered != 0 and not _on_shoulder
+	_on_shoulder = player.shouldered != 0
+	if _on_shoulder:
+		var hangs := player.shoulder_draw <= 0.0
+		if _lifted and hangs and rig.animator is HumanoidAnimator:   # 一上肩就已經垂好，不是平的再慢慢掉下來
+			(rig.animator as HumanoidAnimator).snap_to_action()
+		if hangs != _carry_hid_weapon:
+			_carry_hid_weapon = hangs
+			set_weapon_visual("" if hangs else player.visual_id_of_active_weapon())
+		if hangs:   # 手和頭髮跟著他的步子晃
+			_shoulder_sway = fposmod(_shoulder_sway + delta / SHOULDER_STEP, 1.0)
+			_input.action = &"rin.shouldered_hang"
+			_input.action_t = _shoulder_sway
+		else:
+			_input.action = &"rin.shouldered_up" if player.facing == player.shouldered else &"rin.shouldered_back"
+			_input.action_t = 1.0
 		return
 	if _update_carry_pose():
 		return
@@ -1103,7 +1121,11 @@ func _present_turn(delta: float) -> void:
 			rig.turn.finish()
 		if player.melee.is_active():
 			rig.turn.snap_upper()  # 出招立刻接上，刀不會從轉到一半的手裡揮出去
+		if _on_shoulder:
+			rig.turn.finish()  # 被扛著換向不是自己轉身
 		rig.present_turn(delta, _input, _turn_kind(), drawn_offset().x)
+	if _lifted:
+		rig.reset_physics_interpolation()
 	_melee_held.follow_turn(delta)
 	if rig.turn.is_spinning() and _input.melee_second:
 		var grip := _melee_held.remembered_second_grip()

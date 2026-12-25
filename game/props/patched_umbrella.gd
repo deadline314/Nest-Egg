@@ -9,12 +9,15 @@ const LOOKS := {
 	&"open": [["open_inside", "open_frame", "open_cloth"], Vector2(309.7, 412.0), 10.5],
 	&"broken": [["broken_inside", "broken_frame", "broken_cloth"], Vector2(309.7, 412.0), 10.5],
 	&"closed": [["closed"], Vector2(36.9, 325.5), 10.68],
+	&"hung": [["closed", "closed_over"], Vector2(36.9, 325.5), 10.68],   # 彎鉤勾在手臂上：前一層在手臂前面，鉤尖留在手臂後面
 }
 const CLOTH := preload("res://art/shaders/umbrella_cloth.gdshader")
 ## 傘面中央、傘頂離握點多遠。
 const CANOPY := Vector2(0.0, -29.0)
 const TIP := Vector2(0.0, -38.5)
 const CLOSED_TIP := Vector2(0.0, -30.0)
+## 彎鉤內側的頂點，勾在東西上的地方。
+const CROOK := Vector2(2.08, 4.27)
 ## 傘骨尾端：水從這裡滴下來。打壞的傘只剩左邊三根。
 const RIB_ENDS: Array[Vector2] = [Vector2(-28.5, -20.7), Vector2(-19.8, -20.9), Vector2(-7.0, -21.9), Vector2(6.9, -21.9), Vector2(19.6, -20.9), Vector2(28.7, -20.4)]
 const SAG := 9.0
@@ -32,7 +35,14 @@ var rain := 1.0
 ## 水滴落到哪個高度（世界座標）為止；沒設就落一段後消失。
 var ground_y := INF
 ## 每一層的 z，由後往前（傘裡、骨架、傘布）；有人拿著時前兩層放到他身後，手指才包得住木柄。空的就全部 0。
-var depths: Array[int] = []
+var depths: Array[int] = []:
+	set(value):
+		if value != depths:
+			depths = value
+			if is_node_ready():
+				_build()
+## 勾在手臂上時，手臂後面與前面那兩層的 z。
+var hung_depths: Array[int] = [0, 0]
 
 var _parts: Array[Sprite2D] = []
 var _materials: Array[ShaderMaterial] = []
@@ -68,11 +78,15 @@ func set_state(value: StringName) -> void:
 
 ## 傘面中央（世界座標）；收起來時是傘身中間。
 func canopy() -> Vector2:
-	return to_global(CANOPY if state != &"closed" else CLOSED_TIP * 0.5)
+	return to_global(CLOSED_TIP * 0.5 if _is_closed() else CANOPY)
 
 
 func tip() -> Vector2:
-	return to_global(TIP if state != &"closed" else CLOSED_TIP)
+	return to_global(CLOSED_TIP if _is_closed() else TIP)
+
+
+func _is_closed() -> bool:
+	return state in [&"closed", &"hung"]
 
 
 func _build() -> void:
@@ -95,7 +109,9 @@ func _build() -> void:
 			cloth.set_shader_parameter(&"torn", 1.0 if state == &"broken" and id.ends_with("cloth") else 0.0)
 			sprite.material = cloth
 			_materials.append(cloth)
-		if depths.size() == 3:
+		if state == &"hung":
+			sprite.z_index = hung_depths[_parts.size()]
+		elif depths.size() == 3:
 			sprite.z_index = depths[["inside", "frame", "cloth"].find(id.get_slice("_", 1))]   # 收起來只有一張，find 是 -1：最前面那層
 		add_child(sprite)
 		_parts.append(sprite)
@@ -129,7 +145,7 @@ func _fallen(age: float) -> float:
 
 
 func _draw() -> void:
-	if state == &"closed" or wet <= 0.0:
+	if _is_closed() or wet <= 0.0:
 		return
 	for i in _drop_age.size():
 		if _drop_age[i] < 0.0 or (state == &"broken" and i > 2):

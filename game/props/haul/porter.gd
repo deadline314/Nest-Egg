@@ -10,7 +10,7 @@ signal lantern_broken
 ## 手與傘的擺法：front、back 是兩隻手掌離腳底中點的位置（面向右），umbrella 是傘面朝哪（弧度，0 是撐在頭上、正的往前倒）、
 ## 拿傘的是哪一隻手，pose 是身體姿勢。空的手垂著。
 const STANCES := {
-	&"stand": {"pose": &"idle", "front": Vector2(8, -26), "hold": &"", "lantern": &"front", "tilt": 0.0},
+	&"stand": {"pose": &"idle", "front": Vector2(11, -36), "hold": &"", "lantern": &"front", "tilt": 0.0},
 	&"over": {"pose": &"idle", "front": Vector2(9, -27), "lantern": &"front", "back": Vector2(14, -41), "hold": &"back", "tilt": -0.26},
 	&"shield": {"pose": &"idle", "back": Vector2(11, -39), "front": Vector2(11, -36), "hold": &"back", "tilt": 1.35},
 	&"spread": {"pose": &"idle", "front": Vector2(14, -52), "back": Vector2(4, -53), "hold": &"back", "tilt": -0.5},
@@ -18,30 +18,50 @@ const STANCES := {
 	&"float": {"pose": &"jump", "back": Vector2(7, -59), "hold": &"back", "tilt": -0.1},
 	&"swing": {"pose": &"idle", "front": Vector2(13, -55), "back": Vector2(13, -40), "hold": &"back", "tilt": -0.26},
 	&"pull": {"pose": &"idle", "front": Vector2(9, -38), "back": Vector2(11, -40), "hold": &"", "tilt": 0.0},
-	&"carry": {"pose": &"walk", "front": Vector2(12, -40), "back": Vector2(11, -40), "hold": &"back", "tilt": 0.42},
-	&"call": {"pose": &"idle", "front": Vector2(7, -51), "back": Vector2(13, -40), "hold": &"back", "tilt": -0.26},
-	&"block": {"pose": &"idle", "front": Vector2(13, -43), "back": Vector2(-12, -41), "hold": &"", "tilt": 0.0},
-	&"bent": {"pose": &"stoop", "hold": &"", "tilt": 0.0},
+	&"carry": {"pose": &"walk", "front": Vector2(14, -43), "back": Vector2(14.5, -37), "back_angle": 0.1, "hold": &"front", "clasp": &"back", "tilt": 0.42},
+	&"toss": {"pose": &"idle", "front": Vector2(13, -46), "item": &"can", "back": Vector2(13, -40), "hold": &"back", "tilt": -0.26},
+	&"call": {"pose": &"idle", "front": Vector2(7, -51), "item": &"whistle", "back": Vector2(13, -40), "hold": &"back", "tilt": -0.26},
+	&"block": {"pose": &"idle", "front": Vector2(15, -45), "back": Vector2(13, -35), "hold": &"", "tilt": 0.0},
+	&"wave_off": {"pose": &"idle", "front": Vector2(11, -31), "back": Vector2(15, -42), "hold": &"", "tilt": 0.0},
+	&"bent": {"pose": &"stoop", "front": Vector2(12, -30), "hold": &"", "leans": &"front", "tilt": 0.0},
 	&"tend": {"pose": &"idle", "front": Vector2(14, -46), "back": Vector2(12, -44), "hold": &"", "tilt": 0.0},
 	&"cover": {"pose": &"idle", "back": Vector2(14, -45), "hold": &"back", "tilt": 0.35},
-	&"undress": {"pose": &"idle", "front": Vector2(5, -40), "back": Vector2(3, -41), "hold": &"", "tilt": 0.0},
-	&"lay": {"pose": &"stoop", "front": Vector2(12, -23), "back": Vector2(10, -22), "hold": &"", "tilt": 0.0},
+	&"undress": {"pose": &"idle", "front": Vector2(5, -40), "back": Vector2(3, -41), "hold": &"", "closed_at": Vector2(-4.0, -3.0), "closed_tilt": 1.5, "tilt": 0.0},
+	&"shed": {"pose": &"idle", "front": Vector2(13, -42), "item": &"coat", "back": Vector2(11, -41), "hold": &"", "closed_at": Vector2(-4.0, -3.0), "closed_tilt": 1.5, "tilt": 0.0},
+	&"hang": {"pose": &"idle", "front": Vector2(17, -30), "item": &"coat", "back": Vector2(15, -29), "hold": &"", "closed_at": Vector2(-4.0, -3.0), "closed_tilt": 1.5, "tilt": 0.0},
+	&"cuff": {"pose": &"idle", "front": Vector2(12.5, -36), "back": Vector2(14, -39), "hold": &"", "closed_at": Vector2(-4.0, -3.0), "closed_tilt": 1.5, "tilt": 0.0},
+	&"sleeve": {"pose": &"idle", "front": Vector2(5.5, -33), "back": Vector2(14, -39), "hold": &"", "closed_at": Vector2(-4.0, -3.0), "closed_tilt": 1.5, "tilt": 0.0},
+	&"lay": {"pose": &"stoop", "front": Vector2(12, -23), "back": Vector2(10, -22), "hold": &"", "closed_at": Vector2(-4.0, -3.0), "closed_tilt": 1.5, "tilt": 0.0},
 	&"give": {"pose": &"low_kneel", "front": Vector2(13, -20), "back": Vector2(15, -17), "hold": &"", "lantern_at": Vector2(21.0, -11.6), "closed_at": Vector2(-2.0, -3.0), "closed_tilt": 1.5, "tilt": 0.0},
 }
 ## 扛著人時，她的腰擱在肩膀前緣、比肩關節高一點。
-const ON_SHOULDER := Vector2(5.0, -4.0)
+const ON_SHOULDER := Vector2(8.5, -4.0)
 ## 傘裡、骨架放在他身後，靠近我們的布在前面：頭在傘底下，手指包住木柄。
 const UMBRELLA_DEPTHS: Array[int] = [-9, -8, 7]
+## 用靠近我們的手拿時，傘桿在身體和手臂前面、手指後面。
+const UMBRELLA_NEAR: Array[int] = [-9, 9, 9]
+## 收起來時彎鉤勾在前臂上（手肘到手掌的這個比例），上緣離前臂中線這麼高。
+const HANG_ON_ARM := 0.48
+const SLEEVE_TOP := 2.6
 const LANTERN_ART := "res://art/props/bian_carry/lantern.png"
 const LANTERN_BROKEN := "res://art/props/bian_carry/lantern_broken.png"
-const LANTERN_AT := Vector2(-2.0, -30.0)
+## 扛人時燈籠掛在腰帶的鐵鉤上；鐵鉤一直都在。位置從骨盆量起。
+const HOOK_ART := "res://art/props/bian_carry/belt_hook.png"
+const HOOK_AT := Vector2(2.9, -5.9)
+const HOOK_WIDTH := 2.8
+const HOOK_CRADLE := Vector2(1.5, 3.35)
 const LANTERN_WIDTH := 5.45
+const CARRY_ART := "res://art/props/bian_carry/%s.png"
+## 拿在前手的東西 → [寬（世界像素）, 手握在圖上的哪裡（比例）]。
+const ITEMS := {&"can": [4.4, Vector2(0.5, 0.5)], &"whistle": [4.6, Vector2(0.85, 0.5)], &"coat": [17.0, Vector2(0.5, 0.05)]}
+## 哨子平常繫在鐵鉤旁邊。
+const COAT_TINT := Color(0.46, 0.48, 0.53)
+const WHISTLE_AT := Vector2(-2.6, -4.2)
 const LANTERN_COLOR := Color(1.0, 0.7, 0.36)
 const LANTERN_ENERGY := 2.6
 ## 燈籠紙的亮度：不要亮成一顆黃球。
 const LANTERN_TINT := Color(0.88, 0.8, 0.74)
 const TURN_SPEED := 9.0
-const BARE_TINT := Color(0.46, 0.47, 0.5)
 const OPEN_WAIT := 1.2   ## 撐傘最多等手舉多久
 ## 每隔這麼久身體才會再頓一下：一直開槍也不能把他釘在原地。
 const FLINCH_REST := 5.0
@@ -51,14 +71,16 @@ var umbrella_whole := true
 var lantern_whole := true
 var stance: StringName = &"over"
 var shown := 1.0
-## 外套脫了多少（0～1）。
-## ponytail: 還沒有「沒穿外套」的圖，先整個人壓暗；圖到了改成換外觀。
-var bare := 0.0
+var has_whistle := true
 ## 沒有傘、燈籠與哨子的同伴。
 var plain := false
 
 var _umbrella: PatchedUmbrella
 var _lantern: Sprite2D
+var _hook: Sprite2D
+var _items := {}
+var _dressed: CharacterRig
+var _bare: CharacterRig
 var _light: PointLight2D
 var _body_box: Hurtbox
 var _canopy_box: Hurtbox
@@ -70,7 +92,8 @@ var _last_x := 0.0
 var _flinch_rest := 0.0
 
 
-func setup(rig_id: String, durability: Dictionary) -> bool:
+## bare_id 是脫掉外套的外觀，和 rig_id 同一副骨架；先備好，脫的那一刻才不會頓一下。
+func setup(rig_id: String, durability: Dictionary, bare_id := "") -> bool:
 	actor = CutsceneActor.new()
 	actor.process_mode = Node.PROCESS_MODE_INHERIT
 	actor.on_level = true
@@ -79,11 +102,28 @@ func setup(rig_id: String, durability: Dictionary) -> bool:
 		push_error("[HaulPorter] 找不到外觀 %s" % rig_id)
 		return false
 	actor.rig.use_level_lighting = true
+	_dressed = actor.rig
+	if not bare_id.is_empty():
+		_bare = CharacterRig.new()
+		_bare.use_level_lighting = true
+		_bare.hide()
+		actor.add_child(_bare)
+		if _bare.setup(bare_id, "npc"):
+			_bare.footstep_db = _dressed.footstep_db
+		else:
+			push_error("[HaulPorter] 找不到外觀 %s，外套脫不下來" % bare_id)
+			_bare.queue_free()
+			_bare = null
 	process_priority = 1   # 等演員這一格的手算完，傘才放上去
 	_umbrella = PatchedUmbrella.new()
 	_umbrella.depths = UMBRELLA_DEPTHS
+	_umbrella.hung_depths = [7, 9]
 	add_child(_umbrella)
+	_hook = _picture([HOOK_ART, Rect2(), HOOK_WIDTH], Vector2.ZERO, 5)
 	_lantern = _picture([LANTERN_ART, Rect2(), LANTERN_WIDTH], Vector2(0.5, 0.035), 6)
+	for id: StringName in ITEMS:
+		_items[id] = _picture([CARRY_ART % id, Rect2(), ITEMS[id][0]], ITEMS[id][1], 8 if id == &"coat" else 6)
+		_items[id].hide()
 	_light = LightKit.create_point_light(LANTERN_COLOR, 72.0, LANTERN_ENERGY)
 	_lantern.add_child(_light)
 	_light.scale = Vector2.ONE / _lantern.scale
@@ -97,6 +137,17 @@ func setup(rig_id: String, durability: Dictionary) -> bool:
 	_lantern_box = _box(int(durability.get("lantern", 12)), Vector2(10, 14), &"glass")
 	_lantern_box.health.died.connect(func(_info: Variant = null) -> void: break_lantern())
 	return true
+
+
+## 穿著外套，或只剩裡面那一套。
+func wear_coat(on: bool) -> void:
+	var next := _dressed if on or _bare == null else _bare
+	if next == actor.rig:
+		return
+	next.facing = actor.rig.facing
+	actor.rig.hide()
+	next.show()
+	actor.rig = next
 
 
 func _picture(entry: Array, grip: Vector2, layer: int) -> Sprite2D:
@@ -190,9 +241,9 @@ func take(next: StringName, time := 0.2) -> void:
 			continue
 		var at: Vector2 = entry[hand]
 		var toward := Vector2(at.x * actor.facing, at.y)
-		var angle := (at - Vector2(-2, -48)).angle()
+		var angle: float = entry.get(hand + "_angle", (at - Vector2(-2, -48)).angle())
 		actor.set_hand_target({"hand": hand, "space": "actor", "to": [toward.x, toward.y], "time": time,
-			"angle": angle if actor.facing > 0 else PI - angle, "grip": StringName(hand) in [entry["hold"], entry.get("lantern", &"")] and actor.rig.has_hand_grip(StringName(hand))})   # 沒有握拳圖的外觀張著手拿
+			"angle": angle if actor.facing > 0 else PI - angle, "grip": StringName(hand) in [entry["hold"], entry.get("lantern", &""), entry.get("leans", &""), entry.get("clasp", &"")] and actor.rig.has_hand_grip(StringName(hand))})   # 沒有握拳圖的外觀張著手拿
 
 
 func _umbrella_sound(id: StringName, time := 1.0) -> void:
@@ -241,8 +292,11 @@ func reachable(on: bool) -> void:
 func show_body(amount: float) -> void:
 	shown = clampf(amount, 0.0, 1.0)
 	var tint := Color(shown, shown, shown, smoothstep(0.0, 0.6, shown))
-	actor.modulate = tint * Color.WHITE.lerp(BARE_TINT, bare)
+	actor.modulate = tint
 	_umbrella.modulate = tint
+	_hook.modulate = tint
+	for id: StringName in _items:
+		_items[id].modulate = tint * (COAT_TINT if id == &"coat" else Color.WHITE)
 
 
 func show_lantern(amount: float) -> void:
@@ -267,7 +321,9 @@ func _process(delta: float) -> void:
 	var hold: StringName = entry["hold"] if _opening <= 0.0 else &""
 	var stowed := hold == &""
 	_umbrella.visible = not plain and (not stowed or umbrella_whole)   # 打壞的傘收不起來，沒拿在手上就不見了
-	var look: StringName = &"closed" if stowed else (&"open" if umbrella_whole else &"broken")
+	var on_arm := stowed and not entry.has("closed_at") and not entry.has("leans")
+	var look: StringName = &"hung" if on_arm else (&"closed" if stowed else (&"open" if umbrella_whole else &"broken"))
+	_umbrella.depths = UMBRELLA_NEAR if hold == &"front" else UMBRELLA_DEPTHS
 	if _umbrella.state != look:
 		_umbrella.state = look
 	_umbrella.ground_y = actor.global_position.y
@@ -280,20 +336,36 @@ func _process(delta: float) -> void:
 		if at.is_finite():
 			_umbrella.global_position = at
 		_umbrella.rotation = _tilt
-	else:
-		# 收起來的傘掛在手肘後面；蹲下時放在身後的地上。給的是傘尖的位置。
-		var on_floor := entry.has("closed_at")
-		var down: Vector2 = entry.get("closed_at", Vector2.ZERO)
-		var tip := actor.position + Vector2(down.x * side, down.y) if on_floor \
-			else to_local(actor.rig.bone(&"hip").global_position) + Vector2(-6.0 * side, -14.0)
-		_umbrella.scale.x = float(-side if on_floor else side)   # 平放時彎鉤朝上，才不會沉進地裡
-		_umbrella.rotation = float(entry.get("closed_tilt", 0.22)) * side + (0.0 if on_floor else actor.rig.bone(&"chest").rotation * 0.4)
-		_umbrella.position = tip - PatchedUmbrella.CLOSED_TIP.rotated(_umbrella.rotation)
+	elif on_arm:   # 傘尖朝下，彎鉤的內側壓在袖子上緣
+		var elbow := actor.rig.bone(&"arm_front_lower").global_position
+		var wrist := actor.rig.bone(&"hand_front").global_position
+		var across := (wrist - elbow).normalized().orthogonal() * (1.0 if side > 0 else -1.0)
+		_umbrella.scale.x = float(side)
+		_umbrella.rotation = PI + _swing * 0.5
+		_umbrella.global_position = elbow.lerp(wrist, HANG_ON_ARM) + across * SLEEVE_TOP \
+			- _umbrella.global_transform.basis_xform(PatchedUmbrella.CROOK)
+	elif entry.has("leans"):   # 喘氣時拄著傘
+		var at := actor.hand_contact_global(entry["leans"])
+		if at.is_finite():
+			_umbrella.global_position = at
+		_umbrella.rotation = PI
+	else:   # 放在身後的地上。給的是傘尖的位置。
+		var down: Vector2 = entry["closed_at"]
+		_umbrella.scale.x = float(-side)   # 平放時彎鉤朝上，才不會沉進地裡
+		_umbrella.rotation = float(entry["closed_tilt"]) * side
+		_umbrella.position = actor.position + Vector2(down.x * side, down.y) - PatchedUmbrella.CLOSED_TIP.rotated(_umbrella.rotation)
 	var speed := (actor.position.x - _last_x) / maxf(delta, 0.001)
 	_last_x = actor.position.x
 	_swing = lerpf(_swing, clampf(-speed * 0.004, -0.5, 0.5) + 0.06 * sin(Time.get_ticks_msec() * 0.004), minf(1.0, delta * 6.0))
-	var rest: Vector2 = entry.get("lantern_at", LANTERN_AT)   # 蹲下時放在腳邊
-	_lantern.position = actor.position + Vector2(rest.x * side, rest.y)
+	var hip := actor.rig.bone(&"hip")
+	_hook.visible = not plain
+	_hook.scale.x = absf(_hook.scale.x) * side
+	_hook.global_position = hip.to_global(HOOK_AT)
+	_place_items(entry, side)
+	_lantern.global_position = _hook.global_position + Vector2(HOOK_CRADLE.x * side, HOOK_CRADLE.y)
+	if entry.has("lantern_at"):   # 蹲下時放在腳邊
+		var rest: Vector2 = entry["lantern_at"]
+		_lantern.position = actor.position + Vector2(rest.x * side, rest.y)
 	var lamp_hand: StringName = entry.get("lantern", &"")   # 手空著就提在手上，不然掛在腰上
 	if lamp_hand != &"":
 		var held := actor.hand_contact_global(lamp_hand)
@@ -304,3 +376,21 @@ func _process(delta: float) -> void:
 	_lantern_box.position = _lantern.position + Vector2(0, 7)
 	_canopy_box.global_position = canopy()
 	_canopy_box.rotation = _tilt + PI * 0.5
+
+
+## 手上的東西跟著前手；哨子沒在吹的時候繫在腰上。
+func _place_items(entry: Dictionary, side: int) -> void:
+	var held: StringName = entry.get("item", &"")
+	var hand := actor.hand_contact_global(&"front")
+	for id: StringName in _items:
+		var item: Sprite2D = _items[id]
+		item.visible = not plain and (id == held or id == &"whistle") and (has_whistle or id != &"whistle")
+		if not item.visible:
+			continue
+		item.scale.x = absf(item.scale.x) * side
+		item.rotation = 0.0
+		if id == held and hand.is_finite():
+			item.global_position = hand
+		else:
+			item.global_position = actor.rig.bone(&"hip").to_global(WHISTLE_AT)
+			item.rotation = (1.2 + _swing) * side
