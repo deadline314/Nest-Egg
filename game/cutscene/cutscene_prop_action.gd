@@ -4,7 +4,7 @@ extends RefCounted
 
 const FIELDS := {
 	"prop_move": ["do", "id", "to", "angle", "time", "wait", "ease"],
-	"prop_hold": ["do", "id", "actor", "hand", "point", "follow_rotation", "hang", "in_place"],
+	"prop_hold": ["do", "id", "actor", "hand", "point", "follow_rotation", "hang", "in_place", "over_hand"],
 	"prop_release": ["do", "id"],
 	"prop_visible": ["do", "id", "visible"],
 }
@@ -40,6 +40,8 @@ static func problem(step: Dictionary) -> String:
 				return "prop_hold follow_rotation must be boolean"
 			if step.has("in_place") and not step["in_place"] is bool:
 				return "prop_hold in_place must be boolean"
+			if not step.get("over_hand", false) is bool:
+				return "prop_hold over_hand must be boolean"
 			if step.has("hang"):
 				if not point(step["hang"], true):
 					return "prop_hold hang requires the prop-source pixel of its centre of mass"

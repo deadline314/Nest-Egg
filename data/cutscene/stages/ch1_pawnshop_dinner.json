@@ -1,0 +1,362 @@
+{
+ "camera": {
+  "pos": [
+   256,
+   258.9
+  ],
+  "zoom": 1.5
+ },
+ "floor": 292,
+ "layers": [
+  {
+   "kind": "gradient",
+   "top": "#0b0c0a",
+   "bottom": "#0b0c0a",
+   "parallax": 0.0
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/stages/ch1_dawn_kitchen.webp",
+   "pos": [
+    -136.0,
+    -148.0
+   ],
+   "scale": 0.5833,
+   "filter": "linear",
+   "source_width": 1536
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__dish_cabinet.png",
+   "pos": [
+    -88.0,
+    190.0
+   ],
+   "scale": 0.2497,
+   "filter": "linear",
+   "source_width": 157,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__water_urn.png",
+   "pos": [
+    -24.0,
+    238.0
+   ],
+   "scale": 0.2,
+   "filter": "linear",
+   "source_width": 302,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "id": "chair_left",
+   "path": "res://art/environment/scene_props/pawnshop_kitchen_contacts/chair_left.png",
+   "pos": [
+    184.42,
+    225.77
+   ],
+   "scale": 0.32465,
+   "source_width": 131,
+   "filter": "linear",
+   "support": "放在地面上，和關卡同一張餐桌的椅子"
+  },
+  {
+   "kind": "sprite",
+   "id": "chair_right",
+   "path": "res://art/environment/scene_props/pawnshop_kitchen_contacts/chair_right.png",
+   "pos": [
+    290.25,
+    225.77
+   ],
+   "scale": 0.32465,
+   "source_width": 131,
+   "filter": "linear",
+   "support": "放在地面上，和關卡同一張餐桌的椅子"
+  },
+  {
+   "kind": "sprite",
+   "id": "dining_table",
+   "path": "res://art/environment/scene_props/pawnshop_kitchen_contacts/table.png",
+   "pos": [
+    200.0,
+    225.77
+   ],
+   "scale": 0.32465,
+   "source_width": 361,
+   "filter": "linear",
+   "support": "放在地面上，和關卡同一個位置",
+   "actor_slot": 2,
+   "level_prop": "pawnshop_kitchen__dining_table"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__hanging_pans.png",
+   "pos": [
+    328.0,
+    104.0
+   ],
+   "scale": 0.2501,
+   "filter": "linear",
+   "source_width": 399,
+   "support": "釘在牆上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__paper_shade_lamp.png",
+   "pos": [
+    232.0,
+    -28.0
+   ],
+   "scale": 0.167,
+   "filter": "linear",
+   "source_width": 194,
+   "glow": true,
+   "support": "吊在天花板上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/common/common__soot.png",
+   "pos": [
+    432.0,
+    130.0
+   ],
+   "scale": 0.3333,
+   "filter": "linear",
+   "source_width": 264,
+   "support": "釘在牆上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_kitchen_contacts/stove.png",
+   "pos": [
+    456.0,
+    235.0
+   ],
+   "scale": 0.2497,
+   "filter": "linear",
+   "source_width": 149,
+   "support": "放在地面上，和關卡同一個位置",
+   "id": "stove",
+   "level_prop": "pawnshop_kitchen__kettle_stove"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_kitchen_contacts/stove_fire.png",
+   "pos": [
+    456.0,
+    235.0
+   ],
+   "scale": 0.2497,
+   "filter": "linear",
+   "source_width": 149,
+   "support": "放在地面上，和關卡同一個位置",
+   "id": "stove_fire",
+   "glow": true
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__old_fridge.png",
+   "pos": [
+    584.0,
+    196.0
+   ],
+   "scale": 0.2503,
+   "filter": "linear",
+   "source_width": 175,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__tear_off_calendar.png",
+   "pos": [
+    520.0,
+    170.0
+   ],
+   "scale": 0.1024,
+   "filter": "linear",
+   "source_width": 125,
+   "support": "釘在牆上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__bowl_shelf.png",
+   "pos": [
+    -44.0,
+    132.0
+   ],
+   "scale": 0.2,
+   "filter": "linear",
+   "source_width": 224,
+   "support": "釘在牆上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__scallion_window.png",
+   "pos": [
+    228.0,
+    121.0
+   ],
+   "scale": 0.25,
+   "filter": "linear",
+   "source_width": 244,
+   "support": "釘在牆上，和關卡同一個位置"
+  },
+  {
+   "kind": "window_rain",
+   "inside": true,
+   "rain": 0.3,
+   "windows": [
+    [
+     238.98,
+     129.25,
+     39.04,
+     55.5
+    ]
+   ]
+  },
+  {
+   "kind": "sprite",
+   "id": "rin_bowl",
+   "path": "res://art/environment/scene_props/pawnshop_kitchen_contacts/rice_bowl_full.png",
+   "pos": [
+    228.0,
+    244.95
+   ],
+   "pivot": [
+    56,
+    80
+   ],
+   "scale": 0.1191,
+   "source_width": 112,
+   "filter": "linear",
+   "support": "放在餐桌上",
+   "actor_slot": 2,
+   "states": {
+    "half": {
+     "path": "res://art/environment/scene_props/pawnshop_kitchen_contacts/rice_bowl_half.png"
+    },
+    "low": {
+     "path": "res://art/environment/scene_props/pawnshop_kitchen_contacts/rice_bowl_low.png"
+    },
+    "empty": {
+     "path": "res://art/environment/scene_props/pawnshop_kitchen_contacts/rice_bowl_empty.png"
+    }
+   }
+  },
+  {
+   "kind": "sprite",
+   "id": "k_bowl",
+   "path": "res://art/environment/scene_props/pawnshop_kitchen_contacts/rice_bowl_full.png",
+   "pos": [
+    283.0,
+    244.95
+   ],
+   "pivot": [
+    56,
+    80
+   ],
+   "scale": 0.1191,
+   "source_width": 112,
+   "filter": "linear",
+   "support": "放在餐桌上",
+   "actor_slot": 2,
+   "states": {
+    "half": {
+     "path": "res://art/environment/scene_props/pawnshop_kitchen_contacts/rice_bowl_half.png"
+    },
+    "low": {
+     "path": "res://art/environment/scene_props/pawnshop_kitchen_contacts/rice_bowl_low.png"
+    },
+    "empty": {
+     "path": "res://art/environment/scene_props/pawnshop_kitchen_contacts/rice_bowl_empty.png"
+    }
+   }
+  },
+  {
+   "kind": "sprite",
+   "id": "meal_chopsticks",
+   "path": "res://art/environment/scene_props/dawn_noodle_stall_contacts/utensil_atlas.png",
+   "support": "擱在飯碗的碗緣上",
+   "pos": [
+    236.68,
+    237.78
+   ],
+   "region": [
+    40,
+    444,
+    1088,
+    116
+   ],
+   "pivot": [
+    270,
+    37
+   ],
+   "scale": 0.01471,
+   "source_width": 1536,
+   "filter": "linear",
+   "angle": 3.022,
+   "actor_slot": 2
+  },
+  {
+   "kind": "sprite",
+   "id": "k_chopsticks",
+   "path": "res://art/environment/scene_props/dawn_noodle_stall_contacts/utensil_atlas.png",
+   "support": "擱在飯碗的碗緣上",
+   "pos": [
+    274.32,
+    237.78
+   ],
+   "region": [
+    40,
+    444,
+    1088,
+    116
+   ],
+   "pivot": [
+    270,
+    37
+   ],
+   "scale": 0.01471,
+   "source_width": 1536,
+   "filter": "linear",
+   "angle": 0.12,
+   "actor_slot": 2
+  }
+ ],
+ "furniture": [
+  {
+   "id": "dining_table",
+   "kind": "table",
+   "rect": [
+    216.23,
+    243.3,
+    84.7,
+    48.7
+   ]
+  },
+  {
+   "id": "chair_left",
+   "kind": "seat",
+   "rect": [
+    197.7,
+    260.51,
+    27.9,
+    31.5
+   ],
+   "back_x": 197.7
+  },
+  {
+   "id": "chair_right",
+   "kind": "seat",
+   "rect": [
+    291.6,
+    260.51,
+    27.9,
+    31.5
+   ],
+   "back_x": 319.5
+  }
+ ]
+}
