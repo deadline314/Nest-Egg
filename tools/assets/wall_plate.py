@@ -331,7 +331,8 @@ def ramp(done: np.ndarray) -> np.ndarray:
 
 
 def cut_seam(old: np.ndarray, new: np.ndarray, weight: np.ndarray, plain: np.ndarray) -> np.ndarray:
-    """光禿的磚牆兩次畫的磚縫對不齊，淡入淡出會看到疊影：和左邊畫好的那一塊改成沿著最像的地方切開（一列一刀，上下相鄰的列最多差一格）。"""
+    """光禿的磚牆兩次畫的磚縫對不齊，淡入淡出會看到疊影，模型也會照著畫糊：和左邊畫好的那一塊改成沿著最像的地方切開
+    （一列一刀，上下相鄰的列最多差一格）。--area 的右邊停在柱子後面一點，切口就會藏在柱子上。"""
     width = OVERLAP
     band = np.s_[:, :width]
     mixed = (weight[band] < 1) & plain[band]
@@ -407,21 +408,21 @@ def paint(folder: Path, level: str, area: list[int], seed: int, limit: int, redo
             if made >= limit:
                 print("這次先到這裡")
                 return 0
-            weight = ramp(before) * ~kept[box]
+            plain = np.zeros(before.shape, bool)
+            for a, b, _, *loose in moods[level].get("walls", []):
+                if loose and loose[0]:
+                    plain[:, max(a * px - x, 0):max(b * px - x, 0)] = True
+            weight = cut_seam(canvas[box][..., :3], wall[..., :3], ramp(before) * ~kept[box], plain)
             # 重疊區由畫好的慢慢換成原圖：交界太利的話，模型會照著畫出一條直線
             given = canvas[box][..., :3] * (1 - weight[..., None]) + wall[..., :3] * weight[..., None]
             view = surround(np.dstack([given, wall[..., 3]]))
             near_wall = cv2.dilate((wall[..., 3] > 0).astype(np.uint8), np.ones((9, 9), np.uint8)) > 0
             name = f"{level}_{x // px}_{y // px}"
             prompt = PROMPT.format(**{**moods[level], "walls": walls_in(moods[level], x // px, (x + TILE[0]) // px)}, foot=NO_FOOT if (wall[-1, :, 3] > 0).mean() > 0.25 else FOOT)
-            plain = np.zeros(before.shape, bool)
-            for a, b, _, *loose in moods[level].get("walls", []):
-                if loose and loose[0]:
-                    plain[:, max(a * px - x, 0):max(b * px - x, 0)] = True
             new = repaint(prompt, name, folder / "tiles", view, (((weight > 0) & near_wall) * 255).astype(np.uint8), seed, plain)
             if new is None:
                 continue
-            blend = cut_seam(canvas[box][..., :3], new, weight, plain)[..., None]
+            blend = weight[..., None]
             canvas[box][..., :3] = (canvas[box][..., :3] * (1 - blend) + new * blend).round().astype(np.uint8)
             done[box] = 255
             made += 1
