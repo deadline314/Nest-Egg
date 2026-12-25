@@ -2066,7 +2066,7 @@
   "art/environment/stages/ch1_dawn_shop.webp": {"sha": "7450b67be58aabc5", "verdict": "none", "read": "whole"},
   "art/environment/stages/ch1_night_kitchen.webp": {"sha": "2884543fe000e26d", "verdict": "none", "read": "whole"},
   "art/environment/stages/ch1_pawnshop_shop.webp": {"sha": "b28e2723147f9ddf", "verdict": "none", "read": "whole"},
-  "art/environment/stages/ch2_kitchen.webp": {"sha": "bf7b7b812a1ebb00", "verdict": "none", "read": "whole"},
+  "art/environment/stages/ch2_kitchen.webp": {"sha": "54fe792814638825", "verdict": "none", "read": "whole"},
   "art/environment/stages/ch2_ledger_lamp.png": {"sha": "481c83e5c6abee1f", "verdict": "none", "read": "whole"},
   "art/environment/stages/ch2_ledger_lamp_behind.png": {"sha": "ac0d0e5791d0eb03", "verdict": "none", "read": "whole"},
   "art/environment/stages/ch2_market_booth.webp": {"sha": "29b901e53117620a", "verdict": "lines", "read": "marks", "text": "紙箱與收音機面板上的短線，不成字"},
