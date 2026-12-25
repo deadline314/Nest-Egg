@@ -290,7 +290,7 @@ def _build_market_gate_v1():
     a.prop('anchor_phone_booth__restore_arrow_sign', 90)   # 箭頭朝右，指著亭子
     a.prop('night_harbor__harbor_bench_wet', 93, dx=11.5)   # 亭邊的候位長椅：鷺在這裡醒來（S14 的過場演在這裡，NE-575）
     a.stand(96, 'Ⓔ')   # 鷺在 B3 電話亭醒來（S14），搬送完成後才出現
-    a.stand(100, 'Ⅲ')
+    a.stand(101, 'Ⅲ')   # 對著矮牆中間的巷口（BG-165）
     a.stand(108, 'Ⅳ')
     a.stand(117, 'Ⅱ')
     a.prop('harbor_street__tide_gauge', 112)
@@ -621,7 +621,7 @@ def build_market_gate():
     # 攤子後面的店屋同公眾攤道，正常大小（BG-154）；巡帳員守的柵門後面是收起來的攤子，戰鬥的地方不放亮眼的檯面。
     a.buildings = [(0, 'street_flat', '60', ['03'], '01'), (8, 'street_stall', '0145', ['0123'], '0101'), (24, 'street_stall', '2345', [], '0101'),
                    (40, 'street_flat', '536', ['304'], '011'), (52, 'street_stall', '4501', ['2301'], '0101'), (68, 'street_stall', '23', [], '01'),
-                   (76, 'street_flat', '04', ['32'], '10'), (84, 'street_stall', '45', ['01'], '01'), (92, 'street_wall', '101', [], '000'),
+                   (76, 'street_flat', '04', ['32'], '10'), (84, 'street_stall', '45', ['01'], '01'), (92, 'street_wall', '103', [], '000'),
                    (104, 'street_brick', '133', ['010'], '011'), (116, 'street_wall', '1', [], '0')]
     a.features.update(loop='上層攤道往左接回港區街道的雨棚', reward='上層攤道上方第 21 列信用點：空中再躍',
                       vertical='地面、上層攤道與高處三層')
