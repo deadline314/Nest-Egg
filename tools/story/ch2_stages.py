@@ -33,11 +33,13 @@ LEDGER = Stage(
     layers=({"kind": "gradient", "top": "#120808", "bottom": "#2a1410", "parallax": 0.0},
             background("yong_hideout"),
             {"kind": "glow", "pos": [310, 160], "radius": 150, "color": "#ffd08a", "intensity": 0.6, "additive": True, "alpha": 0.3,
-             "pulse": 0.05, "pulse_depth": 0.2}),
+             "pulse": 0.05, "pulse_depth": 0.2},
+            # 木地板前緣以下是一大塊淺色水泥，比人還亮；壓成和下面黑邊一樣暗，地板線就是畫面的底
+            {"kind": "poly", "id": "ledger_pit", "points": [[-64, 320.5], [704, 320.5], [704, 520], [-64, 520]], "color": "#050303"}),
     furniture=({"id": "ledger_desk", "kind": "table", "rect": [218, LEDGER_DESK_TOP, 162, 47]},))
 
 LEDGER_DISPUTE = replace(LEDGER, ident="ch2_ledger_dispute", shot=standing_shot(LEDGER.floor, 318, 1.08),
-                         layers=LEDGER.layers + yong_cabinet.layers(LEDGER.floor, LEDGER.scale, moved=False) + ledger_dispute_staging.layers())
+                         layers=LEDGER.layers[:2] + yong_cabinet.lamp_layers() + LEDGER.layers[2:] + yong_cabinet.layers(LEDGER.floor, LEDGER.scale, moved=False) + ledger_dispute_staging.layers())
 
 # S11：在原帳房立繪的高臺上沿用正式關卡的小薇座椅與黃傘。
 _XIAOWEI_PLATFORM = 223.0
@@ -180,7 +182,7 @@ RENT_WINDOW = Stage(
 # S13（NE-507、NE-508）：帳房換成這一場的佈景——裝卸機、通風窗、鐵柵門、擔架與防水油布；吊燈的暖光有名字，斷電時才關得掉。
 MEDIC_LEDGER = Stage(
     "ch2_medic_transport", floor=296, scale=1.9, shot=(370,256,1.1),
-    layers=LEDGER.layers[:2] + ({**LEDGER.layers[2], "id": "lamp_glow"},) + medic_transport_staging.layers(),
+    layers=LEDGER.layers[:2] + ({**LEDGER.layers[2], "id": "lamp_glow"},) + LEDGER.layers[3:] + medic_transport_staging.layers(),
     furniture=LEDGER.furniture + (medic_transport_staging.CHAIR_SEAT,), light_states=tuple(medic_transport_staging.LIGHT_STATES.items()))
 
 # S05 查核證在市集的路面上出示；背後中間那扇鐵捲門是留白，兩人說話時站在它前面。

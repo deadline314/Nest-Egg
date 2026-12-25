@@ -41,6 +41,29 @@
    "id": "lamp_glow"
   },
   {
+   "kind": "poly",
+   "id": "ledger_pit",
+   "points": [
+    [
+     -64,
+     320.5
+    ],
+    [
+     704,
+     320.5
+    ],
+    [
+     704,
+     520
+    ],
+    [
+     -64,
+     520
+    ]
+   ],
+   "color": "#050303"
+  },
+  {
    "kind": "sprite",
    "id": "lights_off_bg",
    "path": "res://art/environment/scenes/yong_hideout_lights_off.webp",

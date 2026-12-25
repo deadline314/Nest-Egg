@@ -41,6 +41,29 @@
   },
   {
    "kind": "poly",
+   "id": "ledger_pit",
+   "points": [
+    [
+     -64,
+     320.5
+    ],
+    [
+     704,
+     320.5
+    ],
+    [
+     704,
+     520
+    ],
+    [
+     -64,
+     520
+    ]
+   ],
+   "color": "#050303"
+  },
+  {
+   "kind": "poly",
    "id": "cabinet_scrape_near",
    "points": [
     [
