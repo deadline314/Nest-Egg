@@ -2155,7 +2155,6 @@ def build_street():
     # 高處往倉庫維修道的門開在樓梯間上（BG-140）：原本只有一扇門框立在半空，後面是天空。門畫在擺設裡，出入口不另外畫門。
     area.prop('rooftop__stairwell_hut', 118, y=15)
     area.prop('rooftop__stairwell_hut', 43, y=15, dx=2)    # 往屋頂維修道的門也一樣（BG-143）
-    # 近前景（BG-68）：走道外緣的鐵網欄杆（只露出小腿高，戰鬥範圍更矮），上緣的吊纜與燈籠串（戰鬥範圍不放）。
     # 夜裡霧色比天空亮，立面霧只加一點（BG-69）。
     area.map_extra = {'facade_haze': 0.1, 'midground': {'pieces': ['vending_machine', 'trash_can', 'crates_stack', 'barrels'], 'from': 36, 'to': 206,
                                                                                 # 中景（BG-69）：一件一個理由（BG-114）

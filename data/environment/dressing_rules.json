@@ -633,7 +633,7 @@
   "common__mark_lockers": "wall_decor",
   "common__conduit_cut": "wall_decor",
   "common__pen_gate": "gate",
-  "common__door_light": "wall_decor",
+  "common__door_light": "decal",
   "common__chipped_bowl": "small_item",
   "common__lost_and_found_box": "small_item",
   "common__name_cubby_shelf": "table",
