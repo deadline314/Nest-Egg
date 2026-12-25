@@ -2078,7 +2078,7 @@
   "art/environment/stages/ch2_kitchen.webp": {"sha": "54fe792814638825", "verdict": "none", "read": "whole"},
   "art/environment/stages/ch2_ledger_lamp.png": {"sha": "481c83e5c6abee1f", "verdict": "none", "read": "whole"},
   "art/environment/stages/ch2_ledger_lamp_behind.png": {"sha": "ac0d0e5791d0eb03", "verdict": "none", "read": "whole"},
-  "art/environment/stages/ch2_market_booth.webp": {"sha": "150fd314614a31cb", "verdict": "lines", "read": "marks", "text": "紙箱與收音機面板上的短線，不成字"},
+  "art/environment/stages/ch2_market_booth.webp": {"sha": "03e87b33d19d8d9d", "verdict": "none", "read": "whole"},
   "art/environment/stages/ch2_pawnshop_counter.webp": {"sha": "ca847e4b8cc67860", "verdict": "none", "read": "whole"},
   "art/environment/stages/ch3_kitchen.webp": {"sha": "0b963d7e945bb764", "verdict": "none", "read": "whole"},
   "art/environment/stages/ch3_reception_chair.png": {"sha": "4df5d47df67ef98a", "verdict": "none", "read": "whole"},

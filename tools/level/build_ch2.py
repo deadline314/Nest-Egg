@@ -295,7 +295,7 @@ def _build_market_gate_v1():
     a.stand(117, 'Ⅱ')
     a.prop('harbor_street__tide_gauge', 112)
     # 戶外街燈約 4 公尺高（BG-36）：地面上的燈在第 12 列，上層攤道（第 14 列）上的燈在第 9 列。
-    for x in (12, 86, 104):
+    for x in (12, 86, 106):
         a.lamp(x, 12)
     for x in (30, 42, 66):
         a.lamp(x, 9)
