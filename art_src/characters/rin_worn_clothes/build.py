@@ -9,14 +9,14 @@ import numpy as np
 from PIL import Image
 
 PARTS = Path("art/characters/rin/parts")
-# The top is cut straight where it lies on the waist: its grime fades out over these last rows, or the cut shows as a line.
-CUT_FADE = {"torso": 48}
 GRIME = np.array([0.46, 0.42, 0.40])
-# Scuffs in part pixels: centre, half length, half width, degrees.
-SCUFFS = {
-    "torso": [((184, 300), 30, 9, 62), ((78, 78), 20, 6, 8), ((188, 372), 26, 8, 80), ((70, 398), 22, 5, -10)],
-    "pelvis": [((58, 104), 30, 9, 34), ((108, 142), 26, 7, 60)],
-}
+# The top is cut straight across where it lies on the waist, so the grime is one pattern over both parts as they sit on the
+# standing body; one pattern for each part would show the cut as a line. Both parts change in the same step (armor_order).
+SHEET = (584, 240)
+# Upper left corner of each part on that sheet: column, row.
+CORNERS = {"torso": (0, 0), "pelvis": (17, 398)}
+# Scuffs on the sheet: centre, half length, half width, degrees.
+SCUFFS = [((184, 300), 30, 9, 62), ((78, 78), 20, 6, 8), ((188, 372), 26, 8, 80), ((70, 398), 22, 5, -10), ((75, 502), 30, 9, 34), ((125, 540), 26, 7, 60)]
 
 
 def clouds(shape, seed):
@@ -45,16 +45,17 @@ def scuff(shape, seed, centre, length, width, degrees):
     return np.clip((streak - 0.5) * 3.0, 0.0, 1.0) * inside
 
 
-for index, (name, patches) in enumerate(SCUFFS.items()):
+grain = np.random.default_rng(90).random(SHEET)
+grime = np.clip((clouds(SHEET, 11) + (grain - 0.5) * 0.16 - 0.5) * 3.2, 0.0, 1.0) * 0.55
+for number, patch in enumerate(SCUFFS):
+    grime = np.maximum(grime, scuff(SHEET, 30 + number, *patch) * 0.9)
+
+for name, (left, top) in CORNERS.items():
     picture = np.asarray(Image.open(PARTS / f"{name}.png").convert("RGBA")).astype(float) / 255.0
     rgb, alpha = picture[..., :3], picture[..., 3:]
-    shape = rgb.shape[:2]
-    grain = np.random.default_rng(90 + index).random(shape)
-    dirt = np.clip((clouds(shape, 11 + index) + (grain - 0.5) * 0.16 - 0.5) * 3.2, 0.0, 1.0) * 0.55
-    for number, patch in enumerate(patches):
-        dirt = np.maximum(dirt, scuff(shape, 30 + index * 10 + number, *patch) * 0.9)
-    if name in CUT_FADE:
-        dirt *= np.clip((shape[0] - 1.0 - np.arange(shape[0])) / CUT_FADE[name], 0.0, 1.0)[:, None]
+    dirt = np.zeros(rgb.shape[:2])
+    on_sheet = grime[top:top + dirt.shape[0], left:left + dirt.shape[1]]
+    dirt[:on_sheet.shape[0], :on_sheet.shape[1]] = on_sheet
     # The light strips keep their colour: the glow is drawn on top of them.
     strip = np.clip((np.minimum(rgb[..., 1], rgb[..., 2]) - rgb[..., 0] - 0.15) * 6.0, 0.0, 1.0)
     dirt = (dirt * (1.0 - strip))[..., None]

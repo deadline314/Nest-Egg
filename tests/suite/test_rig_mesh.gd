@@ -374,7 +374,7 @@ func _test_pose_part_attachments() -> void:
 	rig._apply_fill(0.4)
 	check(is_equal_approx(active_pelvis.self_modulate.r, 0.4), "pose sprites receive the existing character fill path")
 	rig._apply_fill(1.0)
-	rig.set_armor_ratio(0.5, false)
+	rig.set_armor_ratio(0.6, false)  # 四步裡掉了外套那一步
 	check(_visible_pose_node_count(rig, &"armor_pelvis") == 1 and _pose_alternative(rig, &"armor_pelvis", &"kneel").visible, "partial armor ratio keeps the selected intact logical slot visible")
 	check(_visible_pose_node_count(rig, &"pelvis_dmg") == 1 and _pose_alternative(rig, &"pelvis_dmg", &"kneel").visible, "partial armor shows the selected damage underlayer without a base/pose duplicate")
 	rig.set_armor_ratio(0.0, false)

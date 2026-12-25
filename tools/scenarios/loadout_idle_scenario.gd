@@ -146,9 +146,9 @@ func _clothes() -> void:
 		layer.add_child(settings)
 		settings._tabs.current_tab = 2
 		await wait(0.8)
-		settings._quest_toggles["torn_clothes"].grab_focus()
+		settings._torn_clothes.grab_focus()
 		await wait(0.6)
-		settings._quest_toggles["torn_clothes"].button_pressed = on
+		settings._torn_clothes.button_pressed = on
 		await wait(0.9)
 		layer.queue_free()
 		level.hud.visible = true
