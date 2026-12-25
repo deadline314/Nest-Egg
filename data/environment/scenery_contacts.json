@@ -4280,36 +4280,6 @@
       1.0
     ]
   },
-  "common__guard_door": {
-    "spans": [
-      [
-        0.00463,
-        0.99537
-      ]
-    ],
-    "bottom_margin": 0.0,
-    "bounds": [
-      0.0,
-      0.0,
-      1.0,
-      1.0
-    ]
-  },
-  "common__guard_door_open": {
-    "spans": [
-      [
-        0.00463,
-        0.99537
-      ]
-    ],
-    "bottom_margin": 0.0,
-    "bounds": [
-      0.0,
-      0.0045045,
-      1.0,
-      1.0
-    ]
-  },
   "common__house_entry": {
     "spans": [
       [

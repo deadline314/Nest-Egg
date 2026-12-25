@@ -48,13 +48,14 @@ PROMPT = (
 FOOT = "The plain dark strip at the bottom is the ground: leave it exactly as it is."
 # 下緣切在牆中間的小塊：說有地面，模型就會自己補一條，把整面牆往上擠
 NO_FOOT = "This is only the upper part of the wall: it carries on below the picture, so paint wall right down to the bottom edge, with no ground, no pavement and no base line."
-# walls（選填）：[從, 到（世界像素）, 這一段是什麼牆]。整面沒有門窗的牆不說清楚，模型會把木板改畫成磚、再自己加門窗
+# walls（選填）：[從, 到（世界像素）, 這一段是什麼牆, 磚縫不必對齊 true]。整面沒有門窗的牆不說清楚，模型會把木板改畫成磚、再自己加門窗
 MOODS = ROOT / "assets_src/pipeline/wall_moods.json"  # 每張地圖是什麼地方、什麼氣氛、髒在哪裡；沒寫的不能重畫，免得全部長成同一種鏽
 SKY = (24, 32, 48)
 GROUND = (30, 30, 34)
 HALO = 4             # 窗光染到牆上的那張圖，一個貼圖點蓋幾個世界像素
 HALO_REACH = ((5.0, 0.55), (18.0, 0.9))  # 光往外散多少世界像素、多強：窗邊一圈亮的，外面一大片淡的
 WORTH = 0.03         # 小塊裡還沒畫的牆至少要占多少才值得畫一次
+TONE = 0.3  # 整面牆最多可以變亮或變暗多少（log；暗褐色的磚被畫成淡粉色是 1.2）
 DRIFT = 4.0  # 推回原位之後，任何一塊的門窗最多還能差幾個貼圖像素（一個世界像素）
 
 
@@ -250,6 +251,12 @@ def agree(before: np.ndarray, after: np.ndarray, area: np.ndarray) -> tuple[floa
     return (float(np.median(found)), float(np.mean(np.array(found) < 0.3))) if found else (1.0, 0.0)
 
 
+def tone(before: np.ndarray, after: np.ndarray, area: np.ndarray) -> float:
+    """整塊亮度變了多少。"""
+    a, b = (p[area].astype(np.float32).mean() + 8 for p in (before, after))
+    return abs(float(np.log(b / a)))
+
+
 def mend(before: np.ndarray, after: np.ndarray, area: np.ndarray) -> tuple[np.ndarray, float]:
     """把整塊變亮或變暗的地方（窗被畫成門、牆上多一個洞）用原圖補回去，回傳補好的圖和補了多大一塊。
     好的圖最多差 0.35，窗變成門是 0.5 以上。"""
@@ -276,8 +283,9 @@ def align(before: np.ndarray, after: np.ndarray, area: np.ndarray) -> np.ndarray
     return moved if drift(before, moved, area) < drift(before, after, area) else after
 
 
-def repaint(prompt: str, name: str, work: Path, view: np.ndarray, mask: np.ndarray, seed: int) -> np.ndarray | None:
-    """重畫 mask 白色的部分；門窗移位了就換種子再畫，三次都不行就不採用（回傳 None，那一格留著原圖）。"""
+def repaint(prompt: str, name: str, work: Path, view: np.ndarray, mask: np.ndarray, seed: int, plain: np.ndarray | None = None) -> np.ndarray | None:
+    """plain 是光禿的磚牆：磚縫不必一塊一塊對齊，只看整塊的亮度和有沒有多出東西。
+    重畫 mask 白色的部分；門窗移位了就換種子再畫，三次都不行就不採用（回傳 None，那一格留著原圖）。"""
     from comfy_api import qwen
     work.mkdir(exist_ok=True)
     Image.fromarray(view.astype(np.uint8)).save(work / f"{name}_in.png")
@@ -285,13 +293,15 @@ def repaint(prompt: str, name: str, work: Path, view: np.ndarray, mask: np.ndarr
     for turn in range(3):
         result = qwen(prompt, images=[work / f"{name}_in.png"], mask=work / f"{name}_mask.png", resolution=0, seed=seed + turn, steps=25, prefix=f"{name}_s{seed + turn}")
         new = np.asarray(Image.open(result[0]).convert("RGB"))
-        first = drift(view, new, mask > 0)
-        new = align(view, new, mask > 0)
-        moved = drift(view, new, mask > 0)
-        same, lost = agree(view, new, mask > 0)
+        fixed = (mask > 0) if plain is None else (mask > 0) & ~plain
+        first = drift(view, new, fixed)
+        new = align(view, new, fixed) if fixed.any() else new
+        moved = drift(view, new, fixed)
+        same, lost = agree(view, new, fixed)
+        shade = tone(view, new, mask > 0)
         new, mended = mend(view, new, mask > 0)
-        print(f"{name} 種子 {seed + turn}：最多移位 {first:.1f} 像素，推回之後 {moved:.1f}；線條對得上 {same:.2f}，{lost:.0%} 的格子對不上，用原圖補回 {mended:.0%}", flush=True)
-        if moved <= DRIFT and same >= 0.5 and lost <= 0.1 and mended <= 0.08:
+        print(f"{name} 種子 {seed + turn}：最多移位 {first:.1f} 像素，推回之後 {moved:.1f}；線條對得上 {same:.2f}，{lost:.0%} 的格子對不上，用原圖補回 {mended:.0%}，亮度差 {shade:.2f}", flush=True)
+        if shade <= TONE and moved <= DRIFT and same >= 0.5 and lost <= 0.1 and mended <= 0.08:
             return new
     print(f"{name}：三個種子都移位，沒有採用，留著原圖（圖在 OUT_DIR）", flush=True)
     return None
@@ -299,7 +309,7 @@ def repaint(prompt: str, name: str, work: Path, view: np.ndarray, mask: np.ndarr
 
 def walls_in(mood: dict, x0: int, x1: int) -> str:
     """這一格裡有哪幾種牆，照左到右說給模型聽。"""
-    return "".join(f"{text} " for a, b, text in sorted(mood.get("walls", [])) if a < x1 and b > x0)
+    return "".join(f"{text} " for a, b, text, *_ in sorted(mood.get("walls", [])) if a < x1 and b > x0)
 
 
 def steps(x0: int, x1: int, tile: int) -> list[int]:
@@ -376,7 +386,11 @@ def paint(folder: Path, level: str, area: list[int], seed: int, limit: int, redo
             near_wall = cv2.dilate((wall[..., 3] > 0).astype(np.uint8), np.ones((9, 9), np.uint8)) > 0
             name = f"{level}_{x // px}_{y // px}"
             prompt = PROMPT.format(**{**moods[level], "walls": walls_in(moods[level], x // px, (x + TILE[0]) // px)}, foot=NO_FOOT if (wall[-1, :, 3] > 0).mean() > 0.25 else FOOT)
-            new = repaint(prompt, name, folder / "tiles", view, (((weight > 0) & near_wall) * 255).astype(np.uint8), seed)
+            plain = np.zeros(before.shape, bool)
+            for a, b, _, *loose in moods[level].get("walls", []):
+                if loose and loose[0]:
+                    plain[:, max(a * px - x, 0):max(b * px - x, 0)] = True
+            new = repaint(prompt, name, folder / "tiles", view, (((weight > 0) & near_wall) * 255).astype(np.uint8), seed, plain)
             if new is None:
                 continue
             blend = weight[..., None]

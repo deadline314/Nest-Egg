@@ -307,10 +307,9 @@ def overpass():
     # 整個在陰影裡看不見（擺設對牆 0.40）。
     for ident, x in (("cable_reel", 36), ("sandbag_barrier", 52)):
         room.prop(f"broadcast_outside__{ident}", x, y=GROUND - 1, support="ground")
-    room.prop("common__guard_door", 58, y=GROUND - 1, support="ground")   # 往守衛室的鐵門，漏電的把手一直冒火花；凜不從這裡走（ST-90）
     # NE-462：燈具與燈色寫明、發光壓低（原本燈色輪到青與洋紅，燈具一片全白）。
     room.fixed_lamps({(31, 14): "bulkhead_wall", (38, 18): "bulkhead_wall"}, glow=0.45, color="#e9e1d2")
-    room.fixed_lamps({(59, 13): "street_head"}, glow=0.4, color="#ffc27a")
+    room.fixed_lamps({(57, 13): "street_head"}, glow=0.4, color="#ffc27a")
     # 混合版（BG-124）：這是高架上的維修道，橋面旁不會有站在橋面上的街屋；露天那段改成橋下遠處的店面與鐵捲門街屋，
     # 露出上面三層，上面照舊是暴雨的天空。橋面底下那段是橋墩的混凝土牆，看不到樓。往前庭的門開在廣播站自己的設施外牆上（不動）。
     # 第 8～15 欄是兩棟街屋之間的空隙，望下去是遠處的廣場：復原隊伍還在排（NE-568）。

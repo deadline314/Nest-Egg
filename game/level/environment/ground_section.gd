@@ -299,12 +299,14 @@ func _draw_faces(canvas: Node2D) -> void:
 		var top := int(face["top"])
 		var inward := -1 if face["right"] else 1
 		canvas.draw_set_transform(Vector2(x * tile, top * tile), 0.0, Vector2(inward, 1.0))
+		var cut := {}   # 牆裡挖了房間的那幾欄：房間底下是走道自己的剖面，不再貼牆
 		for row in range(int(start / tile), mini(int(face["rows"]) + FACE_FOOT, _layout.height - top)):
 			var first := -1
 			for step in columns + 1:
 				var column := x + step * inward - (1 if inward < 0 else 0)
-				# 房間地板的那一列不蓋：走道的亮邊要看得到。
-				var solid := step < columns and _solid(_layout, column, top + row) and (row == 0 or _solid(_layout, column, top + row - 1))
+				var solid := step < columns and _solid(_layout, column, top + row) and not cut.has(column)
+				if step < columns and not solid:
+					cut[column] = true
 				if solid and first < 0:
 					first = step
 				elif not solid and first >= 0:

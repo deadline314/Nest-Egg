@@ -43,6 +43,10 @@ class Align(unittest.TestCase):
         self.assertLess(wall_plate.agree(self.wall, squeezed, self.area)[0], 0.5)
         self.assertGreater(wall_plate.agree(self.wall, self.moved([[1, 0, 1], [0, 1, 0]]), self.area)[0], 0.9)
 
+    def test_a_dark_wall_painted_pale_is_refused(self):
+        self.assertGreater(wall_plate.tone(self.wall // 3, self.wall, self.area), wall_plate.TONE)
+        self.assertLess(wall_plate.tone(self.wall, self.wall, self.area), 0.01)
+
     def test_a_window_turned_into_a_door_is_put_back(self):
         new = self.wall.copy()
         new[300:440, 500:600] = 250
