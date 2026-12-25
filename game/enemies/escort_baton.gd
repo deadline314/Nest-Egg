@@ -12,6 +12,7 @@ const STOP_GAP := 10.0
 var _baton_texture: Texture2D
 var cart: HandCart
 var _cart_tried := false
+var _fist_landed := false
 var _disarmed := false  ## 棍子被打掉了（NE-649）：撿不回來
 
 
@@ -80,6 +81,13 @@ func lose_baton(way: float) -> void:
 func _go_bare_handed() -> void:
 	_disarmed = true
 	spec = spec.merged(data.behavior_params.get("bare_hands", {}), true)
+	if contact != null:
+		contact.active = false  # 手上沒東西，擦身而過不會受傷
+
+
+## 空手的時候比較不敢上前：bare_hands.rest 是兩次出手之間久幾倍。
+func _scaled_cooldown(base: float) -> float:
+	return super(base) * float(spec.get("rest", 1.0))
 
 
 ## 棍子沒了是 1；連車也沒了是 2。
@@ -98,6 +106,7 @@ func restore_habit(habit: int) -> void:
 
 func _strike_enter() -> void:
 	super._strike_enter()
+	_fist_landed = false
 	Fx.dust(global_position, 6, 80.0)
 	Sfx.play(&"dash", -8.0)
 
@@ -105,6 +114,9 @@ func _strike_enter() -> void:
 ## 突進只到貼近玩家為止，不衝進玩家身上（身體接觸不是這一招的判定）。
 func _strike_tick(delta: float) -> void:
 	super._strike_tick(delta)
+	# 拳頭短，起步的時候還搆不到：衝過去的途中碰到才算（bare_hands.hits 是 0，不在起步那一刻判定）。
+	if _disarmed and not _fist_landed and fsm.is_in(&"strike"):
+		_fist_landed = _strike_pass()
 	var target := _target()
 	if target != null and fsm.is_in(&"strike") and signf(target.global_position.x - global_position.x) == float(facing) \
 			and absf(target.global_position.x - global_position.x) <= data.body_size.x * 0.5 + STOP_GAP:

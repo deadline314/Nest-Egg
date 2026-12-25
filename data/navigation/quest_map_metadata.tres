@@ -6585,7 +6585,7 @@ digests = Dictionary[String, String]({
 "res://data/enemies/ch1_inspector.tres": "e3b60b156149a989f5a97a406b7ece8a7ec1ce249fa94628fbe22fac722666b4",
 "res://data/enemies/ch1_supper_guard.tres": "65cf30bf55c309412d47745345138b8e096474de57fb6438bb6b53d82fb1ca12",
 "res://data/enemies/ch2_bill_thrower.tres": "e09628b174b46afedfdbec43da7582407a52969881e4a2c59f26c82af4de9cb5",
-"res://data/enemies/ch2_escort.tres": "3ff2daa40945068a18a306929cd56d760e27f4359259e8fa7ad47eab03188327",
+"res://data/enemies/ch2_escort.tres": "b4f3507967c9c677524c34f3c7761625bfd5891b68df619c5123d3dfa9613be8",
 "res://data/enemies/collector_brute.tres": "4a6f82e0ee628f3452e682389295f89ab9884dc696692071dd82b3cfab7a82b3",
 "res://data/enemies/collector_caller.tres": "408c7b55cf33a00d51bfd62fa3d361446bbee2fd7f84f96ed1356abb4eb2a727",
 "res://data/enemies/collector_gunner.tres": "b77a0eeb261fe9a2342879afac3a552e98041ed91e88c1edcce5d2fc30a76aeb",

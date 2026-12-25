@@ -19,7 +19,7 @@
   },
   "ch2_escort": {
    "baton_hand": {"bones": ["arm_front_lower", "hand_front"], "through": true, "health": 0.34,
-    "reaction": {"kind": "ram_cart", "pose": "ch2_escort", "run": 118, "give_up": 3.0, "tell": 0.65, "speed": 215, "range": 190, "rest": 1.3}}
+    "reaction": {"kind": "ram_cart", "pose": "ch2_escort", "run": 118, "give_up": 3.0, "tell": 0.65, "speed": 215, "range": 190, "rest": 2.3}}
   },
   "slasher": {
    "blade_arm": {"bones": ["arm_front_", "hand_front"], "through": true, "health": 0.4,

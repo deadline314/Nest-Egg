@@ -22,7 +22,7 @@ const PUNCH_RUN := 88.0
 const PUNCH_WINDUP := 0.45
 const PUNCH_SECONDS := 0.72
 const PUNCH_STEP := 62.0
-const PUNCH_REST := 0.75
+const PUNCH_REST := 1.35
 const PUNCH_SIZE := Vector2(18.0, 16.0)
 const PUNCH_AT := Vector2(17.0, -33.0)
 ## 兩拳各在出拳時間的哪一段打得到人。
@@ -32,7 +32,11 @@ const PUNCHES := [Vector2(0.16, 0.28), Vector2(0.52, 0.66)]
 var _carried: Node2D
 var _draws_plate := true  ## 外觀本來就有手持盾的，盾丟了、掉了以後也不畫伸縮板
 ## 盾被重彈轟掉了（NE-593）：撿不回來，正面從此擋不住。
-var _shield_lost := false
+var _shield_lost := false:
+	set(value):
+		_shield_lost = value
+		if value and contact != null:
+			contact.active = false  # 沒有盾可以撞人，擦身而過不會受傷
 var _shield_full := 0.0  ## 盾挨多少才爛；0＝打不爛
 var _shield_left := 0.0
 var _fist: ContactHitbox
@@ -333,7 +337,7 @@ func _breathe_tick(delta: float) -> void:
 	velocity.x = move_toward(velocity.x, 0.0, 600.0 * delta)
 	if fsm.time_in_state >= PUNCH_REST:
 		_face_target()
-		_cooldown = _scaled_cooldown(0.3)
+		_cooldown = _scaled_cooldown(0.5)
 		fsm.transition(&"patrol")
 
 
