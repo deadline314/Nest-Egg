@@ -73,7 +73,7 @@ func _test_accessibility() -> void:
 func _test_item_icon_density() -> void:
 	for key in ["med_injector", "shield_cell", "ch1_data_disk", "ch1_grey_cloth", "doc_flyer", "doc_notice", "doc_log", "doc_news", "doc_stub", "credits_small", "credits_large", "boat_coin", "pistol", "mono_dagger"]:
 		var texture := ItemIcons.item_hd(key)
-		check(texture != null and texture.get_size() == Vector2(384,384), "native detail density: " + key)
+		check(texture != null and texture.get_size() == Vector2.ONE * (384 if key in ["pistol", "mono_dagger"] else 768), "native detail density: " + key)
 	var rifle := load("res://data/weapons/rifle.tres") as WeaponData
 	check(ItemIcons.for_weapon_hd(null) == null and ItemIcons.for_weapon_hd(rifle) == null, "unsupported details safely use the existing card fallback")
 	for path in ["res://data/weapons/pistol.tres", "res://data/weapons/melee/melee_dagger.tres"]:

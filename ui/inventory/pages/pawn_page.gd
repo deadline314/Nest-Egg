@@ -82,7 +82,7 @@ func _base_entry(item: ConsumableData) -> InventoryEntry:
 	var entry := InventoryEntry.new()
 	entry.id = item.id
 	entry.icon = ItemIcons.item(item.icon)
-	entry.detail_icon = ItemIcons.item_hd(item.icon)
+	entry.detail_key = item.icon
 	return entry
 
 

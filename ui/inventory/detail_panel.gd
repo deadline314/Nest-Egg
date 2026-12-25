@@ -97,8 +97,9 @@ func set_tag(text: String) -> void:
 
 ## 高清圖等比縮放填滿；像素圖示只放大整數倍，邊緣不糊。
 func _show_picture(entry: InventoryEntry, animate: bool) -> void:
-	var sharp := entry.detail_icon == null
-	_picture.texture = entry.icon if sharp else entry.detail_icon
+	var large := ItemIcons.item_hd(entry.detail_key)
+	var sharp := large == null
+	_picture.texture = entry.icon if sharp else large
 	_picture.visible = show_picture and _picture.texture != null
 	_picture.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST if sharp else CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_picture.modulate.a = 0.4 if entry.dimmed else 1.0

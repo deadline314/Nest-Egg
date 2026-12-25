@@ -54,7 +54,7 @@ func _entry_for(item: StoryItemData) -> InventoryEntry:
 	entry.id = item.id
 	entry.title = item.title_text()
 	entry.icon = ItemIcons.item(item.icon)
-	entry.detail_icon = ItemIcons.item_hd(item.icon)
+	entry.detail_key = item.icon
 	# 這一頁就是劇情道具：一般道具不再寫「劇情道具」，只有文件、錄音標出種類。
 	var kind := _kind_name(item)
 	entry.subtitle = kind

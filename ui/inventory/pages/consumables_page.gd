@@ -57,7 +57,7 @@ func _entry_for(item: ConsumableData) -> InventoryEntry:
 	entry.id = item.id
 	entry.title = item.display_name_for(Story.language)
 	entry.icon = ItemIcons.item(item.icon)
-	entry.detail_icon = ItemIcons.item_hd(item.icon)
+	entry.detail_key = item.icon
 	entry.subtitle = _text("count") % [count, item.max_carry]
 	entry.dimmed = count <= 0
 	_set_quick_use_hint(entry, InputBindings.primary_label(&"use_item") if item.quick_use else "")

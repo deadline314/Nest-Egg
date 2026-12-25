@@ -8,7 +8,7 @@ extends RefCounted
 
 const ICON_DIR := "res://art/items/icons"
 const ICON_SIZE := Vector2i(32, 32)
-## 詳情面板的大圖（384×384 原生繪製，顯示為 96×96 邏輯像素）：<icon>_hd.png；沒有就用卡片圖示放大。
+## 詳情面板的大圖（768×768，4K 時約一比一）：<icon>_hd.png；沒有就用卡片圖示放大。
 const HD_SUFFIX := "_hd"
 ## 場景拾取圖以 24×24 世界單位顯示；貼圖可用更高解析度，另有 _glow 自發光層。
 const WORLD_DIR := "res://art/items/world"

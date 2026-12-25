@@ -11,8 +11,8 @@ var subtitle := ""
 var amount := ""
 var amount_side := ""
 var icon: Texture2D
-## 詳情用的大圖（原生高清素材）；null 時用 icon 放大整數倍。
-var detail_icon: Texture2D
+## 詳情用的大圖叫什麼名字（art/items/icons/<名字>_hd.png）；選到這一項才載入，換走就放掉。沒有這張圖就用 icon 放大整數倍。
+var detail_key := ""
 ## 名稱旁的短字（NEW、手上），空字串不顯示。
 var badge := ""
 ## 沒有內容的項目（空欄位、數量 0）：整列變暗。

@@ -6,7 +6,7 @@
 
 Recipes: art_src/items/items.json (prompt, seed, glow, marks). `marks` are the few things that must be exact and are therefore not
 left to the model: {"text", "at", "size", "angle", "colour"} or {"line": [[x, y], [x, y]], "width", "colour"}, in source pixels. Sources: art_src/items/<name>.png.
-Exports: art/items/icons/<name>.png (32) and _hd.png (384); art/items/world/<name>.png (96) and _glow.png for what lies on the street.
+Exports: art/items/icons/<name>.png (32) and _hd.png (768); art/items/world/<name>.png (96) and _glow.png for what lies on the street.
 A recipe called <name>_world draws the street picture of an item that stands there in another shape than in the bag. "fill" is how much of the square it takes up
 (0.926 when left out): on the street that is its size. An item with a normal map (_n.png) is lit by the lamps, stands on its bottom edge and gets a new normal map with every export.
 """
@@ -97,7 +97,7 @@ def export(name: str) -> None:
         return  # exported together with the item it belongs to
     picture = cut_out(name)
     shrink(picture, 32).save(ICONS / f"{name}.png", optimize=True)
-    shrink(picture, 384).save(ICONS / f"{name}_hd.png", optimize=True)
+    shrink(picture, 768).save(ICONS / f"{name}_hd.png", optimize=True)
     if (WORLD / f"{name}.png").exists():
         source = f"{name}_world" if f"{name}_world" in items else name
         normal = WORLD / f"{name}_n.png"

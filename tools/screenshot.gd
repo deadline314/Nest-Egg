@@ -1435,7 +1435,7 @@ func _run_item_inventory() -> void:
 		var page := inventory._pages[index] as CardListPage
 		for selection in page._entries.size():
 			var entry: InventoryEntry = page._entries[selection]
-			if entry.detail_icon == null: continue
+			if entry.detail_key.is_empty(): continue
 			page._select(selection)
 			await _wait(0.4)
 			_capture("item_inventory_%d_%d" % [index, selection])
