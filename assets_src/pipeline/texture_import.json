@@ -20,6 +20,7 @@
  "preserve_resolution_patterns": [
   "fg_*",
   "breakable_parts__crate*",
-  "near_foreground*"
+  "near_foreground*",
+  "rin_coat_*"
  ]
 }
