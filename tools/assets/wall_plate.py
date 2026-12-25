@@ -42,8 +42,11 @@ PROMPT = (
     "{style}, dark inked cel-shaded style, same muted colours and the same darkness as the input. "
     "Identical line weight and brushwork everywhere. {wear} "
     "Flat, even, shadowless light: no lamp glow, no light beams, no lit windows, no rain, no fog, no highlights from lamps. "
-    "The plain dark blue area is empty sky and the plain dark strip at the bottom is the ground: leave both exactly as they are. "
+    "The plain dark blue area is empty sky: leave it exactly as it is. {foot} "
     "Blank walls, no text, no letters, no numbers, no signs, no posters, no people, no animals, no added objects.")
+FOOT = "The plain dark strip at the bottom is the ground: leave it exactly as it is."
+# 下緣切在牆中間的小塊：說有地面，模型就會自己補一條，把整面牆往上擠
+NO_FOOT = "This is only the upper part of the wall: it carries on below the picture, so paint wall right down to the bottom edge, with no ground, no pavement and no base line."
 MOODS = ROOT / "assets_src/pipeline/wall_moods.json"  # 每張地圖是什麼地方、什麼氣氛、髒在哪裡；沒寫的不能重畫，免得全部長成同一種鏽
 SKY = (24, 32, 48)
 GROUND = (30, 30, 34)
@@ -305,7 +308,6 @@ def paint(folder: Path, level: str, area: list[int], seed: int, limit: int, redo
     moods = json.loads(MOODS.read_text(encoding="utf-8"))
     if level not in moods:
         raise SystemExit(f"{MOODS.relative_to(ROOT)} 沒有 {level}：先寫這是什麼地方、什麼氣氛、髒在哪裡")
-    prompt = PROMPT.format(**moods[level])
     source = straight(load(folder, f"{level}_wall.png"))
     finished = folder / f"{level}_painted.png"
     canvas = np.asarray(Image.open(finished).convert("RGBA")).copy() if finished.exists() else source.copy()
@@ -335,6 +337,7 @@ def paint(folder: Path, level: str, area: list[int], seed: int, limit: int, redo
             view = surround(np.dstack([given, wall[..., 3]]))
             near_wall = cv2.dilate((wall[..., 3] > 0).astype(np.uint8), np.ones((9, 9), np.uint8)) > 0
             name = f"{level}_{x // px}_{y // px}"
+            prompt = PROMPT.format(**moods[level], foot=NO_FOOT if (wall[-1, :, 3] > 0).mean() > 0.25 else FOOT)
             new = repaint(prompt, name, folder / "tiles", view, (((weight > 0) & near_wall) * 255).astype(np.uint8), seed)
             if new is None:
                 continue
