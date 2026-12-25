@@ -26,7 +26,7 @@ const STANCES := {
 	&"cover": {"pose": &"idle", "back": Vector2(14, -45), "hold": &"back", "tilt": 0.35},
 	&"undress": {"pose": &"idle", "front": Vector2(5, -40), "back": Vector2(3, -41), "hold": &"", "tilt": 0.0},
 	&"lay": {"pose": &"stoop", "front": Vector2(12, -23), "back": Vector2(10, -22), "hold": &"", "tilt": 0.0},
-	&"give": {"pose": &"low_kneel", "front": Vector2(13, -20), "back": Vector2(15, -17), "hold": &"", "lantern_at": Vector2(-15.0, -11.6), "closed_at": Vector2(-2.0, -3.0), "closed_tilt": 1.5, "tilt": 0.0},
+	&"give": {"pose": &"low_kneel", "front": Vector2(13, -20), "back": Vector2(15, -17), "hold": &"", "lantern_at": Vector2(21.0, -11.6), "closed_at": Vector2(-2.0, -3.0), "closed_tilt": 1.5, "tilt": 0.0},
 }
 ## 扛著人時，她的腰擱在肩膀前緣、比肩關節高一點。
 const ON_SHOULDER := Vector2(5.0, -4.0)
@@ -40,7 +40,7 @@ const LANTERN_WIDTH := 5.45
 const LANTERN_COLOR := Color(1.0, 0.7, 0.36)
 const LANTERN_ENERGY := 2.6
 ## 燈籠紙的亮度：不要亮成一顆黃球。
-const LANTERN_TINT := Color(0.62, 0.55, 0.5)
+const LANTERN_TINT := Color(0.88, 0.8, 0.74)
 const CANOPY_REACH := 31.0   ## 傘面中心離握把多遠
 const TURN_SPEED := 9.0
 const BARE_TINT := Color(0.46, 0.47, 0.5)
