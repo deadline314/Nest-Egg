@@ -286,7 +286,7 @@ def opening_counter(say, wait):
         *_put_away("k", "opening_receipt", _by(K_NEAR_X, K_POCKET)),   # 收進自己口袋，不讓她再看
         *_bring_out("rin", "opening_ticket", RIN_TICKET_GRIP, _by_rin(RIN_NEAR_X, RIN_POCKET)),
         _reach("rin", HANDOVER, time=0.45),
-        say("rin", "這個也是他掉的。傳單整箱都泡爛了，就剩這張湯票。"),
+        say("rin", "這個也是他掉的。整箱傳單都泡爛了，只有這張湯票還能用。"),
         say("old_k", "那是發傳單那個太太的啊。傳單要發完，才能拿票去換湯喔。"),
         say("rin", "傳單都沒有了，她要發什麼？"),
     ]

@@ -239,7 +239,7 @@ def _factory_approach(source, dispatch):
     dispatch["workbench"] = ["ch4_t_workbench_return", "ch4_t_survey_floor"]
     source.add("ch4_t_survey_floor", "08", (
         ("rin", "牌子外面這邊的地板不會動。"),
-        ("lamp", "前面就是清掃線了。被它掃過去的東西，就真的不見了，妳小心一點。"),
+        ("lamp", "前面就是清掃線了。妳不要靠太近，被它掃到的東西都會不見。"),
         ("rin", "這張桌子旁邊掃不到，可以躲。"),
     ), when=negate(flag(FLOOR)), completion=(set_flag(FLOOR),))
     source.add("ch4_t_workbench_return", "08", (

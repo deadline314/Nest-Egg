@@ -20,7 +20,7 @@ const HUD_TEXT := {
 	"zh": {
 		"quick_controls": "{pause} 暫停，按鍵在設定裡看",
 		"vehicle_gauge": "機甲",
-		 "lives": "剩 %d 條命", "lives_help": "命用完時，從這一區的起點重新開始。",
+		 "lives": "剩 %d 條命", "lives_help": "命用完之後，會從這一區的起點重新開始。",
 		"items_help": "{inventory} 背包",
 		"quick_item_help": "{use_item} 使用",
 		"cyber_help": "充滿後按 {ability}。",

@@ -7111,9 +7111,9 @@
    "lines": [
     {
      "speaker": "vig",
-     "text": "雨棚上面很滑，您走路要小心一點。",
-     "ja": "ひさしの上は滑りますので、足元にお気をつけください。",
-     "en": "It's very slippery up on the awnings. Do watch your step."
+     "text": "您走路小心，雨棚上面很滑。",
+     "ja": "足元にお気をつけください。ひさしの上は滑りますので。",
+     "en": "Do watch your step. It's slippery up on the awnings."
     }
    ]
   },

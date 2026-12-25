@@ -2283,9 +2283,9 @@
   "ja": "これは奇遇ですね、こちらへ？　どうぞ、お先に。",
   "en": "What a coincidence. Are you going this way too? After you."
  },
- "雨棚上面很滑，您走路要小心一點。": {
-  "ja": "ひさしの上は滑りますので、足元にお気をつけください。",
-  "en": "It's very slippery up on the awnings. Do watch your step."
+ "您走路小心，雨棚上面很滑。": {
+  "ja": "足元にお気をつけください。ひさしの上は滑りますので。",
+  "en": "Do watch your step. It's slippery up on the awnings."
  },
  "您是不是有事要找我？沒有的話，我先去忙了。": {
   "ja": "私に何かご用でしょうか？　なければ、仕事に戻らせていただきます。",

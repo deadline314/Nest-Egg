@@ -125,7 +125,7 @@
   ],
   "ch4_t_survey_floor": [
    ["ch4_t_survey_floor_01","牌子外面這邊的地板不會動。","札の外側の床は動かないんだ。","The floor on this side of the signs doesn't move.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch4_t_survey_floor_02","前面就是清掃線了。被它掃過去的東西，就真的不見了，妳小心一點。","この先が清掃ラインだよ。あれが通ると、物は本当に消えちゃうんだ。気をつけて。","The sweep line's up ahead. Whatever it goes over is really gone, so be careful.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch4_t_survey_floor_02","前面就是清掃線了。妳不要靠太近，被它掃到的東西都會不見。","この先が清掃ラインだよ。近づきすぎないで。あれに触れた物は全部消えちゃうから。","The sweep line's up ahead. Don't get too close. Anything it touches disappears.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch4_t_survey_floor_03","這張桌子旁邊掃不到，可以躲。","この机の横には届かないから、隠れられる。","It can't reach next to this table. I can hide here.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch4_t_workbench_return": [

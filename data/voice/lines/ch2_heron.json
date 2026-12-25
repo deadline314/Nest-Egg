@@ -373,7 +373,7 @@
    ["ch2_b_round_seen1_01","這麼巧，您也走這邊？您先請。","これは奇遇ですね、こちらへ？　どうぞ、お先に。","What a coincidence. Are you going this way too? After you.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch2_b_round_seen2": [
-   ["ch2_b_round_seen2_01","雨棚上面很滑，您走路要小心一點。","ひさしの上は滑りますので、足元にお気をつけください。","It's very slippery up on the awnings. Do watch your step.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch2_b_round_seen2_01","您走路小心，雨棚上面很滑。","足元にお気をつけください。ひさしの上は滑りますので。","Do watch your step. It's slippery up on the awnings.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch2_b_round_seen3": [
    ["ch2_b_round_seen3_01","您是不是有事要找我？沒有的話，我先去忙了。","私に何かご用でしょうか？　なければ、仕事に戻らせていただきます。","Did you need something from me? If not, I'll be getting back to work.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]

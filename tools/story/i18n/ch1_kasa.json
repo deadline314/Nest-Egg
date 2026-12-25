@@ -2303,17 +2303,17 @@
   "ja": "配達人",
   "en": "Courier"
  },
- "他就是在這裡滑下去的。牆邊都是水，要跳遠一點。": {
-  "ja": "あの人、ここで落ちたんだ。壁ぎわが濡れてるから、遠くまで跳ばないと。",
-  "en": "This is where he slipped. The edge is soaking wet, so I need to jump farther."
+ "他剛剛就是從這裡摔下去的。牆邊那麼濕，難怪他抓不住。": {
+  "ja": "あの人、さっきここから落ちたんだ。縁がこんなに濡れてたら、つかめないよね。",
+  "en": "This is where he fell just now. No wonder he couldn't hold on, with the edge this wet."
  },
  "箱子都掉到水裡了，他們還在上面找。": {
   "ja": "箱はもう水に落ちたのに、あいつらまだ上で探してる。",
   "en": "The box is already in the water, and they're still looking for it up here."
  },
- "整箱都泡爛了，就這張有包塑膠袋。": {
-  "ja": "箱の中身は全部だめだ。これだけビニールに入ってる。",
-  "en": "The whole box is ruined. This is the only one in a plastic bag."
+ "其他傳單都泡爛了。這張有包塑膠袋，還是乾的。": {
+  "ja": "ほかのビラは全部ふやけてる。これだけビニールに入ってて、まだ乾いてる。",
+  "en": "The rest of the flyers are soaked. This one was in a plastic bag, so it's still dry."
  },
  "欸，那把刀我還在分期！": {
   "ja": "おい、その刀まだローンが残ってんだぞ！",
@@ -2347,9 +2347,9 @@
   "ja": "腕当ては使ったら戻すこと。次の番も着ける。",
   "en": "Hang the guard plate back up when you're done. The next shift needs it."
  },
- "送件的摔到水裡，傳單都泡爛了，只剩這張。": {
-  "ja": "配達の人が水に落ちて、ビラは全部だめになった。残ったのはこれだけ。",
-  "en": "The courier fell in the water and the flyers got ruined. This is all that's left."
+ "送件的摔到水裡了。傳單都泡爛了，我只撿到這張。": {
+  "ja": "配達の人が水に落ちたんです。ビラは全部だめになって、拾えたのはこれだけ。",
+  "en": "The courier fell in the water. The flyers all got ruined, and this is the only one I could save."
  },
  "有這張就好啦。我就跟他們說傳單發完了，他們又不會去數。": {
   "ja": "これがあれば十分。ビラは配り終わったって言っとくわ。数える人なんていないし。",
@@ -2439,9 +2439,9 @@
   "ja": "じゃあ、帳面代わりにもらっとく。",
   "en": "All right, I'll use it for my accounts."
  },
- "這個也是他掉的。傳單整箱都泡爛了，就剩這張湯票。": {
-  "ja": "これもその人の落とし物。ビラは箱ごとだめになって、残ったのはこのスープ券だけ。",
-  "en": "He dropped this too. The whole box of flyers got ruined. This soup ticket is all that's left."
+ "這個也是他掉的。整箱傳單都泡爛了，只有這張湯票還能用。": {
+  "ja": "これもその人の落とし物。ビラは箱ごとだめになって、まだ使えるのはこのスープ券だけ。",
+  "en": "He dropped this too. The whole box of flyers got ruined. This soup ticket is the only thing still good."
  },
  "那是發傳單那個太太的啊。傳單要發完，才能拿票去換湯喔。": {
   "ja": "それはビラ配りの奥さんのだ。ビラを配り終わらんと、券をスープに替えられんぞ。",

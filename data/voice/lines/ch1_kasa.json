@@ -712,13 +712,13 @@
    ["ch1_b_rec_guard_01","所以他到底不敢吃什麼啊？怎麼沒有錄完。","で、結局なにが苦手なんだよ。なんで途中で終わってんだ。","So what is it he hates? Why does it just stop there?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch1_o_gap": [
-   ["ch1_o_gap_01","他就是在這裡滑下去的。牆邊都是水，要跳遠一點。","あの人、ここで落ちたんだ。壁ぎわが濡れてるから、遠くまで跳ばないと。","This is where he slipped. The edge is soaking wet, so I need to jump farther.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}]
+   ["ch1_o_gap_01","他剛剛就是從這裡摔下去的。牆邊那麼濕，難怪他抓不住。","あの人、さっきここから落ちたんだ。縁がこんなに濡れてたら、つかめないよね。","This is where he fell just now. No wonder he couldn't hold on, with the edge this wet.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}]
   ],
   "ch1_o_lamp": [
    ["ch1_o_lamp_01","箱子都掉到水裡了，他們還在上面找。","箱はもう水に落ちたのに、あいつらまだ上で探してる。","The box is already in the water, and they're still looking for it up here.",{"emotion":"warm","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
   ],
   "ch1_o_ticket": [
-   ["ch1_o_ticket_01","整箱都泡爛了，就這張有包塑膠袋。","箱の中身は全部だめだ。これだけビニールに入ってる。","The whole box is ruined. This is the only one in a plastic bag.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch1_o_ticket_01","其他傳單都泡爛了。這張有包塑膠袋，還是乾的。","ほかのビラは全部ふやけてる。これだけビニールに入ってて、まだ乾いてる。","The rest of the flyers are soaked. This one was in a plastic bag, so it's still dry.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch1_o_yard": [
    ["ch1_o_yard_01","後面剛收了一批靶，妳有空再幫我試一下。","裏に的をまとめて仕入れた。暇なときに試してくれ。","I just got a batch of targets out back. Try them for me when you have time.",{"emotion":"neutral","intensity":2,"volume":"shout","pace":"normal","contour":"statement"}]
@@ -747,7 +747,7 @@
    ["ch1_o_call_05","妳叫她也下來一起吃啦，我飯煮太多了喔。","あいつも下りてきて食うように言え。炊きすぎたんだ。","Tell her to come down and eat with us. I made too much.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch1_t_tk_flyer_return": [
-   ["ch1_t_tk_flyer_return_01","送件的摔到水裡，傳單都泡爛了，只剩這張。","配達の人が水に落ちて、ビラは全部だめになった。残ったのはこれだけ。","The courier fell in the water and the flyers got ruined. This is all that's left.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_t_tk_flyer_return_01","送件的摔到水裡了。傳單都泡爛了，我只撿到這張。","配達の人が水に落ちたんです。ビラは全部だめになって、拾えたのはこれだけ。","The courier fell in the water. The flyers all got ruined, and this is the only one I could save.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch1_t_tk_flyer_return_02","有這張就好啦。我就跟他們說傳單發完了，他們又不會去數。","これがあれば十分。ビラは配り終わったって言っとくわ。数える人なんていないし。","This is all I need. I'll tell them I handed out every flyer. It's not like they count.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch1_t_tk_worker_pawned": [
@@ -766,7 +766,7 @@
    ["ch1_o_counter_05","喔。我看到收據，還以為是妳的。","そうか。受領証が見えたんで、お前のかと思った。","Oh. I saw the receipt and thought it was yours.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch1_o_counter_06","付款人那格是空的，機器沒墨水了吧。你要的話拿去，背面還可以寫字。","支払人の欄が空いてる。機械のインク切れだろうね。いるならあげる。裏にまだ書けるよ。","The payer line is blank. The machine must be out of ink. Take it if you want. You can still write on the back.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch1_o_counter_07","好啊，那我拿來記帳。","じゃあ、帳面代わりにもらっとく。","All right, I'll use it for my accounts.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch1_o_counter_08","這個也是他掉的。傳單整箱都泡爛了，就剩這張湯票。","これもその人の落とし物。ビラは箱ごとだめになって、残ったのはこのスープ券だけ。","He dropped this too. The whole box of flyers got ruined. This soup ticket is all that's left.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_o_counter_08","這個也是他掉的。整箱傳單都泡爛了，只有這張湯票還能用。","これもその人の落とし物。ビラは箱ごとだめになって、まだ使えるのはこのスープ券だけ。","He dropped this too. The whole box of flyers got ruined. This soup ticket is the only thing still good.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch1_o_counter_09","那是發傳單那個太太的啊。傳單要發完，才能拿票去換湯喔。","それはビラ配りの奥さんのだ。ビラを配り終わらんと、券をスープに替えられんぞ。","That belongs to the lady with the flyers. She has to hand them all out before she can trade it for soup.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch1_o_counter_10","傳單都沒有了，她要發什麼？","ビラはもうないのに、何を配るの？","The flyers are gone. What's she going to hand out?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
   ],

@@ -595,9 +595,9 @@
   "ja": "札の外側の床は動かないんだ。",
   "en": "The floor on this side of the signs doesn't move."
  },
- "前面就是清掃線了。被它掃過去的東西，就真的不見了，妳小心一點。": {
-  "ja": "この先が清掃ラインだよ。あれが通ると、物は本当に消えちゃうんだ。気をつけて。",
-  "en": "The sweep line's up ahead. Whatever it goes over is really gone, so be careful."
+ "前面就是清掃線了。妳不要靠太近，被它掃到的東西都會不見。": {
+  "ja": "この先が清掃ラインだよ。近づきすぎないで。あれに触れた物は全部消えちゃうから。",
+  "en": "The sweep line's up ahead. Don't get too close. Anything it touches disappears."
  },
  "這張桌子旁邊掃不到，可以躲。": {
   "ja": "この机の横には届かないから、隠れられる。",
