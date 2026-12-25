@@ -152,6 +152,7 @@ const SCENARIOS := {
 	"hit_materials": "res://tools/scenarios/hit_materials_scenario.gd",
 	"weapon_feel": "res://tools/scenarios/weapon_feel_scenario.gd",
 	"gunfire": "res://tools/scenarios/gunfire_scenario.gd",
+	"sound_reel": "res://tools/scenarios/sound_reel_scenario.gd",
 	"combat_reel": "res://tools/scenarios/combat_reel_scenario.gd",
 	"field_fights": "res://tools/scenarios/field_fights_scenario.gd",
 	"boss_fights": "res://tools/scenarios/boss_fights_scenario.gd",

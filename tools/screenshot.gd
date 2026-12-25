@@ -72,6 +72,8 @@ func _ready() -> void:
 			Settings.set_reduce_flashes(true)
 			Settings.set_feel_scale("shake", 0.0)
 			Settings.set_light_quality(LightQuality.Tier.LOW)
+		elif arg == "--sound-log":
+			add_child(preload("res://tools/sound_log.gd").new())  # 錄影時記下每一個音效響在第幾格
 		elif arg == "--legacy-exposure":
 			_legacy_exposure = true  # 修正前的曝光設定：玩家的光固定 0.75、泛光不限亮度（NE-213 修前畫面）
 		elif arg == "--rigid":
