@@ -643,6 +643,10 @@ func _update_phone(delta: float) -> void:
 func _update_melee_pose(delta: float) -> void:
 	if _phone_t >= 0.0:
 		return
+	if player.shouldered != 0:
+		_input.action = &"rin.shouldered_up" if player.facing == player.shouldered else &"rin.shouldered_back"
+		_input.action_t = 1.0
+		return
 	if _update_carry_pose():
 		return
 	player.melee.guard.tick(delta, player.is_blocking and shows_melee_weapon(), player.melee.is_active() or _input.staggered or _input.dead, player.melee.guard_move())
@@ -918,8 +922,8 @@ func corpse_support_x() -> float:
 
 
 func _sync_aim_pose(aim: Vector2) -> void:
-	_input.on_floor = player.is_on_floor()
-	_input.read_floor(player.global_position, player.is_on_floor())
+	_input.on_floor = player.is_on_floor() and player.shouldered == 0
+	_input.read_floor(player.global_position, _input.on_floor)
 	_input.aim_dir = aim
 	_input.facing = player.facing
 	_input.crouching = player.is_crouching

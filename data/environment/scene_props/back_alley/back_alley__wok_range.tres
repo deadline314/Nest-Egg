@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="PropData" format=3]
+
+[ext_resource type="Script" path="res://data/scripts/prop_data.gd" id="1_prop"]
+
+[resource]
+script = ExtResource("1_prop")
+id = &"back_alley__wok_range"
+display_name = "雙口炒爐"
+texture = "res://art/environment/scene_props/back_alley/back_alley__wok_range.png"
+size = Vector2(47, 24.5)
+category = &"scene"
+light_radius = 70.0
+light_energy = 1.1
+light_color = Color(1, 0.62, 0.3, 1)
+light_offset = Vector2(34, 8)
+flicker = 0.18
+flames = PackedVector2Array(31, 11.2, 34.5, 11.8, 38, 11.2)
+impacts = PackedStringArray("metal", "hot")

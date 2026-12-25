@@ -121,6 +121,8 @@ func _ready() -> void:
 		add_to_group(WallShadows.CASTER_GROUP)
 	if not data.steam_wisps.is_empty():
 		SteamWisp.attach(sprite, data)
+	if not data.flames.is_empty():
+		PropFlame.attach(self)
 	if data.steam and data.steam_wisps.is_empty():
 		if data.steam_spread_valid():
 			_steam_spread = data.steam_spread

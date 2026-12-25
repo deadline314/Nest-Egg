@@ -130,14 +130,17 @@ def bike_shed(size: tuple[int, int]) -> Image.Image:
 
 
 def wood_floor(size: tuple[int, int]) -> Image.Image:
-    """斷掉的木樓板：兩端斷口照原圖，中間取直的一段。"""
+    """斷掉的木樓板：兩端斷口照原圖，中間取直的一段；底下兩個鎖在牆上的托架，跟逃生梯同一款。"""
     raw, sheet, x = keyed("wood_floor", solid=512), Image.new("RGBA", size), 0
+    brace = cut(keyed("escape_no_rail"), (148, 250, 416, 456), 26, 20)
+    for left in (6, size[0] // PX - 32):
+        sheet.alpha_composite(brace, (left * PX, 12 * PX))
     for left, width in ((62, 16), (420, 48), (1476 - 232, 16)):
-        sheet.paste(cut(raw, (left, 154, left + width * 14.5, 154 + 18 * 14.5), width, 18), (x * PX, 0))
+        plank = np.asarray(cut(raw, (left, 154, left + width * 14.5, 154 + 18 * 14.5), width, 18)).copy()
+        plank[12 * PX:, :, :3] //= 2   # 掉下來的灰泥原圖是白的
+        sheet.alpha_composite(Image.fromarray(plank, "RGBA"), (x * PX, 0))
         x += width
-    pixels = np.asarray(sheet).copy()
-    pixels[12 * PX:, :, :3] //= 2   # 掉下來的灰泥原圖是白的
-    return Image.fromarray(pixels, "RGBA")
+    return sheet
 
 
 def hoist_beam(size: tuple[int, int]) -> Image.Image:
@@ -148,23 +151,15 @@ def hoist_beam(size: tuple[int, int]) -> Image.Image:
 
 
 def range_hood(size: tuple[int, int]) -> Image.Image:
-    """原圖是四口爐那麼寬的罩子：抽掉中間兩段，風管往上接到樓板。"""
-    raw, sheet = keyed("hood"), Image.new("RGBA", size)
-    raw.paste(raw.crop((262, 500, 298, 552)).resize((200, 52)), (450, 500))   # 前緣中間的反光，抽掉兩段後會變成一塊白的
-    parts = [raw.crop(box) for box in ((36, 86, 300, 750), (450, 86, 650, 750), (790, 86, 1056, 750))]
-    whole_hood = Image.new("RGBA", (sum(part.width for part in parts), 664))
-    x = 0
-    for part in parts:
-        whole_hood.paste(part, (x, 0))
-        x += part.width
-    scale = size[0] / whole_hood.width
-    small = whole_hood.resize((size[0], round(664 * scale)), Image.LANCZOS)
-    duct = small.crop((0, round(14 * scale), size[0], round(214 * scale)))
-    y = size[1] - small.height
-    while y > -duct.height:
-        sheet.paste(duct, (0, y))
+    """整座罩子照原圖；站的是下層那塊寬的平頂，後面的斜板和風管往上接到樓板。"""
+    raw, sheet, scale = keyed("hood"), Image.new("RGBA", size), size[0] / PX / 1016.0
+    body = cut(raw, (38, 82, 1054, 742), size[0] / PX, 660 * scale)
+    duct = cut(raw, (38, 86, 1054, 300), size[0] / PX, 214 * scale)
+    y = size[1] - 4 * PX - body.height   # 寬的平頂（原圖 490 那一條）對到站的高度，罩口離格子底還有 4
+    while y > -duct.height:   # 風管往上接
+        sheet.alpha_composite(duct.crop((0, max(0, -y), duct.width, duct.height)), (0, max(0, y)))
         y -= duct.height
-    sheet.paste(small, (0, size[1] - small.height))
+    sheet.alpha_composite(body, (0, size[1] - 4 * PX - body.height))
     return sheet
 
 

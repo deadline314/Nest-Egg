@@ -353,8 +353,9 @@ class Area:
                           start_scene=start_scene, max_lock=max_lock)
         self.encounters.append(record)
 
-    def region(self, x0, x1, y0, y1, material):
-        self.regions.append({"x0": x0, "x1": x1, "y0": y0, "y1": y1, "material": material})
+    def region(self, x0, x1, y0, y1, material, stairs=False):
+        """stairs=True：這一塊是樓梯，露在上面的每一階蓋一條踏面（BG-163）。"""
+        self.regions.append({"x0": x0, "x1": x1, "y0": y0, "y1": y1, "material": material} | ({"stairs": True} if stairs else {}))
 
     def lamp(self, x, y):
         self.grid.put(x, y, '*')
@@ -1996,7 +1997,6 @@ def write_level(area, theme_key=None, level_id=None, map_name=None, persist=True
         prof = w.ext(f'res://data/lighting/{profile}.tres')
         zone_ids.append(w.sub([f'script = ExtResource("{zone_script}")', f'start_tile = {start}', f'blend_tiles = {blend}', f'profile = ExtResource("{prof}")']))
     theme = w.ext(theme_path)
-    activity = opts.pop('avoidance_resource', '')
     traversal = opts.pop('traversal_resource', '')
     lamp_search = opts.pop('lamp_search', '')
     meal_round = opts.pop('meal_round', '')
@@ -2012,8 +2012,6 @@ def write_level(area, theme_key=None, level_id=None, map_name=None, persist=True
            f'environment = ExtResource("{theme}")',
            f'layout_path = "res://data/levels/{PREFIX}_{map_name}_map.json"',
            'lighting_zones = Array[ExtResource("%s")]([%s])' % (zone_script, ', '.join(f'SubResource("{z}")' for z in zone_ids))]
-    if activity:
-        res.append(f'avoidance_encounter = ExtResource("{w.ext(activity)}")')
     if traversal:
         res.append(f'traversal_trial = ExtResource("{w.ext(traversal)}")')
     if lamp_search:

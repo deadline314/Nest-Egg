@@ -2477,6 +2477,40 @@
       1.0
     ]
   },
+  "back_alley__fire_door": {
+    "spans": [
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  "back_alley__wok_range": {
+    "spans": [
+      [
+        0.03989,
+        0.07979
+      ],
+      [
+        0.92287,
+        0.96277
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
   "basement__anchor_chair": {
     "spans": [
       [

@@ -54,7 +54,8 @@ func build(layout: LevelLayout, theme: EnvironmentTheme = null, regions: Array[D
 		var rect := layout.cells_to_pixels(cells)
 		_solid_rects.append(rect)
 		solid_body.add_child(_make_shape(rect, false))
-		add_child(_make_occluder(rect))
+		for wall in _without_fixtures([rect]):   # 掛著的罩子、靠牆的冰箱不是牆：擋光會在它四周留下一塊黑框
+			add_child(_make_occluder(wall))
 
 	var platform_body := StaticBody2D.new()
 	platform_body.name = "Platforms"

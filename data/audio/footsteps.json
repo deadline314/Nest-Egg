@@ -7,6 +7,8 @@
   "asphalt": "wet",
   "plaza_asphalt": "wet",
   "brick": "concrete",
+  "brick_stairs": "concrete",
+  "brick_storey": "concrete",
   "concrete": "concrete",
   "prologue_concrete": "concrete",
   "container_blue": "metal",

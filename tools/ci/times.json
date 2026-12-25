@@ -35,6 +35,7 @@
   "ClipEditorSuite": 0.5,
   "CollectiblesSuite": 11.3,
   "CollectorRoundSuite": 36.5,
+  "HaulSuite": 40.0,
   "CombatHudSuite": 13.8,
   "ContinuitySuite": 38.9,
   "Controller probe storage isolation with an existing save": 10.0,

@@ -1,13 +1,13 @@
 class_name CombatFxScenario
 extends GunfireScenario
-## 截圖情境（NE-580）：不是由敵人預警觸發的戰鬥現象，一項一張接觸表（護盾膜、可以終結、超載、重生、終結、揮砍、拋擲預覽、雷射欄、電軌、尖刺、隔離箱、油桶引信、電弧、七種材質的命中；ambush 要在有攔路人的關卡：--place=ch5_basement_stair:16；scan 搜尋光錐、salvage 打撈臂、trio 三個一起瞄準、offscreen 射手在畫面外、mortar 落點、hit_* 敵人被打中）。
+## 截圖情境（NE-580）：不是由敵人預警觸發的戰鬥現象，一項一張接觸表（護盾膜、可以終結、超載、重生、終結、揮砍、拋擲預覽、雷射欄、電軌、尖刺、隔離箱、油桶引信、電弧、七種材質的命中； 要在有攔路人的關卡：--place=ch5_basement_stair:16；scan 搜尋光錐、salvage 打撈臂、trio 三個一起瞄準、offscreen 射手在畫面外、mortar 落點、hit_* 敵人被打中）。
 ##   godot --path . --fixed-fps 60 res://tools/screenshot.tscn -- --out=<資料夾> --scenario=combat_fx --size=1920x1080 [--place=關卡檔:欄] [--only=shell,overclock] [--low] [--reduce-flashes]
 
-const SHOTS := ["shell", "finishable", "overclock", "materialize", "finisher", "slash", "carry", "fence", "rail", "spikes", "box", "barrel", "arcs", "materials", "ambush",
+const SHOTS := ["shell", "finishable", "overclock", "materialize", "finisher", "slash", "carry", "fence", "rail", "spikes", "box", "barrel", "arcs", "materials",
 		"scan", "salvage", "trio", "offscreen", "mortar", "hit_glaive", "hit_blade", "hit_maul", "hit_gun"]
 
 ## 慢的東西每幾格拍一張；沒寫的 5 格。
-const EVERY := {"fence": 40, "rail": 40, "barrel": 12, "ambush": 14, "materials": 2, "scan": 40, "salvage": 14, "trio": 8, "offscreen": 8, "mortar": 10,
+const EVERY := {"fence": 40, "rail": 40, "barrel": 12, "materials": 2, "scan": 40, "salvage": 14, "trio": 8, "offscreen": 8, "mortar": 10,
 		"hit_glaive": 3, "hit_blade": 3, "hit_maul": 3, "hit_gun": 3}
 ## 要看整個場面的，裁大一點；看動作的多拍幾格。
 const WIDE := ["scan", "salvage", "trio", "offscreen", "mortar"]
@@ -157,16 +157,6 @@ func _arcs() -> Node:
 	Fx.lightning(player.global_position + Vector2(70.0, -24.0), Palette.CYAN, 6, 40.0, 0.4)
 	Fx.arc(player.global_position + Vector2(20.0, -2.0), player.global_position + Vector2(120.0, -30.0), Palette.CYAN, 0.4)
 	return null
-
-
-## 攔路的人拉起繩子（第二招）。
-func _ambush() -> Node:
-	var ambush := level.get_node_or_null("AvoidanceEncounter")
-	if ambush == null:
-		return null
-	ambush.exerted = 1
-	ambush.begin_tell()
-	return ambush._performer
 
 
 ## 子彈從左邊打過來：金屬、混凝土、木頭、水、肉身、護甲、能量盾，由左到右。

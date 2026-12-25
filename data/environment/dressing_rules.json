@@ -584,6 +584,8 @@
   "basement__kerosene_heater": "floor_item",
   "basement__name_list_board": "wall_decor",
   "basement__notebook_desk": "table",
+  "back_alley__wok_range": "appliance",
+  "back_alley__fire_door": "door",
   "basement_door__caged_bulb": "wall_decor",
   "basement_door__concrete_steps": "steps",
   "basement_door__grey_coat_on_steps": "floor_item",

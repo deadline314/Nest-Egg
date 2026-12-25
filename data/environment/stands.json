@@ -70,7 +70,7 @@
     48,
     16
    ],
-   "height": 18,
+   "height": 32,
    "hold": "wall"
   },
   "freezer": {
@@ -200,11 +200,12 @@
    "name": "抽油煙罩",
    "cut": [
     0,
-    32,
+    48,
     0
    ],
-   "height": 48,
-   "hold": "wall"
+   "height": 16,
+   "hold": "wall",
+   "rise": 32
   },
   "hoist_beam": {
    "name": "吊貨鐵樑",

@@ -70,6 +70,8 @@ const DRIP_HEIGHT_MAX := 8.0
 @export var steam_wisp_size: Vector2 = Vector2(16.0, 26.0)
 ## 熱氣的濃度：1＝一碗湯；滾著的大鍋可以更濃。
 @export_range(0.3, 2.0) var steam_wisp_strength: float = 1.0
+## 會動的小火苗從哪裡長出來（世界像素，從擺設左上角算起；PropFlame）：爐口的火。燈光照 light_* 另外寫。
+@export var flames: PackedVector2Array = PackedVector2Array()
 ## 呼吸（NE-462）：貼圖裡一塊範圍（UV：x, y, 寬, 高）以底邊為基準緩慢起伏，睡著的貓、狗用。
 ## breathe_amount：吸氣時頂邊升高多少（範圍高度的比例，0～0.25）；breathe_period：一次呼吸幾秒（2～10）。範圍寬度 0＝不呼吸。
 @export var breathe_region: Rect2 = Rect2()

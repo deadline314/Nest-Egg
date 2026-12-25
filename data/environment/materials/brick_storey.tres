@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TerrainMaterialData" format=3]
+
+[ext_resource type="Script" path="res://data/scripts/terrain_material_data.gd" id="1_q7nf8"]
+
+[resource]
+script = ExtResource("1_q7nf8")
+id = &"brick_storey"
+display_name = "樓上的磚牆（有窗）"
+texture_scale = 4
+body_texture_scale = 4
+body = "res://art/environment/materials/brick_storey_body.png"
+top = "res://art/environment/materials/brick_top.png"
+side = "res://art/environment/materials/brick_side.png"
+edge_color = Color(0.8, 0.6039216, 0.54901963, 0.5)

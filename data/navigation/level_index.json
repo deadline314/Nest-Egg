@@ -417,10 +417,10 @@
 		{
 			"chapter": "ch5_paymaster",
 			"file": "ch5_basement_stair.tres",
-			"height": 24.0,
+			"height": 42.0,
 			"id": "ch5_basement_stair",
 			"layout_path": "res://data/levels/ch5_basement_stair_map.json",
-			"sha256": "4613afdb2bd5202cea50e07f7ee3194f14344b95505b6406223c82d17a36545a",
+			"sha256": "eb5e3998d1988c47343d2f9d32f30687b7f801f34a9f25e49568e781120bd0e7",
 			"tile_size": 16.0
 		},
 		{

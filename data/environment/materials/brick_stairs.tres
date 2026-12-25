@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TerrainMaterialData" format=3]
+
+[ext_resource type="Script" path="res://data/scripts/terrain_material_data.gd" id="1_q7nf8"]
+
+[resource]
+script = ExtResource("1_q7nf8")
+id = &"brick_stairs"
+display_name = "抹水泥的磚砌樓梯"
+texture_scale = 8
+body_texture_scale = 4
+body = "res://art/environment/materials/brick_stairs_body.png"
+top = "res://art/environment/materials/poured_concrete_warm_top.png"
+side = "res://art/environment/materials/poured_concrete_warm_side.png"
+edge_color = Color(0.8, 0.6039216, 0.54901963, 0.5)

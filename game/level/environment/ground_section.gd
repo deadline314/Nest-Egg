@@ -117,11 +117,14 @@ var seam := Color(0, 0, 0, 0.4)
 var key_x := NAN
 ## 地圖材質覆蓋區（格座標，例如放在地上的貨櫃）：它們有自己的材質，剖面從覆蓋區下面才開始，不蓋在貨櫃上（NE-462）。
 var covered: Array[Rect2i] = []
-## 覆蓋區的本體貼圖：[{rect: Rect2i, texture: Texture2D, scale: float}]。地形本體在遮光體裡、夜裡照不到燈，
+## 覆蓋區的本體貼圖：[{rect: Rect2i, texture: Texture2D, scale: float}]；地圖的覆蓋區寫 "stairs": true 時多一張 tread（踏面）與 tread_scale。地形本體在遮光體裡、夜裡照不到燈，
 ## 剖面這一層（自發光）也替它們畫一次自己的材質，暗場裡讀得出是貨櫃，而不是一塊黑。
 var covered_art: Array[Dictionary] = []
 ## 覆蓋區本體畫多亮（相對於貼圖）：和剖面一樣看得出材質、仍比走道與角色暗。
 const COVERED_LEVEL := 0.7
+## 樓梯踏面的厚度、往外凸出多少（像素）。
+const TREAD := 5.0
+const TREAD_NOSE := 1.5
 var _layout: LevelLayout
 var _face: Texture2D
 var _runs: Array[Rect2] = []
@@ -470,6 +473,29 @@ func _draw_covered(canvas: Node2D) -> void:
 					var run := Rect2(first * tile, row * tile, (column - first) * tile, tile)
 					canvas.draw_texture_rect_region(texture, run, Rect2(run.position * scale_factor, run.size * scale_factor), tint)
 					first = -1
+		if entry.get("tread") is Texture2D:
+			_draw_treads(canvas, cells, entry["tread"], float(entry["tread_scale"]))
+
+
+## 樓梯的踏面（BG-163）：上面是空的每一格蓋一條磨舊的水泥，往外露的那一側留一點磨圓的邊。
+func _draw_treads(canvas: Node2D, cells: Rect2i, texture: Texture2D, scale_factor: float) -> void:
+	var tile := float(_layout.tile_size)
+	for column in range(cells.position.x, cells.end.x):
+		for row in range(cells.position.y, cells.end.y):
+			if not _solid(_layout, column, row) or _solid(_layout, column, row - 1):
+				continue
+			var left := 0.0 if _solid(_layout, column - 1, row) else TREAD_NOSE
+			var right := 0.0 if _solid(_layout, column + 1, row) else TREAD_NOSE
+			var strip := Rect2(column * tile - left, row * tile, tile + left + right, TREAD)
+			canvas.draw_texture_rect_region(texture, strip, Rect2(strip.position.x * scale_factor, 0.0, strip.size.x * scale_factor, TREAD * scale_factor))
+			canvas.draw_rect(Rect2(strip.position + Vector2(0.0, TREAD), Vector2(strip.size.x, 1.5)), Color(0.0, 0.0, 0.0, 0.45))   # 踏面底下的影子
+	for column in range(cells.position.x, cells.end.x):   # 往外露的立面：描一條深邊，後面的牆壓一道影子，樓梯才跟牆分得開
+		for row in range(cells.position.y, cells.end.y):
+			for side: int in [-1, 1]:
+				if _solid(_layout, column, row) and not _solid(_layout, column + side, row):
+					var x := (column + (1 if side > 0 else 0)) * tile
+					canvas.draw_rect(Rect2(x - (1.0 if side > 0 else 0.0), row * tile + TREAD, 1.0, tile - TREAD), Color(0.03, 0.03, 0.04))
+					canvas.draw_rect(Rect2(x - (0.0 if side > 0 else 5.0), row * tile + TREAD, 5.0, tile - TREAD), Color(0.0, 0.0, 0.0, 0.35))
 
 
 ## 掛著的實心物（抽油煙罩、倉櫃）有自己的樣子，不是地層。

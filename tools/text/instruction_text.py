@@ -175,7 +175,7 @@ def collect() -> list[dict]:
             + _tres(INTERACTION_DIRS, "interaction", ["prompt", "hint", "locked_text"])
             + _tres(["minigames"], "interaction", ["prompt"])
             + _json_fields("data/bosses/*.json", "interaction", r"[a-z_]*(?:hint|prompt|toast)|unlock_text")
-            + _json_fields("data/encounters/*_text.json", "interaction", "text")
+            + _json_fields("data/encounters/*.json", "interaction", "text")
             + _tres(["props"], "interaction", ["latch_blocked_text", "start_text", "clear_text", "fail_repeat_text"])
             + _level_boards()
             + _tres(["levels"], "tutorial", ["skip_note"])

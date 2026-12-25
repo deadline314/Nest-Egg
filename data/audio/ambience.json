@@ -113,6 +113,16 @@
     "volume_db": -10
    }
   ],
+  "alley_fog": [
+   {
+    "sound": "amb_rain",
+    "volume_db": -12
+   },
+   {
+    "sound": "amb_city_night",
+    "volume_db": -10
+   }
+  ],
   "freight": [
    {
     "sound": "amb_rain_light",

@@ -31,6 +31,8 @@ var wet := 1.0
 var rain := 1.0
 ## 水滴落到哪個高度（世界座標）為止；沒設就落一段後消失。
 var ground_y := INF
+## 每一層的 z，由後往前（傘裡、骨架、傘布）；有人拿著時前兩層放到他身後，手指才包得住木柄。空的就全部 0。
+var depths: Array[int] = []
 
 var _parts: Array[Sprite2D] = []
 var _materials: Array[ShaderMaterial] = []
@@ -93,6 +95,8 @@ func _build() -> void:
 			cloth.set_shader_parameter(&"torn", 1.0 if state == &"broken" and id.ends_with("cloth") else 0.0)
 			sprite.material = cloth
 			_materials.append(cloth)
+		if depths.size() == 3:
+			sprite.z_index = depths[["inside", "frame", "cloth"].find(id.get_slice("_", 1))]   # 收起來只有一張，find 是 -1：最前面那層
 		add_child(sprite)
 		_parts.append(sprite)
 

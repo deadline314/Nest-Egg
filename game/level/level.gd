@@ -392,7 +392,7 @@ func _build_entry() -> void:
 	if _slice_entry:
 		player_textures = await RigLibrary.prepare_skin_textures(PlayerVisual.SKIN_ID, _entry_checkpoint)
 	_spawn_player()
-	await _spawn_avoidance_activity()
+	await _spawn_haul()
 	player_textures.clear()
 	await _entry_checkpoint()
 	_spawn_puzzle_rooms()
@@ -1200,6 +1200,8 @@ func _spawn_ground_section() -> void:
 		var material := load(path) as TerrainMaterialData if ResourceLoader.exists(path) else null
 		if material != null:
 			covered_art.append({"rect": cells, "texture": LitTextures.load_texture(material.body, Vector2i(64, 64)), "scale": material.effective_body_scale()})
+			if region.get("stairs", false):
+				covered_art[-1].merge({"tread": LitTextures.load_texture(material.top, Vector2i(64, 8)), "tread_scale": float(material.texture_scale)})
 	for index in specs.size():
 		var section := GroundSection.new()
 		section.covered = covered
@@ -1749,40 +1751,26 @@ func _spawn_traversal_trial() -> void:
 	add_child(trial)
 
 
-func _spawn_avoidance_activity() -> void:
-	const Avoidance := preload("res://game/props/avoidance_encounter.gd")
-	const Spec := preload("res://data/scripts/avoidance_encounter_data.gd")
-	if data.avoidance_encounter == null:
+func _spawn_haul() -> void:
+	if data.haul.is_empty():
 		return
-	var spec := data.avoidance_encounter as Spec
-	if spec == null:
-		push_warning("[Level] %s has an invalid avoidance resource" % data.resource_path)
-		return
-	var problem := spec.problem(_layout)
-	if not problem.is_empty():
-		push_warning("[Level] %s avoidance %s: %s" % [data.resource_path, spec.id, problem])
+	var spec := HaulEncounter.read(data.haul)
+	if spec.is_empty():
 		return
 	var coat: NpcActor
-	var prop: PropNode
 	for node: Node in get_tree().get_nodes_in_group(NpcActor.GROUP):
-		if node is NpcActor and is_ancestor_of(node) and node.data.id == spec.coat_npc:
+		if node is NpcActor and is_ancestor_of(node) and node.data.id == StringName(str(spec["npc"])):
 			coat = node as NpcActor
 			break
-	for node: Node in get_tree().get_nodes_in_group(PropNode.GROUP):
-		if node is PropNode and is_ancestor_of(node) and node.data.id == spec.coat_prop:
-			prop = node as PropNode
-			break
-	var prepared_textures: Array[Texture2D] = []
-	if _slice_entry and not GameState.has_flag(spec.identified):
-		prepared_textures = await RigLibrary.prepare_skin_textures(spec.rig_id, _entry_checkpoint)
-	var activity := Avoidance.new()
-	activity.name = "AvoidanceEncounter"
-	activity.z_index = WorldLayers.ENTITY_BEHIND
-	add_child(activity)
-	if not activity.configure(spec, _layout, player, coat, prop):
-		remove_child(activity)
-		activity.queue_free()
-	prepared_textures.clear()
+	var prepared: Array[Texture2D] = []
+	if _slice_entry and not GameState.has_flag(StringName(str(spec["identified"]))):
+		prepared = await RigLibrary.prepare_skin_textures(str(spec["rig"]), _entry_checkpoint)
+	var haul := HaulEncounter.new()
+	haul.name = "Haul"
+	add_child(haul)
+	if not haul.configure(spec, _layout, player, coat, PropNode.find(get_tree(), StringName(str(spec["prop"])))):
+		haul.queue_free()
+	prepared.clear()
 
 
 func _spawn_player() -> void:

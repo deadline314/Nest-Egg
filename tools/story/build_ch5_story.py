@@ -70,7 +70,7 @@ def build_spec():
     spec = ChapterSpec(CHAPTER_INFO, source, "ch5", dispatch,
                        {**POINTS, "pear": PEAR, ch5_voice_lock.SOURCE: VOICE_LOCK_POINT,
                         ch5_bian_coat.COAT: COAT_POINT}, derived_flags={**ch5_lamp_search.DERIVED, **ch5_flood_memory.DERIVED},
-                       flag_defaults={**ch5_lamp_search.DEFAULTS, **ch5_flood_memory.DEFAULTS})
+                       flag_defaults={**ch5_lamp_search.DEFAULTS, **ch5_flood_memory.DEFAULTS, **ch5_bian_coat.DEFAULTS})
     spec.quest_locations.update(LAMP_POINTS)
     spec.quest_locations.update(ANCHOR_POINTS)
     spec.quest_locations.update(AGREEMENT_POINTS)

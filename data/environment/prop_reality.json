@@ -1,4 +1,20 @@
 {
+ "back_alley__wok_range": {
+  "m": 0.72,
+  "kind": "moves",
+  "why": "餐廳廚房的爐台",
+  "made_of": ["hot", "metal"],
+  "who": "餐廳的廚師",
+  "use": "炒菜，一口還開著小火"
+ },
+ "back_alley__fire_door": {
+  "m": 1.99,
+  "kind": "still",
+  "why": "隔開兩棟樓的防火門，卡住了",
+  "made_of": ["metal"],
+  "who": "大樓的管理員",
+  "use": "失火時擋煙，現在門後堆滿東西，推不開"
+ },
  "pipe_horizontal": {
   "m": 0.2,
   "kind": "still",
@@ -2628,14 +2644,6 @@
   "made_of": ["stone"],
   "who": "蓋房子時就有",
   "use": "往地下室的台階"
- },
- "ch2_medic_transport__stretcher": {
-  "m": 0.97,
-  "kind": "still",
-  "why": "送傷患",
-  "made_of": ["cloth", "metal"],
-  "who": "收屍人推來停在這裡",
-  "use": "把人抬上抬下，兩個人各握一頭"
  },
  "basement_door__grey_coat_on_steps": {
   "m": 0.39,

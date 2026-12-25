@@ -33,6 +33,7 @@
   "market_day_rain": "street",
   "market": "street",
   "alley_calm": "street",
+  "alley_fog": "street",
   "neutral": "street",
   "flood_night": "street",
   "flood_blackout": "street",

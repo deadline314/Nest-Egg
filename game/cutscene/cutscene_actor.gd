@@ -307,6 +307,11 @@ func hand_contact_global(hand: StringName) -> Vector2:
 	return wrist.to_global(rig.hand_grip_offset(bone_name) if offset == null else offset)
 
 
+## 手掌的位置，從腳底中點量。
+func hand_contact_local(hand: StringName) -> Vector2:
+	return to_local(hand_contact_global(hand))
+
+
 ## 手垂在身側提東西時，手的接觸點在哪裡（以演員腳底為原點的舞台座標）；跟著肩膀，不是固定點。
 func carry_point(hand: StringName, contact: Variant) -> Vector2:
 	var animator := rig.animator as NpcAnimator if rig != null else null

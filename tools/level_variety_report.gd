@@ -217,8 +217,8 @@ func _area(data: LevelData, layout: LevelLayout) -> Dictionary:
 					other_cols[x] = 1
 	if data.shootable_lamps:
 		(area["stealth"] as Array).append("可射暗的燈")
-	if data.avoidance_encounter != null:
-		(area["stealth"] as Array).append("避開遭遇")
+	if not data.haul.is_empty():
+		(area["stealth"] as Array).append("閃開來扛她的人")
 	if data.traversal_trial != null:
 		(area["timed"] as Array).append("移動試煉")
 	# 嚴格版：只看會互動的東西，不把上下兩層的地形當成另一種玩法。

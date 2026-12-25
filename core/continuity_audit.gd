@@ -108,6 +108,10 @@ static func flag_table(scenes: Dictionary, death_tables: Dictionary, text_files:
 		if path.contains("/collector_round/"):
 			for flag in CollectorRound.flags(path):
 				_add(table, flag, "writes", "%s 收完的攤子" % path)
+		if path.contains("/encounters/"):
+			var delivered := str(HaulEncounter.read(path).get("delivered", ""))
+			if not delivered.is_empty():
+				_add(table, delivered, "writes", "%s 送到門口" % path)
 		if path.ends_with(".json"):
 			_add_chapter_rules(table, path, text)
 			if text.contains("\"walk_along\""):
