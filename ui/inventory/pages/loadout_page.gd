@@ -18,6 +18,9 @@ const LIST_STEP := 32.0
 const DETAIL_AT := Vector2(LEFT, 236)
 const DETAIL_WIDTH := 330.0
 const LINE_GAP := 9.0
+## 端點在手臂上的線，以及它們淡掉要多久。
+const ON_ARMS: Array[StringName] = [GUN, &"left_arm", &"right_hand"]
+const ARM_LINE_FADE := 0.18
 ## 名字在鏡頭走到這裡之後才淡入。
 const TEXT_FROM := 0.55
 
@@ -31,6 +34,8 @@ var at_shop := false
 var _stage: LoadoutStage
 var _lines := LoadoutLines.new()
 var _hidden_lines := LoadoutLines.new()
+## 牽到手和手臂的線現在多濃：她自己伸懶腰、撥頭髮時淡掉，手放下再回來，不跟著手飛過身體。
+var _arm_lines := 1.0
 var _spots: Dictionary[StringName, LoadoutLabel] = {}
 var _slots: Dictionary[StringName, LoadoutLabel] = {}
 var _spot: StringName = GUN
@@ -720,7 +725,7 @@ func legend_override() -> String:
 # 每格：名字淡入淡出、連線跟著實物
 # ---------------------------------------------------------------------------
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if _stage == null or _weapon == null:
 		return
 	var shown := clampf((_stage.arrival() - TEXT_FROM) / (1.0 - TEXT_FROM), 0.0, 1.0)
@@ -736,6 +741,7 @@ func _process(_delta: float) -> void:
 	_lines.modulate.a = shown
 	_hidden_lines.modulate.a = shown
 	if layer == Layer.CARRIED:
+		_arm_lines = move_toward(_arm_lines, 0.0 if _stage.portrait().fidget() != &"" else 1.0, delta / ARM_LINE_FADE)
 		for id in _spots:
 			if _spots[id].visible:
 				_line_to_body(id)
@@ -756,7 +762,8 @@ func _line_to_body(id: StringName) -> void:
 	var elbow := float(spot.get("elbow", 214.0))
 	var hidden := _stage.is_hand_hidden() if id == GUN else _stage.is_hidden(id)
 	(_lines if hidden else _hidden_lines).hide_line(id)
-	(_hidden_lines if hidden else _lines).put(id, PackedVector2Array([from, Vector2(elbow, from.y), Vector2(elbow, to.y), to]), id == _spot)
+	(_hidden_lines if hidden else _lines).put(id, PackedVector2Array([from, Vector2(elbow, from.y), Vector2(elbow, to.y), to]), id == _spot,
+			_arm_lines if id in ON_ARMS else 1.0 - _stage.looking_up())
 
 
 ## 名字放在自己那一塊的上面或下面；同一排靠太近就往右讓。

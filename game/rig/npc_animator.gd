@@ -469,6 +469,11 @@ func posture_ready(target: StringName) -> bool:
 	return _use_npc and _pose_now == target and _trans_t < 0.0
 
 
+## 正在做的手勢或小動作；沒有就是空的。
+func current_gesture() -> StringName:
+	return _life.current_gesture() if _life != null else &""
+
+
 ## 讓這個 NPC 做一個指定的手勢或小動作（art/rigs/npc_animations.json 的 gestures）；還沒開始動畫、手勢不存在或姿勢不允許時回傳 false。
 func play_gesture(gesture_name: StringName, hold_until_release := false) -> bool:
 	if _life == null:

@@ -176,15 +176,22 @@ func _test_gestures() -> void:
 		page._stage.look_at_body(StringName(slot))
 		await frames(2)
 		check(life.current_gesture() == StringName(str(body[slot]["gesture"])), "選到%s時做給玩家看（%s）" % [slot, life.current_gesture()])
+	var worn := page._stage.body_point(&"coat")
+	page._stage.portrait().set_health_ratio(0.4)
+	check(not page._stage.portrait().wears_coat() and page._stage.body_point(&"coat").x < worn.x - 5.0, "外套掉了，那條線改點在身上，不浮在空中")
+	page._stage.portrait().set_health_ratio(1.0)
 	page._stage.look_at_body(&"")
 	await runner.get_tree().create_timer(0.3, true).timeout
 	check(page._stage.portrait().play_gesture(&"stretch"), "自己伸懶腰")
-	await frames(6)
+	await runner.get_tree().create_timer(0.5, true).timeout
+	check(page._stage.looking_up() > 0.5 and page._arm_lines == 0.0, "手舉過頭時鏡頭跟著往上，牽到手上的線淡掉")
 	Input.action_press(&"ui_right")
 	await frames(2)
 	Input.action_release(&"ui_right")
 	await runner.get_tree().create_timer(0.3, true).timeout
 	check(life.current_gesture() == &"", "一操作就把手放下")
+	await runner.get_tree().create_timer(0.6, true).timeout
+	check(page._stage.looking_up() < 0.2 and page._arm_lines == 1.0, "鏡頭和線都回來了")
 	page._weapon = load(SHOTGUN) as WeaponData
 	for part in PartCatalog.all():
 		if part.owner == &"spread" and part.slot != &"action" and not part.stock:

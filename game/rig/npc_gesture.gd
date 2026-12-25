@@ -7,7 +7,8 @@ extends RefCounted
 ##   time：{wind, prep, stroke, hold: [最短, 最長], retract}（秒）；drag：{骨頭: 延遲秒數}（舉起時的先後）；
 ##   drag_out：{骨頭: 延遲秒數}（放下時的先後，沒寫就用 drag；例如舉手時手肘先彎、肩後抬，放下時肩先落、手肘後伸）；
 ##   sag：停留期間慢慢加上的增量（手舉久了肩膀垂下、手肘多彎一點維持手的位置，停留不是凍住），收回時一起淡掉；
-##   wiggle：停留時疊上的小幅搓動 [{bone, amp, period, phase}]（揉眼、抓頭、搓手；肩與肘反相＝手在原處來回搓）；postures：可以在哪些姿勢用（預設只有站）。
+##   wiggle：停留時疊上的小幅搓動 [{bone, amp, period, phase}]（揉眼、抓頭、搓手；肩與肘反相＝手在原處來回搓）；postures：可以在哪些姿勢用（預設只有站）；
+##   touches：手要碰到自己（撥頭髮、抱頭），幅度固定，不隨個性與亂數縮放，否則會搆不到。
 ## 播放速度（speed）與幅度（expanse）是角色自己的資料（個性：快慢、動作大小）。資料缺漏時用安全預設，不會報錯中斷。
 
 const DEFAULT_TIME := {"wind": 0.08, "prep": 0.24, "stroke": 0.14, "hold": [0.15, 0.4], "retract": 0.42}

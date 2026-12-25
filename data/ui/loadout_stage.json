@@ -1,5 +1,6 @@
 {
-	"_doc": "三層選單的舞台（NE-639、NE-665，design/29-builds/DESIGN.md）。weapons：每把武器的大圖（art/items/menu/<外觀>.png）沿哪些接縫拆開，rects 是大圖像素的 [左, 上, 右, 下]，slide 是拆開時往哪裡滑，at 是連線的端點（某個零件的形狀不一樣時寫在 part_at），side 是名字在上面還是下面。body：身上每個位置的名字放哪一邊、多高，連線端點掛在哪根骨頭（at 是骨頭座標），選到時面向哪邊、做什麼動作，靠近看時放在畫面哪裡（close_x）；behind 是一直被身體擋住的位置，連線從後面過。",
+	"_doc": "三層選單的舞台（NE-639、NE-665，design/29-builds/DESIGN.md）。weapons：每把武器的大圖（art/items/menu/<外觀>.png）沿哪些接縫拆開，rects 是大圖像素的 [左, 上, 右, 下]，slide 是拆開時往哪裡滑，at 是連線的端點（某個零件的形狀不一樣時寫在 part_at），side 是名字在上面還是下面。body：身上每個位置的名字放哪一邊、多高，連線端點掛在哪根骨頭（at 是骨頭座標；at_bare 是外套掉了以後改點的地方）。look_up：她做這個小動作時鏡頭往上帶多少，手舉過頭才不會被畫面切掉，選到時面向哪邊、做什麼動作，靠近看時放在畫面哪裡（close_x）；behind 是一直被身體擋住的位置，連線從後面過。",
+	"look_up": {"stretch": 84},
 	"weapons": {
 		"shotgun": {
 			"stock": {"rects": [[0, 0, 392, 196], [0, 196, 345, 500]], "slide": [-95, 0], "at": [60, 388], "part_at": {"spread_sawn": [322, 212]}, "side": "bottom"},
@@ -73,7 +74,7 @@
 		"back": {"side": "left", "y": 40, "elbow": 222, "bone": "hip", "at": [-1.6, -5.5], "facing": 1, "gesture": "show_back", "behind": true},
 		"left_arm": {"side": "left", "y": 108, "elbow": 214, "bone": "arm_back_lower", "at": [0, 1.5], "facing": -1, "gesture": "show_arm", "close_x": 280},
 		"eyes": {"side": "right", "y": 40, "elbow": 416, "bone": "head", "at": [3.4, -4.4], "facing": 1, "gesture": "hair_sweep"},
-		"coat": {"side": "right", "y": 108, "elbow": 404, "bone": "chest", "at": [5.5, -2.5], "facing": 1, "gesture": "show_body", "close_x": 375},
+		"coat": {"side": "right", "y": 108, "elbow": 404, "bone": "chest", "at": [5.5, -2.5], "at_bare": [2.7, -2.5], "facing": 1, "gesture": "show_body", "close_x": 375},
 		"right_hand": {"side": "right", "y": 176, "elbow": 404, "bone": "arm_front_lower", "at": [0, 3], "facing": 1, "gesture": "show_arm", "close_x": 342},
 		"legs": {"side": "right", "y": 244, "elbow": 392, "bone": "leg_front_upper", "at": [0, 8], "facing": 1, "gesture": "show_leg", "close_x": 305}
 	}

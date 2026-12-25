@@ -133,6 +133,11 @@ func play_gesture(gesture_name: StringName) -> bool:
 	return _rig != null and _rig.animator is NpcAnimator and (_rig.animator as NpcAnimator).play_gesture(gesture_name)
 
 
+## 正在做自己的哪個小動作（伸懶腰、撥頭髮…）；沒有在做、或做的是給玩家看的那種，就是空的。
+func fidget() -> StringName:
+	return (_rig.animator as NpcAnimator).current_gesture() if _rig != null and _input.npc_fidget and _rig.animator is NpcAnimator else &""
+
+
 ## 做一個小動作並停在那裡，直到換下一個（空的＝放開）。找不到的動作就不做，她只是轉過去。
 func hold_gesture(gesture_name: StringName) -> void:
 	if _rig == null or not _rig.animator is NpcAnimator:
@@ -142,6 +147,11 @@ func hold_gesture(gesture_name: StringName) -> void:
 	_input.npc_fidget = gesture_name == &""
 	if gesture_name != &"" and not Settings.get_reduce_ui_motion():
 		animator.play_gesture(gesture_name, true)
+
+
+## 外套還在身上（受傷會掉）；連到外套的線要換地方點。
+func wears_coat() -> bool:
+	return _rig == null or _rig.wears_everything()
 
 
 ## 骨架是否建立成功（找不到角色時是 false，立繪留白）。

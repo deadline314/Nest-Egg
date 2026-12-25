@@ -7,6 +7,10 @@ extends Control
 const DATA := "res://data/ui/loadout_stage.json"
 const MOVE := 0.34
 const FADE := 0.14
+## 鏡頭跟著舉高的手往上帶、再回來的快慢；帶到 LOOK_UP_FULL（邏輯像素）時跟著身體的線全淡掉。
+const LOOK_UP_SPEED := 3.0
+const LOOK_BACK_SPEED := 6.0
+const LOOK_UP_FULL := 24.0
 const MID := Vector2(320, 180)
 ## 第一層：凜的腳底在哪、骨架一單位多大（身高約 1.45 個畫面）、武器放在哪。
 const FEET := Vector2(300, 530)
@@ -60,6 +64,7 @@ var _from := View.new()
 var _to := View.new()
 var _now := View.new()
 var _done := 1.0
+var _look_up := 0.0
 var _body_rim := ShaderMaterial.new()
 var _figure_alpha := 1.0
 var _gun_alpha := 1.0
@@ -135,6 +140,11 @@ func close_body(slot: StringName, at_once := false) -> void:
 	_go(Shot.CLOSE, View.new(_now.transform().affine_inverse() * body_point(slot), Vector2(x, CLOSE_BODY_AT.y), CLOSE_BODY), at_once)
 
 
+## 她把手舉過頭時鏡頭往上帶了多少（0～1）；跟著身體的線這時候淡掉。
+func looking_up() -> float:
+	return clampf(_look_up / LOOK_UP_FULL, 0.0, 1.0)
+
+
 ## 看向身上的一個位置：需要時轉過來，做那個位置的小動作。空的＝回到平常。
 func look_at_body(slot: StringName) -> void:
 	var spot: Dictionary = data().get("body", {}).get(String(slot), {})
@@ -146,7 +156,8 @@ func body_point(slot: StringName) -> Vector2:
 	var spot: Dictionary = data().get("body", {}).get(String(slot), {})
 	if spot.is_empty():
 		return MID
-	return _portrait.position + _portrait.bone_point(_bone(str(spot["bone"])), Vector2(spot["at"][0], spot["at"][1]))
+	var at: Array = spot["at"] if _portrait.wears_coat() else spot.get("at_bare", spot["at"])
+	return _portrait.position + _portrait.bone_point(_bone(str(spot["bone"])), Vector2(at[0], at[1]))
 
 
 ## 拿槍的右手。
@@ -201,6 +212,8 @@ func _go(to_shot: Shot, view: View, at_once: bool) -> void:
 
 func _process(delta: float) -> void:
 	_done = minf(1.0, _done + delta / MOVE)
+	var lift := float(data().get("look_up", {}).get(String(_portrait.fidget()), 0.0)) if shot == Shot.WHOLE else 0.0
+	_look_up += (lift - _look_up) * (1.0 - exp(-delta * (LOOK_UP_SPEED if lift > 0.0 else LOOK_BACK_SPEED)))
 	_apply()
 
 
@@ -222,7 +235,7 @@ func _apply() -> void:
 	_world.modulate.a = _gun_alpha
 	_portrait.modulate.a = _figure_alpha
 	_portrait.visible = _figure_alpha > 0.0
-	var feet := camera * FEET
+	var feet := camera * FEET + Vector2(0.0, _look_up)
 	_portrait.position.x = clampf((camera * Vector2(FEET.x, 200.0)).x - PORTRAIT.x * 0.5 + PORTRAIT_AHEAD * _portrait.facing, 0.0, MID.x * 2.0 - PORTRAIT.x)
 	if _portrait.is_node_ready():
 		_portrait.frame(feet - _portrait.position, BODY_UNIT * _now.zoom, _now.angle)

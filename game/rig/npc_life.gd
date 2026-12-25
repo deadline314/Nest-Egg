@@ -337,7 +337,8 @@ func _play(player: NpcGesture, section: String, posture: StringName, carry: Dict
 	var expanse := float(cfg.get("expanse", 1.0)) if typeof(cfg.get("expanse", 1.0)) in [TYPE_INT, TYPE_FLOAT] else 1.0
 	if _close:
 		expanse *= CLOSE_EXPANSE
-	player.start(chosen, _gesture_def(chosen), _rng, _speed(section), expanse * _rng.randf_range(0.8, 1.1), carry, player.velocity() if not carry.is_empty() else {})
+	var size := 1.0 if bool(_gesture_def(chosen).get("touches", false)) else expanse * _rng.randf_range(0.8, 1.1)
+	player.start(chosen, _gesture_def(chosen), _rng, _speed(section), size, carry, player.velocity() if not carry.is_empty() else {})
 	return true
 
 
