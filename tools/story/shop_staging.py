@@ -261,7 +261,7 @@ EYE_LEVEL = (24.0, -92.0)              # 老K把紙拿到燈下看的位置（�
 K_POCKET = (10.0, -70.0)
 # 換電池：凜坐在櫃台後面的凳子上，老K站在旁邊修她的鞋子。櫃台擋住她沒穿鞋的腳。
 SHOT_BENCH = standing_shot(SHOP_FLOOR, 232, 1.5)
-RIN_SEAT_X, K_FIX_X, SEAT_SAG = 252.0, 190.0, 0.339
+RIN_SEAT_X, K_FIX_X, SEAT_SAG = 252.0, 190.0, 0.316
 BOOT_AT, BOLT_AT = (24.0, -84.0), (19.5, -72.0)   # 拿鞋筒的手、轉鞋底的手（相對老K站的地方）
 
 

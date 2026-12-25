@@ -35,7 +35,7 @@ COUNTER_X0, COUNTER_X1 = paint_point(564, 0)[0], paint_point(923, 0)[0]
 WINDOW_X = 350.0
 WINDOW_SCALE = ACTOR_SCALE * 38.4 / 308
 CLERK_X = 399.0
-CLERK_SAG = 0.421  # NE-530：臀部量到辦公椅座面上（seat_contact_scan --solve）
+CLERK_SAG = 0.384  # NE-530：臀部量到辦公椅座面上（seat_contact_scan --solve）
 # 辦公室地板比街面高一階，職員坐著時櫃台在胸口（原本的櫃台離地板 54，這張畫的櫃台離街面 84）；
 # 墊高的地板和椅腳都在櫃台下的牆後面。
 OFFICE_FLOOR = round(COUNTER_Y + 54.0, 1)

@@ -808,7 +808,7 @@
      "facing": 1,
      "scale": 2.0,
      "weapon": "",
-     "seat_sag": 0.531,
+     "seat_sag": 0.528,
      "layer": 1,
      "hands_still": true,
      "pose": "sit",
@@ -2287,7 +2287,7 @@
      "facing": 1,
      "scale": 2.6,
      "weapon": "",
-     "seat_sag": 0.53,
+     "seat_sag": 0.524,
      "layer": 1,
      "hands_still": true,
      "expression": "gentle"

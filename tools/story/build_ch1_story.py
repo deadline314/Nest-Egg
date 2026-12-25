@@ -619,7 +619,7 @@ def build():
         # 凜坐在檢查台上，腳不著地：以她的腳底限制鏡頭，頭與馬尾留在 21:9 遮幅內（ST-22）。
         stage(st, 316, 205, 1.4, 1.0, feet=sit_y(st, 'rin', 196)),
         # NE-530：坐深 0.58 讓臀部剛好落在檢查台座面 y=194（seat_contact_scan --solve 量測）。
-        actor('rin', 'rin', 316, sit_y(st, 'rin', 196), 1, scale=actor_scale(st, 'rin'), pose='sit', speaker='rin', seat_sag=0.58,
+        actor('rin', 'rin', 316, sit_y(st, 'rin', 196), 1, scale=actor_scale(st, 'rin'), pose='sit', speaker='rin', seat_sag=0.578,
               pose_reason='復原後坐在檢查台邊緣醒來。', pose_support='診間檢查台座面：舞台 x=316、y=196；腳底由 sit_y 量測。'),
         fx('flash', 0.6),
         wait(1.2),

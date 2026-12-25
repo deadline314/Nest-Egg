@@ -467,7 +467,7 @@ STAGED_TALKS = {
         "cast": (("egret", "egret", 541, -1), ("rin", "rin", 458, 1)),
         "scenes": ("ch1_t_egret_1", "ch1_t_egret_sunday_prompt", "ch1_t_egret_sunday"),
         "seated": {"actor": "egret", "from": ("ch1_t_egret_1", "ch1_t_egret_sunday_prompt", "ch1_t_egret_sunday"),
-                   "x": 541, "seat_y": 203, "feet_y": 232, "seat_sag": 0.544,  # seat_contact_scan --solve
+                   "x": 541, "seat_y": 203, "feet_y": 232, "seat_sag": 0.536,  # seat_contact_scan --solve
                    "reason": "鷺在屋頂等凜，坐在水塔邊的電箱上。",
                    "support": "屋頂電箱頂面：舞台 x=520～562、y=203（舞台 furniture 的 roof_utility_box）；腳踩在電箱前的碎石地面 y=232。"},
     },
@@ -477,9 +477,9 @@ STAGED_TALKS = {
         # NE-500：凜坐在吧台凳上（劇本 C1-12「凜走進來，坐下」），阿梨站在吧台邊、面向她；湯碗、湯鍋與杯子都在兩人之間的檯面上。
         "cast": (("ali", "ali", 316, -1), ("rin", "rin", 247, 1)),
         "scenes": LOUNGE_SCENES,
-        # 吧台凳比椅子高：腳踩在凳子底座那一層的地面（y=251），臀部落在座面上（坐深由 seat_contact_scan --solve 量）。
-        "seated": {"from": LOUNGE_SCENES, "x": 247, "seat_y": 203, "feet_y": 251,
-                   "seat_sag": 0.234,  # seat_contact_scan --solve（腳踩 y=251）
+        # 吧台凳比椅子高：腳踩在凳子底座那一層的地面（y=249），臀部落在座面上（坐深由 seat_contact_scan --solve 量）。
+        "seated": {"from": LOUNGE_SCENES, "x": 247, "seat_y": 203, "feet_y": 249,
+                   "seat_sag": 0.224,  # seat_contact_scan --solve（腳踩 y=249）
                    "reason": "深夜在阿梨的店裡歇腳，坐在吧台凳上和她說話。",
                    "support": "復原館第四張吧台凳座面：舞台 x=232～257、y=203（舞台 furniture 的 bar_stool_4）；腳踩在凳子底座那一層的地面。"},
     },
@@ -501,7 +501,7 @@ STAGED_TALKS = {
         },
         # Same measured bench and table geometry as the stage builder.
         "seated": {"from": ("ch1_t_supper_stay_meal", "ch1_t_supper_stay_address"), "x": meal_staging.RIN_X, "seat_y": meal_staging.SEAT_Y,
-                   "seat_sag": 0.634,  # NE-530：臀部落在長凳座面上（seat_contact_scan --solve 量測）
+                   "seat_sag": 0.642,  # NE-530：臀部落在長凳座面上（seat_contact_scan --solve 量測）
                    "reason": "留下來吃阿梨請的麵，坐在攤前的長凳上。",
                    "support": f"麵攤長凳座面：舞台 x={meal_staging.BENCH_X}～{meal_staging.BENCH_X + meal_staging.BENCH_WIDTH}、y={meal_staging.SEAT_Y}（舞台 furniture 的 stool）；腳底由 sit_y 量測。"},
     },

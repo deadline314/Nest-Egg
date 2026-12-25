@@ -83,7 +83,7 @@ const DEFAULT_MOTION := {
 			"follow_hz": 0.0, "follow_damp": 0.0, "follow_gain": 0.0, "head_follow": 0.0},
 	"inertia": {"gain": 0.0, "ref_accel": 1600.0, "stiffness": 90.0, "damping": 11.0, "max": 0.3},
 	## squat：沒有單膝跪時（空手、近戰）的雙腳蹲姿另外指定的值，沒寫的沿用 crouch 自己的：
-	##   {"chest": 上身前傾, "hip_drop": 骨盆下降, "legs": [四個角度], "arms": [前上臂, 前前臂, 後上臂, 後前臂]（空手時手臂放在膝上的角度）}。
+	##   {"hip": 骨盆前傾, "chest": 上身前傾, "hip_drop": 骨盆下降, "legs": [四個角度], "arms": [前上臂, 前前臂, 後上臂, 後前臂, 前手, 後手]（空手時前臂靠在膝上的角度；後兩個是手從前臂末端往下垂多少，可以不寫）}。
 	"crouch": {"hip_drop": 8.0, "hip": 0.0, "chest": 0.18, "legs": [-1.25, 2.05, -0.55, 1.85], "feet": [], "kneel": {}, "squat": {}, "walk": {}},
 	# 空手時手臂怎麼垂、怎麼擺：hang＝[前上臂, 前前臂, 後上臂, 後前臂]（弧度；負的往前）。前手垂在身側、後手略往前，
 	# 兩隻手臂的角度不能一樣，否則站著時會並排在同一側，看起來像一邊長了兩隻手。swing＝滿速時上臂前後擺的幅度，停下來就不擺。
@@ -112,6 +112,9 @@ const DEFAULT_MOTION := {
 ## 空著的手：手的貼圖是五指朝 +X 畫的（握槍時沿瞄準方向），手臂自然垂著時必須轉 90 度才會順著前臂；
 ## 不轉的話手腕會折成直角（看起來像手腕錯位）。稍微小於 90 度，手腕保持一點自然的彎。
 const HAND_FOLLOWS_FOREARM := 1.4
+## 蹲、跪的專屬零件是照這四根骨頭的角度畫的；差超過這麼多弧度，膝蓋的接縫就看得出來。
+const LEG_BONES: Array[StringName] = [&"leg_front_upper", &"leg_front_lower", &"leg_back_upper", &"leg_back_lower"]
+const DRAWN_LEG_SLACK := 0.15
 ## 後手握近戰武器的桿子時，最遠伸到手臂長度的幾成（再遠就不握，免得手肘打直或搆不到）。
 const SECOND_HAND_REACH := 0.96
 ## 槍口上揚回到準星的快慢（每秒的衰減率；約 0.1 秒回來一大半）。
@@ -281,7 +284,7 @@ var _back_foot_width := 1.0  ## 後腳的鞋現在畫多長（1＝原樣）
 var _idle_pin_w := 0.0
 var _steps_in := false  ## 動作資料 idle.step_in：停步時兩腳輪流踏到站姿（NE-627）
 var _kneel_w := 0.0
-var _kneel_parts := false  # 跪姿的專屬零件（前大腿用坐姿畫的那一塊）有沒有換上
+var _low_parts: StringName = &""  # 跪（kneel）或空手蹲（crouch）的專屬零件現在換上哪一組
 var _squat_support := 0.0
 ## 空手雙腳蹲時手臂放在膝上的角度（crouch.squat.arms，四個數字；空＝不改）與混合後的結果（重複使用，不每格配置）。
 var _squat_arms: Array = []
@@ -700,6 +703,7 @@ func update(delta: float, input: RigInput) -> void:
 	if not _dash_sole.is_empty():
 		_support_floor_contact(delta, input)
 	_stand_on_slope(delta, input)
+	_show_low_parts()
 	_later = 0
 	_drape_hems()
 	if not input.dead:
@@ -916,6 +920,7 @@ func _body_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -> 
 		if not input.crouch_uses_kneel and not squat.is_empty():
 			# 雙腳蹲（空手、近戰）：上身往前壓在腳掌上方，骨盆再低一點，不是直挺挺地半蹲。
 			pose[&"chest"] = _finite_or(squat.get("chest"), pose[&"chest"])
+			pose[&"hip"] = _finite_or(squat.get("hip"), pose[&"hip"])
 			pose[&"_hip_y"] = _finite_or(squat.get("hip_drop"), pose[&"_hip_y"])
 			var squat_legs: Variant = squat.get("legs")
 			if squat_legs is Array and (squat_legs as Array).size() >= 4:
@@ -1565,6 +1570,31 @@ func _remember_feet_base() -> void:
 		_feet_base[i * 3 + 2] = leg.tip.rotation
 
 
+## 有跪、蹲專屬零件的外觀，快到底才換上、剛要起身就換回（時間點是那一組的 switch）；只收回自己換上的那一組，不動別人選的（過場的坐姿）。
+## 那一組的膝蓋是照固定的彎法畫的：出招、踏步讓腿彎得不一樣時換回平常會彎的腿，才不會在膝蓋裂開。
+func _show_low_parts() -> void:
+	var wanted: StringName = &""
+	if _kneel_w > 0.0 and _wears_low(&"kneel", _kneel_w):
+		wanted = &"kneel"
+	elif _squat_support > 0.0 and _wears_low(&"crouch", _squat_support):
+		wanted = &"crouch"
+	if wanted == _low_parts:
+		return
+	if wanted != &"" or _rig.active_pose_parts() == _low_parts:
+		_rig.set_pose_parts(wanted)
+	_low_parts = wanted
+
+
+func _wears_low(posture: StringName, weight: float) -> bool:
+	if not _rig.has_pose_parts(posture) or weight < _rig.pose_parts_switch(posture):
+		return false
+	var drawn := _rig.pose_parts_legs(posture)
+	for i in drawn.size():
+		if absf(angle_difference(_rig.bone(LEG_BONES[i]).rotation, drawn[i])) > DRAWN_LEG_SLACK:
+			return false
+	return true
+
+
 ## 單膝跪（動作資料 crouch.kneel 有內容時，蹲下就用它）：後膝著地、後腳腳尖點地，前腳掌用 IK 平放在地上。
 ## 骨盆高度由後大腿的角度與膝蓋半徑算出來，不是手調的 hip_drop，所以腿長不同的骨架用同一份資料也不會懸空或陷進地面。
 ## kneel：{"back_thigh": 後大腿相對直立的角度, "back_shin": 後小腿相對大腿, "back_foot": 後腳相對小腿（都是弧度，正的往後折）,
@@ -1574,13 +1604,6 @@ func _kneel(delta: float, input: RigInput) -> void:
 	var kneel: Dictionary = (_motion["crouch"] as Dictionary).get("kneel", {})
 	var want := 1.0 if input.crouching and input.crouch_uses_kneel and not _gait_on and input.on_floor and not input.dead and not kneel.is_empty() else 0.0
 	_kneel_w = move_toward(_kneel_w, want, _kneel_speed() * delta)
-	# 有跪姿專屬零件的外觀，跪下過半時換上、起身過半時換回；只收回自己換上的那一組，不動別人選的（過場的坐姿）。
-	if (_kneel_w >= 0.5) != _kneel_parts:
-		_kneel_parts = not _kneel_parts
-		if _kneel_parts and _rig.has_pose_parts(&"kneel"):
-			_rig.set_pose_parts(&"kneel")
-		elif _rig.active_pose_parts() == &"kneel":
-			_rig.set_pose_parts(&"")
 	if _kneel_w <= 0.001 or kneel.is_empty():
 		return
 	var bones: Array[StringName] = [&"leg_back_upper", &"leg_back_lower", &"foot_back", &"leg_front_upper", &"leg_front_lower", &"foot_front"]
@@ -2452,7 +2475,7 @@ func _solve_arms(input: RigInput, aim_angle: float) -> void:
 			var hang := _arm_hang()
 			_set_rotation(&"arm_front_upper", hang[0] + sin(_arm_phase()) * _arm_swing(input))
 			_set_rotation(&"arm_front_lower", hang[1] - _arm_run_bend(input))
-			_set_rotation(&"hand_front", HAND_FOLLOWS_FOREARM)
+			_set_rotation(&"hand_front", HAND_FOLLOWS_FOREARM + _squat_hand_droop(4))
 	else:
 		if firearm_weight > 0.0 and not _guard_firearm_stow.is_empty():
 			var pelvis: Vector2 = _global_pos.get(&"hip", anchor_point)
@@ -2539,7 +2562,7 @@ func _hang_far_arm(input: RigInput) -> void:
 		far_hang.x = -asin(clampf(far_forward / far_reach, -0.6, 0.6)) - FAR_ARM_ELBOW * 0.5 - float(_global_angle.get(_rig.parent_of(&"arm_back_upper"), 0.0))
 	_set_rotation(&"arm_back_upper", far_hang.x + far_swing)
 	_set_rotation(&"arm_back_lower", far_hang.y - _arm_run_bend(input))
-	_set_rotation(&"hand_back", HAND_FOLLOWS_FOREARM)
+	_set_rotation(&"hand_back", HAND_FOLLOWS_FOREARM + _squat_hand_droop(5))
 
 
 ## 槍口往下時兩隻手肘都留在身邊：先沿著槍的方向往前伸（最多 room，彈道不變），還不夠才把槍移到身體前面，槍口角度不動。
@@ -2999,24 +3022,29 @@ func _squat_arm_weight() -> float:
 	return smoothstep(0.0, 1.0, _squat_support) if _squat_arms.size() >= 4 else 0.0
 
 
+## 空手蹲時手腕放鬆、手往下垂的角度；4 是前手、5 是後手，沒寫就順著前臂。
+func _squat_hand_droop(index: int) -> float:
+	return float(_squat_arms[index]) * _squat_arm_weight() if _squat_arms.size() > index else 0.0
+
+
 static func _finite_or(value: Variant, fallback: Variant) -> float:
 	if (value is float or value is int) and is_finite(float(value)):
 		return float(value)
 	return float(fallback)
 
 
-## crouch.squat.arms：四個有限的角度才採用；格式不對時記錄是哪個角色並沿用原本的垂放。
+## crouch.squat.arms：四個或六個有限的角度才採用；格式不對時記錄是哪個角色並沿用原本的垂放。
 static func _read_squat_arms(squat: Variant, skin_id: String) -> Array:
 	if not squat is Dictionary or not (squat as Dictionary).has("arms"):
 		return []
 	var arms: Variant = (squat as Dictionary)["arms"]
-	var valid: bool = arms is Array and (arms as Array).size() == 4
+	var valid: bool = arms is Array and (arms as Array).size() in [4, 6]
 	if valid:
 		for value: Variant in arms:
 			valid = valid and (value is float or value is int) and is_finite(float(value))
 	if not valid:
 		RigLibrary.report_once("motion.crouch.squat.arms:" + skin_id,
-				"[HumanoidAnimator] art/motion/%s.json: crouch.squat.arms 要是四個有限的角度；蹲下時手臂沿用原本的垂放。" % skin_id)
+				"[HumanoidAnimator] art/motion/%s.json: crouch.squat.arms 要是四個或六個有限的角度；蹲下時手臂沿用原本的垂放。" % skin_id)
 		return []
 	return arms
 

@@ -204,7 +204,7 @@ def _cuff_steps() -> tuple:
         stage(STAGE_ID, SHOT_CUFF["x"], SHOT_CUFF["y"], zoom=SHOT_CUFF["zoom"], fade_in=0.0, feet=FEET),
         dict(do="prop_visible", id=STOOL_FRONT, visible=False), dict(do="prop_visible", id=STOOL, visible=True),
         *_changed(),
-        _k(K_SEAT, -1, kind=OLD_K_DRY, pose="sit", seat_sag=0.328, pose_reason="換好衣服，坐在扶手下的凳子上。", pose_support="坐在凳子座面上，兩腳踩著地磚。"),
+        _k(K_SEAT, -1, kind=OLD_K_DRY, pose="sit", seat_sag=0.334, pose_reason="換好衣服，坐在扶手下的凳子上。", pose_support="坐在凳子座面上，兩腳踩著地磚。"),
         _rin(RIN_CUFF, 1),
         _reach("k", WRIST, 0.0, angle=3.0), _reach("k", K_KNEE, 0.0, hand="back", angle=2.4),
         cuff([70, 186], 0.0),

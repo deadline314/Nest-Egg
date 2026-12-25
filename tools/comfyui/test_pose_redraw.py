@@ -12,7 +12,7 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).parent))
-from pose_redraw import cut, load, marked, premultiplied  # noqa: E402
+from pose_redraw import cut, load, marked, premultiplied, torn  # noqa: E402
 
 
 def main() -> None:
@@ -51,6 +51,13 @@ def main() -> None:
             assert "thigh" in str(error)
         else:
             raise AssertionError("a piece that misses its joint must be refused")
+        whole = np.full((60, 20, 4), (60, 45, 54, 255), np.float32)
+        ripped = whole.copy()
+        ripped[20:40, 6:14, :3] = (240, 170, 140)
+        piece = np.zeros((80, 40, 4), np.float32)
+        piece[5:75, 5:35] = (50, 40, 46, 255)
+        made = torn(piece, np.array([20.0, 14.0]), whole, ripped, np.array([10.0, 4.0]))
+        assert made[40, 20, 0] > 235 and made[10, 20, 0] == 50 and (made[..., 3] == piece[..., 3]).all(), "the tears belong at the same place on the bone"
         emptied = marked(drawing, [{"clear": [[0, 0], [160, 0], [160, 50], [0, 50]]}])
         assert emptied[45, 80, 3] == 0 and emptied[70, 80, 3] == 255
     print("test_pose_redraw: ok")

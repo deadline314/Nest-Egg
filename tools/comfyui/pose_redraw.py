@@ -29,6 +29,7 @@ full round knee on both halves, so the joint stays closed while the pose is take
   "pieces": {slot: {"outline": [[x, y], ...], "z": 3}}
        "under": outline         hidden area that continues the piece below its neighbour, in the colour of its own nearest pixel
        "erase": outline         no drawing: the standing texture (texture pixels) without this area
+       "torn": slot             the damaged layer under this piece: gets the same shape, with the tears of its standing texture on it
        "same": true             the standing texture as it is, only the "tints" or "z" of this pose
   "standing": true              the pieces become the standing textures themselves instead of a set for one pose (they bend at the knee as before).
                                 `base` needs no dump then: near thigh and shin upright, 1:1 with their textures, hip joint near (200, 110). Run it before
@@ -43,6 +44,7 @@ full round knee on both halves, so the joint stays closed while the pose is take
 """
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -221,6 +223,25 @@ def picture(folder: Path, config: dict) -> np.ndarray:
     return premultiplied(image)
 
 
+def torn(made: np.ndarray, pivot: np.ndarray, whole: np.ndarray, damaged: np.ndarray, standing_pivot: np.ndarray) -> np.ndarray:
+    """The new piece with the tears of the damaged standing texture (where it differs from the whole one) at the same place on the bone."""
+    holes = (np.abs(damaged - whole).max(axis=2) > 60).astype(np.uint8)
+    holes = cv2.dilate(cv2.morphologyEx(holes, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)), np.ones((7, 7), np.uint8)).astype(np.float32)
+    layer = np.dstack([damaged * holes[..., None], holes])
+    move = np.array([[1, 0, pivot[0] - standing_pivot[0]], [0, 1, pivot[1] - standing_pivot[1]]], float)
+    layer = np.dstack([cv2.warpAffine(part, move, made.shape[1::-1]) for part in (layer[..., :4], layer[..., 4])])
+    inside = ndimage.distance_transform_edt(made[..., 3] > 200)
+    weight = cv2.GaussianBlur(layer[..., 4], (0, 0), 1.2) * np.clip((inside - 2) / 2, 0, 1) * (layer[..., 3] > 250)
+    return made * (1 - weight[..., None]) + np.dstack([layer[..., :3], np.full(inside.shape, 255.0)]) * weight[..., None]
+
+
+def leg_angles(bones: dict) -> list[float]:
+    """The turn of [near thigh, near shin, far thigh, far shin] against the bone above: the knees are drawn bent this way."""
+    turn = {name: math.atan2(rows[1][0], rows[0][0]) for name, rows in bones.items()}
+    return [round((turn[f"leg_{side}_{part}"] - turn[over.format(side)] + math.pi) % math.tau - math.pi, 3)
+            for side in ("front", "back") for part, over in (("upper", "hip"), ("lower", "leg_{}_upper"))]
+
+
 def cut(folder: Path, config: dict, character_dir: Path, character: dict) -> None:
     pose, parts = folder.name, {part["name"]: part for part in character["parts"]}
     standing_pose = config.get("standing", False)
@@ -280,7 +301,22 @@ def cut(folder: Path, config: dict, character_dir: Path, character: dict) -> Non
             Image.fromarray(marked(straight(made), piece.get("lines", []))).save(character_dir / f"parts/{name}.png")
             texture = {**(standing if standing_pose else {}), "file": f"parts/{name}.png", "size": list(made.shape[1::-1]),
                        "pivot": pivot.round(2).tolist(), "note": "tools/comfyui/pose_redraw.py"}
+            if "glow" in standing and not standing_pose:
+                if "erase" not in piece:
+                    raise ValueError(f"{folder}/redraw.json pieces.{slot}: a part that glows can only be erased, not redrawn")
+                light = premultiplied(load(character_dir / standing["glow"])) * (1 - filled(piece["erase"], size)[..., None])
+                Image.fromarray(straight(light)).save(character_dir / f"parts/{name}_glow.png")
+                texture |= {"glow": f"parts/{name}_glow.png", **({"glow_gain": standing["glow_gain"]} if "glow_gain" in standing else {})}
             character["textures"][name] = texture
+            if "torn" in piece:
+                under = parts[piece["torn"]]
+                hurt = character["textures"][under["texture"]]
+                twin = f"{piece['torn']}_{pose}"
+                Image.fromarray(straight(torn(made, pivot, old, premultiplied(load(character_dir / hurt["file"])), np.array(hurt["pivot"], float)))).save(
+                    character_dir / f"parts/{twin}.png")
+                character["textures"][twin] = dict(texture, file=f"parts/{twin}.png")
+                entries.append({"slot": piece["torn"], "texture": twin, "bone": under["bone"],
+                                **({"rigid": True, "tint": config.get("cut_tint", 1.0)} if "outline" in piece else {})})
         if standing_pose:
             print(f"  {slot}: {texture['size']}")
             continue
@@ -291,7 +327,8 @@ def cut(folder: Path, config: dict, character_dir: Path, character: dict) -> Non
         print(f"  {pose}/{slot}: {name} {texture['size']}")
     if standing_pose:
         return
-    character.setdefault("pose_parts", {})[pose] = {"parts": entries, **({"switch": config["switch"]} if "switch" in config else {})}
+    character.setdefault("pose_parts", {})[pose] = {"parts": entries, **({"switch": config["switch"]} if "switch" in config else {}),
+                                                    **({"legs": leg_angles(config["bones"])} if "leg_front_upper" in config["bones"] else {})}
 
 
 def cut_character(character_id: str, work: Path, poses: list[str] | None = None) -> None:
@@ -314,7 +351,7 @@ def main() -> None:
     ap.add_argument("--seed", type=int, help="-1 only writes the mask and the guide")
     ap.add_argument("--again", action="store_true", help="redraw the spots listed under \"again\"")
     args = ap.parse_args()
-    work = ROOT / "art_src/characters" / args.id
+    work = ROOT / json.loads((ROOT / f"tools/comfyui/recipes/{args.id}.json").read_text(encoding="utf8"))["work"]
     if args.step == "cut":
         return cut_character(args.id, work, [args.pose] if args.pose else None)
     folder = work / "poses" / args.pose

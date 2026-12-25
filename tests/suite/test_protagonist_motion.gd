@@ -358,8 +358,8 @@ func _test_crouch_pose_switches_with_weapon() -> void:
 		for _frame in 24:
 			rig.animate(DT, input)
 			deepest = maxf(deepest, _painted_sole_depth(rig))
-		check(rig.active_pose_parts() == &"" and is_zero_approx(rig.animator._kneel_w),
-				"switching to melee while crouched clears the kneeling pose")
+		check(rig.active_pose_parts() == &"crouch" and is_zero_approx(rig.animator._kneel_w),
+				"switching to melee while crouched swaps the kneeling shape for the squatting one")
 		check(rig.animator.ground_level() - rig.to_local(rig.bone(&"leg_back_lower").global_position).y > knee_height + 2.0
 				and deepest < 0.65, "the squat raises the rear knee without burying either boot")
 		input.melee_grip = false

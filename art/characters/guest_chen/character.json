@@ -54,7 +54,15 @@
         84.58
       ],
       "hip_fitted": true,
-      "joint_edges": [-2.82, -2.87, -2.71, -3.01, -3.07, -3.2, -3.22],
+      "joint_edges": [
+        -2.82,
+        -2.87,
+        -2.71,
+        -3.01,
+        -3.07,
+        -3.2,
+        -3.22
+      ],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "leg_lower": {
@@ -67,7 +75,15 @@
         69.42,
         9.32
       ],
-      "joint_edges": [-2.82, -2.87, -2.71, -3.01, -3.07, -3.2, -3.22],
+      "joint_edges": [
+        -2.82,
+        -2.87,
+        -2.71,
+        -3.01,
+        -3.07,
+        -3.2,
+        -3.22
+      ],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "foot": {
@@ -93,7 +109,15 @@
         57.49,
         -7.62
       ],
-      "joint_edges": [2.53, 2.62, 2.63, 2.69, 2.63, 2.39, 2.11],
+      "joint_edges": [
+        2.53,
+        2.62,
+        2.63,
+        2.69,
+        2.63,
+        2.39,
+        2.11
+      ],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "arm_lower": {
@@ -106,7 +130,15 @@
         58.83,
         9.31
       ],
-      "joint_edges": [2.53, 2.62, 2.63, 2.69, 2.63, 2.39, 2.11],
+      "joint_edges": [
+        2.53,
+        2.62,
+        2.63,
+        2.69,
+        2.63,
+        2.39,
+        2.11
+      ],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "hand": {
@@ -120,6 +152,42 @@
         33.92
       ],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "pelvis_sit": {
+      "file": "parts/pelvis_sit.png",
+      "size": [
+        220,
+        183
+      ],
+      "pivot": [
+        105.4,
+        106.67
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
+    },
+    "leg_back_upper_sit": {
+      "file": "parts/leg_back_upper_sit.png",
+      "size": [
+        118,
+        238
+      ],
+      "pivot": [
+        74.3,
+        70.58
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
+    },
+    "leg_front_upper_sit": {
+      "file": "parts/leg_front_upper_sit.png",
+      "size": [
+        160,
+        383
+      ],
+      "pivot": [
+        86.3,
+        93.58
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
     }
   },
   "parts": [
@@ -221,5 +289,30 @@
       "bone": "hand_front",
       "z": 10
     }
-  ]
+  ],
+  "pose_parts": {
+    "sit": {
+      "parts": [
+        {
+          "slot": "pelvis",
+          "texture": "pelvis_sit",
+          "bone": "hip"
+        },
+        {
+          "slot": "leg_back_upper",
+          "texture": "leg_back_upper_sit",
+          "bone": "leg_back_upper",
+          "tint": 1.0,
+          "rigid": true
+        },
+        {
+          "slot": "leg_front_upper",
+          "texture": "leg_front_upper_sit",
+          "bone": "leg_front_upper",
+          "tint": 1.0,
+          "rigid": true
+        }
+      ]
+    }
+  }
 }

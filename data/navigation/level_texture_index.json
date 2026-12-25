@@ -2264,12 +2264,18 @@
 				"res://art/characters/janus/parts/head_half.png": true,
 				"res://art/characters/janus/parts/head_half_n.png": true,
 				"res://art/characters/janus/parts/head_n.png": true,
+				"res://art/characters/janus/parts/leg_back_upper_sit.png": true,
+				"res://art/characters/janus/parts/leg_back_upper_sit_n.png": true,
+				"res://art/characters/janus/parts/leg_front_upper_sit.png": true,
+				"res://art/characters/janus/parts/leg_front_upper_sit_n.png": true,
 				"res://art/characters/janus/parts/leg_lower.png": true,
 				"res://art/characters/janus/parts/leg_lower_n.png": true,
 				"res://art/characters/janus/parts/leg_upper.png": true,
 				"res://art/characters/janus/parts/leg_upper_n.png": true,
 				"res://art/characters/janus/parts/pelvis.png": true,
 				"res://art/characters/janus/parts/pelvis_n.png": true,
+				"res://art/characters/janus/parts/pelvis_sit.png": true,
+				"res://art/characters/janus/parts/pelvis_sit_n.png": true,
 				"res://art/characters/janus/parts/torso.png": true,
 				"res://art/characters/janus/parts/torso_n.png": true
 			}

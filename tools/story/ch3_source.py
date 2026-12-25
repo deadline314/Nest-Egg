@@ -619,7 +619,7 @@ def _morning_window(lines) -> list[dict]:
         stage_scene(MORNING_STAGE, *MORNING_SHOT, fade_in=0.0, feet=MORNING_FLOOR),
         stage_actor("lin", "lin", 412, MORNING_FLOOR, facing=1, scale=2.26),
         # NE-530：坐深讓臀部剛好落在晨窗椅的座面上（seat_contact_scan --solve 量測）。
-        dict(stage_actor("rin", "rin", 492, MORNING_FLOOR, facing=-1, scale=2.4), seat_sag=0.677),
+        dict(stage_actor("rin", "rin", 492, MORNING_FLOOR, facing=-1, scale=2.4), seat_sag=0.706),
         *beats(*lines[2:]),
         stage_move("rin", 547, MORNING_FLOOR, t=0.85, then="sit",
                    pose_reason="凜試坐晨窗的椅子", pose_support="window_chair"),

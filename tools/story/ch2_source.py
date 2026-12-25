@@ -42,7 +42,7 @@ import yong_cabinet  # noqa: E402
 ROOF_STAGE = roof_tea_staging.STAGE
 ROOF_FLOOR = 262
 ROOF_SCALE = 2.2
-ROOF_EGRET_SAG = 0.506  # tools/seat_contact_scan --solve：臀部落在右邊凳子的座面 y=231.6
+ROOF_EGRET_SAG = 0.503  # tools/seat_contact_scan --solve：臀部落在右邊凳子的座面 y=231.6
 
 
 def _roof_cast(fade: float = 1.0, *, cup_shifted: bool = False, morning: bool = False) -> list[dict]:
@@ -887,8 +887,8 @@ def _guest_book(source: ProductionSource):
 # NE-530：坐著的 x 讓臀部後緣靠到右椅椅背（舞台 back_x），不是坐在座位前段；坐深讓臀部剛好落在座面上（seat_contact_scan --solve 量測）。
 # 坐深依各自的腿長在正式舞台上量：臀底要落在右椅座面上，不浮空也不陷進去。
 _SEATED_GUESTS = {
-    "S19": ("chen", "guest_chen", "ch2_t_s19_band", "ch2_t_s19_done", "坐下和阿梨談今晚想要的那一碗湯。", 0.383, 424.0),
-    "S20": ("hong", "guest_hong", "ch2_t_s20_letter", "ch2_t_s20_done", "坐下把想寫給朋友的話說完。", 0.446, 423.5),
+    "S19": ("chen", "guest_chen", "ch2_t_s19_band", "ch2_t_s19_done", "坐下和阿梨談今晚想要的那一碗湯。", 0.356, 424.0),
+    "S20": ("hong", "guest_hong", "ch2_t_s20_letter", "ch2_t_s20_done", "坐下把想寫給朋友的話說完。", 0.417, 423.5),
 }
 
 
@@ -906,7 +906,7 @@ def _guest_book_frames(source: ProductionSource):
                             pose_reason="坐下陪成年客人談話。" if seated else None,
                             pose_support="左椅座面 x=204.25～272.25、y=209；腳底在地板 y=265.5。" if seated else None)
         if seated:
-            actor["seat_sag"] = 0.536  # NE-530：臀部落在左椅座面上
+            actor["seat_sag"] = 0.509  # NE-530：臀部落在左椅座面上
             if segment.options:
                 segment = replace(segment, options=segment.options + (_opt("back", "先回到凜那邊。", None, "剩下的客人之後還能再陪。"),))
         cast = [stage_scene("ch2_guest_book_room", x=320, y=206.3, zoom=0.84, fade_in=0.35, feet=265.5), actor]
@@ -920,7 +920,7 @@ def _guest_book_frames(source: ProductionSource):
                                 pose="idle" if ident == "ch2_t_s18_ticket" else "sit",
                                 pose_reason="坐下和阿梨談今晚的晚飯。" if ident != "ch2_t_s18_ticket" else None,
                                 pose_support=support if ident != "ch2_t_s18_ticket" else None)
-            guest["seat_sag"] = 0.325
+            guest["seat_sag"] = 0.321
             cast.append(guest)
             cast[0]["props"] = guest_ticket_staging.initial(placing=ident == "ch2_t_s18_ticket")
             if ident == "ch2_t_s18_ticket":

@@ -60,17 +60,13 @@
    1.85
   ],
   "kneel": {
-   "back_thigh": 0.2,
-   "back_shin": 1.746,
-   "back_foot": -0.306,
-   "knee_radius": 0.2,
-   "front_foot_x": 1.1
+   "back_thigh": -0.156,
+   "back_shin": 2.03,
+   "back_foot": -0.1,
+   "knee_radius": 1.23,
+   "front_foot_x": 0.92
   },
-  "squat": {
-   "chest": 0.36,
-   "hip_drop": 10.5,
-   "arms": [-0.05, -0.95, -0.3, -0.8]
-  },
+  "squat": {"hip": 0.224, "chest": 0.2, "hip_drop": 15.3, "legs": [-2.01, 2.319, -1.594, 2.398], "arms": [-0.557, -1.281, 0.076, -1.556, 0.9, 0.76]},
   "walk": {
    "hip_drop": 6.0,
    "chest": 0.22,
@@ -424,7 +420,7 @@
   }
  },
  "npc": {
-  "body": {"kneel": {"knee_radius": 0.06, "toe_lift": 0.0}, "hands": {"kneel": {"front": {"at": 0.75, "up": 0.13}}, "sit": {"front": {"at": 0.42, "up": 0.27}, "back": {"at": 0.8, "up": 0.22}}}, "feet": {"sit": [1.03, 0.76]}},
+  "body": {"kneel": {"knee_radius": 0.06, "toe_lift": 0.0}, "hands": {"crouch": {"front": {"at": 1.12, "up": 0.17, "tilt": 1.1}, "back": {"at": 0.95, "up": 0.22, "tilt": 0.9}}, "kneel": {"front": {"at": 0.75, "up": 0.13}}, "sit": {"front": {"at": 0.42, "up": 0.27}, "back": {"at": 0.8, "up": 0.22}}}, "feet": {"sit": [1.03, 0.76]}},
   "stand": {},
   "low_kneel": {"chest": 0.3, "neck": -0.15, "head": -0.05, "hip_y": 4.0},
   "kneel_both": {"neck": -0.15, "head": -0.05},

@@ -1386,6 +1386,11 @@ func pose_parts_switch(pose_key: StringName) -> float:
 	return float((_pose_sets.get(pose_key, {}) as Dictionary).get("switch", 0.5))
 
 
+## 這組零件是照哪個腿的彎法畫的（pose_parts.<姿勢>.legs，[前大腿, 前小腿, 後大腿, 後小腿] 相對上一節的角度）；沒寫是空的。
+func pose_parts_legs(pose_key: StringName) -> PackedFloat32Array:
+	return (_pose_sets.get(pose_key, {}) as Dictionary).get("legs", PackedFloat32Array())
+
+
 func _apply_pose_bind_pose(bind_pose: Dictionary) -> bool:
 	var current: Dictionary[StringName, Transform2D] = {}
 	for bone_name in _order:
@@ -1639,6 +1644,13 @@ func _build_pose_parts(skin: Dictionary) -> void:
 				_pose_warning(field, "switch must be a fraction in 0..1; using 0.5")
 			else:
 				switch_at = float(raw_switch)
+		var legs := PackedFloat32Array()
+		if pose_def.has("legs"):
+			if _pose_numeric_pair((pose_def["legs"] as Array).slice(0, 2) if pose_def["legs"] is Array else null, false) \
+					and _pose_numeric_pair((pose_def["legs"] as Array).slice(2), false):
+				legs = PackedFloat32Array(pose_def["legs"])
+			else:
+				_pose_warning(field, "legs must be four finite angles; the set is worn at any leg angle")
 		if typeof(pose_entries_value) != TYPE_ARRAY or (pose_entries_value as Array).is_empty():
 			_pose_warning(field, "each named pose must contain a non-empty parts array; rejecting this set")
 			continue
@@ -1814,7 +1826,7 @@ func _build_pose_parts(skin: Dictionary) -> void:
 			if item.has("mesh"):
 				alternate = _make_pose_mesh(item["mesh"], item["texture"], item["glow"], float(item["tint"]))
 			else:
-				if _soft_body != null:
+				if _soft_body != null and not item["rigid"]:  # rigid：下襬已經照這個姿勢畫好，不再跟著衣襬骨頭彎一次
 					alternate = _make_body_mesh(StringName(_host_bone(base_part).name), String(slot_name), item["texture"], item["glow"], Vector2(item["size"]), item["pivot"],
 							Transform2D(float(item["rotation"]), Vector2.ONE * float(item["texture_scale"]), 0.0, item["offset"]), float(item["tint"]))
 				# 這個姿勢專用的大腿一樣要在膝蓋彎；髖部本來就照彎好的樣子畫，不再彎一次。
@@ -1846,7 +1858,7 @@ func _build_pose_parts(skin: Dictionary) -> void:
 				drawn[item] = alternate
 			_parts.append(alternate)
 			_part_tints.append(float(item["tint"]))
-		_pose_sets[pose_key] = {"bind_pose": bind_pose if contains_mesh else {}, "switch": switch_at}
+		_pose_sets[pose_key] = {"bind_pose": bind_pose if contains_mesh else {}, "switch": switch_at, "legs": legs}
 	_active_pose_set = &""
 	_apply_pose_part_visibility()
 

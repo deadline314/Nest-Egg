@@ -209,6 +209,15 @@ def part_transform(source: Image.Image, part: dict, joints: dict[str, np.ndarray
     return A, cw, ch, piv
 
 
+def reach_joint(transform: tuple[np.ndarray, int, int, np.ndarray]) -> tuple[np.ndarray, int, int, np.ndarray]:
+    """Grow the canvas until the joint lies on it: CharacterRig refuses a pose piece whose pivot is outside its picture."""
+    A, cw, ch, piv = transform
+    low, high = np.floor(np.minimum(piv, 0)).astype(int), np.ceil(np.maximum(piv, (cw, ch))).astype(int)
+    A = A.copy()
+    A[:, 2] += A[:, :2] @ low
+    return A, int(high[0] - low[0]), int(high[1] - low[1]), piv - low
+
+
 def render_part(source: Image.Image, transform: tuple[np.ndarray, int, int, np.ndarray], k: float, *, crop_phase: dict | None = None) -> np.ndarray:
     """Run the same INTER_AREA resize and premultiplied CUBIC affine warp as cut_layers."""
     A, cw, ch, _ = transform
@@ -517,6 +526,7 @@ def main() -> None:
             transform = part_transform(src, {key: value for key, value in spec["parts"][name].items() if key != "y"}, J, k)
             if transform is None:
                 raise ValueError(f"{path}: the pose piece is empty")
+            transform = reach_joint(transform)
             _, cw, ch, piv = transform
             texture = f"{name}_{pose}"
             if texture in textures:

@@ -33,7 +33,7 @@ static func measure(actor: CutsceneActor, holder: Node2D) -> Dictionary:
 	if actor == null or actor.rig == null:
 		return {"ok": false}
 	# 骨盆可能有坐姿專用的零件（pelvis_sit）、外加的裝甲（armor_pelvis）或受損版本，取所有看得到、名稱含 pelvis 的零件裡最低的點。
-	# 重畫的坐姿把屁股畫在大腿那一片（Pose_sit__leg_*_upper，NE-661）：骨盆那一片蓋不到髖關節以下時，改量大腿片在髖關節後面的那一段。
+	# 重畫的坐姿把屁股畫在大腿那一片（Pose_sit__leg_*_upper，NE-661）：大腿片在髖關節後面的那一段比骨盆低時，坐在椅子上的就是那一段。
 	var hip := actor.rig.bone(&"hip")
 	var joint := holder.to_local(hip.global_position) if hip != null else Vector2(NAN, NAN)
 	var contact := Vector2(0.0, -INF)
@@ -51,7 +51,7 @@ static func measure(actor: CutsceneActor, holder: Node2D) -> Dictionary:
 			for point in _visible_points(part as Node2D, holder):
 				if point.y > seat.y and (point.x - joint.x) * actor.facing <= 0.0:
 					seat = point
-	if seat.y > contact.y and contact.y < joint.y:
+	if seat.y > contact.y:
 		contact = seat
 	if contact.y == -INF:
 		return {"ok": false}

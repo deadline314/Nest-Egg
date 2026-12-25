@@ -234,24 +234,24 @@
     "coat_tail_low_kneel": {
       "file": "parts/coat_tail_low_kneel.png",
       "size": [
-        26,
-        26
+        53,
+        39
       ],
       "pivot": [
         52.43,
-        -12.41
+        0.59
       ],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "coat_far_low_kneel": {
       "file": "parts/coat_far_low_kneel.png",
       "size": [
-        26,
-        26
+        53,
+        39
       ],
       "pivot": [
         52.43,
-        -12.41
+        0.59
       ],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     }

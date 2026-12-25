@@ -27,5 +27,8 @@
   },
   "source_rebuilds": [
     "art_src/characters/egret/shoulder_overlap/rebuild.py"
+  ],
+  "normal_rebuilds": [
+    "art_src/characters/sit_knee_normals.py"
   ]
 }

@@ -91,6 +91,7 @@ const SCENARIOS := {
 	"stalker_walk": "res://tools/scenarios/stalker_walk_scenario.gd",
 	"rin_gaits": "res://tools/scenarios/rin_gaits_scenario.gd",
 	"part_swap": "res://tools/scenarios/part_swap_scenario.gd",
+	"rin_low": "res://tools/scenarios/rin_low_scenario.gd",
 	"rin_walk": "res://tools/scenarios/rin_walk_scenario.gd",
 	"steam_push": "res://tools/scenarios/steam_push_scenario.gd",
 	"ui_clutter": "res://tools/scenarios/ui_clutter_scenario.gd",

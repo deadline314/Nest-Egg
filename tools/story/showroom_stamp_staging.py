@@ -41,7 +41,7 @@ CHAIR_POS = [235, FLOOR - 78]
 SEAT_Y = round(CHAIR_POS[1] + 135 * CHAIR_SCALE, 2)
 SEAT_RECT = [round(CHAIR_POS[0] + 26 * CHAIR_SCALE, 2), SEAT_Y, round(120 * CHAIR_SCALE, 2), round(FLOOR - SEAT_Y, 2)]
 RIN_SEAT_X = 250   # 面向右坐：臀部後緣靠到椅背（x 243.5），腳落在接待桌前的地板上
-RIN_SAG = 0.541    # 骨盆最低點落在座面上（seat_contact_scan --solve）
+RIN_SAG = 0.536    # 骨盆最低點落在座面上（seat_contact_scan --solve）
 SIT_REASON = "林小姐請她先坐一下，凜坐在接待桌前的椅子上等收件章。"
 SIT_SUPPORT = "接待椅座面 y=%.1f、x %.0f～%.0f；雙腳落在展示層地面 y=285。" % (SEAT_Y, SEAT_RECT[0], SEAT_RECT[0] + SEAT_RECT[2])
 

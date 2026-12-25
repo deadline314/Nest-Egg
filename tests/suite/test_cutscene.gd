@@ -1778,7 +1778,7 @@ func _test_seat_contacts() -> void:
 	check(bad.is_empty(), "所有坐姿都坐在座位上：%s" % ["；".join(PackedStringArray(bad.slice(0, 6).map(func(r: Dictionary) -> String: return "%s 第 %d 步 %s：%s" % [r["scene"], r["step"], r["actor"], r["problem"]])))])
 	# 負面：鄭坐在右椅上，椅子或人移開一格、座面抬高一像素都要失敗。
 	var stage := StageLibrary.definition(&"ch2_guest_book_room").duplicate(true)
-	var zheng := {"id": "zheng", "kind": "guest_zheng", "pos": [421.5, 265.5], "facing": -1, "scale": 3.7, "seat_sag": 0.325}
+	var zheng := {"id": "zheng", "kind": "guest_zheng", "pos": [421.5, 265.5], "facing": -1, "scale": 3.7, "seat_sag": 0.321}
 	var good: Dictionary = await scan.measure_step(runner, "seat_fixture", 1, "ch2_guest_book_room", stage, zheng, zheng)
 	check(str(good["problem"]).is_empty(), "鄭坐在右椅上通過檢查（%s）" % good["problem"])
 	var moved := zheng.duplicate()

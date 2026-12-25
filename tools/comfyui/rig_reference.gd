@@ -5,6 +5,7 @@ extends Node
 ##       與「零件貼圖像素 → 輸出圖像素」的仿射轉換（切零件時反轉回零件畫布用）。
 ## 後側手腳隱藏（前後共用同一張貼圖，只需要前側）。
 ## --pose=npc_animations.json 裡的姿勢名稱：擺成那個姿勢、前後手腳都畫；加 --headless 只寫 json，不用顯示卡。
+## --pose=fight_squat（玩家空手蹲）、fight_kneel（持槍單膝跪）：用戰鬥動畫器擺的姿勢，槍不畫。
 ## --skin 與 --pose 都可以用逗號列好幾個，輸出到 <out>/<角色>/<姿勢>/。
 
 ## 預設輸出尺寸與腳底位置；用 --zoom=倍率 放大時等比放大。
@@ -17,6 +18,7 @@ const POSE := {
 	&"arm_front_upper": -0.75, &"arm_front_lower": -0.45, &"hand_front": -0.2,
 	&"leg_front_upper": -0.32, &"leg_front_lower": 0.22, &"foot_front": 0.1,
 }
+const FIGHT_POSES: PackedStringArray = ["fight_squat", "fight_kneel"]
 const HIDDEN_PREFIXES := ["arm_back", "leg_back", "foot_back", "hand_back", "armor_shoulder_back", "armor_knee_back"]
 
 var _skin := "rin"
@@ -45,7 +47,7 @@ func _ready() -> void:
 	var out := _out
 	for skin in skins:
 		for pose in wanted:
-			if pose != "reference" and not poses.has(pose):
+			if pose != "reference" and pose not in FIGHT_POSES and not poses.has(pose):
 				push_error("[rig_reference] unsupported pose: %s" % pose)
 				get_tree().quit(1)
 				return
@@ -71,7 +73,7 @@ func _render_pass(pass_name: String, with_armor: bool) -> void:
 	viewport.add_child(holder)
 	var rig := CharacterRig.new()
 	holder.add_child(rig)
-	if not rig.setup(_skin, "npc" if _pose != "reference" else ""):
+	if not rig.setup(_skin, "" if _pose == "reference" or _pose in FIGHT_POSES else "npc"):
 		push_error("[rig_reference] 無法建立角色：%s" % _skin)
 		return
 	rig.weapon_root().visible = false
@@ -79,6 +81,15 @@ func _render_pass(pass_name: String, with_armor: bool) -> void:
 		for bone_name: StringName in POSE:
 			if rig.has_bone(bone_name):
 				rig.bone(bone_name).rotation = POSE[bone_name]
+	elif _pose in FIGHT_POSES:
+		var input := RigInput.new()
+		input.crouching = true
+		input.crouch_uses_kneel = _pose == "fight_kneel"
+		if input.crouch_uses_kneel:
+			rig.set_weapon("rifle")
+			rig.weapon_root().visible = false
+		for frame in 180:
+			rig.animate(1.0 / 60.0, input)
 	else:
 		var input := RigInput.new()
 		input.two_handed = false

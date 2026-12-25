@@ -15,5 +15,8 @@
   },
   "source_rebuilds": [
     "art_src/characters/guest_chen_torso_20261118/rebuild.py"
+  ],
+  "normal_rebuilds": [
+    "art_src/characters/sit_knee_normals.py"
   ]
 }

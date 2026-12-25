@@ -20,7 +20,7 @@ from stage_model import standing_shot
 STAGE = "ch3_pawnshop_kitchen"
 KITCHEN = L.Kitchen("ch3_kitchen")
 FLOOR = L.FLOOR
-RIN_SEAT_X, RIN_SAG = 204, 0.531
+RIN_SEAT_X, RIN_SAG = 204, 0.528
 K_SEAT_X, K_SAG = 306, 0.383
 K_PUSH_X = 268            # 站在桌子後面彎腰推碗，推的起點和終點都搆得到
 K_TABLE_X = 296           # 站在桌子後面、水壺旁邊

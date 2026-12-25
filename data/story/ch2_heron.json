@@ -1599,7 +1599,7 @@
      "facing": 1,
      "scale": 2.0,
      "weapon": "",
-     "seat_sag": 0.531,
+     "seat_sag": 0.528,
      "layer": 1,
      "hands_still": true,
      "pose": "sit",
@@ -3453,7 +3453,7 @@
      "facing": -1,
      "scale": 2.2,
      "weapon": "",
-     "seat_sag": 0.506,
+     "seat_sag": 0.503,
      "speaker": "egret",
      "pose": "sit",
      "pose_reason": "鷺坐在天台茶桌旁的凳子上泡茶。",
@@ -3654,7 +3654,7 @@
      "facing": -1,
      "scale": 2.2,
      "weapon": "",
-     "seat_sag": 0.506,
+     "seat_sag": 0.503,
      "speaker": "egret",
      "pose": "sit",
      "pose_reason": "鷺坐在天台茶桌旁的凳子上泡茶。",
@@ -3939,7 +3939,7 @@
      "facing": -1,
      "scale": 2.2,
      "weapon": "",
-     "seat_sag": 0.506,
+     "seat_sag": 0.503,
      "speaker": "egret",
      "pose": "sit",
      "pose_reason": "鷺坐在天台茶桌旁的凳子上泡茶。",
@@ -4292,7 +4292,7 @@
      "facing": -1,
      "scale": 2.2,
      "weapon": "",
-     "seat_sag": 0.506,
+     "seat_sag": 0.503,
      "speaker": "egret",
      "pose": "sit",
      "pose_reason": "鷺坐在天台茶桌旁的凳子上泡茶。",
@@ -4427,7 +4427,7 @@
      "facing": -1,
      "scale": 2.2,
      "weapon": "",
-     "seat_sag": 0.506,
+     "seat_sag": 0.503,
      "speaker": "egret",
      "pose": "sit",
      "pose_reason": "鷺坐在天台茶桌旁的凳子上泡茶。",
@@ -4510,7 +4510,7 @@
      "facing": -1,
      "scale": 2.2,
      "weapon": "",
-     "seat_sag": 0.506,
+     "seat_sag": 0.503,
      "speaker": "egret",
      "pose": "sit",
      "pose_reason": "鷺坐在天台茶桌旁的凳子上泡茶。",
@@ -4575,7 +4575,7 @@
      "facing": -1,
      "scale": 2.2,
      "weapon": "",
-     "seat_sag": 0.506,
+     "seat_sag": 0.503,
      "speaker": "egret",
      "pose": "sit",
      "pose_reason": "鷺坐在天台茶桌旁的凳子上泡茶。",
@@ -4642,7 +4642,7 @@
      "facing": -1,
      "scale": 2.2,
      "weapon": "",
-     "seat_sag": 0.506,
+     "seat_sag": 0.503,
      "speaker": "egret",
      "pose": "sit",
      "pose_reason": "鷺坐在天台茶桌旁的凳子上泡茶。",
@@ -5005,7 +5005,7 @@
      "facing": -1,
      "scale": 2.2,
      "weapon": "",
-     "seat_sag": 0.506,
+     "seat_sag": 0.503,
      "speaker": "egret",
      "pose": "sit",
      "pose_reason": "鷺坐在天台茶桌旁的凳子上泡茶。",
@@ -7016,7 +7016,7 @@
      "pose": "sit",
      "pose_reason": "職員坐在租攤窗口內核對合約。",
      "pose_support": "辦公椅座面 x=384～419、y=273.6；雙腳踩在窗裡墊高的辦公室地板 y=309.5。",
-     "seat_sag": 0.421
+     "seat_sag": 0.384
     },
     {
      "do": "prop_visible",
@@ -7237,7 +7237,7 @@
      "pose": "sit",
      "pose_reason": "職員坐在租攤窗口內核對合約。",
      "pose_support": "辦公椅座面 x=384～419、y=273.6；雙腳踩在窗裡墊高的辦公室地板 y=309.5。",
-     "seat_sag": 0.421
+     "seat_sag": 0.384
     },
     {
      "do": "prop_visible",
@@ -14151,7 +14151,7 @@
      "pose": "sit",
      "pose_reason": "鷺在亭邊復原醒來，先坐著。",
      "pose_support": "骨盆落在候位椅座面，雙腳踩地。",
-     "seat_sag": 0.523
+     "seat_sag": 0.518
     },
     {
      "do": "actor",
@@ -15580,7 +15580,7 @@
      "pose": "sit",
      "pose_reason": "坐下陪成年客人談話。",
      "pose_support": "左椅座面 x=204.25～272.25、y=209；腳底在地板 y=265.5。",
-     "seat_sag": 0.536
+     "seat_sag": 0.509
     },
     {
      "do": "actor",
@@ -15595,7 +15595,7 @@
      "weapon": "",
      "speaker": "zheng",
      "pose": "idle",
-     "seat_sag": 0.325
+     "seat_sag": 0.321
     },
     {
      "do": "wait",
@@ -15934,7 +15934,7 @@
      "pose": "sit",
      "pose_reason": "坐下陪成年客人談話。",
      "pose_support": "左椅座面 x=204.25～272.25、y=209；腳底在地板 y=265.5。",
-     "seat_sag": 0.536
+     "seat_sag": 0.509
     },
     {
      "do": "actor",
@@ -15951,7 +15951,7 @@
      "pose": "sit",
      "pose_reason": "坐下和阿梨談今晚的晚飯。",
      "pose_support": "右椅座面 x=377.75～442.75、y=209；雙腳落在地板 y=265.5。",
-     "seat_sag": 0.325
+     "seat_sag": 0.321
     },
     {
      "do": "say",
@@ -16003,7 +16003,7 @@
      "pose": "sit",
      "pose_reason": "坐下陪成年客人談話。",
      "pose_support": "左椅座面 x=204.25～272.25、y=209；腳底在地板 y=265.5。",
-     "seat_sag": 0.536
+     "seat_sag": 0.509
     },
     {
      "do": "actor",
@@ -16020,7 +16020,7 @@
      "pose": "sit",
      "pose_reason": "坐下和阿梨談今晚的晚飯。",
      "pose_support": "右椅座面 x=377.75～442.75、y=209；雙腳落在地板 y=265.5。",
-     "seat_sag": 0.325
+     "seat_sag": 0.321
     },
     {
      "do": "say",
@@ -16123,7 +16123,7 @@
      "pose": "sit",
      "pose_reason": "坐下陪成年客人談話。",
      "pose_support": "左椅座面 x=204.25～272.25、y=209；腳底在地板 y=265.5。",
-     "seat_sag": 0.536
+     "seat_sag": 0.509
     },
     {
      "do": "actor",
@@ -16140,7 +16140,7 @@
      "pose": "sit",
      "pose_reason": "坐下和阿梨談今晚的晚飯。",
      "pose_support": "右椅座面 x=377.75～442.75、y=209；雙腳落在地板 y=265.5。",
-     "seat_sag": 0.325
+     "seat_sag": 0.321
     },
     {
      "do": "say",
@@ -16192,7 +16192,7 @@
      "pose": "sit",
      "pose_reason": "坐下陪成年客人談話。",
      "pose_support": "左椅座面 x=204.25～272.25、y=209；腳底在地板 y=265.5。",
-     "seat_sag": 0.536
+     "seat_sag": 0.509
     },
     {
      "do": "actor",
@@ -16209,7 +16209,7 @@
      "pose": "sit",
      "pose_reason": "坐下和阿梨談今晚的晚飯。",
      "pose_support": "右椅座面 x=377.75～442.75、y=209；雙腳落在地板 y=265.5。",
-     "seat_sag": 0.325
+     "seat_sag": 0.321
     },
     {
      "do": "say",
@@ -16284,7 +16284,7 @@
      "pose": "sit",
      "pose_reason": "坐下陪成年客人談話。",
      "pose_support": "左椅座面 x=204.25～272.25、y=209；腳底在地板 y=265.5。",
-     "seat_sag": 0.536
+     "seat_sag": 0.509
     },
     {
      "do": "actor",
@@ -16299,7 +16299,7 @@
      "weapon": "",
      "speaker": "chen",
      "pose": "idle",
-     "seat_sag": 0.383
+     "seat_sag": 0.356
     },
     {
      "do": "wait",
@@ -16406,7 +16406,7 @@
      "pose": "sit",
      "pose_reason": "坐下陪成年客人談話。",
      "pose_support": "左椅座面 x=204.25～272.25、y=209；腳底在地板 y=265.5。",
-     "seat_sag": 0.536
+     "seat_sag": 0.509
     },
     {
      "do": "actor",
@@ -16423,7 +16423,7 @@
      "pose": "sit",
      "pose_reason": "坐下和阿梨談今晚想要的那一碗湯。",
      "pose_support": "右椅座面 x=377.75～442.75、y=209；雙腳落在地板 y=265.5。",
-     "seat_sag": 0.383
+     "seat_sag": 0.356
     },
     {
      "do": "say",
@@ -16464,7 +16464,7 @@
      "pose": "sit",
      "pose_reason": "坐下陪成年客人談話。",
      "pose_support": "左椅座面 x=204.25～272.25、y=209；腳底在地板 y=265.5。",
-     "seat_sag": 0.536
+     "seat_sag": 0.509
     },
     {
      "do": "actor",
@@ -16481,7 +16481,7 @@
      "pose": "sit",
      "pose_reason": "坐下和阿梨談今晚想要的那一碗湯。",
      "pose_support": "右椅座面 x=377.75～442.75、y=209；雙腳落在地板 y=265.5。",
-     "seat_sag": 0.383
+     "seat_sag": 0.356
     },
     {
      "do": "say",
@@ -16584,7 +16584,7 @@
      "pose": "sit",
      "pose_reason": "坐下陪成年客人談話。",
      "pose_support": "左椅座面 x=204.25～272.25、y=209；腳底在地板 y=265.5。",
-     "seat_sag": 0.536
+     "seat_sag": 0.509
     },
     {
      "do": "actor",
@@ -16601,7 +16601,7 @@
      "pose": "sit",
      "pose_reason": "坐下和阿梨談今晚想要的那一碗湯。",
      "pose_support": "右椅座面 x=377.75～442.75、y=209；雙腳落在地板 y=265.5。",
-     "seat_sag": 0.383
+     "seat_sag": 0.356
     },
     {
      "do": "say",
@@ -16647,7 +16647,7 @@
      "pose": "sit",
      "pose_reason": "坐下陪成年客人談話。",
      "pose_support": "左椅座面 x=204.25～272.25、y=209；腳底在地板 y=265.5。",
-     "seat_sag": 0.536
+     "seat_sag": 0.509
     },
     {
      "do": "actor",
@@ -16664,7 +16664,7 @@
      "pose": "sit",
      "pose_reason": "坐下和阿梨談今晚想要的那一碗湯。",
      "pose_support": "右椅座面 x=377.75～442.75、y=209；雙腳落在地板 y=265.5。",
-     "seat_sag": 0.383
+     "seat_sag": 0.356
     },
     {
      "do": "camera",
@@ -16956,7 +16956,7 @@
      "pose": "sit",
      "pose_reason": "坐下陪成年客人談話。",
      "pose_support": "左椅座面 x=204.25～272.25、y=209；腳底在地板 y=265.5。",
-     "seat_sag": 0.536
+     "seat_sag": 0.509
     },
     {
      "do": "actor",
@@ -16971,7 +16971,7 @@
      "weapon": "",
      "speaker": "hong",
      "pose": "idle",
-     "seat_sag": 0.446
+     "seat_sag": 0.417
     },
     {
      "do": "wait",
@@ -17089,7 +17089,7 @@
      "pose": "sit",
      "pose_reason": "坐下陪成年客人談話。",
      "pose_support": "左椅座面 x=204.25～272.25、y=209；腳底在地板 y=265.5。",
-     "seat_sag": 0.536
+     "seat_sag": 0.509
     },
     {
      "do": "actor",
@@ -17106,7 +17106,7 @@
      "pose": "sit",
      "pose_reason": "坐下把想寫給朋友的話說完。",
      "pose_support": "右椅座面 x=377.75～442.75、y=209；雙腳落在地板 y=265.5。",
-     "seat_sag": 0.446
+     "seat_sag": 0.417
     },
     {
      "do": "say",
@@ -17165,7 +17165,7 @@
      "pose": "sit",
      "pose_reason": "坐下陪成年客人談話。",
      "pose_support": "左椅座面 x=204.25～272.25、y=209；腳底在地板 y=265.5。",
-     "seat_sag": 0.536
+     "seat_sag": 0.509
     },
     {
      "do": "actor",
@@ -17182,7 +17182,7 @@
      "pose": "sit",
      "pose_reason": "坐下把想寫給朋友的話說完。",
      "pose_support": "右椅座面 x=377.75～442.75、y=209；雙腳落在地板 y=265.5。",
-     "seat_sag": 0.446
+     "seat_sag": 0.417
     },
     {
      "do": "say",
@@ -17285,7 +17285,7 @@
      "pose": "sit",
      "pose_reason": "坐下陪成年客人談話。",
      "pose_support": "左椅座面 x=204.25～272.25、y=209；腳底在地板 y=265.5。",
-     "seat_sag": 0.536
+     "seat_sag": 0.509
     },
     {
      "do": "actor",
@@ -17302,7 +17302,7 @@
      "pose": "sit",
      "pose_reason": "坐下把想寫給朋友的話說完。",
      "pose_support": "右椅座面 x=377.75～442.75、y=209；雙腳落在地板 y=265.5。",
-     "seat_sag": 0.446
+     "seat_sag": 0.417
     },
     {
      "do": "say",
@@ -17354,7 +17354,7 @@
      "pose": "sit",
      "pose_reason": "坐下陪成年客人談話。",
      "pose_support": "左椅座面 x=204.25～272.25、y=209；腳底在地板 y=265.5。",
-     "seat_sag": 0.536
+     "seat_sag": 0.509
     },
     {
      "do": "actor",
@@ -17371,7 +17371,7 @@
      "pose": "sit",
      "pose_reason": "坐下把想寫給朋友的話說完。",
      "pose_support": "右椅座面 x=377.75～442.75、y=209；雙腳落在地板 y=265.5。",
-     "seat_sag": 0.446
+     "seat_sag": 0.417
     },
     {
      "do": "say",

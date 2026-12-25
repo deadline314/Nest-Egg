@@ -19,6 +19,7 @@ func run() -> void:
 	_test_reference_geometry()
 	_test_cloth_binding()
 	_test_pose_part_attachments()
+	_test_every_pose_set_is_used()
 	await _test_real_rigs()
 	await _test_part_behaviour()
 	_test_pose_snapshot()
@@ -316,6 +317,20 @@ func _test_cloth_binding() -> void:
 	check(rig._make_limb_mesh(&"coat_1", texture, null, texture.size, Vector2.ZERO, Vector2.ZERO, 1.0, true, &"missing") == null, "missing cloth partner safely falls back to a rigid part")
 	check(rig._make_limb_mesh(&"coat_1", texture, null, texture.size, Vector2.ZERO, Vector2.ZERO, 1.0, true, &"chest") == null, "unrelated cloth partner cannot bind to the wrong chain")
 	rig.queue_free()
+
+
+## 坐、蹲、跪的專屬零件資料有錯時，遊戲只記一行警告就退回舊外觀（NE-661）：每個角色登記的每一組都要真的換得上。
+func _test_every_pose_set_is_used() -> void:
+	for skin in DirAccess.get_directories_at("res://art/characters"):
+		var sets: Dictionary = RigLibrary.character(skin).get("pose_parts", {})
+		if sets.is_empty():
+			continue
+		var rig := CharacterRig.new()
+		runner.add_child(rig)
+		rig.setup(skin)
+		for pose: String in sets:
+			check(rig.set_pose_parts(StringName(pose)), "%s: the parts drawn for %s are accepted" % [skin, pose])
+		rig.free()
 
 
 ## Pose-part runtime coverage uses an explicitly marked synthetic config injected into the real Rin skin cache.

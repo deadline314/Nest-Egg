@@ -18,7 +18,7 @@ STAGE_ID = "ch1_pawnshop_dinner"
 KITCHEN = Kitchen("ch1_night_kitchen")
 SHOT = standing_shot(FLOOR, 256, 1.5)
 LAMP_SHOT = (256, 45, 1.5)               # 開場先看到餐桌上方那盞紙罩吊燈，再往下移到桌邊
-RIN_X, RIN_SAG = 204, 0.531
+RIN_X, RIN_SAG = 204, 0.528
 K_X, K_SAG = 306, 0.383
 SEATED = {
     "rin": dict(pose="sit", pose_reason="回家吃晚飯，坐在有靠背的餐椅上。", pose_support="左邊那張餐椅的椅面，背靠椅背；雙腳落在廚房地板。"),

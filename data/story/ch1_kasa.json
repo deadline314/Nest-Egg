@@ -2221,7 +2221,7 @@
      "facing": 1,
      "scale": 2.0,
      "weapon": "",
-     "seat_sag": 0.531,
+     "seat_sag": 0.528,
      "layer": 1,
      "hands_still": true,
      "pose": "sit",
@@ -3430,7 +3430,7 @@
      "facing": 1,
      "scale": 2.0,
      "weapon": "",
-     "seat_sag": 0.531,
+     "seat_sag": 0.528,
      "layer": 1,
      "hands_still": true,
      "pose": "sit",
@@ -4460,7 +4460,7 @@
      "facing": -1,
      "scale": 2.2,
      "weapon": "",
-     "seat_sag": 0.544,
+     "seat_sag": 0.536,
      "speaker": "egret",
      "pose": "sit",
      "pose_reason": "鷺在屋頂等凜，坐在水塔邊的電箱上。",
@@ -5082,17 +5082,17 @@
      "kind": "rin",
      "pos": [
       247,
-      251
+      249
      ],
      "facing": 1,
      "scale": 2.0,
      "weapon": "",
-     "seat_sag": 0.234,
+     "seat_sag": 0.224,
      "speaker": "rin",
      "pose": "sit",
      "pose_reason": "深夜在阿梨的店裡歇腳，坐在吧台凳上和她說話。",
      "pose_support": "復原館第四張吧台凳座面：舞台 x=232～257、y=203（舞台 furniture 的 bar_stool_4）；腳踩在凳子底座那一層的地面。",
-     "ground": 251
+     "ground": 249
     },
     {
      "do": "say",
@@ -5200,17 +5200,17 @@
      "kind": "rin",
      "pos": [
       247,
-      251
+      249
      ],
      "facing": 1,
      "scale": 2.0,
      "weapon": "",
-     "seat_sag": 0.234,
+     "seat_sag": 0.224,
      "speaker": "rin",
      "pose": "sit",
      "pose_reason": "深夜在阿梨的店裡歇腳，坐在吧台凳上和她說話。",
      "pose_support": "復原館第四張吧台凳座面：舞台 x=232～257、y=203（舞台 furniture 的 bar_stool_4）；腳踩在凳子底座那一層的地面。",
-     "ground": 251
+     "ground": 249
     },
     {
      "do": "say",
@@ -5312,17 +5312,17 @@
      "kind": "rin",
      "pos": [
       247,
-      251
+      249
      ],
      "facing": 1,
      "scale": 2.0,
      "weapon": "",
-     "seat_sag": 0.234,
+     "seat_sag": 0.224,
      "speaker": "rin",
      "pose": "sit",
      "pose_reason": "深夜在阿梨的店裡歇腳，坐在吧台凳上和她說話。",
      "pose_support": "復原館第四張吧台凳座面：舞台 x=232～257、y=203（舞台 furniture 的 bar_stool_4）；腳踩在凳子底座那一層的地面。",
-     "ground": 251
+     "ground": 249
     },
     {
      "do": "say",
@@ -5391,17 +5391,17 @@
      "kind": "rin",
      "pos": [
       247,
-      251
+      249
      ],
      "facing": 1,
      "scale": 2.0,
      "weapon": "",
-     "seat_sag": 0.234,
+     "seat_sag": 0.224,
      "speaker": "rin",
      "pose": "sit",
      "pose_reason": "深夜在阿梨的店裡歇腳，坐在吧台凳上和她說話。",
      "pose_support": "復原館第四張吧台凳座面：舞台 x=232～257、y=203（舞台 furniture 的 bar_stool_4）；腳踩在凳子底座那一層的地面。",
-     "ground": 251
+     "ground": 249
     },
     {
      "do": "say",
@@ -5479,17 +5479,17 @@
      "kind": "rin",
      "pos": [
       247,
-      251
+      249
      ],
      "facing": 1,
      "scale": 2.0,
      "weapon": "",
-     "seat_sag": 0.234,
+     "seat_sag": 0.224,
      "speaker": "rin",
      "pose": "sit",
      "pose_reason": "深夜在阿梨的店裡歇腳，坐在吧台凳上和她說話。",
      "pose_support": "復原館第四張吧台凳座面：舞台 x=232～257、y=203（舞台 furniture 的 bar_stool_4）；腳踩在凳子底座那一層的地面。",
-     "ground": 251
+     "ground": 249
     },
     {
      "do": "say",
@@ -5631,17 +5631,17 @@
      "kind": "rin",
      "pos": [
       247,
-      251
+      249
      ],
      "facing": 1,
      "scale": 2.0,
      "weapon": "",
-     "seat_sag": 0.234,
+     "seat_sag": 0.224,
      "speaker": "rin",
      "pose": "sit",
      "pose_reason": "深夜在阿梨的店裡歇腳，坐在吧台凳上和她說話。",
      "pose_support": "復原館第四張吧台凳座面：舞台 x=232～257、y=203（舞台 furniture 的 bar_stool_4）；腳踩在凳子底座那一層的地面。",
-     "ground": 251
+     "ground": 249
     },
     {
      "do": "say",
@@ -5700,17 +5700,17 @@
      "kind": "rin",
      "pos": [
       247,
-      251
+      249
      ],
      "facing": 1,
      "scale": 2.0,
      "weapon": "",
-     "seat_sag": 0.234,
+     "seat_sag": 0.224,
      "speaker": "rin",
      "pose": "sit",
      "pose_reason": "深夜在阿梨的店裡歇腳，坐在吧台凳上和她說話。",
      "pose_support": "復原館第四張吧台凳座面：舞台 x=232～257、y=203（舞台 furniture 的 bar_stool_4）；腳踩在凳子底座那一層的地面。",
-     "ground": 251
+     "ground": 249
     },
     {
      "do": "say",
@@ -5819,17 +5819,17 @@
      "kind": "rin",
      "pos": [
       247,
-      251
+      249
      ],
      "facing": 1,
      "scale": 2.0,
      "weapon": "",
-     "seat_sag": 0.234,
+     "seat_sag": 0.224,
      "speaker": "rin",
      "pose": "sit",
      "pose_reason": "深夜在阿梨的店裡歇腳，坐在吧台凳上和她說話。",
      "pose_support": "復原館第四張吧台凳座面：舞台 x=232～257、y=203（舞台 furniture 的 bar_stool_4）；腳踩在凳子底座那一層的地面。",
-     "ground": 251
+     "ground": 249
     },
     {
      "do": "say",
@@ -5948,17 +5948,17 @@
      "kind": "rin",
      "pos": [
       247,
-      251
+      249
      ],
      "facing": 1,
      "scale": 2.0,
      "weapon": "",
-     "seat_sag": 0.234,
+     "seat_sag": 0.224,
      "speaker": "rin",
      "pose": "sit",
      "pose_reason": "深夜在阿梨的店裡歇腳，坐在吧台凳上和她說話。",
      "pose_support": "復原館第四張吧台凳座面：舞台 x=232～257、y=203（舞台 furniture 的 bar_stool_4）；腳踩在凳子底座那一層的地面。",
-     "ground": 251
+     "ground": 249
     },
     {
      "do": "reach",
@@ -6164,17 +6164,17 @@
      "kind": "rin",
      "pos": [
       247,
-      251
+      249
      ],
      "facing": 1,
      "scale": 2.0,
      "weapon": "",
-     "seat_sag": 0.234,
+     "seat_sag": 0.224,
      "speaker": "rin",
      "pose": "sit",
      "pose_reason": "深夜在阿梨的店裡歇腳，坐在吧台凳上和她說話。",
      "pose_support": "復原館第四張吧台凳座面：舞台 x=232～257、y=203（舞台 furniture 的 bar_stool_4）；腳踩在凳子底座那一層的地面。",
-     "ground": 251
+     "ground": 249
     },
     {
      "do": "reach",
@@ -6303,17 +6303,17 @@
      "kind": "rin",
      "pos": [
       247,
-      251
+      249
      ],
      "facing": 1,
      "scale": 2.0,
      "weapon": "",
-     "seat_sag": 0.234,
+     "seat_sag": 0.224,
      "speaker": "rin",
      "pose": "sit",
      "pose_reason": "深夜在阿梨的店裡歇腳，坐在吧台凳上和她說話。",
      "pose_support": "復原館第四張吧台凳座面：舞台 x=232～257、y=203（舞台 furniture 的 bar_stool_4）；腳踩在凳子底座那一層的地面。",
-     "ground": 251
+     "ground": 249
     },
     {
      "do": "say",
@@ -6520,17 +6520,17 @@
      "kind": "rin",
      "pos": [
       247,
-      251
+      249
      ],
      "facing": 1,
      "scale": 2.0,
      "weapon": "",
-     "seat_sag": 0.234,
+     "seat_sag": 0.224,
      "speaker": "rin",
      "pose": "sit",
      "pose_reason": "深夜在阿梨的店裡歇腳，坐在吧台凳上和她說話。",
      "pose_support": "復原館第四張吧台凳座面：舞台 x=232～257、y=203（舞台 furniture 的 bar_stool_4）；腳踩在凳子底座那一層的地面。",
-     "ground": 251
+     "ground": 249
     },
     {
      "do": "say",
@@ -6590,17 +6590,17 @@
      "kind": "rin",
      "pos": [
       247,
-      251
+      249
      ],
      "facing": 1,
      "scale": 2.0,
      "weapon": "",
-     "seat_sag": 0.234,
+     "seat_sag": 0.224,
      "speaker": "rin",
      "pose": "sit",
      "pose_reason": "深夜在阿梨的店裡歇腳，坐在吧台凳上和她說話。",
      "pose_support": "復原館第四張吧台凳座面：舞台 x=232～257、y=203（舞台 furniture 的 bar_stool_4）；腳踩在凳子底座那一層的地面。",
-     "ground": 251
+     "ground": 249
     },
     {
      "do": "say",
@@ -8533,7 +8533,7 @@
      "facing": 1,
      "scale": 1.7,
      "weapon": "",
-     "seat_sag": 0.634,
+     "seat_sag": 0.642,
      "speaker": "rin",
      "pose": "sit",
      "pose_reason": "留下來吃阿梨請的麵，坐在攤前的長凳上。",
@@ -8741,7 +8741,7 @@
      "facing": 1,
      "scale": 1.7,
      "weapon": "",
-     "seat_sag": 0.634,
+     "seat_sag": 0.642,
      "speaker": "rin",
      "pose": "sit",
      "pose_reason": "留下來吃阿梨請的麵，坐在攤前的長凳上。",
@@ -8973,7 +8973,7 @@
      "facing": 1,
      "scale": 2.5,
      "weapon": "",
-     "seat_sag": 0.58,
+     "seat_sag": 0.578,
      "speaker": "rin",
      "pose": "sit",
      "pose_reason": "復原後坐在檢查台邊緣醒來。",
@@ -9151,7 +9151,7 @@
      "facing": 1,
      "scale": 2.5,
      "weapon": "",
-     "seat_sag": 0.58,
+     "seat_sag": 0.578,
      "speaker": "rin",
      "pose": "sit",
      "pose_reason": "復原後坐在檢查台邊緣醒來。",
@@ -9211,7 +9211,7 @@
      "facing": 1,
      "scale": 2.5,
      "weapon": "",
-     "seat_sag": 0.58,
+     "seat_sag": 0.578,
      "speaker": "rin",
      "pose": "sit",
      "pose_reason": "復原後坐在檢查台邊緣醒來。",
@@ -10534,7 +10534,7 @@
      "facing": -1,
      "scale": 2.2,
      "weapon": "",
-     "seat_sag": 0.544,
+     "seat_sag": 0.536,
      "speaker": "egret",
      "pose": "sit",
      "pose_reason": "鷺在屋頂等凜，坐在水塔邊的電箱上。",
@@ -10658,7 +10658,7 @@
      "facing": -1,
      "scale": 2.2,
      "weapon": "",
-     "seat_sag": 0.544,
+     "seat_sag": 0.536,
      "speaker": "egret",
      "pose": "sit",
      "pose_reason": "鷺在屋頂等凜，坐在水塔邊的電箱上。",
@@ -11337,7 +11337,7 @@
      "facing": 1,
      "scale": 2.5,
      "weapon": "",
-     "seat_sag": 0.58,
+     "seat_sag": 0.578,
      "speaker": "rin",
      "pose": "sit",
      "pose_reason": "復原後坐在檢查台邊緣醒來。",
@@ -11433,7 +11433,7 @@
      "facing": 1,
      "scale": 2.5,
      "weapon": "",
-     "seat_sag": 0.58,
+     "seat_sag": 0.578,
      "speaker": "rin",
      "pose": "sit",
      "pose_reason": "復原後坐在檢查台邊緣醒來。",
@@ -11506,7 +11506,7 @@
      "facing": 1,
      "scale": 2.5,
      "weapon": "",
-     "seat_sag": 0.58,
+     "seat_sag": 0.578,
      "speaker": "rin",
      "pose": "sit",
      "pose_reason": "復原後坐在檢查台邊緣醒來。",
@@ -11600,7 +11600,7 @@
      "facing": 1,
      "scale": 2.5,
      "weapon": "",
-     "seat_sag": 0.58,
+     "seat_sag": 0.578,
      "speaker": "rin",
      "pose": "sit",
      "pose_reason": "復原後坐在檢查台邊緣醒來。",
@@ -11829,7 +11829,7 @@
      "facing": 1,
      "scale": 2.5,
      "weapon": "",
-     "seat_sag": 0.58,
+     "seat_sag": 0.578,
      "speaker": "rin",
      "pose": "sit",
      "pose_reason": "復原後坐在檢查台邊緣醒來。",
@@ -14264,7 +14264,7 @@
      "layer": 0,
      "speaker": "rin",
      "pose": "sit",
-     "seat_sag": 0.339,
+     "seat_sag": 0.316,
      "soles_lit": false,
      "hands_still": true,
      "pose_reason": "坐下來等老K換鞋底的電池。",
@@ -14546,17 +14546,17 @@
      "kind": "rin",
      "pos": [
       247,
-      251
+      249
      ],
      "facing": 1,
      "scale": 2.0,
      "weapon": "",
-     "seat_sag": 0.234,
+     "seat_sag": 0.224,
      "speaker": "rin",
      "pose": "sit",
      "pose_reason": "深夜在阿梨的店裡歇腳，坐在吧台凳上和她說話。",
      "pose_support": "復原館第四張吧台凳座面：舞台 x=232～257、y=203（舞台 furniture 的 bar_stool_4）；腳踩在凳子底座那一層的地面。",
-     "ground": 251
+     "ground": 249
     },
     {
      "do": "choice",
