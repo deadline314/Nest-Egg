@@ -10,6 +10,7 @@
    ],
    "note": "門洞（含門框）約 2.0–2.4 公尺；和關卡裡可通行的門（多數 68 像素）一致"
   },
+  "stoop": {"h": [1.45, 1.75], "note": "門加門前的石階：門洞約 1.24H，三階各約 0.1H"},
   "gate": {
    "h": [
     0.85,
@@ -634,8 +635,8 @@
   "common__conduit_cut": "wall_decor",
   "common__pen_gate": "gate",
   "common__door_light": "decal",
-  "common__house_entry": "door",
-  "common__house_entry_broken": "door",
+  "common__house_entry": "stoop",
+  "common__house_entry_broken": "stoop",
   "common__guard_door": "door",
   "common__guard_door_open": "door",
   "common__door_intercom": "wall_decor",
