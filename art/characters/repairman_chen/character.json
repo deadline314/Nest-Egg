@@ -24,7 +24,7 @@
       ],
       "touched_up": true,
       "hip_fitted": true,
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "tools/comfyui/pose_redraw.py"
     },
     "torso": {
       "file": "parts/torso.png",
@@ -54,16 +54,24 @@
     "leg_upper": {
       "file": "parts/leg_upper.png",
       "size": [
-        166,
-        317
+        204,
+        284
       ],
       "pivot": [
-        80.19,
-        70.84
+        119.19,
+        35.84
       ],
       "hip_fitted": true,
-      "joint_edges": [-3.61, -3.48, -3.46, -3.73, -3.71, -3.59, -3.78],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "joint_edges": [
+        -3.61,
+        -3.48,
+        -3.46,
+        -3.73,
+        -3.71,
+        -3.59,
+        -3.78
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
     },
     "leg_lower": {
       "file": "parts/leg_lower.png",
@@ -75,8 +83,16 @@
         79.46,
         9.42
       ],
-      "joint_edges": [-3.61, -3.48, -3.46, -3.73, -3.71, -3.59, -3.78],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "joint_edges": [
+        -3.61,
+        -3.48,
+        -3.46,
+        -3.73,
+        -3.71,
+        -3.59,
+        -3.78
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
     },
     "foot": {
       "file": "parts/foot.png",
@@ -101,7 +117,15 @@
         66.84,
         22.31
       ],
-      "joint_edges": [2.91, 2.99, 3.1, 3.19, 2.98, 3.01, 2.8],
+      "joint_edges": [
+        2.91,
+        2.99,
+        3.1,
+        3.19,
+        2.98,
+        3.01,
+        2.8
+      ],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "arm_lower": {
@@ -114,7 +138,15 @@
         64.06,
         9.58
       ],
-      "joint_edges": [2.91, 2.99, 3.1, 3.19, 2.98, 3.01, 2.8],
+      "joint_edges": [
+        2.91,
+        2.99,
+        3.1,
+        3.19,
+        2.98,
+        3.01,
+        2.8
+      ],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "hand": {
@@ -152,6 +184,18 @@
         188.07
       ],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "tool_belt": {
+      "pivot": [
+        146.0,
+        75.0
+      ],
+      "file": "parts/tool_belt.png",
+      "size": [
+        243,
+        162
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
     }
   },
   "parts": [
@@ -250,6 +294,12 @@
       "texture": "hand",
       "bone": "hand_front",
       "z": 10
+    },
+    {
+      "name": "tool_belt",
+      "texture": "tool_belt",
+      "bone": "hip",
+      "z": 4
     }
   ]
 }

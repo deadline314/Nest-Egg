@@ -47,16 +47,24 @@
     "leg_upper": {
       "file": "parts/leg_upper.png",
       "size": [
-        196,
-        352
+        205,
+        331
       ],
       "pivot": [
-        96.49,
-        87.98
+        106.49,
+        64.98
       ],
       "hip_fitted": true,
-      "joint_edges": [-3.0, -2.51, -2.56, -2.69, -2.69, -2.99, -3.2],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "joint_edges": [
+        -3.0,
+        -2.51,
+        -2.56,
+        -2.69,
+        -2.69,
+        -2.99,
+        -3.2
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
     },
     "leg_lower": {
       "file": "parts/leg_lower.png",
@@ -68,7 +76,15 @@
         85.28,
         12.0
       ],
-      "joint_edges": [-3.0, -2.51, -2.56, -2.69, -2.69, -2.99, -3.2],
+      "joint_edges": [
+        -3.0,
+        -2.51,
+        -2.56,
+        -2.69,
+        -2.69,
+        -2.99,
+        -3.2
+      ],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "foot": {
@@ -94,7 +110,15 @@
         66.15,
         48.43
       ],
-      "joint_edges": [2.0, 1.88, 1.72, 1.57, 1.57, 1.62, 1.57],
+      "joint_edges": [
+        2.0,
+        1.88,
+        1.72,
+        1.57,
+        1.57,
+        1.62,
+        1.57
+      ],
       "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "arm_lower": {
@@ -107,7 +131,15 @@
         51.28,
         58.23
       ],
-      "joint_edges": [2.0, 1.88, 1.72, 1.57, 1.57, 1.62, 1.57],
+      "joint_edges": [
+        2.0,
+        1.88,
+        1.72,
+        1.57,
+        1.57,
+        1.62,
+        1.57
+      ],
       "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "hand": {

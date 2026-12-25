@@ -20,7 +20,8 @@ full round knee on both halves, so the joint stays closed while the pose is take
   "prompt", "seed", "references": more pictures for the model to look at
   "drawing": file               the approved picture (redraw_s<seed>.png)
   "retouch": [marks]            small corrections on it before cutting; {"poly", "factor", "soft"} darkens or lightens an area
-                                {"thin": polygon, "keep": 2.6, "below": 24} takes a too heavy outline down to `keep` pixels and removes ink inside
+                                {"thin": polygon, "keep": 2.6, "below": 24} takes a too heavy outline down to `keep` pixels and removes ink inside;
+                                "keep": [[y, pixels], ...] follows the picture downwards, for a line that swells and runs out
   "again": {"mask", "guide", "prompt", "seed", "drawing"}   second pass over small spots of the retouched drawing (draw --again); once it
                                 has a "drawing" (again_s<seed>.png) that one is cut, after a "retouch" of its own
   "cut_tint": 0.86              brightness of the drawn pieces in the game, when the drawing came out lighter than the standing legs
@@ -29,6 +30,15 @@ full round knee on both halves, so the joint stays closed while the pose is take
        "under": outline         hidden area that continues the piece below its neighbour, in the colour of its own nearest pixel
        "erase": outline         no drawing: the standing texture (texture pixels) without this area
        "same": true             the standing texture as it is, only the "tints" or "z" of this pose
+  "standing": true              the pieces become the standing textures themselves instead of a set for one pose (they bend at the knee as before).
+                                `base` needs no dump then: near thigh and shin upright, 1:1 with their textures, hip joint near (200, 110). Run it before
+                                the first `cut`. "upright": {file: {"from": picture in <work>, "tint"}} lays an earlier picture of the whole figure
+                                over it at the hip, without coloured rims, for a "picture" piece
+       "fresh": [outline, ...]  "standing": where the drawing counts, "mask" when not given; the texture stays as it is everywhere else
+       "marks": [marks]         with "erase": drawn on the texture afterwards (texture pixels and colours)
+       "lines": [marks]         "standing": the same on the finished texture, whichever way it was made
+       "picture": file          cut from this picture instead of the drawing, "retouch": its own marks
+       "part": {"bone", "z", "tint"}   a slot the character does not have yet: a new part on that bone
   "bones": {...}                written by `base`: transforms of the bones in this pose (window pixels)
 """
 import argparse
@@ -100,14 +110,16 @@ def bone_matrix(xform: list) -> np.ndarray:
     return np.array([[xx, yx, ox], [xy, yy, oy], [0, 0, 1]], float)
 
 
-def thinned(picture: np.ndarray, area: np.ndarray, keep: float, below: int) -> np.ndarray:
+def thinned(picture: np.ndarray, area: np.ndarray, keep: float | list, below: int) -> np.ndarray:
     """Ink (every channel under `below`) deeper than `keep` pixels inside the figure takes the colour of the cloth next to it."""
+    if isinstance(keep, list):
+        keep = np.interp(np.arange(len(picture)), *np.array(keep, float).T)[:, None]
     solid = picture[..., 3] > 128
-    ink = ndimage.binary_dilation(solid & area & (picture[..., :3].max(axis=2) < below), iterations=2) & solid
-    extra = ink & area & (ndimage.distance_transform_edt(solid) > keep)
+    ink = ndimage.binary_dilation(solid & area & (picture[..., :3].max(axis=2) < below), iterations=2) & solid & area
+    stays = np.clip(keep + 1 - ndimage.distance_transform_edt(solid), 0, 1)[..., None]
     nearest = ndimage.distance_transform_edt(ink | ~solid | ~area, return_distances=False, return_indices=True)
     out = picture.copy()
-    out[extra, :3] = picture[nearest[0][extra], nearest[1][extra], :3]
+    out[ink, :3] = (picture[..., :3] * stays + picture[tuple(nearest)][..., :3] * (1 - stays)).round()[ink]
     return out
 
 
@@ -142,6 +154,37 @@ def make_base(folder: Path, config: dict, dump_dir: Path) -> None:
     Image.fromarray(picture).save(folder / "base.png")
     shift = np.array([[1, 0, -x], [0, 1, -y], [0, 0, 1]], float)
     config["bones"] = {bone["name"]: (shift @ bone_matrix(bone["xform"]))[:2].round(5).tolist() for bone in dump["bones"]}
+    print(f"base.png {w}x{h}")
+
+
+def make_standing_base(folder: Path, config: dict) -> None:
+    sys.path.insert(0, str(ROOT / "tools/assets"))
+    from tint_rims import tint
+    work = folder.parents[1]
+    recipe = json.loads((ROOT / f"tools/comfyui/recipes/{work.name}.json").read_text(encoding="utf8"))
+    spec = json.loads((ROOT / recipe["spec"]).read_text(encoding="utf8"))
+    character = json.loads((ROOT / f"art/characters/{work.name}/character.json").read_text(encoding="utf8"))
+    rig = json.loads((ROOT / character["rig"].removeprefix("res://")).read_text(encoding="utf8"))
+    scale, w, h = character["texture_scale"], 416, 512
+    knee = np.array(next(bone["pos"] for bone in rig["bones"] if bone["name"] == "leg_front_lower")) / scale
+    parts = {part["name"]: part for part in character["parts"]}
+    pivot = np.array(character["textures"][parts["leg_front_upper"]["texture"]]["pivot"])
+    hip = np.array([200, 110]) + pivot % 1      # so that its pixels stay on whole pixels
+    canvas = np.zeros((h, w, 4), np.float32)
+    for name, joint in (("leg_front_lower", hip + knee), ("leg_front_upper", hip)):
+        texture = character["textures"][parts[name]["texture"]]
+        picture = premultiplied(load(ROOT / "art/characters" / work.name / texture["file"]))
+        picture[..., :3] = (picture[..., :3] * parts[name].get("tint", 1.0)).clip(0, 255)
+        x, y = np.round(joint - texture["pivot"]).astype(int).tolist()
+        canvas = over(canvas, cv2.warpAffine(picture, np.array([[1, 0, x], [0, 1, y]], float), (w, h), flags=cv2.INTER_NEAREST))
+    Image.fromarray(straight(canvas)).save(folder / "base.png")
+    size = spec["tex_px_per_wp"] / spec["illustration_px_per_wp"]
+    for file, source in config.get("upright", {}).items():
+        whole = premultiplied(tint(load(work / source["from"])[..., [2, 1, 0, 3]])[..., [2, 1, 0, 3]])
+        whole[..., :3] = (whole[..., :3] * source.get("tint", 1.0)).clip(0, 255)
+        x, y = hip - size * np.array(spec["joints"]["hip"])
+        Image.fromarray(straight(cv2.warpAffine(whole, np.array([[size, 0, x], [0, size, y]]), (w, h), flags=cv2.INTER_AREA))).save(folder / file)
+    config["bones"] = {name: [[round(1 / scale, 5), 0, round(hip[0], 3)], [0, round(1 / scale, 5), round(hip[1], 3)]] for name in ("hip", "leg_front_upper")}
     print(f"base.png {w}x{h}")
 
 
@@ -180,29 +223,44 @@ def picture(folder: Path, config: dict) -> np.ndarray:
 
 def cut(folder: Path, config: dict, character_dir: Path, character: dict) -> None:
     pose, parts = folder.name, {part["name"]: part for part in character["parts"]}
+    standing_pose = config.get("standing", False)
     drawing = picture(folder, config) if "drawing" in config else None
     entries = []
     for slot, piece in config["pieces"].items():
+        if "part" in piece and slot not in parts:
+            parts[slot] = {"name": slot, "texture": slot, **piece["part"]}
+            character["parts"].append(parts[slot])
+            character["textures"][slot] = {"pivot": [0, 0]}
         base = parts[slot]
         standing = character["textures"][base["texture"]]
         name, texture = base["texture"], standing
         if not piece.get("same"):
-            old = premultiplied(load(character_dir / standing["file"]))
+            old = premultiplied(load(character_dir / standing["file"])) if "file" in standing else np.zeros((1, 1, 4), np.float32)
             pivot = np.array(standing["pivot"], float)
-            name = f"{slot}_{pose}"
+            if not standing_pose:
+                name = f"{slot}_{pose}"
             if "erase" in piece:
                 size = old.shape[1::-1]
                 made = old * (1 - filled(piece["erase"], size)[..., None])
+                if "marks" in piece:
+                    made = premultiplied(marked(straight(made), piece["marks"]))
             else:
                 # texture pixel -> bone -> window pixel; the canvas grows to hold a buttock wider than the standing thigh
                 scale = character["texture_scale"]
                 offset = np.array(base.get("pos", base.get("offset", [0, 0])), float)
                 to_window = np.vstack([config["bones"][base["bone"]], [0, 0, 1]]) @ np.array([[scale, 0, offset[0]], [0, scale, offset[1]], [0, 0, 1]])
-                own = drawing * filled(piece["outline"], drawing.shape[1::-1])[..., None]
+                shown = premultiplied(marked(load(folder / piece["picture"]), piece.get("retouch", []))) if "picture" in piece else drawing
+                own = shown * filled(piece["outline"], shown.shape[1::-1])[..., None]
+                if standing_pose:  # the game brightens the part again
+                    own[..., :3] /= base.get("tint", 1.0)
+                    if "picture" not in piece:
+                        fresh = np.max([filled(area, shown.shape[1::-1]) for area in piece.get("fresh", config["mask"])], axis=0)[..., None]
+                        stays = cv2.warpAffine(old, (to_window @ np.array([[1, 0, -pivot[0]], [0, 1, -pivot[1]], [0, 0, 1]]))[:2], shown.shape[1::-1], flags=cv2.INTER_NEAREST)
+                        own = own * fresh + stays * (1 - fresh)
                 if "under" in piece:
                     solid = own[..., 3] > 250
                     nearest = ndimage.distance_transform_edt(~solid, return_distances=False, return_indices=True)
-                    own = over(drawing[tuple(nearest)] * filled(piece["under"], drawing.shape[1::-1])[..., None], own)
+                    own = over(shown[tuple(nearest)] * filled(piece["under"], shown.shape[1::-1])[..., None], own)
                 ys, xs = np.nonzero(own[..., 3] > 0)
                 corners = np.linalg.inv(to_window) @ np.array([[x, y, 1] for x in (xs.min(), xs.max()) for y in (ys.min(), ys.max())], float).T
                 low = np.floor(np.minimum(corners[:2].min(1) + pivot, 0)).astype(int) - 2
@@ -213,19 +271,26 @@ def cut(folder: Path, config: dict, character_dir: Path, character: dict) -> Non
                 pivot = pivot - low
                 solid = np.nonzero(made[..., 3] > 8)
                 y0, y1, x0, x1 = max(solid[0].min() - 2, 0), solid[0].max() + 3, max(solid[1].min() - 2, 0), solid[1].max() + 3
+                if standing_pose:  # a standing part may begin below its joint, under a coat
+                    x0, y0 = min(x0, int(pivot[0])), min(y0, int(pivot[1]))
                 made = made[y0:y1, x0:x1]
                 pivot = pivot - (x0, y0)
                 if (pivot < 0).any() or (pivot > made.shape[1::-1]).any():
                     raise ValueError(f"{folder}/redraw.json pieces.{slot}: the outline does not reach the joint")
-            Image.fromarray(straight(made)).save(character_dir / f"parts/{name}.png")
-            texture = {"file": f"parts/{name}.png", "size": list(made.shape[1::-1]), "pivot": pivot.round(2).tolist(),
-                       "note": "tools/comfyui/pose_redraw.py"}
+            Image.fromarray(marked(straight(made), piece.get("lines", []))).save(character_dir / f"parts/{name}.png")
+            texture = {**(standing if standing_pose else {}), "file": f"parts/{name}.png", "size": list(made.shape[1::-1]),
+                       "pivot": pivot.round(2).tolist(), "note": "tools/comfyui/pose_redraw.py"}
             character["textures"][name] = texture
+        if standing_pose:
+            print(f"  {slot}: {texture['size']}")
+            continue
         drawn = "outline" in piece
         tint = config.get("cut_tint", 1.0) if drawn else config.get("tints", {}).get(slot)  # the drawing already shows the far leg darker
         entries.append({"slot": slot, "texture": name, "bone": base["bone"], **({"z": piece["z"]} if "z" in piece else {}),
                         **({"tint": tint} if tint is not None else {}), **({"rigid": True} if drawn else {})})
         print(f"  {pose}/{slot}: {name} {texture['size']}")
+    if standing_pose:
+        return
     character.setdefault("pose_parts", {})[pose] = {"parts": entries, **({"switch": config["switch"]} if "switch" in config else {})}
 
 
@@ -233,7 +298,7 @@ def cut_character(character_id: str, work: Path, poses: list[str] | None = None)
     character_dir = ROOT / "art/characters" / character_id
     path = character_dir / "character.json"
     character = json.loads(path.read_text(encoding="utf8"))
-    for config_path in sorted((work / "poses").glob("*/redraw.json")):
+    for config_path in sorted((work / "poses").glob("*/redraw.json"), key=lambda path: (path.parent.name != "stand", path)):  # poses are cut from the standing parts
         config = json.loads(config_path.read_text(encoding="utf8"))
         if (poses is None or config_path.parent.name in poses) and "pieces" in config:
             cut(config_path.parent, config, character_dir, character)
@@ -256,7 +321,10 @@ def main() -> None:
     path = folder / "redraw.json"
     config = json.loads(path.read_text(encoding="utf8"))
     if args.step == "base":
-        make_base(folder, config, args.dump)
+        if config.get("standing"):
+            make_standing_base(folder, config)
+        else:
+            make_base(folder, config, args.dump)
         path.write_text(json.dumps(config, ensure_ascii=False, indent=1) + "\n", encoding="utf8", newline="\n")
     else:
         draw(folder, config, args.seed, args.again)
