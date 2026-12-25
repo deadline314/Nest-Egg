@@ -447,6 +447,7 @@ def build_ledger_front():
     # 來還錢的人在這裡等門開（BG-140）：裂了的塑膠椅、沒喝完的咖啡，門邊是他們帶來的傘。
     a.prop('gate_hall__waiting_bench', 40, dx=8)
     a.prop('harbor_street__umbrella_stand', 50, dx=2)
+    a.prop('common__door_intercom', 50, y=17, dx=5, support='wall')   # 帳房門邊的對講機，小燈一直亮著（ST-90）
     a.prop('gate_hall__notice_board', 42, y=16, support='wall')   # 椅子上方貼著誰欠多少的名單（BG-124）
     # 還不出錢的人拿來抵債、還沒清點的家當（BG-124）：連輪椅都收。
     a.prop('anchor_phone_booth__leaning_bicycle', 8)
@@ -575,9 +576,10 @@ def build_harbor_street():
                    (24, 'roof_across_apartment', '0', ['1', '0'], '0'),
                    (28, 'street_wall', '0', [], '0'),                        # 電話亭後面的巷口
                    (32, 'roof_across_apartment', '00', ['12', '30'], '00'),
-                   (40, 'across_shopfront', '00', ['01', '22'], '00'),
+                   (40, 'street_shop', '13', ['20'], '01'),                  # 有石階的住家：街坊搬冰箱上樓的地方（ST-90）
                    (48, 'across_shutter_block', '00', ['03', '12'], '00'),
                    (56, 'roof_across_apartment', '00', ['21', '03'], '00')]
+    a.prop('common__house_entry', 41, y=35)
     # 粉紅的亮窗只放在最上面一層（霧最濃的地方），亮度才和修前的窗一樣，不比修前亮。
     # 正常大小的牆前成組（BG-124）：當舖門上掛招牌、門邊傘架；食堂門左邊停第一章那台棚子高過頭的魚車
     # （原本那台小魚車只到凜的胸口）；巷口的電話亭站在矮牆前面。

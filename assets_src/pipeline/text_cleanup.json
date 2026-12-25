@@ -57603,6 +57603,48 @@
     "basement_door__concrete_steps.png": "59fb82e902907794ad9e3dc3713ae3f182d68211c1921eeb0cab1e9bfb2532d1",
     "basement_door__concrete_steps_n.png": "db857401ee65aad16b6574f6661574c4a37967c54a4e1339d25ad84eccf95652"
    }
+  },
+  "ch2_medic_transport__loader_body__chassis": {
+   "texture": "art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__loader_body.png",
+   "source_sha256": "c8dae82f1fffbff9154e25a7364e2831d11d5845a78f2f332d3983334a9fa3a0",
+   "source_commit": "7fb1e26d2b89",
+   "steps": [
+    {
+     "name": "chassis",
+     "polys": [],
+     "paint": {
+      "kind": "lift",
+      "gamma": 0.72,
+      "polys": [
+       [
+        [
+         40,
+         372
+        ],
+        [
+         450,
+         372
+        ],
+        [
+         450,
+         480
+        ],
+        [
+         40,
+         480
+        ]
+       ]
+      ]
+     },
+     "record": {
+      "pixels_sha256": "59f96f9992f1f32b381fae5660b338b9ec32fd8fa88439f613e90d7cae1cc42a"
+     }
+    }
+   ],
+   "result_sha256": {
+    "ch2_medic_transport__loader_body.png": "c38a6de1214ede40c4040341289601a3c336642f77ea2600fc1ec3cda8aef65f",
+    "ch2_medic_transport__loader_body_n.png": "b95b512788418ea3305710a6c8b2fcc1cae5831b6245df00be3e92299e325b99"
+   }
   }
  }
 }

@@ -243,6 +243,99 @@ def door_light(c: Canvas, rng: random.Random) -> None:
     c.poly([(0.4 * u, 0.7 * u), (w - 0.4 * u, 0.7 * u), (w, h), (0, h)], (90, 62, 36), None, glow=(150, 100, 52, 120))
 
 
+def house_entry(broken: bool):
+    """A street house's own door on three stone steps; `broken` is the same steps after something heavy took a corner off (ST-90)."""
+    stone, worn = hexc("#59605f"), hexc("#828985")
+
+    def paint(c: Canvas, rng: random.Random) -> None:
+        u, w, h = c.u, c.w, c.h
+        rise, mid = 6.0 * u, w / 2 - 2.0 * u
+        top, half = h - 3 * rise, 15.5 * u
+        c.rect(mid - half - 3 * u, 1 * u, mid + half + 3 * u, top, mix(stone, P["dark"], 0.35), 150, P["ink"], 0.8 * u)  # surround, door, three panels
+        c.poly([(mid - half - 5 * u, 5 * u), (mid + half + 5 * u, 5 * u), (mid + half + 3.4 * u, 1 * u), (mid - half - 3.4 * u, 1 * u)], stone, 190, P["ink"], 0.7 * u)
+        c.line([(mid - half - 3.4 * u, 1.6 * u), (mid + half + 3.4 * u, 1.6 * u)], worn, 0.6 * u, 200)
+        door = hexc("#4a3527")
+        c.rect(mid - half, 7 * u, mid + half, top, door, 96, P["ink"], 0.8 * u)
+        for y0, y1 in ((22, 40), (43, 62)):
+            for side in (-1, 1):
+                x0, x1 = sorted((mid + side * 1.6 * u, mid + side * (half - 2.4 * u)))
+                c.rect(x0, y0 * u, x1, y1 * u, mul(door, 0.72), 78, P["ink"], 0.45 * u)
+                c.line([(x0, y1 * u), (x1, y1 * u)], mul(door, 1.45), 0.5 * u, 110)
+        c.rect(mid - half + 2.4 * u, 10 * u, mid + half - 2.4 * u, 19 * u, hexc("#10161a"), 70, P["ink"], 0.6 * u)  # the light over the door, dark by day
+        c.poly([(mid - 8 * u, 18.6 * u), (mid - 3 * u, 10.4 * u), (mid + 1 * u, 10.4 * u), (mid - 4 * u, 18.6 * u)], hexc("#26323a"), None)
+        for _ in range(9):  # paint knocked off by years of boots and furniture, mostly low down
+            x, y, r = mid + rng.uniform(-half + 2 * u, half - 2 * u), rng.uniform(46, 70) * u, rng.uniform(0.5, 1.3) * u
+            c.poly([(x - r, y), (x, y - r * 0.8), (x + r * 1.3, y - r * 0.2), (x + r * 0.4, y + r)], mul(door, rng.choice((0.55, 1.5))), None)
+        wash(c, [(mid - half, top - 9 * u), (mid + half, top - 6 * u), (mid + half, top), (mid - half, top)], tint(GRIME, 90))
+        c.ellipse(mid + half - 3.6 * u, 42 * u, 1.3 * u, 1.3 * u, P["light"], 150, P["ink"], 0.4 * u)
+        c.line([(mid - half, top - 5 * u), (mid + half, top - 5 * u)], mul(door, 0.6), 0.8 * u, 70)
+        for i in range(3):  # widest at the bottom, each tread worn pale in the middle
+            y, out = top + i * rise, half + (4 + i * 4.5) * u
+            c.rect(mid - out, y, mid + out, y + rise, mul(stone, 0.92 - 0.1 * i), 150 + i * 20, P["ink"], 0.7 * u)
+            c.rect(mid - out + 0.4 * u, y + 0.3 * u, mid + out - 0.4 * u, y + 1.7 * u, mix(stone, worn, 0.55), 190, None)
+            c.line([(mid - 8 * u, y + 0.8 * u), (mid + 7 * u, y + 0.8 * u)], worn, 0.7 * u, 195)
+        for _ in range(4):
+            x = mid + rng.uniform(-18, 18) * u
+            wash(c, [(x, h - rng.uniform(2, 5) * u), (x + rng.uniform(-1, 1) * u, h)], tint(GRIME, 120), 0.6 * u)
+        if broken:  # the lower right corner is gone down to the rubble core
+            out = half + 13 * u
+            bite = [(mid + out + u, top + 2 * rise - 0.6 * u), (mid + out - 13 * u, top + 2 * rise - 0.6 * u), (mid + out - 10.5 * u, top + 2 * rise + 2.2 * u), (mid + out - 7 * u, top + 2 * rise + 2.8 * u),
+                    (mid + out - 5.5 * u, h - 1.2 * u), (mid + out + u, h - 0.8 * u)]
+            for layer in (c.dc, c.dh):
+                layer.polygon([(x * SS, y * SS) for x, y in bite], fill=(0, 0, 0, 0) if layer is c.dc else 128)
+            c.line([(mid + half + 8.5 * u, bite[0][1])] + bite[1:5], P["ink"], 1.2 * u, 100)
+            c.line([(x - 0.8 * u, y + 0.5 * u) for x, y in bite[1:5]], worn, 1.0 * u, 175)
+            c.line([(mid + out - 13 * u, top + 2 * rise), (mid + 3 * u, top + 2 * rise + 2.4 * u), (mid + 1 * u, h - 1.5 * u)], P["ink"], 0.6 * u, 95)
+            for dx, r in ((-3.4, 1.7), (-0.6, 1.1), (1.6, 0.8)):
+                c.poly([(mid + out + (dx - r) * u, h), (mid + out + (dx - 0.5 * r) * u, h - 1.5 * r * u), (mid + out + (dx + 0.8 * r) * u, h - 1.1 * r * u), (mid + out + (dx + r) * u, h)], stone, 160, P["ink"], 0.45 * u)
+    return paint
+
+
+def door_intercom(c: Canvas, rng: random.Random) -> None:
+    """A speaking box beside a locked door: slits, one worn button, a small lamp that is lit while somebody listens (ST-90)."""
+    u, w, h = c.u * 0.72, c.w, c.h
+    c.rect(w / 2 - 0.8 * u, 0, w / 2 + 0.8 * u, 4 * u, P["metal_dark"], 150, P["ink"], 0.4 * u)
+    c.poly(Canvas.octagon(0.6 * u, 3 * u, w - 0.6 * u, h - 0.6 * u, 1.6 * u), P["metal"], 180, P["ink"], 0.8 * u)
+    c.line([(2 * u, 3.9 * u), (w - 2.4 * u, 3.9 * u)], P["light"], 0.6 * u, 205)
+    for i in range(4):
+        c.line([(2.6 * u, (7 + i * 1.7) * u), (w - 2.6 * u, (7 + i * 1.7) * u)], P["ink"], 0.8 * u, 110)
+    c.ellipse(w / 2 - 1.8 * u, h - 4.6 * u, 1.7 * u, 1.7 * u, P["light"], 205, P["ink"], 0.5 * u)
+    c.ellipse(w - 3.0 * u, h - 4.8 * u, 1.0 * u, 1.0 * u, hexc("#ffb45c"), 190, P["ink"], 0.4 * u, glow=(255, 176, 84, 255))
+    drips(c, rng, 2.4 * u, h - 2.4 * u, 2, wear.RUST, 120)
+
+
+def wall_speaker(c: Canvas, rng: random.Random) -> None:
+    """The corridor's loudspeaker: a flared horn on a bent bracket, its cable stapled up the wall (ST-90)."""
+    u, w, h = c.u * 0.72, c.w, c.h
+    c.line([(5 * u, 0), (5 * u, h * 0.42)], P["ink"], 1.5 * u, 120)
+    c.line([(5 * u, 0), (5 * u, h * 0.42)], P["metal_dark"], 0.9 * u, 150)
+    c.rect(2 * u, h * 0.36, 9 * u, h * 0.78, P["metal_dark"], 160, P["ink"], 0.7 * u)
+    bolt(c, rng, 3.6 * u, h * 0.42)
+    bolt(c, rng, 3.6 * u, h * 0.72)
+    y = h * 0.57
+    c.rect(8 * u, y - 3 * u, 13 * u, y + 3 * u, P["metal"], 175, P["ink"], 0.6 * u)
+    c.poly([(13 * u, y - 3 * u), (w - 3.4 * u, y - 8.4 * u), (w - 3.4 * u, y + 8.4 * u), (13 * u, y + 3 * u)], hexc("#7c7f73"), 185, P["ink"], 0.8 * u)
+    c.poly([(13.4 * u, y + 0.6 * u), (w - 3.8 * u, y + 2.4 * u), (w - 3.8 * u, y + 7.4 * u), (13.4 * u, y + 2.4 * u)], hexc("#575a51"), None)
+    c.ellipse(w - 3.4 * u, y, 2.7 * u, 8.6 * u, hexc("#4b4e47"), 200, P["ink"], 0.7 * u)
+    c.ellipse(w - 3.2 * u, y, 1.6 * u, 6.4 * u, hexc("#14181a"), 90)
+    drips(c, rng, 20 * u, y + 6 * u, 4)
+
+
+def watch_monitor(c: Canvas, rng: random.Random) -> None:
+    """A black and white watch monitor on a wall arm; the dark glass (3,3.7)-(21.5,17.8) is left for a moving picture (ST-90)."""
+    u, w, h = c.u * 0.74, c.w, c.h
+    c.rect(w / 2 - 2.4 * u, h - 7 * u, w / 2 + 2.4 * u, h - 1 * u, P["metal_dark"], 140, P["ink"], 0.6 * u)
+    c.rect(w / 2 - 7 * u, h - 2.6 * u, w / 2 + 7 * u, h - 0.5 * u, P["metal"], 160, P["ink"], 0.5 * u)
+    c.poly(Canvas.octagon(0.6 * u, 0.8 * u, w - 0.6 * u, h - 5 * u, 2.2 * u), hexc("#696a60"), 185, P["ink"], 0.8 * u)
+    c.line([(3 * u, 1.8 * u), (w - 3.4 * u, 1.8 * u)], hexc("#9a9b8d"), 0.7 * u, 210)
+    c.poly(Canvas.octagon(3 * u, 4 * u, 30 * u, 25 * u, 2 * u), hexc("#24272a"), 120, P["ink"], 0.6 * u)
+    c.poly(Canvas.octagon(4 * u, 5 * u, 29 * u, 24 * u, 1.6 * u), hexc("#11181b"), 100, None, glow=(96, 112, 112, 60))
+    for i in range(5):
+        c.line([(32 * u, (15 + 1.7 * i) * u), (36 * u, (15 + 1.7 * i) * u)], P["ink"], 0.6 * u, 120)
+    c.ellipse(34 * u, 7.4 * u, 1.5 * u, 1.5 * u, P["metal_dark"], 205, P["ink"], 0.5 * u)
+    c.ellipse(34 * u, 11.6 * u, 1.0 * u, 1.0 * u, P["metal_dark"], 205, P["ink"], 0.4 * u)
+
+
 PARTS = {
     "mark_screen": (mark_screen, 46, 42, "拆走螢幕留下的印子"),
     "mark_lockers": (mark_lockers, 48, 56, "搬走置物櫃留下的印子"),
@@ -253,9 +346,19 @@ PARTS = {
     "vent_loose": (vent_loose, 30, 36, "掛著一顆螺絲的通風口"),
     "pen_gate": (pen_gate, 100, 70, "大滑門裡的鐵網門"),
     "door_light": (door_light, 22, 2, "門縫下的燈光"),
+    "house_entry": (house_entry(False), 62, 90, "住家的門和石階"),
+    "house_entry_broken": (house_entry(True), 62, 90, "缺了一角的石階"),
+    "door_intercom": (door_intercom, 9, 15, "門邊的對講機"),
+    "wall_speaker": (wall_speaker, 22, 18, "走廊的喇叭"),
+    "watch_monitor": (watch_monitor, 28, 24, "看守用的黑白螢幕"),
 }
 # id -> extra lines of the PropData; "has_glow" also writes the picture's emissive layer.
 EXTRA = {
+    "house_entry": 'impacts = PackedStringArray("wood", "stone")\n',
+    "house_entry_broken": 'impacts = PackedStringArray("wood", "stone")\n',
+    "door_intercom": 'impacts = PackedStringArray("metal", "power")\nhas_glow = true\nlight_offset = Vector2(2.5, 4)\nlight_energy = 0.3\nlight_radius = 20.0\nlight_color = Color(1.0, 0.7, 0.36, 1)\n',
+    "wall_speaker": 'impacts = PackedStringArray("metal", "power")\n',
+    "watch_monitor": 'impacts = PackedStringArray("glass", "power")\nhas_glow = true\nglow_scan = 0.25\nlight_offset = Vector2(-2, -2)\nlight_energy = 0.3\nlight_radius = 40.0\nlight_color = Color(0.72, 0.84, 0.86, 1)\n',
     "pen_gate": 'impacts = PackedStringArray("metal")\n',
     "door_light": 'has_glow = true\nflicker = 0.12\nlight_offset = Vector2(11, 0)\nlight_energy = 0.35\nlight_radius = 26.0\nlight_color = Color(1.0, 0.74, 0.42, 1)\nground_shadow = false\n',
 }
@@ -284,7 +387,7 @@ def main() -> int:
         if args.only and part not in args.only:
             continue
         pid = f"common__{part}"
-        rng = random.Random(zlib.crc32(pid.encode()))
+        rng = random.Random(zlib.crc32(pid.removesuffix("_broken").encode()))
         canvas = Canvas(w * K, h * K, K, P["ink"], rng, transparent=True)
         canvas.wrap = False
         paint(canvas, rng)

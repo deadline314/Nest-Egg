@@ -361,7 +361,7 @@ def clean_one(recipes: dict, name: str, args: argparse.Namespace) -> None:
     elif entry["texture"].startswith("art/characters/"):  # 角色零件的法線由引擎的工具產生
         character = entry["texture"].split("/")[2]
         print(f"[text_cleanup] then: godot --headless --path . res://tools/art/paint_normals.tscn -- --only={character}")
-    elif normal.exists() and all(step.get("paint", {}).get("kind") in ("regrade", "rim") for step in entry["steps"]):  # 只換顏色，形狀沒變
+    elif normal.exists() and all(step.get("paint", {}).get("kind") in ("regrade", "rim", "lift") for step in entry["steps"]):  # 只換顏色，形狀沒變
         made[normal] = rgba(committed(entry, normal))
     elif normal.exists():  # 從原本那張算起，重跑幾次結果都一樣
         made[normal] = rebuilt_normal(before, picture, rgba(committed(entry, normal)), name,

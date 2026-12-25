@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="PropData" format=3]
+
+[ext_resource type="Script" path="res://data/scripts/prop_data.gd" id="1_prop"]
+
+[resource]
+script = ExtResource("1_prop")
+id = &"common__door_intercom"
+display_name = "門邊的對講機"
+texture = "res://art/environment/scene_props/common/common__door_intercom.png"
+size = Vector2(9, 15)
+category = &"scene"
+impacts = PackedStringArray("metal", "power")
+has_glow = true
+light_offset = Vector2(2.5, 4)
+light_energy = 0.3
+light_radius = 20.0
+light_color = Color(1.0, 0.7, 0.36, 1)

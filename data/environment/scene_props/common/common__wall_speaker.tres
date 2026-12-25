@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PropData" format=3]
+
+[ext_resource type="Script" path="res://data/scripts/prop_data.gd" id="1_prop"]
+
+[resource]
+script = ExtResource("1_prop")
+id = &"common__wall_speaker"
+display_name = "走廊的喇叭"
+texture = "res://art/environment/scene_props/common/common__wall_speaker.png"
+size = Vector2(22, 18)
+category = &"scene"
+impacts = PackedStringArray("metal", "power")

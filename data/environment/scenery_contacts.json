@@ -4227,6 +4227,21 @@
       1.0
     ]
   },
+  "common__door_intercom": {
+    "spans": [
+      [
+        0.01852,
+        0.98148
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
   "common__door_light": {
     "spans": [
       [
@@ -4262,6 +4277,36 @@
       0.0,
       0.0,
       1.0,
+      1.0
+    ]
+  },
+  "common__house_entry": {
+    "spans": [
+      [
+        0.00269,
+        0.9328
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.00268817,
+      0.00740741,
+      0.93548387,
+      1.0
+    ]
+  },
+  "common__house_entry_broken": {
+    "spans": [
+      [
+        0.00269,
+        0.97043
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.00268817,
+      0.00740741,
+      0.97043011,
       1.0
     ]
   },
@@ -4515,6 +4560,36 @@
       0.0,
       0.94444444,
       0.84259259
+    ]
+  },
+  "common__wall_speaker": {
+    "spans": [
+      [
+        0.68939,
+        0.94697
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0530303,
+      0.0,
+      0.97727273,
+      1.0
+    ]
+  },
+  "common__watch_monitor": {
+    "spans": [
+      [
+        0.30952,
+        0.69048
+      ]
+    ],
+    "bottom_margin": 0.00694444,
+    "bounds": [
+      0.0,
+      0.00694444,
+      1.0,
+      0.99305556
     ]
   },
   "control_room__cable_bundle_floor": {

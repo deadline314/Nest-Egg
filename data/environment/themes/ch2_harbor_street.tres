@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnvironmentTheme" load_steps=30 format=3]
+[gd_resource type="Resource" script_class="EnvironmentTheme" load_steps=29 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/environment_theme.gd" id="1_environment_theme"]
 [ext_resource type="Script" path="res://data/scripts/env_zone.gd" id="2_env_zone"]
@@ -14,7 +14,6 @@
 [ext_resource type="Resource" path="res://data/environment/facades/street_market.tres" id="12_street_market"]
 [ext_resource type="Resource" path="res://data/environment/facades/roof_across_apartment.tres" id="13_roof_across_apartment"]
 [ext_resource type="Resource" path="res://data/environment/facades/street_wall.tres" id="14_street_wall"]
-[ext_resource type="Resource" path="res://data/environment/facades/across_shopfront.tres" id="15_across_shopfront"]
 
 [sub_resource type="Resource" id="Resource_0"]
 script = ExtResource("2_env_zone")
@@ -75,10 +74,10 @@ cap = PackedInt32Array(0, 0)
 [sub_resource type="Resource" id="Resource_7"]
 script = ExtResource("9_facade_building")
 from_tile = 40
-facade = ExtResource("15_across_shopfront")
-ground = PackedInt32Array(0, 0)
-floors = Array[PackedInt32Array]([PackedInt32Array(0, 1), PackedInt32Array(2, 2)])
-cap = PackedInt32Array(0, 0)
+facade = ExtResource("10_street_shop")
+ground = PackedInt32Array(1, 3)
+floors = Array[PackedInt32Array]([PackedInt32Array(2, 0)])
+cap = PackedInt32Array(0, 1)
 
 [sub_resource type="Resource" id="Resource_8"]
 script = ExtResource("9_facade_building")

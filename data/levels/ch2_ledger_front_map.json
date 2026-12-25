@@ -60,6 +60,7 @@
     {"id": "yong_hideout__money_sacks", "x": 35, "dx": 6, "ground": true},
     {"id": "gate_hall__waiting_bench", "x": 40, "dx": 8, "ground": true},
     {"id": "harbor_street__umbrella_stand", "x": 50, "dx": 2, "ground": true},
+    {"id": "common__door_intercom", "x": 50, "y": 17, "dx": 5, "support": "wall"},
     {"id": "gate_hall__notice_board", "x": 42, "y": 16, "support": "wall"},
     {"id": "anchor_phone_booth__leaning_bicycle", "x": 8, "ground": true},
     {"id": "nursing_ward__folded_wheelchair", "x": 12, "dx": 8, "ground": true},

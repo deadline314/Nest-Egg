@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PropData" format=3]
+
+[ext_resource type="Script" path="res://data/scripts/prop_data.gd" id="1_prop"]
+
+[resource]
+script = ExtResource("1_prop")
+id = &"common__house_entry_broken"
+display_name = "缺了一角的石階"
+texture = "res://art/environment/scene_props/common/common__house_entry_broken.png"
+size = Vector2(62, 90)
+category = &"scene"
+impacts = PackedStringArray("wood", "stone")

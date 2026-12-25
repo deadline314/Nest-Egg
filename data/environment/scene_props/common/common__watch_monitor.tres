@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="PropData" format=3]
+
+[ext_resource type="Script" path="res://data/scripts/prop_data.gd" id="1_prop"]
+
+[resource]
+script = ExtResource("1_prop")
+id = &"common__watch_monitor"
+display_name = "看守用的黑白螢幕"
+texture = "res://art/environment/scene_props/common/common__watch_monitor.png"
+size = Vector2(28, 24)
+category = &"scene"
+impacts = PackedStringArray("glass", "power")
+has_glow = true
+glow_scan = 0.25
+light_offset = Vector2(-2, -2)
+light_energy = 0.3
+light_radius = 40.0
+light_color = Color(0.72, 0.84, 0.86, 1)
