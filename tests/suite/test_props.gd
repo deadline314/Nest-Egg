@@ -2514,6 +2514,21 @@ func _test_patched_umbrella() -> void:
 	umbrella.free()
 
 
+## 這一關自己的擺設圖比共用原圖小，改過之後在畫面上還是一樣大、改的位置也一樣（BG-156）。
+func _test_redrawn_size() -> void:
+	var prop := PropNode.new()
+	prop.level_id = "ch1_street"
+	prop.setup(PropLibrary.find_in(DrinkMachine.PROP, PackedStringArray([PropLibrary.DEFAULT_DIR])), Vector2.ZERO, false)
+	runner.add_child(prop)
+	var own := WallPlate.prop_texture("ch1_street", prop.data.texture)
+	var seen: Array[Vector2i] = []
+	prop.redraw_art("#size_test", func(image: Image) -> void: seen.append(image.get_size()))
+	var drawn := prop._sprite.texture.get_size() * prop._sprite.scale
+	check(own != prop.data.texture and seen[0] == Vector2i(RigLibrary.texture_size(prop.data.texture)) and drawn.is_equal_approx(prop.data.size),
+			"a redrawn prop keeps its size on a painted wall: %s, edited at %s" % [drawn, seen])
+	prop.free()
+
+
 ## 販賣機（NE-682）：付錢、少一罐、補一格；錢不夠不動；被打斷也不白付；賣完燈滅，讀回來一樣。
 func _test_drink_machine() -> void:
 	var level := await start_level(NewEnemiesSuite.arena_data())
@@ -2536,6 +2551,7 @@ func _test_drink_machine() -> void:
 	Progression.add_credits(price * full)
 	var art := prop._sprite.texture
 	check(machine.buy(player), "with money she buys one")
+	_test_redrawn_size()
 	await runner.get_tree().create_timer(DrinkMachine.DONE + DrinkMachine.WALK_MAX + 0.6).timeout
 	check(not machine.buying() and machine.left == full - 1 and Progression.credits == price * (full - 1) and player.health.current == 1 + int(table["heal"]),
 			"one can, one payment, one cell of health: left %d, credits %d, health %d" % [machine.left, Progression.credits, player.health.current])

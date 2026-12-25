@@ -919,7 +919,7 @@ def _build_street_v1():
     a.prop('harbor_street__steam_manhole', 112)   # 食堂櫃台前面
     a.prop('harbor_street__tide_gauge', 144)
     a.prop('neon_market__debt_desk', 172)
-    a.prop('night_harbor__buoy_lamp', 206)
+    a.prop('night_harbor__buoy_lamp', 200)
     # The first combat tutorial's existing lamp is supported by the pole at 54.
     # Its old row-8 position sat above the pole and barely lit the player's body.
     a.lamp(54, 12)
@@ -2143,10 +2143,11 @@ def build_street():
     area.prop('door_parts__steel_frame', 191, y=51, support='wall')
     area.prop('door_parts__steel_leaf', 191, y=51, dx=5, support='wall')
     # 大滑門裡面關著看門狗：狗和前面的鐵網由 data/street_acts/ch1_dog_wound_up.json 擺。
-    # 吃麵的守衛（NE-682）：自己找這張桌子坐下，被驚動才站起來。桌子原本在裂牆那個角落，那裡只留裂牆和往右的路（BG-157），移到倉庫門邊的燈下；上面有鐵皮雨遮，不然麵是淋著雨吃。
-    area.prop('dawn_noodle_stall__noodle_bowls_table', 200, y=51, dx=8)
-    area.prop('harbor_street__tin_eave', 200, y=46, dx=8, support='wall')
-    area.encounter('後門吃麵', 201, 201, [(201, 'Ⓖ', 51)])
+    # 吃麵的守衛（NE-682）：自己找這張桌子坐下，被驚動才站起來。桌子靠著後門，和門共用一片雨遮；再往右離倉庫的出入口太近，她一出來就會被看到，
+    # 再往左就擠到裂牆（BG-157）。護盾電池（ch1_layout_v2.json 的 188,19）讓開一格，站著撿不會撞到他。
+    area.prop('dawn_noodle_stall__noodle_bowls_table', 188, y=51, dx=5)
+    area.prop('harbor_street__tin_eave', 188, y=46, dx=2, support='wall')
+    area.encounter('後門吃麵', 189, 189, [(189, 'Ⓖ', 51)])
     # 門裡面有兩個守衛在聊天（NE-606），走過門口聽得到；人不出現。聊到一半鑰匙掉了，兩個人都不敢出聲（ST-90）。
     # 路上的小戲寫在 data/street_acts，走掉回頭再看得到一次。門縫的燈也在那裡。
     # 低的地方排不掉的水，都在電線桿與看板的底下：電打下來會傳過去（BG-146）。

@@ -55,6 +55,8 @@ GROUND = (30, 30, 34)
 HALO = 4             # 窗光染到牆上的那張圖，一個貼圖點蓋幾個世界像素
 HALO_REACH = ((5.0, 0.55), (18.0, 0.9))  # 光往外散多少世界像素、多強：窗邊一圈亮的，外面一大片淡的
 WORTH = 0.03         # 小塊裡還沒畫的牆至少要占多少才值得畫一次
+# 遊戲會貼在擺設上的補丁（衛兵拿走辣椒瓶之後的桌面）：擺設圖 → 補丁、貼在原圖的哪裡（和 game/enemies/supper_guard.gd 一樣）。
+PATCHES = {"dawn_noodle_stall__noodle_bowls_table.png": ("art/props/noodle_guard/table_without_chili.png", (560, 56))}
 TONE = 0.3  # 整面牆最多可以變亮或變暗多少（log；暗褐色的磚被畫成淡粉色是 1.2）
 DRIFT = 4.0  # 推回原位之後，任何一塊的門窗最多還能差幾個貼圖像素（一個世界像素）
 
@@ -457,6 +459,14 @@ def match_wall(art: np.ndarray, bright: float, px: int, seed: int) -> np.ndarray
     return np.dstack([np.clip(colour, 0, 255).round().astype(np.uint8), art[..., 3]])
 
 
+def patch(prop: dict, size: tuple[int, int]) -> tuple[np.ndarray, tuple[int, int, int, int]]:
+    """貼了補丁的整張擺設（縮成 size）、補丁在原圖上的框。整張一起調色，補丁的髒污才和旁邊接得上。"""
+    source, (x, y) = PATCHES[prop["texture"].rsplit("/", 1)[-1]]
+    whole, small = (Image.open(ROOT / p).convert("RGBA") for p in (prop["texture"].removeprefix("res://"), source))
+    whole.paste(small, (x, y))
+    return np.asarray(whole.convert("RGBa").resize(size, Image.LANCZOS).convert("RGBA")), (x, y, x + small.width, y + small.height)
+
+
 def match_props(folder: Path, level: str) -> int:
     layout = json.loads((folder / f"{level}.json").read_text(encoding="utf-8"))
     wall = np.asarray(Image.open(folder / f"{level}_wall.png").convert("RGBA"))
@@ -472,7 +482,12 @@ def match_props(folder: Path, level: str) -> int:
         lettered = register.get(prop["texture"].removeprefix("res://"), {}).get("verdict") == "ok"  # 上面有要讀的字，縮成和牆一樣密會糊掉
         px = layout["px"] * (2 if lettered else 1)
         art, relief, _, _ = placed({**prop, "flip": False}, px)
-        Image.fromarray(bleed(match_wall(art, bright, px, zlib.crc32(name.encode())))).save(out / name)
+        seed = zlib.crc32(name.encode())
+        Image.fromarray(bleed(match_wall(art, bright, px, seed))).save(out / name)
+        if name in PATCHES:
+            bare, box = patch(prop, art.shape[1::-1])
+            whole = Image.fromarray(bleed(match_wall(bare, bright, px, seed))).resize(Image.open(ROOT / prop["texture"].removeprefix("res://")).size, Image.BILINEAR)
+            whole.crop(box).save(out / PATCHES[name][0].rsplit("/", 1)[-1])
         if relief is not None:
             Image.fromarray(relief).save(out / name.replace(".png", "_n.png"))
     for left in out.glob("*.import"):  # 地圖拿掉的擺設，匯入設定一起刪
