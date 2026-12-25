@@ -579,7 +579,7 @@ func _city_place(index: int, factor: float, named: Dictionary) -> void:
 	caption.offset_top = QuestMapCityView.GABLE * factor * 0.5 if place["shape"] == "gable" else 0.0
 	# 中文、日文放不下一行時，兩行平均分，不留一個字在第二行。
 	var glyph := float(UiKit.caption_size())
-	var rows := ceilf(area_name.length() * glyph / rect.size.x)
+	var rows := ceilf(area_name.length() * glyph * 1.2 / rect.size.x)  # 兩側至少留一點空
 	if rows > 1.0 and not " " in area_name:
 		var side := maxf(0.0, (rect.size.x - ceilf(area_name.length() / rows) * glyph - 1.0) * 0.5)
 		caption.offset_left = side
