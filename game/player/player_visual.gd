@@ -35,6 +35,11 @@ const MATERIALIZE_TIME := 0.7
 ## 槍口在換彈前段放低，最後一段抬回瞄準線。
 const RELOAD_LOWER_END := 0.22
 const RELOAD_RAISE_START := 0.72
+## 一發一發裝的槍：早點放低，裝完、拉完護木才抬。
+const SHELL_LOWER_END := 0.1
+const SHELL_RAISE_START := 0.9
+## 推一發的時候槍口被頂起多少（弧度）。
+const SHELL_NUDGE := 0.13
 ## 拿到新武器時的檢查動作（NE-433）：槍往身前放低、槍機拉一次再舉起，和換彈同一套曲線但短很多。
 ## 不鎖操作：開槍或開始換彈就中止。
 const CHECK_TIME := 0.45
@@ -397,6 +402,18 @@ func muzzle_global() -> Vector2:
 
 
 ## Sample the barrel after the current aim, before the shot applies recoil.
+## 手上這把是一發一發裝的（能換零件的泵動槍）。
+func loads_shells() -> bool:
+	return _weapon_mechanism != null and _weapon_mechanism.loads_shells()
+
+
+## 換彈時槍放低了多少（0～1）。
+func reload_dip() -> float:
+	var progress := player.loadout.reload_progress()
+	var shells := loads_shells()
+	return smoothstep(0.0, SHELL_LOWER_END if shells else RELOAD_LOWER_END, progress) * (1.0 - smoothstep(SHELL_RAISE_START if shells else RELOAD_RAISE_START, 1.0, progress))
+
+
 func firing_muzzle() -> Vector2:
 	if rig != null and rig.is_valid() and not rig.weapon_def().is_empty() and player.aim_dir.is_finite() and not player.is_reloading():
 		_sync_aim_pose(player.aim_dir)
@@ -856,9 +873,17 @@ func _physics_process(delta: float) -> void:
 	var locked_back := 0.0
 	if player.is_reloading() or Input.is_action_pressed(&"shoot"):
 		_check_left = 0.0
+	var shell_hand := Vector2.ZERO
+	var raising := player.gun_raise()
 	if player.is_reloading():
-		var lower := smoothstep(0.0, RELOAD_LOWER_END, progress) * (1.0 - smoothstep(RELOAD_RAISE_START, 1.0, progress))
-		aim = aim.slerp(Vector2(player.facing * 0.6, 0.8), lower)
+		aim = aim.slerp(Vector2(player.facing * 0.6, 0.8), reload_dip())
+		if loads_shells():
+			aim = aim.rotated(-player.facing * SHELL_NUDGE * _weapon_mechanism.push_shell(player.loadout.shells_pushed(), player.loadout.shell_time(), progress))
+			shell_hand = _weapon_mechanism.shell_hand()
+	elif raising > 0.0:
+		aim = aim.slerp(Vector2(player.facing * 0.6, 0.8), raising * raising)
+		if loads_shells():
+			shell_hand = _weapon_mechanism.shell_hand() * raising
 	elif _check_left > 0.0:
 		_check_left = maxf(0.0, _check_left - delta)
 		progress = 1.0 - _check_left / CHECK_TIME
@@ -874,7 +899,7 @@ func _physics_process(delta: float) -> void:
 			progress = 0.0
 			charging = 0.0
 		aim = aim.rotated(player.facing * CHARGE_DIP * smoothstep(0.02, 0.2, progress) * (1.0 - smoothstep(0.82, 0.99, progress)))
-	_input.support_hand = _weapon_mechanism.support_hand(charging, progress) if _weapon_mechanism != null else Vector2.ZERO
+	_input.support_hand = _weapon_mechanism.support_hand(charging, progress, FirearmMechanism.SHELL_RACK if player.is_reloading() else FirearmMechanism.CHECK_RACK) + shell_hand if _weapon_mechanism != null else Vector2.ZERO
 	if _lamp_shows_ammo:
 		rig._weapon_glow.visible = player.loadout.mag_in(player.loadout.active_slot) > 0
 	_sync_aim_pose(aim)
@@ -909,6 +934,7 @@ func _physics_process(delta: float) -> void:
 		_weapon_mechanism.update_reload(0.0 if _input.dead else progress)
 		_weapon_mechanism.hold(locked_back)
 		_weapon_mechanism.show_round(0.0 if _input.dead else charging, player.charged.round_tint())
+		_weapon_mechanism.show_shell(player.is_reloading() and loads_shells() and not _input.dead)
 	_melee_held.update(delta, melee_path, _input.melee_path_w, _input.melee_ready.z)
 	if _input.melee_second and not _input.shield_forward and (player.melee.two_handed_now() or not player.melee.is_active()):
 		# 雙手招式：武器這一格的位置定了，後手才去握桿（每一格兩隻手都在武器上，不晚一格）。

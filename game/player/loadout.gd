@@ -11,8 +11,9 @@ signal reload_started
 signal reload_finished
 signal reload_cancelled
 
-## 一發一發裝的彈倉（零件的 shell_reload）：前面這一段在打開槍，之後才開始進子彈。
-const SHELL_START := 0.35
+## 一發一發裝的彈倉：換彈進度的哪一段在推子彈。前面把槍放低，後面拉護木、抬槍。
+const SHELL_FROM := 0.12
+const SHELL_TO := 0.86
 
 const PRIMARY := 0
 ## 武器欄的格數來自主角的手感資料（PlayerTuning.weapon_slots），讀不到時用 DEFAULT_SLOTS。
@@ -156,7 +157,7 @@ func retune() -> void:
 ## rounds 大於 0 時改用這個發數（重彈），平常用武器自己的。
 func consume_ammo(rounds := 0) -> bool:
 	var weapon := active_weapon()
-	if is_reloading() and _shells_in() >= maxi(rounds, maxi(1, weapon.ammo_per_shot)):
+	if can_break_reload(rounds):
 		cancel_reload()  # 裝到一半就開槍：已經裝進去的算數
 	if weapon == null or is_reloading():
 		return false
@@ -385,12 +386,34 @@ func _load(rounds: int) -> void:
 	_mag[active_slot] += take
 
 
+## 正在換彈，但已經裝進去的夠開一槍（零件的 shell_reload）。
+func can_break_reload(rounds := 0) -> bool:
+	return is_reloading() and _shells_in() >= maxi(rounds, maxi(1, active_weapon().ammo_per_shot))
+
+
+## 一發一發裝的話推到第幾發，小數是這一發推到哪裡。
+func shells_pushed() -> float:
+	if not is_reloading():
+		return 0.0
+	return clampf((reload_progress() - SHELL_FROM) / (SHELL_TO - SHELL_FROM), 0.0, 1.0) * shells_to_load()
+
+
+func shells_to_load() -> int:
+	var room := active_weapon().magazine_size - _mag[active_slot]
+	return room if _reserve_is_infinite(active_slot) else mini(room, _reserve[active_slot])
+
+
+## 推一發佔幾秒。
+func shell_time() -> float:
+	return _reload_total * (SHELL_TO - SHELL_FROM) / maxi(1, shells_to_load())
+
+
 ## 這次換彈到現在已經裝進去幾發；整匣換的槍是 0。
 func _shells_in() -> int:
 	var weapon := active_weapon()
 	if not is_reloading() or WeaponTuning.trait_of(weapon, &"shell_reload") <= 0.0:
 		return 0
-	return floori(maxf(0.0, reload_progress() - SHELL_START) / (1.0 - SHELL_START) * (weapon.magazine_size - _mag[active_slot]))
+	return floori(shells_pushed())
 
 
 func _finish_reload() -> void:

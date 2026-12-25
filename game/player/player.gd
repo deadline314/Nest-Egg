@@ -63,6 +63,8 @@ const MELEE_AIM_LIMIT := MeleeModule.AIM_LIMIT
 const LOW_AMMO_RATIO := 0.25
 const LOW_AMMO_PITCH := 0.88
 const DRY_FIRE_INTERVAL := 0.3
+## 裝到一半開槍：先把槍抬平要幾秒；槍已經抬了一部分就等比例縮短。
+const GUN_RAISE := 0.08
 ## 這次換彈的聲音時間軸（資料見 ReloadCues）；實驗室讀它來標示游標經過的聲音。
 var reload_track := ReloadCueTrack.new()
 var _dry_fire_left := 0.0
@@ -144,6 +146,8 @@ var _air_kicks := 0
 var _shot_due: Dictionary[StringName, int] = {}
 var _air_jump_used := false
 var _fire_cooldown_left := 0.0
+var _raise_left := -1.0
+var _shells_heard := 0
 ## 槍托零件往下開槍最多把人抬多快：和原本的重彈一樣，不讓零件跳過關卡用高度擋住的地方。
 const SPRING_LIFT := 230.0
 const BLAST_REACH := 46.0
@@ -597,6 +601,7 @@ func _tick_timers(delta: float) -> void:
 	_jump_buffer_left = maxf(0.0, _jump_buffer_left - delta)
 	_dash_cooldown_left = maxf(0.0, _dash_cooldown_left - delta)
 	_fire_cooldown_left = maxf(0.0, _fire_cooldown_left - delta)
+	_raise_left = maxf(-1.0, _raise_left - delta)
 	_tick_melee(delta)
 	_tick_pull(delta)
 	_remount_cooldown_left = maxf(0.0, _remount_cooldown_left - delta)
@@ -606,6 +611,7 @@ func _tick_timers(delta: float) -> void:
 		loadout.tick(delta * cyber.reload_speed_scale())
 		if loadout.is_reloading():
 			reload_track.advance(loadout.reload_progress())
+			_hear_shells()
 		elif reload_track.is_active():
 			reload_track.cancel()
 	_tick_guard(delta)
@@ -853,6 +859,24 @@ func _missing_move(on_feet: bool) -> void:
 		_visual.play_weapon_check()
 
 
+## 一發一發裝的槍：每推進去一發響一聲。
+func _hear_shells() -> void:
+	var pushed := floori(loadout.shells_pushed())
+	if pushed > _shells_heard and _visual != null and _visual.loads_shells():
+		WeaponSounds.play(loadout.active_weapon(), &"reload_mid", -8.0)
+	_shells_heard = pushed
+
+
+## 停下裝彈、正在把槍抬平（0～1，1 是剛開始抬）。
+func gun_raise() -> float:
+	return clampf(_raise_left / GUN_RAISE, 0.0, 1.0)
+
+
+## 按下去的那一槍還在等槍抬平；放開按鍵也照樣打出去。
+func is_raising_gun() -> bool:
+	return _raise_left > -0.05
+
+
 ## 換彈完成：槍口一個小閃光與準星提示（取消換彈時不會走到這裡）。
 func _on_reload_finished() -> void:
 	var weapon := loadout.active_weapon()
@@ -884,6 +908,11 @@ func _try_fire(shot: WeaponData = null) -> bool:
 	if not is_finite(aim_bloom) or aim_bloom < 0.0 or aim_bloom > 1.0:
 		push_error("[WeaponSystem] %s/Player/aim_bloom outside finite 0–1; refusing before shot costs/feedback" % weapon.id)
 		return false
+	if loadout.can_break_reload(shot.ammo_per_shot if shot != null else 0):
+		_raise_left = GUN_RAISE * (_visual.reload_dip() if _visual != null else 0.0)
+		loadout.cancel_reload()
+	if _raise_left > 0.0:
+		return false
 	var direction := aim_dir
 	var muzzle := _visual.firing_muzzle() if _visual != null else muzzle_position()
 	if not WeaponSystem.can_fire(weapon, muzzle, direction, Combat.Team.PLAYER, 1.0, aim_bloom * AIM_BLOOM_MAX_DEGREES, rate):
@@ -895,6 +924,7 @@ func _try_fire(shot: WeaponData = null) -> bool:
 		return false
 	if melee.is_active():
 		melee.end(false)
+	_raise_left = -1.0
 	_fire_cooldown_left = weapon.fire_interval / rate
 	_shot_due[held.id] = Engine.get_physics_frames() + ceili(_fire_cooldown_left * Engine.physics_ticks_per_second)
 	InputFeel.resolve(&"shoot")

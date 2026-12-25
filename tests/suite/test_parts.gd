@@ -392,7 +392,8 @@ func _test_gun_art() -> void:
 	while player.is_reloading():
 		await physics_frames(1)
 		var moved := gun._pump.position.x - gun._pump_at.x
-		check(is_equal_approx(moved, player._visual._input.support_hand.x), "後手跟著護木走")
+		if moved < 0.0:
+			check(is_equal_approx(moved, player._visual._input.support_hand.x), "拉護木時後手跟著走")
 		pulled = minf(pulled, moved)
 	await physics_frames(2)
 	check(is_equal_approx(pulled, -gun._pump_travel) and is_zero_approx(gun._pump.position.x - gun._pump_at.x), "換彈時護木拉到底再推回來（%.2f）" % pulled)
@@ -516,6 +517,7 @@ func _test_tricks() -> void:
 		var ready := player.loadout.consume_ammo()
 		check(ready == (level == 2) and player.loadout.reserve_in(slot) + player.loadout.mag_in(slot) == (23 if ready else 24), "長彈倉第 %d 級裝到一半%s開槍，子彈沒有變多" % [level, "能" if ready else "不能"])
 	check(player.loadout.active_weapon().magazine_size == 8, "長彈倉裝八發")
+	await _test_break_reload(slot)
 
 	PartShop.buy(&"spread_choke")
 	PartShop.upgrade(&"spread_choke")
@@ -525,6 +527,38 @@ func _test_tricks() -> void:
 	check(player.charged.move().move_scale == 1.0 and PartShop.refund(&"spread_slug") and player.charged.move().move_scale < 1.0, "重彈機升級、退回")
 	Progression.reset_run()
 	player.loadout.retune()
+
+
+## 裝到一半按開槍：槍先抬平再打，點一下就放開也打得出去，等不超過 0.1 秒；每一發手都推一次。
+func _test_break_reload(slot: int) -> void:
+	var player := _level.player
+	var gun := player._visual._weapon_mechanism
+	await physics_frames(60)
+	player.loadout.set_ammo(slot, 0, 24)
+	player._fire_cooldown_left = 0.0
+	AimInput._last_stick_dir = Vector2.RIGHT
+	player.loadout.start_reload()
+	var pushes := 0
+	var was := 0.0
+	while player.loadout.shells_pushed() < 4.5:
+		await physics_frames(1)
+		if gun._shell < was:
+			pushes += 1
+		was = gun._shell
+	check(pushes == 4 and gun.shell_hand().length() > 4.0, "裝四發，手推了四次（%d）" % pushes)
+	var lowered := player._visual.rig.weapon_root().global_rotation
+	PadInput.press(&"shoot")
+	await physics_frames(2)
+	PadInput.release(&"shoot")
+	check(player.loadout.mag_in(slot) == 4 and not player.is_reloading(), "按下去先停手，還沒開火")
+	var waited := 2
+	while player.loadout.mag_in(slot) == 4 and waited < 30:
+		await physics_frames(1)
+		waited += 1
+	var level := player._visual.rig.weapon_root().global_rotation
+	check(player.loadout.mag_in(slot) == 3 and waited <= 7, "放開按鍵也打得出去，等了 %d 格" % waited)
+	check(absf(angle_difference(level, player.aim_dir.angle())) < 0.35 and absf(angle_difference(level, lowered)) > 0.4, "開火時槍已經抬平（%.2f，原本 %.2f）" % [level, lowered])
+	await physics_frames(60)
 
 
 ## 原地跳起來、在最有利的時候往下開槍，能到多高（像素）；heavy 用重彈。

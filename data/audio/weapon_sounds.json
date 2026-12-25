@@ -137,6 +137,18 @@
    "reload_done": [
     "reload_done_shotgun",
     "reload_done"
+   ],
+   "reload_cues": [
+    {
+     "at": 0.0,
+     "kind": "reload_start",
+     "volume_db": -4.0
+    },
+    {
+     "at": 0.9,
+     "kind": "reload_done",
+     "volume_db": -3.0
+    }
    ]
   },
   "launcher": {

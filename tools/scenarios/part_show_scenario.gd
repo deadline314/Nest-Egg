@@ -58,10 +58,14 @@ func run() -> void:
 	player.loadout.set_ammo(player.loadout.active_slot, 0, 24)
 	player.loadout.start_reload()
 	a = _put("grunt", 5.0)
-	await wait(1.5)
+	await wait(1.3)
 	await _shoot(a)
-	await wait(0.6)
+	await wait(0.9)
 	a.queue_free()
+	_note.text = "長彈倉：一發一發推進去"
+	player.loadout.set_ammo(player.loadout.active_slot, 0, 24)
+	player.loadout.start_reload()
+	await wait(2.6)
 	_strip(&"magazine")
 
 	await _mark("recoil")

@@ -128,7 +128,7 @@ func tick(delta: float, held: bool) -> void:
 		return
 	if Input.is_action_just_pressed(&"shoot"):
 		_owed = true
-	if not held:
+	if not held and not (_owed and _player.is_raising_gun()):
 		_owed = false
 		_short = false
 		var ready := is_ready() and _can_hold(charge)

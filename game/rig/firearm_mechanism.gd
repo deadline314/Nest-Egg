@@ -18,6 +18,16 @@ const HOT := Color(1.0, 0.2, 0.04)
 const SPARK_EVERY := Vector2(1.6, 3.4)  # 平常隔幾秒跳一下；剛開過槍跳得比較密
 const SPARK_EVERY_HOT := Vector2(0.05, 0.16)
 const ROUND_TO := 0.72
+## 一發一發裝（泵動槍）：手在彈倉口下面拿到一發，往上推進去。位置是相對槍機的像素。
+const SHELL_GATE := Vector2(0.5, 1.2)
+const SHELL_LOW := Vector2(2.4, 4.8)
+const SHELL_HELD := Vector2(1.0, -0.2)  # 彈在手的哪裡
+const SHELL_LENGTH := 3.6
+const SHELL_SLOWEST := 0.32  # 一個推的動作最多幾秒，剩下的時間手停在彈倉口
+const SHELL_HAND := Vector2(0.06, 0.12)  # 換彈進度：手離開護木
+const SHELL_BACK := Vector2(0.86, 0.9)  # 手回到護木
+const SHELL_RACK := Vector4(0.9, 0.935, 0.945, 0.98)  # 拉護木、推回去
+const CHECK_RACK := Vector4(0.62, 0.72, 0.76, 0.86)  # 檢查槍時
 
 static var _recipes: Dictionary = {}
 static var _ready_to_resolve := false
@@ -38,6 +48,10 @@ var _body: Sprite2D
 var _round_length := ROUND_LENGTH
 var _pump_at := Vector2.ZERO
 var _pump_travel := 0.0
+## 這一發推到哪裡（0～1；手停著是 0）、手離開護木多少。
+var _shell := 0.0
+var _shell_away := 0.0
+var _hull: Sprite2D
 var _port_at := Vector2.ZERO
 ## 開槍後發紅的那一段，以及電在上下兩緣之間跳的那一段（沒有就是空的）。
 var _hot: Sprite2D
@@ -248,17 +262,59 @@ func update_reload(fraction: float) -> void:
 
 
 ## 換上重彈（NE-593）：後手把護木往後拉、退殼，從腰側拿一顆粗彈推進槍機，再抓回護木往前推上。fraction 是蓄到哪裡（0～1）。
-## 一般換彈（reloading）只在裝完時拉一下護木，手不離開。回傳後手離開前握把多遠（沿著槍的方向）。
-func support_hand(fraction: float, reloading := 0.0) -> Vector2:
+## 一般換彈（reloading）在 rack 那一段拉一下護木，手不離開。回傳後手離開前握把多遠（沿著槍的方向）。
+func support_hand(fraction: float, reloading := 0.0, rack := CHECK_RACK) -> Vector2:
 	if not visible:
 		return Vector2.ZERO
 	var away := smoothstep(0.17, ROUND_FROM, fraction) * (1.0 - smoothstep(ROUND_TO, 0.88, fraction))
 	var pulled := smoothstep(0.0, 0.14, fraction) * (1.0 - smoothstep(0.88, 0.98, fraction))
 	if _has_pump():
-		pulled = maxf(pulled, smoothstep(0.62, 0.72, reloading) * (1.0 - smoothstep(0.76, 0.86, reloading)))
+		pulled = maxf(pulled, smoothstep(rack.x, rack.y, reloading) * (1.0 - smoothstep(rack.z, rack.w, reloading)))
 		_pump.position = _pump_at - Vector2(_pump_travel * pulled, 0.0)
 	var held := _foregrip - Vector2((_pump_travel if _has_pump() else PUMP) * pulled, 0.0)
 	return held.lerp((_port() + ROUND_OFFSET).lerp(_port() + HAND_UNDER, _push(fraction)), away) - _foregrip
+
+
+func loads_shells() -> bool:
+	return visible and _has_pump()
+
+
+## 泵動槍換彈：pushed 是推到第幾發（小數是這一發推到哪裡），each 是一發佔幾秒。回傳槍身被頂多少（0～1）。
+func push_shell(pushed: float, each: float, progress: float) -> float:
+	_shell_away = smoothstep(SHELL_HAND.x, SHELL_HAND.y, progress) * (1.0 - smoothstep(SHELL_BACK.x, SHELL_BACK.y, progress))
+	_shell = clampf(1.0 - (1.0 - fposmod(pushed, 1.0)) * maxf(1.0, each / SHELL_SLOWEST), 0.0, 1.0) if progress < SHELL_BACK.x else 0.0
+	return smoothstep(0.6, 0.8, _shell) * (1.0 - smoothstep(0.82, 1.0, _shell))
+
+
+## 手從護木到彈倉口的位移；換彈停下來之後停在最後的位置。
+func shell_hand() -> Vector2:
+	return (_port() + SHELL_LOW.lerp(SHELL_GATE, _shell_push()) - _foregrip) * _shell_away
+
+
+## 手裡那一發，和開槍拋出來的是同一種；shown 是正在換彈。
+func show_shell(shown: bool) -> void:
+	shown = shown and _shell > 0.3 and _shell < 0.8
+	if _hull == null:
+		if not shown:
+			return
+		_hull = Sprite2D.new()
+		_hull.hide()
+		_hull.texture = GunfireAtlas.texture()
+		_hull.region_enabled = true
+		_hull.region_rect = GunfireAtlas.region(GunfireAtlas.pick(&"hull", 0))
+		_hull.scale = Vector2.ONE * (SHELL_LENGTH / _hull.region_rect.size.x)
+		get_parent().add_child(_hull)
+		get_parent().move_child(_hull, 0)  # 畫在槍身後面，推進去就被槍擋住
+	var appeared := shown and not _hull.visible
+	_hull.visible = shown
+	if shown:
+		_hull.position = _port() + SHELL_LOW.lerp(SHELL_GATE, _shell_push()) + SHELL_HELD
+		if appeared:
+			_hull.reset_physics_interpolation()  # 不然第一格還畫在上一發的位置
+
+
+func _shell_push() -> float:
+	return maxf(1.0 - smoothstep(0.0, 0.3, _shell), smoothstep(0.4, 0.78, _shell))
 
 
 ## 手上那顆彈：只在從腰側到推進槍機這一段看得到。
