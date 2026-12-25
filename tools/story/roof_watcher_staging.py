@@ -21,7 +21,7 @@ CANOPY_SCALE = 0.095   # 傘面寬約 0.88H（150 公分）；原本 0.14 有 22
 LOCAL_HAND = [-6.0, -29.0]   # 握在傘柄下端、舉到下巴高：傘緣（傘骨尖）要在頭頂之上，頭的剪影才看得到；改傘的大小時這兩個數字要一起重量（NE-551）
 # 收傘（NE-531）：手一直握著傘柄，傘布一格一格往下收；(這一格的 id, 握在貼圖哪裡, 手離腳底多遠)。
 # 先收攏再放低，撐開的傘面不會從臉前面刷下來；收好以後直直握在身前走進門，不換成另一把傘。
-FOLDS = (("watcher_umbrella_fold_1", [162.0, 205.0], [6.0, -26.0]),
+FOLDS = (("watcher_umbrella_fold_1", [162.0, 205.0], [6.0, -26.5]),
          ("watcher_umbrella_fold_2", [162.0, 225.0], [6.0, -22.0]),
          ("watcher_umbrella_fold_3", [162.0, 236.0], [6.0, -18.5]))
 FOLD_ART = "res://art/environment/scene_props/rooftop/rooftop__folding_umbrella_%d.png"

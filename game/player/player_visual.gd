@@ -947,7 +947,8 @@ func _physics_process(delta: float) -> void:
 			interaction_action.after_frame(rig)
 		return
 	_show_effects()
-	_input.velocity = player.velocity
+	# 骨架自己的像素：凜的身體放大過，不換算的話踩著的腳每一步都往後滑（NE-704）
+	_input.velocity = Vector2(player.velocity.x / rig.body_scale(), player.velocity.y)
 	var aim := player.aim_dir
 	var progress := player.loadout.reload_progress()
 	var charging := 0.0
@@ -991,7 +992,7 @@ func _physics_process(delta: float) -> void:
 	if _lamp_shows_ammo:
 		rig._weapon_glow.visible = player.loadout.mag_in(player.loadout.active_slot) > 0
 	_sync_aim_pose(aim)
-	_input.run_speed = player.tuning.run_speed
+	_input.run_speed = player.tuning.run_speed / rig.body_scale()
 	_update_guard_pose(delta)
 	_input.dashing = player.state == Player.State.DASH
 	_input.staggered = player.state == Player.State.STAGGERED

@@ -666,8 +666,9 @@ func _step_legs(stage_grounded: bool) -> void:
 		var at := Vector2(step.x, step.y)
 		offsets.append(at)
 		angles.append(step.z)
-		sag = _smooth_max(sag, _leg_length - at.y - sqrt(maxf(0.0, reach * reach - at.x * at.x)), 0.03 * _leg_length)
-	sag = _smooth_max(sag, _walk.least_sag(_walk_stride, _leg_length, -_ground_y), 0.03 * _leg_length)
+		sag = maxf(sag, _leg_length - at.y - sqrt(maxf(0.0, reach * reach - at.x * at.x)))
+	# 身體照步伐平順地起伏；只有起步、變速時腳搆不到地才多降一點（NE-704）
+	sag = _smooth_max(sag, _walk.sag(_cycle, _walk_stride, _leg_length, -_ground_y), 0.01 * _leg_length)
 	if _walking and not _was_walking:
 		_slow_sag = _walk_shift - sag
 	sag += _slow_sag * (1.0 - _smoother(_gait_change if _was_walking else 0.0))

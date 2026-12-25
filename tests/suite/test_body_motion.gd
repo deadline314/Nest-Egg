@@ -465,7 +465,7 @@ func _test_easing_in_and_out() -> void:
 			var got := _ease_walk(skin, speed)
 			check(got["slide"] < 2.5, "%s: planted feet stay put while the walk speeds up and slows down at %.0f px/s (%.1f px)" % [skin, speed, got["slide"]])
 			check(got["jump"] < 1.6, "%s: no limb jerks while the walk speeds up and slows down at %.0f px/s (%.1f px in one frame)" % [skin, speed, got["jump"]])
-			check(got["apart"] > 2.0, "%s: ends with one foot ahead of the other at %.0f px/s (%.1f px)" % [skin, speed, got["apart"]])
+			check(got["apart"] > minf(2.0, 0.1 * float(got["leg"])), "%s: ends with one foot ahead of the other at %.0f px/s (%.1f px)" % [skin, speed, got["apart"]])
 	var fast := _ease_walk("rin", 75.0)
 	check(fast["jump"] < 2.2, "rin: breaking into a jog and slowing back to a walk do not jerk (%.1f px in one frame)" % fast["jump"])
 
@@ -496,6 +496,7 @@ func _ease_walk(skin: String, speed: float) -> Dictionary:
 				if easing and str(bone).begins_with("foot") and ground - now.y < 0.02 and ground - (before[bone] as Vector2).y < 0.02:
 					got["slide"] += absf(step.x)
 			before[bone] = now
+	got["leg"] = rig.animator._leg_length  # 小孩腿短，步子也小
 	got["apart"] = absf(_at(rig, &"foot_front").x - _at(rig, &"foot_back").x)
 	rig.free()
 	return got

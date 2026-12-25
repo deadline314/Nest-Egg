@@ -35,13 +35,17 @@ static func run(s: TestSuite) -> void:
 				break
 			await s.frames(1)
 		Input.action_release(&"move_left")
-		await s.frames(20)
+		await s.motion(0.5)
 		s.check(absf(rin.position.x - 62.0) <= 22.0 and rin.facing == -1 and rin.pose == &"idle", "放開按鍵就站住（%.0f）" % rin.position.x)
 		s.check(not game.finished and not game._prompt.text.is_empty(), "走到櫃台才出現提示")
 		s.check(player._drip_db > far_away, "離門近了滴水聲比較大（%.1f → %.1f）" % [far_away, player._drip_db])
 		Input.action_press(&"interact")
 		await s.frames(3)
 		Input.action_release(&"interact")
-		s.check(player._playable == null, "按了就接著演")
+		for frame in 60:
+			if player._playable == null:
+				break
+			await s.frames(1)
+		s.check(player._playable == null and rin.pose != &"walk", "按了等她站穩就接著演")
 	player.cancel()
 	await s.frames(3)

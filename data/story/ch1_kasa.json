@@ -10056,7 +10056,8 @@
      "time": 0.2,
      "wait": true,
      "pose": "walk",
-     "then": "idle"
+     "then": "idle",
+     "facing": -1
     },
     {
      "do": "face",

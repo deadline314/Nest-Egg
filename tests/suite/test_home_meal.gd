@@ -78,7 +78,7 @@ func _test_esc_still_eats() -> void:
 	for i in 240:
 		if GameState.has_flag(&"ch1_dinner_done") and not Story.is_cinematic_active():
 			break
-		await frames(1)
+		await physics_frames(1)  # 等固定的遊戲時間；畫面跑得快慢不定，等格數不準
 	check(GameState.has_flag(&"ch1_dinner_done"), "pressing Esc twice still finishes the dinner")
 	check(not offered.call(), "and he does not serve it again")
 

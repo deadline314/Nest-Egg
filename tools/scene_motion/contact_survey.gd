@@ -43,7 +43,7 @@ const WRONG: Array[Dictionary] = [  ## what：移開什麼；by：舞台像素�
 	{"what": "furniture", "id": "booth_bench_seat", "by": Vector2(0, 2), "kind": "seat", "name": "座面低兩像素"},
 	{"what": "actor", "id": "egret", "by": Vector2(-32, 0), "kind": "seat", "name": "坐著的人移開一格"},
 	{"what": "actor", "id": "egret", "by": Vector2(0, -4), "kind": "seat", "name": "坐著的人浮起來"},
-	{"what": "held", "id": "egret_closed_umbrella", "by": Vector2(0, 3), "kind": "hold", "name": "傘從手裡滑開"},
+	{"what": "held", "id": "egret_closed_umbrella", "by": Vector2(0, -3), "kind": "hold", "name": "傘從手裡滑開"},
 	{"what": "layer", "id": "egret_closed_umbrella", "by": Vector2(0, -6), "kind": "rest", "name": "靠著的傘離地"},
 ]
 

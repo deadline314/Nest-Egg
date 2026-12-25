@@ -455,7 +455,7 @@ def basement_light(wait):
         wait(0.4),
         _actor("rin", "rin", RIN_ENTERS_X, -1, 2, speaker="rin", pose="idle"),
         {"do": "play", "game": "walk_to", "id": "rin", "to": RIN_WATCH_X, "range": [-128, RIN_ENTERS_X], "text": "在櫃台收好回執。", "prompt": "收好回執", "hear": HEAR_IN_SHOP},
-        _move("rin", RIN_WATCH_X, 0.2),
+        _move("rin", RIN_WATCH_X, 0.2) | {"facing": -1},   # 最多差一小步，不轉過去再轉回來（NE-704）
         {"do": "face", "id": "rin", "dir": -1},
         *_bring_out("rin", "opening_receipt", RIN_RECEIPT_GRIP, _by_rin(RIN_WATCH_X, RIN_POCKET)),
         *take_out_notebook(RIN_WATCH_X),

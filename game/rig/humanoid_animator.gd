@@ -51,7 +51,7 @@ const DEFAULT_SPRINGS: Array[Dictionary] = [
 ##   foot：腳掌滾動（heel 著地腳尖翹、toe_off 蹬地腳尖壓、droop 抬腳時下垂）；
 ##   torso：骨盆擺動 hip_swing、胸反向 chest_counter、胸的起伏 chest_wobble（wobble_phase 相位）、頭保持穩定 head_hold；
 ##   inertia：慣性前傾（見 InertiaLean）；
-##   move.walk_feet（NE-656，走路時的腳掌，空＝共用的）：heel 腳跟著地時腳尖翹多少、rise_from 腳跟幾時離地、toe_off 蹬地時腳尖壓多少、
+##   move.walk_feet（NE-656，走路時的腳掌，空＝共用的）：heel 腳跟著地時腳尖翹多少、toe_off 蹬地時腳尖壓多少、
 ##     toe_long 步子最大時壓多少、toe_until 前擺到幾成腳尖收平、front 腳踩在身體前面的比例。鞋底厚的人要壓得少，不然像踮著腳尖走
 ##   move.swing_keys（NE-535，跑步的擺動腳路徑；空＝舊的低弧線；速度比例 0.7 以上才混入，慢跑照舊）：{"t": [前擺段時間 0~1], "x": [前後位置，單位＝步幅的一半，-1＝蹬地點、1＝著地點], "lift": [離地高度，單位＝腿長]}，三組等長、t 由 0 到 1 遞增，用三次曲線內插；骨盆高度仍用原本的弧線算；
 ##   move.hip_tilt：跑步時骨盆前傾（弧度，乘速度比例）；
@@ -164,9 +164,9 @@ const FLIGHT_FROM := 0.7
 const FLIGHT_FULL := 1.0
 const WALK_DUTY := 0.55
 ## 遊戲裡走得快、步子大：腳跟著地的角度大一點、後腳早一點踮起來，腳踝墊高了骨盆就不用沉下去，支撐腿接近打直（NE-615）。角色可以用 move.walk_feet 改自己的（NE-656）。
-const SLOW_TUNE := {"duty": 0.56, "front": 0.42, "heel": -0.45, "toe_off": 0.8, "rise_from": 0.32, "reach": 0.995, "bob": 0.6}
-const SLOW_FEET: Array[String] = ["front", "heel", "toe_off", "toe_long", "toe_until", "rise_from"]
-const SLOW_STRIDE := 1.1  # 遊戲裡走得比過場快，步子也大一點，不靠加快換腳（NE-615）
+const SLOW_TUNE := {"duty": 0.56, "heel": -0.45, "toe_off": 0.8, "reach": 0.995, "bob": 0.6}
+const SLOW_FEET: Array[String] = ["front", "heel", "toe_off", "toe_long", "toe_until"]
+const SLOW_STRIDE := 1.0  # 遊戲裡走路的步子是過場的幾倍；再大就像在跨步（NE-704）
 const SLOW_BLEND_SPEED := 8.0  # 走路與小跑每秒換過幾成
 ## 每秒最多換幾步（NE-615）：走路、全速跑。資料的步子太小時把步子放大，不讓腳碎踏。
 const MAX_WALK_STEPS := 2.35
@@ -2765,6 +2765,9 @@ func place_hand(which: StringName, target: Vector2, hand_angle: float, weight :=
 			hand_angle = _palm_angle(chain, target, offset, asked)
 			wrist = target - offset.rotated(hand_angle)
 			distance = wrist.distance_to(_global_pos[chain[0]])
+			if distance > upper + lower - LEAN_MARGIN:  # 上身正在站直，這一格剛好差一點點：手跟著伸到底，不放掉
+				wrist = _global_pos[chain[0]] + (wrist - (_global_pos[chain[0]] as Vector2)).limit_length(upper + lower - LEAN_MARGIN)
+				distance = upper + lower - LEAN_MARGIN
 		# 上身還沒讓夠時手先停在旁邊，不能整條手臂放掉再接回來
 		if _lean_shown[side] != 0.0 and distance < least:
 			wrist = _global_pos[chain[0]] + (wrist - (_global_pos[chain[0]] as Vector2)).normalized() * least

@@ -47,7 +47,7 @@
    "lift": [0.0, 0.365, 0.41, 0.28, 0.1, 0.05, 0.0]
   },
   "walk_blend": [0.46, 0.6],
-  "walk_feet": {"front": 0.44, "heel": -0.55, "toe_off": 0.42, "toe_long": 0.6, "toe_until": 0.5, "rise_from": 0.38},
+  "walk_feet": {"heel": -0.55, "toe_off": 0.42, "toe_long": 0.6, "toe_until": 0.4},
   "hip_tilt": 0.2
  },
  "crouch": {
