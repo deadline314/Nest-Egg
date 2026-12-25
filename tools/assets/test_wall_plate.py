@@ -43,6 +43,16 @@ class Align(unittest.TestCase):
         self.assertLess(wall_plate.agree(self.wall, squeezed, self.area)[0], 0.5)
         self.assertGreater(wall_plate.agree(self.wall, self.moved([[1, 0, 1], [0, 1, 0]]), self.area)[0], 0.9)
 
+    def test_bare_bricks_laid_anew_are_not_judged(self):
+        def bricks(shift: int) -> np.ndarray:
+            picture = np.full((832, 1280, 3), 70, np.uint8)
+            for y in range(0, 832, 8):
+                picture[y:y + 2], picture[y + 4:y + 6] = 45, 60
+                for x in range(shift + y // 8 % 2 * 12, 1280, 24):
+                    picture[y:y + 8, x:x + 2] = 60
+            return picture
+        self.assertEqual(wall_plate.agree(bricks(0), bricks(7), self.area), (1.0, 0.0))
+
     def test_a_dark_wall_painted_pale_is_refused(self):
         self.assertGreater(wall_plate.tone(self.wall // 3, self.wall, self.area), wall_plate.TONE)
         self.assertLess(wall_plate.tone(self.wall, self.wall, self.area), 0.01)

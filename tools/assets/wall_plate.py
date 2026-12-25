@@ -245,7 +245,7 @@ def agree(before: np.ndarray, after: np.ndarray, area: np.ndarray) -> tuple[floa
     for y in range(0, before.shape[0] - size + 1, size // 2):
         for x in range(0, before.shape[1] - size + 1, size // 2):
             box = np.s_[y:y + size, x:x + size]
-            if area[box].mean() < 0.6 or old[box].std() < 8:
+            if area[box].mean() < 0.6 or old[box].std() < max(8, old[box].mean() * 0.35):  # 光禿的磚面整片一樣密（0.25），磚縫不必一塊塊對齊；有窗有門的 0.4 以上
                 continue
             a, b = old[box] - old[box].mean(), new[box] - new[box].mean()
             found.append(float((a * b).sum() / np.sqrt((a * a).sum() * (b * b).sum() + 1e-6)))
