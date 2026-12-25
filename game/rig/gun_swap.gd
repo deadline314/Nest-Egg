@@ -6,6 +6,7 @@ extends Sprite2D
 const WAIST := Vector2(6.0, 11.0)  # 零件收到哪裡：握把前面、下面多少像素，不隨槍口轉
 const IN_HAND := Vector2(0.3, 0.55)  # 離開多遠時零件從順著槍走變成拿在手裡走
 const TO_WAIST := Vector2(0.35, 1.0)  # 離開多遠時開始往腰側、到腰側
+const HAND_NEAREST := 8.0  # 手最多退到握把前面這裡：槍托在肩膀旁邊，手再往後，手肘會頂出背後、蓋在頭髮上
 const HAND_ON := 0.14  # 手花多少時間從護木到零件、再回護木
 
 var _gun: Dictionary = {}
@@ -100,7 +101,8 @@ func hand(foregrip: Vector2) -> Vector2:
 	if _swap == null:
 		return Vector2.ZERO
 	var on := smoothstep(0.0, HAND_ON, _swap.progress()) * (1.0 - smoothstep(1.0 - HAND_ON, 1.0, _swap.progress()))
-	return (_home + _carried() - foregrip) * on
+	var to := _home + _carried()
+	return (Vector2(maxf(to.x, HAND_NEAREST), to.y) - foregrip) * on
 
 
 func _by_slot(parts: Array[StringName]) -> Dictionary[StringName, StringName]:

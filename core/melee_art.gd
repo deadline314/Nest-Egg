@@ -84,7 +84,8 @@ static func light_spec(weapon: WeaponData) -> Dictionary:
 
 
 ## 這把武器拿在手上的方式（NE-275，資料的 hold）：carry 不出招時朝哪裡（朝右時的弧度，0 水平朝前、正的往下）、
-## couple 跟著手臂晃多少、freq 與 damp 是追上手臂的彈簧（頻率 Hz、阻尼比）、lag 最多落後幾弧度、swing 出招時相對前臂偏幾弧度。
+## couple 跟著手臂晃多少、freq 與 damp 是追上手臂的彈簧（頻率 Hz、阻尼比）、lag 最多落後幾弧度、swing 出招時相對前臂偏幾弧度、
+## give 刺進身體時柄在手裡最多往後滑多少（世界像素）。
 static func hold_spec(weapon: WeaponData) -> Dictionary:
 	return art(weapon).get("hold", {})
 
@@ -104,12 +105,19 @@ static func texture_rect(entry: Dictionary) -> Rect2:
 ## 畫在 CanvasItem 上：from 是握把位置、direction 是刃尖朝向（單位向量）；glow 是發光亮度（>1 會帶泛光，呼叫端自己限制上限）。
 ## 朝左時把圖上下對調，刃口才不會翻到上面。
 ## reach 大於 0 時裁短線段；等於 0 時只畫貼圖，由軟鞭另外繪製繩身。
+## part 是貼圖只畫從左邊算起的哪一段（0～1，左邊是柄尾、右邊是尖端）。
 ## shade 是本體的明暗（0～1）；受光由呼叫 CanvasItem 的材質決定。
 ## 圖示可混畫，世界握持物則將 REFLECTIVE 與 EMISSION 送往各自材質。
-static func draw(item: CanvasItem, from: Vector2, direction: Vector2, weapon: WeaponData, glow := 1.4, shade := 1.0, reach := -1.0, layers := ALL_LAYERS) -> void:
+static func draw(item: CanvasItem, from: Vector2, direction: Vector2, weapon: WeaponData, glow := 1.4, shade := 1.0, reach := -1.0, layers := ALL_LAYERS, part := Vector2(0.0, 1.0)) -> void:
 	var entry := art(weapon)
 	if not entry.is_empty():
 		var rect := texture_rect(entry)
+		rect.position.x += rect.size.x * part.x
+		rect.size.x *= part.y - part.x
+		_quad_uv[0].x = part.x
+		_quad_uv[1].x = part.y
+		_quad_uv[2].x = part.y
+		_quad_uv[3].x = part.x
 		var art_xf := draw_transform(from, direction)
 		var top_left := art_xf.origin + art_xf.x * rect.position.x + art_xf.y * rect.position.y
 		_quad[0] = top_left

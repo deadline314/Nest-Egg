@@ -13,8 +13,9 @@ extends Node2D
 ##
 ## 發布當格可見輪廓與前後格掃掠供近戰模組判斷接觸；招式窗口、射程與傷害仍由模組的資料控制。
 
-## 預設拿法（朝右時的角度，弧度；0 是水平朝前、正的是往下）。second 是另一隻手握在離握把多遠的地方（世界像素，0＝單手）。
-const DEFAULT := {"carry": 0.5, "couple": 0.3, "freq": 8.0, "damp": 0.6, "lag": 0.5, "swing": 0.0, "second": 0.0}
+## 預設拿法（朝右時的角度，弧度；0 是水平朝前、正的是往下）。second 是另一隻手握在離握把多遠的地方（世界像素，0＝單手）；
+## give 是刺進身體時柄可以在手裡往後滑多少，不夠的由手臂往回收。
+const DEFAULT := {"carry": 0.5, "couple": 0.3, "freq": 8.0, "damp": 0.6, "lag": 0.5, "swing": 0.0, "second": 0.0, "give": 0.0}
 ## 尖端離地面至少留這麼多（世界像素）。
 const FLOOR_MARGIN := 1.5
 ## 出招時武器最低的角最多陷進地面幾像素。
@@ -116,6 +117,14 @@ var _emission: Emission
 ## 活塞與錘頭：錘頭推出去時才從整支武器的圖分開畫。
 var _ram_rod: Sprite2D
 var _ram_head: Sprite2D
+## 刺中之後插在誰身上（NE-677）；伸進身體的那一截另外用一張圖畫，排在那個人後面。
+var _bite := MeleeBite.new()
+var _buried: ReflectiveBase
+var _buried_glow: Emission
+var _split := false
+var _shown_tip := INF
+## 往身體前面多留這麼多給後面那一截畫，斜斜的身體邊緣才不會露出切口（世界像素）。
+const BURY_EARLY := 4.0
 
 
 ## A real Sprite transform supplies the normal basis. The parent draws only glow.
@@ -131,22 +140,17 @@ class ReflectiveBase extends Sprite2D:
 ## 刃上的光：自己帶著武器的變換，和刀身一起被內插；畫在父節點上會比刀身快一格，揮快時光和刀分家。
 class Emission extends Node2D:
 	var held: MeleeHeld
+	var part := Vector2(0.0, 1.0)
 
 	func _draw() -> void:
 		if held._shown and held._weapon != null and not held._draws_whip():
-			MeleeArt.draw(self, Vector2.ZERO, Vector2.RIGHT, held._weapon, held._glow(), 1.0, held._reach, MeleeArt.EMISSION)
+			MeleeArt.draw(self, Vector2.ZERO, Vector2.RIGHT, held._weapon, held._glow(), 1.0, held._reach, MeleeArt.EMISSION, part)
 
 
 func setup(visual: PlayerVisual) -> void:
 	_visual = visual
 	LightKit.mark_emissive(self)
-	_base_sprite = ReflectiveBase.new()
-	_base_sprite.name = "ReflectiveBase"
-	_base_sprite.held = self
-	_base_sprite.centered = false
-	_base_sprite.show_behind_parent = true
-	add_child(_base_sprite)
-	visual.rig.bind_attachment(_base_sprite)
+	_base_sprite = _add_base("ReflectiveBase")
 	for part_name: String in ["RamRod", "RamHead"]:
 		var part := Sprite2D.new()
 		part.name = part_name
@@ -158,11 +162,33 @@ func setup(visual: PlayerVisual) -> void:
 		_base_sprite.add_child(part)
 	_ram_rod = _base_sprite.get_node("RamRod")
 	_ram_head = _base_sprite.get_node("RamHead")
-	_emission = Emission.new()
-	_emission.name = "Emission"
-	_emission.held = self
-	LightKit.mark_emissive(_emission)
-	add_child(_emission)
+	_emission = _add_emission("Emission")
+	_buried = _add_base("Buried")
+	_buried_glow = _add_emission("BuriedGlow")
+	for piece: Node2D in [_buried, _buried_glow]:
+		piece.z_as_relative = false
+		piece.modulate.a = 0.0  # 不用 visible：隱藏的節點不會跟著重設內插，開始畫的第一格會落在別的地方
+	_buried.region_enabled = true
+
+
+func _add_base(title: String) -> ReflectiveBase:
+	var sprite := ReflectiveBase.new()
+	sprite.name = title
+	sprite.held = self
+	sprite.centered = false
+	sprite.show_behind_parent = true
+	add_child(sprite)
+	_visual.rig.bind_attachment(sprite)
+	return sprite
+
+
+func _add_emission(title: String) -> Emission:
+	var glow := Emission.new()
+	glow.name = title
+	glow.held = self
+	LightKit.mark_emissive(glow)
+	add_child(glow)
+	return glow
 
 
 ## 每個物理影格在骨架動完之後呼叫：更新握點、武器的角度與要不要畫。
@@ -171,6 +197,7 @@ func update(delta: float, path: PackedFloat32Array, path_weight := 1.0, ready_an
 	visible = _shown
 	if not _shown:
 		_contact_sweep.clear()
+		_bite.clear()
 		_settled = false
 		if _whip != null:
 			_whip.clear()
@@ -224,6 +251,8 @@ func update(delta: float, path: PackedFloat32Array, path_weight := 1.0, ready_an
 	if fresh:
 		_base_sprite.reset_physics_interpolation()  # 不從原圖大小內插過來，不然會閃一格巨大的武器
 		_emission.reset_physics_interpolation()
+		_buried.reset_physics_interpolation()
+		_buried_glow.reset_physics_interpolation()
 	if weapon.melee_shape == "whip":
 		_whip_waits = rig.turn != null and rig.turn.upper_turning() and not player.melee.is_active()
 		if not _whip_waits:
@@ -415,7 +444,7 @@ func tip_point() -> Vector2:
 
 ## 畫面上看到的刃尖（世界座標）。tip_point 是算打得到多遠用的，比圖長一成多；火花、擋子彈要貼著看得到的刀身。
 func drawn_tip() -> Vector2:
-	return _origin + _direction * _tip * _shortened
+	return _origin + _direction * minf(_tip * _shortened, _shown_tip)
 
 
 ## 架著的時候擋得到子彈的那一段（世界座標）：整支武器從柄尾到刃尖；鞭子是轉出來的那一圈，從上緣到下緣；
@@ -446,6 +475,68 @@ func draw_transform() -> Transform2D:
 	var inverse := global_transform.affine_inverse()
 	var along := inverse.basis_xform(_direction).normalized()
 	return global_transform * MeleeArt.draw_transform(inverse * _art_origin(), along, not MeleeArt.art(_weapon).is_empty()) * Transform2D(0.0, Vector2(_shortened, 1.0), 0.0, Vector2.ZERO)
+
+
+## 刺中 body（blocked＝被裝甲擋下）：從這一格起，尖端停在他身上。回傳從哪裡刺進去（世界座標），找不到是 INF 的點。
+func stop_in(body: Hurtbox, blocked := false) -> Vector2:
+	_bite.take(body, blocked)
+	var at := MeleeBite.surface(body, _origin, _direction, _tip * _shortened)
+	return _origin + _direction * at if is_finite(at) else Vector2.INF
+
+
+## 這一格的判定都算完之後呼叫：插在身上的武器退到身體表面，伸進去的那一截排到後面。只改畫面，下一格從骨架重新算起。
+func settle(delta: float) -> void:
+	if not _shown or _is_whip():
+		return
+	_bite.tick(delta, _origin, _direction, _tip * _shortened, _visual.player.melee.is_active())
+	var moved := _draw_back(_bite.back) if _bite.back > 0.0 else 0.0
+	if moved == 0.0 and not _bite.is_in_body() and not _split:
+		return
+	_update_base()
+	_bury(_bite.enters + moved, _bite.stop + moved)
+
+
+## 武器沿著柄退 distance；回傳真的退了多少。
+func _draw_back(distance: float) -> float:
+	var before := _origin
+	var slid := minf(distance, float(_spec["give"]))
+	var rig := _visual.rig
+	if distance - slid > 0.1 and rig.animator != null and rig.animator.pull_front_hand(rig.to_local(_origin - _direction * (distance - slid)), _angle):
+		rig.refresh_limbs()
+		_origin = rig.bone(&"hand_front").global_transform * rig.hand_grip_offset(&"hand_front")
+	_origin -= _direction * slid
+	return (before - _origin).dot(_direction)
+
+
+## 從握把往尖端 from 之後的那一截排到被刺中的人後面，只畫到 to；切口藏在身體裡，看不到。
+func _bury(from: float, to: float) -> void:
+	var texture := _base_sprite.texture
+	var split := texture != null and _bite.is_in_body()
+	if split:
+		_base_sprite.region_enabled = true  # 每次重放刀身都會關掉（活塞）
+	if split != _split:
+		_split = split
+		_buried.modulate.a = float(split)
+		_buried_glow.modulate.a = float(split)
+		_emission.part = Vector2(0.0, 1.0)
+		if split:
+			_buried.texture = texture
+			for piece: Node2D in [_base_sprite, _emission, _buried, _buried_glow]:
+				piece.reset_physics_interpolation()  # 刺中的那一格直接停在身上，不從穿過去的位置滑回來
+	_shown_tip = minf(_tip * _shortened, to) if split else INF
+	if not split:
+		return
+	var size := texture.get_size()
+	var at := clampf((_butt + (from - BURY_EARLY) / _shortened) / (_butt + _tip), 0.0, 1.0)
+	var end := clampf((_butt + to / _shortened) / (_butt + _tip), at, 1.0)
+	_base_sprite.region_rect = Rect2(0.0, 0.0, size.x * at, size.y)
+	_buried.region_rect = Rect2(size.x * at, 0.0, size.x * (end - at), size.y)
+	_buried.offset = _base_sprite.offset + Vector2(size.x * at, 0.0)
+	_buried.z_index = _bite.z
+	_emission.part.y = at
+	_buried_glow.part = Vector2(at, end)
+	_buried_glow.z_index = _bite.z
+	_buried_glow.queue_redraw()
 
 
 func contact_sweep() -> RefCounted:
@@ -502,6 +593,8 @@ func _update_base() -> void:
 		_base_sprite.queue_redraw()
 		return
 	_base_sprite.transform = global_transform.affine_inverse() * Transform2D(_direction * _base_scale.x * _shortened, down * _base_scale.y, _art_origin())
+	_buried.transform = _base_sprite.transform  # 沒畫的時候也跟著：開始畫的那一格才不會從別的地方滑過來
+	_buried_glow.transform = _emission.transform
 	_show_ram()
 
 

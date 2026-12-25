@@ -44,6 +44,7 @@ func run() -> void:
 	await _test_reflective_held_materials()
 	_test_sweep_bounds()
 	await _test_reach_and_dead_zone()
+	await _test_stops_in_body()
 	await _test_single_hit_and_windows()
 	await _test_charge()
 	await _test_ui()
@@ -272,7 +273,7 @@ func _test_reflective_held_materials() -> void:
 				"lighting: %s/%d splitting passes preserves true grip and blade direction/length" % [id, facing])
 			var material := base.material
 			await physics_frames(2)
-			check(base.material == material and rig._attachments.size() == 1, "lighting: swapping weapons reuses its single base binding")
+			check(base.material == material and rig._attachments.size() == 2, "lighting: swapping weapons reuses the same two bindings (the base and the part inside a body)")
 	await end_level(level)
 
 
@@ -451,6 +452,83 @@ func _test_reach_and_dead_zone() -> void:
 	check(await _swing_at("melee_whip", 85.0) > 0, "the whip hits at 85 px")
 	check(await _swing_at("melee_whip", 18.0) == 0, "the whip cannot hit at point-blank range")
 	check(await _swing_at("melee_blade", 85.0) == 0, "the blade cannot reach 85 px")
+
+
+## 刺中時尖端停在身體裡面一點點，伸進去的那一截排在那個人後面；刺空、收招之後照原本的樣子（NE-677）。
+func _test_stops_in_body() -> void:
+	for id: String in ["melee_glaive", "melee_dagger"]:
+		await open_level(10.0)
+		var player := _arm(id)
+		var held := player._visual.melee_held()
+		var hand := func() -> Vector2: return player._visual.rig.bone(&"hand_front").global_transform * player._visual.rig.hand_grip_offset(&"hand_front")
+		var gaps: Array[Vector2] = []  # 刺空、刺中：尖端離身體中心最遠多少（往前為正）
+		for foes: int in [0, 1, 2]:
+			player.melee.end(false)
+			player.global_position.x = 160.0
+			player.velocity = Vector2.ZERO
+			await physics_frames(20)
+			var victims: Array[Enemy] = []
+			for i in foes:
+				victims.append(_dummy((50.0 if id == "melee_glaive" else 14.0) + i * 12.0))
+			await physics_frames(3)
+			player.melee.cooldown_left = 0.0
+			player.melee.try_attack()
+			var stuck := 0
+			var worst := -INF
+			var layered := true
+			var farthest := -INF
+			var held_on := true
+			for tick in 40:
+				await physics_frames(1)
+				if not player.melee.is_active():
+					break
+				farthest = maxf(farthest, held.drawn_tip().x - player.global_position.x)
+				var buried := held.get_node("Buried") as Sprite2D
+				if buried.modulate.a == 0.0:
+					continue
+				stuck += 1
+				var last := victims[-1]
+				worst = maxf(worst, held.drawn_tip().x - last.global_position.x)
+				for victim in victims:
+					layered = layered and buried.z_index < victim.z_index + WorldLayers.CHARACTER_MIN_Z
+				held_on = held_on and absf((hand.call() - held.hold().origin).dot(held.blade_direction().orthogonal())) < 0.6
+			var name := "%s against %d" % [id, foes]
+			gaps.append(Vector2(farthest, worst))
+			if foes == 0:
+				check(stuck == 0, "stop in body: %s, nothing is hidden when it misses" % name)
+				continue
+			check(player.melee.landed or stuck > 0, "stop in body: %s, the strike lands" % name)
+			check(stuck >= 6, "stop in body: %s, the tip stays in for a moment (%d ticks)" % [name, stuck])
+			check(worst < victims[-1].data.body_size.x * 0.5, "stop in body: %s, the tip never comes out of the back (%.1f)" % [name, worst])
+			check(layered, "stop in body: %s, the part inside is drawn behind everyone it went into" % name)
+			check(held_on, "stop in body: %s, the shaft stays in the front hand" % name)
+			for victim in victims:
+				check(victim.health.current < 999, "stop in body: %s, everyone in reach is still hurt" % name)
+				victim.queue_free()
+			await physics_frames(30)
+			check((held.get_node("Buried") as Sprite2D).modulate.a == 0.0 and not (held.get_node("ReflectiveBase") as Sprite2D).region_enabled, "stop in body: %s, the whole weapon is back afterwards" % name)
+		var heavy := _dummy(50.0 if id == "melee_glaive" else 14.0)
+		heavy.data.knockback_scale = 0.05
+		heavy.data.move_speed = 0.001
+		player.melee.end(false)
+		await physics_frames(3)
+		var stood := heavy.global_position.x
+		player.melee.cooldown_left = 0.0
+		player.melee.try_attack()
+		await physics_frames(40)
+		var moved := heavy.global_position.x - stood
+		check(moved > 2.0 and moved < 6.0, "stop in body: %s, someone very heavy still gives a small step (%.1f)" % [id, moved])
+		check(gaps[0].x > gaps[1].x, "stop in body: %s, a miss reaches further than a hit (%s)" % [id, gaps])
+		# 整個人連手後面都蓋住時，照身體的框算，武器不會整把不見
+		var box := heavy.hurtbox
+		var from := box.global_position - Vector2(30.0, 0.0)
+		var plain := MeleeBite.surface(box, from, Vector2.RIGHT, 60.0)
+		box.outline.add_strand(func(out: PackedVector2Array) -> float:
+			out.append_array([from - Vector2(30.0, 0.0), from + Vector2(20.0, 0.0)])
+			return 4.0)
+		var covered := MeleeBite.surface(box, from, Vector2.RIGHT, 60.0)
+		check(plain > 0.0 and covered > 0.0 and covered < INF, "stop in body: %s, something loose behind the hand does not hide the weapon (%.1f, %.1f)" % [id, plain, covered])
+		await end_level(level)
 
 
 func _test_single_hit_and_windows() -> void:

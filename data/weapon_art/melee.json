@@ -79,7 +79,8 @@
     "damp": 0.5,
     "lag": 0.34,
     "swing": 0.0,
-    "second": 11.5
+    "second": 11.5,
+    "give": 40.0
    }
   },
   "melee_maul": {

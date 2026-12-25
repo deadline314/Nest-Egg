@@ -2807,6 +2807,25 @@ func place_second_hand(target: Vector2, hand_angle: float) -> bool:
 	return true
 
 
+const PULLED_HAND_AHEAD := 9.0  ## 往回收時掌心最少留在肩膀前面多少，再往後手肘會翻到背後
+
+## 前手連著武器往回收（NE-677）：掌心放到 target，手臂伸不到、收不下的距離停在做得到的地方。
+func pull_front_hand(target: Vector2, hand_angle: float) -> bool:
+	if limb_of(&"arm_front_upper") == null or not _global_pos.has(&"arm_front_upper"):
+		return false
+	var shoulder: Vector2 = _global_pos[&"arm_front_upper"]
+	var reach := _rig.rest(&"arm_front_lower").length() + _rig.rest(&"hand_front").length()
+	var palm := _rig.hand_grip_offset(&"hand_front").rotated(hand_angle)
+	target.x = maxf(target.x, minf(shoulder.x + PULLED_HAND_AHEAD, (_global_pos[&"hand_front"] as Vector2).x + palm.x))
+	var wrist := target - palm - shoulder
+	var kept := clampf(wrist.length(), reach * SECOND_HAND_MIN, reach * SECOND_HAND_REACH)
+	_reach_arm(&"arm_front_upper", shoulder + wrist.normalized() * kept, hand_angle)
+	for bone_name: StringName in ARM_CHAINS[0]:
+		_rig.bone(bone_name).rotation = wrapf(_rig.bone(bone_name).rotation, -PI, PI)
+	_forward_chain(ARM_CHAINS[0])
+	return true
+
+
 ## 只重算一條骨鏈（由根往末端）的位置快取：父骨頭的快取要是新的。比整副重算便宜很多（只有三根骨頭）。
 func _forward_chain(chain: Array) -> void:
 	for bone_name: StringName in chain:

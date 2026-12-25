@@ -220,6 +220,8 @@ var _wreck_change: Dictionary = {}
 ## 被重彈轟飛的那段時間（NE-593）；轟不飛的人隔 _shove_left 秒才會再被打斷一次。
 var _flight := LaunchedBody.new(self)
 var _shove_left := 0.0
+## 還要被頂著往後挪幾像素（右為正，NE-677）。
+var _nudge_left := 0.0
 ## 轟不飛的人被任何一把槍的重招打得站不穩之後，隔這麼久才會再來一次（NE-648）。
 const HEAVY_INTERVAL := 6.0
 const PIECES := {"speed": 210.0, "size": 3.6, "flat": 0.7}
@@ -1087,6 +1089,10 @@ func _physics_process(delta: float) -> void:
 	_tick_vfx()
 	_update_telegraph_light(delta)
 	move_and_slide()
+	if _nudge_left != 0.0:
+		var step := clampf(_nudge_left, -NUDGE_SPEED * delta, NUDGE_SPEED * delta)
+		_nudge_left -= step
+		move_and_collide(Vector2(step, 0.0))
 	if _flight.active:
 		_flight.after_move()
 	_drive_rig(delta)
@@ -1605,6 +1611,16 @@ func _shove_back(info: DamageInfo) -> void:
 	if data.uses_gravity and data.move_speed > 0.0 and _ground_under(way * (data.body_size.x * 0.5 + EDGE_ROOM * 2.0)):
 		velocity.x = way * info.launch.shove_speed
 		Fx.dust(global_position, 3, 40.0)
+
+
+const NUDGE_SPEED := 40.0
+
+## 被頂著往後挪 distance 像素（右為正），手上的動作不中斷。頭目、推不動的、背後沒有地的不挪。
+func nudge(distance: float) -> void:
+	if data.is_boss or data.knockback_scale <= 0.0 or data.move_speed <= 0.0 or not data.uses_gravity:
+		return
+	if _ground_under(signf(distance) * (data.body_size.x * 0.5 + EDGE_ROOM)):
+		_nudge_left = distance
 
 
 ## 打斷正在準備的動作，停頓這麼久。頭目有自己的硬直，會覆寫它。

@@ -408,7 +408,12 @@ func _test_gun_art() -> void:
 		var ahead := RigLibrary.vec2(rig.weapon_def()["muzzle"]).x - bare.x
 		check(ahead > 5.0 if part.slot == &"muzzle" else is_zero_approx(ahead), "%s 的槍口在對的位置（%.1f）" % [id, ahead])
 		PartShop.fit(part.owner, part.slot, &"")
-		await physics_frames(50)
+		var behind := INF
+		for tick in 50:
+			await physics_frames(1)
+			var elbow := rig.bone(&"arm_back_lower").global_position - rig.bone(&"arm_back_upper").global_position
+			behind = minf(behind, elbow.x * player.facing)
+		check(behind > -2.5, "拆 %s 時遠側的手肘不會頂出背後（%.1f）" % [id, behind])
 		check(not gun.is_refitting() and rig._weapon_sprite.texture == plain and RigLibrary.vec2(rig.weapon_def()["muzzle"]) == bare, "%s 拆下來就回到原本的槍" % id)
 	check(not gun._hot.visible and not gun._sparks.has_area(), "拆下電叉後不發紅、不跳電")
 	PartShop.fit(&"spread", &"muzzle", &"spread_dragon")

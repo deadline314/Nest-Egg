@@ -171,6 +171,7 @@ const SCENARIOS := {
 	"readiness": "res://tools/scenarios/readiness_scenario.gd",
 	"combat_fx": "res://tools/scenarios/combat_fx_scenario.gd",
 	"melee_combo": "res://tools/scenarios/melee_combo_scenario.gd",
+	"stab": "res://tools/scenarios/stab_scenario.gd",
 	"melee_weapons": "res://tools/scenarios/melee_weapons_scenario.gd",
 	"strike_enemies": "res://tools/scenarios/strike_enemies_scenario.gd",
 	"player_fx": "res://tools/scenarios/player_fx_scenario.gd",

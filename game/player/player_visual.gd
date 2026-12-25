@@ -1049,6 +1049,7 @@ func _physics_process(delta: float) -> void:
 	_input.dash_started = false
 	# Real collision and synchronous hitstop must observe this published weapon pose.
 	player.melee.after_visible_pose()
+	_melee_held.settle(delta)
 
 
 ## 這一格後手握著桿子幾成（招式的 grip.free）。

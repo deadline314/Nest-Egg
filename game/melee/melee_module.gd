@@ -16,6 +16,9 @@ const ACTIONS: Array[StringName] = [&"melee", &"shoot"]
 const AIM_LIMIT := 1.2
 ## 近戰命中時，材質聲墊在招式自己的命中聲底下的量（分貝）。
 const MATERIAL_UNDER_MELEE_DB := -6.0
+## 擊退吃不到這麼多的敵人（很重），一走路就把擊退蓋掉；刺中時另外頂退這一小步（像素）。
+const STAB_LIGHT := 0.15
+const STAB_STEP := 3.0
 ## 牆面朝外的方向多水平才算砍到牆。
 const WALL_NORMAL := 0.7
 ## 動作進度上三段的分界（角色姿勢依它播放）：前搖 0～0.4、出招 0.4～0.7、收招 0.7～1。
@@ -763,6 +766,7 @@ func hit_pass() -> void:
 	var def := attack
 	var knock: Array = def["knockback"]
 	var heavy := int(def["stagger"]) >= 3
+	var stabs := str(def["impact_fx"]) == MeleeBite.STYLE
 	var landed_now := false
 	var first_grip := {}  # 這一刀先砍進什麼材質
 	# 武器打到的點：揮擊方向上、攻擊距離約四分之三處；每個目標的回饋放在自己受擊範圍內最靠近這一點的位置（NE-268）。
@@ -789,7 +793,8 @@ func hit_pass() -> void:
 			hit_ids[id] = true
 		if result == Hurtbox.Result.BLOCKED:
 			# 砍在裝甲上：不算命中，但刀要彈回來、有火花和金屬聲，才知道是被擋下、不是沒砍到（NE-676）。
-			HitFeedback.play(target_hurtbox.material_id(), contact, Vector2(-host.facing, -0.2), color_of(def), {"ricochet": true, "quiet_db": MATERIAL_UNDER_MELEE_DB})
+			var met := host._visual.melee_held().stop_in(target_hurtbox.root(), true) if visible_contact and stabs else Vector2.INF
+			HitFeedback.play(target_hurtbox.material_id(), met if met.is_finite() else contact, Vector2(-host.facing, -0.2), color_of(def), {"ricochet": true, "quiet_db": MATERIAL_UNDER_MELEE_DB})
 			if host._visual != null and not landed_now:
 				host._visual.notify_melee_struck(HitFeedback.melee_grip(&"metal"))
 		if result == Hurtbox.Result.DAMAGED:
@@ -807,20 +812,29 @@ func hit_pass() -> void:
 			if not landed_now or first_grip.is_empty():
 				first_grip = grip
 			var struck := target_hurtbox.root().get_parent() as Enemy
+			var entered := contact
 			var shown := struck.spark_point(contact, Vector2(host.facing, 0.0), info.weak_hit) if struck != null else contact
+			if visible_contact and stabs:
+				var surface_at := host._visual.melee_held().stop_in(target_hurtbox.root())
+				if struck != null and surface_at.is_finite() and not info.weak_hit:
+					entered = surface_at
+					shown = surface_at  # 刺進去的地方，不是刀尖原本會到的身體裡面
+				if struck != null and struck.data.knockback_scale < STAB_LIGHT:
+					struck.nudge(swing_facing * STAB_STEP)
 			var marks := struck != null and set_in_use.mark() != ""
 			var surface := HitSurface.of(target_hurtbox, info)
 			# 肉和布不噴火花，只有血或布屑
+			# 刺擊停在身上，火花從傷口往回噴，不會像尖端又從背後穿出來
 			var share := float(grip.get("sparks", 1.0)) if struck == null or HitFeedback.throws_sparks(surface) else 0.0
-			MeleeFx.hit(shown, direction(def), color_of(def), StringName(str(def["impact_fx"])), heavy, share, marks)
+			MeleeFx.hit(shown, direction(def) * (1.0 if entered == contact else -1.0), color_of(def), StringName(str(def["impact_fx"])), heavy, share, marks)
 			var cloth := struck.skin_color(info) if struck != null and surface == HitFeedback.CLOTH else HitFeedback.PLAIN_CLOTH
 			if marks:
-				MeleeMark.leave(set_in_use.mark(), struck, contact, held_direction(def), direction(def), surface, color_of(def), cloth)
+				MeleeMark.leave(set_in_use.mark(), struck, entered, held_direction(def), direction(def), surface, color_of(def), cloth)
 			HitFeedback.play(surface, shown, Vector2(-host.facing, -0.2), Palette.CYAN, {"weak": info.weak_hit, "quiet_db": MATERIAL_UNDER_MELEE_DB, "cloth": cloth, "own_sparks": marks})
 	if landed_now and not feedback_done:
 		feedback_done = true
 		if host._visual != null:
-			host._visual.notify_melee_struck(first_grip)
+			host._visual.notify_melee_struck({} if stabs else first_grip)  # 刺進去就卡著，不彈開
 		InputBindings.vibrate(0.25, 0.45 if heavy else 0.2, 0.1)
 		# 延後到物理步驟之後：第一個接觸同步暫停雙方，不提升敵人的受傷等級。
 		# 後續目標仍依自身受傷反應停頓，不再凍住攻擊者。

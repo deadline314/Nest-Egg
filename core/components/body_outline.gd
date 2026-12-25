@@ -6,6 +6,8 @@ extends RefCounted
 
 const SHAPES := "res://art/rigs/hit_shapes.json"
 
+const ARMS: PackedStringArray = ["arm", "hand"]
+
 static var _shapes: Dictionary[String, Array] = {}  ## 貼圖路徑 → 凸多邊形（貼圖像素）
 
 ## 上一次 enter() 碰到的那一片掛在哪根骨頭或哪個零件（沒有碰到是空的）；碰到的是會自己扣血的部位（觸手）時，hit_box 是那個部位。
@@ -88,13 +90,13 @@ func add_strand(points: Callable, box: Hurtbox = null, bone: StringName = &"") -
 	_parts.append(part)
 
 
-## 從 from 走 motion，第一次碰到身體時走了幾成（0～1）；沒碰到回傳 -1。reach 是子彈自己的粗細。
-func enter(from: Vector2, motion: Vector2, reach := 0.0) -> float:
+## 從 from 走 motion，第一次碰到身體時走了幾成（0～1）；沒碰到回傳 -1。reach 是子彈自己的粗細；torso_only 時手臂和手上拿的東西不算。
+func enter(from: Vector2, motion: Vector2, reach := 0.0, torso_only := false) -> float:
 	hit_bone = &""
 	hit_box = null
 	var first := INF
 	for part in _parts:
-		if not _near(part, from, motion, reach):
+		if not _near(part, from, motion, reach) or (torso_only and _is_held_out(part)):
 			continue
 		for shape in part.world():
 			var at := _segment_enters(shape, from, motion, reach)
@@ -108,12 +110,24 @@ func enter(from: Vector2, motion: Vector2, reach := 0.0) -> float:
 ## 從 from 走 motion，路上會不會穿過名字以 bones 其中之一開頭的那一片（不管前面有沒有別的擋著）；回傳它的名字，沒有是空的。
 func crosses(bones: PackedStringArray, from: Vector2, motion: Vector2) -> StringName:
 	for part in _parts:
-		if not Array(bones).any(func(start: String) -> bool: return part.bone.begins_with(start)) or not _near(part, from, motion, 0.0):
+		if not _starts_with_any(part.bone, bones) or not _near(part, from, motion, 0.0):
 			continue
 		for shape in part.world():
 			if _segment_enters(shape, from, motion, 0.0) >= 0.0:
 				return part.bone
 	return &""
+
+
+## 伸在身體前面的：手臂、手，還有手上那把武器打得壞的零件。
+static func _is_held_out(part: Part) -> bool:
+	return _starts_with_any(part.bone, ARMS) or (part.strand.is_valid() and part.box == null and part.bone != &"")
+
+
+static func _starts_with_any(bone: StringName, starts: PackedStringArray) -> bool:
+	for start in starts:
+		if bone.begins_with(start):
+			return true
+	return false
 
 
 ## 點離身體多遠；在身體裡面是 0。
