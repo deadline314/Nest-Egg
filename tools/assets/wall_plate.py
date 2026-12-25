@@ -47,6 +47,8 @@ PROMPT = (
 MOODS = ROOT / "assets_src/pipeline/wall_moods.json"  # 每張地圖是什麼地方、什麼氣氛、髒在哪裡；沒寫的不能重畫，免得全部長成同一種鏽
 SKY = (24, 32, 48)
 GROUND = (30, 30, 34)
+HALO = 4             # 窗光染到牆上的那張圖，一個貼圖點蓋幾個世界像素
+HALO_REACH = ((5.0, 0.55), (18.0, 0.9))  # 光往外散多少世界像素、多強：窗邊一圈亮的，外面一大片淡的
 WORTH = 0.03         # 小塊裡還沒畫的牆至少要占多少才值得畫一次
 DRIFT = 4.0  # 推回原位之後，任何一塊的門窗最多還能差幾個貼圖像素（一個世界像素）
 
@@ -167,17 +169,38 @@ def cut(folder: Path, level: str, picture_path: Path | None) -> int:
         Image.fromarray(cv2.resize(relief[box], small, interpolation=cv2.INTER_AREA)).save(out / f"{name}_n.webp", quality=90, method=6)
         written |= {f"{name}.webp", f"{name}_n.webp"}
         listed.append([x, y, w, h])
+    if layout.get("lights"):
+        Image.fromarray(halo(layout, picture)).save(out / "halo.webp", lossless=True)
+        written.add("halo.webp")
     for old in out.glob("*.webp*"):
         if old.name.removesuffix(".import") not in written:
             old.unlink()
     data = ROOT / "data/environment/wall_plates" / f"{level}.json"
     data.parent.mkdir(parents=True, exist_ok=True)
-    data.write_text(json.dumps({"source": layout["source"], "props": layout.get("arrangement", ""), "cells": listed}, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
+    data.write_text(json.dumps({"source": layout["source"], "props": layout.get("arrangement", ""), "cells": listed, "size": [original.shape[1] // px, original.shape[0] // px]}, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
     size = sum(f.stat().st_size for f in out.glob("*.webp")) / 1e6
     memory = sum(w * h * px * px * (1 + NORMAL_SCALE ** 2) for _, _, w, h in listed) / 1e6
     print(f"{level}: {len(listed)} 塊，檔案 {size:.1f} MB，全部載入 {memory:.1f} MB（遊戲只留鏡頭附近幾塊）")
     import texture_import
     return texture_import.finish_pipeline(0)
+
+
+def halo(info: dict, wall: np.ndarray) -> np.ndarray:
+    """亮著的窗把旁邊的牆染成什麼顏色：整條牆一張很小的圖，遊戲疊加上去。跨過兩棟房子的交界不會斷，天空不會亮。"""
+    px, (height, width) = info["px"], wall.shape[:2]
+    lights = np.zeros((height // px, width // px, 3), np.float32)
+    for light in info["lights"]:
+        x, y, w, h = (round(v) for v in light["rect"])
+        glow = np.asarray(Image.open(ROOT / light["texture"].removeprefix("res://")).convert("RGBA").resize((w, h), Image.BOX), np.float32) / 255
+        top, left = max(y, 0), max(x, 0)
+        part = lights[top:y + h, left:x + w]
+        part += (glow[..., :3] * glow[..., 3:])[top - y:top - y + part.shape[0], left - x:left - x + part.shape[1]]
+    spread = sum(cv2.GaussianBlur(lights, (0, 0), reach) * strength for reach, strength in HALO_REACH)
+    surface = cv2.resize(wall, (width // px, height // px), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
+    seen = spread * (0.25 + surface[..., :3]) * surface[..., 3:]  # 淺色的牆比深色的牆吃光
+    small = cv2.resize(seen, (width // px // HALO, height // px // HALO), interpolation=cv2.INTER_AREA)
+    noise = np.random.default_rng(1).random(small.shape[:2], np.float32)[..., None] - 0.5  # 很暗的漸層只有幾階，撒一點雜訊才不會看到一圈一圈
+    return (np.clip(small * 255 + noise * (small > 0.002), 0, 255)).round().astype(np.uint8)
 
 
 def surround(rgba: np.ndarray) -> np.ndarray:

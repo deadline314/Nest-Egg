@@ -52,7 +52,22 @@ static func open(level_id: String, walls: BackWall) -> WallPlate:
 			return null
 		plate._cells.append(cell)
 		plate.add_child(cell)
+	var halo := "%s%s/halo.webp" % [ART, level_id]
+	if data.get("size") is Array and ResourceLoader.exists(halo):
+		plate.add_child(_window_light(load(halo), Vector2(data["size"][0], data["size"][1])))
 	return plate
+
+
+## 亮著的窗把旁邊的牆染上顏色：整條牆一張很小的圖，疊加一次。
+static func _window_light(texture: Texture2D, area: Vector2) -> Sprite2D:
+	var light := Sprite2D.new()
+	light.name = "WindowLight"
+	light.texture = texture
+	light.centered = false
+	light.scale = area / texture.get_size()
+	light.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	light.material = LightKit.additive_emissive_material()
+	return light
 
 
 ## 牆面的樣子：每一塊立面放在哪裡、用哪張圖。有一處不同，整張背景就要重畫。

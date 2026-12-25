@@ -38,6 +38,18 @@ class Align(unittest.TestCase):
         new[416:] = np.roll(self.wall[416:], 30, 1)
         self.assertGreater(wall_plate.drift(self.wall, wall_plate.align(self.wall, new, self.area), self.area), wall_plate.DRIFT)
 
+    def test_window_light_reaches_the_wall_but_not_the_sky(self):
+        art = "art/environment/facades/street_flat_b2_glow.png"
+        info = {"px": 4, "lights": [{"rect": [96, 40, 64, 40], "texture": "res://" + art}]}
+        wall = np.full((128 * 4, 256 * 4, 4), 120, np.uint8)
+        wall[..., 3] = 255
+        wall[:32 * 4, :, 3] = 0
+        seen = wall_plate.halo(info, wall).max(2)
+        self.assertEqual(seen.shape, (32, 64))
+        self.assertEqual(seen[:8].max(), 0)  # the sky above the roof line
+        self.assertGreater(seen[10:20, 20:24].max(), 0)  # beside the window's own module
+        self.assertEqual(seen[:, 0].max(), 0)  # far away
+
 
 if __name__ == "__main__":
     unittest.main()
