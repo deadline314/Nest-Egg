@@ -60,6 +60,7 @@ const REACTION_GRACE := 0.5
 const DEATH_HOP := 90.0
 ## 同時倒在場上的屍體上限，超過時最舊的快速淡出。
 const MAX_CORPSES := 8
+const GLINTS_OUT := 12  # 物理格
 ## 機械類身體反應：各層的力道、每秒衰減量與晃動頻率；損傷狀態的冒煙間隔（越嚴重越密）與外觀變舊的程度。
 const BODY_KICK_BY_TIER := [0.35, 0.8, 1.0]
 const JOLT_LEAST := 0.6  # 零件式敵人的關節至少錯開這麼多，輕擊也看得到
@@ -1314,6 +1315,7 @@ func _on_damaged(info: DamageInfo) -> void:
 		_update_damage_stage()
 		_check_finishable()
 		return
+	_hide_glints(info)
 	if info.status != null and health.current > 0:
 		status_effects().take(info.status, info)
 	_lure_left = 0.0
@@ -1673,7 +1675,14 @@ func _apply_hit_tier(tier: HitTier, info: DamageInfo) -> void:
 	Feel.play(&"enemy_stagger", {"targets": [self, info.attacker_feedback_target()]})
 
 
+## 刀砍到的那一刻，面罩、槍口的反光先熄掉：身上只有刀碰到的地方有光。
+func _hide_glints(info: DamageInfo) -> void:
+	if info.source_id == &"melee" and _telegraph_fx != null:
+		_telegraph_fx.hide_glints(GLINTS_OUT)
+
+
 func _on_blocked(info: DamageInfo) -> void:
+	_hide_glints(info)
 	if info.status != null and info.status.through_guard > 0.0 and health.current > 0:
 		status_effects().take(info.status, info, info.status.through_guard)
 	_flash_left = FLASH_TIME * 0.5

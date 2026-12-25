@@ -196,6 +196,20 @@ func _test_telegraph() -> void:
 	await physics_frames(2)
 	check(enemy._telegraph_fx != null and enemy._telegraph_fx.is_showing(), "an enemy shows a glint the moment it winds up")
 	var eye := enemy._eye_point()
+	enemy.health.setup(50, 0.0)
+	enemy.set_physics_process(false)
+	var cut := DamageInfo.create(1, Combat.Team.PLAYER, &"melee")
+	enemy.hurtbox.receive(cut)
+	var lit := 0
+	for quad in enemy._telegraph_fx._shown:
+		lit += 1 if enemy._telegraph_fx._tints[quad].a > 0.0 else 0
+	check(lit == 0, "a cut puts the glint out at once, even while the enemy is frozen (%d lit)" % lit)
+	enemy._telegraph_fx.glint(eye, 1.0)
+	check(enemy._telegraph_fx._count == 0, "and it stays out while the blade's own mark is seen")
+	await physics_frames(Enemy.GLINTS_OUT + 1)
+	enemy._telegraph_fx.glint(eye, 1.0)
+	check(enemy._telegraph_fx._count == 1, "then the warning comes back")
+	enemy.set_physics_process(true)
 	var chest := enemy.global_position - Vector2(0, enemy.data.body_size.y * 0.5)
 	check(eye.y < chest.y and absf(eye.x - chest.x) < enemy.data.body_size.x, "the glint sits on the head whichever way the enemy faces (%s from %s)" % [eye, chest])
 	enemy._cancel_telegraph() if enemy.has_method(&"_cancel_telegraph") else enemy.set(&"_telegraph_left", 0.0)

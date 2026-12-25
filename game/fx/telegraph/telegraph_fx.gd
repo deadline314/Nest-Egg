@@ -44,6 +44,7 @@ var _uvs := PackedVector2Array()
 var _tints := PackedColorArray()
 var _count := 0
 var _shown := 0
+var _glints_from := 0  # 第幾個物理格之後反光才再出現
 var _quad := PackedVector2Array([Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO])
 var _quad_uv := PackedVector2Array([Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO])
 var _quad_color := PackedColorArray([Color.WHITE])
@@ -144,6 +145,8 @@ func charge(at: Vector2, amount: float, color := Palette.DANGER, size := 6.0) ->
 
 ## 面罩、鏡頭、刀刃本身亮起來：告訴玩家「這一隻要動手了」。amount 0～1；眼睛用小的（6 左右），輪廓才看得清楚。
 func glint(at: Vector2, amount: float, color := Palette.WARNING, size := 13.0) -> void:
+	if Engine.get_physics_frames() < _glints_from:
+		return
 	_square(at, size, GLINT_BASE, Color(color, clampf(amount, 0.0, 1.0)))
 
 
@@ -266,6 +269,15 @@ static func paint_arc(item: CanvasItem, from: Vector2, to: Vector2, amount: floa
 	_paint_uv[3] = Vector2(ARC_BASE, pin + 1.0)
 	_paint_tint[0] = Color(color, floorf(length) + clampf(amount, 0.0, 0.99))
 	item.draw_primitive(_paint_quad, _paint_tint, _paint_uv)
+
+
+## 身上的反光熄掉幾個物理格（挨刀時用）：頓幀會把上一格的光停在半空，身體和槍卻已經被打開了；那一刻只留刀碰到的地方有光。
+func hide_glints(ticks: int) -> void:
+	_glints_from = Engine.get_physics_frames() + ticks
+	for quad in _shown:
+		if absf(_uvs[quad * 4].x - GLINT_BASE) < 2.0:
+			_tints[quad].a = 0.0
+	queue_redraw()
 
 
 func is_showing() -> bool:
