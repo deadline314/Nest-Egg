@@ -21,4 +21,5 @@ prompt = "{interact} 到租攤窗口查合約"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Look up the lease at the stall rental window", "ja": "{interact} 屋台の窓口で契約書を調べる"})
 talks = Array[ExtResource("2_npc_talk")]([SubResource("Resource_0")])
 offset_x = 7
+window_rise = 3.4
 window = Rect2(-18.7, -47.1, 30.6, 17.1)

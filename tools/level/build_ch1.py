@@ -1594,7 +1594,7 @@ def _bystander_lines(w, n):
         lines.append(f'hand_rests_loop = &"{n["hand_rests_loop"]}"')
     if n.get('expression'):
         lines.append(f'expression = &"{n["expression"]}"')
-    for field in ('start_phase', 'offset_x', 'enter_from_x', 'duck_offset_x'):
+    for field in ('start_phase', 'offset_x', 'enter_from_x', 'duck_offset_x', 'window_rise'):
         if n.get(field):
             lines.append(f'{field} = {n[field]:g}')
     if n.get('window'):

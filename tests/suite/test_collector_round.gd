@@ -153,7 +153,7 @@ func _test_roof() -> void:
 	await end_level(level)
 
 
-## 拿名單：帳本夾著、紙在另一隻手，兩樣東西不疊在一起；看紙時身體站直。
+## 拿名單：帳本在另一隻手或夾在腋下；從職員遞出來到夾進帳本，紙每一格都捏在手指上，不會跳位置。
 func _test_taking_the_list() -> void:
 	var level := await _start()
 	var round := _round(level)
@@ -163,29 +163,43 @@ func _test_taking_the_list() -> void:
 	round._npc.global_position.x = float(round._stops[0]["x"])
 	level.player.global_position = Vector2(float(round._stops[0]["x"]) - 60.0, ROOF)
 	round._tuck_book()
-	var nearest := INF
 	var lean := 0.0
-	var apart := true
+	var loose := 0.0
+	var jump := 0.0
+	var seen := 0
+	var with_book := true
+	var was := Vector2.INF
+	var moved := 0
 	var clerk := round._find("ch2_rent_window")
-	for i in 700:
-		await frames(1)
+	var until := Engine.get_physics_frames() + 900
+	while Engine.get_physics_frames() < until:
+		await level.get_tree().create_timer(0.0).timeout   # 計時器在每個人的 _process 之後才響：量到的就是畫出來的
 		if round.state != CollectorRound.State.BUSINESS or not round._items.has("list"):
+			if seen > 0:
+				break
 			continue
-		if round._time > 4.8 and round._time < 6.2:
-			nearest = minf(nearest, _middle(round._items["list"]).distance_to(_middle(round._items["book"])))
+		var list: Sprite2D = round._items["list"]
+		if not list.visible:
+			continue
+		seen += 1
+		var held: Dictionary = round._held["list"]
+		var grip := list.to_local(round._grip(held["who"], held["hand"]))
+		var paper := list.get_rect()
+		loose = maxf(loose, (grip - grip.clamp(paper.position, paper.end)).length() * list.global_scale.x)
+		if was != list.global_position:   # 機器忙的時候畫面更新一次會跨好幾格，除以跨過的格數
+			if was.is_finite():
+				jump = maxf(jump, was.distance_to(list.global_position) / maxi(1, Engine.get_physics_frames() - moved))
+			was = list.global_position
+			moved = Engine.get_physics_frames()
+		with_book = with_book and (round._items.has("ledger") or round._npc.contact_part(&"hand_back").get_meta(&"fingers", &"") == &"ledger_hand")
+		if round._time > 4.8 and round._time < 5.9:
 			lean = maxf(lean, absf(round._npc._actor.rig.bone(&"chest").rotation))
-			apart = apart and round._held["list"]["who"] == round._npc and round._held["list"]["hand"] != round._held["book"]["hand"]
-		if round._time > 6.2:
-			break
-	check(apart, "the paper and the book are in different hands")
-	check(nearest > 11.0 and nearest < INF, "the paper stays clear of the book (%.1f px)" % nearest)
+	check(seen > 200 and loose < 0.6, "the paper is between somebody's fingers in every frame (%d frames, %.2f px off)" % [seen, loose])
+	check(jump < 2.5, "it never jumps (%.2f px in one frame)" % jump)
+	check(with_book, "the ledger is in his other hand or under his arm all the time")
 	check(lean < 0.16, "he reads it standing up straight (%.2f)" % lean)
 	check(clerk != null and clerk.is_visible_in_tree() and clerk.data.window.has_area(), "somebody sits behind the window")
 	await end_level(level)
-
-
-func _middle(item: Sprite2D) -> Vector2:
-	return item.global_transform * item.get_rect().get_center()
 
 
 ## 他出發、雨小時停下來抬頭、再出發：身體往前移，腳就要跟著換。

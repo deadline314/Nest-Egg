@@ -16,7 +16,7 @@ const SKIP: Array[StringName] = [&"ch2_evidence_collection", &"ch2_market_reconc
 const AFTER := &"ch2_original_ledger_taken"
 const ART := "res://art/minigames/collector_round/%s.png"
 ## 每樣東西在世界裡多高（像素）。
-const HEIGHTS := {"book": 11.0, "receipt": 9.0, "list": 11.0, "token": 5.0, "basket": 17.0}
+const HEIGHTS := {"ledger": 11.0, "receipt": 9.0, "list": 11.0, "token": 5.0, "basket": 17.0}
 ## 快過這個速度的腳步在雨小的時候聽得到（蹲著走是 60）。
 const NOISY := 72.0
 ## 站著走多快就聽得到；跟著他的步子走也算。
@@ -46,15 +46,29 @@ const LOOK_UP := &"listen_up"
 ## 站直不做事；站直、只有頭往下看紙。
 const UPRIGHT := &"upright"
 const READ := &"read_upright"
-## 帳本夾在近側的腋下：前手托在哪裡（離腳底）、手掌朝哪、簿子的中心離手腕多遠、歪多少。
-const TUCK_HAND := Vector2(4.0, -35.5)
-const TUCK_ANGLE := -0.55
-const TUCK_BOOK := Vector2(-4.0, -3.0)
-const TUCK_TURN := 0.12
-## 簿子拿在面前翻：兩隻手在哪裡、簿子的中心離前手的手腕多遠；站著等這麼久才拿出來翻。
-const OPEN_HAND := Vector2(6.5, -36.0)
-const OPEN_FAR_HAND := Vector2(10.5, -37.0)
-const OPEN_BOOK := Vector2(4.0, -3.0)
+## 拇指和食指捏著的手、托著帳本的手（連帳本一起畫）：手腕在圖上哪裡、圖縮多少。
+const FINGERS := {
+	&"pinch": {"wrist": Vector2(20, 99), "scale": 0.021},
+	&"ledger_hand": {"wrist": Vector2(10, 295), "scale": 0.0352},
+}
+## 圖上的膚色是利息的，別人的手乘上這個。
+const SKIN := {&"ch2_window_clerk": Color(1.2, 1.36, 1.55), &"banyan": Color(0.81, 0.82, 0.81), &"ch2_hawker": Color(1.05, 1.07, 0.98)}
+## 手比利息小的人，捏著的手也照著縮小。
+const HAND_SIZE := {&"ch2_window_clerk": 0.72}
+## 捏東西的指尖、帳本的中心離手腕多遠（手掌朝前時）。
+const PINCH_TIP := Vector2(5.0, -0.3)
+const LEDGER_MIDDLE := Vector2(3.55, -4.8)
+## 每張紙捏在哪裡：離紙的中心多遠。
+const BOTTOM := Vector2(0.0, 4.2)
+const TOP := Vector2(0.0, -4.2)
+const CORNER := Vector2(-2.4, 4.0)
+## 帳本夾在遠側的腋下，那隻手從下面托著；身體擋掉裡面那一半。
+const TUCK_HAND := Vector2(0.5, -32.0)
+const TUCK_ANGLE := 0.06
+## 簿子拿到面前翻：遠側的手托著，近側的手捏著書角；站著等這麼久才拿出來翻。
+const OPEN_HAND := Vector2(4.0, -34.5)
+const OPEN_ANGLE := -0.08
+const OPEN_PAGE := Vector2(11.0, -42.5)
 const OPEN_AFTER := 1.3
 ## 雨停之前先變疏，他走慢，伸一隻手接雨，接不到才抬頭。
 const THIN_SECONDS := 1.3
@@ -99,7 +113,7 @@ var _pasted: Dictionary[int, bool] = {}
 var _speaking := {}
 var _heard_here := false
 var _items := {}
-## 每樣東西現在在誰的哪隻手、中心離手腕多遠（面向右時）、歪多少、攤開多少（0.5＝對折）。
+## 每樣東西現在在誰的哪隻手、捏在離中心多遠的地方（面向右時）、歪多少、攤開多少（0.5＝對折）；寫了 at 就是夾在身上不動。
 var _held := {}
 var _close := 0.0
 var _reading_book := false
@@ -151,7 +165,7 @@ func configure(path: String, p_player: Player, p_rain: RainLayer, p_playable: bo
 
 
 func _ready() -> void:
-	process_physics_priority = 60   # 排在人物之後：東西跟著手走
+	process_priority = 60   # 排在人物擺好姿勢之後：東西跟著手走
 	if _spec.has("handover") or not _playable:
 		return
 	Story.scene_finished.connect(func(id: StringName) -> void: _speaking.erase(id))
@@ -200,7 +214,6 @@ func _physics_process(delta: float) -> void:
 	if Story.is_cinematic_active() or player.is_dead():
 		_npc.halt()
 		_watch(false)
-		_carry()
 		return
 	_time += delta
 	match state:
@@ -213,9 +226,12 @@ func _physics_process(delta: float) -> void:
 		State.CAUGHT:
 			_let_her_pass(delta)
 	if state != State.OFF:
-		_carry()
 		_lean_in(delta)
 		_watch(true)
+
+
+func _process(_delta: float) -> void:
+	_carry()
 
 
 # ---------------------------------------------------------------------------
@@ -249,8 +265,7 @@ func _set_out() -> void:
 	if _rain != null:
 		_rain_was = Vector2(_rain.rain, _rain.swing)
 		_rain.swing = 0.0
-	_item("book", _npc, &"front")
-	_hold("book", OPEN_BOOK, 0.1)
+	_hold_book()
 	var last: Dictionary = _stops.back()
 	_rope = Node2D.new()
 	_rope.z_as_relative = false
@@ -319,7 +334,7 @@ func _walk(delta: float) -> void:
 				_npc.halt()
 				_npc.turn(int(signf(float(leg["x"]) - _at())))
 				_npc.act(&"", UPRIGHT)
-				_reach(_npc, &"back", _npc.global_position + FEEL_RAIN * Vector2(_npc.looks(), 1.0), 0.45, -0.25)
+				_reach(_npc, &"front", _npc.global_position + FEEL_RAIN * Vector2(_npc.looks(), 1.0), 0.45, -0.25)
 			if _sky_step(0.75):
 				_npc.act(LOOK_UP)
 			if _sky_time >= float(_spec["rain"]["fade"]):
@@ -333,7 +348,7 @@ func _walk(delta: float) -> void:
 			_listen(delta)
 			if state == State.WALK and _sky_time >= float(leg["quiet"]):
 				_npc.act(&"", UPRIGHT)
-				_release(_npc, &"back")
+				_release(_npc, &"front")
 				_sky_time = 0.0
 				sky = Downpour.LOUD
 	if state == State.WALK and (_clatter or not _on_roof() and _in_sight()):
@@ -399,7 +414,7 @@ func _notice() -> void:
 	_time = 0.0
 	_npc.halt()
 	_npc.act(&"", UPRIGHT)
-	_release(_npc, &"back")
+	_release(_npc, &"front")
 	_npc.turn(1 if player.global_position.x > _at() else -1)
 	_npc.act(LOOK_UP)
 	_speak("seen%d" % ((caught - 1) % 3 + 1))
@@ -467,11 +482,13 @@ func _collect(facing: int) -> float:
 	var receipt: Sprite2D = _items.get("receipt")
 	var token: Sprite2D = _items.get("token")
 	if _step(1.4):
-		_reach(_other, &"front", seller + Vector2(-side * 11.0, -43.0), 0.5)
+		_fingers(_other, &"front", &"pinch")
+		_reach(_other, &"front", seller + Vector2(-side * 11.0, -43.0), 0.5, -0.4)
+		_hold("receipt", BOTTOM * 0.8, 0.08)
 		receipt.visible = true
 		Sfx.play(&"foley_paper", -16.0)
 	if _step(3.6):
-		_reach(_npc, &"back", mine + Vector2(side * 11.0, -38.0), 0.7, -0.15)
+		_reach(_npc, &"front", mine + Vector2(side * 11.0, -38.0), 0.7, -0.15)
 	if _step(5.0):
 		_release(_other, &"front")
 		_reach(_other, &"back", seller + Vector2(-side * 4.0, -29.0), 0.4)
@@ -479,14 +496,15 @@ func _collect(facing: int) -> float:
 		receipt.visible = false
 	if _step(5.8):
 		token.visible = true
+		_fingers(_other, &"back", &"pinch")
 		_reach(_other, &"back", seller + Vector2(-side * 12.0, -41.0), 0.6)
 	if _step(6.9):
-		_npc.give(token, &"back")
-		_held["token"].merge({"who": _npc, "hand": &"back"}, true)
+		_fingers(_npc, &"front", &"pinch")
+		_pass("token", _npc, &"front", Vector2.ZERO, 0.0, 0.15)
 		Sfx.play(&"pickup", -16.0)
 		_release(_other, &"back")
 	if _step(7.3):
-		_reach(_npc, &"back", mine + Vector2(side * 4.0, -33.0), 0.5)
+		_reach(_npc, &"front", mine + Vector2(side * 4.0, -33.0), 0.5)
 	if _step(7.9):
 		token.visible = false
 		_open_book()   # 記一筆
@@ -494,61 +512,61 @@ func _collect(facing: int) -> float:
 	return 10.0
 
 
-## 職員把名單遞到櫃檯上，他伸手接過來、舉到眼前看，問完對折，夾進簿子裡。
+## 職員把名單遞到櫃檯上，他捏住下緣接過來、舉到胸前看，問完用兩隻手對折，夾進簿子裡。
 func _take_list(at: Vector2) -> float:
 	var list: Sprite2D = _items["list"]
 	var clerk := _other
 	var mine := _npc.global_position
 	if _step(1.5):
 		list.visible = true
-		_hold("list", Vector2(5.5, 1.0), 1.15, 0.8)
-		_reach(clerk, &"front", at + Vector2(6.5, -4.0), 0.8)
+		_hold("list", TOP, -1.3)
+		_pinch(clerk, &"front", at + Vector2(6.5, -6.0), 0.8)
 		Sfx.play(&"foley_paper", -18.0)
 	if _step(2.2):
 		_npc.act(&"", READ)
-		_reach(_npc, &"back", at + Vector2(-7.0, -4.0), 0.75)
+		_pinch(_npc, &"front", at + Vector2(-0.3, -4.1), 0.75, -0.1)
 	if _step(3.15):
-		# 兩個人都捏著的那一下：紙留在原地，換到他手上。
-		var here := (list.global_position - _npc.palm(&"back")) * Vector2(_npc.looks(), 1.0)
-		_npc.give(list, &"back")
-		_held["list"].merge({"who": _npc, "hand": &"back", "off": here, "turn": -1.15}, true)
+		_pass("list", _npc, &"front", CORNER, 0.1, 0.9)
 		Sfx.play(&"foley_paper", -16.0)
 	if _step(3.3):
 		_release(clerk, &"front")
-		_reach(_npc, &"back", mine + Vector2(8.5, -40.0), 0.8, -0.7)
-		_shift("list", Vector2(5.5, -5.0), 0.12, 0.8)
-	if _step(6.3):
-		_reach(_npc, &"back", mine + Vector2(8.0, -36.0), 0.5, -0.4)
-		_shift("list", Vector2(4.0, -2.0), 0.05, 0.5, 0.5)
+		_pinch(_npc, &"front", mine + Vector2(9.0, -36.5), 0.8, -0.5)
+	if _step(6.0):
+		_clamp_book()
+		_pinch(_npc, &"back", mine + Vector2(11.5, -44.5), 0.45, -0.7)
+	if _step(6.5):
+		_pinch(_npc, &"back", mine + Vector2(11.5, -39.0), 0.5, -0.4)
+		_shift("list", CORNER, 0.05, 0.5, 0.5)
 		Sfx.play(&"foley_paper", -15.0)
 	if _step(7.1):
 		_npc.act(&"", UPRIGHT)
-		_reach(_npc, &"back", mine + Vector2(2.0, -38.5), 0.5, -0.2)
-		_shift("list", Vector2(1.0, -1.5), 0.0, 0.5, 0.5)
-	if _step(7.65):
+		_pinch(_npc, &"front", mine + Vector2(5.0, -41.5), 0.5, -0.3)
+		_reach(_npc, &"back", mine + TUCK_HAND, 0.5, TUCK_ANGLE)
+	if _step(7.6):
+		_hold_book()
 		list.visible = false
 		Sfx.play(&"foley_paper", -18.0)
-		_release(_npc, &"back")
+		_release(_npc, &"front")
 	return 8.8
 
 
 ## 簿子放進吊籃，拉一下繩子，吊籃往上送進貨道。
 func _send_book(at: Vector2) -> float:
-	var book: Sprite2D = _items.get("book")
 	if _step(0.5):
-		_reach(_npc, &"front", at + Vector2(-7.0, -5.0), 0.8, 0.3)
-		_shift("book", Vector2(4.0, 2.0), 0.0, 0.8)
+		_reach(_npc, &"back", at + Vector2(-5.0, -4.0), 0.8, 0.1)
 	if _step(1.6):
+		_clamp_book()
+		var book: Sprite2D = _items["ledger"]
+		_drop("ledger")
 		var here := book.global_position
 		book.get_parent().remove_child(book)
 		_rope.add_child(book)
 		_rope.move_child(book, 0)
 		book.z_index = 0
-		_drop("book")
 		book.global_position = here
 		create_tween().tween_property(book, "position", Vector2(0.0, 2.0), 0.18).set_ease(Tween.EASE_IN)
 		Sfx.play(&"foley_paper", -12.0)
-		_release(_npc, &"front")
+		_release(_npc, &"back")
 	if _step(2.4):
 		_reach(_npc, &"front", at + Vector2(-3.0, -16.0), 0.45)
 	if _step(3.0):
@@ -581,7 +599,7 @@ func _done_here() -> void:
 	if _other != null:
 		_other.act(&"")
 	_other = null
-	_release(_npc, &"back")
+	_release(_npc, &"front")
 	_npc.act(&"", UPRIGHT)
 	GameState.set_flag(StringName(str(leg["flag"])))
 	GameState.request_story_save()
@@ -590,7 +608,7 @@ func _done_here() -> void:
 		_settle()
 		return
 	_leave()
-	_release(_npc, &"front")
+	_release(_npc, &"back")
 	_npc.act(&"")
 	_npc.stroll_to(_home)
 	_say("gone")
@@ -608,6 +626,7 @@ func _aftermath(who: NpcActor, kind: String) -> void:
 		if not is_instance_valid(who) or not is_inside_tree():
 			return
 		receipt.visible = true
+		_fingers(who, &"front", &"pinch")
 		_reach(who, &"front", who.global_position + Vector2(side * 9.0, -38.0), 0.6, -0.5)
 		who.act(&"", READ)
 	for beat: Array in ([[2.4, &"rub_eyes"], [2.6, &""]] if kind == "sink" else [[1.5, &"point"], [1.8, &"dismiss"], [1.6, &""]]):
@@ -643,12 +662,13 @@ func _step(at: float) -> bool:
 ## angle 是手掌朝哪（照他面向的那一側算，0＝往前、負＝往上）。
 func _reach(who: NpcActor, hand: StringName, at: Vector2, time: float, angle := 0.0) -> void:
 	if who != null and at.is_finite():
-		var to := at - who.global_position
+		var to := at - who.global_position + Vector2(0.0, who.data.window_rise)
 		who.reach({"hand": String(hand), "space": "actor", "to": [to.x, to.y], "angle": angle if who.looks() > 0 else PI - angle, "time": time})
 
 
 func _release(who: NpcActor, hand: StringName) -> void:
 	if who != null:
+		_fingers(who, hand, &"")
 		who.reach({"hand": String(hand), "release": true, "time": 0.4})
 
 
@@ -764,7 +784,7 @@ func _item(id: String, who: NpcActor, hand: StringName) -> Sprite2D:
 	var sprite := _sprite(id, self)
 	if who != null:
 		who.give(sprite, hand)
-		_held[id] = {"who": who, "hand": hand, "off": Vector2(0.0, -HEIGHTS["receipt"] * 0.3 if id == "receipt" else 0.0), "turn": 0.0, "open": 1.0}
+		_held[id] = {"who": who, "hand": hand, "off": Vector2.ZERO, "turn": 0.0, "open": 1.0}
 	_items[id] = sprite
 	return sprite
 
@@ -789,13 +809,83 @@ func _shift(id: String, off: Vector2, turn: float, seconds: float, open := 1.0) 
 	(_items[id] as Sprite2D).create_tween().tween_method(step, 0.0, 1.0, seconds).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 
-## 夾到腋下：手往回收、簿子跟著滑進上臂和身體中間。
+## 換手的樣子：捏著、托著帳本，空字串是平常張開的手。膚色照那個人（SKIN）。
+func _fingers(who: NpcActor, hand: StringName, shape: StringName) -> void:
+	var sprite := who.contact_part(StringName("hand_%s" % hand)) if who != null else null
+	if sprite == null or sprite.get_meta(&"fingers", &"") == shape:
+		return
+	if not sprite.has_meta(&"own"):
+		sprite.set_meta(&"own", [sprite.texture, sprite.offset, sprite.scale])
+	sprite.set_meta(&"fingers", shape)
+	var own: Array = sprite.get_meta(&"own")
+	if shape == &"":
+		sprite.texture = own[0]
+		sprite.offset = own[1]
+		sprite.scale = own[2]
+		sprite.modulate = Color.WHITE
+		return
+	sprite.texture = load(ART % shape)
+	sprite.offset = -(FINGERS[shape]["wrist"] as Vector2)
+	sprite.scale = Vector2.ONE * float(FINGERS[shape]["scale"]) * _hand_size(who)
+	sprite.modulate = SKIN.get(StringName(who.data.rig_id), Color.WHITE)
+
+
+func _hand_size(who: NpcActor) -> float:
+	return HAND_SIZE.get(StringName(who.data.rig_id), 1.0)
+
+
+## 捏東西的指尖伸到 to。
+func _pinch(who: NpcActor, hand: StringName, to: Vector2, time: float, angle := 0.0) -> void:
+	if who == null:
+		return
+	_fingers(who, hand, &"pinch")
+	_reach(who, hand, to - _hand_size(who) * PINCH_TIP.rotated(angle) * Vector2(who.looks(), 1.0), time, angle)
+
+
+## 手上拿東西的那一點（世界座標）。
+func _grip(who: NpcActor, hand: StringName) -> Vector2:
+	var sprite := who.contact_part(StringName("hand_%s" % hand)) if who != null else null
+	return (sprite.get_parent() as Node2D).to_global(PINCH_TIP * _hand_size(who)) if sprite != null and sprite.get_meta(&"fingers", &"") == &"pinch" else who.palm(hand) if who != null else Vector2.INF
+
+
+## 兩個人都捏著的那一下：東西留在原地換到另一個人手上，再挪到他拿的樣子。
+func _pass(id: String, who: NpcActor, hand: StringName, pin: Vector2, turn: float, seconds: float) -> void:
+	var sprite: Sprite2D = _items[id]
+	var side := Vector2(who.looks(), 1.0)
+	var at := (sprite.global_position - _grip(who, hand)) * side
+	var now := sprite.rotation * side.x
+	who.give(sprite, hand)
+	_held[id].merge({"who": who, "hand": hand}, true)
+	_hold(id, (-at).rotated(-now), now)
+	_shift(id, pin, turn, seconds)
+
+
+## 帳本在遠側的手上：手和帳本是同一張圖。
+func _hold_book() -> void:
+	_fingers(_npc, &"back", &"ledger_hand")
+	if _items.has("ledger"):
+		(_items["ledger"] as Sprite2D).queue_free()
+		_drop("ledger")
+
+
+## 那隻手要空出來：帳本留在原處，用上臂夾著。
+func _clamp_book() -> void:
+	var side := Vector2(_npc.looks(), 1.0)
+	var hand := _npc.contact_part(&"hand_back")
+	var at := (hand.get_parent() as Node2D).to_global(LEDGER_MIDDLE) if hand != null else _npc.global_position + TUCK_HAND * side
+	var sprite := _item("ledger", _npc, &"back")
+	sprite.z_index = hand.z_index if hand != null else sprite.z_index
+	_held["ledger"].merge({"at": (at - _npc.global_position) * side, "turn": TUCK_ANGLE}, true)
+	_fingers(_npc, &"back", &"")
+	_carry()
+
+
+## 夾到腋下：遠側的手往回收，帳本跟著滑進上臂和身體中間。
 func _tuck_book() -> void:
 	_reading_book = false
-	_release(_npc, &"back")
+	_release(_npc, &"front")
 	_npc.act(&"", UPRIGHT)
-	_reach(_npc, &"front", _npc.global_position + Vector2(TUCK_HAND.x * _npc.looks(), TUCK_HAND.y), 0.6, TUCK_ANGLE)
-	_shift("book", TUCK_BOOK, TUCK_TURN, 0.6)
+	_reach(_npc, &"back", _npc.global_position + TUCK_HAND * Vector2(_npc.looks(), 1.0), 0.6, TUCK_ANGLE)
 
 
 ## 從腋下拿到面前翻。
@@ -803,24 +893,28 @@ func _open_book() -> void:
 	_reading_book = true
 	_npc.act(&"", READ)
 	var side := Vector2(_npc.looks(), 1.0)
-	_reach(_npc, &"front", _npc.global_position + OPEN_HAND * side, 0.7, -0.35)
-	_reach(_npc, &"back", _npc.global_position + OPEN_FAR_HAND * side, 0.7, -0.35)
-	_shift("book", OPEN_BOOK, 0.1, 0.7)
+	_reach(_npc, &"back", _npc.global_position + OPEN_HAND * side, 0.7, OPEN_ANGLE)
+	_pinch(_npc, &"front", _npc.global_position + OPEN_PAGE * side, 0.7, -0.5)
 
 
 func _carry() -> void:
 	for id: String in _held:
 		var hold: Dictionary = _held[id]
 		var who := hold["who"] as NpcActor
-		var at := who.palm(hold["hand"]) if who != null else Vector2.INF
+		if who == null:
+			continue
+		var side := Vector2(who.looks(), 1.0)
+		var open := float(hold["open"])
+		var turn := float(hold["turn"])
+		var at := who.global_position + (hold["at"] as Vector2) * side if hold.has("at") \
+				else _grip(who, hold["hand"]) - ((hold["off"] as Vector2) * Vector2(1.0, open)).rotated(turn) * side
 		if not at.is_finite():
 			continue
 		var sprite: Sprite2D = _items[id]
-		var side := float(who.looks())
-		sprite.global_position = at + (hold["off"] as Vector2) * Vector2(side, 1.0)
-		sprite.rotation = float(hold["turn"]) * side
+		sprite.global_position = at
+		sprite.rotation = turn * side.x
 		var size := float(HEIGHTS["receipt" if id == "kept" else id]) / sprite.texture.get_height()
-		sprite.scale = Vector2(size, size * float(hold["open"]))
+		sprite.scale = Vector2(size, size * open)
 
 
 func _draw_rope() -> void:

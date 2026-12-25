@@ -6743,7 +6743,7 @@ digests = Dictionary[String, String]({
 "res://data/npcs/ch2_old_k.tres": "d9bf6c1be19d54b8b3f637f197bb704cb40a078eacf2877e6d8f0bed00c56b97",
 "res://data/npcs/ch2_patroller.tres": "47c0f5906d87f6a131b6cddaf3773cb44e7d628c707954c7fc863a073486b477",
 "res://data/npcs/ch2_radio.tres": "304b294d2866ef65f17b149cc4938d9c2eda680af1371b1f18776fd830e15724",
-"res://data/npcs/ch2_rent_window.tres": "b39e12b378474d70c8d8f36d49e4379e513307e62273988ec68c4b254214eef1",
+"res://data/npcs/ch2_rent_window.tres": "84388c9458023ebde6228c01d997fca54c94d3f1a00ebfc04807c0a9ca1f1119",
 "res://data/npcs/ch2_sc1_lever.tres": "95f0625144c7bf2c8cf679f35f5b8b06331242c3a589d852a18ff96d5a9008a7",
 "res://data/npcs/ch2_soup_cubby.tres": "6825f46b9a92534412b243bfb992aaae327fcd0b3daf0ee120983e6e54821b60",
 "res://data/npcs/ch2_street_flyer.tres": "41a9a391cac6b7ea5aacf08ec9afb3cbd9d7dae37442cc530cc8409abd27003e",

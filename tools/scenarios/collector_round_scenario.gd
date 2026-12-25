@@ -1,7 +1,7 @@
 class_name CollectorRoundScenario
 extends ScenarioBase
 ## 跟著收帳人走一圈（NE-663）：凜站在雨棚上，看他在某一攤做事。
-## 用法：--scenario=collector_round --stop=0 --seconds=12 [--zoom=4 近看，不跟遊戲鏡頭] [--before=40 從幾像素外走過來] [--play 自動操作跟著走完]
+## 用法：--scenario=collector_round --stop=0 --seconds=12 [--zoom=4 近看，不跟遊戲鏡頭] [--before=40 從幾像素外走過來] [--play 自動操作跟著走完] [--stills=秒數,秒數 他在攤子前做到第幾秒各存一張]
 
 ## 自動操作：在這些地方起跳（墊高的雨棚、塌掉的三格、往貨道的上層）；罐子旁邊蹲著過。
 const JUMPS: Array[float] = [893.0, 1282.0, 1640.0]
@@ -14,6 +14,7 @@ func run() -> void:
 	var zoom := 0.0
 	var before := 40.0
 	var plays := false
+	var stills := PackedFloat64Array()
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--stop="):
 			stop = int(arg.trim_prefix("--stop="))
@@ -21,6 +22,8 @@ func run() -> void:
 			seconds = float(arg.trim_prefix("--seconds="))
 		elif arg.begins_with("--zoom="):
 			zoom = float(arg.trim_prefix("--zoom="))
+		elif arg.begins_with("--stills="):
+			stills = arg.trim_prefix("--stills=").split_floats(",", false)
 		elif arg == "--play":
 			plays = true
 		elif arg.begins_with("--before="):
@@ -59,6 +62,12 @@ func run() -> void:
 			await get_tree().physics_frame
 		for action: StringName in [&"move_right", &"move_down", &"jump"]:
 			Input.action_release(action)
+	elif not stills.is_empty():
+		for at in stills:
+			while round.state != CollectorRound.State.BUSINESS or round._time < at:
+				await get_tree().physics_frame
+			await RenderingServer.frame_post_draw
+			capture("round%d_%04.1f" % [stop, at])
 	else:
 		await wait(seconds)
 	print("[CollectorRound] stop %d, caught %d, flag %s" % [round.stop, round.caught, GameState.has_flag(StringName(str(leg["flag"])))])

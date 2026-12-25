@@ -449,7 +449,7 @@ func _stand_place() -> Node:
 	opening.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(opening)
 	var room := Node2D.new()
-	room.position = -data.window.position
+	room.position = -data.window.position - Vector2(0.0, data.window_rise)
 	opening.add_child(room)
 	return room
 

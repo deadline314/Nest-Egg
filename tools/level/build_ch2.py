@@ -55,7 +55,7 @@ NPCS = {
     'ch2_ali_market': dict(name='阿梨', speaker='ali', rig='ali', loop='read_note', facing=1, prompt='{interact} 和阿梨說話',
                            talks=[('ch2_dispatch_ali_market', 0), PAID_NOT_CLOSED], spawn_unless_flag='ch2_audit_submitted'),
     'ch2_rent_window': dict(name='租攤窗口', speaker='window_clerk', kind=O, rig='ch2_window_clerk', pose='sit', loop='look_down', facing=-1,
-                            offset_x=7, window=(-18.7, -47.1, 30.6, 17.1), prompt='{interact} 到租攤窗口查合約', talks=[('ch2_dispatch_rent_window', 0)]),
+                            offset_x=7, window=(-18.7, -47.1, 30.6, 17.1), window_rise=3.4, prompt='{interact} 到租攤窗口查合約', talks=[('ch2_dispatch_rent_window', 0)]),
     'ch2_banyan': dict(name='榕伯', speaker='banyan', rig='banyan', loop='stir', facing=1, pause_work_near_player=True, prompt='{interact} 和榕伯說話',
                        talks=[('ch2_dispatch_banyan', 0)]),
     'ch2_notice_screen': dict(name='公告屏', speaker='label', kind=O, prompt='{interact} 看公告屏', talks=[('ch2_dispatch_notice', 0)]),

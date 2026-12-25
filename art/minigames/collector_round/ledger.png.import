@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c41gvtqv7r6yd"
-path="res://.godot/imported/table_without_chili.png-2569d1e936fe4f37d1e08a6bd5424f9e.ctex"
+uid="uid://27atjyw7th4"
+path="res://.godot/imported/ledger.png-0201154c910a0938cafa041ef58f7085.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/props/noodle_guard/table_without_chili.png"
-dest_files=["res://.godot/imported/table_without_chili.png-2569d1e936fe4f37d1e08a6bd5424f9e.ctex"]
+source_file="res://art/minigames/collector_round/ledger.png"
+dest_files=["res://.godot/imported/ledger.png-0201154c910a0938cafa041ef58f7085.ctex"]
 
 [params]
 

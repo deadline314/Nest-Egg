@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cjqk6w36n3vja"
-path="res://.godot/imported/book.png-7f26b2516e3daa15da9a260c7deda162.ctex"
+uid="uid://jwfi3e3eh2mf"
+path="res://.godot/imported/hand_sticks.png-3e3f83008cd14dc0d079d9857e4da069.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/minigames/collector_round/book.png"
-dest_files=["res://.godot/imported/book.png-7f26b2516e3daa15da9a260c7deda162.ctex"]
+source_file="res://art/props/noodle_guard/hand_sticks.png"
+dest_files=["res://.godot/imported/hand_sticks.png-3e3f83008cd14dc0d079d9857e4da069.ctex"]
 
 [params]
 

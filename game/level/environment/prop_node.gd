@@ -445,7 +445,8 @@ func is_out() -> bool:
 
 
 ## 照原圖改幾個地方（販賣機賣掉的罐子）：本體、法線與發光層用同一個 edit 改；key 一樣的共用同一份。
-func redraw_art(key: String, edit: Callable) -> void:
+## 貼上去的是有顏色的圖時，法線要另外給 edit_normal，不然那一塊會照顏色打光、浮出一個方塊。
+func redraw_art(key: String, edit: Callable, edit_normal := edit) -> void:
 	for sprite: Sprite2D in [_sprite, _glow_sprite]:
 		if sprite == null:
 			continue
@@ -457,7 +458,7 @@ func redraw_art(key: String, edit: Callable) -> void:
 				continue   # 缺圖已經在別處回報
 			var normal := RigLibrary.optional_texture(RigLibrary.companion_normal_path(path)) if sprite == _sprite else null
 			if normal != null and normal.get_size() == original.get_size():
-				normal = _edited(normal, edit)   # 法線不跟著改，拿走的東西還會留下打光的輪廓
+				normal = _edited(normal, edit_normal)   # 法線不跟著改，拿走的東西還會留下打光的輪廓
 			art = LitTextures.add(path + key, _edited(original, edit), normal)
 		sprite.texture = art
 
