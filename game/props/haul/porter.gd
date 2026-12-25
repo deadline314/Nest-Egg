@@ -30,12 +30,14 @@ const STANCES := {
 }
 ## 扛著人時，她的腰擱在肩膀前緣、比肩關節高一點。
 const ON_SHOULDER := Vector2(5.0, -4.0)
-const UMBRELLA := {"whole": ["res://art/environment/scene_props/bian_carry/bian_umbrella_open.png", Rect2(), 59.0],
-	"broken": ["res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__broken_umbrella.png", Rect2(), 54.0]}
-const CLOSED := ["res://art/environment/scene_props/bian_carry/bian_umbrella_closed.png", Rect2(), 8.3]
+## 傘分三層，由後往前：裡面的布、桿與握把、靠近我們的布。前兩層在他身後：頭在傘底下，手指在握把前面。
+## [圖名, 寬（世界像素）, 握點]
+const UMBRELLA := {"whole": ["open", 59.24, Vector2(0.498, 0.8601)], "broken": ["broken", 55.14, Vector2(0.535, 0.8601)]}
+const UMBRELLA_LAYERS := {"inside": -9, "frame": -8, "cloth": 7}
+const CARRY_ART := "res://art/environment/scene_props/bian_carry/bian_umbrella_%s_%s.png"
+const CLOSED := ["res://art/environment/scene_props/bian_carry/bian_umbrella_closed.png", Rect2(), 9.27]
 const LANTERN_ART := "res://art/environment/scene_props/bian_carry/bian_lantern.png"
 const LANTERN_AT := Vector2(-2.0, -30.0)
-const HANDLE_FROM := 0.845   ## 傘圖從這裡以下是握把
 const LANTERN_WIDTH := 5.45
 const LANTERN_COLOR := Color(1.0, 0.7, 0.36)
 const LANTERN_ENERGY := 2.6
@@ -59,9 +61,8 @@ var bare := 0.0
 ## 沒有傘、燈籠與哨子的同伴。
 var plain := false
 
-var _umbrella: Sprite2D
+var _umbrella: Node2D
 var _closed: Sprite2D
-var _handle: Sprite2D   ## 握把那一截：夾在手掌與手指後面，拳頭才像包住它
 var _lantern: Sprite2D
 var _light: PointLight2D
 var _body_box: Hurtbox
@@ -83,11 +84,8 @@ func setup(rig_id: String, durability: Dictionary) -> bool:
 		return false
 	actor.rig.use_level_lighting = true
 	process_priority = 1   # 等演員這一格的手算完，傘才放上去
-	_umbrella = _picture(UMBRELLA["whole"], Vector2(0.4976, 0.887), 7)
-	_handle = _picture([UMBRELLA["whole"][0], Rect2(0.44, HANDLE_FROM, 0.12, 1.0 - HANDLE_FROM), 59.0 * 0.12], Vector2(0.48, (0.887 - HANDLE_FROM) / (1.0 - HANDLE_FROM)), -7)
-	_umbrella.region_enabled = true
-	_umbrella.region_rect = Rect2(Vector2.ZERO, _umbrella.texture.get_size() * Vector2(1.0, HANDLE_FROM))
-	_closed = _picture(CLOSED, Vector2(0.5, 0.1), 7)
+	_umbrella = _open_umbrella("whole")
+	_closed = _picture(CLOSED, Vector2(0.373, 0.01), 7)
 	_closed.hide()
 	_lantern = _picture([LANTERN_ART, Rect2(), LANTERN_WIDTH], Vector2(0.5, 0.035), 6)
 	_light = LightKit.create_point_light(LANTERN_COLOR, 72.0, LANTERN_ENERGY)
@@ -103,6 +101,15 @@ func setup(rig_id: String, durability: Dictionary) -> bool:
 	_lantern_box = _box(int(durability.get("lantern", 12)), Vector2(10, 14), &"glass")
 	_lantern_box.health.died.connect(func(_info: Variant = null) -> void: break_lantern())
 	return true
+
+
+func _open_umbrella(state: String) -> Node2D:
+	var holder := Node2D.new()
+	add_child(holder)
+	var entry: Array = UMBRELLA[state]
+	for layer: String in UMBRELLA_LAYERS:
+		_picture([CARRY_ART % [entry[0], layer], Rect2(), entry[1]], entry[2], UMBRELLA_LAYERS[layer]).reparent(holder, false)
+	return holder
 
 
 func _picture(entry: Array, grip: Vector2, layer: int) -> Sprite2D:
@@ -154,8 +161,8 @@ func break_umbrella(quiet := false) -> void:
 		return
 	umbrella_whole = false
 	var region := _umbrella
-	_umbrella = _picture(UMBRELLA["broken"], Vector2(0.5, 0.97), 7)
-	_umbrella.global_transform = Transform2D(region.global_rotation, _umbrella.scale, 0.0, region.global_position)
+	_umbrella = _open_umbrella("broken")
+	_umbrella.global_transform = region.global_transform
 	region.queue_free()
 	_canopy_box.enabled = false
 	if quiet:
@@ -277,7 +284,6 @@ func _process(delta: float) -> void:
 	var hold: StringName = entry["hold"] if _opening <= 0.0 else &""
 	_umbrella.visible = hold != &"" and not plain
 	_closed.visible = hold == &"" and umbrella_whole
-	_handle.visible = _umbrella.visible and umbrella_whole
 	_lantern.visible = not plain
 	var goal := float(entry["tilt"]) * side
 	_tilt = lerp_angle(_tilt, goal, 1.0 - exp(-TURN_SPEED * delta))
@@ -286,8 +292,6 @@ func _process(delta: float) -> void:
 		if at.is_finite():
 			_umbrella.global_position = at
 		_umbrella.rotation = _tilt
-		_handle.global_position = _umbrella.global_position
-		_handle.rotation = _tilt
 	else:
 		# 收起來的傘掛在手肘後面
 		var hip := actor.rig.bone(&"hip")

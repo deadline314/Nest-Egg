@@ -3,7 +3,7 @@ extends ScenarioBase
 ## 必安在後巷裡站著、撐傘、扛著人、蹲下，兩套衣服各拍一張拉近的圖。
 
 const ZOOM := 3.0
-const SHOTS := [["stand", "bian"], ["over", "bian"], ["carry", "bian"], ["give", "bian"],
+const SHOTS := [["stand", "bian"], ["over", "bian"], ["carry", "bian"], ["give", "bian"], ["shield", "bian"], ["broken", "bian"],
 	["stand", "bian_uncoated"], ["carry", "bian_uncoated"], ["give", "bian_uncoated"]]
 
 
@@ -40,7 +40,9 @@ func run() -> void:
 		porter.global_position = ground + Vector2(70, 0)
 		porter.z_index = WorldLayers.level_actor_z(6)
 		porter.show_lantern(1.0)
-		porter.take(StringName(shot[0]), 0.1)
+		if shot[0] == "broken":
+			porter.break_umbrella(true)
+		porter.take(&"over" if shot[0] == "broken" else StringName(shot[0]), 0.1)
 		var carrying: bool = shot[0] == "carry"
 		player.visible = carrying
 		player.set_physics_process(not carrying)
