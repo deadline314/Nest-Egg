@@ -847,7 +847,7 @@ func _test_gecko_falls() -> void:
 	check(not gecko.contact.active, "lying on its back it hurts nobody")
 	var landing := INF
 	for i in 60:
-		if i % 4 == 0:
+		if i < 12 or i % 4 == 0:
 			landing = minf(landing, PoseReport.lowest_now(gecko.creature) - stands)
 		await physics_frames(1)
 	check(landing > -2.0, "it lands on the floor and not in it (%.1f px)" % landing)

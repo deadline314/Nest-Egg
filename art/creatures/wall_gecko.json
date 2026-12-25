@@ -601,23 +601,23 @@
     {
      "part": "tail_1",
      "prop": "rot",
-     "base": -0.2,
+     "base": 0.1,
      "amp": 0.45,
      "freq": 2.6
     },
     {
      "part": "tail_2",
      "prop": "rot",
-     "base": -0.55,
-     "amp": 0.5,
+     "base": -1.3,
+     "amp": 0.35,
      "freq": 2.6,
      "phase": -0.9
     },
     {
      "part": "tail_3",
      "prop": "rot",
-     "base": -0.5,
-     "amp": 0.55,
+     "base": -2.1,
+     "amp": 0.4,
      "freq": 2.6,
      "phase": -1.8
     },
