@@ -168,7 +168,26 @@ def range_hood(size: tuple[int, int]) -> Image.Image:
     return sheet
 
 
-CUTTERS = {"freezer": freezer, "rice_sacks": rice_sacks, "bike_shed": bike_shed, "wood_floor": wood_floor, "hoist_beam": hoist_beam, "range_hood": range_hood,
+def stair_tile(post_every: int):
+    """鋼樓梯和樓梯平台的一段：扶手（上下兩道橫桿、每段一根立柱）和底下的槽鋼，跟逃生梯平台同一批原圖。斜著放的時候由遊戲把它順著斜度錯開。"""
+    def draw(size: tuple[int, int]) -> Image.Image:
+        steel, rail, sheet = keyed("escape_no_rail"), keyed("balcony"), Image.new("RGBA", size)
+        wide = size[0] / PX
+        for x in range(0, round(wide), post_every):
+            sheet.alpha_composite(cut(rail, (124, 226, 138, 350), 2.2, RAIL + 1), (x * PX + 4, 0))
+        for y in (0, RAIL // 2):
+            sheet.alpha_composite(cut(rail, (150, 220, 150 + wide * 9, 230), wide, 1.7), (0, y * PX))
+        sheet.alpha_composite(cut(steel, (470, 217, 470 + wide * 12, 283), wide, size[1] // PX - RAIL), (0, RAIL * PX))
+        return sheet
+    return draw
+
+
+def roof_edge(size: tuple[int, int]) -> Image.Image:
+    """屋頂女兒牆的壓頂：後陽台樓板的水泥邊。"""
+    return cut(keyed("balcony"), (60, DECK, 60 + size[0] / PX * 9, DECK + 66), size[0] / PX, size[1] / PX)
+
+
+CUTTERS = {"steel_stair": stair_tile(32), "steel_landing": stair_tile(16), "roof_edge": roof_edge, "freezer": freezer, "rice_sacks": rice_sacks, "bike_shed": bike_shed, "wood_floor": wood_floor, "hoist_beam": hoist_beam, "range_hood": range_hood,
            "ac_two": whole("ac_two", (88, 90, 688, 1026)), "door_canopy": whole("door_canopy", (52, 123, 1295, 483)),
            "switch_box": whole("switch_box", (136, 169, 824, 974)), "retaining_wall": whole("retaining_wall", (12, 415, 890, 817)),
            "balcony": balcony, "escape": escape, "tarp": tarp, "pipe_rack": pipe_rack,

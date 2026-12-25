@@ -6,7 +6,7 @@
 script = ExtResource("1_h6sku")
 id = &"street_tower"
 display_name = "鐵籠窗的大樓（冷色燈）"
-ground = PackedStringArray("res://art/environment/facades/street_tower_g0.png", "res://art/environment/facades/street_tower_g1.png", "res://art/environment/facades/street_tower_g2.png", "res://art/environment/facades/street_tower_g3.png", "res://art/environment/facades/street_tower_g4.png", "res://art/environment/facades/street_tower_g5.png")
+ground = PackedStringArray("res://art/environment/facades/street_tower_g0.png", "res://art/environment/facades/street_tower_g1.png", "res://art/environment/facades/street_tower_g2.png", "res://art/environment/facades/street_tower_g3.png", "res://art/environment/facades/street_tower_g4.png", "res://art/environment/facades/street_tower_g5.png", "res://art/environment/facades/street_tower_g6.png")
 body = PackedStringArray("res://art/environment/facades/street_tower_b0.png", "res://art/environment/facades/street_tower_b1.png", "res://art/environment/facades/street_tower_b2.png", "res://art/environment/facades/street_tower_b3.png", "res://art/environment/facades/street_tower_b4.png")
 cap = PackedStringArray("res://art/environment/facades/street_tower_cap0.png", "res://art/environment/facades/street_tower_cap1.png", "res://art/environment/facades/street_tower_cap2.png")
 ground_height = 88.0

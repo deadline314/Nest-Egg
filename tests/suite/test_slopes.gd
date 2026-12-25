@@ -1,6 +1,6 @@
 class_name SlopeSuite
 extends TestSuite
-## 斜坡（BG-164）：地圖寫得出斜坡；主角、敵人、推車、丟出去的東西走上走下都不離地、不一頓一頓；兩隻腳各自踩在斜面上；影子跟著。
+## 斜坡（BG-164）：地圖寫得出斜坡；懸空的斜面（BG-167）只有上面踩得住；主角、敵人、推車、丟出去的東西走上走下都不離地、不一頓一頓；兩隻腳各自踩在斜面上；影子跟著。
 
 const MAP_PATH := "res://tests/fixtures/slope_map.json"
 const TILE := 16.0
@@ -23,6 +23,7 @@ func run() -> void:
 	await _test_things()
 	await _test_chase()
 	await end_level(_level)
+	await _test_stairs()
 
 
 static func yard() -> LevelData:
@@ -167,3 +168,111 @@ func _test_chase() -> void:
 		await physics_frames(1)
 	check(off <= 2 and enemy.global_position.x > 55.0 * TILE, "an enemy comes down the slope on its feet (%d frames off, column %.1f)" % [off, enemy.global_position.x / TILE])
 	enemy.queue_free()
+
+
+## 懸空的斜面（BG-163、BG-167）：第一章街道的兩座鋼樓梯。照走法一路按左右就上得去、下得來，中間不用跳；底下的街走得過去；
+## 從底下跳得上去、按下加跳穿得下去。
+func _test_stairs() -> void:
+	_level = await start_level(load("res://data/levels/ch1_street.tres") as LevelData)
+	_layout = _level._layout
+	var player := _level.player
+	player.health.setup(999, 0.0)
+	check(_layout.ramps.size() == 4 and _layout.slopes.is_empty() and _layout.warnings.is_empty(), "the street has two stairs of two flights: %s" % _layout.warnings)
+	# [從哪裡開始走, 每一段往哪走到第幾欄、那裡的地面列]
+	for way: Array in [
+			[47.5, 52, [[63.0, 52], [43.5, 42], [66.0, 32]], "up the stairs by the canteen"],
+			[66.5, 32, [[43.5, 42], [63.0, 52], [47.5, 52]], "down them and back along the street underneath"],
+			[133.5, 52, [[150.8, 52], [137.0, 45], [151.5, 37]], "up the stairs by the blockade"],
+			[151.5, 37, [[137.0, 45], [150.8, 52], [133.5, 52]], "down them and back along the low street underneath"]]:
+		player.teleport_to(Vector2(way[0] * TILE, way[1] * TILE))
+		await physics_frames(15)
+		for leg: Array in way[2]:
+			for enemy in runner.get_tree().get_nodes_in_group(&"enemies"):   # 路障那一場的人會把她打離地
+				enemy.queue_free()
+			var off := await _walk_to(player, leg[0] * TILE)
+			check(absf(player.global_position.x - leg[0] * TILE) < 8.0 and absf(player.global_position.y - leg[1] * TILE) < 6.0 and off == 0,
+					"she walks %s: column %.1f row %d (at %.1f, %.2f; %d frames off the ground)" % [way[3], leg[0], leg[1], player.global_position.x / TILE, player.global_position.y / TILE, off])
+
+	await _test_treads(player)
+	var lower := lerpf(_layout.ramps[0].y, _layout.ramps[0].w, (56.0 * TILE - _layout.ramps[0].x) / (_layout.ramps[0].z - _layout.ramps[0].x))
+	player.teleport_to(Vector2(56.0 * TILE, 52.0 * TILE))
+	await physics_frames(15)
+	Input.action_press(&"jump")
+	await physics_frames(20)
+	Input.action_release(&"jump")
+	await physics_frames(50)
+	check(player.is_on_floor() and absf(player.global_position.y - lower) < 5.0, "a jump from the street lands on the lower flight (%.1f, it is at %.1f)" % [player.global_position.y, lower])
+	Input.action_press(&"move_down")
+	await physics_frames(2)
+	Input.action_press(&"jump")
+	await physics_frames(2)
+	Input.action_release(&"jump")
+	Input.action_release(&"move_down")
+	await physics_frames(50)
+	check(absf(player.global_position.y - 52.0 * TILE) < 1.0, "down and jump drops through it (%.1f)" % player.global_position.y)
+	# 抄近路：站在下段往上跳，直接落在上段；從高街的雨棚跳到公寓屋頂。
+	player.teleport_to(Vector2(49.0 * TILE, 43.5 * TILE))
+	await physics_frames(20)
+	Input.action_press(&"jump")
+	await physics_frames(30)
+	Input.action_release(&"jump")
+	await physics_frames(50)
+	check(player.is_on_floor() and player.global_position.y < 41.0 * TILE, "a jump from the lower flight lands on the upper one (row %.1f)" % (player.global_position.y / TILE))
+	player.teleport_to(Vector2(124.0 * TILE, 37.0 * TILE))
+	await physics_frames(15)
+	Input.action_press(&"move_right")
+	while player.global_position.x < 126.5 * TILE:
+		await physics_frames(1)
+	Input.action_press(&"jump")
+	await physics_frames(40)
+	Input.action_release(&"jump")
+	while not player.is_on_floor():
+		await physics_frames(1)
+	Input.action_release(&"move_right")
+	check(absf(player.global_position.y - 41.0 * TILE) < 1.0, "a jump from the high street reaches the roof of the flats (column %.1f row %.1f)" % [player.global_position.x / TILE, player.global_position.y / TILE])
+	await end_level(_level)
+
+
+## 站在樓梯上，兩隻腳各自踩在自己底下那一階踏板上，鞋底和站在平地時一樣平。
+func _test_treads(player: Player) -> void:
+	var rig := player._visual.rig
+	var line := _layout.ramps[0]
+	var feet := func(floor_y: Callable) -> Array:
+		return [&"foot_front", &"foot_back"].map(func(foot: StringName) -> Vector2:
+			var bone := rig.bone(foot)
+			return Vector2(floor_y.call(bone.global_position.x) - bone.global_position.y, bone.global_transform.x.angle()))
+	AimInput.set_virtual_gamepad(player, true)
+	for face: int in [1, -1]:
+		var aim := &"aim_right" if face > 0 else &"aim_left"
+		Input.action_press(aim)
+		player.teleport_to(Vector2(40.0 * TILE, 52.0 * TILE))
+		await physics_frames(60)
+		var flat: Array = feet.call(func(_x: float) -> float: return 52.0 * TILE)
+		for column: float in [49.0, 53.2, 57.4]:
+			player.teleport_to(Vector2(column * TILE, lerpf(line.y, line.w, (column * TILE - line.x) / (line.z - line.x)) - 24.0))   # 從上面落下去才踩得住
+			await physics_frames(60)
+			check(player.facing == face, "she looks the way she aims")
+			var here: Array = feet.call(func(ankle: float) -> float:
+				var x := ankle + HumanoidAnimator.SOLE_AHEAD * face
+				return line.y + RigInput.tread_drop(line - Vector4(x, line.y, x, line.y), _layout.stairs[line], 0.0))
+			for i in 2:
+				check(absf(here[i].x - flat[i].x) < 1.0 and absf(angle_difference(here[i].y, flat[i].y)) < 0.08,
+						"column %.1f facing %d: foot %d stands flat on its step (%.1f px, %.1f on flat ground, turned %.2f)" % [column, face, i, here[i].x, flat[i].x, angle_difference(here[i].y, flat[i].y)])
+		Input.action_release(aim)
+	AimInput.set_virtual_gamepad(player, false)
+
+
+## 按著方向走到 x；回傳有幾格離地。
+func _walk_to(player: Player, x: float) -> int:
+	var key := &"move_right" if x > player.global_position.x else &"move_left"
+	var side := signf(x - player.global_position.x)
+	var off := 0
+	Input.action_press(key)
+	for i in 400:
+		if (x - player.global_position.x) * side <= 2.0:
+			break
+		await physics_frames(1)
+		off += 0 if player.is_on_floor() else 1
+	Input.action_release(key)
+	await physics_frames(12)
+	return off

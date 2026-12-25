@@ -960,7 +960,7 @@
 		"res://data/levels/ch1_street.tres": {
 			"layout": "res://data/levels/ch1_street_map.json",
 			"level_sha256": "8a5350950db4afc1116b3a51dfb6276432a73c6460ee192f410a79c145eb76b1",
-			"layout_sha256": "422b2a844ed5759f116d1386986810ef6cc81d9f7e078e2c02b7708dd3be9ad9",
+			"layout_sha256": "d9f3e93c21aac2ccf750f61f0df98beb79c2584ac5f992a72d775e28a35cd4ac",
 			"paths": {
 				"res://art/environment/scene_props/harbor_street/harbor_street__chained_stall.png": true,
 				"res://art/environment/scene_props/harbor_street/harbor_street__chained_stall_n.png": false,
@@ -1004,9 +1004,6 @@
 				"res://art/environment/scene_props/harbor_street/harbor_street__fallen_awning.png": true,
 				"res://art/environment/scene_props/harbor_street/harbor_street__fallen_awning_n.png": false,
 				"res://art/environment/scene_props/harbor_street/harbor_street__fallen_awning_glow.png": false,
-				"res://art/environment/scene_props/harbor_street/harbor_street__broken_sign_frame.png": true,
-				"res://art/environment/scene_props/harbor_street/harbor_street__broken_sign_frame_n.png": false,
-				"res://art/environment/scene_props/harbor_street/harbor_street__broken_sign_frame_glow.png": false,
 				"res://art/environment/scene_props/harbor_street/harbor_street__tin_shelter.png": true,
 				"res://art/environment/scene_props/harbor_street/harbor_street__tin_shelter_n.png": false,
 				"res://art/environment/scene_props/harbor_street/harbor_street__tin_shelter_glow.png": false,

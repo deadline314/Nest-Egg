@@ -750,7 +750,10 @@ func _react(delta: float, input: RigInput) -> void:
 const SLOPE_FOLLOW := 16.0
 const SLOPE_SAG := 7.0     ## 坡每斜 1（45 度）再放低幾個像素
 const SOLE_HALF := 5.0     ## 腳掌半長：貼著前後兩點的連線
+const SOLE_AHEAD := 2.5    ## 鞋底中間在腳踝前面多少像素：樓梯上看它落在哪一階
+const TREAD_LIFT := 3.0    ## 樓梯上腳抬到這麼高（像素）就不管踏板，照斜線走；越接近踩下去越落在那一階上
 var _slope_line := Vector4.ZERO
+var _slope_tread := 0.0    ## 樓梯一階多寬；0＝平滑的斜面
 var _slope_on := 0.0
 var _slope_flat := 0.0     ## 0＝直立、1＝整個人貼著斜面
 var _slope_drop := 0.0
@@ -760,6 +763,7 @@ func _stand_on_slope(delta: float, input: RigInput) -> void:
 	var here := input.on_floor and input.floor_line != Vector4.ZERO
 	if here:
 		_slope_line = input.floor_line
+		_slope_tread = input.floor_tread
 	_slope_on = lerpf(_slope_on, 1.0 if here else 0.0, 1.0 - exp(-SLOPE_FOLLOW * delta))
 	if _slope_on < 0.01 and not here:
 		_slope_on = 0.0
@@ -769,7 +773,7 @@ func _stand_on_slope(delta: float, input: RigInput) -> void:
 	_slope_flat = move_toward(_slope_flat, 1.0 if input.dead or input.dashing else 0.0, 8.0 * delta)
 	var tilt := (RigInput.floor_drop(_slope_line, SOLE_HALF) - RigInput.floor_drop(_slope_line, -SOLE_HALF)) / (SOLE_HALF * 2.0) * _slope_on
 	var middle := RigInput.floor_drop(_slope_line, 0.0) * _slope_on
-	var sag := absf(tilt) * SLOPE_SAG * (1.0 - _slope_flat)
+	var sag := absf(tilt) * (SLOPE_SAG + (_slope_tread * 0.5 + SOLE_AHEAD if _slope_tread > 0.0 else 0.0)) * (1.0 - _slope_flat)   # 樓梯：踏板最多比斜線低半階
 	var turn := atan(tilt) * _slope_flat
 	_rig.position.y += middle + sag - _slope_drop
 	_rig.rotation += turn - _slope_turn
@@ -786,7 +790,11 @@ func _stand_on_slope(delta: float, input: RigInput) -> void:
 		var ankle: Vector2 = _global_pos[foot]
 		var at := ankle.x * size * input.facing
 		var toe := (RigInput.floor_drop(_slope_line, at + SOLE_HALF) - RigInput.floor_drop(_slope_line, at - SOLE_HALF)) / (SOLE_HALF * 2.0)
-		_reach_leg(chain[0], ankle + Vector2(0.0, (RigInput.floor_drop(_slope_line, at) * weight - middle * (1.0 - _slope_flat) - sag) / size),
+		var drop := RigInput.floor_drop(_slope_line, at)
+		if _slope_tread > 0.0:   # 樓梯：著地的腳平踩在那一階踏板上
+			drop = lerpf(RigInput.tread_drop(_slope_line, _slope_tread, at + SOLE_AHEAD * input.facing), drop, clampf((_ground_y - ankle.y) * size / TREAD_LIFT, 0.0, 1.0))
+			toe = 0.0
+		_reach_leg(chain[0], ankle + Vector2(0.0, (drop * weight - middle * (1.0 - _slope_flat) - sag) / size),
 				float(_global_angle[foot]) + atan(toe) * input.facing * weight)
 	_forward_kinematics()
 

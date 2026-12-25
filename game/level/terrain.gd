@@ -13,6 +13,8 @@ var _platform_rects: Array[Rect2] = []
 var _platform_decks := PlatformDeck.new()
 ## 有寫「是什麼」的平台（BG-163）：由 StandLook 畫，不畫架子。
 var _stands: Array[StandLook.Stand] = []
+## 單向平台的碰撞只有上緣這麼厚的一片。
+const PLATFORM_THICK := 6.0
 ## 背牆幾何用來判斷平台能否在牆面固定。
 var wall_geometry: BackWallGeometry
 var _tile := 16
@@ -64,10 +66,12 @@ func build(layout: LevelLayout, theme: EnvironmentTheme = null, regions: Array[D
 		shape.polygon = _slope_shape(slope)
 		solid_body.add_child(shape)
 		add_child(_make_occluder_of(shape.polygon))
+	for ramp in layout.ramps:
+		add_child(StairRamp.make(ramp, PLATFORM_THICK))
 	for cells in layout.platform_rects:
 		var rect := layout.cells_to_pixels(cells)
 		# 單向平台只用格子上緣的薄片做碰撞。
-		var top := Rect2(rect.position, Vector2(rect.size.x, 6.0))
+		var top := Rect2(rect.position, Vector2(rect.size.x, PLATFORM_THICK))
 		_platform_rects.append(top)
 		platform_body.add_child(_make_shape(top, true))
 	_stands = stands

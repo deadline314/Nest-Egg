@@ -11,6 +11,11 @@ const PX := 8.0
 ## 立面底光的幾成：這些東西的圖比牆面亮，吃滿的話白冷氣會比牆還亮。
 const AMBIENT_SHARE := 0.55
 const SHADOW := Color(0.0, 0.0, 0.0, 0.34)
+## 踏板底下的暗處、踏板前緣受光的那條線。
+const STEP_DARK := Color("#14171d")
+const STEP_EDGE := Color("#aab4cc")
+## 扶手立柱在圖的哪裡、多寬（世界像素）。
+const RAIL_POST := Vector2(3.5, 3.0)
 const SHADOW_OFFSET := Vector2(3.0, 4.0)
 
 
@@ -22,6 +27,8 @@ class Stand:
 	var foot: float      ## 最下面這麼高的一條往下接到地面；0＝不接
 	var posts: Array     ## 落地柱在哪幾欄（世界 x）
 	var solid: bool      ## 整塊實心（擋路、只能從底下鑽過去）；不是只有頂面能踩
+	var fall: float      ## 懸空的斜面：從左端到右端低了多少（BG-167）；圖順著斜面往下錯開，垂下來的東西還是直的
+	var step: float      ## 斜著放時一階多寬；0＝沒有踏板
 	var beam: bool       ## 吊東西的鐵樑：不能踩，底下的鐵鍊掛在它上面
 	var wall: bool       ## 固定在牆上，牆上有它的影子
 	var floors: PackedFloat32Array   ## 每一欄的地面（世界 y）
@@ -58,6 +65,7 @@ static func resolve(raw: Array, layout: LevelLayout, level_id: StringName) -> Ar
 		stand.cut = kind["cut"]
 		stand.rise = float(kind.get("rise", 0.0))
 		stand.foot = float(kind.get("foot", 0.0))
+		stand.step = float(kind.get("steps", 0.0))
 		stand.solid = layout.cell(int(entry["x0"]), int(entry["y"])) == LevelBuilder.SOLID
 		stand.beam = kind.get("hold") == "beam"
 		stand.wall = stand.beam or kind.get("hold") == "wall"
@@ -67,6 +75,19 @@ static func resolve(raw: Array, layout: LevelLayout, level_id: StringName) -> Ar
 		for column in range(int(entry["x0"]), int(entry["x1"]) + 1):
 			stand.floors.append(_solid_below(layout, column, int(entry["y"])))
 		result.append(stand)
+	return result
+
+
+## 懸空的斜面（BG-167）：slopes 裡有寫 kind 的那幾段，圖跟平台用同一份資料。
+static func resolve_ramps(raw: Array, layout: LevelLayout, level_id: StringName) -> Array[Stand]:
+	var result: Array[Stand] = []
+	for entry: Variant in raw:
+		if typeof(entry) != TYPE_DICTIONARY or not (entry as Dictionary).has_all(["kind", "x0", "x1", "y0", "y1"]):
+			continue
+		var line: Dictionary = (entry as Dictionary).merged({"y": entry["y0"]})
+		for stand in resolve([line], layout, level_id):
+			stand.fall = (float(entry["y1"]) - float(entry["y0"])) * layout.tile_size
+			result.append(stand)
 	return result
 
 
@@ -106,6 +127,9 @@ static func draw(canvas: CanvasItem, stand: Stand, area: Rect2, texture_for: Cal
 	if stand.wall:
 		_span(canvas, texture, stand, area, SHADOW_OFFSET, SHADOW)
 	_span(canvas, texture, stand, area, Vector2.ZERO, Color.WHITE)
+	if stand.fall != 0.0 and stand.step > 0.0:
+		_slice(canvas, texture, stand, RAIL_POST.x, stand.rect.end.x - RAIL_POST.y, RAIL_POST.y, area, Vector2.ZERO, Color.WHITE)   # 扶手收尾的那根立柱
+		_steps(canvas, texture, stand, area)
 
 
 ## 左端、一塊一塊接過去的中間、右端；只畫落在 area 裡的部分。
@@ -127,8 +151,44 @@ static func _slice(canvas: CanvasItem, texture: Texture2D, stand: Stand, from: f
 	var b := minf(x + width, area.end.x)
 	if b <= a:
 		return
+	if stand.fall != 0.0:
+		_leaning(canvas, texture, stand, a, b, from + a - x, shift, tint)
+		return
 	canvas.draw_texture_rect_region(texture, Rect2(a + shift.x, stand.rect.position.y - stand.rise + shift.y, b - a, stand.rise + stand.rect.size.y),
 			Rect2((from + a - x) * PX, 0.0, (b - a) * PX, (stand.rise + stand.rect.size.y) * PX), tint)
+
+
+## 斜面：一欄一塊，左右照斜度錯開。
+static func _leaning(canvas: CanvasItem, texture: Texture2D, stand: Stand, a: float, b: float, from: float, shift: Vector2, tint: Color) -> void:
+	var tile := stand.rect.size.x / stand.floors.size()
+	var size := texture.get_size() / PX
+	var x := a
+	while x < b - 0.01:
+		var column := clampi(int((x - stand.rect.position.x) / tile + 0.001), 0, stand.floors.size() - 1)
+		var next := minf(b, stand.rect.position.x + (column + 1) * tile)
+		var points := PackedVector2Array()
+		var uvs := PackedVector2Array()
+		for corner: Vector2 in [Vector2(x, 0.0), Vector2(next, 0.0), Vector2(next, 1.0), Vector2(x, 1.0)]:
+			var top := stand.rect.position.y + stand.fall * (corner.x - stand.rect.position.x) / stand.rect.size.x - stand.rise
+			var deep := minf(size.y, stand.floors[column] - top) * corner.y   # 碰到地面就到那裡為止
+			points.append(Vector2(corner.x, top + deep) + shift)
+			uvs.append(Vector2((from + corner.x - a) / size.x, deep / size.y))
+		canvas.draw_colored_polygon(points, tint, uvs, texture)
+		x = next
+
+
+## 一階一階的踏板：平的，正好在斜面那條線上；每一階往上一階的地方留一道暗的。
+static func _steps(canvas: CanvasItem, texture: Texture2D, stand: Stand, area: Rect2) -> void:
+	var slant := stand.fall / stand.rect.size.x
+	var rise := absf(slant) * stand.step
+	var x := stand.rect.position.x
+	while x < stand.rect.end.x - 0.01:
+		if x >= area.position.x and x < area.end.x:
+			var y := stand.rect.position.y + slant * (x + stand.step * 0.5 - stand.rect.position.x)
+			canvas.draw_rect(Rect2(x, y, stand.step, rise * 0.5 + 2.0), STEP_DARK)
+			canvas.draw_texture_rect_region(texture, Rect2(x - 0.5, y, stand.step + 1.0, 2.2), Rect2(0.0, stand.rise * PX, (stand.step + 1.0) * PX, 2.2 * PX))
+			canvas.draw_rect(Rect2(x - 0.5, y, stand.step + 1.0, 0.8), STEP_EDGE)
+		x += stand.step
 
 
 ## 放在台階或斜坡上的東西：每一欄用最下面那一條接到自己的地面。
@@ -151,7 +211,7 @@ static func _post(canvas: CanvasItem, x: float, stand: Stand, area: Rect2) -> vo
 	if x < area.position.x or x >= area.end.x:
 		return
 	var column := clampi(int((x - stand.rect.position.x) / stand.rect.size.x * stand.floors.size()), 0, stand.floors.size() - 1)
-	var top := stand.rect.end.y - 1.0 if stand.solid else stand.rect.position.y + 4.0
+	var top := stand.rect.end.y - 1.0 if stand.solid else stand.rect.position.y + 4.0 + stand.fall * (x - stand.rect.position.x) / stand.rect.size.x
 	var tall := stand.floors[column] - top
 	canvas.draw_rect(Rect2(x + 1.0, top + 4.0, 4.0, tall - 4.0), SHADOW)
 	canvas.draw_rect(Rect2(x - 2.0, top, 4.0, tall), Color("#14171d"))

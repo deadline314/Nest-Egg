@@ -1,7 +1,7 @@
 extends ScenarioBase
 ## 主角真的走過一段路，看路上的小戲（ST-90）。敵人清掉、對話照常演；用 --write-movie 錄，或加 --every=秒 連拍。
 ##   --scenario=street_walk --level=ch1_street --row=51 --walk=30,46*9,62/180,191*9,202
-## --aim=left 往左瞄（鏡頭跟著往左看）。--flag=<旗標> 開演前就有的旗標。--walk 用 / 分段（每段開頭瞬移到第一欄），逗號是接著走到的欄，*秒數是在那裡停多久。
+## --aim=left 往左瞄（鏡頭跟著往左看）。--flag=<旗標> 開演前就有的旗標。--walk 用 / 分段（每段開頭瞬移到第一欄），逗號是接著走到的欄，*秒數是在那裡停多久，欄前面加 ^ 是跳過去（BG-167）。
 
 var _level_id := "ch1_street"
 var _row := 51
@@ -48,7 +48,7 @@ func run() -> void:
 		snap_camera()
 		await wait(0.6)
 		for stop in stops.slice(1):
-			await _go((float(stop.get_slice("*", 0)) + 0.5) * 16.0)
+			await _go((float(stop.get_slice("*", 0).trim_prefix("^")) + 0.5) * 16.0, stop.begins_with("^"))
 			if "*" in stop:
 				await wait(float(stop.get_slice("*", 1)))
 	for act: Node in level.find_children("*", "StreetAct", true, false):
@@ -57,15 +57,18 @@ func run() -> void:
 	await finish()
 
 
-func _go(x: float) -> void:
+func _go(x: float, leap := false) -> void:
 	var action := &"move_right" if x > player.global_position.x else &"move_left"
 	var side := signf(x - player.global_position.x)
 	Input.action_press(action)
+	if leap:
+		Input.action_press(&"jump")
 	for i in 900:
 		if not is_instance_valid(player) or (x - player.global_position.x) * side <= 0.0:
 			break
 		await get_tree().physics_frame
 	Input.action_release(action)
+	Input.action_release(&"jump")
 
 
 func _shoot() -> void:

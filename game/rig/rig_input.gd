@@ -8,9 +8,15 @@ var velocity := Vector2.ZERO
 var on_floor := true
 ## 腳邊的斜坡（BG-164）：左端、右端相對身體的位置（世界像素，xa, ya, xb, yb）；兩端以外是平地。全是 0＝附近沒有斜坡。
 var floor_line := Vector4.ZERO
+## 那個斜坡是樓梯時一階多寬（世界像素）；0＝平滑的斜面。
+var floor_tread := 0.0
 
 ## 這一關的斜坡（世界座標，左端 xy、右端 xy），關卡建立時填。
 static var slopes: Array[Vector4] = []
+## 踏板前後這一段（占一階的比例）高度漸變：腳剛好在兩階交界時不會一格一格跳。
+const TREAD_EDGE := 0.125
+## 其中的樓梯：斜坡 → 一階多寬。
+static var treads: Dictionary[Vector4, float] = {}
 ## 離斜坡兩端這麼近（像素）就要看：身體還在平地，跨出去的腳已經在坡上。
 const SLOPE_REACH := 26.0
 const SLOPE_NEAR := 14.0
@@ -205,19 +211,30 @@ static func floor_drop(line: Vector4, dx: float) -> float:
 	return lerpf(line.y, line.w, clampf((dx - line.x) / (line.z - line.x), 0.0, 1.0))
 
 
-## 物體踩著或旁邊的斜坡（floor_line 的寫法）；離地或附近沒有就是 0。
-static func slope_by(body: CharacterBody2D) -> Vector4:
-	return slope_at(body.global_position) if not slopes.is_empty() and body.is_on_floor() else Vector4.ZERO
+## 樓梯上，身體旁邊 dx 的那一塊踏板比身體的腳底低多少：踏板中間在斜線上（StandLook._steps 照這樣畫）。
+static func tread_drop(line: Vector4, tread: float, dx: float) -> float:
+	if dx <= line.x or dx >= line.z:
+		return floor_drop(line, dx)
+	var at := (dx - line.x) / tread
+	var part := at - floorf(at)
+	var edge := (clampf(part / TREAD_EDGE, 0.0, 1.0) + clampf((part - 1.0) / TREAD_EDGE + 1.0, 0.0, 1.0)) * 0.5
+	return floor_drop(line, line.x + (floorf(at) + edge) * tread)
 
 
-## 站在 at 的腳邊的斜坡。
-static func slope_at(at: Vector2) -> Vector4:
+## 站在 at 的腳邊的斜坡或樓梯；離地或附近沒有就清掉。
+func read_floor(at: Vector2, standing: bool) -> void:
+	var slope := _slope_near(at) if standing else Vector4.ZERO
+	floor_line = slope - Vector4(at.x, at.y, at.x, at.y) if slope != Vector4.ZERO else Vector4.ZERO
+	floor_tread = treads.get(slope, 0.0)
+
+
+static func _slope_near(at: Vector2) -> Vector4:
 	for slope in slopes:
 		if at.x < slope.x - SLOPE_REACH or at.x > slope.z + SLOPE_REACH:
 			continue
 		var y := lerpf(slope.y, slope.w, clampf((at.x - slope.x) / (slope.z - slope.x), 0.0, 1.0))
 		if absf(y - at.y) < SLOPE_NEAR:
-			return slope - Vector4(at.x, at.y, at.x, at.y)
+			return slope
 	return Vector4.ZERO
 
 

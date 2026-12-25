@@ -482,6 +482,8 @@ static func _reachable_cells(layout: LevelLayout, extra_platforms: Array[Vector2
 	var extra: Dictionary = {}
 	for cell in extra_platforms:
 		extra[cell] = true
+	for cell in layout.ramp_cells():
+		extra[cell] = true
 	var start_x := int(floorf(layout.player_start.x / layout.tile_size))
 	var start_y := int(ceilf(layout.player_start.y / layout.tile_size)) - 1
 	var start := _land(layout, extra, Vector2i(start_x, start_y), body_cells)

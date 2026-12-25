@@ -285,10 +285,14 @@ class Area:
         self.grid.fill(x0, x1, y0, y1, '#')
         self.stands.append({'x0': x0, 'x1': x1, 'y': y0, 'kind': kind, 'why': why} | ({'posts': list(posts)} if posts else {}))
 
-    def slope(self, x0, x1, y0, y1, why):
+    def slope(self, x0, x1, y0, y1, why, kind="", posts=()):
         """斜坡（BG-164）：從 x0 欄左邊、第 y0 列的地面，走到 x1 欄右邊、第 y1 列的地面。why＝為什麼在這裡。
-        斜線以下整格填實、以上清空；剩下那塊斜面由遊戲補。"""
+        斜線以下整格填實、以上清空；剩下那塊斜面由遊戲補。
+        寫了 kind（stands.json 的種類）就是懸空的：只有上面踩得住，底下走得過去，格子不動（BG-167）。"""
         assert why and abs(y1 - y0) <= (x1 - x0 + 1) * 0.6, f'{self.id}: 斜坡 {x0}-{x1} 太陡或沒寫為什麼'
+        if kind:
+            self.slopes.append({'x0': x0, 'x1': x1, 'y0': y0, 'y1': y1, 'kind': kind, 'why': why} | ({'posts': list(posts)} if posts else {}))
+            return
         for x in range(x0, x1 + 1):
             ends = [y0 + (y1 - y0) * (x - x0 + side) / (x1 - x0 + 1) for side in (0, 1)]
             top = math.ceil(max(ends) - 1e-6)
@@ -463,6 +467,12 @@ class Area:
         return problems
 
 
+def ramp_cells(area):
+    """懸空的斜面（BG-167）每一欄踩在哪一格：算站在中間那個高度。"""
+    return {(x, int(ramp['y0'] + (ramp['y1'] - ramp['y0']) * (x - ramp['x0'] + 0.5) / (ramp['x1'] - ramp['x0'] + 1)))
+            for ramp in area.slopes if 'kind' in ramp for x in range(ramp['x0'], ramp['x1'] + 1)}
+
+
 def reachable(area, start, targets, open_chars=('a', 'r', 's', 'v'), *, state=None):
     """簡化的平台可達性：從起點出發，能走、能跳（上 5 格、橫 7 格內）、能落下。回傳到不了的目標清單。
     不傳 state 的舊幾何檢查視閘門已開、水坑已滿，不能用來證明進度鎖。
@@ -487,6 +497,7 @@ def reachable(area, start, targets, open_chars=('a', 'r', 's', 'v'), *, state=No
         px = pits[0][0]
         for x in range(px - 5, px + 6):
             raft.add((x, 17))
+    raft |= ramp_cells(area)
 
     def support(x, y):
         return solid(x, y + 1) or cell(x, y + 1) == '=' or (x, y + 1) in raft
@@ -541,7 +552,7 @@ def _state_reachable(area, start, targets, state):
     """
     if not isinstance(state, RouteState):
         raise ValueError(f'{area.id}: expected RouteState')
-    blocked, supports = set(), set()
+    blocked, supports = set(), ramp_cells(area)
     for records, cells, enabled in ((area.route_gates, blocked, False), (area.route_supports, supports, True)):
         for record in records:
             try:
@@ -2240,6 +2251,16 @@ def build_street():
     area.trigger(27, 'ch1_b_street_chatter')
     # 破掉的蒸汽管擋在往市集高台的路上（NE-637）：滑步第一次真的用得到的地方。
     area.put(44, 51, '♨')
+    # 高街和低街之間的兩座鋼樓梯（BG-163）：住在這裡的人每天走的路。樓梯口靠著擋土牆，街面不擋，亮著的櫥窗前面也不擋；
+    # 往回走到中間的平台，折返再上去。踩著下段往上跳就能抄到上段，比走完兩段快。
+    area.slope(45, 61, 42, 52, '從街上走到平台的下段。每天上下班的人走的樓梯', kind='steel_stair', posts=(53,))
+    area.platform(42, 44, 42, 'steel_landing', '折返的地方，剛好在食堂屋頂旁邊', posts=(42, 44))
+    area.slope(45, 63, 42, 32, '從平台接到上面那條街', kind='steel_stair', posts=(53, 62))
+    area.slope(138, 149, 45, 52, '從低街走到平台的下段。漲水時要從這裡撤到高處', kind='steel_stair', posts=(142,))
+    area.platform(136, 137, 45, 'steel_landing', '折返的地方，靠著公寓的側牆', posts=(137,))
+    area.slope(138, 151, 45, 37, '從平台接到路障高台', kind='steel_stair', posts=(142, 150))
+    # 快的路走屋頂：從高街跳到公寓的屋頂，再落到右邊樓梯的上段，不用下到低街。
+    area.platform(132, 139, 41, 'roof_edge', '公寓自己的屋頂')
     # 收帳人封住的路口：兩棟樓之間的天橋底下放下一扇鐵捲門，聽完鷺的工作才會打開（NE-637）。第一趟走到這裡就知道菜車為什麼沒來。
     area.platform(77, 85, 24)
     area.put(81, 31, '⛒')
@@ -2256,7 +2277,7 @@ def build_street():
                       (36, 'street_market', '01', ['20'], '01'),                # 食堂：魚車停在門與櫃台之間的空牆前
                       (44, 'street_market', '67', [], '20'),                    # 櫃台對著第一段踏板；平房，上面看得到天空
                       (52, 'street_wall', '1', [], '0'),                        # 電線桿後面
-                      (56, 'street_tower', '34', [], '20'),     # 往上爬的那幾段踏板旁的窄樓
+                      (56, 'street_tower', '64', [], '20'),     # 左邊鋼樓梯後面的窄樓：樓梯下段經過的那一格沒有窗
                       # 市集高台
                       (64, 'street_flat', '65', [], '01'),                      # 平房，上面看得到天際線
                       (72, 'street_flat', '346', ['504'], '120'),
@@ -2277,17 +2298,16 @@ def build_street():
                       (184, 'street_wall', '4', [], '0'),                      # 往市集的巷口：收帳人用鐵網門鎖起來了（BG-165）
                       (188, 'street_dock', '456', [], '010'),                  # 這一章要去的倉庫：推開的大滑門（第 194～200 欄，裡面亮著、隔一道鐵網，ST-90），平房，上面露天空
                       (200, 'street_dock', '32', ['21'], '01')]                 # 倉庫辦公室在二樓，加班的燈還亮著，入口的門上一盞燈；左邊碼頭上面看得到天空
-    area.clear_fronts = [(37, 43), (91, 108), (110, 119)]   # 魚車、小店與重生看板、食堂櫃台前面不立走道的柱子
+    area.clear_fronts = [(37, 63), (91, 108), (110, 119)]   # 魚車到左邊樓梯、小店與重生看板、食堂櫃台前面不立走道的柱子
     area.prop('pawnshop_front__pawn_sign_street', 4, y=46, dx=5, dy=9, support='wall')  # 當舖的招牌掛在門楣上方
     area.prop('harbor_street__umbrella_stand', 8, y=51, dx=2)                    # 門邊的傘架，走過會晃
     # 每個畫面寬至少一件自己會動的東西（BG-124），只用現成的：公寓外牆垂下的電線、小店門口吊著的燈泡，風一吹就晃。
     area.prop('clothesline', 74, y=31, dx=8)                                         # 市集高台二樓住戶晾的衣服；右邊的牆面留空，再過去是矮牆前的棚子
     # 封死的門前面不掛燈，亮著的門才進得去（BG-165）。
     area.prop('pawnshop_front__hanging_bulb', 100, y=27, dy=-1, support='wall')       # 小店旁邊那堆貨的上面
-    area.prop('pawnshop_front__hanging_bulb', 139, y=49, dy=-8, dx=-2, support='wall')  # 低街平台的底下
+    area.prop('pawnshop_front__hanging_bulb', 137, y=46, dy=-8, dx=-2, support='wall')  # 右邊樓梯的平台底下
     area.prop('harbor_street__pole_wire_knot', 148, y=51)                            # 低街盡頭的電線桿，電線在這裡打結
     area.prop('harbor_street__fallen_awning', 65, y=31, dx=-8)                       # 倒掉的攤子留下的雨棚，一邊的架子斷了
-    area.prop('harbor_street__broken_sign_frame', 46, y=45, dy=2, support='roof')    # 食堂屋頂的招牌鋼架，風災後只剩兩片板
     # 每件東西說得出是誰放的（BG-147）：
     # 發傳單那一家的棚子收在公寓門口，平常沒開燈（她被趕走以後才再點起來的那條線，見 design/27-one-loop/DESIGN.md 第 7 節）；
     # 市集高台那座架在兩棟樓中間的矮牆前，是她白天擺東西的地方，打架時人會從底下經過。店家自己有雨棚，棚子不立在店門前。
@@ -2335,8 +2355,8 @@ def build_street():
                       (126, 44): 'neon_tube_bracket', (150, 44): 'street_head', (176, 32): 'led_lantern', (201, 44): 'bulkhead_wall'}, existing=True)
     # 其餘的燈都打得壞；每一段路留一盞打不壞的（BG-147）：市政路燈是鋼殼的（54、150），看板旁的燈桿與倉庫門邊是防水的籠燈（109、201）。
     area.fixed_lamps({(109, 27): 'bulkhead_wall'}, energy=0.8, wall_shadow=False)
-    # 兩面擋土牆的牆頂各一盞（BG-156）：路在上面。
-    area.fixed_lamps({(63, 33): 'bulkhead_wall', (151, 38): 'bulkhead_wall'}, glow=0.5, energy=0.6, wall_shadow=False)
+    # 左邊樓梯的樓梯口在電線桿的燈外面，矮房子的牆上留一盞（右邊那座在電線桿底下）。
+    area.fixed_lamps({(62, 47): 'bulkhead_wall'}, glow=0.5, energy=0.6, wall_shadow=False)
     # 倒掉的攤子還沒拆完，拆工留下一支工作燈（BG-140）。
     area.fixed_lamps({(69, 27): 'tripod_flood'}, glow=0.5, energy=0.6)
     # 街後面的工業區冷光：遠樓、中景樓前面各一層霧，缺角的屋簷、鋼架與歪掉的電線桿才從背景浮出來（BG-140）。

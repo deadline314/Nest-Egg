@@ -151,7 +151,7 @@ cap = PackedInt32Array(0)
 script = ExtResource("11_facade_building")
 from_tile = 56
 facade = ExtResource("17_street_tower")
-ground = PackedInt32Array(3, 4)
+ground = PackedInt32Array(6, 4)
 floors = Array[PackedInt32Array]([])
 cap = PackedInt32Array(2, 0)
 
@@ -320,4 +320,4 @@ backdrop = Array[ExtResource("3_backdrop_layer")]([SubResource("Resource_33"), S
 sky = SubResource("Resource_35")
 extra_prop_dirs = PackedStringArray("res://data/environment/scene_props/harbor_street", "res://data/environment/scene_props/neon_market", "res://data/environment/scene_props/night_harbor", "res://data/environment/scene_props/pawnshop_front", "res://data/environment/scene_props/rooftop", "res://data/environment/scene_props/dawn_noodle_stall", "res://data/environment/scene_props/door_parts")
 buildings = Array[ExtResource("11_facade_building")]([SubResource("Resource_9"), SubResource("Resource_10"), SubResource("Resource_11"), SubResource("Resource_12"), SubResource("Resource_13"), SubResource("Resource_14"), SubResource("Resource_15"), SubResource("Resource_16"), SubResource("Resource_17"), SubResource("Resource_18"), SubResource("Resource_19"), SubResource("Resource_20"), SubResource("Resource_21"), SubResource("Resource_22"), SubResource("Resource_23"), SubResource("Resource_24"), SubResource("Resource_25"), SubResource("Resource_26"), SubResource("Resource_27"), SubResource("Resource_28"), SubResource("Resource_29"), SubResource("Resource_30"), SubResource("Resource_31"), SubResource("Resource_32")])
-clear_fronts = Array[Vector2i]([Vector2i(37, 43), Vector2i(91, 108), Vector2i(110, 119)])
+clear_fronts = Array[Vector2i]([Vector2i(37, 63), Vector2i(91, 108), Vector2i(110, 119)])

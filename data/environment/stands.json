@@ -1,5 +1,5 @@
 {
- "_": "站得上去的東西有哪些（BG-163）。cut＝圖上左端、中間、右端各多寬，中間可以一直接下去；height＝踩的那條線往下多高，rise＝往上多高（欄杆，畫在人的後面）；hold＝怎麼固定：wall 鎖在牆上（牆上有影子）、floor 放在地上、posts 自己的柱子、slab 嵌在樓板裡；foot＝最下面這麼高的一條會往下接到地面。單位都是世界像素。圖在 art/environment/stands/<名稱>.png（tools/assets/build_stands.py）。每張地圖哪一段是什麼、為什麼在那裡，寫在地圖 JSON 的 stands。",
+ "_": "站得上去的東西有哪些（BG-163）。cut＝圖上左端、中間、右端各多寬，中間可以一直接下去；height＝踩的那條線往下多高，rise＝往上多高（欄杆，畫在人的後面）；hold＝怎麼固定：wall 鎖在牆上（牆上有影子）、floor 放在地上、posts 自己的柱子、slab 嵌在樓板裡；steps＝斜著放時一階多寬；foot＝最下面這麼高的一條會往下接到地面。單位都是世界像素。圖在 art/environment/stands/<名稱>.png（tools/assets/build_stands.py）。每張地圖哪一段是什麼、為什麼在那裡，寫在地圖 JSON 的 stands。",
  "kinds": {
   "dumpster": {
    "name": "大垃圾子車",
@@ -215,6 +215,39 @@
    ],
    "height": 14,
    "hold": "beam"
+  },
+  "steel_stair": {
+   "name": "鋼樓梯",
+   "cut": [
+    0,
+    32,
+    0
+   ],
+   "height": 8,
+   "hold": "posts",
+   "rise": 26,
+   "steps": 8
+  },
+  "steel_landing": {
+   "name": "樓梯平台",
+   "cut": [
+    0,
+    16,
+    0
+   ],
+   "height": 8,
+   "hold": "posts",
+   "rise": 26
+  },
+  "roof_edge": {
+   "name": "屋頂",
+   "cut": [
+    4,
+    40,
+    4
+   ],
+   "height": 7,
+   "hold": "slab"
   }
  }
 }

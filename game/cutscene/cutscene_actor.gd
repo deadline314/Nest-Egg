@@ -666,7 +666,7 @@ func _apply_pose(velocity: Vector2) -> void:
 	_input.on_floor = true
 	_input.stage_grounded = not _settling and is_finite(ground_y) and is_equal_approx(position.y, ground_y) \
 		and (pose == &"walk" or pose == &"run" or pose == &"idle")
-	_input.floor_line = RigInput.slope_at(global_position) if on_level else Vector4.ZERO
+	_input.read_floor(global_position, on_level)
 	_input.crouching = false
 	_input.blocking = false
 	_input.dead = false

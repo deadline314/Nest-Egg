@@ -64,7 +64,9 @@ func _draw_chunk(canvas: CanvasItem, area: Rect2) -> void:
 	for full in _platform_tops:
 		_draw_line_segments(full, maxf(full.position.x, area.position.x), minf(full.end.x, area.end.x), PLATFORM_EDGE_ALPHA, 1.0)
 	if _layout != null:
-		for slope in _layout.slopes:
+		for slope: Vector4 in _layout.slopes + _layout.ramps:
+			if _layout.stairs.has(slope):
+				continue
 			var from := maxf(slope.x, area.position.x)
 			var to := minf(slope.z, area.end.x)
 			if to > from and minf(slope.y, slope.w) < area.end.y and maxf(slope.y, slope.w) >= area.position.y:

@@ -50,6 +50,7 @@ static func parse(data: LevelData) -> LevelLayout:
 
 
 ## 斜坡（BG-164）：地圖 JSON 的 slopes，{ "x0", "x1"：從哪一欄的左邊到哪一欄的右邊, "y0", "y1"：兩端的地面列 }。太陡或超出地圖的略過。
+## 有寫 "kind"（stands.json 的種類）的是懸空的斜面（BG-167）：斷掉的線槽、塌下來的屋頂。
 const STEEPEST := 0.6
 
 static func _read_slopes(raw: Variant, layout: LevelLayout) -> void:
@@ -65,7 +66,10 @@ static func _read_slopes(raw: Variant, layout: LevelLayout) -> void:
 				or absf(line.w - line.y) > (line.z - line.x) * STEEPEST:
 			layout.warnings.append("斜坡太陡或超出地圖，已略過：%s" % [entry])
 			continue
-		layout.slopes.append(line * layout.tile_size)
+		(layout.ramps if entry.has("kind") else layout.slopes).append(line * layout.tile_size)
+		var kind: Dictionary = StandLook.kinds().get(entry.get("kind", ""), {})
+		if float(kind.get("steps", 0.0)) > 0.0:
+			layout.stairs[line * layout.tile_size] = float(kind["steps"])
 
 
 ## 把各分段左右串接；列數不足或寬度不一致時補空氣並警告。

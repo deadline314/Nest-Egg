@@ -24,7 +24,7 @@ def things(level):
         if kind.get("hold") != "beam":
             found.append(((stand["x0"] * TILE, stand["y"] * TILE, (stand["x1"] + 1) * TILE, stand["y"] * TILE + kind["height"]), kind["name"], stand["why"]))
     for slope in data.get("slopes", []):
-        found.append(((slope["x0"] * TILE, min(slope["y0"], slope["y1"]) * TILE, (slope["x1"] + 1) * TILE, max(slope["y0"], slope["y1"]) * TILE), "斜坡", slope["why"]))
+        found.append(((slope["x0"] * TILE, min(slope["y0"], slope["y1"]) * TILE, (slope["x1"] + 1) * TILE, max(slope["y0"], slope["y1"]) * TILE), kinds[slope["kind"]]["name"] if "kind" in slope else "斜坡", slope["why"]))
     return sorted(found)
 
 
@@ -57,7 +57,7 @@ def main(folder, out):
             pen.text((middle, top), str(number), font=font(22), fill=(20, 20, 20), anchor="mm")
             lines.append(f"{number}　{name}：{why}")
         rows.append((picture, lines))
-    assert not everything, f"沒拍到：{everything}"
+    assert info.get("some") or not everything, f"沒拍到：{everything}"
     tall = [(len(lines) + 1) // 2 * 38 + 24 for _, lines in rows]
     sheet = Image.new("RGB", (WIDTH, sum(p.height for p, _ in rows) + sum(tall)), (18, 19, 24))
     pen, y = ImageDraw.Draw(sheet), 0

@@ -42,6 +42,19 @@ var warnings := PackedStringArray()
 ## 斜坡（BG-164）：每一段是地面線的左端與右端（世界像素：x 左、y 左、x 右、y 右）。格子只填到斜線以下整格的地方，
 ## 斜線和格子之間那一塊由 Terrain 補成斜面。
 var slopes: Array[Vector4] = []
+## 懸空的斜面（BG-167，斜坡有寫 kind 的那幾段）：只有上面踩得住，從底下走得過去；圖由 StandLook 畫。
+var ramps: Array[Vector4] = []
+## 其中是樓梯的（種類有寫 steps）：亮的是每一階的前緣，不畫整條亮邊。
+var stairs: Dictionary[Vector4, float] = {}
+
+
+## 懸空的斜面每一欄踩在哪一格（算站在中間那個高度），檢查走不走得到用。
+func ramp_cells() -> Array[Vector2i]:
+	var cells: Array[Vector2i] = []
+	for ramp in ramps:
+		for x in range(int(ramp.x / tile_size), int(ramp.z / tile_size)):
+			cells.append(Vector2i(x, int(lerpf(ramp.y, ramp.w, ((x + 0.5) * tile_size - ramp.x) / (ramp.z - ramp.x)) / tile_size)))
+	return cells
 
 
 func is_valid() -> bool:
@@ -182,11 +195,23 @@ func reachable_items() -> Array[Rect2]:
 
 ## 從格子 (x, y) 往下找到的第一個地表（實心或平台）的像素高度；沒有則為 INF。
 func floor_below(x: int, y: int) -> float:
+	var ramp := _ramp_below((x + 0.5) * tile_size, float(y * tile_size))
 	for yy in range(maxi(0, y), height):
 		var c := cell(x, yy)
 		if c == "#" or c == "=":
-			return _with_slope(x, float(yy * tile_size)) if c == "#" else float(yy * tile_size)
-	return INF
+			return minf(ramp, _with_slope(x, float(yy * tile_size)) if c == "#" else float(yy * tile_size))
+	return ramp
+
+
+## 世界 (x, y) 往下第一段懸空斜面的高度；沒有是 INF。
+func _ramp_below(x: float, y: float) -> float:
+	var best := INF
+	for ramp in ramps:
+		if x >= ramp.x and x <= ramp.z:
+			var at := lerpf(ramp.y, ramp.w, (x - ramp.x) / (ramp.z - ramp.x))
+			if at >= y:
+				best = minf(best, at)
+	return best
 
 
 func cell(x: int, y: int) -> String:
