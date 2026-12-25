@@ -220,7 +220,7 @@ def shop(c: Canvas, p: dict, rng: random.Random, cx, w: float, h: float, sill: f
 
 
 def window(c: Canvas, p: dict, rng: random.Random, cx, w: float, h: float, bottom, lit, inside: str = "curtain", bars: bool = False) -> None:
-    """House window: chamfered frame, 2 x 3 panes, deep sill; lit rooms show curtains and a blind, a hanging lamp or a box of plants."""
+    """House window: chamfered frame, 2 x 3 panes, deep sill; lit rooms show curtains and a blind or a hanging lamp."""
     u = c.u
     w, h = w * u, h * u
     x0, x1, y0, y1 = cx - w / 2, cx + w / 2, bottom - h, bottom
@@ -247,11 +247,6 @@ def window(c: Canvas, p: dict, rng: random.Random, cx, w: float, h: float, botto
             c.rect(cx - w * 0.16 - 0.2 * u, y0, cx - w * 0.16 + 0.2 * u, y0 + h * 0.17, mul(lit, 0.25), None, glow=g)  # a shade on a flex
             c.poly([(cx - w * 0.21, y0 + h * 0.17), (cx - w * 0.11, y0 + h * 0.17), (cx - w * 0.02, y0 + h * 0.27), (cx - w * 0.30, y0 + h * 0.27)], mul(lit, 0.25), None, glow=g)
             c.rect(cx - w * 0.25, y0 + h * 0.27, cx - w * 0.07, y0 + h * 0.295, lit, None, glow=lit + (255,))
-        elif inside == "plant" and lit is not None:
-            g = mul(lit, 0.26) + (235,)
-            c.rect(x0 + w * 0.28, y1 - 3.0 * u, x1 - w * 0.28, y1, mul(lit, 0.25), None, glow=g)  # a long low box of clipped greens along the sill
-            for i in range(6):
-                c.ellipse(x0 + w * (0.31 + 0.076 * i), y1 - (3.4 + 0.5 * (i % 2)) * u, 1.7 * u, 1.3 * u, mul(lit, 0.22), None, glow=g)
         for side in (-1, 1):  # curtains drawn back, three folds each
             ex = x0 if side < 0 else x1
             wide = w * (0.24 if lit is not None else 0.34)

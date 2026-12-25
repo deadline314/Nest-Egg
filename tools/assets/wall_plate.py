@@ -308,11 +308,13 @@ def carry(folder: Path, level: str, old: Path) -> int:
     source, before = straight(load(folder, f"{level}_wall.png")), straight(load(old, f"{level}_wall.png"))
     if source.shape != before.shape:
         raise SystemExit(f"{level} 的牆從 {before.shape} 變成 {source.shape}，不能沿用")
-    changed = np.abs(source.astype(np.int16) - before).max(2) > 6
+    kept = lit(json.loads((folder / f"{level}.json").read_text(encoding="utf-8")), source.shape[:2])  # 發光的地方本來就照新的牆，換了不用重畫
+    changed = (np.abs(source.astype(np.int16) - before).max(2) > 6) & ~kept
     changed = cv2.dilate(cv2.morphologyEx(changed.astype(np.uint8), cv2.MORPH_OPEN, np.ones((2, 2), np.uint8)), np.ones((25, 25), np.uint8)) > 0
     done = (np.asarray(Image.open(old / f"{level}_done.png")) > 0) & ~changed
     canvas = source.copy()
-    canvas[done, :3] = np.asarray(Image.open(old / f"{level}_painted.png").convert("RGBA"))[done, :3]
+    old_paint = done & ~kept
+    canvas[old_paint, :3] = np.asarray(Image.open(old / f"{level}_painted.png").convert("RGBA"))[old_paint, :3]
     Image.fromarray(canvas).save(folder / f"{level}_painted.png", compress_level=1)
     Image.fromarray((done * 255).astype(np.uint8)).save(folder / f"{level}_done.png")
     print(f"{level}: 變了 {changed.mean():.1%}，沿用 {done.mean():.1%}")

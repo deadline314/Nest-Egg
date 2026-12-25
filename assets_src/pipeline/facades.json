@@ -1905,7 +1905,7 @@
        "h": 30,
        "y": 12,
        "lit": 1,
-       "inside": "plant"
+       "inside": "blind"
       }
      ]
     },
@@ -2479,7 +2479,7 @@
        "w": 22,
        "h": 30,
        "y": 12,
-       "inside": "plant"
+       "inside": "blind"
       }
      ]
     },
