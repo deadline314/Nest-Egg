@@ -11,11 +11,13 @@ const MEALS := {
 
 
 func run() -> void:
+	var auto := Story.auto_skip
 	_test_dinner_on_stage()
 	for path: String in MEALS:
 		await _test_meal(path, MEALS[path][0], MEALS[path][1], MEALS[path][2])
 	await _test_esc_still_eats()
 	await _test_chapter3_supper()
+	Story.auto_skip = auto   # 不還原的話，後面的套件會真的播過場，把人鎖住
 	GameState.start_new_run(GameState.difficulties[1])
 
 
@@ -71,9 +73,13 @@ func _test_esc_still_eats() -> void:
 		return index >= 0 and old_k.talks[index].scene == DINNER
 	check(offered.call(), "Old K serves the dinner to anyone who missed it")
 	check(Story.play(&"ch1_b_dinner"), "Old K calls her to dinner")
-	for press in 2:   # 第一次略過叫她的兩句，第二次略過吃飯
+	for scene: StringName in [&"ch1_b_dinner", DINNER]:   # 先略過叫她的兩句，再略過吃飯；等到真的換場才按，機器慢時才不會兩次都按在第一場
+		for i in 240:
+			if Story._current_cinematic == scene:
+				break
+			await frames(1)
 		await frames(4)
-		check(Story.is_cinematic_active(), "there is still something to skip on press %d" % (press + 1))
+		check(Story._current_cinematic == scene, "%s is there to be skipped" % scene)
 		Story.skip_cinematic()
 	for i in 240:
 		if GameState.has_flag(&"ch1_dinner_done") and not Story.is_cinematic_active():

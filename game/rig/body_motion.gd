@@ -56,6 +56,11 @@ var _belly: Bone2D
 var _ribs: Bone2D
 var _upper_chest: Bone2D
 var _neck: Bone2D
+var _head: Bone2D
+var _head_rest := Vector2.ZERO
+var _skull := Vector2.ZERO  ## 頭骨接脖子的地方，從頭的骨頭量
+var _bow_free := 0.2
+var _bow_back := 0.5
 var _shoulders: Array[Bone2D] = []
 var _shoulder_rest: Array[Vector2] = []
 var _belly_rest := Vector2.ZERO
@@ -98,6 +103,12 @@ func setup(rig: CharacterRig) -> void:
 	_ribs = rig.bone(SoftBody.RIBS)
 	_upper_chest = rig.bone(SoftBody.UPPER_CHEST)
 	_neck = rig.bone(&"neck")
+	_head = rig.bone(&"head")
+	_head_rest = rig.rest(&"head")
+	var bow := SoftBody.tuning("bow", skin)
+	_bow_free = _number(bow, "free", 0.2)
+	_bow_back = clampf(_number(bow, "back", 0.5), 0.0, 1.0)
+	_skull = Vector2(0.0, -_number(bow, "skull", 0.18) * _size * SPINE_LENGTH)
 	_belly_rest = rig.rest(SoftBody.BELLY)
 	_ribs_rest = rig.rest(SoftBody.RIBS)
 	for bone_name in SoftBody.SHOULDERS:
@@ -153,6 +164,17 @@ func split_spine(pose: Dictionary, before: StringName, now: StringName, progress
 	for leg in LEGS:
 		if pose.has(leg):
 			pose[leg] = float(pose[leg]) - pelvis
+
+
+## 頭低得深的時候上背跟著彎，不是只有脖子往前伸：超過 free 的部分有 back 這麼多改由胸椎彎。臉和手臂的方向不變。
+func share_bow(pose: Dictionary) -> void:
+	var over := float(pose.get(&"neck", 0.0)) + float(pose.get(&"head", 0.0)) - _bow_free
+	if over <= 0.0:
+		return
+	var turn := over * _bow_back
+	pose[SoftBody.UPPER_CHEST] = float(pose.get(SoftBody.UPPER_CHEST, 0.0)) + turn
+	for bone_name: StringName in [&"head", SoftBody.ARMS[0], SoftBody.ARMS[1]]:
+		pose[bone_name] = float(pose.get(bone_name, 0.0)) - turn
 
 
 ## 把脊椎與頭頸夾在人的活動範圍裡；超出的部分交給下一節（腰彎到底換胸椎，胸椎到底換頸）。躺著的骨盆角度是整個人放平，不夾。
@@ -284,6 +306,9 @@ func apply(upper: float) -> void:
 	var extend := _extend * ribs + LOAD_LEAN * maxf(_load.x, _load.y)
 	_upper_chest.rotation = upper - extend
 	_neck.rotation += extend * _head_keep
+	# 低頭是繞著頭骨下緣點下去，不是繞著領口往前甩：下巴往胸口收，後頸露出來的長度不變
+	var nod := maxf(0.0, _neck.rotation + _head.rotation)
+	_head.position = _head_rest + (_skull - _skull.rotated(nod)).rotated(-_neck.rotation)
 
 
 ## 腹與胸廓只推動網格，不影響別的骨頭，一格寫一次就好。

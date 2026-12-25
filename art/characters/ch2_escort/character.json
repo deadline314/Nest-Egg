@@ -42,6 +42,7 @@
         47.0,
         192.0
       ],
+      "touched_up": true,
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "leg_upper": {

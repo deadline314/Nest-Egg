@@ -1,8 +1,8 @@
 """後門守衛（NE-682）：從矮桌的圖裡把辣椒瓶切出來拿在手上，桌上原本瓶子那一塊補成空的桌面；
-脫了安全帽的頭用押運手的頭，往下補一截脖子（原圖的脖子畫在身體上）。
+脫了安全帽的頭用押運手的頭；脖子另外一張，掛在身上不跟著頭轉（NE-702），下緣是工作服裡面的立領。
 執行：python art_src/props/noodle_guard/build.py"""
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[3]
 TABLE = ROOT / "art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__noodle_bowls_table.png"
@@ -44,19 +44,31 @@ ESCORT = ROOT / "art/characters/ch2_escort/parts"
 HEAD_SIZE = (153, 215)
 
 
-def head(name, skin, line):
-    """頭的下緣接一截脖子；skin、line 是脖子與描邊的顏色（法線圖用平的）。"""
+def neck(skin, line, cloth):
+    """脖子與立領；line 是（描邊、陰影、領子的描邊），法線圖用平的。"""
     big = Image.new("RGBA", (HEAD_SIZE[0] * 4, HEAD_SIZE[1] * 4))
     draw = ImageDraw.Draw(big)
-    neck = [(12, 100), (14, 132), (8, 160), (6, 212), (84, 212), (82, 168), (92, 140), (90, 100)]
-    draw.polygon([(x * 4, y * 4) for x, y in neck], fill=skin)
+    four = lambda points: [(x * 4, y * 4) for x, y in points]
+    back, front = [(32, 92), (24, 108), (18, 122), (14, 142), (9, 166), (4, 188)], [(92, 200), (87, 184), (90, 160), (96, 136)]
+    draw.polygon(four([*back, *front, (80, 92)]), fill=skin)
+    collar = [(1, 172), (14, 170), (46, 180), (78, 192), (97, 190), (100, 214), (-2, 214)]
     if line:
-        shade = [(40, 150), (92, 138), (82, 168), (84, 212), (60, 212), (58, 172)]
-        draw.polygon([(x * 4, y * 4) for x, y in shade], fill=line[1])
-        for side in (neck[:4], neck[4:]):
-            draw.line([(x * 4, y * 4) for x, y in side], fill=line[0], width=12, joint="curve")
-    out = big.resize(HEAD_SIZE, Image.LANCZOS)
+        draw.polygon(four([(58, 114), (96, 136), (90, 160), (87, 184), (92, 200), (65, 192), (61, 166), (56, 146), (55, 130)]), fill=line[1])
+        for side in (back, front):
+            draw.line(four(side), fill=line[0], width=12, joint="curve")
+    draw.polygon(four(collar), fill=cloth)
+    if line:
+        draw.line(four([(44, 192), (74, 204), (97, 202)]), fill=line[2], width=7, joint="curve")
+        draw.line(four([(1, 214), *collar[:5], (100, 214)]), fill=line[0], width=11, joint="curve")
+    return big.resize(HEAD_SIZE, Image.LANCZOS)
+
+
+def head(name):
+    """押運手的頭，髮際以下、下顎後面那塊脖子不要。"""
+    out = Image.new("RGBA", HEAD_SIZE)
     out.alpha_composite(Image.open(ESCORT / name).convert("RGBA"))
+    kept = mask([(0, 0), (153, 0), (153, 215), (104, 215), (100, 163), (82, 157), (75.5, 152.5), (70.5, 142), (64.5, 131), (60.5, 119), (58, 114.5), (52, 114.5), (47, 110.5), (41, 103), (37, 99), (28.5, 108.5), (21, 116.5), (14, 117), (0, 117)], HEAD_SIZE)
+    out.putalpha(ImageChops.multiply(out.getchannel("A"), kept))
     return out
 
 
@@ -64,5 +76,7 @@ if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     bottle.resize((50, 128), Image.LANCZOS).save(OUT / "chili.png")
     patch.save(OUT / "table_without_chili.png")
-    head("head.png", (201, 144, 109, 255), ((20, 14, 12, 255), (150, 92, 62, 255))).save(OUT / "bare_head.png")
-    head("head_n.png", (128, 128, 255, 255), None).save(OUT / "bare_head_n.png")
+    head("head.png").save(OUT / "bare_head.png")
+    head("head_n.png").save(OUT / "bare_head_n.png")
+    neck((201, 144, 109, 255), ((20, 14, 12, 255), (150, 92, 62, 255), (52, 58, 70, 255)), (74, 82, 97, 255)).save(OUT / "bare_neck.png")
+    neck((128, 128, 255, 255), None, (128, 128, 255, 255)).save(OUT / "bare_neck_n.png")

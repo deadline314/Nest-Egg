@@ -10,12 +10,14 @@ erase: the area goes. ink: a line in the colour of outlines, only where the part
 stays; with "around_ink": true the dark lines in it stay too. add: new area behind what is there, in the colour at `like`. match: the area shifts to the colour at `like` and keeps its folds and lines.
 close: gaps narrower than "width" inside the area are filled with the colours beside them (a crack between a neck and its collar).
 like is a place on the part, or a colour as [blue, green, red] when it has to come from another part.
+grow: the picture gets this many empty rows on top, as the first step (skin that goes on up under the hair); the places after it count from the new top.
 "soft": n lets the edge of any of them run out over about n pixels.
 
     D:/ComfyUI/.venv/Scripts/python.exe tools/assets/touch_up.py <character> ... [--root=<folder of characters>] | --test
 
 character.json notes "touched_up" on the texture, so running it again changes nothing; build_character.py runs it after every cut."""
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -72,10 +74,13 @@ def close_gaps(out: np.ndarray, area: np.ndarray, width: int) -> None:
 def repair(picture: np.ndarray, steps: list[dict]) -> np.ndarray:
     out = picture.astype(np.float32)
     for step in steps:
+        if "grow" in step:
+            out = np.pad(out, ((int(step["grow"]), 0), (0, 0), (0, 0)))
+            continue
         kind = next((k for k in ("erase", "ink", "paint", "add", "match", "close") if k in step), None)
         if kind is None:
-            raise SystemExit(f"touch_up: a step needs erase, ink, paint, add, match or close: {step}")
-        cover = drawn(picture.shape[:2], step[kind], float(step.get("width", 3)) if kind == "ink" else 0.0)
+            raise SystemExit(f"touch_up: a step needs grow, erase, ink, paint, add, match or close: {step}")
+        cover = drawn(out.shape[:2], step[kind], float(step.get("width", 3)) if kind == "ink" else 0.0)
         if "soft" in step:
             cover = cv2.GaussianBlur(cover, (0, 0), float(step["soft"]))
         if kind == "erase":
@@ -100,6 +105,16 @@ def repair(picture: np.ndarray, steps: list[dict]) -> np.ndarray:
     return np.clip(np.round(out), 0, 255).astype(np.uint8)
 
 
+def taller(text: str, name: str, rows: int) -> str:
+    """The texture entry with its height and pivot moved down by the rows added on top."""
+    start = re.search(rf'"{re.escape(name)}": \{{\s*"file"', text).start()
+    for key in ("size", "pivot"):
+        found = re.compile(rf'("{key}": \[\s*[-\d.]+,\s*)([-\d.]+)').search(text, start)
+        number = json.loads(found[2]) + rows
+        text = text[:found.start()] + found[1] + str(round(number, 2)) + text[found.end():]
+    return text
+
+
 def touch_up_character(folder: Path, wanted: dict) -> list[str]:
     path = folder / "character.json"
     text, done = path.read_text(encoding="utf-8"), []
@@ -112,6 +127,12 @@ def touch_up_character(folder: Path, wanted: dict) -> list[str]:
         file = folder / textures[name]["file"]
         write(file, repair(read(file), steps))
         text = marked(text, name, "touched_up")
+        grown = sum(int(step.get("grow", 0)) for step in steps)
+        if grown:
+            text = taller(text, name, grown)
+            for beside in (file.with_name(file.stem + "_n.png"), folder / textures[name].get("glow", "none")):  # same size as the picture they belong to
+                if beside.is_file():
+                    write(beside, np.pad(read(beside), ((grown, 0), (0, 0), (0, 0))))
         done.append(f"{folder.name}/{name}: {len(steps)} small repairs")
     if done:
         path.write_text(text, encoding="utf-8", newline="\n")
@@ -132,6 +153,10 @@ def test() -> None:
     split[10:30, 19:21, 3] = 0
     whole = repair(split, [{"close": [[0, 0], [40, 0], [40, 40], [0, 40]], "width": 5}])
     assert (whole[13:27, 10:30, 3] == 255).all() and not whole[:10, :, 3].any() and tuple(whole[20, 19, :3]) == (90, 120, 150)
+    grown = repair(part, [{"grow": 6}, {"add": [[10, 4], [30, 4], [30, 20], [10, 20]], "like": [20, 30]}])
+    assert grown.shape == (46, 40, 4) and tuple(grown[8, 20]) == (90, 120, 150, 255) and (grown[16:, 12:28] == part[10:, 12:28]).all()
+    entry = json.loads(taller('{"textures": {"a": {"file": "a.png", "size": [4, 5], "pivot": [1, 2]}, "b": {"file": "b.png", "size": [40, 40], "pivot": [3.5, 30.25]}}}', "b", 6))["textures"]
+    assert entry["b"]["size"] == [40, 46] and entry["b"]["pivot"] == [3.5, 36.25] and entry["a"]["size"] == [4, 5]
     assert 0 < faded[17, 25, 3] < 255 and faded[29, 25, 3] == 255
     assert lined[20, 25, 0] < 40
     assert out[15, 15, 3] == 0 and tuple(out[32, 20]) == (90, 120, 150, 255) and out[20, 25, 0] < 40 and tuple(out[25, 15]) == (90, 120, 150, 255)

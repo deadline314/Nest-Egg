@@ -29,11 +29,11 @@
       "file": "parts/torso.png",
       "size": [
         241,
-        334
+        368
       ],
       "pivot": [
         122.79,
-        306.17
+        340.17
       ],
       "touched_up": true,
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出",
@@ -49,6 +49,7 @@
         35.59,
         183.72
       ],
+      "touched_up": true,
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "leg_upper": {
@@ -153,6 +154,7 @@
         35.59,
         183.72
       ],
+      "touched_up": true,
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "head_closed": {
@@ -165,6 +167,7 @@
         35.59,
         183.72
       ],
+      "touched_up": true,
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     }
   },

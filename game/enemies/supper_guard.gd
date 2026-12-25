@@ -14,8 +14,13 @@ const TABLE_PATCHES := {
 }
 const TABLE_WIDTH := 1370.0
 const HEAD_ART := "res://art/props/noodle_guard/bare_head.png"
-const HEAD_PIVOT := Vector2(47, 196)
+## 脖子掛在身上，不跟著頭轉：頭繞著頭骨下緣點下去，低頭時脖子才不會變長。
+const NECK_ART := "res://art/props/noodle_guard/bare_neck.png"
+const NECK_PIVOT := Vector2(47, 196)
+const SKULL := Vector2(56, 130)
 const HEAD_SCALE := 0.046
+## 頭骨下緣離領口的骨頭多遠。
+const SKULL_AT := Vector2(0.5, -2.3)
 const HELMET_ART := "res://art/characters/sweeper/parts/head.png"
 ## 桌子圖左上角算起：對面凳子的座面、自己那碗麵放著的時候。
 const HELMET_AT := Vector2(35.0, 13.2)
@@ -33,7 +38,7 @@ const RISE_SOUNDS := {&"guard_bowl_down": 0.15, &"guard_stool_back": 0.3, &"guar
 const BOTTLE := Vector2(0.21, 0.8)
 ## 碗放在桌上的那一段（佔動作的比例）；這時候近側的手去拿瓶子。
 const BOWL_DOWN := Vector2(0.12, 0.88)
-const MOUTH_AT := Vector2(4.9, -3.9)
+const MOUTH_AT := Vector2(82, 1)   # 頭的圖上，從頭骨下緣量
 const HEARS := 260.0
 const SEES := 100.0
 const BUMP := 15.0
@@ -75,6 +80,7 @@ var _bowl: Texture2D
 var _missing := &""        ## 桌上現在少了什麼（TABLE_PATCHES）
 var _setting: Node2D       ## 碗、筷子、麵、瓶子和壓在上面的手指；畫在兩隻手前面
 var _own_hands := {}       ## 換掉之前的手：骨頭 → [圖, offset, scale]
+var _head: Sprite2D
 
 
 func _setup_states() -> void:
@@ -116,10 +122,16 @@ func _bare_head() -> void:
 	if head == null:
 		return
 	head.texture = LitTextures.load_texture(HEAD_ART)
-	head.offset = -HEAD_PIVOT
+	head.offset = -SKULL
 	head.scale = Vector2.ONE * HEAD_SCALE
 	for glow in head.get_children():
 		(glow as CanvasItem).hide()
+	_head = head
+	var neck := head.duplicate() as Sprite2D
+	neck.texture = LitTextures.load_texture(NECK_ART)
+	neck.offset = -NECK_PIVOT
+	neck.z_index = head.z_index - 1
+	rig.bone(&"neck").add_child(neck)
 	_rig_input.ready_profile = BARE_FACED   # 沒有面罩：要出手的光亮在槍上，不在臉上
 	if _table.has_node(^"SupperHelmet"):
 		return
@@ -321,7 +333,7 @@ func _sticks() -> Array[PackedVector2Array]:
 	var raised := smoothstep(0.17, 0.36, bite) * (1.0 - 0.75 * smoothstep(0.62, 0.8, bite) - 0.25 * smoothstep(0.88, 1.0, bite))
 	var grip := _on_hand(&"hand_back", HELD)
 	var food := _bowl_at() + Vector2(0.2 * facing, 0.1)
-	var goal := food.lerp(to_local(rig.bone(&"head").to_global(MOUTH_AT)), raised) - grip
+	var goal := food.lerp(to_local(_head.to_global(MOUTH_AT)), raised) - grip
 	var way := goal.normalized()
 	var clear := 0.0   # 筷子移開、不再對著碗或嘴
 	if fsm.is_in(&"chili"):
@@ -401,5 +413,7 @@ func _draw_noodles(on: CanvasItem, bowl: Vector2) -> void:
 
 func redraw_look() -> void:
 	super.redraw_look()
+	if is_instance_valid(_head):
+		_head.position = SKULL_AT.rotated(-rig.bone(&"head").rotation)
 	if _setting != null:
 		_setting.queue_redraw()

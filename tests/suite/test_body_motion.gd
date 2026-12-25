@@ -15,6 +15,7 @@ func run() -> void:
 	_test_feet_and_hands()
 	_test_own_manners()
 	_test_bending()
+	_test_bowed_head()
 	_test_near_hands()
 	_test_close_talk()
 	_test_turning()
@@ -194,6 +195,27 @@ func _test_bending() -> void:
 		var mass := BodyMass.center(points).x
 		check(mass > support.x and mass < support.y, "%s keeps the weight over the feet while bending (%.1f in %.1f~%.1f)" % [skin, mass, support.x, support.y])
 		rig.free()
+
+
+## 低頭（NE-702）：頭繞著頭骨下緣點，這一點離領口的距離和站直時一樣；上背一起彎，頭的方向仍是姿勢寫的那樣。
+func _test_bowed_head() -> void:
+	var motion := BodyMotion.new()
+	for skin in ["vig", "janus", "old_k"]:
+		var rig := _rig(skin)
+		var length := (rig.rest(SoftBody.UPPER_CHEST) + rig.rest(&"neck")).length()
+		var skull := Vector2(0.0, -float(SoftBody.tuning("bow", skin)["skull"]) * length)
+		for posture: StringName in [&"read", &"rest", &"slump"]:
+			_run(rig, _input(posture), 2.0)
+			var head := rig.bone(&"head")
+			var from_collar := rig.bone(&"neck").position + (head.position + skull.rotated(head.rotation)).rotated(rig.bone(&"neck").rotation)
+			var straight := rig.rest(&"neck") + rig.rest(&"head").rotated(rig.bone(&"neck").rotation) + skull
+			check(head.rotation > 0.1 and from_collar.distance_to(straight) < 0.3, "%s %s: the neck is as long as when standing (%.2f off)" % [skin, posture, from_collar.distance_to(straight)])
+		motion.setup(rig)
+		rig.free()
+		var pose := {&"neck": 0.2, &"head": 0.6, &"arm_front_upper": 0.3}
+		motion.share_bow(pose)
+		var back := float(pose.get(SoftBody.UPPER_CHEST, 0.0))
+		check(back > 0.2 and is_equal_approx(back + float(pose[&"neck"]) + float(pose[&"head"]), 0.8) and is_equal_approx(back + float(pose[&"arm_front_upper"]), 0.3), "%s: the upper back takes its share of a deep bow (%.2f)" % [skin, back])
 
 
 ## 踩平的腳相對身體等速往後＝對地面不滑；一步首尾相接。

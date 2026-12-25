@@ -285,6 +285,8 @@ func _body_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -> 
 	if _body != null:
 		pose[&"_hip_x"] = float(pose.get(&"_hip_x", 0.0)) + _balance_x
 		_body.split_spine(pose, _pose_before, _pose_now, posture_progress())
+		if _lie_w <= 0.0:
+			_body.share_bow(pose)
 		_body.limit_spine(pose, _lie_w > 0.0)
 		# 腳用 IK 踩滿的時候，落腳那一步會照新的骨盆高度整副重套，這之前沒有人讀位置：先不套
 		_skip_apply = _lie_w <= 0.0 and _feet_weight >= 1.0 and not _feet_to.is_empty()

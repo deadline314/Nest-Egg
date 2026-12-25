@@ -1,5 +1,5 @@
 {
-  "description": "連續身體的共用資料（NE-585，SoftBody 與 BodyMotion 讀取）。只在 NPC 動畫器（過場演員、關卡裡的人物）使用，主角與敵人的戰鬥骨架不變。角度是弧度（正＝往前彎），時間是秒，比例相對於各自註明的長度，不同身高的骨架共用。角色自己的差異寫在 art/motion/<角色>.json 的 npc.body，鍵和這裡一樣，逐項蓋過。skeleton：upper_chest＝胸椎關節在腰到頸根之間的位置；lumbar_zone／thoracic_zone＝腰、胸椎彎曲分布的半長（腰到頸根的比例）；shoulder_reach／shoulder_weight＝肩膀帶動衣料的半徑（同一比例）與最大權重；far_shoulder＝遠側肩膀往前多少（同一比例），遠側的袖子才不會從背後露出來；belly／ribs＝腹部與胸廓鼓起區的中心（相對腰關節、胸椎關節）、半徑、最大權重；grid＝網格一格多大（骨架像素）。skirts：哪些零件當成裙襬（coat＝前緣跟大腿、後緣垂下；apron＝整片在大腿前面）。spine：前彎角度分給骨盆、腰椎、胸椎的比例，小角度用 small、大角度用 large，from~to 之間過渡；posture 替個別姿勢指定 large。limits：各關節活動範圍 [最小, 最大]。breath：belly／ribs／shoulder＝吸滿時的位移（骨架像素 [前, 上負下正]），extend＝胸椎後仰，head_keep＝頭抵掉多少；styles 是每分鐘次數 rate、深度 depth、三處各佔多少、inhale＝吸氣佔一次的比例、pause＝呼完停多久；auto 依姿勢與表情挑，過場 actor 步驟的 breath 可以指定；exert＝跑過之後喘多久。balance：重心配平的比例、每秒趨近速度與上限（大腿長的比例）。walk：步長、踩地比例、腳跟著地與蹬地角度。hands：坐、蹲時手放在大腿或膝上的哪裡（at＝大腿上的位置，0 髖、1 膝；up＝離大腿中線多高，大腿長的比例）；角色可以另外寫 stand＝站著時手放在自己身上的哪裡（height 從骨盆往脖子、out 往前，負的是背後，上身長度的比例）。角色的 feet.sit＝坐著時前腳與後腳的前後位置（大腿長的比例）。",
+  "description": "連續身體的共用資料（NE-585，SoftBody 與 BodyMotion 讀取）。只在 NPC 動畫器（過場演員、關卡裡的人物）使用，主角與敵人的戰鬥骨架不變。角度是弧度（正＝往前彎），時間是秒，比例相對於各自註明的長度，不同身高的骨架共用。角色自己的差異寫在 art/motion/<角色>.json 的 npc.body，鍵和這裡一樣，逐項蓋過。skeleton：upper_chest＝胸椎關節在腰到頸根之間的位置；lumbar_zone／thoracic_zone＝腰、胸椎彎曲分布的半長（腰到頸根的比例）；shoulder_reach／shoulder_weight＝肩膀帶動衣料的半徑（同一比例）與最大權重；far_shoulder＝遠側肩膀往前多少（同一比例），遠側的袖子才不會從背後露出來；belly／ribs＝腹部與胸廓鼓起區的中心（相對腰關節、胸椎關節）、半徑、最大權重；grid＝網格一格多大（骨架像素）。skirts：哪些零件當成裙襬（coat＝前緣跟大腿、後緣垂下；apron＝整片在大腿前面）。spine：前彎角度分給骨盆、腰椎、胸椎的比例，小角度用 small、大角度用 large，from~to 之間過渡；posture 替個別姿勢指定 large。limits：各關節活動範圍 [最小, 最大]。bow：低頭超過 free 弧度的部分，有 back 這麼多改由上背彎；skull＝頭骨下緣離領口多高（腰到頸根的比例），頭繞著它點。breath：belly／ribs／shoulder＝吸滿時的位移（骨架像素 [前, 上負下正]），extend＝胸椎後仰，head_keep＝頭抵掉多少；styles 是每分鐘次數 rate、深度 depth、三處各佔多少、inhale＝吸氣佔一次的比例、pause＝呼完停多久；auto 依姿勢與表情挑，過場 actor 步驟的 breath 可以指定；exert＝跑過之後喘多久。balance：重心配平的比例、每秒趨近速度與上限（大腿長的比例）。walk：步長、踩地比例、腳跟著地與蹬地角度。hands：坐、蹲時手放在大腿或膝上的哪裡（at＝大腿上的位置，0 髖、1 膝；up＝離大腿中線多高，大腿長的比例）；角色可以另外寫 stand＝站著時手放在自己身上的哪裡（height 從骨盆往脖子、out 往前，負的是背後，上身長度的比例）。角色的 feet.sit＝坐著時前腳與後腳的前後位置（大腿長的比例）。",
   "skeleton": {
     "upper_chest": 0.45, "lumbar_zone": 0.33, "thoracic_zone": 0.3,
     "shoulder_reach": 0.42, "shoulder_weight": 0.7,
@@ -45,6 +45,7 @@
     "kneel_both": {"front": {"at": 0.5, "up": 0.24}, "back": {"at": 0.62, "up": 0.24}}
   },
   "arms": {"wrist": 50, "fist": 18, "elbow": 30, "lean_back": 11},
+  "bow": {"free": 0.2, "back": 0.5, "skull": 0.18},
   "limits": {
     "hip": [-0.5, 1.3], "chest": [-0.35, 0.65], "upper_chest": [-0.3, 0.5], "neck": [-0.5, 0.6], "head": [-0.5, 0.8]
   }
