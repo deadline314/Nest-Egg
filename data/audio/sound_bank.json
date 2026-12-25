@@ -4269,7 +4269,7 @@
     "res://audio/sfx/yong_page_pick_03.ogg"
    ],
    "pack": "oga_sound-effects-pack",
-   "volume_db": -6.2,
+   "volume_db": -4.2,
    "note": "NE-650：從木地板上撿起一張紙：指頭刮到紙邊，紙離開地面"
   },
   "yong_page_fold": {
@@ -4279,7 +4279,7 @@
     "res://audio/sfx/yong_page_fold_03.ogg"
    ],
    "pack": "oga_sound-effects-pack",
-   "volume_db": -9.1,
+   "volume_db": -6.1,
    "note": "NE-650：把紙對摺一次：紙彎過去，指頭壓過摺痕"
   },
   "yong_page_keep": {
@@ -4293,7 +4293,7 @@
     "ia_red-library-foley-props-2",
     "oga_sound-effects-pack"
    ],
-   "volume_db": -9.0,
+   "volume_db": -7.0,
    "note": "NE-650：摺好的紙塞進胸口：紙滑進布裡，手在衣服上按一下"
   },
   "yong_cord_drag": {
@@ -4415,7 +4415,7 @@
     "oga_sfx-plug-in-plug-out",
     "oga_sound-effects-pack"
    ],
-   "volume_db": -7.2,
+   "volume_db": -2.2,
    "note": "NE-651：線從他背上鬆開：接頭拔出來喀一聲，軟的外皮滑過衣服"
   },
   "yong_cord_land": {
@@ -4441,7 +4441,7 @@
     "res://audio/sfx/yong_glass_wipe_04.ogg"
    ],
    "pack": "ia_red-library-foley-props-2",
-   "volume_db": -14.2,
+   "volume_db": -8.2,
    "note": "NE-651：手掌貼著玻璃慢慢擦掉灰，一劃一次，約 0.45 秒"
   },
   "yong_cell_out": {
