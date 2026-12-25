@@ -473,6 +473,8 @@ func notify_fired(look: Dictionary) -> void:
 	_input.recoil_rise = float(look.get("rise", 0.0))
 	_input.recoil_strain = float(look.get("strain", 0.0))
 	_heat.add(float(look.get("heat", 0.0)))
+	if _weapon_mechanism != null:
+		_weapon_mechanism.fired()
 
 
 func notify_jump() -> void:
@@ -841,6 +843,7 @@ func _physics_process(delta: float) -> void:
 	var aim := player.aim_dir
 	var progress := player.loadout.reload_progress()
 	var charging := 0.0
+	var locked_back := 0.0
 	if player.is_reloading() or Input.is_action_pressed(&"shoot"):
 		_check_left = 0.0
 	if player.is_reloading():
@@ -857,6 +860,7 @@ func _physics_process(delta: float) -> void:
 		charging = progress
 		var round_in := player.charged.loads_round()
 		if not round_in:
+			locked_back = progress
 			progress = 0.0
 			charging = 0.0
 		aim = aim.rotated(player.facing * CHARGE_DIP * smoothstep(0.02, 0.2, progress) * (1.0 - smoothstep(0.82, 0.99, progress)))
@@ -892,6 +896,7 @@ func _physics_process(delta: float) -> void:
 				part.reset_physics_interpolation()
 	if _weapon_mechanism != null:
 		_weapon_mechanism.update_reload(0.0 if _input.dead else progress)
+		_weapon_mechanism.hold(locked_back)
 		_weapon_mechanism.show_round(0.0 if _input.dead else charging, player.charged.round_tint())
 	_melee_held.update(delta, melee_path, _input.melee_path_w, _input.melee_ready.z)
 	_record_edge()

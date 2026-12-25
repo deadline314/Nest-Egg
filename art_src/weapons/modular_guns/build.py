@@ -82,6 +82,20 @@ def lamp_only(pixels, lamp):
     return inside * np.clip((chroma - 0.25) * 3, 0, 1)
 
 
+def take_out(part, shown, slide, box, scale):
+    """把會來回動的那塊（頭和簧）切成另一張，原本的地方留空或塗成洞裡的暗色。split 是頭和簧的分界。"""
+    x, y, w, h = box
+    moving = shown[y:y + h, x:x + w].copy()
+    moving[..., :3] = moving[..., :3].clip(0, 1) ** (1 / slide.get("shine", 1.0))  # 洞裡的鐵縮小後太暗，看不出在動
+    save(moving, PARTS / f"{part}_slide.png")
+    rest = shown.copy()
+    rest[y:y + h, x:x + w] = 0 if slide["behind"] is None else np.append(np.array(slide["behind"], dtype=np.float32) / 255, 1)
+    entry = {"file": f"parts/{part}_slide.png", "at": [x, y], "split": round(slide["split"] * scale + PAD) - x, "travel": round(slide["travel"] * scale, 1), "time": slide["time"]}
+    if slide.get("locks"):
+        entry["locks"] = True
+    return rest, entry
+
+
 def build(name, gun, weapons):
     base = load(gun["source"])
     scale = gun["width"] / base.shape[1]
@@ -130,12 +144,17 @@ def build(name, gun, weapons):
         box = rect(data["region"])
         shown = small(with_part)
         box[2], box[3] = min(box[2], shown.shape[1] - box[0]), min(box[3], shown.shape[0] - box[1])
+        slide = None
+        if "slide" in data:
+            shown, slide = take_out(part, shown, data["slide"], rect(data["slide"]["rect"]), scale)
         picture = image(shown)
         normal = maps_for_firearm(picture)
         cut = (box[0], box[1], box[0] + box[2], box[1] + box[3])
         picture.crop(cut).save(PARTS / f"{part}.png", optimize=True)
         normal.crop(cut).save(PARTS / f"{part}_n.png", optimize=True)
         entry["parts"][part] = {"file": f"parts/{part}.png", "at": box[:2]}
+        if slide:
+            entry["parts"][part]["slide"] = slide
         if "muzzle" in data:
             entry["parts"][part]["muzzle"] = point(data["muzzle"])
         if data.get("over"):  # 疊上去，不整塊蓋掉：旁邊有別的零件伸過來

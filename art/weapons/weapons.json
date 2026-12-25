@@ -127,7 +127,17 @@
           "at": [
             1,
             1
-          ]
+          ],
+          "slide": {
+            "file": "parts/spread_recoil_slide.png",
+            "at": [
+              1,
+              5
+            ],
+            "split": 13,
+            "travel": 10.2,
+            "time": 0.28
+          }
         },
         "spread_sawn": {
           "file": "parts/spread_sawn.png",
@@ -135,6 +145,24 @@
             1,
             1
           ]
+        },
+        "spread_dump": {
+          "file": "parts/spread_dump.png",
+          "at": [
+            67,
+            4
+          ],
+          "slide": {
+            "file": "parts/spread_dump_slide.png",
+            "at": [
+              73,
+              6
+            ],
+            "split": 10,
+            "travel": -6.0,
+            "time": 0.11,
+            "locks": true
+          }
         }
       }
     },

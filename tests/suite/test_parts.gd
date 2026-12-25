@@ -314,6 +314,7 @@ func _test_burning() -> void:
 	await _test_shock()
 	await _test_tricks()
 	await _test_gun_art()
+	await _test_moving_parts()
 	await end_level(_level)
 	Enemy.activation_culling_enabled = culling
 
@@ -399,6 +400,50 @@ func _test_gun_art() -> void:
 	player.loadout.select(player.loadout.equip(load("res://data/weapons/rifle.tres") as WeaponData))
 	await physics_frames(2)
 	check(not gun._has_pump() and gun._parts[0].visible, "換成別把槍，照原本的零件畫")
+
+
+## 會動的零件：反衝托的簧開槍時壓縮再彈回，連放機蓄力時槍機卡在後面、放開後把彈匣打完。
+func _test_moving_parts() -> void:
+	Progression.reset_run()
+	var player := _level.player
+	player.loadout.select(player.loadout.equip(load(SHOTGUN) as WeaponData))
+	for id: StringName in [&"spread_recoil", &"spread_dump", &"spread_dragon"]:
+		PartShop.grant(id)
+	PartShop.fit(&"spread", &"stock", &"spread_recoil")
+	await physics_frames(3)
+	var gun := player._visual._weapon_mechanism
+	check(gun._slides.size() == 1 and is_zero_approx(gun._slides[0].pressed()), "裝上反衝托，簧平常是鬆的")
+	var spring := gun._slides[0]
+	spring.fired()
+	spring.tick(spring._time * spring.PEAK, Color.WHITE)
+	check(is_equal_approx(spring._block.position.x, spring._travel) and spring._spring.scale.x < 0.7, "開槍時膠墊頂著、簧壓短（%.2f）" % spring._spring.scale.x)
+	check(is_equal_approx(spring._spring.position.x + spring._spring.scale.x * spring._spring.region_rect.size.x, spring._width), "簧還接在槍身上")
+	spring.tick(spring._time, Color.WHITE)
+	check(is_zero_approx(spring._block.position.x) and is_equal_approx(spring._spring.scale.x, 1.0), "彈回原位")
+	PartShop.fit(&"spread", &"action", &"spread_dump")
+	PartShop.fit(&"spread", &"muzzle", &"spread_dragon")
+	await physics_frames(3)
+	check(gun._slides.size() == 2, "兩個會動的零件可以一起裝")
+	var weapon := player.loadout.active_weapon()
+	check(weapon.charged.shot.projectile.gunfire == weapon.projectile.gunfire and weapon.charged.shot.projectile.status != null, "連放也噴龍息口的火")
+	var slot := player.loadout.active_slot
+	player.loadout.set_ammo(slot, 6, 24)
+	player.teleport_to(Vector2(400.0, FLOOR))
+	player._fire_cooldown_left = 0.0
+	PadInput.press(&"shoot")
+	await physics_frames(60)
+	check(player.charged.is_ready() and player.loadout.mag_in(slot) == 5, "蓄好了")
+	check(gun._slides[0]._held == 1.0 or gun._slides[1]._held == 1.0, "蓄力時槍機卡在後面")
+	var from := player.global_position.x
+	PadInput.release(&"shoot")
+	await physics_frames(50)
+	check(player.loadout.mag_in(slot) == 0 or player.is_reloading(), "放開後全部打完（剩 %d 發）" % player.loadout.mag_in(slot))
+	var slid := absf(player.global_position.x - from)
+	check(slid > 12.0 and slid < 90.0, "後座把人往後頂（%.0f 像素）" % slid)
+	for part_slot in PartData.GUN_SLOTS:
+		PartShop.fit(&"spread", part_slot, &"")
+	await physics_frames(3)
+	check(gun._slides.is_empty(), "拆下來就沒有會動的那幾塊")
 
 
 func _test_tricks() -> void:

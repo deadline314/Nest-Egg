@@ -80,6 +80,7 @@ func _enter(before := Callable()) -> void:
 	for i in 600:
 		if not get_tree().paused: break
 		await get_tree().process_frame
+	for act: Node in find_children("*", "StreetAct", true, false): act.queue_free()  # 人清掉了，街上的戲也不演
 	for actor in get_tree().get_nodes_in_group(NpcActor.GROUP): actor.queue_free()
 	for prompt: Node in find_children("*", "WorldPrompt", true, false): prompt.queue_free()
 	await clear_enemies()

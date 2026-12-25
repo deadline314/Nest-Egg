@@ -1,0 +1,92 @@
+[gd_resource type="Resource" script_class="PartData" load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/part_data.gd" id="1_part"]
+[ext_resource type="Script" path="res://data/scripts/part_level_data.gd" id="2_level"]
+[ext_resource type="Script" path="res://data/scripts/weapon_data.gd" id="3_weapon"]
+[ext_resource type="Script" path="res://data/scripts/charged_shot_data.gd" id="4_charged"]
+[ext_resource type="Resource" path="res://data/projectiles/spread_pellet.tres" id="5_pellet"]
+
+[sub_resource type="Resource" id="shot"]
+script = ExtResource("3_weapon")
+id = &"spread_dump_shot"
+projectile = ExtResource("5_pellet")
+display_name = "連放"
+color = Color(1.0, 0.7, 0.3, 1.0)
+fire_interval = 0.12
+pellets = 5
+spread_degrees = 30.0
+random_spread_degrees = 4.0
+fire_sound = &"shot_spread"
+screen_shake = 1.2
+screen_shake_time = 0.1
+camera_kick = 3.0
+recoil = 100.0
+muzzle_flare_size = 27.0
+muzzle_spark_count = 4
+muzzle_light_radius = 80.0
+muzzle_light_energy = 1.4
+ejects_casing = true
+visual_id = "shotgun"
+ammo_icon = &"shell"
+
+[sub_resource type="Resource" id="loose"]
+script = ExtResource("4_charged")
+shot = SubResource("shot")
+hold_time = 0.45
+move_scale = 0.8
+loads_round = false
+dump = true
+dump_interval = 0.12
+dump_spread = 6.0
+
+[sub_resource type="Resource" id="tight"]
+script = ExtResource("4_charged")
+shot = SubResource("shot")
+hold_time = 0.45
+move_scale = 0.8
+loads_round = false
+dump = true
+dump_interval = 0.12
+dump_spread = 3.0
+
+[sub_resource type="Resource" id="level_1"]
+script = ExtResource("2_level")
+credits = 190
+note = "越後面的子彈散得越開。"
+localized_notes = Dictionary[String, String]({"en": "Each shell spreads wider than the last.", "ja": "後の弾ほど、広く散る。"})
+stats = Dictionary[StringName, float]({&"dump_push": 130.0})
+charged = SubResource("loose")
+
+[sub_resource type="Resource" id="level_2"]
+script = ExtResource("2_level")
+credits = 130
+scrap = 5
+note = "後面的子彈散得比較少。"
+localized_notes = Dictionary[String, String]({"en": "Later shells spread less.", "ja": "後の弾の散り方が小さくなる。"})
+stats = Dictionary[StringName, float]({&"dump_push": 130.0})
+charged = SubResource("tight")
+
+[sub_resource type="Resource" id="level_3"]
+script = ExtResource("2_level")
+credits = 210
+scrap = 8
+note = "換彈快一成。"
+localized_notes = Dictionary[String, String]({"en": "Reloads 10% faster.", "ja": "リロードが1割速い。"})
+stats = Dictionary[StringName, float]({&"dump_push": 130.0, &"reload": -0.1})
+charged = SubResource("tight")
+
+[resource]
+script = ExtResource("1_part")
+id = &"spread_dump"
+owner = &"spread"
+slot = &"action"
+order = 20
+display_name = "連放機"
+localized_names = Dictionary[String, String]({"en": "Empty the Tube", "ja": "撃ち切り機関部"})
+good = "按住再放開，剩下的子彈一次打完。"
+localized_goods = Dictionary[String, String]({"en": "Hold and release to fire every shell left.", "ja": "長押しして放すと、残りの弾を全部撃つ。"})
+bad = "打完要從第一發重新裝。"
+localized_bads = Dictionary[String, String]({"en": "You then reload from the first shell.", "ja": "そのあと、1発目から込め直す。"})
+school = &"brawl"
+rarity = 1
+levels = Array[ExtResource("2_level")]([SubResource("level_1"), SubResource("level_2"), SubResource("level_3")])

@@ -11,9 +11,9 @@ const META_TRAITS := &"tuning_traits"
 ## 零件能改的數字（PartLevelData.stats）。比例是 0.1＝多一成。
 const STATS: Array[StringName] = [&"damage", &"fire_rate", &"pellets", &"magazine", &"reload", &"spread", &"range", &"wear"]
 ## 零件給的本事（也寫在 PartLevelData.stats），用到的地方自己問 trait_of：
-## air_push 空中開槍把自己往後推多快、air_kicks 落地前幾次、air_brake 往下開槍先止住掉落、ground_push 站著被推多快、back_blast 推開背後的人；
+## air_push 空中開槍把自己往後推多快、air_kicks 落地前幾次、air_brake 往下開槍先止住掉落、ground_push 站著被推多快、dump_push 連放時站著每一發被推多快、back_blast 推開背後的人；
 ## quick_draw 換到這把不用等上一把、dash_reload 滑步不中斷換彈、shell_reload 換彈中斷時已經裝進去的算數、charge_walk 蓄力時走路不變慢。
-const TRAITS: Array[StringName] = [&"air_push", &"air_kicks", &"air_brake", &"ground_push", &"back_blast", &"quick_draw", &"dash_reload", &"shell_reload", &"charge_walk"]
+const TRAITS: Array[StringName] = [&"air_push", &"air_kicks", &"air_brake", &"ground_push", &"dump_push", &"back_blast", &"quick_draw", &"dash_reload", &"shell_reload", &"charge_walk"]
 const MAX_DAMAGE := 0.35  # 彈丸數也算在裡面
 const MAX_FIRE_RATE := 0.2
 
@@ -74,7 +74,7 @@ static func _add_parts(tuned: WeaponData, parts: Array[PartLevelData]) -> void:
 			tuned.charged.move_scale = 1.0
 		var heavy: Dictionary[StringName, float] = sum.duplicate()
 		heavy[&"pellets"] = 0.0  # 重招自己決定打幾顆
-		_change_shot(tuned.charged.shot, heavy, status, &"")
+		_change_shot(tuned.charged.shot, heavy, status, gunfire if tuned.charged.dump else &"")  # 連放打的是平常的子彈，槍口的樣子照零件
 
 
 static func _change_shot(weapon: WeaponData, sum: Dictionary[StringName, float], status: HitStatusData, gunfire: StringName) -> void:

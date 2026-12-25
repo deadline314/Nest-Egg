@@ -18,8 +18,9 @@
         "spread_choke": {"source": "shotgun_choke.webp", "region": [1725, 0, 475, 262], "muzzle": [2140, 88]},
         "spread_fork": {"source": "shotgun_fork.webp", "region": [1725, 0, 475, 262], "muzzle": [2066, 101], "hot": [1872, 45, 200, 110], "sparks": [1890, 72, 160, 58]},
         "spread_long_tube": {"source": "shotgun_long_tube.webp", "region": [1880, 158, 140, 122], "over": true},
-        "spread_recoil": {"source": "shotgun_spring.webp", "region": [0, 0, 440, 500]},
-        "spread_sawn": {"source": "shotgun_sawn.webp", "region": [0, 0, 440, 500]}
+        "spread_recoil": {"source": "shotgun_spring.webp", "region": [0, 0, 440, 500], "slide": {"rect": [0, 44, 346, 356], "split": 133, "travel": 105, "time": 0.28, "behind": null}},
+        "spread_sawn": {"source": "shotgun_sawn.webp", "region": [0, 0, 440, 500]},
+        "spread_dump": {"source": "shotgun_dump.webp", "region": [690, 34, 196, 144], "slide": {"rect": [748, 56, 116, 82], "split": 845, "travel": -62, "time": 0.11, "behind": [16, 15, 15], "locks": true, "shine": 1.7}}
       }
     }
   }

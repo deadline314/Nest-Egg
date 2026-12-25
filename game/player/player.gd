@@ -923,6 +923,8 @@ func _kick_back(weapon: WeaponData, held: WeaponData, direction: Vector2) -> voi
 	var highest := -INF
 	if is_on_floor():
 		push = maxf(push, WeaponTuning.trait_of(held, &"ground_push"))
+		if charged.is_dumping():
+			push = maxf(push, WeaponTuning.trait_of(held, &"dump_push"))
 	elif kicks > 0:
 		highest = minf(velocity.y, -SPRING_LIFT if _air_kicks == 0 else 0.0)
 		if _air_kicks < kicks:

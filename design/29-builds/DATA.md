@@ -60,6 +60,7 @@ levels:
 | 名字 | 意思 |
 |---|---|
 | `air_push`、`air_kicks` | 空中開槍把自己往後推多快、落地前幾次 |
+| `dump_push` | 連放時站著每一發被推多快 |
 | `air_brake` | 往下開槍先止住掉落 |
 | `ground_push`、`back_blast` | 站著開槍退多快、把背後的人推多快 |
 | `quick_draw` | 換到這把不用等上一把的間隔；自己上一發的間隔照算 |
@@ -131,8 +132,8 @@ levels:
 能換零件的槍都從一張高解析的側面圖做出來，手上、選單、地上、武器欄用的是同一把。
 
 - 原圖放 `art_src/weapons/modular_guns/source/`，座標寫在同資料夾的 `guns.json`（都是原圖像素）：前手握把 `grip`、護木 `foregrip`、槍口 `muzzle`、彈孔 `port`、燈 `lamp`、會滑動的護木 `pump`；`round` 是手上那顆重彈畫多長（世界像素）。
-- 零件寫在 `parts`，名字就是零件 id：和原圖對齊的圖、換掉哪一塊 `region`；會改變長度的寫新的 `muzzle`，子彈和火光就從那裡出來。`hot` 是開槍後發紅的那一段，`sparks` 是電在上下兩緣之間跳的那一段，沒有就不寫。會和別的零件碰在一起的加 `"over": true`（疊上去，不整塊蓋掉）。
+- 零件寫在 `parts`，名字就是零件 id：和原圖對齊的圖、換掉哪一塊 `region`；會改變長度的寫新的 `muzzle`，子彈和火光就從那裡出來。`hot` 是開槍後發紅的那一段，`sparks` 是電在上下兩緣之間跳的那一段，沒有就不寫。會和別的零件碰在一起的加 `"over": true`（疊上去，不整塊蓋掉）。會來回動的一塊加 `slide`：切哪一塊 `rect`、頭和簧的分界 `split`、走多遠 `travel`（往前是正的）、多久 `time`；`behind` 是移開後露出的顏色，露出背景就寫 null；`locks` 是蓄力時卡在後面，`shine` 把洞裡的鐵提亮。
 - `python art_src/weapons/modular_guns/build.py [槍的 id]` 一次產生所有圖，並把接點寫回 `art/weapons/weapons.json`。暗的地方看不清楚就調 `highlight`（只加亮邊，不是整把調亮）；冷光下鏽色變灰就調 `rust`。
-- 遊戲裡由 `GunArt` 把裝上的零件貼到槍身。選單要畫裝好零件的槍：`GunArt.dressed(visual_id, GunArt.worn(武器))`，`body` 是槍身（不含護木），護木在 `pump`。
+- 遊戲裡由 `GunArt` 把裝上的零件貼到槍身。選單要畫裝好零件的槍：`GunArt.dressed(visual_id, GunArt.worn(武器))`，`body` 是槍身（不含護木），護木在 `pump`，會動的那幾塊在 `slides`。
 - 看成果：`--scenario=gun_look --gun=<武器 id>`，每個零件、換彈、打光、蹲著各裁一格。
 - 換掉的舊圖留在 `art_src/weapons/modular_guns/before/`。

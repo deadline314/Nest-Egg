@@ -24,12 +24,16 @@ static func dressed(visual_id: String, parts: Array[StringName]) -> Dictionary:
 		return {}
 	var result := gun.duplicate()
 	var pieces: Array[Dictionary] = []
+	var slides: Array[Dictionary] = []
 	for id in parts:
 		var piece: Dictionary = gun["parts"][String(id)]
 		pieces.append(piece)
 		for key: String in ["muzzle", "hot", "sparks"]:
 			if piece.has(key):
 				result[key] = piece[key]
+		if piece.has("slide"):
+			slides.append(piece["slide"])
+	result["slides"] = slides
 	var folder := RigLibrary.WEAPONS_PATH.get_base_dir()
 	var bare := folder.path_join(str(gun["bare"]))
 	result["body"] = LitTextures.load_texture(bare)

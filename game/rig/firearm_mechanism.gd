@@ -5,6 +5,7 @@ const DATA := "res://data/weapon_art/firearm_mechanisms.json"
 const SHEET := "res://art/weapons/modular/firearm_mechanisms.png"
 const GLOW := "res://art/weapons/modular/firearm_mechanisms_glow.png"
 const SLOTS: Array[String] = ["cell", "barrel", "rail"] # WeaponUpgradeData.Effect order.
+const GunSlide := preload("res://game/rig/gun_slide.gd")
 const FEEDS: Array[String] = ["drop", "rack", "split", "hinge"]
 
 const ROUND := "res://art/weapons/modular/heavy_round.png"
@@ -42,6 +43,8 @@ var _port_at := Vector2.ZERO
 var _hot: Sprite2D
 var _sparks := Rect2()
 var _next_spark := 0.0
+## 零件上會來回動的那幾塊。
+var _slides: Array[GunSlide] = []
 
 
 func setup(weapon_root: Node2D, material: Material) -> void:
@@ -143,7 +146,24 @@ func present_pump(gun: Dictionary, body: Sprite2D) -> void:
 		_hot.region_rect = Rect2(spot.position / scale_per_texel + grip, spot.size / scale_per_texel)
 		_hot.position = spot.position
 		_hot.scale = Vector2.ONE * scale_per_texel
+	for slide: Dictionary in gun.get("slides", []):
+		var moving := GunSlide.new()
+		add_child(moving)
+		moving.setup(slide, grip, scale_per_texel, _pump.material)
+		_slides.append(moving)
 	support_hand(0.0)
+
+
+## 開了一槍：簧和槍機動一下。
+func fired() -> void:
+	for slide in _slides:
+		slide.fired()
+
+
+## 蓄力時槍機卡在後面。
+func hold(fraction: float) -> void:
+	for slide in _slides:
+		slide.hold(fraction)
 
 
 static func _on_gun(box: Variant, grip: Vector2, scale_per_texel: float) -> Rect2:
@@ -157,6 +177,8 @@ func warm(heat: float, delta: float) -> void:
 	if not _has_pump() or not is_visible_in_tree():
 		return
 	_pump.self_modulate = _body.self_modulate  # 暗處的補光和槍身一樣，不然護木會黑一塊
+	for slide in _slides:
+		slide.tick(delta, _body.self_modulate)
 	var glow := clampf(heat * 4.0, 0.0, 1.0)
 	if _hot != null and _hot.visible:
 		_hot.self_modulate = HOT * glow
@@ -172,6 +194,9 @@ func warm(heat: float, delta: float) -> void:
 
 
 func _show_pump(shown: bool) -> void:
+	for slide in _slides:
+		slide.queue_free()
+	_slides.clear()
 	if _hot != null:
 		_hot.visible = shown
 	if _pump != null:
