@@ -658,9 +658,14 @@ func _test_shield_throw() -> void:
 	check(shots == 9 and rusher.health.current == life, "it takes nine shots and costs him no life (%d)" % shots)
 	var unhurt := level.player.health.current
 	var flew := false
+	var lit := false
 	for i in 120:
 		await physics_frames(1)
 		flew = flew or not level.find_children("*", "ThrownShield", true, false).is_empty()
+		for debris: RigDebris in level.find_children("*", "RigDebris", true, false):
+			var sprite: Sprite2D = debris.get(&"_sprite")
+			lit = lit or (sprite.texture.resource_path.contains("shield") and sprite.material != null)
+	check(lit, "the shield that bounces off her is lit like the one he held, not blown out")
 	check(flew and level.player.health.current < unhurt, "he throws the broken shield at her")
 	check(rusher.rig.contact_surface(&"riot_shield") == null and not rusher.call(&"_guard_active"), "and has nothing to hide behind any more")
 	level.player.global_position.x = rusher.global_position.x - 60.0

@@ -12,6 +12,8 @@ var velocity := Vector2.ZERO
 
 var _sprite := Sprite2D.new()
 var _left := LASTS
+var _fill := 1.0
+var _light_cap := -1.0  ## 掉到地上之後還是同一塊盾，受光和拿在手上時一樣，不會突然發白
 var _hits: Array[ContactHitbox] = []
 
 
@@ -29,6 +31,8 @@ static func from_rig(rig: CharacterRig, thrower: Hurtbox, push: Vector2, parent:
 	shield._sprite.material = part.material
 	shield._sprite.self_modulate = part.self_modulate
 	shield._sprite.light_mask = part.light_mask
+	shield._fill = rig._fill
+	shield._light_cap = rig._light_cap
 	shield.add_child(shield._sprite)
 	parent.add_child(shield)
 	shield.global_position = part.global_position
@@ -69,9 +73,9 @@ func _drop() -> void:
 		return
 	Sfx.play(&"mat_metal", -3.0, 0.08)
 	Fx.impact(global_position, Vector2(-signf(velocity.x), -0.4), Palette.WARNING, 6)
-	var debris := RigDebris.spawn(_sprite.texture, _sprite.global_transform, _sprite.offset, Vector2(-signf(velocity.x) * 55.0, -120.0), _sprite.self_modulate, 1.0, -1.0, _sprite.light_mask)
+	var debris := RigDebris.spawn(_sprite.texture, _sprite.global_transform, _sprite.offset, Vector2(-signf(velocity.x) * 55.0, -120.0), _sprite.self_modulate, _fill, _light_cap, _sprite.light_mask)
 	if debris != null:
-		debris.lie_flat()
+		debris.lie_flat(true)
 		if not Fx.add_world_node(debris):
 			debris.cancel()
 	queue_free()
