@@ -8557,7 +8557,7 @@
   },
   "explosion": {
    "category": "explosion",
-   "volume_db": -3.1,
+   "volume_db": -6.1,
    "variants": [
     {
      "layers": [

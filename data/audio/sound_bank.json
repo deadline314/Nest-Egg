@@ -857,7 +857,7 @@
     "oga_75-cc0-breaking-falling-hit-sfx",
     "oga_cannon-fire"
    ],
-   "volume_db": -3.1,
+   "volume_db": -6.1,
    "note": "NE-576：陸地爆炸分三層：真的爆裂、火球往外推、碎片落地；拿掉兩個水面爆炸，小 2 分貝，不頂到上限"
   },
   "explosion_small": {
