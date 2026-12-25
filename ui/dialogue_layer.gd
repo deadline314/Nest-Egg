@@ -273,7 +273,7 @@ func _next_radio() -> void:
 	_radio_speech.stop()
 	_radio_continue.text = _radio_hint()
 	_radio_continue.visible = _front_dismissible()
-	_layout_radio()
+	_layout_radio(false)
 	_radio_hold = RADIO_HOLD_BASE + str(line["text"]).length() * RADIO_HOLD_PER_CHAR
 	_radio_wait = float(line.get("delay", 0.0))
 	# A visible important reading must own its freeze before the next physics
@@ -319,7 +319,7 @@ func _process(delta: float) -> void:
 		return
 	_ensure_radio_freeze()
 	_radio_root.visible = true
-	_position_radio()
+	_position_radio(true)
 	if _radio_text.was_forced() and not _radio_speech.is_text_complete():
 		_radio_speech.finish()
 	# 字出完之前不算停留時間；之後繼續推進，讓最後一個音節與耳機的收尾自然結束。
@@ -502,7 +502,7 @@ func _layout_cinematic(rect: Rect2) -> void:
 	_laying_out = false
 
 
-func _layout_radio() -> void:
+func _layout_radio(stay := true) -> void:
 	if _radio_root == null:
 		return
 	# 一行放得下就剛好包住那一行，放不下才用滿寬度換行。
@@ -514,7 +514,7 @@ func _layout_radio() -> void:
 	_radio_text.size.x = _radio_text.custom_minimum_size.x  # 先給寬度，這一格量到的高度才是換行後的高度
 	_radio_text.update_minimum_size()
 	_radio_root.reset_size()
-	_position_radio()
+	_position_radio(stay)
 
 
 ## 沒有東西要避開時的位置：安全範圍的下方置中。
@@ -524,7 +524,8 @@ func _radio_origin(extent: Vector2) -> Vector2:
 
 ## Share the actual world/HUD reservations, including the complete entrance path.
 ## Moving the home must not restart the original slide or fade clocks.
-func _position_radio() -> void:
+## stay: a line being read keeps its place until something really gets in the way.
+func _position_radio(stay := false) -> void:
 	var viewport := get_viewport()
 	if viewport == null or _radio_root == null:
 		return
@@ -535,8 +536,11 @@ func _position_radio() -> void:
 	var slide := 0.0 if Settings.get_reduce_ui_motion() else _radio_slide_distance
 	var to_world := viewport.get_canvas_transform().affine_inverse() * get_final_transform()
 	var best_cost := INF
-	_radio_home = origin
 	PromptLayout.collect_obstacles_except(null, _radio_obstacles)
+	if stay and _radio_place_is_free(Rect2(_radio_home, extent), to_world):
+		_radio_root.position = _radio_home + Vector2(_radio_slide_offset, 0)
+		return
+	_radio_home = origin
 	_radio_rects.resize(1)
 	# Prefer the usual gutter; crowded views may use the shared world-text gutter.
 	# Both remain inside the exact same cinematic safe rectangle.
@@ -573,6 +577,16 @@ func _position_radio() -> void:
 				if is_zero_approx(best_cost):
 					break
 	_radio_root.position = _radio_home + Vector2(_radio_slide_offset, 0)
+
+
+func _radio_place_is_free(place: Rect2, to_world: Transform2D) -> bool:
+	if not _safe_rect.grow(-PromptLayout.SCREEN_MARGIN).grow(0.5).encloses(place):
+		return false
+	var taken := to_world * place
+	for obstacle in _radio_obstacles:
+		if taken.intersects(obstacle):
+			return false
+	return true
 
 
 func _set_radio_slide_offset(value: float) -> void:
@@ -635,7 +649,7 @@ func _slide_radio_in() -> void:
 		_radio_slide.kill()
 	_radio_slide_distance = RADIO_SLIDE
 	_radio_slide_offset = 0.0
-	_layout_radio()
+	_layout_radio(false)
 	if Settings.get_reduce_ui_motion():
 		_radio_slide_offset = 0.0
 		_radio_root.position = _radio_home

@@ -159,6 +159,10 @@ func _settle_cues() -> void:
 func _walk_side() -> int:
 	if not spec.has("toward"):
 		return super._walk_side()
+	return _side_of_subject()
+
+
+func _side_of_subject() -> int:
 	return 1 if _boss().beat_point(StringName(str(spec["toward"][0]))).x >= enemy.global_position.x else -1
 
 
@@ -177,7 +181,7 @@ func _stride_for(gap: float) -> float:
 func _side_for(word: String) -> int:
 	match word:
 		"subject":
-			return _toward
+			return _side_of_subject()
 		"keep":
 			return enemy.facing
 	return super._side_for(word)

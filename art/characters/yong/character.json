@@ -9,6 +9,9 @@
     "part": "head",
     "half_texture": "head_half",
     "closed_texture": "head_closed",
+    "expressions": {
+      "silent": "head_silent"
+    },
     "timing": {}
   },
   "description": "外觀（skin）定義：textures 是零件圖片的尺寸與支點；parts 是把圖片掛到骨頭上的方式。由 tools/comfyui/cut_layers.py 依分件圖層切出。",
@@ -151,6 +154,18 @@
         174.0
       ],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "head_silent": {
+      "file": "parts/head_silent.png",
+      "size": [
+        138,
+        146
+      ],
+      "pivot": [
+        35.0,
+        174.0
+      ],
+      "note": "由 art_src/characters/yong/build.py 從 head 改出"
     }
   },
   "parts": [

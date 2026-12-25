@@ -601,6 +601,12 @@ func _test_radio_panel() -> void:
 	for i in 40:
 		await runner.get_tree().physics_frame
 	check(layer._radio_root.modulate.a > 0.95 and layer._radio_root.position.is_equal_approx(layer._radio_home), "滑入後停在定位")
+	var home := layer._radio_home
+	layer._radio_home = home - Vector2(0, 6)
+	layer._position_radio(true)
+	check(layer._radio_home.is_equal_approx(home - Vector2(0, 6)), "沒有東西擋住時，正在讀的通訊留在原地")
+	layer._position_radio()
+	check(layer._radio_home.is_equal_approx(home), "下一句重新找位置")
 	Story._scenes.erase("test_radio_panel")
 	for i in 400:
 		await runner.get_tree().physics_frame

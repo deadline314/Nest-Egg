@@ -502,6 +502,12 @@
   "ch2_t_s12_choice": [
    ["ch2_t_s12_choice_01","他那套裝甲全靠背後那顆儲能匣在撐。妳靠過去的時候小心一點，他還是會還手。","あの装甲、背中の蓄電池ひとつで動いてるんだ。近づくときは気をつけて、まだ殴り返してくるから。","That whole suit of armor runs on the power cell on his back. Be careful getting close. He'll still hit back.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
+  "ch2_s12_dad": [
+   ["ch2_s12_dad_01","爸爸？","パパ？","Dad?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+  ],
+  "ch2_s12_unplugged": [
+   ["ch2_s12_unplugged_01","爸爸，你以後還會回來嗎？","パパ、これからも帰ってくる？","Dad, will you still come back?",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"question"}]
+  ],
   "ch2_s12_bark_egret": [
    ["ch2_s12_bark_egret_01","小心，他還有一棍！","気をつけな、もう一発来るよ！","Watch out, he's got one more swing!",{"emotion":"tense","intensity":2,"volume":"shout","pace":"fast","contour":"exclaim"}]
   ],

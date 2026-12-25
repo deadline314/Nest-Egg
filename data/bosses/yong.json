@@ -108,7 +108,7 @@
       "path": [[1.5, 0.0, 0.0], [2.55, 190.0, 0.0]],
       "sounds": [[0.55, "yong_cord_wake", 0.0], [1.4, "yong_terminal_wake", 0.0], [2.6, "yong_terminal_hand", 0.0]],
       "camera": [[0.0, "boss", 1.25], [0.6, "boss", 1.25], [1.4, "terminal", 1.25], [3.5, "terminal", 1.25], [4.0, "rin", 1.0]],
-      "cues": [[0.55, "stirs"], [1.4, "terminal_on"], [1.49, "comes"]],
+      "cues": [[0.55, "stirs"], [1.4, "terminal_on"], [1.49, "comes"], [1.75, "child_calls"]],
       "first": "charge"
     }}
   ],
@@ -123,7 +123,19 @@
       {"until": 0.0, "moves": ["jab", "charge"], "speed": 0.8, "damage_bonus": 1, "recover_scale": 1.5, "enter_toast": "他又站起來了。", "enter_toast_ja": "また立ち上がった。", "enter_toast_en": "He's getting up again.", "armored": true}
     ],
     "subdue": [
-      {"until": 0.0, "moves": ["jab"], "speed": 1.0}
+      {"until": 0.0, "moves": ["jab"], "speed": 1.0, "beat": {
+        "_doc": "線從他背上鬆開，掉在地上。終端本來急著閃，慢慢變成一亮一暗。小薇問他以後還會不會回來，他張開嘴，沒有說話，伸手把螢幕上的灰擦掉。",
+        "length": 5.0,
+        "short": 4.6,
+        "toward": ["terminal", 0.0],
+        "poses": [[0.0, "yong.cord_off"], [0.9, ""], [2.45, "yong.at_screen"]],
+        "face": [[0.0, "keep"], [0.9, "subject"]],
+        "path": [[0.9, 0.0, 0.0], [2.0, 120.0, 0.0]],
+        "camera": [[0.0, "boss", 1.5], [0.6, "boss", 1.5], [1.2, "terminal", 1.6], [1.85, "terminal", 1.9], [4.7, "terminal", 1.9], [5.0, "rin", 1.0]],
+        "sounds": [[0.15, "yong_cord_off", 0.0], [0.85, "yong_cord_land", 0.0], [3.05, "yong_glass_wipe", 0.0], [3.65, "yong_glass_wipe", 0.0], [4.15, "yong_glass_wipe", -2.0]],
+        "cues": [[0.15, "cord_off"], [0.8, "terminal_calms"], [0.89, "walks_over"], [1.9, "child_asks"], [2.5, "mouth_opens"], [2.65, "wipes"], [3.1, "mouth_shuts"]],
+        "first": "jab"
+      }}
     ],
     "subdue_revived": [
       {"until": 0.0, "moves": ["jab"], "speed": 0.8, "damage_bonus": 1, "recover_scale": 1.5}
@@ -155,24 +167,20 @@
     "revival_scene": "ch2_t_s12_keep_revival",
     "latch_scene": "ch2_t_s12_keep_pause",
     "combo_scene": "ch2_s12_bark_egret",
+    "call_scene": "ch2_s12_dad",
+    "unplugged_scene": "ch2_s12_unplugged",
     "done_channel": "ch2_yong_down",
     "terminal_tile": 65,
     "terminal": "revival_room__vitals_monitor",
     "box_tile": 61,
     "box_hold": 1.5,
-    "box_prompt": "{interact} 按住：永久切斷父女連結",
-    "box_prompt_ja": "{interact} 長押し：父と娘の接続を完全に切る",
-    "box_prompt_en": "Hold {interact}: Cut the link between father and daughter for good",
-    "box_done_toast": "父女的連結切斷了，小薇的記憶還在。",
-    "box_done_toast_ja": "父と娘の接続は切れた。小薇の記憶は無事だ。",
-    "box_done_toast_en": "The link is cut. Wei still has her memories.",
+    "box_prompt": "{interact} 按住：拔掉這條線",
+    "box_prompt_ja": "{interact} 長押し：この線を抜く",
+    "box_prompt_en": "Hold {interact}: Pull out this cord",
     "pull_hold": 0.6,
-    "pull_prompt": "{interact} 按住：拔出儲能匣",
+    "pull_prompt": "{interact} 按住：拔掉背後的電池",
     "pull_prompt_ja": "{interact} 長押し：背中の電池を抜く",
-    "pull_prompt_en": "Hold {interact}: Pull out the power cell",
-    "subdued_toast": "儲能匣拔出來，裝甲停了。",
-    "subdued_toast_ja": "背中の電池を抜いた。装甲が止まった。",
-    "subdued_toast_en": "The power cell is out. The armor stopped.",
+    "pull_prompt_en": "Hold {interact}: Pull out the battery on his back",
     "ledger_cap": 10,
     "book_rest": 9.0,
     "book_rest_torn": 4.0,

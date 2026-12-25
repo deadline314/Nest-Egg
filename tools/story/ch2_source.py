@@ -659,6 +659,9 @@ def _ledger(source: ProductionSource):
             _opt("cut", "永久切斷父女的連結，再制伏他。", None, "接著要親手操作主隔離箱。", intent=(set_flag("yong_link_choice", "cut"),)),
             _opt("keep", "留著連結，直接打。", None, "阿勇可能會死，小薇可能會忘記事情。", intent=(set_flag("yong_link_choice", "keep"),)),
             _opt("back", "從頭再看一次說明。", "ch2_t_s12_choice", "回到第一段。")))
+    # 頭目戰裡小薇從終端說的兩句：終端自己醒過來時、那條線被拔掉以後（NE-650、NE-651）。
+    source.add("ch2_s12_dad", "S12", (("xiaowei", "爸爸？"),), mode="radio")
+    source.add("ch2_s12_unplugged", "S12", (("xiaowei", "爸爸，你以後還會回來嗎？"),), mode="radio")
     source.add("ch2_s12_bark_egret", "S12", (("egret", "小心，他還有一棍！"),), mode="radio")
     source.add("ch2_t_s12_keep_revival", "S12", (
         ("xiaowei", "爸爸，你說你回來就要一起吃飯。"),

@@ -1,9 +1,9 @@
 class_name BossHoldPoint
 extends Node2D
-## 頭目戰裡要「站在旁邊按住互動鍵一段時間」的點（第二章：主隔離箱、拔出儲能匣）。
+## 頭目戰裡要「站在旁邊按住互動鍵一段時間」的點（第二章：拔掉那條線、拔掉背後的電池）。
 ## 規則：玩家在範圍內按住互動鍵 hold 秒就完成；途中放開、離開或受擊都會中斷並歸零（受擊中斷才算「操作被打斷」）。
 ## 未完成不寫任何東西；完成只發一次 completed。enabled 為 false 時只畫外觀、不出提示。
-## 跟著目標節點走時（follow），位置每影格對齊目標（拔頭目背上的儲能匣）。
+## 跟著目標節點走時（follow），位置每影格對齊目標（拔頭目背上的電池）。
 
 signal completed
 signal interrupted
@@ -21,7 +21,7 @@ const INTERRUPTED_TEXT: Dictionary[String, String] = {
 var hold := 1.5
 var reach := Vector2(26, 40)
 var prompt_text := ""
-## 外觀：box＝畫一個牆上的箱子（隔離箱）；none＝只有進度環（掛在頭目身上時）；prop＝場景裡已經有東西，進度環畫在它上面。進度環都不發光。
+## 外觀：box＝畫一個牆上的箱子；none＝只有進度環（掛在頭目身上時）；prop＝場景裡已經有東西，進度環畫在它上面。進度環都不發光。
 const BOX_ART := "res://art/environment/scene_props/basement_door/basement_door__fuse_box.png"
 var _box_art: Texture2D
 var look := "box"
@@ -88,7 +88,7 @@ func _physics_process(delta: float) -> void:
 func _in_reach() -> bool:
 	if not is_instance_valid(_player):
 		return false
-	# 跟著頭目的點（背上的儲能匣）以頭目的腳底高度判斷，玩家站在旁邊的地上就算到了。
+	# 跟著頭目的點（背上的電池）以頭目的腳底高度判斷，玩家站在旁邊的地上就算到了。
 	var ground_y := follow.global_position.y if is_instance_valid(follow) else global_position.y
 	var dx := _player.global_position.x - global_position.x
 	var dy := _player.global_position.y - ground_y
@@ -125,7 +125,7 @@ func _show_interruption() -> void:
 
 func _draw() -> void:
 	if look == "box":
-		# 牆上的隔離箱：深色箱體、上方指示燈（可以操作時亮白、完成後變灰）。
+		# 牆上的箱子：深色箱體、上方指示燈（可以操作時亮白、完成後變灰）。
 		if _box_art == null:
 			_box_art = RigLibrary.optional_texture(BOX_ART)
 		if _box_art != null:

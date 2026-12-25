@@ -553,9 +553,48 @@ func _test_beats() -> void:
 	await _until(func() -> bool: return yong.beat() == null, 360)
 	check(yong.cord.awake and absf(yong.global_position.x - yong._terminal_x()) < 12.0, "the terminal woke by itself and he stands in front of it (%.0f)" % (yong.global_position.x - yong._terminal_x()))
 	check(yong.stage == "parley", "then the choice comes (%s)" % yong.stage)
+	await _until(func() -> bool: return yong.stage == "cut_box", 400)
+	await _test_unplugged(yong)
 	EnemyEntrance.enabled = false
 	await end_level(level)
 	_reset_flags()
+
+
+## 拔掉線以後：線掉在地上、終端慢下來，他走過去，手真的碰到螢幕，灰才會少。拔掉電池以後裝甲帶著他跪下（NE-651）。
+func _test_unplugged(yong: YongBoss) -> void:
+	var player := level.player
+	player.global_position = yong.isolation_box().global_position
+	check(yong.cord.attached and yong.battery_lit(), "the cord is in his back and the battery is lit when the third part starts")
+	var dust := _dust_on(yong.cord)
+	yong.isolation_box().completed.emit()
+	await _until(func() -> bool: return yong.beat() != null, 60)
+	check(yong.beat() != null and yong.stage == "subdue", "pulling the cord is acted out")
+	await _until(func() -> bool: return not yong.cord.attached and yong.cord._fallen >= 1.0, 60)
+	check(yong.cord._points[0].y > yong.global_position.y - 4.0, "the cord falls out of his back onto the floor")
+	await _until(func() -> bool: return yong.rig.expression() == &"silent", 200)
+	check(yong.rig.expression() == &"silent", "he opens his mouth")
+	var let_go := [0]
+	await _until(func() -> bool:
+		var t := yong.beat().elapsed() - yong._wipe_from if yong.beat() != null else -1.0
+		if yong._wipe_from >= 0.0 and t > YongBoss.WIPE_REACH + 0.05 and t < YongBoss.WIPE_TIME - YongBoss.WIPE_LET_GO - 0.05 \
+				and yong.anchor_node(&"hand_front").global_position.distance_to(yong.cord.terminal_at()) > 13.0:
+			let_go[0] += 1
+		return yong.beat() == null, 300)
+	check(let_go[0] == 0, "his hand stays on the screen for the whole wipe (%d frames off)" % let_go[0])
+	check(yong.rig.expression() == &"" and yong.cord._calm > 0.99, "he says nothing and the terminal has calmed down")
+	check(_dust_on(yong.cord) < dust * 0.6, "his hand touched the screen and wiped it (%.0f of %.0f left)" % [_dust_on(yong.cord), dust])
+	yong.power_cell().completed.emit()
+	await physics_frames(100)
+	check(yong.is_subdued() and yong.battery_out and not yong.battery_lit(), "without the battery the armour is dead")
+	check(yong.anchor_node(&"head").global_position.y > yong.global_position.y - 48.0, "and it takes him down on one knee")
+
+
+func _dust_on(cord: YongCord) -> float:
+	var sum := 0.0
+	for y in YongCord.DUST_SIZE.y:
+		for x in YongCord.DUST_SIZE.x:
+			sum += cord._dust.get_pixel(x, y).a
+	return sum
 
 
 func _until(done: Callable, frames: int) -> void:

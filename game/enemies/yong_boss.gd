@@ -4,8 +4,8 @@ extends PatternBoss
 ##   記帳：裝甲接著電，子彈打不穿，打中一發帳本就多一張紙籤；闔上時照數飛回來。他衝過頭踩上亮著的結帳台就得當場翻帳，第一次結帳撕掉半本，之後還的紙從前後兩邊飛來；第二次結完帳本就散了。
 ##   翻桌：沒有帳本了，追著揮棍。棍子脫手（被頂飛、卡進家具、手被打壞）之後改舉家具砸人；舉著的時候近戰打他，家具就壓在他自己身上；兩件都垮了才算完。
 ##   終端：故事端播選擇（ch2_t_s12_choice，寫 yong_link_choice）。
-##     斷連（cut）：在他面前按住主隔離箱 → 裝甲沒電 → 趁空檔拔儲能匣。
-##     保留（keep）：打壞背後的儲能匣 → 倒下並復原一次（keep_revival）→ 打開匣蓋（keep_pause）→ 趁空檔拔儲能匣。
+##     斷連（cut）：拔掉牆邊那條線 → 他走去把終端螢幕上的灰擦掉（資料 phase_sets.subdue 的 beat）→ 趁空檔拔背後的電池。
+##     保留（keep）：打壞背後的電池 → 倒下並復原一次（keep_revival）→ 蓋子打開（keep_pause）→ 趁空檔拔電池。
 ## 榕伯那張「清」帶在身上時，靠近可以拿給他看：他停手看一次；不打他，這一段就算了；打他，他就翻臉。
 ## 招式、階段、位置與劇情接點都在 data/bosses/yong.json。死亡重試：選過就依旗標從第三段接，沒選過從頭打。
 
@@ -46,6 +46,22 @@ const SMASH_REST := 0.4
 const PAGE_SIZE := Vector2(10.0, 6.4)
 const PAGE_HELD := Vector2(6.5, 3.4)
 const PAGE_FOLDED := Vector2(6.0, 1.2)
+## 擦螢幕：站在螢幕中心前面多遠；整個動作幾秒，其中伸手、收手各幾秒；手掌走過螢幕上哪幾點（寬高的幾成）；上身最多往前傾多少。
+const WIPE_STAND := 14.0
+const WIPE_TIME := 2.2
+const WIPE_REACH := 0.4
+const WIPE_LET_GO := 0.25
+const WIPE_PATH: Array[Vector2] = [Vector2(0.2, 0.32), Vector2(0.64, 0.34), Vector2(0.54, 0.66), Vector2(0.18, 0.7)]
+const WIPE_LEAN := 0.5
+## 背後的電池：拔掉之後的上身、電池本身、它在上身貼圖的哪裡（像素）。掉在地上要幾秒、彈多高。
+const BACK_UNPLUGGED := "res://art/characters/yong/parts/torso_unplugged.png"
+const BATTERY := "res://art/characters/yong/parts/battery.png"
+const BATTERY_IN_TORSO := Rect2(3.0, 198.0, 30.0, 75.0)
+const BATTERY_LAMP := Vector2(-8.4, -6.2)
+const BATTERY_FALL := 0.45
+const BATTERY_BOUNCE := 7.0
+## 裝甲停了以後，膝蓋撞到地上是第幾秒（動作 yong.armor_stops）。
+const KNEEL_AT := 0.95
 
 var ledger: YongLedger
 var plates: YongPlates
@@ -58,6 +74,10 @@ var _box: BossHoldPoint
 var _pull: BossHoldPoint
 var _slip: BossHoldPoint
 var _baton_texture: Texture2D
+## 背後的電池已經被拔掉。
+var battery_out := false
+## 開始伸手擦螢幕是演出的第幾秒；負的＝沒在擦。
+var _wipe_from := -1.0
 ## 手上還有鐵棍；掉了以後是地上或家具上的那一支。
 var _armed := true
 var _loose_baton: Sprite2D
@@ -82,8 +102,8 @@ var _slip_used := false
 var _shown_left := -1
 var _busy := false
 var _pace_left := 0.0
-## 目前的劇情階段：fight（第一、二段）、parley（選擇）、cut_box（等隔離箱）、keep_first（保留路還沒倒下）、
-## revived（復原後）、subdue（可以拔匣了）、done（制伏完成）。
+## 目前的劇情階段：fight（第一、二段）、parley（選擇）、cut_box（等她拔線）、keep_first（保留路還沒倒下）、
+## revived（復原後）、subdue（可以拔電池了）、done（制伏完成）。
 var stage := "fight"
 
 
@@ -262,7 +282,7 @@ func _play_choice() -> void:
 		_start_cut(true)
 
 
-## 斷連路：等玩家操作主隔離箱；裝甲還有電，他照常追擊。
+## 斷連路：等玩家拔掉牆邊那條線；裝甲還有電，他照常追擊。
 func _start_cut(perform: bool) -> void:
 	stage = "cut_box"
 	use_phase_set("cut_box", false)
@@ -281,7 +301,6 @@ func _on_box_completed() -> void:
 	_enter_subdue("subdue", true)
 	if durable:
 		EventBus.mechanism_toggled.emit(StringName(str(_hook("isolation_channel"))), true)
-	EventBus.toast_requested.emit(_hook_text("box_done_toast"))
 
 
 func _has_durable_world_owner() -> bool:
@@ -293,7 +312,7 @@ func _has_durable_world_owner() -> bool:
 	return false
 
 
-## 保留路：裝甲還有電，只有背後的儲能匣打得到；打壞它，他會真的倒下一次。
+## 保留路：裝甲還有電，只有背後的電池打得到；打壞它，他會真的倒下一次。
 func _start_keep(perform: bool) -> void:
 	stage = "keep_first"
 	use_phase_set("keep", false)
@@ -362,13 +381,13 @@ func _play_latch() -> void:
 	if not is_instance_valid(self) or not is_inside_tree() or _dying:
 		return
 	if _flag("isolated_flag") != true:
-		push_error("[YongBoss] 暫停閂場景 %s 沒有寫入 %s，由頭目補寫" % [scene, _hook("isolated_flag")])
+		push_error("[YongBoss] 打開蓋子的場景 %s 沒有寫入 %s，由頭目補寫" % [scene, _hook("isolated_flag")])
 		GameState.set_flag(StringName(str(_hook("isolated_flag"))), true)
 	_busy = false
 	_enter_subdue("subdue_revived", true)
 
 
-## 裝甲沒電（斷連）或匣蓋開了（保留）：等他露出空檔就能拔儲能匣。
+## 線拔掉了（斷連）或蓋子開了（保留）：等他露出空檔就能拔電池。
 func _enter_subdue(set_name: String, perform: bool) -> void:
 	stage = "subdue"
 	if _box != null:
@@ -395,18 +414,61 @@ func _subdued_enter() -> void:
 		contact.active = false
 	if _pull != null:
 		_pull.enabled = false
-	Fx.burst(_center(), Palette.WHITE, 18, 160.0, 0.4)
+	_drop_battery()
 	Feel.play(&"boss_death")
 	_drop_story_reward()
 	EventBus.boss_bar_closed.emit()
-	EventBus.toast_requested.emit(_hook_text("subdued_toast", "儲能匣拔出來，裝甲停了。"))
 	var channel := StringName(str(_hook("done_channel")))
 	if channel != &"":
 		EventBus.mechanism_toggled.emit(channel, true)
 
 
-func _subdued_tick(_delta: float) -> void:
+## 電池一離開，裝甲就鎖死，抖兩下，帶著他跪下去。
+func _subdued_tick(delta: float) -> void:
 	velocity.x = 0.0
+	if fsm.time_in_state >= KNEEL_AT and fsm.time_in_state - delta < KNEEL_AT:
+		Fx.dust(global_position + Vector2(facing * 6.0, 0.0), 8, 70.0)
+		Feel.shake_strength(3.0, 0.2, Vector2.DOWN, global_position)
+		Sfx.play(&"yong_knees", 0.0, 0.03, 1)
+	if battery_out and fsm.time_in_state >= BATTERY_FALL * 0.7 and fsm.time_in_state - delta < BATTERY_FALL * 0.7:
+		Sfx.play(&"yong_cell_land", 0.0, 0.03, 1)
+
+
+## 電池從背上脫出來，掉在他身後，燈熄掉。
+func _drop_battery() -> void:
+	battery_out = true
+	if cord != null:  # 不是從開戰打過來的（例如直接讀到結果）就沒有線
+		cord.unplug()
+	var back := rig.contact_surface(&"torso") if rig != null else null
+	if back == null or not ResourceLoader.exists(BACK_UNPLUGGED) or not ResourceLoader.exists(BATTERY):
+		return
+	Fx.sparks(battery_at(), YongCord.LIVE_COLOR, 7, 130.0, 0.3)
+	Sfx.play(&"yong_cell_out", 0.0, 0.03, 1)
+	back.set(&"texture", LitTextures.load_texture(BACK_UNPLUGGED))
+	var loose := Sprite2D.new()
+	loose.texture = LitTextures.load_texture(BATTERY)
+	loose.scale = back.global_transform.get_scale().abs()
+	loose.top_level = true
+	add_child(loose)
+	var from := battery_at()
+	var to := _floor_at(from + Vector2(-facing * 13.0, 0.0)) - Vector2(0.0, BATTERY_IN_TORSO.size.x * loose.scale.x * 0.5)
+	var turned := -facing * PI * 0.5
+	var fall := loose.create_tween()
+	fall.tween_method(func(u: float) -> void:
+		var drop := minf(u / 0.7, 1.0)
+		var bounce := sin(clampf((u - 0.7) / 0.3, 0.0, 1.0) * PI) * BATTERY_BOUNCE
+		loose.global_position = Vector2(lerpf(from.x, to.x, u), lerpf(from.y, to.y, drop * drop) - bounce)
+		loose.rotation = turned * drop, 0.0, 1.0, BATTERY_FALL)
+
+
+## 背後的電池在哪裡、燈亮不亮：第三段一開始它跟終端一起亮，拔掉才熄。
+func battery_at() -> Vector2:
+	var chest := anchor_node(&"chest")
+	return chest.to_global(BATTERY_LAMP) if chest != null else _cell_point()
+
+
+func battery_lit() -> bool:
+	return cord != null and cord.awake and not battery_out
 
 
 ## The original held power-cell action, never the actor's health or death.
@@ -637,6 +699,8 @@ func _smash() -> void:
 func _current_pose() -> StringName:
 	if fsm.is_in(&"phase_shift") and in_table_stage() and _smash_due:
 		return &"yong.windup_overhead"
+	if fsm.is_in(&"subdued"):
+		return &"yong.armor_stops"
 	if fsm.is_in(&"parley") and _busy:
 		return &"yong.stand_guard"
 	if _armed and _is_kind(&"heave"):  # 另一隻手還拿著棍子
@@ -686,6 +750,56 @@ func _beat_cue(cue: StringName, settled: bool) -> void:
 		&"comes":
 			if not settled:
 				beat().head_for(_terminal_x())
+		&"child_calls":
+			if not settled:
+				Story.play(StringName(str(_hook("call_scene"))))
+		&"cord_off":
+			cord.unplug(not settled)
+			if not settled:
+				Fx.sparks(battery_at(), YongCord.LIVE_COLOR, 5, 100.0, 0.25)
+		&"terminal_calms":
+			cord.calm(not settled)
+		&"walks_over":
+			if not settled:
+				var screen_x := cord.terminal_at().x
+				beat().head_for(screen_x - signf(screen_x - global_position.x) * WIPE_STAND)
+		&"child_asks":
+			if not settled:
+				Story.play(StringName(str(_hook("unplugged_scene"))))
+		&"mouth_opens":
+			if not settled:
+				rig.set_expression(&"silent")
+		&"mouth_shuts":
+			rig.set_expression(&"")
+		&"wipes":
+			if not settled:
+				_wipe_from = beat().elapsed()
+
+
+## 手掌真的貼著螢幕，走到哪裡，哪裡的灰就擦掉。
+func _wipe_screen() -> void:
+	if _wipe_from < 0.0 or beat() == null:
+		return
+	var t := beat().elapsed() - _wipe_from
+	if t < 0.0 or t > WIPE_TIME:
+		return
+	var stroke := smoothstep(0.0, 1.0, inverse_lerp(WIPE_REACH, WIPE_TIME - WIPE_LET_GO, t)) * (WIPE_PATH.size() - 1)
+	var i := mini(floori(stroke), WIPE_PATH.size() - 2)
+	var spot := WIPE_PATH[i].lerp(WIPE_PATH[i + 1], stroke - i)
+	if facing < 0:
+		spot.x = 1.0 - spot.x
+	var at := cord.screen_point(spot)
+	var shoulder := anchor_node(&"arm_front_upper")
+	if not at.is_finite() or shoulder == null:
+		return
+	var weight := smoothstep(0.0, WIPE_REACH, t) * (1.0 - smoothstep(WIPE_TIME - WIPE_LET_GO, WIPE_TIME, t))
+	if rig.place_hand(&"front", at, shoulder.global_position.angle_to_point(at), weight, null, WIPE_LEAN) and weight > 0.99:
+		cord.wipe(at)
+
+
+func _drive_rig(delta: float) -> void:
+	super._drive_rig(delta)
+	_wipe_screen()
 
 
 ## 蹲下撿起來的那一張，夾在前手的指頭裡。
@@ -714,6 +828,8 @@ func _drop_page() -> void:
 func _on_beat_ended(told: Dictionary) -> void:
 	_drop_page()
 	_leaning = false
+	_wipe_from = -1.0
+	rig.set_expression(&"")
 	super._on_beat_ended(told)
 	if current_phase()["event"] == "choice" and not _dying:
 		fsm.transition(&"parley")
@@ -772,6 +888,9 @@ func _furnish() -> void:
 	cord.setup(self, float(_hook("box_tile", 60)) * 16.0 + 8.0, global_position.y, PropNode.find(get_tree(), StringName(str(_hook("terminal")))))
 	if _choice() != "unset":
 		cord.wake()
+	if _choice() == CUT and _flag("isolated_flag") == true:  # 重試：線早就拔掉了
+		cord.unplug(false)
+		cord.calm(false)
 	aftermath.setup(global_position.y, _tile_x("floor_left", 8), _tile_x("floor_right", 56), shelf, lamp_prop)
 	if furniture.is_empty():
 		push_warning("[YongBoss] 這裡沒有 data/bosses/yong.json hooks.furniture 的擺設，第二段沒有東西可以搬")
@@ -1195,7 +1314,7 @@ func _refuse() -> void:
 
 
 # ---------------------------------------------------------------------------
-# 機關：主隔離箱、拔匣點
+# 機關：牆邊那條線、背後的電池
 # ---------------------------------------------------------------------------
 
 func _build_hold_points() -> void:
@@ -1261,7 +1380,7 @@ func _tick_tags() -> void:
 	_mark("swinging", _armed and in_table_stage() and (is_kind_active(&"slam") or fsm.is_in(&"yanked") and _stagger_pose == &"wedged"))
 	_mark("cell_bare", behind and stage == "keep_first")
 	_mark("cover_bare", behind and stage == "revived")
-	_mark("soft", stage == "subdue")
+	_mark("soft", stage == "subdue" and beat() == null)
 
 
 func _mark(tag: String, on: bool) -> void:
@@ -1273,8 +1392,8 @@ func _tick_hold_points() -> void:
 	var showing := can_show_slip()
 	if showing != _slip.enabled and not _slip.done:
 		_slip.enabled = showing
-	# 儲能匣在背上偏中間：正面貼近或繞到背後都拿得到。
-	_pull.follow_offset = Vector2(-facing * 4.0, -data.body_size.y * 0.6)
+	# 電池在背上偏中間：正面貼近或繞到背後都拿得到。
+	_pull.follow_offset = battery_at() - global_position
 	# 開始按住就是抓住他：空檔不會在按到一半時結束（放開或受擊會中斷）。
 	if _pull.enabled and _pull.progress() > 0.0 and fsm.is_in(&"recover"):
 		fsm.time_in_state = minf(fsm.time_in_state, maxf(0.0, _recover_time - 0.2))
@@ -1292,7 +1411,7 @@ func _tick_hold_points() -> void:
 
 func _rig_state(input: RigInput) -> void:
 	super._rig_state(input)
-	input.crouching = fsm.current in [&"subdued", &"downed", &"pinned"]
+	input.crouching = fsm.current in [&"downed", &"pinned"]
 
 
 ## 帳本攤在手上：結帳，或正要闔上。

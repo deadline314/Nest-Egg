@@ -2,7 +2,7 @@ class_name AreaFilmScenario
 extends ScenarioBase
 ## 進場短片（NE-638）：從出入口第一次走進正式關卡，照玩家看到的演完，再交還操作往前走幾步。
 ##   --area=ch1_warehouse　--from=wh_street（從哪個出入口進來）　--reduced 打開「減少動態」　--skip=秒 到這一秒按跳過
-##   --shots=秒,秒,… 各存一張圖　--survey=x,x,… 不演，只在這幾欄各拍一張拉遠的全景（擺位置用）
+##   --shots=秒,秒,… 各存一張圖　--survey=x,x,… 不演，只在這幾欄各拍一張拉遠的全景（擺位置用），--row= 換高度
 ## 每個物理影格印一行 FILM_TRACE：秒、鏡頭 x y 倍率、第一件擺設的 x y 角度；
 ## 最後一行 FILM_RESULT 說演了幾秒、交還時鏡頭離平常的位置多遠、那一格跳了多少、玩家能不能動、有沒有受傷。
 ## 用法：godot res://tools/screenshot.tscn -- --out=<資料夾> --scenario=area_film --area=ch1_warehouse --from=wh_street
@@ -35,7 +35,7 @@ func _survey(columns: PackedFloat64Array) -> void:
 	level.hud.visible = false
 	level.camera.acquire_presentation_focus(self, level.camera.rest_point())
 	for column in columns:
-		level.camera.drive_presentation(self, Vector2(column * 16.0, 684.0), 0.72)
+		level.camera.drive_presentation(self, Vector2(column * 16.0, float(_option("--row=", "42.75")) * 16.0), 0.72)
 		await settle(12)
 		await RenderingServer.frame_post_draw
 		capture("survey_%d" % int(column))

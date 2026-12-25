@@ -2,6 +2,7 @@ class_name YongBeatsScenario
 extends WatchdogBeatsScenario
 ## 阿勇換階段的兩小段（NE-650）：正式的帳房，帳本與家具用正式的程式弄壞，之後照演。參數和看門狗那支一樣（--beat、--again、--skip、--every）。
 ## --x=欄 是她站的地方、--his=欄 是他站的地方，看不同距離演起來怎麼樣。--throw 第一段演完繼續錄到他把家具丟出來。
+## --cut 直接從選了斷開以後開始：她拔掉線、他去擦螢幕、她拔掉電池（NE-651）。
 
 const TILE := 16.0
 
@@ -21,6 +22,9 @@ func run() -> void:
 	Enemy.activation_culling_enabled = false
 	EnemyEntrance.enabled = false
 	GameState.start_new_run(GameState.difficulties[1])
+	var cut := "--cut" in OS.get_cmdline_user_args()
+	if cut:
+		GameState.set_flag(&"yong_link_choice", YongBoss.CUT)
 	level = Level.new()
 	level.configure(load("res://data/levels/ch2_ledger_office.tres") as LevelData)
 	add_child(level)
@@ -43,6 +47,18 @@ func run() -> void:
 			GameState.set_flag(StringName(BossBeat.SAW % ["yong", BossPattern.DEFAULT_SET, phase]))
 	_put(yong)
 	yong.call(&"_wake")
+	if cut:
+		Story.auto_skip = false
+		EnemyEntrance.enabled = true
+		player.facing = 1
+		await _record("before", yong, 0.4)
+		yong.isolation_box().completed.emit()
+		await _record("unplugged", yong, 0.0)
+		await _record("after", yong, 0.6)
+		yong.power_cell().completed.emit()
+		await _record("stops", yong, 3.4)
+		await finish()
+		return
 	await _record("idle", yong, 2.6)
 	EnemyEntrance.enabled = true
 	if _only != 2:

@@ -1974,6 +1974,8 @@
 				"res://art/characters/yong/parts/arm_lower_n.png": true,
 				"res://art/characters/yong/parts/arm_upper.png": true,
 				"res://art/characters/yong/parts/arm_upper_n.png": true,
+				"res://art/characters/yong/parts/battery.png": true,
+				"res://art/characters/yong/parts/battery_n.png": true,
 				"res://art/characters/yong/parts/foot.png": true,
 				"res://art/characters/yong/parts/foot_n.png": true,
 				"res://art/characters/yong/parts/hand.png": true,
@@ -1986,6 +1988,8 @@
 				"res://art/characters/yong/parts/head_half.png": true,
 				"res://art/characters/yong/parts/head_half_n.png": true,
 				"res://art/characters/yong/parts/head_n.png": true,
+				"res://art/characters/yong/parts/head_silent.png": true,
+				"res://art/characters/yong/parts/head_silent_n.png": true,
 				"res://art/characters/yong/parts/leg_lower.png": true,
 				"res://art/characters/yong/parts/leg_lower_n.png": true,
 				"res://art/characters/yong/parts/leg_upper.png": true,
@@ -1993,7 +1997,9 @@
 				"res://art/characters/yong/parts/pelvis.png": true,
 				"res://art/characters/yong/parts/pelvis_n.png": true,
 				"res://art/characters/yong/parts/torso.png": true,
-				"res://art/characters/yong/parts/torso_n.png": true
+				"res://art/characters/yong/parts/torso_n.png": true,
+				"res://art/characters/yong/parts/torso_unplugged.png": true,
+				"res://art/characters/yong/parts/torso_unplugged_n.png": true
 			}
 		},
 		"res://data/levels/ch2_loading.tres": {

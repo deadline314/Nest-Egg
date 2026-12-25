@@ -9070,6 +9070,28 @@
     }
    }
   },
+  "ch2_s12_dad": {
+   "mode": "radio",
+   "lines": [
+    {
+     "speaker": "xiaowei",
+     "text": "爸爸？",
+     "ja": "パパ？",
+     "en": "Dad?"
+    }
+   ]
+  },
+  "ch2_s12_unplugged": {
+   "mode": "radio",
+   "lines": [
+    {
+     "speaker": "xiaowei",
+     "text": "爸爸，你以後還會回來嗎？",
+     "ja": "パパ、これからも帰ってくる？",
+     "en": "Dad, will you still come back?"
+    }
+   ]
+  },
   "ch2_s12_bark_egret": {
    "mode": "radio",
    "lines": [
