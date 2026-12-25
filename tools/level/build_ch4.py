@@ -482,7 +482,7 @@ def _factory_safety():
     area.stand(41, "↦")
     area.prop("factory_office__scattered_papers", 11)   # 抄了又劃掉的點貨單（NE-609）
     area.prop("abandoned_factory__cleaner_gear_case", 14)
-    area.prop("common__watch_monitor", 14, y=17, support="wall")   # 看守清理線的黑白螢幕（ST-90）
+    area.prop("common__watch_monitor", 14, y=16, support="wall")   # 看守清理線的黑白螢幕（ST-90）
     area.prop("abandoned_factory__power_panel", 19, y=18, dx=6, support="wall")   # 手搆得到的高度
     area.prop("abandoned_factory__patched_plates", 27, y=13, support="wall")   # 有人在用、補過的牆（BG-144）
     area.prop("floor_marking", 30, y=GROUND - 1)

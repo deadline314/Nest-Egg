@@ -326,7 +326,7 @@ def _build_mezzanine_v1():
     a.stand(3, 'Ⅲ')
     a.stand(7, 'P')
     a.prop('mezzanine__pipe_manifold', 14, y=19)   # 落地的閥門柱，底座要踩在地板上（BG-124）
-    a.prop('common__wall_speaker', 16, y=14, support='wall')   # 走廊的喇叭，底下的牆留給靠著等的人（ST-90）
+    a.prop('common__wall_speaker', 18, y=14, support='wall')   # 走廊的喇叭，底下的牆留給靠著等的人（ST-90）
     a.stand(22, 'C')
     a.stand(32, 'ⓝ')
     a.prop('mezzanine__notice_terminal', 32)   # 公共通知終端（BG-44）

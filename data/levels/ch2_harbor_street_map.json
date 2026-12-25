@@ -102,5 +102,5 @@
   "capability_targets": {"27,15": {"ability": "air_jump", "flag": "ledger_disk_obtained"}},
   "ground_section": {"style": "mains", "start": 14, "min_level": 0.18, "fade_depth": 260, "fade": 0.6, "lip_shadow": 0.7},
   "lamp_fixtures": {"20,30": {"fixture": "gooseneck_sign", "glow": 1.0, "energy": 1.0, "by_day": true}},
-  "near_foreground": [{"anchor": "bottom", "base": ["railing"], "rise": 13, "from": 0, "to": 64}]
+  "near_foreground": [{"anchor": "bottom", "base": ["railing"], "rise": 13, "from": 0, "to": 39}, {"anchor": "bottom", "base": ["railing"], "rise": 13, "from": 47, "to": 64}]
 }
