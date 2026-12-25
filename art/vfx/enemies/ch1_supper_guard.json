@@ -1,0 +1,67 @@
+{
+ "description": "ch1_supper_guard 的專屬特效（EnemyVfx 讀取；欄位說明見 game/enemies/enemy_vfx.gd）。吃麵的守衛：放下碗推開凳子時揚一點灰，倒下時護甲火花少、灰多，還有一點碗裡的熱氣。",
+ "step": {
+  "every": 22,
+  "dust": 2,
+  "spread": 22,
+  "shake": 0.0
+ },
+ "death": {
+  "bursts": [
+   {
+    "color": "#9fb4cc",
+    "amount": 8,
+    "speed": 150,
+    "life": 0.4
+   },
+   {
+    "color": "#e2c79a",
+    "amount": 4,
+    "speed": 80,
+    "life": 0.55
+   }
+  ],
+  "light": {
+   "color": "#9fb4cc",
+   "radius": 51,
+   "energy": 0.66,
+   "time": 0.22
+  },
+  "shake": 2.0,
+  "hitstop": 0.03,
+  "extras": [
+   "steam",
+   "dust"
+  ],
+  "dissolve": {
+   "time": 0.8,
+   "color": "#9fb4cc",
+   "rise": 1.0,
+   "edge": 0.09,
+   "delay": 0.25
+  },
+  "shock": {
+   "radius": 34,
+   "strength": 0.025,
+   "color": "#9fb4cc",
+   "time": 0.4
+  },
+  "accent": "#9fb4cc"
+ },
+ "states": {
+  "rise": {
+   "at": "feet",
+   "dust": 2,
+   "spread": 14
+  },
+  "aim": {
+   "at": "muzzle",
+   "light": {
+    "color": "#ffa050",
+    "radius": 29,
+    "energy": 0.54,
+    "time": 0.15
+   }
+  }
+ }
+}

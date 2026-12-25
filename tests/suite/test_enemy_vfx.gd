@@ -49,6 +49,7 @@ func _test_every_enemy_has_its_own() -> void:
 		# 狀態名稱要存在於敵人腳本。
 		var enemy := load(DIR + "/%s.tres" % id) as EnemyData
 		if enemy != null and enemy.behavior != null:
+			check(EnemyVfx.load_of(enemy)._owner_id == id, "%s plays its own file in the game" % id)
 			var source := (enemy.behavior as GDScript).source_code
 			var base_source := ((enemy.behavior as GDScript).get_base_script() as GDScript).source_code if (enemy.behavior as GDScript).get_base_script() != null else ""
 			for state: Variant in (data.get("states", {}) as Dictionary).keys():

@@ -28,6 +28,12 @@ var _fall := 0.0
 var _grounded := true
 
 
+## 敵人自己那一份：資料檔名有特效檔就用它（沿用別人 id 的變體，例如吃麵的守衛），沒有才用 id 的。
+static func load_of(data: EnemyData) -> EnemyVfx:
+	var own := data.resource_path.get_file().get_basename()
+	return load_for(own if not own.is_empty() and ResourceLoader.exists(PATH % own) else String(data.id))
+
+
 static func load_for(enemy_id: String) -> EnemyVfx:
 	var vfx := EnemyVfx.new()
 	vfx._owner_id = enemy_id

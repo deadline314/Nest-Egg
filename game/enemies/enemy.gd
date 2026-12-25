@@ -292,7 +292,7 @@ func _ready() -> void:
 				size.x + ACTIVATION_MARGIN * 2.0, size.y + ACTIVATION_MARGIN * 2.0)
 		add_child(_enabler)
 	_setup_states()
-	vfx = EnemyVfx.load_for(String(data.id))
+	vfx = EnemyVfx.load_of(data)
 	# BG-135：飛行無人機的懸停聲（哪種敵人用哪一種迴圈寫在 data/audio/prop_loops.json 的 enemies）。
 	Ambience.prop_loops.add(self, PropLoops.enemy_kind(data.id), Vector2(0.0, -data.body_size.y * 0.5))
 	if fsm.current == &"":
