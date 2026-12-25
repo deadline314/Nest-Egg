@@ -380,6 +380,7 @@ static func build(id: StringName) -> Stage:
 	stage.default_camera_zoom = float(cam.get("zoom", 1.0))
 	stage.floor_y = float(def.get("floor", NAN))
 	stage.floor_range = floor_range(id)
+	stage.loop = StringName(str(def.get("loop", "")))
 	return stage
 
 
@@ -395,6 +396,8 @@ class Stage:
 	## 地面線（演員腳底的舞台 y）；舞台資料的 floor 欄位，沒有登記就是 NAN。坐著的演員站起來時腳要落回這條線。
 	var floor_y := NAN
 	var floor_range := Vector2(-INF, INF)
+	## 這個地方一直有的聲音（data/audio/prop_loops.json 的種類）；舞台資料的 loop 欄位。
+	var loop: StringName = &""
 	var back := Node2D.new()
 	var actors := Node2D.new()
 	var front := Node2D.new()
@@ -423,6 +426,8 @@ class Stage:
 		actors.child_entered_tree.connect(_actor_entered)
 
 	func _ready() -> void:
+		if loop != &"":
+			Ambience.prop_loops.hold(self, loop)
 		# A stage shares its owner's independent CanvasLayer, not the gameplay canvas.
 		var canvas_layer := get_canvas_layer_node()
 		var layer := canvas_layer.layer if canvas_layer != null else 0

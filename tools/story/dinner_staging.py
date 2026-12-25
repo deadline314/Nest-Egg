@@ -87,12 +87,12 @@ PEN = dict(kind="sprite", id="rin_pen", path="res://art/environment/scene_props/
            source_width=72, filter="linear", visible=False, depth="front", support="夾在本子裡，寫的時候拿在凜手上")
 
 OPENING = dict(x=SHOT[0], y=SHOT[1], zoom=SHOT[2])
-STAGE = kitchen_stage(STAGE_ID, (*_table(KITCHEN, night=True), *_place("rin", RIN_BOWL, -1), *_place("k", K_BOWL, 1), RIN_NOTEBOOK, PEN), OPENING)
+STAGE = kitchen_stage(STAGE_ID, (*_table(KITCHEN, night=True), *_place("rin", RIN_BOWL, -1), *_place("k", K_BOWL, 1), RIN_NOTEBOOK, PEN), OPENING, loop="fridge")
 
 
 def alone_stage(ident, plate):
     """只有凜一個人吃的那張桌子：桌上只有她的碗筷。"""
-    return kitchen_stage(ident, (*_table(Kitchen(plate)), *_place("rin", RIN_BOWL, -1)), OPENING)
+    return kitchen_stage(ident, (*_table(Kitchen(plate)), *_place("rin", RIN_BOWL, -1)), OPENING, loop="fridge")
 
 
 CH2_ALONE, CH4_ALONE = alone_stage("ch2_pawnshop_meal", "ch2_kitchen"), alone_stage("ch4_pawnshop_meal", "ch4_kitchen")

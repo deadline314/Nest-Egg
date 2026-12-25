@@ -727,6 +727,12 @@ func _test_prop_loops() -> void:
 	for i in 12:
 		loops._process(0.1)
 	check(loops.is_sounding(&"gutter") and loops.gain(&"gutter") > 0.5, "the nearest loop fades in and plays (%.2f)" % loops.gain(&"gutter"))
+	var kitchen := Node.new()
+	holder.add_child(kitchen)
+	loops.hold(kitchen, &"fridge")
+	check(loops.target_gains().get(&"fridge", 0.0) == 1.0, "a cutscene kitchen keeps its fridge running wherever the level camera looks")
+	kitchen.free()
+	check(not loops.target_gains().has(&"fridge"), "and it stops with the scene")
 	var mix_owner := Node.new()
 	holder.add_child(mix_owner)
 	Ambience.restrict_layers(mix_owner, &"amb_rain")

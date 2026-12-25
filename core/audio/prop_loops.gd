@@ -16,6 +16,7 @@ static var _data: Dictionary = {}
 static var _kind_cache: Dictionary = {}
 
 var _emitters: Dictionary = {}  # 種類 → Array of [Node2D, 聲音中心相對部件原點的位移]
+var _held: Dictionary = {}  # 節點 → 種類：不看遠近，照原音量響
 var _players: Dictionary = {}  # 種類 → AudioStreamPlayer
 var _gains: Dictionary = {}  # 種類 → 目前的音量比例（0～1）
 var _since := 0.0
@@ -105,6 +106,15 @@ func remove(emitter: Node2D, kind: StringName) -> void:
 			list.remove_at(i)
 
 
+## 過場演到有那個部件的地方：鏡頭看著舞台，不是關卡，所以不算遠近，照原音量響；owner 離開場景樹就停。
+func hold(owner: Node, kind: StringName) -> void:
+	if not (data().get("kinds", {}) as Dictionary).has(String(kind)):
+		AudioData.report("prop_loops_hold_%s" % kind, "[PropLoops] %s 沒有「%s」這種迴圈（%s 要用）" % [PATH, kind, owner.name])
+		return
+	_held[owner] = kind
+	owner.tree_exiting.connect(func() -> void: _held.erase(owner), CONNECT_ONE_SHOT)
+
+
 func _process(delta: float) -> void:
 	_since += delta
 	if _since < UPDATE_INTERVAL:
@@ -151,6 +161,8 @@ func target_gains() -> Dictionary:
 				best = maxf(best, nearness(at.distance_to(view[0]), float((kinds.get(String(kind), {}) as Dictionary).get("range", range_px))))
 		if best > 0.0:
 			result[kind] = best
+	for kind: StringName in _held.values():
+		result[kind] = 1.0
 	var ordered := result.keys()
 	ordered.sort_custom(func(a: StringName, b: StringName) -> bool: return result[a] > result[b])
 	for kind: StringName in ordered.slice(int(data().get("max_voices", 3))):

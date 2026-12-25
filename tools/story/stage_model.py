@@ -121,10 +121,13 @@ class Stage:
     furniture: tuple[dict, ...] = ()
     floors: tuple[float, ...] = ()
     light_states: tuple[tuple[str, dict], ...] = ()  # 舞台燈光狀態（fx kind=lights 切換，NE-508）
+    loop: str = ""  # 這個地方一直有的聲音（data/audio/prop_loops.json 的種類）
 
     def definition(self) -> dict:
         data = {"camera": {"pos": list(self.shot[:2]), "zoom": self.shot[2]}, "floor": self.floor,
                 "layers": [dict(layer) for layer in self.layers]}
+        if self.loop:
+            data["loop"] = self.loop
         if self.light_states:
             data["light_states"] = {name: dict(state) for name, state in self.light_states}
         if self.floors:

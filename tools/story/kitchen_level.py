@@ -124,5 +124,5 @@ def cover_on(bowl) -> list[float]:
     return [bowl[0], round(bowl[1] - 22 * BOWL_SCALE, 2)]
 
 
-def kitchen_stage(ident: str, layers, shot: dict, *, furniture: tuple = FURNITURE) -> Stage:
-    return Stage(ident=ident, floor=FLOOR, scale=SCALE, shot=(shot["x"], shot["y"], shot["zoom"]), layers=tuple(layers), furniture=furniture)
+def kitchen_stage(ident: str, layers, shot: dict, *, furniture: tuple = FURNITURE, loop: str = "") -> Stage:
+    return Stage(ident=ident, floor=FLOOR, scale=SCALE, shot=(shot["x"], shot["y"], shot["zoom"]), layers=tuple(layers), furniture=furniture, loop=loop)

@@ -314,6 +314,7 @@
    "actor_slot": 2
   }
  ],
+ "loop": "fridge",
  "furniture": [
   {
    "id": "dining_table",

@@ -4,7 +4,7 @@ extends TestSuite
 
 const DINNER := &"ch1_b_dinner_food"
 const MEALS := {
-	"res://data/levels/ch1_pawnshop.tres": [&"ch1_b_dinner", &"ch1_dinner_done", &""],
+	"res://data/levels/ch1_pawnshop.tres": [&"ch1_b_dinner", &"ch1_dinner_done", &"ch1_prologue_exit"],
 	"res://data/levels/ch2_pawnshop.tres": [&"ch2_t_home_meal", &"ch2_home_meal_eaten", &"ch2_morning_settled"],
 	"res://data/levels/ch4_pawnshop.tres": [&"ch4_t_home_meal", &"ch4_kept_plate_finished", &"ch4_pawnshop_homecoming_seen"],
 }
