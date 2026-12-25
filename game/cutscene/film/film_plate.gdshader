@@ -12,6 +12,7 @@ uniform vec2 water_sides = vec2(0.0);   // 水只在這兩欄之間（0＝整個
 uniform float water_sway = 5.0;
 uniform vec4 steam = vec4(0.0);     // 蒸汽的中心與半徑（貼圖像素）
 uniform float blur = 0.0;           // 放射模糊：離中心多遠就拉多長
+uniform bool plain = false;         // 低階畫質：模糊只取一兩點
 uniform float soft = 0.0;           // 失焦：糊掉的半徑（貼圖像素）
 uniform vec2 blur_centre = vec2(0.5);
 uniform vec3 tint = vec3(1.0);
@@ -39,32 +40,44 @@ void fragment() {
 	if (steam.z > 0.0) {
 		vec2 off = (at - steam.xy) / steam.zw;
 		float inside = smoothstep(1.0, 0.0, dot(off, off));
-		from.x += (noise(vec2(at.x * 0.02, at.y * 0.025 + clock * 1.1)) - 0.5) * 26.0 * inside;
-		from.y += (noise(vec2(at.x * 0.03 + 7.0, at.y * 0.02 + clock * 0.8)) - 0.5) * 18.0 * inside;
+		if (inside > 0.0) {
+			from.x += (noise(vec2(at.x * 0.02, at.y * 0.025 + clock * 1.1)) - 0.5) * 26.0 * inside;
+			from.y += (noise(vec2(at.x * 0.03 + 7.0, at.y * 0.02 + clock * 0.8)) - 0.5) * 18.0 * inside;
+		}
 	}
 	float shine = 1.0;
 	if (water.y != 0.0) {
 		float deep = smoothstep(water.x, water.y, at.y);
 		if (water_sides.y > 0.0) deep *= smoothstep(water_sides.x, water_sides.x + 50.0, at.x) * smoothstep(water_sides.y, water_sides.y - 50.0, at.x);
-		float wave = noise(vec2(at.x * 0.006 + clock * 0.35, at.y * 0.11 - clock * 0.9)) + 0.5 * noise(vec2(at.x * 0.021 - clock * 0.5, at.y * 0.23 + clock * 0.7)) - 0.75;
-		from.x += wave * water_sway * 4.0 * deep;
-		from.y += wave * water_sway * 0.6 * deep;
-		shine += wave * 0.55 * deep;
+		if (deep > 0.0) {
+			float wave = noise(vec2(at.x * 0.006 + clock * 0.35, at.y * 0.11 - clock * 0.9)) + 0.5 * noise(vec2(at.x * 0.021 - clock * 0.5, at.y * 0.23 + clock * 0.7)) - 0.75;
+			from.x += wave * water_sway * 4.0 * deep;
+			from.y += wave * water_sway * 0.6 * deep;
+			shine += wave * 0.55 * deep;
+		}
 	}
 	vec4 c = texture(TEXTURE, from / size);
-	if (blur > 0.001) {
+	if (plain && (blur > 0.001 || soft > 0.0)) {
+		vec2 pull = (blur_centre - from / size) * blur;
+		float smaller = log2(max(max(soft * 0.8, length(pull * size) * 0.12), 1.0));
+		c = 0.5 * (textureLod(TEXTURE, from / size, smaller) + textureLod(TEXTURE, from / size + pull * 0.5, smaller));
+	}
+	if (blur > 0.001 && !plain) {
 		vec2 step_uv = (blur_centre - from / size) * blur / 7.0;
 		for (int i = 1; i < 8; i++) {
 			c += texture(TEXTURE, from / size + step_uv * float(i));
 		}
 		c /= 8.0;
 	}
-	if (soft > 0.0) {
-		for (int i = 0; i < 20; i++) {
+	if (soft > 0.0 && !plain) {
+		// 讀縮小版的貼圖，取八個點就夠平滑。
+		float smaller = max(log2(soft * 0.8), 0.0);
+		c = textureLod(TEXTURE, from / size, smaller);
+		for (int i = 0; i < 7; i++) {
 			float turn = float(i) * 2.39996;
-			c += texture(TEXTURE, (from + vec2(cos(turn), sin(turn)) * soft * sqrt((float(i) + 0.5) / 20.0)) / size);
+			c += textureLod(TEXTURE, (from + vec2(cos(turn), sin(turn)) * soft * sqrt((float(i) + 0.5) / 7.0)) / size, smaller);
 		}
-		c /= 21.0;
+		c /= 8.0;
 	}
 	c.rgb *= tint * shine;
 	if (stripes > 0.0) {

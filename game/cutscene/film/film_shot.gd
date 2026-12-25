@@ -52,6 +52,7 @@ func plate(parent: Node, file: String, origin := Vector2.ZERO, pivot := Vector2.
 	sprite.texture = load_art(file)
 	var look := ShaderMaterial.new()
 	look.shader = PLATE
+	look.set_shader_parameter("plain", not LightQuality.film_grade())
 	sprite.material = look
 	parent.add_child(sprite)
 	return sprite

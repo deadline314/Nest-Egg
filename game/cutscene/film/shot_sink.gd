@@ -17,10 +17,10 @@ func _build() -> void:
 	_surface = plate(self, "opening/s3_bg", Vector2.ZERO, LIGHT)
 	tune(_surface, {"water": Vector2(-2.0, -1.0), "water_sway": 7.0})
 	sketch(self, _paint_far)
-	_box = plate(self, "opening/s3_box", Vector2.ZERO, Vector2(640, 640))
+	_box = plate(self, "opening/s3_box", Vector2.ZERO, Vector2(400, 540))
 	sketch(self, _paint_papers)
+	sketch(self, _paint_breath)   # 他背對我們，氣從另一邊冒出來
 	_man = plate(self, "opening/s3_man", Vector2.ZERO, Vector2(370, 440))
-	sketch(self, _paint_near)
 	_dark = ColorRect.new()
 	_dark.size = FRAME
 	_dark.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -43,7 +43,7 @@ func _show(t: float) -> void:
 	_box.scale = Vector2.ONE * (0.20 + 0.05 * t)
 	_box.position = Vector2(1240.0 + 38.0 * t, 520.0 - 12.0 * t)
 	_box.rotation = 0.4 + 0.13 * t
-	tune(_box, {"tint": Vector3(0.70, 0.86, 0.95) * lerpf(0.9, 0.35, away)})
+	tune(_box, {"tint": Vector3(0.56, 0.84, 0.94) * lerpf(0.72, 0.22, away)})
 	_dark.color = Color(0.004, 0.010, 0.018, smoothstep(0.35, 0.0, t) + smoothstep(6.6, 7.9, t))
 
 
@@ -66,7 +66,7 @@ func _paint_far(canvas: Node2D, t: float) -> void:
 		canvas.draw_circle(at, lerpf(0.8, 2.4, pick(i, 4)), Color(0.62, 0.80, 0.90, 0.20 * sin(PI * fposmod(turn, 1.0))), true, -1.0, true)
 
 
-func _paint_near(canvas: Node2D, t: float) -> void:
+func _paint_breath(canvas: Node2D, t: float) -> void:
 	# 嘴邊漏出來的氣，往水面走，越遠越小；到第五秒就沒有了。
 	for i in 34:
 		var born := pick(i, 11) * 4.8
@@ -74,7 +74,7 @@ func _paint_near(canvas: Node2D, t: float) -> void:
 		if age <= 0.0 or age >= 1.0:
 			continue
 		var from := _man_at(born) * (MOUTH + Vector2(40.0 * (pick(i, 12) - 0.5), 0.0))
-		var at := from.lerp(LIGHT + Vector2(lerpf(-150.0, 150.0, pick(i, 13)), -60.0), age) + Vector2(12.0 * sin(t * 5.0 + i), 0.0)
+		var at := from.lerp(LIGHT + Vector2(lerpf(-210.0, 210.0, pick(i, 13)), -60.0), age) + Vector2(12.0 * sin(t * 5.0 + i), 0.0)
 		var size := lerpf(3.0, 11.0, pick(i, 14)) * (1.0 - 0.6 * age)
 		canvas.draw_arc(at, size, 0.0, TAU, 20, Color(0.72, 0.90, 1.0, 0.55 * (1.0 - age)), 1.4, true)
 		canvas.draw_circle(at - Vector2(size, size) * 0.35, size * 0.2, Color(0.85, 0.96, 1.0, 0.7 * (1.0 - age)), true, -1.0, true)
@@ -91,7 +91,7 @@ func _paint_papers(canvas: Node2D, t: float) -> void:
 		var at := start + way * age * (1.0 - 0.035 * age) + Vector2(18.0 * sin(age * 1.3 + i), 0.0)
 		var turn := lerpf(-1.0, 1.0, pick(i, 23)) * age * 0.55 + i
 		var flip := cos(age * lerpf(0.7, 1.3, pick(i, 24)) + i)
-		var size := Vector2(54.0, 76.0) * (0.75 + 0.05 * age)
+		var size := Vector2(66.0, 92.0) * (0.75 + 0.05 * age)
 		var sheet := PackedVector2Array()
 		for corner in 12:            # 紙是軟的：兩條長邊彎一點
 			var down := (corner if corner < 6 else 11 - corner) / 5.0
@@ -99,5 +99,5 @@ func _paint_papers(canvas: Node2D, t: float) -> void:
 			sheet.append(at + (Vector2(side * size.x * 0.5 * flip + 9.0 * sin(down * 3.0 + age * 1.6), (down - 0.5) * size.y)).rotated(turn))
 		var light := lerpf(0.62, 0.16, smoothstep(1.5, 7.4, t)) * (0.7 + 0.3 * absf(flip))
 		if absf(flip) > 0.06:
-			canvas.draw_colored_polygon(sheet, Color(light * 0.86, light, light * 1.06, smoothstep(0.0, 0.4, age)))
+			canvas.draw_colored_polygon(sheet, Color(light * 0.62, light * 0.92, light * 0.94, smoothstep(0.0, 0.4, age)))
 		canvas.draw_polyline(sheet + PackedVector2Array([sheet[0]]), Color(0.02, 0.04, 0.06, 0.8 * smoothstep(0.0, 0.4, age)), 1.6, true)

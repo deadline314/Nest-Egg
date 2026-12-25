@@ -14,7 +14,8 @@ const MIN_WAVE_ZONES := 4
 const NEW_KIND_GAP := 12.0
 ## 劇情：不由玩家發起、自己播出的動畫過場（ST-68 起每章 3～4 場，見 design/13-story-v2/CUTSCENE_PLAN.md §1）：第一次回店、出門、初次建檔、回家，其餘用氣泡、廣播與人物對話。
 ## 玩家走過去和人說話才開始的舞台談話（屋頂的鷺、復原館與麵攤的阿梨，ST-9）不算在內，但一樣要通過構圖檢查。
-const MAX_CUTSCENES := 4
+## 使用者要求遊戲開頭有一整段動畫（ST-89），多這一場 ch1_o_film，所以第一章是 5 場。
+const MAX_CUTSCENES := 5
 ## ch1_c14_home：CUTSCENE_PLAN.md CH1-3 上限 80 秒；NE-500 補上地下室門與本子的結尾後預估約 63 秒，預算 70 秒（廚房那一段本身約 50 秒）；ST-82 台詞把話講完整，放寬到 72 秒。
 ## NE-685 中間交給玩家走三段，秒數改量「連續只能看」最長的那一段（約 48 秒），上限不變。
 const CUTSCENE_BUDGETS := {"ch1_o_counter": 40.0, "ch1_b_street_in": 20.0, "ch1_c09_wake": 45.0, "ch1_c14_home": 72.0}

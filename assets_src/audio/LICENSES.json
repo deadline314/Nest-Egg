@@ -867,9 +867,13 @@
   "page": "https://archive.org/details/Red_Library_Communications",
   "files_used": [
    "R18-23-Shortwave Radio Tunes Randomly.mp3",
+   "R19-50-Teletype Machine Printing.mp3",
    "R20-23-Dial Telephone and listen to rings.mp3"
   ],
   "outputs": [
+   "res://audio/sfx/film_print_01.ogg",
+   "res://audio/sfx/film_print_02.ogg",
+   "res://audio/sfx/film_print_03.ogg",
    "res://audio/sfx/gate_call_01.ogg",
    "res://audio/sfx/phone_dial_01.ogg",
    "res://audio/sfx/phone_dial_02.ogg",
@@ -2124,6 +2128,7 @@
    "res://audio/sfx/amb_kitchen_night_01.ogg",
    "res://audio/sfx/coat_wet_off_01.ogg",
    "res://audio/sfx/coat_wet_off_02.ogg",
+   "res://audio/sfx/film_sink_01.ogg",
    "res://audio/sfx/film_slip_lift_01.ogg",
    "res://audio/sfx/film_slip_lift_02.ogg",
    "res://audio/sfx/film_wade_step_01.ogg",
@@ -3953,6 +3958,8 @@
    "Cloth, Rustle/320141__owlstorm__blanket-movement-3.wav",
    "Cloth, Rustle/320143__owlstorm__blanket-movement-5.wav",
    "Cloth, Rustle/320144__owlstorm__blanket-movement-6.wav",
+   "Human/breath-male.wav",
+   "Human/gasp1.wav",
    "Paper/crumples1.wav",
    "Paper/crumples2.wav",
    "Paper/paper-sketchbook-page-flips-1.wav",
@@ -3972,6 +3979,7 @@
    "res://audio/sfx/dash_02.ogg",
    "res://audio/sfx/felt_slide_01.ogg",
    "res://audio/sfx/felt_slide_02.ogg",
+   "res://audio/sfx/film_gasp_01.ogg",
    "res://audio/sfx/film_slip_lift_01.ogg",
    "res://audio/sfx/film_slip_lift_02.ogg",
    "res://audio/sfx/janus_sheet_01.ogg",
@@ -4198,6 +4206,18 @@
    "res://audio/sfx/shot_rifle_01.ogg",
    "res://audio/sfx/shot_rifle_02.ogg",
    "res://audio/sfx/shot_rifle_03.ogg"
+  ]
+ },
+ "oga_underwater-or-space-engine-rumble": {
+  "title": "underwater or space engine rumble",
+  "author": "gmason",
+  "license": "CC0-1.0",
+  "page": "https://opengameart.org/content/underwater-or-space-engine-rumble",
+  "files_used": [
+   "underwater_engine.mp3"
+  ],
+  "outputs": [
+   "res://audio/sfx/film_sink_01.ogg"
   ]
  },
  "oga_water-splash-and-sand-footsteps": {

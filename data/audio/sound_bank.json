@@ -4939,6 +4939,36 @@
    ],
    "volume_db": 0.8,
    "note": "變電箱最後一下，整個屋頂暗掉：爆一聲，嗡聲往下掉到沒有"
+  },
+  "film_gasp": {
+   "files": [
+    "res://audio/sfx/film_gasp_01.ogg"
+   ],
+   "pack": "oga_sound-effects-pack",
+   "volume_db": -6.0,
+   "note": "ST-89：開場鏡 5：送件的人在電話亭醒來，猛吸一口氣，後面跟著三口喘"
+  },
+  "film_print": {
+   "files": [
+    "res://audio/sfx/film_print_01.ogg",
+    "res://audio/sfx/film_print_02.ogg",
+    "res://audio/sfx/film_print_03.ogg"
+   ],
+   "pack": "ia_red-library-communications",
+   "volume_db": -12.0,
+   "note": "ST-89：開場鏡 5：牆上的機器印收據，印一行響一下"
+  },
+  "film_sink": {
+   "files": [
+    "res://audio/sfx/film_sink_01.ogg"
+   ],
+   "pack": [
+    "oga_40-cc0-water-splash-slime-sfx",
+    "oga_underwater-or-space-engine-rumble"
+   ],
+   "volume_db": -6.0,
+   "note": "ST-89：開場鏡 3：整個人掉進水裡，外面的聲音全悶掉，氣泡越來越少；8 秒一次",
+   "loop": true
   }
  }
 }

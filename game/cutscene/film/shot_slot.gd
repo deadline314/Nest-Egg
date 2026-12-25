@@ -4,8 +4,8 @@ extends FilmShot
 const SLOT := Vector2(958, 512)      ## 紙從這裡出來（s5_slot 的開口中間偏下）
 const PRINT := [0.35, 2.7]        ## 第幾秒開始印、印完
 const FIT := 0.66
-const GRAB := 3.5
-const PULL := 4.25
+const GRAB := 4.75           ## 等廣播念完才伸手，不會擋到字幕
+const PULL := 5.45
 
 var _camera: Node2D
 var _paper: Node2D
@@ -28,7 +28,8 @@ func _build() -> void:
 	_paper.scale = Vector2.ONE * FIT
 	_clip.add_child(_paper)
 	_paper.add_child(ReceiptSlip.new())
-	_hand = plate(_camera, "opening/s5_hand", Vector2.ZERO, Vector2(640, 420))
+	_hand = plate(_camera, "opening/s5_hand", Vector2.ZERO, Vector2(300, 370))   # 食指和中指尖
+	tune(_hand, {"nudge_count": 1, "nudge_at": [Vector4(470, 400, 95, 190)]})
 
 
 ## 印表機一行一行走：每一行快快推一下再停。
@@ -48,7 +49,7 @@ func _show(t: float) -> void:
 	_paper.position = Vector2(400.0, full * (printed(t) - 0.5) + 16.0 * pulled) + shake * held * 0.5 + Vector2(150.0, 700.0) * pulled * pulled
 	_paper.rotation = 0.012 * sin(t * 2.2) * printed(t) + 0.12 * pulled
 	_paper.modulate = Color(0.86, 0.93, 1.0)
-	var reach := smoothstep(2.9, GRAB, t)
-	_hand.position = Vector2(1050.0, 830.0) + Vector2(460.0, 420.0) * (1.0 - reach) + shake + Vector2(150.0, 700.0) * pulled * pulled
+	var reach := smoothstep(GRAB - 0.6, GRAB, t)
+	_hand.position = Vector2(962.0, 850.0) + Vector2(460.0, 420.0) * (1.0 - reach) + shake + Vector2(150.0, 700.0) * pulled * pulled
 	_hand.scale = Vector2.ONE * 0.72
-	tune(_hand, {"tint": Vector3(0.86, 0.94, 1.0)})
+	tune(_hand, {"tint": Vector3(0.62, 0.72, 0.84), "nudge_by": [Vector2(-30.0, 4.0) * held]})   # 拇指捏過來

@@ -13,6 +13,9 @@ const RUN_SPEED := 960.0         ## 屋頂往後退多快（畫面像素／秒�
 const LEAN := -0.55              ## 鏡頭往右衝，雨看起來往左斜
 const STEP := 0.31               ## 送件的人一步幾秒
 
+## 他身上會各自晃的地方（s2_run 的像素：中心、半徑）：頭、箱子和手、衣襬、前面的大腿、後面的大腿。
+const PARTS := [Vector4(930, 120, 190, 170), Vector4(1000, 370, 230, 200), Vector4(620, 400, 150, 110), Vector4(850, 620, 130, 170), Vector4(640, 640, 130, 170)]
+
 var _sky: Sprite2D
 var _deck: Sprite2D
 var _behind: Node2D
@@ -41,7 +44,8 @@ func _build() -> void:
 		_men.append(sprite)
 	glowing_sketch(self, _paint_torches)
 	sketch(self, func(canvas: Node2D, t: float) -> void: rain(canvas, t, 240, 0.25, Color(0.6, 0.72, 0.86, 0.30), 0, [], LEAN))
-	_runner = plate(self, "opening/s2_run", Vector2.ZERO, Vector2(784, 1056))
+	_runner = plate(self, "opening/s2_run", Vector2.ZERO, Vector2(800, 620))   # 只拍上半身，腿在畫面外
+	tune(_runner, {"nudge_count": PARTS.size(), "nudge_at": PARTS})
 	sketch(self, _paint_front)
 
 
@@ -63,12 +67,17 @@ func _show(t: float) -> void:
 		_men[i].position = _man_at(i, t)
 	var beat := t * PI / STEP
 	var hurry := smoothstep(3.6, 5.4, t)
-	_runner.scale = Vector2.ONE * 0.98
-	_runner.position = Vector2(1130.0 + 170.0 * hurry + 16.0 * sin(beat), 1120.0 - 34.0 * absf(sin(beat)))
+	_runner.scale = Vector2.ONE * (1.5 + 0.06 * hurry)
+	_runner.position = Vector2(1190.0 + 150.0 * hurry + 16.0 * sin(beat), 1120.0 - 34.0 * absf(sin(beat)))
 	_runner.rotation = 0.035 * sin(beat) + 0.05 * hurry
 	# 手電筒掃到他背上的時候，背後亮一下。
 	var lit := exp(-pow((_aim(t) + 0.06) / 0.10, 2.0))
-	tune(_runner, {"tint": Vector3(0.50, 0.58, 0.70).lerp(Vector3(0.98, 1.02, 1.08), lit * 0.75)})
+	tune(_runner, {"tint": Vector3(0.36, 0.44, 0.56).lerp(Vector3(0.72, 0.78, 0.86), lit * 0.8), "nudge_by": [
+		Vector2(4.0 * sin(beat + 0.9), 9.0 * absf(sin(beat - 0.5))),
+		Vector2(5.0 * sin(beat), 15.0 * absf(sin(beat - 0.9))),
+		Vector2(-10.0 + 9.0 * sin(t * 13.0), 12.0 * sin(t * 13.0 - 1.1)),
+		Vector2(30.0 * sin(beat), -26.0 * sin(beat)),
+		Vector2(-30.0 * sin(beat), 26.0 * sin(beat))]})
 
 
 ## 手電筒往哪裡照（弧度，負的往上）：跑步的手在晃，光也跟著晃。

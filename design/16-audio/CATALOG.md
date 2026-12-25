@@ -225,7 +225,7 @@
 | AMB-0268 | 10.0 | oga_tiny-naval-battle-sounds-set／qubodup-NavalBattleSoundSet-cc0/BattleShipMovementAmbient.wav |  |  |
 | AMB-0269 | 10.0 | oga_tiny-naval-battle-sounds-set／qubodup-NavalBattleSoundSet-cc0/ogg/BattleShipMovementAmbient.ogg |  |  |
 | AMB-0270 | 84.6 | oga_underwater-or-space-engine-rumble／deep_rumble.ogg |  |  |
-| AMB-0271 | 84.6 | oga_underwater-or-space-engine-rumble／underwater_engine.mp3 |  |  |
+| AMB-0271 | 84.6 | oga_underwater-or-space-engine-rumble／underwater_engine.mp3 |  | P-ENV-179 |
 | AMB-0272 | 84.6 | oga_underwater-or-space-engine-rumble／underwater_or_space_engine_0.ogg |  |  |
 | AMB-0273 | 22.8 | oga_unleeched-sound-effects-pack／lab-ambience.wav |  |  |
 | AMB-0274 | 2.5 | oga_war-on-water-sndfx／Airplanes/helicopter.ogg |  |  |
@@ -2926,7 +2926,7 @@
 | MEC-0217 | 3.2 | oga_old-elevator-door／old_elevator_door.mp3 |  | P-ENV-030、P-ENV-073 |
 | MEC-0218 | 0.2 | oga_small-metal-clasp-open-close-switching／small_metal_clasp.mp3 |  |  |
 | MEC-0219 | 8.7 | ia_red-library-communications／R16-41-Typewriter Roller Movements.mp3 |  |  |
-| MEC-0220 | 50.9 | ia_red-library-communications／R19-50-Teletype Machine Printing.mp3 |  |  |
+| MEC-0220 | 50.9 | ia_red-library-communications／R19-50-Teletype Machine Printing.mp3 |  | P-ENV-181 |
 | MEC-0221 | 25.0 | ia_red-library-communications／R20-01-Manual Typewriter in Office.mp3 |  |  |
 | MEC-0222 | 24.9 | ia_red-library-communications／R20-02-Manual Typewriter.mp3 |  |  |
 | MEC-0223 | 20.8 | ia_red-library-communications／R20-10-Fast Typing on Manual Typewriter.mp3 |  |  |
@@ -6018,7 +6018,7 @@
 | VOX-0019 | 0.7 | oga_40-cc0-water-splash-slime-sfx／bubble_01.ogg |  | P-ENV-138 |
 | VOX-0020 | 0.4 | oga_40-cc0-water-splash-slime-sfx／bubble_02.ogg |  | P-ENV-138 |
 | VOX-0021 | 0.6 | oga_40-cc0-water-splash-slime-sfx／bubble_03.ogg |  | P-ENV-138 |
-| VOX-0022 | 7.3 | oga_40-cc0-water-splash-slime-sfx／loop_bubbles_02.ogg |  | P-ENV-157 |
+| VOX-0022 | 7.3 | oga_40-cc0-water-splash-slime-sfx／loop_bubbles_02.ogg |  | P-ENV-157、P-ENV-179 |
 | VOX-0023 | 4.4 | oga_40-cc0-water-splash-slime-sfx／loop_bubbles_1.ogg |  |  |
 | VOX-0024 | 6.8 | oga_40-cc0-water-splash-slime-sfx／loop_rain.ogg |  |  |
 | VOX-0025 | 3.4 | oga_40-cc0-water-splash-slime-sfx／loop_water_01.ogg |  |  |
@@ -6043,7 +6043,7 @@
 | VOX-0044 | 1.4 | oga_40-cc0-water-splash-slime-sfx／splash_01.ogg | splash for puddle |  |
 | VOX-0045 | 0.7 | oga_40-cc0-water-splash-slime-sfx／splash_02.ogg | splash for puddle | P-ENV-053、P-ENV-136 |
 | VOX-0046 | 0.8 | oga_40-cc0-water-splash-slime-sfx／splash_03.ogg | splash for puddle | P-ENV-138 |
-| VOX-0047 | 1.0 | oga_40-cc0-water-splash-slime-sfx／splash_04.ogg |  | P-ENV-136 |
+| VOX-0047 | 1.0 | oga_40-cc0-water-splash-slime-sfx／splash_04.ogg |  | P-ENV-136、P-ENV-179 |
 | VOX-0048 | 1.2 | oga_40-cc0-water-splash-slime-sfx／splash_05.ogg |  | P-ENV-053 |
 | VOX-0049 | 0.5 | oga_40-cc0-water-splash-slime-sfx／splash_06.ogg |  | P-HIT-032、P-HIT-043、P-ENV-110、P-ENV-118、P-ENV-121 |
 | VOX-0050 | 1.3 | oga_40-cc0-water-splash-slime-sfx／splash_07.ogg |  | P-ENV-053 |
@@ -6051,7 +6051,7 @@
 | VOX-0052 | 0.4 | oga_40-cc0-water-splash-slime-sfx／splash_09.ogg |  | P-ENV-169、P-ENV-176、P-HIT-032、P-ENV-111、P-ENV-119、P-ENV-120、P-ENV-121 |
 | VOX-0053 | 0.3 | oga_40-cc0-water-splash-slime-sfx／splash_10.ogg |  | P-ENV-169、P-ENV-176、P-HIT-032、P-ENV-111、P-ENV-119、P-ENV-120、P-ENV-121、P-ENV-122 |
 | VOX-0054 | 1.1 | oga_40-cc0-water-splash-slime-sfx／splash_11.ogg |  |  |
-| VOX-0055 | 0.8 | oga_40-cc0-water-splash-slime-sfx／splash_12.ogg |  | P-ENV-169、P-ENV-176、P-HIT-032、P-ENV-053、P-ENV-111、P-ENV-119、P-ENV-120、P-ENV-121、P-ENV-122 |
+| VOX-0055 | 0.8 | oga_40-cc0-water-splash-slime-sfx／splash_12.ogg |  | P-ENV-169、P-ENV-176、P-HIT-032、P-ENV-053、P-ENV-111、P-ENV-119、P-ENV-120、P-ENV-121、P-ENV-122、P-ENV-179 |
 | VOX-0056 | 0.8 | oga_40-cc0-water-splash-slime-sfx／splash_13.ogg |  | P-HIT-032、P-HIT-043、P-ENV-110、P-ENV-112、P-ENV-117、P-ENV-121 |
 | VOX-0057 | 0.6 | oga_40-cc0-water-splash-slime-sfx／splash_14.ogg |  | P-ENV-053 |
 | VOX-0058 | 0.5 | oga_40-cc0-water-splash-slime-sfx／splash_15.ogg |  | P-HIT-032、P-HIT-043、P-ENV-053、P-ENV-110、P-ENV-112、P-ENV-117、P-ENV-118、P-ENV-121 |
@@ -6557,14 +6557,14 @@
 | VOX-0583 | 0.7 | oga_sound-effects-pack／Human/attention-whistle.wav |  |  |
 | VOX-0584 | 16.1 | oga_sound-effects-pack／Human/breath-female.wav |  |  |
 | VOX-0585 | 4.3 | oga_sound-effects-pack／Human/breath-female2.wav |  |  |
-| VOX-0586 | 19.9 | oga_sound-effects-pack／Human/breath-male.wav |  |  |
+| VOX-0586 | 19.9 | oga_sound-effects-pack／Human/breath-male.wav |  | P-ENV-180 |
 | VOX-0587 | 0.3 | oga_sound-effects-pack／Human/click-finger-snap.wav |  |  |
 | VOX-0588 | 1.1 | oga_sound-effects-pack／Human/cough1.wav |  |  |
 | VOX-0589 | 1.6 | oga_sound-effects-pack／Human/cough2.wav |  |  |
 | VOX-0590 | 0.9 | oga_sound-effects-pack／Human/cough3.wav |  |  |
 | VOX-0591 | 2.5 | oga_sound-effects-pack／Human/drink-sip-and-swallow.wav |  |  |
 | VOX-0592 | 1.3 | oga_sound-effects-pack／Human/freakedbreath.wav |  |  |
-| VOX-0593 | 5.2 | oga_sound-effects-pack／Human/gasp1.wav |  |  |
+| VOX-0593 | 5.2 | oga_sound-effects-pack／Human/gasp1.wav |  | P-ENV-180 |
 | VOX-0594 | 1.2 | oga_sound-effects-pack／Human/laugh1.wav |  |  |
 | VOX-0595 | 15.3 | oga_sound-effects-pack／Human/scared-breathing.wav |  |  |
 | VOX-0596 | 0.6 | oga_sound-effects-pack／Human/shh1.wav |  |  |

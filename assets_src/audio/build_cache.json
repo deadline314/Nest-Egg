@@ -1057,6 +1057,26 @@
    "fp": "b6269195dee76e54f35328fbf75d9aac3301781f",
    "sha1": "0b0f93e0c866e7065330b8174db72c125fdfa361"
   },
+  "audio/sfx/film_gasp_01.ogg": {
+   "fp": "c1c7f7babd395632d9a4745150b828080097dfa9",
+   "sha1": "8df90dabc5304c175b5cf3b9b033def9a87eb499"
+  },
+  "audio/sfx/film_print_01.ogg": {
+   "fp": "f37857357a462b3b511361dbab957a82a1ace500",
+   "sha1": "8069fa197e2ce2338fb9df5700ffe9089e9f52ea"
+  },
+  "audio/sfx/film_print_02.ogg": {
+   "fp": "d03002a6395e700933f69e64987c26a686d0b694",
+   "sha1": "6a26532485949a090d7927d24a3841da95bd65ac"
+  },
+  "audio/sfx/film_print_03.ogg": {
+   "fp": "b6f2b627f9b8086dcb4140d0c60f8dfcabbdd2a4",
+   "sha1": "13ab950211ba7064ccdea2021791b9b99d921a58"
+  },
+  "audio/sfx/film_sink_01.ogg": {
+   "fp": "5cfbbf5d92adb79ac4bf455d68fc4e509af73166",
+   "sha1": "ff4d44e67d83538ac75bd4ff0fe674dc3695807b"
+  },
   "audio/sfx/film_slip_lift_01.ogg": {
    "fp": "b382b2121753f9d853e38bc1c619a6a5ea0311c9",
    "sha1": "4d6198b0b2dca50564416e800135a8556a00c49c"

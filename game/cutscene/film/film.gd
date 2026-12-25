@@ -17,6 +17,7 @@ var leave := 0.0
 ## 正在播的和下一個鏡頭；播過的就放掉，不讓整支片子的圖同時佔著顯示卡。
 var _ready_shots: Dictionary[int, FilmShot] = {}
 var _art: Dictionary[String, Texture2D] = {}
+var _scripts: Array[GDScript] = []       ## 每個鏡頭的程式：開片前先全部讀好，播到一半再讀會頓
 var _stage: Node2D
 var _dark: ColorRect
 var _grade: ColorRect
@@ -55,12 +56,14 @@ static func read(id: String) -> Dictionary:
 func _ready() -> void:
 	if shots.is_empty():
 		return
+	for shot: Dictionary in shots:
+		_scripts.append(load("res://game/cutscene/film/shot_%s.gd" % shot["id"]))
 	_stage = Node2D.new()
 	add_child(_stage)
 	_dark = _cover(Rect2(Vector2.ZERO, FilmShot.FRAME))
 	_grade = _cover(Rect2(Vector2.ZERO, FilmShot.FRAME))
 	var look := ShaderMaterial.new()
-	look.shader = preload("res://game/cutscene/film/film_grade.gdshader")
+	look.shader = preload("res://game/cutscene/film/film_grade.gdshader") if LightQuality.film_grade() else preload("res://game/cutscene/film/film_vignette.gdshader")
 	_grade.material = look
 	for y: float in [0.0, FilmShot.FRAME.y - bar] if bar > 0.0 else []:
 		_cover(Rect2(0.0, y, FilmShot.FRAME.x, bar)).color = Color.BLACK
@@ -164,7 +167,7 @@ func _wanted(index: int, path: String) -> bool:
 
 func _shot(index: int) -> FilmShot:
 	if not _ready_shots.has(index):
-		var shot := (load("res://game/cutscene/film/shot_%s.gd" % shots[index]["id"]) as GDScript).new() as FilmShot
+		var shot := _scripts[index].new() as FilmShot
 		shot.seconds = shots[index]["seconds"]
 		_stage.add_child(shot)
 		_ready_shots[index] = shot

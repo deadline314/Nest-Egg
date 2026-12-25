@@ -506,6 +506,7 @@ STAGED_TALKS = {
 }
 # 圖鑑裡可以重看的過場（ST-16）與它們的名稱；看過才會出現，重看不改進度（Story.replay）。
 REPLAY_TITLES = {
+    "ch1_o_film": "序章　誰付的",
     "ch1_b_street_in": "第一章　帶傘了嗎",
     "ch1_c09_wake": "第一章　初次建檔",
     "ch1_c14_home": "第一章　回家",

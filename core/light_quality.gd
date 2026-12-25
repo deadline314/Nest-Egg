@@ -14,9 +14,9 @@ const DESCRIPTIONS: Dictionary[int, String] = {
 	Tier.HIGH: "使用全部光影效果。",
 }
 const SETTINGS: Dictionary[int, Dictionary] = {
-	Tier.LOW: {"render_lines": 540, "max_lights": 8, "shadow_lights": 1, "shadow_filter": Light2D.SHADOW_FILTER_NONE, "post_effects": 0.0, "smooth_glow": false, "volumetrics": false, "shaft_detail": 0.0, "normal_maps": false, "wall_shadow_lights": 0},
-	Tier.MEDIUM: {"render_lines": 810, "max_lights": 14, "shadow_lights": 2, "shadow_filter": Light2D.SHADOW_FILTER_PCF5, "post_effects": 0.0, "smooth_glow": true, "volumetrics": true, "shaft_detail": 0.5, "normal_maps": true, "wall_shadow_lights": 2},
-	Tier.HIGH: {"render_lines": 0, "max_lights": 24, "shadow_lights": 4, "shadow_filter": Light2D.SHADOW_FILTER_PCF5, "post_effects": 1.0, "smooth_glow": true, "volumetrics": true, "shaft_detail": 1.0, "normal_maps": true, "wall_shadow_lights": 4},
+	Tier.LOW: {"render_lines": 540, "max_lights": 8, "shadow_lights": 1, "shadow_filter": Light2D.SHADOW_FILTER_NONE, "post_effects": 0.0, "smooth_glow": false, "volumetrics": false, "shaft_detail": 0.0, "normal_maps": false, "wall_shadow_lights": 0, "film_grade": false},
+	Tier.MEDIUM: {"render_lines": 810, "max_lights": 14, "shadow_lights": 2, "shadow_filter": Light2D.SHADOW_FILTER_PCF5, "post_effects": 0.0, "smooth_glow": true, "volumetrics": true, "shaft_detail": 0.5, "normal_maps": true, "wall_shadow_lights": 2, "film_grade": true},
+	Tier.HIGH: {"render_lines": 0, "max_lights": 24, "shadow_lights": 4, "shadow_filter": Light2D.SHADOW_FILTER_PCF5, "post_effects": 1.0, "smooth_glow": true, "volumetrics": true, "shaft_detail": 1.0, "normal_maps": true, "wall_shadow_lights": 4, "film_grade": true},
 }
 
 
@@ -68,3 +68,8 @@ static func wall_shadow_lights() -> int:
 
 static func normal_maps() -> bool:
 	return SETTINGS[tier()]["normal_maps"]
+
+
+## 動畫（Film）要不要完整的調色、顆粒和模糊；低檔只壓暗四角，模糊改取一兩點。
+static func film_grade() -> bool:
+	return SETTINGS[tier()]["film_grade"]

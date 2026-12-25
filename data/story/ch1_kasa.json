@@ -1612,7 +1612,7 @@
     }
    ],
    "title": "第一章　帶傘了嗎",
-   "gallery_order": 0,
+   "gallery_order": 1,
    "title_ja": "第一章　傘は持ったか",
    "title_en": "Chapter 1: Did You Bring an Umbrella?"
   },
@@ -8671,7 +8671,7 @@
    ],
    "then": "ch1_t_clinic_tray_prompt",
    "title": "第一章　初次建檔",
-   "gallery_order": 1,
+   "gallery_order": 2,
    "title_ja": "第一章　初回登録",
    "title_en": "Chapter 1: First Registration"
   },
@@ -10036,7 +10036,7 @@
    ],
    "completion_policy": "main_flags_v1",
    "title": "第一章　回家",
-   "gallery_order": 2,
+   "gallery_order": 3,
    "title_ja": "第一章　帰宅",
    "title_en": "Chapter 1: Coming Home"
   },
@@ -12712,6 +12712,20 @@
      "en": "As long as he's all right. I'll stop waiting for today, then."
     }
    ]
+  },
+  "ch1_o_film": {
+   "mode": "animated",
+   "budget": 100.0,
+   "steps": [
+    {
+     "do": "film",
+     "id": "opening"
+    }
+   ],
+   "title": "序章　誰付的",
+   "gallery_order": 0,
+   "title_ja": "序章　誰が払った",
+   "title_en": "Prologue: Who Paid"
   },
   "ch1_o_counter": {
    "mode": "animated",

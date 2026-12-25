@@ -5,6 +5,7 @@ extends Node2D
 
 const PAPER := Vector2(330.0, 560.0)
 const MARGIN := 26.0
+const GAP := 18.0
 const INK := Color(0.16, 0.17, 0.22, 0.92)
 const COPY := {
 	"zh": {"office": "沉港市復原服務", "title": "收據", "rows": [["復原費", "12"], ["其餘費用", "已付清"], ["次數", "第 4 次"], ["付款人", ""]]},
@@ -35,20 +36,30 @@ func _draw() -> void:
 	_write(copy["title"], y, 42, HORIZONTAL_ALIGNMENT_CENTER)
 	y += 30.0
 	draw_dashed_line(Vector2(-half.x + MARGIN, y), Vector2(half.x - MARGIN, y), INK, 2.5, 9.0)
+	var size := _row_size(copy["rows"])
 	for row: Array in copy["rows"]:
 		y += 76.0
-		_write(row[0], y, 32, HORIZONTAL_ALIGNMENT_LEFT)
+		_write(row[0], y, size, HORIZONTAL_ALIGNMENT_LEFT)
 		if str(row[1]).is_empty():
 			draw_line(Vector2(0.0, y + 8.0), Vector2(half.x - MARGIN, y + 8.0), INK, 2.5, true)
 		else:
-			_write(row[1], y, 32, HORIZONTAL_ALIGNMENT_RIGHT)
+			_write(row[1], y, size, HORIZONTAL_ALIGNMENT_RIGHT)
+
+
+## 每一列左右兩邊的字中間要留空；全部的列用同一個大小。
+static func _row_size(rows: Array) -> int:
+	var font := UiKit.font()
+	var size := 32
+	for row: Array in rows:
+		while size > 14 and font.get_string_size(row[0], HORIZONTAL_ALIGNMENT_LEFT, -1, size).x + font.get_string_size(row[1], HORIZONTAL_ALIGNMENT_LEFT, -1, size).x + GAP > PAPER.x - MARGIN * 2.0:
+			size -= 1
+	return size
 
 
 ## 太長的字縮小到放得下。
 func _write(text: String, y: float, size: int, align: HorizontalAlignment) -> void:
 	var font := UiKit.font()
 	var room := PAPER.x - MARGIN * 2.0
-	var limit := room if align == HORIZONTAL_ALIGNMENT_CENTER else room * 0.56
-	while size > 14 and font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > limit:
+	while size > 14 and font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > room:
 		size -= 1
 	draw_string(font, Vector2(-PAPER.x * 0.5 + MARGIN, y), text, align, room, size, INK)

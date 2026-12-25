@@ -1,15 +1,36 @@
 extends RefCounted
-## 畫好的動畫：圖和聲音都在、字幕落在自己的鏡頭裡而且放得下。
+## 開場動畫（ST-89）：圖都在、字幕落在自己的鏡頭裡而且放得下、整支比 90 秒長一點、播完與跳過都會收乾淨。
 
+const SCENE := &"ch1_o_film"
 const SMALLEST := 30     ## 字幕縮到比這個小就讀不到
 
 
 static func run(s: TestSuite) -> void:
 	_check_data(s)
+	var level_group := UiLayers.HIDES_LEVEL_GROUP
+	for way in ["skip", "whole"]:
+		var player := CutscenePlayer.new()
+		player.speed = 1.0 if way == "skip" else 40.0
+		var done: Array[StringName] = []
+		player.finished.connect(func(id: StringName) -> void: done.append(id))
+		s.runner.add_child(player)
+		player.play(SCENE, Story._scenes[String(SCENE)])
+		await s.frames(6)
+		s.check(player.is_in_group(level_group) and GameplayLock.is_locked(), "開場動畫 %s：播的時候蓋住關卡、鎖住操作" % way)
+		s.check(not player._stage_holder.visible, "開場動畫 %s：播的時候舞台收起來，不會有人疊在畫面上" % way)
+		if way == "skip":
+			player.skip()
+		for frame in 600:
+			if not done.is_empty():
+				break
+			await s.frames(1)
+		await s.frames(2)
+		s.check(done == [SCENE] and not is_instance_valid(player), "開場動畫 %s：會結束並收掉" % way)
+		s.check(s.runner.get_tree().get_nodes_in_group(level_group).is_empty() and not GameplayLock.is_locked(), "開場動畫 %s：之後關卡露出來、可以操作" % way)
 
 
 static func _check_data(s: TestSuite) -> void:
-	for id: String in ["notebook"]:
+	for id: String in ["opening", "notebook"]:
 		var film := Film.open(id)
 		s.check(film != null, "動畫 %s 讀得到" % id)
 		if film == null:
@@ -33,5 +54,7 @@ static func _check_data(s: TestSuite) -> void:
 				var wide := UiKit.font().get_string_size(line.get(code, ""), HORIZONTAL_ALIGNMENT_LEFT, -1, SMALLEST).x
 				s.check(wide > 0.0 and wide <= FilmCaptions.ROOM, "字幕（%s）一行放得下：%s" % [code, line.get(code, "")])
 		film.free()
+	var long := Film.seconds_of("opening")
+	s.check(long > 90.0 and long < 110.0, "開場動畫比 90 秒長一點（%.1f）" % long)
 	var wrong := CutsceneChecker.validate("film", {"steps": [{"do": "film", "id": "nothing"}]}, {})
 	s.check(not wrong.is_empty(), "寫錯動畫名稱會被抓到")

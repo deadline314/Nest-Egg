@@ -1,0 +1,33 @@
+{
+ "about": "開場動畫「誰付的」（ST-89）。改了長度要告訴配聲音的人。",
+ "sound": "res://audio/film/opening.ogg",
+ "sound_from": ["res://audio/sfx/amb_rain_01.ogg", "res://audio/sfx/amb_rain_canopy_01.ogg", "res://audio/sfx/amb_rain_window_01.ogg", "res://audio/sfx/amb_wind_01.ogg", "res://audio/sfx/brush_cloth_01.ogg", "res://audio/sfx/brush_cloth_02.ogg", "res://audio/sfx/brush_cloth_03.ogg", "res://audio/sfx/brush_cloth_04.ogg", "res://audio/sfx/ch2_radio_static_01.ogg", "res://audio/sfx/film_fall_01.ogg", "res://audio/sfx/film_gasp_01.ogg", "res://audio/sfx/film_print_01.ogg", "res://audio/sfx/film_print_02.ogg", "res://audio/sfx/film_print_03.ogg", "res://audio/sfx/film_sink_01.ogg", "res://audio/sfx/film_slip_lift_01.ogg", "res://audio/sfx/film_slip_lift_02.ogg", "res://audio/sfx/film_stall_bowl_01.ogg", "res://audio/sfx/film_stall_bowl_02.ogg", "res://audio/sfx/film_stall_bowl_03.ogg", "res://audio/sfx/film_stall_bowl_04.ogg", "res://audio/sfx/film_wade_step_01.ogg", "res://audio/sfx/film_wade_step_02.ogg", "res://audio/sfx/film_wade_step_03.ogg", "res://audio/sfx/film_wade_step_04.ogg", "res://audio/sfx/foley_paper_01.ogg", "res://audio/sfx/foley_paper_02.ogg", "res://audio/sfx/foley_paper_03.ogg", "res://audio/sfx/foley_paper_04.ogg", "res://audio/sfx/janus_glass_slap_01.ogg", "res://audio/sfx/janus_glass_slap_02.ogg", "res://audio/sfx/janus_glass_slap_03.ogg", "res://audio/sfx/jump_01.ogg", "res://audio/sfx/jump_02.ogg", "res://audio/sfx/jump_03.ogg", "res://audio/sfx/lamp_buzz_01.ogg", "res://audio/sfx/low_health_01.ogg", "res://audio/sfx/mat_wet_01.ogg", "res://audio/sfx/mat_wet_02.ogg", "res://audio/sfx/mat_wet_03.ogg", "res://audio/sfx/mat_wet_04.ogg", "res://audio/sfx/mat_wet_05.ogg", "res://audio/sfx/mat_wet_06.ogg", "res://audio/sfx/prop_loop_neon_01.ogg", "res://audio/sfx/radio_on_01.ogg", "res://audio/sfx/radio_on_02.ogg", "res://audio/sfx/shot_enemy_01.ogg", "res://audio/sfx/step_concrete_01.ogg", "res://audio/sfx/step_concrete_02.ogg", "res://audio/sfx/step_concrete_03.ogg", "res://audio/sfx/step_concrete_04.ogg", "res://audio/sfx/step_concrete_05.ogg", "res://audio/sfx/step_concrete_06.ogg", "res://audio/sfx/step_wet_01.ogg", "res://audio/sfx/step_wet_02.ogg", "res://audio/sfx/step_wet_03.ogg", "res://audio/sfx/step_wet_04.ogg", "res://audio/sfx/step_wet_05.ogg", "res://audio/sfx/step_wet_06.ogg", "res://audio/sfx/thunder_far_01.ogg", "res://audio/sfx/thunder_far_02.ogg", "res://audio/sfx/thunder_far_03.ogg", "res://audio/sfx/thunder_far_04.ogg", "res://audio/sfx/yong_glass_wipe_01.ogg", "res://audio/sfx/yong_glass_wipe_02.ogg", "res://audio/sfx/yong_glass_wipe_03.ogg", "res://audio/sfx/yong_glass_wipe_04.ogg", "res://audio/sfx/yong_page_keep_01.ogg", "res://audio/sfx/yong_page_keep_02.ogg", "res://audio/sfx/yong_page_keep_03.ogg", "res://audio/sfx/yong_page_pick_01.ogg", "res://audio/sfx/yong_page_pick_02.ogg", "res://audio/sfx/yong_page_pick_03.ogg"],
+ "bar": 60,
+ "leave": 0.7,
+ "shots": [
+  {"id": "fall", "seconds": 12.0, "art": ["opening/s1_deep", "opening/s1_water", "opening/s1_well", "opening/s1_pipe", "opening/s1_pipes", "opening/s1_tower", "opening/s1_cloud"]},
+  {"id": "chase", "seconds": 5.4, "art": ["opening/s2_gunner", "opening/s2_brute", "opening/s2_bg", "opening/s2_deck", "opening/s2_run"]},
+  {"id": "leap", "seconds": 3.2, "art": ["opening/s2_bg", "opening/s2_gunner", "opening/s2_brute", "opening/s2_leap"]},
+  {"id": "slip", "seconds": 3.4, "art": ["opening/s2_edge", "opening/s2_hand"]},
+  {"id": "sink", "seconds": 8.0, "art": ["opening/s3_bg", "opening/s3_box", "opening/s3_man"]},
+  {"id": "carry", "seconds": 14.0, "art": ["opening/s4_bg", "opening/s4_foot", "opening/s4_shin", "opening/s4_body", "opening/s4_courier", "opening/s4_lantern", "opening/s4_umbrella"]},
+  {"id": "booth", "seconds": 3.2, "art": ["opening/s5_street", "opening/s5_down"]},
+  {"id": "wake", "seconds": 6.2, "art": ["opening/s5_in", "opening/s5_down", "opening/s5_up"]},
+  {"id": "slot", "seconds": 6.2, "art": ["opening/s5_slot", "opening/s5_hand"]},
+  {"id": "stall", "seconds": 9.4, "art": ["opening/s6_stall", "opening/s6_guest", "opening/s6_talk", "opening/s6_shut"]},
+  {"id": "drift", "seconds": 5.2, "art": ["opening/s6_boots", "opening/s6_boots_slab", "opening/s6_boots_sole", "opening/s6_pick"]},
+  {"id": "read", "seconds": 3.8, "art": ["opening/s6_bg", "opening/s6_slip"]},
+  {"id": "receipt", "seconds": 5.0, "art": ["opening/s6_bg", "opening/s6_slab", "opening/s6_tail", "opening/s6_head", "opening/s6_body", "opening/s6_sole"]},
+  {"id": "pocket", "seconds": 1.9, "art": ["opening/s6_pocket", "opening/s6_pocket_lip"]},
+  {"id": "up", "seconds": 7.4, "art": ["opening/s7_up", "opening/s7_leap"]}
+ ],
+ "captions": [
+  {"shot": "wake", "at": 2.0, "for": 1.8, "zh": "歡迎回來。", "ja": "おかえり。", "en": "Welcome back."},
+  {"shot": "wake", "at": 4.3, "for": 3.2, "zh": "沉港市復原服務提醒您，", "ja": "沈港市復元サービスからのお知らせです。", "en": "Sinkport Restoration Service reminds you:"},
+  {"shot": "slot", "at": 1.4, "for": 3.0, "zh": "離開前請核對收據上的金額、次數和付款人。", "ja": "お帰りの前に、受領証の金額、回数、支払人をご確認ください。", "en": "check the amount, the count and the payer on your receipt before you leave."},
+  {"shot": "stall", "at": 0.7, "for": 3.7, "zh": "我跳過去的時候手都抓到牆邊了。可是上面都是水太滑了。", "ja": "跳んだとき、手はちゃんと縁に届いたんだよ。そこが水浸しで、滑って落ちた。", "en": "I jumped, and I even got my hand on the edge. It was soaking wet, so I slid right off."},
+  {"shot": "stall", "at": 4.7, "for": 2.0, "zh": "那你是頭先到還是腳先到？", "ja": "で、頭から落ちたのか、足からか？", "en": "So did you land head first or feet first?"},
+  {"shot": "stall", "at": 7.0, "for": 2.2, "zh": "我哪知道，醒來就在電話亭裡了。", "ja": "知らないよ。気がついたら電話ボックスの中だったし。", "en": "How would I know? I woke up in the phone booth."},
+  {"shot": "drift", "at": 1.7, "for": 2.6, "zh": "……欸，我剛剛手上是不是有抱東西？", "ja": "……あれ、俺、さっき何か抱えてなかった？", "en": "...Hey, wasn't I carrying something?"}
+ ]
+}

@@ -2616,6 +2616,22 @@
    },
    "tip": "依序：涉水兩步、碗筷兩下、收據離開水面、收進口袋"
   },
+  "film_opening_booth": {
+   "name": "開場動畫：落水與醒來",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "film_sink",
+     "film_gasp",
+     "film_print",
+     "film_print",
+     "film_print"
+    ],
+    "gap": 1.6
+   },
+   "tip": "依序：掉進水裡、醒來吸一口氣、機器印三行收據"
+  },
   "yong_cord_cut": {
    "name": "阿勇：線被拔掉以後",
    "group": "機關",
@@ -4036,6 +4052,15 @@
   ],
   "P-BGM-037": [
    "music_boss_inspector_2"
+  ],
+  "P-ENV-179": [
+   "film_opening_booth"
+  ],
+  "P-ENV-180": [
+   "film_opening_booth"
+  ],
+  "P-ENV-181": [
+   "film_opening_booth"
   ]
  }
 }

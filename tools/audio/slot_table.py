@@ -352,6 +352,9 @@ SFX = [
     ("film_wade_step", "ENV", "開場動畫：扛著人涉水", "鏡 4，每走一步播一次", "MOV", ["IMP"], {"kw": ["water", "splash", "footstep"], "dur": [0.05, 6.0]}),
     ("film_stall_bowl", "ENV", "開場動畫：麵攤碗筷", "鏡 4，麵攤的人照樣吃麵，零星播放", "ITM", ["IMP"], {"kw": ["bowl", "spoon", "wood"], "dur": [0.05, 6.0]}),
     ("film_slip_lift", "ENV", "開場動畫：收據離開水面", "鏡 6，凜把濕的收據撿起來", "ITM", ["MOV"], {"kw": ["paper", "water", "drip"], "dur": [0.05, 6.0]}),
+    ("film_sink", "ENV", "開場動畫：掉進水裡", "鏡 3，落水之後整段悶在水底", "AMB", ["IMP"], {"kw": ["splash", "water", "bubble"], "dur": [0.05, 12.0]}),
+    ("film_gasp", "ENV", "開場動畫：醒來吸一口氣", "鏡 5，送件的人在電話亭醒來", "VOX", [], {"kw": ["gasp", "breath"], "dur": [0.05, 6.0]}),
+    ("film_print", "ENV", "開場動畫：機器印收據", "鏡 5，印一行響一下", "MEC", ["ITM"], {"kw": ["teletype", "printer", "paper"], "dur": [0.02, 6.0]}),
     # ---- 介面 UIS
     ("ui_move", "UIS", "介面：游標移動", "選單、卡片、清單的游標移動（介面事件 focus）；最常響、最輕", "UIS", [], {"hint": ["ui_menu_move"], "dur": [0.0, 1.0]}),
     ("ui_confirm", "UIS", "介面：確認", "按下按鈕、確認選擇（介面事件 confirm）", "UIS", [], {"hint": ["ui_confirm"], "dur": [0.0, 1.5]}),
