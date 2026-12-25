@@ -1,0 +1,25 @@
+{
+ "about": "洪水那一夜（ST-99 第一部）。改了長度要告訴配聲音的人。",
+ "sound": "res://audio/film/flood.ogg",
+ "sound_from": ["res://audio/sfx/amb_drip_01.ogg", "res://audio/sfx/amb_kitchen_night_01.ogg", "res://audio/sfx/amb_machine_room_01.ogg", "res://audio/sfx/amb_rain_heavy_01.ogg", "res://audio/sfx/beep_01.ogg", "res://audio/sfx/beep_02.ogg", "res://audio/sfx/beep_03.ogg", "res://audio/sfx/brush_cloth_01.ogg", "res://audio/sfx/brush_cloth_02.ogg", "res://audio/sfx/brush_cloth_03.ogg", "res://audio/sfx/brush_cloth_04.ogg", "res://audio/sfx/door_drip_01.ogg", "res://audio/sfx/door_drip_02.ogg", "res://audio/sfx/door_drip_03.ogg", "res://audio/sfx/film_stall_bowl_01.ogg", "res://audio/sfx/film_stall_bowl_02.ogg", "res://audio/sfx/film_stall_bowl_03.ogg", "res://audio/sfx/film_stall_bowl_04.ogg", "res://audio/sfx/film_wade_step_01.ogg", "res://audio/sfx/film_wade_step_02.ogg", "res://audio/sfx/film_wade_step_03.ogg", "res://audio/sfx/film_wade_step_04.ogg", "res://audio/sfx/gate_scan_aim_01.ogg", "res://audio/sfx/gate_scan_aim_02.ogg", "res://audio/sfx/gate_scan_aim_03.ogg", "res://audio/sfx/lamp_buzz_01.ogg", "res://audio/sfx/low_health_01.ogg", "res://audio/sfx/mat_wet_01.ogg", "res://audio/sfx/mat_wet_02.ogg", "res://audio/sfx/mat_wet_03.ogg", "res://audio/sfx/mat_wet_04.ogg", "res://audio/sfx/mat_wet_05.ogg", "res://audio/sfx/mat_wet_06.ogg", "res://audio/sfx/power_up_01.ogg", "res://audio/sfx/prop_loop_gutter_01.ogg", "res://audio/sfx/prop_loop_steam_01.ogg", "res://audio/sfx/step_concrete_01.ogg", "res://audio/sfx/step_concrete_02.ogg", "res://audio/sfx/step_concrete_03.ogg", "res://audio/sfx/step_concrete_04.ogg", "res://audio/sfx/step_concrete_05.ogg", "res://audio/sfx/step_concrete_06.ogg", "res://audio/sfx/switch_01.ogg", "res://audio/sfx/switch_02.ogg", "res://audio/sfx/switch_03.ogg", "res://audio/sfx/thunder_far_01.ogg", "res://audio/sfx/thunder_far_02.ogg", "res://audio/sfx/thunder_far_03.ogg", "res://audio/sfx/thunder_far_04.ogg", "res://audio/sfx/ui_type_01.ogg", "res://audio/sfx/ui_type_02.ogg", "res://audio/sfx/ui_type_03.ogg", "res://audio/sfx/ui_type_04.ogg", "res://audio/sfx/yong_knees_01.ogg", "res://audio/sfx/yong_knees_02.ogg", "res://audio/sfx/yong_knees_03.ogg", "res://audio/sfx/yong_settle_01.ogg", "res://audio/sfx/yong_settle_02.ogg", "res://audio/sfx/yong_settle_03.ogg", "res://audio/sfx/yong_terminal_hand_01.ogg", "res://audio/sfx/yong_terminal_hand_02.ogg", "res://audio/sfx/yong_terminal_hand_03.ogg", "res://audio/sfx/yong_terminal_wake_01.ogg", "res://audio/sfx/yong_terminal_wake_02.ogg", "res://audio/sfx/yong_terminal_wake_03.ogg"],
+ "bar": 60,
+ "leave": 0,
+ "shots": [
+  {"id": "flood_stairs", "seconds": 9.0, "art": ["flood/stairs", "flood/carry_body", "flood/carry_front", "flood/carry_back", "flood/carry_lining"]},
+  {"id": "flood_room", "seconds": 10.0, "art": ["flood/room", "flood/kneel_body", "flood/kneel_head"]},
+  {"id": "flood_hands", "seconds": 7.0, "art": ["flood/hands_room", "flood/hands"]},
+  {"id": "flood_screen", "seconds": 10.0, "art": ["flood/armrest", "flood/hand"]},
+  {"id": "flood_face", "seconds": 8.0, "art": ["flood/room", "flood/face", "flood/face_talk"]},
+  {"id": "flood_press", "seconds": 2.8, "art": ["flood/armrest", "flood/hand"]},
+  {"id": "flood_blank", "seconds": 8.6, "art": ["flood/room", "flood/face", "flood/face_talk", "flood/face_blank"]},
+  {"id": "flood_kitchen", "seconds": 11.0, "art": ["flood/kitchen", "flood/kitchen_man", "flood/kitchen_away", "flood/kitchen_turned", "flood/kitchen_talk", "flood/kitchen_table"]}
+ ],
+ "captions": [
+  {"shot": "flood_room", "at": 6.6, "for": 3.0, "zh": "凜的記憶已讀取完成，可以復原。", "ja": "凛さんの記憶の読み取りが完了しました。復元できます。", "en": "Rin's memories have been read. She can be restored."},
+  {"shot": "flood_screen", "at": 1.0, "for": 5.4, "zh": "復原會用掉錨人的記憶，用掉的不會還。請本人確認。", "ja": "復元には錨の方の記憶を使います。使った記憶は戻りません。ご本人が確認してください。", "en": "Restoration uses the anchor's memories. They will not be returned. The anchor must confirm in person."},
+  {"shot": "flood_face", "at": 1.4, "for": 2.1, "zh": "妳現在答不了。", "ja": "お前は今、返事ができんからな。", "en": "You can't answer me right now."},
+  {"shot": "flood_face", "at": 4.8, "for": 2.0, "zh": "我來按吧。", "ja": "わしが押すぞ。", "en": "I'll press it for you."},
+  {"shot": "flood_kitchen", "at": 3.7, "for": 2.8, "zh": "妳醒啦？妳睡了三天。", "ja": "起きたか？　三日も寝てたんだぞ。", "en": "You're awake? You slept for three days."},
+  {"shot": "flood_kitchen", "at": 7.1, "for": 2.6, "zh": "先吃飯，菜要涼了。", "ja": "先に飯を食え、おかずが冷めちまう。", "en": "Eat first, the food's getting cold."}
+ ]
+}

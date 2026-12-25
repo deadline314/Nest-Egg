@@ -141,6 +141,11 @@ static func pick(index: int, salt: int) -> float:
 	return fposmod(sin(index * 127.1 + salt * 311.7) * 43758.5453, 1.0)
 
 
+## 在 at 眨一次眼：0＝張開，1＝閉上。
+static func blink(t: float, at: float) -> float:
+	return smoothstep(at, at + 0.07, t) * smoothstep(at + 0.24, at + 0.12, t)
+
+
 static func ease_between(from: float, to: float, value: float) -> float:
 	return smoothstep(from, to, value)
 
@@ -241,6 +246,41 @@ static func rain_rings(canvas: CanvasItem, t: float, area: Rect2, count: int, co
 		if age < 0.3:       # 打進水裡那一下彈起一小柱水
 			var high := lerpf(4.0, 17.0, down) * sin(PI * age / 0.3)
 			canvas.draw_line(at, at - Vector2(0.0, high), Color(color, color.a * 1.2 * (1.0 - age / 0.3)), lerpf(1.0, 2.2, down), true)
+
+
+## 一腳踩進水裡、一滴水打在硬的東西上：水珠往兩邊濺起來再掉下去。age 是濺起來之後幾秒，far 是濺多遠。
+static func burst(canvas: CanvasItem, at: Vector2, age: float, far: float, count: int, color: Color, salt := 0) -> void:
+	const LIFE := 0.5
+	if age <= 0.0 or age >= LIFE:
+		return
+	for i in count:
+		var throw := Vector2(lerpf(-1.0, 1.0, pick(i, salt + 1)), -lerpf(0.35, 1.15, pick(i, salt + 2))) * far
+		var where := at + throw * age * 2.4 + Vector2(0.0, far * 5.2 * age * age)
+		if where.y < at.y + 3.0:
+			canvas.draw_circle(where, lerpf(0.016, 0.008, age / LIFE) * far + 0.5, Color(color, color.a * (1.0 - age / LIFE)), true, -1.0, true)
+
+
+## 從 at 滴下來的水：掛一下、變大、掉到 floor_y，碰到地上濺開並留一圈波紋。every 是幾秒一滴。
+static func drip(canvas: CanvasItem, t: float, at: Vector2, floor_y: float, every: float, size: float, color: Color, salt := 0) -> void:
+	const HANG := 0.45
+	const PULL := 1500.0
+	var falling := sqrt(maxf(floor_y - at.y, 1.0) * 2.0 / PULL)
+	for older in 2:
+		var number := int(floorf(t / every)) - older
+		var age := t - (number + 0.5 * pick(number, salt)) * every
+		if age < 0.0:
+			continue
+		if age < HANG:
+			canvas.draw_circle(at + Vector2(0.0, size * age / HANG), size * (0.4 + 0.6 * age / HANG), color, true, -1.0, true)
+		elif age < HANG + falling:
+			var down := 0.5 * PULL * pow(age - HANG, 2.0)
+			var tail := minf(PULL * (age - HANG) * 0.02, 46.0)
+			_smooth_lines(canvas, PackedVector2Array([at + Vector2(0.0, maxf(down - tail, 0.0)), at + Vector2(0.0, down)]), PackedColorArray([Color(color, 0.0), color]), size * 1.3)
+		else:
+			var after := age - HANG - falling
+			var landed := Vector2(at.x, floor_y)
+			burst(canvas, landed, after, size * 9.0, 5, color, salt + number % 7)
+			ring(canvas, landed, size * 11.0, after / 0.8, Color(color, color.a * 0.5), 0.2, 1.2)
 
 
 ## 鞋底接觸不良：亮著、抖兩下、暗掉一下又回來。0～1。

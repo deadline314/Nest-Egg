@@ -7,7 +7,12 @@ uniform float clock = 0.0;
 uniform float halation = 0.16;
 uniform float grain = 0.035;
 
-float hash(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
+// 不用 sin：座標一大精度就不夠，顆粒會排成一條一條的直紋。
+float hash(vec3 p) {
+	p = fract(p * vec3(0.1031, 0.1030, 0.0973));
+	p += dot(p, p.yzx + 33.33);
+	return fract((p.x + p.y) * p.z);
+}
 
 void fragment() {
 	vec3 c = textureLod(screen, SCREEN_UV, 0.0).rgb;
@@ -19,7 +24,7 @@ void fragment() {
 	vec2 off = UV - vec2(0.5);
 	c *= 1.0 - 0.42 * smoothstep(0.30, 0.80, length(off * vec2(1.0, 0.82)));
 	vec2 speck = floor(UV * vec2(960.0, 540.0));
-	float dust = hash(speck + floor(clock * 24.0) * vec2(17.0, 31.0)) - 0.5;
+	float dust = hash(vec3(speck, mod(floor(clock * 24.0), 997.0))) - 0.5;
 	c += c * dust * grain * 6.0 + dust * grain * 0.12;
 	COLOR = vec4(max(c, vec3(0.0)), 1.0);
 }

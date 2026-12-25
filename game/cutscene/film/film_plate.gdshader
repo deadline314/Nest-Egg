@@ -17,6 +17,10 @@ uniform float soft = 0.0;           // 失焦：糊掉的半徑（貼圖像素�
 uniform vec2 blur_centre = vec2(0.5);
 uniform vec3 tint = vec3(1.0);
 uniform float stripes = 0.0;        // 1＝當倒影用：碎成橫條，越遠越淡
+uniform vec4 lit = vec4(0.0);       // 被燈照到的地方：中心與半徑（貼圖像素），越靠近中心越接近 lit_color
+uniform vec3 lit_color = vec3(1.0);
+uniform vec3 sweep = vec3(0.0);     // 一道橫的光掃過：在哪一列、半寬、多亮
+uniform vec3 sweep_color = vec3(1.0);
 
 varying vec4 ink;                    // 節點自己的顏色；fragment 的 COLOR 已經乘過貼圖，不能再乘一次
 
@@ -79,7 +83,13 @@ void fragment() {
 		}
 		c /= 8.0;
 	}
-	c.rgb *= tint * shine;
+	vec3 light = tint;
+	if (lit.z > 0.0) {
+		vec2 off = (at - lit.xy) / lit.zw;
+		light = mix(tint, lit_color, smoothstep(1.0, 0.0, dot(off, off)));
+	}
+	if (sweep.z > 0.0) light = mix(light, sweep_color, sweep.z * smoothstep(sweep.y, sweep.y * 0.35, abs(at.y + at.x * 0.22 - sweep.x)));
+	c.rgb *= light * shine;
 	if (stripes > 0.0) {
 		float cut = noise(vec2(at.x * 0.03 + clock * 0.3, at.y * 0.16 + clock * 1.3)) + 0.4 * noise(vec2(at.x * 0.09, at.y * 0.4 - clock));
 		c.a *= mix(1.0, smoothstep(0.45, 0.85, cut), stripes);
