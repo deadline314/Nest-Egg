@@ -1,24 +1,35 @@
 class_name StatusPage
 extends InventoryPage
-## 角色狀態：凜的高解析立繪（骨架即時繪製，待機動畫）與生命、護盾、殘機、難度、遊玩時間、擊破數。
+## 角色狀態：凜站在中間（和「身上」那一頁同一個舞台），生命、護盾牽到她身上，其他數字放在兩邊。
 ## 切到此頁時數字由 0 跳動到目前的值。
 
-const PORTRAIT_SIZE := Vector2(156, 208)
-const ROW_WIDTH := 228.0
 const VALUE_SIZE := 24
 ## 數值是一串字的列，用小字才放得下。
 const WORD_ROWS: Array[StringName] = [&"difficulty", &"kills"]
-
-## Status rows in reading order. The same key supplies each title and its hover help.
-const ROWS: Array[StringName] = [&"health", &"guard", &"lives", &"difficulty", &"time", &"kills"]
+const LEFT := 32.0
+const RIGHT := 448.0
+## 每一項放在哪；牽到身上的多寫骨頭與骨頭座標。
+const ROWS := {
+	&"health": {"at": Vector2(LEFT, 92), "bone": &"chest", "point": Vector2(1.6, -5.0)},
+	&"guard": {"at": Vector2(LEFT, 146), "bone": &"arm_front_lower", "point": Vector2(0.0, 3.0)},
+	&"lives": {"at": Vector2(LEFT, 200)},
+	&"difficulty": {"at": Vector2(RIGHT, 92)},
+	&"time": {"at": Vector2(RIGHT, 146)},
+	&"kills": {"at": Vector2(RIGHT, 200)},
+}
 
 ## 角色的位置；角色本身只在這一頁看得見時才有。
-var _portrait_slot: Control
+var _stage: LoadoutStage
 var _portrait: HdPortrait
+var _lines := LoadoutLines.new()
 var _name_label: Label
 var _identity_label: Label
 var _row_titles: Dictionary[StringName, Label] = {}
 var _values: Dictionary[StringName, CountUpLabel] = {}
+
+
+func full_screen() -> bool:
+	return true
 
 
 func tab_title() -> String:
@@ -30,36 +41,27 @@ func tab_tooltip() -> String:
 
 
 func _ready() -> void:
-	var row := HBoxContainer.new()
-	row.set_anchors_preset(Control.PRESET_FULL_RECT)
-	row.add_theme_constant_override(&"separation", 16)
-	add_child(row)
-	var column := VBoxContainer.new()
-	column.add_theme_constant_override(&"separation", 0)
-	row.add_child(column)
-	_name_label = UiKit.pixel("", VALUE_SIZE, UiStyle.color(&"accent"))
-	column.add_child(_name_label)
+	process_priority = 1  # 舞台先動，連線才跟得上
+	add_child(_lines)
+	_name_label = UiKit.label("", 16)
+	_name_label.position = Vector2(LEFT, 46)
+	add_child(_name_label)
 	_identity_label = UiKit.caption("")
-	column.add_child(_identity_label)
-	for id in ROWS:
-		column.add_child(_make_row(id))
-	_portrait_slot = Control.new()
-	_portrait_slot.custom_minimum_size = PORTRAIT_SIZE
-	_portrait_slot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_portrait_slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.add_child(_portrait_slot)
+	_identity_label.position = Vector2(LEFT, 68)
+	add_child(_identity_label)
+	for id: StringName in ROWS:
+		add_child(_make_row(id))
 	visibility_changed.connect(_refresh_portrait)
 	_refresh_labels()
 
 
-## 一列：左邊小字名稱、右邊大數字，上緣一條細線。
+## 一項：上面小字名稱、下面大數字。
 func _make_row(id: StringName) -> Control:
-	var row := HBoxContainer.new()
-	row.custom_minimum_size = Vector2(ROW_WIDTH, 0)
+	var row := VBoxContainer.new()
+	row.position = ROWS[id]["at"]
+	row.add_theme_constant_override(&"separation", -1)
 	row.mouse_filter = Control.MOUSE_FILTER_PASS
-	var title := UiKit.label("", UiKit.FS_BODY, UiStyle.color(&"muted"))
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	title.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var title := UiKit.caption("")
 	title.mouse_filter = Control.MOUSE_FILTER_PASS
 	row.add_child(title)
 	_row_titles[id] = title
@@ -71,14 +73,13 @@ func _make_row(id: StringName) -> Control:
 	row.add_child(value)
 	_values[id] = value
 	row.mouse_entered.connect(func() -> void: hint_changed.emit(row.tooltip_text))
-	row.draw.connect(func() -> void: row.draw_line(Vector2(0, 0.5), Vector2(row.size.x, 0.5), Color(UiStyle.color(&"line"), 0.5), 1.0))
 	return row
 
 
 func _refresh_labels() -> void:
 	_name_label.text = str(Story.speaker("rin").get("name", "凜"))
 	_identity_label.text = Labels.get_text(&"status_identity")
-	for id in ROWS:
+	for id: StringName in ROWS:
 		var title := _row_titles[id]
 		var key := "status_" + str(id)
 		title.text = Labels.get_text(StringName(key))
@@ -92,21 +93,36 @@ func page_shown(_animate: bool) -> void:
 
 
 func refresh() -> void:
-	if _portrait_slot != null:
+	if _name_label != null:
 		_update(false)
 
 
 ## 換到別頁或背包收起來之後放掉角色與它的子視窗，再看到這一頁時重建。
 func _refresh_portrait() -> void:
-	if is_visible_in_tree() == (_portrait != null):
+	if is_visible_in_tree() == (_stage != null):
 		return
-	if _portrait != null:
-		_portrait.queue_free()
+	if _stage != null:
+		_stage.queue_free()
+		_stage = null
 		_portrait = null
 		return
-	_portrait = HdPortrait.new()
-	_portrait.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_portrait_slot.add_child(_portrait)
+	_stage = LoadoutStage.new()
+	_stage.gun.visible = false
+	add_child(_stage)
+	move_child(_stage, 0)
+	_portrait = _stage.portrait()
+	_stage.whole(true)
+
+
+func _process(_delta: float) -> void:
+	if _stage == null:
+		return
+	for id: StringName in ROWS:
+		if ROWS[id].has("bone"):
+			var row := _values[id].get_parent() as Control
+			var from := row.position + Vector2(_values[id].size.x + LoadoutLabel.GAP, _values[id].position.y + _values[id].size.y * 0.5)
+			var to := _portrait.position + _portrait.bone_point(ROWS[id]["bone"], ROWS[id]["point"])
+			_lines.put(id, PackedVector2Array([from, Vector2(maxf(from.x, 190.0), from.y), Vector2(maxf(from.x, 190.0), to.y), to]), false)
 
 
 func current_hint() -> String:
@@ -117,6 +133,8 @@ func _update(from_zero: bool) -> void:
 	if context == null or not context.is_valid():
 		return
 	var player := context.player
+	if _portrait != null:
+		_portrait.set_health_ratio(player.health.ratio())
 	var max_health := player.health.max_health
 	var health := player.health.current
 	_values[&"health"].add_theme_color_override(&"font_color", UiStyle.color(&"danger" if health * 3 <= max_health else &"ink"))

@@ -35,12 +35,6 @@ const SCHOOLS: Array[StringName] = [&"", &"burn", &"shock", &"dismantle", &"braw
 @export var replaces_upgrade: StringName = &""
 @export var replaces_price: int = 0
 
-@export_group("Look")
-## 蓋在槍身上的圖；at 是圖的左上角在槍身圖上的位置，cut 是槍身要拿掉的那一塊（都是槍身圖的像素）。
-@export var art: Texture2D
-@export var art_at := Vector2.ZERO
-@export var art_cut := Rect2()
-
 
 func display_name_for(language: String) -> String:
 	return StoryLocale.optional_text(localized_names, language, display_name)

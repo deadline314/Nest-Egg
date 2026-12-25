@@ -30,6 +30,11 @@ func is_open() -> bool:
 	return true
 
 
+## 這一頁自己用整個畫面（錢、說明都自己放）。
+func full_screen() -> bool:
+	return false
+
+
 ## 分頁標籤是否要顯示提醒點（例如有新取得的道具）。
 func tab_has_alert() -> bool:
 	return false
@@ -72,6 +77,16 @@ func current_hint() -> String:
 ## 底部按鍵列「確認」那一項（KeyLegend 範本寫法）：null 表示用預設的「確認」，空字串表示這一頁按確認不會做事。
 func confirm_item() -> Variant:
 	return null
+
+
+## 這一頁自己的按鍵（在換頁、關閉之前先問）；用掉就回傳 true。
+func handle_key(_event: InputEvent) -> bool:
+	return false
+
+
+## 整列按鍵說明換成這一頁自己的（空字串＝用畫面共用的那一列）。
+func legend_override() -> String:
+	return ""
 
 
 ## 底部按鍵列要多加的項目（KeyLegend 範本寫法；沒有則為空字串）。

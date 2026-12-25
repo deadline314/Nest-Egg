@@ -2,7 +2,7 @@ class_name MainMenu
 extends Control
 ## 主選單的城市慢鏡、固定導覽列和難度選擇。
 ## 每個選項都有一句重點說明（游標或焦點移上去時顯示在選單下方，同時是 tooltip）。
-## 版面（NE-592）：左上是遊戲名與中文副標；選項由上往下排成一列，第一項（開始或繼續）字最大，選到時整列反白。
+## 版面（NE-592）：左上是遊戲名與中文副標；選項由上往下排成一列，第一項（開始或繼續）字最大，選到時左邊一條細線。
 ## 右邊是主角的骨架立繪站在城市前面；版本號是右下角一行小字。
 
 signal start_requested(difficulty: DifficultyData)
@@ -303,11 +303,11 @@ func _build_difficulty_page() -> void:
 	_difficulty_page.add_child(shade)
 	UiFx.dress(_difficulty_page, shade, false, false)
 
-	var heading := UiKit.screen_title(_text("difficulty"))
+	var heading := UiKit.page_name(_text("difficulty"))
 	heading.position = Vector2(36, 28)
 	_difficulty_page.add_child(heading)
 	var sub := UiKit.label(_text("difficulty_hint"), UiKit.FS_BODY, UiStyle.color(&"muted"))
-	sub.position = Vector2(38, 73)
+	sub.position = Vector2(36, 50)
 	_difficulty_page.add_child(sub)
 
 	var body := VBoxContainer.new()

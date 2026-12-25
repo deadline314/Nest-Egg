@@ -146,11 +146,11 @@ static func press(action: StringName) -> void:
 		Input.parse_input_event(event)
 
 
-## 單行提示（例如「Enter 繼續」「Escape 跳過」）：Label 開頭的按鍵畫成反白塊，按鍵與動詞之間的空白加寬，兩者不相黏。
-## secondary＝次要動作（跳過、離開），反白塊暗一階。
+## 單行提示（例如「Enter 繼續」「Escape 跳過」）：Label 開頭的按鍵畫成鍵帽，按鍵與動詞之間的空白加寬，兩者不相黏。
+## secondary＝次要動作（跳過、離開），鍵帽暗一階。
 static func attach_key(label: Label, action: StringName, secondary := false) -> void:
 	label.add_theme_font_override(&"font", spaced_font())
-	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER  # 反白塊以 Label 中線置中，字也要置中
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER  # 鍵帽以 Label 中線置中，字也要置中
 	label.draw.connect(draw_key.bind(label, action, secondary))
 
 
@@ -167,7 +167,7 @@ const KEY_GAP := 6
 static var _spaced_font: FontVariation
 
 
-## 把開頭的按鍵蓋成反白塊（接在 Label.draw 上；label 文字要以按鍵名稱開頭）。
+## 把開頭的按鍵蓋成鍵帽（接在 Label.draw 上；label 文字要以按鍵名稱開頭）。
 static func draw_key(label: Label, action: StringName, secondary := false) -> void:
 	var key := InputBindings.primary_label(action)
 	if key.is_empty() or not label.text.begins_with(key):

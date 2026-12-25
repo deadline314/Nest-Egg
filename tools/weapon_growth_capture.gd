@@ -141,17 +141,11 @@ func _capture_shop() -> void:
 		screen.configure(player)
 		add_child(screen)
 		screen.open()
-		screen.select_tab(screen.page_index(UpgradesPage))
-		var page := screen._pages[screen._current] as UpgradesPage
-		var index := -1
-		for i in page._targets.size():
-			if page._targets[i].upgrade.id == StringName("technique_" + id):
-				index = i
-		if index < 0:
-			push_error("shop has no technique for " + id)
-			get_tree().quit(1)
-			return
-		page._select(index)
+		var page := screen._pages[screen.page_index(LoadoutPage)] as LoadoutPage
+		page.at_shop = true
+		page.activate()
+		page._pick_slot(&"core")
+		page.activate()
 		await get_tree().create_timer(0.45, true).timeout
 		await RenderingServer.frame_post_draw
 		capture("NE-237-%s-shop-before" % id)

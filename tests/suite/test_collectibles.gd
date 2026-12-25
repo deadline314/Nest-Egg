@@ -551,7 +551,7 @@ func _test_item_translations() -> void:
 	var holder := Control.new()
 	runner.get_tree().root.add_child(holder)
 	var panel := DetailPanel.new()
-	panel.size = InventoryScreen.PAGE_AREA.size
+	panel.size = InventoryScreen.PAGE_AREA.size - Vector2(CardListPage.LIST_WIDTH + CardListPage.GAP, 0)
 	holder.add_child(panel)
 	await frames(1)
 	var height_of := func(entry_item: StoryItemData) -> float:

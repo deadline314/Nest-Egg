@@ -52,7 +52,7 @@ func _ready() -> void:
 
 	var header := HBoxContainer.new()
 	layout.add_child(header)
-	header.add_child(UiKit.screen_title(ReplayPage.copy("圖鑑", "図鑑", "Codex")))
+	header.add_child(UiKit.page_name(ReplayPage.copy("圖鑑", "図鑑", "Codex")))
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(spacer)

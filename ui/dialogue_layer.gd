@@ -683,7 +683,7 @@ func _portrait_texture(path: String) -> Texture2D:
 	return RigLibrary.optional_texture(path) if not path.is_empty() else null
 
 
-## 「Enter 繼續」的 Enter 畫成反白的按鍵。
+## 「Enter 繼續」的 Enter 畫成鍵帽。
 func _draw_radio_key(label: Label) -> void:
 	KeyLegend.draw_key(label, &"pause" if _front_dismissible() else &"ui_accept", _front_dismissible())
 

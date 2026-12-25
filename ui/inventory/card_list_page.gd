@@ -1,37 +1,39 @@
 @abstract
 class_name CardListPage
 extends InventoryPage
-## 「上面一列一列、下面是選到的那一項」的分頁基底（武器、消耗品、劇情道具共用）。
+## 「左邊是選到的那一項、右邊一排名字」的分頁基底（消耗品、劇情道具、買補給、典當共用），和武器靠近看那一層同一種排法。
 ## 子類別只需提供項目資料（_build_entries）與確認時的動作（_activate_entry）。
 ## 方向鍵上下選擇、Enter／左鍵執行；滑鼠移到那一列即選取；項目多時清單自動捲動。
 
-## 清單最多佔幾列高；更多時捲動，留出下面的圖與說明。
-const VISIBLE_ROWS := 3
+const LIST_WIDTH := 226.0
+const GAP := 20
 
 var _entries: Array[InventoryEntry] = []
 var _selected := 0
 var _cards: Array[ItemCard] = []
-var _columns: VBoxContainer
+var _columns: HBoxContainer
 var _list: VBoxContainer
 var _scroll: ScrollContainer
 var _detail: DetailPanel
 
 
 func _ready() -> void:
-	_columns = VBoxContainer.new()
+	_columns = HBoxContainer.new()
+	_columns.add_theme_constant_override(&"separation", GAP)
 	_columns.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(_columns)
 	_scroll = ScrollContainer.new()
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_columns.add_child(_scroll)
 	_list = VBoxContainer.new()
 	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_list.add_theme_constant_override(&"separation", 0)
 	_scroll.add_child(_list)
 	_detail = DetailPanel.new()
-	_detail.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_detail.scroll_needed_changed.connect(func() -> void: legend_changed.emit())
 	_columns.add_child(_detail)
+	_scroll.custom_minimum_size.x = LIST_WIDTH
+	_columns.add_child(_scroll)
 
 
 ## 這一頁沒有任何項目時顯示的文字。
@@ -168,7 +170,6 @@ func _rebuild_cards() -> void:
 			_cards.append(card)
 	for i in _entries.size():
 		_cards[i].setup(_entries[i], i)
-	_scroll.custom_minimum_size.y = ItemCard.ROW_HEIGHT * mini(_entries.size(), VISIBLE_ROWS)
 
 
 func _apply_selection(previous: int, animate: bool) -> void:

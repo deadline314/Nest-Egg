@@ -1,0 +1,80 @@
+{
+	"_doc": "三層選單的舞台（NE-639、NE-665，design/29-builds/DESIGN.md）。weapons：每把武器的大圖（art/items/menu/<外觀>.png）沿哪些接縫拆開，rects 是大圖像素的 [左, 上, 右, 下]，slide 是拆開時往哪裡滑，at 是連線的端點（某個零件的形狀不一樣時寫在 part_at），side 是名字在上面還是下面。body：身上每個位置的名字放哪一邊、多高，連線端點掛在哪根骨頭（at 是骨頭座標），選到時面向哪邊、做什麼動作，靠近看時放在畫面哪裡（close_x）；behind 是一直被身體擋住的位置，連線從後面過。",
+	"weapons": {
+		"shotgun": {
+			"stock": {"rects": [[0, 0, 392, 196], [0, 196, 345, 500]], "slide": [-95, 0], "at": [60, 388], "part_at": {"spread_sawn": [322, 212]}, "side": "bottom"},
+			"action": {"rects": [[392, 0, 898, 200]], "slide": [0, -90], "at": [640, 16], "side": "top"},
+			"muzzle": {"rects": [[1725, 0, 1986, 500]], "slide": [105, 0], "at": [1850, 42], "part_at": {"spread_choke": [1850, 53]}, "side": "top"},
+			"magazine": {"rects": [[1085, 124, 1570, 300], [898, 148, 1085, 300], [1570, 148, 1725, 300]], "slide": [0, 100], "at": [1330, 288], "side": "bottom"}
+		},
+		"pistol": {
+			"stock": {"rects": [[0, 167, 298, 498]], "slide": [-60, 0], "at": [30, 470], "side": "bottom"},
+			"action": {"rects": [[0, 0, 548, 167]], "slide": [-20, -60], "at": [300, 34], "side": "top"},
+			"magazine": {"rects": [[0, 498, 280, 536]], "slide": [0, 60], "at": [160, 530], "side": "bottom"},
+			"muzzle": {"rects": [[548, 0, 874, 167]], "slide": [70, -30], "at": [740, 30], "side": "top"}
+		},
+		"smg": {
+			"stock": {"rects": [[0, 0, 238, 610]], "slide": [-80, 0], "at": [60, 395], "side": "bottom"},
+			"action": {"rects": [[303, 0, 745, 262]], "slide": [0, -80], "at": [480, 40], "side": "top"},
+			"magazine": {"rects": [[640, 310, 765, 610]], "slide": [0, 85], "at": [700, 602], "side": "bottom"},
+			"muzzle": {"rects": [[1143, 0, 1274, 300]], "slide": [80, 0], "at": [1220, 124], "side": "top"}
+		},
+		"rifle": {
+			"stock": {"rects": [[0, 0, 435, 602]], "slide": [-95, 0], "at": [80, 420], "side": "bottom"},
+			"action": {"rects": [[480, 0, 1080, 188]], "slide": [0, -90], "at": [620, 20], "side": "top"},
+			"magazine": {"rects": [[840, 300, 1070, 602]], "slide": [25, 100], "at": [950, 588], "side": "bottom"},
+			"muzzle": {"rects": [[1583, 0, 1962, 400]], "slide": [105, 0], "at": [1870, 122], "side": "top"}
+		},
+		"railgun": {
+			"stock": {"rects": [[0, 0, 330, 518]], "slide": [-95, 0], "at": [70, 425], "side": "bottom"},
+			"action": {"rects": [[330, 0, 815, 262]], "slide": [0, -90], "at": [560, 16], "side": "top"},
+			"magazine": {"rects": [[1258, 60, 1362, 300]], "slide": [0, 105], "at": [1310, 292], "side": "bottom"},
+			"muzzle": {"rects": [[1836, 0, 1956, 518]], "slide": [105, 0], "at": [1890, 92], "side": "top"}
+		},
+		"laser": {
+			"stock": {"rects": [[0, 0, 385, 330], [0, 330, 350, 580]], "slide": [-95, 0], "at": [90, 470], "side": "bottom"},
+			"action": {"rects": [[385, 140, 900, 345]], "slide": [0, -35], "at": [460, 212], "side": "top"},
+			"magazine": {"rects": [[560, 0, 1010, 140]], "slide": [0, -100], "at": [900, 14], "side": "top"},
+			"muzzle": {"rects": [[1632, 0, 1942, 580]], "slide": [105, 0], "at": [1800, 128], "side": "top"}
+		},
+		"launcher": {
+			"stock": {"rects": [[0, 0, 100, 604]], "slide": [-100, 0], "at": [50, 458], "side": "bottom"},
+			"action": {"rects": [[525, 0, 1003, 165]], "slide": [0, -90], "at": [700, 14], "side": "top"},
+			"magazine": {"rects": [[100, 90, 400, 500]], "slide": [0, 100], "at": [250, 450], "side": "bottom"},
+			"muzzle": {"rects": [[1722, 0, 1940, 604]], "slide": [105, 0], "at": [1830, 110], "side": "top"}
+		},
+		"mono_dagger": {
+			"blade": {"rects": [[522, 0, 1098, 274]], "slide": [80, 0], "at": [900, 95], "side": "top"},
+			"core": {"rects": [[395, 0, 522, 274]], "slide": [0, 0], "at": [470, 262], "side": "bottom"},
+			"grip": {"rects": [[0, 0, 395, 274]], "slide": [-80, 0], "at": [200, 80], "side": "top"}
+		},
+		"thermal_blade": {
+			"blade": {"rects": [[570, 0, 2380, 244]], "slide": [120, 0], "at": [1700, 66], "side": "top"},
+			"core": {"rects": [[450, 0, 570, 244]], "slide": [0, 0], "at": [525, 232], "side": "bottom"},
+			"grip": {"rects": [[0, 0, 450, 244]], "slide": [-120, 0], "at": [200, 75], "side": "top"}
+		},
+		"ion_glaive": {
+			"blade": {"rects": [[2362, 0, 3006, 176]], "slide": [140, 0], "at": [2650, 28], "side": "top"},
+			"core": {"rects": [[1963, 0, 2362, 176]], "slide": [0, 0], "at": [2200, 130], "side": "bottom"},
+			"grip": {"rects": [[0, 0, 736, 176]], "slide": [-140, 0], "at": [300, 52], "side": "top"}
+		},
+		"hydraulic_maul": {
+			"blade": {"rects": [[2505, 0, 2854, 560]], "slide": [130, 0], "at": [2680, 14], "side": "top"},
+			"core": {"rects": [[2010, 0, 2505, 560]], "slide": [0, 0], "at": [2250, 360], "side": "bottom"},
+			"grip": {"rects": [[0, 0, 710, 560]], "slide": [-130, 0], "at": [300, 225], "side": "top"}
+		},
+		"mono_whip": {
+			"blade": {"rects": [[662, 0, 846, 270]], "slide": [70, 0], "at": [760, 52], "side": "top"},
+			"core": {"rects": [[436, 0, 662, 270]], "slide": [0, 0], "at": [550, 196], "side": "bottom"},
+			"grip": {"rects": [[0, 0, 436, 270]], "slide": [-70, 0], "at": [300, 64], "side": "top"}
+		}
+	},
+	"body": {
+		"back": {"side": "left", "y": 40, "elbow": 222, "bone": "hip", "at": [-1.6, -5.5], "facing": 1, "gesture": "show_back", "behind": true},
+		"left_arm": {"side": "left", "y": 108, "elbow": 214, "bone": "arm_back_lower", "at": [0, 1.5], "facing": -1, "gesture": "show_arm", "close_x": 280},
+		"eyes": {"side": "right", "y": 40, "elbow": 416, "bone": "head", "at": [3.4, -4.4], "facing": 1, "gesture": "hair_sweep"},
+		"coat": {"side": "right", "y": 108, "elbow": 404, "bone": "chest", "at": [5.5, -2.5], "facing": 1, "gesture": "show_body", "close_x": 375},
+		"right_hand": {"side": "right", "y": 176, "elbow": 404, "bone": "arm_front_lower", "at": [0, 3], "facing": 1, "gesture": "show_arm", "close_x": 342},
+		"legs": {"side": "right", "y": 244, "elbow": 392, "bone": "leg_front_upper", "at": [0, 8], "facing": 1, "gesture": "show_leg", "close_x": 305}
+	}
+}

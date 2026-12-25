@@ -1,6 +1,6 @@
 class_name Keycap
 extends RefCounted
-## 按鍵（NE-592）：所有「按哪個鍵」共用一個畫法——反白的小塊、深色的像素字，沒有框也沒有角。
+## 按鍵（NE-592）：所有「按哪個鍵」共用一個畫法——深色底、一圈細框、亮的像素字（NE-639，選單上不留色塊）。
 ## 手把的四顆主按鈕與十字鍵畫成小圖示：四個圓點排成菱形，要按的那顆放大填滿、裡面寫字母；十字鍵亮起要按的那一邊。
 ## 鍵鼠顯示目前綁定的按鍵名，手把顯示按鈕名，名稱由 InputBindings.primary_label 決定，切換裝置時跟著換。
 ## 自繪用 size_of／draw；控制項用 node；一行字開頭的按鍵（「Enter 繼續」）見 KeyLegend.attach_key。
@@ -14,6 +14,8 @@ const PRESSED := 6.3
 const PRESSED_REACH := 4.5
 const ARM := 6.0
 const DIM := 0.45
+## 細框比字暗。
+const EDGE := 0.6
 const KEY_META := &"key"
 const SIDES: Dictionary[int, Vector2] = {
 	JOY_BUTTON_A: Vector2.DOWN, JOY_BUTTON_B: Vector2.RIGHT, JOY_BUTTON_X: Vector2.LEFT, JOY_BUTTON_Y: Vector2.UP,
@@ -36,8 +38,9 @@ static func draw(canvas: CanvasItem, rect: Rect2, label: String, alpha := 1.0, d
 	if count > 0:
 		_draw_glyphs(canvas, rect.get_center() - Vector2((count - 1) * (GLYPH + GLYPH_GAP) * 0.5, 0.0), _buttons(label), Color(fill, alpha), design)
 		return
-	canvas.draw_rect(rect, Color(fill, alpha))
-	_draw_text(canvas, rect.get_center(), label, design, alpha)
+	canvas.draw_rect(rect, Color(UiStyle.color(&"panel"), alpha))
+	canvas.draw_rect(rect.grow(-0.5), Color(fill, alpha * EDGE), false, 1.0)
+	_draw_text(canvas, rect.get_center(), label, design, Color(fill, alpha))
 
 
 static func node(label: String) -> Control:
@@ -47,8 +50,11 @@ static func node(label: String) -> Control:
 	cap.set_meta(KEY_META, label)
 	cap.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	cap.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	cap.add_theme_stylebox_override(&"panel", UiStyle.block(UiStyle.color(&"accent"), Vector4(UiStyle.value("keycap", "pad_x"), 0, UiStyle.value("keycap", "pad_x"), 0)))
-	cap.add_child(UiKit.pixel(label, 12, UiStyle.color(&"panel")))
+	var box := UiStyle.block(UiStyle.color(&"panel"), Vector4(UiStyle.value("keycap", "pad_x"), 0, UiStyle.value("keycap", "pad_x"), 0))
+	box.set_border_width_all(1)
+	box.border_color = Color(UiStyle.color(&"accent"), EDGE)
+	cap.add_theme_stylebox_override(&"panel", box)
+	cap.add_child(UiKit.pixel(label, 12, UiStyle.color(&"accent")))
 	return cap
 
 
@@ -108,13 +114,13 @@ static func _draw_glyphs(canvas: CanvasItem, center: Vector2, buttons: Array[int
 				canvas.draw_circle(center + side * DOT_REACH, DOT, dim)
 		var at := center + SIDES[button] * PRESSED_REACH
 		canvas.draw_circle(at, PRESSED, tint)
-		_draw_text(canvas, at, InputBindings.pad_label(button), design, tint.a)
+		_draw_text(canvas, at, InputBindings.pad_label(button), design, Color(UiStyle.color(&"panel"), tint.a))
 		center.x += GLYPH + GLYPH_GAP
 
 
-static func _draw_text(canvas: CanvasItem, center: Vector2, text: String, design: float, alpha: float) -> void:
+static func _draw_text(canvas: CanvasItem, center: Vector2, text: String, design: float, tint: Color) -> void:
 	var at := center + Vector2(-PixelText.width(text, design), PixelText.cap_height(design)) * 0.5
-	PixelText.draw(canvas, at, text, design, Color(UiStyle.color(&"panel"), alpha))
+	PixelText.draw(canvas, at, text, design, tint)
 
 
 ## 控制項版的小圖示。

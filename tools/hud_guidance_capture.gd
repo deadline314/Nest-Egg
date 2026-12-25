@@ -81,7 +81,6 @@ func _run() -> void:
 	InputBindings.observe_device(key)
 	InputBindings.set_code(&"jump", 0, KEY_V)
 	_check((hud._hint_caps[0].get_child(0) as Label).text == "V", "rebound keyboard keycap refreshes")
-	_check(Hud.controls_hint().contains(InputBindings.format("{reload}")) and Hud.controls_hint().contains(InputBindings.format("{inventory}")), "pause reference retains full controls")
 	var remaining := hud._controls_read_time
 	var lock := GameplayLock.acquire(self)
 	await _frames(8)

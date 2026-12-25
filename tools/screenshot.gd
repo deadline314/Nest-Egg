@@ -665,10 +665,13 @@ func _run_supply() -> void:
 	station._screen.close()
 	var inventory: InventoryScreen = level._inventory
 	inventory.open()
-	inventory.select_tab(inventory.page_index(CyberPage))
+	var body := inventory._pages[inventory.page_index(LoadoutPage)] as LoadoutPage
+	inventory.select_tab(inventory.page_index(LoadoutPage))
+	body._pick_spot(&"back")
 	await _wait(0.9)
 	_capture("supply_cyber_locked")
-	inventory._pages[inventory.page_index(CyberPage)].activate()
+	Progression.unlock_ability(Progression.ability_catalog()[0])
+	body.activate()
 	await _wait(0.6)
 	_capture("supply_cyber_unlocked")
 	inventory.close()
@@ -708,7 +711,7 @@ func _run_progression() -> void:
 	_capture("progress_hud")
 	var inventory: InventoryScreen = level._inventory
 	inventory.open()
-	var tab := inventory.page_index(UpgradesPage)
+	var tab := inventory.page_index(LoadoutPage)
 	inventory.select_tab(tab)
 	await _wait(0.9)
 	_capture("progress_upgrades_poor")
@@ -1234,8 +1237,6 @@ func _run_inventory() -> void:
 	await _wait(0.07)
 	_capture("inventory_opening")
 	await _wait(0.8)
-	inventory._pages[0]._select(1)
-	await _wait(0.5)
 	_capture("inventory_weapons")
 	var consumables_tab := inventory.page_index(ConsumablesPage)
 	inventory.select_tab(consumables_tab)
@@ -1426,7 +1427,7 @@ func _run_item_inventory() -> void:
 	var inventory: InventoryScreen = level._inventory
 	inventory.open()
 	await _wait(0.5)
-	for page_type in [WeaponsPage, ConsumablesPage, StoryItemsPage]:
+	for page_type in [ConsumablesPage, StoryItemsPage]:
 		var index := inventory.page_index(page_type)
 		inventory.select_tab(index)
 		var page := inventory._pages[index] as CardListPage
@@ -3050,14 +3051,14 @@ func _run_transition() -> void:
 		Transition._configure(kind, Vector2(0.5, 0.55), true)
 		Transition._set_progress(0.55, 0.37)
 		if kind == Transition.Kind.GLITCH:
-			Transition._set_caption("回溯 #3")
+			Transition._show_caption("回溯 #3", 0.0)
 			await _settle(12)
 		await _settle(3)
 		_capture("transition_%d_%s" % [kind, Transition.Kind.keys()[kind].to_lower()])
 		if kind == Transition.Kind.GLITCH:
-			Transition._set_caption("")
+			Transition._show_caption("", 0.0)
 			await _settle(12)
-	Transition._set_caption("")
+	Transition._show_caption("", 0.0)
 	Transition._rect.visible = false
 	menu.queue_free()
 

@@ -27,11 +27,13 @@ static func run(suite: TestSuite) -> void:
 	await _mouse(suite)
 	await _joy(suite, JOY_BUTTON_BACK)
 	suite.check(bag.is_open() and InputBindings.using_gamepad and _pad_legend(bag), "first controller inventory press opens with matching device hints")
-	var index := bag.page_index(UpgradesPage)
+	for item: StoryItemData in StoryItems.catalog().slice(0, 5):
+		StoryItems.acquire(item.id, false)
+	var index := bag.page_index(StoryItemsPage)
 	bag.select_tab(index)
 	await suite.frames(8)
-	var page := bag._pages[index] as UpgradesPage
-	suite.check(page._entries.size() >= 4, "stick navigation fixture contains at least four real upgrade choices")
+	var page := bag._pages[index] as StoryItemsPage
+	suite.check(page._entries.size() >= 4, "stick navigation fixture contains at least four real items")
 	page._select(0)
 	await _axis(suite, .8)
 	suite.check(page._selected == 1, "left stick initially selects exactly one entry")

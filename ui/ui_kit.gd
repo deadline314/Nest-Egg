@@ -238,7 +238,12 @@ static func caption(text: String, color := UiStyle.color(&"muted"), align := HOR
 	return _role_label(text, &"caption", color, align)
 
 
-## 整頁畫面的標題：像素大字，一頁只有一個。危險畫面才換顏色。
+## 這一頁叫什麼（暫停、設定、圖鑑、商店）：左上角一行小字，內容才是主角（NE-639）。
+static func page_name(text: String) -> Label:
+	return pixel(text, 12, UiStyle.color(&"muted"))
+
+
+## 倒下、結算的標題：像素大字，那一句就是這一頁的內容。危險畫面才換顏色。
 static func screen_title(text: String, tint := Color.TRANSPARENT, align := HORIZONTAL_ALIGNMENT_LEFT) -> Label:
 	var title := pixel(text, SCREEN_TITLE_SIZE, UiStyle.color(&"accent") if tint.a <= 0.0 else tint, align)
 	if tint.a <= 0.0:

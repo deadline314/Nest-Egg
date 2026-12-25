@@ -314,32 +314,8 @@ func _test_burning() -> void:
 	await _test_shock()
 	await _test_tricks()
 	await _test_gun_art()
-	await _test_page()
 	await end_level(_level)
 	Enemy.activation_culling_enabled = culling
-
-
-## 改裝頁：買、升到頂、拆下、退回都按得到，錢照算。
-func _test_page() -> void:
-	for node in runner.get_tree().get_nodes_in_group(&"enemies"):
-		node.queue_free()
-	await physics_frames(3)
-	Progression.reset_run()
-	Progression.add_credits(620)
-	PartShop.add_materials(20)
-	_level.player.loadout.equip(load(SHOTGUN) as WeaponData)
-	var bag := _level._inventory
-	var page := bag._pages[bag.page_index(UpgradesPage)] as UpgradesPage
-	page.page_shown(false)
-	for step: Array in [["buy", 1, 440], ["upgrade", 2, 320], ["upgrade", 3, 120], ["fit", 3, 120], ["refund", 1, 440]]:
-		var row := -1
-		for i in page._entries.size():
-			if page._entries[i].id == StringName("part:%s:%s" % [DRAGON, step[0]]):
-				row = i
-		page._run_action(row)
-		check(row >= 0 and Progression.parts.level(DRAGON) == step[1] and Progression.credits == step[2],
-				"改裝頁 %s 之後是第 %d 級、¥%d" % [step[0], Progression.parts.level(DRAGON), Progression.credits])
-	check(Progression.parts.fitted(&"spread", &"muzzle") == &"" and Progression.parts.scrap == 20, "拆下了，材料也全拿回來")
 
 
 ## 電：機器停一下、會跳到旁邊那台；人不怕，除非站在雨裡。

@@ -9,7 +9,7 @@ class RouteMain extends "res://game/main.gd":
 	var loaded: Array[String] = []
 	func _ready() -> void:
 		pass
-	func _load_level(_kind := Transition.Kind.IRIS, _caption := "", _hold := 0.0) -> void:
+	func _load_level(_kind := Transition.Kind.IRIS, _caption := "") -> void:
 		loaded.append(_level_path)
 
 

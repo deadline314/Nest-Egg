@@ -34,7 +34,7 @@ func _init() -> void:
 		row.size_flags_horizontal = Control.SIZE_SHRINK_END
 		row.add_theme_stylebox_override(&"panel", UiStyle.shade_box(-1.0, Vector4(6, 0, 0, 0)))
 		row.label = UiKit.label("", UiKit.FS_BODY, UiStyle.color(&"ink"))
-		row.label.draw.connect(KeyLegend.draw_key.bind(row.label, &"inventory"))  # 「Tab 打開背包」的按鍵也是反白塊
+		row.label.draw.connect(KeyLegend.draw_key.bind(row.label, &"inventory"))  # 「Tab 打開背包」的按鍵也是鍵帽
 		row.add_child(row.label)
 		row.hide()
 		add_child(row)

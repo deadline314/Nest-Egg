@@ -20,6 +20,9 @@ var _holder: Node2D
 var _rig: CharacterRig
 var _input := RigInput.new()
 var _static_pose_ready := false
+var _picture := TextureRect.new()
+## 由外面的鏡頭決定腳底位置、大小與角度（選單的舞台）；沒有設就整個人放進框裡。
+var _framed := false
 ## 還沒建立骨架時先記著的受損比例（1＝完好）。
 var _health_ratio := 1.0
 
@@ -36,7 +39,7 @@ func _ready() -> void:
 	_viewport.handle_input_locally = false
 	add_child(_viewport)
 	# 子視窗的畫面以平滑濾鏡縮放到控制項大小（子視窗解析度是顯示的 RENDER_SCALE 倍）。
-	var view := TextureRect.new()
+	var view := _picture
 	view.set_anchors_preset(Control.PRESET_FULL_RECT)
 	view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	view.stretch_mode = TextureRect.STRETCH_SCALE
@@ -55,9 +58,10 @@ func _ready() -> void:
 		_rig = null
 		return
 	_rig.set_weapon("")
-	_rig.set_armor_ratio(_health_ratio, false)
+	_rig.wear_by_health(_health_ratio)
 	_input.facing = facing
 	resized.connect(_layout)
+	Settings.display_changed.connect(func() -> void: _static_pose_ready = false)  # 「衣服破損」切換後，不動的姿勢也要重畫
 	_layout()
 
 
@@ -72,6 +76,8 @@ func _layout() -> void:
 	if _viewport.size == pixels:
 		return
 	_viewport.size = pixels
+	if _framed:
+		return
 	var unit := float(_viewport.size.y) * FILL / RIG_HEIGHT
 	_holder.scale = Vector2.ONE * unit
 	_holder.position = Vector2(float(_viewport.size.x) * 0.5, float(_viewport.size.y) * (1.0 + FILL) * 0.5)
@@ -79,17 +85,63 @@ func _layout() -> void:
 		_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 
+## 鏡頭推近用：腳底放在 feet（這個控制項的座標），unit 是骨架一單位幾個畫面像素。子視窗大小不變，所以推多近都清楚、不多佔記憶體。
+func frame(feet: Vector2, unit: float, angle := 0.0) -> void:
+	_framed = true
+	var density := Vector2(_viewport.size) / size
+	var to := Transform2D(angle, density * unit, 0.0, feet * density)
+	if not _holder.transform.is_equal_approx(to):
+		_holder.transform = to
+		_static_pose_ready = false  # 減少動態時只畫一次，鏡頭動了要重畫
+
+
+## 骨頭上的一點在這個控制項裡的位置；連線的端點用，跟著小動作走。
+func bone_point(bone: StringName, offset: Vector2) -> Vector2:
+	var node := _rig.bone(bone) if _rig != null else null
+	return size * 0.5 if node == null else node.to_global(offset) * size / Vector2(_viewport.size)
+
+
+## 畫出來的那張圖要套的材質（邊光）。
+func set_picture_material(to: Material) -> void:
+	_picture.material = to
+
+
+## 換個方向站；骨架自己轉過去。
+func face(to: int) -> void:
+	facing = to
+	_input.facing = to
+	_static_pose_ready = false
+	if _rig != null and _rig.turn == null:
+		_rig.enable_turn()
+
+
+## 真的轉過來了沒有。
+func is_turning() -> bool:
+	return not Settings.get_reduce_ui_motion() and _rig != null and _rig.turn != null and _rig.turn.is_active()
+
+
 ## 和遊戲內的主角同步受損外觀（衣物與護甲依生命比例脫落）；不播放脫落特效。
 func set_health_ratio(ratio: float) -> void:
 	_health_ratio = clampf(ratio, 0.0, 1.0) if is_finite(ratio) else 1.0
 	if _rig != null:
-		_rig.set_armor_ratio(_health_ratio, false)
+		_rig.wear_by_health(_health_ratio)
 		_static_pose_ready = false
 
 
 ## 讓立繪做一個指定的小動作（art/rigs/npc_animations.json 的 gestures）；平常由待機生命感自己挑，這個給測試與截圖用。
 func play_gesture(gesture_name: StringName) -> bool:
 	return _rig != null and _rig.animator is NpcAnimator and (_rig.animator as NpcAnimator).play_gesture(gesture_name)
+
+
+## 做一個小動作並停在那裡，直到換下一個（空的＝放開）。找不到的動作就不做，她只是轉過去。
+func hold_gesture(gesture_name: StringName) -> void:
+	if _rig == null or not _rig.animator is NpcAnimator:
+		return
+	var animator := _rig.animator as NpcAnimator
+	animator.drop_gesture()
+	_input.npc_fidget = gesture_name == &""
+	if gesture_name != &"" and not Settings.get_reduce_ui_motion():
+		animator.play_gesture(gesture_name, true)
 
 
 ## 骨架是否建立成功（找不到角色時是 false，立繪留白）。
@@ -108,7 +160,12 @@ func _process(delta: float) -> void:
 			_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 			_static_pose_ready = true
 		return
-	if _static_pose_ready:
-		_static_pose_ready = false
+	_static_pose_ready = false
+	if _viewport.render_target_update_mode != SubViewport.UPDATE_WHEN_VISIBLE:
 		_viewport.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE
+	# 玩家一操作，她自己的小動作（伸懶腰、撥頭髮）就放下；給玩家看的部位（hold_gesture）留著。
+	if _input.npc_fidget and _rig.animator is NpcAnimator and Input.is_anything_pressed():
+		(_rig.animator as NpcAnimator).drop_gesture()
 	_rig.animate(delta, _input)
+	if _rig.turn != null:
+		_rig.present_turn(delta, _input, &"stand")

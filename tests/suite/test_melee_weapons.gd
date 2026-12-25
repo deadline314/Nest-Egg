@@ -534,10 +534,7 @@ func _test_ui() -> void:
 		var weapon := _weapon(id)
 		check(MeleeArt.item_icon(weapon).get_size() == Vector2(MeleeArt.ITEM_SIZE), "%s has a card icon" % id)
 		check(AmmoIcons.for_weapon(weapon).get_size() == Vector2(MeleeArt.AMMO_SIZE), "%s has a weapon-bar icon" % id)
-	var page := WeaponsPage.new()
-	check(page._kind_text(_weapon("melee_blade")) == "近戰", "inventory cards label melee weapons")
 	await _check_purchased_readouts(player)
-	page.free()
 	bar.queue_free()
 	await physics_frames(3)
 	await end_level(level)
@@ -545,7 +542,7 @@ func _test_ui() -> void:
 
 func _check_purchased_readouts(player: Player) -> void:
 	var inventory := level._inventory
-	var page := inventory._pages[inventory.page_index(WeaponsPage)] as WeaponsPage
+	var page := inventory._pages[inventory.page_index(LoadoutPage)] as LoadoutPage
 	for id: String in WEAPONS:
 		var weapon := _weapon(id)
 		var profile := MeleeData.set_of(weapon)
@@ -553,14 +550,14 @@ func _check_purchased_readouts(player: Player) -> void:
 		player.loadout.reset(weapon)
 		inventory.open()
 		await frames(3)
-		check(page._entries[0].detail_stats[0] == "連段　%d 招" % profile.combo().size(),
+		check(page._weapon_stats.text.get_slice("\n", 0) == "連段　%d 招" % profile.combo().size(),
 				"%s inventory reports the base moves before acquiring the technique" % id)
 		inventory.close()
 		Progression.add_credits(upgrade.cost)
 		check(Progression.buy_upgrade(weapon, upgrade), "%s progression buys the actual optional technique" % id)
 		inventory.open()
 		await frames(3)
-		check(page._entries[0].detail_stats[0] == "連段　%d 招" % (profile.combo().size() + 1),
+		check(page._weapon_stats.text.get_slice("\n", 0) == "連段　%d 招" % (profile.combo().size() + 1),
 				"%s inventory includes its newly available move" % id)
 		inventory.close()
 
@@ -745,26 +742,12 @@ func _test_growth_contract() -> void:
 		if upgrade == null:
 			continue
 		check(upgrade.applies_to(weapon) and not upgrade.applies_to(load("res://data/weapons/pistol.tres")) and not upgrade.applies_to(_weapon(WEAPONS[(WEAPONS.find(id) + 1) % WEAPONS.size()])), "%s technique applies only to its own weapon" % id)
-		var page := UpgradesPage.new()
-		var offer := page._entry_for(weapon, upgrade)
-		var base_sequence := set.combo()
-		var extended := set.combo(true)
-		check(offer.detail_stats.size() == 3 and offer.detail_stats[0].ends_with(
-			"%d → %d" % [base_sequence.size(), extended.size()]), "%s upgrade previews the real extra move" % id)
 		var before := Progression.credits
 		check(Progression.buy_upgrade(weapon, upgrade) and Progression.credits == before - upgrade.cost, "%s purchase pays the exact catalog price" % id)
 		check(not Progression.buy_upgrade(weapon, upgrade) and Progression.credits == before - upgrade.cost, "%s duplicate purchase is rejected without spending" % id)
 		var tuned := Progression.tuned(weapon)
 		check(tuned.fire_interval == weapon.fire_interval and tuned.magazine_size == weapon.magazine_size, "%s unlock is not a passive damage/charge buff" % id)
-		var entry := page._entry_for(tuned, upgrade)
-		check(entry.detail_stats.size() == 3
-			and entry.detail_stats[0].ends_with(str(extended.size()))
-			and entry.detail_stats[1].ends_with("%.1f" % set.damage_per_second(extended))
-			and entry.detail_stats[2].ends_with(str(roundi(set.max_range(extended))))
-			and not " ".join(entry.detail_stats).contains("→"),
-			"%s installed technique previews the same stats as the expanded playable chain" % id)
-		page.free() # 型錄描述檢查不留下未進 tree 的 UI 節點。
-		check(entry.dimmed and not entry.action_enabled and entry.detail_body.contains("再按") and entry.detail_body.contains("護盾"), "%s existing upgrade card explains optional input and energy" % id)
+		check(upgrade.description.contains("再按") and upgrade.description.contains("護盾"), "%s technique explains optional input and energy" % id)
 	var prices := EconomyReport.price_list()
 	check(prices.required == 570 and prices.optional == 540 and prices.upgrades == 910 and prices.optional_list.size() == 5, "optional technique costs remain visible without raising the original 570-credit required budget")
 	print("NE237_ECONOMY ",JSON.stringify(prices))

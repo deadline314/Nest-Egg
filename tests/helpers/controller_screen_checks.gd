@@ -253,22 +253,18 @@ static func _check_bag(suite: TestSuite) -> void:
 	await suite.frames(4)
 	suite.check(bag.is_open() and bag._current == 0, "手把 Back 打開背包，停在第一頁")
 	suite.check(bag._legend_label.text.contains(InputBindings.primary_label(&"ui_cancel")) and not bag._legend_label.text.contains("Tab"), "用手把時底部提示改成手把按鍵")
-	var upgrades := bag.page_index(UpgradesPage)
-	for i in upgrades:
-		await _joy(suite, JOY_BUTTON_RIGHT_SHOULDER)
-	suite.check(bag._current == upgrades, "手把 RB 換到改裝頁")
-	var page: UpgradesPage = bag._pages[upgrades]
-	await _joy(suite, JOY_BUTTON_DPAD_DOWN)
-	suite.check(page._selected == mini(1, page._entries.size() - 1), "手把方向鍵在清單裡移動選取")
-	var entry: InventoryEntry = page._entries[page._selected]
-	var before := Progression.credits
+	var page: LoadoutPage = bag._pages[0]
 	await _joy(suite, JOY_BUTTON_A)
-	suite.check(not entry.action_enabled or Progression.credits < before, "手把 A 執行選中項目的動作（改裝扣款）")
-	# 信用點會滾動到新的值（NE-403），等滾完再看。
-	await suite.runner.get_tree().create_timer(InventoryScreen.CREDITS_ROLL + 0.05).timeout
-	suite.check(bag._credits.text.contains(str(Progression.credits)), "右側信用點跟著扣款更新")
+	suite.check(page.layer == LoadoutPage.Layer.APART, "手把 A 把武器拆開")
+	var slot := page._slot
+	await _joy(suite, JOY_BUTTON_DPAD_LEFT)
+	suite.check(page._slot != slot, "手把方向鍵換一個位置")
+	await _joy(suite, JOY_BUTTON_B)
+	suite.check(page.layer == LoadoutPage.Layer.CARRIED and bag.is_open(), "手把 B 退回一層")
+	await _joy(suite, JOY_BUTTON_RIGHT_SHOULDER)
+	suite.check(bag._current == 1, "手把 RB 換到下一頁")
 	await _joy(suite, JOY_BUTTON_LEFT_SHOULDER)
-	suite.check(bag._current == upgrades - 1, "手把 LB 換回上一頁")
+	suite.check(bag._current == 0, "手把 LB 換回上一頁")
 	await _joy(suite, JOY_BUTTON_B)
 	await suite.frames(6)
 	suite.check(not bag.is_open() and not suite.runner.get_tree().paused, "手把 B 關閉背包回到遊戲")

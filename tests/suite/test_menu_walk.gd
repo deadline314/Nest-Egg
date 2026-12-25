@@ -135,7 +135,7 @@ func _walk_bag(what: String, bag: InventoryScreen) -> void:
 					if not at.is_visible_in_tree() or not _on_screen(at):
 						check(false, _name("%s「%s」選到的那一格看得到" % [what, page.tab_title()]))
 				await _press(side)
-		var cards := page.find_children("*", "ItemCard", true, false).filter(func(card: Control) -> bool: return card.is_visible_in_tree())
+		var cards := (page.find_children("*", "ItemCard", true, false) + page.find_children("*", "LoadoutLabel", true, false)).filter(func(card: Control) -> bool: return card.is_visible_in_tree())
 		check(cards.all(func(card: Control) -> bool: return seen.has(card)), _name("%s「%s」每一格都選得到（%d／%d）" % [what, page.tab_title(), seen.size(), cards.size()]))
 		await _press(&"next")
 		await frames(2)

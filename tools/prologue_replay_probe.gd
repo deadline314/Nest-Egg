@@ -38,9 +38,7 @@ func _archive_replay() -> void:
 	await _ui_frames(4)
 	var menu := level._pause_menu
 	_check(menu._root.visible and get_tree().paused, "gamepad Start opens the actual pawnshop pause menu")
-	for action: StringName in [&"move_left", &"jump", &"shoot", &"block", &"dash", &"melee"]:
-		_check(menu._controls_label.is_visible_in_tree() and menu._controls_label.text.contains(InputBindings.primary_label(action)), "skipped prologue retains the actual bound control hint: " + String(action))
-	_check(menu._controls_label.text.contains("近戰"), "basic control help identifies melee as well as its contextual finisher")
+	_check(menu._goal_label.is_visible_in_tree() and menu._goal_label.text.replace("\u2060", "") == level.hud.quest_guidance.current_goal()[1], "the pause page names the current objective")
 	await _shot("ST-16-skipped-control-help-" + _mode)
 	menu._quest_button.pressed.emit()
 	await _ui_frames(4)

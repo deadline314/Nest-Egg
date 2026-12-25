@@ -28,7 +28,7 @@ func run() -> void:
 	_test_no_dominant_gun()
 	_test_snapshot()
 	await _test_pickups_and_checkpoint()
-	await _test_upgrades_page()
+	await _test_rifle_magazine()
 	await _test_weapon_mechanisms()
 
 
@@ -650,49 +650,14 @@ func _crate(level: Level) -> Breakable:
 	return null
 
 
-func _test_upgrades_page() -> void:
+func _test_rifle_magazine() -> void:
 	var level := await start_level(_level_data())
 	var player := level.player
 	var rifle := load(RIFLE_PATH) as WeaponData
 	player.loadout.equip(rifle)
-	var context := InventoryContext.new(player)
-	var messages: Array[String] = []
-	var warnings := [0]
-	context.message.connect(func(text: String, is_warning: bool) -> void:
-		messages.append(text)
-		if is_warning:
-			warnings[0] += 1)
-	var page := UpgradesPage.new()
-	page.bind(context)
-	var entries := page._build_entries()
-	check(entries.size() >= 3, "upgrades page lists the rifle's upgrades (%d)" % entries.size())
-	var mag_index := -1
-	for i in page._targets.size():
-		if page._targets[i]["upgrade"].id == MAG_ID and WeaponTuning.base_of(page._targets[i]["weapon"]) == rifle:
-			mag_index = i
-	check(mag_index >= 0, "rifle magazine upgrade is listed")
-	var entry := entries[mag_index]
-	check(entry.subtitle.begins_with("¥") and not entry.action_enabled, "unaffordable upgrade shows its price and a disabled action")
-	check(not entry.detail_stats.is_empty() and entry.detail_stats[0].contains("→"), "upgrade preview shows before and after: %s" % [entry.detail_stats])
-	check(not entry.action_hint.is_empty() and not entry.hint.is_empty(), "upgrade has hints")
-	# 錢不夠：被拒絕並提示。
-	check(not page._activate_entry(mag_index) and warnings[0] == 1 and Progression.credits == 0, "insufficient funds are refused with a warning")
 	Progression.add_credits(500)
-	entries = page._build_entries()
-	check(entries[mag_index].action_enabled, "upgrade becomes available with credits")
-	check(page._activate_entry(mag_index), "buying from the page succeeds")
-	check(Progression.has_upgrade(rifle, MAG_ID) and Progression.credits == 500 - _upgrade(MAG_ID).cost, "the page charged the price")
+	check(Progression.buy_upgrade(rifle, _upgrade(MAG_ID)) and Progression.credits == 500 - _upgrade(MAG_ID).cost, "an upgrade costs its price")
 	check(player.loadout.weapon_in(player.loadout.find_slot(rifle.id)).magazine_size > 30, "the player's weapon is upgraded immediately")
-	entries = page._build_entries()
-	check(entries[mag_index].subtitle == "已改裝" and not entries[mag_index].action_enabled, "an owned upgrade is marked and locked")
-	check(page.tab_tooltip().contains("¥"), "tab tooltip shows the credits")
-	var cushion := Progression.find_arm_shield_part(&"cushion_pad")
-	var before := page._arm_preview(cushion, false)
-	check(before[1] == "破盾硬直　0.60\u00a0秒 → 0.42\u00a0秒", "break-stun comparison keeps each duration and unit together")
-	check(Progression.buy_arm_shield_part(cushion), "the same budget can install the cushion")
-	var installed := page._arm_preview(cushion, true)
-	check(installed[1] == "破盾硬直　0.42\u00a0秒", "installed cushion shows the actual duration with its unit")
-	page.free()
 	await end_level(level)
 
 

@@ -80,6 +80,12 @@ func setup(i: int) -> Dictionary:
 	return _setups[i].duplicate(true) if i >= 0 and i < SETUPS else {}
 
 
+## 現在裝的是不是就是第 i 個配置。
+func is_setup_on(i: int) -> bool:
+	var saved: Dictionary = setup(i).get("fitted", {})
+	return not setup(i).is_empty() and saved.keys().all(func(owner: StringName) -> bool: return _fitted.get(owner, {}) == saved[owner])
+
+
 ## 第 i 個配置裡現在沒有的零件。
 func setup_gaps(i: int) -> Array[StringName]:
 	var gaps: Array[StringName] = []

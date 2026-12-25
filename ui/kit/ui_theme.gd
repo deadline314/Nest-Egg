@@ -1,6 +1,6 @@
 class_name UiTheme
 extends RefCounted
-## 建立全專案共用的 Theme（NE-592）：按鈕與清單沒有框，選到時整列反白；提示與面板是暗暈；分隔是一條細線。
+## 建立全專案共用的 Theme（NE-592）：按鈕與清單沒有框也沒有底，選到時左邊一條細線；提示與面板是暗暈；分隔是一條細線。
 ## 只在 UiKit 第一次要主題時呼叫一次。
 
 const ROW_PADDING := Vector4(12, 4, 12, 4)
@@ -25,7 +25,7 @@ static func build(font: Font, base_size: int) -> Theme:
 	return t
 
 
-## 平常只有字；停留與焦點是整列反白；按住（或切換鈕開著）是暗一階的反白，焦點疊上去仍分得出來。
+## 平常只有字；停留、焦點、按住都是同一種選到的樣子（UiStyle.select_box）。
 static func _buttons(t: Theme) -> void:
 	var accent := UiStyle.color(&"accent")
 	var dark := UiStyle.color(&"on")
@@ -35,7 +35,7 @@ static func _buttons(t: Theme) -> void:
 	t.set_stylebox(&"hover", &"Button", on)
 	t.set_stylebox(&"focus", &"Button", on)
 	t.set_stylebox(&"hover_pressed", &"Button", on)
-	t.set_stylebox(&"pressed", &"Button", UiStyle.block(Color(UiStyle.color(&"glow_b"), 0.45) if UiFx.on() else accent.darkened(0.35), ROW_PADDING))
+	t.set_stylebox(&"pressed", &"Button", on if UiFx.on() else UiStyle.block(accent.darkened(0.35), ROW_PADDING))
 	t.set_color(&"font_color", &"Button", UiStyle.color(&"ink"))
 	for state: StringName in [&"font_hover_color", &"font_focus_color", &"font_pressed_color", &"font_hover_pressed_color"]:
 		t.set_color(state, &"Button", dark)

@@ -18,27 +18,24 @@ const TOAST_DODGE_SPEED := 240.0
 const CONTROLS_HINT_TIME := 5.0
 const HUD_TEXT := {
 	"zh": {
-		"quick_controls": "{pause} 開啟操作說明",
+		"quick_controls": "{pause} 暫停，按鍵在設定裡看",
 		"vehicle_gauge": "機甲",
-		"full_controls": "移動 {move_left}/{move_right}　跳 {jump}　射擊 {shoot}　格擋 {block}　衝刺 {dash}　近戰／終結 {melee}　換彈 {reload}　換武器 {weapon_next}/1～4　互動 {interact}　背包 {inventory}　暫停 {pause}",
 		 "lives": "剩 %d 條命", "lives_help": "命用完要從這一區開頭重來",
 		"items_help": "{inventory} 背包",
 		"quick_item_help": "{use_item} 使用",
 		"cyber_help": "充滿後按 {ability}。",
 	},
 	"ja": {
-		"quick_controls": "{pause} 操作説明を開く",
+		"quick_controls": "{pause} ポーズ。キーは設定で確認",
 		"vehicle_gauge": "機体",
-		"full_controls": "移動 {move_left}/{move_right}　ジャンプ {jump}　射撃 {shoot}　ガード {block}　ダッシュ {dash}　近接／とどめ {melee}　リロード {reload}　武器切替 {weapon_next}/1～4　調べる {interact}　所持品 {inventory}　ポーズ {pause}",
 		 "lives": "残機 ×%d", "lives_help": "残機がなくなると、エリアの最初からやり直しです",
 		"items_help": "{inventory} 所持品",
 		"quick_item_help": "{use_item} 使う",
 		"cyber_help": "溜まったら {ability} を押す。",
 	},
 	"en": {
-		"quick_controls": "{pause} Show controls",
+		"quick_controls": "{pause} Pause. Keys are in Settings",
 		"vehicle_gauge": "Mech",
-		"full_controls": "Move {move_left}/{move_right}　Jump {jump}　Shoot {shoot}　Block {block}　Dash {dash}　Melee / Finish {melee}　Reload {reload}　Switch weapon {weapon_next}/1～4　Interact {interact}　Bag {inventory}　Pause {pause}",
 		 "lives": "Lives ×%d", "lives_help": "When you run out, you start this area over",
 		"items_help": "{inventory} Bag",
 		"quick_item_help": "{use_item} Use",
@@ -92,6 +89,8 @@ var _controls_read_time := CONTROLS_HINT_TIME
 var _controls_dismissing := false
 var _controls_framed := false
 var _framing_edge_root: Control
+## 頭目血條的外框：有人在後面時淡掉的是它，血條自己的登場與收起動畫照常。
+var _boss_holder: Control
 var _items_template := ""
 var _hint_template := ""
 var _hint_owner: WeakRef
@@ -224,6 +223,9 @@ func _ready() -> void:
 	_framing_edge_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for item: Control in [_lives_label, _timer_label, credits_tag, cyber_gauge, boss_bar, weapon_bar]:
 		item.reparent(_framing_edge_root, false)
+	_boss_holder = UiKit.full_rect_root(_framing_edge_root)
+	_boss_holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	boss_bar.reparent(_boss_holder, false)
 	_add_fade("timer", _timer_label)
 	_apply_layout()
 	_add_fade("credits", credits_tag)
@@ -430,24 +432,6 @@ func _dismiss_controls() -> void:
 		_hint_tween.tween_property(_controls_card, "modulate:a", 0.0, UiStyle.duration("emphasis"))
 
 
-static func controls_hint() -> String:
-	return InputBindings.format(_controls_template())
-
-
-## 操作清單拆成一項一項的「動詞、按鍵」；先拆再換成按鍵名稱，「Left click」這種有空格的名稱才不會被切開。
-static func controls_items() -> Array[PackedStringArray]:
-	var result: Array[PackedStringArray] = []
-	for item in _controls_template().split("　", false):
-		var cut := item.rfind(" ")
-		result.append(PackedStringArray([item.left(cut), InputBindings.format(item.substr(cut + 1))]))
-	return result
-
-
-static func _controls_template() -> String:
-	var template := "　".join(Array(_hud_text("full_controls").split("　", false)).filter(Unlocks.knows))
-	return template.replace("/1～4", "") if InputBindings.using_gamepad else template
-
-
 ## 按住與連按的規則，已換成目前裝置的按鍵名稱。
 static func hold_rules() -> String:
 	var lines := PackedStringArray()
@@ -457,7 +441,7 @@ static func hold_rules() -> String:
 	return "\n".join(lines)
 
 
-## 完整清單在暫停頁；預設只提示如何重看，不推定玩家完成了教學。
+## 完整清單在設定裡；預設只提示去哪裡看，不推定玩家完成了教學。
 static func quick_controls_hint() -> String:
 	return InputBindings.format(_hud_text("quick_controls"))
 
@@ -583,6 +567,10 @@ func _notification(what: int) -> void:
 
 func _process(delta: float) -> void:
 	_update_fades(delta)
+	if instruments != null:
+		var zone := instruments.yielding.boss
+		zone.rect = Rect2(boss_bar.position, BossBar.SIZE) if boss_bar.visible else Rect2()
+		_boss_holder.modulate.a = zone.alpha
 	if (_timer_label.get_parent() as CanvasItem).modulate.a > 0.0:  # 看不見時不換字：每換一次都要重新挑字型、排版
 		_timer_label.text = UiKit.format_time(GameState.run_time)
 	_update_toast(delta)

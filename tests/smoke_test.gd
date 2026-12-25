@@ -99,7 +99,7 @@ func _suites() -> Array[TestSuite]:
 	return [
 		HeavyGunnerArtDeliverySuite.new(self),
 		PropsSuite.new(self), MinigameSuite.new(self), NewEnemiesSuite.new(self), CollectiblesSuite.new(self),
-		ProgressionSuite.new(self), PartsSuite.new(self), UnlocksSuite.new(self), SupplySuite.new(self), ReclaimerSuite.new(self), RunSaveSuite.new(self),
+		ProgressionSuite.new(self), PartsSuite.new(self), LoadoutPageSuite.new(self), UnlocksSuite.new(self), SupplySuite.new(self), ReclaimerSuite.new(self), RunSaveSuite.new(self),
 		Chapter2Suite.new(self), UiKitSuite.new(self), PresentationSuite.new(self), TransitionSuite.new(self), UiScreensSuite.new(self), CutsceneSuite.new(self), EnvironmentSuite.new(self), RenderBudgetSuite.new(self), AmmoIconsSuite.new(self), AmmoTraySuite.new(self), CombatHudSuite.new(self), ChapterCutscenesSuite.new(self),
 		NpcSuite.new(self), NpcAnimationSuite.new(self), NpcLifeSuite.new(self), BodyMotionSuite.new(self), ReachLimitsSuite.new(self), ContactLimitsSuite.new(self), EyeBlinkSuite.new(self), RigActionsSuite.new(self), TurnSuite.new(self), EnemyVfxSuite.new(self), StoryLintSuite.new(self), StoryContentSuite.new(self), DeathReactionSuite.new(self), DeathFlowSuite.new(self), ContinuitySuite.new(self), CampaignWalkSuite.new(self), PacingSuite.new(self), SceneSanitySuite.new(self), MapBubblesSuite.new(self), DialogueVoiceSuite.new(self), AttackTokensSuite.new(self), EncounterSuite.new(self), EconomySuite.new(self), ExposureSuite.new(self), HitReactionSuite.new(self), BodyReactionSuite.new(self), PostureSuite.new(self), StanceSuite.new(self), ReadinessSuite.new(self), AnimAuditSuite.new(self), RigMeshSuite.new(self), PoseMeshSuite.new(self), ProtagonistMotionSuite.new(self), LocomotionSuite.new(self), PhoneBoothSuite.new(self), BossRespawnSuite.new(self), ThornSuite.new(self), ThornDisconnectSuite.new(self), ThornTwoLivesSuite.new(self), AtroposSuite.new(self), DressingSuite.new(self), PartCreatureSuite.new(self), ChainCreatureSuite.new(self), HitOutlineSuite.new(self), PartReactionSuite.new(self), ExoticEnemiesSuite.new(self), Chapter2ExpansionSuite.new(self), Chapter2ArtSuite.new(self), FeelSuite.new(self), MeleeSuite.new(self), MeleeWeaponsSuite.new(self), StrikeEnemiesSuite.new(self), FxUpgradesSuite.new(self), FxMeleePickupsSuite.new(self), FeelLabSuite.new(self), InputFeelSuite.new(self), ChargedShotSuite.new(self), FeelToolsSuite.new(self), AudioSuite.new(self), MusicSuite.new(self), ReloadCuesSuite.new(self), SoundLabSuite.new(self), ClipEditorSuite.new(self), ApplyPanelSuite.new(self), LayerOrderSuite.new(self), SoundStageSuite.new(self), StageCoverageWeaponsSuite.new(self), StageCoverageCharactersSuite.new(self), StageCoverageWorldSuite.new(self), DevMenuSuite.new(self),
 		CharactersSuite.new(self), preload("res://tests/suite/test_enforcer_art_delivery.gd").new(self), ReconEnemiesSuite.new(self), HeavyEnemiesSuite.new(self), AssaultEnemiesSuite.new(self),
@@ -584,7 +584,6 @@ func _test_settings_and_bindings() -> void:
 	var data := load(LEVEL_PATH) as LevelData
 	for hint in data.hints:
 		_check(not InputBindings.format(hint).contains("{"), "hint placeholder unresolved: %s" % hint)
-	_check(not Hud.controls_hint().contains("{"), "controls hint placeholder unresolved")
 
 	# 設定畫面：模擬點擊改鍵與 Esc 取消
 	var screen := SettingsScreen.new()
@@ -1042,10 +1041,10 @@ func _test_inventory() -> void:
 	# 分頁：Q／E 切換並循環，每頁都有標題與提示。
 	await _press_action(&"inventory")
 	var tab_count: int = inventory._pages.size()
-	_check(tab_count >= 5, "bag has its tabs (%d)" % tab_count)
+	_check(tab_count >= 4, "bag has its tabs (%d)" % tab_count)
 	for page in inventory._pages:
 		_check(not page.tab_title().is_empty() and not page.tab_tooltip().is_empty(), "tab has a title and tooltip")
-	_check(inventory._current == 0, "bag opens on the weapons tab")
+	_check(inventory._current == 0, "bag opens on what she carries")
 	await _press_action(&"inventory_next_tab")
 	_check(inventory._current == 1, "next-tab key moves to the second tab")
 	await _press_action(&"inventory_prev_tab")
@@ -1053,22 +1052,14 @@ func _test_inventory() -> void:
 	_check(inventory._current == tab_count - 1, "previous-tab key wraps around from the first tab")
 	inventory.select_tab(0)
 
-	# 武器分頁：四個欄位、手上武器標記、選另一把並確認後換成手上武器。
-	var weapons: WeaponsPage = inventory._pages[0]
-	_check(weapons._entries.size() == Loadout.slot_limit(), "weapons tab lists every slot")
-	_check(weapons._entries[player.loadout.active_slot].badge == "手上", "active weapon is marked")
-	_check(weapons._entries[3].dimmed and weapons._entries[3].action_label.is_empty(), "empty slot is dimmed and has no action")
-	weapons._select(0)
-	_check(weapons._entries[0].action_enabled or player.loadout.active_slot == 0, "other weapons can be equipped")
-	await _press_action(&"ui_accept")
-	_check(player.loadout.active_slot == 0 and player.loadout.active_weapon().id == &"pistol", "confirming a weapon equips it")
-	weapons._select(1)
-	await _press_action(&"ui_accept")
-	_check(player.loadout.active_weapon() == smg, "bag swaps the held weapon")
-	weapons._select(3)
+	# 第一頁是身上帶的東西：左右換手上的武器。
+	var carried: LoadoutPage = inventory._pages[0]
+	_check(carried._weapon == player.loadout.active_weapon(), "the first page shows the weapon in hand")
 	var held := player.loadout.active_slot
-	weapons.activate()
-	_check(player.loadout.active_slot == held, "empty slot cannot be equipped")
+	await _press_action(&"ui_right")
+	_check(player.loadout.active_slot != held and carried._weapon == player.loadout.active_weapon(), "right switches the weapon in hand")
+	await _press_action(&"ui_left")
+	_check(player.loadout.active_slot == held, "left switches it back")
 
 	# 消耗品分頁：滿血不會用掉；受傷後使用回血、數量減少。
 	inventory.select_tab(inventory.page_index(ConsumablesPage))

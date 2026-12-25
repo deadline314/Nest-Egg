@@ -47,5 +47,7 @@ func _build_pages() -> Array[InventoryPage]:
 	if shop != null and shop.pawn:
 		pages.append(PawnPage.new())
 	if shop != null and shop.workbench:
-		pages.append(UpgradesPage.new())
+		var bench := LoadoutPage.new()
+		bench.at_shop = true
+		pages.append(bench)
 	return pages

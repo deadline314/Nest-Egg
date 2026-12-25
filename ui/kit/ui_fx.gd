@@ -1,6 +1,6 @@
 class_name UiFx
 extends RefCounted
-## 選單的動態（NE-611，design/22-living-scenes/UI_SYSTEM.md「選單的動態」）：螢幕通電、大字打散重組、數字逐位跳動、物品圖的光、確認的脈衝。
+## 選單的動態（NE-611，design/22-living-scenes/UI_SYSTEM.md「選單的動態」）：螢幕通電、大字打散重組、數字逐位跳動、物品圖的光。
 ## 顏色、時間與強度都在 data/ui/ui_style.json 的 colors 與 fx；fx.on 是 0 時這裡全部不做事，選單照舊。
 ## 全部只是蓋在上面的一層：畫面內容立刻就位，操作不等動畫。「減少閃爍」或「減少介面動態」開啟時改成淡入。
 
@@ -9,14 +9,10 @@ const SCRAMBLE := preload("res://ui/kit/ui_scramble.gdshader")
 const ITEM := preload("res://ui/kit/ui_item.gdshader")
 const BACKDROP := preload("res://ui/kit/ui_backdrop.gdshader")
 const COVER_Z := 8
-## 走線貼圖：一格對一個設計像素。
-const CIRCUIT_SIZE := Vector2i(640, 360)
-const CIRCUIT_LINES := 58
 const FADE := 0.14
 
-static var _circuit: ImageTexture
-## 照（模糊、走線）各一份，所有選單共用。
-static var _backdrops: Dictionary[Vector2i, ShaderMaterial] = {}
+## 照要不要模糊各一份，所有選單共用。
+static var _backdrops: Dictionary[bool, ShaderMaterial] = {}
 
 
 static func on() -> bool:
@@ -34,12 +30,12 @@ static func flowing() -> bool:
 
 
 ## 把一整頁換成目前的樣式：底換成會動的背景，選到的那一列由選取列畫。樣式是 green（舊螢幕綠）時什麼都不改。
-## shade 是這一頁最底下那塊（page 的子節點）；opens 為 true 時順便播通電（不是經由 UiOverlay 打開的頁面）；wires 為 false 時不畫走線（地圖自己就是線，疊在一起會看錯路）。
-static func dress(page: Control, shade: ColorRect, opens := false, scene_blur := true, wires := true) -> UiSelector:
+## shade 是這一頁最底下那塊（page 的子節點）；opens 為 true 時順便播通電（不是經由 UiOverlay 打開的頁面）。
+static func dress(page: Control, shade: ColorRect, opens := false, scene_blur := true) -> UiSelector:
 	if not on():
 		return null
 	shade.color = Color(UiStyle.color(&"panel").darkened(0.5), 1.0 if scene_blur else shade.color.a)
-	shade.material = backdrop(scene_blur, wires)
+	shade.material = backdrop(scene_blur)
 	if opens:
 		power_on(page)
 	return UiSelector.attach(page, shade.get_index() + 1)
@@ -122,36 +118,19 @@ static func show_picture(picture: TextureRect, animate: bool) -> void:
 		picture.create_tween().tween_method(func(done: float) -> void: material.set_shader_parameter(&"reveal", done), 0.0, 1.0, seconds("scramble"))
 
 
-## 確認：從 at（畫面的 0～1）沿背景走線送出一圈脈衝。
-static func pulse(at: Vector2) -> void:
-	var tree := Engine.get_main_loop() as SceneTree
-	if not on() or calm() or tree == null:
-		return
-	var tween := tree.create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-	tween.tween_method(func(age: float) -> void:
-		for material: ShaderMaterial in _backdrops.values():
-			material.set_shader_parameter(&"pulse_at", at)
-			material.set_shader_parameter(&"pulse_age", age), 0.0, 1.0, seconds("pulse") * 2.0)
-
-
 ## 選單底的材質。scene_blur 為 false 時保留後面的畫面（主選單的城市燈火），只壓暗。
-static func backdrop(scene_blur: bool, wires := true) -> ShaderMaterial:
-	var key := Vector2i(int(scene_blur), int(wires))
-	if _backdrops.has(key):
-		return _backdrops[key]
+static func backdrop(scene_blur: bool) -> ShaderMaterial:
+	if _backdrops.has(scene_blur):
+		return _backdrops[scene_blur]
 	var material := _material(BACKDROP)
-	material.set_shader_parameter(&"circuit", circuit())
-	material.set_shader_parameter(&"trace_color", UiStyle.color(&"trace"))
 	material.set_shader_parameter(&"dim", UiStyle.value("shade", "menu") if scene_blur else 0.8)
 	material.set_shader_parameter(&"line_dark", UiStyle.value("scan", "dark"))
 	if not scene_blur:
 		material.set_shader_parameter(&"blur_lod", 0.0)
 		material.set_shader_parameter(&"blur_reach", 0.0)
-	for name: String in ["haze", "trace", "band", "band_every"]:
+	for name: String in ["haze", "band", "band_every"]:
 		material.set_shader_parameter(name, seconds(name))
-	if not wires:
-		material.set_shader_parameter(&"trace", 0.0)
-	_backdrops[key] = material
+	_backdrops[scene_blur] = material
 	if not Settings.display_changed.is_connected(refresh_flow):
 		Settings.display_changed.connect(refresh_flow)
 	refresh_flow()
@@ -172,42 +151,6 @@ static func _material(shader: Shader) -> ShaderMaterial:
 	material.shader = shader
 	UiStyle.apply_glow(material)
 	return material
-
-
-## 背景的電路走線：一張小圖，r 有沒有線，g 走到這條線的哪裡，b 這條線的相位。每次都一樣，只算一次。
-static func circuit() -> ImageTexture:
-	if _circuit != null:
-		return _circuit
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 597
-	var image := Image.create(CIRCUIT_SIZE.x, CIRCUIT_SIZE.y, false, Image.FORMAT_RGB8)
-	var bounds := Rect2i(Vector2i.ZERO, CIRCUIT_SIZE).grow(-2)
-	const SIDES: Array[Vector2i] = [Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 1), Vector2i(-1, 1), Vector2i(-1, 0), Vector2i(-1, -1), Vector2i(0, -1), Vector2i(1, -1)]
-	for line in CIRCUIT_LINES:
-		var at := Vector2i(rng.randi_range(0, 63), rng.randi_range(0, 35)) * 10 + Vector2i(5, 5)
-		var side := rng.randi_range(0, 3) * 2
-		var path: Array[Vector2i] = []
-		for part in rng.randi_range(2, 5):
-			# 直的走長一點，斜的只當轉角。
-			for step in rng.randi_range(3, 12) * (10 if side % 2 == 0 else 3):
-				if not bounds.has_point(at) or image.get_pixelv(at).r > 0.0:
-					break
-				path.append(at)
-				at += SIDES[side]
-			side = posmod(side + (1 if rng.randf() < 0.5 else -1), 8)
-		if path.size() < 24:
-			continue
-		var phase := rng.randf()
-		for i in path.size():
-			image.set_pixelv(path[i], Color(1.0, float(i) / path.size(), phase))
-		for end: int in [0, path.size() - 1]:
-			for x in range(-2, 3):
-				for y in range(-2, 3):
-					var pad := path[end] + Vector2i(x, y)
-					if maxi(absi(x), absi(y)) == 2 and bounds.has_point(pad):
-						image.set_pixelv(pad, Color(1.0, float(end) / path.size(), phase))
-	_circuit = ImageTexture.create_from_image(image)
-	return _circuit
 
 
 ## 蓋在大字上的一塊：先把畫面抄一份，再一格一格放回去；位置跟著那個字，排版改變也對得上。

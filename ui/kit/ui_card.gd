@@ -1,6 +1,6 @@
 class_name UiCard
 extends Button
-## 可選取的一塊：選取效果來自主題（與按鈕相同，整塊反白），反白時裡面的字跟著換成深色。內容由呼叫端加進 content。
+## 可選取的一塊：選取效果來自主題（與按鈕相同），選到時裡面的字一起變亮。內容由呼叫端加進 content。
 ## toggle_mode 開啟時可作為單選卡片（難度選擇、圖鑑）。
 
 const PADDING := Vector2(14.0, 8.0)
@@ -29,7 +29,7 @@ func _init(min_size := Vector2(120, 60)) -> void:
 	content.minimum_size_changed.connect(_fit_content_height)
 	focus_entered.connect(Sfx.play.bind(&"ui_move", -14.0, 0.0))
 	pressed.connect(Sfx.play.bind(&"ui_confirm", -6.0, 0.0))
-	# 狀態改變時按鈕會重畫，順便讓字跟著反白。
+	# 狀態改變時按鈕會重畫，順便讓字跟著變亮。
 	draw.connect(_match_text)
 
 
@@ -41,7 +41,7 @@ func _match_text() -> void:
 	invert_labels(content, on)
 
 
-## 反白時把一塊內容裡的字全部換成深色，離開時還原各自原本的顏色。
+## 選到時把一塊內容裡的字全部換成 on 色，離開時還原各自原本的顏色。
 static func invert_labels(root: Node, on: bool) -> void:
 	for label: Label in root.find_children("*", "Label", true, false):
 		UiStyle.invert_font(label, on)

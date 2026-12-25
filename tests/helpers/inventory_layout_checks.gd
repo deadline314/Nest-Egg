@@ -86,12 +86,12 @@ static func _check_backpack_language(suite: TestSuite, bag: InventoryScreen) -> 
 	var language := Story.language
 	var gamepad := InputBindings.using_gamepad
 	var device := InputBindings.active_device
-	for option: Array in [["en", "Weapons", "Credits", "Tabs"], ["ja", "武器", "クレジット", "切替"]]:
+	for option: Array in [["en", "Supplies", "Credits", "Tabs"], ["ja", "消耗品", "クレジット", "切替"]]:
 		Story.set_language(option[0])
 		InputBindings._set_device(true, 999)
 		bag.open()
 		await suite.frames(3)
-		var tab := bag._tab_buttons[bag.page_index(WeaponsPage)]
+		var tab := bag._tab_buttons[bag.page_index(ConsumablesPage)]
 		suite.check(tab.text == option[1] and not tab.tooltip_text.is_empty(),
 				"reopening the backpack refreshes its tabs and hover help in " + str(option[0]))
 		suite.check(bag._credits_name.text == option[2] and bag._legend_label.text.contains(option[3])
@@ -110,7 +110,7 @@ static func _check_backpack_language(suite: TestSuite, bag: InventoryScreen) -> 
 				"the status page refreshes its readout and hover in " + str(option[0]))
 		suite.check(bag._frame.get_global_rect().grow(0.5).encloses(status._values[&"kills"].get_global_rect()),
 				"the localized finisher total remains inside the 120% status page")
-		bag.select_tab(bag.page_index(WeaponsPage))
+		bag.select_tab(bag.page_index(ConsumablesPage))
 		bag.close()
 		await suite.frames(2)
 	Story.set_language(language)

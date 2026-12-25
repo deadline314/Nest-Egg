@@ -52,10 +52,10 @@ func _test_contrast() -> void:
 	for entry: Array in [[&"ink", hud], [&"accent", hud], [&"ink", menu], [&"accent", menu], [&"muted", menu]]:
 		var ratio := Typography.contrast_ratio(UiStyle.color(entry[0]), entry[1])
 		check(ratio >= Typography.MIN_CONTRAST, "%s%s text over a white scene has contrast %.2f (at least 4.5)" % [UiStyle._look_override + " " if not UiStyle._look_override.is_empty() else "", entry[0], ratio])
-	check(Typography.contrast_ratio(UiStyle.color(&"panel"), UiStyle.color(&"accent")) >= 7.0, "dark text reads clearly on an inverted row or key")
+	check(Typography.contrast_ratio(UiStyle.color(&"panel"), UiStyle.color(&"accent")) >= 7.0, "a key reads clearly inside its dark cap")
 
 
-## 每一套樣式（NE-611）：字壓在選單底上、白字壓在漸層的每一段上都讀得清楚；選單的紅和危險的純紅分得開；名稱寫錯退回舊螢幕綠。
+## 每一套樣式（NE-611）：字壓在選單底上讀得清楚；選單的紅和危險的純紅分得開；名稱寫錯退回舊螢幕綠。
 func _test_looks() -> void:
 	var looks: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(UiStyle.PATH))["looks"]
 	for look: String in looks:
@@ -69,11 +69,9 @@ func _test_looks() -> void:
 		var stops: Array[Color] = [UiStyle.color(&"glow_a"), UiStyle.color(&"glow_b"), UiStyle.color(&"glow_c")]
 		for i in 9:
 			var stop := stops[i / 4].lerp(stops[mini(i / 4 + 1, 2)], (i % 4) / 4.0)
-			var ratio := Typography.contrast_ratio(UiStyle.color(&"on"), stop)
-			check(ratio >= Typography.MIN_CONTRAST, "%s: selected text reads at step %d of the gradient (%.2f)" % [look, i, ratio])
 			var apart := absf(wrapf(stop.h - UiStyle.color(&"danger").h, -0.5, 0.5)) * 360.0
 			check(apart >= 20.0, "%s: gradient step %d is %.0f degrees away from the danger red" % [look, i, apart])
-		check(Typography.contrast_ratio(UiStyle.color(&"panel"), UiStyle.color(&"accent")) >= Typography.MIN_CONTRAST, "%s: dark text reads on a key" % look)
+		check(Typography.contrast_ratio(UiStyle.color(&"panel"), UiStyle.color(&"accent")) >= Typography.MIN_CONTRAST, "%s: a key reads inside its dark cap" % look)
 		_test_contrast()  # 戰鬥畫面上的字也用這套的顏色
 		check(UiStyle.color(&"danger") == Color("ff3a2f") and UiFx.on(), "%s keeps the danger red and turns the motion on" % look)
 	UiStyle.override_look("green")
@@ -105,7 +103,6 @@ func _test_quiet_backdrop() -> void:
 		check(still.call(), "%s stops the backdrop and the titles at once" % entry[0])
 		entry[1].call(entry[3])
 		check(moves.call(), "they move again after %s is turned off" % entry[0])
-	check(float(UiFx.backdrop(true, false).get_shader_parameter(&"trace")) == 0.0 and float(backdrop.get_shader_parameter(&"trace")) > 0.0, "the map page has no wires behind its own lines")
 	Settings.set_light_quality(quality)
 	Settings.set_reduce_flashes(flashes)
 	Settings.set_reduce_ui_motion(motion)

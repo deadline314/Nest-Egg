@@ -2,14 +2,14 @@ class_name UiStyle
 extends RefCounted
 ## 介面的設計語言（NE-592，design/22-living-scenes/UI_SYSTEM.md）：螢幕綠的字、紅紫漸層的選取（NE-611）、沒有框、層級靠字的大小。資料在 data/ui/ui_style.json。
 ## 檔案缺或欄位錯時記錄「檔案 位置：原因」並用下面的內建預設，遊戲照常運作。
-## 全部介面共用的三種底也在這裡：暗暈（shade，壓在遊戲畫面上的字後面）、反白塊（block，選到的那一列與按鍵）、細線（line_box，分隔）。
+## 全部介面共用的三種底也在這裡：暗暈（shade，壓在遊戲畫面上的字後面）、實心塊（block，講者名字）、細線（line_box，分隔）。
 
 const PATH := "res://data/ui/ui_style.json"
 
 const DEFAULTS := {
 	"colors": {
 		"ink": "eafff2", "muted": "94b8a4", "accent": "a8ffc8", "danger": "ff3a2f", "panel": "04140b", "line": "5f9477",
-		"on": "04140b", "data": "eafff2", "glow_a": "a8ffc8", "glow_b": "a8ffc8", "glow_c": "a8ffc8", "spark": "eafff2", "trace": "5f9477",
+		"on": "04140b", "data": "eafff2", "glow_a": "a8ffc8", "glow_b": "a8ffc8", "glow_c": "a8ffc8", "spark": "eafff2", "military": "a98bff", "unique": "e6b45a",
 	},
 	"shade": {"alpha": 0.78, "feather": 14.0, "menu": 0.92},
 	"keycap": {"pad_x": 3.0, "pad_y": 0.0},
@@ -18,8 +18,8 @@ const DEFAULTS := {
 	"scan": {"dark": 0.16},
 	"motion": {"snap": 0.08, "enter": 0.12, "move": 0.18, "emphasis": 0.3, "exit": 0.16, "stagger": 0.04},
 	"fx": {
-		"on": 0.0, "lift": 0.12, "flow": 0.05, "open": 0.22, "slide": 0.1, "reveal": 0.13, "scramble": 0.26, "roll": 0.34, "pulse": 0.34,
-		"chroma": 0.0, "brackets": 0.0, "haze": 0.0, "trace": 0.0, "band_every": 9.0, "band": 0.0, "bob": 2.0, "sheen_every": 4.5,
+		"on": 0.0, "lift": 0.12, "flow": 0.05, "open": 0.22, "slide": 0.1, "scramble": 0.26, "roll": 0.34,
+		"chroma": 0.0, "haze": 0.0, "band_every": 9.0, "band": 0.0, "bob": 2.0, "sheen_every": 4.5,
 	},
 }
 ## 開發時換一套樣式來看：--ui-look=<looks 裡的名稱>。
@@ -147,19 +147,13 @@ static func shade(canvas: CanvasItem, rect: Rect2, alpha := 1.0) -> void:
 	_shade.draw(canvas.get_canvas_item(), rect)
 
 
-## 選到的那一列的底：舊螢幕綠是一整塊；有漸層的樣式是三色漸層。字用 on 色。
+## 選到的那一列：舊螢幕綠是一整塊反白；其他樣式只有左邊一條細線（NE-639，會滑動的那條由 UiSelector 畫）。字用 on 色。
 static func select_box(padding := Vector4(3, 0, 3, 0)) -> StyleBox:
 	if value("fx", "on") <= 0.0:
 		return block(color(&"accent"), padding)
-	var gradient := Gradient.new()
-	gradient.offsets = PackedFloat32Array([0.0, 0.5, 1.0])
-	gradient.colors = PackedColorArray([color(&"glow_a"), color(&"glow_b"), color(&"glow_c")])
-	var texture := GradientTexture2D.new()
-	texture.gradient = gradient
-	texture.height = 1
-	var box := StyleBoxTexture.new()
-	box.texture = texture
-	return _pad(box, padding)
+	var box := line_box(padding, SIDE_LEFT, 1.0)
+	box.border_color = color(&"glow_a")
+	return box
 
 
 ## 反白塊：按鍵、講者名字。字用 panel 色。

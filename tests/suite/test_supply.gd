@@ -18,7 +18,7 @@ func run() -> void:
 	await _test_overclock()
 	await _test_shop()
 	await _test_shop_invalid_stock()
-	await _test_cyber_page_and_checkpoint()
+	await _test_ability_checkpoint()
 
 
 func _ability(path: String) -> CyberAbilityData:
@@ -324,29 +324,10 @@ func _test_shop_invalid_stock() -> void:
 	_fresh()
 
 
-func _test_cyber_page_and_checkpoint() -> void:
+func _test_ability_checkpoint() -> void:
 	_fresh()
 	var emp := _ability(EMP_PATH)
 	var overclock := _ability(OVERCLOCK_PATH)
-	var context := InventoryContext.new(null)
-	var warnings := [0]
-	context.message.connect(func(_text: String, is_warning: bool) -> void:
-		if is_warning:
-			warnings[0] += 1)
-	var page := CyberPage.new()
-	page.bind(context)
-	var entries := page._build_entries()
-	check(entries.size() == Progression.ability_catalog().size(), "the page lists every ability")
-	check(not entries[0].action_enabled and entries[0].subtitle.contains("未解鎖"), "locked abilities show the price and a disabled action")
-	check(entries[0].detail_stats.size() == 2 and entries[0].detail_stats[0].contains("耗電"), "details show cost and cooldown")
-	check(not page._activate_entry(0) and warnings[0] == 1, "unlocking without credits is refused with a warning")
-	Progression.add_credits(1000)
-	check(page._activate_entry(0), "unlocking from the page succeeds")
-	check(Progression.equipped_ability() == emp and page._build_entries()[0].subtitle == "裝備中", "the unlocked ability is equipped and marked")
-	check(page._activate_entry(1) and Progression.is_ability_unlocked(overclock.id), "the second ability unlocks")
-	check(page._activate_entry(1) == false or Progression.equipped_ability() == overclock, "an unlocked ability can be equipped")
-	check(page.tab_tooltip().contains("¥"), "tab tooltip shows the credits")
-	page.free()
 	# 檢查點：解鎖與裝備跟著還原（重生後 HUD 與電量重新接上）。
 	var data := NewEnemiesSuite.arena_data()
 	var level := await start_level(data)

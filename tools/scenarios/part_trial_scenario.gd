@@ -123,17 +123,22 @@ func _bag(act: StringName, times := 1) -> void:
 	var bag: InventoryScreen = level._inventory
 	level.hud.visible = true
 	bag.open()
-	bag.select_tab(bag.page_index(UpgradesPage))
-	var page: UpgradesPage = bag._pages[bag.page_index(UpgradesPage)]
+	bag.select_tab(bag.page_index(LoadoutPage))
+	var page: LoadoutPage = bag._pages[bag.page_index(LoadoutPage)]
+	page.at_shop = true  # 試拍用：不必走到店裡就能買和升級
 	await wait(0.15)
-	for i in page._entries.size():
-		if page._entries[i].id == StringName("part:%s:%s" % [DRAGON, act]): page._select(i)
+	page.activate()
+	await wait(0.6)
+	page._pick_slot(PartCatalog.find(DRAGON).slot)
+	page.activate()
+	for i in page._options.size():
+		if page._options[i].part != null and page._options[i].part.id == DRAGON: page._pick_choice(i)
 	for i in times:
 		await wait(0.55)
-		var press := InputEventAction.new(); press.action = &"ui_accept"; press.pressed = true
-		Input.parse_input_event(press)
-		await settle(2)
-		Input.action_release(&"ui_accept")
+		match act:
+			&"upgrade": page._upgrade_choice()
+			&"refund": page._refund_choice()
+			_: page.activate()
 	await wait(0.6)
 	print("REEL %s credits=%d level=%d" % [act, Progression.credits, Progression.parts.level(DRAGON)])
 	bag.close(); level.hud.visible = false

@@ -26,10 +26,7 @@ static func _hints(suite: TestSuite) -> void:
 	var previous_device_id := InputBindings.active_device
 	InputBindings._set_device(true, -1)
 	cap = Keycap.text_of(hud._hint_caps[0])
-	for item in Hud.controls_items():
-		suite.check(not item[0].is_empty() and not item[1].is_empty() and Hud.controls_hint().contains(item[0] + " " + item[1]),
-			"操作清單的動詞與按鍵沒有切錯：%s" % [item])
-	suite.check(cap == InputBindings.primary_label(&"jump") and Hud.controls_hint().contains(InputBindings.primary_label(&"reload")), "device switch refreshes cue and retains complete pause controls")
+	suite.check(cap == InputBindings.primary_label(&"jump"), "device switch refreshes cue")
 	InputBindings._set_device(previous_device, previous_device_id)
 	var event := InputEventAction.new()
 	event.action = &"jump"

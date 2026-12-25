@@ -197,7 +197,7 @@ func _test_counter_and_pages() -> void:
 	screen.configure_shop(player, shop)
 	runner.get_tree().root.add_child(screen)
 	await frames(3)
-	check(screen._pages.size() == 3 and screen._pages[0] is ShopPage and screen._pages[1] is PawnPage and screen._pages[2] is UpgradesPage, "the counter has shelf, pawn and workbench tabs")
+	check(screen._pages.size() == 3 and screen._pages[0] is ShopPage and screen._pages[1] is PawnPage and screen._pages[2] is LoadoutPage and (screen._pages[2] as LoadoutPage).at_shop, "the counter has shelf, pawn and workbench tabs")
 	screen.open()
 	check(screen._tabs.visible and screen._legend_label.text.contains("分頁"),
 		"a multi-function counter advertises tab navigation")

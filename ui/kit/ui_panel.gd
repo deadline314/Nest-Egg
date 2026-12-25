@@ -2,7 +2,7 @@ class_name UiPanel
 extends PanelContainer
 ## 一段有標題的內容（NE-592）：像素大字標題，下面是內容；沒有框、沒有底板。內容請加進 body。
 ##   panel：疊在別的畫面上的對話框——後面一片暗暈。
-##   open：整頁選單或別的面板裡的一段內容——什麼底都沒有。
+##   open：整頁選單或別的面板裡的一段內容——什麼底都沒有，標題只有一行小字。
 
 const LOOK_PANEL := &"panel"
 const LOOK_OPEN := &"open"
@@ -16,15 +16,16 @@ var look: StringName = LOOK_PANEL
 var _title_label: Label
 
 
-func _init(title := "", tint := Color.TRANSPARENT, p_look: StringName = LOOK_PANEL, title_size := TITLE_SIZE) -> void:
+func _init(title := "", tint := Color.TRANSPARENT, p_look: StringName = LOOK_PANEL) -> void:
 	look = p_look
 	add_theme_stylebox_override(&"panel", _box())
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override(&"separation", 4)
 	add_child(column)
 	if title != "":
-		_title_label = UiKit.pixel(title, title_size, UiStyle.color(&"accent") if tint.a <= 0.0 else tint)
-		if tint.a <= 0.0:
+		var small := look == LOOK_OPEN and tint.a <= 0.0
+		_title_label = UiKit.page_name(title) if small else UiKit.pixel(title, TITLE_SIZE, UiStyle.color(&"accent") if tint.a <= 0.0 else tint)
+		if tint.a <= 0.0 and not small:
 			_title_label.material = UiStyle.title_material()
 		column.add_child(_title_label)
 	body = VBoxContainer.new()

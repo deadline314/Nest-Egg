@@ -123,7 +123,6 @@ func _test_moves() -> void:
 	Unlocks.begin_run(false)
 	var player := level.player
 	await physics_frames(20)
-	check(not Hud.controls_hint().contains("格擋") and Hud.controls_hint().contains("射擊"), "the controls list only names moves the player has: %s" % Hud.controls_hint())
 	check(not Unlocks.knows("{block} 舉盾") and Unlocks.knows("{jump} 跳"), "a sign about a missing move stays away")
 	for action: StringName in [&"dash", &"melee", &"block"]:
 		player._dry_fire_left = 0.0
@@ -184,7 +183,7 @@ func _test_bag_pages() -> void:
 	level.player.consumables.add(ConsumableBag.catalog()[0])
 	bag.open()
 	await frames(2)
-	check(_open_pages(bag).has("ConsumablesPage") and not _open_pages(bag).has("WeaponsPage"), "the first supply brings its page")
+	check(_open_pages(bag).has("ConsumablesPage") and not _open_pages(bag).has("LoadoutPage"), "the first supply brings its page")
 	bag.select_tab(bag.page_index(StatusPage))
 	bag._step_tab(1)
 	check(bag._current == bag.page_index(ConsumablesPage), "switching pages skips the ones that are not there")
@@ -193,7 +192,7 @@ func _test_bag_pages() -> void:
 	GameState.keep_weapon(load(RIFLE) as WeaponData, null)
 	bag.open()
 	await frames(2)
-	check(_open_pages(bag).has("WeaponsPage"), "the first new weapon brings the weapon page")
+	check(_open_pages(bag).has("LoadoutPage"), "the first new weapon brings the weapon page")
 	bag.close()
 	await end_level(level)
 	Unlocks._loaded = false  # 重讀資料表，還原上面改過的 gated

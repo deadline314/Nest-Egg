@@ -1,19 +1,20 @@
 class_name ItemCard
 extends Control
-## 背包清單的一列（NE-592）：左邊名稱、右邊數字，列與列之間一條細線。選到時整列反白，立刻到位。
+## 背包清單的一列（NE-592、NE-639）：左邊名稱、右邊數字，沒有底也沒有框。選到時字變亮，左邊一條細的紅紫線。
 
 signal hovered(card: ItemCard)
 signal activated(card: ItemCard)
 
-const ROW_HEIGHT := 31.0
+const ROW_HEIGHT := 28.0
+const MARK := 1.2
 const PADDING := 8.0
-const NAME_SIZE := 15
+const NAME_SIZE := 12
 const BADGE_SIZE := 12
-const AMOUNT_SIZE := 24
+const AMOUNT_SIZE := 12
 const AMOUNT_SIDE_SIZE := 12
 ## 大數字的右緣離這一列右緣多遠（右邊留給小數字）。
 const AMOUNT_RIGHT := 58.0
-const IDLE_ALPHA := 0.78
+const IDLE_ALPHA := 0.62
 const DIM_ALPHA := 0.45
 const FLASH_TIME := 0.3
 
@@ -31,7 +32,6 @@ var _flash := 0.0
 func _init() -> void:
 	custom_minimum_size = Vector2(0, ROW_HEIGHT)
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	material = UiStyle.scan_material()
 	mouse_entered.connect(func() -> void: hovered.emit(self))
 	set_process(false)
 
@@ -72,16 +72,13 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	if entry == null:
 		return
-	var tint := UiStyle.color(&"on") if selected else UiStyle.color(&"ink")
+	var tint := UiStyle.color(&"ink").lerp(UiStyle.color(&"accent"), _flash)
 	var alpha := 1.0 if selected else DIM_ALPHA if entry.dimmed else IDLE_ALPHA
 	if selected:
-		if not UiFx.on():  # 有漸層的樣式由 UiSelector 畫底，才能滑過去
-			draw_rect(Rect2(Vector2.ZERO, size), UiStyle.color(&"accent").lerp(UiStyle.color(&"ink"), _flash))
-	else:
-		draw_line(Vector2(0, 0.5), Vector2(size.x, 0.5), Color(UiStyle.color(&"line"), 0.5 + 0.5 * _flash), 1.0)
+		draw_polyline_colors([Vector2(MARK, size.y * 0.24), Vector2(MARK, size.y * 0.76)], [UiStyle.color(&"glow_a"), UiStyle.color(&"glow_c")], MARK, true)
 	var ink := Color(tint, alpha)
 	var middle := size.y * 0.5
-	var font := UiStyle.inverse_font() if selected else UiKit.font()  # 深色字在亮底上要粗一級才清楚
+	var font := UiKit.font()
 	var right := size.x - PADDING
 	if not entry.amount.is_empty():
 		var baseline := middle + PixelText.cap_height(AMOUNT_SIZE) * 0.5
@@ -101,7 +98,7 @@ func _draw() -> void:
 	draw_string(font, Vector2(PADDING, middle + name_size * 0.36), title, HORIZONTAL_ALIGNMENT_LEFT, -1, name_size, ink)
 	if not entry.badge.is_empty():
 		var x := PADDING * 2.0 + font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, name_size).x
-		PixelText.draw(self, Vector2(x, middle + PixelText.cap_height(BADGE_SIZE) * 0.5), entry.badge, BADGE_SIZE, tint if selected else UiStyle.color(&"accent"))
+		PixelText.draw(self, Vector2(x, middle + PixelText.cap_height(BADGE_SIZE) * 0.5), entry.badge, BADGE_SIZE, UiStyle.color(&"accent"))
 
 
 ## 文字超過寬度時從尾端截短並加上省略號（只在重畫時算，不每格配置）。

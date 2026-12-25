@@ -417,7 +417,7 @@ func _test_pause_info() -> void:
 	await motion(UiFx.seconds("roll"))
 	check(menu.status_text().contains("第二章"), "暫停畫面顯示目前章節")
 	check(menu.status_text().contains("4"), "暫停畫面顯示回溯次數（%s）" % menu.status_text())
-	check(menu._controls_label.text != "", "暫停畫面顯示操作說明")
+	check(menu._goal_label.text == "現在沒有任務。", "a pause without a quest says so instead of staying empty")
 	menu.close()
 	menu.queue_free()
 	GameState.deaths = 0
@@ -441,8 +441,8 @@ func _test_pause_language() -> void:
 	await frames(4)
 	check(menu._menu_panel._title_label.text == "Paused" and focused.text == "Map" and focused.has_focus(),
 		"English pause labels retain the original map focus")
-	check(menu.status_text().contains("Play time") and menu._controls_label.text.contains("Jump "),
-		"English pause progress and controls are localized")
+	check(menu.status_text().contains("Play time") and menu._goal_label.text == "No quest right now.",
+		"English pause progress and the missing quest are localized")
 	check((focused.tooltip_text.begins_with("See ") or focused.tooltip_text.contains(" See ")) and
 		menu._menu_hints.text() == focused.tooltip_text, "English map focus hint follows the active device")
 	menu._ask_skip()

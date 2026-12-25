@@ -40,6 +40,8 @@ const COPY := {
 	"hud_hint": ["沒事時藏起生命和護盾，受傷或格擋才出來。", "ふだんはライフと盾を隠し、攻撃を受けるか防ぐと表示します。", "Hides health and shield until you get hit or block."],
 	"hud_full": ["完整介面資訊", "画面の情報をすべて表示", "Full HUD"],
 	"hud_full_hint": ["關掉的話，任務、信用點和武器要用到才出來。", "オフにすると、目標、クレジット、武器は要るときだけ出ます。", "When off, quests, credits, and weapons only show when you need them."],
+	"torn_clothes": ["衣服破損", "服の破れ", "Torn clothes"],
+	"torn_clothes_hint": ["凜受傷時，衣服會破。", "凛が傷つくと、服が破れます。", "Rin's clothes tear when she is hurt."],
 	"quest_objective": ["顯示任務目標列", "現在の目標を表示", "Show quest objective"],
 	"quest_objective_hint": ["顯示現在要做什麼。", "今やることを表示します。", "Shows what to do now."],
 	"quest_arrows": ["顯示目標方向箭頭", "目標の方向に矢印を出す", "Show goal arrows"],
@@ -206,7 +208,7 @@ func _ready() -> void:
 	layout.offset_bottom = -12
 	layout.add_theme_constant_override(&"separation", 6)
 	add_child(layout)
-	layout.add_child(UiKit.screen_title(_text("settings")))
+	layout.add_child(UiKit.page_name(_text("settings")))
 	layout.add_child(UiDivider.new())
 
 	_tabs = TabContainer.new()
@@ -381,7 +383,7 @@ func _build_display_tab() -> Control:
 		Settings.set_hud_density(HudRules.FULL if on else HudRules.MINIMAL)
 		UiCue.fire(&"ui_confirm"))
 	box.add_child(_hud_full)
-	for key: String in ["quest_objective", "quest_arrows"]:
+	for key: String in ["quest_objective", "quest_arrows", "torn_clothes"]:
 		var toggle := CheckButton.new()
 		toggle.text = _text(key)
 		toggle.tooltip_text = _text(key + "_hint")
