@@ -5,7 +5,7 @@
   python tools/assets/wall_plate.py cut   <資料夾> ch1_street [--picture <重畫好的長圖>]
       切塊寫進 art/environment/walls/<關卡>/ 與 data/environment/wall_plates/<關卡>.json；不給 --picture 就放原圖（前後應該一樣）
   python tools/assets/wall_plate.py paint <資料夾> ch1_street [--area x0,y0,x1,y1]
-      用 ComfyUI 一格一格重畫（世界像素的範圍；不給就是整條牆，畫過的會跳過），成品 <關卡>_painted.png；每一格都帶著隔壁已經畫好的一截，接縫不會斷。
+      用 ComfyUI 一格一格重畫，會發光的窗和房間留著原樣（世界像素的範圍；不給就是整條牆，畫過的會跳過），成品 <關卡>_painted.png；每一格都帶著隔壁已經畫好的一截，接縫不會斷。
       顯示卡的鎖由 comfy_api 自己拿，不要再包 gpu_lock。
 
   python tools/assets/wall_plate.py carry <新的資料夾> ch1_street --old <舊的資料夾>
@@ -47,7 +47,7 @@ PROMPT = (
 MOODS = ROOT / "assets_src/pipeline/wall_moods.json"  # 每張地圖是什麼地方、什麼氣氛、髒在哪裡；沒寫的不能重畫，免得全部長成同一種鏽
 SKY = (24, 32, 48)
 GROUND = (30, 30, 34)
-DRIFT = 2.0  # 重畫後門窗最多可以移幾個貼圖像素（半個世界像素）
+DRIFT = 3.0  # 重畫後門窗最多可以移幾個貼圖像素（不到一個世界像素）
 
 
 def load(folder: Path, name: str) -> np.ndarray:
@@ -247,8 +247,22 @@ def areas(wall: np.ndarray, px: int) -> list[list[int]]:
     return sorted(found)
 
 
+def lit(info: dict, shape: tuple[int, int]) -> np.ndarray:
+    """會發光的地方（亮著的窗、開著門的房間）：遊戲會把光疊在上面，底下的圖一定要照原樣，不然亮的會是一扇釘死的窗。"""
+    px, found = info["px"], np.zeros(shape, bool)
+    for light in info["lights"]:
+        x, y, w, h = (round(v * px) for v in light["rect"])
+        glow = np.asarray(Image.open(ROOT / light["texture"].removeprefix("res://")).convert("RGBA").resize((w, h), Image.BILINEAR), np.float32)
+        on = cv2.morphologyEx((glow[..., :3].max(2) * glow[..., 3] / 255 > 10).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((13, 13), np.uint8)) > 0
+        top, left = max(y, 0), max(x, 0)
+        part = found[top:y + h, left:x + w]
+        part |= on[top - y:top - y + part.shape[0], left - x:left - x + part.shape[1]]
+    return found
+
+
 def paint(folder: Path, level: str, area: list[int], seed: int, limit: int) -> int:
-    px = json.loads((folder / f"{level}.json").read_text(encoding="utf-8"))["px"]
+    info = json.loads((folder / f"{level}.json").read_text(encoding="utf-8"))
+    px = info["px"]
     moods = json.loads(MOODS.read_text(encoding="utf-8"))
     if level not in moods:
         raise SystemExit(f"{MOODS.relative_to(ROOT)} 沒有 {level}：先寫這是什麼地方、什麼氣氛、髒在哪裡")
@@ -258,6 +272,8 @@ def paint(folder: Path, level: str, area: list[int], seed: int, limit: int) -> i
     canvas = np.asarray(Image.open(finished).convert("RGBA")).copy() if finished.exists() else source.copy()
     done_path = folder / f"{level}_done.png"
     done = np.asarray(Image.open(done_path)).copy() if done_path.exists() else np.zeros(source.shape[:2], np.uint8)
+    kept = lit(info, source.shape[:2])
+    canvas[kept, :3] = source[kept, :3]
     made = 0
     x0, y0, x1, y1 = [v * px for v in area]
     for y in steps(y0, max(y1, y0 + TILE[1]), TILE[1]):
@@ -269,7 +285,7 @@ def paint(folder: Path, level: str, area: list[int], seed: int, limit: int) -> i
             if made >= limit:
                 print("這次先到這裡")
                 return 0
-            weight = ramp(before)
+            weight = ramp(before) * ~kept[box]
             # 重疊區由畫好的慢慢換成原圖：交界太利的話，模型會照著畫出一條直線
             given = canvas[box][..., :3] * (1 - weight[..., None]) + wall[..., :3] * weight[..., None]
             view = surround(np.dstack([given, wall[..., 3]]))

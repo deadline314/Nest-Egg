@@ -2,6 +2,7 @@ class_name WallPlateScenario
 extends ScenarioBase
 ## 把一個關卡「不會動的背牆」整條畫成一張原尺寸的長圖（BG-156）：透明底、不受任何燈光、沒有窗光、雨、霧、人物與擺設，
 ## 給 tools/assets/wall_plate.py 整張重畫、切塊放回去。另外輸出每件擺設的位置與「會互動的東西在哪裡」的遮罩。
+## 加 --data 只寫 <id>.json 與遮罩，不拍照，不用顯示卡（可以 --headless）。
 ## 加 --compare 只比對放回去的圖和原本的立面差多少。
 ## 用法：godot --path . res://tools/screenshot.tscn -- --out=<絕對資料夾> --scenario=wall_plate --level=<關卡 id>
 ## 輸出：<id>_wall.png 與它的法線 <id>_wall_n.png（每世界像素 WallPlate.PX 點）、<id>_mask.png（每世界像素一點，白＝會互動）、<id>.json。
@@ -28,19 +29,15 @@ func run() -> void:
 		return
 	var walls := _bare_walls(level)
 	var source := WallPlate.fingerprint(walls)
-	var image := await _photograph(walls, size)
-	_check(image.save_png(out_dir.path_join(id + "_wall.png")), id)
-	var relief := _bare_walls(level)
-	for modules: Array in relief.geometry.modules:
+	if not OS.get_cmdline_user_args().has("--data"):
+		await _save_pictures(walls, size, id)
+	var lights: Array[Dictionary] = []
+	for modules: Array in walls.geometry.modules:
 		for module: Dictionary in modules:
-			module["tone"] = Color.WHITE
-			var path := RigLibrary.companion_normal_path(str(module["path"]))
-			if ResourceLoader.exists(path):
-				relief._held[str(module["path"])] = load(path)   # 同一套畫法，改畫法線
-	for zone in level.data.environment.zones:
-		if zone != null and ResourceLoader.exists(RigLibrary.companion_normal_path(zone.interior)):
-			relief._held[zone.interior] = load(RigLibrary.companion_normal_path(zone.interior))
-	_check((await _photograph(relief, size)).save_png(out_dir.path_join(id + "_wall_n.png")), id)
+			var glow := FacadeData.glow_path(str(module["path"]))
+			if ResourceLoader.exists(glow):
+				var rect: Rect2 = module["rect"]
+				lights.append({"texture": glow, "rect": [rect.position.x, rect.position.y, rect.size.x, rect.size.y]})
 	var props: Array[Dictionary] = []
 	var mask := Image.create(size.x, size.y, false, Image.FORMAT_L8)
 	for node: PropNode in get_tree().get_nodes_in_group(PropNode.GROUP):
@@ -60,9 +57,24 @@ func run() -> void:
 			mask.fill_rect(Rect2i(area), Color.WHITE)
 	_check(mask.save_png(out_dir.path_join(id + "_mask.png")), id)
 	var file := FileAccess.open(out_dir.path_join(id + ".json"), FileAccess.WRITE)
-	file.store_string(JSON.stringify({"level": id, "size": [size.x, size.y], "px": WallPlate.PX, "source": source, "arrangement": WallPlate.arrangement(level.data), "props": props}, " "))
+	file.store_string(JSON.stringify({"level": id, "size": [size.x, size.y], "px": WallPlate.PX, "source": source, "arrangement": WallPlate.arrangement(level.data), "props": props, "lights": lights}, " "))
 	file.close()
-	print("WALL_PLATE %s %s props=%d failures=%d" % [id, image.get_size(), props.size(), failures])
+	print("WALL_PLATE %s %s props=%d lights=%d failures=%d" % [id, size, props.size(), lights.size(), failures])
+
+
+func _save_pictures(walls: BackWall, size: Vector2i, id: String) -> void:
+	_check((await _photograph(walls, size)).save_png(out_dir.path_join(id + "_wall.png")), id)
+	var relief := _bare_walls(level)
+	for modules: Array in relief.geometry.modules:
+		for module: Dictionary in modules:
+			module["tone"] = Color.WHITE
+			var path := RigLibrary.companion_normal_path(str(module["path"]))
+			if ResourceLoader.exists(path):
+				relief._held[str(module["path"])] = load(path)   # 同一套畫法，改畫法線
+	for zone in level.data.environment.zones:
+		if zone != null and ResourceLoader.exists(RigLibrary.companion_normal_path(zone.interior)):
+			relief._held[zone.interior] = load(RigLibrary.companion_normal_path(zone.interior))
+	_check((await _photograph(relief, size)).save_png(out_dir.path_join(id + "_wall_n.png")), id)
 
 
 ## 放回去的整張背景和原本一格一格的立面差多少（放原圖時應該只剩壓縮的誤差）。
