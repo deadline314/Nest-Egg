@@ -51,6 +51,8 @@ const DEFAULT_SPRINGS: Array[Dictionary] = [
 ##   foot：腳掌滾動（heel 著地腳尖翹、toe_off 蹬地腳尖壓、droop 抬腳時下垂）；
 ##   torso：骨盆擺動 hip_swing、胸反向 chest_counter、胸的起伏 chest_wobble（wobble_phase 相位）、頭保持穩定 head_hold；
 ##   inertia：慣性前傾（見 InertiaLean）；
+##   move.walk_feet（NE-656，走路時的腳掌，空＝共用的）：heel 腳跟著地時腳尖翹多少、rise_from 腳跟幾時離地、toe_off 蹬地時腳尖壓多少、
+##     toe_long 步子最大時壓多少、toe_until 前擺到幾成腳尖收平、front 腳踩在身體前面的比例。鞋底厚的人要壓得少，不然像踮著腳尖走
 ##   move.swing_keys（NE-535，跑步的擺動腳路徑；空＝舊的低弧線；速度比例 0.7 以上才混入，慢跑照舊）：{"t": [前擺段時間 0~1], "x": [前後位置，單位＝步幅的一半，-1＝蹬地點、1＝著地點], "lift": [離地高度，單位＝腿長]}，三組等長、t 由 0 到 1 遞增，用三次曲線內插；骨盆高度仍用原本的弧線算；
 ##   move.hip_tilt：跑步時骨盆前傾（弧度，乘速度比例）；
 ##   torso.follow_hz／follow_damp／follow_gain／head_follow（NE-535，follow_hz 為 0＝不啟用）：胸的位置用彈簧跟著骨盆的上下起伏
@@ -75,7 +77,7 @@ const DEFAULT_MOTION := {
 	"idle": {"breath_speed": 2.4, "breath_amp": 0.02, "hip_bob": 0.3, "chest": 0.0, "legs": [-0.12, 0.12, 0.2, 0.08], "sway": 0.0, "sway_speed": 1.3, "step_in": false, "pin_feet": false, "pin_reach": 0.95, "counter": 0.0, "feet_x": [], "turn_out": 1.0},
 	"move": {"grounding": false, "stride": 50.0, "swing": 0.8, "knee_bend": 1.2, "knee_base": 0.15, "hip_bounce": 1.4, "chest_lean": 0.12, "threshold": 0.08,
 			"duty": 0.55, "lift": 5.0, "reach": 0.985, "bounce": 0.0, "rise": 0.0, "stride_exp": 0.0, "stride_floor": 0.45, "level": 0.0, "bob_slow": 0.5, "level_from": 0.0, "flight_from": 0.7, "flight_full": 1.0,
-			"swing_keys": {}, "hip_tilt": 0.0, "walk_blend": []},
+			"swing_keys": {}, "hip_tilt": 0.0, "walk_blend": [], "walk_feet": {}},
 	"foot": {"droop": 0.25, "heel": 0.0, "toe_off": 0.0, "raise": 0.0},
 	"torso": {"hip_swing": 0.0, "chest_counter": 0.0, "chest_wobble": 0.0, "wobble_phase": 0.0, "head_hold": 0.0,
 			"follow_hz": 0.0, "follow_damp": 0.0, "follow_gain": 0.0, "head_follow": 0.0},
@@ -161,8 +163,9 @@ const RUN_OVERLAY_BLEND := 8.0
 const FLIGHT_FROM := 0.7
 const FLIGHT_FULL := 1.0
 const WALK_DUTY := 0.55
-## 遊戲裡走得快、步子大：腳跟著地的角度大一點、後腳早一點踮起來，腳踝墊高了骨盆就不用沉下去，支撐腿接近打直（NE-615）。
+## 遊戲裡走得快、步子大：腳跟著地的角度大一點、後腳早一點踮起來，腳踝墊高了骨盆就不用沉下去，支撐腿接近打直（NE-615）。角色可以用 move.walk_feet 改自己的（NE-656）。
 const SLOW_TUNE := {"duty": 0.56, "front": 0.42, "heel": -0.45, "toe_off": 0.8, "rise_from": 0.32, "reach": 0.995, "bob": 0.6}
+const SLOW_FEET: Array[String] = ["front", "heel", "toe_off", "toe_long", "toe_until", "rise_from"]
 const SLOW_STRIDE := 1.1  # 遊戲裡走得比過場快，步子也大一點，不靠加快換腳（NE-615）
 const SLOW_BLEND_SPEED := 8.0  # 走路與小跑每秒換過幾成
 ## 每秒最多換幾步（NE-615）：走路、全速跑。資料的步子太小時把步子放大，不讓腳碎踏。
@@ -381,6 +384,12 @@ func _init(rig: CharacterRig) -> void:
 		_slow = WalkCycle.new()
 		_slow.setup(rig.skin_id)
 		_slow.tune.merge(SLOW_TUNE, true)
+		var feet: Dictionary = (_motion["move"] as Dictionary)["walk_feet"]
+		for key: String in feet:
+			if SLOW_FEET.has(key):
+				_slow.tune[key] = SoftBody.number(feet, key, float(_slow.tune[key]), "move.walk_feet", rig.skin_id)
+			else:
+				RigLibrary.report_once("motion.walk_feet:%s:%s" % [rig.skin_id, key], "[HumanoidAnimator] art/motion/%s.json: move.walk_feet 沒有「%s」這一項，只能寫 %s。" % [rig.skin_id, key, SLOW_FEET])
 	_crouch_feet = ((_motion["crouch"] as Dictionary)["feet"] as Array).duplicate()
 	for bone_name in rig.bone_order():
 		_angles[bone_name] = HAND_FOLLOWS_FOREARM if bone_name in [&"hand_front", &"hand_back"] else 0.0

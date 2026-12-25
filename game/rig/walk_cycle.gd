@@ -7,10 +7,12 @@ extends RefCounted
 
 const DEFAULTS := {"stride": 1.6, "speed_at": 1.55, "stride_exp": 0.5, "stride_range": [0.7, 2.1], "max_speed": 2.9,
 	"duty": 0.62, "front": 0.46, "reach": 0.985, "lift": 0.05, "heel": -0.3, "toe_off": 0.6,
-	"flat_from": 0.1, "rise_from": 0.42, "ball": 0.22, "pelvis": 0.035, "shoulder": 0.05, "lean": 0.03, "arm": 0.3, "elbow": 0.22,
+	"flat_from": 0.1, "rise_from": 0.42, "toe_until": 0.8, "toe_long": 0.0, "ball": 0.22, "pelvis": 0.035, "shoulder": 0.05, "lean": 0.03, "arm": 0.3, "elbow": 0.22,
 	"nod": 0.03, "head_keep": 0.6, "twist": 1.0, "open": 0.6, "carry_stride": 0.2, "carry_swing": 0.07, "carry_elbow": 0.27, "carry_forward": 0.1, "bob": 0.5,
 	"brisk": [1.5, 2.6], "brisk_duty": 0.55, "rise_limit": 0.06, "fastest": 2.2}
 
+## 步子在腿長的這兩個倍數之間，蹬地從 toe_off 變成 toe_long（0＝不變）：步子大又不抬腳跟，身體每一步都會往下掉。
+const LONG_STEP := Vector2(2.08, 2.32)
 const SAG_SAMPLES := 24
 const SAG_SPARE := 1.03  # 取樣之間漏掉的一點點
 
@@ -58,7 +60,11 @@ func foot(p: float, stride_length: float, leg: float, ankle: float) -> Vector3:
 	# 小步慢走時腳掌滾得少、抬得低，不會像在踏樓梯
 	var size := clampf(stride_length / (float(tune["stride"]) * leg), 0.4, 1.0)
 	var heel := float(tune["heel"]) * size
-	var toe_off := float(tune["toe_off"]) * size
+	var long: float = tune["toe_long"]
+	var push: float = tune["toe_off"]
+	if long > 0.0:
+		push = lerpf(push, long, smoothstep(LONG_STEP.x, LONG_STEP.y, stride_length / leg))
+	var toe_off := push * size
 	var front := float(tune["front"]) * travel
 	if p < duty:
 		var angle: float = heel * (1.0 - smoothstep(0.0, float(tune["flat_from"]), p)) + toe_off * _push(p)
@@ -70,7 +76,7 @@ func foot(p: float, stride_length: float, leg: float, ankle: float) -> Vector3:
 	var slope := -travel * (1.0 - duty) / duty
 	var x := _hermite(from.x, to.x, slope, t)
 	var clear := float(tune["lift"]) * size * leg * sin(PI * pow(t, 0.7))  # 一離地就先把腳尖提起來，再往前送，不會貼著地拖
-	return Vector3(x, lerpf(from.y, to.y, smoothstep(0.0, 1.0, t)) + clear, toe_off * (1.0 - smoothstep(0.1, 0.8, t)) + heel * smoothstep(0.6, 1.0, t))
+	return Vector3(x, lerpf(from.y, to.y, smoothstep(0.0, 1.0, t)) + clear, toe_off * (1.0 - smoothstep(0.1, float(tune["toe_until"]), t)) + heel * smoothstep(0.6, 1.0, t))
 
 
 ## 身體在這個相位要下沉多少（p 是前腳的相位）：像鐘擺一樣平順地起伏，任何時候兩隻腳都搆得到地；

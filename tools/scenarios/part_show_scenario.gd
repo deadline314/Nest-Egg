@@ -87,7 +87,7 @@ func run() -> void:
 
 	await _mark("sawn")
 	_wear(&"spread_sawn", 2)
-	_note.text = "鋸掉的托二級：滑步時照樣換彈"
+	_note.text = "鋸掉的托二級：衝刺不會中斷換彈"
 	player.loadout.set_ammo(player.loadout.active_slot, 0, 24)
 	player.loadout.start_reload()
 	await wait(0.4)

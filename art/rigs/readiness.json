@@ -28,8 +28,8 @@
     "lower": "ready_gun_down"
    },
    "calm": {
-    "aim": 1.12,
-    "reach": 0.62,
+    "aim": 0.7,
+    "reach": 1.2,
     "chest": -0.02,
     "head": 0.02,
     "scan": {"head": 0.05, "period": 7}
@@ -67,8 +67,8 @@
     "lower": "ready_gun_down"
    },
    "calm": {
-    "aim": 0.95,
-    "reach": 0.7,
+    "aim": 0.65,
+    "reach": 1.05,
     "chest": -0.02,
     "head": 0.02,
     "scan": {"head": 0.05, "period": 7}
@@ -106,8 +106,8 @@
     "lower": "ready_gun_down"
    },
    "calm": {
-    "aim": 0.86,
-    "reach": 0.78,
+    "aim": 0.62,
+    "reach": 0.95,
     "chest": -0.03,
     "head": 0.02,
     "scan": {"head": 0.05, "period": 7}
@@ -145,8 +145,8 @@
     "lower": "ready_gun_down"
    },
    "calm": {
-    "aim": 0.8,
-    "reach": 0.72,
+    "aim": 0.62,
+    "reach": 0.95,
     "chest": -0.02,
     "head": 0.02,
     "scan": {"head": 0.05, "period": 7}
@@ -185,8 +185,8 @@
     "lower": "ready_gun_down"
    },
    "calm": {
-    "aim": 0.68,
-    "reach": 0.8,
+    "aim": 0.56,
+    "reach": 0.95,
     "chest": -0.05,
     "head": 0.03,
     "scan": {"head": 0.05, "period": 7}
@@ -224,8 +224,8 @@
     "lower": "ready_gun_down"
    },
    "calm": {
-    "aim": 0.68,
-    "reach": 0.8,
+    "aim": 0.52,
+    "reach": 0.9,
     "chest": -0.05,
     "head": 0.03,
     "scan": {"head": 0.05, "period": 7}
@@ -263,8 +263,8 @@
     "lower": "ready_gun_down"
    },
    "calm": {
-    "aim": 0.68,
-    "reach": 0.8,
+    "aim": 0.56,
+    "reach": 0.95,
     "chest": -0.05,
     "head": 0.03,
     "scan": {"head": 0.05, "period": 7}

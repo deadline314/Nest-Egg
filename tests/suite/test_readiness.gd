@@ -17,6 +17,7 @@ func run() -> void:
 	_test_takeover()
 	_test_cues()
 	await _test_rin_transitions()
+	await _test_rin_walks_naturally()
 	await _test_legacy_unchanged()
 
 
@@ -148,6 +149,42 @@ func _test_rin_transitions() -> void:
 			check(grip < 0.6, "%s facing %d: the gun stays in the hand through the whole motion (%.2f)" % [id, facing, grip])
 			check(low.distance_to(rig.bone(&"hand_front").global_position) > 1.0, "%s facing %d: calm and ready are different poses" % [id, facing])
 			holder.queue_free()
+	await runner.get_tree().process_frame
+
+
+## 慢慢走路時（NE-656）：手肘垂在身邊，不往背後頂；踩地的時間裡鞋底多半是平的，離地時腳尖不高高立著。
+func _test_rin_walks_naturally() -> void:
+	for id: String in GUNS:
+		var holder := Node2D.new()
+		runner.get_tree().root.add_child(holder)
+		var rig := CharacterRig.new()
+		holder.add_child(rig)
+		rig.setup("rin")
+		rig.set_weapon(id)
+		var input := RigInput.new()
+		input.ready_profile = StringName("rin." + id)
+		input.relaxed = true
+		input.velocity.x = 56.0
+		var animator := rig.animator as HumanoidAnimator
+		for i in 180:
+			rig.animate(DT, input)
+		var behind := 0.0
+		var steepest := 0.0
+		var flat := 0
+		var planted := 0
+		for i in 180:
+			rig.animate(DT, input)
+			var upper := animator.bone_pos(&"arm_front_lower") - animator.bone_pos(&"arm_front_upper")
+			behind = maxf(behind, -upper.x / upper.length())
+			var tilt: float = animator._global_angle[&"foot_front"]
+			steepest = maxf(steepest, tilt)
+			if animator._cycle < animator._gait_duty:
+				planted += 1
+				flat += int(absf(tilt) < 0.1)
+		check(behind < 0.45, "%s: the elbow hangs beside the ribs while walking, not behind the back (%.2f)" % [id, behind])
+		check(steepest < 0.5, "%s: the back foot leaves the ground without standing on its toes (%.2f rad)" % [id, steepest])
+		check(flat > planted * 0.5, "%s: the whole sole is on the ground for most of the step (%d of %d frames)" % [id, flat, planted])
+		holder.queue_free()
 	await runner.get_tree().process_frame
 
 

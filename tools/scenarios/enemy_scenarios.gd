@@ -83,6 +83,7 @@ const SCENARIOS := {
 	"caller": "res://tools/scenarios/caller_scenario.gd",
 	"stalker_walk": "res://tools/scenarios/stalker_walk_scenario.gd",
 	"rin_gaits": "res://tools/scenarios/rin_gaits_scenario.gd",
+	"rin_walk": "res://tools/scenarios/rin_walk_scenario.gd",
 	"steam_push": "res://tools/scenarios/steam_push_scenario.gd",
 	"ui_clutter": "res://tools/scenarios/ui_clutter_scenario.gd",
 	"ui_samples": "res://tools/scenarios/ui_samples_scenario.gd",
