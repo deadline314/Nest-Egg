@@ -2967,6 +2967,12 @@ func _test_ground_section() -> void:
 				over_container = true
 		check(over_container != with_cover, "the ground section %s the warehouse container at x=14 when %s" % ["skips" if with_cover else "covers", "its region is passed" if with_cover else "no region is passed"])
 		probe.free()
+	# 街道往上走的兩面高牆與往下的兩面都貼擋土牆，不是一片死黑（BG-156）。
+	var street := LevelBuilder.parse(load("res://data/levels/ch1_street.tres") as LevelData)
+	var faces := {}
+	for face in GroundSection.find_faces(street):
+		faces[face["x"]] = face["right"]
+	check(faces.get(64) == false and faces.get(120) == true and faces.get(152) == false and faces.get(183) == true, "the street's raised ground shows a wall on each side: %s" % [faces])
 	# 每一種材質都畫得出來（BG-140）：名字寫錯會被退回，不會安靜地變成鋼構。
 	for style: String in GroundSection.STYLES:
 		var probe := GroundSection.new()

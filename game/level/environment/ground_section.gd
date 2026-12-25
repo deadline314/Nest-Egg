@@ -18,6 +18,8 @@ extends Node2D
 ## from／to（選填）只在這段欄位裡畫；地圖可以寫一串（同一區不同段用不同材質）。
 ## top_ramp：剖面頂端多少像素由暗漸到材質（搭配較小的 start，走道下就不會是一條平的暗帶）。
 ## lip_shadow：在維持原樣的那一段（走道下 start 像素內）往下疊一道淡淡的陰影，像地板邊緣下方的影子（走道邊緣更清楚）。
+## face（選填）：地面突然變高（FACE_TILES 格以上）的那一面貼的圖，圖的左緣是露出來的直邊、上緣是上面那條路，往裡面自己淡掉；
+## 牆朝右露出來時左右翻轉，中間挖空的房間不蓋（BG-156：原本是占掉半個畫面的死黑）。
 ## 只畫一次（靜態，不重畫）；三個畫質都畫（它是構圖不是特效）。資料壞掉時記錄是哪個區域哪一項，這一層不畫。
 
 ## 地面下面至少要有幾格實心，才算「有剖面」的地面（薄薄一層的平台不算）。
@@ -80,6 +82,14 @@ const LIP_CLEAR := 4.0
 const LIP_COLOR := Color(0.02, 0.02, 0.03)
 ## 底色的亮度上限：白天的樣品房環境光很亮，剖面不能比牆還搶眼。
 const MAX_LEVEL := 0.2
+## 剖面頂端往下幾像素開始暗、再過幾像素暗到底、暗到底時蓋掉多少。
+const SINK_FROM := 10.0
+const SINK_DEPTH := 60.0
+const SINK := 0.8
+## 高起來幾格以上才算一面牆、貼圖一個世界像素幾點、畫多亮（圖本身已經是夜裡的亮度）。
+const FACE_TILES := 6
+const FACE_SCALE := 4.0
+const FACE_LEVEL := Color(0.85, 0.85, 0.88)
 ## 分塊的寬度（像素）：畫面外的塊整塊不畫。
 const CHUNK := 512.0
 
@@ -111,6 +121,7 @@ var covered_art: Array[Dictionary] = []
 ## 覆蓋區本體畫多亮（相對於貼圖）：和剖面一樣看得出材質、仍比走道與角色暗。
 const COVERED_LEVEL := 0.7
 var _layout: LevelLayout
+var _face: Texture2D
 var _runs: Array[Rect2] = []
 var _from := 0
 var _to := 0
@@ -188,6 +199,11 @@ func setup(layout: LevelLayout, spec: Variant, where: String, ambient: Color, ac
 	if not problems.is_empty():
 		push_error("[GroundSection] %s 的 ground_section 有問題，這一區不畫地面剖面：%s" % [where, "；".join(problems)])
 		return false
+	if data.has("face"):
+		if ResourceLoader.exists(str(data["face"])):
+			_face = load(str(data["face"])) as Texture2D
+		else:
+			push_error("[GroundSection] %s 的 face 找不到圖 %s，變高的那一面照舊只有底色" % [where, data["face"]])
 	_tone(ambient)
 	edge = Color(accent, 0.3)
 	_seed = hash(where)
@@ -211,6 +227,12 @@ func setup(layout: LevelLayout, spec: Variant, where: String, ambient: Color, ac
 		art.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED  # 貼圖平鋪（和地形本體一樣）
 		art.draw.connect(_draw_covered.bind(art))
 		add_child(art)
+	if _face != null:
+		var faces := Node2D.new()
+		faces.name = "Faces"
+		faces.use_parent_material = true
+		faces.draw.connect(_draw_faces.bind(faces))
+		add_child(faces)
 	var void_buckets := _chunked(_voids)
 	for index: int in void_buckets:
 		var layer := Node2D.new()
@@ -237,6 +259,52 @@ static func _chunked(rects: Array[Rect2]) -> Dictionary:
 			(buckets[index] as Array[Rect2]).append(Rect2(x, rect.position.y, piece_end - x, rect.size.y))
 			x = piece_end
 	return buckets
+
+
+## 地面突然變高、露出來的那幾面：[{x 直邊的欄界, top 上面那條路的列, rows 露出幾列, right 牆朝右露出來}]。
+static func find_faces(layout: LevelLayout) -> Array[Dictionary]:
+	var faces: Array[Dictionary] = []
+	for column in range(1, layout.width - 1):
+		for side: int in [-1, 1]:
+			var row := 1
+			while row < layout.height:
+				if not _solid(layout, column, row) or _solid(layout, column, row - 1):
+					row += 1
+					continue
+				var end := row
+				while end < layout.height and _solid(layout, column, end) and not _solid(layout, column + side, end):
+					end += 1
+				if end - row >= FACE_TILES:
+					faces.append({"x": column + maxi(side, 0), "top": row, "rows": end - row, "right": side > 0})
+				row = maxi(end, row + 1)
+	return faces
+
+
+static func _solid(layout: LevelLayout, column: int, row: int) -> bool:
+	return layout.cell(column, row) == LevelBuilder.SOLID
+
+
+## 一列一列往裡面貼到實心的盡頭（或圖的寬度）為止：中間挖空的房間、斜著的另一面都不會被蓋住。
+func _draw_faces(canvas: Node2D) -> void:
+	var tile := float(_layout.tile_size)
+	var area := _face.get_size()
+	for face in find_faces(_layout):
+		var x := int(face["x"])
+		if x < _from or x > _to:
+			continue
+		var inward := -1 if face["right"] else 1
+		canvas.draw_set_transform(Vector2(x * tile, int(face["top"]) * tile), 0.0, Vector2(inward, 1.0))
+		for row in int(face["rows"]):
+			var columns := 0
+			while columns * tile * FACE_SCALE < area.x and _solid(_layout, x + columns * inward - (1 if inward < 0 else 0), int(face["top"]) + row):
+				columns += 1
+			# 走道頂面那一條（start）維持原樣；比圖還深的地方不貼。
+			var from := maxf(row * tile, start)
+			var until := minf((row + 1) * tile, area.y / FACE_SCALE)
+			if until > from and columns > 0:
+				var rect := Rect2(0.0, from, minf(columns * tile, area.x / FACE_SCALE), until - from)
+				canvas.draw_texture_rect_region(_face, rect, Rect2(rect.position * FACE_SCALE, rect.size * FACE_SCALE), FACE_LEVEL)
+	canvas.draw_set_transform(Vector2.ZERO)
 
 
 func void_count() -> int:
@@ -417,6 +485,13 @@ func _draw_chunk(chunk: Node2D, runs: Array[Rect2], index: int) -> void:
 				_interior(run, rng)
 			_:
 				_steel(run, rng)
+		# 整條剖面連同水管、石塊往下很快暗掉（BG-156）：走路時畫面底下不是一條一條平的大色塊。
+		var dark := Color(deep, SINK)
+		var below := Rect2(run.position + Vector2(0.0, SINK_FROM), run.size - Vector2(0.0, SINK_FROM))
+		if below.size.y > 0.0:
+			var sink := minf(SINK_DEPTH, below.size.y)
+			_fade_rect(_c, Rect2(below.position, Vector2(below.size.x, sink)), Color(dark, SINK * sink / SINK_DEPTH))
+			_c.draw_rect(Rect2(below.position.x, below.position.y + sink, below.size.x, below.size.y - sink), dark)
 	_c.send(chunk)
 	_c = null
 
