@@ -6710,7 +6710,7 @@ digests = Dictionary[String, String]({
 "res://data/npcs/ch1_label_watch.tres": "93084476b67148b1ca343479cfa74f329cf137e901b20fc207e5a70b720243fd",
 "res://data/npcs/ch1_lamp_voice.tres": "25ee5feffd7bea057cbcca8de2d51b278d822d9db250bc945fe57137cdf3c2ae",
 "res://data/npcs/ch1_ledger_box.tres": "feab683a8fd2b128185596dd9a282e3e3168846673e3b4ce74986f0848a44278",
-"res://data/npcs/ch1_old_k.tres": "ad5fd7c9c510a0a8d8b7e977f0913d36cc113cb7e9b8de8510434f9e7e261645",
+"res://data/npcs/ch1_old_k.tres": "239731a6644d0cb06f9f44c503372be462a87633872b032704a31f56ab44a585",
 "res://data/npcs/ch1_old_k_backyard.tres": "62a3b6be15e18dedf728f7be14e6ca54e9d621fc5244f5a2945b0bd0e85947a2",
 "res://data/npcs/ch1_old_k_counter.tres": "c6bbd85472f53a1ed478cc294d84107f8aadcc99d36514ced5c8e7af9455b631",
 "res://data/npcs/ch1_old_k_prologue.tres": "3b1c6f56cdfef75dbdc0ea5ceb1abe092185687319c1577deef416df172d2e0b",

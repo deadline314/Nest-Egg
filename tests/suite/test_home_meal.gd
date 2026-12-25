@@ -14,6 +14,7 @@ func run() -> void:
 	_test_dinner_on_stage()
 	for path: String in MEALS:
 		await _test_meal(path, MEALS[path][0], MEALS[path][1], MEALS[path][2])
+	await _test_esc_still_eats()
 	await _test_chapter3_supper()
 	GameState.start_new_run(GameState.difficulties[1])
 
@@ -57,6 +58,29 @@ func _test_dinner_on_stage() -> void:
 	check(not rig.set_hand_shape(&"front", &"no_such_shape") and rig.set_hand_shape(&"front", &"") and rig.grip_bend(&"hand_front") < 0.0, "an unknown shape is refused and the fist comes back")
 	rig.queue_free()
 	check(CutsceneChecker.estimate_seconds(Story._scenes[String(DINNER)]) + CutsceneChecker.estimate_seconds(Story._scenes["ch1_b_dinner"]) <= 60.0, "the whole dinner stays under a minute")
+
+
+## 老K叫吃飯那兩句按 Esc，飯照樣開始吃；已經因此沒吃到的存檔，找老K說話就吃得到。
+func _test_esc_still_eats() -> void:
+	GameState.start_new_run(GameState.difficulties[1])
+	Story.reset_progress()
+	GameState.set_flag(&"ch1_prologue_exit")
+	var old_k := load("res://data/npcs/ch1_old_k.tres") as NpcData
+	var offered := func() -> bool:
+		var index := old_k.pick_talk(3, Story.was_seen, 0, GameState.has_flag)
+		return index >= 0 and old_k.talks[index].scene == DINNER
+	check(offered.call(), "Old K serves the dinner to anyone who missed it")
+	check(Story.play(&"ch1_b_dinner"), "Old K calls her to dinner")
+	for press in 2:   # 第一次略過叫她的兩句，第二次略過吃飯
+		await frames(4)
+		check(Story.is_cinematic_active(), "there is still something to skip on press %d" % (press + 1))
+		Story.skip_cinematic()
+	for i in 240:
+		if GameState.has_flag(&"ch1_dinner_done") and not Story.is_cinematic_active():
+			break
+		await frames(1)
+	check(GameState.has_flag(&"ch1_dinner_done"), "pressing Esc twice still finishes the dinner")
+	check(not offered.call(), "and he does not serve it again")
 
 
 func _test_meal(path: String, scene: StringName, eaten: StringName, ready: StringName) -> void:

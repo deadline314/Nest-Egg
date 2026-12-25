@@ -2186,6 +2186,7 @@
    ],
    "overlay": true,
    "then": "ch1_b_dinner_food",
+   "skip_then": "play",
    "when": {
     "all": [
      {

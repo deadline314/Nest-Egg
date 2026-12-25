@@ -342,6 +342,7 @@ def _opening(source):
     source.add("ch1_b_dinner", "dinner", (
         ("old_k", "來吃飯了喔。妳今天那四十不用給我啦。"),
         ("rin", "不行，你先幫我記著。")), binding="dinner", mode="animated", next_scene="ch1_b_dinner_food",
+        skip_then="play",      # 按 Esc 只略過叫她的這兩句，飯照樣開始吃；不然這一頓再也不會開
         staging="老K在廚房叫她；她走過去，兩個人坐下。")
     try:
         from . import dinner_staging
