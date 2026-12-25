@@ -2168,10 +2168,9 @@ def build_street():
     # 牆外正上方一盞壁燈照著裂縫（BG-157）：這個角落最亮的就是裂牆，也照亮旁邊那條窄牆。
     area.fixed_lamps({(183, 46): 'bulkhead_wall'}, glow=0.5, energy=0.75)
     # 路障高台這一大塊實心牆在鏡頭裡占半個畫面（BG-157）：看得到石塊與水管，不是一片死黑。
-    masonry = {'style': 'masonry', 'start': 14, 'fade': 0.6, 'under_deck': 1.0, 'lip_shadow': 0.7, 'piles': [56, 104], 'pipes': 0.5}
-    area.map_extra['ground_section'] = [masonry | {'min_level': 0.17, 'fade_depth': 150, 'to': 160},
-                                        masonry | {'min_level': 0.21, 'fade_depth': 176, 'from': 160, 'to': 183},
-                                        masonry | {'min_level': 0.17, 'fade_depth': 150, 'from': 183}]
+    # 整條街同一個亮度：分段調亮會在地面下留一條直的明暗分界（BG-156）。
+    area.map_extra['ground_section'] = {'style': 'masonry', 'start': 14, 'fade': 0.6, 'under_deck': 1.0, 'lip_shadow': 0.7, 'piles': [56, 104], 'pipes': 0.5,
+                                        'min_level': 0.19, 'fade_depth': 165}
     # 一段路一種燈（BG-114）：住家這段是牆上的鵝頸燈，低街是招牌的粉紅燈管，收帳人的路障掛紅燈籠；電線桿上維持原本的路燈。燈色照區段的，不動。
     # 重生看板的燈裝在看板上方的牆上，看板前面不立桿子。
     area.fixed_lamps({(11, 44): 'gooseneck_sign', (31, 44): 'gooseneck_sign', (54, 44): 'street_head', (78, 27): 'gooseneck_sign',
