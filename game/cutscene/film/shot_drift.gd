@@ -27,15 +27,16 @@ func _build() -> void:
 	add_child(_camera)
 	_street = plate(_camera, "s6_boots")
 	tune(_street, {"water": Vector2(235, 620), "water_sway": 3.5})
-	plate(_camera, "s6_boots_slab")   # 石板和靴子不能跟著水晃
+	sketch(_camera, _paint_water)
+	plate(_camera, "s6_boots_slab")   # 石板和靴子不能跟著水晃，水圈也只畫在水上
 	_soles = plate(_camera, "s6_boots_sole")
 	_halo = lamp(_camera, SOLE, Vector2(420, 200), PINK)
-	sketch(_camera, _paint_water)
 	_slip = Node2D.new()
 	_camera.add_child(_slip)
 	_slip.add_child(ReceiptSlip.new())
 	_hand = plate(_camera, "s6_pick", Vector2.ZERO, GRAB)
 	_hand.scale = Vector2.ONE * HAND_SCALE
+	_hand.modulate = Color(0.60, 0.68, 0.80)   # 夜裡的手，跟收據同一種冷光
 	sketch(_camera, _paint_rain)
 
 
