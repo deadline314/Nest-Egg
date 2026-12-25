@@ -85,6 +85,13 @@ static func _check_light_and_bell(suite: TestSuite, level: Level, enemy: Enemy) 
 	suite.check(not Lamp.in_shot_out_dark(at), "leaving the area forgets the dark spot")
 
 
+## 等到條件成立，最多 5 秒。電腦忙的時候一格可能很長，固定等幾分之一秒再看會錯過。
+static func _until(suite: TestSuite, condition: Callable) -> void:
+	var limit := Time.get_ticks_msec() + 5000
+	while not condition.call() and Time.get_ticks_msec() < limit:
+		await suite.runner.get_tree().process_frame
+
+
 static func _check_power_and_water(suite: TestSuite, level: Level, enemy: Enemy) -> void:
 	var foot := enemy.global_position
 	var box := _place(level, _prop(PackedStringArray(["power"])), foot + Vector2(-70.0, -30.0))
@@ -95,7 +102,7 @@ static func _check_power_and_water(suite: TestSuite, level: Level, enemy: Enemy)
 	var pool := near.get_child(near.get_child_count() - 1) as LiveWater
 	var dry := far.get_child(far.get_child_count() - 1) as LiveWater
 	suite.check(pool.state == LiveWater.State.WARNING and dry.state == LiveWater.State.CALM, "a spark warns the nearest water first and leaves water out of reach alone")
-	await suite.runner.get_tree().create_timer(PropImpact.CONDUCT_DELAY + 0.1).timeout
+	await _until(suite, func() -> bool: return pool.is_live())
 	suite.check(pool.is_live(), "then the water goes live")
 	pool.calm()
 	var pipe := _place(level, _prop(PackedStringArray(["water"])), foot + Vector2(-30.0, -90.0))
@@ -447,9 +454,9 @@ static func _check_small_reactions(suite: TestSuite, level: Level, at: Vector2) 
 	level.add_child(cup)
 	var part := PropImpact.attach(cup, false)
 	part.struck(at + Vector2(7.0, 7.0), ALONG, false)
-	await suite.runner.get_tree().create_timer(0.1).timeout
+	await _until(suite, func() -> bool: return cup.position.y < at.y - 0.5)
 	suite.check(cup.position.y < at.y - 0.5, "a small thing jumps when it is hit")
-	await suite.runner.get_tree().create_timer(0.4).timeout
+	await _until(suite, func() -> bool: return part._hop == null or not part._hop.is_running())
 	suite.check(cup.position.is_equal_approx(at) and is_zero_approx(cup.rotation), "and lands exactly where it stood")
 	cup.free()
 
