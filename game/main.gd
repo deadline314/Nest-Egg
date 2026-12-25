@@ -194,6 +194,7 @@ func _open_main_menu() -> void:
 	menu.continue_level = str(_continue_data.get("level", ""))
 	menu.overwrite_required = _run_store.exists()
 	menu.save_notice = _save_notice(lineage)
+	menu.progress_flags = (_continue_data.get("story", {}) as Dictionary).get("flags", {})
 	for issue in _run_store.issues:
 		push_warning("[RunSave] %s" % issue)
 	menu.continue_requested.connect(_on_continue_requested, CONNECT_DEFERRED)
@@ -260,7 +261,8 @@ static func _edition_save_notice(edition: CampaignEdition, can_resume: bool) -> 
 func _on_start_requested(difficulty: DifficultyData, everything := false) -> void:
 	if _route_pending():
 		return
-	await _cover_route(Transition.SYSTEM, _start_run.bind(difficulty, everything))
+	# 主選單的鏡頭正往櫥窗推近：用黑色淡出接開場，不用選單的掃描線。
+	await _cover_route(Transition.WORLD, _start_run.bind(difficulty, everything))
 
 
 func _start_run(difficulty: DifficultyData, everything := false) -> void:

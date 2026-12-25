@@ -1,9 +1,10 @@
 class_name MainMenu
 extends Control
-## 主選單的城市慢鏡、固定導覽列和難度選擇。
+## 主選單：左邊的選項、難度選擇，背景是雨夜的當舖（TitleScene，NE-674）。
 ## 每個選項都有一句重點說明（游標或焦點移上去時顯示在選單下方，同時是 tooltip）。
 ## 版面（NE-592）：左上是遊戲名與中文副標；選項由上往下排成一列，第一項（開始或繼續）字最大，選到時左邊一條細線。
-## 右邊是主角的骨架立繪站在城市前面；版本號是右下角一行小字。
+## 選項只佔左邊的海面，不壓到招牌、櫥窗和人；版本號是右下角一行小字。
+## 按下出發後選項淡掉，鏡頭往櫥窗推近，推到一半交給轉場接開場。
 
 signal start_requested(difficulty: DifficultyData)
 signal quit_requested
@@ -12,20 +13,22 @@ var continue_available := false
 ## 接續存檔所在的區域（LevelData 路徑）；空白時「繼續遊戲」的說明不帶地名。
 var continue_level := ""
 var overwrite_required := false
+## 接續存檔裡的劇情旗標：櫥窗照它擺東西。
+var progress_flags: Dictionary = {}
 var save_notice := ""
 var _overwrite_dialog: RunOverwritePrompt
 var _continue_button: Button
 
 const VERSION_TEXT := "DEMO 0.1"
-const CAMERA_SWAY := 56.0
-const CAMERA_PERIOD := 48.0
+## 推近做到幾成時開始轉場；轉場沒有接手（例如正忙）的話，過 RETURN_AFTER 秒選單回來。
+const HAND_OVER := 0.5
+const RETURN_AFTER := 2.0
+const DIFFICULTY_DIM := Color(0.42, 0.42, 0.48)
 ## 選項的左上角、寬度，以及第一項與其他項的字級。
 const LIST_AT := Vector2(20, 106)
-const LIST_WIDTH := 230.0
-const HERO_SIZE := 32
-const ROW_SIZE := 24
-## 右邊的主角立繪佔畫面的範圍（錨點：左、上、右、下）。
-const PORTRAIT_ANCHORS := [0.56, 0.15, 0.96, 0.98]
+const LIST_WIDTH := 176.0
+const HERO_SIZE := 24
+const ROW_SIZE := 16
 const TITLE_SIZE := 60
 const TITLE_AT := Vector2(30, 18)
 const CARD_SIZE := Vector2(184, 194)
@@ -34,7 +37,7 @@ const COPY := {
 	"resume": ["繼續遊戲", "続きから", "Continue"],
 	"resume_hint": ["從上次的存檔繼續。", "前回のセーブから続けます。", "Continue from your last save."],
 	"start": ["開始任務", "任務を始める", "Start mission"],
-	"start_hint": ["選難度，從序章開始", "難易度を選んで、序章から始めます。", "Pick a difficulty and start from the prologue."],
+	"start_hint": ["選難度，從頭開始", "難易度を選んで、最初から始めます。", "Pick a difficulty and start from the beginning."],
 	"codex": ["圖鑑", "図鑑", "Codex"],
 	"codex_hint": ["查看死法紀錄，重看過場。", "死に方の記録と、見たムービーを見返します。", "View your deaths and rewatch cutscenes."],
 	"settings": ["設定", "設定", "Settings"],
@@ -46,9 +49,9 @@ const COPY := {
 	"difficulty": ["選擇難度", "難易度を選ぶ", "Choose a difficulty"],
 	"difficulty_hint": ["開始後無法更改難度。", "始めた後は難易度を変えられません。", "Difficulty can't be changed after you start."],
 	"confirm": ["出發", "出発", "Start"],
-	"confirm_hint": ["用這個難度開始序章", "この難易度で序章を始めます。", "Start the prologue on this difficulty."],
+	"confirm_hint": ["用這個難度開始", "この難易度で始めます。", "Start on this difficulty."],
 	"everything": ["開始時解鎖全部", "最初からすべて解放", "Start with everything unlocked"],
-	"everything_hint": ["序章起可以使用所有動作和武器。", "序章からすべての動きと武器を使えます。", "Use every move and weapon from the prologue."],
+	"everything_hint": ["開局可以使用所有動作和武器。", "最初からすべての動きと武器を使えます。", "Use every move and weapon from the start."],
 	"menu_controls": ["{ui_up}/{ui_down} 選擇　{ui_accept} 確認", "{ui_up}/{ui_down} 選択　{ui_accept} 決定", "{ui_up}/{ui_down} Move   {ui_accept} Select"],
 	"difficulty_controls": ["{ui_left}/{ui_right} 選難度　{ui_accept} 確認　{ui_cancel} 返回",
 		"{ui_left}/{ui_right} 難易度を選ぶ　{ui_accept} 決定　{ui_cancel} 戻る",
@@ -68,20 +71,19 @@ const DEV_BUTTON_MARGIN := Vector2(12, 8)
 var _selected: DifficultyData
 ## 新的一輪要不要一開始就全部都有；玩完一次才有這個選項（NE-636）。
 var everything := false
-var _camera: Camera2D
+var _scene: TitleScene
+var _leaving := false
 var _ui: Control
 var _main_page: Control
 var _difficulty_page: Control
 var _hint: Label
 var _start_button: Button
 var _menu_list: VBoxContainer
-var _portrait: SidePortrait
 var _menu_focus: Button
 var _tags: Array[UiButton] = []
 var _confirm_button: Button
 var _dev_button: Button
 var _cards: Array[UiCard] = []
-var _time := 0.0
 var _menu_legend: KeyLegend
 var _difficulty_legend: KeyLegend
 var _everything_toggle: CheckButton
@@ -95,10 +97,9 @@ func _ready() -> void:
 	_selected = GameState.difficulty
 	UiKit.set_cursor_visible(true)
 	Music.show_menu()
-	add_child(LevelBackground.new())
-	_camera = Camera2D.new()
-	_camera.position = Vector2(320, 180)
-	add_child(_camera)
+	_scene = TitleScene.new()
+	_scene.flags = progress_flags
+	add_child(_scene)
 
 	var layer := CanvasLayer.new()
 	layer.layer = 1
@@ -108,7 +109,6 @@ func _ready() -> void:
 	_ui.theme = UiKit.theme()
 	layer.add_child(_ui)
 	_ui.add_child(_make_shade())
-	_build_portrait()
 	_build_main_page()
 	_build_difficulty_page()
 	InputBindings.bindings_changed.connect(_refresh_legends)
@@ -117,16 +117,8 @@ func _ready() -> void:
 	(_continue_button if _continue_button != null else _start_button).grab_focus.call_deferred()
 
 
-func _process(delta: float) -> void:
-	if Settings.get_reduce_ui_motion():
-		return
-	# 緩慢左右搖鏡：視差層錯開移動，城市看起來有深度。
-	_time += delta
-	_camera.position.x = 320.0 + sin(_time * TAU / CAMERA_PERIOD) * CAMERA_SWAY
-
-
 func _unhandled_input(event: InputEvent) -> void:
-	if _difficulty_page.visible and event.is_action_pressed(&"ui_cancel"):
+	if not _leaving and _difficulty_page.visible and event.is_action_pressed(&"ui_cancel"):
 		_show_page(_main_page)
 		_start_button.grab_focus()
 		get_viewport().set_input_as_handled()
@@ -137,10 +129,10 @@ func _unhandled_input(event: InputEvent) -> void:
 # ---------------------------------------------------------------------------
 
 func _make_shade() -> Control:
-	# 左側暗色漸層：讓文字在亮的背景上也讀得清楚。
+	# 左側淡淡一層暗色：海面本來就暗，只壓住窗光和水光，字讀得清楚、景還看得到。
 	var dark := UiStyle.color(&"panel").darkened(0.5)
 	var gradient := Gradient.new()
-	gradient.colors = PackedColorArray([Color(dark, 0.96), Color(dark, 0.84), Color(dark, 0.0)])
+	gradient.colors = PackedColorArray([Color(dark, 0.5), Color(dark, 0.4), Color(dark, 0.0)])
 	gradient.offsets = PackedFloat32Array([0.0, 0.44, 1.0])
 	var tex := GradientTexture2D.new()
 	tex.gradient = gradient
@@ -152,7 +144,7 @@ func _make_shade() -> Control:
 	rect.texture = tex
 	rect.stretch_mode = TextureRect.STRETCH_SCALE
 	rect.set_anchors_preset(Control.PRESET_FULL_RECT)
-	rect.anchor_right = 0.62
+	rect.anchor_right = 0.36
 	rect.offset_right = 0.0
 	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return rect
@@ -187,9 +179,10 @@ func _build_main_page() -> void:
 	_link_focus(_tags)
 
 	_hint = UiKit.label("", UiKit.FS_BODY, UiStyle.color(&"muted"))
+	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # 地名長的語言換行，不把選項撐到牆上
 	var hint_box := MarginContainer.new()
 	hint_box.add_theme_constant_override(&"margin_left", int(UiTheme.ROW_PADDING.x))
-	hint_box.add_theme_constant_override(&"margin_top", 6)
+	hint_box.add_theme_constant_override(&"margin_top", 0)  # 放大字又換行時也不壓到下面的按鍵說明
 	hint_box.add_child(_hint)
 	_menu_list.add_child(hint_box)
 	if not save_notice.is_empty():
@@ -222,7 +215,7 @@ func _build_dev_entry() -> void:
 	if not DevMenu.is_available():
 		return
 	_dev_button = UiKit.button(_text("developer"), DevMenu.open, _text("developer_hint"))
-	# 右上角、主角立繪的上方（立繪從 PORTRAIT_ANCHORS 的上緣才開始，兩者不重疊）：寬度只跟字一樣，向左長。
+	# 右上角、招牌的上方：寬度只跟字一樣，向左長。
 	_dev_button.focus_mode = Control.FOCUS_NONE  # 用滑鼠或 F5；鍵盤與手把的選單不繞到開發用的按鈕
 	_dev_button.custom_minimum_size.x = 0.0
 	_dev_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
@@ -271,18 +264,6 @@ func _link_focus(entries: Array[UiButton]) -> void:
 		tag.focus_neighbor_right = NodePath(".")
 		tag.focus_previous = tag.get_path_to(previous)
 		tag.focus_next = tag.get_path_to(next)
-
-
-## 右邊的主角立繪（和背包同一個元件）：站在城市前面、朝左看著選單。
-func _build_portrait() -> void:
-	_portrait = SidePortrait.new()
-	_portrait.facing = -1
-	_portrait.anchor_left = PORTRAIT_ANCHORS[0]
-	_portrait.anchor_top = PORTRAIT_ANCHORS[1]
-	_portrait.anchor_right = PORTRAIT_ANCHORS[2]
-	_portrait.anchor_bottom = PORTRAIT_ANCHORS[3]
-	_ui.add_child(_portrait)
-	_portrait.acquire()
 
 
 ## 選單下方的說明：滑鼠指著的那一項優先，否則是焦點所在的那一項。
@@ -401,8 +382,8 @@ func _select_difficulty(difficulty: DifficultyData) -> void:
 func _show_page(page: Control) -> void:
 	_main_page.visible = page == _main_page
 	_difficulty_page.visible = page == _difficulty_page
-	# 難度卡片會壓到立繪；選難度時立繪收起，卡片的字才讀得清楚。
-	_portrait.visible = page == _main_page
+	# 難度的說明字會落在凜和櫥窗前面：這一頁把背景壓暗，字才讀得清楚。
+	_dim_scene(DIFFICULTY_DIM if page == _difficulty_page else Color.WHITE)
 
 
 # ---------------------------------------------------------------------------
@@ -428,13 +409,50 @@ func _on_back() -> void:
 
 func _on_start() -> void:
 	if not overwrite_required:
-		start_requested.emit(_selected)
+		_depart()
 		return
 	if is_instance_valid(_overwrite_dialog):
 		return
 	_overwrite_dialog = RunOverwritePrompt.new()
-	_overwrite_dialog.confirmed.connect(func() -> void: start_requested.emit(_selected))
+	_overwrite_dialog.confirmed.connect(_depart)
 	UiOverlay.open(_ui, _overwrite_dialog)
+
+
+## 選項淡掉，鏡頭往櫥窗推近，推到一半開始轉場。「減少介面動態」時直接開始。
+func _depart() -> void:
+	if _leaving:
+		return
+	if Settings.get_reduce_ui_motion():
+		start_requested.emit(_selected)
+		return
+	_leaving = true
+	get_viewport().gui_release_focus()
+	_ui.process_mode = Node.PROCESS_MODE_DISABLED
+	var seconds := _scene.push_seconds()
+	_dim_scene(Color.WHITE)
+	create_tween().tween_property(_ui, "modulate:a", 0.0, 0.3)
+	create_tween().tween_method(_scene.push, 0.0, 1.0, seconds).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	var hand_over := create_tween()
+	hand_over.tween_interval(seconds * HAND_OVER)
+	hand_over.tween_callback(func() -> void: start_requested.emit(_selected))
+	hand_over.tween_interval(seconds * (1.0 - HAND_OVER) + RETURN_AFTER)
+	hand_over.tween_callback(_stay)
+
+
+func _dim_scene(tint: Color) -> void:
+	create_tween().tween_property(_scene, "modulate", tint, 0.0 if Settings.get_reduce_ui_motion() else 0.25)
+
+
+## 沒有走成：鏡頭與選項回到原位，可以再按一次。
+func _stay() -> void:
+	if Transition.is_active():
+		return
+	_leaving = false
+	_scene.push(0.0)
+	_dim_scene(DIFFICULTY_DIM)
+	_ui.modulate.a = 1.0
+	_ui.process_mode = Node.PROCESS_MODE_INHERIT
+	_confirm_button.grab_focus()
 
 
 func _open_settings() -> void:

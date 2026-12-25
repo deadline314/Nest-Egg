@@ -1,0 +1,27 @@
+{
+"note": "標題畫面（NE-674）。座標都是底圖的像素（canvas）；layers 由後往前。人的 neck、head_degrees、rise、sway 是動作的幅度。window_items：存檔裡有那個旗標，東西就擺在櫥窗裡。",
+"canvas": [2752, 1536],
+"push": {"at": [2020, 840], "zoom": 1.4, "seconds": 1.9},
+"sea": [0, 964, 864, 1122],
+"ground": 1284,
+"rain": {"rain": 0.42, "opacity": 0.2, "wind": -0.12, "gust": 0.4, "floor": 318, "shelters": [{"x": [462, 637], "top": 101, "drip": "edge"}]},
+"sign": {"text": "什麼都收，不收命", "center": [2366, 387], "size": 16, "color": "f0b25e", "lamp": 2},
+"lamps": [
+{"at": [1732, 920], "radius": 420, "dip": 0.10},
+{"at": [2378, 566], "radius": 520, "dip": 0.12},
+{"at": [2366, 387], "radius": 460, "dip": 0.16}
+],
+"layers": [
+{"id": "base", "art": "res://art/title/base.webp", "at": [0, 0], "size": [2752, 1536]},
+{"id": "oldk", "art": "res://art/title/oldk.png", "at": [1504, 768], "size": [256, 256], "weights": "res://art/title/oldk_move.png",
+ "neck": [120, 112], "head_degrees": 3.0, "rise": 2.0, "sway": 2.0, "breath": 5.6},
+{"id": "window_items"},
+{"id": "bars", "art": "res://art/title/bars.png", "at": [1036, 612], "size": [859, 425]},
+{"id": "rin_shadow", "art": "res://art/title/rin_shadow.png", "at": [1866, 586], "size": [400, 860]},
+{"id": "rin", "art": "res://art/title/rin.png", "at": [1920, 624], "size": [288, 768], "weights": "res://art/title/rin_move.png",
+ "neck": [172, 150], "head_degrees": 2.2, "rise": 3.0, "sway": 4.0, "breath": 4.0}
+],
+"window_items": [
+{"id": "soup_ticket", "flag": "ch1_ticket_pawned", "art": "res://art/items/icons/doc_flyer_hd.png", "at": [1280, 936], "size": [56, 56], "tint": "b98a52"}
+]
+}
