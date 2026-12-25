@@ -147,6 +147,8 @@ var npc_close := false
 
 ## 後手離開槍的前握把多遠（沿著槍的方向，像素）：換上重彈時伸去槍機再回來（NE-593）。
 var support_hand := Vector2.ZERO
+## 兩隻手正在弄槍（換彈、檢查彈膛、換零件）：站著垂下的槍要拿回胸前，後手才搆得到。
+var works_gun := false
 ## 長槍收在胸前（NE-678）：目標貼到槍口前面時不管在做什麼都收著；收在哪裡是 gun_tuck（從前肩算起的 x、y，槍口的角度）。
 var gun_tucked := false
 var gun_tuck := Vector3.ZERO

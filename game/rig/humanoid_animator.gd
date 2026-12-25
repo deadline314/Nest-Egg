@@ -612,7 +612,7 @@ func update(delta: float, input: RigInput) -> void:
 	readiness.update(delta, input.relaxed and not input.dead, float(relax["speed"]),
 			input.ready_yields or input.blocking or input.shield_forward or input.recoil > 0.0 or input.action != &"",
 			input.dashing or input.staggered or input.hurt or input.dead or not input.on_floor, input.melee_stance,
-			absf(local_velocity.x) < 4.0 and not input.crouching and input.support_hand == Vector2.ZERO)
+			absf(local_velocity.x) < 4.0 and not input.crouching and not input.works_gun and input.support_hand == Vector2.ZERO)
 	readiness.brace(delta, input.ready_brace, input.ready_locked)
 	var lowered := readiness.lowered()
 	var look_angle := aim_angle * (1.0 - lowered)  # 頭與上身看前方，不跟著垂下的槍口低頭

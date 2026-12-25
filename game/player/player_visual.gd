@@ -1138,6 +1138,7 @@ func _update_readiness(delta: float) -> void:
 	_combat_hold = maxf(0.0, _combat_hold - delta)
 	_input.relaxed = _combat_hold <= 0.0 and not player.is_crouching
 	_input.ready_yields = busy or player.is_reloading()
+	_input.works_gun = player.is_reloading() or _check_left > 0.0 or (_weapon_mechanism != null and _weapon_mechanism.is_refitting())
 
 
 ## 潛行中的敵人不算：主角先舉起武器會洩漏對方的位置。
