@@ -64,6 +64,8 @@ var _fade: ColorRect
 var _initial_cover_pending := false
 ## 換場景的淡入：畫面一開始變亮，人就要在場上。淡入進行中先執行緊接著的登場步驟，其他步驟等淡入完才開始（總長不變）。
 var _reveal: Tween
+## 最近一次有人登場是哪一格。登場那一格裡零秒的伸手馬上擺好，不等下一格：切鏡後第一個看得見的格子，人、手和手上的東西就都在定位。
+var _entered_on := -1
 var _tint: ColorRect
 var _flash: ColorRect
 ## 舞台的閃電（BG-102）：和關卡同一套時間結構，只亮舞台的天空層；-1＝沒有在閃。
@@ -829,6 +831,9 @@ func _do_reach(step: Dictionary) -> void:
 		push_error("[Cutscene] %s: reach requires a rigged actor and a valid point in its visible hand texture" % _current_where)
 		return
 	actor.reach_speed = speed
+	if _entered_on == Engine.get_process_frames() and is_zero_approx(float(step.get("time", CutsceneReach.DEFAULT_TIME))):
+		actor.settle_hands()
+		_stage.follow_hands()
 	if step.get("wait", true):
 		await _wait_hand_contact(weakref(actor), actor.actor_id, StringName(step["hand"]))
 
@@ -998,6 +1003,7 @@ func _do_actor(step: Dictionary) -> void:
 	_stage.actors.add_child(actor)
 	# 登場那一格就已經坐好、跪好，不會從站著甩進姿勢
 	actor.warm_up(maxf(float(step.get("phase", 0.0)), CutsceneActor.ENTER_SETTLE))
+	_entered_on = Engine.get_process_frames()
 
 
 ## 演員用的圖層組：每個演員佔自己的一組，兩個人重疊（走過、並肩）時零件不會互相穿插。

@@ -75,6 +75,7 @@ func run() -> void:
 	preload("res://tests/helpers/stage_drip_checks.gd").run(self)
 	preload("res://tests/helpers/story_batch_preflight_checks.gd").run(self)
 	await _test_entrance_during_reveal()
+	await preload("res://tests/helpers/cut_entrance_checks.gd").run(self)
 	_test_story_condition_boundary()
 	_test_story_fact_boundary()
 	_test_story_derived_boundary()

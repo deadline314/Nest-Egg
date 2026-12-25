@@ -300,10 +300,10 @@ func _prop(id: String, step: int, frame: int, stage: StageLibrary.Stage, definit
 	var gap := grip.distance_to(holder.to_local(actor.hand_contact_global(hold._hand))) / size
 	var who := "%s/%s" % [name, actor.actor_id]
 	_note(id, step, "hold", who, gap, HAND_LIMIT, "握點離掌心 %.2f" % gap)
-	if _held.has(name) and _held[name]["who"] == who:
+	if _held.has(name) and _held[name]["who"] == who and _held[name]["prop"] == sprite.get_instance_id():  # 切鏡會換一座舞台，前一個鏡頭的位置不能拿來比
 		var jump := grip.distance_to(_held[name]["pos"]) / size
 		_note(id, step, "jump", who, jump, HOLD_JUMP, "拿著的東西一格動 %.2f" % jump)
-	_held[name] = {"pos": grip, "who": who}
+	_held[name] = {"pos": grip, "who": who, "prop": sprite.get_instance_id()}
 	if umbrella:
 		var issue := PropHandling.held_problem(layer, sprite, actor, holder)
 		if issue.is_empty():

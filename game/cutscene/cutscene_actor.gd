@@ -517,6 +517,11 @@ func warm_up(seconds: float) -> void:
 		_advance_stage_actor(WARM_UP_STEP)
 
 
+## 登場時手已經放在定位（零秒的伸手）：時間不往前走，只把手和手指擺好。
+func settle_hands() -> void:
+	_advance_stage_actor(0.0)
+
+
 const UNSEEN_STEP := 1.0 / 15.0  ## 畫面外站著的人多久動一次就好
 const UNSEEN_MARGIN := 0.35  ## 離畫面邊緣多遠才算看不到（畫面寬高的比例）
 var _unseen_time := 0.0
