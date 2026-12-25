@@ -19,8 +19,12 @@ func run() -> void:
 	seed(576)
 	await _open()
 	for actor in get_tree().get_nodes_in_group(NpcActor.GROUP):
-		actor.queue_free()
+		(actor as Node2D).visible = false  # 不刪掉，街上的事件還要找得到人
+		actor.process_mode = Node.PROCESS_MODE_DISABLED
 	level.child_entered_tree.connect(_hide_prompt)
+	for vent in find_children("*", "SteamValve", true, false):  # 蒸汽會擋住畫面，也會燙到她
+		(vent as Node2D).visible = false
+		vent.process_mode = Node.PROCESS_MODE_DISABLED
 	for part in parts:
 		await clear_enemies()
 		await _stand()

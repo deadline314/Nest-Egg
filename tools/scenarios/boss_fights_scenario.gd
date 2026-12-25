@@ -7,6 +7,7 @@ extends "res://tools/scenarios/field_fights_scenario.gd"
 const BOSSES := {
 	"inspector_street": {"level": "ch1_street", "boss": &"ch1_inspector", "back": 15.0, "weapon": "pistol", "keep": 70.0, "seconds": 26.0},
 	"inspector_vault": {"level": "ch1_vault", "boss": &"ch1_inspector", "back": 7.0, "weapon": "melee_blade", "keep": 30.0, "seconds": 26.0},
+	"reclaimer": {"level": "level_02", "boss": &"reclaimer", "back": 12.0, "weapon": "rifle", "keep": 110.0, "seconds": 44.0},
 	"janus": {"level": "ch3_gate_hall", "boss": &"janus", "back": 18.0, "weapon": "rifle", "keep": 100.0, "seconds": 75.0, "flags": [&"ch3_janus_intro_seen"]},
 }
 
