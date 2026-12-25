@@ -62,6 +62,8 @@ func _ready() -> void:
 	shape_node.position = Vector2(0, PLATFORM_THICKNESS * 0.5)
 	add_child(shape_node)
 	_art = FixtureArt.attach(self, &"lift_deck", Vector2(-_width * 0.5, 0), Vector2(_width, PLATFORM_THICKNESS))
+	var look := StruckLook.attach(self, Rect2(-_width * 0.5, 0, _width, PLATFORM_THICKNESS), &"metal", _art, [_art])
+	look.axis = Vector2.DOWN   # 平台往下頓一下
 	var hint := data.hint_for(Story.language)
 	if not hint.is_empty():
 		_prompt = WorldPrompt.new()

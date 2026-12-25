@@ -41,6 +41,7 @@ var speed := 0.0
 var length := 256.0
 var health: HealthComponent
 var hurtbox: Hurtbox
+var _look: StruckLook
 
 ## 夾在帶子上的東西離左端多遠；超過長度的那一段是從帶子底下繞回去。
 var _cargo_at := 0.0
@@ -51,6 +52,7 @@ var _scroll := 0.0
 var _shake := 0.0
 var _belt: Sprite2D
 var _motor: Node2D
+var _shell: Sprite2D
 var _lamp: Node2D
 var _wheels: Array[Sprite2D] = []
 var _cooldown := 0.0
@@ -103,6 +105,7 @@ func _ready() -> void:
 	add_child(hurtbox)
 	hurtbox.setup(Combat.Team.ENEMY, health, MOTOR_SIZE, motor_center() - global_position)
 	hurtbox.hit_material = &"metal"
+	_look = StruckLook.attach(self, Rect2(length + 1.0, -MOTOR_SIZE.y, MOTOR_SIZE.x, MOTOR_SIZE.y), &"metal", null, [_shell], false)
 	var hint := data.hint_for(Story.language)
 	if not hint.is_empty():
 		_prompt = WorldPrompt.new()
@@ -143,7 +146,8 @@ func is_reversed() -> bool:
 	return _flipped
 
 
-func _on_motor_hit(_info: DamageInfo) -> void:
+func _on_motor_hit(info: DamageInfo) -> void:
+	_look.react(info.origin, motor_center() - info.origin)   # 剛反轉過、還不能再轉的時候也看得出打到了
 	health.heal(1000)  # 馬達不會壞，只看有沒有被打到
 	reverse()
 
@@ -239,10 +243,10 @@ func _build_picture() -> void:
 	_belt.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	_motor = Node2D.new()
 	add_child(_motor)
-	var shell := _picture(motor_art, Vector2(length + 1.0, -MOTOR_SIZE.y), _motor)
-	shell.scale = MOTOR_SIZE / motor_art.get_size()
+	_shell = _picture(motor_art, Vector2(length + 1.0, -MOTOR_SIZE.y), _motor)
+	_shell.scale = MOTOR_SIZE / motor_art.get_size()
 	_lamp = Node2D.new()
-	_lamp.position = shell.position + MOTOR_LAMP * shell.scale
+	_lamp.position = _shell.position + MOTOR_LAMP * _shell.scale
 	_lamp.draw.connect(_draw_lamp)
 	_motor.add_child(_lamp)
 

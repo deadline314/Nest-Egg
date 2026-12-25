@@ -122,7 +122,7 @@ func contains_feet(feet: Vector2) -> bool:
 
 
 ## 子彈或刀穿過簾子：條簾往那一邊甩一下，窸窣一聲。
-func grazed(_at: Vector2, along: Vector2) -> void:
+func grazed(_at: Vector2, along: Vector2, _blade := false) -> void:
 	_swing(SHOT_SWAY if along.x >= 0.0 else -SHOT_SWAY)
 
 

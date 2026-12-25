@@ -211,10 +211,10 @@ static func touch(area: Node, at: Vector2, along: Vector2, by_player: bool, wide
 	if impact != null:
 		impact.struck(at, along, by_player, wide, wide, point_blank)  # 會碰到整件的只有近戰；爆炸走 PropImpact.blast
 	if prop.has_method(&"grazed"):
-		prop.call(&"grazed", at, along)
+		prop.call(&"grazed", at, along, wide)
 
 
-## 自己畫、自己動的機關（門簾、走道、收音機）用：子彈飛過、近戰揮過 area 時呼叫它的 grazed(at, along)。不擋子彈。
+## 自己畫、自己動的機關（門簾、走道、收音機）用：子彈飛過、近戰揮過 area 時呼叫它的 grazed(at, along, blade)。不擋子彈。
 static func listen(owner_node: Node2D, area: Rect2) -> void:
 	var shape := RectangleShape2D.new()
 	shape.size = area.size
@@ -227,6 +227,7 @@ static func listen(owner_node: Node2D, area: Rect2) -> void:
 	listener.collision_mask = 0
 	listener.monitoring = false
 	listener.input_pickable = false
+	listener.visible = false   # 沒有東西要畫，不佔繪製數量；碰撞照常
 	listener.add_child(collision)
 	owner_node.add_child(listener)
 

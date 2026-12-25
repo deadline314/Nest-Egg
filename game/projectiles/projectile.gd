@@ -484,7 +484,10 @@ func _on_body_entered(body: Node2D) -> void:
 	var contact := global_position - normal * _shape.radius
 	if spec.pierces_wall and not _bored and _bore_through(body.get_parent() as Terrain, contact):
 		return
-	_landed = HitFeedback.play(HitFeedback.surface_at(get_tree(), contact - normal * 4.0), contact, normal, _color.darkened(0.2), {"incoming": velocity, "marks": not body.has_method(&"hit_by_projectile") and (body is StaticBody2D or body is TileMapLayer)})
+	var look := body.get_node_or_null(^"StruckLook") as StruckLook   # 閘門：是鐵的，不是旁邊的牆
+	if look != null:
+		look.react(contact, velocity)
+	_landed = HitFeedback.play(look.kind if look != null else HitFeedback.surface_at(get_tree(), contact - normal * 4.0), contact, normal, _color.darkened(0.2), {"incoming": velocity, "marks": not body.has_method(&"hit_by_projectile") and (body is StaticBody2D or body is TileMapLayer)})
 	if team == Combat.Team.PLAYER:
 		EventBus.world_noise.emit(contact, WALL_NOISE)
 	_finish(true)

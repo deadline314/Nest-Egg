@@ -61,6 +61,8 @@ var _bolt: Sprite2D
 var _bolt_bracket: Sprite2D
 var _bolt_keeper: Sprite2D
 var _frame: _GateFrame
+## 被打到的反應；門開著就關掉，揮刀不會打到空的門洞。
+var _struck: StruckLook
 ## 捲軸箱燈的光（照在門簾上緣），顏色跟著開關狀態。
 var _lamp_light: PointLight2D
 
@@ -232,6 +234,7 @@ func _set_open(open: bool, silent: bool) -> void:
 	if open == is_open:
 		return
 	is_open = open
+	_struck.enabled = not open
 	_shape_node.set_deferred(&"disabled", open)
 	# 說明講的是「為什麼關著」，打開後就收起。
 	if _prompt != null:
@@ -270,6 +273,13 @@ func state_marks() -> Dictionary:
 
 
 func _build_look() -> void:
+	_build_parts()
+	var shaken: Array[Sprite2D] = [_art, _curtain, _bar, _slab, _bolt, _bolt_bracket]
+	_struck = StruckLook.attach(self, Rect2(-_size.x * 0.5, -_size.y, _size.x, _size.y), &"metal", null, shaken)
+	_struck.solid = true
+
+
+func _build_parts() -> void:
 	var part_id := "bulkhead" if data.is_latch_door() else "shutter"
 	_parts = DoorLooks.part(part_id)
 	_sounds = DoorLooks.gate_sounds(part_id)

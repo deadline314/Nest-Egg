@@ -33,7 +33,7 @@ func _ready() -> void:
 
 
 ## 被子彈或刀穿過（SwayKick.listen）：影像抖一下再接回來（NE-662）。
-func grazed(_at: Vector2, _along: Vector2) -> void:
+func grazed(_at: Vector2, _along: Vector2, _blade := false) -> void:
 	if _hit_ago >= HIT_AGAIN:
 		_hit_ago = 0.0
 

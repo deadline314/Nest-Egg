@@ -55,7 +55,7 @@ func _ready() -> void:
 
 
 ## 被子彈或刀打到（SwayKick.listen）：那個字的燈管破掉，掉幾點火花，整塊晃一下；打壞越多，照出來的光越暗。
-func grazed(at: Vector2, along: Vector2) -> void:
+func grazed(at: Vector2, along: Vector2, _blade := false) -> void:
 	var local := to_local(at)
 	if local.x < 1.0 or local.x > _size.x - 1.0:
 		# 從旁邊飛進來的只知道高度：準星壓在招牌上就打準星指的那個字，不然隨便一個。

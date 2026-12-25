@@ -693,26 +693,30 @@ func _on_picture(at: Vector2) -> Vector2:
 
 ## 子彈從邊邊飛進來，實際打在這件東西的哪裡：準星指著它就是準星底下那一點，不然是路徑上靠中間的某一點。整條路都從空的地方穿過去就是 INF，沒打到。
 static func landing(area: Node2D, entry: Vector2, along: Vector2, by_player: bool) -> Vector2:
-	var prop := area.get_parent() as PropNode if area != null else null
-	if prop == null or prop.data == null or along.is_zero_approx():
+	var owner_node: Node = area.get_parent() if area != null else null
+	var prop := owner_node as PropNode
+	var facility := owner_node as StruckLook
+	if (facility == null and (prop == null or prop.data == null)) or along.is_zero_approx():
 		return entry
+	var place := owner_node as Node2D
+	var box := facility.area if facility != null else Rect2(Vector2.ZERO, prop.data.size)
 	var dir := along.normalized()
 	# 還要飛多遠才離開這件東西。
-	var local := prop.to_local(entry)
-	var toward := prop.to_local(entry + dir) - local
+	var local := place.to_local(entry)
+	var toward := place.to_local(entry + dir) - local
 	var across := INF
 	for axis in 2:
 		if absf(toward[axis]) > 0.01:
-			across = minf(across, maxf(((prop.data.size[axis] if toward[axis] > 0.0 else 0.0) - local[axis]) / toward[axis], 0.0))
+			across = minf(across, maxf(((box.end[axis] if toward[axis] > 0.0 else box.position[axis]) - local[axis]) / toward[axis], 0.0))
 	var inside := randf_range(0.2, 0.75) * across
 	var aimed := aimed_point(area) if by_player else Vector2.INF
-	if aimed.is_finite() and Rect2(Vector2.ZERO, prop.data.size).has_point(prop.to_local(aimed)):
+	if aimed.is_finite() and box.has_point(place.to_local(aimed)):
 		inside = (aimed - entry).dot(dir)
 	# 那一點是空的（攤車的棚子和檯面之間）：沿著彈道找最近的實心。
 	var best := INF
 	for step in ceili(across) + 1:
 		var far := minf(step, across)
-		if absf(far - inside) < absf(best - inside) and _solid_here(prop, local + toward * far):
+		if absf(far - inside) < absf(best - inside) and (facility != null or _solid_here(prop, local + toward * far)):
 			best = far
 	return entry + dir * best if is_finite(best) else Vector2.INF
 

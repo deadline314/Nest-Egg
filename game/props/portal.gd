@@ -40,6 +40,8 @@ const STATE_LOCKED := &"locked"
 const STATE_STORY := &"story"
 ## 鎖住的門被試著打開時，門框晃動的秒數與幅度（像素），以及附近的人會轉頭看的聲響大小（NE-240：不會嚇到人）。
 const RATTLE_TIME := 0.35
+## 哪一種門板打起來不是鐵的。
+const DOOR_KIND := {"wood": &"wood", "office": &"glass"}
 const RATTLE_PX := 1.2
 const RATTLE_NOISE := 0.35
 
@@ -136,6 +138,7 @@ func _ready() -> void:
 	var frame_top_left := Vector2(-data.width * 0.5, -float(data.height))
 	if data.style == "ladder":
 		_art = FixtureArt.attach(self, &"ladder_segment", frame_top_left, Vector2(data.width, data.height), true)
+		_react(Rect2(frame_top_left, Vector2(data.width, data.height)), &"metal", null, [_art])
 	elif data.style == "door":
 		_build_door(frame_top_left)
 	elif data.style == "road":
@@ -167,6 +170,7 @@ func _build_exit_sign() -> void:
 	var paint := FixtureArt.attach(self, StringName(String(id) + "_paint"), top_left, EXIT_SIGN_SIZE)
 	if _art != null:
 		_art.flip_h = heading < 0
+	_react(Rect2(top_left, Vector2(EXIT_SIGN_SIZE.x, EXIT_SIGN_SIZE.x)), &"metal", _art, [_art, paint])
 	if paint != null:
 		paint.flip_h = heading < 0
 		paint.modulate.a = EXIT_PAINT_GLOW
@@ -359,6 +363,12 @@ func _build_door(top_left: Vector2) -> void:
 	LightKit.mark_emissive(rim)
 	add_child(rim)
 	_place_leaf()
+	_react(_opening, DOOR_KIND.get(str(_look["id"]), &"metal"), _leaf, [_leaf])
+
+
+## 被打到：門板、梯子、路牌留下痕跡、抖一下（NE-662）。
+func _react(area: Rect2, kind: StringName, art: Sprite2D, shaken: Array[Sprite2D]) -> void:
+	StruckLook.attach(self, area, kind, art, shaken)
 
 
 func _sprite(texture: Texture2D, rect: Rect2, node_name: String) -> Sprite2D:
@@ -511,7 +521,7 @@ func _draw() -> void:
 	var shake := _rattle_offset()
 	if shake != 0.0:
 		draw_set_transform(Vector2(shake, 0.0))
-	if _art != null:
+	if _art != null and data.style != "road":
 		# 門與梯子的貼圖是子節點，跟著框一起晃
 		_art.position = _art_origin + Vector2(shake, 0.0)
 	match data.style:
