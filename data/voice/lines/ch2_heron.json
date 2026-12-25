@@ -178,6 +178,12 @@
   "ch2_b_call_cut": [
    ["ch2_b_call_cut_01","喂？喂，聽得到嗎？","もしもし？　おい、聞こえるか？","Hello? Hey, can you hear me?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
   ],
+  "ch2_b_escort_porter": [
+   ["ch2_b_escort_porter_01","大哥，再讓我欠一天，貨賣掉我就還你。","兄さん、あと一日だけ待ってくれ。荷が売れたらすぐ返すから。","Come on, man, give me one more day. I'll pay you when this load sells.",{"emotion":"afraid","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}]
+  ],
+  "ch2_b_escort_cart": [
+   ["ch2_b_escort_cart_01","車先放我這裡，你有錢再來牽。","荷車は預かっとく。金ができたら取りに来い。","The cart stays with me. Come get it when you've got the money.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
   "ch2_b_named_1": [
    ["ch2_b_named_1_01","他跟帳房說我長什麼樣子了。","私の見た目、帳場に知らせたな。","He just told the ledger office what I look like.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],

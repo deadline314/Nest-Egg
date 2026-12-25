@@ -27,7 +27,7 @@ func _setup_states() -> void:
 
 ## 站上地面之後把推車停在旁邊；增援跑進來的沒有推車。
 func _physics_process(delta: float) -> void:
-	if not _cart_tried and is_on_floor():
+	if not _cart_tried and is_on_floor() and (entrance == null or not entrance.brings_cart()):
 		_cart_tried = true
 		_park_cart()
 	super(delta)
@@ -36,16 +36,25 @@ func _physics_process(delta: float) -> void:
 func _park_cart() -> void:
 	if not data.behavior_params.has("cart") or is_engaged() or get_parent() == null:
 		return
-	cart = HandCart.park(self)
-	if cart == null:
-		return
+	var parked := HandCart.park(self)
+	if parked != null:
+		take_cart(parked)
+		get_parent().add_child(parked)
+		if _disarmed and _wear != null:
+			PartReaction.start(self, _wear.already_broken(&"baton_hand").merged({"resumed": true}), DamageInfo.new())
+
+
+## 這一輛是他的：煞車斷了他會去追，車滑出去不撞他。
+func take_cart(his: HandCart) -> void:
+	_cart_tried = true
+	cart = his
+	cart.spare(hurtbox)
 	cart.released.connect(_on_cart_released)
-	get_parent().add_child(cart)
-	if _disarmed and _wear != null:
-		PartReaction.start(self, _wear.already_broken(&"baton_hand").merged({"resumed": true}), DamageInfo.new())
 
 
 func _on_cart_released(info: DamageInfo) -> void:
+	if entrance != null:
+		entrance.interrupt()  # 演到一半車被打走：不演了，去追車
 	if _dying or reaction != null or not is_on_floor() or _flight.active:
 		return
 	PartReaction.start(self, (data.behavior_params["cart"] as Dictionary).merged({"cart": cart}), info)
@@ -104,7 +113,13 @@ func _strike_tick(delta: float) -> void:
 
 func _rig_state(input: RigInput) -> void:
 	super._rig_state(input)
-	input.crouching = fsm.is_in(&"windup")
+	input.crouching = fsm.is_in(&"windup") or entrance != null and entrance.pose() == &"ch2_escort.windup"
+
+
+## 登場示範的那一下和打人的時候一樣揚起塵土。
+func _act_out(pose: StringName, t: float, _delta: float) -> void:
+	if pose == &"ch2_escort.strike" and t < get_physics_process_delta_time():
+		Fx.dust(global_position, 6, 80.0)
 
 
 ## 短棍：前手握著，蓄力時棍頭發紅、突進時拉一道殘影。

@@ -423,6 +423,13 @@ func is_fuse_lit() -> bool:
 	return _fuse_left >= 0.0
 
 
+## 還在手上就被打碎：碎片從那個高度噴出來，殘骸落在 floor_y 的地上。
+func smash(floor_y: float) -> void:
+	Fx.burst(world_center(), data.color, 10, 160.0, 0.4)
+	global_position.y = floor_y
+	_break()
+
+
 func _break() -> void:
 	if state == State.GONE:
 		return

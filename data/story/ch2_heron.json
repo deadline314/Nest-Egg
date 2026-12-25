@@ -108,6 +108,20 @@
    "name_ja": "連絡係",
    "name_en": "Lookout"
   },
+  "ch2_escort": {
+   "name": "押運手",
+   "color": "#db6b3d",
+   "portrait": "res://art/portraits/system.png",
+   "name_ja": "取り立て屋の運び番",
+   "name_en": "Cart Collector"
+  },
+  "ch2_porter": {
+   "name": "推貨的人",
+   "color": "#c8b090",
+   "portrait": "res://art/portraits/night_worker.png",
+   "name_ja": "荷運びの男",
+   "name_en": "Cart Man"
+  },
   "window_clerk": {
    "name": "窗口職員",
    "color": "#a0b0c0",
@@ -4503,6 +4517,28 @@
      "text": "喂？喂，聽得到嗎？",
      "ja": "もしもし？　おい、聞こえるか？",
      "en": "Hello? Hey, can you hear me?"
+    }
+   ]
+  },
+  "ch2_b_escort_porter": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "ch2_porter",
+     "text": "大哥，再讓我欠一天，貨賣掉我就還你。",
+     "ja": "兄さん、あと一日だけ待ってくれ。荷が売れたらすぐ返すから。",
+     "en": "Come on, man, give me one more day. I'll pay you when this load sells."
+    }
+   ]
+  },
+  "ch2_b_escort_cart": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "ch2_escort",
+     "text": "車先放我這裡，你有錢再來牽。",
+     "ja": "荷車は預かっとく。金ができたら取りに来い。",
+     "en": "The cart stays with me. Come get it when you've got the money."
     }
    ]
   },

@@ -2353,7 +2353,7 @@
 		"res://data/levels/ch2_market_gate.tres": {
 			"layout": "res://data/levels/ch2_market_gate_map.json",
 			"level_sha256": "691fa63748244d3c6a20d7d525a722b41956d8ca19d8da09e7d75bb843994955",
-			"layout_sha256": "a8bf1d066527e3f5b6589cf785f1d1cc3282656dbf577a008502a1996a295065",
+			"layout_sha256": "6cc9de1abe0f4db84a0d195a271b97d4e4e6876ce42eddece3963b81d73807ed",
 			"paths": {
 				"res://art/environment/scene_props/neon_market/neon_market__cut_lock_gate.png": true,
 				"res://art/environment/scene_props/neon_market/neon_market__cut_lock_gate_n.png": false,

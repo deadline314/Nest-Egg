@@ -21,6 +21,7 @@ const PUSH := 165.0
 const FASTEST := 260.0
 const HURTS_FROM := 60.0
 const TIP := 0.07  # 前輪掉了，前面的底板落到地上
+const JOLT_TIP := 0.09  # 前面被擋住的那一下，車尾抬起來多少
 const TOUGH := 3
 const PUSH_GRIP := 560.0  # 有人推的時候多快加到要的速度
 const SWING_SECONDS := 0.42
@@ -50,7 +51,6 @@ static func park(beside: Enemy) -> HandCart:
 		if _fits(space, at):
 			var cart := HandCart.new()
 			cart.side = way
-			cart._beside.append(beside.hurtbox)
 			cart.position = (beside.get_parent() as Node2D).to_local(at) if beside.get_parent() is Node2D else at
 			return cart
 	return null
@@ -117,8 +117,32 @@ func handle_point() -> Vector2:
 	return _look.to_global(HANDLE)
 
 
+## 貨的頂面，往把手那邊 x 像素（世界座標）。
+func top_at(x: float) -> Vector2:
+	return _look.to_global(Vector2(-x, -SIZE.y + 1.0))
+
+
 func brake_point() -> Vector2:
 	return _look.to_global(BRAKE + Vector2(2.5, -1.0))
+
+
+## 這個人是車的主人：車滑出去不撞他。
+func spare(owner_box: Hurtbox) -> void:
+	_beside.append(owner_box)
+
+
+## 有人推著走 step 像素（正＝往右）；被擋停的時候 jolt 讓車上的貨晃一下。
+func roll_by(step: float) -> void:
+	position.x += step
+	for wheel in _wheels:
+		wheel.rotation += step * side / WHEEL_RADIUS
+
+
+func jolt() -> void:
+	_shake = 1.0
+	var rock := create_tween().set_trans(Tween.TRANS_QUAD)
+	rock.tween_property(_look, ^"rotation", JOLT_TIP * side, 0.09).set_ease(Tween.EASE_OUT)
+	rock.tween_property(_look, ^"rotation", 0.0, 0.22).set_ease(Tween.EASE_IN)
 
 
 ## 有人抓住把手：很快停下來。

@@ -24,6 +24,7 @@ const DEFAULTS := {
 	"keep_away": 120.0,    # 講完之後和玩家保持的距離
 	"spawn_near": 96.0,    # 增援出現在自己背後多遠（第一名）
 	"spawn_step": 40.0,    # 後面每一名再遠多少
+	"post_range": 0.0,     # 沒看到人時離自己的崗位最多走多遠；0 是不限
 	"crowd": 0,            # 場上（含自己）最多幾名敵人，叫來的不會超過；0 是不限
 }
 const MAX_HEIGHT_DIFF := 70.0
@@ -76,6 +77,9 @@ func take_over() -> float:
 
 func _patrol_tick(delta: float) -> void:
 	_cooldown = maxf(0.0, _cooldown - delta)
+	var offset := global_position.x - _home.x
+	if _param("post_range") > 0.0 and absf(offset) >= _param("post_range") and signf(offset) == float(facing) and _alert_left <= 0.0 and not is_lured():
+		facing = -facing
 	_patrol(data.move_speed)
 	if not _can_see_target(data.detect_range, MAX_HEIGHT_DIFF):
 		return

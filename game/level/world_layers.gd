@@ -19,7 +19,7 @@ const ENTITY_BEHIND := CHARACTER_MIN_Z - 1
 
 ## 關卡裡的角色（玩家、敵人、場景人物）：這些節點自己管理零件的圖層，不套用 ENTITY_BEHIND。
 static func is_character(node: Node) -> bool:
-	return node is Player or node is Enemy or node is NpcActor
+	return node is Player or node is Enemy or node is NpcActor or node is CutsceneActor
 
 
 ## 關卡裡每個角色佔一整組圖層（NE-402），組與組不交錯：重疊時一定是整個角色在另一個前面。

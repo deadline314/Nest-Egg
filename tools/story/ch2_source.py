@@ -80,6 +80,8 @@ SPEAKERS = {
     "ye": {"name": "葉", "color": "#c8d8f0", "portrait": "res://art/portraits/ye.png", "formal": True},
     "patroller": {"name": "巡帳員", "color": "#c0a080", "portrait": "res://art/portraits/ch2_patroller.png"},
     "collector_caller": {"name": "聯絡員", "color": "#e0a050", "portrait": "res://art/portraits/system.png"},
+    "ch2_escort": {"name": "押運手", "color": "#db6b3d", "portrait": "res://art/portraits/system.png"},
+    "ch2_porter": {"name": "推貨的人", "color": "#c8b090", "portrait": "res://art/portraits/night_worker.png"},
     "window_clerk": {"name": "窗口職員", "color": "#a0b0c0", "portrait": "res://art/portraits/ch2_window_clerk.png", "formal": True},
     "hawker": {"name": "小販", "color": "#c8b090", "portrait": "res://art/portraits/ch2_hawker.png"},
     "medic": {"name": "救護員", "color": "#a8d0c8", "portrait": "res://art/portraits/ch2_medic.png"},
@@ -383,6 +385,9 @@ def _gate(source: ProductionSource):
     source.add("ch2_b_call_1", "S05", (("collector_caller", "喂，帳房嗎？市場門口來了一個白頭髮的女生。"),), mode="bubbles")
     source.add("ch2_b_call_2", "S05", (("collector_caller", "對，我又看到她了，她正往你們那邊走。"),), mode="bubbles")
     source.add("ch2_b_call_cut", "S05", (("collector_caller", "喂？喂，聽得到嗎？"),), mode="bubbles")
+    # 押運手登場（NE-660）：什麼時候說寫在 data/entrances/ch2_escort.json。
+    source.add("ch2_b_escort_porter", "S05", (("ch2_porter", "大哥，再讓我欠一天，貨賣掉我就還你。"),), mode="bubbles")
+    source.add("ch2_b_escort_cart", "S05", (("ch2_escort", "車先放我這裡，你有錢再來牽。"),), mode="bubbles")
     source.add("ch2_b_named_1", "S05", (("rin", "他跟帳房說我長什麼樣子了。"),), mode="bubbles")
     source.add("ch2_b_named_2", "S05", (("rin", "他又講了一次，帳房那邊知道我要過去了。"),), mode="bubbles")
     source.add("ch2_b_door_named", "S11", (("rin", "門口多了好幾個人，是因為市場那通電話吧。"),), mode="bubbles")

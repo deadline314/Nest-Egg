@@ -4,6 +4,7 @@ extends EnemySuiteBase
 
 const SWEEPER := "res://data/enemies/sweeper.tres"
 const DRONE := "res://data/enemies/drone.tres"
+const ESCORT := "res://data/enemies/ch2_escort.tres"
 const WATCHDOG := "res://data/enemies/watchdog.tres"
 
 
@@ -14,6 +15,9 @@ func run() -> void:
 	await _test_interrupted()
 	await _test_joins_a_fight()
 	await _test_one_after_another()
+	await _test_staged()
+	await _test_staged_cut_short()
+	await _test_staged_without_room()
 	await _test_boss()
 	await _test_boss_poses()
 	await _test_shake_setting()
@@ -40,6 +44,11 @@ func _test_data() -> void:
 	check(EnemyEntrance.problem_in({"kind": "foe", "length": 9.0}) != "", "an ordinary enemy cannot hold the stage for nine seconds")
 	check(EnemyEntrance.problem_in({"kind": "foe", "length": 2.0, "path": [[0.0, 5.0, 0.0]]}).contains("path"), "a path has to end where the fight starts")
 	check(EnemyEntrance.problem_in({"kind": "foe", "length": 2.0, "sounds": [[0.5, "beep", 0.0], [0.2, "beep", 0.0]]}).contains("sounds"), "a wrong row is named")
+	check(EnemyEntrance.problem_in({"kind": "foe", "length": 8.0, "short": 6.0, "stage": {"people": [{"rig": "nobody"}]}}).contains("rig"), "someone who does not exist cannot walk on")
+	check(EnemyEntrance.problem_in({"kind": "foe", "length": 8.0, "stage": {}}).contains("short"), "a staged entrance needs a short version for places without room")
+	for file in DirAccess.get_files_at("res://data/entrances"):
+		for row: Array in (EnemyEntrance.read("res://data/entrances/" + file).get("stage", {}) as Dictionary).get("lines", []):
+			check(Story.has_scene(StringName(str(row[1]))), "%s says a line that exists: %s" % [file, row[1]])
 	check(EnemyEntrance.offset_at([[0.0, 10.0, -4.0], [1.0, 0.0, 0.0]], 0.0) == Vector2(10, -4) and EnemyEntrance.offset_at([[0.0, 10.0, -4.0], [1.0, 0.0, 0.0]], 2.0) == Vector2.ZERO, "a path starts at its first row and rests on its last")
 
 
@@ -131,6 +140,102 @@ func _test_one_after_another() -> void:
 	check(turns.size() == 2, "both kinds get their turn")
 	check(not overlap, "never at the same time")
 	await end_level(level)
+
+
+## 押運手（NE-660）：旁人推車進來、手上的箱子被打碎、他回到開打的位置；她全程能動，那輛車之後就是他的。
+func _test_staged() -> void:
+	await open_level(3.0)
+	level.camera.snap_to_target()
+	var foe := _meet(ESCORT, 9.0)
+	EnemyEntrance.note_fight()
+	await physics_frames(40)
+	check(foe.entrance != null and not foe.entrance.playing, "he waits while she is still fighting someone else")
+	check(await _wait_playing(foe, true, 90), "the escort makes an entrance")
+	var post := foe.global_position.x
+	await physics_frames(2)
+	var porter := _porter()
+	var cart: HandCart = foe.get(&"cart")
+	check(porter != null and cart != null, "someone pushes a cart in")
+	if porter == null or cart == null:
+		await end_level(level)
+		return
+	check(foe.facing == 1, "he has his back to her")
+	var grip := 0.0
+	while foe.entrance != null and foe.entrance.playing and foe.entrance.time < 1.7:
+		await physics_frames(1)
+		if foe.entrance.time > 0.4:
+			grip = maxf(grip, porter.hand_contact_global(&"front").distance_to(cart.handle_point()))
+	check(grip < 4.0, "his hand stays on the handle (%.1f px off)" % grip)
+	check(cart.global_position.x - post < 60.0, "the cart is stopped next to the escort (%.0f)" % (cart.global_position.x - post))
+	var start := level.player.global_position.x
+	PadInput.press(&"move_left")
+	await physics_frames(10)
+	PadInput.release(&"move_left")
+	check(level.player.global_position.x < start - 4.0, "she can move meanwhile")
+	while foe.entrance != null and foe.entrance.playing and foe.entrance.time < 3.6:
+		await physics_frames(1)
+	var boxes := level.find_children("*", "Throwable", true, false)
+	var box: Throwable = boxes[0] if boxes.size() == 1 else null
+	check(box != null and box.world_center().distance_to(porter.hand_contact_global(&"front")) < 20.0, "he holds on to one box")  # 機器忙的時候箱子會慢手幾格
+	check(await _wait_playing(foe, false, 600), "it ends by itself")
+	check(level.find_children("*", "Throwable", true, false).is_empty(), "his swing breaks the box in the man's hands")
+	check(absf(foe.global_position.x - post) < 3.0 and foe.facing == -1, "he is back where the fight starts, facing her")
+	check(foe.get(&"cart") == cart and not cart.rolling, "the cart stays with him")
+	check(EnemyEntrance.seen(&"ch2_escort") and level.player.health.current == 999, "it is remembered and nobody was hurt")
+	var waited := 0
+	while waited < 240 and foe.fsm.is_in(&"patrol"):
+		await physics_frames(1)
+		waited += 1
+	check(waited < 120, "then he comes for her, he does not walk off on his round (%d frames)" % waited)
+	await physics_frames(240 - waited)
+	check(_porter() == null, "the man is gone")
+	await end_level(level)
+
+
+func _test_staged_cut_short() -> void:
+	await open_level(3.0)
+	level.camera.snap_to_target()
+	var other := spawn("res://data/enemies/collector_gunner.tres", 26.0)
+	var foe := _meet(ESCORT, 9.0)
+	await _wait_playing(foe, true, 90)
+	await physics_frames(2)
+	check(other._hushed, "the others hold still while he shows what he does")
+	await physics_frames(130)
+	var before := foe.health.current
+	foe.hurtbox.receive(hit(1, true, level.player.global_position))
+	check(foe.health.current < before and foe.entrance == null, "the first shot counts and starts the fight")
+	var cart: HandCart = foe.get(&"cart")
+	check(cart != null and not cart.rolling, "the cart stays where it was")
+	var porter := _porter()
+	var from := porter.global_position.x if porter != null else 0.0
+	await physics_frames(50)
+	porter = _porter()
+	check(porter == null or porter.global_position.x > from + 20.0, "the man runs away from the fight")
+	await physics_frames(240)
+	check(_porter() == null and level.find_children("*", "EntranceStage", true, false).is_empty(), "and is gone")
+	var dropped := level.find_children("*", "Throwable", true, false)
+	check(dropped.size() == 1 and (dropped[0] as Throwable).can_pick_up(), "the box stays on the floor for her to use")
+	await end_level(level)
+
+
+## 後面是牆：不演推車那段，只播最後一小段，車照平常停在旁邊。
+func _test_staged_without_room() -> void:
+	await open_level(10.0)
+	level.camera.snap_to_target()
+	var foe := _meet(ESCORT, 5.0)
+	foe.entrance.spec["stage"]["sees"] = 0.0
+	check(await _wait_playing(foe, true, 90), "he still makes an entrance in front of a wall (%s)" % ("gone" if foe.entrance == null else "in view %s, free %s, at %s, she %s" % [foe.entrance._in_view(), foe.entrance._stage_free(), foe.global_position, level.player.global_position]))
+	check(foe.entrance.time > 6.0 and _porter() == null, "only the end of it")
+	await physics_frames(5)
+	check(foe.get(&"cart") != null, "and his own cart stands next to him")
+	await end_level(level)
+
+
+func _porter() -> CutsceneActor:
+	for node in level.find_children("*", "CutsceneActor", true, false):
+		if String((node as CutsceneActor).get_meta(MapBubbles.VOICE_OF, "")) == "ch2_porter" and not node.is_queued_for_deletion():
+			return node
+	return null
 
 
 func _test_boss() -> void:

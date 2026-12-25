@@ -12,6 +12,7 @@ extends Node
 ##   sounds    [[秒, 音效, 音量], …]
 ##   shakes    [[秒, 像素, 秒數], …]
 ##   held      手上拿著的板子，見 entrance_board.gd
+##   stage     旁邊的人、推車、打壞的箱子與氣泡，見 entrance_stage.gd；有 stage 的一般敵人可以到 10 秒，short 是場地演不開時從第幾秒開始播
 ##   camera    foe 是一個數字：鏡頭往牠偏幾分之幾；boss 是 [[秒, 0 主角 到 1 頭目, 鏡頭倍率], …]
 
 signal ended
@@ -59,6 +60,7 @@ var _hint: CanvasLayer
 var _board: Node2D
 ## cameo：演完還給牠自己的登場。
 var _after: EnemyEntrance
+var _stage: EntranceStage
 
 
 ## 這種敵人有登場、這份存檔還沒看過（頭目每次都有，看過之後播短版）就掛上去。
@@ -119,8 +121,14 @@ static func problem_in(raw: Variant) -> String:
 	if raw.get("kind") not in ["foe", "boss", "cameo"]:
 		return "kind 要是 foe、boss 或 cameo"
 	var length: Variant = raw.get("length")
-	if not length is float or length <= 0.0 or length > (3.0 if raw["kind"] == "foe" else 10.0):
-		return "length 要大於 0，一般敵人最多 3 秒、頭目最多 10 秒"
+	if not length is float or length <= 0.0 or length > (3.0 if raw["kind"] == "foe" and not raw.has("stage") else 10.0):
+		return "length 要大於 0，一般敵人最多 3 秒、頭目與有 stage 的最多 10 秒"
+	if raw.has("stage"):
+		var staged := EntranceStage.problem_in(raw["stage"], length)
+		if staged != "":
+			return staged
+		if raw["kind"] == "foe" and (not raw.get("short") is float or raw["short"] < 0.0 or raw["short"] >= length):
+			return "有 stage 要寫 short"
 	if raw["kind"] == "boss" and (not raw.get("short") is float or raw["short"] < length - 1.0 or raw["short"] >= length):
 		return "short 要落在最後一秒裡"
 	for track: String in TRACKS:
@@ -177,6 +185,9 @@ func tick(delta: float) -> bool:
 		_grace_left -= delta
 		_stand()
 		if _grace_left <= 0.0:
+			var target := enemy._target()
+			if spec.has("stage") and target != null:
+				enemy.raise_alert(target.global_position, Enemy.NOTICE_SECONDS)  # 演完就是衝著她來，不要轉身巡邏去了
 			_leave()
 		return true
 	if playing:
@@ -248,9 +259,14 @@ func _wait() -> bool:
 	if target == null:
 		return false
 	var gap := target.global_position - _post
-	if not boss and (absf(gap.x) < TOO_CLOSE and absf(gap.y) < 60.0 or Engine.get_physics_frames() < _fight_until and _in_view()):
+	var fighting := not boss and Engine.get_physics_frames() < _fight_until and _in_view()
+	var near := not boss and absf(gap.x) < TOO_CLOSE and absf(gap.y) < 60.0
+	if near or fighting and not spec.has("stage"):
 		_leave()
 		return false
+	if fighting:
+		_stand()  # 有一整段要演的，等她打完前一個再開始，不要整段不見
+		return true
 	if _in_view():
 		# 前一種新敵人還在登場，或演出還沒結束：站著等輪到自己，不要打到一半才介紹。
 		if _stage_free():
@@ -265,6 +281,11 @@ func _wait() -> bool:
 	return false
 
 
+## 推車由登場帶進來：還沒開演、或正在演的時候，敵人不要自己先停一輛。
+func brings_cart() -> bool:
+	return (spec.get("stage", {}) as Dictionary).has("cart") and (_stage != null or not playing and _grace_left <= 0.0)
+
+
 func _stage_free() -> bool:
 	return not GameplayLock.is_locked() and not Story.is_cinematic_active() and Time.get_ticks_msec() >= _quiet_until and (_on_stage == null or _on_stage.get_ref() == null)
 
@@ -277,7 +298,9 @@ func _own_post() -> Vector2:
 func _in_view() -> bool:
 	var screen := get_viewport().get_canvas_transform()
 	var rect := get_viewport().get_visible_rect().grow(-SCREEN_MARGIN * screen.get_scale().x)
-	return rect.has_point(screen * (_post + Vector2(0.0, -enemy.data.body_size.y * 0.5)))
+	var middle := _post + Vector2(0.0, -enemy.data.body_size.y * 0.5)
+	var sees := float((spec.get("stage", {}) as Dictionary).get("sees", 0.0))
+	return rect.has_point(screen * middle) and rect.has_point(screen * (middle + Vector2(sees * _side_of_player(), 0.0)))
 
 
 func _start(from: float) -> void:
@@ -289,6 +312,13 @@ func _start(from: float) -> void:
 	_toward = _walk_side()
 	_post.x = enemy.global_position.x - offset_at(spec.get("path", []), from).x * _toward
 	_stride = _stride_for(absf(_player_x() - _post.x))
+	if spec.has("stage"):
+		if EntranceStage.has_room(spec["stage"], enemy, _post, _toward):
+			_stage = EntranceStage.open(spec["stage"], enemy, _post, _toward)
+			_hush(float(spec["length"]) - from + HUSH_TAIL)
+		elif spec["kind"] == "foe":
+			from = float(spec["short"])
+			time = from
 	_on_stage = weakref(self)
 	if spec["kind"] == "boss":
 		var player := enemy._target() as Player
@@ -316,7 +346,8 @@ func _hush(seconds: float) -> void:
 	for node in enemy.get_tree().get_nodes_in_group(&"enemies"):
 		var other := node as Enemy
 		if other != null and other != enemy and not other.is_dying() and other.global_position.distance_to(enemy.global_position) < HUSH_RANGE:
-			other.hush_for(seconds)
+			if seconds > 0.0 or other._hushed:  # 放開時不碰真的被打暈的人
+				other.hush_for(seconds)
 
 
 func _play(delta: float) -> void:
@@ -339,6 +370,8 @@ func _play(delta: float) -> void:
 	if _board != null:
 		_board.time = time
 	_move(delta)
+	if _stage != null:
+		_stage.tick(time)
 	enemy._act_out(_pose, pose_time(), delta)
 	_aim_camera()
 	if time >= float(spec["length"]):
@@ -422,6 +455,8 @@ func _mark() -> void:
 
 func _stand() -> void:
 	enemy.velocity.x = 0.0
+	if spec.has("stage") and not playing and _grace_left <= 0.0:
+		enemy.facing = _side_for(str(spec["face"][0][1]) if spec.has("face") else "player")  # 等開演的時候就在看他等一下要看的那一邊
 	if not enemy.data.uses_gravity:
 		enemy.velocity.y = 0.0
 
@@ -433,6 +468,11 @@ func _release() -> void:
 	if _board != null:
 		_board.queue_free()
 		_board = null
+	if is_instance_valid(_stage):
+		_stage.leave()
+		if is_instance_valid(enemy) and enemy.is_inside_tree():
+			_hush(0.0)
+	_stage = null
 	if _hint != null:
 		_hint.queue_free()
 		_hint = null

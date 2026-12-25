@@ -2187,6 +2187,22 @@
   "ja": "もしもし？　おい、聞こえるか？",
   "en": "Hello? Hey, can you hear me?"
  },
+ "押運手": {
+  "ja": "取り立て屋の運び番",
+  "en": "Cart Collector"
+ },
+ "推貨的人": {
+  "ja": "荷運びの男",
+  "en": "Cart Man"
+ },
+ "大哥，再讓我欠一天，貨賣掉我就還你。": {
+  "ja": "兄さん、あと一日だけ待ってくれ。荷が売れたらすぐ返すから。",
+  "en": "Come on, man, give me one more day. I'll pay you when this load sells."
+ },
+ "車先放我這裡，你有錢再來牽。": {
+  "ja": "荷車は預かっとく。金ができたら取りに来い。",
+  "en": "The cart stays with me. Come get it when you've got the money."
+ },
  "聯絡員": {
   "ja": "連絡係",
   "en": "Lookout"

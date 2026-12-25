@@ -26,7 +26,8 @@ behavior_params = {
 "call_time": 2.8,
 "count": 2,
 "crowd": 3,
-"max_calls": 1
+"max_calls": 1,
+"post_range": 32.0
 }
 knockback_scale = 0.4
 hurt_parts = Array[Dictionary]([{"id": "head", "bone": "head", "offset": Vector2(0, -4), "size": Vector2(9, 10), "mult": 1.5}])
