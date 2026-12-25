@@ -91,10 +91,11 @@ def arrive() -> list[dict]:
 
 
 def close_stove() -> list[dict]:
-    """她從他身前走到爐子右邊，蹲下把風門推上；他往後讓開。"""
+    """玩家走到爐子右邊按一下，她蹲下把風門推上；他先往後讓開（NE-685）。"""
     return [
         _move("k", K_ASIDE_X, .9, wait=False),
-        _move("rin", RIN_STOVE_X, 1.7),
+        dict(do="play", game="walk_to", id="rin", to=RIN_STOVE_X, range=[RIN_ENTER_X, 540], text="把爐火關掉。", prompt="關掉爐火"),
+        _move("rin", RIN_STOVE_X, .2),
         _face("k", 1), _face("rin", -1),
         _pose("rin", "squat", "爐門在小腿高，蹲下來才搆得到風門。", "雙腳踩著廚房地板。"), _pause(.8),
         _reach("rin", DAMPER),
@@ -149,6 +150,7 @@ def fill_kettle() -> list[dict]:
     ]
 
 
-def leave_for_basement() -> list[dict]:
-    """老K從左邊的門洞回店面；凜看著他走。"""
-    return [_face("k", -1), _move("k", K_OUT_X - 20, 2.9), dict(do="remove", id="k"), _pause(1.2)]
+def leave_for_basement(hear: dict) -> list[dict]:
+    """老K從左邊的門洞回店面；玩家自己跟著走出去，越往店裡滴水聲越清楚（NE-685）。"""
+    return [_face("k", -1), _move("k", K_OUT_X - 20, 2.9), dict(do="remove", id="k"),
+            dict(do="play", game="walk_to", id="rin", to=K_OUT_X, range=[K_OUT_X, 540], text="回店裡收好回執。", hear=hear | dict(x=K_OUT_X))]

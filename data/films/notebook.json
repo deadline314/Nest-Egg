@@ -1,0 +1,12 @@
+{
+ "about": "第一章最後一晚：凜在存錢本上寫 800、劃掉、寫明早（NE-685）。",
+ "sound": "res://audio/film/notebook.ogg",
+ "sound_from": ["res://audio/sfx/yong_page_pick_02.ogg", "res://audio/sfx/yong_ledger_write_01.ogg", "res://audio/sfx/yong_ledger_write_02.ogg", "res://audio/sfx/yong_ledger_write_03.ogg", "res://audio/sfx/yong_ledger_write_04.ogg", "res://audio/sfx/yong_ledger_write_05.ogg"],
+ "bar": 0,
+ "leave": 0.0,
+ "shots": [
+  {"id": "notebook", "seconds": 10.0, "art": ["notebook/two_hands", "notebook/page", "notebook/pen_hand"]}
+ ],
+ "captions": [
+ ]
+}

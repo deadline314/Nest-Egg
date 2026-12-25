@@ -11,7 +11,7 @@ const MAX_TIME := 60.0
 ## 預估播放秒數的讀速：一句台詞 = SAY_BASE + SAY_PER_CHAR × 字數（玩家一般的閱讀與點擊速度）。場景可以用 budget 宣告預算（秒），超過就是問題。
 const SAY_BASE := 1.0
 const SAY_PER_CHAR := 0.08
-const FX_KINDS: PackedStringArray = ["shake", "flash", "lightning", "noise", "tint", "rain", "vignette", "lights"]
+const FX_KINDS: PackedStringArray = ["shake", "flash", "lightning", "noise", "tint", "rain", "vignette", "lights", "drip"]
 const STYLES: PackedStringArray = ["normal", "whisper", "shout", "noise"]
 const SUPPORTED_POSES: PackedStringArray = ["sit", "lean", "squat", "stoop", "crouch", "kneel", "dead", "lie", "lie_pillow", "lie_hurt", "slump", "carried", "half_squat", "low_kneel", "kneel_both"]
 ## 戰鬥用的姿勢：過場不用（NE-503）。凜的 crouch 是持槍單膝跪；過場要撿東西用 stoop、蹲下用 squat。
@@ -49,6 +49,7 @@ const STEP_FIELDS: Dictionary = {
 	"branch": ["steps"],
 	"part": ["done", "steps"],
 	"play": ["game"],
+	"film": ["id"],
 	"press": ["text"],
 }
 ## 畫面（舞台座標）的大小與中心；鏡頭預設在中心、縮放 1。
@@ -336,8 +337,10 @@ static func _check_prop(where: String, stage: StringName, id: Variant, state: Va
 
 
 ## 預估一份動畫場景的播放秒數（不含玩家額外停留）：台詞依字數、等待／淡出／特效／標題依各自的時間，會等待的移動與鏡頭依其時間。
+## 中間交給玩家操作（play）的場景，算的是連續只能看的最長一段。
 static func estimate_seconds(scene: Dictionary) -> float:
 	var total := 0.0
+	var longest := 0.0
 	var steps: Variant = scene.get("steps", [])
 	if typeof(steps) != TYPE_ARRAY:
 		return total
@@ -355,6 +358,11 @@ static func estimate_seconds(scene: Dictionary) -> float:
 				total += float(step.get("time", 2.2)) + 0.05 * float(chars)
 			"title":
 				total += float(step.get("time", 2.5)) + 0.8
+			"play":   # 輪到玩家操作，後面重新算起
+				longest = maxf(longest, total)
+				total = 0.0
+			"film":
+				total += Film.seconds_of(str(step.get("id", "")))
 			"wait", "fade", "fx":
 				total += float(step.get("time", 0.5))
 			"scene":
@@ -373,7 +381,7 @@ static func estimate_seconds(scene: Dictionary) -> float:
 			"move", "camera":
 				if bool(step.get("wait", false)):
 					total += float(step.get("time", 1.0))
-	return total
+	return maxf(longest, total)
 
 
 static func _check_say(where: String, step: Dictionary, speakers: Dictionary) -> PackedStringArray:
@@ -738,12 +746,18 @@ static func _check_step(where: String, kind: String, step: Dictionary, defined: 
 		"fx":
 			if not FX_KINDS.has(str(step.get("kind", ""))):
 				problems.append("%s 的特效「%s」不存在" % [where, step.get("kind", "")])
+			for key: String in ["sound", "near"]:
+				if step.has(key) and not Sfx.has_sound(StringName(str(step[key]))):
+					problems.append("%s 的音效「%s」未定義" % [where, step[key]])
 		"sfx":
 			if not Sfx.has_sound(StringName(str(step.get("id", "")))):
 				problems.append("%s 的音效「%s」未定義" % [where, step.get("id", "")])
 		"transition":
 			if Transition.kind_from_name(str(step.get("kind", ""))) < 0:
 				problems.append("%s 的轉場「%s」不存在" % [where, step.get("kind", "")])
+		"film":
+			if Film.read(str(step.get("id", ""))).is_empty():
+				problems.append("%s 的動畫「%s」不存在" % [where, step.get("id", "")])
 		"play":
 			if not defined.has(str(step.get("id", ""))):
 				problems.append("%s 引用了尚未出現的角色「%s」" % [where, step.get("id", "")])

@@ -866,7 +866,7 @@ func can_replay(id: StringName) -> bool:
 	if not _completed.has(id):
 		return false
 	var steps: Variant = scene.get("steps", [])
-	return steps is Array and (steps as Array).any(func(step: Variant) -> bool: return step is Dictionary and str((step as Dictionary).get("do", "")) == "scene")
+	return steps is Array and (steps as Array).any(func(step: Variant) -> bool: return step is Dictionary and str((step as Dictionary).get("do", "")) in ["scene", "film"])
 
 
 ## 圖鑑可以列出的回看項目：劇本給了 title（圖鑑上的名稱）、而且本輪看過的過場。

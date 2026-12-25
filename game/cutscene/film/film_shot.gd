@@ -4,7 +4,7 @@ extends Node2D
 ## 加一個鏡頭：繼承這個類別，寫 _build() 放圖層、_show(t) 擺好第 t 秒的樣子，再排進影片的 SHOTS。
 
 const FRAME := Vector2(1920.0, 1080.0)
-const ART := "res://art/film/opening/"
+const ART := "res://art/film/%s.webp"   ## 圖的名字是「哪一支/哪一張」
 const PLATE := preload("res://game/cutscene/film/film_plate.gdshader")
 const RAIN_TILT := -0.08
 ## 凜的鞋底最亮只到定格的七成。
@@ -34,18 +34,22 @@ func _show(_t: float) -> void:
 	pass
 
 
+static func load_art(file: String) -> Texture2D:
+	var path := ART % file
+	if ResourceLoader.exists(path):
+		return load(path)
+	push_error("[Film] 找不到圖片 %s，這一層不畫" % path)
+	return null
+
+
 ## 一張圖。origin 是這張圖左上角在原稿裡的位置，pivot 是轉動中心（原稿座標）。
-func plate(parent: Node, picture: String, origin := Vector2.ZERO, pivot := Vector2.ZERO) -> Sprite2D:
+func plate(parent: Node, file: String, origin := Vector2.ZERO, pivot := Vector2.ZERO) -> Sprite2D:
 	var sprite := Sprite2D.new()
 	sprite.centered = false
 	sprite.offset = origin - pivot
 	sprite.position = pivot
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	var path := ART + picture + ".webp"
-	if ResourceLoader.exists(path):
-		sprite.texture = load(path)
-	else:
-		push_error("[Film] 找不到圖片 %s，這一層不畫" % path)
+	sprite.texture = load_art(file)
 	var look := ShaderMaterial.new()
 	look.shader = PLATE
 	sprite.material = look
@@ -83,6 +87,46 @@ func lamp(parent: Node, at: Vector2, radius: Vector2, color: Color) -> Sprite2D:
 	return sprite
 
 
+## 手電筒的光：從 at 往 angle 照出去，中間亮、兩邊和遠處慢慢沒有。畫在 glowing_sketch() 的層上。
+static func beam(canvas: CanvasItem, at: Vector2, angle: float, reach: float, spread: float, color: Color) -> void:
+	_soft_fan(canvas, at, angle - spread * 1.6, angle + spread * 1.6, reach, color, true)
+
+
+## 一團柔光：中間亮，往外慢慢沒有。
+static func glow(canvas: CanvasItem, at: Vector2, radius: float, color: Color) -> void:
+	_soft_fan(canvas, at, 0.0, TAU, radius, color, false)
+
+
+static func _soft_fan(canvas: CanvasItem, at: Vector2, from: float, to: float, reach: float, color: Color, soft_sides: bool) -> void:
+	const SLICES := 24
+	const RINGS := [0.0, 0.05, 0.14, 0.28, 0.48, 0.72, 1.0]
+	var points := PackedVector2Array()
+	var colors := PackedColorArray()
+	var indices := PackedInt32Array()
+	for slice in SLICES + 1:
+		var across := float(slice) / SLICES
+		var side := pow(sin(across * PI), 2.0) if soft_sides else 1.0
+		for ring: float in RINGS:
+			points.append(at + Vector2.from_angle(lerpf(from, to, across)) * reach * ring)
+			colors.append(Color(color, color.a * side * pow(1.0 - ring, 1.8)))
+	for slice in SLICES:
+		for ring in RINGS.size() - 1:
+			var corner := slice * RINGS.size() + ring
+			var next := corner + RINGS.size()
+			indices.append_array([corner, corner + 1, next + 1, corner, next + 1, next])
+	RenderingServer.canvas_item_add_triangle_array(canvas.get_canvas_item(), indices, points, colors)
+
+
+## 會發光的自畫層：顏色用加的。
+func glowing_sketch(parent: Node, painter: Callable) -> Node2D:
+	var canvas := sketch(parent, painter)
+	var look := CanvasItemMaterial.new()
+	look.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	look.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	canvas.material = look
+	return canvas
+
+
 ## 自己畫線的一層。painter(canvas, t)。
 func sketch(parent: Node, painter: Callable) -> Node2D:
 	var canvas := Node2D.new()
@@ -100,20 +144,78 @@ static func ease_between(from: float, to: float, value: float) -> float:
 	return smoothstep(from, to, value)
 
 
-## 側面看的雨：count 滴，near 越大越靠近鏡頭（長、快、亮）。
-static func rain(canvas: CanvasItem, t: float, count: int, near: float, color: Color, salt := 0) -> void:
-	var points := PackedVector2Array()
-	var colors := PackedColorArray()
+## 側面看的雨：count 滴，near 越大越靠近鏡頭（長、快、粗、亮）。兩端淡掉才像拖影，不像畫上去的短線。
+## lights：[[位置, 半徑, 顏色]…]，雨落進光裡會被照亮。lean：雨往哪邊斜，鏡頭跟著人跑的時候斜得多。
+static func rain(canvas: CanvasItem, t: float, count: int, near: float, color: Color, salt := 0, lights: Array = [], lean := RAIN_TILT) -> void:
+	var tilt := lean - 0.03 * sin(t * 0.45) - 0.015 * sin(t * 1.1 + 2.0)   # 陣風
+	for bucket in 2:                      # 同一層裡也有粗有細
+		var points := PackedVector2Array()
+		var colors := PackedColorArray()
+		for i in range(bucket, count, 2):
+			var speed := lerpf(1500.0, 2300.0, pick(i, salt + 1)) * (0.8 + near * 0.5)
+			var length := lerpf(34.0, 92.0, pick(i, salt + 2)) * (0.55 + near * 1.1)
+			var turn := t * speed / (FRAME.y + 300.0) + pick(i, salt + 3)
+			var y := fposmod(turn, 1.0) * (FRAME.y + 300.0) - 150.0
+			var x := pick(i + int(floorf(turn)) * 977, salt + 4) * (FRAME.x + 240.0 + absf(tilt) * FRAME.y) - 60.0 + y * tilt - maxf(tilt, 0.0) * FRAME.y
+			var sheet := 0.62 + 0.38 * sin(x * 0.0042 + t * 1.6 + salt)        # 雨一陣一陣，有密有疏
+			var shine := Color(color, color.a * lerpf(0.3, 1.0, pick(i, salt + 5)) * sheet)
+			for light: Array in lights:
+				var close := 1.0 - minf(Vector2(x, y).distance_to(light[0]) / float(light[1]), 1.0)
+				shine = shine.lerp(Color(light[2], maxf(shine.a, 0.75)), close * close)
+			var head := Vector2(x + length * tilt, y + length)
+			var middle := Vector2(x, y).lerp(head, 0.7)
+			var none := Color(shine, 0.0)
+			points.append_array([Vector2(x, y), middle, middle, head])
+			colors.append_array([none, shine, shine, none])
+		_smooth_lines(canvas, points, colors, (0.9 + near * 1.6) * (1.0 + bucket * 0.55))
+
+
+## 顏色從一端漸層到另一端的線段；draw_multiline_colors 一段只有一個顏色，所以拼成細長的三角形一次畫完。
+static func _smooth_lines(canvas: CanvasItem, points: PackedVector2Array, colors: PackedColorArray, width: float) -> void:
+	var corners := PackedVector2Array()
+	var shades := PackedColorArray()
+	var order := PackedInt32Array()
+	for i in range(0, points.size(), 2):
+		var side := (points[i + 1] - points[i]).orthogonal().normalized() * width * 0.5
+		var first := corners.size()
+		corners.append_array([points[i] - side, points[i] + side, points[i + 1] + side, points[i + 1] - side])
+		shades.append_array([colors[i], colors[i], colors[i + 1], colors[i + 1]])
+		order.append_array([first, first + 1, first + 2, first, first + 2, first + 3])
+	if not order.is_empty():
+		RenderingServer.canvas_item_add_triangle_array(canvas.get_canvas_item(), order, corners, shades)
+
+
+## 離鏡頭很近、失焦的幾滴：又寬又淡，一閃就過。
+static func near_drops(canvas: CanvasItem, t: float, count: int, color: Color, salt := 70) -> void:
 	for i in count:
-		var speed := lerpf(1500.0, 2300.0, pick(i, salt + 1)) * (0.8 + near * 0.5)
-		var length := lerpf(26.0, 60.0, pick(i, salt + 2)) * (0.6 + near)
-		var round_trip := (FRAME.y + 300.0) / speed
-		var turn := t / round_trip + pick(i, salt + 3)
-		var y := fposmod(turn, 1.0) * (FRAME.y + 300.0) - 150.0
-		var x := pick(i + int(floorf(turn)) * 977, salt + 4) * (FRAME.x + 240.0) - 60.0 + y * RAIN_TILT
-		points.append_array([Vector2(x, y), Vector2(x + length * RAIN_TILT, y + length)])
-		colors.append(Color(color, color.a * lerpf(0.35, 1.0, pick(i, salt + 5))))
-	canvas.draw_multiline_colors(points, colors, 1.4 + near * 1.0, true)
+		var turn := t * lerpf(1.5, 2.1, pick(i, salt)) + pick(i, salt + 1)
+		var y := fposmod(turn, 1.0) * (FRAME.y + 700.0) - 500.0
+		var x := pick(i + int(floorf(turn)) * 331, salt + 2) * FRAME.x
+		var way := Vector2(RAIN_TILT, 1.0) * lerpf(240.0, 420.0, pick(i, salt + 3))
+		for ply in 3:
+			var points := PackedVector2Array([Vector2(x, y), Vector2(x, y) + way * 0.6, Vector2(x, y) + way * 0.6, Vector2(x, y) + way])
+			var full := Color(color, color.a * 0.17)
+			_smooth_lines(canvas, points, PackedColorArray([Color(full, 0.0), full, full, Color(full, 0.0)]), 2.5 + ply * 4.5)
+
+
+## 雨打在東西上濺開：surface 是那條邊（傘面、肩膀、石板），rate 是每秒幾滴。每一滴彈起三顆小水珠。
+static func splashes(canvas: CanvasItem, t: float, surface: PackedVector2Array, rate: float, color: Color, high := 16.0, salt := 110) -> void:
+	if surface.size() < 2:
+		return
+	const LIFE := 0.24
+	var first := int(floorf((t - LIFE) * rate))
+	for n in range(first, int(floorf(t * rate)) + 1):
+		var age := (t - (n + pick(n, salt)) / rate) / LIFE
+		if age <= 0.0 or age >= 1.0:
+			continue
+		var along := pick(n, salt + 1) * (surface.size() - 1)
+		var index := mini(int(along), surface.size() - 2)
+		var at := surface[index].lerp(surface[index + 1], along - index)
+		var fade := (1.0 - age) * color.a
+		for drop in 3:
+			var throw := Vector2(lerpf(-1.0, 1.0, pick(n * 3 + drop, salt + 2)), -lerpf(0.5, 1.3, pick(n * 3 + drop, salt + 3))) * high
+			var where := at + throw * age * 1.6 + Vector2(0.0, high * 1.7 * age * age)
+			canvas.draw_circle(where, lerpf(1.25, 0.5, age), Color(color, fade * 0.8), true, -1.0, true)
 
 
 ## 水面上一圈一圈往外擴的波紋。age 是 0～1；flat 是壓扁多少。
@@ -133,7 +235,11 @@ static func rain_rings(canvas: CanvasItem, t: float, area: Rect2, count: int, co
 		var seed_at := i + int(floorf(turn)) * 613
 		var down := pick(seed_at, salt + 2)
 		var at := area.position + Vector2(pick(seed_at, salt + 3), down * down) * area.size
-		ring(canvas, at, lerpf(9.0, 34.0, down), fposmod(turn, 1.0), color, 0.18, 1.6)
+		var age := fposmod(turn, 1.0)
+		ring(canvas, at, lerpf(9.0, 34.0, down), age, color, 0.18, 1.6)
+		if age < 0.3:       # 打進水裡那一下彈起一小柱水
+			var high := lerpf(4.0, 17.0, down) * sin(PI * age / 0.3)
+			canvas.draw_line(at, at - Vector2(0.0, high), Color(color, color.a * 1.2 * (1.0 - age / 0.3)), lerpf(1.0, 2.2, down), true)
 
 
 ## 鞋底接觸不良：亮著、抖兩下、暗掉一下又回來。0～1。

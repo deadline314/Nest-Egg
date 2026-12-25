@@ -6,12 +6,11 @@ var _jacket: Sprite2D
 
 
 func _build() -> void:
-	seconds = 1.9
 	fade_in = false
 	_picture = Node2D.new()
 	add_child(_picture)
-	_jacket = plate(_picture, "s6_pocket")
-	plate(_picture, "s6_pocket_lip")
+	_jacket = plate(_picture, "opening/s6_pocket")
+	plate(_picture, "opening/s6_pocket_lip")
 	sketch(self, func(canvas: Node2D, t: float) -> void: rain(canvas, t, 90, 0.7, Color(0.66, 0.78, 0.92, 0.32), 40))
 
 

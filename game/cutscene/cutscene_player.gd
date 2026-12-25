@@ -74,6 +74,15 @@ var _bolt_rng := RandomNumberGenerator.new()
 var _thunder_left := -1.0
 var _thunder_db := 0.0
 var _thunder_pitch := 1.0
+## 滴水（NE-685）：跨舞台一直滴，直到劇本叫它停。_drip_wait 是離下一滴還有幾秒、_drip_land 是這一滴還有幾秒落地（-1＝沒有）。
+const DRIP_GAP := Vector2(0.75, 1.55)
+var _drip_sound: StringName = &""
+var _drip_near: StringName = &""  ## 這一滴也落在畫面上的水窪裡時，再疊上這個很近的聲音
+var _drip_db := 0.0
+var _drip_wait := -1.0
+var _drip_land := -1.0
+var _drip_seen := false
+var _drip_rng := RandomNumberGenerator.new()
 var _noise: ColorRect
 var _center_text: Label
 var _center_sub: Label
@@ -127,7 +136,7 @@ func _init() -> void:
 		"prop_release": _do_prop_release, "prop_visible": _do_prop_visible,
 		"part_layer": _do_part_layer,
 		"world_action": _do_world_action,
-		"play": _do_play, "press": _do_press, "part": _do_part, "part_done": _do_part_done,
+		"play": _do_play, "film": _do_film, "press": _do_press, "part": _do_part, "part_done": _do_part_done,
 	}
 
 
@@ -181,6 +190,8 @@ func play(id: StringName, scene: Dictionary) -> void:
 		push_warning("[Cutscene] 播放器已在播放或不在場景樹中：%s" % id)
 		return
 	_shoot_press.sync()
+	_drip_wait = -1.0
+	_drip_land = -1.0
 	scene_id = id
 	var raw: Variant = scene.get("steps", [])
 	_steps = raw.duplicate(true) if typeof(raw) == TYPE_ARRAY else []
@@ -601,6 +612,23 @@ func _process(delta: float) -> void:
 		_thunder_left -= delta * speed
 		if _thunder_left < 0.0:
 			_play_thunder()
+	_step_drip(delta * speed)
+
+
+## 一滴落地的那一刻才出聲；停了以後，已經落下的那一滴還是會落完。
+func _step_drip(delta: float) -> void:
+	if _drip_land >= 0.0:
+		_drip_land -= delta
+		if _drip_land < 0.0 and not skipping:
+			Sfx.play(_drip_sound, _drip_db)
+			if _drip_seen and _drip_near != &"":
+				Sfx.play(_drip_near)
+	if _drip_wait >= 0.0:
+		_drip_wait -= delta
+		if _drip_wait < 0.0:
+			_drip_wait = _drip_rng.randf_range(DRIP_GAP.x, DRIP_GAP.y)
+			_drip_land = _stage.drip() if is_instance_valid(_stage) else 0.0
+			_drip_seen = _drip_land > 0.0
 
 
 func _new_tween() -> Tween:
@@ -1345,6 +1373,16 @@ func _do_fx(step: Dictionary) -> void:
 						layer.visible = on
 		"vignette":
 			pass
+		# 開始滴水、換音量（離得多近），或停下來（on: false）
+		"drip":
+			if bool(step.get("on", true)):
+				_drip_sound = StringName(str(step.get("sound", _drip_sound)))
+				_drip_near = StringName(str(step.get("near", _drip_near)))
+				_drip_db = float(step.get("volume", _drip_db))
+				if _drip_wait < 0.0:
+					_drip_wait = 0.0
+			else:
+				_drip_wait = -1.0
 		# 舞台燈光換狀態（舞台檔的 light_states，NE-508）
 		"lights":
 			if _stage == null or not _stage.set_light_state(str(step.get("state", "")), time):
@@ -1674,6 +1712,11 @@ func _replaying() -> bool:
 	return Story.is_replay_player(self)
 
 
+## 人走動時，滴水聽起來有多近。
+func set_drip_volume(db: float) -> void:
+	_drip_db = db
+
+
 ## 交給玩家操作的一段（CutscenePlayable）；略過、中斷時一起收掉。
 func _do_play(step: Dictionary) -> void:
 	var game := CutscenePlayable.open(self, step)
@@ -1691,6 +1734,51 @@ func _do_play(step: Dictionary) -> void:
 		game.close()
 		game.queue_free()
 	_playable = null
+
+
+const FILM_DRIFT := 0.12          ## 聲音和畫面差超過這麼多秒，聲音就跳到畫面的位置
+
+
+## 播一支畫好的動畫（ST-89）。略過、重看、遮住關卡都用過場原本的；字幕畫在動畫裡。沒有聲音檔就照時間播。
+func _do_film(step: Dictionary) -> void:
+	var film := Film.open(str(step.get("id", "")))
+	if film == null:
+		return
+	film.scale = Vector2.ONE * (SCREEN.x / FilmShot.FRAME.x)
+	film.position = (_root.size - SCREEN) * 0.5
+	_root.add_child(film)
+	_root.move_child(film, _stage_holder.get_index() + 1)
+	_stage_holder.hide()   # 舞台上的人各有圖層，不藏起來會疊在動畫前面
+	_fade.color.a = 0.0
+	_initial_cover_pending = false
+	if film.bar > 0.0 and _framing_token != 0:
+		Story.framing.release(_framing_token)   # 動畫有自己的黑邊，不再蓋一層
+		_framing_token = 0
+	var sound := AudioStreamPlayer.new()
+	sound.bus = &"SFX"
+	if ResourceLoader.exists(film.sound):
+		sound.stream = load(film.sound)
+	add_child(sound)
+	if sound.stream != null and is_equal_approx(speed, 1.0):
+		sound.play()
+	var time := 0.0
+	while _running and not skipping and time < film.length():
+		film.show_at(time)
+		await get_tree().process_frame
+		time += get_process_delta_time() * speed
+		if sound.playing and absf(sound.get_playback_position() - time) > FILM_DRIFT:
+			sound.seek(time)   # 以畫面為準：音效裝置停住時動畫照樣播得完
+	if _running and not skipping and film.leave > 0.0:
+		_show_level()
+		(_root.get_child(0) as CanvasItem).hide()
+		var leave := _new_tween()
+		leave.tween_property(film, "modulate:a", 0.0, film.leave)
+		await _wait_tween(leave)
+	elif _running and not skipping:
+		_fade.color.a = 1.0   # 動畫自己暗下來了，接著暗，後面的舞台不會閃一下
+	sound.queue_free()
+	film.queue_free()
+	_stage_holder.show()
 
 
 var _pressing := false

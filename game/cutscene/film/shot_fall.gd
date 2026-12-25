@@ -5,14 +5,14 @@ const HOLE := Vector2(940.0, 690.0)      ## 井底：每一層都從這裡往外
 const NEAR_FULL := 26.0                  ## 放到這麼大就早就在畫面外，不用再畫
 ## 深度：鏡頭掉到這個深度就穿過去。enter：放到多大才從黑暗裡浮出來（0＝一開始就在）。
 const LAYERS := [
-	{"art": "s1_deep", "depth": 4.7, "base": 0.515, "enter": []},
-	{"art": "s1_water", "depth": 5.0, "base": 0.168, "enter": [2.6, 4.2]},
-	{"art": "s1_well", "depth": 3.5, "base": 1.0, "enter": []},
-	{"art": "s1_pipe", "depth": 2.4, "base": 1.0, "enter": []},
-	{"art": "s1_pipes", "depth": 2.9, "base": 0.7, "enter": [1.5, 2.2]},
-	{"art": "s1_tower", "depth": 1.55, "base": 1.0, "enter": []},
-	{"art": "s1_cloud", "depth": 0.95, "base": 1.04, "enter": []},
-	{"art": "s1_cloud", "depth": 0.34, "base": 1.3, "enter": [], "flip": true},
+	{"art": "opening/s1_deep", "depth": 4.7, "base": 0.515, "enter": []},
+	{"art": "opening/s1_water", "depth": 5.0, "base": 0.168, "enter": [2.6, 4.2]},
+	{"art": "opening/s1_well", "depth": 3.5, "base": 1.0, "enter": []},
+	{"art": "opening/s1_pipe", "depth": 2.4, "base": 1.0, "enter": []},
+	{"art": "opening/s1_pipes", "depth": 2.9, "base": 0.7, "enter": [1.5, 2.2]},
+	{"art": "opening/s1_tower", "depth": 1.55, "base": 1.0, "enter": []},
+	{"art": "opening/s1_cloud", "depth": 0.95, "base": 1.04, "enter": []},
+	{"art": "opening/s1_cloud", "depth": 0.34, "base": 1.3, "enter": [], "flip": true},
 ]
 const FALL := [[0.0, 0.0], [2.6, 0.2], [4.6, 0.75], [7.4, 2.1], [9.6, 3.45], [11.0, 4.3], [12.0, 4.72]]   ## [秒, 掉到多深]
 const DAY := Color(1.0, 1.0, 1.0)
@@ -25,7 +25,7 @@ var _white: ColorRect
 
 
 func _build() -> void:
-	seconds = 12.0
+	fade_in = false
 	_root = Node2D.new()
 	_root.position = HOLE
 	add_child(_root)
@@ -33,10 +33,10 @@ func _build() -> void:
 		var sprite := plate(_root, layer["art"])
 		if sprite.texture != null and sprite.texture.get_size() != FRAME:
 			sprite.offset = (FRAME - sprite.texture.get_size()) * 0.5
-		sprite.offset -= HOLE if layer["base"] == 1.0 or layer["art"] == "s1_cloud" else FRAME * 0.5
+		sprite.offset -= HOLE if layer["base"] == 1.0 or layer["art"] == "opening/s1_cloud" else FRAME * 0.5
 		sprite.position = Vector2.ZERO
 		tune(sprite, {"blur_centre": -sprite.offset / FRAME})
-		if layer["art"] == "s1_water":
+		if layer["art"] == "opening/s1_water":
 			tune(sprite, {"water": Vector2(-2.0, -1.0), "water_sides": Vector2(500.0, 1370.0), "steam": Vector4(395.0, 760.0, 130.0, 90.0)})
 		_sprites.append(sprite)
 	sketch(self, _paint_rain)

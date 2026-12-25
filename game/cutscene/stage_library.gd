@@ -481,6 +481,14 @@ class Stage:
 			_light_tween.tween_property(node, "modulate:a", float(layers[id]), span)
 		return true
 
+	## 舞台上的滴水落一滴（NE-685）；回傳幾秒後碰到水面，沒有滴水的舞台是 0。
+	func drip() -> float:
+		for group: Node2D in [back, actors, front]:
+			for layer: Node in group.get_children():
+				if layer is StageLayers._Drip and (layer as StageLayers._Drip).visible:
+					return (layer as StageLayers._Drip).drop()
+		return 0.0
+
 	func _set_ambient(color: Color) -> void:
 		_ambient_color = color
 		_ambient.color = color

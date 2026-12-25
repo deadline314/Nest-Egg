@@ -9,6 +9,9 @@ const LAMP := Vector2(276.0, 455.0)
 const STALL := Vector4(262.0, 560.0, 130.0, 190.0)
 const EATERS := [[Vector4(210, 700, 90, 90), 0.0], [Vector4(355, 600, 60, 60), 1.3], [Vector4(425, 690, 95, 80), 2.6], [Vector4(570, 615, 70, 70), 3.9], [Vector4(615, 700, 90, 90), 5.0]]
 const DRIPS := [Vector2(172, 463), Vector2(220, 460), Vector2(296, 430), Vector2(366, 413), Vector2(403, 418), Vector2(700, 268), Vector2(799, 242), Vector2(862, 233), Vector2(921, 222)]
+const UMBRELLA_TOP := [Vector2(172, 458), Vector2(247, 273), Vector2(437, 128), Vector2(667, 63), Vector2(807, 128), Vector2(917, 218)]   ## 雨打在傘面上的那條邊
+const STALL_ROOF := [Vector2(75, 366), Vector2(400, 372), Vector2(720, 392)]
+const WARM := Color(1.0, 0.74, 0.44)
 const FALLING := 1500.0
 const COLD := Color(0.55, 0.70, 0.86)
 
@@ -23,10 +26,9 @@ var _spill: Sprite2D
 
 
 func _build() -> void:
-	seconds = 14.0
 	_camera = Node2D.new()
 	add_child(_camera)
-	_street = plate(_camera, "s4_bg")
+	_street = plate(_camera, "opening/s4_bg")
 	tune(_street, {"water": Vector2(880, 985), "steam": STALL, "nudge_count": EATERS.size(), "nudge_at": EATERS.map(func(eater: Array) -> Vector4: return eater[0])})
 	_bulb = lamp(_camera, LAMP, Vector2(360, 300), Color(1.0, 0.58, 0.24, 0.3))
 	sketch(_camera, _paint_far)
@@ -85,12 +87,14 @@ func _show(t: float) -> void:
 	var aim := Vector2(lerpf(900.0, 1020.0, push), lerpf(545.0, 585.0, push))
 	_camera.position = FRAME * 0.5 - aim * zoom
 	_camera.position = _camera.position.clamp(FRAME - FRAME * zoom, Vector2.ZERO)
-	var nods: Array = EATERS.map(func(eater: Array) -> Vector2: return Vector2(1.5 * sin(t * 0.9 + eater[1]), 4.0 * maxf(0.0, sin(t * 1.25 + eater[1] * 2.0))))
+	var x := walker_x(t)
+	var near_stall := smoothstep(620.0, 250.0, absf(x - 430.0))
+	# 他走過麵攤的時候，吃麵的人都停下筷子，過去了才接著吃。
+	var busy := 1.0 - near_stall
+	var nods: Array = EATERS.map(func(eater: Array) -> Vector2: return busy * Vector2(1.5 * sin(t * 0.9 + eater[1]), 5.0 * maxf(0.0, sin(t * 1.25 + eater[1] * 2.0))))
 	tune(_street, {"clock": t, "nudge_by": nods})
 	var flicker := 1.0 + 0.06 * sin(t * 11.0) * sin(t * 3.1) - 0.25 * smoothstep(0.985, 1.0, sin(t * 1.7 + 0.6))
 	_bulb.modulate.a = 0.06 * flicker
-	var x := walker_x(t)
-	var near_stall := smoothstep(620.0, 250.0, absf(x - 430.0))
 	for rig: Node2D in [_man, _mirror]:
 		rig.pose(steps_at(t), t, near_stall)
 	_man.position = Vector2(x, WATER)
@@ -107,13 +111,19 @@ func _show(t: float) -> void:
 
 func _paint_far(canvas: Node2D, t: float) -> void:
 	rain_rings(canvas, t, Rect2(-40, 905, 2000, 160), 40, Color(COLD, 0.5))
-	rain(canvas, t, 230, 0.0, Color(0.55, 0.68, 0.82, 0.34))
+	rain(canvas, t, 260, 0.0, Color(0.55, 0.68, 0.82, 0.30), 0, [[LAMP, 230.0, WARM], [Vector2(1130, 420), 330.0, Color(0.66, 0.86, 1.0)]])
+	splashes(canvas, t, PackedVector2Array(STALL_ROOF), 46.0, Color(COLD, 0.55), 11.0)
 
 
 func _paint_near(canvas: Node2D, t: float) -> void:
 	_paint_wake(canvas, t)
 	_paint_drips(canvas, t)
-	rain(canvas, t, 110, 0.75, Color(0.68, 0.80, 0.94, 0.36), 20)
+	var top := PackedVector2Array()
+	for spot: Vector2 in UMBRELLA_TOP:
+		top.append(_man.position + _man.place(&"umbrella", spot))
+	splashes(canvas, t, top, 58.0, Color(0.80, 0.90, 1.0, 0.75), 15.0, 130)
+	rain(canvas, t, 120, 0.7, Color(0.68, 0.80, 0.94, 0.32), 20, [[LAMP, 260.0, WARM], [_lantern.position, 170.0, WARM]])
+	near_drops(canvas, t, 5, Color(0.72, 0.82, 0.94, 0.16))
 
 
 ## 每踩下一步，在腳落水的地方留一組往外擴的波紋；身體推開的水留在後面。
@@ -124,7 +134,7 @@ func _paint_wake(canvas: Node2D, t: float) -> void:
 		if step < 0:
 			break
 		var landed := _time_of(float(step))
-		var at := Vector2(walker_x(landed) + RIG.STRIDE * 0.5 - 8.0, WATER + (3.0 if step % 2 == 0 else -3.0))
+		var at := Vector2(walker_x(landed) + (RIG.foot_at(0.0)[0].x - RIG.FEET.x) * RIG.SIZE, WATER + (3.0 if step % 2 == 0 else -3.0))
 		for loop in 3:
 			ring(canvas, at, 150.0, (t - landed - loop * 0.22) / 2.4, Color(COLD, 0.42 - loop * 0.11), 0.15, 2.6)
 		var splash := (t - landed) / 0.42

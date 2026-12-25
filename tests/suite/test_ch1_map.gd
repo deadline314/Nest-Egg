@@ -16,6 +16,7 @@ const NEW_KIND_GAP := 12.0
 ## 玩家走過去和人說話才開始的舞台談話（屋頂的鷺、復原館與麵攤的阿梨，ST-9）不算在內，但一樣要通過構圖檢查。
 const MAX_CUTSCENES := 4
 ## ch1_c14_home：CUTSCENE_PLAN.md CH1-3 上限 80 秒；NE-500 補上地下室門與本子的結尾後預估約 63 秒，預算 70 秒（廚房那一段本身約 50 秒）；ST-82 台詞把話講完整，放寬到 72 秒。
+## NE-685 中間交給玩家走三段，秒數改量「連續只能看」最長的那一段（約 48 秒），上限不變。
 const CUTSCENE_BUDGETS := {"ch1_o_counter": 40.0, "ch1_b_street_in": 20.0, "ch1_c09_wake": 45.0, "ch1_c14_home": 72.0}
 ## 同一區域相鄰兩個氣泡觸發點至少相隔這麼多格（約兩個螢幕寬），不讓地圖對話一個接一個。
 const MIN_BUBBLE_GAP := 18
@@ -1226,7 +1227,9 @@ func _play_choosing(id: StringName, choices: Array) -> bool:
 func _test_scenes_play_through() -> void:
 	var previous_auto := Story.auto_skip
 	var previous_scale := Engine.time_scale
+	var by_itself := CutscenePlayable.autopilot
 	Story.auto_skip = false
+	CutscenePlayable.autopilot = true   # 交給玩家走的段落（NE-685）自己走完
 	Engine.time_scale = 40.0
 	for id: String in Story.scene_ids():
 		if not id.begins_with("ch1_") or str(Story._scenes[id].get("mode", "")) != "animated":
@@ -1259,6 +1262,7 @@ func _test_scenes_play_through() -> void:
 		Story._scenes.erase(copy_id)
 		Story.reset_progress()
 	Engine.time_scale = previous_scale
+	CutscenePlayable.autopilot = by_itself
 	Story.auto_skip = previous_auto
 
 

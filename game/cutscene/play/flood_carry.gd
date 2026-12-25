@@ -78,7 +78,6 @@ var _splash_in := 0.0
 var _drift: Array[Node2D] = []
 var _hud: Control
 var _digits: Label
-var _objective: Label
 var _prompt: Label
 var _shown_second := -1
 var _shown_prompt := ""
@@ -444,27 +443,14 @@ func _talk(delta: float) -> void:
 func _build_hud() -> void:
 	_hud = Control.new()
 	_hud_leaves = not step.has("sub")
-	_hud.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var safe := Story.framing.safe_rect()
-	_objective = UiKit.heading(str(step["text"]))
-	var backing := PanelContainer.new()   # 字會壓在亮窗上，墊和生命線一樣的暗底
-	backing.add_theme_stylebox_override(&"panel", UiStyle.shade_box())
-	backing.position = safe.position + Vector2(10.0, 7.0)
-	_hud.add_child(backing)
-	var lines := VBoxContainer.new()
-	lines.add_theme_constant_override(&"separation", 1)
-	backing.add_child(lines)
-	lines.add_child(_objective)
+	var lines := add_objective(_hud, str(step["text"]))   # 字會壓在亮窗上
 	var limit := HBoxContainer.new()
 	limit.add_theme_constant_override(&"separation", 6)
 	limit.add_child(UiKit.label(str(step["title"]), UiKit.FS_BODY, UiStyle.color(&"muted")))
 	_digits = UiKit.styled("", &"numeral", UiStyle.color(&"accent"))
 	limit.add_child(_digits)
 	lines.add_child(limit)
-	_prompt = UiKit.heading("")
-	KeyLegend.attach_key(_prompt, &"interact")
-	_hud.add_child(_prompt)
+	_prompt = add_prompt(_hud)
 	host.add_hud(_hud)
 	_refresh_hud()
 
@@ -482,8 +468,6 @@ func _refresh_hud() -> void:
 		wanted = str(step["prompt"])
 	if wanted != _shown_prompt:
 		_shown_prompt = wanted
-		_prompt.text = "" if wanted.is_empty() else InputBindings.format("{interact} " + wanted)
-		_prompt.reset_size()
+		write_prompt(_prompt, wanted)
 	if not wanted.is_empty():
-		var head := host.to_screen(_actor.position + Vector2(0.0, -70.0 * _unit))
-		_prompt.position = Vector2(head.x - _prompt.size.x * 0.5, maxf(Story.framing.safe_rect().position.y + 34.0, head.y - 8.0))
+		hold_prompt_over(_prompt, _actor.position, 70.0 * _unit)

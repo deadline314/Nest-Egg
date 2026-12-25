@@ -247,6 +247,10 @@
   "ja": "くそ、口の中が金属くさい。",
   "en": "Damn. My whole mouth tastes like metal."
  },
+ "序章　誰付的": {
+  "ja": "序章　誰が払った",
+  "en": "Prologue: Who Paid"
+ },
  "序章　雨裡的燈": {
   "ja": "序章　雨の中の灯",
   "en": "Prologue: The Lamp in the Rain"
@@ -2526,5 +2530,25 @@
  "老K今天收了一批靶和訓練器，放在店後面，有空可以幫他試。": {
   "ja": "老Kが今日、的と訓練機をまとめて引き取った。店の裏に置いてある。時間があれば試してあげよう。",
   "en": "Old K took in some targets and trainers today. They're behind the shop. You can test them when you have time."
+ },
+ "把爐火關掉。": {
+  "ja": "火を止める。",
+  "en": "Turn off the stove."
+ },
+ "關掉爐火": {
+  "ja": "火を止める",
+  "en": "Turn it off"
+ },
+ "回店裡收好回執。": {
+  "ja": "店に戻って、受領証をしまう。",
+  "en": "Go back to the shop and put the receipt away."
+ },
+ "在櫃台收好回執。": {
+  "ja": "カウンターで受領証をしまう。",
+  "en": "Put the receipt away at the counter."
+ },
+ "收好回執": {
+  "ja": "受領証をしまう",
+  "en": "Put the receipt away"
  }
 }

@@ -54,6 +54,8 @@ static func run(s: TestSuite) -> void:
 	monitor.player = player
 	s.runner.add_child(player)
 	s.runner.add_child(monitor)
+	var by_itself := CutscenePlayable.autopilot
+	CutscenePlayable.autopilot = true   # 關火那一段交給玩家走（NE-685），這裡讓它自己走
 	player.play(&"kitchen_choreography_fixture", {"steps": steps})
 	var deadline := Time.get_ticks_msec() + 160000
 	while is_instance_valid(player) and player.steps_run < steps.size() - 1 and Time.get_ticks_msec() < deadline:
@@ -64,6 +66,7 @@ static func run(s: TestSuite) -> void:
 	var stage := player._stage
 	s.check(stage.prop_node("kettle").position.distance_to(rest) < .08, "natural choreography sets the full kettle down on the table")
 	s.check(not stage.prop_held("kettle") and not stage.prop_node("stove_fire").visible, "natural end releases the kettle and leaves the stove out")
+	CutscenePlayable.autopilot = by_itself
 	player.cancel()
 	monitor.queue_free()
 	await s.frames(3)

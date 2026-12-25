@@ -41,8 +41,8 @@
    "level_prop": "basement_door__locked_iron_door",
    "actor_slot": 3,
    "states": {
-    "lit": {
-     "path": "res://art/environment/scene_props/basement_door/basement_door__locked_iron_door.png"
+    "unchained": {
+     "path": "res://art/environment/scene_props/basement_door/basement_door__unchained_iron_door.png"
     },
     "open": {
      "path": "res://art/environment/scene_props/basement_door/basement_door__iron_doorway_open.png"
@@ -152,6 +152,53 @@
    "support": "放在地面上，和關卡同一個位置"
   },
   {
+   "kind": "drip",
+   "id": "basement_drip",
+   "from": [
+    -133.0,
+    96.0
+   ],
+   "to": [
+    -133.0,
+    292.4
+   ],
+   "size": [
+    34.0,
+    4.4
+   ]
+  },
+  {
+   "kind": "sprite",
+   "id": "basement_door_light",
+   "path": "res://art/environment/stages/ch1_dawn_door_light.webp",
+   "pos": [
+    -330.0,
+    262.0
+   ],
+   "scale": 0.23344,
+   "source_width": 1585,
+   "filter": "linear",
+   "additive": true,
+   "visible": false,
+   "actor_slot": 3,
+   "support": "照在地板上的光"
+  },
+  {
+   "kind": "sprite",
+   "id": "opening_receipt",
+   "path": "res://art/items/world/document.png",
+   "pos": [
+    0,
+    0
+   ],
+   "scale": 0.13,
+   "source_width": 96,
+   "filter": "linear",
+   "visible": false,
+   "depth": "front",
+   "support": "手上"
+  },
+  {
    "kind": "sprite",
    "id": "rin_notebook",
    "path": "res://art/environment/scene_props/rin_notebook/rin_notebook__closed.png",
@@ -172,6 +219,35 @@
    "support": "凜手上"
   }
  ],
+ "light_states": {
+  "door_dark": {
+   "lights": [
+    1.0,
+    0.0
+   ],
+   "layers": {
+    "basement_door_light": 0.0
+   }
+  },
+  "door_gap": {
+   "lights": [
+    1.0,
+    0.4
+   ],
+   "layers": {
+    "basement_door_light": 0.5
+   }
+  },
+  "door_spill": {
+   "lights": [
+    1.0,
+    1.7
+   ],
+   "layers": {
+    "basement_door_light": 1.0
+   }
+  }
+ },
  "furniture": [
   {
    "id": "counter_edge",

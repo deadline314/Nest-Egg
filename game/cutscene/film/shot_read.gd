@@ -13,25 +13,24 @@ var _hold: Node2D
 
 
 func _build() -> void:
-	seconds = 3.8
 	fade_in = false
 	fade_out = false
-	_street = plate(self, "s6_bg")
+	_street = plate(self, "opening/s6_bg")
 	_street.scale = Vector2.ONE * 1.35
 	_street.position = Vector2(-620, -60)
 	tune(_street, {"soft": 5.0})
 	_shaft = lamp(self, Vector2(860, 150), Vector2(260, 700), Color(1.0, 0.86, 0.55, 0.2))
-	sketch(self, func(canvas: Node2D, t: float) -> void: rain(canvas, t, 160, 0.2, Color(0.55, 0.68, 0.82, 0.3)))
+	sketch(self, func(canvas: Node2D, t: float) -> void: rain(canvas, t, 200, 0.15, Color(0.55, 0.68, 0.82, 0.26)))
 	_hold = Node2D.new()
 	add_child(_hold)
-	plate(_hold, "s6_slip")
+	plate(_hold, "opening/s6_slip")
 	var words := ReceiptSlip.new()
 	words.words_only = true
 	words.position = PAPER
 	words.rotation = PAPER_TILT
 	words.scale = Vector2.ONE * PAPER_FIT
 	_hold.add_child(words)
-	sketch(self, func(canvas: Node2D, t: float) -> void: rain(canvas, t, 60, 1.0, Color(0.68, 0.80, 0.94, 0.3), 30))
+	sketch(self, func(canvas: Node2D, t: float) -> void: rain(canvas, t, 60, 1.0, Color(0.68, 0.80, 0.94, 0.28), 30))
 
 
 func _show(t: float) -> void:

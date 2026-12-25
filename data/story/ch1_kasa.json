@@ -1612,7 +1612,7 @@
     }
    ],
    "title": "第一章　帶傘了嗎",
-   "gallery_order": 0,
+   "gallery_order": 1,
    "title_ja": "第一章　傘は持ったか",
    "title_en": "Chapter 1: Did You Bring an Umbrella?"
   },
@@ -6931,7 +6931,7 @@
    ],
    "then": "ch1_t_clinic_tray_prompt",
    "title": "第一章　初次建檔",
-   "gallery_order": 1,
+   "gallery_order": 2,
    "title_ja": "第一章　初回登録",
    "title_en": "Chapter 1: First Registration"
   },
@@ -7132,13 +7132,29 @@
      "then": "idle"
     },
     {
+     "do": "play",
+     "game": "walk_to",
+     "id": "rin",
+     "to": 485,
+     "range": [
+      130,
+      540
+     ],
+     "text": "把爐火關掉。",
+     "prompt": "關掉爐火",
+     "ja": "火を止める。",
+     "en": "Turn off the stove.",
+     "prompt_ja": "火を止める",
+     "prompt_en": "Turn it off"
+    },
+    {
      "do": "move",
      "id": "rin",
      "to": [
       485,
       292
      ],
-     "time": 1.7,
+     "time": 0.2,
      "wait": true,
      "then": "idle"
     },
@@ -7603,8 +7619,16 @@
      "mood": "troubled"
     },
     {
+     "do": "fx",
+     "kind": "drip",
+     "sound": "basement_drip",
+     "near": "door_drip",
+     "volume": -5.0,
+     "time": 0
+    },
+    {
      "do": "wait",
-     "time": 1.2
+     "time": 1.6
     },
     {
      "do": "say",
@@ -7649,8 +7673,31 @@
      "id": "k"
     },
     {
-     "do": "wait",
-     "time": 1.2
+     "do": "play",
+     "game": "walk_to",
+     "id": "rin",
+     "to": 40,
+     "range": [
+      40,
+      540
+     ],
+     "text": "回店裡收好回執。",
+     "hear": {
+      "near": -1.0,
+      "far": -5.0,
+      "reach": 420,
+      "x": 40
+     },
+     "ja": "店に戻って、受領証をしまう。",
+     "en": "Go back to the shop and put the receipt away."
+    },
+    {
+     "do": "fx",
+     "kind": "drip",
+     "sound": "basement_drip",
+     "near": "door_drip",
+     "volume": -1.0,
+     "time": 0
     },
     {
      "do": "scene",
@@ -7672,7 +7719,7 @@
      "id": "k",
      "kind": "old_k",
      "pos": [
-      210,
+      -70,
       292
      ],
      "facing": -1,
@@ -7682,13 +7729,19 @@
      "speaker": "old_k"
     },
     {
+     "do": "fx",
+     "kind": "lights",
+     "state": "door_dark",
+     "time": 0
+    },
+    {
      "do": "move",
      "id": "k",
      "to": [
       -160,
       292
      ],
-     "time": 2.9,
+     "time": 1.2,
      "wait": true,
      "pose": "walk",
      "then": "idle"
@@ -7747,7 +7800,13 @@
     {
      "do": "prop",
      "id": "basement_door",
-     "state": "lit"
+     "state": "unchained"
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "door_gap",
+     "time": 0
     },
     {
      "do": "sfx",
@@ -7755,11 +7814,15 @@
      "volume": -14
     },
     {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
      "do": "actor",
      "id": "rin",
      "kind": "rin",
      "pos": [
-      210,
+      330,
       292
      ],
      "facing": -1,
@@ -7770,26 +7833,101 @@
      "pose": "idle"
     },
     {
+     "do": "play",
+     "game": "walk_to",
+     "id": "rin",
+     "to": 62,
+     "range": [
+      -128,
+      330
+     ],
+     "text": "在櫃台收好回執。",
+     "prompt": "收好回執",
+     "hear": {
+      "x": -133.0,
+      "near": 4.0,
+      "far": -1.0,
+      "reach": 463.0
+     },
+     "ja": "カウンターで受領証をしまう。",
+     "en": "Put the receipt away at the counter.",
+     "prompt_ja": "受領証をしまう",
+     "prompt_en": "Put the receipt away"
+    },
+    {
      "do": "move",
      "id": "rin",
      "to": [
-      -90,
+      62,
       292
      ],
-     "time": 2.4,
+     "time": 0.2,
      "wait": true,
      "pose": "walk",
      "then": "idle"
     },
     {
-     "do": "wait",
-     "time": 0.8
+     "do": "face",
+     "id": "rin",
+     "dir": -1
+    },
+    {
+     "do": "prop_move",
+     "id": "opening_receipt",
+     "to": [
+      42.6,
+      212.2
+     ],
+     "time": 0
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      53.0,
+      220.0
+     ],
+     "time": 0.35,
+     "wait": true,
+     "angle": 0.0
+    },
+    {
+     "do": "prop_visible",
+     "id": "opening_receipt",
+     "visible": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      80.0,
+      60.0
+     ],
+     "time": 0.175,
+     "wait": true,
+     "angle": 0.0,
+     "space": "prop",
+     "prop": "opening_receipt",
+     "grip": true
+    },
+    {
+     "do": "prop_hold",
+     "id": "opening_receipt",
+     "actor": "rin",
+     "hand": "front",
+     "point": [
+      80.0,
+      60.0
+     ],
+     "follow_rotation": false
     },
     {
      "do": "prop_move",
      "id": "rin_notebook",
      "to": [
-      -111.4,
+      40.6,
       215.04
      ],
      "time": 0
@@ -7830,7 +7968,7 @@
      "id": "rin",
      "hand": "back",
      "to": [
-      -108.0,
+      44.0,
       218.0
      ],
      "time": 0.35,
@@ -7848,24 +7986,22 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      -109.8,
+      42.2,
       213.3
      ],
-     "time": 0.24,
+     "time": 0.45,
      "wait": true,
-     "angle": 0.0
+     "angle": 0.0,
+     "grip": true
     },
     {
-     "do": "reach",
-     "id": "rin",
-     "hand": "front",
-     "to": [
-      -111.5,
-      214.8
-     ],
-     "time": 0.24,
-     "wait": true,
-     "angle": 0.0
+     "do": "prop_visible",
+     "id": "opening_receipt",
+     "visible": false
+    },
+    {
+     "do": "prop_release",
+     "id": "opening_receipt"
     },
     {
      "do": "reach",
@@ -7873,53 +8009,21 @@
      "hand": "front",
      "release": true,
      "time": 0.3,
-     "wait": false
+     "wait": true
     },
     {
-     "do": "scene",
-     "id": "rin_notebook_insert",
-     "fade": 0.35,
-     "props": {
-      "notebook_page": {
-       "state": "amount"
-      }
-     }
+     "do": "fade",
+     "to": 1.0,
+     "time": 0.35
     },
     {
-     "do": "wait",
-     "time": 0.5
+     "do": "film",
+     "id": "notebook"
     },
     {
-     "do": "prop",
-     "id": "notebook_page",
-     "state": "pay"
-    },
-    {
-     "do": "sfx",
-     "id": "pickup",
-     "volume": -24
-    },
-    {
-     "do": "wait",
-     "time": 0.6
-    },
-    {
-     "do": "prop",
-     "id": "notebook_page",
-     "state": "struck"
-    },
-    {
-     "do": "wait",
-     "time": 0.5
-    },
-    {
-     "do": "prop",
-     "id": "notebook_page",
-     "state": "morning"
-    },
-    {
-     "do": "wait",
-     "time": 0.7
+     "do": "fade",
+     "to": 1.0,
+     "time": 0.2
     },
     {
      "do": "scene",
@@ -7929,19 +8033,25 @@
       257.7
      ],
      "zoom": 1.45,
-     "fade": 0.35,
+     "fade": 0,
      "props": {
       "basement_door": {
-       "state": "lit"
+       "state": "unchained"
       }
      }
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "door_gap",
+     "time": 0
     },
     {
      "do": "actor",
      "id": "rin",
      "kind": "rin",
      "pos": [
-      -90,
+      62,
       292
      ],
      "facing": -1,
@@ -7952,18 +8062,199 @@
      "pose": "idle"
     },
     {
+     "do": "prop_move",
+     "id": "rin_notebook",
+     "to": [
+      35.6,
+      209.04
+     ],
+     "time": 0
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      60.0,
+      64.0
+     ],
+     "time": 0,
+     "wait": true,
+     "angle": 0.0,
+     "space": "prop",
+     "prop": "rin_notebook",
+     "grip": true
+    },
+    {
+     "do": "prop_hold",
+     "id": "rin_notebook",
+     "actor": "rin",
+     "hand": "back",
+     "point": [
+      60.0,
+      64.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "prop",
+     "id": "rin_notebook",
+     "state": "open"
+    },
+    {
+     "do": "prop_visible",
+     "id": "rin_notebook",
+     "visible": true
+    },
+    {
+     "do": "fade",
+     "to": 0.0,
+     "time": 0.35
+    },
+    {
+     "do": "wait",
+     "time": 0.6
+    },
+    {
+     "do": "prop",
+     "id": "rin_notebook",
+     "state": "default"
+    },
+    {
+     "do": "sfx",
+     "id": "pickup",
+     "volume": -24
+    },
+    {
+     "do": "wait",
+     "time": 0.25
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      49.0,
+      224.0
+     ],
+     "time": 0.4,
+     "wait": true,
+     "angle": 0.0,
+     "grip": true
+    },
+    {
+     "do": "prop_visible",
+     "id": "rin_notebook",
+     "visible": false
+    },
+    {
+     "do": "prop_release",
+     "id": "rin_notebook"
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "release": true,
+     "time": 0.35,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "move",
+     "id": "rin",
+     "to": [
+      94,
+      292
+     ],
+     "time": 1.1,
+     "wait": false,
+     "pose": "walk",
+     "then": "idle"
+    },
+    {
+     "do": "wait",
+     "time": 0.6
+    },
+    {
      "do": "camera",
      "pos": [
-      -84,
+      -168.0,
+      281.0
+     ],
+     "zoom": 3.4,
+     "time": 0,
+     "wait": false
+    },
+    {
+     "do": "fx",
+     "kind": "drip",
+     "on": false,
+     "time": 0
+    },
+    {
+     "do": "fx",
+     "kind": "drip",
+     "sound": "basement_drip",
+     "near": "door_drip",
+     "volume": 4.0,
+     "time": 0
+    },
+    {
+     "do": "wait",
+     "time": 0.3
+    },
+    {
+     "do": "fx",
+     "kind": "drip",
+     "on": false,
+     "time": 0
+    },
+    {
+     "do": "wait",
+     "time": 2.9
+    },
+    {
+     "do": "camera",
+     "pos": [
+      -66,
       259.9
      ],
      "zoom": 1.55,
-     "time": 2.0,
+     "time": 0,
      "wait": false
     },
     {
      "do": "wait",
-     "time": 1.4
+     "time": 0.5
+    },
+    {
+     "do": "face",
+     "id": "rin",
+     "dir": -1
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "door_spill",
+     "time": 1.6
+    },
+    {
+     "do": "wait",
+     "time": 5.0
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "door_dark",
+     "time": 1.5
+    },
+    {
+     "do": "wait",
+     "time": 0.7
     },
     {
      "do": "fade",
@@ -8005,7 +8296,7 @@
    ],
    "completion_policy": "main_flags_v1",
    "title": "第一章　回家",
-   "gallery_order": 2,
+   "gallery_order": 3,
    "title_ja": "第一章　帰宅",
    "title_en": "Chapter 1: Coming Home"
   },
@@ -11949,12 +12240,7 @@
     {
      "do": "scene",
      "id": "rin_notebook_insert",
-     "fade": 0,
-     "props": {
-      "notebook_page": {
-       "state": "amount"
-      }
-     }
+     "fade": 0
     },
     {
      "do": "wait",

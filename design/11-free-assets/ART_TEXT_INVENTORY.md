@@ -70,6 +70,7 @@ BG-152 把「線條」的標準改嚴：登記成線條的 175 張全部重讀�
 | `art/environment/scene_props/recording_booth/recording_booth__script_sheets.png` | 線條 |
 | `art/environment/scene_props/pawnshop_front/pawnshop_front__pawn_sign.png` | 「什麼都收，不收命」 |
 | `art/environment/scene_props/basement_door/basement_door__locked_iron_door.png` | 「漏水，別開」 |
+| `art/environment/scene_props/basement_door/basement_door__unchained_iron_door.png` | 「漏水，別開」 |
 | `art/environment/scene_props/pawnshop_front/pawnshop_front__wall_instruments.png` | 線條 |
 | `art/environment/scene_props/pawnshop_front/pawnshop_front__casing_bucket.png` | 線條 |
 | `art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth.png` | 線條 |
@@ -279,11 +280,7 @@ BG-152 把「線條」的標準改嚴：登記成線條的 175 張全部重讀�
 | `art/environment/scene_props/revival_lounge/revival_lounge__menu_board.png` | 「復原餐」；下面七行品項與價格是線條 | ch1_lounge 第 38 欄；ch4_revival_lounge 第 43 欄；ch5_revival_lounge 第 44 欄 |
 | `art/environment/scene_props/revival_room/revival_room__countdown_display.png` | 10:00、錨人到位 |  |
 | `art/environment/scene_props/revival_room/revival_room__slogan_panel.png` | 再來一次，沒關係／再來一次（小字） |  |
-| `art/environment/scene_props/rin_notebook/rin_notebook__page_27400.png` | 3,200／8,900／14,000／19,600／25,300（都劃掉）、27,400 | 過場舞台 rin_notebook_insert |
-| `art/environment/scene_props/rin_notebook/rin_notebook__page_800.png` | 3,200／8,900／14,000／19,600／25,300（都劃掉）、27,400、800 | 過場舞台 rin_notebook_insert |
-| `art/environment/scene_props/rin_notebook/rin_notebook__page_800_struck.png` | 3,200／8,900／14,000／19,600／25,300（都劃掉）、27,400、800（劃掉） | 過場舞台 rin_notebook_insert |
-| `art/environment/scene_props/rin_notebook/rin_notebook__page_blank.png` | 3,200／8,900／14,000／19,600／25,300（都劃掉） | 過場舞台 rin_notebook_insert |
-| `art/environment/scene_props/rin_notebook/rin_notebook__page_morning.png` | 3,200／8,900／14,000／19,600／25,300（都劃掉）、27,400、800（劃掉）、明早 | 過場舞台 rin_notebook_insert |
+| `art/film/notebook/savings.webp` | 3,200／8,900／14,000／19,600／25,300（都劃掉）、27,400 | 過場舞台 rin_notebook_insert |
 | `art/environment/scene_props/school_terminal/school_terminal__mural_wall.png` | 我們的學校 |  |
 | `art/environment/scene_props/school_terminal/school_terminal__school_clock.png` | 鐘面 1–12 |  |
 | `art/environment/scene_props/sluice_hall/sluice_hall__pillar_stencil.png` | 1–6 | ch1_warehouse 第 36 欄 |

@@ -1,7 +1,7 @@
 class_name OpeningFilmScenario
 extends ScenarioBase
 ## 開場動畫（ST-89）：拍幾格，或照固定格率整支播一遍給錄影用。
-## 用法：godot --path . res://tools/screenshot.tscn -- --out=<絕對資料夾> --scenario=opening_film --at=0.5,3,7.2
+## 用法：godot --path . res://tools/screenshot.tscn -- --out=<絕對資料夾> --scenario=opening_film --at=0.5,3,7.2 [--film=notebook]
 ##   錄影：不寫 --at，外面加 --write-movie <檔案.avi> --fixed-fps 60；--from=秒 從哪裡開始。
 
 
@@ -9,7 +9,8 @@ func run() -> void:
 	var stage := CanvasLayer.new()
 	stage.layer = 100
 	add_child(stage)
-	var film := OpeningFilm.new()
+	var id := argument("film")
+	var film := Film.open(id if not id.is_empty() else "opening")
 	film.scale = Vector2.ONE * (get_viewport().get_visible_rect().size.x / FilmShot.FRAME.x)
 	stage.add_child(film)
 	var at := argument("at")

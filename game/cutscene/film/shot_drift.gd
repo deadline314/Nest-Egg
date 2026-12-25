@@ -21,20 +21,19 @@ var _hand: Sprite2D
 
 
 func _build() -> void:
-	seconds = 5.2
 	fade_out = false
 	_camera = Node2D.new()
 	add_child(_camera)
-	_street = plate(_camera, "s6_boots")
+	_street = plate(_camera, "opening/s6_boots")
 	tune(_street, {"water": Vector2(235, 620), "water_sway": 3.5})
 	sketch(_camera, _paint_water)
-	plate(_camera, "s6_boots_slab")   # 石板和靴子不能跟著水晃，水圈也只畫在水上
-	_soles = plate(_camera, "s6_boots_sole")
+	plate(_camera, "opening/s6_boots_slab")   # 石板和靴子不能跟著水晃，水圈也只畫在水上
+	_soles = plate(_camera, "opening/s6_boots_sole")
 	_halo = lamp(_camera, SOLE, Vector2(420, 200), PINK)
 	_slip = Node2D.new()
 	_camera.add_child(_slip)
 	_slip.add_child(ReceiptSlip.new())
-	_hand = plate(_camera, "s6_pick", Vector2.ZERO, GRAB)
+	_hand = plate(_camera, "opening/s6_pick", Vector2.ZERO, GRAB)
 	_hand.scale = Vector2.ONE * HAND_SCALE
 	_hand.modulate = Color(0.60, 0.68, 0.80)   # 夜裡的手，跟收據同一種冷光
 	sketch(_camera, _paint_rain)
@@ -74,7 +73,11 @@ func _paint_water(canvas: Node2D, t: float) -> void:
 
 
 func _paint_rain(canvas: Node2D, t: float) -> void:
-	rain(canvas, t, 130, 0.6, Color(0.66, 0.78, 0.92, 0.34), 20)
+	rain(canvas, t, 170, 0.35, Color(0.62, 0.74, 0.88, 0.28), 24)
+	rain(canvas, t, 70, 1.0, Color(0.66, 0.78, 0.92, 0.32), 20)
+	near_drops(canvas, t, 4, Color(0.72, 0.82, 0.94, 0.16))
+	splashes(canvas, t, PackedVector2Array([Vector2(650, 575), Vector2(1080, 560)]), 24.0, Color(0.75, 0.86, 0.97, 0.7), 22.0)
+	splashes(canvas, t, PackedVector2Array([Vector2(1480, 380), Vector2(1700, 440), Vector2(1720, 440)]), 11.0, Color(0.75, 0.86, 0.97, 0.65), 18.0, 150)
 	# 拿起來之後紙上的水滴下來
 	for i in 5:
 		var fall := t - PINCH - 0.35 - i * 0.13

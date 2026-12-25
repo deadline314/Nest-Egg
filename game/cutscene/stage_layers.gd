@@ -28,6 +28,7 @@ const KINDS: Dictionary = {
 	"stripes": ["rect", "color"],
 	"counter": ["pos", "from", "to"],
 	"dial": ["pos", "radius", "color", "pointer"],
+	"drip": ["from", "to"],
 }
 
 static var _soft_texture: GradientTexture2D
@@ -97,6 +98,8 @@ static func create(def: Dictionary, where: String) -> Node2D:
 			node = _Counter.new(def)
 		"dial":
 			node = _Dial.new(def)
+		"drip":
+			node = _Drip.new(def)
 	node.modulate.a = float(def.get("alpha", 1.0))
 	if not def.get("visible", true):
 		node.hide()
@@ -598,6 +601,93 @@ class _Dial:
 		draw_circle(Vector2.ZERO, _radius + 1.0, Color("1b211d"))
 		draw_circle(Vector2.ZERO, _radius, _color)
 		draw_line(Vector2(0, 0.5), Vector2(0, -_radius * 0.65), _pointer, 1.2, true)
+
+
+## 地上的小水窪和一滴一滴落下來的水（NE-685）：to 是水窪中心、from 是水從哪裡落下、size 是水窪的 [寬, 高]。
+## 自己不計時：過場的 fx drip 叫一聲 drop() 才落一滴，聲音、水滴和波紋才會同一刻，水停了水面就靜下來。
+class _Drip:
+	extends Node2D
+	const FALL_TIME := 0.42
+	const RING_TIME := 1.5
+	const RINGS := 3  ## 同時最多幾圈波紋在散開
+	const POINTS := 40
+	const WATER := Color(0.045, 0.06, 0.085, 0.78)
+	const SHEEN := Color(0.62, 0.72, 0.86)
+
+	var _from := Vector2.ZERO
+	var _to := Vector2.ZERO
+	var _half := Vector2(15.0, 2.0)
+	var _falling := INF
+	var _rings := PackedFloat32Array()
+	var _next := 0
+	var _ellipse := PackedVector2Array()
+	var _line := PackedVector2Array()
+
+	func _init(def: Dictionary) -> void:
+		_from = StageLayers.vec2_of(def["from"])
+		_to = StageLayers.vec2_of(def["to"])
+		_half = StageLayers.vec2_of(def.get("size"), _half * 2.0) * 0.5
+		_rings.resize(RINGS)
+		_rings.fill(INF)
+		_ellipse.resize(POINTS)
+		_line.resize(POINTS + 1)
+
+	## 開始落下一滴；回傳幾秒後碰到水面。
+	func drop() -> float:
+		_falling = 0.0
+		return FALL_TIME
+
+	## 水面上還有沒有波紋（測試用）。
+	func still() -> bool:
+		for age in _rings:
+			if age < RING_TIME:
+				return false
+		return _falling == INF
+
+	func _process(delta: float) -> void:
+		if still():
+			return
+		for i in RINGS:
+			_rings[i] += delta  # 最後一圈散完那一格還要重畫一次，水面才會乾淨
+		if _falling != INF:
+			_falling += delta
+			if _falling >= FALL_TIME:
+				_rings[_next] = _falling - FALL_TIME
+				_next = (_next + 1) % RINGS
+				_falling = INF
+		queue_redraw()
+
+	func _draw() -> void:
+		draw_colored_polygon(_ring(1.0), WATER)
+		_stroke(0.97, Color(SHEEN, 0.16), 0.3)
+		draw_line(_to + Vector2(-_half.x * 0.55, -_half.y * 0.35), _to + Vector2(_half.x * 0.2, -_half.y * 0.35), Color(SHEEN, 0.28), 0.5, true)
+		for age in _rings:
+			if age >= RING_TIME:
+				continue
+			var t := age / RING_TIME
+			_stroke(lerpf(0.08, 0.94, sqrt(t)), Color(SHEEN.lightened(0.45), 0.95 * (1.0 - t)), lerpf(0.8, 0.4, t))
+			if t < 0.16:  # 剛碰到水面那一下濺起來的小水花
+				var hop := sin(t / 0.16 * PI) * 4.0
+				for side: float in [-1.0, 1.0]:
+					draw_circle(_to + Vector2(side * (1.0 + t * 24.0), -hop), 0.55, Color(SHEEN.lightened(0.5), 0.9))
+		if _falling != INF:
+			var t := _falling / FALL_TIME
+			var at := _from.lerp(_to, t * t)
+			draw_line(at - Vector2(0.0, 2.0 + 5.0 * t), at, Color(SHEEN.lightened(0.35), 0.85), 0.9, true)
+
+	func _ring(size: float) -> PackedVector2Array:
+		for i in POINTS:
+			var angle := TAU * i / POINTS
+			# 積水的邊不會是正圓；波紋剛散開時是圓的，碰到邊才跟著邊的形狀（basement_door_art.py 的 shore 用同一條式子）
+			var shore := 1.0 + 0.13 * sin(angle * 2.0 + 0.6) + 0.08 * sin(angle * 5.0)
+			_ellipse[i] = _to + Vector2.from_angle(angle) * _half * size * lerpf(1.0, shore, size)
+		return _ellipse
+
+	func _stroke(size: float, color: Color, width: float) -> void:
+		_ring(size)
+		for i in POINTS + 1:
+			_line[i] = _ellipse[i % POINTS]
+		draw_polyline(_line, color, width, true)
 
 
 ## 畫在插畫裡的窗上的雨（BG-108，和關卡的窗同一個著色器）：windows 是玻璃範圍 [[x, y, 寬, 高], ...]（舞台座標）；

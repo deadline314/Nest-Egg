@@ -641,9 +641,10 @@ def _clinic_and_home(source):
         ("lamp", "街上有電話亭，妳經過的時候進去按一下就好。拜託妳真的要去按。")), binding="first_clinic",
         when=all_of(flag("ch1_first_clinic_active"), negate(flag("ch1_booth_registered"))))
     try:
-        from . import kitchen_staging as kitchen
+        from . import kitchen_staging as kitchen, shop_staging
     except ImportError:
         import kitchen_staging as kitchen
+        import shop_staging
     home_steps = [*kitchen.arrive(), say("rin", "老K！水壺都燒乾了。")]
     home_steps.extend(kitchen.close_stove())
     home_steps.extend(beats(
@@ -657,22 +658,19 @@ def _clinic_and_home(source):
     # ST-68（CUTSCENE_PLAN.md CH1-3）：問完「你什麼時候回來的」之後不收回到對帳，留一段沉默；
     # 老K下樓看漏水，凜接過燒水的事。地下室的門與門縫的光、凜翻本子是過場線的舞台需求（CH01_STAGING_REQUESTS.md）。
     home_steps.extend(beats(("old_k", "妳什麼時候回來的？"), ("rin", "……剛剛啊。火是我關的。")))
-    home_steps.extend([{"do": "wait", "time": 1.2}])
+    home_steps.extend([shop_staging.drip(shop_staging.DRIP_KITCHEN), {"do": "wait", "time": 1.6}])   # 沒人說話的時候，先聽到樓下在滴水（NE-685）
     home_steps.extend(beats(("old_k", "我知道啊，我是在考妳。"), ("old_k", "地下室又在滴水，我下去看看。妳先睡喔。"),
         ("rin", "以後你要燒水就叫我，我來燒。")))
     # NE-500：地下室的門和關卡一樣在店面櫃台的左邊。老K從廚房走回店面、解開鍊子下樓；凜跟到店面看著門縫的光，
-    # 翻開本子寫 800、劃掉、旁邊寫「明早」（字太小，用本子的特寫），最後一格同時看得到她的臉與門縫。
-    try:
-        from . import shop_staging
-    except ImportError:
-        import shop_staging
+    # 翻開本子寫 800、劃掉、旁邊寫「明早」（字太小，用本子的特寫）。收好本子轉身要走，水聲停了，她回頭看門（NE-685）。
     pause = lambda seconds: {"do": "wait", "time": seconds}
-    home_steps.extend(kitchen.leave_for_basement())
+    home_steps.extend(kitchen.leave_for_basement(shop_staging.HEAR_TO_SHOP))
     home_steps.extend(shop_staging.basement_light(pause))
-    home_steps.extend(shop_staging.notebook_insert(pause))
+    fade = lambda to, time: {"do": "fade", "to": to, "time": time}
+    home_steps.extend(shop_staging.notebook_insert(fade))
     # 章末卡只由關卡結尾播一次（章節資訊的 end_title 與 teaser），這裡不再疊一張同樣的完成卡。
-    home_steps.extend(shop_staging.basement_last_look(pause, lambda to, time: {"do": "fade", "to": to, "time": time}))
-    source.add("ch1_c14_home", "F09", steps=home_steps, binding="home", mode="animated", budget=72.0,
+    home_steps.extend(shop_staging.basement_last_look(pause, fade))
+    source.add("ch1_c14_home", "F09", steps=home_steps, binding="home", mode="animated", budget=72.0, silence_music=True,
         when=all_of(flag("ch1_supper_done"), flag("ch1_handoff_done"), negate(flag("ch1_home_done"))),
         completion=(set_flag("ch1_home_done"), set_flag("ch1_complete")),
         staging="凜真關爐；老K提壺到水缸裝水、放回餐桌。段尾爐關且壺有水未沸，乾杯不倒熱水。由正式舞台道具重建；物件不自行發故事結果。")
@@ -845,7 +843,7 @@ def build_source() -> ProductionSource:
     return source
 
 
-NATIVE_STEPS = frozenset({"scene", "letterbox", "camera", "actor", "pose", "gesture", "move", "face", "remove", "say", "narrate", "title", "fx", "sfx", "wait", "fade", "transition", "end", "reach", "prop", "prop_move", "prop_hold", "prop_release", "prop_visible", "world_action"})
+NATIVE_STEPS = frozenset({"scene", "letterbox", "camera", "actor", "pose", "gesture", "move", "face", "remove", "say", "narrate", "title", "fx", "sfx", "wait", "fade", "film", "play", "transition", "end", "reach", "prop", "prop_move", "prop_hold", "prop_release", "prop_visible", "world_action"})
 CAPABILITIES = frozenset({
     "scene_preconditions_v1", "explicit_decisions_v1", "whole_scene_atomic_results_v1",
     "canonical_account_predicates_v1", "manual_item_transfer_v1",

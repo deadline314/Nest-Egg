@@ -37,6 +37,8 @@ var _steps_done: Dictionary[StringName, int] = {}
 func run() -> void:
 	await preload("res://tests/helpers/gameplay_lock_owner_checks.gd").run(self)
 	await preload("res://tests/helpers/stage_rain_checks.gd").run(self)
+	await preload("res://tests/helpers/opening_film_checks.gd").run(self)
+	await preload("res://tests/helpers/walk_to_checks.gd").run(self)
 	preload("res://tests/helpers/story_contract_catalog_checks.gd").run(self)
 	preload("res://tests/helpers/story_contract_io_checks.gd").run(self)
 	preload("res://tests/helpers/story_contract_migration_checks.gd").run(self)
@@ -70,6 +72,7 @@ func run() -> void:
 	await preload("res://tests/helpers/dialogue_trigger_edge_checks.gd").run(self)
 	preload("res://tests/helpers/dialogue_trigger_edge_checks.gd").check_following_radio(self)
 	preload("res://tests/helpers/stage_prop_state_checks.gd").run(self)
+	preload("res://tests/helpers/stage_drip_checks.gd").run(self)
 	preload("res://tests/helpers/story_batch_preflight_checks.gd").run(self)
 	await _test_entrance_during_reveal()
 	_test_story_condition_boundary()

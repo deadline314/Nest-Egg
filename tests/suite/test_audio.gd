@@ -109,6 +109,15 @@ func _test_licenses() -> void:
 	var music := AudioData.read_root("res://data/audio/music.json", "AudioSuite", PackedStringArray()) if ResourceLoader.exists("res://data/audio/music.json") else {}
 	for track: Variant in (music.get("tracks", {}) as Dictionary).values():
 		referenced[str((track as Dictionary).get("file", ""))] = true
+	# 動畫的聲音（ST-89、NE-685）整支混成一個檔：混進去的每一個都要是音效庫裡查得到出處的聲音。
+	for file in ResourceLoader.list_directory("res://data/films"):
+		var film := _read_source_json("res://data/films/" + file)
+		if not film.has("sound"):
+			continue
+		var from: Array = film.get("sound_from", [])
+		if ResourceLoader.exists(film["sound"]):
+			check(not from.is_empty() and from.all(func(part: String) -> bool: return referenced.has(part)), "film %s names the bank sounds its track was mixed from" % file)
+		referenced[str(film["sound"])] = true
 	for path in _audio_files("res://audio"):
 		# 真人語音（audio/vo/）由配音清單引用，檢查在 DialogueVoiceSuite。
 		if path.begins_with("res://audio/vo/"):

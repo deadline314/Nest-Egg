@@ -77,12 +77,15 @@ SHOT_COUNTER = standing_shot(SHOP_FLOOR, 262, 1.5)  # 櫃台兩邊的兩個人
 SHOT_LEAVING = standing_shot(SHOP_FLOOR, 602, 1.36)  # 櫃台右端到前門
 SHOT_STAND = standing_shot(SHOP_FLOOR, 640, 1.55)  # 老K和傘桶
 SHOT_BASEMENT = standing_shot(SHOP_FLOOR, -60, 1.4)  # 鐵門和店裡
-SHOT_LAST = standing_shot(SHOP_FLOOR, -84, 1.55)  # 凜的臉與門縫
+SHOT_LAST = standing_shot(SHOP_FLOOR, -66, 1.55)  # 凜的臉與門縫
+SHOT_PUDDLE = (-168.0, 281.0, 3.4)  # 門縫和門邊的水窪：水停了，看波紋就知道（NE-685）
 K_COUNTER_X = 200  # 櫃台後面
 RIN_COUNTER_X = 318               # 櫃台右端前面
 K_SEES_OFF_X = 398                # 櫃台和工作桌之間
 K_STAND_X = 622                   # 傘桶左邊
-RIN_WATCH_X = -90                 # 地下室門的右邊
+RIN_ENTERS_X = 330                # 從廚房走進店裡
+RIN_WATCH_X = 62                  # 櫃台左端，看得到地下室的門
+RIN_LEAVES_X = 94                 # 收好本子轉身要走，走到這裡水聲停了
 
 
 def _shop(plate: str, ident: str, shot: tuple[float, float, float]):
@@ -96,8 +99,37 @@ def _shop(plate: str, ident: str, shot: tuple[float, float, float]):
         layers += _front_door()
         layers.insert(next(i for i, layer in enumerate(layers) if layer.get("id") == "front_door_frame"), OPENING_STOOL)
         layers += OPENING_PROPS.values()
+    if plate == "ch1_dawn_shop":
+        layers += [BASEMENT_DRIP, DOOR_LIGHT, OPENING_PROPS["opening_receipt"]]
     seat = (dict(id="opening_stool_seat", kind="stool", rect=[STOOL_X, STOOL_TOP, 27.5, BEHIND_COUNTER - STOOL_TOP]),) if plate == "ch1_pawnshop_shop" else ()
-    return shop_stage(ident, (*layers, RIN_NOTEBOOK), dict(x=shot[0], y=shot[1], zoom=shot[2]), furniture=seat)
+    return shop_stage(ident, (*layers, RIN_NOTEBOOK), dict(x=shot[0], y=shot[1], zoom=shot[2]), furniture=seat,
+                      light_states=DOOR_LIGHT_STATES if plate == "ch1_dawn_shop" else ())
+
+
+# 第一章最後一晚（NE-685）：水管漏的水也滴在地下室門邊，樓下的水聲停了，這裡的水窪同時靜下來——關掉聲音也看得出來。
+BASEMENT_DRIP = {"kind": "drip", "id": "basement_drip", "from": [-133.0, 96.0], "to": [-133.0, 292.4], "size": [34.0, 4.4]}
+# 門縫照到地上的光（tools/story/basement_door_art.py）；亮多少由燈光狀態決定。
+DOOR_LIGHT = {"kind": "sprite", "id": "basement_door_light", "path": "res://art/environment/stages/ch1_dawn_door_light.webp", "pos": [-330.0, 262.0],
+              "scale": 0.23344, "source_width": 1585, "filter": "linear", "additive": True, "visible": False, "actor_slot": 3, "support": "照在地板上的光"}
+DOOR_LIGHT_STATES = (
+    ("door_dark", {"lights": [1.0, 0.0], "layers": {"basement_door_light": 0.0}}),
+    ("door_gap", {"lights": [1.0, 0.4], "layers": {"basement_door_light": 0.5}}),
+    ("door_spill", {"lights": [1.0, 1.7], "layers": {"basement_door_light": 1.0}}),
+)
+
+
+def _door_light(state, time):
+    return {"do": "fx", "kind": "lights", "state": state, "time": time}
+
+
+def drip(volume):
+    """地下室的滴水聲：開始滴，或換成離門更近的音量。"""
+    return {"do": "fx", "kind": "drip", "sound": "basement_drip", "near": "door_drip", "volume": volume, "time": 0}
+
+
+DRIP_KITCHEN, DRIP_SHOP, DRIP_AT_DOOR = -5.0, -1.0, 4.0   # 廚房裡隱約聽到、走回店面、站在門邊
+HEAR_TO_SHOP = {"near": DRIP_SHOP, "far": DRIP_KITCHEN, "reach": 420}     # 玩家自己走的時候照離門多近換音量
+HEAR_IN_SHOP = {"x": BASEMENT_DRIP["to"][0], "near": DRIP_AT_DOOR, "far": DRIP_SHOP, "reach": RIN_ENTERS_X - BASEMENT_DRIP["to"][0]}
 
 
 _COUNTER_SLOT = {COUNTER: {"id": "shop_counter", "actor_slot": 1}, "pawnshop_front__locked_ledger_box": {"actor_slot": 1}}
@@ -105,7 +137,7 @@ _ON_COUNTER = {
     "ch1_pawnshop_shop": _COUNTER_SLOT,
     "ch1_dawn_shop": {**_COUNTER_SLOT, IRON_DOOR: {
         "id": "basement_door", "level_prop": IRON_DOOR, "path": SP + "basement_door/basement_door__locked_iron_door_unlit.png", "glow": False, "actor_slot": 3,
-        "states": {"lit": {"path": SP + "basement_door/basement_door__locked_iron_door.png"},
+        "states": {"unchained": {"path": SP + "basement_door/basement_door__unchained_iron_door.png"},
                    "open": {"path": SP + "basement_door/basement_door__iron_doorway_open.png"}}}},
 }
 STAGES = (_shop("ch1_pawnshop_shop", NIGHT_STAGE, SHOT_DOOR), _shop("ch1_dawn_shop", DAWN_STAGE, SHOT_BASEMENT))
@@ -166,6 +198,20 @@ def take_out_notebook(x):
     ]
 
 
+def put_notebook_away(x):
+    """闔上本子，收回外套內袋。"""
+    at = _by_rin(x, NOTEBOOK_AT_CHEST)
+    return [
+        {"do": "prop", "id": "rin_notebook", "state": "default"},
+        {"do": "sfx", "id": "pickup", "volume": -24},
+        {"do": "wait", "time": 0.25},
+        _reach("rin", (at[0] + IN_POCKET[0], at[1] + IN_POCKET[1]), hand="back", time=0.4),
+        {"do": "prop_visible", "id": "rin_notebook", "visible": False},
+        {"do": "prop_release", "id": "rin_notebook"},
+        _release("rin", hand="back", time=0.35),
+    ]
+
+
 def write_in_notebook(x, strokes=PEN_STROKES):
     """寫幾筆就把手放下來：手停在本子上會把它整本擋住（ST-94）。"""
     return [*(_reach("rin", _by_rin(x, point), time=0.24) for point in strokes), dict(_release("rin", time=0.3), wait=False)]
@@ -186,7 +232,7 @@ def _holding_notebook(at):
 def _tell_savings(say, wait, fade, back):
     """「存了兩萬七千四」切到本子那一頁，停一下再切回來（ST-94）。back 把人重新擺好；擺好才亮，不會看到手跳一下。"""
     return [
-        {"do": "scene", "id": "rin_notebook_insert", "fade": 0, "props": {"notebook_page": {"state": "amount"}}},
+        {"do": "scene", "id": "rin_notebook_insert", "fade": 0},
         wait(0.4),
         say("rin", "要四十八萬，我已經存了兩萬七千四。"),
         wait(0.5),
@@ -403,9 +449,11 @@ def umbrella_at_the_door(say, wait, fade):
 def basement_light(wait):
     """CH1-3 的結尾：老K從廚房走回店面，解開櫃台左邊地下室門的鍊子下樓；凜跟到店面，看著門縫的光，掏出本子。"""
     return [
+        drip(DRIP_SHOP),
         _stage(0.4, {"basement_door": {"state": "default"}}, SHOT_BASEMENT, DAWN_STAGE),
-        _actor("k", "old_k", 210, -1, 0, speaker="old_k"),  # 整個人在畫面外（右緣 168）：淡入時不能露出半個身體站著等
-        _move("k", -160, 2.9),
+        _actor("k", "old_k", -70, -1, 0, speaker="old_k"),
+        _door_light("door_dark", 0),
+        _move("k", -160, 1.2),
         _reach("k", (-164, 224), time=0.4, angle=1.38),  # 解開門上的鍊子
         {"do": "sfx", "id": "door_locked", "volume": -14},
         _release("k", time=0.3),
@@ -413,39 +461,53 @@ def basement_light(wait):
         {"do": "sfx", "id": "door_steel_open", "volume": -12},
         _move("k", -198, 0.8),  # 走進門洞，被門框擋住
         {"do": "remove", "id": "k"},
-        {"do": "prop", "id": "basement_door", "state": "lit"},
+        {"do": "prop", "id": "basement_door", "state": "unchained"},  # 他在裡面，鍊子就垂在一邊（NE-685）
+        _door_light("door_gap", 0),
         {"do": "sfx", "id": "door_steel_close", "volume": -14},
-        _actor("rin", "rin", 210, -1, 2, speaker="rin", pose="idle"),
-        _move("rin", RIN_WATCH_X, 2.4),
-        wait(0.8),  # 看著門縫的光
+        wait(0.4),
+        _actor("rin", "rin", RIN_ENTERS_X, -1, 2, speaker="rin", pose="idle"),
+        {"do": "play", "game": "walk_to", "id": "rin", "to": RIN_WATCH_X, "range": [-128, RIN_ENTERS_X], "text": "在櫃台收好回執。", "prompt": "收好回執", "hear": HEAR_IN_SHOP},
+        _move("rin", RIN_WATCH_X, 0.2),
+        {"do": "face", "id": "rin", "dir": -1},
+        *_bring_out("rin", "opening_receipt", RIN_RECEIPT_GRIP, _by_rin(RIN_WATCH_X, RIN_POCKET)),
         *take_out_notebook(RIN_WATCH_X),
-        *write_in_notebook(RIN_WATCH_X),
+        *_put_away("rin", "opening_receipt", _by_rin(RIN_WATCH_X, PEN_STROKES[0])),   # 夾進本子裡
     ]
 
 
-def notebook_insert(wait):
-    """本子的特寫：寫下 800，劃掉，旁邊寫「明早」（字在舞台上太小，用插入鏡頭）。"""
-    return [
-        {"do": "scene", "id": "rin_notebook_insert", "fade": 0.35, "props": {"notebook_page": {"state": "amount"}}},
-        wait(0.5),
-        {"do": "prop", "id": "notebook_page", "state": "pay"},
-        {"do": "sfx", "id": "pickup", "volume": -24},
-        wait(0.6),
-        {"do": "prop", "id": "notebook_page", "state": "struck"},
-        wait(0.5),
-        {"do": "prop", "id": "notebook_page", "state": "morning"},
-        wait(0.7),
-    ]
+def notebook_insert(fade):
+    """本子的特寫：看著 27,400，拿筆寫下 800，停一下，劃掉，旁邊寫「明早」（畫好的動畫 data/films/notebook.json）。"""
+    return [fade(1.0, 0.35), {"do": "film", "id": "notebook"}]
 
 
 def basement_last_look(wait, fade):
-    """回到店面：凜闔上本子，看著門縫的光；最後一格同時看得到她的臉與門縫。"""
+    """回到店面：凜闔上本子收好，轉身要走，水聲停了（NE-685）。她回頭看門，門縫的光照到地上，停三四秒才暗下來。"""
+    at = _by_rin(RIN_WATCH_X, NOTEBOOK_AT_CHEST)
     return [
-        _stage(0.35, {"basement_door": {"state": "lit"}}, standing_shot(SHOP_FLOOR, SHOT_LAST[0] + 14, 1.45), DAWN_STAGE),  # 本子收好之後切回來：凜看著門縫
+        fade(1.0, 0.2),
+        _stage(0, {"basement_door": {"state": "unchained"}}, standing_shot(SHOP_FLOOR, -70, 1.45), DAWN_STAGE),
+        _door_light("door_gap", 0),
         _actor("rin", "rin", RIN_WATCH_X, -1, 2, speaker="rin", pose="idle"),
-        _cam(SHOT_LAST, 2.0),
-        wait(1.4),
+        *_holding_notebook(at),
+        fade(0.0, 0.35),
+        wait(0.6),
+        *put_notebook_away(RIN_WATCH_X),
+        wait(0.5),
+        _move("rin", RIN_LEAVES_X, 1.1, wait=False),
+        wait(0.6),
+        # 低鏡頭：最後一滴落下，波紋散完，水面就沒有再動
+        _cam(SHOT_PUDDLE, 0),
+        {"do": "fx", "kind": "drip", "on": False, "time": 0},
+        drip(DRIP_AT_DOOR),
+        wait(0.3),
+        {"do": "fx", "kind": "drip", "on": False, "time": 0},
+        wait(2.9),
+        _cam(SHOT_LAST, 0),
+        wait(0.5),
+        {"do": "face", "id": "rin", "dir": -1},
+        _door_light("door_spill", 1.6),
+        wait(1.6 + 3.4),
+        _door_light("door_dark", 1.5),
+        wait(0.7),
         fade(1.0, 1.4),
     ]
-
-
