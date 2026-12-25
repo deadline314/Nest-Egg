@@ -495,7 +495,7 @@ def mailbox(c: Canvas, p: dict, x, y) -> None:
 
 def pen(c: Canvas, p: dict, cx, w: float, h: float, ground, lit) -> None:
     """The loading door slid open: a lit room with a floor, a post from floor to ceiling with a ring for a chain, a hanging lamp and a
-    water bowl. What moves about in there and the wire gate in front of it are separate (harbor_street__pen_gate) (ST-90)."""
+    water bowl. What moves about in there and the wire gate in front of it are drawn by the street scene ch1_dog_wound_up (ST-90)."""
     u = c.u
     x0, x1, y0 = cx - w * u / 2, cx + w * u / 2, ground - h * u
     floor = ground - 7.0 * u

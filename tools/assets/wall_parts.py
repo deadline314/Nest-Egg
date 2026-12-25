@@ -206,43 +206,6 @@ def vent_loose(c: Canvas, rng: random.Random) -> None:
 
 
 #        id: (painter, width, height, display name)
-def pen_gate(c: Canvas, rng: random.Random) -> None:
-    """The wire gate across an open loading door: a pipe frame, wide diamond mesh, a chain and padlock (ST-90)."""
-    u, w, h = c.u, c.w, c.h
-    x0, y0, x1, y1 = 1.4 * u, 1.4 * u, w - 1.4 * u, h - 0.8 * u
-    mid, step = w / 2, 8.0 * u
-    wire = mix(P["light"], P["metal"], 0.35)
-    n = int((x1 - x0 + y1 - y0) / step) + 1
-    for i in range(1, n):  # two sets of slanting wires, cut at the frame
-        for up in (False, True):
-            t = x0 + i * step
-            a = (min(t, x1), y0 + max(0.0, t - x1))
-            b = (x0 + max(0.0, t - (x0 + y1 - y0)), min(y1, y0 + t - x0))
-            pts = [a, b] if not up else [(x0 + x1 - a[0], a[1]), (x0 + x1 - b[0], b[1])]
-            c.line(pts, tint(P["ink"], 150), 0.7 * u, 120)
-            c.line(pts, wire, 0.38 * u, 165)
-    for x in (x0, mid - 0.9 * u, mid + 0.9 * u, x1):
-        c.line([(x, y0), (x, y1)], P["ink"], 2.2 * u, 120)
-        c.line([(x, y0), (x, y1)], P["metal"], 1.5 * u, 165)
-        c.line([(x - 0.4 * u, y0), (x - 0.4 * u, y1)], P["light"], 0.35 * u, 190)
-    for y in (y0, y0 + (y1 - y0) * 0.56, y1):
-        c.line([(x0, y), (x1, y)], P["ink"], 2.2 * u, 120)
-        c.line([(x0, y), (x1, y)], P["metal"], 1.5 * u, 165)
-        c.line([(x0, y - 0.4 * u), (x1, y - 0.4 * u)], P["light"], 0.35 * u, 190)
-    ky = y0 + (y1 - y0) * 0.56  # the lock, low enough to reach
-    for i in range(5):
-        c.ellipse(mid + (i - 2) * 1.5 * u, ky + (2.6 - 0.35 * (i - 2) ** 2) * u, 1.0 * u, 0.7 * u, P["dark"], 150, P["light"], 0.3 * u)
-    c.rect(mid - 1.5 * u, ky + 3.0 * u, mid + 1.5 * u, ky + 6.0 * u, P["accent"], 185, P["ink"], 0.35 * u)
-
-
-def door_light(c: Canvas, rng: random.Random) -> None:
-    """Light that leaks out under a shut door: a bright slit and its short spill on the wet ground."""
-    u, w, h = c.u, c.w, c.h
-    warm = (255, 190, 110)
-    c.rect(0.4 * u, 0, w - 0.4 * u, 0.7 * u, warm, None, glow=warm + (255,))
-    c.poly([(0.4 * u, 0.7 * u), (w - 0.4 * u, 0.7 * u), (w, h), (0, h)], (90, 62, 36), None, glow=(150, 100, 52, 120))
-
-
 def house_entry(broken: bool):
     """A street house's own door on three stone steps; `broken` is the same steps after something heavy took a corner off (ST-90)."""
     stone, worn = hexc("#59605f"), hexc("#828985")
@@ -344,8 +307,6 @@ PARTS = {
     "notice_frame": (notice_frame, 33, 27, "只剩紙角的公告框"),
     "conduit_cut": (conduit_cut, 27, 58, "拆掉機器後剩下的配線"),
     "vent_loose": (vent_loose, 30, 36, "掛著一顆螺絲的通風口"),
-    "pen_gate": (pen_gate, 100, 70, "大滑門裡的鐵網門"),
-    "door_light": (door_light, 22, 2, "門縫下的燈光"),
     "house_entry": (house_entry(False), 62, 90, "住家的門和石階"),
     "house_entry_broken": (house_entry(True), 62, 90, "缺了一角的石階"),
     "door_intercom": (door_intercom, 9, 15, "門邊的對講機"),
@@ -359,8 +320,6 @@ EXTRA = {
     "door_intercom": 'impacts = PackedStringArray("metal", "power")\nhas_glow = true\nlight_offset = Vector2(2.5, 4)\nlight_energy = 0.3\nlight_radius = 20.0\nlight_color = Color(1.0, 0.7, 0.36, 1)\n',
     "wall_speaker": 'impacts = PackedStringArray("metal", "power")\n',
     "watch_monitor": 'impacts = PackedStringArray("glass", "power")\nhas_glow = true\nglow_scan = 0.25\nlight_offset = Vector2(-2, -2)\nlight_energy = 0.3\nlight_radius = 40.0\nlight_color = Color(0.72, 0.84, 0.86, 1)\n',
-    "pen_gate": 'impacts = PackedStringArray("metal")\n',
-    "door_light": 'has_glow = true\nflicker = 0.12\nlight_offset = Vector2(11, 0)\nlight_energy = 0.35\nlight_radius = 26.0\nlight_color = Color(1.0, 0.74, 0.42, 1)\nground_shadow = false\n',
 }
 
 TRES = '''[gd_resource type="Resource" script_class="PropData" format=3]

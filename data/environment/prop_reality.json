@@ -409,8 +409,7 @@
   "use": "螢幕拆走後牆上的印子",
   "no_impact": "牆上的印子，不是一件東西"
  },
- "common__pen_gate": {"m": 2.05, "kind": "reacts", "why": "倉庫大門開著的時候，看門狗關在鐵網後面", "made_of": ["metal"], "who": "倉庫的守衛", "use": "關住看門狗，子彈打到會響"},
- "common__door_light": {"m": 0.06, "kind": "moves", "why": "倉庫後門裡面有兩個守衛，門縫透出燈光", "made_of": ["power"], "who": "倉庫的守衛", "use": "看得出門裡面有人", "no_impact": "門縫透出來的光，不是一件東西"},
+ "harbor_street__tin_eave": {"m": 0.46, "kind": "reacts", "why": "倉庫後門邊的小桌子上方", "made_of": ["metal"], "who": "倉庫守衛", "use": "下雨時在底下吃宵夜不會淋到"},
  "common__house_entry": {"m": 2.64, "kind": "reacts", "why": "港區街上的住家，門前三階石階", "made_of": ["wood", "stone"], "who": "樓上的住戶", "use": "搬家具上樓要先過這三階"},
  "common__door_intercom": {"m": 0.44, "kind": "moves", "why": "帳房的門鎖著，要先按對講機", "made_of": ["metal", "power"], "who": "帳房的人", "use": "裡面的人看小燈知道有人在門口"},
  "common__wall_speaker": {"m": 0.53, "kind": "reacts", "why": "夾層走廊叫號、播通知", "made_of": ["metal", "power"], "who": "設施的管理員", "use": "等叫號的人靠在底下聽"},
