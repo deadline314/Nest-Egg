@@ -694,8 +694,9 @@ def dress_pawnshop_lot(a, wall_mover, touch_near, ground_mover, touch_far):
         a.prop(piece, x, y=a.ground - 1)   # 第 12～17 欄頭上有單向平台：明寫站在地面
 
 
-def pawnshop_shell(a, lot=None):
-    """當舖的牆、門洞、擺設與燈（第一章晚上與第二章早上共用同一個空間）。人物、出入口與提示由各章自己放。"""
+def pawnshop_shell(a, lot=None, basement_door='basement_door__locked_iron_door', basement_react=None):
+    """當舖的牆、門洞、擺設與燈（第一章晚上與第二章早上共用同一個空間）。人物、出入口與提示由各章自己放。
+    basement_door：地下室的鐵門；門縫亮不亮是兩件擺設（_unlit 不亮，ST-97），basement_react 讓它照旗標換。"""
     # 店面的天花板壓低到第 13 列（NE-462，對齊過場舞台低矮、貨架頂到天花板的店）；廚房維持第 10 列（上屋頂的樓梯照這個高度）。
     a.ceiling(31, 78, 13)
     a.ceiling(79, 110, 10)
@@ -710,7 +711,7 @@ def pawnshop_shell(a, lot=None):
     a.prop('pawnshop_front__tag_wall', 33)
     a.prop('pawnshop_front__fare_jar', 37, dy=-100, support='prop', support_id='pawnshop_front__tag_wall', support_x=33)
     # 地下室的鐵門在櫃台左端的後牆（對齊過場舞台；第一章結尾老K從廚房走回店面，從這扇門下去）。
-    a.prop('basement_door__locked_iron_door', 42)
+    a.prop(basement_door, 42, **({'react': basement_react} if basement_react else {}))
     a.prop('pawnshop_front__wall_instruments', 46, y=16, support='wall')
     a.prop('pawnshop_front__counter_register', 52)
     a.prop('pawnshop_front__locked_ledger_box', 53, dy=-36)
@@ -1629,6 +1630,8 @@ def write_npc_files():
             lines.append(f'pose = &"{n["pose"]}"')
         if n.get('pose_before_flag'):  # 旗標寫入前用 pose_before（ST-21：守門人被扶坐下之前站著）
             lines += [f'pose_before_flag = &"{n["pose_before_flag"]}"', f'pose_before = &"{n["pose_before"]}"']
+        if n.get('rig_before_flag'):  # 旗標寫入前用 rig_before（ST-97：早上褲管還是濕的）
+            lines += [f'rig_before_flag = &"{n["rig_before_flag"]}"', f'rig_before = "{n["rig_before"]}"']
         if n.get('pause_work_near_player'):
             lines.append('pause_work_near_player = true')
         lines += [f'loop = &"{n["loop"]}"', f'facing = {n["facing"]}', f'prompt = {json.dumps(n["prompt"], ensure_ascii=False)}']

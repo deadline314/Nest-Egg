@@ -41,7 +41,7 @@ P, O = 0, 1
 # 錢付了、收據拿了，後面的話卻沒聽完 (舊版按 Esc 會整串略過)：從阿梨的邀請接下去，不再問一次要不要付。
 PAID_NOT_CLOSED = ('ch2_t_s06_invite', 0, 0, {'requires_flag': 'ch2_evidence_receipt', 'unless_flag': 'ch2_market_contact_done'})
 NPCS = {
-    'ch2_old_k': dict(name='老K', speaker='old_k', rig='old_k', loop='wipe_hands', facing=1, prompt='{interact} 和老K說話',
+    'ch2_old_k': dict(name='老K', speaker='old_k', rig='old_k', rig_before_flag='ch2_brief_done', rig_before='old_k/wet', loop='wipe_hands', facing=1, prompt='{interact} 和老K說話',
                       talks=[('ch2_dispatch_old_k', 0)]),
     'ch2_radio': dict(name='工作檯的收音機', speaker='label', kind=O, prompt='{interact} 看看工作檯的收音機', talks=[('ch2_dispatch_radio', 0)]),
     'ch2_egret': dict(name='鷺', speaker='egret', rig='egret', loop='yawn', facing=-1, prompt='{interact} 和鷺說話',
@@ -196,7 +196,7 @@ COMBAT_ZONES = {
 def build_pawnshop():
     """H1 當舖，隔天早上：老K在櫃台結算（S01），工作檯的收音機可以修（S02），樓梯上屋頂找鷺。"""
     a = Area('pawnshop', '當舖（早上）', 112, 20, indoor=True)
-    kit.pawnshop_shell(a, lot=kit.PAWNSHOP_LOT_DAY)
+    kit.pawnshop_shell(a, lot=kit.PAWNSHOP_LOT_DAY, basement_door='basement_door__locked_iron_door_unlit')
     kit.dress_pawnshop_lot(a, 'anchor_phone_booth__gutter_downpipe', 'anchor_phone_booth__trash_bags',
                            'harbor_street__steam_manhole', 'anchor_phone_booth__leaning_bicycle')
     a.stand(40, 'P')
@@ -208,6 +208,7 @@ def build_pawnshop():
     # 凜修的那台收音機（BG-40）：拆開的收音機放在自己的小檯上，緊挨著工作檯，互動點就在它旁邊；
     # 修東西用的工具板由共用的當舖外殼掛在旁邊的改裝工作檯上方（NE-462），這裡只放坐著修的木凳。
     a.prop('radio_workbench__worn_stool', 57)
+    a.prop('pawnshop_front__wet_footprints', 32, dy=0.9, react='morning_wet_floor')   # 老K從後院繞回來踩的，鐵門前面沒有另一排（ST-97）
     a.prop('radio_workbench__radio_open_bench', 59)
     a.stand(74, 'F')
     a.stand(108, 'S')

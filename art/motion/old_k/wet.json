@@ -1,0 +1,231 @@
+{
+ "description": "和 old_k 同一份動作（ST-97 只換濕的小腿和靴子）；由 tools/assets/build_basement_traces.py 產生。",
+ "skin": "old_k/wet",
+ "idle": {
+  "breath_speed": 2.0,
+  "breath_amp": 0.02,
+  "hip_bob": 0.35,
+  "chest": 0.0,
+  "legs": [
+   -0.19,
+   0.17,
+   0.26,
+   0.1
+  ]
+ },
+ "move": {
+  "grounding": true,
+  "stride": 88.0,
+  "swing": 0.55,
+  "knee_bend": 0.9,
+  "knee_base": 0.15,
+  "hip_bounce": 0.9,
+  "chest_lean": 0.1,
+  "threshold": 0.08,
+  "stride_exp": 0.5,
+  "stride_floor": 0.45,
+  "duty": 0.72,
+  "lift": 3.5,
+  "reach": 0.995
+ },
+ "crouch": {
+  "hip_drop": 8.0,
+  "chest": 0.18,
+  "legs": [
+   -1.25,
+   2.05,
+   -0.55,
+   1.85
+  ]
+ },
+ "air": {
+  "rise": {
+   "chest": 0.05,
+   "legs": [
+    -0.95,
+    1.4,
+    0.35,
+    0.7
+   ]
+  },
+  "fall": {
+   "chest": -0.05,
+   "legs": [
+    -0.35,
+    0.45,
+    0.45,
+    0.25
+   ]
+  }
+ },
+ "dash": {
+  "forward": {
+   "chest": 0.38,
+   "legs": [
+    -1.0,
+    0.6,
+    0.85,
+    1.0
+   ]
+  },
+  "back": {
+   "chest": -0.22,
+   "legs": [
+    0.5,
+    0.9,
+    -0.7,
+    0.4
+   ]
+  }
+ },
+ "block": {
+  "chest": 0.1,
+  "legs": [
+   -0.4,
+   0.5,
+   0.5,
+   0.2
+  ]
+ },
+ "hurt": {
+  "stagger_chest": -0.35,
+  "kick": 0.3
+ },
+ "look": {
+  "chest": 0.12,
+  "neck": 0.12,
+  "head": 0.3,
+  "head_min": -0.35,
+  "head_max": 0.3
+ },
+ "death": {
+  "duration": 0.45,
+  "rotation": -1.56,
+  "drop": 21.0,
+  "hip_x": -6.0,
+  "chest": 0.15,
+  "head": 0.35,
+  "fold": 0.0,
+  "ease": "out_cubic",
+  "legs": [
+   0.3,
+   0.1,
+   0.45,
+   0.05
+  ],
+  "fold_legs": [
+   -1.4,
+   2.0,
+   -1.2,
+   1.9
+  ]
+ },
+ "npc": {
+  "sit": {
+   "chest": 0.06
+  },
+  "body": {
+   "walk": {
+    "stride": 1.42,
+    "duty": 0.66,
+    "reach": 0.972,
+    "lift": 0.035,
+    "heel": -0.24,
+    "toe_off": 0.42,
+    "lean": 0.075,
+    "nod": 0.045,
+    "arm": 0.27,
+    "elbow": 0.3,
+    "pelvis": 0.045,
+    "twist": 1.15
+   },
+   "kneel": {
+    "knee_radius": 0.25,
+    "toe_lift": 0.16
+   },
+   "hands": {
+    "sit": {
+     "front": {
+      "at": 0.88,
+      "up": 0.34
+     },
+     "back": {
+      "at": 0.5,
+      "up": 0.36
+     }
+    }
+   },
+   "feet": {
+    "sit": [
+     1.1,
+     0.78
+    ]
+   }
+  },
+  "stand": {
+   "chest": 0.05,
+   "head": 0.05
+  },
+  "talk_speed": 0.85,
+  "talk_amp": 1.1,
+  "life": {
+   "tempo": 0.7,
+   "amount": 0.9,
+   "shift": {
+    "hip_x": 1.0,
+    "every": [
+     8.0,
+     15.0
+    ]
+   },
+   "glance": {
+    "head": 0.16
+   },
+   "breath": {
+    "sigh_every": [
+     10.0,
+     18.0
+    ],
+    "sigh_amp": 2.4
+   },
+   "beat": {
+    "rest": 0.5,
+    "every": [
+     1.2,
+     2.4
+    ],
+    "speed": 0.8,
+    "expanse": 1.15,
+    "vocab": {
+     "weigh": 3,
+     "point": 2,
+     "beat": 2,
+     "open_palm": 1,
+     "dismiss": 1
+    }
+   },
+   "fidget": {
+    "every": [
+     9.0,
+     16.0
+    ],
+    "vocab": {
+     "rub_neck": 2,
+     "adjust_collar": 1,
+     "stretch_back": 1
+    }
+   },
+   "listen": {
+    "nod_every": [
+     3.0,
+     6.0
+    ],
+    "nod": 0.9
+   },
+   "posture": {
+    "speed": 0.75,
+    "lead": 1.2
+   }
+  }
+ }
+}

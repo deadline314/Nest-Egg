@@ -82,7 +82,7 @@
   "props": [
     {"id": "pawnshop_front__tag_wall", "x": 33, "ground": true},
     {"id": "pawnshop_front__fare_jar", "x": 37, "dy": -100, "support": "prop", "support_id": "pawnshop_front__tag_wall", "support_x": 33, "ground": true},
-    {"id": "basement_door__locked_iron_door", "x": 42, "ground": true},
+    {"id": "basement_door__locked_iron_door_unlit", "x": 42, "ground": true},
     {"id": "pawnshop_front__wall_instruments", "x": 46, "y": 16, "support": "wall"},
     {"id": "pawnshop_front__counter_register", "x": 52, "ground": true},
     {"id": "pawnshop_front__locked_ledger_box", "x": 53, "dy": -20, "ground": true, "support": "prop", "support_id": "pawnshop_front__counter_register", "support_x": 52, "support_dy": 16},
@@ -112,6 +112,7 @@
     {"id": "harbor_street__steam_manhole", "x": 28, "y": 19},
     {"id": "anchor_phone_booth__leaning_bicycle", "x": 21, "y": 19},
     {"id": "radio_workbench__worn_stool", "x": 57, "ground": true},
+    {"id": "pawnshop_front__wet_footprints", "x": 32, "dy": 0.9, "react": "morning_wet_floor", "ground": true},
     {"id": "radio_workbench__radio_open_bench", "x": 59, "ground": true}
   ],
   "ground_section": [{"style": "masonry", "start": 14, "min_level": 0.26, "fade_depth": 260, "under_deck": 1.0, "fade": 0.6, "piles": [56, 104], "pipes": 0.4, "from": 0, "to": 34}, {"style": "interior", "start": 14, "min_level": 0.22, "fade_depth": 260, "fade": 0.5, "from": 34, "to": 112, "lip_shadow": 0.85}],

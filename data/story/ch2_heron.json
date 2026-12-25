@@ -871,7 +871,7 @@
     {
      "do": "actor",
      "id": "k",
-     "kind": "old_k",
+     "kind": "old_k/wet",
      "pos": [
       58,
       292
@@ -879,7 +879,7 @@
      "facing": 1,
      "scale": 2.0,
      "weapon": "",
-     "speaker": "old_k"
+     "speaker": "old_k/wet"
     },
     {
      "do": "actor",
@@ -893,6 +893,83 @@
      "scale": 2.0,
      "weapon": "",
      "speaker": "rin"
+    },
+    {
+     "do": "wait",
+     "time": 0.7,
+     "first_time": true
+    },
+    {
+     "do": "camera",
+     "pos": [
+      72.0,
+      271.0
+     ],
+     "zoom": 3.4,
+     "time": 1.3,
+     "wait": true,
+     "first_time": true
+    },
+    {
+     "do": "sfx",
+     "id": "door_drip",
+     "volume": -6,
+     "first_time": true
+    },
+    {
+     "do": "camera",
+     "pos": [
+      73.0,
+      271.0
+     ],
+     "zoom": 3.55,
+     "time": 1.7,
+     "wait": true,
+     "first_time": true
+    },
+    {
+     "do": "camera",
+     "pos": [
+      126.0,
+      258.9
+     ],
+     "zoom": 1.5,
+     "time": 0.8,
+     "wait": true,
+     "first_time": true
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "你叫我擦頭髮，你自己的褲管也是濕的啊。",
+     "first_time": true,
+     "ja": "人に髪を拭けって言っといて、自分もズボンの裾がびしょびしょじゃないか。",
+     "en": "You tell me to dry my hair, and your own trouser legs are soaking wet."
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "昨天你幾點上來的？我都沒聽到你鎖門。",
+     "first_time": true,
+     "ja": "昨日、何時に上がってきた？　鍵をかける音、聞こえなかったけど。",
+     "en": "What time did you come up last night? I never heard you lock the door."
+    },
+    {
+     "do": "wait",
+     "time": 1.1,
+     "first_time": true
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "粥煮好了，今天有放地瓜。妳先去盛一碗，涼掉就不好吃了。",
+     "first_time": true,
+     "ja": "粥ができとるぞ。今日は芋入りだ。冷めるとまずいから、先に一杯よそってこい。",
+     "en": "The porridge is ready, and there's sweet potato in it today. Go get yourself a bowl before it goes cold."
+    },
+    {
+     "do": "wait",
+     "time": 0.35
     },
     {
      "do": "move",
@@ -1373,7 +1450,7 @@
     {
      "do": "actor",
      "id": "k",
-     "kind": "old_k",
+     "kind": "old_k/wet",
      "pos": [
       58,
       292
@@ -1381,7 +1458,7 @@
      "facing": 1,
      "scale": 2.0,
      "weapon": "",
-     "speaker": "old_k"
+     "speaker": "old_k/wet"
     },
     {
      "do": "actor",
@@ -1512,7 +1589,7 @@
     {
      "do": "actor",
      "id": "k",
-     "kind": "old_k",
+     "kind": "old_k/wet",
      "pos": [
       58,
       292
@@ -1520,7 +1597,7 @@
      "facing": 1,
      "scale": 2.0,
      "weapon": "",
-     "speaker": "old_k"
+     "speaker": "old_k/wet"
     },
     {
      "do": "actor",
@@ -1591,7 +1668,7 @@
     {
      "do": "actor",
      "id": "k",
-     "kind": "old_k",
+     "kind": "old_k/wet",
      "pos": [
       58,
       292
@@ -1599,7 +1676,7 @@
      "facing": 1,
      "scale": 2.0,
      "weapon": "",
-     "speaker": "old_k"
+     "speaker": "old_k/wet"
     },
     {
      "do": "actor",

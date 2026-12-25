@@ -16,6 +16,7 @@ func run() -> void:
 	await _test_whole_cast_cover()
 	_test_cover_survives_repeated_noise()
 	_test_cower_restores_current_story_pose()
+	_test_rig_follows_story_flag()
 	_test_level_people_keep_their_own_rate()
 	await _test_talking_and_listening()
 	await _test_seated_gestures_clear_the_face()
@@ -283,6 +284,15 @@ func _test_cower_restores_current_story_pose() -> void:
 			"the gatekeeper resumes the story pose selected by its current flag (aftercare %s, pose %s)" % [completed_during_cover, actor.pose])
 	GameState.set_flag(data.pose_before_flag, previous)
 	actor.free()
+
+
+## 早上的老K褲管是濕的，凜從屋頂回來時已經乾了（ST-97）。
+func _test_rig_follows_story_flag() -> void:
+	var data := load("res://data/npcs/ch2_old_k.tres") as NpcData
+	var wet := data.current_rig(func(_flag: StringName) -> bool: return false)
+	check(wet == "old_k/wet" and ResourceLoader.exists(RigLibrary.CHARACTER_PATH % wet) and data.current_rig(func(_flag: StringName) -> bool: return true) == "old_k",
+			"Old K's trousers are wet until Rin comes back from the roof")
+
 
 func _test_talking_and_listening() -> void:
 	var input := RigInput.new()

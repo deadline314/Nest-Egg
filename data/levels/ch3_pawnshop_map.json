@@ -82,7 +82,7 @@
   "props": [
     {"id": "pawnshop_front__tag_wall", "x": 33, "ground": true},
     {"id": "pawnshop_front__fare_jar", "x": 37, "dy": -100, "support": "prop", "support_id": "pawnshop_front__tag_wall", "support_x": 33, "ground": true},
-    {"id": "basement_door__locked_iron_door", "x": 42, "ground": true},
+    {"id": "basement_door__locked_iron_door_unlit", "x": 42, "ground": true},
     {"id": "pawnshop_front__wall_instruments", "x": 46, "y": 16, "support": "wall"},
     {"id": "pawnshop_front__counter_register", "x": 52, "ground": true},
     {"id": "pawnshop_front__locked_ledger_box", "x": 53, "dy": -20, "ground": true, "support": "prop", "support_id": "pawnshop_front__counter_register", "support_x": 52, "support_dy": 16},
@@ -107,6 +107,8 @@
     {"id": "pawnshop_kitchen__tear_off_calendar", "x": 100, "y": 16, "support": "wall"},
     {"id": "pawnshop_kitchen__bowl_shelf", "x": 83, "y": 15, "dx": -10, "dy": 8, "support": "wall"},
     {"id": "pawnshop_kitchen__scallion_window", "x": 90, "y": 16, "dx": 14, "support": "wall"},
+    {"id": "pawnshop_front__oil_stain", "x": 45, "dx": -3, "dy": 1, "ground": true},
+    {"id": "pawnshop_front__kerosene_can", "x": 45, "ground": true},
     {"id": "anchor_phone_booth__gutter_downpipe", "x": 16, "y": 19},
     {"id": "anchor_phone_booth__leaning_bicycle", "x": 12, "y": 19},
     {"id": "sunlit_district__flower_planters", "x": 28, "y": 19},

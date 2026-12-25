@@ -31,6 +31,9 @@ const MAX_OFFSET := 8.0
 ## 例如守門人停機後先站著，凜扶他坐下（旗標寫入）之後才坐在凳子上；兩個欄位都空白＝一直用 pose。
 @export var pose_before_flag: StringName = &""
 @export var pose_before: StringName = &""
+## 換外觀的條件（ST-97）：rig_before_flag 還沒寫入時用 rig_before，寫入後用 rig_id；進關卡時決定，站在眼前不會突然換掉。
+@export var rig_before_flag: StringName = &""
+@export var rig_before: String = ""
 ## 專屬工作循環（art/rigs/npc_animations.json 的 loops，例如 stir、hammer、tablet；空白＝只有待機呼吸）與幅度倍率。
 @export var loop: StringName = &""
 @export var loop_scale: float = 1.0
@@ -189,6 +192,13 @@ func validate() -> PackedStringArray:
 		else:
 			problems.append_array(talk.validate(id))
 	return problems
+
+
+## 依目前的旗標該用哪個外觀（has_flag 是旗標讀取函式，測試可替換）。
+func current_rig(has_flag: Callable) -> String:
+	if rig_before_flag != &"" and not rig_before.is_empty() and not bool(has_flag.call(rig_before_flag)):
+		return rig_before
+	return rig_id
 
 
 ## 依目前的旗標該用哪個姿勢（has_flag 是旗標讀取函式，測試可替換）。

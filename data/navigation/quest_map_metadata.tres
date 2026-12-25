@@ -6729,7 +6729,7 @@ digests = Dictionary[String, String]({
 "res://data/npcs/ch2_ledger_guard_b.tres": "7a3979f3007796e1934ba545c504ed8af452e5e74719c50cfa90f0469f14cb39",
 "res://data/npcs/ch2_notched_desk.tres": "854ebb6066b215552521b79074dde8604b167d5f7ed717363789a855c844d3ce",
 "res://data/npcs/ch2_notice_screen.tres": "2bdae041783f293a4fc0eb893233d781a3987a595d0a0c88258f13941850d4a6",
-"res://data/npcs/ch2_old_k.tres": "57df0ae02ad4ca3a8f211b48fb1870905938e2730415757880c7af6f75f4a1d3",
+"res://data/npcs/ch2_old_k.tres": "d9bf6c1be19d54b8b3f637f197bb704cb40a078eacf2877e6d8f0bed00c56b97",
 "res://data/npcs/ch2_patroller.tres": "47c0f5906d87f6a131b6cddaf3773cb44e7d628c707954c7fc863a073486b477",
 "res://data/npcs/ch2_radio.tres": "304b294d2866ef65f17b149cc4938d9c2eda680af1371b1f18776fd830e15724",
 "res://data/npcs/ch2_rent_window.tres": "b39e12b378474d70c8d8f36d49e4379e513307e62273988ec68c4b254214eef1",

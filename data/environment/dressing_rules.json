@@ -381,6 +381,7 @@
  "also": {
   "pawnshop": {
    "basement_door__locked_iron_door": "當舖後面通地下室的門（第五章劇情）",
+   "basement_door__locked_iron_door_unlit": "同一扇地下室的門，樓下沒開燈（ST-97）",
    "harbor_street__umbrella_stand": "後門門口的傘架",
    "revival_lounge__hat_coat_rack": "櫃台邊掛外套的衣帽架（BG-124）",
    "guest_book_room__folding_screen": "浴室裡隔開門口與照護那一側的屏風（BG-137）",
@@ -588,9 +589,13 @@
   "basement_door__grey_coat_on_steps": "floor_item",
   "basement_door__leaking_pipe": "wall_decor",
   "basement_door__locked_iron_door": "door",
+  "basement_door__locked_iron_door_unlit": "door",
   "basement_door__storage_rack": "tall_storage",
   "abandoned_factory__cut_shelf": "tall_storage",
   "abandoned_factory__footprints_return": "decal",
+  "pawnshop_front__wet_footprints": "decal",
+  "pawnshop_front__oil_stain": "decal",
+  "pawnshop_front__kerosene_can": "floor_item",
   "basement_door__voice_lock": "wall_decor",
   "basement_door__seal_strips": "wall_decor",
   "basement_door__wet_floor_sign": "floor_sign",

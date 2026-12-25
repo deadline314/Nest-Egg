@@ -241,7 +241,7 @@ def _configure():
 
 def _pawnshop():
     area = kit.Area("pawnshop", "當舖（赴約）", 112, GROUND, indoor=True)
-    kit.pawnshop_shell(area, lot=kit.PAWNSHOP_LOT_DAY)
+    kit.pawnshop_shell(area, lot=kit.PAWNSHOP_LOT_DAY, basement_react="basement_lamp_left_on")   # 早上門縫還亮著，她出門以後才關（ST-97）
     kit.dress_pawnshop_lot(area, "clinic__fern_pot", "harbor_street__umbrella_stand",
                            "harbor_street__steam_manhole", "anchor_phone_booth__trash_bags")
     area.stand(41, "P")

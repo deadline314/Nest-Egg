@@ -177,7 +177,11 @@ def _morning(source: ProductionSource):
     settled = receipt("ch1.commission.settled")
     stayed = flag("knows_ali_address")
     source.add("ch2_s01_morning", "S01", (("old_k", "妳醒啦？先去把頭髮擦乾，妳看水滴得到處都是喔。"),), mode="bubbles")
+    # 前三句（ST-97）：第一章結尾他說下樓看漏水，一直沒上來。凜只問一次（Frame.first_time），他沒有回答，接著就推毛巾、講水壺。
     source.add("ch2_t_s01_settle", "S01", (
+        ("rin", "你叫我擦頭髮，你自己的褲管也是濕的啊。"),
+        ("rin", "昨天你幾點上來的？我都沒聽到你鎖門。"),
+        ("old_k", "粥煮好了，今天有放地瓜。妳先去盛一碗，涼掉就不好吃了。"),
         ("old_k", "原本那個壺底都燒黑了，我換了一個新的喔。"),
         ("rin", "是誰燒黑的？"),
         ("egret", "小鬼，天穹那邊說東西沒問題，這裡是八百。"),
@@ -968,10 +972,11 @@ class Frame:
     cast: tuple[Cast, ...]
     opening: bool = False
     cues: tuple[tuple[int, tuple[dict, ...]], ...] = ()   # （第幾句台詞之前, 動作）
+    first_time: int = 0     # 前幾句（連同它們之前的動作）只在第一次演，之後重來就跳過
     dark: bool = False   # 從全黑開始，人就位、手拿好東西之後由動作裡的 reveal() 亮起來
 
 
-_PAWNSHOP_CAST = (Cast("k", towel_staging.K_X, 1, kind="old_k"), Cast("rin", towel_staging.RIN_X, -1))
+_PAWNSHOP_CAST = (Cast("k", towel_staging.K_X, 1, kind="old_k/wet"), Cast("rin", towel_staging.RIN_X, -1))
 _COLLECTION_CAST = (Cast("rin", 230, 1), Cast("ali", 300, 1), Cast("vig", COLLECTION_CLERK_X, -1, floor=COLLECTION_BEHIND))
 _COLLECTION_WORK_CAST = (*_COLLECTION_CAST[:-1], replace(_COLLECTION_CAST[-1], ground=COLLECTION_BEHIND))
 # NE-501：阿梨站在凜和利息中間。開場那兩句是對利息說的（面向右），其餘她的台詞都是對凜說的：轉向凜，不背對她說話。
@@ -993,7 +998,9 @@ FORMAL_FRAMES = {
     "ch2_t_s08_contract_revisit": Frame(RENT_WINDOW, (Cast("rin", 290, 1),), True,
         ((0, rent_window_staging.opening_steps(revisit=True)),)),
     # S01：老K把乾毛巾推過櫃臺，說「頭髮先擦乾」，凜拿起來按一下頭髮再回話。
-    "ch2_t_s01_settle": Frame(towel_staging.STAGE, _PAWNSHOP_CAST, True, ((0, tuple(towel_staging.push_steps())), (1, tuple(towel_staging.wipe_steps())))),
+    "ch2_t_s01_settle": Frame(towel_staging.STAGE, _PAWNSHOP_CAST, True, (
+        (0, towel_staging.wet_trousers()), (2, towel_staging.no_answer()),
+        (3, tuple(towel_staging.push_steps())), (4, tuple(towel_staging.wipe_steps()))), first_time=3),
     "ch2_t_s01_settled": Frame(towel_staging.STAGE, _PAWNSHOP_CAST, cues=_TOWEL_RESTS),
     "ch2_t_s01_reaction": Frame(towel_staging.STAGE, _PAWNSHOP_CAST, cues=_TOWEL_RESTS),
     "ch2_t_s01_reaction_left": Frame(towel_staging.STAGE, _PAWNSHOP_CAST, cues=_TOWEL_RESTS),
@@ -1049,6 +1056,15 @@ def _with_cues(steps: tuple[dict, ...], cues: tuple[tuple[int, tuple[dict, ...]]
     return tuple(result)
 
 
+def _first_time(steps: tuple[dict, ...], lines: int) -> tuple[dict, ...]:
+    """前 lines 句台詞和它們之前的動作標成只演一次（遊戲看過這場就跳過，見 Story）。"""
+    result = []
+    for step in steps:
+        result.append({**step, "first_time": True} if lines > 0 else step)
+        lines -= step.get("do") == "say"
+    return tuple(result)
+
+
 def _formal_frames(source: ProductionSource):
     for ident, frame in FORMAL_FRAMES.items():
         segment = source.segments.get(ident)
@@ -1057,7 +1073,7 @@ def _formal_frames(source: ProductionSource):
         opening = tuple(frame.stage.frame(frame.cast, frame.opening))
         if frame.dark:
             opening = (dict(do="fade", to=1.0, time=0.0), {**opening[0], "fade": 0.0}, *opening[1:])
-        steps = opening + _with_cues(segment.steps, frame.cues, ident)
+        steps = opening + _first_time(_with_cues(segment.steps, frame.cues, ident), frame.first_time)
         source.segments[ident] = replace(segment, mode="animated", steps=steps)
 
 def _booth_return_frames(source: ProductionSource):

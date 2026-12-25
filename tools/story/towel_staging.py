@@ -29,6 +29,8 @@ NAPE = [30, 88]             # 凜頭部貼圖上的後頸（head.png 168×199）
 TAIL = [10, 111]            # 再往下順一段馬尾（再往後手臂就到極限，停步後肩膀轉回正面時會搆不到）
 DOWN = 1.4                   # 彎著腰往檯面伸的手的方向（contact probe 量）
 IN_FRONT = [101.0, 207.0]    # 從頭後面拿下來時先經過胸前，手腕不從肩膀中間穿過去（NE-530）
+SHOT = dict(x=126.0, y=214.0, zoom=1.5)
+SHIN = (72.0, 271.0, 3.4)    # 他的小腿和腳邊的地板
 LIFTED = [110.0, 222.0]     # 離開檯面、到頭之前：布在這裡抖開；彎著腰也不擋臉
 
 
@@ -43,6 +45,21 @@ def _bend(actor: str, reason: str) -> list[dict]:
 
 def _stand(actor: str) -> list[dict]:
     return [off_counter(actor), dict(do="pose", id=actor, pose="idle"), dict(do="wait", time=.35)]
+
+
+def wet_trousers() -> tuple[dict, ...]:
+    """凜還沒開口，鏡頭先靠近他的小腿：褲管濕了，靴子旁邊一灘水。看清楚了才回到兩個人（ST-97）。
+    近的那段沒有人說話，鏡頭一直慢慢往前，不停下來。"""
+    from build_ch1_story import cam   # 晚點才引入，和 Stage.frame 一樣
+    x, y, zoom = SHIN
+    return (dict(do="wait", time=.7), dict(do="camera", pos=[x, y], zoom=zoom, time=1.3, wait=True),
+            dict(do="sfx", id="door_drip", volume=-6), dict(do="camera", pos=[x + 1, y], zoom=zoom + .15, time=1.7, wait=True),
+            cam(**SHOT, t=.8, wait_for=True, feet=FLOOR))
+
+
+def no_answer() -> tuple[dict, ...]:
+    """他沒有回答，過了一下才講粥。"""
+    return (dict(do="wait", time=1.1),)
 
 
 def layers() -> list[dict]:
@@ -106,4 +123,4 @@ def rest_steps() -> list[dict]:
     return [_look(USED), dict(do="prop_move", id="towel", to=[RETURNED_X, REST_Y], time=0, wait=True)]
 
 
-STAGE = shop_stage("ch2_pawnshop_counter", (*shop_layers("ch2_pawnshop_counter")[1], *layers()), dict(x=126.0, y=214.0, zoom=1.5))
+STAGE = shop_stage("ch2_pawnshop_counter", (*shop_layers("ch2_pawnshop_counter")[1], *layers()), SHOT)

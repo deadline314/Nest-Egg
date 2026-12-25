@@ -506,5 +506,17 @@
    "hide_flag": "ch6_lamp_bed_moved",
    "sound": "bed_roll_away"
   }
+ },
+ "morning_wet_floor": {
+  "presence": {
+   "hide_flag": "ch2_brief_done"
+  }
+ },
+ "basement_lamp_left_on": {
+  "swap": {
+   "flag": "ch4_visit_signed",
+   "prop": "basement_door__locked_iron_door_unlit",
+   "pack": "res://data/environment/scene_props/basement_door"
+  }
  }
 }

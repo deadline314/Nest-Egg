@@ -113,7 +113,11 @@ func run() -> void:
 
 
 func _test_pawnshop_towel_contact() -> void:
-	var authored: Array = Story.audit_data()["scenes"]["ch2_t_s01_settle"]["steps"]
+	var settle: Dictionary = Story.audit_data()["scenes"]["ch2_t_s01_settle"]
+	var authored: Array = Story.without_first_time(settle)["steps"]
+	var said := func(steps: Array) -> int: return steps.filter(func(step: Dictionary) -> bool: return step.get("do") == "say").size()
+	check(said.call(settle["steps"]) == said.call(authored) + 3 and authored[-1] == settle["steps"][-1],
+			"Rin asks about his wet trousers only the first time; the money and the choice stay the same (ST-97)")
 	var reach := authored.find_custom(func(step: Dictionary) -> bool:
 		return step.get("do") == "reach" and step.get("id") == "k" and step.get("prop") == "towel")
 	var push := authored.find_custom(func(step: Dictionary) -> bool:

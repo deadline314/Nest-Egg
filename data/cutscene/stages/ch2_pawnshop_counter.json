@@ -27,7 +27,7 @@
   },
   {
    "kind": "sprite",
-   "path": "res://art/environment/scene_props/basement_door/basement_door__locked_iron_door.png",
+   "path": "res://art/environment/scene_props/basement_door/basement_door__locked_iron_door_unlit.png",
    "pos": [
     -230.0,
     156.0
@@ -35,7 +35,6 @@
    "scale": 0.2699,
    "filter": "linear",
    "source_width": 249,
-   "glow": true,
    "support": "放在地面上，和關卡同一個位置"
   },
   {
@@ -147,6 +146,18 @@
    "scale": 0.1667,
    "filter": "linear",
    "source_width": 216,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_front/pawnshop_front__wet_footprints.png",
+   "pos": [
+    -550.0,
+    289.4
+   ],
+   "scale": 0.25,
+   "filter": "linear",
+   "source_width": 2464,
    "support": "放在地面上，和關卡同一個位置"
   },
   {

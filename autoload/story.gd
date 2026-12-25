@@ -1398,6 +1398,16 @@ func _can_cancel_on_skip(scene: Dictionary) -> bool:
 			and not scene.has("then") and not offers_choice(scene)
 
 
+## 演過一次的場景再來一次時，拿掉標了 first_time 的步驟（ST-97：凜只問一次他的褲管）。只有演出步驟會標，不影響結果與選項。
+static func without_first_time(scene: Dictionary) -> Dictionary:
+	var steps: Variant = scene.get("steps", [])
+	if not steps is Array:
+		return scene
+	var again := scene.duplicate()
+	again["steps"] = (steps as Array).filter(func(step: Variant) -> bool: return not (step is Dictionary and step.get("first_time") == true))
+	return again
+
+
 func _start_cinematic(id: StringName, context: Dictionary = {}, request := 0, skip_tail := false) -> void:
 	_presentation_generation += 1
 	_current_cinematic = id
@@ -1425,7 +1435,7 @@ func _start_cinematic(id: StringName, context: Dictionary = {}, request := 0, sk
 		_player = CutscenePlayer.new()
 		add_child(_player)
 		_player.finished.connect(_on_cinematic_finished)
-		_player.play(id, scene)
+		_player.play(id, without_first_time(scene) if _completed.has(id) else scene)
 		return
 	_layer.start_cinematic(id, resolved_lines(id))
 

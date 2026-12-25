@@ -410,9 +410,10 @@ func _build_visual() -> void:
 			return
 		_figure.free()
 		_figure = null
-	var rig_id := data.rig_id if ResourceLoader.exists(RigLibrary.CHARACTER_PATH % data.rig_id) else ""
+	var wanted := data.current_rig(GameState.has_flag)
+	var rig_id := wanted if ResourceLoader.exists(RigLibrary.CHARACTER_PATH % wanted) else ""
 	if data.kind == NpcData.Kind.OBJECT and rig_id.is_empty():
-		push_warning("[NpcActor] %s 格 %s 的調查外觀無法載入：%s" % [data.id, cell, data.rig_id])
+		push_warning("[NpcActor] %s 格 %s 的調查外觀無法載入：%s" % [data.id, cell, wanted])
 		return
 	var portrait := str(Story.speaker(data.speaker).get("portrait", ""))
 	_actor = CutsceneActor.new()

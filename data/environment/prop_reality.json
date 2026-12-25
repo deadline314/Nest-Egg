@@ -138,6 +138,40 @@
   "use": "地下室，他不說裡面有什麼",
   "made_of": ["metal"]
  },
+ "basement_door__locked_iron_door_unlit": {
+  "m": 1.99,
+  "kind": "moves",
+  "why": "封住的地下室入口，樓下沒開燈（ST-97）",
+  "who": "老K鎖的",
+  "use": "地下室，他不說裡面有什麼",
+  "made_of": ["metal"]
+ },
+ "pawnshop_front__kerosene_can": {
+  "m": 0.44,
+  "kind": "reacts",
+  "why": "地下室那台暖爐燒的煤油（ST-97）",
+  "who": "老K，加完油放在鐵門邊",
+  "use": "漏斗掛在把手上，倒完還滴了幾滴",
+  "made_of": ["metal"]
+ },
+ "pawnshop_front__oil_stain": {
+  "m": 0.06,
+  "kind": "still",
+  "why": "倒煤油的時候滴出來的（ST-97）",
+  "no_impact": "滲進地板的油",
+  "made_of": ["none"],
+  "who": "老K",
+  "use": "煤油桶旁邊的地上"
+ },
+ "pawnshop_front__wet_footprints": {
+  "m": 0.06,
+  "kind": "still",
+  "why": "早上有人從後院走進來，鞋子和褲管還在滴水（ST-97）",
+  "no_impact": "地上的水",
+  "made_of": ["none"],
+  "who": "老K，從後巷繞回店裡",
+  "use": "還沒乾的腳印"
+ },
  "pawnshop_front__wall_instruments": {
   "m": 1.05,
   "kind": "reacts",

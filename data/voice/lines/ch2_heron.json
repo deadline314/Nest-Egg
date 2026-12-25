@@ -5,10 +5,13 @@
    ["ch2_s01_morning_01","妳醒啦？先去把頭髮擦乾，妳看水滴得到處都是喔。","起きたか。先に髪を拭いてこい、そこらじゅう水浸しだ。","You're up? Go dry your hair first. You're dripping all over the place.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch2_t_s01_settle": [
-   ["ch2_t_s01_settle_01","原本那個壺底都燒黑了，我換了一個新的喔。","あのやかん、底が真っ黒でな。新しいのに替えたぞ。","The bottom of that kettle burned black. I got us a new one.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch2_t_s01_settle_02","是誰燒黑的？","誰が焦がしたんだよ。","And whose fault was that?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch2_t_s01_settle_03","小鬼，天穹那邊說東西沒問題，這裡是八百。","お嬢、天穹が品物に問題なしって。これ、八百。","Kid, Skydome says the goods check out. Here's eight hundred.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch2_t_s01_settle_04","照老規矩，我拿八十，妳拿七百二。","いつもどおり、わしが八十、お前が七百二十だ。","Same as always. Eighty for me, seven-twenty for you.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch2_t_s01_settle_01","你叫我擦頭髮，你自己的褲管也是濕的啊。","人に髪を拭けって言っといて、自分もズボンの裾がびしょびしょじゃないか。","You tell me to dry my hair, and your own trouser legs are soaking wet.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_s01_settle_02","昨天你幾點上來的？我都沒聽到你鎖門。","昨日、何時に上がってきた？　鍵をかける音、聞こえなかったけど。","What time did you come up last night? I never heard you lock the door.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_s01_settle_03","粥煮好了，今天有放地瓜。妳先去盛一碗，涼掉就不好吃了。","粥ができとるぞ。今日は芋入りだ。冷めるとまずいから、先に一杯よそってこい。","The porridge is ready, and there's sweet potato in it today. Go get yourself a bowl before it goes cold.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_s01_settle_04","原本那個壺底都燒黑了，我換了一個新的喔。","あのやかん、底が真っ黒でな。新しいのに替えたぞ。","The bottom of that kettle burned black. I got us a new one.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_s01_settle_05","是誰燒黑的？","誰が焦がしたんだよ。","And whose fault was that?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch2_t_s01_settle_06","小鬼，天穹那邊說東西沒問題，這裡是八百。","お嬢、天穹が品物に問題なしって。これ、八百。","Kid, Skydome says the goods check out. Here's eight hundred.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_s01_settle_07","照老規矩，我拿八十，妳拿七百二。","いつもどおり、わしが八十、お前が七百二十だ。","Same as always. Eighty for me, seven-twenty for you.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch2_t_s01_settled": [
    ["ch2_t_s01_settled_01","抽一成就有保單，算很便宜了。","一割で保険なら安いもんだ。","Ten percent for a policy. That's cheap.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],

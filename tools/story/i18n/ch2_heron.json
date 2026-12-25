@@ -1099,6 +1099,18 @@
   "ja": "起きたか。先に髪を拭いてこい、そこらじゅう水浸しだ。",
   "en": "You're up? Go dry your hair first. You're dripping all over the place."
  },
+ "你叫我擦頭髮，你自己的褲管也是濕的啊。": {
+  "ja": "人に髪を拭けって言っといて、自分もズボンの裾がびしょびしょじゃないか。",
+  "en": "You tell me to dry my hair, and your own trouser legs are soaking wet."
+ },
+ "昨天你幾點上來的？我都沒聽到你鎖門。": {
+  "ja": "昨日、何時に上がってきた？　鍵をかける音、聞こえなかったけど。",
+  "en": "What time did you come up last night? I never heard you lock the door."
+ },
+ "粥煮好了，今天有放地瓜。妳先去盛一碗，涼掉就不好吃了。": {
+  "ja": "粥ができとるぞ。今日は芋入りだ。冷めるとまずいから、先に一杯よそってこい。",
+  "en": "The porridge is ready, and there's sweet potato in it today. Go get yourself a bowl before it goes cold."
+ },
  "原本那個壺底都燒黑了，我換了一個新的喔。": {
   "ja": "あのやかん、底が真っ黒でな。新しいのに替えたぞ。",
   "en": "The bottom of that kettle burned black. I got us a new one."

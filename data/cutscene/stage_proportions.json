@@ -499,6 +499,10 @@
   "pawnshop_front__fee_ledger_flat": {
    "kind": "notebook"
   },
+  "pawnshop_front__wet_footprints": {
+   "kind": "crate",
+   "exempt": "地上的濕腳印，只有兩個世界像素高；照關卡同一個大小"
+  },
   "pawnshop_front__leak_bucket": {
    "kind": "crate",
    "exempt": "水桶連著上方的水滴；照關卡同一個大小（桶身約 0.2H，水滴從天花板落下）"
@@ -657,6 +661,10 @@
    "kind": "wall_decor"
   },
   "basement_door__locked_iron_door": {
+   "kind": "door",
+   "exempt": "地下室的鐵門（約 1.17H）；照關卡同一個大小"
+  },
+  "basement_door__locked_iron_door_unlit": {
    "kind": "door",
    "exempt": "地下室的鐵門（約 1.17H）；照關卡同一個大小"
   },
