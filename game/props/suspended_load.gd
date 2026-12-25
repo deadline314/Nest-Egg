@@ -36,6 +36,18 @@ const SLING_COLOR := Color("7d6a45")
 const SLING_SHADE := Color("2e2618")
 const FALL_GRAVITY := 1400.0
 const MAX_FALL_SPEED := 720.0
+## 扣環斷掉到開始往下掉之間停一下（秒）；貨箱先往下沉一點，看得出重量剛脫離。
+const LET_GO_SECONDS := 0.09
+const LET_GO_PIXELS := 2.0
+## 少了重量的鏈條先往上彈（縮成原本的幾成）、再整串落回原長，來回幾下。
+const RECOIL := 0.42
+const RECOIL_RATE := 11.0
+const RECOIL_DECAY := 4.5
+## 落地：木板裂開掉木屑、近處停格一下、旁邊的小東西跳起來（NE-662，design/11-free-assets/PROP_WEIGHT.md）。
+const SPLINTERS := {"color": "#a5855a", "speed": 190.0, "size": 3.2}
+const LAND_HITSTOP := 0.045
+const LAND_NEAR := 340.0
+const LAND_JOLT_REACH := 96.0
 ## 吊著時的輕微擺動（世界像素、每秒弧度）；「減少動態」時不擺。
 const SWAY_PIXELS := 0.8
 const SWAY_RATE := 1.3
@@ -78,6 +90,10 @@ var _hang_height := 64.0
 var _rig_scale := 1.0
 var _drop := 0.0  # 貨箱底部目前離地多高（像素）
 var _fall_speed := 0.0
+var _let_go := 0.0
+var _since_snap := 0.0
+var _body_id: StringName
+var _body: Sprite2D
 var _time := 0.0
 var _snap := 0.0
 var _nudge := 0.0
@@ -132,9 +148,9 @@ func _ready() -> void:
 	_cargo = Node2D.new()
 	_cargo.name = "Cargo"
 	add_child(_cargo)
-	var body_id := FixtureArt.breakable_body(BreakableData.Look.CRATE)
-	var art := FixtureArt.attach(_cargo, body_id, Vector2(-size_px.x * 0.5, -size_px.y), size_px) if body_id != &"" else null
-	if art == null:
+	_body_id = FixtureArt.breakable_body(BreakableData.Look.CRATE)
+	_body = FixtureArt.attach(_cargo, _body_id, Vector2(-size_px.x * 0.5, -size_px.y), size_px) if _body_id != &"" else null
+	if _body == null:
 		var fallback := _Fallback.new()
 		fallback.size = size_px
 		_cargo.add_child(fallback)
@@ -220,6 +236,8 @@ func release() -> void:
 		return
 	state = State.FALLING
 	_fall_speed = 0.0
+	_let_go = LET_GO_SECONDS
+	_since_snap = 0.0
 	_snap = 1.0
 	_rattle = 1.0
 	_stop_hits()
@@ -239,6 +257,10 @@ func _stop_hits() -> void:
 func _physics_process(delta: float) -> void:
 	if state != State.FALLING:
 		return
+	if _let_go > 0.0:
+		_let_go -= delta
+		_place_cargo()
+		return
 	_fall_speed = minf(_fall_speed + FALL_GRAVITY * delta, MAX_FALL_SPEED)
 	_drop -= _fall_speed * delta
 	if _drop <= 0.0:
@@ -256,6 +278,7 @@ func _process(delta: float) -> void:
 		_rattle = move_toward(_rattle, 0.0, delta / RATTLE_SECONDS)
 	if _snap > 0.0:
 		_snap = move_toward(_snap, 0.0, delta / SNAP_SECONDS)
+		_since_snap += delta
 		_chain.queue_redraw()
 	if state == State.HANGING and not Settings.get_reduce_ui_motion():
 		_place_cargo()
@@ -267,7 +290,7 @@ func _place_cargo() -> void:
 	var sway := 0.0
 	if state == State.HANGING and not Settings.get_reduce_ui_motion():
 		sway = sin(_time * SWAY_RATE + float(cell.x)) * (SWAY_PIXELS + _nudge * NUDGE_PIXELS) + sin(_time * RATTLE_RATE) * RATTLE_PIXELS * _rattle
-	var sink := jolt()
+	var sink := jolt() if state != State.FALLING else LET_GO_PIXELS * (1.0 - _let_go / LET_GO_SECONDS) if _let_go > 0.0 else 0.0
 	_cargo.position = Vector2(sway, -_drop + sink)
 	_shackle.position = Vector2(0.0, -size_px.y - hook_bottom_above_cargo() - hook_pixels() - (WEAK_LINK_PIXELS * _rig_scale + sink) * 0.5)
 	_shackle.scale = Vector2.ONE / ReleaseShackle.DENSITY * maxf(_rig_scale, 0.7)   # 可以射的那一環再小也要看得出來
@@ -286,6 +309,13 @@ func jolt() -> float:
 	return sin(since / JOLT_SECONDS * PI) * (JOLT_PIXELS + _nudge * 1.5)
 
 
+## 鏈條現在是原長的幾成：斷掉那一刻往上彈，幾下之後回到原長。「減少動態」時不彈。
+func chain_stretch() -> float:
+	if state == State.HANGING or _snap <= 0.0 or Settings.get_reduce_ui_motion():
+		return 1.0
+	return 1.0 - RECOIL * exp(-RECOIL_DECAY * _since_snap) * absf(sin(RECOIL_RATE * _since_snap))
+
+
 ## 吊鉤底邊（吊著時鏈條加鉤子的最下端）相對於貨箱頂多高：吊環在開口裡，吊帶從吊環往下繞貨箱。
 func hook_bottom_above_cargo() -> float:
 	return RING_ABOVE_CARGO - HOOK_THROAT_UP
@@ -301,6 +331,7 @@ func _land(with_effects: bool) -> void:
 	_drop = 0.0
 	_shape_node.set_deferred(&"disabled", false)
 	_shackle.hide()
+	FixtureArt.damage(_body, _body_id, 0.0, size_px)
 	CoverSpots.register(self, Rect2(global_position - Vector2(size_px.x * 0.5, size_px.y), size_px))
 	_stop_hits()
 	if _prompt != null:
@@ -319,7 +350,13 @@ func _land(with_effects: bool) -> void:
 	blast.position = global_position + Vector2(0.0, -size_px.y * 0.5)
 	Fx.add_world_node(blast)
 	Fx.dust(global_position, 9, size_px.x)
-	Fx.impact(global_position, Vector2.UP, Palette.TERRAIN_TOP, 8)
+	for side: float in [-1.0, 1.0]:
+		GunFx.chips(SPLINTERS, Fx.particles(5), global_position + Vector2(side * size_px.x * 0.4, -4.0), Vector2(side, -0.9).normalized(), Color.WHITE)
+	for node in get_tree().get_nodes_in_group(PropImpact.GROUP):
+		(node as PropImpact).jolt(global_position, LAND_JOLT_REACH)
+	var camera := get_viewport().get_camera_2d()
+	if camera != null and camera.get_screen_center_position().distance_to(global_position) <= LAND_NEAR:
+		Feel.hitstop(LAND_HITSTOP)
 	Feel.shake_strength(4.0, 0.22, Vector2.DOWN, global_position)
 	# 貨箱沒有破：木頭砸地的重響，不是打碎的聲音。
 	Sfx.play(&"load_land", -1.0)
@@ -394,7 +431,7 @@ class _Chain:
 		var angle := -atan2(host._cargo.position.x, length) if hanging else sin(host._time * SuspendedLoad.SNAP_RATE) * SuspendedLoad.SNAP_SWING * host._snap
 		if not hanging and not Settings.get_reduce_ui_motion():
 			angle += sin(host._time * SuspendedLoad.RATTLE_RATE) * SuspendedLoad.RATTLE_ANGLE * host._rattle
-		draw_set_transform(Vector2(0.0, top), angle)
+		draw_set_transform(Vector2(0.0, top), angle, Vector2(1.0, host.chain_stretch()))
 		var end_at := SuspendedLoad.HOOK_FROM if hanging else SuspendedLoad.WEAK_LINK_FROM
 		if texture != null:
 			_draw_links(length, end_at)

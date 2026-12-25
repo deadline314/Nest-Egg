@@ -604,6 +604,13 @@ func _test_suspended_load() -> void:
 			break
 		await physics_frames(1)
 	check(crate.state == SuspendedLoad.State.FALLING and not crate.hurtbox.enabled and not chain.enabled, "a player bullet through the shackle drops the crate")
+	await runner.get_tree().physics_frame
+	check(crate.drop_height() == crate._hang_height, "the crate hangs in the air for a moment before it falls")
+	var shortest := 1.0
+	for i in 20:
+		await physics_frames(1)
+		shortest = minf(shortest, crate.chain_stretch())
+	check(shortest < 0.95, "without the weight the chain jumps up")
 	check(not crate._shackle.visible, "the shackle is gone once it is shot off")
 	for i in 180:
 		if crate.state == SuspendedLoad.State.LANDED:
