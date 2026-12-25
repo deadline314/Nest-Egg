@@ -189,6 +189,8 @@ const HEEL_UP := 0.6
 const CARRY_SWAY := Vector2(0.05, 0.9)
 ## 單手垂著槍時，槍口離地至少多少。
 const STAND_CLEARANCE := 3.0
+## 拿槍的手肘最多往背後頂多少（上臂長度的比例）；槍口往下時手肘不從背後冒出來。
+const ELBOW_BEHIND := 0.2
 
 var _rig: CharacterRig
 var _angles: Dictionary[StringName, float] = {}
@@ -2374,8 +2376,10 @@ func _solve_arms(input: RigInput, aim_angle: float) -> void:
 	var reach: float = anchor[2] * reach_scale * readiness.reach_scale() + readiness.offset(&"reach") + readiness.stock() - _recoil * float((_motion["recoil"] as Dictionary)["reach"])
 	var aim := Vector2.RIGHT.rotated(aim_angle)
 	var lift := 0.0
+	var room := 0.0
+	var floor_limited := false
 	if not weapon.is_empty():
-		var floor_limited := input.on_floor and input.crouching and input.crouched_muzzle_clearance > 0.0 and not _dash_sole.is_empty() and aim.y > 0.0
+		floor_limited = input.on_floor and input.crouching and input.crouched_muzzle_clearance > 0.0 and not _dash_sole.is_empty() and aim.y > 0.0
 		var minimum := 0.0
 		var maximum := INF
 		var folded_elbow_limit := 0.0
@@ -2407,7 +2411,9 @@ func _solve_arms(input: RigInput, aim_angle: float) -> void:
 					folded_elbow_limit = maxf(folded_elbow_limit, -along + sqrt(folded_squared))
 		if minimum <= maximum:
 			reach = clampf(reach, minimum, maximum)
+			room = maximum - reach
 			if floor_limited:
+				room = 0.0
 				var muzzle_offset := _to_muzzle
 				var cleared_max := (_dash_floor - input.crouched_muzzle_clearance - anchor_point.y - muzzle_offset.rotated(aim_angle).y) / aim.y
 				# Stay on the original side of the fully folded elbow to keep both grips planted.
@@ -2419,6 +2425,9 @@ func _solve_arms(input: RigInput, aim_angle: float) -> void:
 	var grip := anchor_point + aim * reach - Vector2(_carry_sway * CARRY_SWAY.y, 0.0)
 	if lift > 0.001:
 		grip = _lift_crouched_grip(input, weapon, grip, aim_angle, lift)
+	if not weapon.is_empty():
+		var kick := aim * (_recoil * float((_motion["recoil"] as Dictionary)["reach"]))
+		grip = (_elbow_beside(input, grip + kick, aim_angle, room, floor_limited) - kick).lerp(grip, readiness.stand)   # 垂著的槍有自己的位置，舉起來時慢慢交接
 
 	var gun_angle := aim_angle
 	var gun_grip := grip
@@ -2523,6 +2532,65 @@ func _hang_far_arm(input: RigInput) -> void:
 	_set_rotation(&"arm_back_upper", far_hang.x + far_swing)
 	_set_rotation(&"arm_back_lower", far_hang.y - _arm_run_bend(input))
 	_set_rotation(&"hand_back", HAND_FOLLOWS_FOREARM)
+
+
+## 槍口往下時兩隻手肘都留在身邊：先沿著槍的方向往前伸（最多 room，彈道不變），還不夠才把槍移到身體前面，槍口角度不動。
+## 站著時先繞著肩膀往前抬，再往前平移；蹲著時（low）高度不動、只平移，槍口才不會戳到地。
+func _elbow_beside(input: RigInput, grip: Vector2, angle: float, room: float, low: bool) -> Vector2:
+	if _elbow_excess(input, grip, angle) <= 0.0:
+		return grip
+	grip = _slide_elbow_in(input, grip, angle, Vector2.RIGHT.rotated(angle), room)
+	if not low:
+		var pivot: Vector2 = _global_pos[&"arm_front_upper"] + _rig.hand_grip_offset(&"hand_front").rotated(angle)
+		grip = pivot + (grip - pivot).rotated(-maxf(0.0, _elbow_excess(input, grip, angle)))
+	return _slide_elbow_in(input, grip, angle, Vector2.RIGHT, _forward_room(input, grip, angle))
+
+
+## 握把往 way 最少要移多少，手肘才回到上限以內；移到 room 還不夠就停在 room。
+func _slide_elbow_in(input: RigInput, grip: Vector2, angle: float, way: Vector2, room: float) -> Vector2:
+	if _elbow_excess(input, grip, angle) <= 0.0:
+		return grip
+	var near := 0.0
+	var far := maxf(room, 0.0)
+	if _elbow_excess(input, grip + way * far, angle) <= 0.0:
+		for i in 6:
+			var half := (near + far) * 0.5
+			if _elbow_excess(input, grip + way * half, angle) > 0.0:
+				near = half
+			else:
+				far = half
+	return grip + way * far
+
+
+## 槍還能往身體前面平移多少，兩隻手都還握得到。
+func _forward_room(input: RigInput, grip: Vector2, angle: float) -> float:
+	var room := INF
+	for chain: Array in ARM_CHAINS:
+		var hand: StringName = chain[2]
+		var arm := limb_of(chain[0])
+		if arm == null or (hand == &"hand_back" and (not input.two_handed or input.shield_forward)):
+			continue
+		var fore := _to_foregrip if hand == &"hand_back" else Vector2.ZERO
+		var wrist: Vector2 = grip + (fore - _rig.hand_grip_offset(hand)).rotated(angle) - _global_pos[chain[0]]
+		var length := arm.length_upper + arm.length_lower - 0.01
+		room = minf(room, sqrt(maxf(0.0, length * length - wrist.y * wrist.y)) - wrist.x)
+	return maxf(room, 0.0)
+
+
+## 槍握在 grip、朝 angle 時，頂得比較後面的那隻上臂超過上限多少弧度。
+func _elbow_excess(input: RigInput, grip: Vector2, angle: float) -> float:
+	var worst := -INF
+	for chain: Array in ARM_CHAINS:
+		var hand: StringName = chain[2]
+		var arm := limb_of(chain[0])
+		if arm == null or (hand == &"hand_back" and (not input.two_handed or input.shield_forward)):
+			continue
+		var fore := _to_foregrip + input.support_hand if hand == &"hand_back" else Vector2.ZERO
+		var wrist: Vector2 = grip + (fore - _rig.hand_grip_offset(hand)).rotated(angle) - _global_pos[chain[0]]
+		var distance := clampf(wrist.length(), 0.01, arm.length_upper + arm.length_lower - 0.01)
+		var bend := acos(clampf((arm.length_upper * arm.length_upper + distance * distance - arm.length_lower * arm.length_lower) / (2.0 * arm.length_upper * distance), -1.0, 1.0))
+		worst = maxf(worst, wrist.angle() + bend - PI * 0.5 - asin(ELBOW_BEHIND))
+	return worst
 
 
 ## 握把從 grip 移到離前肩 (x, y) 的地方，weight 是移了幾成；手搆不到就停在搆得到的地方。

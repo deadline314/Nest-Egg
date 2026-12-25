@@ -18,6 +18,7 @@ func run() -> void:
 	_test_cues()
 	await _test_rin_transitions()
 	await _test_rin_walks_naturally()
+	await _test_elbow_stays_beside_when_aiming_down()
 	await _test_legacy_unchanged()
 
 
@@ -193,6 +194,38 @@ func _test_rin_walks_naturally() -> void:
 		check(steepest < 0.5, "%s: the back foot leaves the ground without standing on its toes (%.2f rad)" % [id, steepest])
 		check(flat > planted * 0.5, "%s: the whole sole is on the ground for most of the step (%d of %d frames)" % [id, flat, planted])
 		holder.queue_free()
+	await runner.get_tree().process_frame
+
+
+## 往下瞄準時（NE-700）：手肘留在身邊，手仍然握在握把上，槍口照瞄準的角度。
+func _test_elbow_stays_beside_when_aiming_down() -> void:
+	for skin: String in ["rin", "trooper", "heavy_gunner"]:
+		for id: String in (GUNS if skin == "rin" else ["rifle"]):
+			var rig := CharacterRig.new()
+			runner.get_tree().root.add_child(rig)
+			rig.setup(skin)
+			rig.set_weapon(id)
+			var animator := rig.animator as HumanoidAnimator
+			for crouching: bool in [false, true]:
+				var input := RigInput.new()
+				input.crouching = crouching
+				var behind := 0.0
+				var slip := 0.0
+				var tilt := 0.0
+				for degrees in range(0, 90, 10):
+					input.aim_dir = Vector2.RIGHT.rotated(deg_to_rad(degrees))
+					for i in 40:
+						rig.animate(DT, input)
+					for side: String in ["front", "back"]:
+						var upper := animator.bone_pos(StringName("arm_%s_lower" % side)) - animator.bone_pos(StringName("arm_%s_upper" % side))
+						behind = maxf(behind, -upper.x / upper.length())
+					var root := rig.weapon_root()
+					slip = maxf(slip, root.position.distance_to(animator.bone_pos(&"hand_front") + rig.hand_grip_offset(&"hand_front").rotated(root.rotation)))
+					tilt = maxf(tilt, absf(angle_difference(root.rotation, deg_to_rad(degrees))))
+				var where := "%s %s%s" % [skin, id, " crouching" if crouching else ""]
+				check(behind < HumanoidAnimator.ELBOW_BEHIND * 2.0, "%s: aiming down does not push either elbow out behind the back (%.2f)" % [where, behind])
+				check(slip < 0.1 and tilt < 0.02, "%s: the hand stays on the grip and the barrel on the aim (%.2f px, %.3f rad)" % [where, slip, tilt])
+			rig.queue_free()
 	await runner.get_tree().process_frame
 
 
