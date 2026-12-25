@@ -1,5 +1,5 @@
 {
- "_說明": "看門狗把鍊子繞在柱子上（ST-90 的 2-1）：愈繞愈短，被扯住；工人牽著牠反方向走，鍊子鬆開，兩個走出窗子。鐵網窗的兩張圖由 tools/assets/draw_dog_window.py 組出來。",
+ "_說明": "看門狗把鍊子繞在柱子上（ST-90 的 2-1）：愈繞愈短，被扯住；工人牽著牠反方向走，鍊子鬆開，兩個走出窗子。後牆和燈畫在街道的牆上（後門旁的大滑門裡），這裡只有前面那片鐵網。",
  "flag": "ch1_act_dog_wound_up",
  "zone": [
   193,
@@ -10,25 +10,25 @@
  "cast": {
   "worker": {
    "npc": "res://data/npcs/ch1_dog_handler.tres",
-   "col": 192.5,
+   "col": 191.6,
    "window": [
-    194,
-    200.9,
-    2,
-    77
+    193.1,
+    198.9,
+    1,
+    68
    ]
   }
  },
  "dogs": {
   "dog": {
-   "col": 198,
+   "col": 196.2,
    "full": 3,
    "turns": 1,
    "window": [
-    194,
-    200.9,
-    2,
-    77
+    193.1,
+    198.9,
+    1,
+    68
    ]
   }
  },
@@ -62,7 +62,7 @@
   {
    "do": "walk",
    "who": "worker",
-   "col": 194.4,
+   "col": 193.4,
    "speed": 40
   },
   {
@@ -94,7 +94,7 @@
   {
    "do": "walk",
    "who": "worker",
-   "col": 200.6,
+   "col": 198.7,
    "speed": 42
   },
   {
@@ -107,7 +107,7 @@
   {
    "do": "walk",
    "who": "worker",
-   "col": 194.6,
+   "col": 193.6,
    "speed": 42
   },
   {
@@ -120,7 +120,7 @@
   {
    "do": "walk",
    "who": "worker",
-   "col": 200.9,
+   "col": 199.0,
    "speed": 42
   },
   {
@@ -133,7 +133,7 @@
   {
    "do": "walk",
    "who": "worker",
-   "col": 194.2,
+   "col": 193.2,
    "speed": 44
   },
   {
@@ -151,43 +151,17 @@
   }
  ],
  "props": {
-  "back": {
-   "texture": "res://art/props/dog_window/back.png",
-   "scale": 0.25,
-   "grip": [
-    220,
-    300
-   ],
-   "layer": -11,
-   "at": [
-    196.95,
-    2
-   ]
-  },
-  "lamp": {
-   "texture": "res://art/environment/scene_props/lamps/lamps__cage_worklight.png",
-   "scale": 0.1,
-   "grip": [
-    41,
-    0
-   ],
-   "layer": -10,
-   "at": [
-    198.4,
-    77
-   ]
-  },
   "mesh": {
    "texture": "res://art/props/dog_window/mesh.png",
-   "scale": 0.245,
+   "scale": 0.25,
    "grip": [
-    251,
-    340
+    200,
+    280
    ],
    "layer": 22,
    "at": [
-    196.95,
-    -1
+    196.0,
+    0
    ]
   }
  }

@@ -2142,7 +2142,7 @@ def build_street():
     # 倉庫後門：守衛進出的小門，門縫透出裡面的燈（ST-90）。
     area.prop('door_parts__steel_frame', 191, y=51, support='wall')
     area.prop('door_parts__steel_leaf', 191, y=51, dx=5, support='wall')
-    area.prop('common__pen_gate', 192, y=51, dx=14, support='wall')                 # 大滑門裡面的鐵網：看門狗平常關在裡面
+    # 大滑門裡面關著看門狗：狗和前面的鐵網由 data/street_acts/ch1_dog_wound_up.json 擺。
     # 吃麵的守衛（NE-682）：自己找這張桌子坐下，被驚動才站起來。桌子原本在裂牆那個角落，那裡只留裂牆和往右的路（BG-157），移到倉庫門邊的燈下；上面有鐵皮雨遮，不然麵是淋著雨吃。
     area.prop('dawn_noodle_stall__noodle_bowls_table', 200, y=51, dx=8)
     area.prop('harbor_street__tin_eave', 200, y=43, dx=8, support='wall')
