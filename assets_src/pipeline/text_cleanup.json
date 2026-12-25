@@ -39749,26 +39749,6 @@
     "nursing_ward__bed_curtain_n.png": "e8c1fee68dcfd981548e0b7a9c577767548777778c8049653284473f92f656c7"
    }
   },
-  "nursing_ward__bedside_locker": {
-   "texture": "art/environment/scene_props/nursing_ward/nursing_ward__bedside_locker.png",
-   "source_sha256": "fa8d8563069406723b603b9f212afd1b0a926a259cd8513518590f61f3095550",
-   "source_commit": "5efc6a74f",
-   "steps": [
-    {
-     "name": "rim",
-     "paint": {
-      "kind": "rim"
-     },
-     "record": {
-      "pixels_sha256": "a2d569d857f5c642a85171d64cb9ebee0b15fcc2ca48fd516875d59df8051548"
-     }
-    }
-   ],
-   "result_sha256": {
-    "nursing_ward__bedside_locker.png": "535aa1e6fad9b2d0ef58e930b34bc42182d1d031c328834316ad3a9f1ef39f85",
-    "nursing_ward__bedside_locker_n.png": "73dbc9309a820368408a3b4c2f1c159ea2389b0b77ef46c8406b1658789ff1ad"
-   }
-  },
   "nursing_ward__bedside_radio": {
    "texture": "art/environment/scene_props/nursing_ward/nursing_ward__bedside_radio.png",
    "source_sha256": "426af244bdc30b20671166aa2104ff13de95dde78b71a7bfd297ed84b865aee4",

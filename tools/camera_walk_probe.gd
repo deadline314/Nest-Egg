@@ -7,7 +7,8 @@ extends Node
 ## 這是鏡頭與地圖的量測，不是實際打一輪：敵人出現的節奏、手感仍要人玩過。
 ## 用法（不需要顯示卡）：
 ##   godot --headless --fixed-fps 60 --path . res://tools/camera_walk_probe.tscn -- --out=<絕對資料夾>
-##     [--level=ch1_street,ch1_warehouse] [--profile=level_wide] [--tag=<名稱>]
+##     [--level=ch1_street,ch1_warehouse] [--profile=level_wide] [--rise=0] [--lead=0] [--falls] [--tag=<名稱>]
+##   --rise=0 關掉平地的上抬量、--lead=0 關掉下落時的提前量（兩個都關就是 BG-162 之前的構圖）；--falls 只量「從邊緣走下去，落地前幾秒看得到落點」。
 ##   --profile=level_wide 用拉近前的鏡頭設定重量一次，兩份結果可以對照。
 ## 輸出 <tag>-camera-walk.json，並逐關印一行摘要。
 
@@ -25,6 +26,9 @@ var _out := ""
 var _tag := "level"
 var _levels: PackedStringArray = []
 var _profile := &""
+var _rise := -1.0
+var _lead := -1.0
+var _falls := false
 
 
 func _ready() -> void:
@@ -35,6 +39,12 @@ func _ready() -> void:
 			_levels = arg.trim_prefix("--level=").split(",", false)
 		elif arg.begins_with("--profile="):
 			_profile = StringName(arg.trim_prefix("--profile="))
+		elif arg.begins_with("--rise="):
+			_rise = float(arg.trim_prefix("--rise="))
+		elif arg.begins_with("--lead="):
+			_lead = float(arg.trim_prefix("--lead="))
+		elif arg == "--falls":
+			_falls = true
 		elif arg.begins_with("--tag="):
 			_tag = arg.trim_prefix("--tag=")
 	if _levels.is_empty():
@@ -82,6 +92,10 @@ func _walk(level_id: String, data: LevelData) -> Dictionary:
 		return {"level": level_id, "error": "no camera"}
 	if _profile != &"":
 		camera.tuning = CameraTuning.profile(_profile)
+	if _rise >= 0.0:
+		camera.tuning.flat_rise = _rise
+	if _lead >= 0.0:
+		camera.tuning.fall_lead = _lead
 	var layout: LevelLayout = level._layout
 	# 遭遇區的敵人要主角走進去才會出現：先沿著每一層地面走一遍把牠們都叫出來，再開始量。
 	for y in range(1, layout.height - 1):
@@ -97,6 +111,12 @@ func _walk(level_id: String, data: LevelData) -> Dictionary:
 	for enemy in enemies:
 		enemy.set_physics_process(false)
 	var result := {"level": level_id, "zoom": camera.tuning.zoom, "enemies": enemies.size()}
+	if _falls:
+		result.merge(await _measure_falls(layout, player, camera))
+		_release_aim()
+		level.queue_free()
+		await _frames(6)
+		return result
 	result.merge(await _measure_drops(layout, player, camera))
 	result.merge(await _measure_platforms(layout, player, camera))
 	for enemy in enemies:
@@ -144,6 +164,49 @@ func _measure_drops(layout: LevelLayout, player: Player, camera: LevelCamera) ->
 				if worst.size() < 12:
 					worst.append({"tile": [x, y], "dir": dir, "drop_tiles": drop_tiles, "visible_aiming_down": not still})
 	return {"drops": total, "drops_blind": blind, "drops_blind_aiming_down": blind_aim, "drops_blind_list": worst}
+
+
+## 從每個落差的邊緣直接走下去（不停下來看）：落點在落地前幾秒進畫面。
+func _measure_falls(layout: LevelLayout, player: Player, camera: LevelCamera) -> Dictionary:
+	var falls: Array[Dictionary] = []
+	for y in range(1, layout.height - 1):
+		for x in range(1, layout.width - 1):
+			for dir: int in [-1, 1]:
+				var nx := x + dir
+				if not _standable(layout, x, y) or nx < 1 or nx >= layout.width - 1 or not _empty(layout, nx, y) or _is_floor(layout, nx, y + 1):
+					continue
+				var land_y := layout.floor_below(nx, y + 1)
+				if land_y == INF or int(land_y / layout.tile_size) - (y + 1) < MIN_DROP_TILES:
+					continue
+				await _stand(player, layout, x, y, Vector2(dir, 0), 12)
+				camera.snap_to_target()
+				var top := player.global_position.y
+				player.global_position.x = (nx + 0.5) * layout.tile_size
+				var frames := 0
+				var seen_at := -1
+				var head_lost := 0
+				while frames < 240:
+					await get_tree().physics_frame
+					frames += 1
+					if seen_at < 0 and _visible(camera, Vector2(player.global_position.x, land_y)):
+						seen_at = frames
+					head_lost += int(not _visible(camera, player.global_position - Vector2(0.0, 46.0)))
+					if player.is_on_floor() and player.global_position.y > top + 8.0:
+						break
+				if frames < 240:
+					falls.append({"tile": [x, y], "dir": dir, "drop_tiles": int((player.global_position.y - top) / layout.tile_size),
+							"seen_before_landing": snappedf((frames - seen_at) / 60.0, 0.01) if seen_at >= 0 else 0.0,
+							"head_off_screen": head_lost})
+	var least := INF
+	var late := 0
+	var lost := 0
+	for fall in falls:
+		least = minf(least, float(fall["seen_before_landing"]))
+		late += int(float(fall["seen_before_landing"]) < 0.12)
+		lost += int(int(fall["head_off_screen"]) > 0)
+	print("CAMERA_FALLS rise %.0f lead %.2f: falls %d, landing seen at least %.2f s ahead, under 0.12 s: %d, head off screen: %d" % [
+			camera.tuning.flat_rise, camera.tuning.fall_lead, falls.size(), least, late, lost])
+	return {"falls": falls}
 
 
 ## 單向平台：每一段平台的左右端，站在外側兩格的地面上面向它。

@@ -68,18 +68,22 @@ var _aim_look := Vector2.ZERO
 var _kick := Vector2.ZERO
 var _look := 0.0
 var _fall_look := 0.0
+## 掉到原本站的地方下面時，鏡頭往下提前多少（BG-162）：補回跟隨的延遲，落地前就看得到落點。在原地跳不會有。
+var _fall_lead := 0.0
 var _anchor_y := 0.0
 ## 背後交戰中的敵人要留在畫面裡所需的距離（世界像素，0＝背後沒有威脅）。
 var _rear_room := 0.0
 var _restrained_view := Vector2.ZERO
 var _engaged_nearby := false
-## 打鬥的構圖：剩幾秒（0＝不在打）、鏡頭該離主角多遠（往對手那邊）、上抬量的目標與目前值。
+## 打鬥的構圖：剩幾秒（0＝不在打）、鏡頭該離主角多遠（往對手那邊）。
 var _fight_left := 0.0
 var _fight_look := 0.0
 ## 最近的對手在主角的左邊或右邊多遠。
 var _fight_nearest := 0.0
-var _fight_rise_goal := 0.0
-var _fight_rise := 0.0
+## 腳下是實心地面時鏡頭往上抬、少看地底（BG-162；打鬥從 NE-669 起就這樣）：目標與目前值。
+var _rise_goal := 0.0
+var _rise := 0.0
+var _under_feet := PhysicsPointQueryParameters2D.new()
 ## 畫面裡有敵人站在較高處時鏡頭要上抬的量（世界像素）：目標與目前值。
 var _lift_goal := 0.0
 var _lift := 0.0
@@ -144,6 +148,7 @@ func _ready() -> void:
 	EventBus.camera_kick.connect(_on_camera_kick)
 	EventBus.camera_zoom_pulse.connect(_on_zoom_pulse)
 	_ledge_ray.collision_mask = Layers.SOLID
+	_under_feet.collision_mask = Layers.WORLD
 	_shake_reader = func() -> float: return snappedf(offset.length(), 0.1)
 	_zoom_reader = func() -> float: return snappedf(zoom.x, 0.001)
 	Feel.register_counter("camera_shake_px", _shake_reader)
@@ -184,6 +189,7 @@ func snap_to_target() -> void:
 	if not is_instance_valid(target):
 		return
 	_anchor_y = target.global_position.y
+	_scan_ground()
 	_scan_threats()
 	_lift = _lift_goal
 	_peek_goal = 0.0
@@ -191,8 +197,9 @@ func snap_to_target() -> void:
 	_still_time = 0.0
 	_rear_scan_left = REAR_SCAN_INTERVAL
 	_look = _fight_look if _in_fight() else _facing() * _look_goal()
-	_fight_rise = _fight_rise_goal if _in_fight() else 0.0
+	_rise = _rise_goal
 	_fall_look = 0.0
+	_fall_lead = 0.0
 	global_position = _desired_position()
 	target.reset_physics_interpolation()
 	# With interpolation active, reset_smoothing alone can reuse the last
@@ -232,17 +239,20 @@ func _physics_process(delta: float) -> void:
 		_rear_scan_left -= delta
 		if _rear_scan_left <= 0.0:
 			_rear_scan_left = REAR_SCAN_INTERVAL
+			_scan_ground()
 			_scan_threats()
 			_scan_ledge()
 		_lift = lerpf(_lift, _lift_goal, minf(1.0, tuning.fall_look_speed * delta))
-		_fight_rise = lerpf(_fight_rise, _fight_rise_goal if _in_fight() else 0.0, minf(1.0, tuning.fight_look_speed * delta))
+		_rise = lerpf(_rise, _rise_goal, minf(1.0, tuning.fight_look_speed * delta))
 		_peek = lerpf(_peek, _peek_goal, minf(1.0, tuning.fall_look_speed * delta))
 		_floor_look = lerpf(_floor_look, _floor_goal, minf(1.0, tuning.fall_look_speed * delta))
 		var y := target.global_position.y
+		_fall_lead = 0.0
 		if _is_grounded():
 			_anchor_y = y
 		elif y > _anchor_y + tuning.deadzone_down:
 			_anchor_y = y - tuning.deadzone_down
+			_fall_lead = maxf(0.0, _target_velocity_y()) * tuning.fall_lead
 		elif y < _anchor_y - tuning.deadzone_up:
 			_anchor_y = y + tuning.deadzone_up
 		# 轉向時前瞻與瞄準偏移翻到另一邊；鏡頭跟隨目標的總橫移速度（主角移動＋偏移變化）有上限，
@@ -386,9 +396,9 @@ func _desired_position() -> Vector2:
 	var ahead := _look + _aim_look.x
 	var room := get_viewport_rect().size.x * 0.5 / tuning.zoom - LEAN_KEEP
 	var lean := clampf(_lean, minf(0.0, -room - ahead), maxf(0.0, room - ahead))
-	# 要往下看的時候讓出打鬥的上抬量；上層有敵人時兩種上抬取大的，不相加。
-	var raised := maxf(_lift, _fight_rise - maxf(0.0, look))
-	var y := lerpf(_anchor_y + tuning.vertical_offset + look - raised, _ceiling_center, _ceiling_blend)
+	# 要往下看的時候讓出上抬量；上層有敵人時兩種上抬取大的，不相加。
+	var raised := maxf(_lift, _rise - maxf(0.0, look))
+	var y := lerpf(_anchor_y + _fall_lead + tuning.vertical_offset + look - raised, _ceiling_center, _ceiling_blend)
 	return Vector2(target.global_position.x + ahead + lean + _retreat_follow_x(), y)
 
 
@@ -437,7 +447,17 @@ func _scan_ledge() -> void:
 	var drop: float = (hit["position"] as Vector2).y - target.global_position.y
 	if drop < LEDGE_MIN_DROP:
 		return
-	_peek_goal = clampf(drop + LEDGE_MARGIN - seen_below, 0.0, tuning.ledge_peek_max)
+	var needed := drop + LEDGE_MARGIN - seen_below
+	# 往下看的量先抵掉上抬量，差一點點看不到時要多看一些才夠。
+	_peek_goal = clampf(maxf(needed, (needed + _rise_goal) * 0.5), 0.0, tuning.ledge_peek_max)
+
+
+## 腳下是實心地面才上抬；站在架子上、下面是空的，就維持看得到下面。跳起來時不變，鏡頭不會跟著上下晃。
+func _scan_ground() -> void:
+	if not _is_grounded() or not is_inside_tree():
+		return
+	_under_feet.position = target.global_position + Vector2(0.0, below_visible() * 0.5)
+	_rise_goal = 0.0 if get_world_2d().direct_space_state.intersect_point(_under_feet, 1).is_empty() else tuning.flat_rise
 
 
 ## 關卡鏡頭的基礎倍率（工具與探針用，和遊戲中的鏡頭一致）。
@@ -481,7 +501,7 @@ func _frame_fight(offsets: Array[float], drop: float) -> void:
 	var farthest := tuning.look_ahead + tuning.aim_look
 	_fight_look = clampf((left + right) * 0.5, -farthest, farthest)
 	_fight_left = tuning.fight_hold
-	_fight_rise_goal = tuning.fight_rise if drop <= 0.0 else clampf(below_visible() - drop - tuning.below_margin, 0.0, tuning.fight_rise)
+	_rise_goal = tuning.flat_rise if drop <= 0.0 else clampf(below_visible() - drop - tuning.below_margin, 0.0, tuning.flat_rise)
 
 
 func _restrained_look() -> float:
@@ -563,6 +583,11 @@ func _target_velocity_x() -> float:
 	return body.velocity.x if body != null else 0.0
 
 
+func _target_velocity_y() -> float:
+	var body := target as CharacterBody2D
+	return body.velocity.y if body != null else 0.0
+
+
 func _facing() -> float:
 	var player := target as Player
 	return float(player.facing) if player != null else 1.0
@@ -633,8 +658,8 @@ func _update_aim_look(delta: float) -> void:
 	if player != null and not player.is_dead() and not player.is_on_phone():
 		# 往上瞄維持一半的偏移；往下瞄用 aim_look_down，才看得到落差底下。
 		var vertical := player.aim_dir.y * tuning.aim_look_down if player.aim_dir.y > 0.0 else player.aim_dir.y * 0.5 * tuning.aim_look
-		if vertical > 0.0 and _in_fight() and tuning.fight_rise > 0.0:
-			var same_floor := _fight_rise_goal / tuning.fight_rise
+		if vertical > 0.0 and _in_fight() and tuning.flat_rise > 0.0:
+			var same_floor := _rise_goal / tuning.flat_rise
 			var down := 0.0 if _aims_at_nearest(player.aim_dir) else smoothstep(FIGHT_AIM_DOWN.x, FIGHT_AIM_DOWN.y, player.aim_dir.y)
 			vertical *= lerpf(1.0, down, same_floor)
 		goal = Vector2(0.0 if _in_fight() else player.aim_dir.x * tuning.aim_look, vertical)

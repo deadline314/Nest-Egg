@@ -426,7 +426,7 @@ func _steel(run: Rect2, rng: RandomNumberGenerator) -> void:
 	_c.draw_rect(Rect2(run.position.x, run.position.y, run.size.x, BEAM), structure)
 	_line_rect(_c, Vector2(run.position.x, run.position.y + BEAM), Vector2(run.end.x, run.position.y + BEAM), seam)
 	var x := run.position.x + rng.randf_range(8.0, piles.x)
-	var last := run.position.x
+	var last := INF  # 左邊還沒有基樁時不畫管線，管線才不會從半空中開始
 	while x < run.end.x - 6.0:
 		var width := rng.randf_range(PILE_WIDTH.x, PILE_WIDTH.y)
 		_pile(Rect2(x, run.position.y + BEAM, width, run.size.y - BEAM))
@@ -513,10 +513,10 @@ func _mains(run: Rect2, rng: RandomNumberGenerator) -> void:
 	while seams < run.end.x:  # 混凝土牆的澆置縫
 		_line_rect(_c, Vector2(seams, run.position.y), Vector2(seams, run.position.y + depth), Color(seam, seam.a * 0.6))
 		seams += rng.randf_range(PANEL.x, PANEL.y) * 2.0
-	var y := run.position.y + MAIN_TOP
-	while y < run.position.y + depth * 0.7:
+	for pipe in _main_pipes(run):
+		var y := pipe.x
+		var width := pipe.y
 		var strength := 1.0 - (y - run.position.y) / depth
-		var width := rng.randf_range(MAIN_WIDTH.x, MAIN_WIDTH.y)
 		var body := deep.lerp(structure, 0.35 + 0.65 * strength)
 		_c.draw_rect(Rect2(run.position.x, y, run.size.x, width), body.lerp(deep, 0.35))
 		_c.draw_rect(Rect2(run.position.x, y + width * 0.25, run.size.x, width * 0.3), body)
@@ -530,7 +530,19 @@ func _mains(run: Rect2, rng: RandomNumberGenerator) -> void:
 				var end := minf(y + width + rng.randf_range(SEEP_LENGTH.x, SEEP_LENGTH.y), run.end.y)
 				_ramp_rect(_c, Rect2(joint + 2.0, y + width, 3.0, end - y - width), Color(deep, 0.8))
 			joint += rng.randf_range(FLANGES.x, FLANGES.y)
+
+
+## 這段地面下每一條水管的 (上緣 y, 粗細)：只看地面的高度，所以同一條地面不管切成幾塊，水管都接得起來。
+func _main_pipes(run: Rect2) -> PackedVector2Array:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = _seed + int(run.position.y)
+	var list := PackedVector2Array()
+	var y := run.position.y + MAIN_TOP
+	while y < run.position.y + _detail_depth(run) * 0.7:
+		var width := rng.randf_range(MAIN_WIDTH.x, MAIN_WIDTH.y)
+		list.append(Vector2(y, width))
 		y += width + rng.randf_range(MAIN_GAP.x, MAIN_GAP.y)
+	return list
 
 
 ## 高科技區：樓板下一層層線槽，線束在支架之間垂下來；偶爾一個接線箱，上面一顆冷光指示燈。
@@ -541,7 +553,7 @@ func _conduit(run: Rect2, rng: RandomNumberGenerator) -> void:
 	var posts := PackedFloat32Array([run.position.x])
 	while posts[-1] < run.end.x:
 		posts.append(minf(posts[-1] + rng.randf_range(HANGERS.x, HANGERS.y), run.end.x))
-	for i in range(1, posts.size() - 1):
+	for i in posts.size() - 1:  # 每一塊的左端也有支架，線束在交界才有東西吊著
 		_line_rect(_c, Vector2(posts[i], run.position.y + SLAB), Vector2(posts[i], bottom), structure)
 	var y := run.position.y + SLAB + 8.0
 	while y < bottom:

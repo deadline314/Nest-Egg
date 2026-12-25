@@ -21,6 +21,7 @@ const FIELDS := {
 	"fall_look_from": [200.0, 0.0, 2000.0],
 	"fall_look_gain": [0.1, 0.0, 2.0],
 	"fall_look_max": [44.0, 0.0, 200.0],
+	"fall_lead": [0.2, 0.0, 0.5],
 	"rear_watch_range": [150.0, 0.0, 600.0],
 	"rear_margin": [28.0, 0.0, 200.0],
 	"above_watch_range": [140.0, 0.0, 400.0],
@@ -40,7 +41,7 @@ const FIELDS := {
 	"fight_range": [300.0, 0.0, 420.0],
 	"fight_margin": [24.0, 0.0, 120.0],
 	"fight_look_speed": [6.0, 0.1, 20.0],
-	"fight_rise": [13.0, 0.0, 60.0],
+	"flat_rise": [13.0, 0.0, 60.0],
 	"fight_hold": [1.2, 0.0, 5.0],
 }
 
@@ -60,6 +61,8 @@ var deadzone_down: float
 var fall_look_from: float
 var fall_look_gain: float
 var fall_look_max: float
+## 掉到原本站的地方下面時，鏡頭看下落速度乘上這個秒數以後的位置：補回跟隨的延遲，落地前就看得到落點（0＝關閉）。
+var fall_lead: float
 var fall_look_speed: float
 var smoothing_speed: float
 ## 主動後退時補償水平追蹤延遲的上限（世界像素）。
@@ -88,11 +91,11 @@ var ledge_peek_delay: float
 var down_look_max: float
 ## 打鬥時（NE-669）鏡頭看主角與對手的中間，不隨面向左右擺：
 ## fight_range＝交戰中的對手離主角多遠以內才算（0＝關閉）；fight_margin＝好幾個對手時，最外面兩個人到畫面邊緣至少留多少，放不下就先顧近的；
-## fight_look_speed＝追上中間點的速度；fight_rise＝平地打鬥時鏡頭上抬多少，少看地板、多看頭上；fight_hold＝沒有對手之後多久才回到走路的構圖。
+## fight_look_speed＝追上中間點的速度；flat_rise＝腳下是實心地面時鏡頭上抬多少（走路與打鬥都是），少看地底、多看頭上；fight_hold＝沒有對手之後多久才回到走路的構圖。
 var fight_range: float
 var fight_margin: float
 var fight_look_speed: float
-var fight_rise: float
+var flat_rise: float
 var fight_hold: float
 
 

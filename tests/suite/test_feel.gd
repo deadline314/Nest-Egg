@@ -347,6 +347,7 @@ func _test_camera_ledge_peek() -> void:
 	# 站在邊緣（離邊 6 像素）、面向 6 格深的落差。
 	dummy.global_position = Vector2(994.0, 0.0)
 	camera.snap_to_target()
+	check(is_zero_approx(camera._rise), "standing over open space keeps the view of what is below")
 	var level_y := camera._desired_position().y
 	for i in 12:
 		camera._physics_process(1.0 / 60.0)
@@ -357,6 +358,22 @@ func _test_camera_ledge_peek() -> void:
 	check(camera._peek_goal > 0.0 and camera._peek_goal <= camera.tuning.ledge_peek_max and landing_seen >= 96.0,
 			"standing still at a ledge peeks down far enough to show the landing (peek %.1f, sees to y=%.0f)" % [camera._peek_goal, landing_seen])
 	check(camera._desired_position().y - level_y <= camera.tuning.down_look_max + 0.01, "looking down stays within the cap")
+	# 腳下是厚實的地面時鏡頭上抬、少看地底（BG-162），站在邊緣停住一樣看得到落點。
+	var block := _camera_test_floor(holder, Rect2(800.0, 16.0, 200.0, 200.0))
+	await runner.get_tree().physics_frame
+	await runner.get_tree().physics_frame
+	for drop: float in [48.0, 60.0, 96.0]:
+		lower.position.y = drop - 96.0
+		await runner.get_tree().physics_frame
+		await runner.get_tree().physics_frame
+		camera.snap_to_target()
+		check(is_equal_approx(camera._desired_position().y, camera.tuning.vertical_offset - camera.tuning.flat_rise), "on solid ground the view shows less of what is under it")
+		for i in 90:
+			camera._physics_process(1.0 / 60.0)
+		landing_seen = camera._desired_position().y + camera.get_viewport_rect().size.y * 0.5 / camera.tuning.zoom
+		check(landing_seen >= drop + 6.0, "from solid ground the landing %.0f px down is on screen (sees to y=%.0f)" % [drop, landing_seen])
+	lower.position.y = 0.0
+	block.free()
 	# 下落也在往下看：加起來仍不超過上限。
 	camera._fall_look = camera.tuning.fall_look_max
 	check(camera._desired_position().y - level_y <= camera.tuning.down_look_max + 0.01, "peek plus fall look is capped together")
@@ -371,6 +388,19 @@ func _test_camera_ledge_peek() -> void:
 	check(is_zero_approx(camera._peek_goal), "a bottomless pit does not pull the camera down")
 	check(camera.get_viewport_rect().size.y / camera.tuning.zoom - (camera.below_visible() + camera.tuning.down_look_max) >= 60.0 + 6.0,
 			"at the deepest look-down the protagonist's head (60 px tall) is still on screen")
+	# 掉到原本站的地方下面時鏡頭提前往下（BG-162）；在原地跳起來落回來不會。
+	var faller := CharacterBody2D.new()
+	runner.get_tree().root.add_child(faller)
+	camera.target = faller
+	camera._anchor_y = 0.0
+	faller.velocity.y = 300.0
+	faller.position.y = camera.tuning.deadzone_down - 1.0
+	camera._physics_process(1.0 / 60.0)
+	check(is_zero_approx(camera._fall_lead), "coming down from a hop does not pull the camera down")
+	faller.position.y = 100.0
+	camera._physics_process(1.0 / 60.0)
+	check(is_equal_approx(camera._fall_lead, 300.0 * camera.tuning.fall_lead), "falling past the ledge shows the landing early (%.0f px)" % camera._fall_lead)
+	faller.free()
 	camera.free()
 	dummy.free()
 	ledge.free()
@@ -514,7 +544,7 @@ func _test_camera_fight() -> void:
 	foes[1].position.x = player.position.x - 500.0
 	foes[0].position = player.position + Vector2(100.0, 48.0)
 	camera._scan_threats()
-	check(is_zero_approx(camera._fight_rise_goal), "an opponent lower down keeps the usual view of the ground")
+	check(is_zero_approx(camera._rise_goal), "an opponent lower down keeps the usual view of the ground")
 	var ground := StaticBody2D.new()
 	ground.collision_layer = Layers.WORLD
 	var slab := CollisionShape2D.new()
@@ -553,7 +583,7 @@ func _test_camera_fight() -> void:
 		fastest = maxf(fastest, absf(camera._look + camera._aim_look.x - before))
 		if i == 30:
 			check(camera._in_fight(), "the framing stays a moment after the last one falls")
-	check(absf(camera._look - camera.tuning.look_ahead) < 1.0 and camera._fight_rise < 0.5, "then it returns to the walking view (%.1f)" % camera._look)
+	check(absf(camera._look - camera.tuning.look_ahead) < 1.0, "then it returns to the walking view (%.1f)" % camera._look)
 	check(fastest <= camera.tuning.pan_max_speed / 60.0 + 0.01, "without a jump (%.1f px a frame)" % fastest)
 	HudRules.combat_override = -1
 	camera.free()

@@ -1605,7 +1605,7 @@
   "art/environment/scene_props/nightmare_arena/nightmare_arena__slow_ring.png": {"sha": "9f3140711526bdc7", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/nightmare_arena/nightmare_arena__stopped_hourglass.png": {"sha": "d3e52c67e8c60c05", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/nursing_ward/nursing_ward__bed_curtain.png": {"sha": "42591c9dd5cd4987", "verdict": "none", "read": "whole"},
-  "art/environment/scene_props/nursing_ward/nursing_ward__bedside_locker.png": {"sha": "535aa1e6fad9b2d0", "verdict": "none", "read": "whole"},
+  "art/environment/scene_props/nursing_ward/nursing_ward__bedside_locker.png": {"sha": "42279cd207babeef", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/nursing_ward/nursing_ward__bedside_radio.png": {"sha": "f8191b7f1e34f997", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/nursing_ward/nursing_ward__folded_wheelchair.png": {"sha": "c6c333712416b1f9", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/nursing_ward/nursing_ward__heart_monitor_stand.png": {"sha": "f59bffd0bb30a02d", "verdict": "lines", "read": "marks"},

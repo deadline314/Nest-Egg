@@ -2902,6 +2902,14 @@ func _test_ground_section() -> void:
 		var probe := GroundSection.new()
 		check(probe.setup(layout, {"style": style}, "test_ground_section_style", Color.WHITE, Color.WHITE) and probe.run_count() > 0, "ground section style %s draws" % style)
 		probe.free()
+	# 同一條地面切成好幾塊來畫，每一塊的水管都要一樣粗、一樣高（BG-162）。
+	var mains := GroundSection.new()
+	mains.setup(warehouse, {"style": "mains", "start": 14, "fade_depth": 260}, "test_ground_section_mains", Color.WHITE, Color.WHITE)
+	for run: Rect2 in mains._runs:
+		var pipes := mains._main_pipes(Rect2(run.position, Vector2(GroundSection.CHUNK, run.size.y)))
+		check(pipes.size() > 0 and pipes == mains._main_pipes(Rect2(run.position + Vector2(GroundSection.CHUNK, 0.0), Vector2(40.0, run.size.y))),
+				"the mains under one ground join from piece to piece (%d pipes)" % pipes.size())
+	mains.free()
 	var level := await start_level(load("res://data/levels/ch3_glass_edge.tres") as LevelData)
 	var section := level.find_child("GroundSection", true, false) as GroundSection
 	check(section != null and section.run_count() > 0, "the sunlit edge has a ground section below its walkway")
