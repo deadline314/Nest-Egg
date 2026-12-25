@@ -348,6 +348,11 @@ func _sound(kind: StringName, field := "sound") -> void:
 
 # --- 會亮的、會響的 -------------------------------------------------------
 
+## 不是被打壞的：自己沒電、賣完了。
+func go_dark() -> void:
+	_put_out(false)
+
+
 func _put_out(with_effects: bool) -> void:
 	if is_broken(&"light"):
 		return

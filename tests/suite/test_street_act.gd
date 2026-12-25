@@ -33,6 +33,15 @@ func _test_play(path: String) -> void:
 	GameState.start_new_run(GameState.difficulties[1])
 	var listed := StreetAct.listed(load(path) as LevelData)
 	check(not listed.is_empty(), "%s lists its acts" % path.get_file())
+	for entry in listed:
+		var since := StringName(str(StreetAct.read(entry).get("since", "")))
+		if since != &"":
+			var early := await _open(path)
+			var waiting := early.get_node(entry.get_file().get_basename()) as StreetAct
+			await _stand(early, waiting._at((float(waiting._spec["zone"][0]) + float(waiting._spec["zone"][1])) * 0.5))
+			check(not waiting.playing and waiting._props.values().all(func(prop: Sprite2D) -> bool: return not prop.visible), "%s is not there yet" % waiting.name)
+			await end_level(early)
+			GameState.set_flag(since, true)
 	var level := await _open(path)
 	for entry in listed:
 		var act := level.get_node_or_null(entry.get_file().get_basename()) as StreetAct

@@ -840,6 +840,7 @@ legend = Dictionary[String, Resource]({
 "↟": SubResource("Resource_arwtu"),
 "↠": SubResource("Resource_sjf6l"),
 "Ⓕ": SubResource("Resource_pv6yj"),
+"Ⓖ": SubResource("Resource_p3xvx"),
 "Ⓦ": SubResource("Resource_7dra4")
 })
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
@@ -6093,6 +6094,7 @@ digests = Dictionary[String, String]({
 "res://data/enemies/atropos.tres": "c59ed4eb921661985378fed09050f1a11420a6765e4db94da23f74cffe57af92",
 "res://data/enemies/bomber.tres": "024c4b083d3b3ac43086a77ababf353c201e2044a60a32c8d611a7595785e560",
 "res://data/enemies/ch1_inspector.tres": "e3b60b156149a989f5a97a406b7ece8a7ec1ce249fa94628fbe22fac722666b4",
+"res://data/enemies/ch1_supper_guard.tres": "1a3c5bf91f107409c3a9348f59301065f7cf4a6761d6cb2dc155efbb5106c332",
 "res://data/enemies/ch2_bill_thrower.tres": "e09628b174b46afedfdbec43da7582407a52969881e4a2c59f26c82af4de9cb5",
 "res://data/enemies/ch2_escort.tres": "3ff2daa40945068a18a306929cd56d760e27f4359259e8fa7ad47eab03188327",
 "res://data/enemies/collector_brute.tres": "4a6f82e0ee628f3452e682389295f89ab9884dc696692071dd82b3cfab7a82b3",
@@ -6139,7 +6141,7 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch1_prologue.tres": "1b6656a673f17ad757c379b4c3008c11470cd7de588120117fca718c83de39f9",
 "res://data/levels/ch1_rooftop.tres": "18570a926fd0d5041da87c7d7b5a6f79c25ace2f838c67062eb4eae9d808eefb",
 "res://data/levels/ch1_stall.tres": "9ee19822d705a383c8dd02cc07a07ba2dc72e1b3ff0556b5c35a48e55961fa11",
-"res://data/levels/ch1_street.tres": "8a578198289c8d8c389c6410859f645617e08aa3a72178721c82b389720daaa5",
+"res://data/levels/ch1_street.tres": "8717ebc206972bb1aa2945cbf1e8379dfc722374d209feacd222dfece977bb1c",
 "res://data/levels/ch1_vault.tres": "797f835b53b3dfc4eb8e43c5d135e26b240396da49fa93060f987679c44ad086",
 "res://data/levels/ch1_warehouse.tres": "9efa1883bcda320a426ff690a31fe20bfdae98f77a93479cc746f8a147084f43",
 "res://data/levels/ch2_ali_home.tres": "742bb71c6d5111299208f0bb7b2b4b4ed95e34d52ab2289b65c1a133f0e18c1e",

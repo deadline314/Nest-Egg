@@ -2076,7 +2076,7 @@ def build_street():
     area.put(160, 36, 'σ')   # 蒸汽閥（NE-398）：路障前的掩護
     # 安全段的兩位街坊（故事線 ST-59）：走到第 27 欄時聊起天，人站在第 29、32 欄。
     # 字元只在第一章的街道用（第三章的 Ⓦ 是等候臺），所以不放進各章共用的 RES，在這裡才登記。
-    RES.update({'Ⓕ': 'res://data/npcs/ch1_street_flyer.tres', 'Ⓦ': 'res://data/npcs/ch1_street_worker.tres'})
+    RES.update({'Ⓕ': 'res://data/npcs/ch1_street_flyer.tres', 'Ⓦ': 'res://data/npcs/ch1_street_worker.tres', 'Ⓖ': 'res://data/enemies/ch1_supper_guard.tres'})
     # 街道的裂縫牆是自己的版本（照地面剖面的冷灰石牆配色）：地圖字元用 Ẋ，不和保險庫的 X（ch1_secret_wall）同一個字元指兩種東西。
     for y in range(area.grid.h):
         for x in range(area.grid.w):
@@ -2141,6 +2141,9 @@ def build_street():
     area.prop('door_parts__steel_leaf', 191, y=51, dx=5, support='wall')
     area.prop('dawn_noodle_stall__noodle_bowls_table', 188, y=51, dx=2)
     area.prop('trash_can', 186, y=51, dx=10)
+    area.grid.put(188, 51, '.')
+    area.put(187, 51, 'e')   # 護盾電池離他一步遠：站著撿也不會撞到他
+    area.put(189, 51, 'Ⓖ')   # 吃麵的守衛（NE-682）：自己找這張桌子坐下，被驚動才站起來
     area.prop('harbor_street__tin_eave', 188, y=46, dx=2, support='wall')           # 桌子和門上面的鐵皮雨遮，不然麵是淋著雨吃
     # 門裡面有兩個守衛在聊天（NE-606），走過門口聽得到；人不出現。聊到一半鑰匙掉了，兩個人都不敢出聲（ST-90）。
     # 路上的小戲寫在 data/street_acts，走掉回頭再看得到一次。
@@ -2155,7 +2158,7 @@ def build_street():
     area.map_extra = {'facade_haze': 0.1, 'midground': {'pieces': ['vending_machine', 'trash_can', 'crates_stack', 'barrels'], 'from': 36, 'to': 206,
                                                                                 # 中景（BG-69）：一件一個理由（BG-114）
                                                                                 'at': [['vending_machine', 60.4, 51], ['trash_can', 71.6, 31], ['trash_can', 152]]}}   # 近前景不放（ST-90）：碼頭那一段前面是後門的門縫和狗窗，要看得到
-    area.map_extra['street_acts'] = [f'res://data/street_acts/{act}.json' for act in ('ch1_canteen_boots', 'ch1_dropped_keys', 'ch1_dog_wound_up')]
+    area.map_extra['street_acts'] = [f'res://data/street_acts/{act}.json' for act in ('ch1_canteen_boots', 'ch1_dropped_keys', 'ch1_dog_wound_up', 'ch1_veg_truck')]
     area.map_extra['voices'] = [{'cell': [191, 51], 'speaker': 'wh_guard'}, {'cell': [192, 51], 'speaker': 'wh_guard_b'}]
     # 路障高台裡的秘密房（NE-458）：挖空的實心地形畫室內牆，不透出街景（畫面線 BG-85 的 interior_backs）。
     area.map_extra['interior_backs'] = [[176, 181, 49, 51]]

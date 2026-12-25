@@ -7,7 +7,7 @@ extends Node2D
 ##   props {名字: {"texture", "scale", "grip": 握在貼圖的哪一點, "at": [欄, 離地高度]（一開始就擺著）}}；
 ##         沒有貼圖的寫 "box": [寬, 高] 與 "color"（門縫的光、影子），或 "glow": [寬, 高]（往外淡掉的一灘光，at 是中心），"lit": true 是自己會亮的
 ##         cast 寫 "here": true 的是地圖上本來就站在那裡的人，借來演，位置不動
-##   until 有這個旗標以後就不再出現；not_while [從哪個旗標, 到哪個旗標]：這兩個之間先不出現（別人正在用這個地方）
+##   since 有這個旗標以後才出現；until 有這個旗標以後就不再出現；not_while [從哪個旗標, 到哪個旗標]：這兩個之間先不出現（別人正在用這個地方）
 ##   dogs  {名字: {"col": 柱子在哪一欄, "full": 繞滿幾圈, "turns": 開演時已經繞了幾圈, "window"}}：拴在柱子上的看門狗（TetheredDog）
 ##   before 開演前就做好的步驟（手上已經提著東西）；steps 依序做，每一步一個 "do"：
 ##     walk {who, col, speed}　face {who, dir}　pose {who, pose}　gesture {who, gesture, loop}
@@ -181,8 +181,11 @@ func _borrow(id: String, resource_path: String) -> void:
 	push_error("[StreetAct] %s：這張地圖上沒有 %s" % [path, resource_path])
 
 
-## 別人正在用這個地方（not_while）：人和東西先收起來。
+## 還沒到時候（since），或別人正在用這個地方（not_while）：人和東西先收起來。
 func _busy() -> bool:
+	var since := StringName(str(_spec.get("since", "")))
+	if since != &"" and not GameState.has_flag(since):
+		return true
 	var span: Array = _spec.get("not_while", [])
 	return span.size() == 2 and GameState.has_flag(StringName(str(span[0]))) and not GameState.has_flag(StringName(str(span[1])))
 

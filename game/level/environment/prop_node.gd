@@ -417,6 +417,37 @@ func put_out() -> void:
 	set_process(data.steam and data.steam_wisps.is_empty())
 
 
+## 燈已經熄了、不會再亮。
+func is_out() -> bool:
+	return _out
+
+
+## 照原圖改幾個地方（販賣機賣掉的罐子）：本體、法線與發光層用同一個 edit 改；key 一樣的共用同一份。
+func redraw_art(key: String, edit: Callable) -> void:
+	for sprite: Sprite2D in [_sprite, _glow_sprite]:
+		if sprite == null:
+			continue
+		var path := data.texture if sprite == _sprite else data.glow_path()
+		var art := LitTextures.cached(path + key)
+		if art == null:
+			var original := RigLibrary.optional_texture(path)
+			if original == null:
+				continue   # 缺圖已經在別處回報
+			var normal := RigLibrary.optional_texture(RigLibrary.companion_normal_path(path)) if sprite == _sprite else null
+			if normal != null and normal.get_size() == original.get_size():
+				normal = _edited(normal, edit)   # 法線不跟著改，拿走的東西還會留下打光的輪廓
+			art = LitTextures.add(path + key, _edited(original, edit), normal)
+		sprite.texture = art
+
+
+static func _edited(original: Texture2D, edit: Callable) -> Texture2D:
+	var image := original.get_image()
+	if image.is_compressed():
+		image.decompress()
+	edit.call(image)
+	return ImageTexture.create_from_image(image)
+
+
 ## 整件換成壞掉的樣子（尺寸不變）；找不到圖就照原樣。
 func show_broken(path: String) -> void:
 	if _sprite == null or not ResourceLoader.exists(path):

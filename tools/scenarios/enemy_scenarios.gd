@@ -18,6 +18,8 @@ const SCENARIOS := {
 	"light_audit": "res://tools/scenarios/light_audit_scenario.gd",
 	"sway_kick": "res://tools/scenarios/sway_kick_scenario.gd",
 	"prop_hits": "res://tools/scenarios/prop_hits_scenario.gd",
+	"drink_machine": "res://tools/scenarios/drink_machine_scenario.gd",
+	"supper_guard": "res://tools/scenarios/supper_guard_scenario.gd",
 	"layer_overlap": "res://tools/scenarios/layer_overlap_scenario.gd",
 	"key_light": "res://tools/scenarios/key_light_scenario.gd",
 	"near_foreground": "res://tools/scenarios/near_foreground_scenario.gd",
