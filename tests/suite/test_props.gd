@@ -68,6 +68,7 @@ func run() -> void:
 	await _test_steam_blocks_sight()
 	await _test_crate_cover()
 	await _test_staged_entrance()
+	_test_patched_umbrella()
 
 
 func _test_mechanism_translations() -> void:
@@ -2491,3 +2492,22 @@ static func _door_marks_distinct(marks: Dictionary) -> bool:
 		if not unique:
 			return false
 	return true
+
+
+## 補過的黑傘（NE-559）：三種樣子都有圖，手握的地方在原點，傾斜時傘面跟著走，收起來變短。
+func _test_patched_umbrella() -> void:
+	var umbrella := PatchedUmbrella.new()
+	runner.add_child(umbrella)
+	for look: StringName in PatchedUmbrella.LOOKS:
+		umbrella.state = look
+		var ids: Array = PatchedUmbrella.LOOKS[look][0]
+		check(umbrella._parts.size() == ids.size(), "the patched umbrella shows every layer when %s" % look)
+		for part in umbrella._parts:
+			check(part.texture != null and part.texture.get_width() > 32, "the patched umbrella has art when %s" % look)
+	umbrella.state = &"closed"
+	var closed_reach := umbrella.tip().distance_to(umbrella.global_position)
+	umbrella.state = &"open"
+	check(umbrella.tip().distance_to(umbrella.global_position) > closed_reach, "the open umbrella reaches further than the closed one")
+	umbrella.rotation = PI * 0.5
+	check(umbrella.canopy().x > umbrella.global_position.x + 20.0, "tilting the handle takes the canopy with it (%.1f)" % umbrella.canopy().x)
+	umbrella.free()
