@@ -38,6 +38,10 @@ class Align(unittest.TestCase):
         new[416:] = np.roll(self.wall[416:], 30, 1)
         self.assertGreater(wall_plate.drift(self.wall, wall_plate.align(self.wall, new, self.area), self.area), wall_plate.DRIFT)
 
+    def test_a_neighbour_that_only_peeps_in_is_not_described(self):
+        mood = {"walls": [[0, 200, "left house"], [200, 400, "right house"], [400, 420, "gap"]]}
+        self.assertEqual(wall_plate.walls_in(mood, 170, 490), "right house gap ")
+
     def test_a_wall_squeezed_upwards_does_not_agree(self):
         squeezed = self.moved([[1, 0, 0], [0, 0.8, 0]])
         self.assertLess(wall_plate.agree(self.wall, squeezed, self.area)[0], 0.5)
@@ -52,6 +56,30 @@ class Align(unittest.TestCase):
                     picture[y:y + 8, x:x + 2] = 60
             return picture
         self.assertEqual(wall_plate.agree(bricks(0), bricks(7), self.area), (1.0, 0.0))
+
+    def test_water_runs_down_from_the_joints_only(self):
+        wall = np.full((640, 640, 4), 60, np.uint8)
+        wall[..., 3] = 255
+        wall[200:204, :, :3] = 90
+        marks = wall_plate.water_marks(wall, 4, 1)
+        rough = lambda part: np.abs(np.diff(part, axis=1)).mean()  # noqa: E731  水痕是細的直條，深淺是慢慢變的
+        self.assertGreater(rough(marks[206:240]), rough(marks[150:198]) * 3)
+
+    def test_the_flood_line_darkens_only_what_was_under_water(self):
+        wall = np.full((640, 960, 4), 60, np.uint8)
+        wall[..., 3] = 255
+        wall[600:, 100:860, 3] = 0  # 牆到 600 為止，兩邊的柱子伸到底
+        marks = wall_plate.flood_line(wall, 4, 24, 1)
+        self.assertLess(marks[560:590, 300:600].max(), 0.9)
+        self.assertGreater(marks[:460, 300:600].min(), 0.99)
+
+    def test_sheets_change_shade_at_the_joints(self):
+        wall = np.full((640, 640, 4), 60, np.uint8)
+        wall[..., 3] = 255
+        wall[:, 300:304, :3] = 90
+        shade = wall_plate.sheets(wall, 4, 1)
+        self.assertEqual(np.unique(shade[:, 310:]).size, 1)
+        self.assertNotEqual(shade[0, 0], shade[0, 639])
 
     def test_a_dark_wall_painted_pale_is_refused(self):
         self.assertGreater(wall_plate.tone(self.wall // 3, self.wall, self.area), wall_plate.TONE)

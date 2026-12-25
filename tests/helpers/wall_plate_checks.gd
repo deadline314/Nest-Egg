@@ -24,7 +24,10 @@ static func _check_level(s: TestSuite, id: String) -> void:
 	var bare := 0
 	for modules: Array in walls.geometry.modules:
 		for module: Dictionary in modules:
-			var middle := (BackWallGeometry._opaque_wall_rect(module) as Rect2).get_center()
+			var shown := (BackWallGeometry._opaque_wall_rect(module) as Rect2).intersection(Rect2(Vector2.ZERO, walls._layout.pixel_size()))
+			if not shown.has_area():  # 整片在地圖外面，鏡頭照不到
+				continue
+			var middle := shown.get_center()
 			if not plate._cells.any(func(cell: WallPlate._Cell) -> bool: return cell.rect.has_point(middle)):
 				bare += 1
 	s.check(bare == 0, "%s: every wall piece is on the repainted wall (%d missing)" % [id, bare])

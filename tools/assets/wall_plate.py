@@ -8,6 +8,9 @@
       用 ComfyUI 一格一格重畫，會發光的窗和房間留著原樣（世界像素的範圍；不給就是整條牆，畫過的會跳過），成品 <關卡>_painted.png；每一格都帶著隔壁已經畫好的一截，接縫不會斷。
       顯示卡的鎖由 comfy_api 自己拿，不要再包 gpu_lock。
 
+  python tools/assets/wall_plate.py wash  <資料夾> ch1_handoff --area x0,y0,x1,y1
+      光滑的大面板用這個代替 paint：不重畫，只加接縫下的水痕和深淺。
+
   python tools/assets/wall_plate.py carry <新的資料夾> ch1_street --old <舊的資料夾>
       牆面改過、重新擷取之後：沒變的地方沿用已經畫好的，只有變了的那幾塊要再 paint。
 
@@ -54,6 +57,7 @@ GROUND = (30, 30, 34)
 HALO = 4             # 窗光染到牆上的那張圖，一個貼圖點蓋幾個世界像素
 HALO_REACH = ((5.0, 0.55), (18.0, 0.9))  # 光往外散多少世界像素、多強：窗邊一圈亮的，外面一大片淡的
 WORTH = 0.03         # 小塊裡還沒畫的牆至少要占多少才值得畫一次
+DIMMEST = 0.9  # 擺設最亮處至少留這麼多：牆很暗的地方跟著牆算會壓到看不見
 TONE = 0.3  # 整面牆最多可以變亮或變暗多少（log；暗褐色的磚被畫成淡粉色是 1.2）
 HUE = 0.09  # 顏色最多可以偏多少（log；好的圖在 0.05 以內，褐色的屋子被畫成藍的是 0.14）
 PATCH_HUE = 0.14  # 一塊裡只有一棟變色時整塊平均看不出來：每 64 世界像素一格再量一次（好的圖最多 0.113，變色的 0.16 以上）
@@ -160,7 +164,11 @@ def cut(folder: Path, level: str, picture_path: Path | None) -> int:
         painted = folder / f"{level}_done.png"
         area = (np.asarray(Image.open(painted)) > 0) if painted.exists() else np.ones(original.shape[:2], bool)
         picture = keep_tone(picture, original, area & (original[..., 3] == 255))
+        lit = picture.copy()
         wall_shadows(picture, layout)
+        for x0, y0, x1, y1 in json.loads(MOODS.read_text(encoding="utf-8")).get(level, {}).get("far", []):  # 矮牆後面很遠的樓，接不到近處擺設的影子
+            far = np.s_[y0 * px:y1 * px, x0 * px:x1 * px]
+            picture[far] = lit[far]
         picture[..., 3] = original[..., 3]
         picture = bleed(picture)
     relief = normals(folder, level, picture, picture_path is not None)
@@ -290,6 +298,13 @@ def mend(before: np.ndarray, after: np.ndarray, area: np.ndarray) -> tuple[np.nd
     return (after * (1 - soft) + before * soft).round().astype(np.uint8), float(bad[area].mean())
 
 
+def level_light(before: np.ndarray, after: np.ndarray, area: np.ndarray) -> np.ndarray:
+    """一整棟變亮或變暗先拉回原圖的亮度：那是校得回來的，不該被 mend 當成畫錯；窗變成門那種小塊還是看得出來。"""
+    broad = lambda p: cv2.GaussianBlur(p.astype(np.float32).mean(axis=2) * area, (0, 0), 60) + 1  # noqa: E731
+    gain = np.where(area, np.clip(broad(before) / broad(after), 0.4, 2.5), 1.0)[..., None]
+    return np.clip(after * gain, 0, 255).round().astype(np.uint8)
+
+
 def align(before: np.ndarray, after: np.ndarray, area: np.ndarray) -> np.ndarray:
     """模型常把整張放大或挪動幾個像素：整張對一次位，推回原位。對不起來就原樣交回去，由 drift 決定要不要。"""
     stop = (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 80, 1e-5)
@@ -319,7 +334,7 @@ def repaint(prompt: str, name: str, work: Path, view: np.ndarray, mask: np.ndarr
         shade = tone(view, new, mask > 0)
         toned = keep_tone(new, view, mask > 0)  # 放進遊戲前會校色，校得回來的不算偏
         tint, spot = hue(view, toned, mask > 0), patch_hue(view, toned, mask > 0)
-        new, mended = mend(view, new, mask > 0)
+        new, mended = mend(view, level_light(view, new, mask > 0), mask > 0)
         print(f"{name} 種子 {seed + turn}：最多移位 {first:.1f} 像素，推回之後 {moved:.1f}；線條對得上 {same:.2f}，{lost:.0%} 的格子對不上，用原圖補回 {mended:.0%}，亮度差 {shade:.2f}，顏色偏 {tint:.2f}（最多的一格 {spot:.2f}）", flush=True)
         if shade <= TONE and tint <= HUE and spot <= PATCH_HUE and moved <= DRIFT and same >= 0.5 and lost <= 0.1 and mended <= 0.08:
             return new
@@ -328,8 +343,8 @@ def repaint(prompt: str, name: str, work: Path, view: np.ndarray, mask: np.ndarr
 
 
 def walls_in(mood: dict, x0: int, x1: int) -> str:
-    """這一格裡有哪幾種牆，照左到右說給模型聽。"""
-    return "".join(f"{text} " for a, b, text, *_ in sorted(mood.get("walls", [])) if a < x1 and b > x0)
+    """這一格裡有哪幾種牆，照左到右說給模型聽。只露出一小條的鄰居不說：說了它的門窗，模型會畫到這一棟上。"""
+    return "".join(f"{text} " for a, b, text, *_ in sorted(mood.get("walls", [])) if min(b, x1) - max(a, x0) > min(OVERLAP, (b - a) / 2))
 
 
 def steps(x0: int, x1: int, tile: int) -> list[int]:
@@ -421,6 +436,8 @@ def paint(folder: Path, level: str, area: list[int], seed: int, limit: int, redo
         done[top:bottom, left:right] = 0
         canvas[top:bottom, left:right, :3] = source[top:bottom, left:right, :3]
     kept = lit(info, source.shape[:2])
+    for a, b in moods[level].get("stays", []):  # 本來就畫好的攤子：不動，旁邊的房子照著它的筆觸畫
+        kept[:, a * px:b * px] = True
     canvas[kept, :3] = source[kept, :3]
     made = 0
     x0, y0, x1, y1 = [v * px for v in area]
@@ -428,7 +445,7 @@ def paint(folder: Path, level: str, area: list[int], seed: int, limit: int, redo
         for x in steps(x0, max(x1, x0 + TILE[0]), TILE[0]):
             box = np.s_[y:y + TILE[1], x:x + TILE[0]]
             wall, before = source[box], done[box] > 0
-            left = ((wall[..., 3] > 0) & ~before).mean()
+            left = ((wall[..., 3] > 0) & ~before & ~kept[box]).mean()
             if left == 0 or (left < WORTH and not redo):  # 幾乎都是天空：上下左右重疊的那幾塊會畫到
                 continue
             if made >= limit:
@@ -458,6 +475,82 @@ def paint(folder: Path, level: str, area: list[int], seed: int, limit: int, redo
             Image.fromarray(done).save(done_path)
             print("畫好", name, flush=True)
     return 0
+
+
+def wash(folder: Path, level: str, area: list[int], seed: int) -> int:
+    """光滑的大面板不交給模型（沒有東西可以照著畫，它會自己編出門和磚）：原圖留著，只在橫縫下面加水痕、整面深淺不一。"""
+    px = json.loads((folder / f"{level}.json").read_text(encoding="utf-8"))["px"]
+    source = straight(load(folder, f"{level}_wall.png"))
+    finished, done_path = folder / f"{level}_painted.png", folder / f"{level}_done.png"
+    canvas = np.asarray(Image.open(finished).convert("RGBA")).copy() if finished.exists() else source.copy()
+    done = np.asarray(Image.open(done_path)).copy() if done_path.exists() else np.zeros(source.shape[:2], np.uint8)
+    box = np.s_[area[1] * px:area[3] * px, area[0] * px:area[2] * px]
+    mood = json.loads(MOODS.read_text(encoding="utf-8")).get(level, {})
+    marks = water_marks(source[box], px, seed, 0.0 if mood.get("dry") else 0.4) * sheets(source[box], px, seed)  # dry：不淋雨、不滴水的地方
+    marks = 1 + (marks - 1) * (1 - 0.7 * float(mood.get("lived_in", 0)))  # 有人打理的地方淡一點
+    if mood.get("flood"):  # 淹過水的地方：水線離地幾像素
+        marks = marks * flood_line(source[box], px, mood["flood"], seed)
+    canvas[box][..., :3] = (source[box][..., :3] * marks[..., None]).round().astype(np.uint8)
+    done[box] = 255
+    Image.fromarray(canvas).save(finished, compress_level=1)
+    Image.fromarray(done).save(done_path)
+    return 0
+
+
+def seams(line: np.ndarray, px: int) -> list[int]:
+    """一排平均亮度裡突然亮或暗一下的位置：面板的接縫。"""
+    return [i for i in range(2 * px, len(line) - 2 * px) if abs(line[i] - np.nanmedian(line[i - 2 * px:i + 2 * px + 1])) > 2]
+
+
+def sheets(wall: np.ndarray, px: int, seed: int) -> np.ndarray:
+    """每一張板子深淺差一點，少數幾張是後來換上的、明顯深一階。橫縫很密的（浪板、抽屜）四條縫算一張；直縫每一排自己找，錯縫的磚板才對得上。"""
+    light = np.where(wall[..., 3] > 0, wall[..., :3].astype(np.float32).mean(2), np.nan)
+
+    def edges(part: np.ndarray, axis: int) -> list[int]:
+        line = np.nan_to_num(np.nanmean(np.where(np.isnan(part).all(axis, keepdims=True), 0, part), axis=axis))
+        found = seams(line, px)
+        groups = np.split(found, np.flatnonzero(np.diff(found) > 3 * px) + 1) if found else []
+        return [int(min(group, key=lambda i: line[i])) for group in groups]  # 縫旁邊有鉚釘、亮邊：取最暗的那條，那才是縫
+
+    rows = edges(light, 1)
+    tall = np.diff(rows)  # 照高度加權：牆腳雜物多抓到的幾條細縫不會讓整面大磚被當成抽屜
+    rows = [0, *rows[::4 if len(tall) and np.average(tall, weights=tall) < 14 * px else 1], len(light)]
+    out, rng = np.ones(wall.shape[:2], np.float32), np.random.default_rng(seed + 7)
+    for y0, y1 in zip(rows, rows[1:]):
+        columns = [0, *edges(light[y0 + px:y1 - px] if y1 - y0 > 4 * px else light[y0:y1], 0), wall.shape[1]]
+        for x0, x1 in zip(columns, columns[1:]):
+            out[y0:y1, x0:x1] = 0.82 if rng.random() < 0.05 else np.clip(rng.normal(1.0, 0.035), 0.92, 1.06)
+    return out
+
+
+def flood_line(wall: np.ndarray, px: int, high: float, seed: int) -> np.ndarray:
+    """淹過水的痕跡：離地 high 像素以下深一階，水線本身再深一點、高低不齊，愈靠地愈髒。"""
+    height, width = wall.shape[:2]
+    solid = wall[..., 3] > 0
+    foot = np.where(solid.any(0), height - 1 - solid[::-1].argmax(0), 0).astype(np.float32)
+    foot = np.full(width, np.bincount(foot[foot > 0].astype(int)).argmax(), np.float32)  # 水面是平的：整張地圖照最多牆腳的那個高度
+    rng = np.random.default_rng(seed + 13)
+    ragged = cv2.GaussianBlur(rng.random((1, width), np.float32), (0, 0), sigmaX=5 * px)[0]
+    ragged = (ragged - ragged.mean()) / (ragged.std() + 1e-6) * 1.6 * px
+    up = foot[None, :] - np.arange(height, dtype=np.float32)[:, None] + ragged[None, :]
+    under = np.clip((high * px - up) / (0.7 * px), 0, 1)
+    tide = np.exp(-((up - high * px + 1.5 * px) / (1.3 * px)) ** 2)
+    return 1 - under * (0.14 + 0.16 * np.clip(1 - up / (high * px), 0, 1)) - 0.12 * tide
+
+
+def water_marks(wall: np.ndarray, px: int, seed: int, wet: float = 0.4) -> np.ndarray:
+    """每一點乘多少：橫縫往下流的水痕（離縫愈遠愈淡），加上一片一片的深淺。"""
+    height, width = wall.shape[:2]
+    rows = np.where((wall[..., 3] > 0).any(1), wall[..., :3].astype(np.float32).mean(2).mean(1), np.nan)
+    joints = seams(rows, px)
+    below = np.full(height, 1e4, np.float32)
+    for y in joints:
+        below[y:] = np.minimum(below[y:], np.arange(height - y))
+    rng = np.random.default_rng(seed)
+    noise = lambda wide, tall: cv2.GaussianBlur(rng.random((height, width), np.float32), (0, 0), sigmaX=wide * px, sigmaY=tall * px)  # noqa: E731
+    even = lambda a: (a - a.mean()) / (a.std() + 1e-6)  # noqa: E731
+    runs = np.clip(even(noise(0.45, 9.0)) * 0.5, 0, 1) * np.clip(even(noise(9.0, 9.0)) * 0.7 + 0.15, 0, 1)
+    return np.clip(1 - wet * runs * np.exp(-below / (20.0 * px))[:, None] + even(noise(14.0, 10.0)) * 0.045, 0.55, 1.12)
 
 
 def carry(folder: Path, level: str, old: Path) -> int:
@@ -500,11 +593,14 @@ def grime(shape: tuple[int, int], px: int, seed: int) -> np.ndarray:
 
 def prop_tone(original: np.ndarray, level: str) -> dict:
     """擺設在遊戲裡要調成什麼樣子（PropNode.set_tone）：最亮的地方壓到這面牆的一倍半左右、顏色留六成、流一點鏽水。
-    要看得清楚的那幾件寫在 wall_moods.json 的 keep（少調幾成）。"""
+    有人住、有人打理的地方整張少調幾成（wall_moods.json 的 lived_in，0～1）；只有幾件要看得清楚就寫 keep。"""
     solid = original[original[..., 3] == 255][:, :3]
     bright = float(np.percentile(solid @ np.array([0.299, 0.587, 0.114], np.float32), 98))
-    keep = json.loads(MOODS.read_text(encoding="utf-8")).get(level, {}).get("keep", {})
-    return {"top": round(bright * 2.1 / 255, 3), "colour": 0.62, "dirt": 1.0, "keep": keep}
+    mood = json.loads(MOODS.read_text(encoding="utf-8")).get(level, {})
+    full = bright * 2.1 / 255
+    spare = max(float(mood.get("lived_in", 0.0)), min(1.0 - full, 0.7))  # 牆本來就暗：再壓擺設就看不見了，越暗調得越少
+    ease = lambda worn, clean: round(worn + (clean - worn) * spare, 3)  # noqa: E731
+    return {"top": max(DIMMEST, ease(full, 1.0)), "colour": ease(0.62, 1.0), "dirt": ease(1.0, 0.0), "keep": mood.get("keep", {})}
 
 
 def save_grime() -> int:
@@ -516,7 +612,7 @@ def save_grime() -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("job", choices=["cut", "paint", "grime", "carry"])
+    parser.add_argument("job", choices=["cut", "paint", "wash", "grime", "carry"])
     parser.add_argument("folder", type=Path)
     parser.add_argument("level")
     parser.add_argument("--picture", type=Path)
@@ -533,6 +629,8 @@ def main() -> int:
         return carry(args.folder, args.level, args.old)
     if args.job == "grime":
         return save_grime()
+    if args.job == "wash":
+        return wash(args.folder, args.level, args.area, args.seed)
     layout = json.loads((args.folder / f"{args.level}.json").read_text(encoding="utf-8"))
     for area in [args.area] if args.area else areas(load(args.folder, f"{args.level}_wall.png"), layout["px"]):
         paint(args.folder, args.level, area, args.seed, args.limit, args.redo)

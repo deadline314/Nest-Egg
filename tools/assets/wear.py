@@ -136,16 +136,13 @@ def rubble(c: Canvas, p: dict, rng: random.Random, cx: float, ground: float, w: 
 
 
 def rust(c: Canvas, p: dict, rng: random.Random, x: float, y: float, w: float, h: float) -> None:
-    """One washed-out stain as wide as the iron above it, and thin runs of very different length inside it."""
-    u, n = c.u, max(3, int(w / 1.6))
-    x1 = x + w * u
-    for reach, tone in ((1.0, 0.22), (0.5, 0.4)):
-        foot = [(x + (x1 - x) * i / n, y + h * u * reach * rng.uniform(0.45, 0.8) * (0.4 if i in (0, n) else 1.0)) for i in range(n + 1)]
-        c.poly([(x, y), (x1, y)] + foot[::-1], mul(mix(p["base"], RUST, tone), 0.84), None)
-    for _ in range(max(2, int(w / 3.2))):
-        at, wide, long = rng.uniform(x, x1 - 0.8 * u), rng.uniform(0.45, 1.0) * u, h * u * rng.choice((0.3, 0.45, 0.8, 1.15)) * rng.uniform(0.8, 1.0)
-        c.rect(at, y, at + wide, y + long * 0.6, mix(p["base"], RUST, 0.7), None)
-        c.rect(at + wide * 0.2, y + long * 0.6, at + wide * 0.75, y + long, mix(p["base"], RUST, 0.45), None)
+    """A few thin dark runs of very different length below the iron, each narrowing to nothing; no solid patch (BG-156)."""
+    u = c.u
+    for _ in range(max(3, int(w / 2.0))):
+        at, wide = rng.uniform(x, x + (w - 1.0) * u), rng.uniform(0.5, 1.3) * u
+        long = h * u * rng.choice((0.25, 0.45, 0.7, 1.0)) * rng.uniform(0.8, 1.0)
+        for reach, share, tone in ((1.0, 1.0, 0.14), (0.55, 0.5, 0.3)):
+            c.poly([(at, y), (at + wide * share, y), (at + wide * share * 0.45, y + long * reach)], mul(mix(p["base"], RUST, tone), 0.74), None)
 
 
 def plate(c: Canvas, p: dict, rng: random.Random, cx: float, cy: float, w: float, h: float) -> None:

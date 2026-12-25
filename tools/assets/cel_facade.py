@@ -275,10 +275,11 @@ def wall_corrugated(c: Canvas, p: dict, w: dict) -> None:
         top, n = round(cy / (H / 2)) * (H / 2) % H, 1 if r < 1.8 * u else 2
         x0 = round(cx / rw) * rw
         foot = [abs(y - cy) for _, y in pts]
-        for k in range(n * 3):
-            wide, long = rw * (0.18 + 0.05 * (k % 3)), foot[(3 * k + 1) % 8] * 4.2 + u
-            c.rect(x0 + k * rw / 3, top, x0 + k * rw / 3 + wide, top + long * 0.55, mix(p["base"], rust, 0.42), None)
-            c.rect(x0 + k * rw / 3 + wide * 0.2, top + long * 0.55, x0 + k * rw / 3 + wide * 0.75, top + long, mix(p["base"], rust, 0.24), None)
+        for k in range(n * 2):  # thin dark runs that narrow to nothing, never a solid block (BG-156)
+            wide, long = rw * (0.10 + 0.05 * (k % 3)), foot[(3 * k + 1) % 8] * 4.2 + u
+            at = x0 + rw * (0.12 + 0.46 * k)
+            for reach, share, tone in ((1.0, 1.0, 0.2), (0.5, 0.5, 0.36)):
+                c.poly([(at, top), (at + wide * share, top), (at + wide * share * 0.45, top + long * reach)], mul(mix(p["base"], rust, tone), 0.8), None)
     for _ in range(int(w.get("streaks", 6))):
         sx, sy = c.rng.uniform(0, W), c.rng.uniform(0, H)
         c.rect(sx, sy, sx + 0.35 * u, sy + c.rng.uniform(3, 9) * u, mul(p["base"], 0.72), None)
