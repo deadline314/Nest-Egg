@@ -8,7 +8,6 @@ const LAYERS := [
 	{"art": "s1_deep", "depth": 4.7, "base": 0.515, "enter": []},
 	{"art": "s1_water", "depth": 5.0, "base": 0.168, "enter": [2.6, 4.2]},
 	{"art": "s1_well", "depth": 3.5, "base": 1.0, "enter": []},
-	{"art": "s1_wires", "depth": 3.95, "base": 0.62, "enter": [2.1, 3.0]},
 	{"art": "s1_pipe", "depth": 2.4, "base": 1.0, "enter": []},
 	{"art": "s1_pipes", "depth": 2.9, "base": 0.7, "enter": [1.5, 2.2]},
 	{"art": "s1_tower", "depth": 1.55, "base": 1.0, "enter": []},
