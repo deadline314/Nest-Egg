@@ -1,6 +1,6 @@
 class_name PauseMenu
 extends CanvasLayer
-## 暫停選單：暫停鍵開關。顯示操作說明，避免玩家忘記按鍵。
+## 暫停選單：暫停鍵開關。右邊第一句是現在要做什麼（NE-671，和任務目錄同一份資料）；按鍵表在設定裡。
 
 signal retry_requested
 signal menu_requested
@@ -9,10 +9,12 @@ signal skip_requested
 
 ## 長按略過按鈕多久直接略過（秒）；短按改開確認畫面（XAG107：長按要有單次確認的替代方式）。
 const SKIP_HOLD := 1.0
+const GOAL_SIZE := 16
+const GOAL_WIDTH := 290.0
 const COPY := {
 	"title": ["暫停", "ポーズ", "Paused"],
-	"progress": ["目前進度", "今の進み具合", "Your progress"],
-	"controls": ["操作", "操作", "Controls"],
+	"no_quest": ["現在沒有任務。", "今はクエストがありません。", "No quest right now."],
+	"to_do": ["現在要做的事", "今やること", "What to do now"],
 	"select": ["選擇", "決定", "Select"],
 	"back": ["返回", "戻る", "Back"],
 	"resume": ["繼續", "続ける", "Resume"],
@@ -63,15 +65,14 @@ var _info_panel: UiPanel
 var _locale := ""
 var _locale_index := 0
 var _actions: Dictionary[String, Button] = {}
-var _controls_heading: Label
+var _goal_heading: Label
 var _menu_hints: FocusHintBar
 var _resume_button: Button
-var _controls_label: Label
+## 現在要做的那一句；沒有任務時照實說。
+var _goal_label: Label
 ## 章節與地點一行；時間、回溯、信用點排成兩欄（NE-512：標籤淡、數值粗的大數字，兩者底部對齊）。
 var _place_label: Label
 var _status_grid: GridContainer
-## 操作說明排成按鍵帽＋動詞的格子；_controls_label 保留純文字（測試與朗讀用），不顯示。
-var _controls_grid: GridContainer
 var _navigation: QuestMapScreen
 var _settings: SettingsScreen
 var _codex: CodexScreen
@@ -98,8 +99,8 @@ func _ready() -> void:
 	_root.add_child(shade)
 	UiFx.dress(_root, shade)
 
-	# 整頁版面（NE-592）：左邊大標題與選項，右邊進度與操作，下方按鍵列。沒有框。
-	var menu := UiPanel.new(_text("title"), Color.TRANSPARENT, UiPanel.LOOK_OPEN, UiKit.SCREEN_TITLE_SIZE)
+	# 整頁版面（NE-592）：左邊選項，右邊現在要做的事與進度，下方按鍵列。沒有框。
+	var menu := UiPanel.new(_text("title"), Color.TRANSPARENT, UiPanel.LOOK_OPEN)
 	menu.position = Vector2(28, 28)
 	menu.custom_minimum_size = Vector2(196, 0)
 	_root.add_child(menu)
@@ -120,32 +121,30 @@ func _ready() -> void:
 		menu.body.add_child(_skip_button)
 	menu.body.add_child(_add_action("retry", _on_retry))
 	menu.body.add_child(_add_action("menu", _on_menu))
-	menu.body.add_theme_constant_override(&"separation", 0 if _skip_button == null else -5)
+	menu.body.add_theme_constant_override(&"separation", 0)
 
-	var info := UiPanel.new(_text("progress"), Color.TRANSPARENT, UiPanel.LOOK_OPEN)
+	var info := UiPanel.new(_text("to_do"), Color.TRANSPARENT, UiPanel.LOOK_OPEN)
 	info.position = Vector2(248, 44)
 	info.custom_minimum_size = Vector2(290, 0)
 	_root.add_child(info)
 	menu.resized.connect(func() -> void: info.position.x = _info_left())
 	_info_panel = info
-	_place_label = UiKit.label("", UiKit.FS_BODY, UiStyle.color(&"ink"))
+	_goal_heading = UiKit.caption("")
+	info.body.add_child(_goal_heading)
+	_goal_label = UiKit.label("", GOAL_SIZE)
+	_goal_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_goal_label.custom_minimum_size.x = GOAL_WIDTH
+	info.body.add_child(_goal_label)
+	var gap := Control.new()
+	gap.custom_minimum_size.y = 18
+	info.body.add_child(gap)
+	_place_label = UiKit.label("", UiKit.FS_BODY, UiStyle.color(&"muted"))
 	info.body.add_child(_place_label)
 	_status_grid = GridContainer.new()
 	_status_grid.columns = 2
 	_status_grid.add_theme_constant_override(&"h_separation", 28)
 	_status_grid.add_theme_constant_override(&"v_separation", -2)
 	info.body.add_child(_status_grid)
-	_controls_heading = UiKit.styled(_text("controls"), &"heading", UiStyle.color(&"accent"))
-	UiKit.heavy(_controls_heading)
-	info.body.add_child(_controls_heading)
-	_controls_grid = GridContainer.new()
-	_controls_grid.columns = 2
-	_controls_grid.add_theme_constant_override(&"h_separation", 18)
-	_controls_grid.add_theme_constant_override(&"v_separation", 3)
-	info.body.add_child(_controls_grid)
-	_controls_label = UiKit.label("", UiKit.FS_BODY, UiStyle.color(&"muted"))
-	_controls_label.visible = false
-	info.body.add_child(_controls_label)
 	var keys := KeyLegend.new("{ui_accept} %s　{ui_cancel} %s" % [_text("select"), _text("back")])
 	keys.alignment = BoxContainer.ALIGNMENT_END
 	_root.add_child(keys)
@@ -232,8 +231,7 @@ func _refresh_language() -> void:
 		return
 	_set_display_language()
 	_menu_panel.set_title(_text("title"))
-	_info_panel.set_title(_text("progress"))
-	_controls_heading.text = _text("controls")
+	_info_panel.set_title(_text("to_do"))
 	for key: String in _actions:
 		var button: Button = _actions[key]
 		button.text = _text(key)
@@ -329,7 +327,7 @@ func close() -> void:
 	UiKit.set_cursor_visible(false)
 
 
-## 章節、時間、死亡次數、信用點與操作說明。
+## 現在要做的事、章節、時間、死亡次數與信用點。
 func _refresh_info() -> void:
 	var info := Story.chapter_info(chapter)
 	# 章節名與目前地點：章節名不疊在遊戲畫面上，只在這類整理內容的地方出現。
@@ -342,14 +340,18 @@ func _refresh_info() -> void:
 	]
 	_place_label.text = lines[0]
 	_rebuild_status(lines.slice(1))
-	_controls_label.text = _controls_text()
-	_rebuild_controls_grid()
+	var level := get_parent() as Level
+	var guidance := level.hud.quest_guidance if level != null and level.hud != null else null
+	var goal := guidance.current_goal() if guidance != null else PackedStringArray(["", ""])
+	_goal_heading.text = goal[0]
+	_goal_heading.visible = not goal[0].is_empty()
+	_goal_label.text = UiKit.keep_tail(goal[1]) if not goal[1].is_empty() else _text("no_quest")
 	_size_options()
 
 
-## 選項的字：用右欄還放得進畫面的最大一級（日文加上文字放大時會小一級）；過場中多一項「略過」，從 16 開始。
+## 選項的字：用右欄還放得進畫面的最大一級（日文加上文字放大時會小一級）。
 func _size_options() -> void:
-	for design: int in ([16, 12] if _skip_button != null else [24, 20, 16, 12]):
+	for design: int in [16, 12]:
 		for child: UiButton in _menu_panel.body.get_children():
 			child.make_nav(design)
 		if _info_left() + _info_panel.get_combined_minimum_size().x <= _root.size.x - 16.0:
@@ -391,32 +393,6 @@ func _rebuild_status(lines: Array[String]) -> void:
 		values.append(value)
 	for value in values:
 		_status_grid.add_child(value)
-
-
-## 操作說明的格子：每一格是按鍵帽＋動詞，按鍵名稱跟著目前裝置。
-func _rebuild_controls_grid() -> void:
-	for child in _controls_grid.get_children():
-		_controls_grid.remove_child(child)
-		child.queue_free()
-	for item in Hud.controls_items():
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override(&"separation", 6)
-		row.add_child(Keycap.node(item[1]))
-		row.add_child(UiKit.label(item[0], UiKit.FS_CAPTION, UiStyle.color(&"muted")))
-		_controls_grid.add_child(row)
-
-
-## 操作提示排成兩欄，項目變多時暫停選單也不會撐滿畫面。
-func _controls_text() -> String:
-	var items := Hud.controls_hint().split("　", false)
-	var lines := PackedStringArray()
-	var spacing := "      " if _locale == "en" else "　　　"
-	for i in range(0, items.size(), 2):
-		var pair := items[i]
-		if i + 1 < items.size():
-			pair += spacing + items[i + 1]
-		lines.append(pair)
-	return "\n".join(lines)
 
 
 func _open_settings() -> void:

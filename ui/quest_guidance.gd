@@ -189,6 +189,14 @@ func objective_text() -> String:
 	return _objective
 
 
+## 任務的名字與現在要做的那一句（暫停頁用）；沒有任務時兩個都是空的。馬上重讀一次，剛完成的不會還掛著。
+func current_goal() -> PackedStringArray:
+	if catalog == null:
+		return ["", ""]
+	_refresh_target()
+	return [QuestCatalog.display_text(_target, "title") if not _objective.is_empty() else "", _objective]
+
+
 func direction_shown() -> bool:
 	return _arrow != null and _arrow.is_visible_in_tree() and _arrow.modulate.a >= ScreenCensus.VISIBLE_ALPHA
 
