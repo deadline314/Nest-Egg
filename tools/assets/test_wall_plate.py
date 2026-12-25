@@ -47,6 +47,12 @@ class Align(unittest.TestCase):
         self.assertGreater(wall_plate.tone(self.wall // 3, self.wall, self.area), wall_plate.TONE)
         self.assertLess(wall_plate.tone(self.wall, self.wall, self.area), 0.01)
 
+    def test_a_brown_house_painted_blue_is_refused(self):
+        brown = np.full((64, 64, 3), (52, 46, 40), np.uint8)
+        area = np.ones((64, 64), bool)
+        self.assertGreater(wall_plate.hue(brown, np.full_like(brown, (44, 52, 60)), area), wall_plate.HUE)
+        self.assertLess(wall_plate.hue(brown, np.full_like(brown, (60, 54, 47)), area), wall_plate.HUE)
+
     def test_loose_bricks_are_cut_apart_instead_of_mixed(self):
         old, new = np.full((300, 400, 3), 40, np.uint8), np.full((300, 400, 3), 200, np.uint8)
         weight = np.tile(np.clip(np.arange(400) / wall_plate.OVERLAP, 0, 1).astype(np.float32), (300, 1))
@@ -54,6 +60,10 @@ class Align(unittest.TestCase):
         self.assertLess(float(((cut > 0.05) & (cut < 0.95)).sum(1).max()), 8)
         self.assertTrue((cut[:, 0] == 0).all() and (cut[:, wall_plate.OVERLAP:] == 1).all())
         self.assertTrue((wall_plate.cut_seam(old, new, weight, np.zeros((300, 400), bool)) == weight).all())
+        wide = np.roll(weight, 120, axis=1)  # 重疊比平常寬：前面整段都是舊的
+        wide[:, :120] = 0
+        moved = wall_plate.cut_seam(old, new, wide, np.ones((300, 400), bool))
+        self.assertTrue((moved[:, :121] == 0).all() and (moved[:, 120 + wall_plate.OVERLAP:] == 1).all())
 
     def test_a_window_turned_into_a_door_is_put_back(self):
         new = self.wall.copy()

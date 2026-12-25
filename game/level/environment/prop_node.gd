@@ -11,6 +11,8 @@ const GLOW_SCAN_SHADER := preload("res://game/level/environment/glow_scan.gdshad
 const RIPPLE_SHADER := preload("res://game/level/environment/puddle_ripple.gdshader")
 ## 木頭被打壞的樣子（tools/assets/wood_marks.py）。
 const WOOD_MARKS := preload("res://art/environment/fixtures/wood_marks.png")
+## 往下流的鏽水與水痕：全部擺設共用一張，每種擺設取不同的位置（BG-156）。
+const GRIME := preload("res://art/environment/walls/prop_grime.png")
 const BLEND_SHADER := preload("res://game/level/environment/prop_blend.gdshader")
 const SCREEN_SHADER := preload("res://game/level/environment/screen.gdshader")
 ## 外框寬（世界像素）：角色的描線在遊戲裡約一個像素。
@@ -35,13 +37,13 @@ static var _motion_materials: Dictionary[String, ShaderMaterial] = {}
 static var _puddle_rain := 0.0
 ## 這一區空氣的顏色（關卡進場時給，見 set_air）。
 static var _air := Color(0.5, 0.55, 0.62)
+## 這一關的牆整張重畫過時，擺設要調成的樣子（見 set_tone）。
+static var _tone := {}
 
 var data: PropData
 var flip := false
 ## 站在地上（不是掛著）：底部有髒污。關卡擺放時給。
 var standing := false
-## 在哪一關：那一關的牆整張重畫過的話，擺設也用同一次重畫的圖（WallPlate.prop_texture）。
-var level_id := ""
 ## 關卡擺放的位置（被射斷掉下去之後，存檔仍認得是哪一件）。
 var home := Vector2.ZERO
 
@@ -87,7 +89,7 @@ func _ready() -> void:
 		return
 	add_to_group(GROUP)
 	var size := data.size
-	var tex := LitTextures.load_texture(WallPlate.prop_texture(level_id, data.texture), Vector2i(size) * PropData.TEXTURE_SCALE)
+	var tex := LitTextures.load_texture(data.texture, Vector2i(size) * PropData.TEXTURE_SCALE)
 	var sprite := Sprite2D.new()
 	_sprite = sprite
 	sprite.texture = tex
@@ -245,6 +247,8 @@ static func body_material(prop: PropData, tex: Texture2D) -> ShaderMaterial:
 	material.set_shader_parameter(&"foot", 1.0 - ScenerySupport.ground_offset(prop.id, prop.size.y) / maxf(prop.size.y, 1.0))
 	material.set_shader_parameter(&"settle", SETTLE)
 	material.set_shader_parameter(&"air", _air)
+	material.set_meta(&"prop", prop.id)
+	_match_wall(material)
 	# 圖集裡的一格（告示的單頁）往外讀會讀到隔壁那一格：只收顏色，不處理外框與底部。
 	material.set_meta(&"rim", 0.0 if prop.inked or _in_atlas(tex) else RIM)
 	_sync_material(material)
@@ -253,6 +257,21 @@ static func body_material(prop: PropData, tex: Texture2D) -> ShaderMaterial:
 
 static func _in_atlas(tex: Texture2D) -> bool:
 	return tex is AtlasTexture or (tex is CanvasTexture and (tex as CanvasTexture).diffuse_texture is AtlasTexture)
+
+
+## 牆整張重畫過的關卡：擺設調到和牆同一個亮度、濃淡與髒污（WallPlate.tone，一張地圖一組數字）；空的＝照原圖。
+static func set_tone(tone: Dictionary) -> void:
+	_tone = tone
+	for material: ShaderMaterial in _motion_materials.values():
+		_match_wall(material)
+
+
+static func _match_wall(material: ShaderMaterial) -> void:
+	var id := String(material.get_meta(&"prop", &""))
+	if id.is_empty():
+		return  # 不是擺設（過場的零件也用同一套著色器）
+	material.set_shader_parameter(&"wall_tone", Vector4(float(_tone.get("top", 0.0)), float(_tone.get("colour", 1.0)), float(_tone.get("dirt", 0.0)), float(_tone.get("keep", {}).get(id, 0.0))))
+	material.set_shader_parameter(&"grime_at", Vector2(id.hash() % 61, id.hash() % 53))
 
 
 ## 這一區空氣的顏色：擺設特別鮮豔的顏色往它收。只取色相，亮度固定，暗的區域不會因此更暗。
@@ -311,6 +330,7 @@ static func motion_material(key: String, shader: Shader, parameters: Dictionary)
 	if not _motion_materials.has(key):
 		_motion_materials[key] = ShaderMaterial.new()
 		_motion_materials[key].set_shader_parameter(&"wood_marks", WOOD_MARKS)
+		_motion_materials[key].set_shader_parameter(&"grime_map", GRIME)
 	var material := _motion_materials[key]
 	material.shader = shader
 	for name: StringName in parameters:
@@ -425,33 +445,27 @@ func is_out() -> bool:
 
 
 ## 照原圖改幾個地方（販賣機賣掉的罐子）：本體、法線與發光層用同一個 edit 改；key 一樣的共用同一份。
-## edit 用的座標是共用原圖的像素；這一關有自己重畫過的圖（可能縮小過）時，先放回原圖的大小再改。
 func redraw_art(key: String, edit: Callable) -> void:
 	for sprite: Sprite2D in [_sprite, _glow_sprite]:
 		if sprite == null:
 			continue
-		var shared := data.texture if sprite == _sprite else data.glow_path()
-		var path := WallPlate.prop_texture(level_id, shared) if sprite == _sprite else shared
+		var path := data.texture if sprite == _sprite else data.glow_path()
 		var art := LitTextures.cached(path + key)
 		if art == null:
 			var original := RigLibrary.optional_texture(path)
 			if original == null:
 				continue   # 缺圖已經在別處回報
-			var size := Vector2i(RigLibrary.texture_size(shared) if path != shared else original.get_size())
 			var normal := RigLibrary.optional_texture(RigLibrary.companion_normal_path(path)) if sprite == _sprite else null
 			if normal != null and normal.get_size() == original.get_size():
-				normal = _edited(normal, edit, size)   # 法線不跟著改，拿走的東西還會留下打光的輪廓
-			art = LitTextures.add(path + key, _edited(original, edit, size), normal)
+				normal = _edited(normal, edit)   # 法線不跟著改，拿走的東西還會留下打光的輪廓
+			art = LitTextures.add(path + key, _edited(original, edit), normal)
 		sprite.texture = art
-		sprite.scale = _scale_for(art)
 
 
-static func _edited(original: Texture2D, edit: Callable, size: Vector2i) -> Texture2D:
+static func _edited(original: Texture2D, edit: Callable) -> Texture2D:
 	var image := original.get_image()
 	if image.is_compressed():
 		image.decompress()
-	if image.get_size() != size:
-		image.resize(size.x, size.y, Image.INTERPOLATE_BILINEAR)
 	edit.call(image)
 	return ImageTexture.create_from_image(image)
 
@@ -527,9 +541,10 @@ func hang_loose() -> void:
 		return
 	var still := motion_material("%s:fallen" % data.id, BLEND_SHADER, {})
 	var before := _sprite.material as ShaderMaterial
-	for parameter: StringName in [&"density", &"foot", &"settle", &"air"]:
+	for parameter: StringName in [&"density", &"foot", &"settle", &"air", &"wall_tone", &"grime_at"]:
 		still.set_shader_parameter(parameter, before.get_shader_parameter(parameter))
 	still.set_meta(&"rim", before.get_meta(&"rim", 0.0))
+	still.set_meta(&"prop", data.id)
 	_sync_material(still)
 	_sprite.material = still
 	if _glow_sprite != null:

@@ -189,7 +189,7 @@ func _take_bottle(out: bool) -> void:
 		return
 	_bottle_out = out
 	_table.redraw_art("#bare" if out else "#full", func(image: Image) -> void:
-		var bare := (load(WallPlate.prop_texture(_table.level_id, BARE_TABLE)) as Texture2D).get_image() if out else null
+		var bare := (load(BARE_TABLE) as Texture2D).get_image() if out else null
 		if bare != null:
 			if bare.is_compressed():
 				bare.decompress()

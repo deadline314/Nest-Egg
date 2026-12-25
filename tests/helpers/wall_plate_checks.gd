@@ -20,6 +20,7 @@ static func _check_level(s: TestSuite, id: String) -> void:
 	var plate := walls.plate
 	var listed: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(WallPlate.DIR + id + ".json"))
 	s.check(listed["props"] == WallPlate.arrangement(data), "%s: the prop shadows on the wall match where the props stand (run wall_plate.py cut again after moving props)" % id)
+	s.check(float(plate.tone.get("top", 0.0)) > 0.1, "%s: props on the repainted wall are told how bright the wall is (run wall_plate.py cut again)" % id)
 	var bare := 0
 	for modules: Array in walls.geometry.modules:
 		for module: Dictionary in modules:

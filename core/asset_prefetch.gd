@@ -680,7 +680,7 @@ static func level_texture_candidates(data: LevelData) -> Dictionary[String, bool
 		for entry in data.load_props():
 			var prop := PropLibrary.find_in(StringName(str(entry["id"])), dirs)
 			if prop != null:
-				_add_candidates(candidates, WallPlate.prop_texture(String(data.id), prop.texture))
+				_add_candidates(candidates, prop.texture)
 		for zone in theme.zones:
 			if zone == null:
 				continue

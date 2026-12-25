@@ -309,6 +309,7 @@ func _build_entry() -> void:
 	await _entry_checkpoint()
 
 	_prop_grounding = PropGrounding.new()
+	PropNode.set_tone(back_wall.plate.tone if back_wall.plate != null else {})
 	PropNode.set_air(_profile_at_tile(0).fog_color if _profile_at_tile(0) != null else data.fog_color)
 	var scenery_start := _world.get_child_count()
 	await _spawn_decor()
@@ -1122,7 +1123,6 @@ func _map_key_color() -> Color:
 func _place_prop(prop: PropData, top_left: Vector2, flip: bool, standing: bool) -> PropNode:
 	var node := PropNode.new()
 	node.setup(prop, top_left, flip, standing)
-	node.level_id = String(data.id)
 	_world.add_child(node)
 	if not prop.impacts.is_empty():
 		PropImpact.attach(node, data.scenery_reacts)

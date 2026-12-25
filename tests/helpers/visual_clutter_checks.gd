@@ -56,7 +56,7 @@ static func _check_planned_street(suite: TestSuite, data: LevelData, layout: Lev
 		suite.check(building.facade.ground_height >= DOOR_ROOM, "%s building at column %d has a life-size ground floor (%.0f px)" % [data.id, building.from_tile, building.facade.ground_height])
 	var walls := BackWallGeometry.new()
 	walls.setup(layout, hash(data.id), theme)
-	suite.check(not walls.street_lights.is_empty(), "%s shops and door lamps light the street" % data.id)
+	suite.check(not walls.street_lights.is_empty() or not layout.lamps.is_empty(), "%s open shops or its own lamps light the street" % data.id)
 	var terrain := Terrain.new()
 	terrain.wall_geometry = walls
 	terrain.build(layout, theme)

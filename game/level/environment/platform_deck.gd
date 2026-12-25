@@ -28,6 +28,11 @@ const OUTLINE := Color("#151c25")
 const STEEL := Color("#4c5869")
 const STEEL_DARK := Color("#2e3845")
 const STEEL_EDGE := Color("#8290a0")
+## 落地柱站在髒牆前面：鋼色壓暗，再流一層和擺設共用的鏽水（一張 256 貼圖像素＝64 世界像素，接得起來）。
+const POST_GRIME := preload("res://art/environment/walls/prop_grime.png")
+const POST_GRIME_SPAN := 64.0
+const POST_RUST := Color(0.27, 0.17, 0.12, 0.7)
+const POST_DIM := 0.62
 const CONTACT_SHADOW := Color(0.018, 0.025, 0.039, 0.52)
 
 enum SupportKind { WALL, HANGER, POST }
@@ -363,13 +368,20 @@ func _draw_post(canvas: CanvasItem, support: Support) -> void:
 	var left := x - POST_WIDTH * 0.5
 	_band(canvas, left - 1.0, top + 2.0, POST_WIDTH + 3.0, bottom - top, CONTACT_SHADOW)
 	_band(canvas, left - 1.0, top, POST_WIDTH + 2.0, bottom - top, OUTLINE)
-	_band(canvas, left, top, POST_WIDTH, bottom - top, STEEL_DARK)
-	_band(canvas, left, top, 2.0, bottom - top, STEEL)
-	_band(canvas, left + 1.0, top, 1.0, bottom - top, STEEL_EDGE)
+	_band(canvas, left, top, POST_WIDTH, bottom - top, STEEL_DARK.darkened(1.0 - POST_DIM))
+	_band(canvas, left, top, 2.0, bottom - top, STEEL.darkened(1.0 - POST_DIM))
+	_band(canvas, left + 1.0, top, 1.0, bottom - top, STEEL_EDGE.darkened(1.0 - POST_DIM))
+	var texels := POST_GRIME.get_width() / POST_GRIME_SPAN
+	var from := Vector2(fposmod(x * 5.0, POST_GRIME_SPAN - POST_WIDTH), 0.0)
+	var y := top
+	while y < bottom:
+		var piece := Vector2(POST_WIDTH, minf(POST_GRIME_SPAN, bottom - y))
+		canvas.draw_texture_rect_region(POST_GRIME, Rect2(Vector2(left, y), piece), Rect2(from * texels, piece * texels), POST_RUST)
+		y += POST_GRIME_SPAN
 	_band(canvas, x - POST_CAP.x * 0.5, top, POST_CAP.x, POST_CAP.y, OUTLINE)
-	_band(canvas, x - POST_CAP.x * 0.5 + 1.0, top, POST_CAP.x - 2.0, 1.0, STEEL_EDGE)
+	_band(canvas, x - POST_CAP.x * 0.5 + 1.0, top, POST_CAP.x - 2.0, 1.0, STEEL_EDGE.darkened(1.0 - POST_DIM))
 	_band(canvas, x - POST_BASE.x * 0.5, bottom - POST_BASE.y, POST_BASE.x, POST_BASE.y, OUTLINE)
-	_band(canvas, x - POST_BASE.x * 0.5 + 1.0, bottom - POST_BASE.y, POST_BASE.x - 2.0, 1.0, STEEL)
+	_band(canvas, x - POST_BASE.x * 0.5 + 1.0, bottom - POST_BASE.y, POST_BASE.x - 2.0, 1.0, STEEL.darkened(1.0 - POST_DIM))
 	_bolt(canvas, Vector2(x - POST_BASE.x * 0.5 + 2.0, bottom - 2.0))
 	_bolt(canvas, Vector2(x + POST_BASE.x * 0.5 - 4.0, bottom - 2.0))
 

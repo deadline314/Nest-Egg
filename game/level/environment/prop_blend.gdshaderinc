@@ -19,11 +19,25 @@ uniform float foot = 1.0;           // 腳底在圖上的 V
 uniform vec3 air : source_color = vec3(0.5, 0.55, 0.62); // 這一區空氣的顏色
 uniform sampler2D wood_marks : source_color, filter_linear, hint_default_transparent;
 uniform sampler2D boards : filter_nearest, hint_default_black; // 每塊木板一個編號（wood_boards.json）；沒有就當成整片是同一塊
+uniform vec4 wall_tone = vec4(0.0); // 牆整張重畫過的地圖：x 最亮到哪裡（0＝不調）、y 顏色留幾成、z 鏽水多重、w 這一件少調幾成（PropNode.set_tone）
+uniform vec2 grime_at = vec2(0.0);  // 這種擺設從鏽水圖的哪裡開始取（世界像素）
+uniform sampler2D grime_map : filter_linear, repeat_enable, hint_default_transparent; // 往下流的鏽水與水痕，濃淡在透明度，256 貼圖像素＝64 世界像素
 uniform float settle = 0.0;         // 鮮豔的顏色往空氣色收多少
 
 // 圖往裡面的方向（左、右、上、下四點的透明度）；細線兩邊都是空的時候長度接近 0。
 vec2 prop_inward(vec4 sides) {
 	return vec2(sides.y - sides.x, sides.w - sides.z);
+}
+
+// 調成和牆同一張畫（BG-156）：最亮的地方壓下來、顏色收淡、流一點鏽水。照螢幕上看到的亮度（sRGB）算。
+vec3 prop_match_wall(vec3 rgb, vec2 world) {
+	const vec3 LUMA = vec3(0.299, 0.587, 0.114);
+	vec3 seen = pow(max(rgb, vec3(0.0)), vec3(1.0 / 2.2));
+	float gray = max(dot(seen, LUMA), 0.004);
+	vec3 toned = mix(vec3(gray), seen, wall_tone.y) * wall_tone.x * (1.0 - exp(-gray / wall_tone.x)) / gray;
+	float dirt = textureLod(grime_map, (world + grime_at) / 64.0, 0.0).a * wall_tone.z;
+	toned = toned * (1.0 - 0.36 * dirt) + dot(toned, LUMA) * vec3(1.25, 0.86, 0.66) * 0.26 * dirt;
+	return pow(max(mix(toned, seen, wall_tone.w), vec3(0.0)), vec3(2.2));
 }
 
 vec3 prop_blend(vec4 color, vec4 sides, vec4 inner, vec2 uv, vec3 tint, float across) {
@@ -257,6 +271,12 @@ vec3 prop_marks(vec3 rgb, vec2 uv, vec2 to_world) {
 			vec2 blend_dir = prop_inward(blend_sides); \
 			blend_inner = texture(TEXTURE, at + blend_dir / max(length(blend_dir), 0.001) * blend_step * 2.0); \
 		} \
+	} \
+	if (wall_tone.x > 0.0) { \
+		vec3 blend_tint = max(tint, vec3(0.01)); \
+		vec2 blend_world = at / (TEXTURE_PIXEL_SIZE * density); \
+		COLOR.rgb = prop_match_wall(COLOR.rgb / blend_tint, blend_world) * blend_tint; \
+		blend_inner.rgb = prop_match_wall(blend_inner.rgb, blend_world); \
 	} \
 	COLOR.rgb = prop_blend(COLOR, blend_sides, blend_inner, at, tint, across); \
 	if (prop_is_glass(at)) { \

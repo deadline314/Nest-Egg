@@ -11,8 +11,8 @@
   python tools/assets/wall_plate.py carry <新的資料夾> ch1_street --old <舊的資料夾>
       牆面改過、重新擷取之後：沒變的地方沿用已經畫好的，只有變了的那幾塊要再 paint。
 
-  python tools/assets/wall_plate.py props <資料夾> ch1_street
-      擺設調成和牆同一個亮度、彩度與髒污，存成這一關自己的擺設圖（art/environment/walls/<關卡>/props/），不用顯示卡。
+  python tools/assets/wall_plate.py grime . -
+      重做全部擺設共用的鏽水圖。擺設本身不另存副本：調成和牆一樣的數字寫在 wall_plates/<關卡>.json 的 tone，遊戲裡畫的時候才算。
 
 形狀不變：透明度永遠用擷取的那一份，門窗、屋頂的位置和碰撞照舊。
 """
@@ -21,7 +21,6 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-import zlib
 from pathlib import Path
 
 import cv2
@@ -55,9 +54,8 @@ GROUND = (30, 30, 34)
 HALO = 4             # 窗光染到牆上的那張圖，一個貼圖點蓋幾個世界像素
 HALO_REACH = ((5.0, 0.55), (18.0, 0.9))  # 光往外散多少世界像素、多強：窗邊一圈亮的，外面一大片淡的
 WORTH = 0.03         # 小塊裡還沒畫的牆至少要占多少才值得畫一次
-# 遊戲會貼在擺設上的補丁（衛兵拿走辣椒瓶之後的桌面）：擺設圖 → 補丁、貼在原圖的哪裡（和 game/enemies/supper_guard.gd 一樣）。
-PATCHES = {"dawn_noodle_stall__noodle_bowls_table.png": ("art/props/noodle_guard/table_without_chili.png", (560, 56))}
 TONE = 0.3  # 整面牆最多可以變亮或變暗多少（log；暗褐色的磚被畫成淡粉色是 1.2）
+HUE = 0.09  # 顏色最多可以偏多少（log；好的圖在 0.05 以內，褐色的屋子被畫成藍的是 0.14）
 DRIFT = 4.0  # 推回原位之後，任何一塊的門窗最多還能差幾個貼圖像素（一個世界像素）
 
 
@@ -109,7 +107,7 @@ def wall_shadows(picture: np.ndarray, layout: dict) -> None:
     for prop in layout["props"]:
         if not prop.get("stays", True) or prop["rect"][3] < 8 or not prop["texture"].endswith(".png"):
             continue
-        art, _, x, y = placed(prop, px)
+        art, x, y = placed(prop, px)
         shape = np.pad(art[..., 3].astype(np.float32) / 255.0, margin)
         near = cv2.GaussianBlur(shape, (0, 0), 1.6 * px)
         far = cv2.GaussianBlur(np.roll(shape, (3 * px, 4 * px), (0, 1)), (0, 0), 4.0 * px)
@@ -185,7 +183,7 @@ def cut(folder: Path, level: str, picture_path: Path | None) -> int:
             old.unlink()
     data = ROOT / "data/environment/wall_plates" / f"{level}.json"
     data.parent.mkdir(parents=True, exist_ok=True)
-    data.write_text(json.dumps({"source": layout["source"], "props": layout.get("arrangement", ""), "cells": listed, "size": [original.shape[1] // px, original.shape[0] // px]}, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
+    data.write_text(json.dumps({"source": layout["source"], "props": layout.get("arrangement", ""), "tone": prop_tone(original, level), "cells": listed, "size": [original.shape[1] // px, original.shape[0] // px]}, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
     size = sum(f.stat().st_size for f in out.glob("*.webp")) / 1e6
     memory = sum(w * h * px * px * (1 + NORMAL_SCALE ** 2) for _, _, w, h in listed) / 1e6
     print(f"{level}: {len(listed)} 塊，檔案 {size:.1f} MB，全部載入 {memory:.1f} MB（遊戲只留鏡頭附近幾塊）")
@@ -259,6 +257,12 @@ def tone(before: np.ndarray, after: np.ndarray, area: np.ndarray) -> float:
     return abs(float(np.log(b / a)))
 
 
+def hue(before: np.ndarray, after: np.ndarray, area: np.ndarray) -> float:
+    """整塊的顏色偏了多少（不算變亮變暗）：每個地方要守住自己的顏色。"""
+    change = np.log((after[area].astype(np.float32).mean(axis=0) + 8) / (before[area].astype(np.float32).mean(axis=0) + 8))
+    return float(np.abs(change - change.mean()).max())
+
+
 def mend(before: np.ndarray, after: np.ndarray, area: np.ndarray) -> tuple[np.ndarray, float]:
     """把整塊變亮或變暗的地方（窗被畫成門、牆上多一個洞）用原圖補回去，回傳補好的圖和補了多大一塊。
     好的圖最多差 0.35，窗變成門是 0.5 以上。"""
@@ -301,11 +305,12 @@ def repaint(prompt: str, name: str, work: Path, view: np.ndarray, mask: np.ndarr
         moved = drift(view, new, fixed)
         same, lost = agree(view, new, fixed)
         shade = tone(view, new, mask > 0)
+        tint = hue(view, new, mask > 0)
         new, mended = mend(view, new, mask > 0)
-        print(f"{name} 種子 {seed + turn}：最多移位 {first:.1f} 像素，推回之後 {moved:.1f}；線條對得上 {same:.2f}，{lost:.0%} 的格子對不上，用原圖補回 {mended:.0%}，亮度差 {shade:.2f}", flush=True)
-        if shade <= TONE and moved <= DRIFT and same >= 0.5 and lost <= 0.1 and mended <= 0.08:
+        print(f"{name} 種子 {seed + turn}：最多移位 {first:.1f} 像素，推回之後 {moved:.1f}；線條對得上 {same:.2f}，{lost:.0%} 的格子對不上，用原圖補回 {mended:.0%}，亮度差 {shade:.2f}，顏色偏 {tint:.2f}", flush=True)
+        if shade <= TONE and tint <= HUE and moved <= DRIFT and same >= 0.5 and lost <= 0.1 and mended <= 0.08:
             return new
-    print(f"{name}：三個種子都移位，沒有採用，留著原圖（圖在 OUT_DIR）", flush=True)
+    print(f"{name}：三個種子都不合格，沒有採用，留著原圖（圖在 OUT_DIR）", flush=True)
     return None
 
 
@@ -322,19 +327,27 @@ def steps(x0: int, x1: int, tile: int) -> list[int]:
     return found + [x1 - tile]
 
 
-def ramp(done: np.ndarray) -> np.ndarray:
-    """新畫的佔多少：沒畫過的地方是 1，往已經畫好的那一側慢慢變成 0（任何一邊都可以接）。"""
-    if not done.any():
-        return np.ones(done.shape, np.float32)
-    inside = cv2.distanceTransform(done.astype(np.uint8), cv2.DIST_L2, 5)
-    return np.clip(1 - inside / OVERLAP, 0, 1).astype(np.float32)
+def ramp(done: np.ndarray, x: int = 0, y: int = 0) -> np.ndarray:
+    """這一塊（TILE 大小，左上角在 x、y）新畫的佔多少：沒畫過的地方是 1，往已經畫好的那一側慢慢變成 0（任何一邊都可以接）。
+    邊緣外面已經畫好的話，靠邊的舊圖也要淡出：補畫一小塊時牆腳曾經留下一條直切（要補的地方別貼著 --area 的邊）。"""
+    box = np.s_[y:y + TILE[1], x:x + TILE[0]]
+    inside = cv2.distanceTransform(done[box].astype(np.uint8), cv2.DIST_L2, 5) if done[box].any() else np.zeros(done[box].shape, np.float32)
+    weight = np.clip(1 - inside / OVERLAP, 0, 1).astype(np.float32)
+    height, width = weight.shape
+    across, down = np.arange(width)[None] / OVERLAP, np.arange(height)[:, None] / OVERLAP
+    for outside, fade in [(done[box[0], x - 1:x], across), (done[box[0], x + width:x + width + 1], across[:, ::-1]), (done[y - 1:y, box[1]], down), (done[y + height:y + height + 1, box[1]], down[::-1])]:
+        if outside.size:
+            weight = np.where(outside & done[box], np.minimum(weight, fade), weight)  # 還沒畫的一定要用新的
+    return weight.astype(np.float32)
 
 
 def cut_seam(old: np.ndarray, new: np.ndarray, weight: np.ndarray, plain: np.ndarray) -> np.ndarray:
     """光禿的磚牆兩次畫的磚縫對不齊，淡入淡出會看到疊影，模型也會照著畫糊：和左邊畫好的那一塊改成沿著最像的地方切開
     （一列一刀，上下相鄰的列最多差一格）。--area 的右邊停在柱子後面一點，切口就會藏在柱子上。"""
     width = OVERLAP
-    band = np.s_[:, :width]
+    # 最後一塊靠齊尾端，重疊會比平常寬：切口落在真正交接的那一段，前面整段都是舊的
+    start = min(max(int((weight.max(0) > 0).argmax()) - 1, 0), weight.shape[1] - width)
+    band = np.s_[:, start:start + width]
     mixed = (weight[band] < 1) & plain[band]
     if not mixed.any(axis=1).mean() > 0.3:
         return weight
@@ -412,9 +425,11 @@ def paint(folder: Path, level: str, area: list[int], seed: int, limit: int, redo
             for a, b, _, *loose in moods[level].get("walls", []):
                 if loose and loose[0]:
                     plain[:, max(a * px - x, 0):max(b * px - x, 0)] = True
-            weight = cut_seam(canvas[box][..., :3], wall[..., :3], ramp(before) * ~kept[box], plain)
+            weight = cut_seam(canvas[box][..., :3], wall[..., :3], ramp(done > 0, x, y) * ~kept[box], plain)
             # 重疊區由畫好的慢慢換成原圖：交界太利的話，模型會照著畫出一條直線
-            given = canvas[box][..., :3] * (1 - weight[..., None]) + wall[..., :3] * weight[..., None]
+            # 整面沒有東西的磚牆不帶隔壁：一格帶一格，磚邊會愈描愈利，五格之後變成黑白碎塊
+            fresh = np.where(plain, 1.0, weight)[..., None]
+            given = canvas[box][..., :3] * (1 - fresh) + wall[..., :3] * fresh
             view = surround(np.dstack([given, wall[..., 3]]))
             near_wall = cv2.dilate((wall[..., 3] > 0).astype(np.uint8), np.ones((9, 9), np.uint8)) > 0
             name = f"{level}_{x // px}_{y // px}"
@@ -449,85 +464,46 @@ def carry(folder: Path, level: str, old: Path) -> int:
     return 0
 
 
-def placed(prop: dict, px: int) -> tuple[np.ndarray, np.ndarray | None, int, int]:
-    """擺設在畫布上的樣子（貼圖縮到牆的密度）、它的法線、左上角。"""
+def placed(prop: dict, px: int) -> tuple[np.ndarray, int, int]:
+    """擺設在畫布上的樣子（貼圖縮到牆的密度）、左上角。"""
     x, y, w, h = prop["rect"]
     size = (max(1, round(w * px)), max(1, round(h * px)))
     path = ROOT / prop["texture"].removeprefix("res://")
-    found = [cv2.cvtColor(cv2.imread(str(p), cv2.IMREAD_UNCHANGED), cv2.COLOR_BGRA2RGBA) if p.exists() else None
-             for p in (path, path.with_name(path.stem + "_n" + path.suffix))]
-    picture = Image.fromarray(found[0]).convert("RGBa").resize(size, Image.LANCZOS).convert("RGBA")
-    relief = np.asarray(Image.fromarray(found[1]).convert("RGB").resize(size, Image.LANCZOS)) if found[1] is not None else None
+    found = cv2.cvtColor(cv2.imread(str(path), cv2.IMREAD_UNCHANGED), cv2.COLOR_BGRA2RGBA)
+    picture = Image.fromarray(found).convert("RGBa").resize(size, Image.LANCZOS).convert("RGBA")
     picture = np.asarray(picture)
-    return (picture[:, ::-1] if prop["flip"] else picture), relief, round(x * px), round(y * px)
+    return (picture[:, ::-1] if prop["flip"] else picture), round(x * px), round(y * px)
 
 
 def grime(shape: tuple[int, int], px: int, seed: int) -> np.ndarray:
     """往下流的髒污 0～1：直向拉長的雜訊，和牆上的鏽水同一個方向。"""
     rng = np.random.default_rng(seed)
     height, width = shape
-    streaks = cv2.GaussianBlur(rng.random((height, width), np.float32), (0, 0), sigmaX=0.5 * px, sigmaY=6.0 * px)
-    patches = cv2.GaussianBlur(rng.random((height, width), np.float32), (0, 0), 3.0 * px)
+    soft = lambda wide, tall: cv2.GaussianBlur(np.tile(rng.random((height, width), np.float32), (3, 3)), (0, 0), sigmaX=wide * px, sigmaY=tall * px)[height:-height, width:-width]  # noqa: E731
+    streaks, patches = soft(0.5, 6.0), soft(3.0, 3.0)
     spread = lambda a: np.clip((a - a.mean()) / (a.std() * 2 + 1e-6), 0, 1)  # noqa: E731
     return np.clip(spread(streaks) * 0.7 + spread(patches) * 0.6, 0, 1)
 
 
-def match_wall(art: np.ndarray, bright: float, px: int, seed: int) -> np.ndarray:
-    """擺設調成和牆同一張畫：最亮的地方壓到牆的一倍半左右、顏色收淡、流一點鏽水。輪廓與細節不動。"""
-    luma = np.array([0.299, 0.587, 0.114], np.float32)
-    colour = art[..., :3].astype(np.float32)
-    gray = colour @ luma
-    top = bright * 2.1
-    wanted = top * (1 - np.exp(-gray / top))
-    colour = (gray[..., None] + (colour - gray[..., None]) * 0.62) * (wanted / np.maximum(gray, 1.0))[..., None]
-    dirt = grime(gray.shape, px, seed)[..., None]
-    rust = (colour @ luma)[..., None] * np.array([1.25, 0.86, 0.66], np.float32)
-    colour = colour * (1 - 0.36 * dirt) + rust * 0.26 * dirt
-    return np.dstack([np.clip(colour, 0, 255).round().astype(np.uint8), art[..., 3]])
-
-
-def patch(prop: dict, size: tuple[int, int]) -> tuple[np.ndarray, tuple[int, int, int, int]]:
-    """貼了補丁的整張擺設（縮成 size）、補丁在原圖上的框。整張一起調色，補丁的髒污才和旁邊接得上。"""
-    source, (x, y) = PATCHES[prop["texture"].rsplit("/", 1)[-1]]
-    whole, small = (Image.open(ROOT / p).convert("RGBA") for p in (prop["texture"].removeprefix("res://"), source))
-    whole.paste(small, (x, y))
-    return np.asarray(whole.convert("RGBa").resize(size, Image.LANCZOS).convert("RGBA")), (x, y, x + small.width, y + small.height)
-
-
-def match_props(folder: Path, level: str) -> int:
-    layout = json.loads((folder / f"{level}.json").read_text(encoding="utf-8"))
-    wall = np.asarray(Image.open(folder / f"{level}_wall.png").convert("RGBA"))
-    solid = wall[wall[..., 3] == 255][:, :3]
+def prop_tone(original: np.ndarray, level: str) -> dict:
+    """擺設在遊戲裡要調成什麼樣子（PropNode.set_tone）：最亮的地方壓到這面牆的一倍半左右、顏色留六成、流一點鏽水。
+    要看得清楚的那幾件寫在 wall_moods.json 的 keep（少調幾成）。"""
+    solid = original[original[..., 3] == 255][:, :3]
     bright = float(np.percentile(solid @ np.array([0.299, 0.587, 0.114], np.float32), 98))
-    out = ROOT / "art/environment/walls" / level / "props"
-    out.mkdir(parents=True, exist_ok=True)
-    for old in out.glob("*.png"):
-        old.unlink()
-    register = json.loads((ROOT / "assets_src/pipeline/text_review.json").read_text(encoding="utf-8"))["images"]
-    for prop in {p["texture"]: p for p in layout["props"] if p["texture"].endswith(".png") and p["rect"][3] >= 8}.values():
-        name = prop["texture"].rsplit("/", 1)[-1]
-        lettered = register.get(prop["texture"].removeprefix("res://"), {}).get("verdict") == "ok"  # 上面有要讀的字，縮成和牆一樣密會糊掉
-        px = layout["px"] * (2 if lettered else 1)
-        art, relief, _, _ = placed({**prop, "flip": False}, px)
-        seed = zlib.crc32(name.encode())
-        Image.fromarray(bleed(match_wall(art, bright, px, seed))).save(out / name)
-        if name in PATCHES:
-            bare, box = patch(prop, art.shape[1::-1])
-            whole = Image.fromarray(bleed(match_wall(bare, bright, px, seed))).resize(Image.open(ROOT / prop["texture"].removeprefix("res://")).size, Image.BILINEAR)
-            whole.crop(box).save(out / PATCHES[name][0].rsplit("/", 1)[-1])
-        if relief is not None:
-            Image.fromarray(relief).save(out / name.replace(".png", "_n.png"))
-    for left in out.glob("*.import"):  # 地圖拿掉的擺設，匯入設定一起刪
-        if not left.with_suffix("").exists():
-            left.unlink()
-    print(f"{level}: 牆最亮 {bright:.0f}，調好 {len(list(out.glob('*.png')))} 張擺設圖")
-    import texture_import
-    return texture_import.finish_pipeline(0)
+    keep = json.loads(MOODS.read_text(encoding="utf-8")).get(level, {}).get("keep", {})
+    return {"top": round(bright * 2.1 / 255, 3), "colour": 0.62, "dirt": 1.0, "keep": keep}
+
+
+def save_grime() -> int:
+    """全部擺設共用的鏽水圖（白色，濃淡在透明度）：256 貼圖像素＝64 世界像素，四邊接得起來。"""
+    streaks = Image.fromarray((grime((256, 256), 4, 7) * 255).round().astype(np.uint8))
+    Image.merge("LA", (Image.new("L", streaks.size, 255), streaks)).save(ROOT / "art/environment/walls/prop_grime.png", optimize=True)
+    return 0
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("job", choices=["cut", "paint", "props", "carry"])
+    parser.add_argument("job", choices=["cut", "paint", "grime", "carry"])
     parser.add_argument("folder", type=Path)
     parser.add_argument("level")
     parser.add_argument("--picture", type=Path)
@@ -542,8 +518,8 @@ def main() -> int:
         return cut(args.folder, args.level, args.picture)
     if args.job == "carry":
         return carry(args.folder, args.level, args.old)
-    if args.job == "props":
-        return match_props(args.folder, args.level)
+    if args.job == "grime":
+        return save_grime()
     layout = json.loads((args.folder / f"{args.level}.json").read_text(encoding="utf-8"))
     for area in [args.area] if args.area else areas(load(args.folder, f"{args.level}_wall.png"), layout["px"]):
         paint(args.folder, args.level, area, args.seed, args.limit, args.redo)

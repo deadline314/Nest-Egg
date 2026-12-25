@@ -82,7 +82,7 @@ func _test_import_policy(directory: String) -> void:
 		var config := ConfigFile.new()
 		check(config.load(path) == OK, "環境匯入設定可讀：%s" % path)
 		# 整條牆的大圖（BG-156）用顯示卡壓縮，其他環境圖無損。
-		var packed := (directory + "/").contains("/walls/") and not directory.ends_with("props")
+		var packed := (directory + "/").contains("/walls/")
 		check(config.get_value("params", "compress/mode", -1) == (2 if packed else 0), "環境使用%s匯入：%s" % ["顯示卡壓縮" if packed else "無損", file])
 		check(not config.get_value("params", "mipmaps/generate", true), "環境 linear／nearest 取樣不配置未用 mipmaps：%s" % file)
 		if directory.ends_with("materials"):

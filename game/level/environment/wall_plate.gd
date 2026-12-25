@@ -12,6 +12,9 @@ const PX := 4
 const AHEAD := 128.0
 const KEEP := 256.0
 
+## 擺設要調成什麼樣子才和這面牆像同一張畫（PropNode.set_tone）：最亮到哪裡、顏色留幾成、鏽水多重、哪幾件少調一點。
+var tone := {}
+
 var _cells: Array[_Cell] = []
 var _seen := Rect2()
 var _waiting := false
@@ -19,12 +22,6 @@ var _waiting := false
 
 static func exists(level_id: String) -> bool:
 	return not level_id.is_empty() and FileAccess.file_exists(DIR + level_id + ".json")
-
-
-## 這一關自己的擺設圖：和牆同一次重畫、照原本的輪廓切下來的那一份；沒有就是大家共用的那張。
-static func prop_texture(level_id: String, shared: String) -> String:
-	var own := "%s%s/props/%s" % [ART, level_id, shared.get_file()]
-	return own if not level_id.is_empty() and ResourceLoader.exists(own) else shared
 
 
 ## 沒有這一關的圖、資料壞掉或對不上時回傳 null。
@@ -41,6 +38,8 @@ static func open(level_id: String, walls: BackWall) -> WallPlate:
 		return null
 	var plate := WallPlate.new()
 	plate.name = "WallPlate"
+	if data.get("tone") is Dictionary:
+		plate.tone = data["tone"]
 	for raw: Array in data["cells"]:
 		var cell := _Cell.new()
 		cell.rect = Rect2(raw[0], raw[1], raw[2], raw[3])
