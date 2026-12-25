@@ -9,6 +9,8 @@ import numpy as np
 from PIL import Image
 
 PARTS = Path("art/characters/rin/parts")
+# The top is cut straight where it lies on the waist: its grime fades out over these last rows, or the cut shows as a line.
+CUT_FADE = {"torso": 48}
 GRIME = np.array([0.46, 0.42, 0.40])
 # Scuffs in part pixels: centre, half length, half width, degrees.
 SCUFFS = {
@@ -51,6 +53,8 @@ for index, (name, patches) in enumerate(SCUFFS.items()):
     dirt = np.clip((clouds(shape, 11 + index) + (grain - 0.5) * 0.16 - 0.5) * 3.2, 0.0, 1.0) * 0.55
     for number, patch in enumerate(patches):
         dirt = np.maximum(dirt, scuff(shape, 30 + index * 10 + number, *patch) * 0.9)
+    if name in CUT_FADE:
+        dirt *= np.clip((shape[0] - 1.0 - np.arange(shape[0])) / CUT_FADE[name], 0.0, 1.0)[:, None]
     # The light strips keep their colour: the glow is drawn on top of them.
     strip = np.clip((np.minimum(rgb[..., 1], rgb[..., 2]) - rgb[..., 0] - 0.15) * 6.0, 0.0, 1.0)
     dirt = (dirt * (1.0 - strip))[..., None]

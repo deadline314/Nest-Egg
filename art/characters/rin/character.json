@@ -542,7 +542,7 @@
       "texture": "pelvis",
       "bone": "hip",
       "z": 0,
-      "armor_order": 3
+      "armor_order": 2
     },
     {
       "name": "torso_dmg",
