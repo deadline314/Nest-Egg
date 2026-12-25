@@ -1511,7 +1511,7 @@ func _test_world_names_need_a_seen_door() -> void:
 	check(named.has("far"), "an explored area names the neighbours it has seen doors to")
 
 
-## NE-673：側面圖的資料和真正的關卡、出入口對得上；沒去過的不寫字也不能選；鎖住的路說得出要先做什麼。
+## NE-673：示意圖的資料和真正的關卡、出入口對得上；沒去過的不寫字也不能選；鎖住的路說得出要先做什麼。
 func _test_city_map() -> void:
 	var maps := QuestMapIndex.for_chapter(&"ch1_kasa")
 	var city := CityMap.for_chapter(&"ch1_kasa")
@@ -1519,9 +1519,6 @@ func _test_city_map() -> void:
 	if city == null:
 		return
 	check(city.missing(maps.areas.keys()).is_empty(), "every area of the chapter has a place in the city: %s" % [city.missing(maps.areas.keys())])
-	for picture: String in [city.dark_path, city.lit_path]:
-		var texture := load(picture) as Texture2D
-		check(texture != null and texture.get_size() / city.size == Vector2.ONE * (texture.get_width() / city.size.x), "%s has the shape of the map" % picture)
 	for i in city.places.size():
 		var rect: Rect2 = city.places[i]["rect"]
 		check(Rect2(Vector2.ZERO, city.size).encloses(rect), "%s is inside the picture" % city.places[i]["id"])
@@ -1544,6 +1541,15 @@ func _test_city_map() -> void:
 	check(pairs.size() == drawn.size() and drawn.has_all(pairs.keys()), "the lines are exactly the real ways between places (%d, %d)" % [drawn.size(), pairs.size()])
 	check(CityMap.new()._read({"size": [10, 10], "places": [{"id": "a", "levels": ["x"], "rect": [0, 0, 5]}]}).contains("rect"), "broken data says which part is wrong")
 	check(CityMap.for_chapter(&"no_such_chapter") == null, "a chapter without a picture keeps the block layout")
+	check(CityMap.new()._read({"size": [10, 10], "places": [{"id": "a", "levels": ["x"], "rect": [0, 0, 5, 5], "shape": "dome"}]}).contains("shape"), "an unknown shape is named")
+	for shape: String in CityMap.SHAPES:
+		var walls := QuestMapCityView.outline(Rect2(10.0, 20.0, 60.0, 40.0), shape)
+		check(walls[0] == walls[-1] and Rect2(10.0, 20.0, 60.0, 40.0).grow(0.01).encloses(Rect2(walls[0], Vector2.ZERO).expand(walls[1]).expand(walls[2])), "%s closes and stays inside its block" % shape)
+	check(QuestMapCityView.part_of(PackedVector2Array([Vector2.ZERO, Vector2(10.0, 0.0), Vector2(10.0, 10.0)]), 0.75)[-1].is_equal_approx(Vector2(10.0, 5.0)), "an outline is drawn along its length")
+	for link in city.links:
+		for end: Array in [[link["a"], link["line"][0]], [link["b"], link["line"][-1]]]:
+			var wall: Rect2 = city.places[end[0]]["rect"]
+			check(wall.grow(0.1).has_point(end[1]) and not wall.grow(-0.1).has_point(end[1]), "the line at %s ends on its edge" % city.places[end[0]]["id"])
 	var street := "res://data/levels/ch1_street.tres"
 	var vault := "res://data/levels/ch1_vault.tres"
 	var canvas := QuestMapCanvas.new()
@@ -1554,13 +1560,13 @@ func _test_city_map() -> void:
 	canvas.size = Vector2(482, 288)
 	runner.get_tree().root.add_child(canvas)
 	canvas.refresh()
-	check(canvas._markers.size() == 1 and canvas._city_lit.size() == 1 and canvas._lines.is_empty(), "before any door is seen only the place she stands in is lit")
+	check(canvas._markers.size() == 1 and canvas._city_visited.size() == 1 and canvas.world_kinds.has("unknown") and not canvas.world_kinds.has("open"), "before any door is seen only the place she stands in has a name")
 	var cells: Array[Vector2i] = []
 	for edge in maps.edges(street, {}):
 		cells.append(edge["cell"])
 	canvas.state.reveal(street, cells)
 	canvas.refresh()
-	check(_find_map_marker(canvas, "area:" + vault) != null and canvas._city_lit.size() == 1, "a seen door names the place behind it without lighting it")
+	check(_find_map_marker(canvas, "area:" + vault) != null and canvas._city_visited.size() == 1, "a seen door names the place behind it without counting it as visited")
 	check(canvas.world_kinds.has("open") and canvas.world_kinds.has("blocked") and not canvas.world_kinds.has("booth"), "the legend knows what is on this map: %s" % [canvas.world_kinds])
 	check(canvas.blocked_reasons(street).size() == 1, "the locked ways say what has to be done first: %s" % [canvas.blocked_reasons(street)])
 	for level_path: String in maps.areas:
@@ -1569,27 +1575,23 @@ func _test_city_map() -> void:
 			cells.append(edge["cell"])
 		canvas.state.reveal(level_path, cells)
 	canvas.refresh()
-	check(canvas._markers.size() == city.places.size() and canvas._city_lit.size() == city.places.size() and canvas._lines.size() == city.links.size(), "with everything visited the whole city is lit")
+	check(canvas._markers.size() == city.places.size() and canvas._city_visited.size() == city.places.size() and canvas._lines.size() == city.links.size(), "with everything visited the whole city is drawn")
 	await frames(2)  # 按鈕下一影格才縮回地方的大小
 	check(_world_lines_cross_nodes(canvas) == 0, "no line runs through a third place")
-	for place in city.places:
-		for lamp: Vector2 in place["lamps"]:
-			check((place["light"] as Rect2).has_point(lamp), "%s: its lamps are inside its light" % place["id"])
-	check(not city.places.any(func(place: Dictionary) -> bool: return (place["lamps"] as PackedVector2Array).is_empty()), "every place has a lamp to come on")
 	var view := canvas._city_view
-	check(canvas.state.lights_seen.size() == maps.areas.size(), "every light has been seen once")
+	check(canvas.state.lights_seen.size() == maps.areas.size(), "every place has been drawn once")
 	view._reveal.clear()
 	canvas.refresh()
-	check(not view.is_lighting_up(), "opening the map again does not play the lights again")
+	check(not view.is_revealing(), "opening the map again does not draw the outlines again")
 	var restored := QuestMapState.new()
 	restored.restore(canvas.state.snapshot(), null, maps, false)
-	check(restored.lights_seen.size() == maps.areas.size() and restored.issues.is_empty(), "the seen lights survive a save")
+	check(restored.lights_seen.size() == maps.areas.size() and restored.issues.is_empty(), "what has been drawn survives a save")
 	canvas.state.lights_seen.erase(vault)
 	canvas.refresh()
-	check(view.is_lighting_up() == not UiFx.calm(), "a place seen for the first time lights up lamp by lamp")
+	check(view.is_revealing() == not UiFx.calm(), "a place seen for the first time is drawn line by line")
 	for i in 60:
 		view._process(0.1)
-	check(not view.is_lighting_up(), "and then stays lit")
+	check(not view.is_revealing(), "and then stays")
 	await frames(1)
 	# 鍵盤和手把用同一套方向：從每個地方出發都走得到其他八個。
 	check(canvas._markers.size() == city.places.size(), "every place can be chosen once visited")

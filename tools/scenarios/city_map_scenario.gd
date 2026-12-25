@@ -1,5 +1,5 @@
 extends ScenarioBase
-## 第一章世界地圖畫成城市側面圖（NE-673）：剛出門、走到一半有鎖住的路、整章走完，各拍一張，再拍選到別的地方、英文和日文。
+## 第一章世界地圖畫成城市示意圖（NE-673）：剛出門、走到一半有鎖住的路、整章走完，各拍一張，再拍選到別的地方、英文和日文。
 ##   ... --scenario=city_map
 
 const LEVELS := "res://data/levels/%s.tres"
@@ -40,9 +40,9 @@ func run() -> void:
 		if moment["goal"] != "":
 			screen._canvas.goal = {"level": LEVELS % moment["goal"]}
 			screen._canvas.refresh()
+		await wait(0.8)
+		capture(file_name + "_drawing")
 		await wait(1.5)
-		capture(file_name + "_lighting")
-		await wait(3.0)
 		capture(file_name)
 		if file_name == "city_end":
 			for marker in screen._canvas._markers:

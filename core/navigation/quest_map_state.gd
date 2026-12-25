@@ -12,7 +12,7 @@ var explored: Dictionary = {}
 var activated: Dictionary = {}
 ## 沿電話線離開以前，最後一次撥號拿補給的那座亭子 (NE-646)；空字串＝沒有。走回去再撥不會再補一次血。
 var supplied := ""
-## 在世界地圖上已經看過亮燈的關卡（NE-673）。
+## 在世界地圖上已經畫成去過的關卡（NE-673）。
 var lights_seen: Dictionary = {}
 var revision := 0
 ## 地形只依各區探索變化失效；釘選與復原點不會改變地形。
@@ -224,7 +224,7 @@ func restore(raw: Variant, catalog: QuestCatalog, maps: QuestMapIndex, notify :=
 				if path is String and maps.areas.has(path):
 					lights_seen[path] = true
 		else:
-			issues.append("navigation.lights_seen: 必須是物件，當成還沒看過亮燈。")
+			issues.append("navigation.lights_seen: 必須是物件，當成還沒在地圖上看過。")
 		var versions: Variant = raw.get("layout_revisions", {})
 		var valid_versions := versions is Dictionary
 		if not valid_versions:

@@ -1,21 +1,19 @@
 class_name CityMap
 extends RefCounted
-## 世界地圖畫成城市側面圖時的資料（NE-673）：每個地方在圖上的位置、包含哪些關卡，以及地方之間的線怎麼走。
-## 一章加一筆資料和兩張圖就有側面圖；沒有資料、資料不對或漏了關卡的章節，世界地圖用原本的方塊排法。
+## 世界地圖畫成城市示意圖時的資料（NE-673）：每個地方是一個方塊，在哪裡、多大、包含哪些關卡，以及地方之間的線怎麼走。
+## 一章加一筆資料就有示意圖；沒有資料、資料不對或漏了關卡的章節，世界地圖用原本的方塊排法。
 ## 連線通不通不寫在這裡，照關卡真正的出入口算。
 
 const PATH := "res://data/navigation/city_maps.json"
 const LEVELS := "res://data/levels/%s.tres"
 
-## 圖的大小（地圖畫面的像素）；圖檔可以是它的整數倍。
+const SHAPES := ["flat", "gable", "step"]
+
 var size := Vector2.ZERO
-## 沒去過時的暗輪廓、全部亮燈，兩張完全對齊。空字串＝還沒有圖，畫簡單的輪廓。
-var dark_path := ""
-var lit_path := ""
-## 水面從圖的哪個高度開始；0＝沒有水。
-var water := 0.0
-## {id, levels: PackedStringArray, named_by: 用哪一關的名字, rect: Rect2, light: 亮起來的範圍 Rect2, sign: 名字的底線,
-## lamps: 燈的位置 PackedVector2Array, flicker: 會閃的範圍 Rect2, steam: 冒煙的位置 Vector2（零＝沒有）}
+## 地面線與水面：左、右、高度；空的＝沒有。
+var ground := PackedFloat32Array()
+var water := PackedFloat32Array()
+## {id, levels: PackedStringArray, named_by: 用哪一關的名字, rect: Rect2, shape: 方塊的頂}
 var places: Array[Dictionary] = []
 ## {a, b: 兩個地方在 places 的位置, line: PackedVector2Array}
 var links: Array[Dictionary] = []
@@ -63,9 +61,12 @@ func _read(raw: Dictionary) -> String:
 	if numbers.is_empty() or numbers[0] <= 0.0 or numbers[1] <= 0.0:
 		return "size 要是兩個正數"
 	size = Vector2(numbers[0], numbers[1])
-	dark_path = str(raw.get("dark", ""))
-	lit_path = str(raw.get("lit", ""))
-	water = float(raw.get("water", 0.0))
+	for key: String in ["ground", "water"]:
+		if raw.has(key):
+			numbers = _numbers(raw[key], 3)
+			if numbers.is_empty():
+				return "%s 要是三個數字" % key
+			set(key, numbers)
 	var ids: Array[String] = []
 	var raw_places: Variant = raw.get("places")
 	if not raw_places is Array or raw_places.is_empty():
@@ -78,20 +79,9 @@ func _read(raw: Dictionary) -> String:
 		if numbers.is_empty() or numbers[2] <= 0.0 or numbers[3] <= 0.0:
 			return "%s 的 rect 要是四個數字" % id
 		var rect := Rect2(numbers[0], numbers[1], numbers[2], numbers[3])
-		numbers = _numbers(entry.get("light", entry["rect"]), 4)
-		if numbers.is_empty():
-			return "%s 的 light 要是四個數字" % id
-		var light := Rect2(numbers[0], numbers[1], numbers[2], numbers[3])
-		var flicker := _numbers(entry.get("flicker", [0, 0, 0, 0]), 4)
-		var steam := _numbers(entry.get("steam", [0, 0]), 2)
-		if flicker.is_empty() or steam.is_empty():
-			return "%s 的 flicker 要是四個數字、steam 要是兩個" % id
-		var lamps := PackedVector2Array()
-		for lamp: Variant in entry.get("lamps", []):
-			numbers = _numbers(lamp, 2)
-			if numbers.is_empty():
-				return "%s 的 lamps 有一點不是兩個數字" % id
-			lamps.append(Vector2(numbers[0], numbers[1]))
+		var shape := str(entry.get("shape", SHAPES[0]))
+		if not shape in SHAPES:
+			return "%s 的 shape 要是 %s" % [id, SHAPES]
 		var names: Variant = entry.get("levels")
 		if not names is Array or names.is_empty():
 			return "%s 沒有 levels" % id
@@ -100,8 +90,7 @@ func _read(raw: Dictionary) -> String:
 			levels.append(LEVELS % level)
 		ids.append(id)
 		places.append({"id": id, "levels": levels, "named_by": LEVELS % entry.get("named_by", names[0]),
-			"rect": rect, "light": light, "lamps": lamps,
-			"sign": float(entry.get("sign", rect.position.y + 14.0)), "flicker": Rect2(flicker[0], flicker[1], flicker[2], flicker[3]), "steam": Vector2(steam[0], steam[1])})
+			"rect": rect, "shape": shape})
 	var raw_links: Variant = raw.get("links", [])
 	if not raw_links is Array:
 		return "links 要是陣列"

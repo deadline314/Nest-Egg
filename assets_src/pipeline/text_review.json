@@ -2209,8 +2209,6 @@
   "art/items/world/shotgun.png": {"sha": "367b269232e16b03", "verdict": "none", "read": "whole"},
   "art/items/world/smg.png": {"sha": "71b9b7719a34ed0b", "verdict": "none", "read": "whole"},
   "art/items/world/ward_list.png": {"sha": "0a6b7f3b9f52606f", "verdict": "lines", "read": "marks"},
-  "art/maps/ch1_city/dark.png": {"sha": "e60cb1cc9f8989de", "verdict": "none", "read": "whole"},
-  "art/maps/ch1_city/lit.png": {"sha": "29576e53b08a25c0", "verdict": "lines", "read": "marks", "text": "置物櫃名牌、牆上告示和電話亭貼紙，都是不成字的線條"},
   "art/materials/metal_panel.png": {"sha": "1a2174b938c871b5", "verdict": "none", "read": "whole"},
   "art/minigames/appraisal/backdrop.webp": {"sha": "720ade37b7cc05af", "verdict": "none", "read": "whole"},
   "art/minigames/appraisal/bell.png": {"sha": "fd28ac407713548b", "verdict": "none", "read": "whole"},
