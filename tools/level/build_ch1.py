@@ -203,7 +203,7 @@ def write_training_files():
 # 鎖場遭遇用的動態字元（每個遭遇一個範圍字元、一個閘門字元）：希臘字母，不會和其他字元衝突。
 DYN_POOL = list('αβγδεζηθικλμνξοπρστυφχψω')
 DYN_RES = {}          # 字元 -> 資源路徑（輸出 legend 時用）
-ENEMY_NAMES = {'g': '清掃兵', 'k': '收帳人槍手', 'b': '打手', 'd': '無人機', 'w': '看門狗', 'z': '督察'}
+ENEMY_NAMES = {'g': '清掃兵', 'k': '收帳人槍手', 'b': '打手', 'd': '無人機', 'w': '看門狗', 'z': '督察', 'Ⓖ': '清掃兵'}
 MAX_MEMBERS = 4        # 單場成員上限
 MAX_ALIVE = 6          # 成員加一波增援的同屏上限
 ENCOUNTER_DIR = os.path.join(ROOT, 'data', 'props')
@@ -2078,7 +2078,7 @@ def build_street():
     area.put(160, 36, 'σ')   # 蒸汽閥（NE-398）：路障前的掩護
     # 安全段的兩位街坊（故事線 ST-59）：走到第 27 欄時聊起天，人站在第 29、32 欄。
     # 字元只在第一章的街道用（第三章的 Ⓦ 是等候臺），所以不放進各章共用的 RES，在這裡才登記。
-    RES.update({'Ⓕ': 'res://data/npcs/ch1_street_flyer.tres', 'Ⓦ': 'res://data/npcs/ch1_street_worker.tres'})
+    RES.update({'Ⓕ': 'res://data/npcs/ch1_street_flyer.tres', 'Ⓦ': 'res://data/npcs/ch1_street_worker.tres', 'Ⓖ': 'res://data/enemies/ch1_supper_guard.tres'})
     # 街道的裂縫牆是自己的版本（照地面剖面的冷灰石牆配色）：地圖字元用 Ẋ，不和保險庫的 X（ch1_secret_wall）同一個字元指兩種東西。
     for y in range(area.grid.h):
         for x in range(area.grid.w):
@@ -2143,6 +2143,7 @@ def build_street():
     area.prop('door_parts__steel_leaf', 191, y=51, dx=5, support='wall')
     area.prop('dawn_noodle_stall__noodle_bowls_table', 188, y=51, dx=2)
     area.prop('trash_can', 186, y=51, dx=10)
+    area.encounter('後門吃麵', 189, 189, [(189, 'Ⓖ', 51)])   # 吃麵的守衛（NE-682）：自己找這張桌子坐下，被驚動才站起來。護盾電池（ch1_layout_v2.json 的 188,19）讓開一格，站著撿不會撞到他
     area.prop('harbor_street__tin_eave', 188, y=46, dx=2, support='wall')           # 桌子和門上面的鐵皮雨遮，不然麵是淋著雨吃
     # 門裡面有兩個守衛在聊天（NE-606），走過門口聽得到；人不出現。聊到一半鑰匙掉了，兩個人都不敢出聲（ST-90）。
     # 路上的小戲寫在 data/street_acts，走掉回頭再看得到一次。

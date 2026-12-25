@@ -310,7 +310,8 @@ func _ready_warehouse() -> void:
 		_talk = GUARD_TALK
 		_talk_at = desk
 	elif GameState.has_flag(RETURNED):
-		var hungry := _nearest_enemy(Vector2(house["guard_x"], house["floor_y"]))
+		# 愛吃麵的那個先倒在後門了（NE-682）：碗一樣會響，只是沒有人在等。
+		var hungry: Enemy = null if GameState.has_flag(preload("res://game/enemies/supper_guard.gd").DOWN) else _nearest_enemy(Vector2(house["guard_x"], house["floor_y"]))
 		var bowl := RingingBowl.new()
 		_level.add_child(bowl)
 		bowl.global_position = Vector2(house["bowl"][0], house["bowl"][1])

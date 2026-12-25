@@ -2157,6 +2157,11 @@ func _eye_color() -> Color:
 	return Palette.WARNING if rig != null else Palette.DANGER
 
 
+## 有自己出現的方式（坐著吃麵的守衛）的不演這種敵人的登場，留給下一個。
+func takes_entrance() -> bool:
+	return true
+
+
 func is_telegraphing() -> bool:
 	return _telegraph_left > 0.0
 

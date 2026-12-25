@@ -301,7 +301,11 @@ func _test_roster() -> void:
 				entries.append(Vector2(spawn["cell"]) + Vector2(0.5, 1.0))
 		for spawn in _enemy_spawns(id):
 			var position := Vector2(spawn["cell"]) + Vector2(0.5, 1.0)
+			var sees: Variant = ((spawn["resource"] as EnemyData).behavior as Script).get_script_constant_map().get("SEES") if (spawn["resource"] as EnemyData).behavior != null else null
 			for entry in entries:
+				if sees != null:   # 埋頭吃麵的守衛（NE-682）：不找人，走進他看得到的範圍才抬頭，量的是那個範圍
+					check(entry.distance_to(position) * TILE > float(sees) * 2.0, "%s: whoever comes in at %s is well outside what the eating guard notices" % [id, entry])
+					continue
 				check(_entry_is_clear(entry, position), "%s: enemy at %s is %d+ tiles from the entrance at %s (actual %.2f)" % [id, position, FIRST_ENEMY_DISTANCE, entry, entry.distance_to(position)])
 	# 新種類出現的間隔：依路線（街道、倉庫）第一次遇到的種類，同一個區域裡相隔至少 20 格。
 	var seen_kinds: Dictionary[StringName, bool] = {}

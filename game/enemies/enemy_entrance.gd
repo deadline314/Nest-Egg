@@ -66,7 +66,7 @@ var _stage: EntranceStage
 ## 這種敵人有登場、這份存檔還沒看過（頭目每次都有，看過之後播短版）就掛上去。
 static func attach(to: Enemy) -> EnemyEntrance:
 	var file := PATH % to.data.id
-	if not enabled or not FileAccess.file_exists(file):
+	if not enabled or not to.takes_entrance() or not FileAccess.file_exists(file):
 		return null
 	var loaded := read(file)
 	if loaded.is_empty() or (loaded["kind"] == "foe" and seen(to.data.id)):

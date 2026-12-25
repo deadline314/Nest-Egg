@@ -52,6 +52,7 @@ VISIBLE = [
     ("data/puzzles/*.tres", "hint", "prompt"),
     ("data/encounters/*.json", "text", "prompt"),
     ("data/unlocks.json", "hint", "prompt"),
+    ("data/environment/drink_machine.json", "zh", "prompt"),
     ("data/lamp_search/*.json", "zh", "minigame"),
     ("data/meal_round/*.json", "zh", "minigame"),
     ("data/owned_things/*.json", "zh", "minigame"),

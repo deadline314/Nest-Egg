@@ -1106,6 +1106,10 @@ func _place_prop(prop: PropData, top_left: Vector2, flip: bool, standing: bool) 
 	_world.add_child(node)
 	if not prop.impacts.is_empty():
 		PropImpact.attach(node, data.scenery_reacts)
+	if prop.id == DrinkMachine.PROP:
+		var machine := DrinkMachine.create(node)
+		if machine != null:
+			_world.add_child(machine)
 	return node
 
 

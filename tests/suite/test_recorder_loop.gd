@@ -15,6 +15,7 @@ func run() -> void:
 	await _test_returned_street()
 	await _test_warehouse_guard()
 	await _test_warehouse_bowl()
+	await _test_supper_guard()
 	await _test_watchdog_hears()
 	GameState.start_new_run(GameState.difficulties[1])
 
@@ -184,3 +185,54 @@ func _test_watchdog_hears() -> void:
 	check(tape.global_position.x > dog.global_position.x, "a thrown recorder flies past the watchdog instead of bouncing off")
 	tape.queue_free()
 	await end_level(level)
+
+
+## 後門吃麵的守衛（NE-682）：坐在凳子上吃、從背後走近不理人，槍聲與碰撞會讓他站起來；他倒了，倉庫的碗就沒人來。
+func _test_supper_guard() -> void:
+	var level := await _open(STREET)
+	var guard: Enemy = null
+	for node in level.get_tree().get_nodes_in_group(&"enemies"):
+		if level.is_ancestor_of(node) and node.has_method(&"is_eating"):
+			guard = node
+		elif level.is_ancestor_of(node):
+			node.queue_free()
+	var table := PropNode.find(level.get_tree(), &"dawn_noodle_stall__noodle_bowls_table")
+	check(guard != null and table != null, "the supper guard and his table are on the street")
+	if guard == null or table == null:
+		await end_level(level)
+		return
+	level.player.global_position = guard.global_position - Vector2(300.0, 0.0)
+	await physics_frames(20)
+	check(guard.is_eating() and guard.facing == 1 and absf(guard.global_position.x - table.global_position.x - guard.SEAT) < 0.5, "he sits on the stool with his back to the street")
+	level.player.global_position.x = guard.global_position.x - 40.0
+	await physics_frames(30)
+	check(guard.is_eating(), "someone behind him does not disturb the meal")
+	check(guard._rig_input.ready_profile == Enemy.BARE_FACED and guard._table.has_node(^"SupperHelmet") and not guard.takes_entrance(), "he eats with his helmet off, so his warning light is on the gun")
+	EventBus.world_noise.emit(guard.global_position + Vector2(-600.0, 0.0), 1.0)
+	await physics_frames(3)
+	check(guard.is_eating(), "a shot far away does not either")
+	var said: Array[StringName] = []
+	var hear := func(id: StringName, _mode: StringName) -> void: said.append(id)
+	Story.scene_started.connect(hear)
+	EventBus.world_noise.emit(guard.global_position + Vector2(-120.0, 0.0), 1.0)
+	await physics_frames(3)
+	check(guard.fsm.is_in(&"rise") and not guard.contact.active, "a shot nearby gets him up")
+	check(said.has(guard.LINE), "he complains about his noodles")
+	Story.scene_started.disconnect(hear)
+	await physics_frames(50)
+	check(not guard.is_eating() and guard.contact.active and guard.held_weapon == guard.data.rig_weapon, "standing, he is an ordinary sweeper with his pistol")
+	guard.health.take_damage(DamageInfo.create(999, Combat.Team.PLAYER, &"test"))
+	await physics_frames(2)
+	check(GameState.has_flag(guard.DOWN), "the street remembers he is down")
+	await end_level(level)
+	level = await _open(WAREHOUSE, [&"ch1_recorder_returned", guard_down_flag()])
+	for child in level.get_children():
+		if child is RingingBowl:
+			(child as RingingBowl).ring()
+	await physics_frames(3)
+	check(level.get_tree().get_nodes_in_group(&"enemies").all(func(node: Node) -> bool: return not (node is Enemy) or (node as Enemy)._lure_left <= RingingBowl.LISTEN_SECONDS), "nobody stays for the bowl once he is down")
+	await end_level(level)
+
+
+func guard_down_flag() -> StringName:
+	return preload("res://game/enemies/supper_guard.gd").DOWN

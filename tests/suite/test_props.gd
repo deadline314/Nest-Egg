@@ -69,6 +69,7 @@ func run() -> void:
 	await _test_crate_cover()
 	await _test_staged_entrance()
 	_test_patched_umbrella()
+	await _test_drink_machine()
 
 
 func _test_mechanism_translations() -> void:
@@ -2511,3 +2512,41 @@ func _test_patched_umbrella() -> void:
 	umbrella.rotation = PI * 0.5
 	check(umbrella.canopy().x > umbrella.global_position.x + 20.0, "tilting the handle takes the canopy with it (%.1f)" % umbrella.canopy().x)
 	umbrella.free()
+
+
+## 販賣機（NE-682）：付錢、少一罐、補一格；錢不夠不動；被打斷也不白付；賣完燈滅，讀回來一樣。
+func _test_drink_machine() -> void:
+	var level := await start_level(NewEnemiesSuite.arena_data())
+	var player := level.player
+	var data := PropLibrary.find_in(DrinkMachine.PROP, PackedStringArray([PropLibrary.DEFAULT_DIR]))
+	var prop := level._place_prop(data, player.global_position - Vector2(data.size.x * 0.5, data.size.y), false, true)
+	await physics_frames(3)
+	var machine := level.find_children("*", "DrinkMachine", true, false)[0] as DrinkMachine
+	var table := DrinkMachine.table()
+	var price := int(table["price"])
+	var full := machine.left
+	var injector := ConsumableBag.find(&"med_injector")
+	check(price * injector.heal_amount < injector.price * int(table["heal"]) and full * price < 200, "a drink is cheaper than medicine and there are only a few: %d x %d" % [full, price])
+	for language: String in ["zh", "ja", "en"]:
+		check(str(table["prompt"].get(language, "")).contains(str(price)), "the prompt names the real price in %s" % language)
+	Progression.reset_run()
+	player.health.setup(6, 0.0)
+	player.health.current = 1
+	check(machine.interaction_available() and not machine.buy(player) and machine.left == full, "without money nothing happens")
+	Progression.add_credits(price * full)
+	var art := prop._sprite.texture
+	check(machine.buy(player), "with money she buys one")
+	await runner.get_tree().create_timer(DrinkMachine.DONE + DrinkMachine.WALK_MAX + 0.6).timeout
+	check(not machine.buying() and machine.left == full - 1 and Progression.credits == price * (full - 1) and player.health.current == 1 + int(table["heal"]),
+			"one can, one payment, one cell of health: left %d, credits %d, health %d" % [machine.left, Progression.credits, player.health.current])
+	check(prop._sprite.texture != art, "the shelf shows one can less")
+	check(not player.is_noncombat_room() and is_nan(player.cart_drive), "she can move and shoot again")
+	machine.buy(player)
+	machine._walk = -1.0
+	await runner.get_tree().create_timer(DrinkMachine.PRESS + 0.2).timeout
+	player.health.damaged.emit(DamageInfo.create(0, Combat.Team.ENEMY, &"test_poke"))
+	check(not machine.buying() and player.health.current == 1 + 2 * int(table["heal"]) and not player._avoidance_held, "being hit frees her and the paid drink still counts")
+	machine.restore_state(0)
+	check(prop.is_out() and not machine.interaction_available() and machine.capture_state() == 0, "sold out: the light is off and it cannot be used")
+	Progression.reset_run()
+	await end_level(level)

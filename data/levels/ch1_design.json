@@ -146,6 +146,17 @@
       "無人機"
      ],
      "reinforcements": []
+    },
+    {
+     "name": "後門吃麵",
+     "lock": false,
+     "wave_zone": false,
+     "x0": 189,
+     "x1": 189,
+     "members": [
+      "清掃兵"
+     ],
+     "reinforcements": []
     }
    ]
   },
