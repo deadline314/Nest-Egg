@@ -83,13 +83,15 @@ const LIP_COLOR := Color(0.02, 0.02, 0.03)
 ## 底色的亮度上限：白天的樣品房環境光很亮，剖面不能比牆還搶眼。
 const MAX_LEVEL := 0.2
 ## 剖面頂端往下幾像素開始暗、再過幾像素暗到底、暗到底時蓋掉多少。
-const SINK_FROM := 10.0
-const SINK_DEPTH := 60.0
-const SINK := 0.8
+const SINK_FROM := 4.0
+const SINK_DEPTH := 46.0
+const SINK := 0.88
 ## 高起來幾格以上才算一面牆、貼圖一個世界像素幾點、畫多亮（圖本身已經是夜裡的亮度）。
 const FACE_TILES := 6
 const FACE_SCALE := 4.0
-const FACE_LEVEL := Color(0.85, 0.85, 0.88)
+const FACE_LEVEL := Color(1.0, 1.0, 1.03)
+## 牆腳以下再往下畫幾格，一路暗掉（和旁邊走道下面一樣）。
+const FACE_FOOT := 5
 ## 分塊的寬度（像素）：畫面外的塊整塊不畫。
 const CHUNK := 512.0
 
@@ -261,7 +263,7 @@ static func _chunked(rects: Array[Rect2]) -> Dictionary:
 	return buckets
 
 
-## 地面突然變高、露出來的那幾面：[{x 直邊的欄界, top 上面那條路的列, rows 露出幾列, right 牆朝右露出來}]。
+## 地面突然變高、露出來的那幾面：[{x 直邊的欄界, top 上面那條路的列, rows 到下面那條路有幾列, right 牆朝右露出來}]。
 static func find_faces(layout: LevelLayout) -> Array[Dictionary]:
 	var faces: Array[Dictionary] = []
 	for column in range(1, layout.width - 1):
@@ -275,6 +277,8 @@ static func find_faces(layout: LevelLayout) -> Array[Dictionary]:
 				while end < layout.height and _solid(layout, column, end) and not _solid(layout, column + side, end):
 					end += 1
 				if end - row >= FACE_TILES:
+					while end < layout.height and not _solid(layout, column + side, end):  # 牆裡挖了房間：牆一直到下面那條路為止
+						end += 1
 					faces.append({"x": column + maxi(side, 0), "top": row, "rows": end - row, "right": side > 0})
 				row = maxi(end, row + 1)
 	return faces
@@ -284,27 +288,40 @@ static func _solid(layout: LevelLayout, column: int, row: int) -> bool:
 	return layout.cell(column, row) == LevelBuilder.SOLID
 
 
-## 一列一列往裡面貼到實心的盡頭（或圖的寬度）為止：中間挖空的房間、斜著的另一面都不會被蓋住。
+## 一列一列往裡面貼，只畫在實心格上（中間挖空的房間不蓋）；牆腳以下幾列暗到看不見。
 func _draw_faces(canvas: Node2D) -> void:
 	var tile := float(_layout.tile_size)
-	var area := _face.get_size()
+	var columns := int(_face.get_size().x / FACE_SCALE / tile)
 	for face in find_faces(_layout):
 		var x := int(face["x"])
 		if x < _from or x > _to:
 			continue
+		var top := int(face["top"])
 		var inward := -1 if face["right"] else 1
-		canvas.draw_set_transform(Vector2(x * tile, int(face["top"]) * tile), 0.0, Vector2(inward, 1.0))
-		for row in int(face["rows"]):
-			var columns := 0
-			while columns * tile * FACE_SCALE < area.x and _solid(_layout, x + columns * inward - (1 if inward < 0 else 0), int(face["top"]) + row):
-				columns += 1
-			# 走道頂面那一條（start）維持原樣；比圖還深的地方不貼。
-			var from := maxf(row * tile, start)
-			var until := minf((row + 1) * tile, area.y / FACE_SCALE)
-			if until > from and columns > 0:
-				var rect := Rect2(0.0, from, minf(columns * tile, area.x / FACE_SCALE), until - from)
-				canvas.draw_texture_rect_region(_face, rect, Rect2(rect.position * FACE_SCALE, rect.size * FACE_SCALE), FACE_LEVEL)
+		canvas.draw_set_transform(Vector2(x * tile, top * tile), 0.0, Vector2(inward, 1.0))
+		for row in range(int(start / tile), mini(int(face["rows"]) + FACE_FOOT, _layout.height - top)):
+			var first := -1
+			for step in columns + 1:
+				var solid := step < columns and _solid(_layout, x + step * inward - (1 if inward < 0 else 0), top + row)
+				if solid and first < 0:
+					first = step
+				elif not solid and first >= 0:
+					# 走道頂面那一條（start）維持原樣。
+					_draw_face_strip(canvas, Rect2(first * tile, maxf(row * tile, start), (step - first) * tile, minf(tile, (row + 1) * tile - start)), int(face["rows"]) * tile)
+					first = -1
 	canvas.draw_set_transform(Vector2.ZERO)
+
+
+## 牆比圖還深時上下鏡射接下去，看不出接縫。
+func _draw_face_strip(canvas: Node2D, rect: Rect2, foot: float) -> void:
+	var area := _face.get_size() / FACE_SCALE
+	var colors := PackedColorArray()
+	var uvs := PackedVector2Array()
+	var points := PackedVector2Array([rect.position, Vector2(rect.end.x, rect.position.y), rect.end, Vector2(rect.position.x, rect.end.y)])
+	for point in points:
+		uvs.append(Vector2(point.x / area.x, pingpong(point.y, area.y) / area.y))
+		colors.append(Color(FACE_LEVEL, 1.0 - clampf((point.y - foot) / (FACE_FOOT * _layout.tile_size), 0.0, 1.0)))
+	canvas.draw_polygon(points, colors, uvs, _face)
 
 
 func void_count() -> int:

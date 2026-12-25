@@ -29,7 +29,9 @@ def main() -> None:
     args.add_argument("--seed", type=int, default=7)
     seed = args.parse_args().seed
     made = qwen(PROMPT, w=SIZE[0], h=SIZE[1], seed=seed, prefix=f"quay_face_s{seed}")
-    art = np.asarray(Image.open(made if not isinstance(made, (list, tuple)) else made[0]).convert("RGB").resize(SIZE, Image.LANCZOS))
+    art = np.asarray(Image.open(made if not isinstance(made, (list, tuple)) else made[0]).convert("RGB").resize(SIZE, Image.LANCZOS)).astype(np.float32)
+    down = np.linspace(0, 1, SIZE[1], dtype=np.float32)[:, None, None]
+    art = np.clip(art * (1 + 1.3 * np.clip((down - 0.35) / 0.65, 0, 1)), 0, 255).astype(np.uint8)  # 模型把牆腳畫得快全黑，提回看得出石塊
     across = np.linspace(0, 1, SIZE[0], dtype=np.float32)
     solid = np.clip((1 - across) / (1 - FADE), 0, 1)
     alpha = (solid * solid * (3 - 2 * solid) * 255).round().astype(np.uint8)

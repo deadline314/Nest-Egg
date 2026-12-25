@@ -461,6 +461,9 @@ def match_props(folder: Path, level: str) -> int:
         Image.fromarray(bleed(match_wall(art, bright, px, zlib.crc32(name.encode())))).save(out / name)
         if relief is not None:
             Image.fromarray(relief).save(out / name.replace(".png", "_n.png"))
+    for left in out.glob("*.import"):  # 地圖拿掉的擺設，匯入設定一起刪
+        if not left.with_suffix("").exists():
+            left.unlink()
     print(f"{level}: 牆最亮 {bright:.0f}，調好 {len(list(out.glob('*.png')))} 張擺設圖")
     import texture_import
     return texture_import.finish_pipeline(0)

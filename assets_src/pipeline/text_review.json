@@ -2132,7 +2132,7 @@
   "art/environment/walls/ch1_street/props/rooftop__stairwell_hut.png": {"sha": "b174512783270bb1", "verdict": "none", "read": "whole"},
   "art/environment/walls/ch1_street/props/trash_can.png": {"sha": "cc1e5ffb5bb23a7d", "verdict": "none", "read": "whole"},
   "art/environment/walls/ch1_street/props/vending_machine.png": {"sha": "fcd9d1acbee857d7", "verdict": "lines", "read": "marks"},
-  "art/environment/walls/quay_face.webp": {"sha": "06de2d37c27ceaee", "verdict": "none", "read": "whole"},
+  "art/environment/walls/quay_face.webp": {"sha": "f903cf24db2ccbaa", "verdict": "none", "read": "whole"},
   "art/equipment/forearm_deflector/carriage.png": {"sha": "f3198aff4d886c84", "verdict": "none", "read": "whole"},
   "art/equipment/forearm_deflector/cuff.png": {"sha": "d3aaa35bd138f043", "verdict": "none", "read": "whole"},
   "art/equipment/forearm_deflector/nose.png": {"sha": "d9f33a0373bf1945", "verdict": "none", "read": "whole"},
