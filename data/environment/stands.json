@@ -1,0 +1,220 @@
+{
+ "_": "站得上去的東西有哪些（BG-163）。cut＝圖上左端、中間、右端各多寬，中間可以一直接下去；height＝踩的那條線往下多高，rise＝往上多高（欄杆，畫在人的後面）；hold＝怎麼固定：wall 鎖在牆上（牆上有影子）、floor 放在地上、posts 自己的柱子、slab 嵌在樓板裡；foot＝最下面這麼高的一條會往下接到地面。單位都是世界像素。圖在 art/environment/stands/<名稱>.png（tools/assets/build_stands.py）。每張地圖哪一段是什麼、為什麼在那裡，寫在地圖 JSON 的 stands。",
+ "kinds": {
+  "dumpster": {
+   "name": "大垃圾子車",
+   "cut": [
+    0,
+    64,
+    0
+   ],
+   "height": 48,
+   "hold": "floor"
+  },
+  "ac_bracket": {
+   "name": "冷氣架",
+   "cut": [
+    0,
+    32,
+    0
+   ],
+   "height": 31,
+   "hold": "wall"
+  },
+  "balcony": {
+   "name": "後陽台",
+   "cut": [
+    24,
+    16,
+    24
+   ],
+   "height": 20,
+   "hold": "wall",
+   "rise": 26
+  },
+  "door_canopy": {
+   "name": "後門的雨棚",
+   "cut": [
+    0,
+    48,
+    0
+   ],
+   "height": 16,
+   "hold": "wall"
+  },
+  "escape": {
+   "name": "逃生梯平台",
+   "cut": [
+    24,
+    8,
+    24
+   ],
+   "height": 20,
+   "hold": "wall",
+   "rise": 26
+  },
+  "tarp": {
+   "name": "帆布大棚",
+   "cut": [
+    0,
+    112,
+    0
+   ],
+   "height": 20,
+   "hold": "posts"
+  },
+  "wood_floor": {
+   "name": "斷掉的木樓板",
+   "cut": [
+    16,
+    48,
+    16
+   ],
+   "height": 18,
+   "hold": "wall"
+  },
+  "freezer": {
+   "name": "營業用冰箱",
+   "cut": [
+    0,
+    32,
+    0
+   ],
+   "height": 48,
+   "hold": "floor"
+  },
+  "rice_sacks": {
+   "name": "米袋堆",
+   "cut": [
+    0,
+    32,
+    0
+   ],
+   "height": 48,
+   "hold": "floor"
+  },
+  "floor_grate": {
+   "name": "樓板上的鐵柵蓋",
+   "cut": [
+    0,
+    48,
+    0
+   ],
+   "height": 10,
+   "hold": "slab"
+  },
+  "ac_two": {
+   "name": "疊起來的冷氣室外機",
+   "cut": [
+    0,
+    32,
+    0
+   ],
+   "height": 48,
+   "hold": "floor"
+  },
+  "roof_hatch": {
+   "name": "屋頂的活板門",
+   "cut": [
+    0,
+    32,
+    0
+   ],
+   "height": 12,
+   "hold": "slab"
+  },
+  "switch_box": {
+   "name": "配電箱",
+   "cut": [
+    0,
+    48,
+    0
+   ],
+   "height": 56,
+   "hold": "floor",
+   "foot": 8
+  },
+  "pipe_rack": {
+   "name": "水管架",
+   "cut": [
+    48,
+    32,
+    48
+   ],
+   "height": 16,
+   "hold": "wall",
+   "rise": 1
+  },
+  "bike_shed": {
+   "name": "鐵皮車棚",
+   "cut": [
+    0,
+    112,
+    0
+   ],
+   "height": 64,
+   "hold": "floor"
+  },
+  "retaining_wall": {
+   "name": "擋土牆",
+   "cut": [
+    0,
+    96,
+    0
+   ],
+   "height": 48,
+   "hold": "floor",
+   "foot": 16
+  },
+  "exhaust_box": {
+   "name": "抽油煙機箱",
+   "cut": [
+    0,
+    32,
+    0
+   ],
+   "height": 48,
+   "hold": "wall"
+  },
+  "locker": {
+   "name": "舊倉櫃",
+   "cut": [
+    0,
+    32,
+    0
+   ],
+   "height": 48,
+   "hold": "floor"
+  },
+  "valve_box": {
+   "name": "水管閥箱",
+   "cut": [
+    0,
+    32,
+    0
+   ],
+   "height": 48,
+   "hold": "wall"
+  },
+  "range_hood": {
+   "name": "抽油煙罩",
+   "cut": [
+    0,
+    32,
+    0
+   ],
+   "height": 48,
+   "hold": "wall"
+  },
+  "hoist_beam": {
+   "name": "吊貨鐵樑",
+   "cut": [
+    0,
+    48,
+    0
+   ],
+   "height": 14,
+   "hold": "beam"
+  }
+ }
+}

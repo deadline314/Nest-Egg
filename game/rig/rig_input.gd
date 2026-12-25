@@ -6,6 +6,14 @@ const DEATH_FORCE_RANGE := 6.0
 
 var velocity := Vector2.ZERO
 var on_floor := true
+## 腳邊的斜坡（BG-164）：左端、右端相對身體的位置（世界像素，xa, ya, xb, yb）；兩端以外是平地。全是 0＝附近沒有斜坡。
+var floor_line := Vector4.ZERO
+
+## 這一關的斜坡（世界座標，左端 xy、右端 xy），關卡建立時填。
+static var slopes: Array[Vector4] = []
+## 離斜坡兩端這麼近（像素）就要看：身體還在平地，跨出去的腳已經在坡上。
+const SLOPE_REACH := 26.0
+const SLOPE_NEAR := 14.0
 ## 過場演員正走在舞台登記的地面線上，步態淡入淡出時仍依該地面落腳。
 var stage_grounded := false
 ## 世界座標的瞄準方向（單位向量）。
@@ -186,3 +194,32 @@ func clear_recoil() -> void:
 	recoil = 0.0
 	recoil_rise = 0.0
 	recoil_strain = 0.0
+
+
+## 身體旁邊 dx（世界像素）的地面比身體的腳底低多少；line 是 floor_line。
+static func floor_drop(line: Vector4, dx: float) -> float:
+	if line == Vector4.ZERO:
+		return 0.0
+	return lerpf(line.y, line.w, clampf((dx - line.x) / (line.z - line.x), 0.0, 1.0))
+
+
+## 物體踩著或旁邊的斜坡（floor_line 的寫法）；離地或附近沒有就是 0。
+static func slope_by(body: CharacterBody2D) -> Vector4:
+	return slope_at(body.global_position) if not slopes.is_empty() and body.is_on_floor() else Vector4.ZERO
+
+
+## 站在 at 的腳邊的斜坡。
+static func slope_at(at: Vector2) -> Vector4:
+	for slope in slopes:
+		if at.x < slope.x - SLOPE_REACH or at.x > slope.z + SLOPE_REACH:
+			continue
+		var y := lerpf(slope.y, slope.w, clampf((at.x - slope.x) / (slope.z - slope.x), 0.0, 1.0))
+		if absf(y - at.y) < SLOPE_NEAR:
+			return slope - Vector4(at.x, at.y, at.x, at.y)
+	return Vector4.ZERO
+
+
+## 會走路的物體在斜坡上：上下坡一樣快，往下走時貼著地面不會一格一格離地（BG-164）。
+static func walk_slopes(body: CharacterBody2D) -> void:
+	body.floor_constant_speed = true
+	body.floor_snap_length = 6.0

@@ -81,6 +81,7 @@ var _fog: FogLayer
 ## 這一關的雨（不下雨時是 null）。
 var _rain: RainLayer
 var _wet_ground: WetGround
+var _stands: Array[StandLook.Stand] = []
 var _lighting: LightingController
 var _post: PostProcess
 var _light_budget: LightBudget
@@ -289,6 +290,12 @@ func _build_entry() -> void:
 	add_child(_world)
 	add_child(PropLife.new())
 
+	var stands: Variant = data.load_layout_value("stands")
+	RigInput.slopes = _layout.slopes
+	_stands = StandLook.resolve(stands if stands is Array else [], _layout, data.id)
+	for stand in _stands:
+		if stand.solid:
+			_layout.fixtures.append(Rect2i(stand.rect.position / _layout.tile_size, stand.rect.size / _layout.tile_size))
 	var back_wall := BackWall.new()
 	back_wall.name = "BackWall"
 	_world.add_child(back_wall)
@@ -323,7 +330,7 @@ func _build_entry() -> void:
 	_world.add_child(terrain)
 	terrain.wall_geometry = back_wall.geometry
 	terrain.has_ground_section = data.load_layout_value("ground_section") != null
-	terrain.build(_layout, data.environment, data.load_regions())
+	terrain.build(_layout, data.environment, data.load_regions(), _stands)
 	_spawn_ground_section()
 	_spawn_containers()
 	_world.add_child(_prop_grounding)
@@ -1315,7 +1322,7 @@ func _spawn_atmosphere() -> void:
 	_wet_ground = WetGround.new()
 	_wet_ground.wetness = float(weather.get("wet", Weather.FALLBACK["wet"]))
 	_wet_ground.surface_heights = _layout.surface_heights
-	_wet_ground.covered_columns = _layout.covered_columns
+	_wet_ground.covered_columns = _layout.dry_columns()
 	_wet_ground.tile_size = _layout.tile_size
 	if _wet_ground.wetness > 0.0:
 		_world.add_child(_wet_ground)
@@ -1425,6 +1432,15 @@ func _spawn_key(spawn: Dictionary) -> String:
 	return "%s@%d,%d" % [res_id, cell.x, cell.y]
 
 
+## 這一格上方的吊貨鐵樑離地多高（BG-163）；沒有是 INF。
+func _beam_height_above(cell: Vector2i) -> float:
+	var feet := _layout.cell_to_feet(cell.x, cell.y)
+	for stand in _stands:
+		if stand.beam and stand.rect.position.x <= feet.x and stand.rect.end.x >= feet.x and stand.rect.end.y < feet.y:
+			return feet.y - stand.rect.end.y
+	return INF
+
+
 ## 從 cell 的底邊往上、跳過 clearance 格之後遇到的第一塊實心地形（天花板）離底邊多高（像素）；上面沒有天花板就算到地圖頂端。
 ## include_platforms＝true 時單向平台（雨棚、走道）的底面也算，可以從那裡吊東西下來。
 func _ceiling_height_above(cell: Vector2i, clearance: int, include_platforms := false) -> float:
@@ -1462,7 +1478,7 @@ func _create_prop(spawn: Dictionary) -> Node2D:
 		for problem in load_data.validate():
 			push_error("[Level] %s（格 %s）" % [problem, cell])
 		var hanging := SuspendedLoad.new()
-		hanging.configure(load_data, cell, _layout.tile_size, _ceiling_height_above(cell, load_data.hang_tiles + load_data.size_tiles.y, true))  # 也可以吊在走道底下
+		hanging.configure(load_data, cell, _layout.tile_size, minf(_beam_height_above(cell), _ceiling_height_above(cell, load_data.hang_tiles + load_data.size_tiles.y, true)))  # 也可以吊在走道底下
 		return hanging
 	if resource is LiveCableData:
 		var cable_data := resource as LiveCableData

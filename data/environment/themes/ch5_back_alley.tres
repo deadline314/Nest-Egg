@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnvironmentTheme" load_steps=21 format=3]
+[gd_resource type="Resource" script_class="EnvironmentTheme" load_steps=22 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/environment_theme.gd" id="1_environment_theme"]
 [ext_resource type="Script" path="res://data/scripts/env_zone.gd" id="2_env_zone"]
@@ -26,19 +26,27 @@ label = "當舖後巷"
 script = ExtResource("8_facade_building")
 from_tile = 0
 facade = ExtResource("9_street_brick")
-ground = PackedInt32Array(3, 3, 1)
-floors = Array[PackedInt32Array]([])
-cap = PackedInt32Array(0, 1, 0)
+ground = PackedInt32Array(3, 3, 3, 3)
+floors = Array[PackedInt32Array]([PackedInt32Array(0, 2, 0, 2)])
+cap = PackedInt32Array(0, 1, 0, 0)
 
 [sub_resource type="Resource" id="Resource_2"]
 script = ExtResource("8_facade_building")
-from_tile = 12
+from_tile = 16
 facade = ExtResource("10_street_slate")
-ground = PackedInt32Array(1, 3, 3, 2, 3)
-floors = Array[PackedInt32Array]([])
-cap = PackedInt32Array(0, 1, 0, 1, 0)
+ground = PackedInt32Array(3, 2, 3)
+floors = Array[PackedInt32Array]([PackedInt32Array(0, 2, 2)])
+cap = PackedInt32Array(0, 1, 0)
 
 [sub_resource type="Resource" id="Resource_3"]
+script = ExtResource("8_facade_building")
+from_tile = 28
+facade = ExtResource("9_street_brick")
+ground = PackedInt32Array(3)
+floors = Array[PackedInt32Array]([PackedInt32Array(0)])
+cap = PackedInt32Array(1)
+
+[sub_resource type="Resource" id="Resource_4"]
 script = ExtResource("8_facade_building")
 from_tile = 32
 facade = ExtResource("11_street_depot")
@@ -46,15 +54,15 @@ ground = PackedInt32Array(0, 1)
 floors = Array[PackedInt32Array]([])
 cap = PackedInt32Array(0, 0)
 
-[sub_resource type="Resource" id="Resource_4"]
+[sub_resource type="Resource" id="Resource_5"]
 script = ExtResource("8_facade_building")
 from_tile = 40
 facade = ExtResource("9_street_brick")
 ground = PackedInt32Array(3, 3, 1)
-floors = Array[PackedInt32Array]([])
+floors = Array[PackedInt32Array]([PackedInt32Array(0, 2, 0)])
 cap = PackedInt32Array(0, 1, 0)
 
-[sub_resource type="Resource" id="Resource_5"]
+[sub_resource type="Resource" id="Resource_6"]
 script = ExtResource("3_backdrop_layer")
 texture = "res://art/environment/backdrop/far_skyline_steel.webp"
 tint = Color(1.3, 1.3, 1.4, 1)
@@ -63,7 +71,7 @@ scroll_scale = 0.12
 bottom_y = 300.0
 source_width = 2560
 
-[sub_resource type="Resource" id="Resource_6"]
+[sub_resource type="Resource" id="Resource_7"]
 script = ExtResource("3_backdrop_layer")
 texture = "res://art/environment/backdrop/mid_buildings_steel.webp"
 tint = Color(1.3, 1.3, 1.4, 1)
@@ -72,14 +80,14 @@ scroll_scale = 0.26
 bottom_y = 320.0
 source_width = 2560
 
-[sub_resource type="Resource" id="Resource_7"]
+[sub_resource type="Resource" id="Resource_8"]
 script = ExtResource("3_backdrop_layer")
 texture = "res://art/environment/backdrop/near_foreground.png"
 scroll_scale = 0.5
 bottom_y = 360.0
 source_width = 1280
 
-[sub_resource type="Resource" id="Resource_8"]
+[sub_resource type="Resource" id="Resource_9"]
 script = ExtResource("3_backdrop_layer")
 texture = "res://art/environment/backdrop/sky_storm_steel.webp"
 scroll_scale = 0.03
@@ -92,7 +100,7 @@ drift = -3.0
 [resource]
 script = ExtResource("1_environment_theme")
 zones = Array[ExtResource("2_env_zone")]([SubResource("Resource_0")])
-backdrop = Array[ExtResource("3_backdrop_layer")]([SubResource("Resource_5"), SubResource("Resource_6"), SubResource("Resource_7")])
-sky = SubResource("Resource_8")
+backdrop = Array[ExtResource("3_backdrop_layer")]([SubResource("Resource_6"), SubResource("Resource_7"), SubResource("Resource_8")])
+sky = SubResource("Resource_9")
 extra_prop_dirs = PackedStringArray("res://data/environment/scene_props/basement_door", "res://data/environment/scene_props/harbor_street", "res://data/environment/scene_props/rain_chase_alley")
-buildings = Array[ExtResource("8_facade_building")]([SubResource("Resource_1"), SubResource("Resource_2"), SubResource("Resource_3"), SubResource("Resource_4")])
+buildings = Array[ExtResource("8_facade_building")]([SubResource("Resource_1"), SubResource("Resource_2"), SubResource("Resource_3"), SubResource("Resource_4"), SubResource("Resource_5")])

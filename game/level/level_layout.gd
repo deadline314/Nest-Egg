@@ -26,6 +26,8 @@ var decor: Array[Dictionary] = []
 var surface_heights := PackedFloat32Array()
 ## 每一欄是否在室內（最上方一列就是實心＝有屋頂）。
 var covered_columns := PackedByteArray()
+## 掛著或架高的實心物（抽油煙機箱、架高的倉櫃）佔的格子：擋路，但不是地面，樓房不能從它頂上開始蓋（BG-163）。
+var fixtures: Array[Rect2i] = []
 ## 主要地面高度（各欄地表的中位數），霧氣與倒影使用。
 var ground_y := 0.0
 ## { "text": String, "position": Vector2 }
@@ -37,6 +39,9 @@ var boss_spawn: Dictionary = {}
 ## 頭目戰場左界（像素）；< 0 代表沒有頭目戰。
 var arena_x := -1.0
 var warnings := PackedStringArray()
+## 斜坡（BG-164）：每一段是地面線的左端與右端（世界像素：x 左、y 左、x 右、y 右）。格子只填到斜線以下整格的地方，
+## 斜線和格子之間那一塊由 Terrain 補成斜面。
+var slopes: Array[Vector4] = []
 
 
 func is_valid() -> bool:
@@ -94,9 +99,59 @@ func cells_to_pixels(rect: Rect2i) -> Rect2:
 	return Rect2(Vector2(rect.position) * tile_size, Vector2(rect.size) * tile_size)
 
 
-## 格子 → 腳底座標（格子底邊中點）。
+## 斜坡在這個世界 x 的高度；沒有斜坡是 INF。near 是要找哪一層的斜坡（同一欄上下可能各有一段）。
+func slope_height(x: float, near: float) -> float:
+	var best := INF
+	for slope in slopes:
+		if x < slope.x or x > slope.z:
+			continue
+		var y := lerpf(slope.y, slope.w, (x - slope.x) / (slope.z - slope.x))
+		if absf(y - near) < absf(best - near):
+			best = y
+	return best if absf(best - near) <= tile_size * 2.0 else INF
+
+
+func is_fixture(x: int, y: int) -> bool:
+	for rect in fixtures:
+		if rect.has_point(Vector2i(x, y)):
+			return true
+	return false
+
+
+## 地面不積水的欄：有屋頂的，和斜坡（水往下流走了，也就沒有倒影）。
+func dry_columns() -> PackedByteArray:
+	var dry := covered_columns.duplicate()
+	for slope in slopes:
+		for x in range(int(slope.x / tile_size), mini(ceili(slope.z / tile_size), dry.size())):
+			dry[x] = 1
+	return dry
+
+
+## 這一格有沒有被斜坡蓋到（格子本身是空的，裡面有一塊斜面）。
+func on_slope(x: int, y: int) -> bool:
+	for slope in slopes:
+		var left := maxf(x * tile_size, slope.x)
+		var right := minf((x + 1) * tile_size, slope.z)
+		if right <= left:
+			continue
+		var a := lerpf(slope.y, slope.w, (left - slope.x) / (slope.z - slope.x))
+		var b := lerpf(slope.y, slope.w, (right - slope.x) / (slope.z - slope.x))
+		if minf(a, b) < (y + 1) * tile_size - 0.01 and maxf(a, b) > y * tile_size + 0.01:
+			return true
+	return false
+
+
+## 格子地面 y（第 x 欄）上面有斜面就換成斜面的高度。
+func _with_slope(x: int, y: float) -> float:
+	if slopes.is_empty() or y == INF:
+		return y
+	var slope := slope_height((x + 0.5) * tile_size, y)
+	return minf(y, slope)
+
+
+## 格子 → 腳底座標（格子底邊中點；在斜坡上就是斜面）。
 func cell_to_feet(x: int, y: int) -> Vector2:
-	return Vector2((x + 0.5) * tile_size, (y + 1) * tile_size)
+	return Vector2((x + 0.5) * tile_size, _with_slope(x, (y + 1) * tile_size) if on_slope(x, y) or cell(x, y + 1) == "#" else float((y + 1) * tile_size))
 
 
 ## 這一欄（世界座標 x）所有站得住的地方：上面一格是空的實心或平台，回傳腳底的 y（像素）。
@@ -108,7 +163,7 @@ func stand_heights(x: float) -> PackedFloat32Array:
 		var c := cell(col, y)
 		var above := cell(col, y - 1)
 		if (c == "#" or c == "=") and above != "#" and above != "=":
-			result.append(float(y * tile_size))
+			result.append(_with_slope(col, float(y * tile_size)) if c == "#" else float(y * tile_size))
 	return result
 
 
@@ -130,7 +185,7 @@ func floor_below(x: int, y: int) -> float:
 	for yy in range(maxi(0, y), height):
 		var c := cell(x, yy)
 		if c == "#" or c == "=":
-			return float(yy * tile_size)
+			return _with_slope(x, float(yy * tile_size)) if c == "#" else float(yy * tile_size)
 	return INF
 
 

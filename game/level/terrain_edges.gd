@@ -16,6 +16,7 @@ var _platform_tops: Array[Rect2] = []
 ## 環境主題（亮邊顏色取自各區段材質的 edge_color）；null 代表使用預設亮邊色。
 var _theme: EnvironmentTheme
 var _tile := 16
+var _layout: LevelLayout
 ## 正在畫的這個區塊的三角形：全部收齊才送出，一個區塊只畫一次。
 var _points := PackedVector2Array()
 var _colors := PackedColorArray()
@@ -27,12 +28,29 @@ func _init() -> void:
 
 
 ## 傳入地形的實心矩形與單向平台矩形（世界座標），並依地圖範圍建立區塊。
-func build(solids: Array[Rect2], platforms: Array[Rect2], bounds: Rect2, theme: EnvironmentTheme = null, tile := 16) -> void:
-	_solid_tops = solids
+func build(solids: Array[Rect2], platforms: Array[Rect2], bounds: Rect2, theme: EnvironmentTheme = null, tile := 16, layout: LevelLayout = null) -> void:
+	_layout = layout
+	_solid_tops = solids if layout == null or layout.slopes.is_empty() else _outside_slopes(solids)
 	_platform_tops = platforms
 	_theme = theme
 	_tile = tile
 	build_chunks(bounds)
+
+
+## 斜面底下的格子不畫亮邊（埋在土裡），只留露在外面的那幾段。
+func _outside_slopes(solids: Array[Rect2]) -> Array[Rect2]:
+	var result: Array[Rect2] = []
+	for full in solids:
+		var row := int(full.position.y / _tile) - 1
+		var start := full.position.x
+		var x := start
+		while x <= full.end.x:
+			if x == full.end.x or _layout.on_slope(int(x / _tile), row):
+				if x > start:
+					result.append(Rect2(start, full.position.y, x - start, full.size.y))
+				start = x + _tile
+			x += _tile
+	return result
 
 
 func _draw_chunk(canvas: CanvasItem, area: Rect2) -> void:
@@ -45,6 +63,13 @@ func _draw_chunk(canvas: CanvasItem, area: Rect2) -> void:
 		_draw_line_segments(full, maxf(full.position.x, area.position.x), minf(full.end.x, area.end.x), SOLID_EDGE_ALPHA, 2.0)
 	for full in _platform_tops:
 		_draw_line_segments(full, maxf(full.position.x, area.position.x), minf(full.end.x, area.end.x), PLATFORM_EDGE_ALPHA, 1.0)
+	if _layout != null:
+		for slope in _layout.slopes:
+			var from := maxf(slope.x, area.position.x)
+			var to := minf(slope.z, area.end.x)
+			if to > from and minf(slope.y, slope.w) < area.end.y and maxf(slope.y, slope.w) >= area.position.y:
+				var color := _edge_color((from + to) * 0.5, SOLID_EDGE_ALPHA)
+				_draw_lip(slope.y, from, to, PackedFloat32Array([from, to]), PackedColorArray([color, color]), 2.0, (slope.w - slope.y) / (slope.z - slope.x), slope.x)
 	if not _indices.is_empty():
 		RenderingServer.canvas_item_add_triangle_array(canvas.get_canvas_item(), _indices, _points, _colors)
 
@@ -100,7 +125,7 @@ func _draw_faded(full: Rect2, from_x: float, to_x: float, color: Color, fade: fl
 
 
 ## 畫一段稜角的反光：一條帶狀的三角形，顏色照 knots／tints，亮度再乘上固定的磨損。
-func _draw_lip(y: float, from_x: float, to_x: float, knots: PackedFloat32Array, tints: PackedColorArray, width: float) -> void:
+func _draw_lip(y: float, from_x: float, to_x: float, knots: PackedFloat32Array, tints: PackedColorArray, width: float, tilt := 0.0, tilt_from := 0.0) -> void:
 	var stops := PackedFloat32Array([from_x])
 	for knot in knots:
 		if knot > from_x and knot < to_x:
@@ -114,8 +139,9 @@ func _draw_lip(y: float, from_x: float, to_x: float, knots: PackedFloat32Array, 
 		var color := _tint_at(knots, tints, x)
 		color.a *= wear_at(x, y)
 		var at := _points.size()
-		_points.append(Vector2(x, y - width * 0.5))
-		_points.append(Vector2(x, y + width * 0.75))
+		var line := y + (x - tilt_from) * tilt
+		_points.append(Vector2(x, line - width * 0.5))
+		_points.append(Vector2(x, line + width * 0.75))
 		_colors.append(color)
 		_colors.append(Color(color, color.a * LOWER_LIP))
 		if i > 0:

@@ -56,6 +56,8 @@ const LEAN_FADE_SPEED := 6.0
 ## 站著不動時多久重新確認一次腳下的地面（地板會被炸掉、平台會收起來）。
 const PROBE_REFRESH := 0.25
 const REDRAW_EPSILON := 0.25
+## 比這更陡（弧度）的是牆角，不是能躺影子的坡。
+const STEEPEST := 0.7
 ## 骨架是生成之後才掛上去的：找幾次都沒有就當作沒有腳。
 const RIG_TRIES := 8
 
@@ -65,6 +67,7 @@ var half_width := 10.0:
 		half_width = maxf(2.0, value)
 		_place_rays()
 
+var _on_slope := false
 var _rays: Array[RayCast2D] = []
 var _stride_rays: Array[RayCast2D] = []
 var _lean_rays: Array[RayCast2D] = []
@@ -209,6 +212,7 @@ func _probe() -> bool:
 	_probed_lean = _shift
 	# 踩著的時候，最高的那個落點就是腳下的支撐面；高度相近的相鄰取樣組成支撐範圍。
 	# 離地時以身體正下方為準：跳過平台旁邊時，擦到平台邊的那支射線不會把整片影子搶過去。
+	_lie_on_slope()
 	var surface := INF
 	for i in _rays.size():
 		_hits[i] = _hit(_rays[i])
@@ -261,6 +265,25 @@ func _probe() -> bool:
 	_surface = surface
 	_strength = strength
 	return changed
+
+
+## 腳下是斜坡（BG-164）：整片影子連同取樣一起轉到跟坡面平行，後面的算法不用知道有斜坡。
+func _lie_on_slope() -> void:
+	var angle := _slant(_rays[SAMPLES / 2])
+	if angle == 0.0:   # 斜面剛好碰到裡面那格實心的角時，中間那支會說是平的：兩旁都斜才算斜
+		var left := _slant(_rays[SAMPLES / 2 - 1])
+		if left != 0.0 and is_equal_approx(left, _slant(_rays[SAMPLES / 2 + 1])):
+			angle = left
+	if angle != 0.0 or _on_slope:
+		global_rotation = angle
+	_on_slope = angle != 0.0
+
+
+## 這支射線打到的面有多斜（弧度）；平的、太陡的或沒打到是 0。
+func _slant(ray: RayCast2D) -> float:
+	ray.force_raycast_update()
+	var angle := ray.get_collision_normal().angle() + PI * 0.5 if ray.is_colliding() else 0.0
+	return angle if absf(angle) > 0.02 and absf(angle) < STEEPEST else 0.0
 
 
 ## 背光那一側的地面：一支一支往外探，遇到缺口、牆或太高的落差就停，影子不會拖到半空中。

@@ -129,7 +129,7 @@ class Grid:
             f.write('  ]')
             for key, value in (extra or {}).items():
                 # 道具與材質區塊一筆一行；其他清單（近前景、地面剖面……）照畫面線手寫的格式放在同一行。
-                if isinstance(value, list) and key in ('props', 'regions'):
+                if isinstance(value, list) and key in ('props', 'regions', 'stands', 'slopes'):
                     f.write(',\n  "' + key + '": [\n' + ',\n'.join('    ' + json.dumps(v, ensure_ascii=False) for v in value) + '\n  ]')
                 else:
                     f.write(',\n  "' + key + '": ' + json.dumps(value, ensure_ascii=False, allow_nan=False))

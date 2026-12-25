@@ -109,6 +109,7 @@ HIDDEN = [
     ("data/story_lint/*", "*", "文字檢查的例外清單"),
     ("data/story_items/i18n.json", "*", "日文與英文"),
     ("data/save/*", "*", "存檔規則的說明"),
+    ("data/levels/*_map.json", "why", "每個站得上去的東西為什麼在那裡，給做地圖的人看"),
     ("data/unlocks.json", "source", "從哪裡拿到，給製作的人看的說明"),
     ("data/*", NOTES, "給製作的人看的說明"),
     ("data/cutscene/*", "*", "過場的製作筆記"),

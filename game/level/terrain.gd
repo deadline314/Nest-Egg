@@ -11,6 +11,8 @@ const PlatformDeck = preload("res://game/level/environment/platform_deck.gd")
 var _solid_rects: Array[Rect2] = []
 var _platform_rects: Array[Rect2] = []
 var _platform_decks := PlatformDeck.new()
+## 有寫「是什麼」的平台（BG-163）：由 StandLook 畫，不畫架子。
+var _stands: Array[StandLook.Stand] = []
 ## 背牆幾何用來判斷平台能否在牆面固定。
 var wall_geometry: BackWallGeometry
 var _tile := 16
@@ -34,7 +36,7 @@ const BORE_STEP := 2.0
 const BORE_MOST := 280.0
 
 
-func build(layout: LevelLayout, theme: EnvironmentTheme = null, regions: Array[Dictionary] = []) -> void:
+func build(layout: LevelLayout, theme: EnvironmentTheme = null, regions: Array[Dictionary] = [], stands: Array[StandLook.Stand] = []) -> void:
 	add_to_group(&"terrain")
 	_layout = layout
 	_theme = theme
@@ -57,14 +59,35 @@ func build(layout: LevelLayout, theme: EnvironmentTheme = null, regions: Array[D
 	platform_body.collision_layer = Layers.PLATFORM
 	platform_body.collision_mask = 0
 	add_child(platform_body)
+	for slope in layout.slopes:
+		var shape := CollisionPolygon2D.new()
+		shape.polygon = _slope_shape(slope)
+		solid_body.add_child(shape)
+		add_child(_make_occluder_of(shape.polygon))
 	for cells in layout.platform_rects:
 		var rect := layout.cells_to_pixels(cells)
 		# 單向平台只用格子上緣的薄片做碰撞。
 		var top := Rect2(rect.position, Vector2(rect.size.x, 6.0))
 		_platform_rects.append(top)
 		platform_body.add_child(_make_shape(top, true))
-	_platform_decks.build(layout, theme, wall_geometry, _platform_rects, _regions)
+	_stands = stands
+	var every_solid := _solid_rects
+	_solid_rects = _without_fixtures(every_solid)
+	_platform_decks.build(layout, theme, wall_geometry, _without_stands(_platform_rects), _regions)
 	build_chunks(Rect2(Vector2.ZERO, layout.pixel_size()))
+	if theme != null and theme.facade_ambient.a > 0.0 and not stands.is_empty():
+		var ambient := _StandAmbient.new()
+		ambient.name = "StandAmbient"
+		ambient.terrain = self
+		ambient.chunk_material = StandLook.ambient_material(theme.facade_ambient)
+		add_child(ambient)
+		ambient.build_chunks(Rect2(Vector2.ZERO, layout.pixel_size()))
+		if not layout.slopes.is_empty():   # 底光那一次會把箱子的座畫到坡面上，坡面再蓋回來
+			var cover := _SlopeCover.new()
+			cover.name = "SlopeCover"
+			cover.terrain = self
+			add_child(cover)
+			cover.build_chunks(Rect2(Vector2.ZERO, layout.pixel_size()))
 	if not has_ground_section:
 		var face := GroundFace.new()
 		face.name = "GroundFace"
@@ -74,7 +97,7 @@ func build(layout: LevelLayout, theme: EnvironmentTheme = null, regions: Array[D
 	var edges := TerrainEdges.new()
 	edges.name = "Edges"
 	add_child(edges)
-	edges.build(_solid_rects, _platform_rects, Rect2(Vector2.ZERO, layout.pixel_size()), _theme, _tile)
+	edges.build(every_solid, _platform_rects, Rect2(Vector2.ZERO, layout.pixel_size()), _theme, _tile, layout)
 
 
 ## position（世界座標）所在位置的地形材質 id；沒有環境主題或沒有材質時回傳空字串。腳步聲依此選擇地面種類。
@@ -134,6 +157,44 @@ func body_texture(material: TerrainMaterialData) -> Texture2D:
 	return _material_texture(material.body) if material != null else null
 
 
+## 扣掉已經寫明是什麼的那幾段，剩下的才用架子畫。
+## 有自己樣子的實心物（抽油煙罩、倉櫃）不畫成牆：從實心的矩形裡挖掉。
+func _without_fixtures(solids: Array[Rect2]) -> Array[Rect2]:
+	var result := solids.duplicate()
+	for fixture in _layout.fixtures:
+		var hole := _layout.cells_to_pixels(fixture)
+		var next: Array[Rect2] = []
+		for solid: Rect2 in result:
+			var cut := solid.intersection(hole)
+			if not cut.has_area():
+				next.append(solid)
+				continue
+			for part: Rect2 in [Rect2(solid.position, Vector2(solid.size.x, cut.position.y - solid.position.y)),
+					Rect2(solid.position.x, cut.end.y, solid.size.x, solid.end.y - cut.end.y),
+					Rect2(solid.position.x, cut.position.y, cut.position.x - solid.position.x, cut.size.y),
+					Rect2(cut.end.x, cut.position.y, solid.end.x - cut.end.x, cut.size.y)]:
+				if part.has_area():
+					next.append(part)
+		result = next
+	return result
+
+
+func _without_stands(decks: Array[Rect2]) -> Array[Rect2]:
+	var result := decks.duplicate()
+	for stand in _stands:
+		var next: Array[Rect2] = []
+		for deck: Rect2 in result:
+			if not is_equal_approx(deck.position.y, stand.rect.position.y) or deck.end.x <= stand.rect.position.x or deck.position.x >= stand.rect.end.x:
+				next.append(deck)
+				continue
+			if deck.position.x < stand.rect.position.x:
+				next.append(Rect2(deck.position, Vector2(stand.rect.position.x - deck.position.x, deck.size.y)))
+			if deck.end.x > stand.rect.end.x:
+				next.append(Rect2(stand.rect.end.x, deck.position.y, deck.end.x - stand.rect.end.x, deck.size.y))
+		result = next
+	return result
+
+
 func _make_shape(rect: Rect2, one_way: bool) -> CollisionShape2D:
 	var shape := RectangleShape2D.new()
 	shape.size = rect.size
@@ -144,11 +205,21 @@ func _make_shape(rect: Rect2, one_way: bool) -> CollisionShape2D:
 	return node
 
 
+## 斜面那一塊：上緣是斜線，下緣是最低那端的地面再往下一格（埋在實心的格子裡，接縫不會卡腳）。
+func _slope_shape(slope: Vector4) -> PackedVector2Array:
+	var bottom := maxf(slope.y, slope.w) + _tile
+	return PackedVector2Array([Vector2(slope.x, slope.y), Vector2(slope.z, slope.w), Vector2(slope.z, bottom), Vector2(slope.x, bottom)])
+
+
 func _make_occluder(rect: Rect2) -> LightOccluder2D:
-	var polygon := OccluderPolygon2D.new()
-	polygon.polygon = PackedVector2Array([
+	return _make_occluder_of(PackedVector2Array([
 		rect.position, Vector2(rect.end.x, rect.position.y), rect.end, Vector2(rect.position.x, rect.end.y),
-	])
+	]))
+
+
+func _make_occluder_of(outline: PackedVector2Array) -> LightOccluder2D:
+	var polygon := OccluderPolygon2D.new()
+	polygon.polygon = outline
 	var occluder := LightOccluder2D.new()
 	occluder.occluder = polygon
 	LightKit.mark_shadow_occluder(occluder)
@@ -157,6 +228,7 @@ func _make_occluder(rect: Rect2) -> LightOccluder2D:
 
 func _draw_chunk(canvas: CanvasItem, area: Rect2) -> void:
 	_shade_room_edges(canvas, area)
+	_draw_stands(canvas, area)
 	_platform_decks.draw_supports(canvas, area, _material_texture)
 	if _theme != null and not _theme.zones.is_empty():
 		_draw_themed_chunk(canvas, area)
@@ -240,6 +312,8 @@ func _draw_themed_chunk(canvas: CanvasItem, area: Rect2) -> void:
 			if zone != null and zone.material != null:
 				_draw_piece(canvas, zone.material, Rect2(x, rect.position.y, next_x - x, rect.size.y), full)
 			x = next_x
+	for slope in _layout.slopes:
+		_draw_slope(canvas, slope, area)
 	_draw_regions(canvas, area)
 
 
@@ -301,6 +375,38 @@ func _draw_piece(canvas: CanvasItem, material: TerrainMaterialData, piece: Rect2
 		canvas.draw_texture_rect_region(side_tex, dest, Rect2(0.0, run.x * scale_factor, side_w * scale_factor, (run.y - run.x) * scale_factor))
 
 
+## 斜面：本體貼圖照世界座標接著地面鋪，頂端那一條沿著斜線走。照區段切開，只畫落在 area 的部分。
+func _draw_slope(canvas: CanvasItem, slope: Vector4, area: Rect2) -> void:
+	var x := maxf(slope.x, area.position.x)
+	var end := minf(slope.z, area.end.x)
+	while x < end:
+		var next := minf(floorf(x / _tile + 1.0) * _tile, end)
+		var a := lerpf(slope.y, slope.w, (x - slope.x) / (slope.z - slope.x))
+		var b := lerpf(slope.y, slope.w, (next - slope.x) / (slope.z - slope.x))
+		var low := ceilf((maxf(a, b) - 0.01) / _tile) * _tile
+		var zone := _theme.zone_at(int(x / _tile))
+		if zone != null and zone.material != null and minf(a, b) < area.end.y and low >= area.position.y:
+			var material := zone.material
+			var body := _material_texture(material.body)
+			var body_px := Vector2.ONE * material.effective_body_scale() / body.get_size()
+			_strip(canvas, body, x, next, a, b, low - a, low - b, Vector2(x, a) * body_px, Vector2(next, b) * body_px, Vector2(next, low) * body_px, Vector2(x, low) * body_px)
+			var top := _material_texture(material.top)
+			var top_px := Vector2.ONE * float(material.texture_scale) / top.get_size()
+			var deep := material.top_height * top_px.y
+			_strip(canvas, top, x, next, a, b, material.top_height, material.top_height,
+					Vector2(x * top_px.x, 0.0), Vector2(next * top_px.x, 0.0), Vector2(next * top_px.x, deep), Vector2(x * top_px.x, deep))
+		x = next
+
+
+func _strip(canvas: CanvasItem, texture: Texture2D, x: float, next: float, a: float, b: float, down_a: float, down_b: float, ua: Vector2, ub: Vector2, uc: Vector2, ud: Vector2) -> void:
+	var points := PackedVector2Array([Vector2(x, a), Vector2(next, b), Vector2(next, b + down_b), Vector2(x, a + down_a)])
+	if down_a <= 0.01 or down_b <= 0.01:   # 尖的那一端只剩三個角
+		points.remove_at(3 if down_a <= 0.01 else 2)
+		canvas.draw_colored_polygon(points, Color.WHITE, PackedVector2Array([ua, ub, uc] if down_a <= 0.01 else [ua, ub, ud]), texture)
+		return
+	canvas.draw_colored_polygon(points, Color.WHITE, PackedVector2Array([ua, ub, uc, ud]), texture)
+
+
 func _material_texture(path: String) -> Texture2D:
 	if not _material_textures.has(path):
 		_material_textures[path] = LitTextures.load_texture(path, Vector2i(64, 64))
@@ -308,7 +414,7 @@ func _material_texture(path: String) -> Texture2D:
 
 
 func _is_solid(cell_x: int, cell_y: int) -> bool:
-	return _layout.cell(cell_x, cell_y) == LevelBuilder.SOLID
+	return _layout.cell(cell_x, cell_y) == LevelBuilder.SOLID or _layout.on_slope(cell_x, cell_y)
 
 
 func _is_exposed_above(piece: Rect2, x: float) -> bool:
@@ -355,3 +461,29 @@ func _exposed_runs_y(piece: Rect2, _full: Rect2, left: bool) -> Array[Vector2]:
 	if start >= 0.0:
 		runs.append(Vector2(start, piece.end.y))
 	return runs
+
+
+func _draw_stands(canvas: CanvasItem, area: Rect2) -> void:
+	for stand in _stands:
+		if stand.rect.position.x < area.end.x and stand.rect.end.x > area.position.x:
+			StandLook.draw(canvas, stand, area, _material_texture)
+
+
+## 站得上去的東西再以立面的底光畫一次。
+class _StandAmbient:
+	extends ChunkedDrawer
+
+	var terrain: Terrain
+
+	func _draw_chunk(canvas: CanvasItem, area: Rect2) -> void:
+		terrain._draw_stands(canvas, area)
+
+
+class _SlopeCover:
+	extends ChunkedDrawer
+
+	var terrain: Terrain
+
+	func _draw_chunk(canvas: CanvasItem, area: Rect2) -> void:
+		for slope in terrain._layout.slopes:
+			terrain._draw_slope(canvas, slope, area)

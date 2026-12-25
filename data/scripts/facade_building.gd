@@ -10,6 +10,8 @@ extends Resource
 ## 標準樓層，由下往上，每一層的長度和一樓相同。
 @export var floors: Array[PackedInt32Array] = []
 @export var cap: PackedInt32Array = PackedInt32Array()
+## 地面以下還看得到牆的地方（樓梯、下一層）用第幾張標準樓層；-1＝照原本的規則挑。
+@export var below: int = -1
 
 
 ## 蓋到 tile 這一欄時是這棟樓的第幾個模組；不在範圍內回傳 -1。

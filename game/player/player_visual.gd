@@ -919,6 +919,7 @@ func corpse_support_x() -> float:
 
 func _sync_aim_pose(aim: Vector2) -> void:
 	_input.on_floor = player.is_on_floor()
+	_input.floor_line = RigInput.slope_by(player)
 	_input.aim_dir = aim
 	_input.facing = player.facing
 	_input.crouching = player.is_crouching

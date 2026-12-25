@@ -270,6 +270,7 @@ func configure(p_data: EnemyData) -> void:
 
 
 func _ready() -> void:
+	RigInput.walk_slopes(self)
 	LightKit.mark_emissive(self)
 	if data == null:
 		push_error("[Enemy] %s 缺少 EnemyData，已移除。" % name)
@@ -668,6 +669,7 @@ func _drive_rig(delta: float) -> void:
 	# 站著挨打被頂起兩三像素，腳還算踩著；剛挨打那一格反應還沒開始，看上一格是不是站著。
 	var hopping := rig.animator.reaction.hopping() or (_rig_input.hurt and _rig_input.on_floor and rig.animator.reaction.has_profile())
 	_rig_input.on_floor = _rig_input.grounded or (hopping and not _flight.active)
+	_rig_input.floor_line = RigInput.slope_by(self)
 	_rig_input.thrown = _flight.pose() != &""
 	_rig_input.facing = facing
 	_rig_input.foot_room = _standing_room(delta)

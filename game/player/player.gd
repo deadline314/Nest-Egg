@@ -258,6 +258,7 @@ func configure(p_tuning: PlayerTuning, max_health: int, loadout_snapshot: Dictio
 
 
 func _ready() -> void:
+	RigInput.walk_slopes(self)
 	if tuning == null:
 		push_warning("[Player] 未指定 PlayerTuning，使用預設值。")
 		tuning = PlayerTuning.new()

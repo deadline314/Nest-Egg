@@ -39,6 +39,8 @@ var pose: StringName = &"idle":
 var layer_slot := 0
 ## 地面線（舞台座標的腳底 y；NAN＝沒有登記）：從坐姿站起來時，腳要落回這條線（坐在桌上、箱子上的演員不會站起來浮在半空）。
 var ground_y := NAN
+## 站在關卡裡（不是過場舞台）的演員：腳要踩到那一關的斜坡（BG-164）。
+var on_level := false
 ## 舞台上可以站的那一面的後緣與前緣（舞台 y，StageLibrary 交進來）；影子不畫到外面。沒有登記就不限制。
 var stage_floor := Vector2(-INF, INF)
 ## 站起來落回地面的速度（舞台像素／秒）與是否正在落下。骨架在做「起身」切換時，落下跟著起身的進度走（NE-250：
@@ -662,6 +664,7 @@ func _apply_pose(velocity: Vector2) -> void:
 	_input.on_floor = true
 	_input.stage_grounded = not _settling and is_finite(ground_y) and is_equal_approx(position.y, ground_y) \
 		and (pose == &"walk" or pose == &"run" or pose == &"idle")
+	_input.floor_line = RigInput.slope_at(global_position) if on_level else Vector4.ZERO
 	_input.crouching = false
 	_input.blocking = false
 	_input.dead = false

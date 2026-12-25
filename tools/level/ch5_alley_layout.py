@@ -64,29 +64,40 @@ def build(kit):
     alley.stand(POINT[1], OBJECT)
     alley.stand(47, "⤋")
     alley.zone(0, "alley_calm")   # 和外面的街同一場雨（BG-140）
-    for segment in ((12, 16, 18), (18, 22, 16), (23, 29, 14), (31, 35, 16), (37, 40, 18)):
-        alley.platform(*segment)
-    alley.prop("basement_door__leaking_pipe", 20, y=19, support="ground")   # 從地面冒出來的水管，接頭漏水、底下放桶子接（BG-124：原本懸在半空的維修架上）
-    alley.prop("rain_chase_alley__pallet_pile", 24, y=19)   # 漏水的牆管旁沒人收的棧板（BG-140）
-    alley.prop("basement_door__wet_floor_sign", 18, y=19, support="ground")   # 漏水的水管前面
+    # 捲門前的卸貨月台（BG-163、BG-164）：貨車倒進來卸貨，手推車從左邊的坡道推上去，右邊兩階下到當舖後門。
+    # 上面另一條路：冷氣架、後陽台、後門雨棚、水管架、配電箱，一路接到地下室樓梯口。
+    alley.block(18, 25, 18, 19)
+    alley.block(26, 27, 19, 19)
+    alley.slope(14, 17, GROUND, 18, "手推車上卸貨月台的坡道")
+    alley.platform(9, 12, 17, "dumpster", "隔壁兩家店倒垃圾")
+    alley.platform(18, 19, 15, "ac_bracket", "月台這棟樓的冷氣")
+    alley.platform(24, 27, 13, "balcony", "二樓住家的後陽台")
+    alley.platform(29, 31, 15, "door_canopy", "當舖後門的雨棚")
+    alley.platform(32, 39, 14, "pipe_rack", "整排房子共用的水管，上面的鋼格板給修管的人走")
+    alley.platform(43, 45, 16, "switch_box", "整條巷子的電，聲音鎖也接這裡")
+    alley.platform(46, 48, 15, "door_canopy", "地下室樓梯口的雨棚")
+    alley.prop("basement_door__leaking_pipe", 38, y=19, support="ground")   # 水管架往下接的那根，接頭漏水、底下放桶子接（BG-124）
+    alley.prop("rain_chase_alley__pallet_pile", 24, y=17)   # 月台上卸完貨沒人收的棧板（BG-140）
+    alley.prop("basement_door__wet_floor_sign", 40, y=19, support="ground")   # 漏水的水管前面
     alley.prop("basement_door__voice_lock", POINT[1], y=16, support="wall",
               react="ch5_voice_lock_status")
     alley.prop("basement_door__caged_bulb", 43, y=14, support="wall")
     # 整條後巷原本沒有燈，平台底面、鐵捲門和牆都糊在黑裡（BG-140）。燈只裝在有人要用的地方，環境光不動：
-    # 漏水管上方的壁燈、維修架底下照著棧板的壁燈、聲音鎖正上方（原本壓在第二面鐵捲門的捲箱上，門會拉不起來）與回街道那扇門邊各一盞壁燈。濕地面會映出它們。
-    alley.fixed_lamps({(22, 15): "bulkhead_wall", (29, 16): "bulkhead_wall", (41, 15): "bulkhead_wall", (8, 15): "bulkhead_wall"}, glow=0.7)
-    # 混合版（BG-124）：後巷窄，維修架的托架、漏水管、聲音鎖和籠燈都掛在牆上，所以整條是正常大小的平房牆，
+    # 卸貨月台上的壁燈、當舖後門和月台階梯之間的壁燈、聲音鎖正上方（原本壓在第二面鐵捲門的捲箱上，門會拉不起來）與回街道那扇門邊各一盞壁燈。濕地面會映出它們。
+    alley.fixed_lamps({(19, 13): "bulkhead_wall", (28, 16): "bulkhead_wall", (41, 15): "bulkhead_wall", (8, 15): "bulkhead_wall"}, glow=0.7)
+    # 混合版（BG-124）：後巷窄，漏水管、聲音鎖和籠燈都掛在牆上，所以整條是正常大小的樓，
     # 上面照舊看得到天空。用當舖後面那兩棟鄰樓（紅磚樓、灰藍灰泥樓）和一面鐵捲門灰牆：
     # 門前都是空牆（往港區街道第 4 欄、當舖後門第 30 欄、地下室樓梯第 47 欄），聲音鎖掛在空牆上。
     # 整條都是露天：原本中段頭上有一塊頂，後面換成室內的亮磚，紅磚樓走到一半被硬切成另一種牆（BG-144）。
-    alley.buildings = [(0, "street_brick", "331", [], "010"),      # 回港區街道的門
-                       (12, "street_slate", "13323", [], "01010"),  # 維修架後面：鐵窗、空牆、捲門；當舖後門在第 30 欄
-                       (32, "street_depot", "01", [], "00"),        # 「小心地滑」牌後面的鐵捲門
-                       (40, "street_brick", "331", [], "010")]      # 聲音鎖與籠燈的空牆、地下室樓梯的門、一扇鐵窗
+    alley.buildings = [(0, "street_brick", "3333", ["0202"], "0100"),  # 回港區街道的門、垃圾子車
+                       (16, "street_slate", "323", ["022"], "010"),   # 卸貨月台：漏水管、捲門、棧板；陽台在兩扇窗下面
+                       (28, "street_brick", "3", ["0"], "1"),         # 當舖後門
+                       (32, "street_depot", "01", [], "00"),          # 貨棧的大捲門，水管從上面過
+                       (40, "street_brick", "331", ["020"], "010")]   # 聲音鎖與籠燈的空牆、地下室樓梯的門、一扇鐵窗
     alley.features = {
         "landmark": "聲音鎖在隊尾的籠燈下。",
         "loop": "後巷可通往當舖後門和港區街道。",
-        "vertical": "抬高的維修架避開地面的積水，兩端都能下來。",
+        "vertical": "卸貨月台有坡道和台階；上面另一條路從冷氣架、陽台、水管架走到地下室樓梯口。",
     }
     stair = kit.Area("basement_stair", "地下室樓梯口", 36, GROUND, indoor=True)
     stair.ceiling(1, 34, 5)

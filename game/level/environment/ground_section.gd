@@ -222,6 +222,12 @@ func setup(layout: LevelLayout, spec: Variant, where: String, ambient: Color, ac
 		chunk.use_parent_material = true
 		chunk.draw.connect(_draw_chunk.bind(chunk, buckets[index], index))
 		add_child(chunk)
+	if not _runs.is_empty() and layout.slopes.any(func(slope: Vector4) -> bool: return _under(slope)):
+		var ramps := Node2D.new()
+		ramps.name = "Slopes"
+		ramps.use_parent_material = true
+		ramps.draw.connect(_draw_slopes.bind(ramps))
+		add_child(ramps)
 	if not covered_art.is_empty():
 		var art := Node2D.new()
 		art.name = "Covered"
@@ -284,10 +290,6 @@ static func find_faces(layout: LevelLayout) -> Array[Dictionary]:
 	return faces
 
 
-static func _solid(layout: LevelLayout, column: int, row: int) -> bool:
-	return layout.cell(column, row) == LevelBuilder.SOLID
-
-
 ## 一列一列往裡面貼，只畫在實心格上（中間挖空的房間不蓋）；牆腳以下幾列暗到看不見。
 func _draw_faces(canvas: Node2D) -> void:
 	var tile := float(_layout.tile_size)
@@ -341,15 +343,15 @@ func _find_voids(layout: LevelLayout) -> void:
 		var row := 1
 		while row < layout.height - 1:
 			var cell := layout.cell(column, row)
-			var walkable := cell == LevelBuilder.SOLID or cell == LevelBuilder.PLATFORM
-			if not walkable or layout.cell(column, row - 1) == LevelBuilder.SOLID:
+			var walkable := _solid(layout, column, row) or cell == LevelBuilder.PLATFORM
+			if not walkable or _solid(layout, column, row - 1):
 				row += 1
 				continue
 			var under := row + 1
-			while under < layout.height and layout.cell(column, under) == LevelBuilder.SOLID:
+			while under < layout.height and _solid(layout, column, under):
 				under += 1
 			var floor_end := under
-			while under < layout.height and layout.cell(column, under) != LevelBuilder.SOLID:
+			while under < layout.height and not _solid(layout, column, under):
 				under += 1
 			if floor_end - row <= MIN_DEPTH_TILES and under - floor_end >= VOID_TILES:
 				var key := Vector2i(floor_end, under)
@@ -425,13 +427,13 @@ func _find_runs(layout: LevelLayout) -> void:
 		var here := {}
 		var row := 1
 		while row < layout.height:
-			if layout.cell(column, row) != LevelBuilder.SOLID or layout.cell(column, row - 1) == LevelBuilder.SOLID:
+			if not _solid(layout, column, row) or _solid(layout, column, row - 1):
 				row += 1
 				continue
-			while row + 1 < layout.height and _is_covered(column, row) and layout.cell(column, row + 1) == LevelBuilder.SOLID:
+			while row + 1 < layout.height and _is_covered(column, row) and _solid(layout, column, row + 1):
 				row += 1
 			var bottom := row
-			while bottom + 1 < layout.height and layout.cell(column, bottom + 1) == LevelBuilder.SOLID:
+			while bottom + 1 < layout.height and _solid(layout, column, bottom + 1):
 				bottom += 1
 			if bottom - row >= MIN_DEPTH_TILES:
 				var key := Vector2i(row, bottom)
@@ -468,6 +470,11 @@ func _draw_covered(canvas: Node2D) -> void:
 					var run := Rect2(first * tile, row * tile, (column - first) * tile, tile)
 					canvas.draw_texture_rect_region(texture, run, Rect2(run.position * scale_factor, run.size * scale_factor), tint)
 					first = -1
+
+
+## 掛著的實心物（抽油煙罩、倉櫃）有自己的樣子，不是地層。
+static func _solid(layout: LevelLayout, column: int, row: int) -> bool:
+	return layout.cell(column, row) == LevelBuilder.SOLID and not layout.is_fixture(column, row)
 
 
 func _is_covered(column: int, row: int) -> bool:
@@ -515,6 +522,37 @@ func _draw_chunk(chunk: Node2D, runs: Array[Rect2], index: int) -> void:
 			_c.draw_rect(Rect2(below.position.x, below.position.y + sink, below.size.x, below.size.y - sink), dark)
 	_c.send(chunk)
 	_c = null
+
+
+func _under(slope: Vector4) -> bool:
+	return slope.x >= _from * _layout.tile_size - 0.01 and slope.z <= _to * _layout.tile_size + 0.01
+
+
+## 斜坡底下（BG-164）：剖面是照格子一階一階找的，這裡跟著斜面重畫邊緣的影子和頂端那道樑，蓋掉台階的形狀，兩端和平地的樑接起來。
+func _draw_slopes(canvas: Node2D) -> void:
+	_c = Batch.new()
+	for slope in _layout.slopes:
+		if not _under(slope):
+			continue
+		var dark := start * 0.7
+		_band(slope, LIP_CLEAR, dark, Color(LIP_COLOR, 0.0), LIP_COLOR)
+		_band(slope, dark, start, LIP_COLOR, LIP_COLOR)
+		var beam := TRENCH + 3.0 if style == "masonry" else BEAM
+		_band(slope, start, start + _layout.tile_size + beam, base, base)   # 蓋到最低那一階的樑下面
+		if style == "masonry":
+			var trench := structure.lerp(deep, TRENCH_DARK)
+			_band(slope, start + 3.0, start + 3.0 + TRENCH, trench, trench)
+			_band(slope, start + 3.0 + TRENCH * 0.45, start + 5.0 + TRENCH * 0.45, structure, structure)
+		else:
+			_band(slope, start, start + BEAM, structure, structure)
+	_c.send(canvas)
+	_c = null
+
+
+## 跟斜面平行的一條帶子：從斜面往下 from 到 to。
+func _band(slope: Vector4, from: float, to: float, top: Color, bottom: Color) -> void:
+	_c.draw_polygon(PackedVector2Array([Vector2(slope.x, slope.y + from), Vector2(slope.z, slope.w + from), Vector2(slope.z, slope.w + to), Vector2(slope.x, slope.y + to)]),
+			PackedColorArray([top, top, bottom, bottom]))
 
 
 ## 鋼構：橋面樑、基樁、偶爾一條管線。

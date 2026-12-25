@@ -7,6 +7,7 @@
 """
 import json
 import copy
+import math
 import re
 import os
 import sys
@@ -252,6 +253,8 @@ class Area:
         self.zones = []          # (起點欄, 過渡欄, 光影 id)
         self.material_zones = []  # optional (起點欄, 材質 id)，其餘主題內容保持
         self.regions = []        # 材質覆蓋區（貨櫃…）
+        self.slopes = []         # 斜坡（BG-164）
+        self.stands = []         # 站得上去的東西是什麼（BG-163）
         self.triggers = []       # (欄, 場景 id)：地圖上的 & 劇情觸發點
         self.encounters = []     # 遭遇紀錄（設計報告與檢查用，見 encounter）
         self.combat = False      # 戰鬥區：要有迴圈／獎勵／秘密／地標／垂直空間（features）
@@ -270,8 +273,28 @@ class Area:
     def clear(self, x0, x1, y0, y1):
         self.grid.fill(x0, x1, y0, y1, '.')
 
-    def platform(self, x0, x1, y):
+    def platform(self, x0, x1, y, kind="", why="", posts=()):
+        """站得上去的一段。kind＝它是什麼（data/environment/stands.json）、why＝為什麼在這裡、posts＝落地柱在哪幾欄（BG-163）。"""
         self.grid.fill(x0, x1, y, y, '=')
+        if kind:
+            assert why, f'{self.id}: ({x0},{y}) 的 {kind} 沒寫為什麼在這裡'
+            self.stands.append({'x0': x0, 'x1': x1, 'y': y, 'kind': kind, 'why': why} | ({'posts': list(posts)} if posts else {}))
+
+    def bulk(self, x0, x1, y0, y1, kind, why, posts=()):
+        """整塊實心、擋住路只能從底下鑽過去的東西（BG-163）：抽油煙機箱、架高的鐵櫃。"""
+        self.grid.fill(x0, x1, y0, y1, '#')
+        self.stands.append({'x0': x0, 'x1': x1, 'y': y0, 'kind': kind, 'why': why} | ({'posts': list(posts)} if posts else {}))
+
+    def slope(self, x0, x1, y0, y1, why):
+        """斜坡（BG-164）：從 x0 欄左邊、第 y0 列的地面，走到 x1 欄右邊、第 y1 列的地面。why＝為什麼在這裡。
+        斜線以下整格填實、以上清空；剩下那塊斜面由遊戲補。"""
+        assert why and abs(y1 - y0) <= (x1 - x0 + 1) * 0.6, f'{self.id}: 斜坡 {x0}-{x1} 太陡或沒寫為什麼'
+        for x in range(x0, x1 + 1):
+            ends = [y0 + (y1 - y0) * (x - x0 + side) / (x1 - x0 + 1) for side in (0, 1)]
+            top = math.ceil(max(ends) - 1e-6)
+            self.grid.fill(x, x, min(y0, y1), top - 1, '.')
+            self.grid.fill(x, x, top, max(y0, y1), '#')
+        self.slopes.append({'x0': x0, 'x1': x1, 'y0': y0, 'y1': y1, 'why': why})
 
     def ceiling(self, x0, x1, rows):
         """室內屋頂：最上方 rows 列實心（有屋頂的欄＝室內，沒有雨、背牆畫成室內牆面）。"""
@@ -1827,10 +1850,10 @@ def write_theme(area, theme_key):
     if getattr(area, 'buildings', None):
         building_script = w.ext('res://data/scripts/facade_building.gd', 'Script')
         row = lambda digits: 'PackedInt32Array(%s)' % ', '.join(digits)
-        for start, facade, ground, floors, cap in area.buildings:
+        for start, facade, ground, floors, cap, *below in area.buildings:
             facade_ref = w.ext(f'res://data/environment/facades/{facade}.tres')
             buildings.append(w.sub([f'script = ExtResource("{building_script}")', f'from_tile = {start}', f'facade = ExtResource("{facade_ref}")',
-                                    f'ground = {row(ground)}', f'floors = Array[PackedInt32Array]([{", ".join(row(f) for f in floors)}])', f'cap = {row(cap)}']))
+                                    f'ground = {row(ground)}', f'floors = Array[PackedInt32Array]([{", ".join(row(f) for f in floors)}])', f'cap = {row(cap)}'] + [f'below = {index}' for index in below]))   # below：樓梯底下看得到的牆用哪一張
     layers = []
     # 一區可以有自己的背景層（area.backdrop，NE-462 室外背景試點：公眾攤道拿掉遠處的電線桿剪影），沒寫就用共用的三層。
     for tex, scroll, bottom, source_width in (getattr(area, 'backdrop', None) or BACKDROP):
@@ -2631,6 +2654,10 @@ def _map_extra(area):
     extra = {'props': props}
     if area.regions:
         extra['regions'] = area.regions
+    if area.slopes:
+        extra['slopes'] = area.slopes
+    if area.stands:
+        extra['stands'] = area.stands
     if hasattr(area, 'legacy_layout'):
         extra.update(layout_revision=2, legacy_layout=area.legacy_layout)
         if area.capability_targets:

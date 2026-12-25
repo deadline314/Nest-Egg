@@ -75,7 +75,7 @@ static func _fits(space: PhysicsDirectSpaceState2D, at: Vector2) -> bool:
 func _ready() -> void:
 	collision_layer = 0
 	collision_mask = Layers.SOLID
-	floor_snap_length = 6.0
+	RigInput.walk_slopes(self)
 	var body := RectangleShape2D.new()
 	body.size = SIZE
 	var solid := CollisionShape2D.new()

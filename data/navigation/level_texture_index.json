@@ -5110,7 +5110,7 @@
 		"res://data/levels/ch5_back_alley.tres": {
 			"layout": "res://data/levels/ch5_back_alley_map.json",
 			"level_sha256": "62b1bbffd33bc47c599aa081be5a1a8479f5097723084d36396c2daa340a9d32",
-			"layout_sha256": "88cfebf6766298629994c11a1e5de208a01b53989aecf0fd3ad8d6708f63bba2",
+			"layout_sha256": "db43af5dc364c06fb74fc98947e9201834dffb524c8e93516bb6079c5dff9c23",
 			"paths": {
 				"res://art/environment/scene_props/basement_door/basement_door__leaking_pipe.png": true,
 				"res://art/environment/scene_props/basement_door/basement_door__leaking_pipe_n.png": false,

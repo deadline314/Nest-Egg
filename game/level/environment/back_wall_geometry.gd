@@ -134,7 +134,7 @@ func setup(layout: LevelLayout, seed_value: int, theme: EnvironmentTheme) -> voi
 			var lower_height := facade.below_height if facade.below_height > 0.0 else facade.body_height
 			while below < deep[col] - 0.5:
 				parts.append({"rect": Rect2(left, below, panel, lower_height),
-						"path": FacadeData.pick(facade.below if not facade.below.is_empty() else facade.body, key + 101 + lower_floor * 3 + col % 2)})
+						"path": facade.body[building.below] if building != null and building.below >= 0 and building.below < facade.body.size() else FacadeData.pick(facade.below if not facade.below.is_empty() else facade.body, key + 101 + lower_floor * 3 + col % 2)})
 				below += lower_height
 				lower_floor += 1
 			if facade.tone != Color.WHITE:
@@ -192,7 +192,7 @@ static func _varied(zone: EnvZone) -> bool:
 ## 第 x 欄最上面那個實心格的頂面（世界 y）；整欄沒有實心格回傳 INF。
 static func _solid_top(layout: LevelLayout, x: int) -> float:
 	for y in layout.height:
-		if layout.cell(x, y) == LevelBuilder.SOLID:
+		if layout.cell(x, y) == LevelBuilder.SOLID and not layout.is_fixture(x, y):
 			return float(y * layout.tile_size)
 	return INF
 

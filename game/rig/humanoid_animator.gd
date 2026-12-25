@@ -694,6 +694,7 @@ func update(delta: float, input: RigInput) -> void:
 		_hang_over_ledge(delta, input)
 	if not _dash_sole.is_empty():
 		_support_floor_contact(delta, input)
+	_stand_on_slope(delta, input)
 	_later = 0
 	_drape_hems()
 	if not input.dead:
@@ -737,6 +738,52 @@ func _react(delta: float, input: RigInput) -> void:
 	reaction.shake_plates(_rig, delta + input.frozen)
 	if not input.staggered and absf(input.velocity.x) > input.run_speed * WALK_AWAY:
 		reaction.walk_away(input)
+
+
+## 站在斜坡上（BG-164）：身體照樣直立，兩隻腳各自踩到自己底下的地面（坡面，或坡兩端的平地）、腳掌貼著它，膝蓋跟著彎；
+## 整個人放低一點，下坡那隻腳才踩得到。滑步和倒下整個人貼著斜面。離地與落地在幾格內漸變，不會一頓。
+const SLOPE_FOLLOW := 16.0
+const SLOPE_SAG := 7.0     ## 坡每斜 1（45 度）再放低幾個像素
+const SOLE_HALF := 5.0     ## 腳掌半長：貼著前後兩點的連線
+var _slope_line := Vector4.ZERO
+var _slope_on := 0.0
+var _slope_flat := 0.0     ## 0＝直立、1＝整個人貼著斜面
+var _slope_drop := 0.0
+var _slope_turn := 0.0
+
+func _stand_on_slope(delta: float, input: RigInput) -> void:
+	var here := input.on_floor and input.floor_line != Vector4.ZERO
+	if here:
+		_slope_line = input.floor_line
+	_slope_on = lerpf(_slope_on, 1.0 if here else 0.0, 1.0 - exp(-SLOPE_FOLLOW * delta))
+	if _slope_on < 0.01 and not here:
+		_slope_on = 0.0
+		_slope_flat = 0.0
+		if _slope_drop == 0.0 and _slope_turn == 0.0:
+			return
+	_slope_flat = move_toward(_slope_flat, 1.0 if input.dead or input.dashing else 0.0, 8.0 * delta)
+	var tilt := (RigInput.floor_drop(_slope_line, SOLE_HALF) - RigInput.floor_drop(_slope_line, -SOLE_HALF)) / (SOLE_HALF * 2.0) * _slope_on
+	var middle := RigInput.floor_drop(_slope_line, 0.0) * _slope_on
+	var sag := absf(tilt) * SLOPE_SAG * (1.0 - _slope_flat)
+	var turn := atan(tilt) * _slope_flat
+	_rig.position.y += middle + sag - _slope_drop
+	_rig.rotation += turn - _slope_turn
+	_slope_drop = middle + sag
+	_slope_turn = turn
+	var weight := _slope_on * (1.0 - _slope_flat)
+	if weight < 0.01:
+		return
+	var size := _rig.body_scale()
+	for chain: Array in LEG_CHAINS:
+		var foot: StringName = chain[2]
+		if not (_global_pos.has(chain[0]) and _rig.has_bone(chain[1]) and _global_pos.has(foot)):
+			continue
+		var ankle: Vector2 = _global_pos[foot]
+		var at := ankle.x * size * input.facing
+		var toe := (RigInput.floor_drop(_slope_line, at + SOLE_HALF) - RigInput.floor_drop(_slope_line, at - SOLE_HALF)) / (SOLE_HALF * 2.0)
+		_reach_leg(chain[0], ankle + Vector2(0.0, (RigInput.floor_drop(_slope_line, at) * weight - middle * (1.0 - _slope_flat) - sag) / size),
+				float(_global_angle[foot]) + atan(toe) * input.facing * weight)
+	_forward_kinematics()
 
 
 ## 這一格姿勢有沒有已經把腳放到地上（子類別的 _post_pose 設定）；為真時跳過「腳踩實地」的補償。

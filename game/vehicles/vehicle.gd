@@ -45,6 +45,7 @@ func configure(p_data: VehicleData) -> void:
 
 
 func _ready() -> void:
+	RigInput.walk_slopes(self)
 	if data == null:
 		push_error("[Vehicle] 缺少 VehicleData，已移除。")
 		queue_free()

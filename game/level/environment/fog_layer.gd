@@ -75,7 +75,7 @@ func _draw() -> void:
 	var x := from_x + step
 	while x <= to_x + step:
 		var floor_here := _floor_at(x, from_y) if x < to_x else INF
-		if x >= to_x or not is_equal_approx(floor_here, run_floor):
+		if x >= to_x or not is_equal_approx(floor_here, run_floor) or _slope_ends_at(x):
 			var run_end := minf(x, to_x)
 			if run_floor != INF and run_end - run_start >= MIN_BAND_WIDTH:
 				_draw_band(run_start, run_end, run_floor, clear, solid,
@@ -110,8 +110,19 @@ func _draw_band(from_x: float, to_x: float, floor_y: float, clear: Color, solid:
 
 
 func _draw_strip(from_x: float, to_x: float, floor_y: float, top: Color, left_color: Color, right_color: Color) -> void:
-	draw_polygon(PackedVector2Array([Vector2(from_x, floor_y - BAND_HEIGHT), Vector2(to_x, floor_y - BAND_HEIGHT),
-			Vector2(to_x, floor_y), Vector2(from_x, floor_y)]), PackedColorArray([top, top, right_color, left_color]))
+	var left := _lie(from_x, floor_y)
+	var right := _lie(to_x, floor_y)
+	draw_polygon(PackedVector2Array([Vector2(from_x, left - BAND_HEIGHT), Vector2(to_x, right - BAND_HEIGHT),
+			Vector2(to_x, right), Vector2(from_x, left)]), PackedColorArray([top, top, right_color, left_color]))
+
+
+## 霧的底邊：斜坡上貼著斜面，不照格子一階一階切（BG-164）。
+func _lie(x: float, floor_y: float) -> float:
+	return minf(floor_y, layout.slope_height(x, floor_y)) if layout != null else floor_y
+
+
+func _slope_ends_at(x: float) -> bool:
+	return layout != null and layout.slopes.any(func(slope: Vector4) -> bool: return is_equal_approx(slope.x, x) or is_equal_approx(slope.z, x))
 
 
 ## 站在 floor_y 的地面上，隔壁 world_x 那一欄是不是空的（往下掉很多或沒有底）；是牆、矮台階或地圖外就不是。

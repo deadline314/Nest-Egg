@@ -32,6 +32,7 @@ static func parse(data: LevelData) -> LevelLayout:
 	if layout.width == 0:
 		layout.warnings.append("地圖是空的")
 		return layout
+	_read_slopes(document.data.get("slopes", []), layout)
 	_scan_cells(data, layout)
 	_mark_elevated_credits(layout, document.data.get("capability_targets", {}))
 	layout.solid_rects = _merge_cells(layout, SOLID, true, true)
@@ -46,6 +47,25 @@ static func parse(data: LevelData) -> LevelLayout:
 	for warning in layout.warnings:
 		push_warning("[LevelBuilder] %s: %s" % [data.id, warning])
 	return layout
+
+
+## 斜坡（BG-164）：地圖 JSON 的 slopes，{ "x0", "x1"：從哪一欄的左邊到哪一欄的右邊, "y0", "y1"：兩端的地面列 }。太陡或超出地圖的略過。
+const STEEPEST := 0.6
+
+static func _read_slopes(raw: Variant, layout: LevelLayout) -> void:
+	if not raw is Array:
+		layout.warnings.append("slopes 必須是陣列")
+		return
+	for entry: Variant in raw:
+		if not entry is Dictionary or not entry.has_all(["x0", "x1", "y0", "y1"]):
+			layout.warnings.append("斜坡缺 x0、x1、y0 或 y1：%s" % [entry])
+			continue
+		var line := Vector4(entry["x0"], entry["y0"], float(entry["x1"]) + 1.0, entry["y1"])
+		if line.x < 0.0 or line.z > layout.width or line.z <= line.x or minf(line.y, line.w) < 0.0 or maxf(line.y, line.w) >= layout.height \
+				or absf(line.w - line.y) > (line.z - line.x) * STEEPEST:
+			layout.warnings.append("斜坡太陡或超出地圖，已略過：%s" % [entry])
+			continue
+		layout.slopes.append(line * layout.tile_size)
 
 
 ## 把各分段左右串接；列數不足或寬度不一致時補空氣並警告。
@@ -150,7 +170,7 @@ static func _compute_surfaces(layout: LevelLayout) -> void:
 		for y in layout.height:
 			var c := layout.cell(x, y)
 			if surface == INF and (c == SOLID or c == PLATFORM):
-				surface = float(y * layout.tile_size)
+				surface = layout.floor_below(x, y)
 			if c == SOLID:
 				street = float(y * layout.tile_size)
 				break
