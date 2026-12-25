@@ -1875,6 +1875,7 @@
   "art/environment/scene_props/rin_notebook/rin_notebook__closed.png": {"sha": "bdc31901f6b8daa7", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/rin_notebook/rin_notebook__open.png": {"sha": "0fa64d6dcf23a36a", "verdict": "lines", "read": "marks"},
   "art/environment/scene_props/rin_notebook/rin_notebook__pen.png": {"sha": "21c8cba3aef81d6e", "verdict": "none", "read": "whole"},
+  "art/environment/scene_props/rin_notebook/rin_notebook__reading.png": {"sha": "637ce53d67be51e5", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/rooftop/rooftop__antenna_forest.png": {"sha": "3ee76a12e680a9b3", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/rooftop/rooftop__clothesline.png": {"sha": "413e2e7c9486d840", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/rooftop/rooftop__cut_cable_box.png": {"sha": "af6df5bc5054acf5", "verdict": "none", "read": "whole"},

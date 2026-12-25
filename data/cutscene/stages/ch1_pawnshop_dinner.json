@@ -24,7 +24,7 @@
    "scale": 0.5833,
    "filter": "linear",
    "source_width": 1536,
-   "modulate": "#6a5d53"
+   "modulate": "#e6e8da"
   },
   {
    "kind": "glow",
@@ -32,11 +32,11 @@
     248,
     34
    ],
-   "radius": 320,
+   "radius": 190,
    "color": "#ffc27a",
-   "intensity": 0.8,
+   "intensity": 0.6,
    "additive": true,
-   "alpha": 0.5
+   "alpha": 0.3
   },
   {
    "kind": "sprite",
@@ -394,21 +394,16 @@
   {
    "kind": "sprite",
    "id": "rin_notebook",
-   "path": "res://art/environment/scene_props/rin_notebook/rin_notebook__closed.png",
+   "path": "res://art/environment/scene_props/rin_notebook/rin_notebook__reading.png",
    "pos": [
     0,
     0
    ],
-   "scale": 0.14,
-   "source_width": 120,
+   "scale": 0.1,
+   "source_width": 128,
    "filter": "linear",
    "visible": false,
    "depth": "front",
-   "states": {
-    "open": {
-     "path": "res://art/environment/scene_props/rin_notebook/rin_notebook__open.png"
-    }
-   },
    "support": "凜手上"
   },
   {

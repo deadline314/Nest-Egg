@@ -11,7 +11,7 @@ from math import cos, pi, sin
 
 from kitchen_level import BOWL_SCALE, FLOOR, PARTS, SCALE, TABLE_SLOT, TABLE_TOP, Kitchen, kitchen_stage, table_point
 from meal_staging import ATLAS, GRIP, LIPS, TIP
-from shop_staging import RIN_NOTEBOOK, _tell_savings
+from shop_staging import RIN_NOTEBOOK as SHOP_NOTEBOOK, _tell_savings
 from stage_model import standing_shot
 
 STAGE_ID = "ch1_pawnshop_dinner"
@@ -61,13 +61,13 @@ def _mouth(bowl):
     return bowl[0], bowl[1] + (BOWL_MOUTH[1] - BOWL_FOOT[1]) * BOWL_PX
 
 
-WALL_LAMP = dict(kind="glow", pos=[248, 34], radius=320, color="#ffc27a", intensity=.8, additive=True, alpha=.5)
+WALL_LAMP = dict(kind="glow", pos=[248, 34], radius=190, color="#ffc27a", intensity=.6, additive=True, alpha=.3)
 
 
 def _table(kitchen, night=False):
     for layer in kitchen.layers():
-        if night and "/stages/" in str(layer.get("path", "")):   # 晚上只開餐桌那盞：牆和壁燈暗下來，燈在牆上留一圈光
-            yield from (layer | dict(modulate="#6a5d53"), WALL_LAMP)
+        if night and "/stages/" in str(layer.get("path", "")):   # 晚上只開餐桌那盞：同一面綠牆暗一階，燈只在桌子附近留一圈光
+            yield from (layer | dict(modulate="#e6e8da"), WALL_LAMP)
             continue
         if layer.get("id") == "dining_table":
             layer = layer | dict(states={left: dict(path=f"{PARTS}table_{left}.png") for left in ("less", "little")})
@@ -81,8 +81,10 @@ def _place(who, bowl, side):
     return _bowl(f"{who}_bowl", bowl), _sticks(sticks, (x + 3 * side, y - 1), pi - .12 if side < 0 else .12), _bite(f"{who}_bite", sticks)
 
 
+# 坐著看的本子：斜斜朝著她攤開，鏡頭看到的是封面和一點頁邊；頁上寫什麼交給特寫（paint_notebook_reading.py）
+RIN_NOTEBOOK = {key: value for key, value in SHOP_NOTEBOOK.items() if key != "states"} | dict(path="res://art/environment/scene_props/rin_notebook/rin_notebook__reading.png", scale=.1, source_width=128)
 PEN_TIP, PEN_GRIP, PEN_PX = (70, 6), [28, 6], .11
-WRITE = -.55                          # 筆尖朝右上，手在寫的地方左下方，不蓋住那一頁
+WRITE = .25                           # 筆從她那一側寫在頁上：筆尖朝前面、稍微往下，手在胸口和本子中間
 PEN = dict(kind="sprite", id="rin_pen", path="res://art/environment/scene_props/rin_notebook/rin_notebook__pen.png", pos=[0, 0], pivot=PEN_GRIP, scale=PEN_PX,
            source_width=72, filter="linear", visible=False, depth="front", support="夾在本子裡，寫的時候拿在凜手上")
 
@@ -214,8 +216,8 @@ def k_eats(left=None, time=.45):
 
 
 # ---------------------------------------------------------------- 凜的本子：碗放下，從書背托著，另一隻手拿筆寫
-BOOK_GRIP = [60.0, 75.0]              # 書背下緣：拳頭在本子後面，露出來的指節托著它
-BOOK_AT = (RIN_X + 21.5, FLOOR - 60.0)
+BOOK_GRIP = [52.0, 116.0]             # 書脊下段：手從下面托住，手指在封面外側，拇指畫在頁緣上
+BOOK_AT = (RIN_X + 22.0, FLOOR - 60.0)
 POCKET = (BOOK_AT[0] - 1.0, TABLE_TOP + 17.0)      # 本子放在腿上：從桌面底下拿上來，收回去也被桌子擋住
 
 
@@ -223,8 +225,8 @@ def _hold_book(time):
     corner = [round(POCKET[i] - BOOK_GRIP[i] * RIN_NOTEBOOK["scale"], 2) for i in (0, 1)]
     return [dict(do="prop_move", id="rin_notebook", to=corner, time=0),
             _reach("rin", BOOK_GRIP, hand="back", space="prop", prop="rin_notebook", time=time, grip=True),
-            dict(_hold("rin", "rin_notebook", BOOK_GRIP, "back"), over_hand=True),
-            _show("rin_notebook"), _reach("rin", BOOK_AT, hand="back", time=time, grip=True), _state("rin_notebook", "open")]
+            _hold("rin", "rin_notebook", BOOK_GRIP, "back"),
+            _show("rin_notebook"), _reach("rin", BOOK_AT, hand="back", time=time, angle=-.35, grip=True)]
 
 
 def _pen_at(x, y):
@@ -234,9 +236,9 @@ def _pen_at(x, y):
     return [round(tip[0] - length * cos(WRITE), 2), round(tip[1] - length * sin(WRITE), 2)]
 
 
-def write(strokes=((70, 22), (82, 21), (72, 30), (88, 29))):
-    """從書溝抽出筆，寫幾筆再夾回去；寫完手放下來，不擋住本子。"""
-    gutter = _pen_at(62, 44)
+def write(strokes=((56, 40), (53, 46), (55, 43), (51, 51))):
+    """從本子上緣抽出筆，在她那一側的頁上寫幾筆再夾回去；寫完手放下來，不擋住本子。"""
+    gutter = _pen_at(52, 48)
     return [dict(do="prop_move", id="rin_pen", to=gutter, angle=WRITE, time=0), _reach("rin", PEN_GRIP, space="prop", prop="rin_pen", time=.3, grip=True),
             _hold("rin", "rin_pen", PEN_GRIP), _show("rin_pen"),
             *(_reach("rin", _pen_at(*point), time=.16, grip=True) for point in strokes),
@@ -244,7 +246,7 @@ def write(strokes=((70, 22), (82, 21), (72, 30), (88, 29))):
 
 
 def put_away_book(time=.35):
-    return [_state("rin_notebook", "default"), _reach("rin", POCKET, hand="back", time=time, grip=True), dict(do="prop_release", id="rin_notebook"),
+    return [_reach("rin", POCKET, hand="back", time=time, grip=True), dict(do="prop_release", id="rin_notebook"),
             _show("rin_notebook", False), _release("rin", hand="back", wait=False)]
 
 
@@ -269,7 +271,7 @@ def dinner(lines, say, wait, fade):
         *lift_bowl(), carrot, *k_takes("less"), cut, *bite("half", clink=True), see, *bite("half"),
         *put_down_bowl(), *_hold_book(.35), *write(), *k_eats("half"),
         say("old_k", "妳又在算晴岸那間房子的錢喔。那麼遠，電梯就要換兩次。"),
-        *write(((74, 38), (92, 37))),
+        *write(((51, 50), (49, 55))),
         *_tell_savings(say, wait, fade, back),
         *k_eats(),
         say("old_k", "我在這裡住得很好啊，衣服多晾幾天就乾了。"),
