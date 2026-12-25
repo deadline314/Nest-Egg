@@ -38,6 +38,11 @@ class Align(unittest.TestCase):
         new[416:] = np.roll(self.wall[416:], 30, 1)
         self.assertGreater(wall_plate.drift(self.wall, wall_plate.align(self.wall, new, self.area), self.area), wall_plate.DRIFT)
 
+    def test_a_wall_squeezed_upwards_does_not_agree(self):
+        squeezed = self.moved([[1, 0, 0], [0, 0.8, 0]])
+        self.assertLess(wall_plate.agree(self.wall, squeezed, self.area)[0], 0.5)
+        self.assertGreater(wall_plate.agree(self.wall, self.moved([[1, 0, 1], [0, 1, 0]]), self.area)[0], 0.9)
+
     def test_window_light_reaches_the_wall_but_not_the_sky(self):
         art = "art/environment/facades/street_flat_b2_glow.png"
         info = {"px": 4, "lights": [{"rect": [96, 40, 64, 40], "texture": "res://" + art}]}

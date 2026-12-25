@@ -234,6 +234,20 @@ def drift(before: np.ndarray, after: np.ndarray, area: np.ndarray) -> float:
     return worst
 
 
+def agree(before: np.ndarray, after: np.ndarray, area: np.ndarray) -> tuple[float, float]:
+    """線條和原圖對得上多少（一格一格比，1 是一樣）：中間值，以及對不上的格子占多少。
+    整面牆被縮小或往上擠的時候 drift 量不出方向、會說沒有移位，要靠這個擋。對得上的有 0.58 以上，縮小過的都在 0.25 以下。"""
+    old, new, size, found = lines(before), lines(after), 160, []
+    for y in range(0, before.shape[0] - size + 1, size // 2):
+        for x in range(0, before.shape[1] - size + 1, size // 2):
+            box = np.s_[y:y + size, x:x + size]
+            if area[box].mean() < 0.6 or old[box].std() < 8:
+                continue
+            a, b = old[box] - old[box].mean(), new[box] - new[box].mean()
+            found.append(float((a * b).sum() / np.sqrt((a * a).sum() * (b * b).sum() + 1e-6)))
+    return (float(np.median(found)), float(np.mean(np.array(found) < 0.3))) if found else (1.0, 0.0)
+
+
 def align(before: np.ndarray, after: np.ndarray, area: np.ndarray) -> np.ndarray:
     """模型常把整張放大或挪動幾個像素：整張對一次位，推回原位。對不起來就原樣交回去，由 drift 決定要不要。"""
     stop = (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 80, 1e-5)
@@ -257,8 +271,9 @@ def repaint(prompt: str, name: str, work: Path, view: np.ndarray, mask: np.ndarr
         first = drift(view, new, mask > 0)
         new = align(view, new, mask > 0)
         moved = drift(view, new, mask > 0)
-        print(f"{name} 種子 {seed + turn}：最多移位 {first:.1f} 像素，推回之後 {moved:.1f}", flush=True)
-        if moved <= DRIFT:
+        same, lost = agree(view, new, mask > 0)
+        print(f"{name} 種子 {seed + turn}：最多移位 {first:.1f} 像素，推回之後 {moved:.1f}；線條對得上 {same:.2f}，{lost:.0%} 的格子對不上", flush=True)
+        if moved <= DRIFT and same >= 0.5 and lost <= 0.1:
             return new
     print(f"{name}：三個種子都移位，沒有採用，留著原圖（圖在 OUT_DIR）", flush=True)
     return None
