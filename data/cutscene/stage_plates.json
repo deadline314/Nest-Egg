@@ -276,7 +276,7 @@
   "ch5_flood_blackout": {
    "level": "ch5_harbor_street",
    "lighting": "res://data/lighting/flood_blackout.tres",
-   "dark_from": 104,
+   "dark_from": 124,
    "rect": [
     24,
     128,
@@ -295,7 +295,7 @@
   "ch5_flood_lightning": {
    "level": "ch5_harbor_street",
    "lighting": "res://data/lighting/flood_lightning.tres",
-   "dark_from": 104,
+   "dark_from": 124,
    "rect": [
     24,
     128,
