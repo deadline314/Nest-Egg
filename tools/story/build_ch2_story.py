@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT / "tools/story"))
 
 import ch2_source  # noqa: E402
 import ch2_stages  # noqa: E402
+import dinner_staging  # noqa: E402
 import ch2_yong_hints  # noqa: E402
 import towel_staging  # noqa: E402
 from ch1_runtime_backend import DEATH_SEQUENCES  # noqa: E402
@@ -57,7 +58,7 @@ def spec() -> ChapterSpec:
 
 def write_stages():
     """本章自己的過場舞台（帳房、電話亭、代收處）。格式同第一章的 write_stage：縮排 1、結尾換行。"""
-    for stage in (*ch2_stages.STAGES, towel_staging.STAGE):
+    for stage in (*ch2_stages.STAGES, towel_staging.STAGE, dinner_staging.CH2_ALONE):
         path = STAGE_DIR / f"{stage.ident}.json"
         path.write_text(json.dumps(stage.definition(), ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
 

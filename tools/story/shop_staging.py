@@ -262,7 +262,6 @@ K_POCKET = (10.0, -70.0)
 # 換電池：凜坐在櫃台後面的凳子上，老K站在旁邊修她的鞋子。櫃台擋住她沒穿鞋的腳。
 SHOT_BENCH = standing_shot(SHOP_FLOOR, 232, 1.5)
 RIN_SEAT_X, K_FIX_X, SEAT_SAG = 252.0, 190.0, 0.339
-NOTEBOOK_SEATED = (-18.0, -62.0)   # 坐著時本子拿在胸前、櫃台面上方
 BOOT_AT, BOLT_AT = (24.0, -84.0), (19.5, -72.0)   # 拿鞋筒的手、轉鞋底的手（相對老K站的地方）
 
 
@@ -355,17 +354,9 @@ def opening_answer(choice, spoken, wait):
 
 
 def opening_battery(say, wait, fade):
-    """換鞋底的電池（NE-637）：老K叫她坐下，把鞋子拿過去修；聽到保單那句，他手上停了一下。"""
+    """換鞋底的電池（NE-637）：老K叫她坐下，把鞋子拿過去修，修好叫她站起來試。晴岸和保單的話移到晚飯桌上說（NE-683，dinner_staging.py）。"""
     sit = {"pose_reason": "坐下來等老K換鞋底的電池。", "pose_support": f"櫃台後面凳子的座面：舞台 x={STOOL_X:g}～{STOOL_X + 27.5:g}、y={STOOL_TOP:g}。"}
     turn = lambda dx, dy: _reach("k", _by(K_FIX_X, (BOLT_AT[0] + dx, BOLT_AT[1] + dy)), hand="back", time=0.24)
-    bench = [   # 老K修她的鞋子，凜坐著算錢
-        _stage(0, {"opening_stool": {"visible": True}}, SHOT_BENCH),
-        _actor("k", "old_k", K_FIX_X, 1, 0, speaker="old_k", hands_still=True),
-        dict(_actor("rin", "rin", RIN_SEAT_X, -1, 0, speaker="rin", pose="sit", seat_sag=SEAT_SAG, soles_lit=False, hands_still=True, **sit),
-             pos=[RIN_SEAT_X, BEHIND_COUNTER], ground=BEHIND_COUNTER),
-        *_bring_out("k", "opening_boot", BOOT_GRIP, _by(K_FIX_X, BOOT_AT), time=0),
-        *_holding_notebook(_by_rin(RIN_SEAT_X, NOTEBOOK_SEATED)),
-    ]
     return [
         _stage(0.25, {}, SHOT_COUNTER),
         _actor("k", "old_k", K_NEAR_X, 1, 0, speaker="old_k"),
@@ -375,21 +366,18 @@ def opening_battery(say, wait, fade):
         say("rin", "剛剛在屋頂上跳到一半就沒電了。"),
         say("old_k", "妳坐下來，鞋子給我，我幫妳換一顆電池。"),
         fade(1.0, 0.4),
-        *bench,
+        _stage(0, {"opening_stool": {"visible": True}}, SHOT_BENCH),
+        _actor("k", "old_k", K_FIX_X, 1, 0, speaker="old_k", hands_still=True),
+        dict(_actor("rin", "rin", RIN_SEAT_X, -1, 0, speaker="rin", pose="sit", seat_sag=SEAT_SAG, soles_lit=False, hands_still=True, **sit),
+             pos=[RIN_SEAT_X, BEHIND_COUNTER], ground=BEHIND_COUNTER),
+        *_bring_out("k", "opening_boot", BOOT_GRIP, _by(K_FIX_X, BOOT_AT), time=0),
         fade(0.0, 0.5),
-        turn(0, 0), turn(1.5, 1.5), turn(0, 0),
+        turn(0, 0), turn(1.5, 1.5), turn(0, 0), turn(1.5, 1.5),
         {"do": "sfx", "id": "latch_bolt", "volume": -18},
-        say("old_k", "妳又在算晴岸那間房子的錢喔。那麼遠，電梯就要換兩次。"),
-        turn(1.5, 1.5), turn(0, 0),
-        *_tell_savings(say, wait, fade, bench),
-        turn(1.5, 1.5),
-        say("old_k", "我在這裡住得很好啊，衣服多晾幾天就乾了。"),
-        turn(0, 0), turn(1.5, 1.5),
-        say("rin", "你有多久沒曬到太陽了？……那一成我會照樣給你，你不要把我的保單停掉。"),
-        wait(1.1),   # 他的手停住：全作第一個伏筆，不加特寫與音效
+        wait(0.4),
         turn(0, 0), turn(1.5, 1.5),
         {"do": "sfx", "id": "latch_bolt", "volume": -16},
-        say("old_k", "保單不會停啦。妳站起來滑一下，我看有沒有亮。"),
+        say("old_k", "妳站起來滑一下，我看有沒有亮。"),
         fade(1.0, 0.6),
     ]
 

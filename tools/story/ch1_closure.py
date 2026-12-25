@@ -341,12 +341,17 @@ def _transactions(source):
 def _opening(source):
     source.add("ch1_b_dinner", "dinner", (
         ("old_k", "來吃飯了喔。妳今天那四十不用給我啦。"),
-        ("rin", "不行，你先幫我記著。"),
-        ("old_k", "記什麼記，趁熱吃。"),
-        ("rin", "你又放紅蘿蔔。")), binding="dinner", mode="bubbles", next_scene="ch1_b_dinner_food",
-        staging="老K把碗放穩並推筷子。凜鬆開外套袋口，沒有錢或抽屜入款。")
-    source.add("ch1_b_dinner_food", "dinner", (("old_k", "我都已經切那麼小塊了。"), ("rin", "還是看得到。")),
-        binding="dinner", mode="bubbles", completion=(transaction("ch1.daily_dinner"), set_flag("ch1_dinner_done")), staging="凜挑紅蘿蔔；段尾真0交易收據與吃飯完成同存，不以flag冒充已有收據。")
+        ("rin", "不行，你先幫我記著。")), binding="dinner", mode="animated", next_scene="ch1_b_dinner_food",
+        staging="老K在廚房叫她；她走過去，兩個人坐下。")
+    try:
+        from . import dinner_staging
+    except ImportError:
+        import dinner_staging
+    supper = dinner_staging.dinner(
+        (("old_k", "記什麼記，趁熱吃。"), ("rin", "你又放紅蘿蔔。"), ("old_k", "我都已經切那麼小塊了。"), ("rin", "還是看得到。")),
+        say, lambda time: {"do": "wait", "time": time}, lambda to, time: {"do": "fade", "to": to, "time": time})
+    source.add("ch1_b_dinner_food", "dinner", steps=supper, binding="dinner", mode="animated", budget=50.0,
+        completion=(transaction("ch1.daily_dinner"), set_flag("ch1_dinner_done")), staging="兩個人坐著吃飯（NE-683），晴岸和保單在桌上說；段尾真0交易收據與吃飯完成同存，不以flag冒充已有收據。")
     source.add("ch1_t_egret_1", "F01", (
         ("egret", "小鬼，碼頭倉庫的保險箱裡有一片資料盤。妳今晚幫我拿出來，我給妳八百。"),
         ("rin", "那我自己拿七百二，有一成要給老K。"),

@@ -192,6 +192,7 @@ THEMES = {
 
 # 劇情接點：進場劇情與機關頻道。
 STORY = {
+    'pawnshop': dict(home_meals={'ch3_breakfast_heard': False, 'ch3_home_supper_done': False}),   # 早飯、晚飯都補滿生命（NE-683）；桌上那份有紙牌要看，不收
     # 備品櫃拉開（NE-563）：備品室的燈之後一直亮著。
     'mezzanine': dict(intro='ch3_c03_arrive', done={'mezz_storeroom_cabinet': 'ch3_mezz_storeroom_open'}),
     'glass_edge': dict(intro='ch3_c13_arrive'),

@@ -1178,7 +1178,7 @@ func _test_story_flags() -> void:
 	GameState.set_flag(&"ch1_prologue_exit")
 	Story.play(&"ch1_b_dinner")
 	await frames(10)
-	check(GameState.has_flag(&"ch1_dinner_done"), "finishing the dinner bubbles sets its flag")
+	check(GameState.has_flag(&"ch1_dinner_done"), "finishing the dinner sets its flag")
 	check(str(Progression.story_receipt_status(&"ch1.daily_dinner").get("status", "")) == "recorded", "the free dinner records its zero-credit receipt with the flag")
 	check(not GameState.has_flag(&"ch1_heard_brief"), "the rooftop flag is still unset")
 	Story.play(&"ch1_dispatch_brief")

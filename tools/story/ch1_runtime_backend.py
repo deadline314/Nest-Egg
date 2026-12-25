@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/story"))
 
 import build_ch1_story as legacy  # noqa: E402
+import dinner_staging  # noqa: E402
 import kitchen_staging  # noqa: E402
 import meal_staging  # noqa: E402
 import shop_staging  # noqa: E402
@@ -806,7 +807,7 @@ def main():
     os.makedirs(legacy.STAGE_DIR, exist_ok=True)
     for stage_id, (scene, top, bottom, rain, glow, extra) in legacy.STAGES.items():
         legacy.write_stage(stage_id, scene, top, bottom, rain, glow, extra)
-    for shop_or_kitchen in (*shop_staging.STAGES, kitchen_staging.STAGE):   # 當舖的店面與廚房演在關卡裡（NE-575）
+    for shop_or_kitchen in (*shop_staging.STAGES, kitchen_staging.STAGE, dinner_staging.STAGE):   # 當舖的店面與廚房演在關卡裡（NE-575）
         text = json.dumps(shop_or_kitchen.definition(), ensure_ascii=False, indent=1) + "\n"
         (Path(legacy.STAGE_DIR) / f"{shop_or_kitchen.ident}.json").write_text(text, encoding="utf-8", newline="\n")
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:

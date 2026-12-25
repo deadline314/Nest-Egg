@@ -978,6 +978,41 @@
       }
     },
     {
+      "id": "ch4_t_home_meal",
+      "source": "res://data/story/ch4_hollow.json",
+      "npc": "res://data/npcs/ch4_home_meal.tres",
+      "levels": [
+        "res://data/levels/ch4_pawnshop.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "then": "",
+        "mode": "animated",
+        "when": {
+          "all": [
+            {
+              "flag": "ch4_pawnshop_homecoming_seen",
+              "equals": true
+            },
+            {
+              "not": {
+                "flag": "ch4_kept_plate_finished",
+                "equals": true
+              }
+            }
+          ]
+        },
+        "operations": [
+          {
+            "kind": "flag",
+            "id": "ch4_kept_plate_finished",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
       "id": "ch4_b_ward_scarf",
       "source": "res://data/story/ch4_hollow.json",
       "npc": "res://data/npcs/ch4_ward_scarf.tres",

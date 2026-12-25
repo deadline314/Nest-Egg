@@ -1,20 +1,23 @@
-"""第一章的晚飯（NE-683）：凜和老K坐在當舖廚房的餐桌兩邊吃飯，晴岸和保單的話在桌上說。
+"""第一章的晚飯（NE-683）：凜和老K坐在當舖廚房的餐桌兩邊吃飯，晴岸和保單的話在桌上說；之後每次回來吃飯也在這裡演。
 
 廚房、餐桌和椅子的位置在 kitchen_level.py；坐深和第三章早飯是同一張餐桌量出來的（seat_contact_scan）。
 凜一隻手把碗端到下巴前面，另一隻手拿筷子把飯撥進嘴裡：手在臉的右邊和下面，不擋臉。碗和筷子都跟著她的頭走，吃的時候頭動了也對得上。
-飯碗有四種份量（full、half、low、empty），每吃一口換一次。
+飯碗有四種份量（full、half、low、empty），每吃一口換一次；桌上的兩盤菜有三種（default、less、little）。
+桌子上方只有一盞暖燈：桌椅、碗筷和人受同一盞光（stage_lighting.json），牆角是照下來的夜裡廚房。
 """
 from __future__ import annotations
 
 from math import cos, pi, sin
 
-from kitchen_level import BOWL_SCALE, FLOOR, PARTS, SCALE, TABLE_SLOT, TABLE_TOP, Kitchen, kitchen_stage
+from kitchen_level import BOWL_SCALE, FLOOR, PARTS, SCALE, TABLE_SLOT, TABLE_TOP, Kitchen, kitchen_stage, table_point
 from meal_staging import ATLAS, GRIP, LIPS, TIP
+from shop_staging import RIN_NOTEBOOK, _tell_savings
 from stage_model import standing_shot
 
 STAGE_ID = "ch1_pawnshop_dinner"
-KITCHEN = Kitchen("ch1_dawn_kitchen")
+KITCHEN = Kitchen("ch1_night_kitchen")
 SHOT = standing_shot(FLOOR, 256, 1.5)
+LAMP_SHOT = (256, 45, 1.5)               # 開場先看到餐桌上方那盞紙罩吊燈，再往下移到桌邊
 RIN_X, RIN_SAG = 204, 0.531
 K_X, K_SAG = 306, 0.383
 SEATED = {
@@ -23,7 +26,7 @@ SEATED = {
 }
 # 飯碗的貼圖像素（paint_rice_bowl.py）
 BOWL_PX = BOWL_SCALE / 2
-BOWL_FOOT, BOWL_MOUTH, BOWL_HELD = (56, 80), (56, 40), (52, 79)
+BOWL_FOOT, BOWL_MOUTH, BOWL_HELD = (56, 80), (56, 40), (87, 72)
 RIN_BOWL, K_BOWL = [228.0, TABLE_TOP + 1], [283.0, TABLE_TOP + 1]
 STICKS_PX = .0125 * SCALE / 1.7
 STICKS = (TIP[0] - GRIP[0]) * STICKS_PX           # 手握的地方到筷子尖
@@ -43,6 +46,12 @@ def _sticks(ident, tip, angle):
                 scale=round(STICKS_PX, 5), source_width=1536, filter="linear", angle=round(angle, 3), actor_slot=TABLE_SLOT)
 
 
+def _bite(ident, sticks):
+    """夾在筷子尖上的一口；跟著筷子走，吃進去就不見。"""
+    return dict(kind="sprite", id=ident, path=f"{PARTS}rice_bite.png", pos=[0, 0], pivot=[14, 9], scale=round(BOWL_PX, 5), source_width=28,
+                filter="linear", parent_prop=sticks, anchor=TIP, visible=False, actor_slot=TABLE_SLOT)
+
+
 def _grip_at(tip, angle):
     return [round(tip[0] - STICKS * cos(angle), 2), round(tip[1] - STICKS * sin(angle), 2)]
 
@@ -52,10 +61,41 @@ def _mouth(bowl):
     return bowl[0], bowl[1] + (BOWL_MOUTH[1] - BOWL_FOOT[1]) * BOWL_PX
 
 
-STAGE = kitchen_stage(STAGE_ID, [*KITCHEN.layers(), _bowl("rin_bowl", RIN_BOWL), _bowl("k_bowl", K_BOWL),
-                                 _sticks("meal_chopsticks", (_mouth(RIN_BOWL)[0] - 3, _mouth(RIN_BOWL)[1] - 1), pi - .12),
-                                 _sticks("k_chopsticks", (_mouth(K_BOWL)[0] + 3, _mouth(K_BOWL)[1] - 1), .12)],
-                      dict(x=SHOT[0], y=SHOT[1], zoom=SHOT[2]))
+WALL_LAMP = dict(kind="glow", pos=[248, 34], radius=320, color="#ffc27a", intensity=.8, additive=True, alpha=.5)
+
+
+def _table(kitchen, night=False):
+    for layer in kitchen.layers():
+        if night and "/stages/" in str(layer.get("path", "")):   # 晚上只開餐桌那盞：牆和壁燈暗下來，燈在牆上留一圈光
+            yield from (layer | dict(modulate="#6a5d53"), WALL_LAMP)
+            continue
+        if layer.get("id") == "dining_table":
+            layer = layer | dict(states={left: dict(path=f"{PARTS}table_{left}.png") for left in ("less", "little")})
+        yield layer
+
+
+def _place(who, bowl, side):
+    """一個人的碗、筷子和筷子上的那一口。side：筷子擱向哪一邊。"""
+    x, y = _mouth(bowl)
+    sticks = "meal_chopsticks" if who == "rin" else "k_chopsticks"
+    return _bowl(f"{who}_bowl", bowl), _sticks(sticks, (x + 3 * side, y - 1), pi - .12 if side < 0 else .12), _bite(f"{who}_bite", sticks)
+
+
+PEN_TIP, PEN_GRIP, PEN_PX = (70, 6), [28, 6], .11
+WRITE = -.55                          # 筆尖朝右上，手在寫的地方左下方，不蓋住那一頁
+PEN = dict(kind="sprite", id="rin_pen", path="res://art/environment/scene_props/rin_notebook/rin_notebook__pen.png", pos=[0, 0], pivot=PEN_GRIP, scale=PEN_PX,
+           source_width=72, filter="linear", visible=False, depth="front", support="夾在本子裡，寫的時候拿在凜手上")
+
+OPENING = dict(x=SHOT[0], y=SHOT[1], zoom=SHOT[2])
+STAGE = kitchen_stage(STAGE_ID, (*_table(KITCHEN, night=True), *_place("rin", RIN_BOWL, -1), *_place("k", K_BOWL, 1), RIN_NOTEBOOK, PEN), OPENING)
+
+
+def alone_stage(ident, plate):
+    """只有凜一個人吃的那張桌子：桌上只有她的碗筷。"""
+    return kitchen_stage(ident, (*_table(Kitchen(plate)), *_place("rin", RIN_BOWL, -1)), OPENING)
+
+
+CH2_ALONE, CH4_ALONE = alone_stage("ch2_pawnshop_meal", "ch2_kitchen"), alone_stage("ch4_pawnshop_meal", "ch4_kitchen")
 
 
 def _reach(who, to, *, hand="front", time=.35, angle=0.0, wait=True, **space):
@@ -75,7 +115,24 @@ def _turn(prop, angle, time):
     return dict(do="prop_move", id=prop, angle=round(angle, 3), time=time, wait=False)
 
 
-BOWL_AT, BOWL_LIPS = (8.5, 4.5), (6.5, .5)    # 碗口中間離嘴多遠：端著的時候、碗緣靠到嘴邊的時候
+def _show(prop, visible=True):
+    return dict(do="prop_visible", id=prop, visible=visible)
+
+
+def _state(prop, state):
+    return dict(do="prop", id=prop, state=state)
+
+
+def _release(who, hand="front", time=.35, wait=True):
+    return dict(do="reach", id=who, hand=hand, release=True, time=time, wait=wait)
+
+
+def _pause(time):
+    return dict(do="wait", time=time)
+
+
+# ---------------------------------------------------------------- 凜：端碗、撥飯
+BOWL_AT, BOWL_LIPS = (9.5, 6.0), (6.5, .5)    # 碗口中間離嘴多遠：端著的時候、碗緣靠到嘴邊的時候
 
 
 def _under(bowl):
@@ -101,19 +158,126 @@ def lift_bowl(time=.4):
 
 def bite(left, time=.28):
     """從碗裡撥一口飯到嘴裡；left 是吃完這口剩多少。"""
-    return [_turn("meal_chopsticks", EAT, time), _at_lips(_under(BOWL_LIPS), hand="back", time=time, angle=PALM_UP, wait=False), _at_lips(EAT_HAND, time=time, angle=-1.0), dict(do="prop", id="rin_bowl", state=left),
-            dict(do="wait", time=.18), _turn("meal_chopsticks", DIP, time), _at_lips(_under(BOWL_AT), hand="back", time=time, angle=PALM_UP, wait=False), _at_lips(DIP_HAND, time=time, angle=-1.0)]
+    return [_show("rin_bite"), _state("rin_bowl", left), _turn("meal_chopsticks", EAT, time),
+            _at_lips(_under(BOWL_LIPS), hand="back", time=time, angle=PALM_UP, wait=False), _at_lips(EAT_HAND, time=time, angle=-1.0),
+            _pause(.12), _show("rin_bite", False), _pause(.1), _turn("meal_chopsticks", DIP, time),
+            _at_lips(_under(BOWL_AT), hand="back", time=time, angle=PALM_UP, wait=False), _at_lips(DIP_HAND, time=time, angle=-1.0)]
 
 
-def cast(fade):
-    def person(ident, kind, x, facing, sag, layer):
-        return dict(do="actor", id=ident, kind=kind, speaker=kind, pos=[x, FLOOR], facing=facing, scale=SCALE, weapon="", seat_sag=sag,
-                    layer=layer, hands_still=True, **SEATED[ident])
-    return [dict(do="scene", id=STAGE_ID, pos=[SHOT[0], SHOT[1]], zoom=SHOT[2], fade=fade),
-            person("rin", "rin", RIN_X, 1, RIN_SAG, 1), person("k", "old_k", K_X, -1, K_SAG, 0)]
+def put_down_bowl(time=.4):
+    """碗和筷子放回原來的地方。"""
+    foot = [RIN_BOWL[i] + (BOWL_HELD[i] - BOWL_FOOT[i]) * BOWL_PX for i in (0, 1)]
+    mouth = _mouth(RIN_BOWL)
+    return [_turn("meal_chopsticks", pi - .12, time), _reach("rin", foot, hand="back", time=time, angle=PALM_UP, wait=False),
+            _reach("rin", _grip_at((mouth[0] - 3, mouth[1] - 1), pi - .12), time=time, angle=-.3),
+            dict(do="prop_release", id="rin_bowl"), dict(do="prop_release", id="meal_chopsticks")]
+
+
+# ---------------------------------------------------------------- 老K：筷子夾在手指裡，從盤子夾菜到碗裡
+K_FINGERS = [104, 50]                 # 手指彎起來的地方
+K_HAND = pi - .5                      # 手往左下伸，手指在前面
+K_LIPS = [117, 136]
+DISH = table_point(200, 46)           # 靠老K那盤菜
+K_EAT, K_EAT_HAND = 5.0, pi + .5     # 送進嘴裡：手在下巴前面，筷子尖朝上
+
+
+def _k_tip(tip, sticks, *, time, wait=True):
+    """老K的筷子尖到 tip。"""
+    return [_turn("k_chopsticks", sticks, time), _reach("k", _grip_at(tip, sticks), time=time, angle=K_HAND, contact=K_FINGERS, wait=wait)]
+
+
+def _k_over_bowl(*, time=.35, wait=True):
+    x, y = _mouth(K_BOWL)
+    return _k_tip((x, y - 1), K_DIP, time=time, wait=wait)
 
 
 def k_holds_sticks(time=.35):
-    tip = _mouth(K_BOWL)
-    return [_reach("k", GRIP, space="prop", prop="k_chopsticks", time=time), _hold("k", "k_chopsticks", GRIP), _turn("k_chopsticks", K_DIP, time),
-            _reach("k", _grip_at((tip[0], tip[1] - 1), K_DIP), time=time, angle=pi + .9)]
+    return [_reach("k", GRIP, space="prop", prop="k_chopsticks", time=time, contact=K_FINGERS), _hold("k", "k_chopsticks", GRIP), *_k_over_bowl(time=time)]
+
+
+def k_takes(left, time=.5):
+    """從盤子夾一口放進自己的碗；left 是盤子裡還剩多少。"""
+    return [*_k_tip(DISH, K_DIP, time=time), _show("k_bite"), _state("dining_table", left), _pause(.1), *_k_over_bowl(time=time), _show("k_bite", False)]
+
+
+def k_eats(left=None, time=.45):
+    """低頭扒一口飯。"""
+    offset = [round(-STICKS * f(K_EAT), 2) for f in (cos, sin)]
+    return [_show("k_bite"), *([_state("k_bowl", left)] if left else []), _turn("k_chopsticks", K_EAT, time),
+            _reach("k", K_LIPS, space="part", target_actor="k", part="head", offset=offset, time=time, angle=K_EAT_HAND, contact=K_FINGERS),
+            _pause(.12), _show("k_bite", False), *_k_over_bowl(time=time)]
+
+
+# ---------------------------------------------------------------- 凜的本子：碗放下，從書背托著，另一隻手拿筆寫
+BOOK_GRIP = [60.0, 75.0]              # 書背下緣：拳頭在本子後面，露出來的指節托著它
+BOOK_AT = (RIN_X + 21.5, FLOOR - 60.0)
+POCKET = (BOOK_AT[0] - 1.0, TABLE_TOP + 17.0)      # 本子放在腿上：從桌面底下拿上來，收回去也被桌子擋住
+
+
+def _hold_book(time):
+    corner = [round(POCKET[i] - BOOK_GRIP[i] * RIN_NOTEBOOK["scale"], 2) for i in (0, 1)]
+    return [dict(do="prop_move", id="rin_notebook", to=corner, time=0),
+            _reach("rin", BOOK_GRIP, hand="back", space="prop", prop="rin_notebook", time=time, grip=True),
+            dict(_hold("rin", "rin_notebook", BOOK_GRIP, "back"), over_hand=True),
+            _show("rin_notebook"), _reach("rin", BOOK_AT, hand="back", time=time, grip=True), _state("rin_notebook", "open")]
+
+
+def _pen_at(x, y):
+    """筆尖在本子圖上的 (x, y) 時，手在舞台的哪裡。"""
+    length = (PEN_TIP[0] - PEN_GRIP[0]) * PEN_PX
+    tip = [BOOK_AT[i] + ((x, y)[i] - BOOK_GRIP[i]) * RIN_NOTEBOOK["scale"] for i in (0, 1)]
+    return [round(tip[0] - length * cos(WRITE), 2), round(tip[1] - length * sin(WRITE), 2)]
+
+
+def write(strokes=((70, 22), (82, 21), (72, 30), (88, 29))):
+    """從書溝抽出筆，寫幾筆再夾回去；寫完手放下來，不擋住本子。"""
+    gutter = _pen_at(62, 44)
+    return [dict(do="prop_move", id="rin_pen", to=gutter, angle=WRITE, time=0), _reach("rin", PEN_GRIP, space="prop", prop="rin_pen", time=.3, grip=True),
+            _hold("rin", "rin_pen", PEN_GRIP), _show("rin_pen"),
+            *(_reach("rin", _pen_at(*point), time=.16, grip=True) for point in strokes),
+            _reach("rin", gutter, time=.2, grip=True), dict(do="prop_release", id="rin_pen"), _show("rin_pen", False), _release("rin", time=.3, wait=False)]
+
+
+def put_away_book(time=.35):
+    return [_state("rin_notebook", "default"), _reach("rin", POCKET, hand="back", time=time, grip=True), dict(do="prop_release", id="rin_notebook"),
+            _show("rin_notebook", False), _release("rin", hand="back", wait=False)]
+
+
+# ---------------------------------------------------------------- 整段
+def cast(fade, props=None, stage=STAGE_ID, people=("rin", "k"), view=SHOT):
+    def person(ident, kind, x, facing, sag, layer):
+        return dict(do="actor", id=ident, kind=kind, speaker=kind, pos=[x, FLOOR], facing=facing, scale=SCALE, weapon="", seat_sag=sag,
+                    layer=layer, hands_still=True, **SEATED[ident])
+    seats = {"rin": ("rin", RIN_X, 1, RIN_SAG, 1), "k": ("old_k", K_X, -1, K_SAG, 0)}
+    return [dict(do="scene", id=stage, pos=[view[0], view[1]], zoom=view[2], fade=fade, **(dict(props=props) if props else {})),
+            *(person(ident, *seats[ident]) for ident in people)]
+
+
+def dinner(lines, say, wait, fade):
+    """lines：桌上原本的四句。凜先吃，再拿本子出來算錢；聽到保單那句，老K夾菜的手停在盤子上面。"""
+    eat, carrot, cut, see = (say(*line) for line in lines)
+    half = {"rin_bowl": {"state": "half"}, "k_bowl": {"state": "half"}, "dining_table": {"state": "less"}}
+    back = [*cast(0, half), *k_holds_sticks(0), *_hold_book(0)]
+    hover = (DISH[0] + 6, DISH[1] - 7)
+    return [
+        *cast(.6, view=LAMP_SHOT), *k_holds_sticks(0), dict(do="camera", pos=[SHOT[0], SHOT[1]], zoom=SHOT[2], time=2.4, wait=True), eat,
+        *lift_bowl(), carrot, *k_takes("less"), cut, *bite("half"), see, *bite("half"),
+        *put_down_bowl(), *_hold_book(.35), *write(), *k_eats("half"),
+        say("old_k", "妳又在算晴岸那間房子的錢喔。那麼遠，電梯就要換兩次。"),
+        *write(((74, 38), (92, 37))),
+        *_tell_savings(say, wait, fade, back),
+        *k_eats(),
+        say("old_k", "我在這裡住得很好啊，衣服多晾幾天就乾了。"),
+        *put_away_book(), *_k_tip(hover, K_DIP, time=.5),
+        say("rin", "你有多久沒曬到太陽了？……那一成我會照樣給你，你不要把我的保單停掉。"),
+        wait(1.1),   # 他的手停住：全作第一個伏筆，不加特寫與音效
+        *k_takes("little", .4),
+        say("old_k", "保單不會停啦。"),
+        *lift_bowl(), *bite("low"), *bite("empty"), *put_down_bowl(), wait(.4),
+        fade(1.0, .6),
+    ]
+
+
+def later_meal(stage):
+    """之後回來吃飯：桌上是留給她的那一份，她自己坐下來吃完，不說話。"""
+    return [*cast(.5, stage=stage.ident, people=("rin",)), _pause(.3), *lift_bowl(), *bite("half"), *bite("low"), _state("dining_table", "less"), *bite("empty"), *put_down_bowl(), _pause(.3), dict(do="fade", to=1.0, time=.5)]

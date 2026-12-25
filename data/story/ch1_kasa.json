@@ -2167,33 +2167,24 @@
    ]
   },
   "ch1_b_dinner": {
-   "mode": "bubbles",
-   "lines": [
+   "mode": "animated",
+   "steps": [
     {
+     "do": "say",
      "speaker": "old_k",
      "text": "來吃飯了喔。妳今天那四十不用給我啦。",
      "ja": "飯だぞ。今日の四十はいらん。",
      "en": "Dinner's ready. Keep your forty today."
     },
     {
+     "do": "say",
      "speaker": "rin",
      "text": "不行，你先幫我記著。",
      "ja": "だめ。つけといて。",
      "en": "No. Put it on my tab."
-    },
-    {
-     "speaker": "old_k",
-     "text": "記什麼記，趁熱吃。",
-     "ja": "つけるもんか。温かいうちに食え。",
-     "en": "There's no tab. Eat while it's hot."
-    },
-    {
-     "speaker": "rin",
-     "text": "你又放紅蘿蔔。",
-     "ja": "また人参入れたな。",
-     "en": "You put carrots in again."
     }
    ],
+   "overlay": true,
    "then": "ch1_b_dinner_food",
    "when": {
     "all": [
@@ -2205,21 +2196,1745 @@
    }
   },
   "ch1_b_dinner_food": {
-   "mode": "bubbles",
-   "lines": [
+   "mode": "animated",
+   "steps": [
     {
+     "do": "scene",
+     "id": "ch1_pawnshop_dinner",
+     "pos": [
+      256,
+      45
+     ],
+     "zoom": 1.5,
+     "fade": 0.6
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "speaker": "rin",
+     "pos": [
+      204,
+      292
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "seat_sag": 0.531,
+     "layer": 1,
+     "hands_still": true,
+     "pose": "sit",
+     "pose_reason": "回家吃晚飯，坐在有靠背的餐椅上。",
+     "pose_support": "左邊那張餐椅的椅面，背靠椅背；雙腳落在廚房地板。"
+    },
+    {
+     "do": "actor",
+     "id": "k",
+     "kind": "old_k",
+     "speaker": "old_k",
+     "pos": [
+      306,
+      292
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "seat_sag": 0.383,
+     "layer": 0,
+     "hands_still": true,
+     "pose": "sit",
+     "pose_reason": "和凜隔著餐桌一起吃。",
+     "pose_support": "右邊那張餐椅的椅面，背靠椅背；雙腳落在廚房地板。"
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      310,
+      481
+     ],
+     "time": 0,
+     "angle": 0.0,
+     "wait": true,
+     "space": "prop",
+     "prop": "k_chopsticks",
+     "contact": [
+      104,
+      50
+     ]
+    },
+    {
+     "do": "prop_hold",
+     "id": "k_chopsticks",
+     "actor": "k",
+     "hand": "front",
+     "point": [
+      310,
+      481
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "prop_move",
+     "id": "k_chopsticks",
+     "angle": 2.392,
+     "time": 0,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      291.61,
+      231.17
+     ],
+     "time": 0,
+     "angle": 2.642,
+     "wait": true,
+     "contact": [
+      104,
+      50
+     ]
+    },
+    {
+     "do": "camera",
+     "pos": [
+      256,
+      258.9
+     ],
+     "zoom": 1.5,
+     "time": 2.4,
+     "wait": true
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "記什麼記，趁熱吃。",
+     "ja": "つけるもんか。温かいうちに食え。",
+     "en": "There's no tab. Eat while it's hot."
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      87,
+      72
+     ],
+     "time": 0.4,
+     "angle": 0.0,
+     "wait": false,
+     "space": "prop",
+     "prop": "rin_bowl",
+     "grip": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      310,
+      481
+     ],
+     "time": 0.4,
+     "angle": 0.0,
+     "wait": true,
+     "space": "prop",
+     "prop": "meal_chopsticks",
+     "grip": true
+    },
+    {
+     "do": "prop_hold",
+     "id": "rin_bowl",
+     "actor": "rin",
+     "hand": "back",
+     "point": [
+      87,
+      72
+     ],
+     "follow_rotation": false,
+     "over_hand": true
+    },
+    {
+     "do": "prop_hold",
+     "id": "meal_chopsticks",
+     "actor": "rin",
+     "hand": "front",
+     "point": [
+      310,
+      481
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "prop_move",
+     "id": "meal_chopsticks",
+     "angle": 2.522,
+     "time": 0.4,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0.4,
+     "angle": -0.15,
+     "wait": false,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      13.19,
+      9.81
+     ],
+     "grip": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0.4,
+     "angle": -1.0,
+     "wait": true,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      19.08,
+      -1.84
+     ]
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "你又放紅蘿蔔。",
+     "ja": "また人参入れたな。",
+     "en": "You put carrots in again."
+    },
+    {
+     "do": "prop_move",
+     "id": "k_chopsticks",
+     "angle": 2.392,
+     "time": 0.5,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      273.54,
+      232.68
+     ],
+     "time": 0.5,
+     "angle": 2.642,
+     "wait": true,
+     "contact": [
+      104,
+      50
+     ]
+    },
+    {
+     "do": "prop_visible",
+     "id": "k_bite",
+     "visible": true
+    },
+    {
+     "do": "prop",
+     "id": "dining_table",
+     "state": "less"
+    },
+    {
+     "do": "wait",
+     "time": 0.1
+    },
+    {
+     "do": "prop_move",
+     "id": "k_chopsticks",
+     "angle": 2.392,
+     "time": 0.5,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      291.61,
+      231.17
+     ],
+     "time": 0.5,
+     "angle": 2.642,
+     "wait": true,
+     "contact": [
+      104,
+      50
+     ]
+    },
+    {
+     "do": "prop_visible",
+     "id": "k_bite",
+     "visible": false
+    },
+    {
+     "do": "say",
      "speaker": "old_k",
      "text": "我都已經切那麼小塊了。",
      "ja": "あんなに細かく切ったのに。",
      "en": "I cut them up so small, too."
     },
     {
+     "do": "prop_visible",
+     "id": "rin_bite",
+     "visible": true
+    },
+    {
+     "do": "prop",
+     "id": "rin_bowl",
+     "state": "half"
+    },
+    {
+     "do": "prop_move",
+     "id": "meal_chopsticks",
+     "angle": 2.842,
+     "time": 0.28,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0.28,
+     "angle": -0.15,
+     "wait": false,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      10.19,
+      4.31
+     ],
+     "grip": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0.28,
+     "angle": -1.0,
+     "wait": true,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      11.24,
+      -3.48
+     ]
+    },
+    {
+     "do": "wait",
+     "time": 0.12
+    },
+    {
+     "do": "prop_visible",
+     "id": "rin_bite",
+     "visible": false
+    },
+    {
+     "do": "wait",
+     "time": 0.1
+    },
+    {
+     "do": "prop_move",
+     "id": "meal_chopsticks",
+     "angle": 2.522,
+     "time": 0.28,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0.28,
+     "angle": -0.15,
+     "wait": false,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      13.19,
+      9.81
+     ],
+     "grip": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0.28,
+     "angle": -1.0,
+     "wait": true,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      19.08,
+      -1.84
+     ]
+    },
+    {
+     "do": "say",
      "speaker": "rin",
      "text": "還是看得到。",
      "ja": "まだ見える。",
      "en": "I can still see them."
+    },
+    {
+     "do": "prop_visible",
+     "id": "rin_bite",
+     "visible": true
+    },
+    {
+     "do": "prop",
+     "id": "rin_bowl",
+     "state": "half"
+    },
+    {
+     "do": "prop_move",
+     "id": "meal_chopsticks",
+     "angle": 2.842,
+     "time": 0.28,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0.28,
+     "angle": -0.15,
+     "wait": false,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      10.19,
+      4.31
+     ],
+     "grip": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0.28,
+     "angle": -1.0,
+     "wait": true,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      11.24,
+      -3.48
+     ]
+    },
+    {
+     "do": "wait",
+     "time": 0.12
+    },
+    {
+     "do": "prop_visible",
+     "id": "rin_bite",
+     "visible": false
+    },
+    {
+     "do": "wait",
+     "time": 0.1
+    },
+    {
+     "do": "prop_move",
+     "id": "meal_chopsticks",
+     "angle": 2.522,
+     "time": 0.28,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0.28,
+     "angle": -0.15,
+     "wait": false,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      13.19,
+      9.81
+     ],
+     "grip": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0.28,
+     "angle": -1.0,
+     "wait": true,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      19.08,
+      -1.84
+     ]
+    },
+    {
+     "do": "prop_move",
+     "id": "meal_chopsticks",
+     "angle": 3.022,
+     "time": 0.4,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      231.69,
+      244.0
+     ],
+     "time": 0.4,
+     "angle": -0.15,
+     "wait": false,
+     "grip": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      236.68,
+      237.78
+     ],
+     "time": 0.4,
+     "angle": -0.3,
+     "wait": true
+    },
+    {
+     "do": "prop_release",
+     "id": "rin_bowl"
+    },
+    {
+     "do": "prop_release",
+     "id": "meal_chopsticks"
+    },
+    {
+     "do": "prop_move",
+     "id": "rin_notebook",
+     "to": [
+      216.1,
+      250.45
+     ],
+     "time": 0
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      60.0,
+      75.0
+     ],
+     "time": 0.35,
+     "angle": 0.0,
+     "wait": true,
+     "space": "prop",
+     "prop": "rin_notebook",
+     "grip": true
+    },
+    {
+     "do": "prop_hold",
+     "id": "rin_notebook",
+     "actor": "rin",
+     "hand": "back",
+     "point": [
+      60.0,
+      75.0
+     ],
+     "follow_rotation": false,
+     "over_hand": true
+    },
+    {
+     "do": "prop_visible",
+     "id": "rin_notebook",
+     "visible": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      225.5,
+      232.0
+     ],
+     "time": 0.35,
+     "angle": 0.0,
+     "wait": true,
+     "grip": true
+    },
+    {
+     "do": "prop",
+     "id": "rin_notebook",
+     "state": "open"
+    },
+    {
+     "do": "prop_move",
+     "id": "rin_pen",
+     "to": [
+      221.84,
+      230.07
+     ],
+     "angle": -0.55,
+     "time": 0
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      28,
+      6
+     ],
+     "time": 0.3,
+     "angle": 0.0,
+     "wait": true,
+     "space": "prop",
+     "prop": "rin_pen",
+     "grip": true
+    },
+    {
+     "do": "prop_hold",
+     "id": "rin_pen",
+     "actor": "rin",
+     "hand": "front",
+     "point": [
+      28,
+      6
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "prop_visible",
+     "id": "rin_pen",
+     "visible": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      222.96,
+      226.99
+     ],
+     "time": 0.16,
+     "angle": 0.0,
+     "wait": true,
+     "grip": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      224.64,
+      226.85
+     ],
+     "time": 0.16,
+     "angle": 0.0,
+     "wait": true,
+     "grip": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      223.24,
+      228.11
+     ],
+     "time": 0.16,
+     "angle": 0.0,
+     "wait": true,
+     "grip": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      225.48,
+      227.97
+     ],
+     "time": 0.16,
+     "angle": 0.0,
+     "wait": true,
+     "grip": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      221.84,
+      230.07
+     ],
+     "time": 0.2,
+     "angle": 0.0,
+     "wait": true,
+     "grip": true
+    },
+    {
+     "do": "prop_release",
+     "id": "rin_pen"
+    },
+    {
+     "do": "prop_visible",
+     "id": "rin_pen",
+     "visible": false
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "release": true,
+     "time": 0.3,
+     "wait": false
+    },
+    {
+     "do": "prop_visible",
+     "id": "k_bite",
+     "visible": true
+    },
+    {
+     "do": "prop",
+     "id": "k_bowl",
+     "state": "half"
+    },
+    {
+     "do": "prop_move",
+     "id": "k_chopsticks",
+     "angle": 5.0,
+     "time": 0.45,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      117,
+      136
+     ],
+     "time": 0.45,
+     "angle": 3.642,
+     "wait": true,
+     "space": "part",
+     "target_actor": "k",
+     "part": "head",
+     "offset": [
+      -3.34,
+      11.28
+     ],
+     "contact": [
+      104,
+      50
+     ]
+    },
+    {
+     "do": "wait",
+     "time": 0.12
+    },
+    {
+     "do": "prop_visible",
+     "id": "k_bite",
+     "visible": false
+    },
+    {
+     "do": "prop_move",
+     "id": "k_chopsticks",
+     "angle": 2.392,
+     "time": 0.45,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      291.61,
+      231.17
+     ],
+     "time": 0.45,
+     "angle": 2.642,
+     "wait": true,
+     "contact": [
+      104,
+      50
+     ]
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "妳又在算晴岸那間房子的錢喔。那麼遠，電梯就要換兩次。",
+     "ja": "また晴岸のあの家の勘定か。遠いぞ、昇降機を二回も乗り換える。",
+     "en": "Adding up the money for that place on the Far Shore again? It's so far you have to change elevators twice."
+    },
+    {
+     "do": "prop_move",
+     "id": "rin_pen",
+     "to": [
+      221.84,
+      230.07
+     ],
+     "angle": -0.55,
+     "time": 0
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      28,
+      6
+     ],
+     "time": 0.3,
+     "angle": 0.0,
+     "wait": true,
+     "space": "prop",
+     "prop": "rin_pen",
+     "grip": true
+    },
+    {
+     "do": "prop_hold",
+     "id": "rin_pen",
+     "actor": "rin",
+     "hand": "front",
+     "point": [
+      28,
+      6
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "prop_visible",
+     "id": "rin_pen",
+     "visible": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      223.52,
+      229.23
+     ],
+     "time": 0.16,
+     "angle": 0.0,
+     "wait": true,
+     "grip": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      226.04,
+      229.09
+     ],
+     "time": 0.16,
+     "angle": 0.0,
+     "wait": true,
+     "grip": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      221.84,
+      230.07
+     ],
+     "time": 0.2,
+     "angle": 0.0,
+     "wait": true,
+     "grip": true
+    },
+    {
+     "do": "prop_release",
+     "id": "rin_pen"
+    },
+    {
+     "do": "prop_visible",
+     "id": "rin_pen",
+     "visible": false
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "release": true,
+     "time": 0.3,
+     "wait": false
+    },
+    {
+     "do": "scene",
+     "id": "rin_notebook_insert",
+     "fade": 0
+    },
+    {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "要四十八萬，我已經存了兩萬七千四。",
+     "ja": "四十八万のうち、二万七千四百まで貯めた。",
+     "en": "It's four hundred and eighty thousand. I've saved twenty-seven four."
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 0.0
+    },
+    {
+     "do": "scene",
+     "id": "ch1_pawnshop_dinner",
+     "pos": [
+      256,
+      258.9
+     ],
+     "zoom": 1.5,
+     "fade": 0,
+     "props": {
+      "rin_bowl": {
+       "state": "half"
+      },
+      "k_bowl": {
+       "state": "half"
+      },
+      "dining_table": {
+       "state": "less"
+      }
+     }
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "speaker": "rin",
+     "pos": [
+      204,
+      292
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "seat_sag": 0.531,
+     "layer": 1,
+     "hands_still": true,
+     "pose": "sit",
+     "pose_reason": "回家吃晚飯，坐在有靠背的餐椅上。",
+     "pose_support": "左邊那張餐椅的椅面，背靠椅背；雙腳落在廚房地板。"
+    },
+    {
+     "do": "actor",
+     "id": "k",
+     "kind": "old_k",
+     "speaker": "old_k",
+     "pos": [
+      306,
+      292
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "seat_sag": 0.383,
+     "layer": 0,
+     "hands_still": true,
+     "pose": "sit",
+     "pose_reason": "和凜隔著餐桌一起吃。",
+     "pose_support": "右邊那張餐椅的椅面，背靠椅背；雙腳落在廚房地板。"
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      310,
+      481
+     ],
+     "time": 0,
+     "angle": 0.0,
+     "wait": true,
+     "space": "prop",
+     "prop": "k_chopsticks",
+     "contact": [
+      104,
+      50
+     ]
+    },
+    {
+     "do": "prop_hold",
+     "id": "k_chopsticks",
+     "actor": "k",
+     "hand": "front",
+     "point": [
+      310,
+      481
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "prop_move",
+     "id": "k_chopsticks",
+     "angle": 2.392,
+     "time": 0,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      291.61,
+      231.17
+     ],
+     "time": 0,
+     "angle": 2.642,
+     "wait": true,
+     "contact": [
+      104,
+      50
+     ]
+    },
+    {
+     "do": "prop_move",
+     "id": "rin_notebook",
+     "to": [
+      216.1,
+      250.45
+     ],
+     "time": 0
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      60.0,
+      75.0
+     ],
+     "time": 0,
+     "angle": 0.0,
+     "wait": true,
+     "space": "prop",
+     "prop": "rin_notebook",
+     "grip": true
+    },
+    {
+     "do": "prop_hold",
+     "id": "rin_notebook",
+     "actor": "rin",
+     "hand": "back",
+     "point": [
+      60.0,
+      75.0
+     ],
+     "follow_rotation": false,
+     "over_hand": true
+    },
+    {
+     "do": "prop_visible",
+     "id": "rin_notebook",
+     "visible": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      225.5,
+      232.0
+     ],
+     "time": 0,
+     "angle": 0.0,
+     "wait": true,
+     "grip": true
+    },
+    {
+     "do": "prop",
+     "id": "rin_notebook",
+     "state": "open"
+    },
+    {
+     "do": "fade",
+     "to": 0.0,
+     "time": 0.2
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "那裡下午有太陽，你衣服才會乾。",
+     "ja": "あそこなら午後に日が入る。洗濯物も乾くだろ。",
+     "en": "It gets sun in the afternoon there, so your clothes would actually dry.",
+     "mood": "relaxed"
+    },
+    {
+     "do": "prop_visible",
+     "id": "k_bite",
+     "visible": true
+    },
+    {
+     "do": "prop_move",
+     "id": "k_chopsticks",
+     "angle": 5.0,
+     "time": 0.45,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      117,
+      136
+     ],
+     "time": 0.45,
+     "angle": 3.642,
+     "wait": true,
+     "space": "part",
+     "target_actor": "k",
+     "part": "head",
+     "offset": [
+      -3.34,
+      11.28
+     ],
+     "contact": [
+      104,
+      50
+     ]
+    },
+    {
+     "do": "wait",
+     "time": 0.12
+    },
+    {
+     "do": "prop_visible",
+     "id": "k_bite",
+     "visible": false
+    },
+    {
+     "do": "prop_move",
+     "id": "k_chopsticks",
+     "angle": 2.392,
+     "time": 0.45,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      291.61,
+      231.17
+     ],
+     "time": 0.45,
+     "angle": 2.642,
+     "wait": true,
+     "contact": [
+      104,
+      50
+     ]
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "我在這裡住得很好啊，衣服多晾幾天就乾了。",
+     "ja": "わしはここで十分だ。洗濯物は何日か余分に干しときゃ乾く。",
+     "en": "I'm fine right here. Hang the clothes a few more days and they dry.",
+     "mood": "relaxed"
+    },
+    {
+     "do": "prop",
+     "id": "rin_notebook",
+     "state": "default"
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      224.5,
+      260.95
+     ],
+     "time": 0.35,
+     "angle": 0.0,
+     "wait": true,
+     "grip": true
+    },
+    {
+     "do": "prop_release",
+     "id": "rin_notebook"
+    },
+    {
+     "do": "prop_visible",
+     "id": "rin_notebook",
+     "visible": false
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "release": true,
+     "time": 0.35,
+     "wait": false
+    },
+    {
+     "do": "prop_move",
+     "id": "k_chopsticks",
+     "angle": 2.392,
+     "time": 0.5,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      279.54,
+      225.68
+     ],
+     "time": 0.5,
+     "angle": 2.642,
+     "wait": true,
+     "contact": [
+      104,
+      50
+     ]
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "你有多久沒曬到太陽了？……那一成我會照樣給你，你不要把我的保單停掉。",
+     "ja": "最後に日に当たったの、いつだよ？　……一割はちゃんと渡すから、保険は切るなよ。",
+     "en": "When's the last time you saw the sun? ...You'll get your ten percent. Just don't let my policy lapse.",
+     "mood": "relaxed"
+    },
+    {
+     "do": "wait",
+     "time": 1.1
+    },
+    {
+     "do": "prop_move",
+     "id": "k_chopsticks",
+     "angle": 2.392,
+     "time": 0.4,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      273.54,
+      232.68
+     ],
+     "time": 0.4,
+     "angle": 2.642,
+     "wait": true,
+     "contact": [
+      104,
+      50
+     ]
+    },
+    {
+     "do": "prop_visible",
+     "id": "k_bite",
+     "visible": true
+    },
+    {
+     "do": "prop",
+     "id": "dining_table",
+     "state": "little"
+    },
+    {
+     "do": "wait",
+     "time": 0.1
+    },
+    {
+     "do": "prop_move",
+     "id": "k_chopsticks",
+     "angle": 2.392,
+     "time": 0.4,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      291.61,
+      231.17
+     ],
+     "time": 0.4,
+     "angle": 2.642,
+     "wait": true,
+     "contact": [
+      104,
+      50
+     ]
+    },
+    {
+     "do": "prop_visible",
+     "id": "k_bite",
+     "visible": false
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "保單不會停啦。",
+     "ja": "保険は止めんよ。",
+     "en": "I won't stop the policy.",
+     "mood": "relaxed"
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      87,
+      72
+     ],
+     "time": 0.4,
+     "angle": 0.0,
+     "wait": false,
+     "space": "prop",
+     "prop": "rin_bowl",
+     "grip": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      310,
+      481
+     ],
+     "time": 0.4,
+     "angle": 0.0,
+     "wait": true,
+     "space": "prop",
+     "prop": "meal_chopsticks",
+     "grip": true
+    },
+    {
+     "do": "prop_hold",
+     "id": "rin_bowl",
+     "actor": "rin",
+     "hand": "back",
+     "point": [
+      87,
+      72
+     ],
+     "follow_rotation": false,
+     "over_hand": true
+    },
+    {
+     "do": "prop_hold",
+     "id": "meal_chopsticks",
+     "actor": "rin",
+     "hand": "front",
+     "point": [
+      310,
+      481
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "prop_move",
+     "id": "meal_chopsticks",
+     "angle": 2.522,
+     "time": 0.4,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0.4,
+     "angle": -0.15,
+     "wait": false,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      13.19,
+      9.81
+     ],
+     "grip": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0.4,
+     "angle": -1.0,
+     "wait": true,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      19.08,
+      -1.84
+     ]
+    },
+    {
+     "do": "prop_visible",
+     "id": "rin_bite",
+     "visible": true
+    },
+    {
+     "do": "prop",
+     "id": "rin_bowl",
+     "state": "low"
+    },
+    {
+     "do": "prop_move",
+     "id": "meal_chopsticks",
+     "angle": 2.842,
+     "time": 0.28,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0.28,
+     "angle": -0.15,
+     "wait": false,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      10.19,
+      4.31
+     ],
+     "grip": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0.28,
+     "angle": -1.0,
+     "wait": true,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      11.24,
+      -3.48
+     ]
+    },
+    {
+     "do": "wait",
+     "time": 0.12
+    },
+    {
+     "do": "prop_visible",
+     "id": "rin_bite",
+     "visible": false
+    },
+    {
+     "do": "wait",
+     "time": 0.1
+    },
+    {
+     "do": "prop_move",
+     "id": "meal_chopsticks",
+     "angle": 2.522,
+     "time": 0.28,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0.28,
+     "angle": -0.15,
+     "wait": false,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      13.19,
+      9.81
+     ],
+     "grip": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0.28,
+     "angle": -1.0,
+     "wait": true,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      19.08,
+      -1.84
+     ]
+    },
+    {
+     "do": "prop_visible",
+     "id": "rin_bite",
+     "visible": true
+    },
+    {
+     "do": "prop",
+     "id": "rin_bowl",
+     "state": "empty"
+    },
+    {
+     "do": "prop_move",
+     "id": "meal_chopsticks",
+     "angle": 2.842,
+     "time": 0.28,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0.28,
+     "angle": -0.15,
+     "wait": false,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      10.19,
+      4.31
+     ],
+     "grip": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0.28,
+     "angle": -1.0,
+     "wait": true,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      11.24,
+      -3.48
+     ]
+    },
+    {
+     "do": "wait",
+     "time": 0.12
+    },
+    {
+     "do": "prop_visible",
+     "id": "rin_bite",
+     "visible": false
+    },
+    {
+     "do": "wait",
+     "time": 0.1
+    },
+    {
+     "do": "prop_move",
+     "id": "meal_chopsticks",
+     "angle": 2.522,
+     "time": 0.28,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0.28,
+     "angle": -0.15,
+     "wait": false,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      13.19,
+      9.81
+     ],
+     "grip": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0.28,
+     "angle": -1.0,
+     "wait": true,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      19.08,
+      -1.84
+     ]
+    },
+    {
+     "do": "prop_move",
+     "id": "meal_chopsticks",
+     "angle": 3.022,
+     "time": 0.4,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      231.69,
+      244.0
+     ],
+     "time": 0.4,
+     "angle": -0.15,
+     "wait": false,
+     "grip": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      236.68,
+      237.78
+     ],
+     "time": 0.4,
+     "angle": -0.3,
+     "wait": true
+    },
+    {
+     "do": "prop_release",
+     "id": "rin_bowl"
+    },
+    {
+     "do": "prop_release",
+     "id": "meal_chopsticks"
+    },
+    {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 0.6
     }
    ],
+   "budget": 50.0,
+   "pose_policy": "supported",
    "results": [
     {
      "kind": "transaction",
@@ -12116,51 +13831,6 @@
      "follow_rotation": false
     },
     {
-     "do": "prop_move",
-     "id": "rin_notebook",
-     "to": [
-      225.6,
-      221.04
-     ],
-     "time": 0
-    },
-    {
-     "do": "reach",
-     "id": "rin",
-     "hand": "back",
-     "to": [
-      60.0,
-      64.0
-     ],
-     "time": 0,
-     "wait": true,
-     "angle": 0.0,
-     "space": "prop",
-     "prop": "rin_notebook",
-     "grip": true
-    },
-    {
-     "do": "prop_hold",
-     "id": "rin_notebook",
-     "actor": "rin",
-     "hand": "back",
-     "point": [
-      60.0,
-      64.0
-     ],
-     "follow_rotation": false
-    },
-    {
-     "do": "prop",
-     "id": "rin_notebook",
-     "state": "open"
-    },
-    {
-     "do": "prop_visible",
-     "id": "rin_notebook",
-     "visible": true
-    },
-    {
      "do": "fade",
      "to": 0.0,
      "time": 0.5
@@ -12196,6 +13866,18 @@
      "to": [
       209.5,
       220.0
+     ],
+     "time": 0.24,
+     "wait": true,
+     "angle": 0.0
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "back",
+     "to": [
+      211.0,
+      221.5
      ],
      "time": 0.24,
      "wait": true,
@@ -12207,276 +13889,8 @@
      "volume": -18
     },
     {
-     "do": "say",
-     "speaker": "old_k",
-     "text": "妳又在算晴岸那間房子的錢喔。那麼遠，電梯就要換兩次。",
-     "ja": "また晴岸のあの家の勘定か。遠いぞ、昇降機を二回も乗り換える。",
-     "en": "Adding up the money for that place on the Far Shore again? It's so far you have to change elevators twice."
-    },
-    {
-     "do": "reach",
-     "id": "k",
-     "hand": "back",
-     "to": [
-      211.0,
-      221.5
-     ],
-     "time": 0.24,
-     "wait": true,
-     "angle": 0.0
-    },
-    {
-     "do": "reach",
-     "id": "k",
-     "hand": "back",
-     "to": [
-      209.5,
-      220.0
-     ],
-     "time": 0.24,
-     "wait": true,
-     "angle": 0.0
-    },
-    {
-     "do": "scene",
-     "id": "rin_notebook_insert",
-     "fade": 0
-    },
-    {
      "do": "wait",
      "time": 0.4
-    },
-    {
-     "do": "say",
-     "speaker": "rin",
-     "text": "要四十八萬，我已經存了兩萬七千四。",
-     "ja": "四十八万のうち、二万七千四百まで貯めた。",
-     "en": "It's four hundred and eighty thousand. I've saved twenty-seven four."
-    },
-    {
-     "do": "wait",
-     "time": 0.5
-    },
-    {
-     "do": "fade",
-     "to": 1.0,
-     "time": 0.0
-    },
-    {
-     "do": "scene",
-     "id": "ch1_pawnshop_shop",
-     "pos": [
-      232,
-      258.9
-     ],
-     "zoom": 1.5,
-     "fade": 0,
-     "props": {
-      "opening_stool": {
-       "visible": true
-      }
-     }
-    },
-    {
-     "do": "actor",
-     "id": "k",
-     "kind": "old_k",
-     "pos": [
-      190.0,
-      292
-     ],
-     "facing": 1,
-     "scale": 2.0,
-     "weapon": "",
-     "layer": 0,
-     "speaker": "old_k",
-     "hands_still": true
-    },
-    {
-     "do": "actor",
-     "id": "rin",
-     "kind": "rin",
-     "pos": [
-      252.0,
-      288
-     ],
-     "facing": -1,
-     "scale": 2.0,
-     "weapon": "",
-     "layer": 0,
-     "speaker": "rin",
-     "pose": "sit",
-     "seat_sag": 0.339,
-     "soles_lit": false,
-     "hands_still": true,
-     "pose_reason": "坐下來等老K換鞋底的電池。",
-     "pose_support": "櫃台後面凳子的座面：舞台 x=239～266.5、y=246。",
-     "ground": 288
-    },
-    {
-     "do": "prop_move",
-     "id": "opening_boot",
-     "to": [
-      212.61,
-      203.84
-     ],
-     "time": 0
-    },
-    {
-     "do": "reach",
-     "id": "k",
-     "hand": "front",
-     "to": [
-      214.0,
-      208.0
-     ],
-     "time": 0,
-     "wait": true,
-     "angle": 0.0
-    },
-    {
-     "do": "prop_visible",
-     "id": "opening_boot",
-     "visible": true
-    },
-    {
-     "do": "reach",
-     "id": "k",
-     "hand": "front",
-     "to": [
-      20.0,
-      60.0
-     ],
-     "time": 0.0,
-     "wait": true,
-     "angle": 0.0,
-     "space": "prop",
-     "prop": "opening_boot"
-    },
-    {
-     "do": "prop_hold",
-     "id": "opening_boot",
-     "actor": "k",
-     "hand": "front",
-     "point": [
-      20.0,
-      60.0
-     ],
-     "follow_rotation": false
-    },
-    {
-     "do": "prop_move",
-     "id": "rin_notebook",
-     "to": [
-      225.6,
-      221.04
-     ],
-     "time": 0
-    },
-    {
-     "do": "reach",
-     "id": "rin",
-     "hand": "back",
-     "to": [
-      60.0,
-      64.0
-     ],
-     "time": 0,
-     "wait": true,
-     "angle": 0.0,
-     "space": "prop",
-     "prop": "rin_notebook",
-     "grip": true
-    },
-    {
-     "do": "prop_hold",
-     "id": "rin_notebook",
-     "actor": "rin",
-     "hand": "back",
-     "point": [
-      60.0,
-      64.0
-     ],
-     "follow_rotation": false
-    },
-    {
-     "do": "prop",
-     "id": "rin_notebook",
-     "state": "open"
-    },
-    {
-     "do": "prop_visible",
-     "id": "rin_notebook",
-     "visible": true
-    },
-    {
-     "do": "fade",
-     "to": 0.0,
-     "time": 0.2
-    },
-    {
-     "do": "say",
-     "speaker": "rin",
-     "text": "那裡下午有太陽，你衣服才會乾。",
-     "ja": "あそこなら午後に日が入る。洗濯物も乾くだろ。",
-     "en": "It gets sun in the afternoon there, so your clothes would actually dry.",
-     "mood": "relaxed"
-    },
-    {
-     "do": "reach",
-     "id": "k",
-     "hand": "back",
-     "to": [
-      211.0,
-      221.5
-     ],
-     "time": 0.24,
-     "wait": true,
-     "angle": 0.0
-    },
-    {
-     "do": "say",
-     "speaker": "old_k",
-     "text": "我在這裡住得很好啊，衣服多晾幾天就乾了。",
-     "ja": "わしはここで十分だ。洗濯物は何日か余分に干しときゃ乾く。",
-     "en": "I'm fine right here. Hang the clothes a few more days and they dry.",
-     "mood": "relaxed"
-    },
-    {
-     "do": "reach",
-     "id": "k",
-     "hand": "back",
-     "to": [
-      209.5,
-      220.0
-     ],
-     "time": 0.24,
-     "wait": true,
-     "angle": 0.0
-    },
-    {
-     "do": "reach",
-     "id": "k",
-     "hand": "back",
-     "to": [
-      211.0,
-      221.5
-     ],
-     "time": 0.24,
-     "wait": true,
-     "angle": 0.0
-    },
-    {
-     "do": "say",
-     "speaker": "rin",
-     "text": "你有多久沒曬到太陽了？……那一成我會照樣給你，你不要把我的保單停掉。",
-     "ja": "最後に日に当たったの、いつだよ？　……一割はちゃんと渡すから、保険は切るなよ。",
-     "en": "When's the last time you saw the sun? ...You'll get your ten percent. Just don't let my policy lapse.",
-     "mood": "relaxed"
-    },
-    {
-     "do": "wait",
-     "time": 1.1
     },
     {
      "do": "reach",
@@ -12510,9 +13924,9 @@
     {
      "do": "say",
      "speaker": "old_k",
-     "text": "保單不會停啦。妳站起來滑一下，我看有沒有亮。",
-     "ja": "保険は止めんよ。立って一回滑ってみな。光るか見てやる。",
-     "en": "I won't stop the policy. Get up and give it a slide, so I can see if it lights.",
+     "text": "妳站起來滑一下，我看有沒有亮。",
+     "ja": "立って一回滑ってみな。光るか見てやる。",
+     "en": "Get up and give it a slide, so I can see if it lights.",
      "mood": "relaxed"
     },
     {

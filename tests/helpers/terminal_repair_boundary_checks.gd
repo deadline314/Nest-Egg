@@ -27,11 +27,11 @@ static func run(s: TestSuite, directory: String) -> void:
 	var original := FileAccess.get_file_as_bytes(main._run_store.path)
 	GameState.world_flags[&"ledger_disk_obtained"] = true # Unrelated malformed owner only.
 	s.check(Story.play(FOOD, false), "actual nonNPC food reader starts from its loaded authored scene")
-	var requests: Array = Story._passive_requests.get(FOOD, [])
-	s.check(not requests.is_empty(), "real passive reader owns the terminal request")
-	if not requests.is_empty():
+	var request := Story.current_presentation_request()
+	s.check(request != 0, "the real staged dinner owns the terminal request")
+	if request != 0:
 		gate._id = FOOD
-		gate._request = int(requests[0])
+		gate._request = request
 		var invalid_live := var_to_bytes([GameState._install_source(), Story._install_source(), StoryItems.snapshot(), Progression.snapshot()])
 		var refused: Dictionary = gate._prepare_and_commit(Story._scenes[String(FOOD)])
 		s.check(not refused.get("committed", false) and refused.has("error"), "nonNPC terminal refuses unrelated whole-run item repair")

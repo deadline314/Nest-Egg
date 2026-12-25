@@ -119,6 +119,7 @@ show_chapter_card = false
 environment = ExtResource("16_ch1_pawnshop")
 layout_path = "res://data/levels/ch1_pawnshop_map.json"
 lighting_zones = Array[ExtResource("14_lighting_zone")]([SubResource("Resource_5")])
+home_meals = Dictionary[StringName, bool]({&"ch1_dinner_done": true})
 intro_scene = &"ch1_c14_home"
 story_triggers = PackedStringArray("ch1_b_dinner")
 complete_after_intro = true

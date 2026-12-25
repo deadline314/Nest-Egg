@@ -70,3 +70,10 @@ def bowl(height, spread):
 if __name__ == "__main__":
     for name, args in dict(full=(17, 47), half=(6, 44), low=(0.5, 32), empty=(0, 0)).items():
         bowl(*args).save(OUT / f"rice_bowl_{name}.png")
+    bite, d = layer(); rng = np.random.default_rng(3)      # 筷子尖上的一口飯
+    for x, y, r in ((50, 41, 5.5), (56, 39, 6), (62, 41.5, 5)):
+        d.ellipse([(x - r) * S, (y - r * .75) * S, (x + r) * S, (y + r * .75) * S], fill=(206, 200, 186, 255), outline=INK, width=S)
+    for _ in range(26):
+        x, y, tone = rng.uniform(47, 65), rng.uniform(37, 44), int(rng.integers(-30, 26))
+        d.line(xy([(x - 1.4, y), (x + 1.4, y + rng.uniform(-.8, .8))]), fill=(214 + tone, 208 + tone, 194 + tone, 255), width=round(1.4 * S))
+    bite.crop((42 * S, 31 * S, 70 * S, 49 * S)).resize((28, 18), Image.LANCZOS).save(OUT / "rice_bite.png")

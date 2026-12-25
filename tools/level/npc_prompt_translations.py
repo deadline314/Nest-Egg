@@ -78,6 +78,7 @@ TRANSLATIONS = {
     "看傘桶": ("Look at the umbrella stand", "傘立てを見る"),
     "看值班表": ("Read the duty roster", "当番表を読む"),
     "看公告屏": ("Read the notice screen", "お知らせの画面を読む"),
+    "坐下來吃飯": ("Sit down and eat", "座ってごはんを食べる"),
     "看桌上的飯菜": ("Look at the food on the table", "机のごはんを見る"),
     "看看守門人": ("See how the Gatekeeper is", "門番の様子を見る"),
     "看看工作檯的收音機": ("Look at the radio on the workbench", "作業台のラジオを見る"),

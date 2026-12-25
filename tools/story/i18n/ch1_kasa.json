@@ -2463,9 +2463,13 @@
   "ja": "さっき屋根で跳んでる途中に電池が切れた。",
   "en": "The battery died in the middle of a jump, up on the roof."
  },
- "保單不會停啦。妳站起來滑一下，我看有沒有亮。": {
-  "ja": "保険は止めんよ。立って一回滑ってみな。光るか見てやる。",
-  "en": "I won't stop the policy. Get up and give it a slide, so I can see if it lights."
+ "保單不會停啦。": {
+  "ja": "保険は止めんよ。",
+  "en": "I won't stop the policy."
+ },
+ "妳站起來滑一下，我看有沒有亮。": {
+  "ja": "立って一回滑ってみな。光るか見てやる。",
+  "en": "Get up and give it a slide, so I can see if it lights."
  },
  "後面剛收了一批靶，妳有空再幫我試一下。": {
   "ja": "裏に的をまとめて仕入れた。暇なときに試してくれ。",

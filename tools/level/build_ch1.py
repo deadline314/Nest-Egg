@@ -1899,7 +1899,8 @@ STORY = {
     'street': dict(durable=True, cleared={'arena_street_blockade': 'ch1_street_route_open'}),
     'warehouse': dict(durable=True, channels={'watchdog_gate': 'ch1_c11_watchdog'},
                       done={'watchdog_gate': 'watchdog_defeated', 'flood_c': 'ch1_flood_gate_open'}),
-    'pawnshop_dawn': dict(intro='ch1_c14_home'),
+    'pawnshop': dict(home_meals={'ch1_dinner_done': True}),   # 吃完晚飯，桌上那份就收掉（NE-683）
+    'pawnshop_dawn': dict(intro='ch1_c14_home', home_meals={'ch1_dinner_done': True}),
 }
 
 
@@ -2018,6 +2019,8 @@ def write_level(area, theme_key=None, level_id=None, map_name=None, persist=True
     if story.get('health_rewards'):
         rewards = ', '.join(f'&{json.dumps(key)}: {amount}' for key, amount in story['health_rewards'].items())
         res.append('story_health_rewards = Dictionary[StringName, int]({' + rewards + '})')
+    if story.get('home_meals'):
+        res.append('home_meals = Dictionary[StringName, bool]({' + ', '.join(f'&"{flag}": {str(clears).lower()}' for flag, clears in story['home_meals'].items()) + '})')
     if story.get('durable', False):
         res.append('durable_channel_results = true')
     if story.get('intro'):

@@ -18,6 +18,7 @@ from ch1_closure import (Option, ProductionSource, Quest, QuestStep, all_of, any
 from build_ch1_story import actor as stage_actor, stage as stage_scene  # noqa: E402
 from chapter_compiler import route_back_to_choices  # noqa: E402
 import ch2_collector_round  # noqa: E402
+import dinner_staging  # noqa: E402
 import ch2_yong_hints  # noqa: E402
 import towel_staging  # noqa: E402
 import guest_ticket_staging  # noqa: E402
@@ -200,6 +201,9 @@ def _morning(source: ProductionSource):
         ("rin", "飯先留著，我等一下回來吃。")),
         when=negate(settled), completion=(transaction("ch1.commission.settled"), set_flag("ch2_morning_settled")),
         next_scene="ch2_t_s01_reaction")
+    # 她說等一下回來吃：桌上那份之後可以坐下來吃（NE-683），吃完生命補滿，一章一次。
+    source.add("ch2_t_home_meal", "S01", steps=dinner_staging.later_meal(dinner_staging.CH2_ALONE), mode="animated",
+        when=all_of(settled, negate(flag("ch2_home_meal_eaten"))), completion=(set_flag("ch2_home_meal_eaten"),))
     # 選擇反應：依第一章宵夜的實際結果挑一版。
     source.add("ch2_t_s01_reaction", "S01", (("old_k", "妳昨天在外面吃過麵了喔？那粥也要喝一點。"), ("rin", "你怎麼知道？")),
                when=all_of(stayed), mode="animated")
@@ -1097,6 +1101,7 @@ def _booth_return_frames(source: ProductionSource):
 DISPATCH = {
     "old_k": ["ch2_t_s01_settle", "ch2_t_s01_revisit"],
     "s01_reaction": ["ch2_t_s01_reaction", "ch2_t_s01_reaction_left"],
+    "home_meal": ["ch2_t_home_meal"],
     "radio": ["ch2_t_s02_intro", "ch2_t_s02_relisten", "ch2_t_s02_revisit"],
     "egret": ["ch2_t_s03_tea", "ch2_t_s22_tea", "ch2_t_egret_hub", "ch2_t_s22_revisit"],
     "sunday": ["ch2_t_s04_asked", "ch2_t_s04_new"],

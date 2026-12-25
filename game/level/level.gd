@@ -439,6 +439,7 @@ func _build_entry() -> void:
 	NamedWatch.attach(self)
 	RecorderLoop.attach(self)
 	OpeningErrand.attach(self)
+	HomeMeal.attach(self)
 	StreetAct.attach(self, _layout, _entities)
 	await _entry_checkpoint()
 

@@ -16,14 +16,27 @@
   },
   {
    "kind": "sprite",
-   "path": "res://art/environment/stages/ch1_dawn_kitchen.webp",
+   "path": "res://art/environment/stages/ch1_night_kitchen.webp",
    "pos": [
     -136.0,
     -148.0
    ],
    "scale": 0.5833,
    "filter": "linear",
-   "source_width": 1536
+   "source_width": 1536,
+   "modulate": "#6a5d53"
+  },
+  {
+   "kind": "glow",
+   "pos": [
+    248,
+    34
+   ],
+   "radius": 320,
+   "color": "#ffc27a",
+   "intensity": 0.8,
+   "additive": true,
+   "alpha": 0.5
   },
   {
    "kind": "sprite",
@@ -88,7 +101,15 @@
    "filter": "linear",
    "support": "放在地面上，和關卡同一個位置",
    "actor_slot": 2,
-   "level_prop": "pawnshop_kitchen__dining_table"
+   "level_prop": "pawnshop_kitchen__dining_table",
+   "states": {
+    "less": {
+     "path": "res://art/environment/scene_props/pawnshop_kitchen_contacts/table_less.png"
+    },
+    "little": {
+     "path": "res://art/environment/scene_props/pawnshop_kitchen_contacts/table_little.png"
+    }
+   }
   },
   {
    "kind": "sprite",
@@ -206,7 +227,7 @@
   {
    "kind": "window_rain",
    "inside": true,
-   "rain": 0.3,
+   "rain": 0.55,
    "windows": [
     [
      238.98,
@@ -222,35 +243,6 @@
    "path": "res://art/environment/scene_props/pawnshop_kitchen_contacts/rice_bowl_full.png",
    "pos": [
     228.0,
-    244.95
-   ],
-   "pivot": [
-    56,
-    80
-   ],
-   "scale": 0.1191,
-   "source_width": 112,
-   "filter": "linear",
-   "support": "放在餐桌上",
-   "actor_slot": 2,
-   "states": {
-    "half": {
-     "path": "res://art/environment/scene_props/pawnshop_kitchen_contacts/rice_bowl_half.png"
-    },
-    "low": {
-     "path": "res://art/environment/scene_props/pawnshop_kitchen_contacts/rice_bowl_low.png"
-    },
-    "empty": {
-     "path": "res://art/environment/scene_props/pawnshop_kitchen_contacts/rice_bowl_empty.png"
-    }
-   }
-  },
-  {
-   "kind": "sprite",
-   "id": "k_bowl",
-   "path": "res://art/environment/scene_props/pawnshop_kitchen_contacts/rice_bowl_full.png",
-   "pos": [
-    283.0,
     244.95
    ],
    "pivot": [
@@ -301,6 +293,58 @@
   },
   {
    "kind": "sprite",
+   "id": "rin_bite",
+   "path": "res://art/environment/scene_props/pawnshop_kitchen_contacts/rice_bite.png",
+   "pos": [
+    0,
+    0
+   ],
+   "pivot": [
+    14,
+    9
+   ],
+   "scale": 0.1191,
+   "source_width": 28,
+   "filter": "linear",
+   "parent_prop": "meal_chopsticks",
+   "anchor": [
+    1110,
+    503
+   ],
+   "visible": false,
+   "actor_slot": 2
+  },
+  {
+   "kind": "sprite",
+   "id": "k_bowl",
+   "path": "res://art/environment/scene_props/pawnshop_kitchen_contacts/rice_bowl_full.png",
+   "pos": [
+    283.0,
+    244.95
+   ],
+   "pivot": [
+    56,
+    80
+   ],
+   "scale": 0.1191,
+   "source_width": 112,
+   "filter": "linear",
+   "support": "放在餐桌上",
+   "actor_slot": 2,
+   "states": {
+    "half": {
+     "path": "res://art/environment/scene_props/pawnshop_kitchen_contacts/rice_bowl_half.png"
+    },
+    "low": {
+     "path": "res://art/environment/scene_props/pawnshop_kitchen_contacts/rice_bowl_low.png"
+    },
+    "empty": {
+     "path": "res://art/environment/scene_props/pawnshop_kitchen_contacts/rice_bowl_empty.png"
+    }
+   }
+  },
+  {
+   "kind": "sprite",
    "id": "k_chopsticks",
    "path": "res://art/environment/scene_props/dawn_noodle_stall_contacts/utensil_atlas.png",
    "support": "擱在飯碗的碗緣上",
@@ -323,6 +367,68 @@
    "filter": "linear",
    "angle": 0.12,
    "actor_slot": 2
+  },
+  {
+   "kind": "sprite",
+   "id": "k_bite",
+   "path": "res://art/environment/scene_props/pawnshop_kitchen_contacts/rice_bite.png",
+   "pos": [
+    0,
+    0
+   ],
+   "pivot": [
+    14,
+    9
+   ],
+   "scale": 0.1191,
+   "source_width": 28,
+   "filter": "linear",
+   "parent_prop": "k_chopsticks",
+   "anchor": [
+    1110,
+    503
+   ],
+   "visible": false,
+   "actor_slot": 2
+  },
+  {
+   "kind": "sprite",
+   "id": "rin_notebook",
+   "path": "res://art/environment/scene_props/rin_notebook/rin_notebook__closed.png",
+   "pos": [
+    0,
+    0
+   ],
+   "scale": 0.14,
+   "source_width": 120,
+   "filter": "linear",
+   "visible": false,
+   "depth": "front",
+   "states": {
+    "open": {
+     "path": "res://art/environment/scene_props/rin_notebook/rin_notebook__open.png"
+    }
+   },
+   "support": "凜手上"
+  },
+  {
+   "kind": "sprite",
+   "id": "rin_pen",
+   "path": "res://art/environment/scene_props/rin_notebook/rin_notebook__pen.png",
+   "pos": [
+    0,
+    0
+   ],
+   "pivot": [
+    28,
+    6
+   ],
+   "scale": 0.11,
+   "source_width": 72,
+   "filter": "linear",
+   "visible": false,
+   "depth": "front",
+   "support": "夾在本子裡，寫的時候拿在凜手上"
   }
  ],
  "furniture": [

@@ -58,6 +58,7 @@ GLYPHS.update(roof.GLYPHS)
 # 環境敘事（ST-63）：四個連續的對話區之間，可以看、可以讀、可以不理的東西。
 POINTS.update({
     "counter_note": ("pawnshop", 52, GROUND - 1),   # 櫃台收銀機上
+    "home_meal": ("pawnshop", 91, GROUND - 1),   # 餐桌上留的飯
     "shift_nurse": ("ward_reception", 27, GROUND - 1),
     "lost_box": ("revival_lounge", 50, GROUND - 1),   # 衣帽架旁
     # 清掃工作廊之前的三處提示（NE-609；台詞在 tools/story/ch4_atropos_hints.py）：不擋路，沒看也打得過。
@@ -67,8 +68,8 @@ POINTS.update({
 })
 PEOPLE["shift_nurse"] = ("早班護理員", "shift_nurse", "glance")
 PEOPLE["loading_hand"] = ("搬運工", "loading_hand", "yawn")
-STATIONS.update({"counter_note": "櫃台上的便條", "lost_box": "失物招領箱", "cut_shelf": "只剩一截的貨架", "recount_list": "點貨單"})
-GLYPHS.update({"counter_note": "♦", "shift_nurse": "♪", "lost_box": "♫", "loading_hand": "⚐", "cut_shelf": "⚑", "recount_list": "⚒"})
+STATIONS.update({"counter_note": "櫃台上的便條", "home_meal": "留給妳的飯", "lost_box": "失物招領箱", "cut_shelf": "只剩一截的貨架", "recount_list": "點貨單"})
+GLYPHS.update({"counter_note": "♦", "home_meal": "㊍", "shift_nurse": "♪", "lost_box": "♫", "loading_hand": "⚐", "cut_shelf": "⚑", "recount_list": "⚒"})
 # 兩處秘密空間的收藏文件（要爬上去才拿得到）：字元 -> 文件。
 WARD_LIST = {"⚘": "res://data/story_items/ch4_ward_list.tres"}   # 夾在接線廊的輸送帶上
 SECRET_DOCS = {"♠": "res://data/story_items/doc_ward_handover.tres", "♣": "res://data/story_items/doc_cooling_card.tres"}
@@ -179,6 +180,7 @@ def _configure():
         "staff_switch": "打開內廊的門",
         "ali": "和阿梨說話",
         "counter_note": "看櫃台上的便條",
+        "home_meal": "坐下來吃飯",
         "shift_nurse": "和早班護理員說話",
         "lost_box": "看失物招領箱",
         "loading_hand": "和搬運工說話",
@@ -203,6 +205,7 @@ def _configure():
                               loop=loop, facing=-1, kind=0 if binding in PEOPLE else 1,
                               prompt=f"{{interact}} {prompts[binding]}", talks=[(f"ch4_dispatch_{binding}", 0)])
         kit.RES[glyph] = f"res://data/npcs/{ident}.tres"
+    kit.NPCS["ch4_home_meal"].update(spawn_requires_flag="ch4_pawnshop_homecoming_seen", spawn_unless_flag="ch4_kept_plate_finished")
     kit.NPCS["ch4_lamp_bedside"].update(spawn_requires_flag=roof.MIC_REQUESTED)
     kit.RES["Ƶ"] = "res://data/props/ch4_sweep_sample.tres"
     # 玩法線的機關（字元在每一章同義）。
@@ -235,7 +238,7 @@ def _configure():
     })
     kit.ENEMY_NAMES.update({"b": "切割者", "d": "探照無人機", "Щ": "重裝機槍手", "Ф": "狙擊手", "Ѫ": "鎮暴員", "Ѧ": "擲彈兵"})
     kit.THEMES = THEMES
-    kit.STORY = {"pawnshop": {"intro": "ch4_t_note_open"}}   # CH4-1 留言條（ST-70）
+    kit.STORY = {"pawnshop": {"intro": "ch4_t_note_open", "home_meals": {"ch4_kept_plate_finished": True}}}   # CH4-1 留言條（ST-70）
     kit.placement_id = lambda ident: "ch1_pawnshop" if ident == "pawnshop" else f"ch4_{ident}"
 
 

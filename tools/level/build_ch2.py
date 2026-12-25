@@ -32,7 +32,7 @@ NPC_CHARS = {
     'Ⓦ': 'ch2_rent_window', 'Ⓑ': 'ch2_banyan', 'Ⓝ': 'ch2_notice_screen', 'ⓗ': 'ch2_hawker', 'Ⓐ': 'ch2_ali_home',
     'ⓛ': 'ch2_collection_book', 'ⓧ': 'ch2_guard', 'ⓙ': 'ch2_sc1_lever', 'ⓓ': 'ch2_drying_desk', 'ⓘ': 'ch2_isolation_diagram',
     'ⓨ': 'ch2_ledger_door', 'ⓜ': 'ch2_ledger_cabinet', 'ⓟ': 'ch2_xiaowei', 'ⓣ': 'ch2_terminal', 'ⓢ': 'ch2_ali_lounge',
-    'ⓠ': 'ch2_guest_entry',
+    'ⓠ': 'ch2_guest_entry', '㊍': 'ch2_home_meal',
     'Ⓔ': 'ch2_egret_booth',
     '⚐': 'ch2_ledger_guard', '⚑': 'ch2_ledger_guard_b', '⚒': 'ch2_notched_desk',
 }
@@ -43,6 +43,8 @@ PAID_NOT_CLOSED = ('ch2_t_s06_invite', 0, 0, {'requires_flag': 'ch2_evidence_rec
 NPCS = {
     'ch2_old_k': dict(name='老K', speaker='old_k', rig='old_k', rig_before_flag='ch2_brief_done', rig_before='old_k/wet', loop='wipe_hands', facing=1, prompt='{interact} 和老K說話',
                       talks=[('ch2_dispatch_old_k', 0)]),
+    'ch2_home_meal': dict(name='留給妳的飯', speaker='label', kind=O, prompt='{interact} 坐下來吃飯', talks=[('ch2_dispatch_home_meal', 0)],
+                          spawn_requires_flag='ch2_morning_settled', spawn_unless_flag='ch2_home_meal_eaten'),
     'ch2_radio': dict(name='工作檯的收音機', speaker='label', kind=O, prompt='{interact} 看看工作檯的收音機', talks=[('ch2_dispatch_radio', 0)]),
     'ch2_egret': dict(name='鷺', speaker='egret', rig='egret', loop='yawn', facing=-1, prompt='{interact} 和鷺說話',
                       talks=[('ch2_dispatch_egret', 0)]),
@@ -161,7 +163,7 @@ THEMES = {
 
 # 劇情接點：進場劇情與機關頻道。
 STORY = {
-    'pawnshop': dict(intro='ch2_s01_morning'),
+    'pawnshop': dict(intro='ch2_s01_morning', home_meals={'ch2_home_meal_eaten': True}),
     'ali_home': dict(health_rewards={'ch2.sq1_soup': 2}),
     # 阿勇頭目戰（NE-265）制伏時啟動這個頻道，關卡寫入制伏旗標；帳櫃與小薇的劇情讀這個旗標。
     'ledger_office': dict(durable=True, done={'ch2_yong_down': 'ch2_yong_subdued', 'ch2_yong_isolation': 'yong_link_isolated'},
@@ -211,6 +213,7 @@ def build_pawnshop():
     a.prop('pawnshop_front__wet_footprints', 32, dy=0.9, react='morning_wet_floor')   # 老K從後院繞回來踩的，鐵門前面沒有另一排（ST-97）
     a.prop('radio_workbench__radio_open_bench', 59)
     a.stand(74, 'F')
+    a.stand(91, '㊍')
     a.stand(108, 'S')
     a.features = {'landmark': '櫃台與工作檯（x=50～61）：早上的結算與收音機都在這裡'}
     return a

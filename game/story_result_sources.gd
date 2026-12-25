@@ -13,7 +13,7 @@ const BOUNDARIES := {
   "ch1_b_dinner_food": {
     "policy": "main_terminal_results_v1",
     "then": "",
-    "mode": "bubbles",
+    "mode": "animated",
     "when": {},
     "operations": [
       {

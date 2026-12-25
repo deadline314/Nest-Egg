@@ -1,14 +1,15 @@
-[gd_resource type="Resource" script_class="LevelData" load_steps=14 format=3]
+[gd_resource type="Resource" script_class="LevelData" load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/level_data.gd" id="1_level_data"]
 [ext_resource type="Resource" path="res://data/shops/ch1_pawn.tres" id="2_ch1_pawn"]
 [ext_resource type="Script" path="res://data/scripts/portal_data.gd" id="3_portal_data"]
 [ext_resource type="Resource" path="res://data/npcs/ch4_old_k.tres" id="4_ch4_old_k"]
 [ext_resource type="Resource" path="res://data/npcs/ch4_counter_note.tres" id="5_ch4_counter_note"]
-[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="6_lighting_zone"]
-[ext_resource type="Resource" path="res://data/lighting/rooftop.tres" id="7_rooftop"]
-[ext_resource type="Resource" path="res://data/lighting/pawnshop_warm.tres" id="8_pawnshop_warm"]
-[ext_resource type="Resource" path="res://data/environment/themes/ch4_pawnshop.tres" id="9_ch4_pawnshop"]
+[ext_resource type="Resource" path="res://data/npcs/ch4_home_meal.tres" id="6_ch4_home_meal"]
+[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="7_lighting_zone"]
+[ext_resource type="Resource" path="res://data/lighting/rooftop.tres" id="8_rooftop"]
+[ext_resource type="Resource" path="res://data/lighting/pawnshop_warm.tres" id="9_pawnshop_warm"]
+[ext_resource type="Resource" path="res://data/environment/themes/ch4_pawnshop.tres" id="10_ch4_pawnshop"]
 
 [sub_resource type="Resource" id="Resource_0"]
 script = ExtResource("3_portal_data")
@@ -38,16 +39,16 @@ height = 44
 style = "hidden"
 
 [sub_resource type="Resource" id="Resource_2"]
-script = ExtResource("6_lighting_zone")
+script = ExtResource("7_lighting_zone")
 start_tile = 0
 blend_tiles = 12
-profile = ExtResource("7_rooftop")
+profile = ExtResource("8_rooftop")
 
 [sub_resource type="Resource" id="Resource_3"]
-script = ExtResource("6_lighting_zone")
+script = ExtResource("7_lighting_zone")
 start_tile = 30
 blend_tiles = 6
-profile = ExtResource("8_pawnshop_warm")
+profile = ExtResource("9_pawnshop_warm")
 
 [resource]
 script = ExtResource("1_level_data")
@@ -61,15 +62,17 @@ legend = Dictionary[String, Resource]({
 "Ⅰ": SubResource("Resource_0"),
 "ⓞ": ExtResource("4_ch4_old_k"),
 "♦": ExtResource("5_ch4_counter_note"),
-"⟹": SubResource("Resource_1")
+"⟹": SubResource("Resource_1"),
+"㊍": ExtResource("6_ch4_home_meal")
 })
 hints = PackedStringArray()
 chapter = &"ch4_hollow"
 persistent_world = true
 show_chapter_card = true
-environment = ExtResource("9_ch4_pawnshop")
+environment = ExtResource("10_ch4_pawnshop")
 layout_path = "res://data/levels/ch4_pawnshop_map.json"
-lighting_zones = Array[ExtResource("6_lighting_zone")]([SubResource("Resource_2"), SubResource("Resource_3")])
+lighting_zones = Array[ExtResource("7_lighting_zone")]([SubResource("Resource_2"), SubResource("Resource_3")])
+home_meals = Dictionary[StringName, bool]({&"ch4_kept_plate_finished": true})
 intro_scene = &"ch4_t_note_open"
 story_triggers = PackedStringArray()
 scenery_reacts = true

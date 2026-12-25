@@ -109,6 +109,7 @@
   "ch4_atropos_retreat_ready": false,
   "ch4_documents_wrapped": false,
   "ch4_visit_signed": false,
+  "ch4_kept_plate_finished": false,
   "ch4_linden_visit_confirmed": false,
   "ch4_desk_demo_read": false,
   "ch4_voice_demo_read": false,
@@ -781,6 +782,565 @@
     "flag": "ch4_visit_signed",
     "equals": true
    }
+  },
+  "ch4_t_home_meal": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "scene",
+     "id": "ch4_pawnshop_meal",
+     "pos": [
+      256,
+      258.9
+     ],
+     "zoom": 1.5,
+     "fade": 0.5
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "speaker": "rin",
+     "pos": [
+      204,
+      292
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "seat_sag": 0.531,
+     "layer": 1,
+     "hands_still": true,
+     "pose": "sit",
+     "pose_reason": "回家吃晚飯，坐在有靠背的餐椅上。",
+     "pose_support": "左邊那張餐椅的椅面，背靠椅背；雙腳落在廚房地板。"
+    },
+    {
+     "do": "wait",
+     "time": 0.3
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      87,
+      72
+     ],
+     "time": 0.4,
+     "angle": 0.0,
+     "wait": false,
+     "space": "prop",
+     "prop": "rin_bowl",
+     "grip": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      310,
+      481
+     ],
+     "time": 0.4,
+     "angle": 0.0,
+     "wait": true,
+     "space": "prop",
+     "prop": "meal_chopsticks",
+     "grip": true
+    },
+    {
+     "do": "prop_hold",
+     "id": "rin_bowl",
+     "actor": "rin",
+     "hand": "back",
+     "point": [
+      87,
+      72
+     ],
+     "follow_rotation": false,
+     "over_hand": true
+    },
+    {
+     "do": "prop_hold",
+     "id": "meal_chopsticks",
+     "actor": "rin",
+     "hand": "front",
+     "point": [
+      310,
+      481
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "prop_move",
+     "id": "meal_chopsticks",
+     "angle": 2.522,
+     "time": 0.4,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0.4,
+     "angle": -0.15,
+     "wait": false,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      13.19,
+      9.81
+     ],
+     "grip": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0.4,
+     "angle": -1.0,
+     "wait": true,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      19.08,
+      -1.84
+     ]
+    },
+    {
+     "do": "prop_visible",
+     "id": "rin_bite",
+     "visible": true
+    },
+    {
+     "do": "prop",
+     "id": "rin_bowl",
+     "state": "half"
+    },
+    {
+     "do": "prop_move",
+     "id": "meal_chopsticks",
+     "angle": 2.842,
+     "time": 0.28,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0.28,
+     "angle": -0.15,
+     "wait": false,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      10.19,
+      4.31
+     ],
+     "grip": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0.28,
+     "angle": -1.0,
+     "wait": true,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      11.24,
+      -3.48
+     ]
+    },
+    {
+     "do": "wait",
+     "time": 0.12
+    },
+    {
+     "do": "prop_visible",
+     "id": "rin_bite",
+     "visible": false
+    },
+    {
+     "do": "wait",
+     "time": 0.1
+    },
+    {
+     "do": "prop_move",
+     "id": "meal_chopsticks",
+     "angle": 2.522,
+     "time": 0.28,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0.28,
+     "angle": -0.15,
+     "wait": false,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      13.19,
+      9.81
+     ],
+     "grip": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0.28,
+     "angle": -1.0,
+     "wait": true,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      19.08,
+      -1.84
+     ]
+    },
+    {
+     "do": "prop_visible",
+     "id": "rin_bite",
+     "visible": true
+    },
+    {
+     "do": "prop",
+     "id": "rin_bowl",
+     "state": "low"
+    },
+    {
+     "do": "prop_move",
+     "id": "meal_chopsticks",
+     "angle": 2.842,
+     "time": 0.28,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0.28,
+     "angle": -0.15,
+     "wait": false,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      10.19,
+      4.31
+     ],
+     "grip": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0.28,
+     "angle": -1.0,
+     "wait": true,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      11.24,
+      -3.48
+     ]
+    },
+    {
+     "do": "wait",
+     "time": 0.12
+    },
+    {
+     "do": "prop_visible",
+     "id": "rin_bite",
+     "visible": false
+    },
+    {
+     "do": "wait",
+     "time": 0.1
+    },
+    {
+     "do": "prop_move",
+     "id": "meal_chopsticks",
+     "angle": 2.522,
+     "time": 0.28,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0.28,
+     "angle": -0.15,
+     "wait": false,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      13.19,
+      9.81
+     ],
+     "grip": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0.28,
+     "angle": -1.0,
+     "wait": true,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      19.08,
+      -1.84
+     ]
+    },
+    {
+     "do": "prop",
+     "id": "dining_table",
+     "state": "less"
+    },
+    {
+     "do": "prop_visible",
+     "id": "rin_bite",
+     "visible": true
+    },
+    {
+     "do": "prop",
+     "id": "rin_bowl",
+     "state": "empty"
+    },
+    {
+     "do": "prop_move",
+     "id": "meal_chopsticks",
+     "angle": 2.842,
+     "time": 0.28,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0.28,
+     "angle": -0.15,
+     "wait": false,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      10.19,
+      4.31
+     ],
+     "grip": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0.28,
+     "angle": -1.0,
+     "wait": true,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      11.24,
+      -3.48
+     ]
+    },
+    {
+     "do": "wait",
+     "time": 0.12
+    },
+    {
+     "do": "prop_visible",
+     "id": "rin_bite",
+     "visible": false
+    },
+    {
+     "do": "wait",
+     "time": 0.1
+    },
+    {
+     "do": "prop_move",
+     "id": "meal_chopsticks",
+     "angle": 2.522,
+     "time": 0.28,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0.28,
+     "angle": -0.15,
+     "wait": false,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      13.19,
+      9.81
+     ],
+     "grip": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      152,
+      145
+     ],
+     "time": 0.28,
+     "angle": -1.0,
+     "wait": true,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head",
+     "offset": [
+      19.08,
+      -1.84
+     ]
+    },
+    {
+     "do": "prop_move",
+     "id": "meal_chopsticks",
+     "angle": 3.022,
+     "time": 0.4,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      231.69,
+      244.0
+     ],
+     "time": 0.4,
+     "angle": -0.15,
+     "wait": false,
+     "grip": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      236.68,
+      237.78
+     ],
+     "time": 0.4,
+     "angle": -0.3,
+     "wait": true
+    },
+    {
+     "do": "prop_release",
+     "id": "rin_bowl"
+    },
+    {
+     "do": "prop_release",
+     "id": "meal_chopsticks"
+    },
+    {
+     "do": "wait",
+     "time": 0.3
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 0.5
+    }
+   ],
+   "pose_policy": "supported",
+   "when": {
+    "all": [
+     {
+      "flag": "ch4_pawnshop_homecoming_seen",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch4_kept_plate_finished",
+       "equals": true
+      }
+     }
+    ]
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch4_kept_plate_finished",
+     "value": true
+    }
+   ],
+   "completion_policy": "main_terminal_results_v1"
   },
   "ch4_t_counter_note": {
    "mode": "animated",
@@ -6353,6 +6913,38 @@
     {
      "when": {},
      "target": "ch4_t_reception_sign"
+    }
+   ]
+  },
+  "ch4_dispatch_home_meal": {
+   "mode": "dispatch",
+   "routes": [
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "flag": "ch4_pawnshop_homecoming_seen",
+          "equals": true
+         },
+         {
+          "not": {
+           "flag": "ch4_kept_plate_finished",
+           "equals": true
+          }
+         }
+        ]
+       },
+       {
+        "not": {
+         "flag": "ch4_kept_plate_finished",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch4_t_home_meal"
     }
    ]
   },

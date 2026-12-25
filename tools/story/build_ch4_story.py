@@ -14,6 +14,7 @@ import ch4_atropos_hints  # noqa: E402
 from ch4_office_evidence import add_office_evidence  # noqa: E402
 from ch4_pawnshop_return import STAGE as RETURN_STAGE, add_pawnshop_return  # noqa: E402
 import ch4_counter_note  # noqa: E402
+import dinner_staging  # noqa: E402
 import ch4_ledger_page  # noqa: E402
 import ch4_rail_handoff  # noqa: E402
 import ch4_bedside_tap  # noqa: E402
@@ -95,7 +96,11 @@ def _opening(source, dispatch):
 
 
 def _living(source, dispatch):
-    """ST-63：當舖、病房外櫃檯與復原館之間可以看、可以讀、可以不理的東西。不寫旗標、不給物品。"""
+    """ST-63：當舖、病房外櫃檯與復原館之間可以看、可以讀、可以不理的東西。不寫旗標、不給物品（留飯除外）。"""
+    # 老K說先吃飯，之後桌上那份可以坐下來吃（NE-683）；吃完生命補滿，一章一次。
+    dispatch["home_meal"] = ["ch4_t_home_meal"]
+    source.add("ch4_t_home_meal", "CH4-4", steps=dinner_staging.later_meal(dinner_staging.CH4_ALONE), mode="animated",
+        when=all_of(flag("ch4_pawnshop_homecoming_seen"), negate(flag("ch4_kept_plate_finished"))), completion=(set_flag("ch4_kept_plate_finished"),))
     dispatch["counter_note"] = ["ch4_t_counter_note"]
     note_lines = ("櫃台上壓著一張便條，是老K的字：「今天下雨，帶傘了嗎？」",
                   "同一張紙的下面，又寫了一次同樣的話，字比較歪。")
@@ -416,7 +421,7 @@ def main():
     spec = build_spec()
     write_documents(spec.source, CHAPTER, ROOT / "data/story_items", 400)
     missing = write_chapter(spec, ROOT / f"data/story/{CHAPTER}.json")
-    for stage in (ch4_counter_note.STAGE, RETURN_STAGE, ch4_bedside_tap.STAGE, ch4_rail_handoff.STAGE, ch4_ledger_page.OFFICE, ch4_ledger_page.INSERT):
+    for stage in (ch4_counter_note.STAGE, RETURN_STAGE, dinner_staging.CH4_ALONE, ch4_bedside_tap.STAGE, ch4_rail_handoff.STAGE, ch4_ledger_page.OFFICE, ch4_ledger_page.INSERT):
         write_stage(stage)
     return int(bool(missing))
 

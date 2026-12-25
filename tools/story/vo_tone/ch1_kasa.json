@@ -648,7 +648,7 @@
   "contour": "statement",
   "note": "順口"
  },
- "ch1_b_dinner_03": {
+ "ch1_b_dinner_food_01": {
   "text": "記什麼記，趁熱吃。",
   "emotion": "tease",
   "intensity": 2,
@@ -657,7 +657,7 @@
   "contour": "statement",
   "note": "嫌她算帳，碎念"
  },
- "ch1_b_dinner_04": {
+ "ch1_b_dinner_food_02": {
   "text": "你又放紅蘿蔔。",
   "emotion": "tease",
   "intensity": 1,
@@ -666,7 +666,7 @@
   "contour": "statement",
   "note": "挑出來給他看"
  },
- "ch1_b_dinner_food_01": {
+ "ch1_b_dinner_food_03": {
   "text": "我都已經切那麼小塊了。",
   "emotion": "warm",
   "intensity": 1,
@@ -675,7 +675,7 @@
   "contour": "statement",
   "note": "有點委屈"
  },
- "ch1_b_dinner_food_02": {
+ "ch1_b_dinner_food_04": {
   "text": "還是看得到。",
   "emotion": "tease",
   "intensity": 1,

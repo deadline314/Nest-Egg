@@ -76,11 +76,14 @@
  "ch1_t_lamp_voice_later": {
   "沒事，我們晚點再說。": "troubled"
  },
- "ch1_o_battery": {
+ "ch1_b_dinner_food": {
   "那裡下午有太陽，你衣服才會乾。": "relaxed",
   "我在這裡住得很好啊，衣服多晾幾天就乾了。": "relaxed",
   "你有多久沒曬到太陽了？……那一成我會照樣給你，你不要把我的保單停掉。": "relaxed",
-  "保單不會停啦。妳站起來滑一下，我看有沒有亮。": "relaxed"
+  "保單不會停啦。": "relaxed"
+ },
+ "ch1_o_battery": {
+  "妳站起來滑一下，我看有沒有亮。": "relaxed"
  },
  "ch1_o_counter": {
   "這張收據是誰的？": "troubled",

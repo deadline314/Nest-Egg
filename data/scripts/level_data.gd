@@ -67,6 +67,8 @@ const MAX_CHANNEL_RESULT_FLAGS := 64
 @export var story_triggers: PackedStringArray = PackedStringArray()
 ## 本區域剛成立的劇情交易收據可附帶一次回復。讀檔及已存在的收據不再回復。
 @export var story_health_rewards: Dictionary[StringName, int] = {}
+## 在這一區吃完一頓飯的旗標（HomeMeal）：剛成立時生命補滿；true＝桌上留的那一份跟著收掉。
+@export var home_meals: Dictionary[StringName, bool] = {}
 ## 玩家確認才開始的電影入口，與 & 強制事件分開宣告，不改既有觸發語義。
 @export var cinematic_entries: Array[CinematicEntryData] = []
 @export_group("Area")

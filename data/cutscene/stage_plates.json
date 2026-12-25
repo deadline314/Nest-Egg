@@ -177,6 +177,34 @@
     "pawnshop_kitchen__lunch_left_for_today": "每一場用自己的碗演留飯，桌上不再放托盤"
    }
   },
+  "ch1_night_kitchen": {
+   "level": "ch1_pawnshop",
+   "rect": [
+    1272,
+    100,
+    448,
+    252
+   ],
+   "path": "res://art/environment/stages/ch1_night_kitchen.webp",
+   "source": "e7fb9ede8ef6751a",
+   "acted": {
+    "pawnshop_kitchen__lunch_left_for_today": "每一場用自己的碗演留飯，桌上不再放托盤"
+   }
+  },
+  "ch2_kitchen": {
+   "level": "ch2_pawnshop",
+   "rect": [
+    1272,
+    100,
+    448,
+    252
+   ],
+   "path": "res://art/environment/stages/ch2_kitchen.webp",
+   "source": "a1cd622757c64869",
+   "acted": {
+    "pawnshop_kitchen__lunch_left_for_today": "每一場用自己的碗演留飯，桌上不再放托盤"
+   }
+  },
   "ch3_kitchen": {
    "level": "ch3_pawnshop",
    "rect": [

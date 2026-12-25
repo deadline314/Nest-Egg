@@ -105,6 +105,44 @@
     294
    ]
   },
+  "ch1_pawnshop_dinner": {
+   "ambient": "#b39d89",
+   "source": {
+    "pos": [
+     248,
+     20
+    ],
+    "color": "#ffcf94",
+    "what": "餐桌正上方的紙罩吊燈"
+   },
+   "lights": [
+    {
+     "pos": [
+      248,
+      120
+     ],
+     "color": "#ffcf94",
+     "radius": 300,
+     "energy": 0.5,
+     "role": "key"
+    },
+    {
+     "pos": [
+      472,
+      150
+     ],
+     "color": "#ff9a6a",
+     "radius": 150,
+     "energy": 0.2,
+     "role": "practical"
+    }
+   ],
+   "note": "第一章晚飯（NE-683）：只開餐桌上方那盞紙罩吊燈，桌面和兩個人亮，光走到牆角就暗下來；右邊是爐子的火。桌椅、碗筷也受這盞光。",
+   "floor_range": [
+    290,
+    294
+   ]
+  },
   "ch1_revival_lounge": {
    "ambient": "#9c6a76",
    "source": {
@@ -1789,6 +1827,82 @@
    "floor_range": [
     317.5,
     322.5
+   ]
+  },
+  "ch2_pawnshop_meal": {
+   "ambient": "#a6ad9c",
+   "source": {
+    "pos": [
+     248,
+     20
+    ],
+    "color": "#e6f0cf",
+    "what": "餐桌正上方的紙罩吊燈"
+   },
+   "lights": [
+    {
+     "pos": [
+      248,
+      20
+     ],
+     "color": "#e6f0cf",
+     "radius": 420,
+     "energy": 0.5,
+     "role": "key"
+    },
+    {
+     "pos": [
+      472,
+      20
+     ],
+     "color": "#ffb08a",
+     "radius": 240,
+     "energy": 0.3,
+     "role": "practical"
+    }
+   ],
+   "note": "第二章留的飯（NE-683）：白天的廚房，只有凜一個人。",
+   "floor_range": [
+    290,
+    294
+   ]
+  },
+  "ch4_pawnshop_meal": {
+   "ambient": "#aaaf8e",
+   "source": {
+    "pos": [
+     247,
+     20
+    ],
+    "color": "#eef0b4",
+    "what": "餐桌正上方的紙罩吊燈"
+   },
+   "lights": [
+    {
+     "pos": [
+      247,
+      20
+     ],
+     "color": "#eef0b4",
+     "radius": 420,
+     "energy": 0.5,
+     "role": "key"
+    },
+    {
+     "pos": [
+      471,
+      20
+     ],
+     "color": "#eef0b4",
+     "radius": 260,
+     "energy": 0.3,
+     "role": "practical"
+    }
+   ],
+   "note": "第四章留的飯（NE-683）：和回家那場同一個廚房，只有凜一個人。",
+   "floor_range": [
+    290,
+    294
    ]
   }
  }
