@@ -2243,7 +2243,7 @@ def build_street():
     area.platform(77, 85, 24)
     area.put(81, 31, '⛒')
     area.trigger(77, 'ch1_o_blocked', row=31)
-    area.put(26, 51, 'Ⓕ')   # 車尾留給搬菜的工人（NE-681）
+    area.put(36, 51, 'Ⓕ')   # 巷口右邊、食堂門旁：左邊停菜車、車尾搬菜（NE-681）
     area.put(32, 51, 'Ⓦ')
     # 一棟一棟排好的樓（BG-114，規則見 design/22-living-scenes/VISUAL_CLUTTER.md）：原本三套牆的零件與顏色，一棟一種窗、一種窗距、一種窗光；
     # 亮窗集中成一組，棟與棟之間是一段矮牆，上面露出天際線。模組編號見 assets_src/pipeline/facades.json 的 street_*。

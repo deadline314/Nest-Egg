@@ -300,8 +300,9 @@ func _physics_process(_delta: float) -> void:
 ## 主角離最近的演員多遠；沒有人出現的就算到起演範圍的中間。
 func _distance() -> float:
 	var nearest := INF if not _cast.is_empty() else absf(_player.global_position.x - (_at(float(_spec["zone"][0])).x + _at(float(_spec["zone"][1])).x) * 0.5)
-	for npc: NpcActor in _cast.values():
-		nearest = minf(nearest, absf(npc.global_position.x - _player.global_position.x))
+	for npc: Variant in _cast.values():   # 打鬥中可能有人被收走
+		if is_instance_valid(npc):
+			nearest = minf(nearest, absf((npc as NpcActor).global_position.x - _player.global_position.x))
 	return nearest
 
 

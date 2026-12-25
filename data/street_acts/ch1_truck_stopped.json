@@ -11,14 +11,14 @@
  "props": {
   "truck": {
    "texture": "res://art/props/veg_truck/truck.png",
-   "scale": 0.19166666666666668,
+   "scale": 0.16292,
    "grip": [
     0,
     325
    ],
    "at": [
     82.9,
-    0
+    0.0
    ],
    "layer": 0,
    "color": "#d8dee6"
@@ -26,42 +26,42 @@
   "inner": {
    "texture": "res://art/props/veg_truck/cabbage.png",
    "scale": [
-    -0.108,
-    0.108
+    -0.0918,
+    0.0918
    ],
    "grip": [
     70,
     125
    ],
    "at": [
-    88.577,
-    20
+    87.725,
+    17.0
    ],
    "layer": 2,
    "color": "#c0c4c4"
   },
   "side": {
    "texture": "res://art/props/veg_truck/truck_side.png",
-   "scale": 0.19166666666666668,
+   "scale": 0.16292,
    "grip": [
     0,
     325
    ],
    "at": [
     82.9,
-    0
+    0.0
    ],
    "layer": 5,
    "color": "#d8dee6"
   },
   "lamp": {
    "glow": [
-    8,
-    9
+    6.8,
+    7.6
    ],
    "at": [
-    83.25,
-    21.5
+    83.198,
+    18.27
    ],
    "color": "#ffe2b0b0",
    "lit": true,
@@ -73,8 +73,8 @@
     24
    ],
    "at": [
-    82.0,
-    20
+    82.135,
+    17.0
    ],
    "color": "#ffd9a02c",
    "lit": true,
@@ -83,16 +83,16 @@
   "more": {
    "texture": "res://art/props/veg_truck/cabbage.png",
    "scale": [
-    -0.108,
-    0.108
+    -0.0918,
+    0.0918
    ],
    "grip": [
     70,
     125
    ],
    "at": [
-    86.6,
-    20
+    86.045,
+    17.0
    ],
    "layer": 2,
    "color": "#c0c4c4"
@@ -101,8 +101,8 @@
  "hum": {
   "id": "cart_engine",
   "at": [
-   85,
-   12
+   84.5,
+   10
   ],
   "reach": 34
  },

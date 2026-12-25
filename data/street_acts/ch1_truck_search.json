@@ -10,27 +10,27 @@
  "cast": {
   "searcher": {
    "npc": "res://data/npcs/ch1_truck_searcher.tres",
-   "col": 90.865
+   "col": 89.81
   },
   "tally": {
    "npc": "res://data/npcs/ch1_truck_tally.tres",
-   "col": 88.2
+   "col": 87.4
   }
  },
  "props": {
   "radish": {
    "texture": "res://art/props/veg_truck/radish.png",
    "scale": [
-    -0.108,
-    0.108
+    -0.0918,
+    0.0918
    ],
    "grip": [
     70,
     109
    ],
    "at": [
-    89.952,
-    20
+    88.894,
+    17.0
    ],
    "layer": 2,
    "color": "#c0c4c4"
@@ -72,7 +72,7 @@
    "hand": "front",
    "at": [
     14,
-    30
+    26
    ],
    "angle": 0.3,
    "time": 0.35
@@ -83,7 +83,7 @@
    "hand": "back",
    "at": [
     11,
-    30
+    26
    ],
    "angle": 0.3,
    "time": 0.35
@@ -99,7 +99,7 @@
    "hand": "front",
    "offset": [
     0,
-    5
+    9
    ]
   },
   {
@@ -181,7 +181,7 @@
    "do": "put",
    "prop": "radish",
    "at": [
-    92.365,
+    91.31,
     0
    ],
    "layer": 8,
@@ -201,7 +201,7 @@
    "hand": "front",
    "at": [
     17,
-    19
+    17
    ],
    "angle": 0.3,
    "time": 0.16
@@ -216,7 +216,7 @@
    "hand": "front",
    "at": [
     17,
-    14
+    12
    ],
    "angle": 0.3,
    "time": 0.16
@@ -236,7 +236,7 @@
    "hand": "back",
    "at": [
     22,
-    18
+    16
    ],
    "angle": 0.3,
    "time": 0.16
@@ -251,7 +251,7 @@
    "hand": "back",
    "at": [
     22,
-    13
+    11
    ],
    "angle": 0.3,
    "time": 0.16
@@ -266,7 +266,7 @@
    "hand": "front",
    "at": [
     22,
-    20
+    18
    ],
    "angle": 0.3,
    "time": 0.16
@@ -281,7 +281,7 @@
    "hand": "front",
    "at": [
     22,
-    15
+    13
    ],
    "angle": 0.3,
    "time": 0.16
@@ -301,7 +301,7 @@
    "hand": "back",
    "at": [
     16,
-    18
+    16
    ],
    "angle": 0.3,
    "time": 0.16
@@ -316,7 +316,7 @@
    "hand": "back",
    "at": [
     16,
-    13
+    11
    ],
    "angle": 0.3,
    "time": 0.16
@@ -331,7 +331,7 @@
    "hand": "front",
    "at": [
     16,
-    18
+    16
    ],
    "angle": 0.3,
    "time": 0.16
@@ -346,7 +346,7 @@
    "hand": "front",
    "at": [
     16,
-    13
+    11
    ],
    "angle": 0.3,
    "time": 0.16
@@ -366,7 +366,7 @@
    "hand": "back",
    "at": [
     21,
-    20
+    18
    ],
    "angle": 0.3,
    "time": 0.16
@@ -381,7 +381,7 @@
    "hand": "back",
    "at": [
     21,
-    15
+    13
    ],
    "angle": 0.3,
    "time": 0.16
@@ -396,7 +396,7 @@
    "hand": "front",
    "at": [
     17,
-    19
+    17
    ],
    "angle": 0.3,
    "time": 0.16
@@ -411,7 +411,7 @@
    "hand": "front",
    "at": [
     17,
-    14
+    12
    ],
    "angle": 0.3,
    "time": 0.16
@@ -431,7 +431,7 @@
    "hand": "back",
    "at": [
     22,
-    18
+    16
    ],
    "angle": 0.3,
    "time": 0.16
@@ -446,7 +446,7 @@
    "hand": "back",
    "at": [
     22,
-    13
+    11
    ],
    "angle": 0.3,
    "time": 0.16
@@ -461,7 +461,7 @@
    "hand": "front",
    "at": [
     22,
-    20
+    18
    ],
    "angle": 0.3,
    "time": 0.16
@@ -476,7 +476,7 @@
    "hand": "front",
    "at": [
     22,
-    15
+    13
    ],
    "angle": 0.3,
    "time": 0.16
@@ -496,7 +496,7 @@
    "hand": "back",
    "at": [
     16,
-    18
+    16
    ],
    "angle": 0.3,
    "time": 0.16
@@ -511,7 +511,7 @@
    "hand": "back",
    "at": [
     16,
-    13
+    11
    ],
    "angle": 0.3,
    "time": 0.16
@@ -526,7 +526,7 @@
    "hand": "front",
    "at": [
     16,
-    18
+    16
    ],
    "angle": 0.3,
    "time": 0.16
@@ -541,7 +541,7 @@
    "hand": "front",
    "at": [
     16,
-    13
+    11
    ],
    "angle": 0.3,
    "time": 0.16
@@ -561,7 +561,7 @@
    "hand": "back",
    "at": [
     21,
-    20
+    18
    ],
    "angle": 0.3,
    "time": 0.16
@@ -576,7 +576,7 @@
    "hand": "back",
    "at": [
     21,
-    15
+    13
    ],
    "angle": 0.3,
    "time": 0.16
@@ -591,7 +591,7 @@
    "hand": "front",
    "at": [
     20,
-    13
+    11
    ],
    "angle": 0.3,
    "time": 0.25
@@ -602,7 +602,7 @@
    "hand": "back",
    "at": [
     16,
-    14
+    12
    ],
    "angle": 0.3,
    "time": 0.25
