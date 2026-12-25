@@ -288,7 +288,7 @@ func _crowded_segments() -> int:
 
 
 ## 子彈或刀擦過：那一片彈一下、掉幾片鏽。只是回應，不會讓它提早塌。
-func grazed(at: Vector2, _along: Vector2) -> void:
+func grazed(at: Vector2, _along: Vector2, _blade := false) -> void:
 	var index := segment_at(at.x)
 	if index < 0 or not is_solid(index):
 		return

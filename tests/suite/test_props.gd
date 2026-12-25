@@ -703,6 +703,8 @@ func _test_steam_valve() -> void:
 	check(valve.state == SteamValve.State.COOLING and not valve._screen.is_blocking() and is_zero_approx(valve.screen_opacity()),
 			"the steam clears after its time and the valve cools down")
 	check(not valve.vent(), "a cooling valve cannot be opened")
+	valve.hurtbox.receive(DamageInfo.create(1, Combat.Team.PLAYER, &"test_player_shot"))
+	check(valve._look.is_processing() or Settings.get_reduce_ui_motion(), "but a hit still shakes it")
 	await runner.get_tree().create_timer(valve_data.cooldown_seconds + 0.2).timeout
 	check(valve.is_ready_to_vent() and not valve.is_processing(), "after cooling the valve is ready again and idle")
 	await end_level(level)

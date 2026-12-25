@@ -100,7 +100,7 @@ func _on_hit(info: DamageInfo) -> void:
 
 
 ## 被子彈或刀打到：整台跳一下再落回原地。
-func grazed(_at: Vector2, along: Vector2) -> void:
+func grazed(_at: Vector2, along: Vector2, _blade := false) -> void:
 	if Settings.get_reduce_ui_motion():
 		return
 	_hop = 1.0

@@ -45,6 +45,9 @@ const T_ARRIVE := 0.62
 const STAND_DISTANCE := 18.0
 ## 話筒掛回去之後晃多久（秒）。
 const SWING_TIME := 0.9
+## 被打到時燈暗多久（秒）；離話筒這麼近算打到話機（世界像素）。
+const JOLT_SECONDS := 0.22
+const PHONE_NEAR := 11.0
 ## 登記完成的演出長度（秒）：第一次撥、再撥一次（更短）。
 const CONFIRM_FIRST := 1.3
 const CONFIRM_AGAIN := 0.6
@@ -90,6 +93,9 @@ var _panel: PhoneLinePanel
 var _handset_out := false
 var _swing := 0.0
 var _handset: Sprite2D
+var _booth_art: Sprite2D
+## 亭子剛被打到：燈暗一下（剩幾秒）。
+var _jolt := 0.0
 var _lit: Sprite2D
 ## 重生演出：剩餘秒數與是否已播過來電鈴聲。
 var _rebirth := 0.0
@@ -464,6 +470,8 @@ func _update_light() -> void:
 		# 光先漲起再穩到已啟動的亮度；再撥一次時漲得較少。
 		var k := clampf(_confirm_t / _confirm_len, 0.0, 1.0)
 		energy += (0.9 if _confirm_len >= CONFIRM_FIRST else 0.45) * sin(PI * minf(1.0, k * 1.6)) * (1.0 - k)
+	if _jolt > 0.0 and not Settings.get_reduce_flashes():
+		energy *= 1.0 - 0.7 * _jolt / JOLT_SECONDS
 	_light.energy = energy
 	var color := Palette.CYAN.lerp(Palette.WHITE, 0.35)
 	if _rebirth > 0.0 and int(_time * 10.0) % 2 == 0:
@@ -479,7 +487,7 @@ func _update_light() -> void:
 ## 亭身受場景的光照；頂燈多出來的光另外疊上去，亮度跟著 _update_light。
 func _build_picture() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	_picture("booth")
+	_booth_art = _picture("booth")
 	_lit = _picture("lit")
 	var add := CanvasItemMaterial.new()
 	add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
@@ -490,6 +498,9 @@ func _build_picture() -> void:
 	var hook: Vector2 = _look["handset"] + Vector2(0.0, -3.0)
 	_handset.offset -= hook / _handset.scale
 	_handset.position = hook
+	var half := _booth_art.texture.get_width() * _booth_art.scale.x * 0.5
+	var look := StruckLook.attach(self, Rect2(-half, -float(_look["height"]), half * 2.0, float(_look["height"])), &"metal", _booth_art)
+	look.struck.connect(_on_struck)
 	var roof := RainShelter.new()
 	roof.width = 24.0
 	roof.position.y = -float(_look["height"])
@@ -506,6 +517,16 @@ func _picture(piece: String) -> Sprite2D:
 	sprite.show_behind_parent = true
 	add_child(sprite)
 	return sprite
+
+
+## 亭子被打到：話筒在掛鉤上晃、燈閃一下；打在話機旁邊時掛鉤叮一聲。功能不受影響。
+func _on_struck(at: Vector2, _along: Vector2) -> void:
+	_jolt = JOLT_SECONDS
+	if _handset_out:
+		return
+	_swing = SWING_TIME
+	if to_local(at).distance_to(_look["handset"]) < PHONE_NEAR:
+		Sfx.play(&"phone_hangup", -14.0, 0.05, 0, 1.4)
 
 
 ## 話筒：拿走時不見；剛掛回去會晃幾下，有人在這裡醒來的來電鈴聲響著時會震。

@@ -33,6 +33,7 @@ static func run(suite: TestSuite) -> void:
 		await _check_falls(suite, level, enemy)
 		await _check_drawers(suite, level, enemy)
 		_check_wood(suite, level, enemy)
+		await _check_facilities(suite, level, enemy)
 	await suite.end_level(level)
 	for id: String in REACTING:
 		await _check_area(suite, id)
@@ -483,6 +484,52 @@ static func _check_small_reactions(suite: TestSuite, level: Level, at: Vector2) 
 	await _until(suite, func() -> bool: return part._hop == null or not part._hop.is_running())
 	suite.check(cup.position.is_equal_approx(at) and is_zero_approx(cup.rotation), "and lands exactly where it stood")
 	cup.free()
+
+
+## 設施（電話亭、鎖住的閘門、升降平台）打了有反應，功能不受影響。
+static func _check_facilities(suite: TestSuite, level: Level, enemy: Enemy) -> void:
+	var at := enemy.global_position + Vector2(80.0, 0.0)
+	var booth := Checkpoint.new()
+	booth.position = at
+	level._entities.add_child(booth)
+	var look := booth.get_node("StruckLook") as StruckLook
+	var area := look.get_node("HitArea")
+	SwayKick.touch(area, at + Vector2(0.0, -30.0), ALONG, true, false)
+	suite.check(look.marks() == 1 and booth._swing > 0.0, "a shot marks the phone booth and swings the handset")
+	SwayKick.touch(area, at + Vector2(0.0, -60.0), ALONG, true, false)
+	suite.check(look.marks() == 1, "pellets of one shot count once")
+	suite.check(not booth.activated, "shooting the booth does not use it")
+	booth.free()
+	var data := MechanismData.new()
+	data.size_tiles = Vector2i(1, 4)
+	var gate := Gate.new()
+	gate.configure(data, Vector2i.ZERO, 16)
+	gate.position = at
+	level._entities.add_child(gate)
+	look = gate.get_node("StruckLook") as StruckLook
+	var hits := [0]
+	look.struck.connect(func(_at: Vector2, _along: Vector2) -> void: hits[0] += 1)
+	look.grazed(at + Vector2(0.0, -20.0), ALONG, false)
+	suite.check(hits[0] == 0, "a bullet reaches a gate as a wall, not twice")
+	look.grazed(at + Vector2(0.0, -20.0), ALONG, true)
+	suite.check(hits[0] == 1, "a blade rattles a closed gate")
+	gate.open(true)
+	look._ready_at = 0
+	look.grazed(at + Vector2(0.0, -20.0), ALONG, true)
+	suite.check(hits[0] == 1, "an open gate has nothing to hit")
+	gate.free()
+	var lift := Lift.new()
+	data.size_tiles = Vector2i(2, 1)
+	lift.configure(data, Vector2i.ZERO, 16)
+	lift.position = at
+	level._entities.add_child(lift)
+	look = lift.get_node("StruckLook") as StruckLook
+	look.grazed(at + Vector2(0.0, 3.0), ALONG, false)
+	await _until(suite, func() -> bool: return lift._art.offset.y != 0.0)
+	suite.check(lift._art.offset.y != 0.0 or Settings.get_reduce_ui_motion(), "a shot jolts the lift deck")
+	await _until(suite, func() -> bool: return not look.is_processing())
+	suite.check(lift._art.offset.is_zero_approx(), "and it settles where it was")
+	lift.free()
 
 
 ## 真的地圖：每一件會反應的擺設都掛上了，而且一路上都留著打不壞的燈。

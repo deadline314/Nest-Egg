@@ -42,6 +42,8 @@ func _ready() -> void:
 	_art_on = FixtureArt.attach(self, StringName(String(_art_prefix()) + "_on"), rect.position, rect.size)
 	_art_off = FixtureArt.attach(self, StringName(String(_art_prefix()) + "_off"), rect.position, rect.size)
 	_sync_art()
+	if not data.shootable:   # 射得到的開關打了就切換，自己有聲音
+		StruckLook.attach(self, rect, &"metal", null, [_art_on, _art_off]).struck.connect(func(_at: Vector2, _along: Vector2) -> void: _nudge = 1.0)
 	collision_layer = 0
 	collision_mask = Layers.PLAYER
 	monitorable = false

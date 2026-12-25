@@ -10,6 +10,8 @@ const PROMPT_RADIUS := 52.0
 const REVEAL_TIME := 0.6
 ## 槍的發光層與小燈的亮度（泛光下不過曝）。
 const GUN_GLOW := 1.4
+## 架上的槍打得到的範圍（以槍為中心）。
+const GUN_AREA := Rect2(-16.0, -5.0, 32.0, 10.0)
 
 var grant: WeaponGrantData
 var cell := Vector2i.ZERO
@@ -35,8 +37,12 @@ func _ready() -> void:
 		var mount := PropNode.new()
 		mount.setup(grant.mount, Vector2(-grant.mount.size.x * 0.5, -grant.mount.size.y))
 		add_child(mount)
+		PropImpact.attach(mount)
 	_gun = _build_gun()
 	add_child(_gun)
+	var parts: Array[Sprite2D] = []
+	parts.assign(_gun.get_children())
+	StruckLook.attach(_gun, GUN_AREA, &"metal", null, parts)   # 槍在架上震一下，不留痕跡
 	_light = LightKit.create_point_light(grant.light_color, grant.light_radius, grant.light_energy, false)
 	_light.position = Vector2(grant.rest_x, -grant.rest_height - 10.0)
 	add_child(_light)

@@ -29,6 +29,7 @@ var flip := false
 var state: State = State.READY
 var health: HealthComponent
 var hurtbox: Hurtbox
+var _look: StruckLook
 
 var _left := 0.0
 var _jet_timer := 0.0
@@ -74,6 +75,7 @@ func _ready() -> void:
 	add_child(hurtbox)
 	hurtbox.setup(Combat.Team.ENEMY, health, data.size + Vector2.ONE * HURTBOX_PADDING, Vector2(0, -data.size.y * 0.5))
 	hurtbox.hit_material = &"metal"
+	_look = StruckLook.attach(self, Rect2(-data.size.x * 0.5, -data.size.y, data.size.x, data.size.y), &"metal", null, [body], false)
 
 	_screen = _Screen.new()
 	_screen.valve = self
@@ -109,7 +111,8 @@ func screen_rect() -> Rect2:
 	return Rect2(global_position + Vector2(screen_x() - data.screen_width * 0.5, -data.screen_height), Vector2(data.screen_width, data.screen_height))
 
 
-func _on_hit(_info: DamageInfo) -> void:
+func _on_hit(info: DamageInfo) -> void:
+	_look.react(info.origin, global_position - info.origin)   # 還在冷卻、噴不出來的時候也看得出打到了
 	# 閥門不會壞：每一下都補回去，只看「有沒有被打到」。
 	health.heal(1000)
 	vent()
