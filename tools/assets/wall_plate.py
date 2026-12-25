@@ -40,6 +40,7 @@ PROMPT = (
     "Keep the exact composition: every building, wall edge, window, door, shutter, pipe, ledge, broken plaster patch and roof line stays in the same place, "
     "same size and same shape, flat side view, no perspective change. "
     "{style}, dark inked cel-shaded style, same muted colours and the same darkness as the input. "
+    "Every wall keeps exactly the material and the colour it has in the input: the same brick stays the same brick, the same boards stay the same boards. "
     "Identical line weight and brushwork everywhere. {wear} "
     "Flat, even, shadowless light: no lamp glow, no light beams, no lit windows, no rain, no fog, no highlights from lamps. "
     "The plain dark blue area is empty sky: leave it exactly as it is. {foot} "
