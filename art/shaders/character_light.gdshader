@@ -28,6 +28,14 @@ uniform float safe_lift = 0.0;
 uniform vec3 hit_rim = vec3(0.0);
 const float RIM_FROM = 0.45;
 const float RIM_FULL = 0.85;
+// 朝光那一側的窄亮邊（BG-158）：衣服和背後的牆同樣灰、同樣暗的敵人，靠它看得出肩膀和手臂。rgb＝顏色（已除掉環境光），a＝多強；0＝沒有。
+// 用零件圖的輪廓算，不用法線貼圖，光影品質「低」也一樣；edge_from＝光從哪來（畫面方向），edge_width＝多寬（世界像素）。
+uniform vec4 edge_light = vec4(0.0);
+uniform vec2 edge_from = vec2(-0.5, -0.87);
+uniform float edge_width = 0.45;
+// 哪些零件有亮邊：0＝沒有；1＝朝光的整條邊（頭、上臂）；2＝只有長邊（前臂、手），接在上一節底下的切口不算邊。
+instance uniform float edge_part = 0.0;
+varying vec2 edge_world;
 varying flat vec4 part_axes;
 varying vec4 sway_tint;
 varying vec2 normal_surface_position;
@@ -58,6 +66,7 @@ void vertex() {
 	}
 	normal_surface_position = VERTEX;
 	VERTEX.x *= turned_width;
+	edge_world = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
 	part_axes = vec4(normalize(MODEL_MATRIX[0].xy), normalize(MODEL_MATRIX[1].xy));
 }
 
@@ -101,6 +110,14 @@ void fragment() {
 		lift += hit_rim.z * smoothstep(RIM_FROM, RIM_FULL, dot(part_axes.xy * facing.x + part_axes.zw * facing.y, hit_rim.xy));
 	}
 	COLOR.rgb *= max(1.0, (1.0 + lift) / (1.0 + lift * max(COLOR.r, max(COLOR.g, COLOR.b)) / max(fill, 0.0001)));
+	if (edge_light.a > 0.0 && edge_part > 0.0) {
+		// 往光那一側走 edge_width 個世界像素，那裡已經不在零件上，這一點就是朝光的邊。
+		float pixels = edge_width / max(length(dFdx(edge_world)), 0.0001);
+		vec2 toward = edge_part > 1.5 ? edge_from - part_axes.zw * dot(edge_from, part_axes.zw) : edge_from;
+		vec2 beyond = sampled_normal_uv + (dFdx(sampled_normal_uv) * toward.x + dFdy(sampled_normal_uv) * toward.y) * pixels;
+		float covered = texture(TEXTURE, beyond).a * step(0.0, beyond.x) * step(beyond.x, 1.0) * step(0.0, beyond.y) * step(beyond.y, 1.0);
+		COLOR.rgb += edge_light.rgb * edge_light.a * (1.0 - covered);
+	}
 	NORMAL_MAP = character_mesh_normal(NORMAL_MAP, normal_surface_position, sampled_normal_uv);
 }
 

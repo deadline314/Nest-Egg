@@ -800,6 +800,8 @@ func _spawn_static_entities() -> void:
 				lamp.emergency = placed_spec["emergency"]
 				lamp.by_day = placed_spec["by_day"]
 				lamp.wall_shadow = placed_spec["wall_shadow"]
+				lamp.wall_wash = placed_spec["wall"]
+				lamp.wash_props = placed_spec["wall_props"]
 		else:
 			lamp.color = [Palette.CYAN, Palette.MAGENTA, Palette.NEON_YELLOW][i % 3]
 			var supports := _lamp_supports(lamp, _scenery_walls)
@@ -818,6 +820,8 @@ func _spawn_static_entities() -> void:
 				lamp.emergency = free_spec["emergency"]
 				lamp.by_day = free_spec["by_day"]
 				lamp.wall_shadow = free_spec["wall_shadow"]
+				lamp.wall_wash = free_spec["wall"]
+				lamp.wash_props = free_spec["wall_props"]
 			else:
 				lamp.use_fixture(LampFixtures.pick(PackedStringArray(), supports, i, 0), supports)
 		var lamp_row := int(lamp.position.y / _layout.tile_size)
@@ -2602,10 +2606,10 @@ func _lamp_ceiling(tile: int, row: int, placed := false) -> float:
 	return INF
 
 
-## 地圖 JSON 的 "lamp_fixtures"：{"欄,列": 燈具 id 或 {"fixture": id, "glow": 0～1, "energy": 0～1, "radius": 0～1, "color": "#rrggbb", "flag": 劇情旗標, "wall_shadow": false}}，指定那一格的燈用哪一款
+## 地圖 JSON 的 "lamp_fixtures"：{"欄,列": 燈具 id 或 {"fixture": id, "glow": 0～1, "energy": 0～1, "radius": 0～1, "color": "#rrggbb", "flag": 劇情旗標, "wall_shadow": false, "wall": 0～4}}，指定那一格的燈用哪一款
 ## （補光時要一盞說得通的燈，不讓相鄰的燈輪流換款換到警示燈）；glow／energy 把燈具的發光與光量壓低（NE-462：不要過曝）；
 ## radius 把光池縮小（BG-124：照一堆貨的工作燈，貨的頂面亮、往下很快變暗，不是整面牆一樣亮）。
-## color 只給不在光影區段裡的燈（區段裡照區段的燈色）；flag 成立前燈是熄的；wall_shadow false 的燈不投牆上的影子；by_day 的燈白天也亮（攤子自己的燈）。格式或燈具 id 不對的那一項略過並記錄位置，其他照常。
+## color 只給不在光影區段裡的燈（區段裡照區段的燈色）；flag 成立前燈是熄的；wall_shadow false 的燈不投牆上的影子；wall 是燈頭轉去照牆的光，只照背後的牆，wall_props 才連擺設一起照（BG-158）；by_day 的燈白天也亮（攤子自己的燈）。格式或燈具 id 不對的那一項略過並記錄位置，其他照常。
 ## 回傳 {格: {"id", "glow", "energy", "radius", "color", "flag", "wall_shadow"}}。
 func _lamp_fixture_overrides() -> Dictionary:
 	var result := {}
@@ -2618,12 +2622,15 @@ func _lamp_fixture_overrides() -> Dictionary:
 	for key: Variant in raw:
 		var parts := str(key).split(",")
 		var spec: Variant = raw[key]
-		var entry := {"id": StringName(str(spec)), "glow": 1.0, "energy": 1.0, "radius": 1.0, "color": null, "flag": &"", "wall_shadow": true, "emergency": false, "by_day": false}
+		var entry := {"id": StringName(str(spec)), "glow": 1.0, "energy": 1.0, "radius": 1.0, "color": null, "flag": &"", "wall_shadow": true, "emergency": false, "by_day": false, "wall": 0.0, "wall_props": false}
 		if typeof(spec) == TYPE_DICTIONARY:
 			entry["id"] = StringName(str((spec as Dictionary).get("fixture", "")))
 			for field: String in ["glow", "energy", "radius"]:
 				var value: Variant = (spec as Dictionary).get(field, 1.0)
 				entry[field] = clampf(float(value), 0.05, 1.0) if typeof(value) in [TYPE_INT, TYPE_FLOAT] else 1.0
+			var wash: Variant = (spec as Dictionary).get("wall", 0.0)
+			entry["wall"] = clampf(float(wash), 0.0, 4.0) if typeof(wash) in [TYPE_INT, TYPE_FLOAT] else 0.0
+			entry["wall_props"] = (spec as Dictionary).get("wall_props", false) == true
 			# 燈色（"#rrggbb"）：只用在不在任何光影區段裡的燈（區段裡的燈照區段的燈色）。
 			entry["flag"] = StringName(str((spec as Dictionary).get("flag", "")))
 			entry["wall_shadow"] = (spec as Dictionary).get("wall_shadow", true) != false

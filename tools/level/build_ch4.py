@@ -552,11 +552,14 @@ def _factory_cleaning():
     area.prop("basement_door__junk_pile", 47, y=GROUND - 1)
     area.prop("abandoned_factory__power_panel", 76, y=18, support="wall")   # 手搆得到的高度（BG-140）
     area.prop("basement_door__wet_floor_sign", 72, y=GROUND - 1)   # 清掃隊立的地面濕滑牌，取代比人還高的警告牌（BG-140）
-    for x in (10, 26, 47, 64, 86):
+    for x in (10, 26, 47, 64):
         area.lamp(x, 5)
-    # 清理隊長核對名單的地方立著一盞工地燈（NE-577）：沒有它，深色工作服和後面的牆一樣暗
-    area.fixed_lamps({(68, GROUND - 5): "tripod_flood"}, glow=0.4, energy=0.7)
-    area.fixed_lamps({(50, GROUND - 5): "cage_worklight"}, glow=0.6, energy=0.8, radius=0.6)   # 平台底下漏水的牆管與桶子（BG-140）
+    area.fixed_lamps({(47, 5): "highbay_pendant", (64, 5): "highbay_pendant"}, energy=0.35, existing=True, wall_shadow=False)   # 頂燈壓低：她是背光的，臉和衣服不跟著牆變亮（BG-158）
+    # 清理隊長自己架的工地燈，燈頭轉去照牆（NE-577、BG-158）：她的灰工作服在亮牆前面才看得出輪廓，左、中、右都要有一盞
+    area.fixed_lamps({(68, GROUND - 5): "tripod_flood"}, glow=1.0, energy=0.05, wall=4.0, wall_shadow=False)
+    area.fixed_lamps({(86, GROUND - 5): "tripod_flood"}, glow=0.4, energy=0.05, wall=3.6, wall_props=True, wall_shadow=False)
+    area.fixed_lamps({(50, GROUND - 5): "cage_worklight"}, glow=0.9, energy=0.15, radius=0.6, wall=3.9, wall_shadow=False)   # 也照著平台底下漏水的牆管與桶子（BG-140）
+    area.fixed_lamps({(42, GROUND - 5): "cage_worklight"}, glow=0.9, energy=0.15, radius=0.6, wall=2.2, wall_shadow=False)   # 場地最左邊，中間那盞照不到
     area.features = {"landmark": "鷺所在的固定上層欄杆。", "vertical": "工作帶上層保有可到達的支撐。",
                      "loop": "可退回清掃工作帶。"}
     return area

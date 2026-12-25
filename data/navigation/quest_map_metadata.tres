@@ -6435,7 +6435,7 @@ levels = Dictionary[String, ExtResource("1_fuu4v")]({
 digests = Dictionary[String, String]({
 "res://data/consumables/med_injector.tres": "91575f7f2d5cc2506b599ecef731e45ef6dd164f5ee7898eed5b9521ff0708ed",
 "res://data/consumables/shield_cell.tres": "9256f58bb7616311b4b2113a3357303cf6a6da5fd6ae6e6854026814b04a805c",
-"res://data/enemies/atropos.tres": "c59ed4eb921661985378fed09050f1a11420a6765e4db94da23f74cffe57af92",
+"res://data/enemies/atropos.tres": "e76815704727f9e565d26bfc2273bacfd6c35ede93826a7a71f6f1897b6db82a",
 "res://data/enemies/bomber.tres": "024c4b083d3b3ac43086a77ababf353c201e2044a60a32c8d611a7595785e560",
 "res://data/enemies/ch1_inspector.tres": "e3b60b156149a989f5a97a406b7ece8a7ec1ce249fa94628fbe22fac722666b4",
 "res://data/enemies/ch1_supper_guard.tres": "65cf30bf55c309412d47745345138b8e096474de57fb6438bb6b53d82fb1ca12",

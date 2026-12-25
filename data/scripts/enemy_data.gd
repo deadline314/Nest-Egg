@@ -20,6 +20,8 @@ const MIN_LOCK_TIME := 0.25
 @export var rig_weapon: String = ""
 ## 近戰敵人手上拿的武器零件（GearArt 的名稱，例如 blade、baton）；空的就用該種敵人的預設。
 @export var hand_gear := ""
+## 肩膀和手臂朝光那一側的窄亮邊（BG-158）：衣服和背後的牆同樣灰、同樣暗的敵人才寫。a＝多強，0＝沒有。
+@export var rig_edge_light: Color = Color(0.0, 0.0, 0.0, 0.0)
 @export var rig_two_handed: bool = true
 ## 後手向前舉盾。
 @export var rig_shield: bool = false

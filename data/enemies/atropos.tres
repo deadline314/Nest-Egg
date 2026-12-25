@@ -30,3 +30,4 @@ credit_value = 90
 finish_health_ratio = 0.0
 rig_skin = "atropos"
 rig_weapon = ""
+rig_edge_light = Color(0.42, 0.6, 0.86, 0.4)

@@ -3791,7 +3791,7 @@
 		"res://data/levels/ch4_factory_cleaning.tres": {
 			"layout": "res://data/levels/ch4_factory_cleaning_map.json",
 			"level_sha256": "d9e2a26300cbca26c2c0f6e7b2896f7dee3fc4ad41e243615f95d61dd2c920da",
-			"layout_sha256": "49ef07d046433f1ae44ed9de3e3daeb22f2cf432bde58fff5f244d655fe4a755",
+			"layout_sha256": "ab1dbb50c0dd7154b2401dc6fed8b96ff26cd378865d793c9ab644743212edea",
 			"paths": {
 				"res://art/environment/props/floor_marking.png": true,
 				"res://art/environment/props/floor_marking_n.png": false,

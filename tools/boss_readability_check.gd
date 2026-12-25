@@ -12,7 +12,7 @@ const TARGETS := [
 	["res://data/levels/ch2_ledger_office.tres", "res://data/enemies/ch2_escort.tres", [["押運手", 34, 20, 40]]],
 	["res://data/levels/ch3_gate_hall.tres", "res://data/enemies/janus.tres", [["守門人", 30, 20, 36]]],
 	["res://data/levels/ch3_gate_hall.tres", "res://data/enemies/pump_inspector.tres", [["抽水巡檢器", 30, 20, 36]]],
-	["res://data/levels/ch4_factory_cleaning.tres", "res://data/enemies/atropos.tres", [["裁", 60, 20, 64]]],
+	["res://data/levels/ch4_factory_cleaning.tres", "res://data/enemies/atropos.tres", [["裁（左）", 40, 20, 45], ["裁", 60, 20, 64], ["裁（右）", 78, 20, 83]]],
 	["res://data/levels/ch6_broadcast_roof.tres", "res://data/enemies/thorn.tres", [["棘", 31, 20, 37], ["棘（椅子側）", 55, 20, 58]]],
 ]
 
