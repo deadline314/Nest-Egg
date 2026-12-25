@@ -34,6 +34,7 @@ from ch2_stages import BOOTH, COLLECTION, LEDGER, LEDGER_DISPUTE, RENT_WINDOW, M
 from ch2_stages import LEDGER_CONTROLS, LEDGER_XIAOWEI, ledger_xiaowei_actor  # noqa: E402
 from ch2_stages import COLLECTION_BEHIND, COLLECTION_CLERK_X, COLLECTION_RECEIPT_STAMP  # noqa: E402
 import ledger_dispute_staging  # noqa: E402
+import yong_cabinet  # noqa: E402
 
 # 屋頂使用原場景與原茶座。早晚共用同樣的站位與比例。
 # 兩人站在茶座兩側、面向對方（0.40W 與 0.60W）；接續的段落沿用同一個舞台與站位，只用很短的淡入。
@@ -1002,7 +1003,7 @@ FORMAL_FRAMES = {
                        else_steps=[]),)),)),
     "ch2_t_s11_intro": Frame(LEDGER_DISPUTE, (
         Cast("egret", 161, 1), Cast("rin", ledger_dispute_staging.RIN_X, 1), Cast("yong", 409, -1, breath="tense")),
-        True, ((1, ledger_dispute_staging.place_papers(LEDGER_DISPUTE.floor)),)),
+        True, ((0, yong_cabinet.shove(LEDGER_DISPUTE)), (1, ledger_dispute_staging.place_papers(LEDGER_DISPUTE.floor)))),
     "ch2_t_s11_xiaowei": Frame(LEDGER_XIAOWEI, (Cast("rin", 225, 1), Cast("yong", 384, 1, breath="tense")), True, (
         (0, (ledger_xiaowei_actor(),)),
         (2, (dict(do="face", id="yong", dir=-1),)),

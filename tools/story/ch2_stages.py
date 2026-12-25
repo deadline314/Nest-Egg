@@ -12,6 +12,7 @@ from dataclasses import replace
 
 import rent_window_staging
 import ledger_dispute_staging
+import yong_cabinet
 from ledger_dispute_staging import DESK_TOP as LEDGER_DESK_TOP
 import medic_transport_staging
 import booth_return_staging
@@ -22,7 +23,7 @@ import roof_tea_staging
 import morning_stages
 from level_set import LevelSet
 from build_ch1_story import contact_shadow, actor as stage_actor
-from stage_model import PROP_ART, ROOT, STAGE_DATA, Cast, Stage, _res_path, background, floor_extension, png_width, prop_layer, prop_size  # noqa: F401  其他章的舞台檔也從這裡取
+from stage_model import PROP_ART, ROOT, STAGE_DATA, Cast, Stage, _res_path, background, floor_extension, png_width, prop_layer, prop_size, standing_shot  # noqa: F401  其他章的舞台檔也從這裡取
 
 # --- 帳房（S13）：art/environment/scenes/yong_hideout.webp ---------------------------------------------
 # 辦公桌是地圖那張大桌（BG-150，tools/assets/build_matched_scenes.py 畫進立繪）：正面 x 218～380、桌面 y≈237、桌腳落地 y≈284（高 47）；木地板前緣 y≈311，演員站在 296。
@@ -35,8 +36,8 @@ LEDGER = Stage(
              "pulse": 0.05, "pulse_depth": 0.2}),
     furniture=({"id": "ledger_desk", "kind": "table", "rect": [218, LEDGER_DESK_TOP, 162, 47]},))
 
-LEDGER_DISPUTE = replace(LEDGER, ident="ch2_ledger_dispute", shot=(300, 216, 1.22),
-                         layers=LEDGER.layers + ledger_dispute_staging.layers())
+LEDGER_DISPUTE = replace(LEDGER, ident="ch2_ledger_dispute", shot=standing_shot(LEDGER.floor, 318, 1.08),
+                         layers=LEDGER.layers + yong_cabinet.layers(LEDGER.floor, LEDGER.scale, moved=False) + ledger_dispute_staging.layers())
 
 # S11：在原帳房立繪的高臺上沿用正式關卡的小薇座椅與黃傘。
 _XIAOWEI_PLATFORM = 223.0
@@ -55,7 +56,7 @@ LEDGER_XIAOWEI = replace(
         dict(id="xiaowei_safety_seat", kind="seat", plane="actor", support="platform",
              rect=[_XIAOWEI_SEAT_X[0], _XIAOWEI_SEAT_Y, _XIAOWEI_SEAT_X[1] - _XIAOWEI_SEAT_X[0],
                    _XIAOWEI_PLATFORM - _XIAOWEI_SEAT_Y]),),
-    layers=LEDGER.layers + (
+    layers=LEDGER.layers + yong_cabinet.layers(LEDGER.floor, LEDGER.scale, moved=True) + (
         _XIAOWEI_CHAIR,
         dict(kind="rect", rect=[456, _XIAOWEI_FOOTREST,22, 1.3], color="#806052"),
         dict(kind="rect", rect=[456.8, _XIAOWEI_FOOTREST+1.3, 20, 1.7], color="#503c35"),

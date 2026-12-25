@@ -7869,10 +7869,10 @@
      "do": "scene",
      "id": "ch2_ledger_dispute",
      "pos": [
-      300,
-      255.3
+      318,
+      250.0
      ],
-     "zoom": 1.22,
+     "zoom": 1.08,
      "fade": 0.8
     },
     {
@@ -7914,6 +7914,106 @@
      "weapon": "",
      "speaker": "yong",
      "breath": "tense"
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "reach",
+     "id": "yong",
+     "hand": "front",
+     "space": "prop",
+     "prop": "yong_cabinet",
+     "to": [
+      150,
+      37
+     ],
+     "time": 0.35,
+     "angle": 1.6,
+     "wait": true
+    },
+    {
+     "do": "sfx",
+     "id": "dock_drag",
+     "volume": -7
+    },
+    {
+     "do": "prop_move",
+     "id": "yong_cabinet",
+     "to": [
+      395.0,
+      216.2
+     ],
+     "time": 0.42,
+     "ease": "smooth",
+     "wait": true
+    },
+    {
+     "do": "prop_visible",
+     "id": "cabinet_scrape_near",
+     "visible": true
+    },
+    {
+     "do": "reach",
+     "id": "yong",
+     "hand": "front",
+     "release": true,
+     "time": 0.45,
+     "wait": false
+    },
+    {
+     "do": "prop_move",
+     "id": "yong_cabinet",
+     "to": [
+      475.5,
+      216.2
+     ],
+     "time": 0.2,
+     "ease": "linear",
+     "wait": true
+    },
+    {
+     "do": "prop_visible",
+     "id": "cabinet_scrape_mid",
+     "visible": true
+    },
+    {
+     "do": "prop_move",
+     "id": "yong_cabinet",
+     "to": [
+      556.0,
+      216.2
+     ],
+     "time": 0.24,
+     "ease": "linear",
+     "wait": true
+    },
+    {
+     "do": "prop_visible",
+     "id": "cabinet_scrape_far",
+     "visible": true
+    },
+    {
+     "do": "sfx",
+     "id": "yong_ledger_slam",
+     "volume": -6
+    },
+    {
+     "do": "fx",
+     "kind": "shake",
+     "strength": 3.0,
+     "time": 0.25
+    },
+    {
+     "do": "camera",
+     "pos": [
+      300,
+      255.3
+     ],
+     "zoom": 1.22,
+     "time": 1.6,
+     "wait": false
     },
     {
      "do": "say",
