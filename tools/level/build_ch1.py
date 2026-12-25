@@ -149,7 +149,8 @@ TRAINING = {
     '④': ('ch1_training_area', 0, '走到訓練器前面。', 'ch1_prologue_shot_done', 'ch1_prologue_trainer_reached', 'ch1_p04_intro', (20, 48), 8, {}),
     'Ⓓ': ('ch1_training_dummy', 2, '{melee} 打橡膠靶', 'ch1_prologue_trainer_reached', 'ch1_prologue_melee_done', 'ch1_p04_melee', (26, 56), 52, {}),
     'Ⓣ': ('ch1_training_trainer', 3, '{block} 亮燈時格擋', 'ch1_prologue_melee_done', 'ch1_prologue_guard_done', 'ch1_p04_guard', (52, 56), 52,
-          {'fail_scene': 'ch1_p04_fall', 'fail_flag': 'ch1_prologue_fall_shown', 'fail_repeat_text': '機器停了，可以重新開始。'}),
+          {'fail_scene': 'ch1_p04_fall', 'fail_flag': 'ch1_prologue_fall_shown', 'fail_repeat_text': '機器停了，可以重新開始。',
+           'localized_fail_repeat_text': {'en': 'The machine stopped. You can start again.', 'ja': '機械が止まった。もう一度始められる。'}}),
     'Ⓛ': ('ch1_training_dash', 4, '{dash} 衝過訓練線', 'ch1_prologue_guard_done', 'ch1_prologue_dash_done', 'ch1_p04_dash', (8, 56), 56, {}),
 }
 
@@ -192,6 +193,7 @@ def write_training_files():
                 body.append(f'{key} = &"{extra[key]}"')
         if 'fail_repeat_text' in extra:
             body.append(f'fail_repeat_text = {json.dumps(extra["fail_repeat_text"], ensure_ascii=False)}')
+            body.append(f'localized_fail_repeat_text = Dictionary[String, String]({json.dumps(extra["localized_fail_repeat_text"], ensure_ascii=False)})')
         body += [f'reach = Vector2({reach[0]}, {reach[1]})', f'height = {height}.0']
         with open(os.path.join(PROP_DIR, f'{name}.tres'), 'w', encoding='utf-8', newline='\n') as f:
             f.write(w.render(body))

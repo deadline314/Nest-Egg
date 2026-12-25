@@ -1848,7 +1848,7 @@ func _start_boss_fight() -> void:
 	_lock_boss_arena()
 	if data.lock_boss_arena:
 		Feel.play(&"boss_arena_lock")
-	EventBus.toast_requested.emit("警告：偵測到大型目標")
+	EventBus.toast_requested.emit(NoticeText.of(&"boss"))
 	if _layout.boss_spawn.is_empty():
 		push_warning("[Level] 有戰場標記 B 但沒有頭目")
 		return
@@ -2180,7 +2180,7 @@ func reject_area_destination(path: String) -> void:
 func _report_invalid_portal(path: String, portal: PortalData) -> void:
 	var id := String(portal.id) if portal != null else "?"
 	push_error("[Level] %s 的出入口「%s」目標不是可載入的區域：%s" % [data.id, id, path])
-	EventBus.toast_requested.emit(portal.locked_text if portal != null else PortalData.DEFAULT_LOCKED_TEXT)
+	EventBus.toast_requested.emit((portal if portal != null else PortalData.new()).locked_text_for(Story.language))
 
 
 ## 確認略過：真 Main 先保存結果；獨立預覽保留原本本地行為。
@@ -2254,7 +2254,7 @@ func _apply_death_to_world(charge_fee := true) -> void:
 		return
 	var lost := Progression.lose_credits_fraction(data.death_credit_penalty, data.death_credit_cap)
 	if lost > 0:
-		EventBus.toast_requested.emit("信用點 -%d" % lost)
+		EventBus.toast_requested.emit(NoticeText.of(&"credits_down") % lost)
 
 
 func _request_menu() -> void:

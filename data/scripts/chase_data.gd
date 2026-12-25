@@ -16,6 +16,11 @@ extends Resource
 @export var color: Color = Color(1.0, 0.18, 0.12, 1.0)
 ## 觸發時顯示的一句提示。
 @export var hint: String = "燈幕追上來了，一直往前走。"
+@export var localized_hints: Dictionary[String, String] = {}
+
+
+func hint_for(language: String) -> String:
+	return StoryLocale.optional_text(localized_hints, language, hint)
 
 
 func validate() -> PackedStringArray:

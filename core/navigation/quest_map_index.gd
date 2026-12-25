@@ -227,16 +227,18 @@ func marker_text(marker: Dictionary, flags: Dictionary, language := StoryLocale.
 			return _marker_copy(["從這裡去%s。", "ここから%sへ行けます。", "This leads to %s."], language) % target.display_name_for(language)
 		return InputBindings.format(portal.default_prompt(language))
 	if resource is ShopData:
-		return _marker_copy(["可以在%s買補給、改裝武器。", "%sで補給品を買ったり、武器を改造したりできます。", "Buy supplies and upgrade weapons at %s."], language) % resource.display_name
+		return _marker_copy(["可以在%s買補給、改裝武器。", "%sで補給品を買ったり、武器を改造したりできます。", "Buy supplies and upgrade weapons at %s."], language) % resource.display_name_for(language)
 	if resource is MechanismData and resource.kind == MechanismData.Kind.GATE and resource.hint.is_empty():
-		return _marker_copy(["查看%s的開啟方法。", "%sの開け方を見ます。", "See how to open %s."], language) % resource.display_name
+		return _marker_copy(["查看%s的開啟方法。", "%sの開け方を見ます。", "See how to open %s."], language) % resource.display_name_for(language)
+	if resource is MechanismData and not resource.hint.is_empty():
+		return InputBindings.format(resource.hint_for(language))
 	match marker.get("kind", ""):
 		"checkpoint":
 			return _marker_copy(["在這裡啟用復原點。", "ここでチェックポイントを使えるようにします。", "Turn on the checkpoint here."], language)
 		"pickup":
 			if resource == null:
 				return _marker_copy(["這裡有回復生命的道具。", "ここに回復アイテムがあります。", "There's a healing item here."], language)
-			var name: String = _marker_copy(["信用點", "クレジット", "credits"], language) if resource is CreditPileData else (resource.weapon.display_name_for(language) if resource is WeaponGrantData and resource.weapon != null else resource.display_name)
+			var name: String = _marker_copy(["信用點", "クレジット", "credits"], language) if resource is CreditPileData else (resource.weapon.display_name_for(language) if resource is WeaponGrantData and resource.weapon != null else resource.title_text() if resource is StoryItemData else resource.display_name_for(language))
 			return _marker_copy(["這裡可以撿到%s。", "ここで%sが拾えます。", "You can pick up %s here."], language) % name
 	return InputBindings.format(str(marker["text"]))
 

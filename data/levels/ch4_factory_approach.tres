@@ -17,6 +17,7 @@ id = &"approach_lounge"
 target_level = "res://data/levels/ch4_revival_lounge.tres"
 target_portal = &"lounge_factory"
 prompt = "{interact} 回復原館"
+localized_prompts = Dictionary[String, String]({"en": "{interact} Back to the Restoration Hall", "ja": "{interact} 復元館に戻る"})
 width = 32
 height = 68
 style = "door"

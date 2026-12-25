@@ -790,12 +790,12 @@ func _give_reward(index: int, player: Player) -> void:
 	claimed[index] = true
 	var parts := PackedStringArray()
 	if talk.credits > 0:
-		parts.append("信用點 +%d" % Progression.add_credits(talk.credits))
+		parts.append(NoticeText.of(&"credits_up") % Progression.add_credits(talk.credits))
 	if talk.consumable != null and player.consumables.add(talk.consumable):
 		parts.append(talk.consumable.display_name_for(Story.language))
 	if talk.story_item != null and StoryItems.acquire(talk.story_item.id, false):
 		parts.append(StoryItems.acquire_message(talk.story_item))
-	var text := talk.reward_text if not talk.reward_text.is_empty() else "，".join(parts)
+	var text := talk.reward_text_for(Story.language) if not talk.reward_text.is_empty() else ("，" if Story.language == "zh" else "、" if Story.language == "ja" else ", ").join(parts)
 	if not text.is_empty():
 		EventBus.toast_requested.emit(text)
 		Sfx.play(&"pickup", -6.0)

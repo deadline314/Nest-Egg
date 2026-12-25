@@ -88,7 +88,7 @@ static func prepare(raw: Dictionary, active_level: LevelData = null, active_layo
 		level = _fallback_level(raw)
 		if level == null:
 			return {"error": "run/level找不到有效專案關卡，也沒有可用的復原點；原檔保留"}
-		notices.append("存檔所在區域已不存在，改從%s繼續。" % ("復原點" if level.resource_path != edition.first_level else "本版本起點"))
+		notices.append(NoticeText.of(&"area_gone_checkpoint" if level.resource_path != edition.first_level else &"area_gone_start"))
 		push_warning("[RunSave] run/level %s 無效，退回 %s" % [str(raw.get("level")).left(RunSaveCodec.MAX_DIAGNOSTIC_PATH), level.resource_path])
 	if not edition.includes_level(level):
 		# 較新累積版本寫的存檔：不降級、不覆寫，說明該用哪個版本。
@@ -215,7 +215,7 @@ static func prepare(raw: Dictionary, active_level: LevelData = null, active_layo
 		return migration
 	runtime = result["runtime"]
 	if migration.get("relocated", false):
-		notices.append("地圖已更新，從原區域的安全入口續玩；既有進度與已取得內容保留。")
+		notices.append(NoticeText.of(&"map_changed"))
 	var dynamic := _dynamic(runtime, level, active_layout if level == active_level else null,
 			encounter_layouts)
 	if dynamic.has("error"):

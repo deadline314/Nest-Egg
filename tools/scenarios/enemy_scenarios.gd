@@ -50,6 +50,7 @@ const SCENARIOS := {
 	"pad_prompts": "res://tools/scenarios/pad_prompts_scenario.gd",
 	"loadout": "res://tools/scenarios/loadout_scenario.gd",
 	"hud_yield": "res://tools/scenarios/hud_yield_scenario.gd",
+	"reload_hint": "res://tools/scenarios/reload_hint_scenario.gd",
 	"hint_order": "res://tools/scenarios/hint_order_scenario.gd",
 	"suspended_load": "res://tools/scenarios/suspended_load_scenario.gd",
 	"steam_valve": "res://tools/scenarios/steam_valve_scenario.gd",

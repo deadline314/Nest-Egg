@@ -380,7 +380,7 @@ func _on_decided(choice: StringName) -> void:
 	GameState.set_flag(DECISIONS[choice], true)
 	if choice == &"pawn":
 		StoryItems.transfer(ITEM)
-		EventBus.toast_requested.emit("信用點 +%d" % Progression.add_credits(int(_spec["pawn_credits"])))
+		EventBus.toast_requested.emit(NoticeText.of(&"credits_up") % Progression.add_credits(int(_spec["pawn_credits"])))
 	GameState.request_story_save()
 	if choice == &"keep":
 		EventBus.toast_requested.emit(InputBindings.format(text(_spec, "take_out")))

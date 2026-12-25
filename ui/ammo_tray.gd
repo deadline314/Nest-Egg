@@ -24,7 +24,6 @@ const FLIP_TIME := 0.2
 const EJECT_SLOTS := 10
 const EJECT_TIME := 0.45
 const BLIP_VOLUME := -26.0
-const EMPTY_HINT := "{reload} 換彈"
 ## 電池格的大小。
 const CELL := Vector2(5, 8)
 const CELL_STEP := 6.0
@@ -135,7 +134,7 @@ func side() -> float:
 
 
 func _refresh_hint() -> void:
-	_hint = InputBindings.format(EMPTY_HINT)
+	_hint = "%s %s" % [InputBindings.primary_label(&"reload"), NoticeText.of(&"reload")]
 	_refresh_obstacle_text_metrics()
 
 

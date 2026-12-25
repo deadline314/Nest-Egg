@@ -440,7 +440,7 @@ func register_death() -> bool:
 func world_clock_text(seconds := -1.0) -> String:
 	var elapsed := run_time if seconds < 0.0 else seconds
 	var minutes := WORLD_CLOCK_START_MINUTES + int(elapsed * WORLD_SECONDS_PER_SECOND / 60.0)
-	return "%d 點 %d 分" % [(minutes / 60) % 24, minutes % 60]
+	return NoticeText.of(&"clock") % [(minutes / 60) % 24, minutes % 60]
 
 
 ## 這次建立關卡是不是死亡後重生（只回傳一次）。

@@ -3636,7 +3636,7 @@
 		},
 		"res://data/levels/ch4_factory_approach.tres": {
 			"layout": "res://data/levels/ch4_factory_approach_map.json",
-			"level_sha256": "ba3efd14cf61294370418fd4ea58259bb89965e0275c047bc884f5b04c8e056f",
+			"level_sha256": "14f3d82f6565cfd1a8b94f7c529d0b5273237653e4c6fe5bcb42c9b42b46359a",
 			"layout_sha256": "2a3be3278f4c97877349bb510a00f2bbbdb63ec50e02ca2f02b062ca3de6c433",
 			"paths": {
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__rust_tank.png": true,

@@ -692,9 +692,9 @@ func _show_pickup_notice(text: String) -> void:
 
 
 static func _toast_kind(text: String) -> UiBanner.Kind:
-	if text.begins_with("取得") or text.begins_with("撿到") or text.contains("＋"):
+	if NoticeText.is_item(text):
 		return UiBanner.Kind.ITEM
-	if text.contains("警告") or text.contains("危險") or text.contains("失敗"):
+	if NoticeText.is_warning(text):
 		return UiBanner.Kind.WARNING
 	return UiBanner.Kind.INFO
 

@@ -239,6 +239,10 @@ style = "ladder"
 script = ExtResource("11_fqxrv")
 id = &"ch1_pawn"
 display_name = "當舖櫃台"
+localized_names = Dictionary[String, String]({
+"en": "Pawnshop Counter",
+"ja": "質屋のカウンター"
+})
 
 [sub_resource type="Resource" id="Resource_cx7uy"]
 script = ExtResource("4_kb2ry")
@@ -256,6 +260,10 @@ display_name = "當票存根"
 script = ExtResource("13_rr1u8")
 id = &"melee_dagger"
 display_name = "單分子匕首"
+localized_names = Dictionary[String, String]({
+"en": "Monomolecular Dagger",
+"ja": "単分子ダガー"
+})
 
 [sub_resource type="Resource" id="Resource_2f7el"]
 script = ExtResource("14_xqojo")
@@ -380,6 +388,10 @@ style = "ladder"
 script = ExtResource("11_fqxrv")
 id = &"ch1_pawn"
 display_name = "當舖櫃台"
+localized_names = Dictionary[String, String]({
+"en": "Pawnshop Counter",
+"ja": "質屋のカウンター"
+})
 
 [sub_resource type="Resource" id="Resource_8uwcm"]
 script = ExtResource("4_kb2ry")
@@ -397,6 +409,10 @@ display_name = "當票存根"
 script = ExtResource("13_rr1u8")
 id = &"melee_dagger"
 display_name = "單分子匕首"
+localized_names = Dictionary[String, String]({
+"en": "Monomolecular Dagger",
+"ja": "単分子ダガー"
+})
 
 [sub_resource type="Resource" id="Resource_vpt2v"]
 script = ExtResource("14_xqojo")
@@ -678,6 +694,10 @@ script = ExtResource("4_kb2ry")
 script = ExtResource("12_tnruj")
 id = &"shield_cell"
 display_name = "護盾電池"
+localized_names = Dictionary[String, String]({
+"en": "Shield Cell",
+"ja": "シールド電池"
+})
 
 [sub_resource type="Resource" id="Resource_mq7hj"]
 script = ExtResource("5_4mrjh")
@@ -701,6 +721,10 @@ height = 68
 script = ExtResource("12_tnruj")
 id = &"med_injector"
 display_name = "醫療針"
+localized_names = Dictionary[String, String]({
+"en": "Med Injector",
+"ja": "回復注射"
+})
 
 [sub_resource type="Resource" id="Resource_625dt"]
 script = ExtResource("3_sfgi7")
@@ -745,12 +769,20 @@ script = ExtResource("16_fvipl")
 id = &"ch1_enc_street_plaza"
 kind = 5
 display_name = "遭遇：街心"
+localized_names = Dictionary[String, String]({
+"en": "Encounter: Plaza",
+"ja": "戦闘：広場"
+})
 
 [sub_resource type="Resource" id="Resource_c3nsb"]
 script = ExtResource("16_fvipl")
 id = &"ch1_enc_street_blockade"
 kind = 5
 display_name = "遭遇：路障"
+localized_names = Dictionary[String, String]({
+"en": "Encounter: Roadblock",
+"ja": "戦闘：バリケード"
+})
 
 [sub_resource type="Resource" id="Resource_daerf"]
 script = ExtResource("14_xqojo")
@@ -894,6 +926,10 @@ script = ExtResource("4_kb2ry")
 script = ExtResource("12_tnruj")
 id = &"med_injector"
 display_name = "醫療針"
+localized_names = Dictionary[String, String]({
+"en": "Med Injector",
+"ja": "回復注射"
+})
 
 [sub_resource type="Resource" id="Resource_spsgt"]
 script = ExtResource("4_kb2ry")
@@ -909,12 +945,20 @@ script = ExtResource("16_fvipl")
 id = &"ch1_enc_warehouse_vault"
 kind = 5
 display_name = "遭遇：保險箱守衛"
+localized_names = Dictionary[String, String]({
+"en": "Encounter: Safe Guards",
+"ja": "戦闘：金庫の見張り"
+})
 
 [sub_resource type="Resource" id="Resource_4b4ke"]
 script = ExtResource("16_fvipl")
 id = &"ch1_enc_warehouse_walkway"
 kind = 5
 display_name = "遭遇：上層走道"
+localized_names = Dictionary[String, String]({
+"en": "Encounter: Upper Walkway",
+"ja": "戦闘：上の通路"
+})
 
 [sub_resource type="Resource" id="Resource_ytt6w"]
 script = ExtResource("3_sfgi7")
@@ -945,14 +989,30 @@ requires_flag = &"watchdog_defeated"
 script = ExtResource("16_fvipl")
 id = &"puzzle_vault_lever"
 display_name = "儲物間開關"
+localized_names = Dictionary[String, String]({
+"en": "Storeroom Switch",
+"ja": "物置のスイッチ"
+})
 hint = "{interact} 拉下這支拉桿"
+localized_hints = Dictionary[String, String]({
+"en": "{interact} Pull this lever",
+"ja": "{interact} レバーを引く"
+})
 
 [sub_resource type="Resource" id="Resource_xf06d"]
 script = ExtResource("16_fvipl")
 id = &"puzzle_vault_gate"
 kind = 1
 display_name = "儲物間閘門"
+localized_names = Dictionary[String, String]({
+"en": "Storeroom Gate",
+"ja": "物置のゲート"
+})
 hint = "開關在上面。"
+localized_hints = Dictionary[String, String]({
+"en": "The switch is up above.",
+"ja": "スイッチは上にある。"
+})
 
 [sub_resource type="Resource" id="Resource_tqrmu"]
 script = ExtResource("5_4mrjh")
@@ -1004,7 +1064,15 @@ layout_path = "res://data/levels/ch1_vault_map.json"
 script = ExtResource("16_fvipl")
 id = &"ch1_switch_a"
 display_name = "閘 A 的拉桿"
+localized_names = Dictionary[String, String]({
+"en": "Gate A Lever",
+"ja": "水門Aのレバー"
+})
 hint = "{interact} 拉動鐵門旁的拉桿"
+localized_hints = Dictionary[String, String]({
+"en": "{interact} Pull the lever by the gate",
+"ja": "{interact} ゲートの横のレバーを引く"
+})
 
 [sub_resource type="Resource" id="Resource_ah6st"]
 script = ExtResource("3_sfgi7")
@@ -1023,7 +1091,15 @@ height = 68
 script = ExtResource("16_fvipl")
 id = &"ch1_switch_b"
 display_name = "閘 B 的拉桿"
+localized_names = Dictionary[String, String]({
+"en": "Gate B Lever",
+"ja": "水門Bのレバー"
+})
 hint = "{interact} 拉動平台上的拉桿"
+localized_hints = Dictionary[String, String]({
+"en": "{interact} Pull the lever on the platform",
+"ja": "{interact} 足場の上のレバーを引く"
+})
 
 [sub_resource type="Resource" id="Resource_6h5sk"]
 script = ExtResource("3_sfgi7")
@@ -1039,13 +1115,25 @@ script = ExtResource("16_fvipl")
 id = &"ch1_flood_pit"
 kind = 4
 display_name = "水坑"
+localized_names = Dictionary[String, String]({
+"en": "Flooded Pit",
+"ja": "水のたまった穴"
+})
 
 [sub_resource type="Resource" id="Resource_nehd2"]
 script = ExtResource("16_fvipl")
 id = &"ch1_gate_a"
 kind = 1
 display_name = "閘 A"
+localized_names = Dictionary[String, String]({
+"en": "Gate A",
+"ja": "水門A"
+})
 hint = "開關就在閘門旁邊。"
+localized_hints = Dictionary[String, String]({
+"en": "The switch is right next to the gate.",
+"ja": "スイッチはゲートのすぐ横にある。"
+})
 
 [sub_resource type="Resource" id="Resource_dgefn"]
 script = ExtResource("4_kb2ry")
@@ -1054,6 +1142,10 @@ script = ExtResource("4_kb2ry")
 script = ExtResource("12_tnruj")
 id = &"med_injector"
 display_name = "醫療針"
+localized_names = Dictionary[String, String]({
+"en": "Med Injector",
+"ja": "回復注射"
+})
 
 [sub_resource type="Resource" id="Resource_wfakn"]
 script = ExtResource("5_4mrjh")
@@ -1065,21 +1157,45 @@ script = ExtResource("16_fvipl")
 id = &"ch1_gate_b"
 kind = 1
 display_name = "閘 B"
+localized_names = Dictionary[String, String]({
+"en": "Gate B",
+"ja": "水門B"
+})
 hint = "開關在高處的平台上。"
+localized_hints = Dictionary[String, String]({
+"en": "The switch is on the high platform.",
+"ja": "スイッチは高い足場の上にある。"
+})
 
 [sub_resource type="Resource" id="Resource_8av78"]
 script = ExtResource("16_fvipl")
 id = &"ch1_gate_c"
 kind = 1
 display_name = "閘 C"
+localized_names = Dictionary[String, String]({
+"en": "Gate C",
+"ja": "水門C"
+})
 hint = "踏板在坑底。"
+localized_hints = Dictionary[String, String]({
+"en": "The pressure plate is at the bottom of the pit.",
+"ja": "踏み板は穴の底にある。"
+})
 
 [sub_resource type="Resource" id="Resource_libxf"]
 script = ExtResource("16_fvipl")
 id = &"ch1_gate_watchdog"
 kind = 1
 display_name = "隔牆"
+localized_names = Dictionary[String, String]({
+"en": "Security Wall",
+"ja": "隔壁"
+})
 hint = "隔牆由看門狗守著。"
+localized_hints = Dictionary[String, String]({
+"en": "The Watchdog is guarding the wall.",
+"ja": "隔壁は番犬が守っている。"
+})
 
 [sub_resource type="Resource" id="Resource_61r0r"]
 script = ExtResource("7_04qia")
@@ -1993,6 +2109,10 @@ style = "ladder"
 script = ExtResource("11_fqxrv")
 id = &"ch1_pawn"
 display_name = "當舖櫃台"
+localized_names = Dictionary[String, String]({
+"en": "Pawnshop Counter",
+"ja": "質屋のカウンター"
+})
 
 [sub_resource type="Resource" id="Resource_p0twf"]
 script = ExtResource("7_04qia")
@@ -2112,7 +2232,15 @@ script = ExtResource("16_fvipl")
 id = &"latch_door"
 kind = 1
 display_name = "門閂門"
+localized_names = Dictionary[String, String]({
+"en": "Latched Door",
+"ja": "かんぬきの扉"
+})
 hint = "{interact} 拉開門閂"
+localized_hints = Dictionary[String, String]({
+"en": "{interact} Unlatch the door",
+"ja": "{interact} かんぬきを外す"
+})
 
 [sub_resource type="Resource" id="Resource_kjlw4"]
 script = ExtResource("7_04qia")
@@ -2443,18 +2571,34 @@ script = ExtResource("16_fvipl")
 id = &"mezz_storeroom_lift"
 kind = 0
 display_name = "維修升降梯"
+localized_names = Dictionary[String, String]({
+"en": "Service Lift",
+"ja": "整備用リフト"
+})
 
 [sub_resource type="Resource" id="Resource_kwik1"]
 script = ExtResource("16_fvipl")
 id = &"mezz_storeroom_cabinet"
 display_name = "備品櫃"
+localized_names = Dictionary[String, String]({
+"en": "Supply Cabinet",
+"ja": "備品棚"
+})
 hint = "{interact} 拉開櫃門"
+localized_hints = Dictionary[String, String]({
+"en": "{interact} Open the cabinet",
+"ja": "{interact} 棚の扉を開ける"
+})
 
 [sub_resource type="Resource" id="Resource_o04fd"]
 script = ExtResource("16_fvipl")
 id = &"mezz_storeroom_breaker"
 kind = 3
 display_name = "備品室電箱"
+localized_names = Dictionary[String, String]({
+"en": "Storeroom Breaker Box",
+"ja": "備品室の配電盤"
+})
 
 [sub_resource type="Resource" id="Resource_yr0cf"]
 script = ExtResource("7_04qia")
@@ -2470,14 +2614,30 @@ script = ExtResource("16_fvipl")
 id = &"mezz_storeroom_cabinet_door"
 kind = 1
 display_name = "備品櫃門"
+localized_names = Dictionary[String, String]({
+"en": "Supply Cabinet Door",
+"ja": "備品棚の扉"
+})
 hint = "先去拉開備品櫃。"
+localized_hints = Dictionary[String, String]({
+"en": "Open the supply cabinet first.",
+"ja": "先に備品棚を開ける。"
+})
 
 [sub_resource type="Resource" id="Resource_iv0aq"]
 script = ExtResource("16_fvipl")
 id = &"mezz_storeroom_door"
 kind = 1
 display_name = "備品室電磁鎖門"
+localized_names = Dictionary[String, String]({
+"en": "Storeroom Magnetic Door",
+"ja": "備品室の電磁ロック扉"
+})
 hint = "先把電切斷。"
+localized_hints = Dictionary[String, String]({
+"en": "Cut the power first.",
+"ja": "先に電気を切る。"
+})
 
 [sub_resource type="Resource" id="Resource_e1qgv"]
 script = ExtResource("1_fuu4v")
@@ -2565,7 +2725,15 @@ script = ExtResource("16_fvipl")
 id = &"latch_door"
 kind = 1
 display_name = "門閂門"
+localized_names = Dictionary[String, String]({
+"en": "Latched Door",
+"ja": "かんぬきの扉"
+})
 hint = "{interact} 拉開門閂"
+localized_hints = Dictionary[String, String]({
+"en": "{interact} Unlatch the door",
+"ja": "{interact} かんぬきを外す"
+})
 
 [sub_resource type="Resource" id="Resource_7pnad"]
 script = ExtResource("7_04qia")
@@ -2646,6 +2814,10 @@ style = "hidden"
 script = ExtResource("11_fqxrv")
 id = &"ch1_pawn"
 display_name = "當舖櫃台"
+localized_names = Dictionary[String, String]({
+"en": "Pawnshop Counter",
+"ja": "質屋のカウンター"
+})
 
 [sub_resource type="Resource" id="Resource_cgb6x"]
 script = ExtResource("7_04qia")
@@ -2771,7 +2943,15 @@ script = ExtResource("16_fvipl")
 id = &"lift_plaza"
 kind = 0
 display_name = "升降梯"
+localized_names = Dictionary[String, String]({
+"en": "Lift",
+"ja": "リフト"
+})
 hint = "可以搭乘升降梯。"
+localized_hints = Dictionary[String, String]({
+"en": "You can ride the lift.",
+"ja": "リフトに乗れる。"
+})
 
 [sub_resource type="Resource" id="Resource_3p5sp"]
 script = ExtResource("7_04qia")
@@ -2973,7 +3153,15 @@ script = ExtResource("16_fvipl")
 id = &"latch_door"
 kind = 1
 display_name = "門閂門"
+localized_names = Dictionary[String, String]({
+"en": "Latched Door",
+"ja": "かんぬきの扉"
+})
 hint = "{interact} 拉開門閂"
+localized_hints = Dictionary[String, String]({
+"en": "{interact} Unlatch the door",
+"ja": "{interact} かんぬきを外す"
+})
 
 [sub_resource type="Resource" id="Resource_o10gr"]
 script = ExtResource("7_04qia")
@@ -3025,6 +3213,10 @@ id = &"approach_lounge"
 target_level = "res://data/levels/ch4_revival_lounge.tres"
 target_portal = &"lounge_factory"
 prompt = "{interact} 回復原館"
+localized_prompts = Dictionary[String, String]({
+"en": "{interact} Back to the Restoration Hall",
+"ja": "{interact} 復元館に戻る"
+})
 width = 32
 height = 68
 
@@ -3803,6 +3995,10 @@ layout_path = "res://data/levels/ch4_nursing_ward_map.json"
 script = ExtResource("11_fqxrv")
 id = &"ch1_pawn"
 display_name = "當舖櫃台"
+localized_names = Dictionary[String, String]({
+"en": "Pawnshop Counter",
+"ja": "質屋のカウンター"
+})
 
 [sub_resource type="Resource" id="Resource_so4ah"]
 script = ExtResource("3_sfgi7")
@@ -5627,56 +5823,100 @@ id = &"ah_po"
 script = ExtResource("13_rr1u8")
 id = &"melee_dagger"
 display_name = "單分子匕首"
+localized_names = Dictionary[String, String]({
+"en": "Monomolecular Dagger",
+"ja": "単分子ダガー"
+})
 
 [sub_resource type="Resource" id="Resource_2ufyx"]
 script = ExtResource("13_rr1u8")
 id = &"melee_blade"
 display_name = "熱能長刀"
+localized_names = Dictionary[String, String]({
+"en": "Thermal Blade",
+"ja": "熱刃"
+})
 
 [sub_resource type="Resource" id="Resource_t4snk"]
 script = ExtResource("13_rr1u8")
 id = &"melee_maul"
 display_name = "液壓錘"
+localized_names = Dictionary[String, String]({
+"en": "Hydraulic Maul",
+"ja": "油圧ハンマー"
+})
 
 [sub_resource type="Resource" id="Resource_w73gu"]
 script = ExtResource("13_rr1u8")
 id = &"melee_glaive"
 display_name = "離子戰戟"
+localized_names = Dictionary[String, String]({
+"en": "Ion Glaive",
+"ja": "イオングレイブ"
+})
 
 [sub_resource type="Resource" id="Resource_0udro"]
 script = ExtResource("13_rr1u8")
 id = &"melee_whip"
 display_name = "單分子鞭"
+localized_names = Dictionary[String, String]({
+"en": "Monomolecular Whip",
+"ja": "単分子ウィップ"
+})
 
 [sub_resource type="Resource" id="Resource_cy31d"]
 script = ExtResource("13_rr1u8")
 id = &"launcher"
 display_name = "震爆榴彈發射器"
+localized_names = Dictionary[String, String]({
+"en": "Shock Grenade Launcher",
+"ja": "ショックグレネードランチャー"
+})
 
 [sub_resource type="Resource" id="Resource_k1vd4"]
 script = ExtResource("13_rr1u8")
 id = &"laser"
 display_name = "維修切割光束"
+localized_names = Dictionary[String, String]({
+"en": "Maintenance Cutting Beam",
+"ja": "整備用切断ビーム"
+})
 
 [sub_resource type="Resource" id="Resource_kmbda"]
 script = ExtResource("13_rr1u8")
 id = &"rifle"
 display_name = "K-7 守衛步槍"
+localized_names = Dictionary[String, String]({
+"en": "K-7 Guard Rifle",
+"ja": "K-7 警備ライフル"
+})
 
 [sub_resource type="Resource" id="Resource_bj40u"]
 script = ExtResource("13_rr1u8")
 id = &"spread"
 display_name = "碎骨霰彈槍"
+localized_names = Dictionary[String, String]({
+"en": "Bonebreaker Shotgun",
+"ja": "ボーンブレイカー"
+})
 
 [sub_resource type="Resource" id="Resource_i8hcx"]
 script = ExtResource("13_rr1u8")
 id = &"smg"
 display_name = "蜂鳴衝鋒槍"
+localized_names = Dictionary[String, String]({
+"en": "Buzz SMG",
+"ja": "バズ SMG"
+})
 
 [sub_resource type="Resource" id="Resource_jusix"]
 script = ExtResource("13_rr1u8")
 id = &"railgun"
 display_name = "清理隊磁軌槍"
+localized_names = Dictionary[String, String]({
+"en": "Cleanup Crew Railgun",
+"ja": "清掃隊のレールガン"
+})
 
 [sub_resource type="Resource" id="Resource_5de20"]
 script = ExtResource("4_kb2ry")
@@ -5685,6 +5925,10 @@ script = ExtResource("4_kb2ry")
 script = ExtResource("12_tnruj")
 id = &"shield_cell"
 display_name = "護盾電池"
+localized_names = Dictionary[String, String]({
+"en": "Shield Cell",
+"ja": "シールド電池"
+})
 
 [sub_resource type="Resource" id="Resource_82a65"]
 script = ExtResource("5_4mrjh")
@@ -5695,6 +5939,10 @@ display_name = "天穹宣傳單"
 script = ExtResource("12_tnruj")
 id = &"med_injector"
 display_name = "醫療針"
+localized_names = Dictionary[String, String]({
+"en": "Med Injector",
+"ja": "回復注射"
+})
 
 [sub_resource type="Resource" id="Resource_lkvnh"]
 script = ExtResource("4_kb2ry")
@@ -5719,6 +5967,10 @@ display_name = "貨運清單"
 
 [sub_resource type="Resource" id="Resource_6jmf0"]
 script = ExtResource("11_fqxrv")
+localized_names = Dictionary[String, String]({
+"en": "Supply Counter",
+"ja": "補給所"
+})
 
 [sub_resource type="Resource" id="Resource_u320c"]
 script = ExtResource("1_fuu4v")
@@ -5800,7 +6052,15 @@ script = ExtResource("16_fvipl")
 id = &"gate_custodian"
 kind = 1
 display_name = "轉運站閘門"
+localized_names = Dictionary[String, String]({
+"en": "Transfer Station Gate",
+"ja": "中継駅のゲート"
+})
 hint = "閘門由看守長守著。"
+localized_hints = Dictionary[String, String]({
+"en": "The Chief Custodian is guarding the gate.",
+"ja": "ゲートは看守長が守っている。"
+})
 
 [sub_resource type="Resource" id="Resource_k5fqm"]
 script = ExtResource("5_4mrjh")
@@ -5811,6 +6071,10 @@ display_name = "升降井維護備忘"
 script = ExtResource("13_rr1u8")
 id = &"laser"
 display_name = "維修切割光束"
+localized_names = Dictionary[String, String]({
+"en": "Maintenance Cutting Beam",
+"ja": "整備用切断ビーム"
+})
 
 [sub_resource type="Resource" id="Resource_sbeew"]
 script = ExtResource("5_4mrjh")
@@ -5831,16 +6095,28 @@ display_name = "夾層區居民通知"
 script = ExtResource("13_rr1u8")
 id = &"spread"
 display_name = "碎骨霰彈槍"
+localized_names = Dictionary[String, String]({
+"en": "Bonebreaker Shotgun",
+"ja": "ボーンブレイカー"
+})
 
 [sub_resource type="Resource" id="Resource_gh5ew"]
 script = ExtResource("13_rr1u8")
 id = &"rifle"
 display_name = "K-7 守衛步槍"
+localized_names = Dictionary[String, String]({
+"en": "K-7 Guard Rifle",
+"ja": "K-7 警備ライフル"
+})
 
 [sub_resource type="Resource" id="Resource_cbwt2"]
 script = ExtResource("13_rr1u8")
 id = &"smg"
 display_name = "蜂鳴衝鋒槍"
+localized_names = Dictionary[String, String]({
+"en": "Buzz SMG",
+"ja": "バズ SMG"
+})
 
 [sub_resource type="Resource" id="Resource_pi210"]
 script = ExtResource("5_4mrjh")
@@ -5864,38 +6140,78 @@ script = ExtResource("4_kb2ry")
 script = ExtResource("12_tnruj")
 id = &"shield_cell"
 display_name = "護盾電池"
+localized_names = Dictionary[String, String]({
+"en": "Shield Cell",
+"ja": "シールド電池"
+})
 
 [sub_resource type="Resource" id="Resource_46me0"]
 script = ExtResource("16_fvipl")
 id = &"lift_tall"
 kind = 0
 display_name = "升降梯"
+localized_names = Dictionary[String, String]({
+"en": "Lift",
+"ja": "リフト"
+})
 hint = "可以搭乘升降梯。"
+localized_hints = Dictionary[String, String]({
+"en": "You can ride the lift.",
+"ja": "リフトに乗れる。"
+})
 
 [sub_resource type="Resource" id="Resource_7rxda"]
 script = ExtResource("16_fvipl")
 id = &"gate_a"
 kind = 1
 display_name = "閘門"
+localized_names = Dictionary[String, String]({
+"en": "Gate",
+"ja": "ゲート"
+})
 hint = "找同色的開關。"
+localized_hints = Dictionary[String, String]({
+"en": "Find the switch of the same color.",
+"ja": "同じ色のスイッチを探す。"
+})
 
 [sub_resource type="Resource" id="Resource_ybo3j"]
 script = ExtResource("12_tnruj")
 id = &"med_injector"
 display_name = "醫療針"
+localized_names = Dictionary[String, String]({
+"en": "Med Injector",
+"ja": "回復注射"
+})
 
 [sub_resource type="Resource" id="Resource_rpt1j"]
 script = ExtResource("16_fvipl")
 id = &"gate_b"
 kind = 1
 display_name = "閘門"
+localized_names = Dictionary[String, String]({
+"en": "Gate",
+"ja": "ゲート"
+})
 hint = "找藍色的開關。"
+localized_hints = Dictionary[String, String]({
+"en": "Find the blue switch.",
+"ja": "青いスイッチを探す。"
+})
 
 [sub_resource type="Resource" id="Resource_k5q7t"]
 script = ExtResource("16_fvipl")
 id = &"switch_b"
 display_name = "藍色閘門開關"
+localized_names = Dictionary[String, String]({
+"en": "Blue Gate Switch",
+"ja": "青いゲートのスイッチ"
+})
 hint = "{interact} 扳開關"
+localized_hints = Dictionary[String, String]({
+"en": "{interact} Flip the switch",
+"ja": "{interact} スイッチを入れる"
+})
 
 [sub_resource type="Resource" id="Resource_scvch"]
 script = ExtResource("14_xqojo")
@@ -5909,7 +6225,15 @@ script = ExtResource("16_fvipl")
 id = &"power_switch"
 kind = 3
 display_name = "電力開關"
+localized_names = Dictionary[String, String]({
+"en": "Power Switch",
+"ja": "電源スイッチ"
+})
 hint = "{interact} 切斷這一區的電源"
+localized_hints = Dictionary[String, String]({
+"en": "{interact} Cut the power to this area",
+"ja": "{interact} この区画の電気を切る"
+})
 
 [sub_resource type="Resource" id="Resource_88slo"]
 script = ExtResource("4_kb2ry")
@@ -5920,7 +6244,15 @@ script = ExtResource("16_fvipl")
 id = &"lift"
 kind = 0
 display_name = "升降梯"
+localized_names = Dictionary[String, String]({
+"en": "Lift",
+"ja": "リフト"
+})
 hint = "可以搭乘升降梯。"
+localized_hints = Dictionary[String, String]({
+"en": "You can ride the lift.",
+"ja": "リフトに乗れる。"
+})
 
 [sub_resource type="Resource" id="Resource_3y6gj"]
 script = ExtResource("14_xqojo")
@@ -5940,10 +6272,22 @@ size_tiles = Vector2i(1, 4)
 script = ExtResource("16_fvipl")
 id = &"switch_a"
 display_name = "閘門開關"
+localized_names = Dictionary[String, String]({
+"en": "Gate Switch",
+"ja": "ゲートのスイッチ"
+})
 hint = "{interact} 扳開關"
+localized_hints = Dictionary[String, String]({
+"en": "{interact} Flip the switch",
+"ja": "{interact} スイッチを入れる"
+})
 
 [sub_resource type="Resource" id="Resource_jy2c2"]
 script = ExtResource("11_fqxrv")
+localized_names = Dictionary[String, String]({
+"en": "Supply Counter",
+"ja": "補給所"
+})
 
 [sub_resource type="Resource" id="Resource_awwr2"]
 script = ExtResource("1_fuu4v")
@@ -6161,7 +6505,7 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch3_plaza.tres": "cde5bfef5befab469e226246a8104877d47d8d11078710040b264bc7159ae134",
 "res://data/levels/ch3_pump.tres": "05e4d37c4e9a461c9b56baa4a69694466ccd07a8191af51c7fa59c1379b5c4c1",
 "res://data/levels/ch3_showroom.tres": "aba1788b519d4e12c5b5235ac5c9ec6db79a56dd0a9bcbad51d0ccea68ea69be",
-"res://data/levels/ch4_factory_approach.tres": "ba3efd14cf61294370418fd4ea58259bb89965e0275c047bc884f5b04c8e056f",
+"res://data/levels/ch4_factory_approach.tres": "14f3d82f6565cfd1a8b94f7c529d0b5273237653e4c6fe5bcb42c9b42b46359a",
 "res://data/levels/ch4_factory_cleaning.tres": "d9e2a26300cbca26c2c0f6e7b2896f7dee3fc4ad41e243615f95d61dd2c920da",
 "res://data/levels/ch4_factory_loading.tres": "ba2b0b00aae5a1b4cb45435870f338f07b22412c76e7238f67a6aa9a22bcd990",
 "res://data/levels/ch4_factory_office.tres": "54993eb0fe04e19d70e8aee8648575263afd339d377734729a524896293982ca",
@@ -6195,7 +6539,7 @@ digests = Dictionary[String, String]({
 "res://data/levels/level_01.tres": "dc1ce65a0e943da89b506a7ddd438bcd904ef6f76c87832939346c2e675ec8ac",
 "res://data/levels/level_02.tres": "2da0dc7eda51fc00c6ea11ca9da6af34fddb8c330759c960ce3ae1f6c55c132a",
 "res://data/minigames/ch2_pawnshop_appraisal.tres": "1f65ca40f21b7f05b1ced3eff03be144865336372188eb6ffbc2af87fc035e7d",
-"res://data/npcs/ah_po.tres": "3cd6782fbfc78e4c50f5ebfb8a38fcad6f5abe0f59c5f99d30123fe69811a282",
+"res://data/npcs/ah_po.tres": "4e86904ec5159aa0ad2df99b382d61064b64d3e7dbc524bfabe0d5e9231374ee",
 "res://data/npcs/ch1_ali_lounge.tres": "1e22efdd50ea25d1bf741f8054d669c0686233c57547f443c26a4e70709db973",
 "res://data/npcs/ch1_ali_stall.tres": "eb9610a14f0b7e06ad2b92bc001dac4bdb438995cb2d44fb5a4e9160bb211002",
 "res://data/npcs/ch1_duty_roster.tres": "4c1f5d2f67e05c7482f3e8b69954891df5f137d897a123f74450fe4d11aca290",
@@ -6374,7 +6718,7 @@ digests = Dictionary[String, String]({
 "res://data/npcs/ch6_yard_gauge.tres": "b53a5a4c6cf4d49bfda7f9bac90d5c74f61cf933a8426e2d6c8797e1b893ce34",
 "res://data/npcs/ch6_yard_rigger.tres": "6ab03aeb8900e3d8c32859ae4f38c398a6f73adb3e0b7812ee2385ec0901ede4",
 "res://data/npcs/height_marks.tres": "d27e662a987eea97addd25019c7f4aa5047496a2c370620ee9981793325577b2",
-"res://data/npcs/night_worker.tres": "e079e75c717484e8e0e1e54e1b55b31ff0b0d3fc0f82ba706088357e50b40211",
+"res://data/npcs/night_worker.tres": "376f5c8ea3b6b8d3a2b4d6fe0c09b4348aec046d20b0b1b43d3c1abeaaa1b8f9",
 "res://data/npcs/nurse.tres": "e9848a827dce068c7d53ed27859fb026fd4f320a1749dc919103b51ec95ce562",
 "res://data/npcs/repairman_chen.tres": "14a981cb9b6d75ca8abcb09921e6135c2f65d0cfa94226175e7fcbc1e92e3d45",
 "res://data/npcs/resident.tres": "c8f2b16c66771daffd3532cda401d0fa9dd989a607012652f4cfe71a23c8cd94",
@@ -6400,7 +6744,7 @@ digests = Dictionary[String, String]({
 "res://data/props/ch1_training_range.tres": "6b8fadc62b491e08974f2bbaa4e13a8dd9f48cac94020a81c4f140854554c9dd",
 "res://data/props/ch1_training_target.tres": "5baffeddd980ff705f35aee1df70e10fdf276c9e7995c29e65e9843a6e166c5a",
 "res://data/props/ch1_training_target_high.tres": "30251cd1931ccc29839525dde33d9694ec59a3aae61f7085a2463b64c175f332",
-"res://data/props/ch1_training_trainer.tres": "8d18137594665f85947e41601a045520508b9d046547cd6d04d7387a09c71902",
+"res://data/props/ch1_training_trainer.tres": "42a0f881d22a8fbe7b2c8572b2a1fdca4f1e14396b3ac90e89a77468a9fe709e",
 "res://data/props/ch1_training_workbench.tres": "7d8f38426402a25df481aa477cdf249c889e22d44c938cfb0a7f75f59739973c",
 "res://data/props/ch2_roof_combo_target.tres": "777e63e60bb1be47d7081bb1d88381b466cb30b25389552632e18f53dd853301",
 "res://data/props/ch3_clinic_cracked_partition.tres": "423a5178345e3675cb2bc1dd7d331d4228304ed3dea0f67a0df83b3d56bd9134",
@@ -6437,7 +6781,7 @@ digests = Dictionary[String, String]({
 "res://data/props/power_switch.tres": "8bc621a0bf4c401a81185769d424b766cfbc1100d771986428c97acf97e67eff",
 "res://data/props/puzzle_vault_gate.tres": "01d71af53d4f092230bc2cb9bd4013fa8bc7e595eaebea9d684c7e469289a3da",
 "res://data/props/puzzle_vault_lever.tres": "cc642ce45b4752bff71b382099740492c2494eb53b8caf30c5453fb80c50d673",
-"res://data/props/recycle_curtain.tres": "05d6c2a6d672b19ea4ef7509c757d0c7de5c8def8ed9b7039bb7fafa649953f7",
+"res://data/props/recycle_curtain.tres": "c77b6e702fa11fd95b9a1dd13dd5122fb73ff2144c5d60e930f22e7c2aeaed4e",
 "res://data/props/steam_valve.tres": "30af11243e5515baccbf9a17c8ed9c4ce023fcbd7d1a14ed2484f10fd9676a44",
 "res://data/props/suspended_crate_low.tres": "ff87a8764acc5b563bc6cfbbe209bf307a0d677d2cb0d4245ec59d8a52c85895",
 "res://data/props/suspended_crate_quiet.tres": "2431afc50ba341923aaa08e7aaed4a3a91553078609ae16a378be2c524c46f91",

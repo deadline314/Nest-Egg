@@ -33,6 +33,11 @@ extends Resource
 @export var story_item: StoryItemData
 ## 領取時顯示的提示；空白時依內容自動產生。
 @export var reward_text: String = ""
+@export var localized_reward_text: Dictionary[String, String] = {}
+
+
+func reward_text_for(language: String) -> String:
+	return StoryLocale.optional_text(localized_reward_text, language, reward_text)
 
 
 ## 交給 StoryRules 判斷的原件條件；只有設定了才建立字典。

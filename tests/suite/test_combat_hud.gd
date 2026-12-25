@@ -17,6 +17,7 @@ func run() -> void:
 	await _test_tooltips()
 	await _test_cyber_motion()
 	await _test_reload_prompt_clearance()
+	await _test_reload_hint_words()
 	await _test_corner_instrument_obstacles()
 	await _test_yield()
 	await _test_ammo_and_pulse()
@@ -58,6 +59,51 @@ func _test_yield() -> void:
 	await end_level(level)
 
 
+## 通用短句三種語言都有、要填的格子一樣多，分到同一種橫幅（NE-684）。
+func _check_notice_languages() -> void:
+	var before := Story.language
+	for key: StringName in NoticeText.COPY:
+		var kinds := {}
+		var slots := {}
+		for language: String in ["zh", "ja", "en"]:
+			Story.set_language(language)
+			var text := NoticeText.of(key)
+			check(not text.strip_edges().is_empty(), "notice %s has %s text" % [key, language])
+			kinds[Hud._toast_kind(text)] = true
+			slots[text.count("%")] = true
+		check(kinds.size() == 1 and slots.size() == 1, "notice %s is the same kind with the same blanks in every language" % key)
+	Story.set_language(before)
+
+
+## 準星下的換彈提示跟著手把、改鍵與語言換（NE-684）。
+func _test_reload_hint_words() -> void:
+	var level := await start_level(PropsSuite.level_data())
+	var ring := level.hud.ammo_ring
+	var before := Story.language
+	var was_pad := InputBindings.using_gamepad
+	var old_code := InputBindings.get_code(&"reload", 0)
+	for language: String in ["zh", "ja", "en"]:
+		Story.set_language(language)
+		for pad: bool in [false, true]:
+			InputBindings._set_device(not pad)
+			InputBindings._set_device(pad, 0 if pad else -1)
+			check(ring._hint_key == InputBindings.primary_label(&"reload") and ring._hint_text == NoticeText.of(&"reload"),
+					"the reload hint shows the %s key in %s (%s %s)" % ["pad" if pad else "keyboard", language, ring._hint_key, ring._hint_text])
+			var screen := ring.get_viewport_rect()
+			for corner: Vector2 in [Vector2.ZERO, screen.size]:
+				ring._point = corner
+				check(screen.encloses(ring._hint_rect()), "the reload hint stays on screen at %s" % corner)
+	InputBindings._set_device(false)
+	InputBindings._codes[&"reload"][0] = KEY_T
+	InputBindings.bindings_changed.emit()
+	check(ring._hint_key == "T", "a rebound key shows in the reload hint (%s)" % ring._hint_key)
+	InputBindings._codes[&"reload"][0] = old_code
+	Story.set_language(before)
+	InputBindings._set_device(was_pad)
+	InputBindings.bindings_changed.emit()
+	await end_level(level)
+
+
 func _test_reload_prompt_clearance() -> void:
 	var level := await start_level(PropsSuite.level_data())
 	var ring := level.hud.ammo_ring
@@ -68,7 +114,7 @@ func _test_reload_prompt_clearance() -> void:
 	var bounds_for_ring: Callable = PromptLayout._obstacles.get(ring, Callable())
 	var reserved: Rect2 = bounds_for_ring.call() if bounds_for_ring.is_valid() else Rect2()
 	var to_world := level.get_viewport().get_canvas_transform().affine_inverse()
-	check(reserved.has_point(to_world * ring._point) and reserved.has_point(to_world * (ring._point + Vector2(-15, 24))),
+	check(reserved.has_point(to_world * ring._point) and reserved.has_point(to_world * (ring._hint_rect().get_center())),
 			"world prompts leave the low-ammo hint and reticle readable together")
 	if bounds_for_ring.is_valid():
 		check(loadout.start_reload(), "the equipped magazine starts a reload")
@@ -362,6 +408,7 @@ func _test_banner_kinds() -> void:
 	check(Hud._toast_kind("取得 醫療針") == UiBanner.Kind.ITEM, "取得類提示是物品橫幅")
 	check(Hud._toast_kind("警告：回收部接近") == UiBanner.Kind.WARNING, "警告類提示是警告橫幅")
 	check(Hud._toast_kind("檢查點") == UiBanner.Kind.INFO, "其他是一般橫幅")
+	_check_notice_languages()
 	var level := await start_level(PropsSuite.level_data())
 	level.hud.show_toast("檢查點已啟用")
 	await frames(10)

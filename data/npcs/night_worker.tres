@@ -16,6 +16,7 @@ scene = &"npc_worker_2"
 min_talks = 1
 consumable = ExtResource("4_med")
 reward_text = "工人從抽屜翻出一支醫療針"
+localized_reward_text = Dictionary[String, String]({"en": "The worker digs a med injector out of a drawer", "ja": "作業員が引き出しから医療注射器を出してくれた"})
 
 [resource]
 script = ExtResource("1_npc")

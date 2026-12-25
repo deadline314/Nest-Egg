@@ -87,7 +87,7 @@ func _on_scene_finished(scene: StringName) -> void:
 
 func _answer(flag: StringName) -> void:
 	if flag == PAWNED and StoryItems.transfer(ITEM):
-		EventBus.toast_requested.emit("信用點 +%d" % Progression.add_credits(PAWN_CREDITS))
+		EventBus.toast_requested.emit(NoticeText.of(&"credits_up") % Progression.add_credits(PAWN_CREDITS))
 	_write(flag)
 
 

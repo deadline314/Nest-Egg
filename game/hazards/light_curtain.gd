@@ -93,7 +93,7 @@ func _tick_armed(player: Player) -> void:
 	elif x >= _start_x and x <= _start_x + float(START_WINDOW_TILES * _tile):
 		phase = Phase.RUNNING
 		front_x = _start_x - float(data.lead_tiles * _tile)
-		EventBus.toast_requested.emit(data.hint)
+		EventBus.toast_requested.emit(data.hint_for(Story.language))
 		started.emit()
 
 

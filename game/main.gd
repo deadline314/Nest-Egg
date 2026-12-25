@@ -276,7 +276,7 @@ func _start_run(difficulty: DifficultyData, everything := false) -> void:
 	_bind_navigation()
 	# 選單已明確確認覆寫；新輪先落起點，載入失敗不復活舊輪。
 	if not _run_store.write(RunSnapshot.capture(_level_path, {"loadout": GameState.checkpoint_loadout.duplicate(true), "world": {}, "position": [-1, -1], "health": difficulty.player_max_health}), true):
-		EventBus.toast_requested.emit("新遊戲還沒存到，等一下會再存。原本的存檔還在。")
+		EventBus.toast_requested.emit(NoticeText.of(&"run_not_saved"))
 	if await _route_frame():
 		await _load_level(Transition.SYSTEM)
 
@@ -512,7 +512,7 @@ func _commit_area_route(level_path: String) -> void:
 		if source != null:
 			source.cancel_area_route()
 		GameState.pending_portal = &""
-		EventBus.toast_requested.emit("這條路通往%s，目前還沒做到。" % CampaignEdition.current().chapter_title(target.chapter))
+		EventBus.toast_requested.emit(NoticeText.of(&"not_built") % CampaignEdition.current().chapter_title(target.chapter, Story.language))
 		return
 	# 撤回未完成演出的暫定效果，再保存新區入口；入口Portal由實際路由保留。
 	var portal := GameState.pending_portal

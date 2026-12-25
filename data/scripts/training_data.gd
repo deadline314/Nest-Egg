@@ -34,6 +34,7 @@ enum Kind {
 @export var fail_flag: StringName = &""
 ## 之後再失誤時的一句提示。
 @export var fail_repeat_text: String = ""
+@export var localized_fail_repeat_text: Dictionary[String, String] = {}
 ## 判定範圍（像素，以站的腳底為中心）：REACH／TRAINER 的有效距離、TARGET／DUMMY 的受擊框大小、DASH_LINE 的高度。
 @export var reach: Vector2 = Vector2(40, 64)
 ## 畫在地圖上的高度（像素）。
@@ -50,6 +51,10 @@ func prompt_text(language: String) -> String:
 		return localized
 	var fallback: String = prompt_translations.get(StoryLocale.FALLBACK, "")
 	return fallback if not fallback.is_empty() else prompt
+
+
+func fail_repeat_text_for(language: String) -> String:
+	return StoryLocale.optional_text(localized_fail_repeat_text, language, fail_repeat_text)
 
 
 func validate() -> PackedStringArray:

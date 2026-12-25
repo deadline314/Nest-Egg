@@ -14,6 +14,10 @@ const EMPTY_TIME := 0.9
 const DONE_TIME := 0.22
 const RELOAD_TEXT_OFFSET := Vector2(-16, 25)
 const RELOAD_TEXT_SIZE := 8
+## 低彈提示：按鍵與字並排，中心在準星正下方這麼遠；離畫面邊緣至少留這麼多。
+const HINT_DROP := 30.0
+const HINT_GAP := 4.0
+const HINT_EDGE := 6.0
 
 var presence := HudPresence.new()
 var weapon_name := ""
@@ -38,7 +42,9 @@ var _empty_left := 0.0
 var _reload_progress := 0.0
 var _reloading := false
 var _done_left := 0.0
-var _low_reload_hint := ""
+var _hint_key := ""
+var _hint_text := ""
+var _hint_size := Vector2.ZERO
 var _measured_label := ""
 var _measured_width := 0.0
 
@@ -73,12 +79,26 @@ func is_low() -> bool:
 
 
 func _refresh_reload_hint() -> void:
-	_low_reload_hint = reload_hint_text()
+	_hint_key = InputBindings.primary_label(&"reload")
+	_hint_text = NoticeText.of(&"reload")
+	var cap := Keycap.size_of(_hint_key)
+	_hint_size = Vector2(cap.x + HINT_GAP + UiKit.font().get_string_size(_hint_text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_BODY).x, cap.y)
+	queue_redraw()
 
 
-## 「R 換彈」：準星旁的低彈提示與角落儀表的空匣帶共用同一句。
-static func reload_hint_text() -> String:
-	return "%s 換彈" % InputBindings.code_label(InputBindings.get_code(&"reload", 0))
+## 低彈提示佔的範圍；準星靠近畫面邊緣時往內讓，字不會被切掉。
+func _hint_rect() -> Rect2:
+	var at := _point + Vector2(-_hint_size.x * 0.5, HINT_DROP - _hint_size.y * 0.5)
+	var edge := Vector2.ONE * HINT_EDGE
+	return Rect2(at.clamp(edge, (get_viewport_rect().size - _hint_size - edge).max(edge)), _hint_size)
+
+
+func _draw_low_hint(alpha: float) -> void:
+	var rect := _hint_rect()
+	var cap := Keycap.size_of(_hint_key)
+	Keycap.draw(self, Rect2(rect.position, cap), _hint_key, alpha)
+	var baseline := rect.get_center().y + UiKit.FS_BODY * 0.36
+	_shadowed(Vector2(rect.position.x + cap.x + HINT_GAP, baseline), _hint_text, UiKit.FS_BODY, Color(UiStyle.color(&"ink"), alpha))
 
 
 ## 角落儀表（HudRules.corner_layout）已經顯示武器名與換彈進度，準星旁只留弧線與按鍵提示。
@@ -97,7 +117,10 @@ func _show_low_hint() -> bool:
 func _prompt_obstacle_rect() -> Rect2:
 	if not is_visible_in_tree() or presence.alpha <= 0.01 or not _has_mag:
 		return Rect2()
-	var label := (_reload_label() if not _corner_instruments() else "") if _reloading else (_low_reload_hint if _show_low_hint() else "")
+	var to_world := get_viewport().get_canvas_transform().affine_inverse()
+	if _show_low_hint():
+		return to_world * _hint_rect().merge(Rect2(_point - Vector2(RADIUS, RADIUS), Vector2.ONE * RADIUS * 2.0))
+	var label := _reload_label() if _reloading and not _corner_instruments() else ""
 	if label.is_empty():
 		return Rect2()
 	if label != _measured_label:
@@ -105,7 +128,7 @@ func _prompt_obstacle_rect() -> Rect2:
 		_measured_width = UiKit.font().get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, RELOAD_TEXT_SIZE).x
 	var box := Rect2(_point + Vector2(RELOAD_TEXT_OFFSET.x - 2, -16),
 			Vector2(maxf(36.0, _measured_width + 4.0), RELOAD_TEXT_OFFSET.y + 18.0))
-	return get_viewport().get_canvas_transform().affine_inverse() * box
+	return to_world * box
 
 
 func _process(delta: float) -> void:
@@ -152,7 +175,7 @@ func _on_loadout_changed(loadout: Loadout) -> void:
 	ammo = new_ammo
 	reserve = loadout.reserve_in(slot) if weapon != null else 0
 	if weapon != null:
-		weapon_name = weapon.short_name if not weapon.short_name.is_empty() else weapon.display_name
+		weapon_name = weapon.short_name_for(Story.language)
 		max_ammo = weapon.magazine_size
 		ammo_per_shot = maxi(1, weapon.ammo_per_shot)
 		weapon_color = weapon.color
@@ -178,8 +201,7 @@ func _draw() -> void:
 		var intensity := lerpf(1.0, 2.2, _flash_scale)
 		_draw_reload_arc(p, 1.0, LightKit.glow(UiStyle.color(&"accent"), intensity), _done_left / DONE_TIME * alpha)
 	elif _show_low_hint():
-		_shadowed(p + RELOAD_TEXT_OFFSET, _low_reload_hint, RELOAD_TEXT_SIZE,
-				Color(LightKit.glow(UiStyle.color(&"accent"), 1.6), 0.8 * alpha))
+		_draw_low_hint(alpha)
 	if _name_left > 0.0 and not _corner_instruments():
 		var k := minf(1.0, _name_left / 0.3)
 		var offset := -10.0 if _reduce_motion else -10.0 + 3.0 * (1.0 - k)

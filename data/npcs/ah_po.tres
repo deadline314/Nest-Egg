@@ -15,6 +15,7 @@ scene = &"npc_ahpo_2"
 min_talks = 1
 credits = 150
 reward_text = "阿婆把零錢塞進你口袋：信用點 +150"
+localized_reward_text = Dictionary[String, String]({"en": "The old lady stuffs some change into your pocket: Credits +150", "ja": "おばあさんが小銭をポケットに入れてくれた：クレジット +150"})
 
 [resource]
 script = ExtResource("1_npc")

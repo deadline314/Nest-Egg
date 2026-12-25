@@ -205,7 +205,7 @@ func _on_failed() -> void:
 		GameState.set_flag(data.fail_flag)
 		publish_failure()
 	elif not data.fail_repeat_text.is_empty():
-		EventBus.toast_requested.emit(data.fail_repeat_text)
+		EventBus.toast_requested.emit(data.fail_repeat_text_for(Story.language))
 
 
 func publish_failure() -> void:

@@ -182,7 +182,7 @@ func _report(force: bool) -> void:
 			progress = _active_left / maxf(0.01, _ability.duration)
 		elif _cooldown_left > 0.0:
 			progress = 1.0 - _cooldown_left / maxf(0.01, _ability.cooldown)
-	EventBus.player_cyber_changed.emit(charge, is_ready(), _ability.display_name if _ability != null else "", progress)
+	EventBus.player_cyber_changed.emit(charge, is_ready(), _ability.display_name_for(Story.language) if _ability != null else "", progress)
 
 
 func _show_overclock() -> void:

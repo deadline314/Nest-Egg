@@ -90,7 +90,7 @@ func _draw() -> void:
 		var t := _age[i] / LIFETIME
 		var color: Color = UiStyle.color(ROLES.get(_kind[i], &"ink"))
 		color.a = 1.0 - t * t
-		var text := "擋" if _kind[i] == &"blocked" else str(_value[i])
+		var text := NoticeText.of(&"blocked") if _kind[i] == &"blocked" else str(_value[i])
 		var p := _pos[i] + Vector2(-4.0, -RISE_SPEED * t)
 		draw_set_transform(p, 0.0, unit)
 		PixelText.draw(self, Vector2.ONE, text, PixelText.CELL, Color(0, 0, 0, color.a * 0.7))

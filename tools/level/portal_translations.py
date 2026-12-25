@@ -28,6 +28,7 @@ PROMPTS = {
     "走高架員工捷徑": ("Take the staff shortcut on the catwalk", "高い足場の近道を通る"),
     "沿員工捷徑回裝卸帶": ("Take the staff shortcut back to the loading bay", "従業員の近道で荷さばき場に戻る"),
     "沿連廊去復原館": ("Take the walkway to the Restoration Hall", "渡り廊下で復元館へ行く"),
+    "回復原館": ("Back to the Restoration Hall", "復元館に戻る"),
     "去舊廠房": ("Go to the old factory", "旧工場へ行く"),
     "進舊廠裝卸帶": ("Enter the old factory's loading bay", "旧工場の荷さばき場に入る"),
     "從貨門回外廊": ("Go back out through the loading door", "搬入口から外廊下に戻る"),
