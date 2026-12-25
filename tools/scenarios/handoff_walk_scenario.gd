@@ -103,3 +103,11 @@ func _room(path: String) -> void:
 			return
 		await get_tree().process_frame
 	push_error("[handoff_walk] %s 沒有載入" % path)
+
+
+## 準心放在人的前面一點：錄影時視窗看不見，滑鼠停在別處的話鏡頭會偏到一邊。
+func _aim_ahead() -> void:
+	var motion := InputEventMouseMotion.new()
+	motion.position = Vector2(get_window().size) * Vector2(0.6, 0.55)
+	motion.global_position = motion.position
+	Input.parse_input_event(motion)
