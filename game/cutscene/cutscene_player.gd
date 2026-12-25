@@ -835,6 +835,7 @@ func _do_scene(step: Dictionary) -> void:
 	if _stage != null:
 		_stage.queue_free()
 		_actors.clear()
+	_dialogue.set_cast(SpeakerPortraits.cast_of(_steps))
 	_stage = StageLibrary.build(id) if stage_exists else StageLibrary.Stage.new()
 	_stage_art = TextBoxPlacement.stage_art(StageLibrary.definition(id)) if stage_exists else TextBoxPlacement.DEFAULT_ART
 	var initial_states: Variant = step.get("prop_states", {})

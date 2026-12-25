@@ -6,7 +6,7 @@
 from __future__ import annotations
 
 import shop_staging
-from build_ch1_story import fade, wait
+from build_ch1_story import fade, say, wait
 
 SPEAKERS = {
     "blade_collector": {"name": "拿刀的收帳人", "color": "#d9b23c", "portrait": "res://art/portraits/system.png"},
@@ -95,24 +95,20 @@ def scenes() -> dict[str, dict]:
         if len(lines) > 1:
             built[ident] = {"mode": "dialogue", "map_interaction": True, "lines": _lines(lines)}
         else:
-            built[ident] = {"mode": "animated", "overlay": True, "steps": [_say(*lines[0])]}
+            built[ident] = {"mode": "animated", "overlay": True, "steps": [say(*lines[0])]}
     built["ch1_o_counter"] = _staged([
-        *shop_staging.opening_counter(_say, wait),
+        *shop_staging.opening_counter(say, wait),
         {"do": "choice", "text": "這張湯票要怎麼辦？", "default": "keep", "options": [
             {"id": ident, "text": text, "target": f"ch1_o_{ident}"} for ident, text in OPTIONS]}])
     for ident, lines in ANSWERS.items():
-        built[ident] = {**_staged([*shop_staging.opening_answer(ident.removeprefix("ch1_o_"), [_say(*line) for line in lines], wait)]),
+        built[ident] = {**_staged([*shop_staging.opening_answer(ident.removeprefix("ch1_o_"), [say(*line) for line in lines], wait)]),
                         "then": BATTERY, "skip_then": "play"}
-    built[BATTERY] = _staged(shop_staging.opening_battery(_say, wait, fade))
+    built[BATTERY] = _staged(shop_staging.opening_battery(say, wait, fade))
     return built
 
 
 def _staged(steps) -> dict:
     return {"mode": "animated", "pose_policy": "supported", "budget": 40.0, "steps": list(steps)}
-
-
-def _say(speaker, text) -> dict:
-    return {"do": "say", "speaker": speaker, "text": text}
 
 
 def _lines(pairs) -> list[dict]:

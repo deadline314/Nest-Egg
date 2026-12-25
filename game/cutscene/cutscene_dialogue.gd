@@ -1,6 +1,6 @@
 class_name CutsceneDialogue
 extends Control
-## 過場的對話：底部一片暗暈、側邊淡入的頭像、反白的名字、逐字淡入與說話聲（design/23-dialogue-voice）。
+## 過場的對話：底部一片暗暈、面對面的頭像（SpeakerPortraits）、反白的名字、逐字淡入與說話聲（design/23-dialogue-voice）。
 ## 說話風格：normal、whisper（低語：字偏暗、慢、氣聲）、shout（喊：字出得快，不抖）、noise（雜訊：前緣的字閃一下）。
 ## 文字與說話聲共用 LineSpeech 的時鐘，標點處一起停。
 
@@ -11,33 +11,26 @@ const SIDE_MARGIN := BOX_RECT.position.x
 ## 對話框改到上方時（下方會蓋住演員的上半身，NE-492），框頂離安全範圍上緣的距離。
 const TOP_GAP := 8.0
 const BOTTOM_MARGIN := SAFE_BOTTOM_GAP - BOX_RECT.size.y
-const PORTRAIT_SIZE := 60.0
-const PORTRAIT_INSET := Vector2(10.0, 8.0)
-const PORTRAIT_SLIDE := 6.0
+const PORTRAIT_SIZE := 52.0
+const PORTRAIT_INSET := Vector2(14.0, 12.0)
+const TEXT_MARGIN := 14.0
 const STYLES: PackedStringArray = ["normal", "whisper", "shout", "noise"]
 const LOOKS := {"normal": RevealLabel.Look.NORMAL, "whisper": RevealLabel.Look.WHISPER, "shout": RevealLabel.Look.SHOUT, "noise": RevealLabel.Look.NOISE}
 
 var _panel: PanelContainer
-var _frame: Control
-var _portrait: TextureRect
+var _portraits: SpeakerPortraits
 var _name: Label
 var _text: RevealLabel
 var _speech: LineSpeech
 var _continue: Label
 var _style := "normal"
-var _speaker_key := ""
 var _time := 0.0
-var _slide_tween: Tween
 var _box_rect := BOX_RECT
 var _safe_rect := Rect2()
 ## 對話框在上方（下方會蓋住演員時，NE-492）。
 var at_top := false
 ## 等玩家按鍵才換句（右下角的 ▼）；邊走邊說的台詞（play 步驟）不等。
 var waits := true
-var _frame_slide := 0.0:
-	set(value):
-		_frame_slide = value
-		_layout_portrait()
 
 
 func _init() -> void:
@@ -53,7 +46,7 @@ func _build() -> void:
 	_panel.position = BOX_RECT.position
 	_panel.size = BOX_RECT.size
 	_panel.custom_minimum_size = BOX_RECT.size
-	_panel.add_theme_stylebox_override(&"panel", UiStyle.shade_box(0.9, Vector4(PORTRAIT_SIZE + 22.0, 8, 14, 18)))
+	_panel.add_theme_stylebox_override(&"panel", UiStyle.shade_box(0.9, Vector4(TEXT_MARGIN, 8, TEXT_MARGIN, 18)))
 	add_child(_panel)
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override(&"separation", 2)
@@ -66,19 +59,8 @@ func _build() -> void:
 	_speech = LineSpeech.new()
 	add_child(_speech)
 
-	_frame = Control.new()
-	_frame.size = Vector2(PORTRAIT_SIZE, PORTRAIT_SIZE)
-	_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_frame)
-	_layout_portrait()
-	_portrait = TextureRect.new()
-	_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_portrait.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	_portrait.position = Vector2(4, 4)
-	_portrait.size = _frame.size - Vector2(8, 8)
-	_portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_frame.add_child(_portrait)
+	_portraits = SpeakerPortraits.new()
+	add_child(_portraits)
 
 	_continue = UiKit.label("▼", UiKit.FS_BODY, UiStyle.color(&"accent"), HORIZONTAL_ALIGNMENT_RIGHT)
 	_continue.position = Vector2(BOX_RECT.end.x - 28.0, BOX_RECT.end.y - 18.0)
@@ -91,13 +73,12 @@ func _build() -> void:
 ## voice 是說話聲用的資訊（speaker id、chapter、vo、tone，見 LineSpeech.say），沒有就不出聲。
 func show_line(speaker: Dictionary, text: String, style := "normal", voice := {}) -> void:
 	_style = style if STYLES.has(style) else "normal"
-	var key := str(voice.get("speaker", speaker.get("name", "")))   # 同一個人換一張臉不重新滑進來
-	var changed := key != _speaker_key
-	_speaker_key = key
+	var who := str(voice.get("speaker", speaker.get("name", "")))
 	visible = true
 	_name.text = str(speaker.get("name", ""))
-	_portrait.texture = RigLibrary.optional_texture(str(speaker.get("portrait", "")))
-	_frame.visible = _portrait.texture != null
+	_portraits.show_speaker(who, RigLibrary.optional_texture(str(speaker.get("portrait", ""))))
+	_name.size_flags_horizontal = Control.SIZE_SHRINK_END if _portraits.is_right(who) else Control.SIZE_SHRINK_BEGIN
+	_fit_box()
 	_text.language = Story.language
 	_text.set_color(UiStyle.color(&"muted" if _style == "whisper" else &"ink"))
 	_text.show_line(text, LOOKS[_style])
@@ -106,14 +87,16 @@ func show_line(speaker: Dictionary, text: String, style := "normal", voice := {}
 	line["text"] = text
 	line["style"] = _style
 	_speech.say(line, &"dialogue")
-	if changed and _frame.visible:
-		_slide_frame()
 
 
 func hide_box() -> void:
 	_speech.stop()
 	visible = false
-	_speaker_key = ""
+
+
+## 這場戲會開口的人；換一場戲時叫一次，上一場的人離開畫面。
+func set_cast(ids: Array[String]) -> void:
+	_portraits.set_cast(ids)
 
 
 func is_complete() -> bool:
@@ -124,20 +107,6 @@ func is_complete() -> bool:
 func complete() -> void:
 	_speech.finish()
 	_text.reveal_all()
-
-
-func _slide_frame() -> void:
-	if _slide_tween != null and _slide_tween.is_valid():
-		_slide_tween.kill()
-	if Settings.get_reduce_ui_motion():
-		_frame_slide = 0.0
-		_frame.modulate.a = 1.0
-		return
-	_frame_slide = -PORTRAIT_SLIDE
-	_frame.modulate.a = 0.0
-	_slide_tween = create_tween().set_parallel(true)
-	_slide_tween.tween_property(self, "_frame_slide", 0.0, 0.18).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	_slide_tween.tween_property(_frame, "modulate:a", 1.0, 0.14)
 
 
 func _process(delta: float) -> void:
@@ -174,11 +143,6 @@ func set_at_top(value: bool) -> void:
 
 func layout_safe_rect(rect: Rect2) -> void:
 	_safe_rect = rect
-	if Settings.get_reduce_ui_motion():
-		if _slide_tween != null and _slide_tween.is_valid():
-			_slide_tween.kill()
-		_frame_slide = 0.0
-		_frame.modulate.a = 1.0
 	_fit_box()
 
 
@@ -186,15 +150,14 @@ func _fit_box() -> void:
 	if not _safe_rect.has_area():
 		return
 	var width := maxf(0.0, _safe_rect.size.x - SIDE_MARGIN * 2.0)
+	var insets := _portraits.insets()
+	var shade := _panel.get_theme_stylebox(&"panel")
+	shade.content_margin_left = TEXT_MARGIN + insets.x
+	shade.content_margin_right = TEXT_MARGIN + insets.y
 	_panel.custom_minimum_size.x = width
 	_panel.size = Vector2(width, _panel.get_combined_minimum_size().y)
 	var top := _safe_rect.position.y + TOP_GAP if at_top else _safe_rect.end.y - BOTTOM_MARGIN - _panel.size.y
 	_box_rect = Rect2(Vector2(_safe_rect.position.x + SIDE_MARGIN, top), _panel.size)
-	_layout_portrait()
-	_continue.position = _box_rect.end - Vector2(28, 18)
+	_portraits.set_box(Rect2(_box_rect.position + PORTRAIT_INSET, Vector2(width - PORTRAIT_INSET.x * 2.0, PORTRAIT_SIZE)), PORTRAIT_SIZE)
+	_continue.position = _box_rect.end - Vector2(28 + insets.y, 18)
 	_apply_style_motion()
-
-
-func _layout_portrait() -> void:
-	if is_instance_valid(_frame):
-		_frame.position = _box_rect.position + PORTRAIT_INSET + Vector2(_frame_slide, 0.0)

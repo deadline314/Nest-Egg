@@ -47,6 +47,7 @@ func run() -> void:
 	await ContextualPriorityChecks.run(self)
 	await preload("res://tests/helpers/hover_coverage_checks.gd").run(self)
 	await preload("res://tests/helpers/title_scene_checks.gd").run(self)
+	await preload("res://tests/helpers/speaker_portraits_checks.gd").run(self)
 
 
 ## 進入點啟動後一定要出現主選單（預載或資料出錯曾讓 F5 只剩黑畫面）。

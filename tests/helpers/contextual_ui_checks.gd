@@ -114,8 +114,17 @@ static func _dialogue(suite: TestSuite) -> void:
 	var context_before := Story._presentation_context.duplicate(true)
 	Story._presentation_context = {"framing_source":"object", "source_id":"fixture-reader"}
 	layer.start_cinematic(&"ui_object_fixture", lines)
-	suite.check(layer._dialogue_kind == "object" and not layer._name.text.contains("/") and not layer._portrait.visible, "real presentation context switches to the reading panel without a kind label and removes empty portrait slot")
+	suite.check(layer._dialogue_kind == "object" and not layer._name.text.contains("/") and not layer._portraits.visible, "real presentation context switches to the reading panel without a kind label and removes empty portrait slot")
 	suite.check(layer._text.position.y >= layer._name.position.y + layer._name.size.y + 2.0, "dialogue text keeps a gap below the name tag")
+	# 讀東西時有人插話：只出現插話的人，坐右邊；讀的那位不佔位子。
+	layer._reading_speaker = "rin"
+	layer._cinematic_lines.assign([{"speaker": "rin", "name": "Rin", "portrait": Story.speaker("rin")["portrait"], "text": "Reading."},
+			{"speaker": "old_k", "name": "Old K", "portrait": Story.speaker("old_k")["portrait"], "text": "What does it say?"}])
+	layer._show_line()
+	var quiet_reader := not layer._portraits.visible
+	layer._cinematic_index = 1
+	layer._show_line()
+	suite.check(quiet_reader and layer._portraits.visible and layer._portraits.is_right("old_k") and layer._portraits.face("rin") == null, "someone who speaks up while a thing is read shows their face, the reader does not")
 	layer.cancel_cinematic()
 	Story._presentation_context = context_before
 	var radio: Array[Dictionary] = [{"name": "通訊員", "color": Palette.CYAN, "portrait": "", "text": "前方道路已確認，請留意屋頂的出口。"}]
@@ -160,7 +169,7 @@ static func _radio_identity_after_authored_reading(suite: TestSuite) -> void:
 	suite.check(layer.is_cinematic_active() and layer._name.text.contains(object.data.display_name), "true NpcActor reading request displays original object's identity")
 	level.hud._process(0.0)
 	suite.check(not level.hud._framing_edge_root.visible and Story.framing.scope_count() == 0, "actual object reading hides the conflicting timer header without adding cinematic bars")
-	var cinematic_portrait := layer._portrait
+	var cinematic_portrait := layer._portraits
 	var reading_title := layer._reading_title
 	var reading_style := layer._dialogue_panel.get_theme_stylebox(&"panel")
 	Story.reset_active_presentation(&"leave")
@@ -189,7 +198,7 @@ static func _radio_identity_after_authored_reading(suite: TestSuite) -> void:
 		layer.radio_finished.connect(observer)
 		layer.enqueue_radio(&"radio_market_mei", lines)
 		suite.check(layer._radio_name.text == str(first.name) and not layer._radio_name.text.contains(reading_title), "radio identifies its own authored speaker, never the preceding object")
-		suite.check(layer._portrait == cinematic_portrait and layer._dialogue_panel.get_theme_stylebox(&"panel") == reading_style, "radio cannot replace the cinematic portrait or reading panel")
+		suite.check(layer._portraits == cinematic_portrait and layer._dialogue_panel.get_theme_stylebox(&"panel") == reading_style, "radio cannot replace the cinematic portrait or reading panel")
 		suite.check(layer._radio_queue.size() == lines.size() and finished.is_empty(), "enqueue preserves all authored lines and does not finish early")
 		var hold := layer._radio_hold
 		suite.check(is_equal_approx(hold, 1.6 + str(first.text).length() * 0.055) and is_equal_approx(layer._radio_wait, float(first.get("delay", 0.0))), "unchanged authored hold and silence timing")

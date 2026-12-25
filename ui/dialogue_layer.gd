@@ -24,7 +24,7 @@ static var _radio_layers: Dictionary[int, WeakRef] = {}
 var _shoot_press := preload("res://ui/analog_press_edge.gd").new()
 
 var _cinematic_root: Control
-var _portrait: TextureRect
+var _portraits: SpeakerPortraits
 var _name: Label
 ## 台詞的文字與說話聲共用 _speech 的時鐘（design/23-dialogue-voice）。
 var _text: RevealLabel
@@ -140,6 +140,10 @@ func start_cinematic(id: StringName, lines: Array[Dictionary]) -> void:
 	_dim.color.a = 0.12 if _dialogue_kind == "object" else 0.18
 	# Cancelling this presentation must not clear the caller's reusable line array.
 	_cinematic_lines = lines.duplicate()
+	# 正在讀的那位不佔頭像的位子，只有插話的人出現。
+	var cast := SpeakerPortraits.cast_of(_cinematic_lines)
+	cast.erase(_reading_speaker)
+	_portraits.set_cast(cast)
 	_cinematic_index = 0
 	EventBus.cinematic_started.emit()
 	_lock_token = GameplayLock.acquire(self, Input.MOUSE_MODE_VISIBLE)
@@ -230,8 +234,8 @@ func _show_line() -> void:
 	(_name.get_theme_stylebox(&"normal") as StyleBoxFlat).bg_color = UiStyle.color(&"muted" if reading else &"accent")
 	_text.show_line(str(line["text"]))
 	_speech.say(line, &"dialogue")
-	_portrait.texture = _portrait_texture(line["portrait"])
-	_portrait.visible = not reading and _portrait.texture != null
+	_portraits.visible = not reading
+	_portraits.show_speaker(_speaker_of(line), null if reading else _portrait_texture(line["portrait"]))
 	_layout_cinematic(_safe_rect)
 
 
@@ -467,13 +471,8 @@ func _build_cinematic() -> void:
 	_skip = UiKit.label(UiKit.cinematic_skip_hint(Story.language), UiKit.FS_BODY, UiStyle.color(&"muted"), HORIZONTAL_ALIGNMENT_RIGHT)
 	KeyLegend.attach_key(_skip, &"ui_cancel", true)  # 次要動作：暗一階
 	_cinematic_root.add_child(_skip)
-	_portrait = TextureRect.new()
-	_portrait.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_portrait.custom_minimum_size = Vector2(PORTRAIT_SIZE, PORTRAIT_SIZE)
-	_place(_portrait, Control.PRESET_BOTTOM_LEFT, Rect2(24, -PORTRAIT_SIZE - 26.0, PORTRAIT_SIZE, PORTRAIT_SIZE))
-	_cinematic_root.add_child(_portrait)
+	_portraits = SpeakerPortraits.new()
+	_cinematic_root.add_child(_portraits)
 	_name = RadioCard.name_block()
 	_place(_name, Control.PRESET_BOTTOM_LEFT, Rect2(92, -88, 300, 16))
 	_cinematic_root.add_child(_name)
@@ -490,7 +489,7 @@ func _build_cinematic() -> void:
 
 func _layout_cinematic(rect: Rect2) -> void:
 	_safe_rect = rect
-	if _portrait == null or _laying_out:
+	if _portraits == null or _laying_out:
 		return
 	_laying_out = true
 	# 88px 舞台保留區不變。閱讀物件不浪費空頭像欄；大字仍用完整可換行寬度。
@@ -502,23 +501,30 @@ func _layout_cinematic(rect: Rect2) -> void:
 	_skip.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	_skip.position = Vector2(maxf(rect.position.x + 8, rect.end.x - 136), rect.position.y + 6)
 	_skip.size = Vector2(128, 18)
-	for control in [_portrait, _name, _text, _continue]:
+	for control in [_name, _text, _continue]:
 		control.set_anchors_preset(Control.PRESET_TOP_LEFT)
-	_portrait.position = Vector2(rect.position.x + 24, top + 10)
-	_portrait.size = Vector2(PORTRAIT_SIZE, PORTRAIT_SIZE)
-	var left := rect.position.x + (92.0 if _portrait.visible else 32.0)
-	var width := maxf(0, rect.end.x - left - 32)
-	_name.position = Vector2(left, top + 5)
+	_portraits.set_box(Rect2(rect.position.x + 24, top + 10, rect.size.x - 48, PORTRAIT_SIZE), PORTRAIT_SIZE)
+	var insets := _portraits.insets() if _portraits.visible else Vector2.ZERO
+	# 右邊有人時，操作提示放在他的頭像下面；提示比頭像寬就讓文字多讓一點。
+	var hint_width := _continue.get_combined_minimum_size().x
+	if insets.y > 0.0:
+		insets.y = maxf(insets.y, hint_width + 5.0)
+	var left := rect.position.x + maxf(32.0, 24.0 + insets.x)
+	var width := maxf(0, rect.end.x - left - maxf(32.0, 24.0 + insets.y))
 	_name.size = Vector2.ZERO
+	# 名字靠著講話的那個人。
+	var right_side := _portraits.visible and _cinematic_index < _cinematic_lines.size() and _portraits.is_right(_speaker_of(_cinematic_lines[_cinematic_index]))
+	_name.position = Vector2(left + width - _name.size.x if right_side else left, top + 5)
 	# Scaled labels have a real minimum height; leave a gap beneath the shared
 	# name/continue row rather than trusting the unscaled 16px requested size.
 	var body_top := maxf(5.0 + _name.size.y + 3.0, 6.0 + _continue.get_combined_minimum_size().y + 4.0)
 	_text.position = Vector2(left, top + body_top)
 	_text.custom_minimum_size.x = width
 	_text.size = Vector2(width, maxf(0.0, height - body_top - 7.0))
-	# 控制提示與名牌同列，不占用正文或舞台。
-	_continue.position = Vector2(rect.end.x - 144, top + 6)
-	_continue.size = Vector2(112, 16)
+	# 右邊沒有人時和名牌同列；都不占用正文或舞台。
+	_continue.size = Vector2(hint_width, 16)
+	_continue.position = Vector2(rect.end.x - 24, top + PORTRAIT_SIZE + 12) if insets.y > 0.0 else Vector2(left + width, top + 6)
+	_continue.position.x -= _continue.size.x
 	_layout_radio()
 	_laying_out = false
 
@@ -690,6 +696,10 @@ func _place(control: Control, preset: Control.LayoutPreset, rect: Rect2) -> void
 	control.offset_top = rect.position.y
 	control.offset_right = rect.position.x + rect.size.x if rect.size.x > 0.0 else 0.0
 	control.offset_bottom = rect.position.y + rect.size.y
+
+
+func _speaker_of(line: Dictionary) -> String:
+	return str(line.get("speaker", line.get("name", "")))
 
 
 func _portrait_texture(path: String) -> Texture2D:
