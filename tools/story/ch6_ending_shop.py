@@ -18,10 +18,10 @@ from ch6_roof_story import END
 COAT, HELD, DRAPED, SPREAD, FOLDED = "rin_coat", "default", "draped", "spread", "folded"
 FLOOR, SCALE = counter.FLOOR, counter.SCALE
 K_X = counter.K_DOWN
-RIN_STOP, RIN_NEAR, RIN_BESIDE = 420.0, 357.0, 386.0     # 她先停在他面前，靠過去蓋外套；之後坐在他旁邊，比他離鏡頭遠一點
-LIFTED = [340.0, 226.0]                 # 她雙膝跪著，把外套提在兩個人中間
+RIN_STOP, RIN_NEAR, RIN_BESIDE = 420.0, 354.0, 386.0     # 她先停在他面前，靠過去蓋外套；之後坐在他旁邊，比他離鏡頭遠一點
+LIFTED = [336.0, 228.0]                 # 她雙膝跪著，把外套提在兩個人中間
 TOWARD_HIM = 2.2                        # 手掌朝他、略往下；不寫方向會變成朝她自己背後，手腕轉不過去
-SHOULDER = [324.0, 239.0]               # 外套蓋上去時她的手到的地方
+SHOULDER = [327.0, 237.0]               # 外套蓋上去時她的手到的地方
 CHEST = [336.0, 241.0]                  # 他把外套拿到胸前。他坐著時肩膀在 (308, 244)，手只伸得到前面 35 單位
 LAP = [336.0, 250.0]                    # 腿上，摺好的外套
 AWAY = [330.0, 248.0]                   # 推遠：往自己懷裡收

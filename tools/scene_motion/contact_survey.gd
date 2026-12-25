@@ -254,6 +254,8 @@ func _seat(id: String, step: int, frame: int, definition: Dictionary, player: Cu
 	if changing and before != null and actor.pose in [&"sit", &"idle", &"listen"]:
 		var moved := (at - (before as Vector2)).length() / size
 		_note(id, step, "hip", str(actor.actor_id), moved, HIP_JUMP, "坐下或起身時臀部一格動 %.2f" % moved)
+	if actor.pose == &"slump" and animator.posture_ready(&"slump") and frame % SEAT_EVERY == 0:
+		_laps.append_array(CutsceneSeat.leg_rects(actor, holder))   # 坐在地上的人腿上也放得住東西
 	if actor.pose != &"sit" or not animator.posture_ready(&"sit") or frame % SEAT_EVERY != 0:
 		return
 	var measured := CutsceneSeat.measure(actor, holder)
