@@ -53,6 +53,9 @@ const WIPE_REACH := 0.4
 const WIPE_LET_GO := 0.25
 const WIPE_PATH: Array[Vector2] = [Vector2(0.2, 0.32), Vector2(0.64, 0.34), Vector2(0.54, 0.66), Vector2(0.18, 0.7)]
 const WIPE_LEAN := 0.5
+## 他擦螢幕的時候音樂壓低多少、多久。
+const HUSH_DB := -8.0
+const HUSH_TIME := 2.6
 ## 背後的電池：拔掉之後的上身、電池本身、它在上身貼圖的哪裡（像素）。掉在地上要幾秒、彈多高。
 const BACK_UNPLUGGED := "res://art/characters/yong/parts/torso_unplugged.png"
 const BATTERY := "res://art/characters/yong/parts/battery.png"
@@ -769,6 +772,7 @@ func _beat_cue(cue: StringName, settled: bool) -> void:
 		&"mouth_opens":
 			if not settled:
 				rig.set_expression(&"silent")
+				Music.duck(HUSH_DB, HUSH_TIME)  # 她問完以後沒有人回答：戰鬥音樂也讓開
 		&"mouth_shuts":
 			rig.set_expression(&"")
 		&"wipes":

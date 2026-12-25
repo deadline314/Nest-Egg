@@ -573,6 +573,7 @@ func _test_unplugged(yong: YongBoss) -> void:
 	check(yong.cord._points[0].y > yong.global_position.y - 4.0, "the cord falls out of his back onto the floor")
 	await _until(func() -> bool: return yong.rig.expression() == &"silent", 200)
 	check(yong.rig.expression() == &"silent", "he opens his mouth")
+	check(float(Music.filter_state()["hit_duck_db"]) <= YongBoss.HUSH_DB, "the fight music steps back while nobody answers her")
 	var let_go := [0]
 	await _until(func() -> bool:
 		var t := yong.beat().elapsed() - yong._wipe_from if yong.beat() != null else -1.0
