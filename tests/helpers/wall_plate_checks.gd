@@ -49,7 +49,12 @@ static func _check_level(s: TestSuite, id: String) -> void:
 	s.check(most < plate._cells.size() or not wide, "%s: only the pieces near the camera are kept (%d of %d)" % [id, most, plate._cells.size()])
 	view.queue_free()
 	var moved := _walls(data, "")
-	moved.geometry.modules[0][0]["rect"] = Rect2(1, 1, 64, 64)
+	var pieces: Array = moved.geometry.modules.filter(func(modules: Array) -> bool: return not modules.is_empty())
+	if pieces.is_empty():  # 房間裡的牆是一整塊，沒有一片一片的牆面，改開一個洞
+		var inside := moved.geometry.outdoor.find(0)
+		moved.geometry.holes[inside] = 1 - moved.geometry.holes[inside]
+	else:
+		pieces[0][0]["rect"] = Rect2(1, 1, 64, 64)
 	s.check(WallPlate.fingerprint(moved) != WallPlate.fingerprint(walls), "%s: moving a wall piece makes the repainted wall out of date" % id)
 	moved.free()
 	await s.runner.get_tree().process_frame
