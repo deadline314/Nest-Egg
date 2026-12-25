@@ -183,5 +183,7 @@
     }
    ]
   }
- }
+ },
+ "wreck": {"tip": 1.0, "rest": 0.15, "weight": 0.8, "fall": 260},
+ "turn": {"time": 0.14, "lean": 0.3, "narrow": 0.35}
 }

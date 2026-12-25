@@ -170,7 +170,7 @@ func skin_at(point: Vector2, bone: StringName = &"") -> Dictionary:
 		if part.node != null and part != nearest and _limb_of(part.bone) == limb and part.node.is_visible_in_tree() \
 				and part.world().any(func(shape: PackedVector2Array) -> bool: return _gap(shape, point) <= OVERLAP):
 			also.append(part.node)
-	return {"node": nearest.node, "pixel": pixel_at(nearest.node, point), "color": color_of(_source_of(nearest.texture)), "also": also}
+	return {"node": nearest.node, "pixel": pixel_at(nearest.node, point), "color": color_of(source_of(nearest.texture)), "also": also}
 
 
 static func _limb_of(bone: StringName) -> String:
@@ -310,7 +310,7 @@ static func _gap(shape: PackedVector2Array, point: Vector2) -> float:
 
 func _read(part: Part) -> bool:
 	var texture: Texture2D = part.node.get(&"texture")
-	var shapes := shapes_of(_source_of(texture))
+	var shapes := shapes_of(source_of(texture))
 	part.texture = texture
 	if shapes.is_empty():
 		return not part.shapes.is_empty()
@@ -336,7 +336,7 @@ func _read(part: Part) -> bool:
 	return true
 
 
-static func _source_of(texture: Texture2D) -> String:
+static func source_of(texture: Texture2D) -> String:
 	var source := (texture as CanvasTexture).diffuse_texture if texture is CanvasTexture else texture
 	return source.resource_path if source != null else ""
 

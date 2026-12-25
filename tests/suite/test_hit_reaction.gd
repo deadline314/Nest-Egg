@@ -900,7 +900,7 @@ func _test_damage_stages() -> void:
 	_kill_with(drone, true, 1.0)
 	for i in 20:
 		await physics_frames(1)
-	check(absf(drone.rotation) > 1.0 and drone.position.y > start_y + 5.0, "a flying machine tumbles and falls when it is destroyed (%.1f rad, %.0f px)" % [drone.rotation, drone.position.y - start_y])
+	check(drone._wreck != null and drone.rotation == 0.0 and drone.position.y > start_y + 5.0, "a flying machine goes limp and falls when it is destroyed, it does not spin like one picture (%.0f px)" % (drone.position.y - start_y))
 	var humanoid := _spawn_still_trooper(70.0)
 	for i in 5:
 		humanoid.hurtbox.receive(hit(1))

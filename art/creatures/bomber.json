@@ -216,5 +216,13 @@
     }
    ]
   }
- }
+ },
+ "wreck": {"pop": 130, "burnt": 0.4, "tip": 0.1, "rest": 0.12, "bounce": 0.3, "parts": {
+  "leg_0": {"axis": 1.571, "min": -1.5, "max": 1.5, "air": 0.4},
+  "leg_1": {"axis": 1.571, "min": -1.5, "max": 1.5, "air": 0.4, "off": 60},
+  "leg_2": {"axis": 1.571, "min": -1.5, "max": 1.5, "air": 0.4},
+  "leg_3": {"axis": 1.571, "min": -1.5, "max": 1.5, "air": 0.4},
+  "leg_4": {"axis": 1.571, "min": -1.5, "max": 1.5, "air": 0.4, "off": 60},
+  "leg_5": {"axis": 1.571, "min": -1.5, "max": 1.5, "air": 0.4}}},
+ "turn": {"time": 0.2, "narrow": 0.88}
 }

@@ -51,8 +51,8 @@ func _test_pump_telegraph_and_path() -> void:
 	await open_level(26.0)
 	var pump := spawn(PUMP_PATH, 20.0) as PumpInspector
 	await physics_frames(2)
-	check(pump.creature != null and pump.creature.part_names() == PackedStringArray(["body", "track"]),
-		"the pump loads both dedicated parts")
+	check(pump.creature != null and pump.creature.part_names() == PackedStringArray(["body", "track", "wheel"]),
+		"the pump loads all its dedicated parts (%s)" % (pump.creature.part_names() if pump.creature != null else PackedStringArray()))
 	check(await wait_state(pump, &"windup", 120), "the pump inspector starts its telegraph when the player is close on the same floor")
 	var end_x: float = pump.get("_ram_end_x")
 	var wall_x := 30.0 * 16.0

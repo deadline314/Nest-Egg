@@ -15,6 +15,9 @@ extends Node2D
 ##   states{}              每個狀態有 channels[]（part、prop＝rot／x／y／sx／sy、base、amp、freq、phase、abs）與 root{bob_amp、bob_freq、tilt}
 ##   channels 的 vfreq     頻率隨速度增加：實際頻率 = freq + vfreq × 速度比例（速度 ÷ gait.full_speed，上限 1.5），拍翼隨飛行速度加快用
 ##   gait{}                腳的步態：stride（一個週期走多遠）、hop（身體起伏）、legs[]（part、phase、swing、lift）
+##   turn{}                轉身（NE-659）：time 幾秒轉完、lean 煞住再起步時機身往後傾多少（弧度）、narrow 轉到一半剩多寬（0～1，圓的東西接近 1）、
+##                         parts{名稱: [從哪裡開始, 到哪裡轉完, 剩多寬, 是不是圓管]}（0～1 是整個轉身）：頭和鏡頭先轉、尾巴後甩；沒列的跟著身體。沒有這段的瞬間翻面
+##   wreck{}               失去動力之後怎麼垂、怎麼倒（NE-659），欄位說明在 CreatureWreck 與 EnemyWreck；沒有的照舊
 ## 切換狀態時各通道的參數（基準、幅度、頻率）平滑過渡，波形的相位連續，不會跳。資料有錯（缺貼圖、找不到父零件、通道指向不存在的零件）時
 ## 記錄具體位置並略過那一項，不會崩潰；整份資料不可用時 setup 回傳 false，呼叫端改用程式繪製。
 
@@ -28,6 +31,7 @@ const FLASH_BRIGHTNESS := 1.45
 const RECOIL_RECOVERY := 8.0
 const GAIT_THRESHOLD := 6.0
 const PROPS: Array[String] = ["rot", "x", "y", "sx", "sy"]
+const TURN_BODY := Vector2(0.3, 1.0)  # 身體在整個轉身的哪一段轉
 const LIGHT_SHADER := preload("res://art/shaders/character_light.gdshader")
 
 var creature_id := ""
@@ -87,6 +91,14 @@ var extra_rotation := 0.0
 var extra_scale := Vector2.ONE
 ## 四足動作層（NE-532）：定義檔有 motion 段才有；脊椎、腳踩實地、步態、彈簧與轉身都在這裡。
 var _motion: CreatureMotion
+## 定義檔的 wreck 段；wreck 有值之後身體交給它，不再演動作。
+var wreck_spec: Dictionary = {}
+var _turn_spec: Dictionary = {}
+var _turn_parts: Array[Dictionary] = []
+var _turn_face := 0
+var _bent := false  # 有零件正被轉身壓窄
+var _turned := 1.0  # 轉到哪裡：0＝剛開始、1＝轉完
+var wreck: CreatureWreck
 
 
 ## 建立零件。回傳 false 代表資料無法使用（已記錄原因）。
@@ -125,6 +137,11 @@ func setup(id: String) -> bool:
 		_motion = CreatureMotion.create(self, motion_config as Dictionary, path)
 	_states = data.get("states", {})
 	_gait = data.get("gait", {})
+	wreck_spec = data.get("wreck", {})
+	_read_turn(data.get("turn", {}), path)
+	for part_name: String in wreck_spec.get("parts", {}):
+		if not _by_name.has(part_name):
+			RigLibrary.report_once("part_creature_wreck:%s:%s" % [creature_id, part_name], "[PartCreature] %s 的 wreck 指向不存在的零件「%s」" % [path, part_name])
 	_collect_channels()
 	_apply_state_targets()
 	for channel: Dictionary in _channels.values():
@@ -334,10 +351,13 @@ func _apply_state_targets() -> void:
 func animate(delta: float, new_state: StringName, velocity := Vector2.ZERO, face := 1, aim_angle := 0.0) -> void:
 	if _parts.is_empty():
 		return
+	if wreck != null:
+		_update_flash(delta)
+		return
 	set_state(new_state)
 	_time += delta
 	state_time += delta
-	scale.x = _motion.turn_scale(face, delta) if _motion != null else float(face)
+	scale.x = _motion.turn_scale(face, delta) if _motion != null else _turn_width(face, delta)
 	_aim = aim_angle
 	var blend := 1.0 - exp(-BLEND_SPEED * delta)
 	var key_blend := 1.0 - exp(-KEY_FOLLOW * delta)
@@ -404,13 +424,113 @@ func animate(delta: float, new_state: StringName, velocity := Vector2.ZERO, face
 	var bob := sin(_bob_phase) * float(_root_params["bob_amp"]) - hop
 	_tilt = lerpf(_tilt, clampf(velocity.x * float(face) / 100.0, -1.0, 1.0) * float(_root_params["tilt"]), blend)
 	_root.position = Vector2(0.0, bob) + extra_position
-	_root.rotation = _tilt + extra_rotation
+	_root.rotation = _tilt + extra_rotation + _turn_lean()
+	_lead_turn()
 	_root.scale = extra_scale
 	advance_jolt(delta)
 	if _motion != null:
 		var def: Variant = _states.get(String(state), {})
 		_motion.apply(delta, velocity.x * float(face), def if def is Dictionary else {})
 	_update_flash(delta)
+
+
+func _read_turn(spec: Dictionary, path: String) -> void:
+	_turn_spec = spec
+	var parts: Dictionary = spec.get("parts", {})
+	for part_name: String in parts:
+		if not _by_name.has(part_name):
+			RigLibrary.report_once("part_creature_turning:%s:%s" % [creature_id, part_name], "[PartCreature] %s 的 turn 指向不存在的零件「%s」" % [path, part_name])
+			continue
+		var window: Array = parts[part_name]
+		_turn_parts.append({"joint": _parts[int(_by_name[part_name])]["joint"], "from": float(window[0]), "to": float(window[1]), "narrow": float(window[2]), "tube": window.size() > 3 and bool(window[3]), "width": 1.0, "on": -1})
+	for part in _turn_parts:  # 砲管裝在轉頭上：轉頭已經變窄的部分不再算一次
+		for i in _turn_parts.size():
+			if (_turn_parts[i]["joint"] as Node).is_ancestor_of(part["joint"]):
+				part["on"] = i
+
+
+## 還在轉身：有輪子的先煞住，轉完才開。
+func is_turning() -> bool:
+	return _turned < 1.0
+
+
+## 倒下、掉下來時不演轉身，直接轉完。
+func finish_turn(face: int) -> void:
+	_turn_face = face
+	_turned = 1.0
+	scale.x = float(face)
+	_straighten()
+
+
+## 身體現在多寬、朝哪邊：轉到一半最窄，過了一半才翻到另一邊。轉到一半又轉回來就從同一個寬度往回走。
+func _turn_width(face: int, delta: float) -> float:
+	if _turn_spec.is_empty() or roll != 0.0 or _turn_face == 0:
+		_turn_face = face
+		_turned = 1.0
+		return float(face)
+	if face != _turn_face:
+		_turn_face = face
+		_turned = 1.0 - _turned
+	_turned = minf(1.0, _turned + delta / maxf(0.05, float(_turn_spec.get("time", 0.25))))
+	return _width_at(TURN_BODY.x, TURN_BODY.y, float(_turn_spec.get("narrow", 0.25)))
+
+
+func _width_at(from: float, to: float, narrow: float) -> float:
+	if _turned >= 1.0:
+		return float(_turn_face)
+	var way := -cos(PI * clampf((_turned - from) / maxf(0.01, to - from), 0.0, 1.0))
+	return _turn_face * signf(way if way != 0.0 else 1.0) * lerpf(narrow, 1.0, absf(way))
+
+
+## 頭、鏡頭先翻過去，尾巴最後：寬度除以它所在的零件現在的寬度，畫面上就是它自己的寬度。
+## 變窄的是畫面的左右，不是零件自己的長軸：朝天舉著的砲管轉身時幾乎不變短，也不會倒過來。
+func _lead_turn() -> void:
+	if _turned >= 1.0:
+		if _bent:  # 角度和大小這一格已經重新擺過，只剩歪斜要收掉
+			for part in _turn_parts:
+				(part["joint"] as Node2D).skew = 0.0
+			_bent = false
+		return
+	_bent = true
+	for part in _turn_parts:
+		var joint := part["joint"] as Node2D
+		var on := int(part["on"])
+		joint.skew = 0.0
+		part["rot"] = joint.rotation
+		var frame := Transform2D.IDENTITY
+		var above := joint.get_parent() as Node2D
+		while above != _root and above != null:
+			frame = above.transform * frame
+			above = above.get_parent() as Node2D
+		frame.origin = Vector2.ZERO
+		part["width"] = _width_at(part["from"], part["to"], part["narrow"])
+		var squash := Transform2D(Vector2(float(part["width"]) / (scale.x if on < 0 else float(_turn_parts[on]["width"])), 0.0), Vector2.DOWN, Vector2.ZERO)
+		var at := joint.position
+		var shown := squash * frame * Transform2D(joint.transform.x, joint.transform.y, Vector2.ZERO)
+		if part["tube"]:  # 圓管從哪一面看都一樣粗：只有長度和方向跟著變，掃過正中間到另一邊
+			var along := Vector2(shown.x.x * scale.x, shown.x.y)
+			var across := Vector2(-along.y, along.x).normalized() * signf(float(part["width"]))
+			shown.y = Vector2(across.x / scale.x, across.y)
+		joint.transform = frame.affine_inverse() * shown
+		joint.position = at
+
+
+func _straighten() -> void:
+	if not _bent:
+		return
+	_bent = false
+	for part in _turn_parts:
+		var joint := part["joint"] as Node2D
+		joint.skew = 0.0
+		joint.rotation = float(part["rot"])
+		joint.scale = Vector2.ONE
+
+
+## 飛著轉身：先往後傾煞住，翻過去之後同一個方向變成往前加速。
+func _turn_lean() -> float:
+	if _turned >= 1.0:
+		return 0.0
+	return signf(scale.x * _turn_face) * float(_turn_spec.get("lean", 0.0)) * sin(PI * _turned)
 
 
 ## 這個零件繞身體長軸轉到現在的角度：換到那一面的圖，或從下面繞到上面。
@@ -567,6 +687,24 @@ func body_items() -> Array:
 	return _parts.map(func(part: Dictionary) -> Array: return [part["sprite"], StringName(part["name"])])
 
 
+## 失去動力之後，身體由 CreatureWreck 直接擺（面向座標）。
+func parts_now() -> Array[Dictionary]:
+	return _parts
+
+
+func lean_now() -> float:
+	return _root.rotation
+
+
+func offset_now() -> Vector2:
+	return _root.position
+
+
+func place_root(at: Vector2, turn: float) -> void:
+	_root.position = at
+	_root.rotation = turn
+
+
 func part_names() -> PackedStringArray:
 	var names := PackedStringArray()
 	for part: Dictionary in _parts:
@@ -587,7 +725,7 @@ func set_part_hidden(part_name: String, hidden: bool) -> bool:
 
 
 ## 這個零件（連同接在後面的）斷掉：原本的藏起來，換成會落地躺平的碎件；場上碎件已滿時只藏起來。
-func drop_part(part_name: String, push: float) -> void:
+func drop_part(part_name: String, push: float, lift := 170.0) -> void:
 	if not _by_name.has(part_name):
 		return
 	var first := _parts[int(_by_name[part_name])]["joint"] as Node2D
@@ -595,7 +733,7 @@ func drop_part(part_name: String, push: float) -> void:
 		var sprite := _parts[i]["sprite"] as Sprite2D
 		if sprite == null or not first.is_ancestor_of(sprite):
 			continue
-		var debris := RigDebris.spawn(sprite.texture, sprite.global_transform, sprite.offset, Vector2(push * randf_range(0.8, 1.2), -170.0),
+		var debris := RigDebris.spawn(sprite.texture, sprite.global_transform, sprite.offset, Vector2(push * randf_range(0.8, 1.2), -lift),
 				_source_tints[i] if _lighting_claimed[i] != 0 else sprite.self_modulate, maxf(1.0, _lighting_fill), _lighting_cap, sprite.light_mask)
 		if debris == null:
 			break

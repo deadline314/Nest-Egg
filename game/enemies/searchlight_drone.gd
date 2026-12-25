@@ -24,6 +24,7 @@ const POWER_CHECK_INTERVAL := 0.25
 const REBOOT_MAX_TIME := 2.0
 const BEEP_SLOW := 0.55
 const BEEP_FAST := 0.09
+const SWING_REACH := 1.5  # 燈比機身甩得遠一點
 const LAMP_OFFSET := Vector2(0, 3)
 const COLOR_PATROL := Color(0.78, 0.93, 1.0)
 const COLOR_SPOT := Color(1.0, 0.82, 0.3)
@@ -101,6 +102,8 @@ func _physics_process(delta: float) -> void:
 			_set_beam_visible(false)
 		else:
 			_update_beam()
+	elif _wreck != null and not _wreck_change.is_empty():
+		_swing_beam()
 	super._physics_process(delta)
 
 
@@ -280,6 +283,26 @@ func _update_beam() -> void:
 	if not _beam_active():
 		_set_beam_visible(false)
 		return
+	_cast_beam()
+	_flash = 1.0
+	if fsm.is_in(&"alarm"):
+		_flash = 0.65 + 0.35 * sin(fsm.time_in_state * 26.0)
+	_pool.energy = 1.2 * _flash
+
+
+## 推進器壞了：燈鎖在機身上，機身往一邊沉，光跟著甩出去，斷斷續續地暗掉。
+func _swing_beam() -> void:
+	if _pool == null or _wreck.power() <= 0.0:
+		_set_beam_visible(false)
+		return
+	_angle = PI * 0.5 + _wreck.tilt() * SWING_REACH
+	_cast_beam()
+	_flash = _wreck.power() * (0.25 if sin(_anim_time * 31.0) + sin(_anim_time * 47.0) > 0.7 else 1.0)
+	_pool.energy = 1.2 * _flash
+	telegraph_fx().cone(_beam_origin(), _beam_end, BEAM_HALF_ANGLE, _beam_normal, 0.0, _beam_color().darkened(1.0 - _flash))
+
+
+func _cast_beam() -> void:
 	var origin := _beam_origin()
 	var dir := beam_direction()
 	# 光束被牆或地面擋住就截斷：躲在掩體後面一眼看得出來有效。
@@ -292,14 +315,9 @@ func _update_beam() -> void:
 		_beam_normal = hit["normal"]
 	_beam_end = end
 	_beam_length = maxf(8.0, origin.distance_to(end))
-	var color := _beam_color()
-	_flash = 1.0
-	if fsm.is_in(&"alarm"):
-		_flash = 0.65 + 0.35 * sin(fsm.time_in_state * 26.0)
 	_pool.enabled = true
 	_pool.global_position = end - dir * 6.0
-	_pool.color = color
-	_pool.energy = 1.2 * _flash
+	_pool.color = _beam_color()
 
 
 ## 熄滅光束（停電、暈眩、死亡）。

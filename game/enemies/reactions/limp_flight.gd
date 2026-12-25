@@ -108,13 +108,8 @@ func _wreck() -> void:
 		return
 	var push := signf(enemy.velocity.x) * SCATTER
 	Fx.impact(enemy._center(), Vector2(-signf(push), -0.6), Palette.WARNING, 8)
-	if enemy.creature != null:
-		enemy.creature.drop_part("body", -push * 0.5)
 	_finish()
-	var wreck := DamageInfo.create(enemy.health.current, Combat.Team.PLAYER, &"crash_down")
-	wreck.bypass_guard = true
-	wreck.ignore_invulnerability = true
-	enemy.hurtbox.receive(wreck)
+	enemy.fall_apart({"cut": 0.0}, DamageInfo.create(1, Combat.Team.PLAYER, &"crash_down", Vector2(-push, 0.0)))
 
 
 func stop() -> void:

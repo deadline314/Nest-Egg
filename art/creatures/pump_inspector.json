@@ -27,7 +27,8 @@
     0
    ],
    "z": 0
-  }
+  },
+  {"name": "wheel", "file": "wheel.png", "pivot": [10, 10], "parent": "track", "z": 1, "pos": [9.5, -3.25]}
  ],
  "gait": {
   "full_speed": 38
@@ -125,5 +126,9 @@
     }
    ]
   }
- }
+ },
+ "wreck": {"hold": true, "parts": {
+  "body": {"axis": 0.0, "min": -0.02, "max": 0.11},
+  "wheel": {"axis": 0.0, "off": 0}}},
+ "turn": {"time": 0.42, "narrow": 0.35, "parts": {"body": [0.0, 0.8, 0.35]}}
 }

@@ -339,5 +339,9 @@
     }
    ]
   }
- }
+ },
+ "wreck": {"cut": 0.2, "tip": 0.45, "rest": 0.05, "parts": {
+  "wing_near": {"axis": -1.571, "min": -2.1, "max": 2.1, "air": 0.9, "flap": [1.1, 5.0]},
+  "wing_far": {"axis": -1.571, "min": -2.1, "max": 2.1, "air": 0.9, "flap": [1.1, 4.6]}}},
+ "turn": {"time": 0.32, "lean": 0.35, "narrow": 0.25, "parts": {"wing_near": [0.2, 0.8, 0.6], "wing_far": [0.4, 1.0, 0.6]}}
 }

@@ -72,5 +72,7 @@
     }
    ]
   }
- }
+ },
+ "turn": {"time": 0.3, "narrow": 0.9, "parts": {"probe": [0.0, 0.7, 0.3]}},
+ "wreck": {"hold": true, "rest": 0.09, "lies": 1.8}
 }

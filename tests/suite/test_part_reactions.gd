@@ -36,6 +36,8 @@ func run() -> void:
 	await _test_shock_reaches_the_pack()
 	await _test_turret_shoots_its_own()
 	await _test_rail_cannon_falls()
+	await _test_machines_go_limp()
+	await _test_machines_turn()
 	await _test_mimic_jams()
 	await _test_gecko_falls()
 	await _test_worm_sac()
@@ -718,11 +720,11 @@ func _test_shot_through() -> void:
 				aim = art.to_global(art.get_rect().get_center())
 		var from := Vector2(foe.global_position.x - 90.0, minf(aim.y + float(scene[2]) * 0.6, FLOOR_Y - 6.0))
 		for shot in 8:
-			if foe.reaction != null:
+			if foe.reaction != null or foe._wreck != null:
 				break
 			shoot_from(from, (aim - from).normalized(), PISTOL_SHOT)
 			await physics_frames(14)
-		check(foe.reaction != null, "%s: shots aimed at %s break it even with the body in the way (life %d)" % [scene[0], scene[1], foe.health.current])
+		check(foe.reaction != null or foe._wreck != null, "%s: shots aimed at %s break it even with the body in the way (life %d)" % [scene[0], scene[1], foe.health.current])
 		var other := spawn("res://data/enemies/%s.tres" % scene[0], 32.0, FLOOR_Y - float(scene[2]))
 		other.facing = -1
 		await physics_frames(6)
@@ -755,9 +757,9 @@ func _test_rotor() -> void:
 	await physics_frames(5)
 	_hit_part(lamp, &"thruster_near", 2)
 	await physics_frames(12)
-	check(lamp.reaction != null and not lamp._beam_active(), "a falling searchlight goes dark")
-	var middle := Vector2(0.0, -lamp.data.body_size.y * 0.5)
-	check((lamp.creature.transform * middle).distance_to(middle) < 0.01, "it spins about its own middle, not its feet")
+	check(lamp.is_dying() and lamp._pool.enabled and not lamp._player_in_beam(), "a falling searchlight's lamp swings loose for a moment")
+	await physics_frames(70)
+	check(not is_instance_valid(lamp) or not lamp._pool.enabled, "and goes dark")
 	await end_level(level)
 
 
@@ -825,6 +827,104 @@ func _test_rail_cannon_falls() -> void:
 	EventBus.enemy_killed.disconnect(note)
 	check(kills == [&"rail_cannon"], "the cannon comes off its rail and is wrecked once (%s)" % [kills])
 	check(hits.size() == 1 and hits[0].amount < 10, "whoever stands under it is hit, once (%s)" % [hits.map(func(info: DamageInfo) -> String: return "%s %d" % [info.source_id, info.amount])])
+	await end_level(level)
+
+
+## 沒有骨架的機器被打死（NE-659）：零件各自垂下，不是整張圖打轉或壓扁；停下來時貼著地板，不陷不浮。
+func _test_machines_go_limp() -> void:
+	const PoseReport := preload("res://tools/creature_pose_report.gd")
+	const FALLING := {"drone": 80.0, "shaft_bat": 70.0, "searchlight_drone": 90.0, "repair_drone": 70.0, "swarm_bee": 60.0, "rail_cannon": 100.0}
+	const STANDING := ["bomber", "mimic", "shock_hound"]
+	const FIXED := ["turret", "pump_inspector"]
+	await open_level(4.0)
+	for id: String in FALLING.keys() + STANDING + FIXED:
+		var foe := spawn("res://data/enemies/%s.tres" % id, 38.0, FLOOR_Y - float(FALLING.get(id, 0.0)))
+		await physics_frames(20)
+		var stood := PoseReport.lowest_now(foe.creature) - (FLOOR_Y - foe.global_position.y)
+		var rests := {}
+		for part in foe.creature.part_names():
+			rests[part] = foe.creature.joint_of(part).rotation
+		foe.hurtbox.receive(hit(999, true, foe.global_position + Vector2(-60.0, -8.0)))
+		check(foe._wreck != null, "%s goes limp" % id)
+		var moved := {}
+		var deepest := INF
+		var whole := 0.0
+		var last := 0.0
+		for i in 300:
+			await physics_frames(1)
+			if not is_instance_valid(foe) or foe._wreck == null or foe._wreck.done:
+				break
+			last = PoseReport.lowest_now(foe.creature) + (FLOOR_Y - foe.global_position.y)
+			deepest = minf(deepest, last)
+			whole = maxf(whole, absf(foe._wreck.tilt()))
+			for part: String in rests:
+				if not foe.creature.joint_of(part).visible or absf(foe.creature.joint_of(part).rotation - rests[part]) > 0.12:
+					moved[part] = true
+		check(is_instance_valid(foe) and foe._wreck.done, "%s comes to rest" % id)
+		check(foe.scale == Vector2.ONE and foe.rotation == 0.0 and whole < 1.35, "%s is not one picture spinning or squashed (%.2f)" % [id, whole])
+		check(foe.creature.modulate.v < (0.45 if id == "bomber" else 0.8), "%s goes dark once it is dead (%.2f)" % [id, foe.creature.modulate.v])
+		check(id == "swarm_bee" or not moved.is_empty(), "%s: parts hang on their own (%s)" % [id, moved.keys()])
+		if not id in FIXED:
+			check(deepest > minf(-2.0, stood - 1.5) and last < 2.5, "%s lies on the floor, not in it (deepest %.1f, at rest %.1f, stood %.1f)" % [id, deepest, last, stood])
+		if is_instance_valid(foe):
+			foe.queue_free()
+	await end_level(level)
+
+
+## 轉身（NE-659）：身體收窄再打開，頭先轉過去；轉到一半又轉回來不跳格。
+func _test_machines_turn() -> void:
+	await open_level(4.0)
+	for scene: Array in [["drone", "head"], ["shaft_bat", ""], ["searchlight_drone", ""], ["repair_drone", ""], ["swarm_bee", ""], ["bomber", ""], ["shock_hound", "head"],
+			["wall_gecko", "head"], ["turret", "head"], ["pump_inspector", ""], ["insulation_inspector", ""], ["rail_cannon", "barrel"]]:
+		var foe := spawn("res://data/enemies/%s.tres" % scene[0], 38.0, FLOOR_Y - 60.0)
+		foe.set_physics_process(false)
+		var body := foe.creature
+		var state: StringName = foe.call(&"_creature_state")
+		for i in 5:
+			body.animate(1.0 / 60.0, state, Vector2.ZERO, 1)
+		check(is_equal_approx(body.scale.x, 1.0), "%s starts facing right (%.2f)" % [scene[0], body.scale.x])
+		var steps := 0
+		var head_at := 999
+		var body_at := 999
+		while steps < 60 and (steps == 0 or body.is_turning()):
+			body.animate(1.0 / 60.0, state, Vector2.ZERO, -1)
+			steps += 1
+			if body.scale.x < 0.0:
+				body_at = mini(body_at, steps)
+			if scene[1] != "" and body.joint_of(scene[1]).get_global_transform().determinant() < 0.0:
+				head_at = mini(head_at, steps)
+		check(steps >= 7 and steps <= 30, "%s takes a moment to turn (%d steps)" % [scene[0], steps])
+		check(is_equal_approx(body.scale.x, -1.0) and is_equal_approx(body.transform.x.y, 0.0), "%s ends up facing left, upright" % scene[0])
+		if scene[1] != "":
+			check(head_at < body_at, "%s: the %s leads (%d, body %d)" % [scene[0], scene[1], head_at, body_at])
+			var lead := body.joint_of(scene[1])
+			check(lead.scale.is_equal_approx(Vector2.ONE) and is_zero_approx(lead.skew), "%s: the %s ends square with the body" % scene)
+		foe.queue_free()
+	# 砲管朝天的時候轉身：左右變窄，砲管不會縮短、也不會倒過來指著地。
+	var turret := spawn("res://data/enemies/turret.tres", 38.0)
+	turret.set_physics_process(false)
+	var barrel := turret.creature.joint_of("barrel")
+	var least := INF
+	var thin := INF
+	var leap := 0.0
+	var pointed := Vector2.ZERO
+	for i in 30:
+		turret.creature.animate(1.0 / 60.0, &"idle", Vector2.ZERO, 1 if i < 5 else -1, -1.4)
+		least = minf(least, -barrel.global_transform.basis_xform(Vector2.RIGHT).y)
+	check(least > 0.9, "a barrel held up stays up and full length through the turn (%.2f)" % least)
+	for i in 60:
+		turret.creature.animate(1.0 / 60.0, &"idle", Vector2.ZERO, -1 if i < 30 else 1, -1.0)
+		var along := barrel.global_transform.basis_xform(Vector2.RIGHT)
+		thin = minf(thin, absf(barrel.global_transform.determinant()) / along.length())
+		if i > 25:
+			leap = maxf(leap, absf(pointed.angle_to(along)))
+		pointed = along
+	check(thin > 0.95, "and it stays as thick as it was (%.2f)" % thin)
+	check(leap < 0.45, "it sweeps through the middle instead of jumping to the other side (%.2f rad in one step)" % leap)
+	turret.creature.animate(1.0 / 60.0, &"idle", Vector2.ZERO, 1, -1.4)
+	turret.creature.finish_turn(1)
+	check(barrel.scale.is_equal_approx(Vector2.ONE) and is_zero_approx(barrel.skew) and absf(barrel.rotation) < 0.2, "a turn cut short leaves the barrel straight")
+	turret.queue_free()
 	await end_level(level)
 
 

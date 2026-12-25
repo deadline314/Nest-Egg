@@ -127,5 +127,9 @@
     }
    ]
   }
- }
+ },
+ "wreck": {"cut": 0.22, "tip": 0.4, "rest": 0.12, "parts": {
+  "arm_near": {"axis": 1.571, "min": -1.5, "max": 1.5, "air": 0.35},
+  "arm_far": {"axis": 1.571, "min": -1.5, "max": 1.5, "air": 0.35}}},
+ "turn": {"time": 0.32, "lean": 0.22, "narrow": 0.6}
 }

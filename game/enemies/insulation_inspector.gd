@@ -22,6 +22,11 @@ const LINE_LENGTH := 360.0
 const BELOW_RAIL := 24.0
 const RAIL_HEIGHT := 4.0
 const PROBE_ART_TOP := 3.25
+## 沒電之後絞盤鬆開：探頭掉到這麼遠被電線拉住，彈一下，左右晃到停。
+const CABLE_SLACK := 46.0
+const CABLE_BOUNCE := 0.35
+const SWAY_RATE := 5.5
+const SWAY_FADE := 1.6
 
 var _cooldown := 0.6
 var _rail_min := 0.0
@@ -33,6 +38,9 @@ var _hanger_tops := PackedFloat32Array()
 var _probe_drop := PROBE_REST
 var _probe_goal := PROBE_REST
 var _floor_y := INF
+var _probe_fall := 0.0
+var _sway := 0.0
+var _dead_for := 0.0
 var _ray := PhysicsRayQueryParameters2D.new()
 var _carriage_art: Node2D
 var _probe_art: Node2D
@@ -69,6 +77,25 @@ func _build_creature() -> void:
 
 func _drive_creature(delta: float) -> void:
 	super._drive_creature(delta)
+	if _probe_art != null:
+		_probe_art.global_position = _probe_point()
+
+
+func _physics_process(delta: float) -> void:
+	if _wreck != null:
+		_drop_probe(delta)
+	super._physics_process(delta)
+
+
+func _drop_probe(delta: float) -> void:
+	_dead_for += delta
+	_probe_fall += _gravity * delta
+	_probe_drop += _probe_fall * delta
+	var longest := CABLE_SLACK if _floor_y == INF else minf(CABLE_SLACK, _floor_y - global_position.y - PROBE_ART_TOP)
+	if _probe_drop > longest:
+		_probe_drop = longest
+		_probe_fall *= -CABLE_BOUNCE
+	_sway = _probe_drop * 0.22 * sin(_dead_for * SWAY_RATE) * exp(-_dead_for * SWAY_FADE) * signf(_body_kick_dir if _body_kick_dir != 0.0 else 1.0)
 	if _probe_art != null:
 		_probe_art.global_position = _probe_point()
 
@@ -166,7 +193,7 @@ func probe_height_above_floor() -> float:
 
 
 func _probe_local() -> Vector2:
-	return Vector2(facing * 2.0, _probe_drop)
+	return Vector2(facing * 2.0 + _sway, _probe_drop)
 
 
 func _probe_point() -> Vector2:

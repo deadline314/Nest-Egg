@@ -28,7 +28,10 @@
     0
    ],
    "z": 0
-  }
+  },
+  {"name": "foot_front", "file": "foot_front.png", "pivot": [11, 1], "parent": "open", "z": -1, "pos": [9.5, -1.75]},
+  {"name": "tongue", "file": "tongue.png", "pivot": [1, 7], "parent": "open", "z": 1, "pos": [14.5, -6.5]},
+  {"name": "lid", "file": "lid.png", "pivot": [14, 61], "parent": "open", "z": 1, "pos": [-14.5, -13.75]}
  ],
  "states": {
   "idle": {
@@ -78,9 +81,7 @@
    ]
   },
   "lunge": {
-   "show": [
-    "open"
-   ],
+   "show": ["open", "lid", "tongue", "foot_front"],
    "root": {
     "bob_amp": 0.0
    },
@@ -109,9 +110,7 @@
    ]
   },
   "recover": {
-   "show": [
-    "open"
-   ],
+   "show": ["open", "lid", "tongue", "foot_front"],
    "root": {
     "bob_amp": 0.0
    },
@@ -126,9 +125,7 @@
    ]
   },
   "exposed": {
-   "show": [
-    "open"
-   ],
+   "show": ["open", "lid", "tongue", "foot_front"],
    "root": {
     "bob_amp": 0.0
    },
@@ -150,9 +147,7 @@
    ]
   },
   "shake_open": {
-   "show": [
-    "open"
-   ],
+   "show": ["open", "lid", "tongue", "foot_front"],
    "root": {
     "bob_amp": 0.0
    },
@@ -180,5 +175,9 @@
     }
    ]
   }
- }
+ },
+ "wreck": {"tip": 0.0, "rest": 0.06, "bounce": 0.05, "parts": {
+  "lid": {"axis": -0.85, "min": -0.12, "max": 0.76},
+  "tongue": {"axis": 0.9, "min": -0.2, "max": 0.6},
+  "foot_front": {"axis": 1.571, "min": -1.4, "max": 1.4}}}
 }

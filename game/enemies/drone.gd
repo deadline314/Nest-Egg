@@ -96,7 +96,7 @@ func _show_telegraph() -> void:
 	# 鏡頭亮起來：平常只有一點微光，鎖定時一閃一閃、俯衝時最亮。
 	if creature != null:
 		var glow := 0.95 if fsm.is_in(&"dive") else (0.55 + 0.4 * absf(sin(_anim_time * 28.0)) if is_telegraphing() else 0.3)
-		telegraph_fx().glint(creature.muzzle_global("body"), glow, Palette.DANGER, 10.0)
+		telegraph_fx().glint(creature.muzzle_global("head"), glow, Palette.DANGER, 10.0)
 
 
 func _draw_body(color: Color) -> void:

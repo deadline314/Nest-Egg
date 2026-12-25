@@ -28,6 +28,8 @@ const SCENES := {
 	"repair_drone": {"at": 9.0, "facing": -1, "hit": &"arm_near", "after": 2.6, "up": 60.0},
 	"insulation_inspector": {"at": 9.0, "facing": -1, "hit": &"probe", "after": 2.8, "up": 70.0},
 	"pump_inspector": {"at": 6.0, "facing": 1, "hit": &"body", "friends": [11.0], "after": 3.0, "ready": 0.05},
+	"bomber": {"at": 9.0, "facing": -1, "hit": &"body", "after": 2.6},
+	"swarm_bee": {"at": 8.0, "facing": -1, "hit": &"body", "after": 2.4, "up": 46.0},
 	"mimic": {"at": 2.5, "facing": -1, "hit": &"open", "after": 3.0, "wait_for": &"exposed", "wait": 0.1},
 	"wall_gecko": {"at": 8.0, "facing": -1, "hit": &"body", "after": 3.4, "up": 5.0, "life": 50},
 	"wall_gecko_roof": {"at": 7.0, "facing": -1, "hit": &"body", "after": 4.0, "up": 78.0, "beam": 84.0, "ready": 0.9, "life": 50},
@@ -62,9 +64,38 @@ func run() -> void:
 	seed(610)
 	await _open()
 	for id in _wanted:
-		await _show_part(id, SCENES[id])
+		if id.ends_with("_turns"):
+			await _show_turning(id.trim_suffix("_turns"))
+			continue
+		await _show_part(id, SCENES[id] if SCENES.has(id) else _killed(id.trim_suffix("_dies")))
 	await wait(0.3)
 	await finish()
+
+
+## <敵人>_turns：主角看不見地換到牠的另一邊，看牠怎麼轉過去（NE-659）。
+func _show_turning(id: String) -> void:
+	await clear_enemies()
+	var scene: Dictionary = SCENES[id]
+	var at := _x + float(scene["at"]) * TILE
+	var foe := spawn_enemy("res://data/enemies/%s.tres" % id, at / TILE, _floor - float(scene.get("up", 0.0)))
+	foe.health.setup(999, 0.0)
+	print("PART %s_turns start frame=%d" % [id, Engine.get_process_frames()])
+	player.visible = false
+	for side: float in [-1.0, 1.0, -1.0, 1.0]:
+		foe.global_position.x = at
+		foe.lure_to(foe.global_position + Vector2(90.0 * side, 0.0), 0.6)
+		player.global_position = Vector2(at + 90.0 * side, _floor)
+		for i in 48:
+			await get_tree().physics_frame
+			foe.facing = int(side) if not foe.is_dying() else foe.facing
+			if _zoom > 0.0:
+				_look(foe)
+	player.visible = true
+
+
+## <敵人>_dies：一發打死，看牠怎麼倒（NE-659）。
+func _killed(id: String) -> Dictionary:
+	return (SCENES[id] as Dictionary).merged({"id": id, "life": 1, "after": 2.8, "friends": []}, true)
 
 
 func _show_part(id: String, scene: Dictionary) -> void:
@@ -99,7 +130,7 @@ func _show_part(id: String, scene: Dictionary) -> void:
 	var left := float(scene["after"])
 	var phase := &""
 	var broken := false
-	while clock < LONGEST and left > 0.0 and is_instance_valid(foe) and (scene.has("life") or not foe.is_dying()):
+	while clock < LONGEST and left > 0.0 and is_instance_valid(foe):
 		await get_tree().physics_frame
 		if not is_instance_valid(foe):
 			break

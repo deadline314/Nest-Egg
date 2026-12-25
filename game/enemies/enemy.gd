@@ -61,6 +61,7 @@ const DEATH_HOP := 90.0
 ## 同時倒在場上的屍體上限，超過時最舊的快速淡出。
 const MAX_CORPSES := 8
 const GLINTS_OUT := 12  # 物理格
+const WRECK_CARRIES := 180.0  # 打死那一刻的速度最多帶著多少繼續掉
 ## 機械類身體反應：各層的力道、每秒衰減量與晃動頻率；損傷狀態的冒煙間隔（越嚴重越密）與外觀變舊的程度。
 const BODY_KICK_BY_TIER := [0.35, 0.8, 1.0]
 const JOLT_LEAST := 0.6  # 零件式敵人的關節至少錯開這麼多，輕擊也看得到
@@ -73,9 +74,6 @@ const MAX_CREDIT_PILES := 3
 ## 值這麼多錢以上的（頭目與小頭目），主角缺東西時一定掉一份補給。
 const SURE_SUPPLY_VALUE := 40
 ## 飛行機墜落：旋轉的弧度、往下掉的像素與時間。
-const STALL_DEATH_SPIN := 9.0
-const STALL_DEATH_FALL := 46.0
-const STALL_DEATH_TIME := 0.5
 const DAMAGE_SMOKE_INTERVAL := [0.0, 1.3, 0.7]
 ## 機械類的受擊閃白：往白色混多少、再提亮多少（外形與顏色仍然看得出來，不糊成一團白）。
 const MACHINE_FLASH_WHITE := 0.65
@@ -216,6 +214,9 @@ var _room_at := Vector2.INF
 var _room_facing := 0
 var _room_left := 0.0
 var _corpse_rest := CorpseRest.new()
+## 沒有骨架的機器倒下之後（NE-659）；_wreck_change＝這次的倒法和平常哪裡不同（被打壞的是翅膀、夾子）。
+var _wreck: EnemyWreck
+var _wreck_change: Dictionary = {}
 ## 被重彈轟飛的那段時間（NE-593）；轟不飛的人隔 _shove_left 秒才會再被打斷一次。
 var _flight := LaunchedBody.new(self)
 var _shove_left := 0.0
@@ -454,7 +455,8 @@ func _drive_creature(delta: float) -> void:
 	if reaction != null:
 		creature.extra_rotation += reaction.lean() * facing
 	creature.extra_scale = params[2]
-	creature.set_wear(data.color.lerp(Color.WHITE, 1.0).lerp(DAMAGE_WEAR_COLOR.lightened(0.55), DAMAGE_WEAR * _damage_stage))
+	if creature.wreck == null:  # 倒下之後的明暗由殘骸決定
+		creature.set_wear(data.color.lerp(Color.WHITE, 1.0).lerp(DAMAGE_WEAR_COLOR.lightened(0.55), DAMAGE_WEAR * _damage_stage))
 	creature.animate(delta, _creature_state(), velocity, facing, _creature_aim())
 
 
@@ -922,24 +924,59 @@ static func corpse_time(fall_time: float) -> float:
 	return maxf(fall_time, clampf(fall_time + CORPSE_REST, RIG_DEATH_TIME, CORPSE_GONE - CORPSE_FADE))
 
 
+## 被打壞的地方讓牠直接掉下來：剩下的生命一次扣完，走平常的死法，掉落與計數只算一次。
+func fall_apart(change: Dictionary, info: DamageInfo) -> void:
+	if _dying:
+		return
+	_wreck_change = change
+	var last := DamageInfo.create(health.current, Combat.Team.PLAYER, &"crash_down", info.knockback)
+	last.bone = info.bone
+	last.bypass_guard = true
+	last.ignore_invulnerability = true
+	hurtbox.receive(last)
+
+
+## 失去動力的機器：身體由 EnemyWreck 演，停穩之後它會叫 fade_wreck()。
+func _begin_wreck(info: DamageInfo) -> void:
+	var spec := creature.wreck_spec.merged(_wreck_change, true)
+	var push := info.knockback if info != null else Vector2.ZERO
+	var kick := signf(push.x)
+	var from := velocity.limit_length(WRECK_CARRIES) + (push * data.knockback_scale * 0.25).limit_length(WRECK_CARRIES * 0.5)
+	_wreck = EnemyWreck.new(self, spec, info.bone if info != null else &"", from, kick)
+	velocity = Vector2.ZERO
+
+
+func fade_wreck(lies: float) -> void:
+	if _death_tween != null:
+		return
+	_death_tween = create_tween()
+	_death_tween.tween_interval(lies)
+	_death_tween.tween_property(self, "modulate:a", 0.0, CORPSE_FADE)
+	_death_tween.tween_callback(queue_free)
+
+
+## 這個敵人自己的死亡演出（爆開、閃光）；會飛的等砸到地才演。
+func burst_apart() -> void:
+	var center := _center()
+	if vfx != null and not vfx.is_empty():
+		vfx.play_death(center, global_position, self, rig)
+	else:
+		Fx.burst(center, data.color, 16, 170.0, 0.45)
+		Fx.flash_light(center, data.color, 70.0, 1.2, 0.25)
+
+
 func _play_death() -> void:
+	if _wreck != null:
+		_register_corpse()
+		return
 	_death_tween = create_tween()
 	if rig != null:
 		# 骨架角色：倒地動畫播完後淡出。
 		_death_tween.tween_interval(corpse_time(rig.fall_time()))
 		_death_tween.tween_property(self, "modulate:a", 0.0, CORPSE_FADE)
 		_register_corpse()
-	elif data.hit_style == "stall":
-		# 飛行機墜落：打轉、往下掉、淡出。
-		var spin := _body_kick_dir * STALL_DEATH_SPIN
-		_death_tween.set_parallel(true)
-		_death_tween.tween_property(self, "rotation", spin, STALL_DEATH_TIME).set_ease(Tween.EASE_IN)
-		_death_tween.tween_property(self, "position:y", position.y + STALL_DEATH_FALL, STALL_DEATH_TIME).set_ease(Tween.EASE_IN)
-		_death_tween.tween_property(self, "modulate:a", 0.0, STALL_DEATH_TIME * 0.6).set_delay(STALL_DEATH_TIME * 0.4)
-		_death_tween.chain().tween_callback(queue_free)
-		return
 	else:
-		_death_tween.tween_property(self, "scale", Vector2(1.4, 0.1), 0.12)
+		_death_tween.tween_property(self, "modulate:a", 0.0, CORPSE_FADE)
 	_death_tween.tween_callback(queue_free)
 
 
@@ -989,6 +1026,9 @@ func _physics_process(delta: float) -> void:
 				_drive_rig(delta)
 				_corpse_rest.watch(rig)
 				redraw_look()  # 手上的刀、鉤子跟著手倒下，不留在半空
+		elif _wreck != null:
+			_wreck.tick(delta)
+			redraw_look()
 		elif creature != null and creature.motion() != null:
 			_drive_creature(delta)  # 四足動作層有倒地的動作（NE-532）；其他零件式生物照舊停在原姿勢
 			queue_redraw()  # 脖子上的斷鍊跟著身體倒下，不留在半空
@@ -1743,6 +1783,8 @@ func _on_died(info: DamageInfo) -> void:
 	# 倒下時順著最後一擊的方向被推走，越重推得越遠（頭目不被推）。
 	if _flight.active:
 		pass  # 被轟飛的照原來的方向繼續飛
+	elif rig == null and creature != null and not creature.wreck_spec.is_empty():
+		_begin_wreck(info)
 	elif rig == null or info == null or data.knockback_scale <= 0.0:
 		velocity = Vector2.ZERO
 	else:
@@ -1752,11 +1794,8 @@ func _on_died(info: DamageInfo) -> void:
 	var by_player := info != null and info.team == Combat.Team.PLAYER
 	var by_finisher := info != null and info.is_finisher
 	var center := _center()
-	if vfx != null and not vfx.is_empty():
-		vfx.play_death(center, global_position, self, rig)  # 這個敵人自己的死亡演出
-	else:
-		Fx.burst(center, data.color, 16, 170.0, 0.45)
-		Fx.flash_light(center, data.color, 70.0, 1.2, 0.25)
+	if _wreck == null or not _wreck.bursts_on_landing():
+		burst_apart()
 	if by_finisher:
 		Fx.burst(center, Palette.CYAN, 24, 240.0, 0.5)
 	Feel.play(&"enemy_kill", {"targets": [self, info.attacker_feedback_target() if info != null else null]})

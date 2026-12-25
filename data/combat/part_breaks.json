@@ -42,15 +42,15 @@
   },
   "shaft_bat": {
    "wing": {"bones": ["wing_"], "through": true, "health": 0.5,
-    "reaction": {"kind": "crash_down", "drift": 90, "turns": 1.1, "lift": 40, "damage": 2}}
+    "reaction": {"kind": "crash_down", "wreck": {"cut": 0.5, "keeps_flapping": true, "glide": 125, "fall": 150, "weight": 0.5, "slide": 170, "tip": 0.3, "damage": 2}}}
   },
   "searchlight_drone": {
    "thruster": {"bones": ["thruster_"], "through": true, "health": 0.5,
-    "reaction": {"kind": "crash_down", "drift": 45, "turns": 1.2, "damage": 2}}
+    "reaction": {"kind": "crash_down", "wreck": {"cut": 0.9, "damage": 2}}}
   },
   "rail_cannon": {
    "clamp": {"bones": ["slider"], "health": 0.45,
-    "reaction": {"kind": "crash_down", "drift": 0, "turns": 0.12, "lift": 0, "damage": 4}}
+    "reaction": {"kind": "crash_down", "wreck": {"damage": 4}}}
   },
   "turret": {
    "barrel": {"bones": ["barrel"], "health": 0.35,
@@ -69,11 +69,11 @@
     "reaction": {"kind": "short_out", "seconds": 1.8, "radius": 70, "damage": 1}}
   },
   "pump_inspector": {
-   "valve": {"bones": ["body", "track"], "behind": true, "health": 0.15,
+   "valve": {"bones": ["body", "track", "wheel"], "behind": true, "health": 0.15,
     "reaction": {"kind": "gas_rush", "seconds": 1.1, "push": 190, "damage": 2, "hole": [13, -11]}}
   },
   "mimic": {
-   "lid": {"bones": ["open"], "health": 0.4,
+   "lid": {"bones": ["open", "lid", "tongue", "foot_front"], "health": 0.4,
     "reaction": {"kind": "fumble", "seconds": 2.2, "sounds": [[0.05, "mat_metal", -4], [0.5, "rattle", -7], [1.1, "rattle", -6], [1.9, "chomp", -5]]}}
   },
   "wall_gecko": {
