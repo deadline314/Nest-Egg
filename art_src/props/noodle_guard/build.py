@@ -64,5 +64,5 @@ if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     bottle.resize((50, 128), Image.LANCZOS).save(OUT / "chili.png")
     patch.save(OUT / "table_without_chili.png")
-    head("head.png", (202, 138, 100, 255), ((20, 14, 12, 255), (150, 92, 62, 255))).save(OUT / "bare_head.png")
+    head("head.png", (201, 144, 109, 255), ((20, 14, 12, 255), (150, 92, 62, 255))).save(OUT / "bare_head.png")
     head("head_n.png", (128, 128, 255, 255), None).save(OUT / "bare_head_n.png")
