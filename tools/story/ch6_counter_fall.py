@@ -46,7 +46,7 @@ RAG_MASS = [240, 130]                    # 抹布從手裡垂下去的重心（�
 RIN_PALM = [73, 40]
 RIN_ON_KNEE = 2.45                       # 手掌朝下，貼著他膝蓋的弧度
 
-SHOT_SHOP = dict(x=400.0, y=214.0, zoom=1.5)
+SHOT_SHOP = dict(x=402.0, y=224.0, zoom=1.52)     # 牆上的霓虹招牌剛好在畫面外，切到一半會像沒關掉的介面
 SHOT_DOWN = dict(x=380.0, y=226.0, zoom=1.8)
 SHOT_TALK = dict(x=366.0, y=226.0, zoom=2.0)
 SHOT_HAND = dict(x=316.0, y=275.0, zoom=6.5)       # 只有他的手、袖口和地上的抹布

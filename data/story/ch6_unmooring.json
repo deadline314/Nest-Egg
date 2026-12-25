@@ -7805,10 +7805,10 @@
      "do": "scene",
      "id": "ch6_pawnshop_counter",
      "pos": [
-      400.0,
-      214.0
+      402.0,
+      224.0
      ],
-     "zoom": 1.5,
+     "zoom": 1.52,
      "fade": 0.0
     },
     {
@@ -9827,10 +9827,10 @@
      "do": "scene",
      "id": "ch6_pawnshop_counter",
      "pos": [
-      400.0,
-      214.0
+      402.0,
+      224.0
      ],
-     "zoom": 1.5,
+     "zoom": 1.52,
      "fade": 0.0
     },
     {
