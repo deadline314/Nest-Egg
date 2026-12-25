@@ -5,7 +5,6 @@ extends Node
 ## 新遊戲的第一個區域的預設值；實際起點以 data/release/campaign.json 為準（CampaignEdition.first_level）。
 ## 舊的雨夜關卡在 data/levels/level_01.tres 保留給既有測試與開發用，只有開發版可進入。
 const FIRST_LEVEL := CampaignEdition.DEFAULT_FIRST_LEVEL
-const RETRY_HOLD := 0.15
 const SAVE_FAILURE_TOAST := "沒有存成功，之前的進度還在。"
 const SAVE_FAILURE_TRANSLATIONS: Dictionary[String, String] = {
 	"ja": "保存できませんでした。前の進行状況は残っています。",
@@ -414,7 +413,7 @@ func _retry_chapter_route(next: LevelData, runtime: Dictionary) -> void:
 	await _cover_route(Transition.WORLD, _enter_next_level.bind(next, runtime))
 
 
-func _load_level(kind := Transition.WORLD, caption := "", hold := 0.0) -> void:
+func _load_level(kind := Transition.WORLD, caption := "") -> void:
 	var data: LevelData = load(_level_path) as LevelData if ResourceLoader.exists(_level_path) else null
 	if data == null:
 		push_error("[Main] 無法載入關卡：%s" % _level_path)
@@ -431,7 +430,7 @@ func _load_level(kind := Transition.WORLD, caption := "", hold := 0.0) -> void:
 	level.menu_requested.connect(_on_level_menu_requested.bind(weakref(level)), CONNECT_DEFERRED)
 	level.completed.connect(_on_level_completed.bind(data, weakref(level)), CONNECT_DEFERRED)
 	level.area_requested.connect(_on_area_requested, CONNECT_DEFERRED)
-	await _switch_to(level, kind, Vector2(0.5, 0.5), _loading_caption(caption), hold)
+	await _switch_to(level, kind, Vector2(0.5, 0.5), _loading_caption(caption))
 
 
 func _on_level_menu_requested(origin: WeakRef) -> void:
@@ -445,11 +444,10 @@ func _on_retry_requested(level: Level) -> void:
 		return
 	var kind := Transition.RETRY if level.died else Transition.WORLD
 	var caption := DeathScreen.record_title(GameState.deaths) if level.died else ""
-	var hold := RETRY_HOLD if level.died else 0.0
-	await _cover_route(kind, _retry_run.bind(level, kind, caption, hold), caption, hold)
+	await _cover_route(kind, _retry_run.bind(level, kind, caption), caption)
 
 
-func _retry_run(level: Level, kind: Transition.Kind, caption: String, hold: float) -> void:
+func _retry_run(level: Level, kind: Transition.Kind, caption: String) -> void:
 	if not is_instance_valid(level):
 		return
 	Story.reset_active_presentation(&"retry")
@@ -480,7 +478,7 @@ func _retry_run(level: Level, kind: Transition.Kind, caption: String, hold: floa
 		Progression.restore(restore_progression)
 	_clear_cinematic()
 	if await _route_frame():
-		await _load_level(kind, caption, hold)
+		await _load_level(kind, caption)
 
 
 ## 穿過出入口：載入目標區域（玩家出現在 GameState.pending_portal 指定的出入口）。

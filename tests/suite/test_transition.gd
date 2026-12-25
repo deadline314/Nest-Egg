@@ -11,6 +11,7 @@ func run() -> void:
 	await _test_cutscene_overlap()
 	await _test_abort_during_swap()
 	await _test_skip()
+	await _test_waiting_caption()
 	await _test_retry_duration()
 	await _test_reduced_flashes()
 	await _test_busy_fallback()
@@ -137,6 +138,29 @@ func _test_abort_during_swap() -> void:
 		await runner.get_tree().process_frame
 	check(old_done[0] and not runner.get_tree().paused and not Transition.is_active(), "切換回呼中止轉場後，舊協程不會重新暫停遊戲")
 	check(not GameplayLock.is_locked(), "中止轉場回收輸入鎖")
+	_disable()
+
+
+## 等待用的字：很快就好時不出現，等久了才出現，揭開之前已經淡掉。
+func _test_waiting_caption() -> void:
+	_enable()
+	var tree := runner.get_tree()
+	for seconds: float in [0.1, 0.8]:
+		var seen := [0.0]
+		var over_picture := [0.0]
+		var watch := func() -> void:
+			if Transition._material != null and float(Transition._material.get_shader_parameter(&"progress")) < 0.98:
+				over_picture[0] = maxf(over_picture[0], Transition._caption.modulate.a)
+		tree.process_frame.connect(watch)
+		await Transition.play(Transition.WORLD, func() -> void:
+			var left := seconds
+			while left > 0.0:
+				left -= tree.root.get_process_delta_time()
+				await tree.process_frame
+				seen[0] = maxf(seen[0], Transition._caption.modulate.a), 0.05, Vector2(0.5, 0.5), "載入中…")
+		check(is_equal_approx(seen[0], 1.0 if seconds > 0.5 else 0.0), "a %.1f s load %s the waiting text (%.2f)" % [seconds, "shows" if seconds > 0.5 else "never flashes", seen[0]])
+		tree.process_frame.disconnect(watch)
+		check(over_picture[0] == 0.0, "the waiting text is gone before the picture opens (%.2f)" % over_picture[0])
 	_disable()
 
 

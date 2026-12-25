@@ -29,11 +29,17 @@ const DEFAULT_TIME: Dictionary[int, float] = {
 }
 const SKIP_SPEED := 4.0
 const CAPTION_FADE := 0.15
+## 等待用的字（沒有指定停留時間的）：蓋住超過這麼久才出現；很快就好的換場不閃一下字。
+const CAPTION_AFTER := 0.5
+## 出現了就至少亮這麼久（含淡入），才讀得到，不是閃一下。
+const CAPTION_STAY := 0.4
 
 var instant: bool = false
 var _layer: CanvasLayer
 var _rect: ColorRect
 var _caption: Label
+var _caption_tween: Tween
+var _caption_since := 0
 var _material: ShaderMaterial
 var _active := false
 var _speed := 1.0
@@ -86,7 +92,8 @@ func is_active() -> bool:
 
 
 ## 蓋住 → 執行 on_covered（換畫面）→ 揭開。on_covered 可以是會 await 的函式。
-## center 是光圈中心（0 到 1 的螢幕比例）；caption 在完全蓋住時顯示一行字。
+## center 是光圈中心（0 到 1 的螢幕比例）；caption 在完全蓋住時顯示一行字，揭開之前先淡掉。
+## 有 hold（這行字要讓人讀到）就馬上出現；沒有就是等待用的字，等超過 CAPTION_AFTER 才出現。
 func play(kind: Kind, on_covered: Callable, duration := -1.0, center := Vector2(0.5, 0.5),
 		caption := "", hold := 0.0) -> void:
 	if instant or _active or not is_inside_tree():
@@ -99,7 +106,7 @@ func play(kind: Kind, on_covered: Callable, duration := -1.0, center := Vector2(
 	await _sweep(kind, half, center, true)
 	if generation != _generation:
 		return
-	_set_caption(caption)
+	_show_caption(caption, 0.0 if hold > 0.0 else CAPTION_AFTER)
 	covered.emit()
 	if generation != _generation:
 		return
@@ -112,10 +119,12 @@ func play(kind: Kind, on_covered: Callable, duration := -1.0, center := Vector2(
 		await _wait(hold)
 		if generation != _generation:
 			return
+	await _fade_caption()
+	if generation != _generation:
+		return
 	await _sweep(kind, half, center, false)
 	if generation != _generation:
 		return
-	_set_caption("")
 	_end()
 
 
@@ -129,7 +138,7 @@ func cover(kind: Kind, duration := -1.0, center := Vector2(0.5, 0.5), caption :=
 	await _sweep(kind, duration if duration > 0.0 else _default_time(kind), center, true)
 	if generation != _generation:
 		return
-	_set_caption(caption)
+	_show_caption(caption, CAPTION_AFTER)
 	covered.emit()
 	# 蓋住期間維持 _active，直到 reveal。
 
@@ -139,10 +148,12 @@ func reveal(kind: Kind, duration := -1.0, center := Vector2(0.5, 0.5)) -> void:
 		return
 	kind = _resolve_kind(kind)
 	var generation := _generation
+	await _fade_caption()
+	if generation != _generation:
+		return
 	await _sweep(kind, duration if duration > 0.0 else _default_time(kind), center, false)
 	if generation != _generation:
 		return
-	_set_caption("")
 	_end()
 
 
@@ -150,7 +161,6 @@ func reveal(kind: Kind, duration := -1.0, center := Vector2(0.5, 0.5)) -> void:
 func abort() -> void:
 	if not _active:
 		return
-	_set_caption("")
 	_end()
 
 
@@ -185,6 +195,7 @@ func _end() -> void:
 	_owner = null
 	_active = false
 	_rect.visible = false
+	_show_caption("", 0.0)
 	set_process_input(false)
 	set_process(false)
 	GameplayLock.release(_lock_token)
@@ -274,7 +285,28 @@ func _set_progress(progress: float, time_s: float) -> void:
 		_rect.color = Color(0, 0, 0, progress)
 
 
-func _set_caption(text: String) -> void:
+func _show_caption(text: String, after: float) -> void:
+	if _caption_tween != null:
+		_caption_tween.kill()
+	_caption.modulate.a = 0.0
 	_caption.text = text
-	var tween := create_tween()
-	tween.tween_property(_caption, "modulate:a", 1.0 if text != "" else 0.0, CAPTION_FADE)
+	if text.is_empty():
+		return
+	_caption_tween = create_tween()
+	_caption_tween.tween_interval(after)
+	_caption_tween.tween_callback(func() -> void: _caption_since = Time.get_ticks_msec())
+	_caption_tween.tween_property(_caption, "modulate:a", 1.0, CAPTION_FADE)
+
+
+## 揭開之前先把字淡掉，畫面打開時不會還疊著字。還沒出現就不用等。
+func _fade_caption() -> void:
+	var generation := _generation
+	if _caption.modulate.a > 0.0:
+		await _wait(CAPTION_STAY - (Time.get_ticks_msec() - _caption_since) / 1000.0)
+		if generation != _generation:
+			return
+	if _caption_tween != null:
+		_caption_tween.kill()
+	while _caption.modulate.a > 0.0 and is_inside_tree() and generation == _generation:
+		_caption.modulate.a = move_toward(_caption.modulate.a, 0.0, get_process_delta_time() * _speed / CAPTION_FADE)
+		await get_tree().process_frame
