@@ -406,13 +406,13 @@
   "note": "認出來了，語氣放軟"
  },
  "ch1_t_street_worker_open_01": {
-  "text": "欸，路口沒有人了，快點叫菜車過來！",
+  "text": "菜車進來了欸！我把這些搬完，今晚就有錢可以領了。",
   "emotion": "warm",
   "intensity": 2,
   "volume": "normal",
   "pace": "fast",
   "contour": "exclaim",
-  "note": "高興，急著走"
+  "note": "高興，邊搬邊說"
  },
  "ch1_g06_lamp_01": {
   "text": "喂喂，聽得到嗎？我是燈，今晚我幫妳看路。市集被收帳人封起來了，我們改走碼頭。",

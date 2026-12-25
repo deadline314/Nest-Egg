@@ -883,9 +883,9 @@
   "ja": "その消毒液の匂い……起きたばっかりか。座ってけよ、誰も追い立てやしない。",
   "en": "That smell on you, the disinfectant... You just woke up, huh. Sit a minute. Nobody's chasing you."
  },
- "欸，路口沒有人了，快點叫菜車過來！": {
-  "ja": "角、もう誰もいないぞ。おい、早く野菜の車を呼べ！",
-  "en": "Hey, the corner's clear. Somebody get those vegetable carts moving!"
+ "菜車進來了欸！我把這些搬完，今晚就有錢可以領了。": {
+  "ja": "野菜の車が入ってきたよ！　これを運び終わったら、今夜は金がもらえるんだ。",
+  "en": "The vegetable truck made it in! Once I finish hauling these, I get paid tonight."
  },
  "喂喂，聽得到嗎？我是燈，今晚我幫妳看路。市集被收帳人封起來了，我們改走碼頭。": {
   "ja": "もしもし、聞こえる？　灯だよ。今夜は僕が道を見てる。市場は取り立て屋が塞いでるから、埠頭から行こう。",
@@ -2470,5 +2470,9 @@
  "妳坐下來，鞋子給我，我幫妳換一顆電池。": {
   "ja": "座って靴をよこしな。電池を替えてやる。",
   "en": "Sit down and give me your shoe. I'll change the battery."
+ },
+ "誰啊，我麵才剛加辣椒欸！": {
+  "ja": "誰だよ、いま麺に唐辛子入れたとこなのに！",
+  "en": "Who's there? I just put chili in my noodles!"
  }
 }

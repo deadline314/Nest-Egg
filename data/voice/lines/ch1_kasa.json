@@ -77,7 +77,7 @@
    ["ch1_t_street_worker_died_01","妳身上都是消毒水的味道，是不是才剛醒？先坐一下，這裡沒有人會趕妳。","その消毒液の匂い……起きたばっかりか。座ってけよ、誰も追い立てやしない。","That smell on you, the disinfectant... You just woke up, huh. Sit a minute. Nobody's chasing you.",{"emotion":"warm","intensity":1,"volume":"soft","pace":"normal","contour":"statement","note":"認出來了，語氣放軟"}]
   ],
   "ch1_t_street_worker_open": [
-   ["ch1_t_street_worker_open_01","欸，路口沒有人了，快點叫菜車過來！","角、もう誰もいないぞ。おい、早く野菜の車を呼べ！","Hey, the corner's clear. Somebody get those vegetable carts moving!",{"emotion":"warm","intensity":2,"volume":"normal","pace":"fast","contour":"exclaim","note":"高興，急著走"}]
+   ["ch1_t_street_worker_open_01","菜車進來了欸！我把這些搬完，今晚就有錢可以領了。","野菜の車が入ってきたよ！　これを運び終わったら、今夜は金がもらえるんだ。","The vegetable truck made it in! Once I finish hauling these, I get paid tonight.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"fast","contour":"exclaim","note":"高興，邊搬邊說"}]
   ],
   "ch1_g06_lamp": [
    ["ch1_g06_lamp_01","喂喂，聽得到嗎？我是燈，今晚我幫妳看路。市集被收帳人封起來了，我們改走碼頭。","もしもし、聞こえる？　灯だよ。今夜は僕が道を見てる。市場は取り立て屋が塞いでるから、埠頭から行こう。","Hello? Can you hear me? It's Wick. I'll be watching the road for you tonight. The collectors closed off the market, so we're going by the docks.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"fast","contour":"statement","note":"第一次通話，話多、像跟熟人打招呼"}],
@@ -122,6 +122,9 @@
   ],
   "ch1_b_dog_wound_up": [
    ["ch1_b_dog_wound_up_01","你怎麼又繞進去了。","また巻きついちゃったのか。","You went and got yourself tangled up again.",{"emotion":"angry","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch1_b_noodle_guard_up": [
+   ["ch1_b_noodle_guard_up_01","誰啊，我麵才剛加辣椒欸！","誰だよ、いま麺に唐辛子入れたとこなのに！","Who's there? I just put chili in my noodles!",{"emotion":"neutral","intensity":2,"volume":"loud","pace":"normal","contour":"exclaim"}]
   ],
   "ch1_b_hall_guards_shoes": [
    ["ch1_b_hall_guards_shoes_01","等一下換我們巡了，鞋子記得脫喔。","次の見回り、俺らだぞ。靴、脱いどけよ。","We're up next. Don't forget to take your shoes off.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],

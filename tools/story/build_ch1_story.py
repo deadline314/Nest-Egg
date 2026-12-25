@@ -541,7 +541,7 @@ def build():
     ])
     overlay_line('ch1_t_street_worker_revisit', 'dock_worker', "妳要去碼頭嗎？那間倉庫的燈一整晚都沒關，妳自己小心一點。")
     overlay_line('ch1_t_street_worker_died', 'dock_worker', "妳身上都是消毒水的味道，是不是才剛醒？先坐一下，這裡沒有人會趕妳。")
-    overlay_line('ch1_t_street_worker_open', 'dock_worker', "欸，路口沒有人了，快點叫菜車過來！")
+    overlay_line('ch1_t_street_worker_open', 'dock_worker', "菜車進來了欸！我把這些搬完，今晚就有錢可以領了。")
     # 宵夜麵攤出口頂上的鐵皮棚，地圖線做的「野貓角落」（要從凳子堆旁的矮雨棚爬上去才看得到）。
     overlay_lines('ch1_t_stall_cat_bowl', [
         ('label', "鐵皮棚上擺著一只缺口的碗，碗底還剩一點麵湯。"),
@@ -580,6 +580,7 @@ def build():
     lines_scene('ch1_b_canteen_boots', 'bubbles', [('canteen_cook', "鞋子不要放我桌上啦。")])
     lines_scene('ch1_b_canteen_boots_forgot', 'bubbles', [('socks_guard', "喔，我忘記穿回去了。")])
     lines_scene('ch1_b_dog_wound_up', 'bubbles', [('dog_handler', "你怎麼又繞進去了。")])
+    lines_scene('ch1_b_noodle_guard_up', 'bubbles', [('wh_guard', "誰啊，我麵才剛加辣椒欸！")])   # 後門外吃麵的守衛被驚動（NE-682）
     lines_scene('ch1_b_hall_guards_shoes', 'bubbles', [
         ('wh_guard', "等一下換我們巡了，鞋子記得脫喔。"),
         ('wh_guard_b', "地板很冰欸。老高昨天踩到釘子，咬著袖子走完一整圈。"),

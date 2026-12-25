@@ -1719,9 +1719,9 @@
     {
      "do": "say",
      "speaker": "dock_worker",
-     "text": "欸，路口沒有人了，快點叫菜車過來！",
-     "ja": "角、もう誰もいないぞ。おい、早く野菜の車を呼べ！",
-     "en": "Hey, the corner's clear. Somebody get those vegetable carts moving!"
+     "text": "菜車進來了欸！我把這些搬完，今晚就有錢可以領了。",
+     "ja": "野菜の車が入ってきたよ！　これを運び終わったら、今夜は金がもらえるんだ。",
+     "en": "The vegetable truck made it in! Once I finish hauling these, I get paid tonight."
     }
    ]
   },
@@ -1918,6 +1918,17 @@
      "text": "你怎麼又繞進去了。",
      "ja": "また巻きついちゃったのか。",
      "en": "You went and got yourself tangled up again."
+    }
+   ]
+  },
+  "ch1_b_noodle_guard_up": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "wh_guard",
+     "text": "誰啊，我麵才剛加辣椒欸！",
+     "ja": "誰だよ、いま麺に唐辛子入れたとこなのに！",
+     "en": "Who's there? I just put chili in my noodles!"
     }
    ]
   },
