@@ -161,7 +161,7 @@ func push(strength: float, at_x := -1.0) -> void:
 ## 子彈這一格從 from 飛到 to：碰到會晃的擺設就推它一下。射線從擺設裡面出發時不算，所以一發子彈穿過一件只推一次。
 ## muzzle：剛離開槍口的那一格，人就站在那件東西前面也算打到，但只有樣子的反應（和敵人的子彈一樣）。
 ## 打中的點還在 to 前面的，這一格不算，回傳給子彈飛到那裡再算：[touch 的五個參數, …]。
-static func graze(space: PhysicsDirectSpaceState2D, from: Vector2, to: Vector2, by_player := true, muzzle := false) -> Array[Array]:
+static func graze(space: PhysicsDirectSpaceState2D, from: Vector2, to: Vector2, by_player := true, muzzle := false, point_blank := false) -> Array[Array]:
 	var later: Array[Array] = []
 	if from.is_equal_approx(to):
 		return later
@@ -193,12 +193,12 @@ static func graze(space: PhysicsDirectSpaceState2D, from: Vector2, to: Vector2, 
 		if (at - to).dot(to - from) > 0.0:
 			later.append([area, at, to - from, by_player and not inside, false])
 		else:
-			touch(area, at, to - from, by_player and not inside, false)
+			touch(area, at, to - from, by_player and not inside, false, point_blank)
 	return later
 
 
 ## 一件擺設被打到（子彈、近戰）：會晃的晃一下，有反應的照資料反應（PropImpact）。兩個元件範圍相同，碰到哪一個都算同一件。
-static func touch(area: Node, at: Vector2, along: Vector2, by_player: bool, wide: bool) -> void:
+static func touch(area: Node, at: Vector2, along: Vector2, by_player: bool, wide: bool, point_blank := false) -> void:
 	if area == null or area.get_parent() == null:
 		return
 	var prop := area.get_parent()
@@ -209,7 +209,7 @@ static func touch(area: Node, at: Vector2, along: Vector2, by_player: bool, wide
 		kick.push(strength, clampf(area.to_local(at).x / maxf((kick.get_child(0) as CollisionShape2D).position.x * 2.0, 1.0), 0.0, 1.0) if kick._hung == null else -1.0)
 	var impact := area as PropImpact if area is PropImpact else prop.get_node_or_null(^"PropImpact") as PropImpact
 	if impact != null:
-		impact.struck(at, along, by_player, wide, wide)  # 會碰到整件的只有近戰；爆炸走 PropImpact.blast
+		impact.struck(at, along, by_player, wide, wide, point_blank)  # 會碰到整件的只有近戰；爆炸走 PropImpact.blast
 	if prop.has_method(&"grazed"):
 		prop.call(&"grazed", at, along)
 

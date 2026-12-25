@@ -14,6 +14,7 @@
  "minimum_prop_pixels_per_world_pixel": 4,
  "preserve_resolution_patterns": [
   "fg_*",
+  "breakable_parts__crate*",
   "near_foreground*"
  ]
 }

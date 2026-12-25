@@ -10,6 +10,8 @@ const REFLECT_DAMAGE_SCALE := 2.0
 const REFLECT_IMPACT := 6.0
 ## 曳光的長度＝一次曝光（秒）飛過的距離：快的子彈是一道光，慢的只比彈頭長一點；慢動作時曝光跟著變短，看得到彈頭。
 const EXPOSURE := 0.032
+## 霰彈飛不到這麼遠時算近距離（世界像素）。
+const POINT_BLANK := 90.0
 ## 敵人的子彈慢得可以躲，照同樣的曝光只會是一顆點；拖影拉長，看起來和主角的一樣細長，靠顏色分辨是誰的。
 const HOSTILE_EXPOSURE := 0.085
 ## 長度差不到這麼多（像素）就不重畫。
@@ -265,6 +267,11 @@ func _next_body() -> Array:
 	return next
 
 
+## 霰彈還沒散開：打在木板上是整塊打斷，不是一個一個小洞。
+func point_blank() -> bool:
+	return spec.visual_style in ["pellet", "slug"] and _flown < POINT_BLANK
+
+
 ## 打有外形資料的敵人時，子彈從中心往外多寬還算碰到。
 func body_reach() -> float:
 	return THIN_REACH if _shape.radius <= THIN_RADIUS else _shape.radius - BALL_INSET
@@ -278,7 +285,7 @@ func _leave_traces(from: Vector2, delta: float) -> void:
 	if _reach_scenery(at) and active:
 		deactivate()
 	else:
-		_due.append_array(SwayKick.graze(get_world_2d().direct_space_state, from, at, team == Combat.Team.PLAYER, muzzle))
+		_due.append_array(SwayKick.graze(get_world_2d().direct_space_state, from, at, team == Combat.Team.PLAYER, muzzle, point_blank()))
 	if not WaterSurfaces.is_empty():
 		var splash := WaterSurfaces.crossing(from, at)
 		if splash.is_finite():
@@ -314,7 +321,7 @@ func _reach_scenery(at: Vector2) -> bool:
 			continue
 		_due.remove_at(i)
 		if is_instance_valid(hit[0]):
-			SwayKick.touch(hit[0], point, hit[2], hit[3], hit[4])
+			SwayKick.touch(hit[0], point, hit[2], hit[3], hit[4], point_blank())
 			stops = stops or _rests_on(point)
 	return stops
 
@@ -435,6 +442,7 @@ func _make_damage() -> DamageInfo:
 	info.guard_pierce = spec.guard_pierce
 	info.launch = spec.launch
 	info.wear = spec.wear
+	info.point_blank = point_blank()
 	if spec.status != null and (spec.status.reach <= 0.0 or _flown <= spec.status.reach):
 		info.status = spec.status
 	info.heavy = spec.breaks_parts or spec.pierces_wall

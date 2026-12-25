@@ -9,6 +9,8 @@ const SWAY_EMISSIVE_SHADER := preload("res://game/level/environment/sway_emissiv
 const SWAY_ADD_SHADER := preload("res://game/level/environment/sway_add.gdshader")
 const GLOW_SCAN_SHADER := preload("res://game/level/environment/glow_scan.gdshader")
 const RIPPLE_SHADER := preload("res://game/level/environment/puddle_ripple.gdshader")
+## 木頭被打壞的樣子（tools/assets/wood_marks.py）。
+const WOOD_MARKS := preload("res://art/environment/fixtures/wood_marks.png")
 const BLEND_SHADER := preload("res://game/level/environment/prop_blend.gdshader")
 const SCREEN_SHADER := preload("res://game/level/environment/screen.gdshader")
 ## 外框寬（世界像素）：角色的描線在遊戲裡約一個像素。
@@ -306,6 +308,7 @@ static func motion_material(key: String, shader: Shader, parameters: Dictionary)
 		Settings.display_changed.connect(_sync_motion)
 	if not _motion_materials.has(key):
 		_motion_materials[key] = ShaderMaterial.new()
+		_motion_materials[key].set_shader_parameter(&"wood_marks", WOOD_MARKS)
 	var material := _motion_materials[key]
 	material.shader = shader
 	for name: StringName in parameters:

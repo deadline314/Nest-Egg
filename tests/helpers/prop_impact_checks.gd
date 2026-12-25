@@ -31,6 +31,8 @@ static func run(suite: TestSuite) -> void:
 		await _check_living(suite, level)
 		await _check_outline(suite, level)
 		await _check_falls(suite, level, enemy)
+		await _check_drawers(suite, level, enemy)
+		_check_wood(suite, level, enemy)
 	await suite.end_level(level)
 	for id: String in REACTING:
 		await _check_area(suite, id)
@@ -314,6 +316,51 @@ static func _check_outline(suite: TestSuite, level: Level) -> void:
 
 
 ## NE-662：櫃子打久了才慢慢倒、旁邊是牆就不倒；招牌先掉一邊掛著，再打才落地；都不震畫面，存檔後還是倒著。
+## 檔案櫃倒下，抽屜往地面那一邊滑出來，紙撒在地上；讀檔回來也是。
+static func _check_drawers(suite: TestSuite, level: Level, enemy: Enemy) -> void:
+	var data := load("res://data/environment/scene_props/factory_office/factory_office__filing_cabinet.tres") as PropData
+	var floor_y := Fx.floor_y_below(enemy.global_position + Vector2(-60.0, -20.0), 200.0)
+	for way: float in [1.0, -1.0]:
+		var cabinet := _place(level, data, Vector2(enemy.global_position.x - 110.0, floor_y - data.size.y))
+		cabinet.restore_state("tip:%d||0" % int(way))
+		await suite.frames(3)
+		var fall := cabinet._fall
+		var drawers: Array = fall._drawers._drawers if fall != null and fall._drawers != null else []
+		suite.check(drawers.size() == 3, "the filing cabinet lies there with its three drawers")
+		for drawer: Array in drawers:
+			var mover := drawer[0] as Node2D
+			var shut := fall._drawers.to_global((drawer[5] as Rect2).get_center())
+			suite.check(mover.global_position.y > shut.y + 0.5 and absf(mover.global_position.x - shut.x) < 0.5, "a drawer has slid towards the floor (%.1f px)" % (mover.global_position.y - shut.y))
+		cabinet._prop.free()
+
+
+## 木頭：彈孔、近距離霰彈打斷的板子、刀口是三種樣子；同一發霰彈只斷一塊；洞落在一塊木板上，不在鐵角上。
+static func _check_wood(suite: TestSuite, level: Level, enemy: Enemy) -> void:
+	var wood := _place(level, _prop(PackedStringArray(["wood"]), Vector2(48.0, 48.0)), enemy.global_position + Vector2(-60.0, -50.0))
+	for i in 6:
+		wood.struck(wood._prop.to_global(Vector2(10.0 + i * 5.0, 14.0)), ALONG, true, false, false, true)
+	var snapped := wood._marks.filter(func(mark: Vector4) -> bool: return roundi(mark.w) == PropImpact.SNAPPED + 1)
+	suite.check(snapped.size() == 1 and wood._marks.size() == 1, "six pellets at close range snap one board, they do not drill six holes")
+	wood._prop.free()
+	var pellet := ProjectilePool.spawn(load("res://data/projectiles/spread_pellet.tres"), enemy.global_position + Vector2(0.0, -300.0), Vector2.RIGHT, Combat.Team.PLAYER)
+	var near := pellet._make_damage().point_blank
+	pellet._flown = Projectile.POINT_BLANK + 1.0
+	suite.check(near and not pellet._make_damage().point_blank, "only a pellet that has not flown far snaps boards")
+	pellet.deactivate()
+	var crate := Breakable.new()
+	crate.configure(load("res://data/props/ch1_crate.tres") as BreakableData, Vector2i(20, 20), 16)
+	level._entities.add_child(crate)
+	suite.check(crate._scars.size() == 1 and roundi(crate._scars[0].w) == PropImpact.OLD_CRACK + 1, "a whole crate shows one old crack")
+	var map := (load("res://art/environment/fixtures/breakable_crate_boards.png") as Texture2D).get_image()
+	for how: int in [0, PropImpact.BLADE, PropImpact.SNAPPED]:
+		for i in 60:
+			crate._scars.clear()
+			crate._add_scar(Vector2(0.05 + 0.1 * (i % 10), 0.08 + 0.17 * floorf(i / 10.0)), how)
+			var scar := crate._scars[0]
+			suite.check(map.get_pixel(int(scar.x * map.get_width()), int(scar.y * map.get_height())).r > 0.0 and int(roundf(scar.w)) == how + 1, "style %d at %.2f, %.2f sits on a board" % [how, scar.x, scar.y])
+	crate.free()
+
+
 static func _check_falls(suite: TestSuite, level: Level, enemy: Enemy) -> void:
 	var tree := suite.runner.get_tree()
 	var floor_y := Fx.floor_y_below(enemy.global_position + Vector2(-60.0, -20.0), 200.0)

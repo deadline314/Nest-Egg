@@ -4,6 +4,7 @@ extends Node
 ## unhook：掛在牆上的招牌。先掉一邊掛著晃，再打才整塊落地。
 ## 沒有地方可以倒（旁邊是牆、地面斷了）就只晃不倒。倒了以後的樣子會存檔。
 
+const PropDrawers := preload("res://game/level/environment/prop_drawers.gd")
 const GRAVITY := 1300.0
 ## 倒下的快慢：越大，前半段越慢、最後越快。
 const TIP_CURVE := 4.4
@@ -25,6 +26,8 @@ var _prop: PropNode
 var _spec: Dictionary
 var _worn := 0.0
 var _tween: Tween
+## 倒下時滑出來的抽屜；這件沒有抽屜就是空的。
+var _drawers: PropDrawers
 
 
 func setup(impact: PropImpact, prop: PropNode, p_kind: StringName) -> void:
@@ -65,7 +68,10 @@ func restore(state: int) -> void:
 	if side == 0.0:
 		return
 	if kind == &"tip":
+		_open_drawers()
 		_lean(PI * 0.5)
+		if _drawers != null:
+			_drawers.spill(_corner_world(), side)
 	elif absi(state) > 1:
 		down = true
 		var floor_y := _floor_under()
@@ -81,6 +87,7 @@ func _tip(way: float) -> void:
 	side = way
 	_kill()
 	_play("sound")
+	_open_drawers()
 	_tween = _start()
 	_tween.tween_method(func(t: float) -> void: _lean(PI * 0.5 * sinh(TIP_CURVE * t) / sinh(TIP_CURVE)), 0.0, 1.0, float(_spec.get("seconds", 1.1)))
 	_tween.tween_callback(_tipped)
@@ -96,10 +103,17 @@ func _tipped() -> void:
 	if _impact.on_screen(middle, NEAR_SCREEN):
 		Feel.hitstop(float(_spec.get("hitstop", 0.04)))
 	_impact.fell(kind, middle, size.y * 0.5)
+	if _drawers != null:
+		_drawers.spill(foot, side)
+		_impact.scatter_papers(foot + Vector2(side * size.y * 0.8, -size.x * 0.6), Vector2(side, 0.0))
 	for node in get_tree().get_nodes_in_group(PropImpact.GROUP):
 		var other := node as PropImpact
 		if other != null and other != _impact:
 			other.jolt(middle, size.y * 1.4)
+
+
+func _open_drawers() -> void:
+	_drawers = PropDrawers.attach(_prop, PropImpact.drawers_of(_prop.data.id), side) as PropDrawers
 
 
 ## 倒向 side 那一邊：以那一邊的底角為軸。
@@ -107,6 +121,8 @@ func _lean(angle: float) -> void:
 	var corner := _corner()
 	_prop.rotation = angle * side
 	_prop.position = _prop.home + corner - corner.rotated(angle * side)
+	if _drawers != null:
+		_drawers.slide(angle / (PI * 0.5))
 
 
 func _rock(way: float) -> void:

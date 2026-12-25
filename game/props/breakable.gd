@@ -17,6 +17,13 @@ const HURTBOX_PADDING := 4.0
 const PROMPT_RADIUS := 72.0
 const SweepWarning := preload("res://game/props/sweep_warning.gd")
 const PATCHES_PATH := "res://data/environment/breakable_patches.json"
+const BOARDS_PATH := "res://data/environment/wood_boards.json"
+## 圖上的像素：兩個痕跡至少隔多遠；整塊打斷、刀口是照多寬的板子畫的；每一種離板子兩頭多遠。
+const SCAR_APART := 22.0
+const SNAPS_BELOW := 0.4
+const SNAP_WIDE := 42.0
+const CUT_WIDE := 36.0
+const BOARD_END := {0: 14.0, PropImpact.BLADE: 44.0, PropImpact.SNAPPED: 34.0, PropImpact.OLD_CRACK: 32.0}
 
 var data: BreakableData
 ## 所在格（腳底那格），狀態 key 與掉落亂數的種子。
@@ -38,6 +45,7 @@ var _body_art: Sprite2D
 var _body_id: StringName
 ## 打在本體圖上的痕跡（和擺設同一套，PropImpact）。
 var _scars: Array[Vector4] = []
+var _snapped_at := -PropImpact.SNAP_AGAIN
 var _sweep_finished := false
 ## 牆所在位置的地形材質與本體貼圖（畫的時候要留著參考，BG-32）、補法、和周圍接在哪裡、碎屑與碎塊的顏色。
 var _material: TerrainMaterialData
@@ -46,6 +54,7 @@ var _patch: Dictionary = {}
 var _joins: Dictionary = {}
 var _base_color := Color(0.3, 0.34, 0.4)
 static var _patches: Dictionary = {}
+static var _boards: Dictionary = {}
 static var _average_colors: Dictionary = {}
 static var _scar_materials: Dictionary[BreakableData.Look, ShaderMaterial] = {}
 
@@ -161,33 +170,92 @@ func _mark_as_breakable() -> void:
 		return
 	_body_art.material = _scar_material(data.look, _body_art.texture.get_width() / size_px.x)
 	var spot := hash(cell)
-	_add_scar(Vector2(0.3 + 0.4 * float(spot % 97) / 97.0, 0.35 + 0.3 * float(spot % 61) / 61.0))
+	_add_scar(Vector2(0.3 + 0.4 * float(spot % 97) / 97.0, 0.35 + 0.3 * float(spot % 61) / 61.0), PropImpact.OLD_CRACK)
 
 
 ## 打在哪裡就留在哪裡：子彈從旁邊來，落點往裡面移一段；不知道打在哪裡的（爆炸）不留。
 func _scar_from(info: DamageInfo) -> void:
 	if _body_art == null or not info.contact_point.is_finite():
 		return
+	var style := 0 if info.is_projectile else PropImpact.BLADE
+	# 快破的時候一塊木板斷掉；近距離的霰彈每一發都斷一塊。
+	if info.point_blank or (style == 0 and health.ratio() < SNAPS_BELOW and data.look == BreakableData.Look.CRATE):
+		if Time.get_ticks_msec() - _snapped_at < PropImpact.SNAP_AGAIN:
+			return
+		_snapped_at = Time.get_ticks_msec()
+		style = PropImpact.SNAPPED
 	var uv := (to_local(info.contact_point) + Vector2(size_px.x * 0.5, size_px.y)) / size_px
 	var inward := randf_range(0.12, 0.6)
-	_add_scar(Vector2(inward if uv.x < 0.5 else 1.0 - inward, clampf(uv.y + randf_range(-0.04, 0.04), 0.12, 0.9)), not info.is_projectile)
+	_add_scar(Vector2(inward if uv.x < 0.5 else 1.0 - inward, clampf(uv.y + randf_range(-0.04, 0.04), 0.12, 0.9)), style)
 
 
-func _add_scar(uv: Vector2, blade := false) -> void:
+## how：0 彈孔，或 PropImpact 的 BLADE、SNAPPED、OLD_CRACK（後兩種只有木頭有）。
+func _add_scar(uv: Vector2, how := 0) -> void:
 	if _scars.size() >= PropImpact.MARKS_MAX:
 		return
 	var kind: StringName = MATERIAL_BY_LOOK.get(data.look, &"wood")
-	var style := PropImpact.SCARS.find(kind)
-	var hole := float(PropImpact.spec(kind).get("hole", 2.0)) * (1.0 if health == null else lerpf(1.45, 1.0, health.ratio()))  # 越破，再打的洞越大
-	_scars.append(Vector4(uv.x, uv.y, hole, style + (PropImpact.BLADE if blade and kind != &"glass" else 0) + (_grain(uv) if kind == &"wood" else 0.0)))
+	var size := float(PropImpact.spec(kind).get("hole", 2.0))
+	if kind == &"wood":
+		_scars.append(_on_board(uv, size, how))
+	else:
+		size *= 1.0 if health == null else lerpf(1.45, 1.0, health.ratio())  # 越破，再打的洞越大
+		_scars.append(Vector4(uv.x, uv.y, size, PropImpact.SCARS.find(kind) + (PropImpact.BLADE if how == PropImpact.BLADE and kind != &"glass" else 0)))
 	PropNode.paint_marks(_body_art, _scars)
 
 
-## 木箱這一點的木紋轉了幾圈：兩邊的柱子是直的，斜撐是斜的，其他是橫的。
-static func _grain(uv: Vector2) -> float:
-	if uv.x < 0.25 or uv.x > 0.85:
-		return 0.25
-	return -0.135 if uv.y > 0.2 and uv.y < 0.84 and absf(uv.x - 0.55 + (uv.y - 0.5) * 0.88) < 0.09 else 0.0
+## 落在離得最近的那塊木板上，順著它的紋路：小洞離板邊一點，整塊打斷和刀口對準板子的中線、大小照板子多寬。
+func _on_board(uv: Vector2, size: float, how: int) -> Vector4:
+	var style := PropImpact.SCARS.find(&"wood") + how
+	var sheet := _boards_of(_body_id)
+	var full := Vector2(sheet["size"][0], sheet["size"][1]) if sheet.has("size") else _body_art.texture.get_size()
+	var at := uv * full
+	var best := {}
+	var gap := INF
+	for board: Dictionary in sheet.get("boards", []):
+		var line: Array = board["line"]
+		var from := Vector2(line[0], line[1])
+		var to := Vector2(line[2], line[3])
+		var away := maxf(at.distance_to(Geometry2D.get_closest_point_to_segment(at, from, to)) - float(board["wide"]) * 0.5, 0.0)
+		if away <= gap:  # 一樣近的取後面那塊：它釘在前面
+			gap = away
+			best = {"from": from, "to": to, "wide": float(board["wide"])}
+	if best.is_empty():
+		return Vector4(uv.x, uv.y, size, style)
+	var wide: float = best["wide"]
+	var along: Vector2 = (best["to"] - best["from"]).normalized()
+	var length: float = best["from"].distance_to(best["to"])
+	var margin := minf(BOARD_END[how], length * 0.5)
+	var spot := clampf((at - best["from"]).dot(along), margin, length - margin)
+	var aside := clampf((at - best["from"]).dot(along.orthogonal()), 8.0 - wide * 0.5, wide * 0.5 - 8.0) if how == 0 or how == PropImpact.OLD_CRACK else 0.0
+	var point := Vector2.ZERO
+	# 旁邊已經有一個、或那裡本來就缺角：沿著同一塊板子挪開。
+	for step: float in [0.0, 1.0, -1.0, 2.0, -2.0, 3.0, -3.0]:
+		var moved := clampf(spot + step * SCAR_APART, margin, length - margin)
+		point = best["from"] + along * moved + along.orthogonal() * aside
+		if _free_for_scar(point, full):
+			break
+	if how == PropImpact.SNAPPED:
+		size *= wide / SNAP_WIDE
+	elif how == PropImpact.BLADE:
+		size *= minf(1.0, wide / CUT_WIDE)
+	return Vector4(point.x / full.x, point.y / full.y, size, style + wrapf(along.angle() / TAU, -0.2499, 0.2501))
+
+
+func _free_for_scar(point: Vector2, full: Vector2) -> bool:
+	for box: Array in _boards_of(_body_id).get("keep_off", []):
+		if Rect2(box[0], box[1], box[2] - box[0], box[3] - box[1]).has_point(point):
+			return false
+	return _scars.all(func(scar: Vector4) -> bool: return (Vector2(scar.x, scar.y) * full).distance_to(point) >= SCAR_APART)
+
+
+## 這種外觀釘了哪幾塊木板（wood_boards.json）；沒寫的當成整片是同一塊。
+static func _boards_of(id: StringName) -> Dictionary:
+	if _boards.is_empty():
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(BOARDS_PATH))
+		_boards = parsed if parsed is Dictionary else {"": ""}
+		if _boards.size() < 2:
+			push_error("[Breakable] 讀不到 %s，木箱的洞改成不分木板" % BOARDS_PATH)
+	return _boards.get(String(id), {})
 
 
 ## 只用共用著色器的痕跡那一段，不另外處理外框和顏色；每一種外觀共用一份。
@@ -196,6 +264,12 @@ static func _scar_material(look: BreakableData.Look, density: float) -> ShaderMa
 		var material := ShaderMaterial.new()
 		material.shader = PropNode.BLEND_SHADER
 		material.set_shader_parameter(&"density", density)
+		material.set_shader_parameter(&"wood_marks", PropNode.WOOD_MARKS)
+		var map := str(_boards_of(FixtureArt.breakable_body(look)).get("map", ""))
+		if not map.is_empty():
+			material.set_shader_parameter(&"boards", RigLibrary.optional_texture(map))
+			if RigLibrary.optional_texture(map) == null:
+				push_error("[Breakable] 讀不到 %s，木箱的裂痕可能跨到隔壁那塊木板" % map)
 		if look == BreakableData.Look.GLASS:
 			material.set_shader_parameter(&"glass", Vector4(0.0, 0.0, 1.0, 1.0))
 		_scar_materials[look] = material

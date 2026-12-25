@@ -28,5 +28,16 @@
   "metal": {"sound": "mat_metal", "volume": -8, "hole": 2.1, "litter": false, "chips": 4, "noise": 0.3, "colors": ["#5d6672", "#7c8792"]},
   "stone": {"sound": "mat_concrete", "volume": -10, "hole": 2.2, "chips": 3, "noise": 0.3, "colors": ["#7d7f82", "#5f6266", "#94958f"]},
   "sand": {"sound": "mat_dirt", "volume": -7, "hole": 1.4, "litter": false, "chips": 6, "noise": 0.2, "colors": ["#8a7a58", "#6f6247", "#a39270"]}
+ },
+ "drawers": {
+  "factory_office__filing_cabinet": {
+   "picture": "res://art/environment/fixtures/filing_cabinet_drawers.png", "size": [156, 336], "side_width": 40,
+   "papers": {"rect": [156, 0, 100, 24], "along": 1.12},
+   "parts": [
+    {"front": [12, 57, 133, 65], "files": [20, 42, 117, 15], "slide": 5.2, "turn": 3.0},
+    {"front": [9, 152, 137, 70], "files": [17, 140, 122, 12], "slide": 3.4, "turn": -2.0},
+    {"front": [9, 243, 137, 75], "files": [18, 229, 118, 14], "slide": 1.0, "turn": 0.0}
+   ]
+  }
  }
 }

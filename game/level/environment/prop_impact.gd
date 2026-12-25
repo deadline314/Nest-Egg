@@ -30,6 +30,11 @@ const MARK_GROWS := 1.45
 ## 痕跡的樣子依材質（順序和 prop_blend.gdshaderinc 的 prop_mark 一致）；近戰砍的加 BLADE，是一道刀痕。
 const SCARS: Array[StringName] = [&"glass", &"wood", &"metal", &"cloth", &"box", &"stone", &"paper", &"sand"]
 const BLADE := 10
+## 只有木頭：近距離霰彈把整塊板子打斷；完好的木箱上本來就有的舊裂痕。
+const SNAPPED := 20
+const OLD_CRACK := 30
+## 同一發霰彈的好幾顆只打斷一次（毫秒）。
+const SNAP_AGAIN := 120
 ## 每一種擺設哪裡是實心的（tools/assets/prop_survey.py 從圖產生，一格一個世界像素；前一半是輪廓，後一半再扣掉畫成黑色的縫）：
 ## 子彈、刀只打得到輪廓（NE-662），痕跡只留在後一半。
 const SHAPES_PATH := "res://data/environment/prop_shapes.json"
@@ -83,6 +88,7 @@ var _pile: Sprite2D
 ## 每個痕跡：xy 貼圖上的位置（0～1），z 大小（世界像素），w 樣子（SCARS 的第幾種，刀痕加 BLADE）。
 var _marks: Array[Vector4] = []
 var _stir_at := 0
+var _snapped_at := -SNAP_AGAIN
 ## 每一台螢幕被打了幾下。
 var _screen_hits := PackedInt32Array()
 var _dead_screens := 0
@@ -102,6 +108,12 @@ static func spec(kind: StringName) -> Dictionary:
 			push_error("[PropImpact] 讀不到 %s，擺設打了不會有反應" % TABLE_PATH)
 	var kinds: Dictionary = _table.get("kinds", {})
 	return kinds.get(String(kind), {})
+
+
+## 這件櫃子的抽屜（PropDrawers）；沒有就是空的。
+static func drawers_of(id: StringName) -> Dictionary:
+	spec(&"tip")  # 確定表讀進來了
+	return (_table.get("drawers", {}) as Dictionary).get(String(id), {})
 
 
 ## 資料哪裡不對；沒問題回傳空字串。
@@ -255,14 +267,14 @@ static func _solid_here(prop: PropNode, local: Vector2) -> bool:
 
 ## 打在 at（世界座標），來的方向 along。wide：近戰與爆炸，整件都算打到；子彈要離燈夠近才算打中燈。
 ## blade：近戰砍的，留下的是一道刀痕，不是彈孔；爆炸不留彈孔，只震裂玻璃。
-func struck(at: Vector2, along: Vector2, by_player := true, wide := false, blade := false) -> void:
+func struck(at: Vector2, along: Vector2, by_player := true, wide := false, blade := false, point_blank := false) -> void:
 	along = along.normalized() if along.length_squared() > 0.0001 else Vector2.RIGHT
 	if not HARMLESS.any(func(kind: StringName) -> bool: return _kinds.has(kind)) and not by_player:
 		return
 	_hits += 1
 	var scar := _scar_kind(_on_picture(at))
 	if not scar.is_empty() and (blade or not wide or scar == &"glass"):
-		_mark(at, scar, blade)
+		_mark(at, scar, blade, Rect2(0.0, 0.0, 1.0, 1.0), point_blank)
 	for kind in _kinds:
 		if not by_player and not HARMLESS.has(kind):
 			continue
@@ -570,7 +582,7 @@ func _scar_kind(uv: Vector2) -> StringName:
 
 ## 在 at 留下一個痕跡；和舊的是同一個地方、或已經滿了，就讓最近的那個變大一點。
 ## within：痕跡一定落在這一塊的中間（衣服、螢幕、玻璃），不會打在旁邊的空隙或機殼上；打在空的地方就移到旁邊實心的，太遠就不留。
-func _mark(at: Vector2, kind: StringName, blade := false, within := Rect2(0.0, 0.0, 1.0, 1.0)) -> void:
+func _mark(at: Vector2, kind: StringName, blade := false, within := Rect2(0.0, 0.0, 1.0, 1.0), point_blank := false) -> void:
 	if kind == &"glass" and within.size.x >= 1.0:
 		within = data.glass_region
 	var edge := (within.size * 0.28).min(Vector2(8.0, 8.0) / data.size)
@@ -583,6 +595,11 @@ func _mark(at: Vector2, kind: StringName, blade := false, within := Rect2(0.0, 0
 		if within.size.x >= 1.0 and not data.scar_regions.is_empty():
 			kind = _scar_kind(uv)  # 移到旁邊以後可能是另一種材質（箱子的縫移到棧板上）
 	var style := SCARS.find(kind) + (BLADE if blade and kind != &"glass" else 0)
+	if point_blank and kind == &"wood" and not blade:
+		if Time.get_ticks_msec() - _snapped_at < SNAP_AGAIN:
+			return
+		_snapped_at = Time.get_ticks_msec()
+		style += SNAPPED
 	var radius := minf(float(spec(&"screen" if _kinds.has(&"screen") else kind).get("hole", 1.5)), minf(data.size.x, data.size.y) * 0.3)
 	var nearest := -1
 	var gap := INF
@@ -591,7 +608,9 @@ func _mark(at: Vector2, kind: StringName, blade := false, within := Rect2(0.0, 0
 		if away < gap:
 			gap = away
 			nearest = i
-	if nearest >= 0 and (gap < (CRACK_APART if kind == &"glass" else MARK_APART) or _marks.size() >= MARKS_MAX):
+	if nearest >= 0 and style >= SNAPPED and (gap < MARK_APART or _marks.size() >= MARKS_MAX):
+		_marks[nearest] = Vector4(uv.x, uv.y, radius, style)  # 整塊打斷，原本的小洞就在裡面
+	elif nearest >= 0 and (gap < (CRACK_APART if kind == &"glass" else MARK_APART) or _marks.size() >= MARKS_MAX):
 		_marks[nearest].z = minf(_marks[nearest].z * 1.15, _mark_limit(roundi(_marks[nearest].w)))
 	else:
 		_marks.append(Vector4(uv.x, uv.y, radius, style))
@@ -1006,6 +1025,12 @@ func _flutter_down(kind: StringName, at: Vector2, along: Vector2, count: int, lo
 	for i in count:
 		pool.spawn(at + Vector2(randf_range(-4.0, 4.0), randf_range(-4.0, 2.0)), Vector2(along.x * randf_range(30.0, 80.0), randf_range(-120.0, -60.0)), floor_y,
 			randf_range(sizes.x, sizes.y), colors[i % colors.size()], look)
+
+
+## 櫃子倒在地上：幾張紙飛起來再飄下來。
+func scatter_papers(at: Vector2, along: Vector2) -> void:
+	_sound(&"paper")
+	_flutter_down(&"paper", at, along, 4, DebrisPool.Look.SHEET, Vector2(3.4, 4.8))
 
 
 func _restart_effect() -> void:
