@@ -6,7 +6,7 @@ extends RefCounted
 ##   timing：rise 被打的部位幾格到位；late_hip、late_limb 骨盆與手腳晚幾格；limb_rise 手腳幾格到位；shake、shake_time 停頓中抖幾像素、幾格停下。
 ##   tiers：light／flinch／stagger 各自的 amount 幅度、hold 到位後停幾格、recover 幾格收回、over 收回時略過頭的比例、
 ##          arms 手脫開的程度（0～1）、steps 用哪一種腳步。
-##         另有 cut：沒把人打斷、但力道到了 feels 的一下（每一刀都算，子彈不算），上半身和槍照樣偏開，手不離開槍、腳不動（NE-676）。
+##         另有 cut（blocked 是這一下被裝甲擋下時的幅度，外觀自己有寫就照外觀）：沒把人打斷、但力道到了 feels 的一下（每一刀都算，子彈不算），上半身和槍照樣偏開，手不離開槍、腳不動（NE-676）。
 ##   steps：每一步是 [哪隻腳（0＝先動的那隻）, 第幾格起步, 走幾格, 落在站姿往受力方向幾像素]；踩著的腳固定在地上，人移動腳不跟著滑。
 ##   poses：「部位.方向」（head／body／leg、front／back）各兩個，連續挨打輪流用。骨頭是弧度（正＝往前彎），hip_x 沿受力方向、hip_y 往下（像素），
 ##          gun 槍口打偏的弧度，arm_front／arm_back 手脫開時 [上臂, 前臂] 的角度，gun_down 單手垂著時槍口朝下的弧度，step 指定腳步。
@@ -189,8 +189,14 @@ static func _is_number(value: Variant) -> bool:
 
 
 ## 被裝甲擋下也看得出挨了一下的人。
-func feels_blocked() -> bool:
-	return float(_profile.get("blocked", 0.0)) > 0.0
+func feels_blocked(impact: float) -> bool:
+	return _known and _blocked_amount(impact) > 0.0
+
+
+## 被裝甲擋下時的幅度：外觀自己寫的；沒寫的只有夠重的一刀才有感覺，子彈沒有。
+func _blocked_amount(impact: float) -> float:
+	var rules: Dictionary = RigLibrary.load_json(PATH)["tiers"][CUT]
+	return float(_profile.get("blocked", rules["blocked"] if impact >= float(rules["feels"]) else 0.0))
 
 
 ## 裝甲片被打得抖起來，抖完回到原位；掉了的不管。
@@ -313,7 +319,8 @@ func begin(input: RigInput, ankles: Array[Vector2], body_sag: float) -> void:
 	var tier := clampi(input.hit_tier, 0, TIERS.size() - 1)
 	var data := RigLibrary.load_json(PATH)
 	var timing: Dictionary = data["timing"]
-	var cut := tier == 0 and not input.hit_blocked and input.hit_impact >= float(data["tiers"][CUT]["feels"])
+	var heavy_blow := tier == 0 and input.hit_impact >= float(data["tiers"][CUT]["feels"])
+	var cut := heavy_blow and not input.hit_blocked
 	if cut:
 		tier = 1
 	if active() and tier < _tier and is_inf(_out):
@@ -331,7 +338,7 @@ func begin(input: RigInput, ankles: Array[Vector2], body_sag: float) -> void:
 	var pose: Dictionary = list[_variant]
 	var upper_only: bool = _profile.get("upper_only", false)
 	var blocked := float(_profile.get("blocked", 0.0))
-	var amount := blocked if input.hit_blocked else maxf(float(rules["amount"]) * float(_profile.get("amount", 1.0)), blocked)
+	var amount := _blocked_amount(input.hit_impact) if input.hit_blocked else maxf(float(rules["amount"]) * float(_profile.get("amount", 1.0)), blocked)
 	var leads := {"head": HEAD, "body": CHEST, "leg": HIP_Y}
 	_push = -signf(input.hurt_dir) if input.hurt_dir != 0.0 else -1.0
 	for i in KEYS.size():
@@ -364,7 +371,7 @@ func begin(input: RigInput, ankles: Array[Vector2], body_sag: float) -> void:
 		_from[i] = _now[i]
 		_risen = maxf(_risen, _late[i] + maxf(1.0, _rise[i]))
 	_joints = float(_profile.get("joints", 0.0)) * float(rules["amount"])
-	_hold = float(timing["rise"]) + float(rules["hold"])
+	_hold = float(timing["rise"]) + float((data["tiers"][CUT] if heavy_blow else rules)["hold"])  # 擋下的一刀也停在偏開的姿勢幾格
 	_recover = maxf(1.0, float(rules["recover"]) * float(_profile.get("recover", 1.0)))
 	_over = float(rules["over"])
 	_tier = tier

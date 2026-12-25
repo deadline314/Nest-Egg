@@ -624,11 +624,13 @@ func _test_blocked_contact() -> void:
 	enemy.hurtbox.guard = func(_info: DamageInfo) -> int: return Hurtbox.Guard.BLOCK
 	await physics_frames(3)
 	var before := enemy.health.current
+	var shown := HitFeedback.played_count
 	player._try_melee()
 	var ticks := 0
 	while player._melee_phase != Player.MeleePhase.RECOVERY and ticks < 120:
 		await physics_frames(1)
 		ticks += 1
+	check(HitFeedback.played_count == shown + 1, "a blocked cut rings and sparks once, so she can tell it did not simply miss")
 	check(enemy.health.current == before and not player._melee_landed and not player._melee_feedback_done,
 		"a blocked contact is not damage, a hit cancel, or melee hit feedback")
 	check(player._melee_hit_ids.size() == 1, "a blocked target is contacted only once per swing")

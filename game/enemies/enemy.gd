@@ -1677,7 +1677,7 @@ func _on_blocked(info: DamageInfo) -> void:
 	if info.status != null and info.status.through_guard > 0.0 and health.current > 0:
 		status_effects().take(info.status, info, info.status.through_guard)
 	_flash_left = FLASH_TIME * 0.5
-	if rig != null and rig.animator.reaction.feels_blocked():
+	if rig != null and rig.animator.reaction.feels_blocked(info.get_impact()):
 		_feel_hit(info, HitTier.LIGHT, true)
 	if info.launch != null:
 		_shove_back(info)

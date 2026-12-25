@@ -22,6 +22,7 @@ func run() -> void:
 	_test_ends_where_it_started()
 	_test_heavies_stay()
 	_test_armour_feels_it()
+	_test_bosses_feel_a_blocked_cut()
 	_test_every_cut_shows()
 	_test_falls_back()
 	await _test_frozen()
@@ -182,6 +183,22 @@ func _test_armour_feels_it() -> void:
 	check(blocked["gun"] > 0.05 and blocked["gun"] < cut["gun"] * 0.75 and blocked["steps"] == 0, "a blocked cut still jolts the gun, but he stays put (%.2f)" % blocked["gun"])
 	for result: Dictionary in [soft, cut, blocked]:
 		check(result["plate"] > 0.1 and result["rest"] < 0.0001, "the shoulder plate rattles and settles exactly where it was (%.2f, %.4f)" % [result["plate"], result["rest"]])
+
+
+## 頭目的裝甲擋下一刀也會晃一下（NE-676）；一般子彈打在上面不會讓他一直抖。
+func _test_bosses_feel_a_blocked_cut() -> void:
+	for skin: String in ["yong", "atropos"]:
+		var body := _body(skin)
+		var reaction := body.rig.animator.reaction
+		check(reaction.feels_blocked(3.0) and not reaction.feels_blocked(1.4), "%s's armour passes on a cut, not a bullet" % skin)
+		var before := _pose(body)
+		body.input.hit_impact = 3.0
+		body.input.hit_blocked = true
+		_strike(body, &"body", 1.0, 0)
+		for i in 5:
+			_tick(body, i < 4)
+		check(_difference(before, _pose(body)) > 0.1, "%s is jolted by a cut he blocks (%.2f)" % [skin, _difference(before, _pose(body))])
+		_free(body)
 
 
 func _armoured(impact: float, blocked: bool) -> Dictionary:

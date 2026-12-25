@@ -3,7 +3,7 @@
 	"timing": {"rise": 4, "late_hip": 1, "late_limb": 2, "limb_rise": 5, "shake": 1.5, "shake_time": 7},
 	"tiers": {
 		"light": {"amount": 0.42, "hold": 0, "recover": 12, "over": 0.08, "arms": 0.0, "steps": ""},
-		"cut": {"feels": 2.5, "amount": 0.8, "hold": 3, "recover": 15, "over": 0.12, "arms": 0.0, "steps": ""},
+		"cut": {"feels": 2.5, "amount": 0.8, "blocked": 0.48, "hold": 3, "recover": 15, "over": 0.12, "arms": 0.0, "steps": ""},
 		"flinch": {"amount": 0.8, "hold": 3, "recover": 13, "over": 0.12, "arms": 0.45, "steps": "half"},
 		"stagger": {"amount": 1.0, "hold": 5, "recover": 16, "over": 0.14, "arms": 1.0, "steps": "two"}
 	},

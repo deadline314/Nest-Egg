@@ -782,6 +782,11 @@ func hit_pass() -> void:
 		var result := target_hurtbox.receive(info)
 		if result != Hurtbox.Result.IGNORED:
 			hit_ids[id] = true
+		if result == Hurtbox.Result.BLOCKED:
+			# 砍在裝甲上：不算命中，但刀要彈回來、有火花和金屬聲，才知道是被擋下、不是沒砍到（NE-676）。
+			HitFeedback.play(target_hurtbox.material_id(), contact, Vector2(-host.facing, -0.2), color_of(def), {"ricochet": true, "quiet_db": MATERIAL_UNDER_MELEE_DB})
+			if host._visual != null and not landed_now:
+				host._visual.notify_melee_struck(HitFeedback.melee_grip(&"metal"))
 		if result == Hurtbox.Result.DAMAGED:
 			landed = true
 			landed_now = true
