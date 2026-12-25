@@ -133,7 +133,19 @@ levels:
 
 - 原圖放 `art_src/weapons/modular_guns/source/`，座標寫在同資料夾的 `guns.json`（都是原圖像素）：前手握把 `grip`、護木 `foregrip`、槍口 `muzzle`、彈孔 `port`、燈 `lamp`、會滑動的護木 `pump`；`round` 是手上那顆重彈畫多長（世界像素）。
 - 零件寫在 `parts`，名字就是零件 id：和原圖對齊的圖、換掉哪一塊 `region`；會改變長度的寫新的 `muzzle`，子彈和火光就從那裡出來。`hot` 是開槍後發紅的那一段，`sparks` 是電在上下兩緣之間跳的那一段，沒有就不寫。會和別的零件碰在一起的加 `"over": true`（疊上去，不整塊蓋掉）。會來回動的一塊加 `slide`：切哪一塊 `rect`、頭和簧的分界 `split`、走多遠 `travel`（往前是正的）、多久 `time`；`behind` 是移開後露出的顏色，露出背景就寫 null；`locks` 是蓄力時卡在後面，`shine` 把洞裡的鐵提亮。
+- `swap` 寫每個位置換零件時真正拿下來的是哪一塊（零件的圖常常連著旁邊的管子和握把）：`area` 是幾個方塊；原本的零件形狀不一樣就另外寫 `stock`，那個位置本來沒有東西寫空的；拿掉後露出洞的加 `hole` 顏色。沒有寫的位置會直接換、看不到動作，所以每把槍四個位置都要寫。
 - `python art_src/weapons/modular_guns/build.py [槍的 id]` 一次產生所有圖，並把接點寫回 `art/weapons/weapons.json`。暗的地方看不清楚就調 `highlight`（只加亮邊，不是整把調亮）；冷光下鏽色變灰就調 `rust`。
 - 遊戲裡由 `GunArt` 把裝上的零件貼到槍身。選單要畫裝好零件的槍：`GunArt.dressed(visual_id, GunArt.worn(武器))`，`body` 是槍身（不含護木），護木在 `pump`，會動的那幾塊在 `slides`。
 - 看成果：`--scenario=gun_look --gun=<武器 id>`，每個零件、換彈、打光、蹲著各裁一格。
 - 換掉的舊圖留在 `art_src/weapons/modular_guns/before/`。
+
+## 7. 換零件的動作
+
+使用者 2026-12-25：「記得換部件的時候都要有動畫」。這是每個零件的標準，沒有動作的不算做完。
+
+- 舊的先拆下來，新的再裝上去，一共 0.6 秒。手上的槍和選單用同一套：`core/part_swap.gd` 只算現在畫哪一個、離開多遠、轉到哪裡，兩邊各自去畫。
+- 怎麼拆裝寫在 `data/weapon_art/part_moves.json`：槍口旋上去，彈倉從下面插入，槍托從後面滑進去，槍機從上面壓進去；近戰的刃、芯、柄也各有一種。某個零件不一樣就寫在 `parts`（長彈倉旋在管子前面，電叉口直接套上去）。
+- 中途再換，從眼前這一個現在的位置接下去，不用等前一個裝完。
+- 數值、槍口、子彈在按下去那一刻就換好了，動作只是樣子。開槍、換彈、收槍會直接跳到裝好，不會擋住按鍵。
+- 選單的用法：每個位置一個 `PartSwap.new(位置, 現在裝的)`；換的時候 `.to(id)`；每格 `.tick(delta)`，回傳 `OFF`（剛拆下來）或 `SEATED`（裝到底），聲音放在這兩刻；畫 `.shown()` 那個零件，位移 `.offset(零件大小)`，上下縮成 `.squash()` 倍，透明度 `.alpha()`。
+- 看成果：`--scenario=part_swap`。

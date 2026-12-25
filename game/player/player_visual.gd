@@ -321,17 +321,25 @@ func set_weapon_visual(visual_id: String) -> void:
 	var worn := GunArt.worn(player.loadout.active_weapon()) if player != null else [] as Array[StringName]
 	if display_id == _weapon_visual_id and mods == _weapon_visual_mods and worn == _weapon_worn:
 		return
+	var refit := display_id == _weapon_visual_id and mods == _weapon_visual_mods and not display_id.is_empty()
+	var before := _weapon_worn
 	_weapon_visual_id = display_id
 	_weapon_visual_mods = mods
 	_weapon_worn = worn
-	_weapon_swapped = true
+	if not refit:
+		_weapon_swapped = true
+		if _weapon_mechanism != null:
+			_weapon_mechanism.finish_refit()
 	rig.set_weapon(display_id)
 	var gun := GunArt.dressed(display_id, worn) if _weapon_mechanism != null and not display_id.is_empty() else {}
 	_lamp_shows_ammo = bool(gun.get("glow_when_loaded", false))
 	if not gun.is_empty():
 		rig._weapon_def = gun
 		rig._weapon_sprite.texture = gun["body"]
-		_weapon_mechanism.present_pump(gun, rig._weapon_sprite)
+		if refit:
+			_weapon_mechanism.refit(gun, before, worn, rig._weapon_sprite)
+		else:
+			_weapon_mechanism.present_pump(gun, rig._weapon_sprite)
 	elif _weapon_mechanism != null:
 		var grip := RigLibrary.vec2(rig.weapon_def().get("grip"))
 		var mechanism := _weapon_mechanism.present(display_id, grip, rig.weapon_scale(), mods, RigLibrary.vec2(rig.weapon_def().get("foregrip")))
@@ -875,6 +883,13 @@ func _physics_process(delta: float) -> void:
 		_check_left = 0.0
 	var shell_hand := Vector2.ZERO
 	var raising := player.gun_raise()
+	if _weapon_mechanism != null and _weapon_mechanism.is_refitting():
+		if player.is_reloading() or player.charged.progress() > 0.0:
+			_weapon_mechanism.finish_refit()
+		match _weapon_mechanism.tick_refit(delta):
+			PartSwap.Beat.OFF: WeaponSounds.play(player.loadout.active_weapon(), &"reload_start", -8.0)
+			PartSwap.Beat.SEATED: WeaponSounds.play(player.loadout.active_weapon(), &"reload_done", -6.0)
+		shell_hand = _weapon_mechanism.refit_hand()
 	if player.is_reloading():
 		aim = aim.slerp(Vector2(player.facing * 0.6, 0.8), reload_dip())
 		if loads_shells():
@@ -931,6 +946,7 @@ func _physics_process(delta: float) -> void:
 			if part != null:
 				part.reset_physics_interpolation()
 	if _weapon_mechanism != null:
+		_weapon_mechanism.place_refit(rig.bone(&"hand_back"), rig.hand_grip_offset(&"hand_back"))
 		_weapon_mechanism.update_reload(0.0 if _input.dead else progress)
 		_weapon_mechanism.hold(locked_back)
 		_weapon_mechanism.show_round(0.0 if _input.dead else charging, player.charged.round_tint())

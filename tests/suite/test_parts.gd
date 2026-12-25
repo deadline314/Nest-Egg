@@ -22,6 +22,7 @@ func run() -> void:
 	_test_old_upgrades()
 	_test_kill_times()
 	_test_looks()
+	_test_swap_moves()
 	Progression.reset_run()
 	await _test_burning()
 	Progression.restore(saved)
@@ -195,6 +196,38 @@ func _test_looks() -> void:
 
 ## 每一種零件組合打倒士兵、重裝、頭目、機器要多久，都在原本的 0.7～1.35 倍之內。
 ## 不含砲塔這種矮小的目標：散開的槍在 64 像素外大半打空，收束口全中，時間只剩 0.4 倍；這是收束口的用處，不是漏算。
+## 裝卸的動作：每個位置、每個零件都有寫；拆和裝接得起來；中途換掉從現在的位置接下去，不會跳。
+func _test_swap_moves() -> void:
+	for slot in PartData.GUN_SLOTS + PartData.MELEE_SLOTS:
+		check(PartSwap.move_of(slot, &"") != PartSwap.FALLBACK, "%s 有自己的裝法" % slot)
+	var data := RigLibrary.load_json(PartSwap.DATA)
+	for id: String in data["parts"]:
+		check(PartCatalog.find(StringName(id)) != null and PartSwap.move_of(&"", StringName(id)) != PartSwap.FALLBACK, "%s 的裝法寫對了" % id)
+	var swap := PartSwap.new(&"muzzle", &"")
+	swap.to(&"spread_dragon")
+	var beats: Array[PartSwap.Beat] = []
+	var took := 0.0
+	while swap.is_moving():
+		var beat := swap.tick(0.01)
+		took += 0.01
+		if beat != PartSwap.Beat.NONE: beats.append(beat)
+	check(beats == [PartSwap.Beat.OFF, PartSwap.Beat.SEATED] and absf(took - PartSwap.TIME) < 0.02, "先拆下來再裝上去，%.2f 秒" % took)
+	check(swap.shown() == &"spread_dragon" and is_zero_approx(swap.away()) and is_equal_approx(swap.squash(), 1.0), "裝好就在原位")
+	var ids: Array[StringName] = [&"", &"spread_dragon", &"spread_choke", &"spread_fork"]
+	seed(641)
+	for i in 400:
+		swap.tick(randf_range(0.0, 0.25))
+		var id := swap.shown()
+		var at := swap.away()
+		swap.to(ids[randi() % ids.size()])
+		if swap.shown() != id or absf(swap.away() - at) > 0.001:
+			check(false, "中途再換，眼前那個不能跳（%s %.3f → %s %.3f）" % [id, at, swap.shown(), swap.away()])
+			break
+	var last := swap._now
+	swap.tick(PartSwap.TIME)
+	check(not swap.is_moving() and swap.shown() == last, "連換四百次，最後裝的是最後選的")
+
+
 func _test_kill_times() -> void:
 	var weapon := load(SHOTGUN) as WeaponData
 	var sets: Array[Array] = [[]]
@@ -359,6 +392,7 @@ func _test_gun_art() -> void:
 	await physics_frames(3)
 	var rig := player._visual.rig
 	var gun := player._visual._weapon_mechanism
+	gun.finish_refit()  # 上一項測試的零件可能正拆到一半
 	var bare := RigLibrary.vec2(rig.weapon_def()["muzzle"])
 	var plain := rig._weapon_sprite.texture
 	var drawn: Dictionary = RigLibrary.weapon("shotgun")["parts"]
@@ -368,15 +402,28 @@ func _test_gun_art() -> void:
 		check(part != null and PartShop.grant(part.id), "%s 是真的零件" % id)
 		PartShop.fit(part.owner, part.slot, part.id)
 		await physics_frames(2)
+		check(gun.is_refitting() and (gun._swap.texture != null or GunArt.loose(rig.weapon_def(), part.slot, &"").is_empty()), "%s 看得到在換" % id)
+		gun.finish_refit()
 		check(rig._weapon_sprite.texture != plain and rig._weapon_sprite.texture.get_width() > int(drawn[id]["at"][0]) + 8, "%s 換了樣子" % id)
 		var ahead := RigLibrary.vec2(rig.weapon_def()["muzzle"]).x - bare.x
 		check(ahead > 5.0 if part.slot == &"muzzle" else is_zero_approx(ahead), "%s 的槍口在對的位置（%.1f）" % [id, ahead])
 		PartShop.fit(part.owner, part.slot, &"")
-		await physics_frames(2)
-		check(rig._weapon_sprite.texture == plain and RigLibrary.vec2(rig.weapon_def()["muzzle"]) == bare, "%s 拆下來就回到原本的槍" % id)
+		await physics_frames(50)
+		check(not gun.is_refitting() and rig._weapon_sprite.texture == plain and RigLibrary.vec2(rig.weapon_def()["muzzle"]) == bare, "%s 拆下來就回到原本的槍" % id)
 	check(not gun._hot.visible and not gun._sparks.has_area(), "拆下電叉後不發紅、不跳電")
+	PartShop.fit(&"spread", &"muzzle", &"spread_dragon")
+	await physics_frames(3)
 	PartShop.fit(&"spread", &"muzzle", &"spread_fork")
+	PartShop.fit(&"spread", &"stock", &"spread_sawn")
 	await physics_frames(2)
+	check(gun.is_refitting(), "還沒裝好就再換，接著換")
+	PartShop.fit(&"spread", &"stock", &"")
+	player._fire_cooldown_left = 0.0
+	PadInput.press(&"shoot")
+	await physics_frames(2)
+	PadInput.release(&"shoot")
+	check(player._fire_cooldown_left > 0.0 and not gun.is_refitting() and not gun._swap.visible, "換到一半照樣開槍，零件直接裝好")
+	await physics_frames(50)
 	gun.warm(1.0, 0.0)
 	check(gun._pump.self_modulate == rig._weapon_sprite.self_modulate, "護木和槍身一樣亮")
 	check(gun._hot.visible and gun._hot.self_modulate.r > 0.5 and gun._sparks.has_area(), "電叉開過槍棒子發紅，兩根棒子之間跳電")
@@ -413,6 +460,7 @@ func _test_moving_parts() -> void:
 	PartShop.fit(&"spread", &"stock", &"spread_recoil")
 	await physics_frames(3)
 	var gun := player._visual._weapon_mechanism
+	gun.finish_refit()
 	check(gun._slides.size() == 1 and is_zero_approx(gun._slides[0].pressed()), "裝上反衝托，簧平常是鬆的")
 	var spring := gun._slides[0]
 	spring.fired()
@@ -423,7 +471,7 @@ func _test_moving_parts() -> void:
 	check(is_zero_approx(spring._block.position.x) and is_equal_approx(spring._spring.scale.x, 1.0), "彈回原位")
 	PartShop.fit(&"spread", &"action", &"spread_dump")
 	PartShop.fit(&"spread", &"muzzle", &"spread_dragon")
-	await physics_frames(3)
+	await physics_frames(50)
 	check(gun._slides.size() == 2, "兩個會動的零件可以一起裝")
 	var weapon := player.loadout.active_weapon()
 	check(weapon.charged.shot.projectile.gunfire == weapon.projectile.gunfire and weapon.charged.shot.projectile.status != null, "連放也噴龍息口的火")
@@ -443,7 +491,7 @@ func _test_moving_parts() -> void:
 	check(slid > 12.0 and slid < 90.0, "後座把人往後頂（%.0f 像素）" % slid)
 	for part_slot in PartData.GUN_SLOTS:
 		PartShop.fit(&"spread", part_slot, &"")
-	await physics_frames(3)
+	await physics_frames(50)
 	check(gun._slides.is_empty(), "拆下來就沒有會動的那幾塊")
 
 

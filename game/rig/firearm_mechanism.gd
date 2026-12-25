@@ -59,6 +59,9 @@ var _sparks := Rect2()
 var _next_spark := 0.0
 ## 零件上會來回動的那幾塊。
 var _slides: Array[GunSlide] = []
+## 換零件的動作；做完才把會動的那幾塊、發紅的那一段放上去。
+var _swap: GunSwap
+var _dressed: Dictionary = {}
 
 
 func setup(weapon_root: Node2D, material: Material) -> void:
@@ -166,10 +169,59 @@ func present_pump(gun: Dictionary, body: Sprite2D) -> void:
 		moving.setup(slide, grip, scale_per_texel, _pump.material)
 		_slides.append(moving)
 	support_hand(0.0)
+	reset_physics_interpolation()  # 剛加上去的不從預設的大小和位置補間過來，不然第一格會變得很大
+
+
+## 同一把槍換了零件：看得到舊的拆下來、新的裝上去。槍口已經是新的，只有樣子慢慢換。
+func refit(gun: Dictionary, before: Array[StringName], now: Array[StringName], body: Sprite2D) -> void:
+	if _swap == null:
+		_swap = GunSwap.new()
+	_dressed = gun
+	if _swap.begin(gun, before, now, body, _parts[0].material):
+		var plain := gun.duplicate()
+		for key: String in ["hot", "sparks", "slides"]:
+			plain.erase(key)
+		present_pump(plain, body)
+	else:
+		present_pump(gun, body)
+
+
+func is_refitting() -> bool:
+	return _swap != null and _swap.is_moving()
+
+
+## 開槍、換彈、收槍：不等動作，直接裝好。
+func finish_refit() -> void:
+	if is_refitting():
+		_swap.finish()
+		present_pump(_dressed, _body)
+
+
+## 每個物理格先呼叫，算手要到哪裡。回傳這一步剛好拆下來或裝到底，放聲音用。
+func tick_refit(delta: float) -> PartSwap.Beat:
+	if _swap == null:
+		return PartSwap.Beat.NONE
+	var moving := _swap.is_moving()
+	var beat := _swap.tick(delta)
+	if moving and not _swap.is_moving():
+		present_pump(_dressed, _body)
+	return beat
+
+
+## 骨架動完之後呼叫：拿在手裡的零件跟著手。wrist 是後手的手腕，palm 是手腕到掌心。
+func place_refit(wrist: Node2D, palm: Vector2) -> void:
+	if is_refitting() and wrist != null:
+		_swap.place(to_local(wrist.global_position) + palm)
+
+
+## 換零件時手離開護木多遠。
+func refit_hand() -> Vector2:
+	return _swap.hand(_foregrip) if is_refitting() else Vector2.ZERO
 
 
 ## 開了一槍：簧和槍機動一下。
 func fired() -> void:
+	finish_refit()
 	for slide in _slides:
 		slide.fired()
 

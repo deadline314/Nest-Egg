@@ -13,6 +13,12 @@
       "rust": 0.9,
       "round": 4.5,
       "pump": {"rect": [1080, 116, 496, 178], "tube_from": [955, 1072], "tube_rows": [140, 262], "barrel_from": [1000, 1060], "travel": 230},
+      "swap": {
+        "muzzle": {"area": [[1740, 0, 460, 144], [1945, 0, 255, 165]], "stock": [[1740, 0, 90, 290], [1740, 0, 460, 144]]},
+        "action": {"area": [[700, 50, 166, 92]], "hole": [16, 15, 15]},
+        "magazine": {"area": [[1880, 158, 140, 122]], "stock": []},
+        "stock": {"area": [[0, 0, 392, 196], [0, 196, 345, 224]]}
+      },
       "parts": {
         "spread_dragon": {"source": "shotgun_dragon.webp", "region": [1725, 0, 375, 262], "muzzle": [2047, 91], "hot": [1950, 10, 110, 160]},
         "spread_choke": {"source": "shotgun_choke.webp", "region": [1725, 0, 475, 262], "muzzle": [2140, 88]},

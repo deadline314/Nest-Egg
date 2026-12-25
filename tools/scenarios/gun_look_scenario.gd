@@ -28,13 +28,13 @@ func run() -> void:
 		var part := PartCatalog.find(StringName(id))
 		PartShop.grant(part.id)
 		PartShop.fit(part.owner, part.slot, part.id)
-		await wait(0.5)
+		await wait(0.9)
 		await _cell(id)
 		PartShop.fit(part.owner, part.slot, &"")
 	# 全部裝上，看彼此有沒有壓到。
 	for id: String in RigLibrary.weapon(weapon.visual_id).get("parts", {}):
 		PartShop.fit(weapon.id, PartCatalog.find(StringName(id)).slot, StringName(id))
-	await wait(0.5)
+	await wait(1.5)
 	await _cell("all")
 	for part_slot in PartData.GUN_SLOTS:
 		PartShop.fit(weapon.id, part_slot, &"")

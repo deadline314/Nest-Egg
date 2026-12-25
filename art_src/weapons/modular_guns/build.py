@@ -139,6 +139,9 @@ def build(name, gun, weapons):
              "foregrip": point(gun["foregrip"]), "muzzle": point(gun["muzzle"]), "texture_scale": 0.125, "style": weapons[name]["style"],
              "bare": f"parts/{name}_bare.png", "port": rect(gun["port"]), "glow_when_loaded": True, "round": gun["round"],
              "pump": {"file": f"parts/{name}_pump.png", "at": box[:2], "travel": round(pump["travel"] * scale, 1)}, "parts": {}}
+    # 換零件時真正拿下來的那一塊（零件的圖會連著旁邊的管子和握把）；stock 是原本的零件，hole 是拿掉後露出的顏色。
+    entry["swap"] = {slot: {key: value if key == "hole" else [rect(one) for one in value] for key, value in data.items()}
+                     for slot, data in gun.get("swap", {}).items()}
     for part, data in gun["parts"].items():
         with_part = widen(load(data["source"]), base.shape[1])
         box = rect(data["region"])
