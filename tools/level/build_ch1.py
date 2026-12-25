@@ -2141,9 +2141,7 @@ def build_street():
     area.prop('door_parts__steel_leaf', 191, y=51, dx=5, support='wall')
     area.prop('dawn_noodle_stall__noodle_bowls_table', 188, y=51, dx=2)
     area.prop('trash_can', 186, y=51, dx=10)
-    area.grid.put(188, 51, '.')
-    area.put(187, 51, 'e')   # 護盾電池離他一步遠：站著撿也不會撞到他
-    area.put(189, 51, 'Ⓖ')   # 吃麵的守衛（NE-682）：自己找這張桌子坐下，被驚動才站起來
+    area.put(189, 51, 'Ⓖ')   # 吃麵的守衛（NE-682）：自己找這張桌子坐下，被驚動才站起來。護盾電池（ch1_layout_v2.json 的 188,19）讓開一格，站著撿不會撞到他
     area.prop('harbor_street__tin_eave', 188, y=46, dx=2, support='wall')           # 桌子和門上面的鐵皮雨遮，不然麵是淋著雨吃
     # 門裡面有兩個守衛在聊天（NE-606），走過門口聽得到；人不出現。聊到一半鑰匙掉了，兩個人都不敢出聲（ST-90）。
     # 路上的小戲寫在 data/street_acts，走掉回頭再看得到一次。

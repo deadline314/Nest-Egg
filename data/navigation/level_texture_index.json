@@ -939,7 +939,7 @@
 		"res://data/levels/ch1_street.tres": {
 			"layout": "res://data/levels/ch1_street_map.json",
 			"level_sha256": "8717ebc206972bb1aa2945cbf1e8379dfc722374d209feacd222dfece977bb1c",
-			"layout_sha256": "f5dbe1215701af9ce6741366568ccd97d1e9e2b96f408f589f69878ac4874348",
+			"layout_sha256": "b31b42fe1e767f50d0bc97fe7d44c6372db20b978e36df05cea6f145c8bbff82",
 			"paths": {
 				"res://art/environment/scene_props/harbor_street/harbor_street__chained_stall.png": true,
 				"res://art/environment/scene_props/harbor_street/harbor_street__chained_stall_n.png": false,
