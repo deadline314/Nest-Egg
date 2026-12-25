@@ -129,7 +129,7 @@ func _ready() -> void:
 		if _figure != null:
 			_shadow = ContactShadow.attach(_figure, (_figure.front - _figure.back) * 0.5)
 			_shadow.position.x = (_figure.front + _figure.back) * 0.5
-		elif data.kind == NpcData.Kind.PERSON or _actor != null:
+		elif (data.kind == NpcData.Kind.PERSON or _actor != null) and not data.window.has_area():
 			_shadow = ContactShadow.attach(self, FIGURE_HALF_WIDTH)
 	_bubble = Node2D.new()
 	_bubble.add_to_group(WallShadows.SKIPPED_GROUP)
@@ -292,6 +292,11 @@ func _step_stroll(delta: float) -> void:
 		halt()
 
 
+## 現在朝哪邊（-1 左、1 右）。
+func looks() -> int:
+	return _actor.facing if _actor != null else data.facing
+
+
 ## 走到一半站住。
 func halt() -> void:
 	if not is_strolling():
@@ -401,7 +406,7 @@ func _build_visual() -> void:
 		return
 	var portrait := str(Story.speaker(data.speaker).get("portrait", ""))
 	_actor = CutsceneActor.new()
-	add_child(_actor)
+	_stand_place().add_child(_actor)
 	if not _actor.setup(data.id, rig_id, portrait, 1.0 if not rig_id.is_empty() else SILHOUETTE_SCALE, ""):
 		_actor.queue_free()
 		_actor = null
@@ -420,6 +425,22 @@ func _build_visual() -> void:
 	if data.kind == NpcData.Kind.PERSON and not rig_id.is_empty():
 		awareness = NpcAwareness.new(_actor, data)
 		EventBus.world_noise.connect(_on_world_noise)
+
+
+## 人站在哪個節點底下：窗口後面的人只露出窗洞裡的部分。
+func _stand_place() -> Node:
+	if not data.window.has_area():
+		return self
+	var opening := Control.new()
+	opening.position = data.window.position
+	opening.size = data.window.size
+	opening.clip_contents = true
+	opening.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(opening)
+	var room := Node2D.new()
+	room.position = -data.window.position
+	opening.add_child(room)
+	return room
 
 
 ## 現在手上該有什麼（還沒拿到就是空的）。
@@ -818,7 +839,7 @@ func _marks_visible() -> bool:
 
 
 func _shows_object_marker() -> bool:
-	return data.kind == NpcData.Kind.OBJECT and _figure == null and (_actor == null or _actor.rig == null)
+	return data.kind == NpcData.Kind.OBJECT and _figure == null and (_actor == null or _actor.rig == null or data.window.has_area())
 
 
 func _draw() -> void:

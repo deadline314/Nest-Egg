@@ -115,6 +115,10 @@
     "look_down": {"bones": {"head": 0.24, "chest": 0.05}, "tracks": [
       {"bone": "head", "amp": 0.05, "period": 5.0},
       {"bone": "chest", "amp": 0.015, "period": 5.0, "phase": 0.6}]},
+    "upright": {"steady": true, "bones": {"chest": -0.09, "head": -0.04}, "tracks": [
+      {"bone": "head", "amp": 0.02, "period": 4.6}]},
+    "read_upright": {"steady": true, "bones": {"chest": -0.07, "head": 0.02}, "tracks": [
+      {"bone": "head", "amp": 0.02, "period": 2.7}]},
     "glance": {"bones": {}, "tracks": [
       {"bone": "head", "amp": 0.25, "period": 4.5},
       {"bone": "chest", "amp": 0.03, "period": 4.5, "phase": 0.5},

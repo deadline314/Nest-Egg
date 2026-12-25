@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 OUT = Path(__file__).resolve().parents[3] / "art/minigames/collector_round"
@@ -95,6 +96,30 @@ def basket():
     save(image, "basket")
 
 
+def tin():
+    """壓在雨棚破洞上的浪板：從側面看，中間拱起、一頭翹著，邊上有鏽。八個像素是世界裡的一格像素。"""
+    w, h = 464 * K, 60 * K
+    x = np.linspace(0.0, 1.0, w)
+    ys = np.arange(h)[:, None] / K
+    wave = np.sin(x * np.pi * 2 * 9)
+    top = 25 - 9 * np.sin(np.pi * x) ** 0.8 - 16 * np.clip(1 - x / 0.12, 0, 1) ** 2          # 拱起與翹起來的左邊
+    near = top + 27 + 1.8 * wave + 1.6 * np.sin(x * 17.0) + 1.1 * np.sin(x * 41.0 + 1.0)                                                                # 靠近鏡頭的波浪邊
+    face = (ys >= top) & (ys <= near)
+    shade = 0.72 + 0.28 * np.sin(x * np.pi * 2 * 9 + 0.9)                                     # 一道一道的浪
+    depth = np.clip((ys - top) / (near - top), 0, 1)
+    light = (0.55 + 0.45 * shade) * (1.0 - 0.28 * depth)
+    grey = np.stack([light * c for c in (176, 190, 196)], -1)
+    noise = Image.fromarray((np.random.default_rng(663).random((5, 40)) * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC)
+    rust = np.clip((np.asarray(noise) / 255.0 - 0.52 + 0.30 * np.clip(np.abs(x - 0.5) * 2 - 0.55, 0, 1)) * 2.2, 0, 1)[..., None] * 0.85
+    rgb = grey * (1 - rust) + np.stack([light * c for c in (124, 76, 52)], -1) * rust
+    alpha = face.astype(np.float32)
+    edge = ((ys > near - 2.6) & (ys <= near)) | ((ys >= top) & (ys < top + 1.8))
+    rgb[edge] = rgb[edge] * 0.42
+    rgb[(ys >= top + 1.8) & (ys < top + 4.0)] *= 1.3                                             # 朝天的那一邊接到的光
+    out = np.dstack([np.clip(rgb, 0, 255), alpha * 255]).astype(np.uint8)
+    save(Image.fromarray(out, "RGBA"), "tin")
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     book()
@@ -102,4 +127,5 @@ if __name__ == "__main__":
     paper("list", 44, 62, 6, False, True)
     token()
     basket()
+    tin()
     print("wrote", OUT)

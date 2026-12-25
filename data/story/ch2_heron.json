@@ -6902,10 +6902,10 @@
      "en": "Long day, miss? Might I have the list of today's collections?"
     },
     {
-     "speaker": "vig",
-     "text": "打勾的這幾個，都是已經繳清的吧？",
-     "ja": "印のついている方は、もうお支払い済みですね？",
-     "en": "The ones with a check mark have already paid, haven't they?"
+     "speaker": "window_clerk",
+     "text": "名單在這裡，打勾的今天都不用再收了。",
+     "ja": "名簿はこちらです。印のある方からは、本日はもういただきません。",
+     "en": "Here is the list. Nothing more is due today from anyone with a check mark."
     },
     {
      "speaker": "vig",

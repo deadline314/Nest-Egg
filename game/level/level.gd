@@ -939,6 +939,8 @@ func _send_behind_characters(node: Node) -> void:
 		return
 	if node is Player:
 		item.z_index = WorldLayers.PLAYER_Z
+	elif node is NpcActor and (node as NpcActor).data != null and (node as NpcActor).data.window.has_area():
+		item.z_index = WorldLayers.ENTITY_BEHIND   # 窗口後面的人：街上的人一律從前面走過去
 	elif WorldLayers.is_character(node):
 		_claim_actor_layer(item)
 	elif item.z_index == 0:

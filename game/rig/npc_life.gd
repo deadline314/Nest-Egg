@@ -145,7 +145,7 @@ func drift_tracks() -> Array[Dictionary]:
 
 
 ## 往前走 delta 秒。context：{"posture": 基本姿勢（stand／sit／lean／crouch）, "talking": bool, "listening": bool,
-## "busy": bool（手在忙：工作循環、揮手，不做小動作）, "fidget": bool（沒事時做不做小動作，預設做）, "thigh": 大腿骨長（像素，重心轉移時腿反向轉動要用）}。
+## "busy": bool（手在忙：工作循環、揮手，不做小動作）, "fidget": bool（沒事時做不做小動作，預設做）, "steady": bool（眼睛盯著手上的東西，不轉頭看別處）, "thigh": 大腿骨長（像素，重心轉移時腿反向轉動要用）}。
 ## 回傳 {"bones": {骨頭: 角度增量}, "hip_x": 像素, "hip_y": 像素, "breath_rate": 呼吸速度倍率, "breath_extra": 額外的呼吸起伏（0 以上）}。
 func step(delta: float, context: Dictionary) -> Dictionary:
 	_time += delta
@@ -225,8 +225,8 @@ func step(delta: float, context: Dictionary) -> Dictionary:
 		elif _glance_t > rise + _glance_hold + rise:
 			_glance_t = -1.0
 			_glance_next = _time + _next_in("glance", "every", 2.0)
-	if talking:
-		want_head = 0.0  # 說話時看著對方
+	if talking or bool(context.get("steady", false)):
+		want_head = 0.0  # 說話時看著對方；盯著手上東西的動作（loops 的 steady）不轉頭看別的地方
 	_glance_head = _spring(_glance_head, want_head * living, "_glance", delta, 14.0, 0.7)
 	# 視線先動、頭跟上、身體最後：頸與胸追頭的角度，比頭慢約 0.1 秒
 	_glance_body = _spring(_glance_body, _glance_head, "_glance_body", delta, 7.0, 0.9)

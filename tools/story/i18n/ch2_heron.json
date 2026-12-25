@@ -2235,6 +2235,10 @@
   "ja": "お疲れさまです。本日集金する方の名簿を、一部いただけますか。",
   "en": "Long day, miss? Might I have the list of today's collections?"
  },
+ "名單在這裡，打勾的今天都不用再收了。": {
+  "ja": "名簿はこちらです。印のある方からは、本日はもういただきません。",
+  "en": "Here is the list. Nothing more is due today from anyone with a check mark."
+ },
  "繳清的才好，繳得出來就表示他還有錢。": {
   "ja": "お支払い済みの方がいいんですよ。払えるなら、まだお金をお持ちですから。",
   "en": "Those are the good ones. If they could pay, they still have money."
@@ -2342,10 +2346,6 @@
  "今天收的錢：榕伯20、小販20，前面各有一筆20，日期是昨天和今天早上。阿梨那一筆是批號M17，已經收了120，其中20是利息。後面又寫還要收120，可是照收據算只剩100。最後一行：送北棟二樓。": {
   "ja": "今日集めたお金：榕じい20、物売り20。その前にも20ずつあり、日付は昨日と今朝。梨の分は整理番号M17で、もう120集めた。そのうち20は利子。その後に「残り120」とあるが、受領証どおりなら残りは100。最後の行：北棟の二階へ届ける。",
   "en": "Collected today: Old Banyan 20, hawker 20. There is already a 20 above each of them, dated yesterday and this morning. Pear is batch M17: 120 collected, 20 of it interest. After that it says 120 still due, but by the receipt only 100 is left. Last line: Deliver to the north building, second floor."
- },
- "打勾的這幾個，都是已經繳清的吧？": {
-  "ja": "印のついている方は、もうお支払い済みですね？",
-  "en": "The ones with a check mark have already paid, haven't they?"
  },
  "他把簿子送到後面的裝卸間去了，我們去拿。": {
   "ja": "帳簿、裏の荷さばき場に送っちゃったよ。取りに行こう。",

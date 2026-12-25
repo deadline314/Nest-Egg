@@ -65,6 +65,8 @@ const MAX_OFFSET := 8.0
 @export var enter_from_x := 0.0
 ## 蹲下抱頭時往旁邊讓幾像素（正＝往右）：排隊時和旁邊的人不擠在一起；站起來回到原位。
 @export var duck_offset_x := 0.0
+## 隔著窗口才看得到的人：窗洞的範圍（以腳底為原點），超出的部分被牆擋住；空的＝整個人都看得到。
+@export var window := Rect2()
 ## 對話清單（見 NpcTalk）。
 @export var talks: Array[NpcTalk] = []
 ## 走近時的短反應（見 NpcReaction，NE-240）：不開口、不鎖操作，初見、回訪、凜死過之後、劇情前後可以不同。

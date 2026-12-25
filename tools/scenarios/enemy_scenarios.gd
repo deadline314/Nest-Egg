@@ -96,6 +96,7 @@ const SCENARIOS := {
 	"atropos_overreach": "res://tools/scenarios/atropos_overreach_scenario.gd",
 	"inspector_grab": "res://tools/scenarios/inspector_grab_scenario.gd",
 	"watchdog_fight": "res://tools/scenarios/watchdog_fight_scenario.gd",
+	"collector_round": "res://tools/scenarios/collector_round_scenario.gd",
 	"watchdog_loop": "res://tools/scenarios/watchdog_loop_scenario.gd",
 	"watchdog_beats": "res://tools/scenarios/watchdog_beats_scenario.gd",
 	"thorn_beats": "res://tools/scenarios/thorn_beats_scenario.gd",

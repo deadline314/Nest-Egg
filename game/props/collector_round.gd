@@ -43,6 +43,29 @@ const ROPE := Color("8a7450")
 ## 吊到頂的時候，籃口離雨棚多遠。
 const BASKET_HANG := 44.0
 const LOOK_UP := &"listen_up"
+## 站直不做事；站直、只有頭往下看紙。
+const UPRIGHT := &"upright"
+const READ := &"read_upright"
+## 帳本夾在近側的腋下：前手托在哪裡（離腳底）、手掌朝哪、簿子的中心離手腕多遠、歪多少。
+const TUCK_HAND := Vector2(4.0, -35.5)
+const TUCK_ANGLE := -0.55
+const TUCK_BOOK := Vector2(-4.0, -3.0)
+const TUCK_TURN := 0.12
+## 簿子拿在面前翻：兩隻手在哪裡、簿子的中心離前手的手腕多遠；站著等這麼久才拿出來翻。
+const OPEN_HAND := Vector2(6.5, -36.0)
+const OPEN_FAR_HAND := Vector2(10.5, -37.0)
+const OPEN_BOOK := Vector2(4.0, -3.0)
+const OPEN_AFTER := 1.3
+## 雨停之前先變疏，他走慢，伸一隻手接雨，接不到才抬頭。
+const THIN_SECONDS := 1.3
+const THIN_RAIN := 0.5
+const THIN_PACE := 0.6
+const FEEL_RAIN := Vector2(11.0, -41.0)
+## 停下來做事時鏡頭靠多近（平常拉遠到兩個人都裝得下）；凜一動就退回去。
+const CLOSE_VIEW := 1.35
+const CLOSE_HEIGHT := 40.0
+const CLOSE_AFTER := 0.5
+const CLOSE_SECONDS := 0.9
 
 var player: Player
 var state := State.OFF
@@ -65,6 +88,9 @@ var _sky_time := 0.0
 var _spell := 0
 var _noise := 0.0
 var _loud_noise := false
+## 踢倒了罐子：雨大時他也聽得到。
+var _clatter := false
+var _roof: RoofClutter
 var _was_airborne := false
 var _said := {}
 ## 已經貼出來的收據（資料裡第幾張）。
@@ -73,6 +99,11 @@ var _pasted: Dictionary[int, bool] = {}
 var _speaking := {}
 var _heard_here := false
 var _items := {}
+## 每樣東西現在在誰的哪隻手、中心離手腕多遠（面向右時）、歪多少、攤開多少（0.5＝對折）。
+var _held := {}
+var _close := 0.0
+var _reading_book := false
+var _still := 0.0
 var _rope: Node2D
 
 
@@ -125,6 +156,11 @@ func _ready() -> void:
 		return
 	Story.scene_finished.connect(func(id: StringName) -> void: _speaking.erase(id))
 	EventBus.world_noise.connect(func(at: Vector2, _loudness: float) -> void: _loud_noise = _loud_noise or absf(at.x - _at()) < EARSHOT)
+	_roof = RoofClutter.new()
+	_roof.name = "RoofClutter"
+	_roof.configure(_spec.get("clutter", {}), player)
+	_roof.clattered.connect(func(at: Vector2) -> void: _clatter = absf(at.x - _at()) < EARSHOT)
+	add_child(_roof)
 	# 早就拿到簿子的舊存檔：這一圈算走完，任務才會指到下一步。
 	if SKIP.any(func(flag: StringName) -> bool: return GameState.has_flag(flag)):
 		GameState.set_flag(StringName(str(_stops.back()["flag"])))
@@ -178,6 +214,7 @@ func _physics_process(delta: float) -> void:
 			_let_her_pass(delta)
 	if state != State.OFF:
 		_carry()
+		_lean_in(delta)
 		_watch(true)
 
 
@@ -212,7 +249,8 @@ func _set_out() -> void:
 	if _rain != null:
 		_rain_was = Vector2(_rain.rain, _rain.swing)
 		_rain.swing = 0.0
-	_item("book", _npc, &"back")
+	_item("book", _npc, &"front")
+	_hold("book", OPEN_BOOK, 0.1)
 	var last: Dictionary = _stops.back()
 	_rope = Node2D.new()
 	_rope.z_as_relative = false
@@ -223,6 +261,7 @@ func _set_out() -> void:
 	_sprite("basket", _rope).position.y = HEIGHTS["basket"] * 0.5
 	_say("start")
 	_settle()
+	_open_book()
 
 
 ## 站在原地翻簿子，等凜回到雨棚上再走。
@@ -231,14 +270,18 @@ func _settle() -> void:
 	_time = 0.0
 	_noise = 0.0
 	_loud_noise = false
-	_npc.act(&"", &"tablet")
+	_clatter = false
+	_npc.act(&"", UPRIGHT)
 
 
 func _wait(delta: float) -> void:
 	_pour(float(_spec["rain"]["loud"]), delta)
+	if _time >= OPEN_AFTER and not _reading_book:
+		_open_book()
 	if _on_roof() and absf(player.global_position.x - _at()) <= float(_spec["gather"]):
 		if _time >= PACK_UP and _speaking.is_empty():
-			_npc.act(&"")
+			_tuck_book()
+			_clatter = false
 			state = State.WALK
 			sky = Downpour.LOUD
 			_sky_time = 0.0
@@ -252,24 +295,32 @@ func _walk(delta: float) -> void:
 	_keep_pace(signf(float(leg["x"]) - _at()))
 	match sky:
 		Downpour.LOUD:
-			_pour(float(_spec["rain"]["loud"]), delta)
+			var spells: Array = leg["loud"]
+			var spell := float(spells[_spell % spells.size()])
+			var thin := _sky_time >= spell - THIN_SECONDS and _speaking.is_empty()
+			_pour(THIN_RAIN if thin else float(_spec["rain"]["loud"]), delta)
+			if thin:
+				_say("rain")
+				if _npc.is_strolling():
+					_npc.stroll_to(float(leg["x"]), float(_spec["speed"]) * THIN_PACE)
 			if not _npc.is_strolling():
 				if absf(_at() - float(leg["x"])) < 2.0:
 					_arrive()
 					return
 				_npc.stroll_to(float(leg["x"]), float(_spec["speed"]))
-			var spells: Array = leg["loud"]
-			if _sky_time >= float(spells[_spell % spells.size()]) and _speaking.is_empty():
+			if _sky_time >= spell and (_speaking.is_empty() or _said_rain_now()):
 				_spell += 1
 				_sky_time = 0.0
 				sky = Downpour.FADE
-				_say("rain")
 		Downpour.FADE:
 			_pour(float(_spec["rain"]["quiet"]), delta)
-			# 雨聲一變小他就站住，慢慢把頭抬起來；抬起來以前都還來得及停。
-			if _sky_time >= 0.35 and _npc.is_strolling():
+			# 他站住，手伸出去接雨，接不到才慢慢把頭抬起來；抬起來以前都還來得及停。
+			if _sky_time >= 0.1 and _npc.is_strolling():
 				_npc.halt()
 				_npc.turn(int(signf(float(leg["x"]) - _at())))
+				_npc.act(&"", UPRIGHT)
+				_reach(_npc, &"back", _npc.global_position + FEEL_RAIN * Vector2(_npc.looks(), 1.0), 0.45, -0.25)
+			if _sky_step(0.75):
 				_npc.act(LOOK_UP)
 			if _sky_time >= float(_spec["rain"]["fade"]):
 				_npc.halt()
@@ -281,11 +332,21 @@ func _walk(delta: float) -> void:
 			_pour(float(_spec["rain"]["quiet"]), delta)
 			_listen(delta)
 			if state == State.WALK and _sky_time >= float(leg["quiet"]):
-				_npc.act(&"")
+				_npc.act(&"", UPRIGHT)
+				_release(_npc, &"back")
 				_sky_time = 0.0
 				sky = Downpour.LOUD
-	if state == State.WALK and not _on_roof() and _in_sight():
+	if state == State.WALK and (_clatter or not _on_roof() and _in_sight()):
 		_notice()
+
+
+func _sky_step(at: float) -> bool:
+	return _sky_time >= at and _sky_time - get_physics_process_delta_time() < at
+
+
+## 還沒說完的只剩「雨變小了」這一句：雨不等它。
+func _said_rain_now() -> bool:
+	return _speaking.size() == 1 and _speaking.has(StringName(str(_spec["lines"]["rain"])))
 
 
 ## 往他走的方向按住，凜就走在他後面；落後太多才用跑的跟上。
@@ -300,7 +361,7 @@ func _keep_pace(way: float) -> void:
 ## 雨小的時候聽雨棚上的動靜：跑、跳、落地都算；停住或蹲著慢慢走就沒事。
 func _listen(delta: float) -> void:
 	var airborne := not player.is_on_floor()
-	var moving := absf(player.velocity.x) > (NOISY if player.is_crouching else NOISY_STANDING) or airborne or _was_airborne
+	var moving := absf(player.velocity.x) > (NOISY if player.is_crouching else NOISY_STANDING) or airborne or _was_airborne or _roof.booming()
 	_was_airborne = airborne
 	if _on_roof() and moving and absf(player.global_position.x - _at()) < EARSHOT:
 		_noise += delta
@@ -332,11 +393,13 @@ func _pour(target: float, delta: float) -> void:
 # ---------------------------------------------------------------------------
 
 func _notice() -> void:
+	_clatter = false
 	caught += 1
 	state = State.CAUGHT
 	_time = 0.0
 	_npc.halt()
-	_npc.act(&"")
+	_npc.act(&"", UPRIGHT)
+	_release(_npc, &"back")
 	_npc.turn(1 if player.global_position.x > _at() else -1)
 	_npc.act(LOOK_UP)
 	_speak("seen%d" % ((caught - 1) % 3 + 1))
@@ -350,7 +413,7 @@ func _let_her_pass(delta: float) -> void:
 	if absf(_at() - _leg_start()) < 2.0:
 		_settle()
 		return
-	_npc.act(&"")
+	_npc.act(&"", UPRIGHT)
 	_npc.stroll_to(_leg_start(), float(_spec["speed"]) * 1.3)  # 大步走；再快就變成小跑
 
 
@@ -369,15 +432,16 @@ func _arrive() -> void:
 		_say(str(leg["line"]))
 	match str(leg["kind"]):
 		"collect":
-			_npc.act(&"greet")
+			_npc.act(&"", UPRIGHT)
 			_item("receipt", _other, &"front").visible = false
 			_item("token", _other, &"back").visible = false
 		"window":
-			_npc.act(&"", &"tablet")
-			var list := _item("list", _npc, &"front")
-			list.visible = false
+			_npc.act(&"", UPRIGHT)
+			if _other != null:
+				_other.act(&"", UPRIGHT)
+			_item("list", _other if _other != null else _npc, &"front").visible = false
 		"basket":
-			_npc.act(&"", &"tablet")
+			_npc.act(&"", UPRIGHT)
 
 
 func _business(delta: float) -> void:
@@ -407,73 +471,84 @@ func _collect(facing: int) -> float:
 		receipt.visible = true
 		Sfx.play(&"foley_paper", -16.0)
 	if _step(3.6):
-		_npc.act(&"open_palm")
+		_reach(_npc, &"back", mine + Vector2(side * 11.0, -38.0), 0.7, -0.15)
 	if _step(5.0):
 		_release(_other, &"front")
 		_reach(_other, &"back", seller + Vector2(-side * 4.0, -29.0), 0.4)
-		_npc.act(&"")
-		_reach(_npc, &"front", mine + Vector2(side * 12.0, -40.0), 0.7)
 	if _step(5.4):
 		receipt.visible = false
 	if _step(5.8):
 		token.visible = true
 		_reach(_other, &"back", seller + Vector2(-side * 12.0, -41.0), 0.6)
 	if _step(6.9):
-		_npc.give(token, &"front")
-		token.set_meta(&"holder", [_npc, &"front"])
+		_npc.give(token, &"back")
+		_held["token"].merge({"who": _npc, "hand": &"back"}, true)
 		Sfx.play(&"pickup", -16.0)
 		_release(_other, &"back")
 	if _step(7.3):
-		_release(_npc, &"front")
+		_reach(_npc, &"back", mine + Vector2(side * 4.0, -33.0), 0.5)
 	if _step(7.9):
 		token.visible = false
-		_npc.act(&"", &"tablet")
+		_open_book()   # 記一筆
 		_other.act(&"", &"look_down")
 	return 10.0
 
 
-## 租攤窗口推出一張名單，他拿起來看一遍，夾進簿子裡。
+## 職員把名單遞到櫃檯上，他伸手接過來、舉到眼前看，問完對折，夾進簿子裡。
 func _take_list(at: Vector2) -> float:
-	var list: Sprite2D = _items.get("list")
-	if _time >= 0.9 and _time < 2.6:
+	var list: Sprite2D = _items["list"]
+	var clerk := _other
+	var mine := _npc.global_position
+	if _step(1.5):
 		list.visible = true
-		list.remove_meta(&"holder")
-		list.global_position = at + Vector2(-9.0 * smoothstep(0.9, 1.8, _time), 0.0)
-		list.rotation = 1.35
-	if _step(0.9):
+		_hold("list", Vector2(5.5, 1.0), 1.15, 0.8)
+		_reach(clerk, &"front", at + Vector2(6.5, -4.0), 0.8)
 		Sfx.play(&"foley_paper", -18.0)
-	if _step(1.6):
-		_reach(_npc, &"front", at + Vector2(-9.0, -1.5), 0.7)
-	if _step(2.6):
-		list.rotation = 0.0
-		list.set_meta(&"holder", [_npc, &"front"])
-		_npc.act(&"", &"look_down")
-		_reach(_npc, &"front", _npc.global_position + Vector2(9.0, -36.0), 0.7)
-	if _step(6.2):
-		_reach(_npc, &"front", _npc.palm(&"back"), 0.5)
-	if _step(6.8):
+	if _step(2.2):
+		_npc.act(&"", READ)
+		_reach(_npc, &"back", at + Vector2(-7.0, -4.0), 0.75)
+	if _step(3.15):
+		# 兩個人都捏著的那一下：紙留在原地，換到他手上。
+		var here := (list.global_position - _npc.palm(&"back")) * Vector2(_npc.looks(), 1.0)
+		_npc.give(list, &"back")
+		_held["list"].merge({"who": _npc, "hand": &"back", "off": here, "turn": -1.15}, true)
+		Sfx.play(&"foley_paper", -16.0)
+	if _step(3.3):
+		_release(clerk, &"front")
+		_reach(_npc, &"back", mine + Vector2(8.5, -40.0), 0.8, -0.7)
+		_shift("list", Vector2(5.5, -5.0), 0.12, 0.8)
+	if _step(6.3):
+		_reach(_npc, &"back", mine + Vector2(8.0, -36.0), 0.5, -0.4)
+		_shift("list", Vector2(4.0, -2.0), 0.05, 0.5, 0.5)
+		Sfx.play(&"foley_paper", -15.0)
+	if _step(7.1):
+		_npc.act(&"", UPRIGHT)
+		_reach(_npc, &"back", mine + Vector2(2.0, -38.5), 0.5, -0.2)
+		_shift("list", Vector2(1.0, -1.5), 0.0, 0.5, 0.5)
+	if _step(7.65):
 		list.visible = false
 		Sfx.play(&"foley_paper", -18.0)
-		_release(_npc, &"front")
-	return 7.6
+		_release(_npc, &"back")
+	return 8.8
 
 
 ## 簿子放進吊籃，拉一下繩子，吊籃往上送進貨道。
 func _send_book(at: Vector2) -> float:
 	var book: Sprite2D = _items.get("book")
 	if _step(0.5):
-		_reach(_npc, &"back", at + Vector2(-5.0, -4.0), 0.8)
+		_reach(_npc, &"front", at + Vector2(-7.0, -5.0), 0.8, 0.3)
+		_shift("book", Vector2(4.0, 2.0), 0.0, 0.8)
 	if _step(1.6):
 		var here := book.global_position
 		book.get_parent().remove_child(book)
 		_rope.add_child(book)
 		_rope.move_child(book, 0)
 		book.z_index = 0
-		_items.erase("book")
+		_drop("book")
 		book.global_position = here
 		create_tween().tween_property(book, "position", Vector2(0.0, 2.0), 0.18).set_ease(Tween.EASE_IN)
 		Sfx.play(&"foley_paper", -12.0)
-		_release(_npc, &"back")
+		_release(_npc, &"front")
 	if _step(2.4):
 		_reach(_npc, &"front", at + Vector2(-3.0, -16.0), 0.45)
 	if _step(3.0):
@@ -493,18 +568,21 @@ func _send_book(at: Vector2) -> float:
 
 func _done_here() -> void:
 	var leg: Dictionary = _stops[stop]
+	if leg.has("after") and _other != null:
+		_aftermath(_other, str(leg["after"]))
+		_other = null   # 他還有自己的事要做，不跟著收手
 	for key: String in ["receipt", "token", "list"]:
 		if _items.has(key):
 			(_items[key] as Sprite2D).queue_free()
-			_items.erase(key)
+			_drop(key)
 	for hand: StringName in [&"front", &"back"]:
-		_release(_npc, hand)
 		if _other != null:
 			_release(_other, hand)
 	if _other != null:
 		_other.act(&"")
 	_other = null
-	_npc.act(&"")
+	_release(_npc, &"back")
+	_npc.act(&"", UPRIGHT)
 	GameState.set_flag(StringName(str(leg["flag"])))
 	GameState.request_story_save()
 	stop += 1
@@ -512,8 +590,36 @@ func _done_here() -> void:
 		_settle()
 		return
 	_leave()
+	_release(_npc, &"front")
+	_npc.act(&"")
 	_npc.stroll_to(_home)
 	_say("gone")
+
+
+## 又被收了一次錢的人，等他走開以後自己的反應：榕伯看著收據揉眼睛，小販指著他的背影、揮手不說了。
+func _aftermath(who: NpcActor, kind: String) -> void:
+	var receipt: Sprite2D = _items.get("receipt")
+	var side := float(who.looks())
+	if kind == "sink" and receipt != null:
+		_items["kept"] = receipt
+		_held["kept"] = _held["receipt"]
+		_drop("receipt")
+		await get_tree().create_timer(0.9, false).timeout   # 等他把帳本拿開
+		if not is_instance_valid(who) or not is_inside_tree():
+			return
+		receipt.visible = true
+		_reach(who, &"front", who.global_position + Vector2(side * 9.0, -38.0), 0.6, -0.5)
+		who.act(&"", READ)
+	for beat: Array in ([[2.4, &"rub_eyes"], [2.6, &""]] if kind == "sink" else [[1.5, &"point"], [1.8, &"dismiss"], [1.6, &""]]):
+		await get_tree().create_timer(float(beat[0]), false).timeout
+		if not is_instance_valid(who) or not is_inside_tree():
+			return
+		if _items.has("kept") and kind == "sink":
+			(_items["kept"] as Sprite2D).queue_free()
+			_drop("kept")
+			_release(who, &"front")
+		who.turn(1 if _at() > who.global_position.x else -1)   # 他已經走到另一邊去了
+		who.act(beat[1])
 
 
 ## 收工：雨、鏡頭與利息都還回去。
@@ -534,10 +640,11 @@ func _step(at: float) -> bool:
 	return _time >= at and _time - get_physics_process_delta_time() < at
 
 
-func _reach(who: NpcActor, hand: StringName, at: Vector2, time: float) -> void:
+## angle 是手掌朝哪（照他面向的那一側算，0＝往前、負＝往上）。
+func _reach(who: NpcActor, hand: StringName, at: Vector2, time: float, angle := 0.0) -> void:
 	if who != null and at.is_finite():
 		var to := at - who.global_position
-		who.reach({"hand": String(hand), "space": "actor", "to": [to.x, to.y], "angle": 0.0, "time": time})
+		who.reach({"hand": String(hand), "space": "actor", "to": [to.x, to.y], "angle": angle if who.looks() > 0 else PI - angle, "time": time})
 
 
 func _release(who: NpcActor, hand: StringName) -> void:
@@ -618,11 +725,26 @@ func _watch(on: bool) -> void:
 	var bottom := floor_y + FRAME_BOTTOM
 	var view := clampf(player.get_viewport_rect().size.y / camera.tuning.zoom / (bottom - top), FAR, 1.0)
 	var point := Vector2(player.global_position.x + toward, (top + bottom) * 0.5)
+	if _close > 0.0:
+		var near := smoothstep(0.0, 1.0, _close)
+		point = point.lerp(Vector2(_close_x(), floor_y - CLOSE_HEIGHT), near)
+		view = lerpf(view, CLOSE_VIEW, near)
 	if not is_instance_valid(_camera):
 		if camera.acquire_presentation_focus(self, point, view):
 			_camera = camera
 	else:
 		_camera.move_presentation_focus(self, point, view)
+
+
+## 他停下來做事、凜也站著看的時候靠過去；凜一動就退回兩個人都看得到的遠近。
+func _lean_in(delta: float) -> void:
+	_still = _still + delta if player.velocity.length() < 4.0 and Input.get_axis(&"move_left", &"move_right") == 0.0 else 0.0
+	var on := state == State.BUSINESS and _heard_here and _still >= CLOSE_AFTER
+	_close = move_toward(_close, 1.0 if on else 0.0, delta / CLOSE_SECONDS)
+
+
+func _close_x() -> float:
+	return (_at() + (float(_stops[stop]["at"][0]) if _stops[stop].has("at") else _other.global_position.x if _other != null else _at())) * 0.5
 
 
 func _sprite(id: String, parent: Node) -> Sprite2D:
@@ -642,19 +764,63 @@ func _item(id: String, who: NpcActor, hand: StringName) -> Sprite2D:
 	var sprite := _sprite(id, self)
 	if who != null:
 		who.give(sprite, hand)
-		sprite.set_meta(&"holder", [who, hand])
+		_held[id] = {"who": who, "hand": hand, "off": Vector2(0.0, -HEIGHTS["receipt"] * 0.3 if id == "receipt" else 0.0), "turn": 0.0, "open": 1.0}
 	_items[id] = sprite
 	return sprite
 
 
+func _drop(id: String) -> void:
+	_items.erase(id)
+	_held.erase(id)
+
+
+## 東西在手上的位置：馬上擺好，或用 _shift 在幾秒內移過去。
+func _hold(id: String, off: Vector2, turn: float, open := 1.0) -> void:
+	if _held.has(id):
+		(_held[id] as Dictionary).merge({"off": off, "turn": turn, "open": open}, true)
+
+
+func _shift(id: String, off: Vector2, turn: float, seconds: float, open := 1.0) -> void:
+	if not _held.has(id):
+		return
+	var from: Dictionary = (_held[id] as Dictionary).duplicate()
+	var step := func(part: float) -> void:
+		_hold(id, (from["off"] as Vector2).lerp(off, part), lerpf(from["turn"], turn, part), lerpf(from["open"], open, part))
+	(_items[id] as Sprite2D).create_tween().tween_method(step, 0.0, 1.0, seconds).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+
+## 夾到腋下：手往回收、簿子跟著滑進上臂和身體中間。
+func _tuck_book() -> void:
+	_reading_book = false
+	_release(_npc, &"back")
+	_npc.act(&"", UPRIGHT)
+	_reach(_npc, &"front", _npc.global_position + Vector2(TUCK_HAND.x * _npc.looks(), TUCK_HAND.y), 0.6, TUCK_ANGLE)
+	_shift("book", TUCK_BOOK, TUCK_TURN, 0.6)
+
+
+## 從腋下拿到面前翻。
+func _open_book() -> void:
+	_reading_book = true
+	_npc.act(&"", READ)
+	var side := Vector2(_npc.looks(), 1.0)
+	_reach(_npc, &"front", _npc.global_position + OPEN_HAND * side, 0.7, -0.35)
+	_reach(_npc, &"back", _npc.global_position + OPEN_FAR_HAND * side, 0.7, -0.35)
+	_shift("book", OPEN_BOOK, 0.1, 0.7)
+
+
 func _carry() -> void:
-	for sprite: Sprite2D in _items.values():
-		if not sprite.has_meta(&"holder"):
+	for id: String in _held:
+		var hold: Dictionary = _held[id]
+		var who := hold["who"] as NpcActor
+		var at := who.palm(hold["hand"]) if who != null else Vector2.INF
+		if not at.is_finite():
 			continue
-		var holder: Array = sprite.get_meta(&"holder")
-		var at := (holder[0] as NpcActor).palm(holder[1])
-		if at.is_finite():
-			sprite.global_position = at + Vector2(0.0, -HEIGHTS["receipt"] * 0.3 if sprite == _items.get("receipt") else 0.0)
+		var sprite: Sprite2D = _items[id]
+		var side := float(who.looks())
+		sprite.global_position = at + (hold["off"] as Vector2) * Vector2(side, 1.0)
+		sprite.rotation = float(hold["turn"]) * side
+		var size := float(HEIGHTS["receipt" if id == "kept" else id]) / sprite.texture.get_height()
+		sprite.scale = Vector2(size, size * float(hold["open"]))
 
 
 func _draw_rope() -> void:

@@ -10,6 +10,8 @@ const ROOF := 431.0
 func run() -> void:
 	_test_data()
 	await _test_listening()
+	await _test_roof()
+	await _test_taking_the_list()
 	await _test_feet()
 	await _test_keeping_pace()
 	await _test_whole_round()
@@ -51,6 +53,7 @@ func _quiet(level: Level, round: CollectorRound) -> void:
 	round.sky = CollectorRound.Downpour.QUIET
 	round._sky_time = 0.0
 	round._noise = 0.0
+	round._loud_noise = false
 	level.player.global_position = Vector2(round._at() + 40.0, ROOF)
 	level.player.velocity = Vector2.ZERO
 
@@ -96,6 +99,93 @@ func _test_listening() -> void:
 	PadInput.release(&"move_right")
 	check(round.caught == 1, "running in the loud rain is not heard")
 	await end_level(level)
+
+
+## 雨棚上會響的東西與缺口（NE-663）：罐子雨再大也聽得到、蹲著過就沒事；鐵皮只有雨小時才聽得到，蹲著也一樣；缺口跳得過去。
+func _test_roof() -> void:
+	var level := await _start([&"ch2_round_window", &"ch2_round_banyan"], 1185.0)
+	var round := _round(level)
+	var spec: Dictionary = round._spec["clutter"]
+	var can := Vector2(float(spec["cans"][2][0]), ROOF)
+	var stand := func(at: Vector2, sky: CollectorRound.Downpour) -> void:
+		_quiet(level, round)
+		round._npc.global_position.x = can.x - 60.0
+		round.sky = sky
+		round._was_airborne = false
+		level.player.global_position = at
+	PadInput.press(&"move_down")
+	await frames(20)
+	stand.call(can - Vector2(14.0, 0.0), CollectorRound.Downpour.LOUD)
+	PadInput.press(&"move_right")
+	await frames(80)
+	PadInput.release(&"move_right")
+	PadInput.release(&"move_down")
+	check(round.caught == 0 and level.player.global_position.x > can.x + 9.0, "creeping past an empty can leaves it standing")
+	await frames(20)
+	stand.call(can - Vector2(20.0, 0.0), CollectorRound.Downpour.LOUD)
+	PadInput.press(&"move_right")
+	await frames(40)
+	PadInput.release(&"move_right")
+	check(round.caught == 1, "kicking it over is heard even in the loud rain")
+	var sheet := Vector2((float(spec["sheets"][0][0]) + float(spec["sheets"][0][1])) * 0.5, ROOF)
+	stand.call(sheet, CollectorRound.Downpour.QUIET)
+	await frames(30)
+	check(round.caught == 1 and round._roof.underfoot != null, "standing still on the tin sheet is safe")
+	PadInput.press(&"move_down")
+	await frames(20)
+	stand.call(sheet, CollectorRound.Downpour.QUIET)
+	PadInput.press(&"move_right")
+	await frames(24)
+	PadInput.release(&"move_right")
+	PadInput.release(&"move_down")
+	check(round.caught == 2, "creeping on it in the quiet is heard")
+	stand.call(Vector2(1262.0, ROOF), CollectorRound.Downpour.LOUD)
+	round._npc.global_position.x = 1300.0
+	await frames(10)
+	PadInput.press(&"move_right")
+	await frames(12)
+	PadInput.press(&"jump")
+	await frames(50)
+	PadInput.release(&"jump")
+	PadInput.release(&"move_right")
+	await frames(20)
+	check(level.player.global_position.x > 1344.0 and round._on_roof(), "the gap in the awning can be jumped (%s)" % level.player.global_position)
+	await end_level(level)
+
+
+## 拿名單：帳本夾著、紙在另一隻手，兩樣東西不疊在一起；看紙時身體站直。
+func _test_taking_the_list() -> void:
+	var level := await _start()
+	var round := _round(level)
+	round.state = CollectorRound.State.WALK
+	round.sky = CollectorRound.Downpour.LOUD
+	round._sky_time = 0.0
+	round._npc.global_position.x = float(round._stops[0]["x"])
+	level.player.global_position = Vector2(float(round._stops[0]["x"]) - 60.0, ROOF)
+	round._tuck_book()
+	var nearest := INF
+	var lean := 0.0
+	var apart := true
+	var clerk := round._find("ch2_rent_window")
+	for i in 700:
+		await frames(1)
+		if round.state != CollectorRound.State.BUSINESS or not round._items.has("list"):
+			continue
+		if round._time > 4.8 and round._time < 6.2:
+			nearest = minf(nearest, _middle(round._items["list"]).distance_to(_middle(round._items["book"])))
+			lean = maxf(lean, absf(round._npc._actor.rig.bone(&"chest").rotation))
+			apart = apart and round._held["list"]["who"] == round._npc and round._held["list"]["hand"] != round._held["book"]["hand"]
+		if round._time > 6.2:
+			break
+	check(apart, "the paper and the book are in different hands")
+	check(nearest > 11.0 and nearest < INF, "the paper stays clear of the book (%.1f px)" % nearest)
+	check(lean < 0.16, "he reads it standing up straight (%.2f)" % lean)
+	check(clerk != null and clerk.is_visible_in_tree() and clerk.data.window.has_area(), "somebody sits behind the window")
+	await end_level(level)
+
+
+func _middle(item: Sprite2D) -> Vector2:
+	return item.global_transform * item.get_rect().get_center()
 
 
 ## 他出發、雨小時停下來抬頭、再出發：身體往前移，腳就要跟著換。

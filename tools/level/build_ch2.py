@@ -52,7 +52,8 @@ NPCS = {
                     talks=[('ch2_dispatch_vig', 0), PAID_NOT_CLOSED]),
     'ch2_ali_market': dict(name='阿梨', speaker='ali', rig='ali', loop='read_note', facing=1, prompt='{interact} 和阿梨說話',
                            talks=[('ch2_dispatch_ali_market', 0), PAID_NOT_CLOSED], spawn_unless_flag='ch2_audit_submitted'),
-    'ch2_rent_window': dict(name='租攤窗口', speaker='window_clerk', kind=O, prompt='{interact} 到租攤窗口查合約', talks=[('ch2_dispatch_rent_window', 0)]),
+    'ch2_rent_window': dict(name='租攤窗口', speaker='window_clerk', kind=O, rig='ch2_window_clerk', pose='sit', loop='look_down', facing=-1,
+                            offset_x=7, window=(-18.7, -47.1, 30.6, 17.1), prompt='{interact} 到租攤窗口查合約', talks=[('ch2_dispatch_rent_window', 0)]),
     'ch2_banyan': dict(name='榕伯', speaker='banyan', rig='banyan', loop='stir', facing=1, pause_work_near_player=True, prompt='{interact} 和榕伯說話',
                        talks=[('ch2_dispatch_banyan', 0)]),
     'ch2_notice_screen': dict(name='公告屏', speaker='label', kind=O, prompt='{interact} 看公告屏', talks=[('ch2_dispatch_notice', 0)]),
@@ -641,6 +642,10 @@ def build_market():
     for x, low, high in ((62, 33, 30), (80, 33, 30), (106, 32, 28)):
         a.platform(x, x + 3, low)
         a.platform(x + 4, x + 7, high)
+    # 雨棚不再一路平走（NE-663）：中間一段墊高兩格，再過去塌了三格，要趁雨聲大的時候跳過去；掉下去剛好落在兩攤之間的矮棚。
+    a.grid.fill(58, 61, 27, 27, '.')
+    a.platform(57, 62, 25)
+    a.grid.fill(81, 83, 27, 27, '.')
     a.level_options = {'collector_round': 'res://data/collector_round/market.json', 'unarmed': 'true'}
     # 市集的街燈照過場舞台換成紅燈籠（NE-462：舞台是一串串紅燈籠下的攤子）；燈在第二版版面裡的新位置照格子找。
     a.map_extra = getattr(a, 'map_extra', {})

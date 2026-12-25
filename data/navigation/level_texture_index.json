@@ -2277,7 +2277,7 @@
 		"res://data/levels/ch2_market.tres": {
 			"layout": "res://data/levels/ch2_market_map.json",
 			"level_sha256": "6071137b0d655e2906f666fd4399fb8cb37072e5c251430b977b6df71a1722a5",
-			"layout_sha256": "88ad0018e3e59c20f7451463dc1da83ca2f127ec6a47123addeacbfeda88af44",
+			"layout_sha256": "2519b52e4b2fc17bc4fc21f37f882f251ab0639ff56fbc0f5b1b181c261e775b",
 			"paths": {
 				"res://art/environment/scene_props/neon_market/neon_market__debt_desk.png": true,
 				"res://art/environment/scene_props/neon_market/neon_market__debt_desk_n.png": false,

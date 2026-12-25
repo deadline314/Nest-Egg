@@ -377,6 +377,7 @@ func _posture_pose(delta: float, input: RigInput) -> Dictionary:
 	if not resting:
 		var busy := input.waving or input.npc_still or _loop_name != &"" or input.npc_loop != &""
 		var life := _life.step(delta, {"posture": input.npc_pose, "talking": input.talking, "listening": input.listening, "close": input.npc_close, "busy": busy, "fidget": input.npc_fidget,
+				"steady": _loop_name != &"" and bool(((data.get("loops", {}) as Dictionary).get(String(_loop_name), {}) as Dictionary).get("steady", false)),
 				"thigh": _rig.rest(&"leg_front_lower").length()})
 		_raise_arms_from_standing(pose, data, life["gesture"])
 		_add_bones(pose, life["bones"], 1.0)

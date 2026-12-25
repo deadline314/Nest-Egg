@@ -1453,6 +1453,8 @@ def _bystander_lines(w, n):
     for field in ('start_phase', 'offset_x', 'enter_from_x', 'duck_offset_x'):
         if n.get(field):
             lines.append(f'{field} = {n[field]:g}')
+    if n.get('window'):
+        lines.append('window = Rect2(%g, %g, %g, %g)' % tuple(n['window']))
     return lines
 
 
