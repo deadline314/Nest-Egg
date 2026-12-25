@@ -316,7 +316,9 @@
           86,
           226
         ],
-        "width": 96
+        "width": 400,
+        "pad": 150,
+        "after": "hair_flow_1"
       },
       "rest": 0.0,
       "gain": 0.6,

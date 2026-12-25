@@ -5,6 +5,7 @@
   "texture_scale": 0.03465,
   "scale": 1.15,
   "armor_debris": false,
+  "bare_shoulder": [1.25, 0.1],
   "eye_states": {
     "part": "head",
     "half_texture": "head_half",

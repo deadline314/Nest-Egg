@@ -257,6 +257,7 @@ func _new_rig(skin: Dictionary) -> CharacterRig:
 	var production: Dictionary = RigLibrary.character("rin")
 	var plain := production.duplicate(true)
 	plain.erase("pose_parts")
+	plain.erase("bare_shoulder")  # 脫外套時手臂本來就會移位（NE-701），這裡只看換姿勢會不會動到骨頭
 	RigLibrary._json_cache[key] = plain
 	var rig := CharacterRig.new()
 	runner.add_child(rig)

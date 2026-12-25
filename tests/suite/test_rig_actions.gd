@@ -453,6 +453,9 @@ func _test_rin_visible_cloth() -> void:
 			for key: StringName in rig._sway_targets:
 				var angle := float(animator._spring_angle[key])
 				peak = maxf(peak, absf(angle))
+				for rider in rig._riders:  # 馬尾下半截連自己骨頭的轉動也在圖上彎（NE-701）
+					if rider.id == key:
+						angle += rider.bone.rotation
 				for target: Array in rig._sway_targets[key]:
 					var rendered: Vector2 = (target[0] as CanvasItem).get_instance_shader_parameter(target[1])
 					check(is_equal_approx(rendered.y, angle), "rin jacket renders the simulated angle at %d Hz" % fps)

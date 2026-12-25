@@ -40,6 +40,8 @@ func run() -> void:
 	_test_alignment()
 	_test_portraits()
 	_test_weapons()
+	_test_bare_shoulder()
+	_test_tail_joint()
 	await _test_rigs()
 	await _test_rin_hand_grips()
 	_test_rin_hand_grip_density()
@@ -335,3 +337,65 @@ func _test_rigs() -> void:
 		rig.queue_free()
 	holder.queue_free()
 	await frames(2)
+
+
+## 馬尾上下兩截的接口：上半截彎到哪裡，下半截的接點就在哪裡（NE-701）。
+func _test_tail_joint() -> void:
+	var holder := Node2D.new()
+	runner.add_child(holder)
+	var rig := CharacterRig.new()
+	holder.add_child(rig)
+	rig.setup("rin")
+	check(rig._riders.size() == 1, "Rin's lower tail is tied to the end of the upper one")
+	if rig._riders.is_empty():
+		holder.queue_free()
+		return
+	var input := RigInput.new()
+	input.on_floor = true
+	var apart := 0.0
+	var bent := 0.0
+	for i in 240:
+		input.velocity = Vector2(220.0 if i % 120 < 60 else 0.0, 0.0)
+		rig.animate(1.0 / 60.0, input)
+		var rider: CharacterRig.Rider = rig._riders[0]
+		var lead: float = rig._sway_angle[rider.leader]
+		var end := rider.root + (rider.joint - rider.root).rotated(lead)
+		var start := rider.bone.transform * (rider.part.transform * (rider.placed.affine_inverse() * Vector2.ZERO))
+		apart = maxf(apart, end.distance_to(start))
+		bent = maxf(bent, absf(lead))
+	check(bent > 0.05 and apart < 0.05, "the two pieces of Rin's tail meet while she starts and stops (bent %.2f, apart %.3f)" % [bent, apart])
+	holder.queue_free()
+
+
+## 凜脫掉外套（NE-701）：近側手臂的關節要落在畫好的肩膀上，後背從肩胛到腰都要有身體；穿回去關節回原位。
+func _test_bare_shoulder() -> void:
+	var rig := CharacterRig.new()
+	runner.add_child(rig)
+	rig.setup("rin")
+	var worn := rig.rest(&"arm_front_upper")
+	rig.set_armor_ratio(0.5, false)
+	var skin := RigLibrary.character("rin")
+	var def: Dictionary = skin["textures"]["torso"]
+	var image := _texture_image("res://art/characters/rin/" + str(def["file"]))
+	var at := Vector2.ZERO
+	var bone: Node = rig.bone(&"arm_front_upper")
+	while bone is Bone2D and bone.name != &"chest":
+		at += rig.rest(bone.name)
+		bone = bone.get_parent()
+	at = RigLibrary.vec2(def["pivot"]) + at / float(skin["texture_scale"])
+	var painted := 0
+	for turn in 24:
+		var texel := Vector2i(at + Vector2.from_angle(TAU * turn / 24.0) * 14.0)
+		painted += int(image.get_pixelv(texel.clamp(Vector2i.ZERO, image.get_size() - Vector2i.ONE)).a > 0.9)
+	check(painted == 24, "Rin without the jacket: the metal arm sits on her shoulder (%d of 24 texels painted at %s)" % [painted, at])
+	var short: Array[int] = []
+	for y in range(100, 396, 4):
+		var x := 0
+		while x < image.get_width() and image.get_pixel(x, y).a < 0.5:
+			x += 1
+		if x > 96:
+			short.append(y)
+	check(short.is_empty(), "Rin without the jacket: her back is whole from the shoulder blade to the waist (rows without a back: %s)" % [short])
+	rig.set_armor_ratio(1.0, false)
+	check(rig.rest(&"arm_front_upper").is_equal_approx(worn), "Rin with the jacket on again: the arm is back in its sleeve")
+	rig.queue_free()

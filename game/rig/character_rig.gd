@@ -81,6 +81,8 @@ var _parent: Dictionary[StringName, StringName] = {}
 var _order: Array[StringName] = []
 var _springs: Array[Dictionary] = []
 var _sway_targets: Dictionary[StringName, Array] = {}
+var _sway_angle: Dictionary[StringName, float] = {}
+var _riders: Array[Rider] = []
 ## 會脫落的零件，依脫落順序（先掉在前）；同一個 armor_order 的零件算同一步，一起脫落（例如夾克的四片、前後腿的同一段絲襪）。
 var _armor: Array[Array] = []
 ## 衣物底下的破損層（character.json 零件的 under）：完整衣物都在時被蓋住，不需要畫，第一片脫落後才顯示。
@@ -135,6 +137,8 @@ var _health_worn := 1.0
 enum OuterLayer { FOLLOWS, WORN, OFF }
 var _outer_layer := OuterLayer.FOLLOWS
 var _armor_debris := true
+var _bare_shoulder := Vector2.ZERO
+var _shoulder_bare := false
 ## 外觀資料 light_cap_scale：單盞光的亮度上限再乘這個倍率。白色裝甲用，免得槍光與燈疊起來整片發白。
 var _light_cap_scale := 1.0
 var _weapon_root: Node2D
@@ -161,6 +165,8 @@ func setup(p_skin_id: String, animator_kind := "") -> bool:
 	var skin := RigLibrary.character(skin_id)
 	if skin.is_empty():
 		return false
+	_bare_shoulder = RigLibrary.vec2(skin.get("bare_shoulder"))
+	_shoulder_bare = false
 	var debris_setting = skin.get("armor_debris", true)
 	_armor_debris = true
 	if typeof(debris_setting) == TYPE_BOOL:
@@ -299,8 +305,57 @@ static func sway_textures(warp: Dictionary) -> PackedStringArray:
 
 ## 把彈簧目前的角度交給它的區域（HumanoidAnimator 每格呼叫）。沒有這個 id 就什麼也不做。
 func set_sway(id: StringName, angle: float) -> void:
+	_sway_angle[id] = angle
 	for target: Array in _sway_targets.get(id, []):
 		(target[0] as CanvasItem).set_instance_shader_parameter(target[1], Vector2(target[2], angle))
+
+
+## 接在另一個區域末端的零件（warp.after，例：馬尾下半截接在上半截的尾端）：前一截彎到哪裡就跟到哪裡，
+## 自己那根骨頭的轉動也改成在圖上彎，不整塊硬轉；兩截的接口才不會錯開、露出切邊（NE-701）。
+class Rider:
+	var part: Sprite2D
+	var placed: Transform2D
+	var bone: Bone2D
+	var joint: Vector2
+	var root: Vector2
+	var leader: StringName
+	var id: StringName
+	var shape: String
+	var width: float
+
+
+func _ride(rider: Rider) -> void:
+	var lead: float = _sway_angle.get(rider.leader, 0.0)
+	var bend := rider.bone.rotation
+	var carried := Transform2D(lead, rider.root) * Transform2D(0.0, rider.joint - rider.root)
+	rider.part.transform = Transform2D(-bend, Vector2.ZERO) * Transform2D(0.0, -rider.joint) * carried * rider.placed
+	rider.part.set_instance_shader_parameter(rider.shape, Vector2(rider.width, bend + float(_sway_angle.get(rider.id, 0.0))))
+
+
+func _bind_rider(spring: Dictionary, part: Sprite2D, shape: String, skin: Dictionary) -> void:
+	var warp: Dictionary = spring["warp"]
+	var leader := StringName(str(warp["after"]))
+	for other in _springs:
+		if StringName(str(other.get("id", ""))) != leader:
+			continue
+		var lead: Dictionary = other["warp"]
+		var bone := part.get_parent() as Bone2D
+		var picture: Dictionary = (skin.get("textures", {}) as Dictionary).get(str(lead.get("part", "")), {})
+		if bone == null or picture.is_empty():
+			break
+		var rider := Rider.new()
+		rider.part = part
+		rider.placed = part.transform
+		rider.bone = bone
+		rider.joint = _rest[StringName(bone.name)]
+		rider.root = (RigLibrary.vec2(lead["from"]) - RigLibrary.vec2(picture.get("pivot"))) * _texture_scale
+		rider.leader = leader
+		rider.id = StringName(str(spring["id"]))
+		rider.shape = shape
+		rider.width = float(warp["width"])
+		_riders.append(rider)
+		return
+	push_warning("[CharacterRig] %s 的擺動區域 %s 找不到它要接的 %s，照原本的骨頭擺" % [skin_id, spring["id"], leader])
 
 
 ## 零件建好之後，把每個區域擺動接到使用那張貼圖的零件上（一個零件最多兩個區域）。
@@ -338,6 +393,8 @@ func _bind_sway(skin: Dictionary) -> void:
 			if not _sway_targets.has(StringName(str(spring["id"]))):
 				_sway_targets[StringName(str(spring["id"]))] = []
 			(_sway_targets[StringName(str(spring["id"]))] as Array).append([part, names[1], float(warp["width"])])
+			if warp.has("after") and part is Sprite2D:
+				_bind_rider(spring, part, names[1], skin)
 			found = true
 		if not found:
 			push_warning("[CharacterRig] %s 的擺動區域 %s 找不到用貼圖 %s 的圖片零件" % [skin_id, spring["id"], ", ".join(textures)])
@@ -424,6 +481,8 @@ func animate(delta: float, input: RigInput) -> void:
 	_follow_lighting()
 	_update_hand_grips(input)
 	animator.update(delta, input)
+	for rider in _riders:
+		_ride(rider)
 	if not is_nan(footstep_db):
 		_play_footfalls()
 	var scene_tree := get_tree()
@@ -1160,6 +1219,18 @@ func set_armor_ratio(ratio: float, burst := true) -> void:
 	var broken := _armor_visible < _armor.size()
 	for base_part in _under:
 		_set_base_part_visible(base_part, broken)
+	_seat_bare_shoulder(broken)
+
+
+## 外層脫掉以後，近側手臂的關節往前移到身體自己的肩膀上；穿著外層時照外套的袖籠（外觀定義的 bare_shoulder）。
+func _seat_bare_shoulder(bare: bool) -> void:
+	const SHOULDER := &"arm_front_upper"
+	if _bare_shoulder == Vector2.ZERO or bare == _shoulder_bare or not _bones.has(SHOULDER):
+		return
+	_shoulder_bare = bare
+	var shift := _bare_shoulder if bare else -_bare_shoulder
+	_rest[SHOULDER] += shift
+	_bones[SHOULDER].position += shift
 
 
 ## 主角的衣服照血量破（NE-666）：關卡、選單、過場都走這裡，同一個血量就是同一種樣子。
