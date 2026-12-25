@@ -82,6 +82,8 @@ const OPENING_NEAR := 112.0
 const OPENING_MAX := 16.0
 ## 控制室排了那首歌：停電之後站裡的喇叭會放。
 const SONG_FLAG := &"ch6_roof_song"
+## 上面那盞燈最多先暗到這裡；真的熄掉要等椅子上那一盞。
+const LAST_GLOW := 0.9
 
 ## 這一場怎麼結束（cut_before 沒倒下過就斷線、cut_after 倒下過才斷線、refused 他自己按掉復原），與母親被讀了幾次。存檔由關卡處理。
 signal resolved(outcome: StringName, reads: int)
@@ -1249,11 +1251,11 @@ func _show_progress() -> void:
 	if left != _shown_left:
 		_shown_left = left
 		EventBus.boss_health_changed.emit(left, BAR_STEPS)
-	var worn := 0.0 if fsm.current in FALLEN and _read_this_time else 1.0 - health.ratio()
+	var worn := 0.0 if fsm.current in FALLEN and _read_this_time else minf(1.0 - health.ratio(), LAST_GLOW)
 	var cells := maxf(0.0, snappedf(ThornChair.LAMPS - reads - worn, 0.02))
 	if cells != _shown_cells:
 		_shown_cells = cells
-		EventBus.boss_cells_changed.emit(cells, ThornChair.LAMPS, "")
+		_emit_cells(cells, ThornChair.LAMPS)
 
 
 ## 照場地的打法還剩多少（0～1）：三段各佔三分之一，每做對一次就少一截。

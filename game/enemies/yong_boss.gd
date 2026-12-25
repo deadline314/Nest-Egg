@@ -528,10 +528,10 @@ func fight_left() -> float:
 	return clampf(1.0 - done / 3.0, 0.0, 1.0)
 
 
-## 帳本記了幾筆：血條下面亮幾格。
+## 帳本記了幾筆：血條下面釘著幾張帳單。
 func _on_entries_changed(entries: int) -> void:
 	if _awake and in_ledger_stage():
-		EventBus.boss_cells_changed.emit(float(entries), ledger.cap, "")
+		_emit_cells(float(entries), ledger.cap)
 
 
 # ---------------------------------------------------------------------------

@@ -1,0 +1,6 @@
+{
+	"_doc": "頭目血條下面的小圖示（NE-672）。頭目用 data/bosses/<頭目>.json 的 hooks.cells 選一種。art＝橫排三格：完整的、離開的那一片、留下來的，一個畫面像素畫 6 個像素；gap＝間隔；fades＝還沒用完的那一個跟著變暗；leave＝少一個時離開的那一片：time 幾秒、move 往哪飄（畫面像素）、turn 轉幾度、blink 閃幾下。",
+	"bill": {"art": "res://art/boss_cells/bill.png", "gap": 3, "leave": {"time": 0.8, "move": [13, 17], "turn": 70}},
+	"thread": {"art": "res://art/boss_cells/thread.png", "gap": 4, "leave": {"time": 0.35}},
+	"lamp": {"art": "res://art/boss_cells/lamp.png", "gap": 4, "fades": true, "leave": {"time": 0.98, "blink": 2}}
+}

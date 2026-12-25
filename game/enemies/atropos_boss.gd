@@ -216,7 +216,7 @@ func _show_boss_bar(display_name: String) -> void:
 
 func _show_cells() -> void:
 	var total := _need if phase == 0 else _duel_need
-	EventBus.boss_cells_changed.emit(float(total - (_caught if phase == 0 else _won)), total, "")
+	_emit_cells(float(total - (_caught if phase == 0 else _won)), total)
 
 
 ## 打身體不推進什麼。

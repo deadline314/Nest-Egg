@@ -140,6 +140,7 @@
     ]
   },
   "hooks": {
+    "cells": "thread",
     "retreat_x": 1416,
     "_arena": "她活動與釘子能到的左右界（像素）。",
     "arena": [

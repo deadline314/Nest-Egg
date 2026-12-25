@@ -221,6 +221,7 @@
     }
   },
   "hooks": {
+    "cells": "lamp",
     "ground_tiles": [22, 46],
     "limit_tiles": [15, 59],
     "walk": 46,

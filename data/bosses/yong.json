@@ -156,6 +156,7 @@
     "cover": {"open": "tag:cover_bare", "closed": "hidden", "health": 26, "marker": 0.4}
   },
   "hooks": {
+    "cells": "bill",
     "baton_art": "res://art/weapons/yong_baton.png",
     "gone_flag": "ch2_yong_subdued",
     "choice_flag": "yong_link_choice",

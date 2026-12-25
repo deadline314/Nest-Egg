@@ -329,6 +329,11 @@ func _boss_bar_phase_marks() -> PackedFloat64Array:
 	return pattern.health_phase_marks(phase_set)
 
 
+## 血條下面的小圖示還剩幾個；畫成什麼寫在 hooks.cells。
+func _emit_cells(left: float, total: int) -> void:
+	EventBus.boss_cells_changed.emit(left, total, str(pattern.hooks.get("cells", "")))
+
+
 func _show_boss_bar(display_name: String) -> void:
 	EventBus.boss_started.emit(display_name, health.max_health)
 	EventBus.boss_phase_marks_changed.emit(_boss_bar_phase_marks())

@@ -1,7 +1,7 @@
 class_name ThornBeatsScenario
 extends WatchdogBeatsScenario
 ## 棘換階段的兩小段（NE-650）：正式的第六章屋頂，桿子與變壓箱用正式的程式弄壞，之後照演。參數和看門狗那支一樣（--beat、--again、--skip、--every）。
-## --x=欄 是她站的地方、--his=欄 是他站的地方，看不同距離演起來怎麼樣。
+## --x=欄 是她站的地方、--his=欄 是他站的地方，看不同距離演起來怎麼樣。--fall 只拍他倒下、椅子上熄掉一盞燈（NE-672）。
 
 const TILE := 16.0
 
@@ -44,6 +44,14 @@ func run() -> void:
 	player.global_position = Vector2(_her * TILE, boss.spawn_floor())
 	boss.call(&"_wake")
 	await _record("idle", boss, 2.6)
+	if "--fall" in OS.get_cmdline_user_args():
+		_put(boss)
+		await _record("tired", boss, 0.3)
+		boss.hurtbox.receive(DamageInfo.create(boss.health.max_health, Combat.Team.PLAYER, &"test_shot"))
+		await _record("fall", boss, 4.5)
+		Story.auto_skip = false
+		await finish()
+		return
 	EnemyEntrance.enabled = true
 	if _only != 2:
 		_put(boss)

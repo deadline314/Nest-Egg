@@ -8,6 +8,7 @@ const FLASH_TIME := 0.35
 const NAME_SIZE := 12.0
 const BAR_TOP := 17.0
 const BAR_HEIGHT := 3.0
+const CELLS_GAP := 4.0
 const DEFAULT_PHASE_MARKS: PackedFloat64Array = [0.5]
 const DEFAULT_HELP := "打到刻度，頭目會變招。"
 const HELP: Dictionary[String, String] = {
@@ -25,9 +26,8 @@ const NO_MARKS_HELP: Dictionary[String, String] = {
 var phase_marks := DEFAULT_PHASE_MARKS
 
 var _bar: SegmentBar
-## 血條下面的短格與名稱；頭目送出 boss_cells_changed 才出現。
-var _cells: SegmentBar
-var _cells_label := ""
+## 血條下面的小圖示；頭目送出 boss_cells_changed 才出現。
+var _cells: BossCells
 var _name := ""
 var _ratio := 1.0
 var _flash := 0.0
@@ -52,13 +52,7 @@ func _init() -> void:
 	_bar.size = Vector2(SIZE.x, BAR_HEIGHT)
 	_bar.custom_minimum_size = _bar.size
 	add_child(_bar)
-	_cells = SegmentBar.new()
-	_cells.color = UiStyle.color(&"ink")
-	_cells.segment_gap = 3
-	_cells.slant = 0
-	_cells.trail_hold = 1.0
-	_cells.trail_fade = 0.9
-	_cells.position = Vector2(0, BAR_TOP + BAR_HEIGHT + 8.0)
+	_cells = BossCells.new()
 	_cells.visible = false
 	add_child(_cells)
 	set_process(false)
@@ -84,7 +78,7 @@ func ratio() -> float:
 	return _ratio
 
 
-## 頭目登場：淡入。with_bar 關掉時只有名字與下面的短格（不靠血量決定勝負的頭目）。
+## 頭目登場：淡入。with_bar 關掉時只有名字與下面的小圖示（不靠血量決定勝負的頭目）。
 func open(display_name: String, start_ratio := 1.0, with_bar := true) -> void:
 	_bar.visible = with_bar
 	_name = display_name
@@ -108,14 +102,10 @@ func open(display_name: String, start_ratio := 1.0, with_bar := true) -> void:
 	queue_redraw()
 
 
-## 血條下的短格：第一次出現時是滿的，之後少掉的部分先變白再淡掉；left 可以是半格。
-func set_cells(left: float, total: int, label: String) -> void:
-	_cells_label = label
-	_cells.segments = total
-	_cells.size = Vector2(total * 17.0, 4.0)
-	_cells.position.x = 0.0 if _bar.visible or not label.is_empty() else roundf((SIZE.x - _cells.size.x) * 0.5)
-	_cells.set_ratio(left / maxf(1.0, total), _cells.visible and not _quiet_feedback())
-	_cells.visible = true
+## 血條下的小圖示：第一次出現時不演，之後少掉的那一個照它自己的樣子離開。
+func set_cells(left: float, total: int, look: String) -> void:
+	_cells.show_cells(left, total, look)
+	_cells.position = Vector2(roundf((SIZE.x - _cells.size.x) * 0.5), BAR_TOP + (BAR_HEIGHT + CELLS_GAP if _bar.visible else 1.0))
 	queue_redraw()
 
 
@@ -199,14 +189,12 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	UiStyle.shade(self, Rect2(Vector2.ZERO, Vector2(SIZE.x, SIZE.y if _cells.visible else BAR_TOP + BAR_HEIGHT)))
+	UiStyle.shade(self, Rect2(Vector2.ZERO, Vector2(SIZE.x, _cells.position.y + _cells.size.y if _cells.visible else BAR_TOP + BAR_HEIGHT)))
 	PixelText.draw(self, Vector2((SIZE.x - PixelText.width(_name, NAME_SIZE)) * 0.5, BAR_TOP - 5.0), _name, NAME_SIZE, UiStyle.color(&"ink"))
 	# 滿血的長度只留一條細線。
 	if _bar.visible:
 		draw_rect(Rect2(0, BAR_TOP + 1.0, SIZE.x, 1.0), Color(UiStyle.color(&"danger"), 0.6))
 	for mark in phase_marks if _bar.visible else PackedFloat64Array():
 		draw_rect(Rect2(roundf(SIZE.x * mark), BAR_TOP - 2.0, 1.0, BAR_HEIGHT + 4.0), Color(UiStyle.color(&"ink"), 0.4 if _ratio <= mark else 1.0))
-	if _cells.visible:
-		PixelText.draw(self, Vector2(_cells.size.x + 7.0, _cells.position.y + 7.0), _cells_label, NAME_SIZE, UiStyle.color(&"ink"))
 	if _flash > 0.0:
 		draw_rect(Rect2(0, BAR_TOP - 1.0, SIZE.x, BAR_HEIGHT + 2.0), Color(UiStyle.color(&"ink"), 0.55 * _flash))

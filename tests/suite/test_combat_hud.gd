@@ -7,6 +7,7 @@ extends TestSuite
 func run() -> void:
 	await _test_boss_bar()
 	await _test_boss_bar_accessibility()
+	await _test_boss_cells()
 	await _test_player_vitals_accessibility()
 	await _test_huge_health()
 	await _test_credits_tag()
@@ -160,6 +161,31 @@ func _test_boss_bar() -> void:
 		if not bar.is_open():
 			break
 	check(not bar.is_open(), "頭目擊敗後血條收起")
+	await end_level(level)
+
+
+## 每個頭目的小圖示（NE-672）：圖和資料齊全；少一個時那一個馬上開始離開，其他的不動。
+func _test_boss_cells() -> void:
+	for id: String in ["yong", "atropos", "thorn"]:
+		var hooks: Dictionary = (JSON.parse_string(FileAccess.get_file_as_string("res://data/bosses/%s.json" % id)) as Dictionary)["hooks"]
+		check(BossCells.looks().has(hooks.get("cells")), "%s has a picture of its own under the bar (%s)" % [id, hooks.get("cells")])
+	var level := await start_level(PropsSuite.level_data())
+	var bar := level.hud.boss_bar
+	for look: String in BossCells.looks():
+		if look.begins_with("_"):
+			continue
+		EventBus.boss_started.emit("測試頭目", 100)
+		EventBus.boss_cells_changed.emit(3.0, 3, look)
+		var cells := bar._cells
+		check(cells._art != null and cells.visible and not cells._is_moving(), "%s: three of them, standing still" % look)
+		check(cells.position.x >= 0.0 and cells.position.x + cells.size.x <= BossBar.SIZE.x, "%s stays under the bar" % look)
+		EventBus.boss_cells_changed.emit(2.0, 3, look)
+		check(cells._moving[2] > 0.0 and cells._moving[0] == 0.0 and cells._moving[1] == 0.0, "%s: the last one leaves at once, the others stay" % look)
+		await motion(1.2)
+		check(not cells._is_moving() and not cells.is_processing(), "%s: then it is quiet again" % look)
+	EventBus.boss_cells_changed.emit(2.0, 3, "no_such_icon")
+	check(bar._cells._art == null and bar._cells.visible, "an unknown look falls back to plain marks")
+	EventBus.boss_defeated.emit()
 	await end_level(level)
 
 

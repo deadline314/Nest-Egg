@@ -2,6 +2,7 @@ class_name YongPagesScenario
 extends ScenarioBase
 ## 阿勇還帳的紙（NE-651）：正式帳房裡讓他闔上帳本還十張；凜開槍打掉一張飄著的、用刀劃開一張飛來的，再跳起來讓其他的打到牆和地上。
 ##   --scale=鏡頭拉近幾倍（預設 1.4）
+##   --hud   留著介面（看血條下面的帳單跟著飛走，NE-672）
 ##   --cost  不演，只量低階畫質下十張紙飄著時多花多少時間（同一個畫面交替顯示與隱藏，印出中位數）
 ##   godot --path . --fixed-fps 60 --write-movie <檔>.avi res://tools/screenshot.tscn -- --out=<資料夾> --scenario=yong_pages
 
@@ -36,7 +37,7 @@ func run() -> void:
 	while not _yong.fsm.is_in(&"idle"):
 		await get_tree().physics_frame
 	_yong.plates.stop()
-	level.hud.visible = false
+	level.hud.visible = "--hud" in OS.get_cmdline_user_args()
 	player.teleport_to(Vector2(HER_X, _yong.global_position.y))
 	_yong.global_position.x = HIS_X
 	_yong.reset_physics_interpolation()

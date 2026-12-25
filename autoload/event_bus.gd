@@ -42,8 +42,8 @@ signal boss_defeated
 signal boss_bar_closed
 ## 換階段演出時血條先淡掉，演完再淡回來。
 signal boss_bar_set_aside(aside: bool)
-## 頭目血條下面的短格（NE-560：母親還記得多少）；第一次送出時才出現。
-signal boss_cells_changed(left: float, total: int, label: String)
+## 頭目血條下面的小圖示（還剩幾次；look 是 data/ui/boss_cells.json 的名字）；第一次送出時才出現。
+signal boss_cells_changed(left: float, total: int, look: String)
 
 ## 機關頻道切換（開關 → 同頻道的閘門與升降梯）。
 signal mechanism_toggled(channel: StringName, active: bool)
