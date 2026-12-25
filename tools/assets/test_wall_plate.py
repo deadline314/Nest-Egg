@@ -43,6 +43,14 @@ class Align(unittest.TestCase):
         self.assertLess(wall_plate.agree(self.wall, squeezed, self.area)[0], 0.5)
         self.assertGreater(wall_plate.agree(self.wall, self.moved([[1, 0, 1], [0, 1, 0]]), self.area)[0], 0.9)
 
+    def test_a_window_turned_into_a_door_is_put_back(self):
+        new = self.wall.copy()
+        new[300:440, 500:600] = 250
+        mended, share = wall_plate.mend(self.wall, new, self.area)
+        self.assertGreater(share, 0)
+        self.assertLess(np.abs(mended[310:430, 510:590].astype(int) - self.wall[310:430, 510:590]).max(), 12)
+        self.assertEqual(wall_plate.mend(self.wall, self.wall, self.area)[1], 0)
+
     def test_window_light_reaches_the_wall_but_not_the_sky(self):
         art = "art/environment/facades/street_flat_b2_glow.png"
         info = {"px": 4, "lights": [{"rect": [96, 40, 64, 40], "texture": "res://" + art}]}

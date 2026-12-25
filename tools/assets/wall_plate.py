@@ -249,6 +249,21 @@ def agree(before: np.ndarray, after: np.ndarray, area: np.ndarray) -> tuple[floa
     return (float(np.median(found)), float(np.mean(np.array(found) < 0.3))) if found else (1.0, 0.0)
 
 
+def mend(before: np.ndarray, after: np.ndarray, area: np.ndarray) -> tuple[np.ndarray, float]:
+    """把整塊變亮或變暗的地方（窗被畫成門、牆上多一個洞）用原圖補回去，回傳補好的圖和補了多大一塊。
+    好的圖最多差 0.35，窗變成門是 0.5 以上。"""
+    a, b = (cv2.blur(p.astype(np.float32).mean(axis=2), (48, 48)) + 8 for p in (before, after))
+    gap = np.log(b / a)
+    gap = np.where(area, np.abs(gap - np.median(gap[area])), 0) if area.any() else np.zeros_like(a)
+    found, spots = cv2.connectedComponents((gap > 0.25).astype(np.uint8))
+    bad = np.isin(spots, [i for i in range(1, found) if gap[spots == i].max() > 0.4]).astype(np.uint8)
+    if not bad.any():
+        return after, 0.0
+    bad = cv2.dilate(bad, np.ones((81, 81), np.uint8))
+    soft = cv2.GaussianBlur(bad.astype(np.float32), (0, 0), 8)[..., None]
+    return (after * (1 - soft) + before * soft).round().astype(np.uint8), float(bad[area].mean())
+
+
 def align(before: np.ndarray, after: np.ndarray, area: np.ndarray) -> np.ndarray:
     """模型常把整張放大或挪動幾個像素：整張對一次位，推回原位。對不起來就原樣交回去，由 drift 決定要不要。"""
     stop = (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 80, 1e-5)
@@ -273,8 +288,9 @@ def repaint(prompt: str, name: str, work: Path, view: np.ndarray, mask: np.ndarr
         new = align(view, new, mask > 0)
         moved = drift(view, new, mask > 0)
         same, lost = agree(view, new, mask > 0)
-        print(f"{name} 種子 {seed + turn}：最多移位 {first:.1f} 像素，推回之後 {moved:.1f}；線條對得上 {same:.2f}，{lost:.0%} 的格子對不上", flush=True)
-        if moved <= DRIFT and same >= 0.5 and lost <= 0.1:
+        new, mended = mend(view, new, mask > 0)
+        print(f"{name} 種子 {seed + turn}：最多移位 {first:.1f} 像素，推回之後 {moved:.1f}；線條對得上 {same:.2f}，{lost:.0%} 的格子對不上，用原圖補回 {mended:.0%}", flush=True)
+        if moved <= DRIFT and same >= 0.5 and lost <= 0.1 and mended <= 0.08:
             return new
     print(f"{name}：三個種子都移位，沒有採用，留著原圖（圖在 OUT_DIR）", flush=True)
     return None
