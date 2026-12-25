@@ -32,8 +32,10 @@ var is_broken := false
 var size_px := Vector2(32, 32)
 var health: HealthComponent
 var hurtbox: Hurtbox
-## 外觀對應的命中材質。
 const WOOD_CHIP := Color("7d5c40")
+const WALL_SCAR_ROWS := {&"concrete": 2, &"brick": 3, &"tile": 4}  ## 傷痕圖上的第幾組
+const WALL_SCAR_TONE := Color(0.62, 0.62, 0.65)  ## 牆在暗處，斷面只比牆亮一點
+## 外觀對應的命中材質。
 const MATERIAL_BY_LOOK := {BreakableData.Look.CRATE: &"wood", BreakableData.Look.BARREL: &"metal", BreakableData.Look.GLASS: &"glass", BreakableData.Look.WALL: &"concrete"}
 
 var _flash := 0.0
@@ -45,7 +47,7 @@ var _look: BreakableLook
 var _body_art: Sprite2D
 var _body_id: StringName
 ## 打在本體圖上的痕跡（和擺設同一套，PropImpact）。
-var _scars: Array[Vector4] = []
+var _scars: Array[Vector4] = []  ## 有圖的見 PropImpact._marks；裂縫牆見 _draw_wall_scars
 var _snapped_at := -PropImpact.SNAP_AGAIN
 var _sweep_finished := false
 ## 牆所在位置的地形材質與本體貼圖（畫的時候要留著參考，BG-32）、補法、和周圍接在哪裡、碎屑與碎塊的顏色。
@@ -176,7 +178,7 @@ func _mark_as_breakable() -> void:
 
 ## 打在哪裡就留在哪裡：子彈從旁邊來，落點往裡面移一段；不知道打在哪裡的（爆炸）不留。
 func _scar_from(info: DamageInfo) -> void:
-	if _body_art == null or not info.contact_point.is_finite():
+	if not info.contact_point.is_finite() or (_body_art == null and not _is_wall()):
 		return
 	var style := 0 if info.is_projectile else PropImpact.BLADE
 	# 快破的時候一塊木板斷掉；近距離的霰彈每一發都斷一塊。
@@ -193,6 +195,9 @@ func _scar_from(info: DamageInfo) -> void:
 ## how：0 彈孔，或 PropImpact 的 BLADE、SNAPPED、OLD_CRACK（後兩種只有木頭有）。
 func _add_scar(uv: Vector2, how := 0) -> void:
 	if _scars.size() >= PropImpact.MARKS_MAX:
+		return
+	if _is_wall():
+		_scars.append(Vector4(uv.x, uv.y, randf(), how))
 		return
 	var kind: StringName = MATERIAL_BY_LOOK.get(data.look, &"wood")
 	var size := float(PropImpact.spec(kind).get("hole", 2.0))
@@ -529,6 +534,21 @@ func _draw_wall_body(rect: Rect2) -> void:
 		draw_line(rect.position, Vector2(rect.end.x, rect.position.y), seam, 0.8)
 		draw_rect(Rect2(rect.position + Vector2(0.0, 0.8), Vector2(rect.size.x, 2.0)), Color(0, 0, 0, 0.22))
 	_draw_patch()
+	_draw_wall_scars(rect)
+
+
+## 裂縫牆的傷痕和擺設用同一張圖：磚、磁磚、水泥各不相同；z 是挑哪一張、w 是怎麼打的（見 _add_scar）。
+func _draw_wall_scars(rect: Rect2) -> void:
+	var row: int = WALL_SCAR_ROWS.get(HitFeedback.material_of(_material.id) if _material != null else &"concrete", -1)
+	if row < 0:
+		return
+	var frame := PropNode.WOOD_MARKS.get_size() / Vector2(4.0, 18.0)
+	for scar in _scars:
+		var how := int(scar.w)
+		var which := int(scar.z * 3.99) if how == 0 else (6 if how == PropImpact.BLADE else 4) + int(scar.z * 1.99)
+		var size := frame / 8.0
+		var at := Vector2(clampf(rect.position.x + scar.x * rect.size.x, rect.position.x + size.x * 0.5, rect.end.x - size.x * 0.5), rect.position.y + scar.y * rect.size.y)
+		draw_texture_rect_region(PropNode.WOOD_MARKS, Rect2(at - size * 0.5, size), Rect2(Vector2(which % 4, row * 3 + which / 4) * frame, frame), WALL_SCAR_TONE)
 
 
 ## 補過的一塊：補法的底色上透出舊牆的材質（新舊色差），外緣依補法畫：水泥是不規則的暗縫、焊補板是一圈焊珠加四角的鉚釘、石膏板是淡色的膠帶邊。

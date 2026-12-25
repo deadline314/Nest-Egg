@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -80,6 +81,18 @@ def cut_scar(image: Image.Image, cut: dict) -> Image.Image:
     alpha = np.clip((0.93 - luma) * 3.2, 0, 1)
     alpha = np.clip(ndimage.gaussian_filter(alpha, 0.8), 0, 1) * np.clip((1.0 - r) * 5, 0, 1)
     return premultiplied(a * alpha[..., None], alpha)
+
+
+def painted_scars() -> list[tuple[str, Image.Image, tuple[float, float]]]:
+    """Brick, tile and concrete walls show the same painted bullet marks as the props (tools/assets/hit_marks.py)."""
+    sys.path.insert(0, str(ROOT / "tools/assets"))
+    import hit_marks
+    cells = []
+    for name, row in (("scar_concrete", 1), ("scar_brick", 2), ("scar_tile", 3)):
+        for cell in hit_marks.cells()[row][:4]:
+            a = np.asarray(cell.crop((24, 0, 72, 48))).astype(np.float32) / 255
+            cells.append((name, premultiplied(a[..., :3] * a[..., 3:], a[..., 3]), (0.5, 0.5)))
+    return cells
 
 
 def rupture(seed: int) -> Image.Image:
@@ -486,6 +499,7 @@ def main() -> None:
     cells += [("wake", ion_wake(), (0.5, 0.5))]
     cells += [("chip", chip(i), (0.5, 0.5)) for i in range(4)]
     cells += [("rupture", rupture(i), (0.5, 0.5)) for i in range(4)]
+    cells = [cell for cell in cells if cell[0] != "scar_concrete"] + painted_scars()
     atlas, table = pack(cells)
     target = ROOT / "art/vfx/gunfire"
     target.mkdir(parents=True, exist_ok=True)

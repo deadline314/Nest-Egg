@@ -23,10 +23,12 @@
   "unhook": {"hits": 4, "heavy": 4, "sound": "chain_snap", "land_sound": "mat_metal", "volume": -5, "noise": 0.7, "damage": 1, "lure_radius": 180, "lure_height": 130, "lure_seconds": 2.5},
   "glass": {"pile": "common__glass_pile", "sound": "mat_glass", "break_sound": "glass_break", "volume": -5, "hits": 2, "hole": 7.5, "chips": 5, "noise": 0.6, "colors": ["#9fb8c4", "#6f8a98", "#c9dbe2"]},
   "wood": {"pile": "common__splinter_pile", "sound": "mat_wood", "break_sound": "crate_break", "volume": -6, "hits": 3, "hole": 3.4, "chips": 4, "noise": 0.5, "colors": ["#6e5038", "#8a6847", "#4a3526"]},
-  "box": {"pile": "common__crushed_boxes", "sound": "prop_box_hit", "break_sound": "prop_box_break", "volume": -8, "hits": 3, "hole": 2.3, "chips": 2, "noise": 0.4, "colors": ["#8d7350", "#a88d64", "#9fb0b8"]},
+  "box": {"pile": "common__crushed_boxes", "sound": "prop_box_hit", "break_sound": "prop_box_break", "volume": -8, "hits": 3, "hole": 3.4, "chips": 3, "noise": 0.4, "colors": ["#8d7350", "#a88d64", "#9fb0b8"]},
   "paper": {"sound": "foley_paper", "volume": -6, "hole": 1.3, "litter": false, "hits": 2, "chips": 1, "noise": 0.2, "colors": ["#b9b19c", "#8f8a7c"]},
   "metal": {"sound": "mat_metal", "volume": -8, "hole": 2.1, "litter": false, "chips": 4, "noise": 0.3, "colors": ["#5d6672", "#7c8792"]},
-  "stone": {"sound": "mat_concrete", "volume": -10, "hole": 2.2, "chips": 3, "noise": 0.3, "colors": ["#7d7f82", "#5f6266", "#94958f"]},
+  "stone": {"sound": "mat_concrete", "volume": -10, "hole": 3.4, "chips": 3, "noise": 0.3, "colors": ["#7d7f82", "#5f6266", "#94958f"]},
+  "brick": {"sound": "mat_concrete", "volume": -10, "hole": 3.4, "chips": 4, "noise": 0.3, "colors": ["#a35a3c", "#8a4a35", "#7f786d"]},
+  "tile": {"sound": "mat_glass", "volume": -12, "hole": 3.4, "chips": 4, "noise": 0.35, "colors": ["#c9cbc4", "#a9ada6", "#6b675f"]},
   "sand": {"sound": "mat_dirt", "volume": -7, "hole": 1.4, "litter": false, "chips": 6, "noise": 0.2, "colors": ["#8a7a58", "#6f6247", "#a39270"]}
  },
  "drawers": {

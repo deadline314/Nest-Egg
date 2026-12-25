@@ -16,4 +16,9 @@ has_glow = true
 glow_intensity = 0.7
 size = Vector2(103.6, 106)
 category = &"scene"
+scar_regions = Dictionary[Rect2, StringName]({
+Rect2(0.36, 0.35, 0.34, 0.65): &"metal",
+Rect2(0.08, 0.7, 0.28, 0.28): &"metal",
+Rect2(0.0, 0.18, 1.0, 0.82): &"stone"
+})
 impacts = PackedStringArray("light", "metal", "stone")
