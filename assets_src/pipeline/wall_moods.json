@@ -25,28 +25,28 @@
   "wear": "Only fine water marks under the ledges and scuffs near the ground, running on across the panel joints; clean, no rust, no moss."
  },
  "ch1_lounge": {
-  "place": "interior back wall",
-  "style": "Dim, worn but tidy cyberpunk lounge, plum and dark teal wall panels with brass edges",
-  "wear": "Rubbed edges, faint smoke haze near the ceiling and a few small dents; no rust, no damp, no cracks."
+  "place": "interior back wall made of tall blue-grey boards between dark steel posts",
+  "style": "Dim, quiet, worn but tidy cyberpunk lounge",
+  "wear": "Boards rubbed pale at shoulder height, a faint smoke haze near the ceiling, a few dents and one or two boards of a slightly different age, so the pattern never repeats; no rust, no damp, no cracks."
  },
  "ch1_pawnshop": {
-  "place": "interior back wall of a small pawnshop",
-  "style": "Warm, cluttered, carefully kept old cyberpunk pawnshop, dark varnished wood and olive plaster",
-  "wear": "Hand-polished wood, dust in the corners, paler rectangles where things used to hang; the panels read as one wall; no rust, no damp."
+  "place": "wall that runs from a dark red brick house front, through a shop room in dark brown boards, to a kitchen in green boards",
+  "style": "Old, carefully kept cyberpunk pawnshop where people live and work",
+  "wear": "Shop boards polished by hands, with paler patches where things used to hang; kitchen boards wiped clean with a little cooking haze above; the brick outside is damp at the foot; every room keeps its own colour; no rust, no repeated pattern."
  },
  "ch1_prologue": {
-  "place": "interior back wall of a workshop yard",
-  "style": "Bare, practical cyberpunk test room behind a pawnshop, grey concrete and patched steel sheets",
-  "wear": "Bullet scuffs, powder marks and chalky dust, spread unevenly across the joints; dry, almost no rust."
+  "place": "wall that runs from a dark red brick house front, through a room in dark brown boards, to a long test yard of pale worn brick",
+  "style": "Bare, practical cyberpunk test yard behind a pawnshop",
+  "wear": "The yard brick has bullet chips, powder marks and chalky dust gathered at a few spots, whole calm stretches between them, and a few bricks replaced; the rooms are clean; dry, no rust, no repeated pattern."
  },
  "ch1_warehouse": {
-  "place": "interior wall of a dock warehouse",
-  "style": "Huge, cold cyberpunk dock warehouse, tall corrugated steel in blue-grey with concrete footings",
-  "wear": "Old flood marks run in one level band low on the whole wall, forklift scrapes and grease above it; rust only at bolts and the lowest edge."
+  "place": "interior wall of a dock warehouse, horizontal corrugated steel in warm grey between dark steel posts",
+  "style": "Huge, cold cyberpunk dock warehouse",
+  "wear": "One level flood mark runs low along the whole wall, forklift scrapes and grease above it, a few sheets replaced with slightly darker ones; rust only at bolts and the lowest edge; wide calm stretches, no repeated pattern."
  },
  "ch1_vault": {
-  "place": "interior wall deep inside a warehouse",
-  "style": "Silent, guarded cyberpunk strongroom, dark painted steel plates and grey concrete",
-  "wear": "Cleaner than the rest of the warehouse: oil stains at the floor, chipped paint at the edges, faint drips across the plate joints; hardly any rust."
+  "place": "interior wall deep inside a warehouse, horizontal corrugated steel in warm grey between dark steel posts",
+  "style": "Silent, guarded, very tall cyberpunk storage hall",
+  "wear": "Cleaner than the rest of the warehouse: long faint drips from the roof, dust settled on the ribs high up, oil stains near the floor; hardly any rust; wide calm stretches, no repeated pattern."
  }
 }
