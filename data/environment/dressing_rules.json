@@ -636,6 +636,8 @@
   "common__door_light": "decal",
   "common__house_entry": "door",
   "common__house_entry_broken": "door",
+  "common__guard_door": "door",
+  "common__guard_door_open": "door",
   "common__door_intercom": "wall_decor",
   "common__wall_speaker": "wall_decor",
   "common__watch_monitor": "wall_decor",

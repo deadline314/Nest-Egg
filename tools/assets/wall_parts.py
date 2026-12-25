@@ -291,6 +291,52 @@ def house_entry(broken: bool):
     return paint
 
 
+def guard_door(is_open: bool):
+    """The iron door to the guard room: riveted plates, a barred slit, a lever whose plate is burnt by a live wire (ST-90)."""
+    iron, edge = hexc("#46504f"), hexc("#8b9694")
+
+    def paint(c: Canvas, rng: random.Random) -> None:
+        u, w, h = c.u, c.w, c.h
+        x0, x1, y0 = 4.5 * u, w - 4.5 * u, 5.5 * u
+        c.rect(0.6 * u, 0.8 * u, w - 0.6 * u, h, mix(iron, P["dark"], 0.45), 150, P["ink"], 0.9 * u)  # frame, bolted to the wall
+        c.line([(1.4 * u, 1.7 * u), (w - 1.4 * u, 1.7 * u)], edge, 0.6 * u, 190)
+        for y in (12, 34, 58):
+            for x in (2.5 * u, w - 2.5 * u):
+                c.ellipse(x, y * u, 0.8 * u, 0.8 * u, edge, 175, P["ink"], 0.3 * u)
+        right = x1
+        if is_open:  # nothing but dark inside, a step of floor catching light; the leaf stands edge-on at the hinge side
+            c.rect(x0, y0, x1, h, hexc("#0b1013"), 40, P["ink"], 0.7 * u)
+            c.poly([(x0, h), (x1, h), (x1 - 4 * u, h - 3.4 * u), (x0 + 6 * u, h - 3.4 * u)], hexc("#242b2d"), 60)
+            right = x0 + 8.5 * u
+        wide = (right - x0) / (x1 - x0)
+        at = lambda v: x0 + v * u * wide  # noqa: E731
+        span = (x1 - x0) / u
+        c.rect(x0, y0, right, h - 0.6 * u, iron, 110, P["ink"], 0.8 * u)
+        c.line([(at(0.8), y0 + 0.9 * u), (at(span - 0.8), y0 + 0.9 * u)], edge, 0.55 * u, 160)
+        c.rect(at(5), 12 * u, at(span - 5), 18.5 * u, hexc("#0e1417"), 70, P["ink"], 0.7 * u)
+        for i in range(1, 5):
+            x = at(5 + (span - 10) * i / 5)
+            c.line([(x, 12.3 * u), (x, 18.2 * u)], edge, 0.8 * u * max(wide, 0.5), 150)
+        for y in (24, 56):  # two straps across, riveted
+            c.rect(x0 + 0.4 * u, y * u, right - 0.4 * u, (y + 4) * u, mul(iron, 1.14), 145, P["ink"], 0.5 * u)
+            for i in range(5):
+                c.ellipse(at(2.5 + (span - 5) * i / 4), (y + 2) * u, 0.75 * u * max(wide, 0.5), 0.75 * u, edge, 185, P["ink"], 0.25 * u)
+        for _ in range(7):
+            x, y = rng.uniform(x0 + u, right - 2 * u), rng.uniform(28, 66) * u
+            wash(c, [(x, y), (x + rng.uniform(0.6, 1.6) * u * wide, y), (x + 0.5 * u * wide, y + rng.uniform(3, 8) * u)], tint(hexc("#7a4526"), 110))
+        wash(c, [(x0, h - 8 * u), (right, h - 5 * u), (right, h), (x0, h)], tint(GRIME, 110))
+        if not is_open:  # the plate around the lever is black, and a stripped cable runs down the frame into it
+            for reach, dark in ((1.0, 0.72), (0.62, 0.45)):  # scorched in tongues, longest upwards
+                burnt = [(-5.6, 1.5), (-4.2, -2.6), (-3.4, -1.2), (-2.6, -7.5), (-1.2, -4.0), (0.2, -11.0), (1.4, -4.6), (2.8, -8.0), (4.4, -1.0), (4.4, 5.5), (1.0, 7.4), (-2.6, 6.2)]
+                c.poly([(x1 + (min(x * reach, 4.4) - 5) * u, (42 + y * reach) * u) for x, y in burnt], mul(iron, dark), None)
+            c.rect(x1 - 7.2 * u, 38 * u, x1 - 2.6 * u, 47 * u, mul(iron, 0.7), 150, P["ink"], 0.5 * u)
+            c.line([(w - 1.6 * u, 0), (w - 1.9 * u, 27 * u), (w - 3.4 * u, 33 * u), (x1 - 3.4 * u, 38.4 * u)], P["ink"], 1.5 * u, 165)
+            c.line([(w - 3.0 * u, 32 * u), (x1 - 3.4 * u, 38.2 * u)], hexc("#a9683c"), 0.8 * u, 175)
+            c.line([(x1 - 4.8 * u, 41 * u), (x1 - 12 * u, 42.2 * u)], P["ink"], 3.0 * u, 200)
+            c.line([(x1 - 4.8 * u, 40.8 * u), (x1 - 11.6 * u, 42 * u)], P["light"], 1.7 * u, 210)
+    return paint
+
+
 def door_intercom(c: Canvas, rng: random.Random) -> None:
     """A speaking box beside a locked door: slits, one worn button, a small lamp that is lit while somebody listens (ST-90)."""
     u, w, h = c.u * 0.72, c.w, c.h
@@ -348,6 +394,8 @@ PARTS = {
     "door_light": (door_light, 22, 2, "門縫下的燈光"),
     "house_entry": (house_entry(False), 62, 90, "住家的門和石階"),
     "house_entry_broken": (house_entry(True), 62, 90, "缺了一角的石階"),
+    "guard_door": (guard_door(False), 36, 74, "守衛室的鐵門"),
+    "guard_door_open": (guard_door(True), 36, 74, "推開的守衛室鐵門"),
     "door_intercom": (door_intercom, 9, 15, "門邊的對講機"),
     "wall_speaker": (wall_speaker, 22, 18, "走廊的喇叭"),
     "watch_monitor": (watch_monitor, 28, 24, "看守用的黑白螢幕"),
@@ -356,6 +404,8 @@ PARTS = {
 EXTRA = {
     "house_entry": 'impacts = PackedStringArray("wood", "stone")\n',
     "house_entry_broken": 'impacts = PackedStringArray("wood", "stone")\n',
+    "guard_door": 'impacts = PackedStringArray("metal", "arc")\narc_from = Vector2(0.62, 0.565)\narc_to = PackedVector2Array(0.78, 0.52, 0.86, 0.45, 0.72, 0.64, 0.56, 0.62)\narc_light = 0.35\n',
+    "guard_door_open": 'impacts = PackedStringArray("metal")\n',
     "door_intercom": 'impacts = PackedStringArray("metal", "power")\nhas_glow = true\nlight_offset = Vector2(2.5, 4)\nlight_energy = 0.3\nlight_radius = 20.0\nlight_color = Color(1.0, 0.7, 0.36, 1)\n',
     "wall_speaker": 'impacts = PackedStringArray("metal", "power")\n',
     "watch_monitor": 'impacts = PackedStringArray("glass", "power")\nhas_glow = true\nglow_scan = 0.25\nlight_offset = Vector2(-2, -2)\nlight_energy = 0.3\nlight_radius = 40.0\nlight_color = Color(0.72, 0.84, 0.86, 1)\n',
@@ -387,7 +437,7 @@ def main() -> int:
         if args.only and part not in args.only:
             continue
         pid = f"common__{part}"
-        rng = random.Random(zlib.crc32(pid.removesuffix("_broken").encode()))
+        rng = random.Random(zlib.crc32(pid.removesuffix("_broken").removesuffix("_open").encode()))
         canvas = Canvas(w * K, h * K, K, P["ink"], rng, transparent=True)
         canvas.wrap = False
         paint(canvas, rng)

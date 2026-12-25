@@ -307,6 +307,7 @@ def overpass():
     # 整個在陰影裡看不見（擺設對牆 0.40）。
     for ident, x in (("cable_reel", 36), ("sandbag_barrier", 52)):
         room.prop(f"broadcast_outside__{ident}", x, y=GROUND - 1, support="ground")
+    room.prop("common__guard_door", 58, y=GROUND - 1, support="ground")   # 往守衛室的鐵門，漏電的把手一直冒火花；凜不從這裡走（ST-90）
     # NE-462：燈具與燈色寫明、發光壓低（原本燈色輪到青與洋紅，燈具一片全白）。
     room.fixed_lamps({(31, 14): "bulkhead_wall", (38, 18): "bulkhead_wall"}, glow=0.45, color="#e9e1d2")
     room.fixed_lamps({(57, 13): "street_head"}, glow=0.4, color="#ffc27a")

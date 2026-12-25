@@ -1454,6 +1454,8 @@
   "art/environment/scene_props/common/common__door_intercom.png": {"sha": "418664ba4533bb81", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/common/common__door_light.png": {"sha": "cfdde6bb80414e93", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/common/common__glass_pile.png": {"sha": "a816e1a46ca4f9e8", "verdict": "none", "read": "whole"},
+  "art/environment/scene_props/common/common__guard_door.png": {"sha": "01d8b3377fca266d", "verdict": "none", "read": "whole"},
+  "art/environment/scene_props/common/common__guard_door_open.png": {"sha": "59574d05eefdf4a3", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/common/common__house_entry.png": {"sha": "f21197bddf457f27", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/common/common__house_entry_broken.png": {"sha": "2b3e385f1f7c6cc4", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/common/common__lost_and_found_box.png": {"sha": "24e94531ced61770", "verdict": "ok", "read": "marks", "text": "失物招領（盒裡票根是線條）"},
