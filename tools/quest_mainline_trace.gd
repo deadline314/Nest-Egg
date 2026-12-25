@@ -7,7 +7,7 @@ extends Node
 ## 結束時印出 QUEST_TRACE 開頭的摘要；有任何一刻沒有主線或目標是空的，就以非零狀態結束。
 
 const CHAPTER := "ch1_kasa"
-const PROLOGUE_LEVEL := "res://data/levels/ch1_prologue.tres"
+const PROLOGUE_LEVEL := "res://data/levels/ch1_opening_roof.tres"
 const FLOW_PROBE := "res://tools/ch1_flow_probe.tscn"
 
 var _route := "prologue"

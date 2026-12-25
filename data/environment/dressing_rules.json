@@ -318,6 +318,7 @@
   "ch1_booth_alley": "alley",
   "ch1_handoff": "service",
   "ch1_lounge": "bar",
+  "ch1_opening_roof": "rooftop",
   "ch1_pawnshop": "pawnshop",
   "ch1_pawnshop_dawn": "pawnshop",
   "ch1_prologue": "pawnshop",
@@ -466,7 +467,8 @@
    "forklift": "停在棧板旁的堆高機（BG-124）",
    "pipe_horizontal": "沿牆走的水管（BG-124）",
    "pipe_vertical": "沿牆水管兩頭往上轉進天花板的直管（BG-124）",
-   "trash_can": "貨道邊的垃圾桶（BG-124）"
+   "trash_can": "貨道邊的垃圾桶（BG-124）",
+   "weapon_racks__guard_cabinet": "收帳人放護板的櫃子，在這裡拿到格擋（NE-637）"
   },
   "bar": {
    "factory_office__blinds_rain_window": "復原館牆上掛百葉的窗，看得到外面的雨（BG-148）",
@@ -505,7 +507,16 @@
   },
   "rooftop": {
    "broadcast_roof__roof_railing": "屋頂護欄",
-   "broadcast_roof__generator_unit": "屋頂發電機"
+   "broadcast_roof__generator_unit": "屋頂發電機",
+   "broadcast_roof__exhaust_vent": "橫過屋頂的冷氣管上的出風口（NE-637）",
+   "rain_chase_alley__pallet_pile": "掉進巷子的人踩得到的棧板（NE-637）",
+   "puddle": "巷底的積水（NE-637）",
+   "rain_chase_alley__ac_stack": "巷底牆邊的冷氣外機（NE-637）",
+   "rain_chase_alley__wet_laundry": "巷子兩邊住戶晾的衣服（NE-637）",
+   "rain_chase_alley__alley_dumpster": "巷底的垃圾箱（NE-637）",
+   "harbor_street__steam_manhole": "巷底的人孔蓋（NE-637）",
+   "anchor_phone_booth__trash_bags": "住戶堆在巷底的垃圾（NE-637）",
+   "pawnshop_front__tire_stack": "當舖後門外的舊輪胎（NE-637）"
   },
   "basement": {
    "revival_room__steel_locker": "換班的人放灰衣的鐵櫃（BG-140）",
@@ -740,6 +751,7 @@
   "dock_warehouse__guard_table": "table",
   "dock_warehouse__guard_chair": "seat",
   "pawnshop_front__hanging_bulb": "hanging",
+  "common__crushed_boxes": "floor_item",
   "rooftop__clothesline": "structure",
   "night_harbor__harbor_bench_wet": "seat",
   "night_harbor__buoy_lamp": "floor_item",
@@ -914,6 +926,7 @@
   "abandoned_factory__hook_chain": "hanging",
   "weapon_racks__guard_rack": "tall_storage",
   "weapon_racks__collector_cabinet": "tall_storage",
+  "weapon_racks__guard_cabinet": "tall_storage",
   "mezzanine__abandoned_cart": "vehicle",
   "pipe_horizontal": "wall_decor",
   "pipe_vertical": "wall_decor",

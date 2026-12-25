@@ -1,5 +1,28 @@
 {
  "areas": {
+  "opening_roof": {
+   "combat": false,
+   "group": "opening_roof",
+   "features": {
+    "landmark": "對面屋頂上收帳人的工作燈（x=62）：一上屋頂就看得到",
+    "vertical": "兩棟屋頂、機房頂與巷底",
+    "loop": "掉進巷子可以從左邊外牆的踏板爬回屋頂",
+    "reward": "機房頂的信用點（x=38）"
+   },
+   "encounters": [
+    {
+     "name": "屋頂守衛",
+     "lock": false,
+     "wave_zone": false,
+     "x0": 72,
+     "x1": 86,
+     "members": [
+      "收帳人槍手"
+     ],
+     "reinforcements": []
+    }
+   ]
+  },
   "prologue": {
    "combat": false,
    "group": "prologue",

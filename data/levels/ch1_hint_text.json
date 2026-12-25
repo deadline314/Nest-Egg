@@ -79,10 +79,6 @@
     "en": "{interact} Back up at the phone booth",
     "ja": "{interact} 電話ボックスでバックアップする"
   },
-  "{block} 在子彈命中前按下，可以反彈子彈": {
-    "en": "{block} Press just before a bullet hits to reflect it",
-    "ja": "{block} 弾が当たる直前に押すと、弾き返す"
-  },
   "{melee} 終結頭上有青色菱形的敵人": {
     "en": "{melee} Finish an enemy with a cyan diamond overhead",
     "ja": "{melee} 頭の上に水色のひし形が出た敵にとどめを刺す"

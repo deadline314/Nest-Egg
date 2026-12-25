@@ -103,7 +103,7 @@ func _prologue_write() -> void:
 	_check(level != null and level.data.resource_path == CampaignEdition.current().first_level, "formal new game enters the first area")
 	if level == null:
 		return
-	_check(_started_scenes.has(level.data.intro_scene) and Story.was_seen(level.data.intro_scene), "opening scene played once in the first process")
+	_check(level.data.intro_scene == &"" or _started_scenes.has(level.data.intro_scene) and Story.was_seen(level.data.intro_scene), "opening scene played once in the first process")
 	var navigation := QuestMapState.for_run()
 	var keys := QuestMapIndex.for_chapter(level.data.chapter).checkpoint_keys
 	_check(not keys.is_empty(), "chapter has real checkpoint keys")

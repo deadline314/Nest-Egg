@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FacadeData" format=3]
+
+[ext_resource type="Script" path="res://data/scripts/facade_data.gd" id="1_h6sku"]
+
+[resource]
+script = ExtResource("1_h6sku")
+id = &"roof_edge_slate_across"
+display_name = "灰藍舊樓的屋頂，後面隔一條街是磚造舊樓"
+ground = PackedStringArray("res://art/environment/facades/roof_parapet_g0.png")
+body = PackedStringArray("res://art/environment/facades/brick_block_b0.png", "res://art/environment/facades/brick_block_b1.png", "res://art/environment/facades/brick_block_b2.png", "res://art/environment/facades/brick_block_b3.png", "res://art/environment/facades/brick_block_b4.png", "res://art/environment/facades/brick_block_b5.png", "res://art/environment/facades/roof_pit_b0.png")
+cap = PackedStringArray("res://art/environment/facades/brick_block_cap0.png")
+below = PackedStringArray("res://art/environment/facades/street_slate_b0.png", "res://art/environment/facades/street_slate_b1.png", "res://art/environment/facades/street_slate_b2.png")
+below_height = 72.0
+ground_height = 27.0
+distant = true

@@ -1,6 +1,7 @@
 """Area names for the chapter builders and their in-game route labels."""
 
 AREA_NAMES = {
+    "港區屋頂": {"en": "Harbor Rooftops", "ja": "港の屋上"},
     "市集外街與屋簷": {"en": "Street Beside the Market", "ja": "市場の外の通りと軒下"},
     "阿梨家門廊": {"en": "Pear's Front Porch", "ja": "梨の家の玄関先"},
     "地下室檔案間": {"en": "Basement Records Room", "ja": "地下の資料室"},

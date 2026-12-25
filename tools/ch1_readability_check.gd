@@ -5,6 +5,7 @@ extends "res://tools/readability_check.gd"
 ## Safe areas have no enemy probe; combat areas use the chapter's existing sweeper.
 ## 取樣的主角與敵人要站在同一側：閘門廳原本的敵人位置在關著的閘門另一邊，槍燈被閘門擋住（子彈也打不到），不算可讀性的樣本。
 const PROBES := {
+	"ch1_opening_roof": [["晾衣服的屋頂", 9, 24], ["收帳人的屋頂", 66, 27], ["巷底", 126, 42]],
 	"ch1_prologue": [["工作桌", 24, 20], ["射擊線", 50, 20], ["訓練器", 85, 20]],
 	"ch1_pawnshop": [["後空地", 18, 20], ["店面", 55, 20], ["廚房", 88, 20]],
 	"ch1_rooftop": [["屋頂水塔", 42, 50]],
@@ -29,5 +30,5 @@ func targets() -> Array[Dictionary]:
 			_failed = true
 			continue
 		entries.append({"path": "res://data/levels/%s.tres" % id, "spots": PROBES[id],
-			"enemy_path": "res://data/enemies/sweeper.tres" if id in ["ch1_street", "ch1_warehouse", "ch1_vault"] else ""})
+			"enemy_path": "res://data/enemies/sweeper.tres" if id in ["ch1_street", "ch1_warehouse", "ch1_vault"] else "res://data/enemies/collector_gunner.tres" if id == "ch1_opening_roof" else ""})
 	return entries

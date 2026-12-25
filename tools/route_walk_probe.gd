@@ -3,7 +3,7 @@ extends Node
 ## 確認每一階都站得上去、獎勵真的被撿到、最後能走回地面（不卡在平台邊緣）。裂縫牆用真的開槍打開。
 ## 用法：godot --headless --fixed-fps 60 --path . res://tools/route_walk_probe.tscn [-- --route=ch3_office_hall]
 ## 每條路線一行 PASS／FAIL，有失敗以代碼 1 結束。新路線加在 ROUTES：
-##   start：起點站立格；steps：[站立格, 要不要跳, 說明]；reward：拿到後信用點要增加；break_wall：先往右打開裂縫牆（break_left 往左）；
+##   start：起點站立格；steps：[站立格, 要不要跳, 說明, 助跑到第幾欄才起跳（跳過缺口用，可省略）]；reward：拿到後信用點要增加；break_wall：先往右打開裂縫牆（break_left 往左）；
 ##   level：同一區第二條路線用另一個鍵時寫關卡 id（省略就是鍵）；latch：走完後在門閂那一側拉開這一欄的門閂門，再走 back 回到起點那一側。
 
 const ROUTES := {
@@ -34,6 +34,16 @@ const ROUTES := {
 	"ch4_nursing_ward": {"start": Vector2i(33, 19), "reward": true, "steps": [
 		[Vector2i(35, 17), true, "收音座左邊的矮台"], [Vector2i(42, 15), true, "靠窗的收音座"],
 		[Vector2i(50, 11), true, "備品頂架"], [Vector2i(54, 11), false, "頂架盡頭的信用點"], [Vector2i(58, 19), false, "落回內廊門旁"]]},
+	# NE-637：開場的屋頂。照正常走法跳過巷子、下到巷底；早跳會落在對面牆外的支架上；掉進巷子爬得回來。
+	"ch1_opening_roof": {"start": Vector2i(9, 23), "reward": true, "steps": [
+		[Vector2i(17, 21), true, "冷氣管"], [Vector2i(30, 21), true, "機房旁的踏板"], [Vector2i(38, 19), true, "機房頂"], [Vector2i(47, 23), false, "巷子前"],
+		[Vector2i(62, 26), false, "跳過巷子", 51.2], [Vector2i(85, 24), true, "收帳人那頭的冷氣管"], [Vector2i(106, 30), false, "外牆第一段踏板"],
+		[Vector2i(112, 34), false, "第二段"], [Vector2i(108, 37), false, "第三段"], [Vector2i(128, 41), false, "排水口"], [Vector2i(140, 41), false, "當舖後門"]]},
+	"ch1_opening_roof_ledge": {"level": "ch1_opening_roof", "start": Vector2i(47, 23), "reward": false, "steps": [
+		[Vector2i(58, 29), false, "差一點，落在支架上", 49.6], [Vector2i(61, 26), true, "從支架跳上屋頂"]]},
+	"ch1_opening_roof_fall": {"level": "ch1_opening_roof", "start": Vector2i(50, 23), "reward": false, "steps": [
+		[Vector2i(56, 41), false, "掉進巷子"], [Vector2i(55, 38), true, "踏板"], [Vector2i(53, 35), true, "踏板"], [Vector2i(55, 31), true, "踏板"],
+		[Vector2i(53, 27), true, "踏板"], [Vector2i(50, 23), true, "爬回屋頂"]]},
 	"ch4_factory_roof": {"start": Vector2i(33, 19), "reward": true, "steps": [
 		[Vector2i(38, 15), true, "欄杆後的踏階"], [Vector2i(43, 12), true, "冷卻機維修平台"],
 		[Vector2i(46, 12), false, "平台上的信用點"], [Vector2i(51, 19), false, "從平台右端落回屋頂"]]},
@@ -83,7 +93,7 @@ func _walk(level_id: String, route: Dictionary) -> void:
 		await _break_wall(level, player, &"aim_left" if route.get("break_left", false) else &"aim_right")
 	var ok := true
 	for step: Array in route["steps"]:
-		if not await _drive(level, step[0], step[1]):
+		if not await _drive(level, step[0], step[1], step[3] if step.size() > 3 else INF):
 			_fail("%s：走不到「%s」%s（主角停在 %s，%s，%s）" % [level_id, step[2], step[0], _cell_of(player, tile), player.global_position,
 					"站在地上" if player.is_on_floor() else "在空中"])
 			ok = false
@@ -125,7 +135,7 @@ func _break_wall(level: Level, player: Player, aim: StringName) -> void:
 	AimInput.set_virtual_gamepad(player, false)
 
 
-func _drive(level: Level, cell: Vector2i, jump: bool) -> bool:
+static func _drive(level: Level, cell: Vector2i, jump: bool, takeoff := INF) -> bool:
 	var tile := float(level._layout.tile_size)
 	var goal := Vector2((cell.x + 0.5) * tile, (cell.y + 1) * tile)
 	var player: Player = level.player
@@ -138,17 +148,20 @@ func _drive(level: Level, cell: Vector2i, jump: bool) -> bool:
 		# 跳：只在站在地上、還比目標低的時候起跳，按到開始往下掉才放（跳滿高度），落地後再按下一次。
 		if jump and hold == 0 and player.is_on_floor() and player.global_position.y > goal.y + 2.0 and absf(offset) < 7.0 * tile:
 			hold = 1
+		elif hold == 0 and player.is_on_floor() and player.global_position.x >= takeoff * tile:
+			hold = 1
+			takeoff = INF
 		elif hold > 0 and hold > 3 and player.velocity.y >= 0.0:
 			hold = 0
 		elif hold > 0:
 			hold += 1
 		_set_input(&"jump", hold > 0)
-		await get_tree().physics_frame
+		await level.get_tree().physics_frame
 		if frame > 3 and absf(offset) <= 4.0 and player.is_on_floor() and absf(player.global_position.y - goal.y) < 2.0:
 			reached = true
 			break
 	_release_all()
-	await get_tree().physics_frame
+	await level.get_tree().physics_frame
 	return reached
 
 
@@ -175,14 +188,14 @@ func _cell_of(player: Player, tile: float) -> Vector2i:
 	return Vector2i(int(player.global_position.x / tile), int(player.global_position.y / tile) - 1)
 
 
-func _set_input(action: StringName, active: bool) -> void:
+static func _set_input(action: StringName, active: bool) -> void:
 	if active and not Input.is_action_pressed(action):
 		Input.action_press(action)
 	elif not active and Input.is_action_pressed(action):
 		Input.action_release(action)
 
 
-func _release_all() -> void:
+static func _release_all() -> void:
 	for action in [&"jump", &"move_left", &"move_right", &"shoot", &"aim_right", &"aim_left"]:
 		_set_input(action, false)
 

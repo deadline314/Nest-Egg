@@ -1,12 +1,17 @@
 extends "res://tests/probes/training_completion.gd"
 
+const ROOF := "res://data/levels/ch1_opening_roof.tres"
+
+func _first_level() -> String:
+	return ROOF
+
 func _run() -> void:
 	_main = load("res://game/main.gd").new()
 	var store := RunSaveStore.new(_save_dir.path_join("slot.json"))
 	_main.set("_run_store", store)
 	add_child(_main)
 	await _frames(8)
-	if _mode in ["read", "cancel_read", "trained_read"]: _main.call("_on_continue_requested")
+	if _mode in ["read", "cancel_read"]: _main.call("_on_continue_requested")
 	else: _main.call("_on_start_requested", GameState.difficulties[1])
 	for i in 600:
 		if _level() != null and _level().is_initialized(): break
@@ -14,29 +19,24 @@ func _run() -> void:
 	_check(_level() != null, "real Main initializes its original area")
 	if _level() == null: await _done(); return
 	await _frames(90)
-	if _mode in ["read", "trained_read"]:
+	if _mode == "read":
 		_check(_level().data.resource_path == "res://data/levels/ch1_pawnshop.tres", "exact committed route cold-read enters the original supper destination")
 		_check(GameState.has_flag(&"ch1_prologue_skipped") and GameState.has_flag(&"ch1_prologue_exit"), "cold accepted skip preserves both results")
-		_check(GameState.has_flag(&"ch1_prologue_bench_done") == (_mode == "trained_read") and not GameState.has_flag(&"ch1_prologue_done"), "cold skip preserves genuine practice without inventing completion")
+		_check(GameState.has_flag(&"ability_dash") and not GameState.has_flag(&"ch1_prologue_done") and not GameState.has_flag(&"ch1_ticket_found"), "cold skip keeps the slide without inventing the ticket")
 		await _shot("skip-cold")
 		await _done()
 		return
 	await _finish_story()
 	await _frames(8)
-	if _mode == "trained":
-		var bench := _station(&"ch1_training_workbench")
-		await _walk_to(bench.global_position.x)
-		await _finish_story()
-		_check(GameState.has_flag(bench.data.done_flag), "original input completes practice before choosing skip")
 	_main.call("_save_run")
 	_before = FileAccess.get_file_as_bytes(store.path)
 	FileAccess.open(_save_dir.path_join("original-primary.json"), FileAccess.WRITE).store_buffer(_before)
 	_check(not _before.is_empty() and not GameState.has_flag(&"ch1_prologue_skipped"), "real original primary has no skip result")
 	if _mode == "cancel_read":
-		_check(_level().data.resource_path == "res://data/levels/ch1_prologue.tres" and not GameState.has_flag(&"ch1_prologue_exit"), "cancelled original primary stays in original unskipped practice")
-		var bench := _station(&"ch1_training_workbench")
-		await _walk_to(bench.global_position.x)
-		_check(GameState.has_flag(bench.data.done_flag), "cancelled cold read can complete its actual original practice")
+		_check(_level().data.resource_path == ROOF and not GameState.has_flag(&"ch1_prologue_exit"), "cancelled original primary stays on the original unskipped roof")
+		var goal := _player().global_position.x + 60.0
+		await _walk_to(goal)
+		_check(absf(_player().global_position.x - goal) < 24.0, "cancelled cold read can walk on")
 		await _done()
 		return
 	GameState.flag_changed.connect(func(flag: StringName, _value: Variant) -> void:
@@ -49,7 +49,7 @@ func _run() -> void:
 			and GameState.has_flag(&"ch1_prologue_skipped") and GameState.has_flag(&"ch1_prologue_exit"))
 		FileAccess.open(_save_dir.path_join("result-primary.json"), FileAccess.WRITE).store_buffer(bytes)
 		_main.call("_show_main_menu")
-		_check(_level() != null and _level().data.resource_path == "res://data/levels/ch1_prologue.tres", "flag notification cannot replace its publishing source screen"))
+		_check(_level() != null and _level().data.resource_path == ROOF, "flag notification cannot replace its publishing source screen"))
 	_check(DirAccess.make_dir_absolute(store.path + ".tmp") == OK, "real IO obstruction created")
 	var source := _level()
 	var pause := InputEventAction.new()
@@ -115,7 +115,7 @@ func _run() -> void:
 	_check(GameState.has_flag(&"ch1_prologue_skipped") and GameState.has_flag(&"ch1_prologue_exit"), "successful retry accepts the authored skip exactly once")
 	_check(_level() != source and _level().data.resource_path == "res://data/levels/ch1_pawnshop.tres", "saved skip enters the original destination without a second route write")
 	_check(_observations == [true, true], "each result observer sees both accepted flags and the durable destination")
-	_check(GameState.has_flag(&"ch1_prologue_bench_done") == (_mode == "trained") and not GameState.has_flag(&"ch1_prologue_done"), "skipping preserves genuine practice without inventing completion")
+	_check(GameState.has_flag(&"ability_dash") and not GameState.has_flag(&"ch1_prologue_done") and not GameState.has_flag(&"ch1_ticket_found"), "skipping hands over the slide without inventing the ticket")
 	await _shot("skip-saved")
 	await _done()
 

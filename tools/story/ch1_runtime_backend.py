@@ -85,6 +85,7 @@ EXTRA_DERIVED = {
         {"not": {"flag": "ch1_supper_host_accepted", "equals": True}},
         {"not": {"flag": "ch1_supper_meal_done", "equals": True}},
         {"not": {"flag": "ch1_supper_done", "equals": True}}]},
+    **ch1_opening.DERIVED,
     "ch2_previous_job_settled": {"receipt": "ch1.commission.settled", "status": "recorded"},
 }
 # 真實世界事件的旗標由產生它的資料寫入：關卡的機關頻道（tools/level/build_ch1.py 的 STORY channels_done／channels_cleared）
@@ -504,7 +505,6 @@ STAGED_TALKS = {
 }
 # 圖鑑裡可以重看的過場（ST-16）與它們的名稱；看過才會出現，重看不改進度（Story.replay）。
 REPLAY_TITLES = {
-    "ch1_p01_door": "序章　雨裡的燈",
     "ch1_b_street_in": "第一章　帶傘了嗎",
     "ch1_c09_wake": "第一章　初次建檔",
     "ch1_c14_home": "第一章　回家",
@@ -745,6 +745,8 @@ def compile_document():
     scenes.update(prologue_scenes)
     scenes.update(ch1_recorder.scenes())
     scenes.update(ch1_opening.scenes())
+    for ident, condition in ch1_opening.WHEN.items():
+        scenes[ident]["when"] = copy.deepcopy(condition)
     _first_clinic(scenes)
     dispatch_phases = copy.deepcopy(DISPATCH_PHASES)
     _attach_topics(source, scenes, dispatch_phases)
@@ -783,7 +785,7 @@ def compile_document():
         "derived_flags": derived, "runtime_facts": dict(RUNTIME_FACTS),
         "event_scenes": [{"event": "checkpoint", "scene": BOOTH_RECORDING}],
         "restoration_flag": "ch1_booth_restoration_done",
-        "quests": prologue_quests + _quests(source), "scenes": scenes,
+        "quests": ch1_opening.quests() + prologue_quests + _quests(source), "scenes": scenes,
     }
 
 

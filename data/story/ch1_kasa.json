@@ -340,6 +340,8 @@
   "ch1_ticket_kept": false,
   "ch1_ticket_returned": false,
   "ch1_opening_done": false,
+  "ch1_ticket_found": false,
+  "ch1_street_checked": false,
   "ch1_recording_heard": false,
   "ch1_watchdog_losses": 0,
   "ch1_booth_restoration_done": false,
@@ -348,6 +350,7 @@
   "ch1_labels_started": false,
   "sq8_first_labels_done": false,
   "ch1_supper_can_rechoose": false,
+  "ch1_shop_open": false,
   "ch2_previous_job_settled": false,
   "ch1_prologue_bench_done": false,
   "ch1_prologue_jump_done": false,
@@ -461,6 +464,26 @@
     }
    ]
   },
+  "ch1_shop_open": {
+   "any": [
+    {
+     "flag": "ch1_opening_done",
+     "equals": true
+    },
+    {
+     "flag": "ch1_prologue_done",
+     "equals": true
+    },
+    {
+     "flag": "ch1_prologue_skipped",
+     "equals": true
+    },
+    {
+     "flag": "ch1_dinner_done",
+     "equals": true
+    }
+   ]
+  },
   "ch2_previous_job_settled": {
    "receipt": "ch1.commission.settled",
    "status": "recorded"
@@ -497,12 +520,98 @@
  "restoration_flag": "ch1_booth_restoration_done",
  "quests": [
   {
-   "id": "ch1_prologue",
+   "id": "ch1_opening_box",
    "kind": "main",
-   "title": "試完器材，回店吃飯",
-   "background": "老K今天收了一批靶和訓練器，要你幫忙試。試完去廚房吃晚飯，鷺說有工作要給你。",
+   "title": "巷底的箱子",
+   "background": "送件的人從屋頂摔下去，箱子掉在巷子裡。",
    "reward": "",
+   "complete_flag": "ch1_shop_open",
+   "steps": [
+    {
+     "title": "去巷底看箱子裡還剩什麼",
+     "complete_flag": "ch1_ticket_found",
+     "location": {
+      "level": "res://data/levels/ch1_opening_roof.tres",
+      "cell": [
+       128,
+       41
+      ]
+     },
+     "title_ja": "路地の底で、箱に何が残っているか見る",
+     "title_en": "See what's left in the box in the alley"
+    },
+    {
+     "title": "回當舖找老K",
+     "complete_flag": "ch1_shop_open",
+     "location": {
+      "level": "res://data/levels/ch1_pawnshop.tres",
+      "cell": [
+       43,
+       19
+      ]
+     },
+     "title_ja": "質屋に戻って老Kに会う",
+     "title_en": "Go back to Old K at the pawnshop"
+    }
+   ],
+   "title_ja": "路地の底の箱",
+   "title_en": "The Box in the Alley",
+   "background_ja": "配達の人が屋上から落ちて、箱が路地に落ちた。",
+   "background_en": "A courier fell off the roof, and the box landed in the alley."
+  },
+  {
+   "id": "ch1_opening_cart",
+   "kind": "main",
+   "title": "菜車還沒來",
+   "background": "老K在等菜車，請你上街看一下。",
+   "reward": "",
+   "visible_flags": [
+    "ch1_opening_done"
+   ],
    "complete_flag": "ch1_prologue_exit",
+   "steps": [
+    {
+     "title": "上街看菜車為什麼沒來",
+     "complete_flag": "ch1_street_checked",
+     "location": {
+      "level": "res://data/levels/ch1_street.tres",
+      "cell": [
+       77,
+       31
+      ]
+     },
+     "title_ja": "野菜の車が来ない理由を通りで確かめる",
+     "title_en": "Find out why the vegetable cart hasn't come"
+    },
+    {
+     "title": "回店裡跟老K說",
+     "complete_flag": "ch1_prologue_exit",
+     "location": {
+      "level": "res://data/levels/ch1_pawnshop.tres",
+      "cell": [
+       43,
+       19
+      ]
+     },
+     "title_ja": "店に戻って老Kに伝える",
+     "title_en": "Go back to the shop and tell Old K"
+    }
+   ],
+   "title_ja": "野菜の車がまだ来ない",
+   "title_en": "The Vegetable Cart Is Late",
+   "background_ja": "老Kが野菜の車を待っている。通りを見てきてほしいそうだ。",
+   "background_en": "Old K is waiting for the vegetable cart and asked you to check the street."
+  },
+  {
+   "id": "ch1_prologue",
+   "kind": "side",
+   "title": "幫老K試新收的靶",
+   "visible_flags": [
+    "ch1_shop_open"
+   ],
+   "background": "老K今天收了一批靶和訓練器，放在店後面，有空可以幫他試。",
+   "reward": "",
+   "complete_flag": "ch1_prologue_service_heard",
    "steps": [
     {
      "title": "看看工作桌上今天要試的器材",
@@ -544,32 +653,6 @@
      "title_en": "See if the training rifle shoots straight"
     },
     {
-     "title": "拿刀砍橡膠靶",
-     "complete_flag": "ch1_prologue_melee_done",
-     "location": {
-      "level": "res://data/levels/ch1_prologue.tres",
-      "cell": [
-       79,
-       19
-      ]
-     },
-     "title_ja": "ゴムの的を刃で斬る",
-     "title_en": "Slash the rubber target with your blade"
-    },
-    {
-     "title": "舉盾擋住訓練器",
-     "complete_flag": "ch1_prologue_guard_done",
-     "location": {
-      "level": "res://data/levels/ch1_prologue.tres",
-      "cell": [
-       90,
-       19
-      ]
-     },
-     "title_ja": "盾を上げて、訓練器の攻撃を防ぐ",
-     "title_en": "Raise your shield and block the trainer"
-    },
-    {
      "title": "衝刺一次，衝過地上那條線",
      "complete_flag": "ch1_prologue_dash_done",
      "location": {
@@ -594,25 +677,12 @@
      },
      "title_ja": "カウンターに戻って、老Kから復元の話を聞く",
      "title_en": "Go back to the counter and hear Old K out about restoration"
-    },
-    {
-     "title": "跟老K說一聲，從旁邊的門回店裡",
-     "complete_flag": "ch1_prologue_exit",
-     "location": {
-      "level": "res://data/levels/ch1_prologue.tres",
-      "cell": [
-       40,
-       19
-      ]
-     },
-     "title_ja": "老Kに声をかけて、脇の戸から店に戻る",
-     "title_en": "Tell Old K you're done and go in by the side door"
     }
    ],
-   "title_ja": "器材を試したら、店に戻って夕飯",
-   "title_en": "Test the gear, then go in for dinner",
-   "background_ja": "今日、老Kが的と訓練器具をまとめて引き取った。試すのを頼まれている。終わったら台所で夕飯。鷺から仕事の話もあるらしい。",
-   "background_en": "Old K took in a batch of targets and trainers today and wants you to try them out. After that there's dinner in the kitchen, and Egret says she has a job for you."
+   "title_ja": "老Kの新しい的を試す",
+   "title_en": "Test Old K's New Targets",
+   "background_ja": "老Kが今日、的と訓練機をまとめて引き取った。店の裏に置いてある。時間があれば試してあげよう。",
+   "background_en": "Old K took in some targets and trainers today. They're behind the shop. You can test them when you have time."
   },
   {
    "id": "ch1_meet_egret",
@@ -1542,7 +1612,7 @@
     }
    ],
    "title": "第一章　帶傘了嗎",
-   "gallery_order": 1,
+   "gallery_order": 0,
    "title_ja": "第一章　傘は持ったか",
    "title_en": "Chapter 1: Did You Bring an Umbrella?"
   },
@@ -1735,6 +1805,14 @@
      "en": "You're too loud."
     }
    ],
+   "when": {
+    "all": [
+     {
+      "flag": "ch1_heard_brief",
+      "equals": true
+     }
+    ]
+   },
    "freeze": true
   },
   "ch1_g06_tip_slide": {
@@ -1747,6 +1825,14 @@
      "en": "Slide! They can't hit you while you're sliding."
     }
    ],
+   "when": {
+    "all": [
+     {
+      "flag": "ch1_heard_brief",
+      "equals": true
+     }
+    ]
+   },
    "freeze": true
   },
   "ch1_g06_tip_blade": {
@@ -1759,6 +1845,18 @@
      "en": "That close, just use your blade. It'll be morning before you've lined up a shot."
     }
    ],
+   "when": {
+    "all": [
+     {
+      "flag": "ch1_heard_brief",
+      "equals": true
+     },
+     {
+      "flag": "weapon_blade_taken",
+      "equals": true
+     }
+    ]
+   },
    "freeze": true
   },
   "ch1_g06_tip_collector": {
@@ -2096,7 +2194,15 @@
      "en": "You put carrots in again."
     }
    ],
-   "then": "ch1_b_dinner_food"
+   "then": "ch1_b_dinner_food",
+   "when": {
+    "all": [
+     {
+      "flag": "ch1_prologue_exit",
+      "equals": true
+     }
+    ]
+   }
   },
   "ch1_b_dinner_food": {
    "mode": "bubbles",
@@ -6825,7 +6931,7 @@
    ],
    "then": "ch1_t_clinic_tray_prompt",
    "title": "第一章　初次建檔",
-   "gallery_order": 2,
+   "gallery_order": 1,
    "title_ja": "第一章　初回登録",
    "title_en": "Chapter 1: First Registration"
   },
@@ -7899,7 +8005,7 @@
    ],
    "completion_policy": "main_flags_v1",
    "title": "第一章　回家",
-   "gallery_order": 3,
+   "gallery_order": 2,
    "title_ja": "第一章　帰宅",
    "title_en": "Chapter 1: Coming Home"
   },
@@ -9430,559 +9536,6 @@
    ],
    "freeze": true
   },
-  "ch1_p01_door": {
-   "mode": "animated",
-   "pose_policy": "supported",
-   "budget": 40.0,
-   "steps": [
-    {
-     "do": "scene",
-     "id": "rainy_harbor",
-     "pos": [
-      320,
-      330
-     ],
-     "fade": 1.0
-    },
-    {
-     "do": "narrate",
-     "lines": [
-      "沉港市的下層港區，雨沒有停過，水位每晚都在漲。"
-     ],
-     "time": 1.3,
-     "at": [
-      44,
-      214,
-      240
-     ],
-     "lines_ja": [
-      "沈港市の下層港区。雨がやんだことはなく、水位は毎晩上がっていく。"
-     ],
-     "lines_en": [
-      "In the Lower Harbor of Sinkport, the rain has never stopped, and the water climbs every night."
-     ]
-    },
-    {
-     "do": "narrate",
-     "lines": [
-      "在這座城市，人死了還可以再來一次。"
-     ],
-     "time": 1.5,
-     "at": [
-      44,
-      214,
-      240
-     ],
-     "lines_ja": [
-      "この街では、人は死んでも、もう一度やり直せる。"
-     ],
-     "lines_en": [
-      "In this city, you can die and get another try."
-     ]
-    },
-    {
-     "do": "title",
-     "text": "序章　雨裡的燈",
-     "sub": "巢蛋當舖",
-     "time": 1.5,
-     "color": "#35e0ff",
-     "x": -158.0,
-     "ja": "序章　雨の中の灯",
-     "en": "Prologue: The Lamp in the Rain",
-     "sub_ja": "巣卵質店",
-     "sub_en": "Nest Egg Pawnshop"
-    },
-    {
-     "do": "scene",
-     "id": "ch1_pawnshop_shop",
-     "pos": [
-      650,
-      256.5
-     ],
-     "zoom": 1.4,
-     "fade": 1.0,
-     "props": {
-      "shop_leaning_umbrella": {
-       "angle": -0.26
-      }
-     }
-    },
-    {
-     "do": "actor",
-     "id": "k",
-     "kind": "old_k",
-     "pos": [
-      200,
-      292
-     ],
-     "facing": 1,
-     "scale": 2.0,
-     "weapon": "",
-     "layer": 0,
-     "speaker": "old_k",
-     "loop": "wipe_hands"
-    },
-    {
-     "do": "actor",
-     "id": "rin",
-     "kind": "rin",
-     "pos": [
-      770,
-      292
-     ],
-     "facing": -1,
-     "scale": 2.0,
-     "weapon": "",
-     "layer": 2,
-     "speaker": "rin",
-     "pose": "idle"
-    },
-    {
-     "do": "sfx",
-     "id": "door_wood_close",
-     "volume": -10
-    },
-    {
-     "do": "gesture",
-     "id": "rin",
-     "name": "hair_sweep"
-    },
-    {
-     "do": "wait",
-     "time": 0.4
-    },
-    {
-     "do": "say",
-     "speaker": "old_k",
-     "text": "把門關上，鞋子擦一擦。巢蛋當舖不收雨水喔。",
-     "ja": "戸を閉めて、靴を拭きな。巣卵質店は雨水は預からんぞ。",
-     "en": "Shut the door and wipe your shoes. Nest Egg Pawnshop doesn't take rainwater."
-    },
-    {
-     "do": "face",
-     "id": "rin",
-     "dir": 1
-    },
-    {
-     "do": "say",
-     "speaker": "rin",
-     "text": "你那個門扣又鬆了。",
-     "ja": "あの掛け金、また緩んでる。",
-     "en": "Your door latch is loose again."
-    },
-    {
-     "do": "face",
-     "id": "rin",
-     "dir": -1
-    },
-    {
-     "do": "camera",
-     "pos": [
-      262,
-      258.9
-     ],
-     "zoom": 1.5,
-     "time": 2.9,
-     "wait": false
-    },
-    {
-     "do": "move",
-     "id": "rin",
-     "to": [
-      318,
-      292
-     ],
-     "time": 2.9,
-     "wait": true,
-     "pose": "walk",
-     "then": "idle"
-    },
-    {
-     "do": "wait",
-     "time": 0.3
-    },
-    {
-     "do": "prop_move",
-     "id": "rin_notebook",
-     "to": [
-      296.6,
-      215.04
-     ],
-     "time": 0
-    },
-    {
-     "do": "reach",
-     "id": "rin",
-     "hand": "back",
-     "to": [
-      60.0,
-      64.0
-     ],
-     "time": 0.35,
-     "wait": true,
-     "angle": 0.0,
-     "space": "prop",
-     "prop": "rin_notebook",
-     "grip": true
-    },
-    {
-     "do": "prop_hold",
-     "id": "rin_notebook",
-     "actor": "rin",
-     "hand": "back",
-     "point": [
-      60.0,
-      64.0
-     ],
-     "follow_rotation": false
-    },
-    {
-     "do": "prop_visible",
-     "id": "rin_notebook",
-     "visible": true
-    },
-    {
-     "do": "reach",
-     "id": "rin",
-     "hand": "back",
-     "to": [
-      300.0,
-      218.0
-     ],
-     "time": 0.35,
-     "wait": true,
-     "angle": 0.0,
-     "grip": true
-    },
-    {
-     "do": "prop",
-     "id": "rin_notebook",
-     "state": "open"
-    },
-    {
-     "do": "reach",
-     "id": "rin",
-     "hand": "front",
-     "to": [
-      298.2,
-      213.3
-     ],
-     "time": 0.24,
-     "wait": true,
-     "angle": 0.0
-    },
-    {
-     "do": "reach",
-     "id": "rin",
-     "hand": "front",
-     "to": [
-      296.5,
-      214.8
-     ],
-     "time": 0.24,
-     "wait": true,
-     "angle": 0.0
-    },
-    {
-     "do": "reach",
-     "id": "rin",
-     "hand": "front",
-     "release": true,
-     "time": 0.3,
-     "wait": false
-    },
-    {
-     "do": "pose",
-     "id": "k",
-     "pose": "idle",
-     "loop": ""
-    },
-    {
-     "do": "move",
-     "id": "k",
-     "to": [
-      236,
-      292
-     ],
-     "time": 0.6,
-     "wait": true,
-     "pose": "walk",
-     "then": "idle"
-    },
-    {
-     "do": "face",
-     "id": "k",
-     "dir": 1
-    },
-    {
-     "do": "pose",
-     "id": "k",
-     "pose": "idle",
-     "loop": "wipe_hands"
-    },
-    {
-     "do": "say",
-     "speaker": "old_k",
-     "text": "妳又在算晴岸那間房子的錢喔。那麼遠，電梯就要換兩次。",
-     "ja": "また晴岸のあの家の勘定か。遠いぞ、昇降機を二回も乗り換える。",
-     "en": "Adding up the money for that place on the Far Shore again? It's so far you have to change elevators twice."
-    },
-    {
-     "do": "scene",
-     "id": "rin_notebook_insert",
-     "fade": 0,
-     "props": {
-      "notebook_page": {
-       "state": "amount"
-      }
-     }
-    },
-    {
-     "do": "wait",
-     "time": 0.4
-    },
-    {
-     "do": "say",
-     "speaker": "rin",
-     "text": "要四十八萬，我已經存了兩萬七千四。",
-     "ja": "四十八万のうち、二万七千四百まで貯めた。",
-     "en": "It's four hundred and eighty thousand. I've saved twenty-seven four."
-    },
-    {
-     "do": "wait",
-     "time": 0.5
-    },
-    {
-     "do": "fade",
-     "to": 1.0,
-     "time": 0.0
-    },
-    {
-     "do": "scene",
-     "id": "ch1_pawnshop_shop",
-     "pos": [
-      262,
-      258.9
-     ],
-     "zoom": 1.5,
-     "fade": 0,
-     "props": {
-      "shop_leaning_umbrella": {
-       "angle": -0.26
-      }
-     }
-    },
-    {
-     "do": "actor",
-     "id": "k",
-     "kind": "old_k",
-     "pos": [
-      236,
-      292
-     ],
-     "facing": 1,
-     "scale": 2.0,
-     "weapon": "",
-     "layer": 0,
-     "speaker": "old_k",
-     "loop": "wipe_hands"
-    },
-    {
-     "do": "actor",
-     "id": "rin",
-     "kind": "rin",
-     "pos": [
-      318,
-      292
-     ],
-     "facing": -1,
-     "scale": 2.0,
-     "weapon": "",
-     "layer": 2,
-     "speaker": "rin",
-     "pose": "idle",
-     "hands_still": true
-    },
-    {
-     "do": "prop_move",
-     "id": "rin_notebook",
-     "to": [
-      291.6,
-      209.04
-     ],
-     "time": 0
-    },
-    {
-     "do": "reach",
-     "id": "rin",
-     "hand": "back",
-     "to": [
-      60.0,
-      64.0
-     ],
-     "time": 0,
-     "wait": true,
-     "angle": 0.0,
-     "space": "prop",
-     "prop": "rin_notebook",
-     "grip": true
-    },
-    {
-     "do": "prop_hold",
-     "id": "rin_notebook",
-     "actor": "rin",
-     "hand": "back",
-     "point": [
-      60.0,
-      64.0
-     ],
-     "follow_rotation": false
-    },
-    {
-     "do": "prop",
-     "id": "rin_notebook",
-     "state": "open"
-    },
-    {
-     "do": "prop_visible",
-     "id": "rin_notebook",
-     "visible": true
-    },
-    {
-     "do": "fade",
-     "to": 0.0,
-     "time": 0.2
-    },
-    {
-     "do": "say",
-     "speaker": "rin",
-     "text": "那裡下午有太陽，你衣服才會乾。",
-     "ja": "あそこなら午後に日が入る。洗濯物も乾くだろ。",
-     "en": "It gets sun in the afternoon there, so your clothes would actually dry.",
-     "mood": "relaxed"
-    },
-    {
-     "do": "say",
-     "speaker": "old_k",
-     "text": "我在這裡住得很好啊，衣服多晾幾天就乾了。",
-     "ja": "わしはここで十分だ。洗濯物は何日か余分に干しときゃ乾く。",
-     "en": "I'm fine right here. Hang the clothes a few more days and they dry.",
-     "mood": "relaxed"
-    },
-    {
-     "do": "say",
-     "speaker": "rin",
-     "text": "你有多久沒曬到太陽了？……那一成我會照樣給你，你不要把我的保單停掉。",
-     "ja": "最後に日に当たったの、いつだよ？　……一割はちゃんと渡すから、保険は切るなよ。",
-     "en": "When's the last time you saw the sun? ...You'll get your ten percent. Just don't let my policy lapse.",
-     "mood": "relaxed"
-    },
-    {
-     "do": "reach",
-     "id": "k",
-     "hand": "front",
-     "to": [
-      244.2,
-      202.6
-     ],
-     "time": 0.35,
-     "wait": false,
-     "angle": 0.0
-    },
-    {
-     "do": "reach",
-     "id": "k",
-     "hand": "back",
-     "to": [
-      240.1,
-      204.4
-     ],
-     "time": 0.35,
-     "wait": true,
-     "angle": 0.0
-    },
-    {
-     "do": "wait",
-     "time": 0.9
-    },
-    {
-     "do": "reach",
-     "id": "k",
-     "hand": "front",
-     "release": true,
-     "time": 0.3,
-     "wait": false
-    },
-    {
-     "do": "reach",
-     "id": "k",
-     "hand": "back",
-     "release": true,
-     "time": 0.3,
-     "wait": true
-    },
-    {
-     "do": "say",
-     "speaker": "old_k",
-     "text": "後面剛收了一批靶，妳去試試看，試完再來吃飯。",
-     "ja": "裏に的をひと山仕入れた。試してきてくれ。終わったら飯だ。",
-     "en": "I just took in a batch of targets out back. Go try them out, then come eat.",
-     "mood": "relaxed"
-    },
-    {
-     "do": "reach",
-     "id": "rin",
-     "hand": "front",
-     "release": true,
-     "time": 0.25,
-     "wait": true
-    },
-    {
-     "do": "prop",
-     "id": "rin_notebook",
-     "state": "default"
-    },
-    {
-     "do": "reach",
-     "id": "rin",
-     "hand": "back",
-     "to": [
-      305.0,
-      224.0
-     ],
-     "time": 0.35,
-     "wait": true,
-     "angle": 0.0,
-     "grip": true
-    },
-    {
-     "do": "prop_release",
-     "id": "rin_notebook"
-    },
-    {
-     "do": "prop_visible",
-     "id": "rin_notebook",
-     "visible": false
-    },
-    {
-     "do": "reach",
-     "id": "rin",
-     "hand": "back",
-     "release": true,
-     "time": 0.35,
-     "wait": true
-    },
-    {
-     "do": "fade",
-     "to": 1.0,
-     "time": 0.6
-    }
-   ],
-   "title": "序章　雨裡的燈",
-   "gallery_order": 0,
-   "title_ja": "序章　雨の中の灯",
-   "title_en": "Prologue: The Lamp in the Rain"
-  },
   "ch1_p01_announce": {
    "mode": "radio",
    "lines": [
@@ -10428,6 +9981,12 @@
        {
         "flag": "ch1_prologue_service_heard",
         "equals": true
+       },
+       {
+        "not": {
+         "flag": "ch1_opening_done",
+         "equals": true
+        }
        },
        {
         "not": {
@@ -10942,6 +10501,23 @@
     }
    ]
   },
+  "ch1_o_blocked": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "rin",
+     "text": "路口整個封死了，菜車開不進來。先回去跟老K說。",
+     "ja": "交差点が完全にふさがれてる。野菜の車、入ってこられないよ。いったん戻って老Kに言おう。",
+     "en": "The junction's sealed off. The vegetable cart can't get in. I'll go tell Old K."
+    }
+   ],
+   "when": {
+    "not": {
+     "flag": "ch1_heard_brief",
+     "equals": true
+    }
+   }
+  },
   "ch1_o_blade": {
    "mode": "bubbles",
    "lines": [
@@ -10998,6 +10574,42 @@
      "text": "電話亭要走進去按才算數，路過的不算，妳每次都忘記。",
      "ja": "電話ボックスは、中に入って押さんと登録されん。通っただけじゃだめだぞ。お前は毎回忘れる。",
      "en": "You have to step inside the phone booth and press it. Walking past doesn't count. You forget every time."
+    }
+   ]
+  },
+  "ch1_o_call": {
+   "mode": "dialogue",
+   "map_interaction": true,
+   "lines": [
+    {
+     "speaker": "rin",
+     "text": "收帳的把路口封起來了，菜車開不進來。",
+     "ja": "取り立て屋が交差点をふさいでる。野菜の車、入ってこられないよ。",
+     "en": "The collectors closed off the junction. The vegetable cart can't get in."
+    },
+    {
+     "speaker": "old_k",
+     "text": "沒關係啦，冰箱裡還有菜。",
+     "ja": "いいよいいよ、冷蔵庫にまだ野菜があるから。",
+     "en": "That's all right. There are still vegetables in the fridge."
+    },
+    {
+     "speaker": "egret",
+     "text": "小鬼，我在妳家屋頂。有個工作給妳做，吃飽之後再上來。",
+     "ja": "お嬢、あんたんちの屋上にいるよ。あんたに仕事がある。食い終わったら上がっといで。",
+     "en": "Kid, I'm on your roof. I've got a job for you. Eat first, then come up."
+    },
+    {
+     "speaker": "rin",
+     "text": "妳就不能走一次正門？",
+     "ja": "一回くらい玄関から入れないの？",
+     "en": "Would it kill you to use the front door?"
+    },
+    {
+     "speaker": "old_k",
+     "text": "妳叫她也下來一起吃啦，我飯煮太多了喔。",
+     "ja": "あいつも下りてきて食うように言え。炊きすぎたんだ。",
+     "en": "Tell her to come down and eat with us. I made too much."
     }
    ]
   },
@@ -11073,7 +10685,7 @@
   "ch1_o_counter": {
    "mode": "animated",
    "pose_policy": "supported",
-   "budget": 60.0,
+   "budget": 40.0,
    "steps": [
     {
      "do": "scene",
@@ -11522,7 +11134,7 @@
   "ch1_o_return": {
    "mode": "animated",
    "pose_policy": "supported",
-   "budget": 60.0,
+   "budget": 40.0,
    "steps": [
     {
      "do": "scene",
@@ -11679,7 +11291,7 @@
   "ch1_o_pawn": {
    "mode": "animated",
    "pose_policy": "supported",
-   "budget": 60.0,
+   "budget": 40.0,
    "steps": [
     {
      "do": "scene",
@@ -11872,7 +11484,7 @@
   "ch1_o_keep": {
    "mode": "animated",
    "pose_policy": "supported",
-   "budget": 60.0,
+   "budget": 40.0,
    "steps": [
     {
      "do": "scene",
@@ -12037,7 +11649,7 @@
   "ch1_o_battery": {
    "mode": "animated",
    "pose_policy": "supported",
-   "budget": 60.0,
+   "budget": 40.0,
    "steps": [
     {
      "do": "scene",

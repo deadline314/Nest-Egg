@@ -979,6 +979,10 @@ func _link_actions() -> void:
 		var next := buttons[i] as Control
 		prev.focus_neighbor_bottom = prev.get_path_to(next)
 		next.focus_neighbor_top = next.get_path_to(prev)
+	# 清單只有一兩列時，右下角的按鈕離得太遠，引擎自己找不到；往右一律到第一顆。
+	for row in _list.get_children():
+		if not buttons.is_empty() and row.has_meta(&"quest_id"):
+			(row as Control).focus_neighbor_right = row.get_path_to(buttons[0])
 
 
 func _focus_details() -> void:

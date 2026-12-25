@@ -355,7 +355,9 @@ func _build_entry() -> void:
 
 	_spawn_atmosphere()
 	_foreground = ForegroundLayer.new()
-	_foreground.ground_y = _layout.ground_y
+	# 上下落差大的關卡，各欄地面的中位數會落在半空中，前景欄杆就橫在下層的路前面；地圖可以寫 foreground_row 指定最低那層地面的列。
+	var foreground_row: Variant = data.load_layout_value("foreground_row")
+	_foreground.ground_y = float(foreground_row) * _layout.tile_size if foreground_row is float or foreground_row is int else _layout.ground_y
 	add_child(_foreground)
 
 	if _slice_entry:
@@ -1063,7 +1065,7 @@ func _spawn_props() -> void:
 				_prop_grounding.add_prop(prop, rect, bool(placed["flip"]))
 		# 依劇情旗標換樣子的擺設（NE-240）：地圖的道具項目寫 "react": "<反應 id>"。
 		if entry.has("react"):
-			PropReaction.attach(node, str(entry["react"]), prop.size, bool(placed["flip"]))
+			PropReaction.attach(node, str(entry["react"]), prop.size, bool(placed["flip"]), data.scenery_reacts)
 	_prop_rects = taken.duplicate()
 	await _spawn_midground(dirs, entries, taken)
 

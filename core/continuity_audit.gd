@@ -98,6 +98,10 @@ static func flag_table(scenes: Dictionary, death_tables: Dictionary, text_files:
 		if path == RecorderLoop.PATH:
 			for flag in RecorderLoop.flags():
 				_add(table, flag, "writes", "%s 的錄音機" % path)
+		if path == Unlocks.PATH:
+			for id in Unlocks.rows():
+				if Unlocks.weapon_of(id) != null:
+					_add(table, String(Unlocks.flag_of(id)), "writes", "%s：拿起那把武器" % path)
 		if path == "res://game/level/opening_errand.gd":
 			for flag in OpeningErrand.flags():
 				_add(table, flag, "writes", "%s 的湯票" % path)

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SteamValveData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/steam_valve_data.gd" id="1_valve"]
+
+[resource]
+script = ExtResource("1_valve")
+id = &"steam_leak"
+display_name = "破掉的蒸汽管"
+hint = "{dash} 滑過蒸汽"
+localized_hints = Dictionary[String, String]({"en": "{dash} Slide through the steam", "ja": "{dash} 蒸気を滑り抜ける"})
+texture = "res://art/environment/scene_props/harbor_street/harbor_street__steam_manhole.png"
+size = Vector2(29.9, 27)
+screen_offset = 6.0
+screen_width = 22.0
+screen_height = 96.0
+leak_damage = 1

@@ -4,7 +4,7 @@ extends Node
 ## seed 是明示的已看過故事 fixture，不代表正式新遊戲路線驗收。
 
 const FIRST := "res://data/levels/ch1_pawnshop.tres"
-const OPENING := &"ch1_p01_door"
+const OPENING := &"ch1_b_street_in"
 var _out := ""
 var _mode := "capture"
 var _failed := false

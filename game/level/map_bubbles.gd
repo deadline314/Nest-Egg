@@ -95,12 +95,17 @@ func show_lines(scene_id: StringName, lines: Array[Dictionary], request := 0) ->
 	# 有凜參與的、敵人說的（是當下要應付的事，NE-583）、她正在偷聽的人說的，是對她說的話；其餘是路人自己的閒聊（優先順序較低、樣子更小更淡）。
 	var addressed := lines.any(_matters_to_rin)
 	var voice: int = TextTraffic.Voice.ADDRESSED if addressed else TextTraffic.Voice.AMBIENT
+	# 對她說的話排到還在等的路人閒聊前面：戰鬥中閒聊會一直等到打完，不能把後面的話一起擋住。
+	var at := _queue.size()
+	if addressed:
+		while at > 0 and int(_queue[at - 1]["voice"]) == TextTraffic.Voice.AMBIENT:
+			at -= 1
 	for i in lines.size():
 		var target := _anchor_of(str(lines[i].get("speaker", "")))
 		# Optional pure presence interface; Callable binds weakly to its original
 		# source. Plain anchors and already-freed last positions keep legacy reading.
 		var presence := Callable(target, &"is_present") if target != null and target.has_method(&"is_present") else Callable()
-		_queue.append({"id": scene_id, "line": lines[i], "last": i == lines.size() - 1, "batch": _batch_serial, "request": request, "presence": presence, "voice": voice})
+		_queue.insert(at + i, {"id": scene_id, "line": lines[i], "last": i == lines.size() - 1, "batch": _batch_serial, "request": request, "presence": presence, "voice": voice})
 	set_process(true)
 
 

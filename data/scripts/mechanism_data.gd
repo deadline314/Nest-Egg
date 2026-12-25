@@ -41,6 +41,8 @@ enum Kind {
 @export_range(0.5, 5.0, 0.1) var reveal_seconds := 2.4
 ## 斷電即開的電磁鎖門（只對 GATE，NE-563）：所在位置有電時鎖著，斷電就打開；不看 channel、不存進世界狀態，一律跟著電力走。
 @export var power_lock := false
+## 跟著劇情打開的閘門（只對 GATE，NE-637）：進關卡時這個旗標已經成立就是開的，不用開關，也不存進世界狀態。
+@export var open_flag: StringName = &""
 ## 大小（格）：閘門是寬×高，升降梯是寬×1。
 @export var size_tiles := Vector2i(1, 4)
 ## 競技場閘門（只對 GATE）：平常打開，所屬 channel 的鎖場遭遇開始時放下、結束時升起；不存進世界狀態（重生時一定是打開的，不會把人關在裡面）。
@@ -126,7 +128,7 @@ func validate() -> PackedStringArray:
 		problems.append("機關缺少 id")
 	match kind:
 		Kind.GATE, Kind.SWITCH:
-			if channel == &"" and not is_latch_door() and not power_lock:
+			if channel == &"" and not is_latch_door() and not power_lock and open_flag == &"":
 				problems.append("%s 是閘門或開關，必須指定 channel" % id)
 			if power_lock and (kind != Kind.GATE or arena_gate or is_latch_door() or channel != &""):
 				problems.append("%s 是電磁鎖門，只能是一般閘門、不接 channel（開關跟著電力走）" % id)

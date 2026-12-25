@@ -78,7 +78,7 @@ SHOT_LEAVING = standing_shot(SHOP_FLOOR, 602, 1.36)  # 櫃台右端到前門
 SHOT_STAND = standing_shot(SHOP_FLOOR, 640, 1.55)  # 老K和傘桶
 SHOT_BASEMENT = standing_shot(SHOP_FLOOR, -60, 1.4)  # 鐵門和店裡
 SHOT_LAST = standing_shot(SHOP_FLOOR, -84, 1.55)  # 凜的臉與門縫
-K_COUNTER_X, K_PEEK_X = 200, 236  # 櫃台後面
+K_COUNTER_X = 200  # 櫃台後面
 RIN_COUNTER_X = 318               # 櫃台右端前面
 K_SEES_OFF_X = 398                # 櫃台和工作桌之間
 K_STAND_X = 622                   # 傘桶左邊
@@ -344,49 +344,6 @@ def opening_battery(say, wait, fade):
         turn(0, 0), turn(1.5, 1.5),
         {"do": "sfx", "id": "latch_bolt", "volume": -16},
         say("old_k", "保單不會停啦。妳站起來滑一下，我看有沒有亮。"),
-        fade(1.0, 0.6),
-    ]
-
-
-def prologue_shop(say, wait, fade):
-    """PRO-1 雨裡的燈：凜進門甩雨、回頭看門扣；走到櫃台前掏本子寫數字；老K在櫃台後擦手、探頭看本子；「保單」那句之後他擦手的動作停住。"""
-    return [
-        _stage(1.0, {"shop_leaning_umbrella": {"angle": SHOP_UMBRELLA_LEAN}}, SHOT_DOOR),
-        _actor("k", "old_k", K_COUNTER_X, 1, 0, speaker="old_k", loop="wipe_hands"),
-        _actor("rin", "rin", 770, -1, 2, speaker="rin", pose="idle"),
-        {"do": "sfx", "id": "door_wood_close", "volume": -10},
-        {"do": "gesture", "id": "rin", "name": "hair_sweep"},  # 進門甩雨
-        wait(0.4),
-        say("old_k", "把門關上，鞋子擦一擦。巢蛋當舖不收雨水喔。"),
-        {"do": "face", "id": "rin", "dir": 1},  # 回頭看門
-        say("rin", "你那個門扣又鬆了。"),
-        {"do": "face", "id": "rin", "dir": -1},
-        _cam(SHOT_COUNTER, 2.9),
-        _move("rin", RIN_COUNTER_X, 2.9),
-        wait(0.3),
-        *take_out_notebook(RIN_COUNTER_X),
-        *write_in_notebook(RIN_COUNTER_X),
-        {"do": "pose", "id": "k", "pose": "idle", "loop": ""},
-        _move("k", K_PEEK_X, 0.6),  # 櫃台後探頭看本子
-        {"do": "face", "id": "k", "dir": 1},
-        {"do": "pose", "id": "k", "pose": "idle", "loop": "wipe_hands"},
-        say("old_k", "妳又在算晴岸那間房子的錢喔。那麼遠，電梯就要換兩次。"),
-        *_tell_savings(say, wait, fade, [
-            _stage(0, {"shop_leaning_umbrella": {"angle": SHOP_UMBRELLA_LEAN}}, SHOT_COUNTER),
-            _actor("k", "old_k", K_PEEK_X, 1, 0, speaker="old_k", loop="wipe_hands"),
-            _actor("rin", "rin", RIN_COUNTER_X, -1, 2, speaker="rin", pose="idle", hands_still=True),
-            *_holding_notebook(_by_rin(RIN_COUNTER_X, NOTEBOOK_AT_CHEST)),
-        ]),
-        say("old_k", "我在這裡住得很好啊，衣服多晾幾天就乾了。"),
-        say("rin", "你有多久沒曬到太陽了？……那一成我會照樣給你，你不要把我的保單停掉。"),
-        # 擦手停住：全作第一個伏筆。兩手停在櫃台上方擦到一半的位置約 0.9 秒，不加特寫與音效，再接著擦。
-        dict(_reach("k", (K_PEEK_X + 8.2, SHOP_FLOOR - 89.4), time=0.35), wait=False),
-        _reach("k", (K_PEEK_X + 4.1, SHOP_FLOOR - 87.6), hand="back", time=0.35),
-        wait(0.9),
-        dict(_release("k", time=0.3), wait=False),
-        _release("k", hand="back", time=0.3),
-        say("old_k", "後面剛收了一批靶，妳去試試看，試完再來吃飯。"),
-        *put_away_notebook(RIN_COUNTER_X),
         fade(1.0, 0.6),
     ]
 

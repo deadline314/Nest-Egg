@@ -21,6 +21,8 @@ const LAMP_READY := Color(0.35, 0.95, 1.0)
 const LAMP_COOLING := Color(0.75, 0.18, 0.16)
 const HURTBOX_PADDING := 2.0
 const PROMPT_OFFSET := Vector2(0, -46)
+## 破掉的管子把人推回去的力道。
+const LEAK_PUSH := 260.0
 
 var data: SteamValveData
 var cell := Vector2i.ZERO
@@ -89,6 +91,27 @@ func _ready() -> void:
 		_prompt.offset = PROMPT_OFFSET
 		add_child(_prompt)
 	set_process(false)
+	if data.leak_damage > 0:
+		_start_leaking()
+
+
+## 破掉的管子：從頭噴到尾。看不見的時候不噴粒子，燙人的範圍一直在。
+func _start_leaking() -> void:
+	state = State.VENTING
+	_left = INF
+	_screen.set_blocking(true)
+	var scald := ContactHitbox.new()
+	add_child(scald)
+	scald.setup(Combat.Team.ENEMY, data.leak_damage, &"steam_leak", Vector2(data.screen_width, data.screen_height), Vector2(screen_x(), -data.screen_height * 0.5))
+	scald.knockback_force = LEAK_PUSH
+	scald.bypass_guard = true
+	scald.environmental = true
+	var on_screen := VisibleOnScreenNotifier2D.new()
+	on_screen.rect = Rect2(screen_x() - data.screen_width, -data.screen_height * 1.1, data.screen_width * 2.0, data.screen_height * 1.2)
+	on_screen.screen_entered.connect(set_process.bind(true))
+	on_screen.screen_exited.connect(set_process.bind(false))
+	add_child(on_screen)
+	Ambience.prop_loops.add(self, &"steam")
 
 
 ## 蒸汽牆中心離閥門的橫向距離（已套用鏡像）。
@@ -215,7 +238,9 @@ class _Screen:
 		var color := Color(0.8, 0.84, 0.92, SteamValve.SCREEN_ALPHA * alpha * (1.0 + breathe))
 		var soft := LightKit.soft_texture()
 		# 底部最濃、往上散開：兩層柔邊疊成一道柱子，不是一塊方形。
-		draw_texture_rect(soft, Rect2(-size.x * 0.9, -size.y * 0.55, size.x * 1.8, size.y * 0.7), false, color)
+		# 柔邊低於地面的那一截不畫，不然蒸汽會蓋到街道的側面。
+		var whole := soft.get_size()
+		draw_texture_rect_region(soft, Rect2(-size.x * 0.9, -size.y * 0.55, size.x * 1.8, size.y * 0.55), Rect2(0.0, 0.0, whole.x, whole.y * 0.55 / 0.7), color)
 		draw_texture_rect(soft, Rect2(-size.x * 0.7, -size.y * 1.05, size.x * 1.4, size.y * 0.8), false, Color(color, color.a * 0.7))
 
 

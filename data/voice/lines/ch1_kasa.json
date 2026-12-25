@@ -546,16 +546,6 @@
   "ch1_t_booth_recording": [
    ["ch1_t_booth_recording_01","歡迎使用天穹備份服務。","ようこそ、天穹バックアップサービスへ。","Welcome to Skydome Backup Service.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"slow","contour":"statement","note":"天穹的客服錄音，平板、客氣"}]
   ],
-  "ch1_p01_door": [
-   ["ch1_p01_door_01","把門關上，鞋子擦一擦。巢蛋當舖不收雨水喔。","戸を閉めて、靴を拭きな。巣卵質店は雨水は預からんぞ。","Shut the door and wipe your shoes. Nest Egg Pawnshop doesn't take rainwater.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"擦著手隨口叮嚀，熟人的碎念"}],
-   ["ch1_p01_door_02","你那個門扣又鬆了。","あの掛け金、また緩んでる。","Your door latch is loose again.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"邊甩雨邊回，沒當一回事"}],
-   ["ch1_p01_door_03","妳又在算晴岸那間房子的錢喔。那麼遠，電梯就要換兩次。","また晴岸のあの家の勘定か。遠いぞ、昇降機を二回も乗り換える。","Adding up the money for that place on the Far Shore again? It's so far you have to change elevators twice.",{"emotion":"tease","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"探頭看她的本子，半調侃"}],
-   ["ch1_p01_door_04","要四十八萬，我已經存了兩萬七千四。","四十八万のうち、二万七千四百まで貯めた。","It's four hundred and eighty thousand. I've saved twenty-seven four.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement","note":"數字唸得很認真"}],
-   ["ch1_p01_door_05","那裡下午有太陽，你衣服才會乾。","あそこなら午後に日が入る。洗濯物も乾くだろ。","It gets sun in the afternoon there, so your clothes would actually dry.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement","note":"說到搬過去時抬頭看他"}],
-   ["ch1_p01_door_06","我在這裡住得很好啊，衣服多晾幾天就乾了。","わしはここで十分だ。洗濯物は何日か余分に干しときゃ乾く。","I'm fine right here. Hang the clothes a few more days and they dry.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"打哈哈岔開"}],
-   ["ch1_p01_door_07","你有多久沒曬到太陽了？……那一成我會照樣給你，你不要把我的保單停掉。","最後に日に当たったの、いつだよ？　……一割はちゃんと渡すから、保険は切るなよ。","When's the last time you saw the sun? ...You'll get your ten percent. Just don't let my policy lapse.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"fast","contour":"statement","note":"前半是真的在問；他沒答，後半才轉去講保單"}],
-   ["ch1_p01_door_08","後面剛收了一批靶，妳去試試看，試完再來吃飯。","裏に的をひと山仕入れた。試してきてくれ。終わったら飯だ。","I just took in a batch of targets out back. Go try them out, then come eat.",{"emotion":"warm","intensity":1,"volume":"soft","pace":"slow","contour":"statement","note":"停了一下才開口，比平常輕"}]
-  ],
   "ch1_p01_announce": [
    ["ch1_p01_announce_01","沉港市復原服務提醒您，出門前請確認自己的登記與接應地點。","沈港市復元サービスからのお知らせです。外出前に、登録内容とお迎えの場所をご確認ください。","Sinkport Restoration Service reminds you to confirm your registration and pickup point before going out.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"slow","contour":"statement","note":"公共廣播，溫柔、平板、沒有情緒"}]
   ],
@@ -733,6 +723,9 @@
   "ch1_o_yard": [
    ["ch1_o_yard_01","後面剛收了一批靶，妳有空再幫我試一下。","裏に的をまとめて仕入れた。暇なときに試してくれ。","I just got a batch of targets out back. Try them for me when you have time.",{"emotion":"neutral","intensity":2,"volume":"shout","pace":"normal","contour":"statement"}]
   ],
+  "ch1_o_blocked": [
+   ["ch1_o_blocked_01","路口整個封死了，菜車開不進來。先回去跟老K說。","交差点が完全にふさがれてる。野菜の車、入ってこられないよ。いったん戻って老Kに言おう。","The junction's sealed off. The vegetable cart can't get in. I'll go tell Old K.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
   "ch1_o_blade": [
    ["ch1_o_blade_01","欸，那把刀我還在分期！","おい、その刀まだローンが残ってんだぞ！","Hey, I'm still paying off that blade!",{"emotion":"tense","intensity":2,"volume":"shout","pace":"fast","contour":"exclaim"}]
   ],
@@ -745,6 +738,13 @@
    ["ch1_o_battery_lit_03","那你晚上要用怎麼辦？","じゃあ、夜に使うときはどうするの？","So what do you do when you need it at night?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
    ["ch1_o_battery_lit_04","晚上我都在睡覺啊。菜車到現在還沒來，妳去街上幫我看一下。","夜は寝とるからな。野菜の車がまだ来ん。通りを見てきてくれ。","I sleep at night. The vegetable truck still hasn't come. Go have a look on the street for me.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch1_o_battery_lit_05","電話亭要走進去按才算數，路過的不算，妳每次都忘記。","電話ボックスは、中に入って押さんと登録されん。通っただけじゃだめだぞ。お前は毎回忘れる。","You have to step inside the phone booth and press it. Walking past doesn't count. You forget every time.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch1_o_call": [
+   ["ch1_o_call_01","收帳的把路口封起來了，菜車開不進來。","取り立て屋が交差点をふさいでる。野菜の車、入ってこられないよ。","The collectors closed off the junction. The vegetable cart can't get in.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_o_call_02","沒關係啦，冰箱裡還有菜。","いいよいいよ、冷蔵庫にまだ野菜があるから。","That's all right. There are still vegetables in the fridge.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_o_call_03","小鬼，我在妳家屋頂。有個工作給妳做，吃飽之後再上來。","お嬢、あんたんちの屋上にいるよ。あんたに仕事がある。食い終わったら上がっといで。","Kid, I'm on your roof. I've got a job for you. Eat first, then come up.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_o_call_04","妳就不能走一次正門？","一回くらい玄関から入れないの？","Would it kill you to use the front door?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch1_o_call_05","妳叫她也下來一起吃啦，我飯煮太多了喔。","あいつも下りてきて食うように言え。炊きすぎたんだ。","Tell her to come down and eat with us. I made too much.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch1_t_tk_flyer_return": [
    ["ch1_t_tk_flyer_return_01","送件的摔到水裡，傳單都泡爛了，只剩這張。","配達の人が水に落ちて、ビラは全部だめになった。残ったのはこれだけ。","The courier fell in the water and the flyers got ruined. This is all that's left.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],

@@ -1,7 +1,7 @@
 extends RefCounted
 ## NE-279：走真實 UI 輸入／回看播放器，驗證返回、暫停與唯讀進度。
 
-const OPENING := &"ch1_p01_door"
+const OPENING := &"ch1_b_street_in"
 
 
 static func run(s: TestSuite) -> void:

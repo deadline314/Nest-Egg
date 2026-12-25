@@ -1,6 +1,8 @@
 """Localized action labels and lock reasons for the formal chapter portals."""
 
 PROMPTS = {
+    "後門": ("Back door", "裏口"),
+    "去試新收的靶": ("Try out the new targets", "引き取った的を試しに行く"),
     '看洪水那一夜': ("See the night of the flood", "洪水の夜を見る"),
     '回當舖後巷': ("Go back to the alley behind the pawnshop", "質屋の裏路地に戻る"),
     '下地下室樓梯': ("Go down the basement stairs", "地下室の階段を下りる"),
@@ -107,6 +109,10 @@ PROMPTS = {
 }
 
 LOCKS = {
+    "後巷淹水了，走不過去。": ("The back alley is flooded. You can't get through.", "裏路地が水浸しで、通れない。"),
+    "先看看箱子裡還剩什麼。": ("See what's left in the box first.", "先に、箱に何が残っているか見る。"),
+    "老K還在等你。": ("Old K is still waiting for you.", "老Kがまだ待っている。"),
+    "先去屋頂找鷺。": ("Go see Egret on the roof first.", "先に、屋上の鷺に会いに行く。"),
     '先看錨椅旁邊的登記。': ("Look at the registration beside the anchor chair first.", "先に、錨の椅子の横にある登録を見る。"),
     '先回答牆邊的聲音鎖。': ("Answer the voice lock by the wall first.", "先に、壁の音声ロックに答える。"),
     "還不能走，店裡還有地方沒照到。": ("You can't go yet. There are still dark spots in the shop.", "まだ行けない。店の中に、照らしていない所がある。"),

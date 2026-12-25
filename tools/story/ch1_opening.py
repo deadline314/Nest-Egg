@@ -16,7 +16,25 @@ SPEAKERS = {
 PAWN_CREDITS = 20
 BATTERY = "ch1_o_battery"
 # opening_errand.gd 與街道、倉庫的機關寫入；ability_dash、ability_block 由功能開放表（data/unlocks.json）宣告。
-FLAGS = ("ch1_ticket_returning", "ch1_ticket_pawned", "ch1_ticket_kept", "ch1_ticket_returned", "ch1_opening_done")
+FLAGS = ("ch1_ticket_returning", "ch1_ticket_pawned", "ch1_ticket_kept", "ch1_ticket_returned", "ch1_opening_done",
+         "ch1_ticket_found", "ch1_street_checked")
+# 換好電池，或從舊進度走進來的人，都可以出門與去後院。
+DERIVED = {"ch1_shop_open": {"any": [{"flag": name, "equals": True} for name in
+                                     ("ch1_opening_done", "ch1_prologue_done", "ch1_prologue_skipped", "ch1_dinner_done")]}}
+
+
+def _after(*flags) -> dict:
+    return {"all": [{"flag": name, "equals": True} for name in flags]}
+
+
+# 換了順序之後，這些場景要等前面的事發生過才播。
+WHEN = {
+    "ch1_o_blocked": {"not": {"flag": "ch1_heard_brief", "equals": True}},
+    "ch1_b_dinner": _after("ch1_prologue_exit"),
+    "ch1_g06_lamp": _after("ch1_heard_brief"),
+    "ch1_g06_tip_slide": _after("ch1_heard_brief"),
+    "ch1_g06_tip_blade": _after("ch1_heard_brief", "weapon_blade_taken"),
+}
 
 BUBBLES = {
     "ch1_o_gap": (("rin", "他就是在這裡滑下去的。牆邊都是水，要跳遠一點。"),),
@@ -24,6 +42,7 @@ BUBBLES = {
     "ch1_o_ticket": (("rin", "整箱都泡爛了，就這張有包塑膠袋。"),),
     # 後院練習場的入口，路過才說，不用去也走得完（NE-637）。
     "ch1_o_yard": (("old_k", "後面剛收了一批靶，妳有空再幫我試一下。"),),
+    "ch1_o_blocked": (("rin", "路口整個封死了，菜車開不進來。先回去跟老K說。"),),
     "ch1_o_blade": (("blade_collector", "欸，那把刀我還在分期！"),),
     "ch1_t_courier": (("courier", "妳有沒有看到我的箱子？我知道我要送東西，送去哪裡我忘了。"),),
 }
@@ -34,6 +53,13 @@ TALKS = {
         ("rin", "那你晚上要用怎麼辦？"),
         ("old_k", "晚上我都在睡覺啊。菜車到現在還沒來，妳去街上幫我看一下。"),
         ("old_k", "電話亭要走進去按才算數，路過的不算，妳每次都忘記。")),
+    # 後三句是鷺原本在後院打來的那通電話（prologue_source 的 ch1_p06_call），一字不改。
+    "ch1_o_call": (
+        ("rin", "收帳的把路口封起來了，菜車開不進來。"),
+        ("old_k", "沒關係啦，冰箱裡還有菜。"),
+        ("egret", "小鬼，我在妳家屋頂。有個工作給妳做，吃飽之後再上來。"),
+        ("rin", "妳就不能走一次正門？"),
+        ("old_k", "妳叫她也下來一起吃啦，我飯煮太多了喔。")),
     "ch1_o_guard_note": (("note", "護板用完掛回來，下一班還要戴。"),),
     "ch1_t_tk_flyer_return": (
         ("rin", "送件的摔到水裡，傳單都泡爛了，只剩這張。"),
@@ -82,7 +108,7 @@ def scenes() -> dict[str, dict]:
 
 
 def _staged(steps) -> dict:
-    return {"mode": "animated", "pose_policy": "supported", "budget": 60.0, "steps": list(steps)}
+    return {"mode": "animated", "pose_policy": "supported", "budget": 40.0, "steps": list(steps)}
 
 
 def _say(speaker, text) -> dict:
@@ -91,3 +117,17 @@ def _say(speaker, text) -> dict:
 
 def _lines(pairs) -> list[dict]:
     return [{"speaker": who, "text": text} for who, text in pairs]
+
+
+def quests() -> list[dict]:
+    """第一章最前面的兩個任務：巷底的箱子、菜車還沒來；接著是原本的「鷺在屋頂等」。"""
+    def step(title, flag, level, x, y):
+        return {"title": title, "complete_flag": flag, "location": {"level": f"res://data/levels/{level}.tres", "cell": [x, y]}}
+    return [{"id": "ch1_opening_box", "kind": "main", "title": "巷底的箱子", "background": "送件的人從屋頂摔下去，箱子掉在巷子裡。", "reward": "",
+             "complete_flag": "ch1_shop_open",
+             "steps": [step("去巷底看箱子裡還剩什麼", "ch1_ticket_found", "ch1_opening_roof", 128, 41),
+                       step("回當舖找老K", "ch1_shop_open", "ch1_pawnshop", 43, 19)]},
+            {"id": "ch1_opening_cart", "kind": "main", "title": "菜車還沒來", "background": "老K在等菜車，請你上街看一下。", "reward": "",
+             "visible_flags": ["ch1_opening_done"], "complete_flag": "ch1_prologue_exit",
+             "steps": [step("上街看菜車為什麼沒來", "ch1_street_checked", "ch1_street", 77, 31),
+                       step("回店裡跟老K說", "ch1_prologue_exit", "ch1_pawnshop", 43, 19)]}]

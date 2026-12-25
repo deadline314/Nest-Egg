@@ -1,12 +1,13 @@
 extends Node
-## 序章真輸入探針（ST-16）：從真正的 Main 新遊戲入口開始，用移動、跳躍、射擊、近戰、格擋、衝刺與互動鍵玩完序章，
-## 走出店門進當舖，沿途截圖並檢查每一項練習是否靠真的動作完成。瞄準用手把右搖桿的輸入（AimInput 的手把路徑）。
+## 店後練習場的真輸入探針（ST-16；NE-637 起新遊戲改從屋頂開始，這裡把起點換成練習場、滑步與格擋都已經拿到）：從 Main 的新遊戲入口開始，用移動、跳躍、射擊、近戰、格擋、衝刺與互動鍵玩完序章，
+## 走出門進當舖，沿途截圖並檢查每一項練習是否靠真的動作完成。瞄準用手把右搖桿的輸入（AimInput 的手把路徑）。
 ## 用法：godot --path . res://tools/prologue_play_probe.tscn -- --out=<絕對路徑資料夾>
 ##   [--save-dir=<絕對路徑>]：存檔寫到這個資料夾（不碰玩家的存檔），供 prologue_resume_probe 在另一個程序繼續。
 ##   [--stop-after=<旗標>]：練到這個旗標就像玩家一樣從 Main 正常退出（會存檔）。
 ##   [--gamepad]：先送一個真的手把按鍵事件，提示改顯示手把按鍵（截圖檔名加 -pad）。
 
 const LIMIT := 1800
+const YARD := "res://data/levels/ch1_prologue.tres"
 
 var _out := ""
 var _main: Node
@@ -33,7 +34,19 @@ func _ready() -> void:
 		return
 	if not _out.is_empty():
 		DirAccess.make_dir_recursive_absolute(_out)
+	CampaignEdition.current().first_level = _first_level()
+	for id in _granted():
+		GameState.flag_defaults[String(Unlocks.flag_of(id))] = true
 	_run.call_deferred()
+
+
+## 一開始就有的動作（開放表的 id）。
+func _granted() -> Array[StringName]:
+	return [&"dash", &"melee", &"block"]
+
+
+func _first_level() -> String:
+	return YARD
 
 
 func _check(ok: bool, what: String) -> void:
@@ -60,7 +73,7 @@ func _shot(name: String) -> void:
 
 func _level() -> Level:
 	var screen: Variant = _main.get("_screen")
-	return screen as Level if screen is Level else null
+	return screen as Level if is_instance_valid(screen) and screen is Level else null
 
 
 func _player() -> Player:
@@ -189,16 +202,14 @@ func _run() -> void:
 			started = _main.get("_active_run")
 		await _frames(30)
 	var level := _level()
-	_check(level != null and level.data.resource_path == "res://data/levels/ch1_prologue.tres", "a new game from Main enters the prologue")
+	_check(level != null and level.data.resource_path == YARD, "a new game from Main enters the practice yard")
 	if level == null:
 		print("PROLOGUE_PLAY_PROBE failures=%d" % _failures)
 		get_tree().quit(1)
 		return
 	await _frames(90)
-	await _finish_story("ST-16-p01-door")
+	await _finish_story()
 	var deaths := GameState.deaths
-	# 暫停選單的略過：短按先確認（預設焦點「繼續練習」），這裡取消，回到原步、不改進度。
-	var menu: PauseMenu = level._pause_menu
 	for i in LIMIT:
 		if not GameplayLock.is_locked() and not Story.is_cinematic_active():
 			break
@@ -207,16 +218,6 @@ func _run() -> void:
 	# 演出會吃掉確認鍵，所以等操作交回玩家才拿起手把按一下（像玩家一樣），之後的提示都改顯示手把按鍵。
 	if _gamepad:
 		await _touch_gamepad()
-	menu.open()
-	_check(menu._root.visible, "the pause menu opens once the opening hands over control")
-	menu._skip_button.button_down.emit()
-	menu._skip_button.button_up.emit()
-	menu._skip_button.pressed.emit()
-	await _frames(40)  # 選單有淡入動畫
-	await _shot("ST-16-skip-confirm")
-	menu._cancel_skip()
-	menu.close()
-	_check(not GameState.has_flag(&"ch1_prologue_skipped"), "cancelling the prologue skip keeps the practice")
 	# P01→P02：走到工作桌（真的移動才算），再跳上兩格高的搬貨台。
 	var bench := _station(&"ch1_training_workbench")
 	await _walk_to(bench.global_position.x)

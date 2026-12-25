@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="LevelData" load_steps=38 format=3]
+[gd_resource type="Resource" script_class="LevelData" load_steps=40 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/level_data.gd" id="1_level_data"]
 [ext_resource type="Resource" path="res://data/throwables/crate_small.tres" id="2_crate_small"]
@@ -23,17 +23,22 @@
 [ext_resource type="Resource" path="res://data/npcs/ch1_street_flyer.tres" id="21_ch1_street_flyer"]
 [ext_resource type="Resource" path="res://data/enemies/ch1_supper_guard.tres" id="22_ch1_supper_guard"]
 [ext_resource type="Resource" path="res://data/npcs/ch1_street_worker.tres" id="23_ch1_street_worker"]
-[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="24_lighting_zone"]
-[ext_resource type="Resource" path="res://data/lighting/street_market.tres" id="25_street_market"]
-[ext_resource type="Resource" path="res://data/lighting/street_market_creature.tres" id="26_street_market_creature"]
-[ext_resource type="Resource" path="res://data/lighting/street_harbor.tres" id="27_street_harbor"]
-[ext_resource type="Resource" path="res://data/environment/themes/ch1_street.tres" id="28_ch1_street"]
+[ext_resource type="Resource" path="res://data/props/steam_leak.tres" id="24_steam_leak"]
+[ext_resource type="Resource" path="res://data/props/ch1_market_roadblock.tres" id="25_ch1_market_roadblock"]
+[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="26_lighting_zone"]
+[ext_resource type="Resource" path="res://data/lighting/street_market.tres" id="27_street_market"]
+[ext_resource type="Resource" path="res://data/lighting/street_market_creature.tres" id="28_street_market_creature"]
+[ext_resource type="Resource" path="res://data/lighting/street_harbor.tres" id="29_street_harbor"]
+[ext_resource type="Resource" path="res://data/environment/themes/ch1_street.tres" id="30_ch1_street"]
 
 [sub_resource type="Resource" id="Resource_0"]
 script = ExtResource("5_portal_data")
 id = &"street_warehouse"
 target_level = "res://data/levels/ch1_warehouse.tres"
 target_portal = &"wh_street"
+requires_flag = &"ch1_heard_brief"
+locked_text = "先去屋頂找鷺。"
+localized_locked_text = Dictionary[String, String]({"en": "Go see Egret on the roof first.", "ja": "先に、屋上の鷺に会いに行く。"})
 prompt = "{interact} 碼頭倉庫"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Dock Warehouse", "ja": "{interact} 埠頭の倉庫"})
 width = 32
@@ -102,22 +107,22 @@ height = 56
 style = "hidden"
 
 [sub_resource type="Resource" id="Resource_6"]
-script = ExtResource("24_lighting_zone")
+script = ExtResource("26_lighting_zone")
 start_tile = 0
 blend_tiles = 12
-profile = ExtResource("25_street_market")
+profile = ExtResource("27_street_market")
 
 [sub_resource type="Resource" id="Resource_7"]
-script = ExtResource("24_lighting_zone")
+script = ExtResource("26_lighting_zone")
 start_tile = 172
 blend_tiles = 4
-profile = ExtResource("26_street_market_creature")
+profile = ExtResource("28_street_market_creature")
 
 [sub_resource type="Resource" id="Resource_8"]
-script = ExtResource("24_lighting_zone")
+script = ExtResource("26_lighting_zone")
 start_tile = 181
 blend_tiles = 14
-profile = ExtResource("27_street_harbor")
+profile = ExtResource("29_street_harbor")
 
 [resource]
 script = ExtResource("1_level_data")
@@ -153,17 +158,19 @@ legend = Dictionary[String, Resource]({
 "↠": SubResource("Resource_5"),
 "Ⓕ": ExtResource("21_ch1_street_flyer"),
 "Ⓖ": ExtResource("22_ch1_supper_guard"),
-"Ⓦ": ExtResource("23_ch1_street_worker")
+"Ⓦ": ExtResource("23_ch1_street_worker"),
+"♨": ExtResource("24_steam_leak"),
+"⛒": ExtResource("25_ch1_market_roadblock")
 })
-hints = PackedStringArray("{block} 在子彈命中前按下，可以反彈子彈", "{melee} 終結頭上有青色菱形的敵人")
+hints = PackedStringArray("{melee} 終結頭上有青色菱形的敵人")
 chapter = &"ch1_kasa"
 persistent_world = true
 show_chapter_card = false
-environment = ExtResource("28_ch1_street")
+environment = ExtResource("30_ch1_street")
 layout_path = "res://data/levels/ch1_street_map.json"
-lighting_zones = Array[ExtResource("24_lighting_zone")]([SubResource("Resource_6"), SubResource("Resource_7"), SubResource("Resource_8")])
+lighting_zones = Array[ExtResource("26_lighting_zone")]([SubResource("Resource_6"), SubResource("Resource_7"), SubResource("Resource_8")])
 durable_channel_results = true
 channel_cleared_flags = Dictionary[StringName, StringName]({&"arena_street_blockade": &"ch1_street_route_open"})
-story_triggers = PackedStringArray("ch1_b_street_in", "ch1_b_street_chatter", "ch1_g06_lamp", "ch1_g06_tip_slide", "ch1_g06_tip_blade", "ch1_g06_tip_collector", "ch1_g06_clear")
+story_triggers = PackedStringArray("ch1_b_street_in", "ch1_b_street_chatter", "ch1_g06_lamp", "ch1_o_blocked", "ch1_g06_tip_slide", "ch1_g06_tip_blade", "ch1_g06_tip_collector", "ch1_g06_clear")
 scenery_reacts = true
 death_credit_cap = 250

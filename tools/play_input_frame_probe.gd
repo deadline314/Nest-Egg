@@ -35,7 +35,7 @@ func _run() -> void:
 	if not await _wait_menu():
 		return
 	_main.call("_on_start_requested", GameState.difficulties[1])
-	if not await _level("ch1_prologue") or not await _portal("pawnshop", "ch1_pawnshop"):
+	if not await _level("ch1_opening_roof") or not await _portal("pawnshop", "ch1_pawnshop"):
 		return
 	_level_sample = _main.get("_screen") as Level
 	_level_sample._next_story_trigger = _level_sample._layout.story_triggers.size()

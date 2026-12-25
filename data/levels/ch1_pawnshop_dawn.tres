@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="LevelData" load_steps=22 format=3]
+[gd_resource type="Resource" script_class="LevelData" load_steps=23 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/level_data.gd" id="1_level_data"]
 [ext_resource type="Script" path="res://data/scripts/portal_data.gd" id="2_portal_data"]
@@ -6,26 +6,25 @@
 [ext_resource type="Resource" path="res://data/props/credits_small.tres" id="4_credits_small"]
 [ext_resource type="Resource" path="res://data/npcs/ch1_old_k.tres" id="5_ch1_old_k"]
 [ext_resource type="Resource" path="res://data/story_items/doc_pawn_stub.tres" id="6_doc_pawn_stub"]
-[ext_resource type="Resource" path="res://data/weapons/melee/melee_dagger.tres" id="7_melee_dagger"]
-[ext_resource type="Resource" path="res://data/props/ch1_crate.tres" id="8_ch1_crate"]
-[ext_resource type="Resource" path="res://data/npcs/ch1_ledger_box.tres" id="9_ch1_ledger_box"]
-[ext_resource type="Resource" path="res://data/npcs/ch1_umbrella_stand.tres" id="10_ch1_umbrella_stand"]
-[ext_resource type="Resource" path="res://data/npcs/ch1_label_fare.tres" id="11_ch1_label_fare"]
-[ext_resource type="Resource" path="res://data/npcs/ch1_label_guitar.tres" id="12_ch1_label_guitar"]
-[ext_resource type="Resource" path="res://data/npcs/ch1_label_raincoat.tres" id="13_ch1_label_raincoat"]
-[ext_resource type="Resource" path="res://data/npcs/ch1_label_watch.tres" id="14_ch1_label_watch"]
-[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="15_lighting_zone"]
-[ext_resource type="Resource" path="res://data/lighting/mezzanine_gray.tres" id="16_mezzanine_gray"]
-[ext_resource type="Resource" path="res://data/environment/themes/ch1_pawnshop.tres" id="17_ch1_pawnshop"]
+[ext_resource type="Resource" path="res://data/props/ch1_crate.tres" id="7_ch1_crate"]
+[ext_resource type="Resource" path="res://data/npcs/ch1_ledger_box.tres" id="8_ch1_ledger_box"]
+[ext_resource type="Resource" path="res://data/npcs/ch1_umbrella_stand.tres" id="9_ch1_umbrella_stand"]
+[ext_resource type="Resource" path="res://data/npcs/ch1_label_fare.tres" id="10_ch1_label_fare"]
+[ext_resource type="Resource" path="res://data/npcs/ch1_label_guitar.tres" id="11_ch1_label_guitar"]
+[ext_resource type="Resource" path="res://data/npcs/ch1_label_raincoat.tres" id="12_ch1_label_raincoat"]
+[ext_resource type="Resource" path="res://data/npcs/ch1_label_watch.tres" id="13_ch1_label_watch"]
+[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="14_lighting_zone"]
+[ext_resource type="Resource" path="res://data/lighting/mezzanine_gray.tres" id="15_mezzanine_gray"]
+[ext_resource type="Resource" path="res://data/environment/themes/ch1_pawnshop.tres" id="16_ch1_pawnshop"]
 
 [sub_resource type="Resource" id="Resource_0"]
 script = ExtResource("2_portal_data")
 id = &"pawn_front"
 target_level = "res://data/levels/ch1_street.tres"
 target_portal = &"street_home"
-requires_flag = &"ch1_heard_brief"
-locked_text = "鷺在屋頂等你，先上去。"
-localized_locked_text = Dictionary[String, String]({"en": "Egret is waiting on the roof. Go up there first.", "ja": "鷺が屋上で待っている。先に上がる。"})
+requires_flag = &"ch1_shop_open"
+locked_text = "老K還在等你。"
+localized_locked_text = Dictionary[String, String]({"en": "Old K is still waiting for you.", "ja": "老Kがまだ待っている。"})
 prompt = "{interact} 出門"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Go outside", "ja": "{interact} 外に出る"})
 width = 32
@@ -58,10 +57,35 @@ height = 152
 style = "ladder"
 
 [sub_resource type="Resource" id="Resource_3"]
-script = ExtResource("15_lighting_zone")
+script = ExtResource("2_portal_data")
+id = &"pawn_range"
+target_level = "res://data/levels/ch1_prologue.tres"
+target_portal = &"prologue_exit"
+requires_flag = &"ch1_shop_open"
+locked_text = "老K還在等你。"
+localized_locked_text = Dictionary[String, String]({"en": "Old K is still waiting for you.", "ja": "老Kがまだ待っている。"})
+prompt = "{interact} 去試新收的靶"
+localized_prompts = Dictionary[String, String]({"en": "{interact} Try out the new targets", "ja": "{interact} 引き取った的を試しに行く"})
+width = 38
+height = 68
+style = "door"
+
+[sub_resource type="Resource" id="Resource_4"]
+script = ExtResource("2_portal_data")
+id = &"pawn_back"
+locked_text = "後巷淹水了，走不過去。"
+localized_locked_text = Dictionary[String, String]({"en": "The back alley is flooded. You can't get through.", "ja": "裏路地が水浸しで、通れない。"})
+prompt = "{interact} 後門"
+localized_prompts = Dictionary[String, String]({"en": "{interact} Back door", "ja": "{interact} 裏口"})
+width = 38
+height = 68
+style = "door"
+
+[sub_resource type="Resource" id="Resource_5"]
+script = ExtResource("14_lighting_zone")
 start_tile = 0
 blend_tiles = 12
-profile = ExtResource("16_mezzanine_gray")
+profile = ExtResource("15_mezzanine_gray")
 
 [resource]
 script = ExtResource("1_level_data")
@@ -78,22 +102,23 @@ legend = Dictionary[String, Resource]({
 "c": ExtResource("4_credits_small"),
 "n": ExtResource("5_ch1_old_k"),
 "t": ExtResource("6_doc_pawn_stub"),
-"u": ExtResource("7_melee_dagger"),
-"x": ExtResource("8_ch1_crate"),
-"⒧": ExtResource("9_ch1_ledger_box"),
-"⒰": ExtResource("10_ch1_umbrella_stand"),
-"ⓕ": ExtResource("11_ch1_label_fare"),
-"ⓖ": ExtResource("12_ch1_label_guitar"),
-"ⓡ": ExtResource("13_ch1_label_raincoat"),
-"ⓦ": ExtResource("14_ch1_label_watch")
+"x": ExtResource("7_ch1_crate"),
+"⇤": SubResource("Resource_3"),
+"⇱": SubResource("Resource_4"),
+"⒧": ExtResource("8_ch1_ledger_box"),
+"⒰": ExtResource("9_ch1_umbrella_stand"),
+"ⓕ": ExtResource("10_ch1_label_fare"),
+"ⓖ": ExtResource("11_ch1_label_guitar"),
+"ⓡ": ExtResource("12_ch1_label_raincoat"),
+"ⓦ": ExtResource("13_ch1_label_watch")
 })
 hints = PackedStringArray()
 chapter = &"ch1_kasa"
 persistent_world = true
 show_chapter_card = false
-environment = ExtResource("17_ch1_pawnshop")
+environment = ExtResource("16_ch1_pawnshop")
 layout_path = "res://data/levels/ch1_pawnshop_map.json"
-lighting_zones = Array[ExtResource("15_lighting_zone")]([SubResource("Resource_3")])
+lighting_zones = Array[ExtResource("14_lighting_zone")]([SubResource("Resource_5")])
 intro_scene = &"ch1_c14_home"
 story_triggers = PackedStringArray("ch1_b_dinner")
 complete_after_intro = true

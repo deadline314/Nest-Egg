@@ -7,7 +7,7 @@ extends TestSuite
 
 const IDS: Array[String] = ["pawnshop", "rooftop", "street", "booth_alley", "warehouse", "vault", "handoff", "lounge", "stall"]
 const COMBAT_AREAS: Array[String] = ["street", "warehouse", "vault"]
-const CUTSCENES: Array[String] = ["ch1_p01_door", "ch1_b_street_in", "ch1_c09_wake", "ch1_c14_home"]
+const CUTSCENES: Array[String] = ["ch1_o_counter", "ch1_b_street_in", "ch1_c09_wake", "ch1_c14_home"]
 ## 已知超過每區 8 分鐘的區域（目前沒有；倉庫已在 ST-14 拆成兩張地圖）。要暫時放行時列在這裡，修好之後從清單刪掉。
 const KNOWN_LONG_AREAS: Array[String] = []
 const MAX_AREA_MINUTES := 8.0

@@ -1,12 +1,12 @@
 {
  "_說明": "功能開放表（NE-636，設計見 design/28-opening-and-unlocks/DESIGN.md 第 4 節）。一個功能一列，照拿到的順序排。id：程式問的名字（Unlocks.has）。flag：拿到的旗標，由給東西的場景或機關寫；有 weapon 的那一列，拿起那把武器時自動寫。source：從誰或什麼東西拿到。gated：關卡裡已經拿得到才寫 true；false 表示還沒排進關卡，先維持一開始就有。always_earned：這張表出現以前的存檔也要拿到才有。passed：走過這些旗標的存檔一定拿過，讀檔時補回。page：跟著出現的背包分頁（同一頁的任何一列有了就出現）。action：按這個鍵才用得到的動作；沒拿到之前，寫著這個按鍵的提示都不出現。dropped_by：打倒這種敵人就掉 weapon，拿到之前每一個都會掉。drop_line：掉下來那一刻，倒下的那個人說的劇情場景，只說一次。hint／translations：第一次拿到時的提示，一句、只說能做什麼、動詞在按鍵前面。",
  "unlocks": [
-  {"id": "dash", "action": "dash", "flag": "ability_dash", "source": "當舖，老K換好鞋底的電池", "gated": false, "passed": ["ch1_street_route_open"],
+  {"id": "dash", "action": "dash", "flag": "ability_dash", "source": "當舖，老K換好鞋底的電池", "gated": true, "passed": ["ch1_prologue_exit", "ch1_prologue_bench_done", "ch1_street_route_open"],
    "hint": "往前滑過去 {dash}", "translations": {"en": "Slide forward {dash}", "ja": "前へ滑り抜ける {dash}"}},
-  {"id": "melee", "action": "melee", "flag": "weapon_blade_taken", "dropped_by": "collector_brute", "drop_line": "ch1_o_blade", "weapon": "res://data/weapons/melee/melee_blade.tres", "source": "街道中段，第一個拿刀的收帳人掉的", "gated": false, "passed": ["ch1_street_route_open"],
+  {"id": "melee", "action": "melee", "flag": "weapon_blade_taken", "dropped_by": "collector_brute", "drop_line": "ch1_o_blade", "weapon": "res://data/weapons/melee/melee_blade.tres", "source": "街道中段，第一個拿刀的收帳人掉的", "gated": true, "passed": ["ch1_street_route_open"],
    "page": "weapons", "hint": "揮刀 {melee}", "translations": {"en": "Swing the blade {melee}", "ja": "刀を振る {melee}"}},
   {"id": "supplies", "flag": "supplies_found", "source": "第一瓶藥水或第一個急救包", "gated": true, "passed": ["ch1_street_route_open"], "page": "supplies"},
-  {"id": "block", "action": "block", "flag": "ability_block", "source": "倉庫門口，守衛櫃裡的前臂護板", "gated": false, "passed": ["watchdog_defeated"],
+  {"id": "block", "action": "block", "flag": "ability_block", "source": "倉庫門口，守衛櫃裡的前臂護板", "gated": true, "passed": ["watchdog_defeated"],
    "hint": "用前臂擋住 {block}", "translations": {"en": "Block with your forearm {block}", "ja": "前腕で受ける {block}"}},
   {"id": "rifle", "flag": "weapon_rifle_taken", "weapon": "res://data/weapons/rifle.tres", "source": "金庫的槍架", "gated": true, "passed": ["ch1_disk_delivered"], "page": "weapons",
    "hint": "按一下後立刻長按，放開時發射長彈 {shoot}", "translations": {"en": "Tap, then hold at once. Release to fire a long round {shoot}", "ja": "軽く撃ってすぐ長押し、離すと長弾 {shoot}"}},

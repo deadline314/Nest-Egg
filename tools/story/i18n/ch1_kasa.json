@@ -2474,5 +2474,57 @@
  "誰啊，我麵才剛加辣椒欸！": {
   "ja": "誰だよ、いま麺に唐辛子入れたとこなのに！",
   "en": "Who's there? I just put chili in my noodles!"
+  },
+ "路口整個封死了，菜車開不進來。先回去跟老K說。": {
+  "ja": "交差点が完全にふさがれてる。野菜の車、入ってこられないよ。いったん戻って老Kに言おう。",
+  "en": "The junction's sealed off. The vegetable cart can't get in. I'll go tell Old K."
+ },
+ "收帳的把路口封起來了，菜車開不進來。": {
+  "ja": "取り立て屋が交差点をふさいでる。野菜の車、入ってこられないよ。",
+  "en": "The collectors closed off the junction. The vegetable cart can't get in."
+ },
+ "沒關係啦，冰箱裡還有菜。": {
+  "ja": "いいよいいよ、冷蔵庫にまだ野菜があるから。",
+  "en": "That's all right. There are still vegetables in the fridge."
+ },
+ "巷底的箱子": {
+  "ja": "路地の底の箱",
+  "en": "The Box in the Alley"
+ },
+ "送件的人從屋頂摔下去，箱子掉在巷子裡。": {
+  "ja": "配達の人が屋上から落ちて、箱が路地に落ちた。",
+  "en": "A courier fell off the roof, and the box landed in the alley."
+ },
+ "去巷底看箱子裡還剩什麼": {
+  "ja": "路地の底で、箱に何が残っているか見る",
+  "en": "See what's left in the box in the alley"
+ },
+ "回當舖找老K": {
+  "ja": "質屋に戻って老Kに会う",
+  "en": "Go back to Old K at the pawnshop"
+ },
+ "菜車還沒來": {
+  "ja": "野菜の車がまだ来ない",
+  "en": "The Vegetable Cart Is Late"
+ },
+ "老K在等菜車，請你上街看一下。": {
+  "ja": "老Kが野菜の車を待っている。通りを見てきてほしいそうだ。",
+  "en": "Old K is waiting for the vegetable cart and asked you to check the street."
+ },
+ "上街看菜車為什麼沒來": {
+  "ja": "野菜の車が来ない理由を通りで確かめる",
+  "en": "Find out why the vegetable cart hasn't come"
+ },
+ "回店裡跟老K說": {
+  "ja": "店に戻って老Kに伝える",
+  "en": "Go back to the shop and tell Old K"
+ },
+ "幫老K試新收的靶": {
+  "ja": "老Kの新しい的を試す",
+  "en": "Test Old K's New Targets"
+ },
+ "老K今天收了一批靶和訓練器，放在店後面，有空可以幫他試。": {
+  "ja": "老Kが今日、的と訓練機をまとめて引き取った。店の裏に置いてある。時間があれば試してあげよう。",
+  "en": "Old K took in some targets and trainers today. They're behind the shop. You can test them when you have time."
  }
 }

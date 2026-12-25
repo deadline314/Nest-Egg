@@ -13,4 +13,5 @@ order = 24
 chapter = &"ch1_kasa"
 trigger = 3
 play_scene = &"ch1_o_ticket"
+acquire_flag = &"ch1_ticket_found"
 icon = "doc_flyer"

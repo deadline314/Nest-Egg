@@ -2,7 +2,7 @@ extends Node
 ## Real primary Main route; semantic UI events, not human play or Story authority.
 const MainScene := preload("res://scenes/main.tscn")
 const Capture := preload("res://tools/viewport_capture.gd")
-const INTRO := &"ch1_p01_door"
+const INTRO := &"ch1_o_counter"
 const ROUNDS := 3
 const MAX_EVENTS := 128
 const RECLAIM_TEXTURE_SLACK_BYTES := 1048576
@@ -380,7 +380,7 @@ func _back_to_menu(label: String) -> bool:
 	_saved = _main._run_store.read()
 	if not _check(not _saved.is_empty() and _main._run_store.issues.is_empty()
 		and _saved.get("level") == _main.FIRST_LEVEL and _saved.get("cinematic") == ""
-		and _saved["story"]["seen"].has(String(INTRO)), "genuine canonical completed-opening slot: " + label):
+		and (_starts == 0 or _saved["story"]["seen"].has(String(INTRO))), "genuine canonical slot: " + label):
 		return false
 	for talk: String in _talks:
 		if not _check(_saved["story"]["seen"].count(talk) == 1, "saved slot records finished talk exactly once: %s / %s" % [talk, label]):

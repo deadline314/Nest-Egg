@@ -5,7 +5,7 @@ extends RefCounted
 ## 隨機亂走 -> 把到得了的地方都做到沒有新東西 -> 檢查目標旗標。同一個種子走法固定，失敗時 journal 是重現步驟。
 ## 關卡內的地形 (跳不跳得上去) 與戰鬥不在這裡驗：同一個區域裡的東西都當作走得到、打得贏。
 
-const START := "res://data/levels/ch1_prologue.tres"
+const START := "res://data/levels/ch1_opening_roof.tres"
 const LEVEL := "res://data/levels/%s.tres"
 const CHAIN_LIMIT := 60
 const SWEEP_LIMIT := 80
@@ -15,7 +15,10 @@ const STALL_LIMIT := 12
 ## 程式控制、不寫在關卡資料裡的玩法：關卡 -> 每一步 { needs: 要有的旗標, unless: 有了就不做, item, scenes: 會播的場景, flags: 做完寫入的旗標 }。
 ## 只列「做完會得到什麼」；玩法本身各有自己的測試。
 const SYSTEMS := {
+	"ch1_warehouse": [{"name": "forearm guard", "after": &"ch1_o_guard_note", "unless": [&"ability_block"], "flags": ["ability_block"]}],
 	"ch1_street": [
+		{"name": "closed junction", "after": &"ch1_o_blocked", "unless": [&"ch1_street_checked"], "flags": ["ch1_street_checked"]},
+		{"name": "collector drops the blade", "needs": [&"ch1_heard_brief"], "unless": [&"weapon_blade_taken"], "scenes": ["ch1_o_blade"], "flags": ["weapon_blade_taken"]},
 		{"name": "recorder falls", "wants": &"ch1_recorder", "scenes": ["ch1_t_rec_pickup"]},
 		{"name": "recorder handed back", "item": &"ch1_recorder", "seen": [&"ch1_t_rec_flyer_return"], "gives": &"ch1_recorder", "flags": ["ch1_recorder_returned"]},
 		{"name": "soup ticket handed back", "item": &"ch1_soup_ticket", "seen": [&"ch1_t_tk_flyer_return"], "gives": &"ch1_soup_ticket", "flags": ["ch1_ticket_returned"]},
@@ -24,9 +27,11 @@ const SYSTEMS := {
 		{"name": "recorder keep", "item": &"ch1_recorder", "unless": RECORDER, "flags": ["ch1_recorder_kept"]},
 		{"name": "recorder return", "item": &"ch1_recorder", "unless": RECORDER, "flags": ["ch1_recorder_returning"]},
 		{"name": "recorder pawn", "item": &"ch1_recorder", "unless": RECORDER, "gives": &"ch1_recorder", "flags": ["ch1_recorder_pawned"]},
-		{"name": "soup ticket keep", "item": &"ch1_soup_ticket", "unless": TICKET, "flags": ["ch1_ticket_kept"]},
-		{"name": "soup ticket return", "item": &"ch1_soup_ticket", "unless": TICKET, "flags": ["ch1_ticket_returning"]},
-		{"name": "soup ticket pawn", "item": &"ch1_soup_ticket", "unless": TICKET, "gives": &"ch1_soup_ticket", "flags": ["ch1_ticket_pawned"]},
+		{"name": "soup ticket keep", "item": &"ch1_soup_ticket", "unless": TICKET, "flags": ["ch1_ticket_kept", "ability_dash", "ch1_opening_done"]},
+		{"name": "soup ticket return", "item": &"ch1_soup_ticket", "unless": TICKET, "flags": ["ch1_ticket_returning", "ability_dash", "ch1_opening_done"]},
+		{"name": "soup ticket pawn", "item": &"ch1_soup_ticket", "unless": TICKET, "gives": &"ch1_soup_ticket", "flags": ["ch1_ticket_pawned", "ability_dash", "ch1_opening_done"]},
+		# 一進門電話就響，講完才走得到廚房，所以晚飯接在後面。
+		{"name": "Egret calls", "needs": [&"ch1_street_checked"], "unless": [&"ch1_prologue_exit"], "scenes": ["ch1_o_call", "ch1_b_dinner"], "flags": ["ch1_prologue_done", "ch1_prologue_exit"]},
 	],
 	"ch2_market_gate": [{"name": "caller names her", "unless": [&"ch2_named_1"], "flags": ["ch2_named_1"], "scenes": ["ch2_b_named_1"]}],
 	"ch2_market": [

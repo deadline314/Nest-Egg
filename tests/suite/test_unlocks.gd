@@ -223,6 +223,7 @@ func _test_training() -> void:
 		stations.append(station)
 	await physics_frames(20)
 	check(not GameState.has_flag(&"ch1_prologue_melee_done"), "a station still waits for the one before it")
+	GameState.set_flag(&"ch1_prologue_shot_done", true, false)
 	GameState.set_flag(&"ch1_prologue_trainer_reached", true, false)
 	await physics_frames(40)
 	check(GameState.has_flag(&"ch1_prologue_melee_done") and GameState.has_flag(&"ch1_prologue_guard_done"), "the dummy and the trainer do not hold her up before she has the moves")

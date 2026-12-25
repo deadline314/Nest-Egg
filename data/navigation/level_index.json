@@ -29,11 +29,20 @@
 		},
 		{
 			"chapter": "ch1_kasa",
+			"file": "ch1_opening_roof.tres",
+			"height": 48.0,
+			"id": "ch1_opening_roof",
+			"layout_path": "res://data/levels/ch1_opening_roof_map.json",
+			"sha256": "cc8a08de7358a51b0e924c3832fb87c0e579d9ad5309ed99d01b62bc0deb03d9",
+			"tile_size": 16.0
+		},
+		{
+			"chapter": "ch1_kasa",
 			"file": "ch1_pawnshop.tres",
 			"height": 24.0,
 			"id": "ch1_pawnshop",
 			"layout_path": "res://data/levels/ch1_pawnshop_map.json",
-			"sha256": "5edc0ebb72569188abed492ace800c2bf2f42ce4142f80f31aa97c83cfdfa326",
+			"sha256": "54ad2fdab03294886103dc1597b925241ef1ee1b21bab4eb89812b34e7c814c2",
 			"tile_size": 16.0
 		},
 		{
@@ -42,7 +51,7 @@
 			"height": 24.0,
 			"id": "ch1_pawnshop_dawn",
 			"layout_path": "res://data/levels/ch1_pawnshop_map.json",
-			"sha256": "b81cbf48f8f43e5e230e97e62421bd6e7070c35ab21706779cc97a15282db243",
+			"sha256": "546e3e9e4bf2867d8a3b5fadae15a26f9ef7fe230d9a36fa18534c3f8666cfc4",
 			"tile_size": 16.0
 		},
 		{
@@ -51,7 +60,7 @@
 			"height": 24.0,
 			"id": "ch1_prologue",
 			"layout_path": "res://data/levels/ch1_prologue_map.json",
-			"sha256": "1b6656a673f17ad757c379b4c3008c11470cd7de588120117fca718c83de39f9",
+			"sha256": "c073d50b7c6d757dd32361b9301f144e50a837df498b7f4ec11d9190ab83d943",
 			"tile_size": 16.0
 		},
 		{
@@ -60,7 +69,7 @@
 			"height": 56.0,
 			"id": "ch1_rooftop",
 			"layout_path": "res://data/levels/ch1_rooftop_map.json",
-			"sha256": "18570a926fd0d5041da87c7d7b5a6f79c25ace2f838c67062eb4eae9d808eefb",
+			"sha256": "ead36b42efaafa9909c119d0bceb70b82fac9054e8e1ddf49a8d0e4286a23527",
 			"tile_size": 16.0
 		},
 		{
@@ -78,7 +87,7 @@
 			"height": 56.0,
 			"id": "ch1_street",
 			"layout_path": "res://data/levels/ch1_street_map.json",
-			"sha256": "8717ebc206972bb1aa2945cbf1e8379dfc722374d209feacd222dfece977bb1c",
+			"sha256": "8a5350950db4afc1116b3a51dfb6276432a73c6460ee192f410a79c145eb76b1",
 			"tile_size": 16.0
 		},
 		{
@@ -96,7 +105,7 @@
 			"height": 56.0,
 			"id": "ch1_warehouse",
 			"layout_path": "res://data/levels/ch1_warehouse_map.json",
-			"sha256": "9efa1883bcda320a426ff690a31fe20bfdae98f77a93479cc746f8a147084f43",
+			"sha256": "5a6ecd66fa156175bef55037b024b5faaaae179ccbc25cd2bbb01ae4ee67a825",
 			"tile_size": 16.0
 		},
 		{

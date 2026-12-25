@@ -2472,7 +2472,7 @@ func _run_place() -> void:
 ## 場景擺設總檢（NE-462）：--scenario=dressing:關卡id:標籤——依手擺擺設的位置分成幾個鏡頭（相近的擺設同一格），
 ## 主角站在每一格的地上當身高比例尺，清掉敵人、藏起介面，逐格拍 dress_<關卡>_<序號>_<標籤>.png。
 ## 鏡頭位置存在 <輸出資料夾>/dress_<關卡>_windows.json：檔案已經在就照它拍（修前修後同一格），沒有才依目前的擺設算。
-## 一次拍好幾關、直接指定鏡頭中心（單位是格）：dressing:ch2_loading@20,26/56,26+ch2_ali_home@20,11:標籤。
+## 一次拍好幾關、直接指定鏡頭中心（單位是格）：dressing:ch2_loading@20,26/56,26+ch2_ali_home@20,11:標籤。中心後面加 ,hide 這一格不畫主角（拼全景用）。
 func _run_dressing() -> void:
 	var parts := _scenario.split(":")
 	if parts.size() < 3:
@@ -2485,7 +2485,7 @@ func _run_dressing() -> void:
 			continue
 		var centres: Array = []
 		for spot: String in (entry.get_slice("@", 1).split("/", false) if entry.contains("@") else PackedStringArray()):
-			centres.append({"x": float(spot.get_slice(",", 0)) * 16.0, "y": float(spot.get_slice(",", 1)) * 16.0})
+			centres.append({"x": float(spot.get_slice(",", 0)) * 16.0, "y": float(spot.get_slice(",", 1)) * 16.0, "hide_player": spot.get_slice(",", 2) == "hide"})
 		await _dress_level(level_id, parts[2], centres)
 
 

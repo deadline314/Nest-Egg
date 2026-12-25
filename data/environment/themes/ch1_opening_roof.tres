@@ -1,0 +1,210 @@
+[gd_resource type="Resource" script_class="EnvironmentTheme" load_steps=43 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/environment_theme.gd" id="1_environment_theme"]
+[ext_resource type="Script" path="res://data/scripts/env_zone.gd" id="2_env_zone"]
+[ext_resource type="Script" path="res://data/scripts/backdrop_layer.gd" id="3_backdrop_layer"]
+[ext_resource type="Resource" path="res://data/environment/materials/rooftop.tres" id="4_rooftop"]
+[ext_resource type="Resource" path="res://data/environment/facades/apartment.tres" id="5_apartment"]
+[ext_resource type="Resource" path="res://data/environment/facades/brick_block.tres" id="6_brick_block"]
+[ext_resource type="Script" path="res://data/scripts/facade_data.gd" id="7_facade_data"]
+[ext_resource type="Resource" path="res://data/environment/materials/asphalt.tres" id="8_asphalt"]
+[ext_resource type="Script" path="res://data/scripts/facade_building.gd" id="9_facade_building"]
+[ext_resource type="Resource" path="res://data/environment/facades/roof_edge_brick.tres" id="10_roof_edge_brick"]
+[ext_resource type="Resource" path="res://data/environment/facades/roof_edge_brick_across.tres" id="11_roof_edge_brick_across"]
+[ext_resource type="Resource" path="res://data/environment/facades/roof_edge_brick_flats.tres" id="12_roof_edge_brick_flats"]
+[ext_resource type="Resource" path="res://data/environment/facades/street_tower.tres" id="13_street_tower"]
+[ext_resource type="Resource" path="res://data/environment/facades/roof_edge_slate_across.tres" id="14_roof_edge_slate_across"]
+[ext_resource type="Resource" path="res://data/environment/facades/roof_edge_slate.tres" id="15_roof_edge_slate"]
+[ext_resource type="Resource" path="res://data/environment/facades/roof_edge_slate_flats.tres" id="16_roof_edge_slate_flats"]
+[ext_resource type="Resource" path="res://data/environment/facades/street_slate.tres" id="17_street_slate"]
+[ext_resource type="Resource" path="res://data/environment/facades/street_wall.tres" id="18_street_wall"]
+[ext_resource type="Resource" path="res://data/environment/facades/street_brick.tres" id="19_street_brick"]
+[ext_resource type="Resource" path="res://data/environment/facades/street_shop.tres" id="20_street_shop"]
+
+[sub_resource type="Resource" id="Resource_0"]
+script = ExtResource("2_env_zone")
+from_tile = 0
+material = ExtResource("4_rooftop")
+facades = Array[ExtResource("7_facade_data")]([ExtResource("5_apartment"), ExtResource("6_brick_block")])
+hole_chance = 0.22
+label = "港區屋頂"
+
+[sub_resource type="Resource" id="Resource_1"]
+script = ExtResource("2_env_zone")
+from_tile = 104
+material = ExtResource("8_asphalt")
+facades = Array[ExtResource("7_facade_data")]([ExtResource("5_apartment"), ExtResource("6_brick_block")])
+hole_chance = 0.22
+label = "港區屋頂"
+
+[sub_resource type="Resource" id="Resource_2"]
+script = ExtResource("9_facade_building")
+from_tile = 0
+facade = ExtResource("10_roof_edge_brick")
+ground = PackedInt32Array(0, 0, 0)
+floors = Array[PackedInt32Array]([])
+cap = PackedInt32Array(0, 0, 0)
+
+[sub_resource type="Resource" id="Resource_3"]
+script = ExtResource("9_facade_building")
+from_tile = 12
+facade = ExtResource("11_roof_edge_brick_across")
+ground = PackedInt32Array(0, 0)
+floors = Array[PackedInt32Array]([PackedInt32Array(5, 1), PackedInt32Array(3, 5)])
+cap = PackedInt32Array(0, 0)
+
+[sub_resource type="Resource" id="Resource_4"]
+script = ExtResource("9_facade_building")
+from_tile = 20
+facade = ExtResource("10_roof_edge_brick")
+ground = PackedInt32Array(0)
+floors = Array[PackedInt32Array]([])
+cap = PackedInt32Array(0)
+
+[sub_resource type="Resource" id="Resource_5"]
+script = ExtResource("9_facade_building")
+from_tile = 24
+facade = ExtResource("12_roof_edge_brick_flats")
+ground = PackedInt32Array(0, 0)
+floors = Array[PackedInt32Array]([PackedInt32Array(4, 2), PackedInt32Array(1, 1), PackedInt32Array(2, 4)])
+cap = PackedInt32Array(0, 0)
+
+[sub_resource type="Resource" id="Resource_6"]
+script = ExtResource("9_facade_building")
+from_tile = 32
+facade = ExtResource("10_roof_edge_brick")
+ground = PackedInt32Array(0, 0, 0)
+floors = Array[PackedInt32Array]([])
+cap = PackedInt32Array(0, 0, 0)
+
+[sub_resource type="Resource" id="Resource_7"]
+script = ExtResource("9_facade_building")
+from_tile = 44
+facade = ExtResource("11_roof_edge_brick_across")
+ground = PackedInt32Array(0, 0)
+floors = Array[PackedInt32Array]([PackedInt32Array(6, 6), PackedInt32Array(6, 1)])
+cap = PackedInt32Array(0, 0)
+
+[sub_resource type="Resource" id="Resource_8"]
+script = ExtResource("9_facade_building")
+from_tile = 52
+facade = ExtResource("13_street_tower")
+ground = PackedInt32Array(3, 4)
+floors = Array[PackedInt32Array]([PackedInt32Array(2, 0), PackedInt32Array(1, 3)])
+cap = PackedInt32Array(1, 0)
+
+[sub_resource type="Resource" id="Resource_9"]
+script = ExtResource("9_facade_building")
+from_tile = 60
+facade = ExtResource("14_roof_edge_slate_across")
+ground = PackedInt32Array(0, 0)
+floors = Array[PackedInt32Array]([PackedInt32Array(1, 6), PackedInt32Array(6, 6)])
+cap = PackedInt32Array(0, 0)
+
+[sub_resource type="Resource" id="Resource_10"]
+script = ExtResource("9_facade_building")
+from_tile = 68
+facade = ExtResource("15_roof_edge_slate")
+ground = PackedInt32Array(0, 0, 0)
+floors = Array[PackedInt32Array]([])
+cap = PackedInt32Array(0, 0, 0)
+
+[sub_resource type="Resource" id="Resource_11"]
+script = ExtResource("9_facade_building")
+from_tile = 80
+facade = ExtResource("16_roof_edge_slate_flats")
+ground = PackedInt32Array(0, 0, 0)
+floors = Array[PackedInt32Array]([PackedInt32Array(2, 1, 4), PackedInt32Array(1, 2, 1)])
+cap = PackedInt32Array(0, 0, 0)
+
+[sub_resource type="Resource" id="Resource_12"]
+script = ExtResource("9_facade_building")
+from_tile = 92
+facade = ExtResource("15_roof_edge_slate")
+ground = PackedInt32Array(0, 0, 0)
+floors = Array[PackedInt32Array]([])
+cap = PackedInt32Array(0, 0, 0)
+
+[sub_resource type="Resource" id="Resource_13"]
+script = ExtResource("9_facade_building")
+from_tile = 104
+facade = ExtResource("17_street_slate")
+ground = PackedInt32Array(3, 1, 3)
+floors = Array[PackedInt32Array]([PackedInt32Array(2, 0, 2), PackedInt32Array(0, 2, 2), PackedInt32Array(2, 0, 0)])
+cap = PackedInt32Array(1, 0, 1)
+
+[sub_resource type="Resource" id="Resource_14"]
+script = ExtResource("9_facade_building")
+from_tile = 116
+facade = ExtResource("18_street_wall")
+ground = PackedInt32Array(1)
+floors = Array[PackedInt32Array]([])
+cap = PackedInt32Array(0)
+
+[sub_resource type="Resource" id="Resource_15"]
+script = ExtResource("9_facade_building")
+from_tile = 120
+facade = ExtResource("19_street_brick")
+ground = PackedInt32Array(3, 2)
+floors = Array[PackedInt32Array]([PackedInt32Array(2, 0), PackedInt32Array(0, 2)])
+cap = PackedInt32Array(1, 0)
+
+[sub_resource type="Resource" id="Resource_16"]
+script = ExtResource("9_facade_building")
+from_tile = 128
+facade = ExtResource("18_street_wall")
+ground = PackedInt32Array(0)
+floors = Array[PackedInt32Array]([])
+cap = PackedInt32Array(0)
+
+[sub_resource type="Resource" id="Resource_17"]
+script = ExtResource("9_facade_building")
+from_tile = 132
+facade = ExtResource("20_street_shop")
+ground = PackedInt32Array(3, 2, 1)
+floors = Array[PackedInt32Array]([PackedInt32Array(2, 1, 0)])
+cap = PackedInt32Array(0, 1, 2)
+
+[sub_resource type="Resource" id="Resource_18"]
+script = ExtResource("9_facade_building")
+from_tile = 144
+facade = ExtResource("18_street_wall")
+ground = PackedInt32Array(1)
+floors = Array[PackedInt32Array]([])
+cap = PackedInt32Array(0)
+
+[sub_resource type="Resource" id="Resource_19"]
+script = ExtResource("3_backdrop_layer")
+texture = "res://art/environment/backdrop/far_skyline_steel.webp"
+tint = Color(1.3, 1.3, 1.4, 1)
+texture_scale = 4
+scroll_scale = 0.12
+bottom_y = 300.0
+source_width = 2560
+
+[sub_resource type="Resource" id="Resource_20"]
+script = ExtResource("3_backdrop_layer")
+texture = "res://art/environment/backdrop/mid_buildings_steel.webp"
+tint = Color(1.3, 1.3, 1.4, 1)
+texture_scale = 4
+scroll_scale = 0.26
+bottom_y = 320.0
+source_width = 2560
+
+[sub_resource type="Resource" id="Resource_21"]
+script = ExtResource("3_backdrop_layer")
+texture = "res://art/environment/backdrop/sky_storm_steel.webp"
+scroll_scale = 0.03
+bottom_y = 300.0
+texture_scale = 2
+tint = Color(1.38, 1.4, 1.44, 1)
+source_width = 4096
+drift = -3.0
+
+[resource]
+script = ExtResource("1_environment_theme")
+zones = Array[ExtResource("2_env_zone")]([SubResource("Resource_0"), SubResource("Resource_1")])
+backdrop = Array[ExtResource("3_backdrop_layer")]([SubResource("Resource_19"), SubResource("Resource_20")])
+sky = SubResource("Resource_21")
+extra_prop_dirs = PackedStringArray("res://data/environment/scene_props/rooftop", "res://data/environment/scene_props/rain_chase_alley", "res://data/environment/scene_props/harbor_street", "res://data/environment/scene_props/anchor_phone_booth", "res://data/environment/scene_props/dawn_noodle_stall", "res://data/environment/scene_props/pawnshop_front", "res://data/environment/scene_props/broadcast_roof")
+buildings = Array[ExtResource("9_facade_building")]([SubResource("Resource_2"), SubResource("Resource_3"), SubResource("Resource_4"), SubResource("Resource_5"), SubResource("Resource_6"), SubResource("Resource_7"), SubResource("Resource_8"), SubResource("Resource_9"), SubResource("Resource_10"), SubResource("Resource_11"), SubResource("Resource_12"), SubResource("Resource_13"), SubResource("Resource_14"), SubResource("Resource_15"), SubResource("Resource_16"), SubResource("Resource_17"), SubResource("Resource_18")])

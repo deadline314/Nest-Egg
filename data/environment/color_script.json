@@ -85,6 +85,14 @@
       "shadow": "#242b33",
       "time": "night"
     },
+    "ch1_opening_roof": {
+      "main": "#2e3842",
+      "key": "#a4c0d8",
+      "shadow": "#1c242d",
+      "background": 0.12,
+      "time": "night",
+      "outdoor_zones": "all"
+    },
     "ch1_rooftop": {
       "main": "#2e3842",
       "key": "#a4c0d8",

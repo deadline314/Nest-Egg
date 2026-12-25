@@ -9,8 +9,6 @@
 """
 from __future__ import annotations
 
-import build_ch1_story as legacy
-
 SPEAKERS = {"note": {"name": "紙本", "color": "#ded5b0", "portrait": "res://art/portraits/system.png", "formal": True}}
 LEVEL = "res://data/levels/ch1_prologue.tres"
 
@@ -31,34 +29,10 @@ def done(*flags):
     return [{"kind": "flag", "id": f, "value": True} for f in flags]
 
 
-import shop_staging  # noqa: E402
-
-
-NARRATION_BOX = [44, 214, 240]  # 開場旁白：左邊的水面，當舖的牆從畫面 x 305 開始
-
-
-def _p01():
-    steps = [
-        {"do": "scene", "id": "rainy_harbor", "pos": [320, 330], "fade": 1.0},
-        # 一次一句，放在左邊的海面上，不壓到當舖的招牌（ST-89）
-        legacy.narrate(["沉港市的下層港區，雨沒有停過，水位每晚都在漲。"], 1.3, at=NARRATION_BOX),
-        legacy.narrate(["在這座城市，人死了還可以再來一次。"], 1.5, at=NARRATION_BOX),
-        # 標題移到左邊的水面與霧上方，不壓到右邊當舖的牆與掛燈（BG-116）
-        legacy.title("序章　雨裡的燈", "巢蛋當舖", 1.5, x=-158.0),
-        # 21:9 遮幅（ST-22）：腳底在對話框頂（y≈232）之上、頭頂在上黑邊（y≈43）之下，人在畫面上約 3 倍。
-        # 演員用這個舞台量過的縮放、鏡頭拉遠到 0.88（ST-10）：人在畫面上一樣大，但櫃台回到約 0.65 個身高；
-        # 直接把人縮到 2.9 的話櫃台會高到胸口以上。
-        # 走位照 CH01_STAGING_REQUESTS.md（NE-500，shop_staging.prologue_shop）：老K在櫃台後擦手、凜進門甩雨、掏本子寫數字、「保單」之後老K停手。
-        *shop_staging.prologue_shop(say, legacy.wait, legacy.fade),
-    ]
-    return {"mode": "animated", "pose_policy": "supported", "budget": 40.0, "steps": legacy.spaced(steps)}
-
-
 def build():
     """回傳 (scenes, quests, dispatch)；場景 id 都以 ch1_p 開頭。"""
     s = {}
-    s["ch1_p01_door"] = _p01()
-    # 門外雨裡的街頭廣播：不鎖操作，邊走邊讀（地圖觸發點在 build_ch1.py 的序章）。
+    # 門外雨裡的街頭廣播：不鎖操作，邊走邊讀（地圖觸發點在 build_ch1.py 的開場屋頂）。
     s["ch1_p01_announce"] = {"mode": "radio", "lines": lines(("voice", "沉港市復原服務提醒您，出門前請確認自己的登記與接應地點。"))}
     # P02：工作桌旁的對話（走到工作桌才算完成移動練習）、自願閱讀的目錄、跳上搬貨台取工具。
     # 晴岸的話移到開場（ST-68）；工作桌只交代今天的貨與工具，仍是走到工作桌才算完成移動練習。
@@ -129,27 +103,25 @@ def build():
         say("old_k", "飯在廚房，從旁邊那扇門進去就是了。妳吃完再上屋頂喔。")]}
     s["ch1_dispatch_prologue_old_k"] = {"mode": "dispatch", "routes": [
         {"when": {"all": [flag("ch1_prologue_exit"), {"not": flag("ch1_dinner_done")}]}, "target": "ch1_p_k_after"},
-        {"when": {"all": [flag("ch1_prologue_service_heard"), {"not": flag("ch1_prologue_done")}]}, "target": "ch1_p06_call"},
+        {"when": {"all": [flag("ch1_prologue_service_heard"), {"not": flag("ch1_opening_done")}, {"not": flag("ch1_prologue_done")}]}, "target": "ch1_p06_call"},
         {"when": {"all": [flag("ch1_prologue_dash_done"), flag("ch1_prologue_fall_shown"), {"not": flag("ch1_prologue_service_heard")}]}, "target": "ch1_p05_service_fall"},
         {"when": {"all": [flag("ch1_prologue_dash_done"), {"not": flag("ch1_prologue_service_heard")}]}, "target": "ch1_p05_service_clean"},
         {"when": {}, "target": "ch1_p_k_wait"},
     ]}
 
+    # 橡膠靶和訓練器不列進任務：那時候還沒有刀和護板，拿到之後回來才試得了（NE-637）。
     # 格座標指向完成這一步的那個物件或人物（tests/suite/test_ch1_map.gd 會核對）。
     def step(title, done_flag, x, y=19):
         return {"title": title, "complete_flag": done_flag, "location": {"level": LEVEL, "cell": [x, y]}}
-    quest = {"id": "ch1_prologue", "kind": "main", "title": "試完器材，回店吃飯",
-             "background": "老K今天收了一批靶和訓練器，要你幫忙試。試完去廚房吃晚飯，鷺說有工作要給你。",
+    quest = {"id": "ch1_prologue", "kind": "side", "title": "幫老K試新收的靶", "visible_flags": ["ch1_shop_open"],
+             "background": "老K今天收了一批靶和訓練器，放在店後面，有空可以幫他試。",
              "reward": "",
-             "complete_flag": "ch1_prologue_exit",
+             "complete_flag": "ch1_prologue_service_heard",
              "steps": [step("看看工作桌上今天要試的器材", "ch1_prologue_bench_done", 24),
                        step("跳上搬貨台，拿試貨的工具", "ch1_prologue_jump_done", 30, 17),
                        step("試試看訓練槍打得準不準", "ch1_prologue_shot_done", 60),
-                       step("拿刀砍橡膠靶", "ch1_prologue_melee_done", 79),
-                       step("舉盾擋住訓練器", "ch1_prologue_guard_done", 90),
                        step("衝刺一次，衝過地上那條線", "ch1_prologue_dash_done", 103),
-                       step("回櫃台，聽老K講復原的事", "ch1_prologue_service_heard", 38),
-                       step("跟老K說一聲，從旁邊的門回店裡", "ch1_prologue_exit", 40)]}
+                       step("回櫃台，聽老K講復原的事", "ch1_prologue_service_heard", 38)]}
     defaults = {name: False for name in (
         "ch1_prologue_bench_done", "ch1_prologue_jump_done", "ch1_prologue_range_reached", "ch1_prologue_shot_done", "ch1_prologue_high_shot_done",
         "ch1_prologue_trainer_reached", "ch1_prologue_melee_done", "ch1_prologue_guard_done", "ch1_prologue_dash_done", "ch1_prologue_fall_shown",

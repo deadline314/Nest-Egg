@@ -27,7 +27,7 @@ class CompletionPolicies(unittest.TestCase):
                         self.assertIs(scene.get("map_interaction"), True)
                     found.add(ident)
         self.assertTrue({"ch1_p02_talk", "ch1_p04_fall"}.issubset(found))
-        self.assertFalse(self.scenes["ch1_p01_door"].get("map_interaction", False))
+        self.assertFalse(self.scenes["ch1_o_counter"].get("map_interaction", False))
 
     def test_dash_wrap_up_plays_on_the_way_back_to_the_counter(self):
         scene = self.scenes["ch1_p04_dash"]

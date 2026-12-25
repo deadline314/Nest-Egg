@@ -8,6 +8,7 @@
   "slanted": {"rain": 0.7, "swing": 0.1, "wind": -0.55, "gust": 0.6, "lightning": 0, "haze": 0.6, "wet": 1}
  },
  "areas": {
+  "ch1_opening_roof": {"preset": "medium"},
   "ch1_prologue": {"preset": "medium"},
   "ch1_pawnshop": {"preset": "medium"},
   "ch1_pawnshop_dawn": {"preset": "light"},

@@ -122,6 +122,8 @@ func _ready() -> void:
 		_set_open(true, true)
 	elif data.power_lock:
 		pass   # 電磁鎖門跟著電力走（_process），不存進世界狀態
+	elif data.open_flag != &"":
+		_set_open(GameState.has_flag(data.open_flag), true)
 	else:
 		add_to_group(WorldState.GROUP)
 

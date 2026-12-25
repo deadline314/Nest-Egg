@@ -724,6 +724,28 @@
   "use": "有人來才搬出來坐",
   "made_of": ["loose", "paper"]
  },
+ "common__crushed_boxes": {
+  "m": 0.34,
+  "kind": "reacts",
+  "why": "送件的人跑過去時撞散的紙箱",
+  "who": "樓下的雜貨行",
+  "use": "裝貨，淋濕了沒人收",
+  "made_of": [
+   "paper",
+   "loose"
+  ]
+ },
+ "rooftop__rope_coil_hook": {
+  "m": 0.41,
+  "kind": "moves",
+  "why": "住戶把東西吊上頂樓用的繩子",
+  "who": "頂樓那戶",
+  "use": "從巷子吊水桶和瓦斯",
+  "made_of": [
+   "cloth",
+   "loose"
+  ]
+ },
  "rooftop__clothesline": {
   "m": 1.49,
   "kind": "moves",
@@ -1348,6 +1370,14 @@
   "why": "收帳人放槍",
   "who": "老K",
   "use": "試過、鎖起來的槍",
+  "made_of": ["metal", "glass"]
+ },
+ "weapon_racks__guard_cabinet": {
+  "m": 1.7,
+  "kind": "reacts",
+  "why": "收帳人放槍",
+  "who": "收帳人",
+  "use": "收走的護板掛在這裡",
   "made_of": ["metal", "glass"]
  },
  "pawnshop_front__casing_bucket": {

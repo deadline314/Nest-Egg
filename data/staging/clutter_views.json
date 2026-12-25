@@ -12,6 +12,11 @@
   {"name": "west", "at": [4, 20], "note": "復原館左段：進來的地方"},
   {"name": "east", "at": [52, 20], "note": "復原館右段：門"}
  ],
+ "ch1_opening_roof": [
+  {"name": "start", "at": [9, 24], "note": "屋頂左段：遊戲開始的地方"},
+  {"name": "lamp", "at": [64, 27], "note": "屋頂中段：手電筒與收帳人"},
+  {"name": "yard", "at": [120, 42], "note": "巷底的箱子與當舖後門"}
+ ],
  "ch1_pawnshop": [
   {"name": "west", "at": [15, 20], "note": "當舖左段：錢"},
   {"name": "middle", "at": [56, 20], "note": "當舖中段：商店"},

@@ -44,6 +44,14 @@
    ]
   }
  },
+ "guard_cabinet": {
+  "swap": {
+   "flag": "ability_block",
+   "prop": "weapon_racks__collector_cabinet",
+   "pack": "res://data/environment/scene_props/weapon_racks",
+   "sound": "gate"
+  }
+ },
  "vault_safe": {
   "swap": {
    "flag": "ledger_disk_obtained",

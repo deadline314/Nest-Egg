@@ -131,10 +131,11 @@ func setup(layout: LevelLayout, seed_value: int, theme: EnvironmentTheme) -> voi
 			# 從縫裡看到的是這棟樓的牆，不是遠景。實心地形會蓋住多畫的部分。
 			var below := ground[col]
 			var lower_floor := 0
+			var lower_height := facade.below_height if facade.below_height > 0.0 else facade.body_height
 			while below < deep[col] - 0.5:
-				parts.append({"rect": Rect2(left, below, panel, facade.body_height),
+				parts.append({"rect": Rect2(left, below, panel, lower_height),
 						"path": FacadeData.pick(facade.below if not facade.below.is_empty() else facade.body, key + 101 + lower_floor * 3 + col % 2)})
-				below += facade.body_height
+				below += lower_height
 				lower_floor += 1
 			if facade.tone != Color.WHITE:
 				for part in parts.slice(1):  # 地面那一條（站著的女兒牆）照常

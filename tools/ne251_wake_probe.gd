@@ -60,52 +60,9 @@ func _ready() -> void:
 	super()
 
 
+## 新遊戲直接站在屋頂上（NE-637），沒有開場過場要讀；等到可以操作就好。
 func _opening() -> bool:
-	var expected_lines := 0
-	for step: Dictionary in Story._scenes.get(String(INTRO), {}).get("steps", []):
-		if str(step.get("do", "")) == "say":
-			expected_lines += 1
-		if not _check(str(step.get("do", "")) not in ["branch", "choice"], "opening has no invented branching selection"):
-			return false
-	if not _check(expected_lines > 0, "current authored opening contains dialogue"):
-		return false
-	var deadline := Time.get_ticks_msec() + 120000
-	while Time.get_ticks_msec() < deadline and _failures == 0:
-		if _world_ready() and _finishes == 1:
-			break
-		if Story.is_cinematic_active() and Story._current_cinematic != INTRO:
-			_check(false, "unexpected cinematic is not guessed or bypassed")
-			break
-		var player := Story._player as CutscenePlayer
-		if is_instance_valid(player) and player.scene_id == INTRO and player._running:
-			if player.skipping or player.user_skipped or player.speed != 1.0:
-				_check(false, "actual opening must retain normal speed without skip")
-				break
-			if player.choice_active():
-				_check(false, "baseline opening unexpectedly has a choice; no invented selection")
-				break
-			var dialogue := player._dialogue as CutsceneDialogue
-			if _opaque(dialogue) and dialogue.is_complete() and not dialogue._text.text.is_empty() \
-					and (not dialogue._frame.visible or _opaque(dialogue._frame)) \
-					and player._fade.color.a <= 0.001 and not Transition.is_active():
-				var line := player._current_where + "|" + dialogue._text.text
-				if line != _last_line:
-					if not _opening_shot:
-						await _shot("cinematic")
-						_opening_shot = _failures == 0
-					if _failures != 0:
-						break
-					_last_line = line
-					_accept_lines += 1
-					_stage("authored-line-accept", {"where": player._current_where,
-						"text": dialogue._text.text, "scene": String(player.scene_id)})
-					_action(&"ui_accept", true)
-					await get_tree().process_frame
-					_action(&"ui_accept", false)
-		await get_tree().process_frame
-	return _check(_world_ready() and _starts == 1 and _finishes == 1 and _accept_lines == expected_lines
-		and _opening_shot and Story._completed.has(INTRO),
-		"natural current opening: all authored complete lines, one start/completion, playable world")
+	return await _wait(_world_ready, "new game hands over a playable world", 120000)
 
 
 func _level_ready(path: String) -> bool:

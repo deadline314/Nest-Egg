@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="LevelData" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/level_data.gd" id="1_level_data"]
+[ext_resource type="Resource" path="res://data/props/credits_small.tres" id="2_credits_small"]
+[ext_resource type="Resource" path="res://data/enemies/collector_gunner.tres" id="3_collector_gunner"]
+[ext_resource type="Script" path="res://data/scripts/portal_data.gd" id="4_portal_data"]
+[ext_resource type="Resource" path="res://data/story_items/ch1_soup_ticket.tres" id="5_ch1_soup_ticket"]
+[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="6_lighting_zone"]
+[ext_resource type="Resource" path="res://data/lighting/rooftop.tres" id="7_rooftop"]
+[ext_resource type="Resource" path="res://data/environment/themes/ch1_opening_roof.tres" id="8_ch1_opening_roof"]
+
+[sub_resource type="Resource" id="Resource_0"]
+script = ExtResource("4_portal_data")
+id = &"opening_yard"
+target_level = "res://data/levels/ch1_pawnshop.tres"
+target_portal = &"pawn_back"
+requires_flag = &"ch1_ticket_found"
+locked_text = "先看看箱子裡還剩什麼。"
+localized_locked_text = Dictionary[String, String]({"en": "See what's left in the box first.", "ja": "先に、箱に何が残っているか見る。"})
+prompt = "{interact} 回當舖"
+localized_prompts = Dictionary[String, String]({"en": "{interact} Go back to the pawnshop", "ja": "{interact} 質屋に戻る"})
+width = 38
+height = 68
+style = "door"
+
+[sub_resource type="Resource" id="Resource_1"]
+script = ExtResource("6_lighting_zone")
+start_tile = 0
+blend_tiles = 12
+profile = ExtResource("7_rooftop")
+
+[resource]
+script = ExtResource("1_level_data")
+id = &"ch1_opening_roof"
+display_name = "港區屋頂"
+localized_names = Dictionary[String, String]({"en": "Harbor Rooftops", "ja": "港の屋上"})
+tile_size = 16
+height = 48
+legend = Dictionary[String, Resource]({
+"c": ExtResource("2_credits_small"),
+"k": ExtResource("3_collector_gunner"),
+"⇲": SubResource("Resource_0"),
+"♬": ExtResource("5_ch1_soup_ticket")
+})
+hints = PackedStringArray()
+chapter = &"ch1_kasa"
+persistent_world = true
+show_chapter_card = false
+environment = ExtResource("8_ch1_opening_roof")
+layout_path = "res://data/levels/ch1_opening_roof_map.json"
+lighting_zones = Array[ExtResource("6_lighting_zone")]([SubResource("Resource_1")])
+story_triggers = PackedStringArray("ch1_o_gap", "ch1_o_lamp", "ch1_p01_announce")
+scenery_reacts = true
+skip_portal = &"opening_yard"
+skip_flags = PackedStringArray("ch1_prologue_skipped", "ch1_prologue_exit", "ch1_opening_done", "ability_dash")
+skip_label = "略過序章"
+skip_note = "直接回店裡吃晚飯，操作說明在暫停選單。"
+skip_label_i18n = Dictionary[String, String]({"ja": "序章をスキップ", "en": "Skip prologue"})
+skip_note_i18n = Dictionary[String, String]({"ja": "このまま店に戻って夕飯を食べる。操作説明はポーズ画面にある。", "en": "Go straight back to the shop for dinner. The controls are in the pause menu."})
+death_credit_cap = 250

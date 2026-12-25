@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MechanismData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/mechanism_data.gd" id="1_mechanism_data"]
+
+[resource]
+script = ExtResource("1_mechanism_data")
+id = &"ch1_market_roadblock"
+kind = 1
+display_name = "市集路口的鐵捲門"
+localized_names = Dictionary[String, String]({"en": "Market Shutter", "ja": "市場のシャッター"})
+hint = "收帳人把路封了。"
+localized_hints = Dictionary[String, String]({"en": "The collectors closed the road.", "ja": "取り立て屋が道をふさいでいる。"})
+color = Color(1, 0.35, 0.3, 1)
+size_tiles = Vector2i(1, 7)
+open_flag = &"ch1_heard_brief"

@@ -75,6 +75,10 @@ RES = {
     'X': 'res://data/props/ch1_secret_wall.tres',
     # 玩法線的機關（字元在每一章同義）。
     'σ': 'res://data/props/steam_valve.tres',
+    '♨': 'res://data/props/steam_leak.tres',
+    '♬': 'res://data/story_items/ch1_soup_ticket.tres',
+    '⛒': 'res://data/props/ch1_market_roadblock.tres',
+    '⛉': 'res://data/npcs/ch1_guard_cabinet.tres',
     '‼': 'res://data/props/suspended_crate_quiet.tres',
     '┅': 'res://data/props/crumbling_walkway.tres',
     'A': 'res://data/props/ch1_switch_a.tres',
@@ -101,9 +105,19 @@ AREA = lambda name: f'res://data/levels/{PREFIX}_{name}.tres'  # noqa: E731
 PORTALS = {
     # 當舖
     'F': dict(id='pawn_front', to=AREA('street'), target='street_home', mode=0, prompt='{interact} 出門', style='door', w=32, h=68,   # 和第四章起同一扇前門一樣高，人過得去（NE-575）
-              requires='ch1_heard_brief', locked='鷺在屋頂等你，先上去。'),
+              requires='ch1_shop_open', locked='老K還在等你。'),   # 換好鞋底的電池才出門（NE-637）
     'S': dict(id='pawn_stairs', to=AREA('rooftop'), target='roof_stairs', mode=0, prompt='{interact} 上屋頂', style='ladder', w=20, h=152,
               requires='ch1_dinner_done', locked='老K在等你吃晚飯。'),
+    # 後空地通巷底的後門：開場從巷子回來走這裡（NE-637），右邊三格就是店面的門洞，不用經過訓練靶。
+    # 只進不出：開場的屋頂只走一次，之後（包括天亮那一版）後巷淹了水。
+    '⇱': dict(id='pawn_back', to='', target='', mode=0, prompt='{interact} 後門', locked='後巷淹水了，走不過去。', style='door', w=38, h=68),
+    # 後空地的練習場：想練才去（NE-637）。
+    '⇲': dict(id='opening_yard', to=AREA('pawnshop'), target='pawn_back', mode=0, prompt='{interact} 回當舖', style='door', w=38, h=68,
+              requires='ch1_ticket_found', locked='先看看箱子裡還剩什麼。'),
+    '⇥': dict(id='prologue_exit', to=AREA('pawnshop'), target='pawn_range', mode=0, prompt='{interact} 回當舖', style='door', w=38, h=68,
+              requires='ch1_shop_open', locked='器材還沒試完。'),
+    '⇤': dict(id='pawn_range', to=AREA('prologue'), target='prologue_exit', mode=0, prompt='{interact} 去試新收的靶', style='door', w=38, h=68,
+              requires='ch1_shop_open', locked='老K還在等你。'),
     # 鐵門的圖就是擺設 basement_door__locked_iron_door，出入口只留互動範圍，不再疊一個門框。
     'K': dict(id='pawn_basement', to='', target='', mode=0, prompt='{interact} 地下室', locked='地下室正在漏水，請別開門。', style='hidden', w=32, h=48),
     # 屋頂
@@ -112,7 +126,8 @@ PORTALS = {
     'h': dict(id='street_home', to=AREA('pawnshop'), target='pawn_front', mode=0, prompt='{interact} 回當舖', style='door', w=38, h=68),
     'j': dict(id='street_booth', to=AREA('booth_alley'), target='booth_street', mode=0, prompt='{interact} 電話亭巷', style='road', w=28, h=44),
     'm': dict(id='street_market', to='', target='', mode=0, prompt='{interact} 市集', locked='收帳人把路封了。', style='road', w=28, h=44),
-    'N': dict(id='street_warehouse', to=AREA('warehouse'), target='wh_street', mode=0, prompt='{interact} 碼頭倉庫', style='door', w=32, h=68),
+    'N': dict(id='street_warehouse', to=AREA('warehouse'), target='wh_street', mode=0, prompt='{interact} 碼頭倉庫', style='door', w=32, h=68,
+              requires='ch1_heard_brief', locked='先去屋頂找鷺。'),
     # 電話亭巷
     'J': dict(id='booth_street', to=AREA('street'), target='street_booth', mode=1, prompt='', style='road', w=20, h=44),
     # 倉庫
@@ -122,9 +137,6 @@ PORTALS = {
     'M': dict(id='vault_prev', to=AREA('warehouse'), target='wh_vault', mode=1, prompt='', style='road', w=20, h=44),
     'L': dict(id='wh_upper', to=AREA('handoff'), target='handoff_arrival', mode=0, prompt='{interact} 走上層通道去館外交接櫃', style='door',
               requires='ledger_disk_obtained', locked='盤還在保險箱裡。'),
-    # 序章：試完器材後從工作桌旁的門回店裡吃晚飯（略過序章也從這裡走）
-    '⇥': dict(id='prologue_exit', to=AREA('pawnshop'), target='pawn_front', mode=0, prompt='{interact} 回店裡吃晚飯', style='door', w=28, h=56,
-              requires='ch1_prologue_exit', locked='器材還沒試完。'),
     # 復原館外的交接櫃
     '↳': dict(id='handoff_arrival', to=AREA('vault'), target='wh_upper', mode=0, prompt='{interact} 回倉庫上層', style='road', w=24, h=44),
     '↦': dict(id='handoff_lounge', to=AREA('lounge'), target='lounge_handoff', mode=0, prompt='{interact} 進復原館', style='door', w=28, h=72,
@@ -146,12 +158,12 @@ TRAINING = {
     '③': ('ch1_training_range', 0, '走到後面的射擊線。', 'ch1_prologue_jump_done', 'ch1_prologue_range_reached', 'ch1_p03_range', (20, 48), 8, {}),
     '◎': ('ch1_training_target', 1, '{shoot} 打低處的靶', 'ch1_prologue_range_reached', 'ch1_prologue_shot_done', 'ch1_p03_hit', (22, 60), 56, {}),
     '◉': ('ch1_training_target_high', 1, '{jump} 跳上平台，打上面的靶', 'ch1_prologue_shot_done', 'ch1_prologue_high_shot_done', 'ch1_p03_high', (22, 60), 56, {}),
-    '④': ('ch1_training_area', 0, '走到訓練器前面。', 'ch1_prologue_shot_done', 'ch1_prologue_trainer_reached', 'ch1_p04_intro', (20, 48), 8, {}),
+    '④': ('ch1_training_area', 0, '走到訓練器前面。', 'ability_block', 'ch1_prologue_trainer_reached', 'ch1_p04_intro', (20, 48), 8, {}),
     'Ⓓ': ('ch1_training_dummy', 2, '{melee} 打橡膠靶', 'ch1_prologue_trainer_reached', 'ch1_prologue_melee_done', 'ch1_p04_melee', (26, 56), 52, {}),
     'Ⓣ': ('ch1_training_trainer', 3, '{block} 亮燈時格擋', 'ch1_prologue_melee_done', 'ch1_prologue_guard_done', 'ch1_p04_guard', (52, 56), 52,
           {'fail_scene': 'ch1_p04_fall', 'fail_flag': 'ch1_prologue_fall_shown', 'fail_repeat_text': '機器停了，可以重新開始。',
            'localized_fail_repeat_text': {'en': 'The machine stopped. You can start again.', 'ja': '機械が止まった。もう一度始められる。'}}),
-    'Ⓛ': ('ch1_training_dash', 4, '{dash} 衝過訓練線', 'ch1_prologue_guard_done', 'ch1_prologue_dash_done', 'ch1_p04_dash', (8, 56), 56, {}),
+    'Ⓛ': ('ch1_training_dash', 4, '{dash} 衝過訓練線', 'ch1_prologue_shot_done', 'ch1_prologue_dash_done', 'ch1_p04_dash', (8, 56), 56, {}),
 }
 
 TRAINING_PROMPTS = {
@@ -274,10 +286,10 @@ class Area:
         """放在地面上（腳底在地面列的上方一格）。row 指定站立的列。"""
         self.put(x, (self.ground - 1) if row is None else row, c)
 
-    def trigger(self, x, scene):
-        """& 劇情觸發點：玩家由左往右越過時播放 scene（每輪一次）。"""
+    def trigger(self, x, scene, row=None):
+        """& 劇情觸發點：玩家由左往右越過時播放 scene（每輪一次）。只看欄；row 是標記放哪一列（那一欄的地面是實心時指定）。"""
         self.triggers.append((x, scene))
-        self.put(x, self.ground - 1, '&')
+        self.stand(x, '&', row=row)
 
     def encounter(self, name, x0, x1, members, reinforcements=(), lock=False, slug='', gate_h=10, floor_row=None,
                   start_text='', clear_text='', start_scene='', max_lock=90.0):
@@ -766,8 +778,9 @@ def build_pawnshop():
     # NE-462：換彈與落下平台不立看板（資訊減法 NE-510）：信用點放在單向平台正下方，站在平台上看得到、值得跳下去拿。
     a.stand(5, 'x')
     a.stand(9, 'x')
-    a.put(14, 15, 'u')
     a.stand(15, 'c')
+    a.stand(28, '⇱')
+    a.stand(21, '⇤')
     # 廚房 x=80～110：晚飯在入口，樓梯在最右
     a.trigger(82, 'ch1_b_dinner')
     a.stand(86, 'n')
@@ -854,7 +867,6 @@ def _build_street_v1():
     a.encounter('高台', 76, 86, [(78, 'g', 15)])
     # 格擋（x=84～90）
     a.trigger(82, 'ch1_g06_tip_slide')
-    a.hint(86, '{block} 在子彈命中前按下，可以反彈子彈')
     a.block(88, 88, 18, 19)
     a.encounter('格擋', 89, 90, [(90, 'k')])
     # 鎖場「街心」（x=92～118）：兩層平台與一架無人機，增援一名槍手
@@ -1221,7 +1233,6 @@ def build_prologue():
     # 牆和第一章的當舖一樣（NE-462）：店面是深色木牆板，後面的試貨區是鄰樓的紅磚。
     a.interior_zones = [(0, 'brick'), (12, 'wood_panel'), (44, 'brick')]   # 牆面一塊 4 格，分界要落在 4 的倍數
     a.stand(3, 'P')
-    a.trigger(5, 'ch1_p01_announce')   # 門外的街頭廣播（ST-16）：開場後一走就聽到，不鎖操作
     a.prop('harbor_street__umbrella_stand', 9)
     # 店面：目錄、工作桌、搬貨台
     a.prop('pawnshop_front__tag_shelf', 19)
@@ -1285,6 +1296,110 @@ def build_prologue():
     # 門外那一截是隔壁的磚樓，正常大小（BG-154）：原本是縮小的樓，門只到凜的腰。
     a.buildings = [(0, 'street_brick', '213', ['102'], '010')]
     a.features = {'landmark': '工作桌與搬貨台（x=24～32）：進門就看得到', 'reward': '沒有獎勵；序章只練操作'}
+    return a
+
+
+# 開場屋頂後面與底下的樓（NE-637）：兩棟屋頂後緣是到腰的女兒牆，牆後是對街的樓；巷子裡看到的是後面那條街的樓，比屋頂矮，缺口才露得出天空。
+# 巷底四面都是樓的背面，盡頭是當舖的後牆，和街上那一面同一套牆。
+OPENING_ROOF_BUILDINGS = [(0, 'roof_edge_brick', '000', [], '000'),
+                          (12, 'roof_edge_brick_across', '00', ['51', '35'], '00'),
+                          (20, 'roof_edge_brick', '0', [], '0'),
+                          (24, 'roof_edge_brick_flats', '00', ['42', '11', '24'], '00'),
+                          (32, 'roof_edge_brick', '000', [], '000'),
+                          (44, 'roof_edge_brick_across', '00', ['66', '61'], '00'),
+                          (52, 'street_tower', '34', ['20', '13'], '10'),
+                          (60, 'roof_edge_slate_across', '00', ['16', '66'], '00'),
+                          (68, 'roof_edge_slate', '000', [], '000'),
+                          (80, 'roof_edge_slate_flats', '000', ['214', '121'], '000'),
+                          (92, 'roof_edge_slate', '000', [], '000'),
+                          (104, 'street_slate', '313', ['202', '022', '200'], '101'),
+                          (116, 'street_wall', '1', [], '0'),
+                          (120, 'street_brick', '32', ['20', '02'], '10'),
+                          (128, 'street_wall', '0', [], '0'),
+                          (132, 'street_shop', '321', ['210'], '012'),
+                          (144, 'street_wall', '1', [], '0')]
+
+
+def build_opening_roof():
+    """開場後的屋頂（NE-637，design/28-opening-and-unlocks 第 3 節）：收帳人在屋頂找掉進巷子的箱子，凜從另一頭跑上來。
+    晾衣服的屋頂（跑、跳過冷氣管、上機房）→ 跳過很寬的巷子 → 打掉照著巷子的工作燈、打倒守在那裡的收帳人
+    → 沿外牆的踏板下到巷底 → 箱子卡在排水口，撿起唯一沒濕的湯票 → 從後門進當舖。
+    掉進巷子不會死：底下只有淺水，左邊外牆的踏板爬得回來；對面牆上伸出來的支架接得住差一點的人。"""
+    a = Area('opening_roof', '港區屋頂', 148, 42, height=48)
+    roof, far_roof, yard = 24, 27, 42
+    a.block(1, 51, roof, yard - 1)
+    a.clear(2, 50, roof + 2, yard - 1)           # 樓板兩格厚，下面留空：露出這棟樓自己的窗（人進不去，兩側是牆）
+    a.block(16, 18, roof - 2, roof - 1)          # 冷氣管：一定要跳
+    a.block(33, 43, roof - 4, roof - 1)          # 高一階的機房
+    a.platform(29, 31, roof - 2)
+    # 巷子（第 52～57 欄）寬六格：預設裝備的跑速每秒 128 像素，跳得到的起跳範圍約兩格，再早就落在支架上，早一點起跳會落在對面牆外的支架上（那個人的手就是從這裡滑掉的）。
+    a.platform(57, 59, far_roof + 3)
+    for x0, x1, y in ((54, 55, 39), (52, 53, 36), (54, 55, 32), (52, 53, 28)):
+        a.platform(x0, x1, y)
+    a.block(60, 103, far_roof, yard - 1)
+    a.platform(58, 59, far_roof)                 # 屋簷往巷子伸出兩格；不是實心，後面那條街的樓才會蓋在巷底而不是屋頂上
+    a.clear(61, 102, far_roof + 2, yard - 1)
+    a.block(83, 86, far_roof - 2, far_roof - 1)
+    for x0, x1, y in ((104, 108, 31), (111, 114, 35), (106, 109, 38)):
+        a.platform(x0, x1, y)
+    a.material_zones = [(0, 'rooftop'), (104, 'asphalt')]
+    a.buildings = list(OPENING_ROOF_BUILDINGS)
+    a.backdrop = BACKDROP[:2]                    # 港邊欄杆的近前景不屬於屋頂
+    a.region(16, 18, roof - 2, roof - 1, 'maintenance_wall')
+    a.region(33, 43, roof - 4, roof - 1, 'poured_concrete')
+    a.region(83, 86, far_roof - 2, far_roof - 1, 'maintenance_wall')
+    a.region(51, 51, roof + 2, yard - 1, 'dark_brick')
+    a.region(60, 60, far_roof + 2, yard - 1, 'concrete')
+    a.region(103, 103, far_roof + 2, yard - 1, 'concrete')
+
+    # 晾衣服的屋頂：住戶的東西。
+    a.prop('rooftop__stairwell_hut', 1, y=roof - 1)
+    a.prop('rooftop__rain_collecting_barrel', 8, y=roof - 1)
+    a.prop('rooftop__clothesline', 10, y=roof - 1)
+    a.prop('broadcast_roof__exhaust_vent', 16, y=roof - 3)   # 冷氣管的出風口
+    a.prop('rooftop__skylight_hatch', 21, y=roof - 1)
+    a.prop('rooftop__rusty_water_tank', 25, y=roof - 1, dx=4)
+    a.prop('rooftop__dish_pair', 35, y=roof - 5)
+    a.prop('rooftop__cut_cable_box', 41, y=roof - 5)
+    a.prop('common__crushed_boxes', 47, y=roof - 1)     # 送件的人跑過去時撞散的紙箱
+    # 巷子裡：左邊外牆是住戶的冷氣，水面漂著他掉的東西。
+    a.prop('rain_chase_alley__pallet_pile', 57, y=yard - 1, dx=-2)
+    a.prop('puddle', 53, y=yard - 1)
+    # 收帳人守著的屋頂：工作燈朝巷子照，椅子和紙箱是他們搬上來的。
+    a.prop('rooftop__folding_chairs_boxes', 68, y=far_roof - 1)
+    a.prop('rooftop__antenna_forest', 74, y=far_roof - 1)
+    a.prop('broadcast_roof__exhaust_vent', 83, y=far_roof - 3)
+    a.prop('rooftop__rusty_water_tank', 90, y=far_roof - 1)
+    a.prop('rooftop__rope_coil_hook', 99, y=far_roof - 1)
+    # 巷底
+    a.prop('rain_chase_alley__ac_stack', 115, y=yard - 1)
+    a.prop('rain_chase_alley__wet_laundry', 105, y=35, support='wall')
+    a.prop('rain_chase_alley__alley_dumpster', 119, y=yard - 1)
+    a.prop('puddle', 124, y=yard - 1)
+    a.prop('common__crushed_boxes', 127, y=yard - 1)    # 泡爛的送件箱，卡在排水口
+    a.prop('harbor_street__steam_manhole', 130, y=yard - 1)
+    a.prop('anchor_phone_booth__trash_bags', 133, y=yard - 1)
+    a.prop('pawnshop_front__tire_stack', 143, y=yard - 1)
+
+    a.fixed_lamps({(7, 18): 'bulkhead_wall', (101, 22): 'bulkhead_wall', (123, 36): 'gooseneck_sign', (139, 36): 'bulkhead_wall'}, energy=0.9)
+    a.fixed_lamps({(42, 18): 'obstruction_beacon'}, glow=0.5, energy=0.5)
+    a.fixed_lamps({(62, 24): 'tripod_flood'})   # 收帳人的燈，打得壞
+    a.stand(9, 'P', row=roof - 1)
+    a.encounter('屋頂守衛', 72, 86, [(79, 'k', far_roof - 1)])
+    a.put(38, roof - 5, 'c')
+    a.stand(140, '⇲', row=yard - 1)
+    a.stand(128, '♬', row=yard - 1)
+    # 台詞（故事線定稿）：巷子邊一句、上了對面屋頂一句；爬到巷底聽得到街上的廣播。湯票那句撿起來時自己播。
+    a.trigger(45, 'ch1_o_gap', row=roof - 1)
+    a.trigger(64, 'ch1_o_lamp', row=far_roof - 1)
+    a.trigger(108, 'ch1_p01_announce')
+    a.zone(0, 'rooftop')
+    # 巷底那兩段是地基，屋頂的樓板才是鋼樑；月光從巷子上方照下來，兩邊屋頂的擺設才看得出輪廓。
+    masonry = {'style': 'masonry', 'start': 14, 'min_level': 0.2, 'fade_depth': 150, 'fade': 0.6, 'lip_shadow': 0.7}
+    a.map_extra |= {'ground_section': [masonry], 'foreground_row': yard,
+                    'key_light': DEPTH_EXTRA['rooftop']['key_light'] | {'x': 56, 'y': 8, 'energy': 0.5, 'light_radius': 900}}
+    a.features = {'landmark': '對面屋頂上收帳人的工作燈（x=62）：一上屋頂就看得到', 'vertical': '兩棟屋頂、機房頂與巷底',
+                  'loop': '掉進巷子可以從左邊外牆的踏板爬回屋頂', 'reward': '機房頂的信用點（x=38）'}
     return a
 
 
@@ -1406,6 +1521,8 @@ NPCS = {
                            talks=[('ch1_dispatch_label_fare', 0)]),
     'ch1_umbrella_stand': dict(name='傘桶', speaker='label', rig='', loop='', facing=1, kind=1, prompt='{interact} 看傘桶',
                                talks=[('ch1_t_umbrella_stand', 0), ('ch1_t_umbrella_stand_revisit', 1)]),
+    'ch1_guard_cabinet': dict(name='守衛櫃', speaker='note', rig='', loop='', facing=1, kind=1, prompt='{interact} 拿護板',
+                              talks=[('ch1_o_guard_note', 0)], spawn_unless_flag='ability_block'),
     'ch1_duty_roster': dict(name='值班表', speaker='label', rig='', loop='', facing=1, kind=1, prompt='{interact} 看值班表',
                             talks=[('ch1_t_duty_roster', 0)]),
     # 序章：老K在店後的櫃台邊等你試完；住宅目錄與服務單是自願閱讀的紙本。
@@ -1661,9 +1778,10 @@ THEMES = {
     # 區域 -> (地形材質, 立面清單, 室內牆面貼圖, 鏤空機率, 天空, 道具資料夾)
     'pawnshop': ('concrete', ['shopfront', 'brick_block'], 'brick', 0.0, 'sky_storm_steel', ['pawnshop_front', 'pawnshop_kitchen', 'basement_door', 'harbor_street', 'radio_workbench']),
     'rooftop': ('rooftop', ['apartment', 'brick_block'], None, 0.22, 'sky_storm_steel', ['rooftop']),
+    'opening_roof': ('rooftop', ['apartment', 'brick_block'], None, 0.22, 'sky_storm_steel', ['rooftop', 'rain_chase_alley', 'harbor_street', 'anchor_phone_booth', 'dawn_noodle_stall', 'pawnshop_front', 'broadcast_roof']),
     'street': ('asphalt', ['shopfront', 'apartment', 'shutter_block'], None, 0.22, 'sky_storm_steel', ['harbor_street', 'neon_market', 'night_harbor', 'pawnshop_front', 'rooftop', 'dawn_noodle_stall', 'door_parts']),
     'booth_alley': ('asphalt', ['shutter_block', 'apartment'], None, 0.22, 'sky_storm_steel', ['anchor_phone_booth', 'rain_chase_alley']),
-    'warehouse': ('concrete', ['warehouse'], 'hangar_wall', 0.0, 'sky_storm_steel', ['dock_warehouse', 'abandoned_factory', 'mezzanine', 'sluice_hall', 'door_parts']),
+    'warehouse': ('concrete', ['warehouse'], 'hangar_wall', 0.0, 'sky_storm_steel', ['dock_warehouse', 'abandoned_factory', 'mezzanine', 'sluice_hall', 'door_parts', 'weapon_racks']),
     'vault': ('concrete', ['warehouse'], 'hangar_wall', 0.0, 'sky_storm_steel', ['dock_warehouse', 'abandoned_factory', 'mezzanine', 'sluice_hall', 'factory_office']),
     'lounge': ('facility_floor', ['facility_wall'], 'lounge_wall', 0.0, 'sky_storm_steel', ['revival_lounge', 'factory_office']),   # 牆照過場舞台：暖色木牆（NE-462）
     'prologue': ('prologue_concrete', ['shopfront', 'brick_block'], 'brick', 0.0, 'sky_storm_steel', ['pawnshop_front', 'pawnshop_kitchen', 'harbor_street', 'radio_workbench', 'revival_lounge', 'weapon_racks']),
@@ -1752,7 +1870,6 @@ def write_theme(area, theme_key):
 # 每個區域的劇情接點：進場過場、機關頻道播放的場景（劇本在 tools/story/build_ch1_story.py 產生）
 # done／cleared：真實機關頻道啟動或解除時寫入的劇情旗標（任務目標與後續對話都讀它，不由場景代替世界事件）。
 STORY = {
-    'prologue': dict(intro='ch1_p01_door'),
     'street': dict(durable=True, cleared={'arena_street_blockade': 'ch1_street_route_open'}),
     'warehouse': dict(durable=True, channels={'watchdog_gate': 'ch1_c11_watchdog'},
                       done={'watchdog_gate': 'watchdog_defeated', 'flood_c': 'ch1_flood_gate_open'}),
@@ -2055,6 +2172,8 @@ def build_rooftop():
     # 沒過去只是掉回屋頂地面，不會卡住；不放字。
     area.platform(42, 43, 42)
     area.put(43, 41, 'c')
+    # 剪曬衣繩用的匕首掛在曬衣架腳邊（NE-637）：原本放在當舖後空地，會比街上的熱刃早拿到。
+    area.put(49, 49, 'u')
     # 維修架上一盞小小的紅色警示燈（高處的維修點本來就會有；也讓玩家注意到這截架子）。燈具寫明、壓低，不閃。
     area.fixed_lamps({(42, 41): "obstruction_beacon"}, glow=0.5, energy=0.5)
     # 茶座旁的工作燈寫明款式：這一格照區域的供電會擲成壞燈，茶座整個看不見（BG-124）。
@@ -2089,6 +2208,12 @@ def build_street():
     area.chars.discard('X')
     area.res_overrides = {'Ẋ': 'res://data/props/ch1_street_secret_wall.tres'}
     area.trigger(27, 'ch1_b_street_chatter')
+    # 破掉的蒸汽管擋在往市集高台的路上（NE-637）：滑步第一次真的用得到的地方。
+    area.put(44, 51, '♨')
+    # 收帳人封住的路口：兩棟樓之間的天橋底下放下一扇鐵捲門，聽完鷺的工作才會打開（NE-637）。第一趟走到這裡就知道菜車為什麼沒來。
+    area.platform(77, 85, 24)
+    area.put(81, 31, '⛒')
+    area.trigger(77, 'ch1_o_blocked', row=31)
     area.put(29, 51, 'Ⓕ')
     area.put(32, 51, 'Ⓦ')
     # 一棟一棟排好的樓（BG-114，規則見 design/22-living-scenes/VISUAL_CLUTTER.md）：原本三套牆的零件與顏色，一棟一種窗、一種窗距、一種窗光；
@@ -2263,6 +2388,10 @@ def build_warehouse_pair():
     # 進門就讀得到的值班表（NE-606）；哨子那條路過關後，後門裡面有人聊天。
     front.prop('dock_warehouse__duty_roster', 12, y=45, dx=4, support='wall')
     front.put(12, 48, '⒟')
+    # 守衛櫃（NE-637）：進門第一件看到的東西，裡面掛著前臂護板；原本這裡的棧板拿掉。
+    front.props = [p for p in front.props if (p['id'], p['x']) != ('dock_warehouse__wrapped_pallets', 8)]
+    front.prop('weapon_racks__guard_cabinet', 7, y=48, react='guard_cabinet')
+    front.put(8, 48, '⛉')
     front.map_extra = getattr(front, 'map_extra', {})
     front.map_extra['voices'] = [{'cell': [70, 48], 'speaker': 'wh_guard'}, {'cell': [71, 48], 'speaker': 'wh_guard_b'}]
     # 看門狗的場地（NE-606）：放低的吊車橫梁在底座與貨櫃之間，她跳得上去，狗從上面撲、從底下鑽，鍊子就繞住它。
@@ -2274,7 +2403,6 @@ def build_warehouse_pair():
     front.prop('dock_warehouse__guard_chair', 68, y=48, dx=6)
     front.prop('door_parts__steel_frame', 70, y=48, support='wall')
     front.prop('door_parts__steel_leaf', 70, y=48, dx=5, support='wall')
-    front.prop('pallet_stack', 4)
     front.prop('mezzanine__abandoned_cart', 112)
     front.prop('forklift', 143)
     front.prop('abandoned_factory__hook_chain', 126, y=36, support='ceiling')   # 卸貨坑上方的吊鉤
@@ -2516,7 +2644,7 @@ def main():
     write_training_files()
     os.makedirs(LEVEL_DIR, exist_ok=True)
     os.makedirs(THEME_DIR, exist_ok=True)
-    areas = [build_prologue(), build_pawnshop(), build_rooftop(), build_street(), build_booth_alley(), *build_warehouse_pair(), build_handoff(), build_lounge(), build_stall()]
+    areas = [build_opening_roof(), build_prologue(), build_pawnshop(), build_rooftop(), build_street(), build_booth_alley(), *build_warehouse_pair(), build_handoff(), build_lounge(), build_stall()]
     problems = []
     for a in areas:
         problems += a.check()
@@ -2538,8 +2666,9 @@ def main():
         extra.update(DEPTH_EXTRA.get(a.id, {}))  # 只給第一章自己的區域（第二章也有 pawnshop、rooftop）
         a.grid.write(a.id, (LEVEL_DIR, f'{PREFIX}_{a.id}_map.json'), extra)
     by_id = {a.id: a for a in areas}
-    write_level(by_id['prologue'], scenery_reacts='true', display_name='巢蛋當舖（試貨）', skip_portal='&"prologue_exit"',
-                skip_flags='PackedStringArray("ch1_prologue_skipped", "ch1_prologue_exit")', skip_label='"略過序章"',
+    write_level(by_id['prologue'], scenery_reacts='true', display_name='巢蛋當舖（試貨）')
+    write_level(by_id['opening_roof'], scenery_reacts='true', skip_portal='&"opening_yard"',
+                skip_flags='PackedStringArray("ch1_prologue_skipped", "ch1_prologue_exit", "ch1_opening_done", "ability_dash")', skip_label='"略過序章"',
                 skip_note='"直接回店裡吃晚飯，操作說明在暫停選單。"',
                 skip_label_i18n='Dictionary[String, String]({"ja": "序章をスキップ", "en": "Skip prologue"})',
                 skip_note_i18n='Dictionary[String, String]({"ja": "このまま店に戻って夕飯を食べる。操作説明はポーズ画面にある。", "en": "Go straight back to the shop for dinner. The controls are in the pause menu."})')

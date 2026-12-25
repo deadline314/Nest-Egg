@@ -268,6 +268,8 @@ static func _solid_here(prop: PropNode, local: Vector2) -> bool:
 ## 打在 at（世界座標），來的方向 along。wide：近戰與爆炸，整件都算打到；子彈要離燈夠近才算打中燈。
 ## blade：近戰砍的，留下的是一道刀痕，不是彈孔；爆炸不留彈孔，只震裂玻璃。
 func struck(at: Vector2, along: Vector2, by_player := true, wide := false, blade := false, point_blank := false) -> void:
+	if not is_visible_in_tree():
+		return   # 換成另一件、或劇情還沒擺出來的，打不到
 	along = along.normalized() if along.length_squared() > 0.0001 else Vector2.RIGHT
 	if not HARMLESS.any(func(kind: StringName) -> bool: return _kinds.has(kind)) and not by_player:
 		return
@@ -1115,7 +1117,8 @@ func _draw() -> void:
 # --- 存檔（WorldState）------------------------------------------------------
 
 func state_key() -> String:
-	return "impact:%s@%d,%d" % [data.id, roundi(_prop.home.x), roundi(_prop.home.y)]
+	var at := _prop.global_position if _prop.get_parent() is PropReaction else _prop.home   # 換上的那一件的 home 是相對位置
+	return "impact:%s@%d,%d" % [data.id, roundi(at.x), roundi(at.y)]
 
 
 func capture_state() -> Variant:

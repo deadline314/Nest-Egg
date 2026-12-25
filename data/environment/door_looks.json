@@ -2,6 +2,10 @@
   "default": "steel",
   "areas": [
     [
+      "opening_roof",
+      "wood"
+    ],
+    [
       "pawnshop",
       "wood"
     ],

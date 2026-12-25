@@ -24,6 +24,8 @@ const CAP_HEIGHT := 8.0
 @export var varied_roofline := false
 @export var ground_height := GROUND_HEIGHT
 @export var body_height := BODY_HEIGHT
+## 地面以下那幾層（below）每層多高（像素）；0 代表和 body_height 一樣。屋頂後面是隔一條街的樓（畫得小）、腳下是自己這棟（正常大小）時用。
+@export var below_height := 0.0
 @export var cap_height := CAP_HEIGHT
 ## 棟與棟之間的矮牆：不是樓、沒有門，故意比主角矮，上面才露得出天際線（一樓要放得下門的檢查不管它）。
 @export var low_wall := false

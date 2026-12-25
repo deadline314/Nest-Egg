@@ -13,11 +13,14 @@ func run() -> void:
 	await _test_pawned()
 	await _test_skipped_question()
 	await _test_handed_back()
+	await _test_street_and_call()
+	await _test_blade()
 	GameState.start_new_run(GameState.difficulties[1])
 
 
 func _open(path: String, ticket := true, flags: Array[StringName] = []) -> Level:
 	GameState.start_new_run(GameState.difficulties[1])
+	Unlocks.begin_run(false)
 	for flag in flags:
 		GameState.set_flag(flag, true)
 	if ticket:
@@ -66,6 +69,10 @@ func _test_walk_through() -> void:
 	level.player._try_dash(1.0)
 	await _settle(func() -> bool: return GameState.has_flag(OpeningErrand.DONE) or Story.was_seen(OpeningErrand.LIT))
 	check(Story.was_seen(OpeningErrand.LIT), "one slide and they talk about the light")
+	_errand(level)._on_scene_finished(OpeningErrand.LIT)
+	for node in level.find_children("*", "Portal", true, false):
+		if (node as Portal).data.target_level == STREET:
+			check(QuestMapIndex.portal_is_open((node as Portal).data, GameState.world_flags), "and the front door opens")
 	await end_level(level)
 
 
@@ -103,6 +110,74 @@ func _test_skipped_question() -> void:
 	errand._physics_process(0.0)
 	check(GameState.has_flag(OpeningErrand.KEPT) and StoryItems.holds(OpeningErrand.ITEM), "leaving the question open keeps the ticket")
 	await end_level(level)
+
+
+## 上街看到路口被封、回店裡接到鷺的電話，才吃得到飯；路口聽完工作才打開。
+func _test_street_and_call() -> void:
+	var shut := await _open(STREET, true, [OpeningErrand.RETURNING, OpeningErrand.DASH, OpeningErrand.DONE])
+	var gate := _roadblock(shut)
+	check(gate != null and not gate.is_open, "the collectors keep the junction closed at first")
+	_errand(shut)._on_scene_finished(OpeningErrand.BLOCKED)
+	check(GameState.has_flag(OpeningErrand.CHECKED), "seeing the closed junction is remembered")
+	await _check_steam(shut)
+	check(not Story.scene_available(&"ch1_b_dinner"), "dinner waits for the call")
+	await end_level(shut)
+	var shop := await spawn_level((load(SHOP) as LevelData).duplicate() as LevelData)
+	await _settle(func() -> bool: return GameState.has_flag(&"ch1_prologue_exit"))
+	check(Story.was_seen(OpeningErrand.CALL) and GameState.has_flag(&"ch1_prologue_done"), "back at the shop the phone rings")
+	check(Story.scene_available(&"ch1_b_dinner"), "and dinner can start")
+	await end_level(shop)
+	GameState.set_flag(&"ch1_heard_brief", true)
+	var open := await spawn_level((load(STREET) as LevelData).duplicate() as LevelData)
+	check(_roadblock(open).is_open, "after the job is explained the junction is open")
+	check(not Story.scene_available(OpeningErrand.BLOCKED), "and nobody calls it closed any more")
+	await end_level(open)
+
+
+## 破管子的蒸汽：走進去會燙到，滑過去不會。
+## 街上拿刀的收帳人倒下，刀就掉在地上。
+func _test_blade() -> void:
+	var level := await _open(STREET, false, [&"ch1_heard_brief", OpeningErrand.CHECKED])
+	check(not Unlocks.has(&"melee"), "she has no blade when she reaches the street")
+	var brutes := level.get_tree().get_nodes_in_group(&"enemies").filter(func(node: Node) -> bool: return (node as Enemy).data.id == &"collector_brute")
+	check(not brutes.is_empty(), "a collector with a blade stands on the street")
+	if not brutes.is_empty():
+		(brutes[0] as Enemy).health.take_damage(DamageInfo.create(9999, Combat.Team.PLAYER, &"test"))
+		await physics_frames(6)
+		check(level.get_tree().get_first_node_in_group(Enemy.UNLOCK_DROP) != null, "his blade falls when he does")
+	await end_level(level)
+
+
+func _check_steam(level: Level) -> void:
+	var player := level.player
+	for node in level.find_children("*", "SteamValve", true, false):
+		var pipe := node as SteamValve
+		if pipe.data.leak_damage == 0:
+			continue
+		var cloud := pipe.screen_rect()
+		var left := Vector2(cloud.position.x - 24.0, pipe.global_position.y)
+		player.global_position = left
+		player.velocity = Vector2.ZERO
+		await physics_frames(4)
+		var full := player.health.current
+		player._try_dash(1.0)
+		for i in 60:
+			await physics_frames(1)
+			if player.global_position.x > cloud.end.x + 12.0:
+				break
+		check(player.global_position.x > cloud.end.x and player.health.current == full, "a slide goes through the broken pipe unhurt")
+		player.global_position = Vector2(cloud.get_center().x, pipe.global_position.y)
+		await physics_frames(40)
+		check(player.health.current < full, "standing in the steam hurts")
+		return
+	check(false, "the street has a pipe that keeps leaking")
+
+
+func _roadblock(level: Level) -> Gate:
+	for node in level.find_children("*", "Gate", true, false):
+		if (node as Gate).data.open_flag == &"ch1_heard_brief":
+			return node as Gate
+	return null
 
 
 func _test_handed_back() -> void:

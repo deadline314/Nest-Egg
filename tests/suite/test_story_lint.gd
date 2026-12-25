@@ -89,26 +89,23 @@ func _test_locale_narration() -> void:
 	var flags_before := GameState.world_flags.duplicate(true)
 	Story._completed.erase(&"ch1_p02_talk")
 	Story._seen[&"ch1_p02_talk"] = true
-	Story._seen[&"ch1_p01_door"] = true
-	Story._completed[&"ch1_p01_door"] = true
+	Story._seen[&"ch1_o_counter"] = true
+	Story._completed[&"ch1_o_counter"] = true
 	GameState.world_flags["test_locale_progress"] = 7
 	var expected_seen := Story._seen.duplicate(true)
 	var expected_completed := Story._completed.duplicate(true)
 	var expected_flags := GameState.world_flags.duplicate(true)
-	var narration := {"zh": "沉港市的下層港區，雨沒有停過，水位每晚都在漲。", "ja": "沈港市の下層港区。雨がやんだことはなく、水位は毎晩上がっていく。", "en": "In the Lower Harbor of Sinkport, the rain has never stopped, and the water climbs every night."}
-	var subtitles := {"zh": "巢蛋當舖", "ja": "巣卵質店", "en": "Nest Egg Pawnshop"}
+	var shop_names := {"zh": "巢蛋當舖", "ja": "巣卵質店", "en": "Nest Egg Pawnshop"}
 	for language: String in ["ja", "en", "zh"]:
 		check(Story.set_language(language), "the prologue supports %s" % language)
 		var validation := Story.validate()
 		check(validation.is_empty(), "loaded story validates in %s: %s" % [language, validation])
 		var issues := Story.lint()
 		check(issues.is_empty(), "loaded story lints in %s: %s" % [language, issues])
-		var opening: Array = Story._scenes["ch1_p01_door"]["steps"]
-		check(opening[1]["lines"][0] == narration[language] and opening[3]["sub"] == subtitles[language], "real prologue narration and subtitle display %s" % language)
-		if language == "ja":
-			check(opening.any(func(step: Dictionary) -> bool:
-				return step.get("speaker") == "old_k" and str(step.get("text", "")).contains(subtitles["ja"])
-			), "the Japanese prologue subtitle and Old K dialogue use the same pawnshop name")
+		var opening: Array = Story._scenes["ch1_o_counter"]["steps"]
+		check(opening.any(func(step: Dictionary) -> bool:
+			return step.get("speaker") == "old_k" and str(step.get("text", "")).contains(shop_names[language])
+		), "Old K's first line names the pawnshop in %s" % language)
 		check(Story._seen == expected_seen and Story._completed == expected_completed and GameState.world_flags == expected_flags, "switching to %s preserves seen/completed/world_flags snapshots" % language)
 	Story._seen.assign(seen_before)
 	Story._completed.assign(completed_before)

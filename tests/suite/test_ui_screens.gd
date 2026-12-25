@@ -427,7 +427,7 @@ func _test_pause_info() -> void:
 func _test_pause_language() -> void:
 	var original := Story.language
 	var menu := PauseMenu.new()
-	var training := load("res://data/levels/ch1_prologue.tres") as LevelData
+	var training := load("res://data/levels/ch1_opening_roof.tres") as LevelData
 	menu.skip_label = training.skip_label
 	menu.skip_note = training.skip_note
 	menu.skip_label_i18n = training.skip_label_i18n

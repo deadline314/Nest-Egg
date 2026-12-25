@@ -18,6 +18,8 @@ extends Resource
 ## 蒸汽持續幾秒、散去後幾秒才能再用。
 @export_range(1.0, 15.0) var screen_seconds: float = 6.0
 @export_range(0.0, 30.0) var cooldown_seconds: float = 8.0
+## 大於 0＝破掉的管子（NE-637）：一直噴、關不掉，走進去會被燙到並推回來，用滑的過得去。
+@export_range(0, 4) var leak_damage: int = 0
 
 
 func hint_for(language: String) -> String:

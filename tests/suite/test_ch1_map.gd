@@ -3,7 +3,7 @@ extends TestSuite
 ## 第一章（傘）的地圖（ST-6）：八個區域都能解析、出入口互相對得上、從當舖走得到每一個區域、敵人名單與分佈、
 ## 道具只有該放的、新遊戲從當舖開始、依序走過每個出入口時玩家出現在對應的位置、世界在區域之間保留。
 
-const IDS: Array[String] = ["prologue", "pawnshop", "rooftop", "street", "booth_alley", "warehouse", "vault", "handoff", "lounge", "stall", "pawnshop_dawn"]
+const IDS: Array[String] = ["opening_roof", "prologue", "pawnshop", "rooftop", "street", "booth_alley", "warehouse", "vault", "handoff", "lounge", "stall", "pawnshop_dawn"]
 const ROSTER_PATH := "res://data/combat/chapter_rosters.json"
 const RosterRules := preload("res://tests/helpers/roster_rules.gd")
 const DESIGN_PATH := "res://data/levels/ch1_design.json"
@@ -12,13 +12,11 @@ const MIN_ENCOUNTERS := 22
 const MAX_ENCOUNTERS := 26
 const MIN_WAVE_ZONES := 4
 const NEW_KIND_GAP := 12.0
-## 劇情：不由玩家發起、自己播出的動畫過場（ST-68 起每章 3～4 場，見 design/13-story-v2/CUTSCENE_PLAN.md §1）：序章開場、出門、初次建檔、回家，其餘用氣泡、廣播與人物對話。
+## 劇情：不由玩家發起、自己播出的動畫過場（ST-68 起每章 3～4 場，見 design/13-story-v2/CUTSCENE_PLAN.md §1）：第一次回店、出門、初次建檔、回家，其餘用氣泡、廣播與人物對話。
 ## 玩家走過去和人說話才開始的舞台談話（屋頂的鷺、復原館與麵攤的阿梨，ST-9）不算在內，但一樣要通過構圖檢查。
 const MAX_CUTSCENES := 4
-## 開場後第一次回店（NE-637）會頂掉原本的開門那一場，兩場只會播其中一場，所以只算一場；ch1_p01_door 刪掉時這一行一起刪。
-const REPLACES_DOOR := &"ch1_o_counter"
 ## ch1_c14_home：CUTSCENE_PLAN.md CH1-3 上限 80 秒；NE-500 補上地下室門與本子的結尾後預估約 63 秒，預算 70 秒（廚房那一段本身約 50 秒）；ST-82 台詞把話講完整，放寬到 72 秒。
-const CUTSCENE_BUDGETS := {"ch1_p01_door": 40.0, "ch1_b_street_in": 20.0, "ch1_c09_wake": 45.0, "ch1_c14_home": 72.0}
+const CUTSCENE_BUDGETS := {"ch1_o_counter": 40.0, "ch1_b_street_in": 20.0, "ch1_c09_wake": 45.0, "ch1_c14_home": 72.0}
 ## 同一區域相鄰兩個氣泡觸發點至少相隔這麼多格（約兩個螢幕寬），不讓地圖對話一個接一個。
 const MIN_BUBBLE_GAP := 18
 const FIRST_ENEMY_DISTANCE := 18
@@ -79,16 +77,16 @@ func _load_all() -> void:
 
 
 func _test_traversal_hints() -> void:
-	# 資訊減法（NE-510 的清單、NE-462 地圖改位置）：第一章只留三塊關卡教不會的看板——電話亭備份、格擋反彈、終結技；
+	# 資訊減法（NE-510 的清單、NE-462 地圖改位置）：第一章只留兩塊關卡教不會的看板——電話亭備份、終結技（格擋的提示由開放表在拿到護板時顯示，NE-636）；
 	# 其他的改由地形、擺設與互動提示教。
 	var kept := PackedStringArray()
 	for id in _layouts:
 		for hint: Dictionary in (_layouts[id] as LevelLayout).hints:
 			kept.append(str(hint["text"]).get_slice("，", 0))
 	kept.sort()
-	var expected := PackedStringArray(["{block} 在子彈命中前按下", "{interact} 在電話亭備份", "{melee} 終結頭上有青色菱形的敵人"])
+	var expected := PackedStringArray(["{interact} 在電話亭備份", "{melee} 終結頭上有青色菱形的敵人"])
 	expected.sort()
-	check(kept == expected, "chapter one keeps only the three boards the level cannot teach: %s" % kept)
+	check(kept == expected, "chapter one keeps only the two boards the level cannot teach: %s" % kept)
 
 
 func _test_pawnshop_umbrella_stand() -> void:
@@ -122,7 +120,7 @@ func _test_data() -> void:
 		var data := _datas[id]
 		var layout := _layouts[id]
 		check(layout.is_valid() and layout.warnings.is_empty(), "%s parses without warnings %s" % [id, layout.warnings])
-		var expected_height := 56 if id in ["street", "warehouse", "vault", "rooftop"] else 24
+		var expected_height := 56 if id in ["street", "warehouse", "vault", "rooftop"] else 48 if id == "opening_roof" else 24
 		check(layout.height == expected_height and data.height == expected_height, "%s uses its authored %d-tile room height" % [id, expected_height])
 		check(data.persistent_world, "%s keeps the world between areas" % id)
 		check(str(data.id) == "ch1_%s" % id, "%s has a matching level id (%s)" % [id, data.id])
@@ -220,10 +218,10 @@ func _test_portals() -> void:
 					if (other["resource"] as PortalData).id == portal.target_portal:
 						found = true
 				check(found, "%s: portal %s arrives at an existing portal (%s in %s)" % [id, portal.id, portal.target_portal, target_id])
-	check(locked == 2, "two locked doors: the basement and the market road (%d)" % locked)
-	# 從新遊戲的序章出發，沿著出入口走得到每一個區域。
-	var seen: Dictionary[String, bool] = {"prologue": true}
-	var queue: Array[String] = ["prologue"]
+	check(locked == 3, "three locked doors: the basement, the market road and the flooded back alley (%d)" % locked)
+	# 從新遊戲的屋頂出發，沿著出入口走得到每一個區域。
+	var seen: Dictionary[String, bool] = {"opening_roof": true}
+	var queue: Array[String] = ["opening_roof"]
 	while not queue.is_empty():
 		var current: String = queue.pop_front()
 		for target: String in edges[current]:
@@ -231,7 +229,7 @@ func _test_portals() -> void:
 				seen[target] = true
 				queue.append(target)
 	for id in IDS:
-		check(seen.has(id), "%s can be reached from the pawnshop by walking through portals" % id)
+		check(seen.has(id), "%s can be reached from the first roof by walking through portals" % id)
 	# 單向：從倉庫去復原館之後，復原館沒有回倉庫的門。
 	check(not edges["lounge"].has("vault") and not edges["lounge"].has("warehouse"), "the upper walkway is one way")
 	check(edges["warehouse"].has("vault") and edges["vault"].has("warehouse"), "the warehouse and the vault connect both ways")
@@ -499,15 +497,15 @@ func _test_items() -> void:
 			placeable += 1
 	check(docs > 0 and docs == placeable, "every chapter-one document picked up in the world is placed once (%d placed, %d in the catalog)" % [docs, placeable])
 	key_items.sort()
-	check(key_items == PackedStringArray(["ch1_data_disk", "ch1_dock_hook"]), "two things with an owner lie around: the data disk and the dock hook (%s)" % [key_items])
+	check(key_items == PackedStringArray(["ch1_data_disk", "ch1_dock_hook", "ch1_soup_ticket"]), "three things with an owner lie around: the data disk, the dock hook and the soup ticket (%s)" % [key_items])
 	check(weapons == 1, "one optional weapon: the dagger (%d)" % weapons)
 
 
 func _test_entry_point() -> void:
-	# 新遊戲從序章開始（Main 的入口與第一個區域一致），序章的出口接到當舖。
+	# 新遊戲從開場的屋頂開始（NE-637；Main 的入口與第一個區域一致），巷底的後門接到當舖。
 	var main_script := load("res://game/main.gd") as GDScript
 	# 起點由 data/release/campaign.json 決定（各累積版本共用），Main 的新遊戲讀它。
-	check(CampaignEdition.current().first_level == path_of("prologue") and main_script.source_code.contains("CampaignEdition.current().first_level"), "a new game starts at the prologue")
+	check(CampaignEdition.current().first_level == path_of("opening_roof") and main_script.source_code.contains("CampaignEdition.current().first_level"), "a new game starts on the rooftops")
 
 
 # ---------------------------------------------------------------------------
@@ -526,6 +524,8 @@ func _test_story_hooks() -> void:
 			for op in StoryOutcomes.operations(scene):
 				if str(op.get("kind", "")) == "flag":
 					flags_set[StringName(str(op["id"]))] = true
+	for flag: String in (load("res://data/story/ch1_kasa.json") as JSON).data["derived_flags"]:
+		flags_set[StringName(flag)] = true   # 由別的旗標推得的，不另外寫
 	for id in _datas:
 		for flag: StringName in _datas[id].channel_done_flags.values() + _datas[id].channel_cleared_flags.values():
 			flags_set[flag] = true
@@ -545,7 +545,7 @@ func _test_story_hooks() -> void:
 				check(flags_set.has((resource as PortalData).requires_flag), "%s: some scene sets the flag that opens %s (%s)" % [id, (resource as PortalData).id, (resource as PortalData).requires_flag])
 	check(str(Story.death_scene_entry(&"ch1_kasa", &"flood", 1).get("scene", "")) == "ch1_c09_wake", "the first death plays the recovery room scene (before the respawn)")
 	check(Story.respawn_scene_ids(&"ch1_kasa", 0).is_empty(), "no death, no recovery scene")
-	check(_datas["prologue"].intro_scene == &"ch1_p01_door" and _datas["pawnshop"].intro_scene == &"", "the prologue opening starts a new game and the pawnshop no longer replays the old opening")
+	check(_datas["opening_roof"].intro_scene == &"" and _datas["prologue"].intro_scene == &"" and _datas["pawnshop"].intro_scene == &"", "nothing plays by itself on the way in; the counter scene waits for the ticket")
 
 
 ## 劇情編排（ST-12）：過場全章 3 次且各自在預算內、沒有鎖操作的舊式過場文字、氣泡觸發點不擠在一起、
@@ -582,7 +582,7 @@ func _test_narrative() -> void:
 		var mode := str(Story._scenes[id].get("mode", ""))
 		# 疊加（overlay）動畫是蓋在遊戲畫面上的對話與選擇面板，不是換舞台的過場；
 		# 同一場過場裡接著播的段落（被 then／選項接續、同一個舞台）算在原本那一場。
-		if mode == "animated" and not bool(Story._scenes[id].get("overlay", false)) and not _continuations().has(id) and not _talk_entries().has(id) and StringName(id) != REPLACES_DOOR:
+		if mode == "animated" and not bool(Story._scenes[id].get("overlay", false)) and not _continuations().has(id) and not _talk_entries().has(id):
 			animated.append(id)
 		elif mode == "cinematic":
 			cinematic.append(id)
@@ -694,7 +694,7 @@ func _test_staging() -> void:
 		if not str(id).begins_with("ch1_") or str(scene.get("mode", "")) != "animated":
 			continue
 		if not bool(scene.get("overlay", false)) and not _continuations().has(id) and not _talk_entries().has(id):
-			checked += int(id != REPLACES_DOOR)
+			checked += 1
 		elif not bool(scene.get("overlay", false)):
 			talks += 1
 		var problems := CutsceneChecker.staging_problems(str(id), scene)
@@ -707,11 +707,11 @@ func _test_staging() -> void:
 func _test_replay() -> void:
 	GameState.start_new_run(GameState.difficulties[1])
 	Story.reset_progress()
-	check(Story.replayable_scenes().is_empty() and not Story.replay(&"ch1_p01_door"), "nothing can be replayed before it has been seen")
-	for id: StringName in [&"ch1_p01_door", &"ch1_c09_wake", &"ch1_c14_home"]:
+	check(Story.replayable_scenes().is_empty() and not Story.replay(&"ch1_b_street_in"), "nothing can be replayed before it has been seen")
+	for id: StringName in [&"ch1_b_street_in", &"ch1_c09_wake", &"ch1_c14_home"]:
 		Story._completed[id] = true
 	var listed := Story.replayable_scenes().map(func(entry: Dictionary) -> StringName: return entry["id"])
-	check(listed == [&"ch1_p01_door", &"ch1_c09_wake", &"ch1_c14_home"], "the three seen cutscenes are listed for the gallery in story order (%s)" % [listed])
+	check(listed == [&"ch1_b_street_in", &"ch1_c09_wake", &"ch1_c14_home"], "the three seen cutscenes are listed for the gallery in story order (%s)" % [listed])
 	check(Story.replayable_scenes().all(func(entry: Dictionary) -> bool: return not str(entry["title"]).is_empty() and entry["chapter"] == &"ch1_kasa"), "every gallery entry has a title and its chapter")
 	Story._completed[&"ch1_t_clinic_tray_prompt"] = true
 	check(not Story.can_replay(&"ch1_t_clinic_tray_prompt") and not Story.can_replay(&"ch1_t_ali_1"), "scenes with choices or map overlays cannot be replayed")
@@ -805,7 +805,7 @@ func _test_prefetch() -> void:
 			props_ok = ResourceLoader.exists(path)
 			break
 	check(props_ok, "the listed prop textures exist")
-	var stage_paths := AssetPrefetch.scene_texture_paths(&"ch1_p01_door")
+	var stage_paths := AssetPrefetch.scene_texture_paths(&"ch1_b_street_in")
 	check(stage_paths.size() > 0 and stage_paths.has("res://art/environment/stages/ch1_pawnshop_shop.webp"), "a scene lists its stage art (%d)" % stage_paths.size())
 	var sent := AssetPrefetch.warm_neighbors(_datas["pawnshop"])
 	check(sent > 0, "warming the neighbors of the pawnshop sends requests (%d)" % sent)
@@ -1173,6 +1173,8 @@ func _test_story_flags() -> void:
 	Story.reset_progress()
 	check(not GameState.has_flag(&"ch1_dinner_done"), "no flags at the start of a run")
 	Story.auto_skip = true
+	check(not Story.play(&"ch1_b_dinner"), "dinner waits until Egret has called (NE-637)")
+	GameState.set_flag(&"ch1_prologue_exit")
 	Story.play(&"ch1_b_dinner")
 	await frames(10)
 	check(GameState.has_flag(&"ch1_dinner_done"), "finishing the dinner bubbles sets its flag")
@@ -1593,7 +1595,7 @@ func _test_prologue() -> void:
 	Story.auto_skip = true
 	var level := await start_level(_datas["prologue"])
 	await physics_frames(10)
-	check(GameState.deaths == 0 and not GameState.has_flag(&"ch1_prologue_exit"), "a new game starts the prologue with no death and no exit")
+	check(GameState.deaths == 0 and not GameState.has_flag(&"ch1_prologue_exit"), "the practice yard starts with no death and no exit")
 	var bench := _station(level, &"ch1_training_workbench")
 	var platform := _station(level, &"ch1_training_platform")
 	var target := _station(level, &"ch1_training_target")
@@ -1685,7 +1687,7 @@ func _test_prologue() -> void:
 
 func _test_prologue_skip() -> void:
 	Story.auto_skip = true
-	var level := await start_level(_datas["prologue"])
+	var level := await start_level(_datas["opening_roof"])
 	await physics_frames(10)
 	var requested := [""]
 	level.area_requested.connect(func(path: String) -> void: requested[0] = path)

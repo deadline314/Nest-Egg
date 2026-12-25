@@ -4,7 +4,7 @@ extends HBoxContainer
 signal replay_requested(id: StringName)
 
 const DESCRIPTIONS := {
-	&"ch1_p01_door": ["重看凜在雨夜來到店門口的那一刻。", "雨の夜、凛が店の前に来たときを見返す。", "See Rin come to the shop door on that rainy night again."],
+	&"ch1_b_street_in": ["重看凜出門前，老K叫她帶傘的那一刻。", "凛が出かける前、老Kに傘を持っていけと言われたときを見返す。", "See Old K tell Rin to take an umbrella before she goes out again."],
 	&"ch1_c09_wake": ["重看凜醒來之後第一次建檔。", "凛が目を覚まして、初めて登録されたときを見返す。", "See Rin wake up and get registered for the first time again."],
 	&"ch1_c14_home": ["重看第一章結束時，凜回到店裡的那一刻。", "第1章の終わり、凛が店に帰ったときを見返す。", "See Rin come back to the shop at the end of Chapter 1 again."],
 }

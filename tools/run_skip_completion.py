@@ -35,8 +35,8 @@ def main():
              "core/run_flag_commit.gd", "core/run_destination.gd", "game/training_completion.gd",
              "core/run_snapshot.gd", "core/run_save_store.gd", "core/run_save_codec.gd",
              "autoload/game_state.gd", "autoload/story.gd", "autoload/gameplay_lock.gd",
-             "ui/radio_save_prompt.gd", "ui/pause_menu.gd", "data/levels/ch1_prologue.tres",
-             "data/levels/ch1_prologue_map.json", "data/levels/ch1_pawnshop.tres",
+             "ui/radio_save_prompt.gd", "ui/pause_menu.gd", "data/levels/ch1_opening_roof.tres",
+             "data/levels/ch1_opening_roof_map.json", "data/levels/ch1_pawnshop.tres",
              "data/story/ch1_kasa.json", "tools/prologue_play_probe.gd",
              "tests/probes/training_completion.gd", "tests/probes/skip_completion.gd",
              "tests/probes/skip_completion.tscn", "tools/run_skip_completion.py", "tools/runtime_probe.py"]
@@ -67,13 +67,12 @@ def main():
     # Each case owns its own Main, data profile and slot. Cold readers depend on
     # the exact primaries produced below and run only after all writers succeed.
     with ThreadPoolExecutor(max_workers=3) as executor:
-        for case in executor.map(run, ["skip", "cancel", "stale", "trained"]):
+        for case in executor.map(run, ["skip", "cancel", "stale"]):
             record(case)
     if any(not case["passed"] for case in receipt["cases"]):
         return 1
     for mode, primary in [("read", "skip-slot/result-primary.json"),
-                          ("cancel_read", "cancel-slot/original-primary.json"),
-                          ("trained_read", "trained-slot/result-primary.json")]:
+                          ("cancel_read", "cancel-slot/original-primary.json")]:
         slot = output / (mode + "-slot")
         slot.mkdir()
         original = (output / primary).read_bytes()

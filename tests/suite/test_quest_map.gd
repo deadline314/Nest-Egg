@@ -445,7 +445,7 @@ func _test_area_languages() -> void:
 			check(area.display_name_for("zh") == area.display_name and area.display_name_for("invalid") == area.display_name
 					and area.display_name_for("en") != area.display_name and area.display_name_for("ja") != area.display_name,
 					"formal area preserves source and provides both translated names: %s" % area.resource_path)
-	check(count == 30, "all thirty formal areas contribute to the three chapter layouts")
+	check(count == 31, "all thirty-one formal areas contribute to the three chapter layouts")
 	var older := LevelData.new()
 	older.display_name = "原地名"
 	check(older.display_name_for("en") == "原地名", "older areas retain their source name without translations")
@@ -468,8 +468,8 @@ func _test_area_languages() -> void:
 
 
 func _test_real_maps(maps: QuestMapIndex) -> void:
-	check(maps.areas.size() == 11, "eleven real chapter areas indexed (with the prologue and the handoff cabinet)")
-	check(maps.parse_count == 11, "each area parses once")
+	check(maps.areas.size() == 12, "twelve real chapter areas indexed (with the prologue and the handoff cabinet)")
+	check(maps.parse_count == 12, "each area parses once")
 	var count := maps.parse_count
 	for path: String in maps.areas:
 		var area: Dictionary = maps.areas[path]
@@ -1568,7 +1568,7 @@ func _test_city_map() -> void:
 	canvas.refresh()
 	check(_find_map_marker(canvas, "area:" + vault) != null and canvas._city_visited.size() == 1, "a seen door names the place behind it without counting it as visited")
 	check(canvas.world_kinds.has("open") and canvas.world_kinds.has("blocked") and not canvas.world_kinds.has("booth"), "the legend knows what is on this map: %s" % [canvas.world_kinds])
-	check(canvas.blocked_reasons(street).size() == 1, "the locked ways say what has to be done first: %s" % [canvas.blocked_reasons(street)])
+	check(canvas.blocked_reasons(street).size() == 2, "the locked ways say what has to be done first: %s" % [canvas.blocked_reasons(street)])
 	for level_path: String in maps.areas:
 		cells.clear()
 		for edge in maps.edges(level_path, {}):
@@ -1716,7 +1716,7 @@ func _test_required_route_steps() -> void:
 		"bypassing the street still requires the real disk pickup")
 	var route := ["ch1_street_route_open", "watchdog_defeated", "ch1_flood_gate_open"]
 	for mask in 8:
-		var flags := {"ch1_prologue_exit": true, "ch1_dinner_done": true, "ch1_heard_brief": true, "ledger_disk_obtained": true}
+		var flags := {"ch1_prologue_exit": true, "ch1_dinner_done": true, "ch1_heard_brief": true, "ledger_disk_obtained": true, "ch1_shop_open": true}
 		for i in route.size():
 			flags[route[i]] = bool(mask & (1 << i))
 		var required_done := (mask & 6) == 6
@@ -1728,8 +1728,9 @@ func _test_required_route_steps() -> void:
 			var step := QuestCatalog.current_step(quest, flags)
 			check(not step.is_empty() and not QuestCatalog.flag_set(flags, step.get("complete_flag", "")), "current step remains an actual unfinished route objective mask=%d" % mask)
 			check(QuestMapState.new().target(catalog, "ch1_kasa", flags).get("id") == "ch1_take_disk", "default tracking retains the unfinished route before handoff mask=%d" % mask)
-	var prologue := catalog.find("ch1_prologue")
-	check(not prologue.is_empty() and QuestCatalog.status(prologue, {"ch1_prologue_exit": true}) == "completed", "skipping the prologue still completes its quest without faking practice")
+	for id in ["ch1_opening_box", "ch1_opening_cart"]:
+		var opening := catalog.find(id)
+		check(not opening.is_empty() and QuestCatalog.status(opening, {"ch1_shop_open": true, "ch1_prologue_exit": true}) == "completed", "a run already past the opening is not asked to redo %s" % id)
 	var legacy := quest.duplicate(true)
 	legacy.erase("completion_requires_steps")
 	check(QuestCatalog.status(legacy, {"ledger_disk_obtained": true}) == "completed", "quests without the new opt-in retain their original terminal flag rule")

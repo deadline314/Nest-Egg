@@ -186,6 +186,23 @@ func _test_in_level() -> void:
 	check(max_seen >= 1 and max_seen <= MapBubbles.MAX_VISIBLE, "never more than two bubbles at once (%d)" % max_seen)
 	check(not host.is_busy(), "nothing is left on screen afterwards")
 	check(not Story.play(&"test_bubble_a"), "a bubble scene plays once per run (not replayed after a death)")
+	# 打鬥中路人的閒聊在等：凜要說的話排到它前面，不跟著一起等。
+	var resolver := host.anchor_resolver
+	host.anchor_resolver = func(_id: String) -> Node2D: return level.player
+	HudRules.combat_override = 1
+	host.show_lines(&"test_chatter", [{"speaker": "passer", "text": "路人的閒聊"}])
+	host._process(0.0)
+	check(host.visible_count() == 0, "a passer-by waits for the fight to end")
+	host.show_lines(&"test_rin", [{"speaker": "rin", "text": "路口封死了"}, {"speaker": "rin", "text": "先回店裡"}])
+	guard = 0
+	while host.shown_lines() != PackedStringArray(["路口封死了"]) and guard < 60:
+		await frames(1)
+		guard += 1
+	check(guard < 60, "what she says is not stuck behind the waiting passer-by (%s)" % [host.shown_lines()])
+	check(host._queue.map(func(entry: Dictionary) -> StringName: return entry["id"]) == [&"test_rin", &"test_chatter"], "her next line also comes before the passer-by")
+	host.drop(["test_rin", "test_chatter"])
+	HudRules.combat_override = -1
+	host.anchor_resolver = resolver
 	# 講者不在地圖上：改用通訊。
 	Story._scenes["test_bubble_b"] = _rules_scene([{"speaker": "lamp", "text": "歡迎回來"}])
 	var modes: Array[StringName] = []

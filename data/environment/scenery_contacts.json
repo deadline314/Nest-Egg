@@ -12307,6 +12307,25 @@
       1.0
     ]
   },
+  "weapon_racks__guard_cabinet": {
+    "spans": [
+      [
+        0.01914,
+        0.71292
+      ],
+      [
+        0.84928,
+        0.96172
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
   "weapon_racks__guard_rack": {
     "spans": [
       [

@@ -244,7 +244,7 @@ func _play() -> void:
 		_tap(JOY_BUTTON_A, 40)
 		return
 	if _frame % 6 == 0:
-		_wake_on_screen(level)
+		wake_on_screen(level)
 	if level.data.id != _where:
 		_where = level.data.id
 		_path.clear()
@@ -294,7 +294,7 @@ func _choose() -> bool:
 
 
 ## 無頭執行沒有畫面，引擎不會通知「進了鏡頭」，敵人與機關會一直停著；照鏡頭範圍補上同一個通知（只有看不看得到，不改別的）。
-func _wake_on_screen(level: Level) -> void:
+static func wake_on_screen(level: Level) -> void:
 	if DisplayServer.get_name() != "headless":
 		return
 	var view := level.player.get_canvas_transform().affine_inverse() * level.player.get_viewport_rect()

@@ -268,6 +268,8 @@ func _start_run(difficulty: DifficultyData, everything := false) -> void:
 	GameState.story_autosave = false
 	GameState.start_new_run(difficulty)
 	Unlocks.begin_run(everything)
+	# 推算出來的旗標先算好：開頭沒有會寫結果的場景，不算的話要等讀檔後才對。
+	Story.outcomes.refresh_derived()
 	_clear_cinematic()
 	_resume_runtime = {}
 	_chapter_complete = false

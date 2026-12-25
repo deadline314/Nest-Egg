@@ -7,7 +7,7 @@
       "water": [312.5, 465, 244],
       "places": [
         {"id": "rooftop", "levels": ["ch1_rooftop"], "rect": [15, 42, 75, 39], "shape": "step", "here_above": true},
-        {"id": "pawnshop", "levels": ["ch1_prologue", "ch1_pawnshop", "ch1_pawnshop_dawn"], "named_by": "ch1_pawnshop", "rect": [15, 100, 75, 125], "shape": "flat"},
+        {"id": "pawnshop", "levels": ["ch1_opening_roof", "ch1_prologue", "ch1_pawnshop", "ch1_pawnshop_dawn"], "named_by": "ch1_pawnshop", "rect": [15, 100, 75, 125], "shape": "flat"},
         {"id": "booth_alley", "levels": ["ch1_booth_alley"], "rect": [111, 166, 58, 40], "shape": "flat"},
         {"id": "street", "levels": ["ch1_street"], "rect": [181, 178, 114, 47], "shape": "flat"},
         {"id": "warehouse", "levels": ["ch1_warehouse"], "rect": [315, 175, 63, 50], "shape": "gable"},

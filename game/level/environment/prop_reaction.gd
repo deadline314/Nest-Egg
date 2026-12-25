@@ -57,6 +57,7 @@ var _swap: Dictionary = {}
 var _swap_data: PropData
 var _swap_node: PropNode
 var _swap_flip := false
+var _scenery_reacts := true
 var _swapped := false
 var _swap_sound: StringName
 var _swap_hidden: Array[CanvasItem] = []
@@ -66,7 +67,7 @@ var _home := Vector2.ZERO
 
 
 ## 依 id 建立反應並掛在 prop 底下；id 不存在回傳 null 並記錄。flip＝擺設左右鏡像時位置跟著鏡像。
-static func attach(prop: Node2D, reaction_id: String, prop_size: Vector2, flip := false) -> PropReaction:
+static func attach(prop: Node2D, reaction_id: String, prop_size: Vector2, flip := false, scenery_reacts := true) -> PropReaction:
 	var spec := _spec(reaction_id)
 	if spec.is_empty():
 		push_error("[PropReaction] %s 沒有 %s 這個反應，擺設維持原樣" % [TABLE_PATH, reaction_id])
@@ -74,6 +75,7 @@ static func attach(prop: Node2D, reaction_id: String, prop_size: Vector2, flip :
 	var node := PropReaction.new()
 	node.name = "Reaction_" + reaction_id
 	node._size = prop_size
+	node._scenery_reacts = scenery_reacts
 	node._setup(spec, flip, reaction_id)
 	prop.add_child(node)
 	return node
@@ -169,6 +171,9 @@ func _ready() -> void:
 		# 換上的那一件畫在狀態燈與指針後面，燈號換了樣子之後還看得到。
 		_swap_node.show_behind_parent = true
 		add_child(_swap_node)
+		# 換上的那一件一樣打得到（看不見的時候不反應，見 PropImpact.struck）。
+		if not _swap_data.impacts.is_empty():
+			PropImpact.attach(_swap_node, _scenery_reacts)
 	GameState.flag_changed.connect(_on_flag_changed)
 	_refresh(false)
 
