@@ -10,6 +10,7 @@ extends Node2D
 ##   繞身體長軸翻滾（NE-659，翻身用；呼叫端每格給 roll 與 roll_twist）：
 ##     turn、turn_frames   這個零件滾一圈的連續圖（橫排），0 度用 file 那張
 ##     side、reach         長在身體近側（1）或遠側（-1）、離長軸多少世界像素：腿會從下面繞到上面，前後也跟著換；兩個都沒有的（尾巴）照角度翻面
+##     whole{file、pivot、pos}  翻過來時改用的完整圖：遠側的腿平常只畫露出來的一截，翻身後根部會露出斷口
 ##     lead                扭腰：這個零件比身體早轉多少（乘 roll_twist；負的較晚）
 ##   states{}              每個狀態有 channels[]（part、prop＝rot／x／y／sx／sy、base、amp、freq、phase、abs）與 root{bob_amp、bob_freq、tilt}
 ##   channels 的 vfreq     頻率隨速度增加：實際頻率 = freq + vfreq × 速度比例（速度 ÷ gait.full_speed，上限 1.5），拍翼隨飛行速度加快用
@@ -36,6 +37,7 @@ var state_time := 0.0
 ## 繞長軸翻滾的角度：0＝腳朝下、PI＝肚子朝上；roll_twist 是頭尾錯開多少。
 var roll := 0.0
 var roll_twist := 0.0
+const WHOLE_UP := 0.6  # 腳朝下的程度低於這個就換成完整的腿
 const LIMB_SPREAD := 0.8  # 肚皮朝著鏡頭時，兩側的腿往上下張開多少
 const EDGE_ON := 0.3  # 側面轉到只剩邊緣時至少留多厚
 
@@ -174,6 +176,14 @@ func _add_part(entry: Dictionary, dir: String, texture_scale: float) -> void:
 			turn = LitTextures.load_texture(turn_path)
 		else:
 			RigLibrary.report_once("part_creature_turn:" + turn_path, "[PartCreature] 找不到翻滾的連續圖 %s，這個零件照角度翻面" % turn_path)
+	var whole: Dictionary = entry.get("whole", {})
+	var whole_texture: Texture2D = null
+	if not whole.is_empty():
+		var whole_path := dir.path_join(str(whole.get("file", "")))
+		if ResourceLoader.exists(whole_path):
+			whole_texture = LitTextures.load_texture(whole_path, Vector2i(16, 16))
+		else:
+			RigLibrary.report_once("part_creature_whole:" + whole_path, "[PartCreature] 找不到翻身時的完整圖 %s，沿用原本那張" % whole_path)
 	if entry.has("eye"):
 		_eye_sprite = sprite
 		_eye = RigLibrary.vec2(entry["eye"])
@@ -186,6 +196,7 @@ func _add_part(entry: Dictionary, dir: String, texture_scale: float) -> void:
 		"recoil": Vector2(float(recoil[0]), float(recoil[1])) if typeof(recoil) == TYPE_ARRAY and (recoil as Array).size() >= 2 else Vector2.ZERO,
 		"muzzle": RigLibrary.vec2(entry.get("muzzle"), Vector2.ZERO) if entry.has("muzzle") else Vector2.INF,
 		"pos": Vector2.ZERO, "rot": 0.0, "scale": Vector2.ONE,
+		"whole": whole_texture, "whole_offset": -RigLibrary.vec2(whole.get("pivot")), "whole_pos": RigLibrary.vec2(whole.get("pos")), "still_offset": sprite.offset,
 		"still": sprite.texture, "turn": turn, "turn_frames": maxi(1, int(entry.get("turn_frames", 1))),
 		"side": float(entry.get("side", 0.0)), "reach": float(entry.get("reach", 0.0)), "lead": float(entry.get("lead", 0.0)), "z": joint.z_index,
 	})
@@ -409,10 +420,18 @@ func _roll_part(part: Dictionary, joint: Node2D) -> void:
 	var side := float(part["side"])
 	var up := cos(angle)
 	var toward := sin(angle)
-	joint.position.y += (part["rest_pos"] as Vector2).y * (up - 1.0) - side * float(part["reach"]) * toward
+	var sprite := part["sprite"] as Sprite2D
+	var rest: Vector2 = part["rest_pos"]
+	if part["whole"] != null:
+		var whole := up < WHOLE_UP
+		sprite.texture = part["whole"] if whole else part["still"]
+		sprite.offset = part["whole_offset"] if whole else part["still_offset"]
+		if whole:
+			joint.position += (part["whole_pos"] as Vector2) - rest
+			rest = part["whole_pos"]
+	joint.position.y += rest.y * (up - 1.0) - side * float(part["reach"]) * toward
 	if side != 0.0:
 		joint.z_index = absi(int(part["z"])) * (1 if side * up + LIMB_SPREAD * toward > 0.0 else -1)
-	var sprite := part["sprite"] as Sprite2D
 	if part["turn"] == null:
 		var tall := up - side * LIMB_SPREAD * toward
 		joint.scale.y *= (1.0 if tall >= 0.0 else -1.0) * maxf(absf(tall), EDGE_ON)
