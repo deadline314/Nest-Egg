@@ -17,6 +17,27 @@ static func run(s: TestSuite) -> void:
 				walked += 1
 				await _walk(s, "%s#%d" % [id, index], steps[index], setup)
 	s.check(walked > 20, "走過每一場開場就伸手或拿著東西的鏡頭（%d 個）" % walked)
+	await _turn_on_knees(s)
+
+
+## 雙膝跪著轉身也要一步一步轉：翻面那一格身體是收窄的，不是直接變成另一邊（ST-92）。
+static func _turn_on_knees(s: TestSuite) -> void:
+	var host := Node2D.new()
+	s.runner.add_child(host)
+	var actor := CutsceneActor.new()
+	host.add_child(actor)
+	actor.setup(&"kneeler", "rin", "", 2.0, "")
+	actor.set_pose(&"kneel_both")
+	for frame in 5:
+		await s.runner.get_tree().process_frame
+	actor.face(-1)
+	var narrowest := 1.0
+	var waited := actor.turning()
+	while actor._turn_t != INF:
+		await s.runner.get_tree().process_frame
+		narrowest = minf(narrowest, actor.rig.turn_width)
+	s.check(waited and not actor.turning() and narrowest < 0.9, "跪著轉身會先收窄再翻面（最窄 %.2f）" % narrowest)
+	host.free()
 
 
 static func _flat(steps: Array) -> Array[Dictionary]:

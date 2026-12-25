@@ -855,6 +855,18 @@ func _wait_hand_contact(reference: WeakRef, id: StringName, hand: StringName) ->
 func _do_prop(step: Dictionary) -> void:
 	if _stage == null or not _stage.set_prop_state(str(step.get("id", "")), str(step.get("state", ""))):
 		push_error("[Cutscene] %s: prop state unavailable: %s/%s" % [_current_where, step.get("id", ""), step.get("state", "")])
+		return
+	var time := float(step.get("time", 0.0))
+	if time <= 0.0:
+		return
+	# 分格的狀態照時間一格一格換；back 倒著播（拿下來就是披上去倒過來）
+	var back := bool(step.get("back", false))
+	_stage.show_prop_progress(1.0 if back else 0.0, step["id"])
+	var tween := _new_tween()
+	tween.bind_node(_stage)
+	tween.tween_method(_stage.show_prop_progress.bind(str(step["id"])), 1.0 if back else 0.0, 0.0 if back else 1.0, time)
+	if step.get("wait", true):
+		await _wait_tween(tween)
 
 
 func _do_scene(step: Dictionary) -> void:

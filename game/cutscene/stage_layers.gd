@@ -151,12 +151,20 @@ static func prop_state_problem(def: Dictionary) -> String:
 		return "sprite states require 1..8 named textures"
 	for key: Variant in states:
 		var entry: Variant = states[key]
-		if not key is String or key == "default" or key.length() > 64 or not key.is_valid_identifier() or not entry is Dictionary or entry.size() != 1 or not entry.get("path") is String:
-			return "sprite state must contain only a named texture path"
+		if not key is String or key == "default" or key.length() > 64 or not key.is_valid_identifier() or not entry is Dictionary or entry.size() != (2 if entry.has("cells") else 1) or not entry.get("path") is String:
+			return "sprite state must contain only a named texture path and optional cells"
+		if entry.has("cells") and not _cells_valid(entry["cells"]):
+			return "sprite state cells must be [columns, rows, count] with 1..8 columns and rows"
 		var path: String = entry["path"]
 		if not path.begins_with("res://art/") or ".." in path or RigLibrary.texture_size(path) == Vector2.ZERO:
 			return "sprite state texture is missing: " + path.left(256)
 	return ""
+
+
+static func _cells_valid(cells: Variant) -> bool:
+	if not cells is Array or cells.size() != 3 or not cells.all(func(value: Variant) -> bool: return _finite(value) and float(value) == floorf(float(value)) and float(value) >= 1.0):
+		return false
+	return cells[0] <= 8 and cells[1] <= 8 and cells[2] <= cells[0] * cells[1]
 
 
 ## Existing physical prop libraries opt into normals; complete painted backplates stay baked.
@@ -396,6 +404,10 @@ class _Sprite:
 	var _glow_enabled := true
 	var _source_width := 0.0
 	var _source_region := Rect2()
+	var _whole_region := Rect2()
+	var _clipped := false
+	var _state_cells: Dictionary[String, Array] = {}  ## 一張圖分成好幾格、照時間換的狀態（披上去、摺起來）：[幾欄, 幾列, 共幾格]
+	var _columns := 1
 	var _source_pivot := Vector2.ZERO
 	var _has_geometry := false
 	var _anchored := false
@@ -420,9 +432,11 @@ class _Sprite:
 		texture = tex
 		_source_width = float(def.get("source_width", tex.get_width()))
 		_source_region = StageLayers.rect_of(def.get("region"), Rect2(Vector2.ZERO, Vector2(tex.get_size()) * (_source_width / float(tex.get_width()))))
+		_whole_region = _source_region
 		_source_pivot = StageLayers.vec2_of(def.get("pivot"))
 		_has_geometry = def.has("region") or def.has("pivot")
-		region_enabled = def.has("region")
+		_clipped = def.has("region")
+		region_enabled = _clipped
 		_world_width = float(def.get("source_width", tex.get_width())) * float(def.get("scale", 1.0))
 		# 開場角度（繞 pivot 轉；例如收著的長臂、拉上的斷電桿，NE-508），之後由 prop_move 轉動。
 		rotation = float(def.get("angle", 0.0)) if StageLayers._finite(def.get("angle", 0.0)) else 0.0
@@ -433,6 +447,9 @@ class _Sprite:
 			var state_path: String = def["states"][key]["path"]
 			_state_textures[key] = LitTextures.load_texture(state_path) if physical else RigLibrary.optional_texture(state_path)
 			state_paths[key] = state_path
+			if def["states"][key].has("cells"):
+				_state_cells[key] = def["states"][key]["cells"]
+				_has_geometry = true
 		for key: String in state_paths:
 			var state_path: String = state_paths[key]
 			_state_glows[key] = RigLibrary.optional_texture(state_path.get_basename() + "_glow." + state_path.get_extension())
@@ -496,14 +513,26 @@ class _Sprite:
 		for wisp in _wisps:
 			wisp.visible = state == "default"
 		texture = _state_textures[state]
-		scale = Vector2.ONE * (_world_width / float(texture.get_width()))
+		_state = state
+		_columns = _state_cells[state][0] if _state_cells.has(state) else 1
+		scale = Vector2.ONE * nominal_scale()
 		if _glow_sprite != null:
 			_glow_sprite.texture = _state_glows.get(state)
-		_apply_geometry()
+		show_progress(0.0)
 		_sync_parent_geometry()
 		_sync_anchored_children()
-		_state = state
 		return true
+
+	## 分格的狀態播到哪裡（0～1）；每一格和預設的圖一樣大，握點也在同一個像素。
+	func show_progress(progress: float) -> void:
+		var cells: Array = _state_cells.get(_state, [])
+		region_enabled = _clipped or not cells.is_empty()
+		_source_region = _whole_region
+		if not cells.is_empty():
+			var index := mini(int(clampf(progress, 0.0, 1.0) * float(cells[2])), int(cells[2]) - 1)
+			var size := texture.get_size() * (_source_width * _columns / float(texture.get_width())) / Vector2(cells[0], cells[1])
+			_source_region = Rect2(Vector2(index % int(cells[0]), index / int(cells[0])) * size, size)
+		_apply_geometry()
 
 	func prop_state() -> String:
 		return _state
@@ -519,20 +548,21 @@ class _Sprite:
 		return _state_textures.has(state) and _state_textures[state] != null
 
 	func source_point(point: Vector2) -> Vector2:
-		return StageSpriteGeometry.source_point(self, point, _source_width, _source_region)
+		var corner := _source_region.position if _state_cells.has(_state) else Vector2.ZERO
+		return StageSpriteGeometry.source_point(self, point + corner, _source_width * _columns, _source_region)
 
 	func _apply_geometry() -> void:
 		if not _has_geometry:
 			return
-		StageSpriteGeometry.apply(self, _source_width, _source_region, _source_pivot)
+		StageSpriteGeometry.apply(self, _source_width * _columns, _source_region, _source_pivot)
 		if _glow_sprite != null:
 			_glow_sprite.region_enabled = region_enabled
-			StageSpriteGeometry.apply(_glow_sprite, _source_width, _source_region, _source_pivot)
+			StageSpriteGeometry.apply(_glow_sprite, _source_width * _columns, _source_region, _source_pivot)
 			if _glow_sprite.texture != null:
 				_glow_sprite.scale = Vector2.ONE * (float(texture.get_width()) / float(_glow_sprite.texture.get_width()))
 
 	func nominal_scale() -> float:
-		return _world_width / float(texture.get_width()) if texture != null and texture.get_width() > 0 else 0.0
+		return _world_width * _columns / float(texture.get_width()) if texture != null and texture.get_width() > 0 else 0.0
 
 	func anchored() -> bool:
 		return _anchored

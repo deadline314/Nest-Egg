@@ -370,6 +370,8 @@ static func estimate_seconds(scene: Dictionary) -> float:
 			"reach":
 				if step.get("wait", true) and CutsceneReach.problem(step).is_empty():
 					total += float(step.get("time", CutsceneReach.DEFAULT_TIME))
+			"prop":
+				total += float(step.get("time", 0.0)) if step.get("wait", true) else 0.0
 			"prop_move":
 				if step.get("wait", true) and CutscenePropAction.problem(step).is_empty():
 					total += float(step.get("time", CutscenePropAction.DEFAULT_TIME))

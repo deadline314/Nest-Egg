@@ -27,9 +27,10 @@ RIN_X = 350          # 站在喇叭桿左邊、面向它
 # 圖層組只有四組，凜用最前面一組，相鄰的人用不同組。phase 讓每個人的呼吸和小動作不同拍。
 UMBRELLA = "watcher_black_umbrella"   # 道具 id 是 prop_handling.json 登記的種類（撐開的傘、摺起來的衣物）
 COAT = "chen_raincoat"
-UMBRELLA_GRIP = [177.0, 226.0]
+UMBRELLA_ART = "res://art/environment/scene_props/ch6_ending/long_umbrella.png"     # tools/assets/build_long_umbrella.py
+UMBRELLA_GRIP = [177.0, 288.0]
 UMBRELLA_SCALE = 0.235                # 傘面寬 0.73H
-UMBRELLA_HAND = [-24.0, -88.0]        # 傘柄舉在臉前面一點、下巴高：傘緣在頭頂上，手不擋臉
+UMBRELLA_HAND = [-24.0, -70.0]        # 手握在胸口前面，長柄把傘面撐到頭頂上：手不擋臉
 COAT_GRIP = [41.0, 34.0]
 COAT_SCALE = 0.28
 COAT_HAND = [-10.0, -64.0]            # 抱在胸腹前，另一隻手在底下托著
@@ -56,13 +57,15 @@ STAGE = Stage(
     STAGE_ID, floor=FLOOR, scale=SCALE, shot=(321, 238, 0.875),
     layers=({"kind": "gradient", "top": "#04041a", "bottom": "#000000", "parallax": 0.0},
             *SET.layers(-36.0),
-            {"kind": "sprite", "id": UMBRELLA, "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__broken_umbrella.png",
+            {"kind": "sprite", "id": UMBRELLA, "path": UMBRELLA_ART,
              "source_width": 364, "pos": [144, 155], "scale": UMBRELLA_SCALE, "filter": "linear", "visible": False,
              "depth": "front", "support": "排隊的人撐在手上"},
             {"kind": "sprite", "id": COAT, "path": "res://art/environment/scene_props/guest_book_contacts/chen_soup_props.png",
              "source_width": 128, "region": [0, 0, 82, 48], "pos": [249, 222], "scale": COAT_SCALE, "filter": "linear", "visible": False,
              "depth": "front", "support": "隊尾的人抱在胸前"},
-            {"kind": "rain", "depth": "front", "opacity": 0.38, "rain": 0.95, "wind": 0.3, "floor": FLOOR}))
+            {"kind": "rain", "depth": "front", "opacity": 0.38, "rain": 0.95, "wind": 0.3, "floor": FLOOR}),
+    # 只看隊伍的鏡頭（第六章結尾）：路燈和申請機的光多打一點在人身上，看得到臉和衣服；背景不變
+    light_states=(("queue", {"ambient": "#cfc6dc", "lights": [1.7, 1.9]}),))
 
 SHOT_WIDE = dict(x=321, y=238, zoom=0.875)                     # 夜裡下雨的廣場：從申請亭、整條隊伍到喇叭，凜很小，站在喇叭桿前；左右剛好到背景照片的邊
 SHOT_SPEAKER = dict(x=400, y=108, zoom=2.8, feet=120)          # 雨裡的四個號角喇叭，左邊路燈的光掃到喇叭口；凜在畫面下方外面

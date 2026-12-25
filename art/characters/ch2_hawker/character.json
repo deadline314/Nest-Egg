@@ -15,6 +15,7 @@
   },
   "description": "外觀（skin）定義：textures 是零件圖片的尺寸與支點；parts 是把圖片掛到骨頭上的方式。由 tools/comfyui/cut_layers.py 依分件圖層切出。",
   "textures": {
+    "hand_point": {"file": "parts/hand_point.png", "size": [138, 68], "pivot": [15.45, 36.34], "note": "art_src/characters/ch2_hawker_point/build.py"},
     "pelvis": {
       "file": "parts/pelvis.png",
       "size": [
@@ -290,7 +291,7 @@
       "name": "hand_front",
       "texture": "hand",
       "bone": "hand_front",
-      "z": 10
+      "z": 10, "grip_texture": "hand_point", "grip_offset": [5.803, -0.787]
     }
   ]
 }

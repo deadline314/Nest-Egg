@@ -123,6 +123,10 @@
    0.38,
    0.5
   ],
+  "long_open_umbrella": [
+   0.55,
+   0.7
+  ],
   "child_umbrella": [
    0.25,
    0.45
@@ -321,6 +325,9 @@
   },
   "ch2_medic_transport__broken_umbrella": {
    "kind": "s13_open_umbrella"
+  },
+  "long_umbrella": {
+   "kind": "long_open_umbrella"
   },
   "ali_kitchen__patched_umbrella": {
    "kind": "closed_umbrella"

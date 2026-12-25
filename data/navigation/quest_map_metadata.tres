@@ -6861,7 +6861,7 @@ digests = Dictionary[String, String]({
 "res://data/npcs/ch6_queue_hawker.tres": "06db0a511486ae3a4b9b51e5f5c73ebbb497d24c0e43e796d6a00b1d78d9b288",
 "res://data/npcs/ch6_queue_last.tres": "8dab3b0d9c4b97de4770fe8c4cf1abc3f2a0ce02f22816871446c5e317fd0c6f",
 "res://data/npcs/ch6_queue_nurse.tres": "a4b393151746cd46fa3df50a9a5d5dab358ccd0b8d70d0ce4c9086384a890c97",
-"res://data/npcs/ch6_queue_umbrella.tres": "db94c0848cb6da194c3fa109060b0cb9fdf645a1f12337cc98e7592a1c194960",
+"res://data/npcs/ch6_queue_umbrella.tres": "ffac765a6df8a0de39dd4198df36cfef8b7a9d3ae787eb18c17b7089c5659b68",
 "res://data/npcs/ch6_queue_worker.tres": "cdbba1287544bc810b52ec32fe9dfb5771a50768b0f60653c13a933bbc76fb19",
 "res://data/npcs/ch6_rain_route_board.tres": "aca0ab29b4d8988fccbfd729edede6d6c45da7bb77bf573ef1bdbfc9b8f32de1",
 "res://data/npcs/ch6_relay_backup.tres": "fe51bd7daa111e00360379109ba6252fd58480cc8ddf1d17edc974636b95dcf6",

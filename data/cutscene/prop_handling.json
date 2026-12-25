@@ -17,6 +17,14 @@
 			"rain_shelter": [{"x": [2.0, 75.0], "top": 55.0, "drip_drop": 45.0}, {"x": [130.0, 361.0], "top": 30.0, "drip_drop": 80.0}],
 			"max_tilt": 0.35
 		},
+		"long_umbrella.png": {
+			"kind": "open_umbrella",
+			"shaft": [170.0, 128.0, 184.0, 310.0],
+			"canopy_rim": [177.5, 122.0],
+			"canopy_half_width": 180.0,
+			"rain_shelter": [{"x": [2.0, 75.0], "top": 55.0, "drip_drop": 45.0}, {"x": [130.0, 361.0], "top": 30.0, "drip_drop": 80.0}],
+			"max_tilt": 0.35
+		},
 		"closed_umbrella.png": {
 			"kind": "closed_umbrella",
 			"shaft": [20.0, 20.0, 90.0, 325.0],

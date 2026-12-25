@@ -541,6 +541,15 @@ class Stage:
 	func set_prop_state(id: String, state: String) -> bool:
 		return _props.has(id) and _props[id] is StageLayers._Sprite and _props[id].set_prop_state(state)
 
+	## 分格的狀態播到哪裡（0～1）。
+	func show_prop_progress(progress: float, id: String) -> void:
+		var node := prop_node(id) as StageLayers._Sprite
+		if node != null:
+			node.show_progress(progress)
+			for hold: StagePropHold in _held:
+				if hold.prop_id == id:
+					hold.update(self)
+
 	func prop_state(id: String) -> String:
 		return _props[id].prop_state() if _props.has(id) and _props[id] is StageLayers._Sprite else ""
 

@@ -1059,7 +1059,7 @@
      "prop": "watcher_black_umbrella",
      "to": [
       177.0,
-      226.0
+      288.0
      ],
      "angle": 1.5707963267948966
     },
@@ -1070,7 +1070,7 @@
      "hand": "front",
      "point": [
       177.0,
-      226.0
+      288.0
      ],
      "follow_rotation": false
     },
@@ -1087,7 +1087,7 @@
      "space": "actor",
      "to": [
       -24.0,
-      -88.0
+      -70.0
      ],
      "angle": 1.5707963267948966
     },
@@ -4165,7 +4165,7 @@
      "prop": "watcher_black_umbrella",
      "to": [
       177.0,
-      226.0
+      288.0
      ],
      "angle": 1.5707963267948966
     },
@@ -4176,7 +4176,7 @@
      "hand": "front",
      "point": [
       177.0,
-      226.0
+      288.0
      ],
      "follow_rotation": false
     },
@@ -4193,7 +4193,7 @@
      "space": "actor",
      "to": [
       -24.0,
-      -88.0
+      -70.0
      ],
      "angle": 1.5707963267948966
     },
@@ -4557,7 +4557,7 @@
      "prop": "watcher_black_umbrella",
      "to": [
       177.0,
-      226.0
+      288.0
      ],
      "angle": 1.5707963267948966
     },
@@ -4568,7 +4568,7 @@
      "hand": "front",
      "point": [
       177.0,
-      226.0
+      288.0
      ],
      "follow_rotation": false
     },
@@ -4585,7 +4585,7 @@
      "space": "actor",
      "to": [
       -24.0,
-      -88.0
+      -70.0
      ],
      "angle": 1.5707963267948966
     },
@@ -4964,7 +4964,7 @@
      "prop": "watcher_black_umbrella",
      "to": [
       177.0,
-      226.0
+      288.0
      ],
      "angle": 1.5707963267948966
     },
@@ -4975,7 +4975,7 @@
      "hand": "front",
      "point": [
       177.0,
-      226.0
+      288.0
      ],
      "follow_rotation": false
     },
@@ -4992,7 +4992,7 @@
      "space": "actor",
      "to": [
       -24.0,
-      -88.0
+      -70.0
      ],
      "angle": 1.5707963267948966
     },
@@ -5330,7 +5330,7 @@
      "prop": "watcher_black_umbrella",
      "to": [
       177.0,
-      226.0
+      288.0
      ],
      "angle": 1.5707963267948966
     },
@@ -5341,7 +5341,7 @@
      "hand": "front",
      "point": [
       177.0,
-      226.0
+      288.0
      ],
      "follow_rotation": false
     },
@@ -5358,7 +5358,7 @@
      "space": "actor",
      "to": [
       -24.0,
-      -88.0
+      -70.0
      ],
      "angle": 1.5707963267948966
     },
@@ -6077,7 +6077,7 @@
      "prop": "watcher_black_umbrella",
      "to": [
       177.0,
-      226.0
+      288.0
      ],
      "angle": 1.5707963267948966
     },
@@ -6088,7 +6088,7 @@
      "hand": "front",
      "point": [
       177.0,
-      226.0
+      288.0
      ],
      "follow_rotation": false
     },
@@ -6105,7 +6105,7 @@
      "space": "actor",
      "to": [
       -24.0,
-      -88.0
+      -70.0
      ],
      "angle": 1.5707963267948966
     },
@@ -8552,162 +8552,57 @@
       239.2
      ],
      "zoom": 0.875,
-     "fade": 0.0,
-     "props": {
-      "watcher_black_umbrella": {
-       "visible": true
-      },
-      "chen_raincoat": {
-       "visible": true
-      }
-     }
+     "fade": 0.0
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "queue",
+     "time": 0.0
     },
     {
      "do": "actor",
      "id": "queue_worker",
      "kind": "night_worker",
      "pos": [
-      49,
+      80.0,
       296
      ],
      "facing": -1,
      "scale": 2.0,
      "weapon": "",
-     "loop": "yawn",
+     "loop": "wait_shift",
      "phase": 1.0,
      "layer": 0
-    },
-    {
-     "do": "actor",
-     "id": "queue_hawker",
-     "kind": "ch2_hawker",
-     "pos": [
-      92,
-      296
-     ],
-     "facing": -1,
-     "scale": 2.0,
-     "weapon": "",
-     "phase": 5.6,
-     "layer": 1,
-     "expression": "somber",
-     "speaker": "queue_hawker"
-    },
-    {
-     "do": "actor",
-     "id": "queue_nurse",
-     "kind": "nurse",
-     "pos": [
-      151,
-      296
-     ],
-     "facing": -1,
-     "scale": 2.0,
-     "weapon": "",
-     "pose": "squat",
-     "pose_reason": "值完夜班來排，隊伍半天沒動，蹲下來歇腳。",
-     "pose_support": "兩腳踩在廣場地磚上，後面的人把傘撐在她頭上。",
-     "phase": 2.9,
-     "layer": 2,
-     "speaker": "queue_woman"
-    },
-    {
-     "do": "reach",
-     "id": "queue_nurse",
-     "hand": "front",
-     "space": "actor",
-     "to": [
-      -13.0,
-      -33.0
-     ],
-     "time": 0.0,
-     "wait": true
-    },
-    {
-     "do": "reach",
-     "id": "queue_nurse",
-     "hand": "back",
-     "space": "actor",
-     "to": [
-      -16.0,
-      -34.0
-     ],
-     "time": 0.0,
-     "wait": true
-    },
-    {
-     "do": "actor",
-     "id": "queue_umbrella",
-     "kind": "resident",
-     "pos": [
-      206,
-      296
-     ],
-     "facing": -1,
-     "scale": 2.0,
-     "weapon": "",
-     "phase": 4.2,
-     "layer": 0
-    },
-    {
-     "do": "reach",
-     "id": "queue_umbrella",
-     "hand": "front",
-     "contact": [
-      75.5,
-      40.0
-     ],
-     "time": 0.0,
-     "wait": true,
-     "space": "prop",
-     "prop": "watcher_black_umbrella",
-     "to": [
-      177.0,
-      226.0
-     ],
-     "angle": 1.5707963267948966
-    },
-    {
-     "do": "prop_hold",
-     "id": "watcher_black_umbrella",
-     "actor": "queue_umbrella",
-     "hand": "front",
-     "point": [
-      177.0,
-      226.0
-     ],
-     "follow_rotation": false
-    },
-    {
-     "do": "reach",
-     "id": "queue_umbrella",
-     "hand": "front",
-     "contact": [
-      75.5,
-      40.0
-     ],
-     "time": 0.0,
-     "wait": true,
-     "space": "actor",
-     "to": [
-      -24.0,
-      -88.0
-     ],
-     "angle": 1.5707963267948966
     },
     {
      "do": "actor",
      "id": "queue_last",
      "kind": "harbor_lamplighter_demo",
      "pos": [
-      254,
+      126.0,
       296
      ],
      "facing": -1,
      "scale": 2.0,
      "weapon": "",
+     "loop": "wait_peek",
      "phase": 3.5,
      "layer": 1
+    },
+    {
+     "do": "prop_move",
+     "id": "chen_raincoat",
+     "to": [
+      104.5,
+      222.5
+     ],
+     "time": 0
+    },
+    {
+     "do": "prop_visible",
+     "id": "chen_raincoat",
+     "visible": true
     },
     {
      "do": "reach",
@@ -8766,6 +8661,117 @@
      ],
      "time": 0.0,
      "wait": true
+    },
+    {
+     "do": "actor",
+     "id": "queue_umbrella",
+     "kind": "resident",
+     "pos": [
+      182.0,
+      296
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "loop": "wait_cold",
+     "phase": 4.2,
+     "layer": 2
+    },
+    {
+     "do": "prop_move",
+     "id": "watcher_black_umbrella",
+     "to": [
+      164.4,
+      158.3
+     ],
+     "time": 0
+    },
+    {
+     "do": "prop_visible",
+     "id": "watcher_black_umbrella",
+     "visible": true
+    },
+    {
+     "do": "reach",
+     "id": "queue_umbrella",
+     "hand": "front",
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "space": "prop",
+     "prop": "watcher_black_umbrella",
+     "to": [
+      177.0,
+      288.0
+     ],
+     "angle": 1.5707963267948966
+    },
+    {
+     "do": "prop_hold",
+     "id": "watcher_black_umbrella",
+     "actor": "queue_umbrella",
+     "hand": "front",
+     "point": [
+      177.0,
+      288.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "reach",
+     "id": "queue_umbrella",
+     "hand": "front",
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "space": "actor",
+     "to": [
+      24.0,
+      -70.0
+     ],
+     "angle": 1.5707963267948966
+    },
+    {
+     "do": "actor",
+     "id": "queue_nurse",
+     "kind": "nurse",
+     "pos": [
+      238.0,
+      296
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "pose": "squat",
+     "loop": "wait_squat",
+     "pose_reason": "值完夜班來排，隊伍半天沒動，蹲下來歇腳。",
+     "pose_support": "兩腳踩在廣場地磚上，對面的人把傘撐在她頭上。",
+     "phase": 2.9,
+     "layer": 0,
+     "speaker": "queue_woman"
+    },
+    {
+     "do": "actor",
+     "id": "queue_hawker",
+     "kind": "ch2_hawker",
+     "pos": [
+      292.0,
+      296
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "loop": "wait_rub_hands",
+     "phase": 5.6,
+     "layer": 1,
+     "expression": "somber",
+     "speaker": "queue_hawker"
     },
     {
      "do": "letterbox",
@@ -8789,162 +8795,57 @@
       259.2
      ],
      "zoom": 1.35,
-     "fade": 0.0,
-     "props": {
-      "watcher_black_umbrella": {
-       "visible": true
-      },
-      "chen_raincoat": {
-       "visible": true
-      }
-     }
+     "fade": 0.0
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "queue",
+     "time": 0.0
     },
     {
      "do": "actor",
      "id": "queue_worker",
      "kind": "night_worker",
      "pos": [
-      49,
+      80.0,
       296
      ],
      "facing": -1,
      "scale": 2.0,
      "weapon": "",
-     "loop": "yawn",
+     "loop": "wait_shift",
      "phase": 1.0,
      "layer": 0
-    },
-    {
-     "do": "actor",
-     "id": "queue_hawker",
-     "kind": "ch2_hawker",
-     "pos": [
-      92,
-      296
-     ],
-     "facing": -1,
-     "scale": 2.0,
-     "weapon": "",
-     "phase": 5.6,
-     "layer": 1,
-     "expression": "somber",
-     "speaker": "queue_hawker"
-    },
-    {
-     "do": "actor",
-     "id": "queue_nurse",
-     "kind": "nurse",
-     "pos": [
-      151,
-      296
-     ],
-     "facing": -1,
-     "scale": 2.0,
-     "weapon": "",
-     "pose": "squat",
-     "pose_reason": "值完夜班來排，隊伍半天沒動，蹲下來歇腳。",
-     "pose_support": "兩腳踩在廣場地磚上，後面的人把傘撐在她頭上。",
-     "phase": 2.9,
-     "layer": 2,
-     "speaker": "queue_woman"
-    },
-    {
-     "do": "reach",
-     "id": "queue_nurse",
-     "hand": "front",
-     "space": "actor",
-     "to": [
-      -13.0,
-      -33.0
-     ],
-     "time": 0.0,
-     "wait": true
-    },
-    {
-     "do": "reach",
-     "id": "queue_nurse",
-     "hand": "back",
-     "space": "actor",
-     "to": [
-      -16.0,
-      -34.0
-     ],
-     "time": 0.0,
-     "wait": true
-    },
-    {
-     "do": "actor",
-     "id": "queue_umbrella",
-     "kind": "resident",
-     "pos": [
-      206,
-      296
-     ],
-     "facing": -1,
-     "scale": 2.0,
-     "weapon": "",
-     "phase": 4.2,
-     "layer": 0
-    },
-    {
-     "do": "reach",
-     "id": "queue_umbrella",
-     "hand": "front",
-     "contact": [
-      75.5,
-      40.0
-     ],
-     "time": 0.0,
-     "wait": true,
-     "space": "prop",
-     "prop": "watcher_black_umbrella",
-     "to": [
-      177.0,
-      226.0
-     ],
-     "angle": 1.5707963267948966
-    },
-    {
-     "do": "prop_hold",
-     "id": "watcher_black_umbrella",
-     "actor": "queue_umbrella",
-     "hand": "front",
-     "point": [
-      177.0,
-      226.0
-     ],
-     "follow_rotation": false
-    },
-    {
-     "do": "reach",
-     "id": "queue_umbrella",
-     "hand": "front",
-     "contact": [
-      75.5,
-      40.0
-     ],
-     "time": 0.0,
-     "wait": true,
-     "space": "actor",
-     "to": [
-      -24.0,
-      -88.0
-     ],
-     "angle": 1.5707963267948966
     },
     {
      "do": "actor",
      "id": "queue_last",
      "kind": "harbor_lamplighter_demo",
      "pos": [
-      254,
+      126.0,
       296
      ],
      "facing": -1,
      "scale": 2.0,
      "weapon": "",
+     "loop": "wait_peek",
      "phase": 3.5,
      "layer": 1
+    },
+    {
+     "do": "prop_move",
+     "id": "chen_raincoat",
+     "to": [
+      104.5,
+      222.5
+     ],
+     "time": 0
+    },
+    {
+     "do": "prop_visible",
+     "id": "chen_raincoat",
+     "visible": true
     },
     {
      "do": "reach",
@@ -9005,6 +8906,117 @@
      "wait": true
     },
     {
+     "do": "actor",
+     "id": "queue_umbrella",
+     "kind": "resident",
+     "pos": [
+      182.0,
+      296
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "loop": "wait_cold",
+     "phase": 4.2,
+     "layer": 2
+    },
+    {
+     "do": "prop_move",
+     "id": "watcher_black_umbrella",
+     "to": [
+      164.4,
+      158.3
+     ],
+     "time": 0
+    },
+    {
+     "do": "prop_visible",
+     "id": "watcher_black_umbrella",
+     "visible": true
+    },
+    {
+     "do": "reach",
+     "id": "queue_umbrella",
+     "hand": "front",
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "space": "prop",
+     "prop": "watcher_black_umbrella",
+     "to": [
+      177.0,
+      288.0
+     ],
+     "angle": 1.5707963267948966
+    },
+    {
+     "do": "prop_hold",
+     "id": "watcher_black_umbrella",
+     "actor": "queue_umbrella",
+     "hand": "front",
+     "point": [
+      177.0,
+      288.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "reach",
+     "id": "queue_umbrella",
+     "hand": "front",
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "space": "actor",
+     "to": [
+      24.0,
+      -70.0
+     ],
+     "angle": 1.5707963267948966
+    },
+    {
+     "do": "actor",
+     "id": "queue_nurse",
+     "kind": "nurse",
+     "pos": [
+      238.0,
+      296
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "pose": "squat",
+     "loop": "wait_squat",
+     "pose_reason": "值完夜班來排，隊伍半天沒動，蹲下來歇腳。",
+     "pose_support": "兩腳踩在廣場地磚上，對面的人把傘撐在她頭上。",
+     "phase": 2.9,
+     "layer": 0,
+     "speaker": "queue_woman"
+    },
+    {
+     "do": "actor",
+     "id": "queue_hawker",
+     "kind": "ch2_hawker",
+     "pos": [
+      292.0,
+      296
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "loop": "wait_rub_hands",
+     "phase": 5.6,
+     "layer": 1,
+     "expression": "somber",
+     "speaker": "queue_hawker"
+    },
+    {
      "do": "wait",
      "time": 0.6
     },
@@ -9019,11 +9031,11 @@
      "do": "move",
      "id": "queue_worker",
      "to": [
-      38.0,
+      64.0,
       296
      ],
-     "time": 0.9,
-     "wait": true
+     "time": 0.8,
+     "wait": false
     },
     {
      "do": "sfx",
@@ -9035,6 +9047,94 @@
      "time": 0.5
     },
     {
+     "do": "pose",
+     "id": "queue_worker",
+     "pose": "idle",
+     "loop": ""
+    },
+    {
+     "do": "reach",
+     "id": "queue_worker",
+     "hand": "front",
+     "to": [
+      28.0,
+      211.0
+     ],
+     "angle": 2.8,
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.7,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "queue_last",
+     "hand": "front",
+     "space": "actor",
+     "to": [
+      -10.0,
+      -71.0
+     ],
+     "angle": 1.5707963267948966,
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.35,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "queue_last",
+     "hand": "back",
+     "space": "actor",
+     "to": [
+      -3.0,
+      -69.0
+     ],
+     "time": 0.35,
+     "wait": false
+    },
+    {
+     "do": "wait",
+     "time": 0.45
+    },
+    {
+     "do": "reach",
+     "id": "queue_last",
+     "hand": "front",
+     "space": "actor",
+     "to": [
+      -10.0,
+      -64.0
+     ],
+     "angle": 1.5707963267948966,
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.6,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "queue_last",
+     "hand": "back",
+     "space": "actor",
+     "to": [
+      -3.0,
+      -62.0
+     ],
+     "time": 0.6,
+     "wait": false
+    },
+    {
+     "do": "wait",
+     "time": 0.3
+    },
+    {
      "do": "sfx",
      "id": "phone_voice",
      "volume": -16.0
@@ -9042,6 +9142,12 @@
     {
      "do": "wait",
      "time": 0.4
+    },
+    {
+     "do": "pose",
+     "id": "queue_hawker",
+     "pose": "idle",
+     "loop": ""
     },
     {
      "do": "face",
@@ -9056,16 +9162,15 @@
      "do": "move",
      "id": "queue_hawker",
      "to": [
-      330.0,
-      300
+      482.0,
+      296
      ],
-     "time": 2.6,
-     "wait": true,
-     "layer": 3
+     "time": 3.6,
+     "wait": false
     },
     {
      "do": "wait",
-     "time": 0.2
+     "time": 2.7
     },
     {
      "do": "scene",
@@ -9101,7 +9206,7 @@
      "id": "queue_hawker",
      "kind": "ch2_hawker",
      "pos": [
-      150.0,
+      92.0,
       296
      ],
      "facing": 1,
@@ -9120,10 +9225,10 @@
      "do": "move",
      "id": "queue_hawker",
      "to": [
-      258.0,
+      249.0,
       296
      ],
-     "time": 1.3,
+     "time": 2.5,
      "wait": true
     },
     {
@@ -9131,12 +9236,13 @@
      "id": "queue_hawker",
      "hand": "front",
      "to": [
-      272.0,
-      195.0
+      273.0,
+      203.0
      ],
-     "time": 0.5,
+     "time": 0.7,
      "wait": true,
-     "angle": -0.6
+     "angle": -0.12,
+     "grip": true
     },
     {
      "do": "wait",
@@ -9154,12 +9260,13 @@
        "id": "queue_hawker",
        "hand": "front",
        "to": [
-        272.0,
-        213.0
+        273.0,
+        221.0
        ],
        "time": 1.6,
        "wait": true,
-       "angle": -0.6
+       "angle": 0.18,
+       "grip": true
       },
       {
        "do": "wait",
@@ -9179,12 +9286,13 @@
        "id": "queue_hawker",
        "hand": "front",
        "to": [
-        272.0,
-        231.0
+        273.0,
+        239.0
        ],
        "time": 2.4,
        "wait": true,
-       "angle": -0.6
+       "angle": 0.48,
+       "grip": true
       },
       {
        "do": "wait",
@@ -9201,15 +9309,19 @@
     },
     {
      "do": "wait",
-     "time": 0.4
+     "time": 0.3
     },
     {
      "do": "reach",
      "id": "queue_hawker",
      "hand": "front",
      "release": true,
-     "time": 0.4,
+     "time": 0.6,
      "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 0.15
     },
     {
      "do": "face",
@@ -9218,18 +9330,7 @@
     },
     {
      "do": "wait",
-     "time": 0.4
-    },
-    {
-     "do": "say",
-     "speaker": "queue_hawker",
-     "text": "妳先生叫什麼名字？我幫妳找。",
-     "ja": "旦那さん、名前は？ 一緒に探すよ。",
-     "en": "What's your husband's name? I'll help you look."
-    },
-    {
-     "do": "wait",
-     "time": 0.3
+     "time": 0.8
     },
     {
      "do": "scene",
@@ -9239,146 +9340,57 @@
       259.2
      ],
      "zoom": 1.35,
-     "fade": 0.0,
-     "props": {
-      "watcher_black_umbrella": {
-       "visible": true
-      },
-      "chen_raincoat": {
-       "visible": true
-      }
-     }
+     "fade": 0.0
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "queue",
+     "time": 0.0
     },
     {
      "do": "actor",
      "id": "queue_worker",
      "kind": "night_worker",
      "pos": [
-      49,
+      64.0,
       296
      ],
      "facing": -1,
      "scale": 2.0,
      "weapon": "",
-     "loop": "yawn",
+     "loop": "wait_shift",
      "phase": 1.0,
      "layer": 0
-    },
-    {
-     "do": "actor",
-     "id": "queue_nurse",
-     "kind": "nurse",
-     "pos": [
-      151,
-      296
-     ],
-     "facing": -1,
-     "scale": 2.0,
-     "weapon": "",
-     "pose": "squat",
-     "pose_reason": "值完夜班來排，隊伍半天沒動，蹲下來歇腳。",
-     "pose_support": "兩腳踩在廣場地磚上，後面的人把傘撐在她頭上。",
-     "phase": 2.9,
-     "layer": 2,
-     "speaker": "queue_woman"
-    },
-    {
-     "do": "reach",
-     "id": "queue_nurse",
-     "hand": "front",
-     "space": "actor",
-     "to": [
-      -13.0,
-      -33.0
-     ],
-     "time": 0.0,
-     "wait": true
-    },
-    {
-     "do": "reach",
-     "id": "queue_nurse",
-     "hand": "back",
-     "space": "actor",
-     "to": [
-      -16.0,
-      -34.0
-     ],
-     "time": 0.0,
-     "wait": true
-    },
-    {
-     "do": "actor",
-     "id": "queue_umbrella",
-     "kind": "resident",
-     "pos": [
-      206,
-      296
-     ],
-     "facing": -1,
-     "scale": 2.0,
-     "weapon": "",
-     "phase": 4.2,
-     "layer": 0
-    },
-    {
-     "do": "reach",
-     "id": "queue_umbrella",
-     "hand": "front",
-     "contact": [
-      75.5,
-      40.0
-     ],
-     "time": 0.0,
-     "wait": true,
-     "space": "prop",
-     "prop": "watcher_black_umbrella",
-     "to": [
-      177.0,
-      226.0
-     ],
-     "angle": 1.5707963267948966
-    },
-    {
-     "do": "prop_hold",
-     "id": "watcher_black_umbrella",
-     "actor": "queue_umbrella",
-     "hand": "front",
-     "point": [
-      177.0,
-      226.0
-     ],
-     "follow_rotation": false
-    },
-    {
-     "do": "reach",
-     "id": "queue_umbrella",
-     "hand": "front",
-     "contact": [
-      75.5,
-      40.0
-     ],
-     "time": 0.0,
-     "wait": true,
-     "space": "actor",
-     "to": [
-      -24.0,
-      -88.0
-     ],
-     "angle": 1.5707963267948966
     },
     {
      "do": "actor",
      "id": "queue_last",
      "kind": "harbor_lamplighter_demo",
      "pos": [
-      254,
+      126.0,
       296
      ],
      "facing": -1,
      "scale": 2.0,
      "weapon": "",
+     "loop": "wait_peek",
      "phase": 3.5,
      "layer": 1
+    },
+    {
+     "do": "prop_move",
+     "id": "chen_raincoat",
+     "to": [
+      104.5,
+      222.5
+     ],
+     "time": 0
+    },
+    {
+     "do": "prop_visible",
+     "id": "chen_raincoat",
+     "visible": true
     },
     {
      "do": "reach",
@@ -9439,8 +9451,135 @@
      "wait": true
     },
     {
+     "do": "actor",
+     "id": "queue_umbrella",
+     "kind": "resident",
+     "pos": [
+      182.0,
+      296
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "loop": "wait_cold",
+     "phase": 4.2,
+     "layer": 2
+    },
+    {
+     "do": "prop_move",
+     "id": "watcher_black_umbrella",
+     "to": [
+      164.4,
+      158.3
+     ],
+     "time": 0
+    },
+    {
+     "do": "prop_visible",
+     "id": "watcher_black_umbrella",
+     "visible": true
+    },
+    {
+     "do": "reach",
+     "id": "queue_umbrella",
+     "hand": "front",
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "space": "prop",
+     "prop": "watcher_black_umbrella",
+     "to": [
+      177.0,
+      288.0
+     ],
+     "angle": 1.5707963267948966
+    },
+    {
+     "do": "prop_hold",
+     "id": "watcher_black_umbrella",
+     "actor": "queue_umbrella",
+     "hand": "front",
+     "point": [
+      177.0,
+      288.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "reach",
+     "id": "queue_umbrella",
+     "hand": "front",
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "space": "actor",
+     "to": [
+      24.0,
+      -70.0
+     ],
+     "angle": 1.5707963267948966
+    },
+    {
+     "do": "actor",
+     "id": "queue_nurse",
+     "kind": "nurse",
+     "pos": [
+      238.0,
+      296
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "pose": "squat",
+     "loop": "wait_squat",
+     "pose_reason": "值完夜班來排，隊伍半天沒動，蹲下來歇腳。",
+     "pose_support": "兩腳踩在廣場地磚上，對面的人把傘撐在她頭上。",
+     "phase": 2.9,
+     "layer": 0,
+     "speaker": "queue_woman"
+    },
+    {
+     "do": "actor",
+     "id": "queue_hawker",
+     "kind": "ch2_hawker",
+     "pos": [
+      422.0,
+      296
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "loop": "wait_rub_hands",
+     "phase": 5.6,
+     "layer": 1,
+     "expression": "somber",
+     "speaker": "queue_hawker"
+    },
+    {
+     "do": "pose",
+     "id": "queue_hawker",
+     "pose": "idle",
+     "loop": ""
+    },
+    {
+     "do": "move",
+     "id": "queue_hawker",
+     "to": [
+      338.0,
+      296
+     ],
+     "time": 1.3,
+     "wait": true
+    },
+    {
      "do": "wait",
-     "time": 0.5
+     "time": 0.2
     },
     {
      "do": "face",
@@ -9448,24 +9587,57 @@
      "dir": 1
     },
     {
+     "do": "gesture",
+     "id": "queue_nurse",
+     "name": "chin_up"
+    },
+    {
      "do": "wait",
      "time": 0.4
     },
     {
-     "do": "reach",
+     "do": "say",
+     "speaker": "queue_hawker",
+     "text": "妳先生叫什麼名字？我幫妳找。",
+     "ja": "旦那さん、名前は？ 一緒に探すよ。",
+     "en": "What's your husband's name? I'll help you look."
+    },
+    {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
+     "do": "pose",
      "id": "queue_nurse",
-     "hand": "front",
-     "release": true,
-     "time": 0.4,
-     "wait": false
+     "pose": "half_squat",
+     "loop": "",
+     "pose_reason": "蹲久了，手撐著膝蓋站起來。",
+     "pose_support": "兩腳踩在廣場地磚上，兩手撐著膝蓋。"
+    },
+    {
+     "do": "wait",
+     "time": 0.35
     },
     {
      "do": "reach",
-     "id": "queue_nurse",
-     "hand": "back",
-     "release": true,
-     "time": 0.4,
+     "id": "queue_umbrella",
+     "hand": "front",
+     "space": "actor",
+     "to": [
+      29.0,
+      -78.0
+     ],
+     "angle": 1.5707963267948966,
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.9,
      "wait": false
+    },
+    {
+     "do": "wait",
+     "time": 0.85
     },
     {
      "do": "pose",
@@ -9474,21 +9646,145 @@
     },
     {
      "do": "wait",
-     "time": 0.9
+     "time": 1.35
+    },
+    {
+     "do": "face",
+     "id": "queue_hawker",
+     "dir": 1
+    },
+    {
+     "do": "wait",
+     "time": 0.2
     },
     {
      "do": "move",
-     "id": "queue_nurse",
+     "id": "queue_hawker",
      "to": [
-      360.0,
-      300
+      482.0,
+      296
      ],
      "time": 2.6,
      "wait": false
     },
     {
      "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "move",
+     "id": "queue_nurse",
+     "to": [
+      482.0,
+      296
+     ],
+     "time": 4.2,
+     "wait": false
+    },
+    {
+     "do": "wait",
+     "time": 0.7
+    },
+    {
+     "do": "pose",
+     "id": "queue_umbrella",
+     "pose": "idle",
+     "loop": ""
+    },
+    {
+     "do": "reach",
+     "id": "queue_umbrella",
+     "hand": "front",
+     "space": "actor",
+     "to": [
+      24.0,
+      -70.0
+     ],
+     "angle": 1.5707963267948966,
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 1.4,
+     "wait": false
+    },
+    {
+     "do": "move",
+     "id": "queue_umbrella",
+     "to": [
+      482.0,
+      296
+     ],
+     "time": 4.8,
+     "wait": false
+    },
+    {
+     "do": "wait",
      "time": 0.8
+    },
+    {
+     "do": "pose",
+     "id": "queue_last",
+     "pose": "idle",
+     "loop": ""
+    },
+    {
+     "do": "face",
+     "id": "queue_last",
+     "dir": 1
+    },
+    {
+     "do": "reach",
+     "id": "queue_last",
+     "hand": "front",
+     "space": "actor",
+     "to": [
+      10.0,
+      -64.0
+     ],
+     "angle": 1.5707963267948966,
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.35,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "queue_last",
+     "hand": "back",
+     "space": "actor",
+     "to": [
+      3.0,
+      -62.0
+     ],
+     "time": 0.35,
+     "wait": false
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "move",
+     "id": "queue_last",
+     "to": [
+      482.0,
+      296
+     ],
+     "time": 5.6,
+     "wait": false
+    },
+    {
+     "do": "wait",
+     "time": 0.6
+    },
+    {
+     "do": "pose",
+     "id": "queue_worker",
+     "pose": "idle",
+     "loop": ""
     },
     {
      "do": "face",
@@ -9497,17 +9793,21 @@
     },
     {
      "do": "wait",
-     "time": 0.3
+     "time": 0.5
     },
     {
      "do": "move",
      "id": "queue_worker",
      "to": [
-      330.0,
-      300
+      482.0,
+      296
      ],
-     "time": 3.0,
-     "wait": true
+     "time": 6.4,
+     "wait": false
+    },
+    {
+     "do": "wait",
+     "time": 2.2
     },
     {
      "do": "scene",
@@ -9543,7 +9843,7 @@
      "id": "queue_hawker",
      "kind": "ch2_hawker",
      "pos": [
-      258.0,
+      263.0,
       296
      ],
      "facing": 1,
@@ -9564,6 +9864,7 @@
      "facing": 1,
      "scale": 2.0,
      "weapon": "",
+     "loop": "wait_shift",
      "phase": 1.0,
      "layer": 0
     },
@@ -9593,6 +9894,7 @@
      "facing": -1,
      "scale": 2.0,
      "weapon": "",
+     "loop": "wait_peek",
      "phase": 3.5,
      "layer": 2
     },
@@ -9679,6 +9981,7 @@
      "facing": 1,
      "scale": 2.0,
      "weapon": "",
+     "loop": "wait_cold",
      "phase": 4.2,
      "layer": 0
     },
@@ -9687,7 +9990,7 @@
      "id": "watcher_black_umbrella",
      "to": [
       122.4,
-      154.9
+      158.3
      ],
      "time": 0
     },
@@ -9710,7 +10013,7 @@
      "prop": "watcher_black_umbrella",
      "to": [
       177.0,
-      226.0
+      288.0
      ],
      "angle": 1.5707963267948966
     },
@@ -9721,7 +10024,7 @@
      "hand": "front",
      "point": [
       177.0,
-      226.0
+      288.0
      ],
      "follow_rotation": false
     },
@@ -9738,7 +10041,7 @@
      "space": "actor",
      "to": [
       24.0,
-      -88.0
+      -70.0
      ],
      "angle": 1.5707963267948966
     },
@@ -9786,6 +10089,12 @@
      ],
      "zoom": 1.35,
      "fade": 0.0
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "queue",
+     "time": 0.0
     },
     {
      "do": "wait",
@@ -9874,7 +10183,19 @@
      "pose": "slump",
      "pose_reason": "站不住，扶著桌沿滑坐下來。",
      "pose_support": "坐在店裡的地板上，背靠櫃台右端。",
-     "layer": 1
+     "layer": 1,
+     "loop": "slow_breath"
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "back",
+     "to": [
+      337.0,
+      257.0
+     ],
+     "time": 0.0,
+     "wait": true
     },
     {
      "do": "actor",
@@ -9888,8 +10209,68 @@
      "scale": 2.0,
      "weapon": "",
      "hands_still": true,
-     "jacket_off_flag": "ch6_jacket_hung",
+     "jacket_off_flag": "ch6_counter_care_done",
      "layer": 0
+    },
+    {
+     "do": "prop_visible",
+     "id": "rin_coat",
+     "visible": true
+    },
+    {
+     "do": "prop",
+     "id": "rin_coat",
+     "state": "default"
+    },
+    {
+     "do": "prop_move",
+     "id": "rin_coat",
+     "to": [
+      536.5,
+      222.5
+     ],
+     "angle": 0.0,
+     "time": 0.0,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "space": "prop",
+     "prop": "rin_coat",
+     "to": [
+      90,
+      30
+     ],
+     "time": 0.0,
+     "wait": true,
+     "angle": 2.2,
+     "grip": true
+    },
+    {
+     "do": "prop_hold",
+     "id": "rin_coat",
+     "actor": "rin",
+     "hand": "front",
+     "point": [
+      90,
+      30
+     ],
+     "hang": [
+      94,
+      220
+     ]
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "space": "carry",
+     "load": 0.0,
+     "time": 0.0,
+     "wait": true,
+     "grip": true
     },
     {
      "do": "letterbox",
@@ -9970,14 +10351,26 @@
      "pose": "slump",
      "pose_reason": "站不住，扶著桌沿滑坐下來。",
      "pose_support": "坐在店裡的地板上，背靠櫃台右端。",
-     "layer": 1
+     "layer": 1,
+     "loop": "slow_breath"
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "back",
+     "to": [
+      337.0,
+      257.0
+     ],
+     "time": 0.0,
+     "wait": true
     },
     {
      "do": "actor",
      "id": "rin",
      "kind": "rin",
      "pos": [
-      354.0,
+      398.0,
       292
      ],
      "facing": -1,
@@ -9985,10 +10378,7 @@
      "weapon": "",
      "hands_still": true,
      "jacket_off_flag": "ch6_counter_care_done",
-     "layer": 0,
-     "pose": "kneel_both",
-     "pose_reason": "跪到老K跟前，幫他蓋外套。",
-     "pose_support": "兩膝與腳背在店裡的地板上，臀部坐在腳跟上。"
+     "layer": 2
     },
     {
      "do": "prop_visible",
@@ -10004,8 +10394,8 @@
      "do": "prop_move",
      "id": "rin_coat",
      "to": [
-      328.5,
-      225.5
+      378.5,
+      222.5
      ],
      "angle": 0.0,
      "time": 0.0,
@@ -10035,24 +10425,188 @@
       90,
       30
      ],
-     "follow_rotation": false
+     "hang": [
+      94,
+      220
+     ]
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "space": "carry",
+     "load": 0.0,
+     "time": 0.0,
+     "wait": true,
+     "grip": true
     },
     {
      "do": "wait",
-     "time": 0.5
+     "time": 0.2
+    },
+    {
+     "do": "move",
+     "id": "rin",
+     "to": [
+      354.0,
+      292
+     ],
+     "time": 1.2,
+     "wait": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "wait": false,
+     "to": [
+      345.0,
+      232.0
+     ],
+     "time": 0.35
+    },
+    {
+     "do": "wait",
+     "time": 0.3
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "kneel",
+     "pose_reason": "先放一邊的膝蓋，慢慢跪下來。",
+     "pose_support": "後腿的膝蓋在店裡的地板上，前腳踩平。"
+    },
+    {
+     "do": "wait",
+     "time": 0.1
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "wait": false,
+     "to": [
+      337.0,
+      262.0
+     ],
+     "time": 0.7
     },
     {
      "do": "reach",
      "id": "rin",
      "hand": "front",
      "to": [
-      322.0,
-      246.0
+      334.0,
+      258.0
      ],
-     "time": 0.9,
+     "time": 0.75,
+     "wait": false,
+     "angle": 2.2,
+     "grip": true
+    },
+    {
+     "do": "wait",
+     "time": 0.75
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "kneel_both",
+     "pose_reason": "跪到老K跟前，幫他蓋外套。",
+     "pose_support": "兩膝與腳背在店裡的地板上，臀部坐在腳跟上。"
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "wait": false,
+     "release": true,
+     "time": 0.9
+    },
+    {
+     "do": "wait",
+     "time": 0.95
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      336.0,
+      228.0
+     ],
+     "time": 0.85,
      "wait": true,
      "angle": 2.2,
      "grip": true
+    },
+    {
+     "do": "wait",
+     "time": 0.35
+    },
+    {
+     "do": "prop_release",
+     "id": "rin_coat"
+    },
+    {
+     "do": "prop",
+     "id": "rin_coat",
+     "state": "put_on"
+    },
+    {
+     "do": "prop_move",
+     "id": "rin_coat",
+     "to": [
+      308.5,
+      223.8
+     ],
+     "angle": 0.0,
+     "time": 0.0,
+     "wait": false
+    },
+    {
+     "do": "prop_hold",
+     "id": "rin_coat",
+     "actor": "rin",
+     "hand": "front",
+     "point": [
+      330,
+      50
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "prop",
+     "id": "rin_coat",
+     "state": "put_on",
+     "time": 1.15,
+     "wait": false
+    },
+    {
+     "do": "sfx",
+     "id": "brush_cloth",
+     "volume": -18
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      313.0,
+      244.5
+     ],
+     "time": 0.75,
+     "wait": true,
+     "angle": 2.2,
+     "contact": [
+      73,
+      40
+     ],
+     "grip": false
+    },
+    {
+     "do": "wait",
+     "time": 0.5
     },
     {
      "do": "prop_release",
@@ -10075,20 +10629,15 @@
      "wait": false
     },
     {
-     "do": "sfx",
-     "id": "brush_cloth",
-     "volume": -18
-    },
-    {
      "do": "wait",
-     "time": 0.3
+     "time": 0.2
     },
     {
      "do": "reach",
      "id": "rin",
      "hand": "front",
      "release": true,
-     "time": 0.6,
+     "time": 0.8,
      "wait": true
     },
     {
@@ -10146,7 +10695,19 @@
      "pose": "slump",
      "pose_reason": "站不住，扶著桌沿滑坐下來。",
      "pose_support": "坐在店裡的地板上，背靠櫃台右端。",
-     "layer": 1
+     "layer": 1,
+     "loop": "slow_breath"
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "back",
+     "to": [
+      337.0,
+      257.0
+     ],
+     "time": 0.0,
+     "wait": true
     },
     {
      "do": "actor",
@@ -10189,7 +10750,62 @@
     },
     {
      "do": "wait",
-     "time": 0.5
+     "time": 0.4
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      313.0,
+      256.0
+     ],
+     "time": 0.8,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 0.6
+    },
+    {
+     "do": "prop",
+     "id": "rin_coat",
+     "state": "put_on"
+    },
+    {
+     "do": "prop_move",
+     "id": "rin_coat",
+     "to": [
+      285.5,
+      240.3
+     ],
+     "angle": 0.0,
+     "time": 0.0,
+     "wait": false
+    },
+    {
+     "do": "prop",
+     "id": "rin_coat",
+     "state": "put_on",
+     "time": 1.0,
+     "wait": false,
+     "back": true
+    },
+    {
+     "do": "sfx",
+     "id": "brush_cloth",
+     "volume": -16
+    },
+    {
+     "do": "prop_move",
+     "id": "rin_coat",
+     "to": [
+      306.5,
+      243.8
+     ],
+     "angle": 0.0,
+     "time": 1.0,
+     "wait": false
     },
     {
      "do": "reach",
@@ -10199,12 +10815,12 @@
       334.0,
       248.0
      ],
-     "time": 0.9,
+     "time": 1.0,
      "wait": true
     },
     {
      "do": "wait",
-     "time": 0.9
+     "time": 0.15
     },
     {
      "do": "prop",
@@ -10231,12 +10847,42 @@
       90,
       30
      ],
-     "follow_rotation": false
+     "follow_rotation": false,
+     "hang": [
+      94,
+      220
+     ]
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      337.0,
+      242.0
+     ],
+     "time": 0.45,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 0.15
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      332.0,
+      238.0
+     ],
+     "time": 0.16,
+     "wait": true
     },
     {
      "do": "sfx",
      "id": "brush_cloth",
-     "volume": -16
+     "volume": -22
     },
     {
      "do": "reach",
@@ -10244,24 +10890,20 @@
      "hand": "front",
      "to": [
       338.0,
-      244.0
+      245.0
      ],
-     "time": 0.5,
+     "time": 0.18,
      "wait": true
-    },
-    {
-     "do": "wait",
-     "time": 0.4
     },
     {
      "do": "reach",
      "id": "k",
-     "hand": "back",
+     "hand": "front",
      "to": [
-      336.0,
-      262.0
+      332.0,
+      238.0
      ],
-     "time": 0.22,
+     "time": 0.16,
      "wait": true
     },
     {
@@ -10272,12 +10914,23 @@
     {
      "do": "reach",
      "id": "k",
-     "hand": "back",
+     "hand": "front",
      "to": [
-      330.0,
-      254.0
+      338.0,
+      245.0
      ],
-     "time": 0.22,
+     "time": 0.18,
+     "wait": true
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      337.0,
+      242.0
+     ],
+     "time": 0.3,
      "wait": true
     },
     {
@@ -10285,31 +10938,91 @@
      "id": "k",
      "hand": "back",
      "to": [
-      336.0,
-      262.0
+      335.0,
+      263.0
      ],
-     "time": 0.22,
+     "time": 0.4,
      "wait": true
+    },
+    {
+     "do": "prop_release",
+     "id": "rin_coat"
+    },
+    {
+     "do": "prop",
+     "id": "rin_coat",
+     "state": "fold"
+    },
+    {
+     "do": "prop_move",
+     "id": "rin_coat",
+     "to": [
+      309.5,
+      237.8
+     ],
+     "angle": 0.0,
+     "time": 0.0,
+     "wait": false
+    },
+    {
+     "do": "prop_hold",
+     "id": "rin_coat",
+     "actor": "k",
+     "hand": "front",
+     "point": [
+      330,
+      50
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "prop",
+     "id": "rin_coat",
+     "state": "fold",
+     "time": 1.9,
+     "wait": false
     },
     {
      "do": "sfx",
      "id": "brush_cloth",
-     "volume": -22
+     "volume": -18
     },
     {
      "do": "reach",
      "id": "k",
      "hand": "back",
      "to": [
-      330.0,
-      254.0
+      335.0,
+      250.0
      ],
-     "time": 0.22,
+     "time": 0.95,
      "wait": true
     },
     {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      336.0,
+      247.2
+     ],
+     "time": 0.8,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "back",
+     "to": [
+      337.0,
+      257.0
+     ],
+     "time": 0.6,
+     "wait": false
+    },
+    {
      "do": "wait",
-     "time": 0.2
+     "time": 1.3
     },
     {
      "do": "scene",
@@ -10362,7 +11075,19 @@
      "pose": "slump",
      "pose_reason": "站不住，扶著桌沿滑坐下來。",
      "pose_support": "坐在店裡的地板上，背靠櫃台右端。",
-     "layer": 1
+     "layer": 1,
+     "loop": "slow_breath"
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "back",
+     "to": [
+      337.0,
+      257.0
+     ],
+     "time": 0.0,
+     "wait": true
     },
     {
      "do": "prop_visible",
@@ -10482,7 +11207,19 @@
      "pose": "slump",
      "pose_reason": "站不住，扶著桌沿滑坐下來。",
      "pose_support": "坐在店裡的地板上，背靠櫃台右端。",
-     "layer": 1
+     "layer": 1,
+     "loop": "slow_breath"
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "back",
+     "to": [
+      337.0,
+      257.0
+     ],
+     "time": 0.0,
+     "wait": true
     },
     {
      "do": "actor",
@@ -10606,19 +11343,39 @@
     },
     {
      "do": "wait",
-     "time": 2.2
+     "time": 0.6
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      343.0,
+      257.0
+     ],
+     "time": 0.8,
+     "wait": true,
+     "angle": 2.45,
+     "contact": [
+      73,
+      40
+     ]
+    },
+    {
+     "do": "wait",
+     "time": 1.6
     },
     {
      "do": "reach",
      "id": "rin",
      "hand": "front",
      "release": true,
-     "time": 1.0,
+     "time": 0.9,
      "wait": true
     },
     {
      "do": "wait",
-     "time": 1.0
+     "time": 0.6
     },
     {
      "do": "scene",
@@ -10671,7 +11428,19 @@
      "pose": "slump",
      "pose_reason": "站不住，扶著桌沿滑坐下來。",
      "pose_support": "坐在店裡的地板上，背靠櫃台右端。",
-     "layer": 1
+     "layer": 1,
+     "loop": "slow_breath"
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "back",
+     "to": [
+      337.0,
+      257.0
+     ],
+     "time": 0.0,
+     "wait": true
     },
     {
      "do": "prop_visible",
@@ -10725,7 +11494,41 @@
     },
     {
      "do": "wait",
-     "time": 2.0
+     "time": 0.8
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      332.6,
+      244.0
+     ],
+     "time": 0.7,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 0.12
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      330.0,
+      244.0
+     ],
+     "time": 0.7,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 0.12
+    },
+    {
+     "do": "wait",
+     "time": 0.4
     },
     {
      "do": "say",
@@ -10736,7 +11539,16 @@
     },
     {
      "do": "wait",
-     "time": 0.8
+     "time": 0.3
+    },
+    {
+     "do": "face",
+     "id": "rin",
+     "dir": -1
+    },
+    {
+     "do": "wait",
+     "time": 0.7
     },
     {
      "do": "say",
@@ -10747,7 +11559,7 @@
     },
     {
      "do": "wait",
-     "time": 1.0
+     "time": 0.4
     },
     {
      "do": "say",
@@ -10758,7 +11570,16 @@
     },
     {
      "do": "wait",
-     "time": 1.0
+     "time": 0.8
+    },
+    {
+     "do": "face",
+     "id": "rin",
+     "dir": 1
+    },
+    {
+     "do": "wait",
+     "time": 0.9
     },
     {
      "do": "branch",
@@ -10893,7 +11714,19 @@
      "pose": "slump",
      "pose_reason": "站不住，扶著桌沿滑坐下來。",
      "pose_support": "坐在店裡的地板上，背靠櫃台右端。",
-     "layer": 1
+     "layer": 1,
+     "loop": "slow_breath"
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "back",
+     "to": [
+      337.0,
+      257.0
+     ],
+     "time": 0.0,
+     "wait": true
     },
     {
      "do": "actor",
@@ -10947,7 +11780,7 @@
     },
     {
      "do": "wait",
-     "time": 0.6
+     "time": 0.5
     },
     {
      "do": "sfx",
@@ -10962,7 +11795,7 @@
       340.0,
       248.0
      ],
-     "time": 0.9,
+     "time": 0.8,
      "wait": false
     },
     {
@@ -10978,12 +11811,41 @@
       244.5
      ],
      "angle": 0.0,
-     "time": 0.9,
+     "time": 0.8,
      "wait": true
     },
     {
+     "do": "prop",
+     "id": "rin_coat",
+     "state": "fold"
+    },
+    {
+     "do": "prop_move",
+     "id": "rin_coat",
+     "to": [
+      312.5,
+      245.0
+     ],
+     "angle": 0.0,
+     "time": 0.0,
+     "wait": false
+    },
+    {
+     "do": "prop",
+     "id": "rin_coat",
+     "state": "fold",
+     "time": 1.2,
+     "wait": false,
+     "back": true
+    },
+    {
+     "do": "sfx",
+     "id": "brush_cloth",
+     "volume": -20
+    },
+    {
      "do": "wait",
-     "time": 0.3
+     "time": 1.0
     },
     {
      "do": "scene",
@@ -11036,7 +11898,19 @@
      "pose": "slump",
      "pose_reason": "站不住，扶著桌沿滑坐下來。",
      "pose_support": "坐在店裡的地板上，背靠櫃台右端。",
-     "layer": 1
+     "layer": 1,
+     "loop": "slow_breath"
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "back",
+     "to": [
+      337.0,
+      257.0
+     ],
+     "time": 0.0,
+     "wait": true
     },
     {
      "do": "actor",
@@ -11127,7 +12001,7 @@
     },
     {
      "do": "wait",
-     "time": 1.2
+     "time": 1.0
     },
     {
      "do": "say",
@@ -11149,7 +12023,37 @@
     },
     {
      "do": "wait",
-     "time": 1.0
+     "time": 0.3
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "back",
+     "to": [
+      335.6,
+      256.0
+     ],
+     "time": 0.7,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 0.12
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "back",
+     "to": [
+      333.0,
+      256.0
+     ],
+     "time": 0.7,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 0.12
     },
     {
      "do": "camera",

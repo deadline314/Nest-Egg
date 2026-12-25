@@ -58,12 +58,12 @@ def apply_policy(check: bool = False) -> int:
                     if not math.isfinite(world_width):
                         raise ValueError("Invalid authored sprite scale: " + source)
                     states = value.get("states", {})
-                    sources = [source] + ([state.get("path", "") for state in states.values() if isinstance(state, dict)] if isinstance(states, dict) else [])
-                    for texture in sources:
+                    sources = [(source, 1)] + ([(state.get("path", ""), state.get("cells", [1])[0]) for state in states.values() if isinstance(state, dict)] if isinstance(states, dict) else [])
+                    for texture, columns in sources:   # 分格的圖：一格和預設的圖一樣大
                         if not texture.startswith(("res://art/environment/props/", "res://art/environment/scene_props/")) or not (ROOT / texture.removeprefix("res://")).is_file():
                             continue
                         with Image.open(ROOT / texture.removeprefix("res://")) as image:
-                            minimum = math.ceil(max(image.size) / image.width * world_width * policy["minimum_prop_pixels_per_world_pixel"])
+                            minimum = math.ceil(max(image.size) / image.width * world_width * columns * policy["minimum_prop_pixels_per_world_pixel"])
                         key = texture.removeprefix("res://")
                         minimum_sizes[key] = max(minimum_sizes.get(key, 0), minimum)
             for child in value.values():

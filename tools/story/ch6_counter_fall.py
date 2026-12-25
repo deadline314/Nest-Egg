@@ -55,7 +55,8 @@ FEET = 236.0
 COAT_ART = "res://art/environment/scene_props/ch6_ending/rin_coat_%s.png"
 COAT_SCALE = 0.0833                      # 外套身長約 30 單位（主角身高 116）
 COAT_WIDTH = 680                          # 四張圖同一個畫布寬
-COAT_GRIPS = {"default": [90, 30], "draped": [250, 40], "folded": [130, 90], "shared": [22, 40]}
+COAT_CELLS = {"put_on": [4, 4, 16], "fold": [4, 4, 16]}      # 披上去、摺起來的連續格子（tools/assets/build_ch6_coat.py）
+COAT_GRIPS = {"default": [90, 30], "draped": [250, 40], "folded": [130, 90], "shared": [22, 40], "put_on": [330, 50], "fold": [330, 50]}
 COAT_ON_BACK = [316.0, 236.5]            # 蓋在他肩上的位置：領口在他脖子前面
 SIT_REASON = "站不住，扶著桌沿滑坐下來。"
 SIT_SUPPORT = "坐在店裡的地板上，背靠櫃台右端。"
@@ -74,7 +75,8 @@ STAGE = Stage(
              filter="linear", states=rag_art.STATES, depth="front",
              traces="老K手上的抹布；掉在他靠鏡頭這一側的地上", support="老K手上的抹布，之後掉在地上"),
         dict(kind="sprite", id="rin_coat", path=COAT_ART % "held", pos=[0, 0], scale=COAT_SCALE, source_width=COAT_WIDTH, filter="linear",
-             states={state: {"path": COAT_ART % state} for state in ("draped", "folded", "shared")}, visible=False, depth="front",
+             states={**{state: {"path": COAT_ART % state} for state in ("draped", "folded", "shared")},
+                     **{state: {"path": COAT_ART % state, "cells": cells} for state, cells in COAT_CELLS.items()}}, visible=False, depth="front",
              traces="凜的外套：先在她手上，再到老K身上和腿上", support="拿在手上、蓋在老K身上或放在他腿上"),
     ),
     furniture=(dict(id="counter_edge", kind="counter", rect=[90.0, EDGE[1], 210.0, FLOOR - EDGE[1]],

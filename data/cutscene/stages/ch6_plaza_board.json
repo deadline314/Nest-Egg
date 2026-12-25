@@ -156,7 +156,7 @@
   {
    "kind": "sprite",
    "id": "watcher_black_umbrella",
-   "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__broken_umbrella.png",
+   "path": "res://art/environment/scene_props/ch6_ending/long_umbrella.png",
    "source_width": 364,
    "pos": [
     144,

@@ -391,7 +391,7 @@ const TURN_TAIL := 0.22
 const TURN_HEAD := 0.07  ## 頭比身體早多久
 const TURN_WIDTH := 0.74
 const TUCK := 0.55  ## 轉到正面那一刻，拿著東西的手收到肩膀下方多遠（手臂長的幾倍）：再近手肘會折起來
-const TURNING_POSES: Array[StringName] = [&"idle", &"walk", &"run", &"listen", &"wave"]
+const TURNING_POSES: Array[StringName] = [&"idle", &"walk", &"run", &"listen", &"wave", &"kneel_both"]
 var _shown_facing := 1  ## 畫面上現在朝哪邊；facing 是劇本要他朝哪邊
 var _turn_t := INF
 

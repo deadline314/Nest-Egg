@@ -10,7 +10,7 @@ var _actor: WeakRef
 var _hand: StringName
 var _source_point := Vector2.ZERO
 var _basis := Transform2D.IDENTITY
-var _texture_width := 1.0
+var _held_scale := 1.0  ## 拿起來時圖的縮放；換狀態時圖的解析度可能不同
 var _original_z := 0
 var _original_relative := true
 var _follow_rotation := false
@@ -64,7 +64,7 @@ func setup(id: String, sprite: StageLayers._Sprite, actor: CutsceneActor, hand: 
 	_actor = weakref(actor)
 	_hand = hand
 	_source_point = point
-	_texture_width = float(sprite.texture.get_width())
+	_held_scale = sprite.nominal_scale()
 	_original_z = sprite.z_index
 	_original_relative = sprite.z_as_relative
 	if sprite.physical_surface():
@@ -165,7 +165,7 @@ func update(stage: Node2D, delta := 0.0) -> bool:
 	if not palm.is_finite() or not local.is_finite() or not stage.global_transform.is_finite() or absf(stage.global_transform.determinant()) < 0.000001:
 		release()
 		return false
-	var ratio := _texture_width / float(sprite.texture.get_width())
+	var ratio := sprite.nominal_scale() / _held_scale
 	var stage_inverse := stage.global_transform.affine_inverse()
 	var basis_x := _basis.x * ratio
 	var basis_y := _basis.y * ratio

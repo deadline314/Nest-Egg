@@ -1404,7 +1404,7 @@
    ]
   },
   "ch6_plaza_board": {
-   "ambient": "#8a90a8",
+   "ambient": "#c2c6da",
    "source": {
     "pos": [
      496,
@@ -1431,8 +1431,18 @@
      ],
      "color": "#bfe8ff",
      "radius": 210,
-     "energy": 0.35,
+     "energy": 0.5,
      "role": "practical"
+    },
+    {
+     "pos": [
+      170,
+      190
+     ],
+     "color": "#dfe6f5",
+     "radius": 260,
+     "energy": 0.4,
+     "role": "fill"
     }
    ],
    "note": "第六章結尾的公告螢幕（ST-92）：主光是螢幕右邊的路燈，從右上照下來；螢幕亮著的白字照在前面的人臉上。"
