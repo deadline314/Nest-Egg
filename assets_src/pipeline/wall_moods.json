@@ -1,97 +1,30 @@
 {
- "ch1_street": {
-  "place": "wall of buildings",
-  "style": "Cold, gritty, realistic cyberpunk harbour street",
-  "wear": "Dirt, damp streaks, soot and rust run continuously across the joints between buildings, so that no straight vertical seam is left between two buildings; a few thin cables and brackets cross from one building to the next."
- },
- "ch1_booth_alley": {
-  "place": "back alley wall",
-  "style": "Narrow, cold, cramped cyberpunk back alley of slate-blue plaster and old brick",
-  "wear": "The damp rises from the ground in one long uneven tide line that runs across every joint between buildings; soot sits under the vents and pale scraped patches show where bills were torn off; hardly any rust."
- },
- "ch1_rooftop": {
-  "place": "row of rooftop walls and distant upper floors",
-  "style": "Windy, rain-washed cyberpunk rooftop at night, red brick parapet and dark concrete",
-  "wear": "Rain has washed the walls clean at the top and left dark runs under every ledge; tar patches and lead flashing join one wall to the next, with no seam left between them; no moss and no vines."
- },
- "ch1_stall": {
-  "place": "wall of shop fronts",
-  "style": "Lived-in cyberpunk noodle lane late at night, warm brown and dull green fronts that people wipe down every day",
-  "wear": "The walls are clean at hand height and greasy dark above the cooking vents; the grime fades from one front into the next without a straight seam; no rust streaks, no broken plaster added."
- },
- "ch1_handoff": {
-  "place": "clinic front wall",
-  "style": "Sober, well-kept cyberpunk clinic entrance in grey-green panels and dark steel",
-  "wear": "Only fine water marks under the ledges and scuffs near the ground, running on across the panel joints; clean, no rust, no moss."
- },
- "ch1_lounge": {
-  "place": "interior back wall made of tall blue-grey boards between dark steel posts",
-  "style": "Dim, quiet, worn but tidy cyberpunk lounge",
-  "wear": "Boards rubbed pale at shoulder height, a faint smoke haze near the ceiling, a few dents and one or two boards of a slightly different age, so the pattern never repeats; no rust, no damp, no cracks."
- },
- "ch1_pawnshop": {
-  "place": "wall that runs from a dark red brick house front, through a shop room in dark brown boards, to a kitchen in green boards",
-  "style": "Old, carefully kept cyberpunk pawnshop where people live and work",
-  "wear": "Shop boards polished by hands, with paler patches where things used to hang; kitchen boards wiped clean with a little cooking haze above; the brick outside is damp at the foot; every room keeps its own colour; no rust, no repeated pattern."
- },
- "ch1_prologue": {
-  "place": "wall that runs from a dark red brick house front, through a room in dark brown boards, to a long test yard of pale worn brick",
-  "style": "Bare, practical cyberpunk test yard behind a pawnshop",
-  "wear": "The yard brick has bullet chips, powder marks and chalky dust gathered at a few spots, whole calm stretches between them, and a few bricks replaced; the rooms are clean; dry, no rust, no repeated pattern."
- },
- "ch1_warehouse": {
-  "place": "interior wall of a dock warehouse, horizontal corrugated steel in warm grey between dark steel posts",
-  "style": "Huge, cold cyberpunk dock warehouse",
-  "wear": "One level flood mark runs low along the whole wall, forklift scrapes and grease above it, a few sheets replaced with slightly darker ones; rust only at bolts and the lowest edge; wide calm stretches, no repeated pattern."
- },
- "ch1_vault": {
-  "place": "interior wall deep inside a warehouse, horizontal corrugated steel in warm grey between dark steel posts",
-  "style": "Silent, guarded, very tall cyberpunk storage hall",
-  "wear": "Cleaner than the rest of the warehouse: long faint drips from the roof, dust settled on the ribs high up, oil stains near the floor; hardly any rust; wide calm stretches, no repeated pattern."
- },
- "ch2_ali_home": {
-  "place": "interior back wall of a small kitchen, pale rose brick between dark steel posts",
-  "style": "Small, poor but loved cyberpunk home kitchen",
-  "wear": "Whitewash worn thin over the brick, a warm cooking haze high up, a scrubbed clean band at hand height, a few bricks repointed by an amateur; dry and clean, no rust, no moss, no cracks, no repeated pattern."
- },
- "ch2_harbor_street": {
-  "place": "row of teal, brown and grey house fronts with far apartment blocks behind a red brick parapet",
-  "style": "Overcast daytime in a wet cyberpunk harbour street",
-  "wear": "Rain streaks under every ledge and a damp foot that runs on from house to house; rust only below pipes and letter boxes; the far blocks are hazier and plainer than the near houses."
- },
- "ch2_ledger_front": {
-  "place": "interior back wall of an upstairs corridor, dark brown-red brick between dark steel posts",
-  "style": "Hushed cyberpunk back corridor outside a loan office",
-  "wear": "Paint and hand grease rubbed smooth at shoulder height, paler squares where notices were taken down, soot around the lamps; dry, no rust, no moss, wide calm stretches, no repeated pattern."
- },
- "ch2_ledger_office": {
-  "place": "interior back wall of a high office, dark brown-red brick between dark steel posts",
-  "style": "Heavy, smoke-stained cyberpunk loan office",
-  "wear": "Old tobacco haze deepening towards the ceiling, a few chipped bricks and scrape marks from heavy machines low on the wall; dry, no moss, wide calm stretches, no repeated pattern."
- },
- "ch2_loading": {
-  "place": "row of depot fronts, yard walls and roller doors that ends in an indoor bay of warm grey corrugated steel",
-  "style": "Working cyberpunk loading yard behind a market",
-  "wear": "Tyre rubber, forklift scrapes and grease low on the walls, water runs under the gutters, dents around the doors; rust stays at hinges and broken edges; the indoor bay is drier and plainer than the yard."
- },
- "ch2_lounge_front": {
-  "place": "concrete dock building beside a tall smooth wall of dark grey panels",
-  "style": "Sober, well-kept cyberpunk clinic entrance",
-  "wear": "The dark panels are clean with only fine water marks below the joints; the concrete building next to them is stained by rain; the change between the two is soft; no moss."
- },
- "ch2_market_gate": {
-  "place": "row of market stalls with striped awnings between green plaster and red brick houses",
-  "style": "Lived-in cyberpunk street market where people wipe their counters every day",
-  "wear": "Stalls are clean, their awnings patched and faded a little differently each; splashes and wet marks near the ground; soot above the cooking stalls; old plaster only on the houses in between; stalls of the same kind do not look like copies of each other."
- },
- "ch2_market": {
-  "place": "long row of market stalls with striped awnings between green plaster houses and one tall blue house",
-  "style": "Lived-in, crowded cyberpunk covered market where people work every day",
-  "wear": "Stalls are clean and cared for, awnings patched and faded a little differently each; wet floor splashes at the foot, soot above the cooking stalls; stalls of the same kind do not look like copies of each other; the houses in between are older and damper."
- },
- "ch2_rooftop": {
-  "place": "red brick rooftop walls with grey and red apartment blocks behind",
-  "style": "Airy, quiet cyberpunk rooftop tea garden by day",
-  "wear": "Rain-washed brick, pale lime runs under the copings, tar patches at the foot; the far blocks are hazier and plainer than the near brick; no rust streaks, no vines."
- }
+  "ch1_street": {"place": "wall of buildings", "style": "Cold, gritty, realistic cyberpunk harbour street", "wear": "Dirt, damp streaks, soot and rust run continuously across the joints between buildings, so that no straight vertical seam is left between two buildings; a few thin cables and brackets cross from one building to the next."},
+  "ch1_booth_alley": {"place": "back alley wall", "style": "Narrow, cold, cramped cyberpunk back alley of slate-blue plaster and old brick", "wear": "The damp rises from the ground in one long uneven tide line that runs across every joint between buildings; soot sits under the vents and pale scraped patches show where bills were torn off; hardly any rust."},
+  "ch1_rooftop": {"place": "row of rooftop walls and distant upper floors", "style": "Windy, rain-washed cyberpunk rooftop at night, red brick parapet and dark concrete", "wear": "Rain has washed the walls clean at the top and left dark runs under every ledge; tar patches and lead flashing join one wall to the next, with no seam left between them; no moss and no vines."},
+  "ch1_stall": {"place": "wall of shop fronts", "style": "Lived-in cyberpunk noodle lane late at night, warm brown and dull green fronts that people wipe down every day", "wear": "The walls are clean at hand height and greasy dark above the cooking vents; the grime fades from one front into the next without a straight seam; no rust streaks, no broken plaster added."},
+  "ch1_handoff": {"place": "clinic front wall", "style": "Sober, well-kept cyberpunk clinic entrance in grey-green panels and dark steel", "wear": "Only fine water marks under the ledges and scuffs near the ground, running on across the panel joints; clean, no rust, no moss."},
+  "ch1_lounge": {"place": "interior back wall made of tall blue-grey boards between dark steel posts", "style": "Dim, quiet, worn but tidy cyberpunk lounge", "wear": "Boards rubbed pale at shoulder height, a faint smoke haze near the ceiling, a few dents and one or two boards of a slightly different age, so the pattern never repeats; no rust, no damp, no cracks."},
+  "ch1_pawnshop": {"place": "wall that runs from a dark red brick house front, through a shop room in dark brown boards, to a kitchen in green boards", "style": "Old, carefully kept cyberpunk pawnshop where people live and work", "wear": "Shop boards polished by hands, with paler patches where things used to hang; kitchen boards wiped clean with a little cooking haze above; the brick outside is damp at the foot; every room keeps its own colour; no rust, no repeated pattern."},
+  "ch1_prologue": {"place": "wall that runs from a dark red brick house front, through a room in dark brown boards, to a long test yard of pale worn brick", "style": "Bare, practical cyberpunk test yard behind a pawnshop", "wear": "The yard brick has bullet chips, powder marks and chalky dust gathered at a few spots, whole calm stretches between them, and a few bricks replaced; the rooms are clean; dry, no rust, no repeated pattern."},
+  "ch1_warehouse": {"place": "interior wall of a dock warehouse, horizontal corrugated steel in warm grey between dark steel posts", "style": "Huge, cold cyberpunk dock warehouse", "wear": "One level flood mark runs low along the whole wall, forklift scrapes and grease above it, a few sheets replaced with slightly darker ones; rust only at bolts and the lowest edge; wide calm stretches, no repeated pattern."},
+  "ch1_vault": {"place": "interior wall deep inside a warehouse, horizontal corrugated steel in warm grey between dark steel posts", "style": "Silent, guarded, very tall cyberpunk storage hall", "wear": "Cleaner than the rest of the warehouse: long faint drips from the roof, dust settled on the ribs high up, oil stains near the floor; hardly any rust; wide calm stretches, no repeated pattern."},
+  "ch2_ali_home": {"place": "interior back wall of a small kitchen, pale rose brick between dark steel posts", "style": "Small, poor but loved cyberpunk home kitchen", "wear": "Whitewash worn thin over the brick, a warm cooking haze high up, a scrubbed clean band at hand height, a few bricks repointed by an amateur; dry and clean, no rust, no moss, no cracks, no repeated pattern."},
+  "ch2_harbor_street": {"place": "row of teal, brown and grey house fronts with far apartment blocks behind a red brick parapet", "style": "Overcast daytime in a wet cyberpunk harbour street", "wear": "Rain streaks under every ledge and a damp foot that runs on from house to house; rust only below pipes and letter boxes; the far blocks are hazier and plainer than the near houses."},
+  "ch2_ledger_front": {"place": "interior back wall of an upstairs corridor, dark brown-red brick between dark steel posts", "style": "Hushed cyberpunk back corridor outside a loan office", "wear": "Paint and hand grease rubbed smooth at shoulder height, paler squares where notices were taken down, soot around the lamps; dry, no rust, no moss, wide calm stretches, no repeated pattern."},
+  "ch2_ledger_office": {"place": "interior back wall of a high office, dark brown-red brick between dark steel posts", "style": "Heavy, smoke-stained cyberpunk loan office", "wear": "Old tobacco haze deepening towards the ceiling, a few chipped bricks and scrape marks from heavy machines low on the wall; dry, no moss, wide calm stretches, no repeated pattern."},
+  "ch2_loading": {"place": "row of depot fronts, yard walls and roller doors that ends in an indoor bay of warm grey corrugated steel", "style": "Working cyberpunk loading yard behind a market", "wear": "Tyre rubber, forklift scrapes and grease low on the walls, water runs under the gutters, dents around the doors; rust stays at hinges and broken edges; the indoor bay is drier and plainer than the yard."},
+  "ch2_lounge_front": {"place": "concrete dock building beside a tall smooth wall of dark grey panels", "style": "Sober, well-kept cyberpunk clinic entrance", "wear": "The dark panels are clean with only fine water marks below the joints; the concrete building next to them is stained by rain; the change between the two is soft; no moss."},
+  "ch2_market_gate": {"place": "row of market stalls with striped awnings between green plaster and red brick houses", "style": "Lived-in cyberpunk street market where people wipe their counters every day", "wear": "Stalls are clean, their awnings patched and faded a little differently each; splashes and wet marks near the ground; soot above the cooking stalls; old plaster only on the houses in between; stalls of the same kind do not look like copies of each other."},
+  "ch2_market": {"place": "long row of market stalls with striped awnings between green plaster houses and one tall blue house", "style": "Lived-in, crowded cyberpunk covered market where people work every day", "wear": "Stalls are clean and cared for, awnings patched and faded a little differently each; wet floor splashes at the foot, soot above the cooking stalls; stalls of the same kind do not look like copies of each other; the houses in between are older and damper."},
+  "ch2_rooftop": {"place": "red brick rooftop walls with grey and red apartment blocks behind", "style": "Airy, quiet cyberpunk rooftop tea garden by day", "wear": "Rain-washed brick, pale lime runs under the copings, tar patches at the foot; the far blocks are hazier and plainer than the near brick; no rust streaks, no vines."},
+  "ch3_clinic": {"place": "interior wall", "style": "Clean, cold, expensive clinic corridor of pale blue-grey stone panels between dark steel columns", "wear": "Someone cleans this wall every day: the panels are smooth and even, with only faint wipe marks, a thin grey scuff line at trolley height and hairline shadows in the joints; no rust, no cracks, no stains, no plants."},
+  "ch3_gate_hall": {"place": "interior wall", "style": "High, cold checkpoint hall of pale blue-grey stone panels between dark steel columns", "wear": "The stone is polished and orderly; a dull band at shoulder height shows where years of queueing people leaned, and the lowest panels are scuffed by shoes; no rust, no cracks, no plants."},
+  "ch3_glass_edge": {"place": "wall of buildings", "style": "Dark blue glass office fronts at night on either side of a low red brick parapet", "wear": "The glass is spotless with long cold reflections that carry on from pane to pane; only the brick parapet is old, with rain-darkened joints and a pale cement patch; no rust, no broken glass, no plants."},
+  "ch3_mezzanine": {"place": "interior wall", "style": "Back-of-house service mezzanine of plain grey concrete block between steel columns, never meant for visitors", "wear": "Unpainted block with uneven mortar, chalky dust and dark water rings under the floor edges; grey hand marks beside the openings; hardly any rust, no plants."},
+  "ch3_office_hall": {"place": "interior wall", "style": "Silent office hall behind teal-grey glass panels and thin steel floor bands", "wear": "The glass is clean and slightly uneven, each reflection flowing into the next; a few panels are a shade darker from replaced panes and the steel bands are finely scratched; no rust, no dirt, no plants."},
+  "ch3_plaza": {"place": "wall of buildings", "style": "Bare concrete service buildings and boundary walls around a corporate plaza, plain and guarded", "wear": "Rain has left broad pale and dark bands under the roof edges that run on across the building joints; form-work lines, filled bolt holes and repaired patches in a slightly different grey; a little rust below metal parts only, no plants."},
+  "ch3_pump": {"place": "interior wall", "style": "Warm grey corrugated steel cladding in a damp underground pump room between dark steel columns", "wear": "Old flood lines cross the ribs at several heights, white mineral crust below them and black damp near the floor; dented sheets and mismatched screws; rust only at the lowest edges, no plants."},
+  "ch4_factory_approach": {"place": "wall of buildings", "style": "Shut-down factory yard: old red brick, bare concrete with boarded windows and closed shutters, then warm grey steel cladding", "wear": "Nobody has repaired anything for years: loose render, soot above the shutters, long water runs from the broken roof edge that continue over the joint from brick to concrete to steel; dry weeds at the very foot only."},
+  "ch4_factory_cleaning": {"place": "interior wall", "style": "Low, dark factory corridor of soot-brown brick between dark steel columns", "wear": "The brick is hosed down daily: a cleaner, paler washed band up to waist height with old soap lines, greasy black above it, and a few bricks replaced in another brown; no rust, no plants."}
 }
