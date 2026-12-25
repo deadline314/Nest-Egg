@@ -338,14 +338,10 @@ func _build_smears(rng: RandomNumberGenerator, count: int) -> void:
 
 
 func _build_crumbs(rng: RandomNumberGenerator, count: int, scale: float) -> void:
-	# 腳邊的碎屑：散在底邊兩側（略超出本體，貼著牆的那一側不超出），大的靠近本體。
+	# 腳邊的碎屑：散在底邊兩側（略超出本體，貼著牆的那一側不超出）；多半很小、有一兩塊大的，疏密不一，不排成一列。
 	var left := -size.x * 0.5 - (0.0 if joins.get("left", false) else 5.0)
 	var right := size.x * 0.5 + (0.0 if joins.get("right", false) else 5.0)
-	var center := (left + right) * 0.5
-	var half := (right - left) * 0.5
 	for i in count:
-		var t := (float(i) + rng.randf_range(0.1, 0.9)) / float(count)
-		var x := lerpf(left, right, t)
-		var near := 1.0 - absf(x - center) / maxf(0.01, half)
-		var s := rng.randf_range(1.8, 3.4) * scale * (0.7 + 0.5 * near)
-		crumbs.append({"at": Vector2(x, -s * 0.5), "size": s, "shade": rng.randf_range(-0.15, 0.1)})
+		var x := lerpf(left, right, rng.randf())
+		var s := lerpf(1.1, 3.8, pow(rng.randf(), 2.0)) * scale
+		crumbs.append({"at": Vector2(x, rng.randf_range(0.0, 0.8)), "size": s, "shade": rng.randf_range(-0.2, 0.15)})

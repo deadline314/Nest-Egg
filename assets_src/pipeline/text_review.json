@@ -1062,6 +1062,7 @@
   "art/environment/fixtures/breakable_glass_broken.png": {"sha": "8abb0b2374286201", "verdict": "none", "read": "whole"},
   "art/environment/fixtures/breakable_glass_damaged.png": {"sha": "5050b0e605ad7c88", "verdict": "none", "read": "whole"},
   "art/environment/fixtures/breakable_wall.png": {"sha": "6eddb05fd848ba3d", "verdict": "none", "read": "whole"},
+  "art/environment/fixtures/crumbs.png": {"sha": "841e7c6f3891247a", "verdict": "none", "read": "whole"},
   "art/environment/fixtures/door_bar.png": {"sha": "cc0cddaf30ecfeb2", "verdict": "none", "read": "whole"},
   "art/environment/fixtures/door_bar_bracket.png": {"sha": "66c82cdb53454d20", "verdict": "none", "read": "whole"},
   "art/environment/fixtures/door_seal.png": {"sha": "1173cc9006bde1ea", "verdict": "none", "read": "whole"},
