@@ -81,6 +81,11 @@ func _drive_creature(delta: float) -> void:
 		_probe_art.global_position = _probe_point()
 
 
+## 探頭垂得很低：機身在畫面上面時探頭可能還看得到。
+func _creature_in_view() -> bool:
+	return super() or _probe_art != null and RenderLoad.in_view(_probe_art, 8.0)
+
+
 func _physics_process(delta: float) -> void:
 	if _wreck != null:
 		_drop_probe(delta)

@@ -94,6 +94,8 @@ enum HitTier { LIGHT, FLINCH, STAGGER }
 const MAX_FALL_SPEED := 520.0
 ## 畫面外此距離內仍保持運作，避免敵人在鏡頭邊緣卡住；鏡頭拉近（視野變小）後加大，讓畫面外的敵人在進入攻擊距離前就已經啟動。
 const ACTIVATION_MARGIN := 120.0
+## 零件式外觀最遠伸到離原點多遠（像素）：比這個大的不收起來。
+const CREATURE_REACH := 60.0
 ## 瞄準玩家身體中心的高度偏移。
 const TARGET_HEIGHT := 24.0
 ## 離目標多近（像素）就改從肩膀瞄準：最長的槍伸出去約 30。
@@ -458,6 +460,12 @@ func _drive_creature(delta: float) -> void:
 	if creature.wreck == null:  # 倒下之後的明暗由殘骸決定
 		creature.set_wear(data.color.lerp(Color.WHITE, 1.0).lerp(DAMAGE_WEAR_COLOR.lightened(0.55), DAMAGE_WEAR * _damage_stage))
 	creature.animate(delta, _creature_state(), velocity, facing, _creature_aim())
+	creature.visible = _creature_in_view()
+
+
+## 零件式的小型機器在畫面外就不畫，進畫面以前恢復；身體長的（頭目、長蟲）一直畫。
+func _creature_in_view() -> bool:
+	return _dying or maxf(data.body_size.x, data.body_size.y) > CREATURE_REACH or RenderLoad.in_view(self, CREATURE_REACH)
 
 
 ## 依 hit_style 與目前受擊力道算出機械類身體反應的變換：[位移, 旋轉, 縮放]（繪製與零件式外觀共用）。
@@ -1764,6 +1772,8 @@ func _on_died(info: DamageInfo) -> void:
 	if _dying:
 		return
 	_dying = true
+	if creature != null:
+		creature.visible = true  # 在畫面外倒下的，走過去要看得到殘骸
 	if info != null and info.bone == &"" and hurtbox.outline != null and info.contact_point.is_finite():
 		info.bone = hurtbox.outline.bone_at(info.contact_point)  # 刀和爆炸：看碰到的點，倒法才對得上
 	if rig != null and rig.turn != null:  # 倒下的動作不演轉身：轉到一半的就當場接回來

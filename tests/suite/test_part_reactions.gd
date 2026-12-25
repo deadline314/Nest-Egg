@@ -33,6 +33,7 @@ func run() -> void:
 	await _test_habit_kept()
 	await _test_shot_through()
 	await _test_rotor()
+	await _test_not_drawn_far_away()
 	await _test_shock_reaches_the_pack()
 	await _test_turret_shoots_its_own()
 	await _test_rail_cannon_falls()
@@ -732,6 +733,28 @@ func _test_shot_through() -> void:
 		await end_level(level)
 
 
+## 畫面外的小機器不畫，進畫面以前就恢復。
+func _test_not_drawn_far_away() -> void:
+	await open_level(20.0)
+	var bee := spawn("res://data/enemies/drone.tres", 24.0, FLOOR_Y - 60.0)
+	await physics_frames(5)
+	check(bee.creature.visible, "a machine on screen is drawn")
+	var view := level.get_viewport().get_canvas_transform().affine_inverse() * level.get_viewport().get_visible_rect()
+	bee.global_position.x = view.end.x + 400.0
+	await physics_frames(3)
+	check(not bee.creature.visible, "far off screen it is not")
+	view = level.get_viewport().get_canvas_transform().affine_inverse() * level.get_viewport().get_visible_rect()
+	bee.global_position.x = view.end.x + 40.0
+	await physics_frames(3)
+	check(bee.creature.visible, "it is back before it reaches the edge")
+	bee.global_position.x = view.end.x + 400.0
+	await physics_frames(3)
+	bee.hurtbox.receive(lethal())
+	await physics_frames(3)
+	check(bee.creature.visible, "what is left of one that fell out of sight is there when she walks up to it")
+	await end_level(level)
+
+
 ## 旋翼壞了：監視蜂歪著飛，撞到東西才摔爛，只算倒一隻；探照燈照舊直接掉下來。
 func _test_rotor() -> void:
 	await open_level(4.0)
@@ -840,6 +863,7 @@ func _test_machines_go_limp() -> void:
 	for id: String in FALLING.keys() + STANDING + FIXED:
 		var foe := spawn("res://data/enemies/%s.tres" % id, 38.0, FLOOR_Y - float(FALLING.get(id, 0.0)))
 		await physics_frames(20)
+		foe.creature.visible = true  # 站在畫面外，平常不畫
 		var stood := PoseReport.lowest_now(foe.creature) - (FLOOR_Y - foe.global_position.y)
 		var rests := {}
 		for part in foe.creature.part_names():
