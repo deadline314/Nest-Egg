@@ -299,6 +299,7 @@ func _process(delta: float) -> void:
 		if entry.has("closed_at"):   # 蹲下時放在身後的地上
 			var down: Vector2 = entry["closed_at"]
 			_closed.position = actor.position + Vector2(down.x * side, down.y)
+		_closed.scale.x = absf(_closed.scale.x) * (-side if entry.has("closed_at") else side)   # 平放時彎鉤朝上，才不會沉進地裡
 		_closed.rotation = float(entry.get("closed_tilt", 0.22)) * side + (0.0 if entry.has("closed_at") else actor.rig.bone(&"chest").rotation * 0.4)
 	var speed := (actor.position.x - _last_x) / maxf(delta, 0.001)
 	_last_x = actor.position.x

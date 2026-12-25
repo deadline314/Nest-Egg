@@ -31,6 +31,10 @@ func run() -> void:
 	var camera := Camera2D.new()
 	level.add_child(camera)
 	camera.zoom = Vector2.ONE * ZOOM
+	if "--walk" in OS.get_cmdline_user_args():
+		await _walk(ground, camera)
+		await finish()
+		return
 	for shot: Array in SHOTS:
 		var porter := HaulPorter.new()
 		level.add_child(porter)
@@ -67,3 +71,34 @@ func run() -> void:
 		player.shouldered = 0
 		porter.queue_free()
 	await finish()
+
+
+func _walk(ground: Vector2, camera: Camera2D) -> void:
+	for leg: Array in [["over", "bian"], ["carry", "bian"], ["stand", "bian_uncoated"], ["carry", "bian_uncoated"]]:
+		var porter := HaulPorter.new()
+		level.add_child(porter)
+		porter.setup(leg[1], {})
+		porter.global_position = ground + Vector2(20, 0)
+		porter.z_index = WorldLayers.level_actor_z(6)
+		porter.show_lantern(1.0)
+		porter.take(StringName(leg[0]), 0.0)
+		var carrying: bool = leg[0] == "carry"
+		player.visible = carrying
+		player.set_physics_process(not carrying)
+		camera.make_current()
+		var left := 4.0
+		porter.walking(true)
+		while left > 0.0:
+			var delta := get_process_delta_time()
+			left -= delta
+			porter.actor.position.x += (52.0 if carrying else 42.0) * delta
+			if carrying:
+				player.shouldered = 1
+				player.facing = -1
+				player.velocity = Vector2.ZERO
+				player.global_position = porter.shoulder() + HaulEncounter.HIP
+				player.z_index = WorldLayers.level_actor_z(4)
+			camera.global_position = porter.global_position + porter.actor.position + Vector2(4, -46)
+			await get_tree().process_frame
+		player.shouldered = 0
+		porter.queue_free()
