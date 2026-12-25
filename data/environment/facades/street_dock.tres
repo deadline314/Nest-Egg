@@ -6,7 +6,7 @@
 script = ExtResource("1_h6sku")
 id = &"street_dock"
 display_name = "碼頭倉庫（大滑門）"
-ground = PackedStringArray("res://art/environment/facades/street_dock_g0.png", "res://art/environment/facades/street_dock_g1.png", "res://art/environment/facades/street_dock_g2.png", "res://art/environment/facades/street_dock_g3.png", "res://art/environment/facades/street_dock_g4.png")
+ground = PackedStringArray("res://art/environment/facades/street_dock_g0.png", "res://art/environment/facades/street_dock_g1.png", "res://art/environment/facades/street_dock_g2.png", "res://art/environment/facades/street_dock_g3.png", "res://art/environment/facades/street_dock_g4.png", "res://art/environment/facades/street_dock_g5.png", "res://art/environment/facades/street_dock_g6.png")
 body = PackedStringArray("res://art/environment/facades/street_dock_b0.png", "res://art/environment/facades/street_dock_b1.png", "res://art/environment/facades/street_dock_b2.png")
 cap = PackedStringArray("res://art/environment/facades/street_dock_cap0.png", "res://art/environment/facades/street_dock_cap1.png")
 ground_height = 88.0

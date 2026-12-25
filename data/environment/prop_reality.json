@@ -409,6 +409,8 @@
   "use": "螢幕拆走後牆上的印子",
   "no_impact": "牆上的印子，不是一件東西"
  },
+ "common__pen_gate": {"m": 2.05, "kind": "reacts", "why": "倉庫大門開著的時候，看門狗關在鐵網後面", "made_of": ["metal"], "who": "倉庫的守衛", "use": "關住看門狗，子彈打到會響"},
+ "common__door_light": {"m": 0.06, "kind": "moves", "why": "倉庫後門裡面有兩個守衛，門縫透出燈光", "made_of": ["power"], "who": "倉庫的守衛", "use": "看得出門裡面有人"},
  "common__conduit_cut": {
   "m": 1.7,
   "kind": "reacts",

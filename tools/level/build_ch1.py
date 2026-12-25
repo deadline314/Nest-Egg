@@ -2120,8 +2120,8 @@ def build_street():
                       (172, 'street_flat', '653', [], '101'),                   # 收帳桌背後是空牆
                       # 碼頭
                       (184, 'street_wall', '0', [], '0'),
-                      (188, 'street_dock', '201', [], '010'),                  # 這一章要去的倉庫：大滑門與進門的燈，平房，上面露天空
-                      (200, 'street_dock', '34', ['21'], '01')]                 # 倉庫辦公室在二樓，加班的燈還亮著；左邊碼頭上面看得到天空
+                      (188, 'street_dock', '456', [], '010'),                  # 這一章要去的倉庫：推開的大滑門（第 194～200 欄，裡面亮著、隔一道鐵網，ST-90），平房，上面露天空
+                      (200, 'street_dock', '32', ['21'], '01')]                 # 倉庫辦公室在二樓，加班的燈還亮著，入口的門上一盞燈；左邊碼頭上面看得到天空
     area.clear_fronts = [(37, 43), (91, 108), (110, 119)]   # 魚車、小店與重生看板、食堂櫃台前面不立走道的柱子
     area.prop('pawnshop_front__pawn_sign_street', 4, y=46, dx=5, dy=9, support='wall')  # 當舖的招牌掛在門楣上方
     area.prop('harbor_street__umbrella_stand', 8, y=51, dx=2)                    # 門邊的傘架，走過會晃
@@ -2130,7 +2130,6 @@ def build_street():
     area.prop('pawnshop_front__hanging_bulb', 88, y=27, dy=-1, dx=8, support='wall')  # 開著燈的小店門口
     area.prop('pawnshop_front__hanging_bulb', 132, y=47, dy=-1, dx=8, support='wall') # 低街平房的門口
     area.prop('harbor_street__pole_wire_knot', 148, y=51)                            # 低街盡頭的電線桿，電線在這裡打結
-    area.prop('harbor_street__leaning_pole', 184, y=51)                              # 碼頭邊的電線桿：漲水沖鬆了地基，歪了一直沒人扶
     area.prop('harbor_street__fallen_awning', 65, y=31, dx=-8)                       # 倒掉的攤子留下的雨棚，一邊的架子斷了
     area.prop('harbor_street__broken_sign_frame', 46, y=45, dy=2, support='roof')    # 食堂屋頂的招牌鋼架，風災後只剩兩片板
     # 每件東西說得出是誰放的（BG-147）：
@@ -2139,17 +2138,19 @@ def build_street():
     area.prop('harbor_street__tin_shelter', 18, y=51, dx=2)
     area.prop('dawn_noodle_stall__stool_stack', 19, y=51, dx=8)
     area.prop('harbor_street__tin_shelter', 84, y=31, dx=-8)
-    # 倉庫後門：守衛出來吃宵夜走的小門，門外一張矮桌，麵是隔壁巷子的麵攤送來的。
+    # 裂縫牆這個角落只留兩個看點（BG-157）：第一眼是裂牆，第二眼是往右的路。歪電線桿、垃圾桶、冒煙的麵桌、近前景的欄杆都拿掉了，不要再往第 183～190 欄加東西。
+    # 倉庫後門：守衛進出的小門，門縫透出裡面的燈（ST-90）。
     area.prop('door_parts__steel_frame', 191, y=51, support='wall')
     area.prop('door_parts__steel_leaf', 191, y=51, dx=5, support='wall')
-    area.prop('dawn_noodle_stall__noodle_bowls_table', 188, y=51, dx=2)
-    area.prop('trash_can', 186, y=51, dx=10)
-    area.encounter('後門吃麵', 189, 189, [(189, 'Ⓖ', 51)])   # 吃麵的守衛（NE-682）：自己找這張桌子坐下，被驚動才站起來。護盾電池（ch1_layout_v2.json 的 188,19）讓開一格，站著撿不會撞到他
-    area.prop('harbor_street__tin_eave', 188, y=46, dx=2, support='wall')           # 桌子和門上面的鐵皮雨遮，不然麵是淋著雨吃
+    area.prop('common__pen_gate', 192, y=51, dx=14, support='wall')                 # 大滑門裡面的鐵網：看門狗平常關在裡面
+    # 吃麵的守衛（NE-682）：自己找這張桌子坐下，被驚動才站起來。桌子原本在裂牆那個角落，那裡只留裂牆和往右的路（BG-157），移到倉庫門邊的燈下；上面有鐵皮雨遮，不然麵是淋著雨吃。
+    area.prop('dawn_noodle_stall__noodle_bowls_table', 200, y=51, dx=8)
+    area.prop('harbor_street__tin_eave', 200, y=43, dx=8, support='wall')
+    area.encounter('後門吃麵', 201, 201, [(201, 'Ⓖ', 51)])
     # 門裡面有兩個守衛在聊天（NE-606），走過門口聽得到；人不出現。聊到一半鑰匙掉了，兩個人都不敢出聲（ST-90）。
-    # 路上的小戲寫在 data/street_acts，走掉回頭再看得到一次。
+    # 路上的小戲寫在 data/street_acts，走掉回頭再看得到一次。門縫的燈也在那裡。
     # 低的地方排不掉的水，都在電線桿與看板的底下：電打下來會傳過去（BG-146）。
-    for x, row in ((51, 51), (99, 31), (108, 31), (145, 51), (181, 51)):
+    for x, row in ((51, 51), (99, 31), (108, 31), (145, 51)):
         area.prop('puddle', x, y=row)
     # 高處往倉庫維修道的門開在樓梯間上（BG-140）：原本只有一扇門框立在半空，後面是天空。門畫在擺設裡，出入口不另外畫門。
     area.prop('rooftop__stairwell_hut', 118, y=15)
@@ -2163,8 +2164,15 @@ def build_street():
     area.map_extra['voices'] = [{'cell': [191, 51], 'speaker': 'wh_guard'}, {'cell': [192, 51], 'speaker': 'wh_guard_b'}]
     # 路障高台裡的秘密房（NE-458）：挖空的實心地形畫室內牆，不透出街景（畫面線 BG-85 的 interior_backs）。
     area.map_extra['interior_backs'] = [[176, 181, 49, 51]]
-    # 裂縫牆後的小房間有人躲過，留下一盞燈（BG-140）：牆還沒破，燈光先從裂縫旁邊看得到。
-    area.fixed_lamps({(178, 49): 'cage_worklight'}, glow=0.5, energy=0.55)
+    # 裂縫牆後的小房間有人躲過，留下一盞燈（BG-140）：燈就掛在牆背後，光從裂縫透出來（BG-157）。
+    area.fixed_lamps({(181, 49): 'cage_worklight'}, glow=0.4, energy=0.45)
+    # 牆外正上方一盞壁燈照著裂縫（BG-157）：這個角落最亮的就是裂牆，也照亮旁邊那條窄牆。
+    area.fixed_lamps({(183, 46): 'bulkhead_wall'}, glow=0.5, energy=0.75)
+    # 路障高台這一大塊實心牆在鏡頭裡占半個畫面（BG-157）：看得到石塊與水管，不是一片死黑。
+    masonry = {'style': 'masonry', 'start': 14, 'fade': 0.6, 'under_deck': 1.0, 'lip_shadow': 0.7, 'piles': [56, 104], 'pipes': 0.5}
+    area.map_extra['ground_section'] = [masonry | {'min_level': 0.17, 'fade_depth': 150, 'to': 160},
+                                        masonry | {'min_level': 0.21, 'fade_depth': 176, 'from': 160, 'to': 183},
+                                        masonry | {'min_level': 0.17, 'fade_depth': 150, 'from': 183}]
     # 一段路一種燈（BG-114）：住家這段是牆上的鵝頸燈，低街是招牌的粉紅燈管，收帳人的路障掛紅燈籠；電線桿上維持原本的路燈。燈色照區段的，不動。
     # 重生看板的燈裝在看板上方的牆上，看板前面不立桿子。
     area.fixed_lamps({(11, 44): 'gooseneck_sign', (31, 44): 'gooseneck_sign', (54, 44): 'street_head', (78, 27): 'gooseneck_sign',
@@ -2174,6 +2182,8 @@ def build_street():
     # 倒掉的攤子還沒拆完，拆工留下一支工作燈（BG-140）。
     area.fixed_lamps({(69, 27): 'tripod_flood'}, glow=0.5, energy=0.6)
     # 街後面的工業區冷光：遠樓、中景樓前面各一層霧，缺角的屋簷、鋼架與歪掉的電線桿才從背景浮出來（BG-140）。
+    # 不要近處那層電線桿剪影（BG-157）：它的十字桿和街上的電線桿、燈疊在一起，每個畫面都多一根搶眼的桿子。
+    area.backdrop = BACKDROP[:2]
     area.backdrop_haze = {'far_skyline_steel': 0.62, 'mid_buildings_steel': 0.4}
     # 看板上方的燈裝在牆上、緊貼走道：主角站在燈旁時影子會被推到看板右邊、放大成一團，這盞不投牆上的影子（BG-124）。
     # 往上一格（BG-154）：燈罩原本壓在看板那張臉的額頭上。
@@ -2384,7 +2394,7 @@ def _v2_route_checks(area):
 
 
 # 第一章的主光、近前景、中景與地面剖面（BG-75、BG-76）：在本檔 main() 寫地圖時依區域 id 併進頂層資料（不放進 _map_extra，第二章共用它）。
-DEPTH_EXTRA = {"booth_alley": {"key_light": {"source": "lamp", "x": 26, "y": 11, "color": [0.84, 0.9, 1.0], "energy": 0.6, "light_radius": 300, "halo_radius": 48, "halo_alpha": 0.35, "front_wash": 0.03, "shafts": {"count": 1, "angle": 0, "length": 120, "width": 20, "spread": 0}, "occlusion": [0.05, 0.3], "period": 40}, "near_foreground": [{"anchor": "top", "pieces": ["cables"], "above": 175, "spacing": [360, 520], "from": 0, "to": 56}], "ground_section": {"style": "masonry", "start": 14, "min_level": 0.26, "fade_depth": 260, "under_deck": 1.0, "fade": 0.6, "piles": [56, 104], "pipes": 0.6}}, "street": {"key_light": {"source": "lamp", "x": 104, "y": 26, "color": [0.78, 0.9, 1.0], "energy": 0.45, "light_radius": 320, "halo_radius": 56, "halo_alpha": 0.3, "front_wash": 0.03, "shafts": {"count": 0}, "occlusion": [0.05, 0.3], "period": 36}, "ground_section": {"style": "masonry", "start": 14, "min_level": 0.17, "fade_depth": 150, "lip_shadow": 0.7, "under_deck": 1.0, "fade": 0.6, "piles": [56, 104], "pipes": 0.5}}, "pawnshop": {"ground_section": [{"style": "masonry", "start": 14, "min_level": 0.26, "fade_depth": 260, "under_deck": 1.0, "fade": 0.6, "piles": [56, 104], "pipes": 0.4, "from": 0, "to": 34}, {"style": "interior", "start": 14, "min_level": 0.22, "fade_depth": 260, "fade": 0.5, "from": 34, "to": 112, "lip_shadow": 0.85}]}, "rooftop": {"key_light": {"source": "moon", "x": 20, "y": 30, "color": [0.62, 0.74, 1.0], "energy": 0.35, "light_radius": 520, "halo_radius": 200, "halo_alpha": 0.18, "front_wash": 0.02, "shafts": {"count": 2, "angle": 22, "length": 300, "width": 14, "spread": 140}, "occlusion": [0.35, 0.8], "period": 50}, "near_foreground": [{"anchor": "bottom", "base": ["railing"], "deck_base": ["curb_bollards", "deck_beam"], "rise": 13, "from": 60, "to": 72}, {"anchor": "top", "pieces": ["cables"], "above": 175, "spacing": [360, 520], "from": 0, "to": 72}], "ground_section": {"style": "steel", "start": 14, "min_level": 0.16, "fade_depth": 260, "under_deck": 1.0, "fade": 0.6, "piles": [56, 104], "pipes": 0.5}}, "warehouse": {"key_light": {"source": "lamp", "x": 118, "y": 37, "color": [0.8, 0.9, 1.0], "energy": 0.5, "light_radius": 360, "halo_radius": 60, "halo_alpha": 0.35, "front_wash": 0.03, "shafts": {"count": 1, "angle": 6, "length": 150, "width": 22, "spread": 0}, "occlusion": [0.1, 0.4], "period": 45}, "midground": {"pieces": ["crates_stack", "barrels"], "spacing": [80, 200], "from": 2, "to": 164}, "ground_section": {"style": "mains", "start": 14, "min_level": 0.18, "fade_depth": 260, "fade": 0.6, "piles": [56, 104], "pipes": 0.6}}}
+DEPTH_EXTRA = {"booth_alley": {"key_light": {"source": "lamp", "x": 26, "y": 11, "color": [0.84, 0.9, 1.0], "energy": 0.6, "light_radius": 300, "halo_radius": 48, "halo_alpha": 0.35, "front_wash": 0.03, "shafts": {"count": 1, "angle": 0, "length": 120, "width": 20, "spread": 0}, "occlusion": [0.05, 0.3], "period": 40}, "near_foreground": [{"anchor": "top", "pieces": ["cables"], "above": 175, "spacing": [360, 520], "from": 0, "to": 56}], "ground_section": {"style": "masonry", "start": 14, "min_level": 0.26, "fade_depth": 260, "under_deck": 1.0, "fade": 0.6, "piles": [56, 104], "pipes": 0.6}}, "street": {"key_light": {"source": "lamp", "x": 104, "y": 26, "color": [0.78, 0.9, 1.0], "energy": 0.45, "light_radius": 320, "halo_radius": 56, "halo_alpha": 0.3, "front_wash": 0.03, "shafts": {"count": 0}, "occlusion": [0.05, 0.3], "period": 36}}, "pawnshop": {"ground_section": [{"style": "masonry", "start": 14, "min_level": 0.26, "fade_depth": 260, "under_deck": 1.0, "fade": 0.6, "piles": [56, 104], "pipes": 0.4, "from": 0, "to": 34}, {"style": "interior", "start": 14, "min_level": 0.22, "fade_depth": 260, "fade": 0.5, "from": 34, "to": 112, "lip_shadow": 0.85}]}, "rooftop": {"key_light": {"source": "moon", "x": 20, "y": 30, "color": [0.62, 0.74, 1.0], "energy": 0.35, "light_radius": 520, "halo_radius": 200, "halo_alpha": 0.18, "front_wash": 0.02, "shafts": {"count": 2, "angle": 22, "length": 300, "width": 14, "spread": 140}, "occlusion": [0.35, 0.8], "period": 50}, "near_foreground": [{"anchor": "bottom", "base": ["railing"], "deck_base": ["curb_bollards", "deck_beam"], "rise": 13, "from": 60, "to": 72}, {"anchor": "top", "pieces": ["cables"], "above": 175, "spacing": [360, 520], "from": 0, "to": 72}], "ground_section": {"style": "steel", "start": 14, "min_level": 0.16, "fade_depth": 260, "under_deck": 1.0, "fade": 0.6, "piles": [56, 104], "pipes": 0.5}}, "warehouse": {"key_light": {"source": "lamp", "x": 118, "y": 37, "color": [0.8, 0.9, 1.0], "energy": 0.5, "light_radius": 360, "halo_radius": 60, "halo_alpha": 0.35, "front_wash": 0.03, "shafts": {"count": 1, "angle": 6, "length": 150, "width": 22, "spread": 0}, "occlusion": [0.1, 0.4], "period": 45}, "midground": {"pieces": ["crates_stack", "barrels"], "spacing": [80, 200], "from": 2, "to": 164}, "ground_section": {"style": "mains", "start": 14, "min_level": 0.18, "fade_depth": 260, "fade": 0.6, "piles": [56, 104], "pipes": 0.6}}}
 
 
 def _check_ground_props(area, props):

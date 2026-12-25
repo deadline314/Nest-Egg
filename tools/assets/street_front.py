@@ -498,6 +498,42 @@ def mailbox(c: Canvas, p: dict, x, y) -> None:
     c.rect(x + 4.2 * u, y + 5.0 * u, x + 5.8 * u, y + 6.2 * u, p["metal_dark"], 150, p["ink"], 0.15 * u)
 
 
+def pen(c: Canvas, p: dict, cx, w: float, h: float, ground, lit) -> None:
+    """The loading door slid open: a lit room with a floor, a post from floor to ceiling with a ring for a chain, a hanging lamp and a
+    water bowl. What moves about in there and the wire gate in front of it are separate (harbor_street__pen_gate) (ST-90)."""
+    u = c.u
+    x0, x1, y0 = cx - w * u / 2, cx + w * u / 2, ground - h * u
+    floor = ground - 7.0 * u
+    c.reserve(x0 - 8 * u, y0 - 8 * u, x1 + 8 * u, ground)
+    room = lambda level: dict(glow=mul(lit, level) + (225,))  # noqa: E731
+    for side in (-1, 1):  # the two leaves, pushed back out of the way
+        ex = x0 if side < 0 else x1
+        a, b = sorted((ex, ex + side * 7.0 * u))
+        c.rect(a, y0 - 1.0 * u, b, ground - 1.0 * u, p["metal"], 160, p["ink"], 0.35 * u, 70)
+        for i in range(3):
+            c.rect(a + (0.8 + 2.2 * i) * u, y0 + 1.0 * u, a + (1.4 + 2.2 * i) * u, ground - 3.0 * u, p["metal_dark"], 130)
+    c.rect(x0, y0, x1, ground, mul(p["base"], 0.55), 70, p["ink"], 0.5 * u, 60, **room(0.30))
+    for i in range(1, 6):  # wall boards
+        x = x0 + (x1 - x0) * i / 6
+        c.rect(x - 0.2 * u, y0, x + 0.2 * u, floor, mul(p["base"], 0.35), 60, **room(0.2))
+    c.rect(x0, floor - 9.0 * u, x1, floor, mul(p["base"], 0.42), 70, **room(0.22))  # a darker damp skirting
+    c.poly([(cx - 9.0 * u, y0 + 9.5 * u), (cx - 1.0 * u, y0 + 9.5 * u), (cx + 20.0 * u, floor), (cx - 30.0 * u, floor)], mul(p["base"], 0.7), None, **room(0.42))
+    c.rect(x0, floor, x1, ground, mul(p["light"], 0.5), 90, **room(0.5))
+    c.rect(x0, floor, x1, floor + 0.5 * u, mul(p["light"], 0.8), 110, **room(0.62))
+    px = cx + 12.0 * u  # the post
+    c.rect(px - 2.6 * u, y0, px + 2.6 * u, floor + 3.0 * u, p["metal"], 150, p["ink"], 0.35 * u, 70, **room(0.2))
+    c.rect(px - 2.6 * u, y0, px - 1.6 * u, floor + 3.0 * u, p["frame_light"], 180, **room(0.55))
+    c.rect(px - 3.4 * u, floor + 2.0 * u, px + 3.4 * u, floor + 3.6 * u, p["metal_dark"], 150, p["ink"], 0.25 * u, **room(0.16))
+    for dy, tone, level in ((0.0, p["ink"], 0.05), (0.5, mix(p["accent"], p["metal_dark"], 0.5), 0.34)):  # the band the chain hangs from, bright where it is worn
+        c.rect(px - 3.2 * u, floor - (15.4 - dy) * u, px + 3.2 * u, floor - (12.6 + dy) * u, tone, 150, **room(level))
+    c.rect(cx - 5.2 * u, y0, cx - 4.8 * u, y0 + 6.0 * u, p["ink"], 90, **room(0.08))
+    c.poly([(cx - 7.0 * u, y0 + 6.0 * u), (cx - 3.0 * u, y0 + 6.0 * u), (cx - 0.6 * u, y0 + 9.4 * u), (cx - 9.4 * u, y0 + 9.4 * u)], p["metal_dark"], 150, p["ink"], 0.25 * u, **room(0.12))
+    c.rect(cx - 8.4 * u, y0 + 9.2 * u, cx - 1.6 * u, y0 + 10.0 * u, lit, None, glow=lit + (255,))
+    c.poly([(x0 + 9.0 * u, floor + 1.4 * u), (x0 + 16.0 * u, floor + 1.4 * u), (x0 + 15.0 * u, floor + 4.0 * u), (x0 + 10.0 * u, floor + 4.0 * u)], p["metal"], 150, p["ink"], 0.2 * u, **room(0.3))
+    c.rect(x0 - 8.0 * u, y0 - 4.0 * u, x1 + 8.0 * u, y0 - 2.6 * u, p["metal_dark"], 165, p["ink"], 0.25 * u, 70)  # the rail
+    c.rect(x0 - 8.0 * u, y0 - 4.0 * u, x1 + 8.0 * u, y0 - 3.6 * u, p["frame_light"], 190)
+
+
 def vent(c: Canvas, p: dict, x0, y0, w: float, h: float) -> None:
     u = c.u
     x1, y1 = x0 + w * u, y0 + h * u

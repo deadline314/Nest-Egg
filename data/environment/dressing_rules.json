@@ -632,6 +632,8 @@
   "revival_room__steel_locker": "tall_storage",
   "common__mark_lockers": "wall_decor",
   "common__conduit_cut": "wall_decor",
+  "common__pen_gate": "gate",
+  "common__door_light": "wall_decor",
   "common__chipped_bowl": "small_item",
   "common__lost_and_found_box": "small_item",
   "common__name_cubby_shelf": "table",

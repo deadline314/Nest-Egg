@@ -468,13 +468,20 @@ func _masonry(run: Rect2, rng: RandomNumberGenerator) -> void:
 		var strength := 1.0 - (y - run.position.y) / depth
 		var line := Color(seam, seam.a * strength)
 		_line_rect(_c, Vector2(run.position.x, y), Vector2(run.end.x, y), line)
-		var x := run.position.x + (0.0 if row % 2 == 0 else BLOCK.x * 0.5) + rng.randf_range(0.0, 6.0)
+		# 每一排從這一塊（CHUNK）的左邊排起、亂數跟著高度走：隔壁那段比較淺（下面是房間）時，石塊照樣接得上，不會有一道直的接縫（BG-157）。
+		var anchor := floorf(run.position.x / CHUNK) * CHUNK
+		var stones := RandomNumberGenerator.new()
+		stones.seed = hash([_seed, anchor, roundi(y)])
+		var x := anchor + (0.0 if row % 2 == 0 else BLOCK.x * 0.5) + stones.randf_range(0.0, 6.0)
 		while x < run.end.x:
-			_line_rect(_c, Vector2(x, y), Vector2(x, minf(y + COURSE, run.end.y)), line)
+			if x >= run.position.x:
+				_line_rect(_c, Vector2(x, y), Vector2(x, minf(y + COURSE, run.end.y)), line)
 			# 偶爾一塊比較亮的石頭（受光），讀得出是一塊一塊的。
-			if rng.randf() < 0.18:
-				_c.draw_rect(Rect2(x + 1.0, y + 1.0, minf(BLOCK.x - 2.0, run.end.x - x - 1.0), COURSE - 2.0), Color(structure, 0.35 * strength))
-			x += rng.randf_range(BLOCK.x, BLOCK.y)
+			var left := maxf(x + 1.0, run.position.x)
+			var right := minf(x + BLOCK.x - 1.0, run.end.x)
+			if stones.randf() < 0.18 and right > left:
+				_c.draw_rect(Rect2(left, y + 1.0, right - left, COURSE - 2.0), Color(structure, 0.35 * strength))
+			x += stones.randf_range(BLOCK.x, BLOCK.y)
 		y += COURSE
 		row += 1
 	_seep(run, rng, trench.end.y + 1.0)

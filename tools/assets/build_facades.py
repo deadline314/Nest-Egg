@@ -144,6 +144,8 @@ def place_items(e: dict, p: dict, c: cf.Canvas, v: dict, rng: random.Random, gro
             sf.counter(c, p, rng, cx, w, h, float(it["sill"]), ground, lit, cloth)
         elif t == "slider":
             sf.slider(c, p, cx, w, h, ground, rng)
+        elif t == "pen":
+            sf.pen(c, p, cx, w, h, ground, lit)
         elif t == "strip":
             sf.strip_windows(c, p, cx - w * k / 2, cx + w * k / 2, y, h, lit)
         elif t == "cage":
