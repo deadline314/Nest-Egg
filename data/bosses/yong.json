@@ -106,7 +106,7 @@
       "poses": [[0.0, "yong.buckled"], [1.5, ""], [2.5, "yong.shield"]],
       "face": [[0.0, "keep"], [1.5, "subject"], [2.5, "player"]],
       "path": [[1.5, 0.0, 0.0], [2.55, 190.0, 0.0]],
-      "sounds": [[0.55, "yong_cord_wake", 0.0], [1.4, "yong_terminal_wake", 0.0], [2.6, "yong_terminal_hand", 0.0]],
+      "sounds": [[0.55, "yong_cord_wake", 0.0], [1.4, "yong_terminal_wake", 0.0]],
       "camera": [[0.0, "boss", 1.25], [0.6, "boss", 1.25], [1.4, "terminal", 1.25], [3.5, "terminal", 1.25], [4.0, "rin", 1.0]],
       "cues": [[0.55, "stirs"], [1.4, "terminal_on"], [1.49, "comes"], [1.75, "child_calls"]],
       "first": "charge"
@@ -132,7 +132,7 @@
         "face": [[0.0, "keep"], [0.9, "subject"]],
         "path": [[0.9, 0.0, 0.0], [2.0, 120.0, 0.0]],
         "camera": [[0.0, "boss", 1.5], [0.6, "boss", 1.5], [1.2, "terminal", 1.6], [1.85, "terminal", 1.9], [4.7, "terminal", 1.9], [5.0, "rin", 1.0]],
-        "sounds": [[0.15, "yong_cord_off", 0.0], [0.85, "yong_cord_land", 0.0], [3.05, "yong_glass_wipe", 0.0], [3.65, "yong_glass_wipe", 0.0], [4.15, "yong_glass_wipe", -2.0]],
+        "sounds": [[0.15, "yong_cord_off", 0.0], [0.85, "yong_cord_land", 0.0], [3.05, "yong_glass_wipe", 0.0], [3.65, "yong_glass_wipe", 0.0], [4.0, "yong_glass_wipe", 0.0]],
         "cues": [[0.15, "cord_off"], [0.8, "terminal_calms"], [0.89, "walks_over"], [1.9, "child_asks"], [2.5, "mouth_opens"], [2.65, "wipes"], [3.1, "mouth_shuts"]],
         "first": "jab"
       }}
