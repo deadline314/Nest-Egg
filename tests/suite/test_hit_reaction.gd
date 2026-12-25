@@ -451,6 +451,8 @@ func _test_fall_follows_the_shot() -> void:
 		var input := RigInput.new()
 		input.on_floor = true
 		if rig.setup("trooper"):
+			# 每具身體倒法略有不同，要拿同一具來比；1.55 是各種倒法最像的那一具（最小差 0.67）。
+			rig.animator._death_seed = 1.55
 			rig.animate(1.0 / 60.0, input)
 			input.dead = true
 			input.death_cause = cause
