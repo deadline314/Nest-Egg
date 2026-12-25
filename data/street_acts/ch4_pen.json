@@ -1,0 +1,48 @@
+{
+ "_說明": "清理線安全臺的監視螢幕（ST-90 的 5-2）：走廊上有人丟一枝筆給她，她側身讓開，腳步沒停；走兩步又回頭撿起來，放回對方胸前的口袋，擺正才走。沒有聲音。影片由 --scenario=watch_monitor 拍。",
+ "flag": "ch4_act_pen",
+ "zone": [
+  4,
+  24
+ ],
+ "row": 19,
+ "leave": 30,
+ "until": "ch4_atropos_retreat_ready",
+ "cast": {},
+ "props": {
+  "screen": {
+   "texture": "res://art/props/watch_monitor/walk.png",
+   "sheet": [
+    12,
+    10
+   ],
+   "scale": [
+    0.169,
+    0.174
+   ],
+   "grip": [
+    60,
+    45
+   ],
+   "at": [
+    14.27,
+    61.3
+   ],
+   "color": "#d6e6de",
+   "lit": true,
+   "layer": 1
+  }
+ },
+ "steps": [
+  {
+   "do": "wait",
+   "seconds": 0.8
+  },
+  {
+   "do": "film",
+   "prop": "screen",
+   "frames": 110,
+   "fps": 8.5
+  }
+ ]
+}

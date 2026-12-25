@@ -1,0 +1,576 @@
+{
+ "_說明": "帳房前室（ST-90 的 3-3）：門邊的對講機沒關，小女孩說爸爸的線掉了，男人說他接回去；喀一聲，上面閃個不停的小燈就不閃了。",
+ "flag": "ch2_act_cord_out",
+ "zone": [
+  38,
+  56
+ ],
+ "row": 19,
+ "leave": 26,
+ "until": "ch2_yong_subdued",
+ "cast": {},
+ "props": {
+  "lamp": {
+   "texture": "res://art/environment/scene_props/lamps/lamps__bulkhead_wall.png",
+   "scale": 0.11,
+   "grip": [
+    34,
+    67
+   ],
+   "at": [
+    50.1,
+    57
+   ],
+   "color": "#8a8378"
+  },
+  "light": {
+   "texture": "res://art/environment/scene_props/lamps/lamps__bulkhead_wall_glow.png",
+   "scale": 0.11,
+   "grip": [
+    34,
+    67
+   ],
+   "at": [
+    50.1,
+    57
+   ],
+   "lit": true,
+   "layer": 1
+  },
+  "spill": {
+   "glow": [
+    56,
+    50
+   ],
+   "color": "#ffb86a2e",
+   "at": [
+    50.1,
+    56
+   ],
+   "lit": true,
+   "layer": 1
+  }
+ },
+ "steps": [
+  {
+   "do": "glow",
+   "prop": "light",
+   "to": 1,
+   "time": 0.04,
+   "with": true
+  },
+  {
+   "do": "glow",
+   "prop": "spill",
+   "to": 0.18,
+   "time": 0.04
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  },
+  {
+   "do": "glow",
+   "prop": "light",
+   "to": 0.08,
+   "time": 0.04,
+   "with": true
+  },
+  {
+   "do": "glow",
+   "prop": "spill",
+   "to": 0.014,
+   "time": 0.04
+  },
+  {
+   "do": "wait",
+   "seconds": 0.14
+  },
+  {
+   "do": "glow",
+   "prop": "light",
+   "to": 1,
+   "time": 0.04,
+   "with": true
+  },
+  {
+   "do": "glow",
+   "prop": "spill",
+   "to": 0.18,
+   "time": 0.04
+  },
+  {
+   "do": "wait",
+   "seconds": 0.18
+  },
+  {
+   "do": "glow",
+   "prop": "light",
+   "to": 0.08,
+   "time": 0.04,
+   "with": true
+  },
+  {
+   "do": "glow",
+   "prop": "spill",
+   "to": 0.014,
+   "time": 0.04
+  },
+  {
+   "do": "wait",
+   "seconds": 0.1
+  },
+  {
+   "do": "glow",
+   "prop": "light",
+   "to": 1,
+   "time": 0.04,
+   "with": true
+  },
+  {
+   "do": "glow",
+   "prop": "spill",
+   "to": 0.18,
+   "time": 0.04
+  },
+  {
+   "do": "wait",
+   "seconds": 0.9
+  },
+  {
+   "do": "glow",
+   "prop": "light",
+   "to": 0.08,
+   "time": 0.04,
+   "with": true
+  },
+  {
+   "do": "glow",
+   "prop": "spill",
+   "to": 0.014,
+   "time": 0.04
+  },
+  {
+   "do": "wait",
+   "seconds": 0.22
+  },
+  {
+   "do": "glow",
+   "prop": "light",
+   "to": 1,
+   "time": 0.04,
+   "with": true
+  },
+  {
+   "do": "glow",
+   "prop": "spill",
+   "to": 0.18,
+   "time": 0.04
+  },
+  {
+   "do": "wait",
+   "seconds": 0.3
+  },
+  {
+   "do": "say",
+   "scene": "ch2_b_cord_out",
+   "with": true
+  },
+  {
+   "do": "glow",
+   "prop": "light",
+   "to": 1,
+   "time": 0.04,
+   "with": true
+  },
+  {
+   "do": "glow",
+   "prop": "spill",
+   "to": 0.18,
+   "time": 0.04
+  },
+  {
+   "do": "wait",
+   "seconds": 0.7
+  },
+  {
+   "do": "glow",
+   "prop": "light",
+   "to": 0.08,
+   "time": 0.04,
+   "with": true
+  },
+  {
+   "do": "glow",
+   "prop": "spill",
+   "to": 0.014,
+   "time": 0.04
+  },
+  {
+   "do": "wait",
+   "seconds": 0.12
+  },
+  {
+   "do": "glow",
+   "prop": "light",
+   "to": 1,
+   "time": 0.04,
+   "with": true
+  },
+  {
+   "do": "glow",
+   "prop": "spill",
+   "to": 0.18,
+   "time": 0.04
+  },
+  {
+   "do": "wait",
+   "seconds": 0.15
+  },
+  {
+   "do": "glow",
+   "prop": "light",
+   "to": 0.08,
+   "time": 0.04,
+   "with": true
+  },
+  {
+   "do": "glow",
+   "prop": "spill",
+   "to": 0.014,
+   "time": 0.04
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "glow",
+   "prop": "light",
+   "to": 1,
+   "time": 0.04,
+   "with": true
+  },
+  {
+   "do": "glow",
+   "prop": "spill",
+   "to": 0.18,
+   "time": 0.04
+  },
+  {
+   "do": "wait",
+   "seconds": 1.1
+  },
+  {
+   "do": "glow",
+   "prop": "light",
+   "to": 0.08,
+   "time": 0.04,
+   "with": true
+  },
+  {
+   "do": "glow",
+   "prop": "spill",
+   "to": 0.014,
+   "time": 0.04
+  },
+  {
+   "do": "wait",
+   "seconds": 0.1
+  },
+  {
+   "do": "glow",
+   "prop": "light",
+   "to": 1,
+   "time": 0.04,
+   "with": true
+  },
+  {
+   "do": "glow",
+   "prop": "spill",
+   "to": 0.18,
+   "time": 0.04
+  },
+  {
+   "do": "wait",
+   "seconds": 0.25
+  },
+  {
+   "do": "glow",
+   "prop": "light",
+   "to": 0.08,
+   "time": 0.04,
+   "with": true
+  },
+  {
+   "do": "glow",
+   "prop": "spill",
+   "to": 0.014,
+   "time": 0.04
+  },
+  {
+   "do": "wait",
+   "seconds": 0.1
+  },
+  {
+   "do": "glow",
+   "prop": "light",
+   "to": 1,
+   "time": 0.04,
+   "with": true
+  },
+  {
+   "do": "glow",
+   "prop": "spill",
+   "to": 0.18,
+   "time": 0.04
+  },
+  {
+   "do": "wait",
+   "seconds": 0.1
+  },
+  {
+   "do": "glow",
+   "prop": "light",
+   "to": 0.08,
+   "time": 0.04,
+   "with": true
+  },
+  {
+   "do": "glow",
+   "prop": "spill",
+   "to": 0.014,
+   "time": 0.04
+  },
+  {
+   "do": "wait",
+   "seconds": 0.16
+  },
+  {
+   "do": "glow",
+   "prop": "light",
+   "to": 1,
+   "time": 0.04,
+   "with": true
+  },
+  {
+   "do": "glow",
+   "prop": "spill",
+   "to": 0.18,
+   "time": 0.04
+  },
+  {
+   "do": "wait",
+   "seconds": 1.3
+  },
+  {
+   "do": "glow",
+   "prop": "light",
+   "to": 0.08,
+   "time": 0.04,
+   "with": true
+  },
+  {
+   "do": "glow",
+   "prop": "spill",
+   "to": 0.014,
+   "time": 0.04
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "glow",
+   "prop": "light",
+   "to": 1,
+   "time": 0.04,
+   "with": true
+  },
+  {
+   "do": "glow",
+   "prop": "spill",
+   "to": 0.18,
+   "time": 0.04
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "glow",
+   "prop": "light",
+   "to": 0.08,
+   "time": 0.04,
+   "with": true
+  },
+  {
+   "do": "glow",
+   "prop": "spill",
+   "to": 0.014,
+   "time": 0.04
+  },
+  {
+   "do": "wait",
+   "seconds": 0.12
+  },
+  {
+   "do": "glow",
+   "prop": "light",
+   "to": 1,
+   "time": 0.04,
+   "with": true
+  },
+  {
+   "do": "glow",
+   "prop": "spill",
+   "to": 0.18,
+   "time": 0.04
+  },
+  {
+   "do": "wait",
+   "seconds": 0.9
+  },
+  {
+   "do": "glow",
+   "prop": "light",
+   "to": 0.08,
+   "time": 0.04,
+   "with": true
+  },
+  {
+   "do": "glow",
+   "prop": "spill",
+   "to": 0.014,
+   "time": 0.04
+  },
+  {
+   "do": "wait",
+   "seconds": 0.3
+  },
+  {
+   "do": "glow",
+   "prop": "light",
+   "to": 1,
+   "time": 0.04,
+   "with": true
+  },
+  {
+   "do": "glow",
+   "prop": "spill",
+   "to": 0.18,
+   "time": 0.04
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "glow",
+   "prop": "light",
+   "to": 0.08,
+   "time": 0.04,
+   "with": true
+  },
+  {
+   "do": "glow",
+   "prop": "spill",
+   "to": 0.014,
+   "time": 0.04
+  },
+  {
+   "do": "wait",
+   "seconds": 0.1
+  },
+  {
+   "do": "glow",
+   "prop": "light",
+   "to": 1,
+   "time": 0.04,
+   "with": true
+  },
+  {
+   "do": "glow",
+   "prop": "spill",
+   "to": 0.18,
+   "time": 0.04
+  },
+  {
+   "do": "wait",
+   "seconds": 0.7
+  },
+  {
+   "do": "glow",
+   "prop": "light",
+   "to": 0.08,
+   "time": 0.04,
+   "with": true
+  },
+  {
+   "do": "glow",
+   "prop": "spill",
+   "to": 0.014,
+   "time": 0.04
+  },
+  {
+   "do": "wait",
+   "seconds": 0.14
+  },
+  {
+   "do": "glow",
+   "prop": "light",
+   "to": 0.7,
+   "time": 0.04,
+   "with": true
+  },
+  {
+   "do": "glow",
+   "prop": "spill",
+   "to": 0.126,
+   "time": 0.04
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "glow",
+   "prop": "light",
+   "to": 0.05,
+   "time": 0.04,
+   "with": true
+  },
+  {
+   "do": "glow",
+   "prop": "spill",
+   "to": 0.009,
+   "time": 0.04
+  },
+  {
+   "do": "wait",
+   "seconds": 0.45
+  },
+  {
+   "do": "sound",
+   "id": "switch",
+   "volume": -10
+  },
+  {
+   "do": "glow",
+   "prop": "light",
+   "to": 1,
+   "time": 0.04,
+   "with": true
+  },
+  {
+   "do": "glow",
+   "prop": "spill",
+   "to": 0.18,
+   "time": 0.04
+  },
+  {
+   "do": "wait",
+   "seconds": 0.1
+  }
+ ]
+}

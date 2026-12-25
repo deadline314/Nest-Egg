@@ -1308,7 +1308,7 @@
 		"res://data/levels/ch2_harbor_street.tres": {
 			"layout": "res://data/levels/ch2_harbor_street_map.json",
 			"level_sha256": "e5d9ea93bfd663414d667de535ac2177482e6c2c3f6444cea0586f2a0972366e",
-			"layout_sha256": "01cb2ea536b3d6355509377c49d685e16e779242fec1c7bc7d969b0d8013eb64",
+			"layout_sha256": "cd991ec3afdc84b849463afa9db9a373067400002fbddb90c725735226eeed3c",
 			"paths": {
 				"res://art/environment/scene_props/harbor_street/harbor_street__umbrella_vending.png": true,
 				"res://art/environment/scene_props/harbor_street/harbor_street__umbrella_vending_n.png": false,
@@ -1366,7 +1366,7 @@
 		"res://data/levels/ch2_ledger_front.tres": {
 			"layout": "res://data/levels/ch2_ledger_front_map.json",
 			"level_sha256": "14ec4dd714afd70a1312744fed11fd1f1774c4f053bf5517fb85aa18cdede917",
-			"layout_sha256": "b5d0586a074f126e24b2b5536362934e7fac0ffa5110b45cea9dcbe0b6a02de3",
+			"layout_sha256": "0b2e909320f4c1ce0778031991064d0c8ed89d644c6ee3025b9c76c457577bf1",
 			"paths": {
 				"res://art/environment/scene_props/yong_hideout/yong_hideout__notched_desk.png": true,
 				"res://art/environment/scene_props/yong_hideout/yong_hideout__notched_desk_n.png": false,
@@ -3262,7 +3262,7 @@
 		"res://data/levels/ch4_factory_safety.tres": {
 			"layout": "res://data/levels/ch4_factory_safety_map.json",
 			"level_sha256": "9b2ed02fe4d7d350aece9a252089937d532fc5afd5da3b947d9c997a6cbbe3d8",
-			"layout_sha256": "d818e9cd3b8319f32b54fb868dd37c5f1314a4385ebbb545a4b500104878759c",
+			"layout_sha256": "8c0a0b28f74931696e0253b2cc03742e327052976ac3bb907c197ef06f61c299",
 			"paths": {
 				"res://art/environment/scene_props/factory_office/factory_office__scattered_papers.png": true,
 				"res://art/environment/scene_props/factory_office/factory_office__scattered_papers_n.png": false,
