@@ -2559,7 +2559,7 @@ func _test_deck_looks() -> void:
 			for piece: Rect2 in [DeckLook.RUN, DeckLook.LEFT, DeckLook.RIGHT, DeckLook.BRACE, DeckLook.FOOT, DeckLook.CAP, DeckLook.POST, DeckLook.HANGER, DeckLook.STAIN]:
 				check(Rect2(Vector2.ZERO, size).encloses(piece), "rack piece %s is on the picture of %s" % [piece, id])
 	check(DeckLook.for_theme(null) == null, "a place without its own racks keeps the steel ones")
-	# 柱子不立在門窗前；為了避開東西挪開的柱子也不會變成一根從高處落到地面的長柱。
+	# 後面有牆的鎖在牆上，柱子只在兩端、而且不擋在樓的前面（BG-160）。
 	for id: String in data["maps"]:
 		var level := load("res://data/levels/%s.tres" % id) as LevelData
 		var layout := LevelBuilder.parse(level)
@@ -2568,7 +2568,6 @@ func _test_deck_looks() -> void:
 		var racks: Array[Rect2] = []
 		for cells in layout.platform_rects:
 			racks.append(layout.cells_to_pixels(cells))
-		var look := DeckLook.for_theme(level.environment)
 		var deck := Terrain.PlatformDeck.new()
 		deck.build(layout, level.environment, walls, racks)
 		var steel := Terrain.PlatformDeck.new()
@@ -2578,10 +2577,10 @@ func _test_deck_looks() -> void:
 		for rack in racks:
 			var under := func(prop: Variant) -> bool: return is_equal_approx(prop.top, rack.position.y + Terrain.PlatformDeck.BEAM_DEPTH - 1.0) and prop.x >= rack.position.x and prop.x <= rack.end.x
 			check(props.any(under) or not steel_props.any(under), "the rack at %s in %s is still held up" % [rack.position, id])
+			check(props.filter(func(prop: Variant) -> bool: return prop.kind == Terrain.PlatformDeck.SupportKind.POST and under.call(prop)).size() <= 2, "the rack at %s in %s stands on two posts at most" % [rack.position, id])
 		for prop: Variant in props:
-			if prop.kind == Terrain.PlatformDeck.SupportKind.POST and prop.end - prop.top <= look.stand_tiles * layout.tile_size:
-				check(not look.hides_opening(Rect2(prop.x - 5.0, prop.top, 10.0, prop.end - prop.top), walls) or not walls.covers(Rect2(prop.x - 2.0, prop.top, 4.0, 16.0)),
-						"the post at %d in %s does not stand in front of a door or a window" % [prop.x, id])
+			if prop.kind == Terrain.PlatformDeck.SupportKind.POST and walls.is_near(prop.x):
+				check(not walls.covers(Rect2(prop.x, prop.end - 2.0, 1.0, 1.0)), "the post at %d in %s goes down behind the house" % [prop.x, id])
 
 
 ## 貨櫃（BG-161）：任何長短都剛好拼滿、沒有一塊被拉長；同一張地圖的兩個同色貨櫃不一樣；太窄的不畫成貨櫃。
