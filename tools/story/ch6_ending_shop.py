@@ -18,15 +18,15 @@ from ch6_roof_story import END
 COAT, HELD, DRAPED, SPREAD, FOLDED = "rin_coat", "default", "draped", "spread", "folded"
 FLOOR, SCALE = counter.FLOOR, counter.SCALE
 K_X = counter.K_DOWN
-RIN_STOP, RIN_NEAR, RIN_BESIDE = 420.0, 354.0, 384.0     # 她先停在他面前，靠過去蓋外套；之後坐在他旁邊，比他離鏡頭遠一點
+RIN_STOP, RIN_NEAR, RIN_BESIDE = 420.0, 354.0, 371.0     # 她先停在他面前，靠過去蓋外套；之後坐在他旁邊，比他離鏡頭遠一點
 LIFTED = [336.0, 228.0]                 # 她雙膝跪著，把外套提在兩個人中間
 TOWARD_HIM = 2.2                        # 手掌朝他、略往下；不寫方向會變成朝她自己背後，手腕轉不過去
 ON_BACK = [counter.COAT_ON_BACK[0] - 3.0, counter.COAT_ON_BACK[1] + 8.0]   # 領口在脖子下面，不擋他的嘴
-SHOULDER = [325.0, 243.0]               # 外套蓋上去時她的手到的地方
+SHOULDER = [322.0, 246.0]               # 外套蓋上去時她的手到的地方
 CHEST = [334.0, 248.0]                  # 他把外套拿到胸前。他坐著時肩膀在 (308, 244)，手只伸得到前面 35 單位
 LAP = [336.0, 250.0]                    # 腿上，摺好的外套
 AWAY = [330.0, 248.0]                   # 推遠：往自己懷裡收
-SHARED, SLOPE = [368.0, 262.0], 0.2      # 一頭在他膝上，一頭垂到她腿上
+SHARED, SLOPE = [369.0, 262.0], 0.24      # 一頭在他膝上，一頭垂到她腿上
 SHOT_COVER = dict(x=372.0, y=226.0, zoom=2.1)
 SHOT_SLEEVE = dict(x=340.0, y=244.0, zoom=3.0)
 SHOT_LAP = dict(x=340.0, y=262.0, zoom=4.6)
