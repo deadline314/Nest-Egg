@@ -89,9 +89,9 @@ const SINK := 0.88
 ## 高起來幾格以上才算一面牆、貼圖一個世界像素幾點、畫多亮（圖本身已經是夜裡的亮度）。
 const FACE_TILES := 6
 const FACE_SCALE := 4.0
-const FACE_LEVEL := Color(1.0, 1.0, 1.03)
+const FACE_LEVEL := Color(0.72, 0.72, 0.75)
 ## 牆腳以下再往下畫幾格，一路暗掉（和旁邊走道下面一樣）。
-const FACE_FOOT := 5
+const FACE_FOOT := 3
 ## 分塊的寬度（像素）：畫面外的塊整塊不畫。
 const CHUNK := 512.0
 
@@ -302,7 +302,9 @@ func _draw_faces(canvas: Node2D) -> void:
 		for row in range(int(start / tile), mini(int(face["rows"]) + FACE_FOOT, _layout.height - top)):
 			var first := -1
 			for step in columns + 1:
-				var solid := step < columns and _solid(_layout, x + step * inward - (1 if inward < 0 else 0), top + row)
+				var column := x + step * inward - (1 if inward < 0 else 0)
+				# 房間地板的那一列不蓋：走道的亮邊要看得到。
+				var solid := step < columns and _solid(_layout, column, top + row) and (row == 0 or _solid(_layout, column, top + row - 1))
 				if solid and first < 0:
 					first = step
 				elif not solid and first >= 0:
