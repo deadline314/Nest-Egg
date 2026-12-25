@@ -20,6 +20,7 @@
   "neon_market__produce_stall": {"x": [0.0, 1.0], "top": 0.0, "drip": 0.17},
   "neon_market__tv_stack_stall": {"x": [0.0, 1.0], "top": 0.0, "drip": 0.06},
   "dawn_noodle_stall__ali_noodle_cart": {"x": [0.0, 0.95], "top": 0.08, "drip": 0.17},
+  "common__stairwell_hut_shut": {"x": [0.0, 0.97], "top": 0.17, "drip": 0.2},
   "rooftop__stairwell_hut": {"x": [0.0, 0.97], "top": 0.17, "drip": 0.2}
  }
 }

@@ -5,10 +5,10 @@
 [resource]
 script = ExtResource("1_prop")
 id = &"broadcast_roof__puddle_door"
-display_name = "照護出口門燈前的積水"
+display_name = "照護出口門前的積水"
 texture = "res://art/environment/scene_props/broadcast_roof/broadcast_roof__puddle_door.png"
 ripple = true
-has_glow = true
+has_glow = false
 glow_intensity = 0.7
 ground_shadow = false
 size = Vector2(34, 2.8)

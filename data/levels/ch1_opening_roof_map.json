@@ -152,7 +152,7 @@
     ]
   ],
   "props": [
-    {"id": "rooftop__stairwell_hut", "x": 1, "y": 23},
+    {"id": "common__stairwell_hut_shut", "x": 1, "y": 23},
     {"id": "rooftop__rain_collecting_barrel", "x": 8, "y": 23},
     {"id": "rooftop__clothesline", "x": 10, "y": 23},
     {"id": "broadcast_roof__exhaust_vent", "x": 16, "y": 21},

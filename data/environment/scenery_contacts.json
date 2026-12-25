@@ -4502,6 +4502,21 @@
       1.0
     ]
   },
+  "common__stairwell_hut_shut": {
+    "spans": [
+      [
+        0.0,
+        0.97393
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
   "common__taped_duty_roster": {
     "spans": [
       [

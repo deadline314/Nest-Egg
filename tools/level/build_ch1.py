@@ -1388,7 +1388,7 @@ def build_opening_roof():
     a.region(103, 103, far_roof + 2, yard - 1, 'concrete')
 
     # 晾衣服的屋頂：住戶的東西。
-    a.prop('rooftop__stairwell_hut', 1, y=roof - 1)
+    a.prop('common__stairwell_hut_shut', 1, y=roof - 1)   # 這一間不能進：門釘死、沒有燈（BG-165）
     a.prop('rooftop__rain_collecting_barrel', 8, y=roof - 1)
     a.prop('rooftop__clothesline', 10, y=roof - 1)
     a.prop('broadcast_roof__exhaust_vent', 16, y=roof - 3)   # 冷氣管的出風口
