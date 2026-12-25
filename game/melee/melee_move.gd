@@ -10,7 +10,7 @@ extends RefCounted
 ##   path      武器走的路徑：[{t 招式進度 0～1, angle 握把在肩膀的哪個方向（朝右空間的弧度，0＝正前方、正的往下）,
 ##             reach 握把離肩膀多遠（骨架單位，主角手臂全長約 14）, tilt 武器相對這個方向再轉多少（可省略＝0，順著手臂）}]，
 ##             4～8 個關鍵點；手去握武器（前手的掌心追著這條路徑），不是武器跟著手臂。stop: true 的關鍵點速度歸零（預備的頂點），
-##             其他關鍵點速度連續地穿過去。
+##             其他關鍵點速度連續地穿過去。slide（選用）前手沿著桿子往刃尖的方向移幾像素（大錘架起來時握到錘頭後面）。
 ##   feet      踏步（選用）：{front: [開始, 結束, 前後位移], back: [...], settle: 開始收回站姿的進度}；進度 0～1，位移是世界像素（正＝往前），
 ##             踏步期間那隻腳抬起來畫一個弧，其餘時間踩地的腳鎖在地面上（身體被前衝帶走也不跟著滑）；settle 之後兩隻腳一步收回待機站位。
 ##   spin      整個人轉一圈（選用，NE-653）：[{t, hip, chest, head 骨盆／胸口／頭轉多少弧度（0＝側面，往負的轉先背對鏡頭，-2π＝轉完一圈）,
@@ -32,6 +32,7 @@ const SPIN_FIELDS: PackedStringArray = ["hip", "chest", "head", "weapon"]
 const BODY_LIMITS := {"step": Vector2(-16.0, 24.0), "drop": Vector2(-4.0, 14.0), "twist": Vector2(-0.8, 0.8)}
 const REACH_LIMITS := Vector2(2.0, 14.0)
 const TILT_LIMIT := PI
+const SLIDE_LIMIT := 20.0
 ## 姿勢的關鍵點數量（art/rigs/action_poses.json 的 rin.melee_<pose>）：每一招 4～10 個（骨盆、胸口、手的時間各自錯開）。
 const POSE_KEYS := Vector2i(4, 10)
 const POSE_PREFIX := "rin.melee_"
@@ -121,6 +122,19 @@ static func path_at(def: Dictionary, progress: float) -> PackedFloat32Array:
 		def["_path_curve"] = curve
 	return PackedFloat32Array([KeyCurve.sample(curve[1], curve[2], curve[5], progress), KeyCurve.sample(curve[1], curve[3], curve[5], progress),
 			KeyCurve.sample(curve[1], curve[4], curve[5], progress)])
+
+
+## 前手這時候沿著桿子移了幾像素（path 的 slide）。照直線內插：手一路滑過去，不需要曲線。
+static func slide_at(def: Dictionary, progress: float) -> float:
+	var path: Variant = def.get("path")
+	if not path is Array or progress < 0.0:
+		return 0.0
+	for i in range(1, (path as Array).size()):
+		var to: Dictionary = path[i]
+		if float(to["t"]) >= progress:
+			var from: Dictionary = path[i - 1]
+			return lerpf(float(from.get("slide", 0.0)), float(to.get("slide", 0.0)), clampf(inverse_lerp(float(from["t"]), float(to["t"]), progress), 0.0, 1.0))
+	return 0.0
 
 
 ## 轉身在這個動作進度的 (骨盆, 胸口, 頭, 武器比胸口多轉多少)；不轉身的招式是空的。
@@ -379,7 +393,7 @@ static func _path_problems(value: Variant, source: String) -> PackedStringArray:
 			errors.append(where + " needs numeric t, angle and reach")
 			continue
 		for field: Variant in key:
-			if field not in ["t", "angle", "reach", "tilt", "stop"]:
+			if field not in ["t", "angle", "reach", "tilt", "slide", "stop"]:
 				errors.append("%s/%s unknown field" % [where, field])
 		if float(key.t) <= previous or float(key.t) < 0.0 or float(key.t) > 1.0:
 			errors.append(where + "/t must increase within 0–1")
@@ -390,6 +404,8 @@ static func _path_problems(value: Variant, source: String) -> PackedStringArray:
 			errors.append(where + "/reach must be within %s (the arm is about 14 rig units long)" % REACH_LIMITS)
 		if key.has("tilt") and (not _number(key.tilt) or absf(float(key.tilt)) > TILT_LIMIT):
 			errors.append(where + "/tilt must be a number within ±π")
+		if key.has("slide") and (not _number(key.slide) or float(key.slide) < 0.0 or float(key.slide) > SLIDE_LIMIT):
+			errors.append(where + "/slide must be within 0–%d" % int(SLIDE_LIMIT))
 		if key.has("stop") and not key.stop is bool:
 			errors.append(where + "/stop must be true or false")
 	if errors.is_empty() and (absf(float(value[0].t)) > EPSILON or absf(float(value[-1].t) - 1.0) > EPSILON):

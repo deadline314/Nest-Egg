@@ -90,6 +90,17 @@ const SECOND_BLEND_TURN := 0.5
 ## 近戰踏步（NE-488）：招式被打斷時兩隻腳回到待機站位的速度（骨架單位／秒），以及腳離待機站位最多多遠。
 const MELEE_FEET_RETURN := 60.0
 const MELEE_FEET_LIMIT := 20.0
+## 用武器擋的時候（NE-654）：呼吸每秒幾次、多快慢慢吸起來、擋下一擊後抖幾次、多快穩住；踩開兩腳每秒幾像素、抬多高；
+## 活塞在反擊動作的哪裡打到底、哪裡開始收。
+const GUARD_BREATH_RATE := 0.45
+const GUARD_BREATH_IN := 4.0
+const GUARD_SHAKE_RATE := 9.0
+const GUARD_EFFORT_FADE := 1.4
+const GUARD_STEP_SPEED := 150.0
+const GUARD_STEP_LIFT := 2.0
+const GUARD_RAM_OUT := 0.12
+const GUARD_RAM_BACK := 0.4
+const GUARD_STEAM := 4
 ## 連段打完收腳：前腳先收、後腳再跟上，各走幾秒、後腳晚幾秒、抬多高（骨架像素）。
 const FEET_HOME := Vector2(0.13, 0.1)
 const FEET_HOME_LIFT := 2.6
@@ -176,6 +187,11 @@ var _head: Node2D
 var _head_layer := 0
 ## 上一格還架著武器；_guard_link 是從架勢直接出的那一招，一律從現在的位置接過去，不先回持武姿勢。
 var _guarded := false
+var _guard_clock := 0.0
+var _guard_breath := 0.0
+var _guard_effort := 0.0
+var _skid_x := NAN
+var _ram_vented := false
 var _guard_link: Dictionary = {}
 var _second_held_now := false
 var _feet_lift := Vector2.ZERO
@@ -543,6 +559,7 @@ func notify_guard_break() -> void:
 func notify_block(at := Vector2.INF, incoming := Vector2.ZERO) -> void:
 	_block_flash = BLOCK_FLASH_TIME
 	player.melee.guard.struck()
+	_guard_effort = 1.0
 	# Successive hits blend back from the current compression instead of resetting it.
 	_absorption_pose_left = GUARD_ABSORPTION_TIME * (1.0 - 0.18 * _input.shield_absorption)
 	_notify_guard_impact(at, incoming)
@@ -725,12 +742,67 @@ func _update_melee_path(delta: float) -> PackedFloat32Array:
 		var flat := path[0] + path[2]
 		_input.melee_path_weapon = flat if _melee_held.turn == 0.0 else Vector2(cos(flat) * cos(_melee_held.turn), sin(flat)).angle()
 	_input.melee_body = player.melee.body_now() if player.holds_melee_weapon() and _input.action != &"" else Vector3.ZERO
+	if player.melee.guard.is_shown():
+		_input.melee_body = _guard_strain(delta)
 	return path
+
+
+## 架著的時候不是定住的（NE-654）：慢慢呼吸，剛擋下一擊時全身用力在抖，幾下之後穩住。(骨盆前後, 骨盆上下, 胸口轉角)
+func _guard_strain(delta: float) -> Vector3:
+	var guard := player.melee.guard
+	_guard_effort = move_toward(_guard_effort, 0.0, delta * GUARD_EFFORT_FADE)
+	_guard_breath = move_toward(_guard_breath, 1.0 if guard.part == MeleeGuard.Part.HOLD else 0.0, delta * GUARD_BREATH_IN)
+	_guard_clock += delta
+	var breath := sin(_guard_clock * TAU * GUARD_BREATH_RATE) * _guard_breath
+	var shake := sin(_guard_clock * TAU * GUARD_SHAKE_RATE) * _guard_effort * _guard_breath
+	return Vector3(shake * 0.6, breath * 0.6, breath * 0.02 + shake * 0.012)
+
+
+## 完美格擋時錘頭被活塞推出去幾像素：兩格打到底，停一下，慢慢收回來；開始收的那一刻排氣。
+func _guard_ram() -> float:
+	var guard := player.melee.guard
+	if guard.part != MeleeGuard.Part.COUNTER or not guard.move.has("ram"):
+		_ram_vented = false
+		return 0.0
+	var u := inverse_lerp(MeleeGuard.STRUCK, MeleeGuard.COUNTER, guard.progress)
+	if u >= GUARD_RAM_BACK and not _ram_vented:
+		_ram_vented = true
+		for i in GUARD_STEAM:
+			Fx.steam_jet(_melee_held.drawn_tip() + Vector2(player.facing * randf_range(-2.0, 6.0), randf_range(-5.0, 3.0)))
+		Sfx.play(&"steam_burst", -12.0, 0.05)
+	return float(guard.move["ram"]) * smoothstep(0.0, GUARD_RAM_OUT, u) * (1.0 - smoothstep(GUARD_RAM_BACK, 0.95, u))
+
+
+## 站定擋著：兩隻腳往前後踩開，被震退時踩死不走路，在地上拖出鞋印；要走動就收回站位照常走。
+func _update_guard_feet(delta: float) -> void:
+	var guard := player.melee.guard
+	var pushed := guard.part == MeleeGuard.Part.STRUCK or guard.part == MeleeGuard.Part.COUNTER
+	var walking := not pushed and absf(Input.get_axis(&"move_left", &"move_right")) > 0.1
+	_input.melee_stance = not walking
+	_feet_attack = {}
+	_feet_home = -1.0
+	var stance: Array = guard.move["stance"]
+	var target := Vector2(stance[0], stance[1]) if not walking and guard.part != MeleeGuard.Part.LOWER else Vector2.ZERO
+	var left := (target - _feet_now).abs()
+	_feet_now = _feet_now.move_toward(target, delta * GUARD_STEP_SPEED)
+	_feet_lift = Vector2(minf(left.x * 0.5, GUARD_STEP_LIFT), minf(left.y * 0.5, GUARD_STEP_LIFT))
+	_input.melee_feet = Vector4(_feet_now.x, _feet_lift.x, _feet_now.y, _feet_lift.y)
+	if not pushed:
+		_skid_x = NAN
+	elif not is_finite(_skid_x):
+		_skid_x = player.global_position.x
+	elif absf(player.global_position.x - _skid_x) >= PlayerFx.SKID_STEP:
+		for foot: StringName in [&"foot_front", &"foot_back"]:
+			PlayerFx.skid(Vector2(rig.bone(foot).global_position.x, player.global_position.y), player.global_position.x - _skid_x)
+		_skid_x = player.global_position.x
 
 
 ## 近戰踏步（NE-488）：踩地的腳鎖在地面上（身體被前衝帶走時，腳相對身體往後退），招式指定的那隻腳踏出去，
 ## 收招時兩隻腳一步收回待機站位。連段換下一招時從目前的腳位接著算，被打斷時腳以固定速度回到站位，不跳格。
 func _update_melee_feet(delta: float) -> void:
+	if player.melee.guard.is_shown() and player.melee.guard.move.has("stance") and player.is_on_floor():
+		_update_guard_feet(delta)
+		return
 	var active := player.holds_melee_weapon() and player.melee.is_active() and _phone_t < 0.0 and player.is_on_floor() and _input.action != &""
 	_input.melee_stance = active
 	# 接下一招時上一招的腳可能還在走回站位：走到下一招要踏步為止，兩腳的間距才不會越接越怪。
@@ -930,6 +1002,8 @@ func _physics_process(delta: float) -> void:
 	_input.melee_ready = rig.animator.readiness.melee_ready(MeleeData.set_of(player.loadout.active_weapon()).ready_pose()) if _input.melee_grip else Vector3.INF
 	var melee_path := _update_melee_path(delta)
 	_update_melee_feet(delta)
+	_melee_held.slide = MeleeMove.slide_at(_flow.move, _flow.progress) if _input.melee_flow else 0.0
+	_melee_held.ram = _guard_ram()
 	# 雙手武器：另一隻手握的點用上一格武器的位置（武器要等骨架動完才知道在哪）。
 	var second_hold := _second_hand_hold()
 	_input.melee_second = _input.melee_grip and second_hold >= 1.0 and _melee_held.has_second_grip()

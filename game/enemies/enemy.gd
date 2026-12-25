@@ -1594,6 +1594,13 @@ func _take_launch(info: DamageInfo) -> void:
 		_set_flying(true)
 
 
+## 被推飛，本身不受傷（大錘完美格擋的活塞）；飛不起來的人照樣後退一步。way：1 往右、-1 往左。
+func thrown(launch: LaunchData, way: float) -> void:
+	var info := DamageInfo.create(0, Combat.Team.PLAYER, &"thrown", Vector2(way * launch.speed, 0.0))
+	info.launch = launch
+	_take_launch(info)
+
+
 ## 轟不飛的人後退一步，正在準備的動作被打斷；間隔內再中只有傷害。
 func _shove_back(info: DamageInfo) -> void:
 	if _shove_left > 0.0 or _dying or health.current <= 0:

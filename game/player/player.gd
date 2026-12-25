@@ -1549,6 +1549,12 @@ func _on_parry(info: DamageInfo, at: Vector2, approach := Vector2.ZERO) -> void:
 		if enemy != null:
 			enemy.stun(tuning.parry_stun)
 			enemy.velocity.x = signf(enemy.global_position.x - global_position.x) * 160.0
+			var thrust := float(melee.guard_move().get("launch", 0.0)) if _visual.guards_with_weapon() else 0.0
+			if thrust > 0.0:
+				var launch := LaunchData.new()
+				launch.speed = thrust
+				launch.lift = thrust * 0.3
+				enemy.thrown(launch, signf(enemy.global_position.x - global_position.x))
 	Feel.play(&"player_parry")
 	Fx.impact(at, aim_dir, Palette.CYAN, 14)
 	PlayerFx.parry(at, aim_dir)

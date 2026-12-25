@@ -1,6 +1,7 @@
 extends ScenarioBase
 ## 近戰連段的連續畫面（NE-237），要 Forward+ 原生視窗：
 ##   godot --path . res://tools/melee_link_film.tscn --fixed-fps 60 -- --out=<絕對資料夾> --weapon=blade [--combo]（只拍一套連段就結束）
+##   --guard：只拍格擋（NE-654）：架著挨押運手一棍 → 放開 → 下一棍完美格擋。他自己走近、自己揮，工具只按格擋。
 ## 一段實際操作（真的按鍵事件，不直接改招式）：連段打完 → 閃避 → 閃避接攻擊再接連段 → 起跳空中招 → 命中後換槍開火。
 ## 每個物理步存一張 <武器>/f0000.jpg；每一格在做什麼（招式、階段、人在不在地上）寫進 <武器>/steps.json。
 
@@ -16,10 +17,15 @@ const START_TILE := 26.0
 
 var _weapon_id := "blade"
 var _combo_only := false
+var _guard_only := false
 var _folder := ""
 ## 只拍一套連段時鏡頭拉近幾倍、對準她前方哪裡。
 const COMBO_ZOOM := 1.5
 const COMBO_VIEW := Vector2(46.0, -66.0)
+## 押運手一開始站多遠、走到多近才出手（棍子搆得到，兩個人的身體不疊在一起）；離他揮下來剩多久時按格擋（完美格擋）。
+const FOE_STAND := 64.0
+const FOE_REACH := 38.0
+const PARRY_LEAD := 0.06
 
 var _frame := 0
 var _steps: Array[Dictionary] = []
@@ -33,6 +39,8 @@ func _ready() -> void:
 			_weapon_id = argument.trim_prefix("--weapon=")
 		elif argument == "--combo":
 			_combo_only = true
+		elif argument == "--guard":
+			_guard_only = true
 	if not out_dir.is_absolute_path() or DisplayServer.get_name() == "headless" or not DISTANCES.has(_weapon_id):
 		push_error("[MeleeLinkFilm] 需要原生視窗、--out=<絕對資料夾> 與 --weapon=%s" % "|".join(DISTANCES.keys()))
 		get_tree().quit(2)
@@ -67,6 +75,9 @@ func _run() -> void:
 	await _open_stage()
 	var weapon := load("res://data/weapons/melee/melee_%s.tres" % _weapon_id) as WeaponData
 	player.loadout.equip(weapon)
+	if _guard_only:
+		await _run_guard()
+		return
 	var enemy := spawn_enemy("res://data/enemies/grunt.tres", START_TILE + float(DISTANCES[_weapon_id]))
 	enemy.data = enemy.data.duplicate()
 	enemy.data.detect_range = 0.0
@@ -74,13 +85,8 @@ func _run() -> void:
 	enemy.data.move_speed = 0.0
 	enemy.health.setup(999, 0.0)
 	await settle(60)
-	if _combo_only:  # 鏡頭不動、靠近一點，才看得出腳有沒有滑
-		var camera := level.camera
-		camera.set_physics_process(false)
-		camera.zoom *= COMBO_ZOOM
-		camera.offset = Vector2.ZERO
-		camera.global_position = player.global_position + COMBO_VIEW
-		camera.reset_smoothing()
+	if _combo_only:
+		_hold_camera()
 	await _film(20)
 	for step in MeleeData.set_of(weapon).combo().size():
 		_tap(&"melee")
@@ -124,6 +130,41 @@ func _run() -> void:
 	await _film(24)
 	Input.action_release(&"shoot")
 	await _film(20)
+	_save_steps()
+	await finish()
+	get_tree().quit(0)
+
+
+## 鏡頭不動、靠近一點，才看得出腳有沒有滑。
+func _hold_camera() -> void:
+	var camera := level.camera
+	camera.set_physics_process(false)
+	camera.zoom *= COMBO_ZOOM
+	camera.offset = Vector2.ZERO
+	camera.global_position = player.global_position + COMBO_VIEW
+	camera.reset_smoothing()
+
+
+func _run_guard() -> void:
+	var foe := spawn_enemy("res://data/enemies/ch2_escort.tres", START_TILE + FOE_STAND / 16.0)
+	foe.data = foe.data.duplicate()
+	foe.data.behavior_params = foe.data.behavior_params.duplicate()
+	foe.data.behavior_params.erase("cart")
+	foe.data.attack_cooldown = 0.5
+	foe.health.setup(999, 0.0)
+	(foe as StrikeEnemy).spec.merge({"start_range": FOE_REACH, "advance": 0.0}, true)
+	await settle(4)
+	_hold_camera()
+	await _film(12)
+	Input.action_press(&"block")
+	await _film_until(func() -> bool: return player.melee.guard.part == MeleeGuard.Part.STRUCK, 200)
+	await _film(45)
+	Input.action_release(&"block")
+	await _film_until(func() -> bool: return foe.fsm.is_in(&"windup") and foe._telegraph_left < PARRY_LEAD, 300)
+	Input.action_press(&"block")
+	await _film(80)
+	Input.action_release(&"block")
+	await _film(25)
 	_save_steps()
 	await finish()
 	get_tree().quit(0)

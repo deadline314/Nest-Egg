@@ -259,3 +259,12 @@ Katana Zero、Blasphemous、Ghostrunner 沒有找到公開的格數資料，不�
 - 接招的測試要用兩種按鍵時機：早按（收招中就先演下一招）與快收完才按。只用早按量不出上面那個錯。
 - 沒有畫面的執行要關掉敵人的離畫面休眠（`Enemy.activation_culling_enabled = false`），不然打不到人，看不到打中的停頓與接招。
 - 工具：`tools/melee_combo_frames.tscn` 記下整套的零件位置並印出每格的腳滑與錘頭高度，`tools/melee_key_poses.py` 畫成彩色與剪影；`tools/melee_link_film.tscn -- --combo` 錄整套。
+
+### 6.2 液壓錘的格擋：錘頭立在肩前 → 往後滑 → 活塞頂出去（NE-654）
+
+- 錘頭的長邊和柄垂直，所以柄斜著朝前時整塊錘頭才會立起來當盾；活塞正好在柄和錘頭之間，反擊就是把錘頭推出去。
+- 握法：`path` 的 `slide` 讓前手沿著柄往錘頭移（9.5 像素），後手握到錘頭後面（外觀資料 `hold.shaft` 是柄可以握到哪裡）。擋得到子彈的線是錘頭那一面，不是柄。
+- 站法：`guard.stance` 站定時兩腳前後踩開，後腿蹬直；走動時收回站位照常走。被震退時腳踩死，人連腳一起滑，`push` 2.2 約滑 8 像素。
+- 三格架好（`times[0]` 0.05 秒）。架著時每把武器都有呼吸，擋下一擊後抖幾下再穩住（`PlayerVisual._guard_strain`），不必在資料裡寫。
+- 完美格擋：`guard.ram` 錘頭推出去幾像素、`guard.launch` 把人頂飛的速度；飛不起來的敵人（頭目、重裝）照 `LaunchedBody` 的規則後退一步。
+- 逐格圖：`melee_combo_frames --guard`；短片：`melee_link_film --guard`（押運手真的走過來揮棍）。

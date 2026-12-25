@@ -53,6 +53,8 @@ const WHIP_SPIN_COUNTER := 1.6
 const WHIP_ACTIVE_TO := 0.7
 const WHIP_HOLD_FROM := 0.45  # 甩到底之後鞭身停一拍（吃掉慣性），鞭梢才不會彈回來像又甩了一次
 const WHIP_HOLD_DRAG := 0.3
+## 前手沿著桿子滑過去多快（世界像素／秒）。
+const SLIDE_SPEED := 260.0
 ## 雙手招式時後手離前手至少多遠（世界像素，一個拳頭）。
 const SECOND_MIN := 5.0
 ## 後手握在桿尾那一段時，離桿的末端至少留多少（世界像素）。
@@ -72,6 +74,10 @@ var layer := 0:
 	set(value):
 		layer = value
 		z_index = value
+## 前手現在該沿著桿子往刃尖的方向移幾像素（MeleeMove 的 slide）。
+var slide := 0.0
+## 錘頭被活塞推出去幾像素（外觀資料的 hold.ram 寫了活塞與錘頭在圖上的哪裡才會動）。
+var ram := 0.0
 var _contact_sweep = preload("res://core/melee_contact_sweep.gd").new()
 
 var _visual: PlayerVisual
@@ -82,8 +88,10 @@ const SPIN_IN_FRONT := 6
 
 var _weapon: WeaponData
 var _spec: Dictionary = DEFAULT
+## 掌心到兩端多遠；手沿著桿子移的時候跟著變。
 var _tip := 0.0
 var _butt := 0.0
+var _slide := 0.0
 ## 武器最粗的地方的一半（錘頭很厚：中心線在地面以上不夠，整個錘頭都要在地面以上）。
 var _half_width := 0.0
 ## 朝右空間裡武器現在的角度與角速度。
@@ -105,6 +113,9 @@ var _whip: SoftWhip
 var _base_sprite: ReflectiveBase
 var _base_scale := Vector2.ONE
 var _emission: Emission
+## 活塞與錘頭：錘頭推出去時才從整支武器的圖分開畫。
+var _ram_rod: Sprite2D
+var _ram_head: Sprite2D
 
 
 ## A real Sprite transform supplies the normal basis. The parent draws only glow.
@@ -136,6 +147,17 @@ func setup(visual: PlayerVisual) -> void:
 	_base_sprite.show_behind_parent = true
 	add_child(_base_sprite)
 	visual.rig.bind_attachment(_base_sprite)
+	for part_name: String in ["RamRod", "RamHead"]:
+		var part := Sprite2D.new()
+		part.name = part_name
+		part.centered = false
+		part.region_enabled = true
+		part.visible = false
+		part.show_behind_parent = part_name == "RamRod"
+		part.use_parent_material = true
+		_base_sprite.add_child(part)
+	_ram_rod = _base_sprite.get_node("RamRod")
+	_ram_head = _base_sprite.get_node("RamHead")
 	_emission = Emission.new()
 	_emission.name = "Emission"
 	_emission.held = self
@@ -158,6 +180,7 @@ func update(delta: float, path: PackedFloat32Array, path_weight := 1.0, ready_an
 	var weapon := player.loadout.active_weapon()
 	if weapon != _weapon:
 		_adopt(weapon)
+	_shift_grip(move_toward(_slide, slide, SLIDE_SPEED * delta) if _settled else slide)
 	var hand := rig.bone(&"hand_front")
 	var forearm := rig.bone(&"arm_front_lower")
 	_origin = hand.global_transform * rig.hand_grip_offset(&"hand_front")
@@ -210,6 +233,24 @@ func update(delta: float, path: PackedFloat32Array, path_weight := 1.0, ready_an
 	if turn == 0.0:
 		_capture_contact()
 	queue_redraw()
+
+
+## 前手沿著桿子移動：掌心還在手裡，桿子往後退 to 像素。
+func _shift_grip(to: float) -> void:
+	var by := to - _slide
+	_slide = to
+	_tip -= by
+	_butt += by
+
+
+## 後手離前手最遠多遠：前手往前移時跟著往前握，最遠到柄的盡頭（hold.shaft，沒寫就是平常握的地方）。
+func _second_reach() -> float:
+	return minf(float(_spec["second"]), float(_spec.get("shaft", _spec["second"])) - _slide)
+
+
+## 圖的握把（沒有移手時就是掌心）在哪裡（世界座標）。
+func _art_origin() -> Vector2:
+	return _origin - _direction * _slide * _shortened
 
 
 ## 照角度與橫向比例（轉身時收短，負的＝換邊）算出畫面上的指向與長度。
@@ -314,7 +355,7 @@ func has_second_grip() -> bool:
 func second_grip() -> Vector2:
 	if float(_spec["second"]) <= 0.0:
 		return _origin + _direction * SECOND_STACKED
-	return _origin + _direction * _shortened * (_second_along if is_finite(_second_along) else float(_spec["second"]))
+	return _origin + _direction * _shortened * (_second_along if is_finite(_second_along) else _second_reach())
 
 
 ## 雙手招式時後手在桿上的握點：桿上離 shoulder（後肩）在 [near, far]（手臂搆得到）之內、距離最接近 ideal（手肘自然彎著）的一點；
@@ -322,8 +363,8 @@ func second_grip() -> Vector2:
 ## 可以握的地方是前手往刃尖方向「一個拳頭」到外觀資料的 second，以及前手往桿尾方向那一段（長柄的戰戟：刺擊時後手握在桿尾）；
 ## 握把離桿尾不到兩個拳頭的武器（錘）只有前面那一段。每半個像素試一次（最多幾十次，只在雙手招式時算）。
 func second_grip_near(shoulder: Vector2, ideal := 0.0, near := 0.0, far := INF, shaft_side := 0) -> Vector2:
-	var second := float(_spec["second"])
-	if second <= 0.0:
+	var second := _second_reach()
+	if float(_spec["second"]) <= 0.0:
 		return second_grip()
 	var best := -SECOND_MIN if shaft_side < 0 else minf(SECOND_MIN, second)
 	var best_error := INF
@@ -369,7 +410,7 @@ func remember_second_grip(point: Vector2) -> void:
 func tip_point() -> Vector2:
 	if _whip != null and _whip.is_laid():
 		return _whip.tip()
-	return draw_transform() * Vector2(_tip, 0.0)
+	return draw_transform() * Vector2(_tip + _slide, 0.0)
 
 
 ## 畫面上看到的刃尖（世界座標）。tip_point 是算打得到多遠用的，比圖長一成多；火花、擋子彈要貼著看得到的刀身。
@@ -377,13 +418,22 @@ func drawn_tip() -> Vector2:
 	return _origin + _direction * _tip * _shortened
 
 
-## 架著的時候擋得到子彈的那一段（世界座標）：整支武器從柄尾到刃尖；鞭子是轉出來的那一圈，從上緣到下緣。
+## 架著的時候擋得到子彈的那一段（世界座標）：整支武器從柄尾到刃尖；鞭子是轉出來的那一圈，從上緣到下緣；
+## 錘頭立在身前當盾的，是錘頭的那一面。
 func guard_from() -> Vector2:
+	if _shields_with_head():
+		return drawn_tip() + _direction.orthogonal() * _half_width
 	return drawn_tip() + Vector2.UP * WHIP_SPIN_RADIUS if _is_whip() else _origin - _direction * _butt * _shortened
 
 
 func guard_to() -> Vector2:
+	if _shields_with_head():
+		return drawn_tip() - _direction.orthogonal() * _half_width
 	return drawn_tip() + Vector2.DOWN * WHIP_SPIN_RADIUS if _is_whip() else drawn_tip()
+
+
+func _shields_with_head() -> bool:
+	return _visual.player.melee.guard.is_shown() and _visual.player.melee.guard.move.has("ram")
 
 
 ## 握把的位置與刃尖的方向（世界座標）：origin 是掌心，x 軸指向刃尖。
@@ -395,7 +445,7 @@ func hold() -> Transform2D:
 func draw_transform() -> Transform2D:
 	var inverse := global_transform.affine_inverse()
 	var along := inverse.basis_xform(_direction).normalized()
-	return global_transform * MeleeArt.draw_transform(inverse * _origin, along, not MeleeArt.art(_weapon).is_empty()) * Transform2D(0.0, Vector2(_shortened, 1.0), 0.0, Vector2.ZERO)
+	return global_transform * MeleeArt.draw_transform(inverse * _art_origin(), along, not MeleeArt.art(_weapon).is_empty()) * Transform2D(0.0, Vector2(_shortened, 1.0), 0.0, Vector2.ZERO)
 
 
 func contact_sweep() -> RefCounted:
@@ -431,24 +481,54 @@ func _adopt(weapon: WeaponData) -> void:
 		_tip = weapon.melee_length
 		_butt = 5.0
 		_half_width = 1.5
+		_ram_head.texture = null
 	else:
 		_base_scale = (entry["size"] as Vector2) / _base_sprite.texture.get_size()
 		_base_sprite.offset = -(entry["grip"] as Vector2) / _base_scale
 		_tip = float((entry["size"] as Vector2).x) - float((entry["grip"] as Vector2).x)
 		_butt = float((entry["grip"] as Vector2).x)
 		_half_width = float((entry["size"] as Vector2).y) * 0.5
+		_ram_head.texture = _base_sprite.texture if _spec.get("ram") is Array else null
+	_slide = 0.0
 	_settled = false
 
 
 func _update_base() -> void:
 	var down := Vector2(-_direction.y, _direction.x) * (-1.0 if _direction.x < 0.0 else 1.0)
-	_emission.transform = global_transform.affine_inverse() * Transform2D(_direction * _shortened, down, _origin)
+	_emission.transform = global_transform.affine_inverse() * Transform2D(_direction * _shortened, down, _art_origin())
 	_emission.queue_redraw()
 	if _base_sprite.texture == null:
 		_base_sprite.transform = Transform2D.IDENTITY
 		_base_sprite.queue_redraw()
 		return
-	_base_sprite.transform = global_transform.affine_inverse() * Transform2D(_direction * _base_scale.x * _shortened, down * _base_scale.y, _origin)
+	_base_sprite.transform = global_transform.affine_inverse() * Transform2D(_direction * _base_scale.x * _shortened, down * _base_scale.y, _art_origin())
+	_show_ram()
+
+
+## 錘頭推出去：桿子只畫到活塞為止，活塞那一截拉長，錘頭整塊往前移。數字是圖上的橫向像素 [活塞從, 活塞到, 錘頭從]。
+func _show_ram() -> void:
+	var out := ram > 0.0 and _ram_head.texture != null
+	var shown := out and not _ram_head.visible
+	_base_sprite.region_enabled = out
+	_ram_rod.visible = out
+	_ram_head.visible = out
+	if not out:
+		return
+	var cut: Array = _spec["ram"]
+	var size := _base_sprite.texture.get_size()
+	var push := ram / _base_scale.x
+	_ram_rod.self_modulate = _base_sprite.self_modulate
+	_ram_head.self_modulate = _base_sprite.self_modulate
+	_base_sprite.region_rect = Rect2(0.0, 0.0, float(cut[2]), size.y)
+	_ram_head.region_rect = Rect2(float(cut[2]), 0.0, size.x - float(cut[2]), size.y)
+	_ram_head.position = _base_sprite.offset + Vector2(float(cut[2]) + push, 0.0)
+	_ram_rod.texture = _base_sprite.texture
+	_ram_rod.region_rect = Rect2(float(cut[0]), 0.0, float(cut[1]) - float(cut[0]), size.y)
+	_ram_rod.position = _base_sprite.offset + Vector2(float(cut[0]), 0.0)
+	_ram_rod.scale.x = (float(cut[2]) + push - float(cut[0])) / _ram_rod.region_rect.size.x
+	if shown:  # 剛出現的那一格不從原點內插過來，不然錘頭會閃在她手邊
+		_ram_head.reset_physics_interpolation()
+		_ram_rod.reset_physics_interpolation()
 
 
 ## 軟鞭是直接畫的，不會被插補：畫面更新比物理快時，每個畫面都要照插補的位置重畫。

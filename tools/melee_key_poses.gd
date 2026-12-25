@@ -130,7 +130,8 @@ func _part(item: Node2D, order: int) -> Dictionary:
 	var record := {"n": str(item.name), "z": [_atlas._abs_z(item), order], "t": path, "ts": [size.x, size.y], "tint": [tint.r, tint.g, tint.b]}
 	if item is Sprite2D:
 		var m := item.global_transform * Transform2D(0.0, (item as Sprite2D).offset - (size * 0.5 if (item as Sprite2D).centered else Vector2.ZERO))
-		record.merge({"m": [m.x.x, m.x.y, m.y.x, m.y.y, m.origin.x, m.origin.y], "r": [0, 0, size.x, size.y], "fl": [false, false]})
+		var region := (item as Sprite2D).region_rect if (item as Sprite2D).region_enabled else Rect2(Vector2.ZERO, size)
+		record.merge({"m": [m.x.x, m.x.y, m.y.x, m.y.y, m.origin.x, m.origin.y], "r": [region.position.x, region.position.y, region.size.x, region.size.y], "fl": [false, false]})
 		return record
 	var polygon := item as Polygon2D
 	if polygon.uv.size() != polygon.polygon.size():

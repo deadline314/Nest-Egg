@@ -63,6 +63,7 @@ func run() -> void:
 	await _test_paid_cancels_and_facing()
 	await _test_weapon_guard_transition()
 	await _test_guard_with_weapon()
+	await _test_maul_guard()
 	await _test_tail_contacts()
 	await _test_whiff_and_reduced_feedback()
 	await _test_multi_target_hitstop()
@@ -1356,6 +1357,61 @@ func _test_guard_with_weapon() -> void:
 	check(level.player.is_blocking and level.player._visual._input.shield_forward and not level.player.melee.guard.is_shown(), "拿槍照舊用臂盾")
 	PadInput.release(&"block")
 	await end_level(level)
+
+
+## 大錘格擋（NE-654）：三格內架好、站定時踩開、擋下一擊整個人往後滑而腳不走路；完美格擋錘頭打出去、面前的人飛走。
+func _test_maul_guard() -> void:
+	for face in [1, -1]:
+		await open_level(10.0)
+		var player := _arm("melee_maul")
+		_aim(player, Vector2(face, 0.0))
+		var foe := _dummy(26.0 * face)
+		foe.data.move_speed = 0.001
+		await physics_frames(12)
+		var visual := player._visual
+		var held := visual.melee_held()
+		var side := "右" if face > 0 else "左"
+		PadInput.press(&"block")
+		await physics_frames(4)
+		check(player.melee.guard.part == MeleeGuard.Part.HOLD, "大錘朝%s 三格內架好" % side)
+		await physics_frames(26)
+		var head := held.guard_from().lerp(held.guard_to(), 0.5)
+		var chest := visual.rig.bone(&"arm_front_upper").global_position
+		check((head.x - chest.x) * face > 4.0 and absf(head.y - chest.y) < 8.0, "大錘朝%s 錘頭立在肩膀前面：%s" % [side, head - chest])
+		check(absf(held.guard_from().y - held.guard_to().y) > 7.0, "大錘朝%s 錘頭是立著的" % side)
+		check(visual._feet_now.x > 4.0 and visual._feet_now.y < -4.0, "大錘朝%s 兩腳一前一後踩開" % side)
+		var hit := DamageInfo.create(1, Combat.Team.ENEMY, &"maul_guard", Vector2(-face * 120.0, 0.0))
+		hit.attacker = weakref(foe)
+		hit.origin = foe.global_position + Vector2(0.0, -24.0)
+		var from := player.global_position.x
+		var stood := true
+		var marks := Fx.sprites().alive_count()
+		check(player.hurtbox.receive(hit) == Hurtbox.Result.BLOCKED, "大錘朝%s 擋下來" % side)
+		for i in 20:
+			await physics_frames(1)
+			stood = stood and visual._input.melee_stance
+		var slid: float = (from - player.global_position.x) * face
+		check(slid > 5.0 and slid < 20.0 and stood, "大錘朝%s 被震得往後滑 %.1f 像素，腳踩死" % [side, slid])
+		check(Fx.sprites().alive_count() >= marks + 4, "大錘朝%s 滑過的地上留下鞋印" % side)
+		check(not foe._flight.active, "大錘朝%s 一般格擋不會把人頂飛" % side)
+		PadInput.release(&"block")
+		await physics_frames(50)
+		PadInput.press(&"block")
+		await physics_frames(5)
+		hit.origin = foe.global_position + Vector2(0.0, -24.0)
+		player.hurtbox.receive(hit)
+		var ram := 0.0
+		var flew := false
+		for i in 240:  # 完美格擋的停頓照真實時間算，等到飛出去、錘頭收回來為止
+			await physics_frames(1)
+			if flew and ram > 8.0 and held.ram <= 0.0:
+				break
+			ram = maxf(ram, held.ram)
+			flew = flew or foe._flight.active
+		check(ram > 8.0, "大錘朝%s 完美格擋時活塞把錘頭推出去 %.1f 像素" % [side, ram])
+		check(flew and (foe.global_position.x - player.global_position.x) * face > 40.0, "大錘朝%s 完美格擋把面前的人頂飛" % side)
+		PadInput.release(&"block")
+		await end_level(level)
 
 
 func _test_paid_cancels_and_facing() -> void:

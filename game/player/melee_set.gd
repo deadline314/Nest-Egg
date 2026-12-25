@@ -279,6 +279,8 @@ static func definition_problems(raw: Variant, source: String) -> PackedStringArr
 ## 按住招式（NE-277）：attack 指到招式表裡、不在連段也不是付費尾招的一招；mode 是 charge（蓄力，前搖到了還按著就繼續蓄，
 ## 最多 max 秒，蓄滿用 full_damage）、sustain（持續，出招到了還按著就維持最多 max 秒，每 interval 秒判定一次；
 ## loop＝出招段來回播、否則停在 hold_at 的動作進度）或 repeat（重複，按著就一直出這一招）；hint 是一句說明。
+## 格擋數字的上限（下限都是 0）：移動與震退的倍率、跟著準星轉幾成、頂飛的速度、錘頭被推出去幾像素。
+const GUARD_LIMITS := {"move": 1.5, "push": 3.0, "aim": 1.5, "launch": 600.0, "ram": 14.0}
 const HOLD_MODES: PackedStringArray = ["charge", "sustain", "repeat"]
 const HOLD_MAX_SECONDS := 3.0
 
@@ -525,18 +527,22 @@ func validate() -> PackedStringArray:
 	return errors
 
 
-## 格擋動作：path、grip 與招式同格式；move 移動倍率、push 被震退的倍率、aim 跟著準星上下轉幾成、times 每一段幾秒。
+## 格擋動作：path、grip 與招式同格式；move 移動倍率、push 被震退的倍率、aim 跟著準星上下轉幾成、times 每一段幾秒、
+## stance 站定時兩隻腳往前後多踩幾像素、launch 完美格擋把面前的人頂飛的速度、ram 那時錘頭被活塞推出去幾像素。
 static func _guard_problems(raw: Variant, source: String) -> PackedStringArray:
 	if not raw is Dictionary or not (raw as Dictionary).get("path") is Array or not (raw as Dictionary).get("pose") is String:
 		return PackedStringArray([source + " needs a path and a pose"])
 	var def: Dictionary = raw
 	for key: Variant in def:
-		if key not in ["pose", "path", "grip", "move", "push", "aim", "times"]:
+		if key not in ["pose", "path", "grip", "move", "push", "aim", "times", "stance", "launch", "ram"]:
 			return PackedStringArray(["%s/%s unknown field" % [source, key]])
 	var errors := MeleeMove.problems(def, source)
-	for field: String in ["move", "push", "aim"]:
-		if not _number(def.get(field, 1.0)) or float(def.get(field, 1.0)) < 0.0 or float(def.get(field, 1.0)) > 1.5:
-			errors.append("%s/%s must be between 0 and 1.5" % [source, field])
+	for field: String in GUARD_LIMITS:
+		if def.has(field) and (not _number(def[field]) or float(def[field]) < 0.0 or float(def[field]) > float(GUARD_LIMITS[field])):
+			errors.append("%s/%s must be between 0 and %s" % [source, field, GUARD_LIMITS[field]])
+	var stance: Variant = def.get("stance", [0, 0])
+	if not stance is Array or (stance as Array).size() != 2 or (stance as Array).any(func(value: Variant) -> bool: return not _number(value) or absf(float(value)) > PlayerVisual.MELEE_FEET_LIMIT):
+		errors.append("%s/stance must be two offsets within ±%d" % [source, int(PlayerVisual.MELEE_FEET_LIMIT)])
 	var times: Variant = def.get("times", MeleeGuard.TIMES)
 	if not times is Array or (times as Array).size() != MeleeGuard.TIMES.size() or (times as Array).any(func(value: Variant) -> bool: return not _number(value) or float(value) < 0.02 or float(value) > 1.0):
 		errors.append(source + "/times must be four durations between 0.02 and 1 second")
