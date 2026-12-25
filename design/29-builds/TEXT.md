@@ -26,13 +26,13 @@
 | 名字 | 好處 | 代價 |
 | --- | --- | --- |
 | 噴火嘴 | 命中的敵人會燃燒 3 秒。<br>当たった敵が3秒燃える。<br>Enemies you hit burn for 3 seconds. | 只有近距離會點燃敵人。下雨時燃燒縮短為 1 秒。<br>近距離の敵にだけ火がつく。雨の中では1秒で消える。<br>Only ignites enemies at close range. In the rain, they burn for just 1 second. |
-| 細嘴 | 鐵砂比較集中，中距離也有傷害。<br>散弾がまとまり、中距離でも効く。<br>Pellets stay together and still hurt at mid range. | 靠近時一次只打得到一個人。<br>近くでは一度に一人にしか当たらない。<br>Up close it only hits one person at a time. |
-| 電叉 | 命中的機械敵人會短暫硬直。<br>当たった機械が一瞬止まる。<br>Machines you hit stop for a moment. | 對人的傷害比較低。<br>人へのダメージは低い。<br>Does less damage to people. |
+| 細嘴 | 鐵砂更集中，中距離也能造成傷害。<br>散弾がまとまり、中距離でも効く。<br>Pellets stay together and still hurt at mid range. | 近距離一次只能命中一個敵人。<br>近くでは一度に一人にしか当たらない。<br>Up close, it only hits one enemy at a time. |
+| 電叉 | 命中的機械敵人會短暫硬直。<br>当たった機械が一瞬止まる。<br>Machines you hit stop for a moment. | 對人的傷害較低。<br>人へのダメージは低い。<br>Does less damage to people. |
 | 轟門機 | 長按後放開：擊飛敵人。<br>長押しして放すと、相手を吹き飛ばす。<br>Hold and release to blast someone back. | 每次消耗 2 發子彈。<br>一度に2発使う。<br>Uses two shells. |
 | 清倉 | 長按後放開：射出剩下的所有子彈。<br>長押しして放すと、残りの弾を全部撃つ。<br>Hold and release to fire every shell left. | 之後要從第 1 發開始裝填。<br>そのあと、1発目から込め直す。<br>You then reload from the first shell. |
-| 長管 | 可以裝八發。<br>8発入る。<br>Holds eight shells. | 裝滿比較久。<br>満タンにするまで時間がかかる。<br>Takes longer to fill. |
-| 吊車簧 | 在空中開槍，會把自己往後推。<br>空中で撃つと、自分が後ろへ飛ぶ。<br>Firing in the air pushes you backward. | 站在地上開槍也會退半步。<br>地上で撃っても半歩下がる。<br>Firing on the ground pushes you back half a step. |
-| 半截托 | 換到這把槍很快，滑步時也能開槍。<br>持ち替えが速く、ダッシュ中も撃てる。<br>Quick to switch to, and you can fire while dashing. | 鐵砂散得比較開。<br>散弾が広く散る。<br>Pellets spread wider. |
+| 長管 | 可以裝 8 發子彈。<br>8発入る。<br>Holds eight shells. | 裝滿需要的時間較長。<br>満タンにするまで時間がかかる。<br>Takes longer to fill. |
+| 吊車簧 | 在空中開槍，會往反方向移動。<br>空中で撃つと、撃った方向と反対へ飛ぶ。<br>Firing in the air pushes you the opposite way. | 在地面開槍會後退半步。<br>地上で撃つと、半歩下がる。<br>Firing on the ground pushes you back half a step. |
+| 半截托 | 更換到這把槍的速度更快。第 2 級：衝刺不會中斷換彈。<br>この銃への持ち替えが速い。レベル2：ダッシュしてもリロードが続く。<br>Quick to switch to. Level 2: dashing doesn't interrupt a reload. | 鐵砂的散佈較大。<br>散弾が広く散る。<br>Pellets spread wider. |
 
 ### 手槍（`pistol`）
 

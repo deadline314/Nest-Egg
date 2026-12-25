@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="level_1"]
 script = ExtResource("2_level")
 credits = 120
-note = "可以裝八發。"
+note = "可以裝 8 發子彈。"
 localized_notes = Dictionary[String, String]({"en": "Holds eight shells.", "ja": "8発入る。"})
 stats = Dictionary[StringName, float]({&"magazine": 2.0, &"reload": 0.25})
 
@@ -14,8 +14,8 @@ stats = Dictionary[StringName, float]({&"magazine": 2.0, &"reload": 0.25})
 script = ExtResource("2_level")
 credits = 110
 scrap = 3
-note = "裝到一半也能開槍。"
-localized_notes = Dictionary[String, String]({"en": "You can fire before it is full.", "ja": "込めている途中でも撃てる。"})
+note = "裝填途中可以開槍。"
+localized_notes = Dictionary[String, String]({"en": "You can fire while reloading.", "ja": "込めている途中でも撃てる。"})
 stats = Dictionary[StringName, float]({&"magazine": 2.0, &"reload": 0.25, &"shell_reload": 1.0})
 
 [resource]
@@ -26,9 +26,9 @@ slot = &"magazine"
 order = 10
 display_name = "長彈倉"
 localized_names = Dictionary[String, String]({"en": "Long Tube", "ja": "ロングチューブ"})
-good = "可以裝八發。"
+good = "可以裝 8 發子彈。"
 localized_goods = Dictionary[String, String]({"en": "Holds eight shells.", "ja": "8発入る。"})
-bad = "裝滿比較久。"
+bad = "裝滿需要的時間較長。"
 localized_bads = Dictionary[String, String]({"en": "Takes longer to fill.", "ja": "満タンにするまで時間がかかる。"})
 rarity = 0
 replaces_upgrade = &"mag_boost"

@@ -6,16 +6,16 @@
 [sub_resource type="Resource" id="level_1"]
 script = ExtResource("2_level")
 credits = 110
-note = "上一把剛開完，換過來馬上能開。"
-localized_notes = Dictionary[String, String]({"en": "Fires at once, even right after another gun.", "ja": "前の銃を撃った直後でも、すぐ撃てる。"})
+note = "其他武器剛開過槍，換過來也能立即開槍。"
+localized_notes = Dictionary[String, String]({"en": "Fires right away, even if you just fired another gun.", "ja": "前の銃を撃った直後でも、持ち替えてすぐ撃てる。"})
 stats = Dictionary[StringName, float]({&"quick_draw": 1.0, &"spread": 0.25})
 
 [sub_resource type="Resource" id="level_2"]
 script = ExtResource("2_level")
 credits = 100
 scrap = 3
-note = "滑步時照樣換彈。"
-localized_notes = Dictionary[String, String]({"en": "Dashing no longer stops a reload.", "ja": "ダッシュしてもリロードが続く。"})
+note = "衝刺不會中斷換彈。"
+localized_notes = Dictionary[String, String]({"en": "Dashing doesn't interrupt a reload.", "ja": "ダッシュしてもリロードが続く。"})
 stats = Dictionary[StringName, float]({&"quick_draw": 1.0, &"spread": 0.25, &"dash_reload": 1.0})
 
 [resource]
@@ -26,9 +26,9 @@ slot = &"stock"
 order = 20
 display_name = "鋸掉的托"
 localized_names = Dictionary[String, String]({"en": "Sawn Stock", "ja": "短い銃床"})
-good = "換到這把槍很快。"
+good = "更換到這把槍的速度更快。"
 localized_goods = Dictionary[String, String]({"en": "Quick to switch to.", "ja": "この銃への持ち替えが速い。"})
-bad = "鐵砂散得比較開。"
+bad = "鐵砂的散佈較大。"
 localized_bads = Dictionary[String, String]({"en": "Pellets spread wider.", "ja": "散弾が広く散る。"})
 school = &"dark"
 rarity = 0

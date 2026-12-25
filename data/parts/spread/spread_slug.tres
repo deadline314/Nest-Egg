@@ -5,15 +5,15 @@
 
 [sub_resource type="Resource" id="level_1"]
 script = ExtResource("2_level")
-note = "這把槍本來就有。"
+note = "這把槍原有的零件。"
 localized_notes = Dictionary[String, String]({"en": "Comes with the gun.", "ja": "この銃に最初から付いている。"})
 
 [sub_resource type="Resource" id="level_2"]
 script = ExtResource("2_level")
 credits = 130
 scrap = 4
-note = "蓄力時走路不會變慢。"
-localized_notes = Dictionary[String, String]({"en": "Charging no longer slows your walk.", "ja": "溜めている間も、歩く速さは落ちない。"})
+note = "蓄力時移動速度不會降低。"
+localized_notes = Dictionary[String, String]({"en": "Charging doesn't slow you down.", "ja": "溜めている間も、移動速度が落ちない。"})
 stats = Dictionary[StringName, float]({&"charge_walk": 1.0})
 
 [resource]
@@ -24,9 +24,9 @@ slot = &"action"
 order = 10
 display_name = "重彈機"
 localized_names = Dictionary[String, String]({"en": "Door Breaker", "ja": "ドア破りの機関部"})
-good = "按住再放開，可以把人轟飛。"
+good = "長按後放開：擊飛敵人。"
 localized_goods = Dictionary[String, String]({"en": "Hold and release to blast someone back.", "ja": "長押しして放すと、相手を吹き飛ばす。"})
-bad = "一次用掉兩發。"
+bad = "每次消耗 2 發子彈。"
 localized_bads = Dictionary[String, String]({"en": "Uses two shells.", "ja": "一度に2発使う。"})
 school = &"dismantle"
 rarity = 0
