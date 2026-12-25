@@ -32,7 +32,7 @@ TABLE_EDGE = [223.0, TABLE_TOP]              # 彎腰時空著的手撐的地方
 PAPERS_PIVOT = [48, 84]
 PAPERS_FLAT_EDGE = [27, 66]                  # 紙平放時靠她這一側的邊（貼圖像素）
 PAPERS_HUG = [13, -69.5]                       # 站定後另一隻手托著紙的下緣
-PAPERS_HOLD = [17, -82]                      # 抱在胸前（相對她的腳底）
+PAPERS_HOLD = [21, -70]                      # 抱在胸前（相對她的腳底）
 DOWN = 1.63                                  # 手往桌面伸的方向
 RIN_PALM, K_PALM = [73, 40], [64, 39]
 SHOT = dict(x=214, y=214, zoom=1.5)          # 掛鉤板到餐桌右端
@@ -129,9 +129,10 @@ def homecoming(say):
         paper(PAPERS_HOLD, time=0, actor_space=True),
         move("rin", RIN_STOP_X, FLOOR, t=2.9, wait_for=False),
         wait(1.0),
-        # 轉身時標籤跟著帶到身前，再放到桌上
-        let_go("old_k", wait_for=False, time=0.15), face("old_k", -1), reach("old_k", [K_WORK_X - 2, 225], time=0.2, hand="back"),
-        wait(0.4),
+        # 轉身前手先垂到身側（端在胸前轉，手肘會從背後露出來），轉過去再帶到身前、放到桌上
+        let_go("old_k", wait_for=False, time=0.15), reach("old_k", [K_WORK_X + 4, FLOOR - 58], time=0.25, hand="back"), face("old_k", -1),
+        reach("old_k", [K_WORK_X - 12, FLOOR - 62], time=0.3, hand="back"),
+        wait(0.3),
         sfx("door_wood_close", -16),
         # 標籤放在桌上，他往桌子另一頭站，把靠門這一側讓給她
         bend("old_k", "餐桌只到大腿，彎腰把標籤放下。"), wait(0.35),
@@ -148,7 +149,7 @@ def homecoming(say):
         cam(**SHOT, t=0.0, feet=FLOOR),
         wait(0.4),
         move("rin", RIN_X, FLOOR, t=0.5),
-        paper([PAPERS_POS[0] - 6, 228], time=0.45, wait_for=False),
+        paper([PAPERS_POS[0] - 3, 228], time=0.45, wait_for=False),
         bend("rin", "餐桌只到大腿，彎腰把帳本放下。"), wait(0.3), lean_on_table(), wait(0.2),
         # 紙的下緣碰到桌面就放平，一路捏著邊貼到桌上；手要離開時才鬆開
         paper(papers_spot(PAPERS_TOP), time=0.5), *swap_grip("flat", FLAT_IN_HAND, PAPERS_FLAT_EDGE), paper(papers_spot(PAPERS_FLAT_EDGE), time=0.25),

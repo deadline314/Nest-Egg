@@ -2,7 +2,7 @@ extends Node
 ## 開發工具：把所有過場的伸手照劇本真的播一遍，量手腕彎多少、手肘夾多小（NE-585）。
 ##   godot --headless --fixed-fps 60 --path . res://tools/scene_motion/reach_survey.tscn -- [--scenes=a,b] [--top=20]
 ## 加 --out=<資料夾>（要有視窗）：每個伸手步驟到位時拍一格上半身近照，檔名 <場次>_<步驟>.png。
-## 手腕：手掌方向和前臂方向差幾度（0＝打直）。手肘：上臂與前臂的夾角（180＝打直）。站著時上身往後仰幾度（提著東西轉身的那幾格不算）。
+## 手腕：手掌方向和前臂方向差幾度（0＝打直）。手肘：上臂與前臂的夾角（180＝打直）。站著時上身往後仰幾度（提著東西轉身的那幾格不算）。手肘有沒有從背後露出來見 ElbowChecks。
 ## 每個伸手步驟記到位後最差的一格；超過 art/rigs/body_model.json 的 arms 上限就印 REACH_OVER，最後一行印 REACH_SURVEY_DONE。
 
 const SAY_TIME := 0.4   ## 台詞不用等人看完
@@ -88,15 +88,17 @@ func _measure(id: StringName, steps: Array, player: CutscenePlayer) -> void:
 			var wrist := rad_to_deg(wrapf(actor.rig.bone(chain[2]).rotation - PI * 0.5, -PI, PI))
 			var key := "%s|%d" % [id, index]
 			var limits := SoftBody.tuning("arms", actor.rig.skin_id)
+			var behind := ElbowChecks.excess(actor.rig, reach.hand)
 			var excess := maxf(absf(wrist) - (_wrist_limit if _wrist_limit > 0.0 else _wrist_max(actor.rig, reach, limits)), float(limits["elbow"]) - elbow)
 			var back := _lean_back(actor) if steps[index].get("space", "stage") != "carry" else 0.0
 			excess = maxf(excess, back - float(limits["lean_back"]))
-			var row: Dictionary = _found.get(key, {"scene": id, "step": index, "who": who, "hand": reach.hand, "pose": actor.pose, "wrist": 0.0, "elbow": 180.0, "back": 0.0, "excess": -INF, "missed": false, "space": steps[index].get("space", "stage")})
+			var row: Dictionary = _found.get(key, {"scene": id, "step": index, "who": who, "hand": reach.hand, "pose": actor.pose, "wrist": 0.0, "elbow": 180.0, "back": 0.0, "behind": -INF, "excess": -INF, "missed": false, "space": steps[index].get("space", "stage")})
 			if absf(wrist) > absf(row["wrist"]):
 				row["wrist"] = wrist
 				row["pose"] = actor.pose
 			row["elbow"] = minf(row["elbow"], elbow)
 			row["back"] = maxf(row["back"], back)
+			row["behind"] = maxf(row["behind"], behind)
 			row["missed"] = row["missed"] or reach.missed()
 			row["excess"] = INF if row["missed"] else maxf(row["excess"], excess)
 			if _out != "" and not _found.has(key):
@@ -132,10 +134,10 @@ func _report(played: int, top: int) -> void:
 	rows.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["excess"] > b["excess"])
 	for i in rows.size():
 		var row: Dictionary = rows[i]
-		var bad: bool = row["excess"] > TOLERANCE
+		var bad: bool = row["excess"] > TOLERANCE or row["behind"] > 0.0
 		over += int(bad)
 		if bad or i < top:
-			print("%s %s step %d %s/%s %s %s wrist %.0f elbow %.0f back %.0f%s" % ["REACH_OVER" if bad else "REACH", row["scene"], row["step"], row["who"], row["hand"], row["pose"], row["space"], row["wrist"], row["elbow"], row["back"], " 搆不到" if row["missed"] else ""])
+			print("%s %s step %d %s/%s %s %s wrist %.0f elbow %.0f back %.0f%s%s" % ["REACH_OVER" if bad else "REACH", row["scene"], row["step"], row["who"], row["hand"], row["pose"], row["space"], row["wrist"], row["elbow"], row["back"], " 手肘露在背後 %.2f" % row["behind"] if row["behind"] > 0.0 else "", " 搆不到" if row["missed"] else ""])
 	print("REACH_SURVEY_DONE scenes=%d reaches=%d over=%d" % [played, rows.size(), over])
 
 

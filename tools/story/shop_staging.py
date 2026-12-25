@@ -53,7 +53,7 @@ RIN_NOTEBOOK_GRIP = [60.0, 64.0]   # 拇指壓在書溝下緣：手只擋住底�
 RIN_RECEIPT_GRIP, K_RECEIPT_GRIP = [80.0, 60.0], [16.0, 60.0]
 RIN_TICKET_GRIP, K_TICKET_GRIP = [330.0, 250.0], [50.0, 250.0]
 BOOT_GRIP = [20.0, 60.0]
-RIN_POCKET = (-9.0, -72.0)
+RIN_POCKET = (-11.0, -72.0)
 
 
 def _in_hand(ident, path, scale, width, **extra):

@@ -1,15 +1,22 @@
 class_name ReachLimitsSuite
 extends TestSuite
-# changed-test-inputs: data/story/*.json data/cutscene/stages/*.json art/rigs/*.json art/motion/*.json game/cutscene/*.gd game/rig/npc_animator.gd game/rig/humanoid_animator.gd
+# changed-test-inputs: data/npcs/*.tres data/enemies/*.tres data/street_acts/*.json game/props/collector_round.gd game/rig/stance_audit.gd tests/helpers/elbow_checks.gd tools/scene_motion/*.gd data/story/*.json data/cutscene/stages/*.json art/rigs/*.json art/motion/*.json game/cutscene/*.gd game/rig/npc_animator.gd game/rig/humanoid_animator.gd
 ## 過場的伸手（NE-585）：把每一場照劇本播一遍，手腕彎曲、手肘夾角、站著往後仰都要在 art/rigs/body_model.json 的 arms 上限內，而且真的碰到指定的點。
 ## 用獨立程序跑 tools/scene_motion/reach_survey.tscn（固定 60 格，不受電腦快慢影響，約一分鐘）。
 ## 沒過會印出場次、步驟、角色、手、姿勢與角度；把站位或道具拉開一點，或換握法。
 
 const SURVEY := "res://tools/scene_motion/reach_survey.tscn"
+const ELBOWS := "res://tools/scene_motion/elbow_survey.tscn"
 
 
 func run() -> void:
 	_test_arm_limits()
+	_test_elbow_behind()
+	_test_armhole_cloth()
+	var people := _survey([], ELBOWS)   # 場景人物與敵人站、走、拿東西時手肘不從背後露出來（NE-695）
+	check(people["reaches"] > 500, "every person and enemy stands, walks and holds something (%d cases)" % people["reaches"])
+	for line: String in people["over"]:
+		check(false, line)
 	var all := _survey([])
 	check(all["reaches"] > 300, "survey plays every cutscene that reaches (%d reaches)" % all["reaches"])
 	for line: String in all["over"]:
@@ -19,23 +26,65 @@ func run() -> void:
 	check(strict["reaches"] > 0 and not (strict["over"] as Array).is_empty(), "a wrist limit nobody can keep is reported")
 
 
-func _survey(extra: Array) -> Dictionary:
+func _survey(extra: Array, tool := SURVEY) -> Dictionary:
 	var output: Array = []
-	var args := PackedStringArray(["--headless", "--fixed-fps", "60", "--path", ProjectSettings.globalize_path("res://"), SURVEY, "--", "--top=0"])
+	var args := PackedStringArray(["--headless", "--fixed-fps", "60", "--path", ProjectSettings.globalize_path("res://"), tool, "--", "--top=0"])
 	args.append_array(PackedStringArray(extra))
 	var code := OS.execute(OS.get_executable_path(), args, output, true)
 	var found := {"reaches": 0, "over": []}
 	var done := false
 	for line: String in "\n".join(PackedStringArray(output)).split("\n"):
-		if line.begins_with("REACH_OVER"):
+		if line.begins_with("REACH_OVER") or line.begins_with("ELBOW_OUT"):
 			(found["over"] as Array).append(line.strip_edges())
-		elif line.begins_with("REACH_SURVEY_DONE"):
+		elif line.begins_with("REACH_SURVEY_DONE") or line.begins_with("ELBOW_SURVEY_DONE"):
 			done = true
-			found["reaches"] = int(line.get_slice("reaches=", 1).get_slice(" ", 0))
+			found["reaches"] = int(line.get_slice("reaches=" if "reaches=" in line else "cases=", 1).get_slice(" ", 0))
 		elif line.begins_with("SCRIPT ERROR") or line.begins_with("ERROR: [Cutscene"):  # 劇本寫錯的伸手會被跳過，不能當成沒超過
 			check(false, line.strip_edges())
 	check(code == 0 and done, "reach survey finishes (exit %d)" % code)
 	return found
+
+
+## 蹲著排隊的護士手放在膝前：遠側的肩膀放回原位、手不動，同一支檢查要說手肘露在背後。
+func _test_elbow_behind() -> void:
+	var stage := Node2D.new()
+	runner.add_child(stage)
+	var npc := load("res://data/npcs/ch6_queue_nurse.tres") as NpcData
+	var actor := CutsceneActor.new()
+	stage.add_child(actor)
+	actor.set_process(false)
+	actor.setup(StringName(npc.rig_id), npc.rig_id, "", 1.0, "")
+	actor.facing = npc.facing
+	actor._shown_facing = npc.facing
+	actor.pose = npc.pose
+	for rest in npc.hand_rests:
+		actor.set_hand_target(rest.reach_step())
+	for i in 60:
+		actor._process(1.0 / 30.0)
+	var kept := ElbowChecks.excess(actor.rig, &"back")
+	var animator := actor.rig.animator as NpcAnimator
+	var wrist := animator.bone_pos(&"hand_back")
+	animator._place_far_shoulder(0.0)
+	animator._reach_arm(&"arm_back_upper", wrist, 0.0)
+	animator._forward_chain(HumanoidAnimator.ARM_CHAINS[1])
+	var out := ElbowChecks.excess(actor.rig, &"back")
+	animator._place_far_shoulder(animator.bone_pos(&"neck").distance_to(animator.bone_pos(&"chest")) * 0.5)
+	check(ElbowChecks.shoulder_out(actor.rig) > 0.0, "a far shoulder pushed out in front of the chest is reported (%.2f)" % ElbowChecks.shoulder_out(actor.rig))
+	check(is_finite(kept) and kept <= 0.0 and out > 0.03, "a held thing keeps the far elbow behind the chest, and a shoulder left where it was is reported (%.2f, %.2f)" % [kept, out])
+	stage.free()
+
+
+## 收帳人的背心：近側手臂垂著時袖窿的布料蓋得住，手臂抬到擺幅以外時同一支檢查要說布料露出來。
+func _test_armhole_cloth() -> void:
+	var rig := CharacterRig.new()
+	runner.add_child(rig)
+	rig.setup("vig", "npc")
+	rig.animate(1.0 / 30.0, RigInput.new())
+	var kept := ElbowChecks.cloth_out(rig)
+	rig.bone(&"arm_front_upper").global_rotation -= 1.2
+	var out := ElbowChecks.cloth_out(rig)
+	check(is_finite(kept) and kept <= 0.0 and out > 0.0, "the arm hides the cloth inside the vest's armhole, and cloth left showing is reported (%.2f, %.2f)" % [kept, out])
+	rig.free()
 
 
 ## 手的目標掃過身體前後與頭附近：擺出來的手臂，手肘不高過下巴、前臂不橫過臉；夠得到又合理的地方照樣碰得到。

@@ -163,7 +163,7 @@
     ],
     "facing": -1,
     "person_facing": -1,
-    "bone": "arm_back_upper",
+    "bone": "clavicle_back",
     "contact": [
       -4,
       -4

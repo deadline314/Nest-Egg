@@ -784,6 +784,7 @@ sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch1_kasa"
 skip_flags = PackedStringArray()
+story_triggers = PackedStringArray()
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch1_stall_map.json"
 
@@ -6859,8 +6860,8 @@ digests = Dictionary[String, String]({
 "res://data/npcs/ch6_plaza_intercom.tres": "ee5f63f317c5734ae89747d932e58836ee93a127f95f840f4029f11488fae8b2",
 "res://data/npcs/ch6_plaza_sheet.tres": "ed72e9d51ec8ca2f4028bd13f96b87e77f1d0dd82be2a0027bac75dfcfbf9f84",
 "res://data/npcs/ch6_queue_hawker.tres": "06db0a511486ae3a4b9b51e5f5c73ebbb497d24c0e43e796d6a00b1d78d9b288",
-"res://data/npcs/ch6_queue_last.tres": "8dab3b0d9c4b97de4770fe8c4cf1abc3f2a0ce02f22816871446c5e317fd0c6f",
-"res://data/npcs/ch6_queue_nurse.tres": "a4b393151746cd46fa3df50a9a5d5dab358ccd0b8d70d0ce4c9086384a890c97",
+"res://data/npcs/ch6_queue_last.tres": "fb78872ce6395f4e0d5d0453520997861d543952bc024d0c01faa980b06d502b",
+"res://data/npcs/ch6_queue_nurse.tres": "96dd3d01d53ad90fb73bae7e274b2ee4c97f063dd6f04ea0fdc433fe73fbd621",
 "res://data/npcs/ch6_queue_umbrella.tres": "ffac765a6df8a0de39dd4198df36cfef8b7a9d3ae787eb18c17b7089c5659b68",
 "res://data/npcs/ch6_queue_worker.tres": "cdbba1287544bc810b52ec32fe9dfb5771a50768b0f60653c13a933bbc76fb19",
 "res://data/npcs/ch6_rain_route_board.tres": "aca0ab29b4d8988fccbfd729edede6d6c45da7bb77bf573ef1bdbfc9b8f32de1",

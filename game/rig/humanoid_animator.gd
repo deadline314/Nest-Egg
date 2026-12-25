@@ -2812,6 +2812,8 @@ func place_hand(which: StringName, target: Vector2, hand_angle: float, weight :=
 		return false
 	var offset: Vector2 = _rig.hand_grip_offset(chain[2]) if contact_offset == null else contact_offset
 	var asked := hand_angle
+	if which == &"back":
+		_slide_far_shoulder(target, offset, asked, clampf(weight, 0.0, 1.0))
 	hand_angle = _palm_angle(chain, target, offset, asked)
 	var wrist := target - offset.rotated(hand_angle)
 	var upper := _rig.rest(chain[1]).length()
@@ -2916,6 +2918,11 @@ func _lean_chest(side: int, more: float, limit: float, touching := false) -> boo
 		_rig.bone(&"neck").rotation -= turn * LEAN_NECK_SHARE
 	_forward_kinematics()
 	return true
+
+
+## 遠側的手放在身體前面時肩膀跟著往前送，手肘才不會從背後露出來；場景人物與過場演員才做（NpcAnimator）。
+func _slide_far_shoulder(_target: Vector2, _offset: Vector2, _asked: float, _weight: float) -> void:
+	pass
 
 
 func bow(chest: float, head: float) -> void:

@@ -138,7 +138,7 @@ def decline_steps(say, lines) -> tuple:
         wait(0.6),
         dict(cam(**SHOT_TABLE, t=1.1, feet=TALK_FEET), wait=False),
         move("ye", YE_PUSH_X, FLOOR, t=1.1),
-        *_slide("ye", YE_PUSH_X - 9.0, SHEET_SPOT, 0.9, volume=-20.0),
+        *_slide("ye", YE_PUSH_X - 6.0, SHEET_SPOT, 0.9, volume=-20.0),
         dict(cam(**SHOT_YE, t=1.0, feet=TALK_FEET), wait=False),
         move("ye", YE_X, FLOOR, t=1.1), face("ye", -1), wait(0.2),
         say(ye_who, ye),

@@ -40,6 +40,9 @@ var _was_carry := false
 var _load := 0.0
 var _slip := 0.0  ## 翻面那一格手還在原來那一側，慢慢盪到新的一側
 const DEFAULT_LOAD := 0.4
+## 抱在胸前（space: chest）：手跟著胸口移動和前傾，走路時東西不會離開身體或自己上下晃（NE-695）。to 從腰的關節量，x 往前、y 往下。
+var _hug := Vector2.INF
+var _hug_angle := 0.0
 const SLIP_SPEED := 9.0
 
 
@@ -65,8 +68,8 @@ static func problem(step: Dictionary) -> String:
 			return "closed grip uses its registered palm point, not a resting-hand source pixel"
 	if step.has("shape") and (not step["shape"] is String or not step.get("grip", false)):
 		return "reach shape names a way of gripping and requires grip: true"
-	if step.get("space", "stage") not in ["stage", "actor", "prop", "part", "carry"]:
-		return "reach space must be stage, actor, prop, part or carry"
+	if step.get("space", "stage") not in ["stage", "actor", "prop", "part", "carry", "chest"]:
+		return "reach space must be stage, actor, prop, part, carry or chest"
 	if step.get("space", "stage") == "prop" and (not step.get("prop") is String or not String(step["prop"]).is_valid_identifier()):
 		return "reach prop space requires a named stage prop"
 	if step.get("space", "stage") == "part":
@@ -122,6 +125,7 @@ func configure(step: Dictionary, actor_position := Vector2.ZERO) -> void:
 	_carry = step.get("space", "stage") == "carry" and not step.get("release", false)
 	_load = float(step.get("load", DEFAULT_LOAD)) if _carry else _load
 	_slip = 0.0 if not _was_carry else _slip
+	_hug = Vector2.INF
 	_wanted = 0.0 if step.get("release", false) else 1.0
 	if _wanted > 0.0:
 		_grip = bool(step.get("grip", _grip if weight > 0.0 else false))
@@ -129,7 +133,10 @@ func configure(step: Dictionary, actor_position := Vector2.ZERO) -> void:
 		_over_face = step.get("part", "") == "head"  # 擦頭髮、摸臉：手本來就要到頭上
 		_shut = _shut and _grip and weight > 0.0  # 已經握著的，拿去別的地方途中不鬆手
 		var previous_stage_point := target + actor_position if _actor_space else target
-		_actor_space = _carry or step.get("space", "stage") == "actor"
+		_actor_space = _carry or step.get("space", "stage") in ["actor", "chest"]
+		if step.get("space", "stage") == "chest":
+			_hug = Vector2(step["to"][0], step["to"][1])
+			_hug_angle = float(step.get("angle", 0.0))
 		_to_target = previous_stage_point - actor_position if _carry else Vector2(step["to"][0], step["to"][1])
 		_to_angle = PI * 0.5 if _carry else float(step.get("angle", 0.0))  # 提著時手掌朝下
 		_from_target = (previous_stage_point - actor_position if _actor_space else previous_stage_point) if weight > 0.0 else _to_target
@@ -183,11 +190,18 @@ func apply(actor: CutsceneActor, delta: float) -> void:
 			_slip *= exp(-SLIP_SPEED * delta)
 			if weight <= 0.0:
 				_from_target = _to_target
+	var hugged := _hug.is_finite()
+	if hugged:
+		_to_target = actor.chest_point(_hug)
+		_to_angle = actor.chest_angle(_hug_angle)
+		if weight <= 0.0:
+			_from_target = _to_target
+			_from_angle = _to_angle
 	target = _from_target.lerp(_to_target, progress)
 	if (_carry or _was_carry) and progress < 1.0:
 		target = _swing_path(actor, progress)
 	elif _actor_space and not _carry:
-		target = actor.tucked_in(hand, target + actor.body_ride(hand))
+		target = actor.tucked_in(hand, target + actor.body_ride(hand) * (1.0 - progress if hugged else 1.0))
 	angle = lerp_angle(_from_angle, _to_angle, progress)
 	weight = move_toward(weight, _wanted, delta / maxf(_duration, 0.0001))
 	_shut = _shut or (closing() and settled() and not _via)
@@ -329,7 +343,7 @@ func follow_turn(axis: float) -> void:
 
 
 func keep_with_body(actor_position: Vector2) -> void:
-	if _carry:
+	if _carry or _hug.is_finite():
 		return
 	if not _actor_space:
 		target -= actor_position

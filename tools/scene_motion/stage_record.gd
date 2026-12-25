@@ -38,7 +38,7 @@ func _ready() -> void:
 			else:
 				push_error("[stage_record] 讀不到草稿 %s" % arg)
 		elif arg.begins_with("--frames="):
-			_save_frames(arg.trim_prefix("--frames="))
+			save_frames(self, arg.trim_prefix("--frames="))
 		elif arg.begins_with("--zone="):
 			Ambience.set_zone(StringName(arg.trim_prefix("--zone=")))
 		elif arg.begins_with("--music="):
@@ -91,7 +91,8 @@ func _play_steps(id: StringName, scene: Dictionary, seconds: float) -> void:
 	await get_tree().process_frame
 
 
-func _save_frames(folder: String) -> void:
+## 從現在起每格存一張，直到 holder 離開場景（關卡截圖的情境也用這個錄影）。
+static func save_frames(holder: Node, folder: String) -> void:
 	if DirAccess.make_dir_recursive_absolute(folder) != OK:
 		push_error("[stage_record] 建不了資料夾 %s" % folder)
 		return
@@ -100,16 +101,18 @@ func _save_frames(folder: String) -> void:
 	var picture := TextureRect.new()
 	picture.material = ShaderMaterial.new()
 	(picture.material as ShaderMaterial).shader = shader
-	picture.texture = get_window().get_texture()
+	picture.texture = holder.get_window().get_texture()
 	var screen := SubViewport.new()
-	screen.size = get_window().size
+	screen.size = holder.get_window().size
 	screen.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	screen.add_child(picture)
 	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	picture.size = screen.size
-	add_child(screen)
+	holder.add_child(screen)
 	var count := 0
-	while is_inside_tree():
+	while is_instance_valid(holder) and holder.is_inside_tree():
 		await RenderingServer.frame_post_draw
+		if not is_instance_valid(screen):
+			return
 		screen.get_texture().get_image().save_jpg(folder.path_join("%05d.jpg" % count), 0.92)
 		count += 1

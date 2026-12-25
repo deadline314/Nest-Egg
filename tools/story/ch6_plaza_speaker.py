@@ -34,9 +34,9 @@ UMBRELLA_HAND = [-24.0, -70.0]        # 手握在胸口前面，長柄把傘面�
 COAT_GRIP = [41.0, 34.0]
 COAT_SCALE = 0.28
 COAT_HAND = [-10.0, -64.0]            # 抱在胸腹前，另一隻手在底下托著
-COAT_FAR_HAND = [-3.0, -62.0]
+COAT_FAR_HAND = [-11.0, -60.0]
 PALM = [75.5, 40.0]
-KNEES = dict(front=[-13.0, -33.0], back=[-16.0, -34.0])     # 蹲著的人兩隻手擱在自己膝上，不碰到前面的人
+KNEES = dict(front=[-13.0, -33.0], back=[-19.0, -34.0])     # 蹲著的人兩隻手擱在自己膝上，不碰到前面的人
 QUEUE = (
     dict(ident="queue_worker", kind="night_worker", x=49, loop="yawn", phase=1.0),        # 下工直接來排，輪到申請亭前了
     dict(ident="queue_hawker", kind="ch2_hawker", x=92, phase=5.6, expression="somber"),   # 等家人的隊伍裡沒有人笑

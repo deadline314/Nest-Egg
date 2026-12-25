@@ -338,6 +338,23 @@ func body_ride(_hand: StringName) -> Vector2:
 	return Vector2(animator.ride.x * rig.scale.x, animator.ride.y * rig.scale.y) * scale if animator != null else Vector2.ZERO
 
 
+## 胸口前面的一點：從腰的關節量，x 往面向的那一側、y 往下，上身前傾時跟著轉（骨架的單位）。
+func chest_point(offset: Vector2) -> Vector2:
+	var animator := rig.animator as HumanoidAnimator if rig != null else null
+	return _from_rig(animator.bone_pos(&"chest") + offset.rotated(_trunk_lean(animator))) if animator != null else Vector2.ZERO
+
+
+## 手掌朝哪：angle 照面向右算，加上上身前傾的角度。
+func chest_angle(angle: float) -> float:
+	var animator := rig.animator as HumanoidAnimator if rig != null else null
+	var turned := angle + (_trunk_lean(animator) if animator != null else 0.0)
+	return turned if _shown_facing > 0 else PI - turned
+
+
+func _trunk_lean(animator: HumanoidAnimator) -> float:
+	return (animator.bone_pos(&"neck") - animator.bone_pos(&"chest")).angle() + PI * 0.5
+
+
 ## 轉身時拿在身前的手先收到胸口，翻面後再伸到新的一側；手不會從背後或頭上繞過去，東西也不會跳到另一邊。
 func tucked_in(hand: StringName, point: Vector2) -> Vector2:
 	if rig == null or rig.turn_width >= 1.0:

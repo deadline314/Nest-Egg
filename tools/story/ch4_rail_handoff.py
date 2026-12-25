@@ -47,7 +47,7 @@ EGRET_PALM = [298.0, 316.0]                       # 鷺的手按掌墊的地方�
 TERM_ON_POST = [356.0, 288.0]                     # 夾在 x366 的立柱側面
 TAKE_X = 373.0                                     # 站在立柱前先把終端取下來，再走過去跪下（跪下後立柱在她背後，搆不到）
 TERM_CARRIED = [TERM_ON_POST[0] - (TAKE_X - RIN_X), TERM_ON_POST[1] - 6.0]
-TERM_LOWERED = [TERM_CARRIED[0] - 4.0, TERM_CARRIED[1] + 28.0]   # 她蹲下時終端跟著放低，停在胸前
+TERM_LOWERED = [TERM_CARRIED[0] - 8.0, TERM_CARRIED[1] + 28.0]   # 她蹲下時終端跟著放低，停在胸前
 TERM_SIDE = [TERM_GRIP[0], TERM_GRIP[1] * 0.3]     # 站著時握機身側面偏上
 TERM_AT_HAND = [EGRET_PALM[0] - (TERM_PLATE[0] - TERM_PIVOT[0]) * TERM_SCALE,
                 EGRET_PALM[1] - (TERM_PLATE[1] - TERM_PIVOT[1]) * TERM_SCALE]

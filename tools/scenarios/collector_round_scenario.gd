@@ -1,7 +1,7 @@
 class_name CollectorRoundScenario
 extends ScenarioBase
 ## 跟著收帳人走一圈（NE-663）：凜站在雨棚上，看他在某一攤做事。
-## 用法：--scenario=collector_round --stop=0 --seconds=12 [--zoom=4 近看，不跟遊戲鏡頭] [--before=40 從幾像素外走過來] [--play 自動操作跟著走完] [--stills=秒數,秒數 他在攤子前做到第幾秒各存一張]
+## 用法：--scenario=collector_round --stop=0 --seconds=12 [--zoom=4 近看，不跟遊戲鏡頭] [--before=40 從幾像素外走過來] [--play 自動操作跟著走完] [--stills=秒數,秒數 他在攤子前做到第幾秒各存一張] [--film 每格存一張，配合 --fixed-fps 30] [--follow 近看的鏡頭跟著他走]
 
 ## 自動操作：在這些地方起跳（墊高的雨棚、塌掉的三格、往貨道的上層）；罐子旁邊蹲著過。
 const JUMPS: Array[float] = [893.0, 1282.0, 1640.0]
@@ -15,6 +15,8 @@ func run() -> void:
 	var before := 40.0
 	var plays := false
 	var stills := PackedFloat64Array()
+	var films := false
+	var follows := false
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--stop="):
 			stop = int(arg.trim_prefix("--stop="))
@@ -24,6 +26,10 @@ func run() -> void:
 			zoom = float(arg.trim_prefix("--zoom="))
 		elif arg.begins_with("--stills="):
 			stills = arg.trim_prefix("--stills=").split_floats(",", false)
+		elif arg == "--film":
+			films = true
+		elif arg == "--follow":
+			follows = true
 		elif arg == "--play":
 			plays = true
 		elif arg.begins_with("--before="):
@@ -52,9 +58,15 @@ func run() -> void:
 		var own := Camera2D.new()
 		own.zoom = Vector2.ONE * zoom
 		own.position = Vector2(float(leg["x"]) + 10.0, 576.0 - 36.0)
-		level.add_child(own)
+		if follows:
+			own.position = Vector2(10.0, -36.0)
+			round._npc.add_child(own)
+		else:
+			level.add_child(own)
 		own.make_current()
 	Story.auto_skip = false   # 站定以後的對話要看得到
+	if films:
+		preload("res://tools/scene_motion/stage_record.gd").save_frames(level, out_dir)
 	print("[CollectorRound] ready")
 	if plays:
 		for i in int(seconds * Engine.physics_ticks_per_second):

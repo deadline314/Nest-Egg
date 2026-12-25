@@ -142,7 +142,7 @@ STRAP_BOTTOM = 41.0
 STRAPS = ((STRAP_CHEST, 258.0, [0, 0, 72, 356]), (STRAP_HIPS, 404.0, [72, 0, 72, 296]))
 DECK_RIGHT_GRIP = [668.0, 55.0]
 DECK_RAIL = [430.0, 12.0]
-RAIL_BEHIND = -10.0        # 凜站在扶手點後面一點，手才在身前；站在正旁邊會往後仰
+RAIL_BEHIND = -13.0        # 凜站在扶手點後面一點，手才在身前；站在正旁邊會往後仰
 DECK_W = 680.0 * DECK_SCALE
 LEGS_SCALE = 1.85 * M / png_size('cot_legs')[0]
 LEGS_HEIGHT = png_size('cot_legs')[1] * LEGS_SCALE
@@ -170,9 +170,9 @@ UMBRELLA_GRIP = [177.5, 170.0]
 # --- 鷺與搬運的站位（量自 tools/s13_contact_probe：每個接觸都印出「演員站在哪個 x 範圍內手搆得到」，這裡取範圍中間）---
 # 鷺的原點 x=505（站在這裡斷電桿上下兩個位置都搆得到）。仰躺時頭的中心 x≈444（頭頂朝左）、肩 458、臀 490、膝 515、腳 541。
 # 托抱照急救的做法分三步：前面的跪在頭後先托腋下把她扶坐起來（膝蓋跟著彎起來），後面的才搆得到膝窩；兩人再一起起身。
-EGRET_X = 505.0
+EGRET_X = 500.0
 # 長臂掃中胸口把她往後打退約 0.9 公尺：倒在裝卸機左邊的空地上、通風窗的光落地處（x 400～484），腿不在機身後面（ST-69 複審）
-FALL_DX = -60.0
+FALL_DX = -55.0
 EGRET_LIE_X = EGRET_X + FALL_DX
 HEAD_X = EGRET_LIE_X - 61.0
 FEET_X = EGRET_LIE_X + 36.0     # 仰躺時靴尖（下面的量測：腳 541＝原點 +36）
@@ -187,7 +187,7 @@ TORSO_SHOULDER_FAR = [200.0, 165.0]   # 軀幹貼圖上肩頭的位置（鷺在 
 TORSO_ARMPIT = [150.0, 60.0]
 TORSO_ARMPIT_BACK = [168.0, 34.0]   # 仰躺時另一側腋下（舞台約 449, 279）：跪在頭後的後手搆得到（423～450）
 TORSO_SHOULDER_TOP = [200.0, 50.0]
-TORSO_BELLY = [214.0, 275.0]   # 軀幹貼圖上大衣正面的肚子：倒地後遠側的手按在這裡
+TORSO_BELLY = [234.0, 295.0]   # 軀幹貼圖上大衣正面的肚子：倒地後遠側的手按在這裡
 KNEE_HOLD = [130.0, 300.0]     # 仰躺時托在膝蓋上方的大腿下（舞台約 511, 276）：跪在膝旁的後手可站 509～534
 DECK_UNDER_X = HEAD_X - DECK_PILLOW_X * DECK_SCALE      # 枕墊在頭下
 DECK_SIDE_X = FEET_X + 30.0                                       # 先放在她腳邊（右邊）
@@ -198,7 +198,7 @@ RIN_RISE_HOLD = [588.0, 237.0]  # 握著傘起身時手停在站著搆得到的�
 HANDOFF_POINT = [580.0, 206.0]  # 遞傘：凜站著把傘柄遞到兩人中間（凜可站 545～604），舉在胸前，台詞時傘整把看得到
 HANDOFF_PORTER_X = 560.0        # 後面那人站在凜的左邊（擔架尾端）、面向右接傘身中段（可站 555～610）
 CARRY_REAR = 8.0               # 後面那人站在右把手外側（擔架不從他身上穿過；提著可站 −27～+18、放到地上 +5～+17）
-CARRY_HAND = 5.0               # 提著擔架時把手在搬運工原點的這一側（背手／前手都量過）
+CARRY_HAND = 9.0               # 提著擔架時把手在搬運工原點的這一側（背手／前手都量過）
 FRONT_LOW_GRIP = -27.0         # 跪著握低把手：前搬運工在把手左邊 27（頭不會湊到鷺的臉上；可站 400～430）、後搬運工在右邊 11
 REAR_LOW_GRIP = 11.0           # 可站 560～573，取中間
 FRONT_PUSH = -1.0              # 推高把手：前搬運工在把手左邊 1；後搬運工背手拉，在把手右邊 8.5
@@ -487,7 +487,7 @@ def medic_opening(*, keep):
 
 def _open_gate(who, kind, walk=.6, hand='front'):
     """拉開鐵柵門：手握門板、滑到左邊靠著牆柱。"""
-    return (move(who, [PANEL_POS[0] + PANEL_GRIP[0] * DOOR_SCALE + 6, FLOOR], walk), dict(do='face', id=who, dir=-1),
+    return (move(who, [PANEL_POS[0] + PANEL_GRIP[0] * DOOR_SCALE + 10, FLOOR], walk), dict(do='face', id=who, dir=-1),
             reach(who, kind, hand=hand, prop=PANEL, to=PANEL_GRIP, time=.35),
             sfx('gate', -10),
             prop_to(PANEL, PANEL_OPEN, time=.8),
@@ -692,7 +692,7 @@ def fall_clear():
         pose('rin', 'idle'), wait(.4),
         # 走到鐵柵門，拉開，把鍊子勾到牆柱的掛鉤；門外的冷光和雨聲進來
         camera(470, 262, 1.4, time=2.0),
-        move('rin', [PANEL_POS[0] + PANEL_GRIP[0] * DOOR_SCALE + 6, FLOOR], 2.0),
+        move('rin', [PANEL_POS[0] + PANEL_GRIP[0] * DOOR_SCALE + 20, FLOOR], 2.0),
         dict(do='face', id='rin', dir=-1),
         reach('rin', 'rin', prop=PANEL, to=PANEL_GRIP, time=.35),
         sfx('gate', -8), prop_to(PANEL, PANEL_OPEN, time=.9),

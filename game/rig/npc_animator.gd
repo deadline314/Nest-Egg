@@ -172,6 +172,9 @@ var _fist := [0.0, 0.0]  ## 兩隻手握起來了多少（0～1）
 var _elbow_limit := 0.0  ## 上臂和前臂最小的夾角（弧度）
 var _rest_arm: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]  ## 手放在腿上時，三段手臂比姿勢資料多轉了多少
 var _arm_busy := PackedFloat32Array([0.0, 0.0])
+var _far_slide := 0.0  ## 姿勢資料的手臂這一格讓遠側肩膀往前多少（骨架像素）
+var _slide_from := 0.0  ## 起步、停步那一刻的 _far_slide，和手臂的角度一起接過去
+var _slide_shown := 0.0
 var _leg_feet: Dictionary = {}  ## 沒寫 feet 的姿勢，由腿的角度換算出來的落腳點
 var _knee_radius := KNEE_RADIUS
 var _toe_lift := 0.0  # 單膝跪時後腳用腳尖撐地，腳踝要多抬高多少（大腿長）；腳越長越高
@@ -188,6 +191,15 @@ const PALM_STEPS := 16  ## 手掌轉了手腕就跟著移，來回算幾次才�
 const SHOULDER_BACK := 1.0  ## 上臂往後伸的極限（弧度，約 57°）；手要放的地方會讓它超過時，上身往後讓到剛好不超過
 const SHOULDER_OVER := 2.3  ## 從這個角度起算手臂是舉過頭繞下來，不是往後折
 const KNEE_RADIUS := 0.13  ## 膝蓋中心離地多高（大腿長的比例）；褲子厚、膝蓋細的角色在 npc.body.kneel.knee_radius 蓋過
+## 遠側的手在身前時，手肘至少在原本肩膀前面多少（腰到頸根的比例）；再大，瘦的人遠側肩膀會從胸口前面突出來（NE-695）
+const FAR_ELBOW_AHEAD := 0.12
+const FAR_SHOULDER_LEAST := 0.16  ## 肩膀至少往前這麼多：近側手擺到前面時，遠側的肩頭才不會從背後露出來
+const FAR_SHOULDER_MOST := 0.5
+const HAND_IN_FRONT := 0.25   ## 手腕超過肩膀這麼多就完全照規則，之前漸漸加上去
+const ARM_OUT := Vector2(0.97, 1.0)  ## 伸手拿東西伸到全長的幾成開始不送、完全不送：搆不搆得到照原本的肩膀算
+const PALM_NEAR := 3.8  ## 拿著的點離手腕超過這麼遠（托碗），肩膀就要留在手腕後面；送到手腕正上方時手掌的角度有兩個答案，手會跳
+const PALM_ROOM := 2.5  ## 每多遠一點，肩膀多留幾倍
+const SHOULDER_FOLD := 0.75   ## 肩膀往前送時，手肘最多折到這個角度（弧度，PI＝打直）
 const STAND_REACH := 0.997
 const SETTLED_SAG_BLEND := 0.008
 const BALANCE_EVERY := 3  ## 全身重心幾格算一次；骨盆本來就慢慢移過去，不必每格算
@@ -1217,12 +1229,80 @@ static func breath_curve(phase: float) -> float:
 
 ## 手臂由姿勢直接決定（NPC 不握武器），只有人形動畫器處理的狀態才用 IK。
 func _solve_arms(input: RigInput, aim_angle: float) -> void:
+	_place_far_shoulder(0.0)
 	_pose_arms(input, aim_angle)
 	if _body != null:
+		_tuck_far_arm()
 		_ease_arms(input)
 		if not _use_npc:
 			_ease_gait_change()
 		_step_ride()
+
+
+## 遠側的手照姿勢資料放在身前時（端著東西、翻資料），手不動，肩膀往前送、手肘跟著收到身體後面（NE-695）。
+func _tuck_far_arm() -> void:
+	_far_slide = 0.0
+	var chain: Array = ARM_CHAINS[1]
+	if not _use_npc or limb_of(chain[0]) == null:
+		return
+	var wrist: Vector2 = _global_pos[chain[2]]
+	var hand: float = _global_angle[chain[2]]
+	_far_slide = _far_shoulder_slide(wrist)
+	if _far_slide > 0.0:
+		_place_far_shoulder(_far_slide)
+		_reach_arm(chain[0], wrist, hand)
+		for bone_name: StringName in chain:
+			_rig.bone(bone_name).rotation = wrapf(_rig.bone(bone_name).rotation, -PI, PI)
+		_forward_chain(chain)
+
+
+func _slide_far_shoulder(target: Vector2, offset: Vector2, asked: float, weight: float) -> void:
+	_place_far_shoulder(0.0)  # 手腕要從肩膀原本的位置算；用送過的肩膀算，下一次的答案又不一樣，手會來回跳
+	var wrist := target - offset.rotated(_palm_angle(ARM_CHAINS[1], target, offset, asked))
+	_place_far_shoulder(lerpf(_far_slide, _far_shoulder_slide(wrist, (offset.length() - PALM_NEAR) * PALM_ROOM) * _arm_bent(wrist), smoothstep(0.0, 1.0, weight)))
+
+
+## 手腕要在 wrist 時，遠側的肩膀往前多少，手肘才不會從背後露出來。
+func _far_shoulder_slide(wrist: Vector2, room := -INF) -> float:
+	var chain: Array = ARM_CHAINS[1]
+	var shoulder: Vector2 = _global_pos[chain[0]]
+	var trunk: Vector2 = (_global_pos[&"neck"] as Vector2) - (_global_pos[&"chest"] as Vector2)
+	var ahead := trunk.normalized().rotated(PI * 0.5)
+	var length := maxf(1.0, trunk.length())
+	var weight := smoothstep(0.0, HAND_IN_FRONT, (wrist - shoulder).dot(ahead) / length)
+	weight *= smoothstep(0.2, 0.5, (shoulder - wrist).dot(trunk) / (length * length))  # 手舉到肩膀高（托碗、摸臉）手肘本來就在前面
+	var upper := _rig.rest(chain[1]).length()
+	var lower := _rig.rest(chain[2]).length()
+	if weight <= 0.0 or not _hangs_from(chain[0], &"chest"):
+		return 0.0
+	var near := FAR_SHOULDER_LEAST * length
+	var far := FAR_SHOULDER_MOST * length
+	for i in 6:
+		var slide := (near + far) * 0.5
+		if ArmLimits.elbow_ahead(shoulder, ahead, slide, wrist, upper, lower) < FAR_ELBOW_AHEAD * length:
+			near = slide
+		else:
+			far = slide
+	var most := minf(ArmLimits.slide_room(shoulder, ahead, wrist, upper, lower, SHOULDER_FOLD), maxf(0.0, (wrist - shoulder).dot(ahead) - room))
+	return minf(far, most) * weight
+
+
+## 遠側的手在 wrist 時手臂還彎著多少：快伸到底（ARM_OUT）時從 1 降到 0。
+func _arm_bent(wrist: Vector2) -> float:
+	var chain: Array = ARM_CHAINS[1]
+	var shoulder: Vector2 = _global_pos[chain[0]]
+	return 1.0 - smoothstep(ARM_OUT.x, ARM_OUT.y, shoulder.distance_to(wrist) / (_rig.rest(chain[1]).length() + _rig.rest(chain[2]).length()))
+
+
+func _place_far_shoulder(slide: float) -> void:
+	var chain: Array = ARM_CHAINS[1]
+	var bone := _rig.bone(chain[0])
+	if _body == null or bone == null or not _global_pos.has(&"neck"):
+		return
+	var trunk: Vector2 = (_global_pos[&"neck"] as Vector2) - (_global_pos[&"chest"] as Vector2)
+	var parent_angle: float = _global_angle.get(_rig.parent_of(chain[0]), 0.0)
+	bone.position = _rig.rest(chain[0]) + trunk.normalized().rotated(PI * 0.5 - parent_angle) * slide
+	_forward_chain(chain)
 
 
 ## 上身隨步伐起伏的量：現在的位置減掉慢慢跟上的平均位置。
@@ -1256,6 +1336,7 @@ func _ease_arms(input: RigInput) -> void:
 	if _use_npc != _arms_npc:
 		_arms_npc = _use_npc
 		_arms_mix = 1.0
+		_slide_from = _slide_shown
 		for i in 6:
 			_arms_from[i] = _arms_shown[i]  # 只走一兩步就停時上一次還沒接完，也從畫面上的角度接
 	_arms_mix = 0.0 if not _rig.weapon_def().is_empty() or input.melee_grip or input.dead else move_toward(_arms_mix, 0.0, _delta / ARM_EASE_TIME)
@@ -1266,8 +1347,10 @@ func _ease_arms(input: RigInput) -> void:
 			bone.rotation = lerp_angle(bone.rotation, _arms_from[i], w)
 		_arms_shown[i] = bone.rotation
 	if w > 0.0:
-		for chain: Array in ARM_CHAINS:
-			_forward_chain(chain)
+		_far_slide = lerpf(_far_slide, _slide_from, w)
+		_place_far_shoulder(_far_slide)
+		_forward_chain(ARM_CHAINS[0])
+	_slide_shown = _far_slide
 
 
 func _pose_arms(input: RigInput, aim_angle: float) -> void:
@@ -1332,7 +1415,9 @@ func _lean_for_elbow(shoulder_bone: StringName, wrist: Vector2, limit: float) ->
 	if _body == null or not _hangs_from(shoulder_bone, &"chest"):
 		return 0.0
 	var pivot: Vector2 = _global_pos[&"chest"]
-	var to_shoulder := (_global_pos[shoulder_bone] as Vector2) - pivot
+	# 肩膀往前送的那一段不算：上身讓多少照原本的肩膀，才不會把另一隻手帶離它拿著的東西
+	var slide := (_rig.bone(shoulder_bone).position - _rig.rest(shoulder_bone)).rotated(float(_global_angle.get(_rig.parent_of(shoulder_bone), 0.0)))
+	var to_shoulder := (_global_pos[shoulder_bone] as Vector2) - slide - pivot
 	var away := _lean_for_shoulder(shoulder_bone, to_shoulder, wrist - pivot, minf(limit, LEAN_AWAY))
 	return away if away != 0.0 else _lean_for_room(shoulder_bone, to_shoulder, wrist - pivot, minf(limit, LEAN_AWAY))
 

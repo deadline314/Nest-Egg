@@ -18,6 +18,19 @@ static func elbow_of(shoulder: Vector2, wrist: Vector2, upper: float, lower: flo
 	return shoulder + Vector2.from_angle(to.angle() + bend) * upper
 
 
+## 肩膀往 ahead 送 slide 之後，手肘在原本肩膀前面多遠（NE-695）。
+static func elbow_ahead(shoulder: Vector2, ahead: Vector2, slide: float, wrist: Vector2, upper: float, lower: float) -> float:
+	return (elbow_of(shoulder + ahead * slide, wrist, upper, lower) - shoulder).dot(ahead)
+
+
+## 肩膀最多往 ahead 送多遠，手肘還不會折得比 fold（弧度）更緊；手在臉旁邊時肩膀不能再靠過去。
+static func slide_room(shoulder: Vector2, ahead: Vector2, wrist: Vector2, upper: float, lower: float, fold: float) -> float:
+	var to := wrist - shoulder
+	var along := to.dot(ahead)
+	var closest := upper * upper + lower * lower - 2.0 * upper * lower * cos(fold)
+	return maxf(0.0, along - sqrt(maxf(0.0, closest - (to - ahead * along).length_squared())))
+
+
 ## 手肘高過下巴多少（沿身體的上方向，躺著也對；負的是在下巴以下）。
 static func elbow_over(elbow: Vector2, head: Vector2, up: Vector2) -> float:
 	return (elbow - head).dot(up)

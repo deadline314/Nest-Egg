@@ -116,7 +116,7 @@ def _roof_reach(actor: str, point: list[float], *, prop: str | None = None) -> d
 def show_check_card() -> list[dict]:
     return [
         dict(do="move", id="egret", to=[349, FLOOR], time=0.48, pose="walk", then="idle", wait=False),
-        dict(do="move", id="rin", to=[302, FLOOR], time=0.48, pose="walk", then="idle", wait=True),
+        dict(do="move", id="rin", to=[299, FLOOR], time=0.48, pose="walk", then="idle", wait=True),
         _roof_reach("egret", EGRET_EDGE, prop=CARD),
         dict(do="prop_visible", id=CARD, visible=True),
         dict(do="prop_hold", id=CARD, actor="egret", hand="front", point=EGRET_EDGE, follow_rotation=False),

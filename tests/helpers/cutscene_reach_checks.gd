@@ -48,7 +48,7 @@ static func run(s: TestSuite) -> void:
 					var skeleton := shoulder.get_parent()
 					while not skeleton is Skeleton2D:
 						skeleton = skeleton.get_parent()
-					var local_shoulder := (skeleton as Node2D).to_local(shoulder.global_position)
+					var local_shoulder := (skeleton as Node2D).to_local((shoulder.get_parent() as Node2D).to_global(rig.rest(chain[0])))  # 坐著時遠側肩膀已經往前送；目標從肩膀原本的位置量
 					var local_target := local_shoulder + Vector2(0.65, 0.35) * (rig.rest(chain[1]).length() + rig.rest(chain[2]).length())
 					var target := (skeleton as Node2D).to_global(local_target)
 					var label := "%s facing %d %s %s" % [kind, facing, pose, hand]
