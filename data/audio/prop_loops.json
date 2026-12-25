@@ -4,6 +4,11 @@
  "max_voices": 3,
  "slew": 2.5,
  "kinds": {
+  "fridge": {
+   "sound": "amb_kitchen_night",
+   "volume_db": 0.0,
+   "range": 600.0
+  },
   "gutter": {
    "sound": "prop_loop_gutter",
    "volume_db": -19.0
@@ -140,6 +145,7 @@
  },
  "props": {
   "neon_sign": "neon",
+  "old_fridge": "fridge",
   "rain_collecting_barrel": "none"
  },
  "enemies": {

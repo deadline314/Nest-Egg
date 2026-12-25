@@ -1607,6 +1607,11 @@
      "pose_support": "左邊那張餐椅的椅面，背靠椅背；雙腳落在廚房地板。"
     },
     {
+     "do": "sfx",
+     "id": "dinner_chair",
+     "volume": 0
+    },
+    {
      "do": "wait",
      "time": 0.3
     },
@@ -1708,6 +1713,11 @@
       19.08,
       -1.84
      ]
+    },
+    {
+     "do": "sfx",
+     "id": "dinner_chopsticks",
+     "volume": 0
     },
     {
      "do": "prop_visible",
@@ -2090,6 +2100,11 @@
      "time": 0.4,
      "angle": -0.3,
      "wait": true
+    },
+    {
+     "do": "sfx",
+     "id": "dinner_bowl_down",
+     "volume": 0
     },
     {
      "do": "prop_release",

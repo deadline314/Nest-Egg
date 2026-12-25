@@ -2247,6 +2247,11 @@
      "pose_support": "右邊那張餐椅的椅面，背靠椅背；雙腳落在廚房地板。"
     },
     {
+     "do": "sfx",
+     "id": "dinner_chair",
+     "volume": 0
+    },
+    {
      "do": "reach",
      "id": "k",
      "hand": "front",
@@ -2492,6 +2497,11 @@
      "text": "我都已經切那麼小塊了。",
      "ja": "あんなに細かく切ったのに。",
      "en": "I cut them up so small, too."
+    },
+    {
+     "do": "sfx",
+     "id": "dinner_chopsticks",
+     "volume": 0
     },
     {
      "do": "prop_visible",
@@ -2761,6 +2771,11 @@
      "time": 0.4,
      "angle": -0.3,
      "wait": true
+    },
+    {
+     "do": "sfx",
+     "id": "dinner_bowl_down",
+     "volume": 0
     },
     {
      "do": "prop_release",
@@ -3654,6 +3669,11 @@
      ]
     },
     {
+     "do": "sfx",
+     "id": "dinner_chopsticks",
+     "volume": 0
+    },
+    {
      "do": "prop_visible",
      "id": "rin_bite",
      "visible": true
@@ -3914,6 +3934,11 @@
      "time": 0.4,
      "angle": -0.3,
      "wait": true
+    },
+    {
+     "do": "sfx",
+     "id": "dinner_bowl_down",
+     "volume": 0
     },
     {
      "do": "prop_release",

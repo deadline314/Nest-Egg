@@ -127,6 +127,11 @@ def _release(who, hand="front", time=.35, wait=True):
     return dict(do="reach", id=who, hand=hand, release=True, time=time, wait=wait)
 
 
+def _sound(ident):
+    """NE-576 給的聲音，音量已經調好。"""
+    return dict(do="sfx", id=ident, volume=0)
+
+
 def _pause(time):
     return dict(do="wait", time=time)
 
@@ -156,9 +161,9 @@ def lift_bowl(time=.4):
     ]
 
 
-def bite(left, time=.28):
-    """從碗裡撥一口飯到嘴裡；left 是吃完這口剩多少。"""
-    return [_show("rin_bite"), _state("rin_bowl", left), _turn("meal_chopsticks", EAT, time),
+def bite(left, time=.28, clink=False):
+    """從碗裡撥一口飯到嘴裡；left 是吃完這口剩多少；clink：筷子碰到碗，兩三口才響一次。"""
+    return [*([_sound("dinner_chopsticks")] if clink else []), _show("rin_bite"), _state("rin_bowl", left), _turn("meal_chopsticks", EAT, time),
             _at_lips(_under(BOWL_LIPS), hand="back", time=time, angle=PALM_UP, wait=False), _at_lips(EAT_HAND, time=time, angle=-1.0),
             _pause(.12), _show("rin_bite", False), _pause(.1), _turn("meal_chopsticks", DIP, time),
             _at_lips(_under(BOWL_AT), hand="back", time=time, angle=PALM_UP, wait=False), _at_lips(DIP_HAND, time=time, angle=-1.0)]
@@ -170,7 +175,7 @@ def put_down_bowl(time=.4):
     mouth = _mouth(RIN_BOWL)
     return [_turn("meal_chopsticks", pi - .12, time), _reach("rin", foot, hand="back", time=time, angle=PALM_UP, wait=False),
             _reach("rin", _grip_at((mouth[0] - 3, mouth[1] - 1), pi - .12), time=time, angle=-.3),
-            dict(do="prop_release", id="rin_bowl"), dict(do="prop_release", id="meal_chopsticks")]
+            _sound("dinner_bowl_down"), dict(do="prop_release", id="rin_bowl"), dict(do="prop_release", id="meal_chopsticks")]
 
 
 # ---------------------------------------------------------------- 老K：筷子夾在手指裡，從盤子夾菜到碗裡
@@ -260,8 +265,8 @@ def dinner(lines, say, wait, fade):
     back = [*cast(0, half), *k_holds_sticks(0), *_hold_book(0)]
     hover = (DISH[0] + 6, DISH[1] - 7)
     return [
-        *cast(.6, view=LAMP_SHOT), *k_holds_sticks(0), dict(do="camera", pos=[SHOT[0], SHOT[1]], zoom=SHOT[2], time=2.4, wait=True), eat,
-        *lift_bowl(), carrot, *k_takes("less"), cut, *bite("half"), see, *bite("half"),
+        *cast(.6, view=LAMP_SHOT), _sound("dinner_chair"), *k_holds_sticks(0), dict(do="camera", pos=[SHOT[0], SHOT[1]], zoom=SHOT[2], time=2.4, wait=True), eat,
+        *lift_bowl(), carrot, *k_takes("less"), cut, *bite("half", clink=True), see, *bite("half"),
         *put_down_bowl(), *_hold_book(.35), *write(), *k_eats("half"),
         say("old_k", "妳又在算晴岸那間房子的錢喔。那麼遠，電梯就要換兩次。"),
         *write(((74, 38), (92, 37))),
@@ -273,11 +278,11 @@ def dinner(lines, say, wait, fade):
         wait(1.1),   # 他的手停住：全作第一個伏筆，不加特寫與音效
         *k_takes("little", .4),
         say("old_k", "保單不會停啦。"),
-        *lift_bowl(), *bite("low"), *bite("empty"), *put_down_bowl(), wait(.4),
+        *lift_bowl(), *bite("low", clink=True), *bite("empty"), *put_down_bowl(), wait(.4),
         fade(1.0, .6),
     ]
 
 
 def later_meal(stage):
     """之後回來吃飯：桌上是留給她的那一份，她自己坐下來吃完，不說話。"""
-    return [*cast(.5, stage=stage.ident, people=("rin",)), _pause(.3), *lift_bowl(), *bite("half"), *bite("low"), _state("dining_table", "less"), *bite("empty"), *put_down_bowl(), _pause(.3), dict(do="fade", to=1.0, time=.5)]
+    return [*cast(.5, stage=stage.ident, people=("rin",)), _sound("dinner_chair"), _pause(.3), *lift_bowl(), *bite("half", clink=True), *bite("low"), _state("dining_table", "less"), *bite("empty"), *put_down_bowl(), _pause(.3), dict(do="fade", to=1.0, time=.5)]
