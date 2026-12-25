@@ -12,6 +12,8 @@ var explored: Dictionary = {}
 var activated: Dictionary = {}
 ## 沿電話線離開以前，最後一次撥號拿補給的那座亭子 (NE-646)；空字串＝沒有。走回去再撥不會再補一次血。
 var supplied := ""
+## 在世界地圖上已經看過亮燈的關卡（NE-673）。
+var lights_seen: Dictionary = {}
 var revision := 0
 ## 地形只依各區探索變化失效；釘選與復原點不會改變地形。
 var _exploration_revisions: Dictionary = {}
@@ -146,6 +148,8 @@ func snapshot() -> Dictionary:
 	var result := {"version": VERSION, "pinned_id": pinned_id, "explored": explored.duplicate(true), "activated": activated.duplicate(true)}
 	if not supplied.is_empty():
 		result["supplied"] = supplied
+	if not lights_seen.is_empty():
+		result["lights_seen"] = lights_seen.duplicate()
 	var versions: Dictionary = {}
 	for path: String in _visited_paths():
 		if not _layout_revisions.has(path):
@@ -178,6 +182,7 @@ func restore_checkpoint(checkpoint: Dictionary) -> void:
 	explored = checkpoint["explored"]
 	activated = checkpoint["activated"]
 	supplied = str(checkpoint.get("supplied", ""))
+	lights_seen = checkpoint.get("lights_seen", {})
 	# The in-memory entry already recorded the revisions of this layout.
 	var versions: Dictionary = checkpoint.get("layout_revisions", {})
 	for path: String in _visited_paths():
@@ -197,6 +202,7 @@ func restore(raw: Variant, catalog: QuestCatalog, maps: QuestMapIndex, notify :=
 	_invalidate_exploration()
 	pinned_id = ""
 	supplied = ""
+	lights_seen = {}
 	explored.clear()
 	activated.clear()
 	issues.clear()
@@ -212,6 +218,13 @@ func restore(raw: Variant, catalog: QuestCatalog, maps: QuestMapIndex, notify :=
 			supplied = raw.get("supplied", "")
 		else:
 			issues.append("navigation.supplied: 必須是文字，當成沒有拿過補給。")
+		var lights: Variant = raw.get("lights_seen", {})
+		if lights is Dictionary:
+			for path: Variant in lights:
+				if path is String and maps.areas.has(path):
+					lights_seen[path] = true
+		else:
+			issues.append("navigation.lights_seen: 必須是物件，當成還沒看過亮燈。")
 		var versions: Variant = raw.get("layout_revisions", {})
 		var valid_versions := versions is Dictionary
 		if not valid_versions:

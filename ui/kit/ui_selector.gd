@@ -5,6 +5,8 @@ extends Control
 ##   UiSelector.attach(page, 1)：page 裡取得焦點的按鈕；1 是底色排在第幾個子節點（內容要在它後面）。
 
 const MARGIN := 12.0
+## 有這個 meta 的按鈕後面是圖（世界地圖上的地方），整塊蓋上去會看不見：只畫下緣的亮線。
+const UNDERLINE_ONLY := &"underline_only"
 const BAR := preload("res://ui/kit/ui_bar.gdshader")
 
 ## 不看焦點時由呼叫端回傳目前選到的控制項（背包的清單列）。
@@ -136,7 +138,7 @@ func _take(target: Control) -> void:
 
 
 static func _is_control(target: Control) -> bool:
-	return target is Slider or target is CheckBox or target is CheckButton
+	return target is Slider or target is CheckBox or target is CheckButton or target.has_meta(UNDERLINE_ONLY)
 
 
 ## 滑桿連同左邊的名稱算一整列。

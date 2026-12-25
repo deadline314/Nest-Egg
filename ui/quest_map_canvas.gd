@@ -3,7 +3,7 @@ extends Control
 ## 靜態地圖貼圖按探索版本快取；標記是可聚焦按鈕，手把也能閱讀說明。
 ## 區域地圖：只畫已探索地形的邊（亮）與實心（暗），空中不填色；寬而矮的區域依高度放大並以主角（或目標）為中心，
 ## 底部附整區縮圖與目前視窗框；畫面外的出口與目標貼邊標出名稱。
-## 世界地圖：依出入口在區域裡的方向（左右上下）排出相對位置，連線走直角。
+## 世界地圖：有城市側面圖的章節（CityMap）照圖擺，去過的地方亮燈；其他章節依出入口在區域裡的方向（左右上下）排出相對位置，連線走直角。
 
 signal marker_selected(text: String)
 signal area_selected(path: String)
@@ -83,6 +83,15 @@ var _view := Rect2()
 ## 自動縮放時的中心（走過範圍的中央）；INF 表示照主角或目標置中。
 var _auto_center := Vector2.INF
 var _overview := Rect2()
+## 這一章的城市側面圖（沒有就是 null）、圖畫在哪裡、亮燈的地方，以及世界地圖上找得到哪些東西（圖例用）。
+var _city: CityMap
+var _city_rect := Rect2()
+var _city_lit: Array[int] = []
+var _city_view: QuestMapCityView
+## 名字可以比那棟寬多少（圖上的像素）、最多留幾像素高給折行。
+const SIGN_MARGIN := 4.0
+const SIGN_HEIGHT := 60.0
+var world_kinds: Dictionary[String, bool] = {}
 var _lines: Array[PackedVector2Array] = []
 var _line_colors: PackedColorArray = []
 var _markers: Array[Button] = []
@@ -131,6 +140,10 @@ func refresh() -> void:
 	_line_colors.clear()
 	_texture = null
 	_overview = Rect2()
+	_city = null
+	world_kinds.clear()
+	if _city_view != null:
+		_city_view.visible = world_mode
 	_map_cells = Vector2.ZERO
 	_cell_pixels = 0.0
 	if world_mode:
@@ -419,6 +432,201 @@ func _edge_label(point: Vector2, text: String, color: Color) -> void:
 # ---------------------------------------------------------------------------
 
 func _world_map() -> void:
+	_city = city_map()
+	if _city != null:
+		_city_map()
+	else:
+		_block_map()
+	world_kinds["player"] = maps.areas.has(player_path)
+	world_kinds["goal"] = maps.areas.has(goal.get("level", ""))
+	for key: String in state.activated:
+		if maps.areas.has(key.get_slice("@", 0)):
+			world_kinds["booth"] = true
+	for color in _line_colors:
+		world_kinds["open" if color == WORLD_OPEN else "blocked" if color == WORLD_BLOCKED else "unknown"] = true
+
+
+## 這一章的城市側面圖；有關卡沒擺上去時記錄錯誤，退回方塊排法。
+func city_map() -> CityMap:
+	if maps == null or maps.areas.is_empty():
+		return null
+	var city := CityMap.for_chapter((maps.areas.values()[0]["data"] as LevelData).chapter)
+	if city == null:
+		return null
+	var missing := city.missing(maps.areas.keys())
+	if missing.is_empty():
+		return city
+	push_error("[QuestMapCanvas] %s 沒有擺這些關卡：%s" % [CityMap.PATH, missing])
+	return null
+
+
+## 和這一關畫在同一個地方的關卡（沒有側面圖時只有它自己）。
+func same_place(level_path: String) -> PackedStringArray:
+	var index := _city.place_of(level_path) if _city != null else -1
+	return _city.places[index]["levels"] if index >= 0 else PackedStringArray([level_path])
+
+
+## 從這裡過不去的路要先做什麼（只說看過的門）。
+func blocked_reasons(level_path: String) -> PackedStringArray:
+	var here := same_place(level_path)
+	var reasons := PackedStringArray()
+	for origin in here:
+		if not maps.areas.has(origin):
+			continue
+		for edge in maps.edges(origin):
+			var portal := edge["resource"] as PortalData
+			if portal.target_level in here or not maps.areas.has(portal.target_level) or not state.knows(origin, edge["cell"]) or QuestMapIndex.portal_is_open(portal, flags):
+				continue
+			var reason := portal.locked_text_for(language)
+			if not reason in reasons:
+				reasons.append(reason)
+	return reasons
+
+
+## 城市側面圖：去過的地方亮燈、有招牌；看過門的只有招牌；其他只有暗輪廓，不寫字也不能選。
+func _city_map() -> void:
+	var factor := minf(size.x / _city.size.x, size.y / _city.size.y)
+	_city_rect = Rect2((size - _city.size * factor) * 0.5, _city.size * factor)
+	_city_lit.clear()
+	var centers: Dictionary = {}
+	for level_path: String in maps.areas:
+		centers[level_path] = Vector2.ZERO
+	var states := _world_connection_states(centers)
+	var named := named_neighbors(states, state.explored, player_path)
+	for link in _city.links:
+		var color := _city_link_color(link, states)
+		if color == WORLD_UNKNOWN:
+			continue
+		var line := PackedVector2Array()
+		for point: Vector2 in link["line"]:
+			line.append(_city_rect.position + point * factor)
+		_lines.append(line)
+		_line_colors.append(color)
+	for index in _city.places.size():
+		_city_place(index, factor, named)
+	if _city_view == null:
+		_city_view = QuestMapCityView.new()
+		add_child(_city_view)
+	_city_view.show_city(_city, _city_rect, _city_lit.duplicate(), _first_lights())
+
+
+## 這次才第一次在地圖上亮起來的地方；看過就記住，存檔讀回來不會再演一次。
+func _first_lights() -> Array[int]:
+	var fresh: Array[int] = []
+	for index in _city_lit:
+		var levels := Array(_city.places[index]["levels"])
+		if not levels.any(func(level_path: String) -> bool: return state.lights_seen.has(level_path)):
+			fresh.append(index)
+		for level_path: String in levels:
+			if maps.areas.has(level_path) and (state.explored.has(level_path) or level_path == player_path):
+				state.lights_seen[level_path] = true
+	return fresh
+
+
+## 兩個地方之間有好幾個出入口時，有一個過得去就算過得去。
+func _city_link_color(link: Dictionary, states: Dictionary) -> Color:
+	var result := WORLD_UNKNOWN
+	for pair: Array in states:
+		var ends := [_city.place_of(pair[0]), _city.place_of(pair[1])]
+		if not link["a"] in ends or not link["b"] in ends or states[pair] == WORLD_UNKNOWN:
+			continue
+		if states[pair] == WORLD_OPEN:
+			return WORLD_OPEN
+		result = WORLD_BLOCKED
+	return result
+
+
+func _city_place(index: int, factor: float, named: Dictionary) -> void:
+	var place := _city.places[index]
+	var levels: PackedStringArray = place["levels"]
+	var goal_level := str(goal.get("level", ""))
+	var current := player_path in levels
+	var target := goal_level in levels
+	# 按下去開哪一關的地圖：所在的、目標（去過才算）、最後去過的，都沒有就用名字那一關。
+	var opens: String = place["named_by"]
+	var known := false
+	var shown := current or target
+	var activated := false
+	for level_path in levels:
+		if state.explored.has(level_path):
+			known = true
+			opens = level_path
+		shown = shown or named.has(level_path)
+		for key: String in state.activated:
+			activated = activated or key.begins_with(level_path + "@")
+	if state.explored.has(goal_level) and target:
+		opens = goal_level
+	if current:
+		opens = player_path
+	if known or current:
+		_city_lit.append(index)
+	elif not shown:
+		return
+	var data: LevelData = maps.areas.get(place["named_by"], maps.areas.get(opens, {})).get("data")
+	var area_name := data.display_name_for(language) if data != null else ""
+	var tooltip := _text(["開啟%s的地圖。", "%sの地図を開きます。", "Open the map of %s."]) % area_name
+	if activated:
+		tooltip += _text([" 這裡有拿過話筒的電話亭。", " 受話器を取ったことのある電話ボックスがあります。", " There's a phone booth here you've already used."])
+	var rect := Rect2(_city_rect.position + place["rect"].position * factor, place["rect"].size * factor)
+	var button := _button("area:" + opens, area_name, tooltip, rect.get_center(), rect.size, UiStyle.color(&"accent"))
+	_city_place_style(button)
+	var tone := &"accent" if current or target else &"ink" if known or current else &"muted"
+	var sign_text := _city_label(button, UiKit.caption(area_name), tone, 4)
+	sign_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	sign_text.add_theme_constant_override(&"line_spacing", -3)
+	# 名字寫在空的牆上：底線固定，放不下就往上折行，不往下壓到窗戶。
+	sign_text.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	sign_text.offset_left = -SIGN_MARGIN * factor
+	sign_text.offset_right = SIGN_MARGIN * factor
+	sign_text.offset_bottom = (place["sign"] - place["rect"].end.y) * factor
+	sign_text.offset_top = (place["sign"] - place["rect"].position.y) * factor - SIGN_HEIGHT
+	var marks := ("▲" if current else "") + ("◎" if target else "") + ("◆" if activated else "")
+	if not marks.is_empty():
+		var mark := _city_label(button, UiKit.heading(marks), &"accent", 5)
+		mark.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+		mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT  # 靠邊，不蓋住窗戶和門
+		mark.offset_left = 3.0
+	button.focus_entered.connect(_city_view_choose.bind(index))
+	button.focus_exited.connect(_city_view_choose.bind(-1))
+	button.focus_entered.connect(area_focused.emit.bind(opens))
+	button.mouse_entered.connect(area_focused.emit.bind(opens))
+	button.pressed.connect(area_selected.emit.bind(opens))
+
+
+func _city_view_choose(index: int) -> void:
+	if _city_view != null:
+		_city_view.choose(index)
+
+
+## 疊在地方上的字：描深色邊，圖再花也讀得到。
+func _city_label(button: Button, label: Label, tone: StringName, outline: int) -> Label:
+	label.add_theme_color_override(&"font_color", UiStyle.color(tone))
+	label.add_theme_constant_override(&"outline_size", outline)
+	label.add_theme_color_override(&"font_outline_color", UiStyle.color(&"panel").darkened(0.5))
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	button.add_child(label)
+	label.size = button.size
+	label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	return label
+
+
+## 按鈕本身透明，名字由招牌那個標籤畫；選到時底下一條線，那棟的圖自己變亮。
+func _city_place_style(button: Button) -> void:
+	button.clip_text = true
+	button.set_meta(UiSelector.UNDERLINE_ONLY, true)
+	for state_name in [&"font_color", &"font_hover_color", &"font_focus_color", &"font_pressed_color", &"font_hover_pressed_color", &"font_disabled_color"]:
+		button.add_theme_color_override(state_name, Color.TRANSPARENT)
+	button.add_theme_constant_override(&"outline_size", 0)
+	for state_name in [&"normal", &"disabled", &"hover", &"pressed", &"hover_pressed"]:
+		button.add_theme_stylebox_override(state_name, UiStyle.empty_box())
+	var chosen := UiStyle.block(Color.TRANSPARENT, Vector4.ZERO)
+	chosen.set_border_width(SIDE_BOTTOM, 2)
+	chosen.border_color = UiStyle.color(&"accent")
+	button.add_theme_stylebox_override(&"focus", chosen)
+
+
+func _block_map() -> void:
 	var grid := _world_grid()
 	if grid.is_empty():
 		return
@@ -804,6 +1012,9 @@ func _fit_marker(button: Button, center: Vector2, dimensions: Vector2) -> void:
 
 
 func _draw() -> void:
+	if _city != null:
+		for line in _lines:
+			draw_polyline(line, Color(UiStyle.color(&"panel").darkened(0.5), 0.9), 5.0)  # 墊底，線壓在圖上才看得清楚
 	for i in _lines.size():
 		var color := _line_colors[i]
 		# 可通行＝實線、受阻＝紅色長虛線加 ×、未確認＝淡的點線；不靠顏色也分得出來。

@@ -38,6 +38,7 @@ static var WORLD_LEGEND := [
 	["open", "━", QuestMapCanvas.WORLD_OPEN, ["過得去", "通れる", "Open"]],
 	["blocked", "┉", QuestMapCanvas.WORLD_BLOCKED, ["過不去", "通れない", "Closed"]],
 	["unknown", "…", QuestMapCanvas.WORLD_UNKNOWN, ["還不知道", "まだわからない", "Not known yet"]],
+	["booth", "◆", QuestMapCanvas.COLORS["goal"], ["電話亭", "電話ボックス", "Phone booth"]],
 ]
 const SOURCE_MAP_COPY := {
 	"zh": {"center": "回到來源", "marker": "文件來源", "hint": "你在這裡拿到這份文件。", "zoom": "放大那附近的地圖。"},
@@ -68,6 +69,8 @@ var _history: Array[Dictionary] = []
 var _body: Control
 var _footer: HBoxContainer
 var _status: Label
+## 世界地圖的圖例：只留這張圖上找得到的。
+var _world_legend_rows: Dictionary[String, Button] = {}
 var _canvas: QuestMapCanvas
 var _pan_button: Button
 var _list: VBoxContainer
@@ -682,6 +685,7 @@ func _build_map(map_zoom: float, pan_center: Vector2) -> void:
 				tool.gui_input.connect(_on_pan_input)
 				tool.focus_exited.connect(func() -> void: tool.set_pressed_no_signal(false))
 	_legend_rows.clear()
+	_world_legend_rows.clear()
 	var filter_markers := not world_mode and not showing_source
 	var legend_heading := ["圖例篩選", "印の表示", "Filter markers"] if filter_markers else ["圖例", "凡例", "Legend"]
 	info.add_child(FlatStyle.section(_text(legend_heading)))
@@ -756,6 +760,8 @@ func _add_map_legend(info: Container, id: String, symbol: String, color: Color, 
 	info.add_child(button)
 	if _page == "region":
 		_legend_rows[id] = button
+	else:
+		_world_legend_rows[id] = button
 	if not can_hide:
 		# 圖例是對照用的，不是選單：不能聚焦、不能按，焦點留在地圖上；也不畫成一格一格的按鈕。
 		button.focus_mode = Control.FOCUS_NONE
@@ -788,6 +794,8 @@ func _add_map_legend(info: Container, id: String, symbol: String, color: Color, 
 
 ## 還沒在這一區找到的標記，圖例先變暗；按得到、也選得到，只是不搶眼。
 func _dim_unfound_legend() -> void:
+	for kind: String in _world_legend_rows:
+		_world_legend_rows[kind].visible = _canvas.world_kinds.get(kind, false)
 	for kind: String in _legend_rows:
 		_legend_rows[kind].modulate.a = 1.0 if _canvas.found_kinds.get(kind, false) else LEGEND_UNFOUND_ALPHA
 
@@ -806,10 +814,13 @@ func _world_for_area(data: LevelData) -> Dictionary:
 func _map_stats(world_mode: bool) -> String:
 	if world_mode:
 		var visited := 0
-		for path: String in maps.areas:
-			if state.explored.has(path):
+		var city := _canvas.city_map() if _canvas != null else null
+		var places: Array = city.places.map(func(place: Dictionary) -> Array: return Array(place["levels"])) if city != null \
+				else maps.areas.keys().map(func(path: String) -> Array: return [path])
+		for levels: Array in places:
+			if levels.any(func(path: String) -> bool: return state.explored.has(path)):
 				visited += 1
-		return _text(["去過 %d／%d 個區域", "%d／%d エリアに行った", "%d/%d areas visited"]) % [visited, maps.areas.size()]
+		return _text(["去過 %d／%d 個區域", "%d／%d エリアに行った", "%d/%d areas visited"]) % [visited, places.size()]
 	return _text(["已探索 %d%%", "探索率 %d%%", "%d%% explored"]) % roundi(_canvas.explored_ratio * 100.0) if _canvas != null else ""
 
 
@@ -911,7 +922,8 @@ func _show_area_info(level_path: String) -> void:
 		_area_info.remove_child(child)
 		child.queue_free()
 	var data: LevelData = maps.areas.get(level_path, {}).get("data")
-	var visited: bool = state.explored.has(level_path) or level_path == player_path
+	var here := _canvas.same_place(level_path)
+	var visited := level_path == player_path or Array(here).any(func(path: String) -> bool: return state.explored.has(path))
 	var marker_text := ""
 	for marker: Button in _canvas._markers:
 		if is_instance_valid(marker) and marker.get_meta(&"nav_key", "") == "area:" + level_path:
@@ -925,8 +937,10 @@ func _show_area_info(level_path: String) -> void:
 		lines.append(_text(["還沒去過", "まだ行っていない", "Not visited"]))
 	var quest := state.target(catalog, chapter, GameState.world_flags, maps)
 	var step := QuestCatalog.current_step(quest, GameState.world_flags)
-	if not step.is_empty() and str(step.get("location", {}).get("level", "")) == level_path:
+	if not step.is_empty() and str(step.get("location", {}).get("level", "")) in here:
 		lines.append("◎ " + QuestCatalog.display_text(quest, "title"))
+	for reason in _canvas.blocked_reasons(level_path):
+		lines.append("× " + reason)
 	for line in lines:
 		var label := UiKit.caption(line, UiStyle.color(&"accent") if line.begins_with("◎") else UiStyle.color(&"muted"))
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

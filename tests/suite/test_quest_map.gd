@@ -31,6 +31,7 @@ func _run_all() -> void:
 	_test_real_maps(maps)
 	_test_area_languages()
 	_test_world_names_need_a_seen_door()
+	await _test_city_map()
 	_test_state(catalog, maps)
 	_test_sparse_restore(catalog, maps)
 	_test_saved_area_revision_index()
@@ -664,7 +665,8 @@ func _test_ui(catalog: QuestCatalog, maps: QuestMapIndex) -> void:
 	check(screen._page == "quests" and screen._selected == "nav_test_side", "keyboard return goes back to selected task")
 	screen.show_page("world")
 	await frames(3)
-	check(screen._canvas._markers.size() == maps.areas.size(), "world shows every real area")
+	check(_find_map_marker(screen._canvas, "area:" + PAWN) != null and screen._canvas._markers.all(func(marker: Button) -> bool: return not marker.text.is_empty() and not "？" in marker.text),
+		"the city view names the places she knows and leaves the others as dark outlines")
 	await frames(2)
 	var overlap := false
 	var clipped := false
@@ -1507,6 +1509,111 @@ func _test_world_names_need_a_seen_door() -> void:
 		"world map names neighbours behind a seen door only (%s)" % [named.keys()])
 	named = QuestMapCanvas.named_neighbors(states, {"open": {}}, here)
 	check(named.has("far"), "an explored area names the neighbours it has seen doors to")
+
+
+## NE-673：側面圖的資料和真正的關卡、出入口對得上；沒去過的不寫字也不能選；鎖住的路說得出要先做什麼。
+func _test_city_map() -> void:
+	var maps := QuestMapIndex.for_chapter(&"ch1_kasa")
+	var city := CityMap.for_chapter(&"ch1_kasa")
+	check(city != null, "chapter one has its city view")
+	if city == null:
+		return
+	check(city.missing(maps.areas.keys()).is_empty(), "every area of the chapter has a place in the city: %s" % [city.missing(maps.areas.keys())])
+	for picture: String in [city.dark_path, city.lit_path]:
+		var texture := load(picture) as Texture2D
+		check(texture != null and texture.get_size() / city.size == Vector2.ONE * (texture.get_width() / city.size.x), "%s has the shape of the map" % picture)
+	for i in city.places.size():
+		var rect: Rect2 = city.places[i]["rect"]
+		check(Rect2(Vector2.ZERO, city.size).encloses(rect), "%s is inside the picture" % city.places[i]["id"])
+		for level_path: String in city.places[i]["levels"]:
+			check(maps.areas.has(level_path), "%s is a real area" % level_path)
+		for j in range(i + 1, city.places.size()):
+			check(not rect.intersects(city.places[j]["rect"]), "%s and %s do not overlap" % [city.places[i]["id"], city.places[j]["id"]])
+	var pairs := {}
+	for origin: String in maps.areas:
+		for edge in maps.edges(origin, {}):
+			var ends := [city.place_of(origin), city.place_of((edge["resource"] as PortalData).target_level)]
+			ends.sort()
+			if ends[0] != ends[1]:
+				pairs[ends] = true
+	var drawn := {}
+	for link in city.links:
+		var ends := [link["a"], link["b"]]
+		ends.sort()
+		drawn[ends] = true
+	check(pairs.size() == drawn.size() and drawn.has_all(pairs.keys()), "the lines are exactly the real ways between places (%d, %d)" % [drawn.size(), pairs.size()])
+	check(CityMap.new()._read({"size": [10, 10], "places": [{"id": "a", "levels": ["x"], "rect": [0, 0, 5]}]}).contains("rect"), "broken data says which part is wrong")
+	check(CityMap.for_chapter(&"no_such_chapter") == null, "a chapter without a picture keeps the block layout")
+	var street := "res://data/levels/ch1_street.tres"
+	var vault := "res://data/levels/ch1_vault.tres"
+	var canvas := QuestMapCanvas.new()
+	canvas.world_mode = true
+	canvas.maps = maps
+	canvas.state = QuestMapState.new()
+	canvas.player_path = street
+	canvas.size = Vector2(482, 288)
+	runner.get_tree().root.add_child(canvas)
+	canvas.refresh()
+	check(canvas._markers.size() == 1 and canvas._city_lit.size() == 1 and canvas._lines.is_empty(), "before any door is seen only the place she stands in is lit")
+	var cells: Array[Vector2i] = []
+	for edge in maps.edges(street, {}):
+		cells.append(edge["cell"])
+	canvas.state.reveal(street, cells)
+	canvas.refresh()
+	check(_find_map_marker(canvas, "area:" + vault) != null and canvas._city_lit.size() == 1, "a seen door names the place behind it without lighting it")
+	check(canvas.world_kinds.has("open") and canvas.world_kinds.has("blocked") and not canvas.world_kinds.has("booth"), "the legend knows what is on this map: %s" % [canvas.world_kinds])
+	check(canvas.blocked_reasons(street).size() == 1, "the locked ways say what has to be done first: %s" % [canvas.blocked_reasons(street)])
+	for level_path: String in maps.areas:
+		cells.clear()
+		for edge in maps.edges(level_path, {}):
+			cells.append(edge["cell"])
+		canvas.state.reveal(level_path, cells)
+	canvas.refresh()
+	check(canvas._markers.size() == city.places.size() and canvas._city_lit.size() == city.places.size() and canvas._lines.size() == city.links.size(), "with everything visited the whole city is lit")
+	await frames(2)  # 按鈕下一影格才縮回地方的大小
+	check(_world_lines_cross_nodes(canvas) == 0, "no line runs through a third place")
+	for place in city.places:
+		for lamp: Vector2 in place["lamps"]:
+			check((place["light"] as Rect2).has_point(lamp), "%s: its lamps are inside its light" % place["id"])
+	check(not city.places.any(func(place: Dictionary) -> bool: return (place["lamps"] as PackedVector2Array).is_empty()), "every place has a lamp to come on")
+	var view := canvas._city_view
+	check(canvas.state.lights_seen.size() == maps.areas.size(), "every light has been seen once")
+	view._reveal.clear()
+	canvas.refresh()
+	check(not view.is_lighting_up(), "opening the map again does not play the lights again")
+	var restored := QuestMapState.new()
+	restored.restore(canvas.state.snapshot(), null, maps, false)
+	check(restored.lights_seen.size() == maps.areas.size() and restored.issues.is_empty(), "the seen lights survive a save")
+	canvas.state.lights_seen.erase(vault)
+	canvas.refresh()
+	check(view.is_lighting_up() == not UiFx.calm(), "a place seen for the first time lights up lamp by lamp")
+	for i in 60:
+		view._process(0.1)
+	check(not view.is_lighting_up(), "and then stays lit")
+	await frames(1)
+	# 鍵盤和手把用同一套方向：從每個地方出發都走得到其他八個。
+	check(canvas._markers.size() == city.places.size(), "every place can be chosen once visited")
+	for start: Button in canvas._markers:
+		var reached: Array[Control] = [start]
+		var at := 0
+		while at < reached.size():
+			for side: Side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
+				var next := reached[at].find_valid_focus_neighbor(side)
+				if next in canvas._markers and next not in reached:
+					reached.append(next)
+			at += 1
+		check(reached.size() == canvas._markers.size(), "%s: the arrows and the stick reach every other place (%d)" % [start.get_meta(&"nav_key"), reached.size()])
+	var over: Array[Button] = []
+	for marker: Button in canvas._markers:
+		marker.mouse_entered.connect(func() -> void: over.append(marker))
+		var move := InputEventMouseMotion.new()
+		move.position = marker.get_global_rect().get_center()
+		move.global_position = move.position
+		runner.get_tree().root.push_input(move, true)
+		await frames(1)
+	check(over.size() == canvas._markers.size(), "the mouse can point at every place (%d)" % over.size())
+	canvas.queue_free()
+	await frames(1)
 
 
 func _find_map_marker(canvas: QuestMapCanvas, key: String) -> Button:

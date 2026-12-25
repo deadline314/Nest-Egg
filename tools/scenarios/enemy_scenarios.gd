@@ -40,6 +40,7 @@ const SCENARIOS := {
 	"presentation": "res://tools/scenarios/presentation_scenario.gd",
 	"presentation_audit": "res://tools/scenarios/presentation_audit_scenario.gd",
 	"ui_pages": "res://tools/scenarios/ui_pages_scenario.gd",
+	"city_map": "res://tools/scenarios/city_map_scenario.gd",
 	"ui_rest": "res://tools/scenarios/ui_rest_scenario.gd",
 	"ui_look": "res://tools/scenarios/ui_look_scenario.gd",
 	"ui_overview": "res://tools/scenarios/ui_overview_scenario.gd",

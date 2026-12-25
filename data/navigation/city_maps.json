@@ -1,0 +1,35 @@
+{
+  "_說明": "世界地圖的城市側面圖（NE-673，CityMap 讀取）。size 是圖在地圖畫面上的大小，圖檔可以是它的整數倍；dark 是全部沒去過的暗輪廓，lit 是全部亮燈，兩張要完全對齊，空字串＝還沒有圖。places：levels 是同一個地方的關卡（由先到後），named_by 用哪一關的名字（不寫＝第一關），rect 是左、上、寬、高，最上面留給招牌；light 是去過之後亮起來的範圍（不寫＝rect），水塔、倒影也算；sign 是名字的底線，選空的牆；lamps 是燈的位置，第一次去過時照順序亮；flicker 是會閃的範圍，steam 是冒煙的位置。water 是水面從哪個高度開始。links：between 是哪兩個地方，line 是線經過的點；通不通照關卡的出入口算。",
+  "chapters": {
+    "ch1_kasa": {
+      "size": [482, 288],
+      "water": 244,
+      "dark": "res://art/maps/ch1_city/dark.png",
+      "lit": "res://art/maps/ch1_city/lit.png",
+      "places": [
+        {"id": "rooftop", "levels": ["ch1_rooftop"], "rect": [14, 92, 92, 54], "light": [8, 48, 102, 96], "sign": 104, "lamps": [[91, 118]]},
+        {"id": "pawnshop", "levels": ["ch1_prologue", "ch1_pawnshop", "ch1_pawnshop_dawn"], "named_by": "ch1_pawnshop", "rect": [14, 150, 92, 72], "light": [8, 144, 102, 140], "sign": 154, "lamps": [[41, 164], [40, 204], [60, 204]]},
+        {"id": "booth_alley", "levels": ["ch1_booth_alley"], "rect": [116, 172, 48, 42], "light": [110, 152, 56, 132], "sign": 183, "lamps": [[140, 200]], "flicker": [131, 187, 17, 39]},
+        {"id": "street", "levels": ["ch1_street"], "rect": [172, 180, 148, 56], "light": [166, 152, 164, 132], "sign": 174, "lamps": [[210, 162], [204, 205], [218, 206], [250, 206], [270, 206]]},
+        {"id": "warehouse", "levels": ["ch1_warehouse"], "rect": [330, 160, 72, 76], "light": [330, 156, 72, 128], "sign": 184, "lamps": [[366, 216]]},
+        {"id": "vault", "levels": ["ch1_vault"], "rect": [418, 84, 51, 146], "light": [402, 78, 72, 206], "sign": 117, "lamps": [[459, 148], [435, 173], [435, 202]]},
+        {"id": "handoff", "levels": ["ch1_handoff"], "rect": [248, 104, 74, 46], "light": [244, 96, 82, 54], "sign": 117, "lamps": [[271, 124], [299, 124]]},
+        {"id": "lounge", "levels": ["ch1_lounge"], "rect": [172, 84, 68, 66], "light": [168, 54, 76, 96], "sign": 112, "lamps": [[193, 122], [223, 125]]},
+        {"id": "stall", "levels": ["ch1_stall"], "rect": [116, 104, 48, 46], "light": [112, 98, 56, 52], "sign": 115, "lamps": [[122, 110], [139, 128]], "steam": [139, 133]}
+      ],
+      "links": [
+        {"between": ["pawnshop", "rooftop"], "line": [[90, 158], [90, 140]]},
+        {"between": ["pawnshop", "street"], "line": [[96, 218], [180, 218]]},
+        {"between": ["street", "booth_alley"], "line": [[180, 206], [156, 206]]},
+        {"between": ["street", "warehouse"], "line": [[312, 228], [333, 228]]},
+        {"between": ["warehouse", "vault"], "line": [[394, 176], [421, 176]]},
+        {"between": ["vault", "handoff"], "line": [[421, 138], [314, 138]]},
+        {"between": ["vault", "street"], "line": [[421, 150], [326, 150], [326, 202], [312, 202]]},
+        {"between": ["street", "rooftop"], "line": [[180, 200], [169, 200], [169, 152], [113, 152], [113, 128], [98, 128]]},
+        {"between": ["handoff", "lounge"], "line": [[256, 142], [232, 142]]},
+        {"between": ["lounge", "stall"], "line": [[180, 142], [156, 142]]},
+        {"between": ["stall", "pawnshop"], "line": [[124, 142], [109, 142], [109, 174], [98, 174]]}
+      ]
+    }
+  }
+}
