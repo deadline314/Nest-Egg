@@ -11,7 +11,7 @@
       "light_screens": 5.2,
       "screen_readers": 2,
       "offscreen_lines": 0,
-      "drawn_items": 1800
+      "drawn_items": 1250
     }
   },
   "medium": {
@@ -26,7 +26,7 @@
       "light_screens": 5.2,
       "screen_readers": 1,
       "offscreen_lines": 810,
-      "drawn_items": 1800
+      "drawn_items": 1250
     }
   },
   "low": {
@@ -41,7 +41,7 @@
       "light_screens": 5.2,
       "screen_readers": 1,
       "offscreen_lines": 540,
-      "drawn_items": 1800
+      "drawn_items": 1250
     }
   }
 }

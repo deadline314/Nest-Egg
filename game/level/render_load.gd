@@ -30,7 +30,7 @@ static func tier_budget(tier: int, part: String) -> Dictionary:
 ##   light_screens          所有燈照到的面積加起來是幾個畫面（最貴的一項）
 ##   screen_readers         讀取目前畫面的著色器有幾個在用（每個都要整張複製或重取樣）
 ##   offscreen_lines        關卡離屏畫面的線數（0＝直接畫在視窗上）
-##   drawn_items            看得到的繪圖節點數
+##   drawn_items            會畫東西的節點數（骨頭、碰撞框、射線、遮光板不畫，不算）
 static func measure(level: Node) -> Dictionary:
 	var viewport := level.get_viewport()
 	var view := viewport.get_canvas_transform().affine_inverse() * viewport.get_visible_rect()
@@ -45,7 +45,7 @@ static func measure(level: Node) -> Dictionary:
 			_add_light(node as PointLight2D, view, result)
 		elif node is RenderScale and (node as RenderScale).world_viewport() != null:
 			result["offscreen_lines"] = (node as RenderScale).world_viewport().size.y
-		elif node is CanvasItem:
+		elif node is CanvasItem and not (node is Bone2D or node is CollisionShape2D or node is RayCast2D or node is LightOccluder2D):
 			result["drawn_items"] += 1
 			var material := (node as CanvasItem).material as ShaderMaterial
 			if material != null and reads_screen(material.shader):
