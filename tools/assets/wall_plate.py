@@ -40,7 +40,7 @@ PROMPT = (
     "Keep the exact composition: every building, wall edge, window, door, shutter, pipe, ledge, broken plaster patch and roof line stays in the same place, "
     "same size and same shape, flat side view, no perspective change. "
     "{style}, dark inked cel-shaded style, same muted colours and the same darkness as the input. "
-    "Every wall keeps exactly the material and the colour it has in the input: the same brick stays the same brick, the same boards stay the same boards. "
+    "Every wall keeps exactly the material and the colour it has in the input: the same brick stays the same brick, the same boards stay the same boards. {walls}"
     "Identical line weight and brushwork everywhere. {wear} "
     "Flat, even, shadowless light: no lamp glow, no light beams, no lit windows, no rain, no fog, no highlights from lamps. "
     "The plain dark blue area is empty sky: leave it exactly as it is. {foot} "
@@ -48,6 +48,7 @@ PROMPT = (
 FOOT = "The plain dark strip at the bottom is the ground: leave it exactly as it is."
 # 下緣切在牆中間的小塊：說有地面，模型就會自己補一條，把整面牆往上擠
 NO_FOOT = "This is only the upper part of the wall: it carries on below the picture, so paint wall right down to the bottom edge, with no ground, no pavement and no base line."
+# walls（選填）：[從, 到（世界像素）, 這一段是什麼牆]。整面沒有門窗的牆不說清楚，模型會把木板改畫成磚、再自己加門窗
 MOODS = ROOT / "assets_src/pipeline/wall_moods.json"  # 每張地圖是什麼地方、什麼氣氛、髒在哪裡；沒寫的不能重畫，免得全部長成同一種鏽
 SKY = (24, 32, 48)
 GROUND = (30, 30, 34)
@@ -296,6 +297,11 @@ def repaint(prompt: str, name: str, work: Path, view: np.ndarray, mask: np.ndarr
     return None
 
 
+def walls_in(mood: dict, x0: int, x1: int) -> str:
+    """這一格裡有哪幾種牆，照左到右說給模型聽。"""
+    return "".join(f"{text} " for a, b, text in sorted(mood.get("walls", [])) if a < x1 and b > x0)
+
+
 def steps(x0: int, x1: int, tile: int) -> list[int]:
     """起點：每格重疊 OVERLAP，最後一格靠齊尾端。"""
     if x1 - x0 <= tile:
@@ -369,7 +375,7 @@ def paint(folder: Path, level: str, area: list[int], seed: int, limit: int, redo
             view = surround(np.dstack([given, wall[..., 3]]))
             near_wall = cv2.dilate((wall[..., 3] > 0).astype(np.uint8), np.ones((9, 9), np.uint8)) > 0
             name = f"{level}_{x // px}_{y // px}"
-            prompt = PROMPT.format(**moods[level], foot=NO_FOOT if (wall[-1, :, 3] > 0).mean() > 0.25 else FOOT)
+            prompt = PROMPT.format(**{**moods[level], "walls": walls_in(moods[level], x // px, (x + TILE[0]) // px)}, foot=NO_FOOT if (wall[-1, :, 3] > 0).mean() > 0.25 else FOOT)
             new = repaint(prompt, name, folder / "tiles", view, (((weight > 0) & near_wall) * 255).astype(np.uint8), seed)
             if new is None:
                 continue
