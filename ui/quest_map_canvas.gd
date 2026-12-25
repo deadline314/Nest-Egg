@@ -14,7 +14,7 @@ signal connection_selected(path: String, landing: StringName)
 signal refreshed
 const SYMBOLS := {"player": "▲", "exit": "↔", "checkpoint": "◆", "shop": "＄", "pickup": "＋", "goal": "◎", "gate": "▣"}
 ## 你在這裡：和其他標記分得開的顏色。
-static var HERE := Color("ff5296") if UiFx.on() else UiStyle.color(&"accent")
+static var HERE := UiStyle.color(&"here")
 static var COLORS := {"player": HERE, "exit": UiStyle.color(&"ink"), "checkpoint": UiStyle.color(&"ink"), "shop": UiStyle.color(&"ink"), "pickup": UiStyle.color(&"accent"), "goal": UiStyle.color(&"accent"), "gate": UiStyle.color(&"danger")}
 ## 會動的樣式的線是洋紅，和「過不去」的紅太近，過得去的路改用數據色。
 static var WORLD_OPEN := Color(UiStyle.color(&"data" if UiFx.on() else &"line"), 0.75 if UiFx.on() else 0.95)

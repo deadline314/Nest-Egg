@@ -9,7 +9,7 @@ const PATH := "res://data/ui/ui_style.json"
 const DEFAULTS := {
 	"colors": {
 		"ink": "eafff2", "muted": "94b8a4", "accent": "a8ffc8", "danger": "ff3a2f", "panel": "04140b", "line": "5f9477",
-		"on": "04140b", "data": "eafff2", "glow_a": "a8ffc8", "glow_b": "a8ffc8", "glow_c": "a8ffc8", "spark": "eafff2", "military": "a98bff", "unique": "e6b45a",
+		"on": "04140b", "data": "eafff2", "glow_a": "a8ffc8", "glow_b": "a8ffc8", "glow_c": "a8ffc8", "spark": "eafff2", "military": "a98bff", "unique": "e6b45a", "here": "a8ffc8",
 	},
 	"shade": {"alpha": 0.78, "feather": 14.0, "menu": 0.92},
 	"keycap": {"pad_x": 3.0, "pad_y": 0.0},

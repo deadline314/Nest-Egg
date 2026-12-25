@@ -502,13 +502,13 @@ func _test_camera_fight() -> void:
 		foe.raise_alert(player.position, 60.0)
 		foes.append(foe)
 	var half := camera.get_viewport_rect().size * 0.5 / camera.tuning.zoom
-	player.facing = -1
-	player.aim_dir = Vector2.LEFT
+	player.facing = 1
+	player.aim_dir = Vector2.RIGHT
 	camera.snap_to_target()
 	for i in 120:
 		camera._physics_process(1.0 / 60.0)
 	var walking := camera._look_goal() + camera.tuning.aim_look
-	check(not camera._in_fight() and absf(camera._look + camera._aim_look.x + walking) < 1.0, "switched off, a fight looks the way she faces like any other time (%.1f)" % (camera._look + camera._aim_look.x))
+	check(not camera._in_fight() and absf(camera._look + camera._aim_look.x - walking) < 1.0, "switched off, a fight looks the way she faces like any other time (%.1f)" % (camera._look + camera._aim_look.x))
 	Settings.set_fight_camera(true)
 	var fastest_on := 0.0
 	for i in 120:

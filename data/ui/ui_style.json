@@ -14,7 +14,8 @@
 		"glow_c": "a8ffc8",
 		"spark": "eafff2",
 		"military": "a98bff",
-		"unique": "e6b45a"
+		"unique": "e6b45a",
+		"here": "a8ffc8"
 	},
 	"shade": {
 		"alpha": 0.78,
@@ -76,7 +77,8 @@
 				"glow_a": "d3205f",
 				"glow_b": "a324b8",
 				"glow_c": "6a30e8",
-				"spark": "ffd9ec"
+				"spark": "ffd9ec",
+				"here": "ff5296"
 			},
 			"fx": {
 				"on": 1,
@@ -98,7 +100,8 @@
 				"glow_a": "d11a5c",
 				"glow_b": "c4188c",
 				"glow_c": "a81cae",
-				"spark": "6af2ff"
+				"spark": "6af2ff",
+				"here": "ff5296"
 			},
 			"fx": {
 				"on": 1,
@@ -119,7 +122,8 @@
 				"glow_a": "d3205f",
 				"glow_b": "a324b8",
 				"glow_c": "6a30e8",
-				"spark": "ffd9ec"
+				"spark": "ffd9ec",
+				"here": "ff5296"
 			},
 			"fx": {
 				"on": 1,
