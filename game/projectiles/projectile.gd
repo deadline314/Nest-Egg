@@ -502,7 +502,9 @@ func _bore_through(terrain: Terrain, contact: Vector2) -> bool:
 	if _wake_from.is_finite():
 		GunFx.wake(_look, _wake_from, contact, _color)
 		_wake_from = out
-	GunFx.bore(contact, out, HitFeedback.surface_at(get_tree(), contact + along * 4.0), _color)
+	var wall := terrain.material_at(contact + along * 4.0)
+	var paint: Color = Color(ContainerBox.COLORS.get(wall.id, WallBore.STEEL)) * ContainerBox.LEVEL * 0.7 if wall != null else WallBore.STEEL
+	GunFx.bore(contact, out, HitFeedback.surface_at(get_tree(), contact + along * 4.0), _color, paint)
 	global_position = out + along * (_shape.radius + 1.0)
 	reset_physics_interpolation()
 	return true
