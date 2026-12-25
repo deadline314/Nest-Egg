@@ -332,7 +332,7 @@
   "ground_section": {"style": "masonry", "start": 14, "min_level": 0.17, "fade_depth": 150, "lip_shadow": 0.7, "under_deck": 1.0, "fade": 0.6, "piles": [56, 104], "pipes": 0.5},
   "facade_haze": 0.1,
   "midground": {"pieces": ["vending_machine", "trash_can", "crates_stack", "barrels"], "from": 36, "to": 206, "at": [["vending_machine", 60.4, 51], ["trash_can", 71.6, 31], ["trash_can", 152]]},
-  "street_acts": ["res://data/street_acts/ch1_canteen_boots.json", "res://data/street_acts/ch1_dropped_keys.json", "res://data/street_acts/ch1_dog_wound_up.json", "res://data/street_acts/ch1_veg_truck.json"],
+  "street_acts": ["res://data/street_acts/ch1_canteen_boots.json", "res://data/street_acts/ch1_dropped_keys.json", "res://data/street_acts/ch1_dog_wound_up.json"],
   "voices": [{"cell": [191, 51], "speaker": "wh_guard"}, {"cell": [192, 51], "speaker": "wh_guard_b"}],
   "interior_backs": [[176, 181, 49, 51]],
   "lamp_fixtures": {"178,49": {"fixture": "cage_worklight", "glow": 0.5, "energy": 0.55}, "11,44": "gooseneck_sign", "31,44": "gooseneck_sign", "54,44": "street_head", "78,27": "gooseneck_sign", "126,44": "neon_tube_bracket", "150,44": "street_head", "176,32": "led_lantern", "201,44": "bulkhead_wall", "109,27": {"fixture": "bulkhead_wall", "glow": 1.0, "energy": 0.8, "wall_shadow": false}, "69,27": {"fixture": "tripod_flood", "glow": 0.5, "energy": 0.6}, "104,26": {"fixture": "gooseneck_sign", "glow": 1.0, "energy": 1.0, "wall_shadow": false}},

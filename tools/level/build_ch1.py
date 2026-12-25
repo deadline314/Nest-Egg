@@ -2158,7 +2158,7 @@ def build_street():
     area.map_extra = {'facade_haze': 0.1, 'midground': {'pieces': ['vending_machine', 'trash_can', 'crates_stack', 'barrels'], 'from': 36, 'to': 206,
                                                                                 # 中景（BG-69）：一件一個理由（BG-114）
                                                                                 'at': [['vending_machine', 60.4, 51], ['trash_can', 71.6, 31], ['trash_can', 152]]}}   # 近前景不放（ST-90）：碼頭那一段前面是後門的門縫和狗窗，要看得到
-    area.map_extra['street_acts'] = [f'res://data/street_acts/{act}.json' for act in ('ch1_canteen_boots', 'ch1_dropped_keys', 'ch1_dog_wound_up', 'ch1_veg_truck')]
+    area.map_extra['street_acts'] = [f'res://data/street_acts/{act}.json' for act in ('ch1_canteen_boots', 'ch1_dropped_keys', 'ch1_dog_wound_up')]
     area.map_extra['voices'] = [{'cell': [191, 51], 'speaker': 'wh_guard'}, {'cell': [192, 51], 'speaker': 'wh_guard_b'}]
     # 路障高台裡的秘密房（NE-458）：挖空的實心地形畫室內牆，不透出街景（畫面線 BG-85 的 interior_backs）。
     area.map_extra['interior_backs'] = [[176, 181, 49, 51]]
