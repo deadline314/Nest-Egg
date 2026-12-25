@@ -74,6 +74,8 @@ func _test_source_literals() -> void:
 					break
 				from = at + 5
 				var args := _call_args(text, from)
+				if args.begins_with("canvas"):
+					continue  # 直接畫在畫布上的光圈（開場動畫），後面的數字是半徑，不是亮度
 				var comma := _top_level_comma(args)
 				if comma < 0:
 					continue

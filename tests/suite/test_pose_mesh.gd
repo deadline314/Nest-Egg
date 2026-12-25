@@ -42,7 +42,7 @@ func _test_bind_switch_and_slots() -> void:
 	check(_visible_slot_nodes(rig, &"armor_pelvis") == 1 and _visible_slot_nodes(rig, &"pelvis_dmg") == 0, "intact armor shows one logical mesh slot")
 	rig.facing = -1
 	check(_visible_slot_nodes(rig, &"armor_pelvis") == 1, "facing flip does not duplicate the mesh slot")
-	rig.set_armor_ratio(0.5, false)
+	rig.set_armor_ratio(_first_layer_off(rig), false)
 	check(_visible_slot_nodes(rig, &"armor_pelvis") == 1 and _visible_slot_nodes(rig, &"pelvis_dmg") == 1, "armor and damage mesh counterparts switch together")
 	check(rig.set_pose_parts(&"mesh_b"), "switching to a different mesh bind succeeds")
 	check(_rests(rig) == _bind_expected(skin, "mesh_b"), "second mesh pose replaces, rather than compounds, the first bind")
@@ -109,7 +109,7 @@ func _test_native_mesh_bounds_and_audit() -> void:
 	AnimAudit._measure(ctx, false)
 	check((ctx["results"] as Dictionary).has("mesh_fold"), "pose-only native mesh contributes to mesh-fold audit without legacy limb meshes")
 	check(rig.limb_meshes().is_empty(), "native mesh audit fixture has no legacy limb-mesh fallback")
-	rig.set_armor_ratio(0.5, false)
+	rig.set_armor_ratio(_first_layer_off(rig), false)
 	var damage_geometry := _pose_geometry(rig)
 	var damage_is_included := false
 	for geometry: Dictionary in damage_geometry:
@@ -382,3 +382,8 @@ func _test_pose_draw_order() -> void:
 	rig.set_pose_parts(&"")
 	check(base.visible and not alternate.visible and base.z_index == base_z, "clearing the pose restores original draw order and visibility")
 	rig.free()
+
+
+## 剛好脫掉最外面那一層的血量：衣服分成幾層是角色資料，改了也不用改測試。
+func _first_layer_off(rig: CharacterRig) -> float:
+	return (rig._armor.size() - 1.5) / rig._armor.size()
