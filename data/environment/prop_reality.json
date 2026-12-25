@@ -1531,15 +1531,6 @@
   "use": "以前遮雨，現在拆工慢慢在拆",
   "made_of": ["cloth", "metal"]
  },
- "harbor_street__broken_sign_frame": {
-  "m": 2.29,
-  "kind": "still",
-  "why": "招牌拆了一半",
-  "todo": "鬆脫的鐵片會晃",
-  "who": "食堂老闆以前架在屋頂",
-  "use": "招牌被風吹走，只剩鋼架和兩片板",
-  "made_of": ["metal", "power"]
- },
  "crates_stack": {
   "m": 0.84,
   "kind": "reacts",
