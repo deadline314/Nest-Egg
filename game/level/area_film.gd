@@ -219,6 +219,8 @@ func _ready() -> void:
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
 	EventBus.cinematic_started.connect(finish)
 	tree_exiting.connect(_put_back)
+	add_child(_slings)  # 小區用不到，也要掛上去才會跟著一起清掉
+	add_child(_shade)
 	if spec["kind"] == "glance":
 		_view = _level._layout.open_rect()
 		_level.player.health.damaged.connect(func(_info: DamageInfo) -> void: finish())
@@ -235,7 +237,6 @@ func _ready() -> void:
 	_slings.z_index = MOVING_Z
 	_slings.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
 	_slings.draw.connect(_draw_slings)
-	add_child(_slings)
 	var multiply := CanvasItemMaterial.new()
 	multiply.blend_mode = CanvasItemMaterial.BLEND_MODE_MUL
 	multiply.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
@@ -243,7 +244,6 @@ func _ready() -> void:
 	_shade.z_index = WorldLayers.KEY_LIGHT_FRONT
 	_shade.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
 	_shade.draw.connect(_draw_shade)
-	add_child(_shade)
 	_hud_shown = _level.hud.visible
 	_level.hud.visible = false
 	_level.player.set_watching(true, _movers[0]["node"] if not _movers.is_empty() else null)
