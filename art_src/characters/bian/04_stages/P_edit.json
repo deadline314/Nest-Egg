@@ -1,0 +1,17 @@
+{
+  "source": "base_rgba.png",
+  "source_sha256": "1fe86b451831f1c255f16647cada6ea11b52cca7c35bc33140b729dd52d5f246",
+  "mask": "P_mask.png",
+  "mask_sha256": "42ccabae906a91232cd6f54a1ffc379475ed1ee08f211079785ef2213a48a6c6",
+  "box": [
+    345,
+    212,
+    549,
+    901
+  ],
+  "pixels": 101042,
+  "seed": 55953,
+  "raw_sha256": "28429877615e98b8b11d7289b32f3b0f10458d7e96f5b8e5a0ee7d40837cfdcc",
+  "result_sha256": "c29a33c93e0b0752c7c7af4d57ac6fc4365a5a8707d5541f4066f44641e73620",
+  "prompt": "Remove the man's near arm entirely: the coat sleeve, the cuff with its buttons and the hand are gone. No arm, no sleeve, no hand, no skin and no armhole opening are drawn there. What was behind it is painted in: the side and the back edge of the long blue-grey wool overcoat as plain closed cloth, hanging straight from the shoulder past the hip, with a few thin vertical fold lines and one flat darker shadow; no pocket under the hand. Flat matte colour, hard-edged two-tone shading and bold black ink outlines exactly like the rest of the drawing. Everything else stays exactly unchanged."
+}

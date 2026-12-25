@@ -528,6 +528,8 @@ def main() -> None:
         if "same_as" not in config:
             entries = pose_slot_depths(entries, config.get("slot_z", {}), min_depth, max_depth, f"spec.pose_parts.{pose}")
         pose_sets[pose] = {"parts": entries}
+        if "switch" in config:  # when in the change of pose the pieces are swapped, 0..1 (the rig's default is halfway)
+            pose_sets[pose] = {"switch": float(config["switch"]), "parts": entries}
     for pose, config in spec.get("pose_parts", {}).items():  # "same_as": another pose folds the joint the same way and shows the same pieces
         if "same_as" in config:
             if config["same_as"] not in pose_sets or config.get("parts"):

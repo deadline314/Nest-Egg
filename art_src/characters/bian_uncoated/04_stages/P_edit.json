@@ -1,0 +1,17 @@
+{
+  "source": "base_rgba.png",
+  "source_sha256": "8cdab9d4bd7f4b5f4f5770d344c784a72715c1d4192ac15f0dd9bcab2dd25f84",
+  "mask": "P_mask.png",
+  "mask_sha256": "d6f18a276db51e6bcd257626ce1344360cc6349de413f277bf62657ef6621a07",
+  "box": [
+    335,
+    222,
+    549,
+    891
+  ],
+  "pixels": 95900,
+  "seed": 55951,
+  "raw_sha256": "4cb4f4e23e4f0c4f3e243cc1e9a5ed3cfee9c5804919738a1acf675f55fd573d",
+  "result_sha256": "355e8b21385b33e082f965665ef2c0ac6ce1f97ca6cd385d1c7968c813728eb8",
+  "prompt": "Remove the man's near arm entirely: the dark sleeve, the rolled cuff, the bare forearm and the hand are gone. No arm, no sleeve, no hand, no skin and no armhole opening are drawn there. What was behind it is painted in: the side and the back edge of the faded olive canvas vest as plain closed worn cloth from the shoulder down to the waist, a strip of the dark shirt, the brown leather belt running level all the way to the small of the back, and the plain dark grey trousers over the hip, the seat and the thigh. Flat matte colour, hard-edged two-tone shading and bold black ink outlines exactly like the rest of the drawing. Everything else stays exactly unchanged."
+}

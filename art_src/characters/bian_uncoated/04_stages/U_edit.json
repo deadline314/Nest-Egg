@@ -1,0 +1,17 @@
+{
+  "source": "P.png",
+  "source_sha256": "355e8b21385b33e082f965665ef2c0ac6ce1f97ca6cd385d1c7968c813728eb8",
+  "mask": "U_mask.png",
+  "mask_sha256": "f37ecaa541a2873a8604c8683b45dd3e39e1c7f4fdfa3912abf1c93e7c0f0500",
+  "box": [
+    392,
+    876,
+    581,
+    1131
+  ],
+  "pixels": 42678,
+  "seed": 55952,
+  "raw_sha256": "16f0527539d32376fcca68e73f350184a21b5287efc4d23afeceeb9aa7e0dfee",
+  "result_sha256": "2b79cca07f038367a8dc39172e4daadddb6bbd79855cec2b63aaaaa9b50e741b",
+  "prompt": "Remove the armour pad and its straps from the thigh. The near trouser leg underneath is plain dark grey work cloth, one straight leg from the hip to the shin with a few thin fold lines, exactly the colour of the trouser cloth above and below it. No pad, no strap, no patch. Flat matte colour, hard-edged two-tone shading and bold black ink outlines exactly like the rest of the drawing. Everything else stays exactly unchanged."
+}

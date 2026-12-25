@@ -1,0 +1,1252 @@
+{
+  "description": "必安（bian）的分件規格，由 tools/comfyui/field_spec.py 依姿勢關鍵點產生（功能姿勢來源：自然走姿、四肢分開）。欄位說明同 rin_side.json；做法見 .claude/skills/character-art-pipeline 的「功能姿勢來源與關節處理」。產生後的調整直接改這份檔案。",
+  "id": "bian",
+  "display_name": "必安",
+  "scale": 1.0,
+  "height": 60.0,
+  "seam": 12,
+  "illustration_px_per_wp": 24.7,
+  "tex_px_per_wp": 20.0,
+  "ground_y": 1494,
+  "joints": {
+    "hip": [
+      502,
+      716
+    ],
+    "neck": [
+      490,
+      237
+    ],
+    "head": [
+      490,
+      231
+    ],
+    "head_top": [
+      498,
+      12
+    ],
+    "waist": [
+      497,
+      549
+    ],
+    "shoulder": [
+      422,
+      302
+    ],
+    "elbow": [
+      420,
+      524
+    ],
+    "palm": [
+      464,
+      734
+    ],
+    "fingertip": [
+      492,
+      864
+    ],
+    "knee": [
+      476,
+      1055
+    ],
+    "ankle": [
+      442,
+      1396
+    ],
+    "toe": [
+      594,
+      1462
+    ],
+    "coat_root": [
+      497,
+      575
+    ],
+    "coat_mid": [
+      497,
+      840
+    ]
+  },
+  "groups": {
+    "arm": {
+      "sam": [],
+      "points": {
+        "pos": [
+          [
+            421,
+            413
+          ],
+          [
+            442,
+            629
+          ],
+          [
+            477,
+            797
+          ]
+        ],
+        "neg": [
+          [
+            490,
+            237
+          ],
+          [
+            476,
+            1055
+          ]
+        ]
+      }
+    },
+    "leg_far": {
+      "sam": [],
+      "seeded": true,
+      "y": [
+        1055,
+        1536
+      ],
+      "points": {
+        "pos": [
+          [
+            516,
+            1219
+          ],
+          [
+            505,
+            1345
+          ],
+          [
+            564,
+            1396
+          ]
+        ],
+        "neg": [
+          [
+            476,
+            1055
+          ],
+          [
+            442,
+            1396
+          ],
+          [
+            502,
+            716
+          ],
+          [
+            464,
+            734
+          ]
+        ]
+      }
+    },
+    "head": {
+      "sam": [
+        "head"
+      ]
+    },
+    "coat": {
+      "sam": [],
+      "outline": [
+        [
+          330,
+          566
+        ],
+        [
+          590,
+          566
+        ],
+        [
+          589,
+          850
+        ],
+        [
+          586,
+          1040
+        ],
+        [
+          584,
+          1168
+        ],
+        [
+          584,
+          1187
+        ],
+        [
+          573,
+          1188
+        ],
+        [
+          496,
+          1189
+        ],
+        [
+          424,
+          1185
+        ],
+        [
+          414,
+          1179
+        ],
+        [
+          386,
+          1173
+        ],
+        [
+          352,
+          1165
+        ],
+        [
+          329,
+          1159
+        ],
+        [
+          318,
+          1150
+        ],
+        [
+          318,
+          900
+        ]
+      ],
+      "complete": {
+        "stage": "P",
+        "occluders": [
+          "arm"
+        ],
+        "near": 260,
+        "trim": 40,
+        "gap_grow": 46,
+        "edge_trim": 1,
+        "keep_rim": true,
+        "stage_silhouette": true,
+        "check_removed": [
+          444,
+          745,
+          526,
+          855
+        ],
+        "painted_only": true
+      }
+    },
+    "coat_far": {
+      "sam": [],
+      "outline": [
+        [
+          628,
+          566
+        ],
+        [
+          660,
+          566
+        ],
+        [
+          676,
+          700
+        ],
+        [
+          716,
+          1182
+        ],
+        [
+          655,
+          1172
+        ],
+        [
+          598,
+          1150
+        ],
+        [
+          598,
+          1100
+        ],
+        [
+          606,
+          1000
+        ],
+        [
+          612,
+          850
+        ],
+        [
+          620,
+          700
+        ],
+        [
+          626,
+          600
+        ]
+      ]
+    },
+    "body": {
+      "sam": [],
+      "rest": true,
+      "complete": {
+        "stage": "P",
+        "occluders": [
+          "arm",
+          "coat",
+          "coat_far"
+        ],
+        "near": 260,
+        "trim": 20,
+        "gap_grow": 30,
+        "edge_trim": 1,
+        "keep_rim": true,
+        "stage_silhouette": true
+      }
+    }
+  },
+  "parts": {
+    "pelvis": {
+      "group": "body",
+      "from": "waist",
+      "to": "hip",
+      "mode": "upright",
+      "pivot": "hip",
+      "y": [
+        569,
+        704
+      ],
+      "unclaimed": [
+        704,
+        742
+      ],
+      "caps": [
+        {
+          "joint": "hip",
+          "radius": 103,
+          "feather": 1.5
+        }
+      ],
+      "uses": [
+        {
+          "name": "pelvis",
+          "bone": "hip",
+          "z": 0
+        }
+      ]
+    },
+    "torso": {
+      "group": "body",
+      "from": "waist",
+      "to": "neck",
+      "mode": "upright",
+      "pivot": "waist",
+      "y": [
+        0,
+        569
+      ],
+      "uses": [
+        {
+          "name": "torso",
+          "bone": "chest",
+          "z": 1
+        }
+      ]
+    },
+    "head": {
+      "group": "head",
+      "from": "head",
+      "to": "head_top",
+      "mode": "upright",
+      "pivot": "head",
+      "uses": [
+        {
+          "name": "head",
+          "bone": "head",
+          "z": 5
+        }
+      ]
+    },
+    "leg_upper": {
+      "group": "body",
+      "from": "hip",
+      "to": "knee",
+      "mode": "bone",
+      "y": [
+        736,
+        1055
+      ],
+      "front_line": {
+        "far": "leg_far"
+      },
+      "caps": [
+        {
+          "joint": "hip",
+          "radius": 116,
+          "feather": 10
+        }
+      ],
+      "uses": [
+        {
+          "name": "leg_back_upper",
+          "bone": "leg_back_upper",
+          "z": -5,
+          "tint": 0.8
+        },
+        {
+          "name": "leg_front_upper",
+          "bone": "leg_front_upper",
+          "z": 3
+        }
+      ]
+    },
+    "leg_lower": {
+      "group": "body",
+      "from": "knee",
+      "to": "ankle",
+      "mode": "bone",
+      "y": [
+        1055,
+        1410
+      ],
+      "end_disc": "foot",
+      "caps": [
+        {
+          "joint": "ankle",
+          "radius": 40,
+          "feather": 1.5
+        }
+      ],
+      "uses": [
+        {
+          "name": "leg_back_lower",
+          "bone": "leg_back_lower",
+          "z": -5,
+          "tint": 0.8
+        },
+        {
+          "name": "leg_front_lower",
+          "bone": "leg_front_lower",
+          "z": 3
+        }
+      ]
+    },
+    "foot": {
+      "group": "body",
+      "from": "ankle",
+      "to": "toe",
+      "mode": "upright",
+      "pivot": "ankle",
+      "y": [
+        1388,
+        3000
+      ],
+      "caps": [
+        {
+          "joint": "ankle",
+          "radius": 61,
+          "feather": 6
+        }
+      ],
+      "uses": [
+        {
+          "name": "foot_back",
+          "bone": "foot_back",
+          "z": -5,
+          "tint": 0.8
+        },
+        {
+          "name": "foot_front",
+          "bone": "foot_front",
+          "z": 3
+        }
+      ]
+    },
+    "arm_upper": {
+      "group": "arm",
+      "from": "shoulder",
+      "to": "elbow",
+      "mode": "bone",
+      "y": [
+        0,
+        524
+      ],
+      "uses": [
+        {
+          "name": "arm_back_upper",
+          "bone": "arm_back_upper",
+          "z": -7,
+          "tint": 0.8
+        },
+        {
+          "name": "arm_front_upper",
+          "bone": "arm_front_upper",
+          "z": 8
+        }
+      ]
+    },
+    "arm_lower": {
+      "group": "arm",
+      "from": "elbow",
+      "to": "palm",
+      "mode": "bone",
+      "y": [
+        524,
+        734
+      ],
+      "uses": [
+        {
+          "name": "arm_back_lower",
+          "bone": "arm_back_lower",
+          "z": -7,
+          "tint": 0.8
+        },
+        {
+          "name": "arm_front_lower",
+          "bone": "arm_front_lower",
+          "z": 8
+        }
+      ]
+    },
+    "hand": {
+      "group": "arm",
+      "from": "palm",
+      "to": "fingertip",
+      "mode": "hand",
+      "pivot": "palm",
+      "y": [
+        734,
+        3000
+      ],
+      "uses": [
+        {
+          "name": "hand_front",
+          "bone": "hand_front",
+          "z": 10,
+          "grip_texture": "hand_grip"
+        }
+      ]
+    },
+    "coat_tail": {
+      "group": "coat",
+      "from": "coat_root",
+      "to": "coat_mid",
+      "mode": "bone",
+      "pivot": "coat_root",
+      "uses": [
+        {
+          "name": "coat_tail",
+          "bone": "coat_1",
+          "z": 4,
+          "root_attach": true,
+          "bend_partner": "coat_2"
+        }
+      ]
+    },
+    "coat_far": {
+      "group": "coat_far",
+      "from": "coat_root",
+      "to": "coat_mid",
+      "mode": "bone",
+      "pivot": "coat_root",
+      "uses": [
+        {
+          "name": "coat_far",
+          "bone": "coat_1",
+          "z": -8,
+          "root_attach": true,
+          "bend_partner": "coat_2"
+        }
+      ]
+    },
+    "hand_left": {
+      "group": "arm",
+      "from": "palm",
+      "to": "fingertip",
+      "mode": "hand",
+      "pivot": "palm",
+      "y": [
+        734,
+        3000
+      ],
+      "uses": [
+        {
+          "name": "hand_back",
+          "bone": "hand_back",
+          "z": -6,
+          "tint": 0.85,
+          "grip_texture": "hand_left_grip"
+        }
+      ]
+    },
+    "hand_grip": {
+      "group": "arm",
+      "from": "palm",
+      "to": "fingertip",
+      "mode": "hand",
+      "pivot": "palm",
+      "y": [
+        734,
+        3000
+      ],
+      "uses": [],
+      "grasp": [
+        487.3,
+        833.0
+      ]
+    },
+    "hand_left_grip": {
+      "group": "arm",
+      "from": "palm",
+      "to": "fingertip",
+      "mode": "hand",
+      "pivot": "palm",
+      "y": [
+        734,
+        3000
+      ],
+      "uses": [],
+      "grasp": [
+        488.3,
+        818.7
+      ]
+    }
+  },
+  "glow": {},
+  "bones": [
+    {
+      "name": "hip",
+      "parent": "",
+      "from": "ground_hip"
+    },
+    {
+      "name": "chest",
+      "parent": "hip",
+      "at": "waist"
+    },
+    {
+      "name": "neck",
+      "parent": "chest",
+      "at": "neck"
+    },
+    {
+      "name": "head",
+      "parent": "neck",
+      "at": "head"
+    },
+    {
+      "name": "arm_back_upper",
+      "parent": "chest",
+      "at": "shoulder",
+      "dx": -0.6,
+      "tip": "elbow"
+    },
+    {
+      "name": "arm_back_lower",
+      "parent": "arm_back_upper",
+      "tip": "palm"
+    },
+    {
+      "name": "hand_back",
+      "parent": "arm_back_lower",
+      "tip": "fingertip"
+    },
+    {
+      "name": "arm_front_upper",
+      "parent": "chest",
+      "at": "shoulder",
+      "dx": 0.0,
+      "tip": "elbow"
+    },
+    {
+      "name": "arm_front_lower",
+      "parent": "arm_front_upper",
+      "tip": "palm"
+    },
+    {
+      "name": "hand_front",
+      "parent": "arm_front_lower",
+      "tip": "fingertip"
+    },
+    {
+      "name": "leg_back_upper",
+      "parent": "hip",
+      "at": "hip",
+      "dx": -0.7,
+      "tip": "knee"
+    },
+    {
+      "name": "leg_back_lower",
+      "parent": "leg_back_upper",
+      "tip": "ankle"
+    },
+    {
+      "name": "foot_back",
+      "parent": "leg_back_lower"
+    },
+    {
+      "name": "leg_front_upper",
+      "parent": "hip",
+      "at": "hip",
+      "dx": 0.0,
+      "tip": "knee"
+    },
+    {
+      "name": "leg_front_lower",
+      "parent": "leg_front_upper",
+      "tip": "ankle"
+    },
+    {
+      "name": "foot_front",
+      "parent": "leg_front_lower"
+    },
+    {
+      "name": "coat_1",
+      "parent": "hip",
+      "at": "coat_root"
+    },
+    {
+      "name": "coat_2",
+      "parent": "coat_1",
+      "at": "coat_mid"
+    }
+  ],
+  "weapon_anchor": {
+    "bone": "chest",
+    "from": "waist",
+    "to": "shoulder",
+    "dx": 0.8,
+    "dy": 0.6,
+    "reach": 10.34
+  },
+  "stages": [
+    {
+      "name": "P",
+      "from": null,
+      "seed": 55953,
+      "mask": {
+        "groups": [
+          "arm"
+        ],
+        "grow": 16,
+        "polys": [
+          [
+            [
+              345,
+              240
+            ],
+            [
+              400,
+              212
+            ],
+            [
+              452,
+              240
+            ],
+            [
+              497,
+              330
+            ],
+            [
+              503,
+              440
+            ],
+            [
+              518,
+              600
+            ],
+            [
+              532,
+              740
+            ],
+            [
+              548,
+              800
+            ],
+            [
+              542,
+              900
+            ],
+            [
+              425,
+              900
+            ],
+            [
+              395,
+              780
+            ],
+            [
+              372,
+              640
+            ],
+            [
+              345,
+              530
+            ],
+            [
+              345,
+              330
+            ]
+          ]
+        ]
+      },
+      "prompt": "Remove the man's near arm entirely: the coat sleeve, the cuff with its buttons and the hand are gone. No arm, no sleeve, no hand, no skin and no armhole opening are drawn there. What was behind it is painted in: the side and the back edge of the long blue-grey wool overcoat as plain closed cloth, hanging straight from the shoulder past the hip, with a few thin vertical fold lines and one flat darker shadow; no pocket under the hand. Flat matte colour, hard-edged two-tone shading and bold black ink outlines exactly like the rest of the drawing. Everything else stays exactly unchanged."
+    }
+  ],
+  "neck_trim": true,
+  "refine": {
+    "defringe": {
+      "width": 2
+    },
+    "speckle": 600,
+    "smooth_alpha": {
+      "parts": [
+        "pelvis",
+        "torso",
+        "leg_upper",
+        "leg_lower",
+        "foot",
+        "arm_upper",
+        "arm_lower",
+        "hand"
+      ],
+      "sigma": 1.0
+    },
+    "fill_holes": {
+      "parts": [
+        "pelvis",
+        "torso",
+        "leg_upper",
+        "leg_lower",
+        "foot",
+        "arm_upper",
+        "arm_lower",
+        "hand",
+        "head"
+      ],
+      "max_area": 800
+    },
+    "close_fill": {
+      "parts": [
+        "hand",
+        "foot",
+        "arm_lower",
+        "arm_upper",
+        "torso",
+        "head",
+        "pelvis",
+        "leg_upper"
+      ],
+      "radius": 4
+    },
+    "inpaint": [
+      {
+        "part": "torso",
+        "poly": [
+          [
+            492,
+            360
+          ],
+          [
+            489,
+            391
+          ],
+          [
+            479,
+            418
+          ],
+          [
+            463,
+            440
+          ],
+          [
+            444,
+            454
+          ],
+          [
+            422,
+            458
+          ],
+          [
+            400,
+            454
+          ],
+          [
+            381,
+            440
+          ],
+          [
+            365,
+            418
+          ],
+          [
+            355,
+            391
+          ],
+          [
+            352,
+            360
+          ],
+          [
+            355,
+            330
+          ],
+          [
+            365,
+            303
+          ],
+          [
+            381,
+            281
+          ],
+          [
+            400,
+            267
+          ],
+          [
+            422,
+            262
+          ],
+          [
+            444,
+            267
+          ],
+          [
+            463,
+            281
+          ],
+          [
+            479,
+            303
+          ],
+          [
+            489,
+            330
+          ]
+        ],
+        "flat": true
+      }
+    ],
+    "underlap": [
+      {
+        "part": "torso",
+        "under": "head",
+        "inset": 0,
+        "poly": [
+          [
+            470,
+            152
+          ],
+          [
+            474,
+            122
+          ],
+          [
+            524,
+            122
+          ],
+          [
+            530,
+            160
+          ],
+          [
+            500,
+            170
+          ]
+        ]
+      },
+      {
+        "part": "torso",
+        "under": "head",
+        "poly": [
+          [
+            572,
+            192
+          ],
+          [
+            568,
+            209
+          ],
+          [
+            559,
+            223
+          ],
+          [
+            545,
+            233
+          ],
+          [
+            528,
+            236
+          ],
+          [
+            511,
+            233
+          ],
+          [
+            497,
+            223
+          ],
+          [
+            487,
+            209
+          ],
+          [
+            484,
+            192
+          ],
+          [
+            487,
+            175
+          ],
+          [
+            497,
+            161
+          ],
+          [
+            511,
+            151
+          ],
+          [
+            528,
+            148
+          ],
+          [
+            545,
+            151
+          ],
+          [
+            559,
+            161
+          ],
+          [
+            568,
+            175
+          ]
+        ]
+      },
+      {
+        "part": "torso",
+        "under": "head",
+        "poly": [
+          [
+            485,
+            198
+          ],
+          [
+            482,
+            213
+          ],
+          [
+            473,
+            226
+          ],
+          [
+            460,
+            235
+          ],
+          [
+            445,
+            238
+          ],
+          [
+            429,
+            235
+          ],
+          [
+            416,
+            226
+          ],
+          [
+            408,
+            213
+          ],
+          [
+            405,
+            198
+          ],
+          [
+            408,
+            183
+          ],
+          [
+            416,
+            170
+          ],
+          [
+            429,
+            161
+          ],
+          [
+            445,
+            158
+          ],
+          [
+            460,
+            161
+          ],
+          [
+            473,
+            170
+          ],
+          [
+            482,
+            183
+          ]
+        ]
+      },
+      {
+        "part": "torso",
+        "under": "arm_upper",
+        "poly": [
+          [
+            448,
+            302
+          ],
+          [
+            446,
+            312
+          ],
+          [
+            440,
+            320
+          ],
+          [
+            432,
+            326
+          ],
+          [
+            422,
+            328
+          ],
+          [
+            412,
+            326
+          ],
+          [
+            404,
+            320
+          ],
+          [
+            398,
+            312
+          ],
+          [
+            396,
+            302
+          ],
+          [
+            398,
+            292
+          ],
+          [
+            404,
+            284
+          ],
+          [
+            412,
+            278
+          ],
+          [
+            422,
+            276
+          ],
+          [
+            432,
+            278
+          ],
+          [
+            440,
+            284
+          ],
+          [
+            446,
+            292
+          ]
+        ]
+      }
+    ]
+  },
+  "dialog_portrait": {
+    "box": [
+      317,
+      4,
+      632,
+      319
+    ],
+    "out": "art/portraits/bian.png",
+    "size": 256
+  },
+  "springs": [
+    {
+      "bone": "coat_1",
+      "rest": 0.0,
+      "gain": 0.3,
+      "stiffness": 110,
+      "damping": 14,
+      "min": -0.12,
+      "max": 0.22,
+      "drape": "leg_front_upper",
+      "drape_gain": 0.8,
+      "drape_tip": "coat_2"
+    },
+    {
+      "bone": "coat_2",
+      "rest": 0.0,
+      "gain": 0.22,
+      "stiffness": 100,
+      "damping": 12,
+      "min": -0.1,
+      "max": 0.18
+    }
+  ],
+  "pose_parts": {
+    "low_kneel": {
+      "parts": [
+        "pelvis",
+        "leg_upper",
+        "coat_tail",
+        "coat_far"
+      ],
+      "switch": 0.1,
+      "slot_z": {
+        "pelvis": 4
+      },
+      "source": "art_src/characters/bian_poses/register.py"
+    }
+  },
+  "eye_states": {
+    "part": "head",
+    "half_texture": "head_half",
+    "closed_texture": "head_closed",
+    "timing": {},
+    "head_box": [
+      405,
+      0,
+      661,
+      256
+    ],
+    "sources": {
+      "original_head": {
+        "path": "art_src/characters/bian/07_refined/head.png",
+        "sha256": "360267aa3376e0e7b2084de338a72f5b2cbd99146b2545bdb50ad999c7e26a95"
+      },
+      "half": {
+        "path": "art_src/characters/bian/eyes/half.png",
+        "sha256": "5465139a90aea1bb6f5719fa00ed4a4d158dbec5cba53b8233159923044850c7"
+      },
+      "closed": {
+        "path": "art_src/characters/bian/eyes/closed.png",
+        "sha256": "9aed76df71911efe7826fec2261d9240c65026717c6074d7956e238c9b1ada86"
+      }
+    },
+    "eye_mask": [
+      [
+        566,
+        88
+      ],
+      [
+        593,
+        88
+      ],
+      [
+        593,
+        118
+      ],
+      [
+        566,
+        118
+      ]
+    ]
+  }
+}

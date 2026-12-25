@@ -1,0 +1,108 @@
+[
+  {
+    "step": "parts",
+    "seconds": 5362.1,
+    "outputs": [
+      "art_src\\characters\\bian_uncoated\\06_parts",
+      "art_src\\characters\\bian_uncoated\\06_parts\\ownership.png"
+    ]
+  },
+  {
+    "step": "refine",
+    "seconds": 7.5,
+    "outputs": [
+      "art_src\\characters\\bian_uncoated\\07_refined"
+    ]
+  },
+  {
+    "step": "parts",
+    "seconds": 6.3,
+    "outputs": [
+      "art_src\\characters\\bian_uncoated\\06_parts",
+      "art_src\\characters\\bian_uncoated\\06_parts\\ownership.png"
+    ]
+  },
+  {
+    "step": "refine",
+    "seconds": 7.8,
+    "outputs": [
+      "art_src\\characters\\bian_uncoated\\07_refined"
+    ]
+  },
+  {
+    "step": "refine",
+    "seconds": 7.5,
+    "outputs": [
+      "art_src\\characters\\bian_uncoated\\07_refined"
+    ]
+  },
+  {
+    "step": "damage",
+    "seconds": 0.0,
+    "outputs": []
+  },
+  {
+    "step": "textures",
+    "seconds": 9.9,
+    "outputs": [
+      "art\\characters\\bian_uncoated\\character.json",
+      "art\\rigs\\bian_uncoated.json",
+      "art\\characters\\bian_uncoated\\parts"
+    ]
+  },
+  {
+    "step": "normals",
+    "seconds": 418.5,
+    "outputs": [
+      "art\\characters\\bian_uncoated\\parts"
+    ]
+  },
+  {
+    "step": "import",
+    "seconds": 775.9,
+    "outputs": [
+      ".godot"
+    ]
+  },
+  {
+    "step": "textures",
+    "seconds": 8.9,
+    "outputs": [
+      "art\\characters\\bian_uncoated\\character.json",
+      "art\\rigs\\bian_uncoated.json",
+      "art\\characters\\bian_uncoated\\parts"
+    ]
+  },
+  {
+    "step": "textures",
+    "seconds": 8.9,
+    "outputs": [
+      "art\\characters\\bian_uncoated\\character.json",
+      "art\\rigs\\bian_uncoated.json",
+      "art\\characters\\bian_uncoated\\parts"
+    ]
+  },
+  {
+    "step": "normals",
+    "seconds": 1043.3,
+    "outputs": [
+      "art\\characters\\bian_uncoated\\parts"
+    ]
+  },
+  {
+    "step": "refine",
+    "seconds": 7.8,
+    "outputs": [
+      "art_src\\characters\\bian_uncoated\\07_refined"
+    ]
+  },
+  {
+    "step": "textures",
+    "seconds": 13.2,
+    "outputs": [
+      "art\\characters\\bian_uncoated\\character.json",
+      "art\\rigs\\bian_uncoated.json",
+      "art\\characters\\bian_uncoated\\parts"
+    ]
+  }
+]

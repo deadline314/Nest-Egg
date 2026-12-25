@@ -1,0 +1,113 @@
+[
+  {
+    "step": "parts",
+    "seconds": 6.1,
+    "outputs": [
+      "art_src\\characters\\bian\\06_parts",
+      "art_src\\characters\\bian\\06_parts\\ownership.png"
+    ]
+  },
+  {
+    "step": "refine",
+    "seconds": 5.8,
+    "outputs": [
+      "art_src\\characters\\bian\\07_refined"
+    ]
+  },
+  {
+    "step": "parts",
+    "seconds": 6.6,
+    "outputs": [
+      "art_src\\characters\\bian\\06_parts",
+      "art_src\\characters\\bian\\06_parts\\ownership.png"
+    ]
+  },
+  {
+    "step": "refine",
+    "seconds": 6.2,
+    "outputs": [
+      "art_src\\characters\\bian\\07_refined"
+    ]
+  },
+  {
+    "step": "refine",
+    "seconds": 6.7,
+    "outputs": [
+      "art_src\\characters\\bian\\07_refined"
+    ]
+  },
+  {
+    "step": "damage",
+    "seconds": 0.0,
+    "outputs": []
+  },
+  {
+    "step": "textures",
+    "seconds": 11.5,
+    "outputs": [
+      "art\\characters\\bian\\character.json",
+      "art\\rigs\\bian.json",
+      "art\\characters\\bian\\parts",
+      "art\\portraits\\bian.png"
+    ]
+  },
+  {
+    "step": "parts",
+    "seconds": 5.8,
+    "outputs": [
+      "art_src\\characters\\bian\\06_parts",
+      "art_src\\characters\\bian\\06_parts\\ownership.png"
+    ]
+  },
+  {
+    "step": "refine",
+    "seconds": 5.6,
+    "outputs": [
+      "art_src\\characters\\bian\\07_refined"
+    ]
+  },
+  {
+    "step": "textures",
+    "seconds": 10.2,
+    "outputs": [
+      "art\\characters\\bian\\character.json",
+      "art\\rigs\\bian.json",
+      "art\\characters\\bian\\parts",
+      "art\\portraits\\bian.png"
+    ]
+  },
+  {
+    "step": "textures",
+    "seconds": 9.4,
+    "outputs": [
+      "art\\characters\\bian\\character.json",
+      "art\\rigs\\bian.json",
+      "art\\characters\\bian\\parts",
+      "art\\portraits\\bian.png"
+    ]
+  },
+  {
+    "step": "normals",
+    "seconds": 1554.3,
+    "outputs": [
+      "art\\characters\\bian\\parts"
+    ]
+  },
+  {
+    "step": "refine",
+    "seconds": 9.6,
+    "outputs": [
+      "art_src\\characters\\bian\\07_refined"
+    ]
+  },
+  {
+    "step": "textures",
+    "seconds": 12.5,
+    "outputs": [
+      "art\\characters\\bian\\character.json",
+      "art\\rigs\\bian.json",
+      "art\\characters\\bian\\parts",
+      "art\\portraits\\bian.png"
+    ]
+  }
+]
