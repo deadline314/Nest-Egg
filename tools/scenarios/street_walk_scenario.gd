@@ -29,6 +29,10 @@ func run() -> void:
 	player = level.player
 	player.health.setup(999, 0.0)
 	await clear_enemies()
+	# 有視窗時準心讀系統游標（使用者正在用的滑鼠），鏡頭會偏到一邊；改用虛擬搖桿往前瞄。
+	AimInput.set_virtual_gamepad(player, true)
+	Input.action_press(&"aim_right")
+	level.hud.crosshair.modulate.a = 0.0
 	if _every > 0.0:
 		_shoot()
 	for leg in _walk.split("/"):
@@ -36,7 +40,6 @@ func run() -> void:
 		player.global_position = Vector2((float(stops[0]) + 0.5) * 16.0, (_row + 1) * 16.0 - 1.0)
 		player.velocity = Vector2.ZERO
 		snap_camera()
-		_aim_ahead()
 		await wait(0.6)
 		for stop in stops.slice(1):
 			await _go((float(stop.get_slice("*", 0)) + 0.5) * 16.0)
@@ -46,14 +49,6 @@ func run() -> void:
 		print("ACT %s done=%s" % [act.name, act.done])
 	_every = 0.0
 	await finish()
-
-
-## 準心放在人的前面一點：錄影時視窗看不見，滑鼠停在別處的話鏡頭會偏到一邊。
-func _aim_ahead() -> void:
-	var motion := InputEventMouseMotion.new()
-	motion.position = Vector2(get_window().size) * Vector2(0.6, 0.55)
-	motion.global_position = motion.position
-	Input.parse_input_event(motion)
 
 
 func _go(x: float) -> void:

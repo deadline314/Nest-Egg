@@ -320,6 +320,7 @@ def overpass():
                       (48, "station_wall", "03102", ["01302"], "00100")]
     # 地面剖面（NE-462）：鋼板地面上緣和本體一樣亮，路燈下的地面邊緣對比 0.75（門檻 1.00）；和第一章屋頂一樣畫鋼構的剖面。
     room.map_extra = getattr(room, 'map_extra', {})
+    room.map_extra["street_acts"] = ["res://data/street_acts/ch6_hot_door.json"]   # 漏電的鐵門（ST-90）
     room.map_extra["ground_section"] = {"style": "steel", "start": 14, "min_level": 0.16, "fade_depth": 260, "under_deck": 1.0, "fade": 0.6, "piles": [56, 104], "pipes": 0.5, "lip_shadow": 0.7}
     room.features = {"landmark": "鋼桁架與線況表", "loop": "平台和橋下維修道互通。", "vertical": "上層可看線況，下層可直接前往前庭。"}
     return room

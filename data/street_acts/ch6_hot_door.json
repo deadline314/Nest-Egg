@@ -1,0 +1,283 @@
+{
+ "_說明": "廣播站高架下層（ST-90 的 7-3）：守衛室的鐵門把手漏電，守衛戴上到手肘的橡膠手套才握住把手進去。沒有台詞。",
+ "flag": "ch6_act_hot_door",
+ "zone": [
+  36,
+  66
+ ],
+ "row": 19,
+ "leave": 26,
+ "until": "ch6_roof_resolved",
+ "cast": {
+  "guard": {
+   "npc": "res://data/npcs/ch6_gate_guard.tres",
+   "col": 63.4
+  }
+ },
+ "props": {
+  "frame": {
+   "texture": "res://art/environment/scene_props/door_parts/door_parts__steel_frame.png",
+   "scale": 0.232,
+   "grip": [
+    80,
+    340
+   ],
+   "at": [
+    59.3,
+    0
+   ]
+  },
+  "leaf": {
+   "texture": "res://art/environment/scene_props/door_parts/door_parts__steel_leaf.png",
+   "scale": [
+    0.2374,
+    0.2542
+   ],
+   "grip": [
+    0,
+    275
+   ],
+   "at": [
+    58.41,
+    4.3
+   ],
+   "layer": 1
+  }
+ },
+ "sparks": {
+  "handle": {
+   "at": [
+    59.63,
+    41
+   ],
+   "every": 0.9
+  }
+ },
+ "steps": [
+  {
+   "do": "wait",
+   "seconds": 0.8
+  },
+  {
+   "do": "walk",
+   "who": "guard",
+   "col": 61.1,
+   "speed": 38
+  },
+  {
+   "do": "wait",
+   "seconds": 0.9
+  },
+  {
+   "do": "reach",
+   "who": "guard",
+   "hand": "front",
+   "at": [
+    5,
+    38
+   ],
+   "time": 0.45
+  },
+  {
+   "do": "wait",
+   "seconds": 0.7
+  },
+  {
+   "do": "reach",
+   "who": "guard",
+   "hand": "front",
+   "at": [
+    8,
+    41
+   ],
+   "time": 0.4
+  },
+  {
+   "do": "reach",
+   "who": "guard",
+   "hand": "back",
+   "at": [
+    8,
+    41
+   ],
+   "time": 0.45
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  },
+  {
+   "do": "wear",
+   "who": "guard",
+   "parts": {
+    "arm_front_lower": "res://art/props/rubber_gloves/arm_lower.png",
+    "hand_front": "res://art/props/rubber_gloves/hand.png"
+   }
+  },
+  {
+   "do": "reach",
+   "who": "guard",
+   "hand": "back",
+   "at": [
+    3.5,
+    38
+   ],
+   "time": 0.5
+  },
+  {
+   "do": "wait",
+   "seconds": 0.65
+  },
+  {
+   "do": "reach",
+   "who": "guard",
+   "hand": "back",
+   "at": [
+    8,
+    41
+   ],
+   "time": 0.35
+  },
+  {
+   "do": "reach",
+   "who": "guard",
+   "hand": "front",
+   "at": [
+    8,
+    41
+   ],
+   "time": 0.35
+  },
+  {
+   "do": "wait",
+   "seconds": 0.45
+  },
+  {
+   "do": "wear",
+   "who": "guard",
+   "parts": {
+    "arm_back_lower": "res://art/props/rubber_gloves/arm_lower.png",
+    "hand_back": "res://art/props/rubber_gloves/hand.png"
+   }
+  },
+  {
+   "do": "reach",
+   "who": "guard",
+   "hand": "front",
+   "at": [
+    3.5,
+    38
+   ],
+   "time": 0.5
+  },
+  {
+   "do": "wait",
+   "seconds": 0.65
+  },
+  {
+   "do": "release",
+   "who": "guard",
+   "hand": "back",
+   "time": 0.3
+  },
+  {
+   "do": "release",
+   "who": "guard",
+   "hand": "front",
+   "time": 0.3
+  },
+  {
+   "do": "wait",
+   "seconds": 0.35
+  },
+  {
+   "do": "walk",
+   "who": "guard",
+   "col": 60.5,
+   "speed": 34
+  },
+  {
+   "do": "reach",
+   "who": "guard",
+   "hand": "front",
+   "at": [
+    10.5,
+    39.5
+   ],
+   "time": 0.45
+  },
+  {
+   "do": "wait",
+   "seconds": 1.1
+  },
+  {
+   "do": "sparks",
+   "sparks": "handle",
+   "on": false
+  },
+  {
+   "do": "sound",
+   "id": "door_steel_open",
+   "volume": -10
+  },
+  {
+   "do": "swing",
+   "prop": "leaf",
+   "to": 0.2,
+   "time": 0.7
+  },
+  {
+   "do": "wait",
+   "seconds": 0.25
+  },
+  {
+   "do": "release",
+   "who": "guard",
+   "hand": "front",
+   "time": 0.4
+  },
+  {
+   "do": "wait",
+   "seconds": 0.3
+  },
+  {
+   "do": "walk",
+   "who": "guard",
+   "col": 59.4,
+   "speed": 30
+  },
+  {
+   "do": "leave",
+   "who": "guard",
+   "time": 0.6
+  },
+  {
+   "do": "wait",
+   "seconds": 0.3
+  },
+  {
+   "do": "swing",
+   "prop": "leaf",
+   "to": 1,
+   "time": 0.45
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "sound",
+   "id": "door_steel_close",
+   "volume": -10
+  },
+  {
+   "do": "wait",
+   "seconds": 0.7
+  },
+  {
+   "do": "sparks",
+   "sparks": "handle",
+   "on": true
+  }
+ ]
+}

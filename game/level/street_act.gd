@@ -8,16 +8,19 @@ extends Node2D
 ##         沒有貼圖的寫 "box": [寬, 高] 與 "color"（門縫的光、影子），或 "glow": [寬, 高]（往外淡掉的一灘光，at 是中心），"lit": true 是自己會亮的
 ##         cast 寫 "here": true 的是地圖上本來就站在那裡的人，借來演，位置不動
 ##   until 有這個旗標以後就不再出現；not_while [從哪個旗標, 到哪個旗標]：這兩個之間先不出現（別人正在用這個地方）
+##         scale 可以寫 [寬, 高] 兩個倍率
+##   sparks {名字: {"at": [欄, 離地高度], "every": 隔幾秒噴一次}}：漏電的地方，開演前就一直噴，用 sparks 步驟開關
 ##   dogs  {名字: {"col": 柱子在哪一欄, "full": 繞滿幾圈, "turns": 開演時已經繞了幾圈, "window"}}：拴在柱子上的看門狗（TetheredDog）
 ##   before 開演前就做好的步驟（手上已經提著東西）；steps 依序做，每一步一個 "do"：
 ##     walk {who, col, speed}　face {who, dir}　pose {who, pose}　gesture {who, gesture, loop}
 ##     reach {who, hand, at: [前方, 離地高度], angle, time}　carry {who, hand, load}（垂手提著）　release {who, hand}
 ##     take {prop, who, hand, offset: [前方, 下方], angle}　put {prop, at: [欄, 離地高度], time}　hide {prop}
-##     feet {who, texture}（空白＝換回自己的）　say {scene}（說完才往下）　sound {id, volume}　wait {seconds}
+##     feet {who, texture}（空白＝換回自己的）　wear {who, parts: {部件名稱: 貼圖}}（戴手套、換袖子）　say {scene}（說完才往下）　sound {id, volume}　wait {seconds}
 ##     glow {prop, to, time}（亮暗 0～1）　slide {prop, at, time}
 ##     circle {dog, turns, time}（繞到第幾圈）　dog {dog, state}　lead {who, hand, dog}（牽著牠）　dog_walk {dog, col, time}（解開，走到那一欄）
-##     hang {prop, who, bone, offset}（掛在身上，跟著那根骨頭）　leave {who}（走出去，看不見了）
+##     hang {prop, who, bone, offset}（掛在身上，跟著那根骨頭）　leave {who, time}（走出去，看不見了；time＝慢慢走進暗處）
 ##     tilt {prop, who, hand}（扶著，底端不動，跟著手傾斜）　drop {prop, angle, time}（放手，倒到那個角度；0＝平躺，-90＝直立）
+##     swing {prop, to, time}（門片繞著握點那一邊轉開；1＝關著，越小開越大）　sparks {sparks, on}
 ##     flash {}（遠處一道閃電，雷聲隨後到）
 ##     song {id, at, volume}（那個位置開始放歌，放到離開這張地圖）
 ##     seen {}（看過了：後面只剩走掉，主角離開也不用重來）
@@ -29,10 +32,15 @@ const NEEDS := {"walk": ["who", "col"], "face": ["who", "dir"], "pose": ["who", 
 	"carry": ["who", "hand"], "release": ["who", "hand"], "take": ["prop", "who", "hand"], "put": ["prop", "at"], "hide": ["prop"], "feet": ["who", "texture"], "say": ["scene"],
 	"sound": ["id"], "wait": ["seconds"], "glow": ["prop", "to"], "slide": ["prop", "at"],
 	"circle": ["dog", "turns", "time"], "dog": ["dog", "state"], "lead": ["who", "hand", "dog"], "dog_walk": ["dog", "col", "time"],
-	"hang": ["prop", "who", "bone"], "leave": ["who"], "seen": [], "tilt": ["prop", "who", "hand"], "drop": ["prop", "angle"], "flash": [], "song": ["id", "at"]}
+	"hang": ["prop", "who", "bone"], "leave": ["who"], "seen": [], "tilt": ["prop", "who", "hand"], "drop": ["prop", "angle"], "wear": ["who", "parts"], "swing": ["prop", "to"], "sparks": ["sparks", "on"], "flash": [], "song": ["id", "at"]}
 const FEET: Array[StringName] = [&"foot_front", &"foot_back"]
 const LEAVE := 30.0
+## 漏電的聲音聽得到多遠（格）。
+const ZAP_REACH := 22.0
+const ZAP_VOLUME := -20.0
 const REACH_SLACK := 4.0
+## 一灘光的貼圖邊長。
+const SPOT := 64
 ## 歌聽得到多遠（格）。
 const SONG_REACH := 60.0
 
@@ -59,8 +67,10 @@ var _held := {}
 ## 扶著的長東西：名字 → [NpcActor, 哪隻手]；底端不動，跟著手的高低傾斜。
 var _tilts := {}
 var _level: Level
-## 原本的腳（換掉時才記）。
-var _own_feet: Dictionary[Sprite2D, Texture2D] = {}
+## 原本的腳、手與袖子（換掉時才記）。
+var _own_parts: Dictionary[Sprite2D, Texture2D] = {}
+## 漏電的地方：名字 → {node, on, wait}。
+var _sparks := {}
 ## 第幾次演；走掉或離開關卡就加一，還在等的步驟醒來看到號碼不對就停手。
 var _run := 0
 var _seen := false
@@ -104,6 +114,8 @@ static func problem_in(spec: Variant) -> String:
 			return "第 %d 步 %s 缺少 %s 其中一項" % [i, verb, NEEDS[verb]]
 		if step.has("who") and not cast.has(step["who"]) or step.has("prop") and not props.has(step["prop"]) or step.has("dog") and not (spec.get("dogs", {}) as Dictionary).has(step["dog"]):
 			return "第 %d 步 %s 指到沒有登記的人或東西" % [i, verb]
+		if step.has("sparks") and not (spec.get("sparks", {}) as Dictionary).has(step["sparks"]):
+			return "第 %d 步 sparks 指到沒有登記的地方" % i
 	return ""
 
 
@@ -167,6 +179,12 @@ func _ready() -> void:
 		_dogs[id] = dog
 	for id: String in _spec.get("props", {}):
 		_props[id] = _make_prop(_spec["props"][id])
+	for id: String in _spec.get("sparks", {}):
+		var sparks := LampSparks.new()
+		sparks.z_index = WorldLayers.ENTITY_BEHIND + 3
+		_entities.add_child(sparks)
+		sparks.global_position = _spot(_spec["sparks"][id]["at"])
+		_sparks[id] = {"node": sparks, "on": true, "wait": 0.0}
 	_set_up()
 	if GameState.has_flag(StringName(str(_spec["flag"]))):
 		_finish()
@@ -223,13 +241,28 @@ func _exit_tree() -> void:
 
 
 ## 手的位置每個畫面更新一次，拿著的東西在同一個畫面跟上。
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	for id: String in _held:
 		_carry(id)
 	for id: String in _tilts:
 		_props[id].rotation = _props[id].global_position.angle_to_point((_tilts[id][0] as NpcActor).palm(_tilts[id][1]))
 	for id: String in _leads:
 		_dogs[id].leash = (_leads[id][0] as NpcActor).palm(_leads[id][1])
+	for id: String in _sparks:
+		_leak(id, delta)
+
+
+## 隔一陣子噴一次火花；間隔長短不一。
+func _leak(id: String, delta: float) -> void:
+	var leak: Dictionary = _sparks[id]
+	leak["wait"] -= delta
+	if leak["wait"] > 0.0 or not leak["on"]:
+		return
+	leak["wait"] = float(_spec["sparks"][id].get("every", 1.0)) * randf_range(0.4, 1.6)
+	var node: LampSparks = leak["node"]
+	node.burst(randi())
+	if is_instance_valid(_player) and _player.global_position.distance_to(node.global_position) < ZAP_REACH * _layout.tile_size:
+		Sfx.play(&"zap", ZAP_VOLUME)
 
 
 func _physics_process(_delta: float) -> void:
@@ -276,17 +309,22 @@ func _set_up() -> void:
 		npc.halt()
 		if not member.get("here", false):
 			npc.show()
+			npc.modulate = Color.WHITE
 			npc.global_position.x = _at(float(member["col"])).x
 		npc.turn(npc.data.facing)
 		npc.act(&"")
 		npc.refresh_pose()
 		for hand in NpcHandRest.HANDS:
 			npc.reach({"hand": String(hand), "release": true, "time": 0.0})
-		_wear(npc, str(member.get("feet", "")))
+		_undress(npc)
+		_wear(npc, _both_feet(str(member.get("feet", ""))))
+	for id: String in _sparks:
+		_sparks[id]["on"] = true
 	for id: String in _props:
 		var at: Variant = _spec["props"][id].get("at")
 		_props[id].visible = at is Array
 		_props[id].rotation = 0.0
+		_props[id].scale = _prop_scale(_spec["props"][id])
 		_props[id].modulate = Color(str(_spec["props"][id].get("color", "#ffffff")))
 		if at is Array:
 			_props[id].global_position = _spot(at)
@@ -371,6 +409,9 @@ func _do(step: Dictionary, instant: bool) -> void:
 		"hang":
 			_take(step.merged({"hand": "back"}), npc)
 		"leave":
+			if not instant and step.has("time"):
+				create_tween().tween_property(npc, ^"modulate", Color(0.0, 0.0, 0.0, 0.0), time)
+				await _pause(time)
 			npc.hide()
 		"seen":
 			_mark_seen()
@@ -380,7 +421,14 @@ func _do(step: Dictionary, instant: bool) -> void:
 			_held.erase(step["prop"])
 			_props[step["prop"]].hide()
 		"feet":
-			_wear(npc, str(step["texture"]))
+			_wear(npc, _both_feet(str(step["texture"])))
+		"wear":
+			_wear(npc, step["parts"])
+		"swing":
+			var wide := _prop_scale(_spec["props"][step["prop"]]).x * float(step["to"])
+			create_tween().tween_property(_props[step["prop"]], ^"scale:x", wide, maxf(time, 0.01)).set_trans(Tween.TRANS_SINE)
+		"sparks":
+			_sparks[step["sparks"]]["on"] = bool(step["on"])
 		"glow":
 			create_tween().tween_property(_props[step["prop"]], ^"modulate:a", float(step["to"]), maxf(time, 0.01))
 		"slide":
@@ -526,42 +574,60 @@ func _check_reach(step: Dictionary, npc: NpcActor, time: float) -> void:
 		misses.append("%s %s %s 差 %.0f 像素" % [step["who"], step["hand"], step["at"], gap])
 
 
-func _wear(npc: NpcActor, texture_path: String) -> void:
-	var texture: Texture2D = null if texture_path.is_empty() else load(texture_path) as Texture2D
-	for foot in FEET:
-		var part := npc.contact_part(foot)
+func _both_feet(texture_path: String) -> Dictionary:
+	return {FEET[0]: texture_path, FEET[1]: texture_path}
+
+
+## 換上別的貼圖；空白＝換回自己的。
+func _wear(npc: NpcActor, parts: Dictionary) -> void:
+	for part_name: String in parts:
+		var part := npc.contact_part(StringName(part_name))
 		if part == null:
 			continue
-		if not _own_feet.has(part):
-			_own_feet[part] = part.texture
-		part.texture = texture if texture != null else _own_feet[part]
+		if not _own_parts.has(part):
+			_own_parts[part] = part.texture
+		var texture := load(str(parts[part_name])) as Texture2D if not str(parts[part_name]).is_empty() else null
+		part.texture = texture if texture != null else _own_parts[part]
+
+
+func _undress(npc: NpcActor) -> void:
+	for part: Sprite2D in _own_parts:
+		if npc.is_ancestor_of(part):
+			part.texture = _own_parts[part]
 
 
 func _make_prop(entry: Dictionary) -> Sprite2D:
 	var prop := Sprite2D.new()
 	prop.centered = false
+	prop.scale = _prop_scale(entry)
 	if entry.has("box"):
 		var pixel := Image.create_empty(1, 1, false, Image.FORMAT_RGBA8)
 		pixel.fill(Color.WHITE)
 		prop.texture = ImageTexture.create_from_image(pixel)
-		prop.scale = Vector2(entry["box"][0], entry["box"][1])
 		prop.modulate = Color(str(entry.get("color", "#ffffff")))
 	elif entry.has("glow"):
 		prop.texture = _soft_spot()
 		prop.offset = -prop.texture.get_size() * 0.5
-		prop.scale = Vector2(entry["glow"][0], entry["glow"][1]) / prop.texture.get_size()
 		prop.modulate = Color(str(entry.get("color", "#ffffff")))
 	else:
 		prop.texture = load(str(entry["texture"])) as Texture2D
 		var grip: Array = entry.get("grip", [0.0, 0.0])
 		prop.offset = -Vector2(grip[0], grip[1])
-		prop.scale = Vector2.ONE * float(entry.get("scale", 1.0))
 	if entry.get("lit", false):
 		LightKit.mark_emissive(prop)
 	prop.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	prop.z_index = WorldLayers.ENTITY_BEHIND + int(entry.get("layer", 0))
 	_entities.add_child(prop)
 	return prop
+
+
+static func _prop_scale(entry: Dictionary) -> Vector2:
+	if entry.has("box"):
+		return Vector2(entry["box"][0], entry["box"][1])
+	if entry.has("glow"):
+		return Vector2(entry["glow"][0], entry["glow"][1]) / SPOT
+	var size: Variant = entry.get("scale", 1.0)
+	return Vector2(size[0], size[1]) if size is Array else Vector2.ONE * float(size)
 
 
 ## 中間亮、往外淡掉的一灘光。
@@ -574,6 +640,8 @@ static func _soft_spot() -> Texture2D:
 	spot.fill = GradientTexture2D.FILL_RADIAL
 	spot.fill_from = Vector2(0.5, 0.5)
 	spot.fill_to = Vector2(1.0, 0.5)
+	spot.width = SPOT
+	spot.height = SPOT
 	return spot
 
 
