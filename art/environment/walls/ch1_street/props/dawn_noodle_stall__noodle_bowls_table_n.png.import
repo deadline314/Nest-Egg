@@ -1,0 +1,15 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+
+[deps]
+
+source_file="res://art/environment/walls/ch1_street/props/dawn_noodle_stall__noodle_bowls_table_n.png"
+
+[params]
+compress/mode=0
+compress/high_quality=false
+mipmaps/generate=false
+compress/normal_map=0
+process/size_limit=0
