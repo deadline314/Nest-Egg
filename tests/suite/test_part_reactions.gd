@@ -648,12 +648,14 @@ func _test_shield_throw() -> void:
 	await physics_frames(4)
 	var life := rusher.health.current
 	var whole: Texture2D = rusher.get(&"_carried").texture
+	var cracked: Texture2D = null
 	var shots := 0
 	while rusher.reaction == null and shots < 20:
 		shots += 1
 		rusher.hurtbox.receive(hit(1, false, rusher.global_position + Vector2(60.0 * rusher.facing, -20.0)))
 		if shots == 7:
-			check(rusher.get(&"_carried").texture != whole, "the shield cracks before it gives")
+			cracked = rusher.get(&"_carried").texture
+			check(cracked != whole, "the shield cracks before it gives")
 		await physics_frames(1)
 	check(shots == 9 and rusher.health.current == life, "it takes nine shots and costs him no life (%d)" % shots)
 	var unhurt := level.player.health.current
@@ -664,7 +666,7 @@ func _test_shield_throw() -> void:
 		flew = flew or not level.find_children("*", "ThrownShield", true, false).is_empty()
 		for debris: RigDebris in level.find_children("*", "RigDebris", true, false):
 			var sprite: Sprite2D = debris.get(&"_sprite")
-			lit = lit or (sprite.texture.resource_path.contains("shield") and sprite.material != null)
+			lit = lit or (sprite.texture == cracked and sprite.material != null)
 	check(lit, "the shield that bounces off her is lit like the one he held, not blown out")
 	check(flew and level.player.health.current < unhurt, "he throws the broken shield at her")
 	check(rusher.rig.contact_surface(&"riot_shield") == null and not rusher.call(&"_guard_active"), "and has nothing to hide behind any more")
