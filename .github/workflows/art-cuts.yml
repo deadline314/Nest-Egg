@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'tools/comfyui/**'
+      - 'tools/assets/*wall_plate.py'
       - 'art_src/characters/rin_hands/**'
       - 'art_src/characters/rin_worn_coat/**'
       - 'art_src/characters/rin_support_grip_22308/**'
@@ -13,6 +14,7 @@ on:
   pull_request:
     paths:
       - 'tools/comfyui/**'
+      - 'tools/assets/*wall_plate.py'
       - 'art_src/characters/rin_hands/**'
       - 'art_src/characters/rin_worn_coat/**'
       - 'art_src/characters/rin_support_grip_22308/**'
@@ -38,6 +40,7 @@ jobs:
       - name: Check source coverage, completion and existing cut contracts
         run: |
           python tools/comfyui/test_source_alpha.py
+          python tools/assets/test_wall_plate.py
           python tools/comfyui/test_refine_fill.py
           python tools/comfyui/test_joint_caps.py
           python tools/comfyui/test_pose_redraw.py
