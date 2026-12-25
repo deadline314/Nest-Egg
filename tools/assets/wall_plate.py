@@ -330,6 +330,32 @@ def ramp(done: np.ndarray) -> np.ndarray:
     return np.clip(1 - inside / OVERLAP, 0, 1).astype(np.float32)
 
 
+def cut_seam(old: np.ndarray, new: np.ndarray, weight: np.ndarray, plain: np.ndarray) -> np.ndarray:
+    """光禿的磚牆兩次畫的磚縫對不齊，淡入淡出會看到疊影：和左邊畫好的那一塊改成沿著最像的地方切開（一列一刀，上下相鄰的列最多差一格）。"""
+    width = OVERLAP
+    band = np.s_[:, :width]
+    mixed = (weight[band] < 1) & plain[band]
+    if not mixed.any(axis=1).mean() > 0.3:
+        return weight
+    cost = cv2.blur(np.abs(old[band].astype(np.float32) - new[band]).sum(2), (3, 3))
+    cost[~mixed] = 0
+    best = cost.copy()
+    for y in range(1, len(best)):
+        up = np.pad(best[y - 1], 1, constant_values=np.inf)
+        best[y] += np.minimum(np.minimum(up[:-2], up[1:-1]), up[2:])
+    margin = 8  # 不要貼著邊切
+    at, cut = margin + int(best[-1, margin:-margin].argmin()), np.zeros(len(best), int)
+    for y in range(len(best) - 1, -1, -1):
+        if y < len(best) - 1:
+            low = max(at - 1, margin)
+            at = low + int(best[y, low:min(at + 2, width - margin)].argmin())
+        cut[y] = at
+    hard = (np.arange(width)[None] >= cut[:, None]).astype(np.float32)
+    found = weight.copy()
+    found[band] = np.where(mixed, cv2.GaussianBlur(hard, (0, 0), 1.0), weight[band])
+    return found
+
+
 def areas(wall: np.ndarray, px: int) -> list[list[int]]:
     """整條牆分成幾群相連的房子，各自的範圍（世界像素）；天空不用畫。"""
     small = cv2.resize((wall[..., 3] > 0).astype(np.uint8), None, fx=1 / px, fy=1 / px, interpolation=cv2.INTER_NEAREST)
@@ -395,7 +421,7 @@ def paint(folder: Path, level: str, area: list[int], seed: int, limit: int, redo
             new = repaint(prompt, name, folder / "tiles", view, (((weight > 0) & near_wall) * 255).astype(np.uint8), seed, plain)
             if new is None:
                 continue
-            blend = weight[..., None]
+            blend = cut_seam(canvas[box][..., :3], new, weight, plain)[..., None]
             canvas[box][..., :3] = (canvas[box][..., :3] * (1 - blend) + new * blend).round().astype(np.uint8)
             done[box] = 255
             made += 1
