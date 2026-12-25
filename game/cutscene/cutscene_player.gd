@@ -951,6 +951,10 @@ func _do_actor(step: Dictionary) -> void:
 	actor.set_idle_actions(bool(step.get("fidget", false)), bool(step.get("hands_still", false)))
 	if step.has("jacket_off_flag"):
 		actor.wear_jacket(not GameState.has_flag(StringName(str(step["jacket_off_flag"]))))
+	if step.get("kind") == PlayerVisual.SKIN_ID:
+		var player := get_tree().get_first_node_in_group(&"player") as Player
+		if player != null and not player.is_dead():
+			actor.wear_by_health(player.health.ratio())
 	if step.has("soles_lit") and actor.rig != null:
 		actor.rig.set_soles_lit(step["soles_lit"] == true)
 	actor.speaker_id = StringName(str(step.get("speaker", id)))

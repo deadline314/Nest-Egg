@@ -227,6 +227,12 @@ func get_reduce_flashes() -> bool:
 	return value if typeof(value) == TYPE_BOOL else false
 
 
+## 主角的衣服會不會照血量破（NE-666）。只管外觀，血量和傷害不變。
+func get_torn_clothes() -> bool:
+	var value: Variant = get_value(DISPLAY_SECTION, "torn_clothes", true)
+	return value if typeof(value) == TYPE_BOOL else true
+
+
 func set_reduce_flashes(enabled: bool) -> void:
 	set_value(DISPLAY_SECTION, "reduce_flashes", enabled)
 	display_changed.emit()
@@ -365,6 +371,7 @@ func reset_display() -> void:
 	if _config.has_section_key(DISPLAY_SECTION, STORY_LANGUAGE_KEY):
 		_config.erase_section_key(DISPLAY_SECTION, STORY_LANGUAGE_KEY)
 	set_value(DISPLAY_SECTION, "quest_objective", true)
+	set_value(DISPLAY_SECTION, "torn_clothes", true)
 	set_value(DISPLAY_SECTION, "quest_arrows", true)
 	for key: String in FEEL_KEYS:
 		set_feel_scale(key, 1.0)

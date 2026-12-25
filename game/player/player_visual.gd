@@ -419,7 +419,7 @@ func light_soles(lit: bool) -> void:
 
 func on_health_changed(ratio: float, decreased: bool) -> void:
 	if rig != null:
-		rig.set_armor_ratio(ratio, decreased)
+		rig.wear_by_health(ratio, decreased)
 
 
 ## 揮砍軌跡開始。direction 是揮擊朝向（跟著準星的近戰武器會偏離水平）；零向量＝朝面向水平。

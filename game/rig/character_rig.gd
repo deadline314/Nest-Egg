@@ -130,6 +130,7 @@ var _fill := 1.0
 var _safe_lift := 0.0
 var _armor_visible := 0
 var _armor_ratio := 1.0
+var _health_worn := 1.0
 ## 最外層由誰決定：FOLLOWS 照生命（平常）、WORN 穿好、OFF 脫下來了。
 enum OuterLayer { FOLLOWS, WORN, OFF }
 var _outer_layer := OuterLayer.FOLLOWS
@@ -1128,7 +1129,7 @@ func set_armor_ratio(ratio: float, burst := true) -> void:
 	_armor_ratio = clampf(ratio, 0.0, 1.0)
 	var target := ceili(_armor_ratio * _armor.size())
 	if _outer_layer != OuterLayer.FOLLOWS:
-		target = _armor.size() - int(_outer_layer == OuterLayer.OFF)
+		target = _armor.size() if _outer_layer == OuterLayer.WORN else mini(target, _armor.size() - 1)
 	while _armor_visible > target:
 		var step := _armor[_armor.size() - _armor_visible]
 		_armor_visible -= 1
@@ -1149,6 +1150,19 @@ func set_armor_ratio(ratio: float, burst := true) -> void:
 	var broken := _armor_visible < _armor.size()
 	for base_part in _under:
 		_set_base_part_visible(base_part, broken)
+
+
+## 主角的衣服照血量破（NE-666）：關卡、選單、過場都走這裡，同一個血量就是同一種樣子。
+## 設定的「衣服破損」關掉就一直是完整的，切換當下就換；敵人的護甲走 set_armor_ratio，不受影響。
+func wear_by_health(ratio: float, burst := false) -> void:
+	_health_worn = clampf(ratio, 0.0, 1.0)
+	if not Settings.display_changed.is_connected(_refresh_clothes):
+		Settings.display_changed.connect(_refresh_clothes)
+	set_armor_ratio(_health_worn if Settings.get_torn_clothes() else 1.0, burst)
+
+
+func _refresh_clothes() -> void:
+	wear_by_health(_health_worn)
 
 
 ## 最外面那一層（最先脫落的那一步，例如凜的外套）穿好還是脫下來。說過一次以後就不再跟著生命變：

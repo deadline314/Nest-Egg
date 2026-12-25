@@ -25,6 +25,7 @@ func run() -> void:
 	_test_spring_problems()
 	await _test_ponytail_droop()
 	await _test_outer_layer()
+	await _test_worn_clothes()
 	await _test_rin_visible_cloth()
 
 
@@ -587,6 +588,47 @@ func _test_outer_layer() -> void:
 	rig.set_armor_ratio(1.0, false)
 	check(rig._armor_visible == all - 1 and not rig.is_outer_layer_worn(), "a hung jacket does not come back with full health")
 	rig.get_parent().queue_free()
+
+
+## 衣服照血量破（NE-666）：關卡、選單、過場同一種樣子；設定關掉馬上變完整，敵人的護甲不受影響。
+func _test_worn_clothes() -> void:
+	var level := await start_level(PropsSuite.level_data(), 2)
+	var hero := level.player._visual.rig
+	var menu := HdPortrait.new()
+	menu.size = Vector2(120, 200)
+	level.add_child(menu)
+	var actor := CutsceneActor.new()
+	level.add_child(actor)
+	actor.setup(&"rin", "rin", "", 1.0, "")
+	var health := level.player.health
+	for left: float in [1.0, 0.6, 0.3, 0.05]:
+		health.current = maxi(1, roundi(health.max_health * left))
+		level.player._on_health_changed(health.current, health.max_health)
+		menu.set_health_ratio(health.ratio())
+		actor.wear_by_health(health.ratio())
+		check(hero._armor_visible == menu._rig._armor_visible and hero._armor_visible == actor.rig._armor_visible,
+				"level, menu and cutscene show the same clothes at %d%% health" % roundi(left * 100.0))
+	var torn := hero._armor_visible
+	check(torn < hero.armor_count(), "low health tears the clothes")
+	health.current = health.max_health
+	level.player._on_health_changed(health.current, health.max_health)
+	check(hero._armor_visible == hero.armor_count(), "healed, her clothes are whole again")
+	health.current = 1
+	level.player._on_health_changed(health.current, health.max_health)
+	var before: Variant = Settings.get_value(Settings.DISPLAY_SECTION, "torn_clothes", true)
+	var enemy := await _rig("trooper", RigInput.new(), 2)
+	enemy.set_armor_ratio(0.0, false)
+	Settings.set_value(Settings.DISPLAY_SECTION, "torn_clothes", false)
+	Settings.display_changed.emit()
+	for rig: CharacterRig in [hero, menu._rig, actor.rig]:
+		check(rig._armor_visible == rig.armor_count(), "switched off, her clothes are whole at once")
+	check(enemy._armor_visible == 0 and health.current == 1, "enemy armour and her health stay as they were")
+	Settings.set_value(Settings.DISPLAY_SECTION, "torn_clothes", true)
+	Settings.display_changed.emit()
+	check(hero._armor_visible == torn, "switched on, the damage is back")
+	Settings.set_value(Settings.DISPLAY_SECTION, "torn_clothes", before)
+	enemy.get_parent().queue_free()
+	await end_level(level)
 
 
 func _test_spring_problems() -> void:
