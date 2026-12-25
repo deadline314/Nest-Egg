@@ -576,6 +576,7 @@ func _city_place(index: int, factor: float, named: Dictionary) -> void:
 	caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	caption.add_theme_constant_override(&"line_spacing", -3)
 	caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	caption.offset_top = QuestMapCityView.GABLE * factor * 0.5 if place["shape"] == "gable" else 0.0
 	# 中文、日文放不下一行時，兩行平均分，不留一個字在第二行。
 	var glyph := float(UiKit.caption_size())
 	var rows := ceilf(area_name.length() * glyph / rect.size.x)
@@ -587,7 +588,8 @@ func _city_place(index: int, factor: float, named: Dictionary) -> void:
 		_here_label(rect, place["here_above"])
 	var marks := ("◎" if target else "") + ("◆" if activated else "")
 	if not marks.is_empty():
-		var mark := _city_label(button, UiKit.heading(marks), UiStyle.color(&"accent"))
+		var mark := _city_label(button, UiKit.caption(marks), UiStyle.color(&"accent"))
+		caption.offset_bottom = -mark.get_minimum_size().y * 0.7  # 名字讓開底下的記號
 		mark.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 		mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		mark.offset_left = 3.0
@@ -1037,7 +1039,13 @@ func _draw() -> void:
 		var points := _lines[i]
 		if _line_colors[i] != WORLD_BLOCKED or points.size() < 2:
 			continue
-		var mid := points[points.size() / 2 - 1].lerp(points[points.size() / 2], 0.5)
+		var at := points.size() / 2
+		if _city != null:
+			# 示意圖的線可能在交叉處繞小半圓；× 放在最長的那一段上。
+			for index in range(1, points.size()):
+				if points[index].distance_to(points[index - 1]) > points[at].distance_to(points[at - 1]):
+					at = index
+		var mid := points[at - 1].lerp(points[at], 0.5)
 		draw_circle(mid, 5.5, UiStyle.color(&"panel").darkened(0.5))
 		draw_line(mid + Vector2(-3.5, -3.5), mid + Vector2(3.5, 3.5), WORLD_BLOCKED, 2.0)
 		draw_line(mid + Vector2(-3.5, 3.5), mid + Vector2(3.5, -3.5), WORLD_BLOCKED, 2.0)

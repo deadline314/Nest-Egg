@@ -10,6 +10,10 @@ const REVEAL_TIME := 0.7
 ## 斜屋頂的高度與右邊高出來的那一階（示意圖上的長度）。
 const GABLE := 8.0
 const STEP := Vector2(0.45, 11.0)
+## 填色只有淡淡一層（畫面以線性色彩混合，看起來比數字亮很多）。
+const FILL := 0.02
+const FILL_HERE := 0.055
+const FILL_KNOWN := 0.004
 const WAVE := Vector2(11.0, 2.0)
 const WAVE_ROWS := 2
 
@@ -102,14 +106,14 @@ func _draw() -> void:
 
 func _draw_place(index: int) -> void:
 	var points := _outlines[index]
-	var chosen := 0.12 if index == _chosen else 0.0
-	var width := (1.5 if index == _here else 1.0) + (1.0 if index == _chosen else 0.0)
+	var chosen := index == _chosen
+	var width := (1.5 if index == _here else 1.0) + (1.0 if chosen else 0.0)
 	var drawn := smoothstep(0.0, REVEAL_TIME, _reveal[index]) if _reveal.has(index) else 1.0 if index in _visited else 0.0
 	var color := QuestMapCanvas.HERE if index == _here else UiStyle.color(&"data")
-	draw_colored_polygon(points.slice(0, -1), Color(color if drawn > 0.0 else UiStyle.color(&"muted"), (0.2 if index == _here else 0.12) * drawn + 0.03 + chosen))
+	draw_colored_polygon(points.slice(0, -1), Color(color if drawn > 0.0 else UiStyle.color(&"muted"), (FILL_HERE if index == _here else FILL) * drawn + FILL_KNOWN + (FILL if chosen else 0.0)))
 	if drawn < 1.0:
 		for i in points.size() - 1:
-			draw_dashed_line(points[i], points[i + 1], Color(UiStyle.color(&"muted"), 0.55 + chosen * 2.0), width, 4.0, true, true)
+			draw_dashed_line(points[i], points[i + 1], Color(UiStyle.color(&"muted"), 0.8 if chosen else 0.55), width, 4.0, true, true)
 	if drawn > 0.0:
 		draw_polyline(part_of(points, drawn), color, width, true)
 
