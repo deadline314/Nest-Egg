@@ -1298,12 +1298,13 @@ def build_handoff():
     a.stand(4, 'P')
     a.stand(6, '↳')
     a.trigger(10, 'ch1_b_handoff')
+    a.trigger(12, 'ch1_g11_handoff_walk')   # 交完盤才成立：條件到了就從這裡接著播（NE-686）
     a.stand(18, '⌑')
     # 交接櫃跟著交盤的進度換樣子（NE-240）：藍燈等收件 → 收到盤、吐出回執 → 回執被拿走後亮綠燈。
     a.prop('handoff__commission_cabinet', 18, react='handoff_cabinet')
     a.stand(44, '↦')
     a.ceiling(14, 46, 4)
-    a.lamp(18, 14)
+    a.lamp(12, 14)   # 白燈照走過來的路；櫃子由自己的藍燈照，不被正上方的白燈洗淡（NE-686）
     # 雨棚外露天的那一段（BG-114/BG-124）：原本的牆畫滿亂竄的電路線與彩色小窗，改成一棟深色的窄樓，一扇鐵籠窗、一根水管。
     a.buildings = [(0, 'street_tower', '4434', ['1401'], '0120')]
     # 復原館門口（BG-20）：原本櫃子到門之間 26 格全空，也看不出那扇門是復原館。候診椅、排隊牌與牆牌

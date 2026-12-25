@@ -570,7 +570,7 @@ func _test_quest_markers() -> void:
 			var glyph := LevelBuilder.parse(data).cell(int(cell[0]), int(cell[1]))
 			if glyph != "&" and not (data.legend.has(glyph) and data.legend[glyph] is Resource):
 				misplaced.append("%s 的「%s」在 %s (%d,%d) 是 %s" % [quest.get("id"), step.get("title"), area, cell[0], cell[1], glyph])
-	check(steps >= 30 and misplaced.is_empty(), "every chapter 1 quest step points at what completes it (%d steps): %s" % [steps, misplaced])
+	check(steps >= 28 and misplaced.is_empty(), "every chapter 1 quest step points at what completes it (%d steps): %s" % [steps, misplaced])
 
 
 func _test_narrative() -> void:

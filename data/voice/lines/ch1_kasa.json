@@ -208,19 +208,21 @@
    ["ch1_b_handoff_01","就是亮藍燈的那個櫃子。旁邊就是復原館。","青いランプがついてるロッカーだよ。すぐ隣が復元館。","It's the locker with the blue light. The Restoration Hall's right next to it.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"指位置"}],
    ["ch1_b_handoff_02","復原館裡面有沒有毛巾可以借？","中でタオル借りられる？","Think they'd lend me a towel in there?",{"emotion":"tired","intensity":1,"volume":"normal","pace":"normal","contour":"question","note":"累了"}]
   ],
+  "ch1_t_handoff_accept": [
+   ["ch1_t_handoff_accept_01","回執印好了。我這邊也存了一份，紙的那張妳一定會弄濕。","受領証出たよ。こっちにも控え取っといた。紙のほうは絶対濡らすでしょ。","Receipt's out. I kept a copy too. You're going to get the paper one wet, I just know it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_t_handoff_accept_02","我哪次弄濕了？","いつ濡らしたよ？","When have I ever?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+  ],
   "ch1_t_handoff_receipt": [
    ["ch1_t_handoff_receipt_01","回執印好了。我這邊也存了一份，紙的那張妳一定會弄濕。","受領証出たよ。こっちにも控え取っといた。紙のほうは絶対濡らすでしょ。","Receipt's out. I kept a copy too. You're going to get the paper one wet, I just know it.",{"emotion":"tease","intensity":1,"volume":"normal","pace":"fast","contour":"statement","note":"帶笑虧她"}],
    ["ch1_t_handoff_receipt_02","我哪次弄濕了？","いつ濡らしたよ？","When have I ever?",{"emotion":"tease","intensity":1,"volume":"normal","pace":"normal","contour":"question","note":"馬上頂回去"}]
   ],
-  "ch1_t_handoff_summary_prompt": [
-   ["ch1_t_handoff_summary_prompt_01","等一下，盤裡有一筆帳怪怪的，少了一張單子。我們要不要先抄一份？","待って、ディスクに変な記録がある。伝票が一枚足りないんだ。先に写しを取っとく？","Hold on, one of these entries looks wrong. It's missing a slip. Want to make a copy first?",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"question","note":"順口一問"}]
-  ],
-  "ch1_t_handoff_summary": [
-   ["ch1_t_handoff_summary_01","燈跟我說了，市場修繕那筆錢找不到付款的單子。妳明天到屋頂來，我們再講。","灯から聞いたよ。市場の修繕費、払った伝票がないんだって？　明日、屋上で話そう。","Wick told me. Nobody can find the payment slip for the market repairs. Come up to the roof tomorrow and we'll talk.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"接了通訊進來，聲音裡有風"}],
-   ["ch1_t_handoff_summary_02","那是根本沒有付，還是有人收了錢不承認？","払ってないのか、誰かが受け取って知らん顔してるのか、どっち？","So did they never pay, or did somebody take the money and keep quiet?",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"question","note":"直接問"}],
-   ["ch1_t_handoff_summary_03","我哪知道啊，我只知道少了一張紙。小鬼，別人的帳妳不要亂猜。","知るもんか、紙が一枚足りないだけさ。お嬢、人の帳簿のことを当てずっぽうで言うんじゃないよ。","How should I know? All I know is we're one piece of paper short. Don't go guessing about other people's books, kid.",{"emotion":"cold","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"把話收住，不亂猜"}],
-   ["ch1_t_handoff_summary_04","妳冷到牙齒在抖，我這邊都聽得到。旁邊那間有賣熱湯，先去喝一碗啦。","隣の店に熱いスープがあるよ。飲んできな、歯がガチガチ鳴ってるのがこっちまで聞こえてる。","Your teeth are chattering so loud I can hear it from here. Place next door sells hot soup. Go get a bowl.",{"emotion":"tease","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"叮嚀裡帶玩笑"}],
-   ["ch1_t_handoff_summary_05","一碗要多少錢？","いくら？","How much?",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"question","note":"已經在看那間店"}]
+  "ch1_g11_handoff_walk": [
+   ["ch1_g11_handoff_walk_01","等一下，盤裡有一筆帳怪怪的，少了一張單子。我先抄一份下來。","待って、ディスクに変な記録がある。伝票が一枚足りないんだ。先に写しを取っとくね。","Hold on, one of these entries looks wrong. It's missing a slip. I'll make a copy first.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"順口一提"}],
+   ["ch1_g11_handoff_walk_02","燈跟我說了，市場修繕那筆錢找不到付款的單子。妳明天到屋頂來，我們再講。","灯から聞いたよ。市場の修繕費、払った伝票がないんだって？　明日、屋上で話そう。","Wick told me. Nobody can find the payment slip for the market repairs. Come up to the roof tomorrow and we'll talk.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"接了通訊進來，聲音裡有風"}],
+   ["ch1_g11_handoff_walk_03","那是根本沒有付，還是有人收了錢不承認？","払ってないのか、誰かが受け取って知らん顔してるのか、どっち？","So did they never pay, or did somebody take the money and keep quiet?",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"question","note":"直接問"}],
+   ["ch1_g11_handoff_walk_04","我哪知道啊，我只知道少了一張紙。小鬼，別人的帳妳不要亂猜。","知るもんか、紙が一枚足りないだけさ。お嬢、人の帳簿のことを当てずっぽうで言うんじゃないよ。","How should I know? All I know is we're one piece of paper short. Don't go guessing about other people's books, kid.",{"emotion":"cold","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"把話收住，不亂猜"}],
+   ["ch1_g11_handoff_walk_05","妳冷到牙齒在抖，我這邊都聽得到。旁邊那間有賣熱湯，先去喝一碗啦。","隣の店に熱いスープがあるよ。飲んできな、歯がガチガチ鳴ってるのがこっちまで聞こえてる。","Your teeth are chattering so loud I can hear it from here. Place next door sells hot soup. Go get a bowl.",{"emotion":"tease","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"叮嚀裡帶玩笑"}],
+   ["ch1_g11_handoff_walk_06","一碗要多少錢？","いくら？","How much?",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"question","note":"已經在看那間店"}]
   ],
   "ch1_t_handoff_revisit": [
    ["ch1_t_handoff_revisit_01","交完就可以收工啦，妳還站在那邊幹嘛。","渡したら終わりだよ。何突っ立ってんだい。","It's handed in, you're done. What are you still standing there for?",{"emotion":"tease","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"趕她走"}]

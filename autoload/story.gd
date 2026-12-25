@@ -62,6 +62,8 @@ const OFFICE_CHAIN_ORIGINS := {
 ## 對話長度守則（見 design/04-story/STORY.md）：過場每段至多 6 句，通訊每段 1～2 句。
 const MAX_CINEMATIC_LINES := 6
 const MAX_RADIO_LINES := 2
+## 邊走邊聽的通訊（follows，NE-686）不擋路，可以說得長一點。
+const MAX_FOLLOWING_LINES := 6
 const MAX_DIALOGUE_LINES := 8
 ## 氣泡守則（見 skill chapter-design）：一段 ≤ 4 句、每句 ≤ 30 字；戰鬥中的 bark ≤ 2 句、每句 ≤ 16 字。
 const MAX_BUBBLE_LINES := 4
@@ -468,6 +470,8 @@ func validate() -> PackedStringArray:
 		var mode := str(scene.get("mode", "radio"))
 		if scene.has("dismissible") and (typeof(scene["dismissible"]) != TYPE_BOOL or (scene["dismissible"] and not _can_dismiss_radio(scene))):
 			problems.append("場景 %s 的 dismissible 只支援不凍結、沒有結果與後續場景的通訊" % scene_id)
+		if scene.has("follows") and (scene["follows"] != true or mode != String(MODE_RADIO) or ["freeze", "results", "set_flags", "then"].any(func(key: String) -> bool: return scene.has(key))):
+			problems.append("場景 %s 的 follows 只支援不凍結、沒有結果與後續場景的通訊" % scene_id)
 		if scene.has("map_interaction"):
 			if typeof(scene["map_interaction"]) != TYPE_BOOL:
 				problems.append("場景 %s 的 map_interaction 必須是布林值" % scene_id)
@@ -696,7 +700,7 @@ func _line_limit(mode: String, scene: Dictionary = {}) -> int:
 			return MAX_CINEMATIC_LINES
 		String(MODE_DIALOGUE):
 			return MAX_DIALOGUE_LINES
-	return MAX_RADIO_LINES
+	return MAX_FOLLOWING_LINES if _is_following(scene) else MAX_RADIO_LINES
 
 
 func has_scene(id: StringName) -> bool:
@@ -1095,18 +1099,41 @@ func reset_active_presentation(reason: StringName = &"leave") -> void:
 		if not _completed.has(queued.id):
 			_seen.erase(queued.id)
 		_complete_request(queued.request, false)
-	for id: StringName in _passive_requests:
+	# 走進下一區：邊走邊聽的通訊接著說（follows，NE-686），其他通訊照常取消。
+	var kept: Array[StringName] = []
+	var kept_contexts := {}
+	for id: StringName in _passive_requests.keys():
+		if reason == &"route" and _follows(id):
+			kept.append(id)
+			for request in _passive_requests[id]:
+				if _passive_contexts.has(request):
+					kept_contexts[request] = _passive_contexts[request]
+			continue
 		if not _completed.has(id):
 			_seen.erase(id)
 		var requests: Array = _passive_requests[id]
 		for request in requests:
 			_complete_request(request, false)
-	_passive_requests.clear()
-	_passive_contexts.clear()
+		_passive_requests.erase(id)
+	_passive_contexts.assign(kept_contexts)
 	if is_instance_valid(_layer):
-		_layer.cancel_radio()
+		_layer.cancel_radio(kept)
 	_resetting_presentation = false
 	presentation_reset.emit(reason)
+
+
+## 邊走邊聽的通訊：不凍結、沒有結果，換區不斷，跟人面對面說話時收掉。
+func _follows(id: StringName) -> bool:
+	return _is_following(_scenes.get(String(id), {}))
+
+
+static func _is_following(scene: Dictionary) -> bool:
+	return scene.get("follows", false) == true
+
+
+## 走過觸發點時條件還沒成立、之後要補播的通訊。
+func waits_to_follow(id: StringName) -> bool:
+	return _follows(id) and not _seen.has(id) and not scene_available(id)
 
 
 ## 說話的東西壞了：還沒說完的通訊直接收掉（見 DialogueLayer.cut_radio）。
@@ -1131,7 +1158,7 @@ func set_bubble_host(host: MapBubbles) -> void:
 		host.tree_exiting.connect(func() -> void:
 			if _bubble_host == host:
 				_bubble_host = null
-				reset_active_presentation(), CONNECT_ONE_SHOT)
+				reset_active_presentation(&"route"), CONNECT_ONE_SHOT)  # 舊的那一區收掉；邊走邊聽的留著
 
 
 ## 玩家不想聽完：收掉這幾個場景的氣泡，等它們的人立刻往下走。
@@ -1383,6 +1410,8 @@ func _start_cinematic(id: StringName, context: Dictionary = {}, request := 0, sk
 		for key: Variant in facts:
 			outcomes.context_facts[str(key)] = true
 		_context_request = request
+	if _presentation_context.get("framing_source") == "person" and _passive_requests.keys().any(_follows):
+		cut_radio()
 	scene_started.emit(id, MODE_ANIMATED if animated else MODE_CINEMATIC)
 	# 「略過過場動畫」只略過看的部分：要玩家做決定的場景照常播，不然預設選項會讓出門、交付這類決定永遠選不到。
 	if skip_tail or auto_skip or (Settings.get_skip_cutscenes() and not cancels_on_skip(id) and not offers_choice(scene)):

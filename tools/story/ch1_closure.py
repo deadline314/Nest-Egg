@@ -145,6 +145,7 @@ class Segment:
     reference_items: tuple[str, ...] = ()
     cancel_choice_on_back: bool = False
     repeats: bool = False             # 牆上的紙、桌上的本子：看過還能再看 (結果旗標只是記住「看過」)
+    follows: bool = False             # 通訊：邊走邊聽，不暫停、換區不斷，跟人面對面說話時收掉
     budget: float = 0.0               # 預估秒數上限（CutsceneChecker.estimate_seconds）；自己帶舞台的段落才寫
 
 
@@ -379,39 +380,35 @@ def _opening(source):
 def _handoff(source):
     source.add("ch1_b_handoff", "F03", (("lamp", "就是亮藍燈的那個櫃子。旁邊就是復原館。"), ("rin", "復原館裡面有沒有毛巾可以借？")),
         binding="cabinet", mode="bubbles", when=item("ch1_data_disk"))
-    source.add("ch1_t_handoff_confirm", "F03", (("terminal", "請確認交付資料盤，接收完成後原盤由委託方保管。"),),
-        binding="cabinet", when=all_of(flag("ledger_disk_obtained"), item("ch1_data_disk"), negate(flag("ch1_disk_delivered"))),
-        options=(Option("deliver", "把資料盤交出去", "ch1_t_handoff_accept", "報酬800，隔天早上核對。原盤交給委託方保管。"),
-                 Option("return", "先退出", None, "盤還在你身上，也拿不到回執。")))
-    source.add("ch1_t_handoff_accept", "F03", steps=[dict(do="world_action", id="handoff_insert"),
-        say("terminal", "資料盤已接收，徽章與委託編號一致。驗收回執已建立。")], mode="animated",
-        binding="cabinet", when=all_of(item("ch1_data_disk"), negate(flag("ch1_disk_delivered"))),
-        completion=(transfer("ch1_data_disk", "dock_commission_cabinet"), set_flag("ch1_disk_delivered")),
-        staging="明確交付才手放盤入有支撐插口；鎖聲一次。這一完成段尾原子移盤，先前動畫不落盤。")
-    source.add("ch1_t_handoff_receipt_prompt", "F03", (("terminal", "原盤已接收，請取驗收回執。"),),
-        binding="cabinet", when=all_of(flag("ch1_disk_delivered"), negate(flag("ch1_disk_receipt_taken"))),
-        options=(Option("take", "拿驗收回執", "ch1_t_handoff_receipt", "拿回執和電子副本，錢明天才領。"),
-                 Option("return", "先退出", None, "回執留在櫃子裡，之後可以回來拿。")))
-    source.add("ch1_t_handoff_receipt", "F03", steps=[dict(do="world_action", id="handoff_take_paper"), *beats(
+    # 交盤是一次動作（NE-686）：放盤、櫃子吐回執、順手拿走，中間沒有選單；結果在段尾一次寫入。
+    # 回執與摘要兩段只留給舊存檔（盤已交、東西還沒拿齊）補完，正常流程不會再走到。
+    papers = (grant("ch1_delivery_receipt"), set_flag("ch1_disk_receipt_taken"))
+    summary = (grant("ch1_market_summary"), set_flag("ch1_market_summary_known"), set_flag("ch1_handoff_done"))
+    take = (dict(do="world_action", id="handoff_take_paper"), *beats(
         ("lamp", "回執印好了。我這邊也存了一份，紙的那張妳一定會弄濕。"),
-        ("rin", "我哪次弄濕了？"))], binding="cabinet", mode="animated",
+        ("rin", "我哪次弄濕了？")))
+    source.add("ch1_t_handoff_accept", "F03", steps=[dict(do="world_action", id="handoff_insert"),
+        dict(say("terminal", "資料盤已接收，徽章與委託編號一致。驗收回執已建立。"), auto=0.5), *take], mode="animated",
+        binding="cabinet", when=all_of(item("ch1_data_disk"), negate(flag("ch1_disk_delivered"))),
+        completion=(transfer("ch1_data_disk", "dock_commission_cabinet"), set_flag("ch1_disk_delivered"), *papers, *summary),
+        staging="手放盤入插口；鎖聲一次，紙捲同時伸出，凜取乾紙收好。整段結束才一次落盤，中途取消等於沒交。")
+    source.add("ch1_t_handoff_receipt", "F03", steps=list(take), binding="cabinet", mode="animated",
         when=all_of(flag("ch1_disk_delivered"), negate(flag("ch1_disk_receipt_taken"))),
-        completion=(grant("ch1_delivery_receipt"), set_flag("ch1_disk_receipt_taken")),
-        staging="紙捲伸出，凜取乾紙夾筆記。文件全文在背包，取紙段尾同存。")
-    source.add("ch1_t_handoff_summary_prompt", "F03", (("lamp", "等一下，盤裡有一筆帳怪怪的，少了一張單子。我們要不要先抄一份？"),),
-        binding="cabinet", when=all_of(flag("ch1_disk_receipt_taken"), negate(flag("ch1_market_summary_known"))),
-        options=(Option("save", "抄一份帶走", "ch1_t_handoff_summary", "記下批號 M17，還有缺的那張單子。"),
-                 Option("return", "先退出", None, "回執在你身上，之後可以回來存摘要。")))
-    source.add("ch1_t_handoff_summary", "F03", (
+        completion=(*papers, *summary), staging="舊存檔：盤已交、回執還在出紙口。")
+    source.add("ch1_t_handoff_summary", "F03", steps=beats(("terminal", "驗收紀錄已保存。報酬於明天早上發放，請洽您的介紹人。")),
+        binding="cabinet", mode="animated",
+        when=all_of(flag("ch1_disk_delivered"), flag("ch1_disk_receipt_taken"), negate(flag("ch1_market_summary_known"))),
+        completion=summary, staging="舊存檔：回執已拿、摘要還沒存。")
+    # 走去復原館的路上講，邊走邊聽；跟著進門，走到阿梨面前就停。
+    source.add("ch1_g11_handoff_walk", "F03", (
+        ("lamp", "等一下，盤裡有一筆帳怪怪的，少了一張單子。我先抄一份下來。"),
         ("egret", "燈跟我說了，市場修繕那筆錢找不到付款的單子。妳明天到屋頂來，我們再講。"),
         ("rin", "那是根本沒有付，還是有人收了錢不承認？"),
         ("egret", "我哪知道啊，我只知道少了一張紙。小鬼，別人的帳妳不要亂猜。"),
-        # ST-68：拿掉兩句流程話（批號與摘要用途已在選項說明與摘要文件裡），交盤後的戲留給人。
+        # ST-68：拿掉兩句流程話（批號與摘要用途已在摘要文件裡），交盤後的戲留給人。
         ("egret", "妳冷到牙齒在抖，我這邊都聽得到。旁邊那間有賣熱湯，先去喝一碗啦。"),
-        ("rin", "一碗要多少錢？")), binding="cabinet",
-        when=all_of(flag("ch1_disk_delivered"), flag("ch1_disk_receipt_taken"), negate(flag("ch1_market_summary_known"))),
-        completion=(grant("ch1_market_summary"), set_flag("ch1_market_summary_known"), set_flag("ch1_handoff_done")),
-        staging="只顯完整待查摘要，沒有已付120答案或父女姓名。凜按紙角收筆記。")
+        ("rin", "一碗要多少錢？")), binding="cabinet", mode="radio", follows=True,
+        when=all_of(flag("ch1_handoff_done"), negate(flag("ch1_met_ali"))))
     source.add("ch1_t_handoff_revisit", "F03", (("terminal", "驗收紀錄已保存。報酬於明天早上發放，請洽您的介紹人。"),
         ("egret", "交完就可以收工啦，妳還站在那邊幹嘛。")), binding="cabinet", when=flag("ch1_handoff_done"))
 
@@ -802,8 +799,7 @@ def _quests(source):
              step("打開水閘，往倉庫裡面走", "ch1_flood_gate_open", "flood"), step("打開保險箱，取出資料盤", "ledger_disk_obtained", "disk_pickup")),
             ("ch1_heard_brief",), ("ch1_heard_brief",), "還沒聽鷺講完。", "上屋頂找鷺，聽她講完怎麼回來。", completion_requires_steps=True),
         Quest("ch1_handoff_disk", "main", "把資料盤交到館外交接櫃", "從倉庫上層的出口走，就會到復原館外。櫃子收了盤會給你回執，明天早上拿它領錢。", "", "ch1_handoff_done",
-            (step("從樓上的出口走，把盤放進館外的交接櫃", "ch1_disk_delivered", "cabinet"), step("從交接櫃拿驗收回執", "ch1_disk_receipt_taken", "cabinet"),
-             step("在交接櫃把有問題的那筆帳抄下來", "ch1_handoff_done", "cabinet")), ("ledger_disk_obtained",), ("ledger_disk_obtained",), "還沒拿到資料盤。", "回保險箱拿盤。盤已經交了，可以到櫃子補印回執。"),
+            (step("從樓上的出口走，把盤放進館外的交接櫃", "ch1_handoff_done", "cabinet"),), ("ledger_disk_obtained",), ("ledger_disk_obtained",), "還沒拿到資料盤。", "回保險箱拿盤。盤已經交了，到櫃子拿回執。"),
         Quest("ch1_close_evening", "main", "忙完了，去吃點東西", "盤交出去了。復原館的燈還亮著，吧台有賣湯。", "", "ch1_supper_done",
             (step("進復原館，跟吧台的人點東西", "ch1_met_ali", "ali_lounge"), step("問阿梨怎麼還沒回家", "ch1_lounge_evening_done", "ali_lounge"),
              step("到麵攤，決定要不要留下來", "ch1_supper_done", "ali_stall")), ("ch1_handoff_done",), ("ch1_handoff_done",), "還沒決定要不要留下來。", "到麵攤找阿梨。錢不夠可以先欠著。"),
@@ -933,6 +929,8 @@ def validate_source(source: ProductionSource) -> list[str]:
         references = _condition_flags(segment.when)
         spoken = [entry for entry in segment.steps if entry.get("do") == "say"]
         limit = {"radio": 2, "bubbles": 4, "dialogue": 8, "animated": 16}.get(segment.mode)
+        if segment.follows and segment.mode == "radio":
+            limit = 6   # 邊走邊聽，不擋路（Story.MAX_FOLLOWING_LINES）
         if limit is None or len(spoken) > limit:
             problems.append(f"{where}: {len(spoken)} lines exceeds {segment.mode} limit {limit}")
         for index, entry in enumerate(segment.steps):

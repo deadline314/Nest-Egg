@@ -96,6 +96,8 @@ var _death_can_continue := true
 var _boss_spawned := false
 var _finished := false
 var _next_story_trigger := 0
+## 走過時條件還沒成立、成立後要補播的隨行通訊（NE-686）。
+var _waiting_radio: Array[StringName] = []
 ## 持久世界（LevelData.persistent_world）：本輪的世界狀態跨區域與死亡保留。
 var _persistent := false
 ## 穿過哪個出入口進來（空白＝不是穿過出入口進來的）。
@@ -519,6 +521,9 @@ func _physics_process(delta: float) -> void:
 	if not _initialization_complete or _layout == null or not is_instance_valid(player):
 		return
 	_check_story_triggers()
+	if not _waiting_radio.is_empty() and not Story.waits_to_follow(_waiting_radio.back()):
+		Story.cut_radio()  # 走到這裡之前那段沒說完的話已經過時了
+		Story.play(_waiting_radio.pop_back())
 	_put_gun_away()
 	_update_lighting_events()
 	if _arena_triggered or _layout.arena_x < 0.0:
@@ -729,7 +734,10 @@ func _check_story_triggers() -> void:
 		var trigger: Dictionary = _layout.story_triggers[_next_story_trigger]
 		if player.global_position.x < trigger["x"]:
 			return
-		Story.play(trigger["scene"])
+		if Story.waits_to_follow(trigger["scene"]):
+			_waiting_radio.append(trigger["scene"])
+		else:
+			Story.play(trigger["scene"])
 		_next_story_trigger += 1
 
 

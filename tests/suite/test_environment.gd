@@ -1269,6 +1269,13 @@ func _test_prop_reaction() -> void:
 				"before the hand-in the cabinet lamp is blue and breathing, with no paper")
 		check(Rect2(Vector2.ZERO, size).has_point(reaction._lamp_at) and Rect2(Vector2.ZERO, size).has_point(reaction._paper_at),
 				"the lamp and the paper slot sit on the cabinet")
+		# 動作做到一半先看得到結果（NE-686）；那段演出不在了就照旗標還原。
+		reaction.preview(delivered)
+		check(reaction._paper_shown and not GameState.has_flag(delivered) and reaction._lamp_color().r > reaction._lamp_color().b, "the cabinet reacts before the result is saved")
+		reaction._preview_request = -1
+		await runner.get_tree().process_frame
+		await runner.get_tree().process_frame
+		check(not reaction._paper_shown and reaction._preview.is_empty() and reaction._lamp_color().b > reaction._lamp_color().r, "a cancelled hand-in puts the cabinet back to waiting")
 		GameState.set_flag(delivered, true, false)
 		check(reaction._paper_shown and reaction._paper_progress == 0.0 and reaction._lamp_color().r > reaction._lamp_color().b,
 				"handing the disk in while the player is there starts feeding the receipt and turns the lamp amber")

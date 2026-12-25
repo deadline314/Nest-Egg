@@ -16,6 +16,7 @@ extends RefCounted
 ## press 加 hang_jacket（NE-570）：手碰到掛鉤時脫下外套、擺設換成掛著外套的樣子（反應資料的 swap）；中途取消就照旗標換回來。
 ## press with required=true cancels the scene when contact fails, before its durable result.
 ## inspect：從目前一側走到可安全蹲下的位置，查看原互動來源，不移動對方或碰道具。
+## previews（insert、take_paper 選填）：做到這一步時擺設先換成哪個旗標成立後的樣子（燈、出紙），旗標仍在整段結束時寫入。
 ## hand_angle（選填，度）：手掌朝向，0＝朝前平舉、正的往下彎（例如在水槽邊向下沖碗）；沒寫就是 0。
 
 const TABLE := "res://data/cutscene/world_prop_actions.json"
@@ -25,6 +26,8 @@ const MAX_APPROACH := 64.0
 const ROUTE_REACH := 144.0
 ## 站位和玩家差一階（矮平台、箱子）時，走過去的路上順便上下這一階。
 const ROUTE_STEP := 16.0
+## 檢查有沒有牆時把身體抬高這麼多：站位常比地面低零點幾像素，接著做下一個動作時會被地板誤判成牆。
+const ROUTE_LIFT := 1.0
 const EDGE_STAND := 8.0
 const APPROACH_SPEED := 28.0
 const APPROACH_MAX_SECONDS := 2.4
@@ -312,7 +315,7 @@ static func route_clear(player: Player, station: Vector2, from := Vector2.INF, r
 	var motion := Vector2(station.x - from.x, 0.0)
 	var mask := player.collision_mask
 	player.collision_mask = mask & ~Layers.PLATFORM
-	var walled := player.test_move(Transform2D(player.global_rotation, Vector2(from.x, minf(from.y, station.y))), motion, null, 0.001, false)
+	var walled := player.test_move(Transform2D(player.global_rotation, Vector2(from.x, minf(from.y, station.y) - ROUTE_LIFT)), motion, null, 0.001, false)
 	player.collision_mask = mask
 	if walled:
 		return false
@@ -446,6 +449,7 @@ func after_frame(rig: CharacterRig) -> void:
 		_disk.hide()
 		contacts_completed += 1
 		Sfx.play(&"switch", -10.0)
+		_preview_result(reaction)
 	elif phase == "take":
 		paper_grip_error = _last_hand.distance_to(reaction.paper_tip_global())
 		if paper_grip_error > CONTACT_TOLERANCE:
@@ -462,6 +466,7 @@ func after_frame(rig: CharacterRig) -> void:
 		_update_held(reaction, 0.0)
 	elif phase == "stow" and is_instance_valid(_paper):
 		_paper.hide()
+		_preview_result(reaction)
 	elif phase == "press" and reaction != null and _spec.get("hang_jacket", false):
 		contacts_completed += 1
 		player.wear_jacket(false)
@@ -488,6 +493,11 @@ func after_frame(rig: CharacterRig) -> void:
 		done = true
 	else:
 		_enter_phase()
+
+
+func _preview_result(reaction: PropReaction) -> void:
+	if reaction != null and not str(_spec.get("previews", "")).is_empty():
+		reaction.preview(StringName(str(_spec["previews"])))
 
 
 func _enter_phase() -> void:

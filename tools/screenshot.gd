@@ -2897,12 +2897,12 @@ func _run_fonts() -> void:
 	await _capture("fonts_dialogue")
 	cutscene.skip()
 	cutscene.queue_free()
-	# 劇情選項：用第一章交付資料盤那一題。
+	# 劇情選項：用第一章跟阿梨點餐那一題。
 	var choice := CutscenePlayer.new()
 	add_child(choice)
 	choice.play(&"shot_choice", {"steps": [
 		{"do": "scene", "id": "rainy_harbor", "fade": 0.3},
-		(Story._scenes["ch1_t_handoff_confirm"]["steps"] as Array)[1],
+		(Story._scenes["ch1_t_ali_1"]["steps"] as Array).filter(func(step: Dictionary) -> bool: return step["do"] == "choice")[0],
 	]})
 	await _wait(2.5)
 	await _capture("fonts_choice")

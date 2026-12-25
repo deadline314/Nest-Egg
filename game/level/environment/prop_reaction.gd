@@ -38,6 +38,9 @@ var _light: PointLight2D
 var _paper: Dictionary = {}
 var _paper_at := Vector2.ZERO
 var _paper_shown := false
+## 演出中先換樣子（NE-686）：這些旗標還沒寫入，但動作已經做到了；那一段演出結束就照真正的旗標顯示。
+var _preview: Dictionary = {}
+var _preview_request := 0
 var _paper_progress := 0.0
 var _paper_visual: PropPaperVisual
 var _paper_carrier: WeakRef
@@ -182,10 +185,29 @@ func _on_flag_changed(_flag: StringName, _value: Variant) -> void:
 
 
 ## live＝玩家在場時旗標改變（要演出來）；false＝進關卡時依現況直接擺好。
+## 動作做到一半時先看得到結果（燈、出紙）；結果仍由整段結束時寫入，中途取消會自己還原。
+func preview(flag: StringName) -> void:
+	if _preview.is_empty():
+		_preview_request = Story.current_presentation_request()
+	_preview[flag] = true
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_refresh(true)
+
+
+func _end_preview() -> void:
+	_preview.clear()
+	process_mode = Node.PROCESS_MODE_INHERIT
+	_refresh(false)
+
+
+func _holds(flag: String) -> bool:
+	return GameState.has_flag(StringName(flag)) or _preview.has(StringName(flag))
+
+
 func _refresh(live: bool) -> void:
 	if not _lamp.is_empty():
 		for state: Variant in _lamp["states"]:
-			if state is Dictionary and (str(state.get("flag", "")).is_empty() or GameState.has_flag(StringName(str(state["flag"])))):
+			if state is Dictionary and (str(state.get("flag", "")).is_empty() or _holds(str(state["flag"]))):
 				_lamp_state = state
 		if _light != null:
 			_light.color = _lamp_color()
@@ -193,7 +215,7 @@ func _refresh(live: bool) -> void:
 		_set_loop(StringName(str(_lamp_state.get("loop", ""))))
 	if not _paper.is_empty():
 		var hide_flag := str(_paper.get("hide_flag", ""))
-		var shown := GameState.has_flag(StringName(str(_paper["show_flag"]))) and (hide_flag.is_empty() or not GameState.has_flag(StringName(hide_flag)))
+		var shown := _holds(str(_paper["show_flag"])) and (hide_flag.is_empty() or not _holds(hide_flag))
 		if shown and not _paper_shown:
 			_paper_progress = 0.0 if live else 1.0
 			_tick_left = 0.0
@@ -278,7 +300,7 @@ func _lamp_lit() -> bool:
 
 
 func _needs_process() -> bool:
-	return float(_lamp_state.get("pulse", 0.0)) > 0.0 or (_paper_shown and _paper_progress < 1.0) or _dial_turning()
+	return not _preview.is_empty() or float(_lamp_state.get("pulse", 0.0)) > 0.0 or (_paper_shown and _paper_progress < 1.0) or _dial_turning()
 
 
 func _dial_turning() -> bool:
@@ -292,6 +314,8 @@ func dial_progress() -> float:
 
 func _process(delta: float) -> void:
 	_time += delta
+	if not _preview.is_empty() and Story.current_presentation_request() != _preview_request:
+		_end_preview()
 	if _paper_shown and _paper_progress < 1.0:
 		_paper_progress = minf(1.0, _paper_progress + delta / maxf(0.1, float(_paper.get("feed_seconds", 1.0))))
 		_tick_left -= delta
@@ -312,7 +336,7 @@ func _process(delta: float) -> void:
 
 ## Only this fixture's presentation clock may advance while gameplay is paused.
 func presentation_tick(delta: float) -> void:
-	if is_inside_tree() and get_tree().paused and is_finite(delta) and delta > 0.0:
+	if _preview.is_empty() and is_inside_tree() and get_tree().paused and is_finite(delta) and delta > 0.0:
 		_process(minf(delta, 0.1))
 
 

@@ -20,7 +20,7 @@ var _failures := 0
 var _played: Array[String] = []
 ## 主線事件的代表場景：同一格裡任一個先播出就算到達這個事件。
 const SCRIPT_ORDER: Array = [
-	["ch1_b_dinner"], ["ch1_t_egret_1"], ["ch1_t_booth_recording"], ["ch1_c09_wake"], ["ch1_t_handoff_confirm"],
+	["ch1_b_dinner"], ["ch1_t_egret_1"], ["ch1_t_booth_recording"], ["ch1_c09_wake"], ["ch1_t_handoff_accept"],
 	["ch1_t_ali_meet_booth", "ch1_t_ali_meet_clinic", "ch1_t_ali_meet_no_death", "ch1_t_ali_meet_unknown"],
 	["ch1_t_supper_choice_ordered", "ch1_t_supper_choice_none"], ["ch1_c14_home"],
 ]
@@ -172,8 +172,7 @@ func _run() -> void:
 		"ch1_t_ali_name": "ST-9-lounge-name",
 		"ch1_t_supper_stay_meal": "ST-9-stall-seated",
 		"ch1_t_supper_pay": "ST-9-stall-pay",
-		"ch1_t_handoff_confirm:choice": "ST-9-handoff-confirm",
-		"ch1_t_handoff_summary": "ST-9-handoff-summary",
+		"ch1_t_handoff_accept": "ST-9-handoff-confirm",
 		"ch1_t_ali_1:choice": "ST-9-ali-order-menu",
 		"ch1_hub_ali_lounge:choice": "ST-9-ali-topics",
 		"ch1_t_supper_choice_ordered:choice": "ST-9-supper-choice",

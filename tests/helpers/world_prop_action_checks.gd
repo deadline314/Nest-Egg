@@ -3,7 +3,7 @@ extends RefCounted
 static func run(suite: TestSuite) -> void:
 	_test_resume_choices(suite)
 	_test_haul(suite)
-	for pair: Array in [["handoff_insert", "ch1_t_handoff_accept"], ["handoff_take_paper", "ch1_t_handoff_receipt"]]:
+	for pair: Array in [["handoff_insert", "ch1_t_handoff_accept"], ["handoff_take_paper", "ch1_t_handoff_accept"], ["handoff_take_paper", "ch1_t_handoff_receipt"]]:
 		suite.check(WorldPropAction.problem(pair[0], pair[1], true).is_empty(), "authored world action accepts JSON numeric facing: " + pair[0])
 		suite.check(not WorldPropAction.problem(pair[0], "another_scene", true).is_empty(), "a world action cannot be borrowed by another scene")
 		suite.check(not WorldPropAction.problem(pair[0], pair[1], false).is_empty(), "a world action requires the actual map overlay")

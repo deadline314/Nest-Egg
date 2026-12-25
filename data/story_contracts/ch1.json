@@ -701,6 +701,29 @@
             "kind": "flag",
             "id": "ch1_disk_delivered",
             "value": true
+          },
+          {
+            "kind": "item_acquire",
+            "id": "ch1_delivery_receipt"
+          },
+          {
+            "kind": "flag",
+            "id": "ch1_disk_receipt_taken",
+            "value": true
+          },
+          {
+            "kind": "item_acquire",
+            "id": "ch1_market_summary"
+          },
+          {
+            "kind": "flag",
+            "id": "ch1_market_summary_known",
+            "value": true
+          },
+          {
+            "kind": "flag",
+            "id": "ch1_handoff_done",
+            "value": true
           }
         ]
       }
@@ -740,6 +763,20 @@
             "kind": "flag",
             "id": "ch1_disk_receipt_taken",
             "value": true
+          },
+          {
+            "kind": "item_acquire",
+            "id": "ch1_market_summary"
+          },
+          {
+            "kind": "flag",
+            "id": "ch1_market_summary_known",
+            "value": true
+          },
+          {
+            "kind": "flag",
+            "id": "ch1_handoff_done",
+            "value": true
           }
         ]
       }
@@ -755,7 +792,7 @@
       "rule": {
         "policy": "main_terminal_results_v1",
         "then": "",
-        "mode": "dialogue",
+        "mode": "animated",
         "when": {
           "all": [
             {

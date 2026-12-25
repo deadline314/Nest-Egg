@@ -183,9 +183,9 @@
   "ja": "鷺に、日曜は何をするのか聞く",
   "en": "Ask Egret what she does on Sundays"
  },
- "回保險箱拿盤。盤已經交了，可以到櫃子補印回執。": {
-  "ja": "金庫からディスクを取ってくる。もう渡したなら、ロッカーで受領証を再発行できる。",
-  "en": "Get the disk from the safe. If you've already handed it in, reprint the receipt at the locker."
+ "回保險箱拿盤。盤已經交了，到櫃子拿回執。": {
+  "ja": "金庫からディスクを取ってくる。もう渡したなら、ロッカーで受領証を受け取る。",
+  "en": "Get the disk from the safe. If you've already handed it in, take the receipt from the locker."
  },
  "回去想一下": {
   "ja": "もう少し考える",
@@ -1063,9 +1063,9 @@
   "ja": "いつ濡らしたよ？",
   "en": "When have I ever?"
  },
- "等一下，盤裡有一筆帳怪怪的，少了一張單子。我們要不要先抄一份？": {
-  "ja": "待って、ディスクに変な記録がある。伝票が一枚足りないんだ。先に写しを取っとく？",
-  "en": "Hold on, one of these entries looks wrong. It's missing a slip. Want to make a copy first?"
+ "等一下，盤裡有一筆帳怪怪的，少了一張單子。我先抄一份下來。": {
+  "ja": "待って、ディスクに変な記録がある。伝票が一枚足りないんだ。先に写しを取っとくね。",
+  "en": "Hold on, one of these entries looks wrong. It's missing a slip. I'll make a copy first."
  },
  "燈跟我說了，市場修繕那筆錢找不到付款的單子。妳明天到屋頂來，我們再講。": {
   "ja": "灯から聞いたよ。市場の修繕費、払った伝票がないんだって？　明日、屋上で話そう。",

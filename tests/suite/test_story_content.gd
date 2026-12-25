@@ -173,7 +173,7 @@ func _test_scene_shapes() -> void:
 		var lines: Array = scene.get("lines", [])
 		match mode:
 			"radio":
-				check(lines.size() >= 1 and lines.size() <= 2, "a radio scene has one or two lines: %s (%d)" % [id, lines.size()])
+				check(lines.size() >= 1 and lines.size() <= Story._line_limit(mode, scene), "a radio scene has one or two lines, a following one up to six: %s (%d)" % [id, lines.size()])
 			"cinematic":
 				check(lines.size() >= 3 and lines.size() <= 6, "a cinematic has three to six lines: %s (%d)" % [id, lines.size()])
 			"dialogue":

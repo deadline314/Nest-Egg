@@ -54,6 +54,7 @@ var _radio_active := false
 var _time := 0.0
 var _dialogue_kind := "dialogue"
 var _reading_title := ""
+var _reading_speaker := ""
 var _dim: ColorRect
 var _safe_rect := Rect2(Vector2.ZERO, Vector2(640, 360))
 var _radio_home := Vector2(170, 300)
@@ -128,11 +129,13 @@ func start_cinematic(id: StringName, lines: Array[Dictionary]) -> void:
 	var context := Story.current_presentation_context()
 	_dialogue_kind = "object" if str(context.get("framing_source", "")) == "object" else "dialogue"
 	_reading_title = ""
+	_reading_speaker = ""
 	if _dialogue_kind == "object":
 		for node in get_tree().get_nodes_in_group(NpcActor.GROUP):
 			var actor := node as NpcActor
 			if is_instance_valid(actor) and not actor.is_queued_for_deletion() and actor.data != null and actor.data.kind == NpcData.Kind.OBJECT and actor.state_key() == str(context.get("source_id", "")):
 				_reading_title = actor.data.display_name
+				_reading_speaker = actor.data.speaker
 				break
 	_dim.color.a = 0.12 if _dialogue_kind == "object" else 0.18
 	# Cancelling this presentation must not clear the caller's reusable line array.
@@ -189,7 +192,15 @@ func cancel_cinematic() -> void:
 	_lock_token = 0
 
 
-func cancel_radio() -> void:
+## keep：換區時留著沒說完的隨行通訊（Story 的 follows），其餘照常清掉。
+func cancel_radio(keep: Array[StringName] = []) -> void:
+	if not keep.is_empty() and not _radio_queue.is_empty():
+		var speaking: Dictionary = _radio_queue.front()
+		_radio_queue.assign(_radio_queue.filter(func(entry: Dictionary) -> bool: return entry["id"] in keep))
+		if not _radio_queue.is_empty():
+			if not is_same(_radio_queue.front(), speaking):
+				_next_radio()
+			return
 	_release_radio_lock()
 	_cancel_radio_fade()
 	_radio_queue.clear()
@@ -212,13 +223,15 @@ func cut_radio() -> void:
 
 func _show_line() -> void:
 	var line := _cinematic_lines[_cinematic_index]
-	_name.text = _reading_title if not _reading_title.is_empty() else str(line["name"])
+	# 讀東西時有人插話（無線電那頭、旁邊的人）：照樣顯示那個人的名字和頭像，不掛物件的名字（NE-686）。
+	var reading := _dialogue_kind == "object" and (_reading_speaker.is_empty() or str(line.get("speaker", _reading_speaker)) == _reading_speaker)
+	_name.text = _reading_title if reading and not _reading_title.is_empty() else str(line["name"])
 	# 讀物件時名字的底色不同，免得像有人在說話（NE-228）。
-	(_name.get_theme_stylebox(&"normal") as StyleBoxFlat).bg_color = UiStyle.color(&"muted" if _dialogue_kind == "object" else &"accent")
+	(_name.get_theme_stylebox(&"normal") as StyleBoxFlat).bg_color = UiStyle.color(&"muted" if reading else &"accent")
 	_text.show_line(str(line["text"]))
 	_speech.say(line, &"dialogue")
 	_portrait.texture = _portrait_texture(line["portrait"])
-	_portrait.visible = _dialogue_kind != "object" and _portrait.texture != null
+	_portrait.visible = not reading and _portrait.texture != null
 	_layout_cinematic(_safe_rect)
 
 

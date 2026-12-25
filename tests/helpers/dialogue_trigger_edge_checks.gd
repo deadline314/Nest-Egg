@@ -97,6 +97,46 @@ static func _check_dismissible_radio(s: TestSuite, layer: DialogueLayer, lines: 
 		s.check(not Story._can_dismiss_radio(blocked), "notice shortcut rejects protected scenes with " + key)
 
 
+## 邊走邊聽的通訊（NE-686）：換區接著說、其他通訊照樣取消；跟人面對面說話就收掉，不留到後面才冒出來。
+static func check_following_radio(s: TestSuite) -> void:
+	var id := &"test_following_radio"
+	var other := &"test_ordinary_radio"
+	var talk := &"test_face_to_face"
+	var line := {"speaker": "lamp", "text": "一句夠長的話，走路的時候慢慢聽。"}
+	Story._scenes[String(id)] = {"mode": "radio", "follows": true, "lines": [line, line]}
+	Story._scenes[String(other)] = {"mode": "radio", "lines": [line]}
+	Story._scenes[String(talk)] = {"mode": "dialogue", "lines": [line]}
+	var skipped := Story.auto_skip
+	Story.auto_skip = false
+	Story.reset_active_presentation(&"leave")
+	Story.play(id)
+	Story.play(other)
+	Story.reset_active_presentation(&"route")
+	var queue := Story._layer._radio_queue
+	s.check(queue.size() == 2 and queue.all(func(entry: Dictionary) -> bool: return entry["id"] == id) and Story._layer._radio_active,
+			"walking into the next area keeps the walking radio and drops the rest (%d)" % queue.size())
+	s.check(Story.was_seen(id) and not Story.was_seen(other), "only the dropped transmission may play again")
+	var host := MapBubbles.new()
+	s.runner.add_child(host)
+	Story.set_bubble_host(host)
+	host.free()
+	s.check(Story._layer._radio_queue.size() == 2, "the old area leaving the tree does not cut the walking radio")
+	Story.play(talk, true, {"framing_source": "object"})
+	s.check(Story._layer._radio_queue.size() == 2, "reading a thing only hides the walking radio")
+	Story.skip_cinematic()
+	Story.play(talk, false, {"framing_source": "person"})
+	s.check(Story._layer._radio_queue.is_empty() and Story._passive_requests.is_empty(), "talking to someone ends the walking radio")
+	Story.reset_active_presentation(&"leave")
+	Story.play(id, false)
+	Story.reset_active_presentation(&"load")
+	s.check(Story._layer._radio_queue.is_empty(), "loading a save never carries the radio over")
+	Story.auto_skip = skipped
+	for scene: StringName in [id, other, talk]:
+		Story._scenes.erase(String(scene))
+		Story._seen.erase(scene)
+		Story._completed.erase(scene)
+
+
 static func _send_action(action: StringName) -> void:
 	var event := InputEventAction.new()
 	event.action = action

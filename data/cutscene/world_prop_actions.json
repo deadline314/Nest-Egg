@@ -71,6 +71,7 @@
     "facing": 1,
     "anchor": "disk_slot",
     "item": "ch1_data_disk",
+    "previews": "ch1_disk_delivered",
     "texture": "res://art/items/world/ch1_data_disk.png",
     "width": 5.0,
     "grip": [
@@ -83,17 +84,19 @@
     ]
   },
   "handoff_take_paper": {
-    "scene": "ch1_t_handoff_receipt",
+    "scene": "ch1_t_handoff_accept",
+    "also_scene": "ch1_t_handoff_receipt",
+    "previews": "ch1_disk_receipt_taken",
     "level": "res://data/levels/ch1_handoff.tres",
     "source": "res://data/npcs/ch1_handoff_cabinet.tres",
     "prop": "handoff__commission_cabinet",
     "reaction": "handoff_cabinet",
     "kind": "take_paper",
     "station": [
-      24,
+      7,
       57
     ],
-    "facing": -1
+    "facing": 1
   },
   "pump_wheel_drain": {
     "scene": "ch3_t_c02_drained",

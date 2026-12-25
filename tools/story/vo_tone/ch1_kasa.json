@@ -855,16 +855,16 @@
   "contour": "question",
   "note": "馬上頂回去"
  },
- "ch1_t_handoff_summary_prompt_01": {
-  "text": "等一下，盤裡有一筆帳怪怪的，少了一張單子。我們要不要先抄一份？",
+ "ch1_g11_handoff_walk_01": {
+  "text": "等一下，盤裡有一筆帳怪怪的，少了一張單子。我先抄一份下來。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
   "pace": "normal",
-  "contour": "question",
-  "note": "順口一問"
+  "contour": "statement",
+  "note": "順口一提"
  },
- "ch1_t_handoff_summary_01": {
+ "ch1_g11_handoff_walk_02": {
   "text": "燈跟我說了，市場修繕那筆錢找不到付款的單子。妳明天到屋頂來，我們再講。",
   "emotion": "neutral",
   "intensity": 1,
@@ -873,7 +873,7 @@
   "contour": "statement",
   "note": "接了通訊進來，聲音裡有風"
  },
- "ch1_t_handoff_summary_02": {
+ "ch1_g11_handoff_walk_03": {
   "text": "那是根本沒有付，還是有人收了錢不承認？",
   "emotion": "neutral",
   "intensity": 1,
@@ -882,7 +882,7 @@
   "contour": "question",
   "note": "直接問"
  },
- "ch1_t_handoff_summary_03": {
+ "ch1_g11_handoff_walk_04": {
   "text": "我哪知道啊，我只知道少了一張紙。小鬼，別人的帳妳不要亂猜。",
   "emotion": "cold",
   "intensity": 1,
@@ -891,7 +891,7 @@
   "contour": "statement",
   "note": "把話收住，不亂猜"
  },
- "ch1_t_handoff_summary_04": {
+ "ch1_g11_handoff_walk_05": {
   "text": "妳冷到牙齒在抖，我這邊都聽得到。旁邊那間有賣熱湯，先去喝一碗啦。",
   "emotion": "tease",
   "intensity": 1,
@@ -900,7 +900,7 @@
   "contour": "statement",
   "note": "叮嚀裡帶玩笑"
  },
- "ch1_t_handoff_summary_05": {
+ "ch1_g11_handoff_walk_06": {
   "text": "一碗要多少錢？",
   "emotion": "neutral",
   "intensity": 1,

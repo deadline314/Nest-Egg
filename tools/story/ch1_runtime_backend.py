@@ -49,7 +49,7 @@ EXTRA_VISIBLE = {"ch1_meet_egret": ["ch1_prologue_exit"]}
 DISPATCH_PHASES = {
     "ledger_box": ["ch1_t_ledger_check", "ch1_t_ledger_revisit"],
     "pump_service": ["ch1_t_pump_check"],
-    "cabinet": ["ch1_t_handoff_confirm", "ch1_t_handoff_receipt_prompt", "ch1_t_handoff_summary_prompt", "ch1_t_handoff_revisit"],
+    "cabinet": ["ch1_t_handoff_accept", "ch1_t_handoff_receipt", "ch1_t_handoff_summary", "ch1_t_handoff_revisit"],
     "brief": ["ch1_t_egret_1", "ch1_t_egret_sunday", "ch1_t_egret_sunday_prompt", "ch1_t_egret_sunday_revisit"],
     "ali_lounge": ["ch1_t_ali_meet_booth", "ch1_t_ali_meet_clinic", "ch1_t_ali_meet_no_death", "ch1_t_ali_meet_unknown",
                    "ch1_t_ali_name", "ch1_t_ali_2_ordered", "ch1_t_ali_2_sit", "ch1_t_ali_evening_close", "ch1_t_ali_evening_revisit"],
@@ -240,6 +240,8 @@ def _compile_segment(segment, source, inside_presentation, base_scene):
             scene.update(budget=segment.budget, pose_policy="supported")
     elif segment.mode in ("radio", "bubbles"):
         scene.update(mode=segment.mode, lines=lines)
+        if segment.follows:
+            scene["follows"] = True
     elif len(lines) >= DIALOGUE_MIN_LINES:
         scene.update(mode="dialogue", lines=lines)
     elif not inside_presentation and not any(op["kind"] != "flag" for op in results) and _bubble_ok(lines):
@@ -673,7 +675,7 @@ def _mark_important_radio(scenes):
     for ident, scene in scenes.items():
         if ident in REPEATABLE_NOTICES:
             scene["dismissible"] = True
-        elif scene.get("mode", "radio") == "radio" and ident not in AMBIENT_RADIO and scene.get("lines"):
+        elif scene.get("mode", "radio") == "radio" and not scene.get("follows") and ident not in AMBIENT_RADIO and scene.get("lines"):
             scene["freeze"] = True
 
 

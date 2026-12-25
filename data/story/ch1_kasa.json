@@ -733,7 +733,7 @@
    "steps": [
     {
      "title": "從樓上的出口走，把盤放進館外的交接櫃",
-     "complete_flag": "ch1_disk_delivered",
+     "complete_flag": "ch1_handoff_done",
      "location": {
       "level": "res://data/levels/ch1_handoff.tres",
       "cell": [
@@ -743,32 +743,6 @@
      },
      "title_ja": "上の出口から出て、ディスクを受け渡しロッカーに入れる",
      "title_en": "Leave by the upstairs exit and put the disk in the locker"
-    },
-    {
-     "title": "從交接櫃拿驗收回執",
-     "complete_flag": "ch1_disk_receipt_taken",
-     "location": {
-      "level": "res://data/levels/ch1_handoff.tres",
-      "cell": [
-       18,
-       19
-      ]
-     },
-     "title_ja": "受け渡しロッカーから受領証を取る",
-     "title_en": "Take the receipt from the handoff locker"
-    },
-    {
-     "title": "在交接櫃把有問題的那筆帳抄下來",
-     "complete_flag": "ch1_handoff_done",
-     "location": {
-      "level": "res://data/levels/ch1_handoff.tres",
-      "cell": [
-       18,
-       19
-      ]
-     },
-     "title_ja": "受け渡しロッカーで、おかしな記録を書き写す",
-     "title_en": "Copy down the odd entry at the handoff locker"
     }
    ],
    "visible_flags": [
@@ -778,15 +752,15 @@
     "ledger_disk_obtained"
    ],
    "blocked_reason": "還沒拿到資料盤。",
-   "suggestion": "回保險箱拿盤。盤已經交了，可以到櫃子補印回執。",
+   "suggestion": "回保險箱拿盤。盤已經交了，到櫃子拿回執。",
    "title_ja": "データディスクを復元館の外の受け渡しロッカーに入れる",
    "title_en": "Put the data disk in the handoff locker outside the Restoration Hall",
    "background_ja": "倉庫の上の出口を出ると、復元館の外。ディスクを入れると受領証が出る。明日の朝、それでお金をもらう。",
    "background_en": "The warehouse's upper exit comes out by the Restoration Hall. The locker gives you a receipt for the disk. Take it in tomorrow morning to get paid.",
    "blocked_reason_ja": "まだデータディスクを取っていない。",
    "blocked_reason_en": "You don't have the data disk yet.",
-   "suggestion_ja": "金庫からディスクを取ってくる。もう渡したなら、ロッカーで受領証を再発行できる。",
-   "suggestion_en": "Get the disk from the safe. If you've already handed it in, reprint the receipt at the locker."
+   "suggestion_ja": "金庫からディスクを取ってくる。もう渡したなら、ロッカーで受領証を受け取る。",
+   "suggestion_en": "Get the disk from the safe. If you've already handed it in, take the receipt from the locker."
   },
   {
    "id": "ch1_close_evening",
@@ -2443,64 +2417,6 @@
     "item": "ch1_data_disk"
    }
   },
-  "ch1_t_handoff_confirm": {
-   "mode": "animated",
-   "overlay": true,
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "terminal",
-     "text": "請確認交付資料盤，接收完成後原盤由委託方保管。",
-     "ja": "データディスクの引き渡しを確認してください。受領後、ディスクは依頼主が保管いたします。",
-     "en": "Please confirm that you are handing over the data disk. Once received, the disk will be kept by the client."
-    },
-    {
-     "do": "choice",
-     "text": "請確認交付資料盤，接收完成後原盤由委託方保管。",
-     "default": "return",
-     "options": [
-      {
-       "id": "deliver",
-       "text": "把資料盤交出去",
-       "explanation": "報酬800，隔天早上核對。原盤交給委託方保管。",
-       "target": "ch1_t_handoff_accept",
-       "ja": "データディスクを渡す",
-       "en": "Hand over the data disk",
-       "explanation_ja": "報酬は800。明日の朝に精算する。ディスクは依頼主が保管する。",
-       "explanation_en": "Pays 800, settled tomorrow morning. The client keeps the disk."
-      },
-      {
-       "id": "return",
-       "text": "先退出",
-       "explanation": "盤還在你身上，也拿不到回執。",
-       "ja": "今はやめておく",
-       "en": "Not now",
-       "explanation_ja": "ディスクは手元に残る。受領証ももらえない。",
-       "explanation_en": "You keep the disk, but you don't get a receipt."
-      }
-     ],
-     "ja": "データディスクの引き渡しを確認してください。受領後、ディスクは依頼主が保管いたします。",
-     "en": "Please confirm that you are handing over the data disk. Once received, the disk will be kept by the client."
-    }
-   ],
-   "when": {
-    "all": [
-     {
-      "flag": "ledger_disk_obtained",
-      "equals": true
-     },
-     {
-      "item": "ch1_data_disk"
-     },
-     {
-      "not": {
-       "flag": "ch1_disk_delivered",
-       "equals": true
-      }
-     }
-    ]
-   }
-  },
   "ch1_t_handoff_accept": {
    "mode": "animated",
    "steps": [
@@ -2512,8 +2428,27 @@
      "do": "say",
      "speaker": "terminal",
      "text": "資料盤已接收，徽章與委託編號一致。驗收回執已建立。",
+     "auto": 0.5,
      "ja": "データディスクを受領しました。記章と依頼番号が一致しています。受領証を発行しました。",
      "en": "Data disk received. The badge matches the job number. Your receipt has been issued."
+    },
+    {
+     "do": "world_action",
+     "id": "handoff_take_paper"
+    },
+    {
+     "do": "say",
+     "speaker": "lamp",
+     "text": "回執印好了。我這邊也存了一份，紙的那張妳一定會弄濕。",
+     "ja": "受領証出たよ。こっちにも控え取っといた。紙のほうは絶対濡らすでしょ。",
+     "en": "Receipt's out. I kept a copy too. You're going to get the paper one wet, I just know it."
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "我哪次弄濕了？",
+     "ja": "いつ濡らしたよ？",
+     "en": "When have I ever?"
     }
    ],
    "overlay": true,
@@ -2540,64 +2475,32 @@
      "kind": "flag",
      "id": "ch1_disk_delivered",
      "value": true
+    },
+    {
+     "kind": "item_acquire",
+     "id": "ch1_delivery_receipt"
+    },
+    {
+     "kind": "flag",
+     "id": "ch1_disk_receipt_taken",
+     "value": true
+    },
+    {
+     "kind": "item_acquire",
+     "id": "ch1_market_summary"
+    },
+    {
+     "kind": "flag",
+     "id": "ch1_market_summary_known",
+     "value": true
+    },
+    {
+     "kind": "flag",
+     "id": "ch1_handoff_done",
+     "value": true
     }
    ],
    "completion_policy": "main_terminal_results_v1"
-  },
-  "ch1_t_handoff_receipt_prompt": {
-   "mode": "animated",
-   "overlay": true,
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "terminal",
-     "text": "原盤已接收，請取驗收回執。",
-     "ja": "ディスクを受領しました。受領証をお取りください。",
-     "en": "Disk received. Please take your receipt."
-    },
-    {
-     "do": "choice",
-     "text": "原盤已接收，請取驗收回執。",
-     "default": "return",
-     "options": [
-      {
-       "id": "take",
-       "text": "拿驗收回執",
-       "explanation": "拿回執和電子副本，錢明天才領。",
-       "target": "ch1_t_handoff_receipt",
-       "ja": "受領証を取る",
-       "en": "Take the receipt",
-       "explanation_ja": "受領証と電子の控えを受け取る。お金は明日。",
-       "explanation_en": "Take the receipt and a digital copy. You get paid tomorrow."
-      },
-      {
-       "id": "return",
-       "text": "先退出",
-       "explanation": "回執留在櫃子裡，之後可以回來拿。",
-       "ja": "今はやめておく",
-       "en": "Not now",
-       "explanation_ja": "受領証はロッカーに残る。あとで取りに来られる。",
-       "explanation_en": "The receipt stays in the locker. You can come back for it."
-      }
-     ],
-     "ja": "ディスクを受領しました。受領証をお取りください。",
-     "en": "Disk received. Please take your receipt."
-    }
-   ],
-   "when": {
-    "all": [
-     {
-      "flag": "ch1_disk_delivered",
-      "equals": true
-     },
-     {
-      "not": {
-       "flag": "ch1_disk_receipt_taken",
-       "equals": true
-      }
-     }
-    ]
-   }
   },
   "ch1_t_handoff_receipt": {
    "mode": "animated",
@@ -2645,99 +2548,36 @@
      "kind": "flag",
      "id": "ch1_disk_receipt_taken",
      "value": true
+    },
+    {
+     "kind": "item_acquire",
+     "id": "ch1_market_summary"
+    },
+    {
+     "kind": "flag",
+     "id": "ch1_market_summary_known",
+     "value": true
+    },
+    {
+     "kind": "flag",
+     "id": "ch1_handoff_done",
+     "value": true
     }
    ],
    "completion_policy": "main_terminal_results_v1"
   },
-  "ch1_t_handoff_summary_prompt": {
+  "ch1_t_handoff_summary": {
    "mode": "animated",
-   "overlay": true,
    "steps": [
     {
      "do": "say",
-     "speaker": "lamp",
-     "text": "等一下，盤裡有一筆帳怪怪的，少了一張單子。我們要不要先抄一份？",
-     "ja": "待って、ディスクに変な記録がある。伝票が一枚足りないんだ。先に写しを取っとく？",
-     "en": "Hold on, one of these entries looks wrong. It's missing a slip. Want to make a copy first?"
-    },
-    {
-     "do": "choice",
-     "text": "等一下，盤裡有一筆帳怪怪的，少了一張單子。我們要不要先抄一份？",
-     "default": "return",
-     "options": [
-      {
-       "id": "save",
-       "text": "抄一份帶走",
-       "explanation": "記下批號 M17，還有缺的那張單子。",
-       "target": "ch1_t_handoff_summary",
-       "ja": "写しを取って持っていく",
-       "en": "Make a copy and take it",
-       "explanation_ja": "整理番号M17と、足りない伝票を書き留める。",
-       "explanation_en": "Write down batch M17 and the missing slip."
-      },
-      {
-       "id": "return",
-       "text": "先退出",
-       "explanation": "回執在你身上，之後可以回來存摘要。",
-       "ja": "今はやめておく",
-       "en": "Not now",
-       "explanation_ja": "受領証は手元にある。写しはあとで取りに来られる。",
-       "explanation_en": "You have the receipt. You can come back for the copy later."
-      }
-     ],
-     "ja": "待って、ディスクに変な記録がある。伝票が一枚足りないんだ。先に写しを取っとく？",
-     "en": "Hold on, one of these entries looks wrong. It's missing a slip. Want to make a copy first?"
+     "speaker": "terminal",
+     "text": "驗收紀錄已保存。報酬於明天早上發放，請洽您的介紹人。",
+     "ja": "検収記録を保存しました。報酬は明朝のお支払いです。紹介者にお尋ねください。",
+     "en": "Acceptance record saved. Payment is issued tomorrow morning. Please see your agent."
     }
    ],
-   "when": {
-    "all": [
-     {
-      "flag": "ch1_disk_receipt_taken",
-      "equals": true
-     },
-     {
-      "not": {
-       "flag": "ch1_market_summary_known",
-       "equals": true
-      }
-     }
-    ]
-   }
-  },
-  "ch1_t_handoff_summary": {
-   "mode": "dialogue",
-   "lines": [
-    {
-     "speaker": "egret",
-     "text": "燈跟我說了，市場修繕那筆錢找不到付款的單子。妳明天到屋頂來，我們再講。",
-     "ja": "灯から聞いたよ。市場の修繕費、払った伝票がないんだって？　明日、屋上で話そう。",
-     "en": "Wick told me. Nobody can find the payment slip for the market repairs. Come up to the roof tomorrow and we'll talk."
-    },
-    {
-     "speaker": "rin",
-     "text": "那是根本沒有付，還是有人收了錢不承認？",
-     "ja": "払ってないのか、誰かが受け取って知らん顔してるのか、どっち？",
-     "en": "So did they never pay, or did somebody take the money and keep quiet?"
-    },
-    {
-     "speaker": "egret",
-     "text": "我哪知道啊，我只知道少了一張紙。小鬼，別人的帳妳不要亂猜。",
-     "ja": "知るもんか、紙が一枚足りないだけさ。お嬢、人の帳簿のことを当てずっぽうで言うんじゃないよ。",
-     "en": "How should I know? All I know is we're one piece of paper short. Don't go guessing about other people's books, kid."
-    },
-    {
-     "speaker": "egret",
-     "text": "妳冷到牙齒在抖，我這邊都聽得到。旁邊那間有賣熱湯，先去喝一碗啦。",
-     "ja": "隣の店に熱いスープがあるよ。飲んできな、歯がガチガチ鳴ってるのがこっちまで聞こえてる。",
-     "en": "Your teeth are chattering so loud I can hear it from here. Place next door sells hot soup. Go get a bowl."
-    },
-    {
-     "speaker": "rin",
-     "text": "一碗要多少錢？",
-     "ja": "いくら？",
-     "en": "How much?"
-    }
-   ],
+   "overlay": true,
    "when": {
     "all": [
      {
@@ -2773,6 +2613,62 @@
     }
    ],
    "completion_policy": "main_terminal_results_v1"
+  },
+  "ch1_g11_handoff_walk": {
+   "mode": "radio",
+   "lines": [
+    {
+     "speaker": "lamp",
+     "text": "等一下，盤裡有一筆帳怪怪的，少了一張單子。我先抄一份下來。",
+     "ja": "待って、ディスクに変な記録がある。伝票が一枚足りないんだ。先に写しを取っとくね。",
+     "en": "Hold on, one of these entries looks wrong. It's missing a slip. I'll make a copy first."
+    },
+    {
+     "speaker": "egret",
+     "text": "燈跟我說了，市場修繕那筆錢找不到付款的單子。妳明天到屋頂來，我們再講。",
+     "ja": "灯から聞いたよ。市場の修繕費、払った伝票がないんだって？　明日、屋上で話そう。",
+     "en": "Wick told me. Nobody can find the payment slip for the market repairs. Come up to the roof tomorrow and we'll talk."
+    },
+    {
+     "speaker": "rin",
+     "text": "那是根本沒有付，還是有人收了錢不承認？",
+     "ja": "払ってないのか、誰かが受け取って知らん顔してるのか、どっち？",
+     "en": "So did they never pay, or did somebody take the money and keep quiet?"
+    },
+    {
+     "speaker": "egret",
+     "text": "我哪知道啊，我只知道少了一張紙。小鬼，別人的帳妳不要亂猜。",
+     "ja": "知るもんか、紙が一枚足りないだけさ。お嬢、人の帳簿のことを当てずっぽうで言うんじゃないよ。",
+     "en": "How should I know? All I know is we're one piece of paper short. Don't go guessing about other people's books, kid."
+    },
+    {
+     "speaker": "egret",
+     "text": "妳冷到牙齒在抖，我這邊都聽得到。旁邊那間有賣熱湯，先去喝一碗啦。",
+     "ja": "隣の店に熱いスープがあるよ。飲んできな、歯がガチガチ鳴ってるのがこっちまで聞こえてる。",
+     "en": "Your teeth are chattering so loud I can hear it from here. Place next door sells hot soup. Go get a bowl."
+    },
+    {
+     "speaker": "rin",
+     "text": "一碗要多少錢？",
+     "ja": "いくら？",
+     "en": "How much?"
+    }
+   ],
+   "follows": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch1_handoff_done",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch1_met_ali",
+       "equals": true
+      }
+     }
+    ]
+   }
   },
   "ch1_t_handoff_revisit": {
    "mode": "animated",
@@ -13116,55 +13012,121 @@
      "when": {
       "all": [
        {
-        "flag": "ledger_disk_obtained",
-        "equals": true
-       },
-       {
-        "item": "ch1_data_disk"
+        "all": [
+         {
+          "item": "ch1_data_disk"
+         },
+         {
+          "not": {
+           "flag": "ch1_disk_delivered",
+           "equals": true
+          }
+         }
+        ]
        },
        {
         "not": {
          "flag": "ch1_disk_delivered",
          "equals": true
         }
-       }
-      ]
-     },
-     "target": "ch1_t_handoff_confirm"
-    },
-    {
-     "when": {
-      "all": [
-       {
-        "flag": "ch1_disk_delivered",
-        "equals": true
        },
        {
         "not": {
          "flag": "ch1_disk_receipt_taken",
          "equals": true
         }
-       }
-      ]
-     },
-     "target": "ch1_t_handoff_receipt_prompt"
-    },
-    {
-     "when": {
-      "all": [
-       {
-        "flag": "ch1_disk_receipt_taken",
-        "equals": true
        },
        {
         "not": {
          "flag": "ch1_market_summary_known",
          "equals": true
         }
+       },
+       {
+        "not": {
+         "flag": "ch1_handoff_done",
+         "equals": true
+        }
        }
       ]
      },
-     "target": "ch1_t_handoff_summary_prompt"
+     "target": "ch1_t_handoff_accept"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "flag": "ch1_disk_delivered",
+          "equals": true
+         },
+         {
+          "not": {
+           "flag": "ch1_disk_receipt_taken",
+           "equals": true
+          }
+         }
+        ]
+       },
+       {
+        "not": {
+         "flag": "ch1_disk_receipt_taken",
+         "equals": true
+        }
+       },
+       {
+        "not": {
+         "flag": "ch1_market_summary_known",
+         "equals": true
+        }
+       },
+       {
+        "not": {
+         "flag": "ch1_handoff_done",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch1_t_handoff_receipt"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "flag": "ch1_disk_delivered",
+          "equals": true
+         },
+         {
+          "flag": "ch1_disk_receipt_taken",
+          "equals": true
+         },
+         {
+          "not": {
+           "flag": "ch1_market_summary_known",
+           "equals": true
+          }
+         }
+        ]
+       },
+       {
+        "not": {
+         "flag": "ch1_market_summary_known",
+         "equals": true
+        }
+       },
+       {
+        "not": {
+         "flag": "ch1_handoff_done",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch1_t_handoff_summary"
     },
     {
      "when": {

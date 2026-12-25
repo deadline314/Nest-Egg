@@ -47,7 +47,8 @@ def main():
                         scene="res://tests/probes/handoff_completion.tscn", slot=output / "slot", verbose=True)
         data = case.get("result", {})
         if mode == "write":
-            expected = {"ch1_t_handoff_accept": 1, "ch1_t_handoff_receipt": 2, "ch1_t_handoff_summary": 3}
+            # One action publishes three results: the disk leaves, then the receipt and the summary arrive.
+            expected = {"ch1_t_handoff_accept": 1}
             rows = data.get("counter_publications", [])
             coherent = (isinstance(rows, list) and len(rows) == 3
                         and all(isinstance(row, dict) and isinstance(row.get("scene"), str) for row in rows)

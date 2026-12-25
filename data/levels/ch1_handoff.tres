@@ -57,6 +57,6 @@ show_chapter_card = false
 environment = ExtResource("6_ch1_handoff")
 layout_path = "res://data/levels/ch1_handoff_map.json"
 lighting_zones = Array[ExtResource("4_lighting_zone")]([SubResource("Resource_2")])
-story_triggers = PackedStringArray("ch1_b_handoff")
+story_triggers = PackedStringArray("ch1_b_handoff", "ch1_g11_handoff_walk")
 scenery_reacts = true
 death_credit_cap = 250

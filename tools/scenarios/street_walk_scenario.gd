@@ -56,7 +56,7 @@ func _go(x: float) -> void:
 	var side := signf(x - player.global_position.x)
 	Input.action_press(action)
 	for i in 900:
-		if (x - player.global_position.x) * side <= 0.0:
+		if not is_instance_valid(player) or (x - player.global_position.x) * side <= 0.0:
 			break
 		await get_tree().physics_frame
 	Input.action_release(action)

@@ -6,12 +6,12 @@
     0.5953678474114441,
     0.046218487394957986
    ],
-   "radius": 0.55,
-   "light_radius": 60,
-   "light_energy": 0.3,
+   "radius": 1.3,
+   "light_radius": 84,
+   "light_energy": 1.4,
    "states": [
     {
-     "color": "#3f9dff",
+     "color": "#1a5cff",
      "pulse": 1.8
     },
     {

@@ -34,9 +34,9 @@ func _run() -> void:
 		_main.call("_on_continue_requested")
 		await _room("res://data/levels/ch1_handoff.tres")
 		var fixture := _fixture()
-		_check(StoryItems.was_transferred(&"ch1_data_disk") and not StoryItems.holds(&"ch1_data_disk"), "cold reset restore keeps the previously accepted disk transferred")
+		_check(StoryItems.holds(&"ch1_data_disk") and not StoryItems.was_transferred(&"ch1_data_disk"), "cold reset restore still holds the disk that was never accepted")
 		_check(not StoryItems.holds(&"ch1_delivery_receipt") and not GameState.has_flag(&"ch1_disk_receipt_taken"), "cold reset restore cannot complete the unaccepted receipt")
-		_check(fixture != null and fixture.paper_ready() and fixture._paper_progress == 1.0, "cold reset restore reconstructs the waiting paper without replaying its feed")
+		_check(fixture != null and not fixture._paper_shown, "cold reset restore has no receipt at the outlet yet")
 		_check(_prompt() == null and not get_tree().paused, "cold reset restore has no stale save prompt or lock")
 		await _shot("receipt-reset-cold")
 		await _finish()
@@ -48,7 +48,7 @@ func _run() -> void:
 		_check(StoryItems.holds(&"ch1_delivery_receipt") and StoryItems.holds(&"ch1_market_summary"), "fresh process restores both actual acquired papers")
 		_check(not StoryItems.is_new(&"ch1_delivery_receipt") and not StoryItems.is_new(&"ch1_market_summary"), "fresh process preserves observer NEW acknowledgements")
 		_check(Progression.credits == 235, "fresh process preserves two ordinary observer spends without old proposal overwrite")
-		_check(GameState.has_flag(&"ch1_handoff_done") and Story.progress_snapshot().has(&"ch1_t_handoff_summary"), "fresh process restores complete handoff facts")
+		_check(GameState.has_flag(&"ch1_handoff_done") and Story.progress_snapshot().has(&"ch1_t_handoff_accept"), "fresh process restores complete handoff facts")
 		await _finish()
 		return
 	_main.call("_on_start_requested", GameState.difficulties[1])
@@ -62,8 +62,9 @@ func _run() -> void:
 	Story.auto_skip = false
 	Story.scene_started.connect(_inject)
 	StoryItems.acquired.connect(_observe_acquire)
-	for pair: Array in [["ch1_t_handoff_accept", "deliver"], ["ch1_t_handoff_receipt", "take"], ["ch1_t_handoff_summary", "save"]]:
-		_target = StringName(pair[0])
+	# 交盤、拿回執、存摘要是同一次動作（NE-686）：按一下，三樣結果一起寫入。
+	for target: StringName in [&"ch1_t_handoff_accept"]:
+		_target = target
 		_faulted = false
 		var npc := _cabinet()
 		_check(npc != null, "real authored cabinet exists")
@@ -81,7 +82,7 @@ func _run() -> void:
 			done[1] = await npc._talk()
 			done[0] = true
 		talk.call()
-		await _drive(pair[1], done)
+		await _drive("", done)
 		_check(_faulted, "inject actual temp obstruction after target starts: " + String(_target))
 		_check(_facts() == _facts_before, "refusal preserves all wallet/item/flag/completion facts: " + String(_target))
 		_check(_original == FileAccess.get_file_as_bytes(_store.path), "refusal preserves exact original primary: " + String(_target))
@@ -94,12 +95,10 @@ func _run() -> void:
 			return
 		var same_action := (_main.get("_screen") as Level).player._visual.interaction_action
 		var action_age := same_action._age if same_action != null else 0.0
-		if _target in [&"ch1_t_handoff_accept", &"ch1_t_handoff_receipt"]:
-			_check(same_action != null and same_action.done and not same_action.failed, "physical action finished before refusing the write")
+		_check(same_action != null and same_action.done and not same_action.failed, "physical action finished before refusing the write")
 		var prompt := _prompt()
 		_check(prompt != null and get_tree().paused, "actual retry prompt owns persistent pause")
-		if _mode == "reset_write" and _target == &"ch1_t_handoff_receipt":
-			var paper_id := same_action.paper_instance if same_action != null else 0
+		if _mode == "reset_write":
 			_check(DirAccess.remove_absolute(_store.path + ".tmp") == OK, "remove only the owned obstruction before external reset")
 			if prompt != null:
 				_check(not prompt.cancel_button.visible, "critical result retains its original retry-only UI")
@@ -108,9 +107,8 @@ func _run() -> void:
 			var fixture := _fixture()
 			_check(done[0] and not done[1], "externally reset pending save returns the original NPC waiter without completing it")
 			_check(not StoryItems.holds(&"ch1_delivery_receipt") and not GameState.has_flag(&"ch1_disk_receipt_taken"), "externally reset pending save cannot grant the receipt")
-			_check(fixture != null and fixture.paper_ready() and fixture._paper_visual.get_instance_id() == paper_id,
-					"resetting after paper stow restores the exact physical strip at the outlet")
-			_check(StoryItems.was_transferred(&"ch1_data_disk") and Progression.credits == 237, "earlier accepted disk and wallet remain intact")
+			_check(fixture != null and not fixture._paper_shown and fixture._preview.is_empty(), "resetting after the action puts the cabinet back to waiting")
+			_check(StoryItems.holds(&"ch1_data_disk") and Progression.credits == 237, "the disk stays in hand and the wallet is untouched")
 			_check(_prompt() == null and not get_tree().paused, "external reset releases its UI and lock")
 			await _shot("receipt-save-reset")
 			await _finish()
@@ -127,8 +125,8 @@ func _run() -> void:
 		if prompt != null:
 			prompt.retry_button.pressed.emit()
 		await _drive("", done)
-		if _target in [&"ch1_t_handoff_accept", &"ch1_t_handoff_receipt"]:
-			_check(same_action != null and same_action.done and not same_action.failed, "writer retries do not replay the same physical action")
+		if same_action != null:
+			_check(same_action.done and not same_action.failed, "writer retries do not replay the same physical action")
 		_check(done[0] and done[1] and npc.talk_count == before_count + 1, "same real request succeeds and settles waiter exactly once")
 		await _frames(5)
 		var saved := _store.read()
@@ -252,11 +250,11 @@ func _shot(name: String) -> void:
 func _finish() -> void:
 	if _mode == "read":
 		var npc := _cabinet()
-		_check(npc != null and npc.talk_count == 3, "fresh process restores the original cabinet counter exactly once for all three completions")
+		_check(npc != null and npc.talk_count == 1, "fresh process restores the original cabinet counter exactly once")
 		if npc != null:
 			var primary := _primary_counter_snapshot(npc)
 			for count: Variant in primary.get("counts", []):
-				_check(count == 3, "fresh process keeps the same NPC counter in each raw primary world")
+				_check(count == 1, "fresh process keeps the same NPC counter in each raw primary world")
 	if not _out.is_empty():
 		DirAccess.make_dir_recursive_absolute(_out)
 		var file := FileAccess.open(_out.path_join("result.json"), FileAccess.WRITE)
@@ -288,7 +286,7 @@ func _primary_counter_snapshot(npc: NpcActor) -> Dictionary:
 
 func _observe_counter() -> void:
 	var npc := _cabinet()
-	var expected: int = {&"ch1_t_handoff_accept": 1, &"ch1_t_handoff_receipt": 2, &"ch1_t_handoff_summary": 3}.get(_target, -1)
+	var expected: int = {&"ch1_t_handoff_accept": 1}.get(_target, -1)
 	_check(npc != null and expected > 0, "counter observer has the real publishing cabinet and authored segment")
 	if npc == null or expected < 0:
 		return
@@ -297,7 +295,7 @@ func _observe_counter() -> void:
 	var primary := _primary_counter_snapshot(npc)
 	for count: Variant in primary.get("counts", []):
 		_check(count == expected, "first result observer sees the same durable NPC counter in each raw primary world")
-	var filename := String(_target) + "-publication-primary.json"
+	var filename := "%s-%d-publication-primary.json" % [_target, _counter_records.size()]
 	if not _out.is_empty() and not primary.is_empty():
 		DirAccess.make_dir_recursive_absolute(_out)
 		var file := FileAccess.open(_out.path_join(filename), FileAccess.WRITE)
