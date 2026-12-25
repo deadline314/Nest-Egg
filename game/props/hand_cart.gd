@@ -99,7 +99,7 @@ func _ready() -> void:
 	_ram.setup(Combat.Team.PLAYER, 2, &"runaway_cart", Vector2(SIZE.x, 30.0), Vector2(0.0, -18.0))
 	_ram.repeat_every = INF
 	_ram.active = false
-	_ram.spares = func(other: Hurtbox) -> bool: return other in _beside or other.main in _beside
+	_ram.spares = func(other: Hurtbox) -> bool: return other == _hurtbox or other in _beside or other.main in _beside
 	_ram.launch = LaunchData.new()
 	_ram.launch.speed = 170.0
 	_ram.launch.lift = 95.0

@@ -38,8 +38,8 @@ const SCENES := {
 	"collector_gunner": {"at": 9.0, "facing": -1, "hit": &"neck_chain", "after": 2.6},
 	"ch2_escort": {"at": 4.0, "facing": 1, "hit": &"brake", "friends": [9.5], "after": 4.2, "ready": 0.35},
 	"escort_ram": {"id": "ch2_escort", "at": 11.0, "facing": -1, "hit": &"hand_front", "after": 9.0, "life": 50},
-	"shield_throw": {"id": "shield_rusher", "at": 11.0, "facing": -1, "hit": &"chest", "after": 7.5, "life": 50},
-	"collector_throw": {"id": "collector_shield", "at": 11.0, "facing": -1, "hit": &"chest", "after": 7.5, "life": 50},
+	"shield_throw": {"id": "shield_rusher", "at": 11.0, "facing": -1, "hit": &"chest", "after": 7.0, "life": 50, "worn": 3, "until": &"_shield_lost"},
+	"collector_throw": {"id": "collector_shield", "at": 11.0, "facing": -1, "hit": &"chest", "after": 7.0, "life": 50, "worn": 3, "until": &"_shield_lost"},
 	"ch2_bill_thrower": {"at": 9.0, "facing": -1, "hit": &"hand_front", "after": 3.4},
 }
 ## 沒有反應元件、用自己的狀態演的。
@@ -82,6 +82,8 @@ func _show_part(id: String, scene: Dictionary) -> void:
 	foe.facing = int(scene["facing"])
 	if scene.has("life"):
 		foe.health.setup(int(scene["life"]), 0.0)
+	if scene.has("worn"):  # 盾已經挨過幾下，不用從頭打
+		foe.restore_habit(int(scene["worn"]))
 	if foe.facing > 0:  # 他正盯著前面的聲音，主角在他背後
 		foe.lure_to(foe.global_position + Vector2(90.0, 0.0), 1.5)
 	for at: float in scene.get("friends", []):
@@ -109,7 +111,10 @@ func _show_part(id: String, scene: Dictionary) -> void:
 		if now != phase:
 			phase = now
 			print("PART %s t=%.2f frame=%d %s weapon=%s x=%.0f" % [id, clock, Engine.get_process_frames(), now, foe.held_weapon, foe.global_position.x])
-		broken = broken or foe.is_dying() or foe.reaction != null or now in OWN_STATES or foe.get(&"sac_burst") == true or foe.get(&"cloak_torn") == true
+		if scene.has("until"):
+			broken = broken or foe.get(scene["until"]) == true
+		else:
+			broken = broken or foe.is_dying() or foe.reaction != null or now in OWN_STATES or foe.get(&"sac_burst") == true or foe.get(&"cloak_torn") == true
 		if broken:
 			left -= get_physics_process_delta_time()
 			_hold(&"shoot", false)
