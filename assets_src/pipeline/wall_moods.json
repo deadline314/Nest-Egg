@@ -1,0 +1,52 @@
+{
+ "ch1_street": {
+  "place": "wall of buildings",
+  "style": "Cold, gritty, realistic cyberpunk harbour street",
+  "wear": "Dirt, damp streaks, soot and rust run continuously across the joints between buildings, so that no straight vertical seam is left between two buildings; a few thin cables and brackets cross from one building to the next."
+ },
+ "ch1_booth_alley": {
+  "place": "back alley wall",
+  "style": "Narrow, cold, cramped cyberpunk back alley of slate-blue plaster and old brick",
+  "wear": "The damp rises from the ground in one long uneven tide line that runs across every joint between buildings; soot sits under the vents and pale scraped patches show where bills were torn off; hardly any rust."
+ },
+ "ch1_rooftop": {
+  "place": "row of rooftop walls and distant upper floors",
+  "style": "Windy, rain-washed cyberpunk rooftop at night, red brick parapet and dark concrete",
+  "wear": "Rain has washed the walls clean at the top and left dark runs under every ledge; tar patches and lead flashing join one wall to the next, with no seam left between them; no moss and no vines."
+ },
+ "ch1_stall": {
+  "place": "wall of shop fronts",
+  "style": "Lived-in cyberpunk noodle lane late at night, warm brown and dull green fronts that people wipe down every day",
+  "wear": "The walls are clean at hand height and greasy dark above the cooking vents; the grime fades from one front into the next without a straight seam; no rust streaks, no broken plaster added."
+ },
+ "ch1_handoff": {
+  "place": "clinic front wall",
+  "style": "Sober, well-kept cyberpunk clinic entrance in grey-green panels and dark steel",
+  "wear": "Only fine water marks under the ledges and scuffs near the ground, running on across the panel joints; clean, no rust, no moss."
+ },
+ "ch1_lounge": {
+  "place": "interior back wall",
+  "style": "Dim, worn but tidy cyberpunk lounge, plum and dark teal wall panels with brass edges",
+  "wear": "Rubbed edges, faint smoke haze near the ceiling and a few small dents; no rust, no damp, no cracks."
+ },
+ "ch1_pawnshop": {
+  "place": "interior back wall of a small pawnshop",
+  "style": "Warm, cluttered, carefully kept old cyberpunk pawnshop, dark varnished wood and olive plaster",
+  "wear": "Hand-polished wood, dust in the corners, paler rectangles where things used to hang; the panels read as one wall; no rust, no damp."
+ },
+ "ch1_prologue": {
+  "place": "interior back wall of a workshop yard",
+  "style": "Bare, practical cyberpunk test room behind a pawnshop, grey concrete and patched steel sheets",
+  "wear": "Bullet scuffs, powder marks and chalky dust, spread unevenly across the joints; dry, almost no rust."
+ },
+ "ch1_warehouse": {
+  "place": "interior wall of a dock warehouse",
+  "style": "Huge, cold cyberpunk dock warehouse, tall corrugated steel in blue-grey with concrete footings",
+  "wear": "Old flood marks run in one level band low on the whole wall, forklift scrapes and grease above it; rust only at bolts and the lowest edge."
+ },
+ "ch1_vault": {
+  "place": "interior wall deep inside a warehouse",
+  "style": "Silent, guarded cyberpunk strongroom, dark painted steel plates and grey concrete",
+  "wear": "Cleaner than the rest of the warehouse: oil stains at the floor, chipped paint at the edges, faint drips across the plate joints; hardly any rust."
+ }
+}

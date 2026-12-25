@@ -8,6 +8,9 @@
       用 ComfyUI 一格一格重畫（世界像素的範圍；不給就是整條牆，畫過的會跳過），成品 <關卡>_painted.png；每一格都帶著隔壁已經畫好的一截，接縫不會斷。
       顯示卡的鎖由 comfy_api 自己拿，不要再包 gpu_lock。
 
+  python tools/assets/wall_plate.py carry <新的資料夾> ch1_street --old <舊的資料夾>
+      牆面改過、重新擷取之後：沒變的地方沿用已經畫好的，只有變了的那幾塊要再 paint。
+
   python tools/assets/wall_plate.py props <資料夾> ch1_street
       擺設調成和牆同一個亮度、彩度與髒污，存成這一關自己的擺設圖（art/environment/walls/<關卡>/props/），不用顯示卡。
 
@@ -33,15 +36,15 @@ NORMAL_SCALE = 0.5
 TILE = (1280, 832)  # 一次重畫的貼圖像素（要是 32 的倍數）
 OVERLAP = 192
 PROMPT = (
-    "Repaint this wall of buildings from a side-scrolling game as ONE single hand-painted picture made by one artist in one sitting. "
+    "Repaint this {place} from a side-scrolling game as ONE single hand-painted picture made by one artist in one sitting. "
     "Keep the exact composition: every building, wall edge, window, door, shutter, pipe, ledge, broken plaster patch and roof line stays in the same place, "
     "same size and same shape, flat side view, no perspective change. "
-    "Cold, gritty, realistic cyberpunk harbour street, dark inked cel-shaded style, same muted colours and the same darkness as the input. "
-    "Identical line weight and brushwork everywhere. Dirt, damp streaks, soot and rust run continuously across the joints between buildings, "
-    "so that no straight vertical seam is left between two buildings; a few thin cables and brackets cross from one building to the next. "
+    "{style}, dark inked cel-shaded style, same muted colours and the same darkness as the input. "
+    "Identical line weight and brushwork everywhere. {wear} "
     "Flat, even, shadowless light: no lamp glow, no light beams, no lit windows, no rain, no fog, no highlights from lamps. "
     "The plain dark blue area is empty sky and the plain dark strip at the bottom is the ground: leave both exactly as they are. "
     "Blank walls, no text, no letters, no numbers, no signs, no posters, no people, no animals, no added objects.")
+MOODS = ROOT / "assets_src/pipeline/wall_moods.json"  # 每張地圖是什麼地方、什麼氣氛、髒在哪裡；沒寫的不能重畫，免得全部長成同一種鏽
 SKY = (24, 32, 48)
 GROUND = (30, 30, 34)
 DRIFT = 2.0  # 重畫後門窗最多可以移幾個貼圖像素（半個世界像素）
@@ -246,6 +249,10 @@ def areas(wall: np.ndarray, px: int) -> list[list[int]]:
 
 def paint(folder: Path, level: str, area: list[int], seed: int, limit: int) -> int:
     px = json.loads((folder / f"{level}.json").read_text(encoding="utf-8"))["px"]
+    moods = json.loads(MOODS.read_text(encoding="utf-8"))
+    if level not in moods:
+        raise SystemExit(f"{MOODS.relative_to(ROOT)} 沒有 {level}：先寫這是什麼地方、什麼氣氛、髒在哪裡")
+    prompt = PROMPT.format(**moods[level])
     source = straight(load(folder, f"{level}_wall.png"))
     finished = folder / f"{level}_painted.png"
     canvas = np.asarray(Image.open(finished).convert("RGBA")).copy() if finished.exists() else source.copy()
@@ -268,7 +275,7 @@ def paint(folder: Path, level: str, area: list[int], seed: int, limit: int) -> i
             view = surround(np.dstack([given, wall[..., 3]]))
             near_wall = cv2.dilate((wall[..., 3] > 0).astype(np.uint8), np.ones((9, 9), np.uint8)) > 0
             name = f"{level}_{x // px}_{y // px}"
-            new = repaint(PROMPT, name, folder / "tiles", view, (((weight > 0) & near_wall) * 255).astype(np.uint8), seed)
+            new = repaint(prompt, name, folder / "tiles", view, (((weight > 0) & near_wall) * 255).astype(np.uint8), seed)
             if new is None:
                 continue
             blend = weight[..., None]
@@ -278,6 +285,21 @@ def paint(folder: Path, level: str, area: list[int], seed: int, limit: int) -> i
             Image.fromarray(canvas).save(finished, compress_level=1)
             Image.fromarray(done).save(done_path)
             print("畫好", name, flush=True)
+    return 0
+
+
+def carry(folder: Path, level: str, old: Path) -> int:
+    source, before = straight(load(folder, f"{level}_wall.png")), straight(load(old, f"{level}_wall.png"))
+    if source.shape != before.shape:
+        raise SystemExit(f"{level} 的牆從 {before.shape} 變成 {source.shape}，不能沿用")
+    changed = np.abs(source.astype(np.int16) - before).max(2) > 6
+    changed = cv2.dilate(cv2.morphologyEx(changed.astype(np.uint8), cv2.MORPH_OPEN, np.ones((2, 2), np.uint8)), np.ones((25, 25), np.uint8)) > 0
+    done = (np.asarray(Image.open(old / f"{level}_done.png")) > 0) & ~changed
+    canvas = source.copy()
+    canvas[done, :3] = np.asarray(Image.open(old / f"{level}_painted.png").convert("RGBA"))[done, :3]
+    Image.fromarray(canvas).save(folder / f"{level}_painted.png", compress_level=1)
+    Image.fromarray((done * 255).astype(np.uint8)).save(folder / f"{level}_done.png")
+    print(f"{level}: 變了 {changed.mean():.1%}，沿用 {done.mean():.1%}")
     return 0
 
 
@@ -340,16 +362,19 @@ def match_props(folder: Path, level: str) -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("job", choices=["cut", "paint", "props"])
+    parser.add_argument("job", choices=["cut", "paint", "props", "carry"])
     parser.add_argument("folder", type=Path)
     parser.add_argument("level")
     parser.add_argument("--picture", type=Path)
+    parser.add_argument("--old", type=Path)
     parser.add_argument("--area", type=lambda text: [int(v) for v in text.split(",")])
     parser.add_argument("--seed", type=int, default=412)
     parser.add_argument("--limit", type=int, default=99)
     args = parser.parse_args()
     if args.job == "cut":
         return cut(args.folder, args.level, args.picture)
+    if args.job == "carry":
+        return carry(args.folder, args.level, args.old)
     if args.job == "props":
         return match_props(args.folder, args.level)
     layout = json.loads((args.folder / f"{args.level}.json").read_text(encoding="utf-8"))
