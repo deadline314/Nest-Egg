@@ -9,4 +9,8 @@ display_name = "失物招領紙箱"
 texture = "res://art/environment/scene_props/common/common__lost_and_found_box.png"
 size = Vector2(15, 15.9)
 category = &"scene"
+scar_regions = Dictionary[Rect2, StringName]({
+Rect2(0.0, 0.54, 1.0, 0.46): &"box",
+Rect2(0.0, 0.0, 1.0, 0.28): &"box"
+})
 impacts = PackedStringArray("paper", "box", "loose")

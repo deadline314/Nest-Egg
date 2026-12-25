@@ -77,26 +77,51 @@ float on_board(vec2 uv, float ours) {
 	return mix(mix(four.x, four.y, part.x), mix(four.z, four.w, part.x), part.y);
 }
 
-// 木頭的痕跡是畫好的（tools/assets/wood_marks.py，和木箱的圖同樣精細）：每格 96×48，一個世界像素八個貼圖像素。
-// how：0 彈孔（四種）、1 刀口（兩種）、2 被近距離霰彈打斷的整塊板子（兩種）、3 舊裂痕（兩種）。
-vec3 prop_wood(vec3 rgb, vec2 uv, vec2 from, vec4 mark, int how, float seed) {
-	float ours = textureLod(boards, mark.xy, 0.0).r;
+// 木頭、紙箱、水泥、磚、磁磚的痕跡是畫好的（tools/assets/wood_marks.py，和木箱的圖同樣精細）：每格 96×48，一個世界像素八個貼圖像素，一種材質三排。
+// how：0 彈孔（四種）、1 刀口（兩種）、2 被近距離霰彈打爛的一整塊（兩種）、3 舊裂痕（兩種，只有木頭）、4 薄木板順著木紋裂開、5 木板的邊掉一小截。
+int prop_painted_row(int kind) {
+	return kind == 1 ? 0 : (kind == 4 ? 1 : (kind == 5 ? 2 : (kind == 8 ? 3 : (kind == 9 ? 4 : -1))));
+}
+
+// 傷痕圖上的哪一點；邊緣掉一截的那種，圖的上緣就是板子的邊。
+vec2 prop_painted_at(vec2 from, vec4 mark, int how, float seed) {
+	float turn = (mark.w - floor(mark.w + 0.5)) * 6.2832;
+	vec2 at = vec2(from.x * cos(turn) + from.y * sin(turn), from.y * cos(turn) - from.x * sin(turn));
+	at *= WOOD_HOLE / mark.z * vec2(fract(seed * 7.3) > 0.5 ? 1.0 : -1.0, 1.0);
+	vec2 in_cell = at * 8.0 / vec2(96.0, 48.0) + vec2(0.5, how == 5 ? 0.0 : 0.5);
+	return how == 5 && in_cell.y > -0.35 ? vec2(in_cell.x, max(in_cell.y, 0.03)) : in_cell;
+}
+
+vec4 prop_painted_cell(vec2 in_cell, int row, int which) {
+	return min(in_cell.x, in_cell.y) < 0.01 || max(in_cell.x, in_cell.y) > 0.99 ? vec4(0.0)
+			: textureLod(wood_marks, (in_cell + vec2(float(which % 4), float(row * 3 + which / 4))) / vec2(4.0, 18.0), 0.0);
+}
+
+vec3 prop_painted(vec3 rgb, vec2 uv, vec2 from, vec4 mark, int row, int how, float seed) {
+	float ours = row == 0 ? textureLod(boards, mark.xy, 0.0).r : 0.0;
 	float here = ours > 0.0 ? on_board(uv, ours) : 1.0;
 	if (here <= 0.0) {
 		return rgb; // 釘在一起的木板：不跨到隔壁那一塊
 	}
-	float turn = (mark.w - floor(mark.w + 0.5)) * 6.2832;
-	vec2 at = vec2(from.x * cos(turn) + from.y * sin(turn), from.y * cos(turn) - from.x * sin(turn));
-	at *= WOOD_HOLE / mark.z * vec2(fract(seed * 7.3) > 0.5 ? 1.0 : -1.0, 1.0);
-	vec2 in_cell = at * 8.0 / vec2(96.0, 48.0) + 0.5;
-	if (min(in_cell.x, in_cell.y) < 0.01 || max(in_cell.x, in_cell.y) > 0.99) {
-		return rgb;
-	}
-	int which = how == 0 ? int(seed * 3.99) : (how == 1 ? 6 : (how == 2 ? 4 : 8)) + int(seed * 1.99);
-	vec4 paint = textureLod(wood_marks, (in_cell + vec2(float(which % 4), float(which / 4))) / vec2(4.0, 3.0), 0.0);
+	bool thin = row == 0 && ours == 0.0 && (how == 1 || how >= 4); // 不是一塊一塊釘起來的：用薄木板那一組
+	int which = how == 0 ? int(seed * 3.99) : (how == 1 ? (thin ? 4 : 6) : (how == 2 ? 4 : (how == 3 ? 8 : (how == 4 ? 0 : 2)))) + int(seed * 1.99);
+	vec4 paint = prop_painted_cell(prop_painted_at(from, mark, how, seed), thin ? 5 : row, which);
 	float light = dot(rgb, vec3(0.2126, 0.7152, 0.0722));
-	float tone = ours > 0.0 ? 1.0 : clamp(0.35 + light * 12.0, 0.35, 1.0); // 暗的木頭斷面也暗
+	float tone = ours > 0.0 ? 1.0 : (row >= 2 ? clamp(0.2 + light * 3.5, 0.2, 1.0) : clamp(0.35 + light * 12.0, 0.35, 1.0)); // 暗的東西斷面也暗
 	return mix(rgb, paint.rgb * tone, paint.a * here);
+}
+
+// 掉了一截的地方要看得到後面：回傳還剩多少。
+float prop_left(vec2 uv, vec2 to_world) {
+	vec4 marks[6] = {mark_a, mark_b, mark_c, mark_d, mark_e, mark_f};
+	float left = 1.0;
+	for (int i = 0; i < 6; i++) {
+		if (int(marks[i].w + 0.5) / 10 == 5 && marks[i].z > 0.0) {
+			float seed = fract(marks[i].x * 37.31 + marks[i].y * 91.17);
+			left *= 1.0 - prop_painted_cell(prop_painted_at((uv - marks[i].xy) / to_world, marks[i], 5, seed), 5, 6 + int(seed * 1.99)).a;
+		}
+	}
+	return left;
 }
 
 // 打中的地方，照材質。洞本身都只有子彈那麼大（一個世界像素左右），看得出材質的是旁邊的裂痕、掉漆、毛邊；沒有整圈的亮邊。
@@ -127,26 +152,6 @@ vec3 prop_hole(vec3 rgb, vec2 from, float size, int kind, float seed) {
 		float open = length(at * vec2(1.25 - 0.45 * seed, 0.8 + 0.45 * seed)) + jag * 0.75 - size * 0.42;
 		open = min(open, abs(at.y + jag * 0.3) - 0.3 * (1.0 - at.x * side / (size * 1.5)) + step(at.x * side, 0.0) * 9.0);
 		return mix(rgb, rgb * 0.1, 1.0 - smoothstep(0.0, 0.2, open));
-	}
-	if (kind == 4) { // 紙箱：撕開的一道口，一側的紙皮往外翻，露出裡層；翻起來的那片在下面留一點陰影
-		float along = at.x / size;
-		float open = abs(at.y + jag * 0.45) - 0.4 * (1.0 - along * along);
-		float high = (1.15 + 0.5 * seed) * max(1.0 - abs(along - 0.25 * side) * 1.25, 0.0);
-		float up = at.y * side + jag * 0.5;
-		float near = step(0.0, up) * smoothstep(0.0, 0.25, high); // 兩頭收掉，不然會拖出一條長線
-		float flap = near * (1.0 - smoothstep(high - 0.1, high + 0.1, up));
-		float under = near * (1.0 - smoothstep(high + 0.1, high + 0.55, up));
-		rgb *= 1.0 - 0.45 * under;
-		rgb = mix(rgb, vec3(0.25, 0.165, 0.095) * (0.8 + 0.35 * step(0.5, fract(at.x * 1.6 + seed))), flap * 0.9);
-		rgb = mix(rgb, rgb * 0.45, mark_split(abs(at.x) - size * 0.8, at.y, size * 0.6, 0.16, seed * 23.0));
-		return mix(rgb, MARK_DARK + rgb * 0.05, 1.0 - smoothstep(-0.05, 0.15, open));
-	}
-	if (kind == 5) { // 石頭、水泥：崩掉一小片，斷面比較亮，上緣有陰影，再幾條短裂
-		float far = length(from * vec2(0.9, 1.1));
-		float spall = 1.0 - smoothstep(0.0, 0.25, far + (mark_noise(rough * 0.7) - 0.5) * 2.2 - size * 0.75);
-		rgb = mix(rgb, rgb * (1.28 + 0.5 * clamp(from.y / size, -1.0, 1.0)) + 0.008, spall);
-		rgb = mix(rgb, rgb * 0.35, max(mark_split(at.x, at.y, size * 1.5, 0.22, seed * 11.0), mark_split(-at.y * side, at.x, size * 1.2, 0.2, seed * 29.0)));
-		return mix(rgb, MARK_DARK, 0.85 * (1.0 - smoothstep(0.4, 0.75, far + jag * 0.5)));
 	}
 	if (kind == 6) { // 紙：小洞，一邊裂開一小道，裂口邊的紙翹起來
 		float tear = mark_split(at.x * side, at.y, size * 1.3, 0.22, seed * 17.0);
@@ -215,7 +220,7 @@ vec3 prop_sheen(vec3 rgb, vec2 screen) {
 	return rgb + vec3(0.05, 0.06, 0.07) * lit * (smoothstep(0.30, 0.36, band) * (1.0 - smoothstep(0.46, 0.5, band)) + 0.6 * smoothstep(0.53, 0.55, band) * (1.0 - smoothstep(0.57, 0.59, band)));
 }
 
-// w：0 玻璃的裂紋、1 木頭、2 鐵、3 布、4 紙箱、5 石頭、6 紙、7 沙包；加 10 是刀砍的、加 20 是整塊打斷、加 30 是舊裂痕（PropImpact.SCARS；後兩種只有木頭有）；小數是木紋轉了幾圈（−0.25～0.25，0＝橫的）。
+// w：0 玻璃的裂紋、1 木頭、2 鐵、3 布、4 紙箱、5 石頭、6 紙、7 沙包、8 磚、9 磁磚；加 10 是刀砍的、加 20 是霰彈打爛的、加 30 是舊裂痕、加 40 是木板裂開、加 50 是邊緣掉一截（PropImpact.SCARS；後三種只有木頭有）；小數是木紋轉了幾圈（−0.25～0.25，0＝橫的）。
 vec3 prop_marks(vec3 rgb, vec2 uv, vec2 to_world) {
 	vec4 marks[6] = {mark_a, mark_b, mark_c, mark_d, mark_e, mark_f};
 	float there = smoothstep(0.004, 0.012, dot(rgb, vec3(0.2126, 0.7152, 0.0722))); // 畫成黑色的縫是空的，翻起來的皮不會浮在上面
@@ -229,8 +234,8 @@ vec3 prop_marks(vec3 rgb, vec2 uv, vec2 to_world) {
 		float seed = fract(mark.x * 37.31 + mark.y * 91.17);
 		if (kind == 0) {
 			rgb = prop_is_glass(uv) ? prop_crack(rgb, from, mark) : rgb;
-		} else if (kind % 10 == 1) {
-			rgb = mix(rgb, prop_wood(rgb, uv, from, mark, kind / 10, seed), textureLod(boards, mark.xy, 0.0).r > 0.0 ? 1.0 : there);
+		} else if (prop_painted_row(kind % 10) >= 0) {
+			rgb = mix(rgb, prop_painted(rgb, uv, from, mark, prop_painted_row(kind % 10), kind / 10, seed), textureLod(boards, mark.xy, 0.0).r > 0.0 ? 1.0 : there);
 		} else if (kind >= 10) {
 			rgb = mix(rgb, prop_cut(rgb, from, mark.z, kind - 10, seed), there);
 		} else {
@@ -259,4 +264,5 @@ vec3 prop_marks(vec3 rgb, vec2 uv, vec2 to_world) {
 	} \
 	if (mark_a.z > 0.0) { \
 		COLOR.rgb = prop_marks(COLOR.rgb, at, TEXTURE_PIXEL_SIZE * density); \
+		COLOR.a *= prop_left(at, TEXTURE_PIXEL_SIZE * density); \
 	}

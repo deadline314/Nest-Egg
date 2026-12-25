@@ -71,7 +71,16 @@ static func surface_at(tree: SceneTree, point: Vector2) -> StringName:
 	_ensure_loaded()
 	if _terrain == null or not is_instance_valid(_terrain):
 		_terrain = tree.get_first_node_in_group(&"terrain") as Terrain
-	var surface := Footsteps.surface_for_material(_terrain.material_id_at(point) if _terrain != null else &"")
+	return material_of(_terrain.material_id_at(point) if _terrain != null else &"")
+
+
+## 這種地形材質打到時算哪一種命中材質。
+static func material_of(id: StringName) -> StringName:
+	_ensure_loaded()
+	var own := str((_data.get("terrain", {}) as Dictionary).get(String(id), ""))  # 磚和磁磚：腳步聲和水泥一樣，彈痕不一樣
+	if own != "":
+		return StringName(own)
+	var surface := Footsteps.surface_for_material(id)
 	return StringName(str((_data.get("surfaces", {}) as Dictionary).get(String(surface), "concrete")))
 
 
@@ -106,6 +115,9 @@ static func validate() -> PackedStringArray:
 			var value: Variant = (grip as Dictionary).get(key, 0.0) if grip is Dictionary else null
 			if not (value is float or value is int) or not is_finite(float(value)) or float(value) < 0.0 or float(value) > 2.0:
 				errors.append("%s 的「%s」的 melee.%s 要是 0～2 的數字" % [PATH, id, key])
+	for id: String in _data.get("terrain", {}):
+		if not materials.has(str(_data["terrain"][id])):
+			errors.append("%s 的 terrain「%s」指到沒有的材質" % [PATH, id])
 	for surface: String in Footsteps.surfaces():
 		if not materials.has(str((_data.get("surfaces", {}) as Dictionary).get(surface, ""))):
 			errors.append("%s 的 surfaces 缺少地面種類「%s」對應的材質" % [PATH, surface])

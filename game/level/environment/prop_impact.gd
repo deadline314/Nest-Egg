@@ -20,7 +20,7 @@ const LIVELY := &"prop_lively"
 ## 不影響打鬥、每一張地圖都有的幾種；其他的要地圖開了 scenery_reacts 才有。
 const LIVING: Array[StringName] = [&"arc", &"cloth", &"swing", &"screen", &"glass", &"vapor", &"hot", &"loose", &"liquid", &"oil", &"plant", &"surge"]
 ## 敵人的子彈也打得到的幾種。
-const HARMLESS: Array[StringName] = [&"glass", &"wood", &"box", &"paper", &"metal", &"stone", &"sand", &"arc", &"cloth", &"swing", &"screen",
+const HARMLESS: Array[StringName] = [&"glass", &"wood", &"box", &"paper", &"metal", &"stone", &"brick", &"tile", &"sand", &"arc", &"cloth", &"swing", &"screen",
 	&"puddle", &"vapor", &"hot", &"loose", &"liquid", &"oil", &"plant", &"surge"]
 ## 一件最多留下幾個痕跡。離舊的這麼近就算打在同一個上，它的裂痕或掉漆變大一點，中間的洞不變大，疊在一起才不會連成一片黑。
 const MARKS_MAX := 6
@@ -28,11 +28,16 @@ const MARK_APART := 2.4
 const CRACK_APART := 7.0
 const MARK_GROWS := 1.45
 ## 痕跡的樣子依材質（順序和 prop_blend.gdshaderinc 的 prop_mark 一致）；近戰砍的加 BLADE，是一道刀痕。
-const SCARS: Array[StringName] = [&"glass", &"wood", &"metal", &"cloth", &"box", &"stone", &"paper", &"sand"]
+const SCARS: Array[StringName] = [&"glass", &"wood", &"metal", &"cloth", &"box", &"stone", &"paper", &"sand", &"brick", &"tile"]
 const BLADE := 10
-## 只有木頭：近距離霰彈把整塊板子打斷；完好的木箱上本來就有的舊裂痕。
+## 近距離霰彈打爛的一大塊（PAINTED 才有）；完好的木箱上本來就有的舊裂痕；薄木板順著木紋裂開；木板的邊掉一小截。
 const SNAPPED := 20
 const OLD_CRACK := 30
+const SPLIT := 40
+const BITE := 50
+const PAINTED: Array[StringName] = [&"wood", &"box", &"stone", &"brick", &"tile"]
+## 打在離邊這麼近的地方，木板的邊才會掉一截（世界像素）。
+const BITE_REACH := 4
 ## 同一發霰彈的好幾顆只打斷一次（毫秒）。
 const SNAP_AGAIN := 120
 ## 每一種擺設哪裡是實心的（tools/assets/prop_survey.py 從圖產生，一格一個世界像素；前一半是輪廓，後一半再扣掉畫成黑色的縫）：
@@ -602,11 +607,18 @@ func _mark(at: Vector2, kind: StringName, blade := false, within := Rect2(0.0, 0
 		if within.size.x >= 1.0 and not data.scar_regions.is_empty():
 			kind = _scar_kind(uv)  # 移到旁邊以後可能是另一種材質（箱子的縫移到棧板上）
 	var style := SCARS.find(kind) + (BLADE if blade and kind != &"glass" else 0)
-	if point_blank and kind == &"wood" and not blade:
+	var turned := 0.0
+	if point_blank and PAINTED.has(kind) and not blade:
 		if Time.get_ticks_msec() - _snapped_at < SNAP_AGAIN:
 			return
 		_snapped_at = Time.get_ticks_msec()
 		style += SNAPPED
+		if kind == &"wood":
+			var bite := _edge_near(uv)
+			style += (BITE if bite.is_finite() else SPLIT) - SNAPPED
+			if bite.is_finite():
+				uv = Vector2(bite.x, bite.y)
+				turned = bite.z
 	var radius := minf(float(spec(&"screen" if _kinds.has(&"screen") else kind).get("hole", 1.5)), minf(data.size.x, data.size.y) * 0.3)
 	var nearest := -1
 	var gap := INF
@@ -616,12 +628,34 @@ func _mark(at: Vector2, kind: StringName, blade := false, within := Rect2(0.0, 0
 			gap = away
 			nearest = i
 	if nearest >= 0 and style >= SNAPPED and (gap < MARK_APART or _marks.size() >= MARKS_MAX):
-		_marks[nearest] = Vector4(uv.x, uv.y, radius, style)  # 整塊打斷，原本的小洞就在裡面
+		_marks[nearest] = Vector4(uv.x, uv.y, radius, style + turned)  # 整塊打斷，原本的小洞就在裡面
 	elif nearest >= 0 and (gap < (CRACK_APART if kind == &"glass" else MARK_APART) or _marks.size() >= MARKS_MAX):
 		_marks[nearest].z = minf(_marks[nearest].z * 1.15, _mark_limit(roundi(_marks[nearest].w)))
 	else:
-		_marks.append(Vector4(uv.x, uv.y, radius, style))
+		_marks.append(Vector4(uv.x, uv.y, radius, style + turned))
 	_prop.show_marks(_marks)
+
+
+## 旁邊有沒有平直的邊可以掉一截：xy 是邊上那一點（貼圖位置），z 是那一邊朝哪裡（圈數，0 上緣、正負四分之一是右緣與左緣）；沒有就是 INF。
+func _edge_near(uv: Vector2) -> Vector3:
+	for side: Array in [[Vector2.UP, 0.0], [Vector2.RIGHT, 0.2499], [Vector2.LEFT, -0.2499]]:
+		var out: Vector2 = side[0]
+		for step in range(1, BITE_REACH + 1):
+			if _solid_at(uv, out * step):
+				continue
+			var along := out.orthogonal() * 2.0
+			var straight := _solid_at(uv, out * (step - 1) + along) and _solid_at(uv, out * (step - 1) - along) \
+					and not _solid_at(uv, out * (step + 1) + along) and not _solid_at(uv, out * (step + 1) - along)
+			if straight:
+				var edge := uv + out * (step - 0.5) / data.size
+				return Vector3(edge.x, edge.y, side[1])
+			break
+	return Vector3.INF
+
+
+func _solid_at(uv: Vector2, away: Vector2) -> bool:
+	var at := uv + away / data.size
+	return Rect2(0.0, 0.0, 1.0, 1.0).has_point(at) and is_solid(data.id, at)
 
 
 ## 這一種痕跡最大到多大（世界像素）。

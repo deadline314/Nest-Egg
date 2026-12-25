@@ -156,7 +156,7 @@ static func _check_chips(suite: TestSuite, level: Level, enemy: Enemy) -> void:
 		box.struck(box.global_position + Vector2(3.0 + i * 1.6, 24.0), ALONG, false)
 	suite.check(box._marks.size() == PropImpact.MARKS_MAX, "a box keeps a few separate marks and no more")
 	var kinds := {}
-	for kind: StringName in [&"wood", &"metal", &"box", &"stone", &"paper", &"sand"]:
+	for kind: StringName in [&"wood", &"metal", &"box", &"stone", &"paper", &"sand", &"brick", &"tile"]:
 		var thing := _place(level, _prop(PackedStringArray([kind])), enemy.global_position + Vector2(-60.0, -30.0))
 		thing.struck(thing.global_position + Vector2(12.0, 14.0), ALONG, false)
 		thing.struck(thing.global_position + Vector2(12.0, 22.0), ALONG, true, true, true)
@@ -168,7 +168,7 @@ static func _check_chips(suite: TestSuite, level: Level, enemy: Enemy) -> void:
 		suite.check(again._marks.size() == 2 and again._marks[1].distance_to(thing._marks[1]) < 0.02, "%s: the marks come back as they were" % kind)
 		thing._prop.free()
 		again._prop.free()
-	suite.check(kinds.size() == 6, "every material is marked in its own way")
+	suite.check(kinds.size() == 8, "every material is marked in its own way")
 	# 攤車的棚子和檯面之間是空的：從那裡飛過的子彈不會在空中留下洞。
 	var cart := _place(level, load("res://data/environment/scene_props/harbor_street/harbor_street__fish_cart.tres"), enemy.global_position + Vector2(-60.0, -80.0))
 	var stack := _place(level, load("res://data/environment/scene_props/dock_warehouse/dock_warehouse__wrapped_pallets.tres"), enemy.global_position + Vector2(-60.0, -80.0))
@@ -349,9 +349,33 @@ static func _check_wood(suite: TestSuite, level: Level, enemy: Enemy) -> void:
 	var wood := _place(level, _prop(PackedStringArray(["wood"]), Vector2(48.0, 48.0)), enemy.global_position + Vector2(-60.0, -50.0))
 	for i in 6:
 		wood.struck(wood._prop.to_global(Vector2(10.0 + i * 5.0, 14.0)), ALONG, true, false, false, true)
-	var snapped := wood._marks.filter(func(mark: Vector4) -> bool: return roundi(mark.w) == PropImpact.SNAPPED + 1)
-	suite.check(snapped.size() == 1 and wood._marks.size() == 1, "six pellets at close range snap one board, they do not drill six holes")
+	var split := wood._marks.filter(func(mark: Vector4) -> bool: return roundi(mark.w) in [PropImpact.SPLIT + 1, PropImpact.BITE + 1])
+	suite.check(split.size() == 1 and wood._marks.size() == 1, "six pellets at close range split one board, they do not drill six holes")
 	wood._prop.free()
+	# 紙箱、水泥、磚、磁磚：近距離霰彈撕開一大片，也只有一片。
+	for kind: StringName in [&"box", &"stone", &"brick", &"tile"]:
+		var thing := _place(level, _prop(PackedStringArray([kind]), Vector2(48.0, 48.0)), enemy.global_position + Vector2(-60.0, -50.0))
+		for i in 6:
+			thing.struck(thing._prop.to_global(Vector2(10.0 + i * 5.0, 14.0)), ALONG, true, false, false, true)
+		suite.check(thing._marks.size() == 1 and roundi(thing._marks[0].w) == PropImpact.SNAPPED + PropImpact.SCARS.find(kind), "%s: six pellets at close range tear one big piece" % kind)
+		thing._prop.free()
+	# 打在木板的上緣：缺口落在邊上，不是板子中間多一個洞。
+	var bench := _place(level, load("res://data/environment/scene_props/sunlit_district/sunlit_district__white_bench.tres"), enemy.global_position + Vector2(-60.0, -50.0))
+	bench.struck(bench._prop.to_global(Vector2(0.6, 0.08) * bench.data.size), ALONG, true, false, false, true)
+	suite.check(bench._marks.size() == 1 and roundi(bench._marks[0].w) == PropImpact.BITE + 1 and bench._marks[0].y < 0.08, "a blast at the top edge of a bench bites a piece out of that edge")
+	bench._prop.free()
+	# 裂縫牆：子彈、霰彈、刀各留一種。
+	var wall := Breakable.new()
+	wall.configure(load("res://data/props/cracked_wall.tres") as BreakableData, Vector2i(20, 20), 16)
+	level._entities.add_child(wall)
+	for how in 3:
+		var info := DamageInfo.create(1, Combat.Team.PLAYER, &"check")
+		info.contact_point = wall.to_global(Vector2(-7.0, -20.0 - 12.0 * how))
+		info.is_projectile = how < 2
+		info.point_blank = how == 1
+		wall._scar_from(info)
+	suite.check(wall._scars.map(func(scar: Vector4) -> int: return int(scar.w)) == [0, PropImpact.SNAPPED, PropImpact.BLADE], "a cracked wall keeps a hole, a torn piece and a cut")
+	wall.free()
 	var pellet := ProjectilePool.spawn(load("res://data/projectiles/spread_pellet.tres"), enemy.global_position + Vector2(0.0, -300.0), Vector2.RIGHT, Combat.Team.PLAYER)
 	var near := pellet._make_damage().point_blank
 	pellet._flown = Projectile.POINT_BLANK + 1.0
