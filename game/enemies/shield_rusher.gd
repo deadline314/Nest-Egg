@@ -30,6 +30,7 @@ const PUNCHES := [Vector2(0.16, 0.28), Vector2(0.52, 0.66)]
 ## 外觀自帶的手持盾（例如鎮暴員的 riot_shield 零件）：有的話就顯示它，不畫前臂偏折板的伸縮滑軌
 ## （滑軌在遊戲倍率下讀起來像舉著一根長棍，NE-474）。沒有手持盾的外觀才退回偏折板。
 var _carried: Node2D
+var _draws_plate := true  ## 外觀本來就有手持盾的，盾丟了、掉了以後也不畫伸縮板
 ## 盾被重彈轟掉了（NE-593）：撿不回來，正面從此擋不住。
 var _shield_lost := false
 var _shield_full := 0.0  ## 盾挨多少才爛；0＝打不爛
@@ -134,6 +135,7 @@ func _guard_active() -> bool:
 func _setup_states() -> void:
 	if rig != null:
 		_carried = rig.contact_surface(&"riot_shield")
+		_draws_plate = _carried == null
 	_plate.parts = [ShieldSurface.PART_EXTENSION, ShieldSurface.PART_DEFLECT]
 	fsm.add(&"patrol", _patrol_tick)
 	fsm.add(&"windup", _windup_tick, _windup_enter)
@@ -355,7 +357,7 @@ func _plate_wrist(hand: Node2D, elbow: Node2D) -> Vector2:
 
 
 func _draw_overlay() -> void:
-	if _carried != null or _plate.extension <= 0.0:
+	if not _draws_plate or _plate.extension <= 0.0:
 		return
 	var hand := anchor_node(&"hand_back")
 	var elbow := anchor_node(&"arm_back_lower")
