@@ -175,6 +175,7 @@ func _build() -> void:
 	if _root != null:
 		return
 	_root = UiKit.full_rect_root(self)
+	_root.visible = false  # 打開才顯示；整頁的面板留著會接走所有滑鼠
 	var box := UiKit.centered_panel(_root, 360.0, 0.6)
 	box.add_child(UiKit.label("開發工具", 14, UiStyle.color(&"accent")))
 	box.add_child(UiKit.label("按 F5 或 Esc 關閉；只有編輯器與除錯版有這個選單", 9, UiStyle.color(&"muted")))

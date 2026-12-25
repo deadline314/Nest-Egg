@@ -42,6 +42,8 @@ func _test_tool_list_validation() -> void:
 
 func _test_open_close() -> void:
 	var menu := DevMenu
+	menu._build()
+	check(not menu._root.visible, "the menu covers nothing until it is opened")
 	check(menu.is_available(), "the menu is available in a debug run")
 	var paused_before := runner.get_tree().paused
 	_press(KEY_F5)

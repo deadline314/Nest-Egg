@@ -123,6 +123,9 @@ func _run_suites(only: String) -> void:
 			_watchdog.begin(suite_name)
 			# 「教過一次」的紀錄（NE-510）不跨套件：每個套件都從沒看過任何提示的玩家開始。
 			Settings.erase_section(HudRules.TAUGHT_SECTION)
+			# 前一個套件用過手把，不該決定這一個從哪裡瞄準：都從鍵盤滑鼠、朝右開始。
+			InputBindings._set_device(false)
+			AimInput.restore_direction(Vector2.RIGHT)
 			await suite.run()
 			# 平行執行器用這行時間把套件平均分給各個程序。
 			print("SUITE_TIME %s %.1f" % [suite_name, float(Time.get_ticks_msec() - started) / 1000.0])
