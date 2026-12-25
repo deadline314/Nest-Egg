@@ -13,6 +13,7 @@ func run() -> void:
 	await _test_picker()
 	await _test_scaled_world()
 	await _test_covered_level()
+	await _test_still_level()
 	for level_id in SPOTS:
 		await _test_spot(level_id, SPOTS[level_id])
 
@@ -113,6 +114,35 @@ func _test_covered_level() -> void:
 	await frames(2)
 	check(LightKit.environment().glow_enabled, "leaving a covered level gives the glow back")
 	cover.free()
+
+
+## 暫停中開著選單時，後面的關卡停在最後一張；關掉選單就繼續畫（NE-639）。
+func _test_still_level() -> void:
+	var saved := Settings.storage_path()
+	Settings.use_storage(STORAGE)
+	Settings.set_light_quality(LightQuality.Tier.LOW)
+	var window := runner.get_window()
+	var size := window.size
+	window.size = Vector2i(1920, 1080)
+	var level := await start_level(load("res://data/levels/ch1_street.tres") as LevelData)
+	var scaler := level.find_child("RenderScale", false, false) as RenderScale
+	var view := scaler.world_viewport()
+	var menu := SceneBackdrop.new()
+	runner.add_child(menu)
+	scaler._sync_cover()
+	check(not scaler.is_still(), "a menu over a running level leaves the level moving")
+	runner.get_tree().paused = true
+	scaler._sync_cover()
+	check(scaler.is_still() and view != null and view.render_target_update_mode == SubViewport.UPDATE_ONCE, "a menu over a paused level holds its last picture")
+	menu.visible = false
+	scaler._sync_cover()
+	check(not scaler.is_still() and view != null and view.render_target_update_mode == SubViewport.UPDATE_ALWAYS, "the level is drawn again as soon as the menu closes")
+	runner.get_tree().paused = false
+	menu.free()
+	await end_level(level)
+	window.size = size
+	Settings.set_light_quality(LightQuality.DEFAULT_TIER)
+	_restore_settings(saved)
 
 
 func _test_spot(level_id: String, column: int) -> void:

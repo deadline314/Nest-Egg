@@ -28,8 +28,15 @@ func _exit_tree() -> void:
 
 
 func _yield_hud() -> void:
-	var open := get_tree().get_nodes_in_group(GROUP).any(func(page: Node) -> bool: return (page as CanvasItem).is_visible_in_tree())
-	get_tree().set_group(Hud.GROUP, &"visible", not open)
+	get_tree().set_group(Hud.GROUP, &"visible", not is_open(get_tree()))
+
+
+## 現在有沒有用它當底的選單開著。
+static func is_open(tree: SceneTree) -> bool:
+	for page: Node in tree.get_nodes_in_group(GROUP):
+		if (page as CanvasItem).is_visible_in_tree():
+			return true
+	return false
 
 
 static func forget() -> void:

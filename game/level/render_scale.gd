@@ -6,6 +6,7 @@ extends Node
 ## 做法：離屏畫面和視窗共用同一個 2D 世界，所以關卡的節點、光源與物理都不搬家，get_viewport() 也不變；
 ## 只是關卡的根節點改在 WORLD_LAYER，視窗不畫這一層。鏡頭每格照抄。
 ## 舞台過場蓋滿畫面時（UiLayers.HIDES_LEVEL_GROUP），任何檔位都不畫關卡、後製與泛光。
+## 暫停中開著選單時（SceneBackdrop 把關卡模糊壓暗當底），小畫面停在最後一張，不必每格重畫。
 
 ## 只給離屏畫面看的可見層。
 const WORLD_LAYER := 1 << 10
@@ -35,6 +36,7 @@ var _items: Array[CanvasItem] = []
 var _added: Array[Node] = []
 var _scale := 1.0
 var _covered := false
+var _still := false
 
 
 ## root 是關卡的根節點；post 是關卡的後製層。
@@ -95,6 +97,7 @@ func _apply_quality() -> void:
 			_activate()
 		else:
 			_sync()
+			_refresh_drawing()
 
 
 func _activate() -> void:
@@ -107,7 +110,6 @@ func _activate() -> void:
 	_viewport.size_2d_override_stretch = true
 	_viewport.canvas_cull_mask = WORLD_MASK
 	_viewport.canvas_item_default_texture_filter = window.canvas_item_default_texture_filter
-	_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED if _covered else SubViewport.UPDATE_ALWAYS
 	_viewport.world_3d = World3D.new()
 	add_child(_viewport)
 	_viewport.world_2d = window.find_world_2d()
@@ -133,6 +135,7 @@ func _activate() -> void:
 	_sharp.layer = UiLayers.POST_PROCESS + 1
 	add_child(_sharp)
 	_added.assign(_root.find_children("*", "CanvasItem", true, false))
+	_refresh_drawing()
 	get_tree().node_added.connect(_on_node_added)
 	_sort_added()
 	_sync()
@@ -170,8 +173,17 @@ func is_covered() -> bool:
 	return _covered
 
 
+## 關卡是不是停在最後一張（測試與量測用）。
+func is_still() -> bool:
+	return _still
+
+
 func _sync_cover() -> void:
 	_set_covered(get_tree().get_first_node_in_group(UiLayers.HIDES_LEVEL_GROUP) != null)
+	var still := get_tree().paused and SceneBackdrop.is_open(get_tree())
+	if still != _still:
+		_still = still
+		_refresh_drawing()
 	if _covered and _viewport == null:
 		# 鏡頭一動引擎就會把視窗的關卡畫布移回來，所以每一格都移開。
 		_move_world(FAR_AWAY)
@@ -185,9 +197,21 @@ func _set_covered(covered: bool) -> void:
 	if is_instance_valid(_post):
 		_post.visible = not covered
 	if _viewport != null:
-		_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED if covered else SubViewport.UPDATE_ALWAYS
+		_refresh_drawing()
 	elif not covered:
 		_move_world(get_viewport().canvas_transform)
+
+
+## 小畫面要不要每格畫：被蓋住不畫，停住時只補畫一張（改大小或畫質之後也要再叫一次）。
+func _refresh_drawing() -> void:
+	if _viewport == null:
+		return
+	var mode := SubViewport.UPDATE_ALWAYS
+	if _covered:
+		mode = SubViewport.UPDATE_DISABLED
+	elif _still:
+		mode = SubViewport.UPDATE_ONCE
+	_viewport.render_target_update_mode = mode
 
 
 ## 只在繪圖端移動視窗的關卡畫布；節點、鏡頭與座標換算都不受影響。
@@ -218,6 +242,7 @@ func _sync() -> void:
 	var size := Vector2i((_screen_size() * _scale).round()).max(Vector2i(2, 2))
 	if _viewport.size != size:
 		_viewport.size = size
+		_refresh_drawing()
 	var area := Vector2i(window.get_visible_rect().size)
 	if _viewport.size_2d_override != area:
 		_viewport.size_2d_override = area
