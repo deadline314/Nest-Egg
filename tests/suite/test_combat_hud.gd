@@ -506,7 +506,7 @@ func _test_localized_pickups() -> void:
 	rifle.configure(load("res://data/weapons/rifle.tres"))
 	rifle.position = level._entities.to_local(origin + Vector2(32, 0))
 	level._entities.add_child(rifle)
-	check(rifle.hint_text() == "K-7 Guard Rifle: Long range. Fires 9 rounds per second.",
+	check(rifle.hint_text() == "K-7 Guard Rifle: " + (load("res://data/weapons/rifle.tres") as WeaponData).localized_descriptions["en"],
 			"the world pickup uses the same localized weapon name and description")
 	player.global_position = rifle.global_position
 	await frames(6)
