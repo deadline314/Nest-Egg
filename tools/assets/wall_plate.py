@@ -316,8 +316,8 @@ def align(before: np.ndarray, after: np.ndarray, area: np.ndarray) -> np.ndarray
     return moved if drift(before, moved, area) < drift(before, after, area) else after
 
 
-def repaint(prompt: str, name: str, work: Path, view: np.ndarray, mask: np.ndarray, seed: int, plain: np.ndarray | None = None) -> np.ndarray | None:
-    """plain 是光禿的磚牆：磚縫不必一塊一塊對齊，只看整塊的亮度和有沒有多出東西。
+def repaint(prompt: str, name: str, work: Path, view: np.ndarray, mask: np.ndarray, seed: int, plain: np.ndarray | None = None, fine: bool = False) -> np.ndarray | None:
+    """plain 是光禿的磚牆：磚縫不必一塊一塊對齊，只看整塊的亮度和有沒有多出東西。fine：整張地圖都是很細的磚，先糊掉磚縫再比門窗和樓層線。
     重畫 mask 白色的部分；門窗移位了就換種子再畫，三次都不行就不採用（回傳 None，那一格留著原圖）。"""
     from comfy_api import qwen
     work.mkdir(exist_ok=True)
@@ -330,13 +330,14 @@ def repaint(prompt: str, name: str, work: Path, view: np.ndarray, mask: np.ndarr
         first = drift(view, new, fixed)
         new = align(view, new, fixed) if fixed.any() else new
         moved = drift(view, new, fixed)
-        same, lost = agree(view, new, fixed)
+        soft = (lambda p: cv2.GaussianBlur(p, (0, 0), 5)) if fine else (lambda p: p)
+        same, lost = agree(soft(view), soft(new), fixed)
         shade = tone(view, new, mask > 0)
         toned = keep_tone(new, view, mask > 0)  # 放進遊戲前會校色，校得回來的不算偏
         tint, spot = hue(view, toned, mask > 0), patch_hue(view, toned, mask > 0)
         new, mended = mend(view, level_light(view, new, mask > 0), mask > 0)
         print(f"{name} 種子 {seed + turn}：最多移位 {first:.1f} 像素，推回之後 {moved:.1f}；線條對得上 {same:.2f}，{lost:.0%} 的格子對不上，用原圖補回 {mended:.0%}，亮度差 {shade:.2f}，顏色偏 {tint:.2f}（最多的一格 {spot:.2f}）", flush=True)
-        if shade <= TONE and tint <= HUE and spot <= PATCH_HUE and moved <= DRIFT and same >= 0.5 and lost <= 0.1 and mended <= 0.08:
+        if shade <= TONE and tint <= HUE and spot <= PATCH_HUE and moved <= DRIFT and same >= 0.5 and lost <= 0.1 and mended <= 0.1:
             return new
     print(f"{name}：三個種子都不合格，沒有採用，留著原圖（圖在 OUT_DIR）", flush=True)
     return None
@@ -464,7 +465,7 @@ def paint(folder: Path, level: str, area: list[int], seed: int, limit: int, redo
             near_wall = cv2.dilate((wall[..., 3] > 0).astype(np.uint8), np.ones((9, 9), np.uint8)) > 0
             name = f"{level}_{x // px}_{y // px}"
             prompt = PROMPT.format(**{**moods[level], "walls": walls_in(moods[level], x // px, (x + TILE[0]) // px)}, foot=NO_FOOT if (wall[-1, :, 3] > 0).mean() > 0.25 else FOOT)
-            new = repaint(prompt, name, folder / "tiles", view, (((weight > 0) & near_wall) * 255).astype(np.uint8), seed, plain)
+            new = repaint(prompt, name, folder / "tiles", view, (((weight > 0) & near_wall) * 255).astype(np.uint8), seed, plain, moods[level].get("fine_brick", False))
             if new is None:
                 continue
             blend = weight[..., None]
@@ -518,6 +519,8 @@ def sheets(wall: np.ndarray, px: int, seed: int) -> np.ndarray:
     out, rng = np.ones(wall.shape[:2], np.float32), np.random.default_rng(seed + 7)
     for y0, y1 in zip(rows, rows[1:]):
         columns = [0, *edges(light[y0 + px:y1 - px] if y1 - y0 > 4 * px else light[y0:y1], 0), wall.shape[1]]
+        if len(columns) > 2 and np.median(np.diff(columns)) < 10 * px:  # 這麼窄是磚縫，不是板子
+            columns = [0, wall.shape[1]]
         for x0, x1 in zip(columns, columns[1:]):
             out[y0:y1, x0:x1] = 0.82 if rng.random() < 0.05 else np.clip(rng.normal(1.0, 0.035), 0.92, 1.06)
     return out

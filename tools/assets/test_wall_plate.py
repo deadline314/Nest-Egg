@@ -81,6 +81,12 @@ class Align(unittest.TestCase):
         self.assertEqual(np.unique(shade[:, 310:]).size, 1)
         self.assertNotEqual(shade[0, 0], shade[0, 639])
 
+    def test_bricks_are_not_taken_for_sheets(self):
+        wall = np.full((160, 640, 4), 60, np.uint8)
+        wall[..., 3] = 255
+        wall[:, 20::24, :3] = 90
+        self.assertEqual(np.unique(wall_plate.sheets(wall, 4, 1)).size, 1)
+
     def test_a_dark_wall_painted_pale_is_refused(self):
         self.assertGreater(wall_plate.tone(self.wall // 3, self.wall, self.area), wall_plate.TONE)
         self.assertLess(wall_plate.tone(self.wall, self.wall, self.area), 0.01)
