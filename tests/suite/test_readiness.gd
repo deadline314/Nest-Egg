@@ -136,11 +136,14 @@ func _test_rin_transitions() -> void:
 			for i in 240:
 				rig.animate(DT, input)
 			var low := rig.bone(&"hand_front").global_position
+			var gun := rig.muzzle_global() - low
+			check(gun.y > 0.75 * gun.length() and rig.muzzle_global().y < holder.global_position.y - 1.0, "%s facing %d: standing with nobody to fight, the gun points at the ground without touching it (%s)" % [id, facing, gun])
+			check(rig.bone(&"hand_back").global_position.distance_to(low) > 3.0 or absf(rig.bone(&"arm_back_lower").rotation) < 0.4, "%s facing %d: the other hand lets go and hangs" % [id, facing])
 			var largest := 0.0
 			var grip := 0.0
 			for phase in 3:
 				input.relaxed = phase == 1
-				for i in 130:
+				for i in 160:
 					var before := rig.bone(&"hand_front").global_position
 					rig.animate(DT, input)
 					largest = maxf(largest, before.distance_to(rig.bone(&"hand_front").global_position))

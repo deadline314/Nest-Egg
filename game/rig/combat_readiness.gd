@@ -5,7 +5,7 @@ extends RefCounted
 ## 三段：平靜（武器放低）→ 進戰（舉起武器、壓低重心，播一次進戰動作）→ 平靜（先張望，再放下）。
 ## 內容全在 res://art/rigs/readiness.json：profiles 是一種人的整套動作，skins 指定敵人外觀用哪一套。
 ##   calm：放低武器時的 aim（槍口朝下的弧度）、reach（手伸多遠的倍率）、chest、head（弧度）、melee（近戰武器 [x, y, 角度]）、
-##         scan（巡邏時張望：head 幅度、period 秒）。
+##         scan（巡邏時張望：head 幅度、period 秒）、stand（站定以後單手拿槍垂在腿邊：握把離前肩 [x, y]、槍口角度；沒寫就不垂）。
 ##   stance：待戰的站姿，加在待機上：chest、head、hip_drop（骨盆下降像素）、feet（前腳、後腳前後各跨多少像素）。
 ##   brace：瞄準時再壓低多少，前 BRACE_TIME 的時間壓到位（鎖定前就停住，彈道不會在鎖定後移動）：chest、head、hip_drop；
 ##         sight 是鎖定後臉貼上瞄具的低頭（弧度）；stock 是瞄準時槍往前多伸、鎖定時往回抵緊的像素；press 是鎖定時肩膀壓進槍托的前傾（弧度）。
@@ -34,11 +34,16 @@ const BRACE_RELEASE := 3.0
 ## 鎖定的姿勢多快到位（每秒）：約 0.07 秒，一頓就看得出來。
 const LOCK_SPEED := 14.0
 const SPEED_SPREAD := 0.18
+## 平靜又站定這麼久，才把槍垂到腿邊；一走動就提回來。
+const STAND_AFTER := 0.4
+const STAND_SPEED := 1.8
 ## 武器放低到這個程度才算真的放下：放下經過這裡時出聲，也要低過這裡再舉起來才出聲。交戰不到 SEARCH_AFTER 就結束的不出聲。
 const CUE_FROM := 0.5
 
 ## 放低武器的程度：0＝待戰、1＝平靜。
 var calm := 0.0
+## 單手垂著槍的程度：0＝平常的拿法、1＝垂在腿邊。
+var stand := 0.0
 
 var _profile: Dictionary = {}:
 	set(value):
@@ -54,6 +59,7 @@ var _profile_id := &""
 var _seed := 0
 var _pace := 1.0
 var _was_relaxed := true
+var _stood := 0.0
 var _calm_for := INF
 var _engaged_for := 0.0
 var _lower_wait := 0.0
@@ -103,8 +109,10 @@ func has_profile() -> bool:
 
 ## yields：手被別的事接管（開火、換彈、出招、預警瞄準），立刻讓出；rushed：整個身體都要讓出（衝刺、跳、受擊）。
 ## planted：腳正踩在原地出招，等招式做完才換站位。
-func update(delta: float, relaxed: bool, legacy_speed: float, yields := false, rushed := false, planted := false) -> void:
+func update(delta: float, relaxed: bool, legacy_speed: float, yields := false, rushed := false, planted := false, still := false) -> void:
 	_time += delta
+	_stood = _stood + delta if still and relaxed and calm >= 1.0 and not yields and not rushed and _calm_pose.has("stand") else 0.0
+	stand = move_toward(stand, 1.0 if _stood > STAND_AFTER else 0.0, (STAND_SPEED if _stood > 0.0 else RAISE_SPEED) * delta)
 	if _profile.is_empty():
 		calm = move_toward(calm, 1.0 if relaxed else 0.0, legacy_speed * delta)
 		return
@@ -158,6 +166,7 @@ func _follow(value: float, delta: float) -> float:
 ## 這一格就要開火或出招：武器立刻到位，不等動作播完。
 func snap_ready() -> void:
 	calm = 0.0
+	stand = 0.0
 	_clip = {}
 	_arm_w = 0.0
 	_values[0] = 0.0
@@ -166,6 +175,7 @@ func snap_ready() -> void:
 
 func reset(relaxed: bool) -> void:
 	calm = 1.0 if relaxed else 0.0
+	stand = 0.0
 	_set = 0.0
 	_brace = 0.0
 	_sight = 0.0
@@ -181,6 +191,12 @@ func reset(relaxed: bool) -> void:
 ## 放低的程度（緩入緩出）；沒有指定一套動作的角色維持原本的直線。
 func lowered() -> float:
 	return smoothstep(0.0, 1.0, calm) if not _profile.is_empty() else calm
+
+
+## 垂著的槍：握把離前肩多遠、槍口角度。
+func stand_hold() -> Vector3:
+	var hold: Array = _calm_pose.get("stand", [0.0, 0.0, 0.0])
+	return Vector3(hold[0], hold[1], hold[2])
 
 
 func is_playing() -> bool:

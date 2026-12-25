@@ -31,6 +31,10 @@ func run() -> void:
 	var stills := _option("stills", "").split_floats(",", false)
 	for bought in mini(machine.left, int(_option("cans", "9"))):
 		await wait(0.9)
+		if bought == 0 and not stills.is_empty():
+			await wait(1.6)   # 站定，槍垂下來
+			await RenderingServer.frame_post_draw
+			capture("drink_before")
 		await _press()
 		var passed := 0.0
 		while machine.buying():

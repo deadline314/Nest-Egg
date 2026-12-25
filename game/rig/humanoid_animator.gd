@@ -187,6 +187,8 @@ const HEEL_FULL := 0.85
 const HEEL_UP := 0.6
 ## 走路時垂著的槍隨步伐前後晃：角度（弧度）與距離（像素）
 const CARRY_SWAY := Vector2(0.05, 0.9)
+## 單手垂著槍時，槍口離地至少多少。
+const STAND_CLEARANCE := 3.0
 
 var _rig: CharacterRig
 var _angles: Dictionary[StringName, float] = {}
@@ -609,7 +611,8 @@ func update(delta: float, input: RigInput) -> void:
 	readiness.use_profile(input.ready_profile, input.ready_seed)
 	readiness.update(delta, input.relaxed and not input.dead, float(relax["speed"]),
 			input.ready_yields or input.blocking or input.shield_forward or input.recoil > 0.0 or input.action != &"",
-			input.dashing or input.staggered or input.hurt or input.dead or not input.on_floor, input.melee_stance)
+			input.dashing or input.staggered or input.hurt or input.dead or not input.on_floor, input.melee_stance,
+			absf(local_velocity.x) < 4.0 and not input.crouching and input.support_hand == Vector2.ZERO)
 	readiness.brace(delta, input.ready_brace, input.ready_locked)
 	var lowered := readiness.lowered()
 	var look_angle := aim_angle * (1.0 - lowered)  # 頭與上身看前方，不跟著垂下的槍口低頭
@@ -2446,6 +2449,11 @@ func _solve_arms(input: RigInput, aim_angle: float) -> void:
 		if _action_w > 0.0 and _action_pose.has(&"_gun_x"):
 			gun_angle = lerp_angle(gun_angle, float(_action_pose[&"_gun_angle"]) + _hurt_gun(), smoothstep(0.0, 1.0, _action_w))
 			gun_grip = _held_at(gun_grip, float(_action_pose[&"_gun_x"]), float(_action_pose[&"_gun_y"]), _action_w, gun_angle)
+		if readiness.stand > 0.0:
+			var hold := readiness.stand_hold()
+			var weight := smoothstep(0.0, 1.0, readiness.stand)
+			gun_grip = _held_at(gun_grip, hold.x, hold.y, readiness.stand, lerp_angle(gun_angle, hold.z, weight))
+			gun_angle = lerp_angle(gun_angle, minf(hold.z, asin(clampf((-gun_grip.y - STAND_CLEARANCE) / maxf(_to_muzzle.length(), 1.0), 0.0, 1.0))), weight)   # 槍管長的斜一點，不戳到地
 		weapon_root.visible = true
 		weapon_root.position = gun_grip
 		weapon_root.rotation = gun_angle
@@ -2456,23 +2464,17 @@ func _solve_arms(input: RigInput, aim_angle: float) -> void:
 		if input.two_handed and not weapon.is_empty():
 			var offset := _to_foregrip
 			_reach_arm(&"arm_back_upper", gun_grip + (offset + input.support_hand - _rig.hand_grip_offset(&"hand_back")).rotated(gun_angle), gun_angle)
+			if readiness.stand > 0.0:   # 單手垂著槍：後手離開護木，垂到身邊
+				var on_gun := ARM_CHAINS[1].map(func(bone: StringName) -> float: return _rig.bone(bone).rotation)
+				_hang_far_arm(input)
+				for i in ARM_CHAINS[1].size():
+					_rig.bone(ARM_CHAINS[1][i]).rotation = lerp_angle(on_gun[i], _rig.bone(ARM_CHAINS[1][i]).rotation, smoothstep(0.0, 1.0, readiness.stand))
 		elif _second_hand_reaches(input, weapon):
 			# 雙手的近戰武器：後手握在桿子上（搆得到才握，不拉長手臂）。
 			_reach_arm(&"arm_back_upper",
 					input.melee_second_target - _rig.shaft_grip_offset(&"hand_back").rotated(input.melee_second_angle), input.melee_second_angle)
 		else:
-			# 空著的後手自然下垂、隨步伐輕擺。
-			var far_hang := _far_arm_hang()
-			var far_swing := sin(_arm_phase() + PI) * _arm_swing(input)
-			if far_hang == _far_arm_tuck:  # 藏在身體後面的手，擺動也不探出去（只露出一隻沒有前臂的手，比不擺更糟）
-				far_swing = clampf(far_swing, -_far_arm_swing_limit, _far_arm_swing_limit)
-				# 跑步時上身前傾、肩膀跟著往前：依現在的肩與髖重算，手才留在髖的正後方
-				var far_reach := _rig.rest(&"arm_back_lower").length() + _rig.rest(&"hand_back").length()
-				var far_forward := float(_global_pos[&"leg_front_upper"].x) - float(_global_pos[&"arm_back_upper"].x)
-				far_hang.x = -asin(clampf(far_forward / far_reach, -0.6, 0.6)) - FAR_ARM_ELBOW * 0.5 - float(_global_angle.get(_rig.parent_of(&"arm_back_upper"), 0.0))
-			_set_rotation(&"arm_back_upper", far_hang.x + far_swing)
-			_set_rotation(&"arm_back_lower", far_hang.y - _arm_run_bend(input))
-			_set_rotation(&"hand_back", HAND_FOLLOWS_FOREARM)
+			_hang_far_arm(input)
 	if guard_pose > 0.0 and _rig.has_bone(&"hand_back"):
 		var shoulder: Vector2 = _global_pos.get(&"arm_back_upper", anchor_point)
 		var guard_wrist := shoulder + aim * 12.7 + Vector2(0, 2)
@@ -2506,6 +2508,21 @@ func _solve_arms(input: RigInput, aim_angle: float) -> void:
 			_rig.bone(bone_name).rotation = lerp_angle(_rig.bone(bone_name).rotation, float(action_arms[bone_name]), w)
 		weapon_root.position = weapon_root.position.lerp(action_hand, w)
 		weapon_root.rotation = lerp_angle(weapon_root.rotation, action_weapon_angle, w)
+
+
+## 空著的後手自然下垂、隨步伐輕擺。
+func _hang_far_arm(input: RigInput) -> void:
+	var far_hang := _far_arm_hang()
+	var far_swing := sin(_arm_phase() + PI) * _arm_swing(input)
+	if far_hang == _far_arm_tuck:  # 藏在身體後面的手，擺動也不探出去（只露出一隻沒有前臂的手，比不擺更糟）
+		far_swing = clampf(far_swing, -_far_arm_swing_limit, _far_arm_swing_limit)
+		# 跑步時上身前傾、肩膀跟著往前：依現在的肩與髖重算，手才留在髖的正後方
+		var far_reach := _rig.rest(&"arm_back_lower").length() + _rig.rest(&"hand_back").length()
+		var far_forward := float(_global_pos[&"leg_front_upper"].x) - float(_global_pos[&"arm_back_upper"].x)
+		far_hang.x = -asin(clampf(far_forward / far_reach, -0.6, 0.6)) - FAR_ARM_ELBOW * 0.5 - float(_global_angle.get(_rig.parent_of(&"arm_back_upper"), 0.0))
+	_set_rotation(&"arm_back_upper", far_hang.x + far_swing)
+	_set_rotation(&"arm_back_lower", far_hang.y - _arm_run_bend(input))
+	_set_rotation(&"hand_back", HAND_FOLLOWS_FOREARM)
 
 
 ## 握把從 grip 移到離前肩 (x, y) 的地方，weight 是移了幾成；手搆不到就停在搆得到的地方。
