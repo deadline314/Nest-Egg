@@ -19,9 +19,6 @@ const BREAK_IMPULSE := Vector2(80, -170)
 const DROP_LIFT := -60.0  # 手上的東西鬆手掉下來時先往上一點
 const DISSOLVE_SHADER := preload("res://art/shaders/dissolve.gdshader")
 const LIGHT_SHADER := preload("res://art/shaders/character_light.gdshader")
-const EDGE_MIN_AMBIENT := 0.12
-## 有亮邊的零件（character_light.gdshader 的 edge_part）：只有頭頂、肩膀和手臂，描整個人會像貼紙。
-const EDGE_PARTS := {&"head": 1.0, &"arm_front_upper": 1.0, &"arm_front_lower": 2.0, &"hand_front": 2.0}
 const EYE_BLINK_SCRIPT := preload("res://game/rig/eye_blink.gd")
 ## 動畫器登記表：名稱 → 類別（需要繼承 HumanoidAnimator，建構時收到骨架）。外觀定義的 animator 欄位或 setup 的 animator_kind 用這些名稱；
 ## 特殊角色（專屬骨架、專屬攻擊動作）在這裡加一行即可，不需要動其他角色。
@@ -52,9 +49,6 @@ var _glow_items: Array[CanvasItem] = []
 var _glow_bases: Array[Color] = []
 ## 用敵人的補光倍率（LightKit.enemy_fill）而不是主角的；敵人的骨架設成 true。
 var use_enemy_fill := false
-## 朝光那一側的窄亮邊（EnemyData.rig_edge_light）；a＝0 就沒有。
-var edge_light := Color(0.0, 0.0, 0.0, 0.0)
-var _edge_shown := Color(0.0, 0.0, 0.0, 0.0)
 var animator: HumanoidAnimator  # 或它的子類別（NpcAnimator）
 ## 轉身的演出（NE-590）；null＝翻面就翻面。用 enable_turn() 打開，並在每格最後呼叫 present_turn()。
 var turn: RigTurn
@@ -460,27 +454,11 @@ func out_of_view(margin: float) -> bool:
 
 
 func _follow_lighting() -> void:
-	if edge_light.a > 0.0:
-		_apply_edge_light()
-	# 有亮邊的敵人站在亮牆前面，靠輪廓看：不再另外補亮，不然又和牆一樣灰（BG-158）。停電時牆是黑的，照舊補。
-	var backlit := edge_light.a > 0.0 and LightKit.lamp_power > 0.0
-	_apply_fill((LightKit.enemy_fill if use_enemy_fill and not backlit else LightKit.character_fill) if use_level_lighting else 1.0)
+	_apply_fill((LightKit.enemy_fill if use_enemy_fill else LightKit.character_fill) if use_level_lighting else 1.0)
 	if not use_level_lighting:
 		_apply_light_cap(LightKit.character_light_cap_for(_local_ambient_luma, 1.0))
 	elif is_inside_tree():
 		_apply_light_cap(LightKit.shared_light_cap(get_tree(), global_position + Vector2(0.0, -BODY_MIDDLE), LightKit.enemy_light_cap if use_enemy_fill else LightKit.character_light_cap, LightKit.ambient_luma * _fill))
-
-
-## 亮邊除掉環境光，所以燈亮著和停電時一樣看得清楚。
-func _apply_edge_light() -> void:
-	var share := 1.0 / maxf(LightKit.ambient_luma if use_level_lighting else _local_ambient_luma, EDGE_MIN_AMBIENT)
-	var shown := Color(edge_light.r * share, edge_light.g * share, edge_light.b * share, edge_light.a)
-	if not shown.is_equal_approx(_edge_shown):
-		_edge_shown = shown
-		for part in _parts:
-			if EDGE_PARTS.has(part.name):
-				part.set_instance_shader_parameter(&"edge_part", EDGE_PARTS[part.name])
-		_light_material.set_shader_parameter("edge_light", shown)
 
 
 func _end_flash() -> void:

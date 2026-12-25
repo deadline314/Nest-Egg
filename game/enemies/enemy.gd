@@ -589,7 +589,6 @@ func _build_rig() -> void:
 		return
 	hold_weapon(data.rig_weapon)
 	rig.enable_turn()
-	rig.edge_light = data.rig_edge_light
 	rig.footstep_db = ENEMY_FOOTSTEP_DB
 	# 骨架畫在敵人自身的疊加圖層（預兆線、標記）之下。
 	rig.show_behind_parent = true

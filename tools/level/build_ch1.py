@@ -320,7 +320,7 @@ class Area:
     def lamp(self, x, y):
         self.grid.put(x, y, '*')
 
-    def fixed_lamps(self, lamps, glow=1.0, energy=1.0, existing=False, color=None, flag=None, wall_shadow=True, emergency=False, radius=1.0, by_day=False, wall=0.0, wall_props=False):
+    def fixed_lamps(self, lamps, glow=1.0, energy=1.0, existing=False, color=None, flag=None, wall_shadow=True, emergency=False, radius=1.0, by_day=False):
         """補光用的燈（NE-462）：{(欄, 列): 燈具 id}。燈具寫進地圖（lamp_fixtures），遊戲裡不會是壞燈、不佔輪流換款的序號；
         glow／energy 小於 1 時壓低燈具的發光與光量（燈離鏡頭近、會過曝的時候）。existing＝那一格已經有燈，只指定款式。
         wall_shadow=False：這盞燈不投牆上的影子（裝在牆上、緊貼走道的燈，影子離人很遠又放得很大）。
@@ -341,10 +341,6 @@ class Area:
                 spec['emergency'] = True
             if by_day:   # 攤子自己開的燈，白天也亮（BG-149）
                 spec = {**(spec if isinstance(spec, dict) else {'fixture': fixture, 'glow': glow, 'energy': energy}), 'by_day': True}
-            if wall:     # 燈頭轉去照牆：只照背後的牆，人在亮牆前面看得出輪廓（BG-158）
-                spec = {**(spec if isinstance(spec, dict) else {'fixture': fixture, 'glow': glow, 'energy': energy}), 'wall': wall}
-                if wall_props:
-                    spec['wall_props'] = True   # 背後是機器不是牆的地方
             if not wall_shadow:
                 spec['wall_shadow'] = False
             if color is not None:

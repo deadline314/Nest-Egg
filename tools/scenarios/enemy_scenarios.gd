@@ -122,7 +122,6 @@ const SCENARIOS := {
 	"live_arcs": "res://tools/scenarios/live_arcs_scenario.gd",
 	"thorn_loop": "res://tools/scenarios/thorn_loop_scenario.gd",
 	"atropos_loop": "res://tools/scenarios/atropos_loop_scenario.gd",
-	"enemy_wall": "res://tools/scenarios/enemy_wall_scenario.gd",
 	"boss_shared_rules": "res://tools/scenarios/boss_shared_rules_scenario.gd",
 	"boss_entrances": "res://tools/scenarios/boss_entrances_scenario.gd",
 	"foe_entrance": "res://tools/scenarios/foe_entrance_scenario.gd",

@@ -27,14 +27,6 @@ const ARM_GAP := 7.0
 ## 熄滅或壞掉時，燈具本體壓暗的程度。
 const UNLIT_TINT := Color(0.62, 0.64, 0.7)
 const GLOW_INTENSITY := 1.2
-## 燈頭轉去照牆的燈（BG-158）：另外一片光只落在角色後面那幾層，站在前面的人不會跟著變亮，衣服和牆一樣灰的敵人才看得出輪廓。
-const WALL_REACH := 300.0
-## 牆上的光從燈前到這個比例都一樣亮，再往外才暗下來：兩盞燈中間的牆也夠亮，燈旁邊不會過曝。
-const WALL_EVEN := 0.4
-## 牆上的光是一條橫帶：只有人站的高度亮，往上暗下來，場地才不會整片變亮。
-const WALL_BAND := 0.42
-const WALL_DROP := 24.0
-static var _wash_texture: GradientTexture2D
 ## 可以射暗的燈（NE-399）：打中燈具就熄掉，燈下一段變暗；沒察覺的敵人只看得到 DARK_SIGHT_SCALE 倍遠的人。
 ## 變暗的範圍是原本光池的幾倍；那一點如果還被別的燈照到 LIT_ENOUGH 以上就不算暗。
 const DARK_REACH := 0.75
@@ -122,11 +114,6 @@ var emergency := false
 var cut := false
 ## 這盞燈投不投牆上的影子（WallShadows）；地圖的 lamp_fixtures 可以逐盞關掉。
 var wall_shadow := true
-## 照在牆上的光多亮；0＝燈頭沒有轉去照牆。
-var wall_wash := 0.0
-## 牆前面的擺設也一起照（背後是機器、不是牆的地方）；平常只照牆，黃的白的東西才不會過曝。
-var wash_props := false
-var _wall_light: PointLight2D
 var _gate := 1.0
 var _pattern := PackedFloat32Array()
 var _pattern_offset := 0
@@ -293,14 +280,6 @@ func _ready() -> void:
 	if not wall_shadow:
 		_light.set_meta(WallShadows.SKIP_LIGHT_META, true)
 	add_child(_light)
-	if wall_wash > 0.0:
-		_wall_light = LightKit.create_point_light(light_color, WALL_REACH, wall_wash)
-		_wall_light.texture = _even_wash()
-		_wall_light.scale = Vector2(1.0, WALL_BAND)
-		_wall_light.position = Vector2(0.0, WALL_DROP)
-		_wall_light.remove_from_group(LightKit.POINT_LIGHTS)  # 照不到人，不佔角色受光的額度
-		_wall_light.range_z_max = WorldLayers.PROPS if wash_props else WorldLayers.BACK_WALL
-		add_child(_wall_light)
 	# 往四周發光的款式（光錐比例 0）沒有光錐，只留地面的反光。
 	var shaft_scale := float(_fixture.get("shaft", 1.0))
 	_shaft = LightShaft.new()
@@ -327,17 +306,6 @@ func _ready() -> void:
 	if shootable:
 		_make_shootable()
 	_show_level(1.0)
-
-
-static func _even_wash() -> GradientTexture2D:
-	if _wash_texture == null:
-		_wash_texture = LightKit.light_texture().duplicate()
-		var gradient := Gradient.new()
-		gradient.interpolation_mode = Gradient.GRADIENT_INTERPOLATE_CUBIC
-		gradient.offsets = PackedFloat32Array([0.0, WALL_EVEN, 1.0])
-		gradient.colors = PackedColorArray([Color.WHITE, Color.WHITE, Color(0.0, 0.0, 0.0, 0.0)])
-		_wash_texture.gradient = gradient
-	return _wash_texture
 
 
 func _resolve_light() -> void:
@@ -558,9 +526,6 @@ func _show_level(level: float) -> void:
 	if is_equal_approx(level, _shown_level):
 		return
 	_shown_level = level
-	if _wall_light != null:
-		_wall_light.enabled = level > 0.0
-		_wall_light.energy = wall_wash * level
 	if _glow != null:
 		_glow.visible = level > 0.01
 		_glow.self_modulate = LightKit.glow(Color.WHITE.lerp(color, zone_tint), GLOW_INTENSITY * glow_scale * minf(level, 1.2))
