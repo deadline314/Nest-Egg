@@ -30,7 +30,7 @@ static func run(s: TestSuite) -> void:
 
 
 static func _check_data(s: TestSuite) -> void:
-	for id: String in ["opening", "notebook", "flood", "wake"]:
+	for id: String in ["opening", "notebook", "flood", "wake", "thorn"]:
 		var film := Film.open(id)
 		s.check(film != null, "動畫 %s 讀得到" % id)
 		if film == null:

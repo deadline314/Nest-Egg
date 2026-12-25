@@ -1,0 +1,103 @@
+{
+ "about": "棘和他母親（ST-99 第三部）。接在他自己按掉復原那個結局。改了長度要告訴配聲音的人。",
+ "sound": "res://audio/film/thorn.ogg",
+ "sound_from": ["res://audio/sfx/amb_rain_heavy_01.ogg", "res://audio/sfx/amb_rain_window_01.ogg", "res://audio/sfx/amb_wind_01.ogg", "res://audio/sfx/brush_cloth_01.ogg", "res://audio/sfx/brush_cloth_02.ogg", "res://audio/sfx/brush_cloth_03.ogg", "res://audio/sfx/brush_cloth_04.ogg", "res://audio/sfx/film_wade_step_01.ogg", "res://audio/sfx/film_wade_step_02.ogg", "res://audio/sfx/film_wade_step_03.ogg", "res://audio/sfx/film_wade_step_04.ogg", "res://audio/sfx/gate_power_down_01.ogg", "res://audio/sfx/haul_set_down_01.ogg", "res://audio/sfx/haul_set_down_02.ogg", "res://audio/sfx/haul_set_down_03.ogg", "res://audio/sfx/haul_set_down_04.ogg", "res://audio/sfx/lamp_buzz_01.ogg", "res://audio/sfx/switch_01.ogg", "res://audio/sfx/switch_02.ogg", "res://audio/sfx/switch_03.ogg", "res://audio/sfx/thunder_01.ogg", "res://audio/sfx/thunder_02.ogg", "res://audio/sfx/thunder_03.ogg", "res://audio/sfx/thunder_04.ogg", "res://audio/sfx/thunder_far_01.ogg", "res://audio/sfx/thunder_far_02.ogg", "res://audio/sfx/thunder_far_03.ogg", "res://audio/sfx/thunder_far_04.ogg", "res://audio/sfx/walkway_creak_01.ogg", "res://audio/sfx/walkway_creak_02.ogg", "res://audio/sfx/walkway_creak_03.ogg", "res://audio/sfx/yong_glass_wipe_01.ogg", "res://audio/sfx/yong_glass_wipe_02.ogg", "res://audio/sfx/yong_glass_wipe_03.ogg", "res://audio/sfx/yong_glass_wipe_04.ogg"],
+ "bar": 60,
+ "leave": 0,
+ "shots": [
+  {
+   "id": "thorn_roof",
+   "seconds": 8.0,
+   "art": [
+    "thorn/wide"
+   ]
+  },
+  {
+   "id": "thorn_mother",
+   "seconds": 7.0,
+   "art": [
+    "thorn/warm",
+    "thorn/mum",
+    "thorn/mum_talk",
+    "thorn/mum_shut",
+    "thorn/son_ghost"
+   ]
+  },
+  {
+   "id": "thorn_patch",
+   "seconds": 9.0,
+   "art": [
+    "thorn/sleeve",
+    "thorn/hand"
+   ]
+  },
+  {
+   "id": "thorn_answer",
+   "seconds": 5.0,
+   "art": [
+    "thorn/son",
+    "thorn/son_talk",
+    "thorn/son_shut"
+   ]
+  },
+  {
+   "id": "thorn_switch",
+   "seconds": 9.0,
+   "art": [
+    "thorn/switch",
+    "thorn/switch_white",
+    "thorn/lever",
+    "thorn/press_hand"
+   ]
+  },
+  {
+   "id": "thorn_backs",
+   "seconds": 8.5,
+   "art": [
+    "thorn/backs"
+   ]
+  }
+ ],
+ "captions": [
+  {
+   "shot": "thorn_mother",
+   "at": 2.3,
+   "for": 3.9,
+   "zh": "先生，你全身都濕了，先進來躲一下。",
+   "ja": "あら、びしょ濡れじゃない。とりあえず中に入って雨宿りしなさいな。",
+   "en": "Sir, you're soaked through. Come in and wait it out."
+  },
+  {
+   "shot": "thorn_patch",
+   "at": 3.6,
+   "for": 4.0,
+   "zh": "這個補得很密耶。是你媽媽補的喔？",
+   "ja": "ずいぶん細かく繕ってあるのねえ。お母さんがやってくれたの？",
+   "en": "That's such close stitching. Did your mother do it?"
+  },
+  {
+   "shot": "thorn_answer",
+   "at": 2.6,
+   "for": 2.0,
+   "zh": "對，我媽媽補的。",
+   "ja": "ええ、母が縫ってくれました。",
+   "en": "Yeah. My mom did it."
+  },
+  {
+   "shot": "thorn_switch",
+   "at": 0.5,
+   "for": 2.8,
+   "zh": "媽，這次我自己來按。妳坐著就好。",
+   "ja": "母さん、今度は俺が自分で押すよ。座ってて。",
+   "en": "Mom, I'll press it myself this time. You just sit."
+  },
+  {
+   "shot": "thorn_switch",
+   "at": 4.9,
+   "for": 3.8,
+   "zh": "你擋到門了，讓我看一下外面。我兒子應該快回來了。",
+   "ja": "扉の前に立ってると、外が見えないわ。息子がそろそろ帰ってくるはずなの。",
+   "en": "You're blocking the door. Let me look outside. My son should be home soon."
+  }
+ ]
+}
