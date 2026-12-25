@@ -19,7 +19,7 @@ LIST = {
     "abandoned_factory__press_machine": ((345, 32), 0.35, None, 22, 1.18, 1.08),   # 深紅 → 過場那排沖床的鏽橘
     "nursing_ward__ward_bed": ((320, 25), 0.2, (490, 0, 545, 90), 158, 0.28, 1.12),   # 床頭板 → 過場病床的白綠
     "ch2_medic_transport__stretcher": ((320, 25), 0.2, (0, 0, 55, 90), 158, 0.28, 1.12),   # 同一張床左右翻過來
-    "nursing_ward__bedside_locker": ((0, 360), -1, None, None, 0.9, 0.76),   # 太白 → 和病床一樣暗（BG-162）
+    "nursing_ward__bedside_locker": ((0, 360), -1, None, None, 0.9, 0.69),   # 太白 → 和病床一樣暗（BG-162）
 }
 
 
