@@ -1328,7 +1328,7 @@
     "IMP-0549",
     "IMP-0491"
    ],
-   "match_db": -2.7
+   "match_db": 0.2
   },
   "melee_maul_hit_heavy": {
    "files": [
@@ -1344,7 +1344,7 @@
     "IMP-0336",
     "IMP-0484"
    ],
-   "match_db": -2.3
+   "match_db": 0.3
   },
   "melee_maul_idle": {
    "files": [
@@ -1363,7 +1363,7 @@
     "MLE-0052",
     "AMB-0123"
    ],
-   "match_db": -7.3
+   "match_db": -3.5
   },
   "melee_maul_swing_b": {
    "files": [
@@ -1373,7 +1373,7 @@
     "MLE-0052",
     "AMB-0123"
    ],
-   "match_db": -5.4
+   "match_db": -2.2
   },
   "melee_maul_swing_heavy": {
    "files": [
@@ -1383,7 +1383,7 @@
     "MLE-0052",
     "AMB-0124"
    ],
-   "match_db": -6.7
+   "match_db": -5.7
   },
   "melee_swing": {
    "files": [

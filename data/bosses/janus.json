@@ -163,7 +163,7 @@
       "speed": 1.0,
       "armored": true,
       "shift_time": 1.8,
-   "beat": {"_doc": "維修蓋掉了，機器停了一下。他低頭看單子，又叫一次剛才那個號碼，手做一樣的動作：他忘了已經叫過。", "length": 3.9, "short": 3.05, "first": "call_again", "slow": 2.0, "poses": [[0.0, "janus.cower"], [0.95, "janus.read"], [2.1, "janus.stutter"], [2.6, "janus.call"]], "face": [[0.0, "keep"]], "cues": [[0.35, "hatch"], [0.75, "stall"], [1.0, "sheet"], [1.75, "restart"], [2.05, "sheet_down"], [2.1, "same_number"]], "sounds": [[1.0, "foley_paper", -6.0], [1.75, "power_up", -10.0], [2.1, "gate_call", -4.0]], "shakes": [[0.62, 1.6, 0.2]], "camera": [[0.0, "boss", 1.2], [0.45, "hatch", 1.5], [0.95, "hatch", 1.5], [1.4, "seat", 1.7], [3.0, "seat", 1.7], [3.7, "rin", 1.0]]}
+   "beat": {"_doc": "維修蓋掉了，機器停了一下。他低頭看單子，又叫一次剛才那個號碼，手做一樣的動作：他忘了已經叫過。", "length": 3.9, "short": 3.05, "first": "call_again", "slow": 2.0, "poses": [[0.0, "janus.cower"], [0.95, "janus.read"], [2.1, "janus.stutter"], [2.6, "janus.call"]], "face": [[0.0, "keep"]], "cues": [[0.35, "hatch"], [0.75, "stall"], [1.0, "sheet"], [1.75, "restart"], [2.05, "sheet_down"], [2.1, "same_number"]], "sounds": [[0.75, "gate_stall", 0.0], [1.0, "janus_sheet", 0.0], [1.75, "gate_restart", 0.0], [2.1, "gate_call", -4.0]], "shakes": [[0.62, 1.6, 0.2]], "camera": [[0.0, "boss", 1.2], [0.45, "hatch", 1.5], [0.95, "hatch", 1.5], [1.4, "seat", 1.7], [3.0, "seat", 1.7], [3.7, "rin", 1.0]]}
     },
     {
       "until": 0.0,

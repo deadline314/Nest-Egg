@@ -1223,6 +1223,16 @@ func _test_melee_weapon_sounds() -> void:
 		await _melee_done(player)
 	var swings := heard.filter(func(sound: String) -> bool: return sound.begins_with("melee_blade_"))
 	check(swings == ["melee_blade_swing_a", "melee_blade_swing_b", "melee_blade_swing_heavy"], "揮空的三段各播自己的揮動聲、不播命中聲（%s）" % ", ".join(swings))
+	# 大錘的三下連起手（拖、轉、舉）都有自己的聲音，三下沒有一個重複。
+	player.loadout.reset(load("res://data/weapons/melee/melee_maul.tres") as WeaponData)
+	heard.clear()
+	for step in 3:
+		player._melee_cooldown_left = 0.0
+		player._try_melee()
+		await _melee_done(player)
+	var blows := heard.filter(func(sound: String) -> bool: return sound.begins_with("melee_maul_") and not sound.ends_with("_idle"))
+	check(blows == ["melee_maul_drag", "melee_maul_swing_scoop", "melee_maul_turn", "melee_maul_swing_turn", "melee_maul_raise", "melee_maul_swing_heavy"], "大錘三下的起手與揮空各有自己的聲音（%s）" % ", ".join(blows))
+	player.loadout.reset(load("res://data/weapons/melee/melee_blade.tres") as WeaponData)
 	await physics_frames(50)
 	var enemy := spawn(GRUNT_PATH, 10.0)
 	enemy.position = Vector2(player.global_position.x + 24.0, FLOOR_Y)

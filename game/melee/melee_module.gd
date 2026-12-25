@@ -425,6 +425,9 @@ func start_attack(continue_combo: bool, entry := "") -> bool:
 	combo_left = 0.0
 	dash_link_left = 0.0
 	visual_left = float(attack["windup"]) + float(attack["active"]) + 0.04
+	var windup_sound := StringName(str(sounds_of(attack).get("windup", "")))
+	if not windup_sound.is_empty():   # 拖著、舉起來也有聲音；揮空與命中另外各有自己的
+		Sfx.play_named(windup_sound, -6.0)
 	return true
 
 

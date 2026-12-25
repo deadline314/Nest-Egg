@@ -472,7 +472,7 @@ static func _attack_problems(raw: Variant, source: String) -> PackedStringArray:
 		errors.append(source + "/sounds must be an object")
 	else:
 		for key: Variant in d.sounds:
-			if key not in ["swing", "hit"] or not d.sounds[key] is String or not Sfx.has_named(StringName(d.sounds[key])):
+			if key not in ["windup", "swing", "hit"] or not d.sounds[key] is String or not Sfx.has_named(StringName(d.sounds[key])):
 				errors.append("%s/sounds/%s unknown sound" % [source, key])
 	errors.append_array(MeleeMove.problems(raw, source))
 	errors.append_array(_link_field_problems(raw, float(d.recovery), source))

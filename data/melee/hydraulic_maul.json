@@ -137,8 +137,9 @@
     "style": "arc"
    },
    "sounds": {
-    "swing": "melee_maul_swing_first",
-    "hit": "melee_maul_hit"
+    "windup": "melee_maul_drag",
+    "swing": "melee_maul_swing_scoop",
+    "hit": "melee_maul_hit_scoop"
    },
    "impact_fx": "crush",
    "follow": 0.2,
@@ -229,7 +230,7 @@
    "feedback": {
     "reaction": "heavy",
     "low": "melee_low_heavy",
-    "high": "melee_maul_hit"
+    "high": "melee_maul_hit_scoop"
    },
    "feet": {
     "front": [
@@ -276,8 +277,9 @@
     "style": "arc"
    },
    "sounds": {
-    "swing": "melee_maul_swing_first",
-    "hit": "melee_maul_hit"
+    "windup": "melee_maul_turn",
+    "swing": "melee_maul_swing_turn",
+    "hit": "melee_maul_hit_turn"
    },
    "impact_fx": "crush",
    "follow": 0.2,
@@ -364,7 +366,7 @@
    "feedback": {
     "reaction": "heavy",
     "low": "melee_low_heavy",
-    "high": "melee_maul_hit"
+    "high": "melee_maul_hit_turn"
    },
    "feet": {
     "back": [
@@ -485,6 +487,7 @@
     "style": "arc"
    },
    "sounds": {
+    "windup": "melee_maul_raise",
     "swing": "melee_maul_swing_heavy",
     "hit": "melee_maul_hit_heavy"
    },

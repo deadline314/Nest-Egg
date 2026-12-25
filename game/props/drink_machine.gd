@@ -22,6 +22,7 @@ const PRESS := 0.3
 const DROP := 0.75
 const TAKE := 1.35
 const MOUTH := 2.0
+const SIP := MOUTH + 0.18   # 拉環開了才喝
 const LOWER := 3.0
 const TOSS := 3.35
 const DONE := 3.7
@@ -132,11 +133,13 @@ func _play(delta: float) -> void:
 	if before < PRESS and _t >= PRESS:
 		_pay()
 	if before < DROP and _t >= DROP:
-		Sfx.play(&"can_tip", -6.0, 0.05, 0, 0.8)
+		Sfx.play(&"vend_can_drop", 0.0, 0.04)
 	if before < TAKE and _t >= TAKE:
 		_can.show()
 	if before < MOUTH and _t >= MOUTH:
-		Sfx.play(&"can_crush", -20.0, 0.05, 0, 1.6)   # 拉開拉環
+		Sfx.play(&"vend_can_open", 0.0, 0.04)
+	if before < SIP and _t >= SIP:
+		Sfx.play(&"vend_drink", 0.0, 0.03)
 	if before < LOWER and _t >= LOWER:
 		_heal()
 	if before < TOSS and _t >= TOSS:
@@ -184,7 +187,7 @@ func _pay() -> void:
 	_can = _picture(slot)
 	left -= 1
 	_show_stock()
-	Sfx.play(&"latch_bolt", -10.0, 0.05, 0, 1.3)
+	Sfx.play(&"vend_pay", 0.0, 0.04)
 
 
 func _heal() -> void:
@@ -271,7 +274,7 @@ func _toss() -> void:
 	tween.tween_property(can, ^"global_position:y", floor_y, time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	tween.parallel().tween_property(can, ^"global_position:x", can.global_position.x + side * 8.0, time)
 	tween.parallel().tween_property(can, ^"rotation", side * PI * 0.5, time)
-	tween.tween_callback(Sfx.play.bind(&"can_tip", -9.0, 0.08))
+	tween.tween_callback(Sfx.play.bind(&"vend_can_empty", 0.0, 0.06))
 	tween.tween_property(can, ^"global_position:x", can.global_position.x + side * 17.0, 0.55).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 

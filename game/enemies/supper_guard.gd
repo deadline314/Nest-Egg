@@ -23,6 +23,8 @@ const SEAT := 14.7
 const BITES := 3
 const RISE_SECONDS := 0.7
 const DROP_AT := 0.2
+## 站起來的聲音各在第幾秒：碗筷放下、凳子往後推、拿槍（槍握好的那一聲落在 RISE_SECONDS）。
+const RISE_SOUNDS := {&"guard_bowl_down": 0.15, &"guard_stool_back": 0.3, &"guard_gun_up": 0.35}
 ## 瓶子離開桌子、放回桌子（佔動作的比例）。
 const BOTTLE := Vector2(0.17, 0.89)
 const MOUTH_AT := Vector2(4.2, -3.0)
@@ -142,11 +144,14 @@ func _rise_enter() -> void:
 	set_meta(MapBubbles.VOICE_OF, &"wh_guard")
 	add_to_group(MapBubbles.VOICES)
 	Story.play(LINE)
-	Sfx.play(&"brush_plastic", -3.0, 0.05, 0, 0.7)
 
 
-func _rise_tick(_delta: float) -> void:
+func _rise_tick(delta: float) -> void:
 	velocity.x = 0.0
+	for id: StringName in RISE_SOUNDS:
+		var at: float = RISE_SOUNDS[id]
+		if fsm.time_in_state >= at and fsm.time_in_state - delta < at:
+			Sfx.play(id, 0.0, 0.04)
 	if fsm.time_in_state >= RISE_SECONDS:
 		raise_alert(_heard, LOOK_SECONDS)
 		fsm.transition(&"patrol")

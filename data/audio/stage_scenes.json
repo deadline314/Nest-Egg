@@ -1347,7 +1347,7 @@
     "target": false,
     "weapon": "melee/melee_maul"
    },
-   "tip": "拿著液壓錘原地揮一下，前面沒有敵人；第一段有兩個聲音輪流播"
+   "tip": "拿著液壓錘原地揮一下，前面沒有敵人；錘頭先拖過地面再往上撈"
   },
   "wpn_maul_light_hit": {
    "name": "液壓錘命中",
@@ -2661,6 +2661,147 @@
     "gap": 1.4
    },
    "tip": "依序：地下室三滴、門邊一滴、地下室一滴"
+  },
+  "maul_three": {
+   "name": "液壓錘：三段起手與揮空",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "melee_maul_drag",
+     "melee_maul_turn",
+     "melee_maul_raise",
+     "melee_maul_swing_scoop",
+     "melee_maul_swing_turn",
+     "melee_maul_swing_heavy",
+     "melee_maul_hit_scoop",
+     "melee_maul_hit_turn",
+     "melee_maul_hit_heavy"
+    ],
+    "gap": 0.9
+   },
+   "tip": "先聽三下的起手，再聽三下揮空，最後三下打中"
+  },
+  "maul_ram": {
+   "name": "液壓錘：衝刺撞擊",
+   "group": "武器",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "melee_maul_swing_a",
+     "melee_maul_swing_b",
+     "melee_maul_hit"
+    ],
+    "gap": 0.8
+   },
+   "tip": "兩種揮空，再打中"
+  },
+  "vend_drink_all": {
+   "name": "販賣機買一罐喝掉",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "vend_pay",
+     "vend_can_drop",
+     "vend_can_open",
+     "vend_drink",
+     "vend_can_empty"
+    ],
+    "gap": 0.9
+   },
+   "tip": "投幣、罐子掉下來、拉環、喝、空罐落地"
+  },
+  "guard_supper_up": {
+   "name": "吃麵的保安站起來",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "guard_bowl_down",
+     "guard_stool_back",
+     "guard_gun_up"
+    ],
+    "gap": 0.6
+   },
+   "tip": "碗筷、凳子、拿槍"
+  },
+  "cart_unload": {
+   "name": "菜車卸貨",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "cart_engine",
+     "cart_basket_up",
+     "cart_basket_down",
+     "cart_tailgate"
+    ],
+    "gap": 1.2
+   },
+   "tip": "引擎一直響，提籃子、放籃子、後擋板"
+  },
+  "dinner_table": {
+   "name": "當鋪的晚餐",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "amb_kitchen_night",
+     "dinner_chair",
+     "dinner_chopsticks",
+     "dinner_bowl_down",
+     "dinner_chopsticks"
+    ],
+    "gap": 1.1
+   },
+   "tip": "廚房底聲、椅子、筷子、飯碗"
+  },
+  "janus_restart": {
+   "name": "守門人停機再通電",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "gate_stall",
+     "janus_sheet",
+     "gate_restart",
+     "janus_glass_slap",
+     "janus_glass_slap"
+    ],
+    "gap": 0.8
+   },
+   "tip": "卡住、拿單子、通電，後面是拍玻璃"
+  },
+  "atropos_lamps_out": {
+   "name": "裁關燈",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "atropos_lamp_cut",
+     "atropos_lamp_cut",
+     "atropos_lamp_cut",
+     "atropos_corridor_dark"
+    ],
+    "gap": 0.35
+   },
+   "tip": "三盞燈切掉，然後全暗"
+  },
+  "thorn_dark": {
+   "name": "棘：斷桿與熄燈",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "thorn_stub_pick",
+     "roof_lamp_out",
+     "roof_lamp_out",
+     "roof_blackout"
+    ],
+    "gap": 0.8
+   },
+   "tip": "撿起斷桿、兩盞燈熄掉、全暗"
   }
  },
  "slots": {
@@ -3179,16 +3320,16 @@
    "wpn_glaive_combo_hit"
   ],
   "P-WPN-057": [
-   "wpn_maul_light_miss"
+   "maul_ram"
   ],
   "P-WPN-058": [
-   "wpn_maul_light_miss"
+   "maul_ram"
   ],
   "P-WPN-059": [
    "wpn_maul_combo_miss"
   ],
   "P-WPN-060": [
-   "wpn_maul_light_hit"
+   "maul_ram"
   ],
   "P-WPN-061": [
    "wpn_maul_combo_hit"
@@ -3768,6 +3909,102 @@
   ],
   "P-ENV-146": [
    "basement_drip"
+  ],
+  "P-ENV-147": [
+   "maul_three"
+  ],
+  "P-ENV-148": [
+   "maul_three"
+  ],
+  "P-ENV-149": [
+   "maul_three"
+  ],
+  "P-ENV-150": [
+   "maul_three"
+  ],
+  "P-ENV-151": [
+   "maul_three"
+  ],
+  "P-ENV-152": [
+   "maul_three"
+  ],
+  "P-ENV-153": [
+   "maul_three"
+  ],
+  "P-ENV-154": [
+   "vend_drink_all"
+  ],
+  "P-ENV-155": [
+   "vend_drink_all"
+  ],
+  "P-ENV-156": [
+   "vend_drink_all"
+  ],
+  "P-ENV-157": [
+   "vend_drink_all"
+  ],
+  "P-ENV-158": [
+   "vend_drink_all"
+  ],
+  "P-ENV-159": [
+   "guard_supper_up"
+  ],
+  "P-ENV-160": [
+   "guard_supper_up"
+  ],
+  "P-ENV-161": [
+   "guard_supper_up"
+  ],
+  "P-ENV-162": [
+   "cart_unload"
+  ],
+  "P-ENV-163": [
+   "cart_unload"
+  ],
+  "P-ENV-164": [
+   "cart_unload"
+  ],
+  "P-ENV-165": [
+   "cart_unload"
+  ],
+  "P-ENV-169": [
+   "dinner_table"
+  ],
+  "P-ENV-168": [
+   "dinner_table"
+  ],
+  "P-ENV-166": [
+   "dinner_table"
+  ],
+  "P-ENV-167": [
+   "dinner_table"
+  ],
+  "P-ENV-170": [
+   "atropos_lamps_out"
+  ],
+  "P-ENV-171": [
+   "atropos_lamps_out"
+  ],
+  "P-ENV-172": [
+   "janus_restart"
+  ],
+  "P-ENV-174": [
+   "janus_restart"
+  ],
+  "P-ENV-173": [
+   "janus_restart"
+  ],
+  "P-ENV-175": [
+   "janus_restart"
+  ],
+  "P-ENV-176": [
+   "thorn_dark"
+  ],
+  "P-ENV-177": [
+   "thorn_dark"
+  ],
+  "P-ENV-178": [
+   "thorn_dark"
   ]
  }
 }

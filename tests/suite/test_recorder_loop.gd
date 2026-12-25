@@ -214,12 +214,17 @@ func _test_supper_guard() -> void:
 	var said: Array[StringName] = []
 	var hear := func(id: StringName, _mode: StringName) -> void: said.append(id)
 	Story.scene_started.connect(hear)
+	var heard: Array[StringName] = []
+	var listen := func(id: StringName) -> void: heard.append(id)
+	Sfx.sound_played.connect(listen)
 	EventBus.world_noise.emit(guard.global_position + Vector2(-120.0, 0.0), 1.0)
 	await physics_frames(3)
 	check(guard.fsm.is_in(&"rise") and not guard.contact.active, "a shot nearby gets him up")
 	check(said.has(guard.LINE), "he complains about his noodles")
 	Story.scene_started.disconnect(hear)
 	await physics_frames(50)
+	Sfx.sound_played.disconnect(listen)
+	check(heard.filter(func(id: StringName) -> bool: return String(id).begins_with("guard_")) == guard.RISE_SOUNDS.keys(), "the bowl, the stool and the pistol are heard once each, in order: %s" % [heard])
 	check(not guard.is_eating() and guard.contact.active and guard.held_weapon == guard.data.rig_weapon, "standing, he is an ordinary sweeper with his pistol")
 	guard.health.take_damage(DamageInfo.create(999, Combat.Team.PLAYER, &"test"))
 	await physics_frames(2)

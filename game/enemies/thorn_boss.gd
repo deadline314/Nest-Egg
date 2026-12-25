@@ -974,12 +974,12 @@ func _beat_cue(cue: StringName, settled: bool) -> void:
 		&"lamp_out":
 			var at := storm.cut_farthest_lamp(_player_x())
 			if not settled and at != Vector2.INF:
-				Sfx.play(&"power_down", -6.0, 0.0, 1, 1.2)
+				Sfx.play(&"roof_lamp_out", 0.0, 0.05, 1)
 				Fx.sparks(at, Palette.WARNING, 6, 120.0, 0.3)
 		&"roof_dark":
 			_roof_goes_dark()
 			if not settled:
-				Sfx.play(&"power_down", 0.0, 0.0, 2, 0.6)
+				Sfx.play(&"roof_blackout", 0.0, 0.0, 2)
 		&"steps":
 			if not settled:
 				dark.step_sound()
@@ -1017,6 +1017,7 @@ func _take_stub() -> void:
 			copy.position -= base
 			_stub.add_child(copy)
 	hand.add_child(_stub)
+	Sfx.play(&"thorn_stub_pick", 0.0)
 
 
 ## 甩到身後，掉在水裡。

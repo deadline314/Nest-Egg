@@ -795,7 +795,7 @@ func _beat_cue(cue: StringName, settled: bool) -> void:
 		&"knock":
 			if not settled:
 				gantry.shake = 0.8
-				Sfx.play(&"mat_glass", -4.0, 0.0, 0, 0.7)
+				Sfx.play(&"janus_glass_slap", 0.0, 0.05)
 
 
 func _phase_shift_tick(delta: float) -> void:

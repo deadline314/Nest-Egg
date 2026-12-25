@@ -2550,11 +2550,17 @@ func _test_drink_machine() -> void:
 	check(machine.interaction_available() and not machine.buy(player) and machine.left == full, "without money nothing happens")
 	Progression.add_credits(price * full)
 	var art := prop._sprite.texture
+	var heard: Array[StringName] = []
+	var listen := func(id: StringName) -> void: heard.append(id)
+	Sfx.sound_played.connect(listen)
 	check(machine.buy(player), "with money she buys one")
 	_test_redrawn_size()
 	await runner.get_tree().create_timer(DrinkMachine.DONE + DrinkMachine.WALK_MAX + 0.6).timeout
 	check(not machine.buying() and machine.left == full - 1 and Progression.credits == price * (full - 1) and player.health.current == 1 + int(table["heal"]),
 			"one can, one payment, one cell of health: left %d, credits %d, health %d" % [machine.left, Progression.credits, player.health.current])
+	Sfx.sound_played.disconnect(listen)
+	check(heard.filter(func(id: StringName) -> bool: return String(id).begins_with("vend_")) == [&"vend_pay", &"vend_can_drop", &"vend_can_open", &"vend_drink", &"vend_can_empty"],
+			"paying, the can falling, the tab, drinking and the empty can are heard once each, in order: %s" % [heard])
 	check(prop._sprite.texture != art, "the shelf shows one can less")
 	check(not player.is_noncombat_room() and is_nan(player.cart_drive), "she can move and shoot again")
 	machine.buy(player)

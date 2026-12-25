@@ -1880,38 +1880,37 @@
   },
   "melee_maul_swing_a": {
    "files": [
-    "res://audio/sfx/melee_maul_swing_a_01.ogg"
+    "res://audio/sfx/melee_maul_swing_a_01.ogg",
+    "res://audio/sfx/melee_maul_swing_a_02.ogg"
    ],
-   "pack": [
-    "fs_cc0-sword-cut",
-    "oga_swish-bamboo-stick-weapon-swhoshes",
-    "synth_devices"
-   ],
-   "volume_db": 5.3,
+   "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+   "volume_db": 2.7,
    "note": "NE-576：液壓把錘頭推出去，後面是大塊的風"
   },
   "melee_maul_swing_b": {
    "files": [
     "res://audio/sfx/melee_maul_swing_b_01.ogg"
    ],
-   "pack": [
-    "fs_cc0-sword-cut",
-    "oga_swish-bamboo-stick-weapon-swhoshes",
-    "synth_devices"
-   ],
-   "volume_db": 3.4,
+   "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
+   "volume_db": 0.2,
    "note": "NE-576：另一段來源，和第一下輪流"
   },
   "melee_maul_swing_heavy": {
    "files": [
-    "res://audio/sfx/melee_maul_swing_heavy_01.ogg"
+    "res://audio/sfx/melee_maul_swing_heavy_01.ogg",
+    "res://audio/sfx/melee_maul_swing_heavy_02.ogg",
+    "res://audio/sfx/melee_maul_swing_heavy_03.ogg"
    ],
    "pack": [
-    "fs_cc0-sword-cut",
-    "synth_devices"
+    "ia_red-library-doors",
+    "ia_red-library-fights",
+    "ia_red-library-impacts",
+    "oga_100-cc0-sfx-2",
+    "oga_68-workshop-sounds",
+    "oga_75-cc0-breaking-falling-hit-sfx"
    ],
-   "volume_db": 2.7,
-   "note": "NE-576：更低更長，收小 2 dB"
+   "volume_db": 2.2,
+   "note": "大錘砸下去沒打中人：錘頭砸在地上，碎石彈起來"
   },
   "melee_maul_hit": {
    "files": [
@@ -1925,13 +1924,12 @@
     "fs_cc0-headshot",
     "ia_red-library-fights",
     "ia_red-library-impacts",
-    "oga_100-cc0-metal-and-wood-sfx",
-    "oga_27-metal-audio-samples-sfx",
+    "oga_100-cc0-sfx-2",
     "oga_75-cc0-breaking-falling-hit-sfx",
     "oga_deep-bone-crackbreak-sfx",
     "oga_fleshy-bone-breaksnap-sfx"
    ],
-   "volume_db": -1.1,
+   "volume_db": -4.0,
    "note": "NE-600：全部用真實錄音重做，不含合成音與卡通拳擊素材",
    "bus": "HitNear"
   },
@@ -1945,17 +1943,16 @@
    ],
    "pack": [
     "fs_cc0-headshot",
+    "ia_red-library-doors",
     "ia_red-library-fights",
-    "ia_red-library-foley-props-1",
     "ia_red-library-impacts",
-    "oga_100-cc0-metal-and-wood-sfx",
-    "oga_27-metal-audio-samples-sfx",
+    "oga_100-cc0-sfx-2",
     "oga_75-cc0-breaking-falling-hit-sfx",
     "oga_deep-bone-crackbreak-sfx",
     "oga_fleshy-bone-breaksnap-sfx"
    ],
-   "volume_db": -1.3,
-   "note": "NE-600：全部用真實錄音重做，不含合成音與卡通拳擊素材",
+   "volume_db": -3.9,
+   "note": "大錘從頭上砸中：三下裡最低最沉，人和地一起震，後面有碎石",
    "bus": "HitNear"
   },
   "melee_maul_idle": {
@@ -4510,6 +4507,467 @@
    "pack": "oga_fantasy-sound-effects-tinysized-sfx",
    "volume_db": -8.0,
    "note": "NE-685：門邊小水窪的一滴：很輕、很近，沒有回音，對準畫面上的那一滴"
+  },
+  "melee_maul_drag": {
+   "files": [
+    "res://audio/sfx/melee_maul_drag_01.ogg",
+    "res://audio/sfx/melee_maul_drag_02.ogg",
+    "res://audio/sfx/melee_maul_drag_03.ogg",
+    "res://audio/sfx/melee_maul_drag_04.ogg"
+   ],
+   "pack": [
+    "oga_100-cc0-sfx-2",
+    "oga_27-metal-audio-samples-sfx",
+    "oga_68-workshop-sounds",
+    "oga_75-cc0-breaking-falling-hit-sfx"
+   ],
+   "volume_db": 0.3,
+   "note": "大錘第一下起手：錘頭落到身後的地上，鐵刮過水泥往前拖，撈起來離地"
+  },
+  "melee_maul_turn": {
+   "files": [
+    "res://audio/sfx/melee_maul_turn_01.ogg",
+    "res://audio/sfx/melee_maul_turn_02.ogg",
+    "res://audio/sfx/melee_maul_turn_03.ogg"
+   ],
+   "pack": [
+    "ia_red-library-footsteps-2",
+    "oga_swish-bamboo-stick-weapon-swhoshes",
+    "oga_wind1"
+   ],
+   "volume_db": -2.7,
+   "note": "大錘第二下起手：腳跟轉過去，錘頭繞一整圈，風聲由遠到近"
+  },
+  "melee_maul_raise": {
+   "files": [
+    "res://audio/sfx/melee_maul_raise_01.ogg",
+    "res://audio/sfx/melee_maul_raise_02.ogg",
+    "res://audio/sfx/melee_maul_raise_03.ogg"
+   ],
+   "pack": [
+    "ia_red-library-foley-props-2",
+    "oga_chain-winch-sounds",
+    "oga_fantasy-weapons-and-apparel-sfx-library"
+   ],
+   "volume_db": -3.0,
+   "note": "大錘第三下起手：兩手把錘子舉過頭，握把吱一聲，衣服拉緊"
+  },
+  "melee_maul_swing_scoop": {
+   "files": [
+    "res://audio/sfx/melee_maul_swing_scoop_01.ogg",
+    "res://audio/sfx/melee_maul_swing_scoop_02.ogg",
+    "res://audio/sfx/melee_maul_swing_scoop_03.ogg"
+   ],
+   "pack": [
+    "oga_swish-bamboo-stick-weapon-swhoshes",
+    "oga_wind1"
+   ],
+   "volume_db": 0.0,
+   "note": "大錘往上撈，沒打中：短的一聲風，往上收"
+  },
+  "melee_maul_swing_turn": {
+   "files": [
+    "res://audio/sfx/melee_maul_swing_turn_01.ogg",
+    "res://audio/sfx/melee_maul_swing_turn_02.ogg",
+    "res://audio/sfx/melee_maul_swing_turn_03.ogg"
+   ],
+   "pack": [
+    "oga_swish-bamboo-stick-weapon-swhoshes",
+    "oga_wind1"
+   ],
+   "volume_db": -0.5,
+   "note": "大錘橫掃一圈，沒打中：最長的一聲，低，慢慢散掉"
+  },
+  "melee_maul_hit_scoop": {
+   "files": [
+    "res://audio/sfx/melee_maul_hit_scoop_01.ogg",
+    "res://audio/sfx/melee_maul_hit_scoop_02.ogg",
+    "res://audio/sfx/melee_maul_hit_scoop_03.ogg",
+    "res://audio/sfx/melee_maul_hit_scoop_04.ogg",
+    "res://audio/sfx/melee_maul_hit_scoop_05.ogg"
+   ],
+   "pack": [
+    "fs_cc0-headshot",
+    "ia_red-library-fights",
+    "ia_red-library-foley-props-2",
+    "ia_red-library-impacts",
+    "oga_100-cc0-sfx-2",
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "oga_deep-bone-crackbreak-sfx",
+    "oga_fleshy-bone-breaksnap-sfx"
+   ],
+   "volume_db": -3.4,
+   "note": "大錘往上撈打中：從下面頂進身體，悶，收得快"
+  },
+  "melee_maul_hit_turn": {
+   "files": [
+    "res://audio/sfx/melee_maul_hit_turn_01.ogg",
+    "res://audio/sfx/melee_maul_hit_turn_02.ogg",
+    "res://audio/sfx/melee_maul_hit_turn_03.ogg",
+    "res://audio/sfx/melee_maul_hit_turn_04.ogg",
+    "res://audio/sfx/melee_maul_hit_turn_05.ogg"
+   ],
+   "pack": [
+    "fs_cc0-headshot",
+    "ia_red-library-fights",
+    "ia_red-library-impacts",
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_100-cc0-sfx-2",
+    "oga_31-pings-and-metal-filing-sounds",
+    "oga_68-workshop-sounds",
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "oga_deep-bone-crackbreak-sfx",
+    "oga_fleshy-bone-breaksnap-sfx"
+   ],
+   "volume_db": -3.9,
+   "note": "大錘橫掃打中：錘面整個拍上去，護甲的鐵片震一下"
+  },
+  "vend_pay": {
+   "files": [
+    "res://audio/sfx/vend_pay_01.ogg",
+    "res://audio/sfx/vend_pay_02.ogg",
+    "res://audio/sfx/vend_pay_03.ogg"
+   ],
+   "pack": [
+    "oga_12-coin-sound-effects",
+    "oga_coin-drop",
+    "oga_mechanical-sounds"
+   ],
+   "volume_db": -13.1,
+   "note": "販賣機收錢：硬幣掉進投幣口，在裡面滾兩下，開關扣上"
+  },
+  "vend_can_drop": {
+   "files": [
+    "res://audio/sfx/vend_can_drop_01.ogg",
+    "res://audio/sfx/vend_can_drop_02.ogg",
+    "res://audio/sfx/vend_can_drop_03.ogg"
+   ],
+   "pack": [
+    "ia_red-library-foley-props-2",
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_27-metal-audio-samples-sfx",
+    "oga_68-workshop-sounds",
+    "oga_75-cc0-breaking-falling-hit-sfx"
+   ],
+   "volume_db": -8.0,
+   "note": "販賣機掉出一罐：滿的罐子滾過滑道，撞在出口的擋板上"
+  },
+  "vend_can_open": {
+   "files": [
+    "res://audio/sfx/vend_can_open_01.ogg",
+    "res://audio/sfx/vend_can_open_02.ogg",
+    "res://audio/sfx/vend_can_open_03.ogg"
+   ],
+   "pack": [
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_equipment-clicks-iii",
+    "oga_steam-release-sounds"
+   ],
+   "volume_db": -16.1,
+   "note": "拉開拉環：喀，氣洩一下"
+  },
+  "vend_drink": {
+   "files": [
+    "res://audio/sfx/vend_drink_01.ogg",
+    "res://audio/sfx/vend_drink_02.ogg",
+    "res://audio/sfx/vend_drink_03.ogg"
+   ],
+   "pack": "oga_40-cc0-water-splash-slime-sfx",
+   "volume_db": -14.3,
+   "note": "仰頭喝三口：吞嚥在喉嚨裡，很悶"
+  },
+  "vend_can_empty": {
+   "files": [
+    "res://audio/sfx/vend_can_empty_01.ogg",
+    "res://audio/sfx/vend_can_empty_02.ogg",
+    "res://audio/sfx/vend_can_empty_03.ogg"
+   ],
+   "pack": [
+    "oga_68-workshop-sounds",
+    "oga_75-cc0-breaking-falling-hit-sfx"
+   ],
+   "volume_db": -17.6,
+   "note": "空罐丟在地上：輕輕彈兩下，滾半秒停住"
+  },
+  "guard_bowl_down": {
+   "files": [
+    "res://audio/sfx/guard_bowl_down_01.ogg",
+    "res://audio/sfx/guard_bowl_down_02.ogg",
+    "res://audio/sfx/guard_bowl_down_03.ogg"
+   ],
+   "pack": [
+    "oga_100-cc0-sfx",
+    "oga_68-workshop-sounds",
+    "oga_fantasy-accessory-sfx-library"
+   ],
+   "volume_db": -11.7,
+   "note": "保安把筷子丟在桌上，碗推回桌面"
+  },
+  "guard_stool_back": {
+   "files": [
+    "res://audio/sfx/guard_stool_back_01.ogg",
+    "res://audio/sfx/guard_stool_back_02.ogg",
+    "res://audio/sfx/guard_stool_back_03.ogg"
+   ],
+   "pack": [
+    "ia_red-library-footsteps-2",
+    "ia_red-library-footsteps-4",
+    "oga_68-workshop-sounds"
+   ],
+   "volume_db": -7.8,
+   "note": "塑膠凳往後推：凳腳刮過水泥，磕一下停住"
+  },
+  "guard_gun_up": {
+   "files": [
+    "res://audio/sfx/guard_gun_up_01.ogg",
+    "res://audio/sfx/guard_gun_up_02.ogg",
+    "res://audio/sfx/guard_gun_up_03.ogg"
+   ],
+   "pack": [
+    "ia_red-library-foley-props-2",
+    "oga_equipment-clicks-iii",
+    "oga_fantasy-weapons-and-apparel-sfx-library",
+    "oga_mechanical-sounds"
+   ],
+   "volume_db": -10.0,
+   "note": "保安站起來拿槍：衣服、背帶的扣子，槍身拿到手裡喀一下"
+  },
+  "cart_engine": {
+   "files": [
+    "res://audio/sfx/cart_engine_01.ogg"
+   ],
+   "pack": [
+    "ia_red-library-machines-1",
+    "oga_68-workshop-sounds"
+   ],
+   "volume_db": -14.2,
+   "note": "菜車的老引擎怠速：低、有點喘，車殼跟著抖",
+   "loop": true
+  },
+  "cart_basket_up": {
+   "files": [
+    "res://audio/sfx/cart_basket_up_01.ogg",
+    "res://audio/sfx/cart_basket_up_02.ogg",
+    "res://audio/sfx/cart_basket_up_03.ogg"
+   ],
+   "pack": [
+    "ia_red-library-foley-props-1",
+    "ia_red-library-foley-props-5",
+    "oga_fantasy-weapons-and-apparel-sfx-library"
+   ],
+   "volume_db": -14.7,
+   "note": "提起一籃菜：竹籃吱一聲，菜葉沙沙"
+  },
+  "cart_basket_down": {
+   "files": [
+    "res://audio/sfx/cart_basket_down_01.ogg",
+    "res://audio/sfx/cart_basket_down_02.ogg",
+    "res://audio/sfx/cart_basket_down_03.ogg"
+   ],
+   "pack": [
+    "ia_red-library-fights",
+    "ia_red-library-foley-props-1",
+    "oga_68-workshop-sounds",
+    "oga_fantasy-weapons-and-apparel-sfx-library"
+   ],
+   "volume_db": -9.3,
+   "note": "把一籃菜放到地上：悶一下，竹條吱一聲，葉子晃兩下"
+  },
+  "cart_tailgate": {
+   "files": [
+    "res://audio/sfx/cart_tailgate_01.ogg",
+    "res://audio/sfx/cart_tailgate_02.ogg",
+    "res://audio/sfx/cart_tailgate_03.ogg"
+   ],
+   "pack": [
+    "ia_red-library-doors",
+    "ia_red-library-impacts",
+    "oga_chain-winch-sounds",
+    "oga_creaky-door-hinge-spooky",
+    "oga_mechanical-sounds"
+   ],
+   "volume_db": -5.1,
+   "note": "放下菜車的後擋板：插銷拔開，鐵板翻下來，鍊子抖兩下"
+  },
+  "dinner_chopsticks": {
+   "files": [
+    "res://audio/sfx/dinner_chopsticks_01.ogg",
+    "res://audio/sfx/dinner_chopsticks_02.ogg",
+    "res://audio/sfx/dinner_chopsticks_03.ogg",
+    "res://audio/sfx/dinner_chopsticks_04.ogg"
+   ],
+   "pack": [
+    "fs_cc0-plate-hit",
+    "oga_fantasy-accessory-sfx-library"
+   ],
+   "volume_db": -13.3,
+   "note": "筷子碰到瓷碗，輕輕一下或兩下"
+  },
+  "dinner_bowl_down": {
+   "files": [
+    "res://audio/sfx/dinner_bowl_down_01.ogg",
+    "res://audio/sfx/dinner_bowl_down_02.ogg",
+    "res://audio/sfx/dinner_bowl_down_03.ogg"
+   ],
+   "pack": [
+    "fs_cc0-plate-hit",
+    "oga_68-workshop-sounds",
+    "oga_fantasy-accessory-sfx-library"
+   ],
+   "volume_db": -9.9,
+   "note": "飯碗放回木桌：碗底碰一下，裡面的筷子靠到碗邊"
+  },
+  "dinner_chair": {
+   "files": [
+    "res://audio/sfx/dinner_chair_01.ogg",
+    "res://audio/sfx/dinner_chair_02.ogg",
+    "res://audio/sfx/dinner_chair_03.ogg"
+   ],
+   "pack": [
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_68-workshop-sounds",
+    "oga_fantasy-weapons-and-apparel-sfx-library"
+   ],
+   "volume_db": -13.1,
+   "note": "木椅拉開坐下：椅腳刮過地板，木頭吱一聲"
+  },
+  "amb_kitchen_night": {
+   "files": [
+    "res://audio/sfx/amb_kitchen_night_01.ogg"
+   ],
+   "pack": [
+    "oga_40-cc0-water-splash-slime-sfx",
+    "oga_steam-boiler-sound-loop"
+   ],
+   "volume_db": -17.9,
+   "note": "當鋪廚房的晚上：冰箱低低地響，水龍頭偶爾滴一下",
+   "loop": true
+  },
+  "atropos_lamp_cut": {
+   "files": [
+    "res://audio/sfx/atropos_lamp_cut_01.ogg",
+    "res://audio/sfx/atropos_lamp_cut_02.ogg",
+    "res://audio/sfx/atropos_lamp_cut_03.ogg",
+    "res://audio/sfx/atropos_lamp_cut_04.ogg"
+   ],
+   "pack": [
+    "fs_cc0-emp",
+    "oga_31-pings-and-metal-filing-sounds",
+    "oga_electric-buzz",
+    "oga_electricity-sound-effects-0",
+    "oga_fantasy-weapons-and-apparel-sfx-library"
+   ],
+   "volume_db": -6.4,
+   "note": "裁切斷一盞燈：細線割過電線，燈管閃一下滅掉"
+  },
+  "atropos_corridor_dark": {
+   "files": [
+    "res://audio/sfx/atropos_corridor_dark_01.ogg",
+    "res://audio/sfx/atropos_corridor_dark_02.ogg"
+   ],
+   "pack": [
+    "ia_red-library-doors",
+    "ia_red-library-impacts",
+    "oga_31-pings-and-metal-filing-sounds",
+    "oga_68-workshop-sounds",
+    "oga_electric-buzz"
+   ],
+   "volume_db": -0.9,
+   "note": "工作廊全暗：總電閘落下，回聲留在空的走廊裡"
+  },
+  "gate_stall": {
+   "files": [
+    "res://audio/sfx/gate_stall_01.ogg",
+    "res://audio/sfx/gate_stall_02.ogg"
+   ],
+   "pack": [
+    "ia_red-library-machines-1",
+    "oga_68-workshop-sounds"
+   ],
+   "volume_db": -8.0,
+   "note": "守門人的機器卡住：齒輪咬一下，馬達往下掉"
+  },
+  "gate_restart": {
+   "files": [
+    "res://audio/sfx/gate_restart_01.ogg",
+    "res://audio/sfx/gate_restart_02.ogg"
+   ],
+   "pack": [
+    "fs_cc0-emp",
+    "ia_red-library-machines-1",
+    "oga_68-workshop-sounds",
+    "oga_mechanical-sounds"
+   ],
+   "volume_db": -6.4,
+   "note": "守門人重新通電：電閘扣上，馬達一口氣拉起來"
+  },
+  "janus_sheet": {
+   "files": [
+    "res://audio/sfx/janus_sheet_01.ogg",
+    "res://audio/sfx/janus_sheet_02.ogg",
+    "res://audio/sfx/janus_sheet_03.ogg"
+   ],
+   "pack": "oga_sound-effects-pack",
+   "volume_db": -9.1,
+   "note": "守門人把單子拿起來看：薄薄一張，抖一下"
+  },
+  "janus_glass_slap": {
+   "files": [
+    "res://audio/sfx/janus_glass_slap_01.ogg",
+    "res://audio/sfx/janus_glass_slap_02.ogg",
+    "res://audio/sfx/janus_glass_slap_03.ogg"
+   ],
+   "pack": [
+    "ia_red-library-fights",
+    "ia_red-library-impacts",
+    "oga_100-cc0-sfx-2"
+   ],
+   "volume_db": -3.0,
+   "note": "守門人拍玻璃：手掌拍在厚玻璃上，整片悶悶震一下"
+  },
+  "thorn_stub_pick": {
+   "files": [
+    "res://audio/sfx/thorn_stub_pick_01.ogg",
+    "res://audio/sfx/thorn_stub_pick_02.ogg"
+   ],
+   "pack": [
+    "oga_31-pings-and-metal-filing-sounds",
+    "oga_40-cc0-water-splash-slime-sfx",
+    "oga_68-workshop-sounds"
+   ],
+   "volume_db": -9.5,
+   "note": "棘從濕地上撿起斷掉的桿子：鐵管刮一下地，離開水面"
+  },
+  "roof_lamp_out": {
+   "files": [
+    "res://audio/sfx/roof_lamp_out_01.ogg",
+    "res://audio/sfx/roof_lamp_out_02.ogg",
+    "res://audio/sfx/roof_lamp_out_03.ogg"
+   ],
+   "pack": [
+    "fs_cc0-emp",
+    "oga_27-metal-audio-samples-sfx",
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "oga_electric-buzz",
+    "oga_electricity-sound-effects-0"
+   ],
+   "volume_db": -2.4,
+   "note": "屋頂的大燈斷電：變壓器嗯一下停住，燈罩喀一聲"
+  },
+  "roof_blackout": {
+   "files": [
+    "res://audio/sfx/roof_blackout_01.ogg",
+    "res://audio/sfx/roof_blackout_02.ogg"
+   ],
+   "pack": [
+    "fs_cc0-emp",
+    "ia_red-library-doors",
+    "ia_red-library-impacts",
+    "oga_electric-buzz",
+    "oga_electricity-sound-effects-0"
+   ],
+   "volume_db": 0.8,
+   "note": "變電箱最後一下，整個屋頂暗掉：爆一聲，嗡聲往下掉到沒有"
   }
  }
 }

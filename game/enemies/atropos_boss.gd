@@ -304,7 +304,7 @@ func _cut_farthest_lamp() -> void:
 	if lamp == null:
 		return
 	_cut_lamps.append(lamp)
-	Sfx.play(&"gate_power_down", -8.0, 0.0, 1, 1.25)
+	Sfx.play(&"atropos_lamp_cut", 0.0, 0.05, 1)
 
 
 func _on_beat_ended(told: Dictionary) -> void:
@@ -323,7 +323,7 @@ func _lights_out() -> void:
 	goods.clear()
 	_unfinished = null
 	EventBus.lighting_override_requested.emit(DARK, DARK_PROFILE, 0.35)
-	Sfx.play(&"gate_power_down", 0.0, 0.0, 2)
+	Sfx.play(&"atropos_corridor_dark", 0.0, 0.0, 2)
 	Feel.play(&"boss_phase_shift")
 
 
