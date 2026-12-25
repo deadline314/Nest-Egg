@@ -4,7 +4,7 @@ extends Node
 ## 旗標跟著存檔走，所以每一頓只補一次：讀檔、重進、跳過都一樣。
 
 const TRAY := &"pawnshop_kitchen__lunch_left_for_today"
-## 演出淡出、介面回來以後才讓心電圖變回來，看得到自己被補滿。
+## 演出淡出、黑邊收掉、介面回來以後才讓心電圖變回來，看得到自己被補滿。
 const SHOW_DELAY := 0.5
 
 var _level: Level
@@ -34,7 +34,7 @@ func _on_flag_changed(flag: StringName, value: Variant) -> void:
 		return
 	health.current += gained   # 先算進這一輪的存檔，畫面上的變化等演出收完
 	GameState.request_story_save()
-	while Story.is_cinematic_active():
+	while Story.is_cinematic_active() or Story.framing.amount > 0.0:   # 老K就在旁邊，走近他的黑邊會把介面藏著：等她走開
 		await get_tree().process_frame
 	await get_tree().create_timer(SHOW_DELAY, false).timeout
 	if is_instance_valid(health):
