@@ -410,7 +410,7 @@
   "no_impact": "牆上的印子，不是一件東西"
  },
  "common__pen_gate": {"m": 2.05, "kind": "reacts", "why": "倉庫大門開著的時候，看門狗關在鐵網後面", "made_of": ["metal"], "who": "倉庫的守衛", "use": "關住看門狗，子彈打到會響"},
- "common__door_light": {"m": 0.06, "kind": "moves", "why": "倉庫後門裡面有兩個守衛，門縫透出燈光", "made_of": ["power"], "who": "倉庫的守衛", "use": "看得出門裡面有人"},
+ "common__door_light": {"m": 0.06, "kind": "moves", "why": "倉庫後門裡面有兩個守衛，門縫透出燈光", "made_of": ["power"], "who": "倉庫的守衛", "use": "看得出門裡面有人", "no_impact": "門縫透出來的光，不是一件東西"},
  "common__conduit_cut": {
   "m": 1.7,
   "kind": "reacts",
@@ -1463,14 +1463,6 @@
   "use": "晾衣服，竿子高過頭",
   "no_impact": "軟的：人跑過、子彈飛過會晃",
   "made_of": ["cloth"]
- },
- "harbor_street__leaning_pole": {
-  "m": 3.78,
-  "kind": "still",
-  "why": "地基泡壞歪掉",
-  "who": "電力公司立的，漲水沖鬆地基之後沒人來扶",
-  "use": "碼頭這幾盞燈的電還靠它",
-  "made_of": ["wood", "power"]
  },
  "harbor_street__fallen_awning": {
   "m": 2.02,
@@ -3147,14 +3139,6 @@
   "made_of": ["cloth", "wood"],
   "who": "街角的咖啡店",
   "use": "住戶坐下來喝咖啡"
- },
- "harbor_street__tin_eave": {
-  "m": 0.46,
-  "kind": "reacts",
-  "why": "倉庫後門上方",
-  "who": "倉庫守衛",
-  "use": "下雨時在門口吃宵夜、抽菸不會淋到",
-  "made_of": ["metal"]
  },
  "harbor_street__tin_shelter": {
   "m": 2.29,
