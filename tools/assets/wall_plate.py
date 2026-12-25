@@ -47,6 +47,7 @@ PROMPT = (
 MOODS = ROOT / "assets_src/pipeline/wall_moods.json"  # 每張地圖是什麼地方、什麼氣氛、髒在哪裡；沒寫的不能重畫，免得全部長成同一種鏽
 SKY = (24, 32, 48)
 GROUND = (30, 30, 34)
+WORTH = 0.03         # 小塊裡還沒畫的牆至少要占多少才值得畫一次
 DRIFT = 4.0  # 推回原位之後，任何一塊的門窗最多還能差幾個貼圖像素（一個世界像素）
 
 
@@ -299,7 +300,8 @@ def paint(folder: Path, level: str, area: list[int], seed: int, limit: int, redo
         for x in steps(x0, max(x1, x0 + TILE[0]), TILE[0]):
             box = np.s_[y:y + TILE[1], x:x + TILE[0]]
             wall, before = source[box], done[box] > 0
-            if not ((wall[..., 3] > 0) & ~before).any():
+            left = ((wall[..., 3] > 0) & ~before).mean()
+            if left == 0 or (left < WORTH and not redo):  # 幾乎都是天空：上下左右重疊的那幾塊會畫到
                 continue
             if made >= limit:
                 print("這次先到這裡")
