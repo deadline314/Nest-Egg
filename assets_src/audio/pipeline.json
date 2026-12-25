@@ -35561,7 +35561,7 @@
        "fade_out_ms": 260,
        "gain_db": 0,
        "lowpass": 2600,
-       "highpass": 90,
+       "highpass": 420,
        "rate": 0.85
       },
       {
