@@ -4404,6 +4404,90 @@
    ],
    "volume_db": -9.4,
    "note": "ST-89：濕的收據從水面撿起來：紙離開水，幾滴水掉回去"
+  },
+  "yong_cord_off": {
+   "files": [
+    "res://audio/sfx/yong_cord_off_01.ogg",
+    "res://audio/sfx/yong_cord_off_02.ogg"
+   ],
+   "pack": [
+    "ia_red-library-foley-props-2",
+    "oga_sfx-plug-in-plug-out",
+    "oga_sound-effects-pack"
+   ],
+   "volume_db": -7.2,
+   "note": "NE-651：線從他背上鬆開：接頭拔出來喀一聲，軟的外皮滑過衣服"
+  },
+  "yong_cord_land": {
+   "files": [
+    "res://audio/sfx/yong_cord_land_01.ogg",
+    "res://audio/sfx/yong_cord_land_02.ogg",
+    "res://audio/sfx/yong_cord_land_03.ogg"
+   ],
+   "pack": [
+    "ia_red-library-fights",
+    "ia_red-library-foley-props-2",
+    "oga_27-metal-audio-samples-sfx",
+    "oga_75-cc0-breaking-falling-hit-sfx"
+   ],
+   "volume_db": -5.8,
+   "note": "NE-651：電線的銅接頭掉在木地板上，彈一下，軟的線跟著攤平"
+  },
+  "yong_glass_wipe": {
+   "files": [
+    "res://audio/sfx/yong_glass_wipe_01.ogg",
+    "res://audio/sfx/yong_glass_wipe_02.ogg",
+    "res://audio/sfx/yong_glass_wipe_03.ogg",
+    "res://audio/sfx/yong_glass_wipe_04.ogg"
+   ],
+   "pack": "ia_red-library-foley-props-2",
+   "volume_db": -14.2,
+   "note": "NE-651：手掌貼著玻璃慢慢擦掉灰，一劃一次，約 0.45 秒"
+  },
+  "yong_cell_out": {
+   "files": [
+    "res://audio/sfx/yong_cell_out_01.ogg",
+    "res://audio/sfx/yong_cell_out_02.ogg",
+    "res://audio/sfx/yong_cell_out_03.ogg"
+   ],
+   "pack": [
+    "fs_cc0-arc",
+    "fs_cc0-emp",
+    "oga_electricity-sound-effects-0",
+    "oga_equipment-clicks-iii"
+   ],
+   "volume_db": -2.2,
+   "note": "NE-651：背後的電池被拔出來：卡榫彈開，接點打一下火花"
+  },
+  "yong_cell_land": {
+   "files": [
+    "res://audio/sfx/yong_cell_land_01.ogg",
+    "res://audio/sfx/yong_cell_land_02.ogg",
+    "res://audio/sfx/yong_cell_land_03.ogg"
+   ],
+   "pack": [
+    "ia_red-library-impacts",
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_27-metal-audio-samples-sfx",
+    "oga_75-cc0-breaking-falling-hit-sfx"
+   ],
+   "volume_db": -0.9,
+   "note": "NE-651：電池和鬆掉的裝甲片掉在木地板上：重的先到，薄的跟著"
+  },
+  "yong_knees": {
+   "files": [
+    "res://audio/sfx/yong_knees_01.ogg",
+    "res://audio/sfx/yong_knees_02.ogg",
+    "res://audio/sfx/yong_knees_03.ogg"
+   ],
+   "pack": [
+    "ia_red-library-fights",
+    "ia_red-library-foley-props-2",
+    "ia_red-library-impacts",
+    "oga_chain-winch-sounds"
+   ],
+   "volume_db": 0.4,
+   "note": "NE-651：裝甲沒了力氣，兩個膝蓋先後撞在木地板上"
   }
  }
 }

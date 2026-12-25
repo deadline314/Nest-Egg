@@ -210,6 +210,9 @@
    "res://audio/sfx/shot_spread_arc_01.ogg",
    "res://audio/sfx/shot_spread_arc_02.ogg",
    "res://audio/sfx/shot_spread_arc_03.ogg",
+   "res://audio/sfx/yong_cell_out_01.ogg",
+   "res://audio/sfx/yong_cell_out_02.ogg",
+   "res://audio/sfx/yong_cell_out_03.ogg",
    "res://audio/sfx/yong_cord_wake_01.ogg",
    "res://audio/sfx/yong_cord_wake_02.ogg",
    "res://audio/sfx/yong_cord_wake_03.ogg"
@@ -264,6 +267,8 @@
    "res://audio/sfx/short_circuit_04.ogg",
    "res://audio/sfx/shot_spread_arc_01.ogg",
    "res://audio/sfx/shot_spread_arc_02.ogg",
+   "res://audio/sfx/yong_cell_out_01.ogg",
+   "res://audio/sfx/yong_cell_out_02.ogg",
    "res://audio/sfx/yong_cord_wake_01.ogg",
    "res://audio/sfx/yong_cord_wake_02.ogg",
    "res://audio/sfx/yong_cord_wake_03.ogg"
@@ -1127,6 +1132,12 @@
    "res://audio/sfx/umbrella_hit_04.ogg",
    "res://audio/sfx/umbrella_hit_05.ogg",
    "res://audio/sfx/umbrella_hit_06.ogg",
+   "res://audio/sfx/yong_cord_land_01.ogg",
+   "res://audio/sfx/yong_cord_land_02.ogg",
+   "res://audio/sfx/yong_cord_land_03.ogg",
+   "res://audio/sfx/yong_knees_01.ogg",
+   "res://audio/sfx/yong_knees_02.ogg",
+   "res://audio/sfx/yong_knees_03.ogg",
    "res://audio/sfx/yong_page_keep_01.ogg",
    "res://audio/sfx/yong_page_keep_02.ogg",
    "res://audio/sfx/yong_page_keep_03.ogg",
@@ -1236,6 +1247,18 @@
    "res://audio/sfx/yong_cord_drag_02.ogg",
    "res://audio/sfx/yong_cord_drag_03.ogg",
    "res://audio/sfx/yong_cord_drag_04.ogg",
+   "res://audio/sfx/yong_cord_land_01.ogg",
+   "res://audio/sfx/yong_cord_land_02.ogg",
+   "res://audio/sfx/yong_cord_land_03.ogg",
+   "res://audio/sfx/yong_cord_off_01.ogg",
+   "res://audio/sfx/yong_cord_off_02.ogg",
+   "res://audio/sfx/yong_glass_wipe_01.ogg",
+   "res://audio/sfx/yong_glass_wipe_02.ogg",
+   "res://audio/sfx/yong_glass_wipe_03.ogg",
+   "res://audio/sfx/yong_glass_wipe_04.ogg",
+   "res://audio/sfx/yong_knees_01.ogg",
+   "res://audio/sfx/yong_knees_02.ogg",
+   "res://audio/sfx/yong_knees_03.ogg",
    "res://audio/sfx/yong_page_keep_01.ogg",
    "res://audio/sfx/yong_page_keep_02.ogg",
    "res://audio/sfx/yong_page_keep_03.ogg"
@@ -1332,6 +1355,12 @@
    "res://audio/sfx/yong_baton_stuck_01.ogg",
    "res://audio/sfx/yong_baton_stuck_02.ogg",
    "res://audio/sfx/yong_baton_stuck_03.ogg",
+   "res://audio/sfx/yong_cell_land_01.ogg",
+   "res://audio/sfx/yong_cell_land_02.ogg",
+   "res://audio/sfx/yong_cell_land_03.ogg",
+   "res://audio/sfx/yong_knees_01.ogg",
+   "res://audio/sfx/yong_knees_02.ogg",
+   "res://audio/sfx/yong_knees_03.ogg",
    "res://audio/sfx/yong_ledger_scatter_01.ogg",
    "res://audio/sfx/yong_ledger_scatter_02.ogg",
    "res://audio/sfx/yong_ledger_scatter_03.ogg",
@@ -1667,6 +1696,7 @@
    "res://audio/sfx/shutter_slip_03.ogg",
    "res://audio/sfx/smoke_tin_03.ogg",
    "res://audio/sfx/walkway_fall_03.ogg",
+   "res://audio/sfx/yong_cell_land_03.ogg",
    "res://audio/sfx/yong_furniture_land_03.ogg",
    "res://audio/sfx/yong_furniture_land_04.ogg",
    "res://audio/sfx/yong_furniture_lift_01.ogg",
@@ -1865,6 +1895,11 @@
    "res://audio/sfx/smoke_tin_03.ogg",
    "res://audio/sfx/walkway_creak_01.ogg",
    "res://audio/sfx/walkway_creak_03.ogg",
+   "res://audio/sfx/yong_cell_land_01.ogg",
+   "res://audio/sfx/yong_cell_land_03.ogg",
+   "res://audio/sfx/yong_cord_land_01.ogg",
+   "res://audio/sfx/yong_cord_land_02.ogg",
+   "res://audio/sfx/yong_cord_land_03.ogg",
    "res://audio/sfx/yong_terminal_wake_01.ogg",
    "res://audio/sfx/yong_terminal_wake_03.ogg"
   ]
@@ -2432,6 +2467,11 @@
    "res://audio/sfx/walkway_creak_02.ogg",
    "res://audio/sfx/walkway_fall_01.ogg",
    "res://audio/sfx/walkway_fall_02.ogg",
+   "res://audio/sfx/yong_cell_land_01.ogg",
+   "res://audio/sfx/yong_cell_land_02.ogg",
+   "res://audio/sfx/yong_cord_land_01.ogg",
+   "res://audio/sfx/yong_cord_land_02.ogg",
+   "res://audio/sfx/yong_cord_land_03.ogg",
    "res://audio/sfx/yong_furniture_land_01.ogg",
    "res://audio/sfx/yong_furniture_land_02.ogg",
    "res://audio/sfx/yong_terminal_hand_01.ogg",
@@ -2682,7 +2722,10 @@
    "res://audio/sfx/yong_cord_drag_01.ogg",
    "res://audio/sfx/yong_cord_drag_02.ogg",
    "res://audio/sfx/yong_cord_drag_03.ogg",
-   "res://audio/sfx/yong_cord_drag_04.ogg"
+   "res://audio/sfx/yong_cord_drag_04.ogg",
+   "res://audio/sfx/yong_knees_01.ogg",
+   "res://audio/sfx/yong_knees_02.ogg",
+   "res://audio/sfx/yong_knees_03.ogg"
   ]
  },
  "oga_chunky-explosion": {
@@ -2945,6 +2988,7 @@
    "res://audio/sfx/short_circuit_03.ogg",
    "res://audio/sfx/short_circuit_04.ogg",
    "res://audio/sfx/shot_spread_arc_03.ogg",
+   "res://audio/sfx/yong_cell_out_03.ogg",
    "res://audio/sfx/yong_cord_wake_03.ogg"
   ]
  },
@@ -2977,6 +3021,9 @@
    "res://audio/sfx/umbrella_open_01.ogg",
    "res://audio/sfx/umbrella_open_02.ogg",
    "res://audio/sfx/umbrella_open_03.ogg",
+   "res://audio/sfx/yong_cell_out_01.ogg",
+   "res://audio/sfx/yong_cell_out_02.ogg",
+   "res://audio/sfx/yong_cell_out_03.ogg",
    "res://audio/sfx/yong_terminal_wake_01.ogg",
    "res://audio/sfx/yong_terminal_wake_02.ogg",
    "res://audio/sfx/yong_terminal_wake_03.ogg"
@@ -3559,6 +3606,19 @@
    "res://audio/sfx/atropos_nail_throw_03.ogg"
   ]
  },
+ "oga_sfx-plug-in-plug-out": {
+  "title": "SFX - Plug In, Plug Out",
+  "author": "?",
+  "license": "CC0-1.0",
+  "page": "https://opengameart.org/content/sfx-plug-in-plug-out",
+  "files_used": [
+   "Plug-out.wav"
+  ],
+  "outputs": [
+   "res://audio/sfx/yong_cord_off_01.ogg",
+   "res://audio/sfx/yong_cord_off_02.ogg"
+  ]
+ },
  "oga_shotgun-reload-sound-effects": {
   "title": "Shotgun Reload Sound effects",
   "author": "?",
@@ -3592,6 +3652,7 @@
    "Paper/paper-sketchbook-page-flips-1.wav",
    "Paper/paper-sketchbook-page-flips-2.wav",
    "Paper/pencil-scratch-1.wav",
+   "Technology/plugpull.wav",
    "Water/tap-water-1.wav"
   ],
   "outputs": [
@@ -3622,6 +3683,8 @@
    "res://audio/sfx/umbrella_open_01.ogg",
    "res://audio/sfx/umbrella_open_02.ogg",
    "res://audio/sfx/umbrella_open_03.ogg",
+   "res://audio/sfx/yong_cord_off_01.ogg",
+   "res://audio/sfx/yong_cord_off_02.ogg",
    "res://audio/sfx/yong_ledger_page_01.ogg",
    "res://audio/sfx/yong_ledger_page_02.ogg",
    "res://audio/sfx/yong_ledger_page_03.ogg",

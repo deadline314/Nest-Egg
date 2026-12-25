@@ -2615,6 +2615,36 @@
     "gap": 1.1
    },
    "tip": "依序：涉水兩步、碗筷兩下、收據離開水面、收進口袋"
+  },
+  "yong_cord_cut": {
+   "name": "阿勇：線被拔掉以後",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "yong_cord_off",
+     "yong_cord_land",
+     "yong_glass_wipe",
+     "yong_glass_wipe",
+     "yong_glass_wipe"
+    ],
+    "gap": 0.7
+   },
+   "tip": "依序：線鬆開、線頭落地、擦螢幕三下"
+  },
+  "yong_cell_pulled": {
+   "name": "阿勇：電池被拔掉",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "yong_cell_out",
+     "yong_cell_land",
+     "yong_knees"
+    ],
+    "gap": 0.6
+   },
+   "tip": "依序：電池拔出來、落地、膝蓋撞地"
   }
  },
  "slots": {
@@ -3698,6 +3728,24 @@
   ],
   "P-ENV-138": [
    "film_opening_street"
+  ],
+  "P-ENV-139": [
+   "yong_cord_cut"
+  ],
+  "P-ENV-140": [
+   "yong_cord_cut"
+  ],
+  "P-ENV-141": [
+   "yong_cord_cut"
+  ],
+  "P-ENV-142": [
+   "yong_cell_pulled"
+  ],
+  "P-ENV-143": [
+   "yong_cell_pulled"
+  ],
+  "P-ENV-144": [
+   "yong_cell_pulled"
   ]
  }
 }

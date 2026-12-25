@@ -4005,6 +4005,30 @@
    "fp": "dffe2c4a0dd1193363a6e8722c3a1f26eae3d2c0",
    "sha1": "e28fc8eb0665dc247c7a02b39d97dea69514104d"
   },
+  "audio/sfx/yong_cell_land_01.ogg": {
+   "fp": "4ff3011a172307973dc91576e264f2c1a8223279",
+   "sha1": "0188f6687be27a0856fd30aaeaf3b779d6a3ff99"
+  },
+  "audio/sfx/yong_cell_land_02.ogg": {
+   "fp": "e9a0e72c36caadf6ddbf92f01ef115da30fafbfc",
+   "sha1": "ac43412e3f1f68e7818ea71f865a57758f774ab5"
+  },
+  "audio/sfx/yong_cell_land_03.ogg": {
+   "fp": "6e11cfc8772c9d6c06437728e7f82855fb7de97b",
+   "sha1": "b9b92cbc5e3fe10f73305fbd24f3e2e9a299fb51"
+  },
+  "audio/sfx/yong_cell_out_01.ogg": {
+   "fp": "e7e4a42ed36a1ed157cedbe92e50dd4bb5b48f72",
+   "sha1": "4e4b46dae871cbf0f7ee609647a830fd696eecc3"
+  },
+  "audio/sfx/yong_cell_out_02.ogg": {
+   "fp": "e011ed5769fcf64140e5b5c91685905ddef63041",
+   "sha1": "2caaefa403c1e05d880ebeaf382eac627a6ab963"
+  },
+  "audio/sfx/yong_cell_out_03.ogg": {
+   "fp": "c6b136c7ff90b1c2679fd219da16ba1b98493727",
+   "sha1": "d9e5042f414a0fb814d374b30f47537cc2630804"
+  },
   "audio/sfx/yong_cord_drag_01.ogg": {
    "fp": "2e6542e5e5052c74a8f66083abe86decd26ce099",
    "sha1": "ee9c90ac52d79d119783715135bdabee36178421"
@@ -4020,6 +4044,26 @@
   "audio/sfx/yong_cord_drag_04.ogg": {
    "fp": "607a0b93d3bc2d20e3e6a71ea1a06489a03b1c59",
    "sha1": "186a07abfe582d883bd205bd1265f053f9798f1a"
+  },
+  "audio/sfx/yong_cord_land_01.ogg": {
+   "fp": "d25f109bf248f16122b9addb372dff9bfaa1cf70",
+   "sha1": "1fdf0a6eaaf6063a2aa755be2279e4f0ceb9c5db"
+  },
+  "audio/sfx/yong_cord_land_02.ogg": {
+   "fp": "fe90700a4c8360f6d1fd59a26701733efbb2f28b",
+   "sha1": "97e35fec6096b1743090f1263489c6bbb8a495b9"
+  },
+  "audio/sfx/yong_cord_land_03.ogg": {
+   "fp": "0e81d935f8a294302465ee8572b8b91c9027e84f",
+   "sha1": "fa6aae737840812b25d999acf7c64645e1c4fabb"
+  },
+  "audio/sfx/yong_cord_off_01.ogg": {
+   "fp": "6ccd28e78fe1d78488dad7e9874d942af0ba4d04",
+   "sha1": "d2dcc7aaf04d0c2694282109b36a8fa15ab10797"
+  },
+  "audio/sfx/yong_cord_off_02.ogg": {
+   "fp": "98c2dc0d94d661e9876d8f784ec1eca7ef8ed235",
+   "sha1": "97c3fcace3989b63ec204ed340eed3df89d1b8c3"
   },
   "audio/sfx/yong_cord_wake_01.ogg": {
    "fp": "ec426210ceafa29f898c976a437e6a5482a5e490",
@@ -4072,6 +4116,34 @@
   "audio/sfx/yong_furniture_shove_03.ogg": {
    "fp": "ac9cfb5f2c277d391a9557a50b0462b8465190bf",
    "sha1": "4f65fd4d85ae73ac16dfbf366fd1af799bd8fb8c"
+  },
+  "audio/sfx/yong_glass_wipe_01.ogg": {
+   "fp": "124ec58b39aabec899e71453ec04d0ed1232dfe6",
+   "sha1": "5a9df869d650eef3f00da9a945ba7474b85d3cad"
+  },
+  "audio/sfx/yong_glass_wipe_02.ogg": {
+   "fp": "79e59941901057b93ba22467e16b04d7800215f9",
+   "sha1": "8d376aeb3bee24799100aeb96ad34519f7b7bc48"
+  },
+  "audio/sfx/yong_glass_wipe_03.ogg": {
+   "fp": "85ecaa566be103abbf3f8bcb4077ded123c4344e",
+   "sha1": "2c3161a5414b7b398fc877d98e44c13308e038e3"
+  },
+  "audio/sfx/yong_glass_wipe_04.ogg": {
+   "fp": "a8e8df8475be0cf3f212d8ea23decbe0e703ed95",
+   "sha1": "04822cfade9cc93a626907f5ebf2bfc31dd20222"
+  },
+  "audio/sfx/yong_knees_01.ogg": {
+   "fp": "ac21e6acab1f1ffa9ba7afffdef6aaf0830f79db",
+   "sha1": "c86a290fcfbd4d74c8397c912c0bd1e0512ea852"
+  },
+  "audio/sfx/yong_knees_02.ogg": {
+   "fp": "54fab4ec61f31cae47c9d92b267763e077fd2c1d",
+   "sha1": "e73bf3f2099cdc4ab09d0261090e6ec92d61c131"
+  },
+  "audio/sfx/yong_knees_03.ogg": {
+   "fp": "0e852bef5172e56f2d1e19ba10ff688cd773aaab",
+   "sha1": "54040665ec946765eb01c282ea145449157b7142"
   },
   "audio/sfx/yong_ledger_page_01.ogg": {
    "fp": "492a093ed74fafd83f52c5686f97037948182cf3",

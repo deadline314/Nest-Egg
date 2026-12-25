@@ -304,6 +304,13 @@ SFX = [
     ("yong_cord_wake", "ENV", "阿勇：線亮起來", "第二次換階段，電從他背後跑到牆邊，約 0.85 秒", "ELC", ["AMB"], {"kw": ["electric", "buzz", "spark"], "dur": [0.05, 6.0]}),
     ("yong_terminal_wake", "ENV", "阿勇：女兒的終端醒過來", "第二次換階段，牆邊的終端自己亮起來", "ELC", ["MEC"], {"kw": ["switch", "buzz", "hum"], "dur": [0.05, 6.0]}),
     ("yong_terminal_hand", "ENV", "阿勇：手拍在終端上", "第二次換階段，他撐到終端前面，手碰到鐵殼", "IMP", ["MEC"], {"kw": ["metal", "thud"], "dur": [0.05, 6.0]}),
+    # 阿勇拔線以後與拔電池（NE-651）
+    ("yong_cord_off", "ENV", "阿勇：線從背上鬆開", "凜拔掉牆上的線以後，接頭從他背上掉下來", "MEC", ["MOV"], {"kw": ["plug", "click"], "dur": [0.05, 6.0]}),
+    ("yong_cord_land", "ENV", "阿勇：線頭落地", "鬆掉的線頭落在木地板上，彈一下", "IMP", ["MOV"], {"kw": ["metal", "drop", "wood"], "dur": [0.05, 6.0]}),
+    ("yong_glass_wipe", "ENV", "阿勇：擦掉螢幕上的灰", "手掌貼著終端的玻璃，一劃播一次", "MOV", ["ITM"], {"kw": ["cloth", "rub", "wipe"], "dur": [0.05, 6.0]}),
+    ("yong_cell_out", "ENV", "阿勇：電池被拔出來", "拔掉他背後的電池那一刻，卡榫彈開帶火花", "ELC", ["MEC"], {"kw": ["spark", "click"], "dur": [0.05, 6.0]}),
+    ("yong_cell_land", "ENV", "阿勇：電池掉在地上", "電池和鬆掉的裝甲片落在木地板上", "IMP", ["MEC"], {"kw": ["metal", "drop", "thud"], "dur": [0.05, 6.0]}),
+    ("yong_knees", "ENV", "阿勇：膝蓋撞地", "電池拔掉以後，兩個膝蓋先後撞在木地板上", "IMP", ["MOV"], {"kw": ["thud", "wood", "body"], "dur": [0.05, 6.0]}),
     # 開場動畫（ST-89）
     ("film_fall", "ENV", "開場動畫：從雲上往下掉", "鏡 1，整段 12 秒，風聲換成雨聲", "AMB", ["MOV"], {"kw": ["wind", "rain"], "dur": [0.05, 6.0]}),
     ("film_wade_step", "ENV", "開場動畫：扛著人涉水", "鏡 4，每走一步播一次", "MOV", ["IMP"], {"kw": ["water", "splash", "footstep"], "dur": [0.05, 6.0]}),

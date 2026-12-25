@@ -35964,6 +35964,887 @@
      "drive_db": 2
     }
    ]
+  },
+  "yong_cord_off": {
+   "category": "foley",
+   "volume_db": -7.2,
+   "note": "NE-651：線從他背上鬆開：接頭拔出來喀一聲，軟的外皮滑過衣服",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Technology/plugpull.wav",
+       "mode": "raw",
+       "start": 0.05,
+       "fade_in_ms": 1.5,
+       "max_len": 0.088,
+       "fade_out_ms": 70,
+       "gain_db": 0,
+       "lowpass": 6000,
+       "highpass": 200,
+       "rate": 0.8
+      },
+      {
+       "pack": "oga_sfx-plug-in-plug-out",
+       "file": "Plug-out.wav",
+       "mode": "raw",
+       "start": 0.09,
+       "fade_in_ms": 1.5,
+       "max_len": 0.154,
+       "fade_out_ms": 90,
+       "gain_db": -7,
+       "lowpass": 3500,
+       "highpass": 120,
+       "rate": 1.1,
+       "delay_ms": 18
+      },
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-14-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 10.9424,
+       "fade_in_ms": 30,
+       "max_len": 0.3,
+       "fade_out_ms": 200,
+       "gain_db": -7,
+       "lowpass": 3500,
+       "highpass": 250,
+       "delay_ms": 70
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Technology/plugpull.wav",
+       "mode": "raw",
+       "start": 0.05,
+       "fade_in_ms": 1.5,
+       "max_len": 0.0968,
+       "fade_out_ms": 70,
+       "gain_db": 0,
+       "lowpass": 6000,
+       "highpass": 200,
+       "rate": 0.88
+      },
+      {
+       "pack": "oga_sfx-plug-in-plug-out",
+       "file": "Plug-out.wav",
+       "mode": "raw",
+       "start": 0.09,
+       "fade_in_ms": 1.5,
+       "max_len": 0.14,
+       "fade_out_ms": 90,
+       "gain_db": -7,
+       "lowpass": 3500,
+       "highpass": 120,
+       "rate": 1.0,
+       "delay_ms": 18
+      },
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-14-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 16.1953,
+       "fade_in_ms": 30,
+       "max_len": 0.3,
+       "fade_out_ms": 200,
+       "gain_db": -7,
+       "lowpass": 3500,
+       "highpass": 250,
+       "delay_ms": 70
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "yong_cord_land": {
+   "category": "foley",
+   "volume_db": -5.8,
+   "note": "NE-651：電線的銅接頭掉在木地板上，彈一下，軟的線跟著攤平",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_27-metal-audio-samples-sfx",
+       "file": "27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_04_44k_32bit_stereo.wav",
+       "mode": "raw",
+       "start": 0.0349,
+       "fade_in_ms": 1.5,
+       "max_len": 0.0945,
+       "fade_out_ms": 50,
+       "gain_db": 0,
+       "lowpass": 4500,
+       "highpass": 250,
+       "rate": 1.35
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R15-20-Padded Hits.mp3",
+       "mode": "raw",
+       "start": 4.9468,
+       "fade_in_ms": 1.5,
+       "max_len": 0.117,
+       "fade_out_ms": 60,
+       "gain_db": -3,
+       "lowpass": 1100,
+       "highpass": 90,
+       "rate": 1.3
+      },
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_metal_hit_04.ogg",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.0825,
+       "fade_out_ms": 40,
+       "gain_db": -9,
+       "lowpass": 4500,
+       "highpass": 300,
+       "rate": 1.5,
+       "delay_ms": 170
+      },
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-34-Drag Body Across Floor.mp3",
+       "mode": "raw",
+       "start": 1.0,
+       "fade_in_ms": 30,
+       "max_len": 0.338,
+       "fade_out_ms": 190,
+       "gain_db": -9,
+       "lowpass": 3000,
+       "highpass": 300,
+       "rate": 1.3,
+       "delay_ms": 60
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_metal_hit_04.ogg",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.0945,
+       "fade_out_ms": 50,
+       "gain_db": 0,
+       "lowpass": 4500,
+       "highpass": 250,
+       "rate": 1.35
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R15-20-Padded Hits.mp3",
+       "mode": "raw",
+       "start": 3.1399,
+       "fade_in_ms": 1.5,
+       "max_len": 0.117,
+       "fade_out_ms": 60,
+       "gain_db": -3,
+       "lowpass": 1100,
+       "highpass": 90,
+       "rate": 1.3
+      },
+      {
+       "pack": "oga_27-metal-audio-samples-sfx",
+       "file": "27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_09_44k_32bit_stereo.wav",
+       "mode": "raw",
+       "start": 0.01,
+       "fade_in_ms": 1.5,
+       "max_len": 0.0825,
+       "fade_out_ms": 40,
+       "gain_db": -9,
+       "lowpass": 4500,
+       "highpass": 300,
+       "rate": 1.5,
+       "delay_ms": 170
+      },
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-34-Drag Body Across Floor.mp3",
+       "mode": "raw",
+       "start": 2.6,
+       "fade_in_ms": 30,
+       "max_len": 0.338,
+       "fade_out_ms": 190,
+       "gain_db": -9,
+       "lowpass": 3000,
+       "highpass": 300,
+       "rate": 1.3,
+       "delay_ms": 60
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_27-metal-audio-samples-sfx",
+       "file": "27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_09_44k_32bit_stereo.wav",
+       "mode": "raw",
+       "start": 0.01,
+       "fade_in_ms": 1.5,
+       "max_len": 0.0945,
+       "fade_out_ms": 50,
+       "gain_db": 0,
+       "lowpass": 4500,
+       "highpass": 250,
+       "rate": 1.35
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R15-23-Short, Quick Hits.mp3",
+       "mode": "raw",
+       "start": 7.5658,
+       "fade_in_ms": 1.5,
+       "max_len": 0.117,
+       "fade_out_ms": 60,
+       "gain_db": -3,
+       "lowpass": 1100,
+       "highpass": 90,
+       "rate": 1.3
+      },
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_metal_hit_06.ogg",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.0825,
+       "fade_out_ms": 40,
+       "gain_db": -9,
+       "lowpass": 4500,
+       "highpass": 300,
+       "rate": 1.5,
+       "delay_ms": 170
+      },
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-34-Drag Body Across Floor.mp3",
+       "mode": "raw",
+       "start": 10.2,
+       "fade_in_ms": 30,
+       "max_len": 0.338,
+       "fade_out_ms": 190,
+       "gain_db": -9,
+       "lowpass": 3000,
+       "highpass": 300,
+       "rate": 1.3,
+       "delay_ms": 60
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "yong_glass_wipe": {
+   "category": "foley",
+   "volume_db": -14.2,
+   "note": "NE-651：手掌貼著玻璃慢慢擦掉灰，一劃一次，約 0.45 秒",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-14-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 10.9424,
+       "fade_in_ms": 110,
+       "max_len": 0.418,
+       "fade_out_ms": 190,
+       "gain_db": 0,
+       "lowpass": 4200,
+       "highpass": 700,
+       "rate": 0.95
+      },
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-34-Drag Body Across Floor.mp3",
+       "mode": "raw",
+       "start": 2.6,
+       "fade_in_ms": 120,
+       "max_len": 0.56,
+       "fade_out_ms": 190,
+       "gain_db": -8,
+       "lowpass": 3800,
+       "highpass": 900,
+       "rate": 1.4,
+       "delay_ms": 20
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-14-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 16.1953,
+       "fade_in_ms": 110,
+       "max_len": 0.374,
+       "fade_out_ms": 190,
+       "gain_db": 0,
+       "lowpass": 4200,
+       "highpass": 700,
+       "rate": 0.85
+      },
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-34-Drag Body Across Floor.mp3",
+       "mode": "raw",
+       "start": 10.2,
+       "fade_in_ms": 120,
+       "max_len": 0.56,
+       "fade_out_ms": 190,
+       "gain_db": -8,
+       "lowpass": 3800,
+       "highpass": 900,
+       "rate": 1.4,
+       "delay_ms": 20
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-14-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 16.7473,
+       "fade_in_ms": 110,
+       "max_len": 0.44,
+       "fade_out_ms": 190,
+       "gain_db": 0,
+       "lowpass": 4200,
+       "highpass": 700,
+       "rate": 1.0
+      },
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-34-Drag Body Across Floor.mp3",
+       "mode": "raw",
+       "start": 13.9,
+       "fade_in_ms": 120,
+       "max_len": 0.56,
+       "fade_out_ms": 190,
+       "gain_db": -8,
+       "lowpass": 3800,
+       "highpass": 900,
+       "rate": 1.4,
+       "delay_ms": 20
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-14-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 1.4151,
+       "fade_in_ms": 110,
+       "max_len": 0.396,
+       "fade_out_ms": 190,
+       "gain_db": 0,
+       "lowpass": 4200,
+       "highpass": 700,
+       "rate": 0.9
+      },
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-34-Drag Body Across Floor.mp3",
+       "mode": "raw",
+       "start": 0.3,
+       "fade_in_ms": 120,
+       "max_len": 0.56,
+       "fade_out_ms": 190,
+       "gain_db": -8,
+       "lowpass": 3800,
+       "highpass": 900,
+       "rate": 1.4,
+       "delay_ms": 20
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "yong_cell_out": {
+   "category": "foley",
+   "volume_db": -2.2,
+   "note": "NE-651：背後的電池被拔出來：卡榫彈開，接點打一下火花",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_equipment-clicks-iii",
+       "file": "equipment_clicks3.wav",
+       "mode": "raw",
+       "start": 2.8042,
+       "fade_in_ms": 1.5,
+       "max_len": 0.049,
+       "fade_out_ms": 42.0,
+       "gain_db": -2,
+       "lowpass": 5000,
+       "rate": 0.7
+      },
+      {
+       "pack": "fs_cc0-emp",
+       "file": "651471_3379512-hq.mp3",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.12,
+       "fade_out_ms": 90,
+       "gain_db": 0,
+       "lowpass": 8000,
+       "highpass": 700,
+       "delay_ms": 12
+      },
+      {
+       "pack": "fs_cc0-arc",
+       "file": "396240_453602-hq.mp3",
+       "mode": "raw",
+       "start": 0.76,
+       "fade_in_ms": 3,
+       "max_len": 0.22,
+       "fade_out_ms": 170,
+       "gain_db": -5,
+       "lowpass": 8000,
+       "highpass": 1200,
+       "delay_ms": 30
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_equipment-clicks-iii",
+       "file": "equipment_clicks3.wav",
+       "mode": "raw",
+       "start": 1.4785,
+       "fade_in_ms": 1.5,
+       "max_len": 0.049,
+       "fade_out_ms": 42.0,
+       "gain_db": -2,
+       "lowpass": 5000,
+       "rate": 0.7
+      },
+      {
+       "pack": "fs_cc0-emp",
+       "file": "740268_14631530-hq.mp3",
+       "mode": "raw",
+       "start": 0.6,
+       "fade_in_ms": 1.5,
+       "max_len": 0.12,
+       "fade_out_ms": 90,
+       "gain_db": 0,
+       "lowpass": 8000,
+       "highpass": 700,
+       "delay_ms": 12
+      },
+      {
+       "pack": "fs_cc0-arc",
+       "file": "396240_453602-hq.mp3",
+       "mode": "raw",
+       "start": 1.56,
+       "fade_in_ms": 3,
+       "max_len": 0.22,
+       "fade_out_ms": 170,
+       "gain_db": -5,
+       "lowpass": 8000,
+       "highpass": 1200,
+       "delay_ms": 30
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_equipment-clicks-iii",
+       "file": "equipment_clicks3.wav",
+       "mode": "raw",
+       "start": 0.8858,
+       "fade_in_ms": 1.5,
+       "max_len": 0.049,
+       "fade_out_ms": 42.0,
+       "gain_db": -2,
+       "lowpass": 5000,
+       "rate": 0.7
+      },
+      {
+       "pack": "oga_electricity-sound-effects-0",
+       "file": "spark.wav",
+       "mode": "raw",
+       "start": 0.13,
+       "fade_in_ms": 1.5,
+       "max_len": 0.12,
+       "fade_out_ms": 90,
+       "gain_db": 0,
+       "lowpass": 8000,
+       "highpass": 700,
+       "delay_ms": 12
+      },
+      {
+       "pack": "fs_cc0-arc",
+       "file": "396240_453602-hq.mp3",
+       "mode": "raw",
+       "start": 2.28,
+       "fade_in_ms": 3,
+       "max_len": 0.22,
+       "fade_out_ms": 170,
+       "gain_db": -5,
+       "lowpass": 8000,
+       "highpass": 1200,
+       "delay_ms": 30
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "yong_cell_land": {
+   "category": "foley",
+   "volume_db": -0.9,
+   "note": "NE-651：電池和鬆掉的裝甲片掉在木地板上：重的先到，薄的跟著",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-impacts",
+       "file": "R28-55-Thumps on Large Hollow Wooden Surface.mp3",
+       "mode": "raw",
+       "start": 0.5231,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1615,
+       "fade_out_ms": 120,
+       "gain_db": 0,
+       "lowpass": 1800,
+       "highpass": 60,
+       "rate": 0.95
+      },
+      {
+       "pack": "oga_27-metal-audio-samples-sfx",
+       "file": "27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_04_44k_32bit_stereo.wav",
+       "mode": "raw",
+       "start": 0.0349,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1105,
+       "fade_out_ms": 90,
+       "gain_db": -3,
+       "lowpass": 3500,
+       "highpass": 200,
+       "rate": 0.85,
+       "delay_ms": 3
+      },
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_metal_falling_01.ogg",
+       "mode": "raw",
+       "start": 0.27,
+       "fade_in_ms": 1.5,
+       "max_len": 0.345,
+       "fade_out_ms": 220,
+       "gain_db": -14,
+       "lowpass": 5500,
+       "highpass": 700,
+       "rate": 1.15,
+       "delay_ms": 70
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-impacts",
+       "file": "R28-55-Thumps on Large Hollow Wooden Surface.mp3",
+       "mode": "raw",
+       "start": 2.6911,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1615,
+       "fade_out_ms": 120,
+       "gain_db": 0,
+       "lowpass": 1800,
+       "highpass": 60,
+       "rate": 0.95
+      },
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_metal_hit_04.ogg",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1105,
+       "fade_out_ms": 90,
+       "gain_db": -3,
+       "lowpass": 3500,
+       "highpass": 200,
+       "rate": 0.85,
+       "delay_ms": 3
+      },
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_metal_falling_02.ogg",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.345,
+       "fade_out_ms": 220,
+       "gain_db": -14,
+       "lowpass": 5500,
+       "highpass": 700,
+       "rate": 1.15,
+       "delay_ms": 70
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-impacts",
+       "file": "R28-55-Thumps on Large Hollow Wooden Surface.mp3",
+       "mode": "raw",
+       "start": 3.4071,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1615,
+       "fade_out_ms": 120,
+       "gain_db": 0,
+       "lowpass": 1800,
+       "highpass": 60,
+       "rate": 0.95
+      },
+      {
+       "pack": "oga_27-metal-audio-samples-sfx",
+       "file": "27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_09_44k_32bit_stereo.wav",
+       "mode": "raw",
+       "start": 0.01,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1105,
+       "fade_out_ms": 90,
+       "gain_db": -3,
+       "lowpass": 3500,
+       "highpass": 200,
+       "rate": 0.85,
+       "delay_ms": 3
+      },
+      {
+       "pack": "oga_100-cc0-metal-and-wood-sfx",
+       "file": "metal_falling_01.ogg",
+       "mode": "raw",
+       "start": 0.21,
+       "fade_in_ms": 1.5,
+       "max_len": 0.345,
+       "fade_out_ms": 220,
+       "gain_db": -14,
+       "lowpass": 5500,
+       "highpass": 700,
+       "rate": 1.15,
+       "delay_ms": 70
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "yong_knees": {
+   "category": "foley",
+   "volume_db": 0.4,
+   "note": "NE-651：裝甲沒了力氣，兩個膝蓋先後撞在木地板上",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-impacts",
+       "file": "R28-55-Thumps on Large Hollow Wooden Surface.mp3",
+       "mode": "raw",
+       "start": 2.6911,
+       "fade_in_ms": 1.5,
+       "max_len": 0.16,
+       "fade_out_ms": 150,
+       "gain_db": 0,
+       "lowpass": 1100,
+       "highpass": 45,
+       "rate": 0.8
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R15-20-Padded Hits.mp3",
+       "mode": "raw",
+       "start": 4.9468,
+       "fade_in_ms": 1.5,
+       "max_len": 0.135,
+       "fade_out_ms": 110,
+       "gain_db": -3,
+       "lowpass": 1400,
+       "highpass": 60,
+       "rate": 0.9,
+       "delay_ms": 75
+      },
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-14-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 16.1953,
+       "fade_in_ms": 15,
+       "max_len": 0.32,
+       "fade_out_ms": 220,
+       "gain_db": -9,
+       "lowpass": 3500,
+       "highpass": 200,
+       "delay_ms": 10
+      },
+      {
+       "pack": "oga_chain-winch-sounds",
+       "file": "winch - Marker #2.wav",
+       "mode": "raw",
+       "start": 0.335,
+       "fade_in_ms": 1.5,
+       "max_len": 0.088,
+       "fade_out_ms": 66.0,
+       "gain_db": -15,
+       "lowpass": 4000,
+       "highpass": 400,
+       "rate": 0.8,
+       "delay_ms": 60
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-impacts",
+       "file": "R28-55-Thumps on Large Hollow Wooden Surface.mp3",
+       "mode": "raw",
+       "start": 3.4071,
+       "fade_in_ms": 1.5,
+       "max_len": 0.16,
+       "fade_out_ms": 150,
+       "gain_db": 0,
+       "lowpass": 1100,
+       "highpass": 45,
+       "rate": 0.8
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R15-20-Padded Hits.mp3",
+       "mode": "raw",
+       "start": 3.1399,
+       "fade_in_ms": 1.5,
+       "max_len": 0.135,
+       "fade_out_ms": 110,
+       "gain_db": -3,
+       "lowpass": 1400,
+       "highpass": 60,
+       "rate": 0.9,
+       "delay_ms": 75
+      },
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-14-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 16.7473,
+       "fade_in_ms": 15,
+       "max_len": 0.32,
+       "fade_out_ms": 220,
+       "gain_db": -9,
+       "lowpass": 3500,
+       "highpass": 200,
+       "delay_ms": 10
+      },
+      {
+       "pack": "oga_chain-winch-sounds",
+       "file": "winch - Marker #5.wav",
+       "mode": "raw",
+       "start": 0.83,
+       "fade_in_ms": 1.5,
+       "max_len": 0.088,
+       "fade_out_ms": 66.0,
+       "gain_db": -15,
+       "lowpass": 4000,
+       "highpass": 400,
+       "rate": 0.8,
+       "delay_ms": 60
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-impacts",
+       "file": "R28-55-Thumps on Large Hollow Wooden Surface.mp3",
+       "mode": "raw",
+       "start": 12.0946,
+       "fade_in_ms": 1.5,
+       "max_len": 0.16,
+       "fade_out_ms": 150,
+       "gain_db": 0,
+       "lowpass": 1100,
+       "highpass": 45,
+       "rate": 0.8
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R15-23-Short, Quick Hits.mp3",
+       "mode": "raw",
+       "start": 7.5658,
+       "fade_in_ms": 1.5,
+       "max_len": 0.135,
+       "fade_out_ms": 110,
+       "gain_db": -3,
+       "lowpass": 1400,
+       "highpass": 60,
+       "rate": 0.9,
+       "delay_ms": 75
+      },
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-14-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 1.4151,
+       "fade_in_ms": 15,
+       "max_len": 0.32,
+       "fade_out_ms": 220,
+       "gain_db": -9,
+       "lowpass": 3500,
+       "highpass": 200,
+       "delay_ms": 10
+      },
+      {
+       "pack": "oga_chain-winch-sounds",
+       "file": "winch - Marker #6.wav",
+       "mode": "raw",
+       "start": 0.705,
+       "fade_in_ms": 1.5,
+       "max_len": 0.088,
+       "fade_out_ms": 66.0,
+       "gain_db": -15,
+       "lowpass": 4000,
+       "highpass": 400,
+       "rate": 0.8,
+       "delay_ms": 60
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
   }
  },
  "music": {
