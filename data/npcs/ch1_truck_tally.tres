@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/npc_data.gd" id="1_npc_data"]
+
+[resource]
+script = ExtResource("1_npc_data")
+id = &"ch1_truck_tally"
+display_name = "記帳的收帳人"
+speaker = "blade_collector"
+rig_id = "collector_gunner"
+facing = 1
+loop = &"tablet"
+prompt = ""
+bystander = true

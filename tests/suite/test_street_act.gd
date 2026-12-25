@@ -33,17 +33,55 @@ func _test_play(path: String) -> void:
 	GameState.start_new_run(GameState.difficulties[1])
 	var listed := StreetAct.listed(load(path) as LevelData)
 	check(not listed.is_empty(), "%s lists its acts" % path.get_file())
+	var later := PackedStringArray()
+	for entry in listed:
+		if StreetAct.read(entry).has("since"):
+			later.append(entry)
+	var first := PackedStringArray(Array(listed).filter(func(entry: String) -> bool: return not later.has(entry)))
+	if not first.is_empty():
+		await _test_acts(path, first)
+	if later.is_empty():
+		return
+	for entry in later:
+		var since := StringName(str(StreetAct.read(entry)["since"]))
+		var early := await _open(path)
+		var waiting := early.get_node(entry.get_file().get_basename()) as StreetAct
+		await _stand(early, waiting._at((float(waiting._spec["zone"][0]) + float(waiting._spec["zone"][1])) * 0.5))
+		check(not waiting.playing and waiting._props.values().all(func(prop: Sprite2D) -> bool: return not prop.visible), "%s is not there yet" % waiting.name)
+		await end_level(early)
+		GameState.set_flag(since, true)
+	var after := await _open(path)
+	for entry in first:
+		var until := StringName(str(StreetAct.read(entry).get("until", "")))
+		if until != &"" and GameState.has_flag(until):
+			check(not after.has_node(entry.get_file().get_basename()), "%s is gone after %s" % [entry.get_file(), until])
+	await end_level(after)
+	await _test_acts(path, later)
+
+
+## 這幾齣從頭演到尾。
+func _test_acts(path: String, listed: PackedStringArray) -> void:
 	var level := await _open(path)
 	for entry in listed:
 		var act := level.get_node_or_null(entry.get_file().get_basename()) as StreetAct
 		check(act != null, "%s is on the street" % entry)
 		if act == null:
 			continue
+		if (act._spec["steps"] as Array).is_empty():   # 只是停在那裡的東西
+			await _stand(level, act._at(float(act._spec["zone"][0])))
+			check(act._props.values().all(func(prop: Sprite2D) -> bool: return prop.visible), "%s is there" % act.name)
+			if act._spec.has("hum"):
+				check(act.find_children("*", "AudioStreamPlayer2D", false, false).any(func(hum: AudioStreamPlayer2D) -> bool: return hum.playing), "%s can be heard" % act.name)
+			continue
 		var zone: Array = act._spec["zone"]
 		var middle := act._at((float(zone[0]) + float(zone[1])) * 0.5)
 		await _stand(level, middle)
 		check(act.playing, "%s starts when she walks in" % act.name)
-		await _stand(level, middle + Vector2(1600.0, 0.0))
+		# 剛好離開演出的範圍，人還沒收起來（StreetAct.DRAW_REACH）；瞬移得更遠再回來，人物會來不及站好
+		var last := act._at(float(zone[1])).x   # 從最右邊的人算起，不然剛好站在界線上
+		for npc: NpcActor in act._cast.values():
+			last = maxf(last, npc.global_position.x)
+		await _stand(level, Vector2(last + (float(act._spec.get("leave", StreetAct.LEAVE)) + 3.0) * 16.0, middle.y))
 		check(not act.playing and not act.done, "%s waits for her when she walks off" % act.name)
 		await _stand(level, middle)
 		for i in 3600:

@@ -1,0 +1,634 @@
+{
+ "_說明": "菜車（NE-681）：路口打通以後才在這裡。工人從車斗把菜一箱一箱搬到地上，搬完站在旁邊。",
+ "flag": "ch1_act_veg_truck",
+ "since": "ch1_street_route_open",
+ "zone": [
+  18,
+  40
+ ],
+ "row": 51,
+ "cast": {
+  "worker": {
+   "npc": "res://data/npcs/ch1_street_worker.tres",
+   "here": true
+  }
+ },
+ "props": {
+  "truck": {
+   "texture": "res://art/props/veg_truck/truck.png",
+   "scale": 0.19166666666666668,
+   "grip": [
+    0,
+    325
+   ],
+   "at": [
+    23.223,
+    0
+   ],
+   "layer": 0,
+   "color": "#a9b0ba"
+  },
+  "inner": {
+   "texture": "res://art/props/veg_truck/cabbage.png",
+   "scale": [
+    -0.108,
+    0.108
+   ],
+   "grip": [
+    70,
+    125
+   ],
+   "at": [
+    28.9,
+    20
+   ],
+   "layer": 2,
+   "color": "#c0c4c4"
+  },
+  "scallion": {
+   "texture": "res://art/props/veg_truck/scallion.png",
+   "scale": [
+    -0.108,
+    0.108
+   ],
+   "grip": [
+    70,
+    94
+   ],
+   "at": [
+    29.712,
+    28.5
+   ],
+   "layer": 1,
+   "color": "#c0c4c4"
+  },
+  "radish": {
+   "texture": "res://art/props/veg_truck/radish.png",
+   "scale": [
+    -0.108,
+    0.108
+   ],
+   "grip": [
+    70,
+    109
+   ],
+   "at": [
+    30.275,
+    20
+   ],
+   "layer": 2,
+   "color": "#c0c4c4"
+  },
+  "cabbage": {
+   "texture": "res://art/props/veg_truck/cabbage.png",
+   "scale": [
+    -0.108,
+    0.108
+   ],
+   "grip": [
+    70,
+    125
+   ],
+   "at": [
+    30.275,
+    28.8
+   ],
+   "layer": 3,
+   "color": "#c0c4c4"
+  },
+  "side": {
+   "texture": "res://art/props/veg_truck/truck_side.png",
+   "scale": 0.19166666666666668,
+   "grip": [
+    0,
+    325
+   ],
+   "at": [
+    23.223,
+    0
+   ],
+   "layer": 5,
+   "color": "#a9b0ba"
+  }
+ },
+ "steps": [
+  {
+   "do": "walk",
+   "who": "worker",
+   "col": 31.188,
+   "speed": 46
+  },
+  {
+   "do": "face",
+   "who": "worker",
+   "dir": -1
+  },
+  {
+   "do": "wait",
+   "seconds": 0.15
+  },
+  {
+   "do": "reach",
+   "who": "worker",
+   "hand": "front",
+   "at": [
+    15,
+    33.8
+   ],
+   "angle": 0.2,
+   "time": 0.4
+  },
+  {
+   "do": "reach",
+   "who": "worker",
+   "hand": "back",
+   "at": [
+    12,
+    33.8
+   ],
+   "angle": 0.2,
+   "time": 0.4
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  },
+  {
+   "do": "take",
+   "who": "worker",
+   "prop": "cabbage",
+   "hand": "front",
+   "offset": [
+    0,
+    5
+   ]
+  },
+  {
+   "do": "sound",
+   "id": "cart_basket_up"
+  },
+  {
+   "do": "reach",
+   "who": "worker",
+   "hand": "front",
+   "at": [
+    10,
+    33
+   ],
+   "angle": 0.2,
+   "time": 0.4
+  },
+  {
+   "do": "reach",
+   "who": "worker",
+   "hand": "back",
+   "at": [
+    7,
+    33
+   ],
+   "angle": 0.2,
+   "time": 0.4
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  },
+  {
+   "do": "walk",
+   "who": "worker",
+   "col": 32.125,
+   "speed": 34
+  },
+  {
+   "do": "face",
+   "who": "worker",
+   "dir": 1
+  },
+  {
+   "do": "pose",
+   "who": "worker",
+   "pose": "squat"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.15
+  },
+  {
+   "do": "reach",
+   "who": "worker",
+   "hand": "front",
+   "at": [
+    13,
+    13
+   ],
+   "angle": 0.2,
+   "time": 0.5
+  },
+  {
+   "do": "reach",
+   "who": "worker",
+   "hand": "back",
+   "at": [
+    10,
+    13
+   ],
+   "angle": 0.2,
+   "time": 0.5
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "put",
+   "prop": "cabbage",
+   "at": [
+    33.05,
+    0
+   ],
+   "time": 0.13,
+   "layer": 16
+  },
+  {
+   "do": "sound",
+   "id": "cart_basket_down"
+  },
+  {
+   "do": "release",
+   "who": "worker",
+   "hand": "front",
+   "time": 0.35
+  },
+  {
+   "do": "release",
+   "who": "worker",
+   "hand": "back",
+   "time": 0.35
+  },
+  {
+   "do": "pose",
+   "who": "worker",
+   "pose": "idle"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.55
+  },
+  {
+   "do": "walk",
+   "who": "worker",
+   "col": 31.188,
+   "speed": 46
+  },
+  {
+   "do": "face",
+   "who": "worker",
+   "dir": -1
+  },
+  {
+   "do": "wait",
+   "seconds": 0.15
+  },
+  {
+   "do": "pose",
+   "who": "worker",
+   "pose": "stoop"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "reach",
+   "who": "worker",
+   "hand": "front",
+   "at": [
+    15,
+    25
+   ],
+   "angle": 0.2,
+   "time": 0.4
+  },
+  {
+   "do": "reach",
+   "who": "worker",
+   "hand": "back",
+   "at": [
+    12,
+    25
+   ],
+   "angle": 0.2,
+   "time": 0.4
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  },
+  {
+   "do": "take",
+   "who": "worker",
+   "prop": "radish",
+   "hand": "front",
+   "offset": [
+    0,
+    5
+   ]
+  },
+  {
+   "do": "sound",
+   "id": "cart_basket_up"
+  },
+  {
+   "do": "pose",
+   "who": "worker",
+   "pose": "idle"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.1
+  },
+  {
+   "do": "reach",
+   "who": "worker",
+   "hand": "front",
+   "at": [
+    10,
+    33
+   ],
+   "angle": 0.2,
+   "time": 0.4
+  },
+  {
+   "do": "reach",
+   "who": "worker",
+   "hand": "back",
+   "at": [
+    7,
+    33
+   ],
+   "angle": 0.2,
+   "time": 0.4
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  },
+  {
+   "do": "walk",
+   "who": "worker",
+   "col": 32.125,
+   "speed": 34
+  },
+  {
+   "do": "face",
+   "who": "worker",
+   "dir": 1
+  },
+  {
+   "do": "pose",
+   "who": "worker",
+   "pose": "squat"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.15
+  },
+  {
+   "do": "reach",
+   "who": "worker",
+   "hand": "front",
+   "at": [
+    13,
+    17
+   ],
+   "angle": 0.2,
+   "time": 0.5
+  },
+  {
+   "do": "reach",
+   "who": "worker",
+   "hand": "back",
+   "at": [
+    10,
+    17
+   ],
+   "angle": 0.2,
+   "time": 0.5
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "put",
+   "prop": "radish",
+   "at": [
+    33.05,
+    9
+   ],
+   "time": 0.13,
+   "layer": 17
+  },
+  {
+   "do": "sound",
+   "id": "cart_basket_down"
+  },
+  {
+   "do": "release",
+   "who": "worker",
+   "hand": "front",
+   "time": 0.35
+  },
+  {
+   "do": "release",
+   "who": "worker",
+   "hand": "back",
+   "time": 0.35
+  },
+  {
+   "do": "pose",
+   "who": "worker",
+   "pose": "idle"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.55
+  },
+  {
+   "do": "walk",
+   "who": "worker",
+   "col": 30.625,
+   "speed": 46
+  },
+  {
+   "do": "face",
+   "who": "worker",
+   "dir": -1
+  },
+  {
+   "do": "wait",
+   "seconds": 0.15
+  },
+  {
+   "do": "reach",
+   "who": "worker",
+   "hand": "front",
+   "at": [
+    15,
+    33.5
+   ],
+   "angle": 0.2,
+   "time": 0.4
+  },
+  {
+   "do": "reach",
+   "who": "worker",
+   "hand": "back",
+   "at": [
+    12,
+    33.5
+   ],
+   "angle": 0.2,
+   "time": 0.4
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  },
+  {
+   "do": "take",
+   "who": "worker",
+   "prop": "scallion",
+   "hand": "front",
+   "offset": [
+    0,
+    5
+   ]
+  },
+  {
+   "do": "sound",
+   "id": "cart_basket_up"
+  },
+  {
+   "do": "reach",
+   "who": "worker",
+   "hand": "front",
+   "at": [
+    10,
+    33
+   ],
+   "angle": 0.2,
+   "time": 0.4
+  },
+  {
+   "do": "reach",
+   "who": "worker",
+   "hand": "back",
+   "at": [
+    7,
+    33
+   ],
+   "angle": 0.2,
+   "time": 0.4
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  },
+  {
+   "do": "walk",
+   "who": "worker",
+   "col": 32.125,
+   "speed": 34
+  },
+  {
+   "do": "face",
+   "who": "worker",
+   "dir": 1
+  },
+  {
+   "do": "pose",
+   "who": "worker",
+   "pose": "stoop"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.15
+  },
+  {
+   "do": "reach",
+   "who": "worker",
+   "hand": "front",
+   "at": [
+    13,
+    24
+   ],
+   "angle": 0.2,
+   "time": 0.5
+  },
+  {
+   "do": "reach",
+   "who": "worker",
+   "hand": "back",
+   "at": [
+    10,
+    24
+   ],
+   "angle": 0.2,
+   "time": 0.5
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "put",
+   "prop": "scallion",
+   "at": [
+    33.05,
+    17
+   ],
+   "time": 0.13,
+   "layer": 18
+  },
+  {
+   "do": "sound",
+   "id": "cart_basket_down"
+  },
+  {
+   "do": "release",
+   "who": "worker",
+   "hand": "front",
+   "time": 0.35
+  },
+  {
+   "do": "release",
+   "who": "worker",
+   "hand": "back",
+   "time": 0.35
+  },
+  {
+   "do": "pose",
+   "who": "worker",
+   "pose": "idle"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.55
+  },
+  {
+   "do": "gesture",
+   "who": "worker",
+   "gesture": "rub_eyes"
+  },
+  {
+   "do": "wait",
+   "seconds": 1.6
+  },
+  {
+   "do": "gesture",
+   "who": "worker",
+   "gesture": ""
+  }
+ ]
+}

@@ -1,0 +1,615 @@
+{
+ "_說明": "收帳人攔下菜車在翻菜（NE-681）：一個把菜箱搬下來翻，一個站在車旁記帳。捲門打開以後就不在這裡了。",
+ "flag": "ch1_act_truck_search",
+ "until": "ch1_heard_brief",
+ "zone": [
+  76,
+  82
+ ],
+ "row": 31,
+ "cast": {
+  "searcher": {
+   "npc": "res://data/npcs/ch1_truck_searcher.tres",
+   "col": 90.865
+  },
+  "tally": {
+   "npc": "res://data/npcs/ch1_truck_tally.tres",
+   "col": 88.2
+  }
+ },
+ "props": {
+  "radish": {
+   "texture": "res://art/props/veg_truck/radish.png",
+   "scale": [
+    -0.108,
+    0.108
+   ],
+   "grip": [
+    70,
+    109
+   ],
+   "at": [
+    89.952,
+    20
+   ],
+   "layer": 2,
+   "color": "#c0c4c4"
+  },
+  "book": {
+   "texture": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__open_ledger.png",
+   "scale": 0.11,
+   "grip": [
+    63,
+    44
+   ]
+  }
+ },
+ "before": [
+  {
+   "do": "take",
+   "prop": "book",
+   "who": "tally",
+   "hand": "back",
+   "offset": [
+    2,
+    -1
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "do": "pose",
+   "who": "searcher",
+   "pose": "stoop"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.35
+  },
+  {
+   "do": "reach",
+   "who": "searcher",
+   "hand": "front",
+   "at": [
+    14,
+    30
+   ],
+   "angle": 0.3,
+   "time": 0.35
+  },
+  {
+   "do": "reach",
+   "who": "searcher",
+   "hand": "back",
+   "at": [
+    11,
+    30
+   ],
+   "angle": 0.3,
+   "time": 0.35
+  },
+  {
+   "do": "wait",
+   "seconds": 0.45
+  },
+  {
+   "do": "take",
+   "who": "searcher",
+   "prop": "radish",
+   "hand": "front",
+   "offset": [
+    0,
+    5
+   ]
+  },
+  {
+   "do": "sound",
+   "id": "cart_basket_up"
+  },
+  {
+   "do": "pose",
+   "who": "searcher",
+   "pose": "stand"
+  },
+  {
+   "do": "reach",
+   "who": "searcher",
+   "hand": "front",
+   "at": [
+    12,
+    40
+   ],
+   "angle": 0.3,
+   "time": 0.4
+  },
+  {
+   "do": "reach",
+   "who": "searcher",
+   "hand": "back",
+   "at": [
+    9,
+    40
+   ],
+   "angle": 0.3,
+   "time": 0.4
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "face",
+   "who": "searcher",
+   "dir": 1
+  },
+  {
+   "do": "wait",
+   "seconds": 0.15
+  },
+  {
+   "do": "pose",
+   "who": "searcher",
+   "pose": "low_kneel"
+  },
+  {
+   "do": "reach",
+   "who": "searcher",
+   "hand": "front",
+   "at": [
+    20,
+    19
+   ],
+   "angle": 0.3,
+   "time": 0.8
+  },
+  {
+   "do": "reach",
+   "who": "searcher",
+   "hand": "back",
+   "at": [
+    17,
+    19
+   ],
+   "angle": 0.3,
+   "time": 0.8
+  },
+  {
+   "do": "wait",
+   "seconds": 0.95
+  },
+  {
+   "do": "put",
+   "prop": "radish",
+   "at": [
+    92.365,
+    0
+   ],
+   "layer": 8,
+   "time": 0.18
+  },
+  {
+   "do": "sound",
+   "id": "cart_basket_down"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.3
+  },
+  {
+   "do": "reach",
+   "who": "searcher",
+   "hand": "front",
+   "at": [
+    17,
+    19
+   ],
+   "angle": 0.3,
+   "time": 0.16
+  },
+  {
+   "do": "wait",
+   "seconds": 0.17
+  },
+  {
+   "do": "reach",
+   "who": "searcher",
+   "hand": "front",
+   "at": [
+    17,
+    14
+   ],
+   "angle": 0.3,
+   "time": 0.16
+  },
+  {
+   "do": "sound",
+   "id": "brush_plastic",
+   "volume": -16
+  },
+  {
+   "do": "wait",
+   "seconds": 0.25
+  },
+  {
+   "do": "reach",
+   "who": "searcher",
+   "hand": "back",
+   "at": [
+    22,
+    18
+   ],
+   "angle": 0.3,
+   "time": 0.16
+  },
+  {
+   "do": "wait",
+   "seconds": 0.17
+  },
+  {
+   "do": "reach",
+   "who": "searcher",
+   "hand": "back",
+   "at": [
+    22,
+    13
+   ],
+   "angle": 0.3,
+   "time": 0.16
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  },
+  {
+   "do": "reach",
+   "who": "searcher",
+   "hand": "front",
+   "at": [
+    22,
+    20
+   ],
+   "angle": 0.3,
+   "time": 0.16
+  },
+  {
+   "do": "wait",
+   "seconds": 0.17
+  },
+  {
+   "do": "reach",
+   "who": "searcher",
+   "hand": "front",
+   "at": [
+    22,
+    15
+   ],
+   "angle": 0.3,
+   "time": 0.16
+  },
+  {
+   "do": "sound",
+   "id": "brush_plastic",
+   "volume": -16
+  },
+  {
+   "do": "wait",
+   "seconds": 0.35
+  },
+  {
+   "do": "reach",
+   "who": "searcher",
+   "hand": "back",
+   "at": [
+    16,
+    18
+   ],
+   "angle": 0.3,
+   "time": 0.16
+  },
+  {
+   "do": "wait",
+   "seconds": 0.17
+  },
+  {
+   "do": "reach",
+   "who": "searcher",
+   "hand": "back",
+   "at": [
+    16,
+    13
+   ],
+   "angle": 0.3,
+   "time": 0.16
+  },
+  {
+   "do": "wait",
+   "seconds": 0.25
+  },
+  {
+   "do": "reach",
+   "who": "searcher",
+   "hand": "front",
+   "at": [
+    16,
+    18
+   ],
+   "angle": 0.3,
+   "time": 0.16
+  },
+  {
+   "do": "wait",
+   "seconds": 0.17
+  },
+  {
+   "do": "reach",
+   "who": "searcher",
+   "hand": "front",
+   "at": [
+    16,
+    13
+   ],
+   "angle": 0.3,
+   "time": 0.16
+  },
+  {
+   "do": "sound",
+   "id": "brush_plastic",
+   "volume": -16
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  },
+  {
+   "do": "reach",
+   "who": "searcher",
+   "hand": "back",
+   "at": [
+    21,
+    20
+   ],
+   "angle": 0.3,
+   "time": 0.16
+  },
+  {
+   "do": "wait",
+   "seconds": 0.17
+  },
+  {
+   "do": "reach",
+   "who": "searcher",
+   "hand": "back",
+   "at": [
+    21,
+    15
+   ],
+   "angle": 0.3,
+   "time": 0.16
+  },
+  {
+   "do": "wait",
+   "seconds": 0.35
+  },
+  {
+   "do": "reach",
+   "who": "searcher",
+   "hand": "front",
+   "at": [
+    17,
+    19
+   ],
+   "angle": 0.3,
+   "time": 0.16
+  },
+  {
+   "do": "wait",
+   "seconds": 0.17
+  },
+  {
+   "do": "reach",
+   "who": "searcher",
+   "hand": "front",
+   "at": [
+    17,
+    14
+   ],
+   "angle": 0.3,
+   "time": 0.16
+  },
+  {
+   "do": "sound",
+   "id": "brush_plastic",
+   "volume": -16
+  },
+  {
+   "do": "wait",
+   "seconds": 0.25
+  },
+  {
+   "do": "reach",
+   "who": "searcher",
+   "hand": "back",
+   "at": [
+    22,
+    18
+   ],
+   "angle": 0.3,
+   "time": 0.16
+  },
+  {
+   "do": "wait",
+   "seconds": 0.17
+  },
+  {
+   "do": "reach",
+   "who": "searcher",
+   "hand": "back",
+   "at": [
+    22,
+    13
+   ],
+   "angle": 0.3,
+   "time": 0.16
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  },
+  {
+   "do": "reach",
+   "who": "searcher",
+   "hand": "front",
+   "at": [
+    22,
+    20
+   ],
+   "angle": 0.3,
+   "time": 0.16
+  },
+  {
+   "do": "wait",
+   "seconds": 0.17
+  },
+  {
+   "do": "reach",
+   "who": "searcher",
+   "hand": "front",
+   "at": [
+    22,
+    15
+   ],
+   "angle": 0.3,
+   "time": 0.16
+  },
+  {
+   "do": "sound",
+   "id": "brush_plastic",
+   "volume": -16
+  },
+  {
+   "do": "wait",
+   "seconds": 0.35
+  },
+  {
+   "do": "reach",
+   "who": "searcher",
+   "hand": "back",
+   "at": [
+    16,
+    18
+   ],
+   "angle": 0.3,
+   "time": 0.16
+  },
+  {
+   "do": "wait",
+   "seconds": 0.17
+  },
+  {
+   "do": "reach",
+   "who": "searcher",
+   "hand": "back",
+   "at": [
+    16,
+    13
+   ],
+   "angle": 0.3,
+   "time": 0.16
+  },
+  {
+   "do": "wait",
+   "seconds": 0.25
+  },
+  {
+   "do": "reach",
+   "who": "searcher",
+   "hand": "front",
+   "at": [
+    16,
+    18
+   ],
+   "angle": 0.3,
+   "time": 0.16
+  },
+  {
+   "do": "wait",
+   "seconds": 0.17
+  },
+  {
+   "do": "reach",
+   "who": "searcher",
+   "hand": "front",
+   "at": [
+    16,
+    13
+   ],
+   "angle": 0.3,
+   "time": 0.16
+  },
+  {
+   "do": "sound",
+   "id": "brush_plastic",
+   "volume": -16
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  },
+  {
+   "do": "reach",
+   "who": "searcher",
+   "hand": "back",
+   "at": [
+    21,
+    20
+   ],
+   "angle": 0.3,
+   "time": 0.16
+  },
+  {
+   "do": "wait",
+   "seconds": 0.17
+  },
+  {
+   "do": "reach",
+   "who": "searcher",
+   "hand": "back",
+   "at": [
+    21,
+    15
+   ],
+   "angle": 0.3,
+   "time": 0.16
+  },
+  {
+   "do": "wait",
+   "seconds": 0.35
+  },
+  {
+   "do": "reach",
+   "who": "searcher",
+   "hand": "front",
+   "at": [
+    20,
+    13
+   ],
+   "angle": 0.3,
+   "time": 0.25
+  },
+  {
+   "do": "reach",
+   "who": "searcher",
+   "hand": "back",
+   "at": [
+    16,
+    14
+   ],
+   "angle": 0.3,
+   "time": 0.25
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  }
+ ]
+}

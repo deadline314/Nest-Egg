@@ -7,9 +7,10 @@ extends Node2D
 ##   props {名字: {"texture", "scale", "grip": 握在貼圖的哪一點, "at": [欄, 離地高度]（一開始就擺著）}}；
 ##         沒有貼圖的寫 "box": [寬, 高] 與 "color"（門縫的光、影子），或 "glow": [寬, 高]（往外淡掉的一灘光，at 是中心），"lit": true 是自己會亮的
 ##         cast 寫 "here": true 的是地圖上本來就站在那裡的人，借來演，位置不動
-##   until 有這個旗標以後就不再出現；not_while [從哪個旗標, 到哪個旗標]：這兩個之間先不出現（別人正在用這個地方）
+##   since 有這個旗標以後才出現；until 有這個旗標以後就不再出現；not_while [從哪個旗標, 到哪個旗標]：這兩個之間先不出現（別人正在用這個地方）
 ##         scale 可以寫 [寬, 高] 兩個倍率
 ##   sparks {名字: {"at": [欄, 離地高度], "every": 隔幾秒噴一次}}：漏電的地方，開演前就一直噴，用 sparks 步驟開關
+##   hum {"id", "at": [欄, 離地高度], "reach": 幾格外就聽不到, "volume"}：一直在響的東西（怠速的引擎）
 ##   dogs  {名字: {"col": 柱子在哪一欄, "full": 繞滿幾圈, "turns": 開演時已經繞了幾圈, "window"}}：拴在柱子上的看門狗（TetheredDog）
 ##   before 開演前就做好的步驟（手上已經提著東西）；steps 依序做，每一步一個 "do"：
 ##     walk {who, col, speed}　face {who, dir}　pose {who, pose}　gesture {who, gesture, loop}
@@ -35,6 +36,8 @@ const NEEDS := {"walk": ["who", "col"], "face": ["who", "dir"], "pose": ["who", 
 	"hang": ["prop", "who", "bone"], "leave": ["who"], "seen": [], "tilt": ["prop", "who", "hand"], "drop": ["prop", "angle"], "wear": ["who", "parts"], "swing": ["prop", "to"], "sparks": ["sparks", "on"], "flash": [], "song": ["id", "at"]}
 const FEET: Array[StringName] = [&"foot_front", &"foot_back"]
 const LEAVE := 30.0
+## 還沒開演、離起演範圍超過這麼多格就先不畫（一個畫面寬 40 格，走進畫面以前就出現）。
+const DRAW_REACH := 48.0
 ## 漏電的聲音聽得到多遠（格）。
 const ZAP_REACH := 22.0
 const ZAP_VOLUME := -20.0
@@ -185,6 +188,8 @@ func _ready() -> void:
 		_entities.add_child(sparks)
 		sparks.global_position = _spot(_spec["sparks"][id]["at"])
 		_sparks[id] = {"node": sparks, "on": true, "wait": 0.0}
+	if _spec.has("hum"):
+		_loop(_spec["hum"], float(_spec["hum"].get("reach", SONG_REACH)))
 	_set_up()
 	if GameState.has_flag(StringName(str(_spec["flag"]))):
 		_finish()
@@ -199,10 +204,18 @@ func _borrow(id: String, resource_path: String) -> void:
 	push_error("[StreetAct] %s：這張地圖上沒有 %s" % [path, resource_path])
 
 
-## 別人正在用這個地方（not_while）：人和東西先收起來。
+## 還沒到時候（since），或別人正在用這個地方（not_while）：人和東西先收起來。
 func _busy() -> bool:
+	var since := StringName(str(_spec.get("since", "")))
+	if since != &"" and not GameState.has_flag(since):
+		return true
 	var span: Array = _spec.get("not_while", [])
 	return span.size() == 2 and GameState.has_flag(StringName(str(span[0]))) and not GameState.has_flag(StringName(str(span[1])))
+
+
+func _near() -> bool:
+	var column := _player.global_position.x / _layout.tile_size
+	return column > float(_spec["zone"][0]) - DRAW_REACH and column < float(_spec["zone"][1]) + DRAW_REACH
 
 
 func _show_all(on: bool) -> void:
@@ -270,7 +283,7 @@ func _physics_process(_delta: float) -> void:
 	if done or not is_instance_valid(_player):
 		return
 	if not playing:
-		_show_all(not _busy())
+		_show_all(_near() and not _busy())
 		if not _shown:
 			return
 	var column := _player.global_position.x / _layout.tile_size
@@ -459,30 +472,31 @@ func _do(step: Dictionary, instant: bool) -> void:
 				_level.strike_lightning(LightningBolt.Kind.FAR, 0.0)
 		"song":
 			if not instant:
-				_play_song(step)
+				if _loop(step, SONG_REACH):   # 這張地圖的配樂先停，不然兩段旋律疊在一起
+					Music.stop(2.0)
 		"wait":
 			if not instant:
 				await _pause(float(step["seconds"]))
 
 
-## 一個東西開始放歌，循環到離開這張地圖；這張地圖的配樂先停，不然兩段旋律疊在一起。
-func _play_song(step: Dictionary) -> void:
+## 一個東西一直在響（歌、引擎），循環到離開這張地圖；reach 格外聽不到。沒有聲音可放就回 false。
+func _loop(step: Dictionary, reach: float) -> bool:
 	var takes := Sfx.bank().variants(StringName(str(step["id"])))
 	if takes.is_empty() or not AudioRelease.allows_playback():
 		if takes.is_empty():
-			push_error("[StreetAct] %s：音效庫沒有「%s」，不會放歌" % [path, step["id"]])
-		return
-	Music.stop(2.0)
+			push_error("[StreetAct] %s：音效庫沒有「%s」，沒有聲音" % [path, step["id"]])
+		return false
 	var song := AudioStreamPlayer2D.new()
 	song.stream = takes[0].duplicate()   # 音效庫共用的那一份不循環
 	song.stream.set(&"loop", true)
 	song.bus = Ambience.BUS
-	song.max_distance = _layout.tile_size * SONG_REACH
+	song.max_distance = _layout.tile_size * reach
 	song.volume_db = Sfx.bank().volume_db(StringName(str(step["id"]))) + float(step.get("volume", 0.0))
 	add_child(song)
 	song.global_position = _spot(step["at"])
 	song.play()
 	Sfx.sound_played.emit(StringName(str(step["id"])))
+	return true
 
 
 func _pause(seconds: float) -> void:

@@ -1,0 +1,110 @@
+{
+ "_說明": "被攔在捲門後的菜車（NE-681）：車頭朝捲門，車燈亮著；路打通以後就開進街上了。",
+ "flag": "ch1_act_truck_stopped",
+ "until": "ch1_street_route_open",
+ "zone": [
+  70,
+  92
+ ],
+ "row": 31,
+ "cast": {},
+ "props": {
+  "truck": {
+   "texture": "res://art/props/veg_truck/truck.png",
+   "scale": 0.19166666666666668,
+   "grip": [
+    0,
+    325
+   ],
+   "at": [
+    82.9,
+    0
+   ],
+   "layer": 0,
+   "color": "#d8dee6"
+  },
+  "inner": {
+   "texture": "res://art/props/veg_truck/cabbage.png",
+   "scale": [
+    -0.108,
+    0.108
+   ],
+   "grip": [
+    70,
+    125
+   ],
+   "at": [
+    88.577,
+    20
+   ],
+   "layer": 2,
+   "color": "#c0c4c4"
+  },
+  "side": {
+   "texture": "res://art/props/veg_truck/truck_side.png",
+   "scale": 0.19166666666666668,
+   "grip": [
+    0,
+    325
+   ],
+   "at": [
+    82.9,
+    0
+   ],
+   "layer": 5,
+   "color": "#d8dee6"
+  },
+  "lamp": {
+   "glow": [
+    8,
+    9
+   ],
+   "at": [
+    83.25,
+    21.5
+   ],
+   "color": "#ffe2b0b0",
+   "lit": true,
+   "layer": 1
+  },
+  "beam": {
+   "glow": [
+    58,
+    24
+   ],
+   "at": [
+    82.0,
+    20
+   ],
+   "color": "#ffd9a02c",
+   "lit": true,
+   "layer": 1
+  },
+  "more": {
+   "texture": "res://art/props/veg_truck/cabbage.png",
+   "scale": [
+    -0.108,
+    0.108
+   ],
+   "grip": [
+    70,
+    125
+   ],
+   "at": [
+    86.6,
+    20
+   ],
+   "layer": 2,
+   "color": "#c0c4c4"
+  }
+ },
+ "hum": {
+  "id": "cart_engine",
+  "at": [
+   85,
+   12
+  ],
+  "reach": 34
+ },
+ "steps": []
+}
