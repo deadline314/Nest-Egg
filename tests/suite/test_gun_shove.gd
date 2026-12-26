@@ -8,6 +8,8 @@ func run() -> void:
 	await _test_parried()
 	await _test_too_hot_to_shove()
 	await _test_hurts_no_more()
+	await _test_no_light_on_chest()
+	await _test_gun_stays_in_hand()
 
 
 ## 還留在身上、會傷人的推擊範圍。
@@ -197,4 +199,74 @@ func _test_hurts_no_more() -> void:
 			await physics_frames(2)
 		print("SHOVE_HURT %s before=%d after=%d" % [id, hurt[0], hurt[1]])
 		check(hurt[1] <= hurt[0] + 1, "%s hurts her no more than he used to (%d, was %d)" % [id, hurt[1], hurt[0]])
+	await end_level(level)
+
+
+## 身上（頭以下）現在畫著幾塊預警的光。
+func _chest_lights(enemy: Enemy) -> int:
+	var fx := enemy._telegraph_fx
+	if fx == null:
+		return 0
+	var chest := Rect2(enemy.global_position + Vector2(-16.0, -enemy.data.body_size.y * 0.8), Vector2(32.0, enemy.data.body_size.y * 0.7))
+	var found := 0
+	for quad in fx._shown:
+		var middle := (fx._corners[quad * 4] + fx._corners[quad * 4 + 2]) * 0.5
+		found += int(chest.has_point(middle) and fx._tints[quad].a > 0.02)
+	return found
+
+
+## 槍一收、被打斷、死掉，槍上的光立刻熄：不留在胸口像著火。
+func _test_no_light_on_chest() -> void:
+	await open_level(20.0)
+	for id: String in ["grunt", "heavy_gunner", "collector_heavy"]:
+		var enemy := spawn("res://data/enemies/%s.tres" % id, 38.0)
+		enemy.health.setup(500, 0.0)
+		enemy.facing = -1
+		place_player(24.0)
+		for i in 400:
+			await physics_frames(1)
+			if enemy.get("_heat") == null and enemy.is_telegraphing() or enemy.get("_heat") != null and enemy.get("_heat") > 0.6:
+				break
+		var lit := 0
+		for i in 60:
+			_crowd(enemy, 26.0)
+			await physics_frames(1)
+			lit += int(i > 1 and enemy.reaction is GunShove and _chest_lights(enemy) > 0)
+		check(enemy.reaction is GunShove and lit == 0, "%s has no light on his chest while the gun is drawn in (%d frames)" % [id, lit])
+		enemy.reaction.stop()
+		enemy.reaction = null
+		for how: String in ["stunned", "killed"]:
+			enemy._start_telegraph(1.0)
+			enemy.telegraph_fx().charge(enemy._muzzle(), 1.0)
+			enemy.telegraph_fx().show_now()
+			check(enemy.telegraph_fx().is_showing(), "%s's warning is lit" % id)
+			if how == "stunned":
+				enemy.stun(0.5)
+			else:
+				enemy._on_died(null)
+			check(not enemy.telegraph_fx().is_showing() and not enemy._telegraph_light.enabled, "%s's warning is out the moment he is %s" % [id, how])
+		enemy.queue_free()
+		await physics_frames(2)
+	await end_level(level)
+
+
+## 專屬動作淡入淡出時（彈鏈被打壞），槍跟著前手走。
+func _test_gun_stays_in_hand() -> void:
+	await open_level(20.0)
+	for id: String in ["heavy_gunner", "collector_heavy"]:
+		var enemy := spawn("res://data/enemies/%s.tres" % id, 38.0)
+		enemy.health.setup(500, 0.0)
+		enemy.facing = -1
+		place_player(24.0)
+		await physics_frames(90)
+		var belt: Dictionary = RigLibrary.load_json(PartWear.PATH)["enemies"][id]["belt"]["reaction"]
+		PartReaction.start(enemy, belt, null)
+		var loose := 0.0
+		for i in 200:
+			await physics_frames(1)
+			loose = maxf(loose, _palm(enemy, &"hand_front").distance_to(enemy.rig.weapon_root().global_position))
+		print("BELT %s %.2f px" % [id, loose])
+		check(loose < 1.5, "%s never lets go of the gun while he fixes the belt (%.2f px)" % [id, loose])
+		enemy.queue_free()
+		await physics_frames(2)
 	await end_level(level)

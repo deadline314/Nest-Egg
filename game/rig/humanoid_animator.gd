@@ -2569,7 +2569,9 @@ func _solve_arms(input: RigInput, aim_angle: float) -> void:
 		var w := smoothstep(0.0, 1.0, _action_w)
 		for bone_name: StringName in action_arms.keys():
 			_rig.bone(bone_name).rotation = lerp_angle(_rig.bone(bone_name).rotation, float(action_arms[bone_name]), w)
-		weapon_root.position = weapon_root.position.lerp(action_hand, w)
+		# 手臂混的是角度，走的是弧線：槍跟著混好的手，不另外走直線，才不會中途離手。
+		_forward_kinematics()
+		weapon_root.position = _global_pos[&"hand_front"] + _rig.hand_grip_offset(&"hand_front").rotated(_global_angle[&"hand_front"])
 		weapon_root.rotation = lerp_angle(weapon_root.rotation, action_weapon_angle, w)
 
 

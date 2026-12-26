@@ -78,6 +78,7 @@ func _on_stunned() -> void:
 func _put_up_gun() -> void:
 	_cooldown = _scaled_cooldown(data.attack_cooldown)
 	_spin = 0.0
+	_heat = 0.0
 	if not fsm.is_in(&"patrol"):
 		fsm.transition(&"patrol")
 
@@ -226,7 +227,7 @@ func _show_telegraph() -> void:
 		# 槍管越轉越快：槍口的光越聚越亮，瞄準雷射跟著鎖上。
 		_aim_beam(muzzle, _aim, 0.0 if _spin < SPIN_LOCK else lerpf(0.5, 1.0, inverse_lerp(SPIN_LOCK, 1.0, _spin)), _ring_color())
 		telegraph_fx().charge(muzzle, _spin, _ring_color(), 9.0)
-	if _heat > 0.02:
+	if _heat > 0.02 and reaction == null and not _rig_input.gun_tucked and not held_weapon.is_empty():
 		# 過熱：槍口由暗紅燒到橘白。
 		var hot := Color(1.0, 0.18, 0.04).lerp(Color(1.0, 0.62, 0.25), _heat)
 		telegraph_fx().charge(muzzle - _aim * 3.0, _heat * 0.7, hot, 7.0 + 3.0 * _heat)

@@ -91,7 +91,6 @@ func _tick(delta: float) -> void:
 	match _phase:
 		&"windup":
 			_stand(delta)
-			enemy.telegraph_fx().glint(enemy.rig.weapon_root().to_global(Vector2(9.0, -1.0)), pose_progress() / COCKED)
 			if _time >= _pose_seconds:
 				_push()
 		&"push":

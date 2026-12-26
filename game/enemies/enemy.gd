@@ -1212,7 +1212,7 @@ func _show_condition() -> void:
 		var reach := data.body_size * 0.35
 		telegraph_fx().arc(_center() - reach, _center() + reach, beat, Palette.CYAN, 7.0)
 		telegraph_fx().charge(_center(), 0.6 * beat, Palette.CYAN, 10.0)
-	if _alert_flash > 0.0 and not is_telegraphing():
+	if _alert_flash > 0.0 and not is_telegraphing() and not _glint_hidden():
 		# 被引來了：眼睛先亮一下，之後看姿勢就知道。
 		telegraph_fx().glint(_eye_point(), sin(PI * _alert_flash / ALERT_FLASH_TIME), _eye_color(), EYE_GLOW)
 
@@ -1339,7 +1339,7 @@ func execute_finisher() -> void:
 ## 停手這麼久（不管原本還要多久）：正在瞄準的那一下取消。
 func hush_for(seconds: float) -> void:
 	if not is_stunned():
-		_telegraph_left = 0.0
+		_drop_telegraph()
 		_on_stunned()
 	_stun_left = seconds
 	_hushed = true
@@ -1372,7 +1372,7 @@ func _giving_way() -> float:
 func stun(seconds: float) -> void:
 	_stun_left = maxf(_stun_left, seconds)
 	_hushed = false
-	_telegraph_left = 0.0
+	_drop_telegraph()
 	if reaction != null:
 		reaction.stunned()
 	_on_stunned()
@@ -1478,7 +1478,7 @@ func lower_gun() -> float:
 
 func _hand_over(how: Callable) -> float:
 	var dazed := maxf(_stun_left, _flinch_left)
-	_telegraph_left = 0.0
+	_drop_telegraph()
 	how.call()
 	_stun_left = 0.0
 	_flinch_left = 0.0
@@ -1824,6 +1824,7 @@ func _on_died(info: DamageInfo) -> void:
 		rig.turn = null
 		rig.reset_physics_interpolation()
 	AttackTokens.enemy_release(self)
+	_drop_telegraph()
 	if reaction != null:
 		reaction.stop()
 		reaction = null
@@ -2139,6 +2140,15 @@ func _start_telegraph(seconds: float) -> void:
 	CharacterSounds.play(data.id, &"telegraph", 0.0, {"attack_category": data.attack_category})
 
 
+## 這一招不出了（被打斷、收槍、槍被打掉、死亡）：預警的光立刻熄。
+func _drop_telegraph() -> void:
+	_telegraph_left = 0.0
+	if _telegraph_light != null:
+		_telegraph_light.enabled = false
+	if _telegraph_fx != null:
+		_telegraph_fx.put_out()
+
+
 func _ensure_telegraph_light() -> void:
 	if _telegraph_light != null:
 		return
@@ -2248,8 +2258,13 @@ func _edge_glow(from: Vector2, lock: float, color: Color) -> void:
 func _telegraph_glint() -> void:
 	var t := telegraph_progress()
 	var amount := maxf(1.0 - smoothstep(0.0, 0.3, t), smoothstep(0.72, 1.0, t) * 0.9)
-	if amount > 0.02:
+	if amount > 0.02 and not _glint_hidden():
 		telegraph_fx().glint(_eye_point(), amount, _eye_color(), EYE_GLOW)
+
+
+## 沒戴面罩的人是槍在反光：槍收在胸前時不亮，不然像胸口著火。
+func _glint_hidden() -> bool:
+	return _rig_input.gun_tucked and _rig_input.ready_profile == BARE_FACED
 
 
 ## 會反光的地方：面罩或鏡頭；沒戴面罩的人是手上的東西（臉不會反光）。零件式的外觀在資料裡寫 eye，都沒有時在身體上緣。

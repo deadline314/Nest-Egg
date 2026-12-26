@@ -280,6 +280,13 @@ func hide_glints(ticks: int) -> void:
 	queue_redraw()
 
 
+## 出招取消：這一格的預警全部熄掉，頓幀才不會把它停在身上。
+func put_out() -> void:
+	_count = 0
+	_shown = 0
+	queue_redraw()
+
+
 func is_showing() -> bool:
 	return _shown > 0
 
