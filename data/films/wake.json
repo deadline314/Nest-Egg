@@ -8,7 +8,7 @@
   {"id": "wake_hand", "seconds": 11.0, "art": ["wake/hand"]},
   {"id": "wake_truck", "seconds": 9.0, "art": ["wake/street", "wake/truck", "wake/man", "wake/cloth"]},
   {"id": "wake_ceiling", "seconds": 6.0, "art": ["wake/ceiling"]},
-  {"id": "wake_nurse", "seconds": 7.0, "art": ["wake/ward", "wake/nurse_talk", "wake/page", "wake/stamp", "wake/nurse_far", "wake/nurse_fist", "wake/nurse_arm"]},
+  {"id": "wake_nurse", "seconds": 7.0, "art": ["wake/ward", "wake/nurse_talk", "wake/nurse_shut", "wake/page", "wake/stamp", "wake/nurse_far", "wake/nurse_fist", "wake/nurse_arm"]},
   {"id": "wake_tray", "seconds": 3.0, "art": ["wake/tray"]}
  ],
  "captions": [

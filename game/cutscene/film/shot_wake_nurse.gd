@@ -16,6 +16,7 @@ const LINE := Vector2(0.99, -0.13)              ## 紙上一行字的方向
 var _world: Node2D
 var _ward: Sprite2D
 var _mouth: Sprite2D
+var _lids: Sprite2D                             ## 閉上的眼睛，眨眼時直接換上
 var _page: Sprite2D
 var _stamp: Sprite2D
 var _far: Sprite2D
@@ -29,8 +30,9 @@ func _build() -> void:
 	_world = Node2D.new()
 	add_child(_world)
 	_ward = plate(_world, "wake/ward")
-	tune(_ward, {"nudge_count": 6, "nudge_at": [Vector4(1440, 640, 260, 220), Vector4(150, 330, 110, 520), Vector4(640, 520, 170, 420), Vector4(1588, 384, 30, 13), Vector4(1586, 492, 70, 40), Vector4(330, 610, 150, 60)]})
+	tune(_ward, {"nudge_count": 5, "nudge_at": [Vector4(1440, 640, 260, 220), Vector4(150, 330, 110, 520), Vector4(640, 520, 170, 420), Vector4(1586, 492, 70, 40), Vector4(330, 610, 150, 60)]})
 	_mouth = plate(_world, "wake/nurse_talk", Vector2(1564, 440))
+	_lids = plate(_world, "wake/nurse_shut", Vector2(1536, 346))
 	_page = plate(_world, "wake/page", Vector2(1428, 950))
 	sketch(_page, _paint_ink)
 	_stamp = plate(_world, "wake/stamp", Vector2(384, 912), Vector2(445, 930))
@@ -51,12 +53,12 @@ func _show(t: float) -> void:
 	_world.position = Vector2(-70.0 - 40.0 * down + 60.0 * turn + 3.0 * sin(t * 0.7) - 6.0 * away, lerpf(-16.0, -126.0, down) + 2.0 * sin(t * 0.9))
 	var tube := 1.0 - 0.012 * absf(sin(t * 40.0))
 	var look := {"soft": 9.0 * turn + 7.0 * away, "tint": Vector3(0.80, 0.82, 0.80) * tube}
-	for sprite: Sprite2D in [_ward, _mouth, _page, _stamp, _far, _fist, _arm]:
+	for sprite: Sprite2D in [_ward, _mouth, _lids, _page, _stamp, _far, _fist, _arm]:
 		tune(sprite, look)
 	var says := mouth(t)
-	var shut := maxf(blink(t, 1.6), maxf(blink(t, 3.4), blink(t, 5.9)))
+	_lids.visible = maxf(blink(t, 1.6), maxf(blink(t, 3.4), blink(t, 5.9))) > 0.9
 	var chin := Vector2(-0.6, 3.0) * says
-	tune(_ward, {"nudge_by": [Vector2(0.0, -2.4 * sin(t * 1.7)), Vector2(6.0 * sin(t * 0.8), 0.0), Vector2(5.0 * sin(t * 0.8 + 1.0), 0.0), Vector2(0.0, 5.0) * shut, chin, Vector2(0.0, -2.6 * sin(t * 1.2))]})
+	tune(_ward, {"nudge_by": [Vector2(0.0, -2.4 * sin(t * 1.7)), Vector2(6.0 * sin(t * 0.8), 0.0), Vector2(5.0 * sin(t * 0.8 + 1.0), 0.0), chin, Vector2(0.0, -2.6 * sin(t * 1.2))]})
 	_mouth.modulate.a = smoothstep(0.25, 0.6, says)
 	_mouth.position = chin * 0.7
 
