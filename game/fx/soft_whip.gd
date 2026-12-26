@@ -46,6 +46,8 @@ const GHOST_ALPHA := 0.3
 const BODY_DARKEN := 0.45  # 鞭身比武器色暗多少，只讓中間那條細線亮
 
 ## 節點不會低於這條線（世界座標 y）：鞭子拖在地上，不鑽進地板。
+## 直線距離最多是鞭長的幾成；捲住東西往回拉時繃得更直（MeleeHeld）。
+var max_taut := MAX_TAUT
 var floor_y := INF
 
 var _pos := PackedVector2Array()
@@ -160,8 +162,8 @@ func step(delta: float, root: Vector2, handle_dir: Vector2, length_target: float
 				_pos[index] = _pos[index].lerp(goal, clampf(pull * PULL_FALLOFF[k], 0.0, 0.9))
 		# 被拉緊了：線再放出來一點（放到上限還是太緊，就把鞭梢往回收），鞭身保有弧度。
 		var chord := _pos[0].distance_to(_pos[NODES - 1])
-		if chord > _length * MAX_TAUT:
-			_length = minf(chord / MAX_TAUT, maxf(_length, length_target * MAX_PAYOUT))
+		if chord > _length * max_taut:
+			_length = minf(chord / max_taut, maxf(_length, length_target * MAX_PAYOUT))
 			segment = _length / float(NODES - 1)
 		# 累積量只在當前子步有效，重用既有繪圖緩衝，不增加持續狀態。
 		if bend:
@@ -169,8 +171,8 @@ func step(delta: float, root: Vector2, handle_dir: Vector2, length_target: float
 		for iteration in iterations:
 			# 端點距離上限和材料／段長一起求解，避免最後孤立壓短末節。
 			var cap_chord := _pos[0].distance_to(_pos[NODES - 1])
-			if cap_chord > _length * MAX_TAUT:
-				_pos[NODES - 1] = _pos[0] + (_pos[NODES - 1] - _pos[0]) * (_length * MAX_TAUT / cap_chord)
+			if cap_chord > _length * max_taut:
+				_pos[NODES - 1] = _pos[0] + (_pos[NODES - 1] - _pos[0]) * (_length * max_taut / cap_chord)
 			# 拉力保持起甩的傳波，放手後由材料彎曲約束卸掉摺角。
 			if bend:
 				_solve_bend(damping, softness)

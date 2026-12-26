@@ -200,7 +200,7 @@ func coming_attack() -> Dictionary:
 	var wait := maxf(0.0, float(attack["cancel_after" if landed else "recovery"]) - time) if phase == Phase.RECOVERY else INF
 	if commands.remaining() <= wait or index >= chain.size() - 1 or time < MeleeMove.follow(attack) or _is_airborne():
 		return {}
-	return set_in_use.live_attack(str(chain[index + 1]))
+	return set_in_use.live_attack(str(chain[0 if _nothing_to_yank() else index + 1]))
 
 
 ## 離 def 出手還有幾秒；waiting＝這一招的收招還沒走完，def 是下一招。只給畫面用。
@@ -374,7 +374,7 @@ func try_attack(continue_combo := true) -> bool:
 func start_attack(continue_combo: bool, entry := "") -> bool:
 	var weapon := host.loadout.active_weapon()
 	var next_set := MeleeData.set_of(weapon)
-	if next_set != set_in_use or not entry.is_empty():
+	if next_set != set_in_use or not entry.is_empty() or _nothing_to_yank():
 		continue_combo = false
 	var combo := chain if continue_combo and not chain.is_empty() else next_set.combo(weapon != null and Progression.has_upgrade(weapon, next_set.extension_upgrade()))
 	if not entry.is_empty():
@@ -434,6 +434,11 @@ func start_attack(continue_combo: bool, entry := "") -> bool:
 	if not windup_sound.is_empty():   # 拖著、舉起來也有聲音；揮空與命中另外各有自己的
 		Sfx.play_named(windup_sound, -6.0)
 	return true
+
+
+## 接下來是「拉」，但鞭子沒捲住東西（甩空、對方倒了）：連段從第一下重來。
+func _nothing_to_yank() -> bool:
+	return index >= 0 and index < chain.size() - 1 and bool(set_in_use.live_attack(str(chain[index + 1])).get("yank", false)) and not host.whip_catch.is_wrapped()
 
 
 ## 近戰武器的電量（沿用彈匣）：沒有電量限制的武器直接通過；電量不足時喀一聲、不揮擊。
@@ -550,7 +555,13 @@ func _strike() -> void:
 		host._visual.notify_melee_swing(def.get("trail", {}), host.facing, direction(def))
 	_ground_struck = false
 	_wall_struck = false
-	MeleeFx.swing(_chest(), direction(def), float(def["range"]), color_of(def), str((def["trail"] as Dictionary).get("style", "arc")) == "lash")
+	if def.get("yank", false) and host.whip_catch.take_thing():
+		landed = true
+		return
+	if def.get("coil", false) and not foe_ahead(float(def["range"])):
+		landed = host.whip_catch.wrap_thing(_chest(), direction(def), float(def["range"]))
+	if not def.get("coil", false) and not def.get("yank", false):  # 捲住和拉不是抽，鞭梢不爆響
+		MeleeFx.swing(_chest(), direction(def), float(def["range"]), color_of(def), str((def["trail"] as Dictionary).get("style", "arc")) == "lash")
 	_advance_hit_windows(-1.0)
 	_swing_sound_pending = true
 	if not _uses_visible_contact():
@@ -773,14 +784,15 @@ func hit_pass() -> void:
 	var first_grip := {}  # 這一刀先砍進什麼材質
 	# 武器打到的點：揮擊方向上、攻擊距離約四分之三處；每個目標的回饋放在自己受擊範圍內最靠近這一點的位置（NE-268）。
 	var strike := _chest() + direction(def) * float(def["range"]) * 0.75
-	for candidate in targets(def):
-		var target_hurtbox: Hurtbox = _visible_contact_box(candidate, def) if visible_contact else (candidate if _contact_in_bounds(candidate, def) else null)
+	var yanks := bool(def.get("yank", false))  # 拉的那一下只算捲住的那個人
+	for candidate in (host.whip_catch.wrapped_box() if yanks else targets(def)):
+		var target_hurtbox: Hurtbox = candidate if yanks else _visible_contact_box(candidate, def) if visible_contact else (candidate if _contact_in_bounds(candidate, def) else null)
 		if target_hurtbox == null:
 			continue
 		var id := target_hurtbox.health.get_instance_id() if target_hurtbox.health != null else target_hurtbox.get_instance_id()
 		if hit_ids.has(id):
 			continue
-		var contact := last_contact if visible_contact else target_hurtbox.closest_point(strike)
+		var contact := host.whip_catch.snag_point() if yanks else last_contact if visible_contact else target_hurtbox.closest_point(strike)
 		last_contact = contact
 		var info := DamageInfo.create(_damage_now(def), Combat.Team.PLAYER, &"melee", Vector2(swing_facing * float(knock[0]), float(knock[1])))
 		info.stagger = int(def["stagger"])
@@ -790,6 +802,8 @@ func hit_pass() -> void:
 		info.freeze_attacker = not feedback_done and hit_ids.is_empty()
 		info.origin = host.global_position
 		info.contact_point = contact
+		if yanks:
+			host.whip_catch.mark(info)
 		var result := target_hurtbox.receive(info)
 		if result != Hurtbox.Result.IGNORED:
 			hit_ids[id] = true
@@ -814,6 +828,10 @@ func hit_pass() -> void:
 			if not landed_now or first_grip.is_empty():
 				first_grip = grip
 			var struck := target_hurtbox.root().get_parent() as Enemy
+			if struck != null and def.get("coil", false):
+				host.whip_catch.wrap(struck, direction(def))
+			elif yanks:
+				host.whip_catch.pull_in()
 			var entered := contact
 			var shown := struck.spark_point(contact, Vector2(host.facing, 0.0), info.weak_hit) if struck != null else contact
 			if visible_contact and stabs:

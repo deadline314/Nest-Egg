@@ -17,6 +17,7 @@ extends RefCounted
 ##             weapon 武器比胸口多轉多少}]，3～10 個關鍵點，從 0 開始、停在 0 或 ±2π。path 照「沒有轉身」來寫，畫的時候才一起轉過去。
 ##             只有招式組的 flow 是 true 時有效。
 ##   whip_arc  鞭類（選用）：over 從頭頂甩（預設）、under 反手從下方甩。
+##   coil／yank  鞭類（選用）：這一下捲住打中的部位、下一下把捲住的東西拉過來（WhipCatch）。
 ##   grip      hands 1＝單手、2＝雙手；選用 shaft_side -1＝桿尾、1＝前手前方，避免不相連握區換邊；
 ##             選用 free [從, 到]＝這段進度後手放開桿子、單手帶著武器走（兩頭各留一小段放開與抓回）。
 ##   feedback  命中回饋：reaction 敵人的反應輕重（light／heavy，要和 stagger 一致）、low 低頻的悶擊聲、high 高頻的切割或撞擊聲。

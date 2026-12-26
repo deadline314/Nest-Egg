@@ -65,6 +65,8 @@ func run() -> void:
 	await _test_weapon_guard_transition()
 	await _test_guard_with_weapon()
 	await _test_maul_guard()
+	await _test_whip_guard()
+	await _test_whip_catch()
 	await _test_tail_contacts()
 	await _test_whiff_and_reduced_feedback()
 	await _test_multi_target_hitstop()
@@ -282,14 +284,14 @@ func _test_reflective_held_materials() -> void:
 	await end_level(level)
 
 
-## 輕型的接續較多、重型較少（NE-236）：連段段數含付費尾招；起手最快的武器段數最多，單擊最重的段數比它少。
+## 輕型的接續較多、重型較少（NE-236）：連段段數含付費尾招，鞭子的「捲住」和「拉」是同一下的前後半、只算一段；起手最快的武器段數最多，單擊最重的段數比它少。
 func _test_step_counts() -> void:
 	var steps: Dictionary = {}
 	var windup: Dictionary = {}
 	var impact: Dictionary = {}
 	for id in WEAPONS:
 		var set := MeleeData.set_of(_weapon(id))
-		steps[id] = set.combo(true).size()
+		steps[id] = set.combo(true).filter(func(move: Variant) -> bool: return not set.live_attack(str(move)).get("yank", false)).size()
 		windup[id] = float(set.attack(str(set.combo()[0]))["windup"])
 		var heaviest := 0.0
 		for attack_id: Variant in set.combo(true):
@@ -856,9 +858,23 @@ func _test_growth_contract() -> void:
 	Progression.restore(saved)
 
 
+## 連招裡有「拉」的武器（鞭子）要捲得到人才走得到最後一下；其他武器回傳 null。
+func _something_to_catch(set: MeleeSet) -> Enemy:
+	return _dummy(72.0) if set.combo().any(func(move: Variant) -> bool: return set.live_attack(str(move)).get("yank", false)) else null
+
+
+## 按一下，走到連招的第 step 下（收招中按的要等下一格才接）。
+func _tap_step(player: Player, step: int) -> bool:
+	if not player._try_melee():
+		return false
+	await _until(func() -> bool: return player._melee_index == step, 5)
+	return player._melee_index == step
+
+
+## 捲著人的時候等到能接「拉」就停（收招走完就鬆開了）。
 func _finish_swing(player: Player) -> void:
 	var ticks := 240
-	while player._melee_phase != Player.MeleePhase.NONE and ticks > 0:
+	while player._melee_phase != Player.MeleePhase.NONE and not (player.whip_catch.is_wrapped() and player.is_melee_cancellable()) and ticks > 0:
 		await physics_frames(1)
 		ticks -= 1
 	check(ticks > 0, "the actual melee action finishes within four seconds")
@@ -984,15 +1000,18 @@ func _test_optional_tails() -> void:
 		Progression.add_credits(1000)
 		check(Progression.buy_upgrade(weapon, Progression.find_upgrade(set.extension_upgrade())), "%s tail bought through public progression" % id)
 		var chain := set.combo(true)
+		var caught := _something_to_catch(set)
 		for index in chain.size():
 			var before_guard := player.guard
-			check(player._try_melee() and player._melee_index == index, "%s explicit tap selects step %d" % [id, index])
+			check(await _tap_step(player, index), "%s explicit tap selects step %d" % [id, index])
 			var attack: Dictionary = player._melee_attack
 			check(is_equal_approx(before_guard - player.guard, float(attack.guard_cost)), "%s step %d pays its real guard cost" % [id, index])
 			if index == chain.size() - 1:
 				check(float(attack.cancel_after) == float(attack.recovery) and float(attack.guard_cost) > 0.0, "%s optional tail must pay full recovery and energy" % id)
 				player._try_melee() # 不能借尾招循環 buffer 取消。
 			await _finish_swing(player)
+		if caught != null:
+			caught.queue_free()
 		check(player._melee_index == -1 and player._melee_buffer_left == 0.0, "%s terminal action clears continuation and cannot loop" % id)
 		await end_level(level)
 	# 有電量的錘：缺護盾的尾招拒絕不先消耗電量。
@@ -1169,6 +1188,11 @@ func _test_weapon_guard_transition() -> void:
 				await physics_frames(3)
 				var label := "%s face=%d %s" % [id, face, outcome]
 				var by_weapon := not player.melee.guard_move().is_empty()  # 用武器擋：連段等著，擋的時候可以出刀
+				if player.melee.guard_move().has("tap") and outcome != "parry":
+					target.queue_free()
+					stop.queue_free()
+					await end_level(level)
+					continue  # 按一下就過的格擋沒有「一直舉著」，另外在 _test_whip_guard
 				check(player._try_melee(), label + " begins a paid real swing")
 				var attack := player._melee_attack.duplicate(true)
 				var ticks := 180
@@ -1206,7 +1230,7 @@ func _test_weapon_guard_transition() -> void:
 				var side: int = -face if outcome == "rear" else face
 				var shot := ProjectilePool.spawn(spec, player.global_position + Vector2(side * 20.0, -22.0), Vector2(-side, 0.0), Combat.Team.ENEMY)
 				check(shot != null, label + " spawns through the real projectile pool")
-				ticks = 90
+				ticks = 240
 				var reflected := false
 				while shot != null and shot.active and ticks > 0:
 					await physics_frames(1)
@@ -1214,7 +1238,8 @@ func _test_weapon_guard_transition() -> void:
 					ticks -= 1
 				check(ticks > 0, label + " contact and any return flight naturally finish")
 				if outcome == "parry":
-					check(reflected and return_hits == [spec.damage * 2] and recipient.health.current == 999 - spec.damage * 2,
+					var returned := roundi(spec.damage * 2 * float(player.melee.guard_move().get("counter", 1.0)))
+					check(reflected and return_hits == [returned] and recipient.health.current == 999 - returned,
 						label + " window reflects a real projectile into exactly one doubled-damage enemy hit")
 					check(player.health.current == hp and damage_hits.is_empty() and is_equal_approx(player.guard, energy),
 						label + " parry preserves player health and energy")
@@ -1336,7 +1361,7 @@ func _arm_strain(visual: PlayerVisual, hands: int) -> Vector3:
 func _test_guard_with_weapon() -> void:
 	for id in WEAPONS:
 		var move := MeleeData.set_of(_weapon(id)).guard()
-		if move.is_empty():
+		if move.is_empty() or move.has("tap"):
 			continue
 		var held_pose := MeleeMove.path_at(move, MeleeGuard.RAISED)
 		for edge: float in [MeleeGuard.STRUCK, MeleeGuard.COUNTER]:
@@ -1497,6 +1522,167 @@ func _test_maul_guard() -> void:
 		await end_level(level)
 
 
+## 鞭子的格擋（NE-654）：按一下只有一次機會，按住沒有用；抓準就捲走丟回最近那個開槍的人。
+func _test_whip_guard() -> void:
+	var spec := load("res://data/projectiles/grunt_shot.tres") as ProjectileSpec
+	for face in [1, -1]:
+		await open_level(10.0)
+		var player := _arm("melee_whip")
+		_aim(player, Vector2(face, 0.0))
+		var side := "右" if face > 0 else "左"
+		var tap := float(player.melee.guard_move()["tap"])
+		var near := _dummy(110.0 * face)
+		var far := _dummy(150.0 * face)
+		await physics_frames(12)
+		var hp := player.health.current
+
+		PadInput.press(&"block")
+		await physics_frames(2)
+		check(player.is_blocking and player.is_parry_window(), "鞭子朝%s 按下就甩出去" % side)
+		var ticks := 60
+		while player.is_blocking and ticks > 0:
+			await physics_frames(1)
+			ticks -= 1
+		check(ticks > 0 and player._block_time <= player.parry_window_length() + 0.05, "鞭子朝%s 按住不放也只擋一次的時間" % side)
+		PadInput.release(&"block")
+		await physics_frames(2)
+		PadInput.press(&"block")
+		await physics_frames(2)
+		check(not player.is_blocking, "鞭子朝%s 甩空後馬上再按擋不了" % side)
+		PadInput.release(&"block")
+		var stood := player.global_position
+		player._try_dash(0.0)
+		check(player.state == Player.State.DASH, "鞭子朝%s 甩空後可以翻滾" % side)
+		await _until(func() -> bool: return player.state == Player.State.NORMAL)
+		player.global_position = stood
+		player.velocity = Vector2.ZERO
+		_aim(player, Vector2(face, 0.0))
+		await physics_frames(int(tap * 60.0))
+
+		var energy := player.guard
+		var hits := {near: [], far: []}
+		for foe: Enemy in hits:
+			foe.health.damaged.connect(func(info: DamageInfo) -> void: hits[foe].append(info.amount))
+		PadInput.press(&"block")
+		await physics_frames(3)
+		check(player.is_blocking, "鞭子朝%s 過了一會又可以擋" % side)
+		var shots: Array[Projectile] = []
+		for height in [-22.0, -26.0]:
+			shots.append(ProjectilePool.spawn(spec, player.global_position + Vector2(face * 24.0, height), Vector2(-face, 0.0), Combat.Team.ENEMY))
+		PadInput.release(&"block")
+		var carried := false
+		for i in 240:  # 停頓照真實時間算
+			await physics_frames(1)
+			carried = carried or player.whip_catch.is_holding()
+			if not (hits[near] as Array).is_empty():
+				break
+		check(carried and player.health.current == hp and is_equal_approx(player.guard, energy), "鞭子朝%s 兩發一起捲走，不受傷也不耗格擋" % side)
+		check(hits[near] == [spec.damage * 3] and (hits[far] as Array).is_empty(), "鞭子朝%s 只丟回最近的人，是一般反彈的 1.5 倍：%s" % [side, hits.values()])
+		await physics_frames(60)
+
+		near.data.move_speed = 0.001
+		near.global_position.x = player.global_position.x + 60.0 * face
+		var hit := DamageInfo.create(1, Combat.Team.ENEMY, &"whip_guard", Vector2(-face * 120.0, 0.0))
+		hit.attacker = weakref(near)
+		hit.origin = near.global_position + Vector2(0.0, -24.0)
+		PadInput.press(&"block")
+		await physics_frames(3)
+		check(player.hurtbox.receive(hit) == Hurtbox.Result.BLOCKED and near.is_stunned(), "鞭子朝%s 接下近身的一下，對方踉蹌" % side)
+		PadInput.release(&"block")
+		await physics_frames(40)
+		var gap: float = (near.global_position.x - player.global_position.x) * face
+		check(gap > 38.0 and gap < 60.0, "鞭子朝%s 把人拉到面前，不會拉進她身體裡：%.0f 像素" % [side, gap])
+
+		await physics_frames(40)
+		PadInput.press(&"block")
+		await physics_frames(20)
+		check(player.hurtbox.receive(hit) == Hurtbox.Result.DAMAGED and player.health.current == hp - 1, "鞭子朝%s 按住擋不下晚到的一下" % side)
+		PadInput.release(&"block")
+		await end_level(level)
+
+
+## 鞭子連招的「捲住 → 拉」（NE-653）：瞄準哪裡就纏哪裡，結果各不相同；沒捲到東西就從第一下重來。
+func _test_whip_catch() -> void:
+	var cases := [["腳", &"grunt", WhipCatch.Grip.FOOT, 0.55], ["手", &"grunt", WhipCatch.Grip.HAND, 0.0], ["頭", &"grunt", WhipCatch.Grip.HEAD, -0.2], ["身體", &"collector_brute", WhipCatch.Grip.BODY, 0.1], ["頭目的腳", &"grunt", WhipCatch.Grip.FOOT, 0.55]]
+	for case: Array in cases:
+		await open_level(10.0)
+		var player := _arm("melee_whip")
+		var foe := spawn("res://data/enemies/%s.tres" % case[1], player.global_position.x / 16.0 + 4.5)
+		foe.data = foe.data.duplicate()
+		foe.data.detect_range = 0.0
+		foe.data.attack_range = 0.0
+		foe.data.move_speed = 0.001  # 留在原地，但還是推得動的人
+		foe.data.is_boss = case[0] == "頭目的腳"
+		foe.health.setup(999, 0.0)
+		await physics_frames(12)
+		_aim(player, Vector2.from_angle(case[3]))
+		var gap := foe.global_position.x - player.global_position.x
+		check(await _whip_to(player, "coil"), "鞭子%s 前兩下之後接「捲住」" % case[0])
+		await _until(func() -> bool: return player.melee.phase == MeleeModule.Phase.RECOVERY, 60)
+		check(player.whip_catch.is_wrapped() and player.whip_catch.grip == case[2], "鞭子瞄準%s 就纏在那裡（%d，%s）" % [case[0], player.whip_catch.grip, player.whip_catch._bone])
+		player._try_melee()
+		await _until(func() -> bool: return player.melee.attack.get("yank", false), 60)
+		check(player.whip_catch.is_wrapped(), "鞭子%s 接「拉」時還纏著" % case[0])
+		await _until(func() -> bool: return not player.whip_catch.is_wrapped(), 60)
+		check(not player.whip_catch.is_wrapped(), "鞭子%s 拉完就鬆開" % case[0])
+		await physics_frames(24)
+		var after := foe.global_position.x - player.global_position.x
+		if foe.data.is_boss:
+			check(foe._flight.pose() == &"" and foe.dragged_left > 0.0, "鞭子拉不動頭目，只讓他慢下來")
+			await end_level(level)
+			continue
+		match case[2]:
+			WhipCatch.Grip.FOOT:
+				check(foe._flight.pose() != &"" and after > gap - 10.0, "纏住腳：絆倒在原地（%.0f → %.0f）" % [gap, after])
+			WhipCatch.Grip.HAND:
+				check(foe.reaction != null and foe.get_parent().get_children().any(func(node: Node) -> bool: return node is DroppedWeapon), "纏住手：武器被扯掉")
+			WhipCatch.Grip.HEAD:
+				check(foe._flight.pose() != &"" and after < gap - 10.0 and after > 30.0, "纏住頭：被扯過來（%.0f → %.0f）" % [gap, after])
+			WhipCatch.Grip.BODY:
+				check(after < gap - 10.0 and after > 30.0, "纏住身體：兩個人靠近，不疊在一起（%.0f → %.0f）" % [gap, after])
+		await end_level(level)
+
+	await open_level(10.0)
+	var player := _arm("melee_whip")
+	_aim(player, Vector2.RIGHT)
+	var can := Throwable.new()
+	can.configure(load("res://data/throwables/pipe.tres") as ThrowableData)
+	can.position = player.global_position + Vector2(70.0, -2.0)
+	level._entities.add_child(can)
+	await physics_frames(12)
+	check(await _whip_to(player, "coil"), "鞭子揮空也走到「捲住」")
+	await _until(func() -> bool: return player.melee.phase == MeleeModule.Phase.RECOVERY, 60)
+	check(player.whip_catch.grip == WhipCatch.Grip.THING, "前面沒有人時捲地上的東西")
+	player._try_melee()
+	await _until(func() -> bool: return player.carry.held == can, 90)
+	check(player.carry.held == can, "拉一下，東西到她手上")
+	can.queue_free()
+	player.carry.drop()
+	await end_level(level)
+
+	await open_level(10.0)
+	player = _arm("melee_whip")
+	_aim(player, Vector2.RIGHT)
+	await _whip_to(player, "coil")
+	await _until(func() -> bool: return player.melee.phase == MeleeModule.Phase.RECOVERY, 60)
+	await _until(func() -> bool: return not player.melee.is_active(), 90)
+	player._try_melee()
+	check(player.melee_pose() == "mono_whip_lash", "什麼都沒捲到，下一下從頭開始（%s）" % player.melee_pose())
+	await end_level(level)
+
+
+## 一路按到某一招為止。
+func _whip_to(player: Player, id: String) -> bool:
+	var wanted := MeleeData.set_of(player.loadout.active_weapon()).attack(id)
+	for i in 240:
+		if player.melee.attack.get("pose") == wanted["pose"]:
+			return true
+		if not player.melee.is_active() or player.melee.phase == MeleeModule.Phase.RECOVERY and player.melee.commands.remaining() <= 0.05:
+			player._try_melee()
+		await physics_frames(1)
+	return false
+
+
 func _test_paid_cancels_and_facing() -> void:
 	await open_level(10.0)
 	var player := _arm("melee_blade")
@@ -1555,9 +1741,14 @@ func _test_tail_contacts() -> void:
 		var set := MeleeData.set_of(weapon)
 		Progression.add_credits(1000)
 		Progression.buy_upgrade(weapon, Progression.find_upgrade(set.extension_upgrade()))
+		var caught := _something_to_catch(set)
+		var stood := player.global_position
 		for step in set.combo().size():
-			player._try_melee()
+			await _tap_step(player, step)
 			await _finish_swing(player)
+		if caught != null:
+			caught.free()
+			player.global_position = stood
 		var target := _dummy(offsets[WEAPONS.find(id)])
 		var far := _dummy(220.0)
 		var close: Enemy
@@ -1936,6 +2127,7 @@ func _motion_trace(id: String, set: MeleeSet, move: String, facing: int, negativ
 	player.velocity = Vector2.ZERO
 	player.facing = facing
 	_aim(player, Vector2(facing, 0))
+	MeleeMotionChecks.from_same_stance(player)
 	await physics_frames(40)
 	var origin := player.global_position
 	var frames: Array = [MeleeMotionChecks.sample(player, "idle", -1.0, origin, facing)]
@@ -1968,5 +2160,5 @@ func _motion_trace(id: String, set: MeleeSet, move: String, facing: int, negativ
 	summary["spins"] = attack.has("spin")
 	if attack.has("lift"):
 		summary["sink"] = 0.0  # 輕武器的空中招在這裡是站著量的，砍到腳下是本來的動作；落地才砸的招照樣檢查
-	return MeleeMotionChecks.problems(summary, MeleeMove.hits(attack).size(), MeleeMove.hands(attack) == 2, float(attack["range"]),
+	return MeleeMotionChecks.problems(summary, MeleeMove.hits(attack).size(), MeleeMove.hands(attack) == 2, 0.0 if attack.get("yank", false) else float(attack["range"]),
 			bool(set.hold().get("loop", false)) and str(set.hold().get("attack", "")) == move)

@@ -27,6 +27,15 @@ const LIMITS := {
 }
 
 
+## 每一招都從同一格開始量：備戰的站姿、呼吸從頭算。不然同一招會隨她當下吸到哪一口氣、有沒有放鬆，時過時不過。
+static func from_same_stance(player: Player) -> void:
+	var animator := player._visual.rig.animator
+	animator._time = 0.0
+	animator.readiness._time = 0.0
+	animator.readiness.reset(false)
+	player._visual._combat_hold = 60.0
+
+
 static func sample(player: Player, phase: String, progress: float, origin: Vector2, facing: int) -> Dictionary:
 	var rig := player._visual.rig
 	var held := player._visual.melee_held()
@@ -252,6 +261,7 @@ static func path_stops(attack: Dictionary) -> int:
 
 
 ## 不合格的項目（空的＝通過）。hits 是這一招的判定段數（多段攻擊每段之間收手再刺是設計，不算停住再走）。
+## hit_range 0：這一招不是揮過去打到的（鞭子的「拉」：鞭梢早就纏在對方身上），不量打多遠、鞭梢哪一段最快。
 ## loop：按住時在出招段來回播的招式（鞭的 orbit），來回折返一次是設計。
 static func problems(summary: Dictionary, hits: int, two_handed: bool, hit_range := 0.0, loop := false) -> PackedStringArray:
 	var out := PackedStringArray()
@@ -263,7 +273,7 @@ static func problems(summary: Dictionary, hits: int, two_handed: bool, hit_range
 	if hit_range > 0.0 and (reach < hit_range * LIMITS["reach_short"] or reach > maxf(hit_range * LIMITS["reach_long"], hit_range + LIMITS["reach_slack"])):
 		out.append("weapon reaches %.1f px for a %.0f px hit range" % [reach, hit_range])
 	var rom: Dictionary = summary["rom"]
-	if str(summary["tip_peak"]) != "active":
+	if hit_range > 0.0 and str(summary["tip_peak"]) != "active":
 		out.append("tip is fastest in %s, not while striking" % summary["tip_peak"])
 	if int(summary["tip_stalls"]) > maxi(0, hits - 1) + (1 if loop else 0):
 		out.append("tip stops and restarts %d times while striking" % summary["tip_stalls"])

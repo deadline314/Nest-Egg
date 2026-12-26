@@ -19,6 +19,8 @@ var guard: Callable = Callable()
 var reflect_direction: Vector2 = Vector2.ZERO
 ## 彈回去的子彈從哪一點飛出去（擋下它的武器碰到的地方）；INF＝就在原地。
 var reflect_from := Vector2.INF
+## 要反彈的子彈先問它（傳入 Projectile）：回傳 true 表示已經接走，不照 reflect_direction 彈。
+var catcher := Callable()
 ## 身體前面有東西擋著（架起來的武器）：func(from: Vector2, motion: Vector2) -> Vector2，子彈這一格會碰到它的點，碰不到是 INF。
 ## 沒有設定就只在碰到身體時判定。covered 是現在有這個設定的受擊框（只有玩家）。
 var cover := Callable():

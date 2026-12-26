@@ -549,7 +549,7 @@ func _soft_squash(full: Vector2) -> Vector2:
 
 func notify_parry(at := Vector2.INF, incoming := Vector2.ZERO) -> void:
 	_parry_flash = PARRY_FLASH_TIME
-	player.melee.guard.counter()
+	player.melee.guard.counter(player.melee.guard_move().get("snag", {}) if is_instance_valid(player.whip_catch.snagged) else {})
 	_parry_pose_left = PARRY_FLASH_TIME
 	_absorption_pose_left = 0.0
 	_notify_guard_impact(at, incoming)
@@ -1071,6 +1071,8 @@ func _physics_process(delta: float) -> void:
 		_weapon_mechanism.show_round(0.0 if _input.dead else charging, player.charged.round_tint())
 		_weapon_mechanism.show_shell(player.is_reloading() and loads_shells() and not _input.dead)
 	_melee_held.update(delta, melee_path, _input.melee_path_w, _input.melee_ready.z)
+	var guard := player.melee.guard
+	player.whip_catch.tick(inverse_lerp(MeleeGuard.STRUCK, MeleeGuard.COUNTER, guard.progress) if guard.part == MeleeGuard.Part.COUNTER else -1.0, _melee_held.tip_point())
 	if _input.melee_second and not _input.shield_forward and (player.melee.two_handed_now() or not player.melee.is_active()):
 		# 雙手招式：武器這一格的位置定了，後手才去握桿（每一格兩隻手都在武器上，不晚一格）。
 		# 長柄武器的後手可以沿著桿子滑：握在桿上離後肩最近、搆得到的那一點（手臂短，伸直刺擊時固定的握點會搆不到）。
@@ -1575,7 +1577,13 @@ func guard_impact_world(at: Vector2, shot := Vector2.INF, incoming := Vector2.ZE
 func guard_weapon_crossing(from: Vector2, to: Vector2) -> Vector2:
 	if not player.melee.guard.is_shown():
 		return Vector2.INF
-	var at: Variant = Geometry2D.segment_intersects_segment(from, to, _melee_held.guard_from(), _melee_held.guard_to())
+	var top := _melee_held.guard_from()
+	var low := _melee_held.guard_to()
+	if player.melee.guard_move().has("tap"):  # 甩出去的那幾格線一路往前跑，會越過子彈：已經在線的裡面也算捲到
+		var back := (top + low) * 0.5 - from
+		if back.dot(player.aim_dir) >= 0.0 and absf(back.cross(player.aim_dir)) <= top.distance_to(low) * 0.5:
+			return from
+	var at: Variant = Geometry2D.segment_intersects_segment(from, to, top, low)
 	return at if at is Vector2 else Vector2.INF
 
 

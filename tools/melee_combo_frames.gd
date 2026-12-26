@@ -12,6 +12,9 @@ const POSES := "res://art/rigs/action_poses.json"
 const PRESS_EARLY := 0.12
 ## 格擋的劇本：[第幾格, 做什麼]。hit 是面前的敵人打過來的一下。
 const GUARD_STEPS := [[4, &"down"], [44, &"hit"], [84, &"up"], [120, &"down"], [125, &"hit"], [175, &"up"]]
+## 只能按一下的格擋（鞭子）：甩空 → 捲住子彈 → 捲住打過來的人。
+const SHOT := "res://data/projectiles/grunt_shot.tres"
+const TAP_STEPS := [[4, &"down"], [30, &"up"], [58, &"shot"], [72, &"down"], [90, &"up"], [140, &"down"], [145, &"hit"], [170, &"up"]]
 const GUARD_TICKS := 200
 
 var _keys := preload("res://tools/melee_key_poses.gd").new()
@@ -119,7 +122,7 @@ func _record(weapon: WeaponData, args: Dictionary) -> void:
 		print("COMBO %d %s phase=%d x=%.1f feet=%s tip=%s spin=%.2f%s" % [tick, name, melee.phase, player.global_position.x - origin.x,
 				feet.map(func(v: Vector2) -> String: return "%.1f/%.1f" % [v.x - origin.x, v.y]), (tip - origin).snappedf(0.1), flow.spin.y, (" HIT" if melee.landed else "") + (" foe=%s hp=%d" % [foe.global_position - origin, foe.health.current] if is_instance_valid(foe) else "")])
 		if tick % int(args["--every"]) == 0:
-			frames.append({"name": "%d %s" % [tick, name], "x": -origin.x, "y": -origin.y, "parts": _keys._parts(rig)})
+			frames.append({"name": "%d %s" % [tick, name], "x": -origin.x, "y": -origin.y, "parts": _keys._parts(rig), "whip": _whip_points(), "dots": _shots()})
 		if tick >= GUARD_TICKS and args.has("--guard") or presses >= steps and not melee.is_active() and tick > 30:
 			break
 	var rows: Array = []
@@ -134,16 +137,31 @@ func _record(weapon: WeaponData, args: Dictionary) -> void:
 
 
 func _guard_step(tick: int, foe: Enemy) -> void:
-	for step: Array in GUARD_STEPS:
+	for step: Array in TAP_STEPS if player.melee.guard_move().has("tap") else GUARD_STEPS:
 		if step[0] != tick:
 			continue
-		if step[1] == &"hit":
+		if step[1] == &"shot":
+			var spec := load(SHOT) as ProjectileSpec
+			ProjectilePool.spawn(spec, player.global_position + Vector2(110.0, -30.0), Vector2.LEFT, Combat.Team.ENEMY)
+		elif step[1] == &"hit":
 			var info := DamageInfo.create(1, Combat.Team.ENEMY, &"guard_film", Vector2(-120.0, 0.0))
 			info.attacker = weakref(foe)
 			info.origin = foe.global_position + Vector2(0.0, -24.0)
 			player.hurtbox.receive(info)
 		else:
 			_send(&"block", step[1] == &"down")
+
+
+func _whip_points() -> Array:
+	var whip := player._visual.melee_held().whip()
+	if whip == null or not whip.is_laid():
+		return []
+	return range(SoftWhip.NODES).map(func(i: int) -> Array: return [whip.node(i).x, whip.node(i).y])
+
+
+func _shots() -> Array:
+	return ProjectilePool.container().get_children().filter(func(node: Node) -> bool: return node is Projectile and node.active).map(
+			func(node: Node2D) -> Array: return [node.global_position.x, node.global_position.y])
 
 
 func _press() -> void:

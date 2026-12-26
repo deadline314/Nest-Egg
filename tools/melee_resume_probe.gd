@@ -63,7 +63,7 @@ func _run() -> void:
 			level.player.loadout.equip(whip)
 			Progression.credits = CREDITS
 			var technique := Progression.find_upgrade(TECHNIQUE)
-			check(technique != null and Progression.buy_upgrade(whip, technique), "the return lash is bought through the real shop rule")
+			check(technique != null and Progression.buy_upgrade(whip, technique), "the whip technique is bought through the real shop rule")
 			check(Progression.credits == CREDITS - technique.cost, "the purchase paid its price (%d left)" % Progression.credits)
 			main.call("_save_run")
 			await frames(5)
@@ -75,22 +75,14 @@ func _run() -> void:
 		var level := main.get("_screen") as Level
 		check(level != null and level.data.resource_path == LEVEL, "continue reopened the saved street")
 		var technique := Progression.find_upgrade(TECHNIQUE)
-		check(technique != null and Progression.has_upgrade(whip, TECHNIQUE), "after a real quit the return lash is still unlocked")
+		check(technique != null and Progression.has_upgrade(whip, TECHNIQUE), "after a real quit the whip technique is still unlocked")
 		check(technique != null and Progression.credits == CREDITS - technique.cost, "the paid price stayed paid (%d)" % Progression.credits)
 		if level != null:
 			var player := level.player
 			var holding := player.loadout.active_weapon()
 			check(holding != null and holding.id == whip.id, "the mono whip is still in hand (%s)" % (holding.id if holding != null else &"none"))
-			# 真的接出回甩：甩打的收招期間再按一次（每格重按，緩衝按真實時間到期）。
-			var poses: Array[String] = []
+			# 出第一下就決定這一套有沒有買來的尾招。
 			player._try_melee()
-			for i in 240:
-				var pose := player.melee_pose()
-				if not pose.is_empty() and not poses.has(pose):
-					poses.append(pose)
-				if pose == "mono_whip_lash" and player.melee_pose_progress() >= 0.7:
-					player._try_melee()
-				await get_tree().physics_frame
-			check(poses.has("mono_whip_return_lash"), "the unlocked return lash actually follows the lash after continuing: %s" % [poses])
+			check(player.melee.chain.back() == "snap", "the unlocked snap ends the combo after continuing: %s" % [player.melee.chain])
 	print("MELEE_RESUME %s checks=%d failures=%d" % [mode, checks, failures])
 	get_tree().quit(1 if failures > 0 else 0)

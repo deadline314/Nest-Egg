@@ -571,6 +571,8 @@ func _test_visual_reach() -> void:
 		moves.append(set.extension_attack())
 		moves.append(str(set.hold()["attack"]))
 		for move: Variant in moves:
+			if set.attack(str(move)).get("yank", false):
+				continue  # 拉的時候鞭梢早就纏在對方身上，不是揮出去的（MeleeWeaponsSuite 驗）
 			player._interrupt_melee()
 			player.loadout.reset(weapon)  # 每一招都從滿電開始（錘與鞭每揮耗電）
 			player._melee_cooldown_left = 0.0

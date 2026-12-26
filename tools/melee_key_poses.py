@@ -30,7 +30,16 @@ def cell(pose: dict, k: float):
     floor = int(-BOX[1] * k)
     color[floor:floor + 2] = (140, 150, 165)
     shape[floor:floor + 2] = 120
-    return Image.fromarray(color), Image.fromarray(shape).convert("RGB")
+    pictures = Image.fromarray(color), Image.fromarray(shape).convert("RGB")
+    at = lambda p: ((p[0] + pose["x"] - BOX[0]) * k, (p[1] + pose.get("y", 0.0) - BOX[1]) * k)
+    for picture, ink in zip(pictures, ((255, 60, 150), (18, 18, 18))):  # 鞭身與子彈
+        draw = ImageDraw.Draw(picture)
+        if pose.get("whip"):
+            draw.line([at(p) for p in pose["whip"]], fill=ink, width=int(k * 0.9))
+        for dot in pose.get("dots", []):
+            x, y = at(dot)
+            draw.ellipse((x - 2 * k, y - 2 * k, x + 2 * k, y + 2 * k), fill=(255, 210, 60))
+    return pictures
 
 
 def main() -> None:

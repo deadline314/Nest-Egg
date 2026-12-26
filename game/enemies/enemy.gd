@@ -1048,6 +1048,7 @@ func _physics_process(delta: float) -> void:
 	_poise_load = maxf(0.0, _poise_load - POISE_RECOVER * delta)
 	_reaction_grace_left = maxf(0.0, _reaction_grace_left - delta)
 	_shove_left = maxf(0.0, _shove_left - delta)
+	dragged_left = maxf(0.0, dragged_left - delta)
 	_pat_left = maxf(0.0, _pat_left - delta)
 	if _status != null:
 		_status.tick(delta)
@@ -1499,6 +1500,11 @@ func _wear_part(info: DamageInfo) -> void:
 				_on_limb_broken(_wear.part, _wear.bone, info)
 
 
+## 這根骨頭上有還沒壞的部位（鞭子捲得掉他手上的東西）。
+func breaks_at(bone: StringName) -> bool:
+	return _wear != null and _wear.covers(bone)
+
+
 ## 這一下打在哪根骨頭上，寫進 info.bone。
 func _find_bone(info: DamageInfo) -> void:
 	if info.bone == &"" and hurtbox.outline != null and info.contact_point.is_finite():
@@ -1614,6 +1620,8 @@ func _shove_back(info: DamageInfo) -> void:
 
 
 const NUDGE_SPEED := 40.0
+## 被鞭子纏著拖慢還剩幾秒（只有頭目用，PatternBoss）。
+var dragged_left := 0.0
 
 ## 被頂著往後挪 distance 像素（右為正），手上的動作不中斷。頭目、推不動的、背後沒有地的不挪。
 func nudge(distance: float) -> void:

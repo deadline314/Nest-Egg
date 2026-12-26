@@ -69,6 +69,8 @@ var _smoke_left := 0.0
 ## 前面會打中的擺設，飛到了才算（SwayKick.graze）。
 var _due: Array[Array] = []
 var _went_through := false
+## 被鞭子捲住了：不自己飛、不打人，位置由捲住的人帶著走（WhipCatch）。
+var _carried := false
 ## 紙頁（NE-651）：畫面與判定的寬窄都由這張紙決定。
 var _sheet: PaperSheets.Sheet
 
@@ -118,6 +120,8 @@ func activate(p_spec: ProjectileSpec, origin: Vector2, direction: Vector2, p_tea
 	_mate = null
 	_bored = false
 	_bored_now = false
+	_carried = false
+	physics_interpolation_mode = PHYSICS_INTERPOLATION_MODE_INHERIT
 	if _look.has("residue"):
 		if _latest_frame == Engine.get_physics_frames() and is_instance_valid(_latest) and is_same(_latest._look, _look):
 			_mate = _latest
@@ -159,8 +163,25 @@ func set_reach(radius: float) -> void:
 	_shape.radius = maxf(1.0, radius)
 
 
+func carry() -> void:
+	_carried = true
+	physics_interpolation_mode = PHYSICS_INTERPOLATION_MODE_ON  # 和鞭梢同一套補間，不然會比鞭梢早一格
+	set_deferred(&"monitoring", false)
+
+
+## 捲著的子彈從 from 丟回去；傷害是一般反彈的 bonus 倍。
+func fling(from: Vector2, direction: Vector2, bonus: float) -> void:
+	_carried = false
+	physics_interpolation_mode = PHYSICS_INTERPOLATION_MODE_INHERIT
+	global_position = from
+	reset_physics_interpolation()
+	_reflect(direction)
+	_damage_scale *= bonus
+	set_deferred(&"monitoring", true)
+
+
 func _physics_process(delta: float) -> void:
-	if not active:
+	if not active or _carried:
 		return
 	if spec.gravity != 0.0:
 		velocity.y += spec.gravity * delta
@@ -186,7 +207,7 @@ func _move_swept(delta: float) -> void:
 	_sweep_exclude.append(get_rid())
 	_ahead.clear()
 	for contact in MAX_SWEEP_CONTACTS:
-		if not active or remaining <= 0.000001:
+		if not active or _carried or remaining <= 0.000001:
 			return
 		_sweep.collision_mask = _collision_mask()
 		_sweep.exclude = _sweep_exclude
@@ -393,6 +414,8 @@ func _strike(hurtbox: Hurtbox, bone: StringName = &"", part: Hurtbox = null) -> 
 				if info.weak_hit or info.get_impact() >= HEAVY_NUMBER_IMPACT:
 					EventBus.damage_number.emit(impact, info.amount, &"weak" if info.weak_hit else &"crit", hurtbox.health.get_instance_id())
 		Hurtbox.Result.REFLECTED:
+			if hurtbox.catcher.is_valid() and hurtbox.catcher.call(self):
+				return
 			if hurtbox.reflect_from.is_finite():
 				global_position = hurtbox.reflect_from
 				reset_physics_interpolation()

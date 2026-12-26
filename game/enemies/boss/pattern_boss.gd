@@ -17,6 +17,8 @@ const CHAIN_STUB := 16.0
 const STAKE_HEIGHT := 24.0
 const IDLE_ACCEL := 400.0
 const IDLE_SPEED_SCALE := 0.45
+## 被鞭子拖住時招式與走路剩幾成快（NE-653）。
+const DRAGGED := 0.7
 ## 錨點附近多近算「回到狗屋」。
 const HOME_TOLERANCE := 6.0
 ## 撲咬停下前的煞車距離；跳壓的上升速度與最大水平速度。
@@ -678,7 +680,7 @@ func is_aim_locked() -> bool:
 
 
 func _speed() -> float:
-	return float(current_phase()["speed"]) if pattern != null else 1.0
+	return (float(current_phase()["speed"]) if pattern != null else 1.0) * (DRAGGED if dragged_left > 0.0 else 1.0)
 
 
 # ---------------------------------------------------------------------------

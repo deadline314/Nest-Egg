@@ -1,6 +1,7 @@
 extends ScenarioBase
 ## 近戰連段的連續畫面（NE-237），要 Forward+ 原生視窗：
 ##   godot --path . res://tools/melee_link_film.tscn --fixed-fps 60 -- --out=<絕對資料夾> --weapon=blade [--combo]（只拍一套連段就結束）
+##   --catch：只拍鞭子連招的捲住與拉（NE-653）：瞄腳、手、頭各一套，再對太重的人與地上的鐵管各一套。
 ##   --guard：只拍格擋（NE-654）：架著挨押運手一棍 → 放開 → 下一棍完美格擋。他自己走近、自己揮，工具只按格擋。
 ## 一段實際操作（真的按鍵事件，不直接改招式）：連段打完 → 閃避 → 閃避接攻擊再接連段 → 起跳空中招 → 命中後換槍開火。
 ## 每個物理步存一張 <武器>/f0000.jpg；每一格在做什麼（招式、階段、人在不在地上）寫進 <武器>/steps.json。
@@ -18,6 +19,7 @@ const START_TILE := 26.0
 var _weapon_id := "blade"
 var _combo_only := false
 var _guard_only := false
+var _catch_only := false
 var _folder := ""
 ## 只拍一套連段時鏡頭拉近幾倍、對準她前方哪裡。
 const COMBO_ZOOM := 1.5
@@ -26,6 +28,9 @@ const COMBO_VIEW := Vector2(46.0, -66.0)
 const FOE_STAND := 64.0
 const FOE_REACH := 38.0
 const PARRY_LEAD := 0.06
+## 只能按一下的格擋（鞭子）：槍手站多遠、子彈飛到多近才按。
+const SHOOTER_STAND := 104.0
+const SHOT_NEAR := 64.0
 
 var _frame := 0
 var _steps: Array[Dictionary] = []
@@ -41,6 +46,8 @@ func _ready() -> void:
 			_combo_only = true
 		elif argument == "--guard":
 			_guard_only = true
+		elif argument == "--catch":
+			_catch_only = true
 	if not out_dir.is_absolute_path() or DisplayServer.get_name() == "headless" or not DISTANCES.has(_weapon_id):
 		push_error("[MeleeLinkFilm] 需要原生視窗、--out=<絕對資料夾> 與 --weapon=%s" % "|".join(DISTANCES.keys()))
 		get_tree().quit(2)
@@ -77,6 +84,9 @@ func _run() -> void:
 	player.loadout.equip(weapon)
 	if _guard_only:
 		await _run_guard()
+		return
+	if _catch_only:
+		await _run_catches()
 		return
 	var enemy := spawn_enemy("res://data/enemies/grunt.tres", START_TILE + float(DISTANCES[_weapon_id]))
 	enemy.data = enemy.data.duplicate()
@@ -136,30 +146,78 @@ func _run() -> void:
 
 
 ## 鏡頭不動、靠近一點，才看得出腳有沒有滑。
-func _hold_camera() -> void:
+func _hold_camera(ahead := 0.0) -> void:
 	var camera := level.camera
 	camera.set_physics_process(false)
 	camera.zoom *= COMBO_ZOOM
 	camera.offset = Vector2.ZERO
-	camera.global_position = player.global_position + COMBO_VIEW
+	camera.global_position = player.global_position + COMBO_VIEW + Vector2(ahead, 0.0)
 	camera.reset_smoothing()
 
 
+## 每一種結果各拍一套：[敵人（空的＝地上的鐵管）, 瞄準往下幾弧度]。
+const CATCHES := [["grunt", 0.55], ["grunt", 0.0], ["grunt", -0.2], ["ch2_escort", 0.15], ["collector_heavy", 0.15], ["", 0.0]]
+const CATCH_STAND := 72.0
+
+
+func _run_catches() -> void:
+	var home := player.global_position
+	_hold_camera(18.0)
+	for case: Array in CATCHES:
+		player.global_position = home
+		player.velocity = Vector2.ZERO
+		AimInput._last_stick_dir = Vector2.from_angle(case[1])
+		player.loadout.refill_all()
+		var foe: Node2D
+		if case[0] == "":
+			foe = Throwable.new()
+			(foe as Throwable).configure(load("res://data/throwables/pipe.tres") as ThrowableData)
+			foe.position = home + Vector2(CATCH_STAND, -2.0)
+			level._entities.add_child(foe)
+		else:
+			var enemy := spawn_enemy("res://data/enemies/%s.tres" % case[0], START_TILE + CATCH_STAND / 16.0)
+			enemy.data = enemy.data.duplicate()
+			enemy.data.detect_range = 0.0
+			enemy.data.attack_range = 0.0
+			enemy.data.move_speed = 0.001
+			enemy.health.setup(999, 0.0)
+			foe = enemy
+		await settle(30)
+		await _film(6)
+		for step in 4:
+			_tap(&"melee")
+			await _film_until_open()
+		await _film(50)
+		foe.queue_free()
+		for node in level._entities.get_children():
+			if node is DroppedWeapon:
+				node.queue_free()
+		player.carry.drop()
+		await settle(20)
+	_save_steps()
+	await finish()
+	get_tree().quit(0)
+
+
 func _run_guard() -> void:
-	var foe := spawn_enemy("res://data/enemies/ch2_escort.tres", START_TILE + FOE_STAND / 16.0)
+	var tap := player.melee.guard_move().has("tap")
+	if tap:
+		await _film_catch()
+	var foe := spawn_enemy("res://data/enemies/ch2_escort.tres", START_TILE + (SHOOTER_STAND if tap else FOE_STAND) / 16.0)
 	foe.data = foe.data.duplicate()
 	foe.data.behavior_params = foe.data.behavior_params.duplicate()
 	foe.data.behavior_params.erase("cart")
 	foe.data.attack_cooldown = 0.5
 	foe.health.setup(999, 0.0)
 	(foe as StrikeEnemy).spec.merge({"start_range": FOE_REACH, "advance": 0.0}, true)
-	await settle(4)
-	_hold_camera()
-	await _film(12)
-	Input.action_press(&"block")
-	await _film_until(func() -> bool: return player.melee.guard.part == MeleeGuard.Part.STRUCK, 200)
-	await _film(45)
-	Input.action_release(&"block")
+	if not tap:
+		await settle(4)
+		_hold_camera()
+		await _film(12)
+		Input.action_press(&"block")
+		await _film_until(func() -> bool: return player.melee.guard.part == MeleeGuard.Part.STRUCK, 200)
+		await _film(45)
+		Input.action_release(&"block")
 	await _film_until(func() -> bool: return foe.fsm.is_in(&"windup") and foe._telegraph_left < PARRY_LEAD, 300)
 	Input.action_press(&"block")
 	await _film(80)
@@ -168,6 +226,26 @@ func _run_guard() -> void:
 	_save_steps()
 	await finish()
 	get_tree().quit(0)
+
+
+## 鞭子：先甩空一次，再捲住槍手真的打過來的一發丟回去。
+func _film_catch() -> void:
+	var shooter := spawn_enemy("res://data/enemies/grunt.tres", START_TILE + SHOOTER_STAND / 16.0)
+	shooter.data = shooter.data.duplicate()
+	shooter.data.move_speed = 0.0
+	shooter.health.setup(3, 0.0)
+	await settle(4)
+	_hold_camera(14.0)
+	await settle(20)  # 鏡頭拉近後要幾格才定下來
+	await _film(10)
+	for miss: bool in [true, false]:
+		if not miss:
+			await _film_until(func() -> bool: return ProjectilePool.container().get_children().any(func(node: Node) -> bool:
+				return node is Projectile and node.active and absf(node.global_position.x - player.global_position.x) < SHOT_NEAR), 300)
+		Input.action_press(&"block")
+		await _film(6)
+		Input.action_release(&"block")
+		await _film(34 if miss else 80)
 
 
 func _save_steps() -> void:

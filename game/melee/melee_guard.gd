@@ -20,6 +20,8 @@ var part := Part.OFF
 var jumped := false
 
 var _until := 0.0
+## 手上這把武器的格擋動作；反擊換成別種演法時 move 會不一樣。
+var _own: Dictionary = {}
 var _speed := 0.0
 
 
@@ -29,7 +31,7 @@ func is_shown() -> bool:
 
 ## 每個物理格一次。def 是手上武器的格擋動作（空的＝這把不用武器擋）；busy 是正在出招。
 func tick(delta: float, holding: bool, busy: bool, def: Dictionary) -> void:
-	if busy or def.is_empty() or (is_shown() and not is_same(def, move)):
+	if busy or def.is_empty() or (is_shown() and not is_same(def, _own)):
 		clear()
 		return
 	if is_shown():
@@ -43,6 +45,7 @@ func tick(delta: float, holding: bool, busy: bool, def: Dictionary) -> void:
 				_until = RAISED
 	if holding and (part == Part.OFF or part == Part.LOWER):
 		move = def
+		_own = def
 		_play(Part.RAISE, 0.0, RAISED, 0)
 	elif not holding and (part == Part.HOLD or part == Part.RAISE):
 		_play(Part.LOWER, COUNTER, 1.0, 3)
@@ -53,8 +56,11 @@ func struck() -> void:
 		_play(Part.STRUCK, RAISED, STRUCK, 1)
 
 
-func counter() -> void:
+## other：這次的反擊換成別的姿勢與路徑（鞭子捲到人）；空的＝照原本的。
+func counter(other: Dictionary = {}) -> void:
 	if is_shown():
+		if not other.is_empty():
+			move = _own.merged(other, true)
 		_play(Part.COUNTER, STRUCK, COUNTER, 2)
 
 
@@ -63,6 +69,7 @@ func clear() -> void:
 	progress = -1.0
 	jumped = false
 	move = {}
+	_own = {}
 
 
 func _play(next: Part, from: float, to: float, index: int) -> void:

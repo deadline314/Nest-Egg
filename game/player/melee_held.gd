@@ -47,10 +47,25 @@ const WHIP_ARRIVE := 0.9
 const WHIP_THROW_AT := 0.16
 const WHIP_ACTIVE_FROM := 0.4
 ## 用鞭子格擋：鞭梢繞著握把轉圈的半徑、每秒幾弧度、拉力；完美格擋的反擊圈放大幾倍。
-const WHIP_SPIN_RADIUS := 15.0
-const WHIP_SPIN_SPEED := 26.0
-const WHIP_SPIN_PULL := 0.5
-const WHIP_SPIN_COUNTER := 1.6
+const WHIP_LASH_REACH := 60.0
+const WHIP_LASH_BY := 0.4  # 前幾成的時間就甩到底，剩下的停在那裡
+const WHIP_LASH_PULL := 0.42
+## 子彈碰到鞭身的那條線：離出線口多遠、上下各多長；捲住之後就在這裡繞半圈。
+const WHIP_CATCH_AHEAD := 26.0
+const WHIP_CATCH_HALF := 18.0
+const WHIP_THROW_REACH := 74.0
+## 捲住東西時：鞭身比直線長多少（繃緊）、多用力黏著；纏在上面幾圈。
+const WHIP_TAUT := 1.01
+const WHIP_TAUT_CHORD := 0.99
+const WHIP_GRIP_PULL := 0.9
+const WHIP_COILS := 3
+const WHIP_COIL_NEAR := 5.0  # 鞭梢真的到了才畫圈
+## 反擊的前幾成繞完半圈、到第幾成甩到最遠；圓心在胸口前面多遠。
+const WHIP_CIRCLE_BY := 0.45
+const WHIP_THROWN_BY := 0.75
+const WHIP_CIRCLE_AHEAD := 42.0
+const WHIP_CIRCLE_UP := 0.85  # 圓心在幾成身高：她繞圈時壓得很低，再低子彈會碰到地板
+const WHIP_CIRCLE_HALF := 14.0
 const WHIP_ACTIVE_TO := 0.7
 const WHIP_HOLD_FROM := 0.45  # 甩到底之後鞭身停一拍（吃掉慣性），鞭梢才不會彈回來像又甩了一次
 const WHIP_HOLD_DRAG := 0.3
@@ -108,7 +123,10 @@ var _reach := -1.0
 ## 轉身途中武器朝鏡頭，畫面上變短的比例。
 var _shortened := 1.0
 var _whip_waits := false
-var _whip_spin := 0.0
+var _lash_from := Vector2.ZERO
+## 鞭梢現在纏在哪裡（世界座標）；沒纏住東西是 INF。
+var _coil := Vector2.INF
+var _coil_axis := Vector2.RIGHT
 var _shown := false
 var _whip: SoftWhip
 var _base_sprite: ReflectiveBase
@@ -400,19 +418,29 @@ func _step_whip(delta: float, player: Player, facing: int) -> void:
 	var pull := 0.0
 	var rope := idle_length
 	var guard := player.melee.guard
-	var spinning := guard.is_shown() and guard.part != MeleeGuard.Part.LOWER
-	_whip.smear(spinning)
-	if spinning:
-		_whip_spin = wrapf(_whip_spin + WHIP_SPIN_SPEED * delta, -PI, PI)
-		var ring := WHIP_SPIN_RADIUS * (WHIP_SPIN_COUNTER if guard.part == MeleeGuard.Part.COUNTER else 1.0)
-		_whip.step(delta, nozzle, _direction, ring * 1.3, nozzle + Vector2(cos(_whip_spin) * facing, sin(_whip_spin)) * ring, WHIP_SPIN_PULL)
+	_coil = Vector2.INF
+	_whip.max_taut = WHIP_TAUT_CHORD if is_instance_valid(player.whip_catch.snagged) else SoftWhip.MAX_TAUT
+	_whip.smear(guard.part == MeleeGuard.Part.COUNTER)
+	if guard.is_shown() and guard.part != MeleeGuard.Part.LOWER:
+		var at := _lash_point(guard, nozzle, player, facing)
+		if _coil.is_finite():
+			_whip.step(delta, nozzle, _direction, nozzle.distance_to(at) * WHIP_TAUT, at, WHIP_GRIP_PULL, WHIP_HOLD_DRAG)
+			return
+		var still := guard.part == MeleeGuard.Part.RAISE and guard.progress > MeleeGuard.RAISED * WHIP_LASH_BY
+		_whip.step(delta, nozzle, _direction, maxf(idle_length, nozzle.distance_to(at) * WHIP_SLACK), at, WHIP_LASH_PULL, WHIP_HOLD_DRAG if still or guard.part == MeleeGuard.Part.COUNTER else 0.0)
 		return
 	var progress := player.melee_pose_progress() if not player.melee_pose().is_empty() else -1.0
-	if progress >= 0.0 and progress < WHIP_ACTIVE_TO:
+	if player.whip_catch.is_wrapped():  # 捲住了：繃在兩個人中間
+		_coil = player.whip_catch.snag_point()
+		_coil_axis = player.whip_catch.snag_axis()
+		_whip.step(delta, nozzle, _direction, nozzle.distance_to(_coil) * WHIP_TAUT, _coil, WHIP_GRIP_PULL, WHIP_HOLD_DRAG)
+		return
+	if progress >= 0.0 and progress < WHIP_ACTIVE_TO and not player._melee_attack.get("yank", false):
 		var attack: Dictionary = player._melee_attack
 		var aim: Vector2 = player._melee_direction(attack)
 		var chest := player.global_position + Vector2(0.0, -Player.BODY_SIZE.y * 0.55)
 		var reach_point := chest + aim * float(attack["range"])
+		reach_point.y = minf(reach_point.y, _whip.floor_y)  # 往下瞄時鞭梢落在地上，不往地裡拉
 		var full := nozzle.distance_to(reach_point)
 		if progress >= WHIP_ACTIVE_FROM:
 			target = reach_point
@@ -436,6 +464,35 @@ func _step_whip(delta: float, player: Player, facing: int) -> void:
 		rope = maxf(idle_length, nozzle.distance_to(target) * WHIP_SLACK)
 	var held := progress >= WHIP_HOLD_FROM and progress < WHIP_ACTIVE_TO
 	_whip.step(delta, nozzle, _direction, rope, target, pull, WHIP_HOLD_DRAG if held else 0.0)
+
+
+## 格擋的那一鞭鞭梢該在哪（NE-654）：甩直 → 捲住後繞半圈（人的話黏在他身上往回拉）→ 順勢丟出去。
+func _lash_point(guard: MeleeGuard, nozzle: Vector2, player: Player, facing: int) -> Vector2:
+	var aim := player.aim_dir
+	if guard.part != MeleeGuard.Part.COUNTER:
+		var out := minf(guard.progress / (MeleeGuard.RAISED * WHIP_LASH_BY), 1.0)
+		var angle := lerp_angle(PI * 0.5, Vector2(aim.x * facing, aim.y).angle(), 1.0 - (1.0 - out) * (1.0 - out))
+		_lash_from = nozzle + Vector2(cos(angle) * facing, sin(angle)) * lerpf(_weapon.melee_length * WHIP_IDLE_SHARE, WHIP_LASH_REACH, out * out)
+		return _lash_from
+	var u := inverse_lerp(MeleeGuard.STRUCK, MeleeGuard.COUNTER, guard.progress)
+	if is_instance_valid(player.whip_catch.snagged):  # 捲到人：黏在他手上往回扯，扯完就鬆開垂下來
+		if u >= WhipCatch.THROW_AT:
+			return _lash_from.lerp(nozzle + Vector2(facing * 14.0, 30.0), 0.2)
+		_coil = player.whip_catch.snag_point()
+		_coil_axis = player.whip_catch.snag_axis()
+		_lash_from = _coil
+		return _coil
+	if u < WhipCatch.THROW_AT:
+		# 圓心在胸前固定的地方：手會壓得很低，跟著手的話子彈會被甩到地板上。
+		var half := minf(u / WHIP_CIRCLE_BY, 1.0)
+		var turn := -PI * 0.5 - PI * half * half * (3.0 - 2.0 * half)
+		var middle := player.global_position + Vector2(0.0, -Player.BODY_SIZE.y * WHIP_CIRCLE_UP) + aim * WHIP_CIRCLE_AHEAD
+		var circle := middle + Vector2(cos(turn) * facing, sin(turn)) * WHIP_CIRCLE_HALF
+		_lash_from = _lash_from.lerp(circle, minf(half * 4.0, 1.0))
+		if u < WHIP_CIRCLE_BY:
+			return _lash_from
+	var thrown := clampf(inverse_lerp(WHIP_CIRCLE_BY, WHIP_THROWN_BY, u), 0.0, 1.0)
+	return _lash_from.lerp(nozzle + aim * WHIP_THROW_REACH, thrown * thrown * (3.0 - 2.0 * thrown))
 
 
 ## 雙手武器另一隻手要握的地方（世界座標）；現在沒有在畫、或單手武器不在做雙手招式時回傳 false。
@@ -509,18 +566,23 @@ func drawn_tip() -> Vector2:
 	return _origin + _direction * minf(_tip * _shortened, _shown_tip)
 
 
-## 架著的時候擋得到子彈的那一段（世界座標）：整支武器從柄尾到刃尖；鞭子是轉出來的那一圈，從上緣到下緣；
+## 架著的時候擋得到子彈的那一段（世界座標）：整支武器從柄尾到刃尖；鞭子是身前鞭梢掃過的那一條線；
 ## 錘頭立在身前當盾的，是錘頭的那一面。
 func guard_from() -> Vector2:
 	if _shields_with_head():
 		return drawn_tip() + _direction.orthogonal() * _half_width
-	return drawn_tip() + Vector2.UP * WHIP_SPIN_RADIUS if _is_whip() else _origin - _direction * _butt * _shortened
+	return drawn_tip() + _catch_line(-1.0) if _is_whip() else _origin - _direction * _butt * _shortened
 
 
 func guard_to() -> Vector2:
 	if _shields_with_head():
 		return drawn_tip() - _direction.orthogonal() * _half_width
-	return drawn_tip() + Vector2.DOWN * WHIP_SPIN_RADIUS if _is_whip() else drawn_tip()
+	return drawn_tip() + _catch_line(1.0) if _is_whip() else drawn_tip()
+
+
+func _catch_line(side: float) -> Vector2:
+	var aim := _visual.player.aim_dir
+	return aim * WHIP_CATCH_AHEAD + Vector2.DOWN * WHIP_CATCH_HALF * side
 
 
 func _shields_with_head() -> bool:
@@ -736,6 +798,12 @@ func _stop_at_floor(floor_y: float) -> void:
 	_angle = limit if cos(_angle) >= 0.0 else PI - limit
 
 
+## 命中頓幀：這一格的鞭子在定住之前就畫好了（畫在兩格之間），身體卻停在這一格的終點，所以定住時重畫一次。
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_DISABLED:
+		queue_redraw()
+
+
 ## 這裡只畫軟鞭（握把是圖，鞭身自己畫）；其他武器的光在 Emission，刀身在 ReflectiveBase。
 func _draw() -> void:
 	if not _shown or _weapon == null or not _draws_whip():
@@ -744,6 +812,24 @@ func _draw() -> void:
 	inverse.origin += inverse.basis_xform(_visual.drawn_offset())
 	MeleeArt.draw(self, inverse * _origin, inverse.basis_xform(_direction).normalized(), _weapon, _glow(), 1.0, 0.0, MeleeArt.EMISSION)
 	_whip.draw(self, inverse, _weapon.color, minf(_glow(), WHIP_GLOW_MAX), _visual.drawn_fraction())
+	if _coil.is_finite() and _whip.tip().distance_to(_coil) < WHIP_COIL_NEAR:
+		_draw_coil(inverse)
+
+
+## 鞭梢纏在他手上的那幾圈（只畫看得到的那一面），順著他的前臂排。
+func _draw_coil(to_local: Transform2D) -> void:
+	var along := to_local.basis_xform(_coil_axis)
+	var color := LightKit.glow(_weapon.color.lerp(Color.WHITE, 0.3), minf(_glow(), WHIP_GLOW_MAX))
+	var ring_size := _visual.player.whip_catch.ring_size()
+	var arc := PackedVector2Array()
+	arc.resize(7)
+	for ring in WHIP_COILS:
+		var middle := to_local * _coil + along * (float(ring) - (WHIP_COILS - 1) * 0.5) * 1.3
+		for i in arc.size():
+			var turn := PI * float(i) / (arc.size() - 1)
+			arc[i] = middle + along.orthogonal() * cos(turn) * ring_size.x + along * sin(turn) * ring_size.y
+		draw_polyline(arc, SoftWhip.INK, SoftWhip.TIP_WIDTH + SoftWhip.INK_WIDTH)
+		draw_polyline(arc, color, SoftWhip.TIP_WIDTH)
 
 
 func _is_whip() -> bool:

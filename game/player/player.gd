@@ -13,6 +13,10 @@ const DASH_STRIKE_CARRY := 0.15  # 閃避到敵人面前就出手時留下的速
 const PLAYER_SOUND_ID := &"player"
 ## 一次掉這麼多格血以上就是重傷：受傷聲換成較重的一組（BG-109）。一般敵人一下扣一格，重擊、爆炸、頭目扣兩格以上。
 const HEAVY_HURT_POINTS := 2
+const TAP_GUARD_TEXT: Dictionary[String, String] = {
+	"en": "Tap {block} just before a hit lands. This weapon can't hold a guard.",
+	"ja": "攻撃が当たる直前に {block} を押す。この武器は構え続けられない。",
+}
 const GUARD_TIMING_TEXT: Dictionary[String, String] = {
 	"ja": "当たる直前に {block}。",
 	"en": "Press {block} right before it hits.",
@@ -240,6 +244,11 @@ var _block_time := 0.0
 var _since_block_release := 10.0
 var _window_scale := 1.0
 static var _block_hint_shown := false
+static var _tap_hint_shown := false
+## 只能按一下的格擋（招式組 guard 的 tap，鞭子）：這一下抓到東西沒有、甩空之後還要多久才能再按。
+var whip_catch: WhipCatch
+var _tap_caught := false
+var _tap_rest_left := 0.0
 const PARRY_WINDOW_MIN := 0.14
 const PARRY_WINDOW_MAX := 0.22
 var _render_previous_position := Vector2.ZERO
@@ -310,6 +319,8 @@ func _ready() -> void:
 	hurtbox.setup(Combat.Team.PLAYER, health, Vector2.ZERO)
 	hurtbox.hit_material = &"player"  # 材質層不發聲：玩家被打的聲音由下面的受傷聲負責，一聽就知道是自己
 	hurtbox.guard = _guard
+	whip_catch = WhipCatch.new(self)
+	hurtbox.catcher = whip_catch.take
 	hurtbox.cover = _cover
 	hurtbox.presents_own_guard_feedback = true  # 盾的普通格擋、反彈、破防由玩家自己播回饋
 	_update_hurtbox_shape()
@@ -1516,6 +1527,10 @@ func _update_blocking() -> void:
 	if _noncombat_room:
 		return
 	var pressed := Input.is_action_pressed(&"block") and _guard_lockout_left <= 0.0
+	var tap: Variant = melee.guard_move().get("tap")
+	if tap != null:  # 按住沒有用、早點放開也一樣：一鞭就擋完美格擋的那一段時間
+		_show_tap_hint()
+		pressed = _guard_lockout_left <= 0.0 and (_block_time <= parry_window_length() if is_blocking else Input.is_action_just_pressed(&"block") and _tap_rest_left <= 0.0)
 	if pressed and not Unlocks.has(&"block"):
 		pressed = false
 		if Input.is_action_just_pressed(&"block"):
@@ -1527,9 +1542,12 @@ func _update_blocking() -> void:
 		_end_melee(not melee.guard_move().is_empty())
 		_block_time = 0.0
 		# 放開後很快又舉盾：完美格擋窗口縮短，不能狂按亂彈。
-		_window_scale = tuning.parry_window_repeat_scale if _since_block_release < tuning.parry_repeat_time else 1.0
+		_tap_caught = false
+		_window_scale = tuning.parry_window_repeat_scale if tap == null and _since_block_release < tuning.parry_repeat_time else 1.0
 	if is_blocking and not wants:
 		_since_block_release = 0.0
+		if tap != null and not _tap_caught:
+			_tap_rest_left = float(tap)
 	is_blocking = wants
 	hurtbox.reflect_direction = aim_dir
 
@@ -1537,6 +1555,7 @@ func _update_blocking() -> void:
 func _tick_guard(delta: float) -> void:
 	_guard_lockout_left = maxf(0.0, _guard_lockout_left - delta)
 	_since_block_release += delta
+	_tap_rest_left = maxf(0.0, _tap_rest_left - delta)
 	_contact_block_left = maxf(0.0, _contact_block_left - delta)
 	if is_blocking:
 		_block_time += delta
@@ -1547,6 +1566,13 @@ func _tick_guard(delta: float) -> void:
 	elif not is_blocking and guard < guard_stats.guard_max():
 		guard = minf(guard_stats.guard_max(), guard + guard_stats.guard_regen_per_second() * delta)
 		_emit_guard()
+
+
+func _show_tap_hint() -> void:
+	if _tap_hint_shown:
+		return
+	_tap_hint_shown = true
+	EventBus.toast_requested.emit(StoryLocale.optional_text(TAP_GUARD_TEXT, Story.language, "快被打中時按一下 {block}。這把武器不能按住格擋。"))
 
 
 func is_parry_window() -> bool:
@@ -1592,7 +1618,13 @@ func _guard(info: DamageInfo) -> Hurtbox.Guard:
 	var impact := _visual.guard_impact_world(directional_point, info.contact_point if info.is_projectile else Vector2.INF, incoming)
 	var approach := directional_point - center
 	hurtbox.reflect_from = _clear_point(center, impact) if _visual.guards_with_weapon() else Vector2.INF
-	if _block_time + early <= parry_window_length():
+	var tapped := melee.guard_move().has("tap")
+	if tapped and _block_time > parry_window_length():
+		return Hurtbox.Guard.NONE
+	if tapped and _tap_caught:  # 同一鞭捲到的第二樣東西：一起捲走，不再演一次、不再加倍
+		return Hurtbox.Guard.REFLECT if info.is_projectile else Hurtbox.Guard.BLOCK
+	if tapped or _block_time + early <= parry_window_length():
+		_tap_caught = true
 		_on_parry(info, impact, approach)
 		return Hurtbox.Guard.REFLECT if info.is_projectile else Hurtbox.Guard.BLOCK
 	_on_block(info, impact, approach)
@@ -1637,6 +1669,10 @@ func _on_parry(info: DamageInfo, at: Vector2, approach := Vector2.ZERO) -> void:
 		if enemy != null:
 			enemy.stun(tuning.parry_stun)
 			enemy.velocity.x = signf(enemy.global_position.x - global_position.x) * 160.0
+			var pull := float(melee.guard_move().get("pull", 0.0))
+			if pull > 0.0:
+				enemy.velocity.x = 0.0
+				whip_catch.snag(enemy, pull)
 			var thrust := float(melee.guard_move().get("launch", 0.0)) if _visual.guards_with_weapon() else 0.0
 			if thrust > 0.0:
 				var launch := LaunchData.new()

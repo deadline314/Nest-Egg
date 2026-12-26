@@ -110,6 +110,7 @@ func _arm(weapon: WeaponData) -> void:
 	player.aim_dir = aim
 	AimInput.using_gamepad = true
 	AimInput._last_stick_dir = aim
+	MeleeMotionChecks.from_same_stance(player)
 	await settle(40)
 
 
@@ -174,7 +175,7 @@ func _trace(weapon: WeaponData, set: MeleeSet, id: String) -> Dictionary:
 		summary["sink"] = 0.0  # 輕武器的空中招在這裡是站著量的，砍到腳下是本來的動作；落地才砸的招照樣檢查
 	summary["weapon"] = weapon.id
 	summary["move"] = id
-	summary["problems"] = MeleeMotionChecks.problems(summary, MeleeMove.hits(attack).size(), MeleeMove.hands(attack) == 2, float(attack["range"]),
+	summary["problems"] = MeleeMotionChecks.problems(summary, MeleeMove.hits(attack).size(), MeleeMove.hands(attack) == 2, 0.0 if attack.get("yank", false) else float(attack["range"]),
 			bool(set.hold().get("loop", false)) and str(set.hold().get("attack", "")) == id)
 	return {"summary": summary, "frames": frames}
 
