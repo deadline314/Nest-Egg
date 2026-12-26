@@ -1415,6 +1415,7 @@
   "art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__shutter_graffiti.png": {"sha": "a8bffa3d979682f1", "verdict": "ok", "read": "marks", "text": "「欠」"},
   "art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__trash_bags.png": {"sha": "dec93e5d2a71d10b", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/back_alley/back_alley__fire_door.png": {"sha": "4afbc95a9ff6088f", "verdict": "none", "read": "whole"},
+  "art/environment/scene_props/back_alley/back_alley__low_crate.png": {"sha": "365d09b84f8fa595", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/back_alley/back_alley__wok_range.png": {"sha": "baf52dda7dc82b51", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/basement/basement__anchor_chair.png": {"sha": "b86e76bffeec0758", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/basement/basement__anchor_helmet.png": {"sha": "9a5d1af06c8b566d", "verdict": "none", "read": "whole"},

@@ -668,6 +668,10 @@ func _update_melee_pose(delta: float) -> void:
 			_input.action = &"rin.shouldered_up" if player.facing == player.shouldered else &"rin.shouldered_back"
 			_input.action_t = 1.0
 		return
+	if player.being_lowered:   # 手扶著他，腿垂著，腳尖先碰地
+		_input.action = &"rin.set_down"
+		_input.action_t = 1.0
+		return
 	if _update_carry_pose():
 		return
 	player.melee.guard.tick(delta, player.is_blocking and shows_melee_weapon(), player.melee.is_active() or _input.staggered or _input.dead, player.melee.guard_move())
@@ -956,7 +960,7 @@ func arrive() -> void:
 
 
 func _sync_aim_pose(aim: Vector2) -> void:
-	var on_floor := (player.is_on_floor() or _arriving) and player.shouldered == 0
+	var on_floor := (player.is_on_floor() or _arriving) and player.shouldered == 0 and not player.being_lowered
 	_input.on_floor = on_floor
 	_input.read_floor(player.global_position, on_floor)
 	_input.aim_dir = aim

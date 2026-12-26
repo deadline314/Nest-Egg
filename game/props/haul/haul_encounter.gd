@@ -75,7 +75,8 @@ const TURNED_SECONDS := 2.3
 const NEAR_DOOR := 230.0
 const BREAK_FREE_HOLD := 1.6
 const BREAK_FREE_TAPS := 7
-const LOWER_SECONDS := 0.45
+const LOWER_SECONDS := 0.55
+const SET_DOWN_IMPACT := 0.7
 const FADE_SECONDS := 0.4
 ## 她跑進下一段的時候，他正在做這些事才會停下來演一段（抱著人、撲出去的那一下不停）。
 const CAN_PAUSE: Array[Phase] = [Phase.AWAY, Phase.GLOW, Phase.ARRIVE, Phase.STALK, Phase.TELL, Phase.MISS, Phase.SWING, Phase.SMOKE, Phase.CIRCLE, Phase.CALL, Phase.LEAVE]
@@ -85,7 +86,13 @@ const FIRST_SLOW := 2.0
 const GLOW_HEAD_START := 0.75
 ## 她到了之後：彎腰鋪外套多久、直起身看她到什麼時候才轉身走。
 const LAY_SECONDS := 0.7
-const FAREWELL_SECONDS := 2.0
+const FAREWELL_SECONDS := 1.6
+## 離鐵門這麼近時收傘、推門。
+const DOOR_FROM := 52.0
+## 進了門往樓梯上走幾秒、走到多小、上了多高。
+const CLIMB_SECONDS := 1.5
+const CLIMB_SIZE := 0.62
+const CLIMB_RISE := 13.0
 ## 放下她之後做的小事：手停在哪個姿勢、多久；做到一半她就可以走。
 const ACTS := [[&"tend", 1.7], [&"cover", 2.1], [&"give", 1.8]]
 const ACT_HOLDS_HER := 0.9
@@ -151,6 +158,7 @@ var _helper_door: HaulDoor
 var _helper_stand: Array = []
 var _called := false
 var _brought := false
+var _climb := 0.0
 var _curtain: ColorRect
 var _drawn := false
 var _doors: Array[HaulDoor] = []
@@ -676,7 +684,7 @@ func _arrive() -> void:
 				if fall < 1.0:
 					return
 				Fx.dust(_from, 9, 90.0)
-				Fx.shake(3.0, 0.22, Vector2.DOWN, _from)
+				Feel.shake(3.0, 0.22, Vector2.DOWN, _from)
 				Sfx.play(&"land_wet", 0.0)
 				_land()
 		"door":
@@ -1022,6 +1030,7 @@ func _blocked_ahead() -> bool:
 func _off_shoulder() -> void:
 	_curtain.color.a = 0.0
 	player.shouldered = 0
+	player.being_lowered = false
 	player.z_index = WorldLayers.PLAYER_Z
 
 
@@ -1044,6 +1053,7 @@ func _begin_lower() -> void:
 	_from = player.global_position
 	_off_shoulder()
 	player.set_avoidance_held(true)
+	player.being_lowered = true
 	_act = -1
 	if not _turned:
 		_act = mini(carried, ACTS.size() - 1)
@@ -1062,7 +1072,9 @@ func _lower() -> void:
 	player.global_position = _from.lerp(_beside(_side * _set_down_x()), out)
 	if out < 1.0:
 		return
+	player.being_lowered = false
 	player.teleport_to(player.global_position)
+	(player._visual as PlayerVisual).notify_land(SET_DOWN_IMPACT)   # 膝蓋彎一下才站直
 	Sfx.play(&"haul_set_down")
 	if _act < 0:
 		player.set_avoidance_held(false)
@@ -1182,7 +1194,7 @@ func cut_lamp(column: int) -> void:
 	Lamp.cut_farthest(0.0, column * TILE, (column + 1) * TILE)
 
 
-## 她到了。自己跑到的話，他已經在台階旁邊彎著腰把外套鋪好；是他送到的，走回去時順手鋪上。鋪好就走進暗處，不再回來。
+## 她到了：他把外套鋪在木箱上（自己跑到的話，他已經彎著腰在鋪），鋪好收起傘，走進鐵門，門在他身後關上，不再回來。
 func _begin_farewell(here := false) -> void:
 	_retire(here)
 	_brought = here
@@ -1201,24 +1213,46 @@ func _begin_farewell(here := false) -> void:
 
 
 func _farewell(delta: float) -> void:
-	if _time < LAY_SECONDS:
-		porter.show_body(1.0 if _brought else minf(1.0, _time / 0.3))
-		return
-	if not _coat_prop.visible and (not _brought or _x() <= _px(float(_spec["coat"]))):
+	if not _coat_prop.visible:
+		_lay_it_down(delta)
+	elif _time >= FAREWELL_SECONDS:
+		_go_in(delta)
+
+
+func _lay_it_down(delta: float) -> void:
+	porter.show_body(1.0 if _brought else minf(1.0, _time / 0.3))
+	if porter.stance != &"lay":
+		if _walk(_px(float(_spec["coat"])), 46.0, delta):
+			_time = 0.0
+			return
+		porter.take(&"lay", 0.3)
+	if _time >= LAY_SECONDS:
 		_lay_coat()
-		if not _brought:
-			porter.take(&"over", 0.3)
-	if _time < FAREWELL_SECONDS and not _brought:
+		porter.take(&"over", 0.3)
+
+
+func _go_in(delta: float) -> void:
+	var door: Portal = (get_parent() as Level)._portals.get(StringName(str(_spec["way_out"])))
+	var to := door.global_position.x if door != null else _px(float(_spec["door"]))
+	if absf(to - _x()) > 2.0:   # 到了門口就保持原來的方向走進去
+		_look(1 if to > _x() else -1)
+	if door != null and absf(to - _x()) < DOOR_FROM and not door.is_door_open():
+		porter.take(&"stand", 0.3)   # 傘收起來才過得了門
+		door.open_door()
+	if _walk(to, 46.0, delta):
 		return
-	var gone := clampf((_time - FAREWELL_SECONDS - 1.4) / 1.4, 0.0, 1.0)
-	_look(-1 if _brought else 1)
-	_walk(_x() + _side * 60.0, 46.0, delta)
-	porter.show_body(1.0 - gone)
-	porter.show_lantern(1.0 - gone)
-	if gone >= 1.0:
+	_climb += delta / CLIMB_SECONDS
+	porter.walking(true)
+	porter.scale = Vector2.ONE * lerpf(1.0, CLIMB_SIZE, _climb)   # 門裡的樓梯往裡面去：越走越小、越暗
+	porter.position = porter.actor.position * (1.0 - porter.scale.x) + Vector2(0.0, -CLIMB_RISE * _climb)
+	if _climb > 0.6 and door != null:
+		door.close_door()
+	porter.show_body(1.0 - smoothstep(0.35, 1.0, _climb))
+	porter.show_lantern(porter.shown)
+	if _climb >= 1.0:
 		_vanish()
-		_lay_coat()
 		_set_phase(Phase.GONE)
+		_coat.set_local_available(true)
 		set_physics_process(false)
 
 
@@ -1229,7 +1263,6 @@ func _lay_coat() -> void:
 	show_rail_coat(false)
 	_coat_prop.modulate = LAID_COAT_TINT
 	_coat_prop.show()
-	_coat.set_local_available(true)
 
 
 func _retire(delivered: bool) -> void:
@@ -1286,6 +1319,7 @@ func restore_state(value: Variant) -> void:
 		_retire(false)
 		_lay_coat()
 		_set_phase(Phase.GONE)
+		_coat.set_local_available(true)
 		set_physics_process(false)
 		return
 	stretch = clampi(int(value.get("stretch", 0)), 0, (_spec["stretches"] as Array).size() - 1)

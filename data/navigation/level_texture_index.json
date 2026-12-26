@@ -3841,7 +3841,7 @@
 		"res://data/levels/ch5_basement_stair.tres": {
 			"layout": "res://data/levels/ch5_basement_stair_map.json",
 			"level_sha256": "eb5e3998d1988c47343d2f9d32f30687b7f801f34a9f25e49568e781120bd0e7",
-			"layout_sha256": "8402af59511441200a6f45451481f73f8e6edf60d2c17270df4adb404bb2b6a5",
+			"layout_sha256": "f83b0c3513a278a91836f2572f3ec85898e98632650bf335d9563d03fde22eb7",
 			"paths": {
 				"res://art/environment/scene_props/back_alley/back_alley__wok_range.png": true,
 				"res://art/environment/scene_props/back_alley/back_alley__wok_range_n.png": false,
@@ -3855,9 +3855,9 @@
 				"res://art/environment/scene_props/rain_chase_alley/rain_chase_alley__pallet_pile.png": true,
 				"res://art/environment/scene_props/rain_chase_alley/rain_chase_alley__pallet_pile_n.png": false,
 				"res://art/environment/scene_props/rain_chase_alley/rain_chase_alley__pallet_pile_glow.png": false,
-				"res://art/environment/scene_props/basement_door/basement_door__concrete_steps.png": true,
-				"res://art/environment/scene_props/basement_door/basement_door__concrete_steps_n.png": false,
-				"res://art/environment/scene_props/basement_door/basement_door__concrete_steps_glow.png": false,
+				"res://art/environment/scene_props/back_alley/back_alley__low_crate.png": true,
+				"res://art/environment/scene_props/back_alley/back_alley__low_crate_n.png": false,
+				"res://art/environment/scene_props/back_alley/back_alley__low_crate_glow.png": false,
 				"res://art/environment/scene_props/basement_door/basement_door__grey_coat_on_steps.png": true,
 				"res://art/environment/scene_props/basement_door/basement_door__grey_coat_on_steps_n.png": false,
 				"res://art/environment/scene_props/basement_door/basement_door__grey_coat_on_steps_glow.png": false,

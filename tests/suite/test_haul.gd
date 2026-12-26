@@ -332,6 +332,9 @@ func _test_crate_turns_him() -> void:
 	if crate != null:
 		crate._on_released(DamageInfo.new())
 		await _until([HaulEncounter.Phase.LOWER], 12.0)
+		check(_level.player.being_lowered, "her legs hang while he lowers her")
+		await _until([HaulEncounter.Phase.LEAVE, HaulEncounter.Phase.ACT, HaulEncounter.Phase.AWAY], 4.0)
+		check(not _level.player.being_lowered, "and she stands again once her feet are down")
 		check(_haul._x() > 93.0 * TILE and _haul.carried == 0, "with the way back blocked he carries her forward instead")
 	await end_level(_level)
 
@@ -410,7 +413,18 @@ func _test_resume() -> void:
 func _test_running_past() -> void:
 	await _open(159.0)
 	check(await _until([HaulEncounter.Phase.FAREWELL], 2.0), "reaching the door is enough")
-	check(await _until([HaulEncounter.Phase.GONE], 9.0), "he lays the coat down and leaves")
+	var door: Portal = _level._portals[&"stair_basement"]
+	var opened := false
+	var last_seen := INF
+	for i in 9 * 60:
+		await physics_frames(1)
+		opened = opened or door.is_door_open()
+		if _haul.phase == HaulEncounter.Phase.GONE:
+			break
+		if _haul.porter.shown > 0.05:
+			last_seen = _haul._x()
+	check(_haul.phase == HaulEncounter.Phase.GONE, "he lays the coat down and leaves")
+	check(opened and not door.is_door_open() and absf(last_seen - door.global_position.x) < 6.0, "through the iron door, which shuts behind him (last seen %.0f px away)" % absf(last_seen - door.global_position.x))
 	check(not GameState.has_flag(&"ch5_haul_set_down_at_door") and _haul._coat_prop.visible, "she got there on her own")
 	await end_level(_level)
 	GameState.set_flag(&"ch5_bian_coat_identified")

@@ -103,6 +103,8 @@ var cart_drive := NAN
 var _avoidance_held := false
 ## 被人扛在肩上（NE-559）：扛的人朝哪一邊（0 是沒有）。位置由扛的人決定，她只剩手能動，可以瞄準開槍。
 var shouldered := 0
+## 正被人從肩上放下來：兩腳還沒碰到地。
+var being_lowered := false
 ## 被扛著時她垂在他背後，按下射擊才撐起上身、把槍拿出來；放開這麼久之後又垂回去。
 const SHOULDER_DRAW := 1.0
 var shoulder_draw := 0.0

@@ -183,15 +183,15 @@
     {"id": "basement_door__junk_pile", "x": 66, "y": 23},
     {"id": "back_alley__fire_door", "x": 100, "y": 23},
     {"id": "rain_chase_alley__pallet_pile", "x": 99, "y": 23},
-    {"id": "basement_door__concrete_steps", "x": 159, "y": 35},
-    {"id": "basement_door__grey_coat_on_steps", "x": 159, "y": 33, "dx": 0.8, "dy": 6.6, "support": "prop", "support_id": "basement_door__concrete_steps", "support_x": 159, "support_dy": 10.6}
+    {"id": "back_alley__low_crate", "x": 159, "y": 35},
+    {"id": "basement_door__grey_coat_on_steps", "x": 159, "y": 34, "dx": 0.8, "dy": -6.75, "support": "prop", "support_id": "back_alley__low_crate", "support_x": 159, "support_dy": 3}
   ],
   "regions": [
     {"x0": 52, "x1": 87, "y0": 0, "y1": 12, "material": "brick_storey"},
-    {"x0": 50, "x1": 51, "y0": 0, "y1": 14, "material": "brick"},
-    {"x0": 86, "x1": 87, "y0": 13, "y1": 19, "material": "brick"},
     {"x0": 96, "x1": 97, "y0": 19, "y1": 19, "material": "brick"},
     {"x0": 104, "x1": 105, "y0": 0, "y1": 20, "material": "brick"},
+    {"x0": 50, "x1": 51, "y0": 0, "y1": 14, "material": "poured_concrete"},
+    {"x0": 86, "x1": 87, "y0": 13, "y1": 19, "material": "poured_concrete"},
     {"x0": 64, "x1": 87, "y0": 18, "y1": 18, "material": "poured_concrete_warm"},
     {"x0": 96, "x1": 105, "y0": 18, "y1": 18, "material": "poured_concrete_warm"},
     {"x0": 52, "x1": 63, "y0": 19, "y1": 23, "material": "brick_stairs", "stairs": true},

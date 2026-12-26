@@ -586,6 +586,7 @@
   "basement__notebook_desk": "table",
   "back_alley__wok_range": "appliance",
   "back_alley__fire_door": "door",
+  "back_alley__low_crate": "floor_item",
   "basement_door__caged_bulb": "wall_decor",
   "basement_door__concrete_steps": "steps",
   "basement_door__grey_coat_on_steps": "floor_item",

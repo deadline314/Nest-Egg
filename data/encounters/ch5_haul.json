@@ -52,6 +52,7 @@
     {"id": "stair_ladder", "kind": "ladder", "cells": [120, 121, 23, 23], "use": [122, 23]}]}
  ],
  "door": 162,
+ "way_out": "stair_basement",
  "coat": 160.6,
  "words": {
   "free": {"text": "{interact} 掙脫", "ja": "{interact} 振りほどく", "en": "{interact} Break free"},

@@ -7,6 +7,14 @@
   "who": "餐廳的廚師",
   "use": "炒菜，一口還開著小火"
  },
+ "back_alley__low_crate": {
+  "m": 0.75,
+  "kind": "still",
+  "why": "送進地下室的貨箱，卸在門邊",
+  "made_of": ["wood"],
+  "who": "送貨的人",
+  "use": "裝檔案夾和燈泡，搬空了就留在門口"
+ },
  "back_alley__fire_door": {
   "m": 1.99,
   "kind": "still",
@@ -2637,22 +2645,14 @@
   "use": "一筆一筆記誰付了錢",
   "no_impact": "凜要翻開的帳本"
  },
- "basement_door__concrete_steps": {
-  "m": 1.06,
-  "kind": "still",
-  "why": "下地下室",
-  "made_of": ["stone"],
-  "who": "蓋房子時就有",
-  "use": "往地下室的台階"
- },
  "basement_door__grey_coat_on_steps": {
   "m": 0.39,
   "kind": "still",
-  "why": "灰外套鋪在樓梯上",
+  "why": "灰外套鋪在地下室門邊的木箱上",
   "made_of": ["cloth"],
-  "who": "老K",
-  "use": "鋪在濕台階上給人躺",
-  "no_impact": "人躺過的外套，留在原地"
+  "who": "穿灰外套的人",
+  "use": "送她到門口以後留給她的外套",
+  "no_impact": "要翻看衣領的外套，留在原地"
  },
  "revival_room__steel_locker": {
   "m": 1.58,

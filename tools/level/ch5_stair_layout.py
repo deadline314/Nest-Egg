@@ -61,8 +61,11 @@ def _lights(alley):
 def _masonry(alley):
     """實心的地方是什麼做的：廚房那棟是紅磚，樓上有窗；樓板是水泥；樓梯是磚砌的外面抹水泥，踏面磨舊了。"""
     alley.region(52, 87, 0, 12, "brick_storey")
-    for x0, x1, y0, y1 in ((50, 51, 0, 14), (86, 87, 13, 19), (96, 97, 19, 19), (104, 105, 0, 20)):
+    for x0, x1, y0, y1 in ((96, 97, 19, 19), (104, 105, 0, 20)):
         alley.region(x0, x1, y0, y1, "brick")
+    # 隔開室內外的牆：後面的牆也是磚，同一種磚會看起來像一條影子，抹了水泥才看得出是一道牆。
+    for x0, x1, y0, y1 in ((50, 51, 0, 14), (86, 87, 13, 19)):
+        alley.region(x0, x1, y0, y1, "poured_concrete")
     alley.region(64, 87, 18, 18, "poured_concrete_warm")
     alley.region(96, 105, 18, 18, "poured_concrete_warm")
     for x0, row, count in STEPS:
@@ -144,10 +147,10 @@ def _alley(kit):
     alley.facade_ambient = (0.7, 0.82, 1.0, 0.7)   # 很暗的夜巷：門、窗、陽台的輪廓要認得出來
     alley.zone(0, "alley_calm")
     alley.zone(112, "alley_fog", 10)
-    alley.prop("basement_door__concrete_steps", COAT_POINT[1] - 1, y=BOTTOM - 1)
-    # 攤在台階最上面那一塊，右邊的袖口垂到下一級。
-    alley.prop("basement_door__grey_coat_on_steps", COAT_POINT[1] - 1, y=BOTTOM - 3, dx=0.8, dy=6.6, support="prop",
-               support_id="basement_door__concrete_steps", support_x=COAT_POINT[1] - 1, support_dy=10.6)
+    alley.prop("back_alley__low_crate", COAT_POINT[1] - 1, y=BOTTOM - 1)
+    # 身片攤在箱面上，右邊的袖口垂在箱子前面。
+    alley.prop("basement_door__grey_coat_on_steps", COAT_POINT[1] - 1, y=BOTTOM - 2, dx=0.8, dy=-6.75, support="prop",
+               support_id="back_alley__low_crate", support_x=COAT_POINT[1] - 1, support_dy=3)
     alley.features = {
         "landmark": "最底下地下室門口的籠燈。",
         "loop": "沿原路往上回到後巷。",

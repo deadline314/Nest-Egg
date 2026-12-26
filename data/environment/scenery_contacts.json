@@ -2492,6 +2492,21 @@
       1.0
     ]
   },
+  "back_alley__low_crate": {
+    "spans": [
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
   "back_alley__wok_range": {
     "spans": [
       [

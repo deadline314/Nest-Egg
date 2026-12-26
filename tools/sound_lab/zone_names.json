@@ -3,6 +3,7 @@
  "zones": {
   "alarm": "警報中的區域",
   "alley_calm": "電話亭巷與廣播站屋頂",
+  "alley_fog": "地下室後巷的霧",
   "basement_amber": "地下室檔案間",
   "atropos_dark": "清掃工作廊（停電）",
   "blackout": "停電的下層港區",
