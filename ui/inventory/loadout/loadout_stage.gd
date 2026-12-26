@@ -24,8 +24,10 @@ const GUN_TILT := deg_to_rad(-7.0)
 ## 第二層：武器放在哪、放多大。
 const APART_AT := Vector2(352, 176)
 const APART_BOX := Vector2(456, 128)
-## 第三層：選到的位置放在哪；武器一個像素幾個畫面單位；身上放大幾倍。
-const CLOSE_AT := Vector2(284, 96)
+## 第三層：選到的那一塊放在哪；武器一個像素幾個畫面單位（長的零件退遠一點，整塊放得進清單左邊）；身上放大幾倍。
+const CLOSE_AT := Vector2(246, 124)
+const CLOSE_WIDTH := 290.0
+const CLOSE_FAR := 0.3
 ## 身上的位置放在哪；各自的左右位置寫在資料的 close_x，左下的說明和右邊的清單才不會壓在她身上。
 const CLOSE_BODY_AT := Vector2(270, 148)
 const CLOSE_GUN := 0.5
@@ -154,10 +156,10 @@ func apart(at_once := false) -> void:
 func close_gun(slot: StringName, at_once := false) -> void:
 	_slot = slot
 	_on_body = false
-	gun.open(false, true)
-	var at := gun.transform * gun.anchor(slot)
-	gun.open(true, at_once or shot == Shot.APART)
-	_go(Shot.CLOSE, View.new(at, CLOSE_AT, CLOSE_GUN / gun.scale.x), at_once)
+	gun.open(false, at_once)  # 靠近時整把合起來，換的零件才真的裝到槍上
+	var piece := gun.piece(slot)
+	var zoom := clampf(CLOSE_WIDTH / piece.size.x, CLOSE_FAR, CLOSE_GUN)
+	_go(Shot.CLOSE, View.new(gun.transform * piece.get_center(), CLOSE_AT, zoom / gun.scale.x), at_once)
 
 
 func close_body(slot: StringName, at_once := false) -> void:

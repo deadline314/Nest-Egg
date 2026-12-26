@@ -29,7 +29,7 @@
 | 細嘴 | 鐵砂更集中，中距離也能造成傷害。<br>散弾がまとまり、中距離でも効く。<br>Pellets stay together and still hurt at mid range. | 近距離一次只能命中一個敵人。<br>近くでは一度に一人にしか当たらない。<br>Up close, it only hits one enemy at a time. |
 | 電叉 | 命中的機械敵人會短暫硬直。<br>当たった機械が一瞬止まる。<br>Machines you hit stop for a moment. | 對人的傷害較低。<br>人へのダメージは低い。<br>Does less damage to people. |
 | 轟門機 | 長按後放開：擊飛敵人。<br>長押しして放すと、相手を吹き飛ばす。<br>Hold and release to blast someone back. | 每次消耗 2 發子彈。<br>一度に2発使う。<br>Uses two shells. |
-| 清倉 | 長按後放開：射出剩下的所有子彈。<br>長押しして放すと、残りの弾を全部撃つ。<br>Hold and release to fire every shell left. | 之後要從第 1 發開始裝填。<br>そのあと、1発目から込め直す。<br>You then reload from the first shell. |
+| 清倉 | 長按後放開：射出所有子彈。<br>長押しして放すと、残りの弾を全部撃つ。<br>Hold and release to fire every shell left. | 之後要從第 1 發開始裝填。<br>そのあと、1発目から込め直す。<br>You then reload from the first shell. |
 | 長管 | 可以裝 8 發子彈。<br>8発入る。<br>Holds eight shells. | 裝滿需要的時間較長。<br>満タンにするまで時間がかかる。<br>Takes longer to fill. |
 | 吊車簧 | 在空中開槍，會往反方向移動。<br>空中で撃つと、撃った方向と反対へ飛ぶ。<br>Firing in the air pushes you the opposite way. | 在地面開槍會後退半步。<br>地上で撃つと、半歩下がる。<br>Firing on the ground pushes you back half a step. |
 | 半截托 | 更換到這把槍的速度更快。第 2 級：衝刺不會中斷換彈。<br>この銃への持ち替えが速い。レベル2：ダッシュしてもリロードが続く。<br>Quick to switch to. Level 2: dashing doesn't interrupt a reload. | 鐵砂的散佈較大。<br>散弾が広く散る。<br>Pellets spread wider. |

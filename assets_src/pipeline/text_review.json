@@ -3054,6 +3054,7 @@
   "art/items/menu/mono_whip.png": {"sha": "d5531ae81e9b566b", "verdict": "none", "read": "whole"},
   "art/items/menu/parts/spread_choke.png": {"sha": "07e1fde012a2b613", "verdict": "none", "read": "whole"},
   "art/items/menu/parts/spread_dragon.png": {"sha": "c5ed1c3c642bcb92", "verdict": "none", "read": "whole"},
+  "art/items/menu/parts/spread_dump.png": {"sha": "ea5e026ebc5a8ce5", "verdict": "none", "read": "whole"},
   "art/items/menu/parts/spread_fork.png": {"sha": "1307fa890fd3fcd9", "verdict": "none", "read": "whole"},
   "art/items/menu/parts/spread_long_tube.png": {"sha": "a33b352bb8ea7a8c", "verdict": "none", "read": "whole"},
   "art/items/menu/parts/spread_recoil.png": {"sha": "09a29ce0ec74c8b8", "verdict": "none", "read": "whole"},

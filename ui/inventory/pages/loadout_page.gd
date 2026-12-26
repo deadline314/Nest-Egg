@@ -20,6 +20,8 @@ const DETAIL_WIDTH := 330.0
 ## 武器的說明在左上角，不能碰到中間的武器。
 const NOTE_WIDTH := 164.0
 const LINE_GAP := 9.0
+## 靠近看時槍的其他部分壓暗，換的那一塊和上面的字才清楚。
+const CLOSE_UNLIT := 0.34
 ## 端點在手臂上的線，以及它們淡掉要多久。
 const ON_ARMS: Array[StringName] = [GUN, &"left_arm", &"right_hand"]
 const ARM_LINE_FADE := 0.18
@@ -218,7 +220,7 @@ func refresh() -> void:
 	_stage.portrait().set_health_ratio(float(player.health.current) / maxf(1.0, player.health.max_health))
 	var reshaped := _stage.show_weapon(_weapon)
 	for slot in PartCatalog.slots_of(_weapon):
-		_stage.gun.fit(slot, _fitted(_weapon.id, slot), layer != Layer.CARRIED and not reshaped)
+		_stage.gun.fit(slot, _worn_id(slot), layer != Layer.CARRIED and not reshaped)
 	if reshaped and layer != Layer.CARRIED:
 		_enter(layer, true)  # 換了樣子，接縫的位置也不一樣
 	_refresh_carried()
@@ -463,8 +465,13 @@ func _deny(reason: String) -> void:
 	UiCue.fire(&"ui_denied", self)
 
 
-static func _fitted(owner_id: StringName, slot: StringName) -> PartData:
-	return PartCatalog.find(Progression.parts.fitted(owner_id, slot))
+## 武器這個位置現在裝著什麼：零件，或還沒有零件的槍買過的改裝。
+func _worn_id(slot: StringName) -> StringName:
+	var id := Progression.parts.fitted(_weapon.id, slot)
+	for upgrade in Progression.owned_upgrades(_weapon):
+		if id == &"" and LoadoutChoice.UPGRADE_SLOTS.get(upgrade.effect, &"") == slot:
+			id = upgrade.id
+	return id
 
 
 # ---------------------------------------------------------------------------
@@ -481,9 +488,11 @@ func _enter(to: Layer, at_once := false) -> void:
 			_stage.look_at_body(_spot if _spots.has(_spot) and _spot != GUN else &"")
 		Layer.APART:
 			_stage.gun.focus = _slot
+			_stage.gun.unlit = LoadoutGun.UNLIT
 			_stage.apart(at_once)
 		Layer.CLOSE:
-			_stage.gun.focus = &""
+			_stage.gun.focus = _slot if _stage.gun.slots().has(_slot) else &""
+			_stage.gun.unlit = CLOSE_UNLIT
 			if _close_body:
 				_stage.close_body(_slot, at_once)
 			else:

@@ -29,6 +29,7 @@ func run() -> void:
 	_test_setups()
 	_test_calm()
 	await _test_weapon_notes()
+	_test_part_swap()
 	_test_reforge()
 	await _test_gestures()
 	await end_level(_level)
@@ -211,6 +212,48 @@ func _test_weapon_notes() -> void:
 		for file: String in WEAPON_FILES:
 			if file.get_file() == String(part.owner):
 				check(part.good.is_empty() != part.special_for("zh", load("res://data/weapons/%s.tres" % file) as WeaponData).is_empty(), "%s 的好處寫在一個地方" % part.id)
+
+
+## 換零件：舊的拆下來、新的裝上去，和手上的槍同一套；裝到底時畫的是新的那一張，中途再換接著走；減少動態時直接換好。
+func _test_part_swap() -> void:
+	Progression.reset_run()
+	for part in PartCatalog.all():
+		if part.owner == &"spread":
+			PartShop.grant(part.id)
+			PartShop.fit(&"spread", part.slot, &"")
+			check(ResourceLoader.exists(LoadoutGun.PART_DIR % part.id) or part.stock, "%s 在選單裡有自己的樣子" % part.id)
+	_level.player.loadout.reset(load(SHOTGUN) as WeaponData)
+	var page := _page(false)
+	page.activate()
+	page._pick_slot(&"muzzle")
+	page.activate()
+	page._stage.gun._process(1.0)
+	var gun := page._stage.gun
+	check(is_zero_approx(gun._open), "靠近看時整把合起來，零件才裝得到槍上")
+	var calm := Settings.get_reduce_ui_motion()
+	Settings.set_reduce_ui_motion(false)
+	_wear(page, &"spread_choke")
+	var swap := gun._parts[&"muzzle"]
+	check(gun.is_swapping() and swap.shown() == &"", "先拆原本的")
+	gun._process(PartSwap.TIME * 0.6)
+	check(gun.is_swapping() and swap.shown() == &"spread_choke" and swap.offset(Vector2(100, 100)).x > 0.0, "再裝新的，還沒到底")
+	_wear(page, DRAGON)
+	check(swap.shown() == &"spread_choke", "裝到一半又換，從眼前這一個接下去")
+	gun._process(PartSwap.TIME)
+	gun._process(PartSwap.TIME)
+	check(not gun.is_swapping() and swap.shown() == DRAGON and gun._art[DRAGON] != null, "裝到底，畫的是新的那一張")
+	Settings.set_reduce_ui_motion(true)
+	_wear(page, &"spread_fork")
+	check(not gun.is_swapping() and swap.shown() == &"spread_fork", "減少動態時直接換好")
+	Settings.set_reduce_ui_motion(calm)
+	page.queue_free()
+
+
+func _wear(page: LoadoutPage, id: StringName) -> void:
+	for i in page._options.size():
+		if page._options[i].part != null and page._options[i].part.id == id:
+			page._pick_choice(i)
+	page.activate()
 
 
 ## 升到十級會演一段重鑄：演的時候不能亂按，按一下就跳到結果；減少動態時直接換好。

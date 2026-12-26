@@ -1,6 +1,6 @@
 class_name LoadoutGun
 extends Node2D
-## 選單裡的一把武器（NE-665）：一張大圖沿接縫分成幾塊，拆開時一塊一塊滑出去，換零件時舊的退出、新的裝上。
+## 選單裡的一把武器（NE-665）：一張大圖沿接縫分成幾塊，拆開時一塊一塊滑出去；換零件的動作和手上的槍同一套（PartSwap）。
 ## 座標就是大圖的像素（原點在圖的左上角）；大圖只在這裡有參照，選單關掉就放掉。接縫在 data/ui/loadout_stage.json。
 
 const DIR := "res://art/items/menu/%s.png"
@@ -10,23 +10,25 @@ const RIM := preload("res://ui/inventory/loadout/loadout_rim.gdshader")
 ## 一塊滑出去多久、下一塊晚多久。
 const SLIDE := 0.2
 const STAGGER := 0.05
-const SWAP := 0.42
-## 換零件時退出去的距離是拆開時的幾倍。
-const SWAP_REACH := 2.4
 const BODY := &""
+const UNLIT := 0.62
+## 拆下來的零件最多離開多遠（大圖像素）：長的零件才不會飛過旁邊的清單。
+const FAR := 150.0
+## 已經拆開的時候只要再離開幾成：上面還有名字。
+const OPEN_REACH := 0.35
 
 ## 選到的位置；空的＝全部一樣亮。
 var focus: StringName = &""
+## 沒選到的部分多亮。
+var unlit := UNLIT
 
 var _texture: Texture2D
 var _look := ""
 var _seams: Dictionary = {}  # 位置 -> 接縫資料
 var _cells: Dictionary[StringName, Array] = {}  # 位置（BODY＝槍身）-> Array[Rect2]
 var _corners: Dictionary[StringName, Vector2] = {}  # 位置最左上的一點
-var _parts: Dictionary[StringName, PartData] = {}
-var _old: Dictionary[StringName, PartData] = {}
+var _parts: Dictionary[StringName, PartSwap] = {}  # 位置 -> 裝著什麼、正在換到哪裡
 var _art: Dictionary[StringName, Texture2D] = {}  # 零件 id -> 圖，選單開著才留著
-var _swap: Dictionary[StringName, float] = {}
 var _open := 0.0
 var _open_to := 0.0
 var _pried := 0.0  # 重鑄時刀身和護手分開多少
@@ -66,8 +68,6 @@ func show_weapon(weapon: WeaponData, seams: Dictionary) -> bool:
 		_texture = ItemIcons.for_weapon_hd(weapon)
 		_seams = {}
 	_parts.clear()
-	_old.clear()
-	_swap.clear()
 	_open = 0.0
 	_cut()
 	return true
@@ -122,17 +122,21 @@ func slots() -> Array[StringName]:
 	return found
 
 
-func fit(slot: StringName, part: PartData, animate := false) -> void:
-	if _parts.get(slot) == part and _parts.has(slot):
-		return
-	if animate and not Settings.get_reduce_ui_motion():
-		_old[slot] = _parts.get(slot)
-		_swap[slot] = 0.0
-	_parts[slot] = part
-	if part != null and not _art.has(part.id):
-		var path := PART_DIR % part.id
-		_art[part.id] = load(path) if ResourceLoader.exists(path) else null
-	_cut()
+## 這個位置裝上 id（空的＝槍原本的那一塊）。
+func fit(slot: StringName, id: StringName, animate := false) -> void:
+	if not _parts.has(slot):
+		_parts[slot] = PartSwap.new(slot, id)
+	_parts[slot].to(id)
+	if not animate or Settings.get_reduce_ui_motion():
+		_parts[slot].finish()
+	if id != &"" and not _art.has(id):
+		var path := PART_DIR % id
+		_art[id] = load(path) if ResourceLoader.exists(path) else null
+	queue_redraw()
+
+
+func is_swapping() -> bool:
+	return _parts.values().any(func(swap: PartSwap) -> bool: return swap.is_moving())
 
 
 func open(on: bool, at_once := false) -> void:
@@ -147,8 +151,8 @@ func anchor(slot: StringName) -> Vector2:
 	var seam: Dictionary = _seams.get(String(slot), {})
 	if seam.is_empty():
 		return size() * 0.5
-	var part: PartData = _parts.get(slot)
-	return _vector(seam.get("part_at", {}).get("" if part == null else String(part.id), seam["at"])) + _offset(slot)
+	var id := _parts[slot].shown() if _parts.has(slot) else &""
+	return _vector(seam.get("part_at", {}).get(String(id), seam["at"])) + _offset(slot)
 
 
 func side(slot: StringName) -> String:
@@ -163,14 +167,10 @@ func _process(delta: float) -> void:
 	var goal := _open_to * _open_time()
 	var moving := not is_equal_approx(_open, goal)
 	_open = move_toward(_open, goal, delta)
-	for slot: StringName in _swap.keys():
-		moving = true
-		_swap[slot] += delta / SWAP
-		if _swap[slot] >= 1.0:
-			_swap.erase(slot)
-			_old.erase(slot)
+	for slot in _parts:
+		moving = _parts[slot].tick(delta) != PartSwap.Beat.NONE or _parts[slot].is_moving() or moving
 	for slot: StringName in _cells:
-		var to := 1.0 if focus == &"" or slot == focus else 0.62
+		var to := 1.0 if focus == &"" or slot == focus else unlit
 		if not is_equal_approx(_bright.get(slot, 1.0), to):
 			_bright[slot] = move_toward(_bright.get(slot, 1.0), to, delta * 5.0)
 			moving = true
@@ -225,22 +225,27 @@ func _draw() -> void:
 	for slot in _cells:
 		if slot == BODY:
 			continue
-		var at := _offset(slot)
-		if not _swap.has(slot):
-			_draw_piece(slot, _parts.get(slot), at, 1.0)
+		var swap: PartSwap = _parts.get(slot)
+		if swap == null or not swap.is_moving():
+			_draw_piece(slot, &"" if swap == null else swap.shown(), _offset(slot), 1.0)
 			continue
-		# 前四成時間舊的退出去，後面新的裝上。
-		var away := _vector(_seams[String(slot)]["slide"]) * SWAP_REACH
-		var done := _swap[slot]
-		if done < 0.4:
-			_draw_piece(slot, _old.get(slot), at + away * ease(done / 0.4, 2.0), 1.0 - done / 0.4)
-		else:
-			var into := (done - 0.4) / 0.6
-			_draw_piece(slot, _parts.get(slot), at + away * (1.0 - ease(into, 0.25)), minf(1.0, into * 2.5))
+		var whole := piece(slot)
+		var middle := whole.get_center().y
+		draw_set_transform(Vector2(0.0, middle * (1.0 - swap.squash())), 0.0, Vector2(1.0, swap.squash()))
+		_draw_piece(slot, swap.shown(), _offset(slot) + swap.offset(whole.size).limit_length(FAR) * lerpf(1.0, OPEN_REACH, _open / _open_time()), swap.alpha())
+		draw_set_transform(Vector2.ZERO)
 
 
-func _draw_piece(slot: StringName, part: PartData, at: Vector2, alpha: float) -> void:
-	var art: Texture2D = null if part == null else _art.get(part.id)
+## 一個位置在圖上佔多大；零件的圖有的留白很多，離開多遠都照原本那一塊算。
+func piece(slot: StringName) -> Rect2:
+	var whole := Rect2()
+	for cell: Rect2 in _cells.get(slot, []):
+		whole = cell if not whole.has_area() else whole.merge(cell)
+	return whole if whole.has_area() else Rect2(Vector2.ZERO, size())
+
+
+func _draw_piece(slot: StringName, id: StringName, at: Vector2, alpha: float) -> void:
+	var art: Texture2D = _art.get(id)
 	if art != null:
 		var light: float = _bright.get(slot, 1.0)
 		draw_texture(art, _corners[slot] + at, Color(light, light, light, alpha))

@@ -13,12 +13,18 @@ uniform vec2 heated = vec2(0.0, 1.0); // 圖上從哪到哪會燒（比例）
 #define ALPHA(at, x, y) texture(TEXTURE, (at) + TEXTURE_PIXEL_SIZE * vec2(x, y)).a
 #define COVER(at) smoothstep(0.25, 0.75, 0.25 * (ALPHA(at, 1.5, 0.5) + ALPHA(at, -0.5, 1.5) + ALPHA(at, -1.5, -0.5) + ALPHA(at, 0.5, -1.5)))
 
+varying float shown; // 沒選到的部分畫得暗，邊光也跟著暗
+
+void vertex() {
+	shown = COLOR.r;
+}
+
 void fragment() {
 	vec2 step_uv = side * TEXTURE_PIXEL_SIZE;
 	float near = 1.0 - COVER(UV + step_uv);
 	float far = 1.0 - COVER(UV - step_uv);
-	COLOR.rgb = mix(COLOR.rgb, lit.rgb, near * strength);
-	COLOR.rgb = mix(COLOR.rgb, shaded.rgb, far * strength * 0.7);
+	COLOR.rgb = mix(COLOR.rgb, lit.rgb, near * strength * shown);
+	COLOR.rgb = mix(COLOR.rgb, shaded.rgb, far * strength * shown * 0.7);
 	if (heat > 0.0) {
 		float along = (UV.x - heated.x) / max(0.001, heated.y - heated.x);
 		float on = smoothstep(0.0, 1.0, heat * 2.2 - abs(along - 0.42) * 1.9) * smoothstep(-0.02, 0.05, along) * smoothstep(1.02, 0.99, along);

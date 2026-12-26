@@ -57,6 +57,7 @@ const SCENARIOS := {
 	"ui_overview": "res://tools/scenarios/ui_overview_scenario.gd",
 	"pad_prompts": "res://tools/scenarios/pad_prompts_scenario.gd",
 	"loadout": "res://tools/scenarios/loadout_scenario.gd",
+	"loadout_swap": "res://tools/scenarios/loadout_swap_scenario.gd",
 	"weapon_notes": "res://tools/scenarios/weapon_notes_scenario.gd",
 	"loadout_idle": "res://tools/scenarios/loadout_idle_scenario.gd",
 	"pickup_kinds": "res://tools/scenarios/pickup_kinds_scenario.gd",

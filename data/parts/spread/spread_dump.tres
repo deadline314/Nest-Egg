@@ -31,7 +31,7 @@ ammo_icon = &"shell"
 
 [sub_resource type="Resource" id="loose"]
 script = ExtResource("4_charged")
-special = "長按後放開：射出剩下的所有子彈。"
+special = "長按後放開：射出所有子彈。"
 localized_specials = Dictionary[String, String]({"en": "Hold and release: fire every shell left.", "ja": "長押しして離す：残りの弾を全部撃つ。"})
 shot = SubResource("shot")
 hold_time = 0.45
@@ -43,7 +43,7 @@ dump_spread = 6.0
 
 [sub_resource type="Resource" id="tight"]
 script = ExtResource("4_charged")
-special = "長按後放開：射出剩下的所有子彈。"
+special = "長按後放開：射出所有子彈。"
 localized_specials = Dictionary[String, String]({"en": "Hold and release: fire every shell left.", "ja": "長押しして離す：残りの弾を全部撃つ。"})
 shot = SubResource("shot")
 hold_time = 0.45
