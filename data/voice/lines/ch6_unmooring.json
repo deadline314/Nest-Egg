@@ -103,6 +103,20 @@
   "ch6_b_mother_knows_5": [
    ["ch6_b_mother_knows_5_01","你站一整天了，過來坐一下啦。","一日中立ってたんでしょ。こっちに来て座りなさい。","You've been standing all day. Come sit down.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
+  "ch6_b_thorn_outside": [
+   ["ch6_b_thorn_outside_01","一直在打雷，你怎麼讓你媽媽坐在外面？","ずっと雷が鳴ってるのに、なんでお母さんを外に座らせてるの？","There's lightning everywhere. Why is your mother sitting outside?",{"emotion":"sad","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch6_b_thorn_outside_02","她在病房裡會一直找我。坐在這裡，她抬頭就看得到。","病室だと、ずっと私を探してしまうんです。ここなら、顔を上げれば見えますから。","In the ward she keeps looking for me. Out here she only has to look up.",{"emotion":"sad","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_b_thorn_outside_03","那你什麼時候要帶她回去？","じゃあ、いつ連れて帰るの？","So when are you taking her back in?",{"emotion":"sad","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch6_b_thorn_outside_04","我六點下班。請妳先退到門外面去。","六時に上がります。先にドアの外まで下がってください。","I get off at six. Please step back outside the door.",{"emotion":"sad","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_b_thorn_keys": [
+   ["ch6_b_thorn_keys_01","你鑰匙有沒有帶？","鍵、ちゃんと持ってる？","Have you got your keys?",{"emotion":"sad","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch6_b_thorn_keys_02","鑰匙我有帶。媽妳先坐著，燈等一下就亮了。","持ってるよ。母さん、座ってて。明かりはすぐ点くから。","Got them. Stay there, Mom. The lights will be back in a minute.",{"emotion":"sad","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_b_thorn_keys_forgot": [
+   ["ch6_b_thorn_keys_forgot_01","先生，你那串鑰匙跟我兒子的好像。","あら、その鍵、うちの息子のとそっくりねえ。","Sir, those keys of yours look just like my son's.",{"emotion":"sad","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_b_thorn_keys_forgot_02","……他等一下就會來接妳了。","……息子さん、もうすぐ迎えに来ますよ。","...He'll be here to get you soon.",{"emotion":"sad","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
   "ch6_t_roof_mother_cut": [
    ["ch6_t_roof_mother_cut_01","你擋到門了，讓我看一下外面。我兒子應該快回來了。","扉の前に立ってると、外が見えないわ。息子がそろそろ帰ってくるはずなの。","You're blocking the door. Let me look outside. My son should be home soon.",{"emotion":"afraid","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}]
   ],

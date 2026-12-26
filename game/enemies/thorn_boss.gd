@@ -938,8 +938,15 @@ func _roof_goes_dark() -> void:
 # 換階段的演出（資料 phases[].beat，NE-650）
 # ---------------------------------------------------------------------------
 
+## 被讀過以後，她當他是別人。
+func beat_talk(scene: StringName) -> StringName:
+	return StringName(scene + "_forgot") if scene == &"ch6_b_thorn_keys" and reads > 0 else scene
+
+
 func beat_point(point_name: StringName) -> Vector2:
 	match point_name:
+		&"chair":
+			return chair.seat_point()
 		&"box":
 			return _box_at
 		&"boots":
@@ -985,6 +992,16 @@ func _beat_cue(cue: StringName, settled: bool) -> void:
 		&"steps":
 			if not settled:
 				dark.step_sound()
+				Sfx.play(&"rattle", KEYS_DARK_DB + 4.0, 0.12)
+		&"glass_glows":
+			if not settled:
+				chair.murmur()
+		&"light_face":
+			var her := _target() as Player
+			if not settled and her != null:
+				her.watch_height = 1.1  # 他開口了，她把燈抬到他臉上
+		&"pats_keys":
+			if not settled:
 				Sfx.play(&"rattle", KEYS_DARK_DB + 4.0, 0.12)
 		&"cross":
 			if not settled:
@@ -1088,6 +1105,7 @@ func _on_beat_ended(told: Dictionary) -> void:
 		_can = null
 	cable.reel()
 	water.stop()
+	dark.hush()
 	_wild_wait = maxf(_wild_wait, _wild_every * 0.5)
 	_surge_wait = 0.0
 	super._on_beat_ended(told)

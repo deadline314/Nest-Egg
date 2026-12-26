@@ -3714,6 +3714,69 @@
     }
    ]
   },
+  "ch6_b_thorn_outside": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "rin",
+     "text": "一直在打雷，你怎麼讓你媽媽坐在外面？",
+     "ja": "ずっと雷が鳴ってるのに、なんでお母さんを外に座らせてるの？",
+     "en": "There's lightning everywhere. Why is your mother sitting outside?"
+    },
+    {
+     "speaker": "thorn",
+     "text": "她在病房裡會一直找我。坐在這裡，她抬頭就看得到。",
+     "ja": "病室だと、ずっと私を探してしまうんです。ここなら、顔を上げれば見えますから。",
+     "en": "In the ward she keeps looking for me. Out here she only has to look up."
+    },
+    {
+     "speaker": "rin",
+     "text": "那你什麼時候要帶她回去？",
+     "ja": "じゃあ、いつ連れて帰るの？",
+     "en": "So when are you taking her back in?"
+    },
+    {
+     "speaker": "thorn",
+     "text": "我六點下班。請妳先退到門外面去。",
+     "ja": "六時に上がります。先にドアの外まで下がってください。",
+     "en": "I get off at six. Please step back outside the door."
+    }
+   ]
+  },
+  "ch6_b_thorn_keys": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "thorn_mother",
+     "text": "你鑰匙有沒有帶？",
+     "ja": "鍵、ちゃんと持ってる？",
+     "en": "Have you got your keys?"
+    },
+    {
+     "speaker": "thorn",
+     "text": "鑰匙我有帶。媽妳先坐著，燈等一下就亮了。",
+     "ja": "持ってるよ。母さん、座ってて。明かりはすぐ点くから。",
+     "en": "Got them. Stay there, Mom. The lights will be back in a minute."
+    }
+   ]
+  },
+  "ch6_b_thorn_keys_forgot": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "thorn_mother",
+     "text": "先生，你那串鑰匙跟我兒子的好像。",
+     "ja": "あら、その鍵、うちの息子のとそっくりねえ。",
+     "en": "Sir, those keys of yours look just like my son's."
+    },
+    {
+     "speaker": "thorn",
+     "text": "……他等一下就會來接妳了。",
+     "ja": "……息子さん、もうすぐ迎えに来ますよ。",
+     "en": "...He'll be here to get you soon."
+    }
+   ]
+  },
   "ch6_t_roof_mother_cut": {
    "mode": "bubbles",
    "lines": [

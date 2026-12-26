@@ -23,6 +23,7 @@ func run() -> void:
 	await _test_floor_in_view()
 	await _test_mast()
 	await _test_flood()
+	_test_beat_talk()
 	await _test_burnout()
 	await _test_dark()
 	await end_level(_level)
@@ -400,21 +401,38 @@ func _test_burnout() -> void:
 		_boss.global_position = Vector2(38.0 * TILE, FLOOR)
 		_boss._dump_rest = 0.0
 		EnemyEntrance.enabled = count == 3  # 最後一次照演
+		Story.auto_skip = count < 3
 		_boss._dump_box.receive(DamageInfo.create(1, Combat.Team.PLAYER, &"test_shot"))
 		check(await wait_state(_boss, &"yanked" if count < 3 else &"phase_shift", 120) and _boss._shocks == count, "shooting the power box shocks him, time %d" % count)
 	check(_boss.beat() != null and not _boss.dark.active, "the burnt box is acted out, and the roof is not dark at once")
 	var side := signf(_boss.global_position.x - _level.player.global_position.x)
 	var shown := 0
-	while _boss.beat() != null and shown < 400:
+	var heard := false
+	while _boss.beat() != null and shown < 900:
 		await physics_frames(1)
 		shown += 1
+		heard = heard or Story.bubbles_showing()
 	EnemyEntrance.enabled = false
-	check(shown < 300 and signf(_boss.global_position.x - _level.player.global_position.x) == -side and _boss.is_on_floor(), "when the flash comes he is on her other side (%d frames, %s)" % [shown, _boss.global_position])
+	Story.auto_skip = true
+	check(heard and not Story.bubbles_showing(), "his mother asks about the keys and he answers, and nobody is still talking when the fight goes on")
+	check(shown < 800 and signf(_boss.global_position.x - _level.player.global_position.x) == -side and _boss.is_on_floor(), "when the flash comes he is on her other side (%d frames, %s)" % [shown, _boss.global_position])
 	check(_boss.is_opening() and _boss._opening == &"lash" and _boss.cable.state in [ThornCable.State.STOWED, ThornCable.State.REELING], "his first move in the dark is the blind lash")
 	_boss._opening = &""
 	_boss._opening_slow = 1.0
 	check(is_equal_approx(_boss.fight_left(), 1.0 / 3.0) and _boss.phase == 2 and _boss.dark.active and _boss.storm.blackout, "the third time the box burns out and the roof goes dark")
 	await wait_state(_boss, &"idle", 400)
+
+
+## 換階段說的話（ST-98）：他母親被讀過以後認不得他，換成另一場；跳過時把話收掉、控制還給玩家。
+func _test_beat_talk() -> void:
+	var reads := _boss.reads
+	_boss.reads = 0
+	check(_boss.beat_talk(&"ch6_b_thorn_keys") == &"ch6_b_thorn_keys", "his mother still knows him")
+	_boss.reads = 1
+	check(_boss.beat_talk(&"ch6_b_thorn_keys") == &"ch6_b_thorn_keys_forgot" and _boss.beat_talk(&"ch6_b_thorn_outside") == &"ch6_b_thorn_outside", "once she has been read she takes him for someone else")
+	_boss.reads = reads
+	for scene: StringName in [&"ch6_b_thorn_outside", &"ch6_b_thorn_keys", &"ch6_b_thorn_keys_forgot"]:
+		check(not Story.resolved_lines(scene).is_empty(), "%s is in the story" % scene)
 
 
 ## 摸黑揮銅纜：先有聲音和火花，砸在他以為她在的地方；讓開就沒事，躺在地上的線沒有電。

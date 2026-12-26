@@ -114,6 +114,8 @@ const SHOULDER_DRAW := 1.0
 var shoulder_draw := 0.0
 ## 看頭目登場（NE-577）：不收輸入，但照常落地、站好，不會停在半空。
 var _watching := false
+## 看著對方時槍口與燈對著他身上多高的地方（她自己身高的倍數）；0.5 是胸口。
+var watch_height := 0.5
 ## 看著的事讓她把槍放低（頭目換階段的演出，ST-98）。
 var gun_lowered := false
 ## 這一區現在不拿槍（關卡決定）；道具借走她的手再還回來時不會蓋掉。
@@ -894,7 +896,7 @@ func _update_aim(delta: float) -> void:
 		return
 	var origin := aim_origin()
 	if _watching and is_instance_valid(_watched):
-		aim_point = Vector2(_watched.global_position.x, _watched.global_position.y - BODY_SIZE.y * 0.5)
+		aim_point = Vector2(_watched.global_position.x, _watched.global_position.y - BODY_SIZE.y * watch_height)
 		var turn := aim_dir.angle_to(origin.direction_to(aim_point))
 		aim_dir = aim_dir.rotated(clampf(turn, -WATCH_TURN * delta, WATCH_TURN * delta))
 	elif _aim_resting and _keep_aim_resting():
@@ -1880,6 +1882,7 @@ func is_watching() -> bool:
 func set_watching(on: bool, at: Node2D = null) -> void:
 	_watching = on
 	_watched = at
+	watch_height = 0.5
 	is_blocking = false
 	_clear_input_buffers()
 

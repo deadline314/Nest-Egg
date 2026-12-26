@@ -69,10 +69,15 @@ func say(scene: StringName) -> bool:
 	return Story.play(scene, false)
 
 
+## 她的臉在哪裡；沒有椅子是 INF。
+func seat_point() -> Vector2:
+	if _chair == null:
+		return Vector2.INF
+	return care.mother.global_position + HEAD if care != null and is_instance_valid(care.mother) else global_position
+
+
 func _place_voice() -> void:
-	var from := global_position
-	if care != null and is_instance_valid(care.mother):
-		from = care.mother.global_position + HEAD
+	var from := seat_point()
 	var view := get_viewport().get_canvas_transform().affine_inverse() * get_viewport_rect()
 	voice.global_position = Vector2(clampf(from.x, view.position.x + VOICE_EDGE, view.end.x - VOICE_EDGE), clampf(from.y, view.position.y, view.end.y))
 	voice.set_meta(MapBubbles.VOICE_SIDE, int(signf(from.x - voice.global_position.x)))

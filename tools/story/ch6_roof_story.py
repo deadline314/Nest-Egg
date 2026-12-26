@@ -54,6 +54,21 @@ def add_roof(source, dispatch):
         "你站一整天了，過來坐一下啦。",
     ), 1):
         source.add(f"ch6_b_mother_knows_{number}", "6.06", ((MOTHER, words),), mode="bubbles")
+    # 換階段的話（ST-98，草稿）：對話夾在 data/bosses/thorn.json 的 beat 動作之間；被讀過以後她不認得他（thorn_boss.gd beat_talk）
+    source.add("ch6_b_thorn_outside", "6.06", (
+        ("rin", "一直在打雷，你怎麼讓你媽媽坐在外面？"),
+        ("thorn", "她在病房裡會一直找我。坐在這裡，她抬頭就看得到。"),
+        ("rin", "那你什麼時候要帶她回去？"),
+        ("thorn", "我六點下班。請妳先退到門外面去。"),
+    ), mode="bubbles")
+    source.add("ch6_b_thorn_keys", "6.06", (
+        (MOTHER, "你鑰匙有沒有帶？"),
+        ("thorn", "鑰匙我有帶。媽妳先坐著，燈等一下就亮了。"),
+    ), mode="bubbles")
+    source.add("ch6_b_thorn_keys_forgot", "6.06", (
+        (MOTHER, "先生，你那串鑰匙跟我兒子的好像。"),
+        ("thorn", "……他等一下就會來接妳了。"),
+    ), mode="bubbles")
     source.add("ch6_t_roof_mother_cut", "6.06", ((MOTHER, "你擋到門了，讓我看一下外面。我兒子應該快回來了。"),), mode="bubbles")
     source.speakers[CARER] = {"name": "護理員", "name_en": "Caregiver", "name_ja": "介護士", "color": "#b8a3c4",
                               "portrait": "res://art/portraits/station_carer.png"}

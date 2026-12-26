@@ -1,6 +1,7 @@
 class_name ThornBeatsScenario
 extends WatchdogBeatsScenario
 ## 棘換階段的兩小段（NE-650）：正式的第六章屋頂，桿子與變壓箱用正式的程式弄壞，之後照演。參數和看門狗那支一樣（--beat、--again、--skip、--every）。
+## --forgot 他母親已經被讀過一次，認不得他。
 ## --x=欄 是她站的地方、--his=欄 是他站的地方，看不同距離演起來怎麼樣。--fall 只拍他倒下、椅子上熄掉一盞燈（NE-672）。
 ## --refuse 拍最後一次倒下：他按掉復原，動畫開始、略過、回到屋頂的那幾格（ST-99）。
 
@@ -65,6 +66,13 @@ func run() -> void:
 		await finish()
 		return
 	EnemyEntrance.enabled = true
+	Story.auto_skip = false  # 兩段都要講話（ST-98）
+	AimInput.set_virtual_gamepad(player, true)
+	Input.action_press(&"aim_right" if _his > _her else &"aim_left")
+	if "--forgot" in OS.get_cmdline_user_args():
+		boss.reads = 1
+		boss.chair.lit = ThornChair.LAMPS - 1
+		boss.chair.care.forget()
 	if _only != 2:
 		_put(boss)
 		await _record("mast", boss, 0.3)
@@ -81,7 +89,8 @@ func run() -> void:
 		await _record("box", boss, 0.3)
 		boss.call(&"_electrocuted")
 		await _record("dark", boss, 0.0)
-	Story.auto_skip = false
+	Input.action_release(&"aim_right")
+	Input.action_release(&"aim_left")
 	await finish()
 
 

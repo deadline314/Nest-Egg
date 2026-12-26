@@ -68,6 +68,9 @@ const VOICE_SIDE := &"voice_side"
 const VOICE_NAMED := &"voice_named"
 ## 把人在別處的聲音傳過來的東西（終端、對講機）：本人在另一層樓的時候，話從它這裡出來。
 const VOICE_CARRIED := &"voice_carried"
+## 演出裡說話的人：鏡頭移到別的東西上，他的話留在畫面邊緣，看得到講完。
+const HEARD_AWAY := &"heard_away"
+const AWAY_EDGE := 24.0
 const READ_TAIL := 0.9
 var _speeches: Array[LineSpeech] = []
 
@@ -432,6 +435,8 @@ func _layout_boxes() -> void:
 		var target: Node2D = (bubble["target"] as WeakRef).get_ref() as Node2D
 		if target != null:
 			bubble["pos"] = target.global_position
+			if target.has_meta(HEARD_AWAY):
+				_keep_in_view(bubble, target, camera_rect)
 		bubble["rect"] = Rect2()
 		if suspended or _source_is_absent(bubble) or not camera_rect.grow(32.0).has_point(bubble["pos"]):
 			continue
@@ -483,6 +488,14 @@ func _layout_boxes() -> void:
 		for i in _layout_entries.size():
 			_layout_entries[i]["rect"] = Rect2(_aim_clearance_rects[i].position + nudges[i], _aim_clearance_rects[i].size)
 			_defer_if_drifted(_layout_entries[i], _layout_rects[i], i, bounds)
+
+
+func _keep_in_view(bubble: Dictionary, target: Node2D, view: Rect2) -> void:
+	var at: Vector2 = bubble["pos"]
+	var outside := not view.grow(32.0).has_point(at)
+	if outside:
+		bubble["pos"] = at.clamp(view.position + Vector2.ONE * AWAY_EDGE, view.end - Vector2.ONE * AWAY_EDGE)
+	target.set_meta(VOICE_SIDE, int(signf(at.x - (bubble["pos"] as Vector2).x)) if outside else 0)
 
 
 ## 被擠到離講者太遠（或頭頂以下）時，先在講者頭頂往上、再在頭的兩側找一個不壓到別的東西的位置；

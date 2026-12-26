@@ -12,7 +12,7 @@ extends EnemyEntrance
 ##   first   演完的第一招；slow 是這一招的預兆放慢幾倍（預設 2）
 
 const SAW := "saw_beat_%s_%s_%d"
-const MAX_LENGTH := 13.0
+const MAX_LENGTH := 15.0
 ## 等他們把話講完最多多等幾秒。
 const TALK_WAIT := 9.0
 const FIRST_SLOW := 2.0
@@ -21,9 +21,13 @@ const BOSS := "boss"
 const LIGHTS_BACK := 0.4
 const VEIL_SIZE := Vector2(3000.0, 2000.0)
 
+## 說話時兩個人至少隔這麼遠。
+const ROOM := 56.0
+
 var _flag: StringName
 var _whole := true
 var _talking := false
+var _scene := &""
 var _waited := 0.0
 var _veil: Polygon2D
 var _veil_tween: Tween
@@ -157,9 +161,22 @@ func _start(from: float) -> void:
 	super._start(from)
 	_done["dark"] = 0
 	if _whole:
+		_step_back()
 		EventBus.boss_bar_set_aside.emit(true)
 	else:
 		_settle_cues()
+
+
+## 開演時兩個人貼在一起：她往後退一步，不會整段疊在他身上。速度剛好在拉開 ROOM 的地方停下來。
+func _step_back() -> void:
+	var player := enemy._target() as Player
+	if player == null:
+		return
+	var gap := player.global_position.x - enemy.global_position.x
+	var short_of := ROOM - absf(gap)
+	if short_of > 0.0:
+		var away := signf(gap) if absf(gap) > 1.0 else -float(player.facing)
+		player.velocity.x = away * sqrt(2.0 * player.tuning.ground_deceleration * short_of)
 
 
 ## 已經過了時間的 cues 直接變成最後的樣子。
@@ -220,7 +237,11 @@ func _tend_talk(before: float, delta: float) -> void:
 		return
 	if not _talking and time >= float(spec["talk"][1]):
 		_talking = true
-		Story.play(StringName(spec["talk"][0]))
+		_scene = _boss().beat_talk(StringName(spec["talk"][0]))
+		for who: Node in [enemy, player]:
+			if who != null:
+				who.set_meta(MapBubbles.HEARD_AWAY, true)
+		Story.play(_scene)
 	elif time >= float(spec["talk"][2]) and before < float(spec["talk"][2]) and _waited < TALK_WAIT and Story.bubbles_showing():
 		_waited += delta
 		time = before
@@ -246,8 +267,12 @@ func _darken(alpha: float, fade: float) -> void:
 func _release() -> void:
 	super._release()
 	if _talking:
-		Story.drop_bubbles([spec["talk"][0]])
+		Story.drop_bubbles([String(_scene)])
 	var player := enemy._target() as Player
+	for who: Node in [enemy, player]:
+		if _talking and who != null:
+			who.remove_meta(MapBubbles.HEARD_AWAY)
+			who.remove_meta(MapBubbles.VOICE_SIDE)
 	if player != null:
 		player.gun_lowered = false
 	if _veil != null and is_instance_valid(_veil) and _veil.is_inside_tree():

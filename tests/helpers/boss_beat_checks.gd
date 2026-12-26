@@ -14,8 +14,10 @@ static func run(suite: EnemySuiteBase) -> void:
 	dog = await _blinded(suite, true)
 	suite.check(dog.beat() != null and dog.beat().spec["length"] - dog.beat().time < 1.0, "seen before, less than a second is left of it")
 	await suite.end_level(suite.level)
-	dog = await _blinded(suite)
-	await suite.physics_frames(20)
+	dog = await _blinded(suite, false, true)
+	await suite.physics_frames(30)
+	var gap := dog.global_position.x - suite.level.player.global_position.x
+	suite.check(gap > BossBeat.ROOM - 8.0, "she steps back when it starts on top of her (%.0f)" % gap)
 	var cancel := InputEventAction.new()
 	cancel.action = &"ui_cancel"
 	cancel.pressed = true
@@ -45,14 +47,14 @@ static func _data(suite: EnemySuiteBase) -> void:
 				suite.check(bank.has(row[1]), "%s uses a sound that exists: %s" % [file, row[1]])
 	var good := {"length": 3.0, "short": 2.2, "first": "bite", "camera": [[0.0, "boss", 1.0], [2.5, "rin", 1.0]]}
 	suite.check(BossBeat.beat_problem(good, [&"bite"]) == "", "the smallest beat is a camera and a first move")
-	for change: Array in [["length", 14.0], ["talk", ["x", 2.0]], ["gun_low", 1], ["first", "bark"], ["camera", [[0.0, "boss", 1.0]]], ["slow", 0.5], ["cues", [[0.5]]], ["dark", [[0.5, 2.0, 0.2]]]]:
+	for change: Array in [["length", 16.0], ["talk", ["x", 2.0]], ["gun_low", 1], ["first", "bark"], ["camera", [[0.0, "boss", 1.0]]], ["slow", 0.5], ["cues", [[0.5]]], ["dark", [[0.5, 2.0, 0.2]]]]:
 		var bad := good.duplicate(true)
 		bad[change[0]] = change[1]
 		suite.check(BossBeat.beat_problem(bad, [&"bite"]).contains(change[0]), "a wrong %s is named" % change[0])
 
 
 ## 倉庫裡，頸圈剛被扯掉的看門狗。
-static func _blinded(suite: EnemySuiteBase, seen := false) -> Watchdog:
+static func _blinded(suite: EnemySuiteBase, seen := false, close := false) -> Watchdog:
 	EnemyEntrance.enabled = false
 	var dog := await WatchdogFightChecks._open(suite)
 	suite.check(dog != null and dog.chain != null, "the watchdog is in the warehouse")
@@ -67,6 +69,9 @@ static func _blinded(suite: EnemySuiteBase, seen := false) -> Watchdog:
 	dog.chain._turned = PI * WatchdogChain.CAUGHT
 	dog.fsm.transition(&"caught")
 	await suite.physics_frames(20)
+	if close:
+		suite.level.player.global_position.x = dog.global_position.x - 12.0
+		suite.level.player.set_physics_process(true)
 	EnemyEntrance.enabled = true
 	dog.break_part(&"collar")
 	await suite.physics_frames(2)

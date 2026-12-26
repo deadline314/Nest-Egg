@@ -157,6 +157,11 @@ func forget() -> void:
 	_heard_left = 0.0
 
 
+## 剛演完一段、她才說過話：下一句隔滿再說。
+func hush() -> void:
+	_voice_in = _voice_every
+
+
 ## 該停下來聽她說話了；回傳 true 的那一次就是她開口。
 func voice_due() -> bool:
 	if not active or _voice_in > 0.0:

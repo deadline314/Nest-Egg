@@ -1126,6 +1126,11 @@ func shield_parts(seconds: float) -> void:
 			_parts_by_id[id].health.grant_invulnerability(seconds)
 
 
+## 換階段要說的那一場；同一段在不同情況說不同的話時由子類別換掉。
+func beat_talk(scene: StringName) -> StringName:
+	return scene
+
+
 ## 演出裡用名字指的東西在哪裡（鏡頭要看、要走過去）。子類別覆寫；沒有就回傳 Vector2.INF。
 func beat_point(_name: StringName) -> Vector2:
 	return Vector2.INF
