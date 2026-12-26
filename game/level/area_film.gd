@@ -18,6 +18,7 @@ extends Node2D
 ##   flood    {door, at, close, ground} 牆上的大滑門被水衝開，紙箱跟著沖出來，見 film_flood.gd；演完紙箱留在地上
 ##   lift     {ride, cloud, fade} 搭玻璃電梯穿過雲上來，停在她平常進來的地方，見 film_lift.gd
 ##   pump     泵室的集水槽與葉輪，平常也在關卡裡，見 pump_sump.gd
+##   arms     舊廠天花板上的機械臂，平常也在關卡裡，見 factory_arms.gd
 ##   portal   只有從這個出入口進來才演
 ##   people   [{npc, from, at, speed, turn}, …] 這一區本來就在的人：先站在第 from 格，第 at 秒走回他平常站的地方；
 ##            只寫 turn: [秒, 方向] 的人留在原地轉過去看
@@ -94,6 +95,7 @@ var _shops: FilmShops
 var _flood: FilmFlood
 var _lift: FilmLift
 var _pump: PumpSump
+var _arms: FactoryArms
 var _people: Array[Dictionary] = []
 var _shade := Node2D.new()
 var _sling_art: Texture2D
@@ -126,6 +128,8 @@ static func leave_traces(level: Level) -> void:
 	if not FileAccess.file_exists(file):
 		return
 	var loaded := read(file)
+	if loaded.has("arms"):
+		FactoryArms.install(level, loaded["arms"])
 	if loaded.has("pump"):
 		PumpSump.install(level, loaded["pump"])
 	if loaded.has("flood") and seen(level.data.id) and not level.has_node(^"FilmFlood"):
@@ -215,6 +219,10 @@ static func problem_in(raw: Variant) -> String:
 			return "people 第 %d 個要有 npc，加上 from 與 at 與 speed，或是 turn" % (i + 1)
 	if raw.has("flood"):
 		var wrong := FilmFlood.problem_in(raw["flood"])
+		if wrong != "":
+			return wrong
+	if raw.has("arms"):
+		var wrong := FactoryArms.problem_in(raw["arms"])
 		if wrong != "":
 			return wrong
 	if raw.has("pump"):
@@ -325,6 +333,8 @@ func _ready() -> void:
 		_flood = FilmFlood.create(spec["flood"])
 		_level.add_child(_flood)
 		_flood.open(_level._back_wall)
+	if spec.has("arms"):
+		_arms = FactoryArms.install(_level, spec["arms"])
 	if spec.has("pump"):
 		_pump = PumpSump.install(_level, spec["pump"])
 	if spec.has("lift"):
@@ -400,6 +410,8 @@ func _step(delta: float) -> void:
 		_shops.show_at(time)
 	if _flood != null:
 		_flood.show_at(time, delta)
+	if _arms != null:
+		_arms.show_at(time, delta)
 	if _pump != null:
 		_pump.show_at(time, delta)
 	if _lift != null:
@@ -593,6 +605,8 @@ func _put_back() -> void:
 		_flood.rest()
 	if is_instance_valid(_lift):
 		_lift.done()
+	if is_instance_valid(_arms):
+		_arms.rest()
 	if is_instance_valid(_pump):
 		_pump.rest()
 	for mover in _movers:

@@ -112,6 +112,8 @@ var by_day := false:
 var emergency := false
 ## 演出時被人切掉電；設回 false 就亮回來。
 var cut := false
+## 進場短片把燈從暗慢慢推亮（NE-638）：1 是平常。
+var dimmer := 1.0
 ## 這盞燈投不投牆上的影子（WallShadows）；地圖的 lamp_fixtures 可以逐盞關掉。
 var wall_shadow := true
 var _gate := 1.0
@@ -484,6 +486,7 @@ func _process(delta: float) -> void:
 		gate = 0.0
 	if cut:
 		gate = 0.0
+	gate *= dimmer
 	if not is_equal_approx(gate, _gate):
 		_gate = gate
 		_light.enabled = gate > 0.0

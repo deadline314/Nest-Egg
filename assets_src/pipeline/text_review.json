@@ -1736,6 +1736,7 @@
   "art/environment/scene_props/factory_office/factory_office__toppled_chair.png": {"sha": "aeb40ec010128491", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/factory_office/factory_office__wall_safe.png": {"sha": "b997014d61f09292", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/film/cloud_sea.png": {"sha": "cbf8bf3e60904c5f", "verdict": "none", "read": "whole"},
+  "art/environment/scene_props/film/factory_arm.png": {"sha": "d02293d15c7ba488", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/film/flood_cartons.png": {"sha": "f094e2578fac53ba", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/film/lift_back.png": {"sha": "7cfa0605cb1fc458", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/film/lift_front.png": {"sha": "28a48b8ffae8dd95", "verdict": "none", "read": "whole"},

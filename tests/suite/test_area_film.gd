@@ -8,6 +8,7 @@ const STALL := "res://data/levels/ch1_stall.tres"
 const LOADING := "res://data/levels/ch2_loading.tres"
 const EDGE := "res://data/levels/ch3_glass_edge.tres"
 const PUMP := "res://data/levels/ch3_pump.tres"
+const FACTORY := "res://data/levels/ch4_factory_loading.tres"
 const HEAD_TOP := 12.0  ## 頭頂比頭的骨頭高多少
 const BOX := &"dock_warehouse__closed_container"
 
@@ -23,6 +24,7 @@ func run() -> void:
 	await _test_flood()
 	await _test_lift()
 	await _test_pump()
+	await _test_arms()
 	await _test_glance()
 	AreaFilm.enabled = false
 
@@ -307,6 +309,55 @@ func _test_pump() -> void:
 	sump = level.get_node_or_null(^"PumpSump") as PumpSump
 	check(is_equal_approx(sump.surface_y(), full) and sump._speed == 0.0 and level.find_children("PumpSump*", "PumpSump", true, false).size() == 1, "skipping with the sump half empty leaves it full")
 	await end_level(level)
+
+
+## 舊廠的機械臂平常就掛著：短片裡燈從左亮到右、手臂跟著醒，一起看她；演完燈全亮，走過去頭會跟著轉，開槍會縮。
+func _test_arms() -> void:
+	var film := await _enter(FACTORY, &"loading_approach")
+	var arms := level.get_node_or_null(^"FactoryArms") as FactoryArms
+	check(film != null and arms != null and arms._arms.size() >= 24, "the first visit to the factory wakes a room full of arms")
+	if film == null or arms == null:
+		return
+	check(arms._lamps.all(func(lamp: Lamp) -> bool: return lamp.dimmer == 0.0), "it starts in the dark")
+	var in_order := true
+	var watching := false
+	for i in 1300:
+		await physics_frames(1)
+		if not is_instance_valid(film) or film._over:
+			break
+		for a in arms._lamps:
+			for b in arms._lamps:
+				in_order = in_order and (a.position.x >= b.position.x or a.dimmer >= b.dimmer)
+		if film.time > 8.6 and film.time < 8.7:
+			watching = arms._arms.all(func(arm: Dictionary) -> bool: return signf(arm["pose"].z) == signf(level.player.global_position.x - arm["at"].x))
+	check(in_order, "the lamps come on from the door inwards")
+	check(watching, "and then every head is turned to her")
+	check(arms._lamps.all(func(lamp: Lamp) -> bool: return lamp.dimmer == 1.0) and not arms._beam.visible, "afterwards the lights stay on and nobody scans her")
+	var arm: Dictionary = arms._arms.filter(func(each: Dictionary) -> bool: return each["at"].x > level.player.global_position.x + 60.0)[0]
+	level.player.global_position.x = arm["at"].x - 90.0
+	_idle(arms, 60)
+	var before := float(arm["pose"].z)
+	level.player.global_position.x = arm["at"].x + 90.0
+	_idle(arms, 60)
+	check(before < -0.3 and float(arm["pose"].z) > 0.3, "walking past, the head follows her (%.2f, %.2f)" % [before, arm["pose"].z])
+	var calm: Vector3 = arm["pose"]
+	EventBus.player_shot.emit(level.player.global_position)
+	_idle(arms, 6)
+	check(calm.distance_to(arm["pose"]) > 0.1, "a shot makes it flinch")
+	await end_level(level)
+	film = await _enter(FACTORY, &"loading_approach")
+	arms = level.get_node_or_null(^"FactoryArms") as FactoryArms
+	await physics_frames(120)
+	film.finish()
+	check(arms._lamps.all(func(lamp: Lamp) -> bool: return lamp.dimmer == 1.0), "skipping in the dark puts the lights on")
+	await end_level(level)
+
+
+## 沒有畫面的測試裡沒有東西算在畫面內，直接推動平常的動作。
+func _idle(arms: FactoryArms, steps: int) -> void:
+	for i in steps:
+		for bay in arms._bays:
+			arms._move(bay, 1.0 / 60.0)
 
 
 func _check_after_ride(when: String) -> void:
