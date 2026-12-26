@@ -94,10 +94,21 @@ func _test_refuse() -> void:
 	_hit(500)
 	check(_boss.fsm.is_in(&"refuse") and not _boss.is_dying() and not _boss.is_fighting(), "the third time he kneels and the fight is over")
 	# 倒下時有慢動作，影格數對不上秒數：等到他按下去，最多四倍的時間。
+	var skipping := Story.auto_skip
+	Story.auto_skip = false
 	for i in int(_boss._refuse_press * 240.0):
 		if not _ended.is_empty():
 			break
 		await physics_frames(1)
+	check(_said.back() == String(ThornBoss.REFUSING) and Story.is_cinematic_active() and _boss._is_seated(), "the film of him and his mother starts and he already sits by the chair behind it")
+	check(String(GameState.get_flag(ThornBoss.END_FLAG, "")) == "refused", "the ending is known before the film, so leaving halfway does not start the fight again")
+	Story.skip_cinematic()
+	for i in 60:
+		if not Story.is_cinematic_active():
+			break
+		await frames(1)
+	check(not Story.is_cinematic_active() and not GameplayLock.is_locked() and Story._completed.has(ThornBoss.REFUSING), "skipping the film gives the roof back and the notebook can show it again")
+	Story.auto_skip = skipping
 	check(_ended == [[&"refused", 3]] and _boss.chair.lit == 0, "the last lamp goes out and he switches the revival off himself (%s)" % [_ended])
 	for i in 2400:
 		await physics_frames(1)

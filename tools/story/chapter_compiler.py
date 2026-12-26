@@ -93,8 +93,8 @@ def _compile_segment(segment, spec: ChapterSpec, inside_presentation: bool) -> d
     scene = {}
     results = _results(segment)
     lines = _say_lines(segment.steps)
-    # 有舞台（scene 步驟）的段落是正式過場：不疊在地圖上，演員的姿勢要寫理由與支撐（同第一章的 pose_policy）。
-    staged = any(s.get("do") == "scene" for s in segment.steps)
+    # 有舞台或動畫（scene、film 步驟）的段落是正式過場：不疊在地圖上，演員的姿勢要寫理由與支撐（同第一章的 pose_policy）。
+    staged = any(s.get("do") in ("scene", "film") for s in segment.steps)
     if segment.options:
         scene.update(mode="animated", steps=[copy.deepcopy(s) for s in segment.steps] + [_choice_step(segment, spec)])
         if not staged:

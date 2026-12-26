@@ -8,6 +8,7 @@ const DESCRIPTIONS := {
 	&"ch1_b_street_in": ["重看凜出門前，老K叫她帶傘的那一刻。", "凛が出かける前、老Kに傘を持っていけと言われたときを見返す。", "See Old K tell Rin to take an umbrella before she goes out again."],
 	&"ch1_c09_wake": ["重看凜醒來之後第一次建檔。", "凛が目を覚まして、初めて登録されたときを見返す。", "See Rin wake up and get registered for the first time again."],
 	&"ch1_c14_home": ["重看第一章結束時，凜回到店裡的那一刻。", "第1章の終わり、凛が店に帰ったときを見返す。", "See Rin come back to the shop at the end of Chapter 1 again."],
+	&"ch6_t_roof_refuse": ["重看棘自己按掉復原的那一晚。", "棘が自分の手で復元を止めた夜を見返す。", "See the night Thorn switched off his own revival again."],
 }
 
 var entries: Array[Dictionary] = []

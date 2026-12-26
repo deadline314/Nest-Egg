@@ -126,8 +126,8 @@ var _read_at := Vector2(2.2, 1.4)
 var _rise_at := Vector2(3.4, 1.8)
 var _rise_look := Vector2(1.2, 0.4)
 var _rise_time := 2.2
-var _refuse_press := 3.7
-var _refuse_time := 5.4
+var _refuse_press := 1.8
+var _refuse_time := 3.6
 var _seat := 0.0
 ## 斷線之後站的地方：離檢修梯的門閂兩格多，凜開門時兩個人不會疊在一起。
 var _aside := 0.0
@@ -1505,21 +1505,26 @@ func _refuse_enter() -> void:
 	Sfx.play(&"land_wet", -6.0, 0.05, 0, 0.85)
 	cut_box.close()
 	Story.drop_bubbles(ANSWERS)
-	Story.play(REFUSING)
 
 
-## 單膝跪著看椅子，自己按掉復原，站起來。
+## 單膝跪著看椅子，接著是動畫：他自己按掉復原，坐到她背後（ST-99，data/films/thorn.json）。
+## 結局在動畫開始前就記好，中途離開遊戲也不會重打；動畫播著的時候遊戲停住，播完他已經坐在椅子旁邊。
+## 沒有動畫可看（設定裡略過過場動畫）就照舊自己走過去坐下。
 func _refuse_tick(delta: float) -> void:
 	velocity.x = move_toward(velocity.x, 0.0, LUNGE_BRAKE * delta)
 	facing = 1
-	if reads < ThornChair.LAMPS and fsm.time_in_state >= 1.2:
-		_read_mother()
 	if _outcome == &"" and fsm.time_in_state >= _refuse_press:
+		_read_mother()
 		_light_the_roof()
 		_outcome = &"refused"
 		Sfx.play(&"switch", -2.0, 0.0, 1, 0.85)
 		_keep_bar()
 		_report()
+		Story.play(REFUSING)
+		if GameplayLock.is_locked():   # 動畫開始播了
+			global_position = Vector2(_goal_x(null), _anchor.y)
+			fsm.transition(&"released")
+			return
 	if fsm.time_in_state >= _refuse_time:
 		fsm.transition(&"released")
 

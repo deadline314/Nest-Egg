@@ -33,7 +33,8 @@ def add_roof(source, dispatch):
         ("rin", "坐在椅子上的那位是誰？"),
         ("thorn", "她是我母親。請妳退到門外面去。"),
     ), mode="bubbles")
-    source.add(REFUSE, "6.06", (("thorn", "媽，這次我自己來按。妳坐著就好。"),), mode="bubbles")
+    # 他自己按掉復原：整段是畫好的動畫（ST-99，data/films/thorn.json）。別的結局不播。
+    source.add(REFUSE, "6.06", steps=[{"do": "film", "id": "thorn"}], mode="animated", title="第六章　他自己來按", budget=50.0)
     source.speakers[MOTHER] = {"name": "棘的母親", "name_en": "Thorn's Mother", "name_ja": "棘の母", "color": "#d8c7b4",
                                "portrait": "res://art/portraits/system.png"}
     for number, answer in enumerate((

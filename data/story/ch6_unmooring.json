@@ -3606,15 +3606,17 @@
    ]
   },
   "ch6_t_roof_refuse": {
-   "mode": "bubbles",
-   "lines": [
+   "mode": "animated",
+   "steps": [
     {
-     "speaker": "thorn",
-     "text": "媽，這次我自己來按。妳坐著就好。",
-     "ja": "母さん、今度は俺が自分で押すよ。座ってて。",
-     "en": "Mom, I'll press it myself this time. You just sit."
+     "do": "film",
+     "id": "thorn"
     }
-   ]
+   ],
+   "pose_policy": "supported",
+   "title": "第六章　他自己來按",
+   "title_ja": "第六章　自分で押す",
+   "title_en": "Chapter 6: He Presses It Himself"
   },
   "ch6_t_roof_mother_1": {
    "mode": "bubbles",
