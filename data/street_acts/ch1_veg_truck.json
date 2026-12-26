@@ -108,6 +108,7 @@
     0.0
    ],
    "layer": 5,
+   "in_front_of": "worker",
    "color": "#a9b0ba"
   }
  },
@@ -171,9 +172,10 @@
    "do": "reach",
    "who": "worker",
    "hand": "front",
+   "space": "chest",
    "at": [
     10,
-    30
+    3.5
    ],
    "angle": 0.2,
    "time": 0.4
@@ -182,9 +184,10 @@
    "do": "reach",
    "who": "worker",
    "hand": "back",
+   "space": "chest",
    "at": [
     7,
-    30
+    3.5
    ],
    "angle": 0.2,
    "time": 0.4
@@ -351,9 +354,10 @@
    "do": "reach",
    "who": "worker",
    "hand": "front",
+   "space": "chest",
    "at": [
     10,
-    30
+    3.5
    ],
    "angle": 0.2,
    "time": 0.4
@@ -362,9 +366,10 @@
    "do": "reach",
    "who": "worker",
    "hand": "back",
+   "space": "chest",
    "at": [
     7,
-    30
+    3.5
    ],
    "angle": 0.2,
    "time": 0.4
@@ -513,9 +518,10 @@
    "do": "reach",
    "who": "worker",
    "hand": "front",
+   "space": "chest",
    "at": [
     10,
-    30
+    3.5
    ],
    "angle": 0.2,
    "time": 0.4
@@ -524,9 +530,10 @@
    "do": "reach",
    "who": "worker",
    "hand": "back",
+   "space": "chest",
    "at": [
     7,
-    30
+    3.5
    ],
    "angle": 0.2,
    "time": 0.4

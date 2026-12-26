@@ -1528,7 +1528,7 @@ func _build_parts(skin: Dictionary) -> void:
 		if _soft_body != null:
 			part = _make_body_mesh(bone_name, part_name, texture, glow_texture, size, pivot, Transform2D(part_rot, Vector2.ONE * _texture_scale, 0.0, part_pos), glow_tint)
 		if part == null and bend_limbs and is_zero_approx(part_rot) and not (bone_name in [&"hip", &"chest"] and tex_name.begins_with("armor_")):
-			part = _make_limb_mesh(bone_name, texture, glow_texture, size, pivot, part_pos, glow_tint, bool(entry.get("root_attach", false)), StringName(str(entry.get("bend_partner", ""))), _texture_scale, false, _joint_edges(tex_def))
+			part = _make_limb_mesh(bone_name, texture, glow_texture, size, pivot, part_pos, glow_tint, bool(entry.get("root_attach", false)), StringName(str(entry.get("bend_partner", ""))), _texture_scale, false, _joint_edges(tex_def), _seat_span(tex_def, tex_name))
 		if part == null:
 			part = _make_sprite(texture, glow_texture, pivot, part_pos, part_rot, glow_tint)
 		part.name = part_name
@@ -2597,7 +2597,7 @@ func _make_body_mesh(bone_name: StringName, part_name: String, texture: Texture2
 
 
 ## 肢體零件（上臂、前臂、大腿、小腿）靠近關節時做成可彎曲的網格，回傳 null＝這個零件維持剛體（不是肢體、碰不到關節、骨架沒有成對的上下段）。
-func _make_limb_mesh(bone_name: StringName, texture: Texture2D, glow_texture: Texture2D, size: Vector2, pivot: Vector2, part_pos: Vector2, glow_tint: float, attach_root := false, bend_partner: StringName = &"", texture_scale := _texture_scale, drawn_for_pose := false, joint_edges := PackedFloat32Array()) -> RigPartMesh:
+func _make_limb_mesh(bone_name: StringName, texture: Texture2D, glow_texture: Texture2D, size: Vector2, pivot: Vector2, part_pos: Vector2, glow_tint: float, attach_root := false, bend_partner: StringName = &"", texture_scale := _texture_scale, drawn_for_pose := false, joint_edges := PackedFloat32Array(), seat := Vector2.ZERO) -> RigPartMesh:
 	var limb := _limb_of(bone_name)
 	if bend_partner != &"":
 		if not _bones.has(bend_partner) or _parent.get(bend_partner, &"") != bone_name:
@@ -2618,6 +2618,7 @@ func _make_limb_mesh(bone_name: StringName, texture: Texture2D, glow_texture: Te
 	mesh.position = part_pos
 	mesh.scale = Vector2.ONE * texture_scale
 	mesh.joint_edges = joint_edges
+	mesh.seat = seat
 	mesh.watches = _bone_watches
 	var drawn_poses: Variant = RigLibrary.character(skin_id).get("pose_parts")
 	if drawn_poses is Dictionary and drawn_poses.has("crouch"):
@@ -2633,6 +2634,17 @@ func _make_limb_mesh(bone_name: StringName, texture: Texture2D, glow_texture: Te
 		mesh.set_glow(glow_texture, _glow_material(), Color(GLOW_INTENSITY * glow_tint, GLOW_INTENSITY * glow_tint, GLOW_INTENSITY * glow_tint, 1.0))
 	_meshes.append(mesh)
 	return mesh
+
+
+## 貼圖資料裡臀下摺線的位置（RigPartMesh.seat）；沒寫就是臀不在這張圖上。
+func _seat_span(texture_def: Dictionary, texture_name: String) -> Vector2:
+	if not texture_def.has("seat"):
+		return Vector2.ZERO
+	var span := RigLibrary.vec2(texture_def["seat"], Vector2.ZERO)
+	if not span.is_finite() or span.x <= 0.0 or span.y <= span.x:
+		push_warning("[CharacterRig] %s/%s 的 seat 要是兩個由小到大的正數：%s" % [skin_id, texture_name, texture_def["seat"]])
+		return Vector2.ZERO
+	return span
 
 
 ## 貼圖資料裡關節附近的內側輪廓（RigPartMesh.joint_edges）；沒寫或寫壞就是空的，關節照舊直接混合。

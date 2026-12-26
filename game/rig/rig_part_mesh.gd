@@ -27,6 +27,8 @@ const ROOT_FROM := -0.4
 const ROOT_TO := 1.4
 ## 大腿根切幾段：坐下、跪下時整條腿抬起 90 度，切四段臀部才是圓的（三段會剩一個尖角）；手臂細，用 ZONE_ROWS 就夠。
 const THIGH_ROOT_ROWS := 4
+## 臀下摺線到大腿之間切幾段。
+const SEAT_ROWS := 4
 const WIDTH_EPSILON := 0.0001
 ## 可能畫到的範圍比靜止時往外多留多少（圖的對角線的倍數）；引擎靠它判斷在不在畫面裡、照到哪些光。
 const DRAW_MARGIN := 0.6
@@ -59,6 +61,9 @@ var deform_count := 0
 var joint_edges := PackedFloat32Array()
 ## 坐、蹲另外畫了大腿（pose_parts）的角色，原本的大腿不會折到 90 度，用 ZONE_ROWS 就夠；setup 前設好。
 var root_rows := THIGH_ROOT_ROWS
+## 臀畫在大腿圖上的角色：背後那一側在這兩個高度之間（髖關節往下，世界像素）才從骨盆交給大腿，以上整塊跟著骨盆。
+## 兩條腿共用同一張圖，臀因此永遠疊在一起，走路時不會分成兩塊。沒有這份資料就和前側一樣從關節開始轉；setup 前設好。
+var seat := Vector2.ZERO
 ## 同一副骨架的網格共用（骨頭 → BoneWatch）；setup 前設好，沒設就自己一份。
 var watches: Dictionary[Bone2D, BoneWatch] = {}
 var pivot_offset := Vector2.ZERO  ## 對應 Sprite2D 的 offset（－支點，貼圖像素）
@@ -99,7 +104,7 @@ var _root_partner: Bone2D
 var _root_origin := Vector2.ZERO
 var _root_rows := PackedInt32Array()
 var _root_axis := PackedVector2Array()
-var _root_weights := PackedFloat32Array()
+var _root_weights := PackedVector3Array()  ## 每一列的背後、軸線、前側各跟著父骨多少
 var _last_root := Transform2D.IDENTITY
 var _glow: Polygon2D
 var _mesh: ArrayMesh
@@ -191,7 +196,15 @@ func setup(p_texture: Texture2D, size: Vector2, pivot: Vector2, self_bone: Bone2
 			continue
 		rows.append(((y - position.y) / scale.y) + pivot.y)
 	var root_from := clampf(span.x, root_radius * ROOT_FROM, 0.0)  # 圖就從關節開始的（袖子、衣襬），上緣整個固定在父骨上
+	var root_to := root_radius * ROOT_TO
+	var seat_to := minf(seat.y, joint_y - zone)  # 膝蓋的彎曲區不歸這裡管
 	if _root_partner != null:
+		if seat_to > seat.x:
+			for i in SEAT_ROWS + 1:
+				var y := lerpf(seat.x, seat_to, float(i) / SEAT_ROWS)
+				if y < span.y - 0.001:
+					rows.append(((y - position.y) / scale.y) + pivot.y)
+			root_to = maxf(root_to, seat_to)
 		var steps := root_rows if _is_knee else ZONE_ROWS
 		for i in range(0, steps + 1):
 			var y := lerpf(root_from, root_radius * ROOT_TO, float(i) / float(steps))
@@ -215,7 +228,7 @@ func setup(p_texture: Texture2D, size: Vector2, pivot: Vector2, self_bone: Bone2
 		joint_edges = PackedFloat32Array()
 	_root_rows = PackedInt32Array()
 	_root_axis = PackedVector2Array()
-	_root_weights = PackedFloat32Array()
+	_root_weights = PackedVector3Array()
 	var previous_row := -INF
 	for row in rows:
 		if is_equal_approx(row, previous_row):
@@ -239,10 +252,12 @@ func setup(p_texture: Texture2D, size: Vector2, pivot: Vector2, self_bone: Bone2
 			_zone_edges.append(edges)
 			_zone_outline.append(_to_local * Vector2(_axis_x + outline, row_y))
 			_zone_margin.append((edges.x if outline < 0.0 else edges.y) * scale.x / outline if outline != 0.0 else 1.0)
-		if _root_partner != null and row_y < root_radius * ROOT_TO:
+		if _root_partner != null and row_y < root_to:
 			_root_rows.append(_rest_local.size())
 			_root_axis.append(_to_local * Vector2(0.0, row_y))
-			_root_weights.append(clampf(inverse_lerp(root_radius * ROOT_TO, root_from, row_y), 0.0, 1.0))
+			var front := clampf(inverse_lerp(root_radius * ROOT_TO, root_from, row_y), 0.0, 1.0)
+			var back := clampf(inverse_lerp(seat_to, seat.x, row_y), 0.0, 1.0) if seat_to > seat.x else front
+			_root_weights.append(Vector3(back, (back + front) * 0.5, front))
 		for u in columns:
 			uv.append(Vector2(u, row))
 			_rest_local.append(Vector2(u, row) - pivot)
@@ -522,14 +537,13 @@ func _deform_root(out: PackedVector2Array, root_follow: Transform2D) -> void:
 	var angle := root_follow.get_rotation()
 	var root_moved := _to_local * root_follow * _to_bone
 	for row in _root_rows.size():
-		var w := _root_weights[row]
+		var weights := _root_weights[row]
 		var from := _root_axis[row]
-		var axis := from.lerp(root_moved * from, w)
-		var direction := Vector2.from_angle(angle * w)
+		var moved := root_moved * from
 		var index := _root_rows[row]
-		out[index] = axis + direction * (_rest_local[index].x - from.x)
-		out[index + 1] = axis + direction * (_rest_local[index + 1].x - from.x)
-		out[index + 2] = axis + direction * (_rest_local[index + 2].x - from.x)
+		for column in COLUMNS:
+			var w := weights[column]
+			out[index + column] = from.lerp(moved, w) + Vector2.from_angle(angle * w) * (_rest_local[index + column].x - from.x)
 
 
 func _build_folds() -> void:

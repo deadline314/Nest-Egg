@@ -20,7 +20,7 @@ const NECK_PIVOT := Vector2(47, 196)
 const SKULL := Vector2(56, 130)
 const HEAD_SCALE := 0.046
 ## 頭骨下緣離領口的骨頭多遠。
-const SKULL_AT := Vector2(0.5, -2.3)
+const SKULL_AT := Vector2(0.4, -1.5)
 const HELMET_ART := "res://art/characters/sweeper/parts/head.png"
 ## 桌子圖左上角算起：對面凳子的座面、自己那碗麵放著的時候。
 const HELMET_AT := Vector2(35.0, 13.2)
