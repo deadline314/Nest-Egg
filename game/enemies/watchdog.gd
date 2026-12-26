@@ -71,6 +71,8 @@ const HOP_AHEAD := 26.0
 const HOP_MAX := 92.0
 ## 看過門怎麼掉：跑到門前這段距離先停下來伏低，再一口氣竄過去。
 const DOOR_WARY := 220.0
+## 牠鬆脫以後這麼久都沒有人動那扇門，門自己晃一下、響一聲。
+const DOOR_STIRS := 30.0
 const DOOR_STOP := Vector2(70, 118)
 const DART_PAST := 104.0
 const BITE_REST := 1.0
@@ -168,6 +170,7 @@ var _can: WatchdogCan
 var _lamps: Array[Sprite2D] = []
 var _lamps_lit := [false, false]
 var _pricked := -1.0
+var _door_alone := 0.0
 
 
 func _setup_states() -> void:
@@ -255,6 +258,7 @@ func _physics_process(delta: float) -> void:
 	_beam_heard = maxf(0.0, _beam_heard - delta)
 	if phase > 0:
 		_follow_dock(delta)
+		_mind_door(delta)
 		return
 	_hold_back()
 	chain.track(global_position, _neck_point())
@@ -877,8 +881,18 @@ func _on_bite() -> void:
 
 ## 門在牠眼前動過：之後不再直直從底下跑過去。
 func _on_hook_cut(_index: int) -> void:
+	_door_alone = 0.0
 	if phase == LOOSE and not _dying and not _wary and absf(global_position.x - shutter.global_position.x) < DOOR_WARY and shutter.is_hanging():
 		_learn_door()
+
+
+func _mind_door(delta: float) -> void:
+	if phase != LOOSE or beat() != null or not shutter.is_hanging() or fsm.is_in(&"dormant") or fsm.is_in(&"asleep"):
+		return
+	_door_alone += delta
+	if _door_alone >= DOOR_STIRS:
+		_door_alone = 0.0
+		shutter.stir()
 
 
 func _learn_door() -> void:
@@ -1228,7 +1242,9 @@ func beat_point(what: StringName) -> Vector2:
 		&"dock":
 			return (dock.dragged if dock.state == WatchdogDock.State.TORN else dock.feet()) + Vector2(0.0, -34.0) if dock != null else Vector2.INF
 		&"shutter":
-			return shutter.global_position + Vector2(0.0, -112.0) if shutter != null else Vector2.INF
+			return shutter.global_position + Vector2(0.0, -78.0) if shutter != null else Vector2.INF
+		&"hooks":
+			return (shutter.hook_point(0) + shutter.hook_point(1)) * 0.5 if shutter != null else Vector2.INF
 		&"door":  # 守衛站在外面講話的那扇門
 			for voice: Node2D in get_tree().get_nodes_in_group(MapBubbles.VOICES):
 				if str(voice.get_meta(MapBubbles.VOICE_OF, "")) == "wh_guard":
@@ -1275,7 +1291,8 @@ func _beat_cue(cue: StringName, settled: bool) -> void:
 			_eye_shut = false
 			if not settled:
 				_lamps_lit[0] = true
-				_eye.z_index = WorldLayers.IN_THE_DARK
+				if _eye != null:
+					_eye.z_index = WorldLayers.IN_THE_DARK
 				Sfx.play(&"switch", -6.0, 0.0, 0, 0.6)
 		&"lamp_small_out", &"lamp_eye_out":
 			_lamps_lit[0 if cue == &"lamp_small_out" else 1] = false
@@ -1298,6 +1315,15 @@ func _beat_cue(cue: StringName, settled: bool) -> void:
 				return
 			_can.bite(_mouth_point)
 			Fx.sparks(_mouth_point(), Palette.WARNING, 5, 120.0, 0.25, Vector2(facing, -0.6), 1.2, 300.0)
+		&"door_lit":
+			if shutter != null:
+				shutter.let_light_in(settled)
+		&"door_creaks":
+			_pricked = -1.0 if settled or shutter == null else 0.0
+			if not settled and shutter != null:
+				shutter.creak()
+		&"door_quiet":
+			_pricked = -1.0
 		&"door_sags":
 			if shutter != null:
 				shutter.sag(settled)
@@ -1312,7 +1338,11 @@ func _mouth_point() -> Vector2:
 func _act_beat(delta: float) -> void:
 	var ear := 0.0
 	var head := 0.0
-	if phase == BLIND:
+	if phase == LOOSE and _pricked >= 0.0:
+		var ahead := 1.0 if (shutter.global_position.x - global_position.x) * facing >= 0.0 else -1.0
+		ear = EAR_TURN * ahead
+		head = HEAD_TILT * 0.5
+	elif phase == BLIND:
 		if _pricked < 0.0:
 			head = BLIND_SWEEP * sin(beat().elapsed() * TAU / BLIND_SWEEP_TIME)
 			ear = 0.12 * sin(_anim_time * 1.7)

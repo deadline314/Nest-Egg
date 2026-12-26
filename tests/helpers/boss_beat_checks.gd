@@ -28,6 +28,79 @@ static func run(suite: EnemySuiteBase) -> void:
 	await suite.end_level(suite.level)
 
 
+	await _door(suite)
+
+
+## 第二次換階段（ST-98）：看得到那扇門快掉下來，下面的油桶被砸扁；跳過、死掉重來都是同一個樣子。
+static func _door(suite: EnemySuiteBase) -> void:
+	var dog := await _tearing(suite)
+	if dog == null:
+		return
+	var player := suite.level.player
+	var door := dog.shutter
+	var seconds := 0.0
+	var lit_first := false
+	var looked := false
+	while dog.beat() != null and seconds < 20.0:
+		await suite.physics_frames(1)
+		seconds += 1.0 / 60.0
+		lit_first = lit_first or door._leak != null and not door._sagged
+		looked = looked or player.facing == signi(int(door.global_position.x - player.global_position.x)) and player.gun_lowered and door.has_crushed_drum()
+	suite.check(seconds > 9.0 and seconds < 12.7, "the second one takes about twelve seconds (%.1f)" % seconds)
+	suite.check(lit_first, "light shows the door and its two hooks before anything moves")
+	suite.check(looked and not player.gun_lowered, "she lowers her gun and looks back at the door, and raises it again after")
+	_check_door(suite, door, "after it")
+	dog._door_alone = Watchdog.DOOR_STIRS - 0.05
+	door._rock = 0.0
+	await suite.physics_frames(8)
+	suite.check(door._rock > 0.8, "left alone for half a minute, the door stirs by itself")
+	await suite.end_level(suite.level)
+	dog = await _tearing(suite)
+	var cancel := InputEventAction.new()
+	cancel.action = &"ui_cancel"
+	cancel.pressed = true
+	dog.beat()._input(cancel)
+	await suite.physics_frames(3)
+	_check_door(suite, dog.shutter, "after a skip")
+	var saved: Dictionary = dog.capture_state()
+	await suite.end_level(suite.level)
+	EnemyEntrance.enabled = false
+	dog = await WatchdogFightChecks._open(suite, saved)
+	await suite.physics_frames(3)
+	_check_door(suite, dog.shutter, "after she comes back")
+	EnemyEntrance.enabled = true
+	await suite.end_level(suite.level)
+
+
+static func _check_door(suite: EnemySuiteBase, door: WatchdogShutter, when: String) -> void:
+	suite.check(door.is_hanging() and door._sagged and door._leak != null, "%s the door hangs lower with light on its hooks" % when)
+	suite.check(door.has_crushed_drum() and door._bar_place().y > -WatchdogShutter.DRUM_TALL * 0.5, "%s the drum under it is flat and the strip lies on it" % when)
+
+
+## 倉庫裡，正要把底座拔起來的看門狗。
+static func _tearing(suite: EnemySuiteBase) -> Watchdog:
+	EnemyEntrance.enabled = false
+	var dog := await WatchdogFightChecks._open(suite)
+	if dog == null or dog.dock == null:
+		await suite.end_level(suite.level)
+		return null
+	WatchdogFightChecks._stand(suite, dog.chain.beam_x() - 150.0)
+	suite.level.player.set_physics_process(true)
+	GameState.set_flag(&"saw_beat_watchdog_default_2", false)
+	dog._wake()
+	dog.restore_state({})
+	dog._still_sees = false
+	dog._apply_phase(1, false)
+	dog.dock.restore(1)
+	dog.global_position.x = dog.dock.center().x - 70.0
+	await suite.physics_frames(5)
+	EnemyEntrance.enabled = true
+	dog._ram_dock()
+	await suite.physics_frames(2)
+	suite.check(dog.beat() != null, "tearing the dock out of the floor is shown")
+	return dog
+
+
 static func _data(suite: EnemySuiteBase) -> void:
 	var bank: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/audio/sound_bank.json"))["sounds"]
 	var flags := BossBeat.flag_defaults()
@@ -47,7 +120,7 @@ static func _data(suite: EnemySuiteBase) -> void:
 				suite.check(bank.has(row[1]), "%s uses a sound that exists: %s" % [file, row[1]])
 	var good := {"length": 3.0, "short": 2.2, "first": "bite", "camera": [[0.0, "boss", 1.0], [2.5, "rin", 1.0]]}
 	suite.check(BossBeat.beat_problem(good, [&"bite"]) == "", "the smallest beat is a camera and a first move")
-	for change: Array in [["length", 16.0], ["talk", ["x", 2.0]], ["gun_low", 1], ["first", "bark"], ["camera", [[0.0, "boss", 1.0]]], ["slow", 0.5], ["cues", [[0.5]]], ["dark", [[0.5, 2.0, 0.2]]]]:
+	for change: Array in [["length", 16.0], ["talk", ["x", 2.0]], ["rin", [[0.5, "boss"]]], ["gun_low", 1], ["first", "bark"], ["camera", [[0.0, "boss", 1.0]]], ["slow", 0.5], ["cues", [[0.5]]], ["dark", [[0.5, 2.0, 0.2]]]]:
 		var bad := good.duplicate(true)
 		bad[change[0]] = change[1]
 		suite.check(BossBeat.beat_problem(bad, [&"bite"]).contains(change[0]), "a wrong %s is named" % change[0])

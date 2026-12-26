@@ -8,7 +8,10 @@ extends EnemyEntrance
 ##   cues    [[秒, 名稱], …]：場上跟著發生的事（PatternBoss._beat_cue）。跳過或演短版時，沒演到的直接變成最後的樣子
 ##   dark    [[秒, 多黑 0～1, 淡入幾秒], …]：整個場景蓋成黑的，只剩畫在 WorldLayers.IN_THE_DARK 的東西；演完一定亮回來
 ##   talk    [劇本場景, 第幾秒開始講, 第幾秒停下來等]：講完才往下演（各國語言長短不同），等的那一刻要是站定的樣子；跳過或演完就收掉（ST-98）
+##           也可以是好幾段 [[…], […]]；停下來等的秒數寫 0.0 就是不等，演出接著走
+##   rin     [[秒, 看哪裡, 往後退幾像素], …]：主角轉頭看的東西（名稱同 camera，boss 是頭目自己）；沒寫就一直看著頭目
 ##   gun_low 第幾秒起主角把槍放低，演完才舉回來
+##   room    開演時兩個人至少隔幾像素（預設 ROOM）；槍還舉著的那種要遠一點，槍管才不會碰到他
 ##   first   演完的第一招；slow 是這一招的預兆放慢幾倍（預設 2）
 
 const SAW := "saw_beat_%s_%s_%d"
@@ -28,7 +31,10 @@ var _flag: StringName
 var _whole := true
 var _talking := false
 var _scene := &""
+var _next_talk := 0
+var _wait_at := 0.0
 var _waited := 0.0
+var _look: Node2D
 var _veil: Polygon2D
 var _veil_tween: Tween
 
@@ -99,7 +105,7 @@ static func beat_problem(raw: Variant, moves: Array) -> String:
 	if problem != "":
 		return problem
 	var length: float = raw["length"]
-	for row: Array in [["path", 3], ["cues", 2], ["camera", 3], ["dark", 3]]:
+	for row: Array in [["path", 3], ["cues", 2], ["camera", 3], ["dark", 3], ["rin", 3]]:
 		problem = rows_problem(raw, row[0], row[1], length)
 		if problem != "":
 			return problem
@@ -117,14 +123,25 @@ static func beat_problem(raw: Variant, moves: Array) -> String:
 		return "toward 要是 [名稱, 像素]"
 	if not StringName(str(raw.get("first", ""))) in moves:
 		return "first 要是這個階段裡的招式"
-	var talk: Variant = raw.get("talk", ["-", 0.0, 0.0])
-	if not talk is Array or talk.size() != 3 or not talk[0] is String or not talk[1] is float or not talk[2] is float or talk[1] > talk[2] or talk[2] > length:
-		return "talk 要是 [劇本場景, 開始的秒數, 等到講完的秒數]"
+	for row: Array in raw.get("rin", []):
+		if not row[1] is String or not row[2] is float:
+			return "rin 的每一筆要依序寫秒數與看哪裡與退幾像素"
+	for talk: Variant in _talks(raw):
+		if not talk is Array or talk.size() != 3 or not talk[0] is String or not talk[1] is float or not talk[2] is float or (talk[2] != 0.0 and talk[1] > talk[2]) or talk[2] > length:
+			return "talk 要是 [劇本場景, 開始的秒數, 等到講完的秒數]"
 	if not raw.get("gun_low", 0.0) is float:
 		return "gun_low 要是秒數"
+	if not raw.get("room", ROOM) is float:
+		return "room 要是像素"
 	if not raw.get("slow", FIRST_SLOW) is float or raw.get("slow", FIRST_SLOW) < 1.0:
 		return "slow 不能小於 1"
 	return ""
+
+
+## 一段或好幾段，都當成好幾段。
+static func _talks(raw: Dictionary) -> Array:
+	var talk: Variant = raw.get("talk", [])
+	return talk if talk is Array and (talk.is_empty() or talk[0] is Array) else [talk]
 
 
 ## 一片黑的時候換了位置：之後從那裡接著演。
@@ -160,6 +177,7 @@ func _start(from: float) -> void:
 	_whole = from <= 0.0
 	super._start(from)
 	_done["dark"] = 0
+	_done["rin"] = 0
 	if _whole:
 		_step_back()
 		EventBus.boss_bar_set_aside.emit(true)
@@ -167,16 +185,43 @@ func _start(from: float) -> void:
 		_settle_cues()
 
 
-## 開演時兩個人貼在一起：她往後退一步，不會整段疊在他身上。速度剛好在拉開 ROOM 的地方停下來。
+## 開演時兩個人貼在一起：她往後退一步，不會整段疊在他身上。速度剛好在拉開 room 的地方停下來。
 func _step_back() -> void:
 	var player := enemy._target() as Player
 	if player == null:
 		return
 	var gap := player.global_position.x - enemy.global_position.x
-	var short_of := ROOM - absf(gap)
+	var short_of := float(spec.get("room", ROOM)) - absf(gap)
 	if short_of > 0.0:
-		var away := signf(gap) if absf(gap) > 1.0 else -float(player.facing)
-		player.velocity.x = away * sqrt(2.0 * player.tuning.ground_deceleration * short_of)
+		_push_back(player, short_of)
+
+
+## 往離頭目遠的那一邊退 far 像素，剛好停下來。
+func _push_back(player: Player, far: float) -> void:
+	var gap := player.global_position.x - enemy.global_position.x
+	var away := signf(gap) if absf(gap) > 1.0 else -float(player.facing)
+	player.velocity.x = away * sqrt(2.0 * player.tuning.ground_deceleration * far)
+
+
+func _turn_rin(row: Array) -> void:
+	var player := enemy._target() as Player
+	if player == null:
+		return
+	if float(row[2]) > 0.0:
+		_push_back(player, row[2])
+	if row[1] == BOSS:
+		player.set_watching(true, enemy)
+		return
+	if _look == null:
+		_look = Node2D.new()
+		_look.top_level = true
+		add_child(_look)
+	_look.global_position = _boss().beat_point(StringName(str(row[1])))
+	if not _look.global_position.is_finite():
+		push_error("[BossBeat] %s 沒有叫「%s」的東西可以看，她繼續看著頭目" % [enemy.data.id, row[1]])
+		return
+	player.set_watching(true, _look)
+	player.watch_height = 0.0
 
 
 ## 已經過了時間的 cues 直接變成最後的樣子。
@@ -224,6 +269,7 @@ func _play(delta: float) -> void:
 			_tend_talk(before, delta)
 		_read_rows("cues", func(row: Array) -> void: _boss()._beat_cue(StringName(str(row[1])), false))
 		if _whole:
+			_read_rows("rin", _turn_rin)
 			_read_rows("dark", func(row: Array) -> void: _darken(row[1], row[2]))
 			if _veil != null and _camera() != null:
 				_veil.global_position = _camera().get_screen_center_position()
@@ -233,16 +279,20 @@ func _tend_talk(before: float, delta: float) -> void:
 	var player := enemy._target() as Player
 	if player != null and spec.has("gun_low"):
 		player.gun_lowered = time >= float(spec["gun_low"])
-	if not spec.has("talk"):
-		return
-	if not _talking and time >= float(spec["talk"][1]):
+	var talks := _talks(spec)
+	if _next_talk < talks.size() and time >= float(talks[_next_talk][1]):
+		if _talking:
+			Story.drop_bubbles([String(_scene)])  # 前一段還沒講完就輪到下一段
 		_talking = true
-		_scene = _boss().beat_talk(StringName(spec["talk"][0]))
+		_scene = _boss().beat_talk(StringName(talks[_next_talk][0]))
+		_wait_at = talks[_next_talk][2]
+		_waited = 0.0
+		_next_talk += 1
 		for who: Node in [enemy, player]:
 			if who != null:
 				who.set_meta(MapBubbles.HEARD_AWAY, true)
 		Story.play(_scene)
-	elif time >= float(spec["talk"][2]) and before < float(spec["talk"][2]) and _waited < TALK_WAIT and Story.bubbles_showing():
+	elif _wait_at > 0.0 and time >= _wait_at and before < _wait_at and _waited < TALK_WAIT and Story.bubbles_showing():
 		_waited += delta
 		time = before
 

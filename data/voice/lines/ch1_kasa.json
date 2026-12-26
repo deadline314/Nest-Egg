@@ -140,6 +140,9 @@
    ["ch1_b_dog_dock_door_01","你有沒有聽到有東西在拖？","なんか引きずってる音、聞こえないか？","You hear something dragging?",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"question"}],
    ["ch1_b_dog_dock_door_02","那個底座不是釘在地板上嗎？","あの台座、床に打ちつけてあるんじゃないのか？","Isn't that dock bolted to the floor?",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"rhetorical"}]
   ],
+  "ch1_b_dog_two_hooks": [
+   ["ch1_b_dog_two_hooks_01","那扇門只剩兩個鉤子勾著。","あの扉、フック二つで引っかかってるだけだ。","That door's only hanging on by two hooks.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
+  ],
   "ch1_b_vault_guards_dog_asleep": [
    ["ch1_b_vault_guards_dog_asleep_01","狗今天睡得很熟欸。","犬、今日はぐっすりだな。","The dog's out cold tonight.",{"emotion":"afraid","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
    ["ch1_b_vault_guards_dog_asleep_02","你小聲一點。上次把牠吵醒，我的便當被牠踩成一片。","声でかいって。この前起こしたとき、俺の弁当ぺちゃんこに踏まれたんだぞ。","Keep it down. Last time we woke it, it stomped my lunch flat.",{"emotion":"afraid","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]

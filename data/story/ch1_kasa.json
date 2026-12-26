@@ -2166,6 +2166,17 @@
     }
    ]
   },
+  "ch1_b_dog_two_hooks": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "rin",
+     "text": "那扇門只剩兩個鉤子勾著。",
+     "ja": "あの扉、フック二つで引っかかってるだけだ。",
+     "en": "That door's only hanging on by two hooks."
+    }
+   ]
+  },
   "ch1_b_vault_guards_dog_asleep": {
    "mode": "bubbles",
    "lines": [

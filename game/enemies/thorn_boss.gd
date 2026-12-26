@@ -991,6 +991,7 @@ func _beat_cue(cue: StringName, settled: bool) -> void:
 				Sfx.play(&"roof_blackout", 0.0, 0.0, 2)
 		&"steps":
 			if not settled:
+				_stand_clear()
 				dark.step_sound()
 				Sfx.play(&"rattle", KEYS_DARK_DB + 4.0, 0.12)
 		&"glass_glows":
@@ -1010,6 +1011,16 @@ func _beat_cue(cue: StringName, settled: bool) -> void:
 			var here := level()
 			if not settled and here != null and here.strike_lightning():
 				Sfx.play(&"thunder_near", -3.0, 0.04, 2)
+
+
+## 她背後有東西擋著退不開：趁全黑，他自己走開到 beat 的 room 那麼遠，槍管才不會插在他身上。
+func _stand_clear() -> void:
+	var gap := global_position.x - _player_x()
+	var room := float(beat().spec.get("room", 0.0))
+	if absf(gap) < room:
+		var there := _floor_under(clampf(_player_x() + (1.0 if gap >= 0.0 else -1.0) * room, _ground.x, far_limit()))
+		if there != Vector2.INF:
+			beat().move_to(there)
 
 
 func _player_x() -> float:
@@ -1080,6 +1091,15 @@ func _jump_can() -> void:
 	_can = null
 
 
+## 那個 x 站得住的地面；沒有就是 Vector2.INF。
+func _floor_under(x: float) -> Vector2:
+	_step_ray.from = Vector2(x, spawn_floor() - 50.0)
+	_step_ray.to = Vector2(x, spawn_floor() + 20.0)
+	_step_ray.collision_mask = Layers.WORLD
+	var hit := get_world_2d().direct_space_state.intersect_ray(_step_ray)
+	return hit["position"] if not hit.is_empty() else Vector2.INF
+
+
 ## 她的另一邊、站得住的地方；那一邊太擠就留在原來這一邊的遠處。
 func _other_side() -> Vector2:
 	var x := _player_x()
@@ -1088,12 +1108,9 @@ func _other_side() -> Vector2:
 		var there := clampf(x + way * CROSS_GAP, _ground.x, far_limit())
 		if absf(there - x) < CROSS_GAP * 0.6:
 			continue
-		_step_ray.from = Vector2(there, spawn_floor() - 50.0)
-		_step_ray.to = Vector2(there, spawn_floor() + 20.0)
-		_step_ray.collision_mask = Layers.WORLD
-		var hit := get_world_2d().direct_space_state.intersect_ray(_step_ray)
-		if not hit.is_empty():
-			return hit["position"]
+		var spot := _floor_under(there)
+		if spot != Vector2.INF:
+			return spot
 	return global_position
 
 

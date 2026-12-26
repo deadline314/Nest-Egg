@@ -167,7 +167,7 @@
       "speed": 1.0,
       "beat": {
         "_doc": "變電箱燒掉，屋頂的燈從遠到近熄掉。黑裡只聽到他的鑰匙；他母親聽到了，問他鑰匙有沒有帶（被讀過就當他是別人），他拍一下腰上的鑰匙回答。又全黑，腳步繞過去，一道閃電，他已經站在她的另一邊。",
-        "length": 10.6, "short": 9.8, "first": "lash", "slow": 2.0, "toward": ["box", 30.0], "talk": ["ch6_b_thorn_keys", 2.9, 7.5],
+        "length": 10.6, "short": 9.8, "first": "lash", "slow": 2.0, "toward": ["box", 30.0], "talk": ["ch6_b_thorn_keys", 2.9, 7.5], "room": 96.0,
         "poses": [[0.0, "thorn.shock"], [1.7, "thorn.listen"], [4.7, "thorn.has_keys"], [7.7, "thorn.listen"]],
         "face": [[0.0, "keep"], [1.7, "subject"], [7.8, "player"]],
         "cues": [[0.7, "lamp_out"], [1.1, "lamp_out"], [1.5, "roof_dark"], [1.95, "steps"], [2.3, "steps"], [2.6, "glass_glows"], [4.6, "light_face"], [4.95, "pats_keys"], [8.0, "steps"], [8.35, "steps"], [8.4, "cross"], [8.7, "steps"], [9.2, "lightning"]],

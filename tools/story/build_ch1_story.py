@@ -604,6 +604,7 @@ def build():
         ('wh_guard', "你有沒有聽到有東西在拖？"),
         ('wh_guard_b', "那個底座不是釘在地板上嗎？"),
     ])
+    lines_scene('ch1_b_dog_two_hooks', 'bubbles', [('rin', "那扇門只剩兩個鉤子勾著。")])
     lines_scene('ch1_b_vault_guards_dog_asleep', 'bubbles', [
         ('wh_guard', "狗今天睡得很熟欸。"),
         ('wh_guard_b', "你小聲一點。上次把牠吵醒，我的便當被牠踩成一片。"),

@@ -2590,5 +2590,10 @@
  "湯票是發傳單的太太的，妳答應拿去還她。": {
   "ja": "スープ券はビラ配りの奥さんのもの。返しに行くと言った。",
   "en": "The soup ticket belongs to the flyer lady, and you said you'd take it back to her."
+ },
+ "那扇門只剩兩個鉤子勾著。": {
+  "ja": "あの扉、フック二つで引っかかってるだけだ。",
+  "en": "That door's only hanging on by two hooks.",
+  "note": "ST-98"
  }
 }
