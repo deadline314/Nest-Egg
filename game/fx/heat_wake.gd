@@ -11,11 +11,14 @@ const STEPS_MAX := 24
 ## 貼著刀尖那一端多厚（像素）。
 const THICKNESS := 5.5
 const ALONG_FULL := 256.0
+## 整個人轉一圈的橫斬：刀從身體前面掃過，側面看是一道扁的弧，中間往下多少（1＝和刀一樣長）。
+const SPIN_DEPTH := 0.36
 const QUAD: Array[int] = [0, 1, 2, 1, 3, 2]
 
 var _grips := PackedVector2Array()
 var _blades := PackedVector2Array()  # 刃的角度、刃尖離握把多遠
 var _count := 0
+var _spun := false
 var _tick := -1
 var _age := 0.0
 var _life := 0.0
@@ -36,8 +39,9 @@ func _init() -> void:
 	visible = false
 
 
-## 新的一刀：seconds 秒後完全冷掉。
-func begin(seconds: float, z: int) -> void:
+## 新的一刀：seconds 秒後完全冷掉。spun＝轉身橫斬，弧從身體前面過。
+func begin(seconds: float, z: int, spun := false) -> void:
+	_spun = spun
 	global_transform = Transform2D.IDENTITY
 	z_index = z
 	_count = 0
@@ -52,7 +56,10 @@ func add(grip: Vector2, direction: Vector2, length: float) -> void:
 	_grips[_count] = grip
 	var angle := direction.angle()
 	if _count > 0:
-		angle = _blades[_count - 1].x + angle_difference(_blades[_count - 1].x, angle)  # 角度接續著算，不會繞遠路
+		var last := _blades[_count - 1].x
+		angle = last + angle_difference(last, angle)  # 角度接續著算，不會繞遠路
+		if _spun and signf(cos(angle)) != signf(cos(last)) and sin((angle + last) * 0.5) < 0.0:
+			angle -= signf(angle - last) * TAU  # 從一側換到另一側：走靠近鏡頭的下半圈
 	_blades[_count] = Vector2(angle, length)
 	_count += 1
 	_tick = Engine.get_physics_frames()
@@ -89,7 +96,7 @@ func _build(head: float) -> void:
 			var grip := _grips[i - 1].cubic_interpolate(_grips[i], _grips[before], _grips[after], w)
 			var blade := _blades[i - 1].cubic_interpolate(_blades[i], _blades[before], _blades[after], w)
 			var along := Vector2.from_angle(blade.x)
-			var length := blade.y
+			var length := blade.y * (lerpf(1.0, SPIN_DEPTH, absf(sin(blade.x))) if _spun else 1.0)
 			var tip := grip + along * length
 			if last.is_finite():
 				traveled += last.distance_to(tip)

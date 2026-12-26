@@ -1,0 +1,225 @@
+{
+ "_說明": "熱刃重鑄到 10 級（NE-655）：只寫和 thermal_blade 不一樣的地方。連段在收尾前多一刀轉身橫斬，整套每秒的傷害和原本差不多；揮過留下的熱比較久。",
+ "extends": "thermal_blade",
+ "combo": [
+  "cut_1",
+  "cut_2",
+  "cut_turn",
+  "cut_3"
+ ],
+ "attacks": {
+  "cut_1": {
+   "trail": {
+    "heat": 0.34
+   }
+  },
+  "cut_2": {
+   "trail": {
+    "heat": 0.34
+   }
+  },
+  "cut_turn": {
+   "windup": 0.17,
+   "active": 0.1,
+   "recovery": 0.26,
+   "cancel_after": 0.1,
+   "damage": 3,
+   "range": 40,
+   "advance": 130,
+   "move_scale": 0.4,
+   "stagger": 2,
+   "impact": 7.0,
+   "knockback": [
+    260,
+    -60
+   ],
+   "event": "player_melee_hit",
+   "shape": "box",
+   "height": 0,
+   "arc_degrees": 120,
+   "min_range": 0,
+   "aim_follow": false,
+   "sweep": true,
+   "hitstop": 0.0667,
+   "pose": "thermal_blade_turn",
+   "trail": {
+    "radius": 32,
+    "arc": 200,
+    "life": 0.12,
+    "width": 3.8,
+    "brightness": 1.9,
+    "afterimage": true,
+    "color": "#ff8c3a",
+    "style": "arc",
+    "heat": 0.42
+   },
+   "sounds": {
+    "swing": "melee_blade_swing_heavy",
+    "hit": "melee_blade_hit"
+   },
+   "impact_fx": "slash",
+   "follow": 0.1,
+   "hits": [
+    {
+     "at": 0.0,
+     "length": 0.1
+    }
+   ],
+   "body": {
+    "step": 0,
+    "drop": 0,
+    "twist": 0
+   },
+   "path": [
+    {
+     "t": 0,
+     "angle": 1.086,
+     "reach": 10.73,
+     "tilt": -1.436,
+     "stop": true
+    },
+    {
+     "t": 0.1,
+     "angle": 0.2,
+     "reach": 11.0,
+     "tilt": -0.1,
+     "stop": true
+    },
+    {
+     "t": 0.2,
+     "angle": 0.15,
+     "reach": 12.0,
+     "tilt": -0.1
+    },
+    {
+     "t": 0.36,
+     "angle": 0.2,
+     "reach": 12.4,
+     "tilt": -0.15
+    },
+    {
+     "t": 0.44,
+     "angle": 0.15,
+     "reach": 12.6,
+     "tilt": -0.1
+    },
+    {
+     "t": 0.56,
+     "angle": 0.25,
+     "reach": 12.4,
+     "tilt": 0.0
+    },
+    {
+     "t": 0.76,
+     "angle": 0.6,
+     "reach": 11.6,
+     "tilt": 0.15,
+     "stop": true
+    },
+    {
+     "t": 0.9,
+     "angle": 1.0,
+     "reach": 10.9,
+     "tilt": -1.4
+    },
+    {
+     "t": 1,
+     "angle": 1.086,
+     "reach": 10.73,
+     "tilt": -1.436,
+     "stop": true
+    }
+   ],
+   "grip": {
+    "hands": 1
+   },
+   "feedback": {
+    "reaction": "light",
+    "low": "melee_low_light",
+    "high": "melee_blade_hit"
+   },
+   "feet": {
+    "back": [
+     0.1,
+     0.26,
+     10.0
+    ],
+    "front": [
+     0.28,
+     0.42,
+     5.0
+    ],
+    "settle": 0.84
+   },
+   "evade_after": 0.12,
+   "evade_windup": true,
+   "spin": [
+    {
+     "t": 0,
+     "hip": 0,
+     "chest": 0,
+     "head": 0,
+     "weapon": 0,
+     "stop": true
+    },
+    {
+     "t": 0.1,
+     "hip": -0.3,
+     "chest": -0.35,
+     "head": -0.7,
+     "weapon": -2.4
+    },
+    {
+     "t": 0.18,
+     "hip": -1.3,
+     "chest": -1.2,
+     "head": -2.0,
+     "weapon": -1.9
+    },
+    {
+     "t": 0.27,
+     "hip": -2.8,
+     "chest": -2.6,
+     "head": -3.5,
+     "weapon": -0.9
+    },
+    {
+     "t": 0.36,
+     "hip": -4.3,
+     "chest": -4.0,
+     "head": -4.8,
+     "weapon": -0.4
+    },
+    {
+     "t": 0.43,
+     "hip": -5.5,
+     "chest": -5.3,
+     "head": -5.8,
+     "weapon": -0.25
+    },
+    {
+     "t": 0.52,
+     "hip": -6.283,
+     "chest": -6.283,
+     "head": -6.283,
+     "weapon": 0,
+     "stop": true
+    },
+    {
+     "t": 1,
+     "hip": -6.283,
+     "chest": -6.283,
+     "head": -6.283,
+     "weapon": 0,
+     "stop": true
+    }
+   ]
+  },
+  "cut_3": {
+   "damage": 5,
+   "trail": {
+    "heat": 0.5
+   }
+  }
+ }
+}

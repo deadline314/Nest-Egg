@@ -65,6 +65,7 @@ VISIBLE = [
     ("data/arm_shield/*.tres", "*", "gear"),
     ("data/upgrades/*.tres", "*", "gear"),
     ("data/parts/*/*.tres", "*", "gear"),
+    ("data/parts/forge.json", "good note name", "gear"),
     ("data/abilities/*.tres", "*", "gear"),
     ("data/consumables/*.tres", "*", "gear"),
     ("data/throwables/*.tres", "*", "gear"),

@@ -6,6 +6,8 @@ enum Rarity { USED, FACTORY, MILITARY, UNIQUE }
 const MAX_LEVELS: Array[int] = [2, 3, 4, 5]
 const GUN_SLOTS: Array[StringName] = [&"muzzle", &"action", &"magazine", &"stock"]
 const MELEE_SLOTS: Array[StringName] = [&"blade", &"core", &"grip"]
+## 近戰武器自己的等級（MeleeForge）；不是能換的零件，沒有代價。
+const FORGE := &"forge"
 const SCHOOLS: Array[StringName] = [&"", &"burn", &"shock", &"dismantle", &"brawl", &"dark", &"credit"]
 
 @export var id: StringName = &""
@@ -57,17 +59,17 @@ func validate() -> PackedStringArray:
 	var errors := PackedStringArray()
 	if id == &"" or owner == &"":
 		errors.append("id/owner missing")
-	if slot not in GUN_SLOTS and slot not in MELEE_SLOTS:
+	if slot not in GUN_SLOTS and slot not in MELEE_SLOTS and slot != FORGE:
 		errors.append("slot unknown: %s" % slot)
 	if school not in SCHOOLS:
 		errors.append("school unknown: %s" % school)
-	for field: String in ["display_name", "good", "bad"]:
+	for field: String in ["display_name", "good", "bad"].slice(0, 2 if slot == FORGE else 3):
 		if str(get(field)).strip_edges().is_empty():
 			errors.append(field + " missing")
 	if rarity < Rarity.USED or rarity > Rarity.UNIQUE:
 		errors.append("rarity unknown")
-	elif levels.is_empty() or levels.size() > MAX_LEVELS[rarity]:
-		errors.append("levels must be 1–%d for this rarity" % MAX_LEVELS[rarity])
+	elif levels.is_empty() or levels.size() > (MeleeForge.MAX_LEVEL if slot == FORGE else MAX_LEVELS[rarity]):
+		errors.append("levels must be 1–%d for this rarity" % (MeleeForge.MAX_LEVEL if slot == FORGE else MAX_LEVELS[rarity]))
 	for i in levels.size():
 		if levels[i] == null:
 			errors.append("levels/%d missing" % (i + 1))

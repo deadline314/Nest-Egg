@@ -128,6 +128,10 @@ def weapon_table() -> list[str]:
     for path in sorted((ROOT / "data/melee").glob("*.json")):
         d = json.loads(path.read_text(encoding="utf-8"))
         atks = d.get("attacks", {})
+        if "extends" in d:  # 重鑄的刀只寫不一樣的地方
+            base = json.loads((path.parent / f"{d['extends']}.json").read_text(encoding="utf-8"))
+            atks = {k: {**base["attacks"].get(k, {}), **atks.get(k, {})} for k in {**base["attacks"], **atks}}
+            d = {**base, **d}
         atks = atks.values() if isinstance(atks, dict) else atks
         swings = sorted({a.get("sounds", {}).get("swing", "") for a in atks} - {""})
         hits = sorted({a.get("sounds", {}).get("hit", "") for a in atks} - {""})

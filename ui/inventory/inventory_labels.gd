@@ -42,6 +42,7 @@ const TEXT := {
 	&"put_on": ["{ui_accept} 裝上", "{ui_accept} 付ける", "{ui_accept} Fit"],
 	&"buy_part": ["{ui_accept} 買下", "{ui_accept} 買う", "{ui_accept} Buy"],
 	&"raise_part": ["{interact} 升級", "{interact} 強化", "{interact} Upgrade"],
+	&"skip_forge": ["{ui_accept} 跳過", "{ui_accept} スキップ", "{ui_accept} Skip"],
 	&"return_part": ["{reload} 退回", "{reload} 返す", "{reload} Refund"],
 	&"step_back": ["{ui_cancel} 回去", "{ui_cancel} 戻る", "{ui_cancel} Back"],
 	&"weapon_step": ["←→ 換武器", "←→ 武器を替える", "←→ Switch weapon"],

@@ -28,6 +28,37 @@
     "second": 0.0
    }
   },
+  "thermal_blade_10": {
+   "texture": "res://art/weapons/melee/melee_blade_10.png",
+   "glow": "res://art/weapons/melee/melee_blade_10_glow.png",
+   "vents": [
+    0.42,
+    0.79
+   ],
+   "size": [
+    29.0,
+    3.0
+   ],
+   "grip": [
+    5.0,
+    1.5
+   ],
+   "glow_at": 12.4,
+   "light": {
+    "radius": 44,
+    "energy": 0.55,
+    "swing": 1.9
+   },
+   "hold": {
+    "carry": 0.5,
+    "couple": 0.3,
+    "freq": 11.0,
+    "damp": 0.5,
+    "lag": 0.38,
+    "swing": 0.0,
+    "second": 0.0
+   }
+  },
   "melee_dagger": {
    "texture": "res://art/weapons/melee/melee_dagger.png",
    "glow": "res://art/weapons/melee/melee_dagger_glow.png",

@@ -123,6 +123,18 @@ var _buried: ReflectiveBase
 var _buried_glow: Emission
 var _split := false
 var _shown_tip := INF
+## 轉身橫斬的熱痕畫在身體前面幾層（零件是 1～10）。
+const WAKE_IN_FRONT := 12
+## 刀背散熱孔燒到第幾格（0～1，NE-655）：連段每多一下多亮幾格，收尾之後一口氣散掉。只有外觀資料寫了 vents（孔在圖上從哪到哪，比例）的武器有。
+var _heat := 0.0
+var _vent_left := 0.0
+const HEAT_UP := 7.0
+const HEAT_DOWN := 0.9
+## 沒燒到的孔平常只有一點暗紅；燒到的亮度。
+const VENT_COLD := 0.12
+const VENT_HOT := 1.5
+const VENT_SECONDS := 0.42
+const VENT_EVERY := 0.05
 ## 往身體前面多留這麼多給後面那一截畫，斜斜的身體邊緣才不會露出切口（世界像素）。
 const BURY_EARLY := 4.0
 
@@ -143,7 +155,15 @@ class Emission extends Node2D:
 	var part := Vector2(0.0, 1.0)
 
 	func _draw() -> void:
-		if held._shown and held._weapon != null and not held._draws_whip():
+		if not held._shown or held._weapon == null or held._draws_whip():
+			return
+		var vents := held._vents()
+		if vents.y > 0.0:
+			var lit := lerpf(vents.x, vents.y, held._heat)
+			for band: Vector3 in [Vector3(part.x, minf(part.y, lit), VENT_HOT), Vector3(maxf(part.x, lit), part.y, VENT_COLD)]:
+				if band.y > band.x:
+					MeleeArt.draw(self, Vector2.ZERO, Vector2.RIGHT, held._weapon, band.z, 1.0, held._reach, MeleeArt.EMISSION, Vector2(band.x, band.y))
+		else:
 			MeleeArt.draw(self, Vector2.ZERO, Vector2.RIGHT, held._weapon, held._glow(), 1.0, held._reach, MeleeArt.EMISSION, part)
 
 
@@ -261,7 +281,49 @@ func update(delta: float, path: PackedFloat32Array, path_weight := 1.0, ready_an
 		_whip.clear()
 	if turn == 0.0:
 		_capture_contact()
+	_warm(delta)
 	queue_redraw()
+
+
+func _vents() -> Vector2:
+	return MeleeArt.art(_weapon).get("vents", Vector2.ZERO)
+
+
+## 散熱孔跟著連段一格一格燒起來；整套打完、刀收回來之後從孔裡往上冒一陣熱氣，刀跟著涼下來。
+func _warm(delta: float) -> void:
+	var vents := _vents()
+	if vents.y <= 0.0:
+		_heat = 0.0
+		_vent_left = 0.0
+		return
+	var melee := _visual.player.melee
+	if melee.is_active():
+		var done := float(melee.index + 1) / maxi(1, melee.chain.size()) if melee.index >= 0 else 1.0
+		_heat = move_toward(_heat, maxf(_heat, done), HEAT_UP * delta)
+		_vent_left = VENT_SECONDS if done >= 1.0 and melee.index >= 0 else 0.0
+	elif _vent_left <= 0.0:
+		_heat = move_toward(_heat, 0.0, HEAT_DOWN * delta)
+	else:
+		if _vent_left == VENT_SECONDS:
+			Sfx.play(&"steam_burst", -20.0)
+		var before := _vent_left
+		_vent_left -= delta
+		if int(before / VENT_EVERY) != int(_vent_left / VENT_EVERY):
+			_let_heat_out(vents)
+
+
+## 一口熱氣：貼著刀背冒出來，往上散掉。
+func _let_heat_out(vents: Vector2) -> void:
+	var field := Fx.sprites()
+	if field == null or LightQuality.tier() == LightQuality.Tier.LOW:
+		return
+	var along := lerpf(vents.x, vents.y, randf()) * _base_length() - (MeleeArt.art(_weapon)["grip"] as Vector2).x
+	field.emit(&"smoke", _art_origin() + _direction * along * _shortened, Vector2(randf_range(-4.0, 4.0), randf_range(-30.0, -18.0)), randf_range(0.5, 0.8), 2.0, randf_range(8.0, 13.0),
+			SpriteField.premultiplied(Color(1.0, 0.97, 1.0), 0.5), SpriteField.premultiplied(Color(0.9, 0.9, 1.0), 0.0), randf() * TAU, randf_range(-0.8, 0.8), -6.0, 1.2)
+
+
+func _base_length() -> float:
+	return (MeleeArt.art(_weapon)["size"] as Vector2).x
 
 
 ## 前手沿著桿子移動：掌心還在手裡，桿子往後退 to 像素。

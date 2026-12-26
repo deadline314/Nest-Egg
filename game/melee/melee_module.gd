@@ -57,6 +57,8 @@ var combo_left := 0.0
 var visual_left := 0.0
 ## 多段判定（MeleeMove.hits）：目前開到第幾段（-1＝還沒開始）、這一段是否已經播過命中聲。
 var hit_window := -1
+## 等級加成還沒湊滿一點的零頭（_damage_now）。
+var _damage_left := 0.0
 var _window_sound_done := false
 var _swing_sound_pending := false
 ## Reused until the first damaging contact is dispatched. LIGHT reactions also share that first pause.
@@ -898,10 +900,12 @@ func _contact_in_bounds(box: Hurtbox, def: Dictionary) -> bool:
 
 
 ## 這一下的傷害：多段攻擊看是第幾段；蓄滿的按住招式用 hold.full_damage。
+## 等級的加成常常不到一點：零頭留到下一下，打久了平均剛好。
 func _damage_now(def: Dictionary) -> int:
-	if charged and hold_mode == "charge":
-		return int(set_in_use.hold().get("full_damage", def["damage"]))
-	return MeleeMove.hit_damage(def, maxi(0, hit_window))
+	var plain := int(set_in_use.hold().get("full_damage", def["damage"])) if charged and hold_mode == "charge" else MeleeMove.hit_damage(def, maxi(0, hit_window))
+	var exact := plain * WeaponTuning.melee_damage(host.loadout.active_weapon()) + _damage_left
+	_damage_left = exact - floorf(exact + 0.0001)
+	return floori(exact + 0.0001)
 
 
 ## 這一招判定範圍裡的受擊框：box 是面前的矩形（可朝準星旋轉），arc 是以身體為圓心的扇形；min_range 內是死角打不到。

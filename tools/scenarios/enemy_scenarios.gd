@@ -93,6 +93,7 @@ const SCENARIOS := {
 	"part_swap": "res://tools/scenarios/part_swap_scenario.gd",
 	"rin_low": "res://tools/scenarios/rin_low_scenario.gd",
 	"rin_walk": "res://tools/scenarios/rin_walk_scenario.gd",
+	"blade_reforge": "res://tools/scenarios/blade_reforge_scenario.gd",
 	"steam_push": "res://tools/scenarios/steam_push_scenario.gd",
 	"ui_clutter": "res://tools/scenarios/ui_clutter_scenario.gd",
 	"ui_samples": "res://tools/scenarios/ui_samples_scenario.gd",

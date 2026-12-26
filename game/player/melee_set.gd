@@ -47,14 +47,14 @@ func _ensure_loaded() -> void:
 	if _loaded:
 		return
 	_loaded = true
-	var json: JSON = load(path) as JSON if ResourceLoader.exists(path) else null
-	_load_errors = definition_problems(json.data if json != null else null, path)
+	var raw: Variant = read(path)
+	_load_errors = definition_problems(raw, path)
 	if not _load_errors.is_empty():
 		for error in _load_errors:
 			push_error("[MeleeSet] " + error + "; using safe default attack")
 		_data = {"combo": ["light"], "combo_window": 0.5, "attacks": {"light": DEFAULT_ATTACK.duplicate(true)}}
 		return
-	_data = json.data
+	_data = raw
 	_guard = {}
 	if _data.has("guard"):
 		var issues := _guard_problems(_data["guard"], path + "/guard")
@@ -70,6 +70,28 @@ func _ensure_loaded() -> void:
 			_ready_pose = Vector3(ready[0], ready[1], ready[2])
 		else:
 			push_warning("[MeleeSet] %s/ready invalid; using the standard carry pose" % path)
+
+
+## 讀一份招式組。extends 寫另一組的名字時，只寫不一樣的地方，其餘照那一組（重鑄後的武器用）。
+static func read(source: String) -> Variant:
+	var json: JSON = load(source) as JSON if ResourceLoader.exists(source) else null
+	if json == null or not json.data is Dictionary or not json.data.has("extends"):
+		return json.data if json != null else null
+	var base := source.get_base_dir().path_join("%s.json" % json.data["extends"])
+	var under: Variant = null if base == source else read(base)
+	if not under is Dictionary:
+		push_error("[MeleeSet] %s/extends cannot be read: %s" % [source, base])
+		return null
+	var merged := _overlay(under, json.data)
+	merged.erase("extends")
+	return merged
+
+
+static func _overlay(under: Dictionary, over: Dictionary) -> Dictionary:
+	var merged := under.duplicate(true)
+	for key: Variant in over:
+		merged[key] = _overlay(merged[key], over[key]) if merged.get(key) is Dictionary and over[key] is Dictionary else over[key]
+	return merged
 
 
 func reload() -> void:

@@ -61,6 +61,9 @@ static func list(owner_id: StringName, slot: StringName, weapon: WeaponData, for
 		return choice.owned or (for_sale and (choice.part == null or choice.part.sold))))
 	if parts.any(func(each: PartData) -> bool: return not each.stock) and PartCatalog.stock(owner_id, slot) == null:
 		choices.push_front(_nothing(owner_id, slot, weapon == null))
+	var forge := MeleeForge.part_of(weapon) if slot == &"blade" else null
+	if forge != null:
+		choices.push_front(_of_part(forge))  # 刀自己的等級和刃的零件放在同一個位置（NE-655）
 	return choices
 
 

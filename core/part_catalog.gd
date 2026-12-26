@@ -74,3 +74,5 @@ static func _ensure() -> void:
 				push_error("[PartCatalog] %s 的 owner 要和資料夾同名、id 不能重複，已略過" % part.resource_path)
 				continue
 			_parts[part.id] = part
+	for part in MeleeForge.parts():
+		_parts[part.id] = part

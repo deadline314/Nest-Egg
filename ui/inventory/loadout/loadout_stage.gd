@@ -55,6 +55,7 @@ var gun := LoadoutGun.new()
 var shot := Shot.WHOLE
 ## 第三層看的是身上的位置還是武器的位置。
 var _on_body := false
+var _forge: LoadoutForge
 var _slot: StringName = &""
 
 var _portrait := HdPortrait.new()
@@ -106,10 +107,36 @@ func portrait() -> HdPortrait:
 	return _portrait
 
 
-func show_weapon(weapon: WeaponData) -> void:
-	gun.show_weapon(weapon, data().get("weapons", {}).get(LoadoutGun.look_of(weapon), {}))
+## 回傳樣子有沒有換。
+func show_weapon(weapon: WeaponData) -> bool:
+	var changed := gun.show_weapon(weapon, data().get("weapons", {}).get(LoadoutGun.look_of(weapon), {}))
 	var fit := minf(GUN_BOX.x / gun.size().x, GUN_BOX.y / (gun.size().y * 0.8))
 	gun.transform = Transform2D(GUN_TILT, Vector2.ONE * fit, 0.0, GUN_AT) * Transform2D(0.0, -gun.size() * 0.5)
+	return changed
+
+
+## 重鑄（NE-655）：整把合起來放在中間，演完才叫 done；中途用 skip_forge 跳到結果。
+func reforge(weapon: WeaponData, done: Callable) -> void:
+	gun.open(false, true)
+	_on_body = false
+	_go(Shot.CLOSE, View.new(gun.transform * (gun.size() * 0.5), MID, APART_BOX.x / gun.size().x / gun.scale.x, -GUN_TILT), false)
+	_forge = LoadoutForge.new(gun)
+	_forge.reshaped.connect(show_weapon.bind(weapon))
+	_forge.finished.connect(func() -> void:
+		_forge = null
+		done.call())
+	gun.add_child(_forge)
+
+
+func is_forging() -> bool:
+	return _forge != null
+
+
+func skip_forge() -> bool:
+	if _forge == null:
+		return false
+	_forge.skip()
+	return true
 
 
 func whole(at_once := false) -> void:
@@ -129,7 +156,7 @@ func close_gun(slot: StringName, at_once := false) -> void:
 	_on_body = false
 	gun.open(false, true)
 	var at := gun.transform * gun.anchor(slot)
-	gun.open(true, true)
+	gun.open(true, at_once or shot == Shot.APART)
 	_go(Shot.CLOSE, View.new(at, CLOSE_AT, CLOSE_GUN / gun.scale.x), at_once)
 
 
@@ -228,7 +255,7 @@ func _apply() -> void:
 		share = (1.0 / _from.zoom - 1.0 / _now.zoom) / (1.0 / _from.zoom - 1.0 / _to.zoom)
 	_now.at = _from.at.lerp(_to.at, share)
 	var camera := _now.transform()
-	_world.transform = camera
+	_world.transform = camera.translated(Vector2(0.0, _forge.jolt())) if _forge != null else camera
 	# 看武器時她退出畫面；看她時武器淡掉。
 	_figure_alpha = move_toward(_figure_alpha, 1.0 if shot == Shot.WHOLE or _on_body else 0.0, 0.12)
 	_gun_alpha = move_toward(_gun_alpha, 0.0 if shot == Shot.CLOSE and _on_body else 1.0, 0.12)

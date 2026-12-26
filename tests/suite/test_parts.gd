@@ -23,6 +23,7 @@ func run() -> void:
 	_test_kill_times()
 	_test_looks()
 	_test_swap_moves()
+	_test_forge()
 	Progression.reset_run()
 	await _test_burning()
 	Progression.restore(saved)
@@ -226,6 +227,39 @@ func _test_swap_moves() -> void:
 	var last := swap._now
 	swap.tick(PartSwap.TIME)
 	check(not swap.is_moving() and swap.shown() == last, "連換四百次，最後裝的是最後選的")
+
+
+## 近戰武器的等級與重鑄（NE-655）：十級換一組招式和外觀，每秒的傷害不多過一成；退回去什麼都回到原樣。
+func _test_forge() -> void:
+	Progression.reset_run()
+	Progression.add_credits(5000)
+	PartShop.add_materials(200)
+	var blade := load("res://data/weapons/melee/melee_blade.tres") as WeaponData
+	var forge := MeleeForge.part_of(blade)
+	check(forge != null and MeleeForge.level_of(blade) == 1 and Progression.tuned(blade).melee_profile == blade.melee_profile, "一開始是一級，和原本一樣")
+	if forge == null:
+		return
+	var paid := Progression.credits
+	var shape := blade.melee_profile
+	for level in range(2, forge.levels.size() + 1):
+		check(PartShop.upgrade(forge.id) and MeleeForge.level_of(blade) == level, "升得到 %d 級" % level)
+		var tuned := Progression.tuned(blade)
+		var moves := MeleeData.set_of(tuned)
+		check(MeleeForge.is_reforge(level) == (tuned.melee_profile != shape), "只有整十級換樣子（%d 級是 %s）" % [level, tuned.melee_profile])
+		shape = tuned.melee_profile
+		check(moves.validate().is_empty() and not MeleeArt.art(tuned).is_empty(), "%d 級的招式和圖都在 %s" % [level, moves.validate()])
+	var top := Progression.tuned(blade)
+	var before := MeleeData.set_of(blade)
+	var after := MeleeData.set_of(top)
+	var gain := after.damage_per_second() / before.damage_per_second()
+	check(after.combo().size() == before.combo().size() + 1 and gain >= 1.0 and gain <= 1.1, "十級連段多一刀，每秒的傷害是原本的 %.2f 倍" % gain)
+	check(before.combo().all(func(id: Variant) -> bool: return after.attack(str(id))["path"] == before.attack(str(id))["path"]), "沒寫的地方沿用原本的招式")
+	check(blade.melee_profile == "thermal_blade" and before.combo().size() == 3, "原本的武器資料沒被改到")
+	Progression.restore(_through_json(Progression.snapshot()))
+	check(Progression.tuned(blade).melee_profile == top.melee_profile, "存讀之後還是重鑄過的樣子")
+	while PartShop.refund(forge.id):
+		pass
+	check(MeleeForge.level_of(blade) == 1 and Progression.credits == paid and Progression.tuned(blade).melee_profile == blade.melee_profile, "退到一級，錢還回來、樣子也變回來")
 
 
 func _test_kill_times() -> void:

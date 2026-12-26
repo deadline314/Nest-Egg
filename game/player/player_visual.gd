@@ -1301,10 +1301,16 @@ func _record_heat() -> void:
 	if not _wake_open:
 		_wake_open = true
 		_wake = (_wake + 1) % _wakes.size()
-		_wakes[_wake].begin(seconds, z_index)
+		var spun := _flow.spin != Vector3.ZERO
+		_wakes[_wake].begin(seconds, _front_layer() if spun else z_index, spun)
 		_wakes[_wake].add(_wake_from.origin, _wake_from.x, length)
 	_wakes[_wake].add(hold.origin, hold.x, length)
 	_wakes[_wake].advance(0.0, 1.0)  # 這一格打中就定住了，熱要跟刀一起出現
+
+
+## 剛好蓋住她整個人的那一層（絕對值；零件是 1～10）。
+func _front_layer() -> int:
+	return player.z_index + z_index + MeleeHeld.WAKE_IN_FRONT
 
 
 func _age_edge(delta: float) -> void:

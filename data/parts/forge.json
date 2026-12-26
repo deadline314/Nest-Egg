@@ -1,0 +1,49 @@
+{
+ "_doc": "近戰武器自己的等級（NE-655，core/melee_forge.gd，design/15-combat-feel/MELEE_STYLE.md 第 5 節）。damage_per_level：每升一級多多少傷害。每把武器：price 是升到 2 級要的 [錢, 舊零件, 原廠件]，之後每一級多 price_step 的十分之一；forms 是重鑄（10、20、30 級），profile 是換用 data/melee 的哪一組招式，最後一個 form 的等級就是現在能升到的最高級。",
+ "damage_per_level": 0.007,
+ "good": "每升一級，傷害多一點。",
+ "localized_goods": {
+  "en": "Each level adds a little damage.",
+  "ja": "レベルごとに威力が少し上がる。"
+ },
+ "note": "傷害增加。",
+ "localized_notes": {
+  "en": "More damage.",
+  "ja": "威力が上がる。"
+ },
+ "weapons": {
+  "melee_blade": {
+   "name": "刀身",
+   "localized_names": {
+    "en": "Blade",
+    "ja": "刀身"
+   },
+   "price": [
+    30,
+    1,
+    0
+   ],
+   "price_step": [
+    60,
+    3,
+    0
+   ],
+   "forms": [
+    {
+     "level": 10,
+     "profile": "thermal_blade_10",
+     "price": [
+      160,
+      8,
+      0
+     ],
+     "note": "重鑄：連段多一刀。",
+     "localized_notes": {
+      "en": "Reforge: one more cut in the combo.",
+      "ja": "打ち直し：連撃が一太刀増える。"
+     }
+    }
+   ]
+  }
+ }
+}

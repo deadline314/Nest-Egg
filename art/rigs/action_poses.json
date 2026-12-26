@@ -3302,6 +3302,149 @@
         }
       ]
     },
+    "rin.melee_thermal_blade_turn": {
+      "duration": 0.53,
+      "skip_ik": true,
+      "blend": 60,
+      "interp": "cubic",
+      "sharpness": 60,
+      "keys": [
+        {
+          "t": 0.0,
+          "stop": true,
+          "hip_x": 0,
+          "hip_y": 0,
+          "yaw_hip": 0,
+          "yaw_chest": 0,
+          "bones": {
+            "hip": 0.0,
+            "chest": 0.0,
+            "head": 0.0,
+            "arm_front_upper": -1.0,
+            "arm_front_lower": -0.3,
+            "arm_back_upper": 0.2,
+            "arm_back_lower": -0.25
+          }
+        },
+        {
+          "t": 0.1,
+          "stop": true,
+          "hip_x": 1.5,
+          "hip_y": 2.0,
+          "yaw_hip": -0.2,
+          "yaw_chest": -0.3,
+          "bones": {
+            "hip": -0.04,
+            "chest": 0.12,
+            "head": -0.1,
+            "arm_back_upper": -0.7,
+            "arm_back_lower": -1.0
+          }
+        },
+        {
+          "t": 0.2,
+          "hip_x": 2.5,
+          "hip_y": 4.0,
+          "yaw_hip": 0,
+          "yaw_chest": 0,
+          "bones": {
+            "hip": -0.06,
+            "chest": 0.06,
+            "head": -0.02,
+            "arm_back_upper": -0.5,
+            "arm_back_lower": -1.3
+          }
+        },
+        {
+          "t": 0.3,
+          "hip_x": 3.0,
+          "hip_y": 4.6,
+          "yaw_hip": 0,
+          "yaw_chest": 0,
+          "bones": {
+            "hip": -0.1,
+            "chest": -0.06,
+            "head": 0.1,
+            "arm_back_upper": -0.3,
+            "arm_back_lower": -1.4
+          }
+        },
+        {
+          "t": 0.4,
+          "hip_x": 3.5,
+          "hip_y": 4.2,
+          "yaw_hip": 0.2,
+          "yaw_chest": 0.2,
+          "bones": {
+            "hip": -0.02,
+            "chest": 0.0,
+            "head": 0.05,
+            "arm_back_upper": 0.3,
+            "arm_back_lower": -1.2
+          }
+        },
+        {
+          "t": 0.48,
+          "hip_x": 4.6,
+          "hip_y": 3.4,
+          "yaw_hip": 0.45,
+          "yaw_chest": 0.55,
+          "bones": {
+            "hip": 0.08,
+            "chest": 0.16,
+            "head": -0.12,
+            "arm_back_upper": 0.8,
+            "arm_back_lower": -0.9
+          }
+        },
+        {
+          "t": 0.72,
+          "stop": true,
+          "hip_x": 5.6,
+          "hip_y": 3.6,
+          "yaw_hip": 0.45,
+          "yaw_chest": 0.6,
+          "bones": {
+            "hip": 0.12,
+            "chest": 0.28,
+            "head": -0.2,
+            "arm_back_upper": 0.95,
+            "arm_back_lower": -0.8
+          }
+        },
+        {
+          "t": 0.9,
+          "hip_x": 0.6,
+          "hip_y": 0.9,
+          "yaw_hip": 0,
+          "yaw_chest": 0,
+          "bones": {
+            "hip": 0.01,
+            "chest": 0.03,
+            "head": -0.02,
+            "arm_back_upper": 0.25,
+            "arm_back_lower": -0.4
+          }
+        },
+        {
+          "t": 1.0,
+          "stop": true,
+          "hip_x": 0,
+          "hip_y": 0,
+          "yaw_hip": 0,
+          "yaw_chest": 0,
+          "bones": {
+            "hip": 0.0,
+            "chest": 0.0,
+            "head": 0.0,
+            "arm_front_upper": -1.0,
+            "arm_front_lower": -0.3,
+            "arm_back_upper": 0.2,
+            "arm_back_lower": -0.25
+          }
+        }
+      ]
+    },
     "rin.melee_thermal_blade_cut_3": {
       "duration": 0.5,
       "skip_ik": true,

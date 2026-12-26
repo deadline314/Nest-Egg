@@ -2,6 +2,7 @@ extends "res://tools/melee_motion_trace.gd"
 ## 近戰連段的逐格圖（NE-653），不用顯示卡：在真的遊戲裡按一整套連段，每個物理影格把零件位置寫成 json，
 ## 再用 python tools/melee_key_poses.py 畫成彩色與剪影兩張。
 ##   <godot> --headless --path . res://tools/melee_combo_frames.tscn -- --weapon=maul --out=<零件 json> [--every=2] [--cols=12] [--foe=<離幾像素>] [--watch=<秒>]
+##   --profile=<招式組>：同一把武器換一組招式（重鑄後的樣子，NE-655）
 ##   --guard：改拍格擋（NE-654）：按住 → 挨一下 → 放開 → 完美格擋 → 放開，按鍵是真的，打過來的那一下由工具送出
 ##   --watch：招式或姿勢資料一改就重做一次，閒置這麼多秒才結束
 ## 每次重做時也把連段的每一招單獨量一遍（MeleeMotionChecks，和測試同一套），印 MELEE_TRACE 與不合格的項目。
@@ -28,6 +29,9 @@ func _watch(args: Dictionary) -> void:
 	Enemy.activation_culling_enabled = false  # 沒有畫面時敵人會休眠，休眠就打不到
 	Engine.max_physics_steps_per_frame = 1
 	var weapon := load("res://data/weapons/melee/melee_%s.tres" % args["--weapon"]) as WeaponData
+	if args.has("--profile"):
+		weapon = weapon.duplicate() as WeaponData
+		weapon.melee_profile = str(args["--profile"])
 	var set_path := "res://data/melee/%s.json" % weapon.melee_profile
 	var idle := 0.0
 	var seen := -1

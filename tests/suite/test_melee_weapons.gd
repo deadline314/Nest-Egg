@@ -105,8 +105,13 @@ func _test_sweep_bounds() -> void:
 	box.queue_free()
 
 
+## id 後面接「:招式組」就是換成那一組招式的同一把武器（重鑄過的）。
 func _weapon(id: String) -> WeaponData:
-	return load("res://data/weapons/melee/%s.tres" % id) as WeaponData
+	var weapon := load("res://data/weapons/melee/%s.tres" % id.get_slice(":", 0)) as WeaponData
+	if id.contains(":"):
+		weapon = weapon.duplicate() as WeaponData
+		weapon.melee_profile = id.get_slice(":", 1)
+	return weapon
 
 
 ## Public releases at different loop positions must start recovery at the pose
@@ -1893,7 +1898,7 @@ func _test_motion_quality() -> void:
 	# 一個畫面只跑一個物理步：每一格都取得到樣，速度與跳格才量得準（和逐格量測工具相同）。
 	var steps_before := Engine.max_physics_steps_per_frame
 	Engine.max_physics_steps_per_frame = 1
-	for id in MOTION_WEAPONS:
+	for id: String in MOTION_WEAPONS + ["melee_blade:thermal_blade_10"]:
 		var set := MeleeData.set_of(_weapon(id))
 		var moves: Array = set.combo(true)
 		if not set.hold().is_empty():

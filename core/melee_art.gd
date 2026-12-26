@@ -74,7 +74,7 @@ static func segments(weapon: WeaponData) -> Array[Dictionary]:
 ## 這把武器的圖：{texture, glow, size, grip, light}；沒有圖回傳空的。
 static func art(weapon: WeaponData) -> Dictionary:
 	_load_art()
-	return _art.get(weapon.id, {}) if weapon != null else {}
+	return _art.get(StringName(weapon.melee_profile), _art.get(weapon.id, {})) if weapon != null else {}  # 重鑄過的照招式組找
 
 
 ## 這把武器的刃光：{radius 拿在手上的光池半徑、energy 亮度、swing 揮動時放大幾倍、at 光在刀身的哪裡（離握把多遠）}。
@@ -165,7 +165,7 @@ static func ammo_icon(weapon: WeaponData, state: AmmoIcons.State = AmmoIcons.Sta
 
 
 static func _icon(kind: String, weapon: WeaponData, size: Vector2i, angle: float, state: float) -> Texture2D:
-	var key := "%s/%s/%s/%s/%s" % [kind, weapon.id, weapon.melee_shape, weapon.melee_length, weapon.color.to_html()]
+	var key := "%s/%s%s/%s/%s/%s" % [kind, weapon.id, weapon.melee_profile, weapon.melee_shape, weapon.melee_length, weapon.color.to_html()]
 	if _cache.has(key):
 		return _cache[key]
 	var image := Image.create_empty(size.x, size.y, false, Image.FORMAT_RGBA8)
@@ -287,6 +287,7 @@ static func _load_art() -> void:
 			"size": size,
 			"grip": _vec2(entry.get("grip")),
 			"light": light,
+			"vents": _vec2(entry.get("vents")),
 			"hold": entry.get("hold", {}) if entry.get("hold") is Dictionary else {},
 		}
 

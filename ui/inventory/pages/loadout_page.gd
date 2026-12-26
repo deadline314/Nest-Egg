@@ -207,15 +207,17 @@ func page_shown(animate: bool) -> void:
 
 
 func refresh() -> void:
-	if context == null or not context.is_valid() or _stage == null:
+	if context == null or not context.is_valid() or _stage == null or _stage.is_forging():
 		return
 	var player := context.player
-	if _weapon == null or player.loadout.find_slot(_weapon.id) < 0:
-		_weapon = player.loadout.active_weapon()
+	var carried := player.loadout.find_slot(_weapon.id) if _weapon != null else -1
+	_weapon = player.loadout.active_weapon() if carried < 0 else player.loadout.weapon_in(carried)  # 升級、換零件之後是新的一份
 	_stage.portrait().set_health_ratio(float(player.health.current) / maxf(1.0, player.health.max_health))
-	_stage.show_weapon(_weapon)
+	var reshaped := _stage.show_weapon(_weapon)
 	for slot in PartCatalog.slots_of(_weapon):
-		_stage.gun.fit(slot, _fitted(_weapon.id, slot), layer != Layer.CARRIED)
+		_stage.gun.fit(slot, _fitted(_weapon.id, slot), layer != Layer.CARRIED and not reshaped)
+	if reshaped and layer != Layer.CARRIED:
+		_enter(layer, true)  # 換了樣子，接縫的位置也不一樣
 	_refresh_carried()
 	_refresh_apart()
 	if layer == Layer.CLOSE:
@@ -489,6 +491,8 @@ func _enter(to: Layer, at_once := false) -> void:
 
 
 func activate() -> void:
+	if _stage.skip_forge():
+		return
 	match layer:
 		Layer.CARRIED when _spot == SETUPS:
 			_use_setup(_setup_at)
@@ -542,7 +546,16 @@ func _upgrade_choice() -> void:
 		_deny(reason)
 	elif PartShop.upgrade(chosen.part.id):
 		UiCue.fire(&"ui_confirm", self)
-		refresh()
+		if chosen.part.slot == PartData.FORGE and MeleeForge.is_reforge(chosen.level + 1) and not Settings.get_reduce_ui_motion():
+			_stage.reforge(context.player.loadout.weapon_in(context.player.loadout.find_slot(_weapon.id)), _reforged)
+			legend_changed.emit()
+		else:
+			refresh()
+
+
+func _reforged() -> void:
+	_enter(Layer.CLOSE)
+	refresh()
 
 
 ## 升過級的退到第一級，沒升過的整個退給店裡。
@@ -562,6 +575,8 @@ func _refund_choice() -> void:
 
 ## 1～5 換配置；店裡靠近看的時候多兩個鍵：升級、退回。
 func handle_key(event: InputEvent) -> bool:
+	if _stage.is_forging():
+		return event.is_action_pressed(&"interact") and _stage.skip_forge()
 	if event is InputEventKey and event.pressed and not event.echo and layer != Layer.CLOSE:
 		var number: int = event.physical_keycode - KEY_1
 		if number >= 0 and number < PartLedger.SETUPS:
@@ -581,6 +596,8 @@ func handle_key(event: InputEvent) -> bool:
 
 
 func handle_back() -> bool:
+	if _stage.skip_forge():
+		return true
 	match layer:
 		Layer.CLOSE:
 			_enter(Layer.CARRIED if _close_body else Layer.APART)
@@ -594,6 +611,8 @@ func handle_back() -> bool:
 
 
 func navigate(direction: Vector2i) -> void:
+	if _stage.is_forging():
+		return
 	match layer:
 		Layer.CARRIED:
 			_move_spot(direction)
@@ -711,6 +730,8 @@ func legend_extra() -> String:
 func legend_override() -> String:
 	if layer == Layer.CARRIED:
 		return ""
+	if _stage.is_forging():
+		return Labels.get_text(&"skip_forge")
 	var items := PackedStringArray([str(confirm_item())])
 	var chosen := _chosen()
 	if layer == Layer.CLOSE and at_shop and chosen != null and chosen.part != null and chosen.owned:
@@ -728,7 +749,7 @@ func legend_override() -> String:
 func _process(delta: float) -> void:
 	if _stage == null or _weapon == null:
 		return
-	var shown := clampf((_stage.arrival() - TEXT_FROM) / (1.0 - TEXT_FROM), 0.0, 1.0)
+	var shown := 0.0 if _stage.is_forging() else clampf((_stage.arrival() - TEXT_FROM) / (1.0 - TEXT_FROM), 0.0, 1.0)
 	_carried.modulate.a = shown if layer == Layer.CARRIED else minf(_carried.modulate.a, 1.0 - _stage.arrival() * 2.5)
 	_apart.modulate.a = shown if layer == Layer.APART else minf(_apart.modulate.a, 1.0 - _stage.arrival() * 2.5)
 	_close.modulate.a = shown if layer == Layer.CLOSE else minf(_close.modulate.a, 1.0 - _stage.arrival() * 2.5)

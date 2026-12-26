@@ -29,6 +29,8 @@ var _art: Dictionary[StringName, Texture2D] = {}  # 零件 id -> 圖，選單開
 var _swap: Dictionary[StringName, float] = {}
 var _open := 0.0
 var _open_to := 0.0
+var _pried := 0.0  # 重鑄時刀身和護手分開多少
+var _notches := 0
 var _bright: Dictionary[StringName, float] = {}
 
 
@@ -45,11 +47,16 @@ static func look_of(weapon: WeaponData) -> String:
 	return "" if weapon == null else weapon.melee_profile if weapon.is_melee() else weapon.visual_id
 
 
-## 換一把武器；沒有大圖時用背包圖示頂著。
-func show_weapon(weapon: WeaponData, seams: Dictionary) -> void:
+func look() -> String:
+	return _look
+
+
+## 換一把武器，回傳樣子有沒有換；沒有大圖時用背包圖示頂著。
+func show_weapon(weapon: WeaponData, seams: Dictionary) -> bool:
+	_set_notches(weapon)
 	var look := look_of(weapon)
 	if look == _look:
-		return
+		return false
 	_look = look
 	_seams = seams
 	var path := DIR % look
@@ -63,6 +70,45 @@ func show_weapon(weapon: WeaponData, seams: Dictionary) -> void:
 	_swap.clear()
 	_open = 0.0
 	_cut()
+	return true
+
+
+## 每升一級，握柄上多一道刻痕；重鑄之後從頭刻起（NE-655）。
+func _set_notches(weapon: WeaponData) -> void:
+	var level := MeleeForge.level_of(weapon)
+	var count := posmod(level, MeleeForge.STEP) if level >= MeleeForge.STEP else maxi(0, level - 1)
+	if count != _notches:
+		_notches = count
+		queue_redraw()
+
+
+## 重鑄用：刀身燒紅多少、敲下去多亮。
+func heat(amount: float, flash: float) -> void:
+	var rim := material as ShaderMaterial
+	var blade := span(&"blade")
+	rim.set_shader_parameter(&"heated", Vector2(blade.position.x, blade.end.x) / size().x)
+	rim.set_shader_parameter(&"heat", amount)
+	rim.set_shader_parameter(&"flash", flash)
+
+
+## 重鑄用：刀身和護手分開多少（1＝拆開時的距離）。
+func pry(amount: float) -> void:
+	if amount != _pried:
+		_pried = amount
+		queue_redraw()
+
+
+## 一個位置在圖上佔哪一塊；沒有接縫資料就是整張圖。
+func span(slot: StringName) -> Rect2:
+	var rects: Array = _seams.get(String(slot), {}).get("rects", [])
+	if rects.is_empty():
+		return Rect2(Vector2.ZERO, size())
+	return Rect2(rects[0][0], rects[0][1], rects[0][2] - rects[0][0], rects[0][3] - rects[0][1])
+
+
+## 散熱孔在圖上從哪到哪（比例）；沒有就是零。
+func vents() -> Vector2:
+	return _vector(_seams.get("blade", {}).get("vents", [0, 0]))
 
 
 func size() -> Vector2:
@@ -137,7 +183,7 @@ func _offset(slot: StringName) -> Vector2:
 	if seam.is_empty():
 		return Vector2.ZERO
 	var order := _seams.keys().find(String(slot))
-	return _vector(seam["slide"]) * ease(clampf((_open - order * STAGGER) / SLIDE, 0.0, 1.0), 0.3)
+	return _vector(seam["slide"]) * maxf(ease(clampf((_open - order * STAGGER) / SLIDE, 0.0, 1.0), 0.3), _pried if slot == &"blade" else 0.0)
 
 
 ## 照接縫把整張圖切成格子，每一格歸給一個位置，剩下的是槍身。裝著的零件自己有圖時，那一塊就不畫。
@@ -206,6 +252,19 @@ func _draw_cells(slot: StringName, at: Vector2, alpha: float) -> void:
 	var light: float = _bright.get(slot, 1.0)
 	for cell: Rect2 in _cells[slot]:
 		draw_texture_rect_region(_texture, Rect2(cell.position + at, cell.size), cell, Color(light, light, light, alpha))
+	var notch: Array = _seams.get(String(slot), {}).get("notch", [])
+	if notch.size() == 5:
+		_draw_notches(notch, at, light, alpha)
+
+
+## 刻痕：[第一道 x, 上緣 y, 高, 寬, 間隔]；一道暗槽，右邊留一點反光，微微斜。
+func _draw_notches(notch: Array, at: Vector2, light: float, alpha: float) -> void:
+	for i in _notches:
+		var top := at + Vector2(notch[0] + i * notch[4], notch[1])
+		var down := Vector2(-notch[3] * 0.8, notch[2])
+		var wide := Vector2(notch[3], 0.0)
+		draw_colored_polygon(PackedVector2Array([top, top + wide, top + wide * 0.85 + down, top + wide * 0.15 + down]), Color(0.02, 0.02, 0.025, 0.92 * alpha))
+		draw_colored_polygon(PackedVector2Array([top + wide, top + wide * 1.5, top + wide * 1.2 + down, top + wide * 0.85 + down]), Color(0.62 * light, 0.6 * light, 0.62 * light, 0.75 * alpha))
 
 
 static func _vector(raw: Array) -> Vector2:

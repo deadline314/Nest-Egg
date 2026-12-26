@@ -61,6 +61,8 @@ static func refund(id: StringName) -> bool:
 static func give_back_block(id: StringName) -> Block:
 	if not _parts().owns(id):
 		return Block.NOT_OWNED
+	if PartCatalog.find(id).stock:
+		return Block.NOTHING_PAID
 	if _parts().paid(id).x - _parts().paid(id, 1).x <= 0:
 		return Block.FOUND
 	return _return_block(_parts().paid(id), true)

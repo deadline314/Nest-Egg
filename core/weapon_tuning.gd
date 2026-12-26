@@ -61,6 +61,8 @@ static func _add_parts(tuned: WeaponData, parts: Array[PartLevelData]) -> void:
 		status = level.status if level.status != null else status
 		gunfire = level.gunfire if level.gunfire != &"" else gunfire
 		tuned.charged = level.charged if level.charged != null else tuned.charged
+		if not level.melee_profile.is_empty():
+			tuned.melee_profile = level.melee_profile
 	if tuned.has_magazine():
 		tuned.magazine_size = maxi(tuned.ammo_per_shot, tuned.magazine_size + roundi(sum[&"magazine"]))
 	tuned.reload_time = maxf(0.2, tuned.reload_time * (1.0 + sum[&"reload"]))
@@ -99,6 +101,11 @@ static func base_of(weapon: WeaponData) -> WeaponData:
 		return weapon.get_meta(META_BASE) as WeaponData
 	return weapon
 
+
+
+## 近戰的傷害要乘多少；和槍用同一個上限。
+static func melee_damage(weapon: WeaponData) -> float:
+	return 1.0 + minf(MAX_DAMAGE, trait_of(weapon, &"damage"))
 
 
 ## 裝著的零件給的本事；沒有就是 0。

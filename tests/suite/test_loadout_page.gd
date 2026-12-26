@@ -26,6 +26,7 @@ func run() -> void:
 	_test_body()
 	_test_setups()
 	_test_calm()
+	_test_reforge()
 	await _test_gestures()
 	await end_level(_level)
 	Progression.restore(saved)
@@ -161,6 +162,37 @@ func _test_calm() -> void:
 	stage.look_at_body(&"left_arm")
 	check(not stage.is_hidden(&"left_arm") and stage.is_hidden(&"right_hand") and stage.is_hand_hidden(), "轉過來之後左臂在前面，換右手被擋住")
 	page.queue_free()
+	Settings.set_reduce_ui_motion(before)
+
+
+## 升到十級會演一段重鑄：演的時候不能亂按，按一下就跳到結果；減少動態時直接換好。
+func _test_reforge() -> void:
+	var before := Settings.get_reduce_ui_motion()
+	var blade := load("res://data/weapons/melee/melee_blade.tres") as WeaponData
+	var forge := MeleeForge.part_of(blade)
+	_level.player.loadout.equip(blade)
+	for calm: bool in [false, true]:
+		Settings.set_reduce_ui_motion(calm)
+		Progression.reset_run()
+		Progression.add_credits(5000)
+		PartShop.add_materials(200)
+		for level in range(2, MeleeForge.STEP):
+			PartShop.upgrade(forge.id)
+		var page := _page(true)
+		page._weapon = _level.player.loadout.weapon_in(_level.player.loadout.find_slot(blade.id))
+		_open(page, false, &"blade", forge.display_name_for(Story.language))
+		check(page._choice == 0, "刀身的等級排在最前面")
+		page.handle_key(_action(&"interact"))
+		check(MeleeForge.level_of(blade) == MeleeForge.STEP and page._stage.is_forging() != calm, "升到十級%s" % ("直接換好" if calm else "演一段重鑄"))
+		if not calm:
+			var credits := Progression.credits
+			page.handle_key(_action(&"reload"))
+			check(Progression.credits == credits and page._stage.is_forging(), "演的時候按退回沒有作用")
+			page.handle_key(_action(&"interact"))
+		check(not page._stage.is_forging() and page.layer == LoadoutPage.Layer.CLOSE and page._weapon.melee_profile == "thermal_blade_10", "結果是新的刀（%s）" % page._weapon.melee_profile)
+		page.handle_key(_action(&"reload"))
+		check(MeleeForge.level_of(blade) == 1 and page._weapon.melee_profile == "thermal_blade", "退回之後變回原本的刀")
+		page.queue_free()
 	Settings.set_reduce_ui_motion(before)
 
 

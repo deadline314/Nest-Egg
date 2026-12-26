@@ -16,6 +16,8 @@ extends Resource
 @export var charged: ChargedShotData
 ## 開槍的樣子（data/feel/gunfire.json 的 looks）；空的＝不變。
 @export var gunfire: StringName = &""
+## 近戰武器重鑄後的樣子：換用 data/melee 的哪一組招式（圖、選單大圖也照這個名字）；空的＝不變。
+@export var melee_profile: String = ""
 
 
 func price() -> Vector3i:
