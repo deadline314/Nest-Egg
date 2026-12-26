@@ -60,6 +60,7 @@ func _build() -> void:
 	add_child(_speech)
 
 	_portraits = SpeakerPortraits.new()
+	_portraits.speech = _speech
 	add_child(_portraits)
 
 	_continue = UiKit.label("▼", UiKit.FS_BODY, UiStyle.color(&"accent"), HORIZONTAL_ALIGNMENT_RIGHT)

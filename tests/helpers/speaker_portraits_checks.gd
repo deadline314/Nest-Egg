@@ -51,6 +51,38 @@ static func run(suite: TestSuite) -> void:
 	suite.check(box._text.get_global_rect().position.x >= left.end.x and box._text.get_global_rect().end.x <= right.position.x and box._name.get_global_rect().end.x <= right.position.x
 			and box._name.get_global_rect().get_center().x > box._text.get_global_rect().get_center().x and not box._continue.get_global_rect().intersects(right),
 			"words, name and the continue mark stay between the two faces, and the name is next to the speaker")
+	await _check_mouths(suite, box)
 	box.queue_free()
 	await suite.frames(1)
 	Settings.set_reduce_ui_motion(motion)
+
+
+## 說話時只有開口的人下巴會動，說完就閉上；減少動態時不動（NE-696）。
+static func _check_mouths(suite: TestSuite, box: CutsceneDialogue) -> void:
+	for id: String in SpeakerPortraits.mouths():
+		suite.check(id == "_" or RigLibrary.optional_texture("res://art/portraits/%s.png" % id) != null, "the mouth data belongs to a portrait (%s)" % id)
+	for moving: bool in [true, false]:
+		Settings.set_reduce_ui_motion(not moving)
+		box.show_line(Story.speaker("rin"), "剛剛在屋頂上跳到一半就沒電了，我差點掉下去。", "normal", {"speaker": "rin"})
+		var widest := 0.0
+		var other := 0.0
+		for i in 900:
+			await suite.frames(1)
+			widest = maxf(widest, _open_of(box, "rin"))
+			other = maxf(other, _open_of(box, "old_k"))
+			if box.is_complete():
+				break
+		await suite.motion(0.3)
+		suite.check((widest > 0.005) == moving and other == 0.0 and _open_of(box, "rin") == 0.0,
+				"her jaw moves while she talks and shuts after, his stays still (moving %s, widest %.4f, other %.4f, after %.4f)" % [moving, widest, other, _open_of(box, "rin")])
+	Settings.set_reduce_ui_motion(false)
+	box.show_line(Story.speaker("rin"), "剛剛在屋頂上跳到一半就沒電了，我差點掉下去。", "normal", {"speaker": "rin"})
+	await suite.motion(0.3)
+	box.complete()
+	await suite.motion(0.3)
+	suite.check(_open_of(box, "rin") == 0.0, "hurrying the line shuts her mouth")
+
+
+static func _open_of(box: CutsceneDialogue, who: String) -> float:
+	var open: Variant = (box._portraits.face(who).material as ShaderMaterial).get_shader_parameter(&"open")
+	return float(open) if open != null else 0.0

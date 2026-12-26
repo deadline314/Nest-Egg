@@ -190,6 +190,7 @@ const SCENARIOS := {
 	"main_menu_dev": "res://tools/scenarios/main_menu_dev_scenario.gd",
 	"title_screen": "res://tools/scenarios/title_screen_scenario.gd",
 	"speaker_faces": "res://tools/scenarios/speaker_faces_scenario.gd",
+	"portrait_talk": "res://tools/scenarios/portrait_talk_scenario.gd",
 	"sound_lab": "res://tools/scenarios/sound_lab_scenario.gd",
 	"sound_lab_hits": "res://tools/scenarios/sound_lab_hits_scenario.gd",
 	"sound_lab_world": "res://tools/scenarios/sound_lab_world_scenario.gd",

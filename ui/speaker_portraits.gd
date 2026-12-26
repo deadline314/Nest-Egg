@@ -12,6 +12,19 @@ const SEAT_STEP := 32.0
 const GAP := 12.0
 const FADE := 0.12
 const QUIET := Color(0.4, 0.4, 0.46)
+## 說話時下巴會動（NE-696）：每張臉的嘴在哪裡寫在資料裡，沒登記的不動。
+const TALK_SHADER := preload("res://ui/portrait_talk.gdshader")
+const MOUTHS_PATH := "res://data/ui/portrait_mouths.json"
+const MOUTH_ART_SIZE := 256.0
+## 嘴從閉到全開要幾秒。
+const MOUTH_TIME := 0.07
+
+static var _mouths: Dictionary = {}
+
+## 正在說話的聲音；嘴跟著它動。
+var speech: LineSpeech
+var _open := 0.0
+var _talking := ""
 
 var face_size := 56.0
 var _left := HERO
@@ -35,6 +48,9 @@ func set_cast(ids: Array[String]) -> void:
 
 ## 換人說話。沒有頭像的（旁白、廣播）傳 null：大家都暗著，不多一張空框。
 func show_speaker(who: String, texture: Texture2D) -> void:
+	if who != _talking:
+		_set_open(0.0)
+	_talking = who if texture != null else ""
 	if texture != null:
 		_order.erase(who)
 		_order.append(who)
@@ -74,6 +90,8 @@ func clear() -> void:
 		_faces[id].queue_free()
 	_faces.clear()
 	_order.clear()
+	_talking = ""
+	_open = 0.0
 
 
 ## 這個人坐在右邊（名字跟著靠右）。
@@ -132,7 +150,7 @@ func _make(texture: Texture2D, mirrored: bool) -> TextureRect:
 	rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	rect.flip_h = mirrored
 	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	rect.use_parent_material = true
+	_fit_mouth(rect)
 	add_child(rect)
 	return rect
 
@@ -149,6 +167,61 @@ func _cross_fade(face_rect: TextureRect, texture: Texture2D) -> void:
 		fade.tween_property(old, "modulate:a", 0.0, FADE)
 		fade.tween_callback(old.queue_free)
 	face_rect.texture = texture
+	_fit_mouth(face_rect)
+
+
+func _process(delta: float) -> void:
+	var wanted := speech.mouth() if speech != null and not Settings.get_reduce_ui_motion() else 0.0
+	if wanted != _open:
+		_set_open(move_toward(_open, wanted, delta / MOUTH_TIME))
+
+
+func _set_open(amount: float) -> void:
+	_open = amount
+	var speaker: TextureRect = _faces.get(_talking)
+	var talk := speaker.material as ShaderMaterial if speaker != null else null
+	if talk != null:
+		talk.set_shader_parameter(&"open", amount * float(speaker.get_meta(&"mouth_open")))
+
+
+## 換上這張臉的嘴；沒登記的跟著上層的材質畫，嘴不動。
+func _fit_mouth(face_rect: TextureRect) -> void:
+	var mouth: Dictionary = mouths().get(face_rect.texture.resource_path.get_file().get_basename(), {})
+	face_rect.use_parent_material = mouth.is_empty()
+	if mouth.is_empty():
+		face_rect.material = null
+		return
+	var talk := ShaderMaterial.new()
+	talk.shader = TALK_SHADER
+	talk.set_shader_parameter(&"corner", Vector2(mouth["corner"][0], mouth["corner"][1]) / MOUTH_ART_SIZE)
+	talk.set_shader_parameter(&"front", Vector2(mouth["front"][0], mouth["front"][1]) / MOUTH_ART_SIZE)
+	talk.set_shader_parameter(&"bow", float(mouth.get("bow", 0.0)) / MOUTH_ART_SIZE)
+	talk.set_shader_parameter(&"chin", float(mouth["chin"]) / MOUTH_ART_SIZE)
+	face_rect.set_meta(&"mouth_open", float(mouth["open"]) / MOUTH_ART_SIZE)
+	face_rect.material = talk
+
+
+## 每張頭像的嘴。欄位不對的那張不動，並指出是哪一張。
+static func mouths() -> Dictionary:
+	if not _mouths.is_empty():
+		return _mouths
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(MOUTHS_PATH))
+	if not data is Dictionary:
+		push_error("[SpeakerPortraits] 讀不到 %s，頭像的嘴不會動" % MOUTHS_PATH)
+		data = {}
+	for id: String in data:
+		if id == "_":
+			continue
+		var mouth: Variant = data[id]
+		var fits: bool = mouth is Dictionary and mouth.get("chin") is float and mouth.get("open") is float
+		for key: String in ["corner", "front"]:
+			fits = fits and mouth.get(key) is Array and (mouth[key] as Array).size() == 2
+		if fits and mouth["corner"][0] != mouth["front"][0]:
+			_mouths[id] = mouth
+		else:
+			push_error("[SpeakerPortraits] %s 的「%s」要有 corner、front、chin、open" % [MOUTHS_PATH, id])
+	_mouths["_"] = {}   # 讀過了
+	return _mouths
 
 
 func _ease(face_rect: TextureRect, target: Color) -> void:

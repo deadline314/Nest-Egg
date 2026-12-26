@@ -13,6 +13,8 @@ const STOP_FADE := 0.03
 ## 字淡入的時間（秒）：文字元件用它算每個字的透明度。
 const FADE_TIME := 0.14
 const HISS_DB := -34.0
+const MOUTH_BEAT := 0.11
+const MOUTH_SHAPES: PackedFloat32Array = [0.9, 0.35, 0.7, 0.15, 1.0, 0.5, 0.25]
 
 ## 這一句說完（最後一個字出現）時發出一次。
 signal delivered
@@ -164,6 +166,17 @@ func revealed_count() -> int:
 		else:
 			hi = mid
 	return lo
+
+
+## 嘴現在該張多開（0～1，NE-696）：說到要出聲的字就張開，停頓、說完、沒有人推進時閉著。
+## 字太密時每 MOUTH_BEAT 秒換一次開口的大小，不會每個字都開合。
+func mouth() -> float:
+	if delivery == null or clock >= delivery.duration + MOUTH_BEAT or _ticked_frame < Engine.get_process_frames() - 1:
+		return 0.0
+	var now := delivery.times.bsearch(floorf(clock / MOUTH_BEAT) * MOUTH_BEAT, false) - 1
+	if now < 0 or delivery.pitch[now] <= LineDelivery.SILENT + 1.0:
+		return 0.0
+	return MOUTH_SHAPES[now % MOUTH_SHAPES.size()]
 
 
 func is_speaking() -> bool:

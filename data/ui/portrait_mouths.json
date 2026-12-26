@@ -1,0 +1,12 @@
+{
+	"_": "頭像的嘴（NE-696）。座標照 256 像素的頭像；corner 嘴角、front 唇緣、bow 嘴縫中間比直線低多少、chin 下巴最低點、open 最多張幾像素。沒登記的頭像嘴不動。",
+	"rin": {"corner": [195.5, 136.8], "front": [203.6, 136.6], "chin": 157, "open": 5.0},
+	"rin_relaxed": {"corner": [191.5, 133.6], "front": [203.4, 137.0], "chin": 157, "open": 5.0},
+	"rin_troubled": {"corner": [195.2, 136.6], "front": [204, 135.8], "chin": 156.5, "open": 5.0},
+	"old_k": {"corner": [206, 139.0], "front": [223, 139.4], "bow": -1.4, "chin": 165.5, "open": 6.5},
+	"old_k_relaxed": {"corner": [201, 131.6], "front": [221, 139.0], "chin": 164.5, "open": 6.5},
+	"old_k_troubled": {"corner": [197, 137.6], "front": [220, 138.2], "bow": -2.6, "chin": 164.5, "open": 6.5},
+	"ali": {"corner": [200.5, 127.8], "front": [210.5, 127.2], "bow": -0.3, "chin": 150.5, "open": 5.0},
+	"ali_relaxed": {"corner": [194.5, 123.2], "front": [210.5, 127.2], "bow": 0.3, "chin": 150.5, "open": 5.0},
+	"ali_troubled": {"corner": [192, 131.4], "front": [207.5, 131.0], "bow": -1.5, "chin": 152.5, "open": 5.0}
+}

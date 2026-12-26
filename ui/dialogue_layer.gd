@@ -472,6 +472,7 @@ func _build_cinematic() -> void:
 	KeyLegend.attach_key(_skip, &"ui_cancel", true)  # 次要動作：暗一階
 	_cinematic_root.add_child(_skip)
 	_portraits = SpeakerPortraits.new()
+	_portraits.speech = _speech
 	_cinematic_root.add_child(_portraits)
 	_name = RadioCard.name_block()
 	_place(_name, Control.PRESET_BOTTOM_LEFT, Rect2(92, -88, 300, 16))
