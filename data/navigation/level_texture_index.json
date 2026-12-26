@@ -165,7 +165,7 @@
 		},
 		"res://data/levels/ch1_opening_roof.tres": {
 			"layout": "res://data/levels/ch1_opening_roof_map.json",
-			"level_sha256": "cc8a08de7358a51b0e924c3832fb87c0e579d9ad5309ed99d01b62bc0deb03d9",
+			"level_sha256": "f8db835fc9f51062723c439532de0064c343d95f6b3a0b19749e69bcad9ea03c",
 			"layout_sha256": "873bb495d447b8c23873da0c888e0393f01fd60a66581e7c264ab0faabefd10b",
 			"paths": {
 				"res://art/environment/scene_props/common/common__stairwell_hut_shut.png": true,

@@ -49,6 +49,7 @@ show_chapter_card = false
 environment = ExtResource("8_ch1_opening_roof")
 layout_path = "res://data/levels/ch1_opening_roof_map.json"
 lighting_zones = Array[ExtResource("6_lighting_zone")]([SubResource("Resource_1")])
+intro_scene = &"ch1_o_film"
 story_triggers = PackedStringArray("ch1_o_gap", "ch1_o_lamp", "ch1_p01_announce")
 scenery_reacts = true
 skip_portal = &"opening_yard"

@@ -91,6 +91,11 @@ func is_active() -> bool:
 	return _active
 
 
+## 換畫面（載入）的轉場正蓋著；過場自己叫的那種不算。
+func covers_loading() -> bool:
+	return _active and _owner == null
+
+
 ## 蓋住 → 執行 on_covered（換畫面）→ 揭開。on_covered 可以是會 await 的函式。
 ## center 是光圈中心（0 到 1 的螢幕比例）；caption 在完全蓋住時顯示一行字，揭開之前先淡掉。
 ## 有 hold（這行字要讓人讀到）就馬上出現；沒有就是等待用的字，等超過 CAPTION_AFTER 才出現。

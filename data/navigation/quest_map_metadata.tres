@@ -6638,7 +6638,7 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch1_booth_alley.tres": "9ee34cc51fcfe36b982ed7c041be2bf8811cdacaf853dc244f8a4155e03ab9e4",
 "res://data/levels/ch1_handoff.tres": "e29263f51932742405584e048e6df4c5b7e911f7e6b050f91f2a0c2cb7c4a777",
 "res://data/levels/ch1_lounge.tres": "72f909b440249370b710b881526a87e46f163944f2867ad564dfc11c0bd0a78e",
-"res://data/levels/ch1_opening_roof.tres": "cc8a08de7358a51b0e924c3832fb87c0e579d9ad5309ed99d01b62bc0deb03d9",
+"res://data/levels/ch1_opening_roof.tres": "f8db835fc9f51062723c439532de0064c343d95f6b3a0b19749e69bcad9ea03c",
 "res://data/levels/ch1_pawnshop.tres": "afb23df5fa4dc70695edd4dd432ca16966cc7517c508779014cc92c0a8f0aec4",
 "res://data/levels/ch1_pawnshop_dawn.tres": "6a94d1fad6e5a2c3f38dee2c14cd897ca85306ebdf35169bae14094d8a00ee61",
 "res://data/levels/ch1_prologue.tres": "c073d50b7c6d757dd32361b9301f144e50a837df498b7f4ec11d9190ab83d943",

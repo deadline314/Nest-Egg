@@ -145,8 +145,10 @@ func _swap_screen(screen: Node) -> void:
 	GameplayLock.set_base_paused(false)
 	Fx.reset_time()
 	_screen = screen
-	add_child(screen)
 	var level := screen as Level
+	if level != null:
+		level.hold_intro = true
+	add_child(screen)
 	if level != null:
 		while is_instance_valid(level) and level.is_building_entry() and not _quitting:
 			await get_tree().process_frame
@@ -162,6 +164,7 @@ func _swap_screen(screen: Node) -> void:
 			await EntryWarmup.run(level)
 		if _quitting or not is_instance_valid(level) or _screen != level:
 			return
+		level.release_intro()
 	# Level._ready 已裝齊玩家、世界及續玩資料，通知才可離開 Main。
 	if _restore_publish_pending:
 		_restore_publish_pending = false

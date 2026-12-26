@@ -1916,6 +1916,7 @@ def write_theme(area, theme_key):
 # 每個區域的劇情接點：進場過場、機關頻道播放的場景（劇本在 tools/story/build_ch1_story.py 產生）
 # done／cleared：真實機關頻道啟動或解除時寫入的劇情旗標（任務目標與後續對話都讀它，不由場景代替世界事件）。
 STORY = {
+    'opening_roof': dict(intro='ch1_o_film'),   # 開新遊戲先看開場動畫，最後一格淡掉就是她站的屋頂（ST-89）
     'street': dict(durable=True, cleared={'arena_street_blockade': 'ch1_street_route_open'}),
     'warehouse': dict(durable=True, channels={'watchdog_gate': 'ch1_c11_watchdog'},
                       done={'watchdog_gate': 'watchdog_defeated', 'flood_c': 'ch1_flood_gate_open'}),

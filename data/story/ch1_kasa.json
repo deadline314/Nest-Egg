@@ -13378,6 +13378,8 @@
   "ch1_o_film": {
    "mode": "animated",
    "budget": 100.0,
+   "silence_music": true,
+   "ambience_only": "amb_kitchen_night",
    "steps": [
     {
      "do": "film",

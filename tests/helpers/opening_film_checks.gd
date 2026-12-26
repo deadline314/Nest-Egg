@@ -7,6 +7,7 @@ const SMALLEST := 30     ## 字幕縮到比這個小就讀不到
 
 static func run(s: TestSuite) -> void:
 	_check_data(s)
+	await _check_new_game(s)
 	var level_group := UiLayers.HIDES_LEVEL_GROUP
 	for way in ["skip", "whole"]:
 		var player := CutscenePlayer.new()
@@ -27,6 +28,35 @@ static func run(s: TestSuite) -> void:
 		await s.frames(2)
 		s.check(done == [SCENE] and not is_instance_valid(player), "開場動畫 %s：會結束並收掉" % way)
 		s.check(s.runner.get_tree().get_nodes_in_group(level_group).is_empty() and not GameplayLock.is_locked(), "開場動畫 %s：之後關卡露出來、可以操作" % way)
+
+
+## 開新遊戲會播這一支；看過就不再播；載入的轉場底下還在準備時先不蓋上來。
+static func _check_new_game(s: TestSuite) -> void:
+	var data := load(CampaignEdition.current().first_level) as LevelData
+	s.check(data.intro_scene == SCENE, "開新遊戲的第一關會播開場動畫")
+	GameState.start_new_run(GameState.difficulties[1])
+	var started: Array[StringName] = []
+	var note := func(id: StringName, _mode: StringName) -> void: started.append(id)
+	Story.scene_started.connect(note)
+	for time in ["first", "again"]:
+		var level := Level.new()
+		level.configure(data, false)
+		level.hold_intro = true
+		s.runner.get_tree().root.add_child(level)
+		await s.frames(4)
+		s.check(started.count(SCENE) == (0 if time == "first" else 1), "%s：關卡還在準備時動畫沒有蓋上來" % time)
+		level.release_intro()
+		await s.frames(4)
+		Story.skip_cinematic()
+		for frame in 120:
+			if not Story.is_cinematic_active():
+				break
+			await s.frames(1)
+		await s.frames(2)
+		s.check(started.count(SCENE) == 1, "%s：開場動畫只播一次" % time)
+		s.check(not GameplayLock.is_locked(), "%s：動畫之後可以操作" % time)
+		await s.end_level(level)
+	Story.scene_started.disconnect(note)
 
 
 static func _check_data(s: TestSuite) -> void:

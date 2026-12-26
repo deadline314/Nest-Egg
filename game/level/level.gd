@@ -7,6 +7,8 @@ signal retry_requested
 signal menu_requested
 signal completed
 signal critical_save_requested
+## Main 把轉場底下的準備做完了，開場過場可以蓋上來。
+signal intro_released
 ## 玩家穿過出入口：請 Main 載入目標區域（路徑是 LevelData 的 .tres）。
 signal area_requested(level_path: String)
 ## Main owns durable skip results; standalone Level previews remain local.
@@ -568,6 +570,8 @@ func _begin_intro() -> void:
 			_show_location()
 		return
 	if data.intro_scene != &"" and not Story.was_seen(data.intro_scene):
+		if hold_intro:
+			await intro_released
 		if not await _play_flow_scene(data.intro_scene):
 			return
 		if not is_inside_tree():
@@ -589,6 +593,15 @@ func _begin_intro() -> void:
 			push_error("[Level] %s 的 after_intro_portal「%s」在地圖上找不到" % [data.id, data.after_intro_portal])
 		else:
 			portal.try_use()
+
+
+## 過場一蓋上來關卡就不畫了：畫質要先量完、關卡要先畫過幾格，才換它（由 Main 設定與放行）。
+var hold_intro := false
+
+
+func release_intro() -> void:
+	hold_intro = false
+	intro_released.emit()
 
 
 func _put_gun_away() -> void:

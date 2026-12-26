@@ -1758,6 +1758,7 @@ func _do_play(step: Dictionary) -> void:
 
 
 const FILM_DRIFT := 0.12          ## 聲音和畫面差超過這麼多秒，聲音就跳到畫面的位置
+const SETTLE_FRAMES := 8    ## 動畫淡掉之前，底下的關卡先跑幾格
 
 
 ## 播一支畫好的動畫（ST-89）。略過、重看、遮住關卡都用過場原本的；字幕畫在動畫裡。沒有聲音檔就照時間播。
@@ -1780,6 +1781,9 @@ func _do_film(step: Dictionary) -> void:
 	if ResourceLoader.exists(film.sound):
 		sound.stream = load(film.sound)
 	add_child(sound)
+	film.show_at(0.0)
+	while _running and not skipping and Transition.covers_loading():
+		await get_tree().process_frame   # 載入的轉場還蓋著：停在第一格，揭開了才開始
 	if sound.stream != null and is_equal_approx(speed, 1.0):
 		sound.play()
 	var time := 0.0
@@ -1792,6 +1796,11 @@ func _do_film(step: Dictionary) -> void:
 	if _running and not skipping and film.leave > 0.0:
 		_show_level()
 		(_root.get_child(0) as CanvasItem).hide()
+		# 關卡進來之後一格都還沒跑過：先放開，在動畫底下跑幾格（房子、雨、她的站姿就位），淡出時看到的才是玩的時候的樣子。
+		GameplayLock.release(_lock_token)
+		_lock_token = 0
+		for frame in SETTLE_FRAMES:
+			await get_tree().process_frame
 		var leave := _new_tween()
 		leave.tween_property(film, "modulate:a", 0.0, film.leave)
 		await _wait_tween(leave)

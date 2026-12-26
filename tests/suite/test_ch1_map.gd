@@ -547,7 +547,7 @@ func _test_story_hooks() -> void:
 				check(flags_set.has((resource as PortalData).requires_flag), "%s: some scene sets the flag that opens %s (%s)" % [id, (resource as PortalData).id, (resource as PortalData).requires_flag])
 	check(str(Story.death_scene_entry(&"ch1_kasa", &"flood", 1).get("scene", "")) == "ch1_c09_wake", "the first death plays the recovery room scene (before the respawn)")
 	check(Story.respawn_scene_ids(&"ch1_kasa", 0).is_empty(), "no death, no recovery scene")
-	check(_datas["opening_roof"].intro_scene == &"" and _datas["prologue"].intro_scene == &"" and _datas["pawnshop"].intro_scene == &"", "nothing plays by itself on the way in; the counter scene waits for the ticket")
+	check(_datas["opening_roof"].intro_scene == &"ch1_o_film" and _datas["prologue"].intro_scene == &"" and _datas["pawnshop"].intro_scene == &"", "the opening film plays on the way in and nothing else does; the counter scene waits for the ticket")
 
 
 ## 劇情編排（ST-12）：過場全章 3 次且各自在預算內、沒有鎖操作的舊式過場文字、氣泡觸發點不擠在一起、

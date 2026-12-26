@@ -96,8 +96,9 @@ def scenes() -> dict[str, dict]:
             built[ident] = {"mode": "dialogue", "map_interaction": True, "lines": _lines(lines)}
         else:
             built[ident] = {"mode": "animated", "overlay": True, "steps": [say(*lines[0])]}
-    # 開場動畫（ST-89）：整支畫好的影片，鏡頭和字幕在 game/cutscene/film/opening_film.gd。關卡把它設成 intro_scene 就會播。
-    built["ch1_o_film"] = {"mode": "animated", "budget": 100.0, "steps": [{"do": "film", "id": "opening"}]}
+    # 開場動畫（ST-89）：整支畫好的影片，鏡頭和字幕在 data/films/opening.json；屋頂那一關把它設成 intro_scene。
+    # 影片有自己的聲音：配樂先停，環境音只留一個關卡裡不會有的音，底下那一區的雨聲就不會疊進來。
+    built["ch1_o_film"] = {"mode": "animated", "budget": 100.0, "silence_music": True, "ambience_only": "amb_kitchen_night", "steps": [{"do": "film", "id": "opening"}]}
     built["ch1_o_counter"] = _staged([
         *shop_staging.opening_counter(say, wait),
         {"do": "choice", "text": "這張湯票要怎麼辦？", "default": "keep", "options": [
