@@ -321,7 +321,11 @@
         "open": "door_steel_open",
         "close": "door_steel_close",
         "locked": "door_locked"
-      }
+      },
+      "lamp": [
+        0.5,
+        0.03
+      ]
     },
     "stairs_down": {
       "frame": "res://art/environment/scene_props/door_parts/door_parts__steel_frame.png",
