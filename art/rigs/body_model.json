@@ -40,7 +40,7 @@
     "sit": {"front": {"at": 0.5, "up": 0.3}, "back": {"at": 0.8, "up": 0.28}},
     "crouch": {"front": {"at": 0.85, "up": 0.24}, "back": {"at": 0.7, "up": 0.26}},
     "stoop": {"front": {"at": 0.72, "up": 0.22}},
-    "low_kneel": {"front": {"at": 0.8, "up": 0.26}},
+    "low_kneel": {"front": {"at": 0.8, "up": 0.26}, "back": {"leg": "front", "at": 0.92, "up": 0.3}},
     "kneel": {"front": {"at": 0.75, "up": 0.24}, "back": {"at": 0.6, "up": 0.26}},
     "kneel_both": {"front": {"at": 0.5, "up": 0.24}, "back": {"at": 0.62, "up": 0.24}}
   },

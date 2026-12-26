@@ -1514,7 +1514,7 @@ func _rest_hands() -> void:
 
 
 ## 手放的地方（x、y）與手掌的角度（z）。站著時放在自己身上：height 從骨盆往脖子量、out 往前量（負的是背後），單位是上身的長度；
-## 其他姿勢放在大腿上：at 從髖往膝量、up 是離大腿中線多高，單位是大腿的長度。
+## 其他姿勢放在大腿上：at 從髖往膝量、up 是離大腿中線多高，單位是大腿的長度。寫 leg: "front" 的手放在前面那條腿上（單膝跪時後面的大腿是直立的，沒有地方放）。
 func _hand_place(spot: Dictionary, side: int) -> Vector3:
 	var along: Vector2
 	var at: Vector2
@@ -1524,8 +1524,9 @@ func _hand_place(spot: Dictionary, side: int) -> Vector3:
 		along = trunk.rotated(PI * 0.5).normalized()
 		at = hip + trunk * _num(spot, "height", 0.0) + along * _num(spot, "out", 0.0) * trunk.length()
 	else:
-		var hip: Vector2 = _global_pos[LEG_CHAINS[side][0]]
-		var knee: Vector2 = _global_pos[LEG_CHAINS[side][1]]
+		var leg: Array = LEG_CHAINS[0 if spot.get("leg") == "front" else side]
+		var hip: Vector2 = _global_pos[leg[0]]
+		var knee: Vector2 = _global_pos[leg[1]]
 		along = (knee - hip).normalized()
 		at = hip.lerp(knee, _num(spot, "at", 0.7)) + along.rotated(-PI * 0.5) * _num(spot, "up", 0.28) * hip.distance_to(knee)
 	return Vector3(at.x, at.y, along.angle() + _num(spot, "tilt", 0.2))

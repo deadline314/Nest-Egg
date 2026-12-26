@@ -31,6 +31,7 @@ const SCRIPTS := {
 	"lift": {"length": 6.5, "step": 0.3, "from": 0.6, "segments": [[0.0, "squat"], [1.0, "pose:half_squat"], [3.6, "squat"]]},
 	"kneel_cycle": {"length": 6.0, "step": 0.25, "from": 0.6, "segments": [[0.0, "idle"], [1.0, "pose:kneel"], [3.5, "idle"]]},
 	"kneel_both_cycle": {"length": 6.0, "step": 0.3, "from": 0.6, "segments": [[0.0, "idle"], [1.0, "pose:kneel_both"], [3.8, "idle"]]},
+	"low_kneel_cycle": {"length": 7.0, "step": 0.1, "from": 0.95, "segments": [[0.0, "idle"], [1.0, "pose:low_kneel"], [4.0, "idle"]]},
 	"low_kneel_lift": {"length": 8.0, "step": 0.35, "from": 0.6, "segments": [[0.0, "idle"], [1.0, "pose:low_kneel"], [3.0, "pose:half_squat"], [5.2, "pose:low_kneel"], [7.0, "idle"]]},
 }
 const METRIC_BONES: Array[StringName] = [&"head", &"neck", &"chest", &"arm_front_upper", &"arm_front_lower", &"hand_front", &"arm_back_upper", &"arm_back_lower", &"leg_front_upper", &"leg_front_lower", &"leg_back_upper", &"leg_back_lower"]

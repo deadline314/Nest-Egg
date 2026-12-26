@@ -423,7 +423,7 @@
  "npc": {
   "body": {"kneel": {"knee_radius": 0.06, "toe_lift": 0.0}, "hands": {"crouch": {"front": {"at": 1.12, "up": 0.17, "tilt": 1.1}, "back": {"at": 0.95, "up": 0.22, "tilt": 0.9}}, "kneel": {"front": {"at": 0.75, "up": 0.13}}, "sit": {"front": {"at": 0.42, "up": 0.27}, "back": {"at": 0.8, "up": 0.22}}}, "feet": {"sit": [1.03, 0.76]}},
   "stand": {},
-  "low_kneel": {"chest": 0.3, "neck": -0.15, "head": -0.05, "hip_y": 4.0},
+  "low_kneel": {"chest": 0.3, "neck": -0.15, "head": -0.05, "hip_y": 4.0, "arm_back_upper": -0.75},
   "kneel_both": {"neck": -0.15, "head": -0.05},
   "talk_speed": 1.0,
   "talk_amp": 1.0,
