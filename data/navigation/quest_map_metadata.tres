@@ -7033,7 +7033,7 @@ digests = Dictionary[String, String]({
 "res://data/weapons/melee/melee_maul.tres": "cd80f48e9f64c7f422e0510d64d49b906c6f454f2f259800760115fa1104b3d0",
 "res://data/weapons/melee/melee_whip.tres": "aa5c594466dfecc098ee203a748409e054dcb488cbf8e968c0db63b9fbfe92b1",
 "res://data/weapons/railgun.tres": "cd3a804ca9a5b1588f2b779cfcfcfd9df0ba5ec7d767c9c669a810fd345a53c6",
-"res://data/weapons/rifle.tres": "440c7065f2cefb2a99fcd689316442772f384054039169b712508bd43862fa83",
-"res://data/weapons/smg.tres": "aa943cf5e69843070b0f67b02bf2937882aa80e020b4d6f53957bccb27c88e75",
+"res://data/weapons/rifle.tres": "ee06c37cb83547866e29117ca46370ba5bfa6ee78fbfdda0af74c6e79f3da8bc",
+"res://data/weapons/smg.tres": "bd2d2b9fcf131b0f3a3488c803a77153569d40bf18b70909da3af92b3f9b1767",
 "res://data/weapons/spread.tres": "70655ad78ed79845c45947b7fca1b9bb4f41938b16eab8d7556c2931902e7d46"
 })
