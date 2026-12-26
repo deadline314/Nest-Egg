@@ -133,7 +133,7 @@ func is_solid_cell(cell: Vector2i) -> bool:
 
 ## 從牆面上的 from 沿 direction 打穿實心地形，回傳穿出去的那一點。
 ## 材質沒有准許（shot_depth）、太厚、或後面通到地圖外面就是 INF。
-func bore(from: Vector2, direction: Vector2) -> Vector2:
+func bore(from: Vector2, direction: Vector2, depth := -1.0) -> Vector2:
 	if _layout == null:
 		return Vector2.INF
 	var room := Rect2(Vector2.ZERO, _layout.pixel_size())
@@ -148,7 +148,7 @@ func bore(from: Vector2, direction: Vector2) -> Vector2:
 			if entered < 0.0:
 				entered = gone
 			var material := material_at(at)
-			allowed = minf(allowed, material.shot_depth if material != null else 0.0)
+			allowed = minf(allowed, depth if depth > 0.0 else material.shot_depth if material != null else 0.0)
 		elif entered >= 0.0:
 			return at
 		elif gone > _tile:

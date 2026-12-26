@@ -17,13 +17,13 @@ const WHITE_HOT := Color(1.45, 0.95, 0.5)
 const VOID := Color(0.012, 0.012, 0.016)
 const LINE := Color(0.05, 0.05, 0.07)
 const STEEL := Color(0.4, 0.42, 0.46)
-## 翻開的鐵片，由後往前畫；x 離開鐵皮、y 沿著牆。root 還連在牆上、crease 折線、torn 撕開的邊（從折線的內側繞到外側）。
+## 翻開的鐵片，由後往前畫；x 離開鐵皮、y 沿著牆。root 連在洞口的邊上（在鐵皮裡面，沒有縫）、crease 折線、torn 撕開的邊（從折線的內側繞到外側）。
 const FLAPS: Array[Dictionary] = [
-	{"root": [Vector2(0.0, -10.6), Vector2(0.0, -3.4)], "crease": [Vector2(3.0, -11.4), Vector2(5.6, -5.2)],
+	{"root": [Vector2(-1.6, -11.6), Vector2(-4.6, -6.4)], "crease": [Vector2(3.0, -11.4), Vector2(5.6, -5.2)],
 		"torn": [Vector2(8.4, -7.4), Vector2(7.0, -9.6), Vector2(8.2, -12.0), Vector2(5.6, -12.2), Vector2(5.2, -15.4), Vector2(2.6, -13.2)]},
-	{"root": [Vector2(0.0, 10.2), Vector2(0.0, 3.2)], "crease": [Vector2(4.0, 10.4), Vector2(6.4, 4.4)],
+	{"root": [Vector2(-1.6, 11.4), Vector2(-4.8, 5.8)], "crease": [Vector2(4.0, 10.4), Vector2(6.4, 4.4)],
 		"torn": [Vector2(9.6, 5.6), Vector2(8.4, 8.0), Vector2(10.2, 10.4), Vector2(6.8, 10.8), Vector2(6.6, 13.8), Vector2(3.6, 12.0)]},
-	{"root": [Vector2(0.0, -4.6), Vector2(0.0, 1.4)], "crease": [Vector2(4.6, -5.0), Vector2(5.0, 0.6)],
+	{"root": [Vector2(-5.6, -3.2), Vector2(-5.6, 1.6)], "crease": [Vector2(4.6, -5.0), Vector2(5.0, 0.6)],
 		"torn": [Vector2(7.4, 1.0), Vector2(8.2, -0.8), Vector2(11.0, -1.6), Vector2(8.6, -3.2), Vector2(9.4, -5.8), Vector2(6.4, -5.6)]},
 ]
 
@@ -178,7 +178,7 @@ func _draw_exit(hole: Dictionary, fade: float) -> void:
 		_draw_flap(FLAPS[i], turned, rough, i * 7, paint, steel, clampf(0.85 - age / STAIN_COOL, 0.0, 1.0), fade)
 
 
-## 一片翻開的鐵：折線以內背光，折過去的那一面接到光，折角露出外面的漆；剛撕開的邊是燙的。
+## 一片翻開的鐵：折線以內還是貨櫃外面那一面的漆，折過去才看到裡面的暗灰；剛撕開的邊是燙的。
 func _draw_flap(flap: Dictionary, turned: float, rough: PackedFloat32Array, pick: int, paint: Color, steel: Color, hot: float, fade: float) -> void:
 	var size := 1.0 + rough[pick % 24] * 0.08
 	var root: PackedVector2Array = []
@@ -192,13 +192,10 @@ func _draw_flap(flap: Dictionary, turned: float, rough: PackedFloat32Array, pick
 		torn.append(_shaken(flap["torn"][i], turned, rough, pick + 5 + i * 2, 0.8) * size)
 	torn.append(crease[0])
 	var up := root[0].y < 0.0
-	var outline := PackedVector2Array([root[0], root[1]]) + torn
-	outline.append(root[0])
-	draw_polyline(outline, Color(LINE, fade), 1.2)
-	_fill([root[0], root[1], crease[1], crease[0]], Color(steel * (0.8 if up else 0.62), fade))
-	_fill(torn, Color(steel * (1.4 if up else 1.1), fade))
-	_fill([crease[0], torn[6], torn[5], crease[0].lerp(crease[1], 0.25)], Color(paint * (1.5 if up else 1.0), fade))
-	draw_line(crease[0], crease[1], Color(steel * (1.9 if up else 1.5), fade), 0.4)
+	draw_polyline(PackedVector2Array([root[1]]) + torn + PackedVector2Array([root[0]]), Color(LINE, fade), 1.2)  # 根部不描邊，才是同一張鐵皮
+	_fill([root[0], root[1], crease[1], crease[0]], Color(paint * (1.45 if up else 1.05), fade))
+	_fill(torn, Color(steel * (0.62 if up else 0.48), fade))
+	draw_line(crease[0], crease[1], Color(paint * (2.2 if up else 1.6), fade), 0.5)
 	if hot > 0.0:
 		for i in range(1, 6):
 			if rough[(pick + i * 3) % 24] > -0.15:  # 只有幾段撕口是燙的

@@ -208,11 +208,11 @@ static func play(material: StringName, position: Vector2, normal: Vector2, color
 
 
 ## 只噴這種材質的碎屑，不出聲（近戰武器自己的痕跡用）；沒有碎屑的材質就什麼都不噴。
-static func spill(material: StringName, position: Vector2, out: Vector2, count: int, cloth := PLAIN_CLOTH, grown := 1.0) -> void:
+static func spill(material: StringName, position: Vector2, out: Vector2, count: int, cloth := PLAIN_CLOTH, grown := 1.0, own := {}) -> void:
 	_ensure_loaded()
 	var chips: Variant = (_data.get("materials", {}) as Dictionary).get(String(material), {}).get("chips")
 	if typeof(chips) == TYPE_DICTIONARY:
-		GunFx.chips(chips, _spend(count), position, out, cloth, 1.0, grown)
+		GunFx.chips((own as Dictionary).merged(chips), _spend(count), position, out, cloth, 1.0, grown)
 
 
 ## out 是東西噴出去的方向（介於牆面朝外與子彈彈開的方向之間）；marks＝牆不會動，可以留彈痕。

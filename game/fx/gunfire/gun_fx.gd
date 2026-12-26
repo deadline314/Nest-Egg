@@ -16,12 +16,13 @@ const CURL_SMOKE := Color(0.84, 0.8, 0.76)  # 捲煙：暖色太重會像土塊
 const CASING_LIFE := 2.6
 ## 火焰最後縮回槍口的長度（倍率）：前端先燒完，根部一直貼著槍口。
 const FLAME_SHRINK := 0.55
-const HEAVY_MARK := 1.8
+const HEAVY_MARK := 1.4
 ## 切割光束：接觸點多寬、切痕多長、多久冷掉（秒）。
 const CUT_SPOT := 9.0
 const CUT_LENGTH := 9.5
 const CUT_COOL := 1.1
-const SPALL_CHIP := 2.0
+const SPALL_CHIP := 1.9
+const SPALL := {"speed": 95.0, "gain": 1.6, "life": 1.7}  ## 從背面掉下來的：比被子彈打飛的慢，落在牆腳
 const BURNT := Color(0.05, 0.04, 0.04)
 ## 電離痕跡每一段多長、留多久（秒）。
 const WAKE_STEP := 46.0
@@ -344,7 +345,7 @@ static func cut(at: Vector2, normal: Vector2, marks: bool) -> void:
 
 ## 牆沒有打穿，但震到背面：out 是背面那一點，混凝土一塊一塊掉下來。
 static func spall(out: Vector2, along: Vector2, material: StringName) -> void:
-	HitFeedback.spill(material, out, along, 9, HitFeedback.PLAIN_CLOTH, SPALL_CHIP)
+	HitFeedback.spill(material, out, along, 9, HitFeedback.PLAIN_CLOTH, SPALL_CHIP, SPALL)
 	Fx.smoke(out + along * 3.0, 2, 5.0, 0.7, 14.0, Color(0.5, 0.49, 0.47, 0.35))
 
 
@@ -356,7 +357,8 @@ static func mark(def: Dictionary, position: Vector2, normal: Vector2, heavy := f
 	var size := float(def["size"]) * randf_range(0.8, 1.25) * (HEAVY_MARK if heavy else 1.0)
 	var shade := maxf(0.45, ambient_shade())
 	if heavy:
-		field.emit(&"blast_smoke", position - normal * MARK_DEPTH, Vector2.ZERO, MARK_LIFE, size * 1.7, size * 1.7, SpriteField.premultiplied(BURNT, 0.8),
+		shade *= 0.6  # 洞口也燻黑了，不然焦痕中間亮一圈像眼睛
+		field.emit(&"blast_smoke", position - normal * MARK_DEPTH, Vector2.ZERO, MARK_LIFE, size * 1.05, size * 1.05, SpriteField.premultiplied(BURNT, 0.7),
 				Color(0.0, 0.0, 0.0, 0.0), normal.angle() + PI * 0.5, 0.0, 0.0, 0.0, 0.75, INF, randf() < 0.5, 0.4)
 	field.emit(StringName(str(def["cell"])), position - normal * MARK_DEPTH, Vector2.ZERO, MARK_LIFE, size, size, SpriteField.premultiplied(Color(shade, shade, shade), 0.95),
 			Color(0.0, 0.0, 0.0, 0.0), normal.angle() + PI * 0.5, 0.0, 0.0, 0.0, 0.75, INF, randf() < 0.5, 0.55)
