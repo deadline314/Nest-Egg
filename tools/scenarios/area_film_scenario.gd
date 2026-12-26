@@ -50,7 +50,7 @@ func _watch(reduced: bool) -> void:
 	var shots := _option("--shots=", "").split_floats(",", false)
 	var skip := float(_option("--skip=", "-1"))
 	var health := player.health.current
-	var last := level.camera.global_position
+	var last := level.camera.get_screen_center_position()
 	var played := 0.0
 	while is_instance_valid(film) and not film._over:
 		await get_tree().physics_frame
@@ -58,7 +58,7 @@ func _watch(reduced: bool) -> void:
 			break
 		played = film.time
 		var lead: Node2D = film._movers[0]["node"] if not film._movers.is_empty() else level.player
-		last = level.camera.global_position
+		last = level.camera.get_screen_center_position()
 		print("FILM_TRACE %.3f cam %.1f %.1f %.3f prop %.1f %.1f %.1f" % [played, last.x, last.y, level.camera._view_scale, lead.global_position.x, lead.global_position.y, rad_to_deg(lead.rotation)])
 		if not shots.is_empty() and played >= shots[0]:
 			shots.remove_at(0)
@@ -71,8 +71,8 @@ func _watch(reduced: bool) -> void:
 			Input.parse_input_event(press)
 			skip = -1.0
 	await settle(2)
-	var jump := level.camera.global_position.distance_to(last)
-	var off := level.camera.global_position.distance_to(level.camera.rest_point())
+	var jump := level.camera.get_screen_center_position().distance_to(last)
+	var off := level.camera.get_screen_center_position().distance_to(level.camera.rest_point())
 	await wait(0.8)
 	var from := player.global_position.x
 	Input.action_press(&"move_right")

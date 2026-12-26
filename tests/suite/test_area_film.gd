@@ -5,6 +5,7 @@ extends EnemySuiteBase
 
 const WAREHOUSE := "res://data/levels/ch1_warehouse.tres"
 const STALL := "res://data/levels/ch1_stall.tres"
+const LOADING := "res://data/levels/ch2_loading.tres"
 const HEAD_TOP := 12.0  ## 頭頂比頭的骨頭高多少
 const BOX := &"dock_warehouse__closed_container"
 
@@ -17,6 +18,7 @@ func run() -> void:
 	await _test_skip()
 	await _test_story_takes_over()
 	await _test_reduced()
+	await _test_flood()
 	await _test_glance()
 	AreaFilm.enabled = false
 
@@ -43,6 +45,9 @@ func _test_data() -> void:
 	var adrift := good.duplicate(true)
 	adrift["props"][0]["path"][-1][1] = 5.0
 	check(AreaFilm.problem_in(adrift).contains("props"), "a prop has to end where the level puts it")
+	var dry := good.duplicate(true)
+	dry["flood"] = {"door": 20.0, "at": 9.0, "close": 3.0, "ground": 36.0}
+	check(AreaFilm.problem_in(dry).contains("flood"), "the flood door cannot close before it opens")
 	check(AreaFilm.problem_in([]) != "", "a list is not a film")
 
 
@@ -183,6 +188,54 @@ func _test_reduced() -> void:
 	check(await _enter(STALL, _first_portal(STALL)) == null, "a small area does not pull the view back either")
 	await end_level(level)
 	Settings.set_reduce_ui_motion(false)
+
+
+## 水把門衝開、退掉；跳過或再來一次，地上都是同一批紙箱，門是關的，水不留著。
+func _test_flood() -> void:
+	var film := await _enter(LOADING, &"loading_market")
+	check(film != null, "the first visit to the loading yard plays its film")
+	if film == null:
+		return
+	var flood := level.get_node_or_null(^"FilmFlood") as FilmFlood
+	check(flood != null and flood._doors != null, "the big door on the wall is the one that opens")
+	var health := level.player.health.current
+	var widest := 0.0
+	var wet := 0.0
+	var dry_feet := true
+	for i in 1200:
+		await physics_frames(1)
+		if not is_instance_valid(film) or film._over:
+			break
+		widest = maxf(widest, flood.opened())
+		wet = maxf(wet, flood._water.depth_at(flood._middle))
+		dry_feet = dry_feet and flood._water.depth_at(level.player.global_position.x) <= 0.0
+	check(widest >= 1.0 and wet > 20.0, "the door flies open and the water comes out (%.2f, %.0f px)" % [widest, wet])
+	check(dry_feet, "it runs out before it reaches her")
+	check(flood._water == null and level.player.health.current == health, "no water is left and nobody got hurt")
+	var left := flood.resting_places()
+	check(left.size() == FilmFlood.STAY, "the cartons stay on the ground")
+	await end_level(level)
+	film = await _enter_again(LOADING, &"loading_market")
+	flood = level.get_node_or_null(^"FilmFlood") as FilmFlood
+	check(film == null and flood != null and flood.resting_places() == left and flood._water == null, "coming back, the same cartons lie in the same places")
+	Input.action_press(&"move_right")
+	await physics_frames(150)
+	Input.action_release(&"move_right")
+	await physics_frames(60)
+	var strayed := 0.0
+	for carton in flood._cartons:
+		strayed = maxf(strayed, absf(float(carton["to"]) - float(carton["home"])))
+	check(strayed > 1.0 and strayed < FilmFlood.STRAY * 2.0, "running through them kicks them a little (%.0f px)" % strayed)
+	await end_level(level)
+	film = await _enter(LOADING, &"loading_market")
+	await physics_frames(260)
+	var press := InputEventAction.new()
+	press.action = &"ui_cancel"
+	press.pressed = true
+	film._input(press)
+	flood = level.get_node_or_null(^"FilmFlood") as FilmFlood
+	check(film._over and flood.resting_places() == left and flood._water == null, "skipping in the middle of the wave leaves the same")
+	await end_level(level)
 
 
 func _first_portal(path: String) -> StringName:

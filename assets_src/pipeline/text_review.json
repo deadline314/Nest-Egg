@@ -1735,6 +1735,7 @@
   "art/environment/scene_props/factory_office/factory_office__team_photo_frame.png": {"sha": "8ae4105cdaab09a8", "verdict": "unused", "read": "marks", "text": "照片布條假字"},
   "art/environment/scene_props/factory_office/factory_office__toppled_chair.png": {"sha": "aeb40ec010128491", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/factory_office/factory_office__wall_safe.png": {"sha": "b997014d61f09292", "verdict": "none", "read": "whole"},
+  "art/environment/scene_props/film/flood_cartons.png": {"sha": "f094e2578fac53ba", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/flood_street/flood_street__balcony_lantern.png": {"sha": "d84d8c8c6078b137", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/flood_street/flood_street__drowned_van.png": {"sha": "643f5d31bacb088b", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/flood_street/flood_street__floating_door.png": {"sha": "e9d8701ef0337404", "verdict": "none", "read": "whole"},

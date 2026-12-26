@@ -15,6 +15,7 @@ extends Node2D
 ##   actors   [{enemy, at, part}, …] 敵人露一下臉：第幾秒開始，part 照 enemy_entrance.gd 的 cameo
 ##            寫 under（props 第幾個）的話不是一個人：那件東西經過誰頭上，誰就演這一段（停下來抬頭看）
 ##   shops    [[格, 秒, 開多高, 熄燈的秒], …] 牆面上的店把鐵門拉起來、開燈，見 film_shops.gd
+##   flood    {door, at, close, ground} 牆上的大滑門被水衝開，紙箱跟著沖出來，見 film_flood.gd；演完紙箱留在地上
 ##   people   [{npc, from, at, speed, turn}, …] 這一區本來就在的人：先站在第 from 格，第 at 秒走回他平常站的地方；
 ##            只寫 turn: [秒, 方向] 的人留在原地轉過去看
 ##   sounds   [[秒, 音效, 音量], …]　shakes [[秒, 像素, 秒數], …]　dust [[秒, x, y, 顆數, 散開幾像素], …]　sparks [[秒, x, y, 顆數], …]
@@ -87,6 +88,7 @@ var _over := false
 var _view := Rect2()
 var _slings := Node2D.new()
 var _shops: FilmShops
+var _flood: FilmFlood
 var _people: Array[Dictionary] = []
 var _shade := Node2D.new()
 var _sling_art: Texture2D
@@ -111,6 +113,18 @@ static func attach(level: Level, again := false) -> AreaFilm:
 	film._level = level
 	level.add_child(film)
 	return film
+
+
+## 演過以後留在這一區的東西（沖出來的紙箱）：之後每次進來都在。
+static func leave_traces(level: Level) -> void:
+	var file := "%s/%s.json" % [DIR, level.data.id]
+	if not seen(level.data.id) or level.has_node(^"FilmFlood") or not FileAccess.file_exists(file):
+		return
+	var loaded := read(file)
+	if loaded.has("flood"):
+		var flood := FilmFlood.create(loaded["flood"])
+		level.add_child(flood)
+		flood.rest()
 
 
 ## 這一區接下來會演進場短片。
@@ -192,6 +206,10 @@ static func problem_in(raw: Variant) -> String:
 		var walks: bool = row is Dictionary and row.get("from") is float and row.get("at") is float and row.get("speed") is float
 		if not row is Dictionary or not row.get("npc") is String or not walks and not (row.get("turn") is Array and _numbers(row["turn"], 2)):
 			return "people 第 %d 個要有 npc，加上 from 與 at 與 speed，或是 turn" % (i + 1)
+	if raw.has("flood"):
+		var wrong := FilmFlood.problem_in(raw["flood"])
+		if wrong != "":
+			return wrong
 	var slings: Variant = raw.get("slings")
 	if slings != null and (not slings is Dictionary or not _index(slings.get("from"), props) or not _index(slings.get("to"), props) or not slings.get("until") is float):
 		return "slings 要有 from、to（props 第幾個）與 until"
@@ -288,6 +306,10 @@ func _ready() -> void:
 	_claim_people()
 	if spec.has("shops") and _level._back_wall != null:
 		_shops = FilmShops.attach(_level._back_wall, spec["shops"])
+	if spec.has("flood"):
+		_flood = FilmFlood.create(spec["flood"])
+		_level.add_child(_flood)
+		_flood.open(_level._back_wall)
 	for track: String in TRACKS:
 		_done[track] = 0
 		while _done[track] < (spec.get(track, []) as Array).size() and float(spec[track][_done[track]][0]) < time:
@@ -356,6 +378,8 @@ func _step(delta: float) -> void:
 	_direct()
 	if _shops != null:
 		_shops.show_at(time)
+	if _flood != null:
+		_flood.show_at(time, delta)
 	_quiet(delta)
 	var at := _camera_at(time)
 	if _still:
@@ -541,6 +565,8 @@ func _put_back() -> void:
 			actor.turn(person["facing"])
 	if is_instance_valid(_shops):
 		_shops.queue_free()
+	if is_instance_valid(_flood):
+		_flood.rest()
 	for mover in _movers:
 		var node: PropNode = mover["node"]
 		if is_instance_valid(node):

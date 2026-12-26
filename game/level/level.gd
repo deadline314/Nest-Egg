@@ -581,6 +581,7 @@ func _begin_intro() -> void:
 	# 第一次走進來（NE-638）；舊存檔早就來過的區域不補演。
 	if _resume.is_empty() and _entry_portal != &"" and not _revisit:
 		AreaFilm.attach(self)
+	AreaFilm.leave_traces(self)
 	if data.complete_after_intro:
 		_finished = true
 		_close_menus()
