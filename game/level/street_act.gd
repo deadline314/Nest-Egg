@@ -8,13 +8,13 @@ extends Node2D
 ##         沒有貼圖的寫 "box": [寬, 高] 與 "color"（門縫的光、影子），或 "glow": [寬, 高]（往外淡掉的一灘光，at 是中心），"lit": true 是自己會亮的
 ##         cast 寫 "here": true 的是地圖上本來就站在那裡的人，借來演，位置不動
 ##   since 有這個旗標以後才出現；until 有這個旗標以後就不再出現；not_while [從哪個旗標, 到哪個旗標]：這兩個之間先不出現（別人正在用這個地方）
-##         scale 可以寫 [寬, 高] 兩個倍率
+##         scale 可以寫 [寬, 高] 兩個倍率；"in_front_of": 名字 是畫在那個人前面的東西（他站在車斗後面，側板擋住他的手）
 ##   sparks {名字: {"at": [欄, 離地高度], "every": 隔幾秒噴一次}}：漏電的地方，開演前就一直噴，用 sparks 步驟開關
 ##   hum {"id", "at": [欄, 離地高度], "reach": 幾格外就聽不到, "volume"}：一直在響的東西（怠速的引擎）
 ##   dogs  {名字: {"col": 柱子在哪一欄, "full": 繞滿幾圈, "turns": 開演時已經繞了幾圈, "window"}}：拴在柱子上的看門狗（TetheredDog）
 ##   before 開演前就做好的步驟（手上已經提著東西）；steps 依序做，每一步一個 "do"：
 ##     walk {who, col, speed}　face {who, dir}　pose {who, pose}　gesture {who, gesture, loop}
-##     reach {who, hand, at: [前方, 離地高度], angle, time}　carry {who, hand, load}（垂手提著）　release {who, hand}
+##     reach {who, hand, at: [前方, 離地高度], angle, time}（"space": "chest" 是抱在身前，at 從腰量 [前方, 下方]，走路時跟著胸口）　carry {who, hand, load}（垂手提著）　release {who, hand}
 ##     take {prop, who, hand, offset: [前方, 下方], angle}　put {prop, at: [欄, 離地高度], time}　hide {prop}
 ##     feet {who, texture}（空白＝換回自己的）　wear {who, parts: {部件名稱: 貼圖}}（戴手套、換袖子）　say {scene}（說完才往下）　sound {id, volume}　wait {seconds}
 ##     glow {prop, to, time}（亮暗 0～1）　slide {prop, at, time}
@@ -348,6 +348,10 @@ func _set_up() -> void:
 
 func _perform() -> void:
 	playing = true
+	for id: String in _props:   # 比那個人靠近鏡頭的東西（車斗側板）
+		var near: NpcActor = _cast.get(_spec["props"][id].get("in_front_of", ""))
+		if near != null:
+			_props[id].z_index = near.z_index + WorldLayers.CHARACTER_MAX_Z + 1
 	_act_freely(true)
 	_run += 1
 	var run := _run
@@ -407,6 +411,10 @@ func _do(step: Dictionary, instant: bool) -> void:
 			if not instant or step.has("loop"):
 				npc.act(StringName(str(step["gesture"])) if not instant else &"", StringName(str(step.get("loop", ""))))
 		"reach":
+			if step.get("space", "") == "chest":   # 抱著走：跟著胸口，不釘在腳邊
+				_aims.erase("%s/%s" % [step["who"], step["hand"]])
+				npc.reach({"hand": step["hand"], "space": "chest", "to": step["at"], "angle": float(step.get("angle", 0.0)), "time": time})
+				return
 			var side := float(npc.facing_now())
 			var to: Array = [side * float(step["at"][0]), -float(step["at"][1])]
 			if not npc.reach({"hand": step["hand"], "space": "actor", "to": to, "angle": side * float(step.get("angle", 0.0)), "time": time}):

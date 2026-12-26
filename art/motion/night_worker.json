@@ -115,7 +115,8 @@
   ]
  },
  "npc": {
-  "stand": {
+  "body": {"walk": {"arm": 0.265}},
+    "stand": {
    "chest": 0.1,
    "head": 0.1
   },

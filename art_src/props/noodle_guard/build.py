@@ -51,14 +51,14 @@ def neck(skin, line, cloth):
     four = lambda points: [(x * 4, y * 4) for x, y in points]
     back, front = [(32, 92), (24, 108), (18, 122), (14, 142), (9, 166), (4, 188)], [(92, 200), (87, 184), (90, 160), (96, 136)]
     draw.polygon(four([*back, *front, (80, 92)]), fill=skin)
-    collar = [(1, 172), (14, 170), (46, 180), (78, 192), (97, 190), (100, 214), (-2, 214)]
+    collar = [(1, 164), (14, 161), (46, 170), (78, 182), (97, 181), (100, 214), (-2, 214)]
     if line:
         draw.polygon(four([(58, 114), (96, 136), (90, 160), (87, 184), (92, 200), (65, 192), (61, 166), (56, 146), (55, 130)]), fill=line[1])
         for side in (back, front):
             draw.line(four(side), fill=line[0], width=12, joint="curve")
     draw.polygon(four(collar), fill=cloth)
     if line:
-        draw.line(four([(44, 192), (74, 204), (97, 202)]), fill=line[2], width=7, joint="curve")
+        draw.line(four([(44, 184), (74, 196), (97, 195)]), fill=line[2], width=7, joint="curve")
         draw.line(four([(1, 214), *collar[:5], (100, 214)]), fill=line[0], width=11, joint="curve")
     return big.resize(HEAD_SIZE, Image.LANCZOS)
 

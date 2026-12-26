@@ -15,6 +15,7 @@ func run() -> void:
 	_test_synthetic()
 	_test_upward_waist()
 	_test_limb_root()
+	_test_seat()
 	_test_inner_crease()
 	_test_reference_geometry()
 	_test_cloth_binding()
@@ -254,6 +255,41 @@ func _test_limb_root() -> void:
 		var shoulder_edge: Vector2 = upper.transform * (part.transform * part.deformed_vertices()[2])
 		check(shoulder_edge.distance_to(Vector2(0, -7)) < 0.001, "the sleeve root stays at its authored chest attachment at %.2f rad" % angle)
 	chain["root"].queue_free()
+
+
+## 臀畫在大腿圖上的人（NE-703）：兩條腿一前一後時，臀下摺線以上的後緣兩張都留在骨盆上，疊成同一塊；摺線以下照樣跟著腿走。
+func _test_seat() -> void:
+	var skins := 0
+	for skin in _humanoid_skins():
+		var drawn: Dictionary = RigLibrary.character(skin).get("textures", {}).get("leg_upper", {})
+		if not drawn.has("seat"):
+			continue
+		skins += 1
+		var holder := Node2D.new()
+		runner.get_tree().root.add_child(holder)
+		var rig := CharacterRig.new()
+		holder.add_child(rig)
+		check(rig.setup(skin), "%s sets up" % skin)
+		var edges: Array[PackedVector2Array] = []
+		var knees: Array[Vector2] = []
+		for which: StringName in [&"leg_front_upper", &"leg_back_upper"]:
+			var thigh := rig.find_children(String(which), "RigPartMesh", true, false)[0] as RigPartMesh
+			var bone := rig.bone(which)
+			bone.rotation = 0.45 if which == &"leg_front_upper" else -0.45
+			thigh.refresh()
+			var edge := PackedVector2Array()
+			for i in range(0, thigh.rest_vertices().size(), RigPartMesh.COLUMNS):
+				if (thigh.transform * thigh.rest_vertices()[i]).y <= thigh.seat.x + 0.01:
+					edge.append(bone.transform * (thigh.transform * thigh.deformed_vertices()[i]))
+			edges.append(edge)
+			knees.append(bone.transform * rig.bone(StringName(String(which).replace("upper", "lower"))).position)
+			check(edge.size() >= 3 and thigh.fold_count() == 0, "%s %s: the seat has its own rows and nothing folds (%d rows, %d folds)" % [skin, which, edge.size(), thigh.fold_count()])
+		var apart := 0.0
+		for i in mini(edges[0].size(), edges[1].size()):
+			apart = maxf(apart, edges[0][i].distance_to(edges[1][i]))
+		check(apart < 0.05 and knees[0].distance_to(knees[1]) > 5.0, "%s: the seat stays one piece while the knees are %.1f px apart (%.2f px)" % [skin, knees[0].distance_to(knees[1]), apart])
+		holder.queue_free()
+	check(skins > 0, "someone has the seat drawn on the thigh")
 
 
 ## 膝後與肘內側（NE-626）：量好的內側輪廓收成一個折點，上下兩塊在同一點相接，不翻出一撮刺；另一側與沒有資料的零件不受影響。
