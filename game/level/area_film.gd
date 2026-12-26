@@ -21,6 +21,7 @@ extends Node2D
 ##   arms     舊廠天花板上的機械臂，平常也在關卡裡，見 factory_arms.gd
 ##   passage  灰道後牆鐵柵窗後面的走道，平常也在關卡裡，見 gray_passage.gd
 ##   tower    廣場看得到的廣播塔與喇叭，平常也在關卡裡，見 station_tower.gd
+##   crash    街上一排小攤被卡車撞穿；演過以前攤子好好的，之後就是壞的，見 street_crash.gd
 ##   captions [[秒, 幾秒, {zh, ja, en}], …] 喇叭裡念出來的字，寫在畫面下緣
 ##   portal   只有從這個出入口進來才演
 ##   people   [{npc, from, at, speed, turn}, …] 這一區本來就在的人：先站在第 from 格，第 at 秒走回他平常站的地方；
@@ -98,6 +99,7 @@ var _shops: FilmShops
 var _flood: FilmFlood
 var _lift: FilmLift
 var _tower: StationTower
+var _crash: StreetCrash
 var _captions: Control
 var _pump: PumpSump
 var _arms: FactoryArms
@@ -140,6 +142,8 @@ static func leave_traces(level: Level) -> void:
 		GrayPassage.install(level, loaded["passage"])
 	if loaded.has("tower"):
 		StationTower.install(level, loaded["tower"])
+	if loaded.has("crash"):
+		StreetCrash.install(level, loaded["crash"])
 	if loaded.has("pump"):
 		PumpSump.install(level, loaded["pump"])
 	if loaded.has("flood") and seen(level.data.id) and not level.has_node(^"FilmFlood"):
@@ -247,6 +251,10 @@ static func problem_in(raw: Variant) -> String:
 	var said: Variant = raw.get("captions", [])
 	if _rows_problem(said, 3, length) != "" or not (said as Array).all(func(row: Array) -> bool: return row[1] is float and row[2] is Dictionary and row[2].has_all(["zh", "ja", "en"])):
 		return "captions 每一筆都要寫開始和持續的秒數以及中日英三種文字"
+	if raw.has("crash"):
+		var wrong := StreetCrash.problem_in(raw["crash"])
+		if wrong != "":
+			return wrong
 	if raw.has("pump"):
 		var wrong := PumpSump.problem_in(raw["pump"])
 		if wrong != "":
@@ -361,6 +369,8 @@ func _ready() -> void:
 		_passage = GrayPassage.install(_level, spec["passage"])
 	if spec.has("tower"):
 		_tower = StationTower.install(_level, spec["tower"])
+	if spec.has("crash"):
+		_crash = StreetCrash.install(_level, spec["crash"])
 	if spec.has("pump"):
 		_pump = PumpSump.install(_level, spec["pump"])
 	if spec.has("lift"):
@@ -382,7 +392,7 @@ func _ready() -> void:
 	_shade.draw.connect(_draw_shade)
 	_hud_shown = _level.hud.visible
 	_level.hud.visible = false
-	_level.player.set_watching(true, _movers[0]["node"] if not _movers.is_empty() else _looked_at())
+	_level.player.set_watching(true, _movers[0]["node"] if not _movers.is_empty() else _crash.watched if _crash != null else _looked_at())
 	_level.camera.acquire_presentation_focus(self, _level.camera.rest_point())
 	_show_hint()
 	if _still:
@@ -442,6 +452,8 @@ func _step(delta: float) -> void:
 		_passage.show_at(time, delta)
 	if _tower != null:
 		_tower.show_at(time, delta)
+	if _crash != null:
+		_crash.show_at(time, delta)
 	if _captions != null:
 		_captions.queue_redraw()
 	if _pump != null:
@@ -660,6 +672,8 @@ func _put_back() -> void:
 		_passage.rest()
 	if is_instance_valid(_tower):
 		_tower.rest()
+	if is_instance_valid(_crash):
+		_crash.rest()
 	if is_instance_valid(_pump):
 		_pump.rest()
 	for mover in _movers:

@@ -10,6 +10,7 @@ const EDGE := "res://data/levels/ch3_glass_edge.tres"
 const PUMP := "res://data/levels/ch3_pump.tres"
 const GRAY := "res://data/levels/ch5_gray_path.tres"
 const PLAZA := "res://data/levels/ch6_harbor_plaza.tres"
+const STREET := "res://data/levels/ch1_street.tres"
 const FACTORY := "res://data/levels/ch4_factory_loading.tres"
 const HEAD_TOP := 12.0  ## 頭頂比頭的骨頭高多少
 const BOX := &"dock_warehouse__closed_container"
@@ -32,6 +33,7 @@ func run() -> void:
 	await _test_arms()
 	await _test_passage()
 	await _test_tower()
+	await _test_crash()
 	await _test_glance()
 	AreaFilm.enabled = false
 
@@ -376,6 +378,62 @@ func _idle(arms: FactoryArms, steps: int) -> void:
 
 
 ## 港區廣場：喇叭本來沒電，閃電打中塔之後遠的先亮、廣場最後亮；念到一半斷掉。隊伍轉身看，手上的傘跟著手；平常打雷也會打在塔上。
+## 收帳的卡車撞穿攤子（港區街道）：車到了才壞、東西都停在地上、演完是壞的、再走進來也是壞的。
+func _test_crash() -> void:
+	var good: Dictionary = AreaFilm.read(AreaFilm.DIR + "/ch1_street.json")["crash"]
+	for broken: Array in [["truck", [[3.0, 9.0], [2.0, 4.0]]], ["stalls", [{"art": "nothing", "col": 3.0, "wide": 9.0}]], ["sign", 999.0], ["pieces", [{"part": "nothing"}]]]:
+		var bad := good.duplicate(true)
+		bad[broken[0]] = broken[1]
+		check(StreetCrash.problem_in(bad).contains(broken[0]), "a wrong %s is named: %s" % [broken[0], StreetCrash.problem_in(bad)])
+	var film := await _enter(STREET, &"street_home")
+	var crash := level.get_node_or_null(^"StreetCrash") as StreetCrash
+	check(film != null and crash != null, "the first visit to the street has the stalls")
+	if film == null or crash == null:
+		return
+	await physics_frames(5)
+	check(crash._stalls.all(func(stall: Dictionary) -> bool: return not crash._broken(stall)) and crash.sign_power() == 1.0, "the stalls stand and the sign is lit before the truck comes")
+	var in_time := true
+	for i in 1300:
+		await physics_frames(1)
+		if not is_instance_valid(film) or film._over:
+			break
+		for stall in crash._stalls:
+			var edge: float = stall["x"] + float(stall["wide"]) * 0.5
+			var ahead := crash.truck_at(crash._time) - edge
+			in_time = in_time and (absf(ahead) < 6.0 or crash._broken(stall) == (ahead < 0.0))
+	check(in_time, "each stall breaks when the bumper reaches it")
+	_check_wreck(crash, "after the film")
+	check(crash._truck == null or not is_instance_valid(crash._truck) or crash._truck.is_queued_for_deletion(), "the truck is gone")
+	var shoe: Dictionary = crash._pieces.filter(func(piece: Dictionary) -> bool: return piece.get("kick", false))[0]
+	var before: float = shoe["end"]
+	level.player.global_position = Vector2(before - 3.0, crash._road)
+	level.player.velocity = Vector2(140.0, 0.0)
+	crash._kick(level.player, 0.016)
+	var kicked := level.player.is_on_floor()
+	await physics_frames(20)
+	check(not kicked or float(shoe["end"]) > before, "a small thing on the ground is kicked along")
+	await end_level(level)
+	film = await _enter_again(STREET, &"street_home")
+	crash = level.get_node_or_null(^"StreetCrash") as StreetCrash
+	check(film == null and crash != null, "on a later visit the film does not play again")
+	if crash != null:
+		_check_wreck(crash, "on a later visit")
+	await end_level(level)
+
+
+func _check_wreck(crash: StreetCrash, when: String) -> void:
+	check(crash._stalls.all(func(stall: Dictionary) -> bool: return crash._broken(stall)), "the stalls are wrecked %s" % when)
+	var worst := 0.0
+	for piece in crash._pieces:
+		var there := crash._place(piece)
+		var size: Vector2 = piece["size"]
+		var half := (absf(cos(there[1])) * size.y + absf(sin(there[1])) * size.x) * 0.5
+		if not piece.has("rest"):
+			worst = maxf(worst, absf(crash._road - (there[0] as Vector2).y - half))
+	check(worst < 1.0, "everything lies on the ground %s (%.1f px)" % [when, worst])
+	check(crash.sign_power() == 0.0, "the sign is dark %s" % when)
+
+
 func _test_tower() -> void:
 	var film := await _enter(PLAZA, &"plaza_phone")
 	var tower := level.get_node_or_null(^"StationTower") as StationTower
