@@ -2307,7 +2307,7 @@
         {
           "t": 0.2,
           "hip_x": 2,
-          "hip_y": -2,
+          "hip_y": 0,
           "yaw_hip": -0.2,
           "yaw_chest": -0.3,
           "bones": {
@@ -2319,7 +2319,7 @@
         {
           "t": 0.34,
           "hip_x": 2,
-          "hip_y": -2,
+          "hip_y": 0,
           "yaw_hip": -0.3,
           "yaw_chest": -0.4,
           "bones": {
