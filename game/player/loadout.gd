@@ -88,8 +88,8 @@ func find_slot(weapon_id: StringName) -> int:
 
 
 ## 撿到武器：已有同款則補滿備彈；有空位就加入；滿了就取代目前手上的非主武器。
-## 撿到後自動切換過去。回傳放入的欄位。
-func equip(weapon: WeaponData) -> int:
+## 撿到後自動切換過去（switch 為 false 時手上那把不動；手上那把被換掉時照樣切換）。回傳放入的欄位。
+func equip(weapon: WeaponData, switch := true) -> int:
 	if weapon == null:
 		return -1
 	var slot := find_slot(weapon.id)
@@ -106,6 +106,9 @@ func equip(weapon: WeaponData) -> int:
 		_weapons[slot] = _effective(weapon)
 		_mag[slot] = _weapons[slot].magazine_size
 		_reserve[slot] = weapon.max_reserve
+	if not switch and slot != active_slot:
+		changed.emit()
+		return slot
 	_cancel_reload()
 	var switched := slot != active_slot
 	active_slot = slot

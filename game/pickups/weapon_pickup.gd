@@ -4,6 +4,9 @@ extends Pickup
 ## 撿到的武器同時寫進檢查點的裝備（NE-433）：持久區域裡撿過的道具不會再出現，
 ## 所以退回撿到之前的檢查點時，重來也要帶著這把槍，不能就此弄丟。
 ## 章節拿到的新槍不走這裡，走架上拿起的 WeaponGrantStation。
+## 拿著槍時撿到近戰武器只收進背包，手上的槍不換，另外提示怎麼換過去（NE-637）。
+
+const SWITCH_HINT: Dictionary[String, String] = {"zh": "{weapon_next} 換成%s", "ja": "{weapon_next} %sに持ち替える", "en": "{weapon_next} Switch to the %s"}
 
 var weapon: WeaponData
 
@@ -27,9 +30,12 @@ func _ready() -> void:
 
 
 func _apply(player: Player) -> bool:
-	player.loadout.equip(weapon)
+	var keeps_gun := weapon.is_melee() and not player.holds_melee_weapon()
+	var slot := player.loadout.equip(weapon, not keeps_gun)
 	GameState.keep_weapon(weapon, player.loadout.weapon_in(Loadout.PRIMARY))
 	EventBus.pickup_notice_requested.emit(_pickup_text("picked") % weapon.display_name_for(Story.language), kind())
+	if keeps_gun and slot != player.loadout.active_slot:
+		EventBus.weapon_acquired.emit(slot, SWITCH_HINT.get(Story.language, SWITCH_HINT["zh"]) % weapon.short_name_for(Story.language))
 	return true
 
 

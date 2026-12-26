@@ -55,6 +55,8 @@ var mark_glow := 1.6
 ## 往門裡走的小箭頭是給玩家看的指引；照成過場底圖時關掉。
 var show_arrow := true
 var data: PortalData
+## 還鎖著的時候由誰說一句，代替鎖住的提示字（OpeningErrand 換好電池後設定）。
+var refusal_scene := &""
 var cell := Vector2i.ZERO
 ## 所在區域的 id（關卡在加進場景樹之前設定），決定門的材質。
 var area_id := ""
@@ -239,7 +241,10 @@ func try_use() -> bool:
 	if not is_open():
 		if _toast_left <= 0.0:
 			var reason := data.locked_text_for(Story.language)
-			if not reason.is_empty():
+			if refusal_scene != &"":
+				_toast_left = LOCKED_TOAST_COOLDOWN
+				Story.play(refusal_scene, false)
+			elif not reason.is_empty():
 				_toast_left = LOCKED_TOAST_COOLDOWN
 				EventBus.toast_requested.emit(reason)
 		if data.mode == PortalData.Mode.INTERACT and _rattle_left <= 0.0:

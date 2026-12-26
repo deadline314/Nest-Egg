@@ -24,6 +24,8 @@ extends Resource
 @export var requires_transferred_item: StringName = &""
 ## Investigation scenes can be tracked once; old NPC reward/checkpoint rules stay unchanged.
 @export var once: bool = false
+## 她走近就由對方先開口，不用按互動鍵（NE-637）；要搭配 once 或說完就不成立的條件，否則每次經過都會說。
+@export var speaks_first: bool = false
 @export_group("Reward")
 ## 說完給的信用點。
 @export var credits: int = 0

@@ -766,6 +766,12 @@
    ["ch1_o_battery_lit_04","晚上我都在睡覺啊。菜車到現在還沒來，妳去街上幫我看一下。","夜は寝とるからな。野菜の車がまだ来ん。通りを見てきてくれ。","I sleep at night. The vegetable truck still hasn't come. Go have a look on the street for me.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch1_o_battery_lit_05","電話亭要走進去按才算數，路過的不算，妳每次都忘記。","電話ボックスは、中に入って押さんと登録されん。通っただけじゃだめだぞ。お前は毎回忘れる。","You have to step inside the phone booth and press it. Walking past doesn't count. You forget every time.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
+  "ch1_o_try_first": [
+   ["ch1_o_try_first_01","妳先滑一下我看看。","ちょっと滑ってみせて。","Slide once and let me see.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch1_o_ask_cart": [
+   ["ch1_o_ask_cart_01","菜車還沒來，妳去街上幫我看一下。","野菜の車がまだ来ないんだ。通りを見てきてくれないか。","The vegetable cart still isn't here. Go take a look down the street for me.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
   "ch1_o_call": [
    ["ch1_o_call_01","收帳的把路口封起來了，菜車開不進來。","取り立て屋が交差点をふさいでる。野菜の車、入ってこられないよ。","The collectors closed off the junction. The vegetable cart can't get in.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch1_o_call_02","沒關係啦，冰箱裡還有菜。","いいよいいよ、冷蔵庫にまだ野菜があるから。","That's all right. There are still vegetables in the fridge.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
@@ -774,8 +780,9 @@
    ["ch1_o_call_05","妳叫她也下來一起吃啦，我飯煮太多了喔。","あいつも下りてきて食うように言え。炊きすぎたんだ。","Tell her to come down and eat with us. I made too much.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch1_t_tk_flyer_return": [
-   ["ch1_t_tk_flyer_return_01","送件的摔到水裡了。傳單都泡爛了，我只撿到這張。","配達の人が水に落ちたんです。ビラは全部だめになって、拾えたのはこれだけ。","The courier fell in the water. The flyers all got ruined, and this is the only one I could save.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch1_t_tk_flyer_return_02","有這張就好啦。我就跟他們說傳單發完了，他們又不會去數。","これがあれば十分。ビラは配り終わったって言っとくわ。数える人なんていないし。","This is all I need. I'll tell them I handed out every flyer. It's not like they count.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch1_t_tk_flyer_return_01","妳有看到一個送件的嗎？他說晚上會再拿一箱傳單來，我等到現在。","配達の人を見なかった？ 夜にもう一箱ビラを持ってくるって言うから、ずっと待ってるの。","Have you seen a courier? He said he'd bring another box of flyers tonight. I've been waiting ever since.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_t_tk_flyer_return_02","送件的摔到水裡了。傳單都泡爛了，我只撿到這張。","配達の人が水に落ちたんです。ビラは全部だめになって、拾えたのはこれだけ。","The courier fell in the water. The flyers all got ruined, and this is the only one I could save.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch1_t_tk_flyer_return_03","有這張就好啦。我就跟他們說傳單發完了，他們又不會去數。","これがあれば十分。ビラは配り終わったって言っとくわ。数える人なんていないし。","This is all I need. I'll tell them I handed out every flyer. It's not like they count.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch1_t_tk_worker_pawned": [
    ["ch1_t_tk_worker_pawned_01","老K給了我一張湯票，妳要不要也喝一口？","老Kがスープ券をくれたんだ。お前も一口飲むか？","Old K gave me a soup ticket. Want a sip?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]

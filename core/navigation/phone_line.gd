@@ -48,6 +48,17 @@ static func booths() -> Array:
 	return _data["booths"].values()
 
 
+## 這一章資料裡排最前面、現在用得到的電話亭 {level, position, route_open}；沒有就是空字典。
+static func first_booth(from: LevelData) -> Dictionary:
+	var maps := QuestMapIndex.for_guidance(from.chapter)
+	for entry: Dictionary in booths():
+		for marker: Dictionary in maps.areas.get(entry["level"], {}).get("markers", []):
+			if marker["kind"] == "checkpoint" and marker["cell"] == entry["cell"] and (not marker.has("flag") or GameState.has_flag(StringName(marker["flag"]))):
+				return {"level": entry["level"], "position": marker["position"],
+					"route_open": maps.has_open_route(from.resource_path, entry["level"], GameState.world_flags)}
+	return {}
+
+
 ## 亭子腳底的位置在地圖的哪一格 (和地圖索引的標記同一種算法)。
 static func cell_at(position: Vector2, tile: int) -> Vector2i:
 	return Vector2i(int(position.x / tile), int(ceilf(position.y / tile)) - 1)

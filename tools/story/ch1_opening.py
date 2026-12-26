@@ -53,6 +53,9 @@ TALKS = {
         ("rin", "那你晚上要用怎麼辦？"),
         ("old_k", "晚上我都在睡覺啊。菜車到現在還沒來，妳去街上幫我看一下。"),
         ("old_k", "電話亭要走進去按才算數，路過的不算，妳每次都忘記。")),
+    # 換好電池還沒滑：去推門或找他說話都是這一句。滑過以後找他說話是下一句。
+    "ch1_o_try_first": (("old_k", "妳先滑一下我看看。"),),
+    "ch1_o_ask_cart": (("old_k", "菜車還沒來，妳去街上幫我看一下。"),),
     # 後三句是鷺原本在後院打來的那通電話（prologue_source 的 ch1_p06_call），一字不改。
     "ch1_o_call": (
         ("rin", "收帳的把路口封起來了，菜車開不進來。"),
@@ -62,6 +65,7 @@ TALKS = {
         ("old_k", "妳叫她也下來一起吃啦，我飯煮太多了喔。")),
     "ch1_o_guard_note": (("note", "護板用完掛回來，下一班還要戴。"),),
     "ch1_t_tk_flyer_return": (
+        ("flyer", "妳有看到一個送件的嗎？他說晚上會再拿一箱傳單來，我等到現在。"),
         ("rin", "送件的摔到水裡了。傳單都泡爛了，我只撿到這張。"),
         ("flyer", "有這張就好啦。我就跟他們說傳單發完了，他們又不會去數。")),
     "ch1_t_tk_worker_pawned": (("dock_worker", "老K給了我一張湯票，妳要不要也喝一口？"),),
@@ -125,8 +129,13 @@ def quests() -> list[dict]:
     return [{"id": "ch1_opening_box", "kind": "main", "title": "巷底的箱子", "background": "送件的人從屋頂摔下去，箱子掉在巷子裡。", "reward": "",
              "complete_flag": "ch1_shop_open",
              "steps": [step("去巷底看箱子裡還剩什麼", "ch1_ticket_found", "ch1_opening_roof", 128, 41),
-                       step("回當舖找老K", "ch1_shop_open", "ch1_pawnshop", 43, 19)]},
+                       step("回當舖找老K", "ability_dash", "ch1_pawnshop", 53, 19),
+                       step("滑一次給老K看", "ch1_opening_done", "ch1_pawnshop", 56, 19)]},
+            # 選了還給她的人才有這一項；她站在往路口的路上，走近就會先開口。
+            {"id": "ch1_opening_ticket", "kind": "main", "title": "把湯票拿給發傳單的太太", "background": "湯票是發傳單的太太的，妳答應拿去還她。", "reward": "",
+             "visible_flags": ["ch1_opening_done", "ch1_ticket_returning"], "complete_flag": "ch1_ticket_returned",
+             "steps": [step("把湯票拿給發傳單的太太", "ch1_ticket_returned", "ch1_street", 36, 51)]},
             {"id": "ch1_opening_cart", "kind": "main", "title": "菜車還沒來", "background": "老K在等菜車，請你上街看一下。", "reward": "",
              "visible_flags": ["ch1_opening_done"], "complete_flag": "ch1_prologue_exit",
              "steps": [step("上街看菜車為什麼沒來", "ch1_street_checked", "ch1_street", 77, 31),
-                       step("回店裡跟老K說", "ch1_prologue_exit", "ch1_pawnshop", 43, 19)]}]
+                       step("回店裡跟老K說", "ch1_prologue_exit", "ch1_pawnshop", 53, 19)]}]

@@ -31,6 +31,8 @@ enum Mode {
 @export var cinematic_preview_scene: StringName = &""
 ## 需要的旗標（GameState.set_flag）；空白＝一直可以通行。
 @export var requires_flag: StringName = &""
+## 第一次走這扇門時，推開門先播的一段（播完才換區）；看過就不再播。
+@export var farewell_scene: StringName = &""
 ## 旗標成立以前這個出入口不存在：沒有提示、不能互動、地圖不標（NE-572：登記過的電話亭才有的線路）。
 @export var hidden_until_open := false
 ## 這個機關頻道開著時門是鎖上的（頭目戰關門，NE-560）；空白＝不受影響。

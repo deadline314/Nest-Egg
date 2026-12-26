@@ -158,7 +158,7 @@ func _test_moves() -> void:
 	check(drops.size() == 1 and (drops[0] as WeaponPickup).weapon.resource_path == BLADE, "the first collector with a blade drops it")
 	if not drops.is_empty():
 		(drops[0] as WeaponPickup)._apply(player)
-	check(Unlocks.has(&"melee") and player.holds_melee_weapon() and Unlocks.drop_of(&"collector_brute") == &"", "picking the blade up is enough, and it drops once")
+	check(Unlocks.has(&"melee") and player.can_melee() and Unlocks.drop_of(&"collector_brute") == &"", "picking the blade up is enough, and it drops once")
 	Input.action_press(&"melee")
 	await physics_frames(3)
 	check(player.melee.is_active(), "the blade swings")

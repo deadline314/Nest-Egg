@@ -41,6 +41,7 @@ requires_flag = &"ch1_street_route_open"
 [sub_resource type="Resource" id="Resource_7"]
 script = ExtResource("2_npc_talk")
 scene = &"ch1_t_tk_worker_pawned"
+speaks_first = true
 requires_flag = &"ch1_ticket_pawned"
 once = true
 

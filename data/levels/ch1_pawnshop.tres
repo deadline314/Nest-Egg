@@ -24,6 +24,7 @@ id = &"pawn_front"
 target_level = "res://data/levels/ch1_street.tres"
 target_portal = &"street_home"
 requires_flag = &"ch1_shop_open"
+farewell_scene = &"ch1_b_street_in"
 locked_text = "老K還在等你。"
 localized_locked_text = Dictionary[String, String]({"en": "Old K is still waiting for you.", "ja": "老Kがまだ待っている。"})
 prompt = "{interact} 出門"

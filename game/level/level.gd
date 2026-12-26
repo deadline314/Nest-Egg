@@ -2007,11 +2007,19 @@ func _finish_death_scene(entry: Dictionary) -> void:
 
 
 ## 本輪還沒有復原點時，登記離死亡位置最近的電話亭，之後從那裡醒來。已經有復原點就不動。
-## 這個區域沒有電話亭時記錄錯誤並回傳 false（重生退回區域起點，不崩潰）。
+## 這個區域沒有電話亭時，用這一章排在最前面的那一座（街道旁邊的電話亭巷）；整章都沒有才記錄錯誤並回傳 false（重生退回區域起點，不崩潰）。
 func _register_nearest_checkpoint() -> bool:
 	if GameState.has_checkpoint:
 		return false
 	if _layout == null or _layout.checkpoints.is_empty():
+		var booth := PhoneLine.first_booth(data) if _persistent else {}
+		if not booth.is_empty() and not booth["route_open"]:
+			return false  # 還走不到那裡（開場的屋頂）：退回區域起點，劇情才不會被跳過
+		if not booth.is_empty():
+			GameState.checkpoint_loadout = player.checkpoint_snapshot() if is_instance_valid(player) else GameState.checkpoint_loadout
+			GameState.move_checkpoint(booth["level"], booth["position"])
+			GameState.request_story_save()
+			return true
 		push_error("[Level] %s 沒有電話亭可登記復原點（%s），重生會退回區域起點" % [data.id, data.layout_path])
 		return false
 	var from := player.global_position if is_instance_valid(player) else _layout.player_start
@@ -2134,6 +2142,10 @@ func _on_portal_used(portal: Portal) -> void:
 	if not ResourceLoader.exists(target) or (cached != null and not cached is LevelData):
 		_report_invalid_portal(target, portal.data)
 		return
+	if portal.data.farewell_scene != &"" and not Story.was_seen(portal.data.farewell_scene):
+		var said := await _play_flow_scene(portal.data.farewell_scene)
+		if not said or not is_inside_tree() or _finished or not is_instance_valid(player) or player.is_dead():
+			return
 	# Resolving an uncached destination belongs to Main's covered route.
 	_leave_area(target, portal.data)
 

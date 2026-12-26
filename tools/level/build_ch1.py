@@ -106,7 +106,7 @@ AREA = lambda name: f'res://data/levels/{PREFIX}_{name}.tres'  # noqa: E731
 PORTALS = {
     # 當舖
     'F': dict(id='pawn_front', to=AREA('street'), target='street_home', mode=0, prompt='{interact} 出門', style='door', w=32, h=68,   # 和第四章起同一扇前門一樣高，人過得去（NE-575）
-              requires='ch1_shop_open', locked='老K還在等你。'),   # 換好鞋底的電池才出門（NE-637）
+              requires='ch1_shop_open', locked='老K還在等你。', farewell='ch1_b_street_in'),   # 換好鞋底的電池才出門（NE-637）；推門時老K問帶傘了嗎
     'S': dict(id='pawn_stairs', to=AREA('rooftop'), target='roof_stairs', mode=0, prompt='{interact} 上屋頂', style='ladder', w=20, h=152,
               requires='ch1_dinner_done', locked='老K在等你吃晚飯。'),
     # 後空地通巷底的後門：開場從巷子回來走這裡（NE-637），右邊三格就是店面的門洞，不用經過訓練靶。
@@ -889,7 +889,6 @@ def _build_street_v1():
     a.stand(4, 'P')
     a.stand(6, 'h')
     # 市集口（安全區）
-    a.trigger(9, 'ch1_b_street_in')
     a.stand(22, 'f')
     a.stand(34, 'j')
     # 重要通訊會暫停移動，放在攀跳前的安全平地。
@@ -1543,6 +1542,8 @@ NPCS = {
                            prompt='{interact} 看抽水機的外殼', talks=[('ch1_dispatch_pump_service', 0)], spawn_requires_flag='watchdog_defeated', spawn_unless_flag='ch1_pump_case_reset'),
     'ch1_old_k': dict(name='老K', speaker='old_k', rig='old_k', loop='wipe_hands', facing=-1, prompt='{interact} 和老K說話',
                       talks=[('ch1_t_oldk_1', 0), ('ch1_t_oldk_2', 1), ('ch1_t_oldk_d1', 1, 1), ('ch1_t_oldk_d4', 1, 4),
+                             ('ch1_o_try_first', 0, 0, dict(requires_flag='ability_dash', unless_flag='ch1_shop_open')),
+                             ('ch1_o_ask_cart', 0, 0, dict(requires_flag='ch1_opening_done', unless_flag='ch1_prologue_exit')),
                              ('ch1_t_rec_shelf_empty', 0, 0, dict(requires_flag='ch1_recorder_with_guard', once=True)),   # 錄音機給了守衛（NE-612）：架子空了，只說一次
                              ('ch1_b_dinner_food', 0, 0, dict(requires_flag='ch1_prologue_exit', unless_flag='ch1_dinner_done'))]),   # 還沒吃晚飯：找他說話就坐下來吃（NE-683）
     'ch1_egret': dict(name='鷺', speaker='egret', rig='egret', loop='yawn', facing=-1, prompt='{interact} 問鷺今晚的工作',
@@ -1944,6 +1945,8 @@ def write_portal(w, p):
         body.append(f'local_replay = "{p["local_replay"]}"')
     if p.get('requires'):
         body.append(f'requires_flag = &"{p["requires"]}"')
+    if p.get('farewell'):
+        body.append(f'farewell_scene = &"{p["farewell"]}"')
     if p.get('hidden_until_open'):
         body.append('hidden_until_open = true')
     if p.get('shut'):
@@ -2223,8 +2226,6 @@ def build_rooftop():
     # 沒過去只是掉回屋頂地面，不會卡住；不放字。
     area.platform(42, 43, 42)
     area.put(43, 41, 'c')
-    # 剪曬衣繩用的匕首掛在曬衣架腳邊（NE-637）：原本放在當舖後空地，會比街上的熱刃早拿到。
-    area.put(49, 49, 'u')
     # 維修架上一盞小小的紅色警示燈（高處的維修點本來就會有；也讓玩家注意到這截架子）。燈具寫明、壓低，不閃。
     area.fixed_lamps({(42, 41): "obstruction_beacon"}, glow=0.5, energy=0.5)
     # 茶座旁的工作燈寫明款式：這一格照區域的供電會擲成壞燈，茶座整個看不見（BG-124）。
@@ -2277,6 +2278,8 @@ def build_street():
     area.trigger(77, 'ch1_o_blocked', row=31)
     area.put(36, 51, 'Ⓕ')   # 巷口右邊、食堂門旁：左邊停菜車、車尾搬菜（NE-681）
     area.put(31, 51, 'Ⓦ')   # 站在巷口左邊，不擋住巷子（BG-165）
+    # 剪電線用的匕首留在低街盡頭的樓梯底下（NE-637）：過了第一個拿刀的收帳人（第 133 欄）才走得到，不會比熱刃早拿到。
+    area.put(140, 51, 'u')
     # 一棟一棟排好的樓（BG-114，規則見 design/22-living-scenes/VISUAL_CLUTTER.md）：原本三套牆的零件與顏色，一棟一種窗、一種窗距、一種窗光；
     # 亮窗集中成一組，棟與棟之間是一段矮牆，上面露出天際線。模組編號見 assets_src/pipeline/facades.json 的 street_*。
     # 和主角踩同一條地面線的樓是她用得到的大小（BG-124）：門兩公尺、窗台到腰、布棚高過頭。

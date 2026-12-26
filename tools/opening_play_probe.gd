@@ -31,7 +31,9 @@ func _run() -> void:
 	get_tree().physics_frame.connect(func() -> void:
 		if _player() != null:
 			PadPlay.wake_on_screen(_level()))
-	await _frames(30)
+	await _frames(180)   # 開著視窗錄影時，標題要先淡入完才收得到「開始」
+	while _main.call("_route_pending") or Transition.is_active():
+		await _frames(1)
 	_main.call("_on_start_requested", GameState.difficulties[1])
 	if not await _arrive(ROOF):
 		return _finish()
@@ -47,32 +49,62 @@ func _run() -> void:
 	_mark("in the shop")
 	_check(await _wait_story(OpeningErrand.DASH), "the question is answered and the battery is changed")
 	_check(not GameState.has_flag(OpeningErrand.DONE), "he waits for one slide")
+	_check(absf(_player().global_position.x - OpeningErrand.STOOL) < 24.0, "she stands where she sat (%.0f)" % _player().global_position.x)
+	while Time.get_ticks_msec() < HudRules._recent_combat_until:   # 「剛打過」算的是真的時間，這裡跑得比真的快
+		await _frames(1)
+	var hinted := false
+	for i in 120:   # 櫃台邊一直有別的提示，這句也要看得到
+		await _frames(1)
+		hinted = hinted or _level().hud._controls_card.visible
+	_check(hinted, "the slide hint is on screen beside the counter")
+	await _walk_to(_door(STREET).global_position.x)
+	await _press(&"interact")
+	await _frames(20)
+	_check(_played.has(OpeningErrand.TRY_FIRST), "the locked door makes him ask for one slide")
+	await _finish_story()
 	await _press(&"dash")
 	_check(await _wait_story(OpeningErrand.DONE), "one slide in the shop finishes the errand")
 	await _leave(STREET)
+	_check(_played.find(&"ch1_b_street_in") >= 0 and _level().data.resource_path == STREET, "the umbrella is asked about at the door, before the street")
 	_mark("on the street")
+	var standing := _enemy_total()
 	var health := _player().health.current
 	await _step([Vector2i(41, 51), false, "蒸汽前"])
 	await _dash_past(47)
 	_check(_player().health.current >= health, "sliding past the steam costs nothing")
-	for step: Array in [[Vector2i(47, 47), true, "踏板"], [Vector2i(51, 43), true, "踏板"], [Vector2i(54, 39), true, "踏板"], [Vector2i(60, 35), true, "踏板"]]:
+	for step: Array in [[Vector2i(62, 51), false, "樓梯口"], [Vector2i(43, 41), false, "樓梯轉彎處"], [Vector2i(65, 31), false, "上面那條街"]]:
 		await _step(step)
 	await _fight(2, 420.0)
-	await _step([Vector2i(66, 31), true, "高台"])
+	await _step([Vector2i(66, 31), false, "高台"])
 	await _fight(2, 420.0)
 	_mark("first fight over")
 	await _step([Vector2i(79, 31), false, "封住的路口"])
 	_check(await _wait_story(OpeningErrand.CHECKED), "she sees the junction is shut")
-	await _step([Vector2i(58, 35), false, "往回走"])
-	for step: Array in [[Vector2i(48, 47), false, "落回街上"], [Vector2i(41, 51), false, "蒸汽另一頭", INF]]:
+	for step: Array in [[Vector2i(43, 41), false, "樓梯轉彎處"], [Vector2i(62, 51), false, "樓梯口"], [Vector2i(41, 51), false, "蒸汽另一頭"]]:
 		await _step(step)
 	await _step([Vector2i(5, 51), false, "店門口"])
+	var left := _enemy_total()
+	_check(left < standing, "some of them are down (%d of %d left)" % [left, standing])
 	await _leave(SHOP)
 	_check(await _wait_story(OpeningErrand.CALLED[1]), "Egret calls once he has heard about the junction")
 	_check(Story.scene_available(&"ch1_b_dinner"), "dinner can start")
 	_mark("the circle is closed")
+	await _walk_to(OpeningErrand.STOOL)   # 剛走進來的那扇門要先離開一步才會再開
+	await _leave(STREET)
+	_check(_enemy_total() == left, "the beaten ones are still down when she comes back (%d, was %d)" % [_enemy_total(), left])
 	_check(GameState.deaths == 0, "nobody dies on the way (%d)" % GameState.deaths)
 	_finish()
+
+
+func _enemy_total() -> int:
+	return get_tree().get_nodes_in_group(&"enemies").filter(func(node: Node) -> bool: return not (node as Enemy).is_dying()).size()
+
+
+func _door(path: String) -> Portal:
+	for node in _level().find_children("*", "Portal", true, false):
+		if (node as Portal).data.target_level == path:
+			return node
+	return null
 
 
 func _finish() -> void:

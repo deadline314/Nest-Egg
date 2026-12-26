@@ -440,6 +440,8 @@ static func level_model(datas: Dictionary, layouts: Dictionary, scenes: Dictiona
 			if res is PortalData and not (res as PortalData).is_locked_door():
 				for portal in (res as PortalData).versions():
 					portals.append({"to": portal.target_level, "requires": str(portal.requires_flag)})
+				if (res as PortalData).farewell_scene != &"":
+					scene_entries.append({"id": str((res as PortalData).farewell_scene), "after": ""})
 			elif res is NpcData:
 				for talk in (res as NpcData).talks:
 					if talk != null:

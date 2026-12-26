@@ -4,6 +4,7 @@ extends TestSuite
 
 const SHOP := "res://data/levels/ch1_pawnshop.tres"
 const STREET := "res://data/levels/ch1_street.tres"
+const ALLEY := "res://data/levels/ch1_booth_alley.tres"
 
 
 func run() -> void:
@@ -15,6 +16,8 @@ func run() -> void:
 	await _test_handed_back()
 	await _test_street_and_call()
 	await _test_blade()
+	await _test_beaten_stay_down()
+	await _test_first_booth()
 	GameState.start_new_run(GameState.difficulties[1])
 
 
@@ -66,6 +69,7 @@ func _test_walk_through() -> void:
 	check(StoryItems.holds(OpeningErrand.ITEM), "the ticket stays with her unless she pawns it")
 	check(not GameState.has_flag(OpeningErrand.DONE), "he waits for her to try it")
 	_check_soles(level.player)
+	await _check_waiting(level)
 	level.player._try_dash(1.0)
 	await _settle(func() -> bool: return GameState.has_flag(OpeningErrand.DONE) or Story.was_seen(OpeningErrand.LIT))
 	check(Story.was_seen(OpeningErrand.LIT), "one slide and they talk about the light")
@@ -73,7 +77,29 @@ func _test_walk_through() -> void:
 	for node in level.find_children("*", "Portal", true, false):
 		if (node as Portal).data.target_level == STREET:
 			check(QuestMapIndex.portal_is_open((node as Portal).data, GameState.world_flags), "and the front door opens")
+			check((node as Portal).data.farewell_scene == &"ch1_b_street_in" and Story.has_scene(&"ch1_b_street_in"), "he asks about the umbrella at the door")
 	await end_level(level)
+
+
+## 換完電池兩個人都在剛才坐著的櫃台邊；還沒滑過時提示會再出現，推門由老K開口。
+func _check_waiting(level: Level) -> void:
+	var errand := _errand(level)
+	check(absf(level.player.global_position.x - OpeningErrand.STOOL) < 4.0, "she gets up where she sat (%.0f)" % level.player.global_position.x)
+	check(errand._old_k != null and absf(errand._old_k.global_position.x - OpeningErrand.BENCH) < 4.0, "and he is still at the counter")
+	var step := QuestCatalog.current_step(_quest("ch1_opening_box"), GameState.world_flags)
+	check(step.get("complete_flag", "") == String(OpeningErrand.DONE), "the task asks for one slide (%s)" % step.get("title", ""))
+	level.hud.clear_context_hint(level.hud._hint_token)
+	errand._hint_left = 0.0
+	errand._wait_for_slide(0.0)
+	check(str(level.hud._hint_template).contains("{dash}"), "the hint comes back until she slides (%s)" % level.hud._hint_template)
+	var doors := level._portals.values().filter(func(portal: Portal) -> bool: return portal.data.requires_flag == OpeningErrand.SHOP_OPEN)
+	check(doors.size() == 2 and doors.all(func(portal: Portal) -> bool: return portal.refusal_scene == OpeningErrand.TRY_FIRST), "both locked doors let him answer")
+
+
+func _quest(id: String) -> Dictionary:
+	var catalog := QuestCatalog.new()
+	catalog.load_story_sources()
+	return catalog.find(id)
 
 
 ## 鞋底熄掉再亮回來，亮度和原本一樣。
@@ -144,7 +170,17 @@ func _test_blade() -> void:
 	if not brutes.is_empty():
 		(brutes[0] as Enemy).health.take_damage(DamageInfo.create(9999, Combat.Team.PLAYER, &"test"))
 		await physics_frames(6)
-		check(level.get_tree().get_first_node_in_group(Enemy.UNLOCK_DROP) != null, "his blade falls when he does")
+		var blade := level.get_tree().get_first_node_in_group(Enemy.UNLOCK_DROP) as WeaponPickup
+		check(blade != null, "his blade falls when he does")
+		if blade != null:
+			var told: Array = []
+			var hear := func(slot: int, hint: String) -> void: told.append([slot, hint])
+			EventBus.weapon_acquired.connect(hear)
+			var gun := level.player.loadout.active_weapon()
+			blade._apply(level.player)
+			EventBus.weapon_acquired.disconnect(hear)
+			check(level.player.loadout.active_weapon() == gun, "picking up a blade keeps the gun in her hand")
+			check(told.size() == 1 and str(told[0][1]).contains("{weapon_next}") and told[0][0] == level.player.loadout.find_slot(&"melee_blade"), "and says how to change to it (%s)" % [told])
 	await end_level(level)
 
 
@@ -190,3 +226,39 @@ func _test_handed_back() -> void:
 	check(StoryItems.was_transferred(OpeningErrand.ITEM) and GameState.has_flag(OpeningErrand.RETURNED), "she has it back")
 	check(pick.call() != OpeningErrand.HANDED_OVER, "and it is given back once")
 	await end_level(level)
+
+
+## 同一晚打倒過的人不會又站起來：真的從街道走進巷子再走回來。
+func _test_beaten_stay_down() -> void:
+	var level := await _open(STREET, false, [OpeningErrand.DASH, OpeningErrand.DONE])
+	var standing := level.get_tree().get_nodes_in_group(&"enemies").size()
+	var fallen: Array = level.get_tree().get_nodes_in_group(&"enemies").slice(0, 2)
+	for enemy: Enemy in fallen:
+		enemy.health.take_damage(DamageInfo.create(9999, Combat.Team.PLAYER, &"test"))
+	await physics_frames(6)
+	level._save_area_state(0.0)
+	await end_level(level)
+	# 中間回店裡、上屋頂聽完工作，還存檔讀檔過一次。
+	for flag: StringName in [&"ch1_prologue_exit", &"ch1_dinner_done", &"ch1_heard_brief"]:
+		GameState.set_flag(flag, true)
+	for path: String in [SHOP, "res://data/levels/ch1_rooftop.tres"]:
+		await end_level(await spawn_level((load(path) as LevelData).duplicate() as LevelData))
+	GameState.area_states = JSON.parse_string(JSON.stringify(GameState.area_states))
+	var again := await spawn_level((load(STREET) as LevelData).duplicate() as LevelData)
+	var now := again.get_tree().get_nodes_in_group(&"enemies").size()
+	check(now == standing - fallen.size(), "the beaten ones stay down on the way back (%d -> %d)" % [standing, now])
+	await end_level(again)
+
+
+## 街上沒有電話亭：第一次死掉登記旁邊巷子那一座；開場的屋頂還走不到那裡，留在原地重來。
+func _test_first_booth() -> void:
+	var level := await _open(STREET, false, [OpeningErrand.DASH, OpeningErrand.DONE])
+	Story.outcomes.refresh_derived()
+	level.data = load(STREET)   # 複製出來的資料沒有路徑，查不到從這裡走得到哪裡
+	check(level._register_nearest_checkpoint(), "the first death on the street finds a phone booth")
+	check(GameState.checkpoint_level_path == ALLEY and GameState.checkpoint_position.x > 0.0, "it is the one in the alley (%s %s)" % [GameState.checkpoint_level_path, GameState.checkpoint_position])
+	await end_level(level)
+	var roof := await _open("res://data/levels/ch1_opening_roof.tres", false)
+	roof.data = load("res://data/levels/ch1_opening_roof.tres")
+	check(not roof._register_nearest_checkpoint() and not GameState.has_checkpoint, "a fall on the first roof does not skip the shop")
+	await end_level(roof)

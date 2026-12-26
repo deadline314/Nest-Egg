@@ -1344,6 +1344,10 @@ func _test_walkthrough() -> void:
 		if portal.data.requires_flag != &"":
 			GameState.set_flag(portal.data.requires_flag)
 		check(portal.try_use(), "walking: portal %s opens" % step[1])
+		for i in 60:   # 第一次出門時老K先問一句，說完才換區
+			if requested[0] != "":
+				break
+			await physics_frames(1)
 		check(requested[0] == path_of(step[2]), "walking: %s leads to %s (%s)" % [step[1], step[2], requested[0]])
 		var target_portal := GameState.pending_portal
 		await end_level(level)

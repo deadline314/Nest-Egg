@@ -97,12 +97,14 @@ requires_flag = &"ch1_recorder_pawned"
 [sub_resource type="Resource" id="Resource_13"]
 script = ExtResource("2_npc_talk")
 scene = &"ch1_t_tk_flyer_kept"
+speaks_first = true
 requires_flag = &"ch1_ticket_kept"
 once = true
 
 [sub_resource type="Resource" id="Resource_14"]
 script = ExtResource("2_npc_talk")
 scene = &"ch1_t_tk_flyer_return"
+speaks_first = true
 requires_flag = &"ch1_ticket_returning"
 requires_held_item = &"ch1_soup_ticket"
 

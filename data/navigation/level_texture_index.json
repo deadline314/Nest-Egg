@@ -279,7 +279,7 @@
 		},
 		"res://data/levels/ch1_pawnshop.tres": {
 			"layout": "res://data/levels/ch1_pawnshop_map.json",
-			"level_sha256": "afb23df5fa4dc70695edd4dd432ca16966cc7517c508779014cc92c0a8f0aec4",
+			"level_sha256": "59fdc32cdfe026d5265e536381864371b3c165aed21f9d4d6a93ebc187f8cf3d",
 			"layout_sha256": "1b8d4586b78687c5e811530f947f693df5eb07d5214253fb49e057b92ae6b797",
 			"paths": {
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_wall.png": true,
@@ -394,7 +394,7 @@
 		},
 		"res://data/levels/ch1_pawnshop_dawn.tres": {
 			"layout": "res://data/levels/ch1_pawnshop_map.json",
-			"level_sha256": "6a94d1fad6e5a2c3f38dee2c14cd897ca85306ebdf35169bae14094d8a00ee61",
+			"level_sha256": "a3e0ce1a42121002b24d337c14fdcfcac3194a4259b23a4e696b8116075c7fca",
 			"layout_sha256": "1b8d4586b78687c5e811530f947f693df5eb07d5214253fb49e057b92ae6b797",
 			"paths": {
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_wall.png": true,
@@ -597,8 +597,8 @@
 		},
 		"res://data/levels/ch1_rooftop.tres": {
 			"layout": "res://data/levels/ch1_rooftop_map.json",
-			"level_sha256": "ead36b42efaafa9909c119d0bceb70b82fac9054e8e1ddf49a8d0e4286a23527",
-			"layout_sha256": "cb1539b42f7db5f96de76ae0de4544e1008e74bab54fbca80b0022422ca1d1bc",
+			"level_sha256": "18570a926fd0d5041da87c7d7b5a6f79c25ace2f838c67062eb4eae9d808eefb",
+			"layout_sha256": "3d275f2a16afc4d23e705c854fd4f458a9445b7aaefc43465d2e62c9c70e021d",
 			"paths": {
 				"res://art/environment/scene_props/rooftop/rooftop__stairwell_hut.png": true,
 				"res://art/environment/scene_props/rooftop/rooftop__stairwell_hut_n.png": false,
@@ -701,8 +701,8 @@
 		},
 		"res://data/levels/ch1_street.tres": {
 			"layout": "res://data/levels/ch1_street_map.json",
-			"level_sha256": "8a5350950db4afc1116b3a51dfb6276432a73c6460ee192f410a79c145eb76b1",
-			"layout_sha256": "a697c2c15aaaabfcd83bdabb2e4ad27a509c32ed3729b0ad1d7813374f640666",
+			"level_sha256": "435de4608c7902246640ac7ce2b9e1c4cffd0196cb5dce5cb592299c1b03bbf1",
+			"layout_sha256": "cd153be2f83e32f26caf034117a5fd97db4d64eb9b7d7fb1c9a560401ae2eb3b",
 			"paths": {
 				"res://art/environment/scene_props/harbor_street/harbor_street__chained_stall.png": true,
 				"res://art/environment/scene_props/harbor_street/harbor_street__chained_stall_n.png": false,

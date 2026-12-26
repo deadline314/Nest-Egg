@@ -598,6 +598,8 @@ func _physics_process(delta: float) -> void:
 		if _cooldown <= 0.0 and not _talking and not get_tree().paused and Input.is_action_just_pressed(&"interact") \
 				and Story.framing.is_interaction_target(self):
 			_talk()
+		elif _speaks_first():
+			_talk()
 		elif _combat_prompt_shown and not get_tree().paused and Input.is_action_just_pressed(&"interact") and _prompt_reach():
 			_refuse()
 	var marks := _marks_visible()
@@ -675,6 +677,13 @@ func _refresh_combat_prompt() -> void:
 	_prompt.text = NpcData.combat_prompt_text(Story.language) if blocked else data.prompt_text(Story.language)
 	# 說明不是邀請：不綁互動對象，才不會因為「這個人物不能互動」而被收起來。
 	_prompt.interaction_owner = null if blocked else self
+
+
+## 這一段要不要等她按鍵：她站在地上走近、旁邊沒有人在打的時候，對方先開口。
+func _speaks_first() -> bool:
+	var index := current_talk_index()
+	return index >= 0 and data.talks[index].speaks_first and not get_tree().paused and not Story.is_cinematic_active() \
+			and interaction_available() and _prompt_player.is_on_floor()
 
 
 ## 開始對話：說完記下次數並發放獎勵。可用於測試直接呼叫。

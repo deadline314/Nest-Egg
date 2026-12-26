@@ -98,6 +98,8 @@ var _hint_cleanup: Callable
 var _hint_token := 0
 var _hint_tween: Tween
 var _hint_expired := false
+## 這一步沒做就走不下去的提示：旁邊有互動提示時也照樣顯示。
+var _hint_insists := false
 var _hint_row: HBoxContainer
 var _hint_caps: Array[Control] = []
 ## 資訊減法（NE-510）：數值類元素各自一層淡出容器與一份顯示規則；精簡模式下只在改變後出現（HudRules）。
@@ -453,14 +455,14 @@ static func _hud_text(key: String) -> String:
 ## Runtime-only：真機關判定適用情境後呼叫。HUD 不判定成功、不保存教學進度。
 ## owner 必須位於同關卡子樹。離開觸發區／成功時 caller clear(token)。
 ## 至多兩種動作；過期只是收起提示，不能當成完成教學。
-func show_context_hint(owner: Node, template: String, seconds := 8.0) -> int:
+func show_context_hint(owner: Node, template: String, seconds := 8.0, again := false) -> int:
 	if not is_instance_valid(owner) or not owner.is_inside_tree() or owner.is_queued_for_deletion():
 		return 0
 	var level := get_parent() as Level
 	if level == null or owner == self or not level.is_ancestor_of(owner) or not _valid_hint(template, seconds):
 		return 0
-	# 同一句操作提示每個存檔只教一次（NE-510）；完整模式每次都出現。
-	if HudRules.taught(_teach_id(template)):
+	# 同一句操作提示每個存檔只教一次（NE-510）；完整模式每次都出現。again：還沒做過這個動作的人再看一次。
+	if not again and HudRules.taught(_teach_id(template)):
 		return 0
 	_detach_hint_owner()
 	_hint_token += 1
@@ -468,6 +470,7 @@ func show_context_hint(owner: Node, template: String, seconds := 8.0) -> int:
 	_hint_cleanup = clear_context_hint.bind(_hint_token)
 	owner.tree_exiting.connect(_hint_cleanup, CONNECT_ONE_SHOT)
 	_hint_template = template
+	_hint_insists = again
 	_controls_read_time = seconds
 	_controls_dismissing = false
 	_hint_expired = false
@@ -584,7 +587,7 @@ func _process(delta: float) -> void:
 	var dead := level != null and (level.died or (is_instance_valid(level.player) and level.player.is_dead()))
 	if _controls_card.modulate.a > 0.0:
 		var notice_uses_pause := _hint_template.contains("{pause}") and DialogueLayer.radio_visible(true)
-		_controls_card.visible = not _hint_expired and not dead and not get_tree().paused and not Story.is_cinematic_active() and not GameplayLock.is_locked() and not _controls_framed and not HudRules.hud_combat() and not toast_banner.is_showing() and not notice_uses_pause and not _is_watching(level) and TextTraffic.speaker() == 0 and not PromptLayout.any_showing()
+		_controls_card.visible = not _hint_expired and not dead and not get_tree().paused and not Story.is_cinematic_active() and not GameplayLock.is_locked() and not _controls_framed and not HudRules.hud_combat() and not toast_banner.is_showing() and not notice_uses_pause and not _is_watching(level) and TextTraffic.speaker() == 0 and (_hint_insists or not PromptLayout.any_showing())
 		if _controls_card.visible:
 			HudRules.mark_taught(_teach_id(_hint_template))
 		if _controls_card.visible and not _controls_dismissing:

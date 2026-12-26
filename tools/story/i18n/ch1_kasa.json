@@ -2498,7 +2498,7 @@
  "誰啊，我麵才剛加辣椒欸！": {
   "ja": "誰だよ、いま麺に唐辛子入れたとこなのに！",
   "en": "Who's there? I just put chili in my noodles!"
-  },
+ },
  "路口整個封死了，菜車開不進來。先回去跟老K說。": {
   "ja": "交差点が完全にふさがれてる。野菜の車、入ってこられないよ。いったん戻って老Kに言おう。",
   "en": "The junction's sealed off. The vegetable cart can't get in. I'll go tell Old K."
@@ -2570,5 +2570,25 @@
  "收好回執": {
   "ja": "受領証をしまう",
   "en": "Put the receipt away"
+ },
+ "妳先滑一下我看看。": {
+  "ja": "ちょっと滑ってみせて。",
+  "en": "Slide once and let me see."
+ },
+ "菜車還沒來，妳去街上幫我看一下。": {
+  "ja": "野菜の車がまだ来ないんだ。通りを見てきてくれないか。",
+  "en": "The vegetable cart still isn't here. Go take a look down the street for me."
+ },
+ "滑一次給老K看": {
+  "ja": "老Kの前で一度滑る",
+  "en": "Slide once for Old K"
+ },
+ "把湯票拿給發傳單的太太": {
+  "ja": "スープ券をビラ配りの奥さんに渡す",
+  "en": "Take the Soup Ticket to the Flyer Lady"
+ },
+ "湯票是發傳單的太太的，妳答應拿去還她。": {
+  "ja": "スープ券はビラ配りの奥さんのもの。返しに行くと言った。",
+  "en": "The soup ticket belongs to the flyer lady, and you said you'd take it back to her."
  }
 }
