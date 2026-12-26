@@ -37,9 +37,14 @@ def events() -> list:
     out += [["slot", 4.7, "foley_paper", -10, 0.1, 0], ["slot", 5.45, "yong_page_pick", 2, 0.1, 0]]
     out += [["stall", at, "film_stall_bowl", db, pan, 0] for at, db, pan in ((0.25, 4, -0.5), (2.9, 1, 0.5), (4.55, 3, -0.5), (6.75, 2, 0.4), (8.9, 3, -0.4))]
     out += [["drift", 3.85, "film_slip_lift", 4, 0.2, 0], ["pocket", 0.2, "yong_page_keep", 2, 0, 0]]
-    # 屋頂的槍聲隔著一條巷子，悶而遠；她往上跳，片名出來時遠處有雷。
-    out += [["up", 0.55, "shot_enemy", -5, 0, 1500], ["up", 0.92, "shot_enemy", -6, 0, 1500], ["up", 1.86, "jump", -2, -0.2, 0],
-            ["up", 1.92, "brush_cloth", 0, -0.1, 0], ["up", 4.0, "thunder_far", 2, 0, 0]]
+    # 屋頂的槍聲隔著一棟樓，悶而遠。她跑到左邊屋簷、跳、落在右邊；追的人停在邊上，手電筒照了一下就關掉。
+    out += [["up", 0.55, "shot_enemy", -4, -0.4, 1500], ["up", 0.92, "shot_enemy", -5, -0.4, 1500]]
+    out += [["up", 1.06 + 0.2 * k, "step_concrete", -9 + 1.5 * k, -0.45, 3200] for k in range(4)]
+    out += [["up", 1.54, "mat_concrete", -9, -0.4, 5000], ["up", 1.88, "jump", -1, -0.35, 0], ["up", 1.94, "brush_cloth", 1, -0.1, 0],
+            ["up", 2.88, "land_concrete", -2, 0.4, 3600], ["up", 2.94, "mat_concrete", -7, 0.4, 5000], ["up", 3.12, "step_concrete", -9, 0.5, 2600], ["up", 3.36, "step_concrete", -12, 0.55, 2000]]
+    out += [["up", 2.86 + 0.23 * k, "step_concrete", -14, -0.5, 1800] for k in range(2)]
+    out += [["up", 3.25, "switch", -8, -0.45, 3000], ["up", 3.97, "switch", -10, -0.45, 3000], ["up", 4.1, "thunder_far", 2, 0, 0],
+            ["up", 5.75, "lamp_buzz", -12, -0.05, 0, 0.07], ["up", 5.95, "lamp_buzz", -11, -0.05, 0, 0.08], ["up", 6.17, "lamp_buzz", -13, -0.05, 0, 0.5]]
     return out
 
 

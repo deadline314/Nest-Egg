@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bnn6ctprh8i3"
-path="res://.godot/imported/s4_foot.webp-e2e515d53b5966aabe2e7e6222a797a2.ctex"
+uid="uid://c4d4eixdh8unm"
+path="res://.godot/imported/s6_ask_open.webp-056c0ff6f2f6d81b729b6cbc40cd90fd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/film/opening/s4_foot.webp"
-dest_files=["res://.godot/imported/s4_foot.webp-e2e515d53b5966aabe2e7e6222a797a2.ctex"]
+source_file="res://art/film/opening/s6_ask_open.webp"
+dest_files=["res://.godot/imported/s6_ask_open.webp-056c0ff6f2f6d81b729b6cbc40cd90fd.ctex"]
 
 [params]
 

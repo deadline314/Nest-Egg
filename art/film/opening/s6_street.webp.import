@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cqed57tarpfhg"
-path="res://.godot/imported/s7_up.webp-b2d4b81da6645223f4aafe0efdefcff2.ctex"
+uid="uid://c4pik3ueaejwo"
+path="res://.godot/imported/s6_street.webp-74e59943659c41f932791c48fa14f137.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/film/opening/s7_up.webp"
-dest_files=["res://.godot/imported/s7_up.webp-b2d4b81da6645223f4aafe0efdefcff2.ctex"]
+source_file="res://art/film/opening/s6_street.webp"
+dest_files=["res://.godot/imported/s6_street.webp-74e59943659c41f932791c48fa14f137.ctex"]
 
 [params]
 

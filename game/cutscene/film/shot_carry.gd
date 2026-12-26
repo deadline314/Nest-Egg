@@ -2,12 +2,15 @@ extends FilmShot
 ## 鏡 4：穿灰長外套的人撐著傘，把淹死的人扛在肩上，從麵攤前面涉水走過去。沒有一個人抬頭。
 
 const RIG := preload("res://game/cutscene/film/carry_rig.gd")
-const WATER := 965.0          ## 他踩的那條水線
+const WATER := 965.0          ## 他身上的水線
+const COAT := 98.0            ## 外套在水面那一圈的半寬
+const BOWL := 11.0            ## 水面繞過身體前面，中間比兩側低多少
 const START := -250.0
 const STAND := 1140.0         ## 走到這裡停
 const LAMP := Vector2(276.0, 455.0)
 const STALL := Vector4(262.0, 560.0, 130.0, 190.0)
 const EATERS := [[Vector4(210, 700, 90, 90), 0.0], [Vector4(355, 600, 60, 60), 1.3], [Vector4(425, 690, 95, 80), 2.6], [Vector4(570, 615, 70, 70), 3.9], [Vector4(615, 700, 90, 90), 5.0]]
+const DRIP_FRONT := 27.0      ## 傘緣的水滴在他身前的水面，不滴在外套上
 const DRIPS := [Vector2(172, 463), Vector2(220, 460), Vector2(296, 430), Vector2(366, 413), Vector2(403, 418), Vector2(700, 268), Vector2(799, 242), Vector2(862, 233), Vector2(921, 222)]
 const UMBRELLA_TOP := [Vector2(172, 458), Vector2(247, 273), Vector2(437, 128), Vector2(667, 63), Vector2(807, 128), Vector2(917, 218)]   ## 雨打在傘面上的那條邊
 const STALL_ROOF := [Vector2(75, 366), Vector2(400, 372), Vector2(720, 392)]
@@ -18,6 +21,7 @@ const COLD := Color(0.55, 0.70, 0.86)
 var _camera: Node2D
 var _street: Sprite2D
 var _bulb: Sprite2D
+var _wader: CanvasGroup
 var _man: Node2D
 var _mirror: Node2D
 var _group: CanvasGroup
@@ -39,17 +43,14 @@ func _build() -> void:
 	_group.material = look
 	_camera.add_child(_group)
 	_mirror = _add_rig(_group)
-	# 水線以下的腿不畫：用一塊只到水線的框裁掉。
-	var above := Control.new()
-	above.clip_contents = true
-	above.position = Vector2(-400, -400)
-	above.size = Vector2(FRAME.x + 800.0, WATER + 400.0)
-	above.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_camera.add_child(above)
-	var inside := Node2D.new()
-	inside.position = Vector2(400, 400)
-	above.add_child(inside)
-	_man = _add_rig(inside)
+	sketch(_camera, _paint_behind)
+	_wader = CanvasGroup.new()
+	_wader.fit_margin = 40.0
+	var wet := ShaderMaterial.new()
+	wet.shader = preload("res://game/cutscene/film/film_waterline.gdshader")
+	_wader.material = wet
+	_camera.add_child(_wader)
+	_man = _add_rig(_wader)
 	_lantern = lamp(_camera, Vector2.ZERO, Vector2(230, 230), Color(1.0, 0.6, 0.26, 0.4))
 	_spill = lamp(_camera, Vector2.ZERO, Vector2(46, 120), Color(1.0, 0.58, 0.24, 0.5))
 	sketch(_camera, _paint_near)
@@ -76,8 +77,8 @@ static func steps_at(t: float) -> float:
 
 static func walker_x(t: float) -> float:
 	var walked := steps_at(t)
-	# 腳踩穩的時候身體往前送得比較快，換腳的時候慢。
-	return START + RIG.STRIDE * (walked - 0.07 * sin(TAU * walked))
+	# 水很深：踩穩的時候身體往前送得比較快，換腳的時候幾乎停住。
+	return START + RIG.STRIDE * (walked - 0.09 * sin(TAU * walked))
 
 
 func _show(t: float) -> void:
@@ -101,7 +102,8 @@ func _show(t: float) -> void:
 	_mirror.position = Vector2(x, WATER)
 	_mirror.scale.y = -_mirror.scale.x
 	var line := (_camera.position.y + WATER * zoom) / FRAME.y
-	tune(_group, {"line": line, "depth": 0.13 * zoom, "clock": t})
+	tune(_group, {"line": line, "depth": 0.16 * zoom, "clock": t})
+	tune(_wader, {"line": line, "middle": (_camera.position.x + x * zoom) / FRAME.x, "half_width": COAT * zoom / FRAME.x, "bowl": BOWL * zoom / FRAME.y, "depth": 0.045 * zoom, "clock": t})
 	var flame := 0.9 + 0.1 * sin(t * 9.0 + 1.0) * sin(t * 4.3)
 	_lantern.position = _man.position + _man.place(&"lantern", Vector2(741, 625))
 	_lantern.modulate.a = 0.10 * flame
@@ -116,7 +118,7 @@ func _paint_far(canvas: Node2D, t: float) -> void:
 
 
 func _paint_near(canvas: Node2D, t: float) -> void:
-	_paint_wake(canvas, t)
+	_paint_wake(canvas, t, false)
 	_paint_drips(canvas, t)
 	var top := PackedVector2Array()
 	for spot: Vector2 in UMBRELLA_TOP:
@@ -126,28 +128,101 @@ func _paint_near(canvas: Node2D, t: float) -> void:
 	near_drops(canvas, t, 5, Color(0.72, 0.82, 0.94, 0.16))
 
 
-## 每踩下一步，在腳落水的地方留一組往外擴的波紋；身體推開的水留在後面。
-func _paint_wake(canvas: Node2D, t: float) -> void:
+## 水面在 across（從身體中間算起）那裡有多高；跟 film_waterline.gdshader 同一條線。
+static func _line_at(across: float, t: float) -> float:
+	var side := across / COAT
+	return WATER + BOWL * sqrt(maxf(0.0, 1.0 - side * side)) + 1.5 * sin(side * 6.9 + t * 3.1) + 1.1 * sin(side * 15.7 - t * 4.3)
+
+
+## 他現在走多快：1＝正常的步子，0＝站定。
+static func pace_at(t: float) -> float:
+	return clampf((steps_at(t + 0.05) - steps_at(t - 0.05)) * 10.0 * RIG.STEP_TIME, 0.0, 1.0)
+
+
+func _paint_behind(canvas: Node2D, t: float) -> void:
+	_paint_wake(canvas, t, true)
+	_paint_hem(canvas, t)
+
+
+## 外套下襬泡在水裡，往後漂開；他停下來以後，下襬慢慢漂回身邊。
+func _paint_hem(canvas: Node2D, t: float) -> void:
+	var x := walker_x(t)
+	var trail := 0.0
+	for back in 8:                  # 布跟得慢：看前面一秒多的平均速度
+		trail += pace_at(t - back * 0.2) / 8.0
+	var long := lerpf(60.0, 165.0, trail)
+	var from := x - COAT * 0.7
+	var edge := PackedVector2Array()
+	var low := PackedVector2Array()
+	var shades := PackedColorArray()
+	var shine := PackedColorArray()
+	for i in 25:
+		var along := i / 24.0
+		var sway := sin(t * 2.2 - along * 5.0) * 5.0 * along + sin(t * 3.7 - along * 11.0) * 2.2 * along
+		var wide := 25.0 * pow(1.0 - along, 0.7) * (1.0 + 0.16 * sin(along * 13.0 - t * 1.8))
+		var at := Vector2(from - along * long, WATER + 5.0 + sway)
+		edge.append(at - Vector2(0.0, wide * 0.55))
+		low.append(at + Vector2(0.0, wide * 0.6))
+		shades.append(Color(0.022, 0.030, 0.060, 0.94 * (1.0 - along * along)))
+		shine.append(Color(0.34, 0.46, 0.62, 0.55 * (1.0 - along) * smoothstep(-0.2, 1.0, sin(along * 9.0 - t * 1.6))))
+	var shape := edge.duplicate()
+	var fill := shades.duplicate()
+	low.reverse()
+	shades.reverse()
+	shape.append_array(low)
+	fill.append_array(shades)
+	canvas.draw_polygon(shape, fill)
+	canvas.draw_polyline_colors(edge, shine, 2.2, true)
+
+
+## 身體推開的水：每往前送一步就從胸前鼓起一道，往前、往兩邊散，走遠了留在後面。far_side：畫身體後面那半圈，還是前面那半圈。
+func _paint_wake(canvas: Node2D, t: float, far_side: bool) -> void:
 	var walked := steps_at(t)
-	for back in 5:
-		var step := int(floorf(walked)) - back
-		if step < 0:
+	for back in 12:
+		var half := floorf(walked * 2.0) - back        # 一步兩道：大的是往前送，小的是換腳
+		if half < 0.0:
 			break
-		var landed := _time_of(float(step))
-		var at := Vector2(walker_x(landed) + (RIG.foot_at(0.0)[0].x - RIG.FEET.x) * RIG.SIZE, WATER + (3.0 if step % 2 == 0 else -3.0))
-		for loop in 3:
-			ring(canvas, at, 150.0, (t - landed - loop * 0.22) / 2.4, Color(COLD, 0.42 - loop * 0.11), 0.15, 2.6)
-		var splash := (t - landed) / 0.42
-		if splash > 0.0 and splash < 1.0:
-			for i in 9:
-				var throw := Vector2(lerpf(-85.0, 105.0, pick(i + step * 31, 7)), -lerpf(60.0, 190.0, pick(i + step * 31, 8)))
-				var where := at + throw * splash * 0.42 + Vector2(0.0, 0.5 * 900.0 * pow(splash * 0.42, 2.0))
-				if where.y < WATER + 4.0:
-					canvas.draw_circle(where, lerpf(2.6, 1.2, splash), Color(0.75, 0.86, 0.97, 0.7 * (1.0 - splash)), true, -1.0, true)
-	for i in 9:
-		var born := (floorf(t / 0.3) - i) * 0.3
-		if born >= 0.0 and born < _time_of((STAND - START) / RIG.STRIDE - 0.2):
-			ring(canvas, Vector2(walker_x(born) + 6.0, WATER + 1.0), 78.0, (t - born) / 2.7, Color(COLD, 0.2), 0.13, 2.0)
+		var born := _time_of(half * 0.5)
+		var big := int(half) % 2 == 0
+		var at := Vector2(walker_x(born) + COAT * 0.25, WATER + BOWL * 0.5)
+		_crest(canvas, at, (t - born) / (4.6 if big else 3.0), 330.0 if big else 190.0, (0.5 if big else 0.28) * pace_at(born + 0.1), int(half), far_side)
+		if big and not far_side:
+			burst(canvas, at + Vector2(COAT * 0.8, 0.0), t - born - 0.08, 30.0, 6, Color(0.75, 0.86, 0.97, 0.5 * pace_at(born + 0.1)), int(half))
+	if far_side:
+		return
+	# 貼著外套的水光：斷斷續續，不是一條完整的線。
+	var x := walker_x(t)
+	for i in 30:
+		var across := lerpf(-0.97, 0.97, i / 30.0) * COAT
+		var next := lerpf(-0.97, 0.97, (i + 1) / 30.0) * COAT
+		var shine := smoothstep(0.35, 1.0, sin(i * 0.83 + t * 2.3) * sin(i * 0.37 - t * 1.4) + 0.45)
+		canvas.draw_line(Vector2(x + across, _line_at(across, t)), Vector2(x + next, _line_at(next, t)), Color(COLD, 0.06 + 0.45 * shine), 1.0 + 1.6 * shine, true)
+
+
+## 一道往外走的浪：一道亮、下面一道暗，斷斷續續，走的方向（右邊）最高，後面幾乎沒有。
+func _crest(canvas: Node2D, at: Vector2, age: float, far: float, strength: float, salt: int, far_side: bool) -> void:
+	if age <= 0.0 or age >= 1.0 or strength <= 0.01:
+		return
+	var reach := COAT * 0.8 + far * sqrt(age)
+	var start := -PI if far_side else 0.0
+	var fade := strength * minf(age * 9.0, 1.0) * pow(1.0 - age, 1.6)
+	var points := PackedVector2Array()
+	var trough := PackedVector2Array()
+	var light := PackedColorArray()
+	var dark := PackedColorArray()
+	for i in 61:
+		var turn := start + PI * i / 60.0
+		var rough := sin(turn * 7.0 + salt * 2.1 + time * 0.9) + 0.6 * sin(turn * 17.0 - salt * 1.3 + time * 1.7)
+		var to := at + Vector2(cos(turn), sin(turn) * 0.17) * reach * (1.0 + 0.022 * rough)
+		var lead := 0.18 + 0.82 * smoothstep(-0.8, 0.9, cos(turn))
+		var ink := fade * lead * smoothstep(-0.4, 1.3, rough)
+		points.append(to)
+		trough.append(to + Vector2(0.0, 4.0))
+		light.append(Color(COLD, ink * 0.75))
+		dark.append(Color(0.0, 0.008, 0.02, ink))
+	var thick := lerpf(4.6, 2.0, age)
+	canvas.draw_polyline_colors(trough, dark, thick * 1.4, true)
+	canvas.draw_polyline_colors(points, light, thick, true)
 
 
 static func _time_of(walked: float) -> float:
@@ -175,8 +250,8 @@ func _paint_drips(canvas: Node2D, t: float) -> void:
 				canvas.draw_circle(from + Vector2(0, 2), lerpf(0.5, 2.2, clampf(1.0 + age / (every * 0.35), 0.0, 1.0)), Color(0.75, 0.86, 0.97, 0.8), true, -1.0, true)
 				continue
 			var fallen := 0.5 * FALLING * age * age
-			var way := WATER + 6.0 - from.y
+			var way := WATER + DRIP_FRONT - from.y
 			if fallen < way:
 				canvas.draw_line(from + Vector2(0, fallen), from + Vector2(0, minf(fallen + 6.0 + age * 36.0, way)), Color(0.78, 0.88, 0.98, 0.5), 1.8, true)
 			else:
-				ring(canvas, Vector2(from.x, WATER + 6.0), 26.0, (age - sqrt(2.0 * way / FALLING)) / 0.6, Color(COLD, 0.85), 0.18, 1.8)
+				ring(canvas, Vector2(from.x, WATER + DRIP_FRONT), 26.0, (age - sqrt(2.0 * way / FALLING)) / 0.6, Color(COLD, 0.85), 0.18, 1.8)

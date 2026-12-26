@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://v8pm467uhjjw"
-path="res://.godot/imported/s6_stall.webp-7c460c76f48d852da710684e59b1db9b.ctex"
+uid="uid://drwva2pi0401d"
+path="res://.godot/imported/s7_walls.webp-d701a5d74fc056c2b14384c679519b73.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/film/opening/s6_stall.webp"
-dest_files=["res://.godot/imported/s6_stall.webp-7c460c76f48d852da710684e59b1db9b.ctex"]
+source_file="res://art/film/opening/s7_walls.webp"
+dest_files=["res://.godot/imported/s7_walls.webp-d701a5d74fc056c2b14384c679519b73.ctex"]
 
 [params]
 

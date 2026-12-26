@@ -84,6 +84,8 @@ static func _check_data(s: TestSuite) -> void:
 				var wide := UiKit.font().get_string_size(line.get(code, ""), HORIZONTAL_ALIGNMENT_LEFT, -1, SMALLEST).x
 				s.check(wide > 0.0 and wide <= FilmCaptions.ROOM, "字幕（%s）一行放得下：%s" % [code, line.get(code, "")])
 		film.free()
+	for picture: String in ["name", "name_window"]:
+		s.check(ResourceLoader.exists("res://art/title/%s.png" % picture), "片名的圖 %s 在" % picture)
 	var long := Film.seconds_of("opening")
 	s.check(long > 90.0 and long < 110.0, "開場動畫比 90 秒長一點（%.1f）" % long)
 	var wrong := CutsceneChecker.validate("film", {"steps": [{"do": "film", "id": "nothing"}]}, {})
