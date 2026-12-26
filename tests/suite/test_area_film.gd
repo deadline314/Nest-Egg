@@ -5,6 +5,7 @@ extends EnemySuiteBase
 
 const WAREHOUSE := "res://data/levels/ch1_warehouse.tres"
 const STALL := "res://data/levels/ch1_stall.tres"
+const HEAD_TOP := 12.0  ## 頭頂比頭的骨頭高多少
 const BOX := &"dock_warehouse__closed_container"
 
 
@@ -90,6 +91,9 @@ func _test_film() -> void:
 	check(not sling.visible, "the sling is still holding the container, not lying on its roof")
 	check(not pickups.is_empty() and not pickups.any(func(item: Pickup) -> bool: return item.visible), "nothing to pick up lies about while it plays")
 	var in_front := true
+	var clear := INF
+	var looked := false
+	var under_it := false
 	var marker := level.get_tree().get_first_node_in_group(LocationMarker.GROUP) as LocationMarker
 	check(marker == null or not marker.left_side, "the place name is on the other side from her")
 	var hint: CanvasItem = film._hint.get_child(1)
@@ -103,6 +107,13 @@ func _test_film() -> void:
 		last = level.camera.get_screen_center_position()
 		dog_out = maxf(dog_out, dog_home - dog.global_position.x)
 		tight = tight or dog.chain.taut
+		for node in level.get_tree().get_nodes_in_group(&"enemies"):
+			var guard := node as Enemy
+			if guard.data.id == &"sweeper" and film.time < 8.7 and absf(guard.global_position.x - box.to_global(box.data.size * 0.5).x) < box.data.size.x * 0.5:
+				var under := box.to_local(guard.global_position)
+				under_it = under_it or film.time > 8.4
+				clear = minf(clear, guard.rig.bone(&"head").global_position.y - HEAD_TOP - box.to_global(Vector2(under.x, box.data.size.y)).y)
+				looked = looked or guard.entrance != null and guard.entrance.is_cameo() and absf(guard.velocity.x) < 1.0
 		in_front = in_front and box.z_index >= WorldLayers.FRONT_PROPS
 		if i == 240:
 			check(hint.modulate.a == 0.0, "the skip hint fades out after two seconds")
@@ -119,6 +130,9 @@ func _test_film() -> void:
 	check(level.camera.get_screen_center_position().distance_to(last) < 6.0, "and hands over without a jump")
 	check(_box_is_home(), "the container stays where the level has it")
 	check(in_front and box.z_index < WorldLayers.FRONT_PROPS, "it passes in front of everyone, and only then goes back behind them")
+	check(clear > 0.0 and clear < 40.0, "the container never touches the guards it passes over (%.1f px)" % clear)
+	check(not under_it, "nobody stands where it comes down")
+	check(looked, "they stop and look up while it goes by")
 	check(sling.visible and pickups.all(func(item: Variant) -> bool: return not is_instance_valid(item) or (item as Pickup).visible), "the sling lies on its roof and the pickups are back")
 	check(Lamp.flicker_hold < 0.0, "the bad lamps flicker again")
 	check(level.hud.visible and not player.is_watching(), "control comes back at once")

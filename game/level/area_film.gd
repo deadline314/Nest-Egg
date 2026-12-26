@@ -13,6 +13,7 @@ extends Node2D
 ##            rim＝邊和稜線留一道冷光、吊著它的天車帶一盞工作燈，盪到暗處也認得出來
 ##   slings   {from, to, until}：捲揚機（props 第幾個）和貨（props 第幾個）之間的鋼索與吊具，到第幾秒斷；斷了吊具落在貨頂上
 ##   actors   [{enemy, at, part}, …] 敵人露一下臉：第幾秒開始，part 照 enemy_entrance.gd 的 cameo
+##            寫 under（props 第幾個）的話不是一個人：那件東西經過誰頭上，誰就演這一段（停下來抬頭看）
 ##   shops    [[格, 秒, 開多高, 熄燈的秒], …] 牆面上的店把鐵門拉起來、開燈，見 film_shops.gd
 ##   people   [{npc, from, at, speed, turn}, …] 這一區本來就在的人：先站在第 from 格，第 at 秒走回他平常站的地方；
 ##            只寫 turn: [秒, 方向] 的人留在原地轉過去看
@@ -50,17 +51,23 @@ const WHEEL_RADIUS := 3.0
 ## 吊具的圖（四倍解析度，art_src/environment/dock_crane/build.py）：環的中心、兩個鉤子勾住吊孔的點、環與左右兩條腿各在哪一塊。
 const SLING := "res://art/environment/scene_props/dock_warehouse/dock_warehouse__container_sling.png"
 const SLING_SCALE := 0.25
+const SLING_WIDTH := 717.0  ## 上面這些座標是照原圖的寬度量的；匯入時縮小過就跟著換算
 const SLING_RING := Vector2(358.0, 25.0)
 const SLING_HOOKS: Array[Vector2] = [Vector2(31.0, 212.0), Vector2(685.0, 212.0)]
 const SLING_RING_RECT := Rect2(327, 0, 62, 54)
 const SLING_LEGS: Array[Rect2] = [Rect2(0, 0, 331, 241), Rect2(386, 0, 331, 241)]
 ## 貨的吊孔離左右邊與頂邊多遠；吊緊時環在頂邊上面多高，斷了以後落到多高、花幾秒。
 const SLING_HOLE := Vector2(3.5, 3.0)
-const RING_HEIGHT := 27.2
+const RING_HEIGHT := 21.0
 const RING_LANDED := 3.0
 const SLING_FALL := 0.3
 const PICKUPS_BACK := 0.6
-const ROPE := Color(0.27, 0.27, 0.29)
+## 吊著的東西離頭上還有多遠，底下的人就停下來。
+const UNDER_LEAD := 48.0
+## 捲筒到環：兩股鋼索，暗邊襯著亮的鋼色，暗的牆前面也看得到。
+const ROPE := Color(0.42, 0.45, 0.5)
+const ROPE_EDGE := Color(0.05, 0.05, 0.07)
+const ROPE_GAP := 1.8
 
 ## 測其他東西的測試不演（tests/smoke_test.gd 關掉）。
 static var enabled := true
@@ -195,6 +202,8 @@ static func problem_in(raw: Variant) -> String:
 		var row: Variant = actors[i]
 		if not row is Dictionary or not row.get("enemy") is String or not row.get("at") is float:
 			return "actors 第 %d 個要有 enemy 與 at" % (i + 1)
+		if row.has("under") and not _index(row["under"], props):
+			return "actors 第 %d 個的 under 要是 props 第幾個" % (i + 1)
 		var wrong := EnemyEntrance.problem_in(row.get("part"))
 		if wrong != "" or row["part"]["kind"] != "cameo" or row["at"] + row["part"]["length"] > length:
 			return "actors 第 %d 個的 part：%s" % [i + 1, wrong if wrong != "" else "kind 要是 cameo，而且要在短片結束前演完"]
@@ -434,12 +443,28 @@ func _cue() -> void:
 	for actor: Dictionary in spec.get("actors", []):
 		if time < float(actor["at"]) or _done.has(actor):
 			continue
+		if actor.has("under"):
+			_startle(actor)
+			continue
 		_done[actor] = true
 		for node in get_tree().get_nodes_in_group(&"enemies"):
 			var enemy := node as Enemy
 			if enemy != null and enemy.data.id == StringName(actor["enemy"]) and not enemy.is_dying() and (enemy.entrance == null or not enemy.entrance.playing):
 				_cast.append(EnemyEntrance.cameo(enemy, actor["part"]))
 				break
+
+
+## 吊著的東西到誰頭上，誰就停下來看；一個人只演一次。
+func _startle(actor: Dictionary) -> void:
+	var node: PropNode = _movers[int(actor["under"])]["node"]
+	var middle := node.to_global(node.data.size * 0.5).x
+	for other in get_tree().get_nodes_in_group(&"enemies"):
+		var enemy := other as Enemy
+		if enemy == null or _done.has(enemy.get_instance_id()) or enemy.data.id != StringName(actor["enemy"]) or enemy.is_dying() or enemy.entrance != null and enemy.entrance.playing:
+			continue
+		if absf(enemy.global_position.x - middle) < node.data.size.x * 0.5 + UNDER_LEAD and enemy.global_position.y > node.to_global(node.data.size).y:
+			_done[enemy.get_instance_id()] = true
+			_cast.append(EnemyEntrance.cameo(enemy, actor["part"]))
 
 
 func _claim_people() -> void:
@@ -600,17 +625,31 @@ func _draw_slings() -> void:
 	var drum := crane.to_global(DRUM)
 	if loose <= 0.0:
 		var bow := Vector2(sin(time * 9.0) * 0.8, 0.0)
-		_slings.draw_polyline([drum, drum.lerp(ring, 0.5) + bow, ring + Vector2(0.0, -SLING_RING.y * SLING_SCALE + 1.0)], ROPE, 1.2)
+		_draw_rope([drum, drum.lerp(ring, 0.5) + bow, ring + Vector2(0.0, -SLING_RING.y * SLING_SCALE + 1.0)])
 	else:
 		var swing := sin(loose * 11.0) * exp(-loose * 1.3) * 0.9
-		_slings.draw_polyline([drum, drum + Vector2(0.0, 5.0).rotated(swing * 0.6), drum + Vector2(0.0, 11.0).rotated(swing)], ROPE, 1.2)
+		_draw_rope([drum, drum + Vector2(0.0, 6.0).rotated(swing * 0.6), drum + Vector2(0.0, 14.0).rotated(swing)])
 	if _sling_art == null or loose > SLING_FALL and _movers.any(func(mover: Dictionary) -> bool: return mover["row"].has("after") and (mover["node"] as PropNode).visible):
 		return
+	var shrunk := _sling_art.get_width() / SLING_WIDTH
 	for i in 2:
 		var hole := load_node.to_global(Vector2(SLING_HOLE.x if i == 0 else load_node.data.size.x - SLING_HOLE.x, SLING_HOLE.y))
 		var drawn := SLING_RING - SLING_HOOKS[i]
 		_slings.draw_set_transform(hole, (ring - hole).angle() - drawn.angle(), Vector2.ONE * hole.distance_to(ring) / drawn.length())  # 攤平時離環近一點，跟著短一點，不會穿過環
-		_slings.draw_texture_rect_region(_sling_art, Rect2(SLING_LEGS[i].position - SLING_HOOKS[i], SLING_LEGS[i].size), SLING_LEGS[i])
+		_slings.draw_texture_rect_region(_sling_art, Rect2(SLING_LEGS[i].position - SLING_HOOKS[i], SLING_LEGS[i].size), _shrink(SLING_LEGS[i], shrunk))
 	_slings.draw_set_transform(ring, load_node.rotation, Vector2(1.0, lerpf(1.0, 0.45, fallen)) * SLING_SCALE)
-	_slings.draw_texture_rect_region(_sling_art, Rect2(SLING_RING_RECT.position - SLING_RING, SLING_RING_RECT.size), SLING_RING_RECT)
+	_slings.draw_texture_rect_region(_sling_art, Rect2(SLING_RING_RECT.position - SLING_RING, SLING_RING_RECT.size), _shrink(SLING_RING_RECT, shrunk))
 	_slings.draw_set_transform(Vector2.ZERO)
+
+
+static func _shrink(rect: Rect2, by: float) -> Rect2:
+	return Rect2(rect.position * by, rect.size * by)
+
+
+func _draw_rope(points: PackedVector2Array) -> void:
+	for side: float in [-0.5, 0.5]:
+		var strand := points.duplicate()
+		for i in strand.size():
+			strand[i].x += side * ROPE_GAP
+		_slings.draw_polyline(strand, ROPE_EDGE, 1.7)
+		_slings.draw_polyline(strand, ROPE, 0.8)

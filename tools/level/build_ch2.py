@@ -641,6 +641,7 @@ def build_market():
     a = kit._v2_area(_build_market_v1())
     a.backdrop = MARKET_BACKDROP
     a.daytime = True
+    a.downpipes = range(8, 113, 8)   # 每兩家店中間一根（NE-638）
     a.prop('rooftop__stairwell_hut', 125, y=23, dx=-1)
     # 三扇門都開在正常大小的樓上（BG-143）：阿梨家那棟窄樓從地面蓋過雨棚，後樓外梯的門在一樓、後窗的門在雨棚那一層；
     # 旁邊矮一截的老公寓頂著雨棚，橋梯的門開在它的一樓。其他攤子後面照舊是隔著霧的店屋。

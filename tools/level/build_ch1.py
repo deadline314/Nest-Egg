@@ -1904,6 +1904,8 @@ def write_theme(area, theme_key):
         res.append('buildings = Array[ExtResource("%s")]([%s])' % (building_script, ', '.join(f'SubResource("{x}")' for x in buildings)))
     if getattr(area, 'clear_fronts', None):
         res.append('clear_fronts = Array[Vector2i]([%s])' % ', '.join('Vector2i(%d, %d)' % span for span in area.clear_fronts))
+    if getattr(area, 'downpipes', None):   # 店面交界的落水管（格）
+        res.append(f'downpipes = PackedInt32Array({", ".join(map(str, area.downpipes))})')
     if getattr(area, 'daytime', False):
         res.append('daytime = true')   # 白天的室外：遠方巨塔用白天的樣子（NE-462）
     if getattr(area, 'facade_ambient', None):
