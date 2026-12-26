@@ -8,6 +8,8 @@ extends Resource
 @export var buildings: Array[FacadeBuilding] = []
 ## 走道的落地柱不能立在前面的欄（x＝從、y＝到，含兩端）：看板、攤子、櫃台被柱子切成兩半就看不懂（BG-114）。
 @export var clear_fronts: Array[Vector2i] = []
+## 店面和店面的交界（欄，要是一個模組的左緣）：在那裡立一根雨水管，兩張牆的接縫藏在管子和它的影子裡。
+@export var downpipes: PackedInt32Array = PackedInt32Array()
 ## 道具資料夾（地圖 JSON 的 props 以 id 在這裡找）。
 @export_dir var prop_dir: String = "res://data/environment/props"
 ## 額外的道具資料夾（例如各場景的專屬物件）；先找 prop_dir，找不到再依序找這裡。
@@ -63,6 +65,9 @@ func validate() -> PackedStringArray:
 		problems.append("環境主題沒有任何區段")
 	for building in buildings:
 		problems.append_array(building.validate() if building != null else PackedStringArray(["環境主題的樓有空項目"]))
+	for tile in downpipes:
+		if tile % BackWallGeometry.PANEL_TILES != 0 or building_at(tile) == null:
+			problems.append("第 %d 欄的雨水管不在一間店面的左緣" % tile)
 	if sky != null:
 		problems.append_array(sky.validate())
 	for layer in backdrop:

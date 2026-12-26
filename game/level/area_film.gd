@@ -13,6 +13,9 @@ extends Node2D
 ##            rim＝邊和稜線留一道冷光、吊著它的天車帶一盞工作燈，盪到暗處也認得出來
 ##   slings   {from, to, until}：捲揚機（props 第幾個）和貨（props 第幾個）之間的鋼索與吊具，到第幾秒斷；斷了吊具落在貨頂上
 ##   actors   [{enemy, at, part}, …] 敵人露一下臉：第幾秒開始，part 照 enemy_entrance.gd 的 cameo
+##   shops    [[格, 秒, 開多高, 熄燈的秒], …] 牆面上的店把鐵門拉起來、開燈，見 film_shops.gd
+##   people   [{npc, from, at, speed, turn}, …] 這一區本來就在的人：先站在第 from 格，第 at 秒走回他平常站的地方；
+##            只寫 turn: [秒, 方向] 的人留在原地轉過去看
 ##   sounds   [[秒, 音效, 音量], …]　shakes [[秒, 像素, 秒數], …]　dust [[秒, x, y, 顆數, 散開幾像素], …]　sparks [[秒, x, y, 顆數], …]
 ##   still    {from, until, at: [x, y, 倍率]}：「減少動態」時不走鏡頭，只在這一點淡入看這幾秒
 
@@ -76,6 +79,8 @@ var _cover: ColorRect
 var _over := false
 var _view := Rect2()
 var _slings := Node2D.new()
+var _shops: FilmShops
+var _people: Array[Dictionary] = []
 var _shade := Node2D.new()
 var _sling_art: Texture2D
 var _put_away: Array[Pickup] = []
@@ -169,6 +174,17 @@ static func problem_in(raw: Variant) -> String:
 			return "props 第 %d 個的 after 要是秒數" % (i + 1)
 		if (row["path"] as Array).is_empty() or row["path"][-1].slice(1) != [0.0, 0.0, 0.0]:
 			return "props 第 %d 個的 path 最後一筆要回到 0, 0, 0" % (i + 1)
+	var shops := _rows_problem((raw.get("shops", []) as Array).map(func(row: Variant) -> Variant: return row.slice(1) if row is Array else row) if raw.get("shops", []) is Array else null, 3, length)
+	if shops != "":
+		return "shops %s" % shops
+	var people: Variant = raw.get("people", [])
+	if not people is Array:
+		return "people 要是清單"
+	for i in (people as Array).size():
+		var row: Variant = people[i]
+		var walks: bool = row is Dictionary and row.get("from") is float and row.get("at") is float and row.get("speed") is float
+		if not row is Dictionary or not row.get("npc") is String or not walks and not (row.get("turn") is Array and _numbers(row["turn"], 2)):
+			return "people 第 %d 個要有 npc，加上 from 與 at 與 speed，或是 turn" % (i + 1)
 	var slings: Variant = raw.get("slings")
 	if slings != null and (not slings is Dictionary or not _index(slings.get("from"), props) or not _index(slings.get("to"), props) or not slings.get("until") is float):
 		return "slings 要有 from、to（props 第幾個）與 until"
@@ -260,6 +276,9 @@ func _ready() -> void:
 			(node as Pickup).visible = false
 	if spec.has("slings"):
 		_sling_art = LitTextures.load_texture(SLING)
+	_claim_people()
+	if spec.has("shops") and _level._back_wall != null:
+		_shops = FilmShops.attach(_level._back_wall, spec["shops"])
 	for track: String in TRACKS:
 		_done[track] = 0
 		while _done[track] < (spec.get(track, []) as Array).size() and float(spec[track][_done[track]][0]) < time:
@@ -325,6 +344,9 @@ func _step(delta: float) -> void:
 	for mover in _movers:
 		_place(mover)
 	_cue()
+	_direct()
+	if _shops != null:
+		_shops.show_at(time)
 	_quiet(delta)
 	var at := _camera_at(time)
 	if _still:
@@ -420,6 +442,34 @@ func _cue() -> void:
 				break
 
 
+func _claim_people() -> void:
+	for row: Dictionary in spec.get("people", []):
+		var found: NpcActor = null
+		for node in get_tree().get_nodes_in_group(NpcActor.GROUP):
+			if (node as NpcActor).data.id == StringName(row["npc"]) and (node as NpcActor).is_present():
+				found = node
+		if found == null:
+			continue  # 劇情走到別的地方時他可能不在：照樣演，少他一個
+		_people.append({"actor": found, "row": row, "home": found.global_position, "facing": found._actor.facing, "went": false})
+		if row.has("from"):
+			found.global_position.x = (float(row["from"]) + 0.5) * TILE
+			found.reset_physics_interpolation()
+
+
+func _direct() -> void:
+	for person in _people:
+		var actor: NpcActor = person["actor"]
+		var row: Dictionary = person["row"]
+		if person["went"] or not is_instance_valid(actor):
+			continue
+		if row.has("from") and time >= float(row["at"]):
+			person["went"] = true
+			actor.stroll_to(person["home"].x, float(row["speed"]))
+		elif row.has("turn") and time >= float(row["turn"][0]):
+			person["went"] = true
+			actor.turn(int(row["turn"][1]))
+
+
 ## 玩家站著看的時候誰都不能打她。
 func _quiet(delta: float) -> void:
 	_level.player.health.grant_invulnerability(delta * 2.0 + SAFE_TAIL, false)
@@ -458,6 +508,14 @@ func _put_back() -> void:
 	for part in _cast:
 		if is_instance_valid(part):
 			part.cut()
+	for person in _people:
+		var actor: NpcActor = person["actor"]
+		if is_instance_valid(actor):
+			actor.halt()
+			actor.global_position = person["home"]
+			actor.turn(person["facing"])
+	if is_instance_valid(_shops):
+		_shops.queue_free()
 	for mover in _movers:
 		var node: PropNode = mover["node"]
 		if is_instance_valid(node):

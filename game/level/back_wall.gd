@@ -92,6 +92,12 @@ func setup(layout: LevelLayout, p_seed := 1, theme: EnvironmentTheme = null) -> 
 		add_child(plate)
 	else:
 		build_chunks(Rect2(Vector2.ZERO, size))
+	if theme != null and not theme.downpipes.is_empty():
+		var pipes := Downpipes.new()
+		pipes.name = "Downpipes"
+		pipes.walls = self
+		pipes.tiles = theme.downpipes
+		add_child(pipes)
 	if not _col_modules.is_empty():
 		var glow := _FacadeGlow.new()
 		glow.name = "FacadeGlow"
@@ -119,6 +125,10 @@ func setup(layout: LevelLayout, p_seed := 1, theme: EnvironmentTheme = null) -> 
 		inside.name = "InteriorBacks"
 		inside.walls = self
 		add_child(inside)
+
+
+func tile_size() -> int:
+	return _tile
 
 
 ## 有主光的區段（BG-69）：立面的窗光往主光色靠（amount 0~1），只留少數幾扇原色當點綴。
