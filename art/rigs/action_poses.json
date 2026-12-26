@@ -11606,76 +11606,7 @@
         }
       ]
     },
-    "janus.nod": {
-      "duration": 1.2,
-      "skip_ik": true,
-      "blend": 8,
-      "keys": [
-        {
-          "t": 0,
-          "bones": {
-            "hip": -0.04,
-            "chest": 0.06,
-            "neck": 0.02,
-            "head": 0.02,
-            "leg_front_upper": -1.205,
-            "leg_front_lower": 1.234,
-            "foot_front": 0.01,
-            "leg_back_upper": -1.194,
-            "leg_back_lower": 1.398,
-            "foot_back": -0.164,
-            "arm_front_upper": -0.5,
-            "arm_front_lower": -0.75,
-            "arm_back_upper": -0.35,
-            "arm_back_lower": -0.7
-          },
-          "hip_y": 9.6,
-          "hip_x": -9.0
-        },
-        {
-          "t": 0.3,
-          "bones": {
-            "hip": -0.04,
-            "chest": 0.16,
-            "neck": 0.02,
-            "head": 0.34,
-            "leg_front_upper": -1.205,
-            "leg_front_lower": 1.234,
-            "foot_front": 0.01,
-            "leg_back_upper": -1.194,
-            "leg_back_lower": 1.398,
-            "foot_back": -0.164,
-            "arm_front_upper": -1.2,
-            "arm_front_lower": -0.2,
-            "arm_back_upper": -0.35,
-            "arm_back_lower": -0.7
-          },
-          "hip_y": 9.6,
-          "hip_x": -9.0
-        },
-        {
-          "t": 1,
-          "bones": {
-            "hip": -0.04,
-            "chest": 0.06,
-            "neck": 0.02,
-            "head": 0.05,
-            "leg_front_upper": -1.205,
-            "leg_front_lower": 1.234,
-            "foot_front": 0.01,
-            "leg_back_upper": -1.194,
-            "leg_back_lower": 1.398,
-            "foot_back": -0.164,
-            "arm_front_upper": -1.25,
-            "arm_front_lower": -0.15,
-            "arm_back_upper": -0.35,
-            "arm_back_lower": -0.7
-          },
-          "hip_y": 9.6,
-          "hip_x": -9.0
-        }
-      ]
-    },
+    "janus.nod": {"duration": 1.2, "skip_ik": true, "blend": 8, "keys": [{"t": 0, "bones": {"hip": -0.04, "chest": 0.06, "neck": 0.02, "head": 0.02, "leg_front_upper": -1.205, "leg_front_lower": 1.234, "foot_front": 0.01, "leg_back_upper": -1.194, "leg_back_lower": 1.398, "foot_back": -0.164, "arm_front_upper": -0.5, "arm_front_lower": -0.75, "arm_back_upper": -0.35, "arm_back_lower": -0.7}, "hip_y": 9.6, "hip_x": -9.0}, {"t": 0.22, "bones": {"hip": -0.04, "chest": 0.13, "neck": 0.02, "head": 0.2, "leg_front_upper": -1.205, "leg_front_lower": 1.234, "foot_front": 0.01, "leg_back_upper": -1.194, "leg_back_lower": 1.398, "foot_back": -0.164, "arm_front_upper": -0.5, "arm_front_lower": -0.75, "arm_back_upper": -0.35, "arm_back_lower": -0.7}, "hip_y": 9.6, "hip_x": -9.0}, {"t": 0.36, "bones": {"hip": -0.04, "chest": 0.14, "neck": 0.02, "head": 0.22, "leg_front_upper": -1.205, "leg_front_lower": 1.234, "foot_front": 0.01, "leg_back_upper": -1.194, "leg_back_lower": 1.398, "foot_back": -0.164, "arm_front_upper": -0.5, "arm_front_lower": -0.75, "arm_back_upper": -0.35, "arm_back_lower": -0.7}, "hip_y": 9.6, "hip_x": -9.0}, {"t": 0.62, "bones": {"hip": -0.04, "chest": -0.05, "neck": 0.02, "head": -0.1, "leg_front_upper": -1.205, "leg_front_lower": 1.234, "foot_front": 0.01, "leg_back_upper": -1.194, "leg_back_lower": 1.398, "foot_back": -0.164, "arm_front_upper": 0.5, "arm_front_lower": -1.62, "arm_back_upper": -0.35, "arm_back_lower": -0.7}, "hip_y": 9.6, "hip_x": -9.0}, {"t": 1, "bones": {"hip": -0.04, "chest": -0.02, "neck": 0.02, "head": -0.02, "leg_front_upper": -1.205, "leg_front_lower": 1.234, "foot_front": 0.01, "leg_back_upper": -1.194, "leg_back_lower": 1.398, "foot_back": -0.164, "arm_front_upper": 0.47, "arm_front_lower": -1.6, "arm_back_upper": -0.35, "arm_back_lower": -0.7}, "hip_y": 9.6, "hip_x": -9.0}]},
     "janus.bow": {
       "duration": 0.6,
       "skip_ik": true,

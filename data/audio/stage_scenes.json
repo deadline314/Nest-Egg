@@ -2773,6 +2773,18 @@
    },
    "tip": "廚房底聲、椅子、筷子、飯碗"
   },
+  "opening_glass": {
+   "name": "開場影片：手抓到牆邊",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "janus_glass_slap"
+    ],
+    "gap": 0.8
+   },
+   "tip": "只有開場影片用到"
+  },
   "janus_restart": {
    "name": "守門人停機再通電",
    "group": "機關",
@@ -2781,13 +2793,11 @@
     "names": [
      "gate_stall",
      "janus_sheet",
-     "gate_restart",
-     "janus_glass_slap",
-     "janus_glass_slap"
+     "gate_restart"
     ],
     "gap": 0.8
    },
-   "tip": "卡住、拿單子、通電，後面是拍玻璃"
+   "tip": "卡住、拿單子、通電"
   },
   "atropos_lamps_out": {
    "name": "裁關燈",
@@ -4036,7 +4046,7 @@
    "janus_restart"
   ],
   "P-ENV-175": [
-   "janus_restart"
+   "opening_glass"
   ],
   "P-ENV-176": [
    "thorn_dark"

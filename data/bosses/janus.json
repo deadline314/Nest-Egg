@@ -223,8 +223,12 @@
       "open": "move:call_again",
       "closed": "armor"
     },
-    "glass": {
-      "open": "always",
+    "post_front": {
+      "open": "tag:never",
+      "closed": "armor"
+    },
+    "post_back": {
+      "open": "tag:never",
       "closed": "armor"
     }
   },

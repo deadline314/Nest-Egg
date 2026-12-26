@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://chuisxnvjy2c7"
-path="res://.godot/imported/window_cracked.png-a171c84df2f3c823e7cf82ee7c006536.ctex"
+uid="uid://cpjwit13hdes1"
+path="res://.godot/imported/pulley_hanger.png-6d2ba7add717f4f7ec24d5c146fa6988.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/weapons/janus_gantry/window_cracked.png"
-dest_files=["res://.godot/imported/window_cracked.png-a171c84df2f3c823e7cf82ee7c006536.ctex"]
+source_file="res://art/weapons/janus_gantry/pulley_hanger.png"
+dest_files=["res://.godot/imported/pulley_hanger.png-6d2ba7add717f4f7ec24d5c146fa6988.ctex"]
 
 [params]
 

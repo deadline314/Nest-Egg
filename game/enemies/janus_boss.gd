@@ -6,7 +6,7 @@ extends PatternBoss
 ## 第二段「忘了」：在同一步打斷他兩次，他就卡在那一步一直重複，趁這時候爬上門架扯掉通訊器。
 ## 第三段「下班」：夾臂往中間收，頂住讓他自己解開安全帶（JanusClosing）。
 ## 流程的每一步都是 data/bosses/janus.json 的一招（custom_kinds），順序由 choose_move 決定。
-## 螺栓、通訊器、剩幾條安全帶存在故事旗標；掃描頭、橫桿、玻璃存在世界狀態。
+## 螺栓、通訊器、剩幾條安全帶存在故事旗標；掃描頭、橫桿存在世界狀態。
 
 const CONFIG_KEY := JanusConfig.CONFIG_KEY
 const DEFAULTS := JanusConfig.DEFAULTS
@@ -14,7 +14,8 @@ const BOLTS: Array[StringName] = [&"bolt_low", &"bolt_high"]
 const SCANNER := &"scanner"
 const BAR := &"bar"
 const COMM := &"comm"
-const GLASS := &"glass"
+## 前後兩根柱子：從外面打進來的子彈先打到柱子，打不到坐在裡面的他。
+const POSTS: Array[StringName] = [&"post_front", &"post_back"]
 const BOLTS_EVENT := &"bolts"
 const COMM_EVENT := &"comm"
 ## 三段的編號（資料 phases 的順序）。
@@ -41,22 +42,24 @@ const STEP_DOWN_TIME := 0.4
 const STEP_REST := 0.15
 const WALK_SPEED := 62.0
 const STOOL_AT := -66.0
-## 扯掉通訊器時被甩下來：往上彈多快、落在他面前多遠的地方（橫桿旁邊，不擋住玻璃）。
+## 扯掉通訊器時被甩下來：往上彈多快、落在他面前多遠的地方（橫桿旁邊，不擋住他）。
 const SHAKE_LIFT := 150.0
 const SHAKE_OFF_AT := 96.0
-## 玻璃裂開之後，他縮起來，機器自己趕。
+## 柱子一直被打，他害怕，機器自己趕。
 const HURRY := 1.35
 ## 第一輪放慢，讓人看完整套；被打斷過一次的那一步，下一次走到時手停在半空這麼久。
 const FIRST_ROUND := 0.62
 const HESITATE := 1.0
 const GLIDE_SPEED := 70.0
 const BLINK := 0.36
-const GLASS_HITS := 6
+const POST_HITS := 6
 ## 午休：走到櫃檯旁停下，螺栓與通訊器都搆得到。
 const LUNCH_AT := -44.0
 const LUNCH_TIME := 10.0
 ## 桌上有自己的便當盒（NE-614）就坐久一點。
 const LUNCH_WITH_BOX := 16.0
+## 手掌離手腕多遠（手骨自己的座標）：握拉桿看這一點。
+const LEVER_PALM := Vector2(0.0, 3.0)
 const LUNCH_FLAG := &"ch3_janus_lunch_break"
 const LUNCH_SCENE := &"ch3_608_noon"
 const BACK_SCENE := &"ch3_608_back"
@@ -83,7 +86,7 @@ var _polite := false
 var _restart := false
 var _open_left := 0.0
 var _hurry_left := 0.0
-var _glass_hits := 0
+var _post_hits := 0
 var _scan_extent := 0.0
 var _scan_back := false
 var _shove_from := 0.0
@@ -109,6 +112,9 @@ func completed_channel() -> StringName:
 func _setup_states() -> void:
 	config = JanusConfig.load_for(data.id)
 	super._setup_states()
+	for box: Hurtbox in hurtbox.parts:
+		if POSTS.has(box.part_id):
+			box.hit_blocked.connect(_on_post_hit)
 	_armor_hinted = true  # 戰鬥中不出字：打不穿的地方彈開的火花自己會說
 	_hinted_back = true
 	health.floor_health = health.max_health  # 打身體不會少，三段各由自己的事結束
@@ -121,7 +127,7 @@ func _setup_states() -> void:
 	add_child(gantry)
 	_seat_him()
 	var voice := Node2D.new()  # 機器自己報下班時字從這裡出來
-	voice.position = JanusGantry.WINDOW_AT
+	voice.position = JanusGantry.CABIN_AT
 	voice.set_meta(MapBubbles.VOICE_OF, "gantry")
 	voice.set_meta(MapBubbles.VOICE_NAMED, true)
 	voice.add_to_group(MapBubbles.VOICES)
@@ -225,14 +231,13 @@ func state_key() -> String:
 
 
 func capture_state() -> Variant:
-	return {"scanner": gantry.scanner_gone, "bar": gantry.bar_gone, "glass": gantry.glass_cracked, "lunched": lunched}
+	return {"scanner": gantry.scanner_gone, "bar": gantry.bar_gone, "lunched": lunched}
 
 
 func restore_state(state: Variant) -> void:
 	if not state is Dictionary:
 		push_error("[JanusBoss] 存下來的部位不是字典（%s），當作都還在" % type_string(typeof(state)))
 		return
-	gantry.glass_cracked = bool(state.get("glass", false))
 	if bool(state.get("lunched", false)):
 		lunched = true
 		hall.finish_clock()
@@ -242,6 +247,7 @@ func restore_state(state: Variant) -> void:
 	if bool(state.get("bar", false)):
 		_lose_part(BAR)
 		gantry.bar_gone = true
+		gantry.settle_weight()
 
 
 ## 身體的體力不用：進度都在旗標裡。
@@ -548,6 +554,8 @@ func _seat_him() -> void:
 	var seat := gantry.seat_transform()
 	rig.position = seat.origin
 	rig.rotation = seat.get_rotation()
+	var wrist := rig.bone(&"hand_front")
+	gantry.hand = gantry.to_local(wrist.to_global(LEVER_PALM)) if wrist != null else Vector2.INF
 
 
 ## 第一段推完人就沿著軌道退回原位。
@@ -586,27 +594,15 @@ func _update_hurt_parts() -> void:
 			offset = JanusGantry.BAR_PIVOT + Vector2.from_angle(gantry.bar_angle()) * JanusGantry.BAR_LENGTH * 0.45
 		elif gantry != null and box.part_id == SCANNER:
 			offset = gantry.arm_point(0.8)
-		elif gantry != null and box.part_id == GLASS:
-			offset = gantry.window_point()
 		hurtbox.move_part(box, Vector2(offset.x * facing, offset.y))
 
 
-func _on_part_hit(info: DamageInfo) -> void:
-	if info.part == GLASS:
-		_hit_glass()
-		return
-	super._on_part_hit(info)
-
-
-## 玻璃：打它沒有好處，裂了只會讓他害怕、機器趕起來。
-func _hit_glass() -> void:
-	_glass_hits += 1
-	Fx.sparks(gantry.global_position + gantry.mirror(gantry.window_point() + Vector2(6.0, 0.0)), Palette.WHITE, 3, 90.0, 0.2)
-	if _glass_hits % GLASS_HITS != 0:
-		return
-	gantry.glass_cracked = true
-	_hurry_left = 8.0
-	Sfx.play(&"glass_break", -4.0)
+## 打柱子沒有好處：打多了他害怕，機器趕起來。
+func _on_post_hit(_info: DamageInfo) -> void:
+	_post_hits += 1
+	if _post_hits % POST_HITS == 0:
+		_hurry_left = 8.0
+		gantry.shake = maxf(gantry.shake, 1.2)
 
 
 func _on_part_broken(id: StringName) -> void:
@@ -777,7 +773,7 @@ func beat_point(what: StringName) -> Vector2:
 		&"hatch":
 			return gantry.global_position + gantry.mirror(JanusGantry.HATCH_AT + Vector2(0.0, 14.0))
 		&"seat":
-			return gantry.global_position + gantry.mirror(JanusGantry.WINDOW_AT + Vector2(0.0, -4.0))  # 頭頂留出說話的位置
+			return gantry.global_position + gantry.mirror(JanusGantry.CABIN_AT + Vector2(0.0, -4.0))  # 頭頂留出說話的位置
 		&"comm":
 			return gantry.comm_point() + Vector2(0.0, 14.0)
 		&"queue":  # 他說後面還有人在等的那條空的排隊線

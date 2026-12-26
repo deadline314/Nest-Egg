@@ -2,8 +2,8 @@ class_name JanusGantry
 extends Node2D
 ## 守門人的門禁門架（NE-608）：罩住他的那台機器。這裡管它長什麼樣子、橫桿與盾架抬到哪裡、擋不擋人；
 ## 什麼時候抬、部位壞了會怎樣由 JanusBoss 決定。原點是他腳下的地面，面向右為準，翻面由 facing 決定。
-## 後面那層（柱子、座位、底盤）畫在他身後，前面那層（防護窗、盾架、橫桿、掃描臂）畫在他身前。
-## 防護窗的圖由 art_src/weapons/janus_gantry/build_window.py 產生（NE-640）。
+## 後面那層（柱子、座位、底盤）畫在他身後，前面那層（鏈條與配重、拉桿、盾架、橫桿、掃描臂）畫在他身前。
+## 鏈條、滑輪吊架、拉桿的圖由 art_src/weapons/janus_gantry/build_chain.py 產生（NE-692）。
 
 const ART := "res://art/weapons/janus_gantry/%s.png"
 ## 圖的密度：每個世界像素八個圖像素。
@@ -36,11 +36,28 @@ const PITCH_PIVOT := Vector2(0.0, -17.0)
 const WHEELS: Array[float] = [-25.2, -12.1, 11.75, 24.9]
 const WHEEL_Y := -5.2
 const WHEEL_RADIUS := 4.8
-## 防護窗扣在兩根直軌上，整片可以往上推這麼高。
-const WINDOW_AT := Vector2(0.5, -60.0)
-const WINDOW_TRAVEL := 15.0
-const WINDOW_SPEED := 1.4
-const RAILS: Array[float] = [-20.5, 21.5]
+## 他坐的地方正中間：鏡頭看這裡，機器說話的字也從這裡出來。
+const CABIN_AT := Vector2(0.5, -60.0)
+## 拉橫桿的鏈條：從橫桿轉軸往上，繞過頂梁下的滑輪，另一頭吊著配重。橫桿抬起來配重就下來。
+const PULLEY_AT := Vector2(20.0, -94.0)
+const PULLEY_RADIUS := 4.75
+const CHAIN_WIDTH := 2.75
+## 兩節鏈條一循環（build_chain.py 的 LINK × 2）。
+const CHAIN_LOOP := 52.0
+const WEIGHT_X := 14.6
+const WEIGHT_HIGH := -84.0
+const WEIGHT_TRAVEL := 40.0
+## 橫桿斷了，配重掉到底盤上。
+const WEIGHT_REST := -36.0
+const WEIGHT_PULL := 700.0
+## 斷掉的鏈條垂下來多長：橫桿那頭、配重那頭。
+const SLACK: Array[float] = [31.0, 17.0]
+## 他手邊的拉桿：往自己這邊拉，橫桿就抬起來。手握著的時候拉桿跟著手；手離開了照橫桿的高度自己停在哪裡。
+const LEVER_AT := Vector2(-3.0, -17.5)
+const LEVER_TILT: Array[float] = [-0.11, -0.4]
+## 握把離底座多遠到多遠、拉桿最多往前與往後扳到哪裡：手在這裡面才算握著。
+const LEVER_GRIP: Array[float] = [22.0, 30.0]
+const LEVER_SWING: Array[float] = [0.02, -0.6]
 ## 底盤前後那兩塊橘色是燈：前、後各一。
 const LAMPS: Array[Vector2] = [Vector2(35.2, -11.2), Vector2(-35.2, -11.2)]
 const LAMP_REACH: Array[float] = [120.0, 70.0]
@@ -83,15 +100,17 @@ var hatch_gone := false
 var sheet := false
 ## 他在單子上幫人寫了名字。
 var sheet_signed := false
-var glass_cracked := false
 var powered := true
 var shake := 0.0
 ## 上半截往前傾多少（弧度）、輪子轉了多少、前後兩盞燈各亮多少；由 JanusWorks 每格算。
 var pitch := 0.0
 var wheel_turn := 0.0
 var lamps: Array[float] = [1.0, 1.0]
-## 防護窗往上推了多少（0 擋在他前面，1 推到頂）。
-var window := 0.0
+## 配重的上緣現在多高。
+var weight_y := WEIGHT_HIGH
+## 他的手掌在哪裡（這個節點自己的座標）；看不到手就是 INF。
+var hand := Vector2.INF
+var lever := LEVER_TILT[0]
 ## 掃描臂的馬達正在出力多少：抖動與轉軸上的燈跟著它。
 var motor := 0.0
 
@@ -104,6 +123,7 @@ var _swing := 0.0
 var _gear := 0.0
 var _runs: Array[float] = [0.0, 0.0]
 var _last_lift := 0.0
+var _weight_speed := 0.0
 var _glow: Node2D
 var _lights: Node2D
 var _shafts: Array[LightShaft] = []
@@ -219,10 +239,9 @@ func stay_behind(home_x := NAN) -> void:
 	stand.create_tween().tween_property(stand, "position:x", home_x, ROLL_HOME_TIME).set_delay(ROLL_HOME_WAIT).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 
-## 橫桿抬起來，防護窗也推上去：他要從這裡出來。
 func _set_lift(value: float) -> void:
 	lift = value
-	window = maxf(window, value)
+	_move_weight(0.0)
 	_place_lights()
 	queue_redraw()
 	_back.queue_redraw()
@@ -246,7 +265,8 @@ func tick(delta: float) -> void:
 	var arm_was := arm_height
 	arm_height = move_toward(arm_height, ARM_HOME if scanner_gone else scan_height, ARM_SPEED * delta)
 	motor = move_toward(motor, 1.0 if arm_height != arm_was and powered else 0.0, delta * (12.0 if arm_height != arm_was else 1.6))
-	window = move_toward(window, 1.0 if lunchbox else 0.0, WINDOW_SPEED * delta)
+	_move_weight(delta)
+	_move_lever(delta)
 	_place_lights()
 	if powered:
 		_gear += GEAR_SPEED * (1.0 + 2.0 * motor + absf(speed)) * delta
@@ -255,6 +275,26 @@ func tick(delta: float) -> void:
 	arm = lerpf(arm, 1.2 if scanner_gone else 0.0, minf(1.0, delta * 8.0))
 	queue_redraw()
 	_back.queue_redraw()
+
+
+## 手是不是握在拉桿上。
+func holds_lever() -> bool:
+	var reach := _hand_from_lever()
+	return reach.is_finite() and reach.length() == clampf(reach.length(), LEVER_GRIP[0], LEVER_GRIP[1]) and _tilt_to(reach) == clampf(_tilt_to(reach), LEVER_SWING[1], LEVER_SWING[0])
+
+
+func _hand_from_lever() -> Vector2:
+	return _frame().affine_inverse() * mirror(hand) - LEVER_AT if hand.is_finite() else Vector2.INF
+
+
+func _tilt_to(reach: Vector2) -> float:
+	return Vector2.UP.angle_to(reach)
+
+
+func _move_lever(delta: float) -> void:
+	var held := holds_lever()
+	var goal := _tilt_to(_hand_from_lever()) if held else lerpf(LEVER_TILT[0], LEVER_TILT[1], lift)
+	lever = lerpf(lever, goal, 1.0 - exp(-(40.0 if held else 12.0) * delta))
 
 
 func mirror(at: Vector2) -> Vector2:
@@ -274,9 +314,24 @@ func comm_point() -> Vector2:
 	return global_position + mirror(COMM_AT)
 
 
-## 防護窗的中心。
-func window_point() -> Vector2:
-	return WINDOW_AT + Vector2(0.0, -WINDOW_TRAVEL * window)
+## 配重跟著橫桿走；橫桿斷了就掉到底盤上。
+func _move_weight(delta: float) -> void:
+	if not bar_gone:
+		weight_y = WEIGHT_HIGH + WEIGHT_TRAVEL * lift
+		return
+	if weight_y >= WEIGHT_REST:
+		return
+	_weight_speed += WEIGHT_PULL * delta
+	weight_y = minf(WEIGHT_REST, weight_y + _weight_speed * delta)
+	if weight_y >= WEIGHT_REST:
+		shake = maxf(shake, 1.6)
+		Sfx.play(&"load_land", -5.0)
+		Fx.shards(global_position + mirror(Vector2(WEIGHT_X, -18.0)), STEEL, 4, 60.0, 0.5, 1.2)
+
+
+## 讀檔回來橫桿已經斷了：配重早就在底盤上。
+func settle_weight() -> void:
+	weight_y = WEIGHT_REST
 
 
 func bar_angle() -> float:
@@ -354,11 +409,8 @@ func _draw() -> void:
 		_draw_torn_wires()
 	else:
 		_piece(self, "comm", COMM_AT, Vector2(20.0, 18.0), Vector2(0.5, 1.0), 0.0, dim)
-	for x in RAILS:
-		_piece(self, "window_rail", Vector2(x, -60.0), Vector2(3.0, 80.0), Vector2(0.5, 0.5), 0.0, dim)
-	# 車子一震，窗子在軌道裡跟著喀喀響。
-	var rattle := sin(_time * 47.0) * minf(shake, 1.0) * 0.5
-	_piece(self, "window_cracked" if glass_cracked else "window", window_point() + Vector2(0.0, rattle), Vector2(43.0, 48.0), Vector2(0.5, 0.5), 0.0, dim)
+	_draw_chain(dim)
+	_piece(self, "lever", LEVER_AT, Vector2(3.0, 29.0), Vector2(0.5, 0.95), lever, dim)
 	if sheet:
 		_draw_sheet(dim)
 	if lunchbox:
@@ -371,8 +423,6 @@ func _draw() -> void:
 		_piece(self, "bolt", bolt_at(i), Vector2(8.0, 8.0), Vector2(0.5, 0.5), 0.0, dim)
 	if not hatch_gone:
 		_piece(self, "hatch", HATCH_AT, Vector2(18.0, 24.0), Vector2(0.5, 0.0), hatch * 2.3, dim)
-	if not bar_gone:
-		_piece(self, "weight", Vector2(-24.0, -88.0 + 46.0 * lift), Vector2(14.0, 18.0), Vector2(0.5, 0.0), 0.0, dim)
 	if not shield_down:
 		var sag := SAG * (2 - bolts)
 		_piece(self, "shield", SHIELD_AT + Vector2(0.0, -LIFT * lift), Vector2(14.0, 52.0), Vector2(0.5, 1.0), sag, dim)
@@ -382,6 +432,46 @@ func _draw() -> void:
 		_draw_bar_stump(dim)
 	var buzz := Vector2(sin(_time * 90.0), cos(_time * 73.0)) * 0.35 * motor
 	_piece(self, "scanner_broken" if scanner_gone else "scanner", arm_point(0.0) + buzz, Vector2(40.0, 12.0), Vector2(0.128, 0.5), arm, dim)
+
+
+## 鏈條、滑輪、配重。橫桿還在：兩邊都拉直，跟著橫桿捲。橫桿斷了：配重掉在底盤上，兩截鏈條垂著晃。
+func _draw_chain(tint: Color) -> void:
+	var rattle := sin(_time * 47.0) * minf(shake, 1.0) * 0.4
+	var turn := (weight_y - WEIGHT_HIGH) / PULLEY_RADIUS
+	var near := PULLEY_AT + Vector2(-PULLEY_RADIUS, 0.0)
+	var far := PULLEY_AT + Vector2(PULLEY_RADIUS, 0.0)
+	if bar_gone:
+		_draw_slack(far, SLACK[0], 0.0, tint)
+		_draw_slack(near, SLACK[1], 1.3, tint)
+	else:
+		_draw_links(far, BAR_PIVOT + Vector2(-3.2, -2.0) + Vector2(rattle, 0.0), (WEIGHT_HIGH - weight_y) / DENSITY, tint)
+		_draw_links(near, Vector2(WEIGHT_X + rattle, weight_y + 2.0), (weight_y - WEIGHT_HIGH) / DENSITY, tint)
+	_piece(self, "weight", Vector2(WEIGHT_X + (0.0 if bar_gone else rattle), weight_y), Vector2(14.0, 18.0), Vector2(0.5, 0.0), 0.05 if bar_gone else 0.0, tint)
+	_piece(self, "wheel", PULLEY_AT, Vector2(9.5, 9.5), Vector2(0.5, 0.5), -turn, tint)
+	_piece(self, "pulley_hanger", PULLEY_AT, Vector2(5.0, 9.5), Vector2(0.5, 0.816), 0.0, tint)
+
+
+## 一段拉直的鏈條；scroll：整條往下捲了多少圖像素。
+func _draw_links(from: Vector2, to: Vector2, scroll: float, tint: Color) -> void:
+	var texture := _texture("chain")
+	var along := to - from
+	draw_set_transform_matrix(_mirrored() * _frame() * Transform2D(along.angle() - PI * 0.5, from))
+	var size := Vector2(CHAIN_WIDTH, along.length())
+	if texture == null:
+		draw_rect(Rect2(-size.x * 0.25, 0.0, size.x * 0.5, size.y), STEEL * tint)
+	else:
+		draw_texture_rect_region(texture, Rect2(Vector2(-size.x * 0.5, 0.0), size), Rect2(0.0, fposmod(-scroll, CHAIN_LOOP), texture.get_width(), size.y / DENSITY), tint)
+	draw_set_transform_matrix(Transform2D.IDENTITY)
+
+
+## 斷掉垂著的一截：越下面晃得越開，機器一震就晃大一點。
+func _draw_slack(from: Vector2, length: float, phase: float, tint: Color) -> void:
+	var sway := 0.05 + 0.12 * minf(shake, 1.5) + absf(_swing)
+	var at := from
+	for i in 4:
+		var next := at + Vector2.DOWN.rotated(sin(_time * 2.6 + phase - i * 0.5) * sway * (0.5 + 0.5 * i)) * length * 0.25
+		_draw_links(at, next, -length * 0.25 * i / DENSITY, tint)
+		at = next
 
 
 ## 橫桿斷在轉軸前面一點：剩下的一截垂著，機器一震就跟著晃。

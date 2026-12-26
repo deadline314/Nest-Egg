@@ -13,6 +13,7 @@ static func run(suite: EnemySuiteBase) -> void:
 	await _stuck_call(suite)
 	await _lunch(suite)
 	await _closing(suite)
+	await _chain(suite)
 	await _beats(suite)
 	await _old_saves(suite)
 
@@ -85,6 +86,8 @@ static func _queue(suite: EnemySuiteBase) -> void:
 		var bolt: StringName = JanusBoss.BOLTS[i]
 		suite.check(await _until(suite, func() -> bool: return boss.is_part_open(bolt), 900), "waiting behind the line opens the hatch over %s" % bolt)
 		suite.check(not boss.gantry.is_blocking(), "the raised bar lets her pass underneath")
+		var pulled := await _until(suite, func() -> bool: return boss.gantry.lift >= 1.0 and boss.gantry.lever < -0.3, 60)
+		suite.check(pulled and boss.gantry.holds_lever(), "he is the one pulling the lever (tilt %.2f, hand %s)" % [boss.gantry.lever, boss.gantry._hand_from_lever()])
 		_hit(boss, bolt, 99)
 		await suite.physics_frames(2)
 		suite.check(boss.bolts_left == 1 - i and int(GameState.get_flag(&"ch3_janus_shield_misses", 0)) == 2 + i, "the bolt is gone and kept (%d left)" % boss.bolts_left)
@@ -265,6 +268,46 @@ static func _beats(suite: EnemySuiteBase) -> void:
 	suite.check(boss.beat() == null and not Story.bubbles_showing() and not boss.closing.gripping and not suite.level.player.is_watching(), "skipping lets go of him, stops the talk and gives control back")
 	Story.auto_skip = true
 	EnemyEntrance.enabled = false
+	await close(suite)
+
+
+## 中間沒有玻璃了（NE-692）：從兩邊打進來的先打到柱子，打不到他；配重跟橫桿一上一下，橫桿斷了就掉到底盤上。
+static func _chain(suite: EnemySuiteBase) -> void:
+	var entrances := EnemyEntrance.enabled
+	EnemyEntrance.enabled = false
+	var boss := await open(suite)
+	_stand(suite, boss, -170.0)
+	await _until(suite, func() -> bool: return boss.is_awake() and boss.fsm.is_in(&"idle"), 300)
+	var gantry := boss.gantry
+	for side: float in [-1.0, 1.0]:
+		for height: float in [36.0, 60.0, 90.0]:
+			var from := boss.global_position + Vector2(side * 60.0, -height)
+			var first: Hurtbox = null
+			for step in 60:  # 子彈一路往裡面飛，先碰到誰
+				var at := from - Vector2(side * step, 0.0)
+				for box: Hurtbox in boss.hurtbox.parts + [boss.hurtbox]:
+					if first == null and box.enabled and box.contains_point(at, 0.0):
+						first = box
+			suite.check(first != null and (first.part_id in JanusBoss.POSTS or first.part_id in [JanusBoss.SCANNER, JanusBoss.BAR]), "shots at him from side %.0f, %.0f up, land on the steel you can see (%s)" % [side, height, first.part_id if first != null else &"nothing"])
+	var before := boss.health.current
+	for i in JanusBoss.POST_HITS:
+		var info := suite.hit(1, false, boss.global_position + Vector2(-60.0, -60.0))
+		for box: Hurtbox in boss.hurtbox.parts:
+			if box.part_id == &"post_front":
+				box.receive(info)
+		await suite.physics_frames(2)
+	suite.check(boss.health.current == before and boss._hurry_left > 0.0, "the post takes them; after a few he gets frightened and the machine hurries")
+	gantry.lift = 0.0
+	gantry._move_weight(0.0)
+	var high := gantry.weight_y
+	gantry.lift = 1.0
+	gantry._move_weight(0.0)
+	suite.check(gantry.weight_y > high + 30.0, "the weight comes down as the bar goes up (%.0f > %.0f)" % [gantry.weight_y, high])
+	boss._lose_part(JanusBoss.BAR)
+	boss._on_part_broken(JanusBoss.BAR)
+	await suite.physics_frames(60)
+	suite.check(is_equal_approx(gantry.weight_y, JanusGantry.WEIGHT_REST), "with the bar gone the weight lies on the chassis (%.0f)" % gantry.weight_y)
+	EnemyEntrance.enabled = entrances
 	await close(suite)
 
 

@@ -102,7 +102,7 @@ SFX = [
     ("gate_stall", "ENV", "守門人：機器卡住", "維修蓋掉了，機器停一下", "MEC", ["ELC"], {"kw": ["motor", "metal"], "dur": [0.05, 6.0]}),
     ("gate_restart", "ENV", "守門人：重新通電", "停下的機器再動起來", "ELC", ["MEC"], {"kw": ["motor", "machine"], "dur": [0.05, 6.0]}),
     ("janus_sheet", "ENV", "守門人：拿起單子", "低頭看號碼單", "ITM", [], {"kw": ["paper", "page"], "dur": [0.05, 6.0]}),
-    ("janus_glass_slap", "ENV", "守門人：拍玻璃", "從裡面拍玻璃，拍不開", "IMP", [], {"kw": ["hit", "glass"], "dur": [0.05, 6.0]}),
+    ("janus_glass_slap", "ENV", "開場影片：手抓到牆邊", "只有開場影片用到", "IMP", [], {"kw": ["hit", "glass"], "dur": [0.05, 6.0]}),
     ("thorn_stub_pick", "ENV", "棘：撿起斷掉的桿子", "跪下來從濕地上撿起鐵管", "ITM", ["IMP"], {"kw": ["metal", "scrape"], "dur": [0.05, 6.0]}),
     ("roof_lamp_out", "ENV", "棘：屋頂的燈熄掉一盞", "換階段時，大燈從遠到近熄掉", "ELC", ["IMP"], {"kw": ["electric", "buzz"], "dur": [0.05, 6.0]}),
     ("roof_blackout", "ENV", "棘：屋頂全暗", "變電箱燒掉，整個屋頂停電", "ELC", ["EXP"], {"kw": ["electric", "slam"], "dur": [0.05, 6.0]}),

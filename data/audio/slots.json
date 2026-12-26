@@ -19398,8 +19398,8 @@
    "domain": "ENV",
    "kind": "sfx",
    "target": "janus_glass_slap",
-   "name": "守門人：拍玻璃",
-   "where": "從裡面拍玻璃，拍不開",
+   "name": "開場影片：手抓到牆邊",
+   "where": "只有開場影片用到",
    "category": "IMP",
    "also": [],
    "dur": [

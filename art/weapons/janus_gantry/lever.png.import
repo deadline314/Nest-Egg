@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dpu4h61ukeayl"
-path="res://.godot/imported/window.png-b0f6f32ab32e039a1fa396b17acc1c02.ctex"
+uid="uid://fxkeqd44n3u8"
+path="res://.godot/imported/lever.png-871cddffcfdb98660acbced4e9e34ae3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/weapons/janus_gantry/window.png"
-dest_files=["res://.godot/imported/window.png-b0f6f32ab32e039a1fa396b17acc1c02.ctex"]
+source_file="res://art/weapons/janus_gantry/lever.png"
+dest_files=["res://.godot/imported/lever.png-871cddffcfdb98660acbced4e9e34ae3.ctex"]
 
 [params]
 
