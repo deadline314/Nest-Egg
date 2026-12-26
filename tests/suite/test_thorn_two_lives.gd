@@ -54,18 +54,26 @@ func _test_first_fall() -> void:
 	check(worn < 1.0 and is_equal_approx(_cells.back()[0], snappedf(2.0 + worn, 0.02)) and is_equal_approx(_boss.fight_left(), 1.0), "shooting his body wears down the first lamp and nothing else (%s, %.2f)" % [_cells.back(), _boss.fight_left()])
 	_hit(500)
 	check(_boss.fsm.is_in(&"down") and not _boss.is_dying(), "the first time his health runs out he falls but does not die")
-	await physics_frames(40)  # 重擊的停頓過了，人也落地了
+	await _down_for(0.6)  # 重擊的停頓過了，人也落地了
 	check(not _boss.storm.is_calling() and _boss._has_keys() and _boss.global_position.y > FLOOR - 8.0, "the storm is over, he lies on the roof and still has his keys")
 	var health := _boss.health.current
 	_hit(5)
 	for part in _boss.hurtbox.parts:
 		check(not part.enabled, "%s cannot be hit while he is down" % part.part_id)
 	check(_boss.health.current == health and _boss.chair.lit == 3, "nothing hurts him on the ground and the chair has not read her yet")
-	await physics_frames(int(_boss._read_at.x * 60.0) + 10)
+	await _down_for(_boss._read_at.x + 0.15)
 	check(_boss.reads == 1 and _boss.chair.lit == 2 and is_equal_approx(_cells.back()[0], 2.0), "the chair reads his mother once: one lamp and one cell go out")
 	check(await wait_state(_boss, &"idle", 600), "he gets up by himself")
 	check(await _hears(1), "his mother no longer knows who he is when he looks at her")
 	check(_boss.health.current == _boss.health.max_health and _boss.phase == 0 and not _boss.is_part_broken(&"mast"), "he goes on where he was, with all his health")
+
+
+## 等他倒下滿幾秒（遊戲裡的時間）：重擊的停頓照真的時間算，機器快慢不同，用格數等會等不到落地。
+func _down_for(seconds: float) -> void:
+	for i in 1200:
+		if not _boss.fsm.is_in(&"down") or (_boss.fsm.time_in_state >= seconds and _boss.is_on_floor()):
+			return
+		await physics_frames(1)
 
 
 ## 她那一句話說出來了沒有（第幾句看讀過幾次）。
